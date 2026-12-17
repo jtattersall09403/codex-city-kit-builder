@@ -35,6 +35,7 @@ def _bed(f,a,b,stone,limit,*,round_plan=False):
     """Broken bedding stones and packed joints. a,b measure the metal half spans.
     The exposed edge dies below paving level even on the low side of a seat.
     """
+    compact=getattr(f,"profile","source")=="game"
     outline=[]
     if round_plan:
         n=16 if f.lod else 100
@@ -55,6 +56,7 @@ def _bed(f,a,b,stone,limit,*,round_plan=False):
     width=r.uniform(.019,.042)
     shift=(r.random(),r.random())
     bands=[]
+    keep=set()
     for i,(u,v) in enumerate(outline):
         x,y=u*a,v*b
         def point(dist,h):
@@ -63,8 +65,10 @@ def _bed(f,a,b,stone,limit,*,round_plan=False):
         # radial clearance. The buried skirt provides the required embedment.
         space=(limit-.006-hypot(x,y))/hypot(u,v)
         if f.lod:
+            # A 12-sided rebate can recede by 9.3 mm at mid-chord,
+            # in addition to its taper. Keep the low ring over stone.
             toe=min(space,.062)
-            bands.append(([point(-.012,.020),point(.020,.020),
+            bands.append(([point(-.018 if round_plan else -.012,.020),point(.020,.020),
                            point(toe,-.0065),point(toe,-.069)],(stone,stone,'earth')))
             continue
         t=i*tau/len(outline)
@@ -87,6 +91,12 @@ def _bed(f,a,b,stone,limit,*,round_plan=False):
         trail=max(0,-v)*exp(-((x-track)/(2.2*width))**2)
         spread=.075+.013*cos(5*t+phase)+.008*sin(11*t+1.53*phase)+.041*trail
         toe=min(space,spread)
+        if compact and round_plan:
+            # The radial allowance is narrower than the usual wash fan.
+            # Compress its range into the available annulus instead of
+            # clipping every lobe to exactly the same circle.
+            flow=min(1,max(0,.46+(spread-.075)/.034+.16*sin(19*t+phase)))
+            toe=joint+.017+(space-joint-.017)*flow
         def bank(t):return joint+t*(toe-joint)
         face='basalt' if seam==0 else ('worn' if wash>.34 else stone)
         bands.append(([
@@ -97,6 +107,16 @@ def _bed(f,a,b,stone,limit,*,round_plan=False):
             point(bank(.56),.007+.001*sin(9*t+phase)),
             point(toe,-.0065),point(toe,-.069)],
             ('basalt','worn',face,face,'basalt','damp','basalt','basalt','earth')))
+        if compact:
+            # Select stations after creating the full outline. Retain the
+            # same crossfall, silt fans and broken joints as the master.
+            if seam==0:keep.update(((i-1)%len(outline),i,(i+1)%len(outline)))
+            if i%3==0 or wash>.42 or (abs(u)==1 and abs(v)==1):keep.add(i)
+            points,_=bands[-1]
+            if round_plan:points[7]=point(bank(.46),.0056+.0006*sin(9*t+phase))
+            bands[-1]=([points[j] for j in (0,2,4,5,7,8,9)],
+                       ('worn',face,'basalt','damp','basalt','earth'))
+    if keep:bands=[bands[i] for i in sorted(keep)]
     for j,(p,finishes) in enumerate(bands):
         q=bands[j-1][0]
         for k,m in enumerate(finishes):
@@ -160,12 +180,20 @@ def grid(f):
     for s in (-1,1):
         for t in (-1,1):_peen(f,s*.135,t*.135,.031,.01,'bronze')
 
+def _casting(f,m,section,n):
+    # Give both visible edges of the cover seam a common phase and
+    # less than 1 mm chord recession, even at maximum diameter.
+    if getattr(f,"profile","source")=="game" and not f.lod:
+        from polish import turned
+        return turned(f,m,0,0,section,16 if n<=12 else 40,0)
+    f.turn(m,0,0,section,n)
+
 def _pan(f,rad,stone):
     # A splayed stone shoulder beds the cast-iron rebate. The dark
     # backing sits below all the openwork, clear of the parent paving.
     _bed(f,rad-.042,rad-.042,stone,rad+.015,round_plan=True)
-    f.turn('iron',0,0,[(.006,rad-.042),(.027,rad-.047),(.028,rad-.074),(.015,rad-.077)],24)
-    f.turn('shadow',0,0,[(.011,rad-.072),(.019,rad-.072)],24)
+    _casting(f,'iron',[(.006,rad-.042),(.027,rad-.047),(.028,rad-.074),(.015,rad-.077)],24)
+    _casting(f,'shadow',[(.011,rad-.072),(.019,rad-.072)],24)
 
 @_settled
 def shell(f):
@@ -189,7 +217,7 @@ def round_cover(f):
     # distinguish the cover from an open drain. The two lifting eyes are
     # cast slots under a bar, not projecting handles.
     _pan(f,.315,'patina')
-    f.turn('iron',0,0,[(.013,.229),(.025,.227)],22)
+    _casting(f,'iron',[(.013,.229),(.025,.227)],22)
     for i in range(8):
         with f.at(a=tau*i/8):
             f.box('iron',0,.127,.025,.024,.189,.012,.003)
@@ -198,7 +226,7 @@ def round_cover(f):
                 f.box('bronze',0,.151,.031,.084,.012,.009,.002)
             else:_peen(f,0,.193,.031,.013,'bronze')
             _peen(f,0,.254,.028,.012)
-    f.turn('bronze',0,0,[(.019,.058),(.031,.057),(.034,.05)],12)
+    _casting(f,'bronze',[(.019,.058),(.031,.057),(.034,.05)],12)
     if not f.lod:
         with f.at(a=pi/4):f.box('iron',0,0,.033,.053,.053,.008,.003)
 

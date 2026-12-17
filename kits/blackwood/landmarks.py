@@ -95,11 +95,28 @@ def lancet(f,broken=False):
   for j in range(3):
    x=s*(1.652+j*.186)
    f.turn('freestone',x,-.47,[(.677,.143),(.958,.137),(1,.086),(3.19,.085),(3.32,.119)],9)
-  for i in range((4 if s==1 else 8) if broken else 12):
+  count=(4 if s==1 else 8) if broken else 12
+  for i in range(count):
    a=i*pi/36;b=a+pi/36-.002
+   if broken and i and i<count-1:
+    # Recessed mortar behind open radial joints. Keep the rubble core
+    # inside both curved arrises and leave a shadow along the seam.
+    pts=[(s*(-1.55+r*cos(q)),3.58+r*sin(q)) for q,r in [(a-.012,3.123),
+            (a-.012,3.619),(a+.011,3.619),(a+.011,3.123)]]
+    f.slab('patina',pts[::s],0,.643)
    for radius,thick,y,d,m in [(3.1,.54,0,.687,'ivory'),(3.108,.094,-.404,.175,'freestone'),(3.492,.083,-.388,.152,'patina')]:
+    if broken and i==count-1:
+     # Bed the cracked block on the preceding radial joint. Rotate the
+     # stock so local +Z follows thrust, maintaining right-handed axes.
+     from fracture import terminal
+     terminal(f,m,m,-s*radius/2,y,3.58,radius,thick,d,a-.004,
+              a+(b-a)*(.78 if y else 1.),side=s,phase=s*1.416+radius)
+     continue
     pts=[(s*(-radius/2+(radius+t)*cos(q)),3.58+(radius+t)*sin(q)) for q,t in [(a,0),(a,thick),(b,thick),(b,0)]]
     f.slab(m,pts[::s],y,d)
+  if count<=4:
+   # A complete pinnacle here would emerge through the cut face.
+   continue
   f.turn('ivory',s*1.97,0,[(3.592,.363),(4.02,.264),(4.91,.076),(5.098,.012)],8)
  if not broken:
   f.slab('ivory',[(0,5.98),(.265,6.498),(0,7.31),(-.265,6.498)],0,.821)
@@ -140,12 +157,17 @@ def canopy(f):roof(f,False)
 def wharf(f):pier(f,False)
 def shrine(f,*,broken=False):
  # Ayleid petal collar. Retain the bearing drum even where the crown is lost.
- f.turn('patina',0,0,[(-.41,.641),(.24,.661),(.31,.653),(.362,.553),(.402,.53)],14)
- f.turn('ivory',0,0,[(.387,.54),(.495,.54),(.544,.501),(.562,.511),(.622,.403),(.717,.406)],16)
+ turn=f.turn
+ if broken:
+  from functools import partial
+  from fracture import battered
+  turn=partial(battered,f)
+ turn('patina',0,0,[(-.41,.641),(.24,.661),(.31,.653),(.362,.553),(.402,.53)],14)
+ turn('ivory',0,0,[(.387,.54),(.495,.54),(.544,.501),(.562,.511),(.622,.403),(.717,.406)],16)
  f.hit(0,0,.076,1.084,1.084,1.265)
  if broken:
   from fracture import drum
-  drum(f,'ivory','patina',.698,.41,1.364,.365)
+  drum(f,'ivory','ivory',.698,.41,1.364,.365)
   f.hit(0,0,1.018,.704,.704,.694)
   return
  f.turn('ivory',0,0,[(.697,.41),(.826,.388),(2.731,.3),(2.808,.321),(2.972,.495),(3.026,.491),(3.119,.445),(3.222,.617),(3.26,.592)],16)

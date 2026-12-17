@@ -1,4 +1,4 @@
-// Refine only BC3's colour block. The specular mask in the first 8 bytes is independent.
+// Independently refine the BC3 specular mask and tangent normal.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -19,8 +19,68 @@ int encode(V a){
  auto pack=[](float x,int n){return std::clamp(int((x+127.5f)*(n/255.f)+.5f),0,n);};
  return pack(a.x,31)*2048+pack(a.y,63)*32+pack(a.z,31);
 }
+// In BC3, alpha carries the Skyrim specular mask. The six-value BC3
+// palette reserves its final indices for black and white. A narrow range
+// of polish levels can make better use of all eight interpolated values.
+// Keep the previous block unless error improves for both common decode
+// conventions. The RGB tangent-normal block stays independent.
+struct AlphaError {
+ int sum=0, rounded=0, worst=0;
+ void add(int wanted,int value,int alternate){
+  int e=wanted-value, f=wanted-alternate;
+  sum+=e*e;rounded+=f*f;worst=std::max({worst,std::abs(e),std::abs(f)});
+ }
+};
+static inline void specular(int stride,const uint8_t* src,uint8_t* block){
+ int v[16],lo=255,hi=0;
+ for(int j=0;j<16;j++){
+  v[j]=src[4*(stride*(j/4)+j%4)+3];
+  lo=std::min(lo,v[j]);hi=std::max(hi,v[j]);
+ }
+ if(hi==lo)return;
+ uint64_t code=0;
+ std::memcpy(&code,block,8);
+ int a=block[0],b=block[1],n=a>b?7:5;
+ AlphaError best;
+ for(int j=0;j<16;j++){
+  int i=(code>>(16+3*j))&7;
+  int t=i==0?0:i==1?n:i-1;
+  int y=n==5&&i>=6?(i==6?0:255)*n:(n-t)*a+t*b;
+  best.add(v[j],y/n,(y+n/2)/n);
+ }
+ if(!best.sum||!best.rounded)return;
+ for(int pass=0;pass<3&&lo<hi;pass++){
+  int aa=0,bb=0,ab=0,ay=0,by=0;
+  int span=hi-lo;
+  uint64_t bits=uint64_t(hi)|(uint64_t(lo)<<8);
+  AlphaError error;
+  for(int j=0;j<16;j++){
+   // Round to the closest interpolation point. DXT5 encodes both
+   // endpoints first, then the six intermediate levels in order.
+   int t=std::clamp(((hi-v[j])*7+span/2)/span,0,7),u=7-t;
+   int k=!t?0:t==7?1:t+1;
+   bits|=uint64_t(k)<<(16+3*j);
+   int y=u*hi+t*lo;
+   error.add(v[j],y/7,(y+3)/7);
+   aa+=u*u;ab+=u*t;bb+=t*t;ay+=7*u*v[j];by+=7*t*v[j];
+  }
+  if(error.sum<best.sum&&error.rounded<=best.rounded&&error.worst<=best.worst){
+   best=error;std::memcpy(block,&bits,8);
+  }
+  // Least squares update for the current assignment. Keep the authored
+  // interval and explicit zeros, including saturated wet or dry masks.
+  int det=aa*bb-ab*ab;
+  if(!det||!best.sum||pass==2)break;
+  int x=hi==255?255:std::clamp((bb*ay-ab*by+det/2)/det,0,hi);
+  int y=lo==0?0:std::clamp((aa*by-ab*ay+det/2)/det,lo,255);
+  if(x==hi&&y==lo)break;
+  hi=x;lo=y;
+ }
+}
+
 extern "C" void refine(int size,const uint8_t* image,uint8_t* blocks){
  for(int y=0;y<size;y+=4) for(int x=0;x<size;x+=4,blocks+=16){
+  specular(size,image+4*(y*size+x),blocks);
   V n[16],sum={};
   for(int k=0;k<16;k++){
    auto src=image+4*((y+k/4)*size+x+k%4);
@@ -84,3 +144,9 @@ extern "C" void refine(int size,const uint8_t* image,uint8_t* blocks){
   }
  }
 }
+
+#ifdef SPEC_AUDIT
+extern "C" void specular_only(int size,const uint8_t* image,uint8_t* blocks){
+ for(int y=0;y<size;y+=4)for(int x=0;x<size;x+=4,blocks+=16)specular(size,image+4*(y*size+x),blocks);
+}
+#endif

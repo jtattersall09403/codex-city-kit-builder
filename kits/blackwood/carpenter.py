@@ -36,11 +36,26 @@ def shaft(f,rows,m='oak',shift=None):
   sag=-.0031*lip*(min(abs(x),abs(y))/.14)**3
   wear=.00139*sin(41*y-57*x+phase)+.00064*cos(126*run+phase)+sag
   return x*r+u*.0043*cos(phase),y*r+u*.0035*sin(phase),z+wear
+ lean=getattr(f,'profile','source')=='game' and not f.lod
+ if lean:
+  # Preserve the end seats. A vertical interpolation may omit a shoulder
+  # only while the face and bevel stay within the error allowance.
+  def reduce(rows):
+   if len(rows)<=2:return rows
+   a,b=rows[0],rows[-1]
+   errors=[]
+   for z,d,c in rows[1:-1]:
+    t=(z-a[0])/(b[0]-a[0])
+    errors.append(max(abs(d-a[1]-t*(b[1]-a[1])),abs(c-a[2]-t*(b[2]-a[2]))))
+   if max(errors)<.006:return [a,b]
+   i=1+errors.index(max(errors))
+   return reduce(rows[:i+1])[:-1]+reduce(rows[i:])
+  rows=reduce(rows)
  rings=[square(*row) for row in rows]
  def split(r,i):
   a,b=r[i-1],r[i]
   tol=.028 if r[0][2]>=1.239 or r[0][2] in (1.136,1.155,1.161) else .049 if r[0][2]>1.13 else .068
-  n=1 if f.lod else max(1,ceil(math.dist(a,b)/tol))
+  n=1 if f.lod or lean else max(1,ceil(math.dist(a,b)/tol))
   return [tool(p) for p in sample(a,b,n)]
  for a,b in zip(rings,rings[1:]):
   for i in range(8):
@@ -78,7 +93,7 @@ def stock(f,m,L,section):
  def trace(i):
   y,z=section[i]
   step=.038 if z>1.072 else .122 if z>1.052 or z>.99 and abs(y)>.079 or z==.308 else .38
-  nx=max(3,math.ceil(L/step))
+  nx=2 if getattr(f,"profile","source")=="game" else max(3,math.ceil(L/step))
   return [path(j/nx)[i] for j in range(nx+1)]
  # Across the rail, the next section point supplies the returning edge of each strip.
  for i in range(len(section)):
@@ -94,6 +109,7 @@ def rail(f,w):
   f.box('oak',0,0,1.034,L,.154,.109)
   return
  section=[(.055,.956),(.065,.963),(.067,.972),(.062,.98),(.052,.984),(.052,.995),(.066,.999),(.076,1.009),(.081,1.022),(.081,1.036),(.077,1.049),(.068,1.06),(.052,1.068),(.029,1.073)]
+ if getattr(f,'profile','source')=='game':section=[section[i] for i in (0,2,5,7,9,12,13)]
  stock(f,'oak',L,section+[(-y,z) for y,z in section[::-1]])
  stock(f,'oak',L,[(-.05,.189),(.05,.189),(.064,.201),(.064,.289),(.056,.303),(.043,.308),(-.043,.308),(-.056,.303),(-.064,.289),(-.064,.201)])
  for y in [-.042,.042]:
@@ -105,7 +121,8 @@ def rail(f,w):
 def tracery(f,w):
  # Pierced web between the two rails. Three semicircular lobes with a splayed cut on both faces.
  h=.33
- angles=sorted(set(round(a%tau,6) for a in [*(pi/2+np.arange(24)*tau/24),*[atan2(y*h,x*w*.5) for x in (-1,1) for y in (-1,1)]]))
+ count=15 if getattr(f,'profile','source')=='game' else 24
+ angles=sorted(set(round(a%tau,6) for a in [*(pi/2+np.arange(count)*tau/count),*[atan2(y*h,x*w*.5) for x in (-1,1) for y in (-1,1)]]))
  def pt(a,b):
   c,s=cos(a),sin(a)
   if b is None:
@@ -122,23 +139,53 @@ def tracery(f,w):
    if j in (0,4):f.face('oak',pts,shift,[(x,z) for x,y,z in pts])
    else:f.face('cedar' if j in (1,3) else 'oak',pts,shift)
 def knee(f,x):
- # Saw a haunch from a thick plank. The underside is curved and housed in the upright.
- if f.lod:
-  f.beam('oak',(x,-.09,-.941),(x,-1.805,-.211),.168)
-  return
- def curve(j):
-  a=pi*.5*j/9
-  return -1.815+1.659*sin(a),-.999+.755*cos(a)
- for j in range(9):
-  y,z=curve(j);Y,Z=curve(j+1)
-  for s in [-1,1]:
-   dx=x+s*.082
-   p=[(dx,y,z),(dx,Y,Z),(dx,Y,-.179),(dx,y,-.179)]
-   f.face('oak',p[::-s],(.374,.067),[(u,v) for _,v,u in p[::-s]])
-   f.beam('cedar',(dx,y,z+.035),(dx,Y,Z+.035),.033,rounds=5)
-  f.face('oak',[(x-.082,y,z),(x-.082,Y,Z),(x+.082,Y,Z),(x+.082,y,z)][::-1])
- for y,z in [(-1.491,-.214),(-.269,-.621)]:
-  f.beam('oak',(x-.091,y,z),(x+.091,y,z),.052,rounds=8)
+ # Seat the plank under the front joist and let the deep heel into the
+ # upright. One ring at each station, no inner end faces at the bends.
+ game=getattr(f,'profile','source')=='game'
+ n=6 if f.lod else 12 if game else 19
+ # Use the same two draws as the old distant diagonal stock.
+ phase=(f.r.random(),f.r.random()) if f.lod else (.374,.067)
+ top=-.179
+ rows=[];ribs={-1:[],1:[]}
+ for j in range(n+1):
+  t=pi*.5*j/n
+  y=-1.815+1.659*sin(t);z=-.999+.755*cos(t)
+  rows.append([(x-.082,y,z),(x-.082,y,top),(x+.082,y,top),(x+.082,y,z)])
+  if f.lod:continue
+  # Carry the projecting bead on a normal to the tangent. A row of
+  # independently capped cylinders leaves bright notches at every joint.
+  dy=1.659*cos(t);dz=-.755*sin(t);length=hypot(dy,dz)
+  for side in (-1,1):
+   segments=5 if game else 9
+   ring=[]
+   for k in range(segments):
+    u=tau*k/segments
+    r=.0165*sin(u)/length
+    ring.append((x+side*.082+.0165*cos(u),y+dz*r,z+.035-dy*r))
+   ribs[side].append(ring)
+ for j,row in enumerate(rows):
+  if j in (0,n):
+   cap=row[::-1] if j==0 else row
+   f.face('oak',cap,phase,[(a-x,c)for a,b,c in cap])
+  if not j:continue
+  a=rows[j-1]
+  for i in range(4):
+   poly=[a[i-1],a[i],row[i],row[i-1]]
+   # Saw the two cheeks from the same plank. Develop the soffit in
+   # arc metres, independently of the planar top seat.
+   if i in (1,3):uv=[(z,y) for u,y,z in poly]
+   elif i==2:uv=[(u-x,y) for u,y,z in poly]
+   else:
+    length=math.dist(a[0],row[0])
+    v=0 if j==1 else arc
+    arc=v+length
+    uv=[(p[0]-x,v if k<2 else arc)for k,p in enumerate(poly)]
+   f.face('oak',poly,phase,uv)
+ if not f.lod:
+  for rib in ribs.values():f.loft('cedar',rib)
+  for y,z in [(-1.491,-.214),(-.269,-.621)]:
+   f.beam('oak',(x-.091,y,z),(x+.091,y,z),.052,rounds=8)
+
 def gallery(f):
  f.socket('wall',0,0,0)
  for x in [-1.293,1.293]:

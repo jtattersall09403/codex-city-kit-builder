@@ -1,6 +1,7 @@
 """Two-storey Inner Quay trader. Local origin matches the surveyed building
 centre, at the top of the lower floor. Front is -Y. Keep the leaf separate.
 """
+from polish import stud
 from fabric import *
 from functools import partial
 
@@ -334,7 +335,7 @@ def sales(f,x):
    for s in (-1,1):
     B('oak',s*.693,.86,.494,.099,.126,.831,.009)
     for z in (.325,.811):
-     f.beam('bronze',(s*.693,.81,z),(s*.693,.779,z),.038,rounds=7)
+     stud(f,'bronze',(s*.693,.81,z),(s*.693,.779,z),.038,rounds=7)
    # Impost on shop end carries a half-width security grille.
    for i in range(5):
     u=-.638+.132*i
@@ -353,7 +354,7 @@ def sales(f,x):
    for i in range(5):
     u=-.638+.132*i
     B('iron',u,1.035,1.067,.084,.119,.044,.006)
-    for z in (1.153,2.394):f.beam('bronze',(u,1.031,z),(u,.987,z),.027,rounds=6)
+    for z in (1.153,2.394):stud(f,'bronze',(u,1.031,z),(u,.987,z),.027,rounds=6)
    f.hit(-.374,1.034,1.996,.756,.097,1.914)
    f.socket('counter',.318,.937,1.056)
 

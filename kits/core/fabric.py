@@ -14,7 +14,9 @@ def frame(a):
 def around(x,y,a):
  return x*cos(a)-y*sin(a),x*sin(a)+y*cos(a)
 class Fabric:
- def __init__(self,key,lod=0):
+ def __init__(self,key,lod=0,*,profile=None):
+  self.profile=os.getenv('KIT_PROFILE','source') if profile is None else profile
+  if self.profile not in ('game','source'):raise ValueError('Unknown fabrication profile')
   self.raw={};self.key=key; self.lod=lod;self.faces=defaultdict(list);self.r=random.Random(key)
   self.org=np.zeros(3);self.R=frame(0);self.hulls=[];self.sockets=[]
  @contextmanager
@@ -32,7 +34,7 @@ class Fabric:
   p=np.asarray(p,dtype=float)
   if len(p)<3:return
   self.faces[m].append((p@self.R.T+self.org,p if uv is None else np.column_stack((uv,np.zeros(len(p)))),shift))
- def box(self,m,x,y,z,w,d,h,b=0,hit=False,*,drip=False):
+ def box(self,m,x,y,z,w,d,h,b=0,hit=False,*,drip=False,exposed=False):
   if min(w,d,h)<1e-5:return
   if hit:self.hit(x,y,z,w,d,h)
   if self.lod:b=0
@@ -47,9 +49,12 @@ class Fabric:
    scale=3.6 if m in ('plaster','ochre') else 3.2 if m=='brick' else 4 if m in ('oldstone','splash') else 2
    if m in ('fired','smoked','worn','wet'):shift=((a[0]*.634+a[1]*.371+a[2]*1.34)%1,(a[0]*.347-a[1]*.118+a[2]*.838)%1)
    else:shift=(((self.org@self.R[:,0])+.359*self.org[1])/scale%1,self.org[2]/scale%1)
+  if self.lod and m in ('oak','cedar','drift') and max(w,d,h)>.143:
+   from worked import distant
+   return distant(self,m,x,y,z,w,d,h,shift)
   if not self.lod and m in ('freestone','ivory','patina','basalt'):
    from dressed_stock import course
-   if course(self,m,x,y,z,w,d,h,b,shift,drip=drip):return
+   if course(self,m,x,y,z,w,d,h,b,shift,drip=drip,exposed=exposed):return
   if not self.lod and m in ('cedar','oak','drift') :
    from worked import timber
    if m=='drift':shift=(abs((x*.317+y*.284+z*.13)%1),abs((x*.738+y*.97+z*.543)%1))
@@ -68,7 +73,7 @@ class Fabric:
     p,q,r=[(*B[j%8],z0-b*s) for j in range(i*2,i*2+3)]
     self.face(m,[p,q,a][::s],shift);self.face(m,[q,r,a2,a][::s],shift)
  def loft(self,m,rings,shift=(0,0),cap=True,*,wrap=None):
-  if m in ('oak','drift','cedar') and not self.lod:
+  if m in ('oak','drift','cedar') and (not self.lod or len(rings)>3 and len(rings[0])==4):
    from worked import loft_grain
    if loft_grain(self,m,rings,shift,cap):return
   if cap:
@@ -88,6 +93,9 @@ class Fabric:
   if self.lod:n=max(5,n//2)
   else:
    from polish import circle, turned
+   if self.profile=='game' and m in ('patina','freestone','ivory','basalt','ashlar','oldstone','worn','wet','splash','damp'):
+    from game_stock import stone_turn
+    return stone_turn(self,m,x,y,profile,a)
    n=circle(max(r for _,r in profile),n,m)
    if m in ('oak','cedar','drift'):
     from worked import finial
@@ -117,6 +125,10 @@ class Fabric:
  def arch(self,m,x,y,z,r,t,d,n=13,rise=None,key=True):
   rise=rise or r
   if self.lod:n=7
+  elif (getattr(self,'profile','source')=='game' and m in ('iron','bronze')
+        and not key and d<=.1):
+   from polish import iron_arch
+   return iron_arch(self,m,x,y,z,r,t,d,rise)
   elif m in ('oak','cedar','drift'):
    from worked import arc
    return arc(self,m,x,y,z,r,t,d,n,rise,key)
@@ -155,7 +167,7 @@ class Fabric:
     parts.append(np.concatenate((p,np.repeat(N[:,None,:],3,axis=1),uv),2).reshape(-1,8))
    out[mat]=np.concatenate(parts).astype('<f4')
   from relief import form
-  form(self.key,self.lod,out,detail,meta=meta,origin=getattr(self,'surface_origin',None),seal=seal)
+  form(self.key,self.lod,out,detail,meta=meta,origin=getattr(self,'surface_origin',None),seal=seal,profile=self.profile)
   # Reduce only complete triangles buried inside independent closed stock.
   # Doors, scenery and moving objects stay separate at every scale.
   self.reduction={}
@@ -168,6 +180,9 @@ class Fabric:
   if not self.lod and hasattr(self,"dressed"):
    from weathering import soften
    soften(out,self.dressed)
+  if hasattr(self,'shears'):
+   from fracture import sharpen
+   sharpen(out,self.shears)
   return out
 
 def site_plan(name):

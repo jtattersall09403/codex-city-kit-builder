@@ -52,21 +52,22 @@ def density(key,kind,detail):
  # authoring master for a full hand-distance trial at uniform sampling.
  return .034,dict(wood=.144,stone=.209,hearth=.177,forged=.096,
                   fibre=.142,glass=.175)[kind]
-def form(key,level,mesh,detail='site',*,origin=None,meta=None,seal=False):
+def form(key,level,mesh,detail='site',*,origin=None,meta=None,seal=False,profile='source'):
  if key in ('Land','Water','Datum'):return
  from tooling import profiles,identify,smooth,displace
  import os
  close=key.startswith(('Mark','ReedSign','GuildBoard','Medallion','WallLamp'))
- # Restrict alignment to the validated interior assembly recipe. Keep
- # driftwood, other detail levels and ordinary exterior calls independent.
- seal=(seal and not level and detail=='site' and 'endgrain' in mesh
-       and 'drift' not in mesh and ('oak' in mesh or 'cedar' in mesh)
-       and density(key,'wood',detail)==(.243,.43))
+ # The game profile skips resampling. All shared cut edges then have
+ # matching stations already, including on exterior and driftwood stock.
+ game_joint=profile=='game' and any(m in mesh for m in ('oak','cedar','drift'))
+ common_pitch=(seal and detail=='site' and 'drift' not in mesh and
+               ('oak' in mesh or 'cedar' in mesh) and density(key,'wood',detail)==(.243,.43))
+ seal=not level and 'endgrain' in mesh and (game_joint or common_pitch)
  source={}
  for mat,v in mesh.items():
   if not len(v):continue
   kind=lookup[mat]
-  if not level:
+  if not level and profile!='game':
    pitch,span=density(key,kind,detail)
    # On turned timber a shallow change in facet normal is a continuous
    # face, not another arris. Price smooth and hard rails independently.
@@ -96,7 +97,7 @@ def form(key,level,mesh,detail='site',*,origin=None,meta=None,seal=False):
    field=warp(unique+origin,316279,kind)
    d[:,:,:2]=0
    d[:,:,2]=field[:,2][ids.ravel()].reshape(pos.shape[:2])*.791
-  elif mat in ('cedar','drift','oak'):
+  elif mat in ('cedar','drift','oak','endgrain'):
    # Zero height is often a floorboard face. Flattening it destroys its
    # dressing. Keep the walkable datum by limiting relief around that plane.
    mask=abs(before[:,:,2])<.006
@@ -107,7 +108,7 @@ def form(key,level,mesh,detail='site',*,origin=None,meta=None,seal=False):
   if close and kind=='forged':d*=2.18
   displace(v,d,ids)
   smooth(v,52 if kind in ('wood','forged') else 44,ids)
-  if seal and mat in ('oak','cedar'):
+  if seal and mat in ('oak','cedar','drift'):
    from seat import capture
    source[mat]=capture(unique,ids,v)
  if seal:

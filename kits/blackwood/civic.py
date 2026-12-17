@@ -160,17 +160,18 @@ def repair(f):
 def planted(f):
  # larger dark ivy canopy and pendant leaves at the wet edge of stone
  if f.lod:return
+ from fibre_stock import vine,blade
  for i in range(18):
   x=f.r.uniform(-1.37,1.37);p=x,.181,0
   length=round(12*abs(cos(x*1.69)))+f.r.randint(3,8)
+  path=[p]
   for j in range(length):
    q=x+.148*sin(j*.42+i),-.067-f.r.uniform(.001,.117),-.076*j
-   f.beam('moss',p,q,.016,rounds=0)
+   path.append(q)
+   # Preserve deterministic branching from the original box UV phases.
+   phase=f.r.random()+tau*f.r.random()
    with f.at(*q,a=f.r.uniform(-.81,.81)):
     s=f.r.choice([-1,1]);r=f.r.uniform(.059,.143)
-    outline=[(0,0,0),(.78,-.58,.23),(1.326,-.626,-.452),(1.073,-.644,-.51),(1.356,-.515,-1.475),(.346,-.626,-1.047),(-.071,-.641,-1.114),(-.217,-.437,-.471)]
     m=f.r.choice(['leaf','moss','moss'])
-    for k in range(1,7):
-     tri=[(s*u*r,v*r,w*r) for u,v,w in [outline[0],outline[k],outline[k+1]]]
-     f.face(m,tri);f.face(m,tri[::-1])
-   p=q
+    blade(f,m,s,r,phase,broad=True)
+  vine(f,path,0.016)

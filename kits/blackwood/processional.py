@@ -73,18 +73,8 @@ def beacon(f):
                     ('ashlar',.606,.714,.557),('basalt',.68,.092,.918),
                     ('patina',.767,.117,1.003),('freestone',.692,.082,1.088)]:
         B(m,0,0,z,w,w,h,.015)
-    for m,w,h,z in [('bronze',.467,.053,1.149),('iron',.402,.106,1.202),
-                    ('amber',.323,.402,1.446),('iron',.444,.057,1.663)]:
-        B(m,0,0,z,w,w,h,.008)
-    for j in range(4):
-        with f.at(a=j*pi/2):
-            B('iron',.171,-.17,1.447,.039,.039,.454,.004)
-            if not f.lod:
-                for d in [-1,1]:
-                    f.beam('iron',(-.151,-.172,1.446+d*.197),(.151,-.172,1.446-d*.197),.021,.019,.003)
-    f.turn('iron',0,0,[(1.685,.325),(1.724,.342),(1.887,.099),(1.91,.067)],4,pi/4)
-    f.turn('bronze',0,0,[(1.872,.041),(1.938,.073),(2.018,.023)],8)
-    f.socket('light',0,0,1.445)
+    from light_stock import four_light
+    four_light(f)
 
 def threshold(f):
     f.box('oldstone',0,0,-.316,5.459,1.17,.632,hit=True)

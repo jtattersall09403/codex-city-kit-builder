@@ -1,4 +1,5 @@
 """Street joinery in actual section. Local wall datum Y=0. Negative is outside."""
+from polish import stud
 from fabric import *
 def casement(f):
  B=f.box
@@ -10,7 +11,8 @@ def casement(f):
  for s in (-1,1):
   x=.37*s
   B('oak',x,.041,.433,.738,.089,.866,.006)
-  B('quarry',x,.045,1.548,.682,.051,1.384)
+  from quarries import pane
+  pane(f,x,.045,1.548,.682,.051,1.384)
   for j in [-1,1]:B('oak',x+j*.315,.038,1.56,.107,.114,1.439,.009)
   for z in [.824,1.613,2.224]:
    f.beam('oak',(x-.316,.015,z),(x+.316,.015,z),.091,.096,.007)
@@ -32,7 +34,7 @@ def ironwork(f,x,s,z):
  f.turn('iron',x-.198*s,-.219,[(z-.064,.028),(z+.064,.028)],6)
  for j in [-1,0,1]:
   xx=x+j*.129
-  f.beam('bronze',(xx,-.24,z),(xx,-.257,z),.027,rounds=5)
+  stud(f,'bronze',(xx,-.24,z),(xx,-.257,z),.027,rounds=5)
 def casing(f,w,b,h,timber,brick):
  if f.lod:return
  B=f.box
@@ -79,7 +81,7 @@ def select(key,i,j,side):
  return key
 def alternate(f,m):
  from streets import bay
- bay(f,m)
- for mat in (m,'quarry'):
+ bay(f,m,glass_shift=(.395,.0 if m=='brick' else .501))
+ for mat in (m,):
   f.faces[mat]=[(p,q,(.395,.0 if m=='brick' else .501)) for p,q,s in f.faces[mat]]
 from roofing import eaves

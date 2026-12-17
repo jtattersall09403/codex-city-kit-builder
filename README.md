@@ -9,7 +9,7 @@ Build modular settlements from concept art, maps and a measured architectural pr
 | I want to… | Start here |
 | --- | --- |
 | Find a building, entrance, service or route without a build | [Query the survey](docs/survey.md) |
-| Check reviews and estimated rendering cost | [Field register](docs/register.md) and [performance trials](docs/performance.md) |
+| Check reviews and estimated rendering cost | [Field register](docs/register.md), [Skyrim mesh and lighting audit](docs/readback.md) and [performance trials](docs/performance.md) |
 | Ask Claude to work on the kit | [CLAUDE.md](CLAUDE.md) |
 | Build an independent site from prose or maps | [Walk through Madderbank](docs/new-settlement.md) · [Measure references](docs/references.md) · [Explore in 3D](docs/standalone.md) |
 | Design a new town from references | [Derive an architecture kit](skills/derive-architecture-kit/SKILL.md) |

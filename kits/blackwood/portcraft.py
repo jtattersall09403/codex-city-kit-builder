@@ -161,13 +161,13 @@ def ferry(f,hood):
   if not f.lod:
    for j in range(10):f.beam('oak',bow(u,j/10),bow(u,(j+1)/10),.053,.062,.006)
  for s in (-1,1):f.beam('drift',(.334,s*.882,1.229),(2.407,s*.882,1.229),.117,rounds=8)
+ if not f.lod:
+  from fibre_stock import bent_mat
+  return bent_mat(f,.287,2.472,1.272,.582,.887,(.364,2.344))
  for k in range(10):
   a=k/10;b=(k+1)/10
   pts=(bow(.287,a),bow(.287,b),bow(2.472,b),bow(2.472,a))
   for order in (1,-1):f.face('rush',pts[::order])
-  if not f.lod:
-   for x in (.31,2.437):
-    f.beam('cord',bow(x,a),bow(x,b),.066,rounds=6)
 
 def lightpile(f):
  # Cribbed dolphins mark the channel in front of the landing, including

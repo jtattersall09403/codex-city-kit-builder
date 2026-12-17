@@ -86,6 +86,18 @@ class PavingFixtures(unittest.TestCase):
                 self.assertGreater(hi-lo,.003)
                 self.assertGreater(lo,0)
 
+    def test_round_rebates(self):
+        # At low detail the 16-sided stone shoulder and 12-sided iron
+        # rebate recede by different amounts at mid-chord. Sample both
+        # sides of every corner, including the tapered underside.
+        for key,radius in [('DrainShell',.264),('CoverRound',.273)]:
+            with self.subTest(key=key):
+                mesh=self.mesh[key,1]
+                minimum=min(surface(mesh,r*np.cos(a),r*np.sin(a))[0]
+                            for a in np.arange(16)*np.pi/8
+                            for r in radius-np.linspace(.006,.014,17))
+                self.assertGreater(minimum,.002)
+
     def test_cover_has_closed_panel(self):
         z,mat=surface(self.mesh['CoverRound',0],.092,.047)
         self.assertEqual(mat,'iron')

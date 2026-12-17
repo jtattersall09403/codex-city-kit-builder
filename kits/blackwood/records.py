@@ -13,7 +13,7 @@ def rivet(f,x,y,z,r=.011,m='iron'):
  # A peened diamond stud, with its base sunk behind the upper face.
  with f.at(x,y,z,axes=np.array([[1,0,0],[0,0,-1],[0,1,0]])):
   from polish import diamond
-  diamond(f,m,0,0,0,[(r,-.004),(r,.002),(r*.55,.006),(r*.19,.007)])
+  diamond(f,m,0,0,0,[(r,-max(.004,min(.009,.4*r))),(r,.002),(r*.55,.006),(r*.19,.007)])
 
 def leaf(f,x,y,z,dx,dz,width,m):
  # Opposed leaves, indented midrib and curling ends. The back enters its bed.

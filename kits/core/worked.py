@@ -47,6 +47,168 @@ def _perimeter(ring):
  for j,p in enumerate(ring):edge.append(edge[-1]+dist(ring[j-1],p))
  return edge
 
+def _cut_origin(w,d,s):
+ # One centre for both ends and both detail levels. Keep broad cuts within
+ # the single growth-ring tile even when sampling an off-centre log.
+ return (.5+.089*sin(s)*min(1.,max(0.,(.366-w)/.083)),
+         .5+.116*cos(2.1*s)*min(1.,max(0.,(.366-d)/.095)))
+
+def _post_band(f,m,left,right,a,b,center,lo,hi,phase):
+ # Orthogonal faces use the same on-axis origin as the distant rectangle.
+ # Give each diagonal chamfer its own narrow longitudinal strip.
+ for i in range(8):
+  poly=[left[i-1],left[i],right[i],right[i-1]]
+  if i%2:
+   w=dist(poly[0],poly[1]);uv=[(0.,lo),(w,lo),(w,hi),(0.,hi)]
+  else:
+   col=a if i in (2,6) else b
+   sign=1 if i in (2,4) else -1
+   uv=[(sign*(p[col]-center[col]),z) for p,z in zip(poly,(lo,lo,hi,hi))]
+  f.face(m,poly,phase,uv)
+
+def _flat_stock(f,m,xyz,w,d,L,s,shift,*,broad=False):
+ # One lateral polygon per face. Carry the seam layout, grain and centred
+ # ends through the transition, without a second set of mouldings.
+ cuts=_stock_cuts(w,d,s) if broad else [-w/2,w/2]
+ end='endgrain' if broad or max(w,d)<.366 else m
+ for j,(u,v) in enumerate(zip(cuts,cuts[1:])):
+  e=d*.5;mid=(u+v)*.5
+  phase=(shift[0]+.3865*j,shift[1]+.6273*j)
+  cross=(.5+.071*sin(s+2.15*j),.5+.111*cos(1.718*s+2.133*j)) if broad else _cut_origin(w,d,s)
+  corners=((u,-e),(v,-e),(v,e),(u,e))
+  a,b=([xyz(i,k,l) for i,k in corners] for l in (0,L))
+  for i,(p,q) in enumerate(((0,1),(1,2),(2,3),(3,0))):
+   if i==1 and j+2<len(cuts) or i==3 and j:continue
+   r,t=((u-mid,v-mid),(-e,e),(mid-v,mid-u),(-e,e))[i]
+   f.face(m,[a[p],a[q],b[q],b[p]],phase,[(r,0),(t,0),(t,L),(r,L)])
+  uv=[(i-mid,k) for i,k in corners]
+  f.face(end,a[::-1],cross,uv[::-1]);f.face(end,b,cross,uv)
+
+def distant(f,m,x,y,z,w,d,h,shift):
+ dim=(w,d,h)
+ axis=dim.index(max(dim));a,bx=(axis+1)%3,(axis+2)%3
+ W,D,L=dim[a],dim[bx],dim[axis]
+ center=(x,y,z)
+ def xyz(u,v,l):
+  p=list(center);p[a]+=u;p[bx]+=v;p[axis]+=l-.5*L
+  return p
+ s=_phase(f,x,y,z,shift)
+ if tuple(shift)==(0,0):shift=(s/tau,(s*1.793)%1)
+ broad=max(W,D);thin=min(W,D)
+ axes=xyz if W>=D else lambda u,v,l:xyz(-v,u,l)
+ if _is_board(broad,thin,L):_flat_stock(f,m,axes,broad,thin,L,s,shift,broad=True)
+ else:_flat_stock(f,m,xyz,W,D,L,s,shift)
+
+def _is_board(w,t,L):
+ return .145<=w<=1.18 and .035<=t<=.176 and t<.43*w and L>max(.57,1.52*w)
+
+def _stock_cuts(w,t,s):
+ # Thick planks run through unjointed. Wide tables receive two independent
+ # lippings and unequal fitted boards between them. Retain the supporting
+ # web below each groove so the light cannot travel through a worktop.
+ if w<=.35:return [-w/2,w/2]
+ lip=min(.112*w,.077)
+ left=-w/2+lip*(.95+.109*sin(s))
+ right=w/2-lip*(.93+.112*cos(2.13*s))
+ count=max(2,math.ceil((right-left)/.258))
+ return [-w/2,left]+[left+(right-left)*(i+.117*cos(s+1.76*i))/count for i in range(1,count)]+[right,w/2]
+
+def _board(f,m,xyz,w,d,L,r,s,shift,*,lean=False):
+ # One watertight cut. Paired tracks across the thickness let the stock cup
+ # without a polygon fan over the concave face. Each lip has its own wane,
+ # strip of grain and corresponding cut at both ends. Metres throughout.
+ cuts=_stock_cuts(w,d,s)
+ top=.5*d
+ pitch=.182 if len(cuts)>2 else .414
+ count=max(3,math.ceil(L/pitch))
+ ends=min(.53*r,.063*d)
+ stations=[0.,ends]+[(i+.214*sin(s+i*2.156))*L/count for i in range(1,count)]+[L-ends,L]
+ # A local tool stop broadens one arris for a short run. Do not consume
+ # the builder's random stream, change the sill or alter the bearing face.
+ stop=L*(.541+.221*cos(s*1.217))
+ if L>.925:
+  extra=(stop-.081,stop,stop+.108)
+  stations=sorted([l for l in stations if l<stop-.123 or l>stop+.151]+list(extra))
+ if lean:
+  first,last=stations[2],stations[-3]
+  # Leave the tiny slips, fibres and tool chatter on the existing maps.
+  count=3 if L>1.56 and len(cuts)>2 else 2
+  stations=[0.]+[L*(i+.163*sin(s+2.156*i))/count for i in range(1,count)]+[L]
+  # A hand-dressed lip needs both end shoulders and the short mark
+  # where the tool lifted. Keep the bearing between them straight.
+  if len(cuts)>2 and d>=.078 and r>=.007:
+   stations[1:1]=[ends]
+   stations.insert(-1,L-ends)
+   if L>1.56 and d>=.096:
+    stations=[0.,ends,first,stop-.081,stop,stop+.108,last,L-ends,L]
+  else:ends=0.
+ middle=[.5*(i+j) for i,j in zip(cuts,cuts[1:])]
+ phase=[(shift[0]+.3865*i,shift[1]+.6273*i) for i in range(len(middle))]
+ cross=[(.5+.071*sin(s+2.15*i),.5+.111*cos(1.718*s+2.133*i)) for i in range(len(middle))]
+ old=None
+ for l in stations:
+  t=l/L;weight=4*t*(1-t)
+  short=math.exp(-((l-stop)/.076)**2)
+  seat=ends if l in (0.,L) else 0.
+  camber=weight*min(.0023,.037*d)
+  y0=camber*(.64*sin(4.42*t+s)+.29*cos(11.71*l+2*s))
+  z0=-camber*(.67+.415*cos(7.21*l-s))
+  edges=[];owners=[]
+  for j,x in enumerate(cuts):
+   a=s+1.643*j
+   outer=j==0 or j==len(cuts)-1
+   u=x+y0+weight*min(.00176,.27*r)*(.774*cos(10.61*l+a)+.351*sin(25.64*l-a))
+   if outer:
+    u+=(seat if j==0 else -seat)
+   k=(r if outer else min(.00442,.657*r))*(.971+.238*sin(a+7.6*l)+.145*cos(14.21*l-a))
+   if outer:
+    wear=.52+.38*cos(a+17.53*l)+.137*sin(a*2.1+11.51*l)
+    u+=(1 if j==0 else -1)*weight*min(.0043,.47*r)*wear
+    k+=short*r*(.82 if j==0 else .43)
+   # Vary the depth of the bevel separately from its width. Otherwise
+   # a wavy outline still catches the same continuous 45 degree highlight.
+   if outer:k=min(k,.47*(cuts[1]-cuts[0] if j==0 else cuts[-1]-cuts[-2]))
+   depth=min(.32*d,k*(.918+.316*cos(a+17.43*l)+.149*sin(21.38*l-a)+.24*short))
+   edges.append((u,min(.24*d,k),a,depth))
+  profile=[]
+  for j,((a,left,q,lcut),(b,right,h,rcut)) in enumerate(zip(edges,edges[1:])):
+   # Widths measured normal to each shoulder. Internal seams remain
+   # closed. A radial crosscut spans each piece, continuing over both lips.
+   c=a+left;v=b-right
+   def point(u,hollow=0.):
+    z=top-seat
+    p=-z+z0*.39+hollow*.39
+    return (u,p,z+z0-hollow)
+   if not j:profile.append((a,-top+seat+left*.73,top-seat-lcut+z0))
+   pts=[point(c)]
+   if v-c>.093:
+    cup=min(.0033,(v-c)*.018,.043*d)
+    cup*=.76+.24*sin(q*2.416+4.03*l)
+    pts.append(point(c+(v-c)*(.497+.106*sin(q+2.19*l)),cup))
+   pts.append(point(v))
+   if j==len(middle)-1:pts.append((b,-top+seat+right*.73,top-seat-rcut+z0))
+   else:pts.append((b,-top+seat+right*.57+z0*.39,top-seat-right*(1.726+.123*sin(q+11.08*l))+z0))
+   owners.extend([j]*len(pts));profile.extend(pts)
+  pairs=[(xyz(u,p,l),xyz(u,q,l)) for u,p,q in profile]
+  if old is not None:
+   for i,j in enumerate(owners):
+    a,b=old[i:i+2];c,d1=pairs[i:i+2]
+    u,v=last[i][0]-middle[j],last[i+1][0]-middle[j]
+    U,V=profile[i][0]-middle[j],profile[i+1][0]-middle[j]
+    f.face(m,[a[0],b[0],d1[0],c[0]],phase[j],[(u,ll),(v,ll),(V,l),(U,l)])
+    f.face(m,[a[1],c[1],d1[1],b[1]],phase[j],[(-u,ll),(-U,l),(-V,l),(-v,ll)])
+   for i,direction in ((0,1),(-1,-1)):
+    a,b=old[i],pairs[i]
+    uv=[(last[i][1],ll),(profile[i][1],l),(profile[i][2],l),(last[i][2],ll)]
+    f.face(m,[a[0],b[0],b[1],a[1]][::direction],phase[i],uv[::direction])
+  if l in (0.,L):
+   sign=-1 if not l else 1
+   for i,j in enumerate(owners):
+    a,b=pairs[i:i+2];u,p,q=profile[i];v,P,Q=profile[i+1]
+    u-=middle[j];v-=middle[j]
+    f.face('endgrain',[a[0],b[0],b[1],a[1]][::sign],cross[j],[(u,p),(v,P),(v,Q),(u,q)][::sign])
+  old=pairs;last=profile;ll=l
+
 def timber(f,m,x,y,z,w,d,h,b,shift):
  dim=(w,d,h);axis=dim.index(max(dim));a,bx=(axis+1)%3,(axis+2)%3
  W,D,L=dim[a],dim[bx],dim[axis]
@@ -79,6 +241,18 @@ def timber(f,m,x,y,z,w,d,h,b,shift):
  def xyz(u,v,l):
   p=list(centre);p[a]+=u;p[bx]+=v;p[axis]+=l-.5*L
   return p
+ # Stock axes form a right-handed basis independent of its installed yaw.
+ broad=max(W,D)
+ axes=xyz if W>=D else lambda u,v,l:xyz(-v,u,l)
+ lean=getattr(f,'profile','source')=='game'
+ if _is_board(broad,thin,L):
+  return _board(f,m,axes,broad,thin,L,radius,s,shift,lean=lean)
+ if lean:
+  if thin<.082 or L<.396 or broad>.353:
+   return _flat_stock(f,m,xyz,W,D,L,s,shift)
+  # Substantial posts keep the clipped arris and one bowed section.
+  knots=[(lip,0.),(L-lip,0.)]
+  if L>1.02:knots.insert(1,(L*(.53+.117*cos(s)),.57*radius))
  rings=[]
  for l,loss in knots:
   t=l/L;camber=bow*4*t*(1-t)
@@ -87,7 +261,8 @@ def timber(f,m,x,y,z,w,d,h,b,shift):
   rings.append([xyz(u+dx,v+dy,l) for u,v in _dress(W,D,radius,s,t,loss,l)])
  edge=_perimeter(rings[0])
  for j,(left,right) in enumerate(zip(rings,rings[1:])):
-  _band(f,m,left,right,edge,knots[j][0],knots[j+1][0],shift)
+  if lean:_post_band(f,m,left,right,a,bx,centre,knots[j][0],knots[j+1][0],shift)
+  else:_band(f,m,left,right,edge,knots[j][0],knots[j+1][0],shift)
  # An inset four-corner seat, joined by triangle mitres to the octagonal stock.
  # Use a centred endgrain tile on a real cross-cut. Broad panels keep face grain.
  end='endgrain' if max(D,W)<.366 else m
@@ -97,7 +272,9 @@ def timber(f,m,x,y,z,w,d,h,b,shift):
    setback=radius*(.964+.118*sin(s+1.61*j+3*l))
    seat.append(xyz(i*(.5*W-setback),k*(.5*D-setback),l))
   plane=[(p[a]-centre[a],p[bx]-centre[bx]) for p in seat]
-  f.face(end,seat[::order],(.5,.5),plane[::order])
+  # Vary the position of the pith by cut, not by end.
+  bias=_cut_origin(W,D,s)
+  f.face(end,seat[::order],bias,plane[::order])
   for j in range(4):
    k=2*j;u,v=seat[j-1],seat[j]
    p,q,r=ring[k-1],ring[k],ring[k+1]
@@ -126,14 +303,20 @@ def finial(f,m,x,y,profile,n=12,a=0,*,mortise=None):
    else:section.append(p)
   else:section.append(p)
  from polish import cut_profile
- section=cut_profile(section,m)
+ if getattr(f,'profile','source')=='game':
+  # A small dowel needs its diameter and seating rings. Preserve the
+  # authored stops of a turned shaft and drop submillimetre fillet runs.
+  outer=max(r for z,r in profile)
+  n=min(n,max(6,math.ceil(pi/math.acos(max(-1.,1-.0029/max(outer,.0001))))))
+  section=profile
+ else:section=cut_profile(section,m)
  # V is distance along the turning profile, including level ledges.
  edge=[tau*max(r for _,r in profile)*i/n for i in range(n+1)]
  strips=[]
  for j,(z,r) in enumerate(section):
   if j:
    Z,R=section[j-1]
-   if abs(z-Z)>.73:
+   if abs(z-Z)>.73 and getattr(f,'profile','source')!='game':
     for q in (.326,.649):strips.append((Z+q*(z-Z),R+q*(r-R)))
   strips.append((z,r))
  previous=None;v=0.
@@ -226,6 +409,7 @@ def spindle(f,m,x,y,base,top,stock):
  if f.lod:return f.box(m,x,y,.5*(base+top),stock,stock,top-base)
  s=min(stock/.047,(top-base)/.455)
  bead=[(0,.5),(.054,.5),(.069,.595),(.098,.992),(.12,1.05),(.139,.989),(.168,.59),(.181,.489),(.199,.454)]
+ if getattr(f,'profile','source')=='game':bead=bead[::2]
  profile=[(base+h*s,r*stock) for h,r in bead]+[(top-h*s,r*stock) for h,r in bead[::-1]]
  f.turn(m,x,y,profile,8)
 
@@ -241,6 +425,9 @@ def arc(f,m,x,y,z,r,t,d,n=13,rise=None,key=True):
  # Follow the longer axis and outer arris. Smooth the cut-depth samples so
  # chords stay continuous without extra draws from the builder's random stream.
  count=math.ceil(circle(max(r,rise)+t*(1.144 if key else 1),2*n,m)/2)
+ lean=getattr(f,'profile','source')=='game'
+ if lean:
+  count=max(7,math.ceil(pi/(2*math.acos(max(-1.,1-.0038/(max(r,rise)+t))))))
  prev=None;v=0.
  for j in range(count+1):
   u=j/count;angle=pi*u
@@ -248,7 +435,9 @@ def arc(f,m,x,y,z,r,t,d,n=13,rise=None,key=True):
   extra=.144*t*max(0.,1-abs(2*u-1)*n)**2 if key else 0.
   sample=(n-1)*u;lo=int(sample);v1=sample-lo
   cut=cuts[lo]+(cuts[min(n-1,lo+1)]-cuts[lo])*v1*v1*(3-2*v1)
-  section=_dress(t+extra,d+cut*.19,width,phase,u)
+  if lean:
+   section=[(i*(t+extra)*.5,j*(d+cut*.19)*.5) for i,j in ((-1,-1),(1,-1),(1,1),(-1,1))]
+  else:section=_dress(t+extra,d+cut*.19,width,phase,u)
   ring=[(x+(r+.5*(t+extra)+h)*cos(angle),y+s,z+(rise+.5*(t+extra)+h)*sin(angle)) for h,s in section]
   centre=(x+(r+.5*t)*cos(angle),z+(rise+.5*t)*sin(angle))
   if not j:edge=_perimeter(ring)
@@ -302,7 +491,11 @@ def loft_grain(f,m,rings,shift,cap):
  if tuple(shift)==(0,0):shift=(phase/tau,(phase*1.793)%1)
  # Leave an open mating perimeter exact. Clip convex square edges on the
  # longitudinal cut. Existing moulded sections retain their original stops.
- if cap and p.shape[1] in (4,5):
+ # Short tapered stops lie inside the housing. A separate thin cap
+ # and an extra bevel there can collapse during common displacement.
+ taper=p.shape[1]==4 and len(p)>3 and np.min(np.linalg.norm(np.roll(p,-1,axis=1)-p,axis=2))<.014
+ plain=f.lod or getattr(f,'profile','source')=='game' or taper
+ if cap and not plain and p.shape[1] in (4,5):
   inward=np.roll(p,1,axis=1)-p;forward=np.roll(p,-1,axis=1)-p
   back=np.linalg.norm(inward,axis=2);front=np.linalg.norm(forward,axis=2)
   stop=np.minimum(back,front)
@@ -314,7 +507,7 @@ def loft_grain(f,m,rings,shift,cap):
    cosines=(inward*forward).sum(2)/(back*front)
    if np.max(abs(cosines))<.994:
     p=np.stack((p+inward*(trim/back)[:,:,None],p+forward*(trim/front)[:,:,None]),axis=2).reshape(len(p),-1,3)
- elif cap and p.shape[1]==8:
+ elif cap and not plain and p.shape[1]==8:
   # Change the width of the existing small chamfers along a shaped strake.
   nxt=np.roll(p,-1,axis=1)-p;length=np.linalg.norm(nxt,axis=2)
   if length.min()>.00035:
@@ -325,7 +518,7 @@ def loft_grain(f,m,rings,shift,cap):
    wear=np.minimum(.0008,np.minimum(length,np.roll(length,1,axis=1))*.101)
    p=p+edge*((.63+.355*np.sin(u))*wear/np.linalg.norm(edge,axis=2))[:,:,None]
  if cap:
-  ends='endgrain' if section<.39 and along[-1]>.76*section else m
+  ends='endgrain' if not taper and section<.39 and along[-1]>.76*section else m
   f.face(ends,p[0,::-1],(.5,.5) if ends=='endgrain' else shift)
   f.face(ends,p[-1],(.5,.5) if ends=='endgrain' else shift)
  arc=np.mean(np.linalg.norm(np.roll(p,1,axis=1)-p,axis=2),axis=0)
@@ -367,10 +560,12 @@ def handrail(f,x0,z0,x1,z1,y,m='oak'):
  profile=[(.033,.854),(.038,.858),(.039,.868),(.037,.881),(.034,.889),
           (.034,.894),(.037,.902),(.046,.909),(.050,.915),(.051,.923),
           (.05,.94),(.046,.955),(.038,.964),(.028,.97),(.015,.973)]
+ lean=getattr(f,'profile','source')=='game'
+ if lean:profile=[profile[i] for i in (0,4,8,11,13)]
  profile=[(-.033,.854),*profile,(0.,.975),*[(-w,h) for w,h in reversed(profile[1:])]]
  phase=_phase(f,x0,y,z0,(0,0))
  shift=(phase/tau,(phase*1.793)%1)
- n=max(2,math.ceil(span/.252))
+ n=max(2,math.ceil(span/(1.28 if lean else .252)))
  rings=[]
  for j in range(n+1):
   t=(j+(.142*sin(phase+1.881*j) if j and j<n else 0))/n

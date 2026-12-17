@@ -10,7 +10,7 @@ def area2(uv):
 
 def pack_uv(uv, key):
     """Modify a writable UV view. Move across whole tile repeats before changing shape."""
-    uv -= np.floor(uv.mean(axis=1, keepdims=True))
+    uv -= np.rint(uv.mean(axis=1, keepdims=True))
     area = area2(uv)
     if not np.all(np.isfinite(area)) or (area == 0).any():
         raise ValueError((key, 'invalid source UV area'))

@@ -1,4 +1,5 @@
 """Western quay and lodge dressings. Metres. Front is -Y, sea wall datum is coping."""
+from polish import stud
 from fabric import *
 from fittings import dockbay
 from functools import partial
@@ -55,7 +56,7 @@ def warp_eye(f):
  f.socket('wall',0,0,0)
  f.box('iron',0,-.011,0,.312,.054,.141,.011)
  for x in (-.116,.116):
-  f.beam('bronze',(x,-.022,0),(x,-.061,0),.05,rounds=8)
+  stud(f,'bronze',(x,-.022,0),(x,-.061,0),.05,rounds=8)
  for z in (.062,-.062):f.beam('iron',(0,.065,z),(0,-.157,z),.041,rounds=8)
  f.beam('iron',(0,-.151,.073),(0,-.151,-.071),.047,rounds=8)
  # The inside crown bears against the bar. Forge weld on the lower cheek.

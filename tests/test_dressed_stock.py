@@ -99,6 +99,60 @@ class DressedStock(unittest.TestCase):
         with self.assertRaises(ValueError):
             Fabric('Drip').box('ivory',0,0,1,.71,.14,.065,drip=True)
 
+    def test_exposed_lip_development(self):
+        # Face grain runs across the eased returns. Bound the ratio of
+        # physical lengths represented by each UV basis, in metres.
+        for w,d in ((1.78,.40),(.40,1.78)):
+            with self.subTest(width=w):
+                f=Fabric('Grille')
+                f.box('ivory',0,0,2.646,w,d,.082,.009,True,drip=True,exposed=True)
+                raw=np.vstack([p for p,q,s in f.faces['ivory']])
+                np.testing.assert_allclose(np.abs(raw-[0,0,2.646]).max(0),[w/2,d/2,.041])
+                t=f.pack(META,detail='assembly')['ivory'].reshape(-1,3,8).astype(float)
+                self.assertLess(len(t),3500)
+                p=t[:,:,:3]
+                uv=t[:,:,6:]*META['ivory'][0]
+                self.assertTrue(np.isfinite(t).all())
+                grad=np.linalg.solve(np.diff(uv,axis=1),np.diff(p,axis=1))
+                scale=np.linalg.svd(grad,compute_uv=False)
+                stretch=scale[:,0]/scale[:,1]
+                u,v,z=p.mean(1).T
+                a,b=(u,v) if w>d else (v,-u)
+                near=(abs(a)<.861)&(b<-.158)
+                length=np.linalg.norm(p-np.roll(p,1,axis=1),axis=2).max(1)
+                self.assertGreater(near.sum(),1400)
+                self.assertLess(np.percentile(stretch[near],95),1.28)
+                self.assertLess(np.percentile(length[near],95),.04)
+                self.closed(p)
+
+    def closed(self,p):
+        ids=np.unique(p.reshape(-1,3),axis=0,return_inverse=True)[1].reshape(-1,3)
+        a=ids.astype('i8').ravel()
+        b=np.roll(ids,-1,axis=1).astype('i8').ravel()
+        stride=a.max()+1
+        np.testing.assert_array_equal(np.sort(a*stride+b),np.sort(b*stride+a))
+        self.assertEqual(len(np.unique(a*stride+b)),len(a))
+
+    def test_exposed_returns(self):
+        for dims in ((.218,.263,3.285,.009),(3.2,.381,.144,.016),(1.67,.338,.159,.017)):
+            with self.subTest(dims=dims):
+                f=Fabric('Rebate')
+                g=Fabric('Rebate')
+                params=('freestone',0,0,1.66,*dims,True)
+                f.box(*params,exposed=True)
+                g.box(*params)
+                self.assertEqual(f.hulls,g.hulls)
+                self.assertEqual(f.r.getstate(),g.r.getstate())
+                raw=np.vstack([p for p,q,s in f.faces['freestone']])
+                np.testing.assert_allclose(np.ptp(raw,0),dims[:3])
+                p=f.pack(META,detail='assembly')['freestone'][:,:3].reshape(-1,3,3)
+                self.closed(p)
+                for wet in [True,False]:
+                    far=Fabric('Rebate',1)
+                    far.box(*params,exposed=wet)
+                    if wet:previous=far.pack(META)['freestone']
+                    else:np.testing.assert_array_equal(far.pack(META)['freestone'],previous)
+
     def test_socket_pads(self):
         f = Fabric('SignWall')
         course(f,'freestone',0,0,0,3.2,.381,.144,.016,(.15,.32))

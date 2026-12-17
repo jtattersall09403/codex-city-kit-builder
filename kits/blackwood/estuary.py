@@ -118,9 +118,11 @@ def rope(f):
   def t(k):
    u=k/12
    return (1.465*s+s*.026*sin(2*pi*u),4*u-2,.781-1.033*u*(1-u))
-  count=4 if f.lod else 12
-  for i in range(count):
-   f.beam('cord',t(i*12/count),t((i+1)*12/count),.062,rounds=6)
+  if f.lod:
+   for i in range(4):f.beam('cord',t(i*3),t((i+1)*3),.062,rounds=6)
+  else:
+   from fibre_stock import hawser
+   hawser(f,lambda u:t(u*12),.031)
   f.hit(s*1.465,0,.357,.088,4,.714)
 def terminal(f):
  for s in [-1,1]:

@@ -13,14 +13,15 @@
       "title": "Trace exposed defects to shared constructors",
       "area": "All stock",
       "finding": "A warning may describe a buried bearing, a hard cut or a visible fault.",
-      "next": "Match first hits and measured edge witnesses to operation families. Group repeated uses and retain unmatched cases.",
+      "next": "Check full source and game inventories, including unassigned facets and buried surfaces.",
       "accept": "All placed details have traceable stock, measurements and a disposition for exposed warnings.",
       "requires": [],
       "tested": true,
       "evidence": [
         "FishBed matched all 494,508 sampled pixels in the full and cropped assemblies.",
         "Eight tracing trials preserved geometry, sockets, hulls and random state.",
-        "The 54.71 m² shop floor warning was bedding under tiles. The largest visible core through mortar was seven pixels across."
+        "The 54.71 m² shop floor warning was bedding under tiles. The largest visible core through mortar was seven pixels across.",
+        "Added trace rules for hand-laid pavers, leading, hanging lanterns, cord, creeping stems and broken drums."
       ],
       "links": [
         {
@@ -41,12 +42,13 @@
       "title": "Finish projecting stone, returns and lintels",
       "area": "Masonry",
       "finding": "A broad facet sits under the Company window cap. The first cut leaves an angular upper edge.",
-      "next": "Inspect the second profile and adjoining jamb in grey and colour. Set a cost limit using the full street.",
+      "next": "Test return visibility, cage misses and far mips at both flight ends. Review stone sign pads and drip edges in game geometry.",
       "accept": "No broad diagonal flash or stretched grain at the underside. Keep sign pads and bearings seated at both detail levels.",
       "requires": [],
       "tested": true,
       "evidence": [
-        "First cap trial reduced longest sampled edge from 191 to 53 mm. Six original caps reproduced exactly."
+        "First cap trial reduced longest sampled edge from 191 to 53 mm. Six original caps reproduced exactly.",
+        "Stair trim trial exported and read back 18 NIFs. Across 55 placements near triangles fall from 274,186 to 15,808, with one shape per tread."
       ],
       "links": [
         {
@@ -67,12 +69,13 @@
       "title": "Break up pins and peened studs",
       "area": "Metal",
       "finding": "The shoulder rolls into the shaft now. A diagonal highlight remains across the pressed rose.",
-      "next": "Correct normals or the die profile and check the back seat, bell, bracket and mooring ring.",
+      "next": "Recheck moving highlights, merchant screen stock, thin rings and collar returns in the integrated game profile.",
       "accept": "No diagonal seam under moving light. Closed stock, stable sockets and measured near and far cost.",
       "requires": [],
       "tested": true,
       "evidence": [
-        "Die error fell from 1.64 to 0.286 mm over 442 profiles."
+        "Die error fell from 1.64 to 0.286 mm over 442 profiles.",
+        "442 pressed bosses per profile passed crown chart and split normal tests. Extended shanks seat the SessionBell studs by at least 3.52 mm."
       ],
       "links": [
         {
@@ -93,13 +96,14 @@
       "title": "Check continuous timber knees",
       "area": "Wood",
       "finding": "A tiny shoulder collapses when welded at inspection precision. Five fitted rooms shared it.",
-      "next": "Inspect newly packed knees from both sides, at arm’s length and through the distant transition.",
+      "next": "Check continuous wear on the external brace underside and recheck bearing through the export after the timber shoulder correction.",
       "accept": "No degenerate shoulder, no internal cuts, unchanged support and verified close and distant silhouettes.",
       "requires": [],
       "tested": true,
       "evidence": [
         "Rebuilt five houses and the ring. All six passed route checks and 37 reserved volumes.",
-        "Current grain measurements show zero degenerate faces among all placed near-detail models. Close views still required."
+        "Current grain measurements show zero degenerate faces among all placed near-detail models. Close views still required.",
+        "181 interior knees at both levels closed. Exterior brace to distant silhouette overlap is now 97.4–97.5% at seven times the initial range, maximum one pixel difference."
       ],
       "links": [
         {
@@ -120,12 +124,13 @@
       "title": "Work broad board edges and end grain",
       "area": "Wood",
       "finding": "A long counter edge catches an even highlight. Broad timber still needs across-grain relief.",
-      "next": "Test fitted boards with separate lips, cupping, wear and coherent crosscuts. Apply to rails, worktops, posts and flooring.",
+      "next": "Restore the end bevel and check the lost return under the slab. Repeat the two grazing views.",
       "accept": "Check hand height, low angle and moving highlights in grey and paint. Preserve bearing planes and collision.",
       "requires": [],
       "tested": true,
       "evidence": [
-        "SmithyShop133 comparison D3 shows the uninterrupted counter edge."
+        "SmithyShop133 comparison D3 shows the uninterrupted counter edge.",
+        "The counter approached the master in grain but lost the eased end in the lean profile. The close worktop trial reduced 5,094 triangles to 300."
       ],
       "links": [
         {
@@ -137,7 +142,25 @@
           "href": "materials.html"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "score": 72,
+        "reviewer": "Codex physical review 138",
+        "result": "more physical work",
+        "scope": "baa6520db8a837464481dc8bb51bab88e3ec6b737fa524a7aa08cde7099fa9e2",
+        "inputs": {
+          "src/worked.py": "9405b5592c9c405273ddf4f46fe7e428f22a361bdc57a43466781d0b87c37e23",
+          "src/relief.py": "bd8655f2030e9909dcbd617df75d59961d08bd4ead921e3c633b652e788ab31a"
+        },
+        "evidence": {
+          "Review/Physical/L1-05/shop138.jpg": "5533b5473f522324abaae7f528515ecc8e8704a6e5769e4b08560b188378efc2",
+          "Review/Physical/L1-05/tests.log": "98a627479d01bfa05654f01605b55e3575e0034cb051dc76e108c6b68a03dbef"
+        },
+        "majorOpen": true,
+        "comparison": "Close counter grain holds up in diffuse light. A hard game shoulder replaces the eased corner in the grey pair. The end needs new stations.",
+        "remaining": "Restore the end bevel and check the lost return under the slab. Repeat the two grazing views.",
+        "measurement": "The counter approached the master in grain but lost the eased end in the lean profile. The close worktop trial reduced 5,094 triangles to 300."
+      }
     },
     {
       "id": "L1-06",
@@ -146,12 +169,13 @@
       "title": "Calibrate warm and grey wood",
       "area": "Wood",
       "finding": "Warm oak is the ordinary finish. Silvering is limited to the exposed davit and sister pile.",
-      "next": "Check end-grain orientation, density, tone and local dirt in context and at distance.",
+      "next": "Reassess clarity of compressed side grain and grey crosscuts after the revised worktop profile.",
       "accept": "Warm stock remains default. Only deliberately selected end cuts turn grey. No sheen or blurred grain through compressed mips.",
       "requires": [],
       "tested": true,
       "evidence": [
-        "Finish selection tests cover ordinary oak, silvered stock and independent crosscuts."
+        "Finish selection tests cover ordinary oak, silvered stock and independent crosscuts.",
+        "Matching the end-grain origin raised close to distant cap correlation from 0.063 to 0.833 over 10,927 common pixels."
       ],
       "links": [
         {
@@ -168,12 +192,13 @@
       "title": "Bed iron fittings in graded stone",
       "area": "Ground contact",
       "finding": "Fish court has a sawtooth lip and a pale bank under the drain.",
-      "next": "Check revised earth skirt and damp seam across the five compact fittings, including steep grade.",
+      "next": "Improve the round rebate in grazing light. Verify revised profile against all support triangles.",
       "accept": "A continuous buried seat, no floating edge and no projecting trip lip above the fitting allowance.",
       "requires": [],
       "tested": true,
       "evidence": [
-        "113 contact probes across the compact fixtures. New skirt still needs matched visual retest."
+        "113 contact probes across the compact fixtures. New skirt still needs matched visual retest.",
+        "All 114 trial seats tested at both levels. Minimum measured skirt burial was 5.16 mm near and 5.39 mm distant."
       ],
       "links": [
         {
@@ -194,12 +219,13 @@
       "title": "Vary kerb and channel stone",
       "area": "Street stone",
       "finding": "The former gutter was a single unbroken strip. The replacement has mitred cuts and hollowed setts.",
-      "next": "Inspect turns and extruded end cuts in an assembled street. Trace contact shadow and the highest step.",
+      "next": "Trace remaining junctions, then review contact and variations at turns with plated fittings.",
       "accept": "No holes, reversed stones or identical pitches. Clear nearby fittings and check every turn against collision.",
       "requires": [],
       "tested": true,
       "evidence": [
-        "8,429 stone advances checked. 125 fixtures clear. 2,100 support transforms unchanged."
+        "8,429 stone advances checked. 125 fixtures clear. 2,100 support transforms unchanged.",
+        "The cross-section test isolated misses at wash and sett boundaries. The first buried mortar trial closed 60 of 68."
       ],
       "links": [
         {
@@ -220,12 +246,13 @@
       "title": "Separate wet crowns from drained paving",
       "area": "Surface finish",
       "finding": "Road and walk gave nearly the same matte response.",
-      "next": "Check the wet film after packing and under alternate sky and lamp conditions.",
+      "next": "Inspect broken reflections under low light, and test whether joint support corrections alter drainage.",
       "accept": "Broken highlights follow actual reflections. Joints and raised walks drain. No game shader glare.",
       "requires": [],
       "tested": true,
       "evidence": [
-        "Fixed-camera road p99 rose from 105 to 138 with median 61 to 64. Two 4K roughness maps rebaked."
+        "Fixed-camera road p99 rose from 105 to 138 with median 61 to 64. Two 4K roughness maps rebaked.",
+        "The 4096-square web roughness copy matches the source. Packed game specular alpha medians were 192 on sett crowns and 89 in joints."
       ],
       "links": [
         {
@@ -246,12 +273,13 @@
       "title": "Fit individual fired tiles and flags",
       "area": "Floors",
       "finding": "Smithy tiles have nearly identical joints and an unnaturally clean aisle.",
-      "next": "Carry settled flags into tiled fields with staggered margins, local wear and chipped clay edges.",
+      "next": "Compare the resampled crown and the game tessellation at grazing angles. Keep the bed, level collision and authored soldier edge.",
       "accept": "Preserve pads, drains and level walking support. Check low and grazing views at transitions.",
       "requires": [],
       "tested": true,
       "evidence": [
-        "SmithyShop133 A3 to C3 showed the rigid shoulder. Splayed return tests already cover houses and baths."
+        "SmithyShop133 A3 to C3 showed the rigid shoulder. Splayed return tests already cover houses and baths.",
+        "Staggered tiles tested over 739,200 height samples. A radial star on broad tiles was visible in the first relief plot."
       ],
       "links": [
         {
@@ -263,7 +291,25 @@
           "href": "materials.html"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "score": 68,
+        "reviewer": "Codex physical review 138",
+        "result": "more physical work",
+        "scope": "7cd06d2fe8b151c0d7803a1407ae260fe20fe4633d0ba6bbff6cabd31e9e9253",
+        "inputs": {
+          "src/pavers.py": "b2e5676221aea4dbd38a2e4071e3a3d965cf4d5bec14fd2c7774a8dcfc961afc",
+          "src/smithy.py": "8a039b9efb9799453111519503f0afdd23c534c9a659cbf86ee6ffe0b518751e"
+        },
+        "evidence": {
+          "Review/Physical/L1-10/field138.jpg": "239e77488da653b47353c40f08808d6d3929202cb6053407a14ff949e4f7a25d",
+          "Review/Physical/L1-10/pavers138.jpg": "35aa56e401c56844f1fd9dd12b31a2f8a81aeb5b8833b57a03137a5c43c40f07"
+        },
+        "majorOpen": true,
+        "comparison": "The top-right face has a radial pattern in the initial height field. The new master reduces this. The smaller mesh still has a triangular depression that needs correction before handoff.",
+        "remaining": "Compare the resampled crown and the game tessellation at grazing angles. Keep the bed, level collision and authored soldier edge.",
+        "measurement": "Staggered tiles tested over 739,200 height samples. A radial star on broad tiles was visible in the first relief plot."
+      }
     },
     {
       "id": "L1-11",
@@ -272,12 +318,13 @@
       "title": "Separate dirt from wear and moisture",
       "area": "All materials",
       "finding": "Local soot, wash lines, paving fields and locale presets are available.",
-      "next": "Compare off, authored and strong settings under identical light on each material and check overlapping marks.",
+      "next": "Integrate the separate strength control for render and export. Repeat the NIF check and inspect seam continuity under side light.",
       "accept": "No seams or double deposits. Verify exported colour data, glass exclusions and lumen-independent controls.",
       "requires": [],
       "tested": true,
       "evidence": [
-        "44 responses and 61 room shells resolved. Seam and source tests passed."
+        "44 responses and 61 room shells resolved. Seam and source tests passed.",
+        "All 44 substrate responses compared at three strengths under identical light. 93,990 pairs on 195 lane and yard joins had zero colour difference. NIF trial readback matched colour bytes at both detail levels."
       ],
       "links": [
         {
@@ -298,14 +345,15 @@
       "title": "Check paint, UVs, mipmaps and normal detail",
       "area": "All materials",
       "finding": "Native resolution alone cannot establish detail at arm’s length.",
-      "next": "Check the WatchCellar votive mounting at Niche for 2x stretch. Compare texture streaming and grazing surfaces against native maps.",
+      "next": "Reinspect stretched votive and fissure charts. Inspect compressed mips during camera movement.",
       "accept": "Inspect all source channels, browser copies and game mips. Repair stretched charts and verify at several distances.",
       "requires": [],
       "tested": true,
       "evidence": [
         "132 native source and browser maps verified across 44 materials.",
         "A low mipped width on cold browser loads was reproduced. In ten samples, the web colour conversion was not the main source of blur.",
-        "Native source and browser pairs passed for 132 maps after the surface update. Visible detail needs independent examination."
+        "Native source and browser pairs passed for 132 maps after the surface update. Visible detail needs independent examination.",
+        "Across 40,620,063 exterior corners, UV rounding reduced native texel RMS from 0.351 to 0.180. The BC3 alpha error fell from 3.332 to 0.984 over 939,292 blocks with unchanged normal colour bits."
       ],
       "links": [
         {
@@ -324,11 +372,13 @@
       "title": "Inspect thatch, cordage, cloth and climbing growth",
       "area": "Fibre",
       "finding": "Merged shadows can conceal flat strands and repeated fronds.",
-      "next": "Check ridges, eaves, lashings, hems and attachments under glancing light.",
+      "next": "Refine hanging growth and recover the reed roof geometry budget without reducing eave coverage.",
       "accept": "Irregular silhouette and working joints at contact and distance. No detached strands or excessive alpha cost.",
       "requires": [],
-      "tested": false,
-      "evidence": [],
+      "tested": true,
+      "evidence": [
+        "455 leaves landed on stems. The thatch comparison retained the hem but some growth bends read as straight segments."
+      ],
       "links": [
         {
           "label": "Material register",
@@ -344,11 +394,13 @@
       "title": "Inspect glass, light fittings and hard fired stock",
       "area": "Glass and ceramic",
       "finding": "Several glazing and kiln surfaces still need dedicated close views.",
-      "next": "Check lead cames, panes, lantern rims, ceramic fractures and reflected highlights.",
+      "next": "Confirm the turned foot in the updated lit pass. Check reflector falloff, leading, glazing and fired ceramic fragments.",
       "accept": "All distinct profiles hold up under grey and finished inspection and in exported lighting.",
       "requires": [],
-      "tested": false,
-      "evidence": [],
+      "tested": true,
+      "evidence": [
+        "Game lamp trial restored the turned foot after close comparison. The wall lamp now costs 1,764 near and 344 far with three batches."
+      ],
       "links": [
         {
           "label": "Material register",
@@ -364,12 +416,13 @@
       "title": "Erode weathered and broken stone",
       "area": "Ruins",
       "finding": "The plaza stump and broken archivolts still read as regular cuts.",
-      "next": "Work fracture planes, mineral stains and edge loss by exposure and construction era.",
+      "next": "Resolve largest outliers, inspect the broad drum chord error, and check cellar bearings and natural weathering.",
       "accept": "No regular sawtooth breaks, accidental holes or false contact shadows in ruins and cellar feet.",
       "requires": [],
       "tested": true,
       "evidence": [
-        "WhiteStone and LostCourt close views show regular broken profiles."
+        "WhiteStone and LostCourt close views show regular broken profiles.",
+        "Fissure charts reduced worst game stretch from 16.11 to 7.10 without changing positions or normals."
       ],
       "links": [
         {
@@ -390,7 +443,7 @@
       "title": "Complete physical evidence for all stock",
       "area": "Physical acceptance",
       "finding": "Geometry, material and visual evidence are separate. No family has final signoff.",
-      "next": "Collect grey, finished, grazing and underside views, compare at multiple distances, then verify repeated fitting.",
+      "next": "Bind stock and evidence to the same game build. Check shape visibility, light overlap, collision cost and texture residency independently.",
       "accept": "Every exposed construction variant has current evidence and each exception has a documented reason.",
       "requires": [
         "L1-01",
@@ -410,8 +463,10 @@
         "L1-15",
         "L1-17"
       ],
-      "tested": false,
-      "evidence": [],
+      "tested": true,
+      "evidence": [
+        "The earlier SE exterior snapshot has 14,281 near shapes, 19,240,026 visual triangles, 109,884 collision triangles and 528 MiB of unique compressed mip chains."
+      ],
       "links": [
         {
           "label": "Material register",
@@ -1367,13 +1422,14 @@
       "title": "Recover timber detail in the explorer",
       "area": "Texture streaming",
       "finding": "Per-channel sizes are installed in the live material table. The map planner still needs a cold and warm recheck.",
-      "next": "Send verified per-channel widths into the first allocation. Confirm refinements in the live browser.",
+      "next": "Repeat under oblique views and sustained camera movement, checking residency and the transition to the next mip.",
       "accept": "All warm and cold plans match without a duplicate request. Check real GPU uploads and visual detail.",
       "requires": [],
       "tested": true,
       "evidence": [
         "All 64 simulated load plans match with width metadata.",
-        "Per-channel sizes are installed in the live material table. The map planner still needs a cold and warm recheck."
+        "Per-channel sizes are installed in the live material table. The map planner still needs a cold and warm recheck.",
+        "Four real WebGL views. All 117 changed maps uploaded once and unchanged warm requests triggered zero extra uploads. Near warm and weathered oak reached 2048 on colour, normal and roughness."
       ],
       "links": [
         {
@@ -1385,7 +1441,32 @@
           "href": "materials.html"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "score": 90,
+        "reviewer": "Codex physical review 138",
+        "result": "stage readiness",
+        "scope": "3e4931878dbe7cfbce657ce37ace3e442ae0fee6b1442e9e92ec49126eeb0e02",
+        "inputs": {
+          "atlas/texture-stream.js": "ab4c4ef8915ec2ad504d7f5ada7708031b25d49ed71bdb93c21634306f868cbe",
+          "atlas/main.js": "0a47ea9f5c0106044e2267333a106475e6cd64d6d715e2d91b3fcd55333cb809",
+          "atlas/room-explorer.js": "2fa8629c65eb4b08012a516c3a1a217ef80d3c6022cbb94cabe937450e1fa7bf",
+          "atlas/oak.webp": "4f95a6273992d855ed113f172e9c6b5dec6dba645ab8f19f0506e5ce053f7ce1",
+          "atlas/oak_n.webp": "ada95ddcee723387d63af49c107544191fbba6ab22aed8a1da7350b4849611a3",
+          "atlas/oak_r.webp": "ae6978b96e7e80d6523206bc0720032399103780497b6b4df6b808d7bfb57cdd",
+          "atlas/greyoak.webp": "fd447f21f5125bf3aab4f9f36e0bd79dfef7925c32b4c7c00930d0f84a4d12d2",
+          "atlas/greyoak_n.webp": "e01a2b03e722cf7193e7f49d60a435e35e55e35e6a3ddd5fa43e3662ee96798b",
+          "atlas/greyoak_r.webp": "d83caed499d294bbcf82264a998ea558915814108a9bd7e65ff7040545278b99"
+        },
+        "evidence": {
+          "Review/Physical/L1-17/stream138.jpg": "5fec1bcf40df19e7fbd6c5163a2a0eef1eea59c7404d5a5cdc75b0c682c77007",
+          "Review/Physical/L1-17/ref-closer.json": "4eb16d0eca937cd8a7db9ec42662ba5e3151a19b4de1ec00375c3837dc22fce8"
+        },
+        "majorOpen": false,
+        "comparison": "In the shop the boards remain distinct. Knots and longitudinal grain resolve on the close post, including the silvered pile under its ropes. The intermediate view loses a little fibre contrast. Inspect the next streaming transition.",
+        "remaining": "Repeat under oblique views and sustained camera movement, checking residency and the transition to the next mip.",
+        "measurement": "Four real WebGL views. All 117 changed maps uploaded once and unchanged warm requests triggered zero extra uploads. Near warm and weathered oak reached 2048 on colour, normal and roughness."
+      }
     },
     {
       "id": "L2-12",

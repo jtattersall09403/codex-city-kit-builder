@@ -1,0 +1,229 @@
+"""Formed fibre stock. Metres. Constructors consume no host random draws.
+Hosts retain collision, anchors and a separate distant silhouette.
+"""
+from math import tau, pi, sin, cos, ceil
+import numpy as np
+
+
+def master(f):
+    return getattr(f,'profile','source')!='game'
+
+
+def _unit(v):
+    n=np.linalg.norm(v)
+    if n<1e-8:raise ValueError('coincident fibre stations')
+    return v/n
+
+
+def strand(f,path,radius,*,mat='cord',ends=1.,sides=9,lay=0):
+    """Taper a continuous shoot or lay a hawser along measured stations.
+    A transported cross-section keeps the rectangular seam off bend joints.
+    lay is axial travel per full turn of one of three yarns, in metres.
+    """
+    path=np.asarray(path,dtype=float)
+    if len(path)<2 or radius<=0 or ends<=0 or sides<3:raise ValueError('invalid strand')
+    spans=np.linalg.norm(np.diff(path,axis=0),axis=1)
+    if np.min(spans)<1.e-7:raise ValueError('collapsed span')
+    distance=np.r_[0,np.cumsum(spans)]
+    tangents=np.diff(path,axis=0)/spans[:,None]
+    up=np.array([0.,0.,1.] if abs(tangents[0,2])<.9 else [1.,0.,0.])
+    rings=[]
+    for i,(p,h) in enumerate(zip(path,distance)):
+        t=_unit(tangents[max(0,i-1)]+tangents[min(i,len(tangents)-1)])
+        up=_unit(up-t*(up@t))
+        across=np.cross(t,up)
+        r=radius*(1+(ends-1)*h/distance[-1])
+        row=[]
+        for k in range(sides):
+            a=tau*k/sides
+            # Rotation is divided between the grid and radius so the cord
+            # furrows continue through ring joins without a twisting UV cut.
+            d=.923+.078*cos(3*a+3*tau*h/lay) if lay else 1.
+            row.append(p+(up*cos(a)+across*sin(a))*r*d)
+        rings.append(row)
+    circumference=3*.471/7 if lay else tau*radius
+    freq=3*.471/(15*lay) if lay else 1.
+    for j,(a,b) in enumerate(zip(rings,rings[1:])):
+        u0,u1=distance[j:j+2]*freq
+        for k in range(sides):
+            w0,w1=(k-1)*circumference/sides,k*circumference/sides
+            f.face(mat,[a[k-1],a[k],b[k],b[k-1]],
+                   uv=[(w0,u0),(w1,u0),(w1,u1),(w0,u1)])
+    f.face(mat,rings[0][::-1])
+    f.face(mat,rings[-1])
+
+
+def hawser(f,point,radius):
+    """Sample existing anchor catenary without joints or hidden member caps."""
+    span=sum(np.linalg.norm(np.subtract(point(t+.125),point(t))) for t in np.arange(0,1,.125))
+    lay=7.6*radius
+    if not master(f):
+        # Continuous silhouette and seam. The existing tangent map carries
+        # the smaller strands at game distance, without internal sleeves.
+        count=ceil(span/.159)
+        return strand(f,[point(i/count) for i in range(count+1)],radius,sides=10)
+    count=ceil(12*span/lay)
+    strand(f,[point(i/count) for i in range(count+1)],radius,lay=lay,sides=9)
+
+
+def blade(f,m,side,size,phase,*,broad):
+    """Closed leaf. Progress from petiole to tip along a curved midrib.
+    The two lobes fold back on the axis, with a smaller rib below.
+    """
+    s=size
+    wide=1. if broad else (1.039 if master(f) else 1.285)
+    depth=.69+.19*cos(phase*1.74)
+    length=(1.67 if broad else 2.241)*(.95+.118*sin(phase))
+    twist=.34*sin(phase*1.827)
+    def pt(t,u,belly):
+        width=wide*u
+        x=1.375*t**.731+.123*sin(pi*t)+.76*width
+        z=length*t**1.38-.608*width
+        y=depth*(t+.29*sin(t*pi))+belly+twist*width*t+u*u*.123
+        return (side*x*s,-y*s,-z*s)
+    root=pt(0,0,0)
+    tip=pt(1,0,-.052*cos(phase))
+    # Shallow channels beside a raised central ridge. Edge points join
+    # both faces directly. Leaf thickness is greatest at the shoulder.
+    rows=[]
+    lobes=((.224,.407),(.384,.548),(.499,.443),(.63,.544),(.80,.27))
+    full=master(f)
+    stations=lobes if broad else ((.27,.437),(.496,.517),(.737,.344))
+    if not full:
+        stations=((.315,.548),(.625,.516)) if broad else ((.453,.681),)
+    for t,w in stations:
+        w*=1+.091*cos(phase+7*t)
+        offset=.127*sin(phase+t*6)
+        rows.append([pt(t,-w*(1-offset),-.057),
+                     pt(t,0,.11+.028*sin(pi*t)),
+                     pt(t,w*(1+offset),-.073),
+                     pt(t,0,.069+.019*sin(pi*t))])
+    if not full:
+        # Close to a tapered wedge with a broad underside. A single spine
+        # keeps the folded silhouette with six or twelve faces per leaf.
+        rows=[row[:3] for row in rows]
+    shift=(phase%1,(phase*1.887)%1)
+    # Local x-z slope makes +length cross +width face the viewer for
+    # side +1. Close both faces consistently around the midrib.
+    def emit(p):
+        f.face(m,p[::-side],shift)
+    for j in range(len(rows[0])):
+        emit([root,rows[0][j],rows[0][j-1]])
+        for a,b in zip(rows,rows[1:]):
+            emit([a[j-1],a[j],b[j],b[j-1]])
+        emit([rows[-1][j-1],rows[-1][j],tip])
+
+
+def vine(f,points,diameter):
+    """Taper only after entering the host. Foliage lands on actual nodes."""
+    # Bury the terminal petiole in the tip. A flat cap exactly at the
+    # final node loses contact at sub-millimetre packing tolerances.
+    points=np.asarray(points,float).copy()
+    points[-1]+=.39*diameter*_unit(points[-1]-points[-2])
+    strand(f,points,.5*diameter,mat='moss',ends=.366,sides=5 if master(f) else 3)
+
+
+def skin(f,rows,mat):
+    """Two faces of a bent mat or cloth joined at selvages and turned hem.
+    Each point stores outer, inner and developed UV coordinates. Index the
+    grid across the roll first, then along it. mat(i,j) picks each panel.
+    """
+    def panel(pts,m,back):
+        seq=pts[::-1] if back else pts
+        f.face(m,[p[back] for p in seq],uv=[p[2] for p in seq])
+    def end(a,b,m):
+        length=np.linalg.norm(np.subtract(a[0],b[0]))
+        h=np.linalg.norm(np.subtract(a[0],a[1]))
+        f.face(m,[b[0],a[0],a[1],b[1]],uv=[(length,0),(0,0),(0,h),(length,h)])
+    for i,(a,b) in enumerate(zip(rows,rows[1:])):
+        for j in range(len(a)-1):
+            m=mat(i,j)
+            p=[a[j],a[j+1],b[j+1],b[j]]
+            for k in (0,1):panel(p,m,k)
+            if i==0:end(p[0],p[1],m)
+            if i==len(rows)-2:end(p[2],p[3],m)
+            if j==0:end(p[3],p[0],m)
+            if j==len(a)-2:end(p[1],p[2],m)
+
+
+def striped(f,count,width,wall,bar):
+    """Tension a sewn strip between transverse rollers. Last rows roll
+    over the outboard spar and fall free. The facing doubles at the hem.
+    """
+    rows=[]
+    full=master(f)
+    steps=8 if full else 4
+    for i in range(count*steps+1):
+        u=i/steps
+        x=width*(u-count/2)
+        crease=.5-.5*cos(tau*u)
+        pull=.42+.27*cos(1.67*u)+.23*sin(4.83*u)
+        p=[]
+        # Head attachment and line of contact over the timber stay fixed.
+        spans=12 if full else 6
+        for j in range(spans+1):
+            t=j/spans
+            y=(1-t)*wall[0]+t*bar[0]
+            z=(1-t)*wall[1]+t*bar[1]
+            z-=sin(pi*t)*(.146+.028*pull+.022*crease+.006*sin(7*t+8.96*u))
+            z+=.0023*cos(tau*u)
+            p.append(((x,y,z),(x,y+.0015,z-.0042),(x,1.297*t)))
+        turns=5 if full else 3
+        for j in range(1,turns+1):
+            a=j*pi/(2*turns)
+            y=bar[0]-.046*sin(a)
+            z=bar[1]-.046*(1-cos(a))+.0023*cos(tau*u)
+            p.append(((x,y,z),(x,y+.0042*sin(a),z-.0042*cos(a)),(x,1.297+.046*a)))
+        for j,t in enumerate((.21,.57,.83,.916,.976,1) if full else (.86,1)):
+            drop=.083+.047*crease**.69+.013*pull
+            y=bar[0]-.046-(.008+.013*sin(tau*u+.393*t)+.009*sin(u*4.6))*t
+            z=bar[1]-.046-t*drop+.0023*cos(tau*u)
+            y-=.004 if j in (3,4) else 0
+            p.append(((x,y,z),(x,y+(.007 if j>=3 else .0042),z),(x,1.297+.046*pi/2+t*drop)))
+        rows.append(p)
+    skin(f,rows,lambda i,j:'straw' if i//steps%2 else 'madder')
+
+
+def bent_mat(f,x0,x1,centre,height,reach,hoops):
+    """Reed sheaves bent over a semicircular roof, sewn across the roll.
+    The stalks run lengthwise, and two laid seizings hold each terminal.
+    """
+    def point(x,t,r):
+        a=pi*t
+        return (x,(reach+r)*cos(a),centre+(height+r)*sin(a))
+    rows=[]
+    full=master(f)
+    n=ceil((x1-x0)/(.175 if full else .38))
+    steps=72 if full else 38
+    for i in range(n+1):
+        p=[]
+        for j in range(steps+1):
+            t=j/steps
+            x=x0+(x1-x0)*i/n
+            if i==0 or i==n:x+=.017*sin(57*t+.21*i)+.009*cos(166*t)
+            crest=.014*sin(12*pi*t+.053*i)+.008*cos(82*pi*t+.22*i)
+            r=.041+crest+.004*sin(2.6*i+17*t)
+            p.append((point(x,t,r+.028),point(x,t,r-.014),(t*2.423,x)))
+        rows.append(p)
+    skin(f,rows,lambda i,j:'rush')
+    count=57 if full else 15
+    for j in range(count):
+        t=(j+.45)/count
+        path=[]
+        for i in range(n+1):
+            x=x0+(x1-x0)*i/n
+            if i==0 or i==n:x+=.022*cos(j*1.78+i)+.012*sin(j*3.73)
+            r=.068+.014*sin(12*pi*t+.053*i)+.007*cos(82*pi*t+.22*i)
+            path.append(point(x,t+.0014*sin(i*1.27+j),r))
+        strand(f,path,.009+.003*sin(j*13.6),mat='rush',sides=5 if full else 3)
+    for x in hoops:
+        for shift in (-.018,.018):
+            arc=[point(x+shift,t,.08+.014*sin(12*pi*t+.053*(x-x0)*n/(x1-x0))) for t in np.linspace(0,1,51 if full else 24)]
+            def hook(sign):
+                # Tuck below the rail and turn back inside the end post.
+                y=sign*reach
+                return [(x+shift,y+sign*d,centre+z) for d,z in
+                        [(-.039,.016),(-.071,-.057),(-.051,-.112),
+                         (.013,-.129),(.061,-.103),(.08,-.054)]]
+            path=hook(1)+arc+hook(-1)[::-1]
+            strand(f,path,.02,sides=8 if full else 6)

@@ -100,16 +100,21 @@ def boss(f,x,y,z,r,metal='bronze'):
    # The corners turn faster than the die flats. Price the largest ring
    # once, then use matching stations down to the narrower struck crown.
    from polish import die_outline
-   section=die_outline(section,.00028/1.12)
+   game=getattr(f,'profile','source')=='game'
+   section=die_outline(section,(.000412 if game else .00028)/1.12)
   rings=[]
-  for h,w in ([(-.16,1.09),(.57,.75)] if f.lod else [(-.16,1.09),(.13,1.12),(.25,1.01),(.59,.79),(.85,.27)]):
+  for h,w in ([(-.16,1.09)] if f.lod else [(-.16,1.11),(.13,1.12),(.355,1.024),(.635,.767),(.872,.346)]):
    rings.append([(u*w+r*.084*h,v*w,r*h) for u,v in section])
-  f.loft(metal,rings,cap=False)
   if not f.lod:
-   for p,q in zip(rings[0],rings[0][1:]+rings[0][:1]):
-    f.face(metal,[q,p,(0,0,-.16*r)])
-  for p,q in zip(rings[-1],rings[-1][1:]+rings[-1][:1]):
-   f.face(metal,[p,q,(.102*r,0,r*(.61 if f.lod else .926))])
+   from polish import die_face
+   return die_face(f,metal,rings,(.102*r,0,.926*r))
+  # At distant range the entire rolled crown is sub-pixel. Keep all
+  # eight silhouette stations, the offset tip and a closed bearing.
+  seat=rings[0]
+  f.face(metal,seat[::-1])
+  for i,p in enumerate(seat):
+   tri=[seat[i-1],p,(.102*r,0,.61*r)]
+   f.face(metal,tri,uv=[(u*1.12,v*1.12) for u,v,h in tri])
 def emblem(f,name):
  import shapely as sh
  design=shape(name)

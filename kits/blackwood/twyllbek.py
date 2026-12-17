@@ -9,6 +9,13 @@ def shaft(f,m,x,y,profile,n=8):
  f.loft(m,[[(x+r*cos((i+.5)*tau/n),y+r*sin((i+.5)*tau/n),z) for i in range(n)] for z,r in profile])
 
 def crownstone(f,x,y,z,w,d,h,rng):
+ if min(w,d)>.18:
+  from fracture import head
+  # Keep the same RNG advancement as the small fragment stock below.
+  phase=rng.random()*tau
+  for _ in range(23):rng.random()
+  with f.at(x,y,z):head(f,'ivory','ivory',w,d,h,phase=phase)
+  return
  # Riven cap. Cut a broken section all the way through the uppermost course.
  base=[(-.45,-.5),(.23,-.5),(.5,-.39),(.5,.285),(.43,.5),(-.32,.5),(-.5,.35),(-.5,-.33)]
  heights=[z+h*rng.uniform(.28,1.08) for p in base]

@@ -14,15 +14,22 @@ def eligible(m, w, d, h):
             and length >= max(.48, 2.12 * breadth, 3.25 * h))
 
 
-def course(f, m, x, y, z, w, d, h, bevel, shift, *, drip=False):
+def course(f, m, x, y, z, w, d, h, bevel, shift, *, drip=False, exposed=False):
     """A closed stringcourse. The local length can follow either plan axis.
 
     The end beds, lower centreline and crown centreline retain the authored
     dimensions at source. The normal welded material relief follows as usual.
-    A constant developed section keeps grain continuous across the arrises.
+    The standard member uses a single developed section along the stock.
     On an exposed cap request drip=True for a cut under the -Y nose
     (+X for a long Y-axis block). Omit on flat bearing stock.
+
+    Exposed members use a separate hand-distance profile with developed
+    texture coordinates measured along every cut. A vertical stone uses
+    its full height as the axis and keeps the local -Y face forward.
     """
+    upright = exposed and h > max(w,d)
+    if upright:
+        w,h = h,w
     if f.lod or not eligible(m, w, d, h):
         return False
     along_y = d > w
@@ -34,26 +41,40 @@ def course(f, m, x, y, z, w, d, h, bevel, shift, *, drip=False):
     a, b, c = f.org + f.R @ [x, y, z]
     seed = (a*7.351 + b*19.63 + c*31.977 + shift[0]*3.78 + shift[1]*4.15) % (2*pi)
     def point(t, u, v):
+        if upright:return (x-v, y+u, z+t)
         return (x-u, y+t, z+v) if along_y else (x+t, y+u, z+v)
 
     # Shorter stations pick out a broken lip between the longer tool runs.
     allowance = radius * .68
-    n = max(8, ceil((length-2*allowance)/.032))
+    pitch = .020 if drip and exposed else .124 if upright else .032
+    n = max(8, ceil((length-2*allowance)/pitch))
+    game = getattr(f,'profile','source')=='game'
+    if game:
+        n=max(2,ceil(length/(.44 if exposed else .79)))
     corners = ((-1, -1), (1, -1), (1, 1), (-1, 1))
     # Leave a bearing behind the deepest possible broken lip.
     if drip and B < max(.08,6.8*radius):
         raise ValueError('drip requires a broader cap')
     tracks = None
-    for j in range(-1, n+2):
+    stations = (-1,-.5,*range(n+1),n+.5,n+1) if exposed and not upright and not game else range(-1,n+2)
+    for j in stations:
         end = j in (-1, n+1)
         s = (j + (.127*sin(j*2.39+seed) if 0 < j < n else 0)) / n
         t = (-half if j < 0 else half) if end else (length-2*allowance)*(s-.5)
+        # Tangent step before each exposed end bed. The cap plane and its
+        # clearance remain at the original station.
+        eased = j in (-.5,n+.5)
+        offset = allowance if end else 0.
+        if eased:
+            offset=allowance*(1-2**-.5)
+            t=offset-half if j<0 else half-offset
         arm = min(1., max(0., min(s, 1-s)*length/.094))
         # Leave a flat pad at either eighth point on long courses. Wall
         # fittings and iron socket plates seat against this part of the face.
         pad = min(1., max(0., (abs(abs(t)-length*.375)-.154)/.091)) if length>=2.8 else 1.
         edge = []
         dense = set()
+        medium = set()
         for k, (p, q) in enumerate(corners):
             phase = seed + k*2.127
             # A wandering broad cut, shorter strokes and occasional spalls.
@@ -64,24 +85,35 @@ def course(f, m, x, y, z, w, d, h, bevel, shift, *, drip=False):
             chip = min(1., 2.2*scar) * arm
             # The upper weather edge suffers more loss than the lower bed.
             loss = (1. if q > 0 else .67)*chip
+            if exposed and not upright and k in (0,3):
+                # Reserve heavy chips for the projecting lip. Light wear
+                # along the back of the crown keeps its raised land intact.
+                tool *= .59
+                loss *= .185 if k == 3 else .75
             depth = radius * (1.08+arm*(.23*slow+.21*tool)+.94*loss)
             width = radius * (1.11+arm*(.27*tool-.17*slow)+1.30*loss)
-            inset = allowance if end else arm*radius*pad*(.135+.085*tool+.039*slow+.75*loss)
-            drop = allowance if end else arm*radius*(.092-.051*tool+.035*slow+.34*loss)
+            inset = offset if end or eased else arm*radius*pad*(.135+.085*tool+.039*slow+.75*loss)
+            drop = offset if end or eased else arm*radius*(.092-.051*tool+.035*slow+.34*loss)
             if pad<1:
                 depth = min(depth, H*(.324+.42*pad))
             # Two facets carry the highlight around the lip. Drift the tangent
             # point towards the fresh exposed fracture at an isolated chip.
             miter = .286 + arm*.042*sin(39.5*t+phase) + .128*loss
             contour = [(0., depth), (miter*width, miter*depth), (width, 0.)]
-            if k == 0 and drip:
-                # Keep consecutive turns small enough to share a highlight
-                # around the lower quarter. Retain the fractured shoulders.
+            if k == 0 and drip and not exposed:
                 knee = .5*miter
                 arc = .49+.088*loss
                 contour = [(0.,depth), (knee*width,arc*depth),
                            (arc*width,knee*depth), (width,0.)]
-            if k in (0,3) or along_y:
+            if k in (0,3) and exposed and not upright:
+                # Blend the front shoulder into the flat with a continuous
+                # tangent. The measured radius still varies with the chip.
+                count = 4 if k == 3 and drip else 3
+                contour=[(width*(1-cos(i*pi/(2*count))), depth*(1-sin(i*pi/(2*count)))) for i in range(count+1)]
+            if game:
+                if not exposed or k in (1,2):contour=[contour[0],contour[-1]]
+                else:contour=[contour[0],contour[len(contour)//2],contour[-1]]
+            if k in (0,3) or (along_y and not exposed):
                 dense.update(range(len(edge),len(edge)+len(contour)))
             for du, dv in (contour if p*q>0 else reversed(contour)):
                 edge.append((p*(B-inset-du), q*(H-drop-dv)))
@@ -96,16 +128,34 @@ def course(f, m, x, y, z, w, d, h, bevel, shift, *, drip=False):
                 edge.extend([(-B+throat,
                               -H+drop+arm*depth_cut*(1+.17*slow)),
                              (-B+land,
-                              -H+(allowance if end else arm*radius*(.088+.074*tool)))])
-            if k in (2,3) or along_y or (k == 0 and not drip):
+                              -H+(offset if end or eased else arm*radius*(.088+.074*tool)))])
+            if k == 0 and exposed and not drip and not upright and not game:
+                # Sample the weathered soffit from the nose to the seat.
+                for frac in (.33,.67):
+                    medium.add(len(edge))
+                    edge.append(((-B+inset+width)*(1-frac),-H+drop*(1-frac)))
+            if k == 1:seam = len(edge)
+            if k in (2,3) or (along_y and not exposed) or (k == 0 and not drip):
                 dense.add(len(edge))
+            if game:continue
             if k % 2 == 0:
-                edge.append((0., q*(H-(allowance if end else 0.))))
+                edge.append((0., q*(H-offset)))
             else:
                 # Bias the chisel stroke across the face, preserving the bed.
                 groove = max(0., cos(53.7*t+phase+.57*slow)-.35)
-                back = allowance if end else arm*radius*pad*(.142+.124*slow+.465*groove)
-                edge.append((p*(B-back), .16*H*tool*arm))
+                if exposed and not upright:groove *= .42
+                back = offset if end or eased else arm*radius*pad*(.142+.124*slow+.465*groove)
+                v = .16*H*tool*arm
+                if k==3 and drip and exposed:
+                    # Round the broad face between the front arrises.
+                    u0,v0=edge[-1]
+                    u1,v1=edge[0]
+                    belly=min(.84*back,.0014*arm*(.68+.32*slow))
+                    dense.update((len(edge)+1,len(edge)+2))
+                    edge.extend([((u0-B+back)/2-.6*belly,(v0+v)/2),
+                                 (-B+back-belly,v),
+                                 ((u1-B+back)/2-.6*belly,(v1+v)/2)])
+                else:edge.append((p*(B-back),v))
         # Accumulate independent longitudinal tracks. The underside,
         # backing and crown carry fewer stations than the weather lip.
         if tracks is None:
@@ -113,13 +163,26 @@ def course(f, m, x, y, z, w, d, h, bevel, shift, *, drip=False):
             run = [0.]
             for i, pos in enumerate(edge):
                 run.append(run[-1] + dist(edge[i-1], pos))
+        chart = run
+        if exposed:
+            # Develop the current section at each cut. Anchor the face to
+            # the signed mid-height, and put the UV split against the wall.
+            chart = [-edge[-1][1]]
+            for i, pos in enumerate(edge):
+                chart.append(chart[-1]+dist(edge[i-1],pos))
+            perimeter=chart[-1]-chart[0]
         ring = [point(t, u, v) for u, v in edge]
         for i, pos in enumerate(ring):
-            # Horizontal courses face the street at local -Y. If the axis
+            # Exposed returns use the specified face. If the default axis
             # is turned, retain both lip profiles on potentially free sides.
-            step = 1 if i in dense else 4
-            if j in (-1,0,n,n+1) or (j % step == 0 and n-j >= (step+1)//2):
-                tracks[i].append((t,pos))
+            step = 1 if i in dense else 2 if i in medium else 4
+            if eased or j in (-1,0,n,n+1) or (j % step == 0 and n-j >= (step+1)//2):
+                low,high=chart[i+1],chart[i+1]
+                if exposed:
+                    if i>=seam:high-=perimeter
+                    if i>seam:low-=perimeter
+                elif i==len(edge)-1:high=0.
+                tracks[i].append((t,pos,low,high))
         if end:
             sign = -1 if j < 0 else 1
             for i, pos in enumerate(ring):
@@ -129,20 +192,19 @@ def course(f, m, x, y, z, w, d, h, bevel, shift, *, drip=False):
     # to the same points even across the texture seam.
     for i, right in enumerate(tracks):
         left=tracks[i-1]
-        u,v=run[i:i+2]
         l=r=0
         while l+1<len(left) or r+1<len(right):
             a=left[l+1][0] if l+1<len(left) else float('inf')
             b=right[r+1][0] if r+1<len(right) else float('inf')
             face=[left[l][1],right[r][1]]
-            uv=[(u,left[l][0]),(v,right[r][0])]
+            uv=[(left[l][3],left[l][0]),(right[r][2],right[r][0])]
             if b<=a:
                 r+=1
                 face.append(right[r][1])
-                uv.append((v,b))
+                uv.append((right[r][2],b))
             if a<=b:
                 l+=1
                 face.append(left[l][1])
-                uv.append((u,a))
+                uv.append((left[l][3],a))
             f.face(m,face,shift,uv=uv)
     return True

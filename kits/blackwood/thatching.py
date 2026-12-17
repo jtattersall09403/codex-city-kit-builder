@@ -237,6 +237,8 @@ def pattern(f,name):
 
 def hem(f):
     """A separate rotatable fringe. Tuck beneath the load-bearing eave."""
+    from fibre_stock import strand,master
+    full=master(f)
     rng=Random('rotated/fringe/'+f.key)
     for j in range(48 if f.lod else 191):
         a=tau*j/(48 if f.lod else 191)
@@ -256,10 +258,24 @@ def hem(f):
                 right.append(_polar(b+x+w*q,d,z+.016))
             m='straw' if rng.random()<.103 else 'rush'
             phase=(rng.random(),rng.random())
+            if not f.lod:
+                # The 12-fold high points line up on each installed rotation.
+                # Set the cut end inside the mat before turning down.
+                path=[_polar(b,4.638,3.397+.095*cos(12*b)),
+                      _polar(b+.45*bend,4.807,.5*(3.338+height)+.024),
+                      *(np.mean(pts,axis=0) for pts in zip(left[1:],right[1:]))]
+                # Keep the original cluster centres and random sequence.
+                # Pair short adjacent cuts, then spend the saved stations
+                # on visible changes in direction of the trailing growth.
+                if (i+j)%2==0:
+                    if not full:del path[1]
+                    strand(f,path,max(.006,w*5)*1.86,mat=m,
+                           sides=3,ends=.398)
+                continue
             for k in (0,1):
                 p=[left[k],left[k+1],right[k+1],right[k]]
                 f.face(m,p,phase)
-                if not f.lod:f.face('rush',p[::-1],phase)
+
         # Salt and trailing moss break up the waterline, especially by the ribs.
         if f.lod or rng.random()>.157+.105*sin(8*a):continue
         for i in range(rng.randint(2,6)):
@@ -267,21 +283,38 @@ def hem(f):
             r0=r+rng.uniform(-.081,.028)
             w=rng.uniform(.00094,.0022)
             drop=rng.uniform(.351,.752)
-            p=None
-            for k in range(5):
-                t=k/4
-                c=b+.013*sin(t*7+i)*t
-                s=r0-.254*(1-t)**6+.06*sin(3*t)
-                h=height-.031+.311*(1-t)**6-drop*t
-                q=(_polar(c-w*(1.22-t),s,h),_polar(c+w*(1.22-t),s+.017,h))
-                if p:
-                    face=[p[0],q[0],q[1],p[1]]
-                    f.face('moss',face);f.face('moss',face[::-1])
-                    if k in (1,2,3):
-                        tip=_polar(c+rng.uniform(-.021,.012),s+rng.uniform(-.036,.044),h-rng.uniform(.116,.197))
-                        frond=[p[0],tip,p[1]]
-                        f.face('moss',frond);f.face('moss',frond[::-1])
-                p=q
+            path=[_polar(b,4.638,3.397+.095*cos(12*b))]
+            branches=[]
+            # A weighted fall over the wet edge. Retain the root phase,
+            # sample the turn and let reduced lateral motion carry the tip.
+            for k in range(9):
+                t=k/8
+                c=b+.008*sin(t*5.6+i)*t
+                s=r0-.254*(1-t)**5+.055*sin(3*t)
+                h=height-.031+.311*(1-t)**5-drop*t
+                path.append(_polar(c,s,h))
+                if k in (2,4,6):
+                    tip=_polar(c+rng.uniform(-.016,.012),s+rng.uniform(-.028,.038),h-rng.uniform(.116,.197))
+                    if k!=4 and (full or k==2 or drop>.642):
+                        base=np.array(path[-1])
+                        # Tangent run-out before the free end turns down.
+                        elbow=.46*base+.54*np.array(tip)+np.array([0,0,.015])
+                        branches.append((base,elbow,tip))
+            if not full:
+                # Keep the whole drop at doubled resolution where it bends.
+                # Remove alternate points only on nearly straight spans.
+                keep=[]
+                for j0,pt in enumerate(path):
+                    if j0 in (2,4,6,8):
+                        a0,b0=map(np.asarray,(path[j0-1],path[j0+1]))
+                        t0=np.clip(np.dot(pt-a0,b0-a0)/np.dot(b0-a0,b0-a0),0,1)
+                        if np.linalg.norm(pt-a0-(b0-a0)*t0)<.0063:continue
+                    keep.append(pt)
+                path=keep
+            strand(f,path,.006+w*3,mat='moss',sides=4,ends=.26)
+            for frond in branches:
+                strand(f,frond,.0057,mat='moss',sides=3,ends=.23)
+
 
 
 def _straight(f,pt,width,head,foot,rows,rng):

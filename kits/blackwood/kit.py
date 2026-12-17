@@ -62,22 +62,23 @@ def curtain(f,gate=False):
 
 def garland(f,width=2.6,height=2):
  if f.lod:return
+ from fibre_stock import vine,blade
  for i in range(10):
   x=f.r.uniform(-width/2,width/2)
   L=height*f.r.uniform(.13,1.03)
   a=f.r.uniform(0,tau);count=ceil(L/.115)
   p=x,-.04,0
+  path=[p]
   for j in range(count):
    q=x+.082*sin(j*.61+a)+.091*sin(j*.31+a),-.065-.03*sin(j*.5+a),-L*(j+1)/count
-   f.beam('moss',p,q,.014)
+   path.append(q)
+   # Preserve deterministic branching from the original box UV phases.
+   phase=f.r.random()+tau*f.r.random()
    for sign in (1,-1):
     u=f.r.uniform(.033,.083);m=f.r.choice(['moss','leaf','leaf'])
     with f.at(*q,a=f.r.uniform(-.65,.65)):
-     t=[(0,0,0),(u*sign,-u*.54,.06*u),(1.6*u*sign,-u*.92,-u*.56),(1.42*sign*u,-u*.98,-u*1.99),(.23*u*sign,-u*.69,-1.18*u)]
-     for k in range(1,4):
-      tri=[t[0],t[k],t[k+1]]
-      f.face(m,tri);f.face(m,tri[::-1])
-   p=q
+     blade(f,m,sign,u,phase,broad=False)
+  vine(f,path,0.014)
 
 from carving import banner as flag,relief,spout,repairs,tablet
 def tower(f,roof=True,*,design=None):

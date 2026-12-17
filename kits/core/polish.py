@@ -28,6 +28,9 @@ def voussoir(f,m,x,y,z,r,t,depth,a,b,rise):
  # Use an independent bevel along each of the exposed shoulders.
  bev=min(edge(m,.009 if lookup[m]=='stone' else 0,t),.14*depth,.156*t)
  n=max(2,ceil((b-a)*circle(max(r,rise)+t,12,m)/tau))
+ if getattr(f,'profile','source')=='game' and lookup[m]=='stone':
+  # The bevel remains real. Cap the chord error at four millimetres.
+  n=max(1,ceil(abs(b-a)*((max(r,rise)+t)/.032)**.5))
  rows=[];travel=[0.]
  for i in range(n+1):
   u=a+(b-a)*i/n
@@ -116,6 +119,14 @@ def loop(f,m,x,y,z,r,wire,phase=0):
  # Forged drop ring. No coincident caps where the two ends of the bend meet.
  steps=circle(r+wire,32,m)
  section=circle(wire,9,m)
+ if getattr(f,'profile','source')=='game' and lookup[m]=='forged':
+  # Circumference error and wire error are independent. Leave enough
+  # sides to share corner normals as the loop turns over both axes.
+  steps=max(18,ceil(pi/acos(1-min(.0008/(r+wire),1.))))
+  section=max(10,ceil(pi/acos(1-min(.00052/wire,1.))))
+  if wire<=.0075 and r<=.10:
+   steps=max(15,ceil(pi/acos(1-min(.00146/(r+wire),1.))))
+   section=9
  rings=[]
  for i in range(steps):
   t=i*tau/steps;rho=r*(1+.013*sin(3*t+phase)+.008*cos(7*t+phase*1.73))
@@ -151,10 +162,17 @@ def scroll(f,m,points,width,rounds=0):
   for i in range(1,steps+1):
    t=i/steps
    path.append((1-t)**2*lo+2*t*(1-t)*b+t*t*hi)
+ narrow=not rounds and width<=.017 and getattr(f,'profile','source')=='game' and lookup[m]=='forged'
+ if getattr(f,'profile','source')=='game' and lookup[m]=='forged':
+  path=bent_stations(path,.00114 if narrow else .00068)
  R=width/2
  if rounds:
   n=circle(R,rounds,m)
   xy=[(R*cos(i*tau/n),R*sin(i*tau/n)) for i in range(n)]
+ elif narrow:
+  # A light grille is drawn from a solid square bar. Keep both opposing
+  # bearing faces, the raised bent edges and one chart around the strip.
+  xy=[(-R,-R),(R,-R),(R,R),(-R,R)]
  else:
   k=R-min(edge(m,0,width),.32*R)
   xy=[(-k,-R),(k,-R),(R,-k),(R,k),(k,R),(-k,R),(-R,k),(-R,-k)]
@@ -189,8 +207,8 @@ def diamond(f,m,x,y,z,profile):
    for tip in ((-d,d) if d else (0,)):
     row.append((x+(w-d)*cos(a)-tip*sin(a),y+(w-d)*sin(a)+tip*cos(a),z+h))
   rings.append(row)
- f.loft(m,rings)
-
+ if f.lod:f.loft(m,rings)
+ else:die_face(f,m,rings)
 
 def die_outline(section,tolerance):
  # Reduce a densely sampled, closed die without losing tight corners.
@@ -214,3 +232,119 @@ def die_outline(section,tolerance):
   error=np.where(t<=1.,(delta*delta).sum(axis=2),0.).max(axis=1)
   i+=steps[error<=tolerance*tolerance][-1]
  return result
+
+def die_face(f,m,rings,tip=None):
+ """Dress the head in one chart. The radial cut belongs on the shank,
+ never across a struck face. Preserve a separate, flat bearing on the back.
+ """
+ x,y,z=np.mean(rings[0],axis=0)
+ # A beam in its own frame always starts at X=Y=0. Sample the sheet in
+ # piece coordinates to give every pin a stable, distinct patch of stock.
+ X,Y,Z=f.org+f.R@[x,y,z]
+ seed=13.13*X-29.73*Y+17.68*Z
+ shift=(.5+.414*sin(seed*1.31),.5+.414*cos(seed*1.57))
+ f.loft(m,rings[:2],shift,cap=False)
+ if tip is None:f.face(m,rings[0][::-1],shift)
+ else:
+  for i,p in enumerate(rings[0]):f.face(m,[p,rings[0][i-1],(x,y,z)],shift)
+ # Accumulate slant length towards the outer rim. Blend with projection
+ # so the width across the rolled edge does not swallow the die corners.
+ centre=np.array(tip if tip is not None else np.mean(rings[-1],axis=0))
+ row=np.asarray(rings[1:])
+ xy=row[:,:,:2]-centre[:2]
+ radius=np.linalg.norm(xy,axis=2)
+ travel=np.linalg.norm(np.diff(row,axis=0),axis=2)
+ reach=np.vstack([travel,np.linalg.norm(row[-1]-centre,axis=1)])[::-1].cumsum(0)[::-1]
+ uv=xy*(.30+.70*reach/radius)[:,:,None]
+ for j,(a,b) in enumerate(zip(row,row[1:])):
+  A,B=uv[j:j+2]
+  for i in range(len(a)):
+   f.face(m,[a[i-1],a[i],b[i],b[i-1]],shift,[A[i-1],A[i],B[i],B[i-1]])
+ if tip is None:return f.face(m,row[-1],shift,uv[-1])
+ for i,p in enumerate(row[-1]):
+  f.face(m,[row[-1,i-1],p,centre],shift,[uv[-1,i-1],uv[-1,i],(0,0)])
+
+def stud(f,m,a,b,w,rounds=8):
+ """Seated iron or bronze pin. Embed A in the plate, upset the head at B.
+ Use a regular turned bar for a pin that needs both ends out of the seat.
+ """
+ axis=np.subtract(b,a)
+ length=np.linalg.norm(axis)
+ if m not in ('iron','bronze') or min(w,length)<=0 or not np.isfinite([w,length]).all():
+  raise ValueError('invalid seated pin')
+ if f.lod:return f.beam(m,a,b,w,rounds=rounds)
+ z=axis/length
+ x=np.cross([0,1,0] if abs(z[1])<.95 else [1,0,0],z)
+ x/=np.linalg.norm(x)
+ r=w/2
+ game=getattr(f,'profile','source')=='game'
+ n=max(rounds,9 if r<=.0105 else 10 if r<=.016 else 12 if r<=.024 else 14) if game else circle(r,rounds,m)
+ depth=min(.30*r,.41*length,.008)
+ with f.at(*a,axes=np.stack([x,np.cross(z,x),z],1)):
+  X,Y,Z=f.org
+  seed=13.13*X-29.73*Y+17.68*Z
+  rings=[[] for _ in range(4)]
+  for i in range(n):
+   t=i*tau/n
+   wave=.55*sin(3*t+seed)+.32*cos(5*t-2.31*seed)+.13*sin(7*t+.46*seed)
+   tilt=cos(t+.81*seed)
+   R=r*(.986+.013*wave)
+   d=depth*(1+.125*wave+.084*tilt)
+   crown=depth*(.17+.038*wave-.064*tilt)
+   # Reallocate the buried bevel to the rolled lip without adding rings.
+   for row,(radius,h) in zip(rings,((r,0),(R,length-d),(R-.23*d,length-.531*d),(R-.787*d,length-crown))):
+    row.append((radius*cos(t),radius*sin(t),h))
+  die_face(f,m,rings,(0,0,length))
+
+
+def bent_stations(path,limit=.00068):
+ # Keep the feet fixed. On an already smooth centreline take only the
+ # chords within the gauge tolerance and the permitted total turn.
+ points=np.asarray(path)
+ seg=np.diff(points,axis=0)
+ seg/=np.linalg.norm(seg,axis=1,keepdims=True)
+ turn=np.r_[0.,np.arccos(np.clip((seg[:-1]*seg[1:]).sum(1),-1.,1.)).cumsum()]
+ result=[points[0]]
+ a=0
+ while a+1<len(points):
+  b=a+1
+  while b+1<len(points) and turn[b]-turn[a]<(.395 if limit>.001 else .378):
+   chord=points[b+1]-points[a]
+   length=np.linalg.norm(chord)
+   if length<1.e-7:break
+   offsets=points[a+1:b+1]-points[a]
+   along=np.clip(offsets@chord/length**2,0,1)
+   if np.linalg.norm(offsets-along[:,None]*chord,axis=1).max()>limit:break
+   b+=1
+  result.append(points[b]);a=b
+ return result
+
+
+def iron_arch(f,m,x,y,z,r,t,d,rise):
+ # A continuous rolled strip with bent arrises. Retain the outer gauge,
+ # bearing feet and elliptical intrados. Do not divide an iron bow into
+ # masonry voussoirs, with two new end plates at every subdivision.
+ bev=min(.00162,.184*t,.17*d)
+ radius=max(r,rise)+t
+ thin=t<=.023 and d<=.038
+ limit=.00134 if thin else .0008
+ n=max(12,ceil(.5*pi/acos(1-min(limit/radius,1.))))
+ rings=[]
+ h=d/2
+ for i in range(n+1):
+  angle=i*pi/n
+  e=bev*(1.+.13*sin(9*angle+x+z))
+  row=[(0,-h+e),(e,-h),(t-e,-h),(t,-h+e),(t,h-e),(t-e,h),(e,h),(0,h-e)]
+  if thin:row=[(0,-h),(t,-h),(t,h),(0,h)]
+  rings.append([(x+(r+j)*cos(angle),y+k,z+(rise+j)*sin(angle)) for j,k in row])
+ f.loft(m,rings,wrap=True)
+
+def band(f,m,x,y,z,w,d,h,bevel):
+ # A collar driven over a grille bar has a drawn octagonal body with
+ # flat punched ends. Keep the chamfers on the four long arrises.
+ if f.lod or getattr(f,'profile','source')!='game':
+  return f.box(m,x,y,z,w,d,h,bevel)
+ b=min(bevel,.32*min(w,d))
+ u,v=w/2,d/2
+ xy=[(u-b,v),(-u+b,v),(-u,v-b),(-u,-v+b),(-u+b,-v),(u-b,-v),(u,-v+b),(u,v-b)]
+ f.loft(m,[[(x+i,y+j,z+k) for i,j in xy] for k in (-h/2,h/2)],((x+.71*y)%1,(z+.36*x)%1))

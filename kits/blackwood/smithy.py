@@ -2,10 +2,11 @@
 Use the exterior side masks in front-to-back order. All game stations are empty.
 """
 from fabric import *
+from polish import stud
 from shopfloor import bay,corbel,bloom
 from fittings import lantern,bend,hoop
 from functools import partial
-plan=json.loads((Path(__file__).parents[1]/'plans/smithy.json').read_text())
+plan=site_plan('smithy.json')
 
 def dimensions(h):
  n,d=h['widthBays'],h['depthBays']
@@ -25,22 +26,26 @@ def floor(f,W,D,x,r):
  B=f.box
  B('basalt',0,0,-.152,2*W,2*D,.282,hit=True)
  if f.lod:return
+ from pavers import paver
  # Recessed quarry tiles with a soldier edge and basalt pads beyond.
  for s in (-1,1):
   a=x+s*(r+.089);span=W-s*x-r-.178
   for j in range(round(2*D/.273)):
    d=2*D/round(2*D/.273)
-   B('smoked',a,-D+d*(j+.5),-.029,.172,d-.006,.075,.007)
+   paver(f,'smoked',a,-D+d*(j+.5),-.029,.172,d-.006,.075,.007)
   n=ceil(span/.59)
-  for j in range(ceil(2*D/.582)):
+  rows=ceil(2*D/.582)
+  for j in range(rows):
    d=2*D/ceil(2*D/.582)
-   for k in range(n):
-    B('smoked' if (j+3*k)%5 else 'fired',a+s*(.089+(k+.5)*span/n),-D+(j+.5)*d,-.031,span/n-.008,d-.008,.077,.008)
+   # Throw alternate joints by half a tile with cut closures at both ends.
+   edges=[0]+[(k+.5*(j%2))*span/n for k in range(1-j%2,n)]+[span]
+   for k,(u,v) in enumerate(zip(edges,edges[1:])):
+    paver(f,'smoked' if (7*j*j+3*k+2*s+j*k)%11>1 else 'fired',a+s*(.089+(u+v)/2),-D+(j+.5)*d,-.031,v-u-.008,d-.008,.077,.008)
  for j in range(round(2*D/.463)):
   d=2*D/round(2*D/.463);n=round(2*r/.678)
   edges=[-r]+[-r+(i+.5*(j%2))*2*r/n for i in range(1-j%2,n)]+[r]
   for a,b in zip(edges,edges[1:]):
-   B('worn' if f.r.random()>.18 else 'basalt',x+(a+b)/2,-D+(j+.5)*d,f.r.uniform(-.029,-.024),b-a-.005,d-.005,.064,.006)
+   paver(f,'worn' if f.r.random()>.18 else 'basalt',x+(a+b)/2,-D+(j+.5)*d,f.r.uniform(-.029,-.024),b-a-.005,d-.005,.064,.006)
 
 def drain(f,x,y,z):
  B=f.box;B('shadow',x,y,z,.531,.257,.016,.003)
@@ -79,7 +84,7 @@ def hood(f,fx,fy):
   if not f.lod:
    for x in np.linspace(-w+.093,w-.093,round(w*6)):
     a=x+t*fx;b=-d-.263+t*(fy+.263)
-    f.beam('bronze',(a,b+.015,z),(a,b-.021,z),.036,rounds=8)
+    stud(f,'bronze',(a,b+.015,z),(a,b-.021,z),.036,rounds=8)
  for x in (-1.015,-.87,-.725):hoop(f,x,-1.127,2.116,.054,.013)
  f.socket('flue',fx,fy,3.78)
 def wall_niches(f,n):
@@ -113,8 +118,11 @@ def rosette(f,x,y,z,r):
    m=r*t;b=.159*r*side*sin(t*pi)
    return (x+m*cos(a)-b*sin(a),y-.021*(1-abs(side))*sin(t*pi),z+m*sin(a)+b*cos(a))
   for a0,a1 in zip([.085,.431,.748],[.431,.748,.996]):
-   for j in (-1,0):f.face('bronze',[leaf(a0,j),leaf(a1,j),leaf(a1,j+1),leaf(a0,j+1)])
- f.beam('bronze',(x,y+.009,z),(x,y-.032,z),r*.33,rounds=9)
+   for j in (-1,0):
+    # One sheet across a chased leaf, including its raised midrib.
+    p=[leaf(a0,j),leaf(a1,j),leaf(a1,j+1),leaf(a0,j+1)]
+    f.face('bronze',p,uv=[(u,v) for u,depth,v in p])
+ stud(f,'bronze',(x,y+.009,z),(x,y-.032,z),r*.33,rounds=9)
 def shop(f):
  # Local -Y faces customer. Positive X points to the entrance.
  B=f.box
@@ -137,7 +145,7 @@ def shop(f):
  for z in (.26,.844,.944):
   B('bronze',0,-.298,z,2.57,.038,.027,.004)
   if not f.lod:
-   for x in np.arange(-1.238,1.26,.214):f.beam('bronze',(x,-.301,z),(x,-.33,z),.019,rounds=8)
+   for x in np.arange(-1.238,1.26,.214):stud(f,'bronze',(x,-.301,z),(x,-.33,z),.019,rounds=8)
  # Cut-back wall cupboard against the solid cheek. Its east end clears glazing.
  x=.579;y=1.624
  B('oak',x,y,.516,1.682,.467,.998,.014,True)

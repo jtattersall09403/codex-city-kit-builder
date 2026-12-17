@@ -1,4 +1,5 @@
 """Local wall and pavement sockets. All lengths in metres. -Y faces the public approach."""
+from polish import stud
 from fabric import *
 from estuary import binding
 def bend(f,m,pts,d=.025,n=0):
@@ -14,6 +15,9 @@ def hoop(f,x,y,z,r,d=.022,m='iron',yaw=0):
    return loop(f,m,0,0,0,r,d/2,phase=.83*x+1.61*z)
   bend(f,m,[(r*cos(a),0,r*sin(a)) for a in np.linspace(0,tau,n+1)],d,5)
 def mount(f):
+ if getattr(f,'profile','source')=='game':
+  from game_light import mount as cut
+  return cut(f)
  f.socket('wall',0,0,0)
  B=f.box
  B('iron',0,-.049,-.175,.132,.178,.781,.012)
@@ -22,30 +26,14 @@ def mount(f):
  f.beam('bronze',(0,-1.081,0),(0,-1.185,0),.111,rounds=8)
  if f.lod:return
  for z in [.102,-.208,-.474]:
-  f.beam('bronze',(0,-.13,z),(0,-.164,z),.062,rounds=7)
+  stud(f,'bronze',(0,-.13,z),(0,-.164,z),.062,rounds=7)
  for y,z,r in [(-.317,-.161,.166),(-.668,-.137,.124)]:
   bend(f,'iron',[(0,y+(r-.012*t)*sin(t),z+(r-.012*t)*cos(t)) for t in np.linspace(0,2.49*pi,17)],.024)
 def lamp(f):
  mount(f)
  with f.at(0,-.964,-.46):
-  lantern(f,True)
-def lantern(f,wall=False):
- with f.at():
-  if not wall:f.beam('iron',(0,0,.389),(0,0,.604),.038,rounds=6)
-  hoop(f,0,0,.395,.078,.023,'iron',pi/2)
-  for z,h in [(-.214,.064),(.147,.054)]:
-   f.turn('iron',0,0,[(z,.14),(z+.026,.186),(z+h,.184)],6)
-  f.turn('amber',0,0,[(-.16,.131),(.167,.156)],6)
-  f.turn('iron',0,0,[(.188,.218),(.212,.21),(.302,.061),(.345,.043)],6)
-  f.turn('bronze',0,0,[(-.302,.024),(-.251,.066),(-.208,.053)],8)
-  for j in range(6):
-   with f.at(a=tau*j/6):
-    f.beam('iron',(.135,0,-.173),(.16,0,.17),.022)
-    if f.lod:continue
-    for u in (-1,1):
-     f.beam('iron',(.142,0,.02),(.118,.068*u,-.111),.01)
-     f.beam('iron',(.142,0,.02),(.127,.074*u,.146),.01)
-  f.socket('light',0,0,0)
+  lantern(f,True,eye=.495)
+from light_stock import lantern
 def plume(f,x,y,z,w,h,m='bronze'):
  # embossed reed fan
  for j in [-2,-1,0,1,2]:
@@ -112,7 +100,7 @@ def blade_arm(f):
    f.socket('through-bolt',x,0,z)
    if not f.lod:
     f.beam('iron',(x,-.021,z),(x,-.029,z),.041,rounds=9)
-    f.beam('bronze',(x,-.027,z),(x,-.039,z),.027,rounds=7)
+    stud(f,'bronze',(x,-.027,z),(x,-.039,z),.027,rounds=7)
  # One tapered forged cantilever with collars at the wall and the tip.
  # Hold the board rings at their original stations.
  axes=np.array([[1,0,0],[0,0,-1],[0,1,0]])
@@ -120,7 +108,7 @@ def blade_arm(f):
   swaged_bar(f)
   f.turn('bronze',0,0,[(1.074,.029),(1.079,.046),(1.09,.048),(1.102,.044),(1.137,.044),(1.146,.05),(1.157,.047),(1.166,.031),(1.182,.012)],12)
   if not f.lod:
-   f.turn('bronze',0,0,[(.063,.042),(.067,.046),(.084,.045),(.091,.041)],12)
+   f.turn('bronze',0,0,[(.063,.051),(.067,.055),(.084,.054),(.091,.05)],12)
  if f.lod:return
  # A returned iron scroll is welded into the underside. Keep curls clear
  # of the first ring and the head of the blade.
@@ -142,6 +130,9 @@ def hood(f):
   f.box('iron',x,-.047,-1.035,.107,.163,.262,.007)
  f.beam('oak',(-1.336,-1.17,-.646),(1.336,-1.17,-.646),.089,rounds=9)
  f.beam('cedar',(-1.283,-.085,.013),(1.283,-.085,.013),.096,rounds=7)
+ if not f.lod:
+  from fibre_stock import striped
+  return striped(f,11,.218,(-.085,.061),(-1.17,-.600))
  for j in range(11):
   def pt(u,v):
    return ((j+u-5.5)*.218,-.07-v*1.14,-.583*v-.149*sin(pi*v)+.015*cos(u*tau))
@@ -184,7 +175,7 @@ def windlass(f):
   f.turn('iron',0,0,[(z,r),(z+.071,r)],10)
   if f.lod:continue
   for j in range(10):
-   with f.at(a=tau*(j+.5)/10):f.beam('bronze',(0,r*.86,z+.035),(0,r+.013,z+.035),.043,rounds=5)
+   with f.at(a=tau*(j+.5)/10):stud(f,'bronze',(0,r*.86,z+.035),(0,r+.013,z+.035),.043,rounds=5)
  binding(f,0,0,.451,.356,6)
  for j in range(2):
   with f.at(a=j*pi/2):f.beam('oak',(-.848,0,1.031-j*.117),(.848,0,1.031-j*.117),.103,rounds=8)
@@ -197,7 +188,7 @@ def fender(f):
   f.box('drift',x,-.076,-1.631,.235,.227,3.564,.022)
   for z in [-.055,-1.461,-2.284]:
    f.box('iron',x,-.199,z,.256,.079,.144,.011)
-   f.beam('bronze',(x,-.229,z),(x,-.271,z),.063,rounds=6)
+   stud(f,'bronze',(x,-.229,z),(x,-.271,z),.063,rounds=6)
  binding(f,0,-.105,-.816,.288,4)
 def gauge(f):
  f.box('oak',0,-.037,-.696,.232,.244,4.421,.016)
@@ -218,7 +209,7 @@ def safe(f):
  for j in range(6):
   for s in [-1,1]:
    x=(j-2.5)*.143;z=.339+s*.304
-   f.beam('iron',(x,-.246,z),(x,-.283,z),.031,rounds=6)
+   stud(f,'iron',(x,-.246,z),(x,-.283,z),.031,rounds=6)
  B('cedar',0,-.249,.34,.701,.045,.534,.01)
  B('bronze',0,-.292,.338,.145,.061,.222,.009)
  B('shadow',0,-.329,.329,.03,.022,.091)
@@ -321,11 +312,12 @@ def wicket(f,*,half,top,bottom,opening,left=0.,right=0.,pitch=.164):
   f.box('iron',s*a,0,z+H/2,.038,.042,H,.005)
   if rise<.002:f.box('bronze',s*a,0,z+.06,.063,.07,.103,.005)
   if f.lod:continue
+  from polish import band
   for i in range(N):
    X=s*(a+i*w/N)
    if i:f.box('iron',X,0,z+H*.5,.021,.025,H,.004)
    for h in (z+.057,top-.047):
-    f.box('bronze',X,0,h,.046,.045,.025,.004)
+    band(f,'bronze',X,0,h,.046,.045,.025,.004)
    # Each bar is paired with its neighbour by a hot-bent split arch.
    X+=s*w/(2*N)
    for side in (-1,1):
@@ -333,5 +325,5 @@ def wicket(f,*,half,top,bottom,opening,left=0.,right=0.,pitch=.164):
     bend(f,'iron',[(X+q,0,z+.066),(X+q,0,z+.168),(X,0,z+.215),(X,0,z+.268)],.013)
    f.box('bronze',X,0,z+.264,.032,.029,.059,.009)
   f.box('iron',x,0,top-.13,w+.027,.03,.027,.004)
-  f.box('bronze',s*a,0,top-.134,.065,.052,.069,.009)
+  band(f,'bronze',s*a,0,top-.134,.065,.052,.069,.009)
  return (-opening/2,opening/2,bottom,top)

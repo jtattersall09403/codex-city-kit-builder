@@ -47,6 +47,36 @@ def shape(vertices):
 # arguments rather than absolute position or the phase of the weathering.
 # Each callback returns the nominal profile and an optional cutting length.
 RULES = {
+    'quarries.pane': (
+        'leaded quarry','rebated jamb','window',
+        lambda a: (dict(width=mm(a['w']),height=mm(a['h']),depth=mm(a['d']),
+                        pitch=mm(a['period']),side=int(a['visible'])),None)),
+    'pavers.paver': (
+        'settled paver','buried skirt','foot traffic',
+        lambda a: (dict(width=mm(a['width']),height=mm(a['height']),depth=mm(a['depth']),
+                        lip=mm(a['lip']),traffic=float(a['traffic'])),None)),
+    'light_stock.lantern': (
+        'hanging lantern','forged eye','street and interior',
+        lambda a: (dict(wall=bool(a['wall']),eye=mm(a['eye'])),None)),
+    'light_stock.four_light': (
+        'beacon','plinth','street',lambda a: (dict(panes=4),None)),
+    'fibre_stock.strand': (
+        'laid fibre','bound end','cordage',
+        lambda a: (dict(radius=mm(a['radius']),sides=int(a['sides'])),None)),
+    'fibre_stock.vine': (
+        'creeper','rooted','growth',lambda a: (dict(diameter=mm(a['diameter'])),None)),
+    'fracture.drum': (
+        'riven drum','shaft bed','weather',
+        lambda a: (dict(r0=mm(a['r0']),r1=mm(a['r1'])),mm(abs(a['z1']-a['z0'])))),
+    'fracture.head': (
+        'riven capital','shaft neck','weather',
+        lambda a: (dict(width=mm(a['width']),depth=mm(a['depth']),height=mm(a['height'])),None)),
+    'polish.stud': (
+        'struck stud','embedded round shank','hardware',
+        lambda a: (dict(diameter=mm(a['w']),sides=int(a['rounds'])),mm(math.dist(a['a'],a['b'])))),
+    'heraldry.boss': (
+        'pressed rose','peened shank','hardware',
+        lambda a: (dict(radius=mm(a['r'])),None)),
     'ground_fittings._peen': (
         'peened pin','square shank over washer','traffic face',
         lambda a: (dict(radius=mm(a['r'])), None)),
