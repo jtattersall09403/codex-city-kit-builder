@@ -191,3 +191,18 @@ p.write_text(json.dumps(v,indent=1))
 # Records Court, plaza and castle ward
 v.update({'AtCourt': [[18.9, -11.857, 13.299], [19.512, -4.931, 14.152], 29], 'Writs': [[17.411, -6.345, 14.221], [17.395, -4.858, 14.313], 21], 'CourtBell': [[18.948, -6.154, 14.44], [19.105, -4.965, 14.532], 30], 'CourtCrest': [[22.03, -14.61, 20.168], [21, -7.31, 20.338], 44], 'WardBase': [[123.374, 81.782, 20.097], [125, 84.18, 19.087], 33], 'IronDog': [[124.413, 83.47, 20.337], [124.867, 84.18, 19.631], 42], 'WhiteStone': [[13.793, -52.863, 4.49], [15.16, -51.542, 3.547], 32], 'Recurved': [[16.984, -49.253, 6.998], [15.16, -48, 5.995], 39], 'LostCourt': [[18.553, -46.993, 4.197], [21.492, -52.2, 4.033], 19], 'CourtLeaf': [[21.065, -7.458, 14.191], [21, -4.81, 14.174], 22], 'CourtBay': [[20.62, -5.93, 14.226], [17.535, -4.96, 14.23], 26], 'CourtSteps': [[21.24, -13.39, 12.906], [20.65, -7.129, 12.746], 24], 'CourtFoot': [[18.422, -5.725, 13.452], [17.86, -4.877, 13.414], 29], 'RailPins': [[17.814, -5.274, 13.798], [17.62, -4.893, 13.693], 27], 'CourtSeal': [[17.281, -5.623, 14.793], [17.395, -4.9, 14.908], 36], 'CourtHood': [[17.979, -5.516, 14.504], [17.905, -4.9, 14.452], 16], 'WardStone': [[125.641, 79.396, 19.624], [124.819, 84.18, 18.935], 24]})
 p.write_text(json.dumps(v,indent=1))
+
+# Keep fittings in their own section for street-level inspection.
+ledger=Path('survey/ground-dressing.json')
+if ledger.exists():
+ fittings=json.loads(ledger.read_text())['placements']
+ for name,kind,zone in [('CompanyBed','DrainShell','Company lane'),('FishBed','QuayScupper','Fish court'),('WheelBed','RubStone',''),('IronBed','CoverRound','')]:
+  r=next((o for o in fittings if o['key']==kind and zone in o['zone']),None)
+  if r is None:
+   v.pop(name,None)
+   continue
+  x,y,z,a=r['pose']
+  def view_local(l,h,d):
+   return [x+l*cos(a)-d*sin(a),y+l*sin(a)+d*cos(a),z+h]
+  v[name]=[view_local(.69,1.22,-1.32),view_local(.02,.08,.14),39]
+p.write_text(json.dumps(v,indent=1))

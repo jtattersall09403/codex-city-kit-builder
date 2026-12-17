@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Gideon · Material register</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#e0c08a;--ink:#f5edda;--sub:#bbcbc5;--line:#d8c79c38;--field:#1d2c2e;--deep:#101c1e}
+body{background:#152123;color:var(--ink);margin:auto;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;max-width:1450px;padding:24px 4% 52px}
+header,nav,.brand,.bar,.links,.reveal{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font:23px Georgia;letter-spacing:4px}.brand svg{width:25px}header{padding-bottom:17px;border-bottom:1px solid var(--line)}
+a{color:var(--gold);text-underline-offset:4px}a:hover{color:#ffedbb}
+h1,h2,h3,p{margin:0}h1,h2,h3,strong{font:normal 25px Georgia,serif}
+h1{font-size:clamp(35px,4vw,53px);margin:6px 0 12px}h3{font-size:20px}
+small,th,label,.eyebrow{font:11px/1.45 system-ui,sans-serif;letter-spacing:1.45px;text-transform:uppercase;color:var(--gold)}
+.eyebrow{margin-top:25px}
+small{display:block}p,.fine,.meta{color:var(--sub);font-size:14px}p{max-width:90ch}
+#totals{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin:18px 0 11px;padding:15px 0;gap:14px}
+strong{display:block;font-size:31px;margin:3px 0}#totals p{font-size:13px}
+#guide{margin-bottom:16px}summary,button,select{cursor:pointer}summary{color:var(--gold);font-size:14px;padding:6px 0}
+#guide p{margin:7px 0}#guide div{columns:2;column-gap:30px}#guide p{break-inside:avoid}p b{color:var(--ink)}
+form{display:grid;grid-template-columns:minmax(160px,1.5fr) 1fr 1.2fr .85fr 1.2fr minmax(180px,1.3fr) auto;gap:10px;align-items:end}
+label{min-width:0}
+button,input,select{font:15px system-ui;color:inherit;background:var(--field);border:1px solid #84958085;border-radius:4px;padding:10px;min-height:44px}
+input,select{display:block;width:100%;margin-top:5px;font-size:16px;color:var(--ink)}
+input::placeholder{color:#a4b4ad}
+button:hover:enabled,select:hover{border-color:var(--gold);color:#ffdfa6}
+:focus-visible{outline:2px solid #ffdf9c;outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+.bar{flex-wrap:wrap;padding:16px 0 10px}#range{color:var(--gold)}
+table{border-collapse:collapse;width:100%;text-align:left;table-layout:fixed}
+th,td{padding:12px 9px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:var(--deep);vertical-align:bottom}th:first-child{width:28%}
+.metric{text-align:right}th:nth-child(2){width:15%}
+.reveal{width:100%;border:0;background:none;text-align:left;padding:0;justify-content:flex-start;gap:11px}
+.reveal:before{content:'›';font:25px Georgia;color:var(--gold)}.reveal[aria-expanded=true]:before{transform:rotate(90deg)}
+.reveal b{display:block;font-size:16px;font-weight:550}.meta{display:block;font-size:13px;margin-top:3px}
+.row:hover,.selected{background:#203134}
+.measured{color:#a8d7f0}.missing{color:#ffc399}.muted{color:var(--sub)}
+.detail{background:var(--deep);padding:22px;overflow-wrap:anywhere}
+.links{flex-wrap:wrap;justify-content:flex-start;font-size:14px}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px}
+.detail p,.detail h3{margin:7px 0}
+.detail article{border-top:1px solid var(--line);padding:9px 0}
+.views{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:10px 0}
+.views div{padding:10px;background:var(--field);font-size:14px}
+.views small{margin-bottom:4px}
+.bands{margin-top:9px;font-size:13px;display:grid;grid-template-columns:auto auto auto auto;gap:5px 12px;text-align:right}
+.bands>:nth-child(4n+1){text-align:left}.bands small{letter-spacing:.6px}
+#paging{margin-top:18px}#empty{padding:26px 0}#tabletop{scroll-margin-top:12px}
+@media(max-width:1150px){
+ form{grid-template-columns:1.4fr 1fr 1fr auto}label:first-child{grid-column:span 2}
+ th,td{padding-inline:6px}th{letter-spacing:.65px;font-size:10px}strong{font-size:26px}
+}
+@media(max-width:870px){
+ body{padding-top:16px}.brand{font-size:18px}.brand svg{width:19px}
+ #totals{grid-template-columns:1fr 1fr}form{grid-template-columns:1fr 1fr 1fr}label:nth-child(6){grid-column:span 2}
+ table,tbody,.expand{display:block}thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .row{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding:7px 0 14px}
+ td{border:0;display:block;padding:6px}td.metric{text-align:left}
+ td[data-label]:before{content:attr(data-label);font:10px/1.6 system-ui;letter-spacing:.45px;text-transform:uppercase;display:block;color:var(--gold)}
+ .row td:first-child{grid-column:1/-1}.detail{padding:14px}.columns{grid-template-columns:1fr;gap:15px}
+}
+@media(max-width:610px){
+ header nav{align-items:flex-end;flex-direction:column;gap:4px;font-size:14px}
+ #totals{gap:12px}strong{font-size:23px}#totals p{font-size:12px}#guide div{columns:1}
+ form{grid-template-columns:1fr 1fr;gap:9px}label:first-child,label:nth-child(6),#reset{grid-column:1/-1}
+ select{padding-inline:6px}#paging{gap:7px;font-size:13px}
+ .detail{padding:10px}.views div{padding:8px}.meta{font-size:12px}
+ .bands{font-size:12px;gap:5px}.bands small{font-size:9px}
+ .bar{gap:4px}.brand{gap:6px;letter-spacing:2px}td{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 36 60" fill="none" stroke="#ecd59f" stroke-width="1.5" aria-hidden="true"><path d="M18 58 2 44 2 9l8 4 8-10 8 10 8-4v35zM18 50V15M18 27 6 18l5 11 7 4 7-4 5-11-12 9M6 30l12 10 12-10M8 40l10 8 10-8"/></svg>GIDEON</div>
+<nav aria-label="Survey"><a href="inspection.html">Field register</a><a href="./">Explore the city</a></nav></header>
+<main>
+<div class="eyebrow">Level 1 · Physical construction</div>
+<h1>Material register</h1>
+<p>Each detail covers one material on a piece at a particular scale and mesh level. Identical details share observations across rooms and the exterior. Measurements and observations alone never grant approval.</p>
+<div id="totals" aria-label="Whole register"></div>
+<p id="status" role="status">Loading physical details…</p>
+<noscript>This page needs JavaScript. <a href="materials.json">Open the data</a></noscript>
+<section hidden id="register">
+<details id="guide"><summary>How to read the measurements and review progress</summary>
+<div>
+<p><b>Progress</b> puts the most retained views first, then the share of measured bindings, then the number of placed copies. A binding connects a piece to its room or the exterior. A single detail can serve many copies. Stock with no placements is included.</p>
+<p><b>Near and distant</b> are separate meshes. Compare the close edge of a door with its distant silhouette. A convincing close detail can still disappear too soon in the distance.</p>
+<p><b>Longest run</b> measures a straight feature, including an isolated edge. A long run across dressed stone can be intentional. Check the same length on a damaged timber for missing wear.</p>
+<p><b>Largest patch</b> gives the area of connected coplanar triangles. Inspect broad plaster for flatness and check whether a large hidden backing accounts for the result.</p>
+<p><b>Facet candidates</b> flag changes in shading across a fold. A crisp metal corner may be deliberate. Use grazing light to check for unwanted steps on a curved rail.</p>
+<p><b>Profile sag</b> measures how far a centre vertex lies from the midpoint of a chord. Quiet samples have less than 0.05 mm of sag. Compare multiple spans on the same edge. Designed curves also raise sag.</p>
+<p><b>Evidence</b> counts four distinct views with matching image checksums and applicable dependencies. Grey can survive a change to surface finish. The other views also depend on the finish. Historical entries stay separate.</p>
+<p><b>The table</b> shows maxima across the matching measured bindings. A dash means the measurement is unavailable. Zero is a measured result. Use the placed models filter to leave out environmental planes and planning proxies. A collapsed triangle or a non-manifold edge warrants checking the mesh.</p>
+</div></details>
+<form role="search">
+<label>Search<input id="q" placeholder="Piece, material, room" type="search" autocomplete="off"></label>
+<label>Material<select id="material"><option value="">All materials</option></select></label>
+<label>Location<select id="scope"><option value="">All locations</option></select></label>
+<label>Mesh<select id="level"><option value="">Both levels</option><option value="near">Near</option><option value="far">Distant</option></select></label>
+<label>Filter<select id="state"><option value="">All details</option>
+<optgroup label="Measurement"><option value="measured">Measured</option><option value="unmeasured">Missing measurements</option></optgroup>
+<optgroup label="Visual evidence"><option value="current">Retained views</option><option value="pending">Missing views</option><option value="none">No current views</option><option value="history">Earlier evidence</option></optgroup>
+<optgroup label="Use"><option value="model">Placed models</option><option value="placed">Placed</option><option value="stock">Unused stock</option></optgroup></select></label>
+<label>Sort by<select id="sort"><option value="progress">Progress · most first</option><option value="least">Progress · least first</option><option value="run">Longest run</option><option value="patch">Largest patch</option><option value="facets">Most facet candidates</option><option value="collapsed">Most collapsed faces</option><option value="edges">Most non-manifold edges</option><option value="area">Greatest surface area</option><option value="triangles">Most triangles</option><option value="copies">Most copies</option><option value="name">Piece A–Z</option></select></label>
+<button type="button" id="reset">Reset</button>
+</form>
+<div class="bar" id="tabletop"><span id="range" role="status"></span><span class="fine" id="count"></span></div>
+<table aria-label="Level 1 construction details">
+<thead><tr><th scope="col">Piece / material</th><th scope="col">Location</th><th class="metric" scope="col">Measured</th><th class="metric" scope="col">Views</th><th class="metric" scope="col">Longest run</th><th class="metric" scope="col">Largest patch</th><th class="metric" scope="col">Facets</th></tr></thead>
+<tbody id="list"></tbody></table>
+<p id="empty" hidden>No matching details. Change a filter or reset the register.</p>
+<nav id="paging" aria-label="Result pages"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></nav>
+</section></main>
+<script type="module">
+const $=id=>document.getElementById(id);
+function node(tag,text,cls){
+ const el=document.createElement(tag);
+ if(text!=null)el.textContent=text;
+ if(cls)el.className=cls;
+ return el;
+}
+const fmt=n=>n.toLocaleString('en'), ratio=(n,d)=>fmt(n)+' / '+fmt(d);
+const decimal=n=>n.toLocaleString('en',{maximumSignificantDigits:4});
+const length=n=>n<1?decimal(n*1000)+' mm':decimal(n)+' m';
+const area=n=>n<.01?decimal(n*1e6)+' mm²':decimal(n)+' m²';
+const link=(text,url)=>{const a=node('a',text);a.href=url;return a};
+const title=v=>v[0].toUpperCase()+v.slice(1);
+const mesh=l=>l==='near'?'Near':'Distant';
+const norm=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');
+const collator=new Intl.Collator('en',{numeric:true});
+const controls=['q','material','scope','level','state','sort'];
+const batch=30;
+const values=()=>Object.fromEntries(controls.map(k=>[k,$(k).value]));
+const byName=(a,b)=>collator.compare(a.name,b.name)||b.level.localeCompare(a.level)||a.material.localeCompare(b.material)||a.id.localeCompare(b.id);
+let data,all,results,open='',page=0;
+function summary(label,number,hint){
+ const block=node('div');
+ block.append(node('small',label),node('strong',number),node('p',hint));
+ $('totals').append(block);
+}
+function load(doc){
+ if(doc.schema!==1||!Array.isArray(doc.rows))throw Error('Unsupported register');
+ data=doc;
+ let bindings=0,measured=0,views=0;
+ all=doc.rows.map(([id,role,material,level,kind,scale,triangles,observed,history,uses,metrics])=>{
+  const family=doc.surfaces[material].family;
+  bindings+=uses.length;measured+=uses.filter(u=>u[3]!=null).length;views+=observed.length;
+  const terms=norm([role,material,family,kind,mesh(level)].join(' '));
+  const locations=uses.map(([scope,piece,copies,index])=>({scope,piece,copies,index,terms:norm([scope,piece,doc.scopes[scope]].join(' '))}));
+  return {id,role,material,level,kind,scale,triangles,observed,history,locations,metrics,terms,family};
+ });
+ summary('Distinct details',fmt(all.length),fmt(all.filter(r=>r.level==='near').length)+' near · '+fmt(all.filter(r=>r.level==='far').length)+' distant');
+ summary('Measured bindings',ratio(measured,bindings),'Geometry matched to grain data');
+ summary('Retained views',ratio(views,all.length*4),'Four observations per detail');
+ summary('Materials',fmt(Object.keys(doc.surfaces).length),fmt(Object.keys(doc.scopes).length)+' locations');
+ $('status').textContent='Totals cover the whole register. '+fmt(doc.emptyVariants)+' variants without a mesh are excluded.';
+ for(const k of Object.keys(doc.surfaces).sort(collator.compare))$('material').add(new Option(title(k),k));
+ for(const k of Object.keys(doc.scopes).sort((a,b)=>(b==='Exterior')-(a==='Exterior')||collator.compare(doc.scopes[a],doc.scopes[b]))){
+  $('scope').add(new Option(doc.scopes[k]+(doc.scopes[k]===k?'':' · '+k),k));
+ }
+ $('register').hidden=false;
+ restore();
+}
+function filter(){
+ const {q,scope,level,material,state,sort}=values(),words=q.trim().split(/\s+/).map(norm).filter(Boolean);
+ results=[];
+ for(const d of all){
+  if(material&&d.material!==material||level&&d.level!==level)continue;
+  const uses=d.locations.filter(u=>(!scope||u.scope===scope)&&words.every(w=>d.terms.includes(w)||u.terms.includes(w)||w.length>=8&&d.id.startsWith(w)));
+  if(!uses.length)continue;
+  const n=d.observed.length,measured=uses.filter(u=>u.index!=null);
+  const copies=uses.reduce((s,u)=>s+u.copies,0);
+  if(state==='measured'&&!measured.length||state==='unmeasured'&&measured.length===uses.length||
+     state==='current'&&!n||state==='none'&&n||state==='pending'&&n===4||
+     state==='history'&&!d.history.some(h=>h[2]!==0)||state==='model'&&(!copies||d.kind!=='model')||state==='placed'&&!copies||state==='stock'&&copies)continue;
+  const active=[...new Set(measured.map(u=>u.index))];
+  const peaks=Array.from({length:6},(_,j)=>active.length?Math.max(...active.map(i=>d.metrics[i][j])):null);
+  results.push({...d,uses,name:uses[0].piece,copies,peaks,active,measured:measured.length,share:measured.length/uses.length});
+ }
+ const field=['run','patch','facets','collapsed','edges','area'].indexOf(sort);
+ const progress=(a,b)=>b.observed.length-a.observed.length||b.share-a.share||b.copies-a.copies;
+ results.sort((a,b)=>{
+  let delta=0;
+  if(field!==-1)delta=(b.peaks[field]??-1)-(a.peaks[field]??-1);
+  else if(sort==='progress')delta=progress(a,b);
+  else if(sort==='least')delta=progress(b,a);
+  else if(sort==='copies'||sort==='triangles')delta=b[sort]-a[sort];
+  return delta||byName(a,b);
+ });
+}
+function address(){
+ const params=new URLSearchParams();
+ for(const [k,v] of Object.entries(values()))if(v&&(k!=='sort'||v!=='progress'))params.set(k,v);
+ if(open)params.set('id',open);
+ else if(page)params.set('page',page+1);
+ history.replaceState(null,'',location.pathname+(params.size?'?'+params:''));
+}
+function restore(){
+ const p=new URLSearchParams(location.search);
+ for(const k of controls){
+  $(k).value=p.get(k)||'';
+  if(k==='sort'&&!$(k).value)$(k).selectedIndex=0;
+ }
+ filter();
+ const id=p.get('id'),pos=id?results.findIndex(d=>d.id===id):-1;
+ open=pos<0?'':id;
+ page=pos<0?Math.max(0,Math.min(Math.ceil(results.length/batch)-1,parseInt(p.get('page'),10)-1||0)):Math.floor(pos/batch);
+ draw();
+ if(id&&pos<0)$('range').textContent='The linked detail is unavailable in this selection.';
+ if(open)document.querySelector('.selected').scrollIntoView({block:'start'});
+}
+function readings(m){
+ const article=node('article');
+ article.append(node('p',length(m[0])+' longest run · '+area(m[1])+' largest patch · '+area(m[5])+' total surface'),
+  node('p',fmt(m[7])+' feature edges · '+fmt(m[8])+' long edges · '+fmt(m[6])+' straight runs · '+fmt(m[9])+' flat discs'),
+  node('p',fmt(m[2])+' facet candidates · '+fmt(m[3])+' collapsed faces · '+fmt(m[4])+' non-manifold edges'));
+ const chart=node('div',null,'bands');
+ for(const label of ['Span','Samples','Quiet','Mean sag'])chart.append(node('small',label));
+ let k=data.fields.length;
+ for(const band of data.bands){
+  const [n,q,mean]=m.slice(k,k+3);k+=3;
+  for(const value of [band+' mm',fmt(n),n?fmt(q):'—',n?decimal(mean)+' mm':'—'])chart.append(node('span',value));
+ }
+ article.append(chart);
+ if(m[0]||m[1]){
+  const witness=node('details');
+  witness.append(node('summary','Find these features on the piece'));
+  witness.append(node('p','Scaled local coordinates in millimetres, before placement and rotation. The patch points show two distant points on its surface.'));
+  for(const [j,label] of ['Longest run','Largest patch'].entries()){
+   const pair=m.slice(k,k+6);k+=6;
+   if(m[j])witness.append(node('p',label+' '+pair.slice(0,3).join(', ')+' → '+pair.slice(3).join(', ')));
+  }
+  article.append(witness);
+ }
+ return article;
+}
+function detail(d){
+ const tr=node('tr',null,'expand'),td=node('td',null,'detail');
+ tr.id='detail-'+d.id;td.colSpan=7;tr.append(td);
+ const columns=node('div',null,'columns'),first=node('div'),second=node('div');
+ td.append(columns);columns.append(first,second);
+ const links=node('div',null,'links');
+ links.append(link('Link to this detail','?id='+d.id),link('Compare mesh levels','?q='+encodeURIComponent(d.name)+'&material='+encodeURIComponent(d.material)));
+ first.append(links,node('h3',d.role+' · '+d.material),
+  node('p',title(d.family)+' · '+title(d.kind)+' · '+mesh(d.level)+' mesh'),
+  node('p',fmt(d.triangles)+' triangles · Scale '+d.scale.join(' × ')));
+ const surface=data.surfaces[d.material];
+ for(const [map,size] of Object.entries(surface.maps))first.append(node('p',title(map)+' map · '+size.join(' × ')+' px'));
+ if(surface.missing)first.append(node('p',fmt(surface.missing)+' missing finish inputs','missing'));
+ const views=node('div',null,'views');
+ data.views.forEach((name,i)=>{
+  const item=node('div'),current=d.observed.includes(i);
+  item.append(node('small',title(name)),node('span',current?'Retained':'Needed',current?'measured':'muted'));views.append(item);
+ });
+ first.append(views);
+ if(d.history.length){
+  const records=node('details');
+  records.append(node('summary','Observation history · '+fmt(d.history.length)));
+  for(const [date,view,status] of d.history.slice().reverse())records.append(node('p',[date,title(data.views[view]),data.statuses[status]].filter(Boolean).join(' · '),status?'missing':'measured'));
+  first.append(records);
+ }else first.append(node('p','No manual observations recorded.'));
+ first.append(node('small','Detail ID'),node('code',d.id));
+ second.append(node('h3','Where this detail occurs'));
+ if(d.uses.length<d.locations.length)second.append(node('p',ratio(d.uses.length,d.locations.length)+' bindings match your filters. The detail link shows them all.'));
+ const group=new Map();
+ for(const u of d.uses){
+  if(!group.has(u.index))group.set(u.index,[]);
+  group.get(u.index).push(u);
+ }
+ for(const [index,uses] of group){
+  const section=node('div');
+  for(const u of uses){
+   const p=node('p');
+   p.append(node('b',u.piece+' · '));
+   const place=data.scopes[u.scope];
+   p.append(u.scope==='Exterior'?place:link(place,'./#room/'+encodeURIComponent(u.scope)));
+   p.append(' · '+(u.copies?fmt(u.copies)+(u.copies===1?' copy':' copies'):'Unused stock'));
+   section.append(p);
+  }
+  second.append(section,index==null?node('p','No matching grain measurements.','missing'):readings(d.metrics[index]));
+ }
+ return tr;
+}
+function row(d){
+ const active=open===d.id;
+ const tr=node('tr',null,active?'row selected':'row'),cell=node('td'),button=node('button',null,'reveal');
+ button.type='button';button.setAttribute('aria-expanded',String(active));
+ if(active)button.setAttribute('aria-controls','detail-'+d.id);
+ const name=node('span');
+ const extra={collapsed:fmtOrDash(d.peaks[3])+' collapsed faces',edges:fmtOrDash(d.peaks[4])+' non-manifold edges',
+              area:fmtOrDash(d.peaks[5],area)+' surface',triangles:fmt(d.triangles)+' triangles'}[$('sort').value];
+ name.append(node('b',d.name+' · '+d.material),node('span',mesh(d.level)+' · '+d.family+' · '+(extra||(d.copies?fmt(d.copies)+(d.copies===1?' copy':' copies'):'Unused stock')),'meta'));
+ button.append(name);cell.append(button);tr.append(cell);
+ button.onclick=()=>{
+  open=active?'':d.id;address();draw();
+  const focused=$(tr.id).querySelector('button');focused.focus({preventScroll:true});
+  if(focused.getBoundingClientRect().top<0||focused.getBoundingClientRect().bottom>innerHeight)focused.scrollIntoView({block:'center'});
+ };
+ tr.id='row-'+d.id;
+ function append(label,text,cls='metric'){
+  const cell=node('td',text,cls);cell.dataset.label=label;tr.append(cell);return cell;
+ }
+ const scope=append('Location',data.scopes[d.uses[0].scope],'');
+ if(d.uses.length>1)scope.append(node('span','+ '+fmt(d.uses.length-1)+(d.uses.length===2?' binding':' bindings'),'meta'));
+ append('Measured',ratio(d.measured,d.uses.length),'metric '+(d.measured?'measured':'missing'));
+ append('Views',ratio(d.observed.length,4),'metric '+(d.observed.length?'measured':'muted'));
+ append('Longest run',fmtOrDash(d.peaks[0],length));append('Largest patch',fmtOrDash(d.peaks[1],area));append('Facets',fmtOrDash(d.peaks[2]));
+ return tr;
+}
+function fmtOrDash(v,fn=fmt){return v==null?'—':fn(v)}
+function draw(){
+ const n=results.length,start=page*batch,end=Math.min(n,start+batch);
+ $('range').textContent=n?fmt(start+1)+'–'+fmt(end)+' of '+fmt(n)+(n===1?' detail':' details'):'0 details';
+ const measured=results.reduce((s,r)=>s+r.measured,0),total=results.reduce((s,r)=>s+r.uses.length,0);
+ $('count').textContent=ratio(measured,total)+' bindings measured · '+fmt(results.reduce((s,r)=>s+r.observed.length,0))+' retained views';
+ const list=document.createDocumentFragment();
+ for(const d of results.slice(start,end)){list.append(row(d));if(open===d.id)list.append(detail(d))}
+ $('list').replaceChildren(list);$('empty').hidden=n>0;
+ $('paging').hidden=n<=batch;
+ $('prev').disabled=!page;$('next').disabled=end===n;
+ $('page').textContent='Page '+fmt(page+1)+' of '+fmt(Math.ceil(n/batch));
+}
+function refresh(){page=0;open='';filter();address();draw()}
+function turn(step){page+=step;open='';address();draw();$('tabletop').scrollIntoView();$('list').querySelector('button')?.focus({preventScroll:true})}
+$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);
+$('reset').onclick=()=>{for(const k of controls)$(k).value=k==='sort'?'progress':'';refresh();$('q').focus()};
+document.querySelector('form').onsubmit=e=>e.preventDefault();
+for(const k of controls)$(k).addEventListener(k==='q'?'input':'change',refresh);
+try{
+ const response=await fetch('materials.json',{cache:'no-cache'});
+ if(!response.ok)throw Error('Register unavailable');
+ load(await response.json());
+ window.addEventListener('popstate',restore);
+}catch(error){
+ $('register').hidden=true;$('status').replaceChildren('Material register unavailable. ',link('Retry','materials.html'));
+ console.error(error);
+}
+</script>
+</body></html>

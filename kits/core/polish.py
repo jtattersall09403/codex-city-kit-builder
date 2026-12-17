@@ -83,13 +83,12 @@ def cut_profile(profile,m):
 def turned(f,m,x,y,profile,n,phase):
  # Shared continuous UV development for a lathe, stone shaft or iron pin.
  profile=cut_profile(profile,m)
- rings=[];travel=[0.];seed=1.132*x-2.371*y+profile[0][0]
+ rings=[];seed=1.132*x-2.371*y+profile[0][0]
  for j,(z,r) in enumerate(profile):
   if j:
    dz=z-profile[j-1][0];dr=r-profile[j-1][1]
    length=hypot(dz,dr)
    if length<1e-8:continue
-   travel.append(travel[-1]+length)
   amp=min(.004*r,edge(m,0,max(r,.001))*.39)
   points=[]
   for i in range(n):
@@ -102,18 +101,7 @@ def turned(f,m,x,y,profile,n,phase):
   if hypot(row[0][0]-x,row[0][1]-y)<1.e-6:continue
   centre=(x,y,row[0][2])
   for i in range(n):f.face(m,[centre,row[i-1],row[i]][::s])
- for k,(p,q) in enumerate(zip(rings,rings[1:])):
-  # Ring circumference at the actual section. Anchor the seam at the back.
-  R=hypot(p[0][0]-x,p[0][1]-y);S=hypot(q[0][0]-x,q[0][1]-y)
-  for i in range(n):
-   a=(i/n-.5)*tau;b=a+tau/n
-   poly=[p[i-1],p[i],q[i],q[i-1]]
-   lo,hi=travel[k:k+2]
-   if min(R,S)<.00001:f.face(m,poly)
-   elif abs(p[0][2]-q[0][2])<.001:f.face(m,poly,uv=[v[:2] for v in poly])
-   else:
-    mid=(R+S)*.5
-    f.face(m,poly,uv=[(a*mid,lo),(b*mid,lo),(b*mid,hi),(a*mid,hi)])
+ f.loft(m,rings,cap=False)
 
 def loop(f,m,x,y,z,r,wire,phase=0):
  # Forged drop ring. No coincident caps where the two ends of the bend meet.

@@ -75,3 +75,11 @@ Submit a camera review using `python src/room_review.py --record notes.json`. Us
 In the 3D viewer open **?** then **Surface maps**. Each link shows the loaded texture width and the original source width in pixels. Open the link to check the complete colour, normal or roughness image. The viewer measures projected UV size after the camera settles. Nearby surfaces receive more detail and distant surfaces retain smaller mip levels. The map budget estimates GPU memory for these textures and their mip levels only. It excludes geometry, shadows and temporary decoding buffers.
 
 In the gallery and register, **Native source** means the room render used uncapped texture inputs. **Capped preview** gives the recorded texture limit in pixels. These captions describe renderer inputs. They make no claim of full visual approval.
+
+## Physical stock
+
+The review task measures both detail levels for the exterior and any installed rooms. Open materials.html beside inspection.html. Filter by material, piece, assembly and level, then sort by geometric findings or visual coverage. One construction detail may have several placements. An excessive weld count or long line is a lead to inspect, including possible hidden contacts. It is not a visible failure by itself. Grey, finished, grazing and underside observations each need a real image and note. Keep full evidence outside the public atlas.
+
+Run material_review.py with the four CSVs produced by review.sh to refresh the detailed ledger. Its --record option accepts a detail ID and requires --image, --view and --note. Run material_page.py afterwards to publish the condensed index. The placement register remains independent of this inspection.
+
+When retaining rooms across an exterior rebuild, set ROOM_EXPORT to the matching game room folder if one exists. The normal site build checks the source links, retains Review/before-rebuild.json and reissues links by stable door slot for pure renumbering. A changed door location requires refitting. Keep previous builds outside the served atlas until the new build passes.

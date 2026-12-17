@@ -49,6 +49,13 @@ class Coats:
             conf = self.shader.config()
             active = {p:conf['profiles'][p] for p in self.by_place.values()}
             contacts = {k:[soil_beds.bed(k,None),soil_beds.origin(k),conf.get('seams',{}).get(k,0)] for k in self.by_piece}
+            import soil_sources
+            for k,field in soil_sources.sources().items():
+                if k in contacts:
+                    digest.update(Path(soil_sources.__file__).read_bytes())
+                    digest.update(json.dumps([k,field],sort_keys=True).encode())
+            if conf.get('marks') and any(any(c[1]) for c in contacts.values()):
+                digest.update(json.dumps([(row,conf['profiles'][row[-1]]) for row in conf['marks']]).encode())
             digest.update(json.dumps([conf['materials'],active,contacts],sort_keys=True).encode())
         digest.update(json.dumps(sorted(self.by_place.items()),separators=(',',':')).encode())
         return dict(soil=dict(force=self.force,profiles=dict(Counter(self.by_place.values())),

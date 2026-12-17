@@ -7,6 +7,7 @@ from fabric import *
 from functools import partial
 from shopfloor import bay,deck,rail,hearth,bloom
 from fittings import lantern
+import settled_flags
 
 def layout(p):
  n=p['bays'];left=-6.4;right=left+n*3.2
@@ -180,7 +181,10 @@ def dry(f,p):
  B=f.box
  left,right,c,step=layout(p)
  x=p['split']
- B('flags',(right+x)/2,0,-.128,right-x+.023,5.732,.256,hit=True)
+ if f.lod:B('flags',(right+x)/2,0,-.128,right-x+.023,5.732,.256,hit=True)
+ else:
+  with f.at((right+x)/2,0):
+   settled_flags.floor(f,right-x+.023,5.732,.256,stone='freestone',seed='dry',camber=lambda u,v:.005)
  B('oldstone',(left+x)/2,0,-.866,x-left+.014,5.706,.247)
  with f.at(step,1.284,0):folded(f)
  # Ground vault shell, sealed masonry floor above with a separate dry walking surface.

@@ -29,3 +29,11 @@ The current consolidation path changes local coordinates, so it cannot preserve 
 ## Evidence
 
 The warm timber comparison used identical geometry and light with the eye 1.61 m above the walking surface. Median visible oak luma was 44.8, 42.3 and 39.7 out of 255 for civic, street and quay. Use these samples to judge the relative effect. Check sky and night exposures separately. At the lower quay wall and paving seams, compare corresponding corner colours on the two contacting models. Measure both median and worst differences. Repeat at every LOD and after packing. A flat-coloured seam can still have a geometric fault, so also inspect the edge in grey.
+
+## Local buildup and paving
+
+Use the same SOIL_PLAN directory for all three outputs. The optional soil-fields.json defines circular marks in plan metres. Each mark gives east, north, the two radii where feathering starts and ends, and an exposure name. Paving cells sample the normalized combination of all overlapping marks in world coordinates. Set the grid pitch in soil-beds.json to match the geometry. A local origin at the wrong grid cell can restart the shading at a join. Test actual shared edges, including those crossing the coordinate axes.
+
+Use soil-sources.json for a localized source on a named mesh. The SmithyShop recipe tracks soot up the flue and reduces it toward the workbench. Each plume is a stack of sections in local metres. Supply elevation, centre X and Y, half widths X and Y, intensity multiplier and horizontal feather distance. The strongest overlapping plume wins. End sections continue outside their elevation range. Return the peak to the base value to terminate a plume. Exclude lights and glazing. An absent file leaves the ordinary response unchanged.
+
+Keep oak warm by default. The current site opts in only on Davit and PileSister. Choose a different degree of dirt on the same timber without changing the species or its end-grain treatment. Weathering, local deposits and moisture have different causes. Compare them separately in one fixed view before combining them.

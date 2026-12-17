@@ -94,4 +94,23 @@ if __name__=='__main__':
  else:
   from district import build
   build(lib,put)
+ # Back up the old placement table for any fitted rooms. Door numbers
+ # can drift on an unrelated insertion even if the opening never moved.
+ from pathlib import Path
+ linked='row' not in sys.argv and 'test' not in sys.argv and Path('atlas/rooms/index.json').is_file()
+ if linked:
+  import relink
+  import os
+  game=os.environ.get('ROOM_EXPORT')
+  current=Path('atlas/city.json')
+  former=Path('Review/before-rebuild.json')
+  former.parent.mkdir(exist_ok=True)
+  relink.relink(current,current,game=game)
+  former.write_bytes(current.read_bytes())
  bake()
+ if linked:
+  print(relink.relink(former,current,game=game,apply=True))
+  # Reissue the door schedule with the updated layout before validating.
+  import subprocess
+  subprocess.run([sys.executable,'src/interiors.py'],check=True)
+  relink.relink(current,current,game=game)

@@ -1,6 +1,6 @@
 {
-  "revision": "a80f908a430a13e003f5917c812ae50b4cce4e89f7dcdf216185956c23d4d523",
-  "sha256": "770fa6fa117d74c8446fa0e31bf10396c4145c53c950ca91831ea10a10eae049",
+  "revision": "5b3dbfb551e9ae24642505638ad694502b16539298e654f1aec41290378013d6",
+  "sha256": "ab7c7fd2cb94aa07730af2c55e0b834b0a2d2a9135f5face4c03d5614396d355",
   "tables": {
     "meta": 8,
     "host": 196,
@@ -17,10 +17,10 @@
     "corridor": 346,
     "paving": 909,
     "candidate": 284,
-    "subject": 1515,
+    "subject": 1519,
     "membership": 5186,
-    "inspection": 5624,
-    "cost": 5597,
+    "inspection": 5628,
+    "cost": 5601,
     "interior": 61,
     "room": 0,
     "passage": 0,
@@ -45,24 +45,24 @@
     "sign_fit": 20
   },
   "review": {
-    "subjects": 1515,
+    "subjects": 1519,
     "approved": 0,
-    "views": 5591,
+    "views": 5595,
     "states": {
-      "unseen": 5424,
+      "unseen": 5428,
       "unverified": 107,
       "stale": 60
     },
     "inspections": 118,
     "coverage": 3794,
-    "revision": "a80f908a430a13e003f5917c812ae50b4cce4e89f7dcdf216185956c23d4d523",
+    "revision": "5b3dbfb551e9ae24642505638ad694502b16539298e654f1aec41290378013d6",
     "rendered": 167,
     "reviewed": 95,
     "renders": 431,
     "retained": 0,
     "fullGrids": 13,
     "fullChecks": 0,
-    "sightMeasured": 5591,
-    "costMeasured": 5591
+    "sightMeasured": 5595,
+    "costMeasured": 5595
   }
 }

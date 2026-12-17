@@ -1,7 +1,7 @@
 """A staggered pavement on a continuous recessed bed. Dimensions in metres.
 
-Local Z=0 is the walking datum. Only the original rectangular bearing has
-collision. Camber is a rise in metres at (x,y), for example where the margin
+Local Z=0 is the walking datum. Only the continuous bearing has collision.
+Camber is a rise in metres at (x,y), for example where the margin
 crosses a slightly proud footing. Use one grain of stone on each flag. The
 bonded flags texture stays on the bedding and simplified distance shell.
 """
@@ -22,13 +22,15 @@ def _joints(length,pitch,stagger,rng):
     yield length/2
 
 
-def _stone(f,rng,mat,width,depth,lift):
+def _stone(f,rng,mat,width,depth,lift,project=None):
     a,b=width/2,depth/2
     tilt=rng.uniform(-.003,.003),rng.uniform(-.003,.003)
     settle=rng.uniform(-.0037,.0023)
     phase=rng.uniform(0,2*pi)
     shift=rng.random(),rng.random()
     wear=rng.uniform(.001,.006)
+    def point(x,y,z):
+        return (*project(x,y),z) if project else (x,y,z)
     def surface(x,y):
         return (lift(x,y)+settle+tilt[0]*x/a+tilt[1]*y/b+
                 .0015*cos(16*x-7*y+phase)+.0009*sin(41*x+22*y+phase))
@@ -51,14 +53,14 @@ def _stone(f,rng,mat,width,depth,lift):
             z=surface(X,Y)
             gap=rng.uniform(.0028,.0061)
             def inset(amount,height):
-                return X*(1-amount/a),Y*(1-amount/b),height
+                return point(X*(1-amount/a),Y*(1-amount/b),height)
             stations.append((inset(gap,-.041),
                              inset(gap+.003+loss*.36,z-rng.uniform(.009,.016)-.26*loss),
                              inset(gap+rng.uniform(.007,.021)+loss,z-.16*loss)))
     # Keep one grain projection over the whole walking face. Turn the
     # grain down the skirt by measured run rather than projecting it flat.
     x,y=a*rng.uniform(-.14,.14),b*rng.uniform(-.14,.14)
-    centre=(x,y,surface(x,y)-wear)
+    centre=point(x,y,surface(x,y)-wear)
     run=0.
     for i,p in enumerate(stations):
         q=stations[i-1]
@@ -71,14 +73,18 @@ def _stone(f,rng,mat,width,depth,lift):
         run=end
 
 
-def floor(f,width,depth,thickness,*,pitch=(.899,.682),stone='worn',
-          seed='floor',camber=None,hit=True):
-    """Lay a centred rectangular field. Pitch gives nominal length and course depth."""
+def _validate(width,depth,thickness,pitch,stone):
     if (len(pitch)!=2 or not all(map(isfinite,(width,depth,thickness,*pitch))) or
             min(width,depth)<.23 or min(pitch)<.52 or thickness<.072):
         raise ValueError('invalid pavement dimensions')
     if stone not in ('freestone','worn','basalt','ivory','wet'):
         raise ValueError('use single-stone grain for set flags')
+
+
+def floor(f,width,depth,thickness,*,pitch=(.899,.682),stone='worn',
+          seed='floor',camber=None,hit=True):
+    """Lay a centred rectangular field. Pitch gives nominal length and course depth."""
+    _validate(width,depth,thickness,pitch,stone)
     if hit:f.hit(0,0,-thickness/2,width,depth,thickness)
     if f.lod:
         f.box('flags',0,0,-thickness/2,width,depth,thickness)
@@ -97,3 +103,44 @@ def floor(f,width,depth,thickness,*,pitch=(.899,.682),stone='worn',
                 return z
             with f.at(x,y):
                 _stone(f,rng,stone,right-left,north-south,lift)
+
+
+def splayed(f,polygon,thickness,*,pitch=(.899,.682),stone='worn',
+            seed='return',rise=.005):
+    """Pave a convex four-sided return. Caller retains the surveyed collision.
+
+    Use the counterclockwise wall corners beginning at the first course.
+    The two ends can splay independently. Re-count closures on every course
+    so the last row need not cram the first row's stones into a narrow end.
+    Project in metres after cutting to maintain grain scale on the raked edges.
+    """
+    if len(polygon)!=4 or any(len(v)!=2 or not all(map(isfinite,v)) for v in polygon):
+        raise ValueError('expected four finite paving corners')
+    if not isfinite(rise) or not 0<=rise<=.018:
+        raise ValueError('excessive paving rise')
+    edges=[(x-polygon[i-1][0],y-polygon[i-1][1]) for i,(x,y) in enumerate(polygon)]
+    lengths=[hypot(x,y) for x,y in edges]
+    for i,(x,y) in enumerate(edges):
+        u,v=edges[i-1]
+        if u*y-v*x<=.32*lengths[i]*lengths[i-1]:
+            raise ValueError('use counterclockwise convex bays without acute slivers')
+    _validate(min(lengths[1::2]),min(lengths[::2]),thickness,pitch,stone)
+    f.loft('flags',[[(*v,z) for v in polygon] for z in (-thickness,0 if f.lod else -.017)])
+    if f.lod:return
+    rng=Random(str(f.key)+'/'+str(seed))
+    p,a,b,q=polygon
+    def between(start,end,t):
+        return (start[0]+t*(end[0]-start[0]),start[1]+t*(end[1]-start[1]))
+    depth=(lengths[0]+lengths[2])*.5
+    rows=list(_joints(depth,pitch[1],False,rng))
+    for j,(south,north) in enumerate(zip(rows,rows[1:])):
+        y=(south+north)/2
+        start,end=between(p,q,.5+y/depth),between(a,b,.5+y/depth)
+        width=hypot(end[0]-start[0],end[1]-start[1])
+        joints=list(_joints(width,pitch[0],j%2,rng))
+        for left,right in zip(joints,joints[1:]):
+            x=(left+right)/2
+            def project(u,v):
+                t=.5+(y+v)/depth
+                return between(between(p,q,t),between(a,b,t),.5+(x+u)/width)
+            _stone(f,rng,stone,right-left,north-south,lambda u,v:rise,project)

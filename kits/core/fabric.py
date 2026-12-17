@@ -56,23 +56,32 @@ class Fabric:
    return timber(self,m,x,y,z,w,d,h,b,shift)
   if not b:
    ring=[(x1,y1),(x2,y1),(x2,y2),(x1,y2)]
-   self.loft(m,[[(*p,z1) for p in ring],[(*p,z2) for p in ring]],shift)
+   self.loft(m,[[(*p,z1) for p in ring],[(*p,z2) for p in ring]],shift,wrap=False)
    return
   A=[(x1+b,y1+b),(x2-b,y1+b),(x2-b,y2-b),(x1+b,y2-b)]
   B=[(x1,y1+b),(x1+b,y1),(x2-b,y1),(x2,y1+b),(x2,y2-b),(x2-b,y2),(x1+b,y2),(x1,y2-b)]
-  self.loft(m,[[(*p,z1+b) for p in B],[(*p,z2-b) for p in B]],shift,False)
+  self.loft(m,[[(*p,z1+b) for p in B],[(*p,z2-b) for p in B]],shift,False,wrap=False)
   for s,z0 in [(1,z2),(-1,z1)]:
    self.face(m,[(*p,z0) for p in A[::s]],shift)
    for i in range(4):
     a=(*A[i],z0);a2=(*A[(i+1)%4],z0)
     p,q,r=[(*B[j%8],z0-b*s) for j in range(i*2,i*2+3)]
     self.face(m,[p,q,a][::s],shift);self.face(m,[q,r,a2,a][::s],shift)
- def loft(self,m,rings,shift=(0,0),cap=True):
+ def loft(self,m,rings,shift=(0,0),cap=True,*,wrap=None):
   if m in ('oak','drift','cedar') and not self.lod:
    from worked import loft_grain
    if loft_grain(self,m,rings,shift,cap):return
   if cap:
    self.face(m,rings[0][::-1],shift);self.face(m,rings[-1],shift)
+  # A single chart follows the circumference of pitched or curved stock.
+  # Leave rectangular walls and dressed bevels on their bonding planes.
+  if wrap is None:wrap=len(rings)>1 and len(rings[0])>=5
+  if wrap and m not in ('signpaint','brocade') and not (self.key.startswith('Lane') and m in ('wash','setts')):
+   from development import panels
+   from itertools import repeat
+   p,q=panels(rings)
+   self.faces[m].extend(zip(p@self.R.T+self.org,q,repeat(shift)))
+   return
   for l,h in zip(rings,rings[1:]):
    for i in range(len(l)):self.face(m,[l[i-1],l[i],h[i],h[i-1]],shift)
  def turn(self,m,x,y,profile,n=12,a=0):

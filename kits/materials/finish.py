@@ -133,6 +133,9 @@ def bake(key):
   if key in ('setts','wash'):
    wear=.12*wear+.88*(mask-.109)/.76
   else:wear=.38*wear+.62*(mask-.06)/.774
+ if key in ('iron','bronze'):
+  from forgeskin import wear as forged_wear
+  wear=forged_wear(key,value,wear)
  wear=np.clip(.81*wear+.19*mean(wear,1),0,1)
  r=p.rough-(p.rough-p.smooth)*wear
  im=Image.fromarray(np.rint(r*255).astype('uint8'))

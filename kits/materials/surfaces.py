@@ -28,6 +28,9 @@ groove=sat(-grain*1.1-1)*sat(noise(30,4)+.26)
 wood=grain*.52+fine*.16+r*.26-groove*2.3
 for k,c in dict(oak=(96,65,45),cedar=(143,105,69),straw=(175,142,88)).items():
  out(k,c,wood*(2 if k=='straw' else 1),1+.13*coarse+.16*grain+.065*r+.086*fine-.41*groove,2,35)
-for k,rgb in dict(iron=(58,54,50),bronze=(157,108,48),madder=(104,34,26),shadow=(28,24,24),glaze=(70,92,91),amber=(225,151,75)).items():
- out(k,rgb,rock*.23,t,1,123 if k in ('iron','bronze','glaze') else 21)
+from forgeskin import recipe as metal
+for k in ('iron','bronze'):
+ out(*metal(k,N))
+for k,rgb in dict(madder=(104,34,26),shadow=(28,24,24),glaze=(70,92,91),amber=(225,151,75)).items():
+ out(k,rgb,rock*.23,t,1,123 if k=='glaze' else 21)
 Path('materials/index.json').write_text(json.dumps(meta,indent=1))

@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parents[1]
 for name in ('kits/core','kits/materials','kits/blackwood','cities/gideon'):
     sys.path.insert(0,str(ROOT/name))
 from fabric import Fabric, frame
-from settled_flags import floor
+from settled_flags import floor, splayed
 
 META=json.loads((ROOT/'kits/materials/scales.json').read_text())
 
@@ -52,6 +52,45 @@ class SettledPavement(unittest.TestCase):
                 self.assertLess(height.max(),.031)
                 self.assertGreater(height.std(),.002)
                 self.assertLess(np.mean(np.abs(height)<.0001),.1)
+
+    def test_skewed_floor(self):
+        returns=[('Trial','Splay',[[0.,-2.],[4.74,.42],[1.01,5.67],[0.,3.74]])]
+        returns.append(('Trial','Narrow end',[[0.,-.85],[6.,-1.6],[4.,2.61],[0.,2.]]))
+        for key,seed,poly in returns:
+            with self.subTest(shape=seed):
+                f=Fabric(key);far=Fabric(key,1)
+                rng=f.r.getstate()
+                for m in [f,far]:
+                    with m.at(1.52,-.824,0,.441):splayed(m,poly,.174,stone='freestone',seed=seed)
+                    self.assertEqual(len(m.hulls),0)
+                self.assertEqual(rng,f.r.getstate())
+                self.assertEqual(len(far.pack(META)['flags']),36)
+                mesh=f.pack(META,detail='assembly')
+                verts=np.vstack(list(mesh.values()))
+                self.assertTrue(np.isfinite(verts).all())
+                p,a,b,q=np.asarray(poly)
+                area=.5*((b[0]-p[0])*(q[1]-a[1])-(b[1]-p[1])*(q[0]-a[0]))
+                self.assertLess(len(verts)//3,225*area+370)
+                u,v=[t.reshape(-1,1) for t in np.meshgrid(np.linspace(.014,.986,283),np.linspace(.014,.986,217))]
+                P=(1-u)*((1-v)*p+v*q)+u*((1-v)*a+v*b)
+                rays=np.c_[P,np.full(len(P),.15)]@frame(.441).T+[1.52,-.824,0]
+                scene=EmbreeScene()
+                stones=TriangleMesh(scene,np.ascontiguousarray(mesh['freestone'][:,:3].reshape(-1,3,3),dtype='f'))
+                bed=TriangleMesh(scene,np.ascontiguousarray(mesh['flags'][:,:3].reshape(-1,3,3),dtype='f'))
+                hits=scene.run(rays.astype('f'),np.tile([0,0,-1],(len(rays),1)).astype('f'),output=1)
+                h=.15-hits['tfar']
+                self.assertTrue((hits['geomID']>=0).all())
+                self.assertGreater(h.min(),-.025)
+                self.assertLess(h.max(),.025)
+                self.assertGreater(h.std(),.002)
+                self.assertGreater((hits['geomID']==0).mean(),.88)
+                self.assertLess((hits['geomID']==0).mean(),.99)
+
+    def test_invalid_polygon(self):
+        for poly in ([(0,0),(1,1),(1,-1),(0,-1)],[(0,0),(1,1),(1,-1),(0,1)],
+                     [(0,0),(1,0),(1,1)],[(0,0),(1,0),(1,1),(0,float('nan'))],
+                     [(0,0),(1,0),(1,0),(0,1)]):
+            with self.assertRaises(ValueError):splayed(Fabric('FloorTrial'),poly,.174)
 
     def test_limits(self):
         for options in (dict(camber=lambda x,y:.06),dict(pitch=(0,.65)),

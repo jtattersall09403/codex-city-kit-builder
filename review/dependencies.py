@@ -134,7 +134,7 @@ def soil_paths(source):
  viewer=source.parent/'viewer' if split else source
  plan=source.parent/('cities/gideon/soil.json' if split else 'plans/soil.json')
  plan=Path(os.environ.get('SOIL_PLAN',plan))
- return shaders/'soiling.py',viewer/'soil_render.py',shaders/'soil_beds.py',plan,plan.with_name('soil-beds.json')
+ return shaders/'soiling.py',viewer/'soil_render.py',shaders/'soil_beds.py',plan,plan.with_name('soil-beds.json'),plan.with_name('soil-fields.json'),shaders/'soil_sources.py',plan.with_name('soil-sources.json')
 
 class Soil:
  """Recipe projected onto a placement. No imports of Blender or build code.
@@ -144,7 +144,7 @@ class Soil:
  proof that a particular camera changed.
  """
  def __init__(self,source):
-  shader,render,beds,plan,contacts=soil_paths(source)
+  shader,render,beds,plan,contacts,fields,local,emissions=soil_paths(source)
   self.doc=json.loads(plan.read_bytes()) if plan.is_file() else {'default':'clean'}
   self.profiles={name:key(values) for name,values in self.doc.get('profiles',{}).items() if name!='clean'}
   self.skip=set(self.doc.get('skip',()))
@@ -153,6 +153,9 @@ class Soil:
   self.program=key([common,*[hashit(p.read_bytes()) if p.is_file() else None for p in (render,beds)]])
   contact=json.loads(contacts.read_bytes()) if contacts.is_file() else {}
   self.beds=[(re.compile(pattern),float(z)) for pattern,z in contact.get('rules',[])]
+  self.sources=json.loads(emissions.read_bytes())['sources'] if emissions.is_file() else {}
+  self.source_version=hashit(local.read_bytes()) if local.is_file() else None
+  self.marks=json.loads(fields.read_bytes())['marks'] if fields.is_file() else []
   self.grids=[(re.compile(pattern),float(pitch)) for pattern,pitch in contact.get('grids',[])]
   self.cache={}
 
@@ -178,7 +181,14 @@ class Soil:
              ((1 if ns=='N' else -1)*int(j)+.5)*pitch)
      break
    seam=self.doc.get('seams',{}).get(mesh,0)
-   self.cache[tag]=key([self.program,mesh,bed,origin,seam,[(m,self.materials[m]) for m in tag[1]]])
+   inputs=[self.program,mesh,bed,origin,seam,[(m,self.materials[m]) for m in tag[1]]]
+   if mesh in self.sources:inputs.append([self.source_version,self.sources[mesh]])
+   if any(origin) and self.marks:
+    # One additional metre conservatively includes the outer stone border.
+    near=[[x,y,inner,r,label,self.profiles.get(label)] for x,y,inner,r,label in self.marks
+          if abs(x-origin[0])<r+pitch/2+1 and abs(y-origin[1])<r+pitch/2+1]
+    if near:inputs.append(near)
+   self.cache[tag]=key(inputs)
   return self.cache[tag]
 
  def placement(self,row,piece,room=None,force=None):

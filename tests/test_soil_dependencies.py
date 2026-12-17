@@ -33,7 +33,9 @@ class SoilProof(unittest.TestCase):
                   'default':'cold','rules':[['Remote','hot']],
                   'roomRules':[['Hall','inside']],'skip':[],'seams':{},'materials':{}}
         self.beds={'rules':[],'grids':[]}
-        for name in ('soil_render.py','soil_beds.py','export.py','writer.cpp'):
+        self.marks=[]
+        self.sources={}
+        for name in ('soil_render.py','soil_beds.py','soil_sources.py','export.py','writer.cpp'):
             (c.src/name).write_text('# fixture')
         (c.src/'soiling.py').write_text("register('pine',1,.2)\nregister('slate',1,.3)\n")
         c.city['layout'][0][0]='LaneW2N0'
@@ -43,6 +45,8 @@ class SoilProof(unittest.TestCase):
 
     def write(self):
         self.path.write_text(json.dumps(self.doc))
+        self.path.with_name('soil-fields.json').write_text(json.dumps(dict(marks=self.marks)))
+        self.path.with_name('soil-sources.json').write_text(json.dumps(dict(sources=self.sources)))
         self.path.with_name('soil-beds.json').write_text(json.dumps(self.beds))
 
     def receipt(self,force=None,grey=False):
@@ -61,6 +65,24 @@ class SoilProof(unittest.TestCase):
         token=dependencies.key(self.case.pose)
         return dict(cameras={token:lit},unlit={token:unlit},
                     soil=dict(views={token:replay},profiles=recipe.profiles))
+
+    def test_only_local_sources_affect_details(self):
+        self.beds['grids']=[['Lane([EW])([0-9]+)([NS])([0-9]+)',24]]
+        self.doc['profiles']['paving']=[.4]*7
+        self.doc['default']='paving'
+        self.write()
+        old=self.receipt()
+        self.marks.append([200,100,2,3,'cold'])
+        self.sources['Absent']={'base':.6}
+        self.write()
+        self.assertEqual(self.state(old),'captured')
+        self.marks.append([-36,12,2,6,'cold'])
+        self.write()
+        self.assertEqual(self.state(old),'changed')
+        old=self.receipt()
+        self.sources['LaneW2N0']={'base':.5}
+        self.write()
+        self.assertEqual(self.state(old),'changed')
 
     def test_affected_recipe_only(self):
         old=self.receipt()

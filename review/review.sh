@@ -16,6 +16,14 @@ python src/budget.py
 python src/scrutiny.py
 python src/grain.py
 python src/grain.py --far
+grains=(--grain Review/grain.csv --grain Review/grain-far.csv)
+if test -f atlas/rooms/index.json; then
+  python src/grain.py --rooms atlas/rooms --rooms-only --output Review/rooms.csv
+  python src/grain.py --rooms atlas/rooms --rooms-only --far --output Review/rooms-far.csv
+  grains+=(--grain Review/rooms.csv --grain Review/rooms-far.csv)
+fi
+python src/material_review.py "${grains[@]}"
+python src/material_page.py
 if test -f ../project/newworld/story/data/db/place_give.jsonl; then python src/services.py ../project; fi
 if test -f atlas/rooms/index.json; then python src/daylight.py; fi
 python src/almanac.py

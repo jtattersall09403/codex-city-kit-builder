@@ -4,6 +4,7 @@ D is the loading door. C faces an upper gallery. W is glazed. S is blind.
 """
 from fabric import *
 import shopfloor
+import settled_flags
 H=3.4
 
 class House:
@@ -416,7 +417,8 @@ def wing(f,w,side):
  ls=[p,a,b,q];west=side==3
  def pos(a,b,t):return (1-t)*a+t*b
  def plank(m,z0,z1):
-  f.loft(m,[[(*v,z) for v in poly] for z in [z0,z1]])
+  if m=='flags':settled_flags.splayed(f,poly,z1-z0,stone='freestone',seed=w['name'])
+  else:f.loft(m,[[(*v,z) for v in poly] for z in [z0,z1]])
   # A splayed room has no single rectangular collision box. The narrow
   # strips abut within the wall thickness and overlap at cut edges.
   n=ceil(np.ptp(poly[:,0])/.081)
