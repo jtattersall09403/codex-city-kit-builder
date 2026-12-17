@@ -36,9 +36,18 @@ class Fabric:
   if min(w,d,h)<1e-5:return
   if hit:self.hit(x,y,z,w,d,h)
   if self.lod:b=0
+  else:
+   from polish import edge
+   b=edge(m,b,min(w,d,h))
   b=min(b,.42*min(w,d,h));x1=x-w/2;x2=x+w/2;y1=y-d/2;y2=y+d/2;z1=z-h/2;z2=z+h/2
   shift=(self.r.random(),self.r.random()) if m in ('freestone','ivory','basalt','cedar','oak','moss') else (0,0)
-  if not self.lod and m in ('cedar','oak','drift') and max(w,d,h)>.34 and min(w,d,h)>.035 and sorted([w,d,h])[1]<max(w,d,h)*.662:
+  if m in ('fired','worn','smoked','plaster','ochre','ashlar','splash','oldstone','brick') and self.key!='Datum':
+   # Preserve bond courses through neighbouring openings, change weather on each return.
+   a=self.R@[x,y,z]+self.org
+   scale=3.6 if m in ('plaster','ochre') else 3.2 if m=='brick' else 4 if m in ('oldstone','splash') else 2
+   if m in ('fired','smoked','worn'):shift=((a[0]*.634+a[1]*.371+a[2]*1.34)%1,(a[0]*.347-a[1]*.118+a[2]*.838)%1)
+   else:shift=(((self.org@self.R[:,0])+.359*self.org[1])/scale%1,self.org[2]/scale%1)
+  if not self.lod and m in ('cedar','oak','drift') :
    from worked import timber
    if m=='drift':shift=(abs((x*.317+y*.284+z*.13)%1),abs((x*.738+y*.97+z*.543)%1))
    return timber(self,m,x,y,z,w,d,h,b,shift)
@@ -65,7 +74,13 @@ class Fabric:
    for i in range(len(l)):self.face(m,[l[i-1],l[i],h[i],h[i-1]],shift)
  def turn(self,m,x,y,profile,n=12,a=0):
   if self.lod:n=max(5,n//2)
-  else:n=max(n,min(42,max(8,ceil(max(r for _,r in profile)*tau/.068))))
+  else:
+   from polish import circle, turned
+   n=circle(max(r for _,r in profile),n,m)
+   if m in ('oak','cedar','drift'):
+    from worked import finial
+    return finial(self,m,x,y,profile,n,a)
+   return turned(self,m,x,y,profile,n,a)
   self.loft(m,[[(x+r*cos(i*tau/n+a),y+r*sin(i*tau/n+a),z) for i in range(n)] for z,r in profile])
  def beam(self,m,a,b,w,d=None,bevel=0,hit=False,rounds=0):
   p=np.array(a);v=np.array(b)-p;h=np.linalg.norm(v)
@@ -80,11 +95,18 @@ class Fabric:
  def arch(self,m,x,y,z,r,t,d,n=13,rise=None,key=True):
   rise=rise or r
   if self.lod:n=7
+  elif m in ('oak','cedar','drift'):
+   from worked import arc
+   return arc(self,m,x,y,z,r,t,d,n,rise,key)
   for i in range(n):
    a=i*pi/n+.0018;b=(i+1)*pi/n-.0018
    v=t*(1.28 if i==n//2 and key else 1)
    pts=[(x+(r+q)*cos(j),z+(rise+q)*sin(j)) for j,q in [(a,0),(a,v),(b,v),(b,0)]]
-   self.slab(m,pts,y,d+(self.r.uniform(-.022,.022) if d>.1 else 0))
+   depth=d+(self.r.uniform(-.022,.022) if d>.1 else 0)
+   if self.lod:self.slab(m,pts,y,depth)
+   else:
+    from polish import voussoir
+    voussoir(self,m,x,y,z,r,v,depth,a,b,rise)
  def pack(self,meta,*,detail="site"):
   out=self.raw.copy()
   for mat,faces in self.faces.items():
@@ -111,7 +133,7 @@ class Fabric:
     parts.append(np.concatenate((p,np.repeat(N[:,None,:],3,axis=1),uv),2).reshape(-1,8))
    out[mat]=np.concatenate(parts).astype('<f4')
   from relief import form
-  form(self.key,self.lod,out,detail)
+  form(self.key,self.lod,out,detail,origin=getattr(self,'surface_origin',None))
   return out
 
 def site_plan(name):

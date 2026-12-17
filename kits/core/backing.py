@@ -5,15 +5,16 @@ import hashlib
 import shapely as sh
 from fabric import *
 
-plan=site_plan('backing.json')
+@lru_cache(None)
+def settlement_plan():return site_plan('backing.json')
 
 def occupied(index):
- return any(t['chords'][0]<=index<=t['chords'][1] for t in plan)
+ return any(t['chords'][0]<=index<=t['chords'][1] for t in settlement_plan())
 
 def covered(name,bay,level):
  # Keep lights under the high version. The lower fold tucks below a one-storey
  # eave, crossing the arched heads, and needs a solid bearing bay instead.
- return level==0 and any(t['house']==name and t.get('low') and t['bays'][0]<=bay<t['bays'][1] for t in plan)
+ return level==0 and any(t['house']==name and t.get('low') and t['bays'][0]<=bay<t['bays'][1] for t in settlement_plan())
 
 def runoff(f,W,H):
  """Return flashing, pitched bronze valley and a shoe draining to a grated gulley."""
@@ -207,7 +208,7 @@ def place(lib,at,homes,retaining,roads,width,reserve):
   obstacles[wing['name']]=sh.Polygon(wing['footprint'])
  for k,line in roads.items():obstacles[k]=sh.LineString(np.array(line)[:,:2]).buffer(width(k)/2)
  records=[]
- for spec in plan:
+ for spec in settlement_plan():
   name=spec['house'];h=next(t for t in homes if t['name']==name)
   i,j=spec['bays'];l,r=spec['chords'];low=spec.get('low',False)
   x,y,z=h['centre'];a=h['yaw'];n,d=h['bays']

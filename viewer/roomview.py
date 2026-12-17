@@ -2,10 +2,12 @@
 
 blender -b -t 2 --python-exit-code 1 -P src/roomview.py -- atlas/rooms --pass Light01 --raw
 Add --only Shopfloor --views Sales Loft to select cameras. Add --first for
-one view per room. Omit --raw for the project's optional OIDN pass.
+one view per room. Use --clay or CLAY=1 for geometry without texture detail.
+Add --graze left or --graze right to direct a close, low-angle light across
+the visible surface at the image centre. Omit --raw for the project's optional OIDN pass.
 """
 from pathlib import Path
-import argparse, json, re, sys
+import argparse, hashlib, json, os, re, sys
 import bpy as b
 import numpy as np
 from mathutils import Vector
@@ -32,15 +34,20 @@ def scene_for(directory,room,args):
  scene=b.context.scene
  scene.render.engine='CYCLES';scene.cycles.samples=args.spp;scene.cycles.seed=14
  scene.cycles.use_denoising=False;scene.cycles.max_bounces=4
- if args.maps:
-  scene.render.use_simplify=True;scene.cycles.texture_limit_render=str(args.maps)
+ scene.render.use_simplify=False
  scene.render.resolution_x=args.res;scene.render.resolution_y=args.res*3//4
  scene.render.resolution_percentage=100;scene.render.use_persistent_data=True
  scene.view_settings.view_transform='AgX';scene.view_settings.look='AgX - Medium High Contrast'
  scene.view_settings.exposure=room['exposure']
  scene.world=b.data.worlds.new('Interior');scene.world.color=(.002,.002,.003)
  atlas=directory/'atlas';city=json.loads((atlas/'city.json').read_text())
- mats={m:material(m,room['operator']=='shopfloor') for m in city['surfaces']}
+ if args.clay:
+  clay=b.data.materials.new('Untextured clay');clay.use_nodes=True
+  shader=clay.node_tree.nodes['Principled BSDF']
+  shader.inputs['Base Color'].default_value=(.47,.47,.47,1)
+  shader.inputs['Roughness'].default_value=.76
+  mats=dict.fromkeys(city['surfaces'],clay)
+ else:mats={m:material(m,room['operator'] in ('shopfloor','homestead','smithy','gaol')) for m in city['surfaces']}
  src=np.memmap(atlas/'city0.bin',mode='r',dtype='<f4').reshape(-1,8)
  meshes={}
  for k,info in city['pieces'].items():
@@ -60,7 +67,7 @@ def scene_for(directory,room,args):
  for light in room['lights']:
   area='direction' in light
   lamp=b.data.lights.new('Window' if area else 'Lamp','AREA' if area else 'POINT')
-  lamp.color=light['color'];lamp.energy=light['watts']
+  lamp.color=(1,1,1) if args.clay else light['color'];lamp.energy=light['watts']*(.18 if args.graze else 1.)
   o=obj(scene,lamp.name,lamp);o.location=light['position']
   if area:
    lamp.shape='RECTANGLE';lamp.size=light['size'];lamp.size_y=light['sizeY']
@@ -72,6 +79,30 @@ def scene_for(directory,room,args):
   import film
   film.setup(scene)
  return scene
+
+def graze(scene,side,eye,aim):
+ # Orient the inspection key relative to the camera and the actual hit plane.
+ graph=b.context.evaluated_depsgraph_get()
+ ray=(Vector(aim)-Vector(eye)).normalized()
+ hit,p,n,*_=scene.ray_cast(graph,Vector(eye),ray)
+ if not hit:raise ValueError('No centre surface for inspection')
+ if ray.dot(n)>0:n=-n
+ right=ray.to_track_quat('-Z','Y')@Vector((1,0,0))
+ tangent=right-right.dot(n)*n
+ if tangent.length<.05:tangent=ray.cross(n)
+ tangent.normalize()
+ if side=='left':tangent.negate()
+ direction=(tangent+.24*n).normalized()
+ occluded,contact,*_=scene.ray_cast(graph,p+.004*n,direction,distance=1.45)
+ distance=min(1.25,(contact-p).length*.8) if occluded else 1.25
+ lamp=b.data.objects.get('Inspection')
+ if not lamp:lamp=obj(scene,'Inspection',b.data.lights.new('Inspection','POINT'))
+ lamp.location=p+.004*n+direction*distance
+ lamp.data.shadow_soft_size=.04*distance
+ lamp.data.energy=255*distance**2/(2**scene.view_settings.exposure)
+ return dict(side=side,point=list(p),normal=list(n),source=list(lamp.location),watts=lamp.data.energy)
+
+from room_review import revision, look
 
 def run(args):
  index=json.loads((args.root/'index.json').read_text())
@@ -87,30 +118,39 @@ def run(args):
   jobs.append((room,directory,folder,cameras));names.update(cameras);shells.add(shell)
  if not jobs or set(args.views or [])-names or set(args.only or [])-shells:raise ValueError('unknown room or view')
  for room,directory,folder,cameras in jobs:
+  if revision(directory)!=room['revision']:raise ValueError('stale geometry for '+room['shell'])
+  signature=look(directory,room,args.clay,args.raw)
   scene=scene_for(directory,room,args);cam=scene.camera
+  inspection={};captures={}
   folder.mkdir(parents=True)
   for k in cameras:
    eye,aim,lens=room['views'][k]
    cam.location=eye;cam.rotation_euler=(Vector(aim)-Vector(eye)).to_track_quat('-Z','Y').to_euler()
    cam.data.lens=lens;scene.render.filepath=str((folder/(k+'.png')).resolve())
+   if args.graze:inspection[k]=graze(scene,args.graze,eye,aim)
    if args.raw:b.ops.render.render(write_still=True)
    else:
     import film
     film.render(scene)
+   captures[k]=dict(pose=room['views'][k],sha256=hashlib.sha256(Path(scene.render.filepath).read_bytes()).hexdigest())
   log=dict(room=room['name'],revision=room['revision'],views=cameras,blender=b.app.version_string,
-           spp=args.spp,width=args.res,raw=args.raw,textureLimit=args.maps,exposure=room['exposure'])
+           spp=args.spp,width=args.res,raw=args.raw,textureLimit=args.maps,exposure=room['exposure'],
+           clay=args.clay,look=signature,graze=inspection,captures=captures,lights=room['lights'])
   (folder/'pass.json').write_text(json.dumps(log,indent=1))
-  print(log,flush=True)
+  print(room['shell'],cameras,'->',folder,flush=True)
 
 if __name__=='__main__':
  cli=argparse.ArgumentParser(description=__doc__)
  cli.add_argument('root',type=Path);cli.add_argument('--pass',dest='label',required=True)
  cli.add_argument('--res',type=int,default=960);cli.add_argument('--spp',type=int,default=16)
- cli.add_argument('--maps',type=int,default=0,choices=(0,128,256,512,1024,2048,4096,8192),help='optional texture limit for fast previews')
+ cli.add_argument('--maps',type=int,default=0,choices=(0,128,256,512,1024,2048,4096,8192),help='legacy flag, ignored to preserve native resolution')
+ cli.add_argument('--clay',action='store_true',default=os.getenv('CLAY')=='1')
+ cli.add_argument('--graze',choices=('left','right'),default=os.getenv('GRAZE'))
  cli.add_argument('--raw',action='store_true',help='skip external denoising')
  group=cli.add_mutually_exclusive_group()
  group.add_argument('--first',action='store_true');group.add_argument('--views',nargs='+')
  cli.add_argument('--only',nargs='+')
  args=cli.parse_args(sys.argv[sys.argv.index('--')+1:])
  if not re.fullmatch('[A-Za-z0-9_-]+',args.label) or args.res<64 or args.spp<1 or args.maps<0:cli.error('invalid pass or render settings')
+ if args.maps:print('Requested texture limit ignored. Native material resolution is required.');args.maps=0
  run(args)

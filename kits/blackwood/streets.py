@@ -1,3 +1,4 @@
+from polish import archline, loop
 from kit import *
 import joinery
 SPAN=3.2
@@ -14,9 +15,7 @@ def leaf(f):
    for j in range(4):f.beam('bronze',(s*(.20+.147*j),-.07,z),(s*(.20+.147*j),-.088,z),.031,rounds=6)
   B('iron',s*.141,-.052,1.075,.127,.03,.259,.009)
   f.beam('bronze',(s*.141,-.072,1.114),(s*.141,-.152,1.114),.043,rounds=7)
-  for j in range(9):
-   def p(i):return (s*.141+.061*cos(i*tau/9),-.143,1.053+.061*sin(i*tau/9))
-   f.beam('bronze',p(j),p(j+1),.012)
+  loop(f,'bronze',s*.141,-.143,1.053,.061,.0083,s*1.782)
 def bay(f,m,kind='light',bars=False):
  B=f.box
  timber=m=='plaster';wood='oak' if timber else 'freestone'
@@ -33,7 +32,7 @@ def bay(f,m,kind='light',bars=False):
    B('freestone',0,-.036,.002,1.86,.72,.07,.013)
    f.arch(wood,0,-.064,top,w/2,.176,.22,11,.486)
    joinery.capital(f,wood)
-   f.slab('quarry',[(w/2*cos(t*pi/12),top+.48*sin(t*pi/12)) for t in range(13)],-.022,.076)
+   f.slab('quarry',archline(0,top,w/2,.48,'quarry') if not f.lod else [(w/2*cos(t*pi/12),top+.48*sin(t*pi/12)) for t in range(13)],-.022,.076)
 
   else:
    f.socket('light',0,0,b)
@@ -59,7 +58,7 @@ def bay(f,m,kind='light',bars=False):
   if not door and not timber:
    B('ivory',0,-.057,top+.196,w+.62,.40,.082,.009)
    f.arch('freestone',0,-.039,top+.238,w*.57,.147,.143,9,.29)
-   f.slab('ochre',[(w*.573*cos(t*pi/12),top+.238+.29*sin(t*pi/12)) for t in range(13)],-.01,.054)
+   f.slab('ochre',archline(0,top+.238,w*.573,.29,'ochre') if not f.lod else [(w*.573*cos(t*pi/12),top+.238+.29*sin(t*pi/12)) for t in range(13)],-.01,.054)
  if timber:
   for x in (-1.476,1.476):
    B('oak',x,.008,1.65,.19,.248,3.26,.012)

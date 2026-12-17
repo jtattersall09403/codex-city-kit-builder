@@ -92,6 +92,29 @@ class Register(unittest.TestCase):
         self.assertFalse(row['retained'])
         self.assertEqual((row['status'], row['grid'], row['bestGrid']), ('stale', 0, 1))
 
+    def test_local_pass_survives_unrelated_edit(self):
+        self.capture()
+        roles = ['reference','comparison','metrics','route','neutral','contact',*self.s.cells]
+        evidence = {}
+        for role in roles:
+            path = self.root/'Review/01'/role
+            path.write_text(role)
+            evidence[role] = str(path.relative_to(self.root))
+        self.s.observed(dict(path='Review/01/Quay.png', reviewer='Test', decision='pass',
+                             findings='Retested the quay', source='Study', retest='Quay approach',
+                             observedDimensions='Width 4 m', open=[], evidence=evidence,
+                             grid={k:'Crop '+k for k in self.s.cells},
+                             checks={k:'Checked '+k for k in self.s.checks}))
+        (self.root/'atlas/city0.bin').write_bytes(b'unrelated work')
+        self.snapshot('initial')
+        row = self.row()
+        self.assertTrue(row['retained'])
+        self.assertEqual((row['status'],row['grid'],row['checks']), ('pass',12,12))
+        self.assertEqual(self.s.report(False)['approved'],1)
+        (self.root/'Review/01/contact').write_text('altered')
+        self.assertEqual(self.row()['status'],'inspected')
+        self.assertEqual(self.s.report(False)['approved'],0)
+
     def test_missing_proof_and_replaced_frame(self):
         self.capture()
         with self.assertRaises(ValueError):

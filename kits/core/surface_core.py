@@ -5,6 +5,7 @@ from PIL import Image
 import json,os
 from pathlib import Path
 N=int(os.environ.get('SIZE',2048))
+if N not in (2048,4096):raise ValueError("Native texture size must be 2048 or 4096")
 rng=np.random.default_rng(73082)
 v,u=np.indices((N,N),dtype='f')/N
 def noise(f,g=None):
@@ -21,8 +22,8 @@ def out(k,rgb,h,tint,scale=2,spec=34,color=None):
  b=(127.5+127.49*n).astype('uint8')
  Image.fromarray(a).save('materials/'+k+'.png',compress_level=2)
  Image.fromarray(b).save('materials/'+k+'_n.png',compress_level=2)
- Image.fromarray(a).resize((1024,1024),Image.Resampling.LANCZOS).save('atlas/'+k+'.webp',quality=92)
- Image.fromarray(b).resize((1024,1024),Image.Resampling.LANCZOS).save('atlas/'+k+'_n.webp',quality=90)
+ Image.fromarray(a).save('atlas/'+k+'.webp',quality=97,method=2)
+ Image.fromarray(b).save('atlas/'+k+'_n.webp',lossless=True,method=1)
  meta[k]=[scale,spec,round(float(h.std()),3)]
  print(k,meta[k],flush=True)
 meta={}

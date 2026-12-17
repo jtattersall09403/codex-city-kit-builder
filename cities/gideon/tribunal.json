@@ -1,0 +1,28 @@
+{
+ "sources":["story/lore/gideon.md#101","story/design/quests/lines/merchants.md#176-177,350-359","story/design/quests/50-side-quests.md#LQ13","docs/research/new-art/interiors.md","docs/research/skyrim/navmesh.md"],
+ "scope":"Working briefs and fixed construction. All equipment, seating, stock, actors and animation bounds require separate project references and testing.",
+ "Courthouse":{
+  "shell":"HearingHall","side":1,"centre":[21,8,12.696],"yaw":0,
+  "walls":[["SDW","WWSWWSWW","WSW","WWWWWWWW"],["WWS","WSWWSWWS","SWW","WWWWWWWW"]],
+  "checks":{"vestibule":[0,-10.56,0],"public":[0,-4.8,0],"witness":[0,1.67,0],"escort":[-3.24,1.59,0],"judge":[0,6.19,0.54],"caseFiles":[3.27,7.68,0],"stairFoot":[-3.25,10.97,0],"stairHead":[3.25,10.97,3.4],"chambers":[0,8.03,3.4],"clerks":[3.25,-4.8,3.4],"upperWest":[-3.25,1.6,3.4],"upperVestibule":[0,-10.91,3.4]},
+  "objects":{"publicSeatsA":[-1.354,-4.72,0,0.544,6.27,1.19],"publicSeatsB":[1.354,-4.72,0,0.544,6.27,1.19],"judgeSeat":[0,6.16,0.54,1.24,0.93,1.76],"caseContainer":[3.19,9.07,0,1.36,0.65,1.18],"chambersDesk":[-1.287,8.527,3.4,0.743,1.516,1.31]},
+  "views":{
+    "Hearing":[[0.19,-4.641,1.64],[0,5.2,2.47],19],
+    "Witness":[[-0.52,0.97,1.61],[0.21,5.62,2.73],19],
+    "FromBench":[[0.56,5.93,2.12],[-0.66,-6,1.98],18],
+    "Clerks":[[3.21,-5.38,5.04],[0.45,4.33,3.7],19],
+    "Escort":[[-3.33,-8.21,1.64],[-2.78,4.95,1.74],21],
+    "Chambers":[[-1.38,8.81,5.03],[0.8,6.29,4.94],17],
+    "TribunalSteps":[[-3.44,10.96,1.64],[2.1,10.98,4.66],19],
+    "TribunalReturn":[[0.35,-7.02,1.67],[0,-12.66,1.49],22]}},
+ "Records":{
+  "shell":"Archive","side":1,"centre":[21,25.39,11.3],"yaw":3.141592653589793,
+  "walls":[["WDW","SW","WWS","WS"]],
+  "checks":{"intake":[-1.55,-1.3,0],"courier":[0,0.71,0],"copy":[3.12,-1.45,0],"clerk":[-1.754,1.48,0],"dryStacks":[3.14,1.44,0]},
+  "objects":{"copyDesk":[2.918,-2.28,0,1.387,0.586,0.908],"dryingTable":[2.5,-0.06,0,1.56,0.74,1.01],"archiveContainer":[-1.754,2.35,0,1.11,0.606,0.84]},
+  "views":{
+   "Intake":[[0.37,-1.91,1.64],[-1.54,1.48,1.53],17],
+   "DryStacks":[[3.55,1.22,1.63],[-2.54,1.74,1.43],20],
+   "CopyBay":[[0.09,0.91,1.63],[3.07,-1.67,1.59],18],
+   "ArchiveReturn":[[-0.26,1.95,1.63],[0.23,-2.92,1.47],18]}}
+}

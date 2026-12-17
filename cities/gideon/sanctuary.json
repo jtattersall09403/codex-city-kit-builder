@@ -1,0 +1,35 @@
+{
+ "basis":"src/district.py house('Dibellaseum') and src/chapel.py assemble. Door-facing interior frame, +Y into the room. Ground-floor datum sits on each surveyed leaf threshold. S solid, L light, G arcade grille, D entry, ordered counterclockwise from the left front bay along the outer perimeter. The long cloister footprints include the open pent roof outside, so each enclosed range is only one bay deep.",
+ "slotSchema":["gameRole","x","y","z","yawDegrees","width","depth","height","approachX","approachY","approachZ"],
+ "rooms":{
+  "Dibellaseum":{
+   "shell":"Dibellaseum","size":[5,3],"walls":[["SLDLS","SLL","LLSLL","LSL"],["LLLLL","LLS","LSLLS","SLL"]],
+   "chimney":[-5.312,0.511],"stairs":[3.182,1.561],"crossFlight":true,
+   "slots":[["DibellaShrine",0,2.622,0.235,0,1.304,0.774,1.843,0,1.549,0.226],["tomeContainer",-6.594,-1.882,0,90,1.27,0.707,1.344,-5.642,-1.846,0],["spellIdle",-4.091,-0.052,0,90,0.591,0.627,1.88,-4.091,-0.052,0],["restorationIdle",-4.569,1.904,0,-90,0.736,0.664,1.881,-4.569,1.904,0],["choirSeat1",-1.24,3.27,3.404,0,0.627,0.557,1.163,-1.24,2.403,3.404],["choirSeat2",0.18,3.27,3.4,0,0.627,0.557,1.163,0.18,2.403,3.405],["musicIdle",1.75,2.986,3.404,0,0.7,0.694,1.881,1.75,2.986,3.404],["privatePrayer",-5.223,2.515,3.404,0,0.805,0.79,1.91,-5.223,2.515,3.404]],
+   "checks":{"waiting":[1.74,0.421,0],"customer":[-2.021,-0.136,0],"pupil":[-5.744,2.408,0],"study":[-6.774,1.457,0],"foot":[2.442,0.555,0],"turn":[6.386,1.561,1.70],"loft":[2.427,2.567,3.40],"gallery":[0,-3.467,3.40],"vesper":[-4.688,-2.819,3.40],"communion":[-2.408,2.968,3.40]},
+   "views":{
+    "Nave":[[0,-4.028,1.576],[0,2.706,1.942],17.5],
+    "Blessing":[[0.826,-1.457,1.639],[0,2.528,1.541],23],
+    "Merchant":[[-0.722,-1.879,1.613],[-3.755,0.103,1.31],22],
+    "Study":[[-6.862,3.381,1.574],[-5.443,0.161,1.562],19],
+    "Stair":[[1.243,-0.284,1.593],[5.513,0.674,1.827],19],
+    "Choir":[[-1.486,3.638,5.043],[0,-2.694,2.262],18],
+    "Newel":[[0.548,3.338,5.036],[3.261,-0.351,4.053],23],
+    "Oratory":[[-4.579,1.363,4.918],[-5.931,3.941,4.837],19],
+    "Return":[[-1.121,0.811,1.586],[0,-4.513,1.662],19]
+   }
+  },
+  "Cloister -1":{
+   "shell":"Retreat","size":[2,1],"walls":[["GD","S","LS","S"]],
+   "slots":[["singleBed",-1.458,0.481,0.026,0,2.069,0.876,1.065,-1.332,-0.458,0.027],["prayerIdle",0.897,-0.119,0,180,0.724,0.722,1.896,0.897,-0.119,0]],
+   "checks":{"screen":[-0.342,-0.513,0]},
+   "views":{"Cell":[[2.513,-0.239,1.561],[-2.598,0.074,1.446],19],"Return":[[-2.289,-0.344,1.584],[1.633,-0.659,1.452],18],"Prayer":[[-0.468,-0.816,1.535],[1.539,0.882,1.391],19]}
+  },
+  "Cloister 1":{
+   "shell":"Vesting","size":[2,1],"walls":[["DG","S","SL","S"]],
+   "slots":[["linenContainer",2.321,-0.342,0.026,90,1.102,0.663,0.937,1.27,-0.364,0.027],["changingIdle",1.402,0.57,0.028,-90,0.591,0.504,1.894,1.402,0.57,0.028]],
+   "checks":{"wash":[-1.334,0.031,0],"grille":[0.177,-0.319,0]},
+   "views":{"Press":[[-2.531,-0.047,1.544],[2.445,-0.031,1.375],20],"Return":[[1.169,0.083,1.551],[-1.914,-0.553,1.343],19],"Wash":[[0.551,-0.582,1.528],[-1.677,0.892,1.195],18]}
+  }
+ }
+}

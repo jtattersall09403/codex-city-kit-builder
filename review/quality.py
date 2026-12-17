@@ -36,6 +36,8 @@ def coverage():
  print('Two-way issues',[(k,v['twoWay']) for k,v in results.items() if any(v['twoWay'].values())])
  return results
 def areas():
+ from PIL import Image
+ density_by_material={m: Image.open('materials/'+m+'.png').width for m in city['surfaces']}
  count=Counter(k for k,*_ in city['layout'])
  rows=[]
  for l in [0,1]:
@@ -45,7 +47,7 @@ def areas():
     v=b[i//32:i//32+n].reshape(-1,3,8).astype(float)
     d=v[:,1:]-v[:,:1]
     area=np.linalg.norm(np.cross(d[:,0,:3],d[:,1,:3]),axis=1)
-    uv=abs(np.linalg.det(d[:,:,6:]));density=2048*np.sqrt(uv/np.maximum(area,1e-12))
+    uv=abs(np.linalg.det(d[:,:,6:]));density=density_by_material[m]*np.sqrt(uv/np.maximum(area,1e-12))
     rows.append([k,l,m,n//3,count[k],int((area<1e-10).sum()),int((uv<1e-12).sum()),*np.round(np.quantile(density,[.05,.5,.95]),2)])
  with open('Review/texels.csv','w') as f:
   w=csv.writer(f);w.writerow(['key','lod','material','tris','copies','zeroArea','zeroUV','p05','p50','p95']);w.writerows(rows)

@@ -116,6 +116,8 @@ def schedule(plan=None):
   b=pairs(plan['fields'],desc)
   require(all(b.values()) and all(len(v) and len(set(v))==len(v) for v in b['zonesByLevel']),'empty or duplicate zone',name)
   b.update(host=host,mode=mode,survey=survey,access=[],subject=host if host in homes else host+' district')
+  if name in plan.get('occupancy',{}):b['occupancy']=plan['occupancy'][name]
+  if name.startswith('Giovesse hut '):b['occupancy']=dict(state='inhabited',safe=True,settlement='Giovesse common')
   if mode=='link':
    parent=plan['connectFrom'][name]
    require(parent in homes and parent in survey.get('hosts',['Governor']),'invalid internal connection',name,parent)

@@ -6,6 +6,10 @@ Read [the task map](README.md) first. Use [the source map](docs/layout.md) to fi
 
 Run `python tools/inspect_city.py` for the bundled revision, then `python tools/inspect_city.py --list` and a host query such as `python tools/inspect_city.py Smithy`. Follow [the survey guide](docs/survey.md) for neighbouring plots, slot keys, local poses, functions, trial shells and review status. Compare live work with `--index work/Gideon/survey/index` after review. Preserve the original map pins. Giovesse is shifted by (+21, +45.38) metres from the design anchor, with one northern approach along Castle Road into Giovesse.
 
+## Reuse the generator
+
+Read [the new site walkthrough](docs/new-settlement.md). Translate a verified brief or image archive to a measured plan. Test it with the independent new-site command before loading any Gideon geometry. Correct recurring faults at their shared source and add a regression test on an unseen arrangement. Keep changes to local geography and narrative in the site documents. Run the full skill writers after verified changes.
+
 ## Choose an entry point
 
 * **New visual brief** — Follow [derive-architecture-kit](skills/derive-architecture-kit/SKILL.md) in full. Establish the new project's axes, units, navigation, material targets and reference authority. Keep a separate city namespace, world transform and review history.

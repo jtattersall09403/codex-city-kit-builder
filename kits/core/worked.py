@@ -1,47 +1,245 @@
-"""Profiles formed in local stock space. Scale contact wear separately from shape.
-The long axis of timber always points along grain (V), including swept stock.
+"""Timber fabrication in metres. Joint faces and ring centres are datums.
+Follow stock with V. Grain, pores and torn fibres come from native maps.
+Profile and edge variation precedes the common welded relief pass.
 """
 import math
+from math import sin,cos,pi,tau,hypot,dist
 import numpy as np
+
+def _phase(f,x,y,z,shift):
+ # Sample in assembly space, including the transformed ends of repeated beams.
+ # Do not consume the builder's random stream for dressing.
+ u,v,w=f.R@[x,y,z]+f.org
+ return (u*31.213+v*43.741+w*27.017+shift[0]*9.42+shift[1]*5.18)%tau
+
+def _dress(W,D,r,s,t,loss=0):
+ # The broad face and edge get different plane cuts. The one worn corner runs
+ # farther down the stock on one face. Values are bounded by the section.
+ result=[]
+ for j,(i,k) in enumerate(((-1,-1),(1,-1),(1,1),(-1,1))):
+  a=s+j*1.83
+  depth=r*(1+.216*cos(a+4.71*t)+.174*sin(2.91*a+10.39*t)+.097*cos(17.72*t-a))
+  if j==int(s*2.18)%4:depth+=loss
+  width=depth*(.94+.13*sin(2.31*a+t*7.85))
+  u=i*(W*.5-r*(.056+.041*sin(a+t*7.59)))
+  v=k*(D*.5-r*(.051+.047*cos(a*1.78+t*6.43)))
+  cut=[(u,v-k*min(depth,.31*D)),(u-i*min(width,.31*W),v)]
+  result.extend(cut if i*k>0 else reversed(cut))
+ return result
+
+def _band(f,m,a,b,edge,lo,hi,shift):
+ for i in range(len(a)):
+  poly=(a[i-1],a[i],b[i],b[i-1]);u,v=edge[i:i+2]
+  if min(v-u,hi-lo)<1e-7:f.face(m,poly,shift)
+  else:f.face(m,poly,shift,((u,lo),(v,lo),(v,hi),(u,hi)))
+
+def _perimeter(ring):
+ edge=[0.]
+ for j,p in enumerate(ring):edge.append(edge[-1]+dist(ring[j-1],p))
+ return edge
+
 def timber(f,m,x,y,z,w,d,h,b,shift):
- # Four station extrusion. Eased arrises on sawn stock, shallow bow to the grain,
- # stronger loss on the sunward shoulder. End sections preserve the bearing planes.
- dim=[w,d,h];longest=int(np.argmax(dim));perm=[(longest+1)%3,(longest+2)%3,longest]
- W,D,L=[dim[i] for i in perm]
- r=min(.22*min(D,W),max(.0027,min(b,.009 if m=='oak' else .006)))
- n=min(7,max(2,math.ceil(L/.58)))
- phase=shift[0]*math.tau
- bow=min(.0056,L*.0033)
- wear=min(.0018,r*.32)
+ dim=(w,d,h);axis=dim.index(max(dim));a,bx=(axis+1)%3,(axis+2)%3
+ W,D,L=dim[a],dim[bx],dim[axis]
+ thin=min(W,D)
+ s=_phase(f,x,y,z,shift)
+ if tuple(shift)==(0,0):shift=(s/tau,(s*1.793)%1)
+ # Honour a specified bevel, but cap it before the arris encroaches on a joint.
+ radius=min(.16*thin,max(min(b,.012),min(.0053,thin*.043)+.00046))
+ lip=min(.64*radius,L*.033)
+ # Preserve the core of every bearing. A short trim has two dressed shoulders.
+ # Long stock carries asymmetric planing, bow and a shallow local adze hollow.
+ knots=[(lip,0.)]
+ if L>.316:
+  if L>.85 and thin>.054:
+   at=L*(.47+.211*sin(s));pitch=min(.166,.087*L)
+   knots.extend(((at-pitch,0.),(at,.463*radius),(at+pitch*.633,0.)))
+  else:knots.append((L*(.525+.138*cos(s)),0.))
+ knots.append((L-lip,0.))
+ bow=min(.005,L*.0037,thin*.043)
+ centre=(x,y,z)
+ def xyz(u,v,l):
+  p=list(centre);p[a]+=u;p[bx]+=v;p[axis]+=l-.5*L
+  return p
  rings=[]
- for j in range(n+1):
-  t=j/n
-  a=.5*W;b=.5*D
-  crown=bow*4*t*(1-t)
-  y0=crown*(math.sin(phase+1.27*t)*.48-.27)
-  x0=crown*math.cos(phase+t*1.76)*.41
-  ring=[]
-  for q,(i,k) in enumerate([(-1,-1),(1,-1),(1,1),(-1,1)]):
-   cut=r*(1+.33*math.cos(phase+q+7.3*t))
-   u=x0+i*a-i*wear*(.51+.48*math.sin(phase+2.7*q+t*9.31))
-   v=y0+k*b-k*wear*(.49+.48*math.cos(phase+1.7*q+t*10.2))
-   side=[(u,v-k*cut),(u-i*cut,v)]
-   if i*k<0:side.reverse()
-   for m1,m2 in side:
-    pos=[x,y,z]
-    for ax,val in zip(perm,(m1,m2,L*(t-.5))):pos[ax]+=val
-    ring.append(pos)
-  rings.append(ring)
- offset=0
- for i in range(8):
-  width=math.dist(rings[0][i-1],rings[0][i])
-  for j in range(n):
-   left,right=rings[j:j+2]
-   f.face(m,[left[i-1],left[i],right[i],right[i-1]],shift,[(u,v*L/n) for u,v in [(offset,j),(offset+width,j),(offset+width,j+1),(offset,j+1)]])
-  offset+=width
- for a in [rings[0][::-1],rings[-1]]:
-  uv=[(p[perm[0]]-[x,y,z][perm[0]],p[perm[1]]-[x,y,z][perm[1]]) for p in a]
-  f.face('endgrain' if max(D,W)<.36 else m,a,(.5,.5),uv)
+ for l,loss in knots:
+  t=l/L;camber=bow*4*t*(1-t)
+  dx=camber*(.47*cos(s+1.47*t)+.239*sin(3*s+5.824*t))
+  dy=camber*(.45*sin(s-.94*t)-.286+.171*cos(2*s+6.71*t))
+  rings.append([xyz(u+dx,v+dy,l) for u,v in _dress(W,D,radius,s,t,loss)])
+ edge=_perimeter(rings[0])
+ for j,(left,right) in enumerate(zip(rings,rings[1:])):
+  _band(f,m,left,right,edge,knots[j][0],knots[j+1][0],shift)
+ # An inset four-corner seat, joined by triangle mitres to the octagonal stock.
+ # Use a centred endgrain tile on a real cross-cut. Broad panels keep face grain.
+ end='endgrain' if max(D,W)<.366 else m
+ for l,ring,order in ((0,rings[0],-1),(L,rings[-1],1)):
+  seat=[]
+  for j,(i,k) in enumerate(((-1,-1),(1,-1),(1,1),(-1,1))):
+   setback=radius*(.964+.118*sin(s+1.61*j+3*l))
+   seat.append(xyz(i*(.5*W-setback),k*(.5*D-setback),l))
+  plane=[(p[a]-centre[a],p[bx]-centre[bx]) for p in seat]
+  f.face(end,seat[::order],(.5,.5),plane[::order])
+  for j in range(4):
+   k=2*j;u,v=seat[j-1],seat[j]
+   p,q,r=ring[k-1],ring[k],ring[k+1]
+   # Fan round each clipped corner into the flat contact face.
+   f.face(m,(p,q,v,u)[::order],shift)
+   f.face(m,(q,r,v)[::order],shift)
+
+def finial(f,m,x,y,profile,n=12,a=0,*,mortise=None):
+ # Rolled lips at the end cheeks. Turn a second pass at pronounced necks,
+ # retaining straight landings for rings, foot blocks and hanging fittings.
+ profile=list(profile)
+ if len(profile)<2:return
+ phase=_phase(f,x,y,profile[0][0],(0.,0.))
+ shift=(phase/tau,(phase*1.793)%1)
+ section=[]
+ for j,p in enumerate(profile):
+  z,r=p
+  if not j or j==len(profile)-1:
+   q=profile[1] if not j else profile[-2]
+   span=dist(p,q)
+   fillet=min(.0038,.096*r,.134*span)
+   if fillet>1e-5 and abs(q[0]-z)>.18*span:
+    land=(z,r-fillet)
+    toe=(z+(q[0]-z)*fillet/span,r+(q[1]-r)*fillet/span)
+    section.extend([land,toe] if not j else [toe,land])
+   else:section.append(p)
+  else:
+   prev,nxt=profile[j-1],profile[j+1]
+   L,R=dist(prev,p),dist(nxt,p)
+   roll=min(.0046,.127*min(L,R),.062*r)
+   if roll>1e-5 and (prev[0]-z)*(nxt[0]-z)+(prev[1]-r)*(nxt[1]-r)>-.721*L*R:
+    for q,span in ((prev,L),(nxt,R)):
+     section.append((z+(q[0]-z)*roll/span,r+(q[1]-r)*roll/span))
+   else:section.append(p)
+ # V is distance along the turning profile, including level ledges.
+ edge=[tau*max(r for _,r in profile)*i/n for i in range(n+1)]
+ strips=[]
+ for j,(z,r) in enumerate(section):
+  if j:
+   Z,R=section[j-1]
+   if abs(z-Z)>.73:
+    for q in (.326,.649):strips.append((Z+q*(z-Z),R+q*(r-R)))
+  strips.append((z,r))
+ previous=None;v=0.
+ for j,(z,r) in enumerate(strips):
+  side=[]
+  for i in range(n):
+   ang=a+tau*i/n
+   # Tool runout, changing lobe and the finer chatter around each shoulder.
+   wear=min(.00189,r*.043)*(.37*sin(3*ang+phase+z*2.15)+.251*cos(5*ang+3.19*phase-6.91*z)+.148*sin(7*ang+13.1*z))
+   radius=r+wear
+   side.append((x+radius*cos(ang),y+radius*sin(ang),z))
+  if previous is not None:
+   along=v+dist(strips[j-1],strips[j])
+   _band(f,m,previous,side,edge,v,along,shift);v=along
+  if j in (0,len(strips)-1) and r>0:
+   if not j and mortise:
+    # Bored from below. Leave an annular shoulder and close the blind end.
+    bore,depth=mortise
+    assert 0<bore<r and 0<depth<profile[-1][0]-z
+    mouth=[(x+bore*cos(a+tau*i/n),y+bore*sin(a+tau*i/n),z) for i in range(n)]
+    back=[(u,w,z+depth) for u,w,_ in mouth]
+    for i,p in enumerate(side):
+     rim=(side[i-1],mouth[i-1],mouth[i],p)
+     f.face('endgrain',rim,(.5,.5),[(u-x,w-y) for u,w,_ in rim])
+     roof=((x,y,z+depth),back[i],back[i-1])
+     f.face('endgrain',roof,(.5,.5),[(u-x,w-y) for u,w,_ in roof])
+    _band(f,m,back,mouth,_perimeter(back),0,depth,shift)
+    previous=side
+    continue
+   cap=side if j else side[::-1]
+   # A fan with the axis as centre avoids grazing slivers at the rim, even
+   # when a turned end has a small eccentricity or a high station count.
+   for k,p in enumerate(cap):
+    q=cap[k-1]
+    f.face('endgrain' if r<.184 else m,((x,y,z),q,p),(.5,.5),
+           ((0.,0.),(q[0]-x,q[1]-y),(p[0]-x,p[1]-y)))
+  previous=side
+
+def ferrule(f,x,y,z,stock,height,metal='iron'):
+ # Forged over a square post. The hammer-rolled outer edges return around
+ # the inside of a continuous hoop. One transverse pin holds both cheeks.
+ if f.lod:return
+ from polish import circle
+ gauge=min(.058*stock,.158*height);outer=.5*stock+gauge
+ corner=.118*stock;centre=outer-corner
+ n=math.ceil(circle(corner,12,metal)/4)
+ rings=[]
+ for h,t in ((-.5,.56),(-.469,.18),(-.414,0),(.414,0),(.469,.18),(.5,.56),(.5,1.36),(-.5,1.36)):
+  row=[]
+  for j,(u,v) in enumerate(((1,1),(-1,1),(-1,-1),(1,-1))):
+   for k in range(n+1):
+    theta=.5*pi*(j+k/n)
+    r=corner-t*gauge
+    row.append((x+centre*u+r*cos(theta),y+centre*v+r*sin(theta),z+h*height))
+  rings.append(row)
+ f.loft(metal,rings+[rings[0]],cap=False)
+ R=.203*height
+ with f.at(x,y,z,axes=np.array([[1,0,0],[0,0,-1],[0,1,0]])):
+  f.turn(metal,0,0,[(-outer-.47*R,.61*R),(-outer-.25*R,R),(-outer+.31*R,R),
+                    (outer-.31*R,R),(outer+.25*R,R),(outer+.47*R,.61*R)],8)
+
+def newel(f,m,x,y,base,shoulder,stock,cap='cedar',bands=()):
+ """Square stock, turned cap and blind tenon. Stock and band stations in metres."""
+ from polish import circle
+ f.box(m,x,y,(base+shoulder)/2,stock,stock,shoulder-base,.078*stock)
+ for z in bands:ferrule(f,x,y,z,stock,.37*stock)
+ # Scale the crown, socket and peg together; keep its seat on the datum.
+ s=stock/.115
+ shape=[(0,.076),(.009,.084),(.021,.084),(.03,.07),(.043,.069),(.052,.078),
+        (.067,.081),(.084,.078),(.11,.06),(.134,.034),(.138,.025)]
+ profile=[(shoulder+h*s,r*s) for h,r in shape]
+ if f.lod:return f.turn(cap,x,y,[profile[i] for i in (0,6,8,-1)],8)
+ n=circle(.084*s,12,cap)
+ finial(f,cap,x,y,profile,n,pi/8,mortise=(.026*s,.053*s))
+ # Cut the tenon with the same number of stations as the bore.
+ finial(f,m,x,y,[(shoulder-.011*s,.0247*s),(shoulder+.051*s,.0247*s)],n,pi/8)
+ # Cross-pin through the narrow waist and into both cheeks.
+ f.beam('iron',(x,y-.073*s,shoulder+.036*s),(x,y+.073*s,shoulder+.036*s),.012*s,rounds=8)
+
+def spindle(f,m,x,y,base,top,stock):
+ # Both beads belong to the same billet. Use one developed grain strip over
+ # each cove and neck. Keep the long land when stretching a taller baluster.
+ if f.lod:return f.box(m,x,y,.5*(base+top),stock,stock,top-base)
+ s=min(stock/.047,(top-base)/.455)
+ bead=[(0,.5),(.054,.5),(.069,.595),(.098,.992),(.12,1.05),(.139,.989),(.168,.59),(.181,.489),(.199,.454)]
+ profile=[(base+h*s,r*stock) for h,r in bead]+[(top-h*s,r*stock) for h,r in bead[::-1]]
+ f.turn(m,x,y,profile,8)
+
+def arc(f,m,x,y,z,r,t,d,n=13,rise=None,key=True):
+ # A bent rail laid out over a form, not a series of short radial blocks.
+ # End datums and the sequence of draws in Fabric.arch are preserved.
+ rise=rise or r
+ cuts=[f.r.uniform(-.022,.022) for _ in range(n)] if d>.1 else [0.]*n
+ phase=_phase(f,x,y,z,(0.,0.))
+ shift=(phase/tau,(phase*1.793)%1)
+ width=min(.14*min(t,d),.0064)
+ from polish import circle
+ # Follow the longer axis and outer arris. Smooth the cut-depth samples so
+ # chords stay continuous without extra draws from the builder's random stream.
+ count=math.ceil(circle(max(r,rise)+t*(1.144 if key else 1),2*n,m)/2)
+ prev=None;v=0.
+ for j in range(count+1):
+  u=j/count;angle=pi*u
+  # The crown is thickened on the outer side of the bend.
+  extra=.144*t*max(0.,1-abs(2*u-1)*n)**2 if key else 0.
+  sample=(n-1)*u;lo=int(sample);v1=sample-lo
+  cut=cuts[lo]+(cuts[min(n-1,lo+1)]-cuts[lo])*v1*v1*(3-2*v1)
+  section=_dress(t+extra,d+cut*.19,width,phase,u)
+  ring=[(x+(r+.5*(t+extra)+h)*cos(angle),y+s,z+(rise+.5*(t+extra)+h)*sin(angle)) for h,s in section]
+  centre=(x+(r+.5*t)*cos(angle),z+(rise+.5*t)*sin(angle))
+  if not j:edge=_perimeter(ring)
+  else:
+   along=v+dist(origin,centre)
+   _band(f,m,prev,ring,edge,v,along,shift);v=along
+  if j==0 or j==count:
+   inc=1 if j else -1
+   f.face('endgrain' if max(d,t)<.366 else m,ring[::inc],(.5,.5),section[::inc])
+  prev,origin=ring,centre
+
 def curve_normals(v,angle=32):
  # Weld only normal directions across coincident edges of a continuous profile.
  # Use corner-angle weighting independent of triangle diagonals.
@@ -62,25 +260,53 @@ def curve_normals(v,angle=32):
 
 
 def loft_grain(f,m,rings,shift,cap):
- # Develop a continuous UV strip on the curved board or spar. Grain follows the
- # sweep, including inclined and hull cuts. Select actual end grain for stock.
+ # Unfold irregular sawn stock. The thickness direction of an extruded board
+ # is frequently the shortest axis, so develop those boards across their caps.
  p=np.asarray(rings,dtype=float)
- if len(p)<2 or p.shape[1]<3:return False
- axis=p.mean(1)
+ if p.ndim!=3 or len(p)<2 or p.shape[1]<3:return False
+ centres=p.mean(1)
+ span=np.linalg.norm(np.diff(centres,axis=0),axis=1).sum()
+ if span<1e-7:return False
+ if cap and p.shape[:2]==(2,4):
+  run=np.linalg.norm(np.roll(p,-1,axis=1)-p,axis=2).mean(axis=0)
+  j=int(run[1]+run[3]>run[0]+run[2])
+  if (run[j]+run[j+2])*.5>span:
+   q=np.roll(p,-j,axis=1)
+   p=np.array([[q[0,i],q[0,k],q[1,k],q[1,i]] for i,k in [(0,3),(1,2)]])
+   centres=p.mean(1)
  section=np.linalg.norm(np.ptp(p,axis=1),axis=1).mean()
- along=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(axis,axis=0),axis=1))]
- if along[-1]<.87*section or along[-1]<.085:return False
- ends='endgrain' if section<.39 else m
+ along=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(centres,axis=0),axis=1))]
+ phase=_phase(f,*centres[0],shift)
+ if tuple(shift)==(0,0):shift=(phase/tau,(phase*1.793)%1)
+ # Leave an open mating perimeter exact. Clip convex square edges on the
+ # longitudinal cut. Existing moulded sections retain their original stops.
+ if cap and p.shape[1] in (4,5):
+  inward=np.roll(p,1,axis=1)-p;forward=np.roll(p,-1,axis=1)-p
+  back=np.linalg.norm(inward,axis=2);front=np.linalg.norm(forward,axis=2)
+  stop=np.minimum(back,front)
+  if stop.min()>.003:
+   spread=np.minimum(.0043,.103*stop)
+   u=along[:,None]*17.131+phase+np.arange(p.shape[1])[None,:]*2.019
+   trim=spread*(1+.25*np.sin(u)+.177*np.cos(u*2.447+phase))
+   # Restrict the new facets to corners with non-collinear tangents.
+   cosines=(inward*forward).sum(2)/(back*front)
+   if np.max(abs(cosines))<.994:
+    p=np.stack((p+inward*(trim/back)[:,:,None],p+forward*(trim/front)[:,:,None]),axis=2).reshape(len(p),-1,3)
+ elif cap and p.shape[1]==8:
+  # Change the width of the existing small chamfers along a shaped strake.
+  nxt=np.roll(p,-1,axis=1)-p;length=np.linalg.norm(nxt,axis=2)
+  if length.min()>.00035:
+   prev=-np.roll(nxt,1,axis=1)
+   u=along[:,None]*11.81+phase+np.arange(8)[None,:]*1.726
+   short=length<np.roll(length,1,axis=1)
+   edge=np.where(short[:,:,None],prev,nxt)
+   wear=np.minimum(.0008,np.minimum(length,np.roll(length,1,axis=1))*.101)
+   p=p+edge*((.63+.355*np.sin(u))*wear/np.linalg.norm(edge,axis=2))[:,:,None]
  if cap:
-  f.face(ends,p[0,::-1],shift)
-  f.face(ends,p[-1],shift)
+  ends='endgrain' if section<.39 and along[-1]>.76*section else m
+  f.face(ends,p[0,::-1],(.5,.5) if ends=='endgrain' else shift)
+  f.face(ends,p[-1],(.5,.5) if ends=='endgrain' else shift)
  arc=np.mean(np.linalg.norm(np.roll(p,1,axis=1)-p,axis=2),axis=0)
  edges=np.r_[0.,np.cumsum(arc)]
- for j,(a,b) in enumerate(zip(p,p[1:])):
-  for i in range(len(a)):
-   u,v=edges[i:i+2]
-   lo,hi=along[j:j+2]
-   poly=[a[i-1],a[i],b[i],b[i-1]]
-   if min(v-u,hi-lo)<1e-6:f.face(m,poly,shift)
-   else:f.face(m,poly,shift,[(u,lo),(v,lo),(v,hi),(u,hi)])
+ for j,(a,b) in enumerate(zip(p,p[1:])):_band(f,m,a,b,edges,along[j],along[j+1],shift)
  return True

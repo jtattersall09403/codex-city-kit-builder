@@ -1,0 +1,149 @@
+"""Join street runs to surveyed street axes and compile the resulting site from source."""
+from pathlib import Path
+import argparse, hashlib, json, math, tempfile, os
+import numpy as np
+import shapely as sh
+import compose, footway, lanes
+from roomset import bake, check, valid, write
+
+def design(spec):
+ """Author in metres east/north. A positive flank is left facing down the street."""
+ valid(spec['name'])
+ axes={};houses={};polys={};views={};stations={};routes={};site=list(spec.get('site',[]))
+ z=float(spec.get('datum',0));check(math.isfinite(z),'invalid datum')
+ for street in spec['streets']:
+  key=valid(street['id']);check(key not in axes,'repeated axis',key)
+  a,b=np.array(street['axis'],float)
+  width=street['width'];length=math.dist(a,b)
+  check(a.shape==b.shape==(2,) and np.isfinite([*a,*b,width]).all() and width>=2.1 and length>3,'bad axis',key)
+  u=(b-a)/length;v=np.array([-u[1],u[0]])
+  axes[key]=dict(axis=[[*a,z],[*b,z]],width=width)
+  stations.setdefault('arrival',[*(a+u),z]);stations[key+'Start']=[*(a+u),z];stations[key+'End']=[*(b-u),z]
+  routes[key]=[stations[key+'Start'],stations[key+'End']]
+  views[key]=[[*(a+u*.7+v*.24),z+1.63],[*(a+u*min(11,length)),z+2.95],22]
+  views[key+'Return']=[[*b,z+1.65],[*(b-u*min(11,length)),z+2.82],22]
+  for run in street.get('runs',[]):
+   name=valid(run['id']);side=run['side'];d=run['depth']
+   check(side in (-1,1) and type(side)==int,'flank must be +1 or -1')
+   plots=run['plots'];w=sum(p['width'] for p in plots)*3.2
+   start=run.get('offset',(length-w)/2)
+   check(start>=-1e-6 and start+w<=length+1e-6,'run overhang',name)
+   inner=width/2+1.38
+   center=a+u*(start+w/2)+v*side*(inner+d*1.6)
+   angle=math.degrees(math.atan2(side*u[1],side*u[0]))
+   floor=z+footway.RISE
+   params=dict(depth=d,plots=[dict(p,raised=True) for p in plots])
+   site.append(dict(id=name,recipe='row',parameters=params,pose=[*center,floor,angle]))
+   t=-w/2
+   for p in plots:
+    host=name+'/'+valid(p['name']);half=p['width']*1.6
+    check(host not in houses,'duplicate site address',host)
+    c=center+(t+half)*u*side;t+=2*half
+    outline=[list(c+side*(i*half*u+j*1.6*d*v)) for i,j in [(-1,-1),(1,-1),(1,1),(-1,1)]]
+    polys[host]=sh.Polygon(outline)
+    slot=p.get('entry',p['width']//2)
+    edge=c-side*v*d*1.6+u*side*((slot+.5)*3.2-half)
+    threshold=[*edge,floor]
+    outward=-side*v
+    front=host.replace('/','__')
+    station=[*(edge+outward*.81),floor-.134]
+    road=[*(edge+outward*inner),z]
+    stations[host]=station
+    routes[host]=[road,[*(edge+outward*1.14),z+.105],station]
+    views[front]=[[*(edge+outward*(width+.48)),z+1.61],[*edge,z+2.87],22]
+    views[front+'Sill']=[[*(edge+outward*2.76+u*side*1.04),z+1.61],[*edge,z+1.29],30]
+    houses[host]=dict(street=key,bounds=outline,centre=[*c,floor],yawDegrees=angle,
+        door=threshold,approach=station,outward=outward.tolist(),service=p.get('shop',{}).get('service','home'),
+        bays=[p['width'],d],levels=p['levels'],loadSlot=host+'/entry.1')
+ check(axes,'expected at least one street')
+ for key,poly in polys.items():
+  for other,q in polys.items():
+   if other<key:check(poly.intersection(q).area<1e-5,'overlapping plots',key,other)
+  for name,street in axes.items():
+   check(poly.distance(sh.LineString(street['axis']))>=street['width']/2+1.38-1e-6,'cross street impinges',key,name)
+ plan=dict(site=site,definitions=spec.get('definitions',{}))
+ rows=compose.compile_plan(plan)
+ for host,h in houses.items():
+  doors=[p for p in rows if p[5]==host and p[0]=='Leaf']
+  check(len(doors)==1,'door count',host)
+  k,x,y,e,r,*_=doors[0]
+  check(math.dist([x+.103*math.sin(r),y-.103*math.cos(r),e],h['door'])<.0001,'sill fit',host)
+  h['leaf']=[x,y,e,r]
+  check(math.dist([math.sin(r),-math.cos(r)],h['outward'])<1e-6,'reversed leaf',host)
+ for name,pose in spec.get('views',{}).items():
+  check(valid(name) not in views,'duplicate camera',name)
+  views[name]=pose
+ return rows,plan,dict(name=spec['name'],datum=z,streets=axes,houses=houses,stations=stations,paths=routes),views
+
+def registry(rows):
+ import build, blocks, landmarks, streetcraft, fittings, hamlet, chapel, port, civic, boats, marshboats, paving
+ import outposts, castle, reedcourt, terrace, returns, quaywork
+ lib=build.lib.copy()
+ for fn in (landmarks.install,blocks.register,footway.register,streetcraft.register,fittings.fit,hamlet.register_parts,chapel.register,civic.register_parts,port.register_parts,boats.register_parts,marshboats.register_parts,terrace.register,returns.register,outposts.register_parts,castle.register_parts,reedcourt.register_parts,quaywork.register_parts):fn(lib)
+ for k in ('Belvedere','Throat','Bastion','Curtain'):
+  def fit(f,k=k,model=lib[k]):model(f);build.fit_defences(k,f)
+  lib[k]=fit
+ lib.update(compose.variants(rows,lib))
+ return lib
+
+def pavement(lib,rows,data):
+ roads={k:v['axis'] for k,v in data['streets'].items()}
+ def width(k):return data['streets'][k]['width']
+ def grade(x,y):
+  d=np.minimum.reduce([sh.distance(sh.points(x,y),sh.LineString(path))-width(k)/2 for k,path in roads.items()])
+  return d,np.full_like(x,data['datum'])
+ def put(*a):rows.append([*a,1,1,1])
+ lanes.install(lib,put,roads,width,grade,sh.Polygon(),flat=(),detailed=lambda x,y:True)
+
+def compile_site(source,output,walk=False,reference=None,interiors=False):
+ raw=source.read_bytes();spec=json.loads(raw)
+ rows,plan,data,views=design(spec)
+ lib=registry(rows);pavement(lib,rows,data)
+ output.mkdir(parents=True,exist_ok=False)
+ survey=output/'survey';survey.mkdir();review=output/'Review';review.mkdir()
+ meta=json.loads(Path('materials/index.json').read_text())
+ model,cost=bake(output,lib,rows,meta,interior=False)
+ data['sourceSHA256']=hashlib.sha256(raw).hexdigest()
+ if reference:
+  ref=json.loads((reference/'summary.json').read_text())
+  data['reference']=dict(name=ref['name'],source=ref['input'],totals=ref['totals'],
+       archiveSHA256=hashlib.sha256((reference/'files.sha256').read_bytes()).hexdigest())
+  write(survey/'reference.json',ref)
+ data['profile']=os.getenv('SURFACE_DETAIL','assembly')
+ data['geometrySHA256']={name:hashlib.file_digest((output/'atlas'/name).open('rb'),'sha256').hexdigest() for name in ('city0.bin','city1.bin','city.json')}
+ data['triangles']=dict(near=cost[0],far=cost[1])
+ data['placements']=len(rows)
+ for key,obj in [('site',data),('plan',plan),('views',views),('input',spec)]:write(survey/(key+'.json'),obj)
+ review_rows=[dict(kind=kind,id=k,accepted=False) for kind,keys in [('street',data['streets']),('building',data['houses']),('view',views),('piece',model['pieces']),('material',model['surfaces']),('placement',[str(i) for i in range(len(rows))])] for k in keys]
+ write(review/'pending.json',review_rows)
+ print(len(data['houses']),'addresses,',len(rows),'placements,',len(views),'views, near/far triangles',cost,flush=True)
+ if walk:
+  import roomcheck
+  passed=True
+  with tempfile.TemporaryDirectory() as work:
+   driver=roomcheck.recast(Path(work))[1]
+   for mode in ('collision','render'):
+    tri=roomcheck.geometry(output/'atlas',model,mode)
+    result=roomcheck.validate(tri,driver,3,data['stations'],data['paths'],'Settlement')
+    write(review/(mode+'.json'),result)
+    print(mode,result['issues'],flush=True);passed&=result['ok']
+  check(passed,'access check failed, see Review')
+ if interiors:
+  import housing,clearance
+  roomroot=output/'rooms'
+  jobs=housing.compile_rooms(rows,data,roomroot,walk=walk)
+  for host,room in jobs.items():
+   data['houses'][host]['interior']=dict(shell=room['shell'],slot=room['slot'],revision=room['revision'])
+   review_rows.append(dict(kind='interior',id=host,accepted=False))
+   for v in room['views']:review_rows.append(dict(kind='interior-camera',id=host+'/'+v,accepted=False))
+  write(survey/'site.json',data);write(review/'pending.json',review_rows)
+  checks={r['shell']:clearance.inspect(roomroot,r,.003) for r in jobs.values()}
+  write(review/'clearance.json',checks)
+  check(all(row['status']!='blocked' for row in checks.values()),'occupied volume, see Review/clearance.json')
+if __name__=='__main__':
+ cli=argparse.ArgumentParser(description=__doc__)
+ cli.add_argument('source',type=Path);cli.add_argument('output',type=Path)
+ cli.add_argument('--walk',action='store_true')
+ cli.add_argument('--reference',type=Path)
+ cli.add_argument('--interiors',action='store_true')
+ args=cli.parse_args();compile_site(args.source,args.output,args.walk,args.reference,args.interiors)

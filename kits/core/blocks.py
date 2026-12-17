@@ -64,6 +64,14 @@ def fire(f,d):
    f.beam('oldstone',(0,0,H+.019),(s*W,0,.019),.162,.343,.009)
    f.box('freestone',s*(W-.126),0,.082,.452,.41,.31,.016)
 def register(lib):
+ from paving import viaduct
+ lib['Abutment']=lambda f:(f.box('splash',0,0,-1.462,4.93,3.262,2.883,hit=True),f.box('patina',0,0,-.071,4.915,3.26,.106,.009))
+ lib['Viaduct']=viaduct
+ lib['Apron']=lambda f:f.box('damp',0,0,-.086,3.2,3.2,.172,.016,True)
+ def platform(f):
+  f.box('oldstone',0,0,-1.83,3.2,3.2,3.619,hit=True)
+  f.box('flags',0,0,-.048,3.198,3.198,.091,.007)
+ lib['Plinth']=platform
  for d in range(1,4):
   lib['Pan'+str(d)]=lambda f,d=d:pan(f,d)
   lib['Firebreak'+str(d)]=lambda f,d=d:fire(f,d)

@@ -29,15 +29,17 @@ Calibrate surface height before converting to a tangent map. For a tile spanning
 
 Do not treat a subdivided mesh or a passed script as evidence that this work has been completed. Keep physical relief, mapped relief and untested surfaces separately identified for every detail family. Archive the grey view, textured view, comparison, measurements, failures and retest. Only repeated copies of the same verified joint can reuse its construction evidence. Check the actual fit of each copy against the final neighbours.
 
-## Compare without distortion
+## Set the study brief and keep evidence distinct
 
-Use the bundled scripts/grid-pairs.sh with Bash, ImageMagick 6, realpath and sha256sum. It accepts a source image, model capture, new directory and optional source and capture rectangles in WxH+X+Y pixel units. The fifth argument selects the capture rectangle. Omit both rectangles for full frames. Use a new directory for each comparison. On a sheet, measure the true panel boundaries first. Include the same physical landmarks at the edges of both rectangles. Do not shear the view or fill missing parts.
+Start every study prompt with “An in-game screenshot from a Skyrim mod,” and follow with the room or street function, the action and the architecture. Include this exact sentence in every generated study prompt, whether exterior, interior, harbour, detail or dungeon.
 
-~~~sh
-bash scripts/grid-pairs.sh study.png render.png compare-01
-~~~
+> Generate it at the exact resolution and level of mesh detail and triangle poly count level that Skyrim SE uses
 
-Read bounds.tsv, images.sha256 and crops.tsv. Each row in crops.tsv is role, zero-based column_row, left, top, width and height in the original pixels. Inspect pair.jpg and each grid/0_0.jpg through grid/3_2.jpg at native magnification. Use row0.jpg through row2.jpg for orientation. Columns 0 to 3 correspond to A through D and row 0 starts at the top. Capture a second rectangle across important joins. When a detail fills a different area of the two images record the framing mismatch and compare separately registered close shots. A solid colour in the background can hide missing ground design.
+Compose the complete brief with python scripts/study_prompt.py "a Nibenese smith working the anvil, from the door with daylight on the sales counter" and retain it beside the generated image. Use --empty for abandoned places. Validate the saved prompt using python scripts/study_prompt.py --check path/to/prompt.txt. This wording directs visual style. Measure the actual asset resolution, geometric relief, triangle and draw counts and runtime cost independently. Ask for the HUD to be hidden. Use a short first prompt to establish the gameplay screenshot style before adding precise constraints. Keep the real screenshot, generated action scene and empty kit capture distinct. Infer actor sweeps and contextual lighting from tools and workers in the action study. Leave the actual game references separate. State a specific engine, site, culture, age, occupancy, function, intended viewpoint and focal length, near and distant surfaces, direction and quality of light, usable clearance and actual dimensions. Request an ordinary 1.83 m adult standing on the shared ground plane for scale. For an abandoned scene take a separate scale view with the gauge and leave the final scene unoccupied. Require all ceiling and paving transitions to remain visible. Avoid painted lighting, vignette, background blur and a cinematic lens. Retain the exact prompt, generated original, source identity, site and version. Label generated studies, reference screenshots, kit renders and runtime captures separately. A generated study cannot prove runtime performance, scale, topology or traversal.
+
+Separate historic function and present occupancy before assigning markers. A former watch post in a haunted castle can have sight lines, a worn footprint, anchor holes and stolen lamp arms. Keep living guards, tended fires and service markers out. Record safe adjacent homes as a separate population and preserve the unresolved hostile type until gameplay design chooses it. Search geometry and sockets for signs of occupation, including nested stair fittings, and inspect every view after changing that policy.
+
+Use scripts/correspondence.py for the full study review below. Only for a supplementary aligned check, such as the identical camera before and after a finish change, use bash scripts/grid-pairs.sh before.png after.png compare-01. Keep native proportions and preserve the original evidence.
 
 Record inspections by stable subject and station ID. Use a row per capture and link observations by hash. A minimal list of columns is subject, kind, placement IDs, parent assembly, neighbours, station, camera, revision, geometry hash, material hash, image hash, source, region, measurement with units, discrepancy, status, issue, retest and reviewer. Keep a separate row for every observation. Compute completeness from the planned inventory, including items that have no recorded views yet. Treat changed geometry, light, ground or neighbours as stale until reviewed again. Publish the count of unseen, captured, inspected, failed, stale and approved views separately.
 
@@ -94,7 +96,7 @@ Make every usable storage container a separate closed mesh with local interactio
 
 Test both the actual triangles and the intended collision geometry. Rotating narrow paired handrails across a voxel grid can disconnect a walk even with a clear centreline. For example, 1.81 m waterfront steps failed isolated rotations. A 2.31 m module with outer rail centres 2.30 m apart and a 2.39 m toe pad restored connectivity at five different approaches. Check visible bearing, sag, water clearance, mooring separation, ground below, discrete height change and the landward threshold in addition to route existence. Inspect any high platform for a credible way up. Score every entrance separately even on a shared house. Templates never confer placement approval.
 
-## Design the underground after exterior approval
+## Design the underground after measuring the access
 
 Read project lore, dungeon constraints, modder tutorials and open-world level design studies before designing rooms. Identify the location history, primary route, reveal, optional spaces, vertical connections, reconnections and a short exit. Graph the walk in both directions before fitting modular geometry. Place a readable entrance, an early view of a later destination and at least one shortcut recognisable from the far side. Avoid forced drops or one-way traps without a reliable exit. Use light, changes of construction and acoustic transitions for orientation. Break long views for room portals and test occlusion from either side. Inspect headroom above steps and landings, follower access, escape and reentry. Review all rooms, transitions, light sources and ceilings with the exact same evidence and release gate as exterior streets.
 
@@ -214,6 +216,77 @@ In the Gideon generator the entry point is Fabric.pack. The master setting is de
 
 Compare the original and revised finish on frozen geometry first, then the new geometry in neutral grey and final colour. Use one lighting setup for each pair, with a second grazing setup for edges. Measure oversize straight stretches, uniform curvature, facets, flat discs, profile loss after simplification, triangle count, compressed normal error and view cost. Explicitly disclose any unsupported distances in either mesh. A good close master is insufficient if the player mesh loses the relief. Keep each verified response as a library regression scene. Recheck assembly fits and views on each placement, without hand-modelling the same wear on every copy.
 
+## Keep physical detail in the whole pipeline
+
+All source surface channels must be native 2048 × 2048 or 4096 × 4096. Use the actual pixel grid to evaluate pigment, tool traces, wear, roughness and a calibrated height field. Differentiate the wrapped height field in millimetres using the repeat distance. Keep seam tests and a physical scale bar. A resized 1K mask in 2K normal alpha fails. Encode independent source detail before building each DDS mip chain. Inspect all exported headers, file sizes, mips, compression artefacts, tangent basis, mask polarity and the actual web files. Do not cap render texture size, including for an interior preview. Record the exact resolution and view. Compare raw and denoised details at 1:1 and increase sample count if grain is lost. The review page may stream lower mips in the distance. Verify close surfaces resolve to their native sources.
+
+Aim for at least 1024 texels per metre for parts at hand distance and inspect both principal directions of every UV triangle. A 4 m wall repeat wants 4096 pixels. A 2K texture over 0.91 m of oak gives about 2250 pixels per metre. Recalibrate a stretched texture along the affected axis. Preserve required brick and board sizes and junctions. Let a separate tiled earth map carry hand-distance soil detail over a regional terrain tint. Match map content to construction. Use mortar and ashlar textures on wall fields, jointless wet stone on individual carved flags, and jointless fired ware on individual tesserae, pavers or brick voussoirs. Keep corrugation and tile lip maps on roof slopes. Breaking a repeated plaster scar requires controlled UV phase on the return, preserving the coursing height across adjacent bays.
+
+For Gideon, run the surface scripts through heartwood, then kiln, then native_large for the wide repeats. Build the terrain, run finish and check native_maps. Use native_maps --game after DDS export. Regenerate both exterior and room geometry from the shared fabric and relief code for any change in edge sampling, UV construction, seam response or material assignment. A pigment-only change can reuse geometry with the same UV scale. Read back every affected placed mesh and test visual, collision, unit, culling, reach and frame budgets again. Keep verified evidence for unaffected material and view fingerprints. Never mark global material work as a pass for all instances.
+
+## Derive rooms from use and public access
+
+Measure local exterior centre, width, depth, height, side masks, party walls, projecting chimney, entry pivot and every upper casement. Use an explicit entrance, a separate operable leaf, a safe return marker and collision-clear transition. Work in planes at foot and eye level. Mark each structural fitting, future Skyrim object, idle, activity sweep and occupied access on a plan before fixing the partitions. Sweep the routes with the reserved volumes present together. A clean empty plan can become blocked once the second sleeping mat or a grindstone is installed. Recheck alternate layouts and both stair directions at project yaw and trial rotations. Keep historic purpose, current population and uncertain future encounters distinct. Avoid carving a new door into the arena floor or treating its open ring as a cell.
+
+For a reed outshut set span to width, depth and rise and fit the top ledger to the backing wall. For the waterside lodges omit span and lay out twelve frame sides. Keep the front at local −Y. Work rows locate permanent built-ins and slots reserve game furniture and their access. For the smith, check the wall masks, roof-flue alignment and heat shielding. Include a clear firing pad and a cold-side sales rail with a separate access path. Leave the forge, anvil, quench and grindstone as game reservations. Verify the actual animations with the intended assets. For a court isolate the public approach from the escort path. In an archive protect the dry side from the vent and identify the secured records. For a vessel match the hull cross-section and draft before setting the floor. Test passage on both sides of the mast and clear the stair or hatch. Record the lower route and return at full vertical separation for every underground cell.
+
+Use a fresh path for each roomset build, then run roomcheck with --strict. Review the bidirectional component, underfoot contact and swept connecting segments at each marker in the visible mesh and collision stream. Use roomview to capture an uncapped camera, a reverse, a grey detail and grazing comparisons. Run room_review with --source pointing to each reviewed roomset and --comparison followed by the actual shell and comparison directory. Recheck tile IDs against archived image hashes. Track every planned room and transition alongside actual captures.
+
+## Make a correction apply to the next city
+
+Begin at the repository root with a fresh site folder. Run python tools/reference.py --input examples/madderbank.md --output work/cloth-source or use a manifest from docs/references.md for artwork, compass panels and a calibrated map. Verify the archive. Use a second independent scale observation. Trace axes, anchor major entrances, count plots and identify permanent dressing. Resolve contradictory directions by fitting actual roads, water, blocks and walkable levels together. Preserve evidence and explicitly mark design choices in the new site's data. A description can specify a whole site without a picture. Generate missing architectural studies for both kinds of source.
+
+An agent translates this evidence to a declarative plan. From the root run python tools/city.py new-site --input examples/madderbank.json --reference work/cloth-source --output work/cloth --walk. Supply new paths for a new site. This builds from shared sources without the original city mesh or survey. Inspect the resulting site survey, access reports and pending rows. Use docs/new-settlement.md to render and explore. Allocate irregular blocks by fitted parcels and local joint operators. A straight street run is only appropriate on a level straight section. Handle grade changes with surveyed flights and fitted landings. A new city requires its own anchors, landmarks, junctions, intentional spaces, interiors and review evidence.
+
+For every recurring defect first capture a failing input at its owning layer. Correct the earliest reusable cause. A projecting davit belongs to berth clearance, a missing party bearing to parcel allocation, a hovering step to grade and support, a clipped bed to object reservation, a black window to light transmission. Correct the generator or operator, never the generated triangle stream. Include the original case and a previously unseen variation with changed width, angle, handedness, service, level or adjacent construction. Run the variation without the first city's plan or meshes. Confirm unchanged neighbours by dependency. Rebuild affected assets, test the visual and collision streams, compare images again, and carry only verified improvements into the next full recipe edition. Preserve site-specific intent in named data. A single successful render is insufficient evidence of reusable behaviour.
+
+Route every shape through the shared fabrication layer, including cap, sweep, lettering and custom face paths. Specify an actual construction, not a proxy for later subdivision. Fabric.turn and Fabric.arch evaluate sections before triangulation. Use polish.loop for forged rings, worked for grain-directed stock, and relief for a continuous material field shared across texture seams. Weld road sections in world coordinates and probe junctions across chunk boundaries. Use native 2048 or 4096 square colour, normal and roughness maps for every architectural material. Check their directional detail and texels per metre separately from file dimensions, including rendered images, encoded mips and the game specular channel. Run grain.py against the assembled result at every relevant scale. Mark any visible smooth run, tool-free face, repeated damage, faceted turn or unbroken highlight for correction in its shared owner. Prove that a tested operator is actually called by each consuming recipe before closing the defect.
+
+## Derive the inside from the placed outside
+
+For supported terraces include --interiors --walk in the independent new-site command. Recover actual party faces and commissioned openings from the emitted walls, including reversed and rotated runs. Preserve the slot, local threshold, floor levels, rail returns and gallery leaf. Make a second altered street with python src/housing.py --regression ../sixpines --walk. Retest both the narrow three-storey turn by the flue and the landing of the reversed stair. Require a real downward path to a lower level and stop at actual load boundaries. Enclosed civic, reed, vessel and dungeon layouts require their own functional operators and evidence.
+
+Use python src/clearance.py atlas/rooms --out Review/objects.json --strict on a built set or substitute the new site's rooms folder. Check object against object, every visible triangle and the collision hulls. Check the player's and actor's intended approach and exit, then occupy all intended volumes and repeat the routes. A successful test of empty floors is insufficient. Record lateral clearance, first contact height, nearby mesh, object base datum and reserved animation sweep. Separate the 3 mm seating check from a survey of larger obstructions. An advisory envelope needs an explanation. A room with no declared volumes is untested for this check. Keep interactives separate and fit quantities and locks downstream. Verify collision with the final game objects.
+
+Generate the ordinary assembly, an edge trial with SURFACE_DETAIL=edge, and a dense isolated master for representative pieces using MASTER=Leaf or a comma-separated list. Rebuild using the same operator and scale. Compare the projected edge, shading, grazing silhouette and UV displacement at arm's length. Compare both near and far counts. Dense refinement can introduce fresh folds across thin strips, so measure the deformed mesh and inspect paired films. A short requested pitch is never proof of a short final run. A less expensive variant remains provisional until it preserves appearance in the actual game.
+
+## Match study features across actual cameras
+
+Start with the complete generated study. Read all twelve cells from left to right, A1 through D1, A2 through D2, then A3 through D3. The reference grid covers every pixel exactly once, including sky, empty ground, shadows and partial features along edges. Preserve the complete source file. Trace a feature spanning several cells through each affected region.
+
+Identify the feature in each study cell before selecting an actual view. Search every suitable camera of the real assembly, including reverse angles, close details, undercuts and roof views. Choose the camera and rectangle that best show that exact feature. Camera crops may overlap. The same feature can sit in the upper left of the study and the lower right of a different actual view. Never assume that matching grid coordinates establish correspondence. If a feature is hidden, render another camera. A view of the wrong building or another instance of the same kit piece cannot demonstrate the intended result.
+
+Create matches.json with exactly twelve unique keys. This fragment illustrates a single entry. Complete all remaining entries with observed evidence.
+
+~~~json
+{
+  "A1": {
+    "feature": "The two shoulder pegs under the crown",
+    "image": "Review/Detail02/ReverseRail.png",
+    "rect": [0.58, 0.44, 0.27, 0.31],
+    "note": "The near peg is seated. The far peg leaves a bright gap above the shoulder.",
+    "defects": ["Close the gap and check the reverse face again."],
+    "missing": false,
+    "measurements": {"gapPixels": 3}
+  }
+}
+~~~
+
+Use absolute paths or paths relative to the working directory. Give each actual rectangle as left, top, width and height in fractions of the full oriented image. The origin is the top left. Positive x runs right and positive y runs down. The tool reports pixel bounds with exclusive right and bottom edges. Include units and a measurement method when reporting dimensions. Distinguish measured pixels from world dimensions. Document scale, seams, handwork, silhouette, joins, lighting and functional constraints where visible. Write a specific observation for every tile and list outstanding defects, using an empty list when none were observed.
+
+If an expected feature is genuinely absent, set missing to true and supply the actual camera crop showing the empty location. Explain the omission and the required repair. If evidence is unavailable, use unavailable set to true, omit image and rect, and describe the needed shot in note. Such cells remain open. An unseen feature cannot support a claim of absence.
+
+Run the bundled script with Python and Pillow, giving each comparison a fresh directory outside the served atlas. In a prepared city checkout the script is in src.
+
+~~~sh
+python src/correspondence.py study.png matches.json Review/Compare01
+python src/correspondence.py --verify Review/Compare01
+~~~
+
+Inspect pair.jpg for the full study and complete cameras. Check contact.jpg for all selected locations, rows/1.jpg through rows/3.jpg for continuity and grid/A1.jpg through grid/D3.jpg for individual enlarged pairs. Read the native-resolution tiles in reference and actual when resolving small details. The report.md article records notes, defects and measured values. The manifest.json record links each assignment to source paths, exact pixel bounds, saved tiles and SHA-256 hashes. The sources directory preserves original bytes. The files.sha256 list checks the archived contents. Preserve the digest list separately when moving the evidence.
+
+Record findings against the actual captures in the field register. Attach measurements and unresolved defects to the appropriate camera. The tool documents assignments only. A completed grid grants no approval. Check each repair from the matching angles, retain earlier failures and repeat in a new directory. Use grid-pairs.sh only as an auxiliary check of already aligned views.
+
 
 ## Place shopfronts, public works and loading bays
 
@@ -313,7 +386,7 @@ Use src/relief.py to evaluate local fields as geometry is packed. Inspect the ma
 
 ## Expand a thatched hamlet
 
-At Giovesse reserve the exterior trapdoor as a separate load door into a multi-room undercroft. Use Review/underground.md as the research index. Respect Tavia’s story and keep the tower cell identifiable.
+Giovesse is abandoned and haunted. Keep the huts below it safe and inhabited. Use plans/gaol.json and the generated plan in Review/gaol-design.md. Reserve the exterior trapdoor as a separate load door into a multi-room undercroft. Use Review/underground.md as the research index. Respect Tavia’s story and keep the tower cell identifiable.
 
 Use src/hamlet.py and register_parts. Instantiate assemble(A, count=2, width=5.68, porched=True, vent=2). Local Y is the ridge line. Each extra 2.4 m bay adds a ReedFloor, two opposed ReedSide or ReedVent and a ReedGable length. The entrance lies at −1.2 × count. Use a 1.44 m porch floor with the carved HutPorch or choose the direct HutStep. Close the rear and triangular spaces, cap both ends with RidgeFork and leave a 0.72 m overhang. Fit widths with paired end fillers while keeping the door fixed. Repeat a short direct entrance, porch dwelling and long house on different grades. Check every rafter slope for wall penetration. Ground all step noses through the side views. Keep the wood grain along the beam, weave at readable scale, and the broad front band distinct from the one on water dwellings. Target contact bevels in the 6 to 21 mm range where the shape casts a visible edge. Provision real floor and window matches before creating interiors.
 
@@ -325,7 +398,7 @@ Read story/lore/topics/material-culture.md, gideon.md and Review/boat-studies.tx
 
 ## Rebuild and inspect
 
-In a separate review copy use python src/build.py test for gate and gauge. This replaces atlas data. Render Study at 1024 × 768 then run bash src/compare.sh with the pass name. Inspect all twelve pairs and the centred crown crop. Run the complete district build before handing off. Rebuild maps only when materials change.
+In a separate review copy use python src/build.py test for gate and gauge. This replaces atlas data. Render Study at 1024 × 768 then run python src/correspondence.py with the study, feature matches and a fresh output directory. Inspect all twelve pairs and the centred crown crop. Run the complete district build before handing off. Rebuild maps only when materials change.
 
 ~~~sh
 python src/ancient.py

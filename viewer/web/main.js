@@ -1,3 +1,4 @@
+import {createTextureStream} from './texture-stream.js';
 import {createRooms} from './room-explorer.js';
 import * as T from 'three';
 import {OrbitControls} from './OrbitControls.js';
@@ -21,11 +22,30 @@ const controls=new OrbitControls(camera,canvas);controls.maxDistance=860;control
 const sun=new T.DirectionalLight(0xffe3bd,2.03),fill=new T.HemisphereLight(0xe2eeff,0x997b61,.86);
 fill.position.set(0,0,1);scene.add(sun,fill,sun.target);sun.castShadow=true;
 const cloud=0x9cabb4;scene.background=new T.Color(cloud);scene.fog=new T.FogExp2(cloud,.00154);
-let renderer,views={},model,materials={},neutral=false,display='scene',selected='Throat',queued=false,showing='',busy=true;
+let renderer,textures,views={},model,materials={},neutral=false,display='scene',selected='Throat',queued=false,showing='',busy=true;
 let exitView='South',selection='',navigation=0,loadDistrict,districtPromise;
 const rooms=createRooms({geometry,materials,schedule,go,drawer});
-const meshes={},batches=[],keys=new Set(),loader=new T.TextureLoader(),base=new T.Vector3();
-function schedule(){if(queued||!renderer||busy)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh();renderer.render(display==='room'?rooms.scene:scene,camera);$('data').textContent=(display==='kit'?'Near mesh':Math.round(camera.position.distanceTo(controls.target))+' m to focus')+'   ·   '+renderer.info.render.triangles.toLocaleString()+' submitted triangles';});}
+const meshes={},batches=[],keys=new Set(),base=new T.Vector3();
+function schedule(){if(queued||!renderer||busy)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh();const active=display==='room'?rooms.scene:scene;
+ renderer.render(active,camera);textures?.update(active,camera,display==='room'?rooms.model:display==='kit'?solo:district);
+ $('data').textContent=(display==='kit'?'Near mesh':Math.round(camera.position.distanceTo(controls.target))+' m to focus')+'   ·   '+renderer.info.render.triangles.toLocaleString()+' submitted triangles';updateStatus();});}
+function updateStatus(){
+ const status=textures?.status()||'';
+ $('stream').textContent=status;$('stream').hidden=!status;
+ const table=$('surfaces');
+ if(!table||!textures||$('key').hidden)return;
+ const stats=textures.stats();
+ $('usage').textContent=stats.allocatedMiB+' MiB of '+stats.budgetMiB+' MiB estimated map budget';
+ const links=[];
+ for(const m of stats.maps.filter(m=>m.width>0).sort((a,b)=>b.width-a.width||a.file.localeCompare(b.file))){
+  const a=document.createElement('a');
+  a.href=m.file;a.target='_blank';a.rel='noopener';
+  const [name,type]=m.file.split('.')[0].split('_');
+  a.textContent=name+' '+(type==='r'?'roughness':type==='n'?'normal':'colour')+' · '+m.width+' / '+m.native+' px';
+  links.push(a);
+ }
+ table.replaceChildren(...links);
+}
 function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer?.setSize(innerWidth,innerHeight);schedule();}
 addEventListener('resize',resize);
 function lamps(){
@@ -114,7 +134,7 @@ dest.onchange=()=>go(dest.value);$('prev').onclick=()=>move(-1);$('next').onclic
 $('reset').onclick=()=>display==='kit'?piece(selected):go(dest.value);
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
 $('light').onclick=()=>{neutral=!neutral;rooms.update(neutral);sun.intensity=neutral?1.07:2.03;fill.intensity=neutral?2.22:.86;scene.fog=neutral?null:new T.FogExp2(cloud,.00154);$('light').textContent=neutral?'Neutral':'Light';$('light').classList.toggle('active',neutral);schedule()};
-$('help').onclick=()=>{let t=$('key');t.hidden=!t.hidden;t.innerHTML='<small>Navigation</small><p>Drag to orbit. Right-drag or use two fingers to pan. Scroll or pinch to zoom. Double-click a surface to centre it.</p><p>Move with W A S D. Rise with E and descend with Q. Hold Shift for speed. Reset restores this view.</p><p>Light toggles neutral inspection. Kit isolates individual meshes. Rooms opens local interiors. Choose another camera below or return to the city. Studies opens the reference comparison.</p><span id="credits">Sky · Kloofendal 48d, Poly Haven · CC0</span>'};
+$('help').onclick=()=>{let t=$('key');t.hidden=!t.hidden;t.innerHTML='<small>Navigation</small><p>Drag to orbit. Right-drag or use two fingers to pan. Scroll or pinch to zoom. Double-click a surface to centre it.</p><p>Move with W A S D. Rise with E and descend with Q. Hold Shift for speed. Reset restores this view.</p><p>Light toggles neutral inspection. Kit isolates individual meshes. Rooms opens local interiors. Choose another camera below or return to the city. Studies opens the reference comparison.</p><details><summary>Surface maps</summary><p id="usage"></p><p>Loaded width / source width. Move closer for finer detail. Open a map at its original size.</p><div id="surfaces"></div></details><span id="credits">Sky · Kloofendal 48d, Poly Haven · CC0</span>';updateStatus()};
 function piece(k){
  if(!meshes[k])return;selected=k;display='kit';district.visible=false;solo.visible=true;solo.clear();
  const m=new T.Mesh(meshes[k],Object.values(materials));m.castShadow=m.receiveShadow=true;solo.add(m);
@@ -228,21 +248,17 @@ async function init(){
  const [m,v]=await Promise.all([fetch('city.json').then(r=>r.json()),fetch('views.json').then(r=>r.json()),rooms.init()]);model=m;views=v;
  Object.assign(views,{Arena:[[-45,-62,22],[-43,-40,4],31],Twyllbek:[[3,-132,11],[18,-98,3],40],Lanes:[[-17,-34,4.3],[-34,-24,5],31]});
  $('progress').textContent='Setting the light';
- function texture(path,srgb){const t=loader.load(path,schedule);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;if(srgb)t.colorSpace=T.SRGBColorSpace;return t}
  const response=await fetch('response.json').then(r=>r.json());
- for(const name of Object.keys(m.surfaces)){
+ for(const name of new Set([...Object.keys(m.surfaces),...Object.keys(response)])){
   const p=response[name];
   materials[name]=new T.MeshPhysicalMaterial({
-   map:texture(name+'.webp',true),normalMap:texture(name+'_n.webp',false),
-   normalScale:new T.Vector2(p.normal,p.normal),roughnessMap:texture(name+'_r.webp',false),
+   normalScale:new T.Vector2(p.normal,p.normal),
    roughness:1,metalness:p.metal,specularIntensity:2*p.specular
   });
  }
- const waterN=texture('wash_n.webp',false);waterN.repeat.set(250,187);
- materials.silt.normalMap.repeat.set(245,245);
- materials.silt.roughnessMap.repeat.set(245,245);
  materials.amber.emissive.setHex(0xff9949);materials.amber.emissiveIntensity=.94;
- materials.tidal=new T.MeshStandardMaterial({color:0x13292c,normalMap:waterN,normalScale:new T.Vector2(.19,.14),roughness:.17,metalness:.19});
+ materials.tidal=new T.MeshStandardMaterial({color:0x13292c,normalScale:new T.Vector2(.19,.14),roughness:.17,metalness:.19});
+ textures=createTextureStream(renderer,materials,schedule,updateStatus);
  new RGBELoader().load('sky.hdr',t=>{t.mapping=T.EquirectangularReflectionMapping;scene.environment=scene.background=t;scene.environmentIntensity=.31;scene.backgroundIntensity=.63;scene.backgroundRotation.x=scene.environmentRotation.x=Math.PI/2;schedule()});
  loadDistrict=async()=>{
  const [buf,far]=await Promise.all(['city0.bin','city1.bin'].map(async path=>{
@@ -273,7 +289,7 @@ async function init(){
  };
  controls.addEventListener('change',schedule);controls.addEventListener('end',()=>{lamps();schedule()});
  canvas.addEventListener('dblclick',e=>{let ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),camera);let r=ray.intersectObjects((display==='kit'?solo:display==='room'?rooms.model:district).children.filter(m=>m.visible))[0];if(r){controls.target.copy(r.point);controls.update();lamps();schedule()}});
- busy=false;await go(location.hash.slice(1));window.survey={renderer,controls,model,go,piece,rooms};schedule()
+ busy=false;await go(location.hash.slice(1));window.survey={renderer,controls,model,go,piece,rooms,textures};schedule()
 }
 document.addEventListener('keydown',e=>{
  if(e.target.tagName==='SELECT')return;

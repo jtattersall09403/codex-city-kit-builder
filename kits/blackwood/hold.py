@@ -51,6 +51,7 @@ def portlight(f,w,y):
    f.beam('bronze',(0,-.013,1.867),(.378*cos(a),-.013,1.878+.232*sin(a)),.024,rounds=6)
 
 def barrel(f,w,L,rows):
+ from shopfloor import bloom
  B=f.box
  def roof(a):return (w*cos(a),2.327+.646*sin(a))
  for i in range(18):
@@ -58,6 +59,14 @@ def barrel(f,w,L,rows):
   f.slab('cedar' if i%5 else 'oak',[p,(p[0],p[1]+.083),(q[0],q[1]+.083),q],L/2,L+.129)
  for i,y in enumerate(rows):
   f.arch('drift',0,y,2.311,w-.108,.136,.15,15,.541)
+  if not f.lod:
+   # Red lacquer beds follow each rib, with two riveted bronze straps.
+   f.arch('madder',0,y,2.309,w-.123,.041,.103,15,.522,False)
+   for t in [pi*.183,pi*.5,pi*.817]:
+    X=(w-.089)*cos(t);Z=2.307+.552*sin(t)
+    with f.at(X,y,Z,axes=np.array([[sin(t),0,cos(t)],[0,1,0],[-cos(t),0,sin(t)]])):
+     B('bronze',0,0,0,.164,.182,.164,.008)
+     for u in [-.043,.043]:f.turn('bronze',u,0,[(-.092,.016),(-.071,.019)],8)
   if not f.lod:f.arch('bronze',0,y-.071,2.31,w-.105,.017,.026,17,.554,False)
   for s in (-1,1):
    x=s*(w-.053)
@@ -77,6 +86,14 @@ def barrel(f,w,L,rows):
     B('drift',0,.05,.395,.777,.119,.847,.009)
     B('drift',0,.085,2.112,.787,.082,.51,.008)
     portlight(f,w,y)
+    if not f.lod:
+     for u in (-1,1):
+      for t in [0,1]:
+       z=.892+t*.468
+       f.beam('bronze',(u*.189,-.058,z),(0,-.058,z+.239),.019)
+       f.beam('bronze',(0,-.058,z+.239),(u*.189,-.058,z+.47),.019)
+      for z in (.895,1.767):B('bronze',u*.426,-.097,z,.111,.067,.109,.009)
+     bloom(f,0,-.075,.273,.549,.416,'bronze')
     for j in range(4):B('madder',(j-1.5)*.213,-.009,.399,.207,.048,.317,.007)
     f.socket('daylight',0,-.245,1.47)
  for y in (0,L):
@@ -122,6 +139,24 @@ def woven(f,w,L,rows):
    f.beam('drift',(s*w,y,2.256),(s*(w-.735),y+.308*(L/2-y),3.692),.099,rounds=7)
  for z in (.152,.996,1.676,2.165):B('drift',0,L-.061,z,w*2,.091,.091,.008)
  B('lozenge',0,L-.027,1.347,w*2,.057,.62)
+ # Laced net of split cane and a hand-woven jamb border.
+ B('drift',0,L-.099,1.178,.136,.124,2.358,.011)
+ for s in (-1,1):
+  B('lozenge',s*.817,.186,1.157,.129,.029,2.195,.005)
+  for i in range(4):
+   B('drift',s*w*.5,L-.086,.181+i*.214,w-.081,.066,.21,.008)
+  for i in range(3):
+   for j in range(2):
+    x=s*(.253+i*.392);z=1.032+j*.316
+    for t in [-1,1]:
+     f.beam('cord',(x-.194,L-.083,z+.158-t*.156),(x+.194,L-.083,z+.158+t*.156),.025,rounds=5)
+  for i in range(2):
+   u=(i+.5)*L*.5
+   B('glaze',s*(w-.058),u,1.329,.033,L*.5-.178,.555)
+   f.socket('daylight',s*(w-.289),u,1.329)
+   for j in range(5):
+    y=u+(j-2)*(L*.5-.178)/5
+    for t in [-1,1]:f.beam('cord',(s*(w-.089),y-.139,1.329-t*.274),(s*(w-.089),y+.139,1.329+t*.274),.023,rounds=5)
  for s in (-1,1):
   f.beam('drift',(s*(w-.132),L-.086,.103),(s*.47,L-.096,.965),.105,rounds=7)
 
@@ -166,6 +201,8 @@ def cabin(f,spec):
    B('bronze',0,L-.146,z,w*2,.019,.019)
   for s in (-1,1):
    for x in (.32,1.017):
+
+
     X=x*s*w/1.337
     B('cedar',X,L-.095,1.423,.071,.068,1.5,.008)
    for z in (.819,2.05):
@@ -173,6 +210,16 @@ def cabin(f,spec):
     for x in [.428,.663,.908]:
      f.beam('bronze',(s*x*w/1.337,L-.099,z),(s*x*w/1.337,L-.121,z),.051,rounds=8)
    f.beam('oak',(s*w*.91,L-.119,.117),(s*w*.52,L-.119,.704),.081,.079,.006)
+   if not f.lod:
+    from shopfloor import bloom
+    x=s*w*.494
+    B('madder',x,L-.108,1.417,.232,.064,1.128,.007)
+    for t in (-1,1):B('bronze',x+t*.106,L-.144,1.418,.014,.019,1.139,.002)
+    for j in range(3):bloom(f,x,L-.147,.918+j*.351,.186,.304,'bronze')
+    for z in (.147,.706,2.169):
+     for j in range(6):
+      u=s*w*(.056+j*.164)
+      f.beam('bronze',(u,L-.147,z),(u,L-.176,z),.028,rounds=7)
 
 def loft_x(f,m,a,b,profile):
  # Sections in the YZ plane wind around +X. Keep the fibre direction down the strake.
@@ -217,7 +264,7 @@ def cargo(f,spec):
  def width(x,z):
   u=rise_fraction(z-h+deck,draft,deck)
   t=x/(L*(.861+.139*min(1,u)))
-  return W*breadth(t)*(.28+.72*max(0,sin(min(1,u*1.23)*pi/2))**.72)-(.082 if salt else .124)
+  return W*breadth(t)*(.28+.72*max(0,sin(min(1,u*1.23)*pi/2))**.72)-(.063 if salt else .124)
  assert width(xh,H)>abs(yh)+.908
  f.socket('exit',xh,yh,h,a)
  f.socket('arrival',*spec['arrival'])
@@ -243,7 +290,7 @@ def cargo(f,spec):
      U=heights[min(i+2,len(heights)-1)]
      hi=min(width(p,U),width(q,U))
      r=-s*atan2(hi-lo,U-z)
-     with f.at((p+q)/2,s*((lo+hi)*.5-.015),(z+U)/2,axes=np.array([[1,0,0],[0,cos(r),-sin(r)],[0,sin(r),cos(r)]])):
+     with f.at((p+q)/2,s*((lo+hi)*.5+.036),(z+U)/2,axes=np.array([[1,0,0],[0,cos(r),-sin(r)],[0,sin(r),cos(r)]])):
       f.hit(0,0,0,q-p+.008,.127,hypot(U-z,hi-lo)+.023)
    # Rub rails keep lashings off softer strakes.
    for z in (.326 if salt else .514,1.442):
@@ -274,11 +321,11 @@ def cargo(f,spec):
    for s in (-1,1):
     y=s*.677
     if min(width(p,.05),width(q,.05))<.81:continue
-    B('cedar',(p+q)/2,y,.046,q-p-.012,.124,.096,.011,True)
+    B('cedar',(p+q)/2,y,.022,q-p-.012,.124,.048,.011,True)
     for x in (p+.095,q-.095):
-     pin(f,x,y,.094,.021)
-     B('iron',x,y,.047,.059,.133,.103,.007)
-    f.socket('dunnage',(p+q)/2,y,.095)
+     pin(f,x,y,.047,.021)
+     B('iron',x,y,.024,.059,.133,.054,.007)
+    f.socket('dunnage',(p+q)/2,y,.048)
   for x in (p+.134,q-.134):
    for y in [-.416,-.235,.235,.416]:pin(f,x,y,0,.015,'iron')
   if aperture:continue
@@ -293,25 +340,32 @@ def cargo(f,spec):
    B('shadow',x,0,.005,.573,.309,.017)
    for i in range(7):B('iron',x+.079*(i-3),0,.018,.045,.334,.026,.004)
    for s in [-1,1]:B('oak',x,s*.154,.021,.634,.039,.027,.004)
+   if not f.lod:
+    for j in [-1,0,1]:B('bronze',x,j*.078,.02,.544,.019,.019,.003)
+    for t in [-1,1]:
+     B('bronze',x+t*.278,0,.023,.038,.327,.023,.004)
+     for s in [-1,1]:pin(f,x+t*.278,s*.139,.039,.015,'iron')
  # Frames, knees and timber ceiling beams all land on the same transverse stations.
  for x in xs:
   w=width(x,H)
   B('oak',x,0,H-.053,.135,2*w+.029,.127,.012,True)
   for s in (-1,1):
    for j,(z,v) in enumerate(zip(heights,heights[1:])):
-    def p(t):return x,s*(width(x,t)-.041),t
+    def p(t):return x,s*(width(x,t)-.007),t
     f.beam('oak',p(z),p(v),.129,.144,.01)
     if j in (2,4,6):
      y=p(z)[1]
      f.beam('iron',(x,y,z),(x,y-s*.144,z),.057,rounds=7)
-   f.beam('drift',(x,s*(w-.071),H-.513),(x,s*(w-.502),H-.053),.147,.125,.011)
+   f.beam('drift',(x,s*(w-.071),H-(.314 if salt else .513)),(x,s*(w-(.314 if salt else .502)),H-.053),.147,.125,.011)
    if salt:
     B('cedar',x,s*(w-.142),1.54,.101,.115,.512,.009)
  for x,t in [(start,-1),(end,1)]:
   f.hit(x,0,H/2,.149,2*width(x,H),H)
   for z,v in zip(heights,heights[1:]):
    w,u=width(x,z)+.038,width(x,v)+.038
-   loft_x(f,'cedar' if salt else 'drift',x-.048,x+.048,lambda X:[(-w,z),(w,z),(u,v),(-u,v)])
+   # Sweep along the breadth of the cross-planks. The end cuts follow the flared hull.
+   rings=[[(x-.048,s*w,z),(x-.048,s*u,v),(x+.048,s*u,v),(x+.048,s*w,z)] for s in (-1,1)]
+   f.loft('cedar' if salt else 'drift',rings,(f.r.random(),f.r.random()))
    B('shadow',x-.049*t,0,z,.022,2*w-.058,.012)
   for s in (-1,1):
    B('oak',x-.068*t,s*.362,H/2,.101,.124,H,.012)
@@ -323,10 +377,22 @@ def cargo(f,spec):
  f.hit(mast,0,H/2,2*r,2*r,H)
  for z in (.241,H-.217):
   f.turn('iron',mast,0,[(z,r+.034),(z+.024,r+.046),(z+.121,r+.043),(z+.128,r+.024)],14)
+  if not f.lod:
+   for j in range(10):
+    with f.at(mast,0,z+.064,j*tau/10):
+     f.beam('iron',(r+.032,0,0),(r+.057,0,0),.036,rounds=8)
+   for v in (.016,.108):
+    f.turn('bronze',mast,0,[(z+v,r+.043),(z+v+.008,r+.047)],14)
  for z in (.082,H-.083):
-  B('drift',mast,0,z,.644,.612,.168,.019)
-  for x in (-.251,.251):
-   for y in (-.222,.222):pin(f,mast+x,y,z+.085,.026)
+  B('drift',mast,0,z,.502,.344 if salt else .49,.168,.019)
+  for x in (-.21,.21):
+   for y in (-.119,.119):pin(f,mast+x,y,z+.085,.026)
+ if not f.lod:
+  for s in (-1,1):
+   with f.at(mast,0,0,0 if s>0 else pi):
+    for t in (-1,1):
+     f.slab('oak',[(.09,.067),(.303,.067),(.303,.181),(.184,.301),(.09,.301)],t*.087,.074)
+     B('iron',.261,t*.087,.141,.094,.088,.031,.003)
  # Backplate on the aft face of the mast, held by two shrunk hoops.
  with f.at(mast+r+.277,0,0,pi/2):lamp(f,0,0,1.318)
  for z in (.987,1.673):

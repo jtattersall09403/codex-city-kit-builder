@@ -1,0 +1,242 @@
+"""Bay-driven forge hall. X spans the front, Y runs from street to party wall.
+Use the exterior side masks in front-to-back order. All game stations are empty.
+"""
+from fabric import *
+from shopfloor import bay,corbel,bloom
+from fittings import lantern,bend,hoop
+from functools import partial
+plan=json.loads((Path(__file__).parents[1]/'plans/smithy.json').read_text())
+
+def dimensions(h):
+ n,d=h['widthBays'],h['depthBays']
+ if n<3 or d<2 or n>6 or d>4:raise ValueError('forge requires three to six by two to four bays')
+ for side,num in [('front',n),('back',n),('left',d),('right',d)]:
+  mask=h[side]
+  if len(mask)!=num or set(mask)-set('SW'+('D' if side=='front' else '')):raise ValueError(side)
+ if h['front'].count('D')!=1 or h['front'].index('D')!=h['doorBay'] or h['doorBay'] in (0,n-1):raise ValueError('central entry required')
+ W=1.6*n;D=1.6*d;door=1.6-W+3.2*h['doorBay']
+ if not (h['left'][0]==h['right'][0]=='S' and all(m=='S' for m in h['back'])):raise ValueError('need two solid cheeks and a fire wall')
+ if not 1.15<h['share']<1.58 or h['niches']<2 or 1.338*h['niches']>2*W-4:raise ValueError('pier or aisle fit')
+ x,y=h['flue']
+ if not 1.09<x+W<2.04 or not 2.05<y+D<4.07:raise ValueError('flue too far from hood')
+ return W,D,door
+
+def floor(f,W,D,x,r):
+ B=f.box
+ B('basalt',0,0,-.152,2*W,2*D,.282,hit=True)
+ if f.lod:return
+ # Recessed quarry tiles with a soldier edge and basalt pads beyond.
+ for s in (-1,1):
+  a=x+s*(r+.089);span=W-s*x-r-.178
+  for j in range(round(2*D/.273)):
+   d=2*D/round(2*D/.273)
+   B('smoked',a,-D+d*(j+.5),-.029,.172,d-.006,.075,.007)
+  n=ceil(span/.59)
+  for j in range(ceil(2*D/.582)):
+   d=2*D/ceil(2*D/.582)
+   for k in range(n):
+    B('worn' if (j+3*k)%5 else 'basalt',a+s*(.089+(k+.5)*span/n),-D+(j+.5)*d,-.031,span/n-.008,d-.008,.077,.008)
+ for j in range(round(2*D/.231)):
+  d=2*D/round(2*D/.231);n=round(2*r/.346)
+  edges=[-r]+[-r+(i+.5*(j%2))*2*r/n for i in range(1-j%2,n)]+[r]
+  for a,b in zip(edges,edges[1:]):
+   B('fired' if f.r.random()>.18 else 'smoked',x+(a+b)/2,-D+(j+.5)*d,f.r.uniform(-.029,-.024),b-a-.005,d-.005,.064,.006)
+
+def drain(f,x,y,z):
+ B=f.box;B('shadow',x,y,z,.531,.257,.016,.003)
+ for s in (-1,1):B('iron',x,y+s*.128,z+.005,.549,.024,.029,.004)
+ for j in range(-6,7):B('iron',x+j*.043,y,z+.011,.022,.257,.026,.004)
+
+def hood(f,fx,fy):
+ # Local +Y enters the fireback. The centre frame is beneath the hood.
+ B=f.box
+ B('basalt',0,-.303,.052,2.664,1.932,.105,.014,True)
+ for j in range(4):
+  for k in range(3):B('basalt',.658*(j-1.5),-.28+.623*(k-1),.105,.649,.617,.044,.008)
+ drain(f,.846,-1.084,.133)
+ B('brick',0,.599,1.174,2.59,.246,2.35,.012,True)
+ B('basalt',0,.445,1.124,2.087,.092,1.998,.008)
+ for s in (-1,1):
+  for i in range(7):
+   B('splash' if not i else 'oldstone',s*1.144,.196,.193+i*.286,.28,.685,.28,.012)
+  f.hit(s*1.144,.196,1.031,.28,.683,2.037)
+  for z in (.252,1.697,1.946):
+   B('iron' if z>1 else 'patina',s*1.144,.171,z,.323,.781,.113,.01)
+  B('basalt',s*1.144,-.047,2.05,.376,1.202,.129,.017)
+  f.beam('iron',(s*1.147,-.168,1.76),(s*1.147,-.967,2.103),.083,.079,.006)
+ B('shadow',0,-.276,2.161,2.578,1.637,.116,.012)
+ def ring(w,d,z,t=0):
+  return [(u*w+t*fx,v*d-.263+t*(fy+.263),z) for u,v in [(-1,-1),(1,-1),(1,1),(-1,1)]]
+ f.loft('basalt',[ring(1.331,.84,2.109),ring(1.304,.821,2.293),ring(.53,.429,3.192,.84),ring(.399,.361,3.426,1)])
+ B('brick',fx,fy,3.637,.747,.694,.599,.01)
+ for w,d,z,t in [(1.35,.861,2.149,0),(1.314,.837,2.279,0),(.577,.458,3.165,.818)]:
+  f.loft('iron',[ring(w,d,z-.044,t),ring(w,d,z+.042,t)])
+  if not f.lod:
+   for x in np.linspace(-w+.093,w-.093,round(w*6)):
+    a=x+t*fx;b=-d-.263+t*(fy+.263)
+    f.beam('bronze',(a,b+.015,z),(a,b-.021,z),.036,rounds=8)
+ for x in (-1.015,-.87,-.725):hoop(f,x,-1.127,2.116,.054,.013)
+ f.socket('flue',fx,fy,3.78)
+def wall_niches(f,n):
+ B=f.box
+ B('splash',0,.099,.259,1.338*n+.334,.535,.525,.015,True)
+ for i in range(n+1):
+  x=1.338*(i-.5*n)
+  for j in range(4):B('patina',x,.136,.684+.337*j,.21,.472,.331,.012)
+  B('freestone',x,.084,1.824,.308,.615,.12,.012)
+  f.hit(x,.138,1.151,.214,.491,1.391)
+  if i==n:break
+  a=x+.669
+  B('patina',a,.043,.504,1.333,.754,.112,.01)
+  B('brick',a,.261,1.122,1.166,.154,1.153,.008)
+  f.arch('fired',a,.113,1.853,.559,.167,.519,13,.317)
+  if not f.lod:
+   for j in range(3):B('iron',a+(j-1)*.316,.162,1.07,.042,.068,1.041,.004)
+   B('iron',a,.137,.832,1.137,.051,.049,.003)
+def rosette(f,x,y,z,r):
+ if f.lod:return
+ for i in range(8):
+  a=tau*i/8+.062
+  def leaf(t,side):
+   m=r*t;b=.159*r*side*sin(t*pi)
+   return (x+m*cos(a)-b*sin(a),y-.021*(1-abs(side))*sin(t*pi),z+m*sin(a)+b*cos(a))
+  for a0,a1 in zip([.085,.431,.748],[.431,.748,.996]):
+   for j in (-1,0):f.face('bronze',[leaf(a0,j),leaf(a1,j),leaf(a1,j+1),leaf(a0,j+1)])
+ f.beam('bronze',(x,y+.009,z),(x,y-.032,z),r*.33,rounds=9)
+def shop(f):
+ # Local -Y faces customer. Positive X points to the entrance.
+ B=f.box
+ for z,d,h,m in [(.109,.517,.217,'splash'),(.552,.46,.702,'oak'),(.897,.552,.091,'cedar'),(.992,.692,.123,'oak')]:
+  B(m,0,0,z,2.796,d,h,.013)
+ f.hit(0,0,.523,2.808,.62,1.052)
+ for x in [-1.365,1.365]:
+  B('patina',x,0,.537,.174,.614,.89,.014)
+  for z in (.137,.854):B('freestone',x,0,z,.196,.65,.113,.012)
+ for i in range(-2,3):
+  x=i*.512
+  B('cedar',x,-.231,.536,.485,.062,.568,.013)
+  for s in (-1,1):B('oak',x+s*.227,-.263,.528,.041,.041,.582,.005)
+  f.arch('oak',x,-.272,.693,.204,.033,.041,11,.103,False)
+  rosette(f,x,-.265,.536,.165)
+ for z in (.26,.844,.944):
+  B('bronze',0,-.298,z,2.57,.038,.027,.004)
+  if not f.lod:
+   for x in np.arange(-1.238,1.26,.214):f.beam('bronze',(x,-.301,z),(x,-.33,z),.019,rounds=8)
+ # Cut-back wall cupboard against the solid cheek. Its east end clears glazing.
+ x=.579;y=1.624
+ B('oak',x,y,.516,1.682,.467,.998,.014,True)
+ B('oak',x,y+.187,1.675,1.653,.08,1.667,.012)
+ for j in range(5):B('oak',x+(j-2)*.4,y,1.693,.056,.461,1.494,.007)
+ for j in range(5):
+  z=.968+j*.35
+  B('cedar',x,y,z,1.72,.479,.054,.006)
+  B('oak',x,y-.23,z-.014,1.733,.066,.071,.007)
+ B('cedar',x,y,2.419,1.829,.559,.095,.011)
+ # Window-height screen with a hammered scroll on every arch.
+ for s in (-1,1):
+  B('oak',s*1.34,.047,1.981,.112,.154,1.962,.009)
+  for z in (1.142,2.142,2.836):B('bronze',s*1.34,.047,z,.124,.159,.063,.005)
+ for z in (2.174,2.863):
+  B('oak',0,0,z,2.85,.158,.099,.009)
+  B('bronze',0,-.082,z-.019,2.851,.024,.022,.003)
+ for j in range(-3,4):
+  x=j*.37
+  B('iron',x-.181,0,2.51,.024,.036,.622,.003)
+  f.arch('iron',x,0,2.484,.166,.021,.033,9,.19,False)
+  if not f.lod:
+   hoop(f,x,-.004,2.74,.066,.014,'bronze')
+   for s in (-1,1):
+    points=[]
+    for t in np.linspace(0,2.62*pi,19):
+     r=.118-.0123*t
+     points.append((x+s*(.081+r*.731*cos(t)),-.006,2.42+r*sin(t)))
+    bend(f,'iron',points,.015)
+    f.beam('iron',(x+s*.159,0,2.226),points[0],.017)
+def structure(f,W,D):
+ B=f.box
+ # A shallow clipped ceiling follows the hip inside the roof, with cross ties.
+ B('oak',0,0,3.535,2*W,2*D,.275,.008)
+ for j in range(round(D*2/.254)):
+  d=2*D/round(D*2/.254)
+  B('cedar',0,-D+(j+.5)*d,3.371,2*W,d-.003,.064,.006)
+ for i in range(round(W/1.6)+1):
+  x=-W+3.2*i
+  if abs(x)>W-.001:continue
+  B('oak',x,0,3.086,.237,2*D,.357,.014)
+  for k in (-1,1):
+   corbel(f,x,k*(D-.566))
+   B('iron',x,k*(D-1.044),3.097,.251,.091,.389,.007)
+ for i in range(round(D*2/1.6)):
+  y=-D+.8+1.6*i
+  for u,v in ((-W+.297,-W+2.546),(-W+3.714,W-.296)) if abs(y-.511)<.701 else ((-W+.3,W-.3),):
+   B('oak',(u+v)/2,y,3.274,v-u,.186,.193,.012)
+ for k in (-1,1):B('oak',0,k*(D-.566),3.018,2*W,.226,.237,.013)
+
+def places(h):
+ W,D,x=dimensions(h);y=2.7-D
+ # Select the innermost actual niche, allowing an even number of openings.
+ fuel=.669 if h['niches']%2==0 else 0
+ # The cash box sits on the fixed sales counter. The merchant stands in
+ # the gap between the cupboard and the counter, facing the customer.
+ seller=W-1.462
+ return {
+ 'Forge':([-W+1.394,y,.139,-pi/2],[1.807,1.24,1.595],[-W+2.991,y,.017]),
+ 'Wheel':([-W+1.55,D-1.1,.017,pi],[1.229,.86,1.57],[-W+2.719,D-1.562,.016]),
+ 'Armour':([W-1.682,D-.961,.014,pi],[1.73,.777,1.461],[W-1.331,D-1.971,.011]),
+ 'Fuel':([fuel,D-.768,.568,pi],[.793,.417,.905],[fuel,D-1.674,.016]),
+ 'Sales':([W-2.321,y-.748,1.061,-pi/2],[.657,.404,.327],[seller,y-.561,.015])}
+def reserves(h):
+ return [dict(role=k,position=p,extent=e,access=a,fit='provisional clearance pending game bounds') for k,(p,e,a) in places(h).items()]
+def windows(h):
+ W,D,x=dimensions(h)
+ for i,m in enumerate(h['front']):
+  yield 1.6-W+3.2*i,-D,0,m
+  yield 1.6-W+3.2*i,D,pi,h['back'][i]
+ for i,m in enumerate(h['left']):
+  yield -W,1.6-D+3.2*i,-pi/2,m
+  yield W,1.6-D+3.2*i,pi/2,h['right'][i]
+def build(f,h):
+ W,D,x=dimensions(h);y=2.7-D;B=f.box
+ floor(f,W,D,x,h['share'])
+ for a,b,t,m in windows(h):
+  with f.at(a,b,0,t):bay(f,m,'plaster')
+ # Continuous weather stop behind the separate 1.48 m door in a 1.50 m opening.
+ with f.at(x,-D,0):
+  for s in (-1,1):B('oak',s*.742,.204,1.138,.075,.094,2.33,.006)
+  B('oak',0,.204,2.274,1.584,.092,.102,.008)
+  B('basalt',0,.143,.005,1.679,.27,.067,.007)
+ structure(f,W,D)
+ with f.at(0,D-.656):wall_niches(f,h['niches'])
+ with f.at(-W+1.148,y,0,pi/2):hood(f,h['flue'][1]-y,-h['flue'][0]-W+1.148)
+ with f.at(W-2.321,y,0,-pi/2):shop(f)
+ drain(f,-W+2.558,D-.911,.009)
+ for i in (-1,1):
+  with f.at(i*(W-2.24),-D+.978,2.401):
+   f.beam('iron',(0,0,.522),(0,0,.967),.033,rounds=7)
+   lantern(f)
+ for k,(p,e,a) in places(h).items():
+  f.socket('station-'+k,*a);f.socket('reserve-'+k,*p)
+ f.socket('station-Customer',W-3.379,y,.016)
+ f.socket('station-Wicket',W-1.611,y+1.942,.016)
+
+def lights(h):
+ W,D,x=dimensions(h)
+ a=[]
+ for u,v,t,m in windows(h):
+  if m!='W':continue
+  dx,dy=-sin(t),cos(t)
+  a.append(dict(position=[u+dx*.58,v+dy*.58,1.737],color=[.88,.904,1],watts=64 if t==0 else 93,size=.98,sizeY=1.303,direction=[dx,dy,-.37]))
+ for i in (-1,1):
+  a.append(dict(position=[i*(W-2.24),-D+1.029,2.09],color=[1,.514,.234],watts=37,size=.23))
+ return a
+def register(lib,spec=plan):
+ for h in spec.values():
+  dimensions(h)
+  lib[h['shell']]=partial(build,h=h)
+def rooms(spec=plan):
+ result={}
+ for name,h in spec.items():
+  W,D,x=dimensions(h)
+  result[name]=dict(exterior=name,shell=h['shell'],door='Leaf',transform=[x,-D+.103,0,pi],arrival=[x,-D+1.233,.038,0],
+   routes=dict(aisle=[[x,-D+1.233,.038],[x,0,.016],[x,D-1.672,.016]]),reserves=reserves(h),views=h.get('views'),exposure=.34,lights=lights(h))
+ return result

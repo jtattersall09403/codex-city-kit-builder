@@ -1,0 +1,16 @@
+{
+ "name":"Madderbank",
+ "streets":[{"id":"Market","axis":[[-17,-4],[17,4]],"width":5.8,"runs":[
+  {"id":"Loom","side":1,"depth":2,"plots":[
+   {"name":"Dyers","width":3,"levels":2,"shop":{"service":"dyer","lit":true,"board":"round"},"balcony":[[2,1]]},
+   {"name":"Factor","width":2,"levels":3,"style":["ashlar","ochre","plaster"],"shop":{"service":"trader-general","shade":true}},
+   {"name":"Weavers","width":4,"levels":2,"style":["plaster","ochre"],"dormers":[-2,2],"shop":{"service":"weaver","lit":true,"board":"bound"}}
+  ]},
+  {"id":"Copper","side":-1,"depth":3,"plots":[
+   {"name":"Inn","width":4,"levels":2,"shop":{"service":"trader-innkeeper","board":"bound","shade":true,"lit":true},"balcony":[[0,1]]},
+   {"name":"Store","width":3,"levels":1,"style":["ochre"],"shop":{"service":"trader-apothecary","board":"round","side":1}},
+   {"name":"House","width":2,"levels":2,"style":["brick","ochre"]}
+  ]}
+ ]}],
+ "views":{"Merchant":[[-9,-2.16,1.65],[-2,2.8,2.4],23],"Plan":[[0,0,40],[0,0,0],-53],"Roof":[[-32,-24,26],[0,0,3],36]}
+}

@@ -81,8 +81,8 @@ def make():
    key=host('Route '+name,typ,path[0],dict(name=name,points=path))
    for i,(a,b) in enumerate(zip(path,path[1:])):
     put('segment',key,i,*a,*b,math.dist(a,b),(b[2]-a[2])/math.dist(a[:2],b[:2]))
-    suggest(key,'patrol waypoint',name+' turn '+str(i),a)
-   suggest(key,'patrol waypoint',name+' end',path[-1])
+    suggest(key,'approach waypoint' if 'Giovesse' in name else 'patrol waypoint',name+' turn '+str(i),a)
+   suggest(key,'approach waypoint' if 'Giovesse' in name else 'patrol waypoint',name+' end',path[-1])
  boxes={}
  geo=np.memmap('atlas/city0.bin',dtype='<f4',mode='r').reshape(-1,8)
  for k,p in city['pieces'].items():
@@ -110,7 +110,7 @@ def make():
    direction=R@[math.sin(b),-math.cos(b),0]
    put('socket',key,j,role,*world([X,Y,Z]),math.atan2(direction[0],-direction[1]))
   if k.startswith('Mark'):put('sign',key,owner,k)
-  if k=='Throat':suggest(owner,'guard survey','gate centre, keep passage clear',[x,y,z,a])
+  if k=='Throat' and g!='Giovesse':suggest(owner,'guard survey','gate centre, keep passage clear',[x,y,z,a])
   if k in ('Leaf','Casement','Hatch'):
    role={'Leaf':'entry','Casement':'gallery','Hatch':'trap'}[k]
    stub=g+'/'+role;slots[stub]+=1;slot=stub+'.'+str(slots[stub])

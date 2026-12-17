@@ -1,0 +1,34 @@
+{
+ "sources":["story/lore/gideon.md#35-46,66-76,99-104","story/design/quests/lines/merchants.md#167,359","plans/interiors.json#Governor","src/civic.py#palace","Review/Studies/CouncilSeat.txt"],
+ "intent":"Working proposal for a Nibenese mansion serving as the council seat. The heron and reed devices are local design inventions. Hear petitions downstairs. Clerks use the west wing and delegation staff the east unless the internal allocation is reversed. Keep the open colonnade and three elevated balcony doors outside this cell.",
+ "registration":"3.2 m bays, 4.08 m storeys. The entrance and all casements are independent references. Each hidden north wing joint replaces three opposing pairs of bays per floor with two controlled passages and a common bearing wall. The ground-floor paired window overlays the central solid panel at each wing front. All four roof flues continue to the floor.",
+ "scope":"Furniture and actors are clear-space reservations. Do not bake usable objects into the kit. Full-size actor, idle, linked door and quest demonstrations still require the game.",
+ "centre":[-7,18,12.38],"yaw":0,"hand":1,
+ "mansion":[["WWWPPDPPWWW","SWW","WWSWWSWWSWW","WSW"],["WWWPPDPPWWW","WWS","WSWWSWWSWWS","SWW"]],
+ "wing":[["SPS","SWW","WWS","WSW"],["SDS","WWS","WSW","SWW"]],
+ "checks":{
+  "petitionHall":[0,0,0],"publicHearing":[0,2.82,0],"councilMerchant":[-6.32,0,0],"merchantQueue":[-4.44,0,0],
+  "minuteRoom":[-14.66,2.32,4.08],"speaker":[0,0,4.08],"clerk":[-5.65,1.21,4.08],"councillor":[0,2.72,4.08],
+  "dispatchDesk":[-14.57,-7.95,0],"copyRoom":[-14.52,-11.64,0],"privateCorrespondence":[-14.51,-10.65,4.08],
+  "ushers":[14.53,-7.84,0],"visitorWaiting":[13.52,-10.58,0],"receivingRoom":[14.54,-10.36,4.08],
+  "westFoot":[-9.622,-12.85,0],"eastFoot":[9.622,-12.85,0],"westHead":[-9.622,-5.977,4.08],"eastHead":[9.622,-5.977,4.08],
+  "gallery":[0,-3.575,4.08],"gallery2":[-12.8,-13.17,4.08],"gallery3":[12.8,-13.17,4.08]},
+ "objects":{
+  "merchantDesk":[-5.41,0,0,0.715,1.71,1.12],
+  "dispatchDesk":[-15.8,-7.94,0,0.78,1.61,1.18],"copyDesk":[-15.92,-11.45,0,0.84,1.83,1.12],
+  "correspondenceDesk":[-15.75,-10.61,4.08,0.79,1.56,1.32],"minutesCabinet":[-14.66,3.68,4.08,1.86,0.77,1.7],
+  "visitorSeats":[15.92,-10.42,0,0.93,2.84,1.62],"receivingDesk":[15.91,-10.36,4.08,0.79,1.99,1.14],
+  "councilSeat1":[-3.2,2.69,4.08,1.04,0.96,1.48],"councilSeat2":[-1.6,2.69,4.08,1.04,0.96,1.48],"councilSeat3":[0,2.69,4.08,1.04,0.96,1.48],"councilSeat4":[1.6,2.69,4.08,1.04,0.96,1.48],"councilSeat5":[3.2,2.69,4.08,1.04,0.96,1.48]},
+ "views":{
+  "Petitions":[[-5.24,1.16,1.59],[3.83,0.03,1.825],20],
+  "Heron":[[-2.38,0.86,1.59],[0.04,4.13,1.84],24],
+  "Rose":[[3.66,1.29,1.62],[-0.19,-1.34,0.36],21],
+  "Council":[[5.21,-2.34,5.69],[-1.29,1.63,5.79],19],
+  "ClerkScreen":[[-11.82,-2.31,1.61],[-8,0.38,1.96],18],
+  "WestDispatch":[[-14.55,-5.83,1.62],[-13.76,-10.15,1.49],19],
+  "ServiceStair":[[9.83,-13.54,1.6],[9.622,-8.03,4.52],18],
+  "WestReturn":[[-9.83,-5.57,5.71],[-9.622,-10.64,2.39],18],
+  "EastReceiving":[[14.51,-6.18,5.71],[12.34,-13.58,5.42],18],
+  "MinuteRoom":[[-15.24,2.31,5.72],[-10.97,-1.53,5.82],20],
+  "Balcony":[[-2.56,1.13,5.7],[0,-4.08,5.91],21]}
+}

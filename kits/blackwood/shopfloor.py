@@ -4,8 +4,6 @@ centre, at the top of the lower floor. Front is -Y. Keep the leaf separate.
 from fabric import *
 from functools import partial
 
-spec=site_plan('shopfloor.json')
-
 def bay(f,kind,material):
  # A wall in the same datum as streets.bay. The finish and joinery
  # project inwards (+Y), into the room.
@@ -54,66 +52,70 @@ def bay(f,kind,material):
   B('oak',s*1.52,.403,1.632,.147,.173,3.26,.009)
  B('oak',0,.415,3.173,3.2,.214,.22,.012)
 
-def rail(f,x0,z0,x1,z1,y):
- # Cropped stiles in a raked shoe and cap. End posts seat into the
- # stringer or the landing trimmer, never into thin tread overhangs.
- for x,z in ((x0,z0),(x1,z1)):
-  f.box('oak',x,y,z+.405,.115,.115,1.169,.009)
-  f.turn('cedar',x,y,[(z+.931,.085),(z+.998,.085),(z+1.042,.058),(z+1.081,.027)],8,pi/8)
-  if not f.lod:
-   for h in (.087,.812):f.box('iron',x,y,z+h,.127,.127,.043,.004)
+def rail(f,x0,z0,x1,z1,y,start=True,end=True):
+ from worked import newel,spindle
+ # The lower shoulder clears the raked handrail and newels are shared
+ # where the top flight meets a horizontal guard.
+ for x,z,other in ([(x0,z0,z1)] if start else [])+([(x1,z1,z0)] if end else []):
+  shoulder=z+1.002+.09*max(0.,other-z)/abs(x1-x0)
+  newel(f,'oak',x,y,z-.179,shoulder,.115,bands=(z+.215,z+.721))
  for h,w,m in ((.089,.065,'oak'),(.902,.091,'oak'),(.952,.045,'cedar')):
   f.beam(m,(x0,y,z0+h),(x1,y,z1+h),w,.099,.007)
  count=ceil(abs(x1-x0)/.183)
  for t in np.arange(1,count)/count:
   x=x0+t*(x1-x0);z=z0+t*(z1-z0)
-  f.box('cedar',x,y,z+.496,.047,.047,.794,.006)
-  if not f.lod:
-   for h in (.23,.734):f.turn('oak',x,y,[(z+h-.064,.032),(z+h-.032,.05),(z+h,.05),(z+h+.06,.031)],6)
+  spindle(f,'oak',x,y,z+.089,z+.901,.047)
  # Rotate a guard collision slab to follow the rake.
  v=unit(np.array([x1-x0,0,z1-z0]));left=np.array([0,np.sign(v[0]),0])
  with f.at((x0+x1)/2,y,(z0+z1)/2+.477,axes=np.stack([v,left,np.cross(v,left)],1)):
   f.hit(0,0,0,hypot(x1-x0,z1-z0)+.047,.103,.784)
 
 def stair(f):
- # Clear stairwell occupies [0,3.91] by [-1.36,1.36] in this frame.
+ # Clear stairwell occupies [0,4.119] by [-2,2] in this frame.
  # Two flights each have nine goings and ten risers.
- B=f.box;d=.284;run=9*d;end=3.94
- B('oak',(run+end)/2,0,1.556,end-run,2.726,.174,.009)
- for j in range(10):B('cedar',(run+end)/2,(j-4.5)*.272,1.671,end-run,.27,.058,.005)
- f.hit((run+end)/2,0,1.579,end-run,2.72,.238)
+ B=f.box;d=0.25;run=9*d;end=4.119
+ B('oak',(run+end)/2,0,1.556,end-run,4.0,.174,.009)
+ for j in range(14):B('cedar',(run+end)/2,(j-6.5)*.286,1.671,end-run,.284,.058,.005)
+ f.hit((run+end)/2,0,1.579,end-run,3.998,.238)
  for s in (-1,1):
-  for x in (run+.094,end-.108):B('oak',x,s*1.197,.776,.191,.191,1.568,.012,True)
+  for x in (run+.094,end-.108):B('oak',x,s*1.82,.776,.191,.191,1.568,.012,True)
   # Lower and upper treads meet the landing from opposite directions.
   for i in range(9):
    x=(i+.5)*d
    z=(i+1)*.17 if s<0 else 3.4-(i+1)*.17
-   B('oak',x,s*.683,z-.032,d+.026,1.331,.064,.008)
-   B('cedar',x+s*.119,s*.683,z-.107,.047,1.267,.151,.006)
-   f.hit(x,s*.683,z-.116,d+.005,1.309,.22)
+   B('oak',x,s*1.006,z-.032,d+.026,1.993,.064,.008)
+   B('cedar',x+s*0.108,s*1.006,z-.11,.047,1.928,0.151,.006)
+   f.hit(x,s*1.006,z-.116,d+.005,1.972,.226)
    if not f.lod:
-    for t in (-1,1):f.turn('iron',x,s*.683+t*.554,[(z-.012,.012),(z+.003,.009)],7)
-  z0,z1=(.17,1.7) if s<0 else (3.4,1.87)
-  B('cedar',run-.024 if s<0 else .024,s*.683,(1.615 if s<0 else 3.315),.052,1.308,.18,.004)
-  for y in (0,s*1.31):
+    for t in (-1,1):f.turn('iron',x,s*1.006+t*.872,[(z-.012,.012),(z+.003,.009)],7)
+  z0,z1=(.17,1.7) if s<0 else (3.4,1.8699999999999999)
+  B('cedar',run-.024 if s<0 else .024,s*1.006,(1.615 if s<0 else 3.315),.052,1.981,.18,.004)
+  for y in (0,s*2.006):
    f.beam('oak',(-.026,y,z0-.129),(run+.027,y,z1-.129),.236,.097,.009)
-  rail(f,0,z0,run,z1,s*1.31)
+  rail(f,0,z0,run,z1,s*2.006)
  # A single continuous framed divider separates opposing flights.
  B('oak',run/2,0,1.682,run+.04,.117,3.365,.008,True)
  for i in range(13):
   B('cedar',(i+.5)*run/13,0,1.694,run/13-.004,.14,3.377,.005)
  for x in (0,run*.5,run):B('oak',x,0,1.7,.126,.194,3.4,.009)
+ # A pegged panel and lower newel are housed into the central divider.
+ for z in (.169,1.192,2.856):
+  B('cedar',0,0,z,.199,.236,.084,.008)
+  B('iron',0,0,z-.067,.163,.213,.038,.004)
+  for y in (-.063,.063):f.beam('bronze',(-.067,y,z-.067),(-.103,y,z-.067),.026,rounds=6)
+ for s in (-1,1):
+  f.beam('cedar',(0,s*.092,2.931),(run,s*.092,1.501),.116,.082,.007)
  B('oak',run*.5,0,3.391,run+.156,.221,.114,.009)
  # The guard encloses every side of the first-floor opening except
  # the upper flight exit. Bearing front and rear under the side rails.
  for s in (-1,1):
-  rail(f,0,3.4,end-.149,3.4,s*1.382)
-  B('oak',end*.5,s*1.416,3.208,end+.046,.177,.294,.012)
-  B('oak',end-.138,s*1.42,1.537,.189,.18,3.079,.009,True)
- with f.at(0,-1.268,0,pi/2):rail(f,0,3.4,1.238,3.4,0)
- f.socket('foot',-.646,-.683,0,pi/2)
- f.socket('landing',3.193,0,1.7)
- f.socket('loft',-.646,.683,3.4,-pi/2)
+  rail(f,0,3.4,end-.149,3.4,2.006 if s>0 else -2.066,start=s<0)
+  B('oak',end*.5,s*2.061,3.208,end+.046,.177,.294,.012)
+  B('oak',end-.138,s*2.071,1.537,.189,.18,3.079,.009,True)
+ with f.at(0,-2.066,0,pi/2):rail(f,0,3.4,2.038,3.4,0,start=False)
+ f.socket('foot',-.646,-1.006,0,pi/2)
+ f.socket('landing',3.301,0,1.7)
+ f.socket('loft',-.646,1.006,3.4,-pi/2)
 
 def deck(f,x0,x1,y0,y1,z):
  B=f.box
@@ -133,7 +135,7 @@ def deck(f,x0,x1,y0,y1,z):
 def hearth(f):
  # Firebox, continuous flue chase and a converging hood.
  B=f.box
- B('brick',0,.098,3.396,.841,.684,6.826,.01,True)
+ B('brick',.421,.098,4.636,.708,.596,4.346,.01,True)
  B('basalt',0,-.33,.064,1.899,1.471,.126,.014,True)
  B('shadow',0,-.253,.554,1.24,.104,.877)
  B('brick',0,.051,.648,1.626,.64,1.248,.008)
@@ -143,10 +145,10 @@ def hearth(f):
   f.hit(s*.726,-.47,.598,.283,.61,1.048)
  f.arch('freestone',0,-.486,1.096,.599,.214,.613,13,.379)
  B('patina',0,-.289,1.673,1.863,1.162,.172,.015,True)
- f.loft('plaster',[[(x*w,y*.528-.228,z) for x,y in [(-1,-1),(1,-1),(1,1),(-1,1)]]
-                   for w,z in [(.82,1.743),(.787,1.882),(.49,2.566),(.457,2.687)]])
+ f.loft('plaster',[[(x*w+max(0,(z-1.882))*.51,y*.528-.228+max(0,z-1.882)*.326,z) for x,y in [(-1,-1),(1,-1),(1,1),(-1,1)]]
+                   for w,z in [(.82,1.743),(.787,1.882),(.506,2.566),(.47,2.687)]])
  for z in (1.79,2.674,3.57,6.372):
-  B('freestone',0,-.222 if z<3 else .093,z,1.735 if z<2 else 1.024,1.118 if z<3 else .824,.083,.012)
+  B('freestone',0 if z<2 else .421,-.222 if z<2 else .093,z,1.735 if z<2 else 1.024 if z<3 else .797,1.118 if z<3 else .658,.083,.012)
  for k in range(7):bloom(f,(k-3)*.246,-.869,1.609,.229,.132,'freestone')
  for s in (-1,1):
   B('freestone',s*.73,-.461,.221,.338,.704,.205,.015)
@@ -154,25 +156,25 @@ def hearth(f):
  for j in range(3):
   z=.355+.379*j
   B('oldstone',0,-.314,z,1.207,.041,.366,.008)
- f.socket('flue',0,0,6.8)
+ f.socket('flue',.421,0,6.8)
 
 def partition(f,d):
  # Non-loadbearing stud screen in the private loft.
  for s in (-1,1):
   B=f.box
-  B('plaster',0,s*(d+.734)/2,1.552,.155,d-.734,3.104,hit=True)
-  for y in (.786,1.733,2.715):B('oak',0,s*y,1.557,.217,.148,3.132,.009)
-  for z in (.112,.939,2.384):B('oak',0,s*(d+.746)*.5,z,.219,d-.746,.133,.009)
-  for y in (.85,1.8):
-   f.beam('oak',(0,s*y,1.026),(0,s*(y+.86),2.333),.128,.19,.006)
- B('oak',0,0,2.384,.222,1.64,.179,.009,True)
- B('plaster',0,0,2.779,.155,1.565,.642,hit=True)
+  B('plaster',0,s*(d+1.426)/2,1.552,.155,d-1.426,3.104,hit=True)
+  for y in (1.478,2.099,2.715):B('oak',0,s*y,1.557,.217,.148,3.132,.009)
+  for z in (.112,.939,2.384):B('oak',0,s*(d+1.429)*.5,z,.219,d-1.429,.133,.009)
+  for y in (1.499,2.109):
+   f.beam('oak',(0,s*y,1.026),(0,s*(y+.551),2.333),.128,.19,.006)
+ B('oak',0,0,2.384,.222,2.989,.179,.009,True)
+ B('plaster',0,0,2.779,.155,2.892,.642,hit=True)
 
 def room(f,bays,ground,upper,rear,flue,screen=True,merchant=True):
  if bays not in (3,4,5) or len(rear)!=2 or any(len(s)!=bays or set(s)-set('WS') for s in rear):
   raise ValueError('expected 3–5 bays, two storeys and rear window masks')
- W=bays*1.6;X=W-.16-3.94
- if not -W+1.05<flue[0]<-2.51 or not -1.5<flue[1]<1.67:raise ValueError('flue requires a west hearth bay')
+ W=bays*1.6;X=W-.16-4.119
+ if not -W+1.43<flue[0]<-2.51 or not -1.5<flue[1]<1.67:raise ValueError('flue requires a west hearth bay')
  B=f.box
  for j,m in enumerate((ground,upper)):
   z=j*3.4
@@ -189,29 +191,29 @@ def room(f,bays,ground,upper,rear,flue,screen=True,merchant=True):
  # The floorboards meet a trimmer on each side of the open well.
  deck(f,-W+.133,X,-2.858,2.858,3.4)
  for s in (-1,1):
-  lo,hi=sorted([s*1.351,s*2.858])
+  lo,hi=sorted([s*1.992+.465,s*2.858])
   deck(f,X,W-.136,lo,hi,3.4)
  B('oak',X-.079,0,3.198,.195,5.716,.265,.012)
- for y in (-1.419,1.419):
+ for y in (-1.59,2.527):
   B('oak',(X-W)/2,y,3.012,X+W,.213,.222,.013)
   B('oak',X-.054,y,1.474,.19,.228,2.947,.011,True)
   f.beam('oak',(X-.054,y,2.191),(X-.844,y,2.968),.134,.159,.009)
   B('cedar',X-.054,y,2.887,.329,.296,.171,.016)
  deck(f,-W+.129,W-.129,-2.85,2.85,6.8)
  for y in (-1.416,1.416):B('oak',0,y,6.43,W*2,.19,.252,.011)
- with f.at(X,0,0):stair(f)
- with f.at(*flue):hearth(f)
+ with f.at(X,.465,0):stair(f)
+ with f.at(flue[0]-.421,flue[1],0):hearth(f)
  if screen:
-  with f.at(-1.61 if bays%2 else 0,0,3.4):partition(f,2.847)
+  with f.at(-1.206 if bays%2 else 0,0,3.4):partition(f,2.847)
  if merchant:
   if rear[0][0]!='S':raise ValueError('blank rear bay required at trading counter')
   # The space behind the desk is accessible from its free end.
   sales(f,-W+3.144)
   brickbond(f,W)
   x=-W+3.144
-  corbel(f,x,-.575)
+  corbel(f,x,-1.593)
   B('oak',x,0,3.003,.22,5.728,.222,.012)
-  B('oak',(X-W)/2,-.575,3.006,X+W,.209,.228,.012)
+
   # Lime skim and a hand-painted border over the lower party wall,
   # terminating on the arris of the two cross posts.
   B('plaster',-W+.171,0,2.054,.047,5.61,2.337,.008)
@@ -220,30 +222,30 @@ def room(f,bays,ground,upper,rear,flue,screen=True,merchant=True):
   with f.at(-W+.214,0,.746,pi/2):
    for j in range(24):bloom(f,(j-11.5)*.23,0,0,.211,.134)
   for slot in reserves(W):f.socket(slot['role'],*slot['position'])
-  B('oak',x-.323,1.034,3.002,.923,.193,.219,.011)
+  B('oak',x-.491,.377,3.002,1.387,.193,.219,.011)
  f.socket('arrival',1.6 if bays%2==0 else 0,-1.97,.04)
- f.socket('trade',-W+3.636,.057,.037)
+ f.socket('trade',-W+3.636,-.49,.037)
  f.socket('private',-W+1.37,-1.47,3.4)
 
 def register(lib):
- for h in spec.values():
+ for h in site_plan('shopfloor.json').values():
   lib[h['shell']]=partial(room,**{k:v for k,v in h.items() if k!='shell'})
 
 def reserves(W):
  # Empty upright envelopes. The centre of the base and yaw are the
  # reference for later game placement. No game objects are baked here.
  return [dict(role=role,position=[x,y,z,yaw],extent=[w,d,h]) for role,x,y,z,yaw,w,d,h in [
-    ('till',-W+3.533,1.015,1.061,pi,.517,.362,.499),
+    ('till',-W+3.291,.358,1.061,pi,.517,.362,.499),
     ('bed',-W+1.614,-1.963,3.413,0,2.089,1.061,1.172),
-    ('chest',-W+1.692,2.315,3.413,0,1.248,.541,1.025),
+    ('chest',-W+2.079,2.315,3.413,0,1.248,.541,1.025),
     ('bedAccess',-W+1.614,-.881,3.413,pi,.932,.932,1.9),
-    ('chestAccess',-W+2.218,1.549,3.413,0,.932,.932,1.9)]]
+    ('chestAccess',-W+2.579,1.549,3.413,0,.932,.932,1.9)]]
 
 def rooms():
  result={}
- for name,h in spec.items():
+ for name,h in site_plan('shopfloor.json').items():
   x=1.6 if h['bays']%2==0 else 0
-  result[name]=dict(exterior=name,shell=h['shell'],door='Leaf',transform=[x,-3.097,0,pi],arrival=[x,-1.97,.04,0],reserves=reserves(1.6*h['bays']) if h.get('merchant',True) else [])
+  result[name]=dict(exposure=.704,exterior=name,shell=h['shell'],door='Leaf',transform=[x,-3.097,0,pi],arrival=[x,-1.97,.04,0],reserves=reserves(1.6*h['bays']) if h.get('merchant',True) else [])
  return result
 
 def bloom(f,x,y,z,w,h,m='freestone'):
@@ -266,7 +268,16 @@ def corbel(f,x,y):
  f.hit(x,y,1.452,.287,.287,2.901)
  for k in range(4):
   with f.at(x,y,0,k*pi/2):
-   bloom(f,0,-.118,2.259,.222,.256,'cedar')
+   bloom(f,0,-.123,2.252,.225,.278,'patina')
+   # Dressed shoulders keep the through-bolts clear of the mortises.
+   for z in (.459,1.988):
+    B('iron',0,-.12,z,.067,.023,.068,.006)
+    f.beam('bronze',(0,-.122,z),(0,-.149,z),.034,rounds=5)
+   if not f.lod:
+    for s in (-1,1):
+     for j in range(3):
+      leafx=s*(.039+.02*j)
+      f.beam('cedar',(leafx*.312,-.126,2.268),(leafx,-.13,2.482-.041*j),.016,.014,.003)
    if k>1:continue
    for s in (-1,1):
     rings=[]
@@ -283,39 +294,65 @@ def sales(f,x):
  # The merchant enters on the right under the cross-girder.
  with f.at(x,0,0):
   B('ochre',0,2.735,1.332,1.944,.225,2.646,.018,True)
-  B('plaster',0,2.637,1.473,1.743,.126,1.621,.008)
+  B('ochre',0,2.637,1.473,1.743,.126,1.621,.008)
   B('oak',0,2.519,.767,1.948,.393,.102,.011)
-  for i in range(6):B('patina',(i-2.5)*.352,2.472,1.46,.043,.286,1.355,.006)
+  for i in range(6):B('clay',(i-2.5)*.352,2.472,1.46,.043,.286,1.355,.006)
   for j in range(5):B('patina',0,2.464,.813+.334*j,1.82,.292,.048,.006)
   for i in range(5):
    X=(i-2)*.352
-   f.arch('freestone',X,2.482,2.037,.151,.024,.267,7,.075,False)
+   # Each niche has its own shallow, voussoir-lined head. The outer
+   # verticals die into the facing. No movable storage fits this opening.
+   for j in range(4):
+    h=1.023+.334*j
+    f.arch('clay',X,2.435,h,.147,.03,.248,11,.085,False)
+    for side in (-1,1):
+     B('clay',X+side*.158,2.325,h-.114,.026,.036,.234,.004)
    bloom(f,X,2.322,2.236,.311,.177)
   B('clay',0,2.452,2.299,1.884,.232,.237,.009)
   B('oak',0,2.482,2.456,2.016,.366,.105,.011)
   for s in (-1,1):B('oak',s*.947,2.484,1.612,.117,.27,1.761,.009)
-  B('plaster',0,1.023,.462,1.951,.335,.924,.021,True)
-  B('patina',0,1.018,.104,2.033,.389,.203,.011)
-  B('clay',0,1.006,.785,1.981,.358,.181,.009)
-  for i in range(8):bloom(f,(i-3.5)*.23,.829,.713,.205,.142)
-  for h in (.687,.882):B('cedar',0,.827,h,1.919,.036,.034,.005)
-  B('oak',0,1.012,.953,2.113,.524,.116,.011,True)
-  for i in range(3):B('cedar',0,.82+.191*i,1.031,2.138,.188,.049,.007)
-  for s in (-1,1):
-   B('oak',s*.937,.86,.494,.099,.126,.831,.009)
-   for z in (.325,.811):
-    f.beam('bronze',(s*.937,.81,z),(s*.937,.779,z),.038,rounds=7)
-  # Impost on shop end carries a half-width security grille.
-  for i in range(5):
-   u=-.882+.132*i
-   B('iron',u,1.034,1.998,.027,.027,1.916,.004)
-   if not f.lod:
-    for z in (1.22,1.65,2.08,2.51,2.885):f.turn('bronze',u,1.034,[(z-.043,.025),(z-.012,.047),(z+.013,.047),(z+.043,.025)],7)
-  for z in (1.22,1.65,2.08,2.51,2.885):B('iron',-.619,1.034,z,.625,.043,.035,.005)
-  for u in (-.951,-.286):B('oak',u,1.034,1.993,.092,.127,1.919,.011)
-  f.hit(-.618,1.034,1.996,.756,.097,1.914)
-  f.socket('counter',.318,.937,1.056)
-  f.socket('keeper',.398,1.794,.034)
+  with f.at(-.347,-.657):
+   B('plaster',0,1.023,.462,1.463,.335,.924,.021,True)
+   B('patina',0,1.018,.104,1.545,.389,.203,.011)
+   B('clay',0,1.006,.785,1.493,.358,.181,.009)
+   for i in range(5):
+    u=(i-2)*.267
+    bloom(f,u,.825,.705,.275,.155,'patina')
+    if not f.lod:
+     for side in (-1,1):
+      p=lambda a:(u+side*(.135-.106*cos(a)),.814,.705+.087*sin(a))
+      for j in range(4):f.beam('freestone',p(pi*j/8),p(pi*(j+1)/8),.011,.009,.002)
+   for h in (.687,.882):B('cedar',0,.827,h,1.431,.036,.034,.005)
+   B('oak',0,1.012,.953,1.625,.524,.116,.011,True)
+   for i in range(3):B('cedar',0,.82+.191*i,1.031,1.65,.188,.049,.007)
+   for s in (-1,1):
+    B('oak',s*.693,.86,.494,.099,.126,.831,.009)
+    for z in (.325,.811):
+     f.beam('bronze',(s*.693,.81,z),(s*.693,.779,z),.038,rounds=7)
+   # Impost on shop end carries a half-width security grille.
+   for i in range(5):
+    u=-.638+.132*i
+    B('iron',u,1.034,1.998,.027,.027,1.916,.004)
+    if not f.lod:
+     for z in (1.153,2.394,2.881):f.turn('bronze',u,1.034,[(z-.043,.023),(z-.012,.034),(z+.013,.034),(z+.043,.023)],7)
+   for z in (1.153,2.394,2.881):B('iron',-.375,1.034,z,.625,.043,.035,.005)
+   for u in (-.707,-.042):B('iron',u,1.034,1.989,.032,.057,1.883,.004)
+   for i in range(4):
+    u=-.638+.132*i
+    for side in (-1,1):
+     def rib(t):
+      return (u+.066+side*.066*cos(pi*t*.5),1.03,2.422+.241*sin(pi*t*.5))
+     for j in range(4):f.beam('iron',rib(j/4),rib((j+1)/4),.017,.022,.003)
+    f.beam('iron',(u+.066,1.03,2.653),(u+.066,1.03,2.887),.024,.028,.004)
+   for i in range(5):
+    u=-.638+.132*i
+    B('iron',u,1.035,1.067,.084,.119,.044,.006)
+    for z in (1.153,2.394):f.beam('bronze',(u,1.031,z),(u,.987,z),.027,rounds=6)
+   f.hit(-.374,1.034,1.996,.756,.097,1.914)
+   f.socket('counter',.318,.937,1.056)
+
+
+  f.socket('keeper',.328,1.475,.034)
 
 def brickbond(f,W):
  # Set the shop's fired pavers in opposing pairs. The perimeter fillets
@@ -329,6 +366,8 @@ def brickbond(f,W):
    a,b=max(i,-n),min(n,i+(2 if q==0 else 1))
    c,d=max(j,-h),min(h,j+(1 if q==0 else 2))
    if b<=a or d<=c:continue
-   z=f.r.uniform(.009,.014)
-   m='umber' if f.r.random()<.16 else 'clay'
+   z=f.r.uniform(.008,.017)
+   # A few replaced bricks and darker kiln runs near the hearth.
+   shade=f.r.random()
+   m='patina' if shade<.018 else 'umber' if shade<.184 else 'clay'
    f.box(m,(a+b)*.5*p,(c+d)*.5*p,z-.019,(b-a)*p-.006,(d-c)*p-.006,.038,.004)

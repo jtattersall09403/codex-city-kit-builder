@@ -125,8 +125,10 @@ def reedcabin(f):
 def cleat(f):
  f.turn('drift',0,0,[(-6.4,.169),(.52,.118),(.61,.106)],9)
  binding(f,0,0,.258,.135,4)
-def install(lib,put,at,boats,ties):
+def register_parts(lib):
  lib.update(Slip=slip,Canoe=dugout,Float=lambda f:dugout(f,10.25,1.637),TailRaft=raft,ReedCabin=reedcabin,TwinDeck=deck,Stake=cleat)
+def install(lib,put,at,boats,ties):
+ register_parts(lib)
  name='Tide-Born visitor'
  x,y=-99.41,11.59
  A=at(x,y,0,name,0)

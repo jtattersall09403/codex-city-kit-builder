@@ -81,12 +81,13 @@ def contributing_lamps(D,pts,lights):
  clear=(hit['geomID'].reshape(distance.shape)<0)|(hit['tfar'].reshape(distance.shape)>=distance-.012)
  return np.flatnonzero((clear|(distance<4)).any(axis=0)).tolist()
 
-def finish_inputs(path):
+def finish_inputs(path,stable=False):
  # Literal profile assignments affect only pieces using those materials.
  # Every other edit to the common shading implementation affects every view.
  import ast
  if not path.exists():return None,{}
- tree=ast.parse(path.read_text())
+ source=path.read_text()
+ tree=ast.parse(source)
  profiles={};common=[]
  for statement in tree.body:
   call=statement.value if isinstance(statement,ast.Expr) else None
@@ -97,7 +98,8 @@ def finish_inputs(path):
     continue
    except (TypeError,ValueError,AttributeError):
     pass
-  common.append(ast.dump(statement))
+  # Blender and system Python can omit different empty fields in ast.dump.
+  common.append(ast.get_source_segment(source,statement) if stable else ast.dump(statement))
  return key(common),profiles
 
 def surface_input(name,settings,profiles,directory):

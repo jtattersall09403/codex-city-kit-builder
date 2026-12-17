@@ -185,10 +185,13 @@ def court(f):
    v=f.r.random()
    m='splash' if v<.68 else 'patina' if v<.76 else 'damp'
    f.loft(m,[[(x,y,-.035) for x,y in pg],[(x,y,z-.024) for x,y in pg],[(*((np.array([x,y])-mid)*.822+mid),z+f.r.uniform(-.009,.009)) for x,y in pg]])
+def register_parts(lib):
+ lib['ReedCourt']=court
+ lib['Runoff']=runoff
 def place(lib,at,reserve,homes,rect):
+ register_parts(lib)
  import register
  cx,cy=register.place(104,34,'Giovesse')
- lib['ReedCourt']=court
  x,y=cx-10.91,cy-18.73
  C=at(cx,cy,0,'Giovesse common',13.2)
  C('ReedCourt',-10.91,-18.73)
@@ -201,7 +204,6 @@ def place(lib,at,reserve,homes,rect):
  C('Runoff',-16.518,-16.712,.026)
  C('Runoff',-11.302,-16.712,.026,0,.677)
  C('Creeper',-3.62,-20.737,4.694,0,.748,1,.914)
- lib['Runoff']=runoff
  reserve(rect(x,y,14.17,10.67,0),13.2)
  # Two along the battered curtain and one returning along the stair cheek.
  for j,(u,v,a,w,d,r,s) in enumerate([(-13.067,-10.848,0,5.084,4.138,1.93,1),(-8.015,-10.797,0,5.020,3.372,1.613,0),(-3.067,-18.072,-pi/2,4.948,3.288,1.578,-1)]):

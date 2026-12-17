@@ -9,17 +9,29 @@ def rake(t):return .27*abs(t)**4+.91*max(-t,0)**12+.14*max(t,0)**4
 def breadth(t):return (1-.949*abs(t)**2.75 if t<0 else 1-.449*t**3)
 LIGHTER_DRAFT=1.53
 def rise_fraction(z,draft,deck):
- # Fair the salt lighter below its original waterline for a standing salt hold.
- # Preserve its dry sides, sheer, deck stations and waterline breadth.
- if draft==LIGHTER_DRAFT:
-  if z<0:return .635/(deck+.635)*max(0.,1+z/draft)**.232
-  return (z+.635)/(deck+.635)
+ # A full, shallow turn below the cargo floor leaves both sides of
+ # the mast walkable. Retain the original waterline and dry sheer.
+ if z<0:
+  t=max(0.,1+z/draft)
+  if draft==LIGHTER_DRAFT:
+   full=.635/(deck+.635)
+   if t<.70:return full*t**.059
+   if t<.95:return full*(.70**.059+(.95**.232-.70**.059)*(t-.70)/.25)
+   return full*t**.232
+  if draft==.95:
+   if t<.45:return draft/(deck+draft)*.642*(t/.45)**.54
+   if t<.72:return draft/(deck+draft)*(.642+.078*(t-.45)/.27)
+ if draft==LIGHTER_DRAFT:return (z+.635)/(deck+.635)
  return (z+draft)/(deck+draft)
 def hull(f,L=17.6,B=4.8,draft=.95,deck=1.39):
  # Each station meets all plank courses, raised wale, deck and bulwark.
  n=12 if f.lod else 24;steps=np.linspace(-1,1,n+1)
  def pt(t,s,z,delta=0):
   u=rise_fraction(z,draft,deck)
+  if draft==LIGHTER_DRAFT and z<0 and abs(t)>.78:
+   # Fade back to the raised bow and stern beyond the end of the hold.
+   original=.635/(deck+.635)*max(0.,1+z/draft)**.232
+   u+=(original-u)*min(1.,(abs(t)-.78)/.13)
   width=(.28+.72*max(0,sin(min(1,u*1.23)*pi/2))**.72)*breadth(t)
   return [t*L*.5*(.861+.139*min(1,u)),s*(B*.5*width+delta),z+rake(t)*max(0,u)**1.43]
  for s in [-1,1]:
@@ -174,8 +186,10 @@ def gang(f):
 def painter(f):
  line(f,(0,0,0),(4,0,-.713),.067,.396,18)
 
-def launch(lib,put,at):
+def register_parts(lib):
  lib.update(Lighter=lambda f:hull(f,12.89,3.66,LIGHTER_DRAFT,.917),BoardStrip=boardstrip,Coaster=hull,Cabin=deckhouse,Rig=sail,Hatch=hatch,Gangway=gang,Painter=painter)
+def launch(lib,put,at):
+ register_parts(lib)
  # aft and forward bollards connect to actual outer pier piles
  moored=[]
  def ties(name,pts):

@@ -95,9 +95,11 @@ def knee(f):
   for i in range(2,len(q)-1):
    a,b=q[i],q[i+1];f.slab('patina',[a,(a[0],0),(b[0],0),b][::-1],0,.297)
   for a,b in zip(q[2:-2],q[3:-1]):f.beam('freestone',(a[0],0,a[1]),(b[0],0,b[1]),.109,.344,.01)
-def palace(lib,put,at,house,reserve,box):
+def register_parts(lib):
  lib['Knee']=knee
  lib.update(Frieze=frieze,Border=border,Repair=repair,Ivy=planted,Paired=bifora,Colonnade=civilarch,Gable=gable,Dormer=dormer,Cornice=cornice,Stair=stair,Compass=compass)
+def palace(lib,put,at,house,reserve,box):
+ register_parts(lib)
  A=at(-7,0,0,'Governor',11.3)
  house('Governor',-7,18,0,11,3,2,'ochre','ochre',12.38,True,False)
  for s in [-1,1]:

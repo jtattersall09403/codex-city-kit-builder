@@ -1,11 +1,11 @@
 {
-  "revision": "5e038d22bb7dfae367b0a0961b489d1d8b8cc79b0c6c60b5a21818dc83291b0b",
-  "sha256": "710e6c8b69d421749e8330f44daa21ea711aa09cd4b891e1542bc8ba25b257d8",
+  "revision": "058f91154df09facc3ac6dfa4f825579961bc10d12fb3b44af93c33cda760376",
+  "sha256": "2febccd2ca176fe032b2c45645b934b5b0611707ce89d0a3fac9ab3364466ed0",
   "tables": {
     "meta": 6,
     "host": 177,
     "joinery": 62,
-    "piece": 378,
+    "piece": 379,
     "placement": 3569,
     "socket": 3231,
     "reservation": 13,
@@ -27,7 +27,7 @@
     "interior_brief": 99,
     "interior_access": 77,
     "interior_function": 22,
-    "interior_trial": 6,
+    "interior_trial": 57,
     "interior_furnishing": 60,
     "interior_allowance": 22,
     "interior_review": 99
@@ -38,20 +38,19 @@
     "views": 5442,
     "states": {
       "unseen": 5275,
-      "unverified": 118,
-      "stale": 39,
-      "captured": 10
+      "unverified": 116,
+      "stale": 51
     },
     "inspections": 118,
     "coverage": 3569,
-    "revision": "5e038d22bb7dfae367b0a0961b489d1d8b8cc79b0c6c60b5a21818dc83291b0b",
+    "revision": "058f91154df09facc3ac6dfa4f825579961bc10d12fb3b44af93c33cda760376",
     "rendered": 167,
     "reviewed": 95,
-    "renders": 421,
-    "retained": 10,
+    "renders": 428,
+    "retained": 0,
     "fullGrids": 13,
     "fullChecks": 0,
     "sightMeasured": 5442,
-    "costMeasured": 0
+    "costMeasured": 5442
   }
 }

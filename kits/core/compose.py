@@ -168,19 +168,7 @@ def publish(spec,folder):
  import build
  from streets import library
  city=json.load(open('atlas/city.json'));entries=catalogue()
- extras={}
- for key in dict.fromkeys(r[0] for r in rows):
-  if key in entries:continue
-  if key in reedcourt.variants:extras[key]=reedcourt.variants[key];continue
-  if key in backing.variants:extras[key]=backing.variants[key];continue
-  if key in returns.variants:extras[key]=returns.variants[key];continue
-  match=re.fullmatch(r'(?:Hip|Pitch)([1-9][0-9]*)x([1-9][0-9]*)',key)
-  if not match:raise ValueError('unknown part '+key)
-  n,d=map(int,match.groups())
-  if max(n,d)>40:raise ValueError('split large roofs with independent wings')
-  def roof(f,w=n,d=d):
-   with f.at(a=pi/2 if w<d else 0):hip(f,max(w,d)*3.2+1.04,min(w,d)*3.2+1.04,0,1.46*min(w,d),max(.17,3.2*abs(w-d)+1.22))
-  extras[key]=roof if key.startswith('Hip') else lambda f,n=n,d=d:pitched(f,n,d)
+ extras=variants(rows,entries)
  out=folder/'atlas';out.mkdir(parents=True,exist_ok=False)
  (folder/'survey').mkdir();(folder/'Review').mkdir()
  (folder/'survey/plan.json').write_text(json.dumps(spec,indent=1))
@@ -201,3 +189,19 @@ def publish(spec,folder):
 if __name__=='__main__':
  if len(sys.argv)==1:print(len(catalogue()),'kit entries')
  else:publish(json.load(open(sys.argv[1])),Path(sys.argv[2]))
+
+def variants(rows,entries):
+ extras={}
+ for key in dict.fromkeys(r[0] for r in rows):
+  if key in entries:continue
+  if key in reedcourt.variants:extras[key]=reedcourt.variants[key];continue
+  if key in backing.variants:extras[key]=backing.variants[key];continue
+  if key in returns.variants:extras[key]=returns.variants[key];continue
+  match=re.fullmatch(r'(?:Hip|Pitch)([1-9][0-9]*)x([1-9][0-9]*)',key)
+  if not match:raise ValueError('unknown part '+key)
+  n,d=map(int,match.groups())
+  if max(n,d)>40:raise ValueError('split large roofs with independent wings')
+  def roof(f,w=n,d=d):
+   with f.at(a=pi/2 if w<d else 0):hip(f,max(w,d)*3.2+1.04,min(w,d)*3.2+1.04,0,1.46*min(w,d),max(.17,3.2*abs(w-d)+1.22))
+  extras[key]=roof if key.startswith('Hip') else lambda f,n=n,d=d:pitched(f,n,d)
+ return extras

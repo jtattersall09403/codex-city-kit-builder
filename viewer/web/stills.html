@@ -130,7 +130,8 @@ let all=[],chosen=[],current=null,studies=false,limit=66,scale=0,first=true,vers
 const ui={lane:$('lane'),pass:$('batch'),q:$('search')};
 const safeName=s=>s.replace(/_/g,' ').replace(/([a-z])([A-Z0-9])/g,'$1 $2');
 const stamp=n=>new Date(n).toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
-const dateInfo=v=>[v.w+' × '+v.h,v.spp?v.spp+' spp':'',v.neutral?'Neutral':'',v.lod?'LOD '+v.lod:'',stamp(v.time)].filter(Boolean).join('  ·  ');
+const textureSource=v=>v.kind!=='render'?'':v.textureLimit===0?'Native source':v.textureLimit?'Capped preview · '+v.textureLimit+' px':'';
+const dateInfo=v=>[textureSource(v),v.w+' × '+v.h,v.spp?v.spp+' spp':'',v.neutral?'Neutral':'',v.lod?'LOD '+v.lod:'',stamp(v.time)].filter(Boolean).join('  ·  ');
 const sub=v=>v.kind==='study'?'AI study':v.lane+'  /  '+v.batch;
 function node(tag,cls,label){const el=document.createElement(tag);el.className=cls;if(label!==undefined)el.textContent=label;return el}
 function query(view){
@@ -152,6 +153,7 @@ function frame(v,small=false){
  cap.append(node('span','name',small?v.lane:safeName(v.view)),node('span','size',v.w+' × '+v.h));
  a.append(plate,cap);
  if(small)a.append(node('span','pass',v.batch+' · '+safeName(v.view)));
+ if(textureSource(v))a.append(node('span','pass',textureSource(v)));
  a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();openFrame(v,true)};
  return a
 }
@@ -170,7 +172,7 @@ function filters(){
  options(ui.lane,studies?[]:pool.map(v=>v.lane),'All lanes');
  options(ui.pass,studies?[]:pool.filter(v=>!ui.lane.value||v.lane===ui.lane.value).map(v=>v.batch),'All passes');
  const q=ui.q.value.toLowerCase().trim().split(/\s+/);
- return pool.filter(v=>(!ui.lane.value||v.lane===ui.lane.value)&&(!ui.pass.value||v.batch===ui.pass.value)&&q.every(t=>(v.view+' '+safeName(v.view)+' '+v.lane+' '+v.batch+' '+v.kind).toLowerCase().includes(t)));
+ return pool.filter(v=>(!ui.lane.value||v.lane===ui.lane.value)&&(!ui.pass.value||v.batch===ui.pass.value)&&q.every(t=>(v.view+' '+safeName(v.view)+' '+v.lane+' '+v.batch+' '+v.kind+' '+textureSource(v)).toLowerCase().includes(t)));
 }
 function render(){
  chosen=filters();

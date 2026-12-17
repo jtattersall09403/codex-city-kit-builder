@@ -129,6 +129,7 @@ def scarf(f):
   for t in (.19,.48,.76,.94):
    f.beam('cord',(s*t*3.75,-.084,5.96-t*3.929),(s*t*3.75,.338,5.916-t*3.92),.062,rounds=6)
 def register_parts(lib):
+ lib['HutStep']=lambda f:[f.box('drift',0,-.991+.343*i,.18*(i+1)-.088,2.34-i*.089,.357,.176,.021,True) for i in range(3)]
  lib['ReedAbutment']=scarf
  lib.update(ReedInfill=gable_infill,ReedFloor=footing,ReedSide=lambda f:side(f,False),ReedVent=lambda f:side(f,True),ReedFront=lambda f:end(f,True),ReedEnd=end,HutPorch=porch,PorchFloor=wing,ReedGable=cover,RidgeFork=fork)
 def assemble(A,count=2,width=5.68,porched=True,vent=2,height=1.,abutting=False):
@@ -162,6 +163,5 @@ def assemble(A,count=2,width=5.68,porched=True,vent=2,height=1.,abutting=False):
  return start,front,rear
 def hamlet(lib,put,at,reserve,homes,rect):
  register_parts(lib)
- lib['HutStep']=lambda f:[f.box('drift',0,-.991+.343*i,.18*(i+1)-.088,2.34-i*.089,.357,.176,.021,True) for i in range(3)]
  import reedcourt
  reedcourt.place(lib,at,reserve,homes,rect)

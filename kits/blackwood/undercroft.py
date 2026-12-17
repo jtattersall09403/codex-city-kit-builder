@@ -27,8 +27,7 @@ def flight(f,w,n,rise,run):
   z=-(i+1)*rise;y=(i+.5)*run
   deep=(n-1-i)*rise+.347
   f.box('splash',0,y,z-.105-deep/2,w,run+.004,deep)
-  for s in (-1,1):
-   with f.at(s*(w/4),y,z,pi):stone(f,'patina',w*.5-.006,run+.023,.182)
+  with f.at(0,y,z,pi):stone(f,'patina',w,run+.029,.188)
   f.hit(0,y,z-.166,w,run+.011,.322)
 def entry(f,plan):
  # A straight stair runs under three bays of the public seating. Cast the roof on
@@ -102,6 +101,11 @@ def arcade(f,r,w,role,z):
  fight=role in ['novice','challenger']
  voussoirs(f,-r,width,z,2.439,3.838,.607)
  if not fight:
+  # Stone kerb with an iron intake at the low point of each bay.
+  for x in (-1.01,1.01):f.box('oldstone',x,-r+.402,z+.008,.978,.447,.059,.009)
+  f.box('shadow',0,-r+.397,z+.001,1.087,.414,.048)
+  for y in (.237,.561):f.box('iron',0,-r+y,z+.029,1.148,.051,.051,.006)
+  for k in range(-6,7):f.box('iron',k*.087,-r+.391,z+.029,.033,.308,.046,.004)
   f.box('splash',0,-r,z*.5+.021,width,.424,-z+.108,.014,True)
   for h,d,m in [(.152,.218,'oak'),(.96,.175,'oak'),(.354,.076,'iron')]:
    f.box(m,0,-r,h,width-.432,.179,d,.011)
@@ -114,16 +118,24 @@ def arcade(f,r,w,role,z):
      f.beam('iron',(x+.171*s,-r,.653),(x,-r,.895),.031,.038)
   f.hit(0,-r,.527,width,.27,1.045)
  else:
-  with f.at(0,-r+.064):flight(f,2.495,4,-z/4,.313)
+  with f.at(0,-r+.041):flight(f,2.495,4,-z/4,.313)
   for sign in (-1,1):
    x=sign*1.342
+   f.beam('patina',(x,-r-.018,.142),(x,-r+1.288,z+.143),.181,.252,.018)
+   f.box('patina',x,-r+1.267,z+.052,.257,.243,.259,.016)
    with f.at(x,-r,0,pi/2):f.slab('splash',[(-.054,z-.164),(1.292,z-.164),(1.292,z+.079),(-.054,.087)],0,.242)
  # Floor under the circular gallery.
  f.loft('damp',[[(s*K*t,-t,H) for t,s in [(w+.129,-1),(w+.129,1),(r-.07,1),(r-.07,-1)]] for H in [-.336,0.]])
  for i in range(4):
   t=r+(w-r)*(i+.5)*.25
-  f.hit(0,-t,-.161,(t+.662)*2*K,(w-r)*.25+.072,.322)
+  f.hit(0,-t,-.161,(t+.662)*2*K,(w-r)*.25+.163,.322)
  # Dished drain, fitted iron mouths along the inner kerb.
+ for side in (-1,1):
+  f.box('ivory',side*(width/2-.146),-r,2.251,.443,.806,.059,.009)
+ if role in ('staff','buyers','crowd'):
+  x=width/2-.146
+  f.beam('iron',(x,-r+.245,2.437),(x,-r+.593,2.437),.062,.059,.008)
+  with f.at(x,-r+.594,1.932):lantern(f)
  f.box('basalt',0,-r-.517,.004,width+.243,.211,.044,.012)
  for i in range(-4,5):f.box('iron',i*.074,-r-.517,.031,.034,.191,.024,.004)
 def corner(f,w,gap=0):
@@ -173,6 +185,9 @@ def counter(f):
   for z in [.71,1.023,2.428,3.148]:
    B('iron',x,9.033,z,.232,.299,.078,.007)
    f.beam('bronze',(x,8.889,z),(x,8.846,z),.054,rounds=7)
+  for j in range(6):
+   t=1.019+.351*j
+   for u in (1,-1):f.beam('iron',(s*.708,9.021,t),(s*1.344,9.021,t+.381*u),.034,.036)
   for k in range(4):
    X=s*(.678+k*.196)
    f.beam('iron',(X,9.037,.941),(X,9.037,3.196),.044,.04,.004)
@@ -208,8 +223,11 @@ def wheel(f):
    if j%3==0:f.beam('iron',(0,-1.27,3.353),(0,-.061,4.373),.048,rounds=6)
    f.box('bronze',.329,-1.261,3.392,.079,.109,.257,.01)
    f.turn('iron',0,-1.277,[(3.375,.071),(3.493,.128),(3.549,.131)],8)
-   f.turn('amber',0,-1.277,[(3.522,.091),(3.604,.072),(3.707,.023)],7)
- f.socket('light',0,0,3.355)
+   if j%2==0:
+    f.beam('iron',(0,-1.27,3.358),(0,-.028,3.358),.039)
+    with f.at(0,-1.272,3.221):lantern(f)
+   else:f.turn('amber',0,-1.277,[(3.522,.091),(3.604,.072),(3.707,.023)],7)
+ f.socket('light',0,0,2.933)
 def paths(plan=PLAN):
  """Entry and buyer paths are independent of the pit crossing."""
  b=plan['bearing'];t=b['stairs']
@@ -225,6 +243,13 @@ def hall(f,plan=PLAN):
  if len(plan['roles'])!=12:raise ValueError('twelve roles')
  # Inner edge overlaps the bedding of the flight. Ground collision stays independent of the treads.
  f.loft('earth',[[(*around(-K*(r+.073),-r-.073,j*pi/6),h) for j in range(12)] for h in (z-.386,z)])
+ if not f.lod:
+  # Short dished tracks in loose sand. Edges bury into the existing bed.
+  for i in range(731):
+   a=f.r.uniform(0,tau);rad=5.71*sqrt(f.r.random())
+   with f.at(rad*cos(a),rad*sin(a),z,f.r.uniform(0,tau)):
+    u=f.r.uniform(.06,.295);v=f.r.uniform(.023,.117);h=f.r.uniform(.006,.032)
+    f.loft('earth',[[(x*u*s,y*v*s,t) for x,y in [(-1,0),(-.4,-1),(.84,-.71),(.97,.4),(.039,.95)]] for t,s in [(-.013,1),(.005,.845),(h,.343)]])
  for j in range(6):
   with f.at(a=j*pi/6):f.hit(0,0,z-.16,2*r*K+.186,2*r+.101,.32)
  for j,role in enumerate(plan['roles']):

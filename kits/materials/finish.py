@@ -34,6 +34,8 @@ assign('ochre plaster',.93,.69,.95,.32,7,.31,11,61)
 assign('patina flags',.86,.54,1.09,.39,12,.43,17,104)
 assign('splash damp',.81,.39,1.03,.41,21,.55,29,153)
 assign('setts wash',.79,.235,1.09,.48,34,.72,33,214)
+assign('fired smoked',.923,.635,1.14,.3,11,.291,12,83)
+assign('worn',.818,.454,1.139,.37,18,.484,22,129)
 assign('clay umber',.85,.51,.99,.39,12,.44,18,104)
 assign('moss earth silt',.985,.81,1.04,.22,5,.22,5,38)
 assign('leaf',.81,.45,.83,.42,17,.52,16,121)
@@ -100,15 +102,20 @@ def bake(key):
  def plane(name,channel=None):
   with Image.open('materials/'+name+'.png') as im:
    gray=im.getchannel(channel) if channel else im.convert('L')
-   return np.asarray(gray.resize((1024,1024),Image.Resampling.BOX),dtype='f')/255
+   if gray.width!=gray.height or gray.width not in (2048,4096):
+    raise ValueError((name,gray.size,'native source must be 2K or 4K'))
+   return np.asarray(gray,dtype='f')/255
  # Steep incisions and unworked faces remain rough. Separate cut from pigment
  # with local contrast at two physical scales, respecting the wrapped texture seam.
  z=plane(key+'_n','B')
- value=plane(key)
+ # Terrain tint is a site macro map. Roughness repeats with the earth normal.
+ value=plane('earth' if key=='silt' else key)
+ if z.shape!=value.shape:raise ValueError((key,z.shape,value.shape))
+ stride=z.shape[0]//1024
  def mean(v,k):
   return (np.roll(v,k,0)+np.roll(v,-k,0)+np.roll(v,k,1)+np.roll(v,-k,1))*.25
  slope=np.sqrt(np.clip(4*z*(1-z),0,1))
- ridge=value-.54*mean(value,3)-.46*mean(value,13)
+ ridge=value-.54*mean(value,3*stride)-.46*mean(value,13*stride)
  ridge=np.clip(ridge/max(.006,float(ridge.std())), -2,2)
  slope=np.clip((slope-slope.mean())/max(.055,float(slope.std())),-2,2)
  wear=.445+.143*ridge-.091*slope
@@ -121,7 +128,7 @@ def bake(key):
  r=p.rough-(p.rough-p.smooth)*wear
  im=Image.fromarray(np.rint(r*255).astype('uint8'))
  im.save('materials/'+key+'_r.png',compress_level=2)
- im.resize((512,512),Image.Resampling.BOX).save('atlas/'+key+'_r.webp',lossless=True,method=1)
+ im.save('atlas/'+key+'_r.webp',lossless=True,method=1)
  print(key,'roughness',np.round(np.percentile(r,[5,50,95]),3),flush=True)
 
 def main():

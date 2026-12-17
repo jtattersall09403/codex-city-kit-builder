@@ -38,7 +38,7 @@ def landing(f):
   f.beam('splash',(1.49*s,-1.8,-.133),(1.49*s,1.8,1.42),.284,.772,.017)
   for i in range(3):f.box('oak',1.376*s,(i-1)*1.691,.592+.736*i,.135,.135,1.121,.012)
   f.beam('cedar',(1.376*s,-1.817,1.088),(1.376*s,1.817,2.676),.122,.15,.012)
-def harbour(lib,put,repeat,at,homes):
+def register_parts(lib):
  from estuary import base,landingpad,pier,rope,terminal
  # Absorb NIF scale rounding at the deck seams, leaving post and rail positions intact.
  def deck_bed(f,rails):
@@ -48,11 +48,14 @@ def harbour(lib,put,repeat,at,homes):
   f.hulls[start][3]+=.001
   f.hulls[start][4]+=.001
  lib.update(Walk=lambda f:deck_bed(f,False),RailCord=rope,EndTie=terminal,Ropewalk=lambda f:deck_bed(f,True),Trestle=base,Turn=landingpad,Bank=bank,Davit=davit,Landing=landing)
+ lib['ArcadeSeat']=lambda f:(f.box('oldstone',0,0,-1.056,3.2,3.24,2.079,hit=True),f.box('freestone',0,0,-.104,3.2,3.486,.208,.012))
+ lib['QuayCanopy']=lambda f:hip(f,23.56,4.637,.192,1.679,20.1)
+def harbour(lib,put,repeat,at,homes):
+ register_parts(lib)
  a=-pi/2
  from quaywork import sea_wall
  stairs=sea_wall(at)
  # raised loggia over the western curtain and its lower colonnade
- lib['ArcadeSeat']=lambda f:(f.box('oldstone',0,0,-1.056,3.2,3.24,2.079,hit=True),f.box('freestone',0,0,-.104,3.2,3.486,.208,.012))
  for j in range(10):
   y=5.9-j*3.2
   if j in (1,2,4,7,9):put('Ivy',-82.996,y-.621,6.417,a,'Port',.757,1,1.283 if j in (1,7) else .82)
@@ -66,7 +69,6 @@ def harbour(lib,put,repeat,at,homes):
    put('Loggia',-78.843,y,14.037,a,'Port')
  for x in [-81.267,-78.843]:put('Order',x,-19.7,14.037,a,'Port')
  put('Order',-82.717,-26.1,2.603,a,'Port')
- lib['QuayCanopy']=lambda f:hip(f,23.56,4.637,.192,1.679,20.1)
  put('QuayCanopy',-80.04,-8.49,17.42,a,'Port')
  for y in [-27,10]:put('Apron',-81.18,y,2.60,0,'Port',1.2,1.267)
  for idx,(y,L,head) in enumerate(stairs):

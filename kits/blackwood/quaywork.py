@@ -2,9 +2,10 @@
 from fabric import *
 from fittings import dockbay
 from functools import partial
-plan=site_plan('quaywork.json')
+
 
 def sea_wall(at):
+ plan=site_plan('quaywork.json')
  # Solve each rise from the pier axis. Preserve full 4.8 m bays around every flight.
  stairs=[]
  for j,(l,r,role) in enumerate(zip(plan['bank_edges'],plan['bank_edges'][1:],plan['roles'])):
@@ -191,10 +192,13 @@ def split_ends(f):
     for a,b in [(0,1),(1,2)]:
      pts=[p[a],p[b],p[5-b],p[5-a]]
      for d in [1,-1]:f.face('rush' if k else 'straw',pts[::d])
-def install(lib,put,at,homes,scene):
+def register_parts(lib):
  lib.update(ThatchHem=split_ends,WarpEye=warp_eye,WearSill=wear_sill,PileSister=sister)
- for name in sorted(set(plan['lodge_trim'])):
+ for name in ('Fork','Ripple','Spate'):
   lib['Eave'+name]=partial(tie_ring,name=name)
+def install(lib,put,at,homes,scene):
+ register_parts(lib)
+ plan=site_plan('quaywork.json')
  for h in homes:
   if h['name'].startswith('Reed lodge '):
    slot=int(h['name'].split()[-1])-1

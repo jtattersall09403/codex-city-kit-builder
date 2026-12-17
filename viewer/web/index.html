@@ -43,11 +43,13 @@
  header button,#gallery{padding:7px 6px}
  #drawer{top:126px;max-height:calc(100dvh - 260px)}
 }
-@media(max-height:520px){#drawer{top:10px;max-height:calc(100dvh - 20px);z-index:4}}
+@media(max-height:520px){#drawer{top:96px;max-height:calc(100dvh - 108px);z-index:4}}
+@media(max-height:520px) and (max-width:400px){#drawer{top:119px;max-height:calc(100dvh - 130px)}}
+#key{max-height:calc(100dvh - 225px);overflow:auto;max-width:min(320px,94vw)}#key details{margin:14px 0}#key summary{cursor:pointer;color:var(--gold)}#surfaces a{display:block;color:var(--gold);padding:6px 0;border-bottom:1px solid var(--line)}#stream{font-size:11px;color:#e8d9b8;margin-top:4px}
 </style>
 <main><img id="still" alt="" hidden><canvas id="world"></canvas></main>
 <header><div class="sig"><svg viewBox="0 0 36 60" fill="none" stroke="#ecd59f" stroke-width="1.5"><path d="M18 58 2 44 2 9l8 4 8-10 8 10 8-4v35zM18 50V15M18 27 6 18l5 11 7 4 7-4 5-11-12 9M6 30l12 10 12-10M8 40l10 8 10-8"/></svg><div><h1>GIDEON</h1><small>Blackwood &nbsp;·&nbsp; Argonia</small></div></div><div class="tools"><a href="stills.html" id="gallery" hidden>Gallery</a><button id="rooms" hidden aria-controls="drawer" aria-expanded="false">Rooms</button><button id="kit">Kit</button><button id="routes">Paths</button><button id="review">Studies</button><button id="light">Light</button><button id="help" aria-label="Controls">?</button></div></header>
 <div id="busy" class="panel"><small>Preparing the 3D survey</small><h2 id="progress">Loading the district</h2></div>
 <div class="panel" id="notice" role="status" hidden></div><aside id="drawer" class="panel" hidden></aside><div id="key" class="panel" hidden></div>
-<footer><div><div id="location"><div id="caption" aria-live="polite">Gideon</div><button id="outside" hidden>Return to city</button></div><small id="data">600 m &nbsp;×&nbsp; 600 m</small></div><div class="tools" id="tools"><button id="prev" aria-label="Previous view">‹</button><select id="place" aria-label="Destination"></select><button id="next" aria-label="Next view">›</button><button id="reset" aria-label="Reset camera">Reset</button><button id="full" aria-label="Full screen">⛶</button></div></footer>
+<footer><div><div id="location"><div id="caption" aria-live="polite">Gideon</div><button id="outside" hidden>Return to city</button></div><small id="data">600 m &nbsp;×&nbsp; 600 m</small><div id="stream" hidden></div></div><div class="tools" id="tools"><button id="prev" aria-label="Previous view">‹</button><select id="place" aria-label="Destination"></select><button id="next" aria-label="Next view">›</button><button id="reset" aria-label="Reset camera">Reset</button><button id="full" aria-label="Full screen">⛶</button></div></footer>
 <script src="./available.js"></script><script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script><script type="module" src="./main.js"></script></html>

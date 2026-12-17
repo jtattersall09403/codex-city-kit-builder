@@ -3,7 +3,7 @@ Each vault owns half of each shared wall. +Z is up. Grid pitch in metres.
 """
 from fabric import *
 from functools import partial
-plan=site_plan('gaol.json')
+plan=json.loads((Path(__file__).parents[1]/'plans/gaol.json').read_text())
 P=5.6
 half=P/2
 names='SENW'
@@ -15,13 +15,22 @@ def validate(spec):
  nodes={tuple(r['bay']):r for r in spec['rooms']}
  if len(nodes)!=len(spec['rooms']):raise ValueError('duplicate dungeon bay')
  start=(0,0)
- if nodes[start]['kind']!='shaft':raise ValueError('place shaft under hatch')
+ if len({key_for(r) for r in spec['rooms']})!=len(nodes):raise ValueError('duplicate chamber name or shaft')
+ if start not in nodes or nodes[start]['kind']!='shaft':raise ValueError('place shaft under hatch')
  seen=set();queue=[start]
  while queue:
   key=queue.pop()
   if key in seen:continue
   seen.add(key)
   r=nodes[key]
+  kind=r['kind']
+  if kind not in ('shaft','flight','bridge','guard','archive','gallery','hall','release','sluice','cell','vault'):
+   raise ValueError('unknown bay type')
+  if kind!='flight' and r.get('lamp') not in directions:raise ValueError('need a free lamp wall')
+  if kind in ('archive','cell') and r['exits']!='W':raise ValueError('west-facing gate required')
+  if kind=='bridge' and set(r['exits'])!=set('EW'):raise ValueError('east-west crossing required')
+  if kind in ('hall','release') and 'N' in r['exits'] or kind in ('gallery','sluice') and 'W' in r['exits'] or kind in ('guard','shaft') and 'S' in r['exits']:
+   raise ValueError('blocked passage')
   if 'lamp' in r and r['lamp'] in r['exits']:raise ValueError('lamp in passage')
   if r['kind']=='flight':
    if r['down'] not in ('E','N') or set(r['exits'])!=set('EW' if r['down']=='E' else 'SN'):
@@ -73,6 +82,15 @@ def archwall(f,openway,material,high):
    B('splash',s*1.271,.18,.165,.351,.453,.337,.018)
    B('basalt',s*1.285,.18,.374,.291,.46,.091,.008)
   f.socket('passage',0,0,0)
+  for s in (-1,1):
+   B('patina',s*1.542,.188,2.976,.353,.337,.146,.009)
+   B('basalt',s*1.542,.183,2.861,.249,.293,.122,.009)
+  if material=='brick':
+   # Imperial clamp over a castellated arch.
+   B('patina',0,.284,3.048,.437,.365,.282,.021)
+   if not f.lod:
+    for i in (-2,-1,0,1,2):
+     f.beam('bronze',(0,.459,2.958),(i*.079,.463,3.149-abs(i)*.031),.031,.043,.004)
  for s in (-1,1):
   a=1.42 if R else .002
   width=half-a
@@ -87,9 +105,12 @@ def paving(f,wet=False):
  for j in range(8):
   n=7 if j%2 else 8
   for i in range(n):
-   x=(i+.5)*P/n-half;y=(j+.5)*.7-half
-   m='basalt' if wet and j in (1,2,5,6) else 'patina' if f.r.random()<.35 else 'damp'
-   B(m,x,y,f.r.uniform(-.054,-.046),P/n-.009,.691,.105,.012)
+   offset=.081*sin(j*41)
+   l=-half+i*P/n+(offset if i else 0)
+   r=-half+(i+1)*P/n+(offset if i<n-1 else 0)
+   x=(l+r)/2;y=(j+.5)*.7-half
+   m='basalt' if wet and j in (1,2,5,6) else 'patina' if f.r.random()<.35 else 'worn'
+   B(m,x,y,f.r.uniform(-.054,-.046),r-l-.009,.691,.105,.012)
 
 def vault(f):
  # Barrel vault coursed across the span and deep transverse stone ribs.
@@ -99,7 +120,9 @@ def vault(f):
   a,b=j*pi/n,(j+1)*pi/n
   section=[(a,0),(b,0),(b,.151),(a,.151)]
   # Interior and exterior skins, thick spring and end caps.
-  f.loft('oldstone',[[p(i,r,x) for i,r in section[::-1]] for x in (-2.823,2.823)])
+  # Shared cut edges remain open inside the stone.
+  for (i,r),(u,v) in [(section[0],section[1]),(section[2],section[3])]:
+   f.face('oldstone',[p(i,r,-2.823),p(i,r,2.823),p(u,v,2.823),p(u,v,-2.823)])
  for x in [-2.35,0,2.35]:
   with f.at(x,0,0,pi/2):
    f.arch('patina',0,0,3.108,2.346,.32,.283,21,.834)
@@ -110,6 +133,24 @@ def vault(f):
   B=f.box
   B('freestone',0,s*2.408,3.099,.48,.523,.169,.014)
   B('patina',0,s*2.471,2.981,.32,.351,.112,.011)
+
+def remnant(f,u,seed,z=2.114):
+ # Pin holes and a broken forged arm where the keepers' lamps once hung.
+ B=f.box
+ for j in (-1,1):
+  for k in (-1,1):
+   a=u+.092*j
+   f.beam('shadow',(a,.247,z+k*.253),(a,.27,z+k*.253),.042,rounds=9)
+   if (seed+j+2*k)%3:
+    f.beam('iron',(a,.25,z+k*.253),(a,.331,z+k*.253-.012),.026,rounds=7)
+ if seed%3==1:return
+ B('iron',u,.28,z,.235,.052,.59,.009)
+ for j in (-1,1):B('bronze',u,.312,z+j*.253,.223,.023,.048,.005)
+ seg=[(u,.295,z+.07),(u,.399,z+.076),(u+.022,.516,z+.034),(u+.051,.581,z-.093)]
+ for a,b in zip(seg,seg[1:]):f.beam('iron',a,b,.046,.041,.004)
+ if seed%2:
+  f.beam('iron',(u,.293,z-.214),seg[2],.028,.035,.003)
+ f.socket('empty-bracket',u,.6,z)
 
 def lantern(f,u=0,z=2.114):
  # Fixed, barred light niche on a bolted plate. No takeable torch.
@@ -130,11 +171,15 @@ def ladder(f,H):
  B=f.box
  # Rectangular masonry reveal beds under the 2.326 x 1.949 hatch.
  for s in (-1,1):
-  B('oldstone',s*2.026,0,H-.25,1.899,5.65,.449,hit=True)
-  B('oldstone',0,s*1.844,H-.25,2.201,1.979,.449,hit=True)
+  B('oldstone',s*2.026,0,H-.313,1.899,5.65,.317,hit=True)
+  B('oldstone',0,s*1.844,H-.313,2.201,1.979,.317,hit=True)
   B('oak',s*1.147,0,H-.313,.174,2.137,.568,.011)
   B('oak',0,s*.944,H-.308,2.21,.196,.552,.012)
   B('iron',s*.943,.914,H-.585,.358,.244,.049,.006)
+  # Attach the underside bead to the coaming, leave the hatch independent.
+  for t in (-1,1):
+   B('iron',s*1.032,t*.809,H-.586,.341,.188,.052,.007)
+   for x in (.953,1.117):f.turn('bronze',s*x,t*.809,[(H-.637,.019),(H-.615,.032),(H-.591,.034)],7)
   for j in range(2):B('oak',s*(1.374+j*.97),0,H-.564,.203,5.129,.244,.013)
  for s in (-1,1):
   x=s*.541
@@ -152,7 +197,7 @@ def ladder(f,H):
  # Catch the shaft light at the bottom of the coaming.
  f.socket('well',0,-.262,H-.703)
 
-def flight(f):
+def flight(f,abandoned=False):
  # Positive X descends. Rooms carry their jambs at both ends.
  B=f.box
  d=.302;run=15*d
@@ -180,42 +225,74 @@ def flight(f):
    z=2.931-drop*(.5+x/5.892)
    B('patina',x,1.988*s,z,.388,.337,.178,.013)
    f.beam('oak',(x,1.521*s,z+.056),(x,2.12*s,z-.536),.187,.147,.008)
- with f.at(0,-2.373,-drop/2):lantern(f,0,1.965)
+ with f.at(0,-2.373,-drop/2):
+  if abandoned:remnant(f,0,2,1.965)
+  else:lantern(f,0,1.965)
 
-def key(r):return 'Gaol' if r['kind']=='shaft' else 'Gaol'+r['name'].replace(' ','')
+def key_for(r):return 'Gaol' if r['kind']=='shaft' else 'Gaol'+r['name'].replace(' ','')
 
 def transform(r):
  i,j=r['bay'];k=r['kind']
- return [key(r),P*i,P*j,0 if k in ('flight','shaft') else -drop,pi/2 if r.get('down')=='N' else 0]
+ return [key_for(r),P*i,P*j,0 if k in ('flight','shaft') else -drop,pi/2 if r.get('down')=='N' else 0]
 
-def register(lib):
- for r in validate(plan).values():lib[key(r)]=partial(chamber,r=r,H=plan['shaft'])
+def register(lib,spec=plan):
+ for r in validate(spec).values():lib[key_for(r)]=partial(chamber,r=r,H=spec['shaft'],abandoned=spec.get('state')=='abandoned')
 
-def rooms():
- H=plan['shaft']
- return {plan['name']:dict(exterior=plan['name'],shell='Gaol',door='Hatch',
+def rooms(spec=plan):
+ H=spec['shaft']
+ return {spec['name']:dict(exterior=spec['name'],shell='Gaol',door='Hatch',
     transform=[0,0,H,0],arrival=[0,-1.074,.041,0],
-    parts=[transform(r) for r in validate(plan).values() if r['kind']!='shaft'],
-    exposure=2.1,views={
-    'Shaft':[[-1.567,-1.764,1.434],[.127,0,2.496],19],
-    'Gatehouse':[[9.674,-1.712,-1.309],[11.84,1.57,-1.313],19],
-    'Descent':[[1.893,-.342,1.64],[7.391,.129,-1.665],24],
-    'Gallery':[[11.087,3.048,-1.297],[12.444,7.045,-1.323],20],
-    'GaolCell':[[15.614,4.194,-1.39],[18.297,6.591,-1.448],21],
-    'Sluice':[[-4.167,9.673,-1.253],[-7.251,11.881,-1.48],21],
-    'Cistern':[[2.87,11.337,-1.26],[7.411,11.053,-1.625],18],
-    'Return':[[.361,9.849,-1.294],[.002,4.027,1.34],23]})}
+    parts=[transform(r) for r in validate(spec).values() if r['kind']!='shaft'],
+    exposure=1.55,views=spec.get("views",{}),**(dict(lights=ruin_light(spec)) if spec.get('state')=='abandoned' else {}))}
 
-def chamber(f,r,H):
+def ruin_light(spec):
+ # Preview indirect bounce per vaulted bay, with directional keys at vents.
+ lamps=[]
+ for r in spec['rooms']:
+  x,y=[v*P for v in r['bay']];k=r['kind']
+  def put(a,b,c,w,col,size,**extra):
+   lamps.append(dict(position=[x+a,y+b,c],watts=w,color=col,size=size,**extra))
+  if k=='shaft':
+   put(.3,-.28,spec['shaft']-.51,146,[1,.79,.54],.79,sizeY=.6,direction=[-.2,.05,-1])
+  elif k=='flight':
+   put(0,0,.8,25,[.54,.649,.74],.91)
+  else:
+   put(.44,-.12,-.54,17 if k in ('archive','cell') else 30,[.57,.699,.73],1.21)
+   if k=='cell':put(2.16,0,-.62,85,[.43,.76,1],1.04,sizeY=.68,direction=[-1,.03,-.44])
+   if k=='bridge':put(.28,-1.87,-2.42,55,[.32,.72,.71],.52)
+   if k=='sluice':put(-1.87,.26,-1.18,128,[.42,.716,.9],.49)
+   if k=='release':put(-.51,1.92,-1.86,96,[.51,.78,.81],.48)
+   if k=='hall':put(.32,1.94,-.54,36,[.53,.76,.81],.57)
+ return lamps
+
+
+def chamber(f,r,H,abandoned=False):
  kind=r['kind']
- if kind=='flight':return flight(f)
+ if kind=='flight':return flight(f,abandoned)
  wet=kind in ('bridge','release','sluice')
  if kind=='bridge':bridge(f)
- else:paving(f,wet)
+ else:paving(f,wet or kind=='cell')
+ if kind=='gallery':runnel(f)
  for side in names:
   with wallframe(f,side):
    archwall(f,side in r['exits'],'splash' if wet else 'brick' if kind in ('guard','archive') else 'oldstone',kind=='shaft')
-   if side==r['lamp']:lantern(f,1.39 if wet else -.79)
+   if abandoned and kind!='shaft':
+    seed=r['bay'][0]+5*r['bay'][1]+names.index(side)
+    for sign in (-1,1):
+     u=1.95*sign
+     if (seed+sign)%3:
+      veil(f,u,.88,.264,.62+.2*(seed%5),2.914,'plaster',seed+sign)
+     veil(f,u,.94,.266,.404,.838+.1*sin(seed*7+sign),'splash',seed+sign)
+    if kind in ('gallery','hall','cell') and (side=='N' or side=='S'):
+     roots(f,1.919 if side=='N' else -1.779)
+     with f.at(0,.207,0):roots(f,-1.329 if side=='N' else 1.344)
+   if side==r['lamp']:
+    u=1.39 if wet else -.96 if kind!='hall' else -1.38
+    if abandoned:remnant(f,u,r['bay'][0]+5*r['bay'][1])
+    else:lantern(f,u)
+ # Intrusive root fans in the damp joints. Keep both stairways dry.
+ if kind in ('bridge','sluice','cell','gallery','release'):
+  with wallframe(f,r['lamp']):roots(f,-1.44 if wet else 1.49)
  if kind=='shaft':ladder(f,H)
  else:vault(f)
  dress(f,kind)
@@ -248,6 +325,7 @@ def outlet(f):
  # Drain grate with a masonry mouth. Attached bars replace a door leaf.
  B=f.box
  B('shadow',0,.354,.341,1.604,.046,1.271)
+ B('patina',0,.363,.031,2.079,.388,.164,.013)
  with f.at(a=pi):f.arch('patina',0,-.364,.865,.802,.192,.201,13,.536)
  for s in (-1,1):B('patina',s*.882,.379,.415,.218,.214,.983,.012)
  for i in range(-4,5):
@@ -321,14 +399,9 @@ def dress(f,kind):
     f.beam('oak',(side*1.773,.409,2.104),(side*.976,.426,2.914),.152,.163,.011)
    B('oak',0,.36,2.872,3.901,.209,.187,.009)
    if kind=='guard':
-    f.socket('guard',1.006,1.456,0)
-    f.socket('desk',.716,.897,.017)
+    f.socket('lost-oath',1.006,1.456,0)
    if kind=='hall':
-    B('brick',.236,.254,1.684,2.815,.193,1.991,.01)
-    for j in range(-3,4):
-     B('iron',j*.31,.391,1.774,.038,.078,1.394,.004)
-     B('iron',j*.31,.488,1.106,.052,.26,.047,.005)
-    for z in (1.158,2.224):B('oak',0,.341,z,2.564,.171,.151,.011)
+    bricked(f)
    if kind=='release':
     outlet(f)
     f.socket('well',-.45,.748,.838)
@@ -350,3 +423,77 @@ def dress(f,kind):
    B('oak',0,.527,1.277,1.932,.124,.193,.009)
    B('oak',0,.361,2.973,3.391,.498,.316,.013)
    f.socket('well',0,.902,1.751)
+
+def roots(f,x):
+ # The heavy strands cross the canted spring and narrow to tips in
+ # the splash course. A fan returns into the wall at both ends.
+ if f.lod:return
+ phase=f.r.uniform(0,tau)
+ for i in (-2,-1,0,1,2):
+  def pt(t):
+   y=.238+.085*(1-t)+.051*sin(t*9+phase+i)+.027*cos(52*t+phase)+.066*sin(pi*t)
+   y=.172+(y-.172)*min(1,24*t,24*(1-t))
+   z=3.21-t*(2.757-abs(i)*.43)
+   a=x+i*(.035+.189*t)+.078*sin(t*11+phase+i*.45)+.018*cos(t*39+phase)
+   return np.array([a,y,z])
+  rings=[]
+  for j,t in enumerate(np.linspace(0,1,28)):
+   p=pt(t);v=unit(pt(t+.001)-p);b=unit(np.cross(v,[0,1,0]));c=np.cross(v,b)
+   r=(.057-.009*abs(i))*(1-t*.961)*(1+.17*sin(t*46+i))
+   rings.append([p+r*(b*cos(a)+c*sin(a)) for a in np.arange(7)*tau/7])
+  f.loft('drift' if i%2 else 'moss',rings)
+def veil(f,u,w,y,b,t,m,seed):
+ # Spalled render. Canted islands with chipped outliers and feathered margins.
+ if f.lod:return
+ rng=random.Random(seed)
+ l=u-.5*w;h=w/18
+ old=None
+ for i in range(19):
+  x=l+i*h
+  a=b+.091*sin(i*.87)+rng.uniform(-.076,.087)
+  c=t+.122*cos(i*.728)+rng.uniform(-.084,.064)
+  if old and i%7!=seed%5:
+   X,A,C=old
+   with f.at(a=pi):f.slab(m,[(-x,a),(-X,A),(-X,C),(-x,c)],-y,.017)
+  old=x,a,c
+  if i%3: f.box(m,x,y,a-.049,.054,.025,.056,.007)
+def runnel(f):
+ B=f.box
+ for side in (-1,1):
+  x=side*1.54
+  for i in range(-4,5):
+   y=.59*i
+   B('basalt',x,y,.013,.408,.595,.048,.006)
+   B('glaze',x,y,.039,.299,.588,.009)
+   for j in (-1,1):B('splash',x+j*.199,y,.039,.106,.585,.106,.009)
+   if side==1 and abs(i)<=2:
+    B('shadow',x,y,.042,.302,.581,.012)
+    for j in range(7):B('iron',x,y+(j-3)*.084,.063,.336,.036,.041,.005)
+    for j in (-1,1):B('iron',x+j*.12,y,.059,.031,.584,.055,.004)
+ with wallframe(f,'W'):
+  for i in (-1,1):
+   with f.at(1.28*i,.334):
+    B('shadow',0,.026,.203,.452,.048,.412)
+    with f.at(a=pi):f.arch('splash',0,-.071,.285,.226,.114,.156,11,.196)
+    for j in (-1,1):B('splash',j*.284,.08,.141,.114,.167,.29,.012)
+    for j in range(-2,3):B('iron',j*.08,.071,.187,.025,.041,.434-.019*abs(j),.004)
+    B('basalt',0,.485,.027,.39,.833,.05,.006)
+    B('glaze',0,.482,.055,.321,.81,.012)
+    for j in (-1,1):B('splash',j*.19,.481,.049,.071,.823,.11,.008)
+def bricked(f):
+ B=f.box
+ B('shadow',0,.31,1.534,2.37,.095,2.51)
+ with f.at(a=pi):f.arch('oldstone',0,-.438,2.141,1.137,.202,.397,17,.638)
+ for i in range(-5,6):
+  x=i*.198;z=2.141+.612*sqrt(1-(x/1.14)**2)
+  B('iron',x,.519,(z+1.377)/2,.048,.061,z-1.377,.006)
+ B('iron',0,.547,2.088,2.285,.059,.047,.005)
+ for side in (-1,1):
+  for j in range(5):B('oldstone',side*1.234,.418,.22+j*.426,.208,.456,.422,.016)
+  B('patina',side*1.226,.438,2.08,.322,.537,.134,.011)
+ B('brick',0,.441,.89,2.286,.298,1.701)
+ for j in range(5):
+  n=5+(j%2)
+  for i in range(n):
+   z=.18+j*.345
+   B('brick' if (i+2*j)%5 else 'splash',((i+.5)/n-.5)*2.274,.586,z,2.274/n-.009,.083,.338,.015)

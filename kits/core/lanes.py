@@ -2,8 +2,8 @@
 from fabric import *
 import shapely as sh
 from footway import stone
-def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,apron_z=None):
- areas=[sh.LineString(np.array(p)[:,:2]).buffer(width(k)/2,quad_segs=4,cap_style='flat' if k in ['Bath approach','Forge approach','Common entry'] else 'round') for k,p in roads.items()]
+def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,apron_z=None,*,flat=('Bath approach','Forge approach','Common entry'),detailed=lambda x,y:abs(x)<87 and abs(y)<73):
+ areas=[sh.LineString(np.array(p)[:,:2]).buffer(width(k)/2,quad_segs=4,cap_style='flat' if k in flat else 'round') for k,p in roads.items()]
  core=sh.union_all(areas)
  road=core.difference(cut)
  # One continuous crown, a rough strip of smaller setts and a separate raised pavement beyond.
@@ -48,12 +48,13 @@ def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,ap
     for a,b,c,d in zip(pts,pts[1:],dz,dz[1:]):
      p=np.array([*a,c]);q=np.array([*b,d])
      record('basalt',np.array([p,q,q-[0,0,.377],p-[0,0,.377]]))
-     if not band and np.linalg.norm(q-p)>.177 and cut.distance(sh.Point((a+b)/2))>.32:
+     if not band and np.linalg.norm(q-p)>.177 and (cut.is_empty or cut.distance(sh.Point((a+b)/2))>.32):
       kerbs[key((p+q)/2)].append((p,q))
  for (i,j),faces in pieces.items():
   o=np.r_[np.array(origin)+np.array([i+.5,j+.5])*chunk,0]
   name='Lane'+('W' if i<0 else 'E')+str(abs(i))+('S' if j<0 else 'N')+str(abs(j))
   def build(f,o=o,faces=faces,stones=kerbs[i,j],supports=decks[i,j]):
+   f.surface_origin=o
    for a,b,w in supports:
     axis=unit(b-a);left=unit(np.cross([0,0,1],axis));normal=np.cross(axis,left)
     with f.at(*((a+b)/2-o),axes=np.stack([axis,left,normal],axis=1)):
@@ -64,7 +65,7 @@ def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,ap
     if m=='basalt':f.face(m,q)
     else:f.face(m,q,uv=p[:,:2])
    for p,q in stones:
-    if any(math.dist((p[:2]+q[:2])*.5,roads[name][0][:2])<1.68 for name in ('Bath approach','Forge approach','Common entry') if name in roads):continue
+    if any(math.dist((p[:2]+q[:2])*.5,roads[name][0][:2])<1.68 for name in flat if name in roads):continue
     if np.linalg.norm(q-p)<.16 or abs(p[2]-q[2])>.45:continue
     v=q-p;axis=unit(v);left=unit(np.cross([0,0,1],axis));normal=np.cross(axis,left)
     with f.at(*((p+q)/2-o),axes=np.stack([axis,left,normal],axis=1)):
@@ -83,7 +84,7 @@ def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,ap
      with f.at(*((a+b)/2+[0,0,rise]),axes=np.stack([axis,left,normal],axis=1)):
       with f.at(a=pi):
        mat='patina' if f.r.random()<.89 else 'basalt'
-       if abs(p[0])<87 and abs(p[1])<73 and length/n>.184:
+       if detailed(*p[:2]) and length/n>.184:
         stone(f,mat,length/n-.01,w,.238)
        else:f.box(mat,0,0,-.111,length/n-.01,w,.222,.012)
   lib[name]=build

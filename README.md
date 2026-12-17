@@ -7,6 +7,7 @@ Build modular settlements from concept art, maps and a measured architectural pr
 | Find a building, entrance, service or route without a build | [Query the survey](docs/survey.md) |
 | Check reviews and estimated rendering cost | [Field register](docs/register.md) and [performance trials](docs/performance.md) |
 | Ask Claude to work on the kit | [CLAUDE.md](CLAUDE.md) |
+| Build an independent site from prose or maps | [Walk through Madderbank](docs/new-settlement.md) · [Measure references](docs/references.md) · [Explore in 3D](docs/standalone.md) |
 | Design a new town from references | [Derive an architecture kit](skills/derive-architecture-kit/SKILL.md) |
 | Assemble houses, streets, huts or moored boats | [Build with Gideon](skills/build-with-gideon/SKILL.md) and [example plans](examples) |
 | See what is being built | [Gideon site](cities/gideon/README.md) |

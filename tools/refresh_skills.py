@@ -7,7 +7,7 @@ if __name__=='__main__':
     if not (OUT/'inventory.csv').exists():raise SystemExit('Run python tools/city.py build first')
     for name in ['recipes','verify_recipes']:run(sys.executable,'src/'+name+'.py')
     for name in ['build-with-gideon','derive-architecture-kit']:
-        for file in ['scripts/grid-pairs.sh','SKILL.md']:
+        for file in ['scripts/study_prompt.py','scripts/correspondence.py','scripts/grid-pairs.sh','SKILL.md']:
             rel='skills/'+name+'/'+file
             dest=ROOT/rel
             dest.parent.mkdir(exist_ok=True,parents=True)

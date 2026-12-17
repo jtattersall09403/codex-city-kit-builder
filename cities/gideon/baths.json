@@ -1,0 +1,9 @@
+{
+ "Bathhouse":{
+  "shell":"BathInn","bays":4,"rear":["WSWW","WWSW"],"basinDepth":0.57,
+  "entryBay":2,"galleryBay":0,"split":-2.48,"pools":[[-2.202,-0.613],[0.613,2.202]],
+  "uses":["inn counter","hearth","changing benches","warm mud pools","boiler recess","rented room","host quarters","dry linen landing"],
+  "notes":"Local +Y inward. Pool beds await game mud and effects. Reserve the outer gallery and boiler wing for later survey of their separate party walls.",
+  "alternate":{"bays":5,"rear":["WSWWW","WWSWW"],"entryBay":3,"basinDepth":0.51,"pools":[[-2.167,-0.588],[0.611,2.148]]}
+ }
+}

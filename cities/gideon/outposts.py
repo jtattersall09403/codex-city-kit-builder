@@ -56,8 +56,10 @@ def fragments(f):
   with f.at(f.r.uniform(-2,2),f.r.uniform(-1,1),f.r.uniform(-.086,.071),f.r.uniform(0,pi)):
    f.box(f.r.choice(['patina','oldstone','freestone']),0,0,.038,f.r.uniform(.18,.97),f.r.uniform(.14,.684),f.r.uniform(.145,.607),.027)
 
-def rebuild(lib,house,at,put):
+def register_parts(lib):
  lib.update(WatchDrum=drum,Rubble=fragments)
+def rebuild(lib,house,at,put):
+ register_parts(lib)
  A=at(*register.place(139.21875,-171.5647,'Watch'),0,'Watch',7.16)
  A('WatchDrum')
  for j in range(6):

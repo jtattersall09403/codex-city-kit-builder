@@ -54,13 +54,14 @@ if os.getenv('CLAY'):
  sun_obj.rotation_euler=mu.Vector((-.81,.26,-.658)).to_track_quat('-Z','Y').to_euler()
 cam=s.camera=obj('Lens',b.data.cameras.new('Camera'));cam.data.clip_end=4300;cam.data.clip_start=.035
 views={'Approach':((10,-33,4.7),(0,0,6.2),35),'Spandrel':((-4.47,-5.67,1.68),(-1.82,0,3.84),39),'Soffit':((.6,-3.52,1.7),(1.95,.18,4.17),24)}
-if Path('survey/views.json').exists():views.update(json.load(open('survey/views.json')))
+viewfile=atlas.parent/'survey/views.json'
+if viewfile.exists():views.update(json.load(open(viewfile)))
 s.render.use_persistent_data=True
 first=True
 import scrutiny
 revision=scrutiny.build_hash() if atlas==Path('atlas') else 'external-'+scrutiny.sha(atlas/'city.json')
 if os.getenv('CAMERAS'):views.update(json.load(open(os.getenv('CAMERAS'))))
-folder=Path('Review')/os.getenv('PASS','01');folder.mkdir(parents=True,exist_ok=True)
+folder=atlas.parent/'Review'/os.getenv('PASS','01');folder.mkdir(parents=True,exist_ok=True)
 for k in os.getenv('VIEWS','Approach,Spandrel,Soffit').split(','):
  pos,aim,focal=views[k];cam.location=pos;cam.rotation_euler=(mu.Vector(aim)-mu.Vector(pos)).to_track_quat('-Z','Y').to_euler()
  cam.data.type='ORTHO' if focal<0 else 'PERSP'
@@ -77,4 +78,8 @@ for k in os.getenv('VIEWS','Approach,Spandrel,Soffit').split(','):
   first=False
  if os.getenv('RAW'):b.ops.render.render(write_still=True)
  else:film.render(s)
- scrutiny.captured(k,s.render.filepath,views[k],revision,clay=bool(os.getenv("CLAY")),spp=s.cycles.samples,resolution=s.render.resolution_x,neutral=bool(os.getenv('NEUTRAL')),lod=L,raw=bool(os.getenv('RAW')))
+ if atlas!=Path('atlas'):
+  p=Path(s.render.filepath)
+  p.with_suffix('.json').write_text(json.dumps(dict(view=k,pose=views[k],revision=revision,image=scrutiny.sha(p),level=L,samples=s.cycles.samples,grey=bool(os.getenv('CLAY'))),indent=1))
+ else:
+  scrutiny.captured(k,s.render.filepath,views[k],revision,clay=bool(os.getenv("CLAY")),spp=s.cycles.samples,resolution=s.render.resolution_x,neutral=bool(os.getenv('NEUTRAL')),lod=L,raw=bool(os.getenv('RAW')))

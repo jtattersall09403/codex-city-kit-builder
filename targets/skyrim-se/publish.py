@@ -49,8 +49,11 @@ def validate(source,site,game):
    p=txt/(k+n+'.dds')
    data=p.read_bytes()
    assert data[:4]==b'DDS ' and data[84:88]==(b'DXT5' if n else b'DXT1')
-   assert struct.unpack_from('<I',data,28)[0]==12 and Image.open(p).size==(2048,2048)
-   assert p.stat().st_size==128+sum((16 if n else 8)*max(1,(2048>>i)//4)**2 for i in range(12))
+   size=Image.open(p).width
+   assert size in (2048,4096) and Image.open(p).height==size
+   assert struct.unpack_from('<I',data,28)[0]==size.bit_length()
+   if Path('materials',k+n+'.png').is_file():assert Image.open(Path('materials',k+n+'.png')).size==(size,size)
+   assert p.stat().st_size==128+sum((16 if n else 8)*max(1,(size>>i)//4)**2 for i in range(size.bit_length()))
    dds[p.name]=hashlib.sha256(data).hexdigest()
  refs=json.loads((source/site/'placements.json').read_text())
  assert all(ref['mesh'] in nif for ref in refs)

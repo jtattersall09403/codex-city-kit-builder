@@ -8,7 +8,7 @@ def surface(z,city,md,x0,y1):
  def f(k):
   return gaussian_filter(r.standard_normal((n,n),dtype='f'),k)*k*3.46
  def sat(x):return np.clip(x,0,1)
- def expand(a):return zoom(a.astype('f'),3072/n,order=1)
+ def expand(a):return zoom(a.astype('f'),4096/n,order=1)
  a=f(12)*.48+f(3)*.36+f(1.5)*.26
  b=f(3)*.29+f(31)*.53
  t=f(.74)*.42+f(3)*.37
@@ -36,5 +36,5 @@ def surface(z,city,md,x0,y1):
  img=Image.fromarray(np.stack(arr,2));img.save('materials/silt.png',compress_level=1)
  img.save('atlas/silt.webp',quality=93)
  Image.open('materials/earth_n.png').save('materials/silt_n.png')
- Image.open('materials/earth_n.png').resize((1024,1024)).save('atlas/silt_n.webp',quality=88)
+ Image.open('materials/earth_n.png').save('atlas/silt_n.webp',lossless=True,method=1)
  p=Path('materials/index.json');d=json.loads(p.read_text());d['silt']=[600,41,1.146];p.write_text(json.dumps(d,indent=1))

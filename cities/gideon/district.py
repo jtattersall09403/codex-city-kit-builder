@@ -31,11 +31,6 @@ def build(lib,put):
  def reserve(poly,z=None):
   lots.append(poly)
   if z!=None:pads.append((poly,z))
- def platform(f):
-  f.box('oldstone',0,0,-1.83,3.2,3.2,3.619,hit=True)
-  f.box('flags',0,0,-.048,3.198,3.198,.091,.007)
- lib['Plinth']=platform
- lib['Apron']=lambda f:f.box('damp',0,0,-.086,3.2,3.2,.172,.016,True)
  import blocks,footway,cityblocks
  footway.register(lib)
  blocks.register(lib)
@@ -199,10 +194,8 @@ def build(lib,put):
  for a in np.arange(.13,tau,.7854):G('Stele',3.82*sin(a),-3.82*cos(a),0,a,.56,.56,.43+.22*cos(a))
  reserve(sh.box(4,-115,37,-85),1.81)
  # Bridge over the tidal cut
- lib['Viaduct']=viaduct
  repeat('Viaduct',(75.2,-44.4),(103,-42),2.601,6.4,'East Bridge',-pi/2)
  # The landing and its wing walls bridge the gap between the final pier and the LAND sampling grid.
- lib['Abutment']=lambda f:(f.box('splash',0,0,-1.462,4.93,3.262,2.883,hit=True),f.box('patina',0,0,-.071,4.915,3.26,.106,.009))
  for x,y,a in [(103.87,-41.619,-1.1624),(74.63,-44.463,-1.4823),(-1.48,-86.385,.076),(-3.2,-64.84,.076)]:put('Abutment',x,y,2.6,a,'Bridge seats')
  # Castle Giovesse and watch
  for x,y,z,name in [(104,34,18.,'Giovesse'),(139,-171,7.16,'Watch')]:

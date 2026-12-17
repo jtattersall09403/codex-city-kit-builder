@@ -2,10 +2,11 @@
 from fabric import *
 import rings,shapely as sh
 from hashlib import sha256
-spec=site_plan('arena.json')
+@lru_cache(None)
+def settlement_plan():return site_plan('arena.json')
 def party(name,side,i,lvl):
  if side!=2 or lvl:return False
- for fit in spec['abutments']:
+ for fit in settlement_plan()['abutments']:
   if name in fit['rear']:
    # Rear bays are generated from local right to left.
    return i==0 or fit['cut'][0]<0
@@ -40,7 +41,7 @@ def wedge(f,xy,l,r):
  if l:endwall(f,p,a,h,g)
  if r:endwall(f,b,q,g,h)
 def fill(lib,at,homes,reserve,roads,width):
- x,y,z=spec['centre']
+ x,y,z=settlement_plan()['centre']
  plots={h['name']:h for h in homes}
  origins=np.array([x,y])
  closed=[];joins=[];used=set();occupied=[]
@@ -58,14 +59,14 @@ def fill(lib,at,homes,reserve,roads,width):
   occupied.append(P)
   reserve(P,z)
   if j not in (9,27):closed.append(P)
- for run in spec['runs']:
+ for run in settlement_plan()['runs']:
   name=run['name'];S=run['start'];jobs=run['uses']
   A=at(x,y,0,name,z)
   rings.stalls(A,S,jobs,run.get('flues',()),run.get('ivy',()),run.get('shared',()))
   for i,job in enumerate(jobs):
    j=S+i
    record(j,sh.Polygon([origins+around(s*r*rings.K,-r,j*pi/18) for r,s in [(13.28,-1),(16.4,-1),(16.4,1),(13.28,1)]]))
- for fit in spec['abutments']:
+ for fit in settlement_plan()['abutments']:
   hosts=[plots[n] for n in fit['rear']]
   left,right=fit['cut'];seq=fit['sectors'];n=len(seq)
   start=bearing(hosts[0],left);end=bearing(hosts[-1],right)
@@ -85,8 +86,8 @@ def fill(lib,at,homes,reserve,roads,width):
    joins.append(dict(sector=j,key=key,hosts=fit['rear'],footprint=list(P.exterior.coords)[:-1],bearing=line.length/n,roadGap=P.distance(streets)))
  # The rear wall and coping continue across tight lanes where a full bay would block traffic.
  A=at(x,y,0,'Arena',z)
- finish(A,spec['runs'],used)
- Path('survey/arena.json').write_text(json.dumps(dict(walks=spec["walks"],joins=joins,occupied=sorted(used)),indent=1))
+ finish(A,settlement_plan()['runs'],used)
+ Path('survey/arena.json').write_text(json.dumps(dict(walks=settlement_plan()["walks"],joins=joins,occupied=sorted(used)),indent=1))
  return closed
 
 def link(A,start,count,rear,registry=None):

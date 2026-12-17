@@ -1,18 +1,225 @@
 {
- "name":"Ruction Ring",
- "room":{"exterior":"West arena yard","shell":"RuctionHall","door":"Leaf","transform":[0,-18.957,5.22,3.141592653589793],"arrival":[0,-18.203,5.26,0]},
- "bearing":{"arenaSector":24,"wall":11.3,"gallery":6.48,"sand":-0.68,"stairs":29,"run":0.303,"rise":0.18,"offset":2.66,"streetSill":2.616,"galleryDatum":-2.604,"sandDatum":-3.284},
- "roles":["crowd","buyers","rail","novice","rail","staff","fixer","staff","rail","challenger","rail","crowd"],
- "use":{"entry":"The west service door opens at the street sill. A short landing and 29 treads descend to a sealed brick gallery under the seats.","buyers":"Follow the gallery clockwise or counterclockwise to the screened north counter. The buyer route stays off the fighting surface.","fighters":"Enter the sand by opposing flights. The open centre permits yield, retreat and another bout.","staff":"A short service aisle behind the counter faces the gallery. The south entrance and both pit flights remain visible from the arcade."},
- "sources":["story/lore/gideon.md#45","story/design/quests/lines/merchants.md#128-137","newworld/story/data/db/place_give.jsonl#gideon/15","docs/research/new-art/interiors.md","docs/research/skyrim/interior-to-exterior-size.md","docs/research/skyrim/navmesh.md"],
- "buyerRadii":[7.91,8.19,8.74,9.1,9.05,9.09,9.02,9.09,9.05,9.1,8.85,8.082,7.81],
- "targets":{"landing":[0,-18.203,5.26],"reveal":[0,-7.53,0],"challenger":[-9.03,0,0],"novice":[9.03,0,0],"sand":[0,0,-0.68],"buyer":[0,8.15,0],"Drusus":[0,10.29,0],"yield":[-3,0,-0.68]},
- "views":{
- "RuctionEntry":[[0,-17.8,6.847],[0,-8.12,0.846],23],
- "RuctionReveal":[[-0.65,-8.04,1.69],[1.66,3.08,1.64],19],
- "RuctionPit":[[-4.21,-2.43,0.94],[1.36,1.89,1.81],22],
- "RuctionBuyer":[[-2.39,7.21,1.63],[0.21,9.63,1.58],21],
- "RuctionPrep":[[-9,-1.348,1.66],[-9.88,1.25,1.24],20],
- "RuctionArcade":[[2.91,7.92,1.62],[7.73,4.08,1.46],21],
- "RuctionReturn":[[0.14,-7.44,1.59],[0,-17.92,6.47],21]}
+ "name": "Ruction Ring",
+ "room": {
+  "exterior": "West arena yard",
+  "shell": "RuctionHall",
+  "door": "Leaf",
+  "transform": [
+   0,
+   -18.957,
+   5.22,
+   3.141592653589793
+  ],
+  "arrival": [
+   0,
+   -18.203,
+   5.26,
+   0
+  ],
+  "exposure": -0.42
+ },
+ "bearing": {
+  "arenaSector": 24,
+  "wall": 11.3,
+  "gallery": 6.48,
+  "sand": -0.68,
+  "stairs": 29,
+  "run": 0.303,
+  "rise": 0.18,
+  "offset": 2.66,
+  "streetSill": 2.616,
+  "galleryDatum": -2.604,
+  "sandDatum": -3.284
+ },
+ "roles": [
+  "crowd",
+  "buyers",
+  "rail",
+  "novice",
+  "rail",
+  "staff",
+  "fixer",
+  "staff",
+  "rail",
+  "challenger",
+  "rail",
+  "crowd"
+ ],
+ "use": {
+  "entry": "The west service door opens at the street sill. A short landing and 29 treads descend to a sealed brick gallery under the seats.",
+  "buyers": "Follow the gallery clockwise or counterclockwise to the screened north counter. The buyer route stays off the fighting surface.",
+  "fighters": "Enter the sand by opposing flights. The open centre permits yield, retreat and another bout.",
+  "staff": "A short service aisle behind the counter faces the gallery. The south entrance and both pit flights remain visible from the arcade."
+ },
+ "sources": [
+  "story/lore/gideon.md#45",
+  "story/design/quests/lines/merchants.md#128-137",
+  "newworld/story/data/db/place_give.jsonl#gideon/15",
+  "docs/research/new-art/interiors.md",
+  "docs/research/skyrim/interior-to-exterior-size.md",
+  "docs/research/skyrim/navmesh.md"
+ ],
+ "buyerRadii": [
+  7.91,
+  8.19,
+  8.74,
+  9.1,
+  9.05,
+  9.09,
+  9.02,
+  9.09,
+  9.05,
+  9.1,
+  8.85,
+  8.082,
+  7.81
+ ],
+ "targets": {
+  "landing": [
+   0,
+   -18.203,
+   5.26
+  ],
+  "reveal": [
+   0,
+   -7.53,
+   0
+  ],
+  "challenger": [
+   -9.03,
+   0,
+   0
+  ],
+  "novice": [
+   9.03,
+   0,
+   0
+  ],
+  "sand": [
+   0,
+   0,
+   -0.68
+  ],
+  "buyer": [
+   0,
+   8.15,
+   0
+  ],
+  "Drusus": [
+   0,
+   10.29,
+   0
+  ],
+  "yield": [
+   -3,
+   0,
+   -0.68
+  ]
+ },
+ "views": {
+  "RuctionEntry": [
+   [
+    0,
+    -17.8,
+    6.847
+   ],
+   [
+    0,
+    -8.12,
+    0.846
+   ],
+   23
+  ],
+  "RuctionReveal": [
+   [
+    -0.65,
+    -8.04,
+    1.69
+   ],
+   [
+    1.66,
+    3.08,
+    1.64
+   ],
+   19
+  ],
+  "RuctionPit": [
+   [
+    -4.21,
+    -2.43,
+    0.94
+   ],
+   [
+    1.36,
+    1.89,
+    1.81
+   ],
+   22
+  ],
+  "RuctionBuyer": [
+   [
+    -2.39,
+    7.21,
+    1.63
+   ],
+   [
+    0.21,
+    9.63,
+    1.58
+   ],
+   21
+  ],
+  "RuctionPrep": [
+   [
+    -9,
+    -1.348,
+    1.66
+   ],
+   [
+    -9.88,
+    1.25,
+    1.24
+   ],
+   20
+  ],
+  "RuctionArcade": [
+   [
+    2.91,
+    7.92,
+    1.62
+   ],
+   [
+    7.73,
+    4.08,
+    1.46
+   ],
+   21
+  ],
+  "RuctionReturn": [
+   [
+    0.14,
+    -7.44,
+    1.59
+   ],
+   [
+    0,
+    -17.92,
+    6.47
+   ],
+   21
+  ],
+  "RuctionDrain": [
+   [
+    2.59,
+    3.894,
+    0.92
+   ],
+   [
+    3.032,
+    5.264,
+    -0.63
+   ],
+   26
+  ]
+ }
 }

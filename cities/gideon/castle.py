@@ -8,9 +8,11 @@ def base(f):
   for h in [-4.372,-3.996,-1.63,-.346]:f.box('patina',x,-.473,h,.983,.888,.214,.023)
  f.arch('patina',0,-.475,-2.861,1.839,.284,.29,17,1.838)
  for s in [-1,1]:f.box('patina',s*1.978,-.491,-4.07,.288,.283,2.456,.014)
-def build(A,lib):
+def register_parts(lib):
  lib['Scarp']=base
  lib.update(StairWing=wing_wall,StairWingLeft=lambda f:wing_wall(f,-1))
+def build(A,lib):
+ register_parts(lib)
  for s in (-1,1):
   for i in (-1,0,1,2):
    for k in ('Ruin','Scarp'):A(k,s*19.2,i*6.4,0,s*pi/2)

@@ -40,3 +40,36 @@ Read the reason on each record and the lists in `Review/dependencies-diff.json`.
 From `work/Gideon`, use `CAMERAS=survey/checks.json` and the exact camera key in `VIEWS` when rendering. Give every attempt a fresh `PASS` folder. Follow the [verification procedure](verification.md) to inspect the render and submit an individual review. Run `python src/scrutiny.py` to refresh the JSON, CSV and local previews, then reload the register.
 
 Keep `Review/actions.jsonl` append-only. Serve only `atlas`. The register makes previews from hash-matched render files and keeps source studies out of those previews.
+
+## Review interiors
+
+Open [Interiors](http://127.0.0.1:8000/inspection.html?kind=interior) for room plans and camera evidence. [Built rooms](http://127.0.0.1:8000/inspection.html?state=built) have individual cameras. [Planned destinations](http://127.0.0.1:8000/inspection.html?state=planned) have a design brief and a door slot. They count toward destination coverage and have no camera denominator until built.
+
+Run these commands from the city workspace after rendering. Supply additional roomset roots with repeated `--source` options. Each root must contain the camera files and `SHELL/Review/LABEL/pass.json`. Give each pass a fresh label.
+
+~~~sh
+python src/room_review.py
+python src/stills.py
+python src/room_review.py
+python src/viewer_manifest.py
+~~~
+
+The first run archives room passes and the second links published gallery frames. Keep `Review/RoomEvidence` with the survey. Its receipts preserve camera images, settings, review history and the actual comparison crops across room rebuilds. Earlier captures missing required fingerprints remain unverified unless a specific change is known.
+
+Use the feature matching tool to map each reference tile to an actual camera. Register the completed comparison against its shell.
+
+~~~sh
+python src/correspondence.py study.png matches.json Review/Compare/Shopfloor01
+python src/room_review.py --comparison Shopfloor Review/Compare/Shopfloor01
+~~~
+
+The [Sales camera](http://127.0.0.1:8000/inspection.html?view=Room%2FShopfloor%2FSales) shows all assignments for its room. Open a feature to see its source camera, actual crop, pixel bounds, checksums and findings. The comparison totals cover all registered studies across revisions. Current matches require an unchanged frame. A feature may be absent, or the camera may have provided no evidence. These outcomes are recorded separately. Matching a feature leaves the visual decision open.
+
+Submit a camera review using `python src/room_review.py --record notes.json`. Use the [usual review fields](verification.md) plus the exact `view`, `label` and full `image` SHA-256 from the chosen frame in `atlas/room-reviews.json`. The label identifies the pass. Include `reviewer`, `findings`, `decision` and an `open` list. The tool supplies the archived path. Each `grid` entry documents an observation on that actual camera. Every pass also requires the full proof set, a current frame, the registered comparison manifest as `evidence.comparison` and the exact original study as `evidence.reference`. All twelve comparison assignments must be current, matched and clear of defects. Use uncapped textures for the camera and each matched source. A capped preview preserves earlier findings. Approve each camera independently.
+
+
+## Inspect native textures
+
+In the 3D viewer open **?** then **Surface maps**. Each link shows the loaded texture width and the original source width in pixels. Open the link to check the complete colour, normal or roughness image. The viewer measures projected UV size after the camera settles. Nearby surfaces receive more detail and distant surfaces retain smaller mip levels. The map budget estimates GPU memory for these textures and their mip levels only. It excludes geometry, shadows and temporary decoding buffers.
+
+In the gallery and register, **Native source** means the room render used uncapped texture inputs. **Capped preview** gives the recorded texture limit in pixels. These captions describe renderer inputs. They make no claim of full visual approval.

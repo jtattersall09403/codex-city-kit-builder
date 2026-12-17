@@ -18,6 +18,7 @@ small,th,label,.eyebrow{font:11px/1.45 system-ui,sans-serif;letter-spacing:1.45p
 small{display:block}p,figcaption,#note,.fine,.meta{color:var(--sub);font-size:14px}p{max-width:85ch}
 #summary{display:grid;grid-template-columns:repeat(7,1fr);border-block:1px solid var(--line);padding:15px 0;gap:16px;margin-bottom:11px}
 strong{display:block;font-size:32px;margin-bottom:4px}#summary p{font-size:13px}
+#rooms:not([hidden]){display:flex;gap:8px 18px;align-items:baseline;flex-wrap:wrap;margin:12px 0;padding:11px 0;border-block:1px solid var(--line);font-size:14px}#rooms span{color:var(--sub)}.notes img{width:100%;height:128px;object-fit:contain;background:var(--deep);margin:6px 0}.notes a{display:block}.notes p{font-size:13px}.notes div,.columns>*{min-width:0}.planned{color:var(--sub)}
 #help{margin:6px 0 20px}summary,button,select{cursor:pointer}summary{color:var(--gold);font-size:14px;padding:6px 0}
 #help p{margin-top:8px}
 form{display:grid;grid-template-columns:minmax(195px,2fr) 1fr 1fr minmax(210px,1.15fr) auto;gap:12px;align-items:end}
@@ -76,12 +77,14 @@ article,.detail details{border-top:1px solid var(--line);padding-top:12px;margin
 <h1>Field register</h1>
 <div id="summary" aria-label="Survey totals"></div>
 <p id="scope" role="status">Loading camera records…</p>
+<div id="rooms" hidden></div>
 <noscript>This register requires JavaScript. <a href="scrutiny.json">Read the JSON register</a></noscript>
 <section id="register" hidden>
 <details id="help"><summary>How completion and approval work</summary>
 <p>Completion ranks the evidence for each camera. Passes lead, then current reviews, earlier reviews, renders and views awaiting capture. Within a stage, current crop and check notes rank first, then the most notes in one review, retests, reviews, renders and recent activity. Subject completion groups views by the share passed, then the shares reviewed and rendered. A higher rank means more documented review work. It cannot predict visual quality.</p>
 <p>Best crops and best checks each show the largest count in a single review across all revisions. Open a camera to see which observations still apply. Stale means a relevant change was detected. Unverified means an earlier capture lacks enough evidence to establish whether the view changed. Retained captures match the dependency check across a build change.</p>
 <p>Automated measurements cover sightlines and estimated geometry costs. A pass also needs a recorded decision, 12 distinct crop notes, all 12 visual checks, verified evidence, a retest and no open issues. Every required camera must pass before the subject is approved.</p>
+<p>Interior plans have no cameras yet. Room comparisons map each study tile to a feature in a specific camera. A matched feature can still have defects. Tile matches are separate from the 12 crop observations and never grant approval.</p>
 <p id="revision"></p></details>
 <form role="search">
 <label>Search<input id="q" type="search" placeholder="Subject, camera, finding or crop note"></label>
@@ -89,6 +92,7 @@ article,.detail details{border-top:1px solid var(--line);padding-top:12px;margin
 <label>Evidence<select id="state"><option value="">All states</option>
 <optgroup label="Across revisions"><option value="reviewed">Ever reviewed</option><option value="rendered">Ever rendered</option><option value="grid">12 crops recorded</option><option value="issues">Defects on file</option></optgroup>
 <optgroup label="Current status"><option value="unseen">Unseen</option><option value="captured">Captured</option><option value="unverified">Unverified</option><option value="stale">Stale</option><option value="inspected">Inspected</option><option value="rework">Rework</option><option value="pass">Pass</option><option value="retained">Retained</option><option value="pending">Awaiting pass</option></optgroup>
+<optgroup label="Interiors"><option value="planned">Planned destination</option><option value="built">Built room</option><option value="matched">Matched features</option></optgroup>
 <optgroup label="Automated"><option value="measured">Measured</option><option value="flagged">Sightline flags</option></optgroup></select></label>
 <label>Sort by<select id="sort"><option value="completion">Completion · most first</option><option value="least">Completion · least first</option><option value="current">Current evidence first</option><option value="subject">Subject completion</option><option value="priority">Rework first</option><option value="latest">Recent activity</option><option value="reviews">Most reviews</option><option value="renders">Most renders</option><option value="crops">Most crops</option><option value="checks">Most checks</option><option value="cost">Highest triangle count</option><option value="name">Subject A–Z</option></select></label>
 <button id="reset" type="button">Reset</button>
@@ -100,6 +104,7 @@ article,.detail details{border-top:1px solid var(--line);padding-top:12px;margin
 <p id="empty" hidden>No linked views match. Clear a filter or reset the register.</p>
 <nav id="paging" aria-label="Result pages"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></nav>
 </section></main>
+<script src="available.js"></script>
 <script type="module">
 const $=id=>document.getElementById(id);
 const node=(tag,text,cls)=>{
@@ -123,13 +128,13 @@ let subject=params.get('subject'),view=params.get('view'),open=params.get('open'
 const size=36;
 const body=document.querySelector('tbody');
 const states={
- unseen:'Render this view',captured:'Review the render',unverified:'Verify earlier view',stale:'Render again',rework:'Resolve defects',inspected:'Finish evidence',pass:'Verified'
+ planned:'Build room',unseen:'Render this view',captured:'Review the render',unverified:'Verify earlier view',stale:'Render again',rework:'Resolve defects',inspected:'Finish evidence',pass:'Verified'
 };
 const reviewed=r=>['pass','inspected','rework'].includes(r.status);
 const measured=r=>Number(!!r.sight)+Number(!!r.cost);
-const stage=r=>r.status==='pass'?7:reviewed(r)?6:r.inspections?5:r.status==='captured'?4:r.renders?3:measured(r);
+const stage=r=>r.status==='planned'?-1:r.status==='pass'?7:reviewed(r)?6:r.inspections?5:r.status==='captured'?4:r.renders?3:measured(r);
 const recent=(a,b)=>b.activity.localeCompare(a.activity);
-const completion=(a,b)=>stage(b)-stage(a)||b.grid+b.checks-a.grid-a.checks||b.bestNotes-a.bestNotes||b.retests-a.retests||b.inspections-a.inspections||b.renders-a.renders||recent(a,b);
+const completion=(a,b)=>stage(b)-stage(a)||b.grid+b.checks-a.grid-a.checks||b.bestNotes-a.bestNotes||b.retests-a.retests||b.inspections-a.inspections||b.tileCount-a.tileCount||b.renders-a.renders||recent(a,b);
 const current=r=>r.status==='pass'?3:reviewed(r)?2:r.status==='captured'?1:0;
 const priority=r=>r.status==='rework'?4:r.sight?.concerns?.length?3:r.defects.length?2:r.status==='pass'?0:1;
 const sorters={
@@ -138,22 +143,29 @@ const sorters={
  priority:(a,b)=>priority(b)-priority(a),latest:recent,reviews:(a,b)=>b.inspections-a.inspections,renders:(a,b)=>b.renders-a.renders,
  crops:(a,b)=>b.bestGrid-a.bestGrid,checks:(a,b)=>b.bestChecks-a.bestChecks,cost:(a,b)=>(b.cost?.combinedTris??-1)-(a.cost?.combinedTris??-1),name:sortName
 };
-const categories=new Set(['assembly','building','open space','route','skyline','vessel','view']);
+const categories=new Set(['assembly','building','interior','open space','route','skyline','vessel','view']);
 const rows=[];
 function index(items){
  for(const [key,item] of Object.entries(items)){
   const views=item.views,total=views.length;
+  if(!total&&item.kind==='interior'){
+   rows.push({item,key,name:item.subject,kind:item.kind,view:'Plan/'+item.subject,status:'planned',terms:normalize([key,pretty(item.programme),'planned'].join(' ')),
+    approvedShare:0,reviewedShare:0,renderedShare:0,grid:0,checks:0,bestGrid:0,bestChecks:0,bestNotes:0,retests:0,inspections:0,renders:0,activity:'',defects:[],tileCount:0});
+   continue;
+  }
   const approved=views.filter(v=>v.status==='pass').length,seen=views.filter(v=>v.inspections).length,rendered=views.filter(v=>v.renders).length;
   for(const v of views){
    const history=v.history||[],kind=item.kind;
    const bestGrid=v.bestGrid??Math.max(v.grid,v.priorGrid,...history.map(h=>h.cells));
    const bestNotes=Math.max(v.grid+v.checks,...history.map(h=>h.cells+Object.keys(h.checks||{}).length));
    const activity=[v.reviewTime||'',v.captureTime||''].sort().pop();
-   const terms=normalize([key,item.subject,kind,v.view,v.lastAttempt,v.status,pretty(item.programme),...(item.placements||[]).map(i=>'placement '+i),
+   const tiles=(item.comparisons||[]).flatMap(c=>Object.values(c.tiles).filter(t=>t.camera===v.camera));
+   const tileCount=tiles.filter(t=>t.status==='matched').length;
+   const terms=normalize([key,item.subject,kind,item.room,textureSource(v.settings),...(v.frames||[]).map(h=>textureSource(h.settings)),...tiles.flatMap(t=>[t.feature,t.note,...t.defects]),v.view,v.lastAttempt,v.status,pretty(item.programme),...(item.placements||[]).map(i=>'placement '+i),
     ...history.flatMap(h=>[h.path,h.reviewer,h.findings,...issueList(h.issues),...Object.values(h.grid||{}),...Object.values(h.checks||{})]),
     ...issueList(v.issues),...(v.sight?.concerns||[])].join(' '));
    rows.push({...v,history,key,item,name:item.subject,kind,total,approved,seen,rendered,approvedShare:approved/total,reviewedShare:seen/total,renderedShare:rendered/total,
-              bestGrid,bestChecks:v.bestChecks??v.checks,bestNotes,activity,terms,defects:issueList(v.issues)});
+              bestGrid,bestChecks:v.bestChecks??v.checks,bestNotes,activity,terms,tileCount,defects:[...issueList(v.issues),...tiles.flatMap(t=>t.defects)]});
   }
  }
  const kinds=[...new Set(rows.map(r=>r.kind))].sort(names.compare);
@@ -163,8 +175,17 @@ function index(items){
  for(const k of kinds.filter(k=>!categories.has(k)))group.append(new Option(k,k));
  $('kind').append(group);
 }
-function summary(t){
- const cams=[...new Map(rows.map(r=>[r.view,r])).values()];
+function summary(t,rooms){
+ if(rooms){
+  const bar=$('rooms');
+  bar.hidden=false;
+  bar.append(link('Interiors',{kind:'interior'}),link(rooms.built+' of '+rooms.destinations+' destinations built',{state:'built'}),
+   link(rooms.planned+' planned',{state:'planned'}),node('span',rooms.rendered+' of '+rooms.views+' cameras rendered'),
+   link(rooms.matched+' matched features',{state:'matched'}),node('span',(rooms.currentMatches||0)+' current matches · '+rooms.missing+' absent · '+rooms.unavailable+' without evidence'));
+  t.subjects+=rooms.destinations;t.views+=rooms.views;t.approved+=rooms.approved||0;t.inspections+=rooms.inspections||0;
+  for(const [state,count] of Object.entries(rooms.states))t.states[state]=(t.states[state]||0)+count;
+ }
+ const cams=[...new Map(rows.filter(r=>r.status!=='planned').map(r=>[r.view,r])).values()];
  const count=fn=>cams.filter(fn).length;
  const rendered=count(r=>r.renders),seen=count(r=>r.inspections),full=count(r=>r.bestGrid===12);
  const sight=count(r=>r.sight),cost=count(r=>r.cost);
@@ -186,6 +207,8 @@ function summary(t){
 function matches(r,state){
  switch(state){
   case '':return true;
+  case 'built':return !!r.item.shell;
+  case 'matched':return r.tileCount;
   case 'reviewed':return r.inspections>0;
   case 'rendered':return r.renders>0;
   case 'grid':return r.bestGrid===12;
@@ -269,9 +292,69 @@ function reviewLog(parent,r){
   parent.append(a);
  }
 }
+function textureSource(s){
+ return s?.clay?'Clay':s?.textureLimit?'Capped preview · '+s.textureLimit+' px':s?.textureLimit===0?'Native source':'';
+}
+function galleryLink(key){
+ const a=node('a','Full camera frame');
+ a.href='stills.html#view='+encodeURIComponent(key);
+ return a;
+}
+function roomEvidence(cell,r){
+ if(!r.frames)return;
+ if(r.frames.length){
+  const d=details(cell,counted(r.frames.length,'interior render')+' · capture history');
+  for(const h of [...r.frames].reverse()){
+   const a=node('article');
+   a.append(node('small',h.label+' · '+title(h.status)+' · '+date(h.captureTime)),node('p',h.reason),node('p','Image SHA-256 · '+h.image));
+   const s=h.settings;
+   frame(a,h.preview,'Room render '+h.label,[s.resolution+' px wide',s.spp&&s.spp+' samples',textureSource(s),s.graze&&'Grazing light '+s.graze].filter(Boolean).join(' · '));
+   if(h.gallery)a.append(galleryLink(h.gallery));
+   d.append(a);
+  }
+ }
+ for(const study of r.item.comparisons){
+  const a=node('article'),tiles=Object.values(study.tiles),n=tiles.filter(t=>t.camera===r.camera).length;
+  a.append(node('h3',study.label+' · '+n+' of 12 tiles from this camera'),
+   node('p','Study SHA-256 · '+study.study),node('p','Comparison SHA-256 · '+study.manifest));
+  const grid=node('div',null,'notes');
+  for(const [key,t] of Object.entries(study.tiles)){
+   const box=node('div');
+   box.append(node('small',key+' · '+t.status,t.status==='matched'?'':'rework'),node('b',t.feature));
+   if(t.camera){
+    if(r.item.views.some(v=>v.camera===t.camera))box.append(link(t.camera+' · '+(t.current?'Current':'Earlier'),{view:'Room/'+r.item.shell+'/'+t.camera}));
+    else box.append(node('p',t.camera+' · Earlier camera'));
+    if(textureSource(t))box.append(node('p',textureSource(t)));
+    if(/^room-tiles\/[a-f0-9]{64}\.png$/.test(t.path)){
+     const a=node('a'),img=node('img');a.href=t.path;img.src=t.path;img.alt='Open actual crop '+key+' · '+t.feature;img.loading='lazy';
+     img.onerror=()=>a.remove();a.append(img);box.append(a);
+    }
+   }
+   box.append(node('p',t.note));
+   for(const issue of t.defects)box.append(node('p',issue,'rework'));
+   if(t.image){
+    const d=details(box,'Crop evidence');
+    if(t.gallery)d.append(galleryLink(t.gallery));
+    d.append(node('p','Pixel bounds · '+t.bounds.join(', ')),node('p','Render SHA-256 · '+t.image),node('p','Tile SHA-256 · '+t.sha256));
+    for(const [k,v] of Object.entries(t.measurements))d.append(node('p',k+' · '+pretty(v)));
+   }
+   grid.append(box);
+  }
+  a.append(grid);cell.append(a);
+ }
+}
 function inspect(row,r){
  const tr=node('tr',null,'expand'),cell=tr.insertCell();cell.colSpan=7;cell.className='detail';
  const links=node('div',null,'links');
+ if(r.status==='planned'){
+  cell.append(link('Destination link',{subject:r.key}),node('h2',r.name),node('small','Interior plan · awaiting room and cameras'));
+  for(const [k,v] of Object.entries(r.item.programme))cell.append(node('p',title(k)+' · '+pretty(v)));
+  row.after(tr);return;
+ }
+ if(r.item.shell){
+  const a=node('a','Explore room in 3D');a.href='./#room/'+encodeURIComponent(r.item.shell)+'/'+encodeURIComponent(r.camera);
+  links.append(a);
+ }
  links.append(link('Camera link',{view:r.view}),link('All subject views',{subject:r.key}),link('This record',{subject:r.key,view:r.view}));
  const cols=node('div',null,'columns'),info=node('div'),render=node('div');
  info.append(node('small',r.kind+' · '+r.name),node('h2',r.view),
@@ -287,24 +370,25 @@ function inspect(row,r){
  render.append(node('p',r.lastAttempt||'No render recorded.'));
  if(r.captureTime){
   const s=r.settings;
-  render.append(node('p',[date(r.captureTime),s?.resolution&&s.resolution+' px wide',s?.spp&&s.spp+' samples',s?.clay&&'Clay',s?.neutral&&'Neutral'].filter(Boolean).join(' · ')));
+  render.append(node('p',[date(r.captureTime),s?.resolution&&s.resolution+' px wide',s?.spp&&s.spp+' samples',textureSource(s),s?.neutral&&'Neutral'].filter(Boolean).join(' · ')));
  }
- cols.append(info,render);cell.append(links,cols);reviewLog(cell,r);row.after(tr);
+ cols.append(info,render);cell.append(links,cols);reviewLog(cell,r);roomEvidence(cell,r);row.after(tr);
 }
 function addRow(r,expanded){
  const row=body.insertRow();row.className='row';
  const btn=node('button',null,'reveal'),label=node('span');
  const img=image(r.preview,'',true);if(img)btn.append(img);
- label.append(node('b',r.name),node('span',r.kind+' · '+r.view,'meta'));btn.append(label);
+ label.append(node('b',r.name),node('span',r.status==='planned'?'Interior · '+r.item.programme.use:r.kind+' · '+r.view,'meta'));btn.append(label);
  btn.setAttribute('aria-expanded',String(expanded));row.insertCell().append(btn);
  const evidence=row.insertCell();
- evidence.append(r.inspections?'Reviewed':r.renders?'Rendered':measured(r)?'Measured':'Scheduled');
- const meta=$('sort').value==='subject'?r.seen+'/'+r.total+' views reviewed':$('sort').value==='cost'&&r.cost?fmt(r.cost.combinedTris)+' triangles':
+ evidence.append(r.status==='planned'?'Awaiting room':r.inspections?'Reviewed':r.renders?'Rendered':measured(r)?'Measured':'Scheduled');
+ const meta=r.status==='planned'?'':r.tileCount?counted(r.tileCount,'matched feature'):$('sort').value==='subject'?r.seen+'/'+r.total+' views reviewed':$('sort').value==='cost'&&r.cost?fmt(r.cost.combinedTris)+' triangles':
   r.sight?.concerns.length?'Sightline flagged':r.defects.length?counted(r.defects.length,'defect')+' on file':r.retests?counted(r.retests,'retest'):
   measured(r)===2?'Sight + cost':r.sight?'Sightline':r.cost?'Cost estimate':'';
  if(meta)evidence.append(node('span',meta,'meta'));
+ if(r.frames&&textureSource(r.settings))evidence.append(node('span',textureSource(r.settings),'meta'));
  for(const [k,v] of [['Renders',r.renders],['Reviews',r.inspections],['Best crops',r.bestGrid+'/12'],['Best checks',r.bestChecks+'/12']]){
-  const td=row.insertCell();td.className='metric';td.dataset.label=k;td.textContent=v;
+  const td=row.insertCell();td.className='metric';td.dataset.label=k;td.textContent=r.status==='planned'?'—':v;
  }
  const status=row.insertCell();status.append(node('span',title(r.status),r.status),node('span',r.retained?'Retained':states[r.status],'meta'));
  function expand(){row.classList.add('selected');inspect(row,r);btn.setAttribute('aria-expanded','true')}
@@ -326,12 +410,13 @@ function draw(){
  all.sort((a,b)=>sorters[sort](a,b)||completion(a,b)||sortName(a,b));
  const pages=Math.max(1,Math.ceil(all.length/size));
  page=Math.min(page,pages);
- if(view&&!open&&all.length)open=all[0].key+'/'+view;
+ if(!open&&all.length&&(view||subject&&all[0].status==='planned'))open=all[0].key+'/'+all[0].view;
  const start=(page-1)*size;
  body.replaceChildren();
  for(const r of all.slice(start,start+size))addRow(r,open===r.key+'/'+r.view);
  $('filter').textContent=[subject,view].filter(Boolean).join(' · ');
- $('note').textContent=(all.length?fmt(start+1)+'–'+fmt(Math.min(start+size,all.length))+' of ':'')+fmt(all.length)+' linked views · '+fmt(new Set(all.map(r=>r.view)).size)+' cameras';
+ const linked=all.filter(r=>r.status!=='planned');
+ $('note').textContent=(all.length?fmt(start+1)+'–'+fmt(Math.min(start+size,all.length))+' of ':'')+counted(all.length,'record')+' · '+counted(new Set(linked.map(r=>r.view)).size,'camera')+(all.length>linked.length?' · '+fmt(all.length-linked.length)+' plans':'');
  $('empty').hidden=!!all.length;
  $('page').textContent='Page '+page+' of '+pages;
  $('prev').disabled=page<=1;$('next').disabled=page>=pages;
@@ -343,7 +428,17 @@ async function start(){
  const res=await fetch('scrutiny.json',{cache:'no-store'});
  if(!res.ok)throw new Error('Register '+res.status);
  const {totals,items}=await res.json();
- index(items);summary(totals);
+ let rooms;
+ if(window.available?.roomReviews){
+  try{
+   const res=await fetch('room-reviews.json',{cache:'no-store'});
+   if(!res.ok)throw new Error('Room register '+res.status);
+   const data=await res.json();rooms=data.totals;Object.assign(items,data.items);
+  }catch(error){
+   $('rooms').hidden=false;$('rooms').textContent='Interior records unavailable. Exterior register loaded.';
+  }
+ }
+ index(items);summary(totals,rooms);
  const form=document.querySelector('form');
  form.onsubmit=e=>{e.preventDefault();change()};
  for(const id of filters){

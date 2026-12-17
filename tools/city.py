@@ -56,20 +56,72 @@ def checkout(name,url,rev):
         run('git','checkout','--detach','FETCH_HEAD',where=path)
     if subprocess.check_output(['git','rev-parse','HEAD'],cwd=path,text=True).strip()!=rev:
         raise ValueError(f'Unexpected revision of {path}. Preserve it and provide the pinned dependency.')
+def new_site(args):
+    import tempfile
+    if not args.output or not args.input:
+        raise SystemExit('new-site requires --input PLAN and --output NEW_FOLDER')
+    destination=args.output.resolve()
+    if destination.exists():raise FileExistsError(destination)
+    if args.reference:
+        import reference
+        reference.verify(args.reference.resolve())
+    if args.walk and not os.environ.get('RECAST'):
+        checkout('recast','https://github.com/recastnavigation/recastnavigation.git','6dc1667f580357e8a2154c28b7867bea7e8ad3a7')
+    # Stage pure source only. No prepared plans, district geometry, world
+    # coordinates, survey, or prior city's textures are needed to make a mesh.
+    CACHE.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=WORK) as work:
+        stage=Path(work)
+        (stage/'src').mkdir()
+        (stage/'materials').mkdir()
+        for folder in FOLDERS:
+            for source in (ROOT/folder).iterdir():
+                if source.suffix not in ('.py','.cpp'):continue
+                dest=stage/'src'/source.name
+                if dest.exists():raise ValueError('duplicate source '+source.name)
+                shutil.copyfile(source,dest)
+        shutil.copyfile(args.scales or ROOT/'kits/materials/scales.json',stage/'materials/index.json')
+        flags=['--walk'] if args.walk else []
+        if args.interiors:flags+=['--interiors']
+        if args.reference:flags+=['--reference',str(args.reference.resolve())]
+        run(sys.executable,'src/settlement.py',str(args.input.resolve()),str(destination),*flags,where=stage)
 def run_task(args):
+    if args.task=='new-site':return new_site(args)
     prepare()
     if args.task=='prepare':return
-    if args.task=='plan':return plan(args.input)
+    if args.task=='plan':return plan(args.input or ROOT/'examples/trades.json')
     if args.task=='assets':return sources()
     if args.task in ('build','maps'):
-        for m in ('ancient','fibre','cobbles','exposure','glazier','heartwood','finish'):
+        for m in ('ancient','fibre','cobbles','exposure','glazier','heartwood','kiln','native_large','finish'):
             run(sys.executable,'src/'+m+'.py')
         if args.task=='maps':return
     if args.task in ('build','survey'):
         for m in ('build','surveycams','craftcams','quality','fit_test','recipes','verify_recipes'):
             run(sys.executable,'src/'+m+'.py')
         shutil.copyfile(OUT/'survey/views.json',OUT/'atlas/views.json')
+        run(sys.executable,'src/finish.py')
+        run(sys.executable,'src/native_maps.py')
         run(sys.executable,'src/viewer_manifest.py')
+    if args.task=='interiors':
+        checkout('recast','https://github.com/recastnavigation/recastnavigation.git','6dc1667f580357e8a2154c28b7867bea7e8ad3a7')
+        run(sys.executable,'src/interiors.py')
+        folder=OUT/'atlas/rooms'
+        import tempfile
+        with tempfile.TemporaryDirectory(dir=CACHE) as td:
+            stage=Path(td)/'rooms'
+            run(sys.executable,'src/roomset.py',str(stage))
+            run(sys.executable,'src/roomcheck.py',str(stage),'--out','Review/roomcheck','--strict')
+            previous=None
+            if folder.exists():
+                run(sys.executable,'src/room_review.py')
+                previous=Path(tempfile.mkdtemp(prefix='previous-',dir=CACHE))/'rooms'
+                folder.rename(previous)
+            try:stage.rename(folder)
+            except Exception:
+                if previous:previous.rename(folder)
+                raise
+            run(sys.executable,'src/room_review.py')
+            run(sys.executable,'src/viewer_manifest.py')
     if args.task=='review':
         checkout('recast','https://github.com/recastnavigation/recastnavigation.git','6dc1667f580357e8a2154c28b7867bea7e8ad3a7')
         run('bash','src/recast.sh')
@@ -82,6 +134,11 @@ def run_task(args):
         run('bash','src/transfer.sh')
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('task',choices=['prepare','plan','assets','maps','build','survey','review','transfer'])
-    cli.add_argument('--input',type=Path,default=ROOT/'examples/trades.json')
+    cli.add_argument('task',choices=['prepare','plan','new-site','assets','maps','build','survey','interiors','review','transfer'])
+    cli.add_argument('--input',type=Path)
+    cli.add_argument('--output',type=Path)
+    cli.add_argument('--reference',type=Path)
+    cli.add_argument('--scales',type=Path)
+    cli.add_argument('--walk',action='store_true')
+    cli.add_argument('--interiors',action='store_true')
     run_task(cli.parse_args())

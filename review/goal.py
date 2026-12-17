@@ -3,6 +3,7 @@ from pathlib import Path
 import hashlib,json,subprocess,time,sys
 root=Path(__file__).resolve().parents[1]
 criteria={
+ 'package':'rebuild from a clean checkout using independent artwork, map and prose inputs, with no Gideon plan or baked city dependency, test variation, access, materials, inspection and transfer',
  'survey':'versioned city and interior data, stable interactions and tested agent queries',
  'services':'project taxonomy reconciled, swappable boards and double-sided badges, paired placement and visibility verified in game',
  'blocks':'each urban block, frontage transition, turn, rear court, curtain and hillside junction measured and compared at street and roof level',

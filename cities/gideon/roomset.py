@@ -17,6 +17,7 @@ import numpy as np
 from fabric import Fabric, frame
 from streets import leaf
 from boats import hatch
+from joinery import casement
 
 ROOT=Path(__file__).resolve().parents[1]
 def read(path):return json.loads(Path(path).read_text())
@@ -30,7 +31,7 @@ def valid(name):
 VIEWS={
  'Shopfloor':{
   'Sales':[[.381,-2.534,1.617],[-1.161,.833,1.397],17],
-  'Merchant':[[-1.04,-2.53,1.53],[-1.387,2.05,1.397],20],
+  'Merchant':[[-.2,-2.567,1.53],[-1.694,1.2,1.397],18],
   'Hearth':[[-.34,-2.17,1.64],[-2.65,.494,1.56],23],
   'Stair':[[-1.57,-1.779,1.58],[1.609,.159,1.986],21],
   'Loft':[[2.742,-2.137,5.02],[-1.044,.4,4.71],23],
@@ -58,11 +59,11 @@ def lights(op,city):
   for role,u,v,w,b in city['pieces'][k]['sockets']:
    if role not in ('light','daylight','well'):continue
    X,Y,Z=frame(a)@[u,v,w]+[x,y,z]
-   if op=='shopfloor' and role=='daylight':
+   if op in ('shopfloor','homestead') and role=='daylight':
     lamp([X,Y,Z],[.98,.885,.734] if Y<0 else [.79,.872,1],110 if Y<0 else 62,
          1.11,sizeY=1.386,direction=[-math.sin(a+b),math.cos(a+b),-.35])
    elif op=='gaol' and role=='well':lamp([X,Y,Z],[.465,.718,1],75,.4)
-   elif op=='gaol' and role=='light':lamp([X,Y,Z],[1,.52,.225],43,.16)
+   elif op=='gaol':continue
    elif op=='hold':
     daylight=role=='daylight'
     lamp([X,Y,Z-.171],[.75,.85,1] if daylight else [1,.53,.252],7 if daylight else 56,.26)
@@ -73,13 +74,18 @@ def lights(op,city):
   lamp([0,1.27 if cabin else 0,1.525],[.77,.86,1],54,.735)
  return lights
 
-def bake(directory,lib,layout,meta):
+def bake(directory,lib,layout,meta,*,interior=True):
  atlas=directory/'atlas';atlas.mkdir(parents=True)
  pieces={};used=set();counts=[]
  for level in (0,1):
   with (atlas/f'city{level}.bin').open('wb') as out:
    for key in dict.fromkeys(r[0] for r in layout):
     f=Fabric(key,level);lib[key](f)
+    # Interior clay cuts are individual solids, never a corrugated roof field.
+    for old,new in (('clay','fired'),('umber','smoked')) if interior else ():
+     if old in f.faces:
+      if new not in meta:raise ValueError('Run src/kiln.py before rooms')
+      f.faces[new].extend(f.faces.pop(old))
     info=pieces.setdefault(key,dict(hulls=f.hulls,sockets=f.sockets))
     parts=info[str(level)]=[]
     for m,v in f.pack(meta).items():
@@ -101,7 +107,24 @@ def exterior(source,room):
  links={f'{host}/{role}.{n}':p for n,p in enumerate(matches,1)}
  check(slot in links,'unknown exterior slot',slot)
  i,r=links[slot]
- return dict(slot=slot,exteriorOrdinal=i,exteriorPose=r[1:5])
+ galleries=[]
+ hosts=room.get('galleryHosts',[host])
+ check(len(hosts)==len(set(hosts)),host,'duplicate gallery host')
+ available=[]
+ for owner in hosts:
+  group=[(j,p) for j,p in enumerate(source['layout']) if p[0]=='Casement' and p[5]==owner]
+  if 'galleryHosts' in room:check(group,owner,'unknown gallery host')
+  available.extend((j,p,f'{owner}/gallery.{number}') for number,(j,p) in enumerate(group,1))
+ for n,(key,*pose) in enumerate(room.get('parts',[]),2):
+  if key!='Casement':continue
+  check(len(galleries)<len(available),host,'missing exterior gallery')
+  j,p,link=available[len(galleries)]
+  galleries.append(dict(slot=link,ordinal=n,transform=pose,exteriorOrdinal=j,exteriorPose=p[1:5]))
+  if room.get('matchExteriorScale'):galleries[-1]['scale']=p[6:9]
+ check(len(galleries)==len(available),host,'unpaired gallery')
+ result=dict(slot=slot,exteriorOrdinal=i,exteriorPose=r[1:5],galleries=galleries)
+ if room.get('matchExteriorScale'):result['doorScale']=r[6:9]
+ return result
 
 def export(directory,out,record):
  # The SSE writer emits local references in survey/placements.json. Keep all
@@ -114,7 +137,7 @@ def export(directory,out,record):
   subprocess.run([sys.executable,str(ROOT/'src/export.py')],cwd=out,env=env,check=True)
  finally:(out/'atlas').unlink()
  refs=read(out/'survey/placements.json')
- check([i for i,p in enumerate(refs) if p['type']=='DOOR']==[1],record['shell'],'missing separate entrance')
+ check([i for i,p in enumerate(refs) if p['type']=='DOOR']==[1,*[g['ordinal'] for g in record['galleries']]],record['shell'],'missing separate entrance')
  write(out/'room.json',record)
 
 def enclosure(directory,record,city):
@@ -124,9 +147,9 @@ def enclosure(directory,record,city):
  from embreex.mesh_construction import TriangleMesh
  src=np.memmap(directory/'atlas/city0.bin',mode='r',dtype='<f4').reshape(-1,8)
  scene=EmbreeScene();keep=[]
- for k,x,y,z,a,*_ in city['layout']:
+ for k,x,y,z,a,g,*scale in city['layout']:
   groups=city['pieces'][k]['0']
-  v=np.concatenate([src[i//32:i//32+n,:3] for m,i,n in groups])@frame(a).T+[x,y,z]
+  v=np.concatenate([src[i//32:i//32+n,:3] for m,i,n in groups])@(np.diag(scale)@frame(a).T)+[x,y,z]
   keep.append(TriangleMesh(scene,np.ascontiguousarray(v.reshape(-1,3,3),dtype='f')))
  n=16384;i=np.arange(n);z=1-(i+.5)*2/n
  r=np.sqrt(1-z*z);theta=i*np.pi*(3-np.sqrt(5))
@@ -146,20 +169,26 @@ def rooms(source=None,lib=None,only=None):
  """Resolve the active room operators against the exterior, without baking."""
  if source is None:source=read('atlas/city.json')
  if lib is None:lib={}
- lib.update(Leaf=leaf,Hatch=hatch);jobs={}
+ lib.update(Leaf=leaf,Hatch=hatch,Casement=casement);jobs={}
  operators=['shopfloor','hold','undercroft']
- if (ROOT/'src/gaol.py').is_file():operators.append('gaol')
+ for op in ('gaol','tribunal','reedrooms','homestead','baths','smithy','residence','sanctuary','workshops','jail'):
+  if (ROOT/'src'/f'{op}.py').is_file():operators.append(op)
  for op in operators:
   mod=importlib.import_module(op)
-  mod.register(lib)
+  registry={}
+  mod.register(registry)
+  conflicts=set(registry)&set(lib)
+  check(all(registry[k] is lib[k] for k in conflicts),op,'duplicate mesh keys',sorted(conflicts))
+  lib.update(registry)
   for name,room in mod.rooms().items():
    key=valid(room['shell'])
    if only and key not in only:continue
-   check(name not in jobs and key in lib and key not in [r['shell'] for r in jobs.values()],key,'invalid shell')
+   check(name not in jobs and key in registry and key not in [r['shell'] for r in jobs.values()],key,'invalid shell')
    check(room['door'] in ('Leaf','Hatch') and all(len(room[k])==4 for k in ('arrival','transform')),key,'invalid door')
    entry=exterior(source,room);slot=entry['slot']
    check(slot not in [r['slot'] for r in jobs.values()],key,'duplicate destination',slot)
    job={**room,**entry,'name':name,'operator':op,'views':views(mod,room)}
+   if op=='undercroft' and hasattr(mod,'paths'):job['routes']=dict(mod.paths())
    jobs[name]=job
  check(jobs and (not only or set(only)=={j['shell'] for j in jobs.values()}),'unknown shell',only)
  return jobs
@@ -181,7 +210,10 @@ def run(output,game=None,only=None):
   check(not slots or record['slot'] in slots,shell,'not an enclosed destination',record['slot'])
   record['brief']=slots.get(record['slot'])
   rows=[[shell,0,0,0,0],[record['door'],*record['transform']],*record.get('parts',[])]
-  layout=[[k,x,y,z,a,name,1,1,1] for k,x,y,z,a in rows]
+  layout=[[valid(k),x,y,z,a,name,1,1,1] for k,x,y,z,a in rows]
+  if record.get('matchExteriorScale'):
+   layout[1][6:]=record['doorScale']
+   for gallery in record['galleries']:layout[gallery['ordinal']][6:]=gallery['scale']
   city,counts=bake(directory,lib,layout,meta)
   sockets=city['pieces'][shell]['sockets']
   for role,pose in [(('exit','trap') if record['door']=='Hatch' else ('entry','load'), 'transform'),
@@ -191,9 +223,12 @@ def run(output,game=None,only=None):
     check(any(np.allclose(v,record[pose],rtol=0,atol=.0001) for v in candidates),shell,pose,'socket mismatch',candidates)
   record['enclosure']=enclosure(directory,record,city)
   op=record['operator']
-  record.setdefault('lights',lights(op,city))
-  record.setdefault('exposure',{'hold':1.32,'shopfloor':1.22}.get(op,1.13))
+  if 'lights' not in record:record['lights']=lights(op,city)
+  record.setdefault('exposure',{'hold':1.32,'shopfloor':1.22,'homestead':1.22}.get(op,1.13))
   check(record['lights'],shell,'no room lighting')
+  for lamp in record['lights']:
+   check(len(lamp['position'])==len(lamp['color'])==3 and lamp['watts']>0 and lamp['size']>0,shell,'invalid lamp')
+   if 'direction' in lamp:check(len(lamp['direction'])==3 and np.linalg.norm(lamp['direction'])>0 and lamp['sizeY']>0,shell,'invalid window light')
   record.update(triangles=counts,boxes=sum(len(city['pieces'][row[0]]['hulls']) for row in layout))
   digest=hashlib.sha256()
   for filename in ('city.json','city0.bin','city1.bin'):
