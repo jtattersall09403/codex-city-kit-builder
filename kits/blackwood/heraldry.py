@@ -91,15 +91,23 @@ def boss(f,x,y,z,r,metal='bronze'):
  # Peen a cut rivet into a raised square rose. The head grows from the
  # sunk shoulder and narrows to an off-centre struck flat.
  with f.at(x,y,z,axes=np.array([[1,0,0],[0,0,-1],[0,1,0]])):
+  def cut(a):
+   w=1+.115*cos(4*a)+.027*sin(3*a+4*x)+.022*cos(7*a+3*z)
+   return r*w*cos(a),r*w*sin(a)
+  count=8 if f.lod else 256
+  section=[cut(j*tau/count+.132+.28*x+.23*z) for j in range(count)]
+  if not f.lod:
+   # The corners turn faster than the die flats. Price the largest ring
+   # once, then use matching stations down to the narrower struck crown.
+   from polish import die_outline
+   section=die_outline(section,.00028/1.12)
   rings=[]
   for h,w in ([(-.16,1.09),(.57,.75)] if f.lod else [(-.16,1.09),(.13,1.12),(.25,1.01),(.59,.79),(.85,.27)]):
-   section=[]
-   for j in range(8 if f.lod else 16):
-    a=j*tau/(8 if f.lod else 16)+.132+.28*x+.23*z
-    d=r*w*(1+.115*cos(4*a)+.027*sin(3*a+4*x)+.022*cos(7*a+3*z))
-    section.append((d*cos(a)+r*.084*h,d*sin(a),r*h))
-   rings.append(section)
+   rings.append([(u*w+r*.084*h,v*w,r*h) for u,v in section])
   f.loft(metal,rings,cap=False)
+  if not f.lod:
+   for p,q in zip(rings[0],rings[0][1:]+rings[0][:1]):
+    f.face(metal,[q,p,(0,0,-.16*r)])
   for p,q in zip(rings[-1],rings[-1][1:]+rings[-1][:1]):
    f.face(metal,[p,q,(.102*r,0,r*(.61 if f.lod else .926))])
 def emblem(f,name):

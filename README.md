@@ -1,5 +1,6 @@
 # City Kit Builder
 Read [the three levels of responsibility](AGENTS.md) before starting work. Keep physical materials, kit assembly and individual places independently reusable.
+Track [work by level](cities/gideon/work.json) and [understand the verification rules](docs/register.md#work-by-level). See the [build 133 high view](viewer/web/Estuary.jpg).
 Consult [finishes and dirt controls](docs/finishes.md) for the oak options, material and locale presets, game export, and seam checks.
 
 

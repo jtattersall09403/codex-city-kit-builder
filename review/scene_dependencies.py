@@ -20,6 +20,10 @@ else:
     import dependencies
 
 METHOD='camera-groups-v1'
+# New room receipts record only active render dependencies. Never infer
+# missing hashes from an older capture or change its comparison method.
+ROOM_METHOD='room-groups-v2'
+
 
 
 def digest(obj):
@@ -95,7 +99,8 @@ class Inputs:
         self.source=Path(source)
         self.materials=Path(materials)
         self.cache={}
-        self.soil=None
+        self.soil=self.room_soil=None
+        self.room_finish=None
         self.finish,self.profiles=dependencies.finish_inputs(script_path(self.source,'finish.py'),stable=True)
 
     def file(self,path,required=True):
@@ -109,14 +114,19 @@ class Inputs:
             self.cache[path]=value
         return self.cache[path]
 
-    def surface(self,name):
+    def room_inputs(self):
+        if self.room_finish is None:
+            self.room_finish=dependencies.finish_inputs(script_path(self.source,'finish.py'),stable=True,room=True)
+        return self.room_finish
+
+    def surface(self,name,*,active=False):
         if not re.fullmatch(r'[\w-]+',name):raise ValueError('Invalid material name')
         if self.finish is None:raise FileNotFoundError(script_path(self.source,'finish.py'))
         files=[self.file(self.materials/(name+s+'.png'),s!='_r') for s in ('','_n','_r')]
         if name=='silt':files.append(self.file(self.materials/'earth.png'))
-        return digest([self.profiles.get(name),files])
+        return digest([(self.room_inputs()[1] if active else self.profiles).get(name),files])
 
-    def renderer(self,room,settings,mode='full'):
+    def renderer(self,room,settings,mode='full',*,active=False):
         path=script_path(self.source,'roomview.py' if room else 'render.py')
         script=self.file(path)
         if mode=='active':
@@ -127,7 +137,7 @@ class Inputs:
             script=prior_renderer(script,settings)
             if not script:return None
         result=[script]
-        if not settings.get('grey'):result.append(self.finish)
+        if not settings.get('grey'):result.append(self.room_inputs()[0] if active else self.finish)
         if not settings.get('raw'):
             result.extend(self.file(script_path(self.source,script)) for script in ('film.py','filter.py'))
         if not room:
@@ -208,9 +218,10 @@ class Scene:
         self.levels={}
         self.minimum={}
 
-    def groups(self,level):
+    def groups(self,level,*,clay=False):
         if level not in (0,1):raise ValueError('Unknown mesh level')
-        if level not in self.levels:
+        cache_key=level,clay
+        if cache_key not in self.levels:
             ranges={};groups=[]
             with (self.atlas/f'city{level}.bin').open('rb') as stream:
                 for name,x,y,z,angle,section,sx,sy,sz in self.city['layout']:
@@ -221,17 +232,27 @@ class Scene:
                             stream.seek(offset)
                             raw=stream.read(n*32)
                             if len(raw)!=n*32:raise ValueError('Incomplete triangle range')
-                            ranges[offset,n]=extent(raw),hashlib.sha256(raw).hexdigest()
+                            if clay:
+                                # The single clay BSDF reads position and normal only.
+                                try:
+                                    import numpy as np
+                                except ImportError:
+                                    physical=b''.join(raw[i:i+24] for i in range(0,len(raw),32))
+                                else:
+                                    physical=np.frombuffer(raw,dtype='u1').reshape(-1,32)[:,:24].tobytes()
+                            else:physical=raw
+                            ranges[offset,n]=extent(raw),hashlib.sha256(physical).hexdigest()
                         box,sha=ranges[offset,n]
                         self.minimum[level,name]=min(self.minimum.get((level,name),math.inf),box[0][2])
                         # Offsets and labels are storage details. Hash the selected
                         # bytes, material assignment and placement in world space.
                         groups.append((transformed(box,transform),name,mat,digest([name,transform,mat,n,sha]),section))
-            self.levels[level]=groups
-        return self.levels[level]
+            self.levels[cache_key]=groups
+        return self.levels[cache_key]
 
-    def selected(self,pose,settings):
-        groups=self.groups(settings.get('level',0))
+    def selected(self,pose,settings,*,active=False):
+        clay=active and settings.get('grey',False)
+        groups=self.groups(settings.get('level',0),clay=clay)
         grey=settings.get('grey',False)
         sees=frustum(pose,settings.get('aspect',4/3),300 if self.room else 4300)
         receivers=[box for box,*_ in groups if sees(box)]
@@ -260,7 +281,8 @@ class Scene:
             if not sees(tuple(zip(*extent))):continue
             nearby=[box for box in receivers if gap2(box,(point,point))<=reach*reach]
             if not nearby:continue
-            lamps.append(digest(light))
+            # In clay mode roomview uses white light, including windows.
+            lamps.append(digest({**light,'color':[1,1,1]} if clay else light))
             size=max(light.get('size',.26),light.get('sizeY',0))
             cones.append((point,reach,size))
         direction=(-.81,.26,.658) if grey else (.58,.76,1.12)
@@ -296,11 +318,14 @@ class Scene:
                 or inspection_hit(g[0]) or blocker(g[0])]
         return chosen,sorted(lamps)
 
-    def deposits(self,chosen,settings):
+    def deposits(self,chosen,settings,*,active=False):
         force=(settings.get('soil') or {}).get('force')
         if settings.get('grey') or settings.get('clay') or force=='clean':return {}
-        if self.inputs.soil is None:self.inputs.soil=dependencies.Soil(self.inputs.source)
-        recipe=self.inputs.soil
+        slot='room_soil' if active else 'soil'
+        recipe=getattr(self.inputs,slot)
+        if recipe is None:
+            recipe=dependencies.Soil(self.inputs.source,room=active)
+            setattr(self.inputs,slot,recipe)
         room=self.room.get('shell') if self.room else None
         level=settings.get('level',0)
         by_material={}
@@ -313,26 +338,29 @@ class Scene:
             by_material.setdefault(mat,[]).append([group,recipe.profiles[preset],response])
         return {m:digest(sorted(rows)) for m,rows in by_material.items()}
 
-    def receipt(self,pose,settings):
-        chosen,lamps=self.selected(pose,settings)
-        materials={} if settings.get('grey') else {m:self.inputs.surface(m) for m in sorted({g[2] for g in chosen})}
+    def receipt(self,pose,settings,*,legacy=False):
+        active=bool(self.room) and not legacy
+        chosen,lamps=self.selected(pose,settings,active=active)
+        materials={} if settings.get('grey') else {m:self.inputs.surface(m,active=active) for m in sorted({g[2] for g in chosen})}
         lights=[lamps]
         if self.room:
             lights.extend([self.room['exposure'],self.room['operator']])
-        proof=dict(method=METHOD,pose=digest(pose),settings=settings,
+        proof=dict(method=ROOM_METHOD if active else METHOD,pose=digest(pose),settings=settings,
                     geometry=digest(sorted(g[3] for g in chosen)),groups=len(chosen),
                     pieces=sorted({g[1] for g in chosen}),materials=materials,lighting=digest(lights),
-                    renderer=self.inputs.renderer(self.room,settings))
-        if self.room:proof['roomProgram']=self.inputs.renderer(self.room,settings,'active')
-        soil=self.deposits(chosen,settings)
+                    renderer=self.inputs.renderer(self.room,settings,active=active))
+        if self.room:proof['roomProgram']=self.inputs.renderer(self.room,settings,'active',active=active)
+        soil=self.deposits(chosen,settings,active=active)
         if soil:proof['soil']=soil
         return proof
 
 
 def compare(scene,pose,old):
-    if not isinstance(old,dict) or old.get('method')!=METHOD:return 'unverified','No comparable source receipt'
+    allowed=(METHOD,ROOM_METHOD) if scene.room else (METHOD,)
+    if not isinstance(old,dict) or old.get('method') not in allowed:return 'unverified','No comparable source receipt'
     try:
-        current=scene.receipt(pose,old['settings'])
+        active=old['method']==ROOM_METHOD
+        current=scene.receipt(pose,old['settings'],legacy=not active)
     except (KeyError,TypeError,ValueError,OSError,ZeroDivisionError,OverflowError):
         return 'unverified','Source inputs missing or unreadable'
     for field,reason in [('pose','Camera pose'),('geometry','Mesh ranges, placement or shadow blockers'),
@@ -348,7 +376,7 @@ def compare(scene,pose,old):
         if old[field]==current[field]:continue
         if field=='renderer' and scene.room and old.get('renderer'):
             if old.get('roomProgram')==current['roomProgram']:continue
-            if old['renderer']==scene.inputs.renderer(scene.room,old['settings'],'prior'):
+            if old['renderer']==scene.inputs.renderer(scene.room,old['settings'],'prior',active=active):
                 continue
         if field=='materials' and isinstance(old[field],dict):
             names=sorted(k for k in old[field].keys()|current[field].keys()

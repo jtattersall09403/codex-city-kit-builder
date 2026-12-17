@@ -1,0 +1,1580 @@
+{
+ "schema": 1,
+ "levels": {
+  "1": "Physical materials and pieces",
+  "2": "Modular kits",
+  "3": "Gideon and its sites"
+ },
+ "items": [
+  {
+   "id": "L1-01",
+   "level": 1,
+   "status": "active",
+   "title": "Trace exposed defects to shared constructors",
+   "area": "All stock",
+   "finding": "A warning may describe a buried bearing, a hard cut or a visible fault.",
+   "next": "Match first hits and measured edge witnesses to operation families. Group repeated uses and retain unmatched cases.",
+   "accept": "All placed details have traceable stock, measurements and a disposition for exposed warnings.",
+   "requires": [],
+   "tested": true,
+   "evidence": [
+    "FishBed matched all 494,508 sampled pixels in the full and cropped assemblies.",
+    "Eight tracing trials preserved geometry, sockets, hulls and random state.",
+    "The 54.71 m² shop floor warning was bedding under tiles. The largest visible core through mortar was seven pixels across."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#FishBed"
+    },
+    {
+     "label": "Material register",
+     "href": "materials.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L1-02",
+   "level": 1,
+   "status": "active",
+   "title": "Finish projecting stone, returns and lintels",
+   "area": "Masonry",
+   "finding": "A broad facet sits under the Company window cap. The first cut leaves an angular upper edge.",
+   "next": "Inspect the second profile and adjoining jamb in grey and colour. Set a cost limit using the full street.",
+   "accept": "No broad diagonal flash or stretched grain at the underside. Keep sign pads and bearings seated at both detail levels.",
+   "requires": [],
+   "tested": true,
+   "evidence": [
+    "First cap trial reduced longest sampled edge from 191 to 53 mm. Six original caps reproduced exactly."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#ReverseBlade"
+    },
+    {
+     "label": "Material register",
+     "href": "materials.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L1-03",
+   "level": 1,
+   "status": "active",
+   "title": "Break up pins and peened studs",
+   "area": "Metal",
+   "finding": "The shoulder rolls into the shaft now. A diagonal highlight remains across the pressed rose.",
+   "next": "Correct normals or the die profile and check the back seat, bell, bracket and mooring ring.",
+   "accept": "No diagonal seam under moving light. Closed stock, stable sockets and measured near and far cost.",
+   "requires": [],
+   "tested": true,
+   "evidence": [
+    "Die error fell from 1.64 to 0.286 mm over 442 profiles."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#BadgeSail"
+    },
+    {
+     "label": "Material register",
+     "href": "materials.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L1-04",
+   "level": 1,
+   "status": "retest",
+   "title": "Check continuous timber knees",
+   "area": "Wood",
+   "finding": "A tiny shoulder collapses when welded at inspection precision. Five fitted rooms shared it.",
+   "next": "Inspect newly packed knees from both sides, at arm’s length and through the distant transition.",
+   "accept": "No degenerate shoulder, no internal cuts, unchanged support and verified close and distant silhouettes.",
+   "requires": [],
+   "tested": true,
+   "evidence": [
+    "Rebuilt five houses and the ring. All six passed route checks and 37 reserved volumes.",
+    "Current grain measurements show zero degenerate faces among all placed near-detail models. Close views still required."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#room/Home21/Loft"
+    },
+    {
+     "label": "Material register",
+     "href": "materials.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L1-05",
+   "level": 1,
+   "status": "active",
+   "title": "Work broad board edges and end grain",
+   "area": "Wood",
+   "finding": "A long counter edge catches an even highlight. Broad timber still needs across-grain relief.",
+   "next": "Test fitted boards with separate lips, cupping, wear and coherent crosscuts. Apply to rails, worktops, posts and flooring.",
+   "accept": "Check hand height, low angle and moving highlights in grey and paint. Preserve bearing planes and collision.",
+   "requires": [],
+   "tested": true,
+   "evidence": [
+    "SmithyShop133 comparison D3 shows the uninterrupted counter edge."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#room/SmithyShop/Shop"
+    },
+    {
+     "label": "Material register",
+     "href": "materials.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L1-06",
+   "level": 1,
+   "status": "retest",
+   "title": "Calibrate warm and grey wood",
+   "area": "Wood",
+   "finding": "Warm oak is the ordinary finish. Silvering is limited to the exposed davit and sister pile.",
+   "next": "Check end-grain orientation, density, tone and local dirt in context and at distance.",
+   "accept": "Warm stock remains default. Only deliberately selected end cuts turn grey. No sheen or blurred grain through compressed mips.",
+   "requires": [],
+   "tested": true,
+   "evidence": [
+    "Finish selection tests cover ordinary oak, silvered stock and independent crosscuts."
+   ],
+   "links": [
+    {
+     "label": "Material register",
+     "href": "materials.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L1-07",
+   "level": 1,
+   "status": "active",
+   "title": "Bed iron fittings in graded stone",
+   "area": "Ground contact",
+   "finding": "Fish court has a sawtooth lip and a pale bank under the drain.",
+   "next": "Check revised earth skirt and damp seam across the five compact fittings, including steep grade.",
+   "accept": "A continuous buried seat, no floating edge and no projecting trip lip above the fitting allowance.",
+   "requires": [],
+   "tested": true,
+   "evidence": [
+    "113 contact probes across the compact fixtures. New skirt still needs matched visual retest."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#FishBed"
+    },
+    {
+     "label": "Material register",
+     "href": "materials.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L1-08",
+   "level": 1,
+   "status": "retest",
+   "title": "Vary kerb and channel stone",
+   "area": "Street stone",
+   "finding": "The former gutter was a single unbroken strip. The replacement has mitred cuts and hollowed setts.",
+   "next": "Inspect turns and extruded end cuts in an assembled street. Trace contact shadow and the highest step.",
+   "accept": "No holes, reversed stones or identical pitches. Clear nearby fittings and check every turn against collision.",
+   "requires": [],
+   "tested": true,
+   "evidence": [
+    "8,429 stone advances checked. 125 fixtures clear. 2,100 support transforms unchanged."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#Boot"
+    },
+    {
+     "label": "Material register",
+     "href": "materials.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L1-09",
+   "level": 1,
+   "status": "retest",
+   "title": "Separate wet crowns from drained paving",
+   "area": "Surface finish",
+   "finding": "Road and walk gave nearly the same matte response.",
+   "next": "Check the wet film after packing and under alternate sky and lamp conditions.",
+   "accept": "Broken highlights follow actual reflections. Joints and raised walks drain. No game shader glare.",
+   "requires": [],
+   "tested": true,
+   "evidence": [
+    "Fixed-camera road p99 rose from 105 to 138 with median 61 to 64. Two 4K roughness maps rebaked."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#Footway"
+    },
+    {
+     "label": "Material register",
+     "href": "materials.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L1-10",
+   "level": 1,
+   "status": "active",
+   "title": "Fit individual fired tiles and flags",
+   "area": "Floors",
+   "finding": "Smithy tiles have nearly identical joints and an unnaturally clean aisle.",
+   "next": "Carry settled flags into tiled fields with staggered margins, local wear and chipped clay edges.",
+   "accept": "Preserve pads, drains and level walking support. Check low and grazing views at transitions.",
+   "requires": [],
+   "tested": true,
+   "evidence": [
+    "SmithyShop133 A3 to C3 showed the rigid shoulder. Splayed return tests already cover houses and baths."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#room/SmithyShop/Hot"
+    },
+    {
+     "label": "Material register",
+     "href": "materials.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L1-11",
+   "level": 1,
+   "status": "retest",
+   "title": "Separate dirt from wear and moisture",
+   "area": "All materials",
+   "finding": "Local soot, wash lines, paving fields and locale presets are available.",
+   "next": "Compare off, authored and strong settings under identical light on each material and check overlapping marks.",
+   "accept": "No seams or double deposits. Verify exported colour data, glass exclusions and lumen-independent controls.",
+   "requires": [],
+   "tested": true,
+   "evidence": [
+    "44 responses and 61 room shells resolved. Seam and source tests passed."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#IronBed"
+    },
+    {
+     "label": "Material register",
+     "href": "materials.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L1-12",
+   "level": 1,
+   "status": "active",
+   "title": "Check paint, UVs, mipmaps and normal detail",
+   "area": "All materials",
+   "finding": "Native resolution alone cannot establish detail at arm’s length.",
+   "next": "Check the WatchCellar votive mounting at Niche for 2x stretch. Compare texture streaming and grazing surfaces against native maps.",
+   "accept": "Inspect all source channels, browser copies and game mips. Repair stretched charts and verify at several distances.",
+   "requires": [],
+   "tested": true,
+   "evidence": [
+    "132 native source and browser maps verified across 44 materials.",
+    "A low mipped width on cold browser loads was reproduced. In ten samples, the web colour conversion was not the main source of blur."
+   ],
+   "links": [
+    {
+     "label": "Material register",
+     "href": "materials.html"
+    }
+   ],
+   "gates": [
+    "relief"
+   ]
+  },
+  {
+   "id": "L1-13",
+   "level": 1,
+   "status": "queued",
+   "title": "Inspect thatch, cordage, cloth and climbing growth",
+   "area": "Fibre",
+   "finding": "Merged shadows can conceal flat strands and repeated fronds.",
+   "next": "Check ridges, eaves, lashings, hems and attachments under glancing light.",
+   "accept": "Irregular silhouette and working joints at contact and distance. No detached strands or excessive alpha cost.",
+   "requires": [],
+   "tested": false,
+   "evidence": [],
+   "links": [
+    {
+     "label": "Material register",
+     "href": "materials.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L1-14",
+   "level": 1,
+   "status": "queued",
+   "title": "Inspect glass, light fittings and hard fired stock",
+   "area": "Glass and ceramic",
+   "finding": "Several glazing and kiln surfaces still need dedicated close views.",
+   "next": "Check lead cames, panes, lantern rims, ceramic fractures and reflected highlights.",
+   "accept": "All distinct profiles hold up under grey and finished inspection and in exported lighting.",
+   "requires": [],
+   "tested": false,
+   "evidence": [],
+   "links": [
+    {
+     "label": "Material register",
+     "href": "materials.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L1-15",
+   "level": 1,
+   "status": "active",
+   "title": "Erode weathered and broken stone",
+   "area": "Ruins",
+   "finding": "The plaza stump and broken archivolts still read as regular cuts.",
+   "next": "Work fracture planes, mineral stains and edge loss by exposure and construction era.",
+   "accept": "No regular sawtooth breaks, accidental holes or false contact shadows in ruins and cellar feet.",
+   "requires": [],
+   "tested": true,
+   "evidence": [
+    "WhiteStone and LostCourt close views show regular broken profiles."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#WhiteStone"
+    },
+    {
+     "label": "Material register",
+     "href": "materials.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L1-16",
+   "level": 1,
+   "status": "queued",
+   "title": "Complete physical evidence for all stock",
+   "area": "Physical acceptance",
+   "finding": "Geometry, material and visual evidence are separate. No family has final signoff.",
+   "next": "Collect grey, finished, grazing and underside views, compare at multiple distances, then verify repeated fitting.",
+   "accept": "Every exposed construction variant has current evidence and each exception has a documented reason.",
+   "requires": [
+    "L1-01",
+    "L1-02",
+    "L1-03",
+    "L1-04",
+    "L1-05",
+    "L1-06",
+    "L1-07",
+    "L1-08",
+    "L1-09",
+    "L1-10",
+    "L1-11",
+    "L1-12",
+    "L1-13",
+    "L1-14",
+    "L1-15",
+    "L1-17"
+   ],
+   "tested": false,
+   "evidence": [],
+   "links": [
+    {
+     "label": "Material register",
+     "href": "materials.html"
+    }
+   ],
+   "gates": [
+    "near"
+   ]
+  },
+  {
+   "id": "L2-01",
+   "level": 2,
+   "status": "retest",
+   "title": "Prove the minimum reusable stock set",
+   "area": "All kit families",
+   "finding": "The catalogue has assembly trials. Deletion and alternate-site coverage remain separate checks.",
+   "next": "Remove each candidate duplicate and replay joins, arbitrary shapes and cut ends.",
+   "accept": "Each retained piece has an irreplaceable role, alternate reuse proof and valid snaps.",
+   "requires": [
+    "L1-01"
+   ],
+   "tested": true,
+   "evidence": [
+    "299 catalogue parts exercised in the previous assembly suite."
+   ],
+   "links": [
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": [
+    "kit",
+    "reuse"
+   ]
+  },
+  {
+   "id": "L2-02",
+   "level": 2,
+   "status": "active",
+   "title": "Join crooked streets around corners",
+   "area": "Street kit",
+   "finding": "Party walls and splayed returns work. Repetitive hood and shutter schedules weaken long rows.",
+   "next": "Check grouped shades, return lofts, shutters, roof seams, street frontage and upstairs daylight in alternate lengths.",
+   "accept": "No blocked glazing or traffic and no open party ends. Inside and outside corner tests pass.",
+   "requires": [
+    "L1-02",
+    "L1-05"
+   ],
+   "tested": true,
+   "evidence": [
+    "Ten existing wings. Candidate return keeps all 31 daylight matches."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#Footway"
+    },
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L2-03",
+   "level": 2,
+   "status": "active",
+   "title": "Fit house backs to hills and curtains",
+   "area": "Rear connections",
+   "finding": "The retaining wall supports eleven roofed connections. Outer wall gaps need their own treatments.",
+   "next": "Develop compatible wall alleys, braced sheds, courts, culverts and covered walks.",
+   "accept": "Check both ends and underside at varying heights, without blocking wall circulation, drains or windows.",
+   "requires": [
+    "L1-02",
+    "L1-04"
+   ],
+   "tested": true,
+   "evidence": [
+    "Current retaining connections provide 52.36 m of bearing."
+   ],
+   "links": [
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L2-04",
+   "level": 2,
+   "status": "retest",
+   "title": "Join the arena and its undercroft",
+   "area": "Arena kit",
+   "finding": "The outer wedges connect four hosts. The vault had internal duplicate faces.",
+   "next": "Check radial joins at different spans, descending route and undercroft sightlines from below.",
+   "accept": "No coincident radial partitions, open seams or inaccessible yard exits. The open ring stays outdoors.",
+   "requires": [
+    "L1-02"
+   ],
+   "tested": true,
+   "evidence": [
+    "Test vault eliminated 4,637 over-shared brick edges and 1,318 duplicate faces."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#Arena"
+    },
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L2-05",
+   "level": 2,
+   "status": "active",
+   "title": "Connect public spaces, stairs and bridges",
+   "area": "Ground kit",
+   "finding": "A continuous ground layer still needs visible local construction at each transition.",
+   "next": "Fit reusable margins, thresholds, walkways, end caps, grade breaks and terrain handoff masks.",
+   "accept": "Prove coverage, drainage, turn clearance, approach and reverse travel at varied grades.",
+   "requires": [
+    "L1-07",
+    "L1-08",
+    "L1-09",
+    "L1-10"
+   ],
+   "tested": true,
+   "evidence": [
+    "Both visual and collision networks checked against 468 destinations."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#Linen"
+    },
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L2-06",
+   "level": 2,
+   "status": "retest",
+   "title": "Assemble working quays and moored hulls",
+   "area": "Waterfront kit",
+   "finding": "Spars, boarding turns, steps, pile contacts and cabin thresholds must work together.",
+   "next": "Test alternate water levels, boat sizes and stair orientations in the kit.",
+   "accept": "No blocked headroom or unsupported boards. Verify mooring, draft, collision and larger boat rooms.",
+   "requires": [
+    "L1-03",
+    "L1-05",
+    "L1-06",
+    "L1-13"
+   ],
+   "tested": true,
+   "evidence": [
+    "Both exterior navigation streams tested."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#Quay"
+    },
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L2-07",
+   "level": 2,
+   "status": "queued",
+   "title": "Vary huts, platforms and ruin sockets",
+   "area": "Saxhleel and ruin kits",
+   "finding": "Free-standing reed dwellings and wall-built shelters require separate contact tests.",
+   "next": "Build alternate huddles, round huts and stilt junctions against varied ruins.",
+   "accept": "No silhouette repetition or hidden water gaps. Hearth, drainage, wall access and fitted interiors work.",
+   "requires": [
+    "L1-13",
+    "L1-15"
+   ],
+   "tested": false,
+   "evidence": [],
+   "links": [
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L2-08",
+   "level": 2,
+   "status": "active",
+   "title": "Match enclosed functional interiors",
+   "area": "Interior kits",
+   "finding": "Workshop beams, counter corners and fixtures need stronger structural logic.",
+   "next": "Test work surfaces, roof ties, sales screens, multi-storey transitions, stairs and fixed details by use. Keep interactive assets separate.",
+   "accept": "Each use has varied footprints, matching shells, verified arrival and return, windows and reserved animation space.",
+   "requires": [
+    "L1-04",
+    "L1-05",
+    "L1-10",
+    "L1-14"
+   ],
+   "tested": true,
+   "evidence": [
+    "61 shells and 17 galleries checked for door numbering."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#room/SmithyShop/Shop"
+    },
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L2-09",
+   "level": 2,
+   "status": "retest",
+   "title": "Make services and history swappable",
+   "area": "Identity and dressing",
+   "finding": "Shop signs, historic carvings and replacement banners have different owners.",
+   "next": "Verify service coverage, bespoke mount heights, contextual motifs, container identities and cloth anchors.",
+   "accept": "Local signs retained, each historic cut justified and every gameplay reference transferred independently.",
+   "requires": [
+    "L1-02",
+    "L1-03"
+   ],
+   "tested": true,
+   "evidence": [
+    "Ten sign fittings checked in both levels of detail. 85 banner records linked."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#BadgeSail"
+    },
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L2-10",
+   "level": 2,
+   "status": "active",
+   "title": "Rebuild a second settlement from clean inputs",
+   "area": "Portability",
+   "finding": "New-site functions require a clean-room test from both prose and artwork.",
+   "next": "Follow the two generated skills in a clean checkout and test another modular settlement.",
+   "accept": "No private cache or Gideon-specific dependency, complete builds and reproducible handoff.",
+   "requires": [
+    "L2-01",
+    "L2-02",
+    "L2-03",
+    "L2-04",
+    "L2-05",
+    "L2-06",
+    "L2-07",
+    "L2-08",
+    "L2-09",
+    "L2-12",
+    "L2-13",
+    "L2-14",
+    "L2-15"
+   ],
+   "tested": false,
+   "evidence": [],
+   "links": [
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": [
+    "package",
+    "skills"
+   ]
+  },
+  {
+   "id": "L2-11",
+   "level": 2,
+   "status": "active",
+   "title": "Budget and export the kit",
+   "area": "Skyrim SE",
+   "finding": "Scene totals are not runtime costs. Model and LOD budgets still need matched game measurements.",
+   "next": "Read back geometry, UVs, flags and simplified collision. Measure visible triangle and draw-call budgets at busy views.",
+   "accept": "All game meshes transfer with stable transforms and collision. Actual game benchmarks meet the agreed machine target.",
+   "requires": [
+    "L1-12"
+   ],
+   "tested": true,
+   "evidence": [
+    "50 representative meshes passed readback in build 133."
+   ],
+   "links": [
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": [
+    "nif",
+    "budget"
+   ]
+  },
+  {
+   "id": "L3-01",
+   "level": 3,
+   "status": "active",
+   "title": "Reconcile layout and distant silhouettes",
+   "area": "Whole district",
+   "finding": "The oblique view shows regular roof bands, thin occupation by the central stair and spare wall edges.",
+   "next": "Compare all four compass views against the painting and 600 m map. Include a wider port view and a roof-height study.",
+   "accept": "Fix contradictory views in one plan. Confirm heights, skyline, place extents and exactly one approach to Giovesse.",
+   "requires": [
+    "L2-02",
+    "L2-03",
+    "L2-04"
+   ],
+   "tested": true,
+   "evidence": [
+    "Build 133 high views from the estuary and hillside."
+   ],
+   "links": [
+    {
+     "label": "High oblique",
+     "href": "Estuary.jpg"
+    },
+    {
+     "label": "Inspect in 3D",
+     "href": "./#West"
+    },
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": [
+    "map",
+    "macro"
+   ]
+  },
+  {
+   "id": "L3-02",
+   "level": 3,
+   "status": "active",
+   "title": "Close or justify each outer wall gap",
+   "area": "Curtain",
+   "finding": "The northwestern tower pinches Tenement 35 and Netmakers. Wider rear plots lack a documented edge decision.",
+   "next": "Trace every wall run. Seal unusable slots or provide a deliberate accessible wall walk, service bay or court.",
+   "accept": "Every interval assigned, dressed and verified from ground and wall top. No trapped paths or unexplained slivers.",
+   "requires": [
+    "L2-03",
+    "L3-21"
+   ],
+   "tested": true,
+   "evidence": [
+    "Initial gaps of 0.41 and 0.51 m at the northwest tower.",
+    "Four candidate wall runs identified. Hold sloping sections at the quay and east gate until their support is verified."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#Linen"
+    },
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L3-03",
+   "level": 3,
+   "status": "active",
+   "title": "Resolve four detached street plots",
+   "area": "Tenements 15, 20, 30 and 38",
+   "finding": "Four plots lack a recorded party wall, street return or arena connection.",
+   "next": "Survey each side and rear independently. Fit compatible wings or record a functional outdoor use with a route.",
+   "accept": "No unexplained free-standing ordinary house. Confirm entrances, eaves, rear walls, lintels and windows.",
+   "requires": [
+    "L2-02",
+    "L2-03"
+   ],
+   "tested": true,
+   "evidence": [
+    "Checked street and arena link inventories separately."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#Plan"
+    },
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": [
+    "blocks"
+   ]
+  },
+  {
+   "id": "L3-04",
+   "level": 3,
+   "status": "retest",
+   "title": "Complete the hill-platform backs",
+   "area": "Central hill",
+   "finding": "Eleven covered passages bridge the retaining wall. Other rear plots and both sides of the main stairs still need coverage checks.",
+   "next": "Walk the full uphill ring at both elevations and inspect each opening, bearing, threshold and drainage route.",
+   "accept": "Every retaining interval has a joined building or intentional accessible space. No overlap, floating rafters or hidden dead slots.",
+   "requires": [
+    "L2-03",
+    "L2-05",
+    "L3-22",
+    "L3-23"
+   ],
+   "tested": true,
+   "evidence": [
+    "Surveyed 52.36 m of rear passage bearing."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#Court"
+    },
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L3-05",
+   "level": 3,
+   "status": "retest",
+   "title": "Inspect the arena perimeter and west yard",
+   "area": "Arena",
+   "finding": "Eight wedges serve the smithy, Tenement 41 and the shared edge of 39 and 24.",
+   "next": "Check spectator routes, side alleys, stairs to enclosed rooms and the remaining uncovered sectors.",
+   "accept": "Every sector has a function, support, continuous paving and a clear two-way path where intended.",
+   "requires": [
+    "L2-04",
+    "L2-05"
+   ],
+   "tested": true,
+   "evidence": [
+    "18 occupied sectors and eight join records on the ring."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#Arena"
+    },
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L3-06",
+   "level": 3,
+   "status": "active",
+   "title": "Eliminate unintended exposed terrain",
+   "area": "Ground coverage",
+   "finding": "The plan is completely covered but direct 3D sampling found small terrain hits.",
+   "next": "Repeat the ground probes on the integrated build. Test angled gate towers and aprons outside the original wall polygon. Confirm ground textures and grass settings in game.",
+   "accept": "Zero unintended Land hits on packed geometry and in game. Verify surface texture, grass suppression and intentional exceptions.",
+   "requires": [
+    "L2-05",
+    "L3-24"
+   ],
+   "tested": true,
+   "evidence": [
+    "Plan coverage 15,243.5 square metres. On a 5 cm grid, 72 top-down terrain hits and 94 at actor height need classification.",
+    "Independent section warps produced gaps up to 4.97 mm. Shared coordinates cleared all 6,097,348 trial probes and the previous 358 suspect points.",
+    "The actual 20-centre perimeter adds skewed returns. The first survey finds about 19.72 square metres in 14 areas without underlying yard coverage. Verify alternate street surfaces separately."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#Plan"
+    },
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L3-07",
+   "level": 3,
+   "status": "active",
+   "title": "Dress and inspect each named outdoor space",
+   "area": "Public realm",
+   "finding": "The open-space inventory covers 47 named zones. Paving alone is insufficient.",
+   "next": "Audit each street, alley, stair, yard, landing and frontage. Locate missing permanent fixtures and record interactive placeholders.",
+   "accept": "Each zone has a credible use, routes, varied fixtures and reviewed views, including edges and underfoot.",
+   "requires": [
+    "L2-05",
+    "L2-09",
+    "L3-06"
+   ],
+   "tested": true,
+   "evidence": [
+    "125 static ground fittings. Visibility checks on the revised drains remain open."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#FishBed"
+    },
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": [
+    "dressing"
+   ]
+  },
+  {
+   "id": "L3-08",
+   "level": 3,
+   "status": "retest",
+   "title": "Travel the whole district in both directions",
+   "area": "Routes",
+   "finding": "Clearance samples passed. Detailed reverse journeys and NPC pathfinding remain.",
+   "next": "Travel roads, bridges, covered alleys, gates, stairs and gangways in both directions, including the castle road and watch approach.",
+   "accept": "No collision, overhead or route failures on render, collision and integrated game navigation.",
+   "requires": [
+    "L2-05",
+    "L2-06",
+    "L3-07"
+   ],
+   "tested": true,
+   "evidence": [
+    "Build 133 passed 866 sweeps and 468 destinations on both streams."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#South"
+    },
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": [
+    "routes"
+   ]
+  },
+  {
+   "id": "L3-09",
+   "level": 3,
+   "status": "active",
+   "title": "Finish the quay and Saxhleel quarter",
+   "area": "Western shore",
+   "finding": "The canopy, wall roof, crane clearances and boarding turns warrant a continuous harbour walk.",
+   "next": "Compare port and quarters at eye height and from the water. Confirm all 17 moored hulls and usable cabin links.",
+   "accept": "Working stairs and berth clearances, varied sheltered spaces, convincing stilt silhouettes and unobstructed mooring.",
+   "requires": [
+    "L2-06",
+    "L2-07",
+    "L2-15"
+   ],
+   "tested": true,
+   "evidence": [
+    "Fleet and mooring records generated."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#Quay"
+    },
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": [
+    "boats"
+   ]
+  },
+  {
+   "id": "L3-10",
+   "level": 3,
+   "status": "retest",
+   "title": "Fit Giovesse and its common",
+   "area": "Northeast",
+   "finding": "Keep one intact tower and varying ruin ages. The huddle needs visual checks against the castle base.",
+   "next": "Check hamlet scale, shared space, thatch bearings, entrance and return on the single road.",
+   "accept": "Castle dominates the huddle. No living guards in the ruin. Continuous approach, wall contact and intentional earth at the common.",
+   "requires": [
+    "L2-07"
+   ],
+   "tested": true,
+   "evidence": [
+    "Estuary view confirms the relative position of the keep."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#Giovesse"
+    },
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L3-11",
+   "level": 3,
+   "status": "queued",
+   "title": "Walk the haunted dungeon",
+   "area": "Giovesse underground",
+   "finding": "The hatch, descent, room sequence, shortcut and exit need a single continuous review.",
+   "next": "Compare the route and encounter spaces with the recorded design research and ghost or undead use.",
+   "accept": "Unstaffed, readable progression, navigable retreat, matched load links and all rooms visually approved.",
+   "requires": [
+    "L2-08",
+    "L3-10"
+   ],
+   "tested": false,
+   "evidence": [],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#Giovesse"
+    },
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": [
+    "underground"
+   ]
+  },
+  {
+   "id": "L3-12",
+   "level": 3,
+   "status": "retest",
+   "title": "Review the South Watch and cellar",
+   "area": "Southeast",
+   "finding": "Check muted colours, weathered cellar piers, sightlines, water and descent.",
+   "next": "Retest the splayed pillar, hatch and cache threshold with matched studies.",
+   "accept": "Guard post and cellar have coherent construction, visible way down and reviewed navigation.",
+   "requires": [
+    "L1-15",
+    "L2-08"
+   ],
+   "tested": true,
+   "evidence": [
+    "Watchproof samples were checked on collision and visual meshes."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#room/WatchCellar/Piers"
+    },
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L3-13",
+   "level": 3,
+   "status": "active",
+   "title": "Retest North walk shops",
+   "area": "Twine warehouse and herb loft",
+   "finding": "Repeated windows and shades flatten the arcaded frontage.",
+   "next": "Recheck the final shade mounting and sockets. Reissue affected door numbers and render the complete bend.",
+   "accept": "Ground and upper storeys express distinct uses. All returns and daylight records remain valid.",
+   "requires": [
+    "L2-02"
+   ],
+   "tested": true,
+   "evidence": [
+    "Candidate keeps 31 daylight matches and all 101 supports."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#Footway"
+    },
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L3-14",
+   "level": 3,
+   "status": "active",
+   "title": "Retest smithy, baths and company rooms",
+   "area": "Current interior comparisons",
+   "finding": "The full smithy study exposes a light truss, bright wall, shallow barred bays and repeated flags.",
+   "next": "Compare all 12 tiles to fresh crops. Review grab heights, alcoves and clear floor for real equipment.",
+   "accept": "New and retained shots with matching geometry and lights pass every feature and clearance check.",
+   "requires": [
+    "L2-08",
+    "L1-05",
+    "L1-10"
+   ],
+   "tested": true,
+   "evidence": [
+    "SmithyShop133 covers all twelve tiles. Further work remains."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#room/SmithyShop/Shop"
+    },
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L3-15",
+   "level": 3,
+   "status": "active",
+   "title": "Complete enclosed interiors and daylight",
+   "area": "All 61 shells",
+   "finding": "There are 25 opening records needing review beyond the paired windows.",
+   "next": "Check four exterior matches, six wells and fifteen screens. Revisit all functional rooms, cabins and return markers.",
+   "accept": "All 343 interior camera stations reviewed with current evidence, appropriate fixed fittings and game-light instructions.",
+   "requires": [
+    "L2-08",
+    "L3-11",
+    "L3-12",
+    "L3-14"
+   ],
+   "tested": true,
+   "evidence": [
+    "545 paired openings of 570. 61 rooms and 17 galleries checked for stale ordinals."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#room/Home21/Loft"
+    },
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": [
+    "interiors"
+   ]
+  },
+  {
+   "id": "L3-16",
+   "level": 3,
+   "status": "retest",
+   "title": "Publish place data and integration anchors",
+   "area": "Survey",
+   "finding": "Preserve linked geometry, room use, cultural history, signs and banner locations for future scene planning.",
+   "next": "Check agent queries after final layout and export. Resolve any interactive and service exceptions.",
+   "accept": "All hosts, roles, containers, services, openings and transfer anchors resolve. Existing local trade signs and banners retained.",
+   "requires": [
+    "L2-09",
+    "L3-15"
+   ],
+   "tested": true,
+   "evidence": [
+    "85 banner records previously traced to their hosts."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#BadgeSail"
+    },
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": [
+    "survey",
+    "services"
+   ]
+  },
+  {
+   "id": "L3-17",
+   "level": 3,
+   "status": "active",
+   "title": "Check browser detail and memory",
+   "area": "Explorer",
+   "finding": "Some cold texture plans leave room detail one mip below the warm-load plan.",
+   "next": "Test corrected map-width budgeting, motion LOD, lighting, dirt control and deep links on mobile and desktop.",
+   "accept": "No missing textures, unnecessary detail loss or stale previews under measured budgets.",
+   "requires": [
+    "L1-12"
+   ],
+   "tested": true,
+   "evidence": [
+    "Browser lighting and 61 room grids tested. Candidate map budget matches 64 warm plans."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#room/SmithyShop/Shop"
+    },
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": [
+    "atlas"
+   ]
+  },
+  {
+   "id": "L3-18",
+   "level": 3,
+   "status": "queued",
+   "title": "Finish placement and view reviews",
+   "area": "Exterior inspections",
+   "finding": "Recorded captures and measured geometry do not constitute visual approval.",
+   "next": "Clear each register row against the real assembly and compatible view dependencies.",
+   "accept": "All 1,519 exterior subjects have matching approvals on their current required views.",
+   "requires": [
+    "L3-01",
+    "L3-02",
+    "L3-03",
+    "L3-04",
+    "L3-05",
+    "L3-06",
+    "L3-07",
+    "L3-08",
+    "L3-09",
+    "L3-10",
+    "L3-12",
+    "L3-13",
+    "L3-16"
+   ],
+   "tested": false,
+   "evidence": [],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#Plan"
+    },
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": [
+    "placements"
+   ]
+  },
+  {
+   "id": "L3-19",
+   "level": 3,
+   "status": "blocked",
+   "title": "Verify in the actual game",
+   "area": "Skyrim SE runtime",
+   "finding": "No running Skyrim SE installation is present in the workshop.",
+   "next": "Stage the kit, verify collision, lighting, transfers and transitions, then measure dense gameplay on the target setup.",
+   "accept": "Document engine captures, pathfinding and performance results and fix all failures.",
+   "requires": [
+    "L2-11",
+    "L3-15",
+    "L3-18"
+   ],
+   "tested": false,
+   "evidence": [],
+   "links": [
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": [
+    "integration"
+   ]
+  },
+  {
+   "id": "L3-20",
+   "level": 3,
+   "status": "queued",
+   "title": "Final review and reusable release",
+   "area": "Release",
+   "finding": "No final approval has been granted.",
+   "next": "Replay all requirements against current evidence and a fresh build.",
+   "accept": "All tracks verified and no outstanding findings, including engine evidence.",
+   "requires": [
+    "L1-16",
+    "L2-10",
+    "L3-17",
+    "L3-19"
+   ],
+   "tested": false,
+   "evidence": [],
+   "links": [
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": [
+    "review"
+   ]
+  },
+  {
+   "id": "L1-17",
+   "level": 1,
+   "status": "active",
+   "title": "Recover timber detail in the explorer",
+   "area": "Texture streaming",
+   "finding": "A cold load reserves too much for maps of unknown width. Some visible surfaces are one mip too soft.",
+   "next": "Send verified per-channel widths into the first allocation. Confirm refinements in the live browser.",
+   "accept": "All warm and cold plans match without a duplicate request. Check real GPU uploads and visual detail.",
+   "requires": [],
+   "tested": true,
+   "evidence": [
+    "All 64 simulated load plans match with width metadata."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#room/SmithyShop/Shop"
+    },
+    {
+     "label": "Material register",
+     "href": "materials.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L2-12",
+   "level": 2,
+   "status": "active",
+   "title": "Build occupied curtain bays",
+   "area": "Host-dependent housing",
+   "finding": "A complete freestanding rear elevation placed beside a wall does not form an inhabited rampart.",
+   "next": "Let wall recesses determine pier spacing, floor sockets, pitches, shared side walls and openings. Try both an independent and a built-in version.",
+   "accept": "Full WallBuilt study grid and roof-height section show shared load paths. Matched rooms and a usable guard walk.",
+   "requires": [
+    "L1-02",
+    "L1-04",
+    "L2-02",
+    "L2-03"
+   ],
+   "tested": false,
+   "evidence": [],
+   "links": [
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L2-13",
+   "level": 2,
+   "status": "active",
+   "title": "Occupy the terrace below the coping",
+   "area": "Hill housing",
+   "finding": "A roof over a passage alone leaves the house structurally independent.",
+   "next": "Reform the roof into the podium, use the retaining wall as a real rear wall and extend habitable floor area over required routes.",
+   "accept": "Show the interface in section, at eye level and from above. No independent hidden hip or inaccessible false room.",
+   "requires": [
+    "L1-02",
+    "L1-04",
+    "L2-03"
+   ],
+   "tested": false,
+   "evidence": [],
+   "links": [
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L2-14",
+   "level": 2,
+   "status": "active",
+   "title": "Rebuild the ceremonial stair",
+   "area": "Civic circulation",
+   "finding": "Distant stairs look like two plain strips on a detached support.",
+   "next": "Model readable treads in both levels, coping, a paved landing, lamps and structural cheeks that share the podium base.",
+   "accept": "Reproduce the public stair relationship from all twelve HillBuilt crops. Clear arrivals and continuous actor travel on both streams.",
+   "requires": [
+    "L1-02",
+    "L2-05"
+   ],
+   "tested": false,
+   "evidence": [],
+   "links": [
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L2-15",
+   "level": 2,
+   "status": "active",
+   "title": "Keep small craft dry",
+   "area": "Boat stock",
+   "finding": "The shared small hull sole sits 170 mm below local water.",
+   "next": "Raise a dry sole on cross frames, match its collision, then check freeboard, boarding and draft for all types.",
+   "accept": "No water visible inside playable hulls in either detail level, including in game under waves.",
+   "requires": [
+    "L1-05"
+   ],
+   "tested": true,
+   "evidence": [
+    "Six canoes, two wherries, two ferries and two smaller floats use the affected construction."
+   ],
+   "links": [
+    {
+     "label": "Inspect in 3D",
+     "href": "./#Quay"
+    },
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L3-21",
+   "level": 3,
+   "status": "active",
+   "title": "Fit occupied homes in the Castle bank wall",
+   "area": "Curtain C09",
+   "finding": "A 16.03 m stretch can support dwellings without occupying the nearest route.",
+   "next": "Fit the occupied bay kit, link the doors to real interior shells, retain access to the wall and check both corners.",
+   "accept": "Inhabited elevation and working interior links with no route, roof or tower clashes.",
+   "requires": [
+    "L2-12"
+   ],
+   "tested": true,
+   "evidence": [
+    "The inward margin passed 189 of 189 surface probes."
+   ],
+   "links": [
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L3-22",
+   "level": 3,
+   "status": "active",
+   "title": "Tie the scriptorium into the hill",
+   "area": "Tenement 22",
+   "finding": "The existing passage crosses the footprint, so infilling the ground storey would block it.",
+   "next": "Fit an occupied loft over a vaulted passage. Replace the independent end roof and pair the new upper access.",
+   "accept": "Street, rear, aerial and interior views agree. Scriptorium passage remains walkable.",
+   "requires": [
+    "L2-13"
+   ],
+   "tested": false,
+   "evidence": [],
+   "links": [
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L3-23",
+   "level": 3,
+   "status": "active",
+   "title": "Repair the stair from the arena road",
+   "area": "Triumph",
+   "finding": "A large blank area separates the original stair from adjoining buildings.",
+   "next": "Fit the new stair and stair-side rooms, check both turns, inspect from front, profile and above.",
+   "accept": "No ramp silhouette, buried treads or blocked hand landings. Hold the original in-game arrival grades.",
+   "requires": [
+    "L2-14"
+   ],
+   "tested": true,
+   "evidence": [
+    "Surveyed flight runs of 8.36 and 11.49 m."
+   ],
+   "links": [
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": []
+  },
+  {
+   "id": "L3-24",
+   "level": 3,
+   "status": "active",
+   "title": "Resolve skewed gate returns",
+   "area": "Quay and east gates",
+   "finding": "The simpler perimeter misses playable ground beside the gate towers.",
+   "next": "Extend the paving and terrain masks to real tower returns. Replay the full inner band and the outer approach strips.",
+   "accept": "The expanded mask has no unintended bare terrain, step hazards or lost water area.",
+   "requires": [
+    "L2-05"
+   ],
+   "tested": true,
+   "evidence": [
+    "Of 14 centres, nine exposed terrain. The new 8 m band trial closed all 1,337,181 probes."
+   ],
+   "links": [
+    {
+     "label": "Field register",
+     "href": "inspection.html"
+    }
+   ],
+   "gates": []
+  }
+ ]
+}

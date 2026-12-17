@@ -28,10 +28,8 @@ def _peen(f,x,y,z,r=.012,m='iron'):
     # A square-shank pin worked over the washer. Align the peened diamond
     # to the same face as the casting, including on the vertical cheeks.
     if f.lod:return
-    rings=[]
-    for w,h in ((r*.86,-.007),(r,.001),(r*.69,.004),(r*.32,.005)):
-        rings.append([(x+w*cos(i*pi/2),y+w*sin(i*pi/2),z+h) for i in range(4)])
-    f.loft(m,rings)
+    from polish import diamond
+    diamond(f,m,x,y,z,((r*.86,-.007),(r,.001),(r*.69,.004),(r*.32,.005)))
 
 def _bed(f,a,b,stone,limit,*,round_plan=False):
     """Broken bedding stones and packed joints. a,b measure the metal half spans.

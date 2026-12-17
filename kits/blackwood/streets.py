@@ -57,7 +57,7 @@ def bay(f,m,kind='light',bars=False):
     B(wood,s*(w/2+.093),.009,b+h*(j+.5)/count,.193,.335,h/count-.006,.011)
   B(wood,0,-.053,top+.078,w+.51,.338,.159,.017)
   if not door and not timber:
-   B('ivory',0,-.057,top+.196,w+.62,.40,.082,.009)
+   B('ivory',0,-.057,top+.196,w+.62,.40,.082,.009,drip=True)
    f.arch('freestone',0,-.039,top+.238,w*.57,.147,.143,9,.29)
    f.slab('ochre',archline(0,top+.238,w*.573,.29,'ochre') if not f.lod else [(w*.573*cos(t*pi/12),top+.238+.29*sin(t*pi/12)) for t in range(13)],-.01,.054)
  if timber:

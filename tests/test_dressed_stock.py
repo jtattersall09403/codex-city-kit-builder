@@ -56,6 +56,49 @@ class DressedStock(unittest.TestCase):
             np.testing.assert_array_equal(np.sort(a*stride+b),np.sort(b*stride+a))
             self.assertEqual(len(np.unique(a*stride+b)),len(a))
 
+    def test_weather_drip(self):
+        # A 35 mm exposed return used to stretch down to the centre bed.
+        # Test all of its broad lower surfaces, including the slopes that
+        # disappear into the bearing. Rotate the long axis independently.
+        for w,d in ((1.78,.4),(.4,1.78)):
+            with self.subTest(width=w):
+                params=('ivory',0,0,2.646,w,d,.082,.009,True)
+                wet=Fabric('Grille')
+                dry=Fabric('Grille')
+                wet.box(*params,drip=True)
+                dry.box(*params)
+                self.assertEqual(wet.hulls,dry.hulls)
+                self.assertEqual(wet.r.getstate(),dry.r.getstate())
+                raw=np.vstack([p for p,_,_ in wet.faces['ivory']])
+                u=raw[:,1] if w>d else -raw[:,0]
+                stations=raw[(u>-.18)&(u<-.155)&(raw[:,2]<2.621)]
+                self.assertGreater(len(stations),30)
+                self.assertGreater(np.median(stations[:,2]),2.609)
+                data=wet.pack(META,detail='assembly')['ivory']
+                self.assertTrue(np.isfinite(data).all())
+                tri=data[:,:3].reshape(-1,3,3)
+                span=tri[:,:,0] if w>d else tri[:,:,1]
+                face=tri[:,:,1] if w>d else -tri[:,:,0]
+                mask=((face.min(1)<-.16)&(tri[:,:,2].max(1)<2.622)
+                      &(abs(span).max(1)<.831))
+                panel=tri[mask]
+                self.assertGreater(len(panel),200)
+                self.assertLess(np.linalg.norm(panel-np.roll(panel,1,axis=1),axis=2).max(),.055)
+                self.assertLess(len(tri),len(dry.pack(META,detail='assembly')['ivory'])/3*1.25)
+                # Opposed directed edges close the cut through each end.
+                ids=np.unique(data[:,:3],axis=0,return_inverse=True)[1].reshape(-1,3)
+                x=ids.astype('i8').ravel()
+                y=np.roll(ids,-1,axis=1).astype('i8').ravel()
+                stride=x.max()+1
+                np.testing.assert_array_equal(np.sort(x*stride+y),np.sort(y*stride+x))
+                self.assertEqual(len(np.unique(x*stride+y)),len(x))
+                far=Fabric('Grille',1)
+                far.box(*params,drip=True)
+                self.assertEqual(far.hulls,wet.hulls)
+                self.assertEqual(len(far.pack(META)['ivory']),36)
+        with self.assertRaises(ValueError):
+            Fabric('Drip').box('ivory',0,0,1,.71,.14,.065,drip=True)
+
     def test_socket_pads(self):
         f = Fabric('SignWall')
         course(f,'freestone',0,0,0,3.2,.381,.144,.016,(.15,.32))

@@ -138,6 +138,13 @@ def course(key,scale,u,v,coarse,mid,fine,grain,*aux):
   color=ink(tint,colour)+ink(rough((n,m))[j,i],(4,1,-1))+ink(growth,(-11,7,-18))+ink(seams,(11,1,-8))
   grains*=1.27-.71*wet
   mask=58+wet*115+24*crown-43*seams+6*grain-16*grit
+  # A thin film on worn crowns survives where the exposed shoulder drains.
+  # Keep joint roughness, aggregate and chips. Only remap local wetness.
+  mask=mask.clip(5,229).astype('uint8')
+  if key=='setts':
+   mask=np.interp(mask,[5,16,78,110,141,166,189,207,229],[5,16,74,132,185,212,226,229,229])
+  else:
+   mask=np.interp(mask,[5,16,78,110,141,166,187,202,229],[5,16,65,96,133,163,194,222,229])
  return h+grains,color+ink(grain*.033-grit*.086,colour),mask if k>=8 else None
 def field_maps(key,meta,common):
  scale=meta[key][0];aux=extras(key)

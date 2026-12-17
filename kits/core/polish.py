@@ -57,6 +57,15 @@ def cut_profile(profile,m):
  for z,r in profile:
   if r<0:raise ValueError('negative radius in lathe profile')
   if not points or hypot(points[-1][0]-z,points[-1][1]-r)>1.e-7:points.append((z,r))
+ if len(points)==2 and lookup[m]=='forged':
+  # A sawn pin has no internal profile for the usual tangent cut. Clip
+  # both exposed corners inside the envelope. Keep the full axial length,
+  # broad bearing flats and a straight shank. Avoid turning a thin washer
+  # into a lens or beveling a radius already cut into a longer section.
+  (a,r),(b,s)=points
+  if r==s and r>=.004 and b-a>=.003:
+   stock=min(.13*r,.14*(b-a),.0024)
+   return [(a,r-stock),(a+stock,r),(b-stock,r),(b,r-stock)]
  if len(points)<3:return points
  result=[points[0]]
  for left,p,right in zip(points,points[1:],points[2:]):
@@ -166,3 +175,42 @@ def scroll(f,m,points,width,rounds=0):
    v=h
   prev=ring
  f.face(m,ring)
+
+
+def diamond(f,m,x,y,z,profile):
+ # Peen the four edges of a square shank without rounding the diamond.
+ # Each struck face still runs parallel to the original cutting line.
+ rings=[]
+ for w,h in profile:
+  d=0 if f.lod else min(.00112,.134*w)
+  row=[]
+  for i in range(4):
+   a=i*pi/2
+   for tip in ((-d,d) if d else (0,)):
+    row.append((x+(w-d)*cos(a)-tip*sin(a),y+(w-d)*sin(a)+tip*cos(a),z+h))
+  rings.append(row)
+ f.loft(m,rings)
+
+
+def die_outline(section,tolerance):
+ # Reduce a densely sampled, closed die without losing tight corners.
+ # The error is measured in metres along each trial chord against the
+ # original outline. Retain the closing station only once for Fabric.loft.
+ if tolerance<=0 or len(section)<3:raise ValueError('invalid die outline')
+ n=len(section)
+ points=np.asarray(section,dtype=float)
+ points=np.vstack([points,points[0]])
+ sweep=np.arange(1,max(3,n//10+1))
+ fraction=sweep[None,:]/sweep[:,None]
+ result=[]
+ i=0
+ while i<n:
+  result.append(section[i])
+  steps=sweep[:n-i]
+  P=points[i+steps]-points[i]
+  t=fraction[:len(steps),:len(steps)]
+  # Row j tests all intermediate stations from i to i+steps[j].
+  delta=P[None,:,:]-t[:,:,None]*P[:,None,:]
+  error=np.where(t<=1.,(delta*delta).sum(axis=2),0.).max(axis=1)
+  i+=steps[error<=tolerance*tolerance][-1]
+ return result

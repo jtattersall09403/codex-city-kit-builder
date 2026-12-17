@@ -29,13 +29,21 @@ def digest():
  h=hashlib.sha256()
  for folder in ['src','plans','skills','materials','Data','atlas','survey','ProjectDraft']:
   for p in sorted((root/folder).rglob('*')):
-   if not p.is_file() or '__pycache__' in p.parts:continue
+   if not p.is_file() or '__pycache__' in p.parts or p in (root/'plans/work.json',root/'atlas/work.json'):continue
    h.update(str(p.relative_to(root)).encode())
    with p.open('rb') as f:
     for buf in iter(lambda:f.read(1<<20),b''):h.update(buf)
  return h.hexdigest()
 def check():
- key=digest(); pending={}
+ import work
+ pending={}
+ try:
+  ledger=work.publish(root,criteria)
+  for row in ledger['items']:
+   if row['status']!='verified':pending[row['id']]=row['next']
+ except (OSError,ValueError,TypeError,KeyError) as error:
+  pending['work']='Invalid or missing three-level register. '+str(error)
+ key=digest()
  for item,meaning in criteria.items():
   path=root/'Review'/f'{item}.json'
   record=json.loads(path.read_text()) if path.exists() else {}
@@ -62,7 +70,7 @@ if __name__=='__main__':
  if '--watch' in sys.argv:
   last=None
   while True:
-   stamp=max(f.stat().st_mtime_ns for d in ['src','survey','skills','atlas','Review'] for f in (root/d).rglob('*') if f.is_file() and f.name!='status.json')
+   stamp=max(f.stat().st_mtime_ns for d in ['src','plans','survey','skills','atlas','Review'] for f in (root/d).rglob('*') if f.is_file() and f.name!='status.json')
    if stamp!=last:
     last=stamp
     if not check():break

@@ -324,11 +324,10 @@ def knee(f,rank):
  for t in np.linspace(0,pi/2,12):
   pts.append((.588-.438*cos(t),2.396+.455*sin(t)))
  pts.extend([(.603,2.871),(.074,2.871)])
- # Build the concave curve as individually supported segments.
- for i in range(1,len(pts)-2):
-  a,b=pts[i:i+2]
-  f.loft('oak',[[(-.083,a[0],a[1]),(.083,a[0],a[1]),(.083,b[0],b[1]),(-.083,b[0],b[1])],
-                [(-.083,a[0],2.876),(.083,a[0],2.876),(.083,b[0],2.876),(-.083,b[0],2.876)]])
+ # Sweep one continuous timber around the quadrant. Separate closed
+ # slices cut a chamfer into every interior joint and pinch the first turn.
+ f.loft('oak',[[(-.083,y,z),(-.083,y,2.876),(.083,y,2.876),(.083,y,z)]
+               for y,z in pts[1:-1]])
  B('oak',0,.124,2.658,.161,.093,.407,.006)
  for z,y in ((2.466,.153),(2.901,.511)):f.beam('iron',(-.119,y,z),(.119,y,z),.033,rounds=7)
  if rank>0:

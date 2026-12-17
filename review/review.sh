@@ -24,6 +24,7 @@ if test -f atlas/rooms/index.json; then
 fi
 python src/material_review.py "${grains[@]}"
 python src/material_page.py
+if test -f plans/work.json; then python src/work.py --publish; fi
 if test -f ../project/newworld/story/data/db/place_give.jsonl; then python src/services.py ../project; fi
 if test -f atlas/rooms/index.json; then python src/daylight.py; fi
 python src/almanac.py

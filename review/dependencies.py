@@ -105,7 +105,55 @@ def contributing_lamps(D,pts,lights):
  clear=(hit['geomID'].reshape(distance.shape)<0)|(hit['tfar'].reshape(distance.shape)>=distance-.012)
  return np.flatnonzero((clear|(distance<4)).any(axis=0)).tolist()
 
-def finish_inputs(path,stable=False,assignment='assign'):
+def render_statements(tree):
+ # Ignore authoring and export helpers only when unreachable from the
+ # imported module. Decorators, annotations and defaults can run on import.
+ import ast
+ body=[s for s in tree.body if not(isinstance(s,ast.If) and not s.orelse
+       and ast.unparse(s.test)=="__name__ == '__main__'")]
+ unused={'bake','game','game_mask','main','publish'}
+ while True:
+  referenced={n.id for stmt in body for n in ast.walk(stmt) if isinstance(n,ast.Name) and isinstance(n.ctx,ast.Load)}
+  filtered=[s for s in body if not (isinstance(s,ast.FunctionDef) and s.name in unused-referenced
+     and not s.decorator_list and not s.returns and not s.args.defaults and not s.args.kw_defaults
+     and not any(a.annotation for a in ast.walk(s.args) if isinstance(a,ast.arg)))]
+  if len(filtered)==len(body):return body
+  body=filtered
+
+def room_profiles(body,profiles):
+ # Drop game-only response settings solely for the direct Finish fields
+ # used by Blender's material constructor. A different schema, indirect
+ # lookup or escaped profile value falls back to all settings.
+ import ast
+ constructors=[s for s in body if isinstance(s,ast.ClassDef) and s.name=='Finish']
+ if len(constructors)!=1:return profiles
+ fields=[n.target.id for n in constructors[0].body if isinstance(n,ast.AnnAssign) and isinstance(n.target,ast.Name)]
+ if fields!='rough smooth normal specular gloss strength dark bright metal'.split():return profiles
+ material=[s for s in body if isinstance(s,ast.FunctionDef) and s.name=='material']
+ if len(material)!=1:return profiles
+ # If a later shader adds an indirect consumer, hash complete profiles.
+ for statement in body:
+  if statement is material[0]:continue
+  if isinstance(statement,ast.FunctionDef) and statement.name=='assign':
+   if len(statement.body)!=1 or not isinstance(statement.body[0],ast.For):return profiles
+   loop=statement.body[0]
+   if len(loop.body)!=1 or ast.unparse(loop.body[0])!='profiles[key] = Finish(*settings)':return profiles
+   continue
+  if any(isinstance(n,ast.Name) and isinstance(n.ctx,ast.Load) and n.id=='profiles'
+         for n in ast.walk(statement)):return profiles
+ parents={n:p for p in ast.walk(material[0]) for n in ast.iter_child_nodes(p)}
+ direct=set()
+ for node,parent in parents.items():
+  if not isinstance(node,ast.Name) or not isinstance(node.ctx,ast.Load):continue
+  if node.id=='profiles' and ast.unparse(parents.get(parent,parent))!='p = profiles[m]':return profiles
+  if node.id=='p':
+   if not isinstance(parent,ast.Attribute) or parent.attr not in fields:return profiles
+   direct.add(parent.attr)
+ if not {'normal','rough','smooth','metal','specular'}<=direct:return profiles
+ return {name:[v for f,v in zip(fields,values) if f in direct] if len(values) in (8,9) else values
+         for name,values in profiles.items()}
+
+def finish_inputs(path,stable=False,assignment='assign',*,room=False):
  # Literal profile assignments affect only pieces using those materials.
  # Every other edit to the common shading implementation affects every view.
  import ast
@@ -113,7 +161,8 @@ def finish_inputs(path,stable=False,assignment='assign'):
  source=path.read_text()
  tree=ast.parse(source)
  profiles={};common=[]
- for statement in tree.body:
+ body=render_statements(tree) if room else tree.body
+ for statement in body:
   call=statement.value if isinstance(statement,ast.Expr) else None
   if isinstance(call,ast.Call) and isinstance(call.func,ast.Name) and call.func.id==assignment and not call.keywords:
    try:
@@ -124,6 +173,7 @@ def finish_inputs(path,stable=False,assignment='assign'):
     pass
   # Blender and system Python can omit different empty fields in ast.dump.
   common.append(ast.get_source_segment(source,statement) if stable else ast.dump(statement))
+ if room and assignment=='assign':profiles=room_profiles(body,profiles)
  return key(common),profiles
 
 def soil_paths(source):
@@ -143,12 +193,12 @@ class Soil:
  materials. A view-independent settings.soil.sha256 is provenance, never
  proof that a particular camera changed.
  """
- def __init__(self,source):
+ def __init__(self,source,*,room=False):
   shader,render,beds,plan,contacts,fields,local,emissions=soil_paths(source)
   self.doc=json.loads(plan.read_bytes()) if plan.is_file() else {'default':'clean'}
   self.profiles={name:key(values) for name,values in self.doc.get('profiles',{}).items() if name!='clean'}
   self.skip=set(self.doc.get('skip',()))
-  common,self.materials=finish_inputs(shader,stable=True,assignment='register')
+  common,self.materials=finish_inputs(shader,stable=True,assignment='register',room=room)
   self.materials.update(self.doc.get('materials',{}))
   self.program=key([common,*[hashit(p.read_bytes()) if p.is_file() else None for p in (render,beds)]])
   contact=json.loads(contacts.read_bytes()) if contacts.is_file() else {}

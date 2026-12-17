@@ -40,10 +40,13 @@ def voussoirs(f,y,width,base,spring,crown,depth=.41):
   for z,w,h,m in [(base+.174,.377,.522,'splash'),(base+.469,.406,.133,'patina'),((base+.432+spring)*.5,.308,spring-base-.432,'oldstone'),(spring-.12,.433,.123,'patina'),(spring+.013,.496,.148,'patina')]:
    f.box(m,x,y,z,w,depth+.36*(w-.303),h,.014)
   f.hit(x,y,(base+spring)*.5,.334,depth,spring-base)
- # Fan of trapezoids behind the projecting arch.
- for x,u in zip(np.linspace(-half,half,13),np.linspace(-half,half,13)[1:]):
-  def H(t):return spring+(rise+.115)*sqrt(max(0,1-(t/(r+.112))**2))
-  f.slab('brick',[(x,H(x)),(u,H(u)),(u,crown),(x,crown)],y,depth-.145)
+ # Sweep the arch backing as one cut. Consecutive trapezoids share
+ # their internal section and have no concealed cross walls.
+ d=(depth-.145)/2
+ def section(x):
+  h=spring+(rise+.115)*sqrt(max(0,1-(x/(r+.112))**2))
+  return [(x,y-d,h),(x,y+d,h),(x,y+d,crown),(x,y-d,crown)]
+ f.loft('brick',[section(x) for x in np.linspace(-half,half,13)])
  f.box('patina',0,y,crown,width,depth,.144,.011)
  f.hit(0,y,crown-.106,width,.298,.319)
 def flight(f,w,n,rise,run):
@@ -103,20 +106,29 @@ def entry(f,plan):
    f.box('iron',s*1.169,y,clear(y)-.367,.079,.244,.466,.014)
    f.box('amber',s*1.139,y,clear(y)-.369,.062,.188,.31,.008)
   f.socket('light',0,y,clear(y)-.375)
+def annulus(f,m,base,height,inner=True,outer=True):
+ # A single bay of the twelve-sided ring. Only the two free circumferences
+ # can carry a fascia. Adjacent bays always share the radial cut.
+ top=np.asarray(base)+[0,0,height]
+ f.face(m,base[::-1])
+ f.face(m,top)
+ for i,closed in ((1,outer),(3,inner)):
+  if closed:f.face(m,[base[i],base[(i+1)%4],top[(i+1)%4],top[i]])
+
 def vault(f,j,r,w):
  # Cut twelve facets between concentric stone ribs. The low outer vault opens to a stair.
- off=w if j else w-.021
+ off=w
  def point(t,s,h):return np.array([s*K*t,-t,h])
  def patch(m,a,b,h,g):
   p=[point(t,s,z) for t,z,s in [(a,h,-1),(b,g,-1),(b,g,1),(a,h,1)]]
-  f.loft(m,[np.array(p)+[0,0,d] for d in (0,.232)])
+  annulus(f,m,p,.232,inner=a==.831,outer=b==off+.168)
  top=[(.831,4.577),(2.231,4.534),(3.91,4.371),(5.541,4.111),(r,3.812)]
  for (a,h),(b,g) in zip(top,top[1:]):
   patch('brick',a,b,h,g)
   f.beam('oldstone',point(a,-1,h),point(b,-1,g),.263,.221,.015)
  for a,h in top[1::2]:
   f.beam('patina',point(a,-1,h-.053),point(a,1,h-.053),.173,.161,.011)
- outer=[(r,3.81),(r+.921,4.158),((r+off)*.5,4.416),(off-.861,4.293),(off+.168,4.049)]
+ outer=[(r,3.812),(r+.921,4.158),((r+off)*.5,4.416),(off-.861,4.293),(off+.168,4.049)]
  for (a,h),(b,g) in zip(outer,outer[1:]):
   patch('brick',a,b,h,g)
   f.beam('oak',point(a,-1,h-.033),point(b,-1,g-.033),.274,.232,.011)
@@ -150,7 +162,7 @@ def arcade(f,r,w,role,z):
    f.box('patina',x,-r+1.267,z+.052,.257,.243,.259,.016)
    with f.at(x,-r,0,pi/2):f.slab('splash',[(-.054,z-.164),(1.292,z-.164),(1.292,z+.079),(-.054,.087)],0,.242)
  # Floor under the circular gallery.
- f.loft('damp',[[(s*K*t,-t,H) for t,s in [(w+.129,-1),(w+.129,1),(r-.07,1),(r-.07,-1)]] for H in [-.336,0.]])
+ annulus(f,'damp',[(s*K*t,-t,-.336) for t,s in [(r-.07,-1),(w+.129,-1),(w+.129,1),(r-.07,1)]],.336)
  for i in range(4):
   t=r+(w-r)*(i+.5)*.25
   f.hit(0,-t,-.161,(t+.662)*2*K,(w-r)*.25+.163,.322)

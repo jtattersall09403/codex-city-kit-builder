@@ -30,6 +30,7 @@ def prepare():
     for asset in SITE.glob('*.json'):
         if asset.name not in ('plan.json','views.json'):shutil.copyfile(asset,OUT/'plans'/asset.name)
     for name in ('plan.json','views.json'):shutil.copyfile(SITE/name,OUT/'survey'/name)
+    if (OUT/"plans/work.json").is_file():run(sys.executable,"src/work.py","--publish")
 def plan(path):
     sys.path.insert(0,str(OUT/'src'))
     from compose import compile_plan

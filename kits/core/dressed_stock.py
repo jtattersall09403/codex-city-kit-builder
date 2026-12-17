@@ -14,12 +14,14 @@ def eligible(m, w, d, h):
             and length >= max(.48, 2.12 * breadth, 3.25 * h))
 
 
-def course(f, m, x, y, z, w, d, h, bevel, shift):
+def course(f, m, x, y, z, w, d, h, bevel, shift, *, drip=False):
     """A closed stringcourse. The local length can follow either plan axis.
 
     The end beds, lower centreline and crown centreline retain the authored
     dimensions at source. The normal welded material relief follows as usual.
     A constant developed section keeps grain continuous across the arrises.
+    On an exposed cap request drip=True for a cut under the -Y nose
+    (+X for a long Y-axis block). Omit on flat bearing stock.
     """
     if f.lod or not eligible(m, w, d, h):
         return False
@@ -38,6 +40,9 @@ def course(f, m, x, y, z, w, d, h, bevel, shift):
     allowance = radius * .68
     n = max(8, ceil((length-2*allowance)/.032))
     corners = ((-1, -1), (1, -1), (1, 1), (-1, 1))
+    # Leave a bearing behind the deepest possible broken lip.
+    if drip and B < max(.08,6.8*radius):
+        raise ValueError('drip requires a broader cap')
     tracks = None
     for j in range(-1, n+2):
         end = j in (-1, n+1)
@@ -48,6 +53,7 @@ def course(f, m, x, y, z, w, d, h, bevel, shift):
         # fittings and iron socket plates seat against this part of the face.
         pad = min(1., max(0., (abs(abs(t)-length*.375)-.154)/.091)) if length>=2.8 else 1.
         edge = []
+        dense = set()
         for k, (p, q) in enumerate(corners):
             phase = seed + k*2.127
             # A wandering broad cut, shorter strokes and occasional spalls.
@@ -68,8 +74,31 @@ def course(f, m, x, y, z, w, d, h, bevel, shift):
             # point towards the fresh exposed fracture at an isolated chip.
             miter = .286 + arm*.042*sin(39.5*t+phase) + .128*loss
             contour = [(0., depth), (miter*width, miter*depth), (width, 0.)]
+            if k == 0 and drip:
+                # Keep consecutive turns small enough to share a highlight
+                # around the lower quarter. Retain the fractured shoulders.
+                knee = .5*miter
+                arc = .49+.088*loss
+                contour = [(0.,depth), (knee*width,arc*depth),
+                           (arc*width,knee*depth), (width,0.)]
+            if k in (0,3) or along_y:
+                dense.update(range(len(edge),len(edge)+len(contour)))
             for du, dv in (contour if p*q>0 else reversed(contour)):
                 edge.append((p*(B-inset-du), q*(H-drop-dv)))
+            if k == 0 and drip:
+                # The back of the eased lip rises to a shallow throat and
+                # then returns to the bed. Fade that cut at both end beds.
+                setback = inset+width
+                land = max(.055,setback+min(.04,2.9*radius))
+                throat = setback + .43*(land-setback)
+                depth_cut = min(.006,.46*radius)
+                dense.update((len(edge),len(edge)+1))
+                edge.extend([(-B+throat,
+                              -H+drop+arm*depth_cut*(1+.17*slow)),
+                             (-B+land,
+                              -H+(allowance if end else arm*radius*(.088+.074*tool)))])
+            if k in (2,3) or along_y or (k == 0 and not drip):
+                dense.add(len(edge))
             if k % 2 == 0:
                 edge.append((0., q*(H-(allowance if end else 0.))))
             else:
@@ -88,8 +117,7 @@ def course(f, m, x, y, z, w, d, h, bevel, shift):
         for i, pos in enumerate(ring):
             # Horizontal courses face the street at local -Y. If the axis
             # is turned, retain both lip profiles on potentially free sides.
-            front = i in (0,1,2,12,13,14,15)
-            step = 1 if front or along_y or i in (3,11) else 4
+            step = 1 if i in dense else 4
             if j in (-1,0,n,n+1) or (j % step == 0 and n-j >= (step+1)//2):
                 tracks[i].append((t,pos))
         if end:

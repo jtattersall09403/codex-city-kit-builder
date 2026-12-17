@@ -1,7 +1,7 @@
 """Fit full road sections around an arbitrary line network. All joints share the same grading function."""
 from fabric import *
 import shapely as sh
-from footway import stone
+import kerbs as coping
 class Apron:
  """Drop a level walk into a lower yard, in the frame of a surveyed coping.
  Facing along the top edge a positive side falls to the left. All units m.
@@ -83,12 +83,13 @@ def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,ap
       dz[mask]=apron_z+.092+.016*np.clip(md[mask],0,1.7)
     if band:
      for apron in aprons:dz=apron.height(*pts.T,dz)
-    for a,b,c,d in zip(pts,pts[1:],dz,dz[1:]):
+    for j,(a,b,c,d) in enumerate(zip(pts,pts[1:],dz,dz[1:])):
      if band and aprons and shoulder.boundary.distance(sh.Point((a+b)*.5))>.0001:continue
      p=np.array([*a,c]);q=np.array([*b,d])
      record('basalt',np.array([p,q,q-[0,0,.377],p-[0,0,.377]]))
      if not band and np.linalg.norm(q-p)>.177 and (cut.is_empty or cut.distance(sh.Point((a+b)/2))>.32):
-      kerbs[key((p+q)/2)].append((p,q))
+      last=pts[(j-1)%(len(pts)-1)];nxt=pts[(j+2)%(len(pts)-1)]
+      kerbs[key((p+q)/2)].append((p,q,coping.mitre(a-last,b-a),-coping.mitre(b-a,nxt-b)))
  for (i,j),faces in pieces.items():
   o=np.r_[np.array(origin)+np.array([i+.5,j+.5])*chunk,0]
   name='Lane'+('W' if i<0 else 'E')+str(abs(i))+('S' if j<0 else 'N')+str(abs(j))
@@ -103,28 +104,12 @@ def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,ap
     q=p-o
     if m=='basalt':f.face(m,q)
     else:f.face(m,q,uv=p[:,:2])
-   for p,q in stones:
+   for p,q,start,end in stones:
     if any(math.dist((p[:2]+q[:2])*.5,roads[name][0][:2])<1.68 for name in flat if name in roads):continue
     if np.linalg.norm(q-p)<.16 or abs(p[2]-q[2])>.45:continue
     v=q-p;axis=unit(v);left=unit(np.cross([0,0,1],axis));normal=np.cross(axis,left)
     with f.at(*((p+q)/2-o),axes=np.stack([axis,left,normal],axis=1)):
      f.hit(0,-.597,-.051,np.linalg.norm(v)+.013,1.312,.293)
-     if not f.lod:
-      # Dished gutter on the wheel side, with a worn lip against the kerb.
-      edge=[(.086,.012),(.139,.024),(.167,.018),(.221,.009),(.317,.006),(.38,.013),(.389,-.027)]
-      for (y,z),(Y,Z) in zip(edge,edge[1:]):
-       j=np.linalg.norm(v)*.5
-       f.face('basalt',[(-j,y,z),(j,y,z),(j,Y,Z),(-j,Y,Z)],(.1,.31))
-    v=q-p;length=np.linalg.norm(v);n=max(1,round(length/.67))
-    if length<.15:continue
-    for k in range(n):
-     a=p+v*k/n-o;b=p+v*(k+1)/n-o
-     rise=f.r.uniform(.107,.13);w=f.r.uniform(.23,.269)
-     with f.at(*((a+b)/2+[0,0,rise]),axes=np.stack([axis,left,normal],axis=1)):
-      with f.at(a=pi):
-       mat='patina' if f.r.random()<.89 else 'basalt'
-       if detailed(*p[:2]) and length/n>.184:
-        stone(f,mat,length/n-.01,w,.238)
-       else:f.box(mat,0,0,-.111,length/n-.01,w,.222,.012)
+     coping.fit(f,p,q,np.linalg.norm(v),detailed(*p[:2]),start,end)
   lib[name]=build
   put(name,*o,0,'Street surfaces')

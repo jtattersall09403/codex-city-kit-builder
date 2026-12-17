@@ -32,7 +32,7 @@ class Fabric:
   p=np.asarray(p,dtype=float)
   if len(p)<3:return
   self.faces[m].append((p@self.R.T+self.org,p if uv is None else np.column_stack((uv,np.zeros(len(p)))),shift))
- def box(self,m,x,y,z,w,d,h,b=0,hit=False):
+ def box(self,m,x,y,z,w,d,h,b=0,hit=False,*,drip=False):
   if min(w,d,h)<1e-5:return
   if hit:self.hit(x,y,z,w,d,h)
   if self.lod:b=0
@@ -49,7 +49,7 @@ class Fabric:
    else:shift=(((self.org@self.R[:,0])+.359*self.org[1])/scale%1,self.org[2]/scale%1)
   if not self.lod and m in ('freestone','ivory','patina','basalt'):
    from dressed_stock import course
-   if course(self,m,x,y,z,w,d,h,b,shift):return
+   if course(self,m,x,y,z,w,d,h,b,shift,drip=drip):return
   if not self.lod and m in ('cedar','oak','drift') :
    from worked import timber
    if m=='drift':shift=(abs((x*.317+y*.284+z*.13)%1),abs((x*.738+y*.97+z*.543)%1))
