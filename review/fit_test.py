@@ -58,6 +58,10 @@ run('council',dict(temple=True));run('portico',dict(count=3,roof=False))
 for n in [2,3,5]:run('cloister',dict(count=n))
 for d in (1,2,3):
  run('row',dict(depth=d,plots=[dict(name=str(j),width=w,levels=h) for j,(w,h) in enumerate([(2,2),(3,3),(2,3),(4,1)])]))
+import heraldry
+for board in heraldry.boards:
+ for service in heraldry.service:run('sign',dict(service_id=service,board=board))
+assert not compile_plan(dict(site=[dict(id='hidden',recipe='sign',parameters=dict(service_id='fence'))]))
 example=json.load(open('plans/trades.json'))
 parts=compile_plan(example)
 counts=Counter(r[0] for r in parts)

@@ -98,7 +98,8 @@ def cloister(A,count=2,fountain=-1):
  chapel.court(A,count)
  for s in (-1,1):chapel.assemble(A,count,s,s==fountain)
 import blocks
-recipes={'row':blocks.row,'cloister':cloister,'shelter':shelter,'lookout':lookout,'council':council,'portico':portico,'forecourt':forecourt,'watercourt':watercourt,'pit':lambda A:A('Arena'),'garden':garden,'ruins':ruins,'bridge':bridge,'flight':flight,'terrace':parapet,'boardwalk':gang,'berth':moor,'slip':reedberth,'house':house,'hut':assemble,'quay':quay,'gate':gate,'repeat':repeat,'lodge':reed,'customs':customs}
+from heraldry import signboard
+recipes={'sign':signboard,'row':blocks.row,'cloister':cloister,'shelter':shelter,'lookout':lookout,'council':council,'portico':portico,'forecourt':forecourt,'watercourt':watercourt,'pit':lambda A:A('Arena'),'garden':garden,'ruins':ruins,'bridge':bridge,'flight':flight,'terrace':parapet,'boardwalk':gang,'berth':moor,'slip':reedberth,'house':house,'hut':assemble,'quay':quay,'gate':gate,'repeat':repeat,'lodge':reed,'customs':customs}
 class Group:
  def __init__(self,rows,name='',origin=(0,0,0),angle=0):self.rows=rows;self.name=name;self.origin=np.array(origin);self.angle=angle
  def pos(self,x,y,z):return self.origin+frame(self.angle)@[x,y,z]

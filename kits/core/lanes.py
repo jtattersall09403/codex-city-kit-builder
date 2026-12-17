@@ -3,7 +3,7 @@ from fabric import *
 import shapely as sh
 from footway import stone
 def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24):
- areas=[sh.LineString(np.array(p)[:,:2]).buffer(width(k)/2,quad_segs=4) for k,p in roads.items()]
+ areas=[sh.LineString(np.array(p)[:,:2]).buffer(width(k)/2,quad_segs=4,cap_style='flat' if k in ['Bath approach','Forge approach'] else 'round') for k,p in roads.items()]
  core=sh.union_all(areas)
  road=core.difference(cut)
  # One continuous crown, a rough strip of smaller setts and a separate raised pavement beyond.
@@ -55,6 +55,7 @@ def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24):
     if m=='basalt':f.face(m,q)
     else:f.face(m,q,uv=p[:,:2])
    for p,q in stones:
+    if any(math.dist((p[:2]+q[:2])*.5,roads[name][0][:2])<1.68 for name in ('Bath approach','Forge approach') if name in roads):continue
     if np.linalg.norm(q-p)<.16 or abs(p[2]-q[2])>.45:continue
     v=q-p;axis=unit(v);left=unit(np.cross([0,0,1],axis));normal=np.cross(axis,left)
     with f.at(*((p+q)/2-o),axes=np.stack([axis,left,normal],axis=1)):

@@ -47,15 +47,34 @@ $('help').onclick=()=>{let t=$('key');t.hidden=!t.hidden;t.innerHTML='<small>Nav
 function piece(k){
  if(!meshes[k])return;selected=k;display='kit';district.visible=false;solo.visible=true;solo.clear();
  const m=new T.Mesh(meshes[k],Object.values(materials));m.castShadow=m.receiveShadow=true;solo.add(m);
- const box=new T.Box3().setFromObject(m),c=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3()),r=size.length()*1.19;
+ const mark=k.startsWith('Mark'),board=Object.values(available.boards).includes(k);
+ const paired=mark||board;
+ $('fittings').hidden=!paired;
+ if(paired){
+  if(mark)$('emblem').value=k;
+  if(board)$('board').value=k;
+  const extra=mark?$('board').value:$('emblem').value;
+  if(meshes[extra]){
+   const other=new T.Mesh(meshes[extra],Object.values(materials));other.castShadow=other.receiveShadow=true;solo.add(other);
+  }
+  const name=$('emblem').value.slice(4);
+  $('services').textContent=available.emblems[name]?.split(' ').join(' · ')||'Plain board';
+ }
+ const box=new T.Box3().setFromObject(solo),c=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3()),r=size.length()*1.19;
  $('caption').textContent=k;$('stats').innerHTML='<p>'+size.toArray().map(x=>x.toFixed(2)).join(' × ')+' m</p><p>'+model.layout.filter(v=>v[0]===k).length+' placements · '+model.pieces[k].hulls.length+' collision proxies</p><small>Triangles</small><p>'+['0','1'].map((l,i)=>['Near ','Far '][i]+model.pieces[k][l].reduce((a,g)=>a+g[2]/3,0).toLocaleString()).join(' &nbsp;·&nbsp; ')+'</p>';
- focus(c.clone().add(new T.Vector3(.57,-1.28,.48).multiplyScalar(r)).toArray(),c.toArray(),34);
+ focus(c.clone().add((paired?new T.Vector3(1.03,-.44,.09):new T.Vector3(.57,-1.28,.48)).multiplyScalar(r)).toArray(),c.toArray(),34);
 }
 function panel(k=''){
  clearPath();const old=showing;showing=old===k?'':k;drawer.hidden=!showing;for(const id of ['kit','review','routes'])$(id).classList.toggle('active',showing===id);
  if(old==='kit'&&display==='kit')go(dest.value);
  if(showing==='kit'&&model){
-  drawer.innerHTML='<small>Component library</small><h2>Inspect a piece</h2><select aria-label="Piece" id="part"></select><div id="stats"></div><hr><button id="back">Return to district</button>';
+  drawer.innerHTML='<small>Component library</small><h2>Inspect a piece</h2><select aria-label="Piece" id="part"></select><section hidden id="fittings"><small>Board</small><select aria-label="Sign board" id="board"></select><small>Emblem</small><select aria-label="Emblem" id="emblem"></select><p id="services"></p><small>Selected part</small></section><div id="stats"></div><hr><button id="back">Return to district</button>';
+  for(const [label,key] of Object.entries(available.boards))if(meshes[key])$('board').add(new Option(label,key));
+  $('emblem').add(new Option('Plain',''));
+  for(const name of Object.keys(available.emblems))if(meshes['Mark'+name])$('emblem').add(new Option(name,'Mark'+name));
+  $('board').onchange=$('emblem').onchange=e=>{
+   const k=e.target.value||$('board').value;$('part').value=k;piece(k);
+  };
   const select=$('part');for(const key of Object.keys(meshes).filter(x=>!x.startsWith("Lane")).sort())select.add(new Option(key,key));select.value=selected;select.onchange=()=>piece(select.value);$('back').onclick=()=>panel();piece(selected);
  }else if(showing==='review'){
   drawer.innerHTML='<a href="inspection.html" target="_blank">Field register ↗</a><h2>Visual comparisons</h2><select id="study" aria-label="Comparison"><option value="footway">Raised footway</option><option value="finial">Balcony corner</option><option value="cloister">Cloister</option><option value="house">Town house</option><option value="terraces">Roofscape over the quay</option><option value="wharf">Working quay</option><option value="shop">Trading lane</option><option value="twin">Twin hulls</option><option value="coaster">Soulrest coaster</option><option value="gate">South gate</option><option value="court">Governor’s court</option><option value="lodge">Reed lodge</option><option value="hamlet">Giovesse hamlet</option></select><p>Generated study on the left, Blender render on the right. Select a region for a 3× crop. Each pair records one iteration.</p><a id="large" target="_blank"><img id="pair" alt="Study beside measured assembly"></a><select id="grid" aria-label="Comparison region"></select><a id="zoom" target="_blank"><img id="region" alt="Magnified region"></a>';

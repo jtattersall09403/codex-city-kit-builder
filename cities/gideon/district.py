@@ -150,7 +150,7 @@ def build(lib,put):
  house('Jail',42.4,25.1,2.44,3,2,2,'ashlar','ashlar')
  put('Arena',-43,-40,2.6,0,'Arena')
  reserve(sh.Point(-43,-40).buffer(14.39),2.6)
- house('Smithy',-22.46,-47.46,2.051,3,2,1)
+ house('Smithy',-22.95,-48.31,1.71,3,2,1)
  # Keep the solved parcel plan stable when a landmark changes.
  for plot in plan['lots']:
   x,y,z=plot['centre']

@@ -9,7 +9,7 @@ class Plans(unittest.TestCase):
     def test_row(self):
         plan=json.loads((root/'examples/trades.json').read_text())
         parts=compile_plan(plan)
-        self.assertEqual(len(parts),93)
+        self.assertEqual(len(parts),94)
         c=Counter(r[0] for r in parts)
         self.assertEqual([c[k] for k in ['Party','Firebreak2','Pan2','Leaf','Casement']],[4,4,9,3,1])
         self.assertEqual(parts,compile_plan(plan))
@@ -30,3 +30,17 @@ class Plans(unittest.TestCase):
             d=root/'skills'/name
             self.assertTrue((d/'SKILL.md').read_text().startswith('---\nname: '+name+'\n'))
             self.assertEqual((d/'scripts/grid-pairs.sh').read_bytes(),(root/'review/grid-pairs.sh').read_bytes())
+    def test_sign(self):
+        import heraldry
+        def sign(service_id,board='shield'):
+            return compile_plan(dict(site=[dict(id='corner',recipe='sign',pose=[-3,1,2,311],parameters=dict(service_id=service_id,board=board))]))
+        self.assertEqual(len(set(heraldry.service.values())),20)
+        self.assertEqual(len(heraldry.service),sum(len(s.split()) for s in heraldry.groups.values()))
+        for name,part in heraldry.boards.items():
+            for code,mark in heraldry.service.items():
+                a,b=sign(code,name)
+                self.assertEqual(a[1:],b[1:])
+                self.assertEqual([a[0],b[0]],[part,'Mark'+mark])
+        for k in heraldry.silent:self.assertFalse(sign(k))
+        with self.assertRaises(ValueError):sign('unrecognised')
+        with self.assertRaises(ValueError):sign('shrine','unrecognised')

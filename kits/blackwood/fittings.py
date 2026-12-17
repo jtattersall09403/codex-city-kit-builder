@@ -53,7 +53,7 @@ def sign(f):
    with f.at(a=pi if s==1 else 0):
     f.slab('madder',[(x*.914,z*.917) for x,z in shape],-.053,.02)
     bend(f,'bronze',[(x,-.06,z) for x,z in shape+[shape[0]]],.039)
-    plume(f,0,-.068,-.243,.732,.515)
+    f.socket('face',0,-.063,0)
 def hood(f):
  f.socket('wall',0,0,0)
  for s in [-1,1]:
@@ -151,6 +151,8 @@ def counter(f):
  f.box('freestone',0,0,.476,1.311,.83,.123,.017,True)
  f.socket('storage',0,0,.534)
 def fit(lib):
+ from heraldry import register
+ register(lib)
  lib.update(WallFont=wallfont,GalleryBay=balcony,StoneSeat=stonebench,WallLamp=lamp,ReedSign=sign,Shade=hood,SpoutRun=chute,Grate=grate,RingBitt=bitt,Capstan=windlass,Fender=fender,TideStaff=gauge,Strongbox=safe,Dado=counter)
 def hoist(f):
  # Working end of sheave and the heel windlass
@@ -187,14 +189,14 @@ def hoist(f):
   x=-.46+.058*j
   f.beam('cord',(x,-.044,1.313),(x+.056,-.044,1.313),.636,rounds=12)
  for s in [-1,1]:f.beam('cord',(s*.296,.202,1.43),(s*.244,.093,5.538),.051,rounds=6)
-def frontage(A,bays,depth,levels,service='home',side=-1,shade=False,lit=False,waste=True,raised=False):
+def frontage(A,bays,depth,levels,service='home',side=-1,shade=False,lit=False,waste=True,raised=False,board='shield'):
  # A local façade composes by sockets. Empty slots explicitly preserve a passage.
  y=-1.6*depth
  door=1.6 if bays%2==0 else 0
  side=-1 if bays==2 else side
  if lit:A('WallLamp',door+side*1.19,y-.044,3.172)
- if service=='trade':
-  A('ReedSign',door-side*1.187,y-.04,3.327)
+ from heraldry import signboard
+ signboard(A,service,door-side*1.187,y-.04,3.327,board=board)
  if shade:A('Shade',door+3.2*side,y-.041,3.274)
  if waste:
   x=side*(1.6*bays-.274)

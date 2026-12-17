@@ -3,6 +3,8 @@ from pathlib import Path
 import hashlib,json,subprocess,time,sys
 root=Path(__file__).resolve().parents[1]
 criteria={
+ 'services':'project taxonomy reconciled, swappable boards and double-sided badges, paired placement and visibility verified in game',
+ 'blocks':'each urban block, frontage transition, turn, rear court, curtain and hillside junction measured and compared at street and roof level',
  'placements':'every area and instance reviewed from all station views, including navigation, bearing, joining and visual detail',
  'boats':'researched moored fleet, port and reed settlements, access, ground clearance, paired large hull interiors',
  'dressing':'varied permanent attachments, angular and functional clearance, CONT references and in-game activation',

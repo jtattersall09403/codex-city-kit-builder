@@ -1,5 +1,6 @@
 """The site chooses from the local fixture recipes."""
 from fittings import *
+from heraldry import signboard
 def gallery(j,name,n,levels):
  if levels<2:return
  if name=='Governor':return n//2
@@ -12,11 +13,12 @@ def dress(lib,homes,at):
   if not (name.startswith('Tenement') or name in ['Weaver','Dyer','Smithy','Company','Bathhouse','General store','Herbalist','Jail']):continue
   x,y,z=h['centre']
   A=at(x,y,h['yaw'],name,z)
-  trade=name in ['Weaver','Dyer','Company','General store','Bathhouse','Herbalist'] or j in (18,20,24,31)
+  service={'Weaver':'weaver','Dyer':'dyer','Smithy':'trader-blacksmith','General store':'trader-general','Herbalist':'trader-apothecary','Bathhouse':'trader-innkeeper','Company':'company'}.get(name,'home')
+  trade=service!='home'
   n=h['bays'][0];gb=gallery(j,name,n,h['levels'])
   side=-1 if j%3 or n==2 else 1
   if n//2+side>=n:side=-1
-  frontage(A,*h['bays'],h['levels'],'trade' if trade else 'home',side,(trade or j in (23,34)) and gb!=n//2+side,(j%3!=0 or trade) and gb!=n//2,j%4!=0 and gb!=(0 if side==-1 else n-1),raised=True)
+  frontage(A,*h['bays'],h['levels'],service,side,((trade and name!='Smithy') or j in (23,34)) and gb!=n//2+side,(j%3!=0 or trade) and gb!=n//2,j%4!=0 and gb!=(0 if side==-1 else n-1),raised=True,board={'Herbalist':'round','Bathhouse':'round','Smithy':'bound','Weaver':'bound','Dyer':'round'}.get(name,'shield'))
   if name=='General store':
    A('Repair',1.982,-3.226,.409)
   if j in (8,9,12,15,16,17,19,20,22,25,27,30,31,33,34):
@@ -33,6 +35,6 @@ def dress(lib,homes,at):
     break
   if j in (15,16,20,21,23,28,32):
    A('StoneSeat',-1.6*(h['bays'][0]-1),-h['bays'][1]*1.6-.239,-.246)
- for j in [0,3,6,9]:at(-82.717,5.9-j*3.2,-pi/2,'Port',2.61)('WallLamp',0,-.287,2.814)
+ for j in [0,2,6,9]:at(-82.717,5.9-j*3.2,-pi/2,'Port',2.61)('WallLamp',0,-.287,2.814)
  customs(at(-83.315,-5.288,-pi/2,'Port customs',2.61))
- at(-82.717,-3.7,-pi/2,'Port customs',2.61)('ReedSign',0,-.29,3.102)
+ signboard(at(-82.717,-3.7,-pi/2,'Port customs',2.61),'customs',0,-.29,3.46,board='bound')

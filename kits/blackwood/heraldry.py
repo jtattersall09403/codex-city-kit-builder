@@ -1,0 +1,161 @@
+"""Repoussé emblems on the two faces of the madder escutcheon. Design coordinates are 10 mm."""
+from fabric import *
+# All commercial vendor types plus distinct walk-up services. Hidden services deliberately have no public badge.
+groups={
+ 'Scales':'trader-general trade trader market moneylender',
+ 'Anvil':'trader-blacksmith smith anvil forge grindstone armour-workbench smelter repair',
+ 'Herb':'trader-apothecary apothecary alchemy-lab healer cure',
+ 'Cup':'trader-innkeeper tavern cooking-pot oven',
+ 'Key':'inn-room lodging beds free-bed player-home',
+ 'Spells':'trader-spells spells spell-tome arcane-enchanter staff-enchanter altar-power standing-stone atronach-forge',
+ 'Fletch':'trader-fletcher',
+ 'Shears':'trader-clothier trader-tailor clothier',
+ 'Jewel':'trader-jeweller',
+ 'Book':'trader-bookseller skill-book',
+ 'Antlers':'trader-hunter tanning-rack',
+ 'Oar':'boat-stop boat ferry boatwright',
+ 'Wheel':'coach-stop',
+ 'Root':'rootworm-stop',
+ 'Laurel':'trainer train teach guild-hall follower',
+ 'Lily':'shrine-blessing shrine temple communion blessing word-wall',
+ 'Tower':'council court licence-office customs',
+ 'Sail':'company factor',
+ 'Shuttle':'weaver',
+ 'Drop':'dyer'}
+service={k:n for n,v in groups.items() for k in v.split()}
+silent={'fence','trader-fence','home'}
+def signboard(A,service_id='trader-general',x=0,y=0,z=3.327,yaw=0,board='shield'):
+ if service_id in silent:return
+ if service_id not in service:raise ValueError('No public sign assignment for '+service_id)
+ if board not in boards:raise ValueError('unknown board '+board)
+ A(boards[board],x,y,z,yaw)
+ A('Mark'+service[service_id],x,y,z,yaw)
+def shape(name):
+ import shapely as sh
+ from shapely import affinity
+ def disk(x,z,r):return sh.Point(x,z).buffer(r,quad_segs=6)
+ def ring(x,z,r,w=2.3):return disk(x,z,r).difference(disk(x,z,r-w))
+ def slab(*pts):return sh.Polygon(pts)
+ def ln(*pts,w=2.4):return sh.LineString(pts).buffer(w*.5,quad_segs=3)
+ def arc(x,y,r,start,end,w=2.4):
+  return ln(*[(x+r*cos(a),y+r*sin(a)) for a in np.linspace(math.radians(start),math.radians(end),13)],w=w)
+ def twin(p):return sh.union_all([p,affinity.scale(p,-1,1,origin=(0,0))])
+ def leaf(x,y,a,w=3,h=10):
+  p=slab((0,0),(-w,.4*h),(-w*.76,h*.67),(0,h),(w*.76,h*.67),(w,h*.4))
+  return affinity.translate(affinity.rotate(p,a,origin=(0,0)),x,y)
+ def star(x,y,r,n=4):
+  return slab(*[(x+r*cos(j*pi/n)*(1 if j%2==0 else .31),y+r*sin(j*pi/n)*(1 if j%2==0 else .31)) for j in range(n*2)])
+ def book():
+  return twin(slab((0,-16),(5,-12),(16,-11),(21,-12),(21,12),(15,13),(6,12),(0,8),(0,5),(7,9),(18,10),(18,-8),(7,-9),(0,-12)))
+ def laurel():
+  return twin(sh.union_all([arc(0,0,23,-70,28,1.25)]+[leaf(22*cos(t),22*sin(t),math.degrees(t)+31,2.44,7.34) for t in np.linspace(-1.14,.29,6)]))
+ if name=='Scales':
+  a=[ln((0,-18),(0,16)),ln((-10,-19),(10,-19),w=3.4),ring(0,20,4),twin(ln((0,10),(11,14),(18,12),(21,15))),twin(ln((8,-3),(16,12),(24,-3),w=1.61)),twin(slab((6,-2),(26,-2),(23,-7),(19,-9),(13,-9),(9,-7)))]
+ elif name=='Anvil':
+  a=[slab((-27,9),(-15,9),(-14,13),(22,13),(22,6),(16,5),(12,1),(9,-6),(12,-13),(18,-14),(18,-18),(-15,-18),(-15,-14),(-9,-12),(-6,-6),(-9,0),(-18,2),(-23,5)),ln((-12,17),(19,17),w=1.6),star(-21,21,5)]
+ elif name=='Herb':
+  a=[slab((-19,1),(19,1),(17,-5),(14,-10),(6,-15),(7,-18),(-7,-18),(-6,-15),(-15,-9)),ln((-21,4),(21,4)),ln((9,7),(20,21),w=4),disk(20,21,3.6),leaf(-6,8,57,4.4,16),leaf(-4,7,-8,4,18)]
+ elif name=='Cup':
+  a=[slab((-17,12),(12,12),(10,-13),(7,-17),(-12,-17),(-16,-12)).difference(slab((-12,8),(6,8),(6,-11),(-10,-11))),arc(12,1,10,-95,96,3.8),ln((-13,18),(-6,21),(4,17),(10,20)),ln((-3,5),(-3,-8))]
+ elif name=='Key':
+  a=[ring(-7,10,11,4),ln((-2,1),(10,-21),w=4),ln((4,-9),(10,-6),(12,-9)),ln((9,-18),(16,-14),(18,-17)),star(-7,10,5)]
+ elif name=='Book':
+  a=[book(),twin(ln((0,-20),(8,-16),(24,-15),(24,6),w=1.7)),twin(ln((5,4),(14,6),w=1.45)),twin(ln((5,-1),(14,1),w=1.45)),ln((0,-13),(0,7))]
+ elif name=='Spells':a=[star(0,4,16,6),arc(1,4,22,80,281,3.6),star(17,19,6),star(18,-8,4)]
+ elif name=='Fletch':
+  a=[twin(sh.union_all([ln((-13,-17),(14,19)),slab((5,14),(19,25),(15,9),(13,15)),ln((-14,-10),(-18,-21),(-8,-20))])),star(0,19,4)]
+ elif name=='Shears':
+  a=[twin(ring(10,-11,8,3.1)),twin(slab((-7,-5),(-4,-7),(15,24),(8,19))),disk(0,2,3)]
+ elif name=='Jewel':
+  a=[ring(0,-5,15,4.4),slab((-12,16),(-7,23),(7,23),(12,16),(0,7)),twin(star(20,12,5))]
+ elif name=='Antlers':
+  a=[twin(ln((0,-11),(14,-3),(21,6),(21,24),w=3.7)),twin(ln((17,2),(9,8),(8,19))),twin(ln((21,12),(27,19))),leaf(0,-21,0,5,15)]
+ elif name=='Oar':
+  a=[slab((-26,4),(25,4),(17,-8),(-14,-8),(-22,-3)),ln((-19,-14),(-8,-11),(4,-15),(14,-12),(20,-14)),ln((-13,5),(17,23),w=3.3),leaf(6,17,-58,3.68,16)]
+ elif name=='Wheel':
+  a=[ring(0,2,21,3.5),disk(0,2,5)]+[ln((0,2),(19*cos(j*pi/4),2+19*sin(j*pi/4)),w=1.6) for j in range(8)]
+ elif name=='Root':
+  a=[ln((-18,-6),(-11,2),(-7,13),(-1,21),(8,21),(14,16),(12,10),(6,9),(6,14),w=5),twin(ln((0,-20),(3,-12),(13,-10),(19,-3),w=3)),twin(leaf(8,-12,-54,3,11))]
+ elif name=='Laurel':a=[laurel(),star(0,4,14,5),ln((-7,-13),(7,-13))]
+ elif name=='Lily':
+  a=[leaf(0,-6,0,4,30),twin(leaf(0,-8,-40,4,29)),twin(arc(15,-10,9,0,122,2)),ln((0,-20),(0,7)),twin(leaf(0,-18,-67,2.5,13))]
+ elif name=='Tower':
+  a=[slab((-16,-18),(-13,11),(-18,14),(-18,22),(-11,22),(-11,17),(-4,17),(-4,22),(4,22),(4,17),(11,17),(11,22),(18,22),(18,14),(13,11),(16,-18)).difference(sh.union_all([disk(0,-8,5),sh.box(-5,-22,5,-8),sh.box(-2,4,2,11)]))]
+ elif name=='Sail':
+  a=[ln((0,-5),(0,25)),slab((3,22),(20,0),(4,-2),(7,9)),slab((-4,16),(-19,0),(-3,-2)),slab((-24,-5),(24,-5),(14,-14),(-14,-14)),star(-16,20,5)]
+ elif name=='Shuttle':a=[slab((-26,1),(-14,10),(14,10),(26,1),(14,-9),(-14,-9)).difference(sh.box(-11,-5,11,6)),twin(ln((5,-15),(16,-20))),ln((-8,-1),(8,-1)),star(0,21,6)]
+ elif name=='Drop':a=[leaf(0,-6,0,10,31),arc(0,3,19,201,339,3.7),ln((-7,-20),(7,-20))]
+ else:raise KeyError(name)
+ return sh.union_all(a).buffer(.39,quad_segs=2).buffer(-.3,quad_segs=2).simplify(.16,preserve_topology=True)
+def emblem(f,name):
+ import shapely as sh
+ design=shape(name)
+ # Chased, slightly domed cast brass. Chamfer actual boundaries, including holes.
+ def station(p,depth):
+  x,z=p
+  return x*.01,-depth-.0016*cos(.09*x)*cos(.09*z),z*.01
+ def face(pg,depth):
+  for t in sh.get_parts(sh.constrained_delaunay_triangles(pg)):
+   ring=list(sh.orient_polygons(t).exterior.coords)[:3]
+   f.face('bronze',[station(p,depth) for p in ring],uv=[(x*.01,z*.01) for x,z in ring])
+ with f.at(0,-.692,-.604,pi/2):
+  for s in (0,pi):
+   with f.at(a=s):
+    for pg in sh.get_parts(design):
+     if pg.area<.06:continue
+     pg=sh.orient_polygons(pg)
+     if f.lod:
+      face(pg.simplify(.9),.075)
+      continue
+     face(pg,.081)
+     for loop in [pg.exterior,*pg.interiors]:
+      pts=np.array(loop.coords);e=np.diff(pts,axis=0)
+      n=e[:,::-1]*[1,-1];n/=np.maximum(1e-6,np.linalg.norm(n,axis=1)[:,None])
+      avg=(n+np.roll(n,1,axis=0))*.5
+      ring=pts[:-1];rim=ring+.242*avg
+      for i,b in enumerate(ring):
+       j=(i+1)%len(ring)
+       for a,h,l,c in [(rim,.058,.074,rim),(rim,.074,.081,ring)]:
+        f.face('bronze',[station(a[i],h),station(a[j],h),station(c[j],l),station(c[i],l)])
+    for x,z in [(-30,0),(30,0),(0,-34)]:
+     f.beam('ivory',(x*.01,-.06,z*.01),(x*.01,-.088,z*.01),.029,rounds=6)
+def register(lib):
+ lib.update(Medallion=lambda f:hanger(f,True),GuildBoard=lambda f:hanger(f,False))
+ for name in groups:lib['Mark'+name]=lambda f,n=name:emblem(f,n)
+
+boards={'shield':'ReedSign','round':'Medallion','bound':'GuildBoard'}
+def hanger(f,roundel):
+ from fittings import mount,bend,hoop
+ mount(f)
+ with f.at(0,-.692,-.604,pi/2):
+  if roundel:
+   profile=[(.463*cos(t),.419*sin(t)) for t in np.arange(32 if not f.lod else 16)*tau/(32 if not f.lod else 16)]
+   field='basalt'
+   straps=[-.207,.207]
+  else:
+   profile=[(-.461,-.272),(-.334,-.413),(.334,-.413),(.461,-.272),(.461,.278),(.359,.375),(-.359,.375),(-.461,.278)]
+   field='oak';straps=[-.363,.363]
+  for x in straps:
+   hoop(f,x,0,.491,.116,.026,'bronze' if roundel else 'iron')
+  f.slab('cedar',profile,0,.092)
+  for a in (0,pi):
+   with f.at(a=a):
+    f.socket('face',0,-.063,0)
+    f.slab(field,profile,-.053,.02)
+    def band(m,r,y,w):bend(f,m,[(x*r,y,z*r) for x,z in profile+[profile[0]]],w)
+    band('bronze' if roundel else 'iron',1,-.054,.039)
+    if roundel:
+     if f.lod:continue
+     band('bronze',.926,-.065,.012)
+     for j in range(28):
+      t=tau*(j+.5)/28
+      if abs(sin(t))>.978:continue
+      x=.413*cos(t);z=.37*sin(t)
+      f.beam('ivory',(x,-.062,z),(x,-.077,z),.015,rounds=6)
+     for x in straps:f.beam('bronze',(x,-.029,.343),(x,-.029,.437),.054,rounds=7)
+    else:
+     for x in straps:
+      f.box('iron',x,-.074,-.006,.059,.034,.728,.005)
+      for z in [-.291,.008,.284]:f.beam('bronze',(x,-.085,z),(x,-.111,z),.034,rounds=7)
+     if not f.lod:
+      for z in (-.226,-.059,.119,.285):f.beam('shadow',(-.332,-.062,z),(.332,-.062,z),.004)

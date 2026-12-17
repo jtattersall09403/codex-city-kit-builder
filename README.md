@@ -24,7 +24,7 @@ python tools/city.py plan --input examples/trades.json
 python -m unittest discover -s tests
 ~~~
 
-The example has 93 placements. Change plot widths, level counts, balcony positions and the street bearing in a copy. Inspect the shared walls, doors and roof ends. The larger [crossing](examples/crossing.json) shows nested assemblies.
+The example has 94 placements. Change plot widths, level counts, balcony positions and the street bearing in a copy. Inspect the shared walls, doors and roof ends. The larger [crossing](examples/crossing.json) shows nested assemblies.
 
 ## Rebuild the exterior and open the explorer
 
@@ -60,3 +60,7 @@ bash src/web.sh
 Use a reference you have rights to use. Run the [paired crop script](review/grid-pairs.sh) with source, actual and a fresh output path. Add your observations to the register. A fresh checkout starts without the author's private image history. No screenshot is an approval. See [verification](docs/verification.md).
 
 Generated assets, downloads, the downstream project and local review history stay in work. Source control contains the city definition and generators. Release exports should be versioned separately once verified.
+
+## Give a building an identity
+
+Try [three standalone signs](examples/signs.json) or edit the shop in [an attached street](examples/trades.json). In the 3D viewer open Kit, select MarkAnvil and change the board or emblem. See [how services are matched](docs/services.md).

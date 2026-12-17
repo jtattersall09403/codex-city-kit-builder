@@ -54,3 +54,10 @@ p.write_text(json.dumps(v,indent=1))
 
 v.update(BathEntry=[[-43.84,35.616,4.286],[-41.24,29.1,5.138],20],ForgeEntry=[[-12.808,-42.662,4.26],[-19.068,-45.39,4.803],23],ForgeReturn=[[-17.54,-45.3,4.27],[-9,-42.35,4.645],23],LinenAlley=[[.31,41.83,4.307],[.1,35.43,4.25],20],Yards=[[-46.1,56.6,32.3],[-40.5,24.1,2.855],30])
 p.write_text(json.dumps(v,indent=1))
+
+v.update(ForgeEntry=[[-12.77,-45.364,4.347],[-19.7,-47.7,4.96],24],ForgeReturn=[[-18.22,-47.3,4.427],[-12.57,-42.7,4.318],22])
+for k,x,y,z,a,g,*_ in json.load(open('atlas/city.json'))['layout']:
+ if not k.startswith('Mark'):continue
+ def at(u,r,h):return [x+u*cos(a)+r*sin(a),y+u*sin(a)-r*cos(a),z+h]
+ for side,prefix in [(1,'Badge'),(-1,'Reverse')]:v[prefix+k[4:]]=[at(side*1.96,1.37,-.89),at(0,.667,-.503),38]
+p.write_text(json.dumps(v,indent=1))

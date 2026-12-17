@@ -1,0 +1,7 @@
+{
+ "site":[
+  {"id":"West smith","recipe":"sign","pose":[-4,0,0,0],"parameters":{"service_id":"trader-blacksmith","board":"bound"}},
+  {"id":"Mercers","recipe":"sign","pose":[0,0,0,0],"parameters":{"service_id":"trader-clothier","board":"shield"}},
+  {"id":"Lending house","recipe":"sign","pose":[4,0,0,0],"parameters":{"service_id":"moneylender","board":"round"}}
+ ]
+}

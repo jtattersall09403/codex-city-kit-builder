@@ -35,7 +35,7 @@ def geometry():
   v=q-p;return [*(p[:2]+d*v[:2]/np.linalg.norm(v[:2])),p[2]]
  roads['Triumph']=[list(p),offset(p,q,3.156),offset(q,p,1.637),list(q),offset(q,r,1.62),offset(r,q,3.537),list(r)]
  roads['Bath approach']=[[-42.14,31.76,2.6],[-43.81,35.46,2.6]]
- roads['Forge approach']=[[-17.17,-44.75,2.6],[-13.35,-42.57,2.6],[-7,-42,2.6]]
+ roads['Forge approach']=[[-17.22,-47.36,2.6],[-14.57,-44.62,2.6],[-7,-42,2.6]]
  register.align(roads)
 def width(k):
  return {'Blackwood Way':5.7,'North Rise':4.9,'Triumph':5.1,'east':5.2,'south':4.7,'north':3.6,'Giovesse':3.7,'Bath approach':2.73,'Forge approach':3.05}.get(k,3.8)
