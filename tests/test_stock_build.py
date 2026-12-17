@@ -62,6 +62,27 @@ class TestBuild(unittest.TestCase):
                              sorted(json.loads((self.out/'atlas/city.json').read_bytes())['surfaces']))
             return result
 
+    def test_detached_room_constructor(self):
+        # Use the ordinary registry. The output stage and source site
+        # deliberately have no installed district or entrance records.
+        import roomset,smithy,surface_bake
+        def part(fn,key,*args):
+            self.assertIs(fn.func,smithy.build)
+            self.assertEqual(fn.keywords['h']['shell'],key)
+            return self.part(fn,key,*args)
+        with patch.object(roomset,'exterior',side_effect=AssertionError('matched a door')), \
+             patch.object(stock,'_part',part),patch.object(stock,'_meshes',self.meshes), \
+             patch.object(surface_bake,'ensure',return_value={'mipBytes':456}):
+            result=stock.generate(self.site,['SmithyShop'],self.out,zone='room',
+                                  writer=sys.executable,projections=[])
+        self.assertEqual(result['zone'],'room')
+        self.assertEqual(self.calls,[('SmithyShop',0,True),('SmithyShop',0,False),
+                                     ('SmithyShop',1,False)])
+        self.assertFalse((self.site/'atlas').exists())
+        # The placed path must continue to reject missing entrances.
+        with self.assertRaisesRegex(ValueError,'exterior entrance'):
+            roomset.rooms(source={'layout':[]},only={'SmithyShop'})
+
     def test_custom_registered_projection(self):
         result=self.generate(catalogue=[self.recipe()],contacts={'Tread':['right','left']})
         self.assertEqual(result,json.loads((self.out/'stock.json').read_bytes()))

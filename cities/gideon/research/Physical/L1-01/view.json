@@ -1,0 +1,413 @@
+{
+ "eye": [
+  3.4730071271639833,
+  -10.17892420764699,
+  3.948566219952758
+ ],
+ "aim": [
+  3.361701965332031e-05,
+  0.035703763365745544,
+  1.701348066329956
+ ],
+ "sun": [
+  0.6440126299858093,
+  -0.528420627117157,
+  0.5531903505325317
+ ],
+ "lens": 44.0,
+ "width": 640,
+ "height": 480,
+ "ambientSamples": 8,
+ "covered": 54234,
+ "reverse": 0,
+ "materials": {
+  "ashlar": [
+   "97457668471184ee9a11db55d6a982499dfdd46cc7c0d32536d2cf2f54903f6b",
+   "c47a6273f53d4d792ef2b73aa04d9c18fc5982ab63937ce458cfb16fc85e2ed8"
+  ],
+  "oak": [
+   "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+   "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+  ],
+  "quarry": [
+   "558d600ff118be6b446291a99da5e9f8ca065e9081b095b28fa7047cdafc46b6",
+   "c965ea53eb18199f94ae68b3e2687ad871a2f83633dcd80794add9d08c2bea7b"
+  ],
+  "freestone": [
+   "aabdfcd3c49f20340be56330ada6bcf9c4860b11ae9c3834328f6b55bff082f5",
+   "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+  ],
+  "ivory": [
+   "12acf187712b78c1bdc042bb9e220fa87b580ee80cf472c4646145fe4da4f8f9",
+   "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+  ],
+  "ochre": [
+   "ae4f1ca292578d5eb7a855b5a77ed76577a676ffd6aaa79ed34442b52ebde4b2",
+   "b8c6aa399a2df6ea3f07b690c05e09daa5ccab774c20f469995d1fa8e640ea6c"
+  ],
+  "splash": [
+   "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+   "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+  ],
+  "patina": [
+   "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+   "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+  ]
+ },
+ "exposed": [
+  {
+   "family": "6fca8662af51ed3db4a8ba27",
+   "operator": "box",
+   "pixels": 17502,
+   "reversePixels": 0,
+   "seenTriangles": 22,
+   "peakPixels": 5515,
+   "peak": [
+    "ashlar",
+    41
+   ],
+   "largestDiscMM": 862.55,
+   "largest": [
+    "ashlar",
+    4
+   ]
+  },
+  {
+   "family": "e023ee71f7fd7f39b8ed1135",
+   "operator": "box",
+   "pixels": 6269,
+   "reversePixels": 0,
+   "seenTriangles": 138,
+   "peakPixels": 261,
+   "peak": [
+    "freestone",
+    872
+   ],
+   "largestDiscMM": 186.74,
+   "largest": [
+    "freestone",
+    914
+   ]
+  },
+  {
+   "family": "eef2412c7e3e35608f60cd2f",
+   "operator": "box",
+   "pixels": 5461,
+   "reversePixels": 0,
+   "seenTriangles": 23,
+   "peakPixels": 1391,
+   "peak": [
+    "splash",
+    40
+   ],
+   "largestDiscMM": 322.63,
+   "largest": [
+    "splash",
+    40
+   ]
+  },
+  {
+   "family": "758c5334eac6718cad2dbad0",
+   "operator": "leaded quarry",
+   "pixels": 4335,
+   "reversePixels": 0,
+   "seenTriangles": 112,
+   "peakPixels": 1048,
+   "peak": [
+    "quarry",
+    138
+   ],
+   "largestDiscMM": 555.22,
+   "largest": [
+    "quarry",
+    142
+   ]
+  },
+  {
+   "family": "5cb55854a655a9f55bf00a40",
+   "operator": "box",
+   "pixels": 3362,
+   "reversePixels": 0,
+   "seenTriangles": 83,
+   "peakPixels": 205,
+   "peak": [
+    "freestone",
+    265
+   ],
+   "largestDiscMM": 216.38,
+   "largest": [
+    "freestone",
+    160
+   ]
+  },
+  {
+   "family": "607bfc6b338e8fa03e967834",
+   "operator": "stone course",
+   "pixels": 2686,
+   "reversePixels": 0,
+   "seenTriangles": 105,
+   "peakPixels": 144,
+   "peak": [
+    "freestone",
+    1010
+   ],
+   "largestDiscMM": 160.17,
+   "largest": [
+    "freestone",
+    1103
+   ]
+  },
+  {
+   "family": "bcdbc02d5253433cef3b1dcc",
+   "operator": "stone course",
+   "pixels": 1979,
+   "reversePixels": 0,
+   "seenTriangles": 35,
+   "peakPixels": 201,
+   "peak": [
+    "freestone",
+    58
+   ],
+   "largestDiscMM": 408.47,
+   "largest": [
+    "freestone",
+    103
+   ]
+  },
+  {
+   "family": "cf68ad2661d47c61784faacc",
+   "operator": "stone course",
+   "pixels": 1854,
+   "reversePixels": 0,
+   "seenTriangles": 62,
+   "peakPixels": 139,
+   "peak": [
+    "patina",
+    91
+   ],
+   "largestDiscMM": 193.38,
+   "largest": [
+    "patina",
+    155
+   ]
+  },
+  {
+   "family": "bba02bf381b06312010021ab",
+   "operator": "arch",
+   "pixels": 1482,
+   "reversePixels": 0,
+   "seenTriangles": 132,
+   "peakPixels": 65,
+   "peak": [
+    "freestone",
+    572
+   ],
+   "largestDiscMM": 94.76,
+   "largest": [
+    "freestone",
+    1408
+   ]
+  },
+  {
+   "family": "9b2609f133d149b8aea1ada2",
+   "operator": "slab",
+   "pixels": 1439,
+   "reversePixels": 0,
+   "seenTriangles": 49,
+   "peakPixels": 53,
+   "peak": [
+    "ochre",
+    106
+   ],
+   "largestDiscMM": 15.87,
+   "largest": [
+    "ochre",
+    110
+   ]
+  },
+  {
+   "family": "7669d4a6c828cc22227de5ce",
+   "operator": "box",
+   "pixels": 1344,
+   "reversePixels": 0,
+   "seenTriangles": 5,
+   "peakPixels": 824,
+   "peak": [
+    "ashlar",
+    77
+   ],
+   "largestDiscMM": 627.44,
+   "largest": [
+    "ashlar",
+    76
+   ]
+  },
+  {
+   "family": "2b261d47b8653b1bb5998c07",
+   "operator": "stone course",
+   "pixels": 1311,
+   "reversePixels": 0,
+   "seenTriangles": 45,
+   "peakPixels": 146,
+   "peak": [
+    "freestone",
+    339
+   ],
+   "largestDiscMM": 103.62,
+   "largest": [
+    "freestone",
+    339
+   ]
+  },
+  {
+   "family": "fe704b254f8ca0722e131dce",
+   "operator": "drip cap",
+   "pixels": 1011,
+   "reversePixels": 0,
+   "seenTriangles": 271,
+   "peakPixels": 20,
+   "peak": [
+    "ivory",
+    85
+   ],
+   "largestDiscMM": 203.54,
+   "largest": [
+    "ivory",
+    75
+   ]
+  },
+  {
+   "family": "b0611642ca9c1d681ab32953",
+   "operator": "box",
+   "pixels": 1010,
+   "reversePixels": 0,
+   "seenTriangles": 6,
+   "peakPixels": 593,
+   "peak": [
+    "ashlar",
+    113
+   ],
+   "largestDiscMM": 604.72,
+   "largest": [
+    "ashlar",
+    113
+   ]
+  },
+  {
+   "family": "b920bc55bc0479e817579f3e",
+   "operator": "timber",
+   "pixels": 966,
+   "reversePixels": 0,
+   "seenTriangles": 12,
+   "peakPixels": 130,
+   "peak": [
+    "oak",
+    69
+   ],
+   "largestDiscMM": 61.12,
+   "largest": [
+    "oak",
+    63
+   ]
+  },
+  {
+   "family": "222f7cab11e74f7e9193641d",
+   "operator": "timber",
+   "pixels": 773,
+   "reversePixels": 0,
+   "seenTriangles": 8,
+   "peakPixels": 155,
+   "peak": [
+    "oak",
+    99
+   ],
+   "largestDiscMM": 83.97,
+   "largest": [
+    "oak",
+    96
+   ]
+  },
+  {
+   "family": "2ba1815e3f63c851c13f2a8d",
+   "operator": "beam",
+   "pixels": 627,
+   "reversePixels": 0,
+   "seenTriangles": 6,
+   "peakPixels": 163,
+   "peak": [
+    "oak",
+    17
+   ],
+   "largestDiscMM": 87.22,
+   "largest": [
+    "oak",
+    21
+   ]
+  },
+  {
+   "family": "51a73cdace004b02dfe0b10e",
+   "operator": "timber",
+   "pixels": 596,
+   "reversePixels": 0,
+   "seenTriangles": 5,
+   "peakPixels": 180,
+   "peak": [
+    "oak",
+    0
+   ],
+   "largestDiscMM": 112.07,
+   "largest": [
+    "oak",
+    2
+   ]
+  },
+  {
+   "family": "40880d2b5e4be7331506f8ec",
+   "operator": "box",
+   "pixels": 226,
+   "reversePixels": 0,
+   "seenTriangles": 20,
+   "peakPixels": 45,
+   "peak": [
+    "freestone",
+    4
+   ],
+   "largestDiscMM": 126.42,
+   "largest": [
+    "freestone",
+    35
+   ]
+  },
+  {
+   "family": "6890849e5f7c304608d4d088",
+   "operator": "bedding",
+   "pixels": 1,
+   "reversePixels": 0,
+   "seenTriangles": 1,
+   "peakPixels": 1,
+   "peak": [
+    "ashlar",
+    144
+   ],
+   "largestDiscMM": 646.52,
+   "largest": [
+    "ashlar",
+    144
+   ]
+  }
+ ],
+ "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only.",
+ "profile": "game",
+ "zone": "exterior",
+ "lod": 0,
+ "key": "ashlarlight",
+ "scale": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "mesh": "96c8ae995ebe29f50d999ad323d0f351a3612fe6ddf7327a14833bc801237f03",
+ "geometry": "dc7e6b1fe716818e2464d81726fa177123bacdd7fd1686ed349c9d80c4295c3e",
+ "triangles": 3102,
+ "imageSHA256": "6d938323596c957e1b369ebb28181ac270c1f981d554852c92bc02838b8da359"
+}

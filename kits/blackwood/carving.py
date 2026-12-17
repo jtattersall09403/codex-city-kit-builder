@@ -11,11 +11,17 @@ def banner(f):
   ext=(.42-abs(u-.5))*3.68+rag[i]+.08*sin(u*21.8)
   x=(u-.5)*1.77+.066*sin(v*6)*v
   y=-.036+.037*cos(u*29+v*.82)+.022*sin(u*49+2*v)+.033*cos(u*7-v*3)-.059*v
-  return ((x,y,.12-6.49*v+ext*v**6),(u,1-v))
+  # A high central notch can reverse the last rows over the hanging
+  # hem. Leave room for the lining while keeping the original cut.
+  z=max(-6.49*v+ext*v**6,-6.49+ext+2.1*(1-v))
+  return ((x,y,.12+z),(u,1-v))
+ from fibre_stock import faced_cloth
+ patches=[]
  for i in range(nx):
   for j in range(ny):
    p,q=zip(*(pt(ii,jj,1) for ii,jj in [(i,j+1),(i+1,j+1),(i+1,j),(i,j)]))
-   for s in (1,-1):f.face('brocade',p[::s],uv=q[::s])
+   patches.append(('brocade',p,q))
+ for m,p,q in faced_cloth(f,patches):f.face(m,p,uv=q)
  for j in range(7):f.box('iron',.247*(j-3),-.049,.09,.044,.104,.172,.008)
 def relief(f,rise):
  if f.lod:return

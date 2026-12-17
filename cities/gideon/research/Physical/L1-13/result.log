@@ -1,0 +1,34 @@
+1 [84, 140]
+0 [700, 400]
+Before 96 1.2118797
+side 0 area 0.6059149 seams 53 of 53 texels [  18.9   647.45 1113.79 1271.34] normal delta [ 0.    0.   30.43]
+worst seam [  0.214 -13.615   5.235   0.323 -13.599   5.373]
+RimBanner 400 1.2245879
+side 0 area 0.6040485 seams 0 of 199 texels [0.  0.  0.  0.5] normal delta [0. 0. 0.]
+Distant 140 1.2195637
+side 0 area 0.6011549 seams 0 of 51 texels [0.  0.  0.5 0.5] normal delta [ 0.    0.   45.32]
+begin madder
+madder [1, 21, 0.178]
+madder roughness [0.751 0.803 0.857]
+madder_n 5592560
+madder 2796344
+Before coverage 1.0 median distance 0.666 mip percentiles [0.    0.019 0.432]
+RimBanner coverage 1.0 median distance 0.663 mip percentiles [0.    0.    0.224]
+Before coverage 0.515 median distance 2.47 mip percentiles [2.085 2.107 2.225]
+RimBanner coverage 0.515 median distance 2.47 mip percentiles [2.067 2.099 2.158]
+madder native angles edge vs interior 1.073 1.091
+madder native linear edge vs interior 1.013 1.022
+madder BC angles edge vs interior 1.564 1.408
+madder BC linear edge vs interior 1.098 1.116
+DetailOld angular rms/p95 1.713 3.177 normal field rms slopes 1.956
+DetailOld Frontal rms/p95 2.083 4.0 normal only 0.528 color only 2.029 contrast 1.0199
+DetailOld Grazing rms/p95 1.889 4.0 normal only 1.38 color only 1.336 contrast 1.0178
+DetailNew angular rms/p95 1.713 3.192 normal field rms slopes 2.008
+DetailNew Frontal rms/p95 2.135 4.0 normal only 0.611 color only 2.06 contrast 1.0254
+DetailNew Grazing rms/p95 1.741 4.0 normal only 1.084 color only 1.387 contrast 1.02
+HangOld angular rms/p95 1.436 2.669 normal field rms slopes 1.007
+HangOld Frontal rms/p95 1.91 4.0 normal only 0.463 color only 1.86 contrast 1.0219
+HangOld Grazing rms/p95 1.796 4.0 normal only 1.285 color only 1.299 contrast 1.0205
+HangNew angular rms/p95 1.483 2.758 normal field rms slopes 1.031
+HangNew Frontal rms/p95 1.964 4.0 normal only 0.531 color only 1.902 contrast 1.0214
+HangNew Grazing rms/p95 1.777 4.0 normal only 1.219 color only 1.331 contrast 1.0183

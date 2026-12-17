@@ -22,7 +22,7 @@ def region(tile):
 
 
 def sprig(f,root,tip,width,facing=(0,-1,0),*,tile=None,pair=True,bow=.08,
-          material='leafcards',knee=None,attachment=None):
+          material='leafcards',knee=None,attachment=None,trim=False):
     """Two narrow facets per card share the stem and turn towards the light.
 
     Use a single card against a branch or paired oblique cards for a loose
@@ -47,7 +47,7 @@ def sprig(f,root,tip,width,facing=(0,-1,0),*,tile=None,pair=True,bow=.08,
             raise ValueError('Midrib turns back on itself')
         stations=[(start,.02),(mid,.5),(end,.98)]
     if attachment is not None:
-        # One ribbon turns over the coping. Use a fully covered strip
+        # Join consecutive spray bases from the coping. Use an opaque strip
         # inside the green lance so it batches with the distant leaves.
         base,diameter=attachment
         anchor=np.asarray(base,float)
@@ -56,7 +56,13 @@ def sprig(f,root,tip,width,facing=(0,-1,0),*,tile=None,pair=True,bow=.08,
                uv=[(.080,.136),(.096,.136),(.096,.334),(.080,.334)])
     # Distant leaves keep the same anchors, width, tile, splay and length.
     # A single quad per spray carries the silhouette between the same tips.
-    margins=(-.4921875,.4921875) if f.lod else (-.4921875,0.,.4921875)
+    # Trim only transparent margins. Equally scale geometry and UV offset
+    # from the stem so the visible outline and the surface gradient stay put.
+    # All fractions are dyadic for the half-float SSE UV stream.
+    widths=(63,63,63)
+    if trim:
+        widths={0:(44,57,35),1:(54,54,54),3:(42,42,42)}.get(tile,widths)
+        if tile==0 and knee is None:widths=(57,57,57)
     if f.lod:bow=0.
     for angle in ((-.411,.841) if pair else (0.,)):
         axis=side*cos(angle)+face*sin(angle)
@@ -65,6 +71,8 @@ def sprig(f,root,tip,width,facing=(0,-1,0),*,tile=None,pair=True,bow=.08,
         for centre,v in stations:
             # Bow both margins away from the illuminated ridge. The
             # texture, rather than a coplanar reverse sheet, cuts the edge.
+            half=widths[round(2*v)]/128
+            margins=(-half,half) if f.lod else (-half,0.,half)
             row=[(centre+width*(axis*t-front*(2*abs(t)*bow)),
                   (u0+scale*(.5+t),v0+scale*v)) for t in margins]
             if prior is not None:
@@ -105,8 +113,8 @@ def hanging(f,path,diameter,index,*,broad):
         width=(.438 if broad else .396)*(1+.117*cos(phase))
         normal=((.5 if broad else .378)*sin(phase+.83),-1,.12)
         sprig(f,_seat(f,pts[a]),tip,width,normal,tile=1 if broad else 3,
-              pair=(index+2*j)%4==0,bow=.059+.019*sin(phase),
-              attachment=(_seat(f,pts[0]),diameter) if f.lod and not j else None)
+              trim=True,pair=(index+2*j)%4==0,bow=.059+.019*sin(phase),
+              attachment=(_seat(f,pts[anchors[j-1] if j else 0]),diameter) if f.lod else None)
     if not f.lod:vine(f,pts[sorted(keep)],diameter)
 
 
@@ -117,7 +125,7 @@ def frond(f,path,width,*,roll=0.):
     start=_seat(f,pts[2]-.007*_unit(pts[2]-pts[1]))
     end=pts[-1]+[.084,0,.014]
     knee=pts[(len(pts)+2)//2]
-    sprig(f,start,end,width,(-.43,roll,1),tile=0,pair=False,knee=knee)
+    sprig(f,start,end,width,(-.43,roll,1),tile=0,pair=False,knee=knee,trim=True)
 
 
 def lance(f,height,reach,radius,twist,curl,*,weathered=False):
@@ -126,14 +134,15 @@ def lance(f,height,reach,radius,twist,curl,*,weathered=False):
     Two spans carry the original raised centre and returning tip. Keep the
     fold in close views. At distance retain the bend with four triangles.
     """
-    margin=2**-7
-    axis=(margin,.5,1-margin) if not f.lod else (margin,1-margin)
+    widths=(55,59,44) if weathered else (48,59,44)
     u0=.25 if weathered else 0.
     rows=[]
     # The three stations trace the measured high point of the solid stock.
     for t in (0.,.5,1.):
         x=.009 if t==0. else reach*(.42*t+.58*t*t)
         z=height*(1.42*t-(.42+curl)*t*t)
+        half=widths[round(2*t)]/128
+        axis=(.5-half,.5,.5+half) if not f.lod else (.5-half,.5+half)
         row=[]
         for u in axis:
             y=(.5-u)*2.22*radius

@@ -1,0 +1,186 @@
+{
+ "total": [
+  {
+   "faces": 294120,
+   "features": 135934,
+   "longEdges": 86714,
+   "flatDiscs": 28712,
+   "facetCandidates": 37705,
+   "degenerateFaces": 0,
+   "nonManifoldEdges": 0
+  },
+  {
+   "faces": 267120,
+   "features": 126583,
+   "longEdges": 90017,
+   "flatDiscs": 29472,
+   "facetCandidates": 36210,
+   "degenerateFaces": 0,
+   "nonManifoldEdges": 0
+  }
+ ],
+ "records": [
+  [
+   "ashlarlight",
+   4008,
+   3948,
+   "3aed7218cfa8093d063907e07c51542a271429f808d05c2c863ee249d1770a38",
+   120,
+   [
+    {
+     "faces": 91200,
+     "features": 42960,
+     "longEdges": 27240,
+     "flatDiscs": 8640,
+     "facetCandidates": 11640,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 84000,
+     "features": 40320,
+     "longEdges": 27840,
+     "flatDiscs": 8640,
+     "facetCandidates": 11160,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ]
+  ],
+  [
+   "Grille",
+   4193,
+   4113,
+   "9156b481952b1e110249c8a0d825cf2c22ffc3fcb716eee3c4043162d418cc23",
+   16,
+   [
+    {
+     "faces": 12160,
+     "features": 5648,
+     "longEdges": 3568,
+     "flatDiscs": 1168,
+     "facetCandidates": 1440,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 10880,
+     "features": 5200,
+     "longEdges": 3728,
+     "flatDiscs": 1216,
+     "facetCandidates": 1408,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ]
+  ],
+  [
+   "bricklight",
+   5392,
+   5332,
+   "969c05aa908ec359f31495908444ff45d6e154c3bb46c4fcfa812d92b9a30cce",
+   32,
+   [
+    {
+     "faces": 24320,
+     "features": 11086,
+     "longEdges": 7072,
+     "flatDiscs": 2368,
+     "facetCandidates": 3314,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 22400,
+     "features": 10446,
+     "longEdges": 7294,
+     "flatDiscs": 2438,
+     "facetCandidates": 3218,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ]
+  ],
+  [
+   "ochrelight",
+   3273,
+   3201,
+   "270ec8e51b577be48f1f21ad41775c57d2fd25bdeb9c68c10ec090219c84715b",
+   82,
+   [
+    {
+     "faces": 62320,
+     "features": 28477,
+     "longEdges": 18346,
+     "flatDiscs": 6221,
+     "facetCandidates": 7758,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 56416,
+     "features": 26470,
+     "longEdges": 19252,
+     "flatDiscs": 6470,
+     "facetCandidates": 7512,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ]
+  ],
+  [
+   "bricklightB",
+   5451,
+   5383,
+   "e91855aa4d18b042ac416c2ce7ad5507ebc5b295fed47ed30ca11043aff8feb0",
+   22,
+   [
+    {
+     "faces": 16720,
+     "features": 7624,
+     "longEdges": 4925,
+     "flatDiscs": 1634,
+     "facetCandidates": 2200,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 15224,
+     "features": 7162,
+     "longEdges": 5095,
+     "flatDiscs": 1681,
+     "facetCandidates": 2134,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ]
+  ],
+  [
+   "ochrelightB",
+   3303,
+   3223,
+   "9a1cd51f026a287c353aa58e3c5822f9e59b82b94749cb0a5c3aa9ccb13d514d",
+   115,
+   [
+    {
+     "faces": 87400,
+     "features": 40139,
+     "longEdges": 25563,
+     "flatDiscs": 8681,
+     "facetCandidates": 11353,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 78200,
+     "features": 36985,
+     "longEdges": 26808,
+     "flatDiscs": 9027,
+     "facetCandidates": 10778,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ]
+  ]
+ ]
+}

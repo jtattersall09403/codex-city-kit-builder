@@ -1,0 +1,71 @@
+{
+ "archivedProbe": "wood138/contact/bearing_pack.py",
+ "capture": {
+  "gameSeat": {
+   "cedar": {
+    "archived": [
+     128,
+     "3a05da87964b5b9253aa3a65547a3866e1cc937ad23fc33c2f8dee48d4bb5ff0"
+    ],
+    "live": [
+     128,
+     "3a05da87964b5b9253aa3a65547a3866e1cc937ad23fc33c2f8dee48d4bb5ff0"
+    ]
+   },
+   "freestone": {
+    "archived": [
+     80,
+     "1b2994e3719d494cf6ef53fb3cb0c860ac399a813908932714fed44ad91c53d0"
+    ],
+    "live": [
+     80,
+     "1b2994e3719d494cf6ef53fb3cb0c860ac399a813908932714fed44ad91c53d0"
+    ]
+   },
+   "oak": {
+    "archived": [
+     199,
+     "fe421da5977b8b7c6c6e10d5843a458dc519a18ab2fbd6de28e7313893fcbe1e"
+    ],
+    "live": [
+     199,
+     "fe421da5977b8b7c6c6e10d5843a458dc519a18ab2fbd6de28e7313893fcbe1e"
+    ]
+   }
+  },
+  "sourceSeat": {
+   "cedar": {
+    "archived": [
+     298,
+     "b59967cc5ac0521b8137505dad4f5e2f1b3b85b8e13a3ee2f7d93fe6a860bf20"
+    ],
+    "live": [
+     298,
+     "b59967cc5ac0521b8137505dad4f5e2f1b3b85b8e13a3ee2f7d93fe6a860bf20"
+    ]
+   },
+   "freestone": {
+    "archived": [
+     736,
+     "f76743ba103545347ac2b702ff0d6e576cb5849df8f51d149fd4c0688fc39480"
+    ],
+    "live": [
+     736,
+     "f76743ba103545347ac2b702ff0d6e576cb5849df8f51d149fd4c0688fc39480"
+    ]
+   },
+   "oak": {
+    "archived": [
+     673,
+     "995b7356eccff3642bd1a0953d6a140d83fe9857ebae7b043172bf5444c704b3"
+    ],
+    "live": [
+     673,
+     "995b7356eccff3642bd1a0953d6a140d83fe9857ebae7b043172bf5444c704b3"
+    ]
+   }
+  }
+ },
+ "manifest": "64a01fc0c8dfbab5eb598ed53cb09d0bca8526a2fc3263b39fa0be88f9687fb6",
+ "method": "Hash the same cropped packed worktop, seat and stone faces before burial in source and game. All six arrays reproduce the retained worktop samples exactly."
+}

@@ -34,7 +34,9 @@ class Fabric:
   p=np.asarray(p,dtype=float)
   if len(p)<3:return
   self.faces[m].append((p@self.R.T+self.org,p if uv is None else np.column_stack((uv,np.zeros(len(p)))),shift))
- def box(self,m,x,y,z,w,d,h,b=0,hit=False,*,drip=False,exposed=False):
+ def box(self,m,x,y,z,w,d,h,b=0,hit=False,*,drip=False,exposed=False,max_recess=None,lining=None):
+  if exposed=='both' and m not in ('ashlar','splash'):
+   raise ValueError('Two-sided courses need masonry')
   if min(w,d,h)<1e-5:return
   if hit:self.hit(x,y,z,w,d,h)
   if self.lod:b=0
@@ -58,16 +60,31 @@ class Fabric:
   if not self.lod and m in ('cedar','oak','drift') :
    from worked import timber
    if m=='drift':shift=(abs((x*.317+y*.284+z*.13)%1),abs((x*.738+y*.97+z*.543)%1))
-   return timber(self,m,x,y,z,w,d,h,b,shift)
+   if lining is not None and self.profile=='game':
+    from boardfield import panel
+    return panel(self,m,x,y,z,w,d,h,shift,lining)
+   return timber(self,m,x,y,z,w,d,h,b,shift,exposed=exposed)
   if not b:
    ring=[(x1,y1),(x2,y1),(x2,y2),(x1,y2)]
    self.loft(m,[[(*p,z1) for p in ring],[(*p,z2) for p in ring]],shift,wrap=False)
    return
   A=[(x1+b,y1+b),(x2-b,y1+b),(x2-b,y2-b),(x1+b,y2-b)]
   B=[(x1,y1+b),(x1+b,y1),(x2-b,y1),(x2,y1+b),(x2,y2-b),(x2-b,y2),(x1+b,y2),(x1,y2-b)]
-  self.loft(m,[[(*p,z1+b) for p in B],[(*p,z2-b) for p in B]],shift,False,wrap=False)
+  if exposed and self.profile=='game' and m in ('ashlar','splash') and w-2*b>.28 and h-2*b>.18:
+   from courses import wall
+   wall(self,m,x1+b,x2-b,y1,z1+b,z2-b,shift,wide=exposed=="both")
+   if exposed=='both':
+    with self.at(a=pi):wall(self,m,-x2+b,-x1-b,-y2,z1+b,z2-b,shift,wide=True)
+   for i in (0,1,3,4,5,6,7):
+    if i==6 and exposed=='both':continue
+    self.face(m,[(*B[i-1],z1+b),(*B[i],z1+b),(*B[i],z2-b),(*B[i-1],z2-b)],shift)
+  else:
+   self.loft(m,[[(*p,z1+b) for p in B],[(*p,z2-b) for p in B]],shift,False,wrap=False)
   for s,z0 in [(1,z2),(-1,z1)]:
-   self.face(m,[(*p,z0) for p in A[::s]],shift)
+   if s==1 and exposed and self.profile=='game' and m=='flags' and min(w,d)-2*b>2.45:
+    from flag_beds import field
+    field(self,A,z0,shift,max_recess=max_recess)
+   else:self.face(m,[(*p,z0) for p in A[::s]],shift)
    for i in range(4):
     a=(*A[i],z0);a2=(*A[(i+1)%4],z0)
     p,q,r=[(*B[j%8],z0-b*s) for j in range(i*2,i*2+3)]
@@ -96,19 +113,25 @@ class Fabric:
    if self.profile=='game' and m in ('patina','freestone','ivory','basalt','ashlar','oldstone','worn','wet','splash','damp'):
     from game_stock import stone_turn
     return stone_turn(self,m,x,y,profile,a)
+   if self.profile=='game' and m=='iron':
+    from polish import spike_profile
+    stock=spike_profile(profile)
+    if stock is not None:
+     from polish import peened_spike
+     return peened_spike(self,x,y,stock,n,a)
    n=circle(max(r for _,r in profile),n,m)
    if m in ('oak','cedar','drift'):
     from worked import finial
     return finial(self,m,x,y,profile,n,a)
    return turned(self,m,x,y,profile,n,a)
   self.loft(m,[[(x+r*cos(i*tau/n+a),y+r*sin(i*tau/n+a),z) for i in range(n)] for z,r in profile])
- def beam(self,m,a,b,w,d=None,bevel=0,hit=False,rounds=0):
+ def beam(self,m,a,b,w,d=None,bevel=0,hit=False,rounds=0,*,exposed=False):
   p=np.array(a);v=np.array(b)-p;h=np.linalg.norm(v)
   if h<.0001:return
   z=v/h;x=unit(np.cross([0,1,0] if abs(z[1])<.95 else [1,0,0],z))
   with self.at(*p,axes=np.stack([x,np.cross(z,x),z],1)):
    if rounds:self.turn(m,0,0,[(0,w/2),(h,w/2)],rounds)
-   else:self.box(m,0,0,h/2,w,d or w,h,bevel,hit)
+   else:self.box(m,0,0,h/2,w,d or w,h,bevel,hit,exposed=exposed)
  def bedding(self,m,y,clear,head,base=0,height=3.4,seat=.092):
   # A recessed continuous bed behind the seam between the returned jambs
   # and the infill. Keep collision, stop, reveal and clear opening intact.

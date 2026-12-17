@@ -183,8 +183,8 @@ def _one(key,dds,bc,versions):
         if mask.mode!='L' or mask.size!=(width,width):
             raise ValueError(f'{key} requires a matching 8-bit polish mask')
         polish=hashlib.sha256(mask.tobytes()).hexdigest()
-    shared={k:v for k,v in versions.items() if k not in ('refiner','finish')}
-    normal_recipe=dict(shared,refiner=versions['refiner'],polish=polish,
+    shared={k:v for k,v in versions.items() if k!='finish'}
+    normal_recipe=dict(shared,polish=polish,
                        normal=profile.normal,gloss=profile.gloss)
     maps={}
     pending=[]
@@ -195,7 +195,7 @@ def _one(key,dds,bc,versions):
             name=key+('_n' if normal else '')+'.dds'
             code='DXT5' if normal or cutout else 'DXT1'
             deps={n:v for n,v in inputs.items() if (n in (key+'_n.png',key+'_r.png'))==normal}
-            recipe=normal_recipe if normal else (dict(shared,refiner=versions['refiner']) if cutout else shared)
+            recipe=normal_recipe if normal else shared
             stamp=_hash([SCHEMA,name,code,deps,recipe])
             dest=dds.out/name
             previous=before.get('maps',{}).get(name,{})

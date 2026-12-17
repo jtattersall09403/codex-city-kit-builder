@@ -126,26 +126,49 @@ def hood(f):
  f.socket('wall',0,0,0)
  for s in [-1,1]:
   x=s*1.203
-  for z in [0,-.47]:f.box('iron',x,-.046,z,.127,.156,.193,.014)
-  bend(f,'iron',[(x,0,-1.121),(x,-.091,-.97),(x,-.246,-.742),(x,-.516,-.655),(x,-1.21,-.656)],.061,6)
-  f.box('iron',x,-.047,-1.035,.107,.163,.262,.007)
- f.beam('oak',(-1.336,-1.17,-.646),(1.336,-1.17,-.646),.089,rounds=9)
- f.beam('cedar',(-1.283,-.085,.013),(1.283,-.085,.013),.096,rounds=7)
+  # Recess the head plate behind the selvage. The shank extends
+  # back to dressed walls whose faces sit beyond the socket plane.
+  f.box('iron',x,.002,0,.127,.112,.193,.014)
+  f.box('iron',x,-.034,-.47,.127,.18,.193,.014)
+  bend(f,'iron',[(x,0,-1.121),(x,-.091,-.97),(x,-.246,-.742),(x,-.516,-.655),(x,-1.162,-.656)],.061,6)
+  f.box('iron',x,-.035,-1.035,.107,.187,.262,.007)
+ # Hold the spar under the liner. The hand-turned and coarse cores
+ # meet the same cloth at different depths after dressing.
+ if f.lod:
+  roller=(-1.168,-.648)
+  anchor=(-.0313,-.0351)
+ elif getattr(f,'profile','source')=='game':
+  roller=(-1.164,-.652)
+  anchor=(-.062,.0047)
+ else:
+  roller=(-1.1625,-.6535)
+  anchor=(-.0597,.0034)
+ f.beam('oak',(-1.336,*roller),(1.336,*roller),.089,rounds=9)
+ f.beam('cedar',(-1.283,*anchor),(1.283,*anchor),.096,rounds=7)
  if not f.lod:
   from fibre_stock import striped
   return striped(f,11,.218,(-.085,.061),(-1.17,-.600))
+ from fibre_stock import faced_cloth,bind_selvage,AWNING_STRIPES,AWNING_RUN
+ patches=[]
  for j in range(11):
   def pt(u,v):
    return ((j+u-5.5)*.218,-.07-v*1.14,-.583*v-.149*sin(pi*v)+.015*cos(u*tau))
-  m='madder' if j%2==0 else 'ivory'
+  m=AWNING_STRIPES[j%2]
   for i in range(4):
    a=i/4;b=a+.25
    for h in range(5):
     c=h*.2;d=c+.2
     pts=[pt(a,c),pt(a,d),pt(b,d),pt(b,c)]
-    for s in [1,-1]:f.face(m,pts[::s])
-   pts=[pt(a,1),pt(b,1)];pts+=[(x,y-.012,z-.136-.05*sin(pi*u)) for (x,y,z),u in zip(pts[::-1],[b,a])]
-   for s in [1,-1]:f.face(m,pts[::s])
+    # Carry the near cloth's woven chart down its length over each
+    # bend. Projecting independently from 3D rotates the stripe grain.
+    uv=[(q[0],AWNING_RUN*t) for q,t in zip(pts,(c,d,d,c))]
+    patches.append((m,pts,uv))
+   pts=[pt(a,1),pt(b,1)];pts+=[(x,y-.012,z-.136-.05*sin(pi*(u%1))) for (x,y,z),u in zip(pts[::-1],[b,a])]
+   pts=[pts[t] for t in (0,3,2,1)]
+   uv=[(x,AWNING_RUN+top[2]-z) for (x,y,z),top in zip(pts,(pts[0],pts[0],pts[3],pts[3]))]
+   patches.append((m,pts,uv))
+ for mat,p,q in faced_cloth(f,patches):f.face(mat,p,uv=q)
+ bind_selvage(f,*AWNING_STRIPES)
 def chute(f):
  f.socket('base',0,0,0);f.socket('top',0,0,3.4)
  from fired_stock import stack
@@ -237,7 +260,13 @@ def frontage(A,bays,depth,levels,service='home',side=-1,shade=False,lit=False,wa
  # Seat against the storey band or the exposed eaves fascia.
  seats={'hip':(.612,3.254),'pitch':(.645,3.254),'pan':(.4505,3.297)}
  projection,level=seats[roof_type] if levels==1 else (.2115,3.327)
- station=.951 if timber_face and levels>1 else 1.187
+ # The face of a worked oak band recedes from the nominal section.
+ # Bed the plate 2.5 mm into timber, keeping one datum for both cuts.
+ # Both hands measure -1.61 to +6.54 mm before bedding across detail levels.
+ if timber_face and levels>1:
+  projection-=.0025
+  station=.951
+ else:station=1.187
  signboard(A,service,door-side*station,y-projection,level,board=board)
  if shade:A('Shade',door+3.2*side,y-.041,3.274)
  if waste:

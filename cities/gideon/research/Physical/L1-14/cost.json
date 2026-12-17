@@ -1,0 +1,577 @@
+{
+ "Hip8x3": {
+  "placed": 1,
+  "results": [
+   {
+    "key": "Hip8x3",
+    "minimumHalfUVArea2": 0.00014903582632541656,
+    "cost": 201,
+    "longestEdge": 16.09498432,
+    "longestFacet": 16.094779692315523,
+    "facetCount": 143,
+    "seams": 32,
+    "maxSeamMM": 15.26254940032959,
+    "jumpCount": 55,
+    "maxJump": 58.1224880881734,
+    "stretch": [
+     1.7028,
+     2.0053,
+     2.1946
+    ],
+    "counts": {
+     "faces": 201,
+     "features": 210,
+     "longEdges": 121,
+     "flatDiscs": 64,
+     "facetCandidates": 143,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    "mesh": "26363a8a476f626793ccae420077a719db62d0b2accb9cc072a28fd3b6699a54",
+    "total": 120562,
+    "againstScan148": false
+   },
+   {
+    "key": "Hip8x3",
+    "minimumHalfUVArea2": 0.00014903582632541656,
+    "cost": 1265,
+    "longestEdge": 1.093283819,
+    "longestFacet": 0.19887522734209723,
+    "facetCount": 88,
+    "seams": 560,
+    "maxSeamMM": 0.0,
+    "jumpCount": 0,
+    "maxJump": 0.027976455118293345,
+    "stretch": [
+     1.0816,
+     1.1103,
+     1.2296
+    ],
+    "counts": {
+     "faces": 1265,
+     "features": 833,
+     "longEdges": 736,
+     "flatDiscs": 672,
+     "facetCandidates": 88,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    "mesh": "24a655d49648d89e0cb6c0811f9bfeb7b127a14c8cd91ef3df9427adc90fc1e3",
+    "total": 121626,
+    "otherChanged": {}
+   }
+  ]
+ },
+ "Hip3x2": {
+  "placed": 2,
+  "results": [
+   {
+    "key": "Hip3x2",
+    "minimumHalfUVArea2": 0.00014531612396240234,
+    "cost": 200,
+    "longestEdge": 6.709676595,
+    "longestFacet": 6.708483236274881,
+    "facetCount": 141,
+    "seams": 32,
+    "maxSeamMM": 16.373565673828125,
+    "jumpCount": 57,
+    "maxJump": 56.966019390034226,
+    "stretch": [
+     1.9212,
+     2.4558,
+     2.5021
+    ],
+    "counts": {
+     "faces": 200,
+     "features": 209,
+     "longEdges": 121,
+     "flatDiscs": 64,
+     "facetCandidates": 141,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    "mesh": "ff9961d5256d81c37613de360eae5cde293f5d89356bd99c0b10838a1dad6385",
+    "total": 46263,
+    "againstScan148": false
+   },
+   {
+    "key": "Hip3x2",
+    "minimumHalfUVArea2": 0.00014531612396240234,
+    "cost": 677,
+    "longestEdge": 1.090703127,
+    "longestFacet": 0.20429686417463405,
+    "facetCount": 86,
+    "seams": 266,
+    "maxSeamMM": 0.0,
+    "jumpCount": 0,
+    "maxJump": 0.019782341029446364,
+    "stretch": [
+     1.0701,
+     1.0991,
+     1.1238
+    ],
+    "counts": {
+     "faces": 677,
+     "features": 497,
+     "longEdges": 400,
+     "flatDiscs": 336,
+     "facetCandidates": 86,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    "mesh": "8416b553e4cbd912bf3bb75fedd36b05a4a820b3fae30c6944284f203eccecbf",
+    "total": 46739,
+    "otherChanged": {
+     "smoked": -1
+    }
+   }
+  ]
+ },
+ "Hip11x3": {
+  "placed": 1,
+  "results": [
+   {
+    "key": "Hip11x3",
+    "minimumHalfUVArea2": 0.0001480579376220703,
+    "cost": 202,
+    "longestEdge": 23.33122922,
+    "longestFacet": 23.331229218722893,
+    "facetCount": 127,
+    "seams": 32,
+    "maxSeamMM": 11.707698822021484,
+    "jumpCount": 46,
+    "maxJump": 58.3672626802409,
+    "stretch": [
+     1.6099,
+     1.9636,
+     2.0106
+    ],
+    "counts": {
+     "faces": 202,
+     "features": 210,
+     "longEdges": 120,
+     "flatDiscs": 64,
+     "facetCandidates": 127,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    "mesh": "c5f91c885a20be37f849d5a79dbac7c963da2d9d437ad87c5b574cb360030f8c",
+    "total": 157040,
+    "againstScan148": false
+   },
+   {
+    "key": "Hip11x3",
+    "minimumHalfUVArea2": 0.0001480579376220703,
+    "cost": 1546,
+    "longestEdge": 1.114373207,
+    "longestFacet": 0.1999953343181015,
+    "facetCount": 81,
+    "seams": 700,
+    "maxSeamMM": 0.0,
+    "jumpCount": 0,
+    "maxJump": 0.019782341029446364,
+    "stretch": [
+     1.0655,
+     1.0918,
+     1.1255
+    ],
+    "counts": {
+     "faces": 1546,
+     "features": 997,
+     "longEdges": 899,
+     "flatDiscs": 832,
+     "facetCandidates": 81,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    "mesh": "67937e75c7d3d170d38dee0409995a1e488205dd123a006b46b009c38f1bdef7",
+    "total": 158384,
+    "otherChanged": {}
+   }
+  ]
+ },
+ "Hip2x2": {
+  "placed": 1,
+  "results": [
+   {
+    "key": "Hip2x2",
+    "minimumHalfUVArea2": 0.0001475214958190918,
+    "cost": 203,
+    "longestEdge": 4.662715507,
+    "longestFacet": 4.662715507280356,
+    "facetCount": 142,
+    "seams": 32,
+    "maxSeamMM": 15.478045463562012,
+    "jumpCount": 54,
+    "maxJump": 56.61794510227128,
+    "stretch": [
+     1.9875,
+     2.1803,
+     2.5257
+    ],
+    "counts": {
+     "faces": 203,
+     "features": 213,
+     "longEdges": 122,
+     "flatDiscs": 64,
+     "facetCandidates": 142,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    "mesh": "6124026b753298b446e6c38b3870c0b4baf055189a569f735d7dbd8941a5db7a",
+    "total": 36849,
+    "againstScan148": false
+   },
+   {
+    "key": "Hip2x2",
+    "minimumHalfUVArea2": 0.0001475214958190918,
+    "cost": 595,
+    "longestEdge": 1.01682752,
+    "longestFacet": 0.20018025537745554,
+    "facetCount": 88,
+    "seams": 224,
+    "maxSeamMM": 0.0,
+    "jumpCount": 0,
+    "maxJump": 0.027976455118293345,
+    "stretch": [
+     1.0819,
+     1.1177,
+     1.1384
+    ],
+    "counts": {
+     "faces": 595,
+     "features": 452,
+     "longEdges": 353,
+     "flatDiscs": 288,
+     "facetCandidates": 88,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    "mesh": "44cc1302f3ca6bee0c358ef5eac3bba8582f4b18a69bae0647ac14e4eb913b2c",
+    "total": 37241,
+    "otherChanged": {}
+   }
+  ]
+ },
+ "Hip3x3": {
+  "placed": 1,
+  "results": [
+   {
+    "key": "Hip3x3",
+    "minimumHalfUVArea2": 0.0001474916934967041,
+    "cost": 202,
+    "longestEdge": 6.68169705,
+    "longestFacet": 6.6816970500602615,
+    "facetCount": 146,
+    "seams": 32,
+    "maxSeamMM": 12.733354568481445,
+    "jumpCount": 57,
+    "maxJump": 59.67405264092777,
+    "stretch": [
+     1.7119,
+     2.1963,
+     2.4612
+    ],
+    "counts": {
+     "faces": 202,
+     "features": 211,
+     "longEdges": 121,
+     "flatDiscs": 64,
+     "facetCandidates": 146,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    "mesh": "644cfa5e70f758087f70c019c6fd7efe186b8dc4d761eaf37374f952c9d5eff4",
+    "total": 60551,
+    "againstScan148": false
+   },
+   {
+    "key": "Hip3x3",
+    "minimumHalfUVArea2": 0.0001474916934967041,
+    "cost": 762,
+    "longestEdge": 1.091334921,
+    "longestFacet": 0.2015037480424755,
+    "facetCount": 90,
+    "seams": 308,
+    "maxSeamMM": 0.0,
+    "jumpCount": 0,
+    "maxJump": 0.019782341029446364,
+    "stretch": [
+     1.0907,
+     1.1158,
+     1.1373
+    ],
+    "counts": {
+     "faces": 762,
+     "features": 542,
+     "longEdges": 444,
+     "flatDiscs": 384,
+     "facetCandidates": 90,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    "mesh": "8deb5aecab7d09fbdd5771098379abf0d7bdd3a61c9704389e2c7bd40bf69b8b",
+    "total": 61111,
+    "otherChanged": {}
+   }
+  ]
+ },
+ "Hip1x2": {
+  "placed": 2,
+  "results": [
+   {
+    "key": "Hip1x2",
+    "minimumHalfUVArea2": 0.00014352798461914062,
+    "cost": 201,
+    "longestEdge": 4.549081646,
+    "longestFacet": 4.549081645556723,
+    "facetCount": 138,
+    "seams": 31,
+    "maxSeamMM": 18.536869049072266,
+    "jumpCount": 53,
+    "maxJump": 59.542134095946025,
+    "stretch": [
+     1.913,
+     2.2272,
+     2.2806
+    ],
+    "counts": {
+     "faces": 201,
+     "features": 214,
+     "longEdges": 123,
+     "flatDiscs": 64,
+     "facetCandidates": 138,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    "mesh": "782ab35949fe9e70b1e64e775afdb8b6ea867d23a4f67470ef37a07a8ef2614a",
+    "total": 24916,
+    "againstScan148": false
+   },
+   {
+    "key": "Hip1x2",
+    "minimumHalfUVArea2": 0.00014352798461914062,
+    "cost": 480,
+    "longestEdge": 1.044490655,
+    "longestFacet": 0.20530318094216493,
+    "facetCount": 81,
+    "seams": 168,
+    "maxSeamMM": 0.0,
+    "jumpCount": 0,
+    "maxJump": 0.019782341029446364,
+    "stretch": [
+     1.0776,
+     1.1083,
+     1.1165
+    ],
+    "counts": {
+     "faces": 480,
+     "features": 383,
+     "longEdges": 287,
+     "flatDiscs": 224,
+     "facetCandidates": 81,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    "mesh": "b78f218fdd57af39915a917f75c976e5f56c1a489635defa2a12b6e7a101eae4",
+    "total": 25203,
+    "otherChanged": {
+     "smoked": 8
+    }
+   }
+  ]
+ },
+ "Hip5x3": {
+  "placed": 1,
+  "results": [
+   {
+    "key": "Hip5x3",
+    "minimumHalfUVArea2": 0.00015020370483398438,
+    "cost": 199,
+    "longestEdge": 9.762204909,
+    "longestFacet": 9.761576282190482,
+    "facetCount": 131,
+    "seams": 31,
+    "maxSeamMM": 12.512542724609375,
+    "jumpCount": 53,
+    "maxJump": 59.04479152550858,
+    "stretch": [
+     1.6534,
+     2.0884,
+     2.1849
+    ],
+    "counts": {
+     "faces": 199,
+     "features": 213,
+     "longEdges": 123,
+     "flatDiscs": 64,
+     "facetCandidates": 131,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    "mesh": "aabf5c3680c2874566542350e00ae929312ccedafc5107bee6ebf36af5fccb6c",
+    "total": 85135,
+    "againstScan148": false
+   },
+   {
+    "key": "Hip5x3",
+    "minimumHalfUVArea2": 0.00015020370483398438,
+    "cost": 955,
+    "longestEdge": 1.105827234,
+    "longestFacet": 0.20482625260895862,
+    "facetCount": 78,
+    "seams": 406,
+    "maxSeamMM": 0.0,
+    "jumpCount": 0,
+    "maxJump": 0.019782341029446364,
+    "stretch": [
+     1.0769,
+     1.0921,
+     1.1053
+    ],
+    "counts": {
+     "faces": 955,
+     "features": 651,
+     "longEdges": 555,
+     "flatDiscs": 496,
+     "facetCandidates": 78,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    "mesh": "5181dda1dc2c2e64a48be713991bd398951bf395ad42b39abc9477824fa598ac",
+    "total": 85891,
+    "otherChanged": {}
+   }
+  ]
+ },
+ "Belvedere": {
+  "placed": 14,
+  "results": [
+   {
+    "key": "Belvedere",
+    "minimumHalfUVArea2": 0.00015047192573547363,
+    "cost": 201,
+    "longestEdge": 3.994864779,
+    "longestFacet": 3.9948647788758764,
+    "facetCount": 141,
+    "seams": 32,
+    "maxSeamMM": 12.063209533691406,
+    "jumpCount": 53,
+    "maxJump": 57.892959884117026,
+    "stretch": [
+     1.6051,
+     2.0927,
+     2.4985
+    ],
+    "counts": {
+     "faces": 201,
+     "features": 211,
+     "longEdges": 122,
+     "flatDiscs": 64,
+     "facetCandidates": 141,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    "mesh": "04718fb945f9a9c33fbe195d7029ce2869c877476c2ea48646a09ea4fc5cbe79",
+    "total": 66390,
+    "againstScan148": false
+   },
+   {
+    "key": "Belvedere",
+    "minimumHalfUVArea2": 0.00015047192573547363,
+    "cost": 480,
+    "longestEdge": 1.106573736,
+    "longestFacet": 1.1018525597072433,
+    "facetCount": 164,
+    "seams": 168,
+    "maxSeamMM": 0.0,
+    "jumpCount": 77,
+    "maxJump": 59.2637306049868,
+    "stretch": [
+     1.092,
+     1.1246,
+     1.1732
+    ],
+    "counts": {
+     "faces": 480,
+     "features": 379,
+     "longEdges": 283,
+     "flatDiscs": 224,
+     "facetCandidates": 164,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    "mesh": "7aae604ce14a097b9876a96ff50cb3a3f4d49bb6f4306b3f38fabb227e3b8feb",
+    "total": 66669,
+    "otherChanged": {}
+   }
+  ]
+ },
+ "WatchRoof": {
+  "placed": 1,
+  "results": [
+   {
+    "key": "WatchRoof",
+    "minimumHalfUVArea2": 0.00014670193195343018,
+    "cost": 170,
+    "longestEdge": 9.605773311,
+    "longestFacet": 9.605773311445311,
+    "facetCount": 94,
+    "seams": 32,
+    "maxSeamMM": 16.067413330078125,
+    "jumpCount": 55,
+    "maxJump": 58.41578741340654,
+    "stretch": [
+     1.7914,
+     2.1471,
+     2.2475
+    ],
+    "counts": {
+     "faces": 170,
+     "features": 178,
+     "longEdges": 112,
+     "flatDiscs": 64,
+     "facetCandidates": 94,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    "mesh": "c295ccac5a4447cbeb8570cc64312e9dad4dea2f56af3bf2de77149df619dd8f",
+    "total": 70940,
+    "againstScan148": false
+   },
+   {
+    "key": "WatchRoof",
+    "minimumHalfUVArea2": 0.00014670193195343018,
+    "cost": 690,
+    "longestEdge": 1.114121232,
+    "longestFacet": 0.20771240136755179,
+    "facetCount": 39,
+    "seams": 286,
+    "maxSeamMM": 0.0,
+    "jumpCount": 0,
+    "maxJump": 0.019782341029446364,
+    "stretch": [
+     1.0726,
+     1.0969,
+     1.1255
+    ],
+    "counts": {
+     "faces": 690,
+     "features": 529,
+     "longEdges": 451,
+     "flatDiscs": 400,
+     "facetCandidates": 39,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    "mesh": "9cb0f77692b710e7977db6441c96d88c400850b6038890aac00ef3e242984137",
+    "total": 72598,
+    "otherChanged": {
+     "smoked": 2,
+     "cedar": -2,
+     "iron": 2
+    }
+   }
+  ]
+ }
+}

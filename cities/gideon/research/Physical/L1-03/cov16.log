@@ -1,0 +1,9 @@
+Walk Small 0 {'heads': 64, 'visible': [64, 64], 'area': 1.021, 'overlap': 0.9731, 'degrees': [1.85, 5.59, 7.0], 'depthMM': [0.322, 0.676, 0.847, 1.217]}
+Walk Small 1 {'heads': 64, 'visible': [64, 64], 'area': 1.0094, 'overlap': 0.9759, 'degrees': [2.0, 4.76, 5.68], 'depthMM': [0.382, 0.794, 0.988, 2.194]}
+Walk Small 2 {'heads': 64, 'visible': [64, 64], 'area': 0.9775, 'overlap': 0.959, 'degrees': [2.28, 5.08, 5.88], 'depthMM': [0.378, 1.243, 1.507, 2.153]}
+Ropewalk Small 0 {'heads': 32, 'visible': [32, 32], 'area': 1.0144, 'overlap': 0.9775, 'degrees': [17.51, 33.03, 40.21], 'depthMM': [0.357, 1.043, 1.325, 2.355]}
+Ropewalk Small 1 {'heads': 32, 'visible': [32, 32], 'area': 0.9709, 'overlap': 0.9515, 'degrees': [18.11, 31.04, 38.64], 'depthMM': [0.449, 0.95, 1.262, 1.968]}
+Ropewalk Small 2 {'heads': 32, 'visible': [32, 32], 'area': 0.9351, 'overlap': 0.9245, 'degrees': [18.91, 32.43, 44.15], 'depthMM': [0.602, 1.537, 1.793, 2.721]}
+Bank Small 0 {'heads': 16, 'visible': [16, 16], 'area': 0.9863, 'overlap': 0.9672, 'degrees': [16.69, 31.76, 39.09], 'depthMM': [0.418, 1.294, 1.671, 3.032]}
+Bank Small 1 {'heads': 16, 'visible': [16, 16], 'area': 0.9673, 'overlap': 0.9512, 'degrees': [15.84, 28.75, 36.74], 'depthMM': [0.476, 1.042, 1.408, 2.203]}
+Bank Small 2 {'heads': 16, 'visible': [16, 16], 'area': 0.9393, 'overlap': 0.9338, 'degrees': [15.27, 26.94, 39.18], 'depthMM': [0.503, 1.646, 1.971, 3.021]}

@@ -1,0 +1,307 @@
+{
+ "authority": "Measurement only. No change of score, acceptance, tested status or scope.",
+ "changedInputs": {
+  "src/finish.py": "f8fdd93c04411378b85bf8d952a0cecf59488f6e5ae15f73a925df78b64b98e6",
+  "src/worked.py": "17d914c87b15a1e752fed7730cbc45ed84cd84e6d99cb8063bff6f2a3692028e"
+ },
+ "context": {
+  "archivedSHA256": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
+  "cases": 56,
+  "currentSHA256": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
+  "finishControls": 8,
+  "olderInputsSHA256": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
+  "probeSHA256": "c9a853e5475a6035a7f2cba416cf8cc606bfd3702eb2d52d20d9af3acb23ef59"
+ },
+ "currentInputs": {
+  "plans/finishes.json": "c32ed11dfd0673a96d41d0a3946c23bc3e1482540b32f6d59a7c359a29fbe26c",
+  "src/finish.py": "f8fdd93c04411378b85bf8d952a0cecf59488f6e5ae15f73a925df78b64b98e6",
+  "src/finish_choice.py": "d2ffb0a013f6df66d0b1149414ab5c7bfccddd3de62de10fa893cd0f7d4d00b9",
+  "src/grey_oak.py": "ca0b997e335870a4bd39510e4c5d9b9f28e7aaaff48c2999827673257211d317",
+  "src/worked.py": "17d914c87b15a1e752fed7730cbc45ed84cd84e6d99cb8063bff6f2a3692028e"
+ },
+ "family": "L1-06",
+ "matchingOutputs": {
+  "Counter:game:0": {
+   "fit": "b13f4843d372ef95be912c77afeffeae9568735e7c58567495ed099dc309da21",
+   "groups": {
+    "endgrain": [
+     72,
+     "81b8bf55cc9ea59b4947f2cac1d004a8366b34727949ce5c138ac3ba28d0e879"
+    ],
+    "oak": [
+     608,
+     "9daa9f1f809d33f6e6e40466e08c2b584f34092df0043d1a8b9cd5510e1203ea"
+    ]
+   }
+  },
+  "Counter:game:1": {
+   "fit": "b13f4843d372ef95be912c77afeffeae9568735e7c58567495ed099dc309da21",
+   "groups": {
+    "endgrain": [
+     20,
+     "541fe6674be23de45692106006239f3a7f13dffd5c333f7113400f82884a7358"
+    ],
+    "oak": [
+     24,
+     "e8ba25c9ee51e9997605fd183527a8f679e9667883bd878b4536909eeaa65cc3"
+    ]
+   }
+  },
+  "Counter:source:0": {
+   "fit": "b13f4843d372ef95be912c77afeffeae9568735e7c58567495ed099dc309da21",
+   "groups": {
+    "endgrain": [
+     104,
+     "fd1a9342acaaa7fc0e246b381bc0647ebd1176eb1530766dfea7b9a1157074fc"
+    ],
+    "oak": [
+     4990,
+     "a058695145649548b2c8e07fe45517a479dfc4b28c22430a5d510c3ed868cd29"
+    ]
+   }
+  },
+  "Counter:source:1": {
+   "fit": "b13f4843d372ef95be912c77afeffeae9568735e7c58567495ed099dc309da21",
+   "groups": {
+    "endgrain": [
+     20,
+     "541fe6674be23de45692106006239f3a7f13dffd5c333f7113400f82884a7358"
+    ],
+    "oak": [
+     24,
+     "e8ba25c9ee51e9997605fd183527a8f679e9667883bd878b4536909eeaa65cc3"
+    ]
+   }
+  },
+  "Deck:game:0": {
+   "fit": "783bf7fefafc322623c67d3602db400504b8f4b9690493ecd768a5958fbdff8d",
+   "groups": {
+    "cedar": [
+     209,
+     "77bc505548cb841e2ed88837eaba9e9ac13c7634b868096c90baf1d684bdcd2f"
+    ],
+    "endgrain": [
+     152,
+     "85e37dd2ffa07ecf11a62f0f87f1f85aeb16ba6251e6431296e1a25cba1748a7"
+    ],
+    "oak": [
+     346,
+     "d4e93359f856009eb156a93fb5116ef1d70cada9580412eea9ac3bab233b0005"
+    ]
+   }
+  },
+  "Deck:game:1": {
+   "fit": "783bf7fefafc322623c67d3602db400504b8f4b9690493ecd768a5958fbdff8d",
+   "groups": {
+    "cedar": [
+     64,
+     "6931974475c4c664e3ac77f588a4ff6de7f90a25dcd4c96b1ce89c81f85911f9"
+    ],
+    "endgrain": [
+     56,
+     "d16504c81175bee12c228e0ee812f074b6beaee9f3e017351028ca4e6d88de62"
+    ],
+    "oak": [
+     60,
+     "499e728565e087cb2760f6bf20ec60fb44378d133f8a1ef0ce32c1d0c152b3e6"
+    ]
+   }
+  },
+  "Deck:source:0": {
+   "fit": "783bf7fefafc322623c67d3602db400504b8f4b9690493ecd768a5958fbdff8d",
+   "groups": {
+    "cedar": [
+     7299,
+     "925e0f60928d4cb522158311c3df012e0b0488b62be4d8cde3fdc177cf86b201"
+    ],
+    "endgrain": [
+     368,
+     "462b45a60148da0c95815bfe6db93e9d162ff61f6196fbed4bdb8366ba70b35a"
+    ],
+    "oak": [
+     6219,
+     "97a32ce0e409d411784bff1ed48176a16f78446f1239f9891d194a27e56e6f5d"
+    ]
+   }
+  },
+  "Deck:source:1": {
+   "fit": "783bf7fefafc322623c67d3602db400504b8f4b9690493ecd768a5958fbdff8d",
+   "groups": {
+    "cedar": [
+     64,
+     "6931974475c4c664e3ac77f588a4ff6de7f90a25dcd4c96b1ce89c81f85911f9"
+    ],
+    "endgrain": [
+     56,
+     "d16504c81175bee12c228e0ee812f074b6beaee9f3e017351028ca4e6d88de62"
+    ],
+    "oak": [
+     60,
+     "499e728565e087cb2760f6bf20ec60fb44378d133f8a1ef0ce32c1d0c152b3e6"
+    ]
+   }
+  },
+  "Post:game:0": {
+   "fit": "9886a9fcafcdee2a63a35e63d2f293889d51cf548c256ecb06a077004be2cdc8",
+   "groups": {
+    "endgrain": [
+     4,
+     "9f7463980f68caae022140ac9a0519d1fead3f901fc4ea5d4c7b691943ab9fb4"
+    ],
+    "oak": [
+     56,
+     "7c90bd14c679a199577714899ae47bf285297db7e4d84fc2104412eb4ed98ae3"
+    ]
+   }
+  },
+  "Post:game:1": {
+   "fit": "9886a9fcafcdee2a63a35e63d2f293889d51cf548c256ecb06a077004be2cdc8",
+   "groups": {
+    "endgrain": [
+     4,
+     "c45b297f4cda92ff25fea391820abdf87c708a8394c67dc0748ec60b24096a80"
+    ],
+    "oak": [
+     8,
+     "ec375b0537f4562ff9ad818402d82ff3b70638afe7a9cdf10ecd116f24abdaac"
+    ]
+   }
+  },
+  "Post:source:0": {
+   "fit": "9886a9fcafcdee2a63a35e63d2f293889d51cf548c256ecb06a077004be2cdc8",
+   "groups": {
+    "endgrain": [
+     28,
+     "b5eb73467af3358bcb1a0f6a662b2cecb03435a00678bd1768b2315fe0aa7a30"
+    ],
+    "oak": [
+     1234,
+     "da0f366531db67cc33a4db14882521411ab1c87f8249c496935bf42fd6020fca"
+    ]
+   }
+  },
+  "Post:source:1": {
+   "fit": "9886a9fcafcdee2a63a35e63d2f293889d51cf548c256ecb06a077004be2cdc8",
+   "groups": {
+    "endgrain": [
+     4,
+     "c45b297f4cda92ff25fea391820abdf87c708a8394c67dc0748ec60b24096a80"
+    ],
+    "oak": [
+     8,
+     "ec375b0537f4562ff9ad818402d82ff3b70638afe7a9cdf10ecd116f24abdaac"
+    ]
+   }
+  },
+  "cedar": [
+   [
+    0.88,
+    0.58,
+    1.13,
+    0.31,
+    10,
+    0.36,
+    18,
+    79,
+    0
+   ],
+   "bbae573819241057e60665ac4149bec23e1f4f9c73590d362ad385091d34c68f"
+  ],
+  "drift": [
+   [
+    0.96,
+    0.67,
+    1.21,
+    0.26,
+    6,
+    0.29,
+    9,
+    65,
+    0
+   ],
+   "905fb8e7a62853d7d62cfd2e9ff85e28329424e980a9e7968d540e61a0e06cf5"
+  ],
+  "endgrain": [
+   [
+    0.97,
+    0.73,
+    1.11,
+    0.22,
+    5,
+    0.24,
+    8,
+    52,
+    0
+   ],
+   "deba6de8333dbf2221de73b1de91b79043d448de0e0b521cfbb2f9acd08613d9"
+  ],
+  "greycross": [
+   [
+    0.97,
+    0.73,
+    1.11,
+    0.22,
+    5,
+    0.24,
+    8,
+    52,
+    0
+   ],
+   "dcbe26ef8796f38a17cb0f0df9d170d5e35365c275d326133501b7ec5ab0f09e"
+  ],
+  "greyoak": [
+   [
+    0.91,
+    0.61,
+    1.17,
+    0.29,
+    8,
+    0.32,
+    14,
+    74,
+    0
+   ],
+   "0f2b4b3a8de04247afcb40bb455238f2cd20129be5c9a7af44782b0dc1bb726a"
+  ],
+  "oak": [
+   [
+    0.91,
+    0.61,
+    1.17,
+    0.29,
+    8,
+    0.32,
+    14,
+    74,
+    0
+   ],
+   "069b650fd3ea3aa69c0501eaf15632240c05d8395d2479db4aa11e2cd6ae3fe4"
+  ]
+ },
+ "method": "Repeated the reviewed check142 fixture in separate Python processes on the frozen source and with the reviewed worked.py, fabric.py, finish.py, kit.py and fittings.py restored. Full packed material buffers and serialized hull/socket hashes match on every cut in all three reports. The eight specular mask and response controls also match. The long exposed roof timber branch is outside this check. The original twelve-file finish replay still binds the current finish.py. No DDS regeneration in this trial.",
+ "priorReplaysRetained": [
+  {
+   "evidence": {
+    "Review/Physical/L1-06/replay143post.json": "d31b065a524b7cf5965f506699d850576325d5d4f446588e6f763993c75f430c",
+    "Review/Physical/L1-06/replay143pre.json": "d31b065a524b7cf5965f506699d850576325d5d4f446588e6f763993c75f430c"
+   },
+   "inputs": {
+    "src/finish.py": "f8fdd93c04411378b85bf8d952a0cecf59488f6e5ae15f73a925df78b64b98e6"
+   },
+   "original": "79c886bdcf23d1064cd283c78108027c74b063e5fd72e971cb49cf4b82928495",
+   "result": "All twelve complete diffuse and normal DDS files for the two oak finishes, their end grain, setts and flags reproduced the preceding build byte for byte after the leaf mask change.",
+   "reviewer": "Codex physical review 143",
+   "scope": "af68d647253f0ffc9099cb5fa9b61ae2c57b45cd7f24a41163034b5648be0d46"
+  }
+ ],
+ "reviewReceipt": "79c886bdcf23d1064cd283c78108027c74b063e5fd72e971cb49cf4b82928495",
+ "reviewedInputs": {
+  "plans/finishes.json": "c32ed11dfd0673a96d41d0a3946c23bc3e1482540b32f6d59a7c359a29fbe26c",
+  "src/finish.py": "6e3737adc951ecf3a9c5854da7b108f0c16bd1d1c9a0836ea08d9e9a56b24903",
+  "src/finish_choice.py": "d2ffb0a013f6df66d0b1149414ab5c7bfccddd3de62de10fa893cd0f7d4d00b9",
+  "src/grey_oak.py": "ca0b997e335870a4bd39510e4c5d9b9f28e7aaaff48c2999827673257211d317",
+  "src/worked.py": "70334363c901f02154a6468a70b9af960f636a5476636ba79ebb305c09ab0767"
+ },
+ "scope": "af68d647253f0ffc9099cb5fa9b61ae2c57b45cd7f24a41163034b5648be0d46",
+ "snapshotManifest": "d94a96cefa475325c4e5a1ffefd57b7c9330cf39bcd1c37bcb7d070b2920439c"
+}

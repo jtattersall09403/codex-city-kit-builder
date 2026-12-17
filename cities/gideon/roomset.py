@@ -173,14 +173,14 @@ def enclosure(directory,record,city):
   result[key]=round(nearest,5)
  return dict(raysPerEye=n,escaped=0,nearestMetres=result)
 
-def rooms(source=None,lib=None,only=None):
- """Resolve the active room operators against the exterior, without baking."""
- if source is None:source=read('atlas/city.json')
- if lib is None:lib={}
- lib.update(Leaf=leaf,Hatch=hatch,Casement=casement);jobs={}
+def register(lib):
+ """Collect stock constructors without opening an installed site or matching doors."""
+ lib.update(Leaf=leaf,Hatch=hatch,Casement=casement)
  operators=['shopfloor','hold','undercroft']
+ folder=ROOT/'src' if (ROOT/'src').is_dir() else ROOT.parent/'kits/blackwood'
  for op in ('gaol','tribunal','reedrooms','homestead','baths','smithy','residence','sanctuary','workshops','jail','southcellar'):
-  if (ROOT/'src'/f'{op}.py').is_file():operators.append(op)
+  if (folder/f'{op}.py').is_file():operators.append(op)
+ bindings=[]
  for op in operators:
   mod=importlib.import_module(op)
   registry={}
@@ -188,6 +188,15 @@ def rooms(source=None,lib=None,only=None):
   conflicts=set(registry)&set(lib)
   check(all(registry[k] is lib[k] for k in conflicts),op,'duplicate mesh keys',sorted(conflicts))
   lib.update(registry)
+  bindings.append((op,mod,registry))
+ return bindings
+
+def rooms(source=None,lib=None,only=None):
+ """Resolve the active room operators against the exterior, without baking."""
+ if source is None:source=read('atlas/city.json')
+ if lib is None:lib={}
+ jobs={}
+ for op,mod,registry in register(lib):
   for name,room in mod.rooms().items():
    key=valid(room['shell'])
    if only and key not in only:continue

@@ -2,6 +2,7 @@ from polish import stud
 from polish import archline, loop
 from kit import *
 import joinery
+from quoin import stone as upright
 SPAN=3.2
 RISE=3.4
 def leaf(f):
@@ -22,12 +23,12 @@ def bay(f,m,kind='light',bars=False,*,glass_shift=(0.,0.)):
  timber=m=='plaster';wood='oak' if timber else 'freestone'
  door=kind=='entry'
  w,h,b=(1.5,2.29,0) if door else (1.16,1.44,1.01)
- if kind=='solid':B(m,0,.19,1.7,3.2,.38,3.4,hit=True)
+ if kind=='solid':B(m,0,.19,1.7,3.2,.38,3.4,hit=True,exposed=m=='ashlar')
  else:
-  for s in [-1,1]:B(m,s*(3.2+w)/4,.19,1.7,(3.2-w)/2,.38,3.4,hit=True)
-  if b:B(m,0,.19,b/2,w,.38,b,hit=True)
+  for s in [-1,1]:B(m,s*(3.2+w)/4,.19,1.7,(3.2-w)/2,.38,3.4,hit=True,exposed=m=='ashlar')
+  if b:B(m,0,.19,b/2,w,.38,b,hit=True,exposed=m=='ashlar')
   top=b+h
-  B(m,0,.19,(3.4+top)/2,w,.38,3.4-top,hit=True)
+  B(m,0,.19,(3.4+top)/2,w,.38,3.4-top,hit=True,exposed=m=='ashlar')
   f.bedding(m,.174,w,top,b)
   if door:
    f.socket('load',0,.103,0)
@@ -56,7 +57,7 @@ def bay(f,m,kind='light',bars=False,*,glass_shift=(0.,0.)):
   for s in [-1,1]:
    count=1 if timber or f.lod else (5 if door else 3)
    for j in range(count):
-    B(wood,s*(w/2+.093),.009,b+h*(j+.5)/count,.193,.335,h/count-.006,.011)
+    upright(f,wood,s*(w/2+.093),.009,b+h*(j+.5)/count,.193,.335,h/count-.006,.011)
   B(wood,0,-.053,top+.078,w+.51,.338,.159,.017,exposed=not timber)
   if not door and not timber:
    B('ivory',0,-.057,top+.196,w+.62,.40,.082,.009,drip=True,exposed=True)
@@ -70,7 +71,7 @@ def bay(f,m,kind='light',bars=False,*,glass_shift=(0.,0.)):
   if not f.lod:
    for x in (-1.246,-.632,0,.632,1.246):B('oak',x,-.141,3.24,.132,.456,.205,.014)
  else:
-  for x in (-1.49,1.49):B('freestone',x,.064,1.66,.218,.263,3.285,.009,exposed=True)
+  for x in (-1.49,1.49):upright(f,'freestone',x,.064,1.66,.218,.263,3.285,.009,exposed=True)
   joinery.course(f,m,cut=door)
  B(wood,0,-.021,3.328,3.2,.381,.144,.016,exposed=not timber)
  f.socket('left',-1.6,0,0);f.socket('right',1.6,0,0)

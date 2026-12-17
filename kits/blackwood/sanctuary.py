@@ -105,9 +105,9 @@ def envelope(f,h):
    y=(i+.5-ny*2)*.8
    B('flags' if (i+5*j)%9 else 'patina',x,y,-.021,2*W/count-.007,.795,.045,.005)
  H=n*Z
- B('oak',0,0,H-.063,2*W+.041,2*D+.041,.159)
- for j in range(nx*6):
-  x=(j+.5-nx*3)*2*W/(nx*6)
+ joists=[(j+.5-nx*3)*2*W/(nx*6) for j in range(nx*6)]
+ B('oak',0,0,H-.063,2*W+.041,2*D+.041,.159,lining=joists[2::5])
+ for x in joists:
   B('oak',x,0,H-.167,.114,2*D-.478,.176,.008)
  for j in range(ny+1):
   y=(j-ny/2)*PITCH

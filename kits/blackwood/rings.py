@@ -105,11 +105,13 @@ def pennon(f):
  f.beam('bronze',(-.53,-13.624,6.005),(.53,-13.624,6.005),.051,rounds=8)
  for s in (-1,1):
   x=s*.422;f.beam('bronze',(x,-13.624,6.01),(x,-13.477,6.01),.082,rounds=8)
- def P(u,t):return (.427*u,-13.643-.052*sin(u*6+t*.7)*t,6.005-(.862-.27*abs(u))*t-.056*(1-u*u))
- for x,y in zip(np.linspace(-1,1,9),np.linspace(-.75,1,8)):
-  for t,u in [(0,.32),(.32,.86),(.86,.921),(.921,1)]:
-   pts=[P(x,u),P(y,u),P(y,t),P(x,t)]
-   for s in [-1,1]:f.face('bronze' if t==.86 else 'madder',pts[::s])
+ from fibre_stock import woven_drop,bind_selvage
+ def P(u,t):
+  fold=.052*sin(u*6+t*.7)+.006*sin(u*12.27-t*1.04+.23)
+  return (.427*u,-13.643-fold*t,6.005-(.862-.27*abs(u))*t-.056*(1-u*u))
+ bind_selvage(f,'bronze','madder')
+ woven_drop(f,P,8,6.005,bands=[(0.,'madder'),(.86,'bronze'),(.921,'madder')],
+            steps=(.32,) if f.lod else (.19,.417,.69))
 def partition(f,gate=False,high=False):
  h=3.33+.436*gate;H=4.842+.506*(gate or high)
  with f.at(a=pi/2):

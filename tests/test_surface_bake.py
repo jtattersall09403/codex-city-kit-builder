@@ -126,7 +126,7 @@ class TestSurfaceBake(unittest.TestCase):
         with patch('os.replace',wraps=os.replace) as replace:
             c=bake.ensure('oak')
         self.assertNotEqual(c,b)
-        self.assertEqual(self.calls,['oak_n.dds'])
+        self.assertEqual(self.calls,['oak.dds','oak_n.dds'])
         self.assertEqual([str(q.args[1]) for q in replace.call_args_list],
                          ['survey/surface-bake/oak.json'])
 

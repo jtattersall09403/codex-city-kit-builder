@@ -201,7 +201,7 @@ def hearing(f,hand):
   B('oak',0,y,3.169,4.27,.294,.463,.013)
  with f.at(0,-9.562,Z):guard(f,4.096)
  # Cased wall screens the south face of the chambers, no dummy doors.
- B('ashlar',0,7.312,3.396,4.16,.419,6.804,hit=True)
+ B('ashlar',0,7.312,3.396,4.16,.419,6.804,hit=True,exposed="both")
  B('oldstone',0,6.997,3.183,4.185,.326,.329,.015)
  for s in [-1,1]:
   B('patina',s*1.915,7.046,3.219,.306,.422,6.431,.013)
@@ -218,10 +218,10 @@ def hearing(f,hand):
    f.slab('bronze',[(d*cos(a+t),d*sin(a+t)) for d,t in [(.146,0),(.383,-.115),(.614,0),(.394,.115)]],-.239,.065)
    f.beam('ivory',(.702*cos(a),-.139,.702*sin(a)),(.702*cos(a),-.182,.702*sin(a)),.07,rounds=7)
  # The rear gallery shelters the active cases. Keep the side approach open.
- B('oak',0,9.75,4.271,4.31,.169,1.742,.014,True)
+ B('oak',0,9.75,4.271,4.31,.169,1.742,.014,True,lining="screen")
  for i in range(15):B('oak',(i-7)*.283,9.75,5.786,.089,.114,1.591,.009)
  B('cedar',0,9.75,5.167,4.321,.203,.097,.007)
- B('oak',0,9.75,1.554,4.392,.139,3.133,.009,True)
+ B('oak',0,9.75,1.554,4.392,.139,3.133,.009,True,lining="screen")
  # Solid bearing to every stair. Recessed opening beneath the lower end is closed.
  for i in range(N-1):
   x=hand*(-L+(i+.5)*T);z=(i+1)*Z/N
@@ -330,7 +330,8 @@ def dimensions(r):
 
 def floor(f,r):
  d,h=dimensions(r);B=f.box
- B('flags',0,0,-.121,9.393,2*d-.187,.249,hit=True)
+ # Crown is at +3.5 mm. Preserve the bearing below the inlaid strips.
+ B('flags',0,0,-.121,9.393,2*d-.187,.249,hit=True,exposed=True,max_recess=.003)
  B('ashlar',0,0,h*Z+.08,9.376,2*d-.277,.273,hit=True)
  f.socket('arrival',0,-d+1.224,.04,0)
  for name,p in r['checks'].items():f.socket('station-'+name,*p)

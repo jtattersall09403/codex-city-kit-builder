@@ -1,0 +1,28 @@
+test_baseline (test_quoin.TestQuoin.test_baseline) ... ok
+test_sections (test_quoin.TestQuoin.test_sections) ... ok
+test_repeated_game_windows (test_bay_budget.BayBudget.test_repeated_game_windows) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 7.299s
+
+OK
+ochrelightB 3205 3215
+plasterlight 4459 4459
+bricksolid 850 813
+brickentry 3955 3986
+bake 0 ['ARGGidashlarlight', 9, 4995, 3926, 48, 8.52346420288086e-06, 167932]
+bake 1 ['ARGGidashlarlight', 9, 4963, 3938, 48, 8.52346420288086e-06, 167108]
+ashlarlight 3926 3938
+bricklightB 5363 5372
+ashlarentry 4627 4671
+plasterentry 2230 2230
+plasterlightB 4436 4436
+ochresolid 858 826
+ochreentry 3969 4010
+Grille 4095 4117
+ochrelight 3185 3196
+bricklight 5312 5323
+ashlarsolid 1715 1694
+plastersolid 745 745
+totals [[1978861 1983255]
+ [ 193268  193268]]

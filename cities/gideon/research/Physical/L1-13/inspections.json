@@ -1,0 +1,477 @@
+[
+  {
+    "name": "Back-game0",
+    "projectionSHA": "aad5d67b154ff931860e2544e20251e809f018a95d3fca08b21771a0eed99763",
+    "imageSHA": "ea674a6fe7bd4bc763ecdc021a3bd1853f554dde32a8bead0f73aee6610c2ae4",
+    "mode": "game",
+    "lod": 0,
+    "piece": "Standard",
+    "ordinal": 3,
+    "earlier": 76771,
+    "revised": 78544,
+    "reverseBefore": 30860,
+    "reverseAfter": 0,
+    "maskPixelsChanged": 1773,
+    "armDistanceM": 0.677,
+    "triangles": [
+      5286,
+      5554
+    ]
+  },
+  {
+    "name": "Back-source0",
+    "projectionSHA": "d1b4f5ec1ca93cf4856d8461eba332905bcf9dc36eca51b52202d459663794f6",
+    "imageSHA": "874fa69fec7e047dada6132de030a68409814d4c1a420d6cb36bff222ba79f17",
+    "mode": "source",
+    "lod": 0,
+    "piece": "Standard",
+    "ordinal": 3,
+    "earlier": 77446,
+    "revised": 79238,
+    "reverseBefore": 32624,
+    "reverseAfter": 0,
+    "maskPixelsChanged": 1816,
+    "armDistanceM": 0.677,
+    "triangles": [
+      9434,
+      9740
+    ]
+  },
+  {
+    "name": "Billow-game0",
+    "projectionSHA": "fdd96bafe32599826401307a2d081e862c9431d96ab1547aaf2acabd510a255a",
+    "imageSHA": "e05f56dfc5103bebf927964db6a923aec1b3ae179e464c8fdd8abe16fa09b3e6",
+    "mode": "game",
+    "lod": 0,
+    "piece": "Standard",
+    "ordinal": 3,
+    "earlier": 269549,
+    "revised": 269549,
+    "reverseBefore": 138057,
+    "reverseAfter": 0,
+    "maskPixelsChanged": 0,
+    "armDistanceM": 0.7995,
+    "triangles": [
+      5286,
+      5554
+    ]
+  },
+  {
+    "name": "East-game0",
+    "projectionSHA": "f6573451e8995695ad5b7ae7654e05c58d8f2c2b60cf38cc28cbab5119666a13",
+    "imageSHA": "21c15624046799e53c14b184bb59eac0befb48bb59add41066bf706d8f0edd75",
+    "mode": "game",
+    "lod": 0,
+    "piece": "Shade",
+    "ordinal": 1920,
+    "earlier": 23174,
+    "revised": 23174,
+    "reverseBefore": 695,
+    "reverseAfter": 0,
+    "maskPixelsChanged": 0,
+    "armDistanceM": 3.7993,
+    "triangles": [
+      3757,
+      3756
+    ]
+  },
+  {
+    "name": "East-game1",
+    "projectionSHA": "fd159e095311c201aae3bf5dd28a01a59d2179893de219b4ec4798ba1b502042",
+    "imageSHA": "be3ffcff3c4e3bd7edd66e0cbc481770ae14c0c258066efcb86a0c9b36a9e516",
+    "mode": "game",
+    "lod": 1,
+    "piece": "Shade",
+    "ordinal": 1920,
+    "earlier": 21195,
+    "revised": 21367,
+    "reverseBefore": 11315,
+    "reverseAfter": 0,
+    "maskPixelsChanged": 194,
+    "armDistanceM": 3.7993,
+    "triangles": [
+      1288,
+      1488
+    ]
+  },
+  {
+    "name": "End-game0",
+    "projectionSHA": "087168e8abb6408c16bce6079a3998898ce68ab9ece26fc6099f97c66d40b4bc",
+    "imageSHA": "8e95c955b37de19bb592efdfdff1590474a37ac2e1591b9370f353594c2f6de8",
+    "mode": "game",
+    "lod": 0,
+    "piece": "Standard",
+    "ordinal": 3,
+    "earlier": 47612,
+    "revised": 48136,
+    "reverseBefore": 5956,
+    "reverseAfter": 0,
+    "maskPixelsChanged": 524,
+    "armDistanceM": 0.7335,
+    "triangles": [
+      5286,
+      5554
+    ]
+  },
+  {
+    "name": "Inside-game0",
+    "projectionSHA": "af5661641c99ba4faec162b76d1de56925d748c7180b546988df63e0aca5fbc5",
+    "imageSHA": "d7613b5b32d8e816edbea83c92ff1e2032ed1628f683573af25a4e30297bd904",
+    "mode": "game",
+    "lod": 0,
+    "piece": "Shade",
+    "ordinal": 1920,
+    "earlier": 273956,
+    "revised": 273931,
+    "reverseBefore": 1527,
+    "reverseAfter": 0,
+    "maskPixelsChanged": 199,
+    "armDistanceM": 0.739,
+    "triangles": [
+      3757,
+      3756
+    ]
+  },
+  {
+    "name": "Notch-game0",
+    "projectionSHA": "560317c76312447cde57e7918eaa6cadfb34022ae1da56dda4ba7ed11b00cc94",
+    "imageSHA": "b94bcab9b390f78641b5073b7cff129c4a54573b62feec0d7c517c52d0ea2c96",
+    "mode": "game",
+    "lod": 0,
+    "piece": "Standard",
+    "ordinal": 3,
+    "earlier": 156281,
+    "revised": 142694,
+    "reverseBefore": 72906,
+    "reverseAfter": 0,
+    "maskPixelsChanged": 14259,
+    "armDistanceM": 0.7927,
+    "triangles": [
+      5286,
+      5554
+    ]
+  },
+  {
+    "name": "Notch-source0",
+    "projectionSHA": "7fb5fec3810d0f4142f85d44ec595f28f39546d23ac1960cb77cd426a8fe7d32",
+    "imageSHA": "fab97dbf3bd84d51ad729f29be36c71e551b7f23428318a6f42e8eeaf69a61bd",
+    "mode": "source",
+    "lod": 0,
+    "piece": "Standard",
+    "ordinal": 3,
+    "earlier": 156241,
+    "revised": 142655,
+    "reverseBefore": 74699,
+    "reverseAfter": 0,
+    "maskPixelsChanged": 14248,
+    "armDistanceM": 0.7927,
+    "triangles": [
+      9434,
+      9740
+    ]
+  },
+  {
+    "name": "Pin-game0",
+    "projectionSHA": "ce2b605ad27a6d7c1de36bfd874efdc8ad54a80f32543d327e0b001a6b125bae",
+    "imageSHA": "7625a0773104070a912378862b6a24b7028cc6c1ab7427814870ec06018113df",
+    "mode": "game",
+    "lod": 0,
+    "piece": "Standard",
+    "ordinal": 3,
+    "earlier": 51991,
+    "revised": 52215,
+    "reverseBefore": 29406,
+    "reverseAfter": 0,
+    "maskPixelsChanged": 224,
+    "armDistanceM": 0.6401,
+    "triangles": [
+      5286,
+      5554
+    ]
+  },
+  {
+    "name": "Quay-game0",
+    "projectionSHA": "54281a42d80c2909ab24b52a2b0508298911cf3edbd8ea277dd596665fb23f54",
+    "imageSHA": "86cf22d2bbbdb15f0518164b70a4667d692614e004faedcdabadc469a2b09039",
+    "mode": "game",
+    "lod": 0,
+    "piece": "Standard",
+    "ordinal": 3,
+    "earlier": 29124,
+    "revised": 29032,
+    "reverseBefore": 14133,
+    "reverseAfter": 0,
+    "maskPixelsChanged": 134,
+    "armDistanceM": 9.4441,
+    "triangles": [
+      5286,
+      5554
+    ]
+  },
+  {
+    "name": "Quay-game1",
+    "projectionSHA": "1b4a08487e3e641ca39a4cdaf41cacc8cc4707a884a97e700690259f3b326d23",
+    "imageSHA": "e53aa00fae1f4fda06b16b76e2acc2ebc0be7e98c2fa0d70fe3c0631f55b5f18",
+    "mode": "game",
+    "lod": 1,
+    "piece": "Standard",
+    "ordinal": 3,
+    "earlier": 29112,
+    "revised": 29115,
+    "reverseBefore": 13500,
+    "reverseAfter": 0,
+    "maskPixelsChanged": 23,
+    "armDistanceM": 9.4441,
+    "triangles": [
+      444,
+      516
+    ]
+  },
+  {
+    "name": "Reach-game0",
+    "projectionSHA": "fdf346cc6ecec9b97fc8a248a7c2bc5728431d269eb67a25ca3c6bffb4dceed7",
+    "imageSHA": "25a3e4f802fc440989d99826e0b46a282825e70f6f3d6b3b1580e91c36194afa",
+    "mode": "game",
+    "lod": 0,
+    "piece": "Shade",
+    "ordinal": 1920,
+    "earlier": 292032,
+    "revised": 292032,
+    "reverseBefore": 1011,
+    "reverseAfter": 0,
+    "maskPixelsChanged": 0,
+    "armDistanceM": 0.7983,
+    "triangles": [
+      3757,
+      3756
+    ]
+  },
+  {
+    "name": "Roll-East-game0",
+    "projectionSHA": "52fa163640096b5b18485a0a69644d1c40e31937defe297c344d3a311db4f1b4",
+    "imageSHA": "a2f9cb1b04a907178874ad5dcb42bc097eb0bde60e80684b008d0788ff2a35a1",
+    "mode": "game",
+    "lod": 0,
+    "piece": "Shade",
+    "ordinal": 1920,
+    "earlier": 23174,
+    "revised": 23658,
+    "reverseBefore": 0,
+    "reverseAfter": 0,
+    "maskPixelsChanged": 484,
+    "armDistanceM": 3.7993,
+    "triangles": [
+      3756,
+      3850
+    ]
+  },
+  {
+    "name": "Roll-East-game1",
+    "projectionSHA": "dd81dfefd227c7e61c415be66e79e99d77cca422bf75dada8d88f1804fb91e66",
+    "imageSHA": "49ec5fad4aac4bcb1ba7a5c8c08d55554c70191506367e5b561f0c45eaeabc88",
+    "mode": "game",
+    "lod": 1,
+    "piece": "Shade",
+    "ordinal": 1920,
+    "earlier": 21367,
+    "revised": 21372,
+    "reverseBefore": 0,
+    "reverseAfter": 0,
+    "maskPixelsChanged": 5,
+    "armDistanceM": 3.7993,
+    "triangles": [
+      1488,
+      1488
+    ]
+  },
+  {
+    "name": "Roll-Joint-game0",
+    "projectionSHA": "4e25c76e01e7006e941907f72336c060f291281fd406062ef8b48d41461ded51",
+    "imageSHA": "578f43f4291cb60aa43c99ce74cf7b9451a20e70f33fdce3f5e123daab004bc2",
+    "mode": "game",
+    "lod": 0,
+    "piece": "Shade",
+    "ordinal": 1920,
+    "earlier": 38354,
+    "revised": 38535,
+    "reverseBefore": 0,
+    "reverseAfter": 0,
+    "maskPixelsChanged": 2105,
+    "armDistanceM": 0.7311,
+    "triangles": [
+      3756,
+      3850
+    ]
+  },
+  {
+    "name": "Roll-Scallop-game0",
+    "projectionSHA": "0d5f7c659f149a4fb41f6e680a1ceff3ffca2d178b1cfc2c739aba6425d60fcc",
+    "imageSHA": "e4c8173c713c1c42e46caa984eae84b84677d0106c58477e0605146ba9ba92ac",
+    "mode": "game",
+    "lod": 0,
+    "piece": "Shade",
+    "ordinal": 1920,
+    "earlier": 119967,
+    "revised": 124600,
+    "reverseBefore": 0,
+    "reverseAfter": 0,
+    "maskPixelsChanged": 4633,
+    "armDistanceM": 0.7524,
+    "triangles": [
+      3756,
+      3850
+    ]
+  },
+  {
+    "name": "Roll-Scallop-source0",
+    "projectionSHA": "9fb538e175c6d0ef9b0f208dd4fd736f590461aff91636f1deaaf88d01468016",
+    "imageSHA": "93ff3e1cc2f6c7e336100fbd110d0c6f285eabbdf535e7d4ef0d81d3ee4d43ce",
+    "mode": "source",
+    "lod": 0,
+    "piece": "Shade",
+    "ordinal": 1920,
+    "earlier": 114634,
+    "revised": 125273,
+    "reverseBefore": 0,
+    "reverseAfter": 0,
+    "maskPixelsChanged": 10639,
+    "armDistanceM": 0.7524,
+    "triangles": [
+      15503,
+      16338
+    ]
+  },
+  {
+    "name": "Roll-Stripe-game0",
+    "projectionSHA": "9ae9fd4331a34a876f6e4e9f888b8c80377ae1dd8cc330916158e3f2aabda19d",
+    "imageSHA": "e856a53e8a04d7ba279134d8d964227706166c8fbfb3073fd2d5b788b2f523ec",
+    "mode": "game",
+    "lod": 0,
+    "piece": "Shade",
+    "ordinal": 1920,
+    "earlier": 202563,
+    "revised": 202563,
+    "reverseBefore": 0,
+    "reverseAfter": 0,
+    "maskPixelsChanged": 0,
+    "armDistanceM": 0.832,
+    "triangles": [
+      3756,
+      3850
+    ]
+  },
+  {
+    "name": "Roll-Underside-game0",
+    "projectionSHA": "363fc851b5cb20552052b445bbdfeb6ccd8fd0c5f2c0fdd12e98d2e711c96c2a",
+    "imageSHA": "d1bce215d037b359527b56220545ab3be402f4717f0921e93d52aee5a37eb236",
+    "mode": "game",
+    "lod": 0,
+    "piece": "Shade",
+    "ordinal": 1920,
+    "earlier": 167589,
+    "revised": 167284,
+    "reverseBefore": 0,
+    "reverseAfter": 0,
+    "maskPixelsChanged": 2489,
+    "armDistanceM": 1.0545,
+    "triangles": [
+      3756,
+      3850
+    ]
+  },
+  {
+    "name": "Scallop-game0",
+    "projectionSHA": "341c8c35ef456edeca1019dcab552defe499d4f663c78d771183e9ac2644f4fe",
+    "imageSHA": "190788bebf2e047b26f852cfdb4f5bb31d43ab1bb9a21a0aea485e0fb808d12c",
+    "mode": "game",
+    "lod": 0,
+    "piece": "Shade",
+    "ordinal": 1920,
+    "earlier": 119967,
+    "revised": 119967,
+    "reverseBefore": 3471,
+    "reverseAfter": 0,
+    "maskPixelsChanged": 0,
+    "armDistanceM": 0.7524,
+    "triangles": [
+      3757,
+      3756
+    ]
+  },
+  {
+    "name": "Scallop-source0",
+    "projectionSHA": "73014a796fad94c73acbdce0ec674ebc9f2a2281424bcfc0e3892c4bba397ce0",
+    "imageSHA": "23e5afe393b73d5662aaf1c5219a944f01965e09022a619230291d8909aebd67",
+    "mode": "source",
+    "lod": 0,
+    "piece": "Shade",
+    "ordinal": 1920,
+    "earlier": 114634,
+    "revised": 114634,
+    "reverseBefore": 0,
+    "reverseAfter": 0,
+    "maskPixelsChanged": 0,
+    "armDistanceM": 0.7524,
+    "triangles": [
+      15503,
+      15503
+    ]
+  },
+  {
+    "name": "Selvage-game0",
+    "projectionSHA": "009340b578c68003c742cdfa9d973d4a4518e487a085ee86caaeb4ffc7593ec9",
+    "imageSHA": "15c404fdc52562a3c177b1ea72745ad8cccf937f388fe47979e6ff9a8032bd64",
+    "mode": "game",
+    "lod": 0,
+    "piece": "Shade",
+    "ordinal": 1920,
+    "earlier": 160834,
+    "revised": 160834,
+    "reverseBefore": 124,
+    "reverseAfter": 0,
+    "maskPixelsChanged": 0,
+    "armDistanceM": 0.7484,
+    "triangles": [
+      3757,
+      3756
+    ]
+  },
+  {
+    "name": "Stripe-game0",
+    "projectionSHA": "9758ca4094306b0677e71d4418ecd82fea652fac3aabffc5e089f4361012bf63",
+    "imageSHA": "07b5e4254f52ec017c2b666a25d1f1811c7b9e35931758233ec8176142a70afc",
+    "mode": "game",
+    "lod": 0,
+    "piece": "Shade",
+    "ordinal": 1920,
+    "earlier": 202564,
+    "revised": 202563,
+    "reverseBefore": 498,
+    "reverseAfter": 0,
+    "maskPixelsChanged": 1,
+    "armDistanceM": 0.832,
+    "triangles": [
+      3757,
+      3756
+    ]
+  },
+  {
+    "name": "Stripe-game1",
+    "projectionSHA": "bb95bee737f84cf092b3e2de4dd7d0e53145afaa1a4cf8bd5f4e30571c34139b",
+    "imageSHA": "d0d8189eaa5300a4f74b9cf7a75165e2b28381ffff5c85ffa81d405bcdea9140",
+    "mode": "game",
+    "lod": 1,
+    "piece": "Shade",
+    "ordinal": 1920,
+    "earlier": 202360,
+    "revised": 203706,
+    "reverseBefore": 109345,
+    "reverseAfter": 0,
+    "maskPixelsChanged": 1346,
+    "armDistanceM": 0.832,
+    "triangles": [
+      1288,
+      1488
+    ]
+  }
+]

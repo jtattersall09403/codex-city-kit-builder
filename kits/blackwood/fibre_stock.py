@@ -131,13 +131,16 @@ def vine(f,points,diameter):
     strand(f,points,.5*diameter,mat='moss',ends=.366,sides=5 if master(f) else 3)
 
 
-def skin(f,rows,mat):
+def skin(f,rows,mat,*,paired=False):
     """Two faces of a bent mat or cloth joined at selvages and turned hem.
     Each point stores outer, inner and developed UV coordinates. Index the
     grid across the roll first, then along it. mat(i,j) picks each panel.
     """
     def panel(pts,m,back):
-        seq=pts[::-1] if back else pts
+        # A reversed cyclic order starts the fan on the other diagonal.
+        # On the coarse awning those two diagonals cross at the soft fold.
+        seq=pts
+        if back:seq=[pts[j] for j in (0,3,2,1)] if paired else pts[::-1]
         f.face(m,[p[back] for p in seq],uv=[p[2] for p in seq])
     def end(a,b,m):
         length=np.linalg.norm(np.subtract(a[0],b[0]))
@@ -152,6 +155,11 @@ def skin(f,rows,mat):
             if i==len(rows)-2:end(p[2],p[3],m)
             if j==0:end(p[3],p[0],m)
             if j==len(a)-2:end(p[1],p[2],m)
+
+
+# The pale swatches must use the same fibre response at both distances.
+AWNING_STRIPES=('madder','straw')
+AWNING_RUN=1.297
 
 
 def striped(f,count,width,wall,bar):
@@ -175,21 +183,21 @@ def striped(f,count,width,wall,bar):
             z=(1-t)*wall[1]+t*bar[1]
             z-=sin(pi*t)*(.146+.028*pull+.022*crease+.006*sin(7*t+8.96*u))
             z+=.0023*cos(tau*u)
-            p.append(((x,y,z),(x,y+.0015,z-.0042),(x,1.297*t)))
+            p.append(((x,y,z),(x,y+.0015,z-.0042),(x,AWNING_RUN*t)))
         turns=5 if full else 3
         for j in range(1,turns+1):
             a=j*pi/(2*turns)
             y=bar[0]-.046*sin(a)
             z=bar[1]-.046*(1-cos(a))+.0023*cos(tau*u)
-            p.append(((x,y,z),(x,y+.0042*sin(a),z-.0042*cos(a)),(x,1.297+.046*a)))
+            p.append(((x,y,z),(x,y+.0042*sin(a),z-.0042*cos(a)),(x,AWNING_RUN+.046*a)))
         for j,t in enumerate((.21,.57,.83,.916,.976,1) if full else (.86,1)):
             drop=.083+.047*crease**.69+.013*pull
             y=bar[0]-.046-(.008+.013*sin(tau*u+.393*t)+.009*sin(u*4.6))*t
             z=bar[1]-.046-t*drop+.0023*cos(tau*u)
             y-=.004 if j in (3,4) else 0
-            p.append(((x,y,z),(x,y+(.007 if j>=3 else .0042),z),(x,1.297+.046*pi/2+t*drop)))
+            p.append(((x,y,z),(x,y+(.007 if j>=3 else .0042),z),(x,AWNING_RUN+.046*pi/2+t*drop)))
         rows.append(p)
-    skin(f,rows,lambda i,j:'straw' if i//steps%2 else 'madder')
+    skin(f,rows,lambda i,j:AWNING_STRIPES[i//steps%2],paired=True)
 
 
 def bent_mat(f,x0,x1,centre,height,reach,hoops):
@@ -235,3 +243,82 @@ def bent_mat(f,x0,x1,centre,height,reach,hoops):
                          (.013,-.129),(.061,-.103),(.08,-.054)]]
             path=hook(1)+arc+hook(-1)[::-1]
             strand(f,path,.02,sides=8 if full else 6)
+
+def faced_cloth(f,patches,depth=.0028):
+    """Return a visible warp grid and its turned lining as a closed cloth.
+    Incoming quads carry the visible material, ordered points and optional UV.
+    Keep the chosen front triangulation and all printed coordinates.
+    """
+    if not np.isfinite(depth) or depth<=0:raise ValueError('Invalid lining thickness')
+    patches=list(patches)
+    vectors={}
+    seams={}
+    for mat,pts,uv in patches:
+        p=np.asarray(pts)
+        normal=_unit(np.cross(p[2]-p[0],p[3]-p[1]))
+        for j,q in enumerate(pts):
+            vectors[q]=vectors.get(q,0)+normal
+            start=pts[j-1]
+            if (start,q) in seams:raise ValueError('Inconsistent woven face')
+            if (q,start) in seams:del seams[q,start]
+            else:seams[start,q]=(mat,uv,j)
+    back={q:np.array(q)-depth*_unit(n) for q,n in vectors.items()}
+    order=(0,3,2,1)
+    for mat,p,uv in patches:
+        yield mat,p,uv
+        yield mat,[back[p[i]] for i in order],None if uv is None else [uv[i] for i in order]
+    for (a,b),(mat,uv,j) in seams.items():
+        if uv is None:
+            length=np.linalg.norm(np.subtract(a,b))
+            chart=[(length,0),(0,0),(0,depth),(length,depth)]
+        else:
+            # On print stock turn the existing margin around the hem.
+            # Preserve the artwork on both main faces.
+            v=np.asarray(uv)
+            inset=min(.002,depth/1.77)
+            chart=[v[j],v[j-1],v[j-1]+inset*_unit(v[j-2]-v[j-1]),
+                   v[j]+inset*_unit(v[(j+1)%4]-v[j])]
+        yield mat,[b,a,back[a],back[b]],chart
+
+
+def bind_selvage(f,first,second):
+    """Sewn colours share cut stations across different material fields.
+    The far mesh retains the submitted edge points without resampling.
+    """
+    target={}
+    def stitch(mat,before,v):
+        if mat==first:
+            target.clear()
+            for point,value in zip(before.reshape(-1,3),v[:,:3]):
+                target[tuple(point)]=value.copy()
+        if mat!=second:return
+        from tooling import smooth
+        for point,value in zip(before.reshape(-1,3),v[:,:3]):
+            hit=target.get(tuple(point))
+            if hit is not None:value[:]=hit
+        smooth(v,44)
+    if hasattr(f,'faces'):vars(f).setdefault('normal_guides',[]).append(stitch)
+
+
+def woven_drop(f,point,half_count,top,*,bands,steps,depth=.0028):
+    """Continuous metric warp chart for shallow draped and pointed hangings.
+
+    Keep both sides of the original cut. Locate the outer warp from the
+    rail in the flat pattern. Hem depth must not rescale the weave.
+    """
+    if not isinstance(half_count,int) or half_count<1 or not bands or bands[0][0]!=0:
+        raise ValueError('Specify a positive half count and a material from the rail')
+    starts=[a for a,_ in bands]
+    if starts!=sorted(set(starts)) or starts[-1]>=1 or not all(0<t<1 for t in steps):
+        raise ValueError('Use increasing band starts and internal warp stations')
+    cuts=sorted(set(steps)|{a for a,_ in bands}|{1.})
+    patches=[]
+    for j in range(half_count*2):
+        a=j/half_count-1
+        b=(j+1)/half_count-1
+        for u,v in zip(cuts,cuts[1:]):
+            m=next(m for at,m in reversed(bands) if u>=at)
+            row=[point(a,v),point(b,v),point(b,u),point(a,u)]
+            patches.append((m,row,[(x,z-top) for x,y,z in row]))
+    for m,p,uv in faced_cloth(f,patches,depth):
+        f.face(m,p,uv=uv)

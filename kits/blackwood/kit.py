@@ -4,7 +4,9 @@ def curtain(f,gate=False):
  # wall centre line Y=0, foot -4 m, full arch clearance
  w=6.4;r=2.19 if gate else 2.34;spring=3.72 if gate else 3.26;deck=7.35
  B=f.box
- if not gate:B('oldstone',0,.18,1.66,w,1.74,11.32,hit=True)
+ if not gate:
+  from curtain_panel import infill
+  infill(f,w,1.74,-4.,7.32,.18,r,spring,lift=2.18)
  for s in (-1,1):
   B('oldstone',s*(w/2+r)/2,0,1.655,(w/2-r),2.22,11.31,hit=gate)
   for z,h,depth,width in [(-1.84,4.32,2.60,.98),(.46,.18,2.53,.92),(.63,.16,2.38,.88),(spring-.05,.21,2.46,.94),(spring+.106,.10,2.36,.88)]:

@@ -1,0 +1,17 @@
+5 of 5 textures. 62 mips. 61516457 texels. 209436 of 3844787 RGB565 blocks changed.
+Whole set angle RMS degrees 5.165866793409159 5.153461949967432
+angleRMS lower 51 worse 0 []
+p95 lower 36 worse 0 []
+p99 lower 28 worse 0 []
+maskRMS lower 0 worse 0 []
+phasePeak lower 48 worse 3 [(0.0060954, 'setts', 32), (0.0005179, 'worn', 128), (5.7e-06, 'worn', 256)]
+alongX lower 49 worse 0 []
+alongY lower 49 worse 0 []
+Native to chain measurements. Angle units in degrees. Motion columns show RMS step error changes.
+key, width, top rms pair, top p95 pair, top p99 pair, top mask RMS, top dx, top dy, chain rms pair
+setts 4096 5.8787 5.8711 12.2006 12.2006 21.1971 21.1971 1.1281 -9.08e-05 -0.0001643 6.8008 6.795
+flags 2048 4.1061 4.0733 7.928 7.926 15.4932 15.4932 0.9078 -3.2e-05 -3.51e-05 4.4731 4.4454
+wet 2048 2.5986 2.5466 5.0089 4.9769 8.2571 8.2555 0.9935 -0.0005151 -0.0004437 2.7349 2.685
+worn 2048 4.2488 4.2459 8.8022 8.8021 14.5297 14.5297 1.3382 -2.3e-06 -2.8e-06 4.5205 4.5184
+splash 4096 3.4525 3.4292 6.822 6.8167 11.8535 11.8535 0.9812 -3.09e-05 -6.85e-05 3.8929 3.8751
+All source and encoder digests match

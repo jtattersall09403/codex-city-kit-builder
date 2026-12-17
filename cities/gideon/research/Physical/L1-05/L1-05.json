@@ -1,0 +1,298 @@
+{
+ "authority": "Measurement only. No change of score, acceptance, tested status or scope.",
+ "changedInputs": {
+  "src/worked.py": "17d914c87b15a1e752fed7730cbc45ed84cd84e6d99cb8063bff6f2a3692028e"
+ },
+ "context": {
+  "archivedSHA256": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
+  "cases": 56,
+  "currentSHA256": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
+  "finishControls": 8,
+  "olderInputsSHA256": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
+  "probeSHA256": "c9a853e5475a6035a7f2cba416cf8cc606bfd3702eb2d52d20d9af3acb23ef59"
+ },
+ "currentInputs": {
+  "src/carpenter.py": "b8fdea9a7f12a6dd0bca0e5d546c2dcb72466fd52d63e7e9cc1e01fdf3b7f4a4",
+  "src/relief.py": "a0ba5fb444ba2384fe0ecdbbff90f8f31c247ff95ca0c350920ca97595ab0241",
+  "src/seat.py": "32686e28e18258a35c1eedf34de9a413d976fd92cddf9fca6faf347e6b3ab3ac",
+  "src/worked.py": "17d914c87b15a1e752fed7730cbc45ed84cd84e6d99cb8063bff6f2a3692028e"
+ },
+ "family": "L1-05",
+ "matchingOutputs": {
+  "Counter:game:0": {
+   "fit": "b13f4843d372ef95be912c77afeffeae9568735e7c58567495ed099dc309da21",
+   "groups": {
+    "endgrain": [
+     72,
+     "81b8bf55cc9ea59b4947f2cac1d004a8366b34727949ce5c138ac3ba28d0e879"
+    ],
+    "oak": [
+     608,
+     "9daa9f1f809d33f6e6e40466e08c2b584f34092df0043d1a8b9cd5510e1203ea"
+    ]
+   }
+  },
+  "Counter:game:1": {
+   "fit": "b13f4843d372ef95be912c77afeffeae9568735e7c58567495ed099dc309da21",
+   "groups": {
+    "endgrain": [
+     20,
+     "541fe6674be23de45692106006239f3a7f13dffd5c333f7113400f82884a7358"
+    ],
+    "oak": [
+     24,
+     "e8ba25c9ee51e9997605fd183527a8f679e9667883bd878b4536909eeaa65cc3"
+    ]
+   }
+  },
+  "Counter:source:0": {
+   "fit": "b13f4843d372ef95be912c77afeffeae9568735e7c58567495ed099dc309da21",
+   "groups": {
+    "endgrain": [
+     104,
+     "fd1a9342acaaa7fc0e246b381bc0647ebd1176eb1530766dfea7b9a1157074fc"
+    ],
+    "oak": [
+     4990,
+     "a058695145649548b2c8e07fe45517a479dfc4b28c22430a5d510c3ed868cd29"
+    ]
+   }
+  },
+  "Counter:source:1": {
+   "fit": "b13f4843d372ef95be912c77afeffeae9568735e7c58567495ed099dc309da21",
+   "groups": {
+    "endgrain": [
+     20,
+     "541fe6674be23de45692106006239f3a7f13dffd5c333f7113400f82884a7358"
+    ],
+    "oak": [
+     24,
+     "e8ba25c9ee51e9997605fd183527a8f679e9667883bd878b4536909eeaa65cc3"
+    ]
+   }
+  },
+  "Deck:game:0": {
+   "fit": "783bf7fefafc322623c67d3602db400504b8f4b9690493ecd768a5958fbdff8d",
+   "groups": {
+    "cedar": [
+     209,
+     "77bc505548cb841e2ed88837eaba9e9ac13c7634b868096c90baf1d684bdcd2f"
+    ],
+    "endgrain": [
+     152,
+     "85e37dd2ffa07ecf11a62f0f87f1f85aeb16ba6251e6431296e1a25cba1748a7"
+    ],
+    "oak": [
+     346,
+     "d4e93359f856009eb156a93fb5116ef1d70cada9580412eea9ac3bab233b0005"
+    ]
+   }
+  },
+  "Deck:game:1": {
+   "fit": "783bf7fefafc322623c67d3602db400504b8f4b9690493ecd768a5958fbdff8d",
+   "groups": {
+    "cedar": [
+     64,
+     "6931974475c4c664e3ac77f588a4ff6de7f90a25dcd4c96b1ce89c81f85911f9"
+    ],
+    "endgrain": [
+     56,
+     "d16504c81175bee12c228e0ee812f074b6beaee9f3e017351028ca4e6d88de62"
+    ],
+    "oak": [
+     60,
+     "499e728565e087cb2760f6bf20ec60fb44378d133f8a1ef0ce32c1d0c152b3e6"
+    ]
+   }
+  },
+  "Deck:source:0": {
+   "fit": "783bf7fefafc322623c67d3602db400504b8f4b9690493ecd768a5958fbdff8d",
+   "groups": {
+    "cedar": [
+     7299,
+     "925e0f60928d4cb522158311c3df012e0b0488b62be4d8cde3fdc177cf86b201"
+    ],
+    "endgrain": [
+     368,
+     "462b45a60148da0c95815bfe6db93e9d162ff61f6196fbed4bdb8366ba70b35a"
+    ],
+    "oak": [
+     6219,
+     "97a32ce0e409d411784bff1ed48176a16f78446f1239f9891d194a27e56e6f5d"
+    ]
+   }
+  },
+  "Deck:source:1": {
+   "fit": "783bf7fefafc322623c67d3602db400504b8f4b9690493ecd768a5958fbdff8d",
+   "groups": {
+    "cedar": [
+     64,
+     "6931974475c4c664e3ac77f588a4ff6de7f90a25dcd4c96b1ce89c81f85911f9"
+    ],
+    "endgrain": [
+     56,
+     "d16504c81175bee12c228e0ee812f074b6beaee9f3e017351028ca4e6d88de62"
+    ],
+    "oak": [
+     60,
+     "499e728565e087cb2760f6bf20ec60fb44378d133f8a1ef0ce32c1d0c152b3e6"
+    ]
+   }
+  },
+  "Home21:game:0": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "cedar": [
+     8,
+     "a2554b9869e2000a41f01f33ef1a4e73244f06d5a8070cd77e432d6a9f390742"
+    ],
+    "endgrain": [
+     8,
+     "a6c38f46c99a9ff583ec15cebf5159ca55bd59286796d4aaa939be6cc29eb00c"
+    ],
+    "iron": [
+     384,
+     "1d83609baa08ea1adea6a9b8b542e668b3cef3cdfb4cdedaea12caa683319855"
+    ],
+    "oak": [
+     129,
+     "d350e724c544d1502b227a3ec68e2c7ff3a4e69a9ed168336dcd831739b856b5"
+    ],
+    "patina": [
+     160,
+     "b9281d3d039dc97697743ebf1ad84881154e68eea9c9f698d0a9615e4126219e"
+    ]
+   }
+  },
+  "Home21:game:1": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "cedar": [
+     8,
+     "acdc7f264bf5b09c7e743569943bd837a10a3445d2854eff2ca4da1cb388e007"
+    ],
+    "endgrain": [
+     12,
+     "e46e9787681bc44db7cbb24b3e5bde5084f24ef70c8acd014ccc1032e8d0e987"
+    ],
+    "iron": [
+     32,
+     "9990224cb9b41826c6e2d26b5c68fc43b4ae687ad27d10591dc40a3d4bd7289e"
+    ],
+    "oak": [
+     124,
+     "b98caa6d6f2dbcac3824155d74c26d8ed2d576512ad0a42c22d8745a0dac0457"
+    ]
+   }
+  },
+  "Home21:source:0": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "cedar": [
+     168,
+     "9eb6cfd845907c1cdd4b259e7274c1dad483857fe43bfc05571e4bfa98bafff5"
+    ],
+    "endgrain": [
+     40,
+     "1fe9a0407ee6921fe49b3ee92b448aa78d83b9d8c77c002cc9d8afd317843875"
+    ],
+    "iron": [
+     560,
+     "c268ffe50cf98d6c969977cfade7b4a0eb7df9d343dcdd1c18682a6294692c4a"
+    ],
+    "oak": [
+     636,
+     "add2d3bbaeab418751054c54a6839b01755ede055847d76e23015e022c82a772"
+    ],
+    "patina": [
+     160,
+     "1210e14638a9edef2562c45b15ac6e355899f670caddfb18f1ccfa7eb6b6f0e1"
+    ]
+   }
+  },
+  "Home21:source:1": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "cedar": [
+     8,
+     "acdc7f264bf5b09c7e743569943bd837a10a3445d2854eff2ca4da1cb388e007"
+    ],
+    "endgrain": [
+     12,
+     "e46e9787681bc44db7cbb24b3e5bde5084f24ef70c8acd014ccc1032e8d0e987"
+    ],
+    "iron": [
+     32,
+     "9990224cb9b41826c6e2d26b5c68fc43b4ae687ad27d10591dc40a3d4bd7289e"
+    ],
+    "oak": [
+     124,
+     "b98caa6d6f2dbcac3824155d74c26d8ed2d576512ad0a42c22d8745a0dac0457"
+    ]
+   }
+  },
+  "Post:game:0": {
+   "fit": "9886a9fcafcdee2a63a35e63d2f293889d51cf548c256ecb06a077004be2cdc8",
+   "groups": {
+    "endgrain": [
+     4,
+     "9f7463980f68caae022140ac9a0519d1fead3f901fc4ea5d4c7b691943ab9fb4"
+    ],
+    "oak": [
+     56,
+     "7c90bd14c679a199577714899ae47bf285297db7e4d84fc2104412eb4ed98ae3"
+    ]
+   }
+  },
+  "Post:game:1": {
+   "fit": "9886a9fcafcdee2a63a35e63d2f293889d51cf548c256ecb06a077004be2cdc8",
+   "groups": {
+    "endgrain": [
+     4,
+     "c45b297f4cda92ff25fea391820abdf87c708a8394c67dc0748ec60b24096a80"
+    ],
+    "oak": [
+     8,
+     "ec375b0537f4562ff9ad818402d82ff3b70638afe7a9cdf10ecd116f24abdaac"
+    ]
+   }
+  },
+  "Post:source:0": {
+   "fit": "9886a9fcafcdee2a63a35e63d2f293889d51cf548c256ecb06a077004be2cdc8",
+   "groups": {
+    "endgrain": [
+     28,
+     "b5eb73467af3358bcb1a0f6a662b2cecb03435a00678bd1768b2315fe0aa7a30"
+    ],
+    "oak": [
+     1234,
+     "da0f366531db67cc33a4db14882521411ab1c87f8249c496935bf42fd6020fca"
+    ]
+   }
+  },
+  "Post:source:1": {
+   "fit": "9886a9fcafcdee2a63a35e63d2f293889d51cf548c256ecb06a077004be2cdc8",
+   "groups": {
+    "endgrain": [
+     4,
+     "c45b297f4cda92ff25fea391820abdf87c708a8394c67dc0748ec60b24096a80"
+    ],
+    "oak": [
+     8,
+     "ec375b0537f4562ff9ad818402d82ff3b70638afe7a9cdf10ecd116f24abdaac"
+    ]
+   }
+  }
+ },
+ "method": "Repeated the reviewed check142 fixture in separate Python processes on the frozen source and with the reviewed worked.py, fabric.py, finish.py, kit.py and fittings.py restored. Full packed material buffers and serialized hull/socket hashes match on every cut in all three reports. The eight specular mask and response controls also match. The long exposed roof timber branch is outside this check.",
+ "priorReplaysRetained": [],
+ "reviewReceipt": "fd8ca76bee6ee730c9a2d2a40904586ea2be404cfbb191c01ffa49ab639816f8",
+ "reviewedInputs": {
+  "src/carpenter.py": "b8fdea9a7f12a6dd0bca0e5d546c2dcb72466fd52d63e7e9cc1e01fdf3b7f4a4",
+  "src/relief.py": "a0ba5fb444ba2384fe0ecdbbff90f8f31c247ff95ca0c350920ca97595ab0241",
+  "src/seat.py": "32686e28e18258a35c1eedf34de9a413d976fd92cddf9fca6faf347e6b3ab3ac",
+  "src/worked.py": "70334363c901f02154a6468a70b9af960f636a5476636ba79ebb305c09ab0767"
+ },
+ "scope": "baa6520db8a837464481dc8bb51bab88e3ec6b737fa524a7aa08cde7099fa9e2",
+ "snapshotManifest": "d94a96cefa475325c4e5a1ffefd57b7c9330cf39bcd1c37bcb7d070b2920439c"
+}

@@ -1,0 +1,2042 @@
+[
+ {
+  "k": "Hip11x3",
+  "host": "Governor",
+  "h": "08c83d8023563c6068a0dbb902fbdc91b7d4c6e448badd86ab0ae2491ffa0beb",
+  "ordinal": 279,
+  "roles": [
+   "Apron",
+   "Border",
+   "Casement",
+   "Chimney",
+   "Colonnade",
+   "Compass",
+   "Cornice",
+   "DormerHip3",
+   "Frieze",
+   "Hip11x3",
+   "Knee",
+   "Leaf",
+   "Order",
+   "Paired",
+   "Plinth",
+   "Rail",
+   "Repair",
+   "SoakerHip3_3124_1088",
+   "SoakerHip3_3124_2912",
+   "SoakerHip3_3124_438",
+   "Stair",
+   "Standard",
+   "ochreentry",
+   "ochrelight",
+   "ochrelightB",
+   "ochresolid"
+  ],
+  "eyes": 736,
+  "probes": {
+   "alert_disc_smoked": 1,
+   "alert_edge_smoked": 168,
+   "alert_edge_smoked_4pct": 168,
+   "alert_edge_oak": 108,
+   "alert_edge_oak_4pct": 108,
+   "alert_facet_oak": 108,
+   "alert_facet_oak_4pct": 108,
+   "sheet_soffit_centroid": 10,
+   "sheet_soffit": 4784,
+   "sheet_top_centroid": 6,
+   "sheet_top": 3280,
+   "sheet_return_centroid": 24
+  },
+  "evidence": {
+   "alert_edge_smoked": {
+    "player": {
+     "samples": 168,
+     "seen": 2,
+     "eyes": 18,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 8.05686669037798,
+     "camera": "road North Rise",
+     "eye": [
+      -27.7004,
+      22.4278,
+      12.92
+     ],
+     "aim": [
+      -24.905134201049805,
+      23.227882385253906,
+      20.433950901925563
+     ],
+     "tri": 10303
+    }
+   },
+   "sheet_soffit": {
+    "player": {
+     "samples": 4784,
+     "seen": 15,
+     "eyes": 111,
+     "depths": [
+      0.007,
+      0.043,
+      0.105,
+      0.187,
+      0.32
+     ],
+     "nearestM": 8.083246921082743,
+     "camera": "road North Rise",
+     "eye": [
+      -27.7004,
+      22.4278,
+      12.92
+     ],
+     "aim": [
+      -24.84162712097168,
+      23.22169780731201,
+      20.43904413372278
+     ],
+     "tri": 10303
+    },
+    "authored": {
+     "samples": 4784,
+     "seen": 9,
+     "eyes": 8,
+     "depths": [
+      0.007,
+      0.043,
+      0.187,
+      0.51
+     ],
+     "nearestM": 8.64915273638004,
+     "camera": "view CoveredWalk",
+     "eye": [
+      -25.835,
+      8.652,
+      13.024
+     ],
+     "aim": [
+      -24.977441787719727,
+      12.950964450836182,
+      20.47996014073491
+     ],
+     "tri": 24092
+    }
+   },
+   "sheet_top": {
+    "player": {
+     "samples": 3280,
+     "seen": 12,
+     "eyes": 66,
+     "depths": [
+      0.007,
+      0.043
+     ],
+     "nearestM": 13.43799561594121,
+     "camera": "road North Rise",
+     "eye": [
+      -28.921,
+      2.4048999999999996,
+      12.92
+     ],
+     "aim": [
+      -24.84132194519043,
+      12.68910264968872,
+      20.547000000216066
+     ],
+     "tri": 2
+    },
+    "authored": {
+     "samples": 3280,
+     "seen": 8,
+     "eyes": 14,
+     "depths": [
+      0.007,
+      0.043
+     ],
+     "nearestM": 14.542275653341198,
+     "camera": "view Promenade",
+     "eye": [
+      -30.698,
+      1.6449999999999996,
+      13.117
+     ],
+     "aim": [
+      -24.84132194519043,
+      12.68910264968872,
+      20.547000000216066
+     ],
+     "tri": 2
+    }
+   }
+  }
+ },
+ {
+  "k": "Hip8x3",
+  "host": "Courthouse",
+  "h": "cd09f6e3b43e0784a40e551e10e49d47b01135e9c16db8bd557bffa6756b23b6",
+  "ordinal": 642,
+  "roles": [
+   "Hip8x3",
+   "Leaf",
+   "Plinth",
+   "Pronaos",
+   "SessionBell",
+   "WritFrame",
+   "ashlarentry",
+   "ashlarlight",
+   "ashlarsolid"
+  ],
+  "eyes": 420,
+  "probes": {
+   "alert_disc_smoked": 1,
+   "alert_edge_smoked": 123,
+   "alert_edge_smoked_4pct": 123,
+   "alert_edge_oak": 75,
+   "alert_edge_oak_4pct": 75,
+   "alert_facet_oak": 75,
+   "alert_facet_oak_4pct": 75,
+   "sheet_soffit_centroid": 10,
+   "sheet_soffit": 4112,
+   "sheet_top_centroid": 6,
+   "sheet_top": 2608,
+   "sheet_return_centroid": 24
+  },
+  "evidence": {
+   "alert_edge_smoked": {
+    "player": {
+     "samples": 123,
+     "seen": 34,
+     "eyes": 42,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 5.884261295258574,
+     "camera": "court East return",
+     "eye": [
+      24.605,
+      -6.751000000000001,
+      14.316
+     ],
+     "aim": [
+      26.228463649749756,
+      -4.246397018432617,
+      19.387080819070338
+     ],
+     "tri": 7931
+    }
+   },
+   "alert_edge_smoked_4pct": {
+    "player": {
+     "samples": 123,
+     "seen": 70,
+     "eyes": 32,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 8.374446941645504,
+     "camera": "road North Rise",
+     "eye": [
+      28.3439,
+      -9.0592,
+      12.92
+     ],
+     "aim": [
+      26.159815311431885,
+      -4.283856391906738,
+      19.443590198367833
+     ],
+     "tri": 7931
+    }
+   },
+   "alert_facet_oak": {
+    "player": {
+     "samples": 75,
+     "seen": 61,
+     "eyes": 124,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 5.742154875309125,
+     "camera": "court East return",
+     "eye": [
+      24.605,
+      -6.751000000000001,
+      14.316
+     ],
+     "aim": [
+      26.235204696655273,
+      -4.255764961242676,
+      19.224011548519133
+     ],
+     "tri": 98
+    }
+   },
+   "alert_facet_oak_4pct": {
+    "player": {
+     "samples": 75,
+     "seen": 74,
+     "eyes": 123,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 5.729777521279977,
+     "camera": "court East return",
+     "eye": [
+      24.605,
+      -6.751000000000001,
+      14.316
+     ],
+     "aim": [
+      26.233170986175537,
+      -4.286821365356445,
+      19.225911744594573
+     ],
+     "tri": 98
+    }
+   },
+   "sheet_return_centroid": {
+    "player": {
+     "samples": 24,
+     "seen": 1,
+     "eyes": 4,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 13.612794205563882,
+     "camera": "gallery Governor wing 1 1",
+     "eye": [
+      6.337,
+      2.66,
+      18.117
+     ],
+     "aim": [
+      15.70976209640503,
+      12.440476417541504,
+      19.45930317482352
+     ],
+     "tri": 7
+    },
+    "authored": {
+     "samples": 24,
+     "seen": 1,
+     "eyes": 4,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 14.75081523974021,
+     "camera": "view ThresholdGovernorwing1",
+     "eye": [
+      5.09,
+      2.289999999999999,
+      18.127000000000002
+     ],
+     "aim": [
+      15.70976209640503,
+      12.440476417541504,
+      19.45930317482352
+     ],
+     "tri": 7
+    }
+   },
+   "sheet_soffit": {
+    "player": {
+     "samples": 4112,
+     "seen": 769,
+     "eyes": 284,
+     "depths": [
+      0.007,
+      0.043,
+      0.105,
+      0.187,
+      0.32,
+      0.51
+     ],
+     "nearestM": 7.219256670823299,
+     "camera": "road North Rise",
+     "eye": [
+      28.9868,
+      -5.116299999999999,
+      12.92
+     ],
+     "aim": [
+      26.10325813293457,
+      -4.318793296813965,
+      19.490147352874278
+     ],
+     "tri": 7931
+    },
+    "authored": {
+     "samples": 4112,
+     "seen": 71,
+     "eyes": 6,
+     "depths": [
+      0.007,
+      0.043,
+      0.105,
+      0.32
+     ],
+     "nearestM": 14.896999639386662,
+     "camera": "view RiseMerge",
+     "eye": [
+      36.6,
+      14.1,
+      12.232
+     ],
+     "aim": [
+      25.647693157196045,
+      21.214844703674316,
+      19.397651255786418
+     ],
+     "tri": 20458
+    }
+   },
+   "sheet_top": {
+    "player": {
+     "samples": 2608,
+     "seen": 757,
+     "eyes": 122,
+     "depths": [
+      0.007,
+      0.043,
+      0.105,
+      0.187
+     ],
+     "nearestM": 10.280925056984508,
+     "camera": "entrance Records",
+     "eye": [
+      21.0,
+      29.21,
+      12.92
+     ],
+     "aim": [
+      20.998526984942146,
+      21.313068389892578,
+      19.503000000216066
+     ],
+     "tri": 20459
+    },
+    "authored": {
+     "samples": 2608,
+     "seen": 118,
+     "eyes": 1,
+     "depths": [
+      0.007,
+      0.043
+     ],
+     "nearestM": 12.600117530823999,
+     "camera": "view RiseMerge",
+     "eye": [
+      36.6,
+      14.1,
+      12.232
+     ],
+     "aim": [
+      26.309632778167725,
+      14.037845134735107,
+      19.503000000216066
+     ],
+     "tri": 7932
+    }
+   }
+  }
+ },
+ {
+  "k": "Hip3x2",
+  "host": "Records",
+  "h": "7efbb0d31fe94d822647dcdecb3d4f362125cffa7739e1224a130b3b2415fc40",
+  "ordinal": 664,
+  "roles": [
+   "Apron",
+   "Chimney",
+   "Hip3x2",
+   "Leaf",
+   "Plinth",
+   "ashlarentry",
+   "ashlarlight",
+   "ashlarsolid"
+  ],
+  "eyes": 436,
+  "probes": {
+   "alert_multi_smoked": 27,
+   "alert_multi_smoked_4pct": 27,
+   "sheet_soffit_centroid": 10,
+   "sheet_soffit": 2336,
+   "sheet_top_centroid": 6,
+   "sheet_top": 1280,
+   "sheet_return_centroid": 24
+  },
+  "evidence": {
+   "alert_multi_smoked": {
+    "authored": {
+     "samples": 27,
+     "seen": 1,
+     "eyes": 1,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 25.40366638810233,
+     "camera": "view MarketTurn",
+     "eye": [
+      -2.411999999999999,
+      42.52,
+      4.279
+     ],
+     "aim": [
+      16.01579713821411,
+      28.71538342475891,
+      15.011898946762086
+     ],
+     "tri": 2
+    }
+   },
+   "alert_multi_smoked_4pct": {
+    "authored": {
+     "samples": 27,
+     "seen": 1,
+     "eyes": 1,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 25.93372171836416,
+     "camera": "view MarketTurn",
+     "eye": [
+      -2.411999999999999,
+      42.52,
+      4.279
+     ],
+     "aim": [
+      16.39637804031372,
+      28.425037517547608,
+      15.239605379104615
+     ],
+     "tri": 2
+    }
+   },
+   "sheet_return_centroid": {
+    "player": {
+     "samples": 24,
+     "seen": 1,
+     "eyes": 41,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 14.489735163689806,
+     "camera": "road North Rise",
+     "eye": [
+      30.9473,
+      13.3593,
+      12.92
+     ],
+     "aim": [
+      19.22774600982666,
+      21.699837341308594,
+      14.663535558432342
+     ],
+     "tri": 2959
+    }
+   },
+   "sheet_soffit": {
+    "player": {
+     "samples": 2336,
+     "seen": 545,
+     "eyes": 383,
+     "depths": [
+      0.007,
+      0.043,
+      0.105,
+      0.187,
+      0.32
+     ],
+     "nearestM": 1.7060961318004184,
+     "camera": "road North Rise",
+     "eye": [
+      26.151,
+      29.1435,
+      12.92
+     ],
+     "aim": [
+      26.21631145477295,
+      28.88147891998291,
+      14.604589973390103
+     ],
+     "tri": 7437
+    },
+    "authored": {
+     "samples": 2336,
+     "seen": 157,
+     "eyes": 14,
+     "depths": [
+      0.007,
+      0.043,
+      0.105,
+      0.187,
+      0.32
+     ],
+     "nearestM": 14.189428968704622,
+     "camera": "view RiseMerge",
+     "eye": [
+      36.6,
+      14.1,
+      12.232
+     ],
+     "aim": [
+      26.28950071334839,
+      23.53944088459015,
+      14.667252492904664
+     ],
+     "tri": 5273
+    }
+   },
+   "sheet_soffit_centroid": {
+    "player": {
+     "samples": 10,
+     "seen": 2,
+     "eyes": 73,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 7.930034930905532,
+     "camera": "road North Rise",
+     "eye": [
+      33.9828,
+      24.9431,
+      12.92
+     ],
+     "aim": [
+      26.288031101226807,
+      24.150306477546692,
+      14.66569872274995
+     ],
+     "tri": 5273
+    }
+   },
+   "sheet_top": {
+    "player": {
+     "samples": 1280,
+     "seen": 194,
+     "eyes": 103,
+     "depths": [
+      0.007,
+      0.043,
+      0.105,
+      0.51
+     ],
+     "nearestM": 2.90278232020047,
+     "camera": "road North Rise",
+     "eye": [
+      28.6,
+      28.4,
+      12.92
+     ],
+     "aim": [
+      26.312970638275146,
+      28.447674884796143,
+      14.70700000068173
+     ],
+     "tri": 7438
+    },
+    "authored": {
+     "samples": 1280,
+     "seen": 154,
+     "eyes": 10,
+     "depths": [
+      0.007,
+      0.043,
+      0.105
+     ],
+     "nearestM": 15.673244885681818,
+     "camera": "view ReverseShuttle",
+     "eye": [
+      18.577,
+      41.7115,
+      5.395999999999999
+     ],
+     "aim": [
+      18.562554597854614,
+      29.10373748779297,
+      14.70700000068173
+     ],
+     "tri": 2
+    }
+   }
+  }
+ },
+ {
+  "k": "Hip5x3",
+  "host": "Dibellaseum",
+  "h": "fc384391f96bf9f7d8005642df1eb06ea56216ae8ac73a45577e4120dcc586ee",
+  "ordinal": 717,
+  "roles": [
+   "Apron",
+   "Chimney",
+   "Hip5x3",
+   "Leaf",
+   "Plinth",
+   "ochreentry",
+   "ochrelight",
+   "ochrelightB",
+   "ochresolid",
+   "plasterlight",
+   "plasterlightB",
+   "plastersolid"
+  ],
+  "eyes": 450,
+  "probes": {
+   "alert_disc_smoked": 1,
+   "alert_edge_smoked": 79,
+   "alert_edge_smoked_4pct": 79,
+   "sheet_soffit_centroid": 10,
+   "sheet_soffit": 3456,
+   "sheet_top_centroid": 7,
+   "sheet_top": 1952,
+   "sheet_return_centroid": 23
+  },
+  "evidence": {
+   "alert_edge_smoked": {
+    "player": {
+     "samples": 79,
+     "seen": 22,
+     "eyes": 64,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 8.69996273716572,
+     "camera": "road Quayside",
+     "eye": [
+      -60.5161,
+      -21.9082,
+      4.22
+     ],
+     "aim": [
+      -59.77265787124634,
+      -14.88072156906128,
+      9.294563265144825
+     ],
+     "tri": 1
+    },
+    "authored": {
+     "samples": 79,
+     "seen": 5,
+     "eyes": 5,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 11.497268564942889,
+     "camera": "view StreetCompany",
+     "eye": [
+      -61.227987651753246,
+      11.062325966349391,
+      4.599
+     ],
+     "aim": [
+      -59.76988363265991,
+      0.6685614585876465,
+      9.292695397138596
+     ],
+     "tri": 1
+    }
+   },
+   "alert_edge_smoked_4pct": {
+    "player": {
+     "samples": 79,
+     "seen": 69,
+     "eyes": 30,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 5.13894421965819,
+     "camera": "entrance Dibellaseum",
+     "eye": [
+      -59.58,
+      -7.0,
+      4.22
+     ],
+     "aim": [
+      -59.83987379074097,
+      -6.845913082361221,
+      9.350055606663227
+     ],
+     "tri": 1
+    },
+    "authored": {
+     "samples": 79,
+     "seen": 1,
+     "eyes": 1,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 11.465537058073709,
+     "camera": "view StreetCompany",
+     "eye": [
+      -61.227987651753246,
+      11.062325966349391,
+      4.599
+     ],
+     "aim": [
+      -59.838523864746094,
+      0.7199840545654297,
+      9.349146755039692
+     ],
+     "tri": 1
+    }
+   },
+   "sheet_return_centroid": {
+    "player": {
+     "samples": 23,
+     "seen": 2,
+     "eyes": 14,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 4.784494234424804,
+     "camera": "watchwalk Harbour stair",
+     "eye": [
+      -74.96,
+      -5.196,
+      9.244
+     ],
+     "aim": [
+      -70.29082918167114,
+      -4.158718824386597,
+      9.363485192507506
+     ],
+     "tri": 5717
+    },
+    "authored": {
+     "samples": 23,
+     "seen": 1,
+     "eyes": 1,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 19.213904510592602,
+     "camera": "view ThresholdTenement19",
+     "eye": [
+      -47.35583803032701,
+      4.816040629443329,
+      8.026
+     ],
+     "aim": [
+      -59.70971632003784,
+      -9.8388192653656,
+      9.364244823902846
+     ],
+     "tri": 7
+    }
+   },
+   "sheet_soffit": {
+    "player": {
+     "samples": 3456,
+     "seen": 574,
+     "eyes": 272,
+     "depths": [
+      0.007,
+      0.043,
+      0.105,
+      0.187,
+      0.32
+     ],
+     "nearestM": 5.082549130579243,
+     "camera": "entrance Dibellaseum",
+     "eye": [
+      -59.58,
+      -7.0,
+      4.22
+     ],
+     "aim": [
+      -59.77744483947754,
+      -7.0056715700775385,
+      9.298709386587143
+     ],
+     "tri": 1
+    },
+    "authored": {
+     "samples": 3456,
+     "seen": 204,
+     "eyes": 30,
+     "depths": [
+      0.007,
+      0.043,
+      0.105,
+      0.187
+     ],
+     "nearestM": 9.109397886127768,
+     "camera": "view ThresholdTenement15",
+     "eye": [
+      -61.77499914213198,
+      10.494873800623509,
+      8.026
+     ],
+     "aim": [
+      -61.830718994140625,
+      1.4841890335083008,
+      9.362257899343968
+     ],
+     "tri": 4179
+    }
+   },
+   "sheet_soffit_centroid": {
+    "player": {
+     "samples": 10,
+     "seen": 1,
+     "eyes": 2,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 8.131015314409007,
+     "camera": "gallery Tenement 15 1",
+     "eye": [
+      -62.5894,
+      9.480699999999999,
+      8.016
+     ],
+     "aim": [
+      -63.226240277290344,
+      1.487849235534668,
+      9.365881906449795
+     ],
+     "tri": 4179
+    },
+    "authored": {
+     "samples": 10,
+     "seen": 1,
+     "eyes": 1,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 15.708726211873888,
+     "camera": "view ThresholdCompany",
+     "eye": [
+      -61.9428317034074,
+      17.08662028035951,
+      8.026
+     ],
+     "aim": [
+      -63.226240277290344,
+      1.487849235534668,
+      9.365881906449795
+     ],
+     "tri": 4179
+    }
+   },
+   "sheet_top": {
+    "player": {
+     "samples": 1952,
+     "seen": 483,
+     "eyes": 64,
+     "depths": [
+      0.007,
+      0.043,
+      0.105,
+      0.187
+     ],
+     "nearestM": 5.70703706115068,
+     "camera": "watchwalk Harbour stair",
+     "eye": [
+      -74.96,
+      -2.9399999999999995,
+      6.095
+     ],
+     "aim": [
+      -70.31245374679565,
+      -2.9752397537231445,
+      9.407000000216067
+     ],
+     "tri": 5712
+    },
+    "authored": {
+     "samples": 1952,
+     "seen": 158,
+     "eyes": 3,
+     "depths": [
+      0.007,
+      0.043,
+      0.105
+     ],
+     "nearestM": 8.369355789600787,
+     "camera": "view CloisterWalk",
+     "eye": [
+      -53.11,
+      -10.47,
+      4.325
+     ],
+     "aim": [
+      -59.731961727142334,
+      -10.5126051902771,
+      9.443000001460314
+     ],
+     "tri": 2
+    }
+   }
+  }
+ },
+ {
+  "k": "Hip1x2",
+  "host": "Cloister -1",
+  "h": "dda860b40940ff95c8f4a34cc3d0a37b38ef67c0fac52e300d6a32f8c90c3999",
+  "ordinal": 747,
+  "roles": [
+   "CloisterArc",
+   "Grate",
+   "Grille",
+   "Hip1x2",
+   "Leaf",
+   "Lily",
+   "Order",
+   "Pent",
+   "PentEnd",
+   "Plinth",
+   "WallFont",
+   "WallLamp",
+   "ochreentry",
+   "ochrelight",
+   "ochresolid"
+  ],
+  "eyes": 475,
+  "probes": {
+   "sheet_soffit_centroid": 10,
+   "sheet_soffit": 1440,
+   "sheet_top_centroid": 6,
+   "sheet_top": 832,
+   "sheet_return_centroid": 24
+  },
+  "evidence": {
+   "sheet_return_centroid": {
+    "player": {
+     "samples": 24,
+     "seen": 2,
+     "eyes": 62,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 8.196855844396204,
+     "camera": "entrance Tenement 24",
+     "eye": [
+      -58.9119,
+      -23.5338,
+      4.579
+     ],
+     "aim": [
+      -58.24161982536316,
+      -15.493514919281006,
+      6.02571560510993
+     ],
+     "tri": 1703
+    },
+    "authored": {
+     "samples": 24,
+     "seen": 2,
+     "eyes": 6,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 11.43235256117662,
+     "camera": "view BadgeScales",
+     "eye": [
+      -46.01944710688094,
+      -5.357150637299425,
+      5.396
+     ],
+     "aim": [
+      -55.76147711277008,
+      -11.306614065170288,
+      6.024825387388468
+     ],
+     "tri": 7
+    }
+   },
+   "sheet_soffit": {
+    "player": {
+     "samples": 1440,
+     "seen": 200,
+     "eyes": 282,
+     "depths": [
+      0.007,
+      0.043,
+      0.105,
+      0.187,
+      0.32,
+      0.51
+     ],
+     "nearestM": 1.7222681283047054,
+     "camera": "entrance Cloister -1",
+     "eye": [
+      -58.6,
+      -11.18,
+      4.284
+     ],
+     "aim": [
+      -58.63485062122345,
+      -11.423592591285706,
+      5.98859836602211
+     ],
+     "tri": 1
+    },
+    "authored": {
+     "samples": 1440,
+     "seen": 99,
+     "eyes": 24,
+     "depths": [
+      0.007,
+      0.043,
+      0.105,
+      0.187
+     ],
+     "nearestM": 2.1386594668180243,
+     "camera": "view CloisterWalk",
+     "eye": [
+      -53.11,
+      -10.47,
+      4.325
+     ],
+     "aim": [
+      -53.42536234855652,
+      -11.755268239974976,
+      6.005028706729412
+     ],
+     "tri": 3808
+    }
+   },
+   "sheet_soffit_centroid": {
+    "player": {
+     "samples": 10,
+     "seen": 3,
+     "eyes": 66,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 8.937526559266527,
+     "camera": "road Pilgrim Lane",
+     "eye": [
+      -45.3965,
+      -17.8385,
+      4.22
+     ],
+     "aim": [
+      -53.313225984573364,
+      -14.106520140171051,
+      6.030291967779398
+     ],
+     "tri": 2907
+    },
+    "authored": {
+     "samples": 10,
+     "seen": 1,
+     "eyes": 3,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 16.786007526288596,
+     "camera": "view FishBed",
+     "eye": [
+      -70.04232539162219,
+      -26.471837979186972,
+      3.9309961509704587
+     ],
+     "aim": [
+      -60.68885540962219,
+      -12.692132139205933,
+      6.029175107121468
+     ],
+     "tri": 1135
+    }
+   },
+   "sheet_top": {
+    "player": {
+     "samples": 832,
+     "seen": 151,
+     "eyes": 16,
+     "depths": [
+      0.007,
+      0.043,
+      0.105
+     ],
+     "nearestM": 3.7157592889579005,
+     "camera": "road Quayside",
+     "eye": [
+      -53.1315,
+      -18.6774,
+      4.22
+     ],
+     "aim": [
+      -53.72227954864502,
+      -15.510122680664063,
+      6.071000000216067
+     ],
+     "tri": 1698
+    }
+   }
+  }
+ },
+ {
+  "k": "Hip1x2",
+  "host": "Cloister 1",
+  "h": "35dd432760526c34818ce8e846fd98fdf1e2239715903aa7c0ee311f0e381730",
+  "ordinal": 771,
+  "roles": [
+   "CloisterArc",
+   "Grille",
+   "Hip1x2",
+   "Leaf",
+   "Lily",
+   "Order",
+   "Pent",
+   "PentEnd",
+   "Plinth",
+   "Repair",
+   "WallLamp",
+   "ochreentry",
+   "ochrelight",
+   "ochresolid"
+  ],
+  "eyes": 505,
+  "probes": {
+   "sheet_soffit_centroid": 10,
+   "sheet_soffit": 1440,
+   "sheet_top_centroid": 6,
+   "sheet_top": 832,
+   "sheet_return_centroid": 24
+  },
+  "evidence": {
+   "sheet_return_centroid": {
+    "player": {
+     "samples": 24,
+     "seen": 2,
+     "eyes": 125,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 9.61789104412653,
+     "camera": "road Quayside",
+     "eye": [
+      -50.8114,
+      9.5397,
+      4.22
+     ],
+     "aim": [
+      -55.76147711277008,
+      1.4933859348297123,
+      6.024825387388468
+     ],
+     "tri": 7
+    },
+    "authored": {
+     "samples": 24,
+     "seen": 1,
+     "eyes": 10,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 11.112170302643642,
+     "camera": "view StreetCompany",
+     "eye": [
+      -61.227987651753246,
+      11.06232596634939,
+      4.599
+     ],
+     "aim": [
+      -55.76147711277008,
+      1.4933859348297123,
+      6.024825387388468
+     ],
+     "tri": 7
+    }
+   },
+   "sheet_soffit": {
+    "player": {
+     "samples": 1440,
+     "seen": 164,
+     "eyes": 257,
+     "depths": [
+      0.007,
+      0.043,
+      0.105,
+      0.187,
+      0.32,
+      0.51
+     ],
+     "nearestM": 1.7255243406811818,
+     "camera": "entrance Cloister 1",
+     "eye": [
+      -58.6,
+      -2.82,
+      4.284
+     ],
+     "aim": [
+      -58.55370545387268,
+      -2.5769632816314694,
+      5.9916955872774125
+     ],
+     "tri": 1697
+    },
+    "authored": {
+     "samples": 1440,
+     "seen": 80,
+     "eyes": 26,
+     "depths": [
+      0.007,
+      0.043,
+      0.187,
+      0.32
+     ],
+     "nearestM": 2.2252563141625767,
+     "camera": "view GalleryTenement19",
+     "eye": [
+      -51.469371361057036,
+      1.702205769182902,
+      5.129
+     ],
+     "aim": [
+      -53.28979992866516,
+      0.818449640274048,
+      6.054624437108636
+     ],
+     "tri": 2907
+    }
+   },
+   "sheet_soffit_centroid": {
+    "player": {
+     "samples": 10,
+     "seen": 2,
+     "eyes": 65,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 7.155442528728558,
+     "camera": "entrance General store",
+     "eye": [
+      -46.3671,
+      -2.226,
+      4.579
+     ],
+     "aim": [
+      -53.313225984573364,
+      -1.306520140171051,
+      6.030291967779398
+     ],
+     "tri": 2907
+    },
+    "authored": {
+     "samples": 10,
+     "seen": 2,
+     "eyes": 4,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 13.978615104703128,
+     "camera": "view GalleryTenement15",
+     "eye": [
+      -66.36505612000913,
+      12.850399419215107,
+      5.129
+     ],
+     "aim": [
+      -60.68885540962219,
+      0.10786786079406796,
+      6.029175107121468
+     ],
+     "tri": 1135
+    }
+   },
+   "sheet_top": {
+    "player": {
+     "samples": 832,
+     "seen": 146,
+     "eyes": 12,
+     "depths": [
+      0.007,
+      0.043,
+      0.105
+     ],
+     "nearestM": 4.821753406530316,
+     "camera": "road Quayside",
+     "eye": [
+      -50.2656,
+      4.3064,
+      4.22
+     ],
+     "aim": [
+      -53.66798400878906,
+      1.4581865310668949,
+      6.107000001460314
+     ],
+     "tri": 2
+    },
+    "authored": {
+     "samples": 832,
+     "seen": 15,
+     "eyes": 1,
+     "depths": [
+      0.007
+     ],
+     "nearestM": 27.02644160128905,
+     "camera": "view Customs",
+     "eye": [
+      -86.166,
+      -5.878,
+      4.26
+     ],
+     "aim": [
+      -59.38694167137146,
+      -2.7108467578887936,
+      6.071000000216067
+     ],
+     "tri": 1698
+    }
+   }
+  }
+ },
+ {
+  "k": "Hip3x2",
+  "host": "Smithy",
+  "h": "50ba531d6634970750ea1f054caae93208ae34fa5736957623f383b502927d68",
+  "ordinal": 911,
+  "roles": [
+   "BootPin",
+   "CatchLong",
+   "Chimney",
+   "CisternCut",
+   "GuildBoard",
+   "Hip3x2",
+   "Leaf",
+   "MarkAnvil",
+   "Party",
+   "Plinth",
+   "Scupper",
+   "SpoutRun",
+   "StoopSplit",
+   "WallLamp",
+   "brickentry",
+   "bricklight",
+   "bricklightB",
+   "bricksolid"
+  ],
+  "eyes": 316,
+  "probes": {
+   "alert_multi_smoked": 27,
+   "alert_multi_smoked_4pct": 27,
+   "sheet_soffit_centroid": 10,
+   "sheet_soffit": 2336,
+   "sheet_top_centroid": 6,
+   "sheet_top": 1280,
+   "sheet_return_centroid": 24
+  },
+  "evidence": {
+   "sheet_return_centroid": {
+    "player": {
+     "samples": 24,
+     "seen": 1,
+     "eyes": 156,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 9.893475460189396,
+     "camera": "entrance Tenement 30",
+     "eye": [
+      -9.4134,
+      -50.9793,
+      4.579
+     ],
+     "aim": [
+      -19.047270664875292,
+      -49.55438482177407,
+      6.322275488466024
+     ],
+     "tri": 7
+    },
+    "authored": {
+     "samples": 24,
+     "seen": 1,
+     "eyes": 5,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 11.970295747467631,
+     "camera": "view StreetTenement20",
+     "eye": [
+      -7.428552042426684,
+      -51.86169482371568,
+      4.599
+     ],
+     "aim": [
+      -19.047270664875292,
+      -49.55438482177407,
+      6.322275488466024
+     ],
+     "tri": 7
+    }
+   },
+   "sheet_soffit": {
+    "player": {
+     "samples": 2336,
+     "seen": 225,
+     "eyes": 174,
+     "depths": [
+      0.007,
+      0.043,
+      0.105,
+      0.187
+     ],
+     "nearestM": 1.7289117986979547,
+     "camera": "entrance Smithy",
+     "eye": [
+      -19.167,
+      -47.78,
+      4.579
+     ],
+     "aim": [
+      -19.40106236816331,
+      -47.846027105261555,
+      6.290721717119217
+     ],
+     "tri": 1
+    },
+    "authored": {
+     "samples": 2336,
+     "seen": 72,
+     "eyes": 9,
+     "depths": [
+      0.007,
+      0.043
+     ],
+     "nearestM": 8.716095780618742,
+     "camera": "view ForgeEntry",
+     "eye": [
+      -12.77,
+      -45.364,
+      4.347
+     ],
+     "aim": [
+      -20.861693717802808,
+      -42.75219858715476,
+      6.263588587582111
+     ],
+     "tri": 7195
+    }
+   },
+   "sheet_soffit_centroid": {
+    "player": {
+     "samples": 10,
+     "seen": 2,
+     "eyes": 95,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 7.98720572343959,
+     "camera": "entrance Tenement 41",
+     "eye": [
+      -21.3723,
+      -35.1833,
+      4.579
+     ],
+     "aim": [
+      -22.453678091640022,
+      -42.901977399649155,
+      6.324879689902067
+     ],
+     "tri": 1854
+    },
+    "authored": {
+     "samples": 10,
+     "seen": 1,
+     "eyes": 3,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 10.634281551175732,
+     "camera": "view Lanes",
+     "eye": [
+      -17.0,
+      -34.0,
+      4.3
+     ],
+     "aim": [
+      -22.453678091640022,
+      -42.901977399649155,
+      6.324879689902067
+     ],
+     "tri": 1854
+    }
+   },
+   "sheet_top": {
+    "player": {
+     "samples": 1280,
+     "seen": 265,
+     "eyes": 10,
+     "depths": [
+      0.007,
+      0.043,
+      0.105,
+      0.187
+     ],
+     "nearestM": 3.507479822743878,
+     "camera": "road Forge approach",
+     "eye": [
+      -16.7104,
+      -46.0852,
+      4.22
+     ],
+     "aim": [
+      -19.457123941967243,
+      -46.475848551326344,
+      6.366000000681728
+     ],
+     "tri": 2
+    },
+    "authored": {
+     "samples": 1280,
+     "seen": 61,
+     "eyes": 2,
+     "depths": [
+      0.007,
+      0.043,
+      0.105,
+      0.51
+     ],
+     "nearestM": 1.8015286254896081,
+     "camera": "view BadgeAnvil",
+     "eye": [
+      -18.25478702235792,
+      -44.47441554719735,
+      5.323
+     ],
+     "aim": [
+      -19.702354232592512,
+      -44.72382596977435,
+      6.366000000681728
+     ],
+     "tri": 2
+    }
+   }
+  }
+ },
+ {
+  "k": "Hip3x3",
+  "host": "Tenement 20",
+  "h": "5eeefdc44b7b1a09468f2c1c2550d5c1cbee9129116879febd87b0b02da0d023",
+  "ordinal": 1226,
+  "roles": [
+   "BootScroll",
+   "Casement",
+   "Chimney",
+   "DormerHip3",
+   "GalleryBay",
+   "Hip3x3",
+   "Leaf",
+   "Plinth",
+   "SoakerHip3_3129_1607",
+   "StoopSet",
+   "WallLamp",
+   "ashlarentry",
+   "ashlarlight",
+   "ashlarsolid",
+   "ochreentry",
+   "ochrelight",
+   "ochrelightB",
+   "ochresolid"
+  ],
+  "eyes": 349,
+  "probes": {
+   "sheet_soffit_centroid": 10,
+   "sheet_soffit": 3008,
+   "sheet_top_centroid": 7,
+   "sheet_top": 1504,
+   "sheet_return_centroid": 23
+  },
+  "evidence": {
+   "sheet_return_centroid": {
+    "player": {
+     "samples": 23,
+     "seen": 1,
+     "eyes": 2,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 7.85818576407335,
+     "camera": "gallery Tenement 30 1",
+     "eye": [
+      -8.502800000000002,
+      -53.5021,
+      8.016
+     ],
+     "aim": [
+      -0.9310986752439847,
+      -52.27422396775566,
+      9.722676009327174
+     ],
+     "tri": 7
+    },
+    "authored": {
+     "samples": 23,
+     "seen": 1,
+     "eyes": 1,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 7.515441855876549,
+     "camera": "view ThresholdTenement30",
+     "eye": [
+      -7.861802531586086,
+      -54.633991088494376,
+      8.026
+     ],
+     "aim": [
+      -0.9310986752439847,
+      -52.27422396775566,
+      9.722676009327174
+     ],
+     "tri": 7
+    }
+   },
+   "sheet_soffit": {
+    "player": {
+     "samples": 3008,
+     "seen": 656,
+     "eyes": 287,
+     "depths": [
+      0.007,
+      0.043,
+      0.105,
+      0.187,
+      0.32,
+      0.51
+     ],
+     "nearestM": 1.8524792957774232,
+     "camera": "gallery Tenement 20 1",
+     "eye": [
+      -1.5154000000000005,
+      -51.4656,
+      8.016
+     ],
+     "aim": [
+      -0.8775930015192461,
+      -51.417526212917004,
+      9.754554193854332
+     ],
+     "tri": 1
+    },
+    "authored": {
+     "samples": 3008,
+     "seen": 206,
+     "eyes": 14,
+     "depths": [
+      0.007,
+      0.043,
+      0.105,
+      0.187,
+      0.32
+     ],
+     "nearestM": 2.1234842562474463,
+     "camera": "view ThresholdTenement20",
+     "eye": [
+      -2.0765710286149988,
+      -50.29216520379791,
+      8.026
+     ],
+     "aim": [
+      -0.9727760480063505,
+      -50.182458867627446,
+      9.836741988003254
+     ],
+     "tri": 1
+    }
+   },
+   "sheet_soffit_centroid": {
+    "player": {
+     "samples": 10,
+     "seen": 2,
+     "eyes": 26,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 18.26947062735099,
+     "camera": "road Triumph",
+     "eye": [
+      -5.098200000000002,
+      -33.0578,
+      7.0057
+     ],
+     "aim": [
+      5.492294788072709,
+      -47.69425002684994,
+      9.724028118342162
+     ],
+     "tri": 6482
+    },
+    "authored": {
+     "samples": 10,
+     "seen": 1,
+     "eyes": 2,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 18.52948512156758,
+     "camera": "view Pivot",
+     "eye": [
+      -5.1,
+      -32.735,
+      7.01
+     ],
+     "aim": [
+      5.492294788072709,
+      -47.69425002684994,
+      9.724028118342162
+     ],
+     "tri": 6482
+    }
+   },
+   "sheet_top": {
+    "player": {
+     "samples": 1504,
+     "seen": 270,
+     "eyes": 57,
+     "depths": [
+      0.007,
+      0.043,
+      0.105,
+      0.187
+     ],
+     "nearestM": 8.337302682913046,
+     "camera": "entrance Tenement 30",
+     "eye": [
+      -7.825200000000001,
+      -50.6128,
+      4.579
+     ],
+     "aim": [
+      -1.368196898309903,
+      -49.65741632365208,
+      9.766000000216067
+     ],
+     "tri": 2
+    },
+    "authored": {
+     "samples": 1504,
+     "seen": 49,
+     "eyes": 1,
+     "depths": [
+      0.007,
+      0.043,
+      0.105,
+      0.187
+     ],
+     "nearestM": 8.172521926561227,
+     "camera": "view StreetTenement20",
+     "eye": [
+      -7.428552042426686,
+      -51.86169482371568,
+      4.599
+     ],
+     "aim": [
+      -1.159933162336574,
+      -50.969146240125404,
+      9.766000000216067
+     ],
+     "tri": 2
+    }
+   }
+  }
+ },
+ {
+  "k": "Hip2x2",
+  "host": "Tenement 30",
+  "h": "1c9837e5aa1681a558a792d66eeb680dd7fe476c2dfd0daa6bc11568ab4702ea",
+  "ordinal": 1534,
+  "roles": [
+   "BootScroll",
+   "Casement",
+   "Chimney",
+   "DormerHip2",
+   "GalleryBay",
+   "Hip2x2",
+   "Leaf",
+   "Plinth",
+   "SoakerHip2_3100_450",
+   "StoopSplit",
+   "ashlarentry",
+   "ashlarlight",
+   "ashlarsolid",
+   "plasterentry",
+   "plasterlight",
+   "plasterlightB",
+   "plastersolid"
+  ],
+  "eyes": 336,
+  "probes": {
+   "sheet_soffit_centroid": 10,
+   "sheet_soffit": 2112,
+   "sheet_top_centroid": 6,
+   "sheet_top": 1056,
+   "sheet_return_centroid": 24
+  },
+  "evidence": {
+   "sheet_return_centroid": {
+    "player": {
+     "samples": 24,
+     "seen": 1,
+     "eyes": 25,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 7.925407827297836,
+     "camera": "gallery Tenement 20 1",
+     "eye": [
+      -1.5153999999999996,
+      -51.4656,
+      8.016
+     ],
+     "aim": [
+      -8.902191792775925,
+      -53.77571517964143,
+      9.722096156716347
+     ],
+     "tri": 7
+    },
+    "authored": {
+     "samples": 24,
+     "seen": 1,
+     "eyes": 2,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 7.848627996227886,
+     "camera": "view ThresholdTenement20",
+     "eye": [
+      -2.0765710286149996,
+      -50.29216520379791,
+      8.026
+     ],
+     "aim": [
+      -8.902191792775925,
+      -53.77571517964143,
+      9.722096156716347
+     ],
+     "tri": 7
+    }
+   },
+   "sheet_soffit": {
+    "player": {
+     "samples": 2112,
+     "seen": 511,
+     "eyes": 279,
+     "depths": [
+      0.007,
+      0.043,
+      0.105,
+      0.187,
+      0.32,
+      0.51
+     ],
+     "nearestM": 1.852763928947528,
+     "camera": "gallery Tenement 30 1",
+     "eye": [
+      -8.2612,
+      -54.5486,
+      8.016
+     ],
+     "aim": [
+      -8.889863928563702,
+      -54.688061071559,
+      9.75325831437111
+     ],
+     "tri": 1
+    },
+    "authored": {
+     "samples": 2112,
+     "seen": 193,
+     "eyes": 17,
+     "depths": [
+      0.007,
+      0.043,
+      0.105,
+      0.187,
+      0.32,
+      0.51
+     ],
+     "nearestM": 2.1351300301940417,
+     "camera": "view ThresholdTenement30",
+     "eye": [
+      -7.8618025315860836,
+      -54.633991088494376,
+      8.026
+     ],
+     "aim": [
+      -8.90939897681756,
+      -55.06745453531548,
+      9.835262660324574
+     ],
+     "tri": 1
+    }
+   },
+   "sheet_soffit_centroid": {
+    "player": {
+     "samples": 10,
+     "seen": 2,
+     "eyes": 56,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 16.92209177402775,
+     "camera": "road Triumph",
+     "eye": [
+      -6.3077000000000005,
+      -34.0801,
+      6.4486
+     ],
+     "aim": [
+      -12.399002226248156,
+      -49.524248491799504,
+      9.724497519820929
+     ],
+     "tri": 1811
+    },
+    "authored": {
+     "samples": 10,
+     "seen": 1,
+     "eyes": 4,
+     "depths": [
+      0.0
+     ],
+     "nearestM": 18.50737137475988,
+     "camera": "view Pivot",
+     "eye": [
+      -5.1,
+      -32.735,
+      7.01
+     ],
+     "aim": [
+      -12.399002226248156,
+      -49.524248491799504,
+      9.724497519820929
+     ],
+     "tri": 1811
+    }
+   },
+   "sheet_top": {
+    "player": {
+     "samples": 1056,
+     "seen": 162,
+     "eyes": 70,
+     "depths": [
+      0.007,
+      0.043,
+      0.105
+     ],
+     "nearestM": 8.213660916939963,
+     "camera": "road Forge approach",
+     "eye": [
+      -12.2167,
+      -43.2553,
+      4.22
+     ],
+     "aim": [
+      -10.42244387424059,
+      -49.04207411051098,
+      9.766000000681728
+     ],
+     "tri": 5721
+    }
+   }
+  }
+ }
+]

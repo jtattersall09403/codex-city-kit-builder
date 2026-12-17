@@ -43,7 +43,8 @@ struct Witness{
 };
 struct Witnesses{Witness line,chain,plane,joined;bool multiple=false;};
 int main(int argc,char** argv){
- const bool witness=argc==2 && string(argv[1])=="--witness";
+ const bool risks=argc==2 && string(argv[1])=="--risks";
+ const bool witness=risks || argc==2 && string(argv[1])=="--witness";
  ios::sync_with_stdio(false);cin.tie(nullptr);
  cout<<setprecision(10);int groups;
  while(cin.read((char*)&groups,4)){
@@ -63,6 +64,10 @@ int main(int argc,char** argv){
     P a=p[q[0]],b=p[q[1]],c=p[q[2]],n=cross(b-a,c-a);
     double diameter=2*len(n)/max(1.e-10,len(b-a)+len(c-a)+len(c-b));
     if(diameter>.04)r.flat++;
+    if(risks && (diameter>.04 || .5*len(n)<1e-14)){
+     int v[]={diameter>.04?0:4,raw,-1,-1};
+     cout.write((char*)v,sizeof(v));
+    }
     if(diameter>r.maxflat){r.maxflat=diameter;r.centre=a-(a-b)*(1./3)-(a-c)*(1./3);}
     double area=len(n)*.5;
     if(area<1e-14){++r.degenerate;continue;}
@@ -82,7 +87,18 @@ int main(int argc,char** argv){
   vector<vector<int>> adj(p.size());
   for(auto& e:edges){
    double d=len(p[e.a]-p[e.b]);auto& r=data[e.m];
-   if(e.uses==2 && e.cosine>.47 && e.cosine<.9962 && e.shade<.9962 && d>.008)r.abrupt++;
+   bool candidate=e.uses==2 && e.cosine>.47 && e.cosine<.9962 && e.shade<.9962 && d>.008;
+   if(candidate)r.abrupt++;
+   if(risks){
+    auto emit=[&](int code){
+     int v[]={code,original[e.first/3],e.first%3,e.uses>1?original[e.second/3]:-1};
+     cout.write((char*)v,sizeof(v));
+    };
+    if(e.feature()&&d>limit)emit(1);
+    if(candidate)emit(2);
+    if(e.uses>2)emit(3);
+    continue;
+   }
    if(e.uses==2){
     auto& f=faces[e.first/3];auto& g=faces[e.second/3];
     if(f.m!=g.m){++r.shared;++data[g.m].shared;}
@@ -99,6 +115,7 @@ int main(int argc,char** argv){
    if(d>r.span){r.span=d;r.point=p[e.a];r.end=p[e.b];}
    adj[e.a].push_back(&e-edges.data());adj[e.b].push_back(&e-edges.data());
   }
+  if(risks)continue;
   // Flood connected, same-material triangles through nearly planar edges.
   // Both the face angle and every vertex are bounded against one fixed
   // seed plane so long gradual bends cannot accumulate as a flat sheet.

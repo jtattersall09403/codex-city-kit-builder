@@ -78,6 +78,70 @@ static inline void specular(int stride,const uint8_t* src,uint8_t* block){
  }
 }
 
+// A nearly flat normal can lie closer to an interpolated colour than
+// any RGB565 endpoint. Search the cells around neutral XY, retaining
+// full blue. Score both truncating and nearest interpolation.
+struct Slope {
+ int x,y,u,v;
+ int score(int a,int b) const {
+  // The extra green bit can follow small Y changes. Give it a vote
+  // when the coarser red channel would otherwise dominate the fit.
+  return (x-a)*(x-a)+(u-a)*(u-a)+2*((y-b)*(y-b)+(v-b)*(v-b));
+ }
+};
+static inline void gentle(const V *n,uint8_t* block){
+ uint32_t ends,idx;
+ std::memcpy(&ends,block+8,4);std::memcpy(&idx,block+12,4);
+ int a[16],b[16];
+ for(int k=0;k<16;k++){a[k]=int(n[k].x+127.5f);b[k]=int(n[k].y+127.5f);}
+ const int inf=1<<30;
+ int best=inf,lo=inf,hi=inf,worstLo=inf,worstHi=inf;
+ auto offer=[&](uint32_t pair,bool original){
+  auto r=[](int v){return (v<<3)|(v>>2);};
+  auto g=[](int v){return (v<<2)|(v>>4);};
+  int x=r((pair>>11)&31),y=g((pair>>5)&63),u=r(pair>>27),v=g((pair>>21)&63);
+  Slope p[4];
+  for(int j=0;j<4;j++){
+   int t=j==0?0:j==1?3:j-1;
+   int h=(3-t)*x+t*u,w=(3-t)*y+t*v;
+   p[j]={h/3,w/3,(h+1)/3,(w+1)/3};
+  }
+  int cost=0,down=0,nearest=0,peak=0,roundedPeak=0;
+  uint32_t bits=0;
+  for(int k=0;k<16;k++){
+   int j=original?(idx>>(2*k))&3:0;
+   int error=p[j].score(a[k],b[k]);
+   if(!original)for(int m=1;m<4;m++){
+    int q=p[m].score(a[k],b[k]);
+    if(q<error){error=q;j=m;}
+   }
+   cost+=error;
+   if(cost>=best)return;
+   int dx=p[j].x-a[k],dy=p[j].y-b[k],du=p[j].u-a[k],dv=p[j].v-b[k];
+   int d=dx*dx+dy*dy,e=du*du+dv*dv;
+   peak=std::max(peak,d);roundedPeak=std::max(roundedPeak,e);
+   if(peak>worstLo||roundedPeak>worstHi)return;
+   down+=d;nearest+=e;
+   bits|=uint32_t(j)<<(2*k);
+  }
+  if(original){lo=down;hi=nearest;worstLo=peak;worstHi=roundedPeak;}
+  else {
+   if(down>=lo||nearest>hi)return;
+   std::memcpy(block+8,&pair,4);std::memcpy(block+12,&bits,4);
+  }
+  best=cost;
+ };
+ offer(ends,true);
+ // At most 30 neighbouring endpoint pairs. The intermediate colours
+ // land near (128,128), with both possible signs of the green slope.
+ for(int r=16;r<=17;r++)for(int s=14;s<=15;s++)if(r-s<=2)
+ for(int g=30;g<=33;g++)for(int h=30;h<=33;h++){
+  if(std::max(g,h)<32&&std::min(g,h)<31)continue;
+  if(std::min(g,h)>31&&std::max(g,h)>32)continue;
+  offer((r*2048+g*32+31)|(uint32_t(s*2048+h*32+31)<<16),false);
+ }
+}
+
 extern "C" void refine(int size,const uint8_t* image,uint8_t* blocks){
  for(int y=0;y<size;y+=4) for(int x=0;x<size;x+=4,blocks+=16){
   specular(size,image+4*(y*size+x),blocks);
@@ -86,11 +150,14 @@ extern "C" void refine(int size,const uint8_t* image,uint8_t* blocks){
    auto src=image+4*((y+k/4)*size+x+k%4);
    n[k]=from(src[0],src[1],src[2]);sum=sum+n[k];
   }
-  // Initialise the palette along the dominant XY slope. Keep mild blocks intact.
+  // Initialise the palette along the dominant XY slope. Give flat blocks a separate search.
   V mean=sum*(1.f/16);
   float xx=0,yy=0,xy=0;
   for(auto p:n){V d=p-mean;xx+=d.x*d.x;yy+=d.y*d.y;xy+=d.x*d.y;}
-  if(xx+yy<400)continue;
+  if(xx+yy<400){
+   if(xx+yy>0&&mean.z==127.5f&&std::abs(mean.x)<5&&std::abs(mean.y)<5)gentle(n,blocks);
+   continue;
+  }
   float d=xx-yy,e=std::sqrt(d*d+4*xy*xy);
   V axis=xx>yy?V{d+e,2*xy,0}:V{2*xy,e-d,0};
   V lo=n[0],hi=n[0];

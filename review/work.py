@@ -125,7 +125,7 @@ def analyse(doc,root,gates=()):
             need(isinstance(a,list) and all(isinstance(s,str) and s.strip() for s in a) and len(a)==len(set(a)),k+' invalid '+attr)
         need(not item['tested'] or item['evidence'],k+' lacks test findings')
         for link in item['links']:
-            need(set(link)=={'label','href'} and re.fullmatch(r'(?:[a-z]+\.html|[A-Za-z0-9]+\.jpg|\./)(?:[?#][a-zA-Z0-9_./?=&%-]+)?',link['href']),k+' invalid link')
+            need(set(link)=={'label','href'} and re.fullmatch(r'(?:[a-z]+\.html|[A-Za-z0-9_-]+\.jpg|\./)(?:[?#][a-zA-Z0-9_./?=&%-]+)?',link['href']),k+' invalid link')
         by[k]=item
     need({r['level'] for r in by.values()}=={1,2,3},'Missing work level')
     assigned={g for r in by.values() for g in r['gates']}

@@ -1,0 +1,138 @@
+{
+ "Ivy": {
+  "count": 48,
+  "wound": 48,
+  "minimum_winding": 1.0,
+  "far_sprays": 61,
+  "far_leads": 48,
+  "paired_anchors": 48,
+  "far_pose_mm": 0.00012190362493494516,
+  "ribbon_to_base_mm": 7.71437485452499e-05,
+  "other_anchors": 0,
+  "nearest_tip_mm": [],
+  "lead_count": 18,
+  "seam_mismatch_mm": 0.0,
+  "width_mm": [
+   16.0,
+   16.0,
+   16.0
+  ],
+  "opacity": [
+   [
+    "Front",
+    [
+     5.299,
+     5.299,
+     9.332
+    ],
+    0.93425,
+    41
+   ],
+   [
+    "Distant",
+    [
+     5.288,
+     5.385,
+     7.705
+    ],
+    1.0,
+    48
+   ],
+   [
+    "Anchor",
+    [
+     5.08,
+     5.249,
+     7.935
+    ],
+    1.0,
+    48
+   ],
+   [
+    "Side",
+    [
+     8.372,
+     8.71,
+     9.436
+    ],
+    0.63114,
+    27
+   ]
+  ]
+ },
+ "Creeper": {
+  "count": 37,
+  "wound": 37,
+  "minimum_winding": 1.0,
+  "far_sprays": 46,
+  "far_leads": 37,
+  "paired_anchors": 37,
+  "far_pose_mm": 0.00012186793378635075,
+  "ribbon_to_base_mm": 0.00010948996442690815,
+  "other_anchors": 0,
+  "nearest_tip_mm": [],
+  "lead_count": 10,
+  "seam_mismatch_mm": 0.0,
+  "width_mm": [
+   14.0,
+   14.0,
+   14.0
+  ],
+  "opacity": [
+   [
+    "Front",
+    [
+     5.491,
+     5.491,
+     6.634
+    ],
+    1.0,
+    37
+   ],
+   [
+    "Distant",
+    [
+     5.49,
+     5.529,
+     6.784
+    ],
+    1.0,
+    37
+   ],
+   [
+    "Anchor",
+    [
+     5.075,
+     5.328,
+     5.57
+    ],
+    1.0,
+    37
+   ],
+   [
+    "Side",
+    [
+     8.587,
+     8.799,
+     8.914
+    ],
+    1.0,
+    37
+   ]
+  ]
+ },
+ "ribbon_mip_alpha_min": [
+  255.0,
+  255.0,
+  255.0,
+  255.0,
+  255.0,
+  255.0,
+  255.0,
+  218.57,
+  190.2,
+  120.95,
+  110.71,
+  93.0
+ ]
+}

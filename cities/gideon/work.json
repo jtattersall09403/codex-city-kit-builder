@@ -13,7 +13,7 @@
       "title": "Trace exposed defects to shared constructors",
       "area": "All stock",
       "finding": "A warning may describe a buried bearing, a hard cut or a visible fault.",
-      "next": "Check full source and game inventories, including unassigned facets and buried surfaces.",
+      "next": "Reconcile both sweeps and investigate exposed risks on the largest floors, hipped roofs and returns. Keep masked and placement evidence separate.",
       "accept": "All placed details have traceable stock, measurements and a disposition for exposed warnings.",
       "requires": [],
       "tested": true,
@@ -21,7 +21,9 @@
         "FishBed matched all 494,508 sampled pixels in the full and cropped assemblies.",
         "Eight tracing trials preserved geometry, sockets, hulls and random state.",
         "The 54.71 m² shop floor warning was bedding under tiles. The largest visible core through mortar was seven pixels across.",
-        "Added trace rules for hand-laid pavers, leading, hanging lanterns, cord, creeping stems and broken drums."
+        "Added trace rules for hand-laid pavers, leading, hanging lanterns, cord, creeping stems and broken drums.",
+        "The source and game surveys each complete 1,168 jobs. No unassigned triangles or collapsed faces were found. The first opaque ashlarlight view identifies 20 visible families and exposes a broad return.",
+        "The geometry audit now records each warning against its packed triangle and owner, then probes isolated front access and saves a repeatable camera for that precise defect. The first 1,082 matching variants reproduce the independent warning totals. Four Shade variants changed while the bearing was corrected."
       ],
       "links": [
         {
@@ -31,6 +33,10 @@
         {
           "label": "Material register",
           "href": "materials.html"
+        },
+        {
+          "label": "Comparison 1",
+          "href": "L101view.jpg"
         }
       ],
       "gates": []
@@ -42,7 +48,7 @@
       "title": "Finish projecting stone, returns and lintels",
       "area": "Masonry",
       "finding": "A broad facet sits under the Company window cap. The first cut leaves an angular upper edge.",
-      "next": "Check the tread against every actual backing and cheek in the next stage. Inspect the 0.145% filled texels in a moving light and keep this economical trim restricted to fully supported stairs.",
+      "next": "Recheck under wet light, inspect the rolled jamb and arch transitions for highlight breaks. Confirm the bed, back and cheeks at every protected stair placement.",
       "accept": "No broad diagonal flash or stretched grain at the underside. Keep sign pads and bearings seated at both detail levels.",
       "requires": [],
       "tested": true,
@@ -50,7 +56,9 @@
         "First cap trial reduced longest sampled edge from 191 to 53 mm. Six original caps reproduced exactly.",
         "Stair trim trial exported and read back 18 NIFs. Across 55 placements near triangles fall from 274,186 to 15,808, with one shape per tread.",
         "Across all 55 stair placements 10,145,520 probes per level found no downward holes. The 18 test files have one shape each. The returned ledge on the company grille has no flipped charts.",
-        "The 55 installed stair units fall from 274,186 to 15,808 near triangles. Eighteen packed samples each cost one shape. Both cuts pass 10,145,520 downward rays apiece. A 33 mm return closes the back, and the far crest has zero sky leaks after 238 failures."
+        "The 55 installed stair units fall from 274,186 to 15,808 near triangles. Eighteen packed samples each cost one shape. Both cuts pass 10,145,520 downward rays apiece. A 33 mm return closes the back, and the far crest has zero sky leaks after 238 failures.",
+        "All six cap keys across 23 key and scale pairs keep bounds, chart orientation, sockets and hulls. The shared cap drops from 294,120 to 238,076 triangles across 387 copies. The earlier 55-step support trial still applies to protected stair trims.",
+        "The first cheaper stone lip let two exposed shoulder spans reach 118 mm at p95. Both tests now read 87.9 mm. The corrected cap saves 34,390 triangles over 387 placements at 23 scales. All ten original tests pass and the stair trim has its own unchanged support requirement."
       ],
       "links": [
         {
@@ -88,17 +96,21 @@
         {
           "label": "Comparison 7",
           "href": "L102Leak.jpg"
+        },
+        {
+          "label": "Comparison 8",
+          "href": "L102review.jpg"
         }
       ],
       "gates": [],
-      "reviewReceipt": "74c8a0013a4fc533a4af173823bbefdd6d1a0785a047945c7e57a86bd6030bc9",
+      "reviewReceipt": "0fb9be9b21b2acb206c4c00eaf725ddf552538349f5ce29064540050cad3caf1",
       "milestone": {
         "score": 90,
-        "reviewer": "Codex physical review 143",
+        "reviewer": "Codex physical review 147",
         "result": "stage readiness",
         "scope": "36a16ee57e6e9055c001ed89a2c250701f4592d055cb32f8ede83f60d1c20f3d",
         "inputs": {
-          "src/dressed_stock.py": "929cb1d8842245f87f4d0ea8e16794736fc3e63015b8babb3e8713daf5d00f7b",
+          "src/dressed_stock.py": "33f03aeb93651de5d36a1ded45ff9ef1c411c0bfd556486d12857aa2561e4aca",
           "src/nosing.py": "879d77b7a0732e6e13b4c1b322f1cc33570335b29e66aa7d892936d57926d9f3",
           "src/check_nosing.py": "7a18df22637b28f9eef4fd2ac02779f1d691b1f2f1c02a95b2e69af0b232d7af",
           "src/trim_bake.py": "b81072919bdbeb5c8b79d3e8d1e32054caf0f725b2ffd2c5c2237943c66a2831"
@@ -112,12 +124,20 @@
           "Review/Physical/L1-02/export.log": "a884cb5eea428f6a67101d86ff6380f7c422e238f4cf88c581f33a8ab1d5bc9c",
           "Review/Physical/L1-02/explain.log": "1a71fff2c59e4ac04201390608f6ff474e2c9990d71240b957ef7fca001b67d4",
           "Review/Physical/L1-02/uvsite.log": "1d6be5cd280e32e061a5aba56f1fe60a3b2654465548b9aaaecf2e6ae447dbfd",
-          "Review/Physical/L1-02/pads.log": "eb14deb684125e15705cfea3dc880d0b9ca7e9e7c5915bf918a3c2f37c38b7de"
+          "Review/Physical/L1-02/pads.log": "eb14deb684125e15705cfea3dc880d0b9ca7e9e7c5915bf918a3c2f37c38b7de",
+          "Review/Physical/L1-02/review.jpg": "24a22c596a4a35d9aba3a246174cee9037adba80e5fb23885e014366747b4ec2",
+          "Review/Physical/L1-02/proof.log": "4f3c5c354ca14f47bc2c8dd5e1b4dda6405c6c015ed8142e2b042ffa340c4f9f",
+          "Review/Physical/L1-02/test.log": "6e933de47c244469b7be6b7348fdf631867ef84fbf360c67628eae22a081f8af",
+          "Review/Physical/L1-02/ashlarlight-Return.png": "7c425c008d9735f275e95498c21b6c7cd4de032e4585546cac33f9b1728ea508",
+          "Review/Physical/L1-02/ashlarlight-Player.png": "64778ce26346f9b6d14d5c30eff6b1767eb3bc3ef171818033211ebd839d717c",
+          "Review/Physical/L1-02/exact.log": "9da529421765565f3410c318a8aa37482e2dc4956681276bb89672d5729ae14b",
+          "Review/Physical/L1-02/nose.json": "968ccc6fb97fda107bc865eb0a860bb544e83a3d29a47d4780b965c98bf11a50",
+          "Review/Physical/L1-02/camera.log": "4c9d10597e00fd57db54c3675fec5629d5209c0d0b704bd01bdeff5e47be849b"
         },
         "majorOpen": false,
-        "comparison": "The pale line at the exposed bend is gone in both cuts. Raking views separate projecting lips from dark joints. Where a ray now travels another 180 mm or more it passes a rounded lip and lands on backed masonry. Unenclosed ends need their own stock.",
-        "remaining": "Check the tread against every actual backing and cheek in the next stage. Inspect the 0.145% filled texels in a moving light and keep this economical trim restricted to fully supported stairs.",
-        "measurement": "The 55 installed stair units fall from 274,186 to 15,808 near triangles. Eighteen packed samples each cost one shape. Both cuts pass 10,145,520 downward rays apiece. A 33 mm return closes the back, and the far crest has zero sky leaks after 238 failures."
+        "comparison": "The second cut holds a tight pitch over the leading shoulder. At player height the projected cap silhouette matches the original. The return still shows a slight lighting difference at the upper corner. Rear bevels allow a longer hidden interval.",
+        "remaining": "Recheck under wet light, inspect the rolled jamb and arch transitions for highlight breaks. Confirm the bed, back and cheeks at every protected stair placement.",
+        "measurement": "The first cheaper stone lip let two exposed shoulder spans reach 118 mm at p95. Both tests now read 87.9 mm. The corrected cap saves 34,390 triangles over 387 placements at 23 scales. All ten original tests pass and the stair trim has its own unchanged support requirement."
       },
       "reviewHistory": [
         {
@@ -145,6 +165,63 @@
           "comparison": "The drip lip reads more continuously under raking light. Tread crowns and individual joints hold in the compressed cut. Some near-horizontal rays pass the new rounded crest and meet the step behind it. These require separate testing from broken joins.",
           "remaining": "Check the far flight skyline, 238 sight rays and abutments for open ends. Separate side pedestals from foot clearance. Recheck projection voids and narrow returns.",
           "measurement": "Across all 55 stair placements 10,145,520 probes per level found no downward holes. The 18 test files have one shape each. The returned ledge on the company grille has no flipped charts."
+        },
+        {
+          "score": 90,
+          "reviewer": "Codex physical review 143",
+          "result": "stage readiness",
+          "scope": "36a16ee57e6e9055c001ed89a2c250701f4592d055cb32f8ede83f60d1c20f3d",
+          "inputs": {
+            "src/dressed_stock.py": "929cb1d8842245f87f4d0ea8e16794736fc3e63015b8babb3e8713daf5d00f7b",
+            "src/nosing.py": "879d77b7a0732e6e13b4c1b322f1cc33570335b29e66aa7d892936d57926d9f3",
+            "src/check_nosing.py": "7a18df22637b28f9eef4fd2ac02779f1d691b1f2f1c02a95b2e69af0b232d7af",
+            "src/trim_bake.py": "b81072919bdbeb5c8b79d3e8d1e32054caf0f725b2ffd2c5c2237943c66a2831"
+          },
+          "evidence": {
+            "Review/Physical/L1-02/Steps.jpg": "003f949a1e76d44f36f49566661f10edd85cd7e7dc51afa5b3df56b371666dae",
+            "Review/Physical/L1-02/Leak.jpg": "06ec3a79dfe01116384f53a945f0d5501248234fea2da2ed81c7d549e4615245",
+            "Review/Physical/L1-02/ledge.jpg": "05d1b65c1770cf6676133ab47df3e1f626191be35cabaaacc8e5ce031dca47d6",
+            "Review/Physical/L1-02/pad.jpg": "0db39fc8b28cfc228760522aa5fb66273cf43bbc1f0632bf89d00a56621d6dea",
+            "Review/Physical/L1-02/packed_check.json": "d88ef93506c2043ac8bc01627c2e5041b0af0726ddfd17036530c53bad4348c7",
+            "Review/Physical/L1-02/export.log": "a884cb5eea428f6a67101d86ff6380f7c422e238f4cf88c581f33a8ab1d5bc9c",
+            "Review/Physical/L1-02/explain.log": "1a71fff2c59e4ac04201390608f6ff474e2c9990d71240b957ef7fca001b67d4",
+            "Review/Physical/L1-02/uvsite.log": "1d6be5cd280e32e061a5aba56f1fe60a3b2654465548b9aaaecf2e6ae447dbfd",
+            "Review/Physical/L1-02/pads.log": "eb14deb684125e15705cfea3dc880d0b9ca7e9e7c5915bf918a3c2f37c38b7de"
+          },
+          "majorOpen": false,
+          "comparison": "The pale line at the exposed bend is gone in both cuts. Raking views separate projecting lips from dark joints. Where a ray now travels another 180 mm or more it passes a rounded lip and lands on backed masonry. Unenclosed ends need their own stock.",
+          "remaining": "Check the tread against every actual backing and cheek in the next stage. Inspect the 0.145% filled texels in a moving light and keep this economical trim restricted to fully supported stairs.",
+          "measurement": "The 55 installed stair units fall from 274,186 to 15,808 near triangles. Eighteen packed samples each cost one shape. Both cuts pass 10,145,520 downward rays apiece. A 33 mm return closes the back, and the far crest has zero sky leaks after 238 failures."
+        },
+        {
+          "score": 90,
+          "reviewer": "Codex physical review 146",
+          "result": "stage readiness",
+          "scope": "36a16ee57e6e9055c001ed89a2c250701f4592d055cb32f8ede83f60d1c20f3d",
+          "inputs": {
+            "src/dressed_stock.py": "701b26b3e4b9e926eceb333f2990369063cc9c6f1c07b0aa7053557fb38cf86c",
+            "src/nosing.py": "879d77b7a0732e6e13b4c1b322f1cc33570335b29e66aa7d892936d57926d9f3",
+            "src/check_nosing.py": "7a18df22637b28f9eef4fd2ac02779f1d691b1f2f1c02a95b2e69af0b232d7af",
+            "src/trim_bake.py": "b81072919bdbeb5c8b79d3e8d1e32054caf0f725b2ffd2c5c2237943c66a2831"
+          },
+          "evidence": {
+            "Review/Physical/L1-02/Steps.jpg": "003f949a1e76d44f36f49566661f10edd85cd7e7dc51afa5b3df56b371666dae",
+            "Review/Physical/L1-02/Leak.jpg": "06ec3a79dfe01116384f53a945f0d5501248234fea2da2ed81c7d549e4615245",
+            "Review/Physical/L1-02/ledge.jpg": "05d1b65c1770cf6676133ab47df3e1f626191be35cabaaacc8e5ce031dca47d6",
+            "Review/Physical/L1-02/pad.jpg": "0db39fc8b28cfc228760522aa5fb66273cf43bbc1f0632bf89d00a56621d6dea",
+            "Review/Physical/L1-02/packed_check.json": "d88ef93506c2043ac8bc01627c2e5041b0af0726ddfd17036530c53bad4348c7",
+            "Review/Physical/L1-02/export.log": "a884cb5eea428f6a67101d86ff6380f7c422e238f4cf88c581f33a8ab1d5bc9c",
+            "Review/Physical/L1-02/explain.log": "1a71fff2c59e4ac04201390608f6ff474e2c9990d71240b957ef7fca001b67d4",
+            "Review/Physical/L1-02/uvsite.log": "1d6be5cd280e32e061a5aba56f1fe60a3b2654465548b9aaaecf2e6ae447dbfd",
+            "Review/Physical/L1-02/pads.log": "eb14deb684125e15705cfea3dc880d0b9ca7e9e7c5915bf918a3c2f37c38b7de",
+            "Review/Physical/L1-02/review.jpg": "24a22c596a4a35d9aba3a246174cee9037adba80e5fb23885e014366747b4ec2",
+            "Review/Physical/L1-02/proof.log": "4f3c5c354ca14f47bc2c8dd5e1b4dda6405c6c015ed8142e2b042ffa340c4f9f",
+            "Review/Physical/L1-02/test.log": "6e933de47c244469b7be6b7348fdf631867ef84fbf360c67628eae22a081f8af"
+          },
+          "majorOpen": false,
+          "comparison": "The return, throat, underside and lip retain the original outline. One upper return has a subtle shading change. The greatest change in mean finished return intensity was 3.16 out of 255.",
+          "remaining": "Inspect compressed stone returns after the mineral finish change. Keep the stair profile restricted to supported installations. Check the 0.145% filled texels and every adjoining cheek during assembly.",
+          "measurement": "All six cap keys across 23 key and scale pairs keep bounds, chart orientation, sockets and hulls. The shared cap drops from 294,120 to 238,076 triangles across 387 copies. The earlier 55-step support trial still applies to protected stair trims."
         }
       ]
     },
@@ -155,7 +232,7 @@
       "title": "Break up pins and peened studs",
       "area": "Metal",
       "finding": "The shoulder rolls into the shaft now. A diagonal highlight remains across the pressed rose.",
-      "next": "Inspect the distant bell and final installation at the narrow end under changing light. Compare the end and coil macro cameras where projected outlines differ by up to 14 and four pixels. Keep the separate light overlap trial open.",
+      "next": "Recheck the small taper silhouette under a moving specular light and compare the precise shadow on adjoining planks in the target renderer. Retest shop brackets where drains meet the bearing.",
       "accept": "No diagonal seam under moving light. Closed stock, stable sockets and measured near and far cost.",
       "requires": [],
       "tested": true,
@@ -164,7 +241,9 @@
         "442 pressed bosses per profile passed crown chart and split normal tests. Extended shanks seat the SessionBell studs by at least 3.52 mm.",
         "In 35 placements forged stock fell from 153,734 to 106,176 triangles without changing 70 shapes. All 96 exposed rose dies kept unbroken crown UVs and smooth normals. All 108 bell rays passed the former false end cap.",
         "Ninety-six exposed rose dies still have zero split normals or chart cuts. Smithy iron and bronze fell from 26,770 to 21,402 triangles. The complete near NIF set went from 65,720 to 60,350 visible triangles at 22 shapes.",
-        "The maximum turn on tight iron scrolls drops from 34.26° to 22.11°. Centreline error drops from 1.499 to 0.925 mm and ring chord error from 1.403 to 0.576 mm. The revised smithy and entry export total 63,807 near triangles, 492 collision, 22 shapes and 240 MiB of referenced mip chains."
+        "The maximum turn on tight iron scrolls drops from 34.26° to 22.11°. Centreline error drops from 1.499 to 0.925 mm and ring chord error from 1.403 to 0.576 mm. The revised smithy and entry export total 63,807 near triangles, 492 collision, 22 shapes and 240 MiB of referenced mip chains.",
+        "The ten installed bronze mark and holder pairs were sampled from each side. The longest visible crease drops from 69.9 pixels on the first correction to 51.2. The final ten marks sum to 36,874 triangles and 33,025 indexed vertices. All 20 distant library designs preserve their buffers.",
+        "A second peening pass keeps the rolled shoulder. Revised Walk and Ropewalk spike stock saves 220,160 triangles over 85 placed sets. Packed UV, normal and tangent correspondence is exact at all 19,200 exposed corners. The 60 awning backplates reached the wall after the spar change."
       ],
       "links": [
         {
@@ -194,22 +273,42 @@
         {
           "label": "Comparison 5",
           "href": "L103NativeVine.jpg"
+        },
+        {
+          "label": "Comparison 6",
+          "href": "L103FineMarkSail.jpg"
+        },
+        {
+          "label": "Comparison 7",
+          "href": "L103Curve0MarkCup.jpg"
+        },
+        {
+          "label": "Comparison 8",
+          "href": "L103Curve1MarkSail.jpg"
+        },
+        {
+          "label": "Comparison 9",
+          "href": "L103HammerIron.jpg"
+        },
+        {
+          "label": "Comparison 10",
+          "href": "L103SmallGrey.jpg"
         }
       ],
       "gates": [],
-      "reviewReceipt": "a8257fc10969b80f3d7c2eac0ac3377de1d9c9422961470687b97facf980c1e9",
+      "reviewReceipt": "109f489c657a104110d07fad3a1fe0c073be500903375dd7a6dc26c60fe284e7",
       "milestone": {
         "score": 90,
-        "reviewer": "Codex physical review 143",
+        "reviewer": "Codex physical review 148",
         "result": "stage readiness",
         "scope": "69151d2612ec8e92ca05dea47fdda4295f19a477fa42a1acc2e26096158652ce",
         "inputs": {
           "src/metalstock.py": "6fe2b2004ed314d00e8b2e8dbde6d7abc5f22b152bec1d9e798bd80afecdc7b8",
           "src/records.py": "21a53ed6a608e1e6c833dd234536fd547768c6a9a1cd43fbfcc40cf00284d51f",
-          "src/fittings.py": "8c174260b977ab874d179d48f22b870104b15c5a1fb37956715449beb7cb1d8a",
+          "src/fittings.py": "a65d960138a013382543baa15d836c2de181a6ea1d3f26477d529c48562029e0",
           "src/quaywork.py": "1148485a8ae762e794e348fd3b33fa92dba92f2aaaa23fecd4458bffd0fd1d19",
-          "src/polish.py": "35b465bd8b56d5c017a1961407a28aa6f7bd581898ca69ad08ea9ac8a1a09b60",
-          "src/heraldry.py": "9c8ce22b9137702783438ccda42a4703292f23abb9bb7d63dcd0963b34e0df7a",
+          "src/polish.py": "c86b2fe7c48d4ab4c3f5d39d93448ba90f40afdedf7833155f0acc4f79e56ee3",
+          "src/heraldry.py": "0b3d7087501c1f6b828e9c711fd1cfbd1e2cd5b1e133554dc7437c057d964e98",
           "src/shopfloor.py": "1bb33e7547f35add5b400f833940f0afe15a443a6dadf98f7bd8fae29f179110"
         },
         "evidence": {
@@ -221,12 +320,24 @@
           "Review/Physical/L1-03/chord.log": "a1ee33c339cca4b1c6cacd3a782866c6344a5cea8417fce1631aab935d20d15d",
           "Review/Physical/L1-03/rolled.log": "17e15ac8de5da14fdbd4feba5484676a6a7c02b700a927d5d881d55fa2b2260d",
           "Review/Physical/L1-03/joinproof.log": "1aaaf35b73fdba10a740b3bf09a2fb328f123b9ecda7904f14e152b3032a7814",
-          "Review/Physical/L1-03/shop.json": "93a66d723bc18a60e0879c6e47e89c696395f628bef2bcf1d451dc14cdeb5883"
+          "Review/Physical/L1-03/shop.json": "93a66d723bc18a60e0879c6e47e89c696395f628bef2bcf1d451dc14cdeb5883",
+          "Review/Physical/L1-03/FineMarkSail.jpg": "6ab790cc462b61367f99cd551c96c8174511d06fa304f30705264d5f86276c55",
+          "Review/Physical/L1-03/Curve0MarkCup.jpg": "4d9350d13287bf9e8be5cb66d9a0bdb1910476d32ac79140bd0522d3f4690a5d",
+          "Review/Physical/L1-03/Curve1MarkSail.jpg": "35b5784e8362d386734b0a84f7dabbf6608960c54d6e339afd80471ede0488a9",
+          "Review/Physical/L1-03/third.jsonl": "1c083827faecf00c7c1e55fa98e690dfd477c30edf7a61b7f27568eb63d9fbb9",
+          "Review/Physical/L1-03/fam.log": "82d270eafbd1159ac318d97c7de75800e4a2e4dad488ef6081ef16db92c593a4",
+          "Review/Physical/L1-03/HammerIron.jpg": "db195566d5df0b0784267c78e0679a183a7224632307eeb53497bd3e9c89c316",
+          "Review/Physical/L1-03/SmallGrey.jpg": "9f12a381630d643460608445006701b7a84ac4956224aa15f94f2d04080325cc",
+          "Review/Physical/L1-03/tests2.log": "12683fc4aad8f2d8d2904d75131383b7062254e119dcf8931c565a3cebcb06aa",
+          "Review/Physical/L1-03/check2.log": "a45a28db7280f073e5ddb84ccc0bb043fc70398ba13fb438227a4b30a465d525",
+          "Review/Physical/L1-03/cov16.log": "936ded8552697a69a159e88b70fd16e3f2f0014c8063ca42a24f709cbcf72332",
+          "Review/Physical/L1-03/nifs.log": "90303a9ff531fa3ae7e1c84a50242b5b269a66df0c57fd960dbeeef5c3fde5b3",
+          "Review/Physical/L1-03/final2.log": "f9bec45c29e446a560bc4082eeb9d5e93ca88d8dbf1387ddd0a6f6d78b869898"
         },
         "majorOpen": false,
-        "comparison": "The iron now has a raised, broken polished arris catching light along the inward turn. The grey profile shows where the former four-sided coil pinched. Fitted shoulders remain visible in the warm close-up. The eight ordinary views stay within one pixel.",
-        "remaining": "Inspect the distant bell and final installation at the narrow end under changing light. Compare the end and coil macro cameras where projected outlines differ by up to 14 and four pixels. Keep the separate light overlap trial open.",
-        "measurement": "The maximum turn on tight iron scrolls drops from 34.26° to 22.11°. Centreline error drops from 1.499 to 0.925 mm and ring chord error from 1.403 to 0.576 mm. The revised smithy and entry export total 63,807 near triangles, 492 collision, 22 shapes and 240 MiB of referenced mip chains."
+        "comparison": "The initial economy profile had a visible hard shoulder under the raking lamp. Sixteen rim stations, a slightly raised crown and a continuous chart remove the bright band on both head types. Short chords remain at 8 cm. The bronze sign marks have their own earlier review.",
+        "remaining": "Recheck the small taper silhouette under a moving specular light and compare the precise shadow on adjoining planks in the target renderer. Retest shop brackets where drains meet the bearing.",
+        "measurement": "A second peening pass keeps the rolled shoulder. Revised Walk and Ropewalk spike stock saves 220,160 triangles over 85 placed sets. Packed UV, normal and tangent correspondence is exact at all 19,200 exposed corners. The 60 awning backplates reached the wall after the spar change."
       },
       "reviewHistory": [
         {
@@ -255,6 +366,85 @@
           "comparison": "The new hardware preserves the paired lugs and rivet shoulders in the lit view. A grey inspection of the grille still shows corners in some coils, so this subject has reopened.",
           "remaining": "Refine the tight curls and lit rings where a grey silhouette still shows angular steps. Keep the restored knuckles. Inspect the distant bell mouth.",
           "measurement": "Ninety-six exposed rose dies still have zero split normals or chart cuts. Smithy iron and bronze fell from 26,770 to 21,402 triangles. The complete near NIF set went from 65,720 to 60,350 visible triangles at 22 shapes."
+        },
+        {
+          "score": 90,
+          "reviewer": "Codex physical review 143",
+          "result": "stage readiness",
+          "scope": "69151d2612ec8e92ca05dea47fdda4295f19a477fa42a1acc2e26096158652ce",
+          "inputs": {
+            "src/metalstock.py": "6fe2b2004ed314d00e8b2e8dbde6d7abc5f22b152bec1d9e798bd80afecdc7b8",
+            "src/records.py": "21a53ed6a608e1e6c833dd234536fd547768c6a9a1cd43fbfcc40cf00284d51f",
+            "src/fittings.py": "8c174260b977ab874d179d48f22b870104b15c5a1fb37956715449beb7cb1d8a",
+            "src/quaywork.py": "1148485a8ae762e794e348fd3b33fa92dba92f2aaaa23fecd4458bffd0fd1d19",
+            "src/polish.py": "35b465bd8b56d5c017a1961407a28aa6f7bd581898ca69ad08ea9ac8a1a09b60",
+            "src/heraldry.py": "9c8ce22b9137702783438ccda42a4703292f23abb9bb7d63dcd0963b34e0df7a",
+            "src/shopfloor.py": "1bb33e7547f35add5b400f833940f0afe15a443a6dadf98f7bd8fae29f179110"
+          },
+          "evidence": {
+            "Review/Physical/L1-03/cast139.jpg": "099e337e58fd7a1949d9f1cdb6ccc42af201b0ae537ffb6248e6486341f9fd9c",
+            "Review/Physical/L1-03/rose138.jpg": "d8bbeb06bb230dbd0903839a91ab7b7865f28358a99565182fba88e5b1f80722",
+            "Review/Physical/L1-03/wire142.jpg": "76247f1f86e33014ea9fa6bf5a910c7f1a4e1ad77d7481484c71df8941eab84f",
+            "Review/Physical/L1-03/NativeVine.jpg": "41bfa92567e4864edbc0d71dc340fdd006f5ea4f434e2d3455ea17c9a82d588d",
+            "Review/Physical/L1-03/complete.log": "a59ad498720839ea060649229d2c96753febb2ce3316c09c74240668b0145e43",
+            "Review/Physical/L1-03/chord.log": "a1ee33c339cca4b1c6cacd3a782866c6344a5cea8417fce1631aab935d20d15d",
+            "Review/Physical/L1-03/rolled.log": "17e15ac8de5da14fdbd4feba5484676a6a7c02b700a927d5d881d55fa2b2260d",
+            "Review/Physical/L1-03/joinproof.log": "1aaaf35b73fdba10a740b3bf09a2fb328f123b9ecda7904f14e152b3032a7814",
+            "Review/Physical/L1-03/shop.json": "93a66d723bc18a60e0879c6e47e89c696395f628bef2bcf1d451dc14cdeb5883"
+          },
+          "majorOpen": false,
+          "comparison": "The iron now has a raised, broken polished arris catching light along the inward turn. The grey profile shows where the former four-sided coil pinched. Fitted shoulders remain visible in the warm close-up. The eight ordinary views stay within one pixel.",
+          "remaining": "Inspect the distant bell and final installation at the narrow end under changing light. Compare the end and coil macro cameras where projected outlines differ by up to 14 and four pixels. Keep the separate light overlap trial open.",
+          "measurement": "The maximum turn on tight iron scrolls drops from 34.26° to 22.11°. Centreline error drops from 1.499 to 0.925 mm and ring chord error from 1.403 to 0.576 mm. The revised smithy and entry export total 63,807 near triangles, 492 collision, 22 shapes and 240 MiB of referenced mip chains."
+        },
+        {
+          "score": 90,
+          "reviewer": "Codex physical review 146",
+          "result": "stage readiness",
+          "scope": "69151d2612ec8e92ca05dea47fdda4295f19a477fa42a1acc2e26096158652ce",
+          "inputs": {
+            "src/metalstock.py": "6fe2b2004ed314d00e8b2e8dbde6d7abc5f22b152bec1d9e798bd80afecdc7b8",
+            "src/records.py": "21a53ed6a608e1e6c833dd234536fd547768c6a9a1cd43fbfcc40cf00284d51f",
+            "src/fittings.py": "744206df1b2de91d27bbfdebc622128c413dc236bcaa6ea2a95b6aacf0ae3d91",
+            "src/quaywork.py": "1148485a8ae762e794e348fd3b33fa92dba92f2aaaa23fecd4458bffd0fd1d19",
+            "src/polish.py": "35b465bd8b56d5c017a1961407a28aa6f7bd581898ca69ad08ea9ac8a1a09b60",
+            "src/heraldry.py": "0b3d7087501c1f6b828e9c711fd1cfbd1e2cd5b1e133554dc7437c057d964e98",
+            "src/shopfloor.py": "1bb33e7547f35add5b400f833940f0afe15a443a6dadf98f7bd8fae29f179110"
+          },
+          "evidence": {
+            "Review/Physical/L1-03/cast139.jpg": "099e337e58fd7a1949d9f1cdb6ccc42af201b0ae537ffb6248e6486341f9fd9c",
+            "Review/Physical/L1-03/rose138.jpg": "d8bbeb06bb230dbd0903839a91ab7b7865f28358a99565182fba88e5b1f80722",
+            "Review/Physical/L1-03/wire142.jpg": "76247f1f86e33014ea9fa6bf5a910c7f1a4e1ad77d7481484c71df8941eab84f",
+            "Review/Physical/L1-03/NativeVine.jpg": "41bfa92567e4864edbc0d71dc340fdd006f5ea4f434e2d3455ea17c9a82d588d",
+            "Review/Physical/L1-03/complete.log": "a59ad498720839ea060649229d2c96753febb2ce3316c09c74240668b0145e43",
+            "Review/Physical/L1-03/chord.log": "a1ee33c339cca4b1c6cacd3a782866c6344a5cea8417fce1631aab935d20d15d",
+            "Review/Physical/L1-03/rolled.log": "17e15ac8de5da14fdbd4feba5484676a6a7c02b700a927d5d881d55fa2b2260d",
+            "Review/Physical/L1-03/joinproof.log": "1aaaf35b73fdba10a740b3bf09a2fb328f123b9ecda7904f14e152b3032a7814",
+            "Review/Physical/L1-03/shop.json": "93a66d723bc18a60e0879c6e47e89c696395f628bef2bcf1d451dc14cdeb5883",
+            "Review/Physical/L1-03/FineMarkSail.jpg": "6ab790cc462b61367f99cd551c96c8174511d06fa304f30705264d5f86276c55",
+            "Review/Physical/L1-03/Curve0MarkCup.jpg": "4d9350d13287bf9e8be5cb66d9a0bdb1910476d32ac79140bd0522d3f4690a5d",
+            "Review/Physical/L1-03/Curve1MarkSail.jpg": "35b5784e8362d386734b0a84f7dabbf6608960c54d6e339afd80471ede0488a9",
+            "Review/Physical/L1-03/third.jsonl": "1c083827faecf00c7c1e55fa98e690dfd477c30edf7a61b7f27568eb63d9fbb9",
+            "Review/Physical/L1-03/fam.log": "82d270eafbd1159ac318d97c7de75800e4a2e4dad488ef6081ef16db92c593a4"
+          },
+          "majorOpen": false,
+          "comparison": "The illuminated cup no longer has the former flat spot on the handle shoulder. The sail tip still shows a change in direction up close. All 20 placement views have zero visible UV scale flags. Earlier smithy tests still cover the rolled iron.",
+          "remaining": "Inspect the silhouette of the sail tip in moving light, the remote bell and submillimetre UV warnings on the mounting buttons and unused marks.",
+          "measurement": "The ten installed bronze mark and holder pairs were sampled from each side. The longest visible crease drops from 69.9 pixels on the first correction to 51.2. The final ten marks sum to 36,874 triangles and 33,025 indexed vertices. All 20 distant library designs preserve their buffers."
+        }
+      ],
+      "replays": [
+        {
+          "scope": "69151d2612ec8e92ca05dea47fdda4295f19a477fa42a1acc2e26096158652ce",
+          "reviewer": "Codex physical verification 150",
+          "result": "All 70 reference cuts match, including the two cuts of 21 marks and all three holders. The revised seating translates the sign and its mark together. This proves the hardware, leaving the placement to its own contact review.",
+          "original": "109f489c657a104110d07fad3a1fe0c073be500903375dd7a6dc26c60fe284e7",
+          "inputs": {
+            "src/fittings.py": "356b1ac4facf835ced86650a960f6a4ef3b3c3ec595862d9f5107de6af8e83fe"
+          },
+          "evidence": {
+            "Review/Physical/L1-03/L1-03.json": "e9983e5d41122e7e0e6a41939c074c4104432622996d3d8d0494a3e552cc4c0f"
+          }
         }
       ]
     },
@@ -321,7 +511,21 @@
         "remaining": "Observe the final switch during motion and inspect the underside under warm lamplight.",
         "measurement": "The rechecked gallery uses 8,230 near game triangles. At seven times the viewing distance the reduced brace covers 97.41–97.51% of the shared silhouette. Both profiles retain four hulls, six sockets and their random sequence."
       },
-      "reviewReceipt": "5745078805b950512f8f15840dee6e5ba1733d365cce26c3b4c51fafdc3a8dd4"
+      "reviewReceipt": "5745078805b950512f8f15840dee6e5ba1733d365cce26c3b4c51fafdc3a8dd4",
+      "replays": [
+        {
+          "scope": "250303b108634fe6e1d192abfedd64445ffdefa0e3cb61311813ec89681aba64",
+          "reviewer": "Codex physical verification 150",
+          "result": "All 56 prior construction and fit checks and eight finish controls match the recorded outputs. Hip fascia uses an independent beam path.",
+          "original": "5745078805b950512f8f15840dee6e5ba1733d365cce26c3b4c51fafdc3a8dd4",
+          "inputs": {
+            "src/worked.py": "17d914c87b15a1e752fed7730cbc45ed84cd84e6d99cb8063bff6f2a3692028e"
+          },
+          "evidence": {
+            "Review/Physical/L1-04/L1-04.json": "15c19ef22dcd8349b4303ccf7c1097b4f468d405626bc3ce0994a2451704da8d"
+          }
+        }
+      ]
     },
     {
       "id": "L1-05",
@@ -390,7 +594,22 @@
         "remaining": "Assess final highlight strength beside warm lamps and on rain-darkened rails. Recheck compressed end grain during motion.",
         "measurement": "The game slab contacts all 52,312 sampled cedar bearings by 2.25–11.58 mm. No open edges remained across 24,248 end joints in the mixed trials. The bright cap patch has 126 end-grain pixels with mean normal Z 0.998 and 80% specular contribution."
       },
-      "reviewReceipt": "fd8ca76bee6ee730c9a2d2a40904586ea2be404cfbb191c01ffa49ab639816f8"
+      "reviewReceipt": "fd8ca76bee6ee730c9a2d2a40904586ea2be404cfbb191c01ffa49ab639816f8",
+      "replays": [
+        {
+          "scope": "baa6520db8a837464481dc8bb51bab88e3ec6b737fa524a7aa08cde7099fa9e2",
+          "reviewer": "Codex physical verification 150",
+          "result": "Six archived worktop arrays and all 56 earlier mesh and fit cases match. This applies to the worktop and cut stock only.",
+          "original": "fd8ca76bee6ee730c9a2d2a40904586ea2be404cfbb191c01ffa49ab639816f8",
+          "inputs": {
+            "src/worked.py": "17d914c87b15a1e752fed7730cbc45ed84cd84e6d99cb8063bff6f2a3692028e"
+          },
+          "evidence": {
+            "Review/Physical/L1-05/L1-05.json": "f65b08cdd4a62f38a92883545ee2ea1b2869d9590b65a4e8079fcfb34da3b9dd",
+            "Review/Physical/L1-05/seat150.json": "12d734b70ee1938b36d59e6215de5c954363af805d47d646bffc7a7023e259c0"
+          }
+        }
+      ]
     },
     {
       "id": "L1-06",
@@ -462,6 +681,19 @@
           "evidence": {
             "Review/Physical/L1-06/replay143pre.json": "d31b065a524b7cf5965f506699d850576325d5d4f446588e6f763993c75f430c",
             "Review/Physical/L1-06/replay143post.json": "d31b065a524b7cf5965f506699d850576325d5d4f446588e6f763993c75f430c"
+          }
+        },
+        {
+          "scope": "af68d647253f0ffc9099cb5fa9b61ae2c57b45cd7f24a41163034b5648be0d46",
+          "reviewer": "Codex physical verification 150",
+          "result": "The eight warm and grey finish controls and 56 mesh and fit records match the previous review. Existing DDS evidence is retained for the same material outputs.",
+          "original": "79c886bdcf23d1064cd283c78108027c74b063e5fd72e971cb49cf4b82928495",
+          "inputs": {
+            "src/worked.py": "17d914c87b15a1e752fed7730cbc45ed84cd84e6d99cb8063bff6f2a3692028e",
+            "src/finish.py": "f8fdd93c04411378b85bf8d952a0cecf59488f6e5ae15f73a925df78b64b98e6"
+          },
+          "evidence": {
+            "Review/Physical/L1-06/L1-06.json": "e012699384f1e141632302076e1afc44fc4b34b7cbdbd25caba040755588a179"
           }
         }
       ]
@@ -588,7 +820,7 @@
       "title": "Separate wet crowns from drained paving",
       "area": "Surface finish",
       "finding": "Road and walk gave nearly the same matte response.",
-      "next": "Verify rendered wetness in Skyrim. Check drainage and saturation at the layout joins and at doors.",
+      "next": "Inspect wet highlights and water escape on installed grades in game.",
       "accept": "Broken highlights follow actual reflections. Joints and raised walks drain. No game shader glare.",
       "requires": [],
       "tested": true,
@@ -597,7 +829,8 @@
         "The 4096-square web roughness copy matches the source. Packed game specular alpha medians were 192 on sett crowns and 89 in joints.",
         "Both 4096² web roughness maps match their sources. Median BC3 highlight alpha on sett crowns versus joints is 192 versus 89. Walkway flags give 140 versus 78. Normal compression error reaches 15.17 degrees at the 95th percentile.",
         "Whole-map 4096² BC3 inspection corrected a corner-biased estimate. The 95th percentile angular errors are 12.20° on setts and 10.38° on flags. At mip 4 improved alpha reduced highlight RMS from 0.03457 to 0.03006 across two moving sweeps.",
-        "The cutout changes were replayed against the preceding build. All 56 packed geometry and fit comparisons and eight material response checks match exactly."
+        "The cutout changes were replayed against the preceding build. All 56 packed geometry and fit comparisons and eight material response checks match exactly.",
+        "The revised opaque compression reduces 64² flagstone colour error from 3.95 to 3.08 and setts from 4.91 to 4.07 sRGB codes. In the original 45 chains the error falls at 415 levels and is unchanged at 135."
       ],
       "links": [
         {
@@ -616,14 +849,14 @@
       "gates": [],
       "milestone": {
         "score": 90,
-        "reviewer": "Codex physical review 140",
+        "reviewer": "Codex physical review 146",
         "result": "stage readiness",
         "scope": "3afb2a4ca201a1418a2148f1a1891e5943f21b6626d7f23cdc1b2d9bc24f0cb9",
         "inputs": {
           "src/kerbs.py": "0cf0370e920b9e219be1cd30bdb00133e056fd49408d6c43ddba5caafa24d2cf",
           "src/cobbles.py": "fd4b5fb0ecaad37edce6bc2f5f84803585666b6e6ad7d2cff33b8dcf1251bf3c",
-          "src/finish.py": "6e3737adc951ecf3a9c5854da7b108f0c16bd1d1c9a0836ea08d9e9a56b24903",
-          "src/dds.py": "4d5027119efec54bd82d65e914f97150a106a472bf89a3860746c8a392e08705",
+          "src/finish.py": "f8fdd93c04411378b85bf8d952a0cecf59488f6e5ae15f73a925df78b64b98e6",
+          "src/dds.py": "8f27a3f4659f422cae81d1d4333a41d1a1be0f72b4f729824adeb66fe7539da6",
           "src/normalblocks.cpp": "c0d084d4e08e2fefc24a056de39bf8611d9f5b630d646751314574c8119bb0c7"
         },
         "evidence": {
@@ -632,14 +865,17 @@
           "Review/Physical/L1-09/wet_phase.log": "701c895034c45bf018ed348018b747347801562616f6fdd1829488622c0098d1",
           "Review/Physical/L1-09/wet_probe.log": "2c793925346197e16a24c9be2d48b0a8aab255a46ef90a77cfe8febc98b6c9b1",
           "Review/Physical/L1-09/check142old.json": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
-          "Review/Physical/L1-09/check142new.json": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8"
+          "Review/Physical/L1-09/check142new.json": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
+          "Review/Physical/L1-09/flags.png": "a017596bba76b67e8138e190d422fb9fb8f2f2a99e87319c2316fb03bef97869",
+          "Review/Physical/L1-09/setts.png": "57e724e28a6474f770679cd672d14690d837ed79a6637688f1ae497b643b32a7",
+          "Review/Physical/L1-09/aggregate.json": "7b7731d7ed7d3f8a33f0577bec396ba69e721ee249f9503b42355fe2e589f09a"
         },
         "majorOpen": false,
-        "comparison": "Broken highlights follow the raised faces. Narrow dark damp joints remain visible through the amber reflection. Earlier eighth-stride samples hit only BC corners. Whole-map and moving-light checks support retaining the existing colour compression and revised specular alpha.",
-        "remaining": "Verify rendered wetness in Skyrim. Check drainage and saturation at the layout joins and at doors.",
-        "measurement": "Whole-map 4096² BC3 inspection corrected a corner-biased estimate. The 95th percentile angular errors are 12.20° on setts and 10.38° on flags. At mip 4 improved alpha reduced highlight RMS from 0.03457 to 0.03006 across two moving sweeps."
+        "comparison": "The damp line at the shoulder remains legible. Close and middle paving cuts preserve the darker gutters. Colour correction changes the diffuse block fit only. The previous normal and highlight tests remain applicable.",
+        "remaining": "Inspect wet highlights and water escape on installed grades in game.",
+        "measurement": "The revised opaque compression reduces 64² flagstone colour error from 3.95 to 3.08 and setts from 4.91 to 4.07 sRGB codes. In the original 45 chains the error falls at 415 levels and is unchanged at 135."
       },
-      "reviewReceipt": "23aeacd90649dcd70b1ee093ef4803ff18dd96758f525be1375e0f522d48df1a",
+      "reviewReceipt": "020fc126d8b00cd22fc01d5219ae8032232809744253c41cc546bba0a0edf162",
       "replays": [
         {
           "scope": "3afb2a4ca201a1418a2148f1a1891e5943f21b6626d7f23cdc1b2d9bc24f0cb9",
@@ -654,6 +890,45 @@
             "Review/Physical/L1-09/replay143pre.json": "d31b065a524b7cf5965f506699d850576325d5d4f446588e6f763993c75f430c",
             "Review/Physical/L1-09/replay143post.json": "d31b065a524b7cf5965f506699d850576325d5d4f446588e6f763993c75f430c"
           }
+        },
+        {
+          "scope": "3afb2a4ca201a1418a2148f1a1891e5943f21b6626d7f23cdc1b2d9bc24f0cb9",
+          "reviewer": "Codex physical verification 148",
+          "result": "The gentle slope encoder retains every compressed specular byte across 62 levels of the five pavement and wet finish controls. Angular RMS fell from 5.1659 to 5.1535 degrees, with no regressions at p95 or p99 or in the two light sweeps. Worst block phase rose 0.0061 degrees in a 32 pixel level.",
+          "original": "020fc126d8b00cd22fc01d5219ae8032232809744253c41cc546bba0a0edf162",
+          "inputs": {
+            "src/normalblocks.cpp": "3bb80ce8b8aefb1fd932de6ab62970f12c59b7592f3800b502392dfcafd0f9b9"
+          },
+          "evidence": {
+            "Review/Physical/L1-09/focus.log": "d8d296ab66682aaa67f414ef3aeaa19738dfd26320161d13f521dea729e07eb0"
+          }
+        }
+      ],
+      "reviewHistory": [
+        {
+          "score": 90,
+          "reviewer": "Codex physical review 140",
+          "result": "stage readiness",
+          "scope": "3afb2a4ca201a1418a2148f1a1891e5943f21b6626d7f23cdc1b2d9bc24f0cb9",
+          "inputs": {
+            "src/kerbs.py": "0cf0370e920b9e219be1cd30bdb00133e056fd49408d6c43ddba5caafa24d2cf",
+            "src/cobbles.py": "fd4b5fb0ecaad37edce6bc2f5f84803585666b6e6ad7d2cff33b8dcf1251bf3c",
+            "src/finish.py": "6e3737adc951ecf3a9c5854da7b108f0c16bd1d1c9a0836ea08d9e9a56b24903",
+            "src/dds.py": "4d5027119efec54bd82d65e914f97150a106a472bf89a3860746c8a392e08705",
+            "src/normalblocks.cpp": "c0d084d4e08e2fefc24a056de39bf8611d9f5b630d646751314574c8119bb0c7"
+          },
+          "evidence": {
+            "Review/Physical/L1-09/crown.jpg": "38ef1113872177157af93e86a021257afddfe8958b9ed2d04a69327bfb84be0f",
+            "Review/Physical/L1-09/film.json": "492dc39027d50988191636163d7e22fd533b6d20a1f8684571f14983e95e2d7b",
+            "Review/Physical/L1-09/wet_phase.log": "701c895034c45bf018ed348018b747347801562616f6fdd1829488622c0098d1",
+            "Review/Physical/L1-09/wet_probe.log": "2c793925346197e16a24c9be2d48b0a8aab255a46ef90a77cfe8febc98b6c9b1",
+            "Review/Physical/L1-09/check142old.json": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
+            "Review/Physical/L1-09/check142new.json": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8"
+          },
+          "majorOpen": false,
+          "comparison": "Broken highlights follow the raised faces. Narrow dark damp joints remain visible through the amber reflection. Earlier eighth-stride samples hit only BC corners. Whole-map and moving-light checks support retaining the existing colour compression and revised specular alpha.",
+          "remaining": "Verify rendered wetness in Skyrim. Check drainage and saturation at the layout joins and at doors.",
+          "measurement": "Whole-map 4096² BC3 inspection corrected a corner-biased estimate. The 95th percentile angular errors are 12.20° on setts and 10.38° on flags. At mip 4 improved alpha reduced highlight RMS from 0.03457 to 0.03006 across two moving sweeps."
         }
       ]
     },
@@ -664,7 +939,7 @@
       "title": "Fit individual fired tiles and flags",
       "area": "Floors",
       "finding": "Smithy tiles have nearly identical joints and an unnaturally clean aisle.",
-      "next": "Match threshold and drain heights with other kits and check oblique firelight. Audit the full room with the intended engine lighting.",
+      "next": "Check the new phases under wet light. Inspect short returns by the steps and posts, retain supported edge coverage and check contact with adjoining surfaces on the entire floor.",
       "accept": "Preserve pads, drains and level walking support. Check low and grazing views at transitions.",
       "requires": [],
       "tested": true,
@@ -673,7 +948,8 @@
         "Staggered tiles tested over 739,200 height samples. A radial star on broad tiles was visible in the first relief plot.",
         "On the smithy floor 72,997 source triangles reduce to 15,824. Each profile supports 739,200 samples. Median surface elevations differ by 0.153 mm. Only 0.031% of game crown corner normals diverge from vertical by over ten degrees on nearly level faces.",
         "The floor has 72,997 source and 15,824 game triangles. Both support 739,200 samples and their median heights differ by 0.153 mm. The latest separate SmithyShop file and entry door total 60,350 game triangles and 492 collision triangles.",
-        "The cutout changes were replayed against the preceding build. All 56 packed geometry and fit comparisons and eight material response checks match exactly."
+        "The cutout changes were replayed against the preceding build. All 56 packed geometry and fit comparisons and eight material response checks match exactly.",
+        "The broad flag course treatment preserves the floor perimeter and costs 3,963 additional near triangles for CouncilSeat. Repetition at 2 m falls from .970 to .498 along the courses and .960 to .314 across. The four basalt strips in the archive retain at least 2.53 mm of bedding after erosion, over 63,476 samples."
       ],
       "links": [
         {
@@ -695,18 +971,26 @@
         {
           "label": "Comparison 3",
           "href": "L110fired139.jpg"
+        },
+        {
+          "label": "Comparison 4",
+          "href": "L110WestDispatch.jpg"
         }
       ],
       "gates": [],
       "milestone": {
         "score": 90,
-        "reviewer": "Codex physical review 140",
+        "reviewer": "Codex physical review 148",
         "result": "stage readiness",
         "scope": "7cd06d2fe8b151c0d7803a1407ae260fe20fe4633d0ba6bbff6cabd31e9e9253",
         "inputs": {
-          "src/fabric.py": "6aa527097e15f922d92d533b706be32be84e71589b5120af005d6cc09ac07476",
+          "src/fabric.py": "96a99b9c03196eccfdee32e372f4712b820ecd77b597720b1fa77a8ed2af0ed9",
           "src/pavers.py": "04b314aebf7973ae17bc4f24fcb9c8ffdb9bad1e2969bbe8a2787ef260f3a2af",
-          "src/smithy.py": "a8fab114718eb3048a2ea22eb0067664e41dbb211bb39974e13a55000640a5f0"
+          "src/smithy.py": "a8fab114718eb3048a2ea22eb0067664e41dbb211bb39974e13a55000640a5f0",
+          "src/flag_beds.py": "1586a207731f21c059b22af55ed1cb2814973462ed1b0edd1dee5545997f932c",
+          "src/tribunal.py": "563b93f20a5cd6803f08a07df8d7bc2311df6d4cef55a42593c5eafde4fe63fb",
+          "src/residence.py": "83228a1eb359d9d392d5dbe673ba853e4e808432081fa3abec571304070e299b",
+          "src/base_fields.py": "defce3102c59e3e74acfcc373e3b7c3f0a7848642657f01d97a7b4116137d2f6"
         },
         "evidence": {
           "Review/Physical/L1-10/form139.jpg": "e485afff6e637215d8672a4ff144108899d3450c8606a33aec051bd228e75faa",
@@ -716,14 +1000,109 @@
           "Review/Physical/L1-10/heights.log": "f2a3da0649262a84c3af0a416940bad0908421b3589eb68539dc8e3afaa8bd88",
           "Review/Physical/L1-10/export.json": "96ce19f45d2a4e58a2b7b3d2e819413e82ba7f904ae4d126be4d694358c03aeb",
           "Review/Physical/L1-10/check142old.json": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
-          "Review/Physical/L1-10/check142new.json": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8"
+          "Review/Physical/L1-10/check142new.json": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
+          "Review/Physical/L1-10/WestDispatch.jpg": "582e46ff91cc5c8d3ced441e8b4c1cc056fadf6cbf15b5bf98e16d1907c149ee",
+          "Review/Physical/L1-10/heads.log": "4babe6f0370193eea67ad21e73057846e766aa14a4b6cf7ba30233b8d9f07a36",
+          "Review/Physical/L1-10/pattern.log": "cd7365a70e87ba8d46647283e8be22526f10cfe6b0b573723c3eae84e39b91c1",
+          "Review/Physical/L1-10/datum.log": "240ea0213b7fe5dda226d80b93884d58d18c7abdf4fd2d8b775cf8db72685edc",
+          "Review/Physical/L1-10/supported.log": "ec8164cca1f94c6164dc64ea3f2904784cd150b3facd531b494b0f5a1e0e4ae3",
+          "Review/Physical/L1-10/shadow.log": "69d8dd19f89a708dfc23c6c5eb31fa834984f132e91c31a4944eb7ad2ba62f10",
+          "Review/Physical/L1-10/Shadow.png": "5e5f8a1eeb687224986c3ab303d8c93316bd648f33561ee0a897289f4fde06a7",
+          "Review/Physical/L1-10/test.log": "851cd95ea14ebf9b583cb80f6c0052a67811adec50f7fefeb425f7acf72c9a61"
         },
         "majorOpen": false,
-        "comparison": "The grey crowns have lost the earlier star. The finished comparison preserves worn large tiles against the darker soldier course. Only 0.031% of game crown corners diverge over ten degrees on nearly level faces. The hardware change preserved the floor.",
-        "remaining": "Match threshold and drain heights with other kits and check oblique firelight. Audit the full room with the intended engine lighting.",
-        "measurement": "The floor has 72,997 source and 15,824 game triangles. Both support 739,200 samples and their median heights differ by 0.153 mm. The latest separate SmithyShop file and entry door total 60,350 game triangles and 492 collision triangles."
+        "comparison": "A duplicated head joint came from using the offset from the next stone. Selecting the nearest head removes both the duplicate and the missing joint. The visible narrow dark line under the low lamp is a mortar shadow. Each of the 1,687 dark samples finds one surface within 25 mm. Other light directions clear it. The earlier fired tile proof remains on file.",
+        "remaining": "Check the new phases under wet light. Inspect short returns by the steps and posts, retain supported edge coverage and check contact with adjoining surfaces on the entire floor.",
+        "measurement": "The broad flag course treatment preserves the floor perimeter and costs 3,963 additional near triangles for CouncilSeat. Repetition at 2 m falls from .970 to .498 along the courses and .960 to .314 across. The four basalt strips in the archive retain at least 2.53 mm of bedding after erosion, over 63,476 samples."
       },
-      "reviewReceipt": "0d381aa0ed50b7592a13ce8ec9168c4c0e372fe246bffdd1ae468590ba335de9"
+      "reviewReceipt": "370660e332fc58cb4a5af8d3d4a7d56ebee053354d6d8172b2c4fd18ad3fa339",
+      "replays": [
+        {
+          "scope": "7cd06d2fe8b151c0d7803a1407ae260fe20fe4633d0ba6bbff6cabd31e9e9253",
+          "reviewer": "Codex physical verification 147",
+          "result": "The course and iron branches leave all 56 checked game and source fittings, floor and carpentry cuts and eight finish control fields byte-identical, including collision and sockets.",
+          "original": "0d381aa0ed50b7592a13ce8ec9168c4c0e372fe246bffdd1ae468590ba335de9",
+          "inputs": {
+            "src/fabric.py": "94e969ae02d664684fce30f2331f353518646bb334380127629d3d751aa66055"
+          },
+          "evidence": {
+            "Review/Physical/L1-10/equiv.json": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8"
+          }
+        },
+        {
+          "scope": "7cd06d2fe8b151c0d7803a1407ae260fe20fe4633d0ba6bbff6cabd31e9e9253",
+          "reviewer": "Codex physical verification 150",
+          "result": "Ten original scoped floor outputs match. In HearingHall the installed boards and ashlar changed independently from the flag courses. Recheck those views separately.",
+          "original": "370660e332fc58cb4a5af8d3d4a7d56ebee053354d6d8172b2c4fd18ad3fa339",
+          "inputs": {
+            "src/fabric.py": "2bd7940792455d216bfcd0e91dd05cc1d9cd501de78435200f5b73967dba25d3",
+            "src/tribunal.py": "0a391398023afb87fb94208f98cdd5349c37700a7b9a9cae37242a7013814140"
+          },
+          "evidence": {
+            "Review/Physical/L1-10/L1-10.json": "e2f57bf5a2e8cc47c230c3fcc30132b05ab41fe49743d0da7a87f61f2d1f973a"
+          }
+        }
+      ],
+      "reviewHistory": [
+        {
+          "score": 90,
+          "reviewer": "Codex physical review 140",
+          "result": "stage readiness",
+          "scope": "7cd06d2fe8b151c0d7803a1407ae260fe20fe4633d0ba6bbff6cabd31e9e9253",
+          "inputs": {
+            "src/fabric.py": "6aa527097e15f922d92d533b706be32be84e71589b5120af005d6cc09ac07476",
+            "src/pavers.py": "04b314aebf7973ae17bc4f24fcb9c8ffdb9bad1e2969bbe8a2787ef260f3a2af",
+            "src/smithy.py": "a8fab114718eb3048a2ea22eb0067664e41dbb211bb39974e13a55000640a5f0"
+          },
+          "evidence": {
+            "Review/Physical/L1-10/form139.jpg": "e485afff6e637215d8672a4ff144108899d3450c8606a33aec051bd228e75faa",
+            "Review/Physical/L1-10/tiles139.jpg": "87a45624cce87985997226d0e9fc9cfd86f3626802a942c9eb1ef4ceaa48983f",
+            "Review/Physical/L1-10/fired139.jpg": "0a26851117da286bf38b92abb9b7d39cc2b959fe82448246e85b4a74c2de65d1",
+            "Review/Physical/L1-10/pavers.log": "a5b0192fea4e9d1017f3edce45f94bd52722d02f3abeffbb13968ebfd8ac849a",
+            "Review/Physical/L1-10/heights.log": "f2a3da0649262a84c3af0a416940bad0908421b3589eb68539dc8e3afaa8bd88",
+            "Review/Physical/L1-10/export.json": "96ce19f45d2a4e58a2b7b3d2e819413e82ba7f904ae4d126be4d694358c03aeb",
+            "Review/Physical/L1-10/check142old.json": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
+            "Review/Physical/L1-10/check142new.json": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8"
+          },
+          "majorOpen": false,
+          "comparison": "The grey crowns have lost the earlier star. The finished comparison preserves worn large tiles against the darker soldier course. Only 0.031% of game crown corners diverge over ten degrees on nearly level faces. The hardware change preserved the floor.",
+          "remaining": "Match threshold and drain heights with other kits and check oblique firelight. Audit the full room with the intended engine lighting.",
+          "measurement": "The floor has 72,997 source and 15,824 game triangles. Both support 739,200 samples and their median heights differ by 0.153 mm. The latest separate SmithyShop file and entry door total 60,350 game triangles and 492 collision triangles."
+        },
+        {
+          "score": 90,
+          "reviewer": "Codex physical review 148",
+          "result": "stage readiness",
+          "scope": "7cd06d2fe8b151c0d7803a1407ae260fe20fe4633d0ba6bbff6cabd31e9e9253",
+          "inputs": {
+            "src/fabric.py": "96a99b9c03196eccfdee32e372f4712b820ecd77b597720b1fa77a8ed2af0ed9",
+            "src/pavers.py": "04b314aebf7973ae17bc4f24fcb9c8ffdb9bad1e2969bbe8a2787ef260f3a2af",
+            "src/smithy.py": "a8fab114718eb3048a2ea22eb0067664e41dbb211bb39974e13a55000640a5f0"
+          },
+          "evidence": {
+            "Review/Physical/L1-10/form139.jpg": "e485afff6e637215d8672a4ff144108899d3450c8606a33aec051bd228e75faa",
+            "Review/Physical/L1-10/tiles139.jpg": "87a45624cce87985997226d0e9fc9cfd86f3626802a942c9eb1ef4ceaa48983f",
+            "Review/Physical/L1-10/fired139.jpg": "0a26851117da286bf38b92abb9b7d39cc2b959fe82448246e85b4a74c2de65d1",
+            "Review/Physical/L1-10/pavers.log": "a5b0192fea4e9d1017f3edce45f94bd52722d02f3abeffbb13968ebfd8ac849a",
+            "Review/Physical/L1-10/heights.log": "f2a3da0649262a84c3af0a416940bad0908421b3589eb68539dc8e3afaa8bd88",
+            "Review/Physical/L1-10/export.json": "96ce19f45d2a4e58a2b7b3d2e819413e82ba7f904ae4d126be4d694358c03aeb",
+            "Review/Physical/L1-10/check142old.json": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
+            "Review/Physical/L1-10/check142new.json": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
+            "Review/Physical/L1-10/WestDispatch.jpg": "582e46ff91cc5c8d3ced441e8b4c1cc056fadf6cbf15b5bf98e16d1907c149ee",
+            "Review/Physical/L1-10/heads.log": "4babe6f0370193eea67ad21e73057846e766aa14a4b6cf7ba30233b8d9f07a36",
+            "Review/Physical/L1-10/pattern.log": "cd7365a70e87ba8d46647283e8be22526f10cfe6b0b573723c3eae84e39b91c1",
+            "Review/Physical/L1-10/datum.log": "240ea0213b7fe5dda226d80b93884d58d18c7abdf4fd2d8b775cf8db72685edc",
+            "Review/Physical/L1-10/supported.log": "ec8164cca1f94c6164dc64ea3f2904784cd150b3facd531b494b0f5a1e0e4ae3",
+            "Review/Physical/L1-10/shadow.log": "69d8dd19f89a708dfc23c6c5eb31fa834984f132e91c31a4944eb7ad2ba62f10",
+            "Review/Physical/L1-10/Shadow.png": "5e5f8a1eeb687224986c3ab303d8c93316bd648f33561ee0a897289f4fde06a7",
+            "Review/Physical/L1-10/test.log": "851cd95ea14ebf9b583cb80f6c0052a67811adec50f7fefeb425f7acf72c9a61"
+          },
+          "majorOpen": false,
+          "comparison": "A duplicated head joint came from using the offset from the next stone. Selecting the nearest head removes both the duplicate and the missing joint. The visible narrow dark line under the low lamp is a mortar shadow. Each of the 1,687 dark samples finds one surface within 25 mm. Other light directions clear it. The earlier fired tile proof remains on file.",
+          "remaining": "Check the new phases under wet light. Inspect short returns by the steps and posts, retain supported edge coverage and check contact with adjoining surfaces on the entire floor.",
+          "measurement": "The broad flag course treatment preserves the floor perimeter and costs 3,963 additional near triangles for CouncilSeat. Repetition at 2 m falls from .970 to .498 along the courses and .960 to .314 across. The four basalt strips in the archive retain at least 2.53 mm of bedding after erosion, over 63,476 samples."
+        }
+      ]
     },
     {
       "id": "L1-11",
@@ -809,7 +1188,7 @@
       "title": "Check paint, UVs, mipmaps and normal detail",
       "area": "All materials",
       "finding": "Native resolution alone cannot establish detail at arm’s length.",
-      "next": "Check residual angular cast shadows and compressed mips on the sign bevel in motion.",
+      "next": "Check installed maps against the new hashes, filtered growth in motion and shader response in game. Revisit steep moss tips, small weave at 512, coloured wooden strakes, remaining post charts and low light at stone joints.",
       "accept": "Inspect all source channels, browser copies and game mips. Repair stretched charts and verify at several distances.",
       "requires": [],
       "tested": true,
@@ -819,7 +1198,9 @@
         "Native source and browser pairs passed for 132 maps after the surface update. Visible detail needs independent examination.",
         "Across 40,620,063 exterior corners, UV rounding reduced native texel RMS from 0.351 to 0.180. The BC3 alpha error fell from 3.332 to 0.984 over 939,292 blocks with unchanged normal colour bits.",
         "On the South Watch carving at 0.81 m the packed half-float freestone UV check flagged 824 of 162,032 game samples, down from 63,268. The corresponding source check dropped from 63,344 to 806.",
-        "At the near Watch view, the game half-precision chart now flags 549 of 162,395 stone samples. The source flags 523. Both painted boards preserve their registered faces and their edges now follow measured depth."
+        "At the near Watch view, the game half-precision chart now flags 549 of 162,395 stone samples. The source flags 523. Both painted boards preserve their registered faces and their edges now follow measured depth.",
+        "The 45-chain comparison measured 550 colour levels and 419,430,385 pixels. Relative RMS error dropped 20.8% in sRGB and 26.7% in linear light. The browser preserved native sizes on all 132 original channels.",
+        "The refresh regenerated all eleven fields. Independent replay matched 33 native images, 33 browser images and 22 DDS files by hash. Every normal and roughness browser image reproduced its source pixels. Across 132 refreshed colour mip levels, refined BC1 RMS improved 13.8 percent in sRGB and 14.2 percent in linear light. Packed jamb mismatch fell from 601.5 to 0.5 native texel. The window study covered 505 placements. The 45-chain colour sweep is an earlier baseline."
       ],
       "links": [
         {
@@ -833,36 +1214,88 @@
         {
           "label": "Comparison 2",
           "href": "L112Emblem.jpg"
+        },
+        {
+          "label": "Comparison 3",
+          "href": "L112MossMadder.jpg"
+        },
+        {
+          "label": "Comparison 4",
+          "href": "L112Cushion.jpg"
+        },
+        {
+          "label": "Comparison 5",
+          "href": "L112paired.jpg"
+        },
+        {
+          "label": "Comparison 6",
+          "href": "L112Jamb.jpg"
+        },
+        {
+          "label": "Comparison 7",
+          "href": "L112Detail.jpg"
+        },
+        {
+          "label": "Comparison 8",
+          "href": "L112filterDistantColour.jpg"
+        },
+        {
+          "label": "Comparison 9",
+          "href": "L112Pennon.jpg"
         }
       ],
       "gates": [
         "relief"
       ],
       "milestone": {
-        "score": 88,
-        "reviewer": "Codex physical review 140",
-        "result": "more physical work",
+        "score": 90,
+        "reviewer": "Codex physical review 150",
+        "result": "stage readiness",
         "scope": "9682bc4ed85ff93850c68d4eb30a42afb05764b899fba6d84ce90d056250a091",
         "inputs": {
-          "src/uvpack.py": "110057eeb29a9fa0b9d2788afdb4b4b5490e80323df46aa5c4415063786abec7",
-          "src/normalblocks.cpp": "c0d084d4e08e2fefc24a056de39bf8611d9f5b630d646751314574c8119bb0c7",
+          "src/uvpack.py": "28cb918f946297356508d27199aec7b55077089e246a319e270f9c104bef8178",
+          "src/normalblocks.cpp": "3bb80ce8b8aefb1fd932de6ab62970f12c59b7592f3800b502392dfcafd0f9b9",
           "src/relief_chart.py": "96a1f0303d7022287f1518b33991867946dc49c95048069677448d584769e6c9",
           "src/votive.py": "b7de76eb0f423f64d1da0d1c21f9bb3ff25cf8095d9bc0024be703a9f184262d",
           "src/southcellar.py": "b51cc07431fcc369cb4e28b5f2dd12fecf2eb38a43031448271b1f90a6b144e8",
-          "src/signpaint.py": "94ad1d22671c6a24946eb5543b32efac235a2fcd938e8e91eb99c5849776a14f"
+          "src/signpaint.py": "ea1edc46c8fb4ca23b53569ef986b85a252ee3357e305d7cc141780514851691",
+          "src/base_fields.py": "defce3102c59e3e74acfcc373e3b7c3f0a7848642657f01d97a7b4116137d2f6",
+          "src/material_cuts.py": "50a81227c87fb3a4d6db2eaeb4b6b326eb61973c03828f5a4a6e59c2a5de67e2",
+          "src/mossbed.py": "3bfe0f02012acacaa33ed4dbb463b83a7c97a3a266bfdf04ba785c4cfa74361b",
+          "src/surface_bake.py": "c23337c8eec5272504f92d9602f223c66fe559bd1ef7ef599eab9d5dd8e977c1",
+          "src/dds.py": "8f27a3f4659f422cae81d1d4333a41d1a1be0f72b4f729824adeb66fe7539da6",
+          "src/native_maps.py": "1b4d850f46d4d099d6145b1ac236d28a0a075c4189d375011ceb2bdef82e363b",
+          "src/stock_refresh.py": "d938ea198037fac0ddef10b4778b6af98ec5e868bfcdeaa8f68bda5c93064547",
+          "src/quoin.py": "5636518da0984786feaffd6e0981f29b6281a58cbea1d51803fa903de5d7a7ee",
+          "src/streets.py": "7428b83225dbf7973f27e0eeae4cbbdd5dcb47846fc86786ff948b78c82fca75"
         },
         "evidence": {
-          "Review/Physical/L1-12/niche139.jpg": "90a7f9e0ebe874238d274d7d9452c1ac6ad53819041aeaef7df695e2a56a740b",
-          "Review/Physical/L1-12/Emblem.jpg": "bb89e96b89fed5c90f4baaa8fad2644d64e6c458a73e2b099b9d23ec017bbd8e",
-          "Review/Physical/L1-12/niche_guarded.log": "44fccfaa5c5b3e5a6195cd6cbcf6fe14be75675127d81ba97fe487ef564a530f",
-          "Review/Physical/L1-12/source_final.log": "4b80536026d7b3f1bf930283d163215c23dddb618fcc0f846bb7fc0f49a86170",
-          "Review/Physical/L1-12/sign.log": "915f00e14614c61e6601450dc7330d76f8039b549259f3e327600d631e7d9357"
+          "Review/Physical/L1-12/complete.json": "271c9862c9bc75318e36641da76a6dca22b74b172ab3a64152a2a4fa845fe222",
+          "Review/Physical/L1-12/Notes.md": "795ea2b6aa4ef4933bdbb8d8d6cdd68efcd51e09a4a87e2da7ac38ed124744da",
+          "Review/Physical/L1-12/replay2.log": "21b7a48926ce60b9a315e6f44bfff5ef99b04e9ac291ae00a2376220acde0d17",
+          "Review/Physical/L1-12/probe.log": "b6e28743db5add85c7aed0a147a14c3377cb4edafafdd7811ae20383c22434a6",
+          "Review/Physical/L1-12/MossMadder.jpg": "f69ef23ff1488c85a643f8d0c550805b915bf3785eb7d24cb90e7a4e2f29691a",
+          "Review/Physical/L1-12/Cushion.jpg": "0c793cd44d2345f8ae282128d634c299be5ec62a89bc162e4f8bdf9dcef11fb3",
+          "Review/Physical/L1-12/Full.log": "a0fc7fbed7c4525a91498a76ff0d3fa61e1ec8606fae45541a67ecb7dd7f2172",
+          "Review/Physical/L1-12/aggregate.json": "7b7731d7ed7d3f8a33f0577bec396ba69e721ee249f9503b42355fe2e589f09a",
+          "Review/Physical/L1-12/audit146.json": "85153ad4d33ae94fa5a421503e0471d46ee2b04073c046c68b9712864057289e",
+          "Review/Physical/L1-12/proof.json": "ce1a4a35e244ab37b38aacaece8b0a7920feca229cff97956b94ee82f1b9fe3b",
+          "Review/Physical/L1-12/paired.jpg": "d30446328a22ab8cc79ab671c6abdd521210c07a6d25cbb038b4cfab34cd2a8e",
+          "Review/Physical/L1-12/Jamb.jpg": "125acb35179965ebc32bd806dbcf12559118c10b2f371e6bd8a0a238122805ea",
+          "Review/Physical/L1-12/Detail.jpg": "2ab04be0ef88b7c9ec7bc6ee943c163ab2f7fd9b4e2c122d989494f2a6f8dc10",
+          "Review/Physical/L1-12/evidence.log": "baef128888aa79e2071116dfdcb9c5099994e959457a330012648ae2972216ab",
+          "Review/Physical/L1-12/final.log": "b21af41d068ccc470359e106c900109a369aa13892943a09c65708b03891d1fc",
+          "Review/Physical/L1-12/paired.json": "43753ff1b7ae2dbd66ebc2fc4314b3cd100ad58632b46d30c7c76edccd413e89",
+          "Review/Physical/L1-12/filterDistantColour.jpg": "0fee6bef527f0e3abf15fe7e3240360d0464da9f24c049755b4529984efd815d",
+          "Review/Physical/L1-12/Pennon.jpg": "939800d298d7ec448d7129e214f9ed206264d752aa53fa7ad08ce57052c68d79",
+          "Review/Physical/L1-12/finished.log": "1a883dc630da07e6490f5e7539549c93bfd8456209b936ad2a2a94f93349a1ac"
         },
-        "majorOpen": true,
-        "comparison": "The tight throat no longer produces white slivers and the cheek is continuous through the worn strokes. The lit crest still casts some polygonal shadows.",
-        "remaining": "Check residual angular cast shadows and compressed mips on the sign bevel in motion.",
-        "measurement": "At the near Watch view, the game half-precision chart now flags 549 of 162,395 stone samples. The source flags 523. Both painted boards preserve their registered faces and their edges now follow measured depth."
-      }
+        "majorOpen": false,
+        "comparison": "Stone returns now carry the cut through the shoulder. The remaining thin bright line belongs to the host boundary. The steep moss retains projecting clusters despite increased compression error. Madder keeps the near weave and softens at 512. The two distant greenery views retain the main stems. Correct cloth relief also revealed an inappropriate textile on the hull, tracked separately from map fidelity.",
+        "remaining": "Check installed maps against the new hashes, filtered growth in motion and shader response in game. Revisit steep moss tips, small weave at 512, coloured wooden strakes, remaining post charts and low light at stone joints.",
+        "measurement": "The refresh regenerated all eleven fields. Independent replay matched 33 native images, 33 browser images and 22 DDS files by hash. Every normal and roughness browser image reproduced its source pixels. Across 132 refreshed colour mip levels, refined BC1 RMS improved 13.8 percent in sRGB and 14.2 percent in linear light. Packed jamb mismatch fell from 601.5 to 0.5 native texel. The window study covered 505 placements. The 45-chain colour sweep is an earlier baseline."
+      },
+      "reviewReceipt": "ad7c6f20a888ffca80b551e6df67293f3bf9b7a5bc2ed148d946e79d4d6799e0"
     },
     {
       "id": "L1-13",
@@ -871,14 +1304,19 @@
       "title": "Inspect thatch, cordage, cloth and climbing growth",
       "area": "Fibre",
       "finding": "Merged shadows can conceal flat strands and repeated fronds.",
-      "next": "Inspect a game export for reverse-side lighting, alpha and distant visibility.",
+      "next": "Retest stitched edges in animated camera moves, measured alpha draw cost on the target and the installed pennon against its neighbour. Check cross-material joins on the reduced fabric at glancing angles.",
       "accept": "Irregular silhouette and working joints at contact and distance. No detached strands or excessive alpha cost.",
       "requires": [],
       "tested": true,
       "evidence": [
         "455 leaves landed on stems. The thatch comparison retained the hem but some growth bends read as straight segments.",
         "The revised game hem has 15,746 triangles with 505 roots tested through nine rotations. All 455 packed leaves met their stems in the ivy and creeper tests.",
-        "Eleven folds span 16–43 mm of relief. The border closes with a 4.2 mm minimum thickness. A new bend seat clears 22 reversed samples on the ivy at a cost of 24 triangles. All 455 leaves still touch their stems."
+        "Eleven folds span 16–43 mm of relief. The border closes with a 4.2 mm minimum thickness. A new bend seat clears 22 reversed samples on the ivy at a cost of 24 triangles. All 455 leaves still touch their stems.",
+        "Ninety-seven near roots and all 85 standard distant starts pass the attachment and filtered alpha test. The worst oblique pose misses three. The cloth lining closes the opposing folds and removes 164 intersections on the near awning.",
+        "The fern bed now carries one registered moss field over 29 internal edges. Worst UV jumps fell from 1,319.5 to 0.375 texels on Wet and from 1,124.5 to 0.5 on Tipped. The revised awning suppresses the exposed roller, retains the mounting centres and meets the wall at 60 of 60 samples.",
+        "For 97 near and 85 distant leaf connections the revised cutout passes the standard filtered views. UV jumps on two moss beds are at most half a texel. All 60 awning plate centres reach a wall and the canopy retains five material groups and 1,488 distant triangles. The eight-ring binding saves 236,208 placed triangles across 25 tested keys.",
+        "Camera and lighting comparisons are offline proofs of the revised stock. The public city build has its own separate revision.",
+        "All 65 retained cuts match, including 16 masked foliage cuts and 25 binding controls. The separately reviewed arena pennon has a sewn return and continuous weave. Both faces used to show jumps on 53/53 joins each. Across 199 front and 199 back joins near, 105 each distant, packed offsets now stay at or below 0.5 texel. The complete pennon and bracket use 1,100 near and 384 distant triangles."
       ],
       "links": [
         {
@@ -896,33 +1334,160 @@
         {
           "label": "Comparison 3",
           "href": "L113Current.jpg"
+        },
+        {
+          "label": "Comparison 4",
+          "href": "L113filterDistantGrey.jpg"
+        },
+        {
+          "label": "Comparison 5",
+          "href": "L113filterStemColour.jpg"
+        },
+        {
+          "label": "Comparison 6",
+          "href": "L113pileup.jpg"
+        },
+        {
+          "label": "Comparison 7",
+          "href": "L113SmoothedCloseColour.jpg"
+        },
+        {
+          "label": "Comparison 8",
+          "href": "L113Roll-Scallop-source0.jpg"
+        },
+        {
+          "label": "Comparison 9",
+          "href": "L113Notch-game0.jpg"
+        },
+        {
+          "label": "Comparison 10",
+          "href": "L113preview.jpg"
+        },
+        {
+          "label": "Comparison 11",
+          "href": "L113Pennon.jpg"
         }
       ],
       "gates": [],
       "milestone": {
-        "score": 89,
-        "reviewer": "Codex physical review 140",
-        "result": "more physical work",
+        "score": 90,
+        "reviewer": "Codex physical review 150",
+        "result": "stage readiness",
         "scope": "f8e197c5768d5a0618233267f1f492747a39f972c1001ade57bc0d48d07f941c",
         "inputs": {
-          "src/fibre_stock.py": "27c57bda1850bd06955dff37c2890fc3fec2b7a54f5386754e0e3a3f8bc54797",
-          "src/thatching.py": "8d96930ac3f31d46c89299e936aa8ed2a543b71f13dc15723596dac53f8c2067",
+          "src/fibre_stock.py": "ccbc7ae5f764278ad464c831778ad9c20a78ed87625183dc2f3787995a26544c",
+          "src/thatching.py": "1da18de34a312fb987f20c9121b2f35fb34c60576c8550b5d4c70e68ca8691a6",
+          "src/kit.py": "7305c2e33b5c4e840e0e2055afe7c65646960301cdce7d705e64ed361646ebb1",
           "src/estuary.py": "8562c66efb8f067560ea72d8ae3d736eb705c1561b67e93fb258a5d4ff7768e4",
           "src/portcraft.py": "7054737b1fc3a650d62830a6866529a4e32ba3a17e147d6926222b862dd02c8d",
-          "src/kit.py": "294bb9eb0bda57c405b2bbeb84c998f6bfe7131d7756cde18a5283df8d4167a5"
+          "src/leafsheet.py": "a2e4fbd017def92004dbca3e0beaa169dcfbe8c2d43b382abeb1ced4bc0ec525",
+          "src/leafcards.py": "f3ccaaf94d0d6744f0539a1c70dd0b4b923bf4a87c1f3130652c6b142a9dd890",
+          "src/dds.py": "8f27a3f4659f422cae81d1d4333a41d1a1be0f72b4f729824adeb66fe7539da6",
+          "src/mossbed.py": "3bfe0f02012acacaa33ed4dbb463b83a7c97a3a266bfdf04ba785c4cfa74361b",
+          "src/bedcap.py": "37e4ade1af928a65f59bec7a11756ccc923b46fb0194228364b216fd1d54c6b8",
+          "src/fittings.py": "356b1ac4facf835ced86650a960f6a4ef3b3c3ec595862d9f5107de6af8e83fe",
+          "src/twyllbek.py": "3a79a6a08305d5352b78909caff84d87b706f50058d80b6d95d14e299fc59df4",
+          "src/carving.py": "a1346661f3597f7d60b70a7b857fde9eafc1d28c8f321e99830b406157f4bc90",
+          "src/polish.py": "c86b2fe7c48d4ab4c3f5d39d93448ba90f40afdedf7833155f0acc4f79e56ee3"
         },
         "evidence": {
-          "Review/Physical/L1-13/drape138.jpg": "d632f9e61aaeaf2f2cd150274ba1d7640a4d918afae0317b942417e8552ee08c",
-          "Review/Physical/L1-13/Current.jpg": "8cb0ea1ba169e870f40ef69ce53c6a24335a1352a78f9e99adbfc778c6f02724",
-          "Review/Physical/L1-13/turn.log": "5a402bad858db54618a73b08319e530c77bcd3743d9371110fb4c5e9e3fae363",
-          "Review/Physical/L1-13/contact2.log": "2eac14173f52e7537b06d213ac9da9dc44ccbe0fd33a4a29464478fc847a167d",
-          "Review/Physical/L1-13/fit.log": "936bc04aae7582b399addc7321209b4f6ceab8217d9f433aa091b0401777184f"
+          "Review/Physical/L1-13/filterDistantGrey.jpg": "7a3fda7bddd8171289318416c4aca6afab1970b95023697e7bf8446113084cba",
+          "Review/Physical/L1-13/filterStemColour.jpg": "01811d71bad282a35fc644959dd62ca23145182b60919a0778231586072ff9f3",
+          "Review/Physical/L1-13/paired.json": "43753ff1b7ae2dbd66ebc2fc4314b3cd100ad58632b46d30c7c76edccd413e89",
+          "Review/Physical/L1-13/connected.json": "c07acdd90a4f2d42f5b3dbeee810d74193701939c5c27196069a7eaf2c8123e9",
+          "Review/Physical/L1-13/trial.json": "d20846fe28a22f438012f72d3dae10e0e154060cd695eee13a39667089c84e0a",
+          "Review/Physical/L1-13/suite.log": "19d897c7cf99c8fe3cda2232e6257937e229983ea90abac071abe7759e7c4e42",
+          "Review/Physical/L1-13/field.log": "d32c509396632a3ba274b0954cb2936bb722b9c3f96a642665bc971c1504bc34",
+          "Review/Physical/L1-13/pileup.jpg": "af238bc95131fa5b55d0780f446db9475d7cf85637be5ef6150aa3246cb1e9f6",
+          "Review/Physical/L1-13/SmoothedCloseColour.jpg": "86de55f29b169038b424cec3fac60e345004c22ed8006b6ff2970b6634592afb",
+          "Review/Physical/L1-13/shared.log": "b31466bbd9dc114b51a22220142b6a15f92186e480dc7407e638dd1e22f08384",
+          "Review/Physical/L1-13/recheck.log": "55c9729c0bb0b50c644a63aaa80da91cdef088197d3130df88cf19f222148c64",
+          "Review/Physical/L1-13/olive-native.log": "942a9a2139f367a6499a9266eb1f3ccfae98ccbd73b5a8fa396710c4208a380d",
+          "Review/Physical/L1-13/inspections.json": "8ab13feaf9ae66c003d2e7ed1ce3341603efd7a12a259adabcd0c99c74d5479a",
+          "Review/Physical/L1-13/final-roll.log": "08b94bb9e5920dd294788af2e394e31e4b573f583d923bdb9ad4c239742c7b30",
+          "Review/Physical/L1-13/Roll-Scallop-source0.jpg": "93ff3e1cc2f6c7e336100fbd110d0c6f285eabbdf535e7d4ef0d81d3ee4d43ce",
+          "Review/Physical/L1-13/Notch-game0.jpg": "b94bcab9b390f78641b5073b7cff129c4a54573b62feec0d7c517c52d0ea2c96",
+          "Review/Physical/L1-13/preview.jpg": "1e41088a9e35a0ffb515f3277418da6dc64e8bc6639c5fd4796250a1e000a132",
+          "Review/Physical/L1-13/proof.log": "441b9ccfe2608bb5186b229030dd30083e107ff0cb1c50b369cf70c7a8342b00",
+          "Review/Physical/L1-13/final2.log": "f9bec45c29e446a560bc4082eeb9d5e93ca88d8dbf1387ddd0a6f6d78b869898",
+          "Review/Physical/L1-13/summary.log": "25bf76c3efc42a12453ae578ed4d9cac46b2c3e21da6310788ab673dcf6e352a",
+          "Review/Physical/L1-13/combined.json": "86e05d4cae7635ef0cc9a3014192cde3d28872e114ef59d4c5442263ae6549f4",
+          "Review/Physical/L1-13/L1-13.json": "8a7583bf266bc5c6842aaf3882ae5a1188583514fb622681257866262443e138",
+          "Review/Physical/L1-13/Pennon.jpg": "939800d298d7ec448d7129e214f9ed206264d752aa53fa7ad08ce57052c68d79",
+          "Review/Physical/L1-13/finished.log": "1a883dc630da07e6490f5e7539549c93bfd8456209b936ad2a2a94f93349a1ac",
+          "Review/Physical/L1-13/result.log": "da7866d6dd0d9d47606640d3cfc961e38afb8854b4a8258cdd34fa8d80f56fb0"
         },
-        "majorOpen": true,
-        "comparison": "The fringe and reed canopy retain broken tails. Both cloth borders have physical thickness. The comparison predates the tiny ivy bend correction. The leaf front is considerably brighter than in the original packed geometry.",
-        "remaining": "Inspect a game export for reverse-side lighting, alpha and distant visibility.",
-        "measurement": "Eleven folds span 16–43 mm of relief. The border closes with a 4.2 mm minimum thickness. A new bend seat clears 22 reversed samples on the ivy at a cost of 24 triangles. All 455 leaves still touch their stems."
-      }
+        "majorOpen": false,
+        "comparison": "The diagonal relief breaks in the hanging disappear in frontal and grazing comparisons. The weave stays aligned over successive triangles and the narrow strip reaches both sides of the point. Original colours and shape remain. Contact and distant filtered leaf comparisons retain the earlier geometry.",
+        "remaining": "Retest stitched edges in animated camera moves, measured alpha draw cost on the target and the installed pennon against its neighbour. Check cross-material joins on the reduced fabric at glancing angles.",
+        "measurement": "All 65 retained cuts match, including 16 masked foliage cuts and 25 binding controls. The separately reviewed arena pennon has a sewn return and continuous weave. Both faces used to show jumps on 53/53 joins each. Across 199 front and 199 back joins near, 105 each distant, packed offsets now stay at or below 0.5 texel. The complete pennon and bracket use 1,100 near and 384 distant triangles."
+      },
+      "reviewReceipt": "1063216bb4502b368db11674e663fbc5747a1af1530c62166f7f9f7054867aff",
+      "replays": [
+        {
+          "scope": "f8e197c5768d5a0618233267f1f492747a39f972c1001ade57bc0d48d07f941c",
+          "reviewer": "Codex physical verification 148",
+          "result": "The peened iron change in the shared turn code leaves the packed binding material byte-identical on all 25 near rope-bearing keys tested. All four unchanged canopy proofs and the growth cuts retain their own receipts.",
+          "original": "07a7b5044d080fc1ee3b86057cdf10b081f8af2e97d63874049f036ac375de90",
+          "inputs": {
+            "src/polish.py": "c86b2fe7c48d4ab4c3f5d39d93448ba90f40afdedf7833155f0acc4f79e56ee3"
+          },
+          "evidence": {
+            "Review/Physical/L1-13/cordsame.json": "03a2613cc05b092515920e3bde41ca985d618b0958376cd2893c1a5cbf75f272"
+          }
+        }
+      ],
+      "reviewHistory": [
+        {
+          "score": 90,
+          "reviewer": "Codex physical review 147",
+          "result": "stage readiness",
+          "scope": "f8e197c5768d5a0618233267f1f492747a39f972c1001ade57bc0d48d07f941c",
+          "inputs": {
+            "src/fibre_stock.py": "b92d3a3948891a65599c1af3617fbe7a3f7ef10e512be1392dbde51ff4868c6f",
+            "src/thatching.py": "1da18de34a312fb987f20c9121b2f35fb34c60576c8550b5d4c70e68ca8691a6",
+            "src/kit.py": "617b13bd216a227165037e497d0e756b101de701a34365061a0102e0ed4ad91a",
+            "src/estuary.py": "8562c66efb8f067560ea72d8ae3d736eb705c1561b67e93fb258a5d4ff7768e4",
+            "src/portcraft.py": "7054737b1fc3a650d62830a6866529a4e32ba3a17e147d6926222b862dd02c8d",
+            "src/leafsheet.py": "a2e4fbd017def92004dbca3e0beaa169dcfbe8c2d43b382abeb1ced4bc0ec525",
+            "src/leafcards.py": "f3ccaaf94d0d6744f0539a1c70dd0b4b923bf4a87c1f3130652c6b142a9dd890",
+            "src/dds.py": "8f27a3f4659f422cae81d1d4333a41d1a1be0f72b4f729824adeb66fe7539da6",
+            "src/mossbed.py": "3bfe0f02012acacaa33ed4dbb463b83a7c97a3a266bfdf04ba785c4cfa74361b",
+            "src/bedcap.py": "37e4ade1af928a65f59bec7a11756ccc923b46fb0194228364b216fd1d54c6b8",
+            "src/fittings.py": "a65d960138a013382543baa15d836c2de181a6ea1d3f26477d529c48562029e0",
+            "src/twyllbek.py": "3a79a6a08305d5352b78909caff84d87b706f50058d80b6d95d14e299fc59df4",
+            "src/carving.py": "a1346661f3597f7d60b70a7b857fde9eafc1d28c8f321e99830b406157f4bc90",
+            "src/polish.py": "9674821dd6c5663ca12fdf8613449f08432f9e95216dece9591fa81a2da8ff5f"
+          },
+          "evidence": {
+            "Review/Physical/L1-13/filterDistantGrey.jpg": "7a3fda7bddd8171289318416c4aca6afab1970b95023697e7bf8446113084cba",
+            "Review/Physical/L1-13/filterStemColour.jpg": "01811d71bad282a35fc644959dd62ca23145182b60919a0778231586072ff9f3",
+            "Review/Physical/L1-13/paired.json": "43753ff1b7ae2dbd66ebc2fc4314b3cd100ad58632b46d30c7c76edccd413e89",
+            "Review/Physical/L1-13/connected.json": "c07acdd90a4f2d42f5b3dbeee810d74193701939c5c27196069a7eaf2c8123e9",
+            "Review/Physical/L1-13/trial.json": "d20846fe28a22f438012f72d3dae10e0e154060cd695eee13a39667089c84e0a",
+            "Review/Physical/L1-13/suite.log": "19d897c7cf99c8fe3cda2232e6257937e229983ea90abac071abe7759e7c4e42",
+            "Review/Physical/L1-13/field.log": "d32c509396632a3ba274b0954cb2936bb722b9c3f96a642665bc971c1504bc34",
+            "Review/Physical/L1-13/pileup.jpg": "af238bc95131fa5b55d0780f446db9475d7cf85637be5ef6150aa3246cb1e9f6",
+            "Review/Physical/L1-13/SmoothedCloseColour.jpg": "86de55f29b169038b424cec3fac60e345004c22ed8006b6ff2970b6634592afb",
+            "Review/Physical/L1-13/shared.log": "b31466bbd9dc114b51a22220142b6a15f92186e480dc7407e638dd1e22f08384",
+            "Review/Physical/L1-13/recheck.log": "55c9729c0bb0b50c644a63aaa80da91cdef088197d3130df88cf19f222148c64",
+            "Review/Physical/L1-13/olive-native.log": "942a9a2139f367a6499a9266eb1f3ccfae98ccbd73b5a8fa396710c4208a380d",
+            "Review/Physical/L1-13/inspections.json": "8ab13feaf9ae66c003d2e7ed1ce3341603efd7a12a259adabcd0c99c74d5479a",
+            "Review/Physical/L1-13/final-roll.log": "08b94bb9e5920dd294788af2e394e31e4b573f583d923bdb9ad4c239742c7b30",
+            "Review/Physical/L1-13/Roll-Scallop-source0.jpg": "93ff3e1cc2f6c7e336100fbd110d0c6f285eabbdf535e7d4ef0d81d3ee4d43ce",
+            "Review/Physical/L1-13/Notch-game0.jpg": "b94bcab9b390f78641b5073b7cff129c4a54573b62feec0d7c517c52d0ea2c96",
+            "Review/Physical/L1-13/preview.jpg": "1e41088a9e35a0ffb515f3277418da6dc64e8bc6639c5fd4796250a1e000a132",
+            "Review/Physical/L1-13/proof.log": "441b9ccfe2608bb5186b229030dd30083e107ff0cb1c50b369cf70c7a8342b00",
+            "Review/Physical/L1-13/final2.log": "f9bec45c29e446a560bc4082eeb9d5e93ca88d8dbf1387ddd0a6f6d78b869898",
+            "Review/Physical/L1-13/summary.log": "25bf76c3efc42a12453ae578ed4d9cac46b2c3e21da6310788ab673dcf6e352a",
+            "Review/Physical/L1-13/combined.json": "86e05d4cae7635ef0cc9a3014192cde3d28872e114ef59d4c5442263ae6549f4"
+          },
+          "majorOpen": false,
+          "comparison": "The supporting ribbon now reads through the stem clusters in the filtered distance view. The olive growth resolves into small cushions without a diagonal break. The sewn return covers the timber spar and keeps the printed notch open. Using the same fibre at both distances reduces the bright stripe from 0.721 to 0.369 against 0.392 near. It is still slightly darker. The near reed and canopy examples retain their uneven cut ends. The distant switch and high-angle loss remain review items.",
+          "remaining": "Retest the three ivy roots that vanish at the most oblique angle. Check distributed overdraw at Tenement 30, four awnings beside drains and oblique wet-bed margins. Verify the filtered switch in motion and in Skyrim.",
+          "measurement": "For 97 near and 85 distant leaf connections the revised cutout passes the standard filtered views. UV jumps on two moss beds are at most half a texel. All 60 awning plate centres reach a wall and the canopy retains five material groups and 1,488 distant triangles. The eight-ring binding saves 236,208 placed triangles across 25 tested keys."
+        }
+      ]
     },
     {
       "id": "L1-14",
@@ -931,7 +1496,7 @@
       "title": "Inspect glass, light fittings and hard fired stock",
       "area": "Glass and ceramic",
       "finding": "Several glazing and kiln surfaces still need dedicated close views.",
-      "next": "Review far roof switches and the four-light reflector under installed lighting. Recount visible lamps and windows per street, including the extra 11,394 lamp and 92,188 window triangles in the full placement sum.",
+      "next": "Check edge and flat-disc warnings at the eaves in motion, far roof switches and the reflector under installed lighting. Recount visible lamps, windows and roof costs street by street.",
       "accept": "All distinct profiles hold up under grey and finished inspection and in exported lighting.",
       "requires": [],
       "tested": true,
@@ -939,7 +1504,8 @@
         "Game lamp trial restored the turned foot after close comparison. The wall lamp now costs 1,764 near and 344 far with three batches.",
         "Lamp at 1,764 near and 344 far triangles after restoring its stepped finial. The foot projection overlaps the source by 97.89%. Game panes have 16 near and 12 far triangles per sheet.",
         "The paired open chimney cost fell from 990 to 864 triangles. The spout and its iron went from 7,670 to 2,665. The eave rolls use 18 mouth and six buried chords. The Pan2 game cut costs 9,088 ceramic triangles in two shapes.",
-        "Across ten splayed roof runs the revised overlapping lips reduce ceramic triangles from 144,573 to 130,314. All 3,652 lead samples stand 4.165–5.987 mm above glass and track the painted lattice within 0.355 mm. The 57 lamps and 522 window placements retain 203 and 4,456 shapes respectively."
+        "Across ten splayed roof runs the revised overlapping lips reduce ceramic triangles from 144,573 to 130,314. All 3,652 lead samples stand 4.165–5.987 mm above glass and track the painted lattice within 0.355 mm. The 57 lamps and 522 window placements retain 203 and 4,456 shapes respectively.",
+        "The five newly reviewed eave cameras show no inner roof sheet. Across 24 placements the bevel correction adds 0.63 percent near and removes 1,282 long-side normal jumps. Packed shoulder drift falls from 15.16 to 0.223 mm. Lamp buffers match in both profiles and levels. The independent six-room game example pairs 84 openings after excluding rolled quarry leads."
       ],
       "links": [
         {
@@ -969,13 +1535,21 @@
         {
           "label": "Comparison 6",
           "href": "L114Saddle.jpg"
+        },
+        {
+          "label": "Comparison 7",
+          "href": "L114HipBed.jpg"
+        },
+        {
+          "label": "Comparison 8",
+          "href": "L114CourtFascia.jpg"
         }
       ],
       "gates": [],
-      "reviewReceipt": "349028f3a99732bfc8a6ef41c4ed536b67af516d9706a4cd04724db97258df2b",
+      "reviewReceipt": "44861d98257c871ae74914ebd8669e993ec24f3a41c4dfa4b3187dfa7ae56182",
       "milestone": {
         "score": 90,
-        "reviewer": "Codex physical review 143",
+        "reviewer": "Codex physical review 150",
         "result": "stage readiness",
         "scope": "b46d21efdfd83f64f4fa683894feea5c9a413a12258b6c13aa291653c63f6831",
         "inputs": {
@@ -983,8 +1557,8 @@
           "src/quarries.py": "13c83de7f87ea0c478deac62dcdd7151f8e7338972a479347febc6753bf3393e",
           "src/light_stock.py": "adbbc3fdf427c6488e91513446b99d666dcfb3f8fbf0a8a648a71369cde035bf",
           "src/game_light.py": "94526ded93192c35b40d953a67f8c71f3b3d37bf2c3eb3951d0149edb9bd3a35",
-          "src/fittings.py": "8c174260b977ab874d179d48f22b870104b15c5a1fb37956715449beb7cb1d8a",
-          "src/roofing.py": "cffa83cf791640d7e40e2d5bb546dc38105ff197ece5f893fcadde13a1c57d35",
+          "src/fittings.py": "356b1ac4facf835ced86650a960f6a4ef3b3c3ec595862d9f5107de6af8e83fe",
+          "src/roofing.py": "03f1f0a9e97b70b5d326c87091d02b144b56458d36020bc00f58cd14863951d2",
           "src/returns.py": "584fb2551be03bce3e9a7deb7963e2b79c19ebfd8f78992a59e986cd8f105149"
         },
         "evidence": {
@@ -998,12 +1572,19 @@
           "Review/Physical/L1-14/glass_light.log": "7b8e7abe625569377ad40fd50dd63bdc38e404b79f9dee8802ac5d9911985625",
           "Review/Physical/L1-14/fine.log": "4c2e0cf93c3377399db002a0233b9ec5ad11b55d6cc7697e4d2095d2418d0f26",
           "Review/Physical/L1-14/fine-game.log": "7e37d3a24a796c1118791d1071e020208afe1efb5ea895566a3834aac4c50d08",
-          "Review/Physical/L1-14/cost.log": "e2f1f992a3db9d46157337233ee89ad6bd497dce18c92ec765901c6866245566"
+          "Review/Physical/L1-14/cost.log": "e2f1f992a3db9d46157337233ee89ad6bd497dce18c92ec765901c6866245566",
+          "Review/Physical/L1-14/HipBed.jpg": "5f5672040a8117fdd16a63af9197ae2c94470a6ee0892f4cb948ca20bd648bad",
+          "Review/Physical/L1-14/CourtFascia.jpg": "630f748394be01d9feb1b61471223c88915bc75fd95a80ecadb0fbc4c6782508",
+          "Review/Physical/L1-14/lamp150.json": "893358f261ec78e0c4f3b6c6fcc9797d9c511d936e1b6ee3c9e2dd7f2477a2d4",
+          "Review/Physical/L1-14/evidence.json": "8e33cc44a7858e5a2a50f3e07663286f217b3ca026abadfd267b55cbe8f733d0",
+          "Review/Physical/L1-14/cost.json": "526f65a2546f58629af1c31f93e55de0b085c6ad5d21ff33b224ad9656ddd32a",
+          "Review/Physical/L1-14/packed.log": "ef9c7b8c5fa737f2961873332e08d97e284efc63e3c41bca837e3851ce00bcb8",
+          "Review/Physical/L1-14/daylight.log": "88762af2a399e225b657f61bcbdf0dac79e29b7cd35e7061fae4b245f1a420ef"
         },
         "majorOpen": false,
-        "comparison": "The transverse beams across clay courses have given way to shadows under the narrower tapered lips. Rims retain a visible thickness against the sky. Light grazes the lead ridges and catches the bronze behind the lamp cap. The reflector still has some dark angles in the four-light variant.",
-        "remaining": "Review far roof switches and the four-light reflector under installed lighting. Recount visible lamps and windows per street, including the extra 11,394 lamp and 92,188 window triangles in the full placement sum.",
-        "measurement": "Across ten splayed roof runs the revised overlapping lips reduce ceramic triangles from 144,573 to 130,314. All 3,652 lead samples stand 4.165–5.987 mm above glass and track the painted lattice within 0.355 mm. The 57 lamps and 522 window placements retain 203 and 4,456 shapes respectively."
+        "comparison": "Roof underside courses take the light independently of the bracket. The concentrated diagonal streak across the return is gone in grey. Timber grain crosses the joint in the close DDS comparison. The roof underside false-colour view separately identifies concealed stock. Lamp, glass and ceramic appearance retain their earlier evidence.",
+        "remaining": "Check edge and flat-disc warnings at the eaves in motion, far roof switches and the reflector under installed lighting. Recount visible lamps, windows and roof costs street by street.",
+        "measurement": "The five newly reviewed eave cameras show no inner roof sheet. Across 24 placements the bevel correction adds 0.63 percent near and removes 1,282 long-side normal jumps. Packed shoulder drift falls from 15.16 to 0.223 mm. Lamp buffers match in both profiles and levels. The independent six-room game example pairs 84 openings after excluding rolled quarry leads."
       },
       "reviewHistory": [
         {
@@ -1033,6 +1614,76 @@
           "comparison": "The vessels have actual open cores and no invented tile joints. In the second pass the clay lip has lost most of the flat facets seen against the sky. A dark bar is still visible beneath some curved tiles.",
           "remaining": "Check remaining far eaves and diagonal lead. Examine the underside of the lamp reflector and the roof cost for the largest runs.",
           "measurement": "The paired open chimney cost fell from 990 to 864 triangles. The spout and its iron went from 7,670 to 2,665. The eave rolls use 18 mouth and six buried chords. The Pan2 game cut costs 9,088 ceramic triangles in two shapes."
+        },
+        {
+          "score": 90,
+          "reviewer": "Codex physical review 143",
+          "result": "stage readiness",
+          "scope": "b46d21efdfd83f64f4fa683894feea5c9a413a12258b6c13aa291653c63f6831",
+          "inputs": {
+            "src/fired_stock.py": "2361c5b36952f25da68938e4e61fdad4c871a9636adeabfecb3ed2476ba71a70",
+            "src/quarries.py": "13c83de7f87ea0c478deac62dcdd7151f8e7338972a479347febc6753bf3393e",
+            "src/light_stock.py": "adbbc3fdf427c6488e91513446b99d666dcfb3f8fbf0a8a648a71369cde035bf",
+            "src/game_light.py": "94526ded93192c35b40d953a67f8c71f3b3d37bf2c3eb3951d0149edb9bd3a35",
+            "src/fittings.py": "8c174260b977ab874d179d48f22b870104b15c5a1fb37956715449beb7cb1d8a",
+            "src/roofing.py": "cffa83cf791640d7e40e2d5bb546dc38105ff197ece5f893fcadde13a1c57d35",
+            "src/returns.py": "584fb2551be03bce3e9a7deb7963e2b79c19ebfd8f78992a59e986cd8f105149"
+          },
+          "evidence": {
+            "Review/Physical/L1-14/Glass.jpg": "3bed599be4c77b24fbcb787fb3fa9dc36a52a456ebb799f065e020bcaa334dde",
+            "Review/Physical/L1-14/Saddle.jpg": "fa3db702c12e70bfbbb3f4ae562c95e42dbafd2cffc7dd336692362211bbc6ef",
+            "Review/Physical/L1-14/ceramics.jpg": "df02971422dd72084c11a9549baaf05bc1c9068c103408d5ad9a47842d775230",
+            "Review/Physical/L1-14/Rim.jpg": "2738cb6a67cb52ea8fe9f89a74b84d7183ea90791cd0793c4166f09d5abaabfb",
+            "Review/Physical/L1-14/optical.log": "015fe0172154575afa23149f91ae1ac1ddd721a0f0f62abe8461ae1b3a6b1f1c",
+            "Review/Physical/L1-14/comparison.log": "74b0fd36048b07dba881a9013a691d7916319665e99eecc36b5f47e287c5907d",
+            "Review/Physical/L1-14/glasscheck.log": "ecac65fe561aae63a02e2d557cba29fabc3163e93ee55ee8fec406b6cb9615ef",
+            "Review/Physical/L1-14/glass_light.log": "7b8e7abe625569377ad40fd50dd63bdc38e404b79f9dee8802ac5d9911985625",
+            "Review/Physical/L1-14/fine.log": "4c2e0cf93c3377399db002a0233b9ec5ad11b55d6cc7697e4d2095d2418d0f26",
+            "Review/Physical/L1-14/fine-game.log": "7e37d3a24a796c1118791d1071e020208afe1efb5ea895566a3834aac4c50d08",
+            "Review/Physical/L1-14/cost.log": "e2f1f992a3db9d46157337233ee89ad6bd497dce18c92ec765901c6866245566"
+          },
+          "majorOpen": false,
+          "comparison": "The transverse beams across clay courses have given way to shadows under the narrower tapered lips. Rims retain a visible thickness against the sky. Light grazes the lead ridges and catches the bronze behind the lamp cap. The reflector still has some dark angles in the four-light variant.",
+          "remaining": "Review far roof switches and the four-light reflector under installed lighting. Recount visible lamps and windows per street, including the extra 11,394 lamp and 92,188 window triangles in the full placement sum.",
+          "measurement": "Across ten splayed roof runs the revised overlapping lips reduce ceramic triangles from 144,573 to 130,314. All 3,652 lead samples stand 4.165–5.987 mm above glass and track the painted lattice within 0.355 mm. The 57 lamps and 522 window placements retain 203 and 4,456 shapes respectively."
+        }
+      ],
+      "replays": [
+        {
+          "scope": "b46d21efdfd83f64f4fa683894feea5c9a413a12258b6c13aa291653c63f6831",
+          "reviewer": "Codex physical verification 146",
+          "result": "The awning edit in the shared fittings module leaves all near and distant wall lamp buffers byte-identical in source and game profiles.",
+          "original": "349028f3a99732bfc8a6ef41c4ed536b67af516d9706a4cd04724db97258df2b",
+          "inputs": {
+            "src/fittings.py": "744206df1b2de91d27bbfdebc622128c413dc236bcaa6ea2a95b6aacf0ae3d91"
+          },
+          "evidence": {
+            "Review/Physical/L1-14/lampReplay146.json": "373b4ed928aa491cb4f88caf809e21867e8bcf30872b32f3cc3dab54bb4366dd"
+          }
+        },
+        {
+          "scope": "b46d21efdfd83f64f4fa683894feea5c9a413a12258b6c13aa291653c63f6831",
+          "reviewer": "Codex physical verification 146",
+          "result": "The awning edit in the shared fittings module leaves all near and distant wall lamp buffers byte-identical in source and game profiles.",
+          "original": "349028f3a99732bfc8a6ef41c4ed536b67af516d9706a4cd04724db97258df2b",
+          "inputs": {
+            "src/fittings.py": "1dd1c169d39037302de29b51c5bbea7ce6434db80dc2163529472b22092e9e10"
+          },
+          "evidence": {
+            "Review/Physical/L1-14/lampReplay146.json": "373b4ed928aa491cb4f88caf809e21867e8bcf30872b32f3cc3dab54bb4366dd"
+          }
+        },
+        {
+          "scope": "b46d21efdfd83f64f4fa683894feea5c9a413a12258b6c13aa291653c63f6831",
+          "reviewer": "Codex physical verification 146",
+          "result": "The awning edit in the shared fittings module leaves all near and distant wall lamp buffers byte-identical in source and game profiles.",
+          "original": "349028f3a99732bfc8a6ef41c4ed536b67af516d9706a4cd04724db97258df2b",
+          "inputs": {
+            "src/fittings.py": "a65d960138a013382543baa15d836c2de181a6ea1d3f26477d529c48562029e0"
+          },
+          "evidence": {
+            "Review/Physical/L1-14/lampReplay146.json": "373b4ed928aa491cb4f88caf809e21867e8bcf30872b32f3cc3dab54bb4366dd"
+          }
         }
       ]
     },
@@ -1043,14 +1694,15 @@
       "title": "Erode weathered and broken stone",
       "area": "Ruins",
       "finding": "The plaza stump and broken archivolts still read as regular cuts.",
-      "next": "Inspect the broken arch end under a moving key and add exposed relief to the shared fracture if needed. Check the cellar bearing and stele foot on the changed grade.",
+      "next": "Reinspect changed stone finishes under wet light, revisit the buried end in the garden and apply the cellar bearing recipe to complete room assemblies during Level 2.",
       "accept": "No regular sawtooth breaks, accidental holes or false contact shadows in ruins and cellar feet.",
       "requires": [],
       "tested": true,
       "evidence": [
         "WhiteStone and LostCourt close views show regular broken profiles.",
         "Fissure charts reduced worst game stretch from 16.11 to 7.10 without changing positions or normals.",
-        "Narrow fractures remain backed in the reverse views. The thinnest measured bearing is 26 mm. Some broad broken faces still read as flat in grey light."
+        "Narrow fractures remain backed in the reverse views. The thinnest measured bearing is 26 mm. Some broad broken faces still read as flat in grey light.",
+        "Twelve bearing sets across the 4, 6 and 8 arch stock retain at least 26 mm beneath the mouldings. The revised game cuts use 1,188, 1,463 and 1,706 triangles. The last normal sharing pass saves 226–275 indexed vertices per arch and keeps each vertex normal within 36° of its face."
       ],
       "links": [
         {
@@ -1060,9 +1712,73 @@
         {
           "label": "Material register",
           "href": "materials.html"
+        },
+        {
+          "label": "Comparison 1",
+          "href": "L115ruin142.jpg"
+        },
+        {
+          "label": "Comparison 2",
+          "href": "L115vault139.jpg"
+        },
+        {
+          "label": "Comparison 3",
+          "href": "L115Grey.jpg"
+        },
+        {
+          "label": "Comparison 4",
+          "href": "L115Stone.jpg"
+        },
+        {
+          "label": "Comparison 5",
+          "href": "L115Gardens.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "score": 90,
+        "reviewer": "Codex physical review 146",
+        "result": "stage readiness",
+        "scope": "388a6fd41e77ab266154cd7a765062572a086fce079b7d5fd9642944444720e2",
+        "inputs": {
+          "src/landmarks.py": "3263ab9a8cff5a10fa04cfff363cb3259c70eb92b03e95fcbde2560aec5481fd",
+          "src/fracture.py": "29d72b2bd0fa1a981d32e14aa06bda33e4f01d28f2a87fb3dbe8e831370a1436",
+          "src/twyllbek.py": "b4926a6d39b6bf524d6150af06f9b5e9df5fcbf7923158a12cacfd73d34d3f66",
+          "src/bearing_stock.py": "ce5a8a8228e138fea5236a3a8c5e5bbaf407f64b26b874be09c98ec761cf7213",
+          "plans/soil-beds.json": "356328ebefe71cbb7606160921b331094b77f720e56069cb05b64d3b867b59fc"
+        },
+        "evidence": {
+          "Review/Physical/L1-15/ruin142.jpg": "e980e73f11b31b29961021dd8872e37067a46432ac11f22bb683c957ebffac05",
+          "Review/Physical/L1-15/vault139.jpg": "69be76ecb6fa386f77d3e4e66b2809623309ee6c33fdcef246323a832514bdda",
+          "Review/Physical/L1-15/Grey.jpg": "da11d796720753bba32baf6e54fbc3ca0d1f9be31e92e7adfa5f35397f533f3a",
+          "Review/Physical/L1-15/Stone.jpg": "d1850fa42bb97502fddf155917e7fd7f25b71e2e721d716c6ee39c45574478ec",
+          "Review/Physical/L1-15/Gardens.jpg": "559e2c8262159bc3f9ea47df95ff20d722973eb61c84e8887fb72e2901df1a61",
+          "Review/Physical/L1-15/latest.log": "673b7075d320b836e205dcb7941ea88c013f2bb1d614405e5074f5601abe6d87",
+          "Review/Physical/L1-15/v2.log": "1d9e56a46b4cef9fcc6e9be2a3929d748711d38056cb1f2e592be722494ba0a6",
+          "Review/Physical/L1-15/softstats.log": "0b5b73e2f86e6a56fecf0f8c1b16d684a03a54bc742ee2d988ac464a237c2a3d",
+          "Review/Physical/L1-15/final.log": "83628abd360652889dedd6a14d502ccfe98509269dd3181662e9339da13ff024",
+          "Review/Physical/L1-15/verified3.log": "9410a2c41798c591e8cb57b35a920a0edb25b2b5e78ca7a1e915f88be98b6fea"
+        },
+        "majorOpen": false,
+        "comparison": "The first broken profile still caught triangular slivers of light. The second distributes the bright rim over torn beds. A close, reverse and raking comparison retains the open cleft. The garden context view uses earlier normal splits. The cellar fixture has a filled shoulder above the abacus and recessed bearings. Existing rooms still require the matching kit installation.",
+        "remaining": "Reinspect changed stone finishes under wet light, revisit the buried end in the garden and apply the cellar bearing recipe to complete room assemblies during Level 2.",
+        "measurement": "Twelve bearing sets across the 4, 6 and 8 arch stock retain at least 26 mm beneath the mouldings. The revised game cuts use 1,188, 1,463 and 1,706 triangles. The last normal sharing pass saves 226–275 indexed vertices per arch and keeps each vertex normal within 36° of its face."
+      },
+      "reviewReceipt": "11646c3757d1c2909f8dc55f2f6b9208cfd5efc115272c486b4f1b4381657e83",
+      "replays": [
+        {
+          "scope": "388a6fd41e77ab266154cd7a765062572a086fce079b7d5fd9642944444720e2",
+          "reviewer": "Codex physical verification 147",
+          "result": "The moss rim correction leaves all 12 remnant arch cuts, their material groups, collision and sockets identical across near and far, source and game.",
+          "original": "11646c3757d1c2909f8dc55f2f6b9208cfd5efc115272c486b4f1b4381657e83",
+          "inputs": {
+            "src/twyllbek.py": "3a79a6a08305d5352b78909caff84d87b706f50058d80b6d95d14e299fc59df4"
+          },
+          "evidence": {
+            "Review/Physical/L1-15/arches.json": "90ad4a25bf7209d3b68e1991759b3daa8f10bd7dcaec048d1d049d61a8ca11d8"
+          }
+        }
+      ]
     },
     {
       "id": "L1-16",
@@ -1071,7 +1787,7 @@
       "title": "Complete physical evidence for all stock",
       "area": "Physical acceptance",
       "finding": "Geometry, material and visual evidence are separate. No family has final signoff.",
-      "next": "Bind stock and evidence to the same game build. Check shape visibility, light overlap, collision cost and texture residency independently.",
+      "next": "Check new flag course trials through the actual room cameras and revisit repeated contact edges. Measure deck spike and binding savings after refining the head silhouette.",
       "accept": "Every exposed construction variant has current evidence and each exception has a documented reason.",
       "requires": [
         "L1-01",
@@ -1093,7 +1809,9 @@
       ],
       "tested": true,
       "evidence": [
-        "The earlier SE exterior snapshot has 14,281 near shapes, 19,240,026 visual triangles, 109,884 collision triangles and 528 MiB of unique compressed mip chains."
+        "The earlier SE exterior snapshot has 14,281 near shapes, 19,240,026 visual triangles, 109,884 collision triangles and 528 MiB of unique compressed mip chains.",
+        "Packed ownership and visible surface locators now survive both detail profiles. Initial weighted game counts were 14,752,373 triangles and 16,481 material chunks outside, 5,978,664 and 3,982 in enclosed rooms. These are sums over placements.",
+        "Replaying both detail profiles across 1,168 jobs each. The placement scan found an 8.31 m single-triangle disc on a walking surface in the council rooms. A single triangle covered 87,730 of 480,000 camera pixels."
       ],
       "links": [
         {
@@ -1416,7 +2134,8 @@
       "evidence": [
         "50 representative meshes passed readback in build 133.",
         "Re-run the isolated SmithyShop NIF benchmark before combining lighting zones. Separate light tests per shape and account for per-cell shared DDS cost. A single merged mesh still has independent shape submissions. Never claim portal culling without testing the two sides.",
-        "The SmithyShop stress test on the 60,350-triangle export found 13 of 22 visible shapes with vertex contacts from over four lights at nine preview positions and a hypothetical 1.75 m radius. This is a stress fixture. Author game light states separately, then split only where it reduces verified conflicts."
+        "The SmithyShop stress test on the 60,350-triangle export found 13 of 22 visible shapes with vertex contacts from over four lights at nine preview positions and a hypothetical 1.75 m radius. This is a stress fixture. Author game light states separately, then split only where it reduces verified conflicts.",
+        "Use the verified bearing_stock core, pad and offset springer trial in the South Watch and Giovesse vaults. The existing room plans still need the adjusted kit cuts."
       ],
       "links": [
         {
@@ -1636,7 +2355,8 @@
       ],
       "tested": true,
       "evidence": [
-        "125 static ground fittings. Visibility checks on the revised drains remain open."
+        "125 static ground fittings. Visibility checks on the revised drains remain open.",
+        "Check Tenement 30 hanging vines for stacked cutouts. At a grazing angle, transparent overlap peaks at 21 layers after trimming. A test stagger of 1.2 m along the wall reduces it to 14. Check the backing and fit before adopting."
       ],
       "links": [
         {
@@ -1980,7 +2700,9 @@
         "L3-16"
       ],
       "tested": false,
-      "evidence": [],
+      "evidence": [
+        "The buried end of the fallen garden arch overlaps a sitting stone. Verify depth, clearance, contact and local shading in the full assembled view."
+      ],
       "links": [
         {
           "label": "Inspect in 3D",
@@ -2104,7 +2826,22 @@
         "remaining": "Repeat under oblique views and sustained camera movement, checking residency and the transition to the next mip.",
         "measurement": "Four real WebGL views. All 117 changed maps uploaded once and unchanged warm requests triggered zero extra uploads. Near warm and weathered oak reached 2048 on colour, normal and roughness."
       },
-      "reviewReceipt": "fa10bb31c6d798d3e4c0b576b5f2b20923e372ee190b8670bdb020b71ac22901"
+      "reviewReceipt": "fa10bb31c6d798d3e4c0b576b5f2b20923e372ee190b8670bdb020b71ac22901",
+      "replays": [
+        {
+          "scope": "3e4931878dbe7cfbce657ce37ace3e442ae0fee6b1442e9e92ec49126eeb0e02",
+          "reviewer": "Codex WebGL replay 146",
+          "result": "The four timber views kept their channel sizes. All 117 changed channels uploaded once and repeats triggered no new uploads. The close grey crop matched exactly and 35 of 39,040 pixels in the oak crop changed by a single code value.",
+          "original": "fa10bb31c6d798d3e4c0b576b5f2b20923e372ee190b8670bdb020b71ac22901",
+          "inputs": {
+            "atlas/texture-stream.js": "5be4b8b11f3052f7676083d1d722ddcd0e7708b038efc2feb5895d3377411892"
+          },
+          "evidence": {
+            "Review/Physical/L1-17/timber.json": "88a1010f6efe2c32f65d855400fbd1ab3e709d566cfa8d3aeaf86196893740b5",
+            "Review/Physical/L1-17/timber-check.log": "cb6849d2ad3971ce5af9ef6c496216dc29afa7f7002750f34f6d083e20394ab7"
+          }
+        }
+      ]
     },
     {
       "id": "L2-12",

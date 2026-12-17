@@ -1,0 +1,9 @@
+coverage 376000 dark pixels 1687 nearest second hit mm 331.5596
+positions mm [[-1.53114600e+04 -7.72760547e+03 -4.08173704e+00]
+ [-1.40062881e+04 -7.72284961e+03 -1.36691713e+00]
+ [-1.33733213e+04 -7.71383838e+03  8.38047266e-02]]
+dark triangle ids (array([2119, 2120, 2126], dtype=int32), array([ 298, 1383,    6]))
+(-14.14, -10.75, 0.884) dark mask unlit 1687 negative face 1383 shadow beyond face 304 shadow source (array([2120], dtype=int32), array([304])) dot NgL [-0.03213495 -0.03165713  0.53494143]
+(-14.14, -10.75, 2.54) dark mask unlit 0 negative face 0 shadow beyond face 0 shadow source (array([], dtype=int32), array([], dtype=int64)) dot NgL [0.35734975 0.3709783  0.82676351]
+(-14.14, -4.91, 0.89) dark mask unlit 0 negative face 0 shadow beyond face 0 shadow source (array([], dtype=int32), array([], dtype=int64)) dot NgL [0.02025154 0.57467258 0.58406186]
+nearby intersection counts at +/- 25mm (array([1]), array([1687]))

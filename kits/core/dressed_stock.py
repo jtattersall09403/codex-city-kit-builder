@@ -14,6 +14,53 @@ def eligible(m, w, d, h):
             and length >= max(.48, 2.12 * breadth, 3.25 * h))
 
 
+def _trim_cap(tracks,radius):
+    """Shorten game drip strips between eased beds, keeping the lip profile.
+
+    Preserve short strokes along both exposed shoulders. The recessed
+    land after the throat and the rear bevels can span farther when
+    their geometry and chart remain straight. Keep the three end
+    stations carrying the tangent walk, plus every break that moves the
+    cross-section or the developed chart beyond the chord tolerance.
+    """
+    if len(tracks)!=14:
+        return
+    # The 20 mm seed pitch is already sampled every fourth cut away
+    # from the ends. Leave room for station jitter, but do not combine
+    # adjacent strokes on the nose just because the local chord is flat.
+    for band,pitch in ((tracks[:5],.088),(tracks[5:6],.22),
+                       (tracks[6:10],.22),(tracks[10:],.088)):
+        stations=[row[0] for row in band[0]]
+        if len(stations)<7 or any([row[0] for row in c]!=stations for c in band[1:]):
+            continue
+        limit=min(.0014,.135*radius)
+        end=len(stations)-3
+        keep={0,1,2,end,end+1,end+2}
+        segments=[(2,end)]
+        while segments:
+            a,b=segments.pop()
+            if a+1>=b:continue
+            span=stations[b]-stations[a]
+            cut=None
+            worst=limit*limit
+            for i in range(a+1,b):
+                t=(stations[i]-stations[a])/span
+                for c in band:
+                    lo,mid,hi=c[a],c[i],c[b]
+                    movement=sum((v-u-t*(w-u))**2 for u,v,w in zip(lo[1],mid[1],hi[1]))
+                    chart=max(abs(mid[j]-lo[j]-t*(hi[j]-lo[j])) for j in (2,3))
+                    error=max(movement,.25*chart*chart)
+                    if error>worst:
+                        worst,cut=error,i
+            if cut is None:
+                if span<=pitch:continue
+                cut=(a+b)//2
+            keep.add(cut)
+            segments.extend(((a,cut),(cut,b)))
+        for c in band:
+            c[:]=[row for i,row in enumerate(c) if i in keep]
+
+
 def course(f, m, x, y, z, w, d, h, bevel, shift, *, drip=False, exposed=False):
     """A closed stringcourse. The local length can follow either plan axis.
 
@@ -224,6 +271,8 @@ def course(f, m, x, y, z, w, d, h, bevel, shift, *, drip=False, exposed=False):
                     along=sum(k*v for k,v in zip(tangent,delta))/width
                     advance=sqrt(max(0.,sum(v*v for v in delta)-along*along))
                     track[j]=(station,pos,left+along,right+along,t+direction*advance)
+    if lip:
+        _trim_cap(tracks,radius)
     # Triangulate each pair by its next station. Both neighbours refer
     # to the same points even across the texture seam.
     for i, right in enumerate(tracks):

@@ -92,6 +92,131 @@ def cut_profile(profile,m):
  result.append(points[-1])
  return result
 
+def spike_profile(profile):
+ """Short tapered iron fixings only. Keep both bearing planes and reject
+ straight pins, deep tapers, stepped shoulders and re-entrant profiles.
+ """
+ if len(profile) not in (2,3):return None
+ h=profile[-1][0]-profile[0][0]
+ peak=max(r for _,r in profile)
+ if (not .009<=h<=.035 or not .006<=peak<=.022 or min(r for _,r in profile)<.5*peak or
+     any(z1-z<.002 for (z,_),(z1,_) in zip(profile,profile[1:]))):return None
+ if len(profile)==2:
+  return profile if profile[0][1]>profile[1][1] else None
+ if not profile[0][1]<peak>profile[2][1]:return None
+ cut=cut_profile(profile,'iron')
+ if len(cut)!=5:return None
+ # Approximate the three-point round by the two tangent lines and
+ # their middle chord. Retain 55% of each tangent cut so the rolled
+ # shoulder remains inside the original corner on both sides.
+ def shoulder(p):
+  return tuple(.55*u+.45*v for u,v in zip(p,profile[1]))
+ return [cut[0],shoulder(cut[1]),shoulder(cut[3]),cut[-1]]
+
+def peened_spike(f,x,y,profile,n,phase):
+ """A broad rolled shoulder under a shallow hammer face. Use finer
+ stations at the visible lip than at the seat and top of the die.
+ """
+ X,Y,Z=f.org+f.R@[x,y,profile[0][0]]
+ seed=13.13*X-29.73*Y+17.68*Z
+ top,r=profile[-1];height=top-profile[0][0]
+ scale=min((.104 if len(profile)==2 else .145)*r,.131*height,.0026)
+ if len(profile)==2:
+  # Keep the taper straight up to the last hammer stroke.
+  R=r+scale*(profile[0][1]-r)/height
+  profile=[profile[0],(top-scale,R),(top,r-.68*scale)]
+ N=max(16,n)
+ skip=2 if n*2<=N and N%2==0 else 1
+ rings=[]
+ for j,(z,radius) in enumerate(profile):
+  row=[]
+  for i in range(N):
+   a=i*tau/N+phase
+   wave=.49*sin(3*a+seed)+.28*cos(5*a-2.31*seed)+.23*sin(7*a+.46*seed)
+   slope=cos(a+.81*seed)
+   dx=height*.009*wave
+   if not j:h,R=z,radius
+   elif j==len(profile)-1:
+    h=top-scale*(.274+.12*wave+.076*slope)
+    R=radius+scale*(.38*wave-.12*slope)
+   else:
+    h=z+scale*(.204*wave+.093*slope)
+    R=radius+dx
+   row.append((x+R*cos(a),y+R*sin(a),h))
+  rings.append(row)
+ tip=(x,y,top)
+ # Keep the butt hard. Roll the struck face through the change of slope.
+ rolled_normals(f,'iron',rings+[[tip]*N])
+ # Develop one continuous chart from impact to seat. A seam around
+ # the shoulder would cut straight through its broadest highlight.
+ outer=np.array(rings)
+ uv=outer[:,:,:2]-tip[:2]
+ lengths=np.linalg.norm(np.diff(outer,axis=0),axis=2)
+ reach=np.vstack([lengths,np.linalg.norm(outer[-1]-tip,axis=1)])[::-1].cumsum(0)[::-1]
+ uv*=((reach/np.linalg.norm(uv,axis=2))[:,:,None])
+ # Keep the die impression wholly inside one half-float repeat.
+ # Otherwise per-triangle recentering splits a smooth tangent fan.
+ def stripe(u):
+  return .5+float(np.copysign(max(.078,abs(u)),u))
+ shift=(stripe(.414*sin(seed*1.31)),stripe(.414*cos(seed*1.57)))
+ def face(*keys):
+  p=[rings[j][i%N] for j,i in keys]
+  f.face('iron',p,shift,[uv[j,i%N] for j,i in keys])
+ for i in range(0,N,skip):
+  h=i+skip
+  f.face('iron',[rings[0][h%N],rings[0][i],(x,y,profile[0][0])])
+  if skip==2:
+   face((0,i),(0,h),(1,i+1))
+   face((0,i),(1,i+1),(1,i))
+   face((0,h),(1,h),(1,i+1))
+  else:face((0,i),(0,h),(1,h),(1,i))
+  j=len(profile)-2
+  if skip==2:
+   face((j,i),(j,i+1),(j+1,i))
+   face((j,i+1),(j+1,h),(j+1,i))
+   face((j,i+1),(j,h),(j+1,h))
+  else:face((j,i),(j,h),(j+1,h),(j+1,i))
+  f.face('iron',[rings[-1][i],rings[-1][h%N],tip],shift,
+         [uv[-1,i],uv[-1,h%N],(0,0)])
+ for j in range(1,len(profile)-2):
+  for i in range(N):face((j,i),(j,i+1),(j+1,i+1),(j+1,i))
+
+
+def _binding_strips(f,profile,rings):
+ """Keep the seats and crest of a convex cord wrap at their original cuts.
+
+ Measure chord error in the axial section. Keep every other station at
+ minimum, with additional cuts near abrupt changes in slope. Develop the
+ unshortened surface first so the braid still meets the same points.
+ """
+ if len(profile)<7 or len(profile)!=len(rings):return False
+ z,r=zip(*profile)
+ if abs(r[-1]-r[0])>1.e-8 or min(r)<=0 or max(r)>1.25*r[0]:return False
+ if any(a>=b for a,b in zip(z,z[1:])):return False
+ slope=[(v-u)/(b-a) for a,b,u,v in zip(z,z[1:],r,r[1:])]
+ if any(a<b-1.e-8 for a,b in zip(slope,slope[1:])):return False
+ crest=max(r)
+ if crest<=r[0]:return False
+ error=min(.00055,.055*(crest-r[0]))
+ keep=[0]
+ for i in range(1,len(r)-1):
+  t=(z[i]-z[i-1])/(z[i+1]-z[i-1])
+  miss=r[i]-((1-t)*r[i-1]+t*r[i+1])
+  if i in (1,len(r)-2) or keep[-1]!=i-1 or r[i]==crest or miss>error:
+   keep.append(i)
+ keep.append(len(r)-1)
+ if len(keep)==len(r):return False
+ from development import panels
+ from itertools import repeat
+ def join(rows):
+  bands=rows.reshape(len(r)-1,-1,4,3)
+  bottom=bands[keep[:-1],:,:2]
+  top=bands[np.asarray(keep[1:])-1,:,2:]
+  return np.concatenate((bottom,top),axis=2).reshape(-1,4,3)
+ p,q=map(join,panels(rings))
+ f.faces['cord'].extend(zip(p@f.R.T+f.org,q,repeat((0,0))))
+ return True
+
 def turned(f,m,x,y,profile,n,phase):
  # Shared continuous UV development for a lathe, stone shaft or iron pin.
  profile=cut_profile(profile,m)
@@ -113,6 +238,7 @@ def turned(f,m,x,y,profile,n,phase):
   if hypot(row[0][0]-x,row[0][1]-y)<1.e-6:continue
   centre=(x,y,row[0][2])
   for i in range(n):f.face(m,[centre,row[i-1],row[i]][::s])
+ if m=='cord' and getattr(f,'profile','source')=='game' and _binding_strips(f,profile,rings):return
  f.loft(m,rings,cap=False)
 
 def curl_stations(path):

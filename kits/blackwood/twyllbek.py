@@ -547,7 +547,7 @@ def brake(f,x,y,z,seed):
   with f.at(x,y,z,i*2.4+rng.uniform(-.389,.612)):
    axis=[(R*(.31*t+.69*t*t),.044*sin(t*5),H*t*(1.69-1.09*t)) for t in np.linspace(0,1,12)]
    tendril(f,axis[:3] if cards else axis,.011,'moss')
-   if cards:frond(f,axis,.423,roll=.24*sin(4.12*i+R))
+   if cards:frond(f,axis,.26,roll=.24*sin(4.12*i+R))
    for j,P in enumerate(axis[2:]):
     for side in (-1,1):
      r=(1-j*.084)*rng.uniform(.134,.205);u=.039+.073*(j/10)
@@ -567,7 +567,8 @@ def soil(f,w,d,crack):
  # A stone-edged bed. At gaps the last course has slipped into the planting.
  cap=.211;N=32
  section=[(w+.084,d+.084,-.328),(w,d,cap-.109),(w-.174,d-.174,cap-.061)]
- f.loft('moss',[[(u*cos(i*tau/N),v*sin(i*tau/N),z+rng.uniform(-.023,.035)) for i in range(N)] for u,v,z in section])
+ from bedcap import fill
+ fill(f,'moss',[[(u*cos(i*tau/N),v*sin(i*tau/N),z+rng.uniform(-.023,.035)) for i in range(N)] for u,v,z in section],period=2.)
  count=round(pi*(w+d)/.544)
  for i in range(count):
   a=i*tau/count;b=(i+1)*tau/count

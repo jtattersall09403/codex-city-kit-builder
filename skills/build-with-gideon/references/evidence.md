@@ -1,0 +1,57 @@
+# Turn references into measurable decisions
+
+## Set the authority of each source
+
+Preserve the original images, captions, dimensions, crop transforms, text and provenance. Read local dossiers before searching for period, cultural and game references. Inspect the actual images. Record the specific construction choice each supports, its date or era and confidence. Keep a few independent angles back to check the reconstruction. Treat generated images as design studies. They cannot determine a polygon budget, prove history or verify the game.
+
+Use docs/references.md and tools/reference.py in the repository for local sources. If a reference is only visible in chat, use it directly, note approximate normalized boundaries and label unmeasured values. Never claim a pixel crop, file hash or automated comparison that could not be produced. Use a generated study for a missing angle and keep its identity separate. With only prose, turn distances, uses, neighbours, terrain and routes into explicit constraints. Draw at least a plan and two sections with a scale. Mark uncertain choices and reconcile the resulting scenes against the text.
+
+## Recover one physical place
+
+1. Split compass panels before subdividing. Exclude borders, captions, scale controls and overlays from measurements. Determine whether each name indicates the observer’s position or the direction of gaze. Test both hypotheses against landmarks, winding, stable neighbours, axial routes, slopes and water.
+2. On a north-up map with east-right and pixels increasing downward, use east = (x − x0) × widthMetres / widthPixels and north = (y0 − y) × depthMetres / heightPixels. Use the calibrated map bounds. Account for non-square pixels, crop, rotation and changed zoom. Fit rotation or a planar transform when needed. Hold back identified landmarks to report independent residuals in metres.
+3. Assign a stable ID to each major building, block, gate, way, watercourse, plaza and remote place. Mark roofs, courtyards, stair runs, ridges, walls, bridges, piers, islands, voids, ground layers and vegetation on structures. Count bays, openings, roof breaks, storeys, parapet steps and repeated details. Examine edges where one thing meets another. A gallery or key above an arch can disappear in a thumbnail.
+4. Make a conflict table with source, observation, relative authority, decision, reason, uncertainty and the camera or dimension that can falsify it. Choose one topology. Explain changes forced by circulation, credible structure or conflicting art. Keep distal locations fixed by the right map. Never average away a gate, relocate a district just to fit a lens, or count the same building twice.
+5. Fit perspective separately for each view. Solve eye, target, projection, focal length and horizon using shared control points. Overlay skyline, terrain breaklines, tower tops, building footprints, route centrelines and water edges. Compare projected heights, negative space, gaps between roofs, apparent density, street-wall continuity, landmarks and characteristic detail. Report pixel error with image size and world error with its conversion. Use an adult on the same depth plane and the project clearance gauge for scale. Test the walk in both directions.
+
+## Generate useful studies
+
+Use scripts/study_prompt.py bundled in the skill, or src/study_prompt.py in a prepared site. A study of an inhabited place includes one ordinary 1.83 m adult for scale. Use --empty where a person or working lights would misrepresent an abandoned space. Omit review aids and actors from delivered stock.
+
+~~~sh
+python src/study_prompt.py "35 mm view from a stone stair, 1.62 m eye, rain after dawn, imperial river warehouses built into a reused curtain, projecting timber floors, occupied corner above a gate, wet kerb and side drain"
+python src/study_prompt.py "28 mm view from the bottom of a trap stair, abandoned masonry, a split pier and pale light from a return passage" --empty
+~~~
+
+Use the exact opening “An in-game screenshot from a Skyrim mod,” and include “Generate it at the exact resolution and level of mesh detail and triangle poly count level that Skyrim SE uses”. Ask for a gameplay screenshot with the HUD hidden. Give location, construction period, building role, dimensions, surface history and viewing conditions. Specify visible supports, contacts, joinery, roughness, staining, drainage, pavements, fixed dressing and what must remain clear. Use relevant ESO or Skyrim imagery to check the result. Avoid framing all studies as hero shots. Include interiors, ordinary rear yards, transitions, market corners, underside, waterline and roofscape. Capture overcast daylight and low grazing light on the same model.
+
+## Compare the entire image
+
+Apply a 4 by 3 grid to every panel and every generated study. Inspect A1 to D3 in row order including sky, shadow, cut-off architecture and bare ground. Follow features crossing grid lines. Keep an overall pair for proportion. For each cell identify the feature first, then choose the clearest actual camera and its own rectangle. Overlap is allowed. An upper-right detail can appear at bottom left in another view. Find the exact installed subject. If obscured, move the camera, retain the original shot and repeat.
+
+Check the first-hit IDs and reverse-facing fraction before rendering. Sample a coarse 16 by 12 ray grid, then at least 40 by 30. Investigate occlusion within 0.4 m, especially over 14% near obstruction or 28% reverse faces. Use a dedicated station for small features. Save native render, lens, eye, target, light direction, build hash and material state. Compare grey geometry, native textured work, game export and the explorer under matched lighting. Include hard and soft light, day and night, and a moving highlight. Distinguish offline renders from runtime captures.
+
+Write matches.json with twelve unique assignments. This is one entry.
+
+~~~json
+{
+  "A1": {
+    "feature": "Shoulder pegs under the crown",
+    "image": "Review/Detail02/ReverseRail.png",
+    "rect": [0.58, 0.44, 0.27, 0.31],
+    "note": "The near peg is seated. The far peg exposes a bright gap. Width measured perpendicular to the shoulder in the full render.",
+    "defects": ["Close the far bearing and inspect the reverse."],
+    "missing": false,
+    "measurements": {"gapPixels": 3}
+  }
+}
+~~~
+
+Use left, top, width and height as fractions of each oriented camera from top left. Report pixels and physical dimensions separately. For genuine absence show the empty location and set missing true. For unavailable evidence set unavailable true, give the needed shot in note and omit image and rect. Both cases remain open. Supply a specific finding and defects list for every cell.
+
+~~~sh
+python src/correspondence.py study.png matches.json Review/Compare01
+python src/correspondence.py --verify Review/Compare01
+~~~
+
+Inspect pair.jpg, contact.jpg, each row in rows and all twelve enlarged pairs in grid. Read native tiles in reference and actual. Keep report.md, manifest.json, sources and files.sha256. The bundled grid-pairs.sh offers a quick alignment check. Use feature correspondence for judgement. Feed each discrepancy to the responsible generator, assembly or placement. Rerender matched lenses and compare before and after, including the adjacent return. Capture a second use and a held-back view before recording the review.

@@ -319,13 +319,56 @@ def terminal(f,stone,core,x,y,z,radius,thickness,depth,start,end,*,side,phase,ex
         head(f,stone,core,thickness,depth,(end-start)*c,phase=phase,exposure=exposure)
 
 
-def _shear(f,materials,w,d,lo,hi):
+def _shear(f,materials,w,d,lo,hi,*,rounded=False):
     """Record an oriented region on the broken surface above its intact bed."""
     if f.lod:return
     if not hasattr(f,'shears'):f.shears={}
+    box=(f.org+f.R@[0.,0.,.5*(hi+lo)],f.R.copy(),(w+.009,d+.009,.5*(hi-lo)))
     for mat in set(materials):
-        f.shears.setdefault(mat,[]).append((f.org+f.R@[0.,0.,.5*(hi+lo)],
-                                            f.R.copy(),(w+.009,d+.009,.5*(hi-lo))))
+        f.shears.setdefault(mat,[]).append(box+(True,) if rounded else box)
+
+
+def _worn_corners(v):
+    """Blend across chipped stone without turning an angular return inside out.
+
+    Index by exact corner position. Taper the contribution continuously with
+    the opening angle, and bound every result against the true facet normal.
+    """
+    import numpy as np
+    from tooling import identify
+    _,ids=identify(v)
+    p=v[:,:3].astype(float).reshape(-1,3,3)
+    a,b=(np.roll(p,i,axis=1)-p for i in (-1,1))
+    cross=np.cross(a,b).reshape(-1,3)
+    length=np.linalg.norm(cross,axis=1)
+    if not np.all(length>0):raise ValueError("Degenerate triangle at worn edge")
+    normal=cross/length[:,None]
+    angle=np.arctan2(length,(a*b).sum(2).ravel())
+    # Each row considers the corners welded at this vertex only.
+    count=np.bincount(ids)
+    begin=np.cumsum(count)-count
+    order=np.argsort(ids,kind='stable')
+    n=count[ids]
+    i=np.repeat(np.arange(len(v)),n)
+    j=order[begin[ids[i]]+np.arange(len(i))-np.repeat(np.cumsum(n)-n,n)]
+    dot=np.einsum('ij,ij->i',normal[i],normal[j])
+    u=np.clip((dot+.305)/.837,0,1)
+    weights=angle[j]*u*u*(3-2*u)
+    blended=np.zeros_like(normal)
+    np.add.at(blended,i,weights[:,None]*normal[j])
+    axial=np.einsum('ij,ij->i',normal,blended)
+    lateral=blended-normal*axial[:,None]
+    # Keep at least cos(36 degrees) of the geometric normal.
+    falloff=np.maximum(np.linalg.norm(lateral,axis=1)/.7265,.000001)
+    corrected=normal*np.maximum(axial,falloff)[:,None]+lateral
+    d=corrected/np.linalg.norm(corrected,axis=1)[:,None]
+    # A very small change in split normal creates a complete extra NIF
+    # vertex. Reuse a direction within three degrees at the same position
+    # when it stays inside the normal limit for this facet too.
+    keep=np.arange(len(d))
+    safe=(np.einsum('ij,ij->i',d[i],d[j])>=.99863)&(np.einsum('ij,ij->i',normal[i],d[j])>.809018)
+    np.minimum.at(keep,i[safe],j[safe])
+    v[:,3:6]=d[keep]
 
 
 def sharpen(mesh,regions):
@@ -339,8 +382,16 @@ def sharpen(mesh,regions):
         v=mesh[m]
         p=v[:,:3].reshape(-1,3,3).mean(1)
         mask=np.zeros(len(p),bool)
-        for centre,frame,half in cuts:
-            mask|=(np.abs((p-centre)@frame)<=half).all(axis=1)
+        worn=np.zeros(len(p),bool)
+        for box in cuts:
+            centre,frame,half=box[:3]
+            target=worn if len(box)>3 and box[3] else mask
+            target|=(np.abs((p-centre)@frame)<=half).all(axis=1)
+        if worn.any():
+            near=worn.repeat(3)
+            slab=v[near]
+            _worn_corners(slab)
+            v[near,3:6]=slab[:,3:6]
         if not mask.any():continue
         take=mask.repeat(3)
         slab=v[take]
@@ -458,7 +509,12 @@ def archivolt(f,m,x,y,z,r,t,depth,start,end,*,free=0,trim=False):
     h=depth*.5
     n=ceil(length/(.159 if game else .053))
     if game and trim and not free:n=1
-    if free:n=max(n,3 if game else 6)
+    if free and not game:n=max(n,6)
+    if game and free:
+        # Spend the low-angle arc budget on the exposed end planes.
+        # A 0.19 m chord deviates less than 2 mm at a 2.82 m radius.
+        step=min(.19,(.016*r)**.5)
+        n=max(3,ceil(length/step))
     # Position each bevel along the original cut. The wider damage on
     # the salient corner dwindles before reaching the bearing or return.
     cut=min(.147*t,.167*depth,.147*length,edge(m,.021,min(t,depth)))
@@ -468,14 +524,32 @@ def archivolt(f,m,x,y,z,r,t,depth,start,end,*,free=0,trim=False):
         k=u*S+v*C
         shelf=max(0.,min(1.,10*(g-.162*k+.22),6*(.511-g+.21*k),4*(.562-k)))
         bite=.148*max(0.,min(1.,6*(1.14-abs(u-.21)),6*(-v-.567)))
-        return .153-.082*g+.04*k+.079*tanh(17*(k-.23*g-.15))+.024*cos(g*7+k)+.135*shelf+bite
+        exposure=.153-.082*g+.04*k+.079*tanh(17*(k-.23*g-.15))+.024*cos(g*7+k)+.135*shelf+bite
+        if trim or not free:return exposure
+        # Two opened bedding planes visible in the torn core. Stagger the
+        # lip along the grain, thin the shallower plane at its ends and
+        # let weathering recede into the broken edge without a flat clamp.
+        p=v-.093*u-.043*sin(phase+3.1*u)
+        lip=.085*(.76+.24*cos(phase+4*u))*tanh(22*(p+.17))
+        ledge=.047*(.57+.43*cos(3.6*u))*tanh(23*(p+.552))
+        # Blend the torn core into the original rim.
+        band=max(0.,min(1.,(1.-max(abs(u),abs(v)))/.196))
+        shear=.085*tanh(27*(u-.334*v+.029))-.075*tanh(29*(u-.215*v+.396))
+        slip=.048*cos(phase-9.8*u+4.11*v)-.013*sin(22*u+1.42*v)
+        opening=.64*exposure+1.18*slip-.91*lip-1.05*ledge+.083*u+.48*shear
+        patch=.179+.148*tanh((opening-.161)/.148)
+        rim=.71*exposure+.083*u-.065*v+.053
+        return rim+band*(patch-rim)
     for j in range(n+1):
         q=j/n
         fade=((1-q) if free<0 else q) if free else 0.
         def corner(k):
             a=phase+1.626*k
             gouge=max(0.,cos(a+.8))**2*max(0.,1.-abs(q-.49-.139*sin(a))*3.68)
-            return min(.319*t,.319*depth,cut*(.861+.233*sin(a+8*q)+.19*cos(15*q+2*a)+1.762*gouge+.84*fade))
+            spall=0.
+            if free and not trim and k in (0,1):
+                spall=min(.08*t,.108*depth)*(.66+.31*cos(phase+2.17*k+q*9))*fade
+            return min(.319*t,.319*depth,spall+cut*(.861+.233*sin(a+8*q)+.19*cos(15*q+2*a)+1.762*gouge+.84*fade))
         d,e,g,k=map(corner,range(4))
         section=[(0,-h+d),(d,-h),(t-e,-h),(t,-h+e),
                  (t,h-g),(t-g,h),(k,h),(0,h-k)]
@@ -488,10 +562,16 @@ def archivolt(f,m,x,y,z,r,t,depth,start,end,*,free=0,trim=False):
                 if a%2:
                     b,c=section[(a+1)%8]
                     count=(2 if trim else 3) if game else (3 if trim else 5)
+                    if not trim and a in (3,7):count=4 if game else 7
                     for i in range(1,count):
                         s=i/count
                         pinch=.19+.42*fade+.61*max(0.,1.-abs(.49-q)*3.45)*max(0.,sin(3*a+s))
                         loss=cut*pinch*(.91+.71*sin(phase+q*6+9*s))
+                        if not trim and a in (3,7):
+                            # A broken arris exposes the flank below a chipped upper cheek.
+                            v1=(v+s*(c-v))/h
+                            edge_hit=max(0.,1.-abs(v1+.371-.065*sin(phase+8*q))*3.78)
+                            loss+=min(.071*t,.102*depth)*edge_hit*fade**1.7
                         if (trim and a==5) or (not trim and a==1):loss=min(.008,loss)
                         points.append((u+s*(b-u)+loss*((a==7)-(a==3)),
                                        v+s*(c-v)+loss*((a==1)-(a==5))))
@@ -524,18 +604,28 @@ def archivolt(f,m,x,y,z,r,t,depth,start,end,*,free=0,trim=False):
                 # the opened bedding plane. Keep a convex inner patch.
                 from scipy.spatial import Delaunay
                 inside=[]
+                def radius(u,v):
+                    return ((2*u/t-1)**6+(v/h)**6)**(1./6.)
+                reach=min(.775,.912*min(radius(u,v) for u,v in section))
                 for u,v in section:
-                    scale=.584/hypot(2*u/t-1,v/h)
+                    # A convex inset near the fractured edge shares all
+                    # boundary stations with the existing dressed cheeks.
+                    scale=reach/radius(u,v)
                     a,b=t*.5+(u-t*.5)*scale,v*scale
                     inside.append((point(a,b,-.012),(a,b)))
                 for i,p in enumerate(inside):
                     cap([last[i-1],last[i],p,inside[i-1]])
-                for g in (-.41,-.196,.045,.26,.441):
-                    for k in (-.295,.086,.229):
-                        k+=g*.23
-                        if hypot(g,k)>.526:continue
-                        a,b=t*.5*(1.+g*C+k*S),h*(k*C-g*S)
-                        inside.append((point(a,b,-.018),(a,b)))
+                # Sample the crown and both cheeks of each raised lip.
+                # The lower third remains sparse on both profiles.
+                cols=8 if game else 13
+                for col in range(cols):
+                    column=-.66+1.32*col/(cols-1)
+                    for row,horizon in enumerate((-.625,-.55,-.47,-.273,-.165,-.078,.168,.492)):
+                        u=column+.024*sin(phase+row*1.688+col*4.31)
+                        v=horizon+.093*u+.043*sin(phase+3.1*u)
+                        if u**6+v**6>=(.936*reach)**6:continue
+                        a,b=t*.5*(1.+u),h*v
+                        inside.append((point(a,b),(a,b)))
                 for tri in Delaunay([uv for _,uv in inside]).simplices:
                     cap([inside[q] for q in tri])
                 continue
@@ -563,4 +653,4 @@ def archivolt(f,m,x,y,z,r,t,depth,start,end,*,free=0,trim=False):
         axes=np.array([[cos(a),0,-sin(a)],[0,1,0],[sin(a),0,cos(a)]])
         with f.at(x+c*cos(a),y,z+c*sin(a),axes=axes):
             interval=(-.55*length,.011) if free>0 else (-.011,.55*length)
-            _shear(f,[m],t*.5,depth*.5,*interval)
+            _shear(f,[m],t*.5,depth*.5,*interval,rounded=True)

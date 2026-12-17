@@ -1,0 +1,15 @@
+test_tangent_drips (test_game_drip.ProjectingCap.test_tangent_drips) ... ok
+test_profiles_and_charts_bound_removed_stations (test_drip_game.DripGame.test_profiles_and_charts_bound_removed_stations) ... ok
+test_selective (test_drip_game.DripGame.test_selective) ... ok
+test_whole_game_caps (test_drip_game.DripGame.test_whole_game_caps) ... ok
+test_dressed_ledge (test_dressed_stock.DressedStock.test_dressed_ledge) ... ok
+test_exposed_lip_development (test_dressed_stock.DressedStock.test_exposed_lip_development) ... ok
+test_exposed_returns (test_dressed_stock.DressedStock.test_exposed_returns) ... ok
+test_selection (test_dressed_stock.DressedStock.test_selection) ... ok
+test_socket_pads (test_dressed_stock.DressedStock.test_socket_pads) ... ok
+test_weather_drip (test_dressed_stock.DressedStock.test_weather_drip) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 17.239s
+
+OK

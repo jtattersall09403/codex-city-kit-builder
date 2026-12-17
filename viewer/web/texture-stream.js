@@ -76,7 +76,9 @@ export function createTextureStream(renderer,materials,schedule,updateStatus,res
   const width=Math.min(entry.target,entry.native,renderer.capabilities.maxTextureSize);
   if(!width||lost||generation!==epoch||width===entry.width)return;
   const options={imageOrientation:'flipY',premultiplyAlpha:'none',colorSpaceConversion:'none'};
-  if(width<entry.native)Object.assign(options,{resizeWidth:width,resizeHeight:width,resizeQuality:'high'});
+  // Chromium's high-quality resize can undersample small motifs and normals.
+  // Medium filters the footprint before GPU mips. Native uploads stay untouched.
+  if(width<entry.native)Object.assign(options,{resizeWidth:width,resizeHeight:width,resizeQuality:'medium'});
   const bitmap=await createImageBitmap(blob,options);
   try{
    if(lost||generation!==epoch||width!==Math.min(entry.target,entry.native,renderer.capabilities.maxTextureSize))return;

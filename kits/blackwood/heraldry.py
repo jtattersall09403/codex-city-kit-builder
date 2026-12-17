@@ -30,7 +30,7 @@ def signboard(A,service_id='trader-general',x=0,y=0,z=3.327,yaw=0,board='shield'
  if board not in boards:raise ValueError('unknown board '+board)
  A(boards[board],x,y,z,yaw)
  A('Mark'+service[service_id],x,y,z,yaw)
-def shape(name):
+def shape(name,*,refine=False):
  import shapely as sh
  from shapely import affinity
  def disk(x,z,r):return sh.Point(x,z).buffer(r,quad_segs=6)
@@ -38,7 +38,7 @@ def shape(name):
  def slab(*pts):return sh.Polygon(pts)
  def ln(*pts,w=2.4):return sh.LineString(pts).buffer(w*.5,quad_segs=3)
  def arc(x,y,r,start,end,w=2.4):
-  return ln(*[(x+r*cos(a),y+r*sin(a)) for a in np.linspace(math.radians(start),math.radians(end),13)],w=w)
+  return ln(*[(x+r*cos(a),y+r*sin(a)) for a in np.linspace(math.radians(start),math.radians(end),max(13,1+round(abs(end-start)*.16)) if refine else 13)],w=w)
  def twin(p):return sh.union_all([p,affinity.scale(p,-1,1,origin=(0,0))])
  def leaf(x,y,a,w=3,h=10):
   p=slab((0,0),(-w,.4*h),(-w*.76,h*.67),(0,h),(w*.76,h*.67),(w,h*.4))
@@ -117,7 +117,7 @@ def boss(f,x,y,z,r,metal='bronze'):
    f.face(metal,tri,uv=[(u*1.12,v*1.12) for u,v,h in tri])
 def emblem(f,name):
  import shapely as sh
- design=shape(name)
+ design=shape(name,refine=not f.lod)
  if not f.lod:
   # Round the worked transitions with a corner-cutting subdivision. Tight tips keep a shorter shoulder.
   def roll(loop):
@@ -127,16 +127,46 @@ def emblem(f,name):
     t=np.minimum(.248,(2.11 if not i else 1.17)/np.maximum(.001,np.linalg.norm(b-a,axis=1)))[:,None]
     a=np.stack([a+t*(b-a),b-t*(b-a)],1).reshape(-1,2)
    return a
-  design=sh.union_all([sh.Polygon(roll(g.exterior),[roll(h) for h in g.interiors]).buffer(0).simplify(.091) for g in sh.get_parts(design)])
+  design=sh.union_all([sh.Polygon(roll(g.exterior),[roll(h) for h in g.interiors]).buffer(0).simplify(.039) for g in sh.get_parts(design)])
 
+  # Interrupt long casts on the rolled lip. The extra stations take the
+  # same doming and struck variation as the short returns.
+  def ease(loop):
+   p=np.asarray(loop.coords)[:-1]
+   prev=np.roll(p,1,axis=0)-p
+   nxt=np.roll(p,-1,axis=0)-p
+   a=np.linalg.norm(prev,axis=1);b=np.linalg.norm(nxt,axis=1)
+   corner=(a>1.1)&(b>1.1)&((prev*nxt).sum(axis=1)>-.4*a*b)
+   before=p+.45*prev/a[:,None]
+   after=p+.45*nxt/b[:,None]
+   return [q for i,v in enumerate(p) for q in ([before[i],.75*v+.125*(before[i]+after[i]),after[i]] if corner[i] else [v])]
+  design=sh.union_all([sh.Polygon(ease(pg.exterior),[ease(h) for h in pg.interiors]).buffer(0) for pg in sh.get_parts(design)])
+  design=sh.segmentize(design,4.9)
+  def struck(xy):
+   x,z=xy.T
+   return xy+np.stack((.084*np.sin(.65*x+.51*z),.069*np.sin(.61*x-.43*z)),axis=1)
+  design=sh.transform(design,struck)
  # Chased, slightly domed cast brass. Chamfer actual boundaries, including holes.
  def station(p,depth):
   x,z=p
   return x*.01,-depth-.0016*cos(.09*x)*cos(.09*z),z*.01
+ def cap(ring,depth):
+  # The boundary already has 49 mm stations. Split only interior spans.
+  # Adjacent faces reach the same midpoint independently.
+  if not f.lod:
+   edges=np.roll(ring,-1,axis=0)-ring
+   length=np.linalg.norm(edges,axis=1)
+   i=length.argmax()
+   if length[i]>6.35:
+    a,b,c=np.roll(ring,-i,axis=0)
+    mid=.5*(a+b)
+    cap(np.array([a,mid,c]),depth)
+    cap(np.array([mid,b,c]),depth)
+    return
+  f.face('bronze',[station(p,depth) for p in ring],uv=ring*.01)
  def face(pg,depth):
   for t in sh.get_parts(sh.constrained_delaunay_triangles(pg)):
-   ring=list(sh.orient_polygons(t).exterior.coords)[:3]
-   f.face('bronze',[station(p,depth) for p in ring],uv=[(x*.01,z*.01) for x,z in ring])
+   cap(np.asarray(sh.orient_polygons(t).exterior.coords)[:3],depth)
  with f.at(0,-.692,-.604,pi/2):
   for s in (0,pi):
    with f.at(a=s):
@@ -152,10 +182,20 @@ def emblem(f,name):
       n=e[:,::-1]*[1,-1];n/=np.maximum(1e-6,np.linalg.norm(n,axis=1)[:,None])
       avg=(n+np.roll(n,1,axis=0))*.5
       ring=pts[:-1];rim=ring+.43*avg
-      for i,b in enumerate(ring):
-       j=(i+1)%len(ring)
-       for a,h,l,c in [(rim,.057,.073,rim),(rim,.073,.078,ring+.326*avg),(ring+.326*avg,.078,.081,ring)]:
-        f.face('bronze',[station(a[i],h),station(a[j],h),station(c[j],l),station(c[i],l)])
+      # Carry the bronze grain along both bevels. One join on the
+      # return, independent from the registered broad face.
+      bands=[(rim,.057),(rim,.073),(ring+.24*avg,.07995),(ring,.081)]
+      from development import panels
+      quads,uv=panels([[station(pt,h) for pt in row] for row,h in bands])
+      # At a tight inside corner a single rolled chart may pinch the
+      # grain. Only there, go back to the natural plane of the metal.
+      cuts=[[0,1,2],[0,2,3]]
+      p=quads[:,cuts];u=uv[:,cuts,:2]
+      r=np.linalg.qr((p[:,:,1:]-p[:,:,:1]).swapaxes(-1,-2),mode='r')
+      scale=np.linalg.svd(np.linalg.pinv(r.swapaxes(-1,-2))@(u[:,:,1:]-u[:,:,:1]),compute_uv=False)
+      good=((scale[:,:,0]<1.22)&(scale[:,:,1]>.815)).all(1)
+      for panel,flat,ok in zip(quads,uv,good):
+       f.face('bronze',panel,uv=flat[:,:2] if ok else None)
     for x,z in [(-30,0),(30,0),(0,-34)]:
      boss(f,x*.01,-.064,z*.01,.0171)
 def topal_factor(f):

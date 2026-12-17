@@ -97,9 +97,16 @@ class Card(unittest.TestCase):
             pairs=close.faces['leafcards']
             self.assertEqual(len(pairs),tris)
             leads=[r for r in far.faces['leafcards'] if r[1][0,0]<.25]
-            self.assertEqual(len(leads),18 if key=='Ivy' else 10)
+            self.assertEqual(len(leads),48 if key=='Ivy' else 37)
             sprays=[r for r in far.faces['leafcards'] if r[1][0,0]>.5]
             centres=np.array([.5*(c[0]+c[1]) for c,_,_ in sprays])
+            # Every base has a stem. Only the wall ends are unpaired.
+            ends=np.array([[c[3],c[2]] for c,_,_ in leads])
+            starts=np.array([c[:2] for c,_,_ in leads])
+            error=np.linalg.norm(starts[:,None]-ends[None,:],axis=3).max(2).min(1)
+            self.assertEqual((error>1.e-7).sum(),18 if key=='Ivy' else 10)
+            for point in centres:
+                self.assertLess(np.min(np.linalg.norm(ends.mean(1)-point,axis=1)),1.e-7)
             for c,_,_ in leads:
                 endpoint=.5*(c[2]+c[3])
                 self.assertLess(np.min(np.linalg.norm(centres-endpoint,axis=1)),1.e-7)

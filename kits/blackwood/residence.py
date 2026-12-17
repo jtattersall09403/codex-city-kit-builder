@@ -279,7 +279,7 @@ def stone(f):
 def framework(f,p):
  B=f.box
  def lid(x,y,w,l,z):
-  B('flags',x,y,z-.109,w+.015,l+.013,.219,hit=True)
+  B('flags',x,y,z-.109,w+.015,l+.013,.219,hit=True,exposed=z<2*Z)
  def patch(x1,x2,y1,y2,z):lid((x1+x2)/2,(y1+y2)/2,x2-x1,y2-y1,z)
  for z in [0,Z,2*Z]:
   lid(0,0,35.182,9.584,z)

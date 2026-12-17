@@ -17,6 +17,17 @@ def composites(mm,shape):
     def size(*names):
         return lambda a: ({n:mm(a[n]) for n in names},None)
     return {
+        "substructure.found": ("immersed footing","stepped bearing","wall",
+            lambda a:(dict(kind=a["kind"],immersion=mm(a["immersion"]),
+                           water=mm(a["water"]),cover=mm(a["cover"])),None)),
+        'curtain_panel.infill': ('arched infill','staggered beds','wall',size('width','depth','base','top','opening','spring','lift')),
+        'quoin._cut': ('keyed upright','dressed bed','wall',size('w','d','h','b')),
+        'roofing._weatherbed': ('hip soffit','tapered lap','roof',size('width','slope','top','bed','thickness')),
+        'tower_masonry.pier': ('tower pier','bonded lifts','wall',
+            lambda a:(dict(width=mm(a['w']),depth=mm(a['d']),bevel=mm(a['b']),
+                           core=bool(a['core']),landing=mm(a['landing'])),mm(a['h']))),
+        'bedcap.fill': ('settled bed fill','continuous top chart','growth',
+            lambda a:(dict(rings=[shape(r) for r in a['rings']],period=mm(a['period']) if a['period'] else None),None)),
         'leafcards.sprig': ('creased leaf sprig','stem seat','growth',
             lambda a:(dict(width=mm(a['width']),paired=bool(a['pair']),
                            bow=round(float(a['bow']),6),knee=a['knee'] is not None,
@@ -58,6 +69,10 @@ def composites(mm,shape):
         'homestead.sprig': ('moss sprig','anchored stem','growth',size('size')),
         'weathering.silt_line': ('sediment bank','rolled toe','damp',
             lambda a:(dict(rows=4),mm(2*a['half_width']))),
+        'fibre_stock.woven_drop': ('woven drop','crossbar','wind',
+            lambda a:(dict(columns=2*a['half_count'],stations=[mm(v) for v in a['steps']],
+                           bands=[[mm(at),m] for at,m in a['bands']],depth=mm(a['depth']),
+                           section=shape([a['point'](v,t) for t in (0,1) for v in (-1.,0.,1.)])),None)),
         'fibre_stock.skin': ('sewn reed skin','returned selvage','canopy',
             lambda a:(dict(rows=len(a['rows']),columns=len(a['rows'][0]),
                            section=shape([p[0] for p in a['rows'][0]])),None)),

@@ -45,20 +45,23 @@ def digest(path):
     return h.hexdigest()
 
 
-def unpack(path,width):
+def unpack(path,width,code=b'DXT5'):
+    if code not in (b'DXT1',b'DXT5'):
+        raise ValueError('Expected DXT1 or DXT5')
+    stride=8 if code==b'DXT1' else 16
     if width<=0 or width&(width-1):
         raise ValueError(f'{path} requires square power-of-two sources')
     with path.open('rb') as f:
         head=bytearray(f.read(128))
-        if (len(head)!=128 or head[:8]!=b'DDS |\0\0\0' or head[84:88]!=b'DXT5'
+        if (len(head)!=128 or head[:8]!=b'DDS |\0\0\0' or head[84:88]!=code
                 or struct.unpack_from('<II8xI',head,12)!=(width,width,width.bit_length())):
-            raise ValueError(f'{path} requires matching dimensions and a complete DXT5 mip chain')
+            raise ValueError(f'{path} requires matching dimensions and a complete {code.decode()} mip chain')
         for level in range(width.bit_length()):
             w=width>>level
-            size=16*((w+3)//4)**2
+            size=stride*((w+3)//4)**2
             data=f.read(size)
             if len(data)!=size:
-                raise ValueError(f'{path} truncated BC3 block at mip {level}')
+                raise ValueError(f'{path} truncated {code.decode()} block at mip {level}')
             struct.pack_into('<III',head,12,w,w,size)
             struct.pack_into('<I',head,28,1)
             with Image.open(io.BytesIO(head+data)) as image:

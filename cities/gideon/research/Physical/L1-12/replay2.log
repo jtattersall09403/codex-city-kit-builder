@@ -1,0 +1,67 @@
+begin freestone
+freestone [2, 24, 0.886]
+freestone roughness [0.722 0.771 0.834]
+freestone_n 5592560
+freestone 2796344
+matched freestone 1.5101681296533709 {'width': 2048, 'before': {'rgb': 2.6706901138953607, 'linear': 0.01151881072730897, 'p95': 5}, 'after': {'rgb': 2.3330827022097047, 'linear': 0.009979633962518213, 'p95': 4}}
+begin ivory
+ivory [2, 24, 0.599]
+ivory roughness [0.722 0.771 0.834]
+ivory_n 5592560
+ivory 2796344
+matched ivory 1.53191841224801 {'width': 2048, 'before': {'rgb': 3.1309925732406247, 'linear': 0.01950516663736867, 'p95': 6}, 'after': {'rgb': 2.5914114555557313, 'linear': 0.015972204480532676, 'p95': 5}}
+begin basalt
+basalt [2, 24, 0.824]
+basalt roughness [0.609 0.666 0.76 ]
+basalt_n 5592560
+basalt 2796344
+matched basalt 1.3130363700499288 {'width': 2048, 'before': {'rgb': 2.3734040670444756, 'linear': 0.0049148690470705685, 'p95': 5}, 'after': {'rgb': 2.109627056368175, 'linear': 0.004404103493356001, 'p95': 4}}
+begin moss
+moss [2, 24, 1.276]
+moss roughness [0.861 0.909 0.948]
+moss_n 5592560
+moss 2796344
+matched moss 2.9393847891636233 {'width': 2048, 'before': {'rgb': 4.4037526766469055, 'linear': 0.009898237108390296, 'p95': 9}, 'after': {'rgb': 3.4152555614333355, 'linear': 0.007499625359751017, 'p95': 7}}
+begin leaf
+leaf [2, 24, 0.224]
+leaf roughness [0.569 0.651 0.725]
+leaf_n 5592560
+leaf 2796344
+matched leaf 1.5876054183120387 {'width': 2048, 'before': {'rgb': 2.4407258329186505, 'linear': 0.003387659657663947, 'p95': 5}, 'after': {'rgb': 2.333843232253877, 'linear': 0.0031782985747487074, 'p95': 5}}
+begin ashlar
+ashlar [2, 27, 2.226]
+ashlar roughness [0.765 0.806 0.906]
+ashlar_n 5592560
+ashlar 2796344
+matched ashlar 1.5923092382209236 {'width': 2048, 'before': {'rgb': 2.6823620290076557, 'linear': 0.009214473445563082, 'p95': 5}, 'after': {'rgb': 2.4465618415468144, 'linear': 0.008473040545356737, 'p95': 5}}
+begin flags
+flags [2, 27, 2.958]
+flags roughness [0.651 0.701 0.825]
+flags_n 5592560
+flags 2796344
+matched flags 1.67772954333923 {'width': 2048, 'before': {'rgb': 2.757655354490179, 'linear': 0.009686081608921746, 'p95': 5}, 'after': {'rgb': 2.462198892892946, 'linear': 0.008683028815629507, 'p95': 5}}
+begin madder
+madder [1, 21, 0.178]
+madder roughness [0.751 0.803 0.857]
+madder_n 5592560
+madder 2796344
+matched madder 1.8779100935150663 {'width': 2048, 'before': {'rgb': 3.3442976434798712, 'linear': 0.008018733094480736, 'p95': 7}, 'after': {'rgb': 2.281006125038728, 'linear': 0.004810746900048141, 'p95': 4}}
+begin shadow
+shadow [1, 21, 0.139]
+shadow roughness [0.937 0.945 0.954]
+shadow_n 5592560
+shadow 2796344
+matched shadow 0.8277515553012693 {'width': 2048, 'before': {'rgb': 3.2135291735603593, 'linear': 0.0018147731060341606, 'p95': 6}, 'after': {'rgb': 3.2135291735603593, 'linear': 0.0018147731060341606, 'p95': 6}}
+begin glaze
+glaze [1, 123, 0.168]
+glaze roughness [0.284 0.336 0.387]
+glaze_n 5592560
+glaze 2796344
+matched glaze 0.9968280553975133 {'width': 2048, 'before': {'rgb': 1.8537207792400867, 'linear': 0.0037896281273528346, 'p95': 4}, 'after': {'rgb': 1.852942444770918, 'linear': 0.0037874054147102373, 'p95': 4}}
+begin amber
+amber [1, 21, 0.227]
+amber roughness [0.374 0.424 0.474]
+amber_n 5592560
+amber 2796344
+matched amber 1.3521480284242122 {'width': 2048, 'before': {'rgb': 2.3641972051491824, 'linear': 0.014257212346363365, 'p95': 5}, 'after': {'rgb': 2.343702493821927, 'linear': 0.014086589416270928, 'p95': 5}}
+highest correlation 0.320960499414939 ['ashlar', 'flags']

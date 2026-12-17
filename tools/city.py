@@ -25,8 +25,9 @@ def prepare():
             if source.name in files:raise RuntimeError('source name collision '+source.name)
             files[source.name]=str(source.relative_to(ROOT))
             shutil.copyfile(source,OUT/'src'/source.name)
-    files['bc3_audit.py']='tools/bc3_audit.py'
-    shutil.copyfile(ROOT/files['bc3_audit.py'],OUT/'src/bc3_audit.py')
+    for name in ('bc3_audit.py','colour_audit.py'):
+        files[name]='tools/'+name
+        shutil.copyfile(ROOT/files[name],OUT/'src'/name)
     (OUT/'sources.json').write_text(json.dumps(files,indent=2))
     for src,dest in [('examples','plans'),('cities/gideon/research','Review'),('viewer/web','atlas')]:
         shutil.copytree(ROOT/src,OUT/dest,dirs_exist_ok=True)

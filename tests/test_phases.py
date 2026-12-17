@@ -13,6 +13,7 @@ class Phases(unittest.TestCase):
    d['items']=[next(r for r in d['items'] if r['level']==i) for i in (1,2,3)]
    def phase():return work.analyse(d,root)['phase']
    for r in d['items']:
+    for k in ("milestone","reviewReceipt","reviewHistory","replays"):r.pop(k,None)
     r.update(status='active',tested=True,requires=[],evidence=['test'])
    self.assertEqual(phase(),1)
    for i,r in enumerate(d['items']):

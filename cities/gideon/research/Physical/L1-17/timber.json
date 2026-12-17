@@ -1,0 +1,65 @@
+{
+  "source": "5be4b8b11f3052f7676083d1d722ddcd0e7708b038efc2feb5895d3377411892",
+  "rows": [
+    {
+      "label": "Shop",
+      "channels": 54,
+      "widths": {
+        "oak.webp": 512,
+        "oak_n.webp": 512,
+        "oak_r.webp": 512
+      },
+      "allocation": 180,
+      "uploads": 54,
+      "extra": 0,
+      "rms": 2.1388,
+      "changed": 4773,
+      "pixels": 5000
+    },
+    {
+      "label": "Oak",
+      "channels": 54,
+      "widths": {
+        "oak.webp": 2048,
+        "oak_n.webp": 2048,
+        "oak_r.webp": 2048
+      },
+      "allocation": 447,
+      "uploads": 41,
+      "extra": 0,
+      "rms": 0.0178,
+      "changed": 35,
+      "pixels": 39040
+    },
+    {
+      "label": "Grey",
+      "channels": 15,
+      "widths": {
+        "greyoak.webp": 2048,
+        "greyoak_n.webp": 2048,
+        "greyoak_r.webp": 2048
+      },
+      "allocation": 161,
+      "uploads": 13,
+      "extra": 0,
+      "rms": 0.0,
+      "changed": 0,
+      "pixels": 25920
+    },
+    {
+      "label": "GreyMiddle",
+      "channels": 15,
+      "widths": {
+        "greyoak.webp": 1024,
+        "greyoak_n.webp": 1024,
+        "greyoak_r.webp": 1024
+      },
+      "allocation": 53,
+      "uploads": 9,
+      "extra": 0,
+      "rms": 0.8747,
+      "changed": 10870,
+      "pixels": 12300
+    }
+  ]
+}

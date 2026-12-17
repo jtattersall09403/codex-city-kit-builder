@@ -74,7 +74,7 @@ def course(f,m,w=3.2,cut=False):
  for s in [-1,1]:
   a=.995 if cut else .003
   c=s*(w*.5+a)/2
-  f.box('splash',c,-.062,.191,w*.5-a,.193,.382,.009)
+  f.box('splash',c,-.062,.191,w*.5-a,.193,.382,.009,exposed=True)
   f.box('patina',c,-.052,.422,w*.5-a,.232,.081,.01)
 def select(key,i,j,side):
  if key in ('plasterlight','ochrelight','bricklight') and (i+side+j)%2:return key+'B'

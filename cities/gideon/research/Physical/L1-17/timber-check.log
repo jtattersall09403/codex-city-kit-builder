@@ -1,0 +1,12 @@
+recheck Shop 180 2 1 0 Counter({'fetch': 54, 'texStorage2D': 54, 'texSubImage2D': 54, 'generateMipmap': 54, 'upload': 54})
+[('basalt', 1193, 456.14), ('plaster', 3387, 456.14), ('brick', 1703, 608.87), ('oak', 5314, 341.72), ('cedar', 1549, 322.54), ('iron', 1592, 304.44), ('bronze', 532, 287.35), ('shadow', 159, 191.78), ('oldstone', 697, 608.87), ('splash', 1092, 812.75), ('patina', 767, 406.37), ('quarry', 241, 135.61), ('fired', 567, 181.02), ('smoked', 3522, 215.27), ('worn', 2132, 304.44), ('greyoak', 0, 0)]
+[('oak.webp', 512), ('oak_n.webp', 512), ('oak_r.webp', 512)]
+recheck Oak 447 1 1 0 Counter({'fetch': 41, 'texStorage2D': 41, 'texSubImage2D': 41, 'generateMipmap': 41, 'upload': 41})
+[('plaster', 6912, 2169.78), ('oak', 15496, 912.28), ('cedar', 1024, 1448.15), ('iron', 1074, 812.75), ('greyoak', 0, 0)]
+[('oak.webp', 2048), ('oak_n.webp', 2048), ('oak_r.webp', 2048)]
+recheck Grey 161 1 1 0 Counter({'fetch': 13, 'texStorage2D': 13, 'texSubImage2D': 13, 'generateMipmap': 13, 'upload': 13})
+[('oak', 0, 0), ('cord', 1900, 456.14), ('greyoak', 4147, 1024)]
+[('greyoak.webp', 2048), ('greyoak_n.webp', 2048), ('greyoak_r.webp', 2048)]
+recheck GreyMiddle 53 1 1 0 Counter({'fetch': 9, 'texStorage2D': 9, 'texSubImage2D': 9, 'generateMipmap': 9, 'upload': 9})
+[('oak', 0, 0), ('iron', 276, 483.26), ('cord', 565, 241.63), ('greyoak', 3060, 645.08)]
+[('greyoak.webp', 1024), ('greyoak_n.webp', 1024), ('greyoak_r.webp', 1024)]

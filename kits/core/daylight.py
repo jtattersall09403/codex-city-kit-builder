@@ -58,6 +58,17 @@ def components(points):
     for j in range(count):
         yield xyz[labels==j].astype(float)
 
+def lead_strip(xyz):
+    """Recognise the two five-point sections of a game quarry lead."""
+    # quarries._leads uses a 13 mm rolled strip. Its diagonal bounding
+    # box can span most of the window. Use distances in the cut itself,
+    # including a margin for the glass finish on either end.
+    if len(xyz)!=10:return False
+    distance=np.linalg.norm(xyz[:,None]-xyz,axis=2)
+    ends=distance[0]<.016
+    if ends.sum()!=5:return False
+    return all(.010<distance[group][:,group].max()<.016 for group in (ends,~ends))
+
 def plates(shapes):
     result={}
     for key,pieces in shapes.items():
@@ -66,6 +77,7 @@ def plates(shapes):
             for xyz in components(v):
                 low,high=xyz.min(0),xyz.max(0)
                 if np.sort(high-low)[1]<.084:continue
+                if m=='quarry' and lead_strip(xyz):continue
                 panes.append(dict(material=m,center=vector((low+high)/2),extent=vector(high-low)))
         if panes:result[key]=sorted(panes,key=lambda r:r['center'])
     return result

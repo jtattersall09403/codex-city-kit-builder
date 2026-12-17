@@ -65,6 +65,10 @@ def kerb_section(a):
 # arguments rather than absolute position or the phase of the weathering.
 # Each callback returns the nominal profile and an optional cutting length.
 RULES = {
+    'lining._course': (
+        'barrel lining','continuous masonry','soffit',
+        lambda a:(dict(shape(a['outline']),depth=mm(a['depth']),
+                       start=a['start'],finish=a['finish']),mm(a['depth']))),
     'footway.flag': (
         'worn flag','mortar joint','foot and wheel traffic',
         lambda a: (dict(depth=mm(a['depth']),breadth=mm(a['d']),

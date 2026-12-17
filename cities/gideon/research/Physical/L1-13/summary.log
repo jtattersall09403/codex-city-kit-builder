@@ -1,0 +1,12 @@
+Combined 236208 265728 501936
+[['Ropewalk', 71424, 71424, 62], ['Walk', 15548, 194304, 23]]
+7 and 8 normalized [{'faces': 1264405, 'features': 278300, 'longEdges': 23137, 'flatDiscs': 207, 'facetCandidates': 119328, 'degenerateFaces': 0, 'nonManifoldEdges': 0}, {'faces': 910074, 'features': 344147, 'longEdges': 23666, 'flatDiscs': 207, 'facetCandidates': 119549, 'degenerateFaces': 0, 'nonManifoldEdges': 0}] [{'faces': 1264405, 'features': 278300, 'longEdges': 23137, 'flatDiscs': 207, 'facetCandidates': 119328, 'degenerateFaces': 0, 'nonManifoldEdges': 0}, {'faces': 1028197, 'features': 331656, 'longEdges': 23595, 'flatDiscs': 207, 'facetCandidates': 119328, 'degenerateFaces': 0, 'nonManifoldEdges': 0}]
+0 shape 177
+1 shape 172
+0 shape 177
+1 shape 173
+Ropewalk 62 [9812, 7508] [2304, 1152] [5760, 4608]
+Walk 23 [25628, 16504] [15948, 7500] [3380, 2704]
+Trestle 9 [17382, 14342] [0, 0] [15200, 12160]
+PlaitCabin 1 [66668, 58116] [9373, 9373] [50156, 41604]
+EndTie 9 [5816, 4696] [0, 0] [5600, 4480]

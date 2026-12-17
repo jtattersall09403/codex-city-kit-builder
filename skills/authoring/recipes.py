@@ -1,195 +1,55 @@
-"""Regenerate both documents in full from survey and inventory. Existing recipes are never used as input."""
-import csv,json,os,pathlib
+"""Compose both architecture skills from complete guides in a checkout or prepared site."""
 from pathlib import Path
-def write(name,desc,doc):
- txt=f"---\nname: {name}\ndescription: {desc}\n---\n\n"+doc.strip()+'\n'
- assert len(txt.split())>570 and 'TODO' not in txt and txt.count('~~~')%2==0
- p=Path('skills')/name/'SKILL.md'
- p.parent.mkdir(exist_ok=True,parents=True)
- script=p.parent/'scripts/grid-pairs.sh';script.parent.mkdir(exist_ok=True)
- tmp=script.with_suffix('.new');tmp.write_bytes(Path('src/grid-pairs.sh').read_bytes());os.replace(tmp,script)
- prompt=script.parent/'study_prompt.py'
- tmp=prompt.with_suffix('.new');tmp.write_bytes(Path('src/study_prompt.py').read_bytes());os.replace(tmp,prompt)
- helper=script.parent/'correspondence.py'
- tmp=helper.with_suffix('.new');tmp.write_bytes(Path('src/correspondence.py').read_bytes());os.replace(tmp,helper)
- tmp=p.with_suffix('.new');tmp.write_text(txt);os.replace(tmp,p)
- assert p.read_text()==txt
- print(name,len(txt.split()))
-def recipes():
- data=json.load(open('atlas/city.json'))
- inv={r['key']:r for r in csv.DictReader(open('inventory.csv'))}
- assert 'Bank' in inv and 'Datum' not in inv
- count=len(data['layout'])
- general=Path('src/sequence.md').read_text()+'\n'+Path('src/field-notes.md').read_text()
- row=Path('src/row-recipe.md').read_text().replace('@EXAMPLE@',Path('plans/trades.json').read_text().strip())
- general+='\n'+Path('src/open-space.md').read_text()+'\n'+Path('src/urban.md').read_text()
- row+='\n'+Path('src/service-recipe.md').read_text()
- row+='\n'+Path('src/argonia-ground.md').read_text()
- row+="\n"+Path("src/settlement-recipe.md").read_text()
- general+="\n## Separate construction from site design\n\nKeep every material, snap plane, collision hull, cutback, end cap and attachment in local kit coordinates. Build assemblies by width, length, bay count, orientation, grade and purpose. Only the site plan should know place names, regional anchors or compass bearings. Ship a machine-readable catalogue with pivots, bounds, connectors, allowed fits, opening and interaction clearances, variants, costs and example recipes. Provide straight, bent and terminated layouts for linear parts. Decode all global transforms at import. Do not stretch a doorway, a tread, a timber section, an inscription, rope diameter or the player's route to fit a gap. Add a filler or change bay count. Test every family in a second settlement plan, with different counts, reversed or turned approaches, street widths, terrain, mooring side and district density. A replacement must not require editing its source mesh. Try removing one part at a time and keep it only when losing it removes a function, join, performance advantage or necessary silhouette. Repeat the full path and visual checks in independent arrangements.\n\n## Dress permanent structure\n\nUse player-height studies of each street type, landing, civic approach, residential walk, interior circulation and work area. On the paired grid record where fixtures attach, their function and fastener, worn footprint, shadow and clearance. On the quay distinguish cargo handling, tying off, passenger access and customs. Look for rub timbers, iron bands, capstans with pawls, ring bitts, a gauge, exposed windlass, hook block, tide stains and grates. Along streets derive drainage, bracket lamps, shop signs, rainwater outlets, awnings, shade, fixed stone seating and wall basins from function. Place each through a replaceable socket, allow empty bays, seed optional wear by stable local identity and check repeated arrangements along the whole walk. Reserve door landing, sightline and swept shoulder space first. Verify access in both directions after dressing. Exclude loose clutter. In interiors keep the same rule for attached elements and leave movable furnishings out.\n\nMake every usable storage container a separate closed mesh with local interaction point, its own collision, clear activation approach and separate Skyrim CONT base plus placed reference. Never weld it to a static building. Keep inventory, lock level, owner, sounds and respawn deliberate project choices. Test opening, closing, transfer, saving and reloading on the intended runtime. Separate actual portal leaves and hatch meshes for DOOR records. Check destination markers and return links independently.\n\n## Check layered navigation\n\nTest both the actual triangles and the intended collision geometry. Rotating narrow paired handrails across a voxel grid can disconnect a walk even with a clear centreline. For example, 1.81 m waterfront steps failed isolated rotations. A 2.31 m module with outer rail centres 2.30 m apart and a 2.39 m toe pad restored connectivity at five different approaches. Check visible bearing, sag, water clearance, mooring separation, ground below, discrete height change and the landward threshold in addition to route existence. Inspect any high platform for a credible way up. Score every entrance separately even on a shared house. Templates never confer placement approval.\n\n## Design the underground after measuring the access\n\nRead project lore, dungeon constraints, modder tutorials and open-world level design studies before designing rooms. Identify the location history, primary route, reveal, optional spaces, vertical connections, reconnections and a short exit. Graph the walk in both directions before fitting modular geometry. Place a readable entrance, an early view of a later destination and at least one shortcut recognisable from the far side. Avoid forced drops or one-way traps without a reliable exit. Use light, changes of construction and acoustic transitions for orientation. Break long views for room portals and test occlusion from either side. Inspect headroom above steps and landings, follower access, escape and reentry. Review all rooms, transitions, light sources and ceilings with the exact same evidence and release gate as exterior streets.\n"
- general+='\n## Make a second site without editing the first\n\nExpress site plans as named nodes with an east, north, elevation and yaw pose. Keep local kit recipes separate from those nodes. Allow reusable subplans with local transforms. Validate that a transformation applied to the root rotates the child position and orientation, preserves the ID and leaves opening sizes fixed. Reject missing parts, cyclic definitions, duplicate slots, nonfinite transforms, invisible roofs and repeated coincident placements. Build a second settlement in a fresh folder with new terrain, plot aspect ratios and rotated quays. Render it and read the regenerated meshes back after export. Publish transformation coverage and list untried parts. A transformation check is only evidence about coordinates. Still inspect all physical details and verify the player route.\n\nIn aerial views and at skyline distance evaluate material changes by roof clustering. Mix two-slope gables with hip roofs as appropriate to construction era. Keep wash and tile wear in world-scale units. Inspect soffits, cut tile ends, broken render exposing underlying brick, wet plinths and climbable stairs at close range. On civic hills derive a wall from the terrace boundary, truncate the earth under the exposed face, and verify that both bases and ramp cheeks bear continuously. Check each gallery has an accessible doorway and empty landing. Rerun the regional comparison when a study is shot from the wrong side. Keep the floor plan coherent across cameras.\n'
- general+="""
-## Verify the inspection camera
+import tempfile
 
-Before rendering, intersect a grid of camera rays with the full placed triangle mesh. Count the first hits on the actual placement IDs, central visibility, reverse faces and surfaces nearer than 40 cm. Start with 16 × 12 samples to compare candidate positions. Retest at 40 × 30. A street camera 10 m back may sit inside the opposite building. Move it into the public lane, adjust the lens to retain framing, and retest nearby bearings and clearances. Do not move the building to rescue a camera. Preserve the original direction for artwork comparisons. Flag near occlusion above 14 percent, back faces above 28 percent, missing targets, missed centres and little visible geometry. Change a blocked return to a view that shows how the piece is mounted. Check the actual images even when ray counts are good. Thin ropes, coloured highlights and local seams need larger magnification.
+SOURCE = Path(__file__).resolve().parent
+PREPARED = SOURCE.name == "src"
+ROOT = SOURCE.parent if PREPARED else SOURCE.parents[1]
+SCRIPTS = SOURCE if PREPARED else ROOT / "review"
+EXAMPLES = ROOT / ("plans" if PREPARED else "examples")
+OUTPUT = ROOT if PREPARED else ROOT / "work"
+GUIDES = ("evidence", "construction", "skyrim-se", "assemblies",
+          "interiors", "water", "site", "delivery")
+SKILLS = {
+    "derive-architecture-kit": ("derive", "Derive reusable modular architecture for a new culture from artwork, a map or a written brief. Use for physical stock, flexible kit design, settlement planning and Skyrim SE validation."),
+    "build-with-gideon": ("build", "Assemble and review buildings, interiors, streets, waterways and settlements with the Gideon kit. Use for measured layouts, functional fit, placement data and Skyrim SE handoff."),
+}
 
-## Detail ordinary frontages
 
-Make an independent ordinary dwelling in each culture, with the same approach distance and lens as a measured reference. In the first four crops check the roof return, bedding of tiles on the slope, dormer glazing, broken rhythm of tile lips and the eaves discharge. In the middle four check the corner fasteners, shutter hardware, diagonal leading, weather variation between bays, balcony doors, bracket bearings and undercuts. In the lowest four compare water stains, step nosings, worn pavement, drain outlet, curb and side view of the street. Inspect each bay at an oblique angle and from the landing. Change wear by shifting the surface sampling within a small set of variants while keeping mortar rows registered. Map wood with the grain running along beams. Use higher specular response on glass but test for conspicuous blue or luminous panes. Rain darkening should be concentrated at drip lines, horizontal ledges and splash courses. Reject uniform stripes.
+def package(name):
+    main, description = SKILLS[name]
+    def chapter(key):
+        return (SOURCE / f"guide-{key}.md").read_text(encoding="utf8").strip() + "\n"
+    header = f"---\nname: {name}\ndescription: {description}\n---\n\n"
+    files = {"SKILL.md": (header + chapter(main)).encode()}
+    for key in GUIDES:
+        files[f"references/{key}.md"] = chapter(key).encode()
+    for key in ("study_prompt.py", "grid-pairs.sh", "correspondence.py"):
+        files["scripts/" + key] = (SCRIPTS / key).read_bytes()
+    if main == "build":
+        files["references/trades.json"] = (EXAMPLES / "trades.json").read_bytes()
+    return files
 
-A balcony needs a real operable doorway, an independent load reference, two return guards, a supported floor and a safe arrival to stand and turn. Reserve the head and hand space before placing lamps, ivy or an awning. A hanging strand can block the visible route while the collision test passes. For each raised landing sample a 1.074 m crosswalk 0.94 m from the wall. Use the full local mesh at the actual angle. Require a bidirectional component with a reachable point within 0.38 m of every station. Prove that the actual matching interior exit returns here during the interior phase. Do not count that future exit as current travel.
 
-Check each street and deck segment separately after testing the entire route graph. Sample at intervals no longer than 19 cm, restrict the graph to spans within 1.17 m of the intended 3D path, require one strongly connected component at both ends and measure every station against it. Flag deviations at 68 cm and inspect smaller deviations. The full site and each registered project variant must both pass. On stone flights, cut terrain back, keep level seats at top and bottom, check bearing on the last tread and add cheek returns over exposed earth. Never paper over steps with a slope mesh.
-"""
- general+="\n"+Path("src/discipline.md").read_text()+"\n"+Path("src/craft-recipe.md").read_text()
- general+="\n"+Path("src/survey-recipe.md").read_text()+"\n"+Path("src/relief-recipe.md").read_text()
- general+="\n"+Path("src/refit-recipe.md").read_text()+"\n"+Path("src/correspondence-recipe.md").read_text()
- study="""Frame the full scene then inspect all 12 enlarged pairs for each direction in a four-column by three-row grid. Split the original sheet on its actual gutters. Name each cell by source, direction, column and row. Magnify threefold. Capture overlapping crops around features that straddle grid lines. Include arch crown, spring, soffit, supports, eaves, stair nosings, facade returns, jetty ends, thresholds and landings. Log source rectangle, subject, confidence, visible structure, measured discrepancy and a camera for retest. Where the binaries are unavailable, inspect visible attachments directly and label any traces as manually estimated. Never substitute a generated approximation for the original.
+def generate():
+    # Read every source and check for foreign content before publishing either guide.
+    packages = {ROOT / "skills" / name: package(name) for name in SKILLS}
+    for base, files in packages.items():
+        extra = {p.relative_to(base).as_posix() for p in base.rglob("*")
+                 if p.is_file() and "__pycache__" not in p.parts} - files.keys()
+        if extra:
+            raise ValueError(f"Resolve unexpected files in {base}: {sorted(extra)}")
+    for base, files in packages.items():
+        for key in sorted(files, key=lambda k: k == "SKILL.md"):
+            dst = base / key
+            dst.parent.mkdir(exist_ok=True, parents=True)
+            with tempfile.NamedTemporaryFile(dir=dst.parent, delete=False) as tmp:
+                tmp.write(files[key])
+            path = Path(tmp.name)
+            path.chmod(0o755 if key.endswith(".sh") else 0o644)
+            path.replace(dst)
+        print(base.name, len(files), "files")
 
-Generate independent engine-style studies for missing close views. Specify material history, lens, eye height, distances, opening sizes, weather and one adult 1.83 m tall on the same ground plane. Match each feature independently across all available real views. Keep figures and review gauges outside the assets. Measure projected ratios of height, separation, trim depth, void width, parapet and roof. Calibrate with the supplied map and a 128 × 64 Skyrim-unit gauge, since synthesized images can distort scale."""
- inspection="""Use diffuse cloudy light with a broad directional key, reflective rippled water and depth-dependent haze. Keep a neutral option to expose defects. Inspect plan, every compass panel, street, waterline and 2, 8 and 30 m views. Look for bright sky pinholes under supposed solid stone, repeated repairs, unsupported geometry, buried sills and changes of road pitch. Review sharpness at grazing angles. Rotate below and behind each join. Save every pass, record what failed and why, change the source rule, regenerate every affected asset and repeat the same cameras. Show the actual renders regularly. Never sign off on file existence, a single hero view or a passing point test."""
- inspection+="""
 
-## Inspect the whole settlement
-
-Build a register from actual placements. Include every house and hut, civic wing, side street, road segment, bridge, gate, wall turn, quay bay, hoist, landing, finger pier, residential boardwalk run and junction, individual vessel and matching interior. Require the same standard for each one as the principal gate. For every item retain a stable ID, dimensions, neighbours, purpose, source, camera positions, actual captures, crop findings, automatic tests and distinct review decision. A family test never approves a placement. Reject missed or obstructed subjects and repeat from a clear vantage. Track every reused piece back to these IDs so editing a common part reopens affected records. Check variation by walking adjacent repeats. Inspect seams at both ends, sides, back, underside, edge termination, damp transitions, beam bearings and distant silhouette. For different exposures, compare raw samples beside denoised frames. Use colour and normal auxiliary passes for CPU denoising to preserve surface structure.
-
-Maintain an append-only record for every subject and every view, with a table of required stations. Link every instance to its subjects and matching interiors. Include all four directions and plan views, full district sweeps and each regional crop. Track capture path and hash, camera, source, build revision, date, reviewer, actual inspection count, measured values, crop-by-crop observations, defects and retest history. Distinguish unseen, captured, unverified, stale, inspected, rework and pass. A file only records a capture. Only a genuine review can record scrutiny. Show the outstanding queue, even when nothing has passed. A change to geometry, material, camera, neighbour affecting visibility, light or export reopens dependent reviews. Retain prior failures. Do not infer signoff from a score, a sample, a repeated kit part or an unverified earlier render.
-
-Apply the highest standard to every view, exterior and interior. Require a reference, actual capture, matched pair, all twelve individual enlarged pairs with distinct observations, separate neutral light and contact views, player-scale dimensions, traversal and performance evidence, repeat inspection and a recorded decision. Evaluate scale, silhouette, relief, texture density, materials, supports, joints, purpose, navigation, lighting, variation and performance. Run the same ledger across rooms, stairs, ceilings, exits, ship cabins, underground spaces and return routes. Keep unfinished stages in the goal checks, even before their inventory exists. Release only if every required subject and station passes at the current revision and no open defects remain.
-
-Trace functional journeys from the public way to each threshold and from each district to all adjoining ones. Reserve turning and passing pockets before adding a hoist, planting or rope. Sweep an upright player capsule both ways down the centre and two separate lanes. At 70 units per metre use radius 32/70 m, height 128/70 m, step limit 32/70 m, sampling at most 8 cm apart. Check the actual walked surface, largest rise, support at seams and underside clearance through the complete turn. Test overhead spars, posts, hanging tackle, sills, pier heads, gangways, gates and landings against visible geometry as well as collision. Verify destinations, continuous floor support and full route connectivity across bridge joints and steep grades. Walk the same paths in game with followers. Document intentional barriers and open water. Resolve failures before placing dependent parts.
-
-Use a whole-site Recast test for every settlement. Transform east, north, elevation to east, elevation, minus north. Rasterize once with visible triangles and once with collision and terrain, using the project cell size, height, climb, slope and radius. Build multi-level spans, reject dry routes through open water, erode at the full actor radius, then compute bidirectional reachability from every main entrance. Test destination proximity in three dimensions. Save paths to each turn, door, public court, bridgehead, landing, vessel and return point. Name any deliberate disconnected island with its own arrival mode and landing, and test it from there. A successful graph can still contain inappropriate shortcuts or detours. Test public journeys with restricted areas such as fighting pits and private courts masked out. Test those destinations separately. Trace the approach from 300, 150, 60 and 20 m where available and from the threshold looking both ways. Compare roof spacing, contrasts, exposed slopes, road hierarchy, silhouette layers and far mesh retention in all four directions. Trace failures and excessive detours in plan, look for missing collision on visible road decks, compare each route to its intended street and verify both exposed and shaded views. Do not widen acceptance tolerances to erase a failure. Repeat after terrain registration and navmesh import.
-
-## Waterborne architecture
-
-Check project travel design, local cultural sources and game imagery before selecting hulls. Keep foreign trading, local fishing, tidal and visiting craft distinct. Measure depth at the full hull footprint, freeboard, traffic channel, gangway grade, rail breaks, line sag and landing space. Moor each craft fore and aft to structural fixings. Keep spars furled, ropes clear of pedestrian paths and rigging attached. Inspect stem, seams, transom, hardware, piles, deck edges, submerged transition and the view back from deck separately. Use the same measured and magnified loop as for buildings. Reserve enclosed cabin dimensions and exits in the exterior. Build unfurnished matched interiors on larger vessels during the interior phase."""
- write('derive-architecture-kit','Reconstruct an unfamiliar town from visual references and a map, derive minimal game architecture kits and verify a complete Skyrim SE settlement.',f"""
-# Derive a settlement from visual evidence
-
-## Reconstruct a single place
-
-Collect the approved views, map extents and image dimensions, time period, dossier revision, project scale and exclusions. Use a separate namespace and fresh survey. The built example lives in Gideon. Its code is a construction reference. Supply new origins, contours, programme, landmark facts, street graph, dimensions and material language for another city. Resolve disagreement by recording the source of each decision. A written brief from a different zoom can inform building functions without overriding the supplied plan scale or the painting's structures.
-
-{study}
-
-Compute east = (px − originX) × worldWidth / pixelWidth and north = (originY − py) × worldDepth / pixelHeight. Check at least two independent baselines. Hold back distributed landmarks and report their residuals. Resolve apparent reversals by matching visible landmark order. A viewer west of town looking east sees north at left. Test the same ordering in a second and third view. Trace shore, mud bars, tidal inlets, contour breaks, bridge abutments, irregular walls, gate axes, roof ridges, streets, alley mouths and entrances in separate layers. Restore hidden paths along both visible tangents. Mark uncertain estimates. Compare the projected result to the original underlay.
-
-Distinguish the public wharf, recessed water gates, warehouse gallery, low stair, projecting pier, navigable channel and residential island. Check each layer independently in plan and from water level. Do not count a residential boardwalk as the port. Build roads as graded paths through the actual returns and fit parcels to their tangents. Keep door landings, passing spaces and roof envelopes free. Model the crossfall, worn wheel paths, drains and consistent curbs. Change construction at junctions, plazas, landing stairs and alleys. Vary wear within a narrow value band to avoid chequered paving.
-
-{general}
-
-## Derive the smallest useful set
-
-Look up and inspect actual images of architecture by culture, period, use and construction. Keep sources and captions outside game assets. Separate original structure from conversion, later repair and environmental wear. Make a coverage table of load paths, openings, terminations, foundation, deck, stair, roof and junction needs. Use shared operators, sockets and material options. Rebuild after removing each candidate to test minimality. Count operators, baked meshes, variants and placements separately. Prove reuse with narrow and wide houses, L and U returns, roof valleys, an open court, ruin, waterfront turn and sloping street.
-
-Build a full-detail assembly for every tradition first. Test solid mass and shadow voids by tracing continuous bearings from roof through shafts and brackets to foundations. A blind recess needs a backing wall. Spring projecting arch stones from supports with actual overlap. Carve the key and jamb returns, model coping, drainage outlets, stepped courses, lintels, verge caps, tied reeds and exposed joints. Vary old stone, small repairs and chipped edges. Place water staining below drains and moss at wet lips. Anchor each hanging strand. Use solid materials on projecting blocks and coursed texture on runs. Check wood grain, mortar alignment, repeated pattern and silhouette.
-
-Use 2K repeat maps at 2 m for near work and justify larger maps from camera coverage. Generate diffuse, tangent normals, specular response and DDS mips. Normalize face bases after stretching, reject nonfinite data, collapsed UVs, duplicate planes and hidden triangles. Compare triangle density and material submissions with equivalent measured assets. Test the project's navigation envelope after fittings in both directions at every doorway, stair, edge and bridge.
-
-{inspection}
-
-Once a building footprint is stable, research many actual interior references by style, culture and room function. Generate independent studies and repeat the same detailed grid inspection in both sight directions. Deliver unfurnished rooms. Model millimetre bevels where contact, shadow or silhouette changes at arm’s length, especially stair nosings, door reveals, baseboards, joist ends, pegs and carved mouldings. Lighter tooling and grain should use scaled normal and specular maps. Use room occlusion, shared tiled materials and compact collision. Measure frame times with the target shaders, foliage, combat and actor load before claiming performance headroom. Build flexible room, turn, doorway, ceiling, gallery and stair kits, matched entrances, room plans, floor counts and window rhythms. Check reciprocal exits and each level with swept actor paths. Stage a clean portable build. Independently read back mesh, collision, textures, transforms, navmesh and LOD. Verify the interactive page and game integration. Disclose pending checks.
-""")
- write('build-with-gideon','Assemble and verify Blackwood buildings, port districts and layered ruins with the scratch-built Gideon kit.',f"""
-# Build with Gideon
-
-## Working copy
-
-In codex-city-kit-builder, read README.md and CLAUDE.md, then run python tools/city.py prepare. Work in work/Gideon for the commands below. Source changes belong in the repository modules listed in docs/layout.md. The working copy is regenerated. In a standalone work tree start in Gideon alongside scratch and the unmodified skyrim-argonia checkout named project. Read survey/plan.json, survey/views.json, Review/ledger.md and the project place dossier. Never load the previous Library kit. Use Python 3, oidn 0.2.1 for CPU renders (set RAW=1 for unfiltered samples), numpy, scipy, Pillow, Shapely 2.1+, Blender 4.3 and ImageMagick. Set PYTHONPATH=../scratch/pkgs:../project and OPENBLAS_NUM_THREADS=1 here. Keep the source separate from Data. The expected district has {count:,} placements across {len(inv)} inventory rows before edits. Use derive-architecture-kit for evidence, visual studies and new sites.
-
-{general}
-
-## Place shopfronts, public works and loading bays
-
-Use the independent local anchors in src/fittings.py. Attach frontage(A,bays,depth,levels,service,side,shade,lit,waste) to an outward facing wall. Fit one SpoutRun for every 3.4 m rise. Attach WallLamp, the selected board and Shade only where both mounting brackets bear on the wall. Test roofs and signs from the street in both directions. In dockbay(A,job,drain,fender) choose stairs, hoist, warp, bitt, gauge or a clear bay. Keep landings clear. Use customs(A) for the Dado and a removable Strongbox planning proxy. Reserve its location for a separate game CONT. Keep the slot stable when moving the desk. Match placed references to stock_container by project space and reference. Read docs/research/new-art/buildings-in-places.md before linking ownership or replacing a source reference. Validate position, activation cone and in-game transfer.
-
-Use raised=true in each ordinary house or row plot for a Stoop, with the origin at the house datum. Select a shop with waste=true to fit the rain shoe. This option expects the 359 mm raised section, so adjust the origin for each front. Match the two levels in src/footway.py, src/fittings.py and the ground overlay together. Use the StreetEdge, Boot and RiseMerge cameras.
-
-For roads fit the union of buffered linework once with src/lanes.py. Subtract bridge decks. Mesh kerbs, gutters and side paving at the shared grade. Cut the exported static into local groups near 24 m so a road spanning the map never depends on the cell containing its midpoint. Apply a continuous phase in plan to horizontal surfaces. Give each kerb its own UV frame, including the vertical edges. Use 2K wetness masks, smaller washed shoulder stones and larger setts with raised chipped rims. Compare wet versus diffuse light. Check for exposed earth between gutter and house, disconnected grates, repetition down long streets, headroom below davits, footings at the hill and straight cuts through intersections. Include the remote northern road on the detailed ground grid. Check the separate project-coordinate build as well as the original painting layout.
-
-## Compile another settlement
-
-Start with plans/crossing.json. Each JSON pose is east, north and up in metres with yaw in degrees about +Z. Internally kit transforms use radians. Name each piece, recipe or nested definition with its own id. Use children to anchor fixtures to a transformed parent. A house takes bays, levels, material names by floor, zero-based entry, blank wall indices, a chimney flag, dormer offsets and pairs of balcony bay and upper level. A hut takes count, width and porch selection. A quay takes an ordered list of 4.8 m jobs, drains and fender indices. The first bay is the pivot. A gate takes left and right segment counts. A repeat takes count and a local three-axis displacement in metres. A direct piece may use a positive scale vector. Keep door dimensions fixed. With no arguments src/compose.py writes survey/catalogue.json from actual geometry. Check bounds and sockets there.
-
-~~~sh
-python src/fit_test.py
-python src/compose.py plans/crossing.json ../scratch/second-site
-ASSEMBLY=../scratch/second-site/atlas VIEWS=Crossing PASS=CrossingA RES=1024 SPP=16 blender -b -t 4 --python-exit-code 1 -P src/render.py
-root=$PWD
-(cd ../scratch/second-site && PYTHONPATH="$root/../project:$root/../scratch/pkgs" python "$root/src/export.py")
-~~~
-
-Use a fresh path for every experiment. Bundle shared Data/textures with the generated Data/meshes. Survey placements are local draft records and need a project registration. Verify the new terrain grade, piece fit, dressing variation and collision surfaces independently. Inspect Review/refit.json for which modules remain untried.
-
-Use the additional constructors from src/commons.py and src/waterside.py through the same plan format. Choose a council with or without temple stairs, an odd-width forecourt, a seven-bay roofed portico or a shorter uncovered arcade, watercourt with zero to two benches, lookout, pit, shelter, an odd-width ruined keep or a garden ring with indexed breaks and openings. Select roof as hip or pitch. For a long frontage use several wings and inspect valleys. Use plans/locksmith.json and plans/locksmith-cameras.json to repeat an isolated housing comparison before walking the assembled streets.
-
-Use a bridge count along local Y with arched set to true for 6.4 m spans or false for 4 m. Supply local 3D start and end to flight, with lo and hi set to zero for level landings just outside the run. Use terrace points at constant elevation between steps. For boardwalk supply local 2D nodes at junction centres. Verify that all support piles and ties bear and adjacent boards meet. At water level use a berth with craft coaster, lighter or twin. Local +Y faces the pier. Rotate the complete group, including both ties. To moor on an existing pier set pier to false and supply two measured local anchors in stem then stern order. Use slip with craft Canoe or TailRaft for the inshore lodge steps. Inspect each orientation and docking side. Never place loose hulls.
-
-Use src/joinery.py for Casement, shutter irons, casing, glass and tile ends. Compare alternate wall keys with and without the B suffix. Fit GalleryBay 97 mm out from the wall and 41 mm below the upper datum. The Casement sits at +103 mm on the actual upper datum. Keep apron and leaf heights in sync. Check the balcony, its shadow, both side returns and the crosswalk using Review/direct-render.json and Review/direct-collision.json. Inspect the ray masks in Review/sight.json and log crop observations before signing a station.
-
-{row}
-
-## Snap and assemble
-
-Use metres, Z up, +X east, +Y north. Convert the supplied 600 m square map at pixel origin 663,542 with 600/1280 and 600/1259. Align the three map pins first. Use src/land.py for coast and grades. Height metres = 40 × value / 65535 − 12. Work in survey inputs and src/district.py. Preserve the southern gardens, northeast Giovesse, southeast watch, western stone quay and northwest reed settlement. Respect the walled painted city and its structure. Use supplementary dimensions where compatible.
-
-Use put(key,x,y,z,yaw,group,sx,sy,sz). Front is local −Y and yaw is counterclockwise radians. Use point(x,y,yaw,u,v) to transform sockets. Keep shape definitions in src/fabric.py operations, registration in src/build.py or the family's install function. Snap on design planes, never the bevels. Bake fitted spans for game export with corrected normals, UVs and collision.
-
-Use 3.2 × 3.4 m bays facing outward. Seat a Plinth below each grid square. Front wall face at Y=0, backing to +0.38. Choose brick, ochre, plaster or ashlar with entry, light or solid. Fit Leaf separately at Y=.103 for a 1.5 × 2.29 m entry. Place three front bays at −3.2, 0 and 3.2, side yaw ±π/2 and rear π. Match Hip by width and depth. For a 35.2 m U-shaped civic front use five Colonnade spans between two three-bay wings, a 4.08 m rise, Paired windows, Gable with carved pediment, three Dormer units, chimney shafts, stepped porch, framed stone Compass and Frieze. Place the raised entry on a proper landing. Use short planted ledges and separate long falls of ivy. Align study and render at both pediments and thresholds before comparing regional crops. Inspect Apron, Loggia, Order, Rail, Chimney and roof intersections. Leave room for the project's 128-unit-high radius-32 agent at 70 units/m after jambs and trim.
-
-Curtain spans 6.4 m. Place Throat on the centre of a straight approach and towers at ±7.27. Standard attaches 2.885 m out and 10.915 m up. Use the closed parapet, arch bearings, deep carved stone bands, shafts and keyed entablature. Check for sky under coping and gaps under small arches. Use Creeper on actual wet edges. Measure near triangles against {inv['Throat']['near']} for the full gate before edits. Check actual NIF submission costs separately.
-
-Build masonry Bank at 4.8 m intervals. Seat upper gallery columns on a continuous ArcadeSeat from the walked deck to their bases and inspect the silhouette below for floating feet. Use {inv['Bank']['count']} spans for this quay. Lead Landing from Z 2.61 to 1.01, connect to a Walk along local Y, include pier heads and davits, keep a navigable channel. Use harbour in src/port.py for island branches, the access paths and raised homes. Check pile depth and every door connection. Use the climate-specific Twyllbek, Shard, Keep, Stele, Pronaos, Arena and Saxhleel recipes in src/landmarks.py. Inspect old foundations under later Imperial masonry. Keep exterior and interior approval separate.
-
-For a converted manor attach cloister to the local entrance with the court extending along minus Y. The count determines both wings. Leave an 8 m half-width for the side rooms. Use fountain equal to −1 or 1 for either side. Do not drop arcades into solid wings. Keep a 2.4 m space between the inner wall and column axis. Separate the gallery roof, stop end, court paving, Petal inlay, relief capitals and Lily hangings. Check both side portals and reserve the street extension to the basin. Check Chapel, CloisterWalk, Lily, TempleRoof and Font. Freeze accepted site plots independently of random expression of the kit. A changed wing must never reroll streets or neighbouring roofs.
-
-Use src/relief.py to evaluate local fields as geometry is packed. Inspect the material family lookup, sampling and actual field attenuation. Distant meshes and Lane, Land, Water and Datum use separate construction paths. A field on sparse vertices cannot meet the close profile requirement. Check each untreated surface independently. Check every material and profile against the complete multiscale rule. Check spans between samples explicitly. At the finial inspect the profile across both broad faces of the slope as well as each lip. Use Finial, Lip and EndCheck. A dark radial split that disappears in grey comes from the map. Retune the width and depth of the crack separately from growth ring spacing in src/heartwood.py. Check the position and curvature of each ring in the mesh. Use src/carpenter.py and src/worked.py to inspect profiles, chamfer stops, stock axes, swept sections, end grain and bearing. In src/render.py pass CLAY=1 for the untextured run. Pair Newel, Joint, ReturnRail, Haunch and GalleryTenement27 with the exact same poses in finished lighting. Compare the left and right sockets, floor beam returns, underside and newel skirt. Test each change against the 128-unit agent. Use the projection in Review/Studies/Newel.png for the corner, Study House for the full elevation and the Cloister study for a walk under a gallery.
-
-## Expand a thatched hamlet
-
-Giovesse is abandoned and haunted. Keep the huts below it safe and inhabited. Use plans/gaol.json and the generated plan in Review/gaol-design.md. Reserve the exterior trapdoor as a separate load door into a multi-room undercroft. Use Review/underground.md as the research index. Respect Tavia’s story and keep the tower cell identifiable.
-
-Use src/hamlet.py and register_parts. Instantiate assemble(A, count=2, width=5.68, porched=True, vent=2). Local Y is the ridge line. Each extra 2.4 m bay adds a ReedFloor, two opposed ReedSide or ReedVent and a ReedGable length. The entrance lies at −1.2 × count. Use a 1.44 m porch floor with the carved HutPorch or choose the direct HutStep. Close the rear and triangular spaces, cap both ends with RidgeFork and leave a 0.72 m overhang. Fit widths with paired end fillers while keeping the door fixed. Repeat a short direct entrance, porch dwelling and long house on different grades. Check every rafter slope for wall penetration. Ground all step noses through the side views. Keep the wood grain along the beam, weave at readable scale, and the broad front band distinct from the one on water dwellings. Target contact bevels in the 6 to 21 mm range where the shape casts a visible edge. Provision real floor and window matches before creating interiors.
-
-## Raised walks and shipping
-
-Install src/estuary.py at the harbour. Set the trestle datum at 2.6 m and knots at 2.622 m. Keep grain parallel to each plank by rotating local V along its long edge. Map wicker, lozenge, drift, rush and cord separately. Overlap individual frayed reed bundles above a sealed roof. Centre the carved lintel over the actual Leaf. Use a low timber Turn at each branch, then trim each railed span back to its first supported post. Place RailCord only between two real anchors. Arrest the last span at EndTie on the landing. Inspect every lodge from its own boardwalk. Compare Lodge4 and Reed4 against Review/Studies/Lodge.png. Check the centre and both sides of every step, including the deck-to-stone transitions. Keep davits between landing axes with clear tracks through to the gates.
-
-Read story/lore/topics/material-culture.md, gideon.md and Review/boat-studies.txt. The estuary supports Nibenese shallow trading craft with furled sails. Keep reed district rafts and paddled canoes shallow, keel-free and unsailed. The twin-hull dwelling is a visiting design inferred from the Tide-Born. Keep Kothringi doubled-sail evidence separate. Do not add fast-travel behaviour. Mark projections from other regions and periods as interpretations. Require separate after-deck and cabin review.
-
-## Rebuild and inspect
-
-In a separate review copy use python src/build.py test for gate and gauge. This replaces atlas data. Render Study at 1024 × 768 then run python src/correspondence.py with the study, feature matches and a fresh output directory. Inspect all twelve pairs and the centred crown crop. Run the complete district build before handing off. Rebuild maps only when materials change.
-
-~~~sh
-python src/ancient.py
-python src/fibre.py
-python src/cobbles.py
-python src/exposure.py
-python src/glazier.py
-python src/heartwood.py
-python src/build.py
-python src/surveycams.py
-python src/craftcams.py
-python src/quality.py
-python src/support.py
-python src/berths.py
-python src/fit_test.py
-bash src/recast.sh
-python src/navigate.py
-python src/register_review.py
-python src/sight.py
-python src/scrutiny.py
-PASS=DistrictA RES=1024 SPP=24 SAVE=1 VIEWS=South,North,East,West,Plan,Street,Port,Waterline,Saxhleel,Court,Giovesse,Watch blender -b -t 4 --python-exit-code 1 -P src/render.py
-python src/goal.py
-~~~
-
-{inspection}
-
-Use Recast v1.6.0 in ../scratch/recast. Review both Review/nav-render.json and Review/nav-collision.json. Inspect Review/support.json for lane obstacles and underfoot gaps. Inventory every subject in Review/register.json. Run the renderer with CAMERAS=survey/checks.json and VIEWS set to its station keys. Correct occluded viewpoints, allow render.py to log each capture, then review actual frames, study crops and measured evidence. Pass an individual JSON event to python src/scrutiny.py record on standard input. Use observed and sufficient in src/scrutiny.py for exact required fields. The immutable Review/actions.jsonl records observations, open defects, tests and historical revisions. Read Review/scrutiny.csv and Review/scrutiny.json for present totals and per-view history. A legacy image with no revision needs a new capture. Never batch-approve. Rerun python src/scrutiny.py and python src/goal.py after recording. Missing records stay open.
-
-Run bash src/compile.sh with the pinned nifly checkout. With embreex 4.4.0.post1 available, run bash src/review.sh for a complete survey, then bash src/transfer.sh after making current DDS files. This runs the second independent construction at the registered mod anchors and validates both directories through src/publish.py before replacing the draft exports. Keep the coordinate sets separate. Run python src/dds.py after texture changes and python src/export.py with the project reader on PYTHONPATH. Verify each near and distant shape including orientation, path, radius, tangent frame, real collision and bounds. Read inventory.csv, Review/readback.csv, survey/district.json and atlas/city.json. Check every placed key and socket, geometry, UVs and collision against each route. Keep the explorer synchronized. As soon as the footprint is stable, inspect fresh interior evidence and generated close studies using the companion comparison loop. Build unfurnished matched rooms across the full range of uses, complete with reciprocal entrances. Model contact edges, sill and stair wear, reveals, structural joinery and distinct ceiling construction. Inspect surface relief at player scale. Test realistic performance with Community Shaders and headroom for combat. Stage in a fresh directory. Require independent readback and verified world anchor before integration. Keep outstanding criteria in Review/status.json.
-""")
-if __name__=='__main__':recipes()
+if __name__ == "__main__":
+    generate()

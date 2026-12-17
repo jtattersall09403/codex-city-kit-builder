@@ -253,15 +253,65 @@ def register(lib):
         lib['Pan'+str(d)]=lambda f,d=d:pan(f,d)
 
 
+def _weatherbed(f,width,slope,top,bed,thickness):
+    """A folded lower course, returning into the covered roof bed.
+    Keep the upper sheet continuous over the porch. Tuck the lower
+    board's back inside it, so neither return exposes a coplanar face.
+    """
+    from math import ceil
+    length=min(.84,slope*.46)
+    start=length-.049
+    def half(y):return .5*(width+(top-width)*(y/slope))
+    overlap=.011
+    outline=[(-half(start)-overlap,start),(half(start)+overlap,start),(top/2,slope)]
+    if top:outline.append((-top/2,slope))
+    f.loft('smoked',[[(x,y,z) for x,y in outline] for z in (bed-thickness,bed)])
+    cuts=max(3,ceil(width/.53))
+    rings=[]
+    for j in range(cuts+1):
+        t=2*j/cuts-1.
+        x=t*width*.5
+        tooth=.009+.0024*sin(x*7.18)+.0012*sin(x*18.84)
+        bow=.0028+.0022*cos(x*6.1)+.0015*sin(x*25.49)
+        root=bed-thickness
+        section=[(0.,root+tooth),(tooth,root),
+                 (length*.39,root-bow),(length,root+.009),
+                 (length,bed-.009),(0.,bed)]
+        rings.append([(t*half(y),y,z) for y,z in section])
+    # The two mitres change length along X. Develop the section only
+    # in the YZ plane so the tile scale stays constant across the soffit.
+    strips=f.faces['smoked']
+    base=len(strips)
+    f.loft('smoked',rings,wrap=False)
+    a=np.asarray(rings)
+    steps=np.linalg.norm((a-np.roll(a,1,axis=1))[:,:,1:],axis=2)
+    walk=np.cumsum(steps,axis=1)-steps[:,:1]
+    prev=np.roll(walk,1,axis=1)
+    walk[:,0]=prev[:,0]+steps[:,0]
+    uv=np.stack([prev[:-1],walk[:-1],walk[1:],prev[1:]],axis=2)
+    # Fabric.loft emits both caps, then the side quads in ring order.
+    for i,row in enumerate(uv.reshape(-1,4)):
+        _,local,_=strips[base+2+i]
+        local[:,1]=local[:,0]
+        local[:,0]=row
+        local[:,2]=0.
+
+
 def sheet(f,width,slope,*,top=None,bed=.031,thickness=.166,m='clay'):
     """A weather barrier and courses for a single pitched, shed or hip face."""
     top=width if top is None else top
     if not 0<=top<=width or thickness<=0 or min(width,slope)<=0:
         raise ValueError('Invalid face or sheathing dimensions')
-    outline=[(-width/2,0),(width/2,0),(top/2,slope)]
-    if top: outline.append((-top/2,slope))
-    f.loft(m if f.lod else 'smoked',
-           [[(x,y,z) for x,y in outline] for z in (bed-thickness,bed)])
+    # On pitched hip planes the lower skin is seen between the wall
+    # and fascia. Keep the long cuts under cover on the inboard section.
+    if (not f.lod and getattr(f,'profile','source')=='game' and top<width
+            and width>=1.6 and slope>=1.45 and thickness>=.08):
+        _weatherbed(f,width,slope,top,bed,thickness)
+    else:
+        outline=[(-width/2,0),(width/2,0),(top/2,slope)]
+        if top: outline.append((-top/2,slope))
+        f.loft(m if f.lod else 'smoked',
+               [[(x,y,z) for x,y in outline] for z in (bed-thickness,bed)])
     tiles(f,width,slope,bed=bed,top=top,dark=m=='umber')
 
 
@@ -292,7 +342,7 @@ def hip(f,w,d,z,h,ridge,m='clay'):
             L=hypot(run,h)
             with f.at(0,-depth/2,0,axes=np.array([[1,0,0],[0,run/L,-h/L],[0,h/L,run/L]])):
                 sheet(f,width,L,top=end,bed=0.,thickness=.142,m=m)
-            f.beam('oak',(-width/2,-depth/2,-.17),(width/2,-depth/2,-.17),.22,.18,.016)
+            f.beam('oak',(-width/2,-depth/2,-.17),(width/2,-depth/2,-.17),.22,.18,.016,exposed=True)
             seam(f,(-width/2,-depth/2,.062),(-end/2,-inset,h+.062))
             if not f.lod:
                 for i in range(int(width/.53)):

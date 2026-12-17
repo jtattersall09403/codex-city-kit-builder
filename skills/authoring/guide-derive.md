@@ -1,0 +1,65 @@
+# Derive an architecture kit for a new culture
+
+Start with an illustration, a map, a written brief or a combination. Produce a family of reusable building and interior generators, a settlement assembled from them and evidence that both work at player scale. The new culture supplies the construction methods and visual language. The reference implementation supplies tools and tested engineering approaches.
+
+## Establish the brief
+
+1. Record the client’s goals, game and renderer, period, geographic frame, camera reach, required places, exclusions, integration format and target machine. Separate fixed requirements from choices that may adapt. If the only input is prose, draw a dimensioned plan and generate independent views to test the interpretation.
+2. Open the project’s lore, place, service, settlement and gameplay records. Find real visual references for each tradition, time layer, construction method, building use and interior. Include ordinary homes, street edges, roofs, foundations, loading infrastructure and neglected places. Keep sources, dates, captions and the specific decisions they inform. Label extrapolation. Keep private references out of distributed assets.
+3. Preserve the source views and map. Use the [evidence procedure](references/evidence.md) to calibrate scale, reconcile conflicts and compare every part of each view. Infer the settlement’s topology, major works, silhouettes, proportions, street hierarchy and density of detail. Record which views support each decision. Use the authority of the map for location and the artwork for built form unless the brief changes that order.
+4. Create an independent namespace, origin, material registry, catalogue, task register and place graph. Build a table of occupants or builders by era, available materials, load path, openings, joints, roof drainage, adaptive reuse, decoration and characteristic damage. A river market built inside an older fortress may inherit stone piers, insert timber shopfronts, then gain fibre shutters and a tide line. Give the layers distinct owners. Do not assume this particular history elsewhere.
+5. List the smallest useful set of construction roles. Map every visible requirement and inferred hidden counterpart to an owner. Include ground, boats, interiors, crossings and transitions when called for. Record access and structural constraints before drawing the profiles. Dimensioned plans and test fixtures are useful from the start. Build the first visible asset with its intended construction, finish, wear, scale and game representation.
+
+The implementation lives in [City Kit Builder](https://github.com/jtattersall09403/codex-city-kit-builder). Read its README, docs/layout.md, docs/references.md and docs/new-settlement.md. From the checkout root, these commands exercise the reference intake with a written example.
+
+Use CPython 3.12 in a virtual environment. Install the pinned Python dependencies. The walking example also uses Git, Bash, a C++17 compiler (g++) and the project’s pinned Recast source. Set RECAST to an existing verified checkout for offline use.
+
+~~~sh
+python -m pip install -r requirements.txt
+python tools/reference.py --input examples/madderbank.md --output work/cloth-source
+python tools/reference.py --verify work/cloth-source
+~~~
+
+Replace the example with the new brief or annotated manifest. Measure the references and author the plan. The compiler accepts explicit geometry and placement data. Do not inherit the example’s dimensions, service symbols, street system, place names or review results by accident.
+
+## Work at three levels
+
+Keep one ordered register. Start each stage with separate parallel assignments when authorised. Give each agent a construction family or investigation, private outputs, shared coordinates, required measurements, visual comparisons and one regression to prevent recurrence. Keep one integrator. Refill free assignments with independent work from the active stage. Send the user useful stills from each lane regularly. Share the most informative failures as well as successful changes.
+
+**Advance only when every in-scope subject at the current level has an evidenced review of at least 90%.** A strong average cannot compensate for a missing family. A new defect goes to the lowest level that can prevent it everywhere. Preserve achieved milestones and recheck the actual affected outputs. Follow [review and handoff](references/delivery.md) throughout.
+
+### Level 1 · Physical materials and pieces
+
+Own the fabrication process, indoors and outdoors. Read [construction](references/construction.md) and [Skyrim SE delivery](references/skyrim-se.md) before implementing geometry. Build the shared tools for stock sections, bearings, profiles, joints, directional wear, geometric relief, native textures, coating and dirt. Make the proper finish automatic for a newly generated piece, including a small fixing or motif. Keep colour, weathering, staining and dirt separately controllable.
+
+Reject perfect planes, straight runs longer than a few centimetres, uniform curves, faceted highlights, random noise and generic bevels on exposed work. Keep hidden registration surfaces reliable. Put contact, silhouette, shadow and major losses in geometry. Bake subordinate relief from calibrated full-detail masters into 2K or 4K sources with appropriate game shading. Generate efficient near and distant representations, collision and material batches through the same code path. Verify actual compressed maps, exported meshes and lighting response before handing a family to kit authors.
+
+Inspect one of every distinct detail in grey, colour and raking light. Test multiple sizes, materials, finishes, orientations, wear states, returns, underside, repeats and distances. Test assemblies only as fixtures for the stock under examination. At 90% the next author can request a part by dimensions, material, fabrication, contact and exposure without writing mesh or shader corrections.
+
+### Level 2 · Flexible modular kits
+
+Read [assemblies](references/assemblies.md), [interiors](references/interiors.md) and, for a waterfront, [water and vessels](references/water.md). Define the dimensional grammar, pivots, faces, sockets, bearing and clearance envelopes, attachment choices, lengths and termination rules. Generate variants through parameters. Keep site coordinates and unique scenes outside kit constructors.
+
+Prove a small home, a long run, a corner, a multi-storey workplace and a constrained host junction appropriate to the new tradition. Include alternative elevations, mixed-era joins, occupied backs, working interiors and functional routes. For every specialised domain supply at least two meaningfully different examples. Remove or merge a part if doing so preserves all required fits, silhouette, variation, interaction and performance. Measure the result.
+
+Compile a second plan in an empty workspace. Change use, frontage, density, site dimensions, handedness, elevation and route layout. Exercise previously unseen combinations. In this implementation a small independent example can be compiled from the repository root.
+
+~~~sh
+python tools/city.py new-site --input examples/madderbank.json --reference work/cloth-source --output work/cloth --walk --interiors
+~~~
+
+Read the example’s limitations before extrapolating. Add missing operations to the kit and rerun both plans. At 90% a place author can build the required combinations by choosing recipes and writing site data.
+
+### Level 3 · The actual place
+
+Use [site authorship](references/site.md) and [review and handoff](references/delivery.md) to compile the whole settlement. Plan the entire occupied and open area together. Resolve the backs, streets, passages, water and terrain before freezing the frontage. Build all required exteriors and matched enclosed rooms. Give every alley, plot, crossing, hut, room, deck and fixed attachment an identity, purpose, designed surface, route and review obligation. Inspect the full working plan and all requested views against the original sources and independent studies. Test the player’s journey through the world in both directions.
+
+Keep the explorer, survey, stills and register tied to the build they describe. At 90% every site subject is credibly realised, the layout and required journeys work and any remaining issues are bounded and recorded.
+
+### Finish the last ten percent together
+
+Only now divide work across all three levels. Resolve the remaining defects at their owners, replay affected instances, check the second site and repeat the target-game tests. A release requires independent review of the exact delivered build. State what was measured, what was visually accepted and what remains unverified.
+
+## Preserve the method
+
+For each lesson, make the generator, fixture or build check enforce the corrected behaviour on future inputs. Rewrite the relevant skill and technical chapters as complete instructions whenever a method, requirement, failure rule or acceptance procedure changes. Rebuild both skill packages from their clean sources, verify their scripts, links and examples, and test the unfamiliar route with an agent who has no project history. Keep revision notes in version control.

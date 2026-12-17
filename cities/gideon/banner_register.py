@@ -46,6 +46,8 @@ class Rails(Fabric):
         super().__init__(key,1)
         self.recipes = {fn.__code__:fn for fn in
                         (sanctuary.standard,tribunal.seal,reedrooms.banner,rings.pennon)}
+        from fibre_stock import woven_drop
+        self.woven_drop = woven_drop.__code__
         self.panels = {}
 
     def skip(self,*args,**kwargs):
@@ -55,6 +57,11 @@ class Rails(Fabric):
 
     def face(self,material,points,*args,**kwargs):
         caller = sys._getframe(1)
+        witness = points[0]
+        if caller.f_code is self.woven_drop:
+            # The rail end is stable across every cloth tessellation.
+            witness = caller.f_locals['point'](-1.,0.)
+            caller = caller.f_back
         fn = self.recipes.get(caller.f_code)
         if not fn:
             return
@@ -73,7 +80,7 @@ class Rails(Fabric):
         key=(*map(float,self.org+self.R@local),a)
         if key not in self.panels:
             self.panels[key]=(kind,key,w,h,fn.__module__+'.'+fn.__name__,motif,material,
-                              (self.org+self.R@points[0]).tolist())
+                              (self.org+self.R@witness).tolist())
 
 
 def embedded(shell,operator):

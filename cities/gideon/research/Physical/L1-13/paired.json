@@ -1,0 +1,222 @@
+{
+ "Fern": [
+  {
+   "roots": 12,
+   "passing_any": 10,
+   "passing_all": 5,
+   "mip": [
+    2.866,
+    3.832,
+    8.437
+   ]
+  },
+  {
+   "roots": 12,
+   "passing_any": 12,
+   "passing_all": 12,
+   "mip": [
+    2.866,
+    3.832,
+    8.437
+   ]
+  }
+ ],
+ "FernBack": [
+  {
+   "roots": 12,
+   "passing_any": 11,
+   "passing_all": 8,
+   "mip": [
+    2.793,
+    3.13,
+    8.607
+   ]
+  },
+  {
+   "roots": 12,
+   "passing_any": 12,
+   "passing_all": 12,
+   "mip": [
+    2.793,
+    3.13,
+    8.607
+   ]
+  }
+ ],
+ "Ivy": [
+  {
+   "roots": 48,
+   "passing_any": 48,
+   "passing_all": 42,
+   "mip": [
+    1.766,
+    2.099,
+    6.888
+   ]
+  },
+  {
+   "roots": 48,
+   "passing_any": 48,
+   "passing_all": 48,
+   "mip": [
+    1.766,
+    2.099,
+    6.888
+   ]
+  }
+ ],
+ "IvyBack": [
+  {
+   "roots": 48,
+   "passing_any": 48,
+   "passing_all": 42,
+   "mip": [
+    1.766,
+    2.098,
+    6.009
+   ]
+  },
+  {
+   "roots": 48,
+   "passing_any": 48,
+   "passing_all": 48,
+   "mip": [
+    1.766,
+    2.098,
+    6.009
+   ]
+  }
+ ],
+ "Creeper": [
+  {
+   "roots": 37,
+   "passing_any": 37,
+   "passing_all": 37,
+   "mip": [
+    1.977,
+    2.29,
+    3.324
+   ]
+  },
+  {
+   "roots": 37,
+   "passing_any": 37,
+   "passing_all": 37,
+   "mip": [
+    1.977,
+    2.29,
+    3.324
+   ]
+  }
+ ],
+ "CreeperBack": [
+  {
+   "roots": 37,
+   "passing_any": 37,
+   "passing_all": 37,
+   "mip": [
+    1.977,
+    2.29,
+    3.324
+   ]
+  },
+  {
+   "roots": 37,
+   "passing_any": 37,
+   "passing_all": 37,
+   "mip": [
+    1.977,
+    2.29,
+    3.324
+   ]
+  }
+ ],
+ "IvyDistant": [
+  {
+   "roots": 48,
+   "passing_any": 1,
+   "passing_all": 0,
+   "mip": [
+    5.342,
+    5.67,
+    9.571
+   ]
+  },
+  {
+   "roots": 48,
+   "passing_any": 48,
+   "passing_all": 45,
+   "mip": [
+    5.342,
+    5.67,
+    9.571
+   ]
+  }
+ ],
+ "CreeperDistant": [
+  {
+   "roots": 37,
+   "passing_any": 0,
+   "passing_all": 0,
+   "mip": [
+    5.482,
+    5.771,
+    6.616
+   ]
+  },
+  {
+   "roots": 37,
+   "passing_any": 37,
+   "passing_all": 37,
+   "mip": [
+    5.482,
+    5.771,
+    6.616
+   ]
+  }
+ ],
+ "IvyAnchor": [
+  {
+   "roots": 48,
+   "passing_any": 2,
+   "passing_all": 1,
+   "mip": [
+    4.308,
+    5.182,
+    11.0
+   ]
+  },
+  {
+   "roots": 48,
+   "passing_any": 45,
+   "passing_all": 41,
+   "mip": [
+    4.308,
+    5.182,
+    11.0
+   ]
+  }
+ ],
+ "CreeperAnchor": [
+  {
+   "roots": 37,
+   "passing_any": 0,
+   "passing_all": 0,
+   "mip": [
+    4.227,
+    5.34,
+    9.967
+   ]
+  },
+  {
+   "roots": 37,
+   "passing_any": 37,
+   "passing_all": 34,
+   "mip": [
+    4.227,
+    5.34,
+    9.967
+   ]
+  }
+ ]
+}

@@ -261,6 +261,13 @@ def _meshes(game,summary,writer):
 
 
 def _registry(site,zone):
+    if zone=='room':
+        # Local master and game stock do not require a door or an exterior
+        # atlas. Placed-site validation stays in roomset.rooms().
+        import roomset
+        lib={}
+        roomset.register(lib)
+        return lib
     import build,stock_inventory
     with patch.object(build,'lib',build.lib.copy()),patch.object(build,'scene',[]):
         return stock_inventory.registry(site,Path.cwd(),zone)

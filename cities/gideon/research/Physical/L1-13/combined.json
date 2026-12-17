@@ -1,0 +1,949 @@
+{
+ "totals": [
+  {
+   "faces": 1264405,
+   "features": 278300,
+   "longEdges": 23137,
+   "flatDiscs": 207,
+   "facetCandidates": 119328,
+   "degenerateFaces": 0,
+   "nonManifoldEdges": 0
+  },
+  {
+   "faces": 1028197,
+   "features": 331656,
+   "longEdges": 23595,
+   "flatDiscs": 207,
+   "facetCandidates": 119328,
+   "degenerateFaces": 0,
+   "nonManifoldEdges": 0
+  }
+ ],
+ "records": [
+  {
+   "iron": [
+    0,
+    0
+   ],
+   "piece": "Canoe",
+   "copies": 6,
+   "variants": 1,
+   "near": [
+    6763,
+    5995
+   ],
+   "before": "2b9da9d00b21dc87a8269306dd22b7c707bc75f8b3ec064574490dd984693d35",
+   "after": "9b316990a30846d744ca69c42ee6e75d21dcdd893a3dea180d045ecd8015f19f",
+   "sameBase": true,
+   "cord": [
+    {
+     "faces": 23040,
+     "features": 4194,
+     "longEdges": 0,
+     "flatDiscs": 0,
+     "facetCandidates": 2274,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 18432,
+     "features": 5310,
+     "longEdges": 0,
+     "flatDiscs": 0,
+     "facetCandidates": 2274,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ],
+   "uvArea2": 0.00045686960220336914
+  },
+  {
+   "iron": [
+    1982,
+    1982
+   ],
+   "piece": "Capstan",
+   "copies": 2,
+   "variants": 1,
+   "near": [
+    13026,
+    11442
+   ],
+   "before": "a792a9276eeccaa615e396b88fcabf3d8fbe8809839bafbbac1bc87afa294cd6",
+   "after": "9cc65eb3a4c2a280cdafe7d721645ee03c15da3d746b395f2ad109ecb7e62d7f",
+   "sameBase": true,
+   "cord": [
+    {
+     "faces": 15840,
+     "features": 2836,
+     "longEdges": 0,
+     "flatDiscs": 0,
+     "facetCandidates": 1584,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 12672,
+     "features": 3568,
+     "longEdges": 0,
+     "flatDiscs": 0,
+     "facetCandidates": 1584,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ],
+   "uvArea2": 0.0006504952907562256
+  },
+  {
+   "iron": [
+    55296,
+    55296
+   ],
+   "piece": "Coaster",
+   "copies": 1,
+   "variants": 1,
+   "near": [
+    107211,
+    102653
+   ],
+   "before": "a80374586a857ce29f227656a1e5808b0c8fae3686c6f93586f9cfb0255f720d",
+   "after": "3db0334e2ff03f74b442108908bdd17d921340c001a44d2bcca407ede7dd3b32",
+   "sameBase": true,
+   "cord": [
+    {
+     "faces": 22872,
+     "features": 4237,
+     "longEdges": 0,
+     "flatDiscs": 0,
+     "facetCandidates": 2298,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 18314,
+     "features": 5326,
+     "longEdges": 0,
+     "flatDiscs": 0,
+     "facetCandidates": 2298,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ],
+   "uvArea2": 0.00044490396976470947
+  },
+  {
+   "iron": [
+    0,
+    0
+   ],
+   "piece": "EndTie",
+   "copies": 9,
+   "variants": 1,
+   "near": [
+    5816,
+    4696
+   ],
+   "before": "fede0f4b7f01f344d7cd6edb52f1a7daedcca98636c8e0d562f85bd30387194e",
+   "after": "0ad19db7a39db53f9c4e0b73f312c18f5837049c67f7bfef8b5bf03285ddb90e",
+   "sameBase": true,
+   "cord": [
+    {
+     "faces": 50400,
+     "features": 9171,
+     "longEdges": 0,
+     "flatDiscs": 0,
+     "facetCandidates": 5040,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 40320,
+     "features": 11502,
+     "longEdges": 0,
+     "flatDiscs": 0,
+     "facetCandidates": 5040,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ],
+   "uvArea2": 0.000565648078918457
+  },
+  {
+   "iron": [
+    252,
+    252
+   ],
+   "piece": "Fender",
+   "copies": 6,
+   "variants": 1,
+   "near": [
+    5280,
+    4416
+   ],
+   "before": "8cdd60cc4bfadad866f33f0ac1e7b713c017e6af871e64d6f343276989149378",
+   "after": "929df75b002a1be55249ac2ed8f69938c150501c3f07af5bb3c166da44a6843c",
+   "sameBase": true,
+   "cord": [
+    {
+     "faces": 25920,
+     "features": 4728,
+     "longEdges": 0,
+     "flatDiscs": 0,
+     "facetCandidates": 2586,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 20736,
+     "features": 5964,
+     "longEdges": 0,
+     "flatDiscs": 0,
+     "facetCandidates": 2586,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ],
+   "uvArea2": 0.0006461441516876221
+  },
+  {
+   "iron": [
+    0,
+    0
+   ],
+   "piece": "Ferry",
+   "copies": 2,
+   "variants": 1,
+   "near": [
+    22964,
+    20099
+   ],
+   "before": "6135edff391749a31bbdfc74a6e61e5348c19c27bea0bdac23b34af8b32396ce",
+   "after": "74f7190fa40428e032b2302bc874450a1d29e2783aebd9f29187be0e075c7b29",
+   "sameBase": true,
+   "cord": [
+    {
+     "faces": 32584,
+     "features": 8008,
+     "longEdges": 1724,
+     "flatDiscs": 0,
+     "facetCandidates": 4210,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 26854,
+     "features": 9326,
+     "longEdges": 1724,
+     "flatDiscs": 0,
+     "facetCandidates": 4210,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ],
+   "uvArea2": 0.0002523660659790039
+  },
+  {
+   "iron": [
+    0,
+    0
+   ],
+   "piece": "Float",
+   "copies": 2,
+   "variants": 1,
+   "near": [
+    6808,
+    6040
+   ],
+   "before": "1c0aee3d5cdf128e0d97652c40f5c824556d483e0fe2610d56e5d2aecd7c1fbb",
+   "after": "9ae906fe43acebc27b864faad0c05ed2d1411e4efe720f8d97e2277eb37d2801",
+   "sameBase": true,
+   "cord": [
+    {
+     "faces": 7680,
+     "features": 1326,
+     "longEdges": 0,
+     "flatDiscs": 0,
+     "facetCandidates": 768,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 6144,
+     "features": 1684,
+     "longEdges": 0,
+     "flatDiscs": 0,
+     "facetCandidates": 768,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ],
+   "uvArea2": 0.00045686960220336914
+  },
+  {
+   "iron": [
+    220,
+    220
+   ],
+   "piece": "HeadSpar",
+   "copies": 1,
+   "variants": 1,
+   "near": [
+    11558,
+    10778
+   ],
+   "before": "1e36d4866369c2e54798797f9954301b21e90f9c59c28688e6f3ea8e59239100",
+   "after": "19a4afa6f94b24f7d3f63703eddfb4ee30cae3b06ae187fd465f26ae5e252d8b",
+   "sameBase": true,
+   "cord": [
+    {
+     "faces": 7021,
+     "features": 2635,
+     "longEdges": 354,
+     "flatDiscs": 0,
+     "facetCandidates": 316,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 6241,
+     "features": 2721,
+     "longEdges": 354,
+     "flatDiscs": 0,
+     "facetCandidates": 316,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ],
+   "uvArea2": 0.0006461441516876221
+  },
+  {
+   "iron": [
+    0,
+    0
+   ],
+   "piece": "LeanReed478baa1ae1",
+   "copies": 1,
+   "variants": 1,
+   "near": [
+    51703,
+    47484
+   ],
+   "before": "206e2ff6139de54ab088b88be765ba2e7765b1b22b35e1b74ee72c03a82b520b",
+   "after": "ce060c7219840fd48d881f803932cf3283fa8d3d98e5ef513ca95f8b0158d006",
+   "sameBase": true,
+   "cord": [
+    {
+     "faces": 31850,
+     "features": 12619,
+     "longEdges": 4232,
+     "flatDiscs": 69,
+     "facetCandidates": 3005,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 27631,
+     "features": 13473,
+     "longEdges": 4232,
+     "flatDiscs": 69,
+     "facetCandidates": 3005,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ],
+   "uvArea2": 0.00010863691568374634
+  },
+  {
+   "iron": [
+    0,
+    0
+   ],
+   "piece": "LeanReed68edff441f",
+   "copies": 1,
+   "variants": 1,
+   "near": [
+    45887,
+    42427
+   ],
+   "before": "b04219004ca685a52e9a89c0bd0d0e0c84eb492172c9587d39db065e825228ef",
+   "after": "e1fcaefb31da6cbdfaa9b1c3317cd5ccde109075c676cc0fce1d4d4b59741b85",
+   "sameBase": true,
+   "cord": [
+    {
+     "faces": 27877,
+     "features": 11761,
+     "longEdges": 4081,
+     "flatDiscs": 65,
+     "facetCandidates": 2534,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 24417,
+     "features": 12400,
+     "longEdges": 4081,
+     "flatDiscs": 65,
+     "facetCandidates": 2534,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ],
+   "uvArea2": 0.0001150965690612793
+  },
+  {
+   "iron": [
+    0,
+    0
+   ],
+   "piece": "LeanReedb880dbc33d",
+   "copies": 1,
+   "variants": 1,
+   "near": [
+    47644,
+    43973
+   ],
+   "before": "a39b2f9e326fcbce18559b03e26fedb980b129430b60c72f89d72260e3301e2d",
+   "after": "8aaf0f8dfa050023cc4a37c6d776cfa8f41315703d15659d7f3f664f4905e512",
+   "sameBase": true,
+   "cord": [
+    {
+     "faces": 28941,
+     "features": 11983,
+     "longEdges": 4006,
+     "flatDiscs": 69,
+     "facetCandidates": 2576,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 25270,
+     "features": 12656,
+     "longEdges": 4006,
+     "flatDiscs": 69,
+     "facetCandidates": 2576,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ],
+   "uvArea2": 0.00010293722152709961
+  },
+  {
+   "iron": [
+    55126,
+    55126
+   ],
+   "piece": "Lighter",
+   "copies": 1,
+   "variants": 1,
+   "near": [
+    106982,
+    102408
+   ],
+   "before": "5b2f3e0e769fcef62dc7d1c92e10377be6308034212a4068056222444e4c4361",
+   "after": "3d89d0df5dbb3bd5669e1cdbbcc3ffb014b79b09c27738f77843b391b3f93612",
+   "sameBase": true,
+   "cord": [
+    {
+     "faces": 22943,
+     "features": 4298,
+     "longEdges": 0,
+     "flatDiscs": 0,
+     "facetCandidates": 2300,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 18369,
+     "features": 5392,
+     "longEdges": 0,
+     "flatDiscs": 0,
+     "facetCandidates": 2300,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ],
+   "uvArea2": 0.00044599175453186035
+  },
+  {
+   "iron": [
+    800,
+    800
+   ],
+   "piece": "LowStage",
+   "copies": 9,
+   "variants": 1,
+   "near": [
+    6822,
+    5798
+   ],
+   "before": "e0cf47e3fc7b0eb31131fa57e843d430e88ce4453395469de22f185e6e339a25",
+   "after": "2f29d42bbaec90e73c5e9700f7d2f0c2157276b5c0377284c3d02adb391c5f0c",
+   "sameBase": true,
+   "cord": [
+    {
+     "faces": 46080,
+     "features": 8136,
+     "longEdges": 0,
+     "flatDiscs": 0,
+     "facetCandidates": 4599,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 36864,
+     "features": 10386,
+     "longEdges": 0,
+     "flatDiscs": 0,
+     "facetCandidates": 4599,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ],
+   "uvArea2": 0.0005134344100952148
+  },
+  {
+   "iron": [
+    857,
+    857
+   ],
+   "piece": "PileLight",
+   "copies": 5,
+   "variants": 1,
+   "near": [
+    12103,
+    10149
+   ],
+   "before": "6a04296ae5d8e0ea72b0b277136087c291054bcb63709da99af23c09505e8fa9",
+   "after": "2c8f1a354bd776a1908374bdade8bb66661f04ce833b60b3271dafb852a3880a",
+   "sameBase": true,
+   "cord": [
+    {
+     "faces": 49305,
+     "features": 10440,
+     "longEdges": 190,
+     "flatDiscs": 0,
+     "facetCandidates": 2805,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 39535,
+     "features": 11485,
+     "longEdges": 190,
+     "flatDiscs": 0,
+     "facetCandidates": 2805,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ],
+   "uvArea2": 0.000493854284286499
+  },
+  {
+   "iron": [
+    0,
+    0
+   ],
+   "piece": "ReedCabin",
+   "copies": 1,
+   "variants": 1,
+   "near": [
+    105171,
+    93065
+   ],
+   "before": "607d6ce3eaf566ee2f6c0537f0ea71930cddeec9c635c06a1e0a96c788913fab",
+   "after": "f20071b0f889c6cd56333e8693b17a99a07827229931e2df401e9cba48006a59",
+   "sameBase": true,
+   "cord": [
+    {
+     "faces": 62111,
+     "features": 14617,
+     "longEdges": 776,
+     "flatDiscs": 0,
+     "facetCandidates": 5971,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 50005,
+     "features": 17311,
+     "longEdges": 776,
+     "flatDiscs": 0,
+     "facetCandidates": 5971,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ],
+   "uvArea2": 0.00022713281214237213
+  },
+  {
+   "iron": [
+    344,
+    344
+   ],
+   "piece": "Rig",
+   "copies": 2,
+   "variants": 2,
+   "near": [
+    41254,
+    39199
+   ],
+   "before": "338e0cffd418f904ae910d1fc24a4afc575b44236b0c0c9fd4b2ef248a15013b",
+   "after": "95728199738533e9a9e0b9a079feb4c5217a170769276a41ae90cc9ec3049c2a",
+   "sameBase": true,
+   "cord": [
+    {
+     "faces": 48260,
+     "features": 18644,
+     "longEdges": 3463,
+     "flatDiscs": 0,
+     "facetCandidates": 1816,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 44150,
+     "features": 19502,
+     "longEdges": 3463,
+     "flatDiscs": 0,
+     "facetCandidates": 1816,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ],
+   "uvArea2": 0.0004231482744216919
+  },
+  {
+   "iron": [
+    2304,
+    1152
+   ],
+   "piece": "Ropewalk",
+   "copies": 62,
+   "variants": 23,
+   "near": [
+    9812,
+    7508
+   ],
+   "before": "61814c899e57e3330faf2feaee5d392e102d756d7868474841e5eeaf6fb433b0",
+   "after": "1f68716f5cbeac6075a021f169aa20dd7aa86b3815678f9af0e804b4da256fe6",
+   "sameBase": true,
+   "cord": [
+    {
+     "faces": 357120,
+     "features": 65163,
+     "longEdges": 1574,
+     "flatDiscs": 0,
+     "facetCandidates": 35712,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 285696,
+     "features": 81821,
+     "longEdges": 2032,
+     "flatDiscs": 0,
+     "facetCandidates": 35712,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ],
+   "uvArea2": 0.0005721747875213623
+  },
+  {
+   "iron": [
+    650,
+    650
+   ],
+   "piece": "SessionBell",
+   "copies": 1,
+   "variants": 1,
+   "near": [
+    3208,
+    3208
+   ],
+   "before": "cd09f6e3b43e0784a40e551e10e49d47b01135e9c16db8bd557bffa6756b23b6",
+   "after": "cd09f6e3b43e0784a40e551e10e49d47b01135e9c16db8bd557bffa6756b23b6",
+   "sameBase": true,
+   "cord": [
+    {
+     "faces": 1080,
+     "features": 344,
+     "longEdges": 5,
+     "flatDiscs": 0,
+     "facetCandidates": 0,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 1080,
+     "features": 344,
+     "longEdges": 5,
+     "flatDiscs": 0,
+     "facetCandidates": 0,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ],
+   "uvArea2": 1.5906989574432373e-05
+  },
+  {
+   "iron": [
+    34,
+    34
+   ],
+   "piece": "Slip",
+   "copies": 5,
+   "variants": 1,
+   "near": [
+    16488,
+    13544
+   ],
+   "before": "802405ab99760af852ba9f56396cd2c963bc99cf46fb201dd01b8b87ef7625d0",
+   "after": "5038f3c12a4c12b8b6169039b483904b51ea926b5b1e5a755b599af3d9e1817c",
+   "sameBase": true,
+   "cord": [
+    {
+     "faces": 73995,
+     "features": 14580,
+     "longEdges": 80,
+     "flatDiscs": 0,
+     "facetCandidates": 7355,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 59275,
+     "features": 18025,
+     "longEdges": 80,
+     "flatDiscs": 0,
+     "facetCandidates": 7355,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ],
+   "uvArea2": 0.0004960298538208008
+  },
+  {
+   "iron": [
+    0,
+    0
+   ],
+   "piece": "Stake",
+   "copies": 10,
+   "variants": 1,
+   "near": [
+    2662,
+    2150
+   ],
+   "before": "291de4c96f4f1a3905891e178f85b6d65ab87d009d0ae3a90c6d4df601b8ad84",
+   "after": "c170818035135be45e2f085c7b404c23167caca446e592d93e195cd9d71eba04",
+   "sameBase": true,
+   "cord": [
+    {
+     "faces": 25600,
+     "features": 4870,
+     "longEdges": 0,
+     "flatDiscs": 0,
+     "facetCandidates": 2560,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 20480,
+     "features": 6060,
+     "longEdges": 0,
+     "flatDiscs": 0,
+     "facetCandidates": 2560,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ],
+   "uvArea2": 0.0005221366882324219
+  },
+  {
+   "iron": [
+    0,
+    0
+   ],
+   "piece": "Trestle",
+   "copies": 9,
+   "variants": 1,
+   "near": [
+    17382,
+    14342
+   ],
+   "before": "26917f79e4cbf7e80f50aba4cb7a7d7e95bf0cd2cffbbbc15807b4b2613421bd",
+   "after": "0826b59843592d1948449717c558853ce153b7aa114ccdd2255d4e8b8c8afc1d",
+   "sameBase": true,
+   "cord": [
+    {
+     "faces": 136800,
+     "features": 24876,
+     "longEdges": 0,
+     "flatDiscs": 0,
+     "facetCandidates": 13671,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 109440,
+     "features": 31509,
+     "longEdges": 0,
+     "flatDiscs": 0,
+     "facetCandidates": 13671,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ],
+   "uvArea2": 0.0006265640258789062
+  },
+  {
+   "iron": [
+    0,
+    0
+   ],
+   "piece": "TwinDeck",
+   "copies": 1,
+   "variants": 1,
+   "near": [
+    23863,
+    20413
+   ],
+   "before": "e86b07b58657a93d8bbd40234347e8249dba3f4c7feee3a9320ddc5cf9511482",
+   "after": "37d7ea82e9b39c96bd3123ac97c50a33cc4c3d03851c8094438b121051537da3",
+   "sameBase": true,
+   "cord": [
+    {
+     "faces": 22002,
+     "features": 6714,
+     "longEdges": 644,
+     "flatDiscs": 0,
+     "facetCandidates": 1689,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 18552,
+     "features": 7433,
+     "longEdges": 644,
+     "flatDiscs": 0,
+     "facetCandidates": 1689,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ],
+   "uvArea2": 0.0003611445426940918
+  },
+  {
+   "iron": [
+    15948,
+    7500
+   ],
+   "piece": "Walk",
+   "copies": 23,
+   "variants": 5,
+   "near": [
+    25628,
+    16504
+   ],
+   "before": "ff42d820fc83c0426c66d06c108b7dae3824b27973c8e4a1bb03c16aab878f5a",
+   "after": "0e545074da332d75b450c48be36d03c429dd2bff90d1c8660cba913a0dd87f0e",
+   "sameBase": true,
+   "cord": [
+    {
+     "faces": 77740,
+     "features": 13493,
+     "longEdges": 0,
+     "flatDiscs": 0,
+     "facetCandidates": 7728,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 62192,
+     "features": 17182,
+     "longEdges": 0,
+     "flatDiscs": 0,
+     "facetCandidates": 7728,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ],
+   "uvArea2": 0.00030566751956939697
+  },
+  {
+   "iron": [
+    0,
+    0
+   ],
+   "piece": "Wherry",
+   "copies": 2,
+   "variants": 1,
+   "near": [
+    12959,
+    11327
+   ],
+   "before": "36b7f645090513c5d750d6d2218168305e8ed70c76b29916f682c0c656c18b5a",
+   "after": "67376394fbc36aa4195d4d74416599871a8433fa30c2ca697ab45c51610d2b9a",
+   "sameBase": true,
+   "cord": [
+    {
+     "faces": 17188,
+     "features": 3584,
+     "longEdges": 314,
+     "flatDiscs": 0,
+     "facetCandidates": 1580,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 13924,
+     "features": 4308,
+     "longEdges": 314,
+     "flatDiscs": 0,
+     "facetCandidates": 1580,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ],
+   "uvArea2": 0.00036767125129699707
+  },
+  {
+   "iron": [
+    9373,
+    9373
+   ],
+   "piece": "PlaitCabin",
+   "copies": 1,
+   "variants": 1,
+   "near": [
+    66668,
+    58116
+   ],
+   "before": "46db1e037707566905e2df12e7db9572130d17ce7bdd14754a87a05738678488",
+   "after": "93138641bf1b8b5818dc7593f5967c01e69bfde284cf9f0a5192dc68eb0c9ec5",
+   "sameBase": true,
+   "cord": [
+    {
+     "faces": 50156,
+     "features": 15043,
+     "longEdges": 1694,
+     "flatDiscs": 4,
+     "facetCandidates": 4351,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    },
+    {
+     "faces": 41604,
+     "features": 16968,
+     "longEdges": 1694,
+     "flatDiscs": 4,
+     "facetCandidates": 4351,
+     "degenerateFaces": 0,
+     "nonManifoldEdges": 0
+    }
+   ],
+   "uvArea2": 0.0001226663589477539
+  }
+ ]
+}

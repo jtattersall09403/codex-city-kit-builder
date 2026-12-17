@@ -1,0 +1,261 @@
+{
+ "keys": {
+  "freestone": {
+   "profile": [
+    2,
+    24,
+    0.886
+   ],
+   "files": {
+    "materials/freestone.png": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+    "atlas/freestone.webp": "c451b7fc3a12317b88179849b03221104466d7744e2af7e9d12a4dd5c6d36e4a",
+    "materials/freestone_n.png": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4",
+    "atlas/freestone_n.webp": "1fe5f587e874d4d687bf1808184fdb7ecfb1b62ad7f77d9b8109bde85e3896ef",
+    "materials/freestone_r.png": "635312fcfd1a642ec2f8ba80c17f01c392db955f0c9643f51f61ea187396abf6",
+    "atlas/freestone_r.webp": "858ade80cdb9864abb3de5f5272e5b1718f3d871c7bba36b250142a99924574e"
+   },
+   "bytes": 8388648
+  },
+  "ivory": {
+   "profile": [
+    2,
+    24,
+    0.599
+   ],
+   "files": {
+    "materials/ivory.png": "64630510213d24fded16b497a71b702ce500c988a72f3f52f4045de3b9e704ec",
+    "atlas/ivory.webp": "e90c7eb0507fd13d6217252e663003a6abf60addd048d87652c3d9f5ef141e73",
+    "materials/ivory_n.png": "ab418ea061233a939d56d1873f08a0aed75a59105359253c4c500acbde9f6b7d",
+    "atlas/ivory_n.webp": "133c6671d269c71420f3683b0d1e60a7d5e63ed4d699ae561c57e5c674ab1cca",
+    "materials/ivory_r.png": "4c2d33236adb4ecd01ee1f0bcc7f1f02c571e06d1e260fd1aadf0384eaac8531",
+    "atlas/ivory_r.webp": "a9224b186b86c1f7ec5471de9c60da697901183f9d77d8a852c2d9b8b22c88ad"
+   },
+   "bytes": 8388648
+  },
+  "basalt": {
+   "profile": [
+    2,
+    24,
+    0.824
+   ],
+   "files": {
+    "materials/basalt.png": "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+    "atlas/basalt.webp": "f355a6be17c6cbe03e88bd1d6f44d318009a67e131e5e5fe9743d3cf2a6016a5",
+    "materials/basalt_n.png": "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260",
+    "atlas/basalt_n.webp": "2735383c5e4310ae5727454481f519201a72c6251e4f3b6117845d3fc36185dd",
+    "materials/basalt_r.png": "947529e4330c781022ddd7daed2d25971168fe1cd48cd26005cdd8caa5e764ea",
+    "atlas/basalt_r.webp": "81ce594b9de5905ccdf69776c0c81240be525d60a6cef05bc632ab71cf273569"
+   },
+   "bytes": 8388648
+  },
+  "moss": {
+   "profile": [
+    2,
+    24,
+    1.276
+   ],
+   "files": {
+    "materials/moss.png": "b28e1588eea9d50ad4e50dfeed8d6c81a5b9554f54975d2bd3828c2745cc2489",
+    "atlas/moss.webp": "7174c9eb79de1176352dcff1681e4cb36d146a23cdf7b27328dd1082aaec08ef",
+    "materials/moss_n.png": "813d74ee30bbd8233dadf180731c841f9e96341fe171c71c87b662af668605da",
+    "atlas/moss_n.webp": "151842b248cd04ccb78934c4e29ed7aa9f23f217a3dfcb52b2d35e6b090dd290",
+    "materials/moss_r.png": "2cf2a6b7f3cea7beab5eb4e0852601fa2de6fdd350ec704992d2b8a940d55ad4",
+    "atlas/moss_r.webp": "e295899cff21e2d6d8d31c91075b1d1db77ab59bd4aef295e26d2dc696518e01"
+   },
+   "bytes": 8388648
+  },
+  "leaf": {
+   "profile": [
+    2,
+    24,
+    0.224
+   ],
+   "files": {
+    "materials/leaf.png": "2774caf8b71881915b52d81d7da380231ae2f8a84ca6227cd56f74152e1a6e6a",
+    "atlas/leaf.webp": "85b09f4315e74b280fa408c542a89228e29f6972cb8905b46a90dd6111e6f335",
+    "materials/leaf_n.png": "a6615949b7a682d043ffc921e0dc18c170bb6c910cd1a905862b10a43c0dba52",
+    "atlas/leaf_n.webp": "059b7fd7af90feb5d965e5885f88d2d419b414bb35f4b4ecbf74e0b3c78c30ff",
+    "materials/leaf_r.png": "36f4b9bc20000b4fcc23dc2662c7c72c93cbfcb1f949cc3f1404763f00572b2c",
+    "atlas/leaf_r.webp": "19ebac9fff98d222e62e8ef4f2e0d6f1bd39742020b7d59048ae3f3e64e8cbbe"
+   },
+   "bytes": 8388648
+  },
+  "ashlar": {
+   "profile": [
+    2,
+    27,
+    2.226
+   ],
+   "files": {
+    "materials/ashlar.png": "851fa5c6ad61724b6dab4349ecc4e0245b28f1a87edabe4740ce1341740c668d",
+    "atlas/ashlar.webp": "b896d16c4ad4e4ef673084964bc134768d6102f8765f6f0cce52798176febab9",
+    "materials/ashlar_n.png": "36451fe007f43947a744eaa55b2b4d96058e506c435d1950656a79379ac18d4a",
+    "atlas/ashlar_n.webp": "a0e92a002ba73c68cbb394ab167a283c4929faa44163e293662c9ae9c134fa20",
+    "materials/ashlar_r.png": "6c2cd1615da7d316f8a53eeb03c7b05fcda96f12781b55bcf2f64fe84c1b749c",
+    "atlas/ashlar_r.webp": "68d252c4ba301a1b88c3433288a1fa06606f3a73027f034d748c7f5cfb3c0679"
+   },
+   "bytes": 8388648
+  },
+  "flags": {
+   "profile": [
+    2,
+    27,
+    2.958
+   ],
+   "files": {
+    "materials/flags.png": "d9c0ee2e50a058c760a0b655c0a35935574b108c5ea555fed522c1c05de85b2c",
+    "atlas/flags.webp": "5247301b94296d2be0c2a0cc60a59b1f962d500a1af8de44ba90d1d337f933f8",
+    "materials/flags_n.png": "bf438422ba7cba8931f4966d75666707da1cc2d1c3879f65bdd9883beb287d1f",
+    "atlas/flags_n.webp": "9721809fa19ac3b6f022f970d475b5d3c3c4a52dac229c34fb6cd5b8016d3b91",
+    "materials/flags_r.png": "08d562543487602e96348d8674530ff143e045eb88dee4a960db556724a30a48",
+    "atlas/flags_r.webp": "bc79d985b149ec5468c5f0ad053d3e67f97a7c1a6af6223a5bddea9da860bce2"
+   },
+   "bytes": 8388648
+  },
+  "madder": {
+   "profile": [
+    1,
+    21,
+    0.178
+   ],
+   "files": {
+    "materials/madder.png": "23f6adb4624032740c25b7343fbad428800f710462b34de47b38268410f00611",
+    "atlas/madder.webp": "139cf23bff4abbd370de56781dce29673c3e2073a2a2d96d284864670d5fc663",
+    "materials/madder_n.png": "aa618fc8339b50996a36085350f691da1ca938c0a7e14194b02eb4e10397487c",
+    "atlas/madder_n.webp": "f32093d77686cd71187a1895d717fef65320060fec02c9df5e48f3ea212630aa",
+    "materials/madder_r.png": "355fd72cc67b711a87d4e7dd87907c36f5e5fafe9280ac0740defab2208220f0",
+    "atlas/madder_r.webp": "22909cc43ad610171b9908175bdbb18c2b7585c3789b3141562a393720d6f47b"
+   },
+   "bytes": 8388648
+  },
+  "shadow": {
+   "profile": [
+    1,
+    21,
+    0.139
+   ],
+   "files": {
+    "materials/shadow.png": "b3a5b16997a41221c370dc6c82cc47b43af65c89b10dfa12e703ef8787902620",
+    "atlas/shadow.webp": "64e528f425dd0f6a087e2d81573aa29d90c9a9af6d70a610c0c4055037cdbdcf",
+    "materials/shadow_n.png": "7f2429a314342a6cc3da8d4e9eab16ad03e1700f6dfabc57261104e5a9c1aa10",
+    "atlas/shadow_n.webp": "4638b061729ce01e29450eea990e5d2b236c03e1b30a7d288d48fbe524f728c0",
+    "materials/shadow_r.png": "3cea509fe6779e310f05c0421ec5577b483a4db3dd78fd87b2a86ad88edfd202",
+    "atlas/shadow_r.webp": "ed4ced096c2932422891e8b1636b27fe539ca06c02e1ba297b1587fa20008267"
+   },
+   "bytes": 8388648
+  },
+  "glaze": {
+   "profile": [
+    1,
+    123,
+    0.168
+   ],
+   "files": {
+    "materials/glaze.png": "ea6665933d6f23babe5328f330ff4f72b6a7f2209b2ab98bf3e31b91369032f0",
+    "atlas/glaze.webp": "f0a0452f28411dea2cf98f5cf8751263e05abf3afa22488289d0151f3bf4c5d9",
+    "materials/glaze_n.png": "994ba607dd4adb80d654ec13c8cff5f2ac21a979d441506e45a5832a46118a1a",
+    "atlas/glaze_n.webp": "708b303d3c4dc3862538eeea4c076aa3611f2bd8f23fb6267f9a096c632f5d19",
+    "materials/glaze_r.png": "7ba4c781ba07099b21e2bb43051d30f8ed86c41b49f77bb3ef44bc621e898bd6",
+    "atlas/glaze_r.webp": "3ef6a6f1a57c71eb0955e49ca341964998839937f4fa34cb601763fca81daa54"
+   },
+   "bytes": 8388648
+  },
+  "amber": {
+   "profile": [
+    1,
+    21,
+    0.227
+   ],
+   "files": {
+    "materials/amber.png": "7125e19cac889d637674dd9af9a95d6b1877755800d8c9319d11ae3c3da1ac60",
+    "atlas/amber.webp": "58bc9926f54780c265cc8ff12d996b01231909eb06d640918df83d72d4239a3b",
+    "materials/amber_n.png": "b6f56a05de92d3f845f2198203f13e791c7d4d70b829198e30e676ca3e6579df",
+    "atlas/amber_n.webp": "ede71857aa99797ceef578bab491697865fd35226d6d9ca85182d2d4603d43f3",
+    "materials/amber_r.png": "4702abe0e3f0ef06a62ff0723ac86ef4fd46ba077261c3e1874c5489289b6e08",
+    "atlas/amber_r.webp": "2a13f86ff2b29cc9b257aae523896b29c2b2f22e226670b52f096205762a8be9"
+   },
+   "bytes": 8388648
+  }
+ },
+ "shared": [
+  {
+   "keys": [
+    "earth",
+    "silt"
+   ],
+   "reason": "Terrain tint uses the local soil bed.",
+   "sha256": "a08232a99b0ae589438b799bc5fe960bc26d5b503e7d40dec7535ffc9adf5ffc"
+  },
+  {
+   "keys": [
+    "endgrain",
+    "greycross"
+   ],
+   "reason": "Exposure grade changes timber colour at the same cut.",
+   "sha256": "5c7990a93349a2d2ff10e7913588c20ddea4f6e19c4ceb873a1376ed8aa84a97"
+  },
+  {
+   "keys": [
+    "fired",
+    "smoked"
+   ],
+   "reason": "Surface darkens during firing on a common clay body.",
+   "sha256": "ad6355229db43151ba65b6ad12f754972af60b4416e783b41e52d6280590e9ca"
+  },
+  {
+   "keys": [
+    "oldstone",
+    "splash"
+   ],
+   "reason": "Same bond and mortar through the tidal line.",
+   "sha256": "3ba5d456ba09d1bb676444a1cc59fc615c722bdf1435fc3b34b612b0a4e67b86"
+  }
+ ],
+ "normalHashes": {
+  "brick": "9aa4365e45210cf521e032e2472bfcc9891618512fd0b62bd9ad26a28981ce96",
+  "brocade": "5fb98c2979c11a57c0c2b2f1c1d56eb1282d081c1531568cbc054c72b5d3be8a",
+  "bronze": "d0311c575bd2f2d4ac3978ff30088c8e5cb34fb4e187b0c814f6910d3c7a182f",
+  "cedar": "d5fe08e39e7aa870ba9ea040d138ddfc02c2aacdfdac8988a09815cbd431b066",
+  "clay": "da39ba4289c1332eada3430e75bddf08c2b988ffb14c54bc64f6d8b2c4d759f7",
+  "cord": "97fe0708713d7dfaae29e0e6fbcf24812d96a0e5676cf5cc66f190e816c12c1e",
+  "damp": "3c0ff2eb077f43bb8adedf071ddeca3711aebaebf03256a0b3477d4a2ea7a572",
+  "drift": "0a90f8cf304dba6421b224dcd1526e262fa3a5c76bedaaaf15b7fd73af6a1dec",
+  "earth": "a08232a99b0ae589438b799bc5fe960bc26d5b503e7d40dec7535ffc9adf5ffc",
+  "endgrain": "5c7990a93349a2d2ff10e7913588c20ddea4f6e19c4ceb873a1376ed8aa84a97",
+  "fired": "ad6355229db43151ba65b6ad12f754972af60b4416e783b41e52d6280590e9ca",
+  "greycross": "5c7990a93349a2d2ff10e7913588c20ddea4f6e19c4ceb873a1376ed8aa84a97",
+  "greyoak": "ce5666c77773ec245fdde12f041b7d9214b23fb7e1e11ecc4823d4421110823d",
+  "iron": "a544f5a6b4efd825b4bd544923bc6f833a9119ad415e16aeee0e49b019a0adc8",
+  "lozenge": "eaba76c57b13826e315710f44ef4ba49a6c9f227498ad99b016e91c91a5af2cf",
+  "oak": "29bfeee114882ddbbc59bf4462450d9459890bfbd4caccc53ce4df214fc3bbba",
+  "ochre": "0f6a59da06548caf1740a0d100d11cacd10891cbdf8dcdc8cc7e11c6daacf8f9",
+  "oldstone": "3ba5d456ba09d1bb676444a1cc59fc615c722bdf1435fc3b34b612b0a4e67b86",
+  "patina": "15bb8f77df6dcb679a5c72995dfad5aa293e0d9dcd5d8d8df3372aa413796be0",
+  "plaster": "5ae57bf6be39f68f30329580ae9e5f6fab1ae312fe00f3e6f45b098ef1654171",
+  "quarry": "0ba4fd0b2687455c2db2e0fb3cd774dbe64fce1a05bb5e7f42f17a3a9ad00a08",
+  "rush": "eed3d43baea39f0ee65df9202ab9bdd6a97316eb86068e9a6c72e09490860ba0",
+  "setts": "35ebdb7a4db26793372a2a861ae904084fcb1951030ed018c17ad54f595c5e00",
+  "signpaint": "6c991260cf4e82cabdb11bfb4422d6fe82c7ef28dd111e74443e51149eedef28",
+  "silt": "a08232a99b0ae589438b799bc5fe960bc26d5b503e7d40dec7535ffc9adf5ffc",
+  "smoked": "ad6355229db43151ba65b6ad12f754972af60b4416e783b41e52d6280590e9ca",
+  "splash": "3ba5d456ba09d1bb676444a1cc59fc615c722bdf1435fc3b34b612b0a4e67b86",
+  "straw": "78ddfffedb31b9457f2f409252c7e8c865338bd1f3ad57a8e1647ba1527b9420",
+  "umber": "4733354cb683eb0c8ca070efdf5740aebf89b7aee16c7f64ffaab78bbe123acf",
+  "wash": "167058b18025a88b6fdfe093a4d362d56b99c9cfa00130ff06055a3557341426",
+  "wet": "c97e4cab87145e69847f9339e8b42b0d50dbae5791ff814c4b87950c8a8f7043",
+  "wicker": "bedd194d944a067680c9b53fce5bcf88e615e5c680727c8d050ee753665fbb5c",
+  "worn": "20e4202e55b1a4ae710ee30c029ab171206a2c4ca3fe40885581aae7a76824d3",
+  "freestone": "a37f54b470e7f33b5fce1ed8642c30caea2ff1e2ed7ee6e9609e3179bb3015bb",
+  "ivory": "218caa1c9baf8a90ea7ea81cec331243ffc12315e4b952a5d1e6ddced09b3b79",
+  "basalt": "a3290d2a1c4b2eb0d9776c7e4fc90372f039782b2547532828171540218fa57a",
+  "moss": "fef86644662faa55cf6012eeb32a882b0babd636f06c91f20d08a22c6ba64459",
+  "leaf": "00a41005ae2dd4385a9b8cef1d5febb571da3aa45f89027e94f0b66f5920c677",
+  "ashlar": "514d7626751e7d3ba00c9b298ecfbc12fa60ce293abb93c6ffdee6ac26ba3d22",
+  "flags": "6e2a47027d5a59b8b28954fbe1340cdd0e8037efcaf575fd45d129e90b43ebbc",
+  "madder": "4796d83280210a8618df0574b3eb25e28ccce0de3770693cae1e6705216b74bc",
+  "shadow": "0e534803c83587e652eb58e18556aa5e4428eea4884d5910c23ab3c2deb442d3",
+  "glaze": "9ce07150258eaec35a3e9653eab6c75c851842805913d04acd4ea82299cbe648",
+  "amber": "e0df582c4d2ae40fc7553d38610c37a42fe55785d8e4bb3e863cb37d7f317e5b"
+ },
+ "kept": false
+}

@@ -1,0 +1,16 @@
+begin moss
+moss [2, 24, 1.276]
+moss roughness [0.861 0.909 0.948]
+moss_n 5592560
+moss 2796344
+moss   2048 px mip   (768, 1024) azimuth 225 8-direction RGB error min/max 5.215809738090369 5.298782650276363 normal RMS and p95 5.227578110616429 10.056206 contrast 0.9992456345735998
+moss   1024 px mip   (256, 512) azimuth 0 8-direction RGB error min/max 5.704270896581661 5.848438143562392 normal RMS and p95 6.270280165874017 11.921595 contrast 0.9943187491495478
+moss   512 px mip   (256, 0) azimuth 225 8-direction RGB error min/max 5.507358137287219 5.593713174197915 normal RMS and p95 5.7253329386932155 10.778612 contrast 0.9952649980108584
+begin madder
+madder [1, 21, 0.178]
+madder roughness [0.751 0.803 0.857]
+madder_n 5592560
+madder 2796344
+madder   2048 px mip   (0, 768) azimuth 315 8-direction RGB error min/max 2.6492170988764148 2.6620188581303603 normal RMS and p95 2.2301399664716484 4.132908 contrast 1.0269357638087977
+madder   1024 px mip   (0, 256) azimuth 270 8-direction RGB error min/max 2.905703038528194 2.9681520094010447 normal RMS and p95 2.9978257839420825 5.436506 contrast 1.0085174838567819
+madder   512 px mip   (0, 0) azimuth 270 8-direction RGB error min/max 2.734224326205812 2.7598193020110218 normal RMS and p95 2.469202259566068 4.488928 contrast 1.0186401602281938

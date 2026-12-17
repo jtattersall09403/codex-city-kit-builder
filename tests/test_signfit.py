@@ -48,7 +48,7 @@ class SignBearings(unittest.TestCase):
             (1,'hip',False,1.187,.612,3.254),
             (1,'pitch',False,1.187,.645,3.254),
             (1,'pan',False,1.187,.4505,3.297),
-            (2,'pan',True,.951,.2115,3.327),
+            (2,'pan',True,.951,.209,3.327),
             (3,'hip',False,1.187,.2115,3.327),
         ]:
             with self.subTest(n=n,roof=roof,timber=timber):
@@ -59,3 +59,34 @@ class SignBearings(unittest.TestCase):
                 self.assertEqual(out[0][1:],out[1][1:])
                 self.assertEqual('MarkShuttle',out[1][0])
                 np.testing.assert_allclose(out[0][1:],[x,-3.2-depth,height,0])
+
+    def test_worked_oak_support_in_both_hands(self):
+        """The nominal box misses local recesses in the finished timber."""
+        from fittings import frontage
+        from streets import bay
+        meta=json.loads((ROOT/'kits/materials/scales.json').read_text())
+        cuts=[('source',0,'site'),('source',0,'edge'),('source',0,'master'),
+              ('game',0,'site'),('source',1,'site'),('game',1,'site')]
+        for profile,lod,detail in cuts:
+            with self.subTest(profile=profile,lod=lod,detail=detail), tempfile.TemporaryDirectory() as folder:
+                folder=Path(folder)
+                wall=Fabric('plasterentry',lod,profile=profile)
+                bay(wall,'plaster','entry')
+                board=Fabric('GuildBoard',lod,profile=profile)
+                blade_arm(board)
+                parts=[]
+                with (folder/f'city{lod}.bin').open('wb') as stream:
+                    for material,vertices in wall.pack(meta,detail=detail).items():
+                        parts.append([material,stream.tell(),len(vertices)])
+                        vertices.tofile(stream)
+                # The probe reads the actual bolt sockets and excludes both sign meshes.
+                pieces={'plasterentry':{str(lod):parts},
+                        'GuildBoard':{str(lod):[],'sockets':board.sockets},'MarkShuttle':{str(lod):[]}}
+                for side in (-1,1):
+                    layout=[['plasterentry',0,-3.2,0,0,'Shop',1,1,1]]
+                    def place(key,x,y,z,a=0):
+                        layout.append([key,x,y,z,a,'Shop',1,1,1])
+                    frontage(place,3,2,2,'weaver',side,board='bound',timber_face=True,waste=False)
+                    (folder/'city.json').write_text(json.dumps(dict(layout=layout,pieces=pieces)))
+                    row,=measure(folder,lod)
+                    self.assertTrue(row['ok'],(side,row))

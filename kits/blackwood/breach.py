@@ -263,9 +263,10 @@ def watch(f):
     quarter-turn rests on two exterior walls and the square central newel.
     """
     n,run,rise = 14,2.112,.16
+    from tower_masonry import pier
     top = 8*rise*n
     rng = Random(f.key+'/parapet')
-    f.box('oldstone',0,0,(top-.52)/2,run,run,top+.37,.013,True)
+    pier(f,0,0,(top-.52)/2,run,run,top+.37,.013,core=True,landing=8*rise)
     # The coping on the four batter walls projects under the perimeter.
     # Bed the margin higher where it bears on those stones.
     from settled_flags import floor
@@ -323,7 +324,7 @@ def watch(f):
             f.box('oldstone',0,y,(top+z)*.5,6.879,d,top-z+.018)
             for s in (-1,1):
                 offset=2.744 if j==0 and s==1 and not f.lod else 0
-                f.box('oldstone',s*3.093,y-.199,top*.48+offset*.5,.742,.769,top*.96+.334-offset,.015)
+                pier(f,s*3.093,y-.199,top*.48+offset*.5,.742,.769,top*.96+.334-offset,.015)
             for z in (.694,5.12,10.24,15.36,top-.121):
                 spans = [(0,7.102)]
                 if any(h-.518<z<h+2.325 for h in levels):

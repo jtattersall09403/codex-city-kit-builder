@@ -59,7 +59,11 @@ def _post_band(f,m,left,right,a,b,center,lo,hi,phase):
  for i in range(8):
   poly=[left[i-1],left[i],right[i],right[i-1]]
   if i%2:
-   w=dist(poly[0],poly[1]);uv=[(0.,lo),(w,lo),(w,hi),(0.,hi)]
+   w=dist(poly[0],poly[1])
+   # A long chamfer follows both shoulder widths. Matching the outgoing
+   # and incoming U at each cut keeps the same fibres on the arris.
+   v=dist(poly[3],poly[2])
+   uv=[(0.,lo),(w,lo),(v,hi),(0.,hi)]
   else:
    col=a if i in (2,6) else b
    sign=1 if i in (2,4) else -1
@@ -142,6 +146,10 @@ def _board(f,m,xyz,w,d,L,r,s,shift,*,lean=False):
    if L>1.56 and d>=.096:
     stations=[0.,ends,first,stop-.081,stop,stop+.108,last,L-ends,L]
   else:ends=0.
+ # Only a single plank can carry a continuous highlight across all
+ # these bands. A built-up board has deliberately separate grooves.
+ single=lean and len(cuts)==2 and L>1.02
+ if single:first_side=len(f.faces[m])
  middle=[.5*(i+j) for i,j in zip(cuts,cuts[1:])]
  phase=[(shift[0]+.3865*i,shift[1]+.6273*i) for i in range(len(middle))]
  cross=[(.5+.071*sin(s+2.15*i),.5+.111*cos(1.718*s+2.133*i)) for i in range(len(middle))]
@@ -195,7 +203,16 @@ def _board(f,m,xyz,w,d,L,r,s,shift,*,lean=False):
     a,b=old[i:i+2];c,d1=pairs[i:i+2]
     u,v=last[i][0]-middle[j],last[i+1][0]-middle[j]
     U,V=profile[i][0]-middle[j],profile[i+1][0]-middle[j]
-    f.face(m,[a[0],b[0],d1[0],c[0]],phase[j],[(u,ll),(v,ll),(V,l),(U,l)])
+    if single and i in (0,len(owners)-1):
+     # Keep the inner shoulder in register. Develop the upper and lower
+     # arrises from that datum by their own slant lengths at each end.
+     def lip(t,u,v,U,V):
+      w=dist(a[t],b[t]);W=dist(c[t],d1[t])
+      return (v-w,v,V-W,V) if i==0 else (u,u+w,U,U+W)
+     p,q,P,Q=lip(0,u,v,U,V)
+     u,v,U,V=lip(1,u,v,U,V)
+    else:p,q,P,Q=u,v,U,V
+    f.face(m,[a[0],b[0],d1[0],c[0]],phase[j],[(p,ll),(q,ll),(Q,l),(P,l)])
     f.face(m,[a[1],c[1],d1[1],b[1]],phase[j],[(-u,ll),(-U,l),(-V,l),(-v,ll)])
    for i,direction in ((0,1),(-1,-1)):
     a,b=old[i],pairs[i]
@@ -208,8 +225,58 @@ def _board(f,m,xyz,w,d,L,r,s,shift,*,lean=False):
     u-=middle[j];v-=middle[j]
     f.face('endgrain',[a[0],b[0],b[1],a[1]][::sign],cross[j],[(u,p),(v,P),(v,Q),(u,q)][::sign])
   old=pairs;last=profile;ll=l
+ if single:_plane_guide(f,m,first_side)
 
-def timber(f,m,x,y,z,w,d,h,b,shift):
+def _plane_guide(f,m,first_side):
+ # Save references to the assembled sides. Later height or width fitting
+ # can move them before displacement. Leave caps and seat mitres hard.
+ panels=vars(f).setdefault('_planed_sides',{})
+ if not panels:
+  def guide(material,before,rows):
+   if material not in panels:return
+   from tooling import smooth,identify
+   def keys(points):
+    return np.ascontiguousarray(points,dtype='<f4').reshape(-1,9).view('V36').ravel()
+   sheets=np.asarray(panels[material])
+   target=keys(sheets[:,[[0,1,2],[0,2,3]]])
+   use=np.isin(keys(before),target)
+   if not use.any():return
+   mesh=rows.reshape(-1,3,8)
+   planes=mesh[use]
+   a,b,c=planes[:,:,:3].transpose(1,0,2)
+   n=np.cross(b-a,c-a)
+   raw=n/np.maximum(np.linalg.norm(n,axis=1,keepdims=True),1.e-12)
+   planes[:,:,3:6]=raw[:,None,:]
+   # A steep bevel triangle may reject the angle-weighted average on
+   # one side only. Try the bisector of the outermost directions at that
+   # weld, keeping the same .67 agreement required by the smoothing kernel.
+   packed=planes.reshape(-1,8)
+   xyz,ids=identify(packed)
+   ids=ids.ravel()
+   smooth(packed,84.,ids)
+   normals=packed[:,3:6]
+   ref=np.empty_like(xyz)
+   ref[ids]=normals
+   split=np.any(ref[ids]!=normals,axis=1)
+   if split.any():
+    touched=np.zeros(len(xyz),bool)
+    touched[ids[split]]=True
+    order=np.flatnonzero(touched[ids])
+    order=order[np.argsort(ids[order],kind='stable')]
+    for corners in np.split(order,np.flatnonzero(np.diff(ids[order]))+1):
+     # At most six triangles meet at a simple interior strip vertex.
+     if len(corners)>6:continue
+     directions=raw[corners//3]
+     pair=directions@directions.T
+     i,j=np.unravel_index(pair.argmin(),pair.shape)
+     axis=directions[i]+directions[j]
+     axis/=max(np.linalg.norm(axis),1.e-12)
+     if (directions@axis).min()>.67:normals[corners]=axis
+   mesh[use,:,3:6]=planes[:,:,3:6]
+  vars(f).setdefault('normal_guides',[]).append(guide)
+ panels.setdefault(m,[]).extend(p for p,q,shift in f.faces[m][first_side:])
+
+def timber(f,m,x,y,z,w,d,h,b,shift,*,exposed=False):
  dim=(w,d,h);axis=dim.index(max(dim));a,bx=(axis+1)%3,(axis+2)%3
  W,D,L=dim[a],dim[bx],dim[axis]
  thin=min(W,D)
@@ -247,22 +314,35 @@ def timber(f,m,x,y,z,w,d,h,b,shift):
  lean=getattr(f,'profile','source')=='game'
  if _is_board(broad,thin,L):
   return _board(f,m,axes,broad,thin,L,radius,s,shift,lean=lean)
+ long=exposed and lean and L>=max(3.2,16*broad)
  if lean:
   if thin<.082 or L<.396 or broad>.353:
    return _flat_stock(f,m,xyz,W,D,L,s,shift)
   # Substantial posts keep the clipped arris and one bowed section.
   knots=[(lip,0.),(L-lip,0.)]
-  if L>1.02:knots.insert(1,(L*(.53+.117*cos(s)),.57*radius))
+  if long:
+   # Limit unsupported runs of a chamfer on heavy, extended stock.
+   # Vary station spacing in metres and retain the worn shoulder.
+   n=math.ceil((L-2*lip)/.91)
+   wear=round(n*(.53+.117*cos(s)))
+   for i in range(1,n):
+    k=i+.14*sin(1.93*i+s*4.19)
+    knots.insert(-1,(lip+(L-2*lip)*k/n,.57*radius if i==wear else 0.))
+  elif L>1.02:knots.insert(1,(L*(.53+.117*cos(s)),.57*radius))
  rings=[]
  for l,loss in knots:
   t=l/L;camber=bow*4*t*(1-t)
   dx=camber*(.47*cos(s+1.47*t)+.239*sin(3*s+5.824*t))
   dy=camber*(.45*sin(s-.94*t)-.286+.171*cos(2*s+6.71*t))
   rings.append([xyz(u+dx,v+dy,l) for u,v in _dress(W,D,radius,s,t,loss,l)])
+ # Align charts on every clipped post. Additional physical stations
+ # are reserved for long exposed runs. L>1.02 is the first bowed cut.
+ if lean and L>1.02:first_side=len(f.faces[m])
  edge=_perimeter(rings[0])
  for j,(left,right) in enumerate(zip(rings,rings[1:])):
   if lean:_post_band(f,m,left,right,a,bx,centre,knots[j][0],knots[j+1][0],shift)
   else:_band(f,m,left,right,edge,knots[j][0],knots[j+1][0],shift)
+ if lean and L>1.02:_plane_guide(f,m,first_side)
  # An inset four-corner seat, joined by triangle mitres to the octagonal stock.
  # Use a centred endgrain tile on a real cross-cut. Broad panels keep face grain.
  end='endgrain' if max(D,W)<.366 else m

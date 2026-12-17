@@ -35,11 +35,10 @@ def wet_room(f,p):
  B=f.box
  split=p['split'];a=-6.1;b=split;w=b-a;m=(a+b)/2
  # Independent lime-lined vault bears on the thick party wall and the portico.
- for i in range(20):
-  def pt(j,d):
-   t=j*pi/20
-   return (m+(w*.5+d)*cos(t),2.337+(.653+d)*sin(t))
-  f.slab('ivory' if i%5 else 'freestone',[pt(i,0),pt(i,.135),pt(i+1,.135),pt(i+1,0)],0,5.689)
+ from lining import barrel
+ crosswall=.257
+ barrel(f,m,2.337,w/2,.653,.135,5.689,
+        ('ivory' if i%5 else 'freestone' for i in range(20)),right_bed=crosswall*.5-.014)
  for y in [-2.558,0,2.558]:
   f.arch('patina',m,y,2.307,w/2-.167,.215,.205,17,.573,True)
   if not f.lod:
@@ -49,7 +48,7 @@ def wet_room(f,p):
  with f.at(b,0,0,pi/2):
   f.arch('freestone',0,0,2.057,.986,.216,.453,15,.592)
   for s in [-1,1]:
-   B('brick',s*1.927,0,1.61,1.816,.257,3.22,hit=True)
+   B('brick',s*1.927,0,1.61,1.816,crosswall,3.22,hit=True)
    for j in range(6):B('splash' if j<2 else 'ivory',s*1.1,0,.174+j*.339,.265,.398,.335,.012)
    for h in (.142,1.946,2.055):B('patina',s*1.103,0,h,.337,.478,.111,.01)
    for t in [-1,1]:
