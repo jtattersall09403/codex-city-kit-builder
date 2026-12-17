@@ -13,37 +13,9 @@ sun=b.data.lights.new('Afternoon','SUN');sun.energy=3.9;sun.angle=.092;sun.color
 o=obj('West',sun);o.rotation_euler=mu.Vector((.58,.76,-1.12)).to_track_quat('-Z','Y').to_euler()
 atlas=Path(os.getenv('ASSEMBLY','atlas'))
 data=json.load(open(atlas/'city.json'))
-mats={}
-for m,(period,spec,rh) in data['surfaces'].items():
- mat=mats[m]=b.data.materials.new(m);mat.use_nodes=True
- nt=mat.node_tree;n=nt.nodes;bs=n['Principled BSDF'];bs.inputs['Roughness'].default_value=.83-spec*.0027
- if m in ['bronze','iron']:bs.inputs['Metallic'].default_value=.62
- for ext in ['','_n']:
-  tex=n.new('ShaderNodeTexImage');tex.image=b.data.images.load(os.path.abspath('materials/'+m+ext+'.png'))
-  if ext:
-   tex.image.colorspace_settings.name='Non-Color'
-   norm=n.new('ShaderNodeNormalMap');norm.inputs['Strength'].default_value=.72
-   nt.links.new(tex.outputs[0],norm.inputs['Color']);nt.links.new(norm.outputs[0],bs.inputs['Normal'])
-  else:nt.links.new(tex.outputs[0],bs.inputs['Base Color'])
- if m in ('wash','setts','cedar','oak'):
-  tex=n.new('ShaderNodeTexImage');tex.image=b.data.images.load(os.path.abspath('materials/'+m+'_s.png'))
-  tex.image.colorspace_settings.name='Non-Color'
-  wet=n.new('ShaderNodeMapRange');wet.inputs[1].default_value=.16;wet.inputs[2].default_value=.821
-  wet.inputs[3].default_value=.72;wet.inputs[4].default_value=.169
-  nt.links.new(tex.outputs[0],wet.inputs[0]);nt.links.new(wet.outputs[0],bs.inputs['Roughness'])
-  norm.inputs['Strength'].default_value=1.06
-  if m in ('cedar','oak'):
-   wet.inputs[1].default_value=.042;wet.inputs[2].default_value=.742
-   wet.inputs[3].default_value=.61;wet.inputs[4].default_value=.214
-   norm.inputs['Strength'].default_value=.91
- if m=='silt':
-  uv=n.new('ShaderNodeTexCoord');mul=n.new('ShaderNodeVectorMath');mul.operation='SCALE';mul.inputs[3].default_value=245
-  nt.links.new(uv.outputs['UV'],mul.inputs[0]);nt.links.new(mul.outputs[0],tex.inputs[0])
-  earth=n.new('ShaderNodeTexImage');earth.image=b.data.images.load(os.path.abspath('materials/earth.png'));nt.links.new(mul.outputs[0],earth.inputs[0])
-  mix=n.new('ShaderNodeMixRGB');mix.blend_type='MULTIPLY';mix.inputs[0].default_value=.67
-  nt.links.new(bs.inputs[0].links[0].from_socket,mix.inputs[1]);nt.links.new(earth.outputs[0],mix.inputs[2]);nt.links.new(mix.outputs[0],bs.inputs[0])
- if m=='amber':
-  bs.inputs['Emission Color'].default_value=(1,.39,.08,1);bs.inputs['Emission Strength'].default_value=.85
+import sys;sys.path.insert(0,str(Path(__file__).resolve().parent))
+import finish
+mats={m:finish.material(b,m) for m in data['surfaces']}
 L=int(os.getenv('LEVEL','0'));stream=np.memmap(atlas/f'city{L}.bin',dtype='f',mode='r').reshape(-1,8)
 meshes={}
 for k,info in data['pieces'].items():
@@ -58,7 +30,7 @@ for k,info in data['pieces'].items():
  for m,i,n in groups:mesh.materials.append(mats[m])
  mesh.polygons.foreach_set('material_index',np.repeat(np.arange(len(groups),dtype='i'),[g[2]//3 for g in groups]))
  mesh.update()
- if k in ('GalleryBay','Knee','WallFont','Order','Colonnade','CloisterArc','Lily','StoneSeat','RingBitt','Capstan','Davit','ReedSign','WallLamp'):
+ if k not in ('Land','Water'):
   mesh.polygons.foreach_set('use_smooth',np.ones(len(p)//3,dtype=bool))
   mesh.normals_split_custom_set(v[:,3:6].copy())
 for k,x,y,z,a,g,sx,sy,sz in data['layout']:
@@ -66,6 +38,11 @@ for k,x,y,z,a,g,sx,sy,sz in data['layout']:
  o=obj(k,meshes[k]);o.location=(x,y,z);o.rotation_euler.z=a;o.scale=(sx,sy,sz)
 import sys;sys.path.insert(0,os.path.abspath("src"))
 import light;light.apply(s,sun,mats)
+if not os.getenv('CLAY') and not os.getenv('NEUTRAL'):
+ from dependencies import lamps
+ for x,y,z,energy in lamps(data):
+  lamp=b.data.lights.new('Oil','POINT');lamp.color=(1,.475,.189);lamp.energy=energy;lamp.shadow_soft_size=.259
+  obj('Lamplight',lamp).location=(x,y,z)
 if os.getenv('CLAY'):
  grey=b.data.materials.new('Grey');grey.use_nodes=True
  surface=grey.node_tree.nodes['Principled BSDF']

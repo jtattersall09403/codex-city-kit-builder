@@ -21,12 +21,12 @@ def reedberth(A,craft='Canoe'):
 def moor(A,craft,anchors=None,pier=True):
  from compose import trader,lighter,twin
  {'twin':twin,'coaster':trader,'lighter':lighter}[craft](A)
- dock,reach,offset={'coaster':(6.002,3,-.4),'lighter':(3.943,2,.33),'twin':(4.41,2,.38)}[craft]
+ dock,reach,offset={'coaster':(6.002,3,-.4),'lighter':(3.943,2,.33),'twin':(4.41,2,-1.18)}[craft]
  if pier:
   for i in range(-reach,reach):
    A('Walk',offset+(i+.5)*4,dock,1.02,pi/2)
  if craft=='twin':
-  points=[(x,1.924,.928) for x in [-3.68,3.68]]
+  points=[(x,2.198,1.104) for x in [-3.68,3.68]]
  else:
   L,B,h,ts=(8.8,2.4,1.39,[-.766,.55]) if craft=='coaster' else (6.445,1.83,.917,[-.623,.757])
   points=[(L*t,B*breadth(t)-.199,h+rake(t)+.245) for t in ts]

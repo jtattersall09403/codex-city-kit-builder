@@ -12,6 +12,9 @@ def point(x,y,a,u,v):
 
 def build(lib,put):
  install(lib)
+ import arena_blocks,backing,quaywork,streetcraft
+ scene=getattr(put,'__globals__',{}).get('scene')
+ put=streetcraft.install(lib,put)
  geometry()
  rng=random.Random(49);pads=[];lots=[];homes=[];layout=[]
  def repeat(k,p,q,z,span,group,turn=0,depth=1,ht=1):
@@ -33,7 +36,7 @@ def build(lib,put):
   f.box('flags',0,0,-.048,3.198,3.198,.091,.007)
  lib['Plinth']=platform
  lib['Apron']=lambda f:f.box('damp',0,0,-.086,3.2,3.2,.172,.016,True)
- import blocks,footway
+ import blocks,footway,cityblocks
  footway.register(lib)
  blocks.register(lib)
  runs=json.loads((Path(__file__).parents[1]/'plans/streets.json').read_text())
@@ -43,6 +46,9 @@ def build(lib,put):
   slot=43 if name=='Weaver' else 44 if name=='Dyer' else len(homes)
   fit=joined.get(slot)
   if fit:x,y,a,n,d,storeys=[fit[k] for k in ('x','y','a','w','d','h')]
+  if slot in (8,9,27,35):
+   x,y,b,n,d={8:(-40.5,25.37,217,4,2),9:(-66.4,19.67,31,3,2),27:(-58.85,29.31,61,3,2),35:(-44.72,43.27,23,2,2)}[slot];a=math.radians(b)
+  adjacent=cityblocks.side(slot)
   man=name.startswith('Governor');wing='wing' in name;step=4.08 if man else 3.4
   w=n*3.2;length=d*3.2
   reserve(rect(x,y,w,length,a),z)
@@ -67,11 +73,14 @@ def build(lib,put):
      k=(m if not lvl else upper)+('entry' if entry else 'solid' if side!=0 and (i+side+lvl)%3==1 else 'light')
      if name=='Dibellaseum' and side==0 and not lvl and i in [0,4]:k='ochresolid'
      if not entry and name in ['Jail','Company'] and not lvl:k='Grille'
+     if side==2 and backing.covered(name,n-1-i,lvl):k=(m if not lvl else upper)+'solid'
+     if side in adjacent or arena_blocks.party(name,side,i,lvl):k='Party'
      if wing and side==0 and not entry:k='ochresolid'
      if man and not wing and side==0 and not entry and 3<=i<=7:k='Paired'
      from joinery import select
      k=select(k,i,lvl,side)
-     A(k,U,V,lvl*step,b,1,1,step/3.4)
+     if k=='Party':A(k,*point(U,V,b,0,.15),lvl*step,b)
+     else:A(k,U,V,lvl*step,b,1,1,step/3.4)
      if man and lvl==1:A('Cornice',U,V,step*2-.174,b)
      if entry:
       A('Casement' if balcony else 'Leaf',*point(U,V,b,0,.103),lvl*step,b,1,1,step/3.4)
@@ -85,9 +94,10 @@ def build(lib,put):
       if not man and side==0:pads.append((rect(*point(x,y,a,U,V-1.53),3.2,3.2,a),z-footway.RISE if stepped else z))
   pitch=name in ('General store','Company','Tenement 15','Tenement 17','Tenement 19','Tenement 23','Tenement 26','Tenement 27','Tenement 29','Tenement 32','Tenement 34','Tenement 36','Tenement 38','Tenement 40','Tenement 41')
   if fit:blocks.roof(A,n,d,storeys,fit['left'],fit['right'])
+  elif adjacent:blocks.roof(A,n,d,storeys,0,0)
   else:A('Gable' if wing else f'Pitch{n}x{d}' if pitch else f'Hip{n}x{d}',0,0,storeys*step)
-  if chim:A('Chimney',-w*.332,.511,storeys*3.4+(.19*d if not fit else .82*d))
-  if not man and name in plan['growth']:A('Creeper',w*(-.36 if gb==n-1 else .36),-length/2-.324,storeys*3.4-.179,0,.72,1,plan['growth'][name])
+  if chim:A('Chimney',-w*.332,.511,storeys*3.4+(.19*d if not (fit or adjacent) else .82*d))
+  if not man and name in plan['growth']:A('Creeper',w*(-.36 if gb==n-1 or name=='Tenement 39' else .36),-length/2-.324,storeys*3.4-.179,0,.72,1,plan['growth'][name])
   homes.append(dict(name=name,centre=[x,y,z],yaw=a,bays=[n,d],levels=storeys,party=fit,galleries=galleries,doors=portals,style=[m,upper]))
  # The wall has individual chords at survey bends. Gate axes follow the road, not the other gates.
  offsets=[]
@@ -127,7 +137,7 @@ def build(lib,put):
  palace(lib,put,at,house,reserve,sh.box)
  house('Courthouse',21,8,-pi/2,8,3,2,'ashlar','ashlar',12.696,False,False)
  put('Pronaos',21,-6,11.3,0,'Courthouse')
- house('Records',21,25.47,pi,3,2,1,'ashlar','plaster',11.3)
+ house('Records',21,25.39,pi,3,2,1,'ashlar','plaster',11.3)
  for x in np.arange(12,27,3.2):
   if abs(x-21)>5.5:put('Rail',x,-9,11.3,0,'Court')
  # west foot
@@ -157,8 +167,11 @@ def build(lib,put):
   house(plot['name'],x,y,plot['yaw'],*plot['bays'],plot['levels'],*plot['style'],z)
  house('Weaver',0,0,0,m='brick',upper='ochre')
  house('Dyer',0,0,0,m='ashlar',upper='plaster')
+ extra,closed=cityblocks.fill(lib,at,homes,reserve,roads,width)
+ closed.extend(arena_blocks.fill(lib,at,homes,reserve,roads,width))
  from terrace import place
  retaining=place(lib,put,at,roads)
+ closed.extend(backing.place(lib,at,homes,retaining,roads,width,reserve))
  # Twyllbek plaza, public and ruined gardens
  for i in range(7):
   for j in range(4):
@@ -192,21 +205,16 @@ def build(lib,put):
  lib['Abutment']=lambda f:(f.box('splash',0,0,-1.462,4.93,3.262,2.883,hit=True),f.box('patina',0,0,-.071,4.915,3.26,.106,.009))
  for x,y,a in [(103.87,-41.619,-1.1624),(74.63,-44.463,-1.4823),(-1.48,-86.385,.076),(-3.2,-64.84,.076)]:put('Abutment',x,y,2.6,a,'Bridge seats')
  # Castle Giovesse and watch
- for x,y,z,name in [(104,34,13.2,'Giovesse'),(139,-171,7.16,'Watch')]:
+ for x,y,z,name in [(104,34,18.,'Giovesse'),(139,-171,7.16,'Watch')]:
   x,y=register.place(x,y,name)
   A=at(x,y,0,name,z)
   if name=='Giovesse':
-   for s in (-1,1):
-    for u in (-6.4,0,6.4):A('Ruin',12.8*s,u,0,pi/2*s)
-    for v in (-10,10):
-     A('Keep',s*12.8,v,0,0,1,1,rng.uniform(.92,1.41))
-     A('Creeper',s*12.8,v-3.548,9.84,0,1.547,1,3.17)
-    A('Ruin',s*6.4,-10)
-    A('Twyllbek',s*4.6,3.47,0,pi/2)
-   A('Twyllbek',0,-10,0,0,1.42,1.52,1.43)
-   for j in range(3):A('Ruin',6.4*(j-1),10,0,pi)
-   for i in range(5):A('Shard',-9.6+i*4.8,9.95,5.14)
-   A('Stele',0,4.8);reserve(sh.box(x-17,y-14,x+17,y+14),z)
+   import castle
+   castle.build(A,lib)
+   reserve(sh.box(x-19.2,y-10,x+19.2,y+16.4),z)
+   from terrace import flight
+   flight(at(0,0,0,'Giovesse stair',0),*roads['Giovesse'][-3:-1],0,0)
+   castle.flanks(at(x,y-19.6,0,'Giovesse stair',13.2))
   else:
    reserve(sh.box(x-9,y-8,x+9,y+8),z)
  from outposts import rebuild
@@ -219,26 +227,28 @@ def build(lib,put):
  for j in range(5):put('Causeway',-3.02+j*.304,-67.598-3.99*j,2.6,.076,'Causeway')
  from boats import launch
  launch(lib,put,at)
+ quaywork.install(lib,put,at,homes,scene)
  from domestic import dress
  dress(lib,homes,at)
  sample=field(pads,retaining)
  import public_space
- public_space.install(lib,put,sample,wall,triangulation,homes,roads,width,rect)
+ public_space.install(lib,put,sample,wall,triangulation,homes,roads,width,rect,closed)
  lib['Land']=lambda f:terrain(f,sample)
  lib['Water']=lambda f:f.face('glaze',[(-2500,-2500,0),(2500,-2500,0),(2500,2500,0),(-2500,2500,0)])
  import lanes
  cut=sh.union_all([sh.box(-10,-85.6,10,-65.6),sh.LineString([(75.2,-44.4),(103,-42)]).buffer(3.34,cap_style='flat')])
- for i in (1,4):
-  start,end=roads['Triumph'][i:i+2]
+ cx,cy=register.place(104,34,'Giovesse')
+ cut=sh.union_all([cut,sh.box(cx-17.894,cy-13.47-10.52,cx-3.925,cy-13.47)])
+ for start,end in [roads['Giovesse'][-3:-1],roads['Triumph'][1:3],roads['Triumph'][4:6]]:
   cut=sh.union_all([cut,sh.LineString([start[:2],end[:2]]).buffer(3.616,cap_style='flat')])
- extensions=[sh.box(-53.84,-14.24,-49.81,1.421),sh.box(-45.08,-7.08,-43.86,1)]
+ extensions=extra+[sh.box(-53.84,-14.24,-49.81,1.421),sh.box(-45.08,-7.08,-43.86,1)]
  for h in homes:
   if h['name'].startswith(('Tenement','Cloister','General store','Company','Jail','Herbalist','Bathhouse','Smithy','Weaver','Dyer')):
    x,y,z=h['centre'];a=h['yaw'];n,d=h['bays']
    center=point(x,y,a,0,-1.6*d-1.034)
    apron=rect(*center,n*3.2+.157,2.297,a)
    extensions.append(apron)
- lanes.install(lib,put,roads,width,grade,cut,extensions)
+ lanes.install(lib,put,roads,width,grade,cut,extensions,apron_z=2.6)
  for k in ['Land','Water']:put(k,0,0,0,0,'Landscape')
  Path('survey/district.json').write_text(json.dumps(dict(homes=homes,roads=roads,pads=[(list(p.exterior.coords),z) for p,z in pads]),indent=1))
  print('Buildings',len(homes),flush=True)

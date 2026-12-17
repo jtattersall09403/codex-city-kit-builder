@@ -14,7 +14,8 @@ template<typename T> vector<T> readArray(istream& in,size_t count){
 }
 unsigned num(istream &in){return readArray<unsigned>(in,1)[0];}
 int main(int argc,char** argv){
- if(argc!=2)return 1;
+ if(argc!=3||string(argv[2])!="--finish-v1")return 1;
+ vector<pair<float,float>> finishes;
  NifFile f;
  f.Create(NiVersion::getSSE());
  auto& hdr=f.GetHeader();
@@ -24,6 +25,9 @@ int main(int argc,char** argv){
  for(unsigned g=0;g<groups;++g){
   auto letters=readArray<char>(cin,num(cin));
   string mat(letters.begin(),letters.end());
+  auto response=readArray<float>(cin,2);
+  if(!(response[0]>=1 && response[0]<=128 && response[1]>=0 && response[1]<=1))return 11;
+  finishes.emplace_back(response[0],response[1]);
   unsigned nv=num(cin),nt=num(cin);
   if(!nv||nv>65535||nt>65535)return 3;
   auto pos=readArray<Vector3>(cin,nv);
@@ -41,6 +45,9 @@ int main(int argc,char** argv){
   shader->bslspShaderType=0;
   shader->shaderFlags1=0x80000301;
   shader->shaderFlags2=0x8001;
+  shader->SetGlossiness(response[0]);
+  shader->SetSpecularStrength(response[1]);
+  if(mat=="bronze")shader->SetSpecularColor(Vector3(1.0f,0.714f,0.394f));
   tris+=nt;
  }
  unsigned boxes=num(cin);
@@ -72,7 +79,12 @@ int main(int argc,char** argv){
  if(f.Save(filesystem::path(argv[1])))return 6;
  NifFile check;if(check.Load(filesystem::path(argv[1])))return 7;
  if(check.GetShapes().size()!=groups)return 8;
+ unsigned idx=0;
  for(auto* s:check.GetShapes()){
+  auto* response=dynamic_cast<BSLightingShaderProperty*>(check.GetShader(s));
+  auto expected=finishes.at(idx++);
+  if(!response || response->GetGlossiness()!=expected.first ||
+     response->GetSpecularStrength()!=expected.second)return 12;
   vector<Triangle> r;s->GetTriangles(r);tris-=r.size();
   if(!s->HasNormals()||!s->HasTangents())return 9;
  }

@@ -2,7 +2,7 @@
 from pathlib import Path
 import zipfile,hashlib,json
 from tempfile import NamedTemporaryFile
-keys=['emblem','board','fence','arena','isolated','roof valleys','retaining face','multiscale surface irregularity','finial','party wall','footway','gutter','interior','grey','texture','mooring','collision','reference','dungeon','container','strongly connected','variation','skill','clearance','placement','overhead','12','profile','grid-pairs','height','aerial','tread','retest','party','traversal','unassigned ground','grassless','outward normal','abutment','open-space record','terrain','repository']
+keys=['inspect_city','grain.py','budget.py','survey','socket','mip','patrol','emblem','board','fence','arena','isolated','roof valleys','retaining face','multiscale surface irregularity','finial','party wall','footway','gutter','interior','grey','texture','mooring','collision','reference','dungeon','container','strongly connected','variation','skill','clearance','placement','overhead','12','profile','grid-pairs','height','aerial','tread','retest','party','traversal','unassigned ground','grassless','outward normal','abutment','open-space record','terrain','repository']
 out=Path('Release');out.mkdir(exist_ok=True)
 report={}
 for name in ['build-with-gideon','derive-architecture-kit']:

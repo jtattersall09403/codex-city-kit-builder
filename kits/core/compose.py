@@ -39,11 +39,14 @@ def house(A,bays=(3,2),levels=2,style=('brick','plaster'),entry=None,blank=(),ch
  for x in dormers:
   if abs(x)>1.6*n-1.256:raise ValueError('dormer beyond edge of roof')
   A('Dormer',x,-1.6*d+.317,3.4*levels+.357)
-def quay(A,bays,drains=(),rub=()):
+def quay(A,bays,drains=(),rub=(),rings=(),wear=()):
  for j,kind in enumerate(bays):
   if kind not in ('stairs','bitt','hoist','warp','gauge','clear'):raise ValueError(kind)
   P=A.child([j*4.8,0,0,0],str(j+1))
   P('Bank');dockbay(P,kind,j in drains,j in rub)
+  if kind=='stairs' and (j in rings or j in wear):raise ValueError('protect stair recess')
+  if j in rings:P('WarpEye',-1.933,-3.7215,-.535)
+  if j in wear:P('WearSill',-1.923,-3.352)
   if kind=='stairs':P('Landing',0,-5.232,-1.60)
 def gate(A,left=1,right=1,roof=True):
  A('Throat')
@@ -54,15 +57,17 @@ def gate(A,left=1,right=1,roof=True):
 def repeat(A,piece,count,pitch):
  if count<1 or not any(pitch):raise ValueError('invalid array')
  for j in range(count):A(piece,*[j*v for v in pitch])
-def reed(A):
+def reed(A,trim="Fork",offset=0):
+ if trim not in ("Fork","Ripple","Spate"):raise ValueError("unknown eave trim")
+ A("Eave"+trim);A("ThatchHem",0,0,0,offset*pi/6)
  A('Trestle');A('Saxhleel');A('Leaf',0,-3.204)
 def twin(A):
  for s in [-1,1]:A('Float',0,s*1.58)
- A('TwinDeck');A('ReedCabin',-.314,0,.913,-pi/2);A('Leaf',-.413,0,.913,-pi/2);A('BoardStrip',-1.92,2.057,.917)
+ A('TwinDeck');A('ReedCabin',-.314,0,.913,-pi/2);A('Leaf',-.413,0,.913,-pi/2);A('BoardStrip',-1.92,2.057,.936,0,1,.532)
 def trader(A):
- A('Coaster');A('Rig',-1.527,0,1.39);A('Cabin',3.671,0,1.39,-pi/2);A('Leaf',3.635,0,1.39,-pi/2);A('Hatch',1.417,-.964,1.397);A('Gangway',0,2.213,1.02)
+ A('Coaster');A('Rig',-1.527,0,1.39);A('Cabin',3.671,0,1.39,-pi/2);A('Leaf',3.635,0,1.39,-pi/2);A('Hatch',1.417,-.964,1.397);A('Gangway',0,2.213,1.02,0,1,.815)
 def lighter(A):
- A('Lighter');A('Rig',-1.506,0,.917,0,.74,.74,.74);A('Hatch',1.93,0,.923);A('BoardStrip',0,1.625,.916)
+ A('Lighter');A('Rig',-1.506,0,.917,0,.74,.74,.74);A('Hatch',1.93,0,.923);A('BoardStrip',0,1.625,.935,0,1,.511)
 from waterside import gang,moor,reedberth
 from terrace import parapet,flight,pitched
 def bridge(A,count=3,arched=True):
@@ -70,18 +75,24 @@ def bridge(A,count=3,arched=True):
  pitch=6.4 if arched else 4
  repeat(A,'Viaduct' if arched else 'Causeway',count,[0,pitch,0])
  for y in (-pitch/2-.51,pitch*(count-.5)+.51):A('Abutment',0,y,-.003)
-def ruins(A,width=3,depth=3,growth=True):
+def ruins(A,width=3,depth=3,growth=True,raised=False):
  if width%2!=1 or width<3 or depth<2:raise ValueError('central gate needs odd bays')
  dx=(width+1)*3.2;dy=(depth+1)*3.2
  for s in [-1,1]:
-  for i in range(depth):A('Ruin',s*dx,(i-(depth-1)*.5)*6.4,0,s*pi/2)
+  for i in range(depth):
+   for k in (['Ruin','Scarp'] if raised else ['Ruin']):A(k,s*dx,(i-(depth-1)*.5)*6.4,0,s*pi/2)
   for t in [-1,1]:
    A('Keep',s*dx,t*dy)
+   if raised:
+    for a in (0,pi/2,pi,3*pi/2):A('Scarp',s*dx+2.964*sin(a),t*dy-2.964*cos(a),0,a)
    if growth:A('Creeper',s*dx,t*dy-3.548,9.84,0,1.547,1,3.17)
  for i in range(width):
   x=(i-(width-1)*.5)*6.4
   A('Ruin',x,dy,0,pi)
   if x:A('Ruin',x,-dy)
+  if raised:
+   A('Scarp',x,dy,0,pi)
+   if x:A('Scarp',x,-dy)
  A('Twyllbek',0,-dy,0,0,1.42,1.52,1.43)
 def garden(A,bays=6,broken=(),openings=(),planted=True):
  if bays<4:raise ValueError('at least four bays')
@@ -94,12 +105,23 @@ def garden(A,bays=6,broken=(),openings=(),planted=True):
  A('Stele')
 from commons import forecourt,portico,watercourt,council,lookout,shelter
 import chapel
+import castle
 def cloister(A,count=2,fountain=-1):
  chapel.court(A,count)
  for s in (-1,1):chapel.assemble(A,count,s,s==fountain)
 import blocks
+import returns,rings,backing,streetcraft,reedcourt
 from heraldry import signboard
-recipes={'sign':signboard,'row':blocks.row,'cloister':cloister,'shelter':shelter,'lookout':lookout,'council':council,'portico':portico,'forecourt':forecourt,'watercourt':watercourt,'pit':lambda A:A('Arena'),'garden':garden,'ruins':ruins,'bridge':bridge,'flight':flight,'terrace':parapet,'boardwalk':gang,'berth':moor,'slip':reedberth,'house':house,'hut':assemble,'quay':quay,'gate':gate,'repeat':repeat,'lodge':reed,'customs':customs}
+import arena_blocks
+def common(A,drains=True):
+ A('ReedCourt')
+ if drains:
+  A('Runoff',-5.608,2.018,.026)
+  A('Runoff',-.392,2.018,.026,0,.677)
+def pier_repair(A,side=1):
+ if side not in (1,-1):raise ValueError('repair side')
+ A('Ropewalk');A('PileSister',side*1.465,0,0,side*pi/2)
+recipes={'common':common,'pier-repair':pier_repair,'arena':arena_blocks.court,'arena-join':arena_blocks.link,'outshut':reedcourt.house,'gallery':backing.gallery,'doorway':streetcraft.doorway,'stair-flanks':castle.flanks,'stalls':rings.stalls,'return':returns.wing,'sign':signboard,'row':blocks.row,'cloister':cloister,'shelter':shelter,'lookout':lookout,'council':council,'portico':portico,'forecourt':forecourt,'watercourt':watercourt,'pit':lambda A:A('Arena'),'garden':garden,'ruins':ruins,'bridge':bridge,'flight':flight,'terrace':parapet,'boardwalk':gang,'berth':moor,'slip':reedberth,'house':house,'hut':assemble,'quay':quay,'gate':gate,'repeat':repeat,'lodge':reed,'customs':customs}
 class Group:
  def __init__(self,rows,name='',origin=(0,0,0),angle=0):self.rows=rows;self.name=name;self.origin=np.array(origin);self.angle=angle
  def pos(self,x,y,z):return self.origin+frame(self.angle)@[x,y,z]
@@ -136,7 +158,7 @@ def catalogue():
  city=json.load(open('atlas/city.json'))
  entries={}
  for key,v in city['pieces'].items():
-  if key in ('Water','Land') or key.startswith(('Lane','Yard')):continue
+  if key in ('Water','Land') or key.startswith(('Lane','Yard','Saddle','LeanTo','RimLink','LeanReed')):continue
   g=geometry(city,key,0);pos=np.concatenate(list(g.values()))[:,:3]
   entries[key]=dict(bounds=[f(pos,0).astype(float).round(5).tolist() for f in (np.min,np.max)],materials=list(g),sockets=v['sockets'],proxies=len(v['hulls']),near=sum(n for _,i,n in v['0'])//3,far=sum(n for _,i,n in v['1'])//3)
  Path('survey/catalogue.json').write_text(json.dumps(entries,indent=1))
@@ -149,6 +171,9 @@ def publish(spec,folder):
  extras={}
  for key in dict.fromkeys(r[0] for r in rows):
   if key in entries:continue
+  if key in reedcourt.variants:extras[key]=reedcourt.variants[key];continue
+  if key in backing.variants:extras[key]=backing.variants[key];continue
+  if key in returns.variants:extras[key]=returns.variants[key];continue
   match=re.fullmatch(r'(?:Hip|Pitch)([1-9][0-9]*)x([1-9][0-9]*)',key)
   if not match:raise ValueError('unknown part '+key)
   n,d=map(int,match.groups())

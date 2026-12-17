@@ -1,0 +1,345 @@
+"""Independent boat cells, in metres. +Y into cabins. -X forward in holds.
+References: docs/research/new-art/interiors-by-kind.md §3 and Review/Studies/{Twin,Coaster}.
+Structural and service sockets only. Door and hatch models remain distinct references.
+"""
+from fabric import *
+from functools import partial
+from fittings import lantern,hoop
+from estuary import binding
+from boats import breadth,rise_fraction
+
+def rooms():
+ return site_plan('holds.json')
+
+def pin(f,x,y,z,r=.021,m='bronze'):
+ if not f.lod:f.turn(m,x,y,[(z-.019,r*.72),(z,r),(z+.009,r*.87),(z+.013,r*.51)],7)
+def lamp(f,x,y,z):
+ # A fixed lantern sits in an iron foot, the wall arm holds the top loop.
+ B=f.box
+ B('oak',x,y+.286,z+.038,.332,.111,.877,.018)
+ B('iron',x,y+.224,z+.19,.156,.064,.614,.012)
+ B('iron',x,y+.138,z-.286,.149,.338,.048,.008)
+ f.turn('bronze',x,y,[(z-.313,.059),(z-.295,.085),(z-.259,.079)],10)
+ f.beam('iron',(x,y+.27,z+.417),(x,y-.069,z+.417),.047,rounds=7)
+ f.beam('bronze',(x,y-.046,z+.417),(x,y-.085,z+.417),.077,rounds=8)
+ for sign in (-1,1):
+  X=x+sign*.096
+  f.beam('iron',(X,y+.221,z+.132),(X,y+.061,z+.396),.034,rounds=6)
+  f.beam('iron',(X,y+.035,z+.406),(x,y+.035,z+.416),.049,rounds=7)
+  for h in (-.311,.409):
+   f.beam('bronze',(X,y+.24,z+h),(X,y+.173,z+h),.045,rounds=7)
+ with f.at(x,y,z):lantern(f,True)
+
+def portlight(f,w,y):
+ # Local wall at y=0 viewed from -Y. Six glazed ports align to the exterior.
+ B=f.box
+ B('glaze',0,.027,1.397,.827,.064,1.05)
+ f.slab('glaze',[(.382*cos(a),1.872+.215*sin(a)) for a in np.linspace(0,pi,15)],.019,.051)
+ f.arch('cedar',0,-.026,1.876,.389,.092,.132,13,.213)
+ for z in (.836,1.879):B('oak',0,-.061,z,.998,.147,.098,.008)
+ for s in (-1,1):
+  B('cedar',s*.428,-.044,1.364,.085,.128,1.09,.006)
+  B('bronze',s*.43,-.106,1.366,.019,.022,.997,.004)
+  for h in (.936,1.768):
+   f.beam('bronze',(s*.431,-.084,h),(s*.431,-.136,h),.045,rounds=7)
+ for i in (-1,0,1):
+  f.beam('bronze',(i*.194,-.018,.86),(i*.194,-.018,1.899),.022,rounds=7)
+ for z in (1.211,1.561):B('bronze',0,-.014,z,.819,.038,.031)
+ if not f.lod:
+  for j in range(1,6):
+   a=pi*j/6
+   f.beam('bronze',(0,-.013,1.867),(.378*cos(a),-.013,1.878+.232*sin(a)),.024,rounds=6)
+
+def barrel(f,w,L,rows):
+ B=f.box
+ def roof(a):return (w*cos(a),2.327+.646*sin(a))
+ for i in range(18):
+  p,q=roof(i*pi/18),roof((i+1)*pi/18)
+  f.slab('cedar' if i%5 else 'oak',[p,(p[0],p[1]+.083),(q[0],q[1]+.083),q],L/2,L+.129)
+ for i,y in enumerate(rows):
+  f.arch('drift',0,y,2.311,w-.108,.136,.15,15,.541)
+  if not f.lod:f.arch('bronze',0,y-.071,2.31,w-.105,.017,.026,17,.554,False)
+  for s in (-1,1):
+   x=s*(w-.053)
+   f.box('oak',x,y,1.171,.119,.163,2.342,.013)
+   f.box('madder',x-s*.058,y,1.182,.032,.112,1.781,.006)
+   for z in (.265,.443,1.971,2.173):
+    f.box('bronze',x-s*.024,y,z,.129,.177,.044,.006)
+   f.beam('oak',(x,y,1.935),(s*(w-.374),y,2.663),.117,.135,.012)
+ for s in (-1,1):
+  for z in (.127,.65,2.238):B('oak',s*(w-.053),L/2,z,.131,L+.025,.127,.009)
+  for z in (.234,.593,2.175):B('bronze',s*(w-.079),L/2,z,.046,L,.028,.003)
+  for i,(a,b) in enumerate(zip(rows,rows[1:])):
+   y=(a+b)/2
+   with f.at(s*w,y,0,-s*pi/2):
+    # Plank the wall around the light. The glazing has a full return at both edges.
+    for v in (-1,1):B('drift',v*((b-a)+.754)/4,.044,1.168,((b-a)-.754)/2+.021,.109,2.336,.008)
+    B('drift',0,.05,.395,.777,.119,.847,.009)
+    B('drift',0,.085,2.112,.787,.082,.51,.008)
+    portlight(f,w,y)
+    for j in range(4):B('madder',(j-1.5)*.213,-.009,.399,.207,.048,.317,.007)
+    f.socket('daylight',0,-.245,1.47)
+ for y in (0,L):
+  f.slab('madder',[roof(a) for a in np.linspace(0,pi,19)],y,.15)
+  B('oak',0,y,2.315,w*2+.111,.216,.104,.011)
+  for x in (-.53,0,.53):
+   f.beam('bronze',(x,y-.083,2.384),(x,y+.083,2.384),.048,rounds=7)
+ with f.at(0,L,0):
+  for i in range(16):
+   a=tau*i/16
+   f.beam('bronze',(.093*cos(a),-.099,2.553+.093*sin(a)),(.242*cos(a),-.099,2.553+.225*sin(a)),.038)
+  f.beam('bronze',(0,-.084,2.553),(0,-.141,2.553),.147,rounds=10)
+
+def woven(f,w,L,rows):
+ B=f.box
+ # Four faces of the hipped liner rise to the rack beams.
+ def ring(d,h):
+  return [(s*(w-d),L*.5+t*(L*.5-d),h) for s,t in [(-1,-1),(1,-1),(1,1),(-1,1)]]
+ rings=[ring(0,2.317),ring(.381,3.074),ring(.756,3.714)]
+ for a,b in zip(rings,rings[1:]):
+  for j in range(4):
+   f.face('wicker',[a[j],b[j],b[j-1],a[j-1]][::-1])
+   f.beam('drift',a[j],b[j],.121,rounds=7)
+   f.beam('drift',a[j],a[j-1],.118,rounds=7)
+ B('drift',0,L*.5,3.717,2*(w-.707),L-1.42,.142,.008)
+ for i,y in enumerate(rows):
+  for s in (-1,1):
+   x=s*(w-.083)
+   f.turn('drift',x,y,[(-.036,.113),(2.358,.102)],10)
+   for h in (.099,.982,1.722,2.129):binding(f,x,y,h,.116)
+   f.beam('drift',(x,y,1.763),(s*(w-.534),y,2.261),.109,rounds=7)
+  f.beam('drift',(-w,y,2.279),(w,y,2.279),.141,rounds=8)
+ for s in (-1,1):
+  B('wicker',s*(w+.027),L/2,1.186,.106,L+.072,2.394)
+  for z in [.093,.972,1.671,2.221]:
+   B('drift',s*(w-.036),L/2,z,.098,L,.082,.006)
+  B('lozenge',s*(w-.017),L/2,1.347,.051,L,.607)
+  for i in range(1,14):
+   y=i*L/14
+   for z in (0,1.703):f.beam('cord',(s*(w-.038),y,z+.12),(s*(w-.038),y+.026,z+.889 if z==0 else 2.235),.033,rounds=6)
+  for j in (1,2,3):
+   y=.1+j*(L-.2)/4
+   f.beam('drift',(s*w,y,2.256),(s*(w-.735),y+.308*(L/2-y),3.692),.099,rounds=7)
+ for z in (.152,.996,1.676,2.165):B('drift',0,L-.061,z,w*2,.091,.091,.008)
+ B('lozenge',0,L-.027,1.347,w*2,.057,.62)
+ for s in (-1,1):
+  f.beam('drift',(s*(w-.132),L-.086,.103),(s*.47,L-.096,.965),.105,rounds=7)
+
+def cabin(f,spec):
+ w=spec['width']/2;L=spec['length'];n=spec['bays'];reed=spec['kind']=='woven'
+ assert 1.196<w<2.6 and L>2.5 and n>=2 and (reed or (L-.16)/n>1.06)
+ B=f.box
+ f.socket('entry',*spec['transform'])
+ f.socket('arrival',*spec['arrival'])
+ f.hit(0,L/2,-.087,2*w+.28,L+.294,.174)
+ B('oak',0,-.066,.007,1.719,.297,.043,.008)
+ B('drift',0,L/2,-.135,2*w+.28,L+.294,.122)
+ count=round(2*w/.195)
+ for i in range(count):
+  x=(i+.5-count/2)*2*w/count
+  B('oak' if (i+1)%5 else 'drift',x,L/2,-.043,2*w/count-.004,L+.294,.088,.007)
+  if not f.lod:
+   for y in (.192,L/2,L-.23):pin(f,x,y,.001,.014,'iron')
+ material='wicker' if reed else 'oak'
+ B(material,0,L+.022,1.172,w*2+.104,.138,2.383,hit=True)
+ B(material,0,-.026,2.318,w*2+.102,.148,.094,hit=True)
+ for s in (-1,1):
+  B(material,s*(w+.75)/2,-.027,1.129,w-.743,.164,2.342,hit=True)
+  B('drift',s*.817,.066,1.157,.156,.212,2.347,.009)
+  B('oak',s*.759,spec['transform'][1]-.086,1.127,.097,.103,2.277,.009)
+  for h in (.318,1.81):
+   B('iron',s*.764,.059,h,.142,.135,.121,.009)
+   f.turn('bronze',s*.717,.091,[(h-.086,.024),(h-.067,.035),(h+.061,.034),(h+.084,.021)],9)
+  B('bronze' if not reed else 'cord',s*.817,.178,1.147,.094,.028,2.229,.004)
+  f.hit(s*(w-.065),L/2,1.12,.196,L,2.29)
+  f.socket('berth',s*(w-.562),L*.572,0)
+ (woven if reed else barrel)(f,w,L,np.linspace(.087,L-.074,n+1))
+ lamp(f,0,L-.294,1.549)
+ f.hit(0,L/2,3.779 if reed else 3.05,2*w,L,.132)
+ if not reed:
+  for i in range(13):
+   x=(i-6)*w*2/13
+   B('oak',x,L-.061,1.157,w*2/13-.006,.047,2.343,.007)
+   if i and not f.lod:B('shadow',x-w/13,L-.073,1.157,.014,.012,2.306)
+  for z in (.147,.706,2.169):
+   B('drift',0,L-.105,z,w*2,.076,.098,.008)
+   B('bronze',0,L-.146,z,w*2,.019,.019)
+  for s in (-1,1):
+   for x in (.32,1.017):
+    X=x*s*w/1.337
+    B('cedar',X,L-.095,1.423,.071,.068,1.5,.008)
+   for z in (.819,2.05):
+    B('madder',s*.667*w/1.337,L-.089,z,.627*w/1.337,.038,.122,.002)
+    for x in [.428,.663,.908]:
+     f.beam('bronze',(s*x*w/1.337,L-.099,z),(s*x*w/1.337,L-.121,z),.051,rounds=8)
+   f.beam('oak',(s*w*.91,L-.119,.117),(s*w*.52,L-.119,.704),.081,.079,.006)
+
+def loft_x(f,m,a,b,profile):
+ # Sections in the YZ plane wind around +X. Keep the fibre direction down the strake.
+ f.loft(m,[[(x,y,z) for y,z in profile(x)] for x in (a,b)],(f.r.random(),f.r.random()))
+
+def ladder(f,x,y,h,side):
+ B=f.box
+ top=y+side*.791
+ foot=side*(.79 if y else .252)
+ def at(z):return foot+(top-foot)*z/h
+ for s in (-1,1):
+  u=x+s*.344
+  f.beam('cedar',(u,foot,-.024),(u,top,h),.112,.143,.011,hit=True)
+  for z in (.108,h-.189):
+   B('iron',u,at(z),z,.148,.181,.109,.007)
+   f.beam('bronze',(u,at(z),z),(u,at(z)-.125*side,z),.062,rounds=8)
+  if not f.lod:
+   a=(u,at(h-.733),h-.733)
+   b=(u,at(h-.291)-.165*side,h-.291)
+   for p,q in zip([a,(u,at(h-.644)-.165*side,h-.644),b],[(u,at(h-.644)-.165*side,h-.644),b,(u,at(h-.231),h-.231)]):
+    f.beam('bronze',p,q,.038,rounds=7)
+ for j in range(7):
+  z=.221+j*(h-.501)/6
+  B('oak',x,at(z),z,.813,.131,.093,.013)
+  for s in (-1,1):
+   pin(f,x+s*.264,at(z),z+.046,.017)
+ B('drift',x,foot,.045,.919,.241,.104,.012,True)
+ f.socket('ladder',x,foot,0)
+ # Full proxy up the inclined companion, while the top cover stays independent.
+ q=atan2(foot-top,h)
+ with f.at(x,(top+foot)/2,h/2,axes=np.array([[1,0,0],[0,cos(q),-sin(q)],[0,sin(q),cos(q)]])):
+  f.hit(0,0,0,.782,.132,hypot(h,top-foot))
+
+def cargo(f,spec):
+ xh,yh,h,a=spec['transform']
+ B=f.box;L=spec['length']/2;W=spec['beam']/2
+ deck=spec['freeboard'];draft=spec['draft'];mast=spec['mast'];pitch=spec['pitch']
+ H=h-.08;salt=spec['kind']=='salt'
+ start,end=-.578*L,.686*L
+ left,right=xh-1.051,xh+1.051
+ assert start+.72<mast<left-.5 and right<end-.43 and deck+draft-h>.198 and 2.089<=h<3.6
+ def width(x,z):
+  u=rise_fraction(z-h+deck,draft,deck)
+  t=x/(L*(.861+.139*min(1,u)))
+  return W*breadth(t)*(.28+.72*max(0,sin(min(1,u*1.23)*pi/2))**.72)-(.082 if salt else .124)
+ assert width(xh,H)>abs(yh)+.908
+ f.socket('exit',xh,yh,h,a)
+ f.socket('arrival',*spec['arrival'])
+ # Frame pitch resets at both coamings, avoid a frame through the hatch.
+ xs=[]
+ for p,q in ((start,left),(left,right),(right,end)):
+  n=max(1,round((q-p)/pitch)) if p!=left else 1
+  xs.extend(np.linspace(p,q,n+1)[:-1])
+ xs.append(end)
+ heights=[-.073,.086,.256,.477,.714,1.018,1.331,1.591,1.831,H+.035]
+ for k,(p,q) in enumerate(zip(xs,xs[1:])):
+  aperture=p==left
+  for s in (-1,1):
+   for i,(z,v) in enumerate(zip(heights,heights[1:])):
+    def section(x):
+     low=width(x,z);high=width(x,v)
+     profile=[(s*low,z),(s*(low+.063),z),(s*(high+.063),v),(s*high,v),(s*(high-.012),v-.023)]
+     return profile[::s]
+    loft_x(f,'drift' if i%4 else 'oak',p,q,section)
+    # Match collision to the sloping bilge, never the top breadth of the ship.
+    lo=min(width(p,z),width(q,z));hi=min(width(p,v),width(q,v))
+    if i in (0,2,4,6,8):
+     U=heights[min(i+2,len(heights)-1)]
+     hi=min(width(p,U),width(q,U))
+     r=-s*atan2(hi-lo,U-z)
+     with f.at((p+q)/2,s*((lo+hi)*.5-.015),(z+U)/2,axes=np.array([[1,0,0],[0,cos(r),-sin(r)],[0,sin(r),cos(r)]])):
+      f.hit(0,0,0,q-p+.008,.127,hypot(U-z,hi-lo)+.023)
+   # Rub rails keep lashings off softer strakes.
+   for z in (.326 if salt else .514,1.442):
+    f.beam('oak',(p,s*(width(p,z)-.048),z),(q,s*(width(q,z)-.048),z),.101,.132,.009)
+  # Ceiling and floor planks follow the bow taper, leaving a genuine opening.
+  for z,hole in [(H,aperture),(0,False)]:
+   count=round(W*(7 if z else 4.4))
+   for i in range(count):
+    def bed(x):
+     half=width(x,z)+.033
+     if hole:
+      if i<count//2:a,b,n,u=-half,yh-.824,count//2,i
+      else:a,b,n,u=yh+.824,half,count-count//2,i-count//2
+     else:a,b,n,u=-half,half,count,i
+     low=a+(b-a)*u/n;high=a+(b-a)*(u+1)/n
+     top=z+.056 if z else .001
+     bottom=z if z else -.082
+     return [(low,bottom+.006),(low+.006,bottom),(high-.005,bottom),(high,bottom+.005),(high,top-.009),(high-.007,top),(low+.004,top),(low,top-.006)]
+    loft_x(f,'oak' if (i+k)%4 else 'drift',p,q,bed)
+   m=(p+q)/2;w=min(width(p,z),width(q,z))
+   if not hole:f.hit(m,0,z+(.029 if z else -.049),q-p+.003,w*2,.094 if z else .097)
+   else:
+    for t in [-1,1]:
+     y=yh+t*.824
+     f.hit(m,(y+t*w)/2,H+.03,q-p,abs(t*w-y),.069)
+  if salt and not aperture:
+   # Raised dunnage battens on the dry-cargo ship stand off the bilge.
+   for s in (-1,1):
+    y=s*.677
+    if min(width(p,.05),width(q,.05))<.81:continue
+    B('cedar',(p+q)/2,y,.046,q-p-.012,.124,.096,.011,True)
+    for x in (p+.095,q-.095):
+     pin(f,x,y,.094,.021)
+     B('iron',x,y,.047,.059,.133,.103,.007)
+    f.socket('dunnage',(p+q)/2,y,.095)
+  for x in (p+.134,q-.134):
+   for y in [-.416,-.235,.235,.416]:pin(f,x,y,0,.015,'iron')
+  if aperture:continue
+  # Fixed eyes at tie-down points, clear of the central bilge covers.
+  for s in (-1,1):
+   y=s*(width(p,.347 if salt else .526)-.142)
+   B('iron',p,y,.355 if salt else .54,.102,.122,.127,.009)
+   hoop(f,p,y-.053*s,.256 if salt else .441,.083,.022)
+   f.socket('tie',p,y,.291 if salt else .468)
+  if k%2==0:
+   x=(p+q)/2
+   B('shadow',x,0,.005,.573,.309,.017)
+   for i in range(7):B('iron',x+.079*(i-3),0,.018,.045,.334,.026,.004)
+   for s in [-1,1]:B('oak',x,s*.154,.021,.634,.039,.027,.004)
+ # Frames, knees and timber ceiling beams all land on the same transverse stations.
+ for x in xs:
+  w=width(x,H)
+  B('oak',x,0,H-.053,.135,2*w+.029,.127,.012,True)
+  for s in (-1,1):
+   for j,(z,v) in enumerate(zip(heights,heights[1:])):
+    def p(t):return x,s*(width(x,t)-.041),t
+    f.beam('oak',p(z),p(v),.129,.144,.01)
+    if j in (2,4,6):
+     y=p(z)[1]
+     f.beam('iron',(x,y,z),(x,y-s*.144,z),.057,rounds=7)
+   f.beam('drift',(x,s*(w-.071),H-.513),(x,s*(w-.502),H-.053),.147,.125,.011)
+   if salt:
+    B('cedar',x,s*(w-.142),1.54,.101,.115,.512,.009)
+ for x,t in [(start,-1),(end,1)]:
+  f.hit(x,0,H/2,.149,2*width(x,H),H)
+  for z,v in zip(heights,heights[1:]):
+   w,u=width(x,z)+.038,width(x,v)+.038
+   loft_x(f,'cedar' if salt else 'drift',x-.048,x+.048,lambda X:[(-w,z),(w,z),(u,v),(-u,v)])
+   B('shadow',x-.049*t,0,z,.022,2*w-.058,.012)
+  for s in (-1,1):
+   B('oak',x-.068*t,s*.362,H/2,.101,.124,H,.012)
+   f.beam('oak',(x-.061*t,s*.379,.083),(x-.061*t,s*(width(x,H)-.126),H-.09),.124,.108,.009)
+  with f.at(x-.355*t,0,0,-t*pi/2):lamp(f,0,0,1.429)
+ # Split mast partners take the mast through the overhead planking into the step.
+ r=.151 if salt else .203
+ f.turn('oak',mast,0,[(-.031,r+.012),(H+.027,r)],12)
+ f.hit(mast,0,H/2,2*r,2*r,H)
+ for z in (.241,H-.217):
+  f.turn('iron',mast,0,[(z,r+.034),(z+.024,r+.046),(z+.121,r+.043),(z+.128,r+.024)],14)
+ for z in (.082,H-.083):
+  B('drift',mast,0,z,.644,.612,.168,.019)
+  for x in (-.251,.251):
+   for y in (-.222,.222):pin(f,mast+x,y,z+.085,.026)
+ # Backplate on the aft face of the mast, held by two shrunk hoops.
+ with f.at(mast+r+.277,0,0,pi/2):lamp(f,0,0,1.318)
+ for z in (.987,1.673):
+  f.turn('iron',mast,0,[(z,r+.024),(z+.062,r+.023)],13)
+ for s in (-1,1):
+  B('cedar',xh,yh+s*.824,H-.021,2.176,.131,.156,.011)
+  B('iron',xh,yh+s*.774,H-.05,2.19,.049,.088,.007)
+  for i in range(9):
+   f.beam('bronze',(xh-.98+.245*i,yh+s*.794,H-.067),(xh-.98+.245*i,yh+s*.728,H-.067),.039,rounds=6)
+ ladder(f,xh,yh,h,1 if salt else -1)
+
+def register(lib,plans=None):
+ for spec in (plans or rooms()).values():
+  key=spec['shell']
+  if key in lib:raise ValueError('duplicate room '+key)
+  lib[key]=partial(cabin if spec['kind'] in ('barrel','woven') else cargo,spec=spec)

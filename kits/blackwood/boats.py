@@ -7,11 +7,19 @@ def line(f,p,q,d=.047,drop=.16,n=8,m='cord'):
  for i in range(n):f.beam(m,pt(i/n),pt((i+1)/n),d,rounds=5)
 def rake(t):return .27*abs(t)**4+.91*max(-t,0)**12+.14*max(t,0)**4
 def breadth(t):return (1-.949*abs(t)**2.75 if t<0 else 1-.449*t**3)
+LIGHTER_DRAFT=1.53
+def rise_fraction(z,draft,deck):
+ # Fair the salt lighter below its original waterline for a standing salt hold.
+ # Preserve its dry sides, sheer, deck stations and waterline breadth.
+ if draft==LIGHTER_DRAFT:
+  if z<0:return .635/(deck+.635)*max(0.,1+z/draft)**.232
+  return (z+.635)/(deck+.635)
+ return (z+draft)/(deck+draft)
 def hull(f,L=17.6,B=4.8,draft=.95,deck=1.39):
  # Each station meets all plank courses, raised wale, deck and bulwark.
  n=12 if f.lod else 24;steps=np.linspace(-1,1,n+1)
  def pt(t,s,z,delta=0):
-  u=(z+draft)/(deck+draft)
+  u=rise_fraction(z,draft,deck)
   width=(.28+.72*max(0,sin(min(1,u*1.23)*pi/2))**.72)*breadth(t)
   return [t*L*.5*(.861+.139*min(1,u)),s*(B*.5*width+delta),z+rake(t)*max(0,u)**1.43]
  for s in [-1,1]:
@@ -167,7 +175,7 @@ def painter(f):
  line(f,(0,0,0),(4,0,-.713),.067,.396,18)
 
 def launch(lib,put,at):
- lib.update(Lighter=lambda f:hull(f,12.89,3.66,.635,.917),BoardStrip=boardstrip,Coaster=hull,Cabin=deckhouse,Rig=sail,Hatch=hatch,Gangway=gang,Painter=painter)
+ lib.update(Lighter=lambda f:hull(f,12.89,3.66,LIGHTER_DRAFT,.917),BoardStrip=boardstrip,Coaster=hull,Cabin=deckhouse,Rig=sail,Hatch=hatch,Gangway=gang,Painter=painter)
  # aft and forward bollards connect to actual outer pier piles
  moored=[]
  def ties(name,pts):
@@ -178,15 +186,15 @@ def launch(lib,put,at):
  def trader(x,y,name):
   A=at(x,y,0,name,0)
   A('Coaster');A('Cabin',3.671,0,1.39,-pi/2);A('Leaf',3.635,0,1.39,-pi/2);A('Rig',-1.527,0,1.39);A('Hatch',1.417,-.964,1.397)
-  A('Gangway',0,2.213,1.02)
+  A('Gangway',0,2.213,1.02,0,1,.815)
   moored.append(dict(name=name,type='coaster',centre=[x,y,0],length=17.6,beam=4.8,draft=.95,door=[x+3.635,y,1.39,-pi/2],boarding=[x,y+2.1,1.39]))
   ties(name,[((x+8.8*t,y+(2.4*breadth(t)-.199),1.39+rake(t)+.245),(X,-2.039,1.234)) for t,X in [(-.766,-108.487),(.55,-93.82)]])
  trader(-99.32,-6.512,'Soulrest coaster')
  x,y=-100.653,-20.943
  name='Salt lighter'
- A=at(x,y,0,name,0);A('Lighter');A('Rig',-1.506,0,.917,0,.74,.74,.74);A('Hatch',1.93,0,.923);A('BoardStrip',0,1.625,.916)
- ties(name,[((x+6.445*t,y+(1.83*breadth(t)-.199),.917+rake(t)+.245),(X,-18.532,1.175)) for t,X in [(-.623,-102.822),(.757,-94.154)]])
- moored.append(dict(name=name,type='lighter',centre=[x,y,0],length=12.89,beam=3.66,draft=.635,boarding=[x,y+1.487,.917]))
+ A=at(x,y,0,name,0);A('Lighter');A('Rig',-1.506,0,.917,0,.74,.74,.74);A('Hatch',1.93,0,.923);A('BoardStrip',0,1.625,.935,0,1,.511)
+ ties(name,[((x+6.445*t,y+(1.83*breadth(t)-.199),.917+rake(t)+.338),(X,-18.532,1.175)) for t,X in [(-.623,-102.822),(.757,-94.154)]])
+ moored.append(dict(name=name,type='lighter',centre=[x,y,0],length=12.89,beam=3.66,draft=LIGHTER_DRAFT,boarding=[x,y+1.487,.917]))
  from marshboats import install
  install(lib,put,at,moored,ties)
  Path('survey/fleet.json').write_text(json.dumps(moored,indent=1))

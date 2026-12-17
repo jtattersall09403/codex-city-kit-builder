@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gideon · Render gallery</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f2eee1;--paper:#101c1d;--edge:#364342;--brass:#e0c18c;--sage:#aec0b9;--focus:#fcdb84;--pad:clamp(15px,4vw,78px)}
+body{background:var(--paper);color:var(--ink);font:14px/1.4 system-ui,sans-serif;margin:0}
+body:has(dialog[open]){overflow:hidden}
+button,input,select,a{font:inherit;color:inherit}
+a{text-decoration:none}
+button,select{cursor:pointer}
+button,input,select{background:transparent;border:1px solid var(--edge);border-radius:4px;padding:9px 13px}
+button:hover,a:hover,select:hover{color:var(--brass);border-color:var(--brass)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+select option{background:#162728}
+button:disabled{opacity:.45;cursor:default}
+.wrap{max-width:1950px;margin:auto;padding:0 var(--pad)}
+header{border-bottom:1px solid var(--edge)}
+nav,.row,.brand,.tools,.meta,.cap,.bar,.switch{display:flex;align-items:center;gap:12px}
+nav,.row,.cap,.bar{justify-content:space-between}
+nav{padding:17px 0;font-size:13px}
+.brand{font:22px Georgia,serif;letter-spacing:4px}
+.brand svg{width:24px;height:39px;color:var(--brass)}
+nav .tools{gap:25px;color:var(--sage)}
+main{padding-bottom:72px}
+.title{margin:32px 0 24px}
+h1,h2,h3,p{margin:0;font-weight:400}
+h1,h2,h3{font-family:Georgia,serif}
+h1{font-size:clamp(32px,4vw,56px);line-height:1.08}
+h2{font-size:25px}
+p{color:var(--sage);font-size:14px}
+#detail{margin-top:8px}
+small,.eyebrow,.pass{font:600 10px/1.5 system-ui,sans-serif;letter-spacing:1.65px;text-transform:uppercase;color:var(--brass)}
+.live{display:flex;gap:8px;align-items:center;color:var(--sage);font-size:12px;white-space:nowrap}
+.live:before{content:'';display:block;background:#86c3ac;width:7px;height:7px;border-radius:50%}
+#filters{position:sticky;top:0;z-index:1;background:var(--paper);padding:10px 0;border-bottom:1px solid var(--edge);gap:16px;flex-wrap:wrap}
+#filters .tools{gap:8px;flex-wrap:wrap}
+.switch{gap:0}
+.switch button{padding:10px 18px;white-space:nowrap}
+.switch button:first-child{border-radius:4px 0 0 4px}
+.switch button:last-child{border-radius:0 4px 4px 0}
+.switch [aria-pressed=true]{color:#142122;background:var(--brass);border-color:var(--brass)}
+input{width:200px}
+input::placeholder{color:#9eafa9}
+#batch{max-width:215px}
+#lane{max-width:185px}
+main section{margin-top:35px;content-visibility:auto;contain-intrinsic-size:auto 460px}
+.heading{display:flex;gap:15px;align-items:baseline;flex-wrap:wrap;margin-bottom:16px}
+.heading:after{content:'';height:1px;background:var(--edge);flex:1;align-self:center}
+.heading p{font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:24px 18px}
+.frame{display:block;position:relative;padding:0;border:0;text-align:left;min-width:0;transition:color .15s}
+.frame .plate{display:block;position:relative;overflow:hidden;aspect-ratio:4/3;background:#192928;border-radius:3px}
+.frame img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .25s ease}
+.frame:hover img{transform:scale(1.035)}
+.frame:hover .plate:after{content:'+';position:absolute;right:10px;top:10px;padding:2px 9px;border-radius:3px;background:#101c1dcc;color:var(--ink);font-size:21px}
+.flag{position:absolute;bottom:9px;left:10px;background:#162323e8;border-radius:2px;color:var(--ink);font-size:10px;letter-spacing:1.3px;padding:4px 8px;text-transform:uppercase}
+.flag.ai{background:#623d30}
+.cap{margin-top:10px;gap:5px;align-items:baseline}
+.name{font-size:15px;overflow-wrap:anywhere}
+.size{font-size:11px;font-variant-numeric:tabular-nums;color:var(--sage);white-space:nowrap}
+#latest{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:13px;margin:28px 0 36px}
+#latest .frame .plate{aspect-ratio:4/3}
+#latest .name{font-size:13px}
+#latest .size{display:none}
+#latest .pass{overflow-wrap:anywhere}
+#latest:empty{display:none}
+#summary{margin-top:18px;font-size:13px}
+#summary button{margin-left:10px;padding:3px 9px}
+#notice{min-height:1em;color:var(--brass)}
+#loading{padding:30px 0}
+dialog{position:fixed;inset:0;margin:auto;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;color:var(--ink);background:#090f10}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px}
+.bar{padding:14px 20px;flex-wrap:wrap;gap:10px}
+.bar button,.bar a{padding:9px 13px;border-radius:4px;border:1px solid var(--edge);white-space:nowrap}
+.bar a:hover{border-color:var(--brass)}
+#lens{min-height:0;overflow:auto;text-align:center;display:flex;position:relative;scrollbar-color:#93805f #091414}
+#photo{display:block;margin:auto;flex-shrink:0;cursor:zoom-in}
+#title{font-size:24px;overflow-wrap:anywhere}
+#info{font-variant-numeric:tabular-nums}
+#prev,#next,#close{font-size:18px;padding:6px 15px}
+#status{display:flex;gap:9px;align-items:center}
+#status output{font-size:12px;color:var(--brass)}
+#more{display:block;margin:35px auto}
+[hidden]{display:none!important}
+@media(max-width:850px){
+ #filters{position:static}.bar,.tools{gap:7px}.title{margin:22px 0 10px;flex-wrap:wrap}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.size{display:none}#latest{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#latest .name{font-size:12px}.name{font-size:13px}.pass{font-size:9px;letter-spacing:1px}
+ #filters .tools{width:100%}input{flex:1;min-width:130px}#batch,#lane{max-width:47%;flex:1}
+ nav .tools{gap:14px}nav{font-size:12px}.brand{font-size:17px;letter-spacing:2px}
+ .bar{padding:8px 11px}.bar button,.bar a{padding:8px;font-size:12px}.bar .tools{flex-wrap:wrap}#title{font-size:19px}#info{font-size:12px}#status output{position:absolute;top:60px;right:15px;z-index:2;background:#111}
+}
+@media(max-width:850px){
+ #latest{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px 0 12px;padding:6px 0 12px;scrollbar-color:var(--brass) var(--edge);scrollbar-width:thin}
+ #latest .frame{flex:0 0 clamp(129px,37vw,165px);scroll-snap-align:start}
+}
+@media(max-width:480px){#search{flex-basis:100%}.bar .eyebrow{font-size:9px;letter-spacing:1px}.heading{gap:8px}h2{font-size:22px}.switch{width:100%}.switch button{flex:1;padding:11px}.brand svg{width:20px}#filters{gap:9px}.bar{justify-content:center}#titleblock{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header><div class="wrap"><nav>
+<a class="brand" href="./index.html"><svg viewBox="0 0 36 60" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 58 2 44 2 9l8 4 8-10 8 10 8-4v35zM18 50V15M18 27 6 18l5 11 7 4 7-4 5-11-12 9M6 30l12 10 12-10M8 40l10 8 10-8"/></svg>GIDEON</a>
+<div class="tools"><a href="./index.html">3D survey</a><a href="./inspection.html">Inspection</a></div>
+</nav></div></header>
+<main class="wrap">
+<div class="row title"><div><h1 id="headline">Render gallery</h1><p id="detail">Blender captures from the city and the parallel builds.</p></div><div id="clock" class="live">Checking captures</div></div>
+<div class="row" id="filters">
+<div class="switch"><button id="real" aria-pressed="true">Blender renders</button><button id="ai" aria-pressed="false">AI studies</button></div>
+<div class="tools"><select id="lane" aria-label="Work lane"></select><select id="batch" aria-label="Pass or build"></select><input type="search" id="search" aria-label="Search camera views" placeholder="Search views"></div>
+</div>
+<div id="latest"></div>
+<div id="summary" role="status"></div><div id="loading">Loading the contact sheet…</div><div id="sections"></div>
+<button id="more" hidden>Show more</button>
+</main>
+<dialog id="viewer" aria-label="Image viewer">
+<div class="bar"><div id="titleblock"><div class="eyebrow" id="byline"></div><h3 id="title"></h3></div>
+<div id="status"><output id="notice"></output><button id="share">Copy link</button><a id="original" target="_blank" rel="noopener">Full size</a><button id="close" aria-label="Close viewer">×</button></div></div>
+<div id="lens"><img id="photo" alt=""></div>
+<div class="bar"><p id="info"></p><div class="tools">
+<button id="fit">Fit</button><button id="actual">100%</button><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button>
+<button id="prev" aria-label="Previous image">←</button><span id="progress"></span><button id="next" aria-label="Next image">→</button>
+</div></div>
+</dialog>
+<noscript>Enable JavaScript to browse the contact sheet.</noscript>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), imageURL=(v,thumb=false)=>'stills/'+v.id+(thumb?'-s':'')+'.jpg';
+let all=[],chosen=[],current=null,studies=false,limit=66,scale=0,first=true,version='',pending=null;
+const ui={lane:$('lane'),pass:$('batch'),q:$('search')};
+const safeName=s=>s.replace(/_/g,' ').replace(/([a-z])([A-Z0-9])/g,'$1 $2');
+const stamp=n=>new Date(n).toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+const dateInfo=v=>[v.w+' × '+v.h,v.spp?v.spp+' spp':'',v.neutral?'Neutral':'',v.lod?'LOD '+v.lod:'',stamp(v.time)].filter(Boolean).join('  ·  ');
+const sub=v=>v.kind==='study'?'AI study':v.lane+'  /  '+v.batch;
+function node(tag,cls,label){const el=document.createElement(tag);el.className=cls;if(label!==undefined)el.textContent=label;return el}
+function query(view){
+ const p=new URLSearchParams();
+ if(studies)p.set('ai','1');
+ for(const [k,el] of Object.entries(ui))if(el.value)p.set(k,el.value);
+ if(view)p.set('view',view.key);
+ return '#'+p.toString();
+}
+function save(view){history.replaceState(view?history.state:null,'',query(view))}
+function frame(v,small=false){
+ const a=node('a','frame');a.href=query(v);a.title=safeName(v.view)+' · '+sub(v)+' · '+dateInfo(v);
+ const plate=node('span','plate'),im=node('img','');im.alt=safeName(v.view);
+ im.loading='lazy';im.decoding='async';im.src=imageURL(v,true);
+ im.onerror=()=>{if(im.dataset.retry){a.hidden=true;return}im.dataset.retry='1';im.src=imageURL(v)};
+ plate.append(im);
+ if(v.kind!=='render')plate.append(node('span',v.kind==='study'?'flag ai':'flag',v.kind==='study'?'AI study':'Clay'));
+ const cap=node('span','cap');
+ cap.append(node('span','name',small?v.lane:safeName(v.view)),node('span','size',v.w+' × '+v.h));
+ a.append(plate,cap);
+ if(small)a.append(node('span','pass',v.batch+' · '+safeName(v.view)));
+ a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();openFrame(v,true)};
+ return a
+}
+function options(el,labels,placeholder){
+ const prior=el.value;
+ el.replaceChildren(new Option(placeholder,''));
+ for(const value of new Set(labels))el.add(new Option(value,value));
+ if(labels.includes(prior))el.value=prior;
+}
+function filters(){
+ const pool=all.filter(v=>studies===(v.kind==='study'));
+ $('ai').setAttribute('aria-pressed',studies);$('real').setAttribute('aria-pressed',!studies);
+ $('headline').textContent=studies?'AI studies':'Render gallery';
+ $('detail').textContent=studies?'Generated visual references. These images do not document the built city.':'Blender captures from the city and the parallel builds.';
+ ui.lane.hidden=ui.pass.hidden=studies;
+ options(ui.lane,studies?[]:pool.map(v=>v.lane),'All lanes');
+ options(ui.pass,studies?[]:pool.filter(v=>!ui.lane.value||v.lane===ui.lane.value).map(v=>v.batch),'All passes');
+ const q=ui.q.value.toLowerCase().trim().split(/\s+/);
+ return pool.filter(v=>(!ui.lane.value||v.lane===ui.lane.value)&&(!ui.pass.value||v.batch===ui.pass.value)&&q.every(t=>(v.view+' '+safeName(v.view)+' '+v.lane+' '+v.batch+' '+v.kind).toLowerCase().includes(t)));
+}
+function render(){
+ chosen=filters();
+ const mini=$('latest');mini.replaceChildren();
+ if(!studies&&!ui.q.value&&!ui.lane.value&&!ui.pass.value){
+  const lanes=new Set();
+  for(const v of chosen)if(!lanes.has(v.lane)){lanes.add(v.lane);mini.append(frame(v,true))}
+ }
+ $('summary').textContent=chosen.length?chosen.length+' '+(studies?'AI studies':'Blender captures')+' · newest first':'No matching views';
+ if(ui.lane.value||ui.pass.value||ui.q.value){
+  const reset=node('button','','Clear filters');reset.onclick=()=>switchTo(studies);$('summary').append(reset)
+ }
+ const groups=new Map();
+ for(const v of chosen.slice(0,limit)){
+  const key=sub(v);
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(v)
+ }
+ const list=$('sections');list.replaceChildren();
+ for(const [name,records] of groups){
+  const section=document.createElement('section'),head=node('div','heading'),grid=node('div','grid');
+  const title=node('h2',''),link=node('a','',studies?'Visual references':name);
+  link.href=studies?'#ai=1':'#'+new URLSearchParams({lane:records[0].lane,pass:records[0].batch});
+  link.title='Filter to this pass';title.append(link);
+  head.append(title,node('p','',stamp(records[0].time)));
+  for(const v of records)grid.append(frame(v));
+  section.append(head,grid);list.append(section)
+ }
+ $('more').hidden=limit>=chosen.length;
+ $('more').textContent='Show '+Math.min(66,chosen.length-limit)+' more';
+ const last=all.find(v=>studies===(v.kind==='study'));
+ $('clock').textContent=last?(studies?'Latest study · ':'Latest capture · ')+stamp(last.time):'Awaiting captures';
+}
+function change(){limit=66;render();save(null)}
+function switchTo(ai){studies=ai;for(const el of Object.values(ui))el.value='';change();scrollTo(0,0)}
+$('real').onclick=()=>switchTo(false);$('ai').onclick=()=>switchTo(true);
+ui.lane.onchange=()=>{ui.pass.value='';change()};ui.pass.onchange=ui.q.oninput=change;
+$('more').onclick=()=>{limit+=66;render()};
+const dialog=$('viewer'),photo=$('photo'),lens=$('lens');
+function zoom(value){
+ if(!current)return;
+ scale=value?Math.max(.15,Math.min(5,value)):0;
+ const factor=scale||Math.min(lens.clientWidth/current.w,lens.clientHeight/current.h,1);
+ photo.width=Math.round(current.w*factor);photo.height=Math.round(current.h*factor);
+ photo.style.cursor=scale?'zoom-out':'zoom-in';
+ lens.scrollLeft=(photo.width-lens.clientWidth)/2;lens.scrollTop=(photo.height-lens.clientHeight)/2;
+ $('info').textContent=Math.round(factor*100)+'%  ·  '+dateInfo(current)
+}
+function openFrame(v,push=false){
+ current=v;
+ if(!dialog.open)dialog.showModal();
+ $('byline').textContent=(v.kind==='study'?'Generated reference':'Blender')+'  /  '+sub(v);
+ $('title').textContent=photo.alt=safeName(v.view);
+ $('progress').textContent=(chosen.indexOf(v)+1)+' / '+chosen.length;
+ $('notice').textContent='';
+ photo.src=$('original').href=imageURL(v);zoom(0);
+ if(push)history.pushState({viewer:true},'',query(v));else save(v)
+}
+function step(amount){if(current)openFrame(chosen[(chosen.indexOf(current)+amount+chosen.length)%chosen.length])}
+function dismiss(){if(history.state?.viewer)history.back();else{dialog.close();current=null;save(null)}}
+function route(){
+ const p=new URLSearchParams(location.hash.slice(1));
+ studies=p.has('ai');filters();
+ ui.lane.value=p.get('lane')||'';filters();ui.pass.value=p.get('pass')||'';ui.q.value=p.get('q')||'';
+ render();
+ const v=chosen.find(v=>v.key===p.get('view'));
+ if(v)openFrame(v);else if(dialog.open){dialog.close();current=null}
+}
+window.onpopstate=route;
+window.onresize=()=>zoom(scale);
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('fit').onclick=()=>zoom(0);$('actual').onclick=()=>zoom(1);
+$('in').onclick=()=>zoom(photo.width/current.w*1.35);
+$('out').onclick=()=>zoom(photo.width/current.w/1.35);
+photo.onclick=()=>zoom(scale?0:Math.max(1,photo.width/current.w*1.75));
+photo.onerror=()=>{$('notice').textContent='Image temporarily unavailable'};
+$('close').onclick=dismiss;
+dialog.oncancel=e=>{e.preventDefault();dismiss()};
+document.addEventListener('keydown',e=>{
+ if(!dialog.open)return;
+ const actions={ArrowLeft:'prev',ArrowRight:'next','+':'in','=':'in','-':'out','0':'fit','1':'actual'};
+ if(actions[e.key]){e.preventDefault();$(actions[e.key]).click()}
+});
+$('share').onclick=async()=>{
+ try{await navigator.clipboard.writeText(location.href);$('notice').textContent='Link copied'}
+ catch{window.prompt('Copy this image link',location.href)}
+};
+window.galleryData=data=>{
+ all=data;$('loading').hidden=true;
+ if(first){first=false;route()}else if(!dialog.open)render();else pending=data;
+};
+function refresh(){
+ const s=document.createElement('script');
+ s.src='stills/catalogue.js?v='+encodeURIComponent(version||Date.now());
+ s.onload=()=>s.remove();
+ s.onerror=()=>{s.remove();$('loading').textContent='Waiting for the gallery index. Please retry shortly.';version=''};
+ document.body.append(s)
+}
+async function check(){
+ if(document.hidden)return;
+ if(location.protocol==='file:'){if(!dialog.open)refresh();return}
+ try{
+  const response=await fetch('stills/version.txt',{cache:'no-store'});
+  if(!response.ok)throw Error();
+  const rev=await response.text();
+  if(rev!==version){version=rev;refresh()}
+ }catch{if(first)refresh()}
+}
+dialog.onclose=()=>{if(pending){pending=null;render()}};
+check();setInterval(check,20000);
+</script>
+</html>

@@ -1,0 +1,11 @@
+{
+ "General store": {
+  "shell":"Shopfloor",
+  "bays":3,
+  "ground":"ashlar",
+  "upper":"ochre",
+  "rear":["SWW","WSW"],
+  "flue":[-3.1872,0.511],
+  "screen":true
+ }
+}

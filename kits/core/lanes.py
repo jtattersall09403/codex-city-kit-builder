@@ -2,8 +2,8 @@
 from fabric import *
 import shapely as sh
 from footway import stone
-def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24):
- areas=[sh.LineString(np.array(p)[:,:2]).buffer(width(k)/2,quad_segs=4,cap_style='flat' if k in ['Bath approach','Forge approach'] else 'round') for k,p in roads.items()]
+def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,apron_z=None):
+ areas=[sh.LineString(np.array(p)[:,:2]).buffer(width(k)/2,quad_segs=4,cap_style='flat' if k in ['Bath approach','Forge approach','Common entry'] else 'round') for k,p in roads.items()]
  core=sh.union_all(areas)
  road=core.difference(cut)
  # One continuous crown, a rough strip of smaller setts and a separate raised pavement beyond.
@@ -29,6 +29,11 @@ def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24):
    xy=np.array([list(t.exterior.coords)[:3] for t in tris])
    if not len(xy):continue
    md,h=grade(xy[:,:,0],xy[:,:,1])
+   # A large jump across a short apron means an unrelated upper road won the nearest-XY query.
+   if band and extensions and apron_z is not None:
+    for e in extensions:
+     mask=sh.intersects_xy(e.buffer(.01),xy[:,:,0],xy[:,:,1])&(md>1.38)
+     h[mask]=apron_z
    h+=band*(.092+.016*np.clip(md,0,1.7))
    for t,z in zip(xy,h):
     p=np.column_stack([t,z])
@@ -36,6 +41,10 @@ def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24):
     record('wash' if band else 'setts',p)
    for boundary in [pg.exterior,*pg.interiors]:
     pts=np.array(boundary.coords);md,dz=grade(*pts.T);dz+=band*(.092+.016*np.clip(md,0,1.7))
+    if band and extensions and apron_z is not None:
+     for e in extensions:
+      mask=sh.intersects_xy(e.buffer(.01),*pts.T)&(md>1.38)
+      dz[mask]=apron_z+.092+.016*np.clip(md[mask],0,1.7)
     for a,b,c,d in zip(pts,pts[1:],dz,dz[1:]):
      p=np.array([*a,c]);q=np.array([*b,d])
      record('basalt',np.array([p,q,q-[0,0,.377],p-[0,0,.377]]))
@@ -55,7 +64,7 @@ def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24):
     if m=='basalt':f.face(m,q)
     else:f.face(m,q,uv=p[:,:2])
    for p,q in stones:
-    if any(math.dist((p[:2]+q[:2])*.5,roads[name][0][:2])<1.68 for name in ('Bath approach','Forge approach') if name in roads):continue
+    if any(math.dist((p[:2]+q[:2])*.5,roads[name][0][:2])<1.68 for name in ('Bath approach','Forge approach','Common entry') if name in roads):continue
     if np.linalg.norm(q-p)<.16 or abs(p[2]-q[2])>.45:continue
     v=q-p;axis=unit(v);left=unit(np.cross([0,0,1],axis));normal=np.cross(axis,left)
     with f.at(*((p+q)/2-o),axes=np.stack([axis,left,normal],axis=1)):

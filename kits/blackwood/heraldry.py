@@ -87,9 +87,26 @@ def shape(name):
  elif name=='Drop':a=[leaf(0,-6,0,10,31),arc(0,3,19,201,339,3.7),ln((-7,-20),(7,-20))]
  else:raise KeyError(name)
  return sh.union_all(a).buffer(.39,quad_segs=2).buffer(-.3,quad_segs=2).simplify(.16,preserve_topology=True)
+def boss(f,x,y,z,r,metal='bronze'):
+ with f.at(x,y,z,axes=np.array([[1,0,0],[0,0,-1],[0,1,0]])):
+  f.turn('iron',0,0,[(-.002,r*1.21),(.002,r*1.23),(.004,r*1.04)],14)
+  f.turn(metal,0,0,[(.003,r),(.007,r*1.015),(.007+r*.34,r*.882),(.007+r*.54,r*.607),(.007+r*.63,r*.198)],14)
+  if not f.lod:
+   f.beam('shadow',(-.44*r,0,.006+r*.63),(.39*r,0,.006+r*.63),.0022)
 def emblem(f,name):
  import shapely as sh
  design=shape(name)
+ if not f.lod:
+  # Round the worked transitions with a corner-cutting subdivision. Tight tips keep a shorter shoulder.
+  def roll(loop):
+   a=np.asarray(loop.coords)[:-1]
+   for i in range(2):
+    b=np.roll(a,-1,axis=0)
+    t=np.minimum(.248,(2.11 if not i else 1.17)/np.maximum(.001,np.linalg.norm(b-a,axis=1)))[:,None]
+    a=np.stack([a+t*(b-a),b-t*(b-a)],1).reshape(-1,2)
+   return a
+  design=sh.union_all([sh.Polygon(roll(g.exterior),[roll(h) for h in g.interiors]).buffer(0).simplify(.091) for g in sh.get_parts(design)])
+
  # Chased, slightly domed cast brass. Chamfer actual boundaries, including holes.
  def station(p,depth):
   x,z=p
@@ -112,13 +129,13 @@ def emblem(f,name):
       pts=np.array(loop.coords);e=np.diff(pts,axis=0)
       n=e[:,::-1]*[1,-1];n/=np.maximum(1e-6,np.linalg.norm(n,axis=1)[:,None])
       avg=(n+np.roll(n,1,axis=0))*.5
-      ring=pts[:-1];rim=ring+.242*avg
+      ring=pts[:-1];rim=ring+.43*avg
       for i,b in enumerate(ring):
        j=(i+1)%len(ring)
-       for a,h,l,c in [(rim,.058,.074,rim),(rim,.074,.081,ring)]:
+       for a,h,l,c in [(rim,.057,.073,rim),(rim,.073,.078,ring+.326*avg),(ring+.326*avg,.078,.081,ring)]:
         f.face('bronze',[station(a[i],h),station(a[j],h),station(c[j],l),station(c[i],l)])
     for x,z in [(-30,0),(30,0),(0,-34)]:
-     f.beam('ivory',(x*.01,-.06,z*.01),(x*.01,-.088,z*.01),.029,rounds=6)
+     boss(f,x*.01,-.064,z*.01,.0171)
 def register(lib):
  lib.update(Medallion=lambda f:hanger(f,True),GuildBoard=lambda f:hanger(f,False))
  for name in groups:lib['Mark'+name]=lambda f,n=name:emblem(f,n)
@@ -129,7 +146,7 @@ def hanger(f,roundel):
  mount(f)
  with f.at(0,-.692,-.604,pi/2):
   if roundel:
-   profile=[(.463*cos(t),.419*sin(t)) for t in np.arange(32 if not f.lod else 16)*tau/(32 if not f.lod else 16)]
+   profile=[(.463*cos(t),.419*sin(t)) for t in np.arange(80 if not f.lod else 20)*tau/(80 if not f.lod else 20)]
    field='basalt'
    straps=[-.207,.207]
   else:
@@ -137,16 +154,11 @@ def hanger(f,roundel):
    field='oak';straps=[-.363,.363]
   for x in straps:
    hoop(f,x,0,.491,.116,.026,'bronze' if roundel else 'iron')
-  f.slab('cedar',profile,0,.092)
+  panel(f,profile,field,'bronze' if roundel else 'iron',roundel)
   for a in (0,pi):
    with f.at(a=a):
-    f.socket('face',0,-.063,0)
-    f.slab(field,profile,-.053,.02)
-    def band(m,r,y,w):bend(f,m,[(x*r,y,z*r) for x,z in profile+[profile[0]]],w)
-    band('bronze' if roundel else 'iron',1,-.054,.039)
     if roundel:
      if f.lod:continue
-     band('bronze',.926,-.065,.012)
      for j in range(28):
       t=tau*(j+.5)/28
       if abs(sin(t))>.978:continue
@@ -156,6 +168,39 @@ def hanger(f,roundel):
     else:
      for x in straps:
       f.box('iron',x,-.074,-.006,.059,.034,.728,.005)
-      for z in [-.291,.008,.284]:f.beam('bronze',(x,-.085,z),(x,-.111,z),.034,rounds=7)
+      for z in [-.291,.008,.284]:boss(f,x,-.091,z,.019)
      if not f.lod:
-      for z in (-.226,-.059,.119,.285):f.beam('shadow',(-.332,-.062,z),(.332,-.062,z),.004)
+      for z in (-.226,-.059,.119,.285):f.face('shadow',[(-.332,-.066,z),(.332,-.066,z),(.332,-.066,z+.004),(-.332,-.066,z+.004)])
+
+def panel(f,profile,field,trim,roundel=False):
+ # Single substrate with two inset faces. Continuous rolled lip replaces capped fragments.
+ from scipy.spatial import Delaunay
+ profile=np.array(profile)
+ points=[]
+ for p,q in zip(profile,np.roll(profile,-1,axis=0)):
+  n=max(1,ceil(np.linalg.norm(q-p)/(.037 if not f.lod else .17)))
+  points.extend(p+(q-p)*u/n for u in range(n))
+ P=np.array(points)
+ def line(size,y):
+  return [(x*size,y,z*size) for x,z in P]
+ f.loft('cedar',[line(.989,.056),line(.989,-.056)],cap=False)
+ for a in [0,pi]:
+  with f.at(a=a):
+   f.socket('face',0,-.063,0)
+   section=[(1.009,-.039),(1.024,-.062),(1.012,-.078),(.985,-.081),(.971,-.078),(.962,-.061)]
+   if f.lod:section=[(1.01,-.038),(1.01,-.075),(.957,-.067)]
+   f.loft(trim,[line(*x) for x in section],cap=False)
+   if roundel and not f.lod:
+    f.loft(trim,[line(*x) for x in [(.939,-.059),(.933,-.071),(.921,-.069),(.916,-.059)]],cap=False)
+   M=P*.974
+   if not f.lod:
+    x,y=np.mgrid[-.47:.47:.036,-.44:.435:.031]
+    x[:,::2]+=.018
+    pts=np.stack([x,y],2).reshape(-1,2)
+    D=np.roll(M,-1,axis=0)-M
+    interior=((pts[:,None,1]-M[:,1])*D[:,0]-(pts[:,None,0]-M[:,0])*D[:,1])>.013*np.linalg.norm(D,axis=1)
+    M=np.vstack([M,pts[interior.all(1)]])
+   for ij in Delaunay(M).simplices:
+    q=M[ij]
+    if np.linalg.det(q[1:]-q[:1])<1e-9:continue
+    f.face(field,[(x,-.063,z) for x,z in q],uv=q)

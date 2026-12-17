@@ -1,0 +1,185 @@
+"""Pack static SSE assemblies into a NEW directory. Run from a built city root.
+
+python src/consolidate.py ../trial --anchor -242503.7 -450.6 --export
+python src/packcheck.py ../trial
+
+Use the actual stage.py site anchor. A lower --limit favours smaller mesh payload.
+Rerun after changing the atlas, anchor or placement transforms. The input kit,
+interactive order and material files are untouched. No game archives required.
+"""
+from collections import Counter, defaultdict
+from itertools import combinations
+from math import ceil, cos, floor, sin
+from pathlib import Path
+import argparse, hashlib, json, os, shutil, subprocess, sys
+import numpy as np
+
+from reservations import NO_MESH as LAND, BAYS
+KEEP=LAND|set(BAYS)|{'Leaf','Hatch','Casement','WallLamp','GuildBoard',
+           'Medallion','ReedSign','Ivy','Creeper','Standard'}
+
+def cell(row,origin):
+ return tuple(floor(round(q*70+b,4)/4096) for q,b in zip(row[1:3],origin))
+
+def rotation(a):
+ return np.array([[cos(a),-sin(a),0],[sin(a),cos(a),0],[0,0,1]])
+
+def signature(rows,group):
+ # Compare in the first member's local frame. A repeated pattern may face
+ # another direction. Only the matching keys are rounded, never the geometry.
+ _,x,y,z,a,*_=rows[group[0]]
+ c,s=cos(a),sin(a)
+ result=[]
+ for i in group:
+  k,X,Y,Z,A,_,u,v,w=rows[i]
+  result.append([k,u,v,w,round((X-x)*c+(Y-y)*s,8),round((Y-y)*c-(X-x)*s,8),
+                 round(Z-z,8),round(cos(A-a),10),round(sin(A-a),10)])
+ return tuple(map(tuple,result))
+
+def assemble(rows,lib,origin,limit,span):
+ """Prefer nearby, repeated pairs sharing materials. Recompute costs after each pass."""
+ bins=defaultdict(list)
+ groups={i:[i] for i in range(len(rows))}
+ def stats(g):
+  mat=Counter();h=0
+  for j in g:
+   piece=lib[rows[j][0]];h+=len(piece['hulls'])
+   for m,p,n in piece['0']:mat[m]+=n
+  return sum(mat.values())//3,h,sum(ceil(n/60000) for n in mat.values())
+ for i,row in enumerate(rows):
+  k,g=row[0],row[5]
+  # Separate registration offsets can shift Watch. Keep it individually staged.
+  if k in KEEP or k.startswith(('Mark','Lane','Yard')) or g.startswith('Watch'):continue
+  t,_,n=stats([i])
+  if t>7000 or t>1300*n:continue
+  bins[g,cell(row,origin)].append(i)
+ def info(g):
+  return (*stats(g),signature(rows,g),[min(rows[j][l] for j in g) for l in (1,2,3)],
+          [max(rows[j][l] for j in g) for l in (1,2,3)])
+ for step in range(24):
+  indices={j:info(groups[j]) for ids in bins.values() for j in ids if j in groups}
+  counts=Counter(o[3] for o in indices.values())
+  choices=defaultdict(list)
+  for ids in bins.values():
+   for i,j in combinations([i for i in ids if i in groups],2):
+    t,h,n,key,p,q=indices[i];T,H,N,K,P,Q=indices[j]
+    if t+T>75000 or h+H>86:continue
+    diam=max(max(b,d)-min(a,c) for a,b,c,d in zip(p,q,P,Q))
+    if diam>span or (not step and diam>6.5):continue
+    choices[key,K,signature(rows,[i,j])].append((i,j,diam))
+  def added(i,j,count):
+   # Estimate extra stored triangles. Retiring an entire old variant costs
+   # nothing. Repeated placements of the proposed new variant cost only once.
+   t,_,_,key=indices[i][:4];T,_,_,K=indices[j][:4]
+   return t+T-(t if count==counts[key] else 0)-(T if key!=K and count==counts[K] else 0)
+  proposals=[]
+  for pairs in choices.values():
+   i,j,d=pairs[0]
+   save=indices[i][2]+indices[j][2]-stats(groups[i]+groups[j])[2]
+   if save<1:continue
+   score=(added(i,j,len(pairs))+300)*(1+d/18)/(len(pairs)*save)
+   if score<=limit:proposals.append((score,pairs,save))
+  taken=set()
+  for score,pairs,save in sorted(proposals):
+   selected=[];seen=set()
+   for i,j,d in pairs:
+    if i in taken or j in taken or i in seen or j in seen:continue
+    selected.append((i,j));seen.update([i,j])
+   if not selected:continue
+   if added(*selected[0],len(selected))>limit*len(selected)*save:continue
+   for i,j in selected:groups[i]+=groups.pop(j)
+   taken.update(seen)
+  if not taken:break
+ return list(groups.values())
+
+def costs(rows,lib):
+ result=Counter()
+ for k,*_ in rows:
+  if k in LAND:continue
+  result['objects']+=1
+  result['boxes']+=len(lib[k]['hulls'])
+  result['sockets']+=len(lib[k]['sockets'])
+  for d in '01':
+   for m,p,n in lib[k][d]:
+    result['triangles'+d]+=n//3;result['shapes'+d]+=ceil(n/60000)
+ return result
+
+def run(out,origin,limit=800,span=10):
+ out=Path(out).resolve();out.mkdir(parents=True,exist_ok=False)
+ for p in ['atlas','survey','Review']:(out/p).mkdir()
+ src=json.loads(Path('atlas/city.json').read_text());lib=src['pieces'];rows=src['layout']
+ read=[np.memmap(f'atlas/city{i}.bin',mode='r',dtype='<f4').reshape(-1,8) for i in range(2)]
+ groups=assemble(rows,lib,origin,limit,span)
+ assert sorted(i for g in groups for i in g)==list(range(len(rows)))
+ new=[];pieces={};variants={}
+ streams=[(out/f'atlas/city{i}.bin').open('wb') for i in range(2)]
+ def write(k,d,m,v):
+  pieces[k][str(d)].append([m,streams[d].tell(),len(v)])
+  streams[d].write(v.astype('<f4',copy=False).tobytes())
+ for group in groups:
+  row=rows[group[0]]
+  if len(group)==1:
+   k=row[0];new.append(row)
+   if k in pieces:continue
+   pieces[k]={**lib[k],'0':[],'1':[]}
+   for d in range(2):
+    for m,p,n in lib[k][str(d)]:write(k,d,m,read[d][p//32:p//32+n])
+   continue
+  center=np.mean([rows[i][1:4] for i in group],axis=0)
+  yaw=row[4]
+  key=signature(rows,group)
+  k=variants.setdefault(key,'Fixed'+hashlib.sha256(json.dumps(key).encode()).hexdigest()[:16])
+  record=[k,*center,yaw,row[5],1,1,1]
+  assert all(cell(rows[i],origin)==cell(record,origin) and rows[i][5]==row[5] for i in group)
+  new.append(record)
+  if k in pieces:continue
+  pieces[k]=piece={'0':[],'1':[],'hulls':[],'sockets':[]}
+  for d in range(2):
+   per=defaultdict(list)
+   for i in group:
+    name,x,y,z,a,_,u,v,w=rows[i];info=lib[name]
+    R=rotation(a-yaw);move=rotation(-yaw)@([x,y,z]-center)
+    # Match export.py's variant rounding and its oriented bhkBoxShape
+    # dimensions even for non-uniform treads, walls and railings.
+    scale=np.array([u,v,w]) if u==v==w else np.round([u,v,w],5)
+    if d==0:
+     for h in info['hulls']:
+      basis=np.array(h[6:]).reshape(3,3)
+      ext=h[3:6]*np.linalg.norm(np.diag(scale)@basis,axis=0)
+      piece['hulls'].append([*(R@(scale*h[:3])+move),*ext,*(R@basis).ravel()])
+     for role,X,Y,Z,b in info['sockets']:
+      piece['sockets'].append([role,*(R@[X*u,Y*v,Z*w]+move),a+b-yaw])
+    for mat,p,n in info[str(d)]:
+     base=read[d][p//32:p//32+n]
+     data=base.copy();target=base[:,:3]*scale@R.T+move;data[:,:3]=target
+     assert np.max(abs(data[:,:3]-target))<.00001
+     normal=base[:,3:6]/scale@R.T
+     data[:,3:6]=normal/np.linalg.norm(normal,axis=1,keepdims=True)
+     per[mat].append(data)
+   for mat,parts in sorted(per.items()):write(k,d,mat,np.concatenate(parts))
+ for f in streams:f.close()
+ before,after=costs(rows,lib),costs(new,pieces)
+ assert len(variants)==len(set(variants.values()))
+ for key in ('boxes','sockets','triangles0','triangles1'):assert before[key]==after[key]
+ assert [r for r in rows if r[0] in KEEP]==[r for r in new if r[0] in KEEP]
+ (out/'atlas/city.json').write_text(json.dumps({**src,'pieces':pieces,'layout':new},separators=(',',':')))
+ (out/'survey/groups.json').write_text(json.dumps(groups))
+ for f in ('views.json','checks.json'):
+  if Path('survey',f).is_file():shutil.copyfile(Path('survey',f),out/'survey'/Path(f))
+ report=dict(origin=list(origin),limit=limit,span=span,clusters=sum(len(g)>1 for g in groups),
+             assemblies=len(variants),before=before,after=after,bytes=sum(Path(f.name).stat().st_size for f in streams))
+ (out/'Review/packing.json').write_text(json.dumps(report,indent=1))
+ print(report,flush=True)
+
+if __name__=='__main__':
+ cli=argparse.ArgumentParser(description=__doc__)
+ cli.add_argument('output')
+ cli.add_argument('--anchor',type=float,nargs=2,required=True,help='world x y in game units')
+ cli.add_argument('--limit',type=int,default=800,help='weighted extra stored triangles per saved near shape')
+ cli.add_argument('--span',type=float,default=10,help='maximum per-axis origin span in metres')
+ cli.add_argument('--export',action='store_true')
+ args=cli.parse_args()
+ run(args.output,args.anchor,args.limit,args.span)
+ if args.export:
+  env={**os.environ,'MESH_OUT':'Data/meshes/Argonia/Gideon'}
+  subprocess.run([sys.executable,str(Path(__file__).with_name('export.py').resolve())],cwd=args.output,env=env,check=True)

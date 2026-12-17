@@ -61,3 +61,31 @@ for k,x,y,z,a,g,*_ in json.load(open('atlas/city.json'))['layout']:
  def at(u,r,h):return [x+u*cos(a)+r*sin(a),y+u*sin(a)-r*cos(a),z+h]
  for side,prefix in [(1,'Badge'),(-1,'Reverse')]:v[prefix+k[4:]]=[at(side*1.96,1.37,-.89),at(0,.667,-.503),38]
 p.write_text(json.dumps(v,indent=1))
+
+import register
+cx,cy=register.place(104,34,'Giovesse')
+def castle(e,f):return [[cx+x,cy+y,z] for x,y,z in [e,f]]
+v.update(HamletEdge=[*castle([34,-37,31],[5,-8,16]),31],RuinJoint=[*castle([-2,-22,18.17],[-12.74,-13.6,17.82]),33],Fell=[*castle([-8,-27,15.14],[-13,-14,16.18]),24])
+p.write_text(json.dumps(v,indent=1))
+
+v.update(ArcCorner=[[-49.6,-17.9,17.73],[-40.2,-7.81,6.4],22],Merchants=[[-48,-15,4.27],[-43,-7.12,5.72],22],GuildRoad=[[-40,39,17],[-56.6,31,7.47],26],Ward=[[65,-7,18.7],[53,6,6.87],26],BankGate=[[60.5,6.38,4.24],[56.33,12.427,5.36],22],BathSky=[[-64.38,42.77,26.47],[-39.17,24.87,6.77],31],NorthBank=[[-35.4,34.2,15.04],[-29,46,6.17],23],NorthTurn=[[-43.02,36.5,4.25],[-33.32,42.31,5.613],24])
+p.write_text(json.dumps(v,indent=1))
+
+v.update(ScriptBack=[[-21,34.47,4.14],[-10,34.91,4.272],20],OverPass=[[.21,39.925,4.278],[-.65,36.495,4.528],22])
+p.write_text(json.dumps(v,indent=1))
+
+v.update(ArenaStudy=[[-71.44,-39.724,10.57],[-57,-40,5.638],34],ArenaDoor=[[-65.72,-39.37,4.237],[-57.35,-40.169,4.857],26],ArenaEdge=[[-60.843,-34.299,4.244],[-58.4,-39.71,4.568],22],ArenaRoof=[[-64.764,-58.68,21.96],[-51.59,-40.55,5.17],27])
+p.write_text(json.dumps(v,indent=1))
+
+v.update(Giovesse=[*castle([-44,-67,44],[0,0,21]),34],HamletEdge=[*castle([48,-59,29],[0,-5,20]),31],RuinJoint=[*castle([-8,-20,17.43],[-19.1,-13.6,18.31]),33],Fell=[*castle([-14,-28,15.14],[-19,-14,18.87]),24],GaolHatch=[*castle([-6.6,-4.72,19.68],[-5.09,-1.886,18.08]),28],Huddle=[*castle([1,-41,17.4],[0,-8,21]),24],Spread=[[31,-105,92],[54,20,7],33])
+p.write_text(json.dumps(v,indent=1))
+v.update(Overland=[[76,-186,132],[88,54,8],35],RidgeSight=[[43,36,21],[126,78,20],28],FortLanding=[*castle([-4,-24.2,14.87],[0,-18,15.31]),23],OldRoad=[[61.21,58.37,5.28],[83,68.33,9],29])
+p.write_text(json.dumps(v,indent=1))
+
+line=json.load(open('survey/district.json'))['roads']['Castle Road']
+def over(q,h=1.66):return [*q[:2],q[2]+h]
+v.update(Bend=[over(line[-4]),over(line[-1],3.2),24],RuinRoad=[[96,-47,89],[91,58,3],33],HamletSteps=[*castle([8.8,-26,16],[1,-14,16]),32])
+p.write_text(json.dumps(v,indent=1))
+
+v.update(Huddle=[*castle([-15.73,-22.93,15.031],[-9.81,-15.48,15.81]),20],HighHuddle=[*castle([-26,-40,29],[-10,-16,16]),38],ReedCourt=[*castle([-11.27,-21.4,14.908],[-11.91,-14.99,15.089]),25],Rake=[*castle([-13.46,-18.44,15.67],[-14.98,-15.37,16.37]),32],GableTurn=[*castle([-11.12,-18.87,14.91],[-6.03,-17.57,15.053]),29])
+p.write_text(json.dumps(v,indent=1))

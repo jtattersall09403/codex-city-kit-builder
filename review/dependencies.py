@@ -1,0 +1,185 @@
+"""View-local validity. Generate during sight checks and retain the revision archive.
+Visible surface and receiver, shadow and vicinity samples are evidence, never aesthetic approval.
+"""
+import json,hashlib,os
+from pathlib import Path
+from functools import lru_cache
+root=Path(__file__).resolve().parents[1]
+def hashit(b):return hashlib.sha256(b).hexdigest()
+def key(x):return hashit(json.dumps(x,separators=(',',':'),sort_keys=True).encode())
+def archive(current):return root/'Review'/'dependencies'/(current+'.json')
+@lru_cache(maxsize=12)
+def records(current):
+ p=archive(current)
+ return json.loads(p.read_text()) if p.is_file() else {}
+# Bump when changing the meaning of receiver sampling. Earlier archives then
+# remain readable without treating a change of algorithm as a visual defect.
+METHOD='receivers-v2'
+
+def lamps(city):
+ """Actual world-space point emitters used by both rendering and review."""
+ import math
+ for k,x,y,z,a,_,sx,sy,sz in city['layout']:
+  if not (k.startswith(('Saddle','LeanTo')) or k in ('WallLamp','RimArch')):continue
+  for role,u,v,w,_ in city['pieces'][k]['sockets']:
+   if role!='light':continue
+   c,s=math.cos(a),math.sin(a)
+   yield (x+sx*u*c-sy*v*s,y+sx*u*s+sy*v*c,z+w*sz-.291,42 if k=='WallLamp' else 52)
+
+def local_key(db,pose,settings):
+ if settings.get('lod',0):return None
+ table='unlit' if settings.get('clay') or settings.get('neutral') else 'cameras'
+ return db.get(table,{}).get(key(pose))
+
+def for_capture(revision,pose,settings):
+ if not revision or revision.startswith('external-'):return None
+ return local_key(records(revision),pose,settings)
+
+class Catalog:
+ def __init__(self,current=None):
+  self.current=current;self.db=records(current) if current else {}
+  self.archives=list(archive(current).parent.glob('*.json')) if current else []
+ def classify(self,cap,pose):
+  """Return capture state plus a reason. Review decisions are evaluated separately."""
+  from scrutiny import fingerprint
+  if not cap:return 'unseen','No capture recorded'
+  path=root/cap['path']
+  if not path.is_file():return 'unverified','Capture file unavailable'
+  if hashit(path.read_bytes())!=cap.get('image'):return 'stale','Capture file changed'
+  if cap.get('camera') is not None and key(cap['camera'])!=key(pose):return 'stale','Camera pose changed'
+  if cap.get('revision')==fingerprint(self.current,pose):return 'captured','Build and camera match'
+  if cap.get('camera') is None or not cap.get('revision'):return 'unverified','Missing original build or pose'
+  settings=cap.get('settings',{})
+  if settings.get('lod',0):return 'unverified','No dependency survey for this detail level'
+  now=local_key(self.db,pose,settings)
+  if not now:return 'unverified','No current dependency survey for this pose'
+  old=cap.get('localKey')
+  if not old or cap.get('method')!=METHOD:
+   # Bind historic captures only by the exact archived build and camera.
+   source=next((records(p.stem) for p in self.archives if fingerprint(p.stem,pose)==cap['revision']),{})
+   if not source or source.get('method')!=self.db.get('method'):
+    return 'unverified','Comparable original dependency survey unavailable'
+   old=local_key(source,pose,settings)
+  if not old:return 'unverified','No original survey for this pose'
+  if old!=now:return 'stale','Geometry, materials or lighting changed'
+  return 'retained','Sampled dependencies match'
+ def matches(self,view,cap,pose):
+  return self.classify(cap,pose)[0] in ('captured','retained')
+
+def contributing_lamps(D,pts,lights):
+ """Test lines from a subset of visible receivers to every emitter.
+ Keep nearby emitters too, including indirect light just behind a corner.
+ """
+ import numpy as np
+ if not len(pts) or not len(lights):return []
+ receivers=pts[::max(1,len(pts)//48)][:49]
+ delta=lights[None,:,:3]-receivers[:,None,:]
+ distance=np.linalg.norm(delta,axis=2)
+ direction=delta/np.maximum(distance[:,:,None],1e-7)
+ start=receivers[:,None,:]+direction*.012
+ hit=D.rtc.run(start.reshape(-1,3).astype('f'),direction.reshape(-1,3).astype('f'),output=1)
+ clear=(hit['geomID'].reshape(distance.shape)<0)|(hit['tfar'].reshape(distance.shape)>=distance-.012)
+ return np.flatnonzero((clear|(distance<4)).any(axis=0)).tolist()
+
+def finish_inputs(path):
+ # Literal profile assignments affect only pieces using those materials.
+ # Every other edit to the common shading implementation affects every view.
+ import ast
+ if not path.exists():return None,{}
+ tree=ast.parse(path.read_text())
+ profiles={};common=[]
+ for statement in tree.body:
+  call=statement.value if isinstance(statement,ast.Expr) else None
+  if isinstance(call,ast.Call) and isinstance(call.func,ast.Name) and call.func.id=='assign' and not call.keywords:
+   try:
+    names,*values=[ast.literal_eval(arg) for arg in call.args]
+    for name in names.split():profiles[name]=values
+    continue
+   except (TypeError,ValueError,AttributeError):
+    pass
+  common.append(ast.dump(statement))
+ return key(common),profiles
+
+def surface_input(name,settings,profiles,directory):
+ files=[directory/(name+suffix+'.png') for suffix in ('','_n','_s','_r')]
+ return key([settings,profiles.get(name),[(p.name,hashit(p.read_bytes())) for p in files if p.is_file()]])
+
+def details(city,profiles):
+ import numpy as np
+ geo=np.memmap('atlas/city0.bin','<f4','r').reshape(-1,8)
+ surfaces={}
+ for m,v in city['surfaces'].items():
+  surfaces[m]=surface_input(m,v,profiles,Path('materials'))
+ pieces={}
+ for k,row in city['pieces'].items():
+  pieces[k]=key([row['hulls'],row['sockets'],[(m,surfaces[m],hashit(geo[i//32:i//32+n].tobytes())) for m,i,n in row['0']]])
+ return pieces
+def sample(D,views,current):
+ import numpy as np
+ from PIL import Image
+ from sight import field,unit
+ from scrutiny import build_hash
+ finish,profiles=finish_inputs(Path('src/finish.py'))
+ city=json.load(open('atlas/city.json'));parts=details(city,profiles)
+ lookup=[key([r,parts[r[0]]]) for r in city['layout']]
+ lighting=key([finish]+[hashit(Path(f).read_bytes()) for f in ['src/render.py','src/light.py','src/film.py','src/filter.py',*(['materials/sky.hdr'] if Path('materials/sky.hdr').exists() else [])]])
+ ground=np.array(Image.open('materials/silt.png'))
+ soil_finish=key([profiles.get('silt'),*[hashit(p.read_bytes()) for name in ('silt_n','silt_r','earth') if (p:=Path('materials')/(name+'.png')).is_file()]])
+ land=D.names.index(('Land','Landscape'));xmin=-663*600/1280;ymax=542*600/1259
+ lights=np.asarray(sorted(lamps(city)),dtype=float)
+ cache={};unlit={};emitters={}
+ def local(eye,aim,lens):
+  eye=np.asarray(eye,dtype=float);aim=np.asarray(aim,dtype=float);fwd=unit(aim-eye)
+  right=unit(np.cross(fwd,[0,0,1])) if abs(fwd[2])<.999999 else np.array([1.,0.,0.])
+  up=unit(np.cross(right,fwd));g=field(64)
+  delta=g[:,0:1]*right+g[:,1:]*up
+  d=unit(fwd+delta/max(1,lens));o=np.broadcast_to(eye,d.shape).copy()
+  if lens<0:d[:]=fwd;o+=delta*(-lens/36)
+  def hit(o,d):
+   r=D.rtc.run(o.astype('f'),d.astype('f'),output=1)
+   ids=r['geomID'].astype('i');depth=r['tfar'];sel=(ids>=0)&(ids<len(lookup))&(depth<4300)
+   pts=o[sel]+depth[sel,None]*d[sel]
+   ids=ids[sel];selected=set(ids.tolist());soil=[]
+   if land in selected:
+    selected.remove(land)
+    pos=pts[ids==land]
+    xy=np.column_stack([pos[:,0]-xmin,ymax-pos[:,1]])/600
+    iy,ix=np.minimum(np.maximum((xy[:,::-1]*ground.shape[:2]).astype(int),0),np.array(ground.shape[:2])-1).T
+    soil=[soil_finish,hashit(np.round(pos,3).tobytes()),hashit(ground[iy,ix].tobytes())]
+   return pts,selected,soil
+  pts,ids,soil=hit(o,d)
+  if len(pts):
+   sun=unit(np.array([-.58,-.76,1.12]))
+   cast=pts[::5]+sun*.018
+   _,shadow,earth=hit(cast,np.broadcast_to(sun,cast.shape))
+   ids.update(shadow);soil+=earth
+  # Include even occluded contact/support objects and very near lamps.
+  distance=np.linalg.norm(np.maximum(0,np.maximum(aim-D.bounds[:,1],D.bounds[:,0]-aim)),axis=1)
+  ids.update(np.flatnonzero(distance<=3.8).tolist());ids.discard(land)
+  base=key([lighting,sorted(lookup[i] for i in ids),soil])
+  active=contributing_lamps(D,pts,lights)
+  return key([base,lights[active].tolist()]),base,active
+ for name,pose in views.items():
+  token=key(pose)
+  if token not in cache:cache[token],unlit[token],emitters[token]=local(*pose)
+ if build_hash()!=current:raise RuntimeError('build changed during dependency survey')
+ path=archive(current);path.parent.mkdir(exist_ok=True)
+ data=dict(build=current,method=METHOD,lamps=lights.tolist(),emitters=emitters,unlit=unlit,parts=parts,lighting=lighting,cameras=cache,views={k:key(p) for k,p in views.items()})
+ previous=path.parent/'latest'
+ if previous.exists():
+  old=records(previous.read_text().strip());former=old.get('cameras',{})
+  same=[name for name,t in data['views'].items() if former.get(t)==cache[t]]
+  unchanged=[k for k,h in parts.items() if old.get('parts',{}).get(k)==h]
+  comparable=old.get('method')==METHOD
+  unknown=set(views) if not comparable else {name for name,t in data['views'].items() if t not in former}
+  change=dict(unverifiedViews=sorted(unknown),previous=old.get('build'),build=current,unchangedParts=unchanged,reusedViews=same,changedViews=sorted(set(views)-set(same)-unknown))
+  (root/'Review'/'dependencies-diff.json').write_text(json.dumps(change,indent=1))
+  print('Retained',len(unchanged),'part signatures and',len(same),'camera signatures')
+ path.with_suffix('.tmp').write_text(json.dumps(data,separators=(',',':')));path.with_suffix('.tmp').replace(path)
+ previous.write_text(current)
+ records.cache_clear()
+ print('Archived geometry and lighting dependencies',len(parts),len(cache),flush=True)
+if __name__=='__main__':
+ from sight import District
+ from scrutiny import build_hash
+ sample(District(),json.load(open('survey/checks.json')),build_hash())

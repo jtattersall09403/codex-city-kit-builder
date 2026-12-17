@@ -56,12 +56,16 @@ class Fabric:
     p,q,r=[(*B[j%8],z0-b*s) for j in range(i*2,i*2+3)]
     self.face(m,[p,q,a][::s],shift);self.face(m,[q,r,a2,a][::s],shift)
  def loft(self,m,rings,shift=(0,0),cap=True):
+  if m in ('oak','drift','cedar') and not self.lod:
+   from worked import loft_grain
+   if loft_grain(self,m,rings,shift,cap):return
   if cap:
    self.face(m,rings[0][::-1],shift);self.face(m,rings[-1],shift)
   for l,h in zip(rings,rings[1:]):
    for i in range(len(l)):self.face(m,[l[i-1],l[i],h[i],h[i-1]],shift)
  def turn(self,m,x,y,profile,n=12,a=0):
   if self.lod:n=max(5,n//2)
+  else:n=max(n,min(42,max(8,ceil(max(r for _,r in profile)*tau/.068))))
   self.loft(m,[[(x+r*cos(i*tau/n+a),y+r*sin(i*tau/n+a),z) for i in range(n)] for z,r in profile])
  def beam(self,m,a,b,w,d=None,bevel=0,hit=False,rounds=0):
   p=np.array(a);v=np.array(b)-p;h=np.linalg.norm(v)
@@ -81,7 +85,7 @@ class Fabric:
    v=t*(1.28 if i==n//2 and key else 1)
    pts=[(x+(r+q)*cos(j),z+(rise+q)*sin(j)) for j,q in [(a,0),(a,v),(b,v),(b,0)]]
    self.slab(m,pts,y,d+(self.r.uniform(-.022,.022) if d>.1 else 0))
- def pack(self,meta):
+ def pack(self,meta,*,detail="site"):
   out=self.raw.copy()
   for mat,faces in self.faces.items():
    groups=defaultdict(list)
@@ -107,9 +111,12 @@ class Fabric:
     parts.append(np.concatenate((p,np.repeat(N[:,None,:],3,axis=1),uv),2).reshape(-1,8))
    out[mat]=np.concatenate(parts).astype('<f4')
   from relief import form
-  form(self.key,self.lod,out)
-  if self.key in ('GalleryBay','Knee','WallFont','Order','Colonnade','CloisterArc','Lily','StoneSeat','RingBitt','Capstan','Davit','ReedSign','WallLamp'):
-   from worked import curve_normals
-   for m,v in out.items():
-    if len(v):curve_normals(v,39 if self.key=='GalleryBay' else 28)
+  form(self.key,self.lod,out,detail)
   return out
+
+def site_plan(name):
+ """Resolve a prepared working copy or importable source checkout."""
+ root=Path(__file__).resolve().parents[1]
+ path=root/'plans'/name
+ if not path.is_file():path=root.parent/'cities/gideon'/name
+ return json.loads(path.read_text())

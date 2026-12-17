@@ -2,7 +2,7 @@
 from fabric import *
 import shapely as sh
 from scipy.spatial import cKDTree
-def install(lib,put,sample,wall,mesh,homes,roads,width,rect):
+def install(lib,put,sample,wall,mesh,homes,roads,width,rect,closed=()):
  specs=json.loads((Path(__file__).parents[1]/'plans/spaces.json').read_text())
  polygon=sh.Polygon(wall)
  # Include every triangle that touches the inside. Mating faces match the terrain mesh exactly.
@@ -49,7 +49,7 @@ def install(lib,put,sample,wall,mesh,homes,roads,width,rect):
  skin=sh.coverage_union_all(sh.polygons(p[:,:,:2]))
  missing=polygon.difference(skin)
  assert missing.area<1e-5,missing.area
- roofs=sh.union_all([rect(*h['centre'][:2],h['bays'][0]*3.2,h['bays'][1]*3.2,h['yaw']) for h in homes if 'bays' in h])
+ roofs=sh.union_all([*closed,*[rect(*h['centre'][:2],h['bays'][0]*3.2,h['bays'][1]*3.2,h['yaw']) for h in homes if 'bays' in h]])
  streets=sh.union_all([sh.LineString(np.array(a)[:,:2]).buffer(width(k)*.5) for k,a in roads.items()])
  openarea=polygon.difference(roofs).difference(streets)
  zones=sh.voronoi_polygons(sh.MultiPoint(seeds),extend_to=polygon,ordered=True)
@@ -63,4 +63,8 @@ def install(lib,put,sample,wall,mesh,homes,roads,width,rect):
   qx,qy=pt.x,pt.y
   z=float(sample(np.array([qx]),np.array([qy]))[0])+.047
   items.append(dict(name=name,kind=kind,centre=[qx,qy,z],material=m,purpose=job,area=pg.area,geometry=sh.geometry.mapping(pg),keys=[k for k,zones in patches if i in zones],dressing='requires inspection',ground='intentional sand on arena mesh' if i==11 else 'stone or paved cover'))
+ import register
+ cx,cy=register.place(104,34,'Giovesse')
+ shared=sh.box(cx-17.895,cy-23.99,cx-3.925,cy-13.47).difference(roofs)
+ items.append(dict(name='Giovesse common',kind='court',centre=[cx-11.4,cy-19.54,13.232],material='earth',purpose='collect runoff, share water and work at the built-in tables',area=shared.area,geometry=sh.geometry.mapping(shared),keys=['ReedCourt','Runoff'],dressing='scarp catchment, log drains and wicker worktables',ground='red grit and reclaimed stones over a continuous foundation'))
  Path('survey/spaces.json').write_text(json.dumps(dict(inside=polygon.area,uncoveredPlanArea=missing.area,patches=len(cells),triangles=len(p),zones=items),indent=1))

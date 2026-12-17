@@ -27,8 +27,8 @@ def prepare():
     (OUT/'sources.json').write_text(json.dumps(files,indent=2))
     for src,dest in [('examples','plans'),('cities/gideon/research','Review'),('viewer/web','atlas')]:
         shutil.copytree(ROOT/src,OUT/dest,dirs_exist_ok=True)
-    shutil.copyfile(SITE/'streets.json',OUT/'plans/streets.json')
-    shutil.copyfile(SITE/'spaces.json',OUT/'plans/spaces.json')
+    for asset in SITE.glob('*.json'):
+        if asset.name not in ('plan.json','views.json'):shutil.copyfile(asset,OUT/'plans'/asset.name)
     for name in ('plan.json','views.json'):shutil.copyfile(SITE/name,OUT/'survey'/name)
 def plan(path):
     sys.path.insert(0,str(OUT/'src'))
@@ -62,7 +62,7 @@ def run_task(args):
     if args.task=='plan':return plan(args.input)
     if args.task=='assets':return sources()
     if args.task in ('build','maps'):
-        for m in ('ancient','fibre','cobbles','exposure','glazier','heartwood'):
+        for m in ('ancient','fibre','cobbles','exposure','glazier','heartwood','finish'):
             run(sys.executable,'src/'+m+'.py')
         if args.task=='maps':return
     if args.task in ('build','survey'):

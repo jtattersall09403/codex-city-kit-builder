@@ -2,6 +2,8 @@
 import json,os
 from pathlib import Path
 def offset(site):
+ if site=='Giovesse' and os.getenv('TEST_SHIFT'):return tuple(map(float,os.environ['TEST_SHIFT'].split(',')))
+ if site=='Giovesse':return (0.,0.) if os.getenv('MAP_PIN') else (21.,45.38)
  if not os.getenv('PROJECT_SITE'):return 0.,0.
  from stage import anchor
  key,point={'Watch':('imperial-ruin-m25-m85',(139.21875,-171.5647)),'Giovesse':('giovesse',(104,34))}[site]
@@ -12,7 +14,5 @@ def place(x,y,site):
 def align(roads):
  dx,dy=offset('Giovesse')
  if abs(dx)+abs(dy)<.0001:return
- # preserve the north gate axis until the last common street junction
- for k,weights in [('Castle Road',[0,0,0,0,0,0,0,0,1]),('north',[0,.35,.71,.87,.94,1]),('Giovesse',[1]*6)]:
-  if len(weights)!=len(roads[k]):raise ValueError((k,roads[k]))
-  roads[k]=[[x+t*dx,y+t*dy,z] for (x,y,z),t in zip(roads[k],weights)]
+ # The external road is solved from the gate and the moved landing.
+ roads['Giovesse']=[[x+dx,y+dy,z] for x,y,z in roads['Giovesse']]

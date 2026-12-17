@@ -1,9 +1,11 @@
 # City Kit Builder
 
-Build modular settlements from concept art, maps and a measured architectural programme. The first full site is **Gideon, Castle Giovesse and Gideon South Watch**. Its exterior is in development. A successful build is not an artistic approval or an installable mod.
+Build modular settlements from concept art, maps and a measured architectural programme. The first full site is **Gideon, Castle Giovesse and Gideon South Watch**. The exterior and matched interior prototypes are **drafts awaiting review**. Skyrim integration and runtime testing remain open.
 
 | I want to… | Start here |
 | --- | --- |
+| Find a building, entrance, service or route without a build | [Query the survey](docs/survey.md) |
+| Check reviews and estimated rendering cost | [Field register](docs/register.md) and [performance trials](docs/performance.md) |
 | Ask Claude to work on the kit | [CLAUDE.md](CLAUDE.md) |
 | Design a new town from references | [Derive an architecture kit](skills/derive-architecture-kit/SKILL.md) |
 | Assemble houses, streets, huts or moored boats | [Build with Gideon](skills/build-with-gideon/SKILL.md) and [example plans](examples) |
@@ -12,14 +14,27 @@ Build modular settlements from concept art, maps and a measured architectural pr
 | Adapt to another game or mod | [Porting](docs/porting.md) |
 | Stage for skyrim-argonia | [Integration guide](docs/argonia.md) |
 
+## Look around before building
+
+Run these commands at the repository root with CPython 3.12. They use the bundled survey and the Python standard library.
+
+~~~sh
+python tools/inspect_city.py
+python tools/inspect_city.py Smithy
+python tools/inspect_city.py 'West arena yard'
+python tools/inspect_city.py --sql "SELECT brief,slot,shell,status FROM interior_trial ORDER BY brief"
+~~~
+
+The [survey guide](docs/survey.md) explains the JSON, coordinates, parts, services, access points, reserved equipment and review history. The single northern approach follows Castle Road to the Giovesse hamlet and castle stair. The castle anchor is 21 m east and 45.38 m north of its original design point. The underground Ruction Ring has its own west yard entrance and descent beneath the public arena.
+
 ## Try the three-house example
 
-Use CPython 3.12 and Bash. The assembly example uses NumPy and needs no game files. It returns the actual placement counts without generating maps or modifying a mod checkout.
+Use CPython 3.12 and Bash. The assembly example uses NumPy and Shapely and needs no game files. It returns the actual placement counts without generating maps or modifying a mod checkout.
 
 ~~~sh
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install numpy==2.3.5
+python -m pip install numpy==2.3.5 shapely==2.2.0
 python tools/city.py plan --input examples/trades.json
 python -m unittest discover -s tests
 ~~~
@@ -38,13 +53,26 @@ python tools/city.py review
 python -m http.server 8000 --bind 127.0.0.1 --directory work/Gideon/atlas
 ~~~
 
-Open [the local explorer](http://127.0.0.1:8000/#StreetEdge). Drag to orbit, right-drag to pan and scroll to zoom. Double-click a surface to centre it. Use WASD and Q/E to move. Kit isolates a mesh. Paths compares collision and rendered travel. The field register shows outstanding evidence. Locally captured stills and study pairs appear when present. Only serve the atlas folder.
+Open the local server on port 8000 in a browser and select StreetEdge. Drag to orbit, right-drag to pan and scroll to zoom. Double-click a surface to centre it. Use WASD and Q/E to move. Kit isolates a mesh. Paths compares collision and rendered travel. The field register shows outstanding evidence. Locally captured stills and study pairs appear when present. Only serve the atlas folder.
 
 * **prepare** copies authored source into a disposable execution tree. It does not fetch anything. Every other command runs this step first.
 * **assets** fetches pinned Three.js modules and a CC0 sky, verifies all five hashes and stores them under work. See [dependencies](docs/dependencies.md).
 * **build** generates 2K maps, the two mesh levels, site placements, height field, catalogue, assembly checks and complete skill packages. **survey** repeats the geometry steps with existing maps. Use **maps** to regenerate all materials separately.
-* **review** builds the pinned Recast helper, rebuilds the survey, checks the whole site, generates inspection cameras and updates the viewer. Read the reports. This command can succeed while defects remain.
+* **review** builds the pinned Recast helper, rebuilds the survey, checks the whole site, generates inspection cameras and updates the viewer. It writes a fresh index to `work/Gideon/survey/index`. Read the reports. This command can succeed while defects remain.
 * **transfer** is optional and specific to the current Skyrim and Argonia targets. See [the staging procedure](docs/argonia.md) first.
+
+## Check an interior against its entrance
+
+Interior work can proceed alongside exterior review for a host with a stable footprint, entry and floor levels. After running the review command, try the Ruction Ring from the top and bottom of its stair. Use a fresh output directory and pass name for each new build.
+
+~~~sh
+cd work/Gideon
+python src/interiors.py
+python src/roomset.py RoomTrial01 --only RuctionHall
+blender -b -t 2 --python-exit-code 1 -P src/roomview.py -- RoomTrial01 --pass Check01 --raw --views RuctionEntry RuctionReturn
+~~~
+
+Inspect `RoomTrial01/RuctionHall/room.json` and the two images in `RoomTrial01/RuctionHall/Review/Check01`. Confirm the exterior slot, interior arrival, headroom and route back. The room is a separate local assembly. The kit reserves space for furniture, containers and working actors. Select the actual game references and check their animations during [integration](docs/argonia.md).
 
 ## Capture a real comparison
 

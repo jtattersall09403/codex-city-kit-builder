@@ -66,7 +66,7 @@ def rebuild(lib,house,at,put):
   if j not in (0,5):A('Rubble',5.967*sin(a),-5.967*cos(a),-.015,a)
  A('Ruin',-6.44,-5.949,-.169,-.54,.81,.83,.46)
  A('Shard',6.561,-4.502,-.142,.659,.72,.71,.76)
- B=at(*register.place(104,34,'Giovesse'),0,'Giovesse',13.2)
+ B=at(*register.place(104,34,'Giovesse'),0,'Giovesse',18.0)
  for i in (-1,1):
   for j in [-1,1]:
    B('Rubble',i*7.5,j*8.166,0,.353*j)

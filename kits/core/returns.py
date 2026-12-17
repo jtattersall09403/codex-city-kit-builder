@@ -1,0 +1,98 @@
+"""Fit a returning wing between two real gable sections. Coordinates are in the originating wall's frame."""
+from fabric import *
+import hashlib
+variants={}
+def length(u):return np.linalg.norm(u)
+def mix(a,b,t):return a+(b-a)*t
+def archway(f):
+ b=f.box
+ for s in (-1,1):
+  b('oldstone',1.422*s,.129,1.357,.356,.539,3.42,.014,True)
+  b('patina',1.416*s,.09,.036,.383,.641,.633,.018)
+  b('freestone',1.418*s,.061,1.987,.418,.718,.199,.014)
+ f.arch('freestone',0,.084,2.029,1.234,.284,.684,15,.946)
+ for i in range(12):
+  x=-1.601+i*3.202/12;u=x+3.202/12
+  h=lambda q:2.03+1.116*sqrt(max(0,1-(q/1.481)**2))
+  f.slab('brick',[(x,h(x)),(u,h(u)),(u,3.426),(x,3.426)],.173,.352)
+ b('freestone',0,.094,3.277,3.202,.6,.187,.018)
+ f.hit(0,.162,3.245,3.2,.424,.406)
+def register(lib):lib['PassageArch']=archway
+def saddle(f,r,levels,openway):
+ p,q,a,b=r
+ H=3.4*levels
+ def V(v,h):return np.r_[v,h]
+ if openway:
+  f.loft('oak',[[V(t,h) for t in [p,a,b,q]] for h in [3.123,3.382]])
+  # The collar ties, soffit and two portals all retain one clear passage.
+  n=max(3,round((length(a-p)+length(b-q))/.962))
+  for t in np.linspace(.047,.953,n):
+   f.beam('oak',V(mix(p,a,t),3.088),V(mix(q,b,t),3.088),.145,.191,.007)
+  from fittings import lantern
+  centre=(p+q+a+b)/4
+  with f.at(*centre,2.613):lantern(f)
+  for j in range(5):
+   t=(j+.5)/5;v=mix(p,q,t);w=mix(a,b,t)
+   with f.at(*((V(v,3.247)+V(w,3.247))*.5),a=atan2(*(w-v)[::-1])):
+    f.hit(0,0,0,length(w-v),min(length(q-p),length(b-a))*.2,.29)
+ else:
+  f.loft('oldstone',[[V(t,h) for t in [p,a,b,q]] for h in [-1.32,-.013]])
+  f.loft('flags',[[V(t,h) for t in [p,a,b,q]] for h in [-.114,.008]])
+ # Continuous splayed saddle. Equal stations on the two cuts produce the valley terminal and lead flashing.
+ def top(p,q):return V((p+q)/2,H+.68+length(q-p)*1.18/3.2)
+ L=top(p,q);R=top(a,b)
+ for i,(x,y,u,v,hi,lo) in enumerate([(p,a,q,b,L,R),(b,q,a,p,R,L)]):
+  A=V(x+.391*unit(x-u),H);B=V(y+.391*unit(y-v),H)
+  n=max(4,round(length(B-A)/.248))
+  m=1 if f.lod else max(4,round((length(A-hi)+length(B-lo))/.651))
+  def P(t,h):return mix(mix(A,B,t),mix(hi,lo,t),h)
+  # Never span a twisted roof with one planar soffit. Split each course on its actual slope.
+  for t in [0.,1.]:
+   x0=P(t,0);x1=P(t,1)
+   f.face('oak',[x0,x1,x1-[0,0,.179],x0-[0,0,.179]])
+  f.face('oak',[A,B,B-[0,0,.179],A-[0,0,.179]])
+  for j in range(m):
+   t=j/m;u=(j+1)/m
+   pt=[P(0,t),P(1,t),P(1,u),P(0,u)]
+   f.face('oak',np.array(pt[::-1])-[0,0,.164])
+   f.face('clay',pt,uv=[(0,t*length(hi-A)),(length(pt[1]-pt[0]),t*length(lo-B)),(length(pt[2]-pt[3]),u*length(lo-B)),(0,u*length(hi-A))])
+   if not f.lod:f.beam('umber',pt[0],pt[1],.055,.058)
+  if not f.lod:
+   for t in (np.arange(n)+.5)/n:
+    foot=P(t,-.016)
+    f.beam('umber',foot,P(t,1),.108,rounds=6)
+    f.beam('clay',foot,P(t,.09),.138,rounds=8)
+   for t in np.linspace(.04,.96,max(3,round(n/2))):
+    f.beam('oak',P(t,.006)-[0,0,.226],P(t,.12)-[0,0,.25],.131,.162,.006)
+  f.beam('oak',A-[0,0,.112],B-[0,0,.112],.192,.237,.013)
+  f.beam('basalt',A-[0,0,.192],B-[0,0,.192],.133,rounds=8)
+  for e,g in [(A,hi),(B,lo)]:
+   f.beam('patina',e,g,.144,.338,.012)
+ f.beam('clay',L,R,.261,rounds=10)
+ for t in [0,1]:f.socket('ridge',*mix(L,R,t))
+def wing(A,ends,levels=2,passage=False,upper='plaster',registry=None):
+ r=np.array(ends,float)
+ if r.shape!=(4,2) or not np.isfinite(r).all() or levels not in (1,2,3):raise ValueError('four section points and storey count')
+ p,q,a,b=r
+ poly=np.array([p,a,b,q]);v=np.roll(poly,-1,axis=0)-poly
+ for u,w in zip(v,np.roll(v,-1,axis=0)):
+  if u[0]*w[1]-u[1]*w[0]<.36:raise ValueError('nonconvex return or insufficient bearing')
+ if min(map(length,v))<1.64:raise ValueError('narrow end')
+ key='Saddle'+hashlib.sha256(r.round(6).tobytes()+bytes([levels,int(passage)])).hexdigest()[:12]
+ (variants if registry is None else registry)[key]=lambda f:saddle(f,r,levels,passage)
+ A(key)
+ from joinery import select
+ for side,(o,e) in enumerate([(p,a),(b,q)]):
+  L=length(e-o);angle=atan2(*(e-o)[::-1])
+  bays=max(1,round(L/3.2));spacing=L/bays
+  for j in range(bays):
+   mid=mix(o,e,(j+.5)/bays)
+   for lv in range(levels):
+    wall=upper if lv else 'brick'
+    opening='solid' if (side and (j%2 or not lv)) or spacing<2.22 else 'light'
+    k='PassageArch' if passage and not lv else select(wall+opening,j,lv,side)
+    A(k,*mid,lv*3.4,angle,spacing/3.2)
+   if not side and bays>1 and j%2 and not passage:
+    A('Shade',*mid,3.306,angle,min(1,spacing/3.2))
+   if not side and j==0 and bays>1:
+    A('WallLamp',*mix(o,e,.115/bays),3.103,angle)

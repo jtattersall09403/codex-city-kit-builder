@@ -3,6 +3,7 @@ from pathlib import Path
 import hashlib,json,subprocess,time,sys
 root=Path(__file__).resolve().parents[1]
 criteria={
+ 'survey':'versioned city and interior data, stable interactions and tested agent queries',
  'services':'project taxonomy reconciled, swappable boards and double-sided badges, paired placement and visibility verified in game',
  'blocks':'each urban block, frontage transition, turn, rear court, curtain and hillside junction measured and compared at street and roof level',
  'placements':'every area and instance reviewed from all station views, including navigation, bearing, joining and visual detail',
@@ -21,7 +22,7 @@ criteria={
  'macro':'inspect 4 compass views and enlarged source regions with discrepancies resolved',
  'near':'visually inspect each family at player scale and 2/8/30 m, including joins and growth',
  'integration':'stage, game validation, traversal, navigation, distant and runtime checks',
- 'interiors':'only after exterior approval, research, assemble, inspect, pair and test every interior across styles, room types and floors',
+ 'interiors':'research, assemble, inspect, pair and test each functional interior across styles, sizes, rooms and floors, retest each after its exterior is accepted',
  'review':'final visual signoff against the request, no outstanding defects'}
 def digest():
  h=hashlib.sha256()

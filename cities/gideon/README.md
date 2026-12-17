@@ -6,6 +6,6 @@ The single survey reconciles the four illustrated compass panels with a north-up
 
 The exterior inventory includes residences, public buildings, fortifications, Twyllbek remains, moored craft, the bathhouse, a smithy, marsh dwellings, roads and bridges. Review every instance and ground parcel. The nearest-centre ground partition is provisional. Check road grades, service courts and pavement edges. Open design work includes detailed occupation-specific architecture, surface wear and attached growth, aerial comparison, route repairs and runtime validation.
 
-The future interior pass begins only after exterior approval. It includes matching unfurnished rooms, multi-storey buildings, cabins and a researched multi-room dungeon under the Giovesse hatch. [Research index](research/underground.md).
+Separate interiors are being built for enclosed spaces with load doors or hatches. See the [survey](../../docs/survey.md) for the function, fixed structure, object reservations and validation still required. The programme includes matching unfurnished rooms, multi-storey buildings, cabins and a researched multi-room dungeon under the Giovesse hatch. [Research index](research/underground.md).
 
 Run the [root commands](../../README.md). Do not install the survey output directly.

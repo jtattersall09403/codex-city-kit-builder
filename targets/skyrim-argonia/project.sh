@@ -11,12 +11,15 @@ cd "$tempdir"
 python "$root"/src/build.py
 python "$root"/src/quality.py
 python "$root"/src/support.py
+python "$root"/src/headroom.py --strict
 python "$root"/src/berths.py
 python "$root"/src/navigate.py
 python "$root"/src/export.py
 python "$root"/src/stage.py ProjectDraft
 cp -R Review ProjectDraft/
-cp survey/{placements,district,walks,fleet}.json ProjectDraft/
+# stage.py writes reservations.json in world units with the original survey markers embedded.
+test -f ProjectDraft/reservations.json
+cp survey/{placements,district,walks,fleet,spaces,blocks,arena}.json ProjectDraft/
 mkdir -p ProjectDraft/Data
 mv Data/meshes ProjectDraft/Data/
 cp -R "$root"/Data/textures ProjectDraft/Data/

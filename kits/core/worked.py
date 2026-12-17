@@ -59,3 +59,28 @@ def curve_normals(v,angle=32):
   out[group]=avg/np.maximum(1e-8,np.linalg.norm(avg,axis=1,keepdims=True))
  assert np.isfinite(out).all() and (np.sum(raw*out,axis=1)>.77).all()
  v[:,3:6]=out
+
+
+def loft_grain(f,m,rings,shift,cap):
+ # Develop a continuous UV strip on the curved board or spar. Grain follows the
+ # sweep, including inclined and hull cuts. Select actual end grain for stock.
+ p=np.asarray(rings,dtype=float)
+ if len(p)<2 or p.shape[1]<3:return False
+ axis=p.mean(1)
+ section=np.linalg.norm(np.ptp(p,axis=1),axis=1).mean()
+ along=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(axis,axis=0),axis=1))]
+ if along[-1]<.87*section or along[-1]<.085:return False
+ ends='endgrain' if section<.39 else m
+ if cap:
+  f.face(ends,p[0,::-1],shift)
+  f.face(ends,p[-1],shift)
+ arc=np.mean(np.linalg.norm(np.roll(p,1,axis=1)-p,axis=2),axis=0)
+ edges=np.r_[0.,np.cumsum(arc)]
+ for j,(a,b) in enumerate(zip(p,p[1:])):
+  for i in range(len(a)):
+   u,v=edges[i:i+2]
+   lo,hi=along[j:j+2]
+   poly=[a[i-1],a[i],b[i],b[i-1]]
+   if min(v-u,hi-lo)<1e-6:f.face(m,poly,shift)
+   else:f.face(m,poly,shift,[(u,lo),(v,lo),(v,hi),(u,hi)])
+ return True

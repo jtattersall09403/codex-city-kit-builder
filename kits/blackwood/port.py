@@ -8,18 +8,17 @@ def bank(f):
   B('patina',x,-3.191,-.091,4.8/7-.009,.418,.261,.016)
   B('basalt',x,1.862,-.081,4.8/7-.007,.204,.226,.013)
   B('basalt',x,2.856,-.081,4.8/7-.007,1.085,.221,.019)
- f.hit(0,0,-.09,4.8,6.8,.18)
+ f.hit(0,0,-.09,4.801,6.8,.18)
  for x in (-1.933,1.933):
   B('splash',x,-3.435,-2.075,.748,.573,3.854,.023)
   B('patina',x,-3.45,-.196,.801,.66,.322,.016)
-  if x<0:continue
-  f.turn('iron',x,-3.093,[(0,.167),(.072,.166),(.082,.117),(.342,.104),(.405,.188),(.451,.164)],9)
-  for j in range(6):f.turn('straw',x,-3.093,[(.057+.04*j,.131),(.095+.04*j,.131)],12)
  f.arch('patina',0,-3.49,-1.45,1.28,.255,.345,15,.866)
  for x in (-1.397,1.397):B('splash',x,-3.453,-2.773,.311,.414,2.674)
 def davit(f):
  from fittings import hoist
  hoist(f)
+ from quaywork import sheave
+ sheave(f)
  B=f.box
  f.turn('patina',0,0,[(0,.571),(.515,.571),(.622,.397)],10)
  B('oak',0,0,2.85,.412,.438,5.621,.014,True)
@@ -32,6 +31,8 @@ def davit(f):
   f.beam('straw',(s*.148,-3.379,5.822),(0,-3.4,3.68),.044,rounds=6)
  f.beam('iron',(-.285,-3.397,5.8),(.285,-3.397,5.8),.323,rounds=12)
 def landing(f):
+ from quaywork import stair_frame
+ stair_frame(f)
  for i in range(10):f.box('patina',0,(i-4.5)*.368,.081+.16*i,2.97,.372,.163,.012,True)
  for s in (-1,1):
   f.beam('splash',(1.49*s,-1.8,-.133),(1.49*s,1.8,1.42),.284,.772,.017)
@@ -39,14 +40,17 @@ def landing(f):
   f.beam('cedar',(1.376*s,-1.817,1.088),(1.376*s,1.817,2.676),.122,.15,.012)
 def harbour(lib,put,repeat,at,homes):
  from estuary import base,landingpad,pier,rope,terminal
- lib.update(RailCord=rope,EndTie=terminal,Ropewalk=pier,Trestle=base,Turn=landingpad,Bank=bank,Davit=davit,Landing=landing)
+ # Absorb NIF scale rounding at the deck seams, leaving post and rail positions intact.
+ def deck_bed(f,rails):
+  start=len(f.hulls)
+  pier(f,rails)
+  assert f.hulls[start][3:6]==[3.2,4,.202]
+  f.hulls[start][3]+=.001
+  f.hulls[start][4]+=.001
+ lib.update(Walk=lambda f:deck_bed(f,False),RailCord=rope,EndTie=terminal,Ropewalk=lambda f:deck_bed(f,True),Trestle=base,Turn=landingpad,Bank=bank,Davit=davit,Landing=landing)
  a=-pi/2
- for i in range(13):
-  y=21.6-i*4.8
-  put('Bank',-84.915,y,2.61,a,'Port')
-  from fittings import dockbay
-  role=['bitt','stairs','hoist','gauge','bitt','stairs','warp','hoist','stairs','bitt','warp','stairs','gauge'][i]
-  dockbay(at(-84.915,y,a,'Port',2.61),role,i%3!=0,i%3!=1)
+ from quaywork import sea_wall
+ stairs=sea_wall(at)
  # raised loggia over the western curtain and its lower colonnade
  lib['ArcadeSeat']=lambda f:(f.box('oldstone',0,0,-1.056,3.2,3.24,2.079,hit=True),f.box('freestone',0,0,-.104,3.2,3.486,.208,.012))
  for j in range(10):
@@ -65,12 +69,13 @@ def harbour(lib,put,repeat,at,homes):
  lib['QuayCanopy']=lambda f:hip(f,23.56,4.637,.192,1.679,20.1)
  put('QuayCanopy',-80.04,-8.49,17.42,a,'Port')
  for y in [-27,10]:put('Apron',-81.18,y,2.60,0,'Port',1.2,1.267)
- for idx,(y,L) in enumerate([(16,17),(-.51,22),(-17,13),(-33,18)]):
+ for idx,(y,L,head) in enumerate(stairs):
   put('Landing',-90.147,y,1.01,a,'Port')
   repeat('Walk',(-91.987,y),(-91.987-L,y),1.02,4,'Port',-pi/2,1.042)
-  if idx in (0,1,3):
-   x=-91.987-L+1.42
-   repeat('Walk',(x,y-4.9),(x,y+4.9),1.016,4,'Port',-pi/2,.94)
+  if head:
+   # Butt both arms against the uninterrupted spine instead of layering boards.
+   for sign in (-1,1):
+    put('Walk',-91.987-L+1.21,y+sign*3.282,1.02,0,'Port',.94,.809,1)
  # Branch to the northwestern mud bars. Keep the central channel west of the pier heads open.
  route=[(-86,22),(-89,30),(-101,35),(-115,32),(-130,39),(-139,54),(-151,60),(-162,51),(-156,33),(-140,25),(-130,39)]
  lines=[route,[(-140,25),(-134,11),(-137,0)],[(-156,33),(-162,15),(-156,4),(-137,0)]]

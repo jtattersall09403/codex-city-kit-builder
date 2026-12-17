@@ -27,21 +27,37 @@ def arena(f):
   a=tau*i/n
   with f.at(a=a):
    if i not in (9,27):
-    f.box('brick',0,-13.28,1.35,2.36,.54,2.7,hit=True)
+    # The west service stair passes under the outer four rows. Carry its width
+    # across adjoining radial chords. Preserve the remaining flank bearings.
+    under=i in (23,24,25)
+    sign=i-24
+    if under:
+     f.box('brick',0,-13.28,2.368,2.36,.54,.664,hit=True)
+     if sign:f.box('brick',sign*.148,-13.28,1.021,2.064,.54,2.05,hit=True)
+    else:f.box('brick',0,-13.28,1.35,2.36,.54,2.7,hit=True)
     for j in range(6):
      r=8.64+j*.771
-     f.box('oldstone',0,-r,.211+j*.37,r*.177,.773,.533,hit=True)
-     f.box('cedar',0,-r,.503+j*.37,r*.176,.717,.075)
-    f.box('patina',0,-13.28,2.79,2.41,.652,.185)
-    f.beam('oak',(-1.191,-13.33,3.82),(1.191,-13.33,3.82),.124)
-    for j in range(6):f.box('oak',.395*(j-2.5),-13.29,3.291,.076,.087,1.02)
-   f.box('oak',-1.169,-13.28,2.55,.196,.201,5.1)
+     # The aisle has a constant clear width even where the bleachers converge.
+     side=1 if i in (10,28) else -1 if i in (8,26) else 0
+     cut=max(0,1.105-r*.085) if side else 0
+     x=side*cut/2
+     top=.4775+j*.37;bottom=-.1555
+     if under and j>=2:
+      bottom=(.359,.827,1.288,1.747)[j-2]
+      if sign:
+       inset=1.09-(j-2)*.064
+       f.box('oldstone',sign*inset*.5,-r,bottom*.5-.04,r*.177-inset,.79,bottom+.11,.012,True)
+     f.box('oldstone',x,-r,(top+bottom)*.5,r*.177-cut,.781,top-bottom,.012,True)
+     f.box('cedar',x,-r,.503+j*.37,r*.176-cut,.717,.075,.009)
+     if side:
+      v=x-side*(r*.088-.093-cut*.5)
+      f.box('patina',v,-r,.482+j*.37,.194,.796,.164,.014)
+    f.box('patina',0,-13.28,2.79,2.41,.652,.185,.018)
+   base=2.037 if i in (24,25) else 0
+   f.box('oak',-1.169,-13.28,2.55+base*.5,.196,.201,5.1-base)
    f.box('bronze',-1.169,-13.28,4.988,.228,.25,.143)
    f.beam('oak',(-1.172,-13.279,4.92),(1.172,-13.279,4.92),.117)
-   if i%3==0:
-    f.box('oak',-1.167,-13.792,3.197,.289,.29,6.4,.009)
-    f.face('madder',[(-1.177,-13.926,6.35),(-.14,-13.986,6.118),(-1.177,-13.926,5.514)])
- f.turn('earth',0,0,[(-.71,13.73),(.02,13.73)],48)
+ f.turn('earth',0,0,[(-.141,8.567),(.02,8.567)],48)
  f.hit(0,0,-.17,17.5,17.5,.382)
  for s in (-1,1):f.hit(11.075*s,0,-.17,5.86,2.398,.382)
 
@@ -105,4 +121,6 @@ def shrine(f):
  f.hit(0,0,1.581,.71,.71,3.16)
 
 def install(lib):
+ import rings
+ rings.register(lib)
  lib.update(Arena=arena,Pronaos=fronton,Twyllbek=lancet,Shard=lambda f:lancet(f,True),Ruin=brokenwall,Keep=keep,Saxhleel=roundhome,Thatch=canopy,Walk=wharf,Stele=shrine)

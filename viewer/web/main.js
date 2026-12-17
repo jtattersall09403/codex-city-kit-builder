@@ -1,13 +1,19 @@
+import {createRooms} from './room-explorer.js';
 import * as T from 'three';
 import {OrbitControls} from './OrbitControls.js';
 import {RGBELoader} from './RGBELoader.js';
 const $=id=>document.getElementById(id), drawer=$('drawer'), dest=$('place'), canvas=$('world');
 const available=window.available;
+$('gallery').hidden=!available.gallery;
 $('routes').hidden=!available.paths;
 $('review').hidden=!available.studies.length&&!available.register;
 if(!available.studies.length)$('review').textContent='Register';
 const scenes={South:'The southern approach',West:'The estuary',North:'Beyond Giovesse',East:'East road',Plan:'City plan',Map:'600 m survey',StudyCity:'South gate',Street:'Blackwood Way',Court:'Governor’s court',Port:'Western docks',Waterline:'Quayside',Saxhleel:'Saxhleel quarter',Giovesse:'Castle Giovesse',Watch:'Gideon South Watch',Arena:'Arena',Twyllbek:'Twyllbek gardens',Lanes:'Pilgrim Lane',Hut1:'Giovesse · path house',Hut2:'Giovesse · porch house',Hut3:'Giovesse · long house',Lodge4:'Reed lodge',Reed4:'Reed threshold',Turn:'Backwater boardwalk',Track:'Walk the quay',Landing3:'Pier 3 · ascension',Lower3:'Pier 3 · descent',Coaster:'Soulrest coaster',Cabin:'Stern entrance',Board:'Boarding plank',Bow:'Carved stem',Fleet:'Harbour',Quay:'Along the quay',Shop:'Trading lane',Customs:'Customs office',Hoist:'Harbour crane',GaolHatch:'Giovesse · hatch',TwinStudy:'Visiting houseboat',Mooring1:'Backwater landing',Slip1:'Boardwalk steps',Steps:'Cloister lane',Heights:'The upper terraces',Terraces:'Waterfront elevation',Rise:'Lower flight',Climb:'Upper flight',Arc:'Corner gallery',Font:'The public basin',Chapel:'Dibellaseum',CloisterWalk:'Cloister walk',Lily:'Lily hangings',Newel:'Corner post',Finial:'Crown and rail',Lip:'Cove and lip',Joint:'Housed rail',Linen:'Linen Row',Herbs:'Herbalists Row',RowSky:'Party walls',InnerQuay:'Inner quay',CastleBank:'Castle bank',MarketTurn:'Market passage',StreetEdge:'Scriptorium',Boot:'Rain channel',RiseMerge:'Upper junction'};
-for(const [k,v] of Object.entries(scenes))dest.add(new Option(v,k));
+function cityDestinations(){
+ dest.replaceChildren();
+ for(const [k,v] of Object.entries(scenes))dest.add(new Option(v,k));
+}
+cityDestinations();
 const scene=new T.Scene(),district=new T.Group(),solo=new T.Group();
 scene.add(district,solo);
 const camera=new T.PerspectiveCamera(42,innerWidth/innerHeight,.08,1600);camera.up.set(0,0,1);
@@ -16,8 +22,10 @@ const sun=new T.DirectionalLight(0xffe3bd,2.03),fill=new T.HemisphereLight(0xe2e
 fill.position.set(0,0,1);scene.add(sun,fill,sun.target);sun.castShadow=true;
 const cloud=0x9cabb4;scene.background=new T.Color(cloud);scene.fog=new T.FogExp2(cloud,.00154);
 let renderer,views={},model,materials={},neutral=false,display='scene',selected='Throat',queued=false,showing='',busy=true;
+let exitView='South',selection='',navigation=0,loadDistrict,districtPromise;
+const rooms=createRooms({geometry,materials,schedule,go,drawer});
 const meshes={},batches=[],keys=new Set(),loader=new T.TextureLoader(),base=new T.Vector3();
-function schedule(){if(queued||!renderer||busy)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh();renderer.render(scene,camera);$('data').textContent=(display==='kit'?'Near mesh':Math.round(camera.position.distanceTo(controls.target))+' m to focus')+'   ·   '+renderer.info.render.triangles.toLocaleString()+' submitted triangles';});}
+function schedule(){if(queued||!renderer||busy)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh();renderer.render(display==='room'?rooms.scene:scene,camera);$('data').textContent=(display==='kit'?'Near mesh':Math.round(camera.position.distanceTo(controls.target))+' m to focus')+'   ·   '+renderer.info.render.triangles.toLocaleString()+' submitted triangles';});}
 function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer?.setSize(innerWidth,innerHeight);schedule();}
 addEventListener('resize',resize);
 function lamps(){
@@ -26,24 +34,87 @@ function lamps(){
  sun.position.copy(controls.target).add(new T.Vector3(-210,-239,405));sun.target.position.copy(controls.target);sun.shadow.needsUpdate=true;
 }
 function focus(p,c,lens){
- camera.position.fromArray(p);controls.target.fromArray(c);
+ camera.near=display==='room' ? .022 : .08;camera.position.fromArray(p);controls.target.fromArray(c);
  if(camera.aspect<1&&lens>0&&display==='scene')camera.position.sub(controls.target).multiplyScalar(1.6).add(controls.target);
  camera.fov=lens<0?T.MathUtils.radToDeg(2*Math.atan(-lens/2/camera.aspect/camera.position.distanceTo(controls.target))):T.MathUtils.radToDeg(2*Math.atan(18/lens/Math.max(.8,camera.aspect)));
  camera.updateProjectionMatrix();controls.update();lamps();schedule();
 }
-function go(k){
- if(!scenes[k])k='South';dest.value=k;display='scene';district.visible=true;solo.visible=false;
- if(['kit','routes'].includes(showing))panel();
- $('caption').textContent=scenes[k];$('still').hidden=!available.stills.includes(k);if(!$('still').hidden)$('still').src=k+'.jpg';location.hash=k;
- if(renderer&&views[k])focus(...views[k]);
+let noticeTimer;
+function notice(text){
+ clearTimeout(noticeTimer);$('notice').textContent=text;$('notice').hidden=false;
+ noticeTimer=setTimeout(()=>$('notice').hidden=true,4500);
 }
-window.addEventListener('hashchange',()=>{if(dest.value!==location.hash.slice(1))go(location.hash.slice(1))});
+function selectLocation(key){
+ selection=key;dest.value=key;
+ if(location.hash.slice(1)!==key)location.hash=key;
+}
+async function go(k){
+ const request=++navigation;
+ const [mode,shell,view]=k.split('/'),record=rooms.catalogue.get(shell);
+ if(mode==='room'&&record&&renderer){
+  if(display==='kit')display='scene';
+  if(showing&&showing!=='rooms')panel();
+  clearPath();$('busy').hidden=false;$('progress').textContent='Loading '+record.name;
+  try{
+   const result=await rooms.open(shell,view,neutral);
+   if(!result||request!==navigation)return;
+   display='room';district.visible=false;solo.visible=false;
+   $('still').hidden=true;$('outside').hidden=false;$('outside').textContent='Return to city';$('outside').onclick=()=>go(exitView);
+   if(showing!=='rooms')$('key').hidden=true;
+   $('caption').textContent=record.name+' · '+result.key.replace(/([a-z])([A-Z])/g,'$1 $2');
+   dest.replaceChildren();
+   for(const name of Object.keys(result.views))dest.add(new Option(name.replace(/([a-z])([A-Z])/g,'$1 $2'),'room/'+shell+'/'+name));
+   selectLocation('room/'+shell+'/'+result.key);
+   $('busy').hidden=true;
+   if(showing==='rooms'){
+    if(matchMedia('(max-width:730px)').matches){panel();$('rooms').focus()}
+    else rooms.panel(()=>neutral);
+   }
+   focus(...result.pose);return;
+  }catch(error){
+   if(request!==navigation)return;
+   notice('This room is unavailable. Returning to the district.');
+   k=exitView;
+  }
+ }
+ if(!Object.hasOwn(scenes,k)&&!(mode==='entrance'&&record)){
+  if(mode==='room'||mode==='entrance')notice('This interior is unavailable in this survey.');
+  k='South';
+ }
+ if(renderer&&loadDistrict&&!district.children.length){
+  $('busy').hidden=false;$('progress').textContent='Loading the district';
+  try{await (districtPromise??=loadDistrict())}
+  catch(error){
+   districtPromise=null;$('busy').hidden=true;
+   notice('District data unavailable. Reload to try again.');return;
+  }
+  if(request!==navigation)return;
+ }
+ rooms.clear();display='scene';district.visible=true;solo.visible=false;
+ $('busy').hidden=true;
+ if(['kit','routes','rooms'].includes(showing))panel();
+ cityDestinations();
+ const entrance=mode==='entrance'&&record;
+ if(entrance)dest.add(new Option(record.name+' · entrance',k));
+ exitView=k;selectLocation(k);
+ $('outside').hidden=!entrance;
+ $('outside').textContent=entrance?'Enter room':'Return to city';
+ $('outside').onclick=()=>go(entrance?'room/'+record.shell:exitView);
+ $('caption').textContent=entrance?record.name+' · entrance':scenes[k];
+ $('still').hidden=!available.stills.includes(k);if(!$('still').hidden)$('still').src=k+'.jpg';
+ if(entrance){
+  const [x,y,z,a]=record.exteriorPose,hatch=record.door==='Hatch',d=hatch?1.24:2.6;
+  focus([x+d*Math.sin(a),y-d*Math.cos(a),z+1.56],[x,y,z+(hatch ? .04 : 1.14)],24);
+ }else if(renderer&&views[k])focus(...views[k]);
+}
+$('outside').onclick=()=>go(exitView);
+window.addEventListener('hashchange',()=>{if(!busy&&selection!==location.hash.slice(1))go(location.hash.slice(1))});
 function move(d){let n=dest.length;go(dest.options[(dest.selectedIndex+d+n)%n].value);}
 dest.onchange=()=>go(dest.value);$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 $('reset').onclick=()=>display==='kit'?piece(selected):go(dest.value);
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
-$('light').onclick=()=>{neutral=!neutral;sun.intensity=neutral?1.07:2.03;fill.intensity=neutral?2.22:.86;scene.fog=neutral?null:new T.FogExp2(cloud,.00154);$('light').textContent=neutral?'Neutral':'Light';$('light').classList.toggle('active',neutral);schedule()};
-$('help').onclick=()=>{let t=$('key');t.hidden=!t.hidden;t.innerHTML='<small>Navigation</small><p>Drag to orbit. Right-drag or use two fingers to pan. Scroll or pinch to zoom. Double-click a surface to centre it.</p><p>Move with W A S D. Rise with E and descend with Q. Hold Shift for speed. Reset restores this view.</p><p>Light toggles neutral inspection. Kit isolates individual meshes. Studies opens the reference comparison.</p><span id="credits">Sky · Kloofendal 48d, Poly Haven · CC0</span>'};
+$('light').onclick=()=>{neutral=!neutral;rooms.update(neutral);sun.intensity=neutral?1.07:2.03;fill.intensity=neutral?2.22:.86;scene.fog=neutral?null:new T.FogExp2(cloud,.00154);$('light').textContent=neutral?'Neutral':'Light';$('light').classList.toggle('active',neutral);schedule()};
+$('help').onclick=()=>{let t=$('key');t.hidden=!t.hidden;t.innerHTML='<small>Navigation</small><p>Drag to orbit. Right-drag or use two fingers to pan. Scroll or pinch to zoom. Double-click a surface to centre it.</p><p>Move with W A S D. Rise with E and descend with Q. Hold Shift for speed. Reset restores this view.</p><p>Light toggles neutral inspection. Kit isolates individual meshes. Rooms opens local interiors. Choose another camera below or return to the city. Studies opens the reference comparison.</p><span id="credits">Sky · Kloofendal 48d, Poly Haven · CC0</span>'};
 function piece(k){
  if(!meshes[k])return;selected=k;display='kit';district.visible=false;solo.visible=true;solo.clear();
  const m=new T.Mesh(meshes[k],Object.values(materials));m.castShadow=m.receiveShadow=true;solo.add(m);
@@ -65,7 +136,17 @@ function piece(k){
  focus(c.clone().add((paired?new T.Vector3(1.03,-.44,.09):new T.Vector3(.57,-1.28,.48)).multiplyScalar(r)).toArray(),c.toArray(),34);
 }
 function panel(k=''){
- clearPath();const old=showing;showing=old===k?'':k;drawer.hidden=!showing;for(const id of ['kit','review','routes'])$(id).classList.toggle('active',showing===id);
+ if(k==='rooms'&&display==='kit'){
+  go(exitView).then(()=>panel('rooms'));return;
+ }
+ if((k==='kit'||k==='routes')&&!district.children.length&&display!=='room')return;
+
+ if(display==='room'&&['routes','kit'].includes(k)){
+  go(exitView).then(()=>{if(display==='scene')panel(k)});return;
+ }
+ clearPath();const old=showing;showing=old===k?'':k;drawer.hidden=!showing;for(const id of ['kit','review','routes','rooms'])$(id).classList.toggle('active',showing===id);
+ $('rooms').setAttribute('aria-expanded',String(showing==='rooms'));
+ if(showing==='rooms'){rooms.panel(()=>neutral);return}
  if(old==='kit'&&display==='kit')go(dest.value);
  if(showing==='kit'&&model){
   drawer.innerHTML='<small>Component library</small><h2>Inspect a piece</h2><select aria-label="Piece" id="part"></select><section hidden id="fittings"><small>Board</small><select aria-label="Sign board" id="board"></select><small>Emblem</small><select aria-label="Emblem" id="emblem"></select><p id="services"></p><small>Selected part</small></section><div id="stats"></div><hr><button id="back">Return to district</button>';
@@ -107,10 +188,11 @@ async function pathPanel(){
  }
  sel.onchange=$('layer').onchange=update;update()
 }
+$('rooms').onclick=()=>panel('rooms');
 $('routes').onclick=()=>panel('routes');
 $('kit').onclick=()=>panel('kit');$('review').onclick=()=>panel('review');
-function geometry(k,arr,level=0){
- const g=new T.BufferGeometry(),groups=model.pieces[k][level];
+function geometry(k,arr,level=0,source=model){
+ const g=new T.BufferGeometry(),groups=source.pieces[k][level];
  if(!groups.length)return;
  const len=groups.reduce((n,a)=>n+a[2],0);
  const data=new T.InterleavedBuffer(new Float32Array(arr,groups[0][1],len*8),8);
@@ -119,7 +201,7 @@ function geometry(k,arr,level=0){
  return g
 }
 function refresh(){
- if(display==='kit')return;
+ if(display!=='scene')return;
  camera.updateMatrixWorld();
  const f=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
  const shadow=new T.Vector3(210/405,239/405,-1);
@@ -143,16 +225,31 @@ async function init(){
  renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
  renderer.setPixelRatio(Math.min(1.6,devicePixelRatio));renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;resize();
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.00015;sun.shadow.normalBias=.042;sun.shadow.autoUpdate=false;
- const [m,v,buf,far]=await Promise.all([fetch('city.json').then(r=>r.json()),fetch('views.json').then(r=>r.json()),fetch('city0.bin').then(r=>r.arrayBuffer()),fetch('city1.bin').then(r=>r.arrayBuffer())]);model=m;views=v;
+ const [m,v]=await Promise.all([fetch('city.json').then(r=>r.json()),fetch('views.json').then(r=>r.json()),rooms.init()]);model=m;views=v;
  Object.assign(views,{Arena:[[-45,-62,22],[-43,-40,4],31],Twyllbek:[[3,-132,11],[18,-98,3],40],Lanes:[[-17,-34,4.3],[-34,-24,5],31]});
  $('progress').textContent='Setting the light';
  function texture(path,srgb){const t=loader.load(path,schedule);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;if(srgb)t.colorSpace=T.SRGBColorSpace;return t}
- for(const [name,v] of Object.entries(m.surfaces))materials[name]=new T.MeshStandardMaterial({map:texture(name+'.webp',true),normalMap:texture(name+'_n.webp',false),normalScale:new T.Vector2(.64,.64),roughness:.91-v[1]*.003,metalness:['iron','bronze'].includes(name)?.52:0});
+ const response=await fetch('response.json').then(r=>r.json());
+ for(const name of Object.keys(m.surfaces)){
+  const p=response[name];
+  materials[name]=new T.MeshPhysicalMaterial({
+   map:texture(name+'.webp',true),normalMap:texture(name+'_n.webp',false),
+   normalScale:new T.Vector2(p.normal,p.normal),roughnessMap:texture(name+'_r.webp',false),
+   roughness:1,metalness:p.metal,specularIntensity:2*p.specular
+  });
+ }
  const waterN=texture('wash_n.webp',false);waterN.repeat.set(250,187);
- materials.silt.normalMap.repeat.set(240,240);
+ materials.silt.normalMap.repeat.set(245,245);
+ materials.silt.roughnessMap.repeat.set(245,245);
  materials.amber.emissive.setHex(0xff9949);materials.amber.emissiveIntensity=.94;
  materials.tidal=new T.MeshStandardMaterial({color:0x13292c,normalMap:waterN,normalScale:new T.Vector2(.19,.14),roughness:.17,metalness:.19});
  new RGBELoader().load('sky.hdr',t=>{t.mapping=T.EquirectangularReflectionMapping;scene.environment=scene.background=t;scene.environmentIntensity=.31;scene.backgroundIntensity=.63;scene.backgroundRotation.x=scene.environmentRotation.x=Math.PI/2;schedule()});
+ loadDistrict=async()=>{
+ const [buf,far]=await Promise.all(['city0.bin','city1.bin'].map(async path=>{
+  const response=await fetch(path);
+  if(!response.ok)throw new Error(path);
+  return response.arrayBuffer();
+ }));
  for(const k of Object.keys(m.pieces)){
   const geom=geometry(k,buf);if(!geom)continue;meshes[k]=geom;
   let refs=m.layout.filter(a=>a[0]===k);if(!refs.length)continue;
@@ -173,9 +270,10 @@ async function init(){
   });
   batches.push({maps,objects,key:k})
  }
+ };
  controls.addEventListener('change',schedule);controls.addEventListener('end',()=>{lamps();schedule()});
- canvas.addEventListener('dblclick',e=>{let ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),camera);let r=ray.intersectObjects((display==='kit'?solo:district).children.filter(m=>m.visible))[0];if(r){controls.target.copy(r.point);controls.update();lamps();schedule()}});
- busy=false;go(location.hash.slice(1));$('busy').hidden=true;window.survey={renderer,controls,model,go,piece};schedule()
+ canvas.addEventListener('dblclick',e=>{let ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),camera);let r=ray.intersectObjects((display==='kit'?solo:display==='room'?rooms.model:district).children.filter(m=>m.visible))[0];if(r){controls.target.copy(r.point);controls.update();lamps();schedule()}});
+ busy=false;await go(location.hash.slice(1));window.survey={renderer,controls,model,go,piece,rooms};schedule()
 }
 document.addEventListener('keydown',e=>{
  if(e.target.tagName==='SELECT')return;
@@ -186,4 +284,4 @@ document.addEventListener('keydown',e=>{
  if(k==='q'||k==='e')dir.copy(camera.up);
  dir.multiplyScalar((e.shiftKey?3:.48)*('asq'.includes(k)?-1:1));camera.position.add(dir);controls.target.add(dir);controls.update();lamps();schedule()
 });
-init().catch(err=>{console.error(err);renderer=null;canvas.hidden=true;$('kit').hidden=$('light').hidden=true;$('busy').hidden=true;$('key').hidden=false;$('key').textContent='WebGL unavailable. Still images appear for destinations with saved renders.';go('South')})
+init().catch(err=>{console.error(err);renderer=null;canvas.hidden=true;$('kit').hidden=$('light').hidden=$('routes').hidden=$('rooms').hidden=true;$('busy').hidden=true;$('key').hidden=false;$('key').textContent='WebGL unavailable. Still images appear for destinations with saved renders.';go('South')})

@@ -1,5 +1,6 @@
 """Arcaded retaining wall, grade-fitted ceremonial flights, vented two-pitch roofs."""
 from fabric import *
+import backing
 def retain(f):
  B=f.box
  B('splash',0,0,-6.303,3.2,1.099,6.258,.021,True)
@@ -29,7 +30,7 @@ def parapet(A,points,gaps=(),ivy=True,trace=None):
    u=(i+.5)/n
    if trace is not None:trace.append((x+u*v[0],y+u*v[1],z,a,d/n))
    for k in ('Terrace','Rail'):A(k,x+u*v[0],y+u*v[1],z,a,d/n/3.2)
-   if ivy and (i+2*j)%4!=2:
+   if ivy and (i+2*j)%4!=2 and not (trace is not None and backing.occupied(len(trace)-1)):
     t=x+(u-.061)*v[0];s=y+(u-.061)*v[1]
     A('Ivy',t+.85*sin(a),s-.85*cos(a),z+.294,a,.964,1,1.617+.574*cos(i*2.79+j))
    if i%3==0:A('UrnPier',x+i/n*v[0],y+i/n*v[1],z,a)
@@ -95,7 +96,8 @@ def place(lib,put,at,roads):
  A=at(0,0,0,'Upper terraces',0)
  parapet(A,[(-32.82,24,11.3),(-33.63,14,11.3),(-32.96,-6.5,11.3),(-31.77,-13.81,11.3),(-26,-18.332,11.3),(-14.3,-18.331,11.3),(-2.181,-18.476,11.3)],(),trace=trace)
  parapet(A,[(5.228,-18.45,11.3),(19.327,-18.101,11.3),(25.54,-17.764,11.3),(30.71,-15.73,11.3),(34.642,-9.531,11.3),(35.56,6.785,11.3)],(),trace=trace)
- parapet(A,[(12,35.3,11.3),(-2,34.57,11.3),(-17.91,33.4,11.3),(-25.493,31.14,11.3),(-31.726,27.988,11.3)],(),trace=trace)
+ parapet(A,[(12,34.97,11.3),(-2,33.82,11.3),(-17.91,32.93,11.3),(-25.493,31.14,11.3),(-31.726,27.988,11.3)],(),trace=trace)
  points=list(map(np.asarray,roads['Triumph']))
  for i in (1,4):flight(A,points[i],points[i+1],0,0)
+ parapet(A,[(28.5,32.04,11.3),(23,34.97,11.3),(12,34.97,11.3)],(),trace=trace)
  return trace

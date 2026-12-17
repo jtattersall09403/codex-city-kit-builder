@@ -119,9 +119,19 @@ def wing(f):
   f.turn('patina',x,-.654,[(-.838,.333),(.083,.316),(.271,.217)],8,f.r.random())
 def gable_infill(f):
  f.slab('wicker',[(-2.84,2.176),(2.84,2.176),(0,5.566)],.117,.151)
+def scarf(f):
+ # Timber back frame on its own posts, no load through the crumbling battlement.
+ for s in (-1,1):
+  f.turn('drift',s*2.64,.159,[(.13,.148),(2.796,.132)],9)
+  f.beam('drift',(0,.137,5.478),(s*3.677,.137,1.726),.242,rounds=7)
+  for y,t,m in [(.104,.233,'rush'),(.241,.162,'drift'),(.309,.116,'patina')]:
+   f.beam(m,(0,y,5.893),(s*3.748,y,1.98),t,rounds=7)
+  for t in (.19,.48,.76,.94):
+   f.beam('cord',(s*t*3.75,-.084,5.96-t*3.929),(s*t*3.75,.338,5.916-t*3.92),.062,rounds=6)
 def register_parts(lib):
+ lib['ReedAbutment']=scarf
  lib.update(ReedInfill=gable_infill,ReedFloor=footing,ReedSide=lambda f:side(f,False),ReedVent=lambda f:side(f,True),ReedFront=lambda f:end(f,True),ReedEnd=end,HutPorch=porch,PorchFloor=wing,ReedGable=cover,RidgeFork=fork)
-def assemble(A,count=2,width=5.68,porched=True,vent=2,height=1.):
+def assemble(A,count=2,width=5.68,porched=True,vent=2,height=1.,abutting=False):
  assert count>=1 and 5.68<=width<=8.7 and .95<=height<=1.24
  w=width/5.68;front=-1.2*count;rear=-front
  for j in range(count):
@@ -144,20 +154,14 @@ def assemble(A,count=2,width=5.68,porched=True,vent=2,height=1.):
  else:A('HutStep',0,start)
  for j in range(count):A('ReedGable',0,front+1.2+2.4*j,0,0,w,1,height)
  A('ReedGable',0,(start+front-.72)/2,0,0,w,(front-start+.72)/2.4,height)
- A('ReedGable',0,rear+.36,0,0,w,.3,height)
- for y,b in [(start-.72,0),(rear+.72,pi)]:A('RidgeFork',0,y,5.697*height-5.328,b)
+ if not abutting:
+  A('ReedGable',0,rear+.36,0,0,w,.3,height)
+  A('RidgeFork',0,rear+.72,5.697*height-5.328,pi)
+ else:A('ReedAbutment',0,rear,0,0,w,1,height)
+ A('RidgeFork',0,start-.72,5.697*height-5.328)
  return start,front,rear
 def hamlet(lib,put,at,reserve,homes,rect):
  register_parts(lib)
  lib['HutStep']=lambda f:[f.box('drift',0,-.991+.343*i,.18*(i+1)-.088,2.34-i*.089,.357,.176,.021,True) for i in range(3)]
- for j,(x,y,z,a,n,w,p) in enumerate([(72.92,35.26,7.258,1.402,2,5.68,False),(92,5.876,12.324,3.017,2,5.68,True),(114,11,12.1,-1.939,3,6.49,True)]):
-  x,y=register.place(x,y,'Giovesse')
-  name='Giovesse hut '+str(j+1);A=at(x,y,a,name,z)
-  start,front,rear=assemble(A,n,w,p,2+j)
-  for u in (-1,1):
-   if j!=u:A('Ivy',u*(w/2-.18),start-.093,1.896,0,.47,.47,.677)
-  reserve(rect(x,y,w+1.562,2*rear+1.685,a),z+.092)
-  d=-start+1
-  reserve(rect(x+d*sin(a),y-d*cos(a),3.27,3.343,a),z+.09)
-  h=.081-front
-  homes.append(dict(name=name,centre=[x,y,z],yaw=a,bays=[w/3.2,(rear-start)/3.2],levels=1,doors=[[x+h*sin(a),y-h*cos(a),z+.54,a]],style=['reed-gable']))
+ import reedcourt
+ reedcourt.place(lib,at,reserve,homes,rect)

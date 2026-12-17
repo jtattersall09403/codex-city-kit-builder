@@ -32,7 +32,7 @@ def intent(directory,origin):
   for part in parts:
    if len(part)<2:continue
    radius=(width(name)*.5+1.38+margin)*70
-   stroke('earth_track' if name in ['Giovesse','north','east','south'] else 'gravel_track',name,points=[[*xy,1.] for xy in world(part)],size=round(radius+210,2),softness=round(210/(radius+210),6))
+   stroke('earth_track' if name in ['Giovesse','Castle Road','east','south'] else 'gravel_track',name,points=[[*xy,1.] for xy in world(part)],size=round(radius+210,2),softness=round(210/(radius+210),6))
  stroke('sand_track','Fighting ring. Keep sand free of grass.',points=[[*world([[-43,-40]])[0],1.]],size=635,softness=.16)
  result=dict(origin=origin.tolist(),unitsPerMetre=70,grassReachM=GRASS_REACH_M,marginM=margin,wall=world(wall),rows=rows,
              status='Unresolved symbolic paint. Resolve using the target world LTEX catalogue and verify the resulting plugin.')

@@ -11,7 +11,7 @@ wall=plan['wall'];wall[5]=[55,-38];gates={int(k):v for k,v in plan['gates'].item
 roads=plan['roads']
 def geometry():
  for k,p in plan['external'].items():
-  roads[k]=[[*loc(i),2.6 if k!='north' else z] for i,z in zip(p,[3.4,6.6,9.3,10.6,12.2,13.2]+[2.6]*25)]
+  if k!='north':roads[k]=[[*loc(i),2.6] for i in p]
  roads['east'][-1]=[75.2,-44.4,2.6]
  roads['Blackwood Way'][-2:]=[[55,-38,2.6],roads['east'][-1]]
  roads['Castle Road'][0]=[43,-36,2.6]
@@ -26,19 +26,28 @@ def geometry():
  roads['North Rise'][3:4]=[[39,11,9.967],[36,18.5,11.3]]
  roads['Castle Road'][3:5]=[[57,20,2.6],[42,34,2.6],[42,40,2.6],[48,46,2.6]]
  roads['Quayside'][-1]=[42,40,2.6]
- roads['Castle Road'][-1]=roads['north'][0]
- roads['Castle Road'].append([77.4,43,6.4])
- roads['Giovesse']=[[77.4,43,6.4],[81,24,9.3],[84,15,11.4],[97,13,12.73],[104,17,13.2],[104,29,13.2]]
+ # The map's northern trace supplies just the gate departure. One approach
+ # grades across the saddle into the hamlet. Keep its final junction stationary.
+ roads['Castle Road'][-1]=[*loc(plan['external']['north'][0]),3.4]
+ roads['Giovesse']=[[81.8,7.892,13.2],[88.16,7.33,13.2],[95,7.45,13.2],[99,9.42,13.2],[104,12.8,13.2],[104,14.4,13.2],[104,24,18.0],[104,29,18.0]]
  # Fixed elevation landings at both intersections and through the turn.
  p,q,r=map(np.array,roads['Triumph'])
  def offset(p,q,d):
   v=q-p;return [*(p[:2]+d*v[:2]/np.linalg.norm(v[:2])),p[2]]
  roads['Triumph']=[list(p),offset(p,q,3.156),offset(q,p,1.637),list(q),offset(q,r,1.62),offset(r,q,3.537),list(r)]
- roads['Bath approach']=[[-42.14,31.76,2.6],[-43.81,35.46,2.6]]
+ roads['Bath approach']=[[-44.93,28.59,2.6],[-48.39,33.24,2.6]]
  roads['Forge approach']=[[-17.22,-47.36,2.6],[-14.57,-44.62,2.6],[-7,-42,2.6]]
  register.align(roads)
+ gate=np.array(roads['Castle Road'][-1]);base=np.array(roads['Giovesse'][0])
+ forward=base[:2]-gate[:2];perp=np.array([-forward[1],forward[0]])/np.linalg.norm(forward)
+ for t,lift in [(.221,6.73),(.427,9.47),(.626,8.06),(.803,3.274)]:
+  q=gate+t*(base-gate);q[:2]+=lift*perp
+  roads['Castle Road'].append(q.tolist())
+ roads['Castle Road'].append(base.tolist())
+ assert 'north' not in roads and roads['Castle Road'][-1]==roads['Giovesse'][0]
+ roads['Common entry']=[[*register.place(x,y,'Giovesse'),13.2] for x,y in [(92,7.397),(92,10),(92,13.8)]]
 def width(k):
- return {'Blackwood Way':5.7,'North Rise':4.9,'Triumph':5.1,'east':5.2,'south':4.7,'north':3.6,'Giovesse':3.7,'Bath approach':2.73,'Forge approach':3.05}.get(k,3.8)
+ return {'Blackwood Way':5.7,'North Rise':4.9,'Triumph':5.1,'east':5.2,'south':4.7,'Common entry':2.455,'Giovesse':3.7,'Bath approach':2.73,'Forge approach':3.05}.get(k,3.8)
 def dist(x,y,p,q):
  a,b=p[:2];u,v=q[0]-a,q[1]-b
  t=np.clip(((x-a)*u+(y-b)*v)/max(.00001,u*u+v*v),0,1)
@@ -79,7 +88,7 @@ def field(pads,retaining=()):
  z=np.where(city>-.6,2.367+.048*detail,z)
  core=mask([[(-30,-14),(-10,-19),(25,-16),(34,0),(34,25),(19,31),(-24,32),(-32,17)]])
  z=np.maximum(z,np.clip(11.14+signed(core)*.67,0,11.14)+.16*detail-22*(city<0))
- for cx,cy,z0,r in [(*register.place(104,34,'Giovesse'),13.12,16),(*register.place(139.21875,-171.5647,'Watch'),7.04,10)]:
+ for cx,cy,z0,r in [(*register.place(104,34,'Giovesse'),13.12,30.1),(*register.place(139.21875,-171.5647,'Watch'),7.04,10)]:
   z=np.maximum(z,z0-.61*np.maximum(0,np.hypot(x-cx,y-cy)-r)+.07*detail)
  for polygon,level in pads:
   X,Y,X2,Y2=polygon.bounds
@@ -97,6 +106,13 @@ def field(pads,retaining=()):
    d,t=dist(x[i,j],y[i,j],p,q);d-=width(k)*.5
    height[i,j]=np.where(d<md[i,j],p[2]+(q[2]-p[2])*t,height[i,j])
    md[i,j]=np.minimum(md[i,j],d)
+ # Broad road embankment on the upland, retaining the tidal channels.
+ cx,cy=register.place(104,34,'Giovesse')
+ collar=np.maximum(0,md-.74)
+ bank=(x>55)&(y>39)&(shoreline>1)&(city<-2)
+ z=np.where(bank,np.maximum(z,height-.18-collar*.565+.09*detail),z)
+ # Match both sidewalks before feathering into the hillside.
+ z=np.where(bank,np.minimum(z,height-.115+np.maximum(0,md-1.65)*.765),z)
  blend=np.clip(1-(md-.57)/3.6,0,1)
  bridge=((x>77)&(x<102.35)&(abs(y+42)<8))|((y< -66.68)&(y> -84.51)&(abs(x)<7+np.sin(y*.6)))
  z+=blend*(height-.103-z)*(~bridge)
@@ -121,12 +137,12 @@ def field(pads,retaining=()):
    z[i,j]=np.where(d<1.127,np.maximum(z[i,j],p[2]+(q[2]-p[2])*t-.097),z[i,j])
  # Excavate only on the exposed side of the actual supporting masonry.
  for u,v,b,a,length in retaining:
-  i=slice(int(2*(y1-v-7)),int(2*(y1-v+7)))
-  j=slice(int(2*(u-x0-7)),int(2*(u-x0+7)))
+  i=slice(int(2*(y1-v-13)),int(2*(y1-v+13)))
+  j=slice(int(2*(u-x0-13)),int(2*(u-x0+13)))
   dx=x[i,j]-u;dy=y[i,j]-v
   along=dx*cos(a)+dy*sin(a);outward=dx*sin(a)-dy*cos(a)
-  local=(abs(along)<length/2+.083)&(outward>-.121)&(outward<5.2)&(md[i,j]>1.095)
-  new=b-4.62+.19*detail[i,j]+np.maximum(0,outward-1.14)*1.133
+  local=(abs(along)<length/2+.69)&(outward>-.338)&(outward<10.9)&((md[i,j]>1.026)|(height[i,j]<3)|((outward<2.9)&(outward>.05)&(abs(along)<length/2+.3)))
+  new=2.456+.021*detail[i,j]+np.clip((outward-9)*.7,0,1)*1.33
   away=np.minimum(abs(along)-length*.5,0)
   z[i,j]=np.where(local,np.minimum(z[i,j],new),z[i,j])
  for p,q in [(roads['Triumph'][1],roads['Triumph'][2]),(roads['Triumph'][4],roads['Triumph'][5])]:
@@ -136,11 +152,25 @@ def field(pads,retaining=()):
   # The side beyond the cheek drops to the lower building pad.
   if p[2]<3:
    z=np.where((d>2.11)&(d<4.38)&(t>.073)&(t<.99),np.minimum(z,2.438),z)
+ # Land is stepped under the outer masonry so the rear of a hut cannot inherit the keep's level.
+ cx,cy=register.place(104,34,'Giovesse')
+ outer=(np.abs(x-cx)<24)&(y>cy-19.8)&(y<cy+20)
+ fort=(np.abs(x-cx)<19.22)&(y>cy-10.19)&(y<cy+16.55)
+ slope=13.07+np.clip(y-cy+19.6,0,9.6)*.5
+ z=np.where(outer,np.where(fort,17.862,np.where((np.abs(x-cx)<2.06)&(y<cy-9),slope,13.076)),z)
+ # At angled junctions a neighbouring strip can push soil above the lower branch.
+ z=np.where(bank&(md<1.55),np.minimum(z,height-.145),z)
+ under=(np.abs(x-cx+10.91)<7.26)&(np.abs(y-cy+18.73)<5.6)
+ z=np.where(under,np.minimum(z,13.079),z)
+ for p,q in zip(roads['Castle Road'][6:],roads['Castle Road'][7:]):
+  d,t=dist(x,y,p,q)
+  z=np.where(d<2.95,np.minimum(z,p[2]+t*(q[2]-p[2])-.115),z)
  from ground import surface
  surface(z,city,md,x0,y1)
  Image.fromarray(np.uint16(np.clip((z+12)/40,0,1)*65535)).save('survey/height.png')
  np.save('survey/height.npy',z.astype('f'))
  def sample(x,y):return map_coordinates(z,[(y1-y)*2,(x-x0)*2],order=1,mode='nearest')
+ sample.seats=retaining
  return sample
 def triangulation(sample,lod):
  # Adaptive sampling tightly follows streets and water edges.
@@ -149,7 +179,15 @@ def triangulation(sample,lod):
   return np.mgrid[l:r:complex(0,1+round((r-l)/k)),b:t:complex(0,1+round((t-b)/k))].reshape(2,-1).T
  g=grid(x0,x1,y0,y1,4);h=grid(-138,145,-120,117,1.25 if not lod else 2)
  dx,dy=register.offset('Watch');w=grid(113+dx,167+dx,-202+dy,-148+dy,1.5)
- pts=np.unique(np.round(np.vstack([g,h,w]),6),axis=0)
+ cx,cy=register.place(104,34,"Giovesse");c=grid(cx-36,cx+36,cy-33,cy+32,.75)
+ pts=np.unique(np.round(np.vstack([g,h,w,c]),6),axis=0)
+ # Tighten the mesh at every cut. A metre-wide diagonal from the high side pierced the back lanes.
+ if hasattr(sample,'seats'):
+  samples=[]
+  for u,v,z,a,L in sample.seats:
+   t,h=np.meshgrid(np.linspace(-L*.5-.31,L*.5+.31,14),np.arange(-1.34,1.24,.177))
+   samples.append(np.stack((u+t*cos(a)+h*sin(a),v+t*sin(a)-h*cos(a)),2).reshape(-1,2))
+  if samples:pts=np.unique(np.vstack([pts,np.round(np.vstack(samples),5)]),axis=0)
  tr=Delaunay(pts).simplices
  p=np.column_stack([pts,sample(*pts.T)])[tr]
  return p

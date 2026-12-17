@@ -1,6 +1,6 @@
 # Staging Gideon for skyrim-argonia
 
-These instructions prepare a draft outside the mod. A mod maintainer must still merge records, validate in the Creation Kit and test in Skyrim SE. No ESP is emitted.
+These instructions prepare an **unaccepted draft** outside the mod. Use the [queryable survey](survey.md) to identify hosts, intended services and outstanding decisions before staging. A mod maintainer must still merge records, validate in the Creation Kit and test in Skyrim SE. No ESP is emitted.
 
 ## Inputs
 
@@ -12,23 +12,45 @@ git -C work/project rev-parse HEAD
 python tools/city.py transfer
 ~~~
 
-The transfer runs local NIF generation and then an independent site build at the project coordinates. Route, readback and ground failures should block publication. The authoring survey and registered variant differ in terrain, roads, anchors and placed geometry. Do not translate their records a second time. Do not combine their meshes. Check work/Gideon/Review/transfer.json before using output. If validation fails, repair the underlying source and rebuild. Earlier draft directories may remain present.
+The transfer runs local NIF generation and then an independent site build at the project coordinates. Route, readback and ground failures should block publication. The authoring survey and registered variant may differ in terrain, roads, anchors and placed geometry. Do not translate their records a second time. Do not combine their meshes. Check work/Gideon/Review/transfer.json before using output. If validation fails, repair the underlying source and rebuild. Earlier draft directories may remain present.
 
 ## Read the registered variant
 
 Use **work/Gideon/ProjectDraft**. Read registration.json and integration.json. Compare world X and Y, water, the Gideon anchor and the two satellite anchors with the place database. The project uses 70 units per metre, 4096 units per exterior cell, and 128-unit LAND samples.
+
+### Check the satellite anchors
+
+In the default build, [registration](../targets/skyrim-argonia/register.py) adds **(+21, +45.38) metres** to the Giovesse design point (104, 34). The resulting centre is (125, 79.38) relative to Gideon. [Staging](../targets/skyrim-argonia/stage.py) preserves that position in the project variant. In `registration.json`, compare `built_world` with `project`. The reported `correction_m` is the difference to the project pin. Giovesse deliberately uses zero `applied_m` at this step. Applying the difference would move the castle away from its authored approach. Check the separate South Watch registration against `imperial-ruin-m25-m85`.
+
+Follow the single northern road from the gate across the saddle to the hamlet, then climb the castle stair. The survey names the adjoining portions `Castle Road` and `Giovesse`. Keep their shared endpoint, the common, the supports and the terrain together. Check the downstream road network for an obsolete parallel trace before merging.
+
+### Match each staged file to its purpose
 
 | File | Use |
 | --- | --- |
 | Data | Matched mesh and texture subtree, including near and distant NIF candidates |
 | bases.json | Proposed base records, bounds and signatures |
 | refs/cy*.jsonl | Placed references partitioned by cell row |
-| interactions.json | Independent door leaves, hatch and usable container slots |
+| interactions.json | Independent DOOR slots for entries, gallery doors and hatches |
+| reservations.json | Proposed FURN and CONT object and actor poses, bounds and cells in game units. The embedded survey retains the original data in metres. |
 | LAND.npz | Optional height suggestion in project units, row zero north. Blend using the weight array. Do not replace existing terrain wholesale. |
 | ground-intent.json and ground-check.json | Symbolic LTEX selection and paint arithmetic, before game resolution |
 | Review | Project-coordinate local collision, navigation and asset evidence |
 
-Allocate real IDs through the downstream project's own pipeline. The generated base names, reference IDs and ArgoniaOwn.esp names are provisional. Preserve the relationship of each service, building and door. For a storage object set project_ref_id, space_id and stock_container deliberately. Bind inventories, ownership, locks, persistence, sounds and activation in game. Connect DOOR destinations in pairs after interior approval. Confirm teleport direction and safe return. Rebuild navmesh and distant assets after terrain and placement integration.
+## Resolve doors and reserved objects
+
+The physical exterior export stages STAT and DOOR candidates. `StoneSeat` and `Strongbox` are planning proxies. They are omitted from the game meshes and references. The west arena smith and cloth bays keep their fixed frames with clear working space. A reservation ID identifies that space. It allocates no actual furniture, container, idle or NPC.
+
+1. Match each slot and role to the same survey revision. Reconcile changes to numbering within a section before reusing assignments. The generated names, reference keys and `ArgoniaOwn.esp` labels are provisional. Allocate real IDs through the downstream pipeline.
+2. Choose the actual Skyrim object. Compare its transformed collision, pivot and use markers with `objectCorners`, `actorCorners`, `position`, `actor` and both yaws. The staged world coordinates already include the origin, scale and yaw conversion. A standing envelope of 32 game units in radius and 128 in height is only an initial movement check. Test approach, the complete animation, exit and passing traffic, including a follower.
+3. Keep the actual object independent of the architecture. Bind ownership, locks, persistence, sounds and activation in game. For storage, deliberately assign `project_ref_id`, `space_id`, inventory and any `stock_container` relationship. Preserve [service and sign policy](services.md).
+4. Pair each load door or hatch with its approved interior destination. Check facing, thresholds, safe arrival and return in both cells. Gallery doors have their own exterior access role. Rebuild navmesh and distant assets after placement and terrain integration.
+
+### Match a room
+
+Develop interiors alongside exterior review once their host's dimensions and entry are stable. Compare `survey/interiors.json`, the [trial shell](../README.md#check-an-interior-against-its-entrance) and the registered exterior pose. Room coordinates belong to a separate local cell. An optional `roomset.py --export` draft still requires linking and validation downstream. Recheck every connection when a host changes.
+
+At `West arena yard/entry.1`, keep the underground Ruction Ring separate from the public arena and the Giovesse dungeon. The west door opens onto a street-level landing. Test the full 29-riser descent, overhead seating clearance, both gallery routes and the climb back out. The gallery and fighting floor lie below the exterior water datum. Verify the interior water and lighting settings in game. Keep the private fixer off public signs.
 
 ## Resolve ground paint
 
@@ -42,4 +64,4 @@ Resolve only real, grassless materials. The resolver rejects missing editor IDs,
 
 ## Runtime acceptance
 
-Walk both directions with a follower and use both landings of every bridge, boat, gate and stair. Check the mesh and collision overlays, seams, terrain gaps, doors, distant transitions, dialogue, lights and persistence after reload. Measure frame time and memory at player and aerial viewpoints with Community Shaders, the intended swamp vegetation and busy combat. A Cycles image, WebGL frame or Recast result cannot verify game performance.
+Walk both directions with a follower and use both landings of every bridge, boat, gate and stair. Check the mesh and collision overlays, seams, terrain gaps, doors, distant transitions, dialogue, lights and persistence after reload. Use the [performance trials](performance.md) to choose comparisons. Measure Skyrim SE frame times and memory at player and aerial viewpoints with Community Shaders, the intended swamp vegetation and busy combat. Keep the results alongside the visual evidence in the [field register](register.md).

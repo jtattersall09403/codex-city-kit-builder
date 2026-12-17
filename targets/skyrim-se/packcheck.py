@@ -1,0 +1,185 @@
+"""Compare two actual SSE exports. Run at the original city root after consolidate.py --export."""
+from collections import Counter, defaultdict
+from functools import lru_cache
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import argparse, csv, json, struct, subprocess, sys
+import numpy as np
+from tools.navmesh.nif import Nif, collision, _Reader
+from consolidate import LAND, KEEP, cell, rotation, costs
+
+def load(path):
+ return json.loads(path.read_text())
+
+class Site:
+ def __init__(self,path):
+  self.path=path
+  src=load(path/'atlas/city.json')
+  self.lib=src['pieces'];self.rows=src['layout']
+  refs=load(path/'survey/placements.json')
+  self.refs={i:r for i,r in zip((j for j,t in enumerate(self.rows) if t[0] not in LAND),refs,strict=True)}
+  self.root=path/'Data/meshes/Argonia/Gideon'
+  with (path/'Review/readback.csv').open() as f:self.csv={r['mesh']:r for r in csv.DictReader(f)}
+  for i,r in self.refs.items():
+   k,x,y,z,a,g,*s=self.rows[i]
+   assert [r['position'],r['yaw'],r['section']]==[[x*70,y*70,z*70],-a,g],(path,i,'stale placement')
+   assert r['mesh']=='ARGGid'+k or r['mesh'].startswith('ARGGid'+k+'_')
+ def report(self):
+  result=costs(self.rows,self.lib)
+  for d,suffix in enumerate(['','_lod_0']):
+   meshes=Counter(
+    r['mesh']+suffix for i,r in self.refs.items() if self.lib[self.rows[i][0]][str(d)])
+   assert result[f'triangles{d}']==sum(int(self.csv[m]['tris'])*n for m,n in meshes.items())
+   assert result[f'shapes{d}']==sum(int(self.csv[m]['shapes'])*n for m,n in meshes.items())
+   for m in meshes:
+    assert float(self.csv[m]['minHalfUVArea2'])>0
+    assert int(self.csv[m]['bytes'])==(self.root/(m+'.nif')).stat().st_size
+   result[f'referencedMiB{d}']=sum(int(self.csv[m]['bytes']) for m in meshes)/2**20
+   result[f'bases{d}']=len(meshes)
+  return result
+ def sockets(self,i):
+  k,x,y,z,a,_,u,v,w=self.rows[i]
+  for role,X,Y,Z,b in self.lib[k]['sockets']:
+   yield role,np.r_[rotation(a)@[X*u,Y*v,Z*w]+[x,y,z],np.cos(a+b),np.sin(a+b)]
+
+# This is the specific unskinned SSE BSTriShape layout written by writer.cpp.
+VERTEX=np.dtype([('xyz','<f4',3),('bx','<f4'),('uv','<f2',2),('normal','u1',3),('by','u1'),('tangent','u1',3),('bz','u1')])
+
+@lru_cache(maxsize=40)
+def decode(path):
+ raw=path.read_bytes();n=Nif(raw);reader=_Reader(n)
+ assert n.bsver==100 and n.user==12 and n.types[0]=='BSFadeNode'
+ parts=defaultdict(list);shape=0
+ for i,kind in enumerate(n.types):
+  if kind not in n.GEOMETRY and i!=0:continue
+  assert np.array_equal(reader.av_object(i)[0],np.eye(4))
+  if not i:continue
+  o=n.offsets[i];desc,nt,nv,size=struct.unpack_from('<QHHI',raw,o+100)
+  assert kind=='BSTriShape' and n.u32(o+4)==0 and desc==0x1b00000650407
+  assert nt and nv and size==nv*VERTEX.itemsize+nt*6
+  shader=n.i32(o+92);tex=n.i32(n.offsets[shader]+40)
+  assert n.types[shader]=='BSLightingShaderProperty' and n.types[tex]=='BSShaderTextureSet'
+  assert struct.unpack_from('<II',raw,n.offsets[shader]+16)==(0x80000301,0x8001)
+  name=n.strings[n.i32(o)]
+  assert name.endswith(str(shape))
+  mat=name[:-len(str(shape))];shape+=1
+  offset=n.offsets[tex]+4
+  for suffix in ['.dds','_n.dds']:
+   length=n.u32(offset);offset+=4
+   assert raw[offset:offset+length]==('textures\\Argonia\\Gideon\\'+mat+suffix).encode()
+   offset+=length
+  v=np.frombuffer(raw,VERTEX,nv,o+116)
+  index=np.frombuffer(raw,'<u2',nt*3,o+116+nv*VERTEX.itemsize)
+  assert np.isfinite(v['bx']).all() and np.isfinite(v['uv']).all()
+  parts[mat].append(v[index])
+ c=collision(raw)
+ assert not c.skipped
+ return {m:np.concatenate(p) for m,p in parts.items()},c.tris,c.layers
+
+def verify(a,b,groups,anchor):
+ errors=Counter();unchanged=set()
+ def check(label,delta,tolerance):
+  peak=float(np.max(abs(delta),initial=0))
+  assert peak<=tolerance,(label,peak,j,group)
+  errors[label]=max(errors[label],peak)
+ assert len(groups)==len(b.rows)
+ assert sorted(i for g in groups for i in g)==list(range(len(a.rows)))
+ for j,group in enumerate(groups):
+  t=b.rows[j]
+  if len(group)==1:
+   i=group[0]
+   assert a.rows[i]==t
+   if j in b.refs:
+    assert a.refs[i]==b.refs[j]
+    unchanged.add(b.refs[j]['mesh'])
+   continue
+  assert t[6:]==[1,1,1] and b.refs[j]['type']=='STAT' and b.refs[j]['scale']==1
+  assert all(a.refs[i]['type']=='STAT' and a.rows[i][0] not in KEEP and not a.rows[i][0].startswith('Mark')
+             and a.rows[i][5]==t[5] and cell(a.rows[i],anchor)==cell(t,anchor) for i in group)
+  for (role,p),(other,q) in zip((s for i in group for s in a.sockets(i)),b.sockets(j),strict=True):
+   assert role==other
+   check('socketMaxMetresOrDirection',p-q,1e-6)
+  for lod,suffix in enumerate(['','_lod_0']):
+   if not b.lib[t[0]][str(lod)]:
+    assert not any(a.lib[a.rows[i][0]][str(lod)] for i in group)
+    continue
+   data,boxes,layers=decode(b.root/(b.refs[j]['mesh']+suffix+'.nif'))
+   cursor=Counter();idx=0
+   for i in group:
+    if not a.lib[a.rows[i][0]][str(lod)]:continue
+    ref=a.refs[i];parts,hulls,sides=decode(a.root/(ref['mesh']+suffix+'.nif'))
+    rot=rotation(-ref['yaw']-t[4]);offset=rotation(-t[4])@np.subtract(ref['position'],b.refs[j]['position'])
+    def move(points):return (points@rot.T)*ref['scale']+offset
+    check('collisionMaxUnits',move(hulls)-boxes[idx:idx+len(hulls)],.002)
+    assert np.array_equal(sides,layers[idx:idx+len(hulls)])
+    idx+=len(hulls)
+    for mat,old in parts.items():
+     new=data[mat][cursor[mat]:cursor[mat]+len(old)];cursor[mat]+=len(old)
+     assert np.array_equal(new['uv'],old['uv']),(mat,j,i,'half UV mismatch')
+     check('positionMaxUnits',move(old['xyz'])-new['xyz'],.002)
+     # Packed 8-bit directions are rounded again in the new local frame.
+     for field,tol in [('normal',.014),('tangent',.04)]:
+      check(field+'MaxComponent',(old[field]/127.5-1)@rot.T-(new[field]/127.5-1),tol)
+     def bitangent(v):return np.column_stack((v['bx'],v['by']/127.5-1,v['bz']/127.5-1))
+     check('bitangentMaxComponent',bitangent(old)@rot.T-bitangent(new),.04)
+     errors['groupedCorners']+=len(old)
+   assert idx==len(boxes) and cursor=={k:len(v) for k,v in data.items()}
+ for key in unchanged:
+  for suffix in ['','_lod_0']:
+   name=key+suffix
+   if name in a.csv:
+    assert (a.root/(name+'.nif')).read_bytes()==(b.root/(name+'.nif')).read_bytes(),name
+ assert [r for r in a.refs.values() if r['slot']]==[r for r in b.refs.values() if r['slot']]
+ return errors
+
+def views(path,cameras,origin):
+ # Use the same budget model, with a temporary Review so neither site's
+ # existing inspection outputs are overwritten or mistaken for this run.
+ with TemporaryDirectory() as tmp:
+  root=Path(tmp);(root/'Review').mkdir()
+  (root/'atlas').symlink_to((path/'atlas').resolve(),target_is_directory=True)
+  (root/'survey').symlink_to(cameras.resolve(),target_is_directory=True)
+  script=Path(__file__).with_name('budget.py').resolve()
+  subprocess.run([sys.executable,str(script),'--anchor',*map(str,origin)],cwd=root,check=True,stdout=subprocess.DEVNULL)
+  with (root/'Review/views-cost.csv').open() as f:
+   return {r['view']:(int(r['combinedTris']),int(r['combinedShapes'])) for r in csv.DictReader(f)}
+
+def compare(a,b,cameras,origin):
+ before,after=[views(s.path,cameras,origin) for s in [a,b]]
+ assert before.keys()==after.keys() and before
+ rows=[[k,*before[k],*after[k],*(q-p for p,q in zip(before[k],after[k]))] for k in before]
+ with (b.path/'Review/packing-views.csv').open('w') as f:
+  w=csv.writer(f);w.writerow('view originalTris originalShapes packedTris packedShapes deltaTris deltaShapes'.split())
+  w.writerows(rows)
+ def metrics(table):
+  values=np.asarray(list(table.values()))
+  tri,shapes=np.percentile(values,[50,95,100],axis=0).T
+  return dict(triangles=tri.tolist(),shapes=shapes.tolist())
+ return dict(views=len(rows),percentiles=[50,95,100],before=metrics(before),after=metrics(after),
+             fewerShapes=sum(r[-1]<0 for r in rows),moreShapes=sum(r[-1]>0 for r in rows),
+             moreTriangles=sum(r[-2]>0 for r in rows),
+             scope='Conservative 4:3 frustum, 5x5 cells touching bounds and all distant source geometry. Excludes occlusion, fade, batching, actors, terrain, shadows, shader passes and engine timing.')
+
+def run(out,cameras):
+ a=Site(Path('.'));b=Site(out)
+ settings=load(out/'Review/packing.json')
+ before,after=a.report(),b.report()
+ for key in ('boxes','sockets','triangles0','triangles1'):assert before[key]==after[key]
+ for site,report in [('before',before),('after',after)]:
+  assert all(report[k]==v for k,v in settings[site].items())
+ anchor=settings['origin']
+ result=dict(origin=anchor,limit=settings['limit'],span=settings['span'],before=before,after=after,
+             units='MiB of unique referenced NIFs on disk. Level 0 is near and 1 is distant source.',
+             verified=verify(a,b,load(out/'survey/groups.json'),anchor))
+ if cameras is not None:result['frustum']=compare(a,b,cameras,anchor)
+ (out/'Review/packcheck.json').write_text(json.dumps(result,indent=2))
+ print(json.dumps(result,indent=2))
+
+if __name__=='__main__':
+ cli=argparse.ArgumentParser(description=__doc__)
+ cli.add_argument('output',type=Path)
+ cli.add_argument('--camera-dir',type=Path,help='directory with views.json and optional checks.json (defaults to packed survey)')
+ cli.add_argument('--no-views',action='store_true',help='verify SSE output only')
+ args=cli.parse_args()
+ if not __debug__:raise RuntimeError('verification requires Python assertions')
+ run(args.output,None if args.no_views else args.camera_dir or args.output/'survey')

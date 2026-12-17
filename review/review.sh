@@ -5,12 +5,18 @@ python src/surveycams.py
 python src/craftcams.py
 python src/quality.py
 python src/support.py
+python src/headroom.py --strict
 python src/berths.py
 python src/fit_test.py
 python src/navigate.py
 python src/register_review.py
 python src/sight.py
+python src/budget.py
 python src/scrutiny.py
+python src/grain.py
+python src/grain.py --far
+if test -f ../project/newworld/story/data/db/place_give.jsonl; then python src/services.py ../project; fi
+python src/almanac.py
 python src/recipes.py
 python src/verify_recipes.py
 bash src/web.sh

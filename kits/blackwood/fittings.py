@@ -22,6 +22,10 @@ def mount(f):
 def lamp(f):
  mount(f)
  with f.at(0,-.964,-.46):
+  lantern(f,True)
+def lantern(f,wall=False):
+ with f.at():
+  if not wall:f.beam('iron',(0,0,.389),(0,0,.604),.038,rounds=6)
   hoop(f,0,0,.395,.078,.023,'iron',pi/2)
   for z,h in [(-.214,.064),(.147,.054)]:
    f.turn('iron',0,0,[(z,.14),(z+.026,.186),(z+h,.184)],6)
@@ -48,12 +52,8 @@ def sign(f):
  with f.at(0,-.692,-.604,pi/2):
   for x in (-.258,.258):hoop(f,x,0,.494,.111,.024)
   shape=[(-.397,-.167),(0,-.498),(.397,-.167),(.397,.242),(.248,.388),(-.248,.388),(-.397,.242)]
-  f.slab('cedar',shape,0,.092)
-  for s in [-1,1]:
-   with f.at(a=pi if s==1 else 0):
-    f.slab('madder',[(x*.914,z*.917) for x,z in shape],-.053,.02)
-    bend(f,'bronze',[(x,-.06,z) for x,z in shape+[shape[0]]],.039)
-    f.socket('face',0,-.063,0)
+  from heraldry import panel
+  panel(f,shape,'madder','bronze')
 def hood(f):
  f.socket('wall',0,0,0)
  for s in [-1,1]:

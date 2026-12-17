@@ -2,11 +2,18 @@
 import csv,io,json,math,hashlib,struct,subprocess,sys
 from pathlib import Path
 import numpy as np
+import reservations,finish
 from tools.navmesh.nif import Nif,collision
 from tools.navmesh.nif_bounds import bounds
 out=Path(__import__("os").environ.get("MESH_OUT","Data/meshes/Argonia/Gideon"));out.mkdir(parents=True,exist_ok=True)
 M=json.load(open('atlas/city.json'))
 levels=[np.memmap(f'atlas/city{i}.bin',mode='r',dtype='<f4').reshape(-1,8) for i in range(2)]
+def surface_header(stream,key):
+ # Companion protocol in writer.cpp. Values travel with the mesh even in isolated exports.
+ label=key.encode('ascii')
+ stream.write(struct.pack('<I',len(label)))
+ stream.write(label)
+ stream.write(struct.pack('<ff',*finish.game(key)))
 def bake(key,scale,distant):
  info=M['pieces'][key];groups=info[str(distant)]
  if not groups:return
@@ -64,12 +71,12 @@ def bake(key,scale,distant):
  def num(v):data.write(struct.pack('<I',v))
  num(len(parts))
  for m,v,t in parts:
-  num(len(m));data.write(m.encode());num(len(v));num(len(t)//3)
+  surface_header(data,m);num(len(v));num(len(t)//3)
   for a in [v[:,:3],v[:,6:],v[:,3:6],t]:data.write(a.tobytes())
  num(len(boxes));data.write(np.asarray(boxes,'<f4').tobytes())
  target=slug(key,scale)+('_lod_0' if distant else '')
  path=out/(target+'.nif')
- subprocess.run([str(Path(__file__).resolve().parents[2]/"scratch/nifwrite"),str(path)],check=True,input=data.getvalue())
+ subprocess.run([str(Path(__file__).resolve().parents[2]/"scratch/nifwrite"),str(path),"--finish-v1"],check=True,input=data.getvalue())
  raw=path.read_bytes();n=Nif(raw);c=collision(raw);b=bounds(raw)
  assert n.bsver==100 and n.types[0]=='BSFadeNode' and n.types.count('BSTriShape')==len(parts)
  assert len(c.tris)==12*len(boxes),(key,len(c.tris),len(boxes),c.skipped)
@@ -83,18 +90,19 @@ def slug(k,s):
  return 'ARGGid'+k+('' if np.all(s==1) else '_'+hashlib.sha1(np.asarray(s,'<f8').tobytes()).hexdigest()[:9])
 def run():
  # survey base is Gideon (not the map centre). Add project anchor during staging.
+ reservations.write(M)
  variants={};refs=[]
  for key,x,y,z,a,section,sx,sy,sz in M['layout']:
-  if key in ['Land','Water']:continue
+  if key in reservations.NO_MESH:continue
   # Uniform scaling can be represented in a Skyrim REFR
   s=np.round([sx,sy,sz],5)
   factor=1.
   if sx==sy==sz:factor=sx;s=np.ones(3)
   elif key in ['Creeper','Ivy'] and sx==sy:factor=sx;s=np.array([1,1,round(sz/sx,2)])
   variants[slug(key,s)]=(key,s)
-  refs.append(dict(mesh=slug(key,s),type='DOOR' if key in ('Leaf','Casement','Hatch') else 'CONT' if key=='Strongbox' else 'STAT',slot={'Casement':'gallery','Leaf':'entry','Hatch':'trap','Strongbox':'strongbox'}.get(key),position=[x*70,y*70,z*70],yaw=-a,scale=factor,section=section))
+  refs.append(dict(mesh=slug(key,s),type='DOOR' if key in reservations.DOORS else 'STAT',slot=reservations.DOORS.get(key),position=[x*70,y*70,z*70],yaw=-a,scale=factor,section=section))
  for key in M['pieces']:
-  if key not in ['Land','Water']:variants[slug(key,np.ones(3))]=(key,np.ones(3))
+  if key not in reservations.NO_MESH:variants[slug(key,np.ones(3))]=(key,np.ones(3))
  with open('Review/readback.csv','w') as stream:
   w=csv.writer(stream);w.writerow(['mesh','shapes','vertices','tris','collisionTris','minHalfUVArea2','bytes'])
   for k,s in variants.values():

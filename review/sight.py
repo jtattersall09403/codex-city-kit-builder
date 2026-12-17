@@ -124,4 +124,6 @@ def run():
  print('Sightlines changed, flagged, total',counts)
  Path('Review/sight.json').write_text(json.dumps(log,indent=1))
  Path('survey/checks.json').write_text(json.dumps(views))
+ import dependencies,scrutiny
+ dependencies.sample(D,views,scrutiny.build_hash())
 if __name__=='__main__':run()

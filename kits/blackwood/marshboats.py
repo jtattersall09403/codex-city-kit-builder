@@ -76,7 +76,7 @@ def reedcabin(f):
    for s in [-1,1]:
     for i in range(33-8*j):
      x=(i-16+j*4)*.129
-     f.beam('rush',(x,1.803+s*(2.59-j*.611),2.29+a-f.r.uniform(.023,.218)),(x*.688,1.803+s*(1.937-j*.531),3.14+a),.134,rounds=5)
+     f.beam('rush',(x,1.803+s*(2.59-j*.611),2.29+a-f.r.uniform(.023,.218)+(.056 if s<0 and not j else 0)),(x*.688,1.803+s*(1.937-j*.531),3.14+a),.134,rounds=5)
  B('drift',0,1.804,3.916,1.948,2.948,.147,.018)
  for x in [-.879,.879]:
   for y in [.42,3.193]:B('drift',x,y,4.357,.092,.092,.864)
@@ -95,7 +95,9 @@ def reedcabin(f):
    for i in range(80):
     v=f.r.uniform(-1,1)
     for x,y in [(s*2.09,v*2.54),(v*2.04,s*2.62)]:
-     f.beam('straw' if i%5==0 else 'rush',(x,1.804+y,2.099+f.r.uniform(-.142,.14)),(x*.91,1.804+y*.92,2.59),.029)
+     # Clip the front tails above the return to the companionway, retaining loose tips.
+     hem=2.228 if y< -2.53 and abs(x)<1.98 else 2.099
+     f.beam('straw' if i%5==0 else 'rush',(x,1.804+y,hem+f.r.uniform(-.142,.14)),(x*.91,1.804+y*.92,2.59),.029)
  for s in [-1,1]:
   for x in [.91,1.49]:
    for z in [.116,1.822,2.013]:binding(f,x*s,-.133,z,.151,3)
@@ -130,8 +132,8 @@ def install(lib,put,at,boats,ties):
  A=at(x,y,0,name,0)
  for s in [-1,1]:A('Float',0,s*1.58)
  A('TwinDeck');A('ReedCabin',-.314,0,.913,-pi/2);A('Leaf',-.413,0,.913,-pi/2)
- A('BoardStrip',-1.92,2.057,.917)
- ties(name,[((x-3.68,y+1.924,.928),(-102.612,14.469,1.304)),((x+3.68,y+1.924,.928),(-94.112,14.469,1.304))])
+ A('BoardStrip',-1.92,2.057,.936,0,1,.532)
+ ties(name,[((x-3.68,y+2.198,1.104),(-102.612,14.469,1.304)),((x+3.68,y+2.198,1.104),(-94.112,14.469,1.304))])
  boats.append(dict(name=name,type='visiting twin canoe',centre=[x,y,0],length=10.25,beam=4.782,draft=.337,door=[x-.413,y,.913,-pi/2],boarding=[x-1.92,y+1.87,.918]))
  for j,(kx,ky,t,k) in enumerate([(-101,35,1.178,'Canoe'),(-115,32,4.909,'TailRaft'),(-139,54,.589,'TailRaft'),(-134,11,.393,'Canoe'),(-89,30,.393,'Canoe')]):
   a=t+pi/2

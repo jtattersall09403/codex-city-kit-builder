@@ -1,0 +1,9 @@
+{
+ "bank_edges": [24,18.4,13.6,9.7,5.8,1.89,-2.91,-8.76,-14.6,-19.4,-25,-30.6,-35.4,-38.4],
+ "roles": ["bitt","stairs","hoist","gauge","bitt","stairs","warp","hoist","stairs","bitt","warp","stairs","gauge"],
+ "ring_slots": [2,4,6,7,9,10],
+ "spans": [17,22,13,18],
+ "pier_heads": [0,1,3],
+ "lodge_trim": ["Spate","Ripple","Spate","Fork","Ripple","Fork","Spate","Ripple","Fork"],
+ "repair_spans": [3,6,11,16,22,27,34,38,45,48,55,59]
+}

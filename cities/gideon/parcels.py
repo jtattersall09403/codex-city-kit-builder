@@ -13,6 +13,9 @@ def plot(path):
   pathline(line,'none','#617472',width(k)+1.99)
   pathline(line,'none','#b1ad9e',width(k))
  pathline(list(sh.Point(-43,-40).buffer(14.39).exterior.coords),'#8a6552','#b89c74')
+ for w in json.load(open('survey/blocks.json'))['wings']:
+  pts=w['footprint']
+  pathline(pts+[pts[0]],'#4d9088' if w['passage'] else '#b48857','#ebc994',.131)
  for i,h in enumerate(site['homes']):
   if i>=42 and 'bays' not in h:continue
   x,y,z=h['centre'];n,d=h['bays'];a=h['yaw']

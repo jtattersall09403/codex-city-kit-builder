@@ -14,7 +14,7 @@ def run(recipe,params):
    assert k==q[0] and p[5:]==q[5:]
    assert np.linalg.norm(frame(v)@np.array(p[1:4])+t-q[1:4])<.00001
    assert abs(q[4]-v-p[4])<.00001
-   assert k in catalog or k.startswith('Hip')
+   assert k in catalog or k.startswith(('Saddle','RimLink','Hip','LeanTo','LeanReed'))
  codes=Counter(p[0] for p in a);used.update(codes)
  seen=set()
  for k,x,y,z,rot,label,u,v,w in a:
@@ -32,6 +32,7 @@ def run(recipe,params):
  trials.append(dict(recipe=recipe,args=params,placements=len(a),orientations=4))
 for n,d,l in product([2,3,5,6],[1,2,3],[1,2,3]):
  run('house',dict(bays=[n,d],levels=l,entry=n-1,style=['brick','ochre','plaster']))
+run('hut',dict(count=2,width=5.68,abutting=True))
 for n,w,porch in product([1,2,3,5],[5.68,6.49,7.43,8.7],[True,False]):run('hut',dict(count=n,width=w,porched=porch))
 for a,b in [(1,1),(1,3),(0,5)]:run('gate',dict(left=a,right=b))
 for sequence in [['warp','stairs','bitt'],['stairs','gauge','hoist','bitt','clear','warp']]:run('quay',dict(bays=sequence,drains=[1],rub=[0]))
@@ -41,7 +42,7 @@ for k in ['Causeway','Walk','Ruin','Loggia','Terrace','Rail','Colonnade','Ropewa
 for k in ['coaster','twin','lighter']:run('berth',dict(craft=k))
 for k in ['Canoe','TailRaft']:run('slip',dict(craft=k))
 for n in [3,5,7]:
- run('ruins',dict(width=n,depth=n+1))
+ run('ruins',dict(width=n,depth=n+1,raised=n!=3))
  run('garden',dict(bays=n+2,broken=[1,3],openings=[0]))
  run('bridge',dict(count=n,arched=n!=3))
  run('boardwalk',dict(nodes=[[0,0],[0,n*4],[11,n*4],[11,0]]))
@@ -62,6 +63,24 @@ import heraldry
 for board in heraldry.boards:
  for service in heraldry.service:run('sign',dict(service_id=service,board=board))
 assert not compile_plan(dict(site=[dict(id='hidden',recipe='sign',parameters=dict(service_id='fence'))]))
+for w,d,r in [(4.45,3.6,1.41),(5.5,4.24,1.83),(7.62,5.71,2.571)]:run('outshut',dict(width=w,depth=d,rise=r))
+run('stair-flanks',{})
+run('common',{})
+for side in (-1,1):run('pier-repair',dict(side=side))
+run('quay',dict(bays=['warp','stairs','bitt'],rings=[0],wear=[2]))
+for i,name in enumerate(('Spate','Ripple','Fork')):run('lodge',dict(trim=name,offset=i))
+for step in ('Bow','Narrow','Set'):
+ for tail in ('Fine','Long'):run('doorway',dict(step=step,boot=1,walk='Fan',font=[-3.2,'Oval'],pipe=[3.348,tail,1]))
+run('stalls',dict(start=24,uses=['cellar','bench','forge','gate','draper','trough']))
+run('gallery',dict(span=5.664,left=2.642,right=2.958,pitch=.47))
+run('gallery',dict(span=2.464,left=4.105,right=4.687,pitch=.54,low=True))
+run('doorway',dict(step='Split',boot=-1,walk='Set',font=[-3.2,'Cut'],pipe=[4.526,'Short',2]))
+run('arena',dict(runs=[dict(start=8,uses=['bench','gate','shop']),dict(start=24,uses=['shop','bench','forge','gate','draper','trough'])]))
+run('arena-join',dict(start=0,count=3,rear=[[-4,-17],[5,-17.64]]))
+run('stalls',dict(start=24,uses=['shop','bench','forge','gate','draper','trough'],ivy=[0,5]))
+run('stalls',dict(start=8,uses=['bench','gate','blind'],flues=[2]))
+run('stalls',dict(start=24,flues=[0],ivy=[1]))
+for passage in [True,False]:run('return',dict(ends=[[0,0],[0,6.4],[7,3],[3.8,7.2]],passage=passage))
 example=json.load(open('plans/trades.json'))
 parts=compile_plan(example)
 counts=Counter(r[0] for r in parts)
