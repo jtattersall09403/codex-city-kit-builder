@@ -19,6 +19,7 @@ def archway(f):
  f.hit(0,.162,3.245,3.2,.424,.406)
 def register(lib):lib['PassageArch']=archway
 def saddle(f,r,levels,openway):
+ from roofing import _roll,cover_between
  p,q,a,b=r
  H=3.4*levels
  def V(v,h):return np.r_[v,h]
@@ -55,20 +56,43 @@ def saddle(f,r,levels,openway):
    t=j/m;u=(j+1)/m
    pt=[P(0,t),P(1,t),P(1,u),P(0,u)]
    f.face('oak',np.array(pt[::-1])-[0,0,.164])
-   f.face('clay',pt,uv=[(0,t*length(hi-A)),(length(pt[1]-pt[0]),t*length(lo-B)),(length(pt[2]-pt[3]),u*length(lo-B)),(0,u*length(hi-A))])
-   if not f.lod:f.beam('umber',pt[0],pt[1],.055,.058)
+   f.face('clay' if f.lod else 'fired',pt,uv=[(0,t*length(hi-A)),(length(pt[1]-pt[0]),t*length(lo-B)),(length(pt[2]-pt[3]),u*length(lo-B)),(0,u*length(hi-A))])
+   if not f.lod:f.beam('smoked',pt[0],pt[1],.055,.058)
   if not f.lod:
+   state=f.r.getstate()
    for t in (np.arange(n)+.5)/n:
-    foot=P(t,-.016)
-    f.beam('umber',foot,P(t,1),.108,rounds=6)
-    f.beam('clay',foot,P(t,.09),.138,rounds=8)
+    # A closed starter and a continuous rib under the tile overlaps.
+    # Keep the two original axial cuts. Beds and upper laps belong
+    # to the same face as the pans across this twisted saddle.
+    foot=P(t,-.016);seat=P(t,.09);limit=P(t,1)
+    cover_between(f,foot,seat,.069,'fired',starter=True)
+    axis=unit(limit-foot)
+    x=unit(np.cross(axis,[0.,0.,1.]))
+    stop=length(seat-foot)
+    steps=max(1,round((length(limit-foot)-stop)/1.43))
+    height=(length(limit-foot)-stop)/steps
+    with f.at(*foot,axes=np.column_stack((x,axis,np.cross(x,axis)))):
+     for j in range(steps):
+      start=stop+j*height-.031
+      end=stop+(j+1)*height
+      _roll(f,0,start,end,0,.054,'smoked',tail_radius=.044)
+   f.r.setstate(state)
    for t in np.linspace(.04,.96,max(3,round(n/2))):
     f.beam('oak',P(t,.006)-[0,0,.226],P(t,.12)-[0,0,.25],.131,.162,.006)
   f.beam('oak',A-[0,0,.112],B-[0,0,.112],.192,.237,.013)
   f.beam('basalt',A-[0,0,.192],B-[0,0,.192],.133,rounds=8)
   for e,g in [(A,hi),(B,lo)]:
    f.beam('patina',e,g,.144,.338,.012)
- f.beam('clay',L,R,.261,rounds=10)
+ if f.lod:f.beam('clay',L,R,.261,rounds=10)
+ else:
+  # The ridge sockets are hard limits at the two host gables.
+  y=unit(R-L);x=unit(np.cross(y,[0.,0.,1.]))
+  span=length(R-L);cuts=max(1,round(span/.399))
+  with f.at(*L,axes=np.column_stack((x,y,np.cross(x,y)))):
+   for j in range(cuts):
+    left=j*span/cuts-(.018 if j else 0.)
+    right=(j+1)*span/cuts+(.018 if j+1<cuts else 0.)
+    _roll(f,0,left,right,0,.131,'fired',starter=j==0,crest=True,terminal=j==cuts-1)
  for t in [0,1]:f.socket('ridge',*mix(L,R,t))
 def wing(A,ends,levels=2,passage=False,upper='plaster',registry=None,*,face=None,shades=None,folds=(),ivy=()):
  r=np.array(ends,float)

@@ -49,14 +49,15 @@ def course(f, m, x, y, z, w, d, h, bevel, shift, *, drip=False, exposed=False):
     pitch = .020 if drip and exposed else .124 if upright else .032
     n = max(8, ceil((length-2*allowance)/pitch))
     game = getattr(f,'profile','source')=='game'
-    if game:
+    lip = game and drip and exposed and not upright
+    if game and not lip:
         n=max(2,ceil(length/(.44 if exposed else .79)))
     corners = ((-1, -1), (1, -1), (1, 1), (-1, 1))
     # Leave a bearing behind the deepest possible broken lip.
     if drip and B < max(.08,6.8*radius):
         raise ValueError('drip requires a broader cap')
     tracks = None
-    stations = (-1,-.5,*range(n+1),n+.5,n+1) if exposed and not upright and not game else range(-1,n+2)
+    stations = (-1,-.5,*range(n+1),n+.5,n+1) if exposed and not upright and (not game or lip) else range(-1,n+2)
     for j in stations:
         end = j in (-1, n+1)
         s = (j + (.127*sin(j*2.39+seed) if 0 < j < n else 0)) / n
@@ -112,7 +113,7 @@ def course(f, m, x, y, z, w, d, h, bevel, shift, *, drip=False, exposed=False):
                 contour=[(width*(1-cos(i*pi/(2*count))), depth*(1-sin(i*pi/(2*count)))) for i in range(count+1)]
             if game:
                 if not exposed or k in (1,2):contour=[contour[0],contour[-1]]
-                else:contour=[contour[0],contour[len(contour)//2],contour[-1]]
+                elif not lip or k==3:contour=[contour[0],contour[len(contour)//2],contour[-1]]
             if k in (0,3) or (along_y and not exposed):
                 dense.update(range(len(edge),len(edge)+len(contour)))
             for du, dv in (contour if p*q>0 else reversed(contour)):
@@ -128,7 +129,7 @@ def course(f, m, x, y, z, w, d, h, bevel, shift, *, drip=False, exposed=False):
                 edge.extend([(-B+throat,
                               -H+drop+arm*depth_cut*(1+.17*slow)),
                              (-B+land,
-                              -H+(offset if end or eased else arm*radius*(.088+.074*tool)))])
+                              -H+(offset if end or eased or lip else arm*radius*(.088+.074*tool)))])
             if k == 0 and exposed and not drip and not upright and not game:
                 # Sample the weathered soffit from the nose to the seat.
                 for frac in (.33,.67):
@@ -137,7 +138,12 @@ def course(f, m, x, y, z, w, d, h, bevel, shift, *, drip=False, exposed=False):
             if k == 1:seam = len(edge)
             if k in (2,3) or (along_y and not exposed) or (k == 0 and not drip):
                 dense.add(len(edge))
-            if game:continue
+            # The crown of a bearing course stays on its datum beneath
+            # the cap. Keep the dropped throat and its flat land separate.
+            if game and exposed and not upright and k==2 and not drip:
+                edge.append((0.,q*(H-offset)))
+                continue
+            if game and not (lip and k==3):continue
             if k % 2 == 0:
                 edge.append((0., q*(H-offset)))
             else:
@@ -151,6 +157,10 @@ def course(f, m, x, y, z, w, d, h, bevel, shift, *, drip=False, exposed=False):
                     u0,v0=edge[-1]
                     u1,v1=edge[0]
                     belly=min(.84*back,.0014*arm*(.68+.32*slow))
+                    if lip:
+                        dense.add(len(edge))
+                        edge.append((-B+back-belly,v))
+                        continue
                     dense.update((len(edge)+1,len(edge)+2))
                     edge.extend([((u0-B+back)/2-.6*belly,(v0+v)/2),
                                  (-B+back-belly,v),
@@ -182,12 +192,38 @@ def course(f, m, x, y, z, w, d, h, bevel, shift, *, drip=False, exposed=False):
                     if i>=seam:high-=perimeter
                     if i>seam:low-=perimeter
                 elif i==len(edge)-1:high=0.
-                tracks[i].append((t,pos,low,high))
+                tracks[i].append((t,pos,low,high,t))
         if end:
             sign = -1 if j < 0 else 1
             for i, pos in enumerate(ring):
                 f.face(m, (point(t,0,0), ring[i-1], pos)[::sign], shift,
                        uv=((0.,0.), edge[i-1], edge[i])[::sign])
+    if lip:
+        # Preserve the two tangent beds. Retreat by shorter steps across
+        # the weathered return before allowing a long unbroken face.
+        for i,track in enumerate(tracks):
+            tracks[i]=[row for j,row in enumerate(track)
+                       if j<6 or j>=len(track)-6 or (j-5)%4==0]
+    # Carry the grain over the two eased end beds. The last station
+    # advances more around the section than it does along the stone.
+    # Project on the local tangent and measure the perpendicular walk.
+    if exposed and not upright and (not game or lip):
+        from math import sqrt
+        for stop,direction in ((2,-1),(-3,1)):
+            for i,track in enumerate(tracks):
+                t,origin,left,right,_=track[stop]
+                a=tracks[i-1][stop][1]
+                b=tracks[(i+1)%len(tracks)][stop][1]
+                before=dist(origin,a)
+                after=dist(origin,b)
+                tangent=[(u-v)/before+(w-u)/after for u,v,w in zip(origin,a,b)]
+                width=sqrt(sum(k*k for k in tangent))
+                for j in (stop+direction,stop+2*direction):
+                    station,pos,*_=track[j]
+                    delta=[u-v for u,v in zip(pos,origin)]
+                    along=sum(k*v for k,v in zip(tangent,delta))/width
+                    advance=sqrt(max(0.,sum(v*v for v in delta)-along*along))
+                    track[j]=(station,pos,left+along,right+along,t+direction*advance)
     # Triangulate each pair by its next station. Both neighbours refer
     # to the same points even across the texture seam.
     for i, right in enumerate(tracks):
@@ -197,14 +233,14 @@ def course(f, m, x, y, z, w, d, h, bevel, shift, *, drip=False, exposed=False):
             a=left[l+1][0] if l+1<len(left) else float('inf')
             b=right[r+1][0] if r+1<len(right) else float('inf')
             face=[left[l][1],right[r][1]]
-            uv=[(left[l][3],left[l][0]),(right[r][2],right[r][0])]
+            uv=[(left[l][3],left[l][4]),(right[r][2],right[r][4])]
             if b<=a:
                 r+=1
                 face.append(right[r][1])
-                uv.append((right[r][2],b))
+                uv.append((right[r][2],right[r][4]))
             if a<=b:
                 l+=1
                 face.append(left[l][1])
-                uv.append((left[l][3],a))
+                uv.append((left[l][3],left[l][4]))
             f.face(m,face,shift,uv=uv)
     return True

@@ -1,0 +1,4 @@
+lod 0 pixels step changes>40mm drops>180mm sky [3572464   30180    7982       0]
+worst [(np.int64(653), 48, 3), (np.int64(617), 39, 3), (np.int64(588), 29, 3), (np.int64(581), 20, 1)]
+lod 1 pixels step changes>40mm drops>180mm sky [3580998   93949   80064     238]
+worst [(np.int64(6344), 48, 3), (np.int64(5572), 39, 3), (np.int64(5007), 1, 3), (np.int64(4954), 29, 3)]

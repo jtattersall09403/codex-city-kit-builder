@@ -1,0 +1,10 @@
+{
+ "neighbourPairs": 195,
+ "pairedSamples": 93990,
+ "maxSharedDifference": {
+  "Lane": 0.0,
+  "Yard": 0.0
+ },
+ "duplicateSaturatedPaving": true,
+ "duplicatePlume": true
+}

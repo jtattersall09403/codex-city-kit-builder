@@ -196,7 +196,8 @@ def rail(f):
 def flue(f):
  for z,h,w,m in [(1.56,3.12,.737,'brick'),(2.815,.116,.877,'freestone'),(3.06,.18,.974,'freestone'),(3.206,.127,.73,'basalt')]:
   f.box(m,0,0,z,w,w*.8,h,.012)
- for x in [-.177,.177]:f.turn('clay',x,0,[(3.22,.145),(3.69,.116),(3.71,.15),(3.79,.149)],9)
+ from fired_stock import flue as pot
+ for x in [-.177,.177]:pot(f,x,0,3.22)
 
 def library(lib):
  for style in ['brick','plaster','ashlar','ochre']:

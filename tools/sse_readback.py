@@ -93,7 +93,7 @@ def shapes(raw):
         sphere = np.array(n.f(o+72,4))
         if ids.max()>=nv or not np.isfinite(points).all() or not np.isfinite(sphere).all() or sphere[3]<0:
             raise ValueError('Invalid indices or coordinates')
-        yield dict(index=i,mat=Path(paths[0]).stem,paths=paths[:2],tris=nt,
+        yield dict(index=i,painted=stride==32,mat=Path(paths[0]).stem,paths=paths[:2],tris=nt,
                    vertices=nv,geometryBytes=size,lo=points.min(0),hi=points.max(0),
                    sphere=sphere,verticesLocal=points,indices=ids,
                    points=points[np.flatnonzero(np.bincount(ids))] if nv>np.bincount(ids).astype(bool).sum() else points)
@@ -131,6 +131,16 @@ def overlap(shape,pts,radii):
         if np.einsum('ij,ij->i',d,d).min()<=radii[i]**2:
             vertex.append(i)
     return sphere,box,vertex
+
+
+def soil_override(name):
+    # Clean stock names can themselves contain _soil_. Only nondefault
+    # exports carry a setting token, whose value comes from the name.
+    hit=re.search(r'_soil_[A-Za-z0-9_-]+__g([0-9a-f]{16})(?:_lod_0)?$',name,re.I)
+    if not hit:return None
+    value=struct.unpack('>d',bytes.fromhex(hit[1]))[0]
+    if not 0<value<=2 or value==1:raise ValueError('Invalid soil strength token')
+    return value
 
 
 def source_key(name):
@@ -176,6 +186,7 @@ def scan(root, *, data=None, lights=None, stock=None, writer=None):
         materials = defaultdict(Counter)
         total = totals()
         missing = []
+        overrides = {}
         checks = {k:Counter() for k in ('sphere','box','vertex')}
         for mesh,instances in sorted(refs.items()):
             source = mesh_root/(mesh+suffix+'.nif')
@@ -188,6 +199,8 @@ def scan(root, *, data=None, lights=None, stock=None, writer=None):
             if hull.skipped:
                 raise ValueError(f'{source} unsupported collision {hull.skipped}')
             n = len(instances)
+            amount=soil_override(mesh)
+            if amount is not None:overrides[mesh]=amount
             alias = source_key(mesh)
             key = (stock or {}).get(mesh,(stock or {}).get(alias,alias))
             group = classes[key]
@@ -198,6 +211,8 @@ def scan(root, *, data=None, lights=None, stock=None, writer=None):
                 d['collisionTris'] += n*len(hull.tris)
             local = [(i,local_lights(light_data,r) if ids else None) for i,r in instances]
             for part in shapes(raw):
+                if amount is not None and not part['painted']:
+                    raise ValueError('Soil variant lacks vertex colours '+mesh)
                 for p in part['paths']:
                     if p not in dds:
                         dds[p] = texture(data/p)
@@ -234,6 +249,7 @@ def scan(root, *, data=None, lights=None, stock=None, writer=None):
         levels[label] = dict(sha256PlacementsAndNifDigests=digest.hexdigest(),
             totals=summarize(total,dds),stock={k:summarize(v,dds) for k,v in classes.items()},
             materials=dict(materials),noFile=missing,lightOverlap=overlap_report)
+        if overrides:levels[label]['soilStrengthOverrides']=overrides
     return dict(scope=str(root.resolve()),textureRoot=str(data.resolve()),levels=levels,
                 lights=lights,textureIndex=dds,notes=[
         'Snapshot of emitted writer NIFs reachable from the named placements. No freshness claim against a separate atlas.',

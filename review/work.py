@@ -79,6 +79,8 @@ def analyse(doc,root,gates=()):
                 row['status']='retest'
                 row['next']='Refresh the scoped proof and prerequisite checks. '+row['next']
         row['score']=stage_review(root,source,row)
+        if row['score'] not in (100,None):
+            row['review']={field:source['milestone'].get(field,'') for field in ('comparison','measurement','remaining')}
         rows[k]=row
         visiting.remove(k)
         return row

@@ -60,6 +60,12 @@ def _load(path,mtime,field_stamp):
   if not isinstance(k,str) or not (0<dist<1000):raise ValueError((k,dist))
  return doc
 
+def strength():
+ """An explicit study or export override. A missing value preserves the authored response."""
+ value=float(os.environ.get('SOIL_STRENGTH','1'))
+ if not 0<=value<=2:raise ValueError('SOIL_STRENGTH must be a finite number from 0 through 2')
+ return value
+
 def config():
  p=Path(os.environ.get('SOIL_PLAN','plans/soil.json')).resolve()
  fields=p.with_name('soil-fields.json')

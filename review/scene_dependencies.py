@@ -319,6 +319,8 @@ class Scene:
         return chosen,sorted(lamps)
 
     def deposits(self,chosen,settings,*,active=False):
+        amount=dependencies.soil_strength(settings)
+        if not amount:return {}
         force=(settings.get('soil') or {}).get('force')
         if settings.get('grey') or settings.get('clay') or force=='clean':return {}
         slot='room_soil' if active else 'soil'
@@ -335,7 +337,9 @@ class Scene:
             response=recipe.response(name,[mat],self.minimum[level,name])
             # Preserve the association between colour and geometry even if
             # two identical stock meshes exchange locations in the plan.
-            by_material.setdefault(mat,[]).append([group,recipe.profiles[preset],response])
+            token=[group,recipe.profiles[preset],response]
+            if amount!=1:token.append(amount)
+            by_material.setdefault(mat,[]).append(token)
         return {m:digest(sorted(rows)) for m,rows in by_material.items()}
 
     def receipt(self,pose,settings,*,legacy=False):

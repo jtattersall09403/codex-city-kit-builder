@@ -164,7 +164,7 @@ def scroll(f,m,points,width,rounds=0):
    path.append((1-t)**2*lo+2*t*(1-t)*b+t*t*hi)
  narrow=not rounds and width<=.017 and getattr(f,'profile','source')=='game' and lookup[m]=='forged'
  if getattr(f,'profile','source')=='game' and lookup[m]=='forged':
-  path=bent_stations(path,.00114 if narrow else .00068)
+  path=bent_stations(path,.00148 if narrow else .00068)
  R=width/2
  if rounds:
   n=circle(R,rounds,m)
@@ -264,7 +264,7 @@ def die_face(f,m,rings,tip=None):
  for i,p in enumerate(row[-1]):
   f.face(m,[row[-1,i-1],p,centre],shift,[uv[-1,i-1],uv[-1,i],(0,0)])
 
-def stud(f,m,a,b,w,rounds=8):
+def stud(f,m,a,b,w,rounds=8,*,compact=False):
  """Seated iron or bronze pin. Embed A in the plate, upset the head at B.
  Use a regular turned bar for a pin that needs both ends out of the seat.
  """
@@ -279,6 +279,7 @@ def stud(f,m,a,b,w,rounds=8):
  r=w/2
  game=getattr(f,'profile','source')=='game'
  n=max(rounds,9 if r<=.0105 else 10 if r<=.016 else 12 if r<=.024 else 14) if game else circle(r,rounds,m)
+ if game and compact:n=max(rounds,8 if r<=.0105 else 10)
  depth=min(.30*r,.41*length,.008)
  with f.at(*a,axes=np.stack([x,np.cross(z,x),z],1)):
   X,Y,Z=f.org
@@ -294,6 +295,7 @@ def stud(f,m,a,b,w,rounds=8):
    # Reallocate the buried bevel to the rolled lip without adding rings.
    for row,(radius,h) in zip(rings,((r,0),(R,length-d),(R-.23*d,length-.531*d),(R-.787*d,length-crown))):
     row.append((radius*cos(t),radius*sin(t),h))
+  if game and compact:rings.pop(2)
   die_face(f,m,rings,(0,0,length))
 
 
@@ -308,7 +310,7 @@ def bent_stations(path,limit=.00068):
  a=0
  while a+1<len(points):
   b=a+1
-  while b+1<len(points) and turn[b]-turn[a]<(.395 if limit>.001 else .378):
+  while b+1<len(points) and turn[b]-turn[a]<(.46 if limit>.001 else .378):
    chord=points[b+1]-points[a]
    length=np.linalg.norm(chord)
    if length<1.e-7:break

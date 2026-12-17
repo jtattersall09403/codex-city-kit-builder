@@ -80,10 +80,16 @@ def carved_stem(f,points,*,z=1.88,bed=2.846,reed=True):
   scar=.67*np.exp(-((s/t[-1]-.56-.23*sin(phase))/.085)**2-((a-.46*cos(phase*3))/.39)**2)
   depth=weight*np.minimum(.058,r*.85)*fade*chatter*(1-scar)
   strip.append(np.stack([u,-bed-depth,v+z],axis=1))
- for l,h in zip(strip,strip[1:]):
-  for j in range(len(s)-1):
-   q=np.array([l[j],l[j+1],h[j+1],h[j]])
-   f.face('freestone',q,uv=q[:,[0,2]])
+ # Each reed is a separate relief with a buried perimeter and an
+ # unregistered freestone repeat. Fit along its rise before cutting quads.
+ from relief_chart import relief_chart
+ points=np.vstack(strip)
+ grid=np.arange(len(points)).reshape(len(strip),len(s))
+ quads=np.stack((grid[:-1,:-1],grid[:-1,1:],grid[1:,1:],grid[1:,:-1]),axis=2).reshape(-1,4)
+ triangles=quads[:,[[0,1,2],[0,2,3]]].reshape(-1,3)
+ uv=relief_chart(points,triangles)
+ for q in quads:
+  f.face('freestone',points[q],uv=uv[q])
 
 def delta_tablet(f):
  """An inferred local civic stonecutters' pattern. No sign of a faction."""

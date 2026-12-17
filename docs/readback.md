@@ -15,6 +15,12 @@ SSE_SNAPSHOT=work/Gideon python tests/test_sse_readback.py
 
 Each lighting scenario supplies simultaneously enabled lights in the frame of `survey/placements.json`. A record needs a unique `id`, `pos` in game units and positive effective `radius`. Use the winning base and any reference overrides. Include adjacent cells and carry a separate file per state. A missing file reports unmeasured lighting. `--stock` accepts a JSON mapping from exact mesh stem or unscaled stem to class names. Defaults collapse the exporter's scale and soil suffixes. Merged geometry retains only its emitted model identity.
 
+### Dirt strength
+
+Use `SOILING=1` with the normal export command. Set `SOIL_STRENGTH` between 0 and 2. Zero writes clean meshes. The default of 1 preserves existing names and the CSV schema. For an intermediate or strong export the mesh stem carries the preset and a final `__g` followed by 16 hexadecimal digits encoding the binary64 setting. This suffix is reserved. Each nondefault export adds a `soilStrength` column to readback.csv, with zero for skipped clean pieces. Each level in the audit lists explicitly marked painted variants under `soilStrengthOverrides` when present. These values describe the names. The auditor also checks for vertex colour storage. Verify actual colours against matching geometry, recipe and UV order before release.
+
+The same optional setting controls Cycles. It changes diffuse absorption independently of the separate emission and finish controls. Compare the same view and light setup at 0, 1 and 2. Use separate output folders for these comparisons. The web viewer has its own interactive control.
+
 ### Interpret the results
 
 * Each placed BSTriShape counts once per model level. Split geometry may have several shapes with a shared shader. Visible draws and additional passes require profiling in Skyrim. The near and distant inventories are separate. `noFile` lists referenced stems without a distant file. World LOD generation is outside this scan.
@@ -52,3 +58,9 @@ For a stress scenario only, use the 256-unit torch radius documented in `project
 1. Start with heavily repeated small stock. WallLamp costs 17,050 triangles and three shapes per copy, or 801,350 triangles across 47. CouncilSoffit costs 480 shapes for 96 copies. Compare baked relief only on proven low-silhouette detail using close, grazing and distant views. Evaluate overhead of additional maps and preserve metal, paint and end-grain response.
 2. Consolidate fixed shapes only where lights, visibility and texture state agree. Recheck projected costs, broad lighting bounds and repeated vs unique bytes. Keep doors, moving parts and room boundaries independent. The nine Saxhleel assemblies each carry 105,000 triangles. Audit the visible shell component before comparing with hut-shell guidance.
 3. Compare actual room bounds and portals in the Creation Kit at stairs, screens and adjoining rooms. The repeatedly hidden CouncilWallW and CouncilSoffit shapes identify candidate sightline boundaries. Verify shadows and light selection in game while walking the paths in both directions. No FPS result follows from offline geometry alone.
+
+### Smithy hardware and floor fixture
+
+The [near readback](../cities/gideon/research/Physical/L1-10/export.json) covers the local room and separate load door after the floor, iron and bronze reductions. The earlier [isolated cut](../cities/gideon/research/Physical/L1-10/scan.json) used 65,720 render triangles. This cut uses 60,350. Both have 22 shapes, 492 collision triangles and 36 distinct DDS paths with 240 MiB of complete mip chains. The reference room has no permanent game lighting assignment yet. The file paths in the receipts identify the measured development snapshots.
+
+At 1920 × 1080 the Shop camera saw all 18 fixed shapes, covering 57,670 whole-shape triangles. The load door was behind the camera. A stress test treated all nine preview lamp and window positions as active spheres at three hypothetical radii. The count of shapes with vertex contact from over four sources was 13 at 1.75 m, 15 at 2.50 m and 21 at 3.50 m. No conversion of preview watts to engine radii was assumed. The next assembly test should separate daylight and night states, bake static fill where appropriate and split long shapes if measurement justifies it. Recheck with actual game lights and inspect from both sides of room transitions.

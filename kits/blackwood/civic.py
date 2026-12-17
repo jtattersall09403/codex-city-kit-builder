@@ -66,7 +66,7 @@ def stair(f):
   f.box('patina',0,(j-2.5)*.36-.168,.131+j*.18,3.2,.083,.072,.009)
 def compass(f):
  # inset tessellated sun. Radial bands have small gaps exposing the substrate.
- f.turn('basalt',0,0,[(-.044,4.762),(.006,4.762)],64)
+ f.turn('basalt',0,0,[(-.044,4.762),(.006,4.762)],96)
  def tile(a,b,r,R,m,z):
   f.face(m,[(rad*cos(t),rad*sin(t),z) for rad,t in [(r,a),(R,a),(R,b),(r,b)]])
  for r,R,count,m in [(.026,.55,16,'ochre'),(.56,.702,32,'ivory'),(.711,3.57,96,'patina'),(3.58,3.69,96,'ivory'),(3.713,3.806,96,'basalt'),(3.82,4.41,112,'patina'),(4.43,4.534,112,'ochre'),(4.546,4.746,128,'ivory')]:

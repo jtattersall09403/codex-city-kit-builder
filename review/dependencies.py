@@ -44,7 +44,25 @@ def lamps(city):
     continue
    yield (x+sx*u*c-sy*v*s,y+sx*u*s+sy*v*c,z+w*sz-.291,42 if k=='WallLamp' else 52)
 
+def soil_strength(settings):
+ soil=settings.get('soil')
+ if soil is not None and not isinstance(soil,dict):raise ValueError('Invalid soil settings')
+ value=(soil or {}).get('strength',1.)
+ if type(value) not in (int,float) or not 0<=value<=2:raise ValueError('Invalid soil strength')
+ return float(value)
+
 def local_key(db,pose,settings):
+ try:amount=soil_strength(settings)
+ except ValueError:return None
+ if not amount:
+  settings={**settings,'soil':{'force':'clean'}}
+ value=_key_for_recipe(db,pose,settings)
+ if (value and amount not in (0.,1.) and not settings.get('grey') and not settings.get('clay')
+     and (settings.get('soil') or {}).get('force')!='clean'):
+  return key([value,'soil-strength',amount])
+ return value
+
+def _key_for_recipe(db,pose,settings):
  if settings.get('lod',0):return None
  clay=settings.get('clay') or settings.get('grey')
  plain=bool(clay or settings.get('neutral'))
@@ -77,7 +95,13 @@ class Catalog:
   if not path.is_file():return 'unverified','Capture file unavailable'
   if hashit(path.read_bytes())!=cap.get('image'):return 'stale','Capture file changed'
   if cap.get('camera') is not None and key(cap['camera'])!=key(pose):return 'stale','Camera pose changed'
-  if cap.get('revision')==fingerprint(self.current,pose):return 'captured','Build and camera match'
+  try:amount=soil_strength(cap.get('settings',{}))
+  except (AttributeError,ValueError):return 'unverified','Invalid soil strength'
+  if cap.get('revision')==fingerprint(self.current,pose):
+   if amount!=1:
+    current=local_key(self.db,pose,cap.get('settings',{}))
+    if not current or current!=cap.get('localKey'):return 'unverified','Nondefault soil receipt unavailable or changed'
+   return 'captured','Build and camera match'
   if cap.get('camera') is None or not cap.get('revision'):return 'unverified','Missing original build or pose'
   settings=cap.get('settings',{})
   if settings.get('lod',0):return 'unverified','No dependency survey for this detail level'
@@ -207,6 +231,14 @@ class Soil:
   common,self.materials=finish_inputs(shader,stable=True,assignment='register',room=room)
   self.materials.update(self.doc.get('materials',{}))
   self.program=key([common,*[hashit(p.read_bytes()) if p.is_file() else None for p in (render,beds)]])
+  # The strength option preserves the authored calculation at 1x. Only
+  # these two exact, tested programme pairs can reuse the prior receipts.
+  # All new control values are also bound in the selected camera key.
+  previous={
+   'c84ce0e8688248300244d27b58822921f70ff26b954876e4c1bfab5d73f817c3':'ea8d60791d92708ed7fbea9e4d612ba0a4fdaa2064c33e31d1c23dd1752f5d6c',
+   '0667587f1e9ea580273b2b70e4996010448be6ac006327f8105530299124d223':'32859c0cb9bd97450458f64b09eebc2264085b2f4cb94b5a28e46173b84e4aad',
+  }
+  self.program=previous.get(self.program,self.program)
   contact=json.loads(contacts.read_bytes()) if contacts.is_file() else {}
   self.beds=[(re.compile(pattern),float(z)) for pattern,z in contact.get('rules',[])]
   self.sources=json.loads(emissions.read_bytes())['sources'] if emissions.is_file() else {}

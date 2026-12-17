@@ -1,0 +1,37 @@
+support base 16848 [-4.34 -3.71 -2.2  -0.01  1.71] positive 822 miss 0
+base caps at packed edges (0, 0, 0, 0)
+support game 16848 [-6.14 -4.01 -2.02 -0.28  0.42] positive 348 miss 0
+game caps at packed edges (0, 0, 0, 0)
+support source 16848 [-3.16 -2.49 -1.19  0.99  7.51] positive 2831 miss 0
+source caps at packed edges (0, 0, 0, 0)
+Grille 16 2477 3111 24144
+pad base ashlarentry -1 235 -1.137 3.535
+pad base ashlarentry 1 235 -0.965 0.47
+pad game ashlarentry -1 235 -1.137 3.535
+pad game ashlarentry 1 235 -0.965 0.47
+pad source ashlarentry -1 235 -1.279 2.128
+pad source ashlarentry 1 235 -1.185 0.989
+ashlarentry 20 3838 3876 14594
+ashlarlight 120 2296 2932 24633
+ashlarsolid 37 667 689 5931
+pad base brickentry -1 235 1.105 3.548
+pad base brickentry 1 235 -0.051 2.321
+pad game brickentry -1 235 1.105 3.548
+pad game brickentry 1 235 -0.051 2.321
+pad source brickentry -1 235 -2.345 3.291
+pad source brickentry 1 235 -2.168 1.836
+brickentry 10 3858 3895 14584
+bricklight 32 4432 5068 31673
+bricklightB 22 4479 5115 31585
+bricksolid 28 672 694 5927
+pad base ochreentry -1 235 1.332 5.623
+pad base ochreentry 1 235 -0.345 1.713
+pad game ochreentry -1 235 1.332 5.623
+pad game ochreentry 1 235 -0.345 1.713
+pad source ochreentry -1 235 -1.18 3.659
+pad source ochreentry 1 235 -3.42 0.418
+ochreentry 21 3871 3909 14547
+ochrelight 82 2313 2947 24667
+ochrelightB 115 2327 2963 24722
+ochresolid 79 680 702 5965
+defaultdict(<class 'int'>, {'base': 1306631, 'game': 1557663, 'source': 11516239})

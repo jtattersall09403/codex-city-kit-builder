@@ -1,0 +1,1017 @@
+{
+ "scope": "/workspace/scratch/recheck140/smith",
+ "textureRoot": "/workspace/Gideon/Data",
+ "levels": {
+  "near": {
+   "sha256PlacementsAndNifDigests": "76962f2d2a65dba73f4d4c15acd8d4d48ab72a12f72b04833f9932672cd33000",
+   "totals": {
+    "references": 2,
+    "uniqueMeshes": 2,
+    "uniqueNifBytes": 3461990,
+    "renderTris": 60350,
+    "collisionTris": 492,
+    "shapeBatches": 22,
+    "vertices": 96404,
+    "geometryBytes": 3447028,
+    "uniqueGeometryBytes": 3447028,
+    "textureCount": 36,
+    "fullMipBytes": 251658960,
+    "afterTopMipBytes": 62915280
+   },
+   "stock": {
+    "ARGGidLeaf": {
+     "references": 1,
+     "uniqueMeshes": 1,
+     "uniqueNifBytes": 101244,
+     "renderTris": 2680,
+     "collisionTris": 12,
+     "shapeBatches": 4,
+     "vertices": 2590,
+     "geometryBytes": 98960,
+     "uniqueGeometryBytes": 98960,
+     "textureCount": 8,
+     "fullMipBytes": 33554592,
+     "afterTopMipBytes": 8388768
+    },
+    "ARGGidSmithyShop": {
+     "references": 1,
+     "uniqueMeshes": 1,
+     "uniqueNifBytes": 3360746,
+     "renderTris": 57670,
+     "collisionTris": 480,
+     "shapeBatches": 18,
+     "vertices": 93814,
+     "geometryBytes": 3348068,
+     "uniqueGeometryBytes": 3348068,
+     "textureCount": 36,
+     "fullMipBytes": 251658960,
+     "afterTopMipBytes": 62915280
+    }
+   },
+   "materials": {
+    "oak": {
+     "shapeBatches": 2,
+     "renderTris": 8150,
+     "uniqueGeometryBytes": 670852,
+     "uniqueShapes": 2
+    },
+    "endgrain": {
+     "shapeBatches": 2,
+     "renderTris": 1475,
+     "uniqueGeometryBytes": 111506,
+     "uniqueShapes": 2
+    },
+    "iron": {
+     "shapeBatches": 2,
+     "renderTris": 11894,
+     "uniqueGeometryBytes": 602404,
+     "uniqueShapes": 2
+    },
+    "bronze": {
+     "shapeBatches": 2,
+     "renderTris": 12076,
+     "uniqueGeometryBytes": 534440,
+     "uniqueShapes": 2
+    },
+    "basalt": {
+     "shapeBatches": 1,
+     "renderTris": 1316,
+     "uniqueGeometryBytes": 79800,
+     "uniqueShapes": 1
+    },
+    "smoked": {
+     "shapeBatches": 1,
+     "renderTris": 14181,
+     "uniqueGeometryBytes": 741726,
+     "uniqueShapes": 1
+    },
+    "fired": {
+     "shapeBatches": 1,
+     "renderTris": 1944,
+     "uniqueGeometryBytes": 114448,
+     "uniqueShapes": 1
+    },
+    "plaster": {
+     "shapeBatches": 1,
+     "renderTris": 1045,
+     "uniqueGeometryBytes": 88030,
+     "uniqueShapes": 1
+    },
+    "cedar": {
+     "shapeBatches": 1,
+     "renderTris": 1738,
+     "uniqueGeometryBytes": 116028,
+     "uniqueShapes": 1
+    },
+    "quarry": {
+     "shapeBatches": 1,
+     "renderTris": 104,
+     "uniqueGeometryBytes": 7600,
+     "uniqueShapes": 1
+    },
+    "patina": {
+     "shapeBatches": 1,
+     "renderTris": 1568,
+     "uniqueGeometryBytes": 106848,
+     "uniqueShapes": 1
+    },
+    "freestone": {
+     "shapeBatches": 1,
+     "renderTris": 873,
+     "uniqueGeometryBytes": 58038,
+     "uniqueShapes": 1
+    },
+    "brick": {
+     "shapeBatches": 1,
+     "renderTris": 179,
+     "uniqueGeometryBytes": 12946,
+     "uniqueShapes": 1
+    },
+    "splash": {
+     "shapeBatches": 1,
+     "renderTris": 178,
+     "uniqueGeometryBytes": 13548,
+     "uniqueShapes": 1
+    },
+    "shadow": {
+     "shapeBatches": 1,
+     "renderTris": 41,
+     "uniqueGeometryBytes": 3222,
+     "uniqueShapes": 1
+    },
+    "oldstone": {
+     "shapeBatches": 1,
+     "renderTris": 340,
+     "uniqueGeometryBytes": 25208,
+     "uniqueShapes": 1
+    },
+    "amber": {
+     "shapeBatches": 1,
+     "renderTris": 96,
+     "uniqueGeometryBytes": 4800,
+     "uniqueShapes": 1
+    },
+    "worn": {
+     "shapeBatches": 1,
+     "renderTris": 3152,
+     "uniqueGeometryBytes": 155584,
+     "uniqueShapes": 1
+    }
+   },
+   "noFile": [],
+   "lightOverlap": null
+  },
+  "far": {
+   "sha256PlacementsAndNifDigests": "1e94d334dd954f6fcf78e9b2ab09b775e2666d988138acb36bcba3cfb65f992e",
+   "totals": {
+    "references": 2,
+    "uniqueMeshes": 2,
+    "uniqueNifBytes": 648724,
+    "renderTris": 8260,
+    "collisionTris": 0,
+    "shapeBatches": 17,
+    "vertices": 18515,
+    "geometryBytes": 642040,
+    "uniqueGeometryBytes": 642040,
+    "textureCount": 32,
+    "fullMipBytes": 234881664,
+    "afterTopMipBytes": 58720896
+   },
+   "stock": {
+    "ARGGidLeaf": {
+     "references": 1,
+     "uniqueMeshes": 1,
+     "uniqueNifBytes": 1836,
+     "renderTris": 12,
+     "collisionTris": 0,
+     "shapeBatches": 1,
+     "vertices": 36,
+     "geometryBytes": 1224,
+     "uniqueGeometryBytes": 1224,
+     "textureCount": 2,
+     "fullMipBytes": 8388648,
+     "afterTopMipBytes": 2097192
+    },
+    "ARGGidSmithyShop": {
+     "references": 1,
+     "uniqueMeshes": 1,
+     "uniqueNifBytes": 646888,
+     "renderTris": 8248,
+     "collisionTris": 0,
+     "shapeBatches": 16,
+     "vertices": 18479,
+     "geometryBytes": 640816,
+     "uniqueGeometryBytes": 640816,
+     "textureCount": 32,
+     "fullMipBytes": 234881664,
+     "afterTopMipBytes": 58720896
+    }
+   },
+   "materials": {
+    "oak": {
+     "shapeBatches": 2,
+     "renderTris": 1864,
+     "uniqueGeometryBytes": 161456,
+     "uniqueShapes": 2
+    },
+    "basalt": {
+     "shapeBatches": 1,
+     "renderTris": 216,
+     "uniqueGeometryBytes": 16656,
+     "uniqueShapes": 1
+    },
+    "plaster": {
+     "shapeBatches": 1,
+     "renderTris": 324,
+     "uniqueGeometryBytes": 25688,
+     "uniqueShapes": 1
+    },
+    "endgrain": {
+     "shapeBatches": 1,
+     "renderTris": 988,
+     "uniqueGeometryBytes": 89512,
+     "uniqueShapes": 1
+    },
+    "cedar": {
+     "shapeBatches": 1,
+     "renderTris": 480,
+     "uniqueGeometryBytes": 43456,
+     "uniqueShapes": 1
+    },
+    "quarry": {
+     "shapeBatches": 1,
+     "renderTris": 48,
+     "uniqueGeometryBytes": 3360,
+     "uniqueShapes": 1
+    },
+    "patina": {
+     "shapeBatches": 1,
+     "renderTris": 396,
+     "uniqueGeometryBytes": 29256,
+     "uniqueShapes": 1
+    },
+    "freestone": {
+     "shapeBatches": 1,
+     "renderTris": 216,
+     "uniqueGeometryBytes": 15440,
+     "uniqueShapes": 1
+    },
+    "smoked": {
+     "shapeBatches": 1,
+     "renderTris": 276,
+     "uniqueGeometryBytes": 21368,
+     "uniqueShapes": 1
+    },
+    "brick": {
+     "shapeBatches": 1,
+     "renderTris": 100,
+     "uniqueGeometryBytes": 7128,
+     "uniqueShapes": 1
+    },
+    "splash": {
+     "shapeBatches": 1,
+     "renderTris": 72,
+     "uniqueGeometryBytes": 5296,
+     "uniqueShapes": 1
+    },
+    "shadow": {
+     "shapeBatches": 1,
+     "renderTris": 36,
+     "uniqueGeometryBytes": 2776,
+     "uniqueShapes": 1
+    },
+    "iron": {
+     "shapeBatches": 1,
+     "renderTris": 2468,
+     "uniqueGeometryBytes": 171064,
+     "uniqueShapes": 1
+    },
+    "oldstone": {
+     "shapeBatches": 1,
+     "renderTris": 144,
+     "uniqueGeometryBytes": 10080,
+     "uniqueShapes": 1
+    },
+    "bronze": {
+     "shapeBatches": 1,
+     "renderTris": 584,
+     "uniqueGeometryBytes": 35888,
+     "uniqueShapes": 1
+    },
+    "amber": {
+     "shapeBatches": 1,
+     "renderTris": 48,
+     "uniqueGeometryBytes": 3616,
+     "uniqueShapes": 1
+    }
+   },
+   "noFile": [],
+   "lightOverlap": null
+  }
+ },
+ "lights": null,
+ "textureIndex": {
+  "textures/Argonia/Gideon/oak.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT1",
+   "mipBytes": [
+    2097152,
+    524288,
+    131072,
+    32768,
+    8192,
+    2048,
+    512,
+    128,
+    32,
+    8,
+    8,
+    8
+   ]
+  },
+  "textures/Argonia/Gideon/oak_n.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT5",
+   "mipBytes": [
+    4194304,
+    1048576,
+    262144,
+    65536,
+    16384,
+    4096,
+    1024,
+    256,
+    64,
+    16,
+    16,
+    16
+   ]
+  },
+  "textures/Argonia/Gideon/endgrain.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT1",
+   "mipBytes": [
+    2097152,
+    524288,
+    131072,
+    32768,
+    8192,
+    2048,
+    512,
+    128,
+    32,
+    8,
+    8,
+    8
+   ]
+  },
+  "textures/Argonia/Gideon/endgrain_n.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT5",
+   "mipBytes": [
+    4194304,
+    1048576,
+    262144,
+    65536,
+    16384,
+    4096,
+    1024,
+    256,
+    64,
+    16,
+    16,
+    16
+   ]
+  },
+  "textures/Argonia/Gideon/iron.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT1",
+   "mipBytes": [
+    2097152,
+    524288,
+    131072,
+    32768,
+    8192,
+    2048,
+    512,
+    128,
+    32,
+    8,
+    8,
+    8
+   ]
+  },
+  "textures/Argonia/Gideon/iron_n.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT5",
+   "mipBytes": [
+    4194304,
+    1048576,
+    262144,
+    65536,
+    16384,
+    4096,
+    1024,
+    256,
+    64,
+    16,
+    16,
+    16
+   ]
+  },
+  "textures/Argonia/Gideon/bronze.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT1",
+   "mipBytes": [
+    2097152,
+    524288,
+    131072,
+    32768,
+    8192,
+    2048,
+    512,
+    128,
+    32,
+    8,
+    8,
+    8
+   ]
+  },
+  "textures/Argonia/Gideon/bronze_n.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT5",
+   "mipBytes": [
+    4194304,
+    1048576,
+    262144,
+    65536,
+    16384,
+    4096,
+    1024,
+    256,
+    64,
+    16,
+    16,
+    16
+   ]
+  },
+  "textures/Argonia/Gideon/basalt.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT1",
+   "mipBytes": [
+    2097152,
+    524288,
+    131072,
+    32768,
+    8192,
+    2048,
+    512,
+    128,
+    32,
+    8,
+    8,
+    8
+   ]
+  },
+  "textures/Argonia/Gideon/basalt_n.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT5",
+   "mipBytes": [
+    4194304,
+    1048576,
+    262144,
+    65536,
+    16384,
+    4096,
+    1024,
+    256,
+    64,
+    16,
+    16,
+    16
+   ]
+  },
+  "textures/Argonia/Gideon/smoked.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT1",
+   "mipBytes": [
+    2097152,
+    524288,
+    131072,
+    32768,
+    8192,
+    2048,
+    512,
+    128,
+    32,
+    8,
+    8,
+    8
+   ]
+  },
+  "textures/Argonia/Gideon/smoked_n.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT5",
+   "mipBytes": [
+    4194304,
+    1048576,
+    262144,
+    65536,
+    16384,
+    4096,
+    1024,
+    256,
+    64,
+    16,
+    16,
+    16
+   ]
+  },
+  "textures/Argonia/Gideon/fired.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT1",
+   "mipBytes": [
+    2097152,
+    524288,
+    131072,
+    32768,
+    8192,
+    2048,
+    512,
+    128,
+    32,
+    8,
+    8,
+    8
+   ]
+  },
+  "textures/Argonia/Gideon/fired_n.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT5",
+   "mipBytes": [
+    4194304,
+    1048576,
+    262144,
+    65536,
+    16384,
+    4096,
+    1024,
+    256,
+    64,
+    16,
+    16,
+    16
+   ]
+  },
+  "textures/Argonia/Gideon/plaster.dds": {
+   "width": 4096,
+   "height": 4096,
+   "codec": "DXT1",
+   "mipBytes": [
+    8388608,
+    2097152,
+    524288,
+    131072,
+    32768,
+    8192,
+    2048,
+    512,
+    128,
+    32,
+    8,
+    8,
+    8
+   ]
+  },
+  "textures/Argonia/Gideon/plaster_n.dds": {
+   "width": 4096,
+   "height": 4096,
+   "codec": "DXT5",
+   "mipBytes": [
+    16777216,
+    4194304,
+    1048576,
+    262144,
+    65536,
+    16384,
+    4096,
+    1024,
+    256,
+    64,
+    16,
+    16,
+    16
+   ]
+  },
+  "textures/Argonia/Gideon/cedar.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT1",
+   "mipBytes": [
+    2097152,
+    524288,
+    131072,
+    32768,
+    8192,
+    2048,
+    512,
+    128,
+    32,
+    8,
+    8,
+    8
+   ]
+  },
+  "textures/Argonia/Gideon/cedar_n.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT5",
+   "mipBytes": [
+    4194304,
+    1048576,
+    262144,
+    65536,
+    16384,
+    4096,
+    1024,
+    256,
+    64,
+    16,
+    16,
+    16
+   ]
+  },
+  "textures/Argonia/Gideon/quarry.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT1",
+   "mipBytes": [
+    2097152,
+    524288,
+    131072,
+    32768,
+    8192,
+    2048,
+    512,
+    128,
+    32,
+    8,
+    8,
+    8
+   ]
+  },
+  "textures/Argonia/Gideon/quarry_n.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT5",
+   "mipBytes": [
+    4194304,
+    1048576,
+    262144,
+    65536,
+    16384,
+    4096,
+    1024,
+    256,
+    64,
+    16,
+    16,
+    16
+   ]
+  },
+  "textures/Argonia/Gideon/patina.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT1",
+   "mipBytes": [
+    2097152,
+    524288,
+    131072,
+    32768,
+    8192,
+    2048,
+    512,
+    128,
+    32,
+    8,
+    8,
+    8
+   ]
+  },
+  "textures/Argonia/Gideon/patina_n.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT5",
+   "mipBytes": [
+    4194304,
+    1048576,
+    262144,
+    65536,
+    16384,
+    4096,
+    1024,
+    256,
+    64,
+    16,
+    16,
+    16
+   ]
+  },
+  "textures/Argonia/Gideon/freestone.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT1",
+   "mipBytes": [
+    2097152,
+    524288,
+    131072,
+    32768,
+    8192,
+    2048,
+    512,
+    128,
+    32,
+    8,
+    8,
+    8
+   ]
+  },
+  "textures/Argonia/Gideon/freestone_n.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT5",
+   "mipBytes": [
+    4194304,
+    1048576,
+    262144,
+    65536,
+    16384,
+    4096,
+    1024,
+    256,
+    64,
+    16,
+    16,
+    16
+   ]
+  },
+  "textures/Argonia/Gideon/brick.dds": {
+   "width": 4096,
+   "height": 4096,
+   "codec": "DXT1",
+   "mipBytes": [
+    8388608,
+    2097152,
+    524288,
+    131072,
+    32768,
+    8192,
+    2048,
+    512,
+    128,
+    32,
+    8,
+    8,
+    8
+   ]
+  },
+  "textures/Argonia/Gideon/brick_n.dds": {
+   "width": 4096,
+   "height": 4096,
+   "codec": "DXT5",
+   "mipBytes": [
+    16777216,
+    4194304,
+    1048576,
+    262144,
+    65536,
+    16384,
+    4096,
+    1024,
+    256,
+    64,
+    16,
+    16,
+    16
+   ]
+  },
+  "textures/Argonia/Gideon/splash.dds": {
+   "width": 4096,
+   "height": 4096,
+   "codec": "DXT1",
+   "mipBytes": [
+    8388608,
+    2097152,
+    524288,
+    131072,
+    32768,
+    8192,
+    2048,
+    512,
+    128,
+    32,
+    8,
+    8,
+    8
+   ]
+  },
+  "textures/Argonia/Gideon/splash_n.dds": {
+   "width": 4096,
+   "height": 4096,
+   "codec": "DXT5",
+   "mipBytes": [
+    16777216,
+    4194304,
+    1048576,
+    262144,
+    65536,
+    16384,
+    4096,
+    1024,
+    256,
+    64,
+    16,
+    16,
+    16
+   ]
+  },
+  "textures/Argonia/Gideon/shadow.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT1",
+   "mipBytes": [
+    2097152,
+    524288,
+    131072,
+    32768,
+    8192,
+    2048,
+    512,
+    128,
+    32,
+    8,
+    8,
+    8
+   ]
+  },
+  "textures/Argonia/Gideon/shadow_n.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT5",
+   "mipBytes": [
+    4194304,
+    1048576,
+    262144,
+    65536,
+    16384,
+    4096,
+    1024,
+    256,
+    64,
+    16,
+    16,
+    16
+   ]
+  },
+  "textures/Argonia/Gideon/oldstone.dds": {
+   "width": 4096,
+   "height": 4096,
+   "codec": "DXT1",
+   "mipBytes": [
+    8388608,
+    2097152,
+    524288,
+    131072,
+    32768,
+    8192,
+    2048,
+    512,
+    128,
+    32,
+    8,
+    8,
+    8
+   ]
+  },
+  "textures/Argonia/Gideon/oldstone_n.dds": {
+   "width": 4096,
+   "height": 4096,
+   "codec": "DXT5",
+   "mipBytes": [
+    16777216,
+    4194304,
+    1048576,
+    262144,
+    65536,
+    16384,
+    4096,
+    1024,
+    256,
+    64,
+    16,
+    16,
+    16
+   ]
+  },
+  "textures/Argonia/Gideon/amber.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT1",
+   "mipBytes": [
+    2097152,
+    524288,
+    131072,
+    32768,
+    8192,
+    2048,
+    512,
+    128,
+    32,
+    8,
+    8,
+    8
+   ]
+  },
+  "textures/Argonia/Gideon/amber_n.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT5",
+   "mipBytes": [
+    4194304,
+    1048576,
+    262144,
+    65536,
+    16384,
+    4096,
+    1024,
+    256,
+    64,
+    16,
+    16,
+    16
+   ]
+  },
+  "textures/Argonia/Gideon/worn.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT1",
+   "mipBytes": [
+    2097152,
+    524288,
+    131072,
+    32768,
+    8192,
+    2048,
+    512,
+    128,
+    32,
+    8,
+    8,
+    8
+   ]
+  },
+  "textures/Argonia/Gideon/worn_n.dds": {
+   "width": 2048,
+   "height": 2048,
+   "codec": "DXT5",
+   "mipBytes": [
+    4194304,
+    1048576,
+    262144,
+    65536,
+    16384,
+    4096,
+    1024,
+    256,
+    64,
+    16,
+    16,
+    16
+   ]
+  }
+ },
+ "notes": [
+  "Snapshot of emitted writer NIFs reachable from the named placements. No freshness claim against a separate atlas.",
+  "Near and far are separate all-placement sets. Missing far files count as uncovered. Neither set simulates generated world LOD.",
+  "Batches count BSTriShape instances. Costs exclude view culling, portals, occlusion, passes, actors and frame time. Placed door meshes are included.",
+  "Render and collision totals include repetition. Unique geometry is vertex and index buffers per referenced model. Unique NIF bytes also include metadata and collision.",
+  "DDS bytes count complete BC1/BC3 blocks by unique texture path including mip tails. The top-level omission is a planning comparison. Actual residency and allocator overhead need profiling. Stock texture sets overlap.",
+  "Stock aliases follow export variant names unless explicitly mapped. No sub-piece attribution is inferred inside a merged shape.",
+  "Light values are null without a resolved light scenario. Counts above four are review flags. Vertex hits give a lower bound and oriented box hits an upper bound on sphere intersections with a shape. Shape sphere counts include empty space.",
+  "Overlapping lights may touch separate regions of one shape. Counts predict neither simultaneous point illumination nor renderer decisions."
+ ]
+}

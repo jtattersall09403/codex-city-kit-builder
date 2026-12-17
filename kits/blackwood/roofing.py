@@ -6,65 +6,129 @@ work with local X along the eave, Y upslope, Z out, then use tiles with
 bed equal to the top Z of the sheathing. top is the width at the ridge,
 zero for a triangular hip. Provide a ridge or hip roll over any cut ends.
 
-A longitudinal taper tucks the head of one cover under the next. Only
-the projecting first course bears an inner return. Broad buried backs
-share the sheathing. Every piece uses its own kiln phase and developed
+A longitudinal taper tucks the head of one cover under the next. Exposed
+starters and crests have inner returns. Buried game backs can share
+the sheathing. Every piece uses its own kiln phase and developed
 UV in metres. The site sampler handles edge wear on the exposed arrises.
 """
 from math import pi, cos, sin, hypot
 import numpy as np
 
 
-def _roll(f, x, a, b, base, r, mat, *, starter=False, crest=False, lining="smoked", divisions=None):
-    """Cover tile along +Y. Mouth at a, covered end at b."""
-    # Keep crown and eave silhouette chord errors near 0.7 mm.
-    # Near overlaps receive an intermediate gauge over the lower 950 mm.
-    n=divisions or (18 if crest else 12 if starter else 10 if a<.95 else 5)
-    thickness=.022 if crest else .016
-    rng=f.r
+def _roll(f,x,a,b,base,r,mat,*,starter=False,crest=False,divisions=None,tail_radius=None,stream=None,terminal=False):
+    """A splayed barrel section, fired with a swept lip. The visible mouths
+    and crests are solid shells. Only a field course with both ends in lap
+    can share its hidden back with the roof bed at game resolution.
+    """
+    if b<=a+.014 or r<.035:raise ValueError("Short barrel cut")
+    game=getattr(f,"profile","source")=="game"
+    # Draw at the original gauge to leave following courses, joints and
+    # fastenings on the same seed even when the render tolerance changes.
+    gauge=divisions or (18 if crest else 12 if starter else 10 if a<.95 else 5)
+    rng=f.r if stream is None else stream
     phase=(rng.random(),rng.random())
-    # Confine impact wear to a single arris.
-    chip=rng.randrange(1,n) if rng.random() < (.54 if starter or crest else .093) else -1
+    strike=rng.randrange(1,gauge) if rng.random()<(.54 if starter or crest else .093) else -1
     lean=rng.uniform(-.005,.005)
-    end=r-(.029 if crest else .019)
-    front=[];head=[];bore=[];returning=[]
+    wear=[rng.uniform(-.002,.002) for _ in range(gauge+1)]
+    n=gauge
+    if game:
+        n=(16 if starter else 12) if crest else 11 if starter else (6 if a<.95 else 5)
+    # Spend stations on the projecting arris. The head in the overlap
+    # needs one chord per three mouth cuts. No T-junctions on either skin.
+    fan=starter and not crest
+    if fan:n=18 if game else 33
+    chip=max(1,min(n-1,round(strike*n/gauge))) if strike>0 else -1
+    thick=.022 if crest else .016
+    end=r-(.029 if crest else .019) if tail_radius is None else tail_radius
+    closed=starter or crest or not game
+    eased=starter or crest and not game
+    mouth=[];head=[];bore=[];heel=[];lip=[]
     for j in range(n+1):
         t=pi*j/n
-        notch=(.031 if crest else .021) if j==chip else 0
-        y=a+notch+lean*cos(t)+rng.uniform(-.002,.002)
-        R=r-.33*notch
-        front.append((x+R*cos(t),y,base+R*sin(t)))
-        bore.append((x+(r-thickness)*cos(t),y+.004,base+(r-thickness)*sin(t)))
-        head.append((x+end*cos(t),b,base+end*sin(t)))
-        if starter:
-            returning.append((x+(end-.004)*cos(t),min(b,y+.162),base+(end-.004)*sin(t)))
+        if fan and j%3:t+=.093*pi/n*sin(11*j+23*phase[0])
+        c,s=cos(t),sin(t)
+        cut=(.031 if crest else .021) if j==chip else 0.
+        bite=0.
+        if fan:
+            # A blade drag and drying oval follow the mould. Let a chip
+            # feather off into adjacent angular cuts at unequal rates.
+            bite=.00107*sin(3*t+phase[0]*12)+.00057*cos(7*t+phase[1]*17)
+            if chip>0:
+                d=(j-chip)*18/n
+                depth=.010+.012*phase[1]
+                cut=depth*max(0,1.-abs(d)**1.43/(1.48+(.63 if d>0 else 0)))
+        cut=min(cut,(b-a)*.35)
+        y=min(b-.009,a+cut+lean*c+wear[round(j*gauge/n)])
+        if fan:y=min(b-.009,y+.0034*sin(4*t+phase[0]*21)+.0016*cos(9*t+phase[1]*9))
+        R=r-.33*cut+bite
+        inside=r-thick+.81*bite
+        # The overlying cover receives the tail. Narrow barrels retain a
+        # clear bore down to their final station.
+        tail=end-min(thick*.79,end*.56)
+        e=min(.0041 if crest else .0033,(R-inside)*.29) if eased else 0.
+        mouth.append((x+R*c,y+e,base+R*s))
+        lip.append((x+(R-e)*c,y,base+(R-e)*s))
+        bore.append((x+inside*c,y+.003,base+inside*s))
+        head.append((x+end*c,b,base+end*s))
+        heel.append((x+tail*c,b,base+tail*s))
+    if crest:
+        # Extend both legs through the pan valleys with continuous corners.
+        for row in (mouth,lip,bore,head,heel):
+            row.insert(0,(*row[0][:2],base-.124))
+            row.append((*row[-1][:2],base-.124))
+        n+=2
+    def span(row):
+        return np.r_[0,np.cumsum(np.linalg.norm(np.diff(np.asarray(row)[:,[0,2]],axis=0),axis=1))]
+    u=span(mouth)
+    v=span(bore)
     for j in range(n):
-        u,v=(n-j-1)*pi*r/n,(n-j)*pi*r/n
-        p,q=front[j+1],front[j]
-        f.face(mat,[p,q,head[j],head[j+1]],phase,[(u,p[1]-a),(v,q[1]-a),(v,b-a),(u,b-a)])
-        f.face(mat,[q,p,bore[j+1],bore[j]],phase,[(v,thickness),(u,thickness),(u,0),(v,0)])
-        if starter:
-            f.face(lining,[bore[j],bore[j+1],returning[j+1],returning[j]],phase,
-                   [(v,0),(u,0),(u,.16),(v,.16)])
-    # At the eave the underside and both feet are visible from the street.
-    if starter:
+        k=j+1
+        A,B=mouth[j],mouth[k]
+        C,D=lip[j],lip[k]
+        E,F=bore[j],bore[k]
+        U,V=u[j],u[k]
+        # Keep one development over every facet of the outer face.
+        if fan:
+            low=j-j%3
+            high=low+3
+            tail_ids=([low],[low,high],[high])[j%3]
+        else:
+            tail_ids=[j,k]
+        f.face(mat,[B,A]+[head[t] for t in tail_ids],phase,
+               [(V,B[1]-a),(U,A[1]-a)]+[(u[t],b-a) for t in tail_ids])
+        x0=A[1]-a;x1=B[1]-a
+        if eased:
+            x0-=1.414*(A[1]-C[1]);x1-=1.414*(B[1]-D[1])
+            f.face(mat,[A,B,D,C],phase,[(U,A[1]-a),(V,B[1]-a),(V,x1),(U,x0)])
+        t0=np.linalg.norm(np.subtract(C,E))
+        t1=np.linalg.norm(np.subtract(D,F))
+        f.face(mat,[C,D,F,E],phase,[(U,x0),(V,x1),(V,x1-t1),(U,x0-t0)])
+        if closed:
+            f.face(mat,[E,F]+[heel[t] for t in tail_ids[::-1]],phase,
+                   [(v[j],E[1]-a),(v[k],F[1]-a)]+[(v[t],b-a) for t in tail_ids[::-1]])
+            if len(tail_ids)==2:
+                h,l=tail_ids
+                endface=[head[l],head[h],heel[h],heel[l]]
+                f.face(mat,endface,phase,[(p[0],p[2]) for p in endface])
+    if closed:
         for j in (0,n):
-            quad=[front[j],bore[j],returning[j],head[j]]
+            quad=[mouth[j]]+([lip[j]] if eased else [])+[bore[j],heel[j],head[j]]
             f.face(mat,quad if j==0 else quad[::-1],phase)
 
-    if crest:
-        # Deep feet close the hollow where a crest crosses pan valleys.
-        for j in (0,n):
-            u,v=front[j],head[j]
-            pts=[u,(*u[:2],base-.124),(*v[:2],base-.124),v]
-            f.face(mat,pts if not j else pts[::-1],phase)
-        # The folded tail is visible at an unpaired hip termination.
-        f.face(mat,head[::-1],phase)
+    if terminal and crest:
+        # A folded stop, recessed just inside the last ridge. Both end
+        # faces and the swept return belong to one closed ceramic section.
+        radius=end-.006
+        rows=[]
+        for y in (b-.027,b-.006):
+            row=[(x+radius*cos(t),y,base+radius*sin(t)) for t in np.linspace(pi,0,n-1)]
+            rows.append([(row[0][0],y,base-.113),*row,(row[-1][0],y,base-.113)])
+        f.loft(mat,rows,phase)
 
 
 def _flat(f,left,right,y,lb,rb,z,mat,starter):
-    # Roll the lip over the head of the lower pan. The next cap shelters
-    # the long joint. Keep the underside only where it passes the eave.
+    # Rolled mouth over a tapering head. Extend the exposed side returns
+    # all the way to the bearing with no free corner or T-junction.
     phase=(f.r.random(),f.r.random())
     tilt=f.r.uniform(-.004,.004)
     a=(left,y-tilt,z+.022)
@@ -75,14 +139,13 @@ def _flat(f,left,right,y,lb,rb,z,mat,starter):
     v=(right,y+tilt+.003,z+.003)
     f.face(mat,[a,b,c,d],phase,[p[:2] for p in (a,b,c,d)])
     f.face(mat,[u,v,b,a],phase)
-    if starter:
-        p=(left,min(.061,lb),z-.003)
-        q=(right,min(.061,rb),z-.003)
-        f.face('smoked',[u,p,q,v],phase)
-        for top,low,foot,k in ((a,u,p,0),(b,v,q,1)):
-            stop=(foot[0],foot[1],z+.016)
-            poly=[low,top,stop,foot]
-            f.face(mat,poly if not k else poly[::-1],phase)
+    if starter or getattr(f,'profile','source')!='game':
+        p=(left,lb,z-.009)
+        q=(right,rb,z-.009)
+        f.face(mat,[u,p,q,v],phase)
+        f.face(mat,[a,d,p,u],phase)
+        f.face(mat,[c,b,v,q],phase)
+        f.face(mat,[d,c,q,p],phase)
 
 
 def tiles(f,width,slope,*,bed=.032,top=None,spacing=.312,course=.42,overhang=.063,dark=False):
@@ -138,7 +201,7 @@ def _crest(f,length):
     for i in range(n):
         a=length*i/n-.033+f.r.uniform(-.006,.006)
         _roll(f,0,a,(i+1)*length/n+.02,-.049,f.r.uniform(.181,.188),
-              'smoked' if f.r.random()<.21 else 'fired',starter=i==0,crest=True)
+              'smoked' if f.r.random()<.21 else 'fired',starter=i==0,crest=True,terminal=i==n-1)
 
 
 def ridge(f,length,height):
@@ -460,4 +523,4 @@ def cover_between(f,mouth,tail,r,mat,*,starter=False,run=0):
     # exposed mouth resolution limits cost over the entire roof.
     n=18 if starter else 12 if run<.95 else 7
     with f.at(*(mouth-y*run),axes=np.column_stack((x,y,z))):
-        _roll(f,0,run,run+length,0,r,mat,starter=starter,lining='umber',divisions=n)
+        _roll(f,0,run,run+length,0,r,mat,starter=starter,divisions=n)

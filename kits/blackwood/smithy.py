@@ -3,6 +3,7 @@ Use the exterior side masks in front-to-back order. All game stations are empty.
 """
 from fabric import *
 from polish import stud
+from metalstock import square,strap,pin
 from shopfloor import bay,corbel,bloom
 from fittings import lantern,bend,hoop
 from functools import partial
@@ -49,8 +50,8 @@ def floor(f,W,D,x,r):
 
 def drain(f,x,y,z):
  B=f.box;B('shadow',x,y,z,.531,.257,.016,.003)
- for s in (-1,1):B('iron',x,y+s*.128,z+.005,.549,.024,.029,.004)
- for j in range(-6,7):B('iron',x+j*.043,y,z+.011,.022,.257,.026,.004)
+ for s in (-1,1):strap(f,'iron',x,y+s*.128,z+.005,.549,.024,.029,.004,face=3)
+ for j in range(-6,7):strap(f,'iron',x+j*.043,y,z+.011,.022,.257,.026,.004,face=3)
 
 def hood(f,fx,fy):
  # Local +Y enters the fireback. The centre frame is beneath the hood.
@@ -84,7 +85,7 @@ def hood(f,fx,fy):
   if not f.lod:
    for x in np.linspace(-w+.093,w-.093,round(w*6)):
     a=x+t*fx;b=-d-.263+t*(fy+.263)
-    stud(f,'bronze',(a,b+.015,z),(a,b-.021,z),.036,rounds=8)
+    stud(f,'bronze',(a,b+.015,z),(a,b-.021,z),.036,rounds=8,compact=True)
  for x in (-1.015,-.87,-.725):hoop(f,x,-1.127,2.116,.054,.013)
  f.socket('flue',fx,fy,3.78)
 def wall_niches(f,n):
@@ -104,12 +105,12 @@ def wall_niches(f,n):
   if not f.lod:
    for j in range(7):
     u=(j-3)*.158;top=1.85+.31*sqrt(1-(u/.54)**2)
-    B('iron',a+u,.155,(top+.56)/2,.031,.058,top-.56,.004)
+    strap(f,'iron',a+u,.155,(top+.56)/2,.031,.058,top-.56,.004)
    for j in range(6):
-    B('iron',a,.134,.649+.224*j,1.139,.037,.028,.004)
+    strap(f,'iron',a,.134,.649+.224*j,1.139,.037,.028,.004)
     if j in (1,4):
-     for u in (-.408,.408):B('bronze',a+u,.111,.649+.224*j,.066,.039,.069,.011)
-   B('iron',a,.137,.832,1.137,.051,.049,.003)
+     for u in (-.408,.408):strap(f,'bronze',a+u,.111,.649+.224*j,.066,.039,.069,.011,collar=True)
+   strap(f,'iron',a,.137,.832,1.137,.051,.049,.003)
 def rosette(f,x,y,z,r):
  if f.lod:return
  for i in range(8):
@@ -143,9 +144,9 @@ def shop(f):
    B('oak',x+side*.184,-.273,.502,.041,.042,.372,.005)
    B('bronze',x+side*.184,-.282,.677,.061,.052,.046,.006)
  for z in (.26,.844,.944):
-  B('bronze',0,-.298,z,2.57,.038,.027,.004)
+  strap(f,'bronze',0,-.298,z,2.57,.038,.027,.004)
   if not f.lod:
-   for x in np.arange(-1.238,1.26,.214):stud(f,'bronze',(x,-.301,z),(x,-.33,z),.019,rounds=8)
+   for x in np.arange(-1.238,1.26,.214):stud(f,'bronze',(x,-.301,z),(x,-.33,z),.019,rounds=8,compact=True)
  # Cut-back wall cupboard against the solid cheek. Its east end clears glazing.
  x=.579;y=1.624
  B('oak',x,y,.516,1.682,.467,.998,.014,True)
@@ -162,12 +163,12 @@ def shop(f):
   for z in (1.142,2.142,2.836):B('bronze',s*1.34,.047,z,.124,.159,.063,.005)
  for z in (2.174,2.863):
   B('oak',0,0,z,2.85,.158,.099,.009)
-  B('bronze',0,-.082,z-.019,2.851,.024,.022,.003)
+  strap(f,'bronze',0,-.082,z-.019,2.851,.024,.022,.003)
  from fittings import wicket
  wicket(f,half=1.319,top=2.137,bottom=1.055,opening=1.071,right=.375)
  for j in range(-3,4):
   x=j*.37
-  B('iron',x-.181,0,2.51,.024,.036,.622,.003)
+  strap(f,'iron',x-.181,0,2.51,.024,.036,.622,.003)
   f.arch('iron',x,0,2.484,.166,.021,.033,9,.19,False)
   if not f.lod:
    hoop(f,x,-.004,2.74,.066,.014,'bronze')
@@ -177,7 +178,7 @@ def shop(f):
      r=.118-.0123*t
      points.append((x+s*(.081+r*.731*cos(t)),-.006,2.42+r*sin(t)))
     bend(f,'iron',points,.015)
-    f.beam('iron',(x+s*.159,0,2.226),points[0],.017)
+    square(f,'iron',(x+s*.159,0,2.226),points[0],.017)
 def structure(f,W,D,flue):
  from truss import suspended
  suspended(f,W,D,flue=flue)
@@ -234,7 +235,7 @@ def build(f,h):
  drain(f,-W+2.558,D-.911,.009)
  for i in (-1,1):
   with f.at(i*(W-2.24),-D+.978,2.401):
-   f.beam('iron',(0,0,.522),(0,0,.967),.033,rounds=7)
+   pin(f,'iron',(0,0,.522),(0,0,.967),.033,rounds=7)
    lantern(f)
  for k,(p,e,a) in places(h).items():
   f.socket('station-'+k,*a);f.socket('reserve-'+k,*p)

@@ -21,14 +21,18 @@ class Coats:
         self.materials = {}
         self.force = None if clay else os.getenv('SOIL_FORCE','').strip() or None
         self.shader = None
+        self.strength = 1.
         skipped = set()
         if not clay and self.force!='clean':
             import soiling
             self.shader = soiling
+            self.strength = soiling.strength()
             conf = soiling.config()
             skipped = set(conf.get('skip',()))
             if self.force and self.force not in conf['profiles']:
                 raise ValueError('Unknown SOIL_FORCE preset '+self.force+' in active soil plan')
+        if not self.strength:
+            self.force = 'clean'
         for key,_,_,_,_,section,*_ in city['layout']:
             place = (key,section)
             if place in self.by_place:
@@ -58,8 +62,12 @@ class Coats:
                 digest.update(json.dumps([(row,conf['profiles'][row[-1]]) for row in conf['marks']]).encode())
             digest.update(json.dumps([conf['materials'],active,contacts],sort_keys=True).encode())
         digest.update(json.dumps(sorted(self.by_place.items()),separators=(',',':')).encode())
+        extra={}
+        if self.strength!=1 and (self.strength==0 or any(v!='clean' for v in self.by_place.values())):
+            extra['strength']=self.strength
+            digest.update(self.strength.hex().encode('ascii'))
         return dict(soil=dict(force=self.force,profiles=dict(Counter(self.by_place.values())),
-                              sha256=digest.hexdigest()))
+                              sha256=digest.hexdigest(),**extra))
 
     def _multipliers(self,key,v,groups,bounds,preset):
         # Blender loops follow packed triangle corners, even for the welded
@@ -73,7 +81,7 @@ class Coats:
             for lo in range(start,end,131072):
                 hi = min(lo+131072,end)
                 rows = v[lo:hi]
-                value = self.shader.rgb(material,rows[:,:3],rows[:,3:6],bounds,preset,key=key)
+                value = self.shader.rgb(material,rows[:,:3],rows[:,3:6],bounds,preset,self.strength,key=key)
                 if value.shape!=(hi-lo,3) or not np.isfinite(value).all():
                     raise ValueError((material,preset,'invalid vertex colour'))
                 if not np.all(value==1):

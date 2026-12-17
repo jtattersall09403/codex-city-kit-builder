@@ -52,18 +52,29 @@ def density(key,kind,detail):
  # authoring master for a full hand-distance trial at uniform sampling.
  return .034,dict(wood=.144,stone=.209,hearth=.177,forged=.096,
                   fibre=.142,glass=.175)[kind]
-def form(key,level,mesh,detail='site',*,origin=None,meta=None,seal=False,profile='source'):
+def form(key,level,mesh,detail='site',*,origin=None,meta=None,seal=False,profile='source',guides=()):
  if key in ('Land','Water','Datum'):return
  from tooling import profiles,identify,smooth,displace
  import os
  close=key.startswith(('Mark','ReedSign','GuildBoard','Medallion','WallLamp'))
- # The game profile skips resampling. All shared cut edges then have
- # matching stations already, including on exterior and driftwood stock.
- game_joint=profile=='game' and any(m in mesh for m in ('oak','cedar','drift'))
- common_pitch=(seal and detail=='site' and 'drift' not in mesh and
-               ('oak' in mesh or 'cedar' in mesh) and density(key,'wood',detail)==(.243,.43))
- seal=not level and 'endgrain' in mesh and (game_joint or common_pitch)
+ # Cap and flank meet at their pre-displacement metric stations.
+ # The game profile already shares the same cuts without resampling.
+ stock=set(mesh).intersection(('oak','cedar','drift'))
+ fitted=seal
+ seal=not level and 'endgrain' in mesh and bool(stock)
+ # Drift deck stock uses a coarser edge pitch than the oak and cedar
+ # rails. Assign cross-cut fans by exact vertices before resampling.
+ drift_cut=None
+ if seal and profile!='game' and len(stock)>1 and 'drift' in stock and density(key,'wood',detail)[0]>.036:
+  caps=mesh['endgrain']
+  unique,idx=identify(np.concatenate([caps[:,:3],mesh['drift'][:,:3]]))
+  mask=np.zeros(len(unique),bool)
+  mask[idx[len(caps):]]=True
+  drift_cut=mask[idx[:len(caps)]].reshape(-1,3).sum(axis=1)>=2
  source={}
+ # Retain weld keys only where a source cut may have to back off
+ # together with its adjacent flank to avoid a fold.
+ support={} if seal and profile!='game' and not fitted else None
  for mat,v in mesh.items():
   if not len(v):continue
   kind=lookup[mat]
@@ -73,9 +84,14 @@ def form(key,level,mesh,detail='site',*,origin=None,meta=None,seal=False,profile
    # face, not another arris. Price smooth and hard rails independently.
    angle=2.56
    if (mat in ('oak','cedar','drift') or (seal and mat=='endgrain')) and pitch>.036:
-    pitch,span=(.107,.43) if mat=='drift' else (.052,.171)
+    pitch,span=(.107,.43) if mat=='drift' or mat=='endgrain' and stock=={'drift'} else (.052,.171)
+    if mat=='endgrain' and not fitted:span=.43
     angle=28.
-   v=mesh[mat]=profiles(v,pitch,span,angle=angle,ribbons=pitch<=.036)
+   if mat=='endgrain' and drift_cut is not None and drift_cut.any():
+    deck=np.repeat(drift_cut,3)
+    v=mesh[mat]=np.concatenate([profiles(v[~deck],pitch,span,angle=angle),
+                               profiles(v[deck],.107,.43,angle=angle)])
+   else:v=mesh[mat]=profiles(v,pitch,span,angle=angle,ribbons=pitch<=.036)
   seed=int.from_bytes(hashlib.sha256((key+'/'+kind).encode()).digest()[:4],'little')
   pos=v[:,:3].reshape(-1,3,3)
   before=pos.astype(float)
@@ -108,9 +124,11 @@ def form(key,level,mesh,detail='site',*,origin=None,meta=None,seal=False,profile
   if close and kind=='forged':d*=2.18
   displace(v,d,ids)
   smooth(v,52 if kind in ('wood','forged') else 44,ids)
+  for guide in guides:guide(mat,before,v)
   if seal and mat in ('oak','cedar','drift'):
    from seat import capture
    source[mat]=capture(unique,ids,v)
+   if support is not None:support[mat]=ids
  if seal:
   from seat import reseat
-  reseat(mesh,source)
+  reseat(mesh,source,support=support)

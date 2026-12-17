@@ -1,0 +1,57 @@
+game tris 47220 47220
+Niche [[-21.631, 1.146, 0.553], [-21.27, -2.446, 0.502], 27]
+game freestone 192 old full 608 231 120 0.303 0.74 1.051
+game freestone 192 old half 608 229 121 0.301 0.743 1.058
+game freestone 192 new full 608 1 0 0.729 0.908 1.231
+game freestone 192 new half 608 1 0 0.726 0.908 1.239
+game basalt 192 old full 2715 119 29 0.659 0.994 1.046
+game basalt 192 old half 2715 121 30 0.66 0.994 1.048
+game basalt 192 new full 2715 8 0 0.825 0.994 1.206
+game basalt 192 new half 2715 8 0 0.825 0.995 1.205
+game freestone 720 old full 9897 3817 1848 0.313 0.722 1.052
+game freestone 720 old half 9897 3796 1859 0.313 0.722 1.057
+game freestone 720 new full 9897 24 0 0.728 0.912 1.239
+game freestone 720 new half 9897 28 0 0.728 0.911 1.239
+game basalt 720 old full 42737 1459 375 0.7 0.994 1.044
+game basalt 720 old half 42737 1450 368 0.7 0.994 1.046
+game basalt 720 new full 42737 44 1 0.825 0.994 1.203
+game basalt 720 new half 42737 46 2 0.825 0.995 1.204
+Mid [[-21.46, -0.705, 0.55], [-21.277, -2.271, 0.49], 27]
+game freestone 192 old full 2964 1130 531 0.316 0.743 1.053
+game freestone 192 old half 2964 1124 528 0.317 0.744 1.057
+game freestone 192 new full 2964 8 0 0.727 0.913 1.239
+game freestone 192 new half 2964 9 0 0.726 0.912 1.237
+game basalt 192 old full 8232 403 92 0.651 0.998 1.042
+game basalt 192 old half 8232 408 89 0.651 0.998 1.044
+game basalt 192 new full 8232 1 0 0.834 0.998 1.217
+game basalt 192 new half 8232 3 0 0.834 0.998 1.217
+game freestone 720 old full 47041 18036 8315 0.315 0.735 1.052
+game freestone 720 old half 47041 17946 8325 0.315 0.739 1.057
+game freestone 720 new full 47041 129 0 0.728 0.913 1.239
+game freestone 720 new half 47041 149 2 0.727 0.912 1.239
+game basalt 720 old full 129964 6458 1593 0.65 0.998 1.041
+game basalt 720 old half 129964 6411 1580 0.651 0.998 1.044
+game basalt 720 new full 129964 22 3 0.834 0.998 1.219
+game basalt 720 new half 129964 36 5 0.833 0.998 1.218
+Arm [[-21.36, -1.468, 0.55], [-21.277, -2.271, 0.49], 27]
+game freestone 192 old full 10264 3882 1946 0.305 0.769 1.053
+game freestone 192 old half 10264 3857 1945 0.304 0.768 1.058
+game freestone 192 new full 10264 33 0 0.725 0.895 1.238
+game freestone 192 new half 10264 35 0 0.724 0.895 1.237
+game basalt 192 old full 14212 1164 315 0.602 0.975 1.048
+game basalt 192 old half 14212 1157 306 0.604 0.974 1.051
+game basalt 192 new full 14212 2 0 0.764 0.96 1.232
+game basalt 192 new half 14212 6 0 0.764 0.959 1.233
+game freestone 720 old full 162395 61477 30474 0.305 0.769 1.053
+game freestone 720 old half 162395 61043 30511 0.304 0.769 1.058
+game freestone 720 new full 162395 464 2 0.725 0.895 1.237
+game freestone 720 new half 162395 549 17 0.723 0.895 1.236
+game basalt 720 old full 224816 18758 5194 0.601 0.975 1.047
+game basalt 720 old half 224816 18667 5156 0.601 0.974 1.051
+game basalt 720 new full 224816 93 10 0.763 0.96 1.232
+game basalt 720 new half 224816 148 19 0.761 0.959 1.233
+NIF ['ARGGidWatchStrongroom', 2, 12017, 16710, 0, 2.9802322387695312e-08, 437729]
+verified freestone 9050 2.9802e-08
+verified basalt 7660 4.4703e-08
+source tris 73700 73700
+freestone changed corners 18783

@@ -1,0 +1,182 @@
+[
+ {
+  "key": "WallLamp",
+  "level": 0,
+  "setting": 0.0,
+  "sha": "a1888b68dd3ed966f42ba4e76551e55aadf2df46642f0cea3b08588c9aeb5325",
+  "sameColorBytes": 15876,
+  "triangles": 1764,
+  "shapes": 3,
+  "maxByteDelta": 0
+ },
+ {
+  "key": "WallLamp",
+  "level": 0,
+  "setting": 1.0,
+  "sha": "28d9ff31b468b653353c90ee745889c18eb92e9c366e5078f8426bab86c5b7a1",
+  "sameColorBytes": 15876,
+  "triangles": 1764,
+  "shapes": 3,
+  "maxByteDelta": 0
+ },
+ {
+  "key": "WallLamp",
+  "level": 0,
+  "setting": 2.0,
+  "sha": "04268afdf62a490e33db40f85a2d59acd738ab434295f2266f4caef562a5c79f",
+  "sameColorBytes": 15876,
+  "triangles": 1764,
+  "shapes": 3,
+  "maxByteDelta": 0
+ },
+ {
+  "key": "WallLamp",
+  "level": 1,
+  "setting": 0.0,
+  "sha": "261125010357cf3bf2df70416f98d7a1284a89a7e45d9df98db2d67fcdc38e96",
+  "sameColorBytes": 3096,
+  "triangles": 344,
+  "shapes": 3,
+  "maxByteDelta": 0
+ },
+ {
+  "key": "WallLamp",
+  "level": 1,
+  "setting": 1.0,
+  "sha": "362c8eb382d865f3833f995ed0ef301ba68324602cca18ba8a9bdd45f02dc706",
+  "sameColorBytes": 3096,
+  "triangles": 344,
+  "shapes": 3,
+  "maxByteDelta": 0
+ },
+ {
+  "key": "WallLamp",
+  "level": 1,
+  "setting": 2.0,
+  "sha": "4e3efb541a6a50edc77af3f702158770b73df3d519d9efd7f27d05d935a5eda0",
+  "sameColorBytes": 3096,
+  "triangles": 344,
+  "shapes": 3,
+  "maxByteDelta": 0
+ },
+ {
+  "key": "ProcessionLamp",
+  "level": 0,
+  "setting": 0.0,
+  "sha": "c1a3e8a9b59a59d6a5693f8bba81bc99f55d1ac8cf983ccebce3199679a3f256",
+  "sameColorBytes": 5076,
+  "triangles": 564,
+  "shapes": 7,
+  "maxByteDelta": 0
+ },
+ {
+  "key": "ProcessionLamp",
+  "level": 0,
+  "setting": 1.0,
+  "sha": "b3636298a78cbb8634bc0d4e300854ad2baa8fb24e6be73b500a464b599af41c",
+  "sameColorBytes": 5076,
+  "triangles": 564,
+  "shapes": 7,
+  "maxByteDelta": 0
+ },
+ {
+  "key": "ProcessionLamp",
+  "level": 0,
+  "setting": 2.0,
+  "sha": "89aff86ae5e92dc34922692e29e4448d13a1008a3ffbf64e9d2a7c2cd7b876d4",
+  "sameColorBytes": 5076,
+  "triangles": 564,
+  "shapes": 7,
+  "maxByteDelta": 0
+ },
+ {
+  "key": "ProcessionLamp",
+  "level": 1,
+  "setting": 0.0,
+  "sha": "f0fefe00683624c09b1679bacb1603595fed00e1a33a0c471bc1aed3ae261e2e",
+  "sameColorBytes": 2124,
+  "triangles": 236,
+  "shapes": 7,
+  "maxByteDelta": 0
+ },
+ {
+  "key": "ProcessionLamp",
+  "level": 1,
+  "setting": 1.0,
+  "sha": "afecba420cb384fadd1eec112d23afa9299b12b40c1a01d723363b0cfb982085",
+  "sameColorBytes": 2124,
+  "triangles": 236,
+  "shapes": 7,
+  "maxByteDelta": 0
+ },
+ {
+  "key": "ProcessionLamp",
+  "level": 1,
+  "setting": 2.0,
+  "sha": "aa403e0b449a8a3d33967fa570aaf8fe7a56e990fdbb066efae0f15a29d97126",
+  "sameColorBytes": 2124,
+  "triangles": 236,
+  "shapes": 7,
+  "maxByteDelta": 0
+ },
+ {
+  "key": "bricklight",
+  "level": 0,
+  "setting": 0.0,
+  "sha": "f1148ecb90c9feeb0445824dc7e66fac687c5b79dcc7edb36c283ca086fe17cf",
+  "sameColorBytes": 129042,
+  "triangles": 14338,
+  "shapes": 11,
+  "maxByteDelta": 0
+ },
+ {
+  "key": "bricklight",
+  "level": 0,
+  "setting": 1.0,
+  "sha": "e3f753f37def9c2d8245290d981400a0627224ab5e209e7076b43aa13d67969c",
+  "sameColorBytes": 129042,
+  "triangles": 14338,
+  "shapes": 11,
+  "maxByteDelta": 0
+ },
+ {
+  "key": "bricklight",
+  "level": 0,
+  "setting": 2.0,
+  "sha": "9d005d7f7b56f33efc47bf2b696798158fbbb1a70749a92c014a13e14c7be526",
+  "sameColorBytes": 129042,
+  "triangles": 14338,
+  "shapes": 11,
+  "maxByteDelta": 0
+ },
+ {
+  "key": "bricklight",
+  "level": 1,
+  "setting": 0.0,
+  "sha": "84dd753be5273726800d9dd633bc8da7bcfa66a1e7d835b5842df98c1bc4bd73",
+  "sameColorBytes": 3636,
+  "triangles": 404,
+  "shapes": 8,
+  "maxByteDelta": 0
+ },
+ {
+  "key": "bricklight",
+  "level": 1,
+  "setting": 1.0,
+  "sha": "e485ceb332759fb3ae94f01ebf5f39909a040719a26d069da2922980eebf6696",
+  "sameColorBytes": 3636,
+  "triangles": 404,
+  "shapes": 8,
+  "maxByteDelta": 0
+ },
+ {
+  "key": "bricklight",
+  "level": 1,
+  "setting": 2.0,
+  "sha": "4677498fa74627c43ab8d928bed583a5000ea1a54890b74562e41d5a80aec061",
+  "sameColorBytes": 3636,
+  "triangles": 404,
+  "shapes": 8,
+  "maxByteDelta": 0
+ }
+]

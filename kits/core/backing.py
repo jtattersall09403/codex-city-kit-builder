@@ -62,6 +62,10 @@ def runoff(f,W,H):
 
 def tilefield(f,W,end,H,pitch):
  """Rolled caps taper up the fall. The first lip overhangs the gutter."""
+ import random
+ from roofing import _roll
+ # Preserve the host cut sequence. The chipped arris and kiln phase
+ # are local to this roll and cannot shift subsequent roofs or bracing.
  n=round((W-.16)/.248)
  for j in range(n):
   x=.08+(j+.5)*(W-.16)/n
@@ -73,19 +77,23 @@ def tilefield(f,W,end,H,pitch):
   for i in range(m+1):
    t=i/m
    y=foot+t*(end(x)-foot)+phase*sin(t*pi)
-   mat='umber' if f.r.random()<fired else 'clay'
+   mat='smoked' if f.r.random()<fired else 'fired'
    for lip in ([True] if i==0 else [False] if i==m else [False,True]):
     v=y+(-.011 if not lip and i<m else 0)
     r=(.087 if lip else .058)+f.r.uniform(-.004,.005)
-    # Across crown from left to right, then upslope.
-    row=[(x+r*cos(a),v,H+pitch*(v-.5)+(.018 if lip else .006)+r*sin(a)) for a in [pi,2.29,1.46,.74,0]]
-    if last is not None:
-     for k in range(4):
-      p=[last[k],last[k+1],row[k+1],row[k]]
-      f.face(mat,p,uv=[(u,(s-.5)*hypot(1,pitch)) for u,s,b in p])
+    if lip:
+     last=(v,H+pitch*(v-.5)+.018,r)
     else:
-     f.face(mat,row[::-1])
-    last=row
+     start,h,r0=last
+     rise=H+pitch*(v-.5)+.006-h
+     dy=v-start
+     span=hypot(dy,rise)
+     axis=np.array([[1,0,0],[0,dy/span,-rise/span],[0,rise/span,dy/span]])
+     with f.at(x,start,h,axes=axis):
+      run=(i-1)*.443
+      lap=.04 if i<m else 0.
+      _roll(f,0,run,run+span+lap,0,r0,mat,starter=i==1,tail_radius=r,
+            stream=random.Random(f'{x:.4f}/{start:.4f}/{r0:.5f}'))
  # Cover pans in running courses. Scribe and clip every course on the skew abutment.
  shape=sh.Polygon([(0,.482),(W,.482),(W,end(W)-.34),(0,end(0)-.34)])
  rise=.361/hypot(1,pitch)
@@ -96,11 +104,11 @@ def tilefield(f,W,end,H,pitch):
   xy=list(sh.orient_polygons(cut).exterior.coords)[:-1]
   h=f.r.uniform(.028,.039)
   skin=[(x,v,H+pitch*(v-.5)+h-.021*(v-y)/rise) for x,v in xy]
-  f.face('clay',skin,uv=[(x,(v-.482)*hypot(1,pitch)) for x,v in xy])
+  f.face('fired',skin,uv=[(x,(v-.482)*hypot(1,pitch)) for x,v in xy])
   for k,(x,v) in enumerate(xy):
    if abs(v-y)<.001 and abs(xy[k-1][1]-v)<.001:
     a,b=skin[k-1],skin[k]
-    f.face('umber',[(a[0],v,a[2]-.032),(b[0],v,b[2]-.032),b,a])
+    f.face('smoked',[(a[0],v,a[2]-.032),(b[0],v,b[2]-.032),b,a])
 
 def shed(f,W,left,right,pitch,low):
  H=2.627 if low else 3.736
@@ -110,7 +118,7 @@ def shed(f,W,left,right,pitch,low):
  def back(x,inset,dz):return P(x,end(x)-inset,dz)
  # Sloped sarking. Bearing and flashing penetrate the backing below the rail.
  ring=[P(0,.505),P(W,.505),back(W,.122,0),back(0,.122,0)]
- f.loft('clay',[np.array(ring)-[0,0,.087],ring])
+ f.loft('clay' if f.lod else 'smoked',[np.array(ring)-[0,0,.087],ring])
  length=hypot(1,pitch)
  axis=np.array([[1,0,0],[0,1/length,-pitch/length],[0,pitch/length,1/length]])
  count=math.ceil(W/.618)
@@ -133,7 +141,7 @@ def shed(f,W,left,right,pitch,low):
  # Rebated verge, counterflashing and rolled top edge.
  for x in [0,W]:
   f.beam('oak',P(x,.493,-.082),back(x,.156,-.082),.134,.222,.011)
-  f.beam('umber',P(x,.464,.029),back(x,.21,.029),.158,rounds=8)
+  f.beam('umber' if f.lod else 'smoked',P(x,.464,.029),back(x,.21,.029),.158,rounds=8)
   f.socket('lowSeat',x,0,H-.646)
   f.socket('highSeat',*back(x,.21,-.388))
  # Broad return reaches through projecting masonry strips into both courses.

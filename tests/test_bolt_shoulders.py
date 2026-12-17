@@ -40,11 +40,11 @@ def rose_error(r,x,z,angles):
     return np.linalg.norm(curve-chord,axis=-1).max()
 
 
-def stations(r,x,z):
+def stations(r,x,z,profile='source'):
     class Die(Fabric):
         def loft(self,m,rings,*a,**kw):
             self.section=np.asarray(rings[1])[:,:2]
-    f=Die('Sign')
+    f=Die('Sign',profile=profile)
     boss(f,x,0,z,r)
     u,v=f.section.T
     return np.unwrap(np.arctan2(v,u-r*.084*.13))
@@ -73,9 +73,10 @@ class Shoulder(unittest.TestCase):
         for x in (-.29,.01,.27):
             for z in (-.31,.03,.28):
                 for r in (.0171,.019):
-                    a=stations(r,x,z)
-                    self.assertLessEqual(rose_error(r,x,z,a),.00029)
-                    self.assertLessEqual(len(a),28)
+                    for profile,tolerance in [('source',.00029),('game',.00042)]:
+                        a=stations(r,x,z,profile)
+                        self.assertLessEqual(rose_error(r,x,z,a),tolerance)
+                        self.assertLessEqual(len(a),28)
 
     def test_closed_peened_and_cylindrical_heads(self):
         def straight(f):

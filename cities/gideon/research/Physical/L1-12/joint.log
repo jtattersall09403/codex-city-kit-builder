@@ -1,0 +1,41 @@
+game tris 46044 46044
+game freestone 192 old full 609 239 126 0.289 0.722 1.051
+game freestone 192 old half 609 241 124 0.288 0.721 1.054
+game freestone 192 new full 609 1 0 0.72 0.903 1.261
+game freestone 192 new half 609 2 0 0.719 0.902 1.261
+game basalt 192 old full 2714 136 29 0.651 0.994 1.046
+game basalt 192 old half 2714 135 29 0.65 0.994 1.045
+game basalt 192 new full 2714 8 0 0.825 0.994 1.227
+game basalt 192 new half 2714 9 0 0.825 0.995 1.229
+game freestone 720 old full 9849 4007 1914 0.293 0.712 1.051
+game freestone 720 old half 9849 3997 1909 0.291 0.714 1.056
+game freestone 720 new full 9849 38 1 0.72 0.905 1.266
+game freestone 720 new half 9849 41 1 0.719 0.904 1.268
+game basalt 720 old full 42785 1758 435 0.685 0.994 1.044
+game basalt 720 old half 42785 1740 441 0.686 0.994 1.045
+game basalt 720 new full 42785 52 4 0.825 0.994 1.225
+game basalt 720 new half 42785 56 4 0.825 0.995 1.225
+NIF ['ARGGidWatchStrongroom', 2, 15339, 15534, 0, 2.9802322387695312e-08, 523689]
+verified freestone 8089 5.9605e-08
+verified basalt 7445 2.9802e-08
+source tris 73116 73116
+basalt changed corners 27
+source freestone 192 old full 609 240 125 0.289 0.722 1.051
+source freestone 192 old half 609 243 123 0.288 0.721 1.054
+source freestone 192 new full 609 1 0 0.721 0.903 1.261
+source freestone 192 new half 609 1 0 0.719 0.903 1.261
+source basalt 192 old full 2706 136 29 0.65 0.99 1.046
+source basalt 192 old half 2706 134 27 0.65 0.991 1.046
+source basalt 192 new full 2706 13 6 0.781 0.99 1.227
+source basalt 192 new half 2706 13 6 0.786 0.991 1.23
+source freestone 720 old full 9849 4008 1913 0.293 0.712 1.051
+source freestone 720 old half 9849 4012 1907 0.291 0.714 1.056
+source freestone 720 new full 9849 38 1 0.72 0.905 1.266
+source freestone 720 new half 9849 45 2 0.719 0.904 1.268
+source basalt 720 old full 42735 1749 436 0.684 0.99 1.044
+source basalt 720 old half 42735 1718 441 0.685 0.991 1.046
+source basalt 720 new full 42735 138 69 0.787 0.99 1.227
+source basalt 720 new half 42735 141 69 0.788 0.991 1.228
+NIF ['ARGGidWatchStrongroom', 2, 17049, 17009, 0, 2.9802322387695312e-08, 580419]
+verified freestone 8089 5.9605e-08
+verified basalt 8920 2.9802e-08

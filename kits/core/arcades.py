@@ -109,7 +109,7 @@ def make(f,seq,profile):
     t=lerp(t0,t1,k/nz);e=lerp(t0,t1,(k+1)/nz)
     top=np.array([P(t,0),P(e,0),P(e,1),P(t,1)])
     if l>r:top=top[::-1]
-    f.loft('patina' if fall else 'clay',[top-[0,0,.096],top])
+    f.loft('patina' if fall else 'clay' if f.lod else 'fired',[top-[0,0,.096],top])
    if not f.lod:
     if fall:
      for y in np.linspace(0,1,9):
@@ -118,11 +118,11 @@ def make(f,seq,profile):
      for t in np.linspace(t0+.013,t1-.013,n+1):
       for k in range(4):
        p=P(t,k/4-.024);q=P(t,(k+1)/4+.01)
-       cover_between(f,p,q,.086,'clay' if f.r.random()>.24 else 'umber',starter=k==0,run=k*.4)
+       cover_between(f,p,q,.086,'fired' if f.r.random()>.24 else 'smoked',starter=k==0,run=k*.4)
    for t in np.linspace(t0+.018,t1-.018,1+max(3,n//2)):
     f.beam('oak',P(t,0)-[0,0,.121],P(t,1)-[0,0,.121],.103,.119,.007)
    f.beam('oak',P(t0,0)-[0,0,.072],P(t1,0)-[0,0,.072],.131,.175,.009)
-   if not fall and l<r:f.beam('clay',P(t0,1),P(t1,1),.218,rounds=12)
+   if not fall and l<r:f.beam('clay' if f.lod else 'fired',P(t0,1),P(t1,1),.218,rounds=12)
    if j==0 or j==len(seq)-2:
     for t in ([0] if j==0 else [])+([1] if j==len(seq)-2 else []):
      f.beam('patina',P(t,0),P(t,1),.204,.24,.007)

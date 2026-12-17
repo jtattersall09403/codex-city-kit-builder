@@ -27,6 +27,10 @@ def prepare():
     (OUT/'sources.json').write_text(json.dumps(files,indent=2))
     for src,dest in [('examples','plans'),('cities/gideon/research','Review'),('viewer/web','atlas')]:
         shutil.copytree(ROOT/src,OUT/dest,dirs_exist_ok=True)
+    # Expose just the linked public images. The archive also holds local measurement logs.
+    for file in (OUT/'Review/Physical').glob('L1-??/*.jpg'):
+        prefix=file.parent.name.replace('-','')
+        shutil.copyfile(file,OUT/'atlas'/(prefix+file.name))
     for asset in SITE.glob('*.json'):
         if asset.name not in ('plan.json','views.json'):shutil.copyfile(asset,OUT/'plans'/asset.name)
     for name in ('plan.json','views.json'):shutil.copyfile(SITE/name,OUT/'survey'/name)

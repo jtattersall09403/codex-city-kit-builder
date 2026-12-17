@@ -88,6 +88,20 @@ class GameWood(unittest.TestCase):
             self.assertGreater(float(np.ptp(heel[:,2])),.80)
             self.assertGreater(np.sum(p[:,2]>-.19),12)
 
+    def test_mixed_source_stock(self):
+        for rotation in (0.,.67):
+            f=Fabric("MixedJoinery",profile="source")
+            for i,wood in enumerate(("drift","oak","cedar")):
+                with f.at(0,i,0,rotation):
+                    f.box(wood,0,0,.992,2.796,.692,.123,.013)
+            self.closed(f)
+        import carpenter
+        for key,method in (("GalleryBay",carpenter.knee),("GalleryBay",carpenter.newel)):
+            f=Fabric(key,profile="source")
+            if method==carpenter.knee:method(f,1.293)
+            else:method(f,1.354,-1.831)
+            self.closed(f)
+
     def test_stock_axes(self):
         r=np.random.default_rng(43)
         for index in range(45):

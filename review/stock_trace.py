@@ -42,11 +42,173 @@ def shape(vertices):
                 contour=hashlib.sha256(shifted.tobytes()).hexdigest()[:24])
 
 
+def reed_section(a):
+    # _reed has appended its closing point before the first side of a loop.
+    # Open runs emit an end cap before any sides.
+    path = a['path']
+    radii = np.atleast_1d(a['r'])
+    return (dict(radii=list(map(mm,radii)),sides=int(a['n']),loop=bool(a['loop'])),
+            mm(sum(math.dist(p,q) for p,q in zip(path,path[1:]))))
+
+
+def kerb_section(a):
+    (x,_,u),(y,_,v) = a['cuts']
+    # Datum lengths run along the carriageway centreline of each stone.
+    return (dict(detail=bool(a['detail'] and not a['f'].lod),
+                 terminal=hasattr(a['f'],'terms'),stations=len(a['rings']),
+                 section=len(a['rings'][0])),mm(y-x-u-v))
+
+
 # Each entry declares one physical operation per helper invocation. Only
 # the outermost declared operation owns geometry. Profiles use construction
 # arguments rather than absolute position or the phase of the weathering.
 # Each callback returns the nominal profile and an optional cutting length.
 RULES = {
+    'footway.flag': (
+        'worn flag','mortar joint','foot and wheel traffic',
+        lambda a: (dict(depth=mm(a['depth']),breadth=mm(a['d']),
+                        track=float(a['track'])),mm(a['w']))),
+    'footway.stone': (
+        'sill step','wall bed','entry',
+        lambda a: (dict(depth=mm(a['d']),height=mm(a['h']),
+                        traffic=bool(a['traffic'])),mm(a['w']))),
+    'footway.shoe': (
+        'rain shoe','flared socket','splash',
+        lambda a: (dict(section='fired elbow'),None)),
+    'tidal.riser': (
+        'tidal nosing','buried heel','wet traffic',
+        lambda a: (dict(depth=mm(a['d']),height=mm(a['h'])),mm(a['w']))),
+    'tidal.tide': (
+        'salt band','accreted shoulder','tidal',
+        lambda a: (dict(height=mm(a['height']),includesColonies=True),mm(a['width']))),
+    'tidal.sleeve': (
+        'pile crust','circumferential seat','tidal',
+        lambda a: (dict(radius=mm(a['radius']),includesColonies=True),None)),
+    'tidal.colony': (
+        'shell colony','embedded foot','tidal',
+        lambda a: (dict(size=mm(a['size'])),None)),
+    'kerbs.cope': (
+        'kerb stone','coped joint','wheel edge',kerb_section),
+    'kerbs.runnel': (
+        'gutter sett','staggered joint','runoff',kerb_section),
+    'roofing._rivet': (
+        'roof rivet','embedded shank','rafter end',
+        lambda a: (dict(radius=mm(a['r'])),None)),
+    'carving.carved_stem': (
+        'carved stroke','buried perimeter','tablet',
+        lambda a: (dict(shape(a['p'][:,:2]),radii=list(map(mm,a['p'][:,2])),
+                        reed=bool(a['reed'])),mm(a['t'][-1]))),
+    'fibre_stock.blade': (
+        'folded leaf','petiole','growth',
+        lambda a: (dict(broad=bool(a['broad']),side=int(a['side']),
+                        stations=len(a['rows']),section=len(a['rows'][0])),mm(a['size']))),
+    'thatching._round_bed': (
+        'rush roof bed','returned soffit','smoke opening',
+        lambda a: (dict(sectors=int(a['count']),section=len(a['p'])),None)),
+    'thatching._bundle': (
+        'reed sheaf','lapped head','roof',
+        lambda a: (dict(width=mm(a['width']*a['scale']),depth=mm(a['depth']),
+                        conical=bool(a['scale']!=1),edge=bool(a['edge'])),
+                   mm(abs(a['front']-a['back'])))),
+    'thatching._reed': (
+        'reed and binding stock','bent run','thatch',reed_section),
+    'thatching.post_binding': (
+        'wound lashing','returned tie','post',
+        lambda a: (dict(radius=mm(a['r']),turns=int(a['n'])),None)),
+    'thatching.purlin': (
+        'thatch purlin','pared shoulder','roof',
+        lambda a: (dict(radius=mm(a['r']),sides=9 if a['f'].lod else int(a['n'])),
+                   mm(math.dist(a['a'],a['b'])))),
+    'carpenter.newel': (
+        'gallery newel','pegged rail seat','external guard',
+        lambda a: (dict(crown=bool(a['crown'])),None)),
+    'carpenter.stock': (
+        'gallery rail','buried end cuts','external guard',
+        lambda a: (shape(a['section']),mm(a['L']))),
+    'carpenter.tracery': (
+        'pierced web','rail infill','external guard',
+        lambda a: (dict(width=mm(a['w']),height=mm(2*a['h']),lobes=3),None)),
+    'carpenter.knee': (
+        'gallery knee','joist to upright','external support',
+        lambda a: (dict(stations=int(a['n'])+1,ribs=not a['f'].lod),None)),
+    'fibre_stock.striped': (
+        'striped awning','sewn hem','street frontage',
+        lambda a: (dict(width=mm(a['width']),strips=int(a['count']),
+                        run=mm(a['wall'][0]-a['bar'][0]),drop=mm(a['wall'][1]-a['bar'][1])),None)),
+    'polish.scroll': (
+        'bent bar','open end seats','hardware',
+        lambda a: (dict(shape(a['P']),width=mm(a['width']),rounds=int(a['rounds'])),
+                   mm(sum(math.dist(p,q) for p,q in zip(a.get('path',a['P']),
+                                                       a.get('path',a['P'])[1:]))))),
+    'twyllbek.wedge': (
+        'radial course','radial bed','weather',
+        lambda a: (dict(radius=mm(a['r']),width=mm(a['t']),height=mm(a['th']),
+                        bevel=0. if a['f'].lod else mm(a['b']),segments=int(a['n'])),
+                   mm(abs(a['stop']-a['start'])*a['r']))),
+    'twyllbek.seam': (
+        'rooted tuft','mortar joint','growth',
+        lambda a: (dict(spread=mm(a['spread'])),mm(a['along']))),
+    'streetcraft.tread': (
+        'worn door step','returned nose','foot traffic',
+        lambda a: (dict(depth=mm(a['back']-a['front']),height=mm(a['z']+.407),
+                        radius=mm(a['radius']),ends=list(map(bool,a['ends']))),mm(a['d']))),
+    'heraldry.panel': (
+        'sign substrate','rolled lip','street frontage',
+        lambda a: (dict(shape(a['profile']),roundel=bool(a['roundel'])),None)),
+    'breach.stone': (
+        'pitched fragment','buried sole','fracture',
+        lambda a: (dict(depth=mm(a['d']),height=mm(a['h']),bite=float(a['bite'])),mm(a['w']))),
+    'weathering.block': (
+        'battered course','exposed corner','weather',
+        lambda a: (dict(depth=mm(a['depth']),height=mm(a['height']),bevel=mm(a['bevel']),
+                        sides=list(map(int,a['front'])),batter=list(map(mm,a['batter'])),
+                        pitch=mm(a['pitch'])),mm(a['width']))),
+    'settled_flags._stone': (
+        'settled flag','pitched lip','foot traffic',
+        lambda a: (dict(depth=mm(a['depth']),projected=a['project'] is not None),mm(a['width']))),
+    'cranelift.lead': (
+        'lifting lead','continuous run','sheave',
+        lambda a: (dict(diameter=mm(a['diameter']),sides=int(a['n']),caps=bool(a['caps'])),
+                   mm(sum(math.dist(p,q) for p,q in zip(a['path'],a['path'][1:]))))),
+    'portcraft.cord': (
+        'rigging line','eye to eye','harbour',
+        lambda a: (dict(diameter=mm(a['d']),sag=mm(a['sag']),sides=int(a['count'])),
+                   mm(sum(math.dist(p[0],q[0]) for p,q in zip(a['rows'],a['rows'][1:]))))),
+    'twyllbek.foliage': (
+        'trailing cluster','rooted leaders','growth',
+        lambda a: (dict(fall=mm(a['fall']),width=mm(a['w']),
+                        leaders=4 if a['f'].lod else 7),None)),
+    'twyllbek.underleaf': (
+        'rosette','rooted cluster','growth',
+        lambda a: (dict(height=mm(a['height']),radius=mm(a['radius']),
+                        blades=5 if a['f'].lod else 11),None)),
+    'twyllbek.brake': (
+        'fern clump','rooted cluster','growth',lambda a: (dict(fronds=6),None)),
+    'carving.banner': (
+        'banner cloth','hanging hem','wind',
+        lambda a: (dict(columns=int(a['nx']),rows=int(a['ny'])),None)),
+    'fittings.hood': (
+        'awning cloth','turned hem','street frontage',
+        lambda a: (dict(strips=11),None)),
+    'fired_stock.vessel': (
+        'open fired sleeve','rolled socket','rainwater and smoke',
+        lambda a: (dict(stations=[[mm(z-a['profile'][0][0]),mm(r)] for z,r in a['profile']],
+                        boreRadius=mm(a['bore'])),mm(a['profile'][-1][0]-a['profile'][0][0]))),
+    'roofing._roll': (
+        'barrel tile','head lap','roof',
+        lambda a: (dict(radius=mm(a['r']),tail=mm(a['end']),starter=bool(a['starter']),
+                        crest=bool(a['crest']),stop=bool(a['terminal'])),mm(a['b']-a['a']))),
+    'roofing._flat': (
+        'flat tile','head lap','roof',
+        lambda a: (dict(width=mm(a['right']-a['left']),starter=bool(a['starter'])),
+                   mm((a['lb']+a['rb'])*.5-a['y']))),
+    'metalstock.cast': (
+        'turned casting','rolled shoulder','hardware',
+        lambda a: (dict(stations=[[mm(z-a['profile'][0][0]),mm(r)] for z,r in a['profile']],
+                        wall=None if a['wall'] is None else mm(a['wall'])),None)),
+    'metalstock.pin': (
+        'through pin','two returned ends','hardware',
+        lambda a: (dict(diameter=mm(a['w'])),mm(math.dist(a['a'],a['b'])))),
     'quarries.pane': (
         'leaded quarry','rebated jamb','window',
         lambda a: (dict(width=mm(a['w']),height=mm(a['h']),depth=mm(a['d']),
@@ -225,7 +387,12 @@ class TracedFabric(Fabric):
         active, rule = None, None
         walk = frame
         while walk:
-            candidate = self._rules.get(symbol(walk))
+            name = symbol(walk)
+            candidate = self._rules.get(name)
+            # Both generators also emit separately countable frame stock.
+            # Only the direct, contiguous cloth faces belong to this panel.
+            if name in ('carving.banner','fittings.hood') and (method!='face' or walk is not frame):
+                candidate = None
             if candidate:
                 active,rule = walk,candidate
             walk = walk.f_back

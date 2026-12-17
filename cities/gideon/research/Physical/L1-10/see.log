@@ -1,0 +1,175 @@
+{
+ "scope": "/workspace/scratch/recheck140/smith",
+ "notes": "Opaque depth sample for named survey cameras, using actual near NIF shapes.\n\n    PYTHONPATH=/path/to/argonia python tools/sse_visibility.py work/Gideon survey/views.json Street West\n    python tools/sse_visibility.py Game92/Shopfloor Game92/Shopfloor/room.json Sales Stair\n\nCamera coordinates are in metres, 70 SE units/m. Positive focal lengths on a\n36 mm horizontal sensor. Omitted terrain, actors, translucency, alpha cutouts,\nfar clipping, shadow passes, and doors beyond the placement manifest. All\nsurfaces are double-sided opaque. A nearest sample demonstrates line of sight\nin this model. No samples cannot prove invisibility, especially for tiny parts.\nNo estimate of actual engine occlusion culling, portals or frame times.\n",
+ "shapeBatches": 22,
+ "cameras": {
+  "Shop": {
+   "camera": [
+    [
+     0,
+     -2.624,
+     1.58
+    ],
+    [
+     0.06,
+     0.81,
+     1.607
+    ],
+    13
+   ],
+   "image": [
+    1920,
+    1080
+   ],
+   "nearMetres": 0.05,
+   "projected": {
+    "shapes": 18,
+    "submittedIfWholeShapeTris": 57670,
+    "stock": {
+     "ARGGidSmithyShop": 57670
+    }
+   },
+   "nearest": {
+    "shapes": 18,
+    "submittedIfWholeShapeTris": 57670,
+    "stock": {
+     "ARGGidSmithyShop": 57670
+    }
+   },
+   "hidden": {
+    "shapes": 0,
+    "submittedIfWholeShapeTris": 0,
+    "stock": {}
+   },
+   "occupiedPixels": 2073600,
+   "projectedTriangles": 28519
+  },
+  "Cold": {
+   "camera": [
+    [
+     -1.623,
+     0.227,
+     1.582
+    ],
+    [
+     2.833,
+     -0.702,
+     1.544
+    ],
+    24
+   ],
+   "image": [
+    1920,
+    1080
+   ],
+   "nearMetres": 0.05,
+   "projected": {
+    "shapes": 14,
+    "submittedIfWholeShapeTris": 53958,
+    "stock": {
+     "ARGGidSmithyShop": 53958
+    }
+   },
+   "nearest": {
+    "shapes": 14,
+    "submittedIfWholeShapeTris": 53958,
+    "stock": {
+     "ARGGidSmithyShop": 53958
+    }
+   },
+   "hidden": {
+    "shapes": 0,
+    "submittedIfWholeShapeTris": 0,
+    "stock": {}
+   },
+   "occupiedPixels": 2073600,
+   "projectedTriangles": 21748
+  },
+  "Hot": {
+   "camera": [
+    [
+     1.071,
+     -1.549,
+     1.624
+    ],
+    [
+     -3.058,
+     -0.367,
+     1.651
+    ],
+    25
+   ],
+   "image": [
+    1920,
+    1080
+   ],
+   "nearMetres": 0.05,
+   "projected": {
+    "shapes": 17,
+    "submittedIfWholeShapeTris": 54518,
+    "stock": {
+     "ARGGidSmithyShop": 54518
+    }
+   },
+   "nearest": {
+    "shapes": 17,
+    "submittedIfWholeShapeTris": 54518,
+    "stock": {
+     "ARGGidSmithyShop": 54518
+    }
+   },
+   "hidden": {
+    "shapes": 0,
+    "submittedIfWholeShapeTris": 0,
+    "stock": {}
+   },
+   "occupiedPixels": 2073600,
+   "projectedTriangles": 14043
+  },
+  "Service": {
+   "camera": [
+    [
+     0.511,
+     1.45,
+     1.6
+    ],
+    [
+     -0.224,
+     -2.2,
+     1.453
+    ],
+    19
+   ],
+   "image": [
+    1920,
+    1080
+   ],
+   "nearMetres": 0.05,
+   "projected": {
+    "shapes": 22,
+    "submittedIfWholeShapeTris": 60350,
+    "stock": {
+     "ARGGidSmithyShop": 57670,
+     "ARGGidLeaf": 2680
+    }
+   },
+   "nearest": {
+    "shapes": 21,
+    "submittedIfWholeShapeTris": 60310,
+    "stock": {
+     "ARGGidSmithyShop": 57670,
+     "ARGGidLeaf": 2640
+    }
+   },
+   "hidden": {
+    "shapes": 1,
+    "submittedIfWholeShapeTris": 40,
+    "stock": {
+     "ARGGidLeaf": 40
+    }
+   },
+   "occupiedPixels": 2073600,
+   "projectedTriangles": 14598
+  }
+ }
+}

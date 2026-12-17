@@ -47,7 +47,7 @@ def shaft(f,rows,m='oak',shift=None):
    for z,d,c in rows[1:-1]:
     t=(z-a[0])/(b[0]-a[0])
     errors.append(max(abs(d-a[1]-t*(b[1]-a[1])),abs(c-a[2]-t*(b[2]-a[2]))))
-   if max(errors)<.006:return [a,b]
+   if max(errors)<(.0015 if a[0]>=1.11 else .006):return [a,b]
    i=1+errors.index(max(errors))
    return reduce(rows[:i+1])[:-1]+reduce(rows[i:])
   rows=reduce(rows)
@@ -55,7 +55,10 @@ def shaft(f,rows,m='oak',shift=None):
  def split(r,i):
   a,b=r[i-1],r[i]
   tol=.028 if r[0][2]>=1.239 or r[0][2] in (1.136,1.155,1.161) else .049 if r[0][2]>1.13 else .068
-  n=1 if f.lod or lean else max(1,ceil(math.dist(a,b)/tol))
+  if lean:
+   # Carry the weathered lip along the long faces of the crown.
+   tol=.051 if r[0][2]>=1.239 or r[0][2] in (1.136,1.155,1.161) else .184 if r[0][2]>1.13 else .27
+  n=1 if f.lod else max(1,ceil(math.dist(a,b)/tol))
   return [tool(p) for p in sample(a,b,n)]
  for a,b in zip(rings,rings[1:]):
   for i in range(8):
@@ -82,6 +85,22 @@ def newel(f,x,y,crown=True):
    if j in [0,2] and not crown:continue
    with f.at(a=j*pi/2):
     for z in [.376,.852]:
+     if getattr(f,'profile','source')=='game':
+      # Drive one peg through the cheek. Give the protruding shoulder
+      # its own cut instead of overlaying an entire second boxed slab.
+      shift=(f.r.random(),f.r.random())
+      prior=None
+      for d,w,h in ((.0915,.0155,.0165),(.1165,.0155,.0165),(.118,.0135,.0145)):
+       ring=[(.029+i*w,-d,z+j*h) for i,j in ((-1,-1),(1,-1),(1,1),(-1,1))]
+       if prior is not None:
+        for i,p in enumerate(ring):
+         q=[prior[i-1],prior[i],p,ring[i-1]]
+         f.face('oak',q,shift,[(a if i%2 else c,-b)for a,b,c in q])
+       if d!=.1165:
+        face=ring if prior is not None else ring[::-1]
+        f.face('endgrain',face,(.5,.5),[(a-.029,c-z)for a,b,c in face])
+       prior=ring
+      continue
      f.box('oak',.029,-.104,z,.031,.025,.033)
      f.box('endgrain',.029,-.117,z,.027,.002,.029)
 def stock(f,m,L,section):

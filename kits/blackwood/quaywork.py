@@ -1,4 +1,5 @@
 """Western quay and lodge dressings. Metres. Front is -Y, sea wall datum is coping."""
+from metalstock import cast, pin
 from polish import stud
 from fabric import *
 from fittings import dockbay
@@ -57,8 +58,8 @@ def warp_eye(f):
  f.box('iron',0,-.011,0,.312,.054,.141,.011)
  for x in (-.116,.116):
   stud(f,'bronze',(x,-.022,0),(x,-.061,0),.05,rounds=8)
- for z in (.062,-.062):f.beam('iron',(0,.065,z),(0,-.157,z),.041,rounds=8)
- f.beam('iron',(0,-.151,.073),(0,-.151,-.071),.047,rounds=8)
+ for z in (.062,-.062):pin(f,'iron',(0,.065,z),(0,-.157,z),.041,rounds=8)
+ pin(f,'iron',(0,-.151,.073),(0,-.151,-.071),.047,rounds=8)
  # The inside crown bears against the bar. Forge weld on the lower cheek.
  n,m=(10,5) if f.lod else (36,9)
  rings=[]
@@ -81,7 +82,7 @@ def wear_sill(f):
   f.box('iron',x,-.011,.175,.069,.336,.023,.006)
   for y in (-.177,.149):f.box('iron',x,y,.068,.063,.021,.219,.005)
   if not f.lod:
-   for y in (-.112,.079):f.turn('bronze',x,y,[(.178,.018),(.191,.019),(.197,.012)],7)
+   for y in (-.112,.079):cast(f,'bronze',x,y,[(.178,.018),(.191,.019),(.197,.012)],7)
 
 def sister(f):
  # Outside brace fitted to the pile face, interrupted and eased around the railing.
@@ -90,10 +91,10 @@ def sister(f):
  f.beam('oak',(0,-.169,-1.294),(.807,.232,-.207),.128,.135,.009)
  for z in (-1.435,-.661,.359):
   f.box('iron',0,-.235,z,.203,.036,.123,.008)
-  f.beam('iron',(0,-.264,z),(0,.193,z),.062,rounds=9)
+  pin(f,'iron',(0,-.264,z),(0,.193,z),.062,rounds=9)
   if not f.lod:
-   f.beam('bronze',(0,.151,z),(0,.195,z),.097,rounds=9)
-   f.beam('bronze',(0,-.251,z),(0,-.279,z),.083,rounds=9)
+   pin(f,'bronze',(0,.151,z),(0,.195,z),.097,rounds=9)
+   pin(f,'bronze',(0,-.251,z),(0,-.279,z),.083,rounds=9)
  if f.lod:return
  # Twisted cord bears around both timber profiles, with tucked ends and crossing lock.
  for i in range(3):

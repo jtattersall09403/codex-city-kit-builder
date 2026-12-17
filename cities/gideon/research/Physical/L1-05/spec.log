@@ -1,0 +1,4 @@
+patch mats Counter({np.str_('endgrain'): 126})
+mean normal [0.03684793 0.04755226 0.99814177]
+power 0.32 mean linear 0.3812692 spec contribution 0.30580205
+power 0.0 mean linear 0.07546713 spec contribution 0.0

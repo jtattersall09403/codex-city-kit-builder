@@ -4,6 +4,8 @@ Default mode writes the full clean construction kit with the v1 protocol.
 SOILING=1 writes only requested placement variants. Use --estimate first
 for a metadata-only forecast or --estimate-indexed to measure vertex sharing.
 Neither estimate writes meshes. Set SOIL_PLAN to select a recipe.
+SOIL_STRENGTH is optional for SOILING=1, from 0 (clean) through 2.
+The 1x names and readback schema remain the same when unset or one.
 """
 import csv,io,json,math,hashlib,struct,subprocess,sys,os,re
 from collections import Counter
@@ -39,9 +41,14 @@ def soil_recipe():
   raise FileNotFoundError('Set SOIL_PLAN to an existing soil recipe')
  return soiling
 
+def soil_strength():
+ if 'SOIL_STRENGTH' not in os.environ:return 1.
+ import soiling
+ return soiling.strength()
+
 def vertex_rgb(key,material,rows,preset):
  soiling=soil_recipe()
- rgb=soiling.rgb(material,rows[:,:3],rows[:,3:6],local_bounds(key),preset,key=key)
+ rgb=soiling.rgb(material,rows[:,:3],rows[:,3:6],local_bounds(key),preset,soil_strength(),key=key)
  if (rgb.shape!=(len(rows),3) or not np.isfinite(rgb).all()
      or np.any(rgb<0) or np.any(rgb>1)):
   raise ValueError(('Invalid linear vertex colour',key,material,preset))
@@ -54,6 +61,7 @@ def surface_header(stream,key):
  stream.write(label)
  stream.write(struct.pack('<ff',*finish.game(key)))
 def bake(key,scale,distant,preset="clean"):
+ if preset!='clean' and soil_strength()==0:preset='clean'
  info=model_data()['pieces'][key];groups=info[str(distant)]
  if preset!='clean':
   from consolidate import require_local_frame
@@ -116,12 +124,19 @@ def bake(key,scale,distant,preset="clean"):
  return [target,len(parts),sum(len(v) for _,v,_,_ in parts),sum(len(t)//3 for _,_,t,_ in parts),len(c.tris),minuv,len(raw)]
 def slug(k,s,preset='clean'):
  if not re.fullmatch('[A-Za-z0-9_-]+',preset):raise ValueError(('Invalid preset',preset))
+ if preset!='clean':
+  # Reserve the final token to avoid an authored preset aliasing a strength.
+  if re.search(r'__g[0-9a-f]{16}$',preset,re.I):raise ValueError('Reserved soil preset suffix')
+  strength=soil_strength()
+  if strength==0:preset='clean'
+  elif strength!=1:preset+='__g'+struct.pack('>d',strength).hex()
  return 'ARGGid'+k+('' if np.all(s==1) else '_'+hashlib.sha1(np.asarray(s,'<f8').tobytes()).hexdigest()[:9])+('' if preset=='clean' else '_soil_'+preset)
 def plan(soiled=False,*,model=None):
  if model is None:model=model_data()
  # roomset symlinks the prepared room atlas into a separate export folder.
  room=None
- if soiled:
+ painted=soiled and soil_strength()>0
+ if painted:
   from consolidate import require_local_frame
   for key,*_ in model['layout']:
    if key not in reservations.NO_MESH:require_local_frame(key,model['pieces'][key])
@@ -144,7 +159,7 @@ def plan(soiled=False,*,model=None):
   factor=1.
   if sx==sy==sz:factor=sx;s=np.ones(3)
   elif key in ['Creeper','Ivy'] and sx==sy:factor=sx;s=np.array([1,1,round(sz/sx,2)])
-  preset=soiling.resolve(section,key,room) if soiled else 'clean'
+  preset=soiling.resolve(section,key,room) if painted else 'clean'
   name=add(key,s,preset)
   refs.append(dict(mesh=name,type='DOOR' if key in reservations.DOORS else 'STAT',slot=reservations.DOORS.get(key),position=[x*70,y*70,z*70],yaw=-a,scale=factor,section=section))
  if not soiled:
@@ -196,11 +211,13 @@ def run(*,estimate_only=False,indexed=False):
  if estimate_only or indexed:return
  reservations.write(model_data())
  with open('Review/readback.csv','w') as stream:
-  w=csv.writer(stream);w.writerow(['mesh','shapes','vertices','tris','collisionTris','minHalfUVArea2','bytes'])
+  strength=soil_strength() if soiled else 1.
+  report=strength!=1
+  w=csv.writer(stream);w.writerow(['mesh','shapes','vertices','tris','collisionTris','minHalfUVArea2','bytes']+(['soilStrength'] if report else []))
   for k,s,preset in variants.values():
    for l in [0,1]:
     r=bake(k,s,l,preset)
-    if r:w.writerow(r)
+    if r:w.writerow(r+([0. if preset=='clean' else strength] if report else []))
    stream.flush()
  Path('survey/placements.json').write_text(json.dumps(refs,separators=(',',':')))
  print(len(refs),'refs',len(variants),'statics before LOD')

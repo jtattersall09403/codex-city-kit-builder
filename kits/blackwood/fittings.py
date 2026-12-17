@@ -1,4 +1,5 @@
 """Local wall and pavement sockets. All lengths in metres. -Y faces the public approach."""
+from metalstock import cast, pin, strap
 from polish import stud
 from fabric import *
 from estuary import binding
@@ -64,7 +65,7 @@ def links(f,x,material='iron'):
   f.box(material,x,0,.369,.046,.074,.038,.004)
   f.box('iron',x,0,.577,.042,.056,.025,.004)
   with f.at(x,0,.604,axes=np.array([[0,0,1],[1,0,0],[0,1,0]])):
-   f.turn('iron',0,0,[(-.024,.042),(-.020,.047),(-.013,.046),(.017,.046),(.023,.042)],10)
+   cast(f,'iron',0,0,[(-.024,.042),(-.020,.047),(-.013,.046),(.017,.046),(.023,.042)],10)
 
 def swaged_bar(f):
  """Taper a forged square bar with unequal arrises, rolled at the socket."""
@@ -99,16 +100,16 @@ def blade_arm(f):
    x=s*(.099+.004*s*z/.021)
    f.socket('through-bolt',x,0,z)
    if not f.lod:
-    f.beam('iron',(x,-.021,z),(x,-.029,z),.041,rounds=9)
+    pin(f,'iron',(x,-.021,z),(x,-.029,z),.041,rounds=9)
     stud(f,'bronze',(x,-.027,z),(x,-.039,z),.027,rounds=7)
  # One tapered forged cantilever with collars at the wall and the tip.
  # Hold the board rings at their original stations.
  axes=np.array([[1,0,0],[0,0,-1],[0,1,0]])
  with f.at(axes=axes):
   swaged_bar(f)
-  f.turn('bronze',0,0,[(1.074,.029),(1.079,.046),(1.09,.048),(1.102,.044),(1.137,.044),(1.146,.05),(1.157,.047),(1.166,.031),(1.182,.012)],12)
+  cast(f,'bronze',0,0,[(1.074,.029),(1.079,.046),(1.09,.048),(1.102,.044),(1.137,.044),(1.146,.05),(1.157,.047),(1.166,.031),(1.182,.012)],12)
   if not f.lod:
-   f.turn('bronze',0,0,[(.063,.051),(.067,.055),(.084,.054),(.091,.05)],12)
+   cast(f,'bronze',0,0,[(.063,.051),(.067,.055),(.084,.054),(.091,.05)],12)
  if f.lod:return
  # A returned iron scroll is welded into the underside. Keep curls clear
  # of the first ring and the head of the blade.
@@ -147,12 +148,13 @@ def hood(f):
    for s in [1,-1]:f.face(m,pts[::s])
 def chute(f):
  f.socket('base',0,0,0);f.socket('top',0,0,3.4)
+ from fired_stock import stack
+ stack(f,0,-.195,0)
  for i in range(5):
   z=.68*i
-  f.turn('clay',0,-.195,[(z,.094),(z+.55,.117),(z+.572,.133),(z+.622,.133),(z+.633,.118),(z+.68,.118)],10)
   if i in (0,2,4):
-   f.box('iron',0,-.079,z+.132,.284,.174,.093,.011)
-   f.turn('iron',0,-.195,[(z+.086,.123),(z+.171,.123)],10)
+   f.box('iron',0,-.05,z+.132,.284,.116,.093,.011)
+   cast(f,'iron',0,-.195,[(z+.086,.123),(z+.171,.123)],10,wall=.032)
    if not f.lod:plume(f,0,-.308,z+.231,.173,.231,'patina')
 def grate(f):
  B=f.box
@@ -308,14 +310,14 @@ def wicket(f,*,half,top,bottom,opening,left=0.,right=0.,pitch=.164):
   N=ceil(w/pitch)
   # Tenoned rail into the two timber posts. At a raised sill a taller side
   # member closes the outer cheek of the opening, leaving the till clear.
-  f.box('iron',x,0,z+.019,w+.029,.053,.038,.006)
-  f.box('iron',s*a,0,z+H/2,.038,.042,H,.005)
+  strap(f,'iron',x,0,z+.019,w+.029,.053,.038,.006)
+  strap(f,'iron',s*a,0,z+H/2,.038,.042,H,.005)
   if rise<.002:f.box('bronze',s*a,0,z+.06,.063,.07,.103,.005)
   if f.lod:continue
   from polish import band
   for i in range(N):
    X=s*(a+i*w/N)
-   if i:f.box('iron',X,0,z+H*.5,.021,.025,H,.004)
+   if i:strap(f,'iron',X,0,z+H*.5,.021,.025,H,.004)
    for h in (z+.057,top-.047):
     band(f,'bronze',X,0,h,.046,.045,.025,.004)
    # Each bar is paired with its neighbour by a hot-bent split arch.
@@ -324,6 +326,6 @@ def wicket(f,*,half,top,bottom,opening,left=0.,right=0.,pitch=.164):
     q=side*w/(2*N)
     bend(f,'iron',[(X+q,0,z+.066),(X+q,0,z+.168),(X,0,z+.215),(X,0,z+.268)],.013)
    f.box('bronze',X,0,z+.264,.032,.029,.059,.009)
-  f.box('iron',x,0,top-.13,w+.027,.03,.027,.004)
+  strap(f,'iron',x,0,top-.13,w+.027,.03,.027,.004)
   band(f,'bronze',s*a,0,top-.134,.065,.052,.069,.009)
  return (-opening/2,opening/2,bottom,top)

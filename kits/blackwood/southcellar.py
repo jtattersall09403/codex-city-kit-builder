@@ -341,7 +341,7 @@ def niche(f,motif=None):
     if motif!='watch-akatosh':raise ValueError('Unknown niche motif')
     f.socket('akatosh-recess',.391,.528,.849)
     from votive import mount,watch
-    mount(f,watch,'freestone',base=.276,depth=.00122,ground='basalt')
+    mount(f,watch,'freestone',base=.276,depth=.00122,ground='basalt',metric=True)
 
 def inner(f,motif=None):
     B=f.box

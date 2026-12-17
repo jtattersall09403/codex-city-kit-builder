@@ -62,11 +62,13 @@ def hacked_arms(f):
      if field.contains(sh.Point(u,z)):
       quarry.append((u,-.809+cut*t+rng.uniform(-.005,.007),z))
   pts=np.array(quarry)
-  for tri in Delaunay(pts[:,[0,2]]).simplices:
-   face=pts[tri]
-   uv=face[:,[0,2]]
-   if abs(np.linalg.det(uv[1:]-uv[0]))>1e-9:
-    f.face('worn',face,uv=uv)
+  from relief_chart import relief_chart
+  faces=Delaunay(pts[:,[0,2]]).simplices
+  flat=pts[:,[0,2]][faces]
+  faces=faces[abs(np.linalg.det(flat[:,1:]-flat[:,:1]))>1e-9]
+  uv=relief_chart(pts,faces)
+  for tri in faces:
+   f.face('worn',pts[tri],uv=uv[tri])
  f.socket('hacked-arms',0,-.823,z0)
 
 

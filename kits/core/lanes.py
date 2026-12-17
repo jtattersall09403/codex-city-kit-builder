@@ -89,7 +89,7 @@ def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,ap
      record('basalt',np.array([p,q,q-[0,0,.377],p-[0,0,.377]]))
      if not band and np.linalg.norm(q-p)>.177 and (cut.is_empty or cut.distance(sh.Point((a+b)/2))>.32):
       last=pts[(j-1)%(len(pts)-1)];nxt=pts[(j+2)%(len(pts)-1)]
-      kerbs[key((p+q)/2)].append((p,q,coping.mitre(a-last,b-a),-coping.mitre(b-a,nxt-b)))
+      kerbs[key((p+q)/2)].append((p,q,coping.corner(a-last,b-a),coping.corner(b-a,nxt-b,-1)))
  for (i,j),faces in pieces.items():
   o=np.r_[np.array(origin)+np.array([i+.5,j+.5])*chunk,0]
   name='Lane'+('W' if i<0 else 'E')+str(abs(i))+('S' if j<0 else 'N')+str(abs(j))
@@ -110,6 +110,7 @@ def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,ap
     v=q-p;axis=unit(v);left=unit(np.cross([0,0,1],axis));normal=np.cross(axis,left)
     with f.at(*((p+q)/2-o),axes=np.stack([axis,left,normal],axis=1)):
      f.hit(0,-.597,-.051,np.linalg.norm(v)+.013,1.312,.293)
+     coping.bedding(f,p,q,np.linalg.norm(v),start,end)
      coping.fit(f,p,q,np.linalg.norm(v),detailed(*p[:2]),start,end)
   lib[name]=build
   put(name,*o,0,'Street surfaces')

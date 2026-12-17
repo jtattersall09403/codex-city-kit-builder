@@ -2,6 +2,7 @@
 Wall-line half spans W,D. Ridge measured in the long direction, centered.
 Plates carry hips and jack rafters. Truss straps take the ends of the ties.
 """
+from metalstock import strap
 from math import ceil,sin,cos,pi,hypot
 import numpy as np
 
@@ -83,8 +84,8 @@ def suspended(f,W,D,*,plate=3.30,rise=None,ridge=None,flue=None):
    spar((s*.053,y,level+.209),(x,y,soffit(x,y)-.176),.174,.193)
   if f.lod:continue
   for x in (0.,-W+.522,W-.522):
-   B('iron',x,y,level-.159,.124,.318,.042,.007)
+   strap(f,'iron',x,y,level-.159,.124,.318,.042,.007,face=-3)
    for s in (-1,1):
-    B('iron',x,y+.147*s,level+.014,.124,.027,.357,.006)
+    strap(f,'iron',x,y+.147*s,level+.014,.124,.027,.357,.006,face=2*s)
     for dz in (-.064,.081):
-     B('bronze',x,y+s*.171,level+dz,.048,.024,.047,.009)
+     strap(f,'bronze',x,y+s*.171,level+dz,.048,.024,.047,.009,collar=True)

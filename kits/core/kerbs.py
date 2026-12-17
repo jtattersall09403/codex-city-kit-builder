@@ -92,6 +92,16 @@ def cope(f,cuts,rng,mat,detail):
             edge=[(back,-.02),(back,z),(y-w,h),(y,h-.035),(y+.014,-.02)]
             chart=[0,.083,.315,.357,.47]
         rings.append([(at(cuts,u,t),u,v)for u,v in edge])
+    if detail and getattr(f,'profile','source')=='game':
+        # Preserve the authored end cuts. Carry the deepest wheel scar
+        # through the joint and spend a second station only on long crowns.
+        peak=max(range(1,stations),key=lambda j:rings[j][4][2]-rings[j][6][2])
+        keep={0,peak,stations}
+        if length>.56:
+            keep.add((peak+stations)//2 if peak*2<stations else peak//2)
+        columns=(0,1,2,4,5,7)
+        rings=[[rings[j][k] for k in columns] for j in sorted(keep)]
+        chart=[chart[k] for k in columns]
     _sweep(f,mat,rings,grain,chart)
 
 def runnel(f,cuts,rng,detail):
@@ -121,11 +131,95 @@ def runnel(f,cuts,rng,detail):
         if not detail:
             del edge[2],chart[2]
         rings.append([(at(cuts,y,t),y,h) for y,h in edge])
+    if detail:
+        # A sharply tapered mitre can move the short bevel backwards
+        # when its two transverse lip cuts vary. Keep every terminal cut
+        # and interpolate the width of only the affected bevel.
+        for edge,inside in ((0,1),(-1,-2)):
+            if any((a[0]-b[0])*(-1 if edge==0 else 1)<.001
+                   for a,b in zip(rings[edge],rings[inside])):
+                t=stations[inside]
+                rings[inside]=[(at(cuts,y,t),y,h) for (_,y,_),(_,_,h)
+                               in zip(rings[edge],rings[inside])]
+    if getattr(f,'profile','source')=='game':
+        # Use the buried first shoulder as the first lip, retain trough
+        # and cart-side bevel, keep all joint stations.
+        if detail:
+            rings=[r[:2]+r[3:] for r in rings]
+            del chart[2]
     _sweep(f,'basalt',rings,(rng.random(),rng.random()),chart)
+
+def corner(before,after,side=1):
+    """Remember the tangent only where the regular mitre would cross a short return."""
+    safe=side*mitre(before,after)
+    x,y=before[:2];u,v=after[:2]
+    if min(hypot(x,y),hypot(u,v))<.177:return safe
+    exact=side*(x*v-y*u)/max(1.e-8,hypot(x,y)*hypot(u,v)+x*u+y*v)
+    return (safe,exact) if abs(exact-safe)>.001 else safe
+
+
+class Return:
+    """A splayed terminal. Taper both shoulders to the common bisector.
+    Project end cuts horizontally even on a different grade to either side.
+    The ordinary saw cuts within the course keep identical relative advances.
+    """
+    def __init__(self,f,a,b,length,rise):
+        self.host=f
+        self.lod=f.lod
+        self.profile=getattr(f,'profile','source')
+        self.half=length*.5
+        self.st=rise/length
+        self.ct=max(0.,1-self.st**2)**.5
+        self.terms=[v if isinstance(v,tuple) else (v,None) for v in (a,b)]
+
+    def point(self,p):
+        x,y,z=p
+        result=[]
+        for sign,(safe,tan) in zip((-1,1),self.terms):
+            end=sign*self.half
+            if tan is None:
+                result.append((end+safe*y,y,z))
+                continue
+            # Narrow the heel before projecting it. A longer backing wedge
+            # would reach beyond the next internal cut on acute turns.
+            width=y*min(1.,.58*self.half/(.397*abs(tan)))
+            along=tan*width
+            result.append((end+self.ct*along+self.st*z,width,self.ct*z-self.st*along))
+        t=(x+self.half-self.terms[0][0]*y)/(2*self.half+(self.terms[1][0]-self.terms[0][0])*y)
+        return [a+(b-a)*t for a,b in zip(*result)]
+
+    def face(self,material,points,*args,**kwargs):
+        self.host.face(material,[self.point(p) for p in points],*args,**kwargs)
+
+
+def bedding(f,p,q,length,start,end):
+    """Mortar under two adjacent slabs. Omit for a freestanding stone kerb."""
+    if f.lod:return
+    seed=','.join(f'{x:.4f}' for x in (*p,*q))
+    start,end=[v[0] if isinstance(v,tuple) else v for v in (start,end)]
+    # The raised walk and road slabs have independent edge sampling.
+    # At an open lime joint the two worn edges may retreat by millimetres.
+    # Carry the kerb bed beneath both surfaces with short buried returns
+    # into neighbouring mitres. This is entirely below the walk support.
+    # Leave these returns square under splayed tops. A clipped mitre
+    # would open the inset shoulder again right at the course end.
+    half=length*.5+.014
+    width=.431 if abs(start)>.36 or abs(end)>.36 else .031
+    # Under a pitched return either shoulder can fall clear of a square
+    # footing. Restrict the bedding to the joint between the two slabs.
+    heel=-.296
+    if abs(q[2]-p[2])>.014*length:
+        heel,width=-.016,.016
+    base=[(-half,heel),(half,heel),(half,width),(-half,width)]
+    surface=-random.Random(seed+'/bed').uniform(.011,.017)
+    f.loft('basalt',[[(*pt,z) for pt in base] for z in (-.047,surface)],wrap=False)
 
 def fit(f,p,q,length,detail,start=0.,end=0.):
     # Separate local streams for pattern and manufacture. Changing a chip,
     # the chunk origin or the LOD must not shift the next joint.
+    if isinstance(start,tuple) or isinstance(end,tuple):
+        f=Return(f,start,end,length,q[2]-p[2])
+        start,end=[v for v,_ in f.terms]
     seed=','.join(f'{x:.4f}' for x in (*p,*q))
     rng=random.Random(seed)
     n=max(1,round(length/rng.uniform(.55,.81)))

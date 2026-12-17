@@ -2,6 +2,7 @@
 centre, at the top of the lower floor. Front is -Y. Keep the leaf separate.
 """
 from polish import stud
+from metalstock import square
 from fabric import *
 from functools import partial
 
@@ -44,7 +45,7 @@ def bay(f,kind,material):
     for j in (0,1,2):
      for i in (-1.5,-.5,.5,1.5):
       for k in (-1,1):
-       f.beam('iron',(i*.29-.141,.214,b+(j+.5)*.48-k*.233),
+       square(f,'iron',(i*.29-.141,.214,b+(j+.5)*.48-k*.233),
              (i*.29+.141,.214,b+(j+.5)*.48+k*.233),.01)
  # Horizontal binding course. Leave a break at the entrance.
  for s in (-1,1):

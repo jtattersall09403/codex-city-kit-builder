@@ -39,7 +39,11 @@ def facing(f,column):
         face=np.array([a,b,[b[0],-.056,b[2]],[a[0],-.056,a[2]]])
         t=face[:,[0,2]]
         e=t[1]-t[0]
-        t[2:]+=np.array([-e[1],e[0]])*.008/np.linalg.norm(e)
+        # Roll just the return out by its true depth. Preserve the registered
+        # front edge, both motif columns, and the inset around each atlas tile.
+        depth=np.abs(face[2:,1]-face[1::-1,1])
+        t[2:]+=depth[:,None]*np.array([-e[1],e[0]])/np.linalg.norm(e)
+        if np.any(abs(t[2:])>=HALF):raise ValueError("Return exceeds its paint cell")
         f.face(MATERIAL,face,uv=(t/(2*HALF)+.5+[column,1-row])*.5)
 
 def mask(region,n):

@@ -143,11 +143,15 @@ class Fabric:
     voussoir(self,m,x,y,z,r,v,depth,a,b,rise)
  def pack(self,meta,*,detail="site",seal=False):
   out=self.raw.copy()
+  tiles=defaultdict(list)
+  pavers=getattr(self,'paver_faces',None)
   for mat,faces in self.faces.items():
    groups=defaultdict(list)
-   for p,q,s in faces:groups[len(p)].append((p,q,s))
+   for p,q,s in faces:
+    kind=1+int(id(p) in self.paver_crowns) if pavers and id(p) in pavers else 0
+    groups[len(p),kind].append((p,q,s))
    parts=[]
-   for size,rows in groups.items():
+   for (size,kind),rows in groups.items():
     p,q,sh=map(np.array,zip(*rows))
     tri=np.array([[0,i-1,i] for i in range(2,size)])
     p=p[:,tri].reshape(-1,3,3);q=q[:,tri].reshape(-1,3,3)
@@ -164,10 +168,17 @@ class Fabric:
     uv=q@np.stack([U,V],axis=2)/meta[mat][0]+sh[:,None,:]
     if self.key.startswith("Lane") and mat in ("wash","setts"):uv=q[:,:,:2]/meta[mat][0]
     if mat in ("brocade","signpaint"):uv=q[:,:,:2]
-    parts.append(np.concatenate((p,np.repeat(N[:,None,:],3,axis=1),uv),2).reshape(-1,8))
-   out[mat]=np.concatenate(parts).astype('<f4')
+    block=np.concatenate((p,np.repeat(N[:,None,:],3,axis=1),uv),2).reshape(-1,8)
+    if kind:tiles[mat].append((kind==2,block.astype('<f4')))
+    else:parts.append(block)
+   if parts:out[mat]=np.concatenate(parts).astype('<f4')
   from relief import form
-  form(self.key,self.lod,out,detail,meta=meta,origin=getattr(self,'surface_origin',None),seal=seal,profile=self.profile)
+  form(self.key,self.lod,out,detail,meta=meta,origin=getattr(self,'surface_origin',None),seal=seal,profile=self.profile,guides=getattr(self,"normal_guides",()))
+  if tiles:
+   from pavers import finish_tiles
+   finish_tiles(self,tiles,meta)
+   for mat,pairs in tiles.items():
+    out[mat]=np.concatenate(([out[mat]] if mat in out else [])+[v for _,v in pairs])
   # Reduce only complete triangles buried inside independent closed stock.
   # Doors, scenery and moving objects stay separate at every scale.
   self.reduction={}

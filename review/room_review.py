@@ -132,6 +132,9 @@ def classify(record,room,pose,geometry,looks):
         if field in log and log[field]!=room[field]:return 'stale','Room lighting changed'
     if not (log.get('revision') and entry.get('pose') and entry.get('sha256') and log.get('look') and 'lights' in log and 'exposure' in log):
         return 'unverified','Original pose, checksum or lighting and material inputs incomplete'
+    try:amount=dependencies.soil_strength(log)
+    except ValueError:return 'unverified','Invalid soil strength'
+    if amount!=1:return 'unverified','Nondefault soil requires a camera receipt'
     force=(log.get('soil') or {}).get('force') or ''
     mode=(log['clay'],log['raw'],force)
     if mode not in looks:looks[mode]=look(ROOMS/room['shell'],room,*mode[:2],force=force)

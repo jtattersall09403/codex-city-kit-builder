@@ -13,12 +13,12 @@ def tiles(f,corners):
  n=1 if f.lod else max(4,round((math.dist(p,a)+math.dist(q,b))/.779))
  for j in range(n):
   t=j/n;u=1. if j==n-1 else (j+1.074)/n
-  f.loft('clay',[[P(s,r,z+(.038 if r==u else 0)) for s,r in [(0,u),(1,u),(1,t),(0,t)]] for z in [-.089,.0]])
+  f.loft('clay' if f.lod else 'fired',[[P(s,r,z+(.038 if r==u else 0)) for s,r in [(0,u),(1,u),(1,t),(0,t)]] for z in [-.089,.0]])
   if f.lod:continue
   for k in range(11):
    s=(k+.5)/11;w=f.r.uniform(.058,.078)
    # Broken rhythm of overlapping clay barrels, open mouths at the eaves.
-   m='umber' if f.r.random()<.34 else 'clay'
+   m='smoked' if f.r.random()<.34 else 'fired'
    first=j==n-1
    lip=P(s,u+(f.r.uniform(.001,.012) if first else 0),.031)
    head=P(s,t-.003,.009)
@@ -32,7 +32,7 @@ def canopy(f,peak=4.94,eave=3.51):
  p,q,a,b=[line(r,h,s) for r,h in [(13.324,peak),(17.03,eave)] for s in (-1,1)]
  tiles(f,[p,q,a,b])
  f.beam('patina',p+[0,0,.075],q+[0,0,.075],.17,.283,.016)
- f.beam('clay',p+[0,0,.083],a+[0,0,.095],.18,rounds=9)
+ f.beam('clay' if f.lod else 'fired',p+[0,0,.083],a+[0,0,.095],.18,rounds=9)
  f.socket('back',0,p[1],peak)
  f.socket('front',0,a[1],eave)
 def stall(f,throat=False,work=None):

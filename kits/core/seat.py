@@ -1,8 +1,8 @@
 """Seat cross-cuts on displaced stock before same-piece burial.
 
-Only for static interior operators with separate endgrain and matching side
-pitch. Positions are exact before relief. UVs, side geometry, split normals
-on the stock and factory collision never depend on the new cap positions.
+Separate endgrain shares metric stations with its stock. UVs and collision
+are fixed. The game and explicitly fitted streams preserve side geometry.
+Only an unfitted source cut can ease both sides at an unsafe weld.
 """
 import numpy as np
 
@@ -12,7 +12,7 @@ def capture(unique,ids,rows):
  once[ids.ravel()]=np.arange(len(rows),dtype=np.int32)
  return unique.astype(np.float32),rows[once,:3]
 
-def reseat(mesh,source):
+def reseat(mesh,source,*,support=None):
  from tooling import identify,smooth
  if 'endgrain' not in source or len(source)==1:return
  cap=mesh['endgrain']
@@ -40,6 +40,28 @@ def reseat(mesh,source):
   dots=(N*old).sum(1)
   invalid=dots<.74
   if not invalid.any():break
+  if support and not j and not conflict.any():
+   # Both cuts met exactly before relief. A refusal on a thin cheek
+   # must ease back at the same vertex on both cuts. Apply the normal
+   # limit to the joint once, preserving triangles, UVs and stock order.
+   from tooling import displace
+   names=['endgrain',*support]
+   prior=np.concatenate([before]+[source[m][0][support[m]] for m in support])
+   joint=np.concatenate([mesh[m] for m in names])
+   joint[:n,:3]=q
+   delta=joint[:,:3].astype(float)-prior
+   joint[:,:3]=prior
+   displace(joint,delta,identify(prior)[1])
+   pos=0
+   for m in names:
+    v=mesh[m]
+    rows=joint[pos:pos+len(v)]
+    pos+=len(v)
+    if np.array_equal(v[:,:3],rows[:,:3]):continue
+    v[:,:6]=rows[:,:6]
+    smooth(v,52)
+   achieved=(norm(cap[:,:3])*old).sum(1)
+   return int(where.sum()),float(achieved.min())
   blocked=np.zeros(len(xyz),bool)
   blocked[ni.reshape(-1,3)[invalid]]=True
   q[blocked[ni]]=cap[blocked[ni],:3]

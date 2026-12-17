@@ -120,6 +120,14 @@ def vine(f,points,diameter):
     # final node loses contact at sub-millimetre packing tolerances.
     points=np.asarray(points,float).copy()
     points[-1]+=.39*diameter*_unit(points[-1]-points[-2])
+    # A tucked shoot can double back as it turns over a coping. Give
+    # the outgoing triangular stem a seat before the next leaf node.
+    if len(points)>2:
+        travel=points[2]-points[1]
+        if np.linalg.norm(travel)>3*diameter:
+            out=_unit(travel)
+            if out@_unit(points[1]-points[0])<-.55:
+                points=np.insert(points,2,points[1]+out*1.35*diameter,axis=0)
     strand(f,points,.5*diameter,mat='moss',ends=.366,sides=5 if master(f) else 3)
 
 

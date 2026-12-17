@@ -1,0 +1,8 @@
+game 0 ports, hulls equal 6 4 rng True faces 16228 8230
+game 1 ports, hulls equal 6 4 rng True faces 680 760
+source 0 ports, hulls equal 6 4 rng True faces 75770 53635
+source 1 ports, hulls equal 6 4 rng True faces 680 760
+In 1 old {'IoU': np.float64(0.04956), 'maxPx': np.float64(178.03651310896873), 'P99px': np.float64(156.8842853407084)} new {'IoU': np.float64(0.97593), 'maxPx': np.float64(6.0), 'P99px': np.float64(1.0)}
+In 7 old {'IoU': np.float64(0.05363), 'maxPx': np.float64(23.40939982143925), 'P99px': np.float64(21.257129809177126)} new {'IoU': np.float64(0.97408), 'maxPx': np.float64(1.0), 'P99px': np.float64(1.0)}
+Out 1 old {'IoU': np.float64(0.086), 'maxPx': np.float64(148.47558721890948), 'P99px': np.float64(127.9555774640733)} new {'IoU': np.float64(0.97923), 'maxPx': np.float64(4.0), 'P99px': np.float64(1.0)}
+Out 7 old {'IoU': np.float64(0.06702), 'maxPx': np.float64(21.93171219946131), 'P99px': np.float64(19.235384061671343)} new {'IoU': np.float64(0.9751), 'maxPx': np.float64(1.0), 'P99px': np.float64(1.0)}

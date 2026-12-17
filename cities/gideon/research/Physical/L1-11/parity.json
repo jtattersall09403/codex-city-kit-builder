@@ -1,0 +1,17 @@
+{
+ "checked": 44,
+ "concentrations": [
+  0,
+  1,
+  2
+ ],
+ "overlapCentres": 56,
+ "marks": 82,
+ "maxLinearErrorByTest": {
+  "generic": 2.384185791015625e-07,
+  "plume": 0.00013655424118041992,
+  "uniform": 5.960464477539062e-07,
+  "bank": 1.1920928955078125e-07,
+  "overlap": 2.5212764739990234e-05
+ }
+}

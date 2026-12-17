@@ -94,10 +94,13 @@ def watch():
  d.h*=1-.60*np.maximum(0,1-((ex+7)/11)**2-(ey/12)**2)**.5
  return d
 
-def mount(f,design,material='patina',*,z=1.51,base=.27,depth=.001,ground=None):
+def mount(f,design,material='patina',*,z=1.51,base=.27,depth=.001,ground=None,metric=False):
  if f.lod:return
  d=design()
- h=gaussian_filter(d.h,1.32)
+ guides=hasattr(f,'faces')
+ if guides:starts={m:len(f.faces.get(m,())) for m in (material,ground) if m}
+ sigma=1.53
+ h=gaussian_filter(d.h,sigma)
  # Resolve the relief where a coarser interpolation has visible error.
  # The undetailed field and rear rim do not pay full chisel density.
  ids=np.flatnonzero(d.r<=520)
@@ -113,35 +116,98 @@ def mount(f,design,material='patina',*,z=1.51,base=.27,depth=.001,ground=None):
   b=(weights[:,:2]@(xy[:len(ids)]-weights[:,2])[:,:,None]).squeeze(-1)
   z0=values[selected][tri.simplices[ix]]
   error=np.abs(z0[:,2]+((z0[:,:2]-z0[:,2:])*b).sum(1)-height)
-  order=np.flatnonzero(error>2.6)
+  order=np.flatnonzero(error>2.1)
   if not len(order) or len(selected)>=6100:break
   order=order[np.argsort(-error[order],kind='stable')]
-  step=max(10,54-6*level)
+  step=max(8,54-6*level)
   tiles=np.floor(xy[order]/step).astype(int)
   _,keep=np.unique(tiles,axis=0,return_index=True)
   selected=np.r_[selected,order[np.sort(keep)[:6100-len(selected)]]]
  tri=Delaunay(xy[selected])
  points=np.column_stack((-xy[:,0]*.001,base+depth*values,z+xy[:,1]*.001))
- for ids in selected[tri.simplices]:
+ faces=selected[tri.simplices]
+ if metric:
+  from relief_chart import relief_chart
+  uv=relief_chart(points,faces)
+ else:uv=points[:,[0,2]]
+ for ids in faces:
   p=points[ids]
   # Dark residue remains in the sunken field. Clip at a common
   # depth so the polished arris follows the cut across triangle edges.
   if not ground:
-   f.face(material,p,uv=p[:,[0,2]])
+   f.face(material,p,uv=uv[ids])
    continue
   field=base+depth*11.4
   for side,mat in [(1,material),(-1,ground)]:
-   q=[]
-   for a0,a1 in zip(p,p[[1,2,0]]):
-    if side*(a0[1]-field)>=0:q.append(a0)
+   q=[];chart=[]
+   for i,j in zip(ids,ids[[1,2,0]]):
+    a0,a1=points[i],points[j]
+    if side*(a0[1]-field)>=0:
+     q.append(a0);chart.append(uv[i])
     if (a0[1]-field)*(a1[1]-field)<0:
-     lo,hi=(a0,a1) if a0[1]<a1[1] else (a1,a0)
+     l,r=(i,j) if a0[1]<a1[1] else (j,i)
+     lo,hi=points[l],points[r]
      # Keep at least 1 mm on each side after half-float UV packing.
      margin=min(.25,.001/np.linalg.norm((hi-lo)[[0,2]]))
      t=np.clip((field-lo[1])/(hi[1]-lo[1]),margin,1-margin)
      q.append(lo+(hi-lo)*t)
-   if len(q)>=3:f.face(mat,q,uv=np.array(q)[:,[0,2]])
+     chart.append(uv[l]+(uv[r]-uv[l])*t)
+   if len(q)>=3:f.face(mat,q,uv=chart)
+ if guides:gradient_guide(f,starts,d,z,depth,sigma)
  for i in range(len(a)):
   l,r=points[-len(a)+i],points[-len(a)+(i+1)%len(a)]
   p=[l,l-[0,.031,0],r-[0,.031,0],r]
   f.face(ground or material,p)
+
+def gradient_guide(f,starts,d,z,depth,sigma):
+ # Normals of a continuously carved field extend across its material cuts.
+ # Restrict the override to the actual original relief corners. The rear,
+ # the circumference and neighbouring wall stone keep their sharp breaks.
+ from scipy.ndimage import map_coordinates
+ gradient=[gaussian_filter(d.h,sigma,order=o)/4 for o in ((0,1),(1,0))]
+ inverse=np.linalg.inv(f.R)
+ fields={}
+ def key(points):
+  xyz=np.ascontiguousarray(points,dtype='f')
+  return xyz.reshape(-1,3).view('V12').ravel()
+ for mat,start in starts.items():
+  parts=[r[0] for r in f.faces[mat][start:]]
+  if not parts:continue
+  world=np.concatenate(parts)
+  local=(world-f.org)@inverse.T
+  x,y=-local[:,0]*1000,(local[:,2]-z)*1000
+  used=x*x+y*y<=520**2
+  tags,idx=np.unique(key(world[used]),return_index=True)
+  if not len(tags):continue
+  coords=(np.stack([y[used][idx],x[used][idx]])-d.axis[0])/(d.axis[1]-d.axis[0])
+  a,b=[map_coordinates(h,coords,order=1)*depth*1000 for h in gradient]
+  normals=np.column_stack((a,np.ones(len(a)),-b))@inverse
+  normals/=np.linalg.norm(normals,axis=1,keepdims=True)
+  fields[mat]=tags,normals
+ def apply(mat,before,v):
+  if mat not in fields:return
+  tags,normals=fields[mat]
+  ids=key(before)
+  index=np.searchsorted(tags,ids).clip(max=len(tags)-1)
+  hit=tags[index]==ids
+  # The analytic normal can leave the outward hemisphere on a very
+  # tight cut. Project offending normals toward the corresponding face
+  # and propagate the correction across identical edge stations.
+  chart=normals.copy()
+  p=v[:,:3].reshape(-1,3,3).astype(float)
+  face=np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0])
+  face/=np.maximum(1.e-20,np.linalg.norm(face,axis=1,keepdims=True))
+  basis=np.repeat(face,3,axis=0)[hit]
+  stations=index[hit]
+  for _ in range(8):
+   signed=np.einsum('ij,ij->i',basis,chart[stations])
+   bad=signed<.05
+   if not np.any(bad):break
+   # A small positive margin survives the signed normal byte round trip.
+   for i in np.flatnonzero(bad):
+    a=chart[stations[i]]
+    a+=basis[i]*max(0.,.075-np.dot(a,basis[i]))
+    a/=np.linalg.norm(a)
+  v[hit,3:6]=chart[stations]
+ if not hasattr(f,'normal_guides'):f.normal_guides=[]
+ f.normal_guides.append(apply)
