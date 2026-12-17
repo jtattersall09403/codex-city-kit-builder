@@ -44,7 +44,7 @@ def surface(name):
 
 def look(directory,room,clay,raw):
     # This function also runs in Blender. Keep image processing imports local.
-    key=[sha(SRC/'roomview.py'),room['operator'],clay,raw]
+    key=[dependencies.hashit(dependencies.render_bytes(SRC/'roomview.py')),room['operator'],clay,raw]
     if not raw:key.append(sha(SRC/'film.py'))
     if not clay:
         common,profiles=dependencies.finish_inputs(SRC/'finish.py',stable=True)
@@ -74,7 +74,12 @@ def archive(root):
             if original.get('sha256') and original['sha256']!=checksum:
                 print('Ignoring changed capture',frame)
                 continue
-            receipt=dict(label=label,shell=shell,camera=camera,image=checksum,log=log)
+            # Avoid repeating every other view's dependency table in each receipt.
+            saved=log
+            if 'dependencies' in original:
+                saved=dict(log,views=[camera],captures={camera:original})
+                saved['graze']={k:v for k,v in log.get('graze',{}).items() if k==camera}
+            receipt=dict(label=label,shell=shell,camera=camera,image=checksum,log=saved)
             record=ARCHIVE/'records'/(dependencies.key(receipt)+'.json')
             image=ARCHIVE/'frames'/(checksum+'.png')
             image.parent.mkdir(parents=True,exist_ok=True)
@@ -101,8 +106,17 @@ def classify(record,room,pose,geometry,looks):
     log=record['log']
     entry=log.get('captures',{}).get(record['camera'],{})
     if not geometry:return 'unverified','Room files do not match the room index'
-    if log.get('revision') and log['revision']!=room['revision']:return 'stale','Room geometry changed'
     if entry.get('pose') and entry['pose']!=pose:return 'stale','Camera changed'
+    if 'dependencies' in entry:
+        if entry.get('sha256')!=record['image']:return 'unverified','Original image proof missing'
+        import scene_dependencies as provenance
+        if 'scene' not in looks:
+            shared=looks['shared']
+            if 'inputs' not in shared:shared['inputs']=provenance.Inputs(SRC,Path('materials'))
+            looks['scene']=provenance.Scene(ROOMS/room['shell']/'atlas',shared['inputs'],room)
+        state,reason=provenance.compare(looks['scene'],pose,entry['dependencies'])
+        return ('stale' if state=='changed' else state),reason
+    if log.get('revision') and log['revision']!=room['revision']:return 'stale','Room assembly digest changed'
     for field in ('lights','exposure'):
         if field in log and log[field]!=room[field]:return 'stale','Room lighting changed'
     if not (log.get('revision') and entry.get('pose') and entry.get('sha256') and log.get('look') and 'lights' in log and 'exposure' in log):
@@ -128,7 +142,8 @@ def shorten(record,room,pose,geometry,looks):
     log=record['log']
     settings=dict(spp=log['spp'],resolution=log['width'],textureLimit=log.get('textureLimit'),clay=log.get('clay',False),
                   graze=log.get('graze',{}).get(record['camera'],{}).get('side'),raw=log.get('raw'))
-    return dict(status=status,reason=reason,label=record['label'],captureTime=record['time'],settings=settings,
+    retained=status=='captured' and log.get('revision')!=room['revision']
+    return dict(status=status,retained=retained,reason=reason,label=record['label'],captureTime=record['time'],settings=settings,
                 image=record['image'],preview=record['preview'],revision=log.get('revision'))
 
 def save_comparison(shell,directory,by_image):
@@ -258,6 +273,7 @@ def report(sources=(),matches=(),notes=None):
     for shell,path in matches:save_comparison(shell,Path(path),by_image)
     studies=comparisons()
     items={}
+    shared={}
     rendered=tiles=missing=unavailable=active_tiles=0
     for destination,slot in brief['loadDestinations'].items():
         plan=brief['briefs'][destination]
@@ -269,7 +285,7 @@ def report(sources=(),matches=(),notes=None):
         if not SAFE.fullmatch(shell):raise ValueError('Unsafe shell name')
         item.update(shell=shell,room=room['name'],comparisons=studies[shell])
         geometry=revision(ROOMS/shell)==room['revision']
-        looks={}
+        looks={'shared':shared}
         for camera,pose in room['views'].items():
             history=sorted((shorten(r,room,pose,geometry,looks) for r in captures[shell,camera]),key=lambda h:h['captureTime'])
             row=dict(view='Room/'+shell+'/'+camera,camera=camera,pose=pose,grid=0,priorGrid=0,checks=0,inspections=0,
@@ -310,7 +326,7 @@ def report(sources=(),matches=(),notes=None):
         item['approved']=bool(item['views']) and all(v['status']=='pass' for v in item['views'])
     totals=dict(inspections=sum(v['inspections'] for v in rows),approved=sum(item['approved'] for item in items.values()),
                 destinations=len(items),built=len(rooms),planned=len(items)-len(rooms),views=sum(states.values()),
-                rendered=rendered,states=dict(states),currentMatches=active_tiles,matched=tiles,missing=missing,unavailable=unavailable)
+                rendered=rendered,retained=sum(bool(v.get('retained')) for v in rows),states=dict(states),currentMatches=active_tiles,matched=tiles,missing=missing,unavailable=unavailable)
     write(Path('atlas/room-reviews.json'),dict(schema=1,totals=totals,items=items))
     return totals
 

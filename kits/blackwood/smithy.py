@@ -35,12 +35,12 @@ def floor(f,W,D,x,r):
   for j in range(ceil(2*D/.582)):
    d=2*D/ceil(2*D/.582)
    for k in range(n):
-    B('worn' if (j+3*k)%5 else 'basalt',a+s*(.089+(k+.5)*span/n),-D+(j+.5)*d,-.031,span/n-.008,d-.008,.077,.008)
- for j in range(round(2*D/.231)):
-  d=2*D/round(2*D/.231);n=round(2*r/.346)
+    B('smoked' if (j+3*k)%5 else 'fired',a+s*(.089+(k+.5)*span/n),-D+(j+.5)*d,-.031,span/n-.008,d-.008,.077,.008)
+ for j in range(round(2*D/.463)):
+  d=2*D/round(2*D/.463);n=round(2*r/.678)
   edges=[-r]+[-r+(i+.5*(j%2))*2*r/n for i in range(1-j%2,n)]+[r]
   for a,b in zip(edges,edges[1:]):
-   B('fired' if f.r.random()>.18 else 'smoked',x+(a+b)/2,-D+(j+.5)*d,f.r.uniform(-.029,-.024),b-a-.005,d-.005,.064,.006)
+   B('worn' if f.r.random()>.18 else 'basalt',x+(a+b)/2,-D+(j+.5)*d,f.r.uniform(-.029,-.024),b-a-.005,d-.005,.064,.006)
 
 def drain(f,x,y,z):
  B=f.box;B('shadow',x,y,z,.531,.257,.016,.003)
@@ -55,7 +55,12 @@ def hood(f,fx,fy):
   for k in range(3):B('basalt',.658*(j-1.5),-.28+.623*(k-1),.105,.649,.617,.044,.008)
  drain(f,.846,-1.084,.133)
  B('brick',0,.599,1.174,2.59,.246,2.35,.012,True)
- B('basalt',0,.445,1.124,2.087,.092,1.998,.008)
+ B('smoked',0,.445,1.124,2.087,.092,1.998,.008)
+ if not f.lod:
+  for j in range(10):
+   cuts=[-1.037]+[(i+.5*(j%2))*.414 for i in range(-2,3) if abs((i+.5*(j%2))*.414)<1.03]+[1.037]
+   for a,b in zip(cuts,cuts[1:]):
+    B('smoked' if f.r.random()<.64 else 'fired',(a+b)*.5,.393,.237+j*.195,b-a-.007,.049,.188,.006)
  for s in (-1,1):
   for i in range(7):
    B('splash' if not i else 'oldstone',s*1.144,.196,.193+i*.286,.28,.685,.28,.012)
@@ -67,8 +72,8 @@ def hood(f,fx,fy):
  B('shadow',0,-.276,2.161,2.578,1.637,.116,.012)
  def ring(w,d,z,t=0):
   return [(u*w+t*fx,v*d-.263+t*(fy+.263),z) for u,v in [(-1,-1),(1,-1),(1,1),(-1,1)]]
- f.loft('basalt',[ring(1.331,.84,2.109),ring(1.304,.821,2.293),ring(.53,.429,3.192,.84),ring(.399,.361,3.426,1)])
- B('brick',fx,fy,3.637,.747,.694,.599,.01)
+ f.loft('brick',[ring(1.331,.84,2.109),ring(1.304,.821,2.293),ring(.53,.429,3.192,.84),ring(.399,.361,3.426,1)])
+ B('brick',fx,fy,3.414,.747,.694,.174,.01)
  for w,d,z,t in [(1.35,.861,2.149,0),(1.314,.837,2.279,0),(.577,.458,3.165,.818)]:
   f.loft('iron',[ring(w,d,z-.044,t),ring(w,d,z+.042,t)])
   if not f.lod:
@@ -89,9 +94,16 @@ def wall_niches(f,n):
   a=x+.669
   B('patina',a,.043,.504,1.333,.754,.112,.01)
   B('brick',a,.261,1.122,1.166,.154,1.153,.008)
-  f.arch('fired',a,.113,1.853,.559,.167,.519,13,.317)
+  f.arch('smoked',a,.113,1.853,.543,.129,.519,13,.317)
+  B('patina',a,-.179,2.227,.159,.135,.247,.022)
   if not f.lod:
-   for j in range(3):B('iron',a+(j-1)*.316,.162,1.07,.042,.068,1.041,.004)
+   for j in range(7):
+    u=(j-3)*.158;top=1.85+.31*sqrt(1-(u/.54)**2)
+    B('iron',a+u,.155,(top+.56)/2,.031,.058,top-.56,.004)
+   for j in range(6):
+    B('iron',a,.134,.649+.224*j,1.139,.037,.028,.004)
+    if j in (1,4):
+     for u in (-.408,.408):B('bronze',a+u,.111,.649+.224*j,.066,.039,.069,.011)
    B('iron',a,.137,.832,1.137,.051,.049,.003)
 def rosette(f,x,y,z,r):
  if f.lod:return
@@ -117,7 +129,11 @@ def shop(f):
   B('cedar',x,-.231,.536,.485,.062,.568,.013)
   for s in (-1,1):B('oak',x+s*.227,-.263,.528,.041,.041,.582,.005)
   f.arch('oak',x,-.272,.693,.204,.033,.041,11,.103,False)
-  rosette(f,x,-.265,.536,.165)
+  rosette(f,x,-.265,.536,.149)
+  B('oak',x,-.274,.314,.453,.043,.037,.004)
+  for side in (-1,1):
+   B('oak',x+side*.184,-.273,.502,.041,.042,.372,.005)
+   B('bronze',x+side*.184,-.282,.677,.061,.052,.046,.006)
  for z in (.26,.844,.944):
   B('bronze',0,-.298,z,2.57,.038,.027,.004)
   if not f.lod:
@@ -139,6 +155,8 @@ def shop(f):
  for z in (2.174,2.863):
   B('oak',0,0,z,2.85,.158,.099,.009)
   B('bronze',0,-.082,z-.019,2.851,.024,.022,.003)
+ from fittings import wicket
+ wicket(f,half=1.319,top=2.137,bottom=1.055,opening=1.071,right=.375)
  for j in range(-3,4):
   x=j*.37
   B('iron',x-.181,0,2.51,.024,.036,.622,.003)
@@ -152,25 +170,16 @@ def shop(f):
      points.append((x+s*(.081+r*.731*cos(t)),-.006,2.42+r*sin(t)))
     bend(f,'iron',points,.015)
     f.beam('iron',(x+s*.159,0,2.226),points[0],.017)
-def structure(f,W,D):
- B=f.box
- # A shallow clipped ceiling follows the hip inside the roof, with cross ties.
- B('oak',0,0,3.535,2*W,2*D,.275,.008)
- for j in range(round(D*2/.254)):
-  d=2*D/round(D*2/.254)
-  B('cedar',0,-D+(j+.5)*d,3.371,2*W,d-.003,.064,.006)
- for i in range(round(W/1.6)+1):
-  x=-W+3.2*i
-  if abs(x)>W-.001:continue
-  B('oak',x,0,3.086,.237,2*D,.357,.014)
-  for k in (-1,1):
-   corbel(f,x,k*(D-.566))
-   B('iron',x,k*(D-1.044),3.097,.251,.091,.389,.007)
- for i in range(round(D*2/1.6)):
-  y=-D+.8+1.6*i
-  for u,v in ((-W+.297,-W+2.546),(-W+3.714,W-.296)) if abs(y-.511)<.701 else ((-W+.3,W-.3),):
-   B('oak',(u+v)/2,y,3.274,v-u,.186,.193,.012)
- for k in (-1,1):B('oak',0,k*(D-.566),3.018,2*W,.226,.237,.013)
+def structure(f,W,D,flue):
+ from truss import suspended
+ suspended(f,W,D,flue=flue)
+ for side in (-1,1):
+  # The narrow dado keeps plaster clear of the wet apron below.
+  with f.at(0,side*(D-.361),0,0 if side==1 else pi):
+   if side==1:
+    for x in (-1,1):
+     f.box('splash',x*(W+2)*.5,-.036,.345,W-2,.128,.667,.014)
+     f.box('patina',x*(W+2)*.5,-.048,.698,W-2,.163,.087,.011)
 
 def places(h):
  W,D,x=dimensions(h);y=2.7-D
@@ -180,10 +189,10 @@ def places(h):
  # the gap between the cupboard and the counter, facing the customer.
  seller=W-1.462
  return {
- 'Forge':([-W+1.394,y,.139,-pi/2],[1.807,1.24,1.595],[-W+2.991,y,.017]),
+ 'Forge':([-W+1.441,y,.139,-pi/2],[1.807,1.24,1.595],[-W+2.991,y,.017]),
  'Wheel':([-W+1.55,D-1.1,.017,pi],[1.229,.86,1.57],[-W+2.719,D-1.562,.016]),
  'Armour':([W-1.682,D-.961,.014,pi],[1.73,.777,1.461],[W-1.331,D-1.971,.011]),
- 'Fuel':([fuel,D-.768,.568,pi],[.793,.417,.905],[fuel,D-1.674,.016]),
+ 'Fuel':([fuel,D-.792,.568,pi],[.754,.351,.905],[fuel,D-1.674,.016]),
  'Sales':([W-2.321,y-.748,1.061,-pi/2],[.657,.404,.327],[seller,y-.561,.015])}
 def reserves(h):
  return [dict(role=k,position=p,extent=e,access=a,fit='provisional clearance pending game bounds') for k,(p,e,a) in places(h).items()]
@@ -205,10 +214,15 @@ def build(f,h):
   for s in (-1,1):B('oak',s*.742,.204,1.138,.075,.094,2.33,.006)
   B('oak',0,.204,2.274,1.584,.092,.102,.008)
   B('basalt',0,.143,.005,1.679,.27,.067,.007)
- structure(f,W,D)
+ structure(f,W,D,h["flue"])
  with f.at(0,D-.656):wall_niches(f,h['niches'])
  with f.at(-W+1.148,y,0,pi/2):hood(f,h['flue'][1]-y,-h['flue'][0]-W+1.148)
  with f.at(W-2.321,y,0,-pi/2):shop(f)
+ for s in (-1,1):
+  with f.at(s*(h['niches']*.669+.458),D-.498,2.238):
+   B('iron',0,-.166,.439,.048,.49,.068,.008)
+   B('iron',0,.049,.322,.094,.093,.373,.008)
+   with f.at(0,-.348):lantern(f,True)
  drain(f,-W+2.558,D-.911,.009)
  for i in (-1,1):
   with f.at(i*(W-2.24),-D+.978,2.401):
@@ -221,7 +235,8 @@ def build(f,h):
 
 def lights(h):
  W,D,x=dimensions(h)
- a=[]
+ a=[dict(position=[s*(h['niches']*.669+.458),D-1.108,2.102],color=[1,.487,.197],watts=32,size=.257) for s in (-1,1)]
+ a.append(dict(position=[0,-1.24,3.58],color=[1,.807,.632],watts=124,size=1.324))
  for u,v,t,m in windows(h):
   if m!='W':continue
   dx,dy=-sin(t),cos(t)

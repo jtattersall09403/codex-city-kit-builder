@@ -50,10 +50,8 @@ def roof(f):
  # sector running +X above each arcade. Outer gallery supports its own sloped cover.
  W=2.934;h=1.128;L=hypot(W,h)
  with f.at(0,-.399,3.518,axes=np.array([[1,0,0],[0,W/L,-h/L],[0,h/L,W/L]])):
-  f.box('umber',0,L/2,-.039,3.2,L,.144,.01)
-  if not f.lod:
-   from joinery import eaves
-   eaves(f,3.2,L)
+  import roofing
+  roofing.sheet(f,3.2,L,bed=.033,thickness=.144,m='umber')
  for j in range(5):
   u=(j-2)*.64
   f.beam('oak',(u,-.446,3.358),(u,2.516,4.459),.131,.151,.011)

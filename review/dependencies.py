@@ -5,6 +5,18 @@ import json,hashlib,os
 from pathlib import Path
 from functools import lru_cache
 root=Path(__file__).resolve().parents[1]
+def render_bytes(path):
+ # Receipt instrumentation has no effect on the rendered image. Preserve
+ # earlier exact renderer digests while still tracking every shading edit.
+ lines=path.read_bytes().splitlines(keepends=True)
+ result=[];metadata=False
+ for line in lines:
+  if line.strip()==b'# BEGIN RECEIPT':metadata=True
+  elif line.strip()==b'# END RECEIPT':metadata=False
+  elif not metadata:result.append(line)
+ if metadata:raise ValueError('Unclosed receipt block')
+ return b''.join(result)
+
 def hashit(b):return hashlib.sha256(b).hexdigest()
 def key(x):return hashit(json.dumps(x,separators=(',',':'),sort_keys=True).encode())
 def archive(current):return root/'Review'/'dependencies'/(current+'.json')
@@ -124,7 +136,7 @@ def sample(D,views,current):
  finish,profiles=finish_inputs(Path('src/finish.py'))
  city=json.load(open('atlas/city.json'));parts=details(city,profiles)
  lookup=[key([r,parts[r[0]]]) for r in city['layout']]
- lighting=key([finish]+[hashit(Path(f).read_bytes()) for f in ['src/render.py','src/light.py','src/film.py','src/filter.py',*(['materials/sky.hdr'] if Path('materials/sky.hdr').exists() else [])]])
+ lighting=key([finish]+[hashit(render_bytes(Path(f)) if f=='src/render.py' else Path(f).read_bytes()) for f in ['src/render.py','src/light.py','src/film.py','src/filter.py',*(['materials/sky.hdr'] if Path('materials/sky.hdr').exists() else [])]])
  ground=np.array(Image.open('materials/silt.png'))
  soil_finish=key([profiles.get('silt'),*[hashit(p.read_bytes()) for name in ('silt_n','silt_r','earth') if (p:=Path('materials')/(name+'.png')).is_file()]])
  land=D.names.index(('Land','Landscape'));xmin=-663*600/1280;ymax=542*600/1259

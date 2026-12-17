@@ -76,7 +76,7 @@ def lights(op,city):
 
 def bake(directory,lib,layout,meta,*,interior=True):
  atlas=directory/'atlas';atlas.mkdir(parents=True)
- pieces={};used=set();counts=[]
+ pieces={};used=set();counts=[];reduction={}
  for level in (0,1):
   with (atlas/f'city{level}.bin').open('wb') as out:
    for key in dict.fromkeys(r[0] for r in layout):
@@ -92,11 +92,19 @@ def bake(directory,lib,layout,meta,*,interior=True):
      check(v.shape[1]==8 and len(v)%3==0 and np.isfinite(v).all(),key,m,'invalid triangle data')
      parts.append([m,out.tell(),len(v)]);used.add(m)
      out.write(v.astype('<f4',copy=False).tobytes())
+    if f.reduction:reduction[key]=f.reduction
     check(parts,key,'missing geometry at level',level)
   counts.append(sum(n//3 for k,*_ in layout for m,i,n in pieces[k][str(level)]))
  model=dict(pieces=pieces,layout=layout,surfaces={m:meta[m] for m in sorted(used)})
+ write(directory/'burial.json',reduction)
  write(atlas/'city.json',model)
  return model,counts
+
+def seat(directory,city,record):
+ # Apply the same bounded floor and support test for all room sources.
+ import bearing
+ record['bearing']=bearing.fit(directory/'atlas',city,record)
+ if record['bearing']['adjusted']:write(directory/'atlas/city.json',city)
 
 def exterior(source,room):
  kind=room['door'];host=room['exterior']
@@ -215,6 +223,7 @@ def run(output,game=None,only=None):
    layout[1][6:]=record['doorScale']
    for gallery in record['galleries']:layout[gallery['ordinal']][6:]=gallery['scale']
   city,counts=bake(directory,lib,layout,meta)
+  seat(directory,city,record)
   sockets=city['pieces'][shell]['sockets']
   for role,pose in [(('exit','trap') if record['door']=='Hatch' else ('entry','load'), 'transform'),
                     (('arrival','station-landing'),'arrival')]:

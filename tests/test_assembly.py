@@ -9,7 +9,17 @@ class Plans(unittest.TestCase):
     def test_row(self):
         plan=json.loads((root/'examples/trades.json').read_text())
         parts=compile_plan(plan)
-        self.assertEqual(len(parts),94)
+        covers=[r[1:] for r in parts if r[0].startswith('Soaker')]
+        apertures=[r[1:] for r in parts if r[0].startswith('Dormer')]
+        self.assertEqual(len(apertures),2)
+        self.assertEqual(covers,apertures)
+        self.assertEqual(len(parts)-len(covers),94)
+        # Recreate fittings with an empty registry as when reading a disk plan.
+        import compose, roofing
+        from unittest.mock import patch
+        with patch.dict(roofing.variants,clear=True):
+            selected=[r for r in parts if r[0].startswith('Soaker')]
+            self.assertEqual(set(compose.variants(selected,{})),{r[0] for r in selected})
         c=Counter(r[0] for r in parts)
         self.assertEqual([c[k] for k in ['Party','Firebreak2','Pan2','Leaf','Casement']],[4,4,9,3,1])
         self.assertEqual(parts,compile_plan(plan))

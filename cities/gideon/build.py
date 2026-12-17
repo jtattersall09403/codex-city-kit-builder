@@ -45,13 +45,14 @@ def bake():
  if missing:raise ValueError('undefined parts '+str(missing))
  meta=json.load(open('materials/index.json'))
  if 'Land' not in lib:meta.pop('silt',None)
- index={};rows=[];root=Path('atlas')
+ index={};rows=[];root=Path('atlas');reduction={}
  for level in [0,1]:
   with open(root/f'city{level}.bin','wb') as stream:
    for k,fn in lib.items():
     f=Fabric(k,level);fn(f)
     fit_defences(k,f)
     out=f.pack(meta)
+    if f.reduction:reduction[k]=f.reduction
     groups=[]
     for m,data in out.items():
      assert np.isfinite(data).all(), (k,m)
@@ -63,6 +64,7 @@ def bake():
      index[k].update(hulls=f.hulls,sockets=f.sockets)
      rows.append([k,n,len(groups),len(f.hulls),sum(1 for p in scene if p[0]==k)])
     else:rows[list(lib).index(k)].append(n)
+ Path("survey/burial.json").write_text(json.dumps(reduction,indent=1))
  with open('inventory.csv','w') as w:
   t=csv.writer(w);t.writerow(['key','near','materials','proxies','count','far']);t.writerows(rows)
  (root/'city.json').write_text(json.dumps(dict(pieces=index,layout=scene,surfaces=meta),separators=(',',':')))

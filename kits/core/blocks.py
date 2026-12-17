@@ -34,23 +34,7 @@ if __name__=='__main__':
    if j in sets and k in sets and sets[j]['run']==sets[k]['run']:continue
    if p.distance(q)<1.22:print(k,'vs',j,round(p.distance(q),2),round(p.intersection(q).area,2))
   shapes[k]=p
-def pan(f,d):
- from joinery import eaves
- H=1.18*d+.68;W=1.6*d+.393
- for side in [0,pi]:
-  with f.at(a=side):
-   L=hypot(H,W)
-   with f.at(0,-W,0,axes=np.array([[1,0,0],[0,W/L,-H/L],[0,H/L,W/L]])):
-    f.box('clay',0,L*.5,-.052,3.202,L,.166)
-    if not f.lod:eaves(f,3.2,L)
-   f.beam('oak',(-1.6,-W+.037,-.103),(1.6,-W+.037,-.103),.218,.189,.007)
-   if not f.lod:
-    for j in range(6):
-     x=3.2*((j+.5)/6-.5)
-     f.beam('oak',(x,-W,-.239),(x,-W+.62,-.11),.151,.159,.009)
-     f.beam('bronze',(x,-W+.045,-.252),(x,-W-.036,-.252),.037,rounds=6)
- f.beam('clay',(-1.608,0,H),(1.608,0,H),.239,rounds=9)
- for s in [-1,1]:f.socket('seam',s*1.6,0,H)
+from roofing import pan
 def fire(f,d):
  # The gable spans along Y. Party walls and verge parapets share their coping.
  W=d*1.6+.377;H=1.18*d+.68
@@ -62,7 +46,7 @@ def fire(f,d):
     t=j/n;u=(j+.988)/n
     f.beam('patina',(s*t*W,0,H*(1-t)+.183),(s*u*W,0,H*(1-u)+.183),.151,.357,.011)
    f.beam('oldstone',(0,0,H+.019),(s*W,0,.019),.162,.343,.009)
-   f.box('freestone',s*(W-.126),0,.082,.452,.41,.31,.016)
+   f.box('freestone',s*(W-.121),0,.108,.52,.41,.352,.016)
 def register(lib):
  from paving import viaduct
  lib['Abutment']=lambda f:(f.box('splash',0,0,-1.462,4.93,3.262,2.883,hit=True),f.box('patina',0,0,-.071,4.915,3.26,.106,.009))

@@ -244,4 +244,6 @@ def build(lib,put):
  lanes.install(lib,put,roads,width,grade,cut,extensions,apron_z=2.6)
  for k in ['Land','Water']:put(k,0,0,0,0,'Landscape')
  Path('survey/district.json').write_text(json.dumps(dict(homes=homes,roads=roads,pads=[(list(p.exterior.coords),z) for p,z in pads]),indent=1))
+ import roofing
+ lib.update({k:roofing.fitted(k) for k,*_ in scene if k.startswith('Soaker')} if scene is not None else roofing.variants)
  print('Buildings',len(homes),flush=True)

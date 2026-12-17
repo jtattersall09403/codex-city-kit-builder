@@ -22,7 +22,7 @@ class Rooms(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.enterContext(chdir(folder.name))
         Path('src').mkdir()
-        for name in ('dependencies','scrutiny','correspondence','room_review'):
+        for name in ('dependencies','scene_dependencies','scrutiny','correspondence','room_review'):
             p=Path('src',name+'.py')
             shutil.copyfile(REVIEW/p.name,p)
             spec=importlib.util.spec_from_file_location(name,p)
@@ -74,6 +74,30 @@ class Rooms(unittest.TestCase):
         self.assertEqual(self.read()['views'][0]['grid'],1)
         self.assertEqual(totals['inspections'],1)
         self.assertFalse(Path('Review/actions.jsonl').exists())
+
+    def test_selective_room_receipt_survives_unrelated_rebuild(self):
+        proof=sys.modules['scene_dependencies']
+        atlas=self.room/'atlas'
+        self.tool.write(atlas/'city.json',dict(surfaces={},pieces={},layout=[]))
+        self.log['revision']=self.house['revision']=self.tool.revision(self.room)
+        scene=proof.Scene(atlas,proof.Inputs('src','materials'),self.house)
+        for entry in self.log['captures'].values():
+            entry['dependencies']=scene.receipt(entry['pose'],dict(raw=True,grey=True,level=0))
+        self.tool.write(self.label/'pass.json',self.log)
+        self.tool.write(self.index,{'House':self.house})
+        self.assertEqual(self.tool.report()['states'],{'captured':2})
+        self.label.rename('earlier')
+        (atlas/'city1.bin').write_bytes(b'unrelated level')
+        self.house['revision']=self.tool.revision(self.room)
+        self.house['views']['West'][2]=30
+        self.tool.write(self.index,{'House':self.house})
+        totals=self.tool.report()
+        self.assertEqual(totals['states'],{'captured':1,'stale':1})
+        self.assertEqual(totals['retained'],1)
+        self.house['exposure']+=.1
+        self.tool.write(self.index,{'House':self.house})
+        self.assertEqual(self.tool.report()['states'],{'stale':2})
+        self.assertEqual(len(list(Path('Review/RoomEvidence/records').glob('*.json'))),2)
 
     def test_selective_camera_matches(self):
         from PIL import Image

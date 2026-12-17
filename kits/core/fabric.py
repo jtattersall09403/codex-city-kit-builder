@@ -1,5 +1,5 @@
 """Z up, metres. Local fronts face -Y. Mesh faces wind outwards."""
-import json,random,math
+import json,random,math,os
 from math import sin,cos,pi,hypot,atan2,sqrt,ceil,tau
 from contextlib import contextmanager
 from pathlib import Path
@@ -134,6 +134,12 @@ class Fabric:
    out[mat]=np.concatenate(parts).astype('<f4')
   from relief import form
   form(self.key,self.lod,out,detail,origin=getattr(self,'surface_origin',None))
+  # Reduce only complete triangles buried inside independent closed stock.
+  # Doors, scenery and moving objects stay separate at every scale.
+  self.reduction={}
+  if not self.lod and self.key not in ('Land','Water','Datum') and detail!='master' and os.getenv('KEEP_BURIED','0')!='1':
+   from solids import exterior
+   out=exterior(out,audit=self.reduction)
   return out
 
 def site_plan(name):

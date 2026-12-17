@@ -58,6 +58,12 @@ viewfile=atlas.parent/'survey/views.json'
 if viewfile.exists():views.update(json.load(open(viewfile)))
 s.render.use_persistent_data=True
 first=True
+# BEGIN RECEIPT
+if atlas!=Path('atlas'):
+ import scene_dependencies as provenance
+ inputs=provenance.Inputs(Path(__file__).resolve().parent,Path('materials'))
+ source_scene=provenance.Scene(atlas,inputs,city=data)
+# END RECEIPT
 import scrutiny
 revision=scrutiny.build_hash() if atlas==Path('atlas') else 'external-'+scrutiny.sha(atlas/'city.json')
 if os.getenv('CAMERAS'):views.update(json.load(open(os.getenv('CAMERAS'))))
@@ -69,6 +75,12 @@ for k in os.getenv('VIEWS','Approach,Spandrel,Soffit').split(','):
  else:cam.data.lens=focal
  s.render.resolution_x=int(os.getenv('RES','900'));s.render.resolution_y=int(s.render.resolution_x*.75)
  s.render.filepath=str((folder/(k+'.png')).absolute())
+ # BEGIN RECEIPT
+ if atlas!=Path('atlas'):
+  settings=dict(level=L,grey=bool(os.getenv('CLAY')),neutral=bool(os.getenv('NEUTRAL')),raw=bool(os.getenv('RAW')),
+                aspect=s.render.resolution_x/s.render.resolution_y)
+  receipt=source_scene.receipt(views[k],settings)
+ # END RECEIPT
  if first:
   if os.getenv('SAVE'):
    b.ops.file.make_paths_relative()
@@ -81,5 +93,11 @@ for k in os.getenv('VIEWS','Approach,Spandrel,Soffit').split(','):
  if atlas!=Path('atlas'):
   p=Path(s.render.filepath)
   p.with_suffix('.json').write_text(json.dumps(dict(view=k,pose=views[k],revision=revision,image=scrutiny.sha(p),level=L,samples=s.cycles.samples,grey=bool(os.getenv('CLAY'))),indent=1))
+  # BEGIN RECEIPT
+  note=p.with_suffix('.json')
+  details=json.loads(note.read_text())
+  details['dependencies']=receipt
+  note.write_text(json.dumps(details,indent=1))
+  # END RECEIPT
  else:
   scrutiny.captured(k,s.render.filepath,views[k],revision,clay=bool(os.getenv("CLAY")),spp=s.cycles.samples,resolution=s.render.resolution_x,neutral=bool(os.getenv('NEUTRAL')),lod=L,raw=bool(os.getenv('RAW')))

@@ -78,17 +78,4 @@ def alternate(f,m):
  bay(f,m)
  for mat in (m,'quarry'):
   f.faces[mat]=[(p,q,(.395,.0 if m=='brick' else .501)) for p,q,s in f.faces[mat]]
-def eaves(f,L,slope):
- # Overlapping half-round caps, dark undercuts and a hand-set lip on the first course.
- n=round(L/.244);pitch=L/n
- for i in range(n):
-  x=pitch*(i-(n-1)/2)
-  y=f.r.uniform(-.09,-.032);r=f.r.uniform(.054,.071)
-  f.beam('umber',(x,y,.028),(x,slope,.028),.093,rounds=6)
-  if not f.lod:
-   pts=[(x+r*cos(t),.034+r*sin(t)) for t in np.linspace(0,pi,7)]+[(x+(r-.018)*cos(t),.034+(r-.018)*sin(t)) for t in np.linspace(pi,0,7)]
-   for j in range(6):
-    f.slab('umber',[pts[j],pts[j+1],pts[12-j],pts[13-j]],y+.167,.334)
-   f.box('umber',x,y+.133,.026,pitch-.002,.261,.023)
- for j in np.arange(.156,slope,.315):
-  f.box('umber',0,j,.029,L,.064,.044)
+from roofing import eaves

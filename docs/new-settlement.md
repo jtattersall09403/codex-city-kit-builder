@@ -70,3 +70,13 @@ python src/clearance.py ../sixpines --strict --out ../sixpines/Review/objects.js
 ## Separate cost and detail trials
 
 Default assembly meshes use real bevels, worked profiles, grain and displacement with a reduced sampling density. Use SURFACE_DETAIL=edge for a high-density test based on 34 mm crease sampling. Use MASTER=Leaf for a single dense master of a named part, or a comma-separated list. The latter is expensive. Audit the resulting scaled geometry, not just nominal spacing. A dense mesh can still have long folds and nearly flat triangles. Untested or visibly inferior reductions fail art review. Never ship a whole dense settlement by assuming the machine can render it. Measure the visible and loaded sets after culling and verify the target in game.
+
+## Reuse the construction rules
+
+Fitted dormers are a window and a separate folded apron. Supply the opening position, actual roof kind, number of bays, depth and eave to roofing.dormer_pose. Preserve both placements. The Soaker key encodes the slope family, tile run and roll alignment. roofing.fitted reconstructs it after a clean process restart. Use fittings.bend for open bars, fittings.hoop for closed rings and fittings.wicket for a protected transaction counter with unequal sill heights. The same operators work inside and outside.
+
+The packed near mesh omits triangles buried wholly within another closed opaque solid of the same static. Relative movement, a material outside the opaque list, an open shell or a doubtful margin disqualifies the **covering** geometry. Independent instances cannot hide one another in this calculation. The test assumes the camera stays outside solid material. Compare burial.json to a fresh build with KEEP_BURIED=1. Recheck tangent and shadow continuity in the target engine. Contact, first-hit and normal comparisons belong alongside the cost reduction.
+
+Room fitting runs after geometry generation, before the room hash. Inspect each room.json bearing record. An adjustment keeps the proposed position in the report and resolves a supported finish contact within the bounded neighbourhood. Unconfirmed support needs author review. Door hinge datums remain fixed. Revisit the reservations after selecting actual game furniture.
+
+New capture receipts include the relevant binary ranges, placements, exposure, light context, camera and material inputs. They keep an unaffected view when the scene is reassembled. The shadow selection is conservative but cannot certify every indirect reflection or distant source. For structural lighting changes reopen affected views manually. Provenance never awards artistic acceptance.

@@ -83,6 +83,9 @@ def registry(rows):
  for k in ('Belvedere','Throat','Bastion','Curtain'):
   def fit(f,k=k,model=lib[k]):model(f);build.fit_defences(k,f)
   lib[k]=fit
+ import re,roofing
+ depths=[int(m[1]) for key,*_ in rows if (m:=re.fullmatch('Dormer(?:Pan|Pitch|Hip|End)([1-9][0-9]?)',key))]
+ if depths:roofing.register_dormers(lib,max(depths))
  lib.update(compose.variants(rows,lib))
  return lib
 

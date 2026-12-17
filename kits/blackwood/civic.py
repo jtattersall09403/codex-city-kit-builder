@@ -50,24 +50,12 @@ def gable(f):
   with f.at(a=sign*pi/2):
    length=hypot(5.226,3.592);v=5.226/length;u=3.592/length
    with f.at(0,-5.226,-.211,axes=np.array([[1,0,0],[0,v,-u],[0,u,v]])):
-    f.box('clay',0,length/2,0,10.579,length,.211)
-    if not f.lod:
-     for j in range(44):
-      x=(j-21.5)*.239
-      f.beam('clay',(x,0,.115),(x,length,.115),.103,rounds=6)
-     for j in range(20):f.box('clay',0,j*.316,.121,10.477,.031,.039)
- f.beam('clay',(0,-5.31,3.37),(0,5.262,3.37),.39,rounds=10)
+    import roofing
+    roofing.sheet(f,10.579,length,bed=.1055,thickness=.211)
+ roofing.seam(f,(0,-5.31,3.45),(0,5.262,3.45))
  for s in [-1,1]:
   with f.at(0,s*4.8,0,0 if s<0 else pi):pediment(f)
-def dormer(f):
- f.box('plaster',0,.793,.717,1.362,1.672,1.512,.014)
- f.box('quarry',0,-.072,.822,.837,.112,1.036)
- for x in (-.473,0,.473):f.box('cedar',x,-.134,.808,.084,.138,1.08,.006)
- for z in [.293,.811,1.32]:f.box('oak',0,-.144,z,1.141,.197,.093,.009)
- f.slab('patina',[(-.669,1.45),(.669,1.45),(0,2.039)],.778,1.721)
- for s in [-1,1]:
-  f.beam('clay',(s*.84,.908,1.402),(0,.908,2.097),.164,2.503,.011)
-  f.beam('oak',(s*.84,-.364,1.371),(0,-.364,2.073),.123,.153,.011)
+from roofing import dormer,register_dormers,dormer_pose
 def cornice(f):
  for i in range(9):f.box('freestone',(i-4)*.353,-.284,-.151,.168,.367,.295,.016)
  f.box('patina',0,-.141,.017,3.2,.765,.203,.014)
@@ -98,6 +86,7 @@ def knee(f):
 def register_parts(lib):
  lib['Knee']=knee
  lib.update(Frieze=frieze,Border=border,Repair=repair,Ivy=planted,Paired=bifora,Colonnade=civilarch,Gable=gable,Dormer=dormer,Cornice=cornice,Stair=stair,Compass=compass)
+ register_dormers(lib)
 def palace(lib,put,at,house,reserve,box):
  register_parts(lib)
  A=at(-7,0,0,'Governor',11.3)
@@ -127,7 +116,7 @@ def palace(lib,put,at,house,reserve,box):
    A('Apron',x,11.6,1.08+(level+1)*4.08,0,1,1,1.57)
   A('Rail',x,10.029,5.149);A('Cornice',x,10,9.194)
   A('Plinth',x,11.6,1.08)
-  if j in [0,2,4]:A('Dormer',x*.84,12.917,9.39)
+  if j in [0,2,4]:dormer_pose(A,x*.84,3,9.24,'hip',11,centre=18)
   if j in [0,1,3,4]:A('Rail',x,10.024,1.08)
   A('Ivy',x+1.58,9.609,9.248,0,1.077,.92,1.076 if j%2 else .653)
   if j%2:A('Ivy',x-1.58,9.662,5.163,0,1.18,1,.857)

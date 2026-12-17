@@ -2,10 +2,16 @@
 from fabric import *
 from estuary import binding
 def bend(f,m,pts,d=.025,n=0):
+ if not f.lod:
+  from polish import scroll
+  return scroll(f,m,pts,d,n)
  for a,b in zip(pts,pts[1:]):f.beam(m,a,b,d,rounds=n)
 def hoop(f,x,y,z,r,d=.022,m='iron',yaw=0):
  n=8 if f.lod else 15
  with f.at(x,y,z,yaw):
+  if not f.lod:
+   from polish import loop
+   return loop(f,m,0,0,0,r,d/2,phase=.83*x+1.61*z)
   bend(f,m,[(r*cos(a),0,r*sin(a)) for a in np.linspace(0,tau,n+1)],d,5)
 def mount(f):
  f.socket('wall',0,0,0)
@@ -253,3 +259,36 @@ def stonebench(f):
   f.box('oldstone',x,-.356,.135,.369,.511,.553,.023,True)
   f.box('freestone',x,-.366,.341,.501,.64,.099,.014)
   plume(f,x,-.626,.045,.324,.261,'ivory')
+
+def wicket(f,*,half,top,bottom,opening,left=0.,right=0.,pitch=.164):
+ """Flank a clear exchange slot. Plane Y=0. Return the exact clear limits.
+ Raise each side independently for the actual box, hopper or writing space.
+ """
+ if not (.54<=opening<2*half-.32 and pitch>.07 and top-bottom-max(left,right)>.39 and min(left,right)>=0):
+  raise ValueError('ill fitting counter grille')
+ for s,rise in [(-1,left),(1,right)]:
+  a=opening/2+.019;b=half
+  x=s*(a+b)/2
+  z=bottom+rise
+  w=b-a;H=top-z
+  N=ceil(w/pitch)
+  # Tenoned rail into the two timber posts. At a raised sill a taller side
+  # member closes the outer cheek of the opening, leaving the till clear.
+  f.box('iron',x,0,z+.019,w+.029,.053,.038,.006)
+  f.box('iron',s*a,0,z+H/2,.038,.042,H,.005)
+  if rise<.002:f.box('bronze',s*a,0,z+.06,.063,.07,.103,.005)
+  if f.lod:continue
+  for i in range(N):
+   X=s*(a+i*w/N)
+   if i:f.box('iron',X,0,z+H*.5,.021,.025,H,.004)
+   for h in (z+.057,top-.047):
+    f.box('bronze',X,0,h,.046,.045,.025,.004)
+   # Each bar is paired with its neighbour by a hot-bent split arch.
+   X+=s*w/(2*N)
+   for side in (-1,1):
+    q=side*w/(2*N)
+    bend(f,'iron',[(X+q,0,z+.066),(X+q,0,z+.168),(X,0,z+.215),(X,0,z+.268)],.013)
+   f.box('bronze',X,0,z+.264,.032,.029,.059,.009)
+  f.box('iron',x,0,top-.13,w+.027,.03,.027,.004)
+  f.box('bronze',s*a,0,top-.134,.065,.052,.069,.009)
+ return (-opening/2,opening/2,bottom,top)

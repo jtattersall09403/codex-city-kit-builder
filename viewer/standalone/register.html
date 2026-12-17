@@ -48,7 +48,7 @@ article{border-bottom:1px solid var(--line)}
 <div class="total" id="totals"></div>
 <details><summary>How to read completion</summary>
 <p>Rows marked accepted in the inventory rank first. Captured cameras follow, then changed or unverified captures, rows with related cameras and pending work. Ties use frame count and recency. Related views come from the subject or its host. A camera near a material or placement cannot establish that it was visible.</p>
-<p>Captured means the PNG checksum, camera pose and scene metadata digest agree with the render receipt. Those receipts do not establish whether binary meshes, textures or lighting have changed. Inspect the actual views before recording a decision. Review decisions are read only from the inventory.</p>
+<p>Captured means the PNG checksum, camera, local mesh ranges, surface inputs and lighting agree with the render receipt. Retained frames passed the same checks after a scene revision. Camera bounds and likely shadow blockers estimate what contributes. Indirect reflections may still change. Inspect the actual views before recording a decision. Review decisions are read only from the inventory.</p>
 <p id="source"></p></details>
 <details id="walk"><summary>Route checks</summary><div id="tests"></div></details>
 <form role="search">

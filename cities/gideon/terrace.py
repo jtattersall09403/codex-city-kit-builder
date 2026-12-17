@@ -68,10 +68,8 @@ def pitched(f,n=2,d=2):
   with f.at(a=0 if side==1 else pi):
    slope=hypot(H,W)
    with f.at(0,-W,0,axes=np.array([[1,0,0],[0,W/slope,-H/slope],[0,H/slope,W/slope]])):
-    B('umber',0,slope*.5,-.047,L,slope,.157,.017)
-    if not f.lod:
-     from joinery import eaves
-     eaves(f,L,slope)
+    import roofing
+    roofing.sheet(f,L,slope,bed=.0315,thickness=.157,m='umber')
    f.beam('oak',(-L*.5,-W+.063,-.146),(L*.5,-W+.063,-.146),.222,.268,.015)
    for x in np.arange(-L*.5+.321,L*.5,.614):f.beam('drift',(x,-W,-.211),(x,-W+.794,-.064),.151,.121,.008)
    with f.at(L*.5-.559,0,0,pi/2):
@@ -84,7 +82,7 @@ def pitched(f,n=2,d=2):
      for j in [1,2,3]:
       h=H*(1-j*.748/(W-.347))
       if h>.24:B('oak',s*j*.748,-.166,h/2,.113,.161,h,.009)
- f.beam('clay',(-L/2-.16,0,H),(L/2+.16,0,H),.246,rounds=10)
+ roofing.ridge(f,L+.32,H)
 def register(lib):
  lib['StairSeat']=lambda f:f.box('wash',0,0,-.317,4.947,1.182,.634,.009,True)
  lib.update(Terrace=retain,UrnPier=guard,Tread=tread,Cheek=cheek)

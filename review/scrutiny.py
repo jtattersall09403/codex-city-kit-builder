@@ -13,7 +13,7 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def build_hash():
  h=hashlib.sha256()
  for p in [root/k for k in ['atlas/city.json','atlas/city0.bin','atlas/city1.bin','src/light.py','src/render.py','src/film.py','src/export.py','src/writer.cpp']]+sorted((root/'materials').glob('*')):
-  h.update(p.name.encode());h.update(p.read_bytes())
+  h.update(p.name.encode());h.update(dependencies.render_bytes(p) if p.name=='render.py' else p.read_bytes())
  # Account for all emitters in the build digest, and only sampled contributors
  # in each camera digest. A new socket selector can leave distant views intact.
  city=json.loads((root/'atlas/city.json').read_text())

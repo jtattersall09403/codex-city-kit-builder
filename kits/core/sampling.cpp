@@ -431,7 +431,10 @@ void smooth(V*src,int n,int count,const int*idx,double threshold){
  }
  for(int i=0;i<count;i++)offset[i+1]+=offset[i];
  for(int i=n-1;i>=0;i--)order[--offset[idx[i]+1]]=i;
- std::vector<Vec> normals;
+ std::vector<Vec> normals,refs;
+ std::vector<int> cluster;
+ constexpr double nearFlat=.9781476007338057; // cos(12 degrees)
+ constexpr double cone=.9510565162951535;     // cos(18 degrees)
  for(int i=0;i<count;i++){
   int lo=offset[i+1],hi=(i+1==count)?n:offset[i+2],size=hi-lo;
   if(size<2)continue;
@@ -439,11 +442,38 @@ void smooth(V*src,int n,int count,const int*idx,double threshold){
   for(int j=0;j<size;j++){
    const V&v=src[order[lo+j]];normals[j]={v[3],v[4],v[5]};
   }
+  // A lightly rippled face can straddle the smoothing cutoff to its
+  // chamfer. Use one decision direction for that face at this weld.
+  // Keep the original corner weights, positions and UV splits.
+  refs=normals;
+  if(size>2 && threshold<cone){
+   cluster.resize(size);
+   for(int j=0;j<size;j++)cluster[j]=j;
+   // Link nearby directions. At most size-1 merges per fan.
+   for(int j=1;j<size;j++)for(int k=0;k<j;k++){
+    if(normals[j].dot(normals[k])<nearFlat)continue;
+    int old=cluster[j],rep=cluster[k];
+    if(old!=rep)for(int l=0;l<=j;l++)if(cluster[l]==old)cluster[l]=rep;
+   }
+   for(int j=0;j<size;j++)if(cluster[j]==j){
+    Vec sum{};
+    for(int k=0;k<size;k++)if(cluster[k]==j){
+     double w=weight[order[lo+k]];Vec p=normals[k];
+     sum.x+=w*p.x;sum.y+=w*p.y;sum.z+=w*p.z;
+    }
+    // Avoid bridging a long chain around a pole. Keep independent
+    // facet tests if the connected set spreads beyond the cone.
+    if(sum.dot(sum)<1e-18)continue;
+    Vec dir=sum.unit();bool compact=true;
+    for(int k=0;k<size;k++)if(cluster[k]==j && dir.dot(normals[k])<cone)compact=false;
+    if(compact)for(int k=0;k<size;k++)if(cluster[k]==j)refs[k]=dir;
+   }
+  }
   for(int j=0;j<size;j++){
    Vec avg{};
    for(int k=0;k<size;k++){
     Vec p=normals[k];
-    if(normals[j].dot(p)>threshold){
+    if(refs[j].dot(refs[k])>threshold){
      double w=weight[order[lo+k]];
      avg.x+=w*p.x;avg.y+=w*p.y;avg.z+=w*p.z;
     }

@@ -3,6 +3,7 @@ import importlib.util
 import json
 from pathlib import Path
 import struct
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -91,7 +92,7 @@ class Standalone(unittest.TestCase):
         result=viewer.prepare(self.site,self.cache)
         self.assertEqual(result['review'],dict(records=3,cameras=1,captureRecords=1,markedAccepted=0))
         data=viewer.read(self.output/'register.json')
-        self.assertEqual([r['state'] for r in data['rows']],['related','captured','pending'])
+        self.assertEqual([r['state'] for r in data['rows']],['related','unverified','pending'])
         self.assertEqual(data['rows'][2]['piece'],'P')
         first=data['captures']['Bridge'][0]
         self.assertEqual((self.output/first['file']).read_bytes(),frame.read_bytes())
@@ -102,12 +103,52 @@ class Standalone(unittest.TestCase):
         self.assertNotIn('file',updated['captures']['Bridge'][0])
         self.assertFalse(any(r['accepted'] for r in updated['rows']))
 
+    def test_local_receipt_survives_rebuild_and_detects_visible_binary_edit(self):
+        sys.path.insert(0,str(SCRIPT.parents[1]/'review'))
+        try:
+            import scene_dependencies as proof
+        finally:
+            sys.path.pop(0)
+        src=self.cache.parent/'src'
+        src.mkdir()
+        for name in ('render.py','light.py'):
+            (src/name).write_text('# fixture')
+        path=self.log_capture().with_suffix('.json')
+        record=viewer.read(path)
+        scene=proof.Scene(self.atlas,proof.Inputs(src,self.cache.parent/'materials'))
+        settings=dict(level=0,grey=True,neutral=True,raw=True)
+        record.update(grey=True,dependencies=scene.receipt(record['pose'],settings))
+        path.write_text(json.dumps(record))
+        self.scene['layout'][0][5]='renamed'
+        (self.atlas/'city.json').write_text(json.dumps(self.scene))
+        (self.atlas/'city1.bin').write_bytes(bytes(96))
+        viewer.prepare(self.site,self.cache)
+        data=viewer.read(self.output/'register.json')
+        self.assertEqual(data['rows'][1]['state'],'captured')
+        self.assertTrue(data['captures']['Bridge'][0]['retained'])
+        extra=self.site/'Review'/'Render02'
+        extra.mkdir()
+        (extra/'Bridge.png').write_bytes(path.with_suffix('.png').read_bytes())
+        (extra/'Bridge.json').write_text(json.dumps(dict(record,pose=[[4,3,5],[0,0,0],30])))
+        viewer.refresh(self.site,assets=self.cache)
+        data=viewer.read(self.output/'register.json')
+        self.assertEqual(data['rows'][1]['state'],'captured')
+        self.assertEqual({f['state'] for f in data['captures']['Bridge']},{'captured','changed'})
+        # UV change inside the referenced triangle leaves the AABB intact.
+        mesh=self.atlas/'city0.bin'
+        mesh.write_bytes(mesh.read_bytes()[:-4]+struct.pack('<f',.3))
+        other=self.site/'other'
+        viewer.prepare(self.site,self.cache,output=other)
+        data=viewer.read(other/'register.json')
+        self.assertEqual(data['rows'][1]['state'],'changed')
+        self.assertFalse(data['rows'][1]['accepted'])
+
     def test_wrong_revision_missing_capture_and_refusal_to_mix_sites(self):
         frame=self.log_capture()
         path=frame.with_suffix('.json')
         path.write_text(json.dumps(dict(viewer.read(path),revision='external-'+'0'*64)))
         viewer.prepare(self.site,self.cache)
-        self.assertEqual(viewer.read(self.output/'register.json')['rows'][1]['state'],'changed')
+        self.assertEqual(viewer.read(self.output/'register.json')['rows'][1]['state'],'unverified')
         frame.unlink()
         viewer.refresh(self.site)
         self.assertEqual(viewer.read(self.output/'register.json')['rows'][1]['state'],'unverified')

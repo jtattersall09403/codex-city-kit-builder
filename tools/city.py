@@ -111,6 +111,7 @@ def run_task(args):
             stage=Path(td)/'rooms'
             run(sys.executable,'src/roomset.py',str(stage))
             run(sys.executable,'src/roomcheck.py',str(stage),'--out','Review/roomcheck','--strict')
+            run(sys.executable,'src/clearance.py',str(stage),'--strict','--base-mm','3','--out','Review/clearance.json')
             previous=None
             if folder.exists():
                 run(sys.executable,'src/room_review.py')

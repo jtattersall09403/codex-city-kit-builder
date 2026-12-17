@@ -31,6 +31,12 @@
   "galleryDatum": -2.604,
   "sandDatum": -3.284
  },
+ "allowances": {
+  "benchOffset": 1.274,
+  "duelRadius": 2.025,
+  "inventory": [-1.117,10.313,0.03,1.5707963267948966],
+  "inventoryExtent": [0.698,0.647,0.957]
+ },
  "roles": [
   "crowd",
   "buyers",

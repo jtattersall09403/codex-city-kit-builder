@@ -106,14 +106,9 @@ def finial(f,m,x,y,profile,n=12,a=0,*,mortise=None):
     toe=(z+(q[0]-z)*fillet/span,r+(q[1]-r)*fillet/span)
     section.extend([land,toe] if not j else [toe,land])
    else:section.append(p)
-  else:
-   prev,nxt=profile[j-1],profile[j+1]
-   L,R=dist(prev,p),dist(nxt,p)
-   roll=min(.0046,.127*min(L,R),.062*r)
-   if roll>1e-5 and (prev[0]-z)*(nxt[0]-z)+(prev[1]-r)*(nxt[1]-r)>-.721*L*R:
-    for q,span in ((prev,L),(nxt,R)):
-     section.append((z+(q[0]-z)*roll/span,r+(q[1]-r)*roll/span))
-   else:section.append(p)
+  else:section.append(p)
+ from polish import cut_profile
+ section=cut_profile(section,m)
  # V is distance along the turning profile, including level ledges.
  edge=[tau*max(r for _,r in profile)*i/n for i in range(n+1)]
  strips=[]

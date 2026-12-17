@@ -258,6 +258,7 @@ def compile_rooms(rows,site,output,walk=False):
   parts=[[key,0,0,0,0],['Leaf',*record['transform']],*record['parts']]
   layout=[[*p,host,1,1,1] for p in parts]
   city,counts=roomset.bake(directory,library,layout,meta)
+  roomset.seat(directory,city,record)
   digest=hashlib.sha256()
   for path in ('city.json','city0.bin','city1.bin'):
    with (directory/'atlas'/path).open('rb') as stream:

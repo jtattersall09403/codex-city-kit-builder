@@ -38,7 +38,8 @@ def house(A,bays=(3,2),levels=2,style=('brick','plaster'),entry=None,blank=(),ch
  if chimney:A('Chimney',-n*1.012,.511,3.4*levels+(.82*d if neighbours else .19*d))
  for x in dormers:
   if abs(x)>1.6*n-1.256:raise ValueError('dormer beyond edge of roof')
-  A('Dormer',x,-1.6*d+.317,3.4*levels+.357)
+  from roofing import dormer_pose
+  dormer_pose(A,x,d,3.4*levels,'pan' if neighbours else roof,n)
 def quay(A,bays,drains=(),rub=(),rings=(),wear=()):
  for j,kind in enumerate(bays):
   if kind not in ('stairs','bitt','hoist','warp','gauge','clear'):raise ValueError(kind)
@@ -158,7 +159,7 @@ def catalogue():
  city=json.load(open('atlas/city.json'))
  entries={}
  for key,v in city['pieces'].items():
-  if key in ('Water','Land') or key.startswith(('Lane','Yard','Saddle','LeanTo','RimLink','LeanReed')):continue
+  if key in ('Water','Land') or key.startswith(('Lane','Yard','Saddle','LeanTo','RimLink','LeanReed','Dormer','Soaker')):continue
   g=geometry(city,key,0);pos=np.concatenate(list(g.values()))[:,:3]
   entries[key]=dict(bounds=[f(pos,0).astype(float).round(5).tolist() for f in (np.min,np.max)],materials=list(g),sockets=v['sockets'],proxies=len(v['hulls']),near=sum(n for _,i,n in v['0'])//3,far=sum(n for _,i,n in v['1'])//3)
  Path('survey/catalogue.json').write_text(json.dumps(entries,indent=1))
@@ -186,14 +187,16 @@ def publish(spec,folder):
  manifest=dict(pieces=index,layout=rows,surfaces=meta)
  (out/'city.json').write_text(json.dumps(manifest,separators=(',',':')))
  print(len(rows),'placements',len(index),'parts',len(extras),'fitted roofs')
-if __name__=='__main__':
- if len(sys.argv)==1:print(len(catalogue()),'kit entries')
- else:publish(json.load(open(sys.argv[1])),Path(sys.argv[2]))
-
 def variants(rows,entries):
+ import roofing
+ dormers={}
+ roofing.register_dormers(dormers,40)
+
  extras={}
  for key in dict.fromkeys(r[0] for r in rows):
   if key in entries:continue
+  if key.startswith('Soaker'):extras[key]=roofing.fitted(key);continue
+  if key in dormers:extras[key]=dormers[key];continue
   if key in reedcourt.variants:extras[key]=reedcourt.variants[key];continue
   if key in backing.variants:extras[key]=backing.variants[key];continue
   if key in returns.variants:extras[key]=returns.variants[key];continue
@@ -205,3 +208,7 @@ def variants(rows,entries):
    with f.at(a=pi/2 if w<d else 0):hip(f,max(w,d)*3.2+1.04,min(w,d)*3.2+1.04,0,1.46*min(w,d),max(.17,3.2*abs(w-d)+1.22))
   extras[key]=roof if key.startswith('Hip') else lambda f,n=n,d=d:pitched(f,n,d)
  return extras
+
+if __name__=='__main__':
+ if len(sys.argv)==1:print(len(catalogue()),'kit entries')
+ else:publish(json.load(open(sys.argv[1])),Path(sys.argv[2]))

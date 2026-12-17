@@ -106,7 +106,7 @@ class House:
   y=-.606 if self.thin else -D+1.431
   if self.thin and self.n>2 and q<0:q+=.26
   if inside:q=1.03;y=-.637
-  if self.trade=='vat':q=2.254;y=-.674
+  if self.trade=='vat':q=2.063;y=-.674
   self.checks['work']=[q,y,.019]
   if not self.thin:self.checks['central']=[.21,-.141,.021]
   if upper:
@@ -144,6 +144,8 @@ class House:
     else:cx=(.869 if self.gallery else W-1.189);cy=-D+.746;zz=upper if upper and ('storage' in role or 'armour' in role) else H if self.k=='25' else 0
     reserve(role,cx,cy,zz+.019,.562,.722,.972)
     self.checks['storage']=[cx-.875 if cx>0 else cx+.875,-.856 if self.n==2 and self.thin and upper else cy,zz+.019]
+    # Approach the store past the projecting nose of the folding board.
+    if self.trade=='vat':self.checks['storage'][1]=cy+.133
    elif self.k in ('19','25','36'):
     reserve(role,1.252 if i else -.627,-D+(.816 if self.thin else 1.571),H+.01,.782,.743,1.87)
    else:
@@ -157,19 +159,20 @@ class House:
     reserve('loom',3.315,.454,.021,1.352,1.036,1.835)
     self.checks['shuttle']=[2.335,-.632,.019]
    else:
-    reserve('kettle',3.432,-.729,.339,.501,.501,.481)
+    reserve('kettle',3.432,-.729,.339,.488,.488,.481)
     self.checks['helper']=[1.239,-.739,.021]
  def services(self,reserve):
   if self.trade=='factor':
    self.checks.update(mage=[2.615,-2.351,.021],client=[2.567,-.658,.021],
-    vault=[-2.633,-1.903,.021],guard=[-.673,-1.573,.021],
+    vault=[-2.633,-1.903,.021],guard=[-.673,-1.573,.037],
     inventory=[3.565,-2.31,.021],factor=[-.573,-1.779,H],ledger=[.774,-1.217,H])
    reserve('Company mage',2.615,-2.351,.021,.891,.879,1.831)
    reserve('client',2.567,-.658,.021,.921,.92,1.831,pi)
    reserve('spell inventory',4.284,-2.421,.021,.569,.658,.879,pi/2)
    reserve('vault door',-1.65,-1.903,.049,1.472,.159,2.149,-pi/2)
    reserve('evidence chest',-3.819,-1.902,.026,1.067,.639,.857,-pi/2)
-   reserve('guard',-.673,-1.573,.021,.881,.881,1.831)
+   # The guard stands across the raised stone returns of the inlaid band.
+   reserve('guard',-.673,-1.573,.037,.881,.881,1.831)
    self.views['Hall']=[[.124,-2.478,1.58],[1.104,1.282,1.474],18]
    self.views['Vault']=[[.685,-.472,1.527],[-1.961,-1.868,1.448],20]
    self.views['Factor']=[[-.498,-.436,1.541],[2.966,-1.813,1.479],21]
@@ -183,7 +186,7 @@ class House:
    reserve('herbalist vendor',-1.558,-.301,.021,.879,.884,1.839,pi)
    reserve('buyer',-1.517,-2.246,.021,.928,.917,1.839)
    reserve('vendor inventory container',-3.84,-2.371,.024,1.07,.716,.966)
-   reserve('alchemy laboratory station',5.321,-1.179,.024,2.021,1.089,2.011,pi/2)
+   reserve('alchemy laboratory station',5.321,-1.179,.03,2.021,1.089,2.011,pi/2)
    reserve('alchemist',4.032,-1.136,.021,.912,.91,1.836,-pi/2)
    reserve('observer',3.124,.117,.021,.921,.921,1.836)
    reserve('private container',.137,-2.526,H+.018,1.078,.654,.871)

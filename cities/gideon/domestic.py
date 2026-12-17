@@ -24,7 +24,8 @@ def dress(lib,homes,at):
   if j in (8,9,12,15,16,17,19,20,22,25,27,30,31,33,34):
    n,d=h['bays']
    sign=1 if j%2 else -1
-   A('Dormer',.43*sign*(n-2),-d*1.6+.317,h['levels']*3.4+.357)
+   from roofing import dormer_pose
+   dormer_pose(A,.43*sign*(n-2),d,h['levels']*3.4,'pitch' if j==15 else 'hip' if j in (20,30) else 'pan',n)
   if j in (14,17,22,24,25,29,30,34):
    n,d=h['bays']
    # Reserve the upper arrival and the whole vertical stack of the rain outlet.

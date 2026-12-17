@@ -61,10 +61,11 @@ def signature(site):
     return hashlib.sha256(''.join(sha(site/p) for p in paths).encode()).hexdigest()
 
 
-def captures(site,views,output):
+def captures(site,views,output,assets):
     root=site/'Review'
     revision='external-'+sha(site/'atlas/city.json')
     history={}
+    local=None
     for path in sorted(root.glob('*/*.json')):
         if path.stem not in views or path.parent.name.lower()=='studies' or path.is_symlink() or path.parent.is_symlink():
             continue
@@ -103,24 +104,36 @@ def captures(site,views,output):
                 row['file']=name
                 if record.get('pose') is not None and record['pose']!=views[path.stem]:
                     row.update(state='changed',reason='Camera pose changed')
+                elif 'dependencies' in record:
+                    import sys
+                    if local is None:
+                        sys.path.insert(0,str(ROOT/'review'))
+                        try:
+                            import scene_dependencies as provenance
+                        finally:
+                            sys.path.pop(0)
+                        inputs=provenance.Inputs(assets.parent/'src',assets.parent/'materials')
+                        local=provenance.Scene(site/'atlas',inputs)
+                    state,reason=provenance.compare(local,views[path.stem],record['dependencies'])
+                    row.update(state=state,reason=reason,retained=state=='captured' and row['revision']!=revision)
                 elif not record.get('pose') or not re.fullmatch(r'external-[0-9a-f]{64}',str(row['revision'])):
                     row.update(state='unverified',reason='Missing original pose or scene metadata digest')
                 elif row['revision']!=revision:
-                    row.update(state='changed',reason='Scene metadata changed')
+                    row.update(state='unverified',reason='Earlier scene metadata differs without local input proof')
                 else:
-                    row.update(state='captured',reason='Image, camera and scene metadata match')
+                    row.update(state='unverified',reason='Legacy image and camera match. Local input proof unavailable')
         history.setdefault(path.stem,[]).append(row)
     for frames in history.values():
         frames.sort(key=lambda x:(x['date'],x['label']),reverse=True)
     return history
 
 
-def review(site,output,scene,survey,views):
+def review(site,output,scene,survey,views,assets):
     folder=site/'Review'
     pending=folder/'pending.json'
     inventory=read(pending) if pending.is_file() else []
     require(isinstance(inventory,list),'Expected an inventory list')
-    history=captures(site,views,output)
+    history=captures(site,views,output,assets)
     hosts={}
     def related(host):
         key=host.replace('/','__')
@@ -157,7 +170,7 @@ def review(site,output,scene,survey,views):
         accepted=raw.get('accepted') is True
         state='pending'
         if kind=='view' and frames:
-            state=frames[0]['state']
+            state='captured' if any(f['state']=='captured' for f in frames) else frames[0]['state']
         elif frames:
             state='related'
         row=dict(kind=kind,id=key,cameras=cameras,hosts=links,accepted=accepted,
@@ -181,11 +194,11 @@ def review(site,output,scene,survey,views):
                 markedAccepted=sum(row['accepted'] for row in rows))
 
 
-def refresh(site,output=None,**_):
+def refresh(site,output=None,assets=DEFAULT_ASSETS,**_):
     site=Path(site).resolve()
     dest=Path(output).resolve() if output else site/'viewer'
     require(read(dest/'site.json').get('signature')==signature(site),'Site inputs changed. Stage a fresh viewer.')
-    return review(site,dest,read(site/'atlas/city.json'),read(site/'survey/site.json'),read(site/'survey/views.json'))
+    return review(site,dest,read(site/'atlas/city.json'),read(site/'survey/site.json'),read(site/'survey/views.json'),Path(assets).resolve())
 
 
 def prepare(site,assets=DEFAULT_ASSETS,output=None,copy=False,clay=False):
@@ -237,7 +250,7 @@ def prepare(site,assets=DEFAULT_ASSETS,output=None,copy=False,clay=False):
         for name in ('THREE-LICENSE.txt','texture-stream.js'):
             shutil.copyfile(ROOT/'viewer/web'/name,stage/name)
         (stage/'site.json').write_text(json.dumps(info,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf8')
-        totals=review(site,stage,scene,survey,views)
+        totals=review(site,stage,scene,survey,views,assets)
         target.mkdir()
         for file in stage.iterdir():
             file.rename(target/file.name)

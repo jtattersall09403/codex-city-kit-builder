@@ -14,7 +14,10 @@ def circle(radius,minimum,material):
  # True circle stations. Splitting the straight chord afterwards cannot
  # recover curvature. Keep radial error and highlight steps bounded separately.
  err=.00029 if lookup[material] in ('forged','glass') else .00072
- return max(minimum,12,ceil(pi/acos(max(-1.,1-err/max(radius,.0001)))),ceil(radius*tau/.035))
+ # Enough stations for the outline at arm's length. A rivet and a
+ # hand-sized boss do not occupy the same number of screen pixels.
+ angular=32 if radius>=.037 else 24 if radius>=.016 else 16
+ return max(minimum,angular,ceil(pi/acos(max(-1.,1-err/max(radius,.0001)))),ceil(radius*tau/.035))
 
 def archline(x,z,r,rise,material,minimum=12):
  count=max(minimum,ceil(circle(max(r,rise),2*minimum,material)/2))
@@ -46,8 +49,40 @@ def voussoir(f,m,x,y,z,r,t,depth,a,b,rise):
     uv=[(w,travel[i+k//2]) for k,w in enumerate((0,bev*1.414,bev*1.414,0))]
    f.face(m,poly,shift,uv)
 
+def cut_profile(profile,m):
+ """Tangent cuts inside the stock. End seats and axial planes stay fixed.
+ Use the section itself for fillets, before the circumferential cut.
+ """
+ points=[]
+ for z,r in profile:
+  if r<0:raise ValueError('negative radius in lathe profile')
+  if not points or hypot(points[-1][0]-z,points[-1][1]-r)>1.e-7:points.append((z,r))
+ if len(points)<3:return points
+ result=[points[0]]
+ for left,p,right in zip(points,points[1:],points[2:]):
+  z,r=p
+  l,u=left[0]-z,left[1]-r
+  h,v=right[0]-z,right[1]-r
+  A,B=hypot(l,u),hypot(h,v)
+  turn=acos(max(-1,min(1,-(l*h+u*v)/(A*B))))
+  # Lathe beads have broad blends. A rebate or a seating shoulder
+  # retains its functional land with only a narrow eased arris.
+  if turn<.182 or turn>2.48 or r<.001:
+   result.append(p);continue
+  d=min(.463*min(A,B),.39*r,.016) if turn<.97 and l*h<0 else min(.184*min(A,B),.48*edge(m,0,2*r))
+  if d<.00034:
+   result.append(p);continue
+  count=max(2,ceil(sqrt(d*sin(turn/2)/.00042)))
+  for i in range(count+1):
+   t=i/count
+   a,b=d*(1-t)**2/A,d*t*t/B
+   result.append((z+a*l+b*h,r+a*u+b*v))
+ result.append(points[-1])
+ return result
+
 def turned(f,m,x,y,profile,n,phase):
  # Shared continuous UV development for a lathe, stone shaft or iron pin.
+ profile=cut_profile(profile,m)
  rings=[];travel=[0.];seed=1.132*x-2.371*y+profile[0][0]
  for j,(z,r) in enumerate(profile):
   if j:
@@ -95,3 +130,51 @@ def loop(f,m,x,y,z,r,wire,phase=0):
   for j in range(section):
    poly=[p[j-1],p[j],q[j],q[j-1]][::-1]
    f.face(m,poly,uv=[(a*tau*wire/section,b*tau*r/steps) for a,b in [(j-1,i+1),(j,i+1),(j,i),(j-1,i)]])
+
+def scroll(f,m,points,width,rounds=0):
+ """Draw planar strip or round stock along a smoothed open path.
+ Preserves end centres, has no internal caps and unwraps along actual length.
+ """
+ P=np.asarray(points,float)
+ if P.ndim!=2 or P.shape[1]!=3 or len(P)<2 or not np.isfinite(P).all() or width<=0:
+  raise ValueError('invalid bar dimensions')
+ if len(P)==2:return f.beam(m,*P,width,rounds=rounds)
+ _,s,V=np.linalg.svd(P-P.mean(axis=0),full_matrices=False)
+ if s[2]>.0001 or s[1]<.00001:raise ValueError('supply a non-collinear planar bending pattern')
+ N=V[2]
+ # Clamp end knots. Extend the first and last tangents to their seats.
+ path=[P[0]]
+ for j,(a,b,c) in enumerate(zip(P,P[1:],P[2:])):
+  lo=a if j==0 else (a+b)/2
+  hi=c if j==len(P)-3 else (b+c)/2
+  l,r=b-lo,hi-b
+  if min(np.linalg.norm(l),np.linalg.norm(r))<1.e-6:raise ValueError('coincident control points')
+  theta=acos(np.clip((l@r)/(np.linalg.norm(l)*np.linalg.norm(r)),-1,1))
+  steps=max(2,ceil(theta/.185),ceil(sqrt(np.linalg.norm(l-r)/.002)))
+  for i in range(1,steps+1):
+   t=i/steps
+   path.append((1-t)**2*lo+2*t*(1-t)*b+t*t*hi)
+ R=width/2
+ if rounds:
+  n=circle(R,rounds,m)
+  xy=[(R*cos(i*tau/n),R*sin(i*tau/n)) for i in range(n)]
+ else:
+  k=R-min(edge(m,0,width),.32*R)
+  xy=[(-k,-R),(k,-R),(R,-k),(R,k),(k,R),(-k,R),(-R,k),(-R,-k)]
+ u=[0.]
+ for j,p in enumerate(xy):u.append(u[-1]+hypot(p[0]-xy[j-1][0],p[1]-xy[j-1][1]))
+ v=0.
+ for i,p in enumerate(path):
+  t=path[min(i+1,len(path)-1)]-path[max(i-1,0)]
+  t/=np.linalg.norm(t)
+  across=np.cross(t,N)
+  w=1+.026*sin(69*v)+.017*cos(118*v)+.008*sin(277*v)
+  ring=[p+N*x*w+across*y*(2-w) for x,y in xy]
+  if i==0:f.face(m,ring[::-1])
+  else:
+   h=v+np.linalg.norm(p-path[i-1])
+   for j in range(len(ring)):
+    f.face(m,[prev[j-1],prev[j],ring[j],ring[j-1]],uv=[(u[j],v),(u[j+1],v),(u[j+1],h),(u[j],h)])
+   v=h
+  prev=ring
+ f.face(m,ring)

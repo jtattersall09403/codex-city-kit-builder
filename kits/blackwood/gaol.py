@@ -238,12 +238,51 @@ def transform(r):
 def register(lib,spec=plan):
  for r in validate(spec).values():lib[key_for(r)]=partial(chamber,r=r,H=spec['shaft'],abandoned=spec.get('state')=='abandoned')
 
+def programme(spec):
+ # All station positions are relative to the bay floor. A marker describes
+ # clear space for a future game reference. The abandoned keep has no staff.
+ checks={};routes={};reserves=[];gates=[]
+ options=spec.get('allowances',{})
+ if not options:return {}
+ def marker(name,x,y,z,a=0):
+  checks[name]=[x,y,z]
+  reserves.append(dict(role=name+' marker',position=[x,y,z,a],extent=[.916,.916,1.84]))
+ for r in spec['rooms']:
+  key,X,Y,Z,heading=transform(r);kind=r['kind']
+  if kind=='shaft':
+   marker('hatch return',X,Y-1.074,Z+.041)
+   marker('hatch follower',X+1.263,Y-1.245,Z+.027)
+  if kind in ('archive','cell'):
+   # The closed leaf lies in the west iron screen. Its hinge pin sits
+   # outside the bounding box of the leaf. Sweep inward towards the north.
+   w,t,h=options['gateExtent']
+   x=X-half+1.168;z=Z+.026
+   role=r['name']+' rusted gate'
+   reserves.append(dict(role=role,position=[x,Y,z,-pi/2],extent=[w,t,h]))
+   gates.append(dict(role=role,hinge=[x,Y+1.037,z],swingDegrees=90,
+                     open=[x+1.037,Y+1.037,z,0]))
+   marker(key+' latch',x-.87,Y,z,-pi/2)
+   marker(key+' visitor',X+1.089,Y+.552,z,pi/2)
+   marker(key+' follower',X+1.089,Y-.782,z,pi/2)
+   routes[key+' passage']=[[x-.87,Y,Z],[X+.374,Y,Z],[X+1.089,Y+.552,Z]]
+  if kind in ('bridge','flight'):
+   # Two paths 1.10 m apart, tested in addition to the centreline.
+   for s in (-1,1):
+    trace=([(-3.1,0),(-2.265,-step*.5),(2.265,-drop+step*.5),(3.1,-drop)]
+           if kind=='flight' else [(-3.16,0),(3.16,0)])
+    path=[]
+    for u,h in trace:
+     x,y=around(u,s*options['offset'],heading)
+     path.append([X+x,Y+y,Z+h])
+    routes[key+(' outbound' if s==1 else ' return')]=path[::s]
+ return dict(reserves=reserves,checks=checks,routes=routes,gates=gates,state=spec['state'])
+
 def rooms(spec=plan):
  H=spec['shaft']
  return {spec['name']:dict(exterior=spec['name'],shell='Gaol',door='Hatch',
     transform=[0,0,H,0],arrival=[0,-1.074,.041,0],
     parts=[transform(r) for r in validate(spec).values() if r['kind']!='shaft'],
-    exposure=1.55,views=spec.get("views",{}),**(dict(lights=ruin_light(spec)) if spec.get('state')=='abandoned' else {}))}
+    **programme(spec),exposure=1.55,views=spec.get("views",{}),**(dict(lights=ruin_light(spec)) if spec.get('state')=='abandoned' else {}))}
 
 def ruin_light(spec):
  # Preview indirect bounce per vaulted bay, with directional keys at vents.
@@ -355,7 +394,9 @@ def breach(f):
  # The future movable cell gate is a marker only.
  for s in (-1,1):
   with f.at(s*1.752,1.168,0):grate(f,1.291,2.981)
-  f.box('patina',s*1.102,1.168,.176,.247,.244,.352,.022)
+  # Set the pin-side shoe back to clear the moving heel at floor level.
+  if s<0:f.box('patina',-1.157,1.112,.176,.247,.208,.352,.022)
+  else:f.box('patina',s*1.102,1.168,.176,.247,.244,.352,.022)
   if s<0:
    for z in (.567,2.161):f.turn('iron',s*1.037,1.167,[(z-.116,.042),(z+.106,.042)],8)
  f.box('oak',0,1.168,2.956,5.012,.221,.233,.013)

@@ -105,6 +105,10 @@ def graze(scene,side,eye,aim):
 from room_review import revision, look
 
 def run(args):
+ # BEGIN RECEIPT
+ import scene_dependencies as provenance
+ inputs=provenance.Inputs(Path(__file__).resolve().parent,Path('materials'))
+ # END RECEIPT
  index=json.loads((args.root/'index.json').read_text())
  jobs=[];names=set();shells=set()
  for room in index.values():
@@ -119,6 +123,9 @@ def run(args):
  if not jobs or set(args.views or [])-names or set(args.only or [])-shells:raise ValueError('unknown room or view')
  for room,directory,folder,cameras in jobs:
   if revision(directory)!=room['revision']:raise ValueError('stale geometry for '+room['shell'])
+  # BEGIN RECEIPT
+  local=provenance.Scene(directory/'atlas',inputs,room)
+  # END RECEIPT
   signature=look(directory,room,args.clay,args.raw)
   scene=scene_for(directory,room,args);cam=scene.camera
   inspection={};captures={}
@@ -128,11 +135,19 @@ def run(args):
    cam.location=eye;cam.rotation_euler=(Vector(aim)-Vector(eye)).to_track_quat('-Z','Y').to_euler()
    cam.data.lens=lens;scene.render.filepath=str((folder/(k+'.png')).resolve())
    if args.graze:inspection[k]=graze(scene,args.graze,eye,aim)
+   # BEGIN RECEIPT
+   settings=dict(level=0,grey=args.clay,raw=args.raw,graze=args.graze,aspect=args.res/(args.res*3//4))
+   if args.graze:settings['inspection']=inspection[k]
+   receipt=local.receipt(room['views'][k],settings)
+   # END RECEIPT
    if args.raw:b.ops.render.render(write_still=True)
    else:
     import film
     film.render(scene)
    captures[k]=dict(pose=room['views'][k],sha256=hashlib.sha256(Path(scene.render.filepath).read_bytes()).hexdigest())
+   # BEGIN RECEIPT
+   captures[k]['dependencies']=receipt
+   # END RECEIPT
   log=dict(room=room['name'],revision=room['revision'],views=cameras,blender=b.app.version_string,
            spp=args.spp,width=args.res,raw=args.raw,textureLimit=args.maps,exposure=room['exposure'],
            clay=args.clay,look=signature,graze=inspection,captures=captures,lights=room['lights'])

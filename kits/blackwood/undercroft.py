@@ -4,7 +4,32 @@ from footway import stone
 from fittings import lantern
 PLAN=site_plan('undercroft.json')
 K=math.tan(pi/12)
-def rooms():return {PLAN['name']:PLAN['room']}
+def rooms(plan=PLAN):
+ room=dict(plan['room'])
+ uses=plan.get('allowances')
+ if not uses:return {plan['name']:room}
+ targets=plan['targets'];b=plan['bearing'];z=b['sand'];checks={};reserves=[]
+ def actor(role,x,y,h,yaw=0,public=True):
+  # Old station targets and the two separate circulation networks remain
+  # intact. Pit actors use the challenge and retreat routes in paths().
+  if public:checks[role]=[x,y,h]
+  reserves.append(dict(role=role+' marker',position=[x,y,h,yaw],extent=[.916,.916,1.84]))
+ for side,name in [(-1,'challenger'),(1,'novice')]:
+  yaw=side*pi/2
+  # Stage fighters against the bench, beyond the two customer paths.
+  x=side*(b['wall']-uses['benchOffset'])
+  actor(name+' queue',x,1.158,.03,yaw)
+  actor(name+' second',x,-1.158,.03,yaw)
+  actor(name+' duel start',side*uses['duelRadius'],0,z+.039,yaw,False)
+  radius=b['gallery']+1.554
+  actor(name+' spectator',side*radius*sin(pi/3),-radius*.5,.03,side*pi/3)
+ actor('yield',*targets['yield'][:2],z+.039,-pi/2,False)
+ actor('Drusus Faleria',*targets['Drusus'][:2],.032,pi)
+ actor('customer',*targets['buyer'][:2],.032)
+ reserves.append(dict(role='private vendor inventory',position=uses['inventory'],extent=uses['inventoryExtent']))
+ room.update(checks=checks,reserves=reserves,services=[dict(record=['gideon',15],service='fence',
+             reserves=['Drusus Faleria marker','customer marker','private vendor inventory'])])
+ return {plan['name']:room}
 def register(lib):lib[PLAN['room']['shell']]=hall
 def voussoirs(f,y,width,base,spring,crown,depth=.41):
  # Keystone and intrados on both faces of an open arch.
@@ -237,6 +262,16 @@ def paths(plan=PLAN):
  yield 'challenge',[[-9,0,0],[-r,0,0],[-r+1.33,0,z],[r-1.33,0,z],[r,0,0],[9,0,0]]
  for s,name in [(-1,'west'),(1,'east')]:
   yield name,[[s*d*sin(j*pi/12),-d*cos(j*pi/12),0] for j,d in enumerate(plan['buyerRadii'])]
+ if 'allowances' in plan:
+  # Fighters may yield or circle past the opponent. Keep the public
+  # approaches independent, without requiring sand targets on that graph.
+  R=plan['allowances']['duelRadius']
+  for side,name in [(-1,'challenger'),(1,'novice')]:
+   x=side*(b['wall']-plan['allowances']['benchOffset'])
+   yield name+' to pit',[[x,1.158,0],plan['targets'][name],[side*r,0,0],[side*(r-1.33),0,z],[side*R,0,z]]
+   yield name+' retreat',[[side*R,0,z],[side*3.44,0,z],[side*(r-1.33),0,z],[side*r,0,0],[side*9,0,0]]
+   yield name+' flank',[[side*R,0,z],[side*2.55,side*2.341,z],[0,side*3.028,z],[-side*2.55,side*2.341,z],[-side*R,0,z]]
+
 def hall(f,plan=PLAN):
  size=plan['bearing'];r=size['gallery'];w=size['wall'];z=size['sand']
  if not (6<=r<=6.79 and 4.41<w-r<5.39 and -.72<=z<=-.58):raise ValueError('check pit, arcade and step limits')

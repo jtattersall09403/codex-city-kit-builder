@@ -156,6 +156,7 @@ def identify(v):
 
 def smooth(v,angle=49,ids=None):
  """Angle-weighted normals in place on packed triangle rows.
+ Nearby facets at a weld use a shared direction for the hard angle test.
  Supply the original exact position IDs when all welded points deform together.
  """
  if not len(v):return
@@ -234,6 +235,27 @@ def selftest():
  finish(untouched)
  smooth(v,ids=ids)
  assert np.allclose(v,untouched,rtol=0,atol=1.e-6)
- print('Profile, ribbon, UV seam, displacement and smoothing checks passed')
+ # Two facets of one handrail meet a bevel on opposite sides of the
+ # 52-degree cutoff. Neither face may shed the bevel on just one diagonal.
+ def corner_test(stock):
+  h=stock*np.tan(np.deg2rad(11.))
+  a=stock*np.tan(np.deg2rad(51.4))
+  t=corners([[0,0,0],[stock,0,0],[0,stock,0],[-stock,0,h],[0,-stock,a]],
+            [[0,1,2],[0,2,3],[0,4,1]])
+  t[3:6,6:]+=1
+  plain=t.copy();finish(plain,52)
+  assert np.linalg.norm(plain[0,3:6]-plain[3,3:6])>.14
+  result=t.copy();smooth(result,52)
+  assert np.array_equal(result[0,3:6],result[3,3:6])
+  assert np.array_equal(t[:,[0,1,2,6,7]],result[:,[0,1,2,6,7]])
+  assert np.allclose(np.linalg.norm(result[:,3:6],axis=1),1,atol=1e-6)
+  # Verify both sides of a square shoulder remain independent.
+  square=corners([[0,0,0],[stock,0,0],[0,stock,0],[-stock,0,0],[0,0,stock]],
+                 [[0,1,2],[0,2,3],[0,4,1]])
+  for angle in (44,52):
+   out=square.copy();smooth(out,angle)
+   assert np.array_equal(out,square)
+ for stock in (.003,.091,.429):corner_test(stock)
+ print('Profile, ribbon, UV seam, displacement, bevel and smoothing checks passed')
 
 if __name__=='__main__':selftest()

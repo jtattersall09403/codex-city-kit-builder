@@ -123,34 +123,7 @@ def tower(f,roof=True):
      B('freestone',x,-2.4,12.52,.87,.89,.143,.021)
  if roof:hip(f,6.30,6.30,14.69,2.12,.13)
 
-def hip(f,w,d,z,h,ridge,m='clay'):
- # Four independent slopes. +V up-slope for clay.
- for j in range(4):
-  with f.at(z=z,a=j*pi/2):
-   W,D=(w,d) if j%2==0 else (d,w)
-   end=ridge if j%2==0 else 0; inset=0 if j%2==0 else ridge/2
-   span=D/2-inset;sl=hypot(span,h)
-   with f.at(0,-D/2,0,axes=np.array([[1,0,0],[0,span/sl,-h/sl],[0,h/sl,span/sl]])):
-    p=[(-W/2,0,0),(W/2,0,0),(end/2,sl,0)]
-    if end:p.append((-end/2,sl,0))
-    f.loft(m,[[(x,y,-.142) for x,y,_ in p],p])
-    if not f.lod:
-     for i in range(1,ceil(sl/.29)):
-      y=sl*i/ceil(sl/.29)
-      w0=W+(end-W)*y/sl
-      f.box(m,0,y,.005,w0,.036,.03)
-     for i in range(ceil(W/.25)):
-      x=(i+.5)*W/ceil(W/.25)-W/2
-      y=sl*min(1,(W-2*abs(x))/(W-end))
-      f.beam(m,(x,0,0),(x,y,0),.065,rounds=6)
-   f.beam('oak',(-W/2,-D/2,-.17),(W/2,-D/2,-.17),.22,.18,.016)
-   f.beam(m,(-W/2,-D/2,.01),(-end/2,-inset,h+.04),.226,rounds=9)
-   if not f.lod:
-    for i in range(int(W/.53)):
-     x=-W/2+.26+i*.53
-     f.beam('cedar',(x,-D/2,-.219),(x,-D/2+.74,-.081),.106,.124,.009)
- if ridge:f.beam(m,(-ridge/2,0,z+h),(ridge/2,0,z+h),.25,rounds=10)
-
+from roofing import hip
 def gallery(f):
  B=f.box
  B('oldstone',0,.021,8.334,6.424,2.3,2.028,.017,True)

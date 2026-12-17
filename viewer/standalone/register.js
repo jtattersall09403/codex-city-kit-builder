@@ -73,7 +73,7 @@ function detail(row){
     img.src=frame.file;img.alt=view+' · '+frame.label;img.loading='lazy';img.decoding='async';
     img.onerror=()=>a.replaceWith(node('p','Frame unavailable','warning'));a.append(img);figure.append(a);
    }
-   notes.append(node('small',frame.label+' · '+label[frame.state],frame.state),node('p',frame.reason),
+   notes.append(node('small',frame.label+' · '+label[frame.state]+(frame.retained?' · Retained':''),frame.state),node('p',frame.reason),
     node('p',[frame.level===1?'Far mesh':frame.level===0?'Near mesh':'',frame.grey?'Clay':'',frame.samples&&frame.samples+' samples',
      new Date(frame.date).toLocaleString()].filter(Boolean).join(' · ')));
    if(frame.image)notes.append(node('p','PNG SHA-256 · '+frame.image));

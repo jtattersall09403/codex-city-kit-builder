@@ -56,6 +56,8 @@ python src/viewer_manifest.py
 
 The first run archives room passes and the second links published gallery frames. Keep `Review/RoomEvidence` with the survey. Its receipts preserve camera images, settings, review history and the actual comparison crops across room rebuilds. Earlier captures missing required fingerprints remain unverified unless a specific change is known.
 
+New room captures record the camera, visible material groups, exact mesh bytes, placement transforms, surface inputs, exposure and nearby lights. The register checks these again on refresh. A matching capture can survive a separate change to a reservation, distant fixture or unused mesh level. The camera bounds include likely shadow blockers and can miss some indirect light effects. Check reflections and light spill visually. Older room captures retain their original whole-room checks.
+
 Use the feature matching tool to map each reference tile to an actual camera. Register the completed comparison against its shell.
 
 ~~~sh

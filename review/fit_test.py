@@ -14,7 +14,7 @@ def run(recipe,params):
    assert k==q[0] and p[5:]==q[5:]
    assert np.linalg.norm(frame(v)@np.array(p[1:4])+t-q[1:4])<.00001
    assert abs(q[4]-v-p[4])<.00001
-   assert k in catalog or k.startswith(('Saddle','RimLink','Hip','LeanTo','LeanReed'))
+   assert k in catalog or k.startswith(('Saddle','RimLink','Hip','LeanTo','LeanReed','Dormer','Soaker'))
  codes=Counter(p[0] for p in a);used.update(codes)
  seen=set()
  for k,x,y,z,rot,label,u,v,w in a:
@@ -89,7 +89,24 @@ for case in [dict(depth=0),dict(depth=4),dict(plots=[dict(name="one",width=2,lev
  try:compile_plan(dict(site=[dict(id='invalid',recipe='row',parameters={**example['site'][0]['parameters'],**case})]))
  except ValueError:pass
  else:raise AssertionError(case)
+# Every fitted type is verified at each depth, independently from the
+# fixed mesh catalogue. Do not count a fitted roof as a loose placable.
+import roofing
+from compose import variants
+from fabric import Fabric
+derived=[]
+for kind in ['pan','pitch','hip','end']:
+ for depth in (1,2,3):
+  pieces=[]
+  roofing.dormer_pose(Group(pieces),.38,depth,3.4,kind,5)
+  recipes=variants(pieces,{})
+  assert sorted(k.split(kind.title())[0] for k in recipes)==['Dormer','Soaker']
+  for key,make in recipes.items():
+   for level in (0,1):
+    f=Fabric(key,level);make(f)
+    assert len(f.faces) and all(np.isfinite(p).all() for rows in f.faces.values() for p,_,_ in rows)
+  derived.append(list(recipes))
 spec=json.load(open('plans/crossing.json'));sc=compile_plan(spec);assert sc==compile_plan(spec)
-result=dict(trials=trials,rotations=4*len(trials),crossing=len(sc),kitParts=len(catalog),covered=sorted(set(catalog)&set(used)),untried=sorted(set(catalog)-set(used)),scope='Transformation and assembly tests only. No aesthetic or traversal verdict.')
+result=dict(trials=trials,fitted=derived,rotations=4*len(trials),crossing=len(sc),kitParts=len(catalog),covered=sorted(set(catalog)&set(used)),untried=sorted(set(catalog)-set(used)),scope='Transformation and assembly tests only. No aesthetic or traversal verdict.')
 Path('Review/refit.json').write_text(json.dumps(result,indent=1))
 print(len(trials),result['rotations'],len(result['covered']),'out of',len(catalog),len(sc))

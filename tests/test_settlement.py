@@ -15,7 +15,10 @@ class Streets(unittest.TestCase):
         rows, _, data, views = settlement.design(plan())
         self.assertEqual(len(data['houses']),6)
         self.assertEqual(len(views),17)
-        self.assertEqual(len(rows),244)  # Lane chunks are added when baking the road network.
+        for prefix in ('Dormer','Soaker'):
+            self.assertEqual(sum(p[0].startswith(prefix) for p in rows),2)
+        self.assertEqual(sum(p[0]=='Plinth' for p in rows),
+                         sum(math.prod(h['bays']) for h in data['houses'].values()))
         lib=settlement.registry(rows)
         self.assertFalse({p[0] for p in rows}-lib.keys())
         self.assertEqual(sum(p[0]=='Leaf' for p in rows),6)
@@ -93,3 +96,46 @@ class Construction(unittest.TestCase):
             self.assertTrue(np.array_equal(p,b[mat]))
             self.assertTrue(np.allclose(np.linalg.norm(p[:,3:6],axis=1),1,atol=.0001))
             self.assertGreater(len(p),40)
+
+class SharedFabrication(unittest.TestCase):
+    def test_lip_and_bead(self):
+        knots=[(0,.032),(.018,.055),(.045,.057),(.075,.041),(.089,.041)]
+        for m in ('iron','oak','patina','fired','amber','wicker'):
+            curve=polish.cut_profile(knots,m)
+            self.assertEqual((curve[0],curve[-1]),(knots[0],knots[-1]))
+            self.assertGreater(len(curve),len(knots))
+            self.assertTrue(all(a[0] < b[0] for a,b in zip(curve,curve[1:])))
+            self.assertLessEqual(max(r for z,r in curve),.057)
+            self.assertGreaterEqual(polish.circle(.053,7,m),32)
+
+    def test_swept_bar(self):
+        from collections import Counter
+        import fittings
+        for kind in ('hoop','scroll'):
+            f=Fabric('Smith')
+            if kind=='hoop':
+                fittings.hoop(f,0,.14,.52,.103,.014)
+            else:
+                fittings.bend(f,'iron',[(0,0,0),(0,.03,.08),(0,.07,.15),(0,.19,.15)],.015)
+            # All edges pair with the opposite winding. There must be no cap
+            # between links and no gap around a closed bend or a UV split.
+            sides=Counter()
+            for p,q,_ in f.faces['iron']:
+                self.assertTrue(np.isfinite(q).all())
+                for a,b in zip(np.roll(p,1,axis=0),p):
+                    sides[(tuple(a),tuple(b))]+=1
+            for edge,n in sides.items():
+                self.assertEqual((n,sides[edge[::-1]]),(1,1))
+
+    def test_wicket(self):
+        from fittings import wicket
+        for span in (1.21,1.5,2):
+            f=Fabric('Gate')
+            self.assertEqual(wicket(f,half=span,top=2.25,bottom=1.05,opening=.98,right=.42),
+                             (-.49,.49,1.05,2.25))
+            for faces in f.faces.values():
+                for p,q,_ in faces:
+                    self.assertGreaterEqual(np.min(abs(p[:,0])),.47)
+                    if np.min(p[:,0])>.45:self.assertGreaterEqual(np.min(p[:,2]),1.469)
+        with self.assertRaises(ValueError):
+            wicket(Fabric('Short'),half=.56,opening=1.,top=2.,bottom=1.)
