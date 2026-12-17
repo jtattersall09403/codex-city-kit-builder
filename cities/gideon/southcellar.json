@@ -7,8 +7,8 @@
  "bays":[
   {"part":"WatchLanding","kind":"landing","station":0},
   {"part":"WatchDescent","kind":"descent","station":1,"bypass":"mouth"},
-  {"part":"WatchCrossing","kind":"crossing","station":2,"bypass":"run"},
-  {"part":"WatchToll","kind":"post","station":3,"bypass":"run"},
+  {"part":"WatchCrossing","kind":"crossing","batter":0.076,"station":2,"bypass":"run"},
+  {"part":"WatchToll","kind":"post","batter":0.076,"station":3,"bypass":"run"},
   {"part":"WatchStrongroom","kind":"cache","station":4,"bypass":"outlet"}
  ],
  "questSpace":{

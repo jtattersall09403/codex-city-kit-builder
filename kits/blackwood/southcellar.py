@@ -7,7 +7,10 @@ from functools import partial
 from math import pi, sin, cos
 import numpy as np
 from fabric import site_plan
-from gaol import P, half, roots, remnant
+from gaol import P, half, roots as strands, remnant
+
+def roots(f,x,height=3.14,wall=.204):
+    strands(f,x,growth="earth",height=height,wall=wall)
 
 PLAN=site_plan('southcellar.json')
 A=half
@@ -17,6 +20,10 @@ def fall(p):
 
 def check(p):
     b=p['bays']
+    for row in b:
+        if 'batter' in row and (row['kind'] not in ('crossing','post','cache') or
+                type(row['batter']) not in (float,int) or not 0<=row['batter']<=.078):
+            raise ValueError('invalid cellar pier spread')
     if [r['station'] for r in b]!=list(range(len(b))) or b[0]['kind']!='landing' or b[-1]['kind']!='cache':
         raise ValueError('invalid watch span')
     if [r.get('bypass') for r in b[1:]]!=['mouth']+['run']*(len(b)-3)+['outlet']:
@@ -59,25 +66,37 @@ def flags(f,drain=False,slip=False):
             B('splash',x,-1.754,.061,.551,.118,.137,.014)
             B('glaze',x,-2.08,.021,.563,.273,.007)
 
-def pier(f,x,y,h=2.34):
+def spread(z,batter,h=2.34):
+    # The lowest three of five courses spread out, maintaining a plumb
+    # upper shaft, abacus and spring. Preserve the water-table footprint.
+    return batter*max(0.,min(1.,1.-(z-.412)/(.6*(h-.638))))
+
+def pier(f,x,y,h=2.34,*,batter=0.):
+    if not 0<=batter<=.078 or not 1.94<=h<=3.9:
+        raise ValueError('pier must bear inside the 824 mm footing')
     B=f.box
     with f.at(x,y):
-        for z,w,t,m in [(.16,.824,.318,'splash'),(.355,.731,.127,'patina'),(h-.179,.693,.116,'patina'),(h-.058,.825,.119,'worn')]:
+        for z,w,t,m in [(.16,.824,.318,'basalt'),(.355,max(.731,.654+2*batter),.127,'patina'),(h-.179,.693,.116,'patina'),(h-.058,.825,.119,'worn')]:
             B(m,0,0,z,w,w,t,.018)
         for i in range(5):
             t=(h-.638)/5
-            B('oldstone' if i>0 else 'splash',0,0,.412+(i+.5)*t,.61,.63,t-.005,.016)
+            from weathering import block
+            z0=.412+i*t
+            block(f,'worn' if i>0 else 'wet',0,0,.412+(i+.5)*t,.61,.63,t-.005,.017,
+                  (-1 if x>0 else 1,-1 if y>0 else 1),pitch=.049,
+                  batter=(spread(z0,batter,h),spread(z0+t,batter,h)))
         f.hit(0,0,h*.5,.714,.739,h)
-        # Weed follows lime joints at the splash line.
-        if not f.lod:
-            for i in range(4):
-                with f.at(a=i*pi/2):
-                    for j in range(5):
-                        x=(j-2)*.125;h0=.095+f.r.random()*.151
-                        top=h0*(.65+.28*sin(j*8.1))
-                        f.slab('moss',[(x-.078,0),(x+.083,0),(x+.064,top*.57),(x+.019,top),(x-.026,top*.47),(x-.072,top*.588)],.398,.044)
+        if batter:
+            f.hit(0,0,.21,.824,.824,.42)
+            f.hit(0,0,.412+.1*(h-.638),.61+2*batter,.63+2*batter,.2*(h-.638))
+        from weathering import silt_line
+        # Only the aisle faces receive silt. Protect the clearance at the
+        # two returned walls. Shift the sampling independently on each face.
+        for angle in (pi/2 if x>0 else -pi/2,pi if y>0 else 0):
+            with f.at(a=angle):
+                silt_line(f,.387,.412,x*17.21+y*7.71+angle*1.27)
 
-def vault(f,h=2.332,rise=1.032):
+def vault(f,h=2.332,rise=1.032,*,batter=0.):
     # A square groin, cut at the intersections of two elliptical barrels.
     # Triangle fans meet the corner piers, with continuous backing above.
     f.box('oldstone',0,0,h+rise+.097,5.655,5.663,.211)
@@ -97,7 +116,7 @@ def vault(f,h=2.332,rise=1.032):
                         f.beam('patina',(x,x,z-.026),(y,y,t-.026),.133,.152,.014)
     f.turn('patina',0,0,[(h+rise-.176,.138),(h+rise-.085,.237),(h+rise+.071,.193)],8)
     for x in (-2.394,2.394):
-        for y in (-2.172,2.172):pier(f,x,y)
+        for y in (-2.172,2.172):pier(f,x,y,batter=batter)
 
 def partition(f,r,offset=0,spring=2.148,rise=.743,h=3.519,brick=True):
     # Local +Y points into the bay. The asymmetric reveal on the sentry side
@@ -111,7 +130,7 @@ def partition(f,r,offset=0,spring=2.148,rise=.743,h=3.519,brick=True):
         B('splash',u,.156,.225,width+.015,.331,.471,.014)
         B('patina',u,.182,.476,width+.031,.372,.084,.009)
         for i in range(5):
-            B('oldstone',offset+sign*(r+.129),.168,(i+.5)*spring/5,.26,.37,spring/5-.006,.014)
+            B('worn',offset+sign*(r+.129),.168,(i+.5)*spring/5,.26,.37,spring/5-.006,.014)
         B('worn',offset+sign*(r+.135),.161,spring-.055,.381,.481,.146,.012)
     B('oldstone',offset,.115,(h+top)/2,2*r+.044,.266,h-top+.051,.005,True)
     n=8 if f.lod else 20
@@ -127,7 +146,7 @@ def partition(f,r,offset=0,spring=2.148,rise=.743,h=3.519,brick=True):
            for t,d in ((a,.012),(a,.294),(b,.294),(b,.012))]
         f.slab('splash',q,.193,.174)
     with f.at(a=pi):
-        f.arch('brick' if brick else 'patina',-offset,-.204,spring,r,.215,.352,21,rise,False)
+        f.arch('smoked' if brick else 'patina',-offset,-.204,spring,r,.215,.352,21,rise,False)
         f.arch('patina',-offset,-.233,spring,r+.216,.072,.249,21,rise+.216,False)
     # The old grille was removed. Empty sockets in the jamb are part of the stone.
     for sign in (-1,1):
@@ -139,27 +158,33 @@ def scar_patch(f,u,w,plane,b,t,m,seed):
     # strip penetrates the course behind by 35 mm even at the feather.
     if f.lod:return
     height=t-b
-    edge=min(.157,height*.31)
-    for i in range(19):
-        x=u+w*(i/18-.5)
-        lo=b+edge*(.61*sin(i*.81+seed)+.37*cos(i*2.2-seed))
+    edge=min(.171,height*.235)
+    n=max(21,int(w/.049))
+    for i in range(n+1):
+        q=i/n
+        x=u+w*(q-.5)
+        lo=b+edge*(.61*sin(i*.81+seed)+.37*cos(i*2.2-seed)+.23*sin(i*3.68))
         hi=t+edge*(.78*cos(i*.63+seed)+.36*sin(i*3.31))
+        taper=(4*q*(1-q))**.42
+        mid=.5*(b+t)+.134*height*sin(seed+3*q)
+        lo=mid+(lo-mid)*taper-.004
+        hi=mid+(hi-mid)*taper+.004
         if i:
             X,a,c=old
-            proud=.011+.0027*cos(i*2.114+seed)
+            proud=.0074+.0027*cos(i*2.114+seed)
             f.slab(m,[(X,a),(x,lo),(x,hi),(X,c)],plane+(proud-.035)/2,proud+.035)
         old=x,lo,hi
 
 def wall(f,w=P,h=3.53,seed=0,scar=True):
     B=f.box
-    B('oldstone',0,.102,h*.5,w+.036,.261,h+.094,.008,True)
+    B('damp',0,.102,h*.5,w+.036,.261,h+.094,.008,True)
     B('splash',0,.131,.277,w+.032,.341,.562,.011)
     B('patina',0,.136,.571,w+.034,.358,.093,.012)
     if scar:
         for i in range(3):
             x=(i-1)*w*.272
-            scar_patch(f,x,w*.244,.2325,.719+i*.215,1.734+.487*sin(i+seed),'damp' if i or seed%2 else 'plaster',seed+3*i)
-            scar_patch(f,x,w*.245,.3015,.074,.324+.126*sin(i+seed),'moss',seed+3*i+4)
+            scar_patch(f,x,w*.244,.2325,.719+i*.215,1.734+.487*sin(i+seed),'worn' if i or seed%2 else 'patina',seed+3*i)
+            scar_patch(f,x,w*.245,.3015,.074,.324+.126*sin(i+seed),'earth',seed+3*i+4)
 
 def basket(f):
     # Fixed stone-supported grate. The candle recess is entirely separate.
@@ -186,8 +211,8 @@ def landing(f,p):
         # Overlapping brick coaming runs from the low roof up to the hatch.
         B('oldstone',s*1.924,0,T+.131,1.864,P+.067,.289,.013,True)
         B('oldstone',0,s*1.818,T+.131,2.1,1.998,.289,.013,True)
-        B('brick',s*1.119,0,(H+T)/2,.222,2.059,H-T+.019,.008,True)
-        B('brick',0,s*.924,(H+T)/2,2.243,.192,H-T+.019,.008,True)
+        B('damp',s*1.119,0,(H+T)/2,.222,2.059,H-T+.019,.008,True)
+        B('damp',0,s*.924,(H+T)/2,2.243,.192,H-T+.019,.008,True)
         B('oak',s*1.021,0,H-.176,.192,2.074,.342,.01)
         B('oak',0,s*.873,T+.033,2.327,.17,.298,.008)
         for x in (.995,1.958):
@@ -234,11 +259,11 @@ def conduit(f,p,edge):
         if edge!='run':
             s=1 if edge=='mouth' else -1
             B('brick',s*A,0,1.325,.447,w+.112,2.781,.016,True)
-            with f.at(s*(A-.088),0,0,s*pi/2):roots(f,.513)
+            with f.at(s*(A-.088),0,0,s*pi/2):roots(f,.513,2.47,.13)
         else:
             with f.at(0,-w/2,0):
-                roots(f,.841)
-                scar_patch(f,-.479,1.402,.1515,1.026,2.374,'moss',18)
+                roots(f,.017,2.47,.152)
+                scar_patch(f,-.479,1.402,.1515,1.026,2.374,'earth',18)
         # Settled water continues under a raised curb along the outer toe.
         B('shadow',0,-.875,.014,P,.346,.037)
         for j in range(8):
@@ -282,7 +307,7 @@ def descent(f,p):
             x=start-i*d
             z=.326-r*i
             B('oldstone',x,s*2.259,z-.707,d+.024,.925,1.441,.008,True)
-            B('brick',x,s*2.238,z+.071,d+.016,.873,.144,.013)
+            B('smoked',x,s*2.238,z+.071,d+.016,.873,.144,.013)
             B('wet',x,s*2.221,z+.159,d+.027,.908,.084,.012)
             if not f.lod:
                 f.beam('patina',(x-.166,s*1.883,z+.199),(x+.153,s*1.883,z+.227),.045,.041,.006)
@@ -375,7 +400,7 @@ def inner(f):
             for z in (.77,1.522):B('shadow',s*1.206,.955,z,.124,.046,.097,.009)
         with f.at(a=pi):
             f.arch('oldstone',0,-.553,2.148,1.121,.387,.723,17,.656)
-            f.arch('brick',0,-.723,2.148,1.476,.174,.232,21,.993)
+            f.arch('smoked',0,-.723,2.148,1.476,.174,.232,21,.993)
         for i in range(2):
             d=1.865-i*.362
             B('wet',0,.221+d*.5,.073+i*.144,3.334-i*.137,d,.15,.016,True)
@@ -383,8 +408,33 @@ def inner(f):
         for s in (-1,1):
             f.beam('drift',(s*1.823,.555,2.091),(s*.919,.591,3.118),.179,.202,.011)
 
+def exposed_edges(f,p,kind,index,batter):
+    # Leave the walkable treads and occupied landing clear. Dose exposed
+    # pier corners in the splash zone and the alternating outside cheeks.
+    if f.lod:return
+    from weathering import Loss
+    marks=[]
+    if kind=='descent':
+        for i in (0,2,3,p['risers']-1):
+            side=-1 if i%3 else 1
+            x=A-.21-i*p['going']+.019*sin(5*i)
+            marks.append(Loss('patina',(x,side*1.497,.239-i*p['rise']),
+                (.13,side,-.82),(.117,.068,.057),.023,.041,19*i))
+    elif kind!='landing':
+        for j,s in enumerate((1,-1)):
+            t=1 if (index+j)%2 else -1
+            z=.889+.317*((index+2*j)%4)
+            e=spread(z,batter)
+            marks.append(Loss('worn',(s*(2.099-e),t*(1.866-e),z),(s,t,-.04),(.093,.098,.13),.038,.045,11*index+j))
+            marks.append(Loss('basalt',(s*2.062,t*1.772,.233),(.2*s,t,-.38),(.116,.09,.128),.036,.046,7*j+index))
+    if marks:
+        for stamp in marks:stamp.check()
+        f.losses=(marks,2250)
+
 def build(f,row,p):
     kind=row['kind'];index=row['station'];D=fall(p)
+    batter=row.get("batter",0.)
+    exposed_edges(f,p,kind,index,batter)
     if kind=='landing':
         landing(f,p)
         for s in reservations(p):f.socket('reserve-'+s['role'].replace(' ','-'),*s['position'])
@@ -393,11 +443,11 @@ def build(f,row,p):
         descent(f,p)
         with f.at(0,0,-D):conduit(f,p,row['bypass'])
         return
-    flags(f,True,kind=='crossing');vault(f)
+    flags(f,True,kind=='crossing');vault(f,batter=batter)
     with f.at(0,A,0,pi):
         wall(f,seed=index)
         with f.at(0,.19,0):
-            roots(f,-1.286)
+            roots(f,-1.286,3.16,.05)
             if kind!='post':remnant(f,.49,index)
             else:
                 # Drying rails fixed into the buttresses, stolen fittings
@@ -420,7 +470,7 @@ def build(f,row,p):
         if kind=='post':
             with f.at(0,-A+.073):
                 for s in (-1,1):f.box('oldstone',s*.761,.151,1.114,.242,.427,2.224,.017)
-                with f.at(a=pi):f.arch('brick',0,-.163,2.038,.647,.26,.393,11,.465)
+                with f.at(a=pi):f.arch('smoked',0,-.163,2.038,.647,.26,.393,11,.465)
                 f.box('wet',0,.227,.68,1.612,.426,.128,.008)
 
 def reservations(p):
@@ -460,15 +510,15 @@ def lights(p):
     data=[]
     def lamp(x,y,z,w,tone,size=.464,**more):
         data.append(dict(position=[x,y,z],watts=w,color=tone,size=size,**more))
-    cool=[.585,.793,1.];amber=[1.,.501,.171]
-    lamp(0,-.066,p['shaft']-.634,231,cool,1.412,direction=[-.31,-.248,-1],sizeY=1.111)
+    cool=[.717,.815,.926];amber=[1.,.606,.303]
+    lamp(0,-.066,p['shaft']-.332,79,cool,1.412,direction=[-.31,-.248,-1],sizeY=1.111)
     lamp(-1.867,.416,1.845,64,cool,.879)
-    lamp(-5.173,.285,1.25,42,[.747,.836,.86],.861)
+    lamp(-5.173,.285,1.25,31,[.747,.836,.86],.861)
     for r in p['bays'][2:]:
         x=-P*r['station']
-        if r['kind']!='cache':lamp(x+3.488,-1.886,1.032,51,amber,.179)
-        else:lamp(x-1.076,.184,1.263,30,[1,.655,.324],.773,direction=[-.728,0,-.583],sizeY=1.089)
-        lamp(x,.664,1.372,57,[.754,.837,.824],.893)
+        if r['kind']!='cache':lamp(x+3.488,-1.886,1.032,38,amber,.179)
+        else:lamp(x-1.076,.184,1.263,15,[1,.701,.443],.773,direction=[-.728,0,-.583],sizeY=1.089)
+        lamp(x,.664,1.372,43,[.714,.779,.825],.893)
         lamp(x,-4.01,.654,27,cool,.529)
     # Soft bounce from the stair side. The historic candle cup is empty.
     lamp(-21.071,-.088,.893,33,[.763,.805,.761],1.103)

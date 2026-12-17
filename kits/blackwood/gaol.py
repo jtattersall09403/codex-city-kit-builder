@@ -3,7 +3,7 @@ Each vault owns half of each shared wall. +Z is up. Grid pitch in metres.
 """
 from fabric import *
 from functools import partial
-plan=json.loads((Path(__file__).parents[1]/'plans/gaol.json').read_text())
+plan=site_plan('gaol.json')
 P=5.6
 half=P/2
 names='SENW'
@@ -465,24 +465,30 @@ def dress(f,kind):
    B('oak',0,.361,2.973,3.391,.498,.316,.013)
    f.socket('well',0,.902,1.751)
 
-def roots(f,x):
- # The heavy strands cross the canted spring and narrow to tips in
- # the splash course. A fan returns into the wall at both ends.
+def roots(f,x,*,growth='moss',height=3.21,wall=.172):
+ # Gravity keeps the roots hanging. Vary the locations of bends
+ # independently. Aim the heel and toe into the target masonry.
  if f.lod:return
  phase=f.r.uniform(0,tau)
  for i in (-2,-1,0,1,2):
+  k=phase+1.23*i
+  bottom=.397+abs(i)*.282+.302*(1+cos(2.34*k))*.5
+  drop=height-bottom
   def pt(t):
-   y=.238+.085*(1-t)+.051*sin(t*9+phase+i)+.027*cos(52*t+phase)+.066*sin(pi*t)
-   y=.172+(y-.172)*min(1,24*t,24*(1-t))
-   z=3.21-t*(2.757-abs(i)*.43)
-   a=x+i*(.035+.189*t)+.078*sin(t*11+phase+i*.45)+.018*cos(t*39+phase)
+   slide=sin(t*(5.1+.68*i)+k+.48*sin(13*t+phase))
+   y=.113+.049*slide+.019*cos((17+1.81*i)*t+k)+.077*sin(pi*t)
+   easing=min(1,max(0,10*t),max(0,13*(1-t)))
+   y=wall-.044+y*easing*(2-easing)
+   z=height-t*drop
+   a=x+i*(.028+.131*t)+.072*sin(t*6.23+phase)+.04*slide+.014*cos(t*16.53+k)
    return np.array([a,y,z])
   rings=[]
-  for j,t in enumerate(np.linspace(0,1,28)):
-   p=pt(t);v=unit(pt(t+.001)-p);b=unit(np.cross(v,[0,1,0]));c=np.cross(v,b)
-   r=(.057-.009*abs(i))*(1-t*.961)*(1+.17*sin(t*46+i))
+  for t in np.linspace(0,1,max(27,int(np.ceil(drop/.066)))):
+   p=pt(t);v=unit(pt(t+.0001)-pt(t-.0001));b=unit(np.cross(v,[0,1,0]));c=np.cross(v,b)
+   r=(.048-.009*abs(i))*(1-t*.94)*(1+.109*sin(t*(23+2*i)+k)+.043*cos(t*40+phase))
    rings.append([p+r*(b*cos(a)+c*sin(a)) for a in np.arange(7)*tau/7])
-  f.loft('drift' if i%2 else 'moss',rings)
+  f.loft('drift' if i%2 else growth,rings)
+
 def veil(f,u,w,y,b,t,m,seed):
  # Spalled render. Canted islands with chipped outliers and feathered margins.
  if f.lod:return

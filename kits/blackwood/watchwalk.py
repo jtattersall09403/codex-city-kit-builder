@@ -250,7 +250,7 @@ def fitted(key):
   if key==canopy(n):return partial(framed_hip,count=n)
  raise ValueError('invalid arcade roof '+key)
 
-def article(A,count=5,stair=None,lower=True,roof=True,defences=True,ivy=True,standards=True):
+def article(A,count=5,stair=None,lower=True,roof=True,defences=True,ivy=True,standards=True,weather=None):
  """Ground midpoint at the curtain, X along the arcade, +Y inland.
 
  The stair returns toward -X for two bays. Set stair to a zero-based bay.
@@ -261,6 +261,13 @@ def article(A,count=5,stair=None,lower=True,roof=True,defences=True,ivy=True,sta
  if stair is None:stair=max(2,count//2)
  if type(stair)!=int or not 2<=stair<count:raise ValueError('reserve two bays before the stair')
  if any(type(v)!=bool for v in (lower,roof,defences,ivy,standards)):raise ValueError('expected boolean switches')
+ # Explicit host slots avoid accidental damage on the sheltered inner walk.
+ if weather is None:weather={}
+ slots={'upper',*(f'rail{i}' for i in range(count))}
+ if lower:slots.add('landing')
+ if not isinstance(weather,dict) or set(weather)-slots or any(v not in ('rain','ruin') for v in weather.values()):
+  raise ValueError('specify rain or ruin on upper, landing or a seaward rail index')
+ def exposed(k,slot):return k+weather.get(slot,'').capitalize()
  half=1.6*count
  if defences:
   for side in [-1,1]:A('Bastion',side*(half+3.23))
@@ -279,12 +286,12 @@ def article(A,count=5,stair=None,lower=True,roof=True,defences=True,ivy=True,sta
   A('WatchWalk',x+1.6,0,15.)
   for side in [-1,1]:
    A('Loggia',x,side*1.212,15.)
-   if side<0 or i!=stair:A('WatchGuard',x+1.6,side*1.212,15.)
+   if side<0 or i!=stair:A(exposed('WatchGuard',f'rail{i}') if side<0 else 'WatchGuard',x+1.6,side*1.212,15.)
  if lower:
   A('QuayFlight',half-1.6,-2.267,.01,pi/2)
   A('QuayReturn',-half+.033,-3.455,3.70,pi/2)
-  A('QuayRespond',half,-3.455,.01)
- for side in [-1,1]:A('QuayRespond',half,side*1.212,15.)
+  A(exposed('QuayRespond','landing'),half,-3.455,.01)
+ for side in [-1,1]:A(exposed('QuayRespond','upper') if side<0 else 'QuayRespond',half,side*1.212,15.)
  if roof:A(canopy(count),0,0,18.38)
  A('TowerStep',-half,0,13.70,pi/2)
  A('TowerStep',half,0,13.70,3*pi/2)
@@ -322,3 +329,30 @@ def routes():
  for sign in [-1,1]:
   seq['Quay watch' if sign<0 else 'Water watch']=[[-80,-8.5+t*sign,z] for t,z in [(0,17.6),(9.65,17.6),(11.81,16.30),(12.35,16.30)]]
  return seq
+
+def harbour_loss(key,state):
+ """Seaward (-Y) loss, local metres. Keep the capitals, sockets and rail ends sound."""
+ from weathering import Loss
+ if state not in ('rain','ruin'):raise ValueError(state)
+ items=[]
+ def cut(point,direction,size,mm,seed,pitch=.046,mat='freestone'):
+  items.append(Loss(mat,point,direction,size,mm*(.00053 if state=='rain' else .001),pitch,seed))
+ if key=='QuayRespond':
+  cut((-.299,-.303,.666),(1,1,.06),(.11,.115,.195),43,5)
+  cut((-.21,-.354,1.041),(.2,1,-.76),(.146,.073,.066),24,2,.038)
+  cut((.132,-.301,.364),(-.06,1,.17),(.136,.069,.095),31,3)
+  if state=='ruin':
+   cut((-.087,-.362,.212),(.08,1,-1),(.165,.105,.098),36,7,.046,'patina')
+ elif key=='WatchGuard':
+  cut((-.709,-.182,.876),(.08,1,.56),(.189,.083,.075),27,3,.042)
+  cut((-.521,-.187,.891),(-.12,1,.77),(.062,.054,.05),15,1,.036)
+  if state=='ruin':
+   cut((-.959,-.196,1.046),(.18,1,-.24),(.101,.055,.049),16,7,.034,'patina')
+ else:raise ValueError(key)
+ return items
+
+def wear_options():
+ from weathering import variant
+ return {k+state.capitalize():variant(k,make,harbour_loss(k,state))
+         for state in ('rain','ruin')
+         for k,make in [('QuayRespond',gallery_order),('WatchGuard',watchguard)]}

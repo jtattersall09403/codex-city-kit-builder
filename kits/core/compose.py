@@ -215,6 +215,7 @@ def variants(rows,entries):
  dormers={}
  roofing.register_dormers(dormers,40)
  castle.register_parts(dormers)
+ dormers.update(watchwalk.wear_options())
 
  extras={}
  for key in dict.fromkeys(r[0] for r in rows):

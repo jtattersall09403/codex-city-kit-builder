@@ -71,9 +71,14 @@ def course(key,scale,u,v,coarse,mid,fine,grain,*aux):
   lime=sat(.5*bleed+.27*fine+.33*mid-.31)
   chips=sat(vugs*.75+fine*.6+mid*.6-.92)
   h=rock*1.94+10.5*np.sqrt(a)+rough((12,7))[j,i]*1.67-2*chips
-  tint=1+coarse*.052+mid*.068+fine*.071+.095*rough((12,7))[j,i]-.32*(1-a)-.09*chips-.26*stains+.18*lime
-  if key=='splash':tint-=drip*.159+.21*stains
-  color=ink(tint,colour)+ink(stains,(-11,-6,-13))+moss+ink(rough((12,7))[j,i],(6,1,-6))
+  # A single stone batch. Keep small value differences in the cut faces,
+  # with the mineral colour carried across joints by the weathering field.
+  face=.048*np.tanh(rough((12,7))*.93)[j,i]
+  tint=1+coarse*.052+mid*.068+fine*.071+face*a-.32*(1-a)-.09*chips-.26*stains+.18*lime
+  if key=='splash':tint-=drip*.112+.21*stains
+  # Cool lime bloom and a muted deposit where water collects in worn stone.
+  deposit=sat(.62*stains+.45*erosion+.27*drip+.12*fine-.39)
+  color=ink(tint,colour)+ink(stains,(-9,-7,-7))+ink(lime,(-3,-1,2))+ink(deposit,(-12,-9,-15))
   # Open aggregate at joints, less pronounced on the wet face.
   grains*=1.42-.59*a
  elif k<=5:

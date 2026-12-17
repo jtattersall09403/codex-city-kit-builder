@@ -150,6 +150,12 @@ class Fabric:
   if not self.lod and self.key not in ('Land','Water','Datum') and detail!='master' and os.getenv('KEEP_BURIED','0')!='1':
    from solids import exterior
    out=exterior(out,audit=self.reduction)
+  if not self.lod and hasattr(self,"losses"):
+   from weathering import apply
+   out=apply(out,*self.losses)
+  if not self.lod and hasattr(self,"dressed"):
+   from weathering import soften
+   soften(out,self.dressed)
   return out
 
 def site_plan(name):
