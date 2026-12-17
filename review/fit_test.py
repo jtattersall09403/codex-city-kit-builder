@@ -53,6 +53,7 @@ for k in ['coaster','twin','lighter']:run('berth',dict(craft=k))
 for key in ('Canoe','TailRaft','Wherry','Ferry'):
  for light in (True,False):run('landing',dict(craft=key,light=light))
 for k in ['Canoe','TailRaft']:run('slip',dict(craft=k))
+for finish in ('defaced','plain'):run('ruin-gate',dict(left=2,right=1,standing=1,armorial=finish))
 run('ruin-gate',dict(left=1,right=2,standing=-1,buttresses=True,debris=True))
 run('ruin-gate',dict(left=3,right=1,standing=1,debris=False))
 for n in [3,5,7]:

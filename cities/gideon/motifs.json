@@ -1,0 +1,544 @@
+{
+  "schema": 1,
+  "site": "Gideon",
+  "asOf": "4E 201",
+  "repository": "jtattersall09403/skyrim-argonia",
+  "revision": "178468086b13c6e84183ccf4e208deb22f32463d",
+  "records": [
+    {
+      "id": "watch-akatosh",
+      "patron": "Imperial delta garrison, individual mason unknown",
+      "period": "Before secession, exact founding and carving dates unknown",
+      "record": "Harbour dues paid for the watch. Soldiers tended an Akatosh light at the stair. They left at secession.",
+      "interpretation": "A horned time dragon curls round a glass. Pale high cuts against a dark recessed field. The hourglass and carving are local inventions.",
+      "condition": "Cold, empty candle seat below a broken flight. No altar, flame or smuggler emblem.",
+      "exterior": {},
+      "interiors": [
+        "WatchCellar"
+      ],
+      "sources": [
+        {
+          "path": "story/design/world/regions/kotherra-mangroves.md",
+          "lines": [
+            169,
+            175
+          ],
+          "anchor": "Akatosh candle-niche"
+        },
+        {
+          "path": "story/design/world/regions/kotherra-mangroves.md",
+          "lines": [
+            171,
+            171
+          ],
+          "anchor": "secession"
+        }
+      ]
+    },
+    {
+      "id": "vanin-erasure",
+      "patron": "Imperial ducal court of Giovesse",
+      "period": "First Era ducal history, date of armorial and defacement unknown",
+      "record": "Calvus Vanin was the first lord. Tavia was imprisoned here. The ducal arms on the arch were hacked flat.",
+      "interpretation": "Surviving stone roll with three losses, diagonal blows across the blank shield. No surviving device assumed.",
+      "condition": "Haunted and abandoned. No living garrison, banner or replicated arms inside the gaol.",
+      "exterior": {
+        "DucalGate": {
+          "Giovesse": 1
+        }
+      },
+      "interiors": [],
+      "sources": [
+        {
+          "path": "story/lore/gideon.md",
+          "lines": [
+            48,
+            50
+          ],
+          "anchor": "Calvus Vanin"
+        },
+        {
+          "path": "story/data/db/place.jsonl",
+          "lines": [
+            266,
+            266
+          ],
+          "anchor": "hacked flat"
+        },
+        {
+          "path": "story/design/world/regions/kotherra-mangroves.md",
+          "lines": [
+            115,
+            119
+          ],
+          "anchor": "ducal seat"
+        }
+      ]
+    },
+    {
+      "id": "council-fronds",
+      "patron": "Gideon civic council and judiciary",
+      "period": "4E 201 use of former Imperial offices",
+      "record": "The civic council occupies the mansion. Judges sit at court. The city excludes Xeech-Leel wardens.",
+      "interpretation": "Forked madder cloth, gold stem, opposed fronds and diamond bands. A local civic workshop design, no claim to Imperial sovereignty.",
+      "condition": "Standing council. Keep the banners as separate placements for later changes of control. Do not apply a conquest state at game start.",
+      "exterior": {
+        "Standard": {
+          "Quay": 2,
+          "Curtain": 4,
+          "South": 2,
+          "East": 2,
+          "North": 2,
+          "Water": 2,
+          "Governor": 4,
+          "Port": 2,
+          "West promenade": 1
+        }
+      },
+      "interiors": [
+        "HearingHall"
+      ],
+      "sources": [
+        {
+          "path": "story/design/world/regions/kotherra-mangroves.md",
+          "lines": [
+            43,
+            47
+          ],
+          "anchor": "council"
+        },
+        {
+          "path": "story/lore/extrapolation/argonia-4e201-state.md",
+          "lines": [
+            841,
+            849
+          ],
+          "anchor": "wardens"
+        },
+        {
+          "path": "story/design/quests/lines/pirates.md",
+          "lines": [
+            430,
+            433
+          ],
+          "anchor": "Taking of Gideon"
+        }
+      ]
+    },
+    {
+      "id": "martius-lily",
+      "patron": "Dibellaseum community, former Dorcia Martius household",
+      "period": "After consecration, still used in 4E 201",
+      "record": "A converted manor on Blackwood Way. Nibenese families share the regional Kothringi devotion to Dibella.",
+      "interpretation": "The brief calls for lilies. Folded bronze petals on madder pennons, court rosette and related interior relief identify this congregation.",
+      "condition": "Maintained public temple. Preserve the house beneath the later fittings. Keep private rites off public signs.",
+      "exterior": {
+        "Lily": {
+          "Temple": 2,
+          "Cloister -1": 1,
+          "Cloister 1": 1
+        },
+        "Petal": {
+          "Temple": 1
+        }
+      },
+      "interiors": [
+        "Dibellaseum",
+        "Retreat",
+        "Vesting"
+      ],
+      "sources": [
+        {
+          "path": "story/lore/gideon.md",
+          "lines": [
+            39,
+            45
+          ],
+          "anchor": "Dorcia"
+        },
+        {
+          "path": "story/lore/gideon.md",
+          "lines": [
+            68,
+            76
+          ],
+          "anchor": "Dibella"
+        },
+        {
+          "path": "story/design/world/regions/kotherra-mangroves.md",
+          "lines": [
+            45,
+            51
+          ],
+          "anchor": "Temple of Dibella"
+        }
+      ]
+    },
+    {
+      "id": "topal-cog",
+      "patron": "Topal Bay Company, Cassena house",
+      "period": "Founded 4E 173, under Opilia in 4E 201",
+      "record": "Project art specifies blue on linen, a cog upon three waves within a ring. Restricted to the Company and its confirmed property.",
+      "interpretation": "Transfer the cloth emblem to a round ground painted on a strapped sign. Blue-green glaze approximates dyed blue.",
+      "condition": "Working factor house. No vessel here has confirmed Company ownership.",
+      "exterior": {
+        "MarkSail": {
+          "Company": 1
+        }
+      },
+      "interiors": [],
+      "sources": [
+        {
+          "path": "story/design/quests/lines/merchants.md",
+          "lines": [
+            48,
+            51
+          ],
+          "anchor": "4E 173"
+        },
+        {
+          "path": "newworld/sources/art/faction-emblems.json",
+          "lines": [
+            97,
+            97
+          ],
+          "anchor": "three waves"
+        },
+        {
+          "path": "newworld/sources/art/faction-banners.json",
+          "lines": [
+            76,
+            76
+          ],
+          "anchor": "own ships"
+        },
+        {
+          "path": "newworld/sources/art/trade-marks.json",
+          "lines": [
+            100,
+            104
+          ],
+          "anchor": "limewashed roundel"
+        },
+        {
+          "path": "newworld/sources/art/faction-banners.json",
+          "lines": [
+            69,
+            77
+          ],
+          "anchor": "00D011"
+        }
+      ],
+      "attachment": {
+        "host": "Company",
+        "piece": "ochrelight",
+        "section": "Company",
+        "local": [
+          -1.28,
+          -0.39,
+          2.84,
+          0
+        ],
+        "role": "Company cloth below eaves at the left jamb of the centre upper window",
+        "reference": "ArgoniaOwn.esp:00D011",
+        "look": "Pale ship on blue-grey. Use the cloth form, keep painted board separate.",
+        "status": "candidate",
+        "test": "Measure the external mesh, hanger and sway. Check both adjacent windows, room lighting, clipping and wind before placement."
+      }
+    },
+    {
+      "id": "bathhouse-board",
+      "patron": "Blackwood Way innkeeper",
+      "period": "4E 201 trade, original build date unknown",
+      "record": "The bathhouse inn offers swamp food, wine and ale. Salt fish comes upriver from Olvani.",
+      "interpretation": "A marsh fish above a clay cup on a scalloped field. Painted on both faces to read from the two approaches. Chosen from the project sign brief for unnamed timber inns. No attested tavern name.",
+      "condition": "Local hospitality sign. The same service can have other signs in another district.",
+      "exterior": {
+        "MarkCup": {
+          "Bathhouse": 1
+        }
+      },
+      "interiors": [],
+      "sources": [
+        {
+          "path": "story/design/world/regions/kotherra-mangroves.md",
+          "lines": [
+            51,
+            51
+          ],
+          "anchor": "bathhouse inn"
+        },
+        {
+          "path": "story/design/world/regions/kotherra-mangroves.md",
+          "lines": [
+            99,
+            101
+          ],
+          "anchor": "salt-fish"
+        },
+        {
+          "path": "docs/research/new-art/sign-design-brief.md",
+          "lines": [
+            65,
+            69
+          ],
+          "anchor": "a fish over a"
+        }
+      ]
+    },
+    {
+      "id": "way-trades",
+      "patron": "Blackwood Way traders and harbour officer",
+      "period": "4E 201 active services",
+      "record": "The town has a smith at the arena, a Lukiul apothecary, customs and a Nibenese general trader. Fibre weaving and Onkobra pottery are regional crafts.",
+      "interpretation": "Anvil, mortar and herbs, scales, tower, shears, shuttle and drop identify work rather than lineage. Individual crafts and the stall painters are inferred.",
+      "condition": "Public trades only. Keep the fixer, fence and illicit activities concealed. Retain one local name reference per board.",
+      "exterior": {
+        "MarkAnvil": {
+          "Smithy": 1,
+          "West arena yard": 1
+        },
+        "MarkShears": {
+          "West arena yard": 1
+        },
+        "MarkHerb": {
+          "Herbalist": 1
+        },
+        "MarkScales": {
+          "General store": 1
+        },
+        "MarkTower": {
+          "Port customs": 1
+        },
+        "MarkDrop": {
+          "Dyer": 1
+        },
+        "MarkShuttle": {
+          "Weaver": 1
+        }
+      },
+      "interiors": [],
+      "sources": [
+        {
+          "path": "story/design/world/regions/kotherra-mangroves.md",
+          "lines": [
+            45,
+            51
+          ],
+          "anchor": "herbalist"
+        },
+        {
+          "path": "story/lore/topics/material-culture.md",
+          "lines": [
+            71,
+            72
+          ],
+          "anchor": "weaving"
+        },
+        {
+          "path": "docs/research/new-art/signs-how-skyrim-does-it.md",
+          "lines": [
+            241,
+            246
+          ],
+          "anchor": "Gideon"
+        }
+      ]
+    },
+    {
+      "id": "arena-colours",
+      "patron": "Public arena operators",
+      "period": "4E 201, founding unspecified",
+      "record": "The arena and illicit Ruction Ring are distinct uses. No team arms supplied.",
+      "interpretation": "Banded madder pennons give the rim a rhythm without disclosing a secret organisation.",
+      "condition": "Anonymous fabric and concealed access. No faction crest.",
+      "exterior": {
+        "RimBanner": {
+          "Arena": 22
+        }
+      },
+      "interiors": [
+        "RuctionHall"
+      ],
+      "sources": [
+        {
+          "path": "story/design/world/regions/kotherra-mangroves.md",
+          "lines": [
+            43,
+            51
+          ],
+          "anchor": "Ruction Ring"
+        },
+        {
+          "path": "story/lore/gideon.md",
+          "lines": [
+            39,
+            47
+          ],
+          "anchor": "arena"
+        }
+      ]
+    },
+    {
+      "id": "twyllbek-stone",
+      "patron": "Barsaebic Ayleid builders",
+      "period": "Ancient substrate, reused in the Fourth Era",
+      "record": "The plaza and southern gardens expose earlier white stone remains.",
+      "interpretation": "Keep the broken arch profiles legible without inventing a royal cipher. Imperial court arches have separate stonework.",
+      "condition": "Reused, eroded fragments. No council mark cut into ancient fabric.",
+      "exterior": {
+        "Twyllbek": {
+          "Plaza": 2
+        }
+      },
+      "interiors": [],
+      "sources": [
+        {
+          "path": "story/lore/gideon.md",
+          "lines": [
+            7,
+            16
+          ],
+          "anchor": "Twyllbek"
+        },
+        {
+          "path": "story/lore/gideon.md",
+          "lines": [
+            39,
+            47
+          ],
+          "anchor": "plaza"
+        }
+      ]
+    },
+    {
+      "id": "marsh-weave",
+      "patron": "Local Saxhleel households and lean-to occupants",
+      "period": "Present-day work. No clan assignment assumed.",
+      "record": "The district has a Lukiul majority. Poorer families occupy platforms below Giovesse. Grass and fibre crafts are documented.",
+      "interpretation": "Sawtooth borders, nested lozenges and alternate crest bindings are household craft variants. They carry no named tribal or religious meaning.",
+      "condition": "Repaired and inhabited outside the abandoned castle. Keep the arms off the huts.",
+      "exterior": {
+        "EaveFork": {
+          "Saxhleel": 3
+        },
+        "EaveRipple": {
+          "Saxhleel": 3
+        },
+        "EaveSpate": {
+          "Saxhleel": 3
+        },
+        "LeanReed*": {
+          "Giovesse hut 1": 1,
+          "Giovesse hut 2": 1,
+          "Giovesse hut 3": 1
+        }
+      },
+      "interiors": [
+        "Outshut1",
+        "Outshut2",
+        "Outshut3",
+        "Lodge1",
+        "Lodge2",
+        "Lodge3",
+        "Lodge4",
+        "Lodge5",
+        "Lodge6",
+        "Lodge7",
+        "Lodge8",
+        "Lodge9"
+      ],
+      "sources": [
+        {
+          "path": "story/design/world/regions/kotherra-mangroves.md",
+          "lines": [
+            43,
+            45
+          ],
+          "anchor": "Lukiul"
+        },
+        {
+          "path": "story/design/world/regions/kotherra-mangroves.md",
+          "lines": [
+            115,
+            119
+          ],
+          "anchor": "platforms"
+        },
+        {
+          "path": "story/lore/topics/material-culture.md",
+          "lines": [
+            71,
+            72
+          ],
+          "anchor": "weaving"
+        }
+      ]
+    },
+    {
+      "id": "estuary-paint",
+      "patron": "Visiting crews, owner unknown",
+      "period": "Fourth Era moorings. Twin hull type extrapolated from a Second Era precedent.",
+      "record": "Argonians crew imported ships and use light river craft. A Tide-Born precedent has a platform on two hulls.",
+      "interpretation": "Painted bands on traders, reed bindings and fibre colours on smaller craft distinguish fabrication traditions.",
+      "condition": "Moored. No invented ownership emblems, letters of marque or flags.",
+      "exterior": {
+        "Coaster": {
+          "Soulrest coaster": 1
+        },
+        "Lighter": {
+          "Salt lighter": 1
+        },
+        "Wherry": {
+          "Shuttle": 1,
+          "Salt boat": 1
+        },
+        "Ferry": {
+          "Bank courier": 1,
+          "Marsh ferry": 1
+        },
+        "Canoe": {
+          "Reed mooring 1": 1,
+          "Reed mooring 4": 1,
+          "Reed mooring 5": 1,
+          "Net ferry": 1,
+          "Dispatch boat": 1,
+          "Pilot canoe": 1
+        },
+        "Float": {
+          "Tide-Born visitor": 2
+        },
+        "ReedCabin": {
+          "Tide-Born visitor": 1
+        }
+      },
+      "interiors": [],
+      "sources": [
+        {
+          "path": "story/lore/topics/material-culture.md",
+          "lines": [
+            89,
+            113
+          ],
+          "anchor": "twin-hulled"
+        },
+        {
+          "path": "newworld/sources/art/faction-banners.json",
+          "lines": [
+            76,
+            76
+          ],
+          "anchor": "own ships"
+        }
+      ]
+    }
+  ],
+  "protected": [
+    "DucalGate",
+    "Lily",
+    "Petal",
+    "Standard",
+    "RimBanner",
+    "Twyllbek"
+  ]
+}

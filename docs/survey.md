@@ -32,6 +32,23 @@ python tools/inspect_city.py --sql "SELECT seq,service,policy,host,emblem FROM s
 * `access` shows the independent door leaves, gallery doors and hatches. `reservation` describes future furniture or containers, including the object and actor envelopes in `details_json`. The seat and strongbox proxies are omitted from export. The smith and cloth bays retain their fixed structures and reserve space for equipment. The actual Skyrim bases, animation fit, ownership, stock and project IDs remain open. See [staging](argonia.md).
 * `candidate` records suggestions and their basis. Check the approach, standing space, sightlines and traffic before assigning an actor. `service` follows the project audit when available. Check `meta` for availability. Hidden services have no public emblem. See [signs and services](services.md).
 
+## Look up a motif
+
+Read the [site choices](../cities/gideon/motifs.json) or query the prepared index. The following commands work without the lore repository.
+
+~~~sh
+python tools/inspect_city.py --motifs
+python tools/inspect_city.py --motifs Watch
+python tools/inspect_city.py --motifs Company
+python tools/inspect_city.py --motifs Giovesse
+~~~
+
+Each entry separates the record from the artist's interpretation. Source paths are relative to the repository and revision in the result. Line numbers start at one and include both ends. A matching anchor establishes that the referenced passage was found. Check it in context before extending a claim. Entries cover a designed family of marks and can also explain a deliberate absence, such as the missing arms. An interior link identifies the shell, without implying a mark on every surface in the room.
+
+Join `motif_placement` to `placement` for the exact exterior pieces. Join `motif_room` to `interior_trial` on `shell` for enclosed spaces. The optional `motif_attachment` gives a proposed game reference in survey metres and yaw radians. The original offset in `details_json` is relative to the named carrier. The Topal Bay Company has a painted board. Its cloth has an independent candidate position for the project's existing mesh. Check the actual rod, cloth sweep, room openings, occlusion, overlap with the sign and game ownership before placing it. A placement proposal allocates no plugin records.
+
+From the prepared Gideon working directory run `python src/motifs.py --project /path/to/skyrim-argonia` against the cited checkout. Run `python src/almanac.py` to rebuild the query index after the normal survey and daylight steps. Each assigned exterior piece or prefix has an exact distribution by section. Check every new service, patron-specific carrier, unmarked variant and placement. Test that moving the design to an unrelated host fails. The art brief, user direction, in-world account and extrapolation may have different authority. Record that distinction and never present a local design as established series heraldry.
+
 ## Follow the road
 
 The castle anchor moved **21 m east and 45.38 m north** from the design point (104, 34) to (125, 79.38). Follow the single northern approach along Castle Road, then Giovesse, through the hamlet and up the stair. The original northern trace supplies the departure from the gate. There is no second parallel approach. Compare the last Castle Road endpoint with the first Giovesse endpoint.

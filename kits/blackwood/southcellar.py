@@ -322,12 +322,12 @@ def descent(f,p):
     with f.at(-A,0,-D,-pi/2):partition(f,1.339,-.123,2.064,.669,3.449)
     with f.at(-1.586,A-.21,-D,pi):roots(f,0)
 
-def niche(f):
+def niche(f,motif=None):
     # Shuttered stone recess under the spring of the lost winding stair.
     # Carved dragon head, double wing and a long recurved neck in low relief.
     B=f.box
     B('basalt',0,.148,1.344,1.396,.227,1.611,.011)
-    B('smoked',0,.263,1.411,1.224,.041,1.622,.012)
+    # The relief is still keyed into the wall. No altar or burning candle.
     for s in (-1,1):
         B('oldstone',s*.718,.348,1.291,.197,.441,1.237,.016)
         B('patina',s*.706,.359,1.831,.289,.479,.116,.011)
@@ -337,48 +337,17 @@ def niche(f):
     B('oldstone',0,.348,.29,1.461,.443,.511,.014,True)
     # An empty socket and wax-stained ledge, with no flame or altar object.
     f.turn('shadow',.391,.528,[(.843,.071),(.849,.061)],11)
+    if motif is None:return
+    if motif!='watch-akatosh':raise ValueError('Unknown niche motif')
     f.socket('akatosh-recess',.391,.528,.849)
-    def relief(outline,mat='patina',y=.318):
-        p=np.asarray(outline)
-        if np.sum(p[:,0]*np.roll(p[:,1],-1)-p[:,1]*np.roll(p[:,0],-1))<0:p=p[::-1]
-        f.slab(mat,p,y,.065)
-    def stroke(pts,width,m='worn'):
-        for a,b in zip(pts,pts[1:]):f.beam(m,(a[0],.354,a[1]),(b[0],.354,b[1]),width,rounds=7)
-    relief([(-.172,1.619),(-.437,1.839),(-.286,1.405),(-.478,1.282),(-.102,1.475)])
-    relief([(.021,1.592),(-.131,1.914),(-.446,1.862),(-.272,1.714),(-.056,1.389)])
-    relief([(-.124,1.337),(.053,1.569),(.187,1.912),(.065,2.031),(.294,1.978),(.475,1.812),(.431,1.743),(.269,1.799),(.233,1.548),(.111,1.304),(-.225,1.148)])
-    stroke([(.48,1.838),(.305,1.944),(.132,1.896),(.095,1.611),(.171,1.389),(.043,1.233),(-.207,1.123),(-.361,1.003),(-.022,.933),(.236,1.047)],.062)
-    for x,z in ((-.468,1.328),(-.431,1.815),(-.157,1.881)):
-        stroke([(x,z),(-.052,1.451),(.053,1.402)],.037)
-    stroke([(.18,1.883),(.075,1.98),(-.107,2.048)],.048)
-    B('shadow',.311,.371,1.874,.032,.023,.015,.004)
-    # Weathered curls cut into the main silhouette. The scalloped web
-    # is recessed from the finger bones and the face receives a lower jaw.
-    if not f.lod:
-        for j in range(9):
-            t=j/8
-            u=.161+.044*cos(6*t);v=1.801-.512*t
-            stroke([(u-.077,v-.037),(u+.014,v-.016),(u+.086,v+.024)],.024,'freestone')
-            stroke([(u+.063,v+.016),(u+.098,v+.054),(u+.128,v+.057)],.023,'patina')
-        for j in range(4):
-            t=j/3
-            stroke([(.196,1.91),(.094-.045*t,2.007-.126*t),(-.126-.041*t,2.093-.128*t)],.027)
-        stroke([(.241,1.85),(.287,1.736),(.373,1.684),(.438,1.729)],.038)
-        stroke([(.273,1.925),(.329,1.901),(.407,1.884)],.04,'freestone')
-        stroke([(.249,1.526),(.329,1.477),(.39,1.346),(.468,1.406)],.045)
-        for j in range(3):
-            stroke([(.421,1.384),(.456+j*.029,1.389),(.474+j*.022,1.337+j*.017)],.022)
-        for i in range(4):
-            q=i/3
-            stroke([(.066,1.397),(-.131-.11*q,1.604),(-.404-.067*q,1.455+.288*q)],.018)
-        stroke([(.14,1.228),(.277,1.122),(.376,1.203),(.465,1.154)],.044)
-        relief([(.218,1.01),(.335,1.155),(.309,.969)],'freestone',.347)
+    from votive import mount,watch
+    mount(f,watch,'freestone',base=.276,depth=.00122,ground='basalt')
 
-def inner(f):
+def inner(f,motif=None):
     B=f.box
     # The original stair rose along the south cheek of the tower. Its
     # lower flight now ends against a damp, impenetrable collapsed return.
-    with f.at(1.123,-2.563):niche(f)
+    with f.at(1.123,-2.563):niche(f,motif)
     with f.at(.995,-2.38):
         for i in range(7):
             x=(i-3)*.337
@@ -463,7 +432,7 @@ def build(f,row,p):
         if kind=='cache':wall(f,seed=17,scar=False)
         else:partition(f,.982,-.348,2.115,.752,3.473,kind=='crossing')
     conduit(f,p,row['bypass'])
-    if kind=='cache':inner(f)
+    if kind=='cache':inner(f,p.get('motif'))
     else:
         with f.at(3.042,-1.885,0,-pi/2):basket(f)
         with f.at(0,-A+.089,0):roots(f,-1.367)
@@ -537,4 +506,4 @@ def rooms(spec=PLAN):
         transform=[0,0,spec['shaft'],0],arrival=[0,-1.135,.033,pi/2],
         parts=[[r['part'],-P*r['station'],0,0 if r['kind']=='descent' else -fall(spec),0] for r in spec['bays'][1:]],
         checks=checks,routes=routes,reserves=reservations(spec),views=spec['views'],
-        lights=lights(spec),exposure=1.175,questSpace=spec['questSpace'])}
+        motif=spec.get("motif"),lights=lights(spec),exposure=1.175,questSpace=spec['questSpace'])}

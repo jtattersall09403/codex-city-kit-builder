@@ -44,6 +44,22 @@ def daylight(db,key=None,host=None):
     data['rooms']=rooms
     return data
 
+def motifs(db,host=None):
+    if not db.execute("select 1 from sqlite_master where type='table' and name='motif'").fetchone():
+        return None
+    marks={m['id']:m for m in rows(db,'select * from motif order by id')}
+    for data in marks.values():
+        data.update(evidence=json.loads(data.pop('sources_json')),placements=[],rooms=[],attachments=[])
+    for r in rows(db,'select a.motif,p.host,p.id,p.piece,p.x,p.y,p.z,p.yaw from motif_placement a join placement p on p.id=a.placement'):
+        if host is None or r['host']==host:marks[r.pop('motif')]['placements'].append(r)
+    for r in rows(db,'select a.motif,a.shell,b.host,t.slot from motif_room a left join interior_trial t on t.shell=a.shell left join interior_brief b on b.id=t.brief'):
+        if host is None or r['host']==host:marks[r.pop('motif')]['rooms'].append(r)
+    for r in rows(db,'select a.*,p.host from motif_attachment a join placement p on p.id=a.placement'):
+        if host is None or r['host']==host:
+            r.update(json.loads(r.pop('details_json')))
+            marks[r.pop('motif')]['attachments'].append(r)
+    return {k:v for k,v in marks.items() if any(v[i] for i in ('placements','rooms','attachments'))}
+
 def report(db,label):
     h=rows(db,'select * from host where id=? or label=? collate nocase',label,label)
     if not h:raise SystemExit('Unknown host. List labels with --list or use a key from hosts.tsv.')
@@ -64,6 +80,8 @@ def report(db,label):
         info['reservations']=rows(db,'select r.* from reservation r join placement p on p.id=r.placement where p.host=?',key)
         info['enclosed']=rows(db,'select * from enclosed_programme where host=?',key)
         info['briefs']=rows(db,'select * from interior_brief where host=?',key)
+    history=motifs(db,key)
+    if history is not None:info['motifs']=history
     linked=daylight(db,host=key)
     if linked is not None:info['daylight']=linked
     info['nearby_destinations']=rows(db,'select name,mode,walkable,x,y,z,error,metres from destination order by (x-?)*(x-?)+(y-?)*(y-?)+(z-?)*(z-?) limit 10',info['x'],info['x'],info['y'],info['y'],info['z'],info['z'])
@@ -73,6 +91,7 @@ def main():
     cli.add_argument('label',nargs='?')
     cli.add_argument('--index',type=Path,default=INDEX)
     cli.add_argument('--sql')
+    cli.add_argument('--motifs',action='store_true',help='show patronage, citations and placements')
     cli.add_argument('--daylight',nargs='?',const='',metavar='SHELL_OR_SLOT',
                      help='show all daylight evidence or one room in local metres')
     cli.add_argument('--list',action='store_true')
@@ -81,6 +100,7 @@ def main():
     a=cli.parse_args()
     db=connect(a.index)
     if a.sql:result=rows(db,a.sql)
+    elif a.motifs:result=motifs(db) if not a.label else report(db,a.label).get('motifs')
     elif a.daylight is not None:
         result=daylight(db,key=a.daylight)
         if result is None:result=dict(available=False,rooms={})

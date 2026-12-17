@@ -22,6 +22,7 @@ Run these commands at the repository root with CPython 3.12. They use the bundle
 ~~~sh
 python tools/inspect_city.py
 python tools/inspect_city.py Smithy
+python tools/inspect_city.py --motifs Company
 python tools/inspect_city.py 'West arena yard'
 python tools/inspect_city.py --sql "SELECT brief,slot,shell,status FROM interior_trial ORDER BY brief"
 ~~~

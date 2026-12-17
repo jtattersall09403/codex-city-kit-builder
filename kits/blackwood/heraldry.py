@@ -1,4 +1,4 @@
-"""Repoussé emblems on the two faces of the madder escutcheon. Design coordinates are 10 mm."""
+"""Double-sided repoussé and painted signs. Design coordinates are 10 mm."""
 from fabric import *
 # All commercial vendor types plus distinct walk-up services. Hidden services deliberately have no public badge.
 groups={
@@ -136,6 +136,86 @@ def emblem(f,name):
         f.face('bronze',[station(a[i],h),station(a[j],h),station(c[j],l),station(c[i],l)])
     for x,z in [(-30,0),(30,0),(0,-34)]:
      boss(f,x*.01,-.064,z*.01,.0171)
+def _paint(f,outline,trim,limewash,marks):
+ """A thin edged slip bedded into each cheek of the oak signboard.
+
+ Cut the pigments as geometry with common metre UVs. Keep successive faces
+ clear of independent material relief and the oak's recessed board joints.
+ Both sides read the same way from the street.
+ """
+ import shapely as sh
+ def cheek(material,area,depth,seat=None):
+  for pg in sh.get_parts(area):
+   if pg.area<.025:continue
+   if seat is not None:
+    # Return the edge through the lower layer so the colours stay attached
+    # at grazing angles even after the independent surface warps.
+    pg=sh.orient_polygons(pg)
+    for boundary in (pg.exterior,*pg.interiors):
+     line=np.asarray(boundary.coords)[:-1]*.01
+     f.loft(material,[[(x,-d,z) for x,z in line] for d in (seat,depth)],cap=False)
+   for t in sh.get_parts(sh.constrained_delaunay_triangles(pg)):
+    q=np.asarray(sh.orient_polygons(t).exterior.coords)[:3]*.01
+    f.face(material,[(x,-depth,z) for x,z in q],uv=q)
+ with f.at(0,-.692,-.604,pi/2):
+  for angle in (0,pi):
+   with f.at(a=angle):
+    rim=np.asarray(sh.orient_polygons(outline).exterior.coords)[:-1]
+    f.loft('oak',[[(x*.01*s,-d,z*.01*s) for x,z in rim] for s,d in [(1,.057),(1,.07),(.988,.074)]],cap=False)
+    cheek('oak',sh.Polygon(rim*.988),.074)
+    cheek('ochre',trim,.0797,.067 if not f.lod else None)
+    cheek('ivory',limewash,.087,.074 if not f.lod else None)
+    for material,area in marks:cheek(material,area,.094,.08 if not f.lod else None)
+
+def topal_factor(f):
+ """Blackwood Way. A square-rigged cog, three wave crests and a double ring.
+ The existing blue-green glaze approximates the factor's blue pigment.
+ """
+ import shapely as sh
+ def disc(r):return sh.Point(0,0).buffer(r,quad_segs=8 if f.lod else 24)
+ def stroke(*p,w=1.2):return sh.LineString(p).buffer(.5*w,quad_segs=2)
+ # High aftercastle, curved clinker hull, projecting stem and open scuppers.
+ hull=sh.Polygon([(-23,2),(-17,0),(-14,-3),(11,-3),(11,1),(21,1),(20,-4),
+                  (17,-5),(14,-10),(-11,-10),(-16,-8),(-19,-4)])
+ if not f.lod:
+  hull=hull.difference(sh.union_all([sh.Point(x,-6.3).buffer(.84,quad_segs=3) for x in range(-12,15,5)]))
+ sail=sh.Polygon([(-12,15),(11,15),(8,10),(7.5,6),(9,0),(3,1),(-4,1),
+                  (-15,-.6),(-13,5),(-12,10)])
+ rig=[stroke((0,-4),(0,24),w=1.9),stroke((-13.6,15.6),(12.6,15.6),w=1.7),
+      sh.Polygon([(0,24),(-5,24),(-12,21),(-7,21),(-10,18),(-4,20),(0,20)]),
+      stroke((-19,-2),(-12,14)),stroke((11,15),(18,1))]
+ waves=[]
+ for i,half in enumerate((18,15,10)):
+  z=-13-i*4.5
+  waves.append(stroke(*[(x,z+1.05*sin(.51*x-.8*i)) for x in np.linspace(-half,half,17)],w=2.1))
+ marks=sh.union_all([hull,sail,*rig,*waves])
+ if not f.lod:
+  marks=marks.difference(stroke((-10.3,4.35),(-9,8),(-9,12.7),w=.86))
+ _paint(f,disc(31.6),disc(30.2),disc(27.45),[('glaze',marks)])
+
+def bathhouse_inn(f):
+ """A marsh fish above a red earthen cup on a scalloped timber cartouche."""
+ import shapely as sh
+ def stroke(*p,w=1.2):return sh.LineString(p).buffer(.5*w,quad_segs=3)
+ def spot(x,z,r):return sh.Point(x,z).buffer(r,quad_segs=5)
+ # A shallow arched head, clipped side lobes and a tapered lower foot.
+ half=[(0,32),(9,31),(16,28),(21,23),(29,23),(31.5,17),(31.5,4),
+       (29,-2),(24,-5),(21,-14),(19,-23),(15,-28),(9,-31),(0,-31)]
+ field=sh.Polygon(half+[(-x,z) for x,z in half[-2:0:-1]]).buffer(.45,quad_segs=2)
+ fish=sh.Polygon([(-26,12),(-22,16),(-16,19),(-8,20),(-4,24),(5,24),(10,18),
+                  (16,13),(21,17),(26,18),(23,11),(26,3),(21,5),(16,9),
+                  (7,5),(4,2),(-3,1),(-1,4),(-11,4),(-19,6),(-24,9),(-20,10)])
+ cuts=[spot(-18,13.5,1.65),stroke((-13,16),(-11.5,12.4),(-12.6,9),(-14,7.6),w=1.45)]
+ if not f.lod:
+  cuts.extend(stroke((x,15),(x+1.5,12.3),(x,9.75),w=.94) for x in (-7,-2,3,8))
+ fish=fish.difference(sh.union_all(cuts))
+ cup=sh.Polygon([(-15,-5),(11,-5),(10,-14),(7,-18),(.5,-20),(.5,-23),
+                 (7,-24),(8,-26),(-12,-26),(-11,-24),(-4.5,-23),(-4.5,-20),(-10,-18),(-14,-13)])
+ handle=stroke((10,-8),(14,-7),(16.4,-8.5),(16,-12),(12,-15),(8,-15),w=2.7)
+ cup=sh.union_all([cup,handle,stroke((-16,-4),(12,-4),w=3.1)])
+ cup=cup.difference(stroke((-11,-8),(-10,-12),(-7,-15),w=1.65))
+ _paint(f,field,field.buffer(-1.2),field.buffer(-3.35),[('glaze',fish),('madder',cup)])
+
 def register(lib):
  lib.update(Medallion=lambda f:hanger(f,True),GuildBoard=lambda f:hanger(f,False))
  for name in groups:lib['Mark'+name]=lambda f,n=name:emblem(f,n)

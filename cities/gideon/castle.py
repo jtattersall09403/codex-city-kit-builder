@@ -8,10 +8,163 @@ def base(f):
   for h in [-4.372,-3.996,-1.63,-.346]:f.box('patina',x,-.473,h,.983,.888,.214,.023)
  f.arch('patina',0,-.475,-2.861,1.839,.284,.29,17,1.838)
  for s in [-1,1]:f.box('patina',s*1.978,-.491,-4.07,.288,.283,2.456,.014)
+
+def hacked_arms(f):
+ """Vanin's gate survives as a scar. See story/data/db/place.jsonl, Castle
+ Giovesse, vibe_approach. The source gives no surviving charge or tincture.
+ The shield outline is an interpretation. Its centre is physically cut away.
+ """
+ z0=8.545
+ rng=random.Random('Giovesse/defacement')
+ outline=[(0,-.848),(.248,-.689),(.453,-.492),(.585,-.254),(.652,.061),
+          (.682,.653),(.566,.761),(-.566,.761),(-.682,.653),(-.652,.061),
+          (-.585,-.254),(-.453,-.492),(-.248,-.689)]
+ # Subdivide the longer edges before removing portions of the raised rim.
+ points=[]
+ for i,b in enumerate(outline):
+  a=outline[i-1]
+  n=ceil(math.dist(a,b)/.132)
+  points.extend((np.array(a)+(np.subtract(b,a)*j/n)) for j in range(n))
+ def course(k,y):
+  return [(x*k,y,z0+z*k) for x,z in points]
+ # Dovetailed into the head bond, flush with the recessed field.
+ f.loft('wet',[course(.985,-.374),course(1,-.784),course(.946,-.823)],cap=False)
+ f.face('wet',course(.985,-.374)[::-1])
+ rim=[]
+ for x,z in points:
+  # Gaps in the roll over the left shoulder and the struck lower edge.
+  loss=(-.684<x<-.469 and -.237<z<.449 or .236<x<.579 and z<-.382
+        or -.17<x<.329 and z>.699)
+  h=rng.uniform(.006,.028) if loss else rng.uniform(.114,.163)
+  rim.append([(x*k,-.823-h*p,z0+z*k) for k,p in
+              ((.946,0),(.914,.86),(.868,1),(.796,.869),(.748,.254),(.733,.04))])
+ for j in range(len(points)):
+  for i in range(len(rim[j])-1):
+   f.face('patina' if i in (1,2) else 'worn',
+          [rim[j-1][i],rim[j][i],rim[j][i+1],rim[j-1][i+1]])
+ # Triangulate the struck bed to its actual shared edge. Each oblique
+ # channel starts and stops separately, leaving ragged ridges between blows.
+ edge=[line[-1] for line in rim]
+ if f.lod:
+  f.face('worn',edge)
+ else:
+  from scipy.spatial import Delaunay
+  import shapely as sh
+  field=sh.Polygon([(x,z) for x,y,z in edge]).buffer(-.018)
+  quarry=list(edge)
+  for i in range(-13,14):
+   rake=rng.uniform(.25,.33)
+   for j in range(-5,6):
+    u=j*.103+rng.uniform(-.021,.021)
+    cut=rng.uniform(.008,.046)
+    for v,t in ((-.023,.79),(-.008,.06),(.008,-.15)):
+     z=z0+i*.059+v+rake*u+rng.uniform(-.006,.006)
+     if field.contains(sh.Point(u,z)):
+      quarry.append((u,-.809+cut*t+rng.uniform(-.005,.007),z))
+  pts=np.array(quarry)
+  for tri in Delaunay(pts[:,[0,2]]).simplices:
+   face=pts[tri]
+   uv=face[:,[0,2]]
+   if abs(np.linalg.det(uv[1:]-uv[0]))>1e-9:
+    f.face('worn',face,uv=uv)
+ f.socket('hacked-arms',0,-.823,z0)
+
+
+def portal(f,ducal=False):
+ """Imperial ashlar gate and paired unmarked court returns. At the old
+ bearings, in metres. Scale the profile dimensions, never an instance.
+ """
+ from breach import stone,rosette,seep
+ rng=random.Random('Giovesse/gate' if ducal else 'Giovesse/return')
+ w,d,h=(1.42,1.52,1.43) if ducal else (1.,1.,1.)
+ spring=3.58*h
+ r=1.557*w
+ outer=2.127*w
+ crown=spring+outer
+ # Reuse the old six collision steps per jamb exactly. The carved
+ # impost and courses sit inside their clear side and sill envelope.
+ for s in (-1,1):
+  x=s*1.97*w
+  for z,H,W,D in [(-.273,.639,1.359,1.329),(.264,.528,1.21,1.21),
+                  (.657,.279,1.073,1.073),(2.064,2.608,.826,.826),
+                  (3.4,.119,1.087,1.087),(3.528,.173,.958,.958)]:
+   f.hit(x,0,z*h,W*w,D*d,H*h)
+  for z,H,W,D,m in [(-.273,.626,1.348,1.311,'wet'),(.264,.538,1.19,1.204,'wet'),
+                     (.634,.242,1.064,1.063,'worn'),(.754,.106,.965,.965,'patina'),
+                     (3.342,.134,.945,.974,'worn'),(3.435,.134,1.084,1.142,'patina'),
+                     (3.531,.139,1.018,1.046,'wet')]:
+   f.box(m,x,0,z*h,W*w,D*d,H*h,.024)
+  n=8 if ducal else 6
+  H=2.54*h/n
+  for i in range(n):
+   z=.784*h+H*(i+.5)
+   depth=.826*d+rng.uniform(-.019,.054)
+   f.box('wet' if i<2 else 'worn',x+rng.uniform(-.011,.011),0,z,
+         .826*w,depth,H+.008,.023)
+   if not f.lod:
+    # A returned fillet survives selectively on the outer cheek.
+    if (s,i) not in [(-1,2),(-1,3),(1,6)]:
+     f.box('worn',x-s*.263*w,-.413*d,z,.186*w,.187*d,H+.012,.019)
+    if i in ((1,5) if s<0 else (0,4)):
+     stone(f,rng,x+s*.222*w,-.367*d,z-H*.529,.363,.312,H,'wet',.137)
+  if not f.lod:
+   rosette(f,rng,x+s*.196*w,-.475*d,.464*h,.192)
+   if s<0:
+    seep(f,rng,x+.104,-.534*d,3.476*h,.824,-1)
+ # Broad round intrados, independent outer hood, damaged voussoirs.
+ count=19 if ducal else 15
+ for i in range(count):
+  a=i*pi/count;b=(i+1)*pi/count
+  lost=i in (1,3,4,count-3)
+  def block(m,inner,edge,y,D,gap):
+   arc=[(rr*cos(t),spring+rr*sin(t)) for t,rr in
+        ((a+gap,inner),(a+gap,edge),(b-gap,edge),(b-gap,inner))]
+   f.slab(m,arc,y,D)
+  depth=d*(.872+rng.uniform(-.036,.033))
+  # The recessed mortar joint closes both the soffit and the exposed
+  # crown. Narrow open face seams never cut through to daylight.
+  block('worn',r,outer,0,depth,.001)
+  if i:
+   strip=[(rr*cos(t),spring+rr*sin(t)) for t,rr in
+          ((a-.011,r+.011),(a-.011,outer-.011),
+           (a+.011,outer-.011),(a+.011,r+.011))]
+   f.slab('wet',strip,0,.684*d)
+  if not lost:
+   block('patina',r+.029,r+.152*w,-.447*d,.138*d,.003)
+   if not f.lod:
+    block('worn',outer-.116*w,outer+.062*w,-.443*d,.153*d,.002)
+  if ducal:
+   # Recessed spandrels behind the outer hood, stopping under the bed.
+   x0,x1=(outer-.038)*cos(a),(outer-.038)*cos(b)
+   f.slab('worn',[(x1,spring+(outer-.038)*sin(b)),
+                   (x0,spring+(outer-.038)*sin(a)),(x0,crown+.04),(x1,crown+.04)],
+          .048,1.19)
+ if ducal:
+  for s in (-1,1):
+   f.box('worn',s*3.175,0,spring+outer/2,.373,1.283,outer+.025,.024)
+  f.hit(0,0,crown+.499,6.482,1.165,2.194)
+  for i in range(9):
+   x=(i-4)*.754
+   f.box('wet',x,0,crown+.153,.766,1.411,.341,.023)
+   top=crown+.296
+   n=(1,2,2,3,3,3,2,1,0)[i]
+   for j in range(n):
+    f.box('worn',x,0,top+.199+j*.391,.763,1.164+rng.uniform(-.086,.062),.394,.019)
+   z=top+n*.391
+   stone(f,rng,x,.068,z,.776,1.201,rng.uniform(.26,.446),'worn',.146)
+   if not f.lod and i in (1,2,6,8):
+    stone(f,rng,x-.076,-.421,z+.078,.535,.481,.354,'wet',.236)
+    rosette(f,rng,x+.034,-.442,z+.309,.224)
+    seep(f,rng,x-.24,-.611,z+.203,rng.uniform(.72,1.56),-1)
+  hacked_arms(f)
+ f.socket('passage',0,0,0)
+
+
 def register_parts(lib):
  import breach
  breach.register_parts(lib)
  lib['Scarp']=base
+ lib.update(DucalGate=lambda f:portal(f,True),DucalReturn=portal)
  lib.update(StairWing=wing_wall,StairWingLeft=lambda f:wing_wall(f,-1))
 def build(A,lib):
  register_parts(lib)
@@ -46,8 +199,8 @@ def build(A,lib):
     A('Ivy',x-.967,-10.775,5.047,0,1.236,1,2.251)
    else:
     A('Creeper',x-2.237,-10.806,4.961,0,.787,1,1.93)
-  A('Twyllbek',s*4.6,3.47,0,pi/2)
- A('Twyllbek',0,-10,0,0,1.42,1.52,1.43)
+  A('DucalReturn',s*4.6,3.47,0,pi/2)
+ A('DucalGate',0,-10)
  for i,k in enumerate(('RuinGate','RuinRake','RuinLoophole','RuinFall','RuinScarp')):
   A(k,(i-2)*6.4,16.4,0,pi)
   A('Scarp',(i-2)*6.4,16.4,0,pi)
@@ -73,9 +226,10 @@ def flanks(A):
   for s in [-1,1]:
    A('StairWing' if s==1 else 'StairWingLeft',2.541*s,1.2+2.4*i,.759+1.2*i,pi/2)
 
-def gate(A,left=1,right=2,standing=-1,buttresses=True,debris=True):
+def gate(A,left=1,right=2,standing=-1,buttresses=True,debris=True,armorial=None):
  """Freestanding ruined gate on grade, centred on the road facing -Y.
 
+ Set armorial to "defaced" for a hacked stone escutcheon at the crown.
  Count 6.4 m curtain bays on either side of the opening, excluding the
  terminal towers. Put the surviving belfry on the left (-1) or right (+1).
  The buttresses key into the outer faces, leaving the jambs unobstructed.
@@ -86,7 +240,10 @@ def gate(A,left=1,right=2,standing=-1,buttresses=True,debris=True):
   raise ValueError('standing side must be -1 or +1')
  if type(buttresses)!=bool or type(debris)!=bool:
   raise ValueError('buttresses and debris are switches')
- A('Twyllbek',0,0,0,0,1.42,1.42,1.42)
+ if armorial=='defaced':A('DucalGate')
+ elif armorial=='plain':A('DucalReturn')
+ elif armorial is None:A('Twyllbek',0,0,0,0,1.42,1.42,1.42)
+ else:raise ValueError('omit armorial or use plain or defaced')
  for s,n in ((-1,left),(1,right)):
   trace=('RuinLoophole','RuinScarp','RuinTooth') if s==standing else ('RuinFall','RuinBreach','RuinRake')
   for i in range(1,n+1):

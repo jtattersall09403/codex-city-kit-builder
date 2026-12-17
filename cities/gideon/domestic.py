@@ -1,6 +1,6 @@
 """The site chooses from the local fixture recipes."""
 from fittings import *
-from heraldry import signboard
+from heraldry import signboard,topal_factor,bathhouse_inn
 def gallery(j,name,n,levels):
  if levels<2:return
  if name=='Governor':return n//2
@@ -8,6 +8,9 @@ def gallery(j,name,n,levels):
  if j in (8,9,12,15,16,17,19,20,22,25,27,30,31,33,34) and (name.startswith('Tenement') or name in ['General store','Bathhouse','Company','Jail','Herbalist']):return n-1 if j%2 else 0
 def dress(lib,homes,at):
  fit(lib)
+ # Only this district uses the Gideon house painters. Independent kit builds
+ # keep the ordinary sign keys and the generic models installed by fit().
+ houses={'Company':('MarkSail',topal_factor),'Bathhouse':('MarkCup',bathhouse_inn)}
  for j,h in enumerate(homes):
   name=h['name']
   if not (name.startswith('Tenement') or name in ['Weaver','Dyer','Smithy','Company','Bathhouse','General store','Herbalist','Jail']):continue
@@ -18,7 +21,11 @@ def dress(lib,homes,at):
   n=h['bays'][0];gb=gallery(j,name,n,h['levels'])
   side=-1 if j%3 or n==2 else 1
   if n//2+side>=n:side=-1
-  frontage(A,*h['bays'],h['levels'],service,side,((trade and name!='Smithy') or j in (23,34)) and gb!=n//2+side,(j%3!=0 or trade) and gb!=n//2,j%4!=0 and gb!=(0 if side==-1 else n-1),raised=True,board={'Herbalist':'round','Bathhouse':'round','Smithy':'bound','Weaver':'bound','Dyer':'round'}.get(name,'shield'))
+  if name in houses:
+   key,paint=houses[name]
+   lib[key]=paint
+  board='bound' if name in houses or name in ('Smithy','Weaver') else 'round' if name in ('Herbalist','Dyer') else 'shield'
+  frontage(A,*h['bays'],h['levels'],service,side,((trade and name!='Smithy') or j in (23,34)) and gb!=n//2+side,(j%3!=0 or trade) and gb!=n//2,j%4!=0 and gb!=(0 if side==-1 else n-1),raised=True,board=board)
   if name=='General store':
    A('Repair',1.982,-3.226,.409)
   if j in (8,9,12,15,16,17,19,20,22,25,27,30,31,33,34):

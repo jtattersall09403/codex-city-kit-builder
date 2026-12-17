@@ -207,6 +207,10 @@ def make():
  import interiors,reservations
  interiors.index(db)
  index_daylight(db)
+ from motifs import index as index_motifs
+ shell_index=Path("atlas/rooms/index.json")
+ shells={r["shell"] for r in json.loads(shell_index.read_text()).values()} if shell_index.is_file() else None
+ index_motifs(db,city,positions,shells)
  for r in reservations.write(city):
   put('reservation',r['slot'],r['id'],positions[r['placement']],r['sig'],r['role'],r['proxy'],dump(r['position']),dump(r['actor']),dump(r))
  for item in load('survey/backing'):

@@ -1,6 +1,6 @@
 {
  "place":"imperial-ruin-m25-m85", "quest":"6. The Glass Eye", "name":"South Watch",
- "shell":"WatchCellar", "exterior":"Watch", "slot":"Watch/trap.1",
+ "motif":"watch-akatosh", "shell":"WatchCellar", "exterior":"Watch", "slot":"Watch/trap.1",
  "datum":"Metres. Hatch relative to the upper landing. West is toward the tower. Closed hatch remains a separate load reference. Story coordinates from the South Watch tower and survey of the buried saddle.",
  "tower":[139.21875,-171.5647,7.16], "hatch":[162.21875,-171.5647,5.58,0],
  "shaft":4.20, "risers":6, "rise":0.17, "going":0.324, "returnWidth":2.48,
