@@ -1,0 +1,15 @@
+{
+ "definitions":{"booth":[{"id":"stall","recipe":"house","parameters":{"bays":[2,2],"style":["ashlar","ochre"],"levels":1,"shop":{"service":"trade","shade":true,"lit":true}}},{"id":"vault","recipe":"customs","pose":[-2.1,-4,0,0]}]},
+ "site":[
+ {"id":"Waterfront","recipe":"quay","pose":[-24,-5,2.61,0],"parameters":{"bays":["clear","stairs","bitt","hoist","warp","gauge","stairs","clear"],"drains":[0,2,3,5],"rub":[0,2,4,5]}},
+ {"id":"Post","use":"booth","pose":[-21,4,2.61,0]},
+ {"id":"WeighHouse","recipe":"house","pose":[-4,7,2.61,-9],"parameters":{"bays":[6,2],"levels":3,"blank":[2],"entry":2,"dormers":[-4,0,4],"balcony":[[1,1],[5,2]]}},
+ {"id":"Toll","use":"booth","pose":[16,6,2.61,-90]},
+ {"id":"Cutwater","recipe":"gate","pose":[12,29,2.61,180],"parameters":{"left":2,"right":3}},
+ {"id":"Reedhall","recipe":"hut","pose":[-35,8,2.61,24],"parameters":{"count":4,"width":7.18,"porched":true}},
+ {"id":"Smokehouse","recipe":"hut","pose":[-41,-3,2.61,87],"parameters":{"count":1,"porched":false}},
+ {"id":"Wharf","recipe":"repeat","pose":[-19.2,-14.072,1.02,0],"parameters":{"piece":"Walk","count":5,"pitch":[0,-4,0]}},
+ {"id":"Pilings","recipe":"lodge","pose":[-19.2,-36.072,1.02,180]},
+ {"id":"WestRemnant","recipe":"repeat","pose":[-39,25,2.61,13],"parameters":{"piece":"Ruin","count":3,"pitch":[6.4,0,0]}}
+ ]
+}

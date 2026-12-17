@@ -1,0 +1,177 @@
+"""Compile site-independent JSON assemblies into local metre placements. No main district edits."""
+from fabric import *
+import sys, re
+from hamlet import assemble
+from fittings import frontage,dockbay,customs
+from kit import hip
+from collections import Counter
+import shutil
+def house(A,bays=(3,2),levels=2,style=('brick','plaster'),entry=None,blank=(),chimney=True,shop=None,dormers=(),balcony=(),roof="hip",neighbours=None,raised=False):
+ n,d=bays
+ if min(n,d,levels)<1 or not all(type(q)==int for q in [n,d,levels]):raise ValueError('positive bay and storey counts required')
+ if entry==None:entry=n//2
+ if not 0<=entry<n:raise ValueError('entrance index outside frontage')
+ balconies={tuple(p) for p in balcony}
+ if len(balconies)!=len(balcony):raise ValueError('duplicated gallery')
+ for i in range(n):
+  for j in range(d):A('Plinth',(i-(n-1)/2)*3.2,(j-(d-1)/2)*3.2)
+ for side,(w,length) in enumerate([(n,d),(d,n),(n,d),(d,n)]):
+  if neighbours and ((side==1 and neighbours[1]) or (side==3 and neighbours[0])):continue
+  a=side*pi/2
+  for i in range(w):
+   u,v=around((i-(w-1)*.5)*3.2,-1.6*length,a)
+   for j in range(levels):
+    opening='entry' if side==0 and ((not j and i==entry) or (i,j) in balconies) else 'solid' if side in blank else 'light'
+    from joinery import select
+    A(select(style[min(j,len(style)-1)]+opening,i,j,side),u,v,3.4*j,a)
+    if opening=='entry':A('Casement' if j else 'Leaf',u,v+.103,3.4*j)
+ if raised:A('Stoop',(entry-(n-1)*.5)*3.2,-1.6*d)
+ if shop is not None:
+  if entry!=n//2 or n<2:raise ValueError('frontage recipe expects a central entry and a second bay')
+  frontage(A,n,d,levels,raised=raised,**shop)
+ for i,z in balcony:
+  if not 0<=i<n or not 1<=z<levels:raise ValueError('balcony needs upper floor and valid bay')
+  A('GalleryBay',(i-(n-1)*.5)*3.2,-1.6*d-.097,3.4*z-.041)
+ if roof not in ['hip','pitch']:raise ValueError('unknown roof type')
+ if neighbours:blocks.roof(A,n,d,levels,*neighbours)
+ else:A(roof.title()+'%dx%d'%(n,d),0,0,3.4*levels)
+ if chimney:A('Chimney',-n*1.012,.511,3.4*levels+(.82*d if neighbours else .19*d))
+ for x in dormers:
+  if abs(x)>1.6*n-1.256:raise ValueError('dormer beyond edge of roof')
+  A('Dormer',x,-1.6*d+.317,3.4*levels+.357)
+def quay(A,bays,drains=(),rub=()):
+ for j,kind in enumerate(bays):
+  if kind not in ('stairs','bitt','hoist','warp','gauge','clear'):raise ValueError(kind)
+  P=A.child([j*4.8,0,0,0],str(j+1))
+  P('Bank');dockbay(P,kind,j in drains,j in rub)
+  if kind=='stairs':P('Landing',0,-5.232,-1.60)
+def gate(A,left=1,right=1,roof=True):
+ A('Throat')
+ for s,n in [(-1,left),(1,right)]:
+  A('Belvedere' if roof else 'Bastion',s*7.27)
+  A('Standard',s*7.27,-2.885,10.915)
+  for j in range(n):A('Curtain',s*(13.227+j*6.4))
+def repeat(A,piece,count,pitch):
+ if count<1 or not any(pitch):raise ValueError('invalid array')
+ for j in range(count):A(piece,*[j*v for v in pitch])
+def reed(A):
+ A('Trestle');A('Saxhleel');A('Leaf',0,-3.204)
+def twin(A):
+ for s in [-1,1]:A('Float',0,s*1.58)
+ A('TwinDeck');A('ReedCabin',-.314,0,.913,-pi/2);A('Leaf',-.413,0,.913,-pi/2);A('BoardStrip',-1.92,2.057,.917)
+def trader(A):
+ A('Coaster');A('Rig',-1.527,0,1.39);A('Cabin',3.671,0,1.39,-pi/2);A('Leaf',3.635,0,1.39,-pi/2);A('Hatch',1.417,-.964,1.397);A('Gangway',0,2.213,1.02)
+def lighter(A):
+ A('Lighter');A('Rig',-1.506,0,.917,0,.74,.74,.74);A('Hatch',1.93,0,.923);A('BoardStrip',0,1.625,.916)
+from waterside import gang,moor,reedberth
+from terrace import parapet,flight,pitched
+def bridge(A,count=3,arched=True):
+ if type(count)!=int or count<1:raise ValueError('positive span count')
+ pitch=6.4 if arched else 4
+ repeat(A,'Viaduct' if arched else 'Causeway',count,[0,pitch,0])
+ for y in (-pitch/2-.51,pitch*(count-.5)+.51):A('Abutment',0,y,-.003)
+def ruins(A,width=3,depth=3,growth=True):
+ if width%2!=1 or width<3 or depth<2:raise ValueError('central gate needs odd bays')
+ dx=(width+1)*3.2;dy=(depth+1)*3.2
+ for s in [-1,1]:
+  for i in range(depth):A('Ruin',s*dx,(i-(depth-1)*.5)*6.4,0,s*pi/2)
+  for t in [-1,1]:
+   A('Keep',s*dx,t*dy)
+   if growth:A('Creeper',s*dx,t*dy-3.548,9.84,0,1.547,1,3.17)
+ for i in range(width):
+  x=(i-(width-1)*.5)*6.4
+  A('Ruin',x,dy,0,pi)
+  if x:A('Ruin',x,-dy)
+ A('Twyllbek',0,-dy,0,0,1.42,1.52,1.43)
+def garden(A,bays=6,broken=(),openings=(),planted=True):
+ if bays<4:raise ValueError('at least four bays')
+ r=5.84/(2*math.tan(pi/bays))
+ for j in range(bays):
+  if j in openings:continue
+  a=j*tau/bays
+  A('Shard' if j in broken else 'Twyllbek',*around(0,-r,a),0,a)
+  if planted:A('Ivy',*around(1.83,-r-.44,a),3.322,a,.66,.66,.72)
+ A('Stele')
+from commons import forecourt,portico,watercourt,council,lookout,shelter
+import chapel
+def cloister(A,count=2,fountain=-1):
+ chapel.court(A,count)
+ for s in (-1,1):chapel.assemble(A,count,s,s==fountain)
+import blocks
+recipes={'row':blocks.row,'cloister':cloister,'shelter':shelter,'lookout':lookout,'council':council,'portico':portico,'forecourt':forecourt,'watercourt':watercourt,'pit':lambda A:A('Arena'),'garden':garden,'ruins':ruins,'bridge':bridge,'flight':flight,'terrace':parapet,'boardwalk':gang,'berth':moor,'slip':reedberth,'house':house,'hut':assemble,'quay':quay,'gate':gate,'repeat':repeat,'lodge':reed,'customs':customs}
+class Group:
+ def __init__(self,rows,name='',origin=(0,0,0),angle=0):self.rows=rows;self.name=name;self.origin=np.array(origin);self.angle=angle
+ def pos(self,x,y,z):return self.origin+frame(self.angle)@[x,y,z]
+ def child(self,pose,name):
+  x,y,z,a=pose
+  if not np.isfinite(pose).all():raise ValueError(pose)
+  return Group(self.rows,(self.name+'/'+name).strip('/'),self.pos(x,y,z),self.angle+math.radians(a))
+ def __call__(self,key,x=0,y=0,z=0,a=0,sx=1,sy=1,sz=1):
+  if key in ('Leaf','Casement','Hatch','Strongbox') and (sx,sy,sz)!=(1,1,1):raise ValueError('interaction scale')
+  if not np.isfinite([x,y,z,a,sx,sy,sz]).all() or min(sx,sy,sz)<=0:raise ValueError(key)
+  self.rows.append([key,*self.pos(x,y,z),self.angle+a,self.name,sx,sy,sz])
+def compile_plan(spec):
+ rows=[];groups=set()
+ def walk(g,layers,chain=()):
+  for item in layers:
+   name=item['id']
+   if not name or '/' in name:raise ValueError(name)
+   sub=g.child(item.get('pose',[0,0,0,0]),name)
+   if sub.name in groups:raise ValueError('duplicate slot '+sub.name)
+   groups.add(sub.name)
+   if 'use' in item:
+    k=item['use']
+    if k in chain:raise ValueError('cyclic blueprint')
+    walk(sub,spec['definitions'][k],chain+(k,))
+   elif 'piece' in item:sub(item['piece'],0,0,0,0,*item.get('scale',[1,1,1]))
+   else:recipes[item['recipe']](sub,**item.get('parameters',{}))
+   walk(sub,item.get('children',[]),chain)
+ walk(Group(rows),spec['site'])
+ return rows
+def geometry(city,key,level):
+ stream=np.memmap(f'atlas/city{level}.bin',dtype='<f4',mode='r').reshape(-1,8)
+ return {m:stream[i//32:i//32+n] for m,i,n in city['pieces'][key][str(level)]}
+def catalogue():
+ city=json.load(open('atlas/city.json'))
+ entries={}
+ for key,v in city['pieces'].items():
+  if key in ('Water','Land') or key.startswith(('Lane','Yard')):continue
+  g=geometry(city,key,0);pos=np.concatenate(list(g.values()))[:,:3]
+  entries[key]=dict(bounds=[f(pos,0).astype(float).round(5).tolist() for f in (np.min,np.max)],materials=list(g),sockets=v['sockets'],proxies=len(v['hulls']),near=sum(n for _,i,n in v['0'])//3,far=sum(n for _,i,n in v['1'])//3)
+ Path('survey/catalogue.json').write_text(json.dumps(entries,indent=1))
+ return entries
+def publish(spec,folder):
+ rows=compile_plan(spec)
+ import build
+ from streets import library
+ city=json.load(open('atlas/city.json'));entries=catalogue()
+ extras={}
+ for key in dict.fromkeys(r[0] for r in rows):
+  if key in entries:continue
+  match=re.fullmatch(r'(?:Hip|Pitch)([1-9][0-9]*)x([1-9][0-9]*)',key)
+  if not match:raise ValueError('unknown part '+key)
+  n,d=map(int,match.groups())
+  if max(n,d)>40:raise ValueError('split large roofs with independent wings')
+  def roof(f,w=n,d=d):
+   with f.at(a=pi/2 if w<d else 0):hip(f,max(w,d)*3.2+1.04,min(w,d)*3.2+1.04,0,1.46*min(w,d),max(.17,3.2*abs(w-d)+1.22))
+  extras[key]=roof if key.startswith('Hip') else lambda f,n=n,d=d:pitched(f,n,d)
+ out=folder/'atlas';out.mkdir(parents=True,exist_ok=False)
+ (folder/'survey').mkdir();(folder/'Review').mkdir()
+ (folder/'survey/plan.json').write_text(json.dumps(spec,indent=1))
+ meta=city['surfaces'];index={}
+ for level in (0,1):
+  with open(out/f'city{level}.bin','wb') as stream:
+   for key in dict.fromkeys(r[0] for r in rows):
+    if key in extras:
+     f=Fabric(key,level);extras[key](f);buf=f.pack(meta);desc=dict(hulls=f.hulls,sockets=f.sockets)
+    else:buf=geometry(city,key,level);desc=city['pieces'][key]
+    if not level:index[key]=dict(hulls=desc['hulls'],sockets=desc['sockets'])
+    groups=index[key][str(level)]=[]
+    for m,data in buf.items():
+     groups.append([m,stream.tell(),len(data)]);stream.write(data.tobytes())
+ manifest=dict(pieces=index,layout=rows,surfaces=meta)
+ (out/'city.json').write_text(json.dumps(manifest,separators=(',',':')))
+ print(len(rows),'placements',len(index),'parts',len(extras),'fitted roofs')
+if __name__=='__main__':
+ if len(sys.argv)==1:print(len(catalogue()),'kit entries')
+ else:publish(json.load(open(sys.argv[1])),Path(sys.argv[2]))

@@ -1,0 +1,27 @@
+"""Independently package both generated skills after checking the full brief."""
+from pathlib import Path
+import zipfile,hashlib,json
+from tempfile import NamedTemporaryFile
+keys=['multiscale surface irregularity','finial','party wall','footway','gutter','interior','grey','texture','mooring','collision','reference','dungeon','container','strongly connected','variation','skill','clearance','placement','overhead','12','profile','grid-pairs','height','aerial','tread','retest','party','traversal','unassigned ground','grassless','outward normal','abutment','open-space record','terrain','repository']
+out=Path('Release');out.mkdir(exist_ok=True)
+report={}
+for name in ['build-with-gideon','derive-architecture-kit']:
+ p=Path('skills')/name/'SKILL.md'
+ txt=p.read_text();parts=txt.split('---\n',2)
+ assert not parts[0] and len(parts)==3 and parts[1].startswith('name: '+name+'\ndescription: ')
+ assert not [w for w in keys if w not in txt.lower()],[w for w in keys if w not in txt.lower()]
+ assert txt.count('\n# ')==1 and txt.count('~~~')%2==0
+ script=p.parent/'scripts/grid-pairs.sh'
+ assert script.read_bytes()==Path('src/grid-pairs.sh').read_bytes()
+ if name=='build-with-gideon':
+  assert json.loads(txt.split('~~~json\n')[1].split('~~~')[0])==json.load(open('plans/trades.json'))
+ dst=out/(name+'.zip')
+ with NamedTemporaryFile(dir=out,delete=False) as f:
+  with zipfile.ZipFile(f,'w',zipfile.ZIP_DEFLATED) as z:
+   z.write(p,name+'/SKILL.md')
+   z.write(script,name+'/scripts/grid-pairs.sh')
+ with zipfile.ZipFile(f.name) as z:assert z.read(name+'/SKILL.md')==p.read_bytes() and z.read(name+'/scripts/grid-pairs.sh')==script.read_bytes() and z.testzip() is None
+ Path(f.name).replace(dst)
+ report[name]=dict(words=len(txt.split()),sha256=hashlib.sha256(p.read_bytes()).hexdigest())
+Path('Review/recipe-check.json').write_text(json.dumps(report,indent=2))
+print(report)

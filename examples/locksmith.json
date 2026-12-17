@@ -1,0 +1,10 @@
+{
+ "site":[
+  {"id":"Locksmith","recipe":"house","parameters":{"bays":[3,2],"levels":2,"style":["brick","plaster"],"balcony":[[2,1]],"dormers":[0],"roof":"pitch","shop":{"service":"home","side":-1,"lit":true,"waste":true}}},
+  {"id":"Eaves","piece":"Ivy","pose":[-1.46,-3.61,6.73,0],"scale":[0.7,0.89,1.38]},
+  {"id":"March","recipe":"repeat","parameters":{"piece":"Apron","count":6,"pitch":[3.2,0,0]},"pose":[-8,-4.8,-0.017,0]},
+  {"id":"Street","recipe":"repeat","parameters":{"piece":"Causeway","count":6,"pitch":[0,4,0]},"pose":[-10,-9.58,-0.103,-90]},
+  {"id":"Left","recipe":"house","parameters":{"bays":[2,3],"style":["ochre","plaster"]},"pose":[-9,1.6,0,0]},
+  {"id":"Right","recipe":"house","parameters":{"bays":[3,2],"levels":1,"style":["ashlar"]},"pose":[12.4,0,0,0]}
+ ]
+}

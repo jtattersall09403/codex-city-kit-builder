@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>Gideon · Field register</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#152123;color:#f1eadb;font:15px system-ui;max-width:1260px;padding:32px 4%}header{display:flex;justify-content:space-between;align-items:center}small,th{font:11px system-ui;letter-spacing:1.6px;text-transform:uppercase;color:#d5b77d}a{color:#eaca90}h1{font:42px Georgia;margin:14px 0}#summary{display:flex;gap:26px;flex-wrap:wrap;padding:22px 0}strong{font:30px Georgia;color:#fff6da;display:block}input,select,button{background:#243336;border:1px solid #4f5953;padding:12px;color:#f1eadb;border-radius:3px;font:inherit}input{flex:1}nav{display:flex;gap:9px;margin:16px 0;flex-wrap:wrap}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:12px 9px;border-bottom:1px solid #aeaa8933}tbody tr:hover{background:#202f31}p{color:#bfc8c5;line-height:1.5;max-width:845px}small{display:block}td{font-variant-numeric:tabular-nums}details{max-width:440px}summary{cursor:pointer}summary span{font:14px Georgia;color:#b6c1b8}details p{font-size:13px}.pass{color:#86c8a3}.stale,.rework{color:#f8b994}.captured,.inspected{color:#b6dcf5}.unseen{color:#9aa89e}#list{overflow:auto}#note{font-size:13px}#paging{justify-content:space-between}button{cursor:pointer}button:disabled{opacity:.5}
+</style>
+<header><small>Gideon &nbsp; / &nbsp; Quality review</small><a href="./">Explore the city</a></header>
+<h1>Field register</h1>
+<div id="summary"></div>
+<p>Each row tracks one required view of a subject. Linked views can appear under more than one subject. Totals count each camera once. Expand a row to see findings. Stale captures need another render and review. Crops and checks count only for the current revision.</p>
+<nav><input id="q" type="search" placeholder="Find a building, route or camera" aria-label="Search"><select id="state" aria-label="Status"><option value="">All states</option><option>unseen</option><option>captured</option><option>stale</option><option>inspected</option><option>rework</option><option>pass</option></select><select id="kind" aria-label="Kind"><option value="">Every kind</option></select></nav>
+<div id="list"><table><thead><tr><th>Subject / view</th><th>Status</th><th>Renders</th><th>Reviews</th><th>Crops</th><th>Checks</th><th>Retests</th></tr></thead><tbody></tbody></table></div>
+<nav id="paging"><button id="prev">Previous</button><span id="note"></span><button id="next">Next</button></nav>
+<script type="module">
+const $=x=>document.getElementById(x),{totals:t,items:i}=await fetch('scrutiny.json',{cache:'no-store'}).then(r=>r.json());
+for(let [label,n] of Object.entries({'Subjects':t.subjects,'Approved':t.approved,'Cameras':t.views,'Reviews':t.inspections,'Unseen':t.states.unseen||0,'Current passes':t.states.pass||0}))$('summary').innerHTML+='<div><strong>'+n.toLocaleString()+'</strong><small>'+label+'</small></div>';
+const rows=Object.values(i).flatMap(s=>s.views.map(v=>({...v,name:s.subject,kind:s.kind}))).sort((a,b)=>b.inspections-a.inspections||b.renders-a.renders||a.name.localeCompare(b.name));
+for(let k of [...new Set(rows.map(r=>r.kind))].sort())$('kind').add(new Option(k,k));
+let page=0;
+function draw(){
+ const all=rows.filter(r=>(!$('kind').value||r.kind===$('kind').value)&&(!$('state').value||r.status===$('state').value)&&(r.name+' '+r.view+' '+r.findings).toLowerCase().includes($('q').value.toLowerCase()));
+ let body=document.querySelector('tbody');body.replaceChildren();
+ for(let r of all.slice(page,page+36)){
+  const row=body.insertRow(),d=document.createElement('details'),s=document.createElement('summary');
+  s.textContent=r.name+'  ·  '+r.view;d.append(s);row.insertCell().append(d);
+  for(let msg of [r.lastAttempt||'No capture yet',...r.history.map(h=>h.date.slice(0,10)+' · '+h.path+' · '+h.decision+' · '+h.cells+' crops · '+h.findings),...r.issues]){let p=document.createElement('p');p.textContent=msg;d.append(p)}
+  for(let n of [r.status,r.renders,r.inspections,r.grid+'/12',r.checks+'/12',r.retests]){let td=row.insertCell();td.textContent=n;td.className=r.status}
+ }
+ $('note').textContent=(all.length?page+1:0)+'–'+Math.min(page+36,all.length)+' of '+all.length+' linked views';$('prev').disabled=!page;$('next').disabled=page+36>=all.length
+}
+for(let name of ['kind','state','q'])$(name).oninput=()=>{page=0;draw()};
+$('prev').onclick=()=>{page-=36;draw();scrollTo(0,0)};$('next').onclick=()=>{page+=36;draw();scrollTo(0,0)};draw();
+</script></html>

@@ -1,0 +1,69 @@
+from fabric import *
+def banner(f):
+ f.beam('bronze',(-1.09,0,.08),(1.09,0,.08),.068,rounds=9)
+ for s in [-1,1]:
+  f.beam('iron',(s*.79,0,.08),(s*.79,.49,.08),.09)
+  f.beam('bronze',(s*1.02,0,.08),(s*1.126,0,.08),.123,rounds=7)
+ nx,ny=(40,27) if not f.lod else (12,6)
+ rag=[f.r.uniform(0,.24) for i in range(nx+1)]
+ def pt(i,j,sgn):
+  u=i/nx;v=j/ny
+  ext=(.42-abs(u-.5))*3.68+rag[i]+.08*sin(u*21.8)
+  x=(u-.5)*1.77+.066*sin(v*6)*v
+  y=-.036+.037*cos(u*29+v*.82)+.022*sin(u*49+2*v)+.033*cos(u*7-v*3)-.059*v
+  return ((x,y,.12-6.49*v+ext*v**6),(u,1-v))
+ for i in range(nx):
+  for j in range(ny):
+   p,q=zip(*(pt(ii,jj,1) for ii,jj in [(i,j+1),(i+1,j+1),(i+1,j),(i,j)]))
+   for s in (1,-1):f.face('brocade',p[::s],uv=q[::s])
+ for j in range(7):f.box('iron',.247*(j-3),-.049,.09,.044,.104,.172,.008)
+def relief(f,rise):
+ if f.lod:return
+ B=f.box
+ for r,t,y,m in [(2.193,.083,-1.347,'patina'),(2.282,.049,-1.369,'ivory'),(2.347,.313,-1.29,'patina'),(2.667,.065,-1.352,'freestone'),(2.744,.108,-1.28,'patina')]:
+  f.arch(m,0,y,rise,r,t,.187,23,key=False)
+ for s in [-1,1]:
+  x=2.498*s
+  B('patina',x,-1.223,.427,.791,.797,.854,.028)
+  B('freestone',x,-1.281,.901,.723,.812,.145,.02)
+  f.turn('patina',x,-1.336,[(.94,.31),(1.07,.31),(1.11,.26),(1.16,.277),(1.218,.219),(rise-.496,.202),(rise-.473,.267),(rise-.375,.267),(rise-.31,.234),(rise-.15,.36)],14)
+  B('freestone',x,-1.346,rise-.112,.78,.785,.207,.02)
+  B('patina',x,-1.35,rise+.024,.816,.84,.083,.01)
+  for i in range(7):
+   a=pi*i/6
+   f.beam('freestone',(x+.205*cos(a),-1.336-.205*sin(a),rise-.437),(x+.32*cos(a),-1.336-.32*sin(a),rise-.151),.064,rounds=6)
+ for i in range(23):
+  with f.at(0,0,rise,axes=np.array([[cos((i+.5)*pi/23),0,-sin((i+.5)*pi/23)],[0,1,0],[sin((i+.5)*pi/23),0,cos((i+.5)*pi/23)]])):
+   for side in (-1,1):
+    line=[(2.50+.114*sin(t*pi/4),-1.391,.163*t/4*side) for t in range(-4,5,2)]
+    for a,b in zip(line,line[1:]):f.beam('freestone',a,b,.034)
+   f.beam('ivory',(2.502,-1.385,0),(2.502,-1.448,0),.095,rounds=6)
+ f.slab('patina',[(-.234,rise+2.103),(.234,rise+2.103),(.328,rise+2.953),(-.328,rise+2.953)],-1.321,.439)
+ for s in [-1,1]:
+  for i in range(4):
+   z=rise+2.18+i*.119
+   f.beam('freestone',(0,-1.552,z),(s*(.172+.02*i),-1.555,z+.283),.066,.046,.009)
+def repairs(f):
+ for x,z,w in [(1.567,2.335,.622),(-1.48,6.38,.475)]:
+  for j in range(9):
+   for i in range(round(w*9)-abs(4-j)):
+    f.box('brick',x+.245*i-.24+j%2*.111,-2.511,z+.116*j,.237,.057,.112,.007)
+def spout(f):
+ f.box('patina',0,-.13,0,.438,.441,.662,.036)
+ f.beam('patina',(0,0,0),(0,-.94,-.133),.328,rounds=8)
+ f.beam('shadow',(0,-.941,-.133),(0,-.955,-.137),.214,rounds=8)
+ f.beam('freestone',(0,-.34,0),(0,-.402,-.047),.415,rounds=8)
+ f.beam('patina',(0,-.73,-.21),(0,-.167,-.55),.18,.21,.027)
+
+def tablet(f):
+ B=f.box
+ B('patina',0,-2.688,1.88,2.62,.331,1.219,.028)
+ for z in (1.29,2.48):B('freestone',0,-2.77,z,2.82,.416,.146,.014)
+ for s in [-1,1]:B('freestone',s*1.207,-2.813,1.88,.156,.227,1.03,.011)
+ if not f.lod:
+  for x in [-.67,0,.67]:
+   for sign in [-1,1]:
+    for i in range(12):
+     def pt(t):return x+.369*cos(t*pi/6),-2.891,1.88+.225*sin(t*pi/6)+sign*.136
+     f.beam('freestone',pt(i),pt(i+1),.052)
+   f.beam('patina',(x,-2.87,1.88),(x,-2.962,1.88),.139,rounds=7)

@@ -1,0 +1,66 @@
+"""Grade-matched cover under the whole walled district. Keep a separate open-space programme."""
+from fabric import *
+import shapely as sh
+from scipy.spatial import cKDTree
+def install(lib,put,sample,wall,mesh,homes,roads,width,rect):
+ specs=json.loads((Path(__file__).parents[1]/'plans/spaces.json').read_text())
+ polygon=sh.Polygon(wall)
+ # Include every triangle that touches the inside. Mating faces match the terrain mesh exactly.
+ p=mesh(sample,False)
+ near=(abs(p[:,:,0].mean(1))<89)&(abs(p[:,:,1].mean(1))<73)
+ p=p[near];sh.prepare(polygon)
+ hit=sh.intersects(polygon,sh.polygons(p[:,:,:2]));p=p[hit]
+ xy=p[:,:,:2].mean(1)
+ p[:,:,2]+=.047
+ # Keep a space's visual identity across small changes in triangulation.
+ seeds=np.array([t[2:4] for t in specs])
+ tags=cKDTree(seeds).query(xy)[1]
+ arena=sh.Point(-43,-40).buffer(13.4)
+ # Restrict arena sand to the ring. At the edge of the pit the public processional paving continues.
+ tags[np.linalg.norm(xy-[-43,-40],axis=1)<13.45]=11
+ dz=np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0])
+ norms=dz/np.maximum(1e-9,np.linalg.norm(dz,axis=1)[:,None])
+ # The shared UV phase runs across zones and between chunks. On slopes use masonry on a vertical projection.
+ tiles=np.array([specs[i][4] for i in tags],dtype='<U12')
+ tiles[tiles=='earth']='setts'
+ steep=norms[:,2]<.78
+ tiles[steep]='patina'
+ meta=json.load(open('materials/index.json'))
+ key=np.floor(xy/19).astype(int)
+ cells=defaultdict(list)
+ for j,pair in enumerate(key):cells[tuple(pair)].append(j)
+ patches=[]
+ for (i,j),indices in cells.items():
+  id='Yard'+('W' if i<0 else 'E')+str(abs(i))+('S' if j<0 else 'N')+str(abs(j))
+  o=np.array([(i+.5)*19,(j+.5)*19,0])
+  def make(f,o=o,ix=np.array(indices)):
+   for mat in sorted(set(tiles[ix])):
+    ids=ix[tiles[ix]==mat]
+    pts=p[ids]
+    ns=norms[ids]
+    uv=pts[:,:,:2].copy()
+    if mat=='patina':
+     uv[:,:,0]=np.where((abs(ns[:,0])>abs(ns[:,1]))[:,None],pts[:,:,1],pts[:,:,0])
+     uv[:,:,1]=pts[:,:,2]
+    f.raw[mat]=np.concatenate([pts-o,np.repeat(ns[:,None,:],3,axis=1),uv/meta[mat][0]],axis=2).reshape(-1,8).astype('<f4')
+  lib[id]=make;put(id,*o,0,'District pavement')
+  patches.append((id,np.unique(tags[indices]).tolist()))
+ # Measure actual XY coverage, including awkward corners. This is not an in-game visibility verdict.
+ skin=sh.coverage_union_all(sh.polygons(p[:,:,:2]))
+ missing=polygon.difference(skin)
+ assert missing.area<1e-5,missing.area
+ roofs=sh.union_all([rect(*h['centre'][:2],h['bays'][0]*3.2,h['bays'][1]*3.2,h['yaw']) for h in homes if 'bays' in h])
+ streets=sh.union_all([sh.LineString(np.array(a)[:,:2]).buffer(width(k)*.5) for k,a in roads.items()])
+ openarea=polygon.difference(roofs).difference(streets)
+ zones=sh.voronoi_polygons(sh.MultiPoint(seeds),extend_to=polygon,ordered=True)
+ items=[]
+ for i,((name,kind,x,y,m,job),zone) in enumerate(zip(specs,zones.geoms)):
+  pg=openarea.intersection(zone)
+  if i==11:pg=arena
+  else:pg=pg.difference(arena)
+  if pg.area<.01:continue
+  pt=sh.ops.nearest_points(sh.Point(x,y),pg.buffer(-.436) if not pg.buffer(-.436).is_empty else pg)[1]
+  qx,qy=pt.x,pt.y
+  z=float(sample(np.array([qx]),np.array([qy]))[0])+.047
+  items.append(dict(name=name,kind=kind,centre=[qx,qy,z],material=m,purpose=job,area=pg.area,geometry=sh.geometry.mapping(pg),keys=[k for k,zones in patches if i in zones],dressing='requires inspection',ground='intentional sand on arena mesh' if i==11 else 'stone or paved cover'))
+ Path('survey/spaces.json').write_text(json.dumps(dict(inside=polygon.area,uncoveredPlanArea=missing.area,patches=len(cells),triangles=len(p),zones=items),indent=1))

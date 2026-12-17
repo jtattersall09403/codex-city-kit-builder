@@ -1,0 +1,23 @@
+#!/bin/bash
+set -euo pipefail
+root=$PWD
+export PROJECT_SITE=1 ARGONIA=${ARGONIA:-$root/../project}
+export PYTHONPATH="$root/../scratch/pkgs:$ARGONIA:$root/src:${PYTHONPATH:-}" OPENBLAS_NUM_THREADS=1
+tempdir=$(mktemp -d "$root/../scratch/project.XXXXXX")
+mkdir -p "$tempdir"/{atlas,materials,survey,Review}
+cp survey/plan.json "$tempdir"/survey
+cp materials/earth_n.png materials/index.json "$tempdir"/materials
+cd "$tempdir"
+python "$root"/src/build.py
+python "$root"/src/quality.py
+python "$root"/src/support.py
+python "$root"/src/berths.py
+python "$root"/src/navigate.py
+python "$root"/src/export.py
+python "$root"/src/stage.py ProjectDraft
+cp -R Review ProjectDraft/
+cp survey/{placements,district,walks,fleet}.json ProjectDraft/
+mkdir -p ProjectDraft/Data
+mv Data/meshes ProjectDraft/Data/
+cp -R "$root"/Data/textures ProjectDraft/Data/
+echo "Project variant in $tempdir/ProjectDraft"

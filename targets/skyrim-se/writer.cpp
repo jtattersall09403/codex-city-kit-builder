@@ -1,0 +1,80 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Single static asset from the Gideon stream, plus a reload check. Link with nifly.
+#include "NifFile.hpp"
+#include "bhk.hpp"
+#include "ExtraData.hpp"
+#include <iostream>
+#include <fstream>
+using namespace nifly;
+using namespace std;
+template<typename T> vector<T> readArray(istream& in,size_t count){
+ vector<T> result(count);
+ if (!in.read(reinterpret_cast<char*>(result.data()), sizeof(T)*count)) throw runtime_error("Short mesh stream");
+ return result;
+}
+unsigned num(istream &in){return readArray<unsigned>(in,1)[0];}
+int main(int argc,char** argv){
+ if(argc!=2)return 1;
+ NifFile f;
+ f.Create(NiVersion::getSSE());
+ auto& hdr=f.GetHeader();
+ auto root=make_unique<BSFadeNode>();root->name.get()="Gideon";
+ hdr.ReplaceBlock(0,move(root));
+ unsigned groups=num(cin),tris=0;
+ for(unsigned g=0;g<groups;++g){
+  auto letters=readArray<char>(cin,num(cin));
+  string mat(letters.begin(),letters.end());
+  unsigned nv=num(cin),nt=num(cin);
+  if(!nv||nv>65535||nt>65535)return 3;
+  auto pos=readArray<Vector3>(cin,nv);
+  auto uv=readArray<Vector2>(cin,nv);
+  auto normal=readArray<Vector3>(cin,nv);
+  auto faces=readArray<Triangle>(cin,nt);
+  auto* s=f.CreateShapeFromData(mat+to_string(g),&pos,&faces,&uv,&normal);
+  if(!s)return 4;
+  f.CalcTangentsForShape(s);
+  string path="textures\\Argonia\\Gideon\\"+mat;
+  auto diffuse=path+".dds",normalPath=path+"_n.dds"; f.SetTextureSlot(s,diffuse,0);
+  f.SetTextureSlot(s,normalPath,1);
+  auto* shader=dynamic_cast<BSLightingShaderProperty*>(f.GetShader(s));
+  if(!shader)return 5;
+  shader->bslspShaderType=0;
+  shader->shaderFlags1=0x80000301;
+  shader->shaderFlags2=0x8001;
+  tris+=nt;
+ }
+ unsigned boxes=num(cin);
+ if(boxes){
+  auto list=make_unique<bhkListShape>();list->SetMaterial(3741512247u);
+  for(unsigned i=0;i<boxes;i++){
+   auto values=readArray<float>(cin,15);
+   auto box=make_unique<bhkBoxShape>();
+   box->dimensions=Vector3(values[3]/2,values[4]/2,values[5]/2);
+   box->SetMaterial(3741512247u);box->radius=box->radius2=.006f;
+   auto transform=make_unique<bhkConvexTransformShape>();
+   transform->shapeRef.index=hdr.AddBlock(move(box));
+   transform->material=3741512247u;
+   for(int j=0;j<3;j++){
+    for(int k=0;k<3;k++)transform->xform[4*k+j]=values[6+3*j+k];
+    transform->xform[12+j]=values[j];
+   }
+   list->subShapeRefs.AddBlockRef(hdr.AddBlock(move(transform)));
+   HavokFilter filter;list->filters.push_back(filter);
+  }
+  auto body=make_unique<bhkRigidBody>();
+  body->shapeRef.index=hdr.AddBlock(move(list));body->mass=0;body->broadPhaseType=1;
+  body->motionSystem=7;body->qualityType=1;body->restitution=.05f;body->friction=.64f;
+  auto link=make_unique<bhkCollisionObject>();link->bodyRef.index=hdr.AddBlock(move(body));
+  link->targetRef.index=0;f.GetRootNode()->collisionRef.index=hdr.AddBlock(move(link));
+  auto flags=make_unique<BSXFlags>();flags->name.get()="BSX";flags->integerData=2;
+  f.AssignExtraData(f.GetRootNode(),move(flags));
+ }
+ if(f.Save(filesystem::path(argv[1])))return 6;
+ NifFile check;if(check.Load(filesystem::path(argv[1])))return 7;
+ if(check.GetShapes().size()!=groups)return 8;
+ for(auto* s:check.GetShapes()){
+  vector<Triangle> r;s->GetTriangles(r);tris-=r.size();
+  if(!s->HasNormals()||!s->HasTangents())return 9;
+ }
+ return tris?10:0;
+}

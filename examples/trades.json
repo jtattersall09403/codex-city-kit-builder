@@ -1,0 +1,10 @@
+{
+  "site": [
+    {"id":"North", "recipe":"row", "pose":[4,9,2.6,17],
+     "parameters":{"depth":2, "plots":[
+       {"name":"Dyeworks","width":3,"levels":2,"shop":{"service":"trade","side":-1},"balcony":[[2,1]]},
+       {"name":"Weaving","width":2,"levels":1,"style":["ochre"]},
+       {"name":"Tannery","width":4,"levels":2,"dormers":[-1,1]}
+     ]}}
+  ]
+}

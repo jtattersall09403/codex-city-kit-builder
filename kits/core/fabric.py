@@ -1,0 +1,115 @@
+"""Z up, metres. Local fronts face -Y. Mesh faces wind outwards."""
+import json,random,math
+from math import sin,cos,pi,hypot,atan2,sqrt,ceil,tau
+from contextlib import contextmanager
+from pathlib import Path
+import numpy as np
+from collections import defaultdict
+from functools import lru_cache
+
+def unit(v):
+ return v/np.linalg.norm(v)
+def frame(a):
+ return np.array(((cos(a),-sin(a),0),(sin(a),cos(a),0),(0.,0.,1.)))
+def around(x,y,a):
+ return x*cos(a)-y*sin(a),x*sin(a)+y*cos(a)
+class Fabric:
+ def __init__(self,key,lod=0):
+  self.raw={};self.key=key; self.lod=lod;self.faces=defaultdict(list);self.r=random.Random(key)
+  self.org=np.zeros(3);self.R=frame(0);self.hulls=[];self.sockets=[]
+ @contextmanager
+ def at(self,x=0,y=0,z=0,a=0,axes=None):
+  old=self.org,self.R
+  self.org=self.org+self.R@[x,y,z]
+  self.R=self.R@(frame(a) if axes is None else axes)
+  try:yield
+  finally:self.org,self.R=old
+ def socket(self,name,x,y,z,a=0):
+  self.sockets.append([name,*(self.R@[x,y,z]+self.org),a+atan2(self.R[1,0],self.R[0,0])])
+ def hit(self,x,y,z,w,d,h):
+  self.hulls.append([*(self.org+self.R@[x,y,z]),w,d,h,*self.R.flatten()])
+ def face(self,m,p,shift=(0,0),uv=None):
+  p=np.asarray(p,dtype=float)
+  if len(p)<3:return
+  self.faces[m].append((p@self.R.T+self.org,p if uv is None else np.column_stack((uv,np.zeros(len(p)))),shift))
+ def box(self,m,x,y,z,w,d,h,b=0,hit=False):
+  if min(w,d,h)<1e-5:return
+  if hit:self.hit(x,y,z,w,d,h)
+  if self.lod:b=0
+  b=min(b,.42*min(w,d,h));x1=x-w/2;x2=x+w/2;y1=y-d/2;y2=y+d/2;z1=z-h/2;z2=z+h/2
+  shift=(self.r.random(),self.r.random()) if m in ('freestone','ivory','basalt','cedar','oak','moss') else (0,0)
+  if not self.lod and m in ('cedar','oak','drift') and max(w,d,h)>.34 and min(w,d,h)>.035 and sorted([w,d,h])[1]<max(w,d,h)*.662:
+   from worked import timber
+   if m=='drift':shift=(abs((x*.317+y*.284+z*.13)%1),abs((x*.738+y*.97+z*.543)%1))
+   return timber(self,m,x,y,z,w,d,h,b,shift)
+  if not b:
+   ring=[(x1,y1),(x2,y1),(x2,y2),(x1,y2)]
+   self.loft(m,[[(*p,z1) for p in ring],[(*p,z2) for p in ring]],shift)
+   return
+  A=[(x1+b,y1+b),(x2-b,y1+b),(x2-b,y2-b),(x1+b,y2-b)]
+  B=[(x1,y1+b),(x1+b,y1),(x2-b,y1),(x2,y1+b),(x2,y2-b),(x2-b,y2),(x1+b,y2),(x1,y2-b)]
+  self.loft(m,[[(*p,z1+b) for p in B],[(*p,z2-b) for p in B]],shift,False)
+  for s,z0 in [(1,z2),(-1,z1)]:
+   self.face(m,[(*p,z0) for p in A[::s]],shift)
+   for i in range(4):
+    a=(*A[i],z0);a2=(*A[(i+1)%4],z0)
+    p,q,r=[(*B[j%8],z0-b*s) for j in range(i*2,i*2+3)]
+    self.face(m,[p,q,a][::s],shift);self.face(m,[q,r,a2,a][::s],shift)
+ def loft(self,m,rings,shift=(0,0),cap=True):
+  if cap:
+   self.face(m,rings[0][::-1],shift);self.face(m,rings[-1],shift)
+  for l,h in zip(rings,rings[1:]):
+   for i in range(len(l)):self.face(m,[l[i-1],l[i],h[i],h[i-1]],shift)
+ def turn(self,m,x,y,profile,n=12,a=0):
+  if self.lod:n=max(5,n//2)
+  self.loft(m,[[(x+r*cos(i*tau/n+a),y+r*sin(i*tau/n+a),z) for i in range(n)] for z,r in profile])
+ def beam(self,m,a,b,w,d=None,bevel=0,hit=False,rounds=0):
+  p=np.array(a);v=np.array(b)-p;h=np.linalg.norm(v)
+  if h<.0001:return
+  z=v/h;x=unit(np.cross([0,1,0] if abs(z[1])<.95 else [1,0,0],z))
+  with self.at(*p,axes=np.stack([x,np.cross(z,x),z],1)):
+   if rounds:self.turn(m,0,0,[(0,w/2),(h,w/2)],rounds)
+   else:self.box(m,0,0,h/2,w,d or w,h,bevel,hit)
+ def slab(self,m,outline,y,d):
+  # outline CCW in X,Z
+  self.loft(m,[[(x,y+d/2,z) for x,z in outline],[(x,y-d/2,z) for x,z in outline]])
+ def arch(self,m,x,y,z,r,t,d,n=13,rise=None,key=True):
+  rise=rise or r
+  if self.lod:n=7
+  for i in range(n):
+   a=i*pi/n+.0018;b=(i+1)*pi/n-.0018
+   v=t*(1.28 if i==n//2 and key else 1)
+   pts=[(x+(r+q)*cos(j),z+(rise+q)*sin(j)) for j,q in [(a,0),(a,v),(b,v),(b,0)]]
+   self.slab(m,pts,y,d+(self.r.uniform(-.022,.022) if d>.1 else 0))
+ def pack(self,meta):
+  out=self.raw.copy()
+  for mat,faces in self.faces.items():
+   groups=defaultdict(list)
+   for p,q,s in faces:groups[len(p)].append((p,q,s))
+   parts=[]
+   for size,rows in groups.items():
+    p,q,sh=map(np.array,zip(*rows))
+    tri=np.array([[0,i-1,i] for i in range(2,size)])
+    p=p[:,tri].reshape(-1,3,3);q=q[:,tri].reshape(-1,3,3)
+    sh=np.repeat(sh,size-2,axis=0)
+    N=np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0]);L=np.linalg.norm(N,axis=1)
+    keep=L>1e-9
+    p,q,N,L,sh=p[keep],q[keep],N[keep],L[keep],sh[keep]
+    N/=L[:,None]
+    l=np.cross(q[:,1]-q[:,0],q[:,2]-q[:,0]);l/=np.linalg.norm(l,axis=1)[:,None]
+    a=np.zeros_like(l);a[:,2]=1
+    a[abs(l[:,2])>.94]=[0,1,0]
+    U=np.cross(a,l);U/=np.linalg.norm(U,axis=1)[:,None]
+    V=np.cross(l,U)
+    uv=q@np.stack([U,V],axis=2)/meta[mat][0]+sh[:,None,:]
+    if self.key.startswith("Lane") and mat in ("wash","setts"):uv=q[:,:,:2]/meta[mat][0]
+    if mat=="brocade":uv=q[:,:,:2]
+    parts.append(np.concatenate((p,np.repeat(N[:,None,:],3,axis=1),uv),2).reshape(-1,8))
+   out[mat]=np.concatenate(parts).astype('<f4')
+  from relief import form
+  form(self.key,self.lod,out)
+  if self.key in ('GalleryBay','Knee','WallFont','Order','Colonnade','CloisterArc','Lily','StoneSeat','RingBitt','Capstan','Davit','ReedSign','WallLamp'):
+   from worked import curve_normals
+   for m,v in out.items():
+    if len(v):curve_normals(v,39 if self.key=='GalleryBay' else 28)
+  return out

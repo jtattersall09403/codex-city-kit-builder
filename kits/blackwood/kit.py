@@ -1,0 +1,182 @@
+from fabric import *
+
+def curtain(f,gate=False):
+ # wall centre line Y=0, foot -4 m, full arch clearance
+ w=6.4;r=2.19 if gate else 2.34;spring=3.72 if gate else 3.26;deck=7.35
+ B=f.box
+ if not gate:B('oldstone',0,.18,1.66,w,1.74,11.32,hit=True)
+ for s in (-1,1):
+  B('oldstone',s*(w/2+r)/2,0,1.655,(w/2-r),2.22,11.31,hit=gate)
+  for z,h,depth,width in [(-1.84,4.32,2.60,.98),(.46,.18,2.53,.92),(.63,.16,2.38,.88),(spring-.05,.21,2.46,.94),(spring+.106,.10,2.36,.88)]:
+   B('splash' if z<0 else 'freestone',s*(3.2-width/2),0,z,width-.012,depth,h,.026)
+  for j in range(6 if gate else 5):
+   h=(spring-.83)/(6 if gate else 5)
+   B('freestone',s*(r+.209),-1.115,.71+h*(j+.5),.415,.24+f.r.random()*.06,h-.008,.014)
+ if not gate:
+  B('splash',0,-.901,-1.88,r*2,.49,4.23,.02)
+  B('freestone',0,-.897,.279,r*2,.52,.113,.012)
+ for i in range(19):
+  a=i*pi/19;b=(i+1)*pi/19
+  x,z=r*cos(a),spring+r*sin(a);X,Z=r*cos(b),spring+r*sin(b)
+  f.slab('oldstone',[(x,z),(x,deck),(X,deck),(X,Z)],0,2.218)
+ if gate:f.hit(0,0,6.69,4.4,2.22,1.31)
+ for sign in ([-1,1] if gate else [-1]):
+  f.arch('freestone',0,sign*1.124,spring,r,.383,.287,19)
+  f.arch('ivory',0,sign*1.14,spring,r+.40,.066,.17,19,key=False)
+  f.arch('splash',0,sign*1.053,spring,r-.055,.082,.19,19,key=False)
+  B('freestone',0,sign*1.08,spring+r+.34,.28,.45,.58,.046)
+  B('ivory',0,sign*1.24,spring+r+.33,.18,.192,.28,.026)
+  if not f.lod and not gate:
+   for j in range(10):
+    x=-2.88+.64*j
+    B('freestone',x,sign*1.118,6.87,.31,.43,.42,.043)
+    B('freestone',x,sign*1.197,7.06,.42,.48,.15,.018)
+ for z,h,d in ([] if gate else [(6.57,.125,2.32),(7.21,.22,2.79),(7.363,.105,2.86)]):
+  B('freestone',0,0,z,w,d,h,.02)
+ if not gate:B('oldstone',0,-1.061,7.697,w,.58,.61,hit=True)
+ if not gate:B('freestone',0,-1.061,8.03,w,.69,.12,.021)
+ if gate:
+  for side in [-1,1]:
+   x=side*3.578
+   B('oldstone',x,0,2.484,.797,2.207,12.965,.008,True)
+   B('patina',x,-.09,9.13,.855,2.936,.264,.018)
+   B('oldstone',x,-1.333,9.689,.814,.639,1.018,.018)
+   B('freestone',x,-1.389,10.262,.83,.768,.151,.014)
+   B('oldstone',x,-1.408,10.71,.746,.606,.79,.015)
+   B('patina',x,-1.406,11.087,.811,.711,.142,.011)
+  gallery(f)
+ for j in range(0 if gate else 4):
+  x=-2.4+j*1.6
+  B('oldstone',x,-1.061,8.45,.91,.63,.742,.027,True)
+  B('freestone',x,-1.061,8.847,1.007,.71,.152,.026)
+  if not f.lod:
+   B('freestone',x,-1.061,8.963,.89,.595,.083,.018)
+ if gate:
+  relief(f,spring)
+  for x in [-1.88,-1.4,-.94,-.47,0,.47,.94,1.4,1.88]:
+   f.beam('iron',(x,-.52,4.15),(x,-.52,6.04),.067)
+   f.turn('bronze',x,-.52,[(3.99,.008),(4.19,.077)],6)
+  for z in (4.37,4.94,5.51):B('iron',0,-.52,z,4.43,.106,.08,.012)
+  f.socket('through',0,0,0)
+ for s in [-1,1]:f.socket('join',s*3.2,0,0,s*pi/2)
+
+def garland(f,width=2.6,height=2):
+ if f.lod:return
+ for i in range(10):
+  x=f.r.uniform(-width/2,width/2)
+  L=height*f.r.uniform(.13,1.03)
+  a=f.r.uniform(0,tau);count=ceil(L/.115)
+  p=x,-.04,0
+  for j in range(count):
+   q=x+.082*sin(j*.61+a)+.091*sin(j*.31+a),-.065-.03*sin(j*.5+a),-L*(j+1)/count
+   f.beam('moss',p,q,.014)
+   for sign in (1,-1):
+    u=f.r.uniform(.033,.083);m=f.r.choice(['moss','leaf','leaf'])
+    with f.at(*q,a=f.r.uniform(-.65,.65)):
+     t=[(0,0,0),(u*sign,-u*.54,.06*u),(1.6*u*sign,-u*.92,-u*.56),(1.42*sign*u,-u*.98,-u*1.99),(.23*u*sign,-u*.69,-1.18*u)]
+     for k in range(1,4):
+      tri=[t[0],t[k],t[k+1]]
+      f.face(m,tri);f.face(m,tri[::-1])
+   p=q
+
+from carving import banner as flag,relief,spout,repairs,tablet
+def tower(f,roof=True):
+ B=f.box
+ for z,h,w,m in [(-1.55,5.2,5.64,'splash'),(1.12,.24,5.63,'freestone'),(1.36,.25,5.44,'freestone'),(5.97,9.04,5.03,'oldstone'),(8.96,.15,5.25,'freestone'),(10.18,.37,5.69,'freestone'),(10.46,.21,5.94,'ivory'),(10.92,.75,5.64,'oldstone'),(11.37,.16,5.81,'freestone')]:
+  B(m,0,0,z,w,w,h,.025,h>.7)
+ for j in range(4):
+  with f.at(a=j*pi/2):
+   if not f.lod:
+    if j%2==0:tablet(f)
+    if j==0:repairs(f)
+    with f.at(-1.83,-2.64,8.86):spout(f)
+    for row in range(4):
+     for idx in range(5):
+      B('patina',(idx-2)*.944,-2.53,1.665+.381*row,.938,.132+f.r.uniform(.0,.052),.375,.013)
+   for k in range(7):
+    x=(k-3)*.75
+    B('freestone',x,-2.57,9.73,.39,.47,.69,.022)
+    B('freestone',x,-2.65,9.921,.505,.52,.252,.02)
+    if k<6:f.arch('patina',x+.375,-2.651,9.787,.229,.124,.475,7,.21,False)
+   for k in range(12):
+    B('freestone',2.274,-2.301,1.84+k*.63,.62+.16*(k%2),.61,.619,.024)
+   for x in ((-1.2,1.2) if j%2==0 else ()):
+    for z in (4.44,7.28):
+     B('shadow',x,-2.523,z,.184,.044,1.22)
+     for s in (1,-1):B('freestone',x+s*.16,-2.538,z,.143,.18,1.25,.009)
+     B('freestone',x,-2.55,z+.68,.54,.19,.16,.017)
+     B('freestone',x,-2.55,z-.67,.59,.26,.14,.017)
+   if roof:
+    for x in (-2.46,-1.23,0,1.23):
+     if x==-2.46:B('oldstone',x,-2.46,12.54,.493,.493,2.274,.014)
+     else:
+      f.turn('patina',x,-2.46,[(11.41,.242),(11.59,.242),(11.62,.192),(11.71,.202),(11.74,.142),(13.146,.132),(13.18,.169),(13.25,.15),(13.46,.234)],12)
+      B('freestone',x,-2.46,13.476,.505,.532,.177,.014)
+     f.arch('patina',x+.615,-2.46,13.558,.41,.18,.427,9,rise=.464)
+     if not f.lod:f.arch('freestone',x+.615,-2.61,13.558,.417,.066,.214,9,rise=.464)
+    B('oldstone',0,-2.46,14.154,5.417,.44,.323,.012)
+    B('patina',0,-2.53,14.358,5.696,.548,.159,.012)
+    B('oak',0,-2.53,14.52,5.77,.523,.184,.014)
+   else:
+    for x in (-2.4,-1.2,0,1.2):
+     B('oldstone',x,-2.4,11.94,.76,.74,1.1,.018)
+     B('freestone',x,-2.4,12.52,.87,.89,.143,.021)
+ if roof:hip(f,6.30,6.30,14.69,2.12,.13)
+
+def hip(f,w,d,z,h,ridge,m='clay'):
+ # Four independent slopes. +V up-slope for clay.
+ for j in range(4):
+  with f.at(z=z,a=j*pi/2):
+   W,D=(w,d) if j%2==0 else (d,w)
+   end=ridge if j%2==0 else 0; inset=0 if j%2==0 else ridge/2
+   span=D/2-inset;sl=hypot(span,h)
+   with f.at(0,-D/2,0,axes=np.array([[1,0,0],[0,span/sl,-h/sl],[0,h/sl,span/sl]])):
+    p=[(-W/2,0,0),(W/2,0,0),(end/2,sl,0)]
+    if end:p.append((-end/2,sl,0))
+    f.loft(m,[[(x,y,-.142) for x,y,_ in p],p])
+    if not f.lod:
+     for i in range(1,ceil(sl/.29)):
+      y=sl*i/ceil(sl/.29)
+      w0=W+(end-W)*y/sl
+      f.box(m,0,y,.005,w0,.036,.03)
+     for i in range(ceil(W/.25)):
+      x=(i+.5)*W/ceil(W/.25)-W/2
+      y=sl*min(1,(W-2*abs(x))/(W-end))
+      f.beam(m,(x,0,0),(x,y,0),.065,rounds=6)
+   f.beam('oak',(-W/2,-D/2,-.17),(W/2,-D/2,-.17),.22,.18,.016)
+   f.beam(m,(-W/2,-D/2,.01),(-end/2,-inset,h+.04),.226,rounds=9)
+   if not f.lod:
+    for i in range(int(W/.53)):
+     x=-W/2+.26+i*.53
+     f.beam('cedar',(x,-D/2,-.219),(x,-D/2+.74,-.081),.106,.124,.009)
+ if ridge:f.beam(m,(-ridge/2,0,z+h),(ridge/2,0,z+h),.25,rounds=10)
+
+def gallery(f):
+ B=f.box
+ B('oldstone',0,.021,8.334,6.424,2.3,2.028,.017,True)
+ # closed merlon foot, dropped arches share a load path through the corbel brackets
+ B('oldstone',0,-.192,9.667,6.413,2.983,1.415,.014,True)
+ B('patina',0,-.197,9.274,6.401,3.2,.188,.018)
+ B('freestone',0,-1.737,9.433,6.472,.357,.13,.013)
+ B('patina',0,-1.498,10.28,6.418,.725,.135,.013)
+ for x in np.linspace(-2.975,2.975,8):
+  B('patina',x,-1.312,8.47,.264,.531,1.007,.019)
+  B('freestone',x,-1.422,8.624,.32,.571,.339,.014)
+  B('patina',x,-1.487,8.773,.411,.663,.132,.014)
+  B('patina',x,-1.268,7.995,.184,.399,.317,.012)
+  if x<2.95:
+   f.arch('patina',x+.425,-1.453,8.823,.276,.145,.686,9,rise=.249,key=False)
+   B('oldstone',x+.425,-1.425,9.13,.848,.619,.102,.005)
+ for i in range(4):
+  x=-2.4+i*1.6
+  B('oldstone',x,-1.442,10.68,1.018,.67,.782,.024)
+  B('freestone',x,-1.442,11.071,1.089,.75,.154,.025)
+  B('shadow',x,-1.785,10.451,.056,.016,.391)
+def footing(f):
+ # battered splash course. Crown disappears into course below lower string.
+ for i in range(5):
+  h=.328
+  for j in range(6):
+   w=6.4/6;x=(j-2.5)*w
+   if i%2:x+=(.16 if j%2 else -.16)*.01
+   f.box('splash' if i<=1 else 'freestone',x,-1.093,.504+h*(i+.5),w-.006,.225+f.r.uniform(.0,.06),h-.009,.019)
