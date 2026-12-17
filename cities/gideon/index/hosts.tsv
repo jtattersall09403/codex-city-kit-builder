@@ -11,14 +11,14 @@ assembly/east-bridge	East Bridge	78.67	-44.1	2.6	0	4	0
 assembly/fighters-passage	Fighters passage	-29.69	-38.84	2.6	0	1	0
 assembly/fishmongers-back-court	Fishmongers back court	-44.16	-26.69	2.6	0	5	0
 assembly/forge-lean-to	Forge lean-to	-32.06	-47.66	2.6	0	2	0
-assembly/gardens	Gardens	6.0	-87.0	1.74	0	113	0
-assembly/giovesse	Giovesse	105.8	72.98	18.0	0	98	1
+assembly/gardens	Gardens	19.28	-99.0	1.74	0	107	0
+assembly/giovesse	Giovesse	105.8	76.18	18.0	0	89	1
 assembly/giovesse-common	Giovesse common	114.09	60.65	13.2	0	9	0
 assembly/giovesse-stair	Giovesse stair	125.0	59.22	13.21	0	95	0
 assembly/landscape	Landscape	0.0	0.0	0.0	0	2	0
 assembly/north	North	48.0	46.0	2.6	0	10	0
 assembly/plaza	Plaza	10.0	-46.0	2.56	0	36	0
-assembly/port	Port	-84.92	21.2	2.61	0	139	0
+assembly/port	Port	-84.92	21.2	2.61	0	144	0
 assembly/port-customs	Port customs	-83.31	-5.29	2.61	0	4	0
 assembly/quay	Quay	-80.0	-27.0	2.6	0	10	0
 assembly/saxhleel	Saxhleel	-86.97	24.59	2.59	0	153	0
@@ -27,12 +27,15 @@ assembly/south-arena-yard	South arena yard	-43.0	-40.0	2.6	0	13	0
 assembly/street-surfaces	Street surfaces	-60.0	-156.0	0.0	0	76	0
 assembly/temple	Temple	-58.6	-7.0	2.64	0	7	0
 assembly/upper-terraces	Upper terraces	-32.95	22.33	11.3	0	312	0
-assembly/watch	Watch	139.22	-171.56	7.16	0	13	0
+assembly/watch	Watch	139.22	-171.56	7.16	0	12	1
 assembly/water	Water	-80.0	10.0	2.6	0	10	0
 assembly/west-arena-yard	West arena yard	-43.0	-40.0	2.6	0	42	1
+assembly/west-promenade	West promenade	-25.18	21.2	20.63	0	55	0
 boardwalk/route-backwater-1	Route Backwater 1	-86.0	22.0	2.59	0	0	0
 boardwalk/route-backwater-2	Route Backwater 2	-140.0	25.0	2.59	0	0	0
 boardwalk/route-backwater-3	Route Backwater 3	-156.0	33.0	2.59	0	0	0
+boardwalk/route-bank-courier-stage	Route Bank courier stage	-100.49	16.32	1.02	0	0	0
+boardwalk/route-dispatch-boat-stage	Route Dispatch boat stage	-102.99	-0.19	1.02	0	0	0
 boardwalk/route-lodge-1	Route Lodge 1	-130.0	39.0	2.62	0	0	0
 boardwalk/route-lodge-2	Route Lodge 2	-151.0	60.0	2.62	0	0	0
 boardwalk/route-lodge-3	Route Lodge 3	-162.0	51.0	2.62	0	0	0
@@ -42,10 +45,17 @@ boardwalk/route-lodge-6	Route Lodge 6	-162.0	15.0	2.62	0	0	0
 boardwalk/route-lodge-7	Route Lodge 7	-156.0	4.0	2.62	0	0	0
 boardwalk/route-lodge-8	Route Lodge 8	-134.0	11.0	2.62	0	0	0
 boardwalk/route-lodge-9	Route Lodge 9	-137.0	0.0	2.62	0	0	0
-building/bathhouse	Bathhouse	-40.5	25.37	2.96	2	52	2
+boardwalk/route-marsh-ferry-stage	Route Marsh ferry stage	-100.99	-32.68	1.02	0	0	0
+boardwalk/route-net-ferry-stage	Route Net ferry stage	-107.64	16.0	1.02	0	0	0
+boardwalk/route-pilot-canoe-stage	Route Pilot canoe stage	-96.49	-33.32	1.02	0	0	0
+boardwalk/route-reed-carrier-stage	Route Reed carrier stage	-95.65	-0.19	1.02	0	0	0
+boardwalk/route-river-float-stage	Route River float stage	-108.78	-36.55	1.02	0	0	0
+boardwalk/route-salt-boat-stage	Route Salt boat stage	-108.64	-33.0	1.02	0	0	0
+boardwalk/route-shuttle-stage	Route Shuttle stage	-100.65	-16.68	1.02	0	0	0
+building/bathhouse	Bathhouse	-40.5	25.37	2.96	2	53	2
 building/cloister-1	Cloister 1	-57.0	-2.2	2.6	1	24	1
 building/cloister-west	Cloister -1	-57.0	-11.8	2.6	1	24	1
-building/company	Company	-66.4	19.67	2.96	2	42	2
+building/company	Company	-66.4	19.67	2.96	2	43	2
 building/courthouse	Courthouse	21.0	8.0	12.7	2	72	1
 building/dibellaseum	Dibellaseum	-65.0	-7.0	2.6	2	52	1
 building/dyer	Dyer	5.83	38.53	2.96	2	34	1
@@ -53,10 +63,10 @@ building/general-store	General store	-41.79	-1.5	2.96	2	42	1
 building/giovesse-hut-1	Giovesse hut 1	111.93	66.46	13.2	1	4	1
 building/giovesse-hut-2	Giovesse hut 2	116.98	66.9	13.2	1	3	1
 building/giovesse-hut-3	Giovesse hut 3	120.29	61.31	13.2	1	4	1
-building/governor	Governor	-7.0	18.0	12.38	2	317	2
+building/governor	Governor	-7.0	18.0	12.38	2	320	2
 building/governor-wing-1	Governor wing 1	5.8	8.4	12.38	2	47	1
 building/governor-wing-west	Governor wing -1	-19.8	8.4	12.38	2	47	1
-building/herbalist	Herbalist	7.1	49.5	2.96	2	44	2
+building/herbalist	Herbalist	7.1	49.5	2.96	2	45	2
 building/jail	Jail	42.42	24.2	2.96	2	36	1
 building/records	Records	21.0	25.39	11.3	1	20	1
 building/reed-lodge-1	Reed lodge 1	-125.0	49.0	2.6	1	4	1
@@ -70,26 +80,26 @@ building/reed-lodge-8	Reed lodge 8	-145.0	13.0	2.6	1	4	1
 building/reed-lodge-9	Reed lodge 9	-126.0	2.0	2.6	1	4	1
 building/smithy	Smithy	-22.95	-48.31	2.96	1	28	1
 building/tenement-14	Tenement 14	47.55	-22.85	2.96	1	35	1
-building/tenement-15	Tenement 15	-58.48	7.29	2.96	2	33	2
-building/tenement-16	Tenement 16	-19.85	-26.67	2.96	2	41	2
-building/tenement-17	Tenement 17	-13.7	49.5	2.96	2	42	2
+building/tenement-15	Tenement 15	-58.48	7.29	2.96	2	34	2
+building/tenement-16	Tenement 16	-19.85	-26.67	2.96	2	42	2
+building/tenement-17	Tenement 17	-13.7	49.5	2.96	2	43	2
 building/tenement-18	Tenement 18	16.67	-28.03	2.96	2	42	1
-building/tenement-19	Tenement 19	-43.29	7.98	2.96	2	44	2
-building/tenement-20	Tenement 20	4.57	-53.19	2.96	2	44	2
+building/tenement-19	Tenement 19	-43.29	7.98	2.96	2	45	2
+building/tenement-20	Tenement 20	4.57	-53.19	2.96	2	45	2
 building/tenement-21	Tenement 21	34.74	-42.84	2.96	2	40	1
-building/tenement-22	Tenement 22	-25.5	37.89	2.96	1	25	1
+building/tenement-22	Tenement 22	-25.5	37.89	2.96	1	26	1
 building/tenement-23	Tenement 23	64.84	-14.27	2.96	2	32	1
 building/tenement-24	Tenement 24	-55.79	-26.29	2.96	2	24	1
-building/tenement-25	Tenement 25	54.1	4.51	2.96	3	50	2
+building/tenement-25	Tenement 25	54.1	4.51	2.96	3	51	2
 building/tenement-26	Tenement 26	5.78	-30.66	2.96	2	41	1
-building/tenement-27	Tenement 27	-58.85	29.31	2.96	2	40	2
+building/tenement-27	Tenement 27	-58.85	29.31	2.96	2	41	2
 building/tenement-28	Tenement 28	23.54	-42.84	2.96	2	41	1
 building/tenement-29	Tenement 29	-36.05	-16.35	2.96	2	29	1
-building/tenement-30	Tenement 30	-12.78	-53.4	2.96	2	30	2
-building/tenement-31	Tenement 31	-15.9	37.89	2.96	2	35	2
+building/tenement-30	Tenement 30	-12.78	-53.4	2.96	2	31	2
+building/tenement-31	Tenement 31	-15.9	37.89	2.96	2	36	2
 building/tenement-32	Tenement 32	49.32	17.54	2.96	2	38	1
-building/tenement-33	Tenement 33	54.1	-5.09	2.96	2	39	2
-building/tenement-34	Tenement 34	-4.1	49.5	2.96	2	35	2
+building/tenement-33	Tenement 33	54.1	-5.09	2.96	2	40	2
+building/tenement-34	Tenement 34	-4.1	49.5	2.96	2	36	2
 building/tenement-35	Tenement 35	-44.72	43.27	2.96	2	34	1
 building/tenement-36	Tenement 36	-6.3	37.89	2.96	2	29	1
 building/tenement-37	Tenement 37	67.16	-4.95	2.96	2	34	1
@@ -114,57 +124,66 @@ road/route-triumph	Route Triumph	-7.0	-42.0	2.6	0	0	0
 space/ground-arcade-alley	Ground Arcade alley	-16.0	-22.0	2.49	0	0	0
 space/ground-barracks-court	Ground Barracks court	48.0	13.0	2.49	0	0	0
 space/ground-bathhouse-steam-court	Ground Bathhouse steam court	-38.15	15.86	2.47	0	0	0
-space/ground-castle-bank	Ground Castle bank	62.75	9.55	2.54	0	0	0
+space/ground-castle-bank	Ground Castle bank	62.75	9.55	2.7	0	0	0
 space/ground-cloister-north	Ground Cloister north	-54.68	2.52	2.51	0	0	0
 space/ground-cloister-south	Ground Cloister south	-61.0	-17.5	2.5	0	0	0
 space/ground-company-lane	Ground Company lane	-49.0	38.0	2.52	0	0	0
 space/ground-company-yard	Ground Company yard	-65.0	26.0	2.5	0	0	0
-space/ground-court-of-justice	Ground Court of justice	19.0	-9.0	11.43	0	0	0
-space/ground-court-record-walk	Ground Court record walk	14.57	21.69	11.5	0	0	0
-space/ground-east-abutment	Ground East abutment	46.0	-40.0	2.54	0	0	0
+space/ground-court-of-justice	Ground Court of justice	19.0	-9.0	11.66	0	0	0
+space/ground-court-record-walk	Ground Court record walk	14.57	21.69	11.52	0	0	0
+space/ground-east-abutment	Ground East abutment	46.0	-40.0	2.7	0	0	0
 space/ground-east-curtain-walk	Ground East curtain walk	69.23	-0.07	2.5	0	0	0
-space/ground-east-vomitory	Ground East vomitory	-27.7	-40.0	2.5	0	0	0
-space/ground-farriers-court	Ground Farriers court	-16.1	-43.38	2.54	0	0	0
-space/ground-fish-court	Ground Fish court	-59.02	-30.48	2.5	0	0	0
-space/ground-gate-of-the-baths	Ground Gate of the baths	-41.02	33.78	2.53	0	0	0
+space/ground-east-vomitory	Ground East vomitory	-27.7	-40.0	2.62	0	0	0
+space/ground-farriers-court	Ground Farriers court	-16.1	-43.38	2.7	0	0	0
+space/ground-fish-court	Ground Fish court	-59.02	-30.48	2.65	0	0	0
+space/ground-gate-of-the-baths	Ground Gate of the baths	-41.02	33.78	2.71	0	0	0
 space/ground-gatehouse-yard	Ground Gatehouse yard	-10.0	-58.0	2.51	0	0	0
-space/ground-giovesse-common	Ground Giovesse common	113.6	59.84	13.23	0	0	0
-space/ground-governor-garden-walk	Ground Governor garden walk	-10.0	-9.0	11.21	0	0	0
-space/ground-grille-passage	Ground Grille passage	-49.31	17.37	2.5	0	0	0
-space/ground-herbalists-end	Ground Herbalists end	23.0	44.0	2.5	0	0	0
+space/ground-giovesse-common	Ground Giovesse common	113.6	59.84	13.25	0	0	0
+space/ground-governor-garden-walk	Ground Governor garden walk	-10.0	-9.0	11.3	0	0	0
+space/ground-grille-passage	Ground Grille passage	-49.31	17.37	2.72	0	0	0
+space/ground-herbalists-end	Ground Herbalists end	23.0	44.0	2.7	0	0	0
 space/ground-herbalists-yard	Ground Herbalists yard	-1.0	54.0	2.49	0	0	0
-space/ground-jail-lane	Ground Jail lane	42.0	30.0	2.54	0	0	0
-space/ground-linen-frontage	Ground Linen frontage	9.5	40.66	2.52	0	0	0
+space/ground-jail-lane	Ground Jail lane	42.0	30.0	2.71	0	0	0
+space/ground-linen-frontage	Ground Linen frontage	9.5	40.66	2.7	0	0	0
 space/ground-linen-passage	Ground Linen passage	0.15	37.6	2.49	0	0	0
 space/ground-lower-arcade	Ground Lower arcade	-35.92	-2.48	2.48	0	0	0
-space/ground-lower-east-walk	Ground Lower east walk	34.05	-22.13	3.88	0	0	0
+space/ground-lower-east-walk	Ground Lower east walk	34.05	-22.13	4.04	0	0	0
 space/ground-netmakers-lane	Ground Netmakers lane	-71.0	15.0	2.49	0	0	0
 space/ground-north-curtain-walk	Ground North curtain walk	-23.74	54.31	2.41	0	0	0
-space/ground-palace-return	Ground Palace return	-25.04	8.0	11.23	0	0	0
-space/ground-pilgrim-court	Ground Pilgrim court	-18.63	-31.44	2.54	0	0	0
-space/ground-quay-backwalk	Ground Quay backwalk	-71.0	-11.0	2.49	0	0	0
-space/ground-ruction-ring	Ground Ruction ring	-43.0	-40.0	2.5	0	0	0
+space/ground-palace-return	Ground Palace return	-26.91	8.4	11.4	0	0	0
+space/ground-pilgrim-court	Ground Pilgrim court	-18.63	-31.44	2.7	0	0	0
+space/ground-quay-backwalk	Ground Quay backwalk	-71.0	-11.0	2.5	0	0	0
+space/ground-ruction-ring	Ground Ruction ring	-43.0	-40.0	2.62	0	0	0
 space/ground-scriptorium-passage	Ground Scriptorium passage	-21.0	34.51	2.52	0	0	0
 space/ground-slag-passage	Ground Slag passage	-24.8	-54.39	2.5	0	0	0
-space/ground-south-curtain-walk	Ground South curtain walk	21.0	-51.42	2.5	0	0	0
-space/ground-south-prospect	Ground South prospect	2.56	-48.21	2.5	0	0	0
-space/ground-spice-market	Ground Spice market	20.62	-31.27	2.54	0	0	0
+space/ground-south-curtain-walk	Ground South curtain walk	21.0	-51.42	2.57	0	0	0
+space/ground-south-prospect	Ground South prospect	2.56	-48.21	2.49	0	0	0
+space/ground-spice-market	Ground Spice market	20.62	-31.27	2.7	0	0	0
 space/ground-spice-passage	Ground Spice passage	10.0	-23.0	2.51	0	0	0
-space/ground-temple-entry	Ground Temple entry	-52.3	-7.0	2.53	0	0	0
-space/ground-toll-court	Ground Toll court	-58.01	12.52	2.54	0	0	0
-space/ground-triumphal-stair	Ground Triumphal stair	-10.25	-36.55	2.49	0	0	0
-space/ground-twyllbek-forecourt	Ground Twyllbek forecourt	13.0	-50.0	2.5	0	0	0
-space/ground-upper-gate-court	Ground Upper gate court	39.3	37.18	2.55	0	0	0
-space/ground-upper-mews	Ground Upper mews	-9.0	25.0	11.59	0	0	0
+space/ground-temple-entry	Ground Temple entry	-52.3	-7.0	2.71	0	0	0
+space/ground-toll-court	Ground Toll court	-58.01	12.52	2.7	0	0	0
+space/ground-triumphal-stair	Ground Triumphal stair	-10.25	-36.55	2.7	0	0	0
+space/ground-twyllbek-forecourt	Ground Twyllbek forecourt	13.0	-50.0	2.57	0	0	0
+space/ground-upper-gate-court	Ground Upper gate court	39.3	37.18	2.7	0	0	0
+space/ground-upper-mews	Ground Upper mews	-9.0	25.0	11.62	0	0	0
 space/ground-warden-court	Ground Warden court	49.56	-14.92	2.5	0	0	0
-space/ground-west-vomitory	Ground West vomitory	-61.74	-40.0	2.49	0	0	0
+space/ground-west-vomitory	Ground West vomitory	-61.74	-40.0	2.65	0	0	0
+vessel/bank-courier	Bank courier	-100.49	21.02	0.0	0	4	0
+vessel/dispatch-boat	Dispatch boat	-102.99	4.12	0.0	0	4	0
+vessel/marsh-ferry	Marsh ferry	-100.99	-27.98	0.0	0	4	0
+vessel/net-ferry	Net ferry	-111.95	16.0	0.0	0	4	0
+vessel/pilot-canoe	Pilot canoe	-96.49	-37.63	0.0	0	4	0
+vessel/reed-carrier	Reed carrier	-95.65	4.23	0.0	0	4	0
 vessel/reed-mooring-1	Reed mooring 1	-98.23	41.68	0.0	0	6	0
 vessel/reed-mooring-2	Reed mooring 2	-113.57	24.8	0.0	0	6	0
 vessel/reed-mooring-3	Reed mooring 3	-132.9	58.08	0.0	0	6	0
 vessel/reed-mooring-4	Reed mooring 4	-127.32	13.77	0.0	0	6	0
 vessel/reed-mooring-5	Reed mooring 5	-82.32	32.77	0.0	0	6	0
+vessel/river-float	River float	-108.78	-40.97	0.0	0	4	0
+vessel/salt-boat	Salt boat	-113.22	-33.0	0.0	0	4	0
 vessel/salt-lighter	Salt lighter	-100.65	-20.94	0.0	0	6	1
-vessel/soulrest-coaster	Soulrest coaster	-99.32	-6.51	0.0	0	8	2
+vessel/shuttle	Shuttle	-100.65	-12.1	0.0	0	4	0
+vessel/soulrest-coaster	Soulrest coaster	-99.32	-6.51	0.0	0	9	2
 vessel/tide-born-visitor	Tide-Born visitor	-99.41	11.59	0.0	0	8	1
 wing/bank-turn	Bank turn	53.44	11.76	2.96	2	8	0
 wing/bath-gallery	Bath gallery	-44.83	17.12	2.96	2	14	0

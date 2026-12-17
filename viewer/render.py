@@ -23,8 +23,14 @@ for k,info in data['pieces'].items():
  if not groups:continue
  v=np.concatenate([stream[i//32:i//32+n] for m,i,n in groups]);p=np.arange(len(v),dtype='i')
  mesh=meshes[k]=b.data.meshes.new(k)
- mesh.vertices.add(len(v));mesh.vertices.foreach_set('co',v[:,:3].copy().ravel())
- mesh.loops.add(len(p));mesh.loops.foreach_set('vertex_index',p)
+ # Index identical corners. Attribute seams stay split and face order is
+ # unchanged. Duplicating 3 vertices per triangle exhausts the city budget.
+ raw=np.ascontiguousarray(v).view('V32').ravel()
+ _,first_index,vertex_index=np.unique(raw,return_index=True,return_inverse=True)
+ positions=v[first_index,:3].copy()
+ mesh.vertices.add(len(positions));mesh.vertices.foreach_set('co',positions.ravel())
+ mesh.loops.add(len(p));mesh.loops.foreach_set('vertex_index',vertex_index.astype('i').ravel())
+ del raw,positions,first_index,vertex_index
  mesh.polygons.add(len(p)//3);mesh.polygons.foreach_set('loop_start',p[::3].copy())
  mesh.uv_layers.new().data.foreach_set('uv',v[:,6:].copy().ravel())
  for m,i,n in groups:mesh.materials.append(mats[m])

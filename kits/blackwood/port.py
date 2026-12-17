@@ -1,53 +1,16 @@
 from streets import *
-def bank(f):
- B=f.box
- B('splash',0,0,-2.86,4.8,6.8,5.371,hit=True)
- B('wash',0,0,-.084,4.8,6.8,.168)
- for i in range(7):
-  x=(i-3)*4.8/7
-  B('patina',x,-3.191,-.091,4.8/7-.009,.418,.261,.016)
-  B('basalt',x,1.862,-.081,4.8/7-.007,.204,.226,.013)
-  B('basalt',x,2.856,-.081,4.8/7-.007,1.085,.221,.019)
- f.hit(0,0,-.09,4.801,6.8,.18)
- for x in (-1.933,1.933):
-  B('splash',x,-3.435,-2.075,.748,.573,3.854,.023)
-  B('patina',x,-3.45,-.196,.801,.66,.322,.016)
- f.arch('patina',0,-3.49,-1.45,1.28,.255,.345,15,.866)
- for x in (-1.397,1.397):B('splash',x,-3.453,-2.773,.311,.414,2.674)
-def davit(f):
- from fittings import hoist
- hoist(f)
- from quaywork import sheave
- sheave(f)
- B=f.box
- f.turn('patina',0,0,[(0,.571),(.515,.571),(.622,.397)],10)
- B('oak',0,0,2.85,.412,.438,5.621,.014,True)
- f.beam('oak',(0,1.19,3.91),(0,-3.59,5.87),.265,.321,.012)
- f.beam('cedar',(0,.041,1.65),(0,-2.86,5.49),.266,.322,.012)
- for z in [1.18,1.45,4.08,4.55,5.38]:B('iron',0,0,z,.46,.48,.137,.012)
- for z in np.arange(1.81,2.39,.056):f.turn('straw',0,0,[(z,.319),(z+.053,.32)],11)
- for s in [-1,1]:
-  f.beam('straw',(s*.246,.094,5.527),(s*.148,-3.379,5.822),.046,rounds=6)
-  f.beam('straw',(s*.148,-3.379,5.822),(0,-3.4,3.68),.044,rounds=6)
- f.beam('iron',(-.285,-3.397,5.8),(.285,-3.397,5.8),.323,rounds=12)
-def landing(f):
- from quaywork import stair_frame
- stair_frame(f)
- for i in range(10):f.box('patina',0,(i-4.5)*.368,.081+.16*i,2.97,.372,.163,.012,True)
- for s in (-1,1):
-  f.beam('splash',(1.49*s,-1.8,-.133),(1.49*s,1.8,1.42),.284,.772,.017)
-  for i in range(3):f.box('oak',1.376*s,(i-1)*1.691,.592+.736*i,.135,.135,1.121,.012)
-  f.beam('cedar',(1.376*s,-1.817,1.088),(1.376*s,1.817,2.676),.122,.15,.012)
+from tidal import bank,landing,walk
+from cranelift import davit
 def register_parts(lib):
  from estuary import base,landingpad,pier,rope,terminal
  # Absorb NIF scale rounding at the deck seams, leaving post and rail positions intact.
- def deck_bed(f,rails):
+ def rope_bed(f):
   start=len(f.hulls)
-  pier(f,rails)
+  pier(f,True)
   assert f.hulls[start][3:6]==[3.2,4,.202]
   f.hulls[start][3]+=.001
   f.hulls[start][4]+=.001
- lib.update(Walk=lambda f:deck_bed(f,False),RailCord=rope,EndTie=terminal,Ropewalk=lambda f:deck_bed(f,True),Trestle=base,Turn=landingpad,Bank=bank,Davit=davit,Landing=landing)
+ lib.update(Walk=walk,RailCord=rope,EndTie=terminal,Ropewalk=rope_bed,Trestle=base,Turn=landingpad,Bank=bank,Davit=davit,Landing=landing)
  lib['ArcadeSeat']=lambda f:(f.box('oldstone',0,0,-1.056,3.2,3.24,2.079,hit=True),f.box('freestone',0,0,-.104,3.2,3.486,.208,.012))
  import watchwalk
  watchwalk.register(lib)

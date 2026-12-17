@@ -687,3 +687,24 @@ variants={}
 def precinct(A, **parameters):
  if 'pose' in parameters or 'name' in parameters:raise ValueError('use parent group pose and id')
  compile_plan(variants,A,parameters)
+
+def plaza_ruins(homes):
+ """A three-bay line and the return at the west end, facing the houses.
+ Keep the occupied rear elevations and the roof overhangs clear.
+ """
+ import shapely as sh
+ from shapely.affinity import rotate
+ def rect(x,y,w,d,a):
+  return rotate(sh.box(x-w/2,y-d/2,x+w/2,y+d/2),a,origin=(x,y),use_radians=True)
+ rows=[('Shard',12.21,-50.075,2.59,pi/2)]
+ rows.extend(('Twyllbek' if i!=1 else 'Shard',14.63+5.84*i,-55,2.59,0) for i in range(3))
+ rows.extend(('Stele',x,y,2.6,0) for x in (15.16,26.78) for y in (-48.0,-51.54))
+ walls=[(h['name'],rect(*h['centre'][:2],*[3.2*u for u in h['bays']],h['yaw'])) for h in homes if 'bays' in h]
+ used=[]
+ for k,x,y,z,a in rows:
+  footprint=rect(x,y,1.34 if k=='Stele' else 5.32,1.34,a)
+  for name,wall in walls:
+   if footprint.distance(wall)<1.075:raise ValueError(('ruin by occupied rear',name,k,x,y))
+  if any(footprint.intersects(q) for q in used):raise ValueError(('ruin crosses another bay',k,x,y))
+  used.append(footprint)
+ return rows

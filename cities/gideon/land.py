@@ -124,6 +124,11 @@ def field(pads,retaining=()):
    if k=='east' and q[0]<105:continue
    d=np.hypot(x-q[0],y-q[1]);mask=(d<radius+.73)&(abs(height-q[2])<.8)&(~bridge)
    z[mask]=np.maximum(z[mask],height[mask]-.124)
+ # Soil above the South Watch conduit, tapered clear of the eastern
+ # flight, the return path and the separate hatch seating.
+ wx,wy=register.place(139.21875,-171.5647,'Watch')
+ cover=np.clip((2.1-np.maximum(abs(x-wx-17)-2.5,0))/2.1,0,1)*np.clip((4.39-abs(y-wy))/1.14,0,1)
+ z+=.38*cover*cover*(3-2*cover)
  z=gaussian_filter(z,.51)
  # Uphold the road shoulder through the join on the steep rise.
  z=np.where((md<.2)&(~bridge),np.maximum(z,height-.112),z)

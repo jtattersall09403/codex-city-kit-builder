@@ -41,11 +41,11 @@ class Fabric:
    b=edge(m,b,min(w,d,h))
   b=min(b,.42*min(w,d,h));x1=x-w/2;x2=x+w/2;y1=y-d/2;y2=y+d/2;z1=z-h/2;z2=z+h/2
   shift=(self.r.random(),self.r.random()) if m in ('freestone','ivory','basalt','cedar','oak','moss') else (0,0)
-  if m in ('fired','worn','smoked','plaster','ochre','ashlar','splash','oldstone','brick') and self.key!='Datum':
+  if m in ('fired','worn','wet','smoked','plaster','ochre','ashlar','splash','oldstone','brick') and self.key!='Datum':
    # Preserve bond courses through neighbouring openings, change weather on each return.
    a=self.R@[x,y,z]+self.org
    scale=3.6 if m in ('plaster','ochre') else 3.2 if m=='brick' else 4 if m in ('oldstone','splash') else 2
-   if m in ('fired','smoked','worn'):shift=((a[0]*.634+a[1]*.371+a[2]*1.34)%1,(a[0]*.347-a[1]*.118+a[2]*.838)%1)
+   if m in ('fired','smoked','worn','wet'):shift=((a[0]*.634+a[1]*.371+a[2]*1.34)%1,(a[0]*.347-a[1]*.118+a[2]*.838)%1)
    else:shift=(((self.org@self.R[:,0])+.359*self.org[1])/scale%1,self.org[2]/scale%1)
   if not self.lod and m in ('cedar','oak','drift') :
    from worked import timber
@@ -117,7 +117,7 @@ class Fabric:
    else:
     from polish import voussoir
     voussoir(self,m,x,y,z,r,v,depth,a,b,rise)
- def pack(self,meta,*,detail="site"):
+ def pack(self,meta,*,detail="site",seal=False):
   out=self.raw.copy()
   for mat,faces in self.faces.items():
    groups=defaultdict(list)
@@ -143,7 +143,7 @@ class Fabric:
     parts.append(np.concatenate((p,np.repeat(N[:,None,:],3,axis=1),uv),2).reshape(-1,8))
    out[mat]=np.concatenate(parts).astype('<f4')
   from relief import form
-  form(self.key,self.lod,out,detail,meta=meta,origin=getattr(self,'surface_origin',None))
+  form(self.key,self.lod,out,detail,meta=meta,origin=getattr(self,'surface_origin',None),seal=seal)
   # Reduce only complete triangles buried inside independent closed stock.
   # Doors, scenery and moving objects stay separate at every scale.
   self.reduction={}

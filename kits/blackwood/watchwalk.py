@@ -1,68 +1,136 @@
 """Arcaded quay walk, stair stack and raised harbour watch. Metres."""
 from fabric import *
-from streets import order,hip
+from streets import gallery_order,hip
 from functools import partial
 
 def framed_hip(f,count):
+ # Raise the plate while keeping the 3.38 m datum on both arcade types.
+ # The lower, open terrace still accepts its slabs at 3.53 m.
+ lift=.527
+ for s in (-1,1):
+  for i in range(count):
+   with f.at((i+.5-count*.5)*3.2,s*1.212,-3.38):
+    f.box('brick',0,0,3.702,3.2,.417,.36,.007)
+    f.box('oak',0,0,3.93,3.2,.581,.151,.015)
+ with f.at(z=lift):_truss(f,count,lift)
+
+def _truss(f,count,lift):
  # A transverse tie bears on each pair of heads, with struts to the hip deck.
  w=count*3.2+1.16
  ridge=w-4.637
- hip(f,w,4.637,.192,1.679,ridge)
+ # Lower 31 degree tile pitch. Preserve the head of the wall plate.
+ rise=1.403
+ hip(f,w,4.637,.192,rise,ridge)
  # Equal-pitch hips. The metal saddle covers all three roll terminations.
  for end in (-1,1):
   e=end*w/2;r=end*ridge/2;post=e-.58*end
   for side in (-1,1):
-   f.beam('oak',(e,side*2.318,.021),(r,0,1.677),.158,.203,.014)
-   f.beam('oak',(post,side*1.024,.212),(r,0,1.608),.117,.147,.012)
-   f.box('freestone',post+end*.123,side*1.212,-.332,.257,.464,.731,.014)
+   f.beam('oak',(e,side*2.318,.021),(r,0,rise-.002),.158,.203,.014)
+   f.beam('oak',(post,side*1.024,.212),(r,0,rise-.071),.117,.147,.012)
+   f.box('freestone',post+end*.123,side*1.212,-.461-lift/2,.285,.563,1.035+lift,.018)
    f.box('ivory',post+end*.143,side*1.212,.036,.29,.615,.211,.014)
    if not f.lod:
     f.box('iron',e-end*.048,side*2.271,.016,.224,.273,.161,.009)
-    f.beam('bronze',(e,side*2.382,.018),(e,side*2.436,.018),.074,rounds=10)
-  f.beam('oak',(e,0,.015),(r,0,1.674),.166,.187,.014)
-  f.turn('bronze',r,0,[(1.772,.165),(1.83,.285),(1.896,.28),(2.036,.208),(2.107,.111)],14)
-  f.turn('smoked',r,0,[(2.069,.119),(2.143,.158),(2.215,.14),(2.318,.074),(2.387,.027)],13)
-  f.turn('bronze',r,0,[(2.137,.16),(2.168,.161)],14)
+    f.beam('iron',(e,side*2.382,.018),(e,side*2.436,.018),.074,rounds=10)
+  f.beam('oak',(e,0,.015),(r,0,rise-.005),.166,.187,.014)
+  with f.at(z=rise-1.679):
+   f.turn('patina',r,0,[(1.772,.165),(1.83,.285),(1.896,.28),(2.036,.208),(2.107,.111)],14)
+   f.turn('smoked',r,0,[(2.069,.119),(2.143,.158),(2.215,.14),(2.318,.074),(2.387,.027)],13)
+   f.turn('bronze',r,0,[(2.137,.16),(2.168,.161)],14)
  for i in range(count+1):
   x=(i-count/2)*3.2
   f.box('oak',x,0,.191,.231,4.034,.201,.017)
   for s in (-1,1):
    with f.at(x,0,0):
-    f.box('cedar',0,s*1.212,.097,.385,.497,.169,.013)
+    f.box('cedar',0,s*1.212,.097-lift/2,.243,.471,.169+lift,.011)
     if not f.lod:f.box('iron',0,s*1.212,.203,.089,.29,.205,.005)
     f.beam('drift',(0,s*1.186,.176),(0,s*2.108,.064),.163,.177,.009)
     if 0<i<count:
-     f.beam('oak',(0,s*2.287,.084),(0,0,1.731),.184,.186,.014)
-     f.beam('cedar',(0,s*.85,.251),(0,s*.221,1.535),.115,.143,.009)
+     f.beam('oak',(0,s*2.287,.084),(0,0,rise+.052),.184,.186,.014)
+     f.beam('cedar',(0,s*.85,.251),(0,s*.221,rise-.112),.115,.143,.009)
   if i in (0,count):
    f.box('oak',x,0,.374,.193,.205,.408,.016)
-  else:f.box('oak',x,0,.941,.214,.214,1.417,.013)
- f.box('oak',0,0,1.631,ridge-.126,.211,.215,.015)
+  else:f.box('oak',x,0,(rise+.202)/2,.214,.214,rise-.262,.013)
+ f.box('oak',0,0,rise-.048,ridge-.126,.211,.215,.015)
+
+ # The four terminal jambs are full height. Return the brickwork over a stone
+ # impost and carry the corner to the ring beam with a coursed pier.
+ for end in (-1,1):
+  x=3.2*count/2*end
+  for s in (-1,1):
+   y=s*1.212
+   f.box('ashlar',x+end*.279,y,-1.748-lift/2,.221,.687,3.264+lift,.015)
+   for z in (-3.244,-2.365,-1.015,-.254):
+    f.box('patina',x+end*.273,y,z-(lift if z<-.4 else .0),.25,.749,.137,.015)
+   f.box('freestone',x+end*.118,y,-.454-lift/2,.457,.623,.967+lift,.021)
+   if not f.lod:
+    from shopfloor import bloom
+    with f.at(x+end*.123,y,-lift,pi if s==1 else 0):
+     f.box('patina',0,-.317,-.563,.362,.06,.444,.012)
+     bloom(f,0,-.345,-.743,.334,.361)
+  # A broad return closes the triangular void at the heel of each hip.
+  for s in (-1,1):
+   xx=end*(w/2-.023);yy=s*2.295
+   f.box('oak',xx,yy,.068,.26,.255,.171,.012)
+   f.turn('smoked',xx,yy,[(.055,.142),(.122,.158),(.151,.144),(.211,.113),(.248,.061)],12)
+   f.turn('iron',xx,yy,[(.064,.147),(.085,.156),(.102,.155)],12)
+ # Deep scrolled ends land on the continuous member over the spandrels.
+ for side in (-1,1):
+  with f.at(a=pi if side==1 else 0):
+   f.box('oak',0,-1.567,.032,w-.433,.21,.219,.017)
+   f.box('drift',0,-2.253,-.082,w-.13,.181,.1,.011)
+   if not f.lod:
+    for i in range(int(w/.53)):
+     x=-w/2+.26+i*.53
+     # Scarfed drops finish the common hip roof's 530 mm-spaced rafter tails.
+     with f.at(x,0,0,a=-pi/2):
+      f.slab('drift',[(1.95,-.043),(2.117,-.128),(2.187,-.215),(2.337,-.215),(2.398,-.183),(2.398,-.05),(2.213,-.021)],0,.153)
+      f.box('oak',2.321,0,-.184,.171,.165,.094,.012)
+      f.beam('iron',(2.377,0,-.168),(2.417,0,-.168),.044,rounds=7)
 
 def watchguard(f):
- # Set the sill clear of the plinths and tenon the handrail into both shafts.
- f.box('freestone',0,0,.094,2.474,.41,.188,.015)
- f.box('ivory',0,0,.966,2.766,.382,.162,.016)
+ B=f.box
+ B('patina',0,0,.074,2.535,.417,.148,.015)
+ B('freestone',0,0,.945,2.635,.379,.172,.018)
+ B('patina',0,0,1.029,2.602,.407,.043,.01)
  for i in range(6):
-  f.turn('freestone',(i-2.5)*.405,0,[(.181,.113),(.28,.106),(.487,.068),(.715,.121),(.815,.095),(.892,.105)],8)
+  x=(i-2.5)*.405
+  B('freestone',x,0,.204,.294,.306,.156,.015)
+  f.turn('freestone',x,0,[(.269,.124),(.299,.13),(.323,.098),(.393,.125),(.474,.138),(.534,.131),(.722,.067),(.766,.081),(.79,.113),(.832,.118)],8)
+  B('patina',x,0,.847,.24,.242,.083,.008)
  f.hit(0,0,.51,2.736,.34,1.02)
 
 def watchseat(f):
- # The curtain's raised merlons are buried in the levelling courses.
- b=f.box
- b('oldstone',0,0,-2.782,3.2,2.66,5.538,.019,True)
- for z,h,d in [(-4.76,.23,2.84),(-1.478,.19,2.867),(-.601,.184,3.146),(-.371,.264,3.338)]:
-  b('patina',0,0,z,3.2,d,h,.018)
+ # The 1.416 m projecting lower merlon copings are enclosed by the
+ # levelling courses. The upper deck changes bond at each curb.
+ B=f.box
+ B('ashlar',0,-.067,-2.782,3.2,2.791,5.538,.019)
+ f.hit(0,0,-2.782,3.2,2.66,5.538)
+ for z,h,d in [(-4.76,.23,3.037),(-1.478,.19,3.068),(-.601,.184,3.32),(-.371,.264,3.338)]:
+  B('patina',0,0,z,3.2,d,h,.018)
  for s in (-1,1):
-  b('freestone',0,s*1.343,-2.997,.54,.351,4.128,.016)
-  b('patina',0,s*1.354,-4.938,.736,.394,.216,.017)
-  b('freestone',0,s*1.36,-5.109,.426,.32,.154,.014)
-  b('patina',0,s*1.358,-1.426,.683,.422,.242,.019)
+  B('patina',0,s*1.391,-2.997,.445,.221,4.128,.021)
+  for i in range(7):
+   B('freestone' if i%3 else 'patina',0,s*1.395,-4.578+i*.479,.468,.26,.471,.019)
+  B('patina',0,s*1.406,-4.938,.647,.252,.216,.017)
+  B('freestone',0,s*1.374,-5.109,.426,.258,.154,.014)
+  B('patina',0,s*1.405,-1.426,.683,.264,.242,.019)
   for i in (-1,0,1):
-   x=i*1.088
-   b('freestone',x,s*1.448,-.897,.375,.477,.536,.024)
-   b('patina',x,s*1.491,-1.189,.254,.382,.23,.022)
- b('freestone',0,0,-.125,3.2,3.486,.25,.013,True)
+   with f.at(i*1.071,0,0,pi if s==1 else 0):
+    # Grow the ogee out from the face to receive the projecting coping.
+    rings=[]
+    for z,w,d in [(-1.327,.127,1.526),(-1.221,.149,1.564),(-1.134,.145,1.608),(-.998,.156,1.712),(-.927,.162,1.739),(-.816,.157,1.742),(-.75,.192,1.766)]:
+     rings.append([(-w,-d+.027,z),(-w+.029,-d,z),(w-.029,-d,z),(w,-d+.027,z),(w,-1.23,z),(-w,-1.23,z)])
+    f.loft('freestone',rings,(.189,.455))
+    B('patina',0,-1.554,-.741,.411,.45,.129,.018)
+    B('patina',0,-1.431,-1.292,.311,.348,.12,.011)
+ B('patina',0,0,-.159,3.2,3.486,.182,.013)
+ f.hit(0,0,-.125,3.2,3.486,.25)
+ for j in range(5):
+  a=-1.6
+  for b in ([.0,1.6] if j%2 else [-.685,.667,1.6]):
+   B('freestone' if j!=2 else 'worn',(a+b)*.5,(j-2)*.697,-.043,b-a-.004,.694,.086,.009)
+   a=b
 
 def guard(f,a,b,z,h=1.03):
  x,y=a;u,v=b;L=hypot(u-x,v-y)
@@ -74,7 +142,11 @@ def guard(f,a,b,z,h=1.03):
   f.hit(L/2,0,h/2,L,.121,h)
 
 def descent(f):
- # Datum at tower level. Leave the existing merlons intact beneath the crossing.
+ # Return the levelling bed over the 410 mm clearance between the wall end
+ # and the bastion. Stop below the landing and retain the full tower path.
+ f.box('ashlar',0,.42,-1.416,2.823,.856,5.068,.022)
+ for z,d in ((-3.461,2.991),(-.178,2.972),(.699,3.163),(.929,3.215)):
+  f.box('patina',0,.42,z,d,.857,.187,.018)
  f.box('freestone',0,.686,1.197,2.449,1.393,.207,.014,True)
  f.box('oldstone',0,1.661,.535,2.365,.827,1.092,.018)
  for j in range(7):
@@ -162,7 +234,7 @@ def lower_stair(f):
  b('ivory',-1.188,-1.572,h+.493,.318,.305,1.128,.016)
 
 def register(lib):
- lib.update(QuayRespond=lambda f:order(f,2.687),WatchGuard=watchguard,WatchWalk=watchseat,WatchRoof=partial(framed_hip,count=5),
+ lib.update(QuayRespond=gallery_order,WatchGuard=watchguard,WatchWalk=watchseat,WatchRoof=partial(framed_hip,count=5),
             TowerStep=descent,WatchFlight=flight,WatchFoot=partial(flight,first=True),WatchTurn=partial(flight,last=True),
             QuayFlight=lower_stair,QuayLip=lambda f:f.box('damp',0,0,-.089,3.2,.646,.178,.012,True),
             QuayReturn=lambda f:guard(f,(0,0),(2.526,0),0))

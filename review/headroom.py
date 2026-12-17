@@ -35,6 +35,8 @@ def route_segments(site,city):
    yield from lines('gallery',home['name']+' '+str(j+1),points)
  for kind,routes in [('road',site['roads']),('walk',load('survey/walks.json')),('arena',load('survey/arena.json')['walks'])]:
   for name,points in routes.items():yield from lines(kind,name,points,True)
+ from southwatch import world_routes
+ for name,points in world_routes(city['layout']):yield from lines('south watch',name,points)
  if any(k=='WatchFoot' for k,*_ in city['layout']):
   from watchwalk import routes as harbour_paths
   for name,points in harbour_paths().items():yield from lines('watchwalk',name,points)
@@ -53,7 +55,7 @@ def route_segments(site,city):
     X,Y,Z,A=b['door']
     yield from lines('deck',b['name'],[b['boarding'],[X+1.01*math.sin(A),Y-1.01*math.cos(A),Z]])
  for k,x,y,z,a,g,*_ in city['layout']:
-  if k=='WatchDrum':yield from lines('gate',g,[[x,y-6,z],[x,y,z]],True)
+  if k=='WatchDrum':yield from lines('gate',g,[[x+6*math.sin(a),y-6*math.cos(a),z],[x,y,z]],True)
   if k=='Hatch' and g!='Giovesse':
    for b in fleet:
     if g==b['name'] and 'boarding' in b:

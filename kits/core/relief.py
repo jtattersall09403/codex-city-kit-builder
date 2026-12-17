@@ -7,7 +7,7 @@ from collections import defaultdict
 # Displacement amplitudes in millimetres. A material without a family fails at source.
 families={
  'wood':('oak','cedar','drift','endgrain','shadow'),
- 'stone':('patina','freestone','splash','basalt','ivory','oldstone','flags','damp','ashlar','brick','worn','earth','wash','setts','silt'),
+ 'stone':('patina','freestone','splash','basalt','ivory','oldstone','flags','damp','ashlar','brick','worn','wet','earth','wash','setts','silt'),
  'hearth':('clay','umber','ochre','plaster','fired','smoked'),
  'forged':('bronze','iron'),
  'glass':('glaze','quarry','amber'),
@@ -52,11 +52,17 @@ def density(key,kind,detail):
  # authoring master for a full hand-distance trial at uniform sampling.
  return .034,dict(wood=.144,stone=.209,hearth=.177,forged=.096,
                   fibre=.142,glass=.175)[kind]
-def form(key,level,mesh,detail='site',*,origin=None,meta=None):
+def form(key,level,mesh,detail='site',*,origin=None,meta=None,seal=False):
  if key in ('Land','Water','Datum'):return
  from tooling import profiles,identify,smooth,displace
  import os
  close=key.startswith(('Mark','ReedSign','GuildBoard','Medallion','WallLamp'))
+ # Restrict alignment to the validated interior assembly recipe. Keep
+ # driftwood, other detail levels and ordinary exterior calls independent.
+ seal=(seal and not level and detail=='site' and 'endgrain' in mesh
+       and 'drift' not in mesh and ('oak' in mesh or 'cedar' in mesh)
+       and density(key,'wood',detail)==(.243,.43))
+ source={}
  for mat,v in mesh.items():
   if not len(v):continue
   kind=lookup[mat]
@@ -65,7 +71,7 @@ def form(key,level,mesh,detail='site',*,origin=None,meta=None):
    # On turned timber a shallow change in facet normal is a continuous
    # face, not another arris. Price smooth and hard rails independently.
    angle=2.56
-   if mat in ('oak','cedar','drift') and pitch>.036:
+   if (mat in ('oak','cedar','drift') or (seal and mat=='endgrain')) and pitch>.036:
     pitch,span=(.107,.43) if mat=='drift' else (.052,.171)
     angle=28.
    v=mesh[mat]=profiles(v,pitch,span,angle=angle,ribbons=pitch<=.036)
@@ -74,6 +80,7 @@ def form(key,level,mesh,detail='site',*,origin=None,meta=None):
   before=pos.astype(float)
   # Repeated positions must share displacement, even across UV seams.
   unique,ids=identify(before.reshape(-1,3))
+  if seal and mat=='endgrain':source[mat]=v[:,:3].copy()
   offset=warp(unique,seed,kind)
   if not level and mat in ('oak','cedar','drift'):
    from worked import plane_strokes
@@ -100,3 +107,9 @@ def form(key,level,mesh,detail='site',*,origin=None,meta=None):
   if close and kind=='forged':d*=2.18
   displace(v,d,ids)
   smooth(v,52 if kind in ('wood','forged') else 44,ids)
+  if seal and mat in ('oak','cedar'):
+   from seat import capture
+   source[mat]=capture(unique,ids,v)
+ if seal:
+  from seat import reseat
+  reseat(mesh,source)

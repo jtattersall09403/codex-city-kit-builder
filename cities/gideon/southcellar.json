@@ -1,0 +1,28 @@
+{
+ "place":"imperial-ruin-m25-m85", "quest":"6. The Glass Eye", "name":"South Watch",
+ "shell":"WatchCellar", "exterior":"Watch", "slot":"Watch/trap.1",
+ "datum":"Metres. Hatch relative to the upper landing. West is toward the tower. Closed hatch remains a separate load reference. Story coordinates from the South Watch tower and survey of the buried saddle.",
+ "tower":[139.21875,-171.5647,7.16], "hatch":[162.21875,-171.5647,5.58,0],
+ "shaft":4.20, "risers":6, "rise":0.17, "going":0.324, "returnWidth":2.48,
+ "bays":[
+  {"part":"WatchLanding","kind":"landing","station":0},
+  {"part":"WatchDescent","kind":"descent","station":1,"bypass":"mouth"},
+  {"part":"WatchCrossing","kind":"crossing","station":2,"bypass":"run"},
+  {"part":"WatchToll","kind":"post","station":3,"bypass":"run"},
+  {"part":"WatchStrongroom","kind":"cache","station":4,"bypass":"outlet"}
+ ],
+ "questSpace":{
+  "lock":"Apprentice", "activation":"Pick or unlock with the key on the smugglers' boss in the outside upper room.",
+  "contents":["silver necklace used as the glass eye's old setting","Collector's note"],
+  "gamePlacement":"Use a persistent game chest. Reserve the lid swing, player access, companion and hostile positions. No quest item, lock, marker NPC, hinged grille or game container is part of the shell."
+ },
+ "views":{
+  "Hall":[[-1.381,0.204,1.624],[-6.553,-0.236,0.126],18.5],
+  "Hatch":[[-2.012,-1.725,1.529],[0.121,0.317,2.361],19],
+  "Ladder":[[1.455,1.423,1.473],[-7.224,0.533,0.566],19],
+  "Piers":[[-9.224,0.919,0.601],[-16.112,-0.584,0.682],18.5],
+  "Bypass":[[-8.212,-3.729,0.535],[-13.863,-4.152,0.247],23],
+  "Cache":[[-20.142,1.362,0.605],[-23.851,-0.033,0.336],18],
+  "Niche":[[-21.631,1.146,0.553],[-21.27,-2.446,0.502],27]
+ }
+}

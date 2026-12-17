@@ -11,7 +11,7 @@ from pathlib import Path
 import subprocess,tempfile
 import numpy as np
 
-OPAQUE=frozenset('ashlar basalt brick bronze cedar clay damp drift earth endgrain fired flags freestone iron oak ochre oldstone patina plaster setts smoked splash umber wash worn'.split())
+OPAQUE=frozenset('ashlar basalt brick bronze cedar clay damp drift earth endgrain fired flags freestone iron oak ochre oldstone patina plaster setts smoked splash umber wash wet worn'.split())
 
 @lru_cache(None)
 def kernel():

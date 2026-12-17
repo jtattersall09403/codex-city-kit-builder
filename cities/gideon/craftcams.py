@@ -22,8 +22,20 @@ p.write_text(json.dumps(v,indent=1))
 v.update(LookDown=[[2.757,-16.46,12.956],[-3.32,-26,6.882],27],Pivot=[[-5.1,-32.735,7.01],[-4,-27,6.823],22],Crown=[[3.436,-23.987,12.467],[-14.493,-17.347,10.4],23])
 p.write_text(json.dumps(v,indent=1))
 for h in json.load(open('survey/district.json'))['homes']:
- if not h.get('galleries'):continue
+ n=h['name'].replace(' ','')
+ if not h.get('galleries'):
+  # Rebind historical gallery close-ups to the present ground threshold.
+  # Keep the original camera offset and historical evidence separate.
+  if 'Threshold'+n not in v or not h.get('doors'):continue
+  x,y,z,a=h['doors'][0]
+  v.pop('Gallery'+n,None)
+  def entry(u,d,b):return [x+d*sin(a)+u*cos(a),y-d*cos(a)+u*sin(a),z+b]
+  v['Threshold'+n]=[entry(-.71,1.31,1.667),entry(.243,0,1.19),23]
+  v['Facade'+n]=[entry(1.722,5.86,1.67),entry(0,0,2.2),34]
+  v['Street'+n]=[entry(0,6.842,1.67),entry(0,.3,2.6),17]
+  continue
  x,y,z,a=h['galleries'][0]
+ v.pop('Facade'+n,None)
  def near(u,d,b):return [x+d*sin(a)+u*cos(a),y-d*cos(a)+u*sin(a),z+b]
  n=h['name'].replace(' ','')
  v['Gallery'+n]=[near(1.722,5.86,-1.23),near(0,0,.23),34]
@@ -171,4 +183,7 @@ v.update({
  ]
 }
 )
+p.write_text(json.dumps(v,indent=1))
+
+v.update({'WatchwalkWalk': [[-80.31, -15.177, 19.27], [-80.51, -7.52, 19.566], 23], 'WatchwalkEstuary': [[-112.31, -15.7, 1.95], [-80, -8.5, 17.39], 56], 'WatchwalkStudy': [[-87.53, -22.48, 20.663], [-80.947, -11.777, 19.413], 29], 'WatchwalkRoof': [[-85.86, -19.879, 24.44], [-80.823, -14, 21.408], 36], 'WatchwalkOrders': [[-85.273, -15.762, 19.88], [-81.29, -13.17, 19.469], 35], 'WatchwalkTurn': [[-79.642, -20.344, 17.958], [-80.105, -15.38, 19.308], 23]})
 p.write_text(json.dumps(v,indent=1))

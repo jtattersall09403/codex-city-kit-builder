@@ -25,6 +25,10 @@ def run(recipe,params):
  if recipe in ('hut','house'):assert codes['Leaf']==1 and codes['Casement']==len(params.get('balcony',[]))
  if recipe in ['berth','slip','landing']:assert codes['Painter']==2
  if recipe=='house':assert codes['Plinth']==int(np.prod(params['bays']))
+ if recipe=='south-watch':
+  assert codes['WatchApron']==codes['WatchDrum']==1
+  assert codes['DeltaTip']+codes['DeltaPier']==(params.get('bays',2) if params.get('shore',True) else 0)
+  assert codes['DeltaCellar']==codes['Hatch']==int(params.get('cache',True))
  if recipe=='watchwalk':
   n=params.get('count',5)
   assert codes['WatchWalk']==n and codes['WatchGuard']==2*n-1
@@ -67,6 +71,10 @@ run('house',dict(bays=[3,2],raised=True,shop={'waste':True}))
 run('gate',dict(left=1,right=2,roof=False))
 for k in ['forecourt','portico','council','watercourt','pit','shelter','lookout']:run(k,{})
 for count in range(2,13):run('portico',dict(count=count))
+run('south-watch',{})
+run('south-watch',dict(shore=False,cache=False))
+run('south-watch',dict(bays=1,start=9,depth=1.23,distance=25))
+run('south-watch',dict(bays=8,start=23,cache=False))
 run('watchwalk',{})
 run('watchwalk',dict(count=3,stair=2,standards=False))
 run('watchwalk',dict(count=8,stair=6,defences=False,ivy=False))

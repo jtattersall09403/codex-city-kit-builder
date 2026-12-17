@@ -49,22 +49,7 @@ def stair_frame(f):
  f.box('splash',0,-1.65,-.105,3.234,.324,.253,.018)
  f.box('splash',0,1.755,1.338,3.267,.488,.304,.018)
 
-def sheave(f):
- # Anchor the two stays through the cheeks and pick up the line at the heel.
- for s in (-1,1):
-  f.beam('iron',(s*.125,.095,5.528),(s*.294,.095,5.528),.117,rounds=8)
-  f.beam('bronze',(s*.229,-3.397,5.8),(s*.322,-3.397,5.8),.134,rounds=8)
-  f.box('iron',s*.579,.809,.608,.213,.266,.109,.009)
-  for v in (-3.29,-3.53):
-   f.box('iron',s*.163,v,5.776,.049,.082,.374,.012)
-  if f.lod:continue
-  # Pin ends on windlass rims
-  for i in range(10):
-   a=i*tau/10
-   v=-.044+.484*sin(a);z=1.313+.484*cos(a)
-   f.beam('bronze',(s*.741,v,z),(s*.781,v,z),.032,rounds=6)
- f.beam('iron',(-.397,.173,5.538),(.397,.173,5.538),.11,rounds=8)
-
+from cranelift import sheave
 def warp_eye(f):
  # Forged U staple through the stone. A loose alternating link lies against the pier.
  f.socket('wall',0,0,0)

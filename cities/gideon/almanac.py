@@ -88,6 +88,7 @@ def make():
  CREATE TABLE segment(route REFERENCES host,step,ax,ay,az,bx,by,bz,length,grade,PRIMARY KEY(route,step));
  CREATE TABLE destination(name TEXT,mode TEXT,origin,walkable,x,y,z,error,metres,path_json,PRIMARY KEY(name,mode));
  CREATE TABLE corridor(name,mode,continuous,worst_offset,details_json,PRIMARY KEY(name,mode));
+ CREATE TABLE paving(space REFERENCES host,placement REFERENCES placement,layer,hits,low,high,x,y,z,arrival,PRIMARY KEY(space,placement,layer));
  CREATE TABLE candidate(host REFERENCES host,purpose,basis,x,y,z,yaw,status);
  CREATE TABLE subject(id TEXT PRIMARY KEY,name,kind,x,y,z,approved);
  CREATE TABLE membership(subject REFERENCES subject,placement REFERENCES placement,PRIMARY KEY(subject,placement));
@@ -130,7 +131,13 @@ def make():
  numbered={i+(i>=42):h['name'] for i,h in enumerate(homes)}
  for a,b in set(map(tuple,blocks['links'])):
   if not any(w['ends']==[a,b] for w in blocks['wings']):put('joinery',ids[numbered[a]],ids[numbered[b]],'party wall','direct')
+ layers=load('survey/zone-surfaces')
+ if layers['revision']!=revision:raise ValueError('Rebuild named paving survey before indexing')
+ surfaces={v['name']:v for v in layers['zones']}
  for z in load('survey/spaces')['zones']:
+  z['surface']=surfaces[z['name']]
+  z['authoredCentre']=z['centre']
+  z['centre']=z['surface']['arrival']
   key=host('Ground '+z['name'],'space',z['centre'],z)
   suggest(key,'scene survey',z['purpose'],z['centre'])
  for typ,lines in [('road',site['roads']),('boardwalk',load('survey/walks'))]:
@@ -175,7 +182,7 @@ def make():
    sig='DOOR'
    put('interaction',slot,'gideon/'+ident(slot),key,sig,role,owner,None,None,None,'unallocated')
    if sig=='DOOR' and k!='Casement':
-    mode='dungeon' if g=='Giovesse' else 'undercroft' if g=='West arena yard' else 'ship' if owner.startswith('vessel/') else 'building'
+    mode='dungeon' if g=='Giovesse' else 'undercroft' if g in ('West arena yard','Watch') else 'ship' if owner.startswith('vessel/') else 'building'
     put('interior','reservation/'+slot,owner,slot,mode,None,'reserved connection only')
  if Path('Review/services.json').exists():
   report=load('Review/services')
@@ -191,6 +198,12 @@ def make():
   for idx in set(r['placements']):put('membership',key,positions[idx])
   for t in item['views']:put('inspection',key,t['view'],t['status'],t['renders'],t['inspections'],t['retests'],t['grid'],dump(t['issues']),t['findings'],dump(views[t['view']]))
  for r in csv.DictReader(open('Review/views-cost.csv')):put('cost',r['view'],*[int(r[k]) for k in ['nearTris','nearShapes','distantSourceTris','distantSourceShapes']])
+ for name,zone in surfaces.items():
+  for layer in ('top','foundations'):
+   for measure in zone[layer]:
+    i=measure['placement']
+    if city['layout'][i][0]!=measure['key']:raise ValueError(('Wrong pavement owner',name,i))
+    put('paving',ids['Ground '+name],positions[i],layer,measure['hits'],measure['low'],measure['high'],*measure['nearest'],int(layer=='top' and i==zone['arrivalPlacement']))
  import interiors,reservations
  interiors.index(db)
  index_daylight(db)

@@ -82,20 +82,72 @@ def order(f,h=3.4,m='ivory'):
  if not f.lod:
   for i in range(12):
    with f.at(a=i*tau/12):f.beam(m,(0,-.245,.57),(0,-.196,z-.148),.032,rounds=5)
+def gallery_order(f):
+ # The handrail returns against the dado, below the torus of the shaft.
+ # A deep weathered foot takes the start of every sweep.
+ B=f.box
+ B('patina',0,0,.114,.74,.74,.228,.021,True)
+ B('freestone',0,0,.558,.609,.609,.687,.018,True)
+ B('patina',0,0,.886,.647,.647,.087,.011)
+ B('freestone',0,0,.982,.719,.719,.142,.017,True)
+ f.turn('freestone',0,0,[(1.026,.307),(1.082,.304),(1.103,.261),(1.119,.28),(1.157,.279),(1.183,.241),
+      (1.315,.237),(1.928,.203),(1.94,.224),(1.975,.235),(1.994,.209),(2.044,.212),
+      (2.146,.235),(2.278,.291),(2.335,.307),(2.376,.311)],16)
+ f.hit(0,0,1.72,.487,.487,1.421)
+ B('ivory',0,0,2.376,.653,.653,.096,.013)
+ B('patina',0,0,2.445,.743,.743,.094,.016)
+ if f.lod:return
+ # Alternate long and short marsh-leaf tongues. The ribs open into the
+ # necking below the abacus, turning out over the hollow of the bell.
+ for j in range(12):
+  with f.at(a=j*tau/12):
+   short=(j%3)==1
+   levels=[(2.002,.199,.022,.023),(2.085,.214,.042,.032),(2.158,.237,.053,.045),
+           (2.233,.265,.063,.049),(2.284,.28,.042,.074),(2.254,.315,.006,.052)]
+   strips=[]
+   for z,r,w,h in levels:
+    if short:z=2+(z-2)*.782;r=.2+(r-.2)*.75
+    strips.append([(a*w,-r-h*b,z) for a,b in [(-1,0),(-.74,.65),(-.34,.34),(0,1),(.34,.34),(.74,.65),(1,0)]])
+   for lo,hi in zip(strips,strips[1:]):
+    for i in range(6):f.face('freestone',[lo[i],lo[i+1],hi[i+1],hi[i]])
+   f.face('freestone',strips[-1][::-1])
+ # Closed volute eyes on the four projecting shoulders.
+ for j in range(4):
+  with f.at(a=(j+.5)*pi/2):
+   f.beam('patina',(0,-.253,2.19),(0,-.364,2.344),.126,.141,.012)
+   with f.at(0,-.358,2.281,axes=np.array([[0,0,1],[1,0,0],[0,1,0]])):
+    f.turn('freestone',0,0,[(-.091,.035),(-.081,.043),(-.076,.069),(-.059,.078),(.059,.078),(.076,.069),(.081,.043),(.091,.035)],10)
+
 def loggia(f):
- # Bed the arch on the abacus. Recess the spandrels behind its outer ring.
- order(f,2.687)
- for s in (-1,1):
-  for i in range(6):
-   def pt(v):
-    a=v*pi/12
-    return 1.6+s*1.60*cos(a),2.676+.774*sin(a)
-   x,z=pt(i);u,v=pt(i+1)
-   if z>=3.339:break
-   if v>3.339:u=x+(u-x)*(3.339-z)/(v-z);v=3.339
-   f.slab('ivory',[(x,z),(x,3.354),(u,3.354),(u,v)][::s],0,.348)
- f.arch('freestone',1.6,0,2.676,1.333,.258,.486,15,.532)
- f.box('ivory',1.6,0,3.418,3.2,.615,.211,.014)
+ # Self-supporting exposed ring. Bond the brick spandrel to a recessed
+ # continuous mortar bed so no daylight escapes between the voussoirs.
+ from shopfloor import bloom
+ gallery_order(f)
+ z=2.48;rise=.549;r=1.333;t=.256
+ for side in [-1,1]:
+  for i in range(12):
+   def pt(j):
+    a=pi*j/24
+    return 1.6+side*(r+t-.014)*cos(a),z+(rise+t-.018)*sin(a)
+   x,u=pt(i);y,v=pt(i+1)
+   if not i:x=1.6+side*1.6
+   f.slab('brick',[(x,u),(x,3.437),(y,3.437),(y,v)][::side],0,.399)
+  if not f.lod:
+   for j in range(12):
+    def cut(i,w):return 1.6+side*(r+w)*cos(i*pi/24),z+(rise+w)*sin(i*pi/24)
+    f.slab('patina',[cut(j,.007),cut(j,.242),cut(j+1,.242),cut(j+1,.007)][::side],0,.414)
+ f.arch('freestone',1.6,0,z,r,t,.523,15,rise)
+ f.box('brick',1.6,0,3.469,3.2,.414,.139,.009)
+ # Project the key beyond the arch face. Raised palms are visible on both
+ # sides, including the walker's side in the shade of the gallery.
+ f.slab('patina',[(1.48,3.002),(1.72,3.002),(1.795,3.364),(1.405,3.364)],0,.622)
+ for j in (0,pi):
+  with f.at(1.6,0,0,j):bloom(f,0,-.307,3.04,.285,.279,'freestone')
+ # Dressed beds for wall lamp backplates, centred on the supporting shafts.
+ for side in [-1,1]:
+  f.box('brick',0,side*.226,2.938,.284,.124,.943,.01)
+  f.box('patina',0,side*.246,2.566,.38,.132,.165,.017)
+
 def rail(f):
  B=f.box
  B('freestone',0,0,.094,3.2,.41,.188,.015)

@@ -3,6 +3,10 @@ from fabric import *
 def casement(f):
  B=f.box
  f.hit(0,.046,1.14,1.482,.09,2.28)
+ # The right leaf carries a rebated meeting stile. Its rear lip covers
+ # the daylight line between the pair without moving the pivot or pulls.
+ B('oak',.005,.092,1.139,.066,.023,2.278,.004)
+ B('oak',.002,.108,1.139,.027,.014,2.264,.003)
  for s in (-1,1):
   x=.37*s
   B('oak',x,.041,.433,.738,.089,.866,.006)

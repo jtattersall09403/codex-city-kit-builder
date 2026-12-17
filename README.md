@@ -28,6 +28,8 @@ python tools/inspect_city.py --sql "SELECT brief,slot,shell,status FROM interior
 
 The [survey guide](docs/survey.md) explains the JSON, coordinates, parts, services, access points, reserved equipment and review history. The single northern approach follows Castle Road to the Giovesse hamlet and castle stair. The castle anchor is 21 m east and 45.38 m north of its original design point. The underground Ruction Ring has its own west yard entrance and descent beneath the public arena.
 
+See [South Watch](docs/south-watch.md) for the separate smugglers’ landing, open lookout and hidden underground destination.
+
 ## Try the three-house example
 
 Use CPython 3.12 and Bash. The assembly example uses NumPy and Shapely and needs no game files. It returns the actual placement counts without generating maps or modifying a mod checkout.

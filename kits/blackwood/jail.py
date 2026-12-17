@@ -154,7 +154,10 @@ def stair(f):
  step=H/18
  def tread(x,y,w,d,z):
   B('oldstone',x,y,z*.5-.027,w+.006,d+.006,z-.036)
-  B('oak',x,y,z-.023,w+.013,d+.012,.049,.007)
+  # Project a full tread nose beyond the stone riser. The upper run
+  # faces south and the short lower flight faces east.
+  run=1 if d<.5 else -1 if w<.5 else 0
+  B('oak',x+.009*(run<0),y-.009*(run>0),z-.023,w+.013+.018*(run<0),d+.012+.018*(run>0),.049,.007)
   f.hit(x,y,z*.5,w+.003,d+.003,z)
  for i in range(4):tread(-1.64-(i+.5)*.26,-2.069,.26,1.385,step*(i+1))
  tread(X,-2.083,1.779,1.388,step*5)

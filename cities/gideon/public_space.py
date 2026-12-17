@@ -111,7 +111,7 @@ def finalise(scene,rect,sample,roads,width):
    key,x,y,z,a,group,sx,sy,sz=scene[slot]
    dx,dy=around(0,(-2.203 if key=='WallFont' else -1.41)*sy,a)
    front=sh.Point(x+dx,y+dy)
-   if pg.distance(front)>.436 or not pg.union(streets).buffer(-.436).covers(front) or any(front.distance(q)<.436 for _,q in fixtures):continue
+   if pg.distance(front)>.436 or not sh.union(pg,streets,grid_size=.0001).buffer(-.436).covers(front) or any(front.distance(q)<.436 for _,q in fixtures):continue
    pt=front
    zone['facingSlot']=slot
    zone['arrivalOnStreet']=not pg.covers(pt)

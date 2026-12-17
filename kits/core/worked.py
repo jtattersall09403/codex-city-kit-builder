@@ -352,3 +352,34 @@ def plane_strokes(rows, ids, repeat, material):
  # triangle corners must not open a split in a formerly solid member.
  count=np.bincount(ids)
  return np.column_stack([np.bincount(ids,weights=n*cut)/count for n in rows[:,3:6].T])
+
+def handrail(f,x0,z0,x1,z1,y,m='oak'):
+ """One continuous ploughed moulding, centred over the stair spindles.
+ Set out the vertical section at the post faces so both plumb end cuts
+ remain seated even on steep flights. Measurements in metres.
+ """
+ if x1<x0:x0,x1,z0,z1=x1,x0,z1,z0
+ span=math.hypot(x1-x0,z1-z0)
+ if x1-x0<.04:raise ValueError('no horizontal handrail bearing')
+ if f.lod:return f.beam(m,(x0,y,z0+.915),(x1,y,z1+.915),.11,.094)
+ # Bottom seat, eased heel, thumb cove and crowned grip. A triangular
+ # fan on an inset point avoids folding a concave section across its cove.
+ profile=[(.033,.854),(.038,.858),(.039,.868),(.037,.881),(.034,.889),
+          (.034,.894),(.037,.902),(.046,.909),(.050,.915),(.051,.923),
+          (.05,.94),(.046,.955),(.038,.964),(.028,.97),(.015,.973)]
+ profile=[(-.033,.854),*profile,(0.,.975),*[(-w,h) for w,h in reversed(profile[1:])]]
+ phase=_phase(f,x0,y,z0,(0,0))
+ shift=(phase/tau,(phase*1.793)%1)
+ n=max(2,math.ceil(span/.252))
+ rings=[]
+ for j in range(n+1):
+  t=(j+(.142*sin(phase+1.881*j) if j and j<n else 0))/n
+  x=x0+(x1-x0)*t;z=z0+(z1-z0)*t
+  swell=.00136*sin(phase+span*t*8.7)+.00077*cos(23.8*t*span-phase)
+  rings.append([(x,y+w*(1+.017*sin(1.293*phase+span*t*9.1))+swell,
+                 z+h+.0012*cos(14.3*t*span+phase+w*28.)) for w,h in profile])
+ f.loft(m,rings,shift,cap=False)
+ for ring in (rings[0][::-1],rings[-1]):
+  x=ring[0][0];zc=(z0 if x==x0 else z1)+.905
+  for a,b in zip(ring[-1:]+ring[:-1],ring):
+   f.face('endgrain',[(x,y,zc),a,b],(.5,.5),[(0,0),(a[1]-y,a[2]-zc),(b[1]-y,b[2]-zc)])

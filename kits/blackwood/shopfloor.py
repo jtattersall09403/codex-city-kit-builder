@@ -54,14 +54,14 @@ def bay(f,kind,material):
  B('oak',0,.415,3.173,3.2,.214,.22,.012)
 
 def rail(f,x0,z0,x1,z1,y,start=True,end=True):
- from worked import newel,spindle
+ from worked import newel,spindle,handrail
  # The lower shoulder clears the raked handrail and newels are shared
  # where the top flight meets a horizontal guard.
  for x,z,other in ([(x0,z0,z1)] if start else [])+([(x1,z1,z0)] if end else []):
   shoulder=z+1.002+.09*max(0.,other-z)/abs(x1-x0)
   newel(f,'oak',x,y,z-.179,shoulder,.115,bands=(z+.215,z+.721))
- for h,w,m in ((.089,.065,'oak'),(.902,.091,'oak'),(.952,.045,'cedar')):
-  f.beam(m,(x0,y,z0+h),(x1,y,z1+h),w,.099,.007)
+ f.beam('oak',(x0,y,z0+.089),(x1,y,z1+.089),.065,.099,.007)
+ handrail(f,x0,z0,x1,z1,y)
  count=ceil(abs(x1-x0)/.183)
  for t in np.arange(1,count)/count:
   x=x0+t*(x1-x0);z=z0+t*(z1-z0)
@@ -118,7 +118,7 @@ def stair(f):
  f.socket('landing',3.301,0,1.7)
  f.socket('loft',-.646,1.006,3.4,-pi/2)
 
-def deck(f,x0,x1,y0,y1,z):
+def deck(f,x0,x1,y0,y1,z,*,ceiling=False):
  B=f.box
  L=x1-x0;D=y1-y0;x=(x0+x1)/2;y=(y0+y1)/2
  B('oak',x,y,z-.09,L,D,.079)
@@ -129,7 +129,12 @@ def deck(f,x0,x1,y0,y1,z):
   if f.lod:edges=[x0,x1]
   elif L>4:edges=[x0,x0+L*(.374 if j%2 else .593),x1]
   else:edges=[x0,x1]
-  for a,b in zip(edges,edges[1:]):B('cedar',(a+b)/2,v,z-.031,b-a-.004,D/n-.004,.062,.005)
+  for a,b in zip(edges,edges[1:]):
+   if ceiling and not f.lod:
+    # No upper walk surface above the final sealed ceiling. The full
+    # backing, joists and collision remain. Preserve later finish choices.
+    f.r.random();f.r.random();continue
+   B('cedar',(a+b)/2,v,z-.031,b-a-.004,D/n-.004,.062,.005)
  n=ceil(L/.62)
  for i in range(n):B('oak',x0+(i+.5)*L/n,y,z-.198,.13,D+.021,.19,.01)
 

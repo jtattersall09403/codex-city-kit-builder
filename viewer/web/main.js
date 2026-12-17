@@ -1,3 +1,4 @@
+import {geometryManifest,createGeometryStream} from './geometry-stream.js';
 import {createTextureStream} from './texture-stream.js';
 import {createRooms} from './room-explorer.js';
 import * as T from 'three';
@@ -23,6 +24,7 @@ const sun=new T.DirectionalLight(0xffe3bd,2.03),fill=new T.HemisphereLight(0xe2e
 fill.position.set(0,0,1);scene.add(sun,fill,sun.target);sun.castShadow=true;
 const cloud=0x9cabb4;scene.background=new T.Color(cloud);scene.fog=new T.FogExp2(cloud,.00154);
 let renderer,textures,views={},model,materials={},neutral=false,display='scene',selected='Throat',queued=false,showing='',busy=true;
+let stream,cityBytes,farOnly=false;
 let exitView='South',selection='',navigation=0,loadDistrict,districtPromise;
 const rooms=createRooms({geometry,materials,schedule,go,drawer});
 const meshes={},batches=[],keys=new Set(),base=new T.Vector3();
@@ -30,7 +32,7 @@ function schedule(){if(queued||!renderer||busy)return;queued=true;requestAnimati
  renderer.render(active,camera);textures?.update(active,camera,display==='room'?rooms.model:display==='kit'?solo:district);
  $('data').textContent=(display==='kit'?'Near mesh':Math.round(camera.position.distanceTo(controls.target))+' m to focus')+'   ·   '+renderer.info.render.triangles.toLocaleString()+' submitted triangles';updateStatus();});}
 function updateStatus(){
- const status=textures?.status()||'';
+ const status=[display==='scene'&&(farOnly?'Distant preview only':stream?.status()),textures?.status()].filter(Boolean).join(' · ');
  $('stream').textContent=status;$('stream').hidden=!status;
  const table=$('surfaces');
  if(!table||!textures||$('key').hidden)return;
@@ -69,7 +71,8 @@ function selectLocation(key){
  if(location.hash.slice(1)!==key)location.hash=key;
 }
 async function go(k){
- const request=++navigation;
+ const request=++navigation;stream?.cancelKit();
+ if(k==='room'&&rooms.catalogue.size)k='room/'+rooms.catalogue.keys().next().value;
  const [mode,shell,view]=k.split('/'),record=rooms.catalogue.get(shell);
  if(mode==='room'&&record&&renderer){
   if(display==='kit')display='scene';
@@ -78,7 +81,7 @@ async function go(k){
   try{
    const result=await rooms.open(shell,view,neutral);
    if(!result||request!==navigation)return;
-   display='room';district.visible=false;solo.visible=false;
+   stream?.clear();solo.clear();display='room';district.visible=false;solo.visible=false;
    $('still').hidden=true;$('outside').hidden=false;$('outside').textContent='Return to city';$('outside').onclick=()=>go(exitView);
    if(showing!=='rooms')$('key').hidden=true;
    $('caption').textContent=record.name+' · '+result.key.replace(/([a-z])([A-Z])/g,'$1 $2');
@@ -110,7 +113,7 @@ async function go(k){
   }
   if(request!==navigation)return;
  }
- rooms.clear();display='scene';district.visible=true;solo.visible=false;
+ rooms.clear();solo.clear();display='scene';district.visible=true;solo.visible=false;
  $('busy').hidden=true;
  if(['kit','routes','rooms'].includes(showing))panel();
  cityDestinations();
@@ -135,21 +138,30 @@ $('reset').onclick=()=>display==='kit'?piece(selected):go(dest.value);
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
 $('light').onclick=()=>{neutral=!neutral;rooms.update(neutral);sun.intensity=neutral?1.07:2.03;fill.intensity=neutral?2.22:.86;scene.fog=neutral?null:new T.FogExp2(cloud,.00154);$('light').textContent=neutral?'Neutral':'Light';$('light').classList.toggle('active',neutral);schedule()};
 $('help').onclick=()=>{let t=$('key');t.hidden=!t.hidden;t.innerHTML='<small>Navigation</small><p>Drag to orbit. Right-drag or use two fingers to pan. Scroll or pinch to zoom. Double-click a surface to centre it.</p><p>Move with W A S D. Rise with E and descend with Q. Hold Shift for speed. Reset restores this view.</p><p>Light toggles neutral inspection. Kit isolates individual meshes. Rooms opens local interiors. Choose another camera below or return to the city. Studies opens the reference comparison.</p><details><summary>Surface maps</summary><p id="usage"></p><p>Loaded width / source width. Move closer for finer detail. Open a map at its original size.</p><div id="surfaces"></div></details><span id="credits">Sky · Kloofendal 48d, Poly Haven · CC0</span>';updateStatus()};
-function piece(k){
- if(!meshes[k])return;selected=k;display='kit';district.visible=false;solo.visible=true;solo.clear();
- const m=new T.Mesh(meshes[k],Object.values(materials));m.castShadow=m.receiveShadow=true;solo.add(m);
+function exists(k){return Boolean(model?.pieces[k]?.[0]?.length)}
+async function piece(k){
+ if(!exists(k)||farOnly||!district.children.length)return;
+ const request=++navigation;selected=k;display='kit';district.visible=false;solo.visible=true;solo.clear();
  const mark=k.startsWith('Mark'),board=Object.values(available.boards).includes(k);
- const paired=mark||board;
+ const paired=mark||board,parts=[k];
  $('fittings').hidden=!paired;
  if(paired){
   if(mark)$('emblem').value=k;
   if(board)$('board').value=k;
   const extra=mark?$('board').value:$('emblem').value;
-  if(meshes[extra]){
-   const other=new T.Mesh(meshes[extra],Object.values(materials));other.castShadow=other.receiveShadow=true;solo.add(other);
-  }
+  if(exists(extra))parts.push(extra);
   const name=$('emblem').value.slice(4);
   $('services').textContent=available.emblems[name]?.split(' ').join(' · ')||'Plain board';
+ }
+ if(stream){
+  $('busy').hidden=false;$('progress').textContent='Loading '+k;
+  const ready=await stream.isolate(parts);
+  if(request!==navigation||display!=='kit')return;
+  $('busy').hidden=true;
+  if(!ready){notice('Near mesh unavailable.');go(exitView);return}
+ }
+ for(const name of parts){
+  const m=new T.Mesh(meshes[name],Object.values(materials));m.castShadow=m.receiveShadow=true;solo.add(m);
  }
  const box=new T.Box3().setFromObject(solo),c=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3()),r=size.length()*1.19;
  $('caption').textContent=k;$('stats').innerHTML='<p>'+size.toArray().map(x=>x.toFixed(2)).join(' × ')+' m</p><p>'+model.layout.filter(v=>v[0]===k).length+' placements · '+model.pieces[k].hulls.length+' collision proxies</p><small>Triangles</small><p>'+['0','1'].map((l,i)=>['Near ','Far '][i]+model.pieces[k][l].reduce((a,g)=>a+g[2]/3,0).toLocaleString()).join(' &nbsp;·&nbsp; ')+'</p>';
@@ -170,13 +182,13 @@ function panel(k=''){
  if(old==='kit'&&display==='kit')go(dest.value);
  if(showing==='kit'&&model){
   drawer.innerHTML='<small>Component library</small><h2>Inspect a piece</h2><select aria-label="Piece" id="part"></select><section hidden id="fittings"><small>Board</small><select aria-label="Sign board" id="board"></select><small>Emblem</small><select aria-label="Emblem" id="emblem"></select><p id="services"></p><small>Selected part</small></section><div id="stats"></div><hr><button id="back">Return to district</button>';
-  for(const [label,key] of Object.entries(available.boards))if(meshes[key])$('board').add(new Option(label,key));
+  for(const [label,key] of Object.entries(available.boards))if(exists(key))$('board').add(new Option(label,key));
   $('emblem').add(new Option('Plain',''));
-  for(const name of Object.keys(available.emblems))if(meshes['Mark'+name])$('emblem').add(new Option(name,'Mark'+name));
+  for(const name of Object.keys(available.emblems))if(exists('Mark'+name))$('emblem').add(new Option(name,'Mark'+name));
   $('board').onchange=$('emblem').onchange=e=>{
    const k=e.target.value||$('board').value;$('part').value=k;piece(k);
   };
-  const select=$('part');for(const key of Object.keys(meshes).filter(x=>!x.startsWith("Lane")).sort())select.add(new Option(key,key));select.value=selected;select.onchange=()=>piece(select.value);$('back').onclick=()=>panel();piece(selected);
+  const select=$('part');for(const key of Object.keys(model.pieces).filter(x=>exists(x)&&!x.startsWith("Lane")).sort())select.add(new Option(key,key));select.value=selected;select.onchange=()=>piece(select.value);$('back').onclick=()=>panel();piece(selected);
  }else if(showing==='review'){
   drawer.innerHTML='<a href="inspection.html" target="_blank">Field register ↗</a><h2>Visual comparisons</h2><select id="study" aria-label="Comparison"><option value="footway">Raised footway</option><option value="finial">Balcony corner</option><option value="cloister">Cloister</option><option value="house">Town house</option><option value="terraces">Roofscape over the quay</option><option value="wharf">Working quay</option><option value="shop">Trading lane</option><option value="twin">Twin hulls</option><option value="coaster">Soulrest coaster</option><option value="gate">South gate</option><option value="court">Governor’s court</option><option value="lodge">Reed lodge</option><option value="hamlet">Giovesse hamlet</option></select><p>Generated study on the left, Blender render on the right. Select a region for a 3× crop. Each pair records one iteration.</p><a id="large" target="_blank"><img id="pair" alt="Study beside measured assembly"></a><select id="grid" aria-label="Comparison region"></select><a id="zoom" target="_blank"><img id="region" alt="Magnified region"></a>';
   if(!available.register)drawer.querySelector('a').remove();
@@ -215,27 +227,41 @@ function geometry(k,arr,level=0,source=model){
  const g=new T.BufferGeometry(),groups=source.pieces[k][level];
  if(!groups.length)return;
  const len=groups.reduce((n,a)=>n+a[2],0);
- const data=new T.InterleavedBuffer(new Float32Array(arr,groups[0][1],len*8),8);
+ const data=new T.InterleavedBuffer(arr.vertices||new Float32Array(arr,groups[0][1],len*8),8);
+ if(arr.index)g.setIndex(new T.BufferAttribute(arr.index,1));
  for(const [name,size,offset] of [['position',3,0],['normal',3,3],['uv',2,6]])g.setAttribute(name,new T.InterleavedBufferAttribute(data,size,offset));
  let i=0;for(const [mat,offset,n] of groups){g.addGroup(i,n,Object.keys(materials).indexOf(k==='Water'?'tidal':mat));i+=n}
  return g
 }
 function refresh(){
- if(display!=='scene')return;
+ if(display!=='scene'||!district.visible)return;
  camera.updateMatrixWorld();
  const f=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
  const shadow=new T.Vector3(210/405,239/405,-1);
  const reach=sun.shadow.camera.right;
- for(const {maps,objects,key} of batches){
-  let counts=[0,0];
+ const demand=new Map();
+ for(const {maps,objects,key,casts} of batches){
   for(const o of objects){
+   o.draw=-1;
    const {center,radius}=o.bound;
    const throwLength=Math.min(46,Math.max(0,center.z+radius+5));
-   const caster=maps[0].castShadow && center.distanceTo(controls.target)<reach*1.75+throwLength+radius;
+   const caster=casts && center.distanceTo(controls.target)<reach*1.75+throwLength+radius;
    if(f.planes.some(p=>p.distanceToPoint(center)<-radius-1-(caster?Math.max(0,p.normal.dot(shadow))*throwLength:0)))continue;
    const distance=center.distanceTo(camera.position)-radius;
    const far=distance>(['Ivy','Creeper','Standard'].includes(key)?82:43) && !['Land','Water','Way'].includes(key);
-   const i=far?1:0;
+   o.draw=far?1:0;
+   if(stream&&!far){
+    // Maintain all pieces lacking a distant proxy, then the nearest detail.
+    demand.set(key,Math.min(demand.get(key)??Infinity,maps[1]?distance:-Infinity));
+   }
+  }
+ }
+ if(stream)stream.select([...demand.keys()].sort((a,b)=>demand.get(a)-demand.get(b)));
+ for(const {maps,objects} of batches){
+  const counts=[0,0];
+  for(const o of objects){
+   if(o.draw<0)continue;
+   const i=o.draw===1||!maps[0]?1:0;
    if(maps[i])maps[i].setMatrixAt(counts[i]++,o.mat);
   }
   maps.forEach((m,i)=>{if(m){m.visible=counts[i]>0;m.count=counts[i];m.instanceMatrix.needsUpdate=true;m.boundingSphere=null}})
@@ -245,7 +271,8 @@ async function init(){
  renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
  renderer.setPixelRatio(Math.min(1.6,devicePixelRatio));renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;resize();
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.00015;sun.shadow.normalBias=.042;sun.shadow.autoUpdate=false;
- const [m,v]=await Promise.all([fetch('city.json').then(r=>r.json()),fetch('views.json').then(r=>r.json()),rooms.init()]);model=m;views=v;
+ const [raw,v]=await Promise.all([fetch('city.json').then(r=>r.arrayBuffer()),fetch('views.json').then(r=>r.json()),rooms.init()]);
+ const m=JSON.parse(new TextDecoder().decode(raw));cityBytes=new Uint8Array(raw);model=m;views=v;
  Object.assign(views,{Arena:[[-45,-62,22],[-43,-40,4],31],Twyllbek:[[3,-132,11],[18,-98,3],40],Lanes:[[-17,-34,4.3],[-34,-24,5],31]});
  $('progress').textContent='Setting the light';
  const response=await fetch('response.json').then(r=>r.json());
@@ -261,35 +288,80 @@ async function init(){
  textures=createTextureStream(renderer,materials,schedule,updateStatus);
  new RGBELoader().load('sky.hdr',t=>{t.mapping=T.EquirectangularReflectionMapping;scene.environment=scene.background=t;scene.environmentIntensity=.31;scene.backgroundIntensity=.63;scene.backgroundRotation.x=scene.environmentRotation.x=Math.PI/2;schedule()});
  loadDistrict=async()=>{
- const [buf,far]=await Promise.all(['city0.bin','city1.bin'].map(async path=>{
+ async function binary(path){
   const response=await fetch(path);
   if(!response.ok)throw new Error(path);
   return response.arrayBuffer();
- }));
+ }
+ const [index,far]=await Promise.all([
+  geometryManifest(m,cityBytes).catch(error=>{console.warn(error);return null}),
+  binary('city1.bin')
+ ]);
+ const nearSize=Object.values(m.pieces).reduce((n,item)=>item[0].reduce((a,g)=>a+g[2]*32,n),0);
+ // Older small surveys use the original raw stream. Never silently download
+ // a gigabyte of geometry if a large survey lacks its matching web pack.
+ farOnly=!index&&nearSize>=1e9;
+ const buf=index||farOnly?null:await binary('city0.bin');
+ if(farOnly){$('kit').hidden=true;notice('Near meshes need a matching web pack. Showing distant detail.')}
+ const library=new Map(),groups=new Map();
+ for(const row of m.layout){
+  const k=row[0];
+  if(!groups.has(k))groups.set(k,[]);
+  groups.get(k).push(row);
+ }
+ function instance(key,g,count){
+  const mesh=new T.InstancedMesh(g,Object.values(materials),count);
+  mesh.name=key;mesh.castShadow=!['Water','Land','Way'].includes(key);mesh.receiveShadow=true;
+  mesh.visible=false;mesh.frustumCulled=false;district.add(mesh);
+  return mesh;
+ }
  for(const k of Object.keys(m.pieces)){
-  const geom=geometry(k,buf);if(!geom)continue;meshes[k]=geom;
-  let refs=m.layout.filter(a=>a[0]===k);if(!refs.length)continue;
-  const maps=[geom,geometry(k,far,1)].map(g=>{
-    if(!g)return null;
-    let mesh=new T.InstancedMesh(g,Object.values(materials),refs.length);mesh.name=k;
-    mesh.castShadow=!['Water','Land','Way'].includes(k);mesh.receiveShadow=true;
-    mesh.frustumCulled=false;district.add(mesh);return mesh
-  });
-  geom.computeBoundingSphere();
-  if(maps[1]){
-   maps[1].geometry.computeBoundingSphere();
-   geom.boundingSphere.union(maps[1].geometry.boundingSphere);
+  if(!exists(k))continue;
+  const geom=buf?geometry(k,buf):null;
+  if(geom)meshes[k]=geom;
+  const refs=groups.get(k);if(!refs?.length)continue;
+  const proxy=geometry(k,far,1);
+  if(!geom&&!proxy&&!index)continue;
+  const maps=[geom,proxy].map(g=>g?instance(k,g,refs.length):null);
+  let sphere;
+  if(index){
+   const b=index[k].bounds;
+   sphere=new T.Box3(new T.Vector3().fromArray(b),new T.Vector3().fromArray(b,3)).getBoundingSphere(new T.Sphere());
+  }else{
+   const full=geom||proxy;full.computeBoundingSphere();sphere=full.boundingSphere.clone();
+  }
+  if(proxy){
+   proxy.computeBoundingSphere();sphere.union(proxy.boundingSphere);
   }
   const objects=refs.map(([key,x,y,z,a,group,sx,sy,sz])=>{
-    const mat=new T.Matrix4().makeRotationZ(a).scale(new T.Vector3(sx,sy,sz)).setPosition(x,y,z);
-    return {mat,bound:geom.boundingSphere.clone().applyMatrix4(mat)}
+   const mat=new T.Matrix4().makeRotationZ(a).scale(new T.Vector3(sx,sy,sz)).setPosition(x,y,z);
+   return {mat,bound:sphere.clone().applyMatrix4(mat)}
   });
-  batches.push({maps,objects,key:k})
+  const batch={maps,objects,key:k,casts:!['Water','Land','Way'].includes(k)};
+  batches.push(batch);library.set(k,batch);
  }
+ if(index)stream=createGeometryStream(index,{
+  attach(key,data){
+   const g=geometry(key,data),batch=library.get(key);
+   meshes[key]=g;
+   if(batch)batch.maps[0]=instance(key,g,batch.objects.length);
+  },
+  detach(key){
+   const batch=library.get(key),item=batch?.maps[0];
+   if(item){district.remove(item);item.dispose();batch.maps[0]=null}
+   meshes[key].dispose();delete meshes[key];
+  },
+  notify(done,first){
+   if(display!=='scene')return;
+   if(done)district.userData.revision=stream.stats().version;
+   if(first||done){sun.shadow.needsUpdate=true;schedule()}
+   else updateStatus();
+  }
+ });
  };
  controls.addEventListener('change',schedule);controls.addEventListener('end',()=>{lamps();schedule()});
  canvas.addEventListener('dblclick',e=>{let ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),camera);let r=ray.intersectObjects((display==='kit'?solo:display==='room'?rooms.model:district).children.filter(m=>m.visible))[0];if(r){controls.target.copy(r.point);controls.update();lamps();schedule()}});
- busy=false;await go(location.hash.slice(1));window.survey={renderer,controls,model,go,piece,rooms,textures};schedule()
+ busy=false;await go(location.hash.slice(1));window.survey={renderer,controls,model,go,piece,rooms,textures,get geometry(){return stream}};schedule()
 }
 document.addEventListener('keydown',e=>{
  if(e.target.tagName==='SELECT')return;

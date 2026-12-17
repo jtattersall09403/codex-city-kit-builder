@@ -29,7 +29,7 @@ def portico(A,count=7,roof=True):
   x=3.2*(j-count/2)
   A('ArcadeSeat',x+1.6)
   for side in [-1,1]:A('Loggia',x,side*1.212)
- for side in [-1,1]:A('Order',1.6*count,side*1.212,0,0,1,1,2.687/3.4)
+ for side in [-1,1]:A('QuayRespond',1.6*count,side*1.212)
  if roof:A(key,0,0,3.38)
 def council(A,temple=False):
  for i in [-1,0,1]:

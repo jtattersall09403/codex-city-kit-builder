@@ -125,7 +125,7 @@ def garden(A,bays=6,broken=(),openings=(),planted=True):
   A('Shard' if j in broken else 'Twyllbek',*around(0,-r,a),0,a)
   if planted:A('Ivy',*around(1.83,-r-.44,a),3.322,a,.66,.66,.72)
  A('Stele')
-import watchwalk
+import watchwalk, southwatch
 from commons import forecourt,portico,watercourt,council,lookout,shelter
 import chapel
 import castle
@@ -145,7 +145,7 @@ def pier_repair(A,side=1):
  if side not in (1,-1):raise ValueError('repair side')
  A('Ropewalk');A('PileSister',side*1.465,0,0,side*pi/2)
 import promenade,portcraft,twyllbek
-recipes={'ruin-gate':castle.gate,'watchwalk':watchwalk.article,'precinct':twyllbek.precinct,'landing':portcraft.landing,'promenade':promenade.gallery,'inlay':promenade.run,'common':common,'pier-repair':pier_repair,'arena':arena_blocks.court,'arena-join':arena_blocks.link,'outshut':reedcourt.house,'gallery':backing.gallery,'doorway':streetcraft.doorway,'stair-flanks':castle.flanks,'stalls':rings.stalls,'return':returns.wing,'sign':signboard,'row':blocks.row,'cloister':cloister,'shelter':shelter,'lookout':lookout,'council':council,'portico':portico,'forecourt':forecourt,'watercourt':watercourt,'pit':lambda A:A('Arena'),'garden':garden,'ruins':ruins,'bridge':bridge,'flight':flight,'terrace':parapet,'boardwalk':gang,'berth':moor,'slip':reedberth,'house':house,'hut':assemble,'quay':quay,'gate':gate,'repeat':repeat,'lodge':reed,'customs':customs}
+recipes={'south-watch':southwatch.article,'ruin-gate':castle.gate,'watchwalk':watchwalk.article,'precinct':twyllbek.precinct,'landing':portcraft.landing,'promenade':promenade.gallery,'inlay':promenade.run,'common':common,'pier-repair':pier_repair,'arena':arena_blocks.court,'arena-join':arena_blocks.link,'outshut':reedcourt.house,'gallery':backing.gallery,'doorway':streetcraft.doorway,'stair-flanks':castle.flanks,'stalls':rings.stalls,'return':returns.wing,'sign':signboard,'row':blocks.row,'cloister':cloister,'shelter':shelter,'lookout':lookout,'council':council,'portico':portico,'forecourt':forecourt,'watercourt':watercourt,'pit':lambda A:A('Arena'),'garden':garden,'ruins':ruins,'bridge':bridge,'flight':flight,'terrace':parapet,'boardwalk':gang,'berth':moor,'slip':reedberth,'house':house,'hut':assemble,'quay':quay,'gate':gate,'repeat':repeat,'lodge':reed,'customs':customs}
 class Group:
  def __init__(self,rows,name='',origin=(0,0,0),angle=0):self.rows=rows;self.name=name;self.origin=np.array(origin);self.angle=angle
  def pos(self,x,y,z):return self.origin+frame(self.angle)@[x,y,z]

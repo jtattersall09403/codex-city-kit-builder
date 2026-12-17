@@ -253,6 +253,18 @@ def ladder(f,x,y,h,side):
  with f.at(x,(top+foot)/2,h/2,axes=np.array([[1,0,0],[0,cos(q),-sin(q)],[0,sin(q),cos(q)]])):
   f.hit(0,0,0,.782,.132,hypot(h,top-foot))
 
+def caulk(f,p,q,seam):
+ # Packed pitch in a narrow rebate between worn lands. Follow each plank's
+ # taper, carrying the stop 6 mm into the next frame so butt cuts overlap.
+ # Use the timber displacement family, with no new collision or random wear.
+ if f.lod:return
+ rings=[]
+ for x,lap in ((p,-.006),(q,.006)):
+  y,z=seam(x)
+  rings.append([(x+lap,y+dy,z+dz) for dy,dz in
+                ((-.011,-.011),(.011,-.011),(.011,.011),(-.011,.011))])
+ f.loft('shadow',rings)
+
 def cargo(f,spec):
  xh,yh,h,a=spec['transform']
  B=f.box;L=spec['length']/2;W=spec['beam']/2
@@ -284,6 +296,7 @@ def cargo(f,spec):
      profile=[(s*low,z),(s*(low+.063),z),(s*(high+.063),v),(s*high,v),(s*(high-.012),v-.023)]
      return profile[::s]
     loft_x(f,'drift' if i%4 else 'oak',p,q,section)
+    if i:caulk(f,p,q,lambda x:(s*(width(x,z)+.027),z))
     # Match collision to the sloping bilge, never the top breadth of the ship.
     lo=min(width(p,z),width(q,z));hi=min(width(p,v),width(q,v))
     if i in (0,2,4,6,8):
@@ -310,6 +323,9 @@ def cargo(f,spec):
      bottom=z if z else -.082
      return [(low,bottom+.006),(low+.006,bottom),(high-.005,bottom),(high,bottom+.005),(high,top-.009),(high-.007,top),(low+.004,top),(low,top-.006)]
     loft_x(f,'oak' if (i+k)%4 else 'drift',p,q,bed)
+    # Leave the inboard and outboard hatch edges free of seam stock.
+    if i and not (hole and i==count//2):
+     caulk(f,p,q,lambda x:(bed(x)[0][0],z+.022 if z else -.022))
    m=(p+q)/2;w=min(width(p,z),width(q,z))
    if not hole:f.hit(m,0,z+(.029 if z else -.049),q-p+.003,w*2,.094 if z else .097)
    else:

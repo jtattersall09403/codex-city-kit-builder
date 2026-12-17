@@ -53,7 +53,7 @@ def flag(f,m,w,d,*,track=0.,depth=.058):
  """A single foot or wheel-worn flag. Local zero is the unworn surface.
  Use metre dimensions net of mortar. Track is traffic at this particular stone.
  """
- if m not in ('patina','worn','basalt','freestone','ivory'):
+ if m not in ('patina','worn','wet','basalt','freestone','ivory'):
   raise ValueError('Use single-stone grain on a cut flag, never a bonded masonry pattern')
  if min(w,d)<.138 or depth<.032 or not 0<=track<=1:raise ValueError('invalid flag')
  if f.lod:

@@ -33,6 +33,9 @@ def grid(vis):
   if proc.wait():raise RuntimeError('Recast failed')
   out.seek(0);return np.fromfile(out,'<i4').reshape(-1,8)
 def targets():
+ from southwatch import world_routes
+ for name,points in world_routes(city['layout']):
+  for j,p in enumerate(points):yield f'{name} station {j+1}',p
  if any(k=='WatchFoot' for k,*_ in city['layout']):
   from watchwalk import routes as harbour_paths
   for name,points in harbour_paths().items():
@@ -62,7 +65,7 @@ def targets():
     yield f'{g} tower climb {i+1}',(frame(a)@(np.array(position)*[u,v,w])+[x,y,z]).tolist()
   if k=='Strongbox':yield g+' deposit',[x+1.242*math.sin(a),y-1.242*math.cos(a),z-.534]
   if k=='Hatch' and g=='Giovesse':yield g+' hatch',[x,y-1.334,z]
-  if k=='WatchDrum':yield 'Watch ground',[x,y-6,z];yield 'Watch interior court',[x,y,z]
+  if k=='WatchDrum':yield 'Watch ground',(frame(a)@[0,-6*v,0]+[x,y,z]).tolist();yield 'Watch interior court',[x,y,z]
   if k=='Stele' and g=='Giovesse':yield 'Giovesse court',[x,y-3.2,z]
 def run(vis):
  rows=grid(vis);n=len(rows);assert n>0

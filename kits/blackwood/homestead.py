@@ -89,7 +89,7 @@ class House:
       shopfloor.deck(f,start,end,self.stairy,D-.067,0)
     if j+1<self.levels:
      with f.at(self.left,self.stairy):stair(f,*self.flight,self.depth,j+2==self.levels)
-  shopfloor.deck(f,-W+.069,W-.069,-D+.067,D-.067,self.levels*H)
+  shopfloor.deck(f,-W+.069,W-.069,-D+.067,D-.067,self.levels*H,ceiling=True)
 
   self.fitting(f)
   if self.wing:wing(f,self.wing,self.openSide)

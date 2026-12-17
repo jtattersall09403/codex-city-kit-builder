@@ -160,41 +160,7 @@ def fit(lib):
  from heraldry import register
  register(lib)
  lib.update(WallFont=wallfont,GalleryBay=balcony,StoneSeat=stonebench,WallLamp=lamp,ReedSign=sign,Shade=hood,SpoutRun=chute,Grate=grate,RingBitt=bitt,Capstan=windlass,Fender=fender,TideStaff=gauge,Strongbox=safe,Dado=counter)
-def hoist(f):
- # Working end of sheave and the heel windlass
- B=f.box
- for s in [-1,1]:
-  x=.246*s
-  B('iron',x,-3.404,3.651,.064,.323,.471,.024)
-  f.beam('bronze',(x,-3.404,3.671),(x+s*.072,-3.404,3.671),.091,rounds=8)
-  B('oak',s*.58,-.029,1.091,.16,.67,.993,.027,True)
-  B('iron',s*.59,-.029,1.412,.188,.693,.148,.019)
-  f.beam('oak',(s*.58,.245,1.15),(s*.58,.879,.631),.138,.134,.017)
-  f.beam('iron',(s*.58,-.044,1.313),(s*.839,-.044,1.313),.127,rounds=9)
-  for j in range(10):
-   a=j*tau/10
-   def pt(q,r):return (.729*s,-.044+r*sin(q),1.313+r*cos(q))
-   f.beam('iron',pt(a,.514),pt(a+tau/10,.514),.073,.102,.006)
-   f.beam('iron',pt(a,.048),pt(a,.532),.043)
-  for z in (4.08,4.55,5.38):f.beam('bronze',(s*.22,.023,z),(s*.26,.023,z),.068,rounds=6)
- for j in range(4):
-  with f.at(a=j*pi/2):
-   for x in [-.37,.37]:
-    f.arch('patina',x,-.826,.27,.21,.067,.099,9,.171)
-    for u in [-.21,.21]:B('patina',x+u,-.831,.124,.079,.101,.31,.007)
-   for x in [-.683,.683]:
-    B('iron',x,-.726,.663,.219,.268,.071,.012)
-    f.turn('bronze',x,-.726,[(.686,.053),(.752,.046)],6)
- B('patina',0,0,.245,1.566,1.672,.581,.029,True)
- B('freestone',0,0,.553,1.619,1.699,.139,.026)
- f.beam('iron',(-.241,-3.404,3.651),(.241,-3.404,3.651),.369,rounds=12)
- for s in [-1,1]:f.beam('iron',(s*.241,-3.404,3.541),(0,-3.404,3.212),.063)
- bend(f,'iron',[(0,-3.404,3.262),(0,-3.404,3.064),(-.165,-3.404,2.934),(-.176,-3.404,2.822),(0,-3.404,2.749),(.138,-3.404,2.812),(.162,-3.404,2.953)],.066,7)
- f.beam('oak',(-.562,-.044,1.313),(.562,-.044,1.313),.572,rounds=12)
- for j in range(16):
-  x=-.46+.058*j
-  f.beam('cord',(x,-.044,1.313),(x+.056,-.044,1.313),.636,rounds=12)
- for s in [-1,1]:f.beam('cord',(s*.296,.202,1.43),(s*.244,.093,5.538),.051,rounds=6)
+from cranelift import hoist
 def frontage(A,bays,depth,levels,service='home',side=-1,shade=False,lit=False,waste=True,raised=False,board='shield'):
  # A local façade composes by sockets. Empty slots explicitly preserve a passage.
  y=-1.6*depth

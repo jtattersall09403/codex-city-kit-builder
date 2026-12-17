@@ -105,7 +105,7 @@ def fracture(f,rng,left,right,y,d,bed,heights,*,face=True):
                       'oldstone' if j%3 else 'patina',.24)
 
 
-def arch(f,y,spring,r,rise,d,*,side=0):
+def arch(f,y,spring,r,rise,d,*,side=0,weather=False):
     """Relieving arch or partly standing springing, with returning reveals."""
     n = 7 if f.lod else 15
     count = n if not side else (2 if f.lod else 4)
@@ -120,9 +120,10 @@ def arch(f,y,spring,r,rise,d,*,side=0):
                 b -= .049
         proj = .055+.034*cos(i*3.8)
         arc = [(t,u) for t,u in [(a,0),(a,w),(b,w),(b,0)]]
-        f.slab('patina' if i%4 else 'freestone',
+        damp=weather and i in (0,1,4,9,10,13)
+        f.slab('splash' if damp else 'patina' if i%4 else 'freestone',
                [((r+u)*cos(t),spring+(rise+u)*sin(t)) for t,u in arc],y,d+proj*2)
-        if not f.lod:
+        if not f.lod and not (weather and i in (2,3,9,10,11,14)):
             f.slab('freestone',[((r+.06+.247*u)*cos(t),spring+(rise+.06+.247*u)*sin(t))
                                 for t,u in arc],y-d*.5-.082,.091)
         if not side:
@@ -276,10 +277,13 @@ def watch(f):
                     f.box('oldstone',x,y,2.31,w,d,5.62,.017,True)
                 f.box('oldstone',1.838,y,4.541,1.802,d,1.164,.017,True)
                 for s in (-1,1):
-                    f.box('patina',1.834+s*.909,y,1.313,.234,d+.274,2.64,.016,True)
+                    if f.lod:
+                        f.box('patina',1.834+s*.909,y,1.313,.234,d+.274,2.64)
+                    f.hit(1.834+s*.909,y,1.313,.234,d+.274,2.64)
                     f.box('freestone',1.834+s*.967,y,2.568,.294,d+.363,.212,.019)
                 with f.at(x=1.834):
-                    arch(f,y,2.62,.792,.857,d)
+                    arch(f,y,2.62,.792,.857,d,weather=True)
+                doorway_weather(f,rng)
                 f.box('flags',1.834,y,-.181,1.87,1.263,.37,.012,True)
             # Arrowslits follow the landings, illuminating each turn. The
             # interior reveal sits flush with the stair-facing wall.
@@ -297,14 +301,15 @@ def watch(f):
                     f.box('oldstone',x,y,entry+1.095,w,d,2.203)
                 x = -1.846
                 for s in (-1,1):
-                    f.box('patina',x+s*.471,y-.09,entry+.817,.192,d+.15,1.649,.014)
+                    f.box('patina',x+s*.471,y-.09,entry+.817,.192,d+.15,1.649)
                 f.arch('patina',x,y-.082,head,.378,.181,d+.128,7,.364)
                 f.box('patina',x,y-.085,entry-.083,1.238,d+.142,.178,.014)
                 f.box('oldstone',x,y,head+.462,.806,d,.272)
                 z = entry+2.17
             f.box('oldstone',0,y,(top+z)*.5,6.879,d,top-z+.018)
             for s in (-1,1):
-                f.box('oldstone',s*3.093,y-.199,top*.48,.742,.769,top*.96+.334,.015)
+                offset=2.744 if j==0 and s==1 and not f.lod else 0
+                f.box('oldstone',s*3.093,y-.199,top*.48+offset*.5,.742,.769,top*.96+.334-offset,.015)
             for z in (.694,5.12,10.24,15.36,top-.121):
                 spans = [(0,7.102)]
                 if any(h-.518<z<h+2.325 for h in levels):
@@ -319,20 +324,11 @@ def watch(f):
             # Paired corbels project to support the wider parapet.
             for i in range(7):
                 x = (i-3)*1.003
-                f.box('patina',x,-3.669,top-.567,.412,.489,.614,.018)
+                f.box('patina',x,-3.669,top-.567,.412,.489,.614)
                 if not f.lod:
                     f.box('freestone',x,-3.706,top-.289,.563,.676,.253,.023)
             f.box('patina',0,-3.339,top-.063,7.826,1.16,.339,.019)
-            f.box('oldstone',0,-3.217,top+.424,7.544,1.058,.869,.018,True)
-            f.box('patina',0,-3.256,top+.852,7.634,1.122,.188,.023)
-            for i in range(4):
-                x = (i-2)*1.615
-                if j==1 and i==2:
-                    fracture(f,rng,x-.472,x+.46,-3.215,.976,top+.872,
-                             (top+1.43,top+1.204),face=False)
-                    continue
-                f.box('oldstone',x,-3.216,top+1.387,1.043,.996,1.018,.021,True)
-                stone(f,rng,x,-3.229,top+1.843,1.164,1.124,.213,'patina')
+            parapet(f,rng,j,top)
     # Core forms the inner guard wall. No floor intersects a rising flight.
     for i in range(n+1):
         with f.at(a=(i+1)*pi/2):
@@ -346,15 +342,30 @@ def watch(f):
             for k in range(8):
                 x=run*((k+.5)/8-.5)
                 h=z+rise*(k+1)
-                f.box('patina',x,-1.893,h-.204,.271,1.689,.408,.01,True)
+                f.box('patina',x,-1.893,h-.204,.271,1.689,.408,0,True)
                 f.box('flags',x-.009,-1.889,h-.039,.273,1.687,.08,.009)
     f.box('flags',-.842,-.001,top-.141,3.804,2.127,.281,.014,True)
     f.box('flags',-.865,-1.907,top-.141,3.75,1.708,.281,.014,True)
     f.box('flags',1.871,-2.141,top-.126,1.743,1.187,.252,.014,True)
     f.box('flags',1.871,-1.298,top-.058,1.743,.516,.116,.012,True)
-    for x,y,w,d in ((.982,-.028,.173,2.133),(.019,.969,2.021,.188)):
-        f.box('oldstone',x,y,top+.422,w,d,.864,.013,True)
-        f.box('patina',x,y,top+.886,w+.084,d+.094,.147,.019)
+    for j in range(2):
+        with f.at(a=-j*pi/2):
+            f.hit(0,.982,top+.427,2.076,.181,.852)
+            if f.lod:
+                f.box('oldstone',0,.982,top+.427,2.076,.181,.852)
+                f.box('patina',0,.982,top+.886,2.114,.276,.147)
+                continue
+            f.box('splash',0,.982,top+.173,2.076,.202,.362,.008)
+            f.box('oldstone',0,.982,top+.566,2.049,.18,.461,.015)
+            for i in range(4):
+                x=(i-1.5)*.523
+                h=.089 if j and i==2 else .178
+                stone(f,rng,x,.982,top+.781,.537,.27,h,'patina',.112)
+            x = -.192 if j else .337
+            spoil(f,rng,x,1.038,top+.921,.537,.056)
+            rosette(f,rng,x,1.055,top+.918,.174)
+            seep(f,rng,x+.074,1.119,top+.902,.589)
+
 
 def ascent():
     """Continuous nominal walking line through KeepWard, in local coordinates."""
@@ -393,3 +404,153 @@ def scree(f):
             with f.at(rng.uniform(-2.18,2.14),rng.uniform(.14,1.24),-.13,rng.random()*pi):
                 stone(f,rng,0,0,0,c,rng.uniform(.6,1.33)*c,c*.834,
                       rng.choice(('patina','oldstone','splash')),.39)
+
+def rosette(f,rng,x,y,z,size,count=7):
+    """Tiny splayed ferns at a leaking joint. Twisted leaves share a root."""
+    if f.lod:
+        return
+    for i in range(count):
+        a=(i+rng.uniform(-.26,.26))*2*pi/count
+        w=rng.uniform(.061,.151)*size
+        l=rng.uniform(.46,.93)*size
+        u=rng.uniform(.216,1.21)*size
+        t=rng.uniform(-.31,.56)*size
+        def point(reach,h,spread=0):
+            return (x+reach*cos(a)-spread*sin(a),y+reach*sin(a)+spread*cos(a),z+h)
+        leaf=[point(0,0),point(.32*l,.79*u,w),point(.69*l,u,.63*w),
+              point(l,.49*u+t),point(.51*l,u*.937,-w)]
+        for j in range(1,4):
+            tri=[leaf[0],leaf[j],leaf[j+1]]
+            f.face('moss',tri)
+            f.face('moss',tri[::-1])
+
+
+def spoil(f,rng,x,y,z,w,rise):
+    """Thin raised mat following the shoulder of a coping, bedded into stone."""
+    if f.lod:
+        return
+    for i in range(5):
+        d=w*rng.uniform(.21,.36)
+        p=x+(i-2)*w*.168
+        v=y+rng.uniform(-.045,.045)
+        h=z+rise*rng.uniform(.34,.781)
+        x0=d*.68
+        y0=d*.41
+        foot=[(p-x0,v,z-.126),(p,v-y0,z-.111),(p+x0,v,z-.126),(p,v+y0,z-.111)]
+        for a,b in zip(foot,foot[1:]+foot[:1]):
+            f.face('moss',[a,b,(p,v,h)])
+
+
+def seep(f,rng,x,y,z,depth,sign=1):
+    """A small finger of growth descending the wet face from its broken joint."""
+    if f.lod:
+        return
+    n=max(2,ceil(depth/.115))
+    p=(x,y,z)
+    root=(x,y-sign*.218,z-.179)
+    strand=[root,p,(x-.032,y,z),(x-.032,root[1],root[2])]
+    f.face('moss',strand)
+    f.face('moss',strand[::-1])
+    for i in range(n):
+        d=depth*(i+1)/n
+        q=(x+.076*sin(1.+i*.713),y+sign*(.012+.036*sin(i*.517)),z-d)
+        u=rng.uniform(.03,.073)
+        strand=[p,q,(q[0]-.009,q[1],q[2]),(p[0]-.009,p[1],p[2])]
+        f.face('moss',strand)
+        f.face('moss',strand[::-1])
+        for s in (-1,1):
+            p0,p1,p2=q
+            u*=.78 if (i+s//2)%2 else 1.06
+            if s<0:
+                p0,p1,p2=[a*.431+b*.569 for a,b in zip(p,q)]
+            blade=[q,(p0+s*u,p1+sign*.57*u,p2+.28*u),
+                   (p0+s*1.389*u,p1+sign*1.149*u,p2-1.658*u),
+                   (p0+.21*s*u,p1+sign*.98*u,p2-1.272*u)]
+            f.face('moss',blade)
+            f.face('moss',blade[::-1])
+        p=q
+
+
+def doorway_weather(f,rng):
+    """Salt-darkened lower springers, lost arch beads and open pointing."""
+    if f.lod:
+        return
+    for s in (-1,1):
+        x=1.834+s*.917
+        for k in range(7):
+            h=.368
+            d=.147+rng.uniform(-.014,.044)
+            mat='splash' if k in (0,1,3+(s>0)) else 'patina'
+            # Full-depth return joints, with two missing outer noses.
+            if k==(5 if s<0 else 3):
+                stone(f,rng,x,-3.016,.022+h*k,.271,.844,h,mat,.114)
+            else:
+                stone(f,rng,x,-3.103,.022+h*k,.272,1.068,h+.038,mat,.087)
+    for x,y,z,w in ((.938,-3.623,.735,.211),(2.719,-3.512,1.491,.307),
+                    (2.348,-3.538,3.411,.396),(1.624,-3.537,3.832,.335)):
+        spoil(f,rng,x,y,z,w,.062)
+        rosette(f,rng,x,y,z,.187)
+    for x,z,d in ((1.244,3.63,.582),(1.534,3.832,1.058),(2.719,2.678,.822),
+                  (2.854,2.524,1.421),(2.553,3.42,.336)):
+        seep(f,rng,x,-3.593,z,d,-1)
+    # At the dressed shoulder, expose rain-streaked courses down to the apron.
+    for j in range(6):
+        x=3.094+rng.uniform(-.016,.016)
+        y=-3.276+rng.uniform(-.035,.032)
+        mat=('splash','splash','splash','patina','oldstone','oldstone')[j]
+        if j==3:
+            stone(f,rng,x,y,.431*j,.752,.789,.467,mat,.144)
+        else:
+            f.box(mat,x,y,.218+.431*j,.763,.784,.458,.019)
+    stone(f,rng,2.988,-3.692,-.149,.479,.352,.232,'splash')
+    rosette(f,rng,2.816,-3.624,.449,.217)
+    rosette(f,rng,2.915,-3.64,.443,.166)
+    rosette(f,rng,2.906,-3.781,.041,.415)
+    spoil(f,rng,2.948,-3.756,.038,.604,.097)
+
+
+def parapet(f,rng,j,top):
+    """The crown retains most of the battlement. Two breaches expose its fill."""
+    f.box('oldstone',0,-3.217,top+.424,7.544,1.058,.869,.018,True)
+    if f.lod:
+        f.box('patina',0,-3.256,top+.852,7.634,1.122,.188)
+    else:
+        # Weathering is strongest below the lost backs of the coping stones.
+        for i in range(8):
+            x=.948*(i-3.5)
+            washed=(i-2*j)%5 in (1,2)
+            if washed:
+                stone(f,rng,x,-2.706,top+.034,.978,.159,.621,'splash',.188)
+            depth=1.084
+            if j==1 and i==3 or j==3 and i==6:
+                depth=.68
+                spoil(f,rng,x,-2.768,top+.854,.703,.078)
+                rosette(f,rng,x,-2.768,top+.859,.374)
+            stone(f,rng,x,-3.256,top+.789,.968,depth,.179,
+                  'splash' if washed and i%3 else 'patina',.188)
+            if washed:
+                spoil(f,rng,x-.155,-2.813,top+.934,.498,.074)
+                if i%2:
+                    seep(f,rng,x,-2.61,top+.848,.637)
+                else:
+                    rosette(f,rng,x-.217,-2.801,top+.939,.296)
+    for i in range(4):
+        x=(i-2)*1.615
+        if j==1 and i==2 or j==3 and i==1:
+            heights=(top+1.454,top+1.181) if j==1 else (top+1.275,top+1.62)
+            fracture(f,rng,x-.476,x+.48,-3.215,.991,top+.858,heights,face=False)
+            rosette(f,rng,x+.157,-2.949,heights[1]-.059,.381)
+            continue
+        cap=top+1.843
+        if (j+i)%3==0 and not f.lod:
+            f.box('oldstone',x,-3.216,top+1.256,1.043,.996,.762,.021,True)
+            for s in (-1,1):
+                stone(f,rng,x+s*.258,-3.216,top+1.564,.533,.98,
+                      .245 if s<0 else .35,'patina',.219)
+            rosette(f,rng,x-.314,-2.862,top+1.774,.192)
+            continue
+        f.box('oldstone',x,-3.216,top+1.387,1.043,.996,1.018,.021,True)
+        stone(f,rng,x,-3.229,cap,1.164,1.124,.213,'patina')
+        if i==j and not j==2:
+            spoil(f,rng,x,-2.841,cap+.182,.83,.045)
+            seep(f,rng,x-.202,-2.653,cap+.148,.472)

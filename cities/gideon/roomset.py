@@ -88,7 +88,7 @@ def bake(directory,lib,layout,meta,*,interior=True):
       f.faces[new].extend(f.faces.pop(old))
     info=pieces.setdefault(key,dict(hulls=f.hulls,sockets=f.sockets))
     parts=info[str(level)]=[]
-    for m,v in f.pack(meta).items():
+    for m,v in f.pack(meta,seal=interior and key.startswith("Home")).items():
      check(v.shape[1]==8 and len(v)%3==0 and np.isfinite(v).all(),key,m,'invalid triangle data')
      parts.append([m,out.tell(),len(v)]);used.add(m)
      out.write(v.astype('<f4',copy=False).tobytes())
@@ -179,7 +179,7 @@ def rooms(source=None,lib=None,only=None):
  if lib is None:lib={}
  lib.update(Leaf=leaf,Hatch=hatch,Casement=casement);jobs={}
  operators=['shopfloor','hold','undercroft']
- for op in ('gaol','tribunal','reedrooms','homestead','baths','smithy','residence','sanctuary','workshops','jail'):
+ for op in ('gaol','tribunal','reedrooms','homestead','baths','smithy','residence','sanctuary','workshops','jail','southcellar'):
   if (ROOT/'src'/f'{op}.py').is_file():operators.append(op)
  for op in operators:
   mod=importlib.import_module(op)

@@ -58,7 +58,7 @@ def portals(layout,homes,briefs):
  counts=Counter()
  lodges=[v for k,v in homes.items() if k.startswith('Reed lodge')]
  roles={'Leaf':'entry','Casement':'gallery','Hatch':'trap'}
- targets={('Soulrest coaster','trap'):'Coaster hold',('West arena yard','entry'):'Ruction Ring'}
+ targets={('Watch','trap'):'South Watch',('Soulrest coaster','trap'):'Coaster hold',('West arena yard','entry'):'Ruction Ring'}
  for ordinal,(piece,x,y,z,a,g,*scale) in enumerate(layout):
   if piece not in roles:continue
   require(all(math.isfinite(v) for v in (x,y,z,a,*scale)) and min(scale)>0,'invalid exterior transform',ordinal,piece)

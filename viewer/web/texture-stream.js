@@ -173,7 +173,7 @@ export function createTextureStream(renderer,materials,schedule,updateStatus){
  function update(scene,camera,group){
   if(!group||lost)return;
   renderer.getDrawingBufferSize(size);
-  const key=[group.uuid,group.children[0]?.uuid,size.x,size.y,...camera.matrixWorld.elements,...camera.projectionMatrix.elements].join(',');
+  const key=[group.uuid,group.userData.revision,group.children[0]?.uuid,size.x,size.y,...camera.matrixWorld.elements,...camera.projectionMatrix.elements].join(',');
   if(key===signature)return;
   signature=key;
   clearTimeout(timer);pending=true;

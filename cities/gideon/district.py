@@ -176,11 +176,9 @@ def build(lib,put):
  for i in range(7):
   for j in range(4):
    put('Apron',10+i*3.2,-46-j*3.2,2.565,0,'Plaza')
- for i in range(4):put('Twyllbek' if i%2 else 'Shard',10+5.84*i,-55,2.59,0,'Plaza')
- for x in [8,28]:
-  for y in [-46,-50]:put('Stele',x,y,2.6,0,'Plaza')
- reserve(sh.box(7,-57,31,-44),2.6)
  import twyllbek
+ for key,x,y,z,a in twyllbek.plaza_ruins(homes):put(key,x,y,z,a,'Plaza')
+ reserve(sh.box(7,-57,31,-44),2.6)
  twyllbek.install(lib,at)
  reserve(sh.box(4,-115,37,-85),1.81)
  # Bridge over the tidal cut

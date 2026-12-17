@@ -20,7 +20,7 @@ def make():
   rec['revision']=digest
  for i,(key,x,y,z,a,g,*s) in enumerate(scene['layout']):
   ids[g].append(i)
-  if key.startswith(('Mark','Rim','Saddle','Scarp','StairWing','LeanTo','Stoop','Catch','Boot','Cistern','Scupper','DoorFlags','Eave','ThatchHem','PileSister','WarpEye','WearSill','LeanReed')) or key in ['Stoop','RainShoe','Abutment','CloisterArc','Pent','Lily','Petal','Knee','Casement','StairSeat','Terrace','WallFont','GalleryBay','StoneSeat','Hatch','WallLamp','Strongbox','Shade','Grate','Capstan','RingBitt','Fender','SpoutRun','ReedSign','Medallion','GuildBoard','TideStaff','Slip','Bank','Davit','Landing','Turn','Walk','Ropewalk','Viaduct','Causeway','Throat','Belvedere','Bastion','Curtain','Loggia','Twyllbek','Shard','Ruin','Keep','Pronaos','WatchDrum','Arena','Stele','Stair']:
+  if key.startswith(('Delta','WatchApron','Mark','Rim','Saddle','Scarp','StairWing','LeanTo','Stoop','Catch','Boot','Cistern','Scupper','DoorFlags','Eave','ThatchHem','PileSister','WarpEye','WearSill','LeanReed')) or key in ['Stoop','RainShoe','Abutment','CloisterArc','Pent','Lily','Petal','Knee','Casement','StairSeat','Terrace','WallFont','GalleryBay','StoneSeat','Hatch','WallLamp','Strongbox','Shade','Grate','Capstan','RingBitt','Fender','SpoutRun','ReedSign','Medallion','GuildBoard','TideStaff','Slip','Bank','Davit','Landing','Turn','Walk','Ropewalk','Viaduct','Causeway','Throat','Belvedere','Bastion','Curtain','Loggia','Twyllbek','Shard','Ruin','Keep','Pronaos','WatchDrum','Arena','Stele','Stair']:
    seen[(g,key)]+=1
    add(g+' '+key+' '+str(seen[(g,key)]),key,[x,y,z],a,[i],1.08 if key in ['Bank','Turn','Walk','Ropewalk'] else 3.8)
  for home in site['homes']:
@@ -34,13 +34,13 @@ def make():
    add(name+' segment '+str(j+1),'route',[(x+y)*.5 for x,y in zip(p,q)],atan2(p[0]-q[0],q[1]-p[1]),[],.51)
  # A street or yard is an authored scene, with its own obligations and evidence.
  spaces=json.load(open('survey/spaces.json'))['zones']
- for zone in spaces:
-  name=zone['name'];pos=zone['centre']
-  keys=set(zone['keys'])
-  touches=[i for i,r in enumerate(scene['layout']) if r[0] in keys]
-  if zone['kind']=='arena':touches=ids['Arena']
-  add('Ground '+name,'open space',pos,0,touches,.14)
+ from zones import survey
+ surfaces=survey(scene,spaces,digest)
+ for zone,surface in zip(spaces,surfaces['zones']):
+  name=zone['name'];pos=surface['arrival']
+  add('Ground '+name,'open space',pos,0,surface['owners'],.14)
   k='Ground-'+name.replace(' ','-')
+  records[k]['surface']={j:surface[j] for j in ('arrival','arrivalPlacement','arrivalOnStreet','owners','low','high')}
   records[k]['programme']={j:zone[j] for j in ('purpose','area','material','ground','dressing','kind')}
   x,y,z=pos
   for role,u,v,h,tilt,lens in [('Cross',-3.4,.41,1.66,.37,24),('Foot',.784,-1.127,.46,0,38),('Plan',-.01,.002,13.4,0,-20)]:
@@ -69,6 +69,7 @@ def make():
   k=label.replace(' ','-')
   if k in records:records[k]['views'].extend(extra)
  assert set(range(len(scene['layout'])))==set(i for item in records.values() for i in item['placements'])
+ Path('survey/zone-surfaces.json').write_text(json.dumps(surfaces,indent=1,allow_nan=False))
  Path('Review/register.json').write_text(json.dumps(records,indent=1))
  Path('survey/checks.json').write_text(json.dumps(views))
  print(len(records),'review subjects',len(views),'camera stations',len(scene['layout']),'placements indexed')

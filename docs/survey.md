@@ -76,3 +76,16 @@ python tools/inspect_city.py --index work/Gideon/survey/index --sql "PRAGMA fore
 ~~~
 
 Expect `ok` and an empty list respectively. Compare revision, counts, service availability, changed placements, slot identities and outstanding checks before publishing. Reconcile role and ordinal changes against downstream assignments. Keep `summary.json`, `hosts.tsv` and `city.sqlite.gz` from one generation together. Edit the [authoring source](layout.md) and rebuild to correct a record.
+
+### Exposed paving
+
+Use the measured layer table to identify which pieces can receive static dressing and which are buried foundations. The 25 cm probe grid estimates coverage. It does not certify gaps narrower than the spacing. Every zone also has a separate approach probe. The host description retains the design point and geometry.
+
+~~~sql
+SELECT h.label, p.piece, p.id, v.x, v.y, v.z
+FROM paving AS v JOIN host AS h ON h.id=v.space
+JOIN placement AS p ON p.id=v.placement
+WHERE v.arrival=1 ORDER BY h.label
+~~~
+
+Check the arrival against the final game collision after terrain substitution. A crossing at a different height can share these plan coordinates.

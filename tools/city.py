@@ -85,6 +85,19 @@ def new_site(args):
         if args.interiors:flags+=['--interiors']
         if args.reference:flags+=['--reference',str(args.reference.resolve())]
         run(sys.executable,'src/settlement.py',str(args.input.resolve()),str(destination),*flags,where=stage)
+def stream_exterior():
+    """Install a verified manifest last so open tabs can finish previous requests."""
+    import tempfile
+    folder=OUT/'atlas/geometry'
+    with tempfile.TemporaryDirectory(dir=CACHE) as temp:
+        trial=Path(temp)/'geometry'
+        run(sys.executable,'src/web_geometry.py','atlas','--output',str(trial))
+        run(sys.executable,'src/web_geometry.py','atlas','--output',str(trial),'--verify')
+        folder.mkdir(exist_ok=True)
+        for piece in trial.glob('*.bin'):
+            os.replace(piece,folder/piece.name)
+        os.replace(trial/'index.json',folder/'index.json')
+
 def run_task(args):
     if args.task=='new-site':return new_site(args)
     prepare()
@@ -101,6 +114,7 @@ def run_task(args):
         shutil.copyfile(OUT/'survey/views.json',OUT/'atlas/views.json')
         run(sys.executable,'src/finish.py')
         run(sys.executable,'src/native_maps.py')
+        stream_exterior()
         if (OUT/'atlas/rooms/index.json').exists():run(sys.executable,'src/daylight.py')
         run(sys.executable,'src/viewer_manifest.py')
     if args.task=='interiors':
@@ -113,6 +127,7 @@ def run_task(args):
             run(sys.executable,'src/roomset.py',str(stage))
             run(sys.executable,'src/roomcheck.py',str(stage),'--out','Review/roomcheck','--strict')
             run(sys.executable,'src/clearance.py',str(stage),'--strict','--base-mm','3','--out','Review/clearance.json')
+            run(sys.executable,'src/watchproof.py',str(stage),'--terrain','atlas','--out','Review/WatchProof.json')
             previous=None
             if folder.exists():
                 run(sys.executable,'src/room_review.py')
@@ -129,6 +144,7 @@ def run_task(args):
         checkout('recast','https://github.com/recastnavigation/recastnavigation.git','6dc1667f580357e8a2154c28b7867bea7e8ad3a7')
         run('bash','src/recast.sh')
         run('bash','src/review.sh')
+        stream_exterior()
     if args.task=='transfer':
         if not (WORK/'project/newworld/story/data/db/place.jsonl').is_file():raise SystemExit('See docs/argonia.md for the downstream project path.')
         checkout('nifly','https://github.com/ousnius/nifly.git','108d7d6168aae5dbbc4bd7169b70fbdc8fa5f515')
