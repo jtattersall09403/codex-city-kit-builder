@@ -35,16 +35,25 @@ struct Report{int n=0,crease=0,longrun=0,flat=0,abrupt=0,even=0,chain=0;double s
  int bends=0;
  vector<double> lengths;
 };
-int main(){
+// Optional camera inspection stream. Preserve packed triangle ordinals even
+// through collapsed faces. Store multi-edge and joined maxima separately,
+// since the largest region or longest run may only use one triangle or edge.
+struct Witness{
+ double amount=0; P a{},b{}; vector<int> triangles;
+};
+struct Witnesses{Witness line,chain,plane,joined;bool multiple=false;};
+int main(int argc,char** argv){
+ const bool witness=argc==2 && string(argv[1])=="--witness";
  ios::sync_with_stdio(false);cin.tie(nullptr);
  cout<<setprecision(10);int groups;
  while(cin.read((char*)&groups,4)){
+  unordered_map<int,vector<int>> extras;vector<Witnesses> marks(witness?groups:0); vector<int> original;int raw=0;
   vector<Report> data(groups);unordered_map<array<int,3>,int,Hash> ids;
   unordered_map<long long,int> lookup;vector<Edge> edges;vector<P> p;vector<Face> faces;
   for(int m=0;m<groups;m++){
    auto& r=data[m];if(!cin.read((char*)&r.n,4)||r.n<0)return 2;
    vector<V> soup(3*r.n);if(!cin.read((char*)soup.data(),soup.size()*sizeof(V)))return 3;
-   for(int i=0;i<r.n;i++){
+   for(int i=0;i<r.n;i++,raw++){
     int q[3];P N[3];
     for(int j=0;j<3;j++){
      V v=soup[i*3+j];array<int,3> k;P pos;
@@ -58,6 +67,7 @@ int main(){
     double area=len(n)*.5;
     if(area<1e-14){++r.degenerate;continue;}
     n=unit(n);r.surface+=area;
+    if(witness)original.push_back(raw);
     int fid=faces.size();
     faces.push_back({{q[0],q[1],q[2]},m,n,area});
     for(int j=0;j<3;j++){
@@ -65,7 +75,7 @@ int main(){
      if(u>v){swap(u,v);swap(l,h);}if(u==v)continue;
      auto id=lookup.emplace(((long long)u<<32)+v,edges.size());
      if(id.second){edges.push_back({u,v,m,n,l,h});edges.back().first=3*fid+j;}
-     else{auto& e=edges[id.first->second];e.uses++;e.second=3*fid+j;e.cosine=min(e.cosine,dot(n,e.normal));e.shade=min({e.shade,dot(l,e.left),dot(h,e.right)});}
+     else{auto& e=edges[id.first->second];if(witness&&e.uses>1)extras[id.first->second].push_back(original[e.second/3]);e.uses++;e.second=3*fid+j;e.cosine=min(e.cosine,dot(n,e.normal));e.shade=min({e.shade,dot(l,e.left),dot(h,e.right)});}
     }
    }
   }
@@ -117,6 +127,19 @@ int main(){
     ++out.large;out.largeArea+=area;
     if(stack.size()>1){++out.joinedLarge;out.joinedFaces+=stack.size();out.joinedArea+=area;}
    }
+   if(witness){
+    auto& mark=marks[root.m];
+    auto keep=[&](Witness& record){
+     if(area<=record.amount)return;
+     record.amount=area;double span=0;
+     for(int k=0;k<3;k++)if(len(hi[k]-lo[k])>span){
+      span=len(hi[k]-lo[k]);record.a=lo[k];record.b=hi[k];
+     }
+     record.triangles.clear();
+     for(int id:stack)record.triangles.push_back(original[id]);
+    };
+    keep(mark.plane);if(stack.size()>1)keep(mark.joined);
+   }
    if(area>out.maxArea){
     out.maxArea=area;out.patchSpan=0;
     for(int k=0;k<3;k++)if(len(hi[k]-lo[k])>out.patchSpan){
@@ -142,6 +165,7 @@ int main(){
    int j=along(i,u);return j>=0&&along(j,u)==i?j:-1;
   };
   used.assign(edges.size(),0);
+  vector<int> touching;
   for(int pass=0;pass<2;++pass)for(int i=0;i<int(edges.size());++i){
    if(used[i]||!edges[i].feature())continue;
    auto& first=edges[i];int start=first.a;
@@ -150,14 +174,42 @@ int main(){
     if(pass==0&&matched(i,start)>=0)continue;
    }
    int u=start,j=i,n=0;double run=0;P dir=unit(p[first.a+first.b-u]-p[u]);
+   touching.clear();
    while(j>=0&&!used[j]){
     auto& e=edges[j];int v=e.a+e.b-u;P step=p[v]-p[u];
     if(dot(unit(step),dir)<=lineCos||len(cross(p[v]-p[start],dir))>.0001)break;
+    if(witness){
+     touching.push_back(original[e.first/3]);
+     if(e.second>=0)touching.push_back(original[e.second/3]);
+     if(e.uses>2)for(int k:extras.at(j))touching.push_back(k);
+    }
     used[j]=1;run+=len(step);++n;u=v;j=matched(j,u);
    }
    auto& out=data[first.m];++out.chains;
    if(run>limit&&n>1){++out.straight;out.straightMetres+=run;}
+   if(witness){
+    auto& mark=marks[first.m];
+    if(run>mark.line.amount){mark.line={run,p[start],p[u],touching};mark.multiple=n>1;}
+    if(n>1 && run>mark.chain.amount)mark.chain={run,p[start],p[u],touching};
+   }
    if(run>out.maxLine){out.maxLine=run;out.lineA=p[start];out.lineB=p[u];}
+  }
+  if(witness){
+   for(int m=0;m<groups;m++){
+    auto& group=marks[m];
+    auto send=[&](const char* type,const Witness& w){
+     if(!w.amount)return;
+     cout<<m<<' '<<type<<' '<<w.amount;
+     for(auto pos:{w.a,w.b})for(double x:pos)cout<<' '<<x;
+     for(int id:w.triangles)cout<<' '<<id;
+     cout<<'\n';
+    };
+    if(group.line.amount>limit)send(group.multiple?"run":"edge",group.line);
+    if(group.chain.amount>limit && !group.multiple)send("run",group.chain);
+    if(group.plane.amount>=flatArea)send(group.plane.triangles.size()>1?"joined":"face",group.plane);
+    if(group.joined.amount>=flatArea && group.plane.triangles.size()==1)send("joined",group.joined);
+   }
+   continue;
   }
   // A material-specific highlight profile can be measured at a weld only
   // when both arms have actual samples at least as dense as half the span.

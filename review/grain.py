@@ -51,7 +51,7 @@ NOTES=[
 
 def binary():
  source=Path(__file__).resolve().with_suffix('.cpp')
- cache=source.parents[2]/'scratch'
+ cache=Path(os.environ.get('KIT_BINARY_CACHE',source.parents[2]/'scratch'))
  cache.mkdir(exist_ok=True)
  key=hashlib.sha256(source.read_bytes()).hexdigest()[:20]
  exe=cache/('grain-'+key)

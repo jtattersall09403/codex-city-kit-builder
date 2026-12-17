@@ -56,6 +56,7 @@ def install(lib,put,sample,wall,mesh,homes,roads,width,rect,closed=()):
   id='Yard'+('W' if i<0 else 'E')+str(abs(i))+('S' if j<0 else 'N')+str(abs(j))
   o=np.array([(i+.5)*19,(j+.5)*19,0])
   def make(f,o=o,ix=np.array(indices)):
+   f.surface_origin=o
    for mat in sorted(set(tiles[ix])):
     ids=ix[tiles[ix]==mat]
     pts=p[ids]

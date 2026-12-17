@@ -32,10 +32,16 @@ def lamps(city):
  """Actual world-space point emitters used by both rendering and review."""
  import math
  for k,x,y,z,a,_,sx,sy,sz in city['layout']:
-  if not (k.startswith(('Saddle','LeanTo')) or k in ('WallLamp','RimArch')):continue
+  if not (k.startswith(('Saddle','LeanTo','WallLoft')) or k in ('WallLamp','RimArch','ProcessionLamp')):continue
   for role,u,v,w,_ in city['pieces'][k]['sockets']:
    if role!='light':continue
    c,s=math.cos(a),math.sin(a)
+   if k=='ProcessionLamp':
+    # The socket records the oil cup. Emit beyond the approach pane so
+    # the opaque amber stock cannot swallow the point light.
+    v-=.264
+    yield (x+sx*u*c-sy*v*s,y+sx*u*s+sy*v*c,z+w*sz-.074,26)
+    continue
    yield (x+sx*u*c-sy*v*s,y+sx*u*s+sy*v*c,z+w*sz-.291,42 if k=='WallLamp' else 52)
 
 def local_key(db,pose,settings):
@@ -111,7 +117,7 @@ def render_statements(tree):
  import ast
  body=[s for s in tree.body if not(isinstance(s,ast.If) and not s.orelse
        and ast.unparse(s.test)=="__name__ == '__main__'")]
- unused={'bake','game','game_mask','main','publish'}
+ unused={'bake','game','game_mask','main','publish','response'}
  while True:
   referenced={n.id for stmt in body for n in ast.walk(stmt) if isinstance(n,ast.Name) and isinstance(n.ctx,ast.Load)}
   filtered=[s for s in body if not (isinstance(s,ast.FunctionDef) and s.name in unused-referenced

@@ -51,6 +51,16 @@ class RoomInputs(unittest.TestCase):
         light['watts']+=.1
         self.assertEqual(self.state(clay),'changed')
 
+    def test_web_response_is_ignored_only_while_unreferenced(self):
+        src=self.case.src/'finish.py'
+        script=(ROOT/'kits/materials/finish.py').read_text()
+        src.write_text(script)
+        old=self.capture()
+        src.write_text(script.replace('def response(key):','def response(key):\n print(key)'))
+        self.assertEqual(self.state(old),'captured')
+        src.write_text(script.replace('return mat','response(m)\n return mat'))
+        self.assertEqual(self.state(old),'changed')
+
     def test_packing_and_game_only_controls(self):
         src=self.case.src/'finish.py'
         script=(ROOT/'kits/materials/finish.py').read_text()+"\nassign('pine',.9,.54,.82,.34,25,.5,31,67,.32)\n"

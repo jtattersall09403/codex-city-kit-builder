@@ -96,6 +96,7 @@ def place(lib,put,at,roads):
  parapet(A,[(5.228,-18.45,11.3),(19.327,-18.101,11.3),(25.54,-17.764,11.3),(30.71,-15.73,11.3),(34.642,-9.531,11.3),(35.56,6.785,11.3)],(),trace=trace)
  parapet(A,[(12,34.97,11.3),(-2,33.82,11.3),(-17.91,32.93,11.3),(-25.493,31.14,11.3),(-31.726,27.988,11.3)],(),trace=trace)
  points=list(map(np.asarray,roads['Triumph']))
- for i in (1,4):flight(A,points[i],points[i+1],0,0)
+ import processional
+ processional.build(lib,A,points)
  parapet(A,[(28.5,32.04,11.3),(23,34.97,11.3),(12,34.97,11.3)],(),trace=trace)
  return trace

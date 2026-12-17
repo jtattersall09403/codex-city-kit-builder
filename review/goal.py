@@ -58,6 +58,9 @@ def check():
     if not rows or not all(r[flag] for r in rows.values()):pending['routes']=criteria['routes']
   path=base/'Review/berths.json'
   fleet=json.loads(path.read_text()) if path.exists() else {}
+  water=base/'Review'/'waterline.json'
+  audit=json.loads(water.read_text()) if water.is_file() else {}
+  if audit.get('failures')!=0 or not audit.get('checks') or audit.get('vessels')!=len(fleet):pending['boats']=criteria['boats']
   if not fleet or any(r['otherHulls'] or r['moorings']!=2 or r['underKeel']<=0 or r['intersect']>0 for r in fleet.values()):pending['boats']=criteria['boats']
  for name,test,criterion in [('sight',lambda d:any(r['concerns'] for r in d.values()),'placements'),('refit',lambda d:d['untried'] or not d['trials'],'reuse')]:
   p=root/'Review'/(name+'.json')

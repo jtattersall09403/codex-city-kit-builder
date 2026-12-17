@@ -133,7 +133,7 @@ def cloister(A,count=2,fountain=-1):
  chapel.court(A,count)
  for s in (-1,1):chapel.assemble(A,count,s,s==fountain)
 import blocks
-import returns,rings,backing,streetcraft,reedcourt
+import processional,arcades,returns,rings,backing,streetcraft,reedcourt
 from heraldry import signboard
 import arena_blocks
 def common(A,drains=True):
@@ -181,7 +181,7 @@ def factor(A,*,height=3.327):
  if height<3.2:raise ValueError('Topal board headroom')
  A('GuildBoard',0,0,height)
  A('MarkTopal',0,0,height)
-recipes={'ducal-pedestal':castle.stripped,'records-board':writs,'topal-factor':factor,'south-watch':southwatch.article,'ruin-gate':castle.gate,'watchwalk':watchwalk.article,'precinct':twyllbek.precinct,'landing':portcraft.landing,'promenade':promenade.gallery,'inlay':promenade.run,'common':common,'pier-repair':pier_repair,'arena':arena_blocks.court,'arena-join':arena_blocks.link,'outshut':reedcourt.house,'gallery':backing.gallery,'doorway':streetcraft.doorway,'stair-flanks':castle.flanks,'stalls':rings.stalls,'return':returns.wing,'sign':signboard,'row':blocks.row,'cloister':cloister,'shelter':shelter,'lookout':lookout,'council':council,'portico':portico,'forecourt':forecourt,'watercourt':watercourt,'pit':lambda A:A('Arena'),'garden':garden,'ruins':ruins,'bridge':bridge,'flight':flight,'terrace':parapet,'boardwalk':gang,'berth':moor,'slip':reedberth,'house':house,'hut':assemble,'quay':quay,'gate':gate,'repeat':repeat,'lodge':reed,'customs':customs}
+recipes={"ceremonial-stair":processional.from_plan,"street-tie":arcades.bridge,'ducal-pedestal':castle.stripped,'records-board':writs,'topal-factor':factor,'south-watch':southwatch.article,'ruin-gate':castle.gate,'watchwalk':watchwalk.article,'precinct':twyllbek.precinct,'landing':portcraft.landing,'promenade':promenade.gallery,'inlay':promenade.run,'common':common,'pier-repair':pier_repair,'arena':arena_blocks.court,'arena-join':arena_blocks.link,'outshut':reedcourt.house,'gallery':backing.gallery,'doorway':streetcraft.doorway,'stair-flanks':castle.flanks,'stalls':rings.stalls,'return':returns.wing,'sign':signboard,'row':blocks.row,'cloister':cloister,'shelter':shelter,'lookout':lookout,'council':council,'portico':portico,'forecourt':forecourt,'watercourt':watercourt,'pit':lambda A:A('Arena'),'garden':garden,'ruins':ruins,'bridge':bridge,'flight':flight,'terrace':parapet,'boardwalk':gang,'berth':moor,'slip':reedberth,'house':house,'hut':assemble,'quay':quay,'gate':gate,'repeat':repeat,'lodge':reed,'customs':customs}
 recipes['kerb']=kerb
 class Group:
  def __init__(self,rows,name='',origin=(0,0,0),angle=0):self.rows=rows;self.name=name;self.origin=np.array(origin);self.angle=angle
@@ -219,7 +219,7 @@ def catalogue():
  city=json.load(open('atlas/city.json'))
  entries={}
  for key,v in city['pieces'].items():
-  if key in ('Water','Land') or key.startswith(('Lane','Yard','Saddle','LeanTo','RimLink','LeanReed','Dormer','Soaker','MarchJoint','Pavement','TideSeat','Precinct')):continue
+  if key in ('Water','Land') or key.startswith(('Lane','Yard','TieFall','TieTile','TieArch','ProcessionHinge','Saddle','LeanTo','RimLink','LeanReed','Dormer','Soaker','MarchJoint','Pavement','TideSeat','Precinct')):continue
   g=geometry(city,key,0);pos=np.concatenate(list(g.values()))[:,:3]
   entries[key]=dict(bounds=[f(pos,0).astype(float).round(5).tolist() for f in (np.min,np.max)],materials=list(g),sockets=v['sockets'],proxies=len(v['hulls']),near=sum(n for _,i,n in v['0'])//3,far=sum(n for _,i,n in v['1'])//3)
   if key in ground_fittings.KIT:entries[key]['bedding']=ground_fittings.KIT[key].copy()
@@ -267,6 +267,7 @@ def variants(rows,entries):
   if key in twyllbek.variants:extras[key]=twyllbek.variants[key];continue
   if key in reedcourt.variants:extras[key]=reedcourt.variants[key];continue
   if key in backing.variants:extras[key]=backing.variants[key];continue
+  if key in processional.variants:extras[key]=processional.variants[key];continue
   if key in returns.variants:extras[key]=returns.variants[key];continue
   match=re.fullmatch(r'(?:Hip|Pitch)([1-9][0-9]*)x([1-9][0-9]*)',key)
   if not match:raise ValueError('unknown part '+key)

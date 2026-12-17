@@ -7,5 +7,8 @@
  ["Bath return",22,8,1,false],
  ["Guild link",9,27,1,false],
  ["Netmakers",27,35,2,true],
- ["North walk",35,17,2,true,[[-30,45.99],[-30,51.3]]]
+ ["North walk",35,17,2,true,[[-30,45.99],[-30,51.3]],{"segments":[
+   {"passage":false,"shades":[1,2],"folds":[0,3]},
+   {"face":"plaster","ivy":[1]}
+ ]}]
 ]

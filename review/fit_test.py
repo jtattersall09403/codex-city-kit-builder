@@ -15,7 +15,7 @@ def run(recipe,params):
    assert k==q[0] and p[5:]==q[5:]
    assert np.linalg.norm(frame(v)@np.array(p[1:4])+t-q[1:4])<.00001
    assert abs(q[4]-v-p[4])<.00001
-   assert k in catalog or k.startswith(('ArcadeRoof','Saddle','RimLink','Hip','LeanTo','LeanReed','Dormer','Soaker','MarchJoint','Pavement','TideSeat','Precinct'))
+   assert k in catalog or k.startswith(('TieFall','TieTile','TieArch','ProcessionHinge','ArcadeRoof','Saddle','RimLink','Hip','LeanTo','LeanReed','Dormer','Soaker','MarchJoint','Pavement','TideSeat','Precinct'))
  codes=Counter(p[0] for p in a);used.update(codes)
  seen=set()
  for k,x,y,z,rot,label,u,v,w in a:
@@ -105,6 +105,11 @@ for tiered in (False,True):run('ducal-pedestal',dict(steps=tiered))
 run('garden',dict(bays=5,truncated=True))
 run('topal-factor',{})
 run('stair-flanks',{})
+for drift in [-.32,.21,0.]:
+ u=np.array([drift,(1-drift**2)**.5])
+ run('ceremonial-stair',dict(axis=[[0,0,0],[0,9,3.9],[0,10.6,3.9],[*(np.array([0,10.6])+1.62*u),3.9],[*(np.array([0,10.6])+12.42*u),8.7]]))
+for profile in ['arch','tile','fall']:
+ run('street-tie',dict(seq=[[[2.7,0],[0,0]],[[2.7,4],[0,4]]] if profile!='arch' else [[[0,0]],[[0,4]]],profile=profile))
 run('common',{})
 for side in (-1,1):run('pier-repair',dict(side=side))
 run('quay',dict(bays=['warp','stairs','bitt'],rings=[0],wear=[2]))

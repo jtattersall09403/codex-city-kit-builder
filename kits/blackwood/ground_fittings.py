@@ -61,10 +61,11 @@ def _bed(f,a,b,stone,limit,*,round_plan=False):
             return (x+dist*u,y+dist*v,h)
         # Keep even the splayed corners and their relief inside the original
         # radial clearance. The buried skirt provides the required embedment.
-        space=(limit-.008-hypot(x,y))/hypot(u,v)
+        space=(limit-.006-hypot(x,y))/hypot(u,v)
         if f.lod:
-            bands.append(([point(-.012,.021),point(.025,.021),
-                           point(.044,.008),point(.044,-.069)],(stone,stone,'worn')))
+            toe=min(space,.062)
+            bands.append(([point(-.012,.020),point(.020,.020),
+                           point(toe,-.0065),point(toe,-.069)],(stone,stone,'earth')))
             continue
         t=i*tau/len(outline)
         wash=max(0,cos(t*9+phase+.49*sin(17*t)))**5
@@ -73,24 +74,29 @@ def _bed(f,a,b,stone,limit,*,round_plan=False):
         seam=(i+int(phase*5))%max(1,round(len(outline)/fault))
         crack=1 if seam==0 else .25 if seam==1 else 0
         rough=r.uniform(-1,1)
-        sink=.003*cos(4*t+phase)+.0013*rough-.008*crack-.003*wash
-        chip=.009*crack+.004*wash
-        rim=max(.014,.030+.003*sin(15*t+phase)+.003*rough-chip)
-        joint=rim+.004+.002*wash+.003*crack
-        # The approach is from -Y. The joint widens on the wheel track,
-        # with short, interrupted fans of grit away from the dipped edge.
-        trail=max(0,-v)*exp(-((x-track)/width)**2)
-        toe=min(space,joint+.017+.012*wash+.006*rough+trail*.064)
-        dirt='wet' if wash>.31 else 'earth'
+        sink=max(-.006,.003*cos(4*t+phase)+.0013*rough-.008*crack-.003*wash)
+        # Strike the repair flush. A broken stone arris remains close
+        # to the frame. A broader, continuous fillet of rammed fines
+        # reaches below even the worst permitted 15 mm crossfall.
+        chip=.004*crack+.003*wash
+        rim=max(.013,.021+.002*sin(15*t+phase)+.0014*rough-chip)
+        joint=rim+.003+.001*wash+.002*crack
+        # Gentle lobes independent of the chips in the rim
+        # carry the contact patch across the lower stones. The fillet fans
+        # out along a worn track on the traffic side without growing a lip.
+        trail=max(0,-v)*exp(-((x-track)/(2.2*width))**2)
+        spread=.075+.013*cos(5*t+phase)+.008*sin(11*t+1.53*phase)+.041*trail
+        toe=min(space,spread)
+        def bank(t):return joint+t*(toe-joint)
         face='basalt' if seam==0 else ('worn' if wash>.34 else stone)
         bands.append(([
             point(-.010,.017),point(.003,.020+.46*sink),
-            point(.008,.024+.69*sink),point(rim-.004,.023+sink),
-            point(rim,.016+.47*sink),point(joint,.011+.2*sink),
-            point(joint+.003,.013+.24*sink),
-            point(joint+.63*(toe-joint),.007+.003*rough),
-            point(toe,-.008),point(toe,-.069)],
-            ('basalt','worn',face,face,'basalt',dirt,'worn' if trail<.23 else 'basalt',dirt,'earth')))
+            point(.008,.023+.69*sink),point(rim-.003,.022+sink),
+            point(rim,.017+.47*sink),point(joint,.016+.2*sink),
+            point(bank(.18),.014+.32*sink),
+            point(bank(.56),.007+.001*sin(9*t+phase)),
+            point(toe,-.0065),point(toe,-.069)],
+            ('basalt','worn',face,face,'basalt','damp','basalt','basalt','earth')))
     for j,(p,finishes) in enumerate(bands):
         q=bands[j-1][0]
         for k,m in enumerate(finishes):
@@ -110,10 +116,10 @@ def _frame(f,w,d,m):
 
 def _settled(build):
     # Common fitting datum. The lower ironwork still clears the uncut
-    # paving by about 9 mm at the bottom of the grate openings.
+    # paving by about 5 mm at the bottom of the grate openings.
     @wraps(build)
     def place(f,**options):
-        with f.at(z=-.010):build(f,**options)
+        with f.at(z=-.014):build(f,**options)
     return place
 
 @_settled

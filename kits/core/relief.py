@@ -90,7 +90,7 @@ def form(key,level,mesh,detail='site',*,origin=None,meta=None,seal=False):
   if key.startswith(('Yard','Lane')):
    d*=.73
    d[np.any(np.isclose(np.abs(before[:,:,:2]),9.5 if key.startswith('Yard') else 12),axis=2)]=0
-  if origin is not None and mat in ('wash','setts','basalt'):
+  if origin is not None and (key.startswith('Yard') or mat in ('wash','setts','basalt')):
    # Terrain chunks share one world-space field. Motion across a seam is vertical
    # only, including at the nominal 0 m grade. Keep the exact plan coordinates.
    field=warp(unique+origin,316279,kind)

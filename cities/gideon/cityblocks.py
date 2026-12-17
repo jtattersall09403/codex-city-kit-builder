@@ -14,6 +14,8 @@ def fill(lib,at,homes,reserve,roads,width):
  byid={serial(k):h for k,h in enumerate(homes)}
  wings=[];links=[];extensions=[];polys=[]
  for name,i,j,h,through,*bends in specs:
+  parts=bends.pop()['segments'] if bends and isinstance(bends[-1],dict) else [{}]*(len(bends)+1)
+  if len(parts)!=len(bends)+1:raise ValueError((name,'one schedule per segment'))
   u=byid[i];v=byid[j]
   if side_taken:=((u.get('party') or {}).get('right') or (v.get('party') or {}).get('left')):raise ValueError((name,'occupied end'))
   sections=[face(u,1),*map(np.array,bends),face(v,-1)]
@@ -28,17 +30,20 @@ def fill(lib,at,homes,reserve,roads,width):
     if sh.Polygon([l,x,y,r]).intersection(pg).area>.001:raise ValueError((tag,'entered',t['name']))
    z=u['centre'][2]
    assert abs(z-v['centre'][2])<.01
-   if name=='North walk' and part==0:through=False
-   else:through=next(v[4] for v in specs if v[0]==name)
+   profile=parts[part]
+   if not isinstance(profile,dict) or set(profile)-{'passage','face','shades','folds','ivy'}:raise ValueError((tag,'bad frontage'))
+   opened=profile.get('passage',through)
+   if type(opened) is not bool:raise ValueError((tag,'bad passage'))
    A=at(*p,0,tag,z)
-   returns.wing(A,np.array([p,q,a,b])-p,h,through,'ochre' if i in (25,35) else 'plaster',registry=lib)
+   returns.wing(A,np.array([p,q,a,b])-p,h,opened,'ochre' if i in (25,35) else 'plaster',
+                registry=lib,face=profile.get('face'),shades=profile.get('shades'),folds=profile.get('folds',()),ivy=profile.get('ivy',()))
    reserve(pg,z-.359)
-   if not through:polys.append(pg)
+   if not opened:polys.append(pg)
    apron=sh.LineString([p,a]).buffer(-2.075,single_sided=True,cap_style='flat')
    extensions.append(apron)
    inc=sh.union_all([sh.LineString(np.array(line)[:,:2]).buffer(width(k)/2,cap_style='flat') for k,line in roads.items()])
    cut=pg.intersection(inc).area
-   wings.append(dict(name=tag,hosts=[u['name'],v['name']],ends=[i,j],footprint=list(pg.exterior.coords)[:-1],metres=round(length(a-p),3),back=round(length(q-b),3),area=pg.area,passage=through,levels=h,z=z,roadOverlap=cut))
+   wings.append(dict(name=tag,hosts=[u['name'],v['name']],ends=[i,j],footprint=list(pg.exterior.coords)[:-1],metres=round(length(a-p),3),back=round(length(q-b),3),area=pg.area,passage=opened,levels=h,z=z,roadOverlap=cut))
    if cut>.1:print('Road intrusion',tag,cut,flush=True)
    links.append([i,j])
  # Measure building components separately from road access.

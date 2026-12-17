@@ -8,7 +8,7 @@ from collections import Counter
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-STATES={'queued','active','retest','blocked','verified'}
+STATES={'paused','queued','active','retest','blocked','verified'}
 FIELDS='id level status title area finding next accept requires tested evidence links'.split()
 
 def need(ok,msg):
@@ -30,6 +30,21 @@ def current(root,row):
             with path.open('rb') as file:
                 if hashlib.file_digest(file,'sha256').hexdigest()!=sha:return False
     return True
+
+def stage_review(root,source,row):
+    # Milestones are assessed judgements. Passing a test only adds evidence.
+    if row['status']=='verified':return 100
+    proof=source.get('milestone')
+    if not proof:return None
+    score=proof.get('score')
+    need(type(score)==int and 0<=score<100,'Invalid milestone score')
+    if not current(root,dict(source,proof=proof)):return None
+    if score>=90:
+        need(all(isinstance(proof.get(k),str) and proof[k].strip()
+                 for k in ('measurement','comparison','remaining')), 'Incomplete phase review')
+        need(proof.get('majorOpen') is False,'A major issue prevents handoff')
+        need(len(proof['evidence'])>=2,'Include visual and measured evidence')
+    return score
 
 def analyse(doc,root,gates=()):
     root=Path(root).resolve()
@@ -63,12 +78,19 @@ def analyse(doc,root,gates=()):
             if not current(root,source) or any(r['status']!='verified' for r in deps):
                 row['status']='retest'
                 row['next']='Refresh the scoped proof and prerequisite checks. '+row['next']
+        row['score']=stage_review(root,source,row)
         rows[k]=row
         visiting.remove(k)
         return row
     items=[visit(k) for k in by]
+    missing={str(i):[r['id'] for r in items if r['level']==i and (r['score'] or 0)<90] for i in range(1,4)}
+    phase=next((i for i in range(1,4) if missing[str(i)]),4)
+    for row in items:
+        row['deferred']=row['level']!=phase and phase!=4
+        if row['deferred'] and row['status']=='active':row['status']='paused'
+        if not row['deferred'] and row['status']=='paused':row['status']='queued'
     totals={level:dict(Counter(i['status'] for i in items if str(i['level'])==level)) for level in doc['levels']}
-    return dict(schema=1,levels=doc['levels'],items=items,counts=totals)
+    return dict(schema=1,levels=doc['levels'],items=items,counts=totals,phase=phase,belowTarget=missing)
 
 def publish(root,gates=(),write=True):
     root=Path(root)
@@ -95,6 +117,7 @@ if __name__=='__main__':
         print(json.dumps(rows[0],indent=2))
         print('Scope',key(next(r for r in src['items'] if r['id']==args.item)))
     else:
+        print('Current phase',doc['phase'],'Remaining by level',doc['belowTarget'])
         print(doc['counts'])
         for r in doc['items']:
             if not args.level or r['level']==args.level:print(r['id'],r['status'],r['title'])

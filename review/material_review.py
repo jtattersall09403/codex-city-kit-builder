@@ -46,7 +46,7 @@ SCHEMA = 'physical-v1'
 def role(key):
     # Remove variant suffixes only for known generated families. Equal material
     # names or analogous silhouettes alone never imply interchangeable roles.
-    var = re.fullmatch(r'(Saddle|MarchJoint|Soaker|RimLink|LeanTo|LeanReed|TideSeat)[a-f0-9]{8,}', key)
+    var = re.fullmatch(r'(Saddle|MarchJoint|Soaker|RimLink|WallLoft|TieFall|TieTile|TieArch|LeanTo|LeanReed|TideSeat)[a-f0-9]{8,}', key)
     roof = re.fullmatch(r'(Hip|Pitch|DormerHip|DormerPitch|DormerPan|Pan|Firebreak)\d+(?:x\d+)?', key)
     yard = re.fullmatch(r'(Lane|Yard)[EW]\d+[NS]\d+', key)
     if var or roof or yard:

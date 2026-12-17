@@ -269,7 +269,7 @@ def make():
   lo,hi=boxes[k];center=world((lo+hi)*.5);radius=np.abs(R)@((hi-lo)*.5)
   put('placement',key,i,owner,g,k,x,y,z,a,u,v,w,*(center-radius).tolist(),*(center+radius).tolist())
   for j,(role,X,Y,Z,b) in enumerate(city['pieces'][k]['sockets']):
-   if role=='light':role='lamp' if k.startswith(('Saddle','LeanTo')) or k in ('WallLamp','RimArch') else 'window'
+   if role=='light':role='lamp' if k.startswith(('Saddle','LeanTo','WallLoft')) or k in ('WallLamp','RimArch','ProcessionLamp') else 'window'
    direction=R@[math.sin(b),-math.cos(b),0]
    put('socket',key,j,role,*world([X,Y,Z]),math.atan2(direction[0],-direction[1]))
   if k.startswith('Mark'):put('sign',key,owner,k)

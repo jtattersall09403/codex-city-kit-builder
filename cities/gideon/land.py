@@ -59,7 +59,19 @@ def grade(x,y):
    d,t=dist(x,y,p,q);d-=width(k)*.5
    nearest=np.where(d<mind,p[2]+(q[2]-p[2])*t,nearest);mind=np.minimum(mind,d)
  return mind,nearest
-def field(pads,retaining=()):
+def curtain_support(stations,offsets,*,inset=1.04):
+ # Each gate has two flanking towers on the road axis. The straight curtain
+ # joins their shoulders. Keep the centre mask and add only the inside of
+ # a splayed bay, stopping within the wall body (1.05 m to its inner face).
+ if len(stations)!=len(offsets) or inset<0:raise ValueError('curtain stations')
+ ring=sh.Polygon([p for shoulders in offsets for p in shoulders])
+ plan_area=sh.Polygon(stations)
+ if not ring.is_valid or not plan_area.is_valid:raise ValueError('crossed curtain')
+ support=plan_area.union(ring.buffer(-inset,join_style='mitre'))
+ if support.geom_type!='Polygon' or support.interiors:raise ValueError('broken curtain')
+ return list(support.exterior.coords)[:-1]
+
+def field(pads,retaining=(),*,support=None):
  n=1201
  def mask(polys):
   im=Image.new('L',(n,n));d=ImageDraw.Draw(im)
@@ -85,7 +97,13 @@ def field(pads,retaining=()):
  shoreline=np.minimum(shoreline,np.where((x<-33)&(x>-113)&(y<-43)&(y>-80),-y-72+np.sin(x*.16)*2+detail*.69,999))
  z=np.clip(shoreline*.42,-3.6,2.02)+.28*detail+.58*noise(13)+.038*noise(.82)
  z+=np.clip((x-105)/17,0,4)*np.clip(shoreline*.24,0,1)
- z=np.where(city>-.6,2.367+.048*detail,z)
+ # Extra gate returns support paving only. Preserve the shore, tidal
+ # channels and hill mask. Road beds and existing surveyed pads still win.
+ floor=city>-.6
+ if support is not None:
+  # Keep a metre free for the blur kernel behind the x=-80 channel edge.
+  floor|=(mask([support])>0)&(x>-79.)
+ z=np.where(floor,2.367+.048*detail,z)
  core=mask([[(-30,-14),(-10,-19),(25,-16),(34,0),(34,25),(19,31),(-24,32),(-32,17)]])
  z=np.maximum(z,np.clip(11.14+signed(core)*.67,0,11.14)+.16*detail-22*(city<0))
  for cx,cy,z0,r in [(*register.place(104,34,'Giovesse'),13.12,30.1),(*register.place(139.21875,-171.5647,'Watch'),7.04,10)]:
@@ -157,6 +175,10 @@ def field(pads,retaining=()):
   # The side beyond the cheek drops to the lower building pad.
   if p[2]<3:
    z=np.where((d>2.11)&(d<4.38)&(t>.073)&(t<.99),np.minimum(z,2.438),z)
+ # Clear the two outer vaults without removing the core supporting the stair.
+ flight=roads["Triumph"][1:6]
+ along=np.minimum.reduce([dist(x,y,p,q)[0] for p,q in zip(flight,flight[1:])])
+ z=np.where((along>.63)&(along<8.52)&(y < -19.26),np.minimum(z,2.455+.016*detail),z)
  # Land is stepped under the outer masonry so the rear of a hut cannot inherit the keep's level.
  cx,cy=register.place(104,34,'Giovesse')
  outer=(np.abs(x-cx)<24)&(y>cy-19.8)&(y<cy+20)

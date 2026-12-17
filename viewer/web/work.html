@@ -73,6 +73,7 @@ ul{padding-left:20px;color:var(--sub);font-size:14px}li+li{margin-top:6px}
 <nav aria-label="Survey"><a href="materials.html">Material register</a><a href="inspection.html">Field register</a><a href="./">Explore the city</a></nav></header>
 <main>
 <h1>Work register</h1>
+<p id="phase"></p>
 <p>Follow a finding from the construction detail to the finished site. Open any item to see the next step, the evidence and what it takes to verify the work.</p>
 <p id="notice" role="status">Loading the work register…</p>
 <noscript><a href="work.json">Read the work data</a></noscript>
@@ -83,7 +84,7 @@ ul{padding-left:20px;color:var(--sub);font-size:14px}li+li{margin-top:6px}
 <label>Search<input id="q" type="search" placeholder="Item, area, finding or evidence" autocomplete="off"></label>
 <label>Level<select id="level"><option value="">All levels</option></select></label>
 <label>Status<select id="status"><option value="">All items</option><option value="open">All open</option>
-<option value="active">Active</option><option value="retest">Retest</option><option value="queued">Queued</option><option value="blocked">Blocked</option><option value="verified">Verified</option>
+<option value="active">Active</option><option value="retest">Retest</option><option value="paused">Paused</option><option value="queued">Queued</option><option value="blocked">Blocked</option><option value="verified">Verified</option>
 <optgroup label="Testing"><option value="tested">Tested</option><option value="untested">Untested</option></optgroup></select></label>
 <label>Sort by<select id="sort"><option value="progress">Progress</option><option value="active">Active first</option><option value="level">Level and ID</option><option value="area">Area</option><option value="title">Title</option><option value="requires">Most prerequisites</option></select></label>
 <button id="resetFilters" type="button">Reset</button>
@@ -96,7 +97,7 @@ ul{padding-left:20px;color:var(--sub);font-size:14px}li+li{margin-top:6px}
 <script type="module">
 const $=id=>document.getElementById(id)
 const fields=['q','level','status','sort']
-const statuses=['active','retest','queued','blocked','verified']
+const statuses=['active','paused','retest','queued','blocked','verified']
 const compare=new Intl.Collator('en',{numeric:true,sensitivity:'base'}).compare
 const label=s=>s[0].toUpperCase()+s.slice(1)
 const node=(tag,text,cls)=>{
@@ -121,7 +122,7 @@ const chosen=(v,filter)=>!filter||(
 const compareRows=(a,b)=>{
  const key=$('sort').value
  const byState=statuses.indexOf(a.status)-statuses.indexOf(b.status)
- const first=key==='progress'?Number(b.status==='verified')-Number(a.status==='verified')||
+ const first=key==='progress'?(b.score??-1)-(a.score??-1)||Number(b.status==='verified')-Number(a.status==='verified')||
    Number(b.tested)-Number(a.tested)||byState:
    key==='active'?byState:key==='requires'?b.requires.length-a.requires.length:
    key==='area'||key==='title'?compare(a[key],b[key]):0
@@ -138,6 +139,7 @@ function query(){
  return p.size?'?'+p:location.pathname
 }
 function renderLevels(){
+ $('phase').textContent=(data.phase===4?'Final pass across all levels':'Now working on level '+data.phase+' · '+data.levels[data.phase])+'. Each item needs a current review of at least 90% before moving on. A dash means the item has no current score. Tests alone do not count as a rating.'
  for(const [num,name] of Object.entries(data.levels)){
   $('level').add(new Option('Level '+num,num))
   const all=data.items.filter(v=>String(v.level)===num)
@@ -151,7 +153,7 @@ function renderLevels(){
    stat.prepend(node('strong',n))
    figures.append(stat)
   }
-  b.append(figures)
+  b.append(figures,node('small',(all.length-data.belowTarget[num].length)+' of '+all.length+' at 90% or higher'))
   b.onclick=()=>{
    $('level').value=$('level').value===num?'':num
    filter()
@@ -226,7 +228,7 @@ function makeRow(v){
  b.type='button'
  b.setAttribute('aria-expanded',String(selected===v.id))
  const subject=node('span',null,'subject')
- subject.append(node('span',v.title,'title'),node('span','Level '+v.level+' · '+v.area,'area'))
+ subject.append(node('span',v.title,'title'),node('span',(v.score==null?'—':v.score+'%')+' · Level '+v.level+' · '+v.area+(v.deferred?' · Later phase':''),'area'))
  b.append(node('span',v.id,'id'),subject,node('span',v.finding,'finding fine'),node('span',label(v.status),v.status),
     node('span',v.tested?'Tested':'Untested','fine'))
  b.onclick=()=>expand(v.id)
@@ -240,7 +242,7 @@ function render(){
  const rows=data.items.filter(v=>(!level||String(v.level)===level)&&chosen(v,$('status').value)&&words.every(w=>v.text.includes(w))).sort(compareRows)
  for(const b of $('levels').children)b.setAttribute('aria-pressed',String(b.dataset.level===level))
  $('counts').textContent=rows.length+' of '+data.items.length+' items · '+tally(rows).map(([n,t])=>n+' '+t.toLowerCase()).join(' · ')
- $('order').textContent=$('sort').value==='progress'?'Verified first, then tested work within open items.':''
+ $('order').textContent=$('sort').value==='progress'?'Current ratings first, then recorded tests.':''
  $('empty').hidden=!!rows.length
  $('list').replaceChildren(...rows.map(makeRow))
  $('notice').hidden=!selected||rows.some(v=>v.id===selected)

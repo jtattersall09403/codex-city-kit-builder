@@ -100,7 +100,7 @@ def bake(n=2048,game=False,*,ends=False):
             from dds import emit
             emit(name,False)
             emit(name,True)
-    responses = {k:finish.profiles[k]._asdict() for k in profiles}
+    responses = {k:finish.response(k) for k in profiles}
     for path,records in ((Path('materials/index.json'),profiles),
                          (Path('atlas/response.json'),responses)):
         table = json.loads(path.read_text()) if path.exists() else {}

@@ -70,7 +70,7 @@ def saddle(f,r,levels,openway):
    f.beam('patina',e,g,.144,.338,.012)
  f.beam('clay',L,R,.261,rounds=10)
  for t in [0,1]:f.socket('ridge',*mix(L,R,t))
-def wing(A,ends,levels=2,passage=False,upper='plaster',registry=None):
+def wing(A,ends,levels=2,passage=False,upper='plaster',registry=None,*,face=None,shades=None,folds=(),ivy=()):
  r=np.array(ends,float)
  if r.shape!=(4,2) or not np.isfinite(r).all() or levels not in (1,2,3):raise ValueError('four section points and storey count')
  p,q,a,b=r
@@ -85,14 +85,38 @@ def wing(A,ends,levels=2,passage=False,upper='plaster',registry=None):
  for side,(o,e) in enumerate([(p,a),(b,q)]):
   L=length(e-o);angle=atan2(*(e-o)[::-1])
   bays=max(1,round(L/3.2));spacing=L/bays
+  if not side:
+   # Explicit schedules use zero-based bays along the public frontage.
+   # Keep corner lamps clear of projecting canvas and all passage arches open.
+   hood=tuple(range(1,bays,2)) if shades is None and not passage else tuple(shades or ())
+   for arr in (hood,folds,ivy):
+    if len(set(arr))!=len(arr) or any(type(j) is not int or not 0<=j<bays for j in arr):
+     raise ValueError('Invalid frontage bay')
+   if hood and shades is not None and spacing<2.22:raise ValueError('Shade requires a window bay')
+   if hood and (passage or 0 in hood):raise ValueError('Keep shades clear of lamps and passages')
+   if face not in (None,'plaster','ochre','brick'):raise ValueError('Unknown upper wall')
+   if folds and ((face or upper)!='ochre' or levels<2 or spacing<2.22):
+    raise ValueError('Folded shutters require a bare upper light')
+   if any(j==bays-1 for j in ivy):raise ValueError('Drape between adjacent lights')
   for j in range(bays):
    mid=mix(o,e,(j+.5)/bays)
    for lv in range(levels):
-    wall=upper if lv else 'brick'
+    wall=(face if face and not side else upper) if lv else 'brick'
     opening='solid' if (side and (j%2 or not lv)) or spacing<2.22 else 'light'
     k='PassageArch' if passage and not lv else select(wall+opening,j,lv,side)
     A(k,*mid,lv*3.4,angle,spacing/3.2)
-   if not side and bays>1 and j%2 and not passage:
-    A('Shade',*mid,3.306,angle,min(1,spacing/3.2))
+   if not side:
+    sx=spacing/3.2;inward=np.array([-sin(angle),cos(angle)])
+    # The outer hinge knuckles enter the wall just inside the stone piers.
+    # Centre the 2.35 m folded leaves on the 1.44 m domestic opening.
+    if j in folds:
+     A('ShutterFold',*(mid+.126*inward),4.021,angle,.815*sx,1,.614)
+    if j in hood:
+     # Widen the explicit hood to carry the lower braces outside both shutters.
+     if shades is None:A('Shade',*mid,3.306,angle,min(1,sx))
+     else:A('Shade',*(mid-.015*inward),3.226,angle,sx*1.102,1,.87)
+    if j in ivy:
+     edge=mix(o,e,(j+1)/bays)
+     A('Ivy',*(edge-.245*inward),3.4*levels-.146,angle,.62*sx,1,1.165)
    if not side and j==0 and bays>1:
     A('WallLamp',*mix(o,e,.115/bays),3.103,angle)

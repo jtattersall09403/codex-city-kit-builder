@@ -1,0 +1,6 @@
+[
+ {"name":"Chandler's shelter","origin":["Tenement 15",2,1,-1.35,1.48],"target":["Cloister 1",1,0],"profile":"fall","use":"Candle household to the outer sacristy wall over Cloister north"},
+ {"name":"Brine arcade","origin":["Tenement 38",2,0],"target":["Dibellaseum",3,0],"profile":"tile","use":"Quay backwalk and temple drainage, separate from gutting room"},
+ {"name":"Lamp arch","origin":["Tenement 30",2,0,-1.49,1.35],"target":["Smithy",0,0,-1.35,1.45],"profile":"arch","use":"Open masonry tie over the fire break north of the lamp repairer's oil bay"},
+ {"name":"Seed arcade","origin":["Tenement 20",3,0,-1.33,1.48],"target":["Tenement 28",1,1],"via":[[[10.24,-45.38],[8.15,-43.5]],[[13.6,-45.54],[13.2,-43]]],"profile":"tile","use":"Sheltered passage north of the white ruins from seed house to the south arcade"}
+]

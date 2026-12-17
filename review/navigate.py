@@ -7,7 +7,8 @@ from scipy.sparse.csgraph import connected_components,breadth_first_order
 from fabric import frame
 site=json.load(open('survey/district.json'));city=json.load(open('atlas/city.json'))
 stream=np.memmap('atlas/city0.bin',dtype='<f4',mode='r').reshape(-1,8)
-exe=Path(__file__).resolve().parents[2]/'scratch/reach'
+import os
+exe=Path(os.environ.get('KIT_BINARY_CACHE',Path(__file__).resolve().parents[2]/'scratch'))/'reach'
 from itertools import product
 cube=np.array(list(product([-.5,.5],repeat=3)))
 def mesh(k,vis):

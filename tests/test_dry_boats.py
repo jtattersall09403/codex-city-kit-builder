@@ -1,0 +1,80 @@
+"""Static hulls keep the open well dry above a continuous cell water plane."""
+from pathlib import Path
+import sys
+import json
+import unittest
+import numpy as np
+from embreex.rtcore_scene import EmbreeScene
+from embreex.mesh_construction import TriangleMesh
+
+ROOT = Path(__file__).resolve().parents[1]
+for path in ('kits/core','kits/blackwood','kits/materials','cities/gideon','review'):
+    sys.path.insert(0, str(ROOT/path))
+from fabric import Fabric
+import headroom
+import marshboats
+import portcraft
+
+
+def heights(mesh, xy, axis=2, direction=-1):
+    start=np.insert(xy,axis,-5*direction,axis=1).astype('f')
+    vector=np.zeros_like(start)
+    vector[:,axis]=direction
+    ray=mesh.run(start,vector,output=1)
+    if not (ray['geomID']>=0).all():
+        raise AssertionError('Hole in section at '+str(start[ray['geomID']<0][:3]))
+    return (ray['tfar']-5.)*direction
+
+
+class Hull(unittest.TestCase):
+    def test_dry_well_at_both_levels(self):
+        lib={}
+        marshboats.register_parts(lib)
+        portcraft.register_parts(lib)
+        dims={key:portcraft.CRAFT[key][:2] for key in ('Canoe','Wherry','Ferry')}
+        dims['Float']=(10.25,1.637)
+        path=ROOT/'kits/materials/scales.json'
+        meta=json.loads((path if path.exists() else Path('materials/index.json')).read_text())
+        for k,(length,width) in dims.items():
+            for lod in (0,1):
+                with self.subTest(key=k,lod=lod):
+                    f=Fabric(k,lod)
+                    lib[k](f)
+                    m=f.pack(meta,detail='assembly')
+                    tri=np.vstack([v[:,:3] for v in m.values()]).reshape(-1,3,3)
+                    mesh=EmbreeScene()
+                    geometry=TriangleMesh(mesh,tri)
+                    # Include the narrowing ends and both inner cheeks. Deck
+                    # and cabin are separate pieces, so cannot hide a leak.
+                    x,y=np.meshgrid(np.arange(-length/2+.006,length/2,.012),
+                                    np.arange(-width*.4,width*.4,.012))
+                    select=abs(y)<width*.385*(1-.864*abs(2*x/length)**2.6)-.004
+                    h=heights(mesh,np.column_stack((x[select],y[select])))
+                    self.assertGreater(h.min(),.100)
+                    # The keel and rim retain the original waterline.
+                    self.assertAlmostEqual(float(tri[:,:,2].min()),-.337,delta=.006)
+                    for sign in (-1,1):
+                        side=heights(mesh,np.array([[.018,0.]]),axis=1,direction=-sign)[0]
+                        self.assertAlmostEqual(sign*side/width,.425,delta=.012)
+                        rim=heights(mesh,np.array([[0.,sign*width*.463]]))[0]
+                        self.assertAlmostEqual(float(rim),.361,delta=.009)
+                    np.testing.assert_allclose(f.hulls[0][:6],[0,0,-.238,.87*length,width*.688,.161])
+                    for s,box in zip((-1,1),f.hulls[1:3]):
+                        np.testing.assert_allclose(box[:6],[0,s*width*.407,.064,length*.716,.108,.642])
+                    self.assertEqual(len(f.hulls),6)
+                    floor=f.hulls[3][2]+f.hulls[3][5]/2
+                    self.assertAlmostEqual(float(heights(mesh,np.array([[-.1,0.]]))[0]),floor,delta=.013)
+                    # Clear the old overhead of the covered ferry by alighting
+                    # half a metre forward of centre. Test at the landing
+                    # point and through the drop into the well.
+                    if k!='Float':
+                        u=-.55 if k in ('Ferry','Wherry') else 0.
+                        p=np.array([u-.01,0.,floor])
+                        q=np.array([u+.01,0.,floor])
+                        self.assertIsNone(headroom.test(tri,p,q,bottom=.02))
+                        start=np.array([u,-width/2-.83,.468])
+                        self.assertIsNone(headroom.test(tri,start,p))
+                        self.assertGreater(width*.407-.054,headroom.RADIUS)
+
+if __name__=='__main__':
+    unittest.main()

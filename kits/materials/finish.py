@@ -144,8 +144,18 @@ def bake(key):
  im.save('atlas/'+key+'_r.webp',lossless=True,method=1)
  print(key,'roughness',np.round(np.percentile(r,[5,50,95]),3),flush=True)
 
+def response(key):
+ # Use each channel's own packed width. Silt mixes 4K tint with 2K relief.
+ from PIL import Image
+ widths={}
+ for suffix in ('','_n','_r'):
+  file=key+suffix+'.webp'
+  with Image.open(Path('atlas')/file) as texture:
+   widths[file]=texture.width
+ return {**profiles[key]._asdict(),'mapSizes':widths}
+
 def main():
  keys=json.loads(Path('materials/index.json').read_text())
  for k in keys:bake(k)
- Path('atlas/response.json').write_text(json.dumps({k:profiles[k]._asdict() for k in keys},indent=1))
+ Path('atlas/response.json').write_text(json.dumps({k:response(k) for k in keys},indent=1))
 if __name__=='__main__':main()

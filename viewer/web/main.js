@@ -297,7 +297,7 @@ async function init(){
  materials.amber.emissive.setHex(0xff9949);materials.amber.emissiveIntensity=.94;
  materials.tidal=new T.MeshStandardMaterial({color:0x13292c,normalScale:new T.Vector2(.19,.14),roughness:.17,metalness:.19});
  soil.install(materials);
- textures=createTextureStream(renderer,materials,schedule,updateStatus);
+ textures=createTextureStream(renderer,materials,schedule,updateStatus,response);
  new RGBELoader().load('sky.hdr',t=>{t.mapping=T.EquirectangularReflectionMapping;scene.environment=scene.background=t;scene.environmentIntensity=.57;scene.backgroundIntensity=.63;scene.backgroundRotation.x=scene.environmentRotation.x=Math.PI/2;schedule()});
  loadDistrict=async()=>{
  async function binary(path){

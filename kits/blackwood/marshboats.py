@@ -1,12 +1,35 @@
 """Shallow work craft and visiting twin-hull houseboat. All mooring coordinates in metres."""
 from estuary import *
+# Whole-cell water penetrates any open well below datum. A raised sole
+# follows the sheer over sealed bilges. Keep the original outside section.
+SOLE=.124
+def _boards(f,a,c,count):
+ # A continuous dark bed already closes the well. Separate bevelled board
+ # edges seat on it, narrowing toward the stems without a slit to the water.
+ def arris(section,j):
+  x,w,z=section[5]
+  high=2*w*(.5-j/count)
+  low=2*w*(.5-(j+1)/count)
+  return [(x,high-.001,z),(x,high-.004,z+.014),
+          (x,low+.004,z+.014),(x,low+.001,z)]
+ # Unroll the 14 mm rise and 3 mm run across each cut edge.
+ cut=hypot(.014,.003)-.003
+ shift=(cut,0,0,-cut)
+ for j in range(count):
+  p,q=arris(a,j),arris(c,j)
+  for k in range(3):
+   face=[p[k],p[k+1],q[k+1],q[k]]
+   uv=[(point[1]+shift[h],point[0]) for point,h in zip(face,(k,k+1,k+1,k))]
+   f.face('drift',face,(.143*j,.317*j),uv=uv)
+
 def dugout(f,l=6.32,b=1.31):
  n=18 if not f.lod else 10
  def station(t):
   w=b*.5*(1-.864*abs(t)**2.6);z=.361+.268*abs(t)**3
   # shell and hollow interior. Transverse section winds outwards.
   h=-.337+.184*abs(t)**4
-  return [(t*l*.5,w*u,v) for u,v in [(-.622,h),(.622,h),(.928,z*.32),(1,z),(.77,z),(.653,h+.167),(-.653,h+.167),(-.77,z),(-1,z),(-.928,z*.32)]]
+  floor=SOLE+.060*abs(t)**4-(0 if f.lod else .014)
+  return [(t*l*.5,w*u,v) for u,v in [(-.622,h),(.622,h),(.928,z*.32),(1,z),(.77,z),(.747,floor),(-.747,floor),(-.77,z),(-1,z),(-.928,z*.32)]]
  sections=[station(t) for t in np.linspace(-1,1,n+1)]
  for a,c in zip(sections,sections[1:]):
   for j in range(10):
@@ -14,18 +37,31 @@ def dugout(f,l=6.32,b=1.31):
    pts=[a[j],a[k],c[k],c[j]]
    f.face('drift' if j in (0,1,2,8,9) else 'oak',pts,uv=[(p[2] if abs(a[j][2]-a[k][2])>.01 else p[1],p[0]) for p in pts])
   for j in [3,8]:f.beam('cedar',a[j],c[j],.068,rounds=6)
- for s in (-1,1):
+ # The curved sides narrow to cut end grain on either side of the
+ # projecting stem post. Close the concave end with five convex faces.
+ for s,p in [(-1,sections[0]),(1,sections[-1])]:
+  for row in [(0,1,5,6),(1,2,5),(2,3,4,5),(9,0,6),(9,6,7,8)]:
+   f.face('drift',[p[j] for j in row[::s]])
   with f.at(l*.496*s,0,.069):
    f.box('drift',0,0,.189,.093,.184,.776,.019)
    f.beam('drift',(0,0,.491),(.217*s,0,.894),.132,rounds=7)
    f.beam('lozenge',(.205*s,0,.842),(.096*s,0,1.067),.128,rounds=6)
    binding(f,0,0,.363,.117)
  for t in [-.727,-.332,0,.332,.727]:
-  p=station(t);f.beam('drift',p[5],p[6],.078)
-  for j,k in [(5,4),(6,7)]:f.beam('drift',p[j],p[k],.074)
+  p=station(t)
+  f.beam('drift',p[5],p[6],.024 if f.lod else .052,.078)
+  for j,k in [(5,4),(6,7)]:f.beam('drift',p[j],p[k],.074,.043)
   if abs(t)>.7:f.box('drift',t*l*.5,0,.293,.172,b*.685,.092,.014)
  f.hit(0,0,-.238,.87*l,b*.688,.161)
  for s in [-1,1]:f.hit(0,s*b*.407,.064,l*.716,.108,.642)
+ # Inboard collision is independent of the existing keel and outer rails.
+ # Its ends follow the hull taper without projecting past the side boxes.
+ top=SOLE+.006
+ for x,span,width in [(0,.45,.688),(-.291,.132,.514),(.291,.132,.514)]:
+  f.hit(l*x,0,top-.032,l*span,b*width,.064)
+ if not f.lod:
+  count=2*round(b*.747/.37)+1
+  for a,c in zip(sections,sections[1:]):_boards(f,a,c,count)
 def raft(f):
  for j in range(8):
   y=(j-3.5)*.189

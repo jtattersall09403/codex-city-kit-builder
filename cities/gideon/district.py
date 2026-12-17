@@ -212,17 +212,25 @@ def build(lib,put):
  quaywork.install(lib,put,at,homes,scene)
  from domestic import dress
  dress(lib,homes,at)
- sample=field(pads,retaining)
+ import arcades
+ from fabric import site_plan
+ arcades.install(lib,at,homes,site_plan("ties.json"))
+ support=curtain_support(wall,offsets)
+ sample=field(pads,retaining,support=support)
  import public_space
- public_space.install(lib,put,sample,wall,triangulation,homes,roads,width,rect,closed)
+ public_space.install(lib,put,sample,support,triangulation,homes,roads,width,rect,closed)
  lib['Land']=lambda f:terrain(f,sample)
  lib['Water']=lambda f:f.face('glaze',[(-2500,-2500,0),(2500,-2500,0),(2500,2500,0),(-2500,2500,0)])
  import lanes
  cut=sh.union_all([sh.box(-10,-85.6,10,-65.6),sh.LineString([(75.2,-44.4),(103,-42)]).buffer(3.34,cap_style='flat')])
  cx,cy=register.place(104,34,'Giovesse')
  cut=sh.union_all([cut,sh.box(cx-17.894,cy-13.47-10.52,cx-3.925,cy-13.47)])
- for start,end in [roads['Giovesse'][-3:-1],roads['Triumph'][1:3],roads['Triumph'][4:6]]:
-  cut=sh.union_all([cut,sh.LineString([start[:2],end[:2]]).buffer(3.616,cap_style='flat')])
+ start,end=roads['Giovesse'][-3:-1]
+ cut=sh.union_all([cut,sh.LineString([start[:2],end[:2]]).buffer(3.616,cap_style='flat')])
+ # Remove the full road and both raised shoulders beneath the entire
+ # ceremonial stair. The turning landing uses its own mitred paving.
+ axis=sh.LineString([p[:2] for p in roads['Triumph'][1:6]])
+ cut=sh.union_all([cut,axis.buffer(width('Triumph')/2+1.49,cap_style='flat')])
  extensions=extra+[sh.box(-53.84,-14.24,-49.81,1.421),sh.box(-45.08,-7.08,-43.86,1)]
  for h in homes:
   if h['name'].startswith(('Tenement','Cloister','General store','Company','Jail','Herbalist','Bathhouse','Smithy','Weaver','Dyer')):

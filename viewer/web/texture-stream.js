@@ -40,7 +40,7 @@ function webpWidth(header){
  if(type===0x56503820)return b.getUint16(26,true)&0x3fff;
  throw new Error('Unsupported WebP header');
 }
-export function createTextureStream(renderer,materials,schedule,updateStatus){
+export function createTextureStream(renderer,materials,schedule,updateStatus,response={}){
  const compact=(navigator.deviceMemory||8)<=4||matchMedia('(pointer:coarse)').matches;
  const budget=(compact?224:448)*mib;
  const ratio=new T.Vector2(),size=new T.Vector2();
@@ -54,7 +54,8 @@ export function createTextureStream(renderer,materials,schedule,updateStatus){
    const repeat=name==='tidal'?[250,187]:name==='silt'&&slot!=='map'?[245,245]:[1,1];
    const file=(name==='tidal'?'wash':name)+suffix+'.webp';
    material[slot]=placeholder(slot);
-   entries.push({name,material,index,slot,repeat,file,native:0,width:0,target:0,busy:false,error:false});
+   const hint=response[name==='tidal'?'wash':name]?.mapSizes?.[file];
+   entries.push({name,material,index,slot,repeat,file,native:Number.isInteger(hint)&&hint>0?hint:0,width:0,target:0,busy:false,error:false});
   }
  }
  let signature='',timer,active=0,lost=false,epoch=0,pending=false,finished=0,total=0,slow=false;
@@ -68,7 +69,10 @@ export function createTextureStream(renderer,materials,schedule,updateStatus){
   const response=await fetch(entry.file,entry.retry?{cache:'reload'}:{});
   if(!response.ok)throw new Error('Texture unavailable '+entry.file);
   const blob=await response.blob();
-  entry.native=webpWidth(await blob.slice(0,32).arrayBuffer());
+  const native=webpWidth(await blob.slice(0,32).arrayBuffer());
+  if(generation!==epoch||lost)return;
+  if(native!==(entry.native||4096))rebalance=true;
+  entry.native=native;
   const width=Math.min(entry.target,entry.native,renderer.capabilities.maxTextureSize);
   if(!width||lost||generation!==epoch||width===entry.width)return;
   const options={imageOrientation:'flipY',premultiplyAlpha:'none',colorSpaceConversion:'none'};
@@ -89,6 +93,7 @@ export function createTextureStream(renderer,materials,schedule,updateStatus){
    entry.width=width;
   }finally{bitmap.close()}
  }
+ let lastDemand,rebalance=false;
  function pump(){
   if(lost)return;
   const queue=entries.filter(e=>!e.error&&!e.busy&&e.target&&e.width!==Math.min(e.target,e.native||Infinity,renderer.capabilities.maxTextureSize));
@@ -107,7 +112,12 @@ export function createTextureStream(renderer,materials,schedule,updateStatus){
      }
     }
    })().catch(error=>{entry.error=true;console.warn('Unable to load '+entry.file,error)}).finally(()=>{
-    entry.busy=false;active--;pump();
+    entry.busy=false;active--;
+    if(!active&&rebalance&&lastDemand&&!lost&&!pending){
+     // Reconcile unlisted or stale dimensions with headers. Reuse the
+     // existing probe so an idle view settles exactly like the next frame.
+     plan(...lastDemand);
+    }else pump();
     // Batch updates. A city frame can submit millions of triangles.
     finished++;
     if(!active||finished===Math.ceil(total/3)||(!slow&&(finished===5||finished===Math.ceil(total*.72))))schedule();
@@ -115,6 +125,7 @@ export function createTextureStream(renderer,materials,schedule,updateStatus){
   }
  }
  function plan(counts,span,visible){
+  lastDemand=[counts,span,visible];rebalance=false;
   const wanted=[];
   for(const e of entries){
    e.target=0;
