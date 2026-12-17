@@ -47,6 +47,9 @@ class Fabric:
    scale=3.6 if m in ('plaster','ochre') else 3.2 if m=='brick' else 4 if m in ('oldstone','splash') else 2
    if m in ('fired','smoked','worn','wet'):shift=((a[0]*.634+a[1]*.371+a[2]*1.34)%1,(a[0]*.347-a[1]*.118+a[2]*.838)%1)
    else:shift=(((self.org@self.R[:,0])+.359*self.org[1])/scale%1,self.org[2]/scale%1)
+  if not self.lod and m in ('freestone','ivory','patina','basalt'):
+   from dressed_stock import course
+   if course(self,m,x,y,z,w,d,h,b,shift):return
   if not self.lod and m in ('cedar','oak','drift') :
    from worked import timber
    if m=='drift':shift=(abs((x*.317+y*.284+z*.13)%1),abs((x*.738+y*.97+z*.543)%1))

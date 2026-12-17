@@ -20,9 +20,9 @@ def make():
   rec['revision']=digest
  for i,(key,x,y,z,a,g,*s) in enumerate(scene['layout']):
   ids[g].append(i)
-  if key.startswith(('Delta','WatchApron','Mark','Rim','Saddle','Scarp','StairWing','LeanTo','Stoop','Catch','Boot','Cistern','Scupper','DoorFlags','Eave','ThatchHem','PileSister','WarpEye','WearSill','LeanReed')) or key in ['Stoop','RainShoe','Abutment','CloisterArc','Pent','Lily','Petal','Knee','Casement','StairSeat','Terrace','WallFont','GalleryBay','StoneSeat','Hatch','WallLamp','Strongbox','Shade','Grate','Capstan','RingBitt','Fender','SpoutRun','ReedSign','Medallion','GuildBoard','TideStaff','Slip','Bank','Davit','Landing','Turn','Walk','Ropewalk','Viaduct','Causeway','Throat','Belvedere','Bastion','Curtain','Loggia','DucalGate','DucalReturn','Twyllbek','Shard','Ruin','Keep','Pronaos','WatchDrum','Arena','Stele','Stair']:
+  if key.startswith(('Delta','WatchApron','Mark','Rim','Saddle','Scarp','StairWing','LeanTo','Stoop','Catch','Boot','Cistern','Scupper','DoorFlags','Eave','ThatchHem','PileSister','WarpEye','WearSill','LeanReed')) or key in ['Stoop','RainShoe','Abutment','CloisterArc','Pent','Lily','Petal','Knee','Casement','StairSeat','Terrace','WallFont','GalleryBay','StoneSeat','Hatch','WallLamp','Strongbox','Shade','Grate','Capstan','RingBitt','Fender','SpoutRun','ReedSign','Medallion','GuildBoard','TideStaff','Slip','Bank','Davit','Landing','Turn','Walk','Ropewalk','Viaduct','Causeway','Throat','Belvedere','Bastion','Curtain','Loggia','DucalGate','DucalReturn','Twyllbek','Shard','Ruin','Keep','WritFrame','SessionBell','Pronaos','WatchDrum','Arena','Stele','SteleFoot','DucalBase','DucalSteps','Stair']:
    seen[(g,key)]+=1
-   add(g+' '+key+' '+str(seen[(g,key)]),key,[x,y,z],a,[i],1.08 if key in ['Bank','Turn','Walk','Ropewalk'] else 3.8)
+   add(g+' '+key+' '+str(seen[(g,key)]),key,[x,y,z],a,[i],1.08 if key in ['Bank','Turn','Walk','Ropewalk'] else 1.59 if key in ('WritFrame','SessionBell') else 3.8)
  for home in site['homes']:
   x,y,z=home['centre'];a=home['yaw'];p=home['doors'][0] if home['doors'] else [x+3*sin(a),y-3*cos(a),z,a]
   used=ids[home['name']]

@@ -34,8 +34,8 @@ def dress(*hosts):
 class GideonBadges(unittest.TestCase):
     def test_paired_placements_and_unchanged_service_codes(self):
         _, rows = dress('Company', 'Bathhouse', 'Herbalist', 'Tenement 27')
-        for host, code, board in [('Company', 'company', 'GuildBoard'),
-                                  ('Bathhouse', 'trader-innkeeper', 'GuildBoard'),
+        for host, code, board in [('Company', 'company', 'ReedSign'),
+                                  ('Bathhouse', 'trader-innkeeper', 'Medallion'),
                                   ('Herbalist', 'trader-apothecary', 'Medallion')]:
             mark = 'Mark' + heraldry.service[code]
             assets = [(k, p) for h, k, p in rows if h == host and
@@ -50,9 +50,9 @@ class GideonBadges(unittest.TestCase):
         bath, _ = dress('Bathhouse')
         generic = {}
         fittings.fit(generic)
-        self.assertIs(company['MarkSail'], heraldry.topal_factor)
-        self.assertIs(bath['MarkCup'], heraldry.bathhouse_inn)
-        for lib, key in [(company, 'MarkCup'), (bath, 'MarkSail'),
+        self.assertIs(company['MarkTopal'], heraldry.topal_factor)
+        self.assertNotIn('MarkTopal',generic)
+        for lib, key in [(company, 'MarkCup'), (bath, 'MarkSail'), (bath, 'MarkCup'), (company, 'MarkSail'),
                          (generic, 'MarkCup'), (generic, 'MarkSail')]:
             piece = Fabric(key, 1)
             lib[key](piece)
@@ -60,7 +60,9 @@ class GideonBadges(unittest.TestCase):
             self.assertNotIn('signpaint',piece.faces)
 
     def test_two_sided_motifs_and_clearance(self):
-        library, _ = dress('Bathhouse', 'Company')
+        library, placed = dress('Bathhouse', 'Company')
+        self.assertNotIn('MarkTopal',[k for _,k,_ in placed])
+        library={'MarkSail':library['MarkTopal'],'MarkCup':heraldry.bathhouse_inn}
         for level in (0, 1):
             for key in ('MarkCup', 'MarkSail'):
                 with self.subTest(key=key, level=level):

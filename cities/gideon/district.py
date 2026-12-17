@@ -90,7 +90,7 @@ def build(lib,put):
        continue
       portals.append([*point(x,y,a,U,V),z,a+b])
       if stepped:A('Stoop',U,V,0,b)
-      else:A('Apron',*point(U,V,b,0,-1.53),-.017,b)
+      elif name!='Courthouse':A('Apron',*point(U,V,b,0,-1.53),-.017,b)
       if not man and side==0:pads.append((rect(*point(x,y,a,U,V-1.53),3.2,3.2,a),z-footway.RISE if stepped else z))
   pitch=name in ('General store','Company','Tenement 15','Tenement 17','Tenement 19','Tenement 23','Tenement 26','Tenement 27','Tenement 29','Tenement 32','Tenement 34','Tenement 36','Tenement 38','Tenement 40','Tenement 41')
   if fit:blocks.roof(A,n,d,storeys,fit['left'],fit['right'])
@@ -136,7 +136,8 @@ def build(lib,put):
  from civic import palace
  palace(lib,put,at,house,reserve,sh.box)
  house('Courthouse',21,8,-pi/2,8,3,2,'ashlar','ashlar',12.696,False,False)
- put('Pronaos',21,-6,11.3,0,'Courthouse')
+ import records
+ records.install(lib,put)
  house('Records',21,25.39,pi,3,2,1,'ashlar','plaster',11.3)
  for x in np.arange(12,27,3.2):
   if abs(x-21)>5.5:put('Rail',x,-9,11.3,0,'Court')
@@ -237,6 +238,8 @@ def build(lib,put):
  from portcraft import install as portwork
  portwork(lib,put,scene or [])
  Path('survey/district.json').write_text(json.dumps(dict(homes=homes,roads=roads,pads=[(list(p.exterior.coords),z) for p,z in pads]),indent=1))
+ import ground_fittings
+ ground_fittings.register(lib)
  import promenade
  promenade.register(lib)
  promenade.west(at)

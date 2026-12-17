@@ -1,6 +1,7 @@
 """Independent application of repeated assemblies. Tests transformations, role counts, sockets and creative variants."""
 from compose import compile_plan,catalogue,Group,Path,json,np,Counter,frame
 from itertools import product
+from ground_fittings import KIT
 catalog=catalogue()
 trials=[];used=Counter()
 def run(recipe,params):
@@ -39,6 +40,16 @@ def run(recipe,params):
   assert codes['Landing']==params['bays'].count('stairs')
   assert codes['Davit']==params['bays'].count('hoist')
  if recipe=='gate':assert codes['Curtain']==params['left']+params['right']
+ if recipe=='kerb':
+  expected=sorted((x,k,high) for k,x,low,high in params['slots'])
+  assert a==[[k,x,0,high,0,'test',1,1,1] for x,k,high in expected]
+  for k in codes:
+   entry=catalog[k];bed=KIT[k]
+   assert entry['bedding']==bed and entry['near'] and entry['far']
+   assert bool(entry['proxies'])==(bed['kind']=='guard')
+   lo,hi=np.array(entry['bounds'])
+   assert lo[2]<=-bed['embed'] and 0<hi[2]<=bed['height']
+   assert np.max(np.abs([lo[:2],hi[:2]]))<=bed['radius']
  trials.append(dict(recipe=recipe,args=params,placements=len(a),orientations=4))
 for n,d,l in product([2,3,5,6],[1,2,3],[1,2,3]):
  run('house',dict(bays=[n,d],levels=l,entry=n-1,style=['brick','ochre','plaster']))
@@ -89,6 +100,10 @@ for board in heraldry.boards:
  for service in heraldry.service:run('sign',dict(service_id=service,board=board))
 assert not compile_plan(dict(site=[dict(id='hidden',recipe='sign',parameters=dict(service_id='fence'))]))
 for w,d,r in [(4.45,3.6,1.41),(5.5,4.24,1.83),(7.62,5.71,2.571)]:run('outshut',dict(width=w,depth=d,rise=r))
+for side in (-1,0,1):run('records-board',dict(bell=side))
+for tiered in (False,True):run('ducal-pedestal',dict(steps=tiered))
+run('garden',dict(bays=5,truncated=True))
+run('topal-factor',{})
 run('stair-flanks',{})
 run('common',{})
 for side in (-1,1):run('pier-repair',dict(side=side))
@@ -124,6 +139,24 @@ for case in [dict(depth=0),dict(depth=4),dict(plots=[dict(name="one",width=2,lev
 import roofing
 from compose import variants
 from fabric import Fabric
+# A guarded facade and a wet landing. The two edges have different datum
+# heights and the slots deliberately arrive out of station order.
+edges=[
+ dict(slots=[['RubPost',5,.01,.055],['DrainSlot',0,-.012,.003],['RubStone',-5,-.038,.001]]),
+ dict(quay=True,slots=[['CoverRound',0,0,0],['QuayScupper',4.4,.013,.02],['CoverGrid',8.8,.022,.03],
+                        ['CoverRound',13.2,.031,.043],['DrainShell',17.6,.021,.032]])]
+for edge in edges:run('kerb',edge)
+assert set(KIT)<=set(used)
+rows=compile_plan(dict(site=[dict(id=str(i),recipe='kerb',parameters=e,pose=[0,i*12,0,0]) for i,e in enumerate(edges)]))
+assert not variants(rows,catalog)
+assert set(variants(rows,{}))==set(KIT)
+for slots in [[],[['DrainSlot',0,.02,0]],[['DrainSlot',0,0,.016]],[['RubPost',0,0,.046]],
+              [['QuayScupper',0,0,0]],[['CoverRound',0,0,0],['CoverGrid',4.39,0,0]],
+              [['DrainShell',0,0,0],['CoverGrid',5,0,0],['DrainShell',9.9,0,0]],
+              [['CoverGrid',0,0,0],['RubPost',5,0,0],['DrainSlot',10,0,0]]]:
+ try:compile_plan(dict(site=[dict(id='bad-bed',recipe='kerb',parameters=dict(slots=slots))]))
+ except ValueError:pass
+ else:raise AssertionError(slots)
 derived=[]
 for kind in ['pan','pitch','hip','end']:
  for depth in (1,2,3):

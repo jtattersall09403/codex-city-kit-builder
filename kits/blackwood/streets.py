@@ -82,6 +82,42 @@ def order(f,h=3.4,m='ivory'):
  if not f.lod:
   for i in range(12):
    with f.at(a=i*tau/12):f.beam(m,(0,-.245,.57),(0,-.196,z-.148),.032,rounds=5)
+def fluted_order(f,h,m='ivory',flutes=12):
+ """Carve the channels into a shaft with solid bearing ends and a shallow entasis."""
+ if not 2.18<h<9 or not 8<=flutes<=18:raise ValueError('Adjust shaft section')
+ if f.lod:return order(f,h,m)
+ z=h-.42
+ f.box('freestone',0,0,.132,.74,.74,.264,.018,True)
+ f.box(m,0,0,h-.109,.719,.719,.218,.014)
+ f.hit(0,0,h/2,.53,.53,h)
+ # Turned foot and neck remain uncut. The flute fades to a scallop
+ # above the bottom collar and below the annulet. No buried rods.
+ f.turn(m,0,0,[(.228,.341),(.298,.34),(.321,.294),(.363,.282),(.392,.317),(.46,.313),(.513,.258)],32)
+ f.turn(m,0,0,[(z-.139,.202),(z-.109,.24),(z-.069,.24),(z-.048,.21),(z,.21),(z+.166,.32),(z+.21,.32)],32)
+ start,end=.508,z-.133
+ length=end-start
+ levels=[(0,0),(.045,0),(.061,.52),(.096,1)]
+ levels+=[(.096+(length-.192)*t,1) for t in np.linspace(0,1,ceil((length-.192)/.308)+1)[1:-1]]
+ levels+=[(length-.096,1),(length-.061,.55),(length-.045,0),(length,0)]
+ prev=None
+ profile=[(0,0),(.109,.015),(.205,.47),(.35,.86),(.503,1),(.677,.823),(.79,.461),(.89,.007)]
+ for d,weight in levels:
+  t=d/length
+  r=.256-.055*t+.0093*sin(t*pi)
+  ring=[]
+  for j in range(flutes):
+   for u,groove in profile:
+    a=tau*(j+u)/flutes
+    recess=.0158*weight*groove*(1+.058*sin(11*j+3*d)+.027*cos(31*d+a))
+    R=r-recess+.00083*cos(3*a+2*t)+.00054*sin(7*a+5*t)
+    ring.append((R*cos(a),R*sin(a),start+d))
+  if prev:
+   for i in range(len(ring)):
+    s=(i-1)*tau*.226/len(ring)
+    u=i*tau*.226/len(ring)
+    f.face(m,[prev[i-1],prev[i],ring[i],ring[i-1]],uv=[(s,prev[0][2]),(u,prev[0][2]),(u,start+d),(s,start+d)])
+  prev=ring
+
 def gallery_order(f):
  # The handrail returns against the dado, below the torus of the shaft.
  # A deep weathered foot takes the start of every sweep.

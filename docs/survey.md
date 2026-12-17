@@ -45,7 +45,7 @@ python tools/inspect_city.py --motifs Giovesse
 
 Each entry separates the record from the artist's interpretation. Source paths are relative to the repository and revision in the result. Line numbers start at one and include both ends. A matching anchor establishes that the referenced passage was found. Check it in context before extending a claim. Entries cover a designed family of marks and can also explain a deliberate absence, such as the missing arms. An interior link identifies the shell, without implying a mark on every surface in the room.
 
-Join `motif_placement` to `placement` for the exact exterior pieces. Join `motif_room` to `interior_trial` on `shell` for enclosed spaces. The optional `motif_attachment` gives a proposed game reference in survey metres and yaw radians. The original offset in `details_json` is relative to the named carrier. The Topal Bay Company has a painted board. Its cloth has an independent candidate position for the project's existing mesh. Check the actual rod, cloth sweep, room openings, occlusion, overlap with the sign and game ownership before placing it. A placement proposal allocates no plugin records.
+Join `motif_placement` to `placement` for the exact exterior pieces. Join `motif_room` to `interior_trial` on `shell` for enclosed spaces. The optional `motif_attachment` gives a proposed game reference in survey metres and yaw radians. The original offset in `details_json` is relative to the named carrier. The Topal Bay Company retains a raised sail and star on the local shield. The alternate painted MarkTopal insert uses GuildBoard and has zero street placements. Its cloth has an independent candidate position for the project's existing mesh. Check the actual rod, cloth sweep, room openings, occlusion, overlap with the sign and game ownership before placing it. A placement proposal allocates no plugin records.
 
 From the prepared Gideon working directory run `python src/motifs.py --project /path/to/skyrim-argonia` against the cited checkout. Run `python src/almanac.py` to rebuild the query index after the normal survey and daylight steps. Each assigned exterior piece or prefix has an exact distribution by section. Check every new service, patron-specific carrier, unmarked variant and placement. Test that moving the design to an unrelated host fails. The art brief, user direction, in-world account and extrapolation may have different authority. Record that distinction and never present a local design as established series heraldry.
 
@@ -128,3 +128,21 @@ Compare [before](../cities/gideon/research/toll-before.json) and [after](../citi
 The 95th percentile absolute visible to combined collision difference is 14.54 mm. At the yard end (-70.76, 17.49 m) the positive offset reaches 40.551 mm. Recheck that corner against final LAND and final collision in the project. The current terrain is provisional. These values describe this crossing only.
 
 The optional `limitsMM` fields define a regression check for a continuous ramp at these pitches. Build and survey enforce it. The 42 mm ceiling guards the existing worst offset while its final LAND fit is outstanding. It does not approve that offset for gameplay. Respecify limits on changes of pitch, and split the sampled area at deliberate stair risers.
+
+## Banner review for place drafting
+
+Run `python tools/inspect_city.py --banners` for counts and coordinates. Add a host label such as `Courthouse` to narrow the results. Each panel has its own row. Count installed banners with `state='installed' AND motif IS NOT NULL`. For separate references use the placement ID to find the carrier pose. A panel's hanging rail can be several metres from its mesh origin, especially on curved arena seating. All lengths are in metres. Angles are radians counterclockwise, with the default front facing south.
+
+| Mount | How to handle it |
+| --- | --- |
+| Separate | Check the existing art at its surveyed rail centre. Use the recorded placement for a replacement. Check its sweep, origin, scale and adjacent windows. |
+| Embedded | Coordinates belong to the named interior cell. Edit or suppress the panel in its source operator and rebuild before adding replacement art. |
+| Socket | This is an empty position. Exclude it from replacement orders. |
+| Proposal | This is a potential location only. No reference is allocated. |
+| Other cloth | Awnings and the seven swatches of one shared valance are tracked separately. |
+
+The first survey covers 47 separate references and 38 panels embedded in 17 interior shells. The 22 empty sockets and one proposed Company banner are outside that total. The observed panel count does not assign a faction, require replacement or nominate a political outcome.
+
+### Records Court
+
+The stair, pediment and landing form one support. Do not add the normal entrance pad here. Six empty notice slots on WritFrame serve later readable objects. The session bell is a separate assembly with pull and sound markers. No script, sound record or readable item is included. Check the bell approach, reading position, sideways passage and entrance independently in both route graphs. The stripped plinth in the Giovesse ward is not another white Twyllbek column. Its empty holes describe lost work without identifying the missing object.

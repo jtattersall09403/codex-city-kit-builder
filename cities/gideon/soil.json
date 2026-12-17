@@ -1,0 +1,72 @@
+{
+  "seams": {"Bank":2.4},
+  "profiles": {
+    "street":    [0.44, 0.65, 0.43, 0.31, 0.29, 0.22, 0.16],
+    "paving":    [0.46, 0.52, 0.41, 0.59, 0.32, 0.24, 0.17],
+    "quay":      [0.69, 0.91, 0.87, 0.14, 0.19, 0.22, 0.15],
+    "marsh":     [0.58, 0.84, 0.73, 0.12, 0.24, 0.26, 0.14],
+    "canal":     [0.55, 0.79, 0.66, 0.21, 0.25, 0.24, 0.16],
+    "workyard":  [0.51, 0.76, 0.46, 0.47, 0.27, 0.20, 0.14],
+    "ring":      [0.54, 0.69, 0.26, 0.76, 0.38, 0.26, 0.16],
+    "soot":      [0.71, 0.76, 0.28, 0.86, 0.15, 0.13, 0.11],
+    "rampart":   [0.50, 0.69, 0.64, 0.34, 0.29, 0.24, 0.19],
+    "terrace":   [0.37, 0.59, 0.54, 0.26, 0.32, 0.27, 0.20],
+    "civic":     [0.24, 0.40, 0.32, 0.18, 0.37, 0.30, 0.22],
+    "market":    [0.36, 0.58, 0.35, 0.35, 0.33, 0.24, 0.16],
+    "twyllbek":  [0.51, 0.86, 0.69, 0.29, 0.30, 0.32, 0.18],
+    "ruin":      [0.75, 0.92, 0.83, 0.57, 0.22, 0.20, 0.14],
+
+    "home":      [0.29, 0.44, 0.05, 0.37, 0.33, 0.25, 0.17],
+    "kept":      [0.18, 0.27, 0.03, 0.21, 0.40, 0.32, 0.23],
+    "workroom":  [0.41, 0.61, 0.08, 0.57, 0.30, 0.22, 0.15],
+    "washroom":  [0.43, 0.74, 0.44, 0.19, 0.27, 0.26, 0.17],
+    "hearth":    [0.49, 0.58, 0.04, 0.69, 0.25, 0.19, 0.13],
+    "reed":      [0.35, 0.57, 0.24, 0.24, 0.29, 0.26, 0.15],
+    "hold":      [0.53, 0.84, 0.38, 0.42, 0.22, 0.21, 0.15],
+    "cellar":    [0.49, 0.76, 0.29, 0.44, 0.25, 0.21, 0.15],
+    "gaol":      [0.79, 0.97, 0.56, 0.72, 0.18, 0.19, 0.12]
+  },
+
+  "rules": [
+    ["^(Port( customs)?|Quay|Water|Reed mooring [0-9]+|Tenement 38)$", "quay"],
+    ["^(Bank courier|Dispatch boat|Marsh ferry|Net ferry|Pilot canoe|Reed carrier|River float|Salt boat|Salt lighter|Shuttle|Soulrest coaster|Tide-Born visitor)$", "quay"],
+    ["^(Saxhleel|Giovesse (common|hut [0-9]+))$", "marsh"],
+    ["^Giovesse( stair)?$", "ruin"],
+    ["^(Gardens|Plaza)$", "twyllbek"],
+    ["^(Smithy|Forge lean-to|Tenement 24)$", "soot"],
+    ["^(Causeway|Bridge seats|East Bridge|Fishmongers back court|Netmakers|Bathhouse|Bath gallery|Bath return|Dyer|Tenement (19|27|35|39|40))$", "canal"],
+    ["^(Arena|(East|West|South) arena yard|Fighters passage|Tenement 41)$", "ring"],
+    ["^(Court|Courthouse|Governor( wing -?1)?|Records|Dibellaseum|Cloister -?1|Temple)$", "civic"],
+    ["^(Upper terraces|West promenade)$", "terrace"],
+    ["^(Curtain|East|North|South|Watch|Jail)$", "rampart"],
+    ["^(Company|Guild link|General store|Herbalist|Market bend|Bank turn|Tenement (18|25|28))$", "market"],
+    ["^(Linen arch|Weaver|East bend|Tenement (14|21|26|30|32|33|36|37))$", "workyard"],
+    ["^(Tenement [0-9]+|North walk [0-9]+)$", "street"],
+
+    ["^Ground (Quay|Netmakers|Fish court)", "quay"],
+    ["^Ground (Slag|Farriers)", "soot"],
+    ["^Ground (Gate of the baths|Bathhouse|Grille|Linen|Jail lane|Arcade alley)", "canal"],
+    ["^Ground (Governor|Palace|Court of justice|Court record|Temple|Cloister)", "civic"],
+    ["^Ground (East vomitory|West vomitory)", "ring"],
+    ["^Ground Twyllbek", "twyllbek"],
+    ["^(Street surfaces$|District pavement$|Ground )", "paving"]
+  ],
+
+  "roomRules": [
+    ["^(Giovesse|Gaol)$", "gaol"],
+    ["^(South Watch|WatchCellar|Jail|Custody)$", "cellar"],
+    ["^(Smithy|SmithyShop)$", "soot"],
+    ["^(Ruction Ring|RuctionHall)$", "ring"],
+    ["^(Salt hold|Soulrest hold|CoastHold|SaltHold)$", "hold"],
+    ["^(Tide-Born cabin|Soulrest cabin|RiverCabin|PlaitCabin|Reed lodge [0-9]+|Lodge[0-9]+|Giovesse hut [0-9]+|Outshut[0-9]+)$", "reed"],
+    ["^(Courthouse|HearingHall|Records|Archive|Governor|CouncilSeat|Dibellaseum|Cloister -?1|Retreat|Vesting|General store|Shopfloor|(Home)?(Company|Herbalist))$", "kept"],
+    ["^(Bathhouse|BathInn|(Home)?Dyer|(Tenement |Home)(19|29|34|38|39|40))$", "washroom"],
+    ["^(Tenement |Home)(16|18|25|31)$", "kept"],
+    ["^(Tenement |Home)(21|24|28|30)$", "hearth"],
+    ["^((Home)?Weaver|(Tenement |Home)(14|17|26|27|32|33|35|36|37|41))$", "workroom"],
+    ["^(Tenement |Home)[0-9]+$", "home"]
+  ],
+
+  "default": "street",
+  "skip": ["Land", "Water", "Ivy", "Creeper"]
+}

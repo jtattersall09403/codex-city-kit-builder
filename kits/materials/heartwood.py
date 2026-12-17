@@ -156,6 +156,11 @@ def cross(f):
 def bake(key,n):
  f=Field(key,n)
  a,h,mask=cross(f) if key=='endgrain' else side(f)
+ return encode(key,f,a,h,mask)
+
+def encode(key,f,a,h,mask):
+ """Write native timber maps from a side or cross cut, in millimetres."""
+ n=f.n
  a=np.rint(a.clip(1,252)).astype('uint8')
  h=gaussian_filter(h.astype('f'),.43*n/2048,mode='wrap')
  dx,dy=[(np.roll(h,1,axis=i)-np.roll(h,-1,axis=i))*n/(2000*f.scale) for i in (1,0)]

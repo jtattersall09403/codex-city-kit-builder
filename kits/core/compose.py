@@ -116,7 +116,7 @@ def ruins(A,width=3,depth=3,growth=True,raised=False,damage='breach',phase=0):
   if x:curtain(i+width+3,x,-dy,0)
  A('Twyllbek',0,-dy,0,0,1.42,1.52,1.43)
 
-def garden(A,bays=6,broken=(),openings=(),planted=True):
+def garden(A,bays=6,broken=(),openings=(),planted=True,truncated=False):
  if bays<4:raise ValueError('at least four bays')
  r=5.84/(2*math.tan(pi/bays))
  for j in range(bays):
@@ -124,7 +124,7 @@ def garden(A,bays=6,broken=(),openings=(),planted=True):
   a=j*tau/bays
   A('Shard' if j in broken else 'Twyllbek',*around(0,-r,a),0,a)
   if planted:A('Ivy',*around(1.83,-r-.44,a),3.322,a,.66,.66,.72)
- A('Stele')
+ A('SteleFoot' if truncated else 'Stele')
 import watchwalk, southwatch
 from commons import forecourt,portico,watercourt,council,lookout,shelter
 import chapel
@@ -145,7 +145,44 @@ def pier_repair(A,side=1):
  if side not in (1,-1):raise ValueError('repair side')
  A('Ropewalk');A('PileSister',side*1.465,0,0,side*pi/2)
 import promenade,portcraft,twyllbek
-recipes={'south-watch':southwatch.article,'ruin-gate':castle.gate,'watchwalk':watchwalk.article,'precinct':twyllbek.precinct,'landing':portcraft.landing,'promenade':promenade.gallery,'inlay':promenade.run,'common':common,'pier-repair':pier_repair,'arena':arena_blocks.court,'arena-join':arena_blocks.link,'outshut':reedcourt.house,'gallery':backing.gallery,'doorway':streetcraft.doorway,'stair-flanks':castle.flanks,'stalls':rings.stalls,'return':returns.wing,'sign':signboard,'row':blocks.row,'cloister':cloister,'shelter':shelter,'lookout':lookout,'council':council,'portico':portico,'forecourt':forecourt,'watercourt':watercourt,'pit':lambda A:A('Arena'),'garden':garden,'ruins':ruins,'bridge':bridge,'flight':flight,'terrace':parapet,'boardwalk':gang,'berth':moor,'slip':reedberth,'house':house,'hut':assemble,'quay':quay,'gate':gate,'repeat':repeat,'lodge':reed,'customs':customs}
+import ground_fittings
+def kerb(A,slots,*,quay=False):
+ """Place fittings on an existing paved edge. X follows it, traffic is on -Y.
+
+ Each slot gives [part, station, lowest bed, highest bed] in local metres.
+ Survey the padded footprint (KIT radius plus .035 m) on one continuous
+ support. Leave a passing strip in front of each guarded corner. A new
+ run needs its own survey at a turn or change of pavement.
+ """
+ if not isinstance(slots,(list,tuple)) or not slots or type(quay)!=bool:
+  raise ValueError('kerb needs surveyed slots and a boolean quay flag')
+ seats=[]
+ for row in slots:
+  if not isinstance(row,(list,tuple)) or len(row)!=4:raise ValueError('kerb slot needs part, station and bed extrema')
+  key,x,lo,hi=row
+  if not isinstance(key,str) or key not in ground_fittings.KIT:raise ValueError('unknown paving fitting')
+  if any(type(v) not in (int,float) or not math.isfinite(v) for v in (x,lo,hi)):raise ValueError('invalid paving survey')
+  if key=='QuayScupper' and not quay:raise ValueError('scupper needs a quay edge')
+  if hi<lo or hi-lo>ground_fittings.KIT[key]['max_delta']+1e-9:raise ValueError('uneven fitting bed '+key)
+  seats.append((x,key,hi))
+ seats.sort()
+ last={}
+ for i,(x,key,z) in enumerate(seats):
+  if i and x-seats[i-1][0]<4.4-1e-9:raise ValueError('paving fittings too close')
+  if key in last and x-last[key]<10-1e-9:raise ValueError('repeated paving fitting too close')
+  if 0<i<len(seats)-1 and ground_fittings.KIT[key]['kind']=='guard':raise ValueError('protect the ends only')
+  last[key]=x
+ for x,key,z in seats:A(key,x,0,z)
+def writs(A,*,bell=1):
+ if bell not in (-1,0,1):raise ValueError('Bell side')
+ A('WritFrame')
+ if bell:A('SessionBell',1.71*bell)
+def factor(A,*,height=3.327):
+ if height<3.2:raise ValueError('Topal board headroom')
+ A('GuildBoard',0,0,height)
+ A('MarkTopal',0,0,height)
+recipes={'ducal-pedestal':castle.stripped,'records-board':writs,'topal-factor':factor,'south-watch':southwatch.article,'ruin-gate':castle.gate,'watchwalk':watchwalk.article,'precinct':twyllbek.precinct,'landing':portcraft.landing,'promenade':promenade.gallery,'inlay':promenade.run,'common':common,'pier-repair':pier_repair,'arena':arena_blocks.court,'arena-join':arena_blocks.link,'outshut':reedcourt.house,'gallery':backing.gallery,'doorway':streetcraft.doorway,'stair-flanks':castle.flanks,'stalls':rings.stalls,'return':returns.wing,'sign':signboard,'row':blocks.row,'cloister':cloister,'shelter':shelter,'lookout':lookout,'council':council,'portico':portico,'forecourt':forecourt,'watercourt':watercourt,'pit':lambda A:A('Arena'),'garden':garden,'ruins':ruins,'bridge':bridge,'flight':flight,'terrace':parapet,'boardwalk':gang,'berth':moor,'slip':reedberth,'house':house,'hut':assemble,'quay':quay,'gate':gate,'repeat':repeat,'lodge':reed,'customs':customs}
+recipes['kerb']=kerb
 class Group:
  def __init__(self,rows,name='',origin=(0,0,0),angle=0):self.rows=rows;self.name=name;self.origin=np.array(origin);self.angle=angle
  def pos(self,x,y,z):return self.origin+frame(self.angle)@[x,y,z]
@@ -185,6 +222,7 @@ def catalogue():
   if key in ('Water','Land') or key.startswith(('Lane','Yard','Saddle','LeanTo','RimLink','LeanReed','Dormer','Soaker','MarchJoint','Pavement','TideSeat','Precinct')):continue
   g=geometry(city,key,0);pos=np.concatenate(list(g.values()))[:,:3]
   entries[key]=dict(bounds=[f(pos,0).astype(float).round(5).tolist() for f in (np.min,np.max)],materials=list(g),sockets=v['sockets'],proxies=len(v['hulls']),near=sum(n for _,i,n in v['0'])//3,far=sum(n for _,i,n in v['1'])//3)
+  if key in ground_fittings.KIT:entries[key]['bedding']=ground_fittings.KIT[key].copy()
  Path('survey/catalogue.json').write_text(json.dumps(entries,indent=1))
  return entries
 def publish(spec,folder):
@@ -215,6 +253,7 @@ def variants(rows,entries):
  dormers={}
  roofing.register_dormers(dormers,40)
  castle.register_parts(dormers)
+ ground_fittings.register(dormers)
  dormers.update(watchwalk.wear_options())
 
  extras={}

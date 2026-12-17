@@ -1,25 +1,50 @@
 from streets import *
 
-def fronton(f):
+def fronton(f,*,rear=2.353,rise=1.396):
  # Imperial court, south pronaos
+ if not .3<=rear<=3 or not 1.25<=rise<=1.46:raise ValueError('Check the return depth and stair pitch')
+ # Full-depth bed behind the columns and solid, overlapping risers.
+ # Preserve the landing height and footprint at both levels of detail.
  for i in range(8):
-  f.box('freestone',0,-3.185+.35*i,.09+.178*i,10.8-.11*i,.376,.178,.013,True)
- f.box('flags',0,-.154,.687,9.99,.949,1.399,.018,True)
+  z=rise*(i+1)/8
+  y=-3.185+.35*i
+  w=10.8-.11*i
+  f.hit(0,y,(z-.04)/2,w,.376,z+.04)
+  if f.lod:f.box('freestone',0,y,(z-.04)/2,w,.376,z+.04)
+  else:
+   cuts=[-w/2]+[w*((j+.38*(i%2)+f.r.uniform(-.097,.097))/8-.5) for j in range(1,8)]+[w/2]
+   for a,b in zip(cuts,cuts[1:]):
+    f.box('freestone',(a+b)/2,y,(z-.04)/2,b-a-.003,.376,z+.04,.0075)
+ landing=rear+.575
+ f.box('flags',0,rear-landing/2,(rise-.04)/2,9.99,landing,rise+.04,.008,True)
  for i in range(6):
-  with f.at([-4.272,-2.716,-1.206,1.206,2.716,4.272][i],0,1.396):order(f,5.82)
+  with f.at([-4.46,-2.75,-1.04,1.04,2.75,4.46][i],0,rise):fluted_order(f,7.216-rise)
  for z,w,h,m in [(7.34,10,.366,'freestone'),(7.565,10.2,.12,'patina'),(7.764,10.16,.309,'ivory'),(8.013,10.51,.213,'freestone')]:
-  f.box(m,0,0,z,w,1.12,h,.014)
- f.slab('patina',[(-5.24,8.09),(5.24,8.09),(0,10.882)],0,1.077)
+  f.box(m,0,(rear-.56)/2,z,w,rear+.56,h,.014)
+ f.slab('patina',[(-5.24,8.09),(5.24,8.09),(0,10.882)],(rear-.539)/2,rear+.539)
  for side in (-1,1):
   f.beam('ivory',(0,-.036,10.91),(side*5.52,-.036,8.03),.268,1.43,.019)
   f.beam('freestone',(0,-.596,10.51),(side*4.34,-.596,8.282),.116,.167,.01)
   for i in range(12):
    f.box('ivory',side*(.23+.411*i),-.592,7.858,.185,.265,.18,.009)
    f.box('patina',side*(.28+.406*i),-.578,10.562-.211*i,.18,.277,.171,.012)
- for i in range(16):
-  a=i*tau/16
-  f.beam('ivory',(.21*cos(a),-.62,9.162+.21*sin(a)),(.737*cos(a),-.62,9.162+.737*sin(a)),.134,.125,.034)
- f.beam('bronze',(0,-.56,9.162),(0,-.764,9.162),.467,rounds=16)
+ # Carved dais wheel. The same radial order recurs in the pavement of
+ # the hearing hall. The projecting boss secures the central stone.
+ with f.at(0,-.531,9.162,axes=np.array([[1,0,0],[0,0,-1],[0,1,0]])):
+  f.turn('ivory',0,0,[(-.034,.769),(.032,.763),(.051,.747),(.052,.695),(.034,.684)],32)
+  f.turn('bronze',0,0,[(.023,.204),(.061,.21),(.087,.18),(.086,.15),(.102,.14),(.129,.089),(.133,.025)],20)
+  if not f.lod:
+   for j in range(16):
+    a=tau*j/16
+    # Two sloping chisel cuts bed into the disk either side of the vein.
+    rows=[]
+    for i in range(14):
+     u=i/13
+     r=.16+.531*u
+     w=.17*(.02+sin(u*pi)**.87)
+     rows.append([(r*cos(a+w*d),r*sin(a+w*d),.024+v*.074*sin(pi*u)**.65) for d,v in [(-1,0),(-.3,.87),(0,.72),(.31,1),(1,0)]])
+    for l,h in zip(rows,rows[1:]):
+     for k in range(4):f.face('ivory',[l[k],h[k],h[k+1],l[k+1]])
 
 def arena(f):
  n=36
@@ -113,14 +138,48 @@ def keep(f):
 from estuary import lodge as roundhome,roof,pier
 def canopy(f):roof(f,False)
 def wharf(f):pier(f,False)
-def shrine(f):
- f.turn('ivory',0,0,[(-.41,.662),(.32,.662),(.36,.548),(.525,.543),(.616,.412),(2.825,.293),(2.991,.477),(3.119,.445),(3.222,.618)],8)
- for i in range(4):
+def shrine(f,*,broken=False):
+ # Ayleid petal collar. Retain the bearing drum even where the crown is lost.
+ f.turn('patina',0,0,[(-.41,.641),(.24,.661),(.31,.653),(.362,.553),(.402,.53)],14)
+ f.turn('ivory',0,0,[(.387,.54),(.495,.54),(.544,.501),(.562,.511),(.622,.403),(.717,.406)],16)
+ f.hit(0,0,.076,1.084,1.084,1.265)
+ if broken:
+  # Split through the shaft itself, leaving the lower bed unbroken.
+  from math import tau as circle
+  n=18 if f.lod else 76
+  shell=[]
+  for t in [0,.17,.36,.53,.71,.86,.945,.98,1]:
+   row=[]
+   for i in range(n):
+    a=i*circle/n
+    plane=1.372+.146*sin(a+.62)+.049*sin(4*a+1.1)+.034*sin(9*a)+.019*cos(21*a)+.008*sin(35*a)
+    r=.41-.049*t-t**9*(.014+.014*cos(5*a)+.01*sin(11*a))-.023*t**37
+    row.append((r*cos(a),r*sin(a),.698+(plane-.698)*t))
+   shell.append(row)
+  f.loft('ivory',shell,cap=False)
+  f.face('ivory',shell[0][::-1])
+  last=shell[-1]
+  for t in [.927,.815,.66,.52,.41,.292,.195,.083]:
+   inner=[(x*t,y*t,1.343+(z-1.343)*t+.014*sin(x*36*t+y*19*t)+.012*cos(y*43*t-x*37*t)) for x,y,z in shell[-1]]
+   for i in range(n):f.face('patina',[last[i-1],last[i],inner[i],inner[i-1]])
+   last=inner
+  for i in range(n):f.face('patina',[last[i-1],last[i],(0,0,1.355)])
+  f.hit(0,0,1.018,.704,.704,.694)
+  return
+ f.turn('ivory',0,0,[(.697,.41),(.826,.388),(2.731,.3),(2.808,.321),(2.972,.495),(3.026,.491),(3.119,.445),(3.222,.617),(3.26,.592)],16)
+ for i,h in enumerate([.851,.73,.466,.832]):
   with f.at(a=i*pi/2):
-   f.slab('ivory',[(-.169,3.181),(.169,3.181),(.086,3.61),(0,4.132),(-.084,3.61)],-.381,.265)
- f.hit(0,0,1.581,.71,.71,3.16)
+   rings=[]
+   for t in np.linspace(0,1,7 if f.lod else 24):
+    r=.165*(1-t**1.45)+.008
+    y=-.384+.09*sin(2.61*t)
+    if i==2:r+=.048*t
+    rings.append([(u*r,y+v*r*.71,3.186+t*h+.021*sin(6*u+5*t+i)*t) for u,v in [(-1,0),(-.61,-.62),(0,-1.14),(.62,-.59),(1,0),(.47,.76),(0,.93),(-.53,.72)]])
+   f.loft('ivory',rings)
+ f.hit(0,0,1.947,.702,.702,2.525)
+ f.hit(0,0,3.394,.848,.848,1.036)
 
 def install(lib):
  import rings
  rings.register(lib)
- lib.update(Arena=arena,Pronaos=fronton,Twyllbek=lancet,Shard=lambda f:lancet(f,True),Ruin=brokenwall,Keep=keep,Saxhleel=roundhome,Thatch=canopy,Walk=wharf,Stele=shrine)
+ lib.update(Arena=arena,Pronaos=fronton,Twyllbek=lancet,Shard=lambda f:lancet(f,True),Ruin=brokenwall,Keep=keep,Saxhleel=roundhome,Thatch=canopy,Walk=wharf,Stele=shrine,SteleFoot=lambda f:shrine(f,broken=True))

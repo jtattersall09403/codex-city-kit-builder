@@ -60,6 +60,29 @@ def motifs(db,host=None):
             marks[r.pop('motif')]['attachments'].append(r)
     return {k:v for k,v in marks.items() if any(v[i] for i in ('placements','rooms','attachments'))}
 
+def banners(db,host=None):
+    """Return each physical panel once. Proposals and bare mounts stay separate."""
+    from collections import Counter
+    if not db.execute("select 1 from sqlite_master where type='table' and name='banner'").fetchone():
+        return None
+    sql="""select a.*,coalesce(p.host,b.host) as host from banner a
+           left join placement p on p.id=a.placement
+           left join interior_trial t on t.slot=a.slot and t.shell=a.shell
+           left join interior_brief b on b.id=t.brief"""
+    data=rows(db,sql+' order by a.id')
+    if len({r['id'] for r in data})!=len(data):raise ValueError('Ambiguous banner attribution')
+    if host is not None:data=[r for r in data if r['host']==host]
+    for r in data:
+        r['details']=json.loads(r.pop('details_json'))
+    installed=[r for r in data if r['state']=='installed' and r['kind'] not in ('striped awning','draper swatch')]
+    mounts=[r for r in data if r['state']!='installed']
+    return dict(units='metres, yaw in radians. Rail centre in survey space outside and cell space inside.',
+                installed=len(installed),byKind=dict(Counter(r['kind'] for r in installed)),
+                byAttachment=dict(Counter(r['attachment'] for r in installed)),
+                byLocation=dict(Counter(r['shell'] or r['section'] for r in installed)),
+                otherCloth=len(data)-len(installed)-len(mounts),
+                unoccupied=dict(Counter(r['state'] for r in mounts)),entries=data)
+
 def report(db,label):
     h=rows(db,'select * from host where id=? or label=? collate nocase',label,label)
     if not h:raise SystemExit('Unknown host. List labels with --list or use a key from hosts.tsv.')
@@ -82,6 +105,8 @@ def report(db,label):
         info['briefs']=rows(db,'select * from interior_brief where host=?',key)
     if db.execute("select 1 from sqlite_master where type='table' and name='sign_fit'").fetchone():
         info['sign_supports']=rows(db,"select f.* from sign_fit f join sign s on s.placement=f.mark where s.host=? order by f.board,f.detail",key)
+    cloth=banners(db,key)
+    if cloth is not None:info['banners']=cloth
     history=motifs(db,key)
     if history is not None:info['motifs']=history
     linked=daylight(db,host=key)
@@ -93,6 +118,7 @@ def main():
     cli.add_argument('label',nargs='?')
     cli.add_argument('--index',type=Path,default=INDEX)
     cli.add_argument('--sql')
+    cli.add_argument('--banners',action='store_true',help='list cloth by position, mounting type and placement state')
     cli.add_argument('--motifs',action='store_true',help='show patronage, citations and placements')
     cli.add_argument('--daylight',nargs='?',const='',metavar='SHELL_OR_SLOT',
                      help='show all daylight evidence or one room in local metres')
@@ -102,6 +128,7 @@ def main():
     a=cli.parse_args()
     db=connect(a.index)
     if a.sql:result=rows(db,a.sql)
+    elif a.banners:result=banners(db) if not a.label else report(db,a.label).get('banners')
     elif a.motifs:result=motifs(db) if not a.label else report(db,a.label).get('motifs')
     elif a.daylight is not None:
         result=daylight(db,key=a.daylight)

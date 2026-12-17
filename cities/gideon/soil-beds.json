@@ -1,0 +1,31 @@
+{
+  "units": "Local metres Z. First full key match wins. Omitted keys retain mesh minimum. -100 suppresses foot deposition only.",
+  "waterline": "Zero lies on the water for hulls. For raised decks and river stairs subtract the distance from the deck pivot down to the water. These distances belong to the Gideon kit.",
+  "mixed": "A repeated static may cross several ground heights. For those shared courses, lower the virtual bed to soften the foot stripe at every placement. At 0.35 m the original foot term is 41%, at 0.70 m it is 17%.",
+  "gridUnits": "Metres per cell. The four captured groups encode east or west, unsigned X index, north or south, unsigned Y index. West and south indices start at one.",
+  "grids": [
+    ["Lane([EW])([0-9]+)([NS])([0-9]+)", 24],
+    ["Yard([EW])([0-9]+)([NS])([0-9]+)", 19]
+  ],
+  "rules": [
+    ["Bank|Fender|TideStaff", -2.61],
+    ["Walk|LowStage", -1.02],
+    ["Landing", -1.01],
+    ["Slip|Turn", -2.622],
+    ["Ropewalk|PileSister", -2.59],
+    ["Trestle|Abutment|Viaduct", -2.60],
+    ["TideSeat[0-9]+D[0-9]+", -1.74],
+    ["Stake|PileLight|Coaster|Lighter|Canoe|Ferry|Float|TailRaft|Wherry", 0],
+    ["Loggia|QuayRespond|Order|Paired|Colonnade|ochre(entry|lightB?|solid)", -0.70],
+    ["ashlar(lightB?|solid)|bricksolid|Party|SpoutRun|Rail", -0.35],
+    ["plaster(entry|lightB?|solid)|GalleryBay|Casement|GalleryRail|Shade", -100],
+    ["(Lane|Yard)[EW][0-9]+[NS][0-9]+", -100],
+    ["Drain(Slot|Shell)|Cover(Round|Grid)|QuayScupper|Grate|Hatch", -100],
+    ["Pan[0-9]+|Firebreak[0-9]+|(Hip|Pitch)[0-9]+x[0-9]+|Dormer(Hip|Pitch|Pan)[0-9]+|Soaker(Hip|Pitch|Pan)[0-9_]+", -100],
+    ["Cornice|Gable|Chimney|Frieze|Knee|FontRoof|Pent(End)?|RainRail|ThatchHem|ShutterFold", -100],
+    ["GuildBoard|Medallion|WallLamp|Mark[A-Za-z]+|ReedSign|Standard|WritFrame|SessionBell", -100],
+    ["Rim(Back|Banner|GateRoof|Grill|HighRoof|Roof|Valance)|Watch(Flight|Guard|Roof|Turn|Walk)|TowerStep|Quay(Lip|Return)", -100],
+    ["Painter|HeadSpar|Rig|RailCord|WarpEye|Lily", -100],
+    ["Council(Soffit|Rose|Heron)|Tribunal(Roof|Pendant|Lamp)", -100]
+  ]
+}

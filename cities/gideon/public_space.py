@@ -18,7 +18,7 @@ def arrival(pg,seed,fixtures,clearance=.436):
 
 def obstacles(scene,rect):
  # Envelope of the projecting bowl and seat, from the wall socket.
- stock={'WallFont':(2.45,1.69,-.752),'StoneSeat':(2.18,.79,-.362)}
+ stock={'WallFont':(2.45,1.69,-.752),'StoneSeat':(2.18,.79,-.362),'Pronaos':(10.8,5.726,-.51)}
  for i,(key,x,y,z,a,_,sx,sy,sz) in enumerate(scene):
   if key not in stock:continue
   w,d,cy=stock[key];dx,dy=around(0,cy*sy,a)
@@ -109,7 +109,7 @@ def finalise(scene,rect,sample,roads,width):
   for slot,shape in fixtures:
    if slot not in slots or not shape.covers(sh.Point(*seed)):continue
    key,x,y,z,a,group,sx,sy,sz=scene[slot]
-   dx,dy=around(0,(-2.203 if key=='WallFont' else -1.41)*sy,a)
+   dx,dy=around(0,{'WallFont':-2.203,'StoneSeat':-1.41,'Pronaos':-4.28}[key]*sy,a)
    front=sh.Point(x+dx,y+dy)
    if pg.distance(front)>.436 or not sh.union(pg,streets,grid_size=.0001).buffer(-.436).covers(front) or any(front.distance(q)<.436 for _,q in fixtures):continue
    pt=front

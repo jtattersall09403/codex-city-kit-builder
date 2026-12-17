@@ -25,15 +25,17 @@ class DucalMasonry(unittest.TestCase):
             ['DucalReturn', -4.6, 3.47, 0, math.pi/2],
             ['DucalReturn', 4.6, 3.47, 0, math.pi/2],
             ['DucalGate', 0, -10, 0, 0],
+            ['DucalSteps', 0, 4.8, 0, 0],
+            ['DucalBase', 0, 4.8, .416, 0],
         ])
         self.assertNotIn('Twyllbek', [r[0] for r in rows])
         for row in rows:
             if row[0].startswith('Ducal'):
                 self.assertIn(row[0], library)
                 self.assertEqual(row[6:], [1, 1, 1])
-        # Both builders must be available to a catalogue missing the new parts.
+        # All ducal builders must be available to a catalogue missing the new parts.
         extras = compose.variants([r for r in rows if r[0].startswith('Ducal')], {})
-        self.assertEqual(set(extras), {'DucalGate', 'DucalReturn'})
+        self.assertEqual(set(extras), {'DucalGate', 'DucalReturn', 'DucalBase', 'DucalSteps'})
 
         def first(**kwargs):
             spec = dict(id='arch', recipe='ruin-gate', pose=[1, 2, 3, 90], parameters=kwargs)

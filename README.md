@@ -1,4 +1,6 @@
 # City Kit Builder
+Read [the three levels of responsibility](AGENTS.md) before starting work. Keep physical materials, kit assembly and individual places independently reusable.
+
 
 Build modular settlements from concept art, maps and a measured architectural programme. The first full site is **Gideon, Castle Giovesse and Gideon South Watch**. The exterior and matched interior prototypes are **drafts awaiting review**. Skyrim integration and runtime testing remain open.
 
@@ -23,6 +25,8 @@ Run these commands at the repository root with CPython 3.12. They use the bundle
 python tools/inspect_city.py
 python tools/inspect_city.py Smithy
 python tools/inspect_city.py --motifs Company
+python tools/inspect_city.py --banners
+python tools/inspect_city.py --banners Courthouse
 python tools/inspect_city.py 'West arena yard'
 python tools/inspect_city.py --sql "SELECT brief,slot,shell,status FROM interior_trial ORDER BY brief"
 ~~~

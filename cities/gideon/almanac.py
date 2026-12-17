@@ -101,7 +101,7 @@ def make():
  CREATE INDEX by_host ON placement(host);
  CREATE INDEX by_piece ON placement(piece);
  CREATE INDEX by_role ON socket(role);
- CREATE VIEW fixture AS SELECT p.host,p.piece,s.* FROM socket s JOIN placement p ON p.id=s.placement WHERE s.role IN ('lamp','window','storage','activate','boarding','trap','cabin','through');
+ CREATE VIEW fixture AS SELECT p.host,p.piece,s.* FROM socket s JOIN placement p ON p.id=s.placement WHERE s.role IN ('lamp','window','storage','activate','boarding','trap','cabin','through','pull','sound','notice1','notice2','notice3','notice4','notice5','notice6');
  CREATE VIEW access AS SELECT i.*,p.x,p.y,p.z,p.yaw FROM interaction i JOIN placement p ON p.id=i.placement;
  CREATE VIEW unresolved AS SELECT subject,view,status,inspections,issues_json FROM inspection WHERE status!='pass';
  CREATE VIEW neighbourhood AS SELECT a AS host,b AS neighbour,relation,via FROM joinery UNION ALL SELECT b,a,relation,via FROM joinery;
@@ -211,6 +211,8 @@ def make():
  shell_index=Path("atlas/rooms/index.json")
  shells={r["shell"] for r in json.loads(shell_index.read_text()).values()} if shell_index.is_file() else None
  index_motifs(db,city,positions,shells)
+ import banner_register
+ banner_register.index(db,city,positions,shells)
  from signfit import index as index_sign_fit
  index_sign_fit(db,positions)
  for r in reservations.write(city):

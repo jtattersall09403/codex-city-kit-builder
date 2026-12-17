@@ -164,7 +164,7 @@ def register_parts(lib):
  import breach
  breach.register_parts(lib)
  lib['Scarp']=base
- lib.update(DucalGate=lambda f:portal(f,True),DucalReturn=portal)
+ lib.update(DucalSteps=ruined_dais,DucalBase=spoiled_base,DucalGate=lambda f:portal(f,True),DucalReturn=portal)
  lib.update(StairWing=wing_wall,StairWingLeft=lambda f:wing_wall(f,-1))
 def build(A,lib):
  register_parts(lib)
@@ -208,7 +208,8 @@ def build(A,lib):
   A('RuinScarp' if s<0 else 'RuinBreach',s*9.6,10.04,0,s*pi/2)
   A('KeepOratory' if s<0 else 'KeepStub',s*5.44,12.98,0,0 if s<0 else pi)
   A('Creeper',s*5.44,9.58,4.971 if s<0 else 2.711,0,.87,1,1.99)
- A('Stele',0,4.8)
+ A('DucalSteps',0,4.8)
+ A('DucalBase',0,4.8,.416)
 def wing_wall(f,side=1):
  # Outside face of one 2.4 m length of batter. Tops rise 1 in 2.
  for j in range(4):
@@ -257,3 +258,62 @@ def gate(A,left=1,right=2,standing=-1,buttresses=True,debris=True,armorial=None)
   if debris:
    A('RuinScree',s*6.4*(1 if s==standing else n),-1.258,0,pi+s*.061)
   A('KeepBelfry' if s==standing else 'KeepStub',s*6.4*(n+1),0)
+
+def spoiled_base(f):
+ """Unlettered ducal mounting block, stripped to two square lead pockets."""
+ from weathering import block
+ # Turn the joints through 90 degrees above the deep, splayed foot.
+ for z,w,h,m,n in [(-.264,1.31,.457,'splash',1),(.19,1.23,.127,'patina',1),(.315,1.032,.331,'basalt',2),(.644,.976,.289,'patina',2),(.931,1.074,.123,'basalt',1)]:
+  with f.at(a=pi/2 if z==.644 else 0):
+   for j in range(n):
+    l=w/n
+    block(f,m,l*(j-(n-1)/2),0,z+h/2,l-.005,w,h,.016,((-1)**j,-1),pitch=.056,batter=(.041,0.) if z==.315 else (0.,0.))
+   f.hit(0,0,z+h*.5,w,w,h)
+ # Triangulate the stone cap around the empty sockets. A nick crosses
+ # the front corner. A broken dog is still embedded in the western hole.
+ import shapely as sh
+ outline=[(-.506,-.572),(.246,-.577),(.301,-.531),(.421,-.549),(.567,-.443),(.574,.518),(.491,.579),(-.533,.572),(-.578,.526),(-.574,-.493)]
+ holes=[]
+ for s in [-1,1]:
+  x=.267*s;y=.021*s
+  holes.append([(x+u,y+v) for u,v in [(-.076,-.049),(-.062,.071),(.049,.073),(.071,.045),(.064,-.063),(-.033,-.079)]])
+ def ring(line,z,k=1):
+  a,b=np.mean(line,0)
+  return [(a+(x-a)*k,b+(y-b)*k,z) for x,y in line]
+ for tri in sh.constrained_delaunay_triangles(sh.Polygon(outline,holes)).geoms:
+  q=ring(list(sh.orient_polygons(tri).exterior.coords)[:-1],1.218)
+  f.face('patina',q)
+ f.loft('patina',[ring(outline,1.04,.975),ring(outline,1.075,1.012),ring(outline,1.193,1.015),ring(outline,1.218)],cap=False)
+ f.face('patina',ring(outline,1.04,.975)[::-1])
+ for hole in holes:
+  f.loft('basalt',[ring(hole,1.218),ring(hole,1.197,.818),ring(hole,1.089,.69)],cap=False)
+  f.face('basalt',ring(hole,1.089,.69))
+ f.beam('iron',(-.266,-.026,1.074),(-.249,-.032,1.187),.051,.043,.005)
+ f.hit(0,0,1.13,1.146,1.149,.177)
+ f.socket('stripped',0,0,1.218)
+
+def stripped(A,steps=True):
+ if steps:A('DucalSteps')
+ A('DucalBase',0,0,.416 if steps else 0)
+
+def ruined_dais(f):
+ """Three bedded stone courses around a lost monument. No free stair behind it."""
+ import weathering
+ for i,(width,depth,top) in enumerate([(4.132,3.972,.071),(3.508,3.307,.245),(2.837,2.617,.419)]):
+  bed=-.263 if not i else top-.18
+  f.hit(0,0,(top+bed)/2,width,depth,top-bed)
+  if f.lod:
+   f.box('patina',0,0,(top+bed)/2,width,depth,top-bed)
+   continue
+  # Unequal joints turn through the two courses below the empty base.
+  n=(4,3,3)[i]
+  for j in range(n):
+   lo=-depth/2+j*depth/n;hi=lo+depth/n
+   cuts=[-width/2]+[width*((b+.30*(j%2)+f.r.uniform(-.06,.06))/n-.5) for b in range(1,n)]+[width/2]
+   for a,b in zip(cuts,cuts[1:]):
+    excess=f.r.uniform(-.0022,.0022)
+    x=(a+b)*.5;y=(lo+hi)*.5
+    if i<2 and 0<j<n-1 and abs(x)<width*.28:continue
+    material='basalt' if i==0 else 'patina'
+    weathering.block(f,material,x,y,(bed+top+excess)*.5,b-a-.004,hi-lo-.005,top-bed+excess,.014,
+                     (1 if x>=0 else -1,1 if y>=0 else -1),pitch=.081)

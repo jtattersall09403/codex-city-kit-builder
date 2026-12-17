@@ -698,11 +698,11 @@ def plaza_ruins(homes):
   return rotate(sh.box(x-w/2,y-d/2,x+w/2,y+d/2),a,origin=(x,y),use_radians=True)
  rows=[('Shard',12.21,-50.075,2.59,pi/2)]
  rows.extend(('Twyllbek' if i!=1 else 'Shard',14.63+5.84*i,-55,2.59,0) for i in range(3))
- rows.extend(('Stele',x,y,2.6,0) for x in (15.16,26.78) for y in (-48.0,-51.54))
+ rows.extend(('Stele' if i==j else 'SteleFoot',x,y,2.6,(i+2*j)*pi/2) for i,x in enumerate((15.16,26.78)) for j,y in enumerate((-48.0,-51.54)))
  walls=[(h['name'],rect(*h['centre'][:2],*[3.2*u for u in h['bays']],h['yaw'])) for h in homes if 'bays' in h]
  used=[]
  for k,x,y,z,a in rows:
-  footprint=rect(x,y,1.34 if k=='Stele' else 5.32,1.34,a)
+  footprint=rect(x,y,1.34 if k.startswith('Stele') else 5.32,1.34,a)
   for name,wall in walls:
    if footprint.distance(wall)<1.075:raise ValueError(('ruin by occupied rear',name,k,x,y))
   if any(footprint.intersects(q) for q in used):raise ValueError(('ruin crosses another bay',k,x,y))

@@ -66,7 +66,8 @@ def targets():
   if k=='Strongbox':yield g+' deposit',[x+1.242*math.sin(a),y-1.242*math.cos(a),z-.534]
   if k=='Hatch' and g=='Giovesse':yield g+' hatch',[x,y-1.334,z]
   if k=='WatchDrum':yield 'Watch ground',(frame(a)@[0,-6*v,0]+[x,y,z]).tolist();yield 'Watch interior court',[x,y,z]
-  if k=='Stele' and g=='Giovesse':yield 'Giovesse court',[x,y-3.2,z]
+  if k in ('Stele','DucalSteps') and g=='Giovesse':yield 'Giovesse court',[x,y-3.2,z]
+  if k in ('SessionBell','WritFrame') and g=='Courthouse':yield 'Court '+k,[x,y-1.007,z]
 def run(vis):
  rows=grid(vis);n=len(rows);assert n>0
  v=rows[:,1:4].astype('f')

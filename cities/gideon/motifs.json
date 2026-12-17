@@ -179,7 +179,7 @@
       "patron": "Topal Bay Company, Cassena house",
       "period": "Founded 4E 173, under Opilia in 4E 201",
       "record": "Project art specifies blue on linen, a cog upon three waves within a ring. Restricted to the Company and its confirmed property.",
-      "interpretation": "Transfer the blue cog and three waves of the cloth emblem to a round ochre-edged lime ground on a strapped oak sign. Scuppers, seams and a short pennon are the painter’s interpretation. Keep weathering independent on each face.",
+      "interpretation": "In the street retain the local raised sail and star on a shield. The distinct MarkTopal insert carries the documented blue cog and three waves on a painted lime roundel for a confirmed Company property. It is available with the bound board, unplaced by default.",
       "condition": "Working factor house. No vessel here has confirmed Company ownership.",
       "exterior": {
         "MarkSail": {
@@ -251,7 +251,7 @@
       "patron": "Blackwood Way innkeeper",
       "period": "4E 201 trade, original build date unknown",
       "record": "The bathhouse inn offers swamp food, wine and ale. Salt fish comes upriver from Olvani.",
-      "interpretation": "A marsh fish above a clay cup on a scalloped field. Painted on both faces to read from the two approaches. Chosen from the project sign brief for unnamed timber inns. No attested tavern name.",
+      "interpretation": "Retain the local raised tankard with its wavy head on a round board. The service is attested. No tavern name or heraldic claim is inferred.",
       "condition": "Local hospitality sign. The same service can have other signs in another district.",
       "exterior": {
         "MarkCup": {
@@ -384,10 +384,19 @@
       "patron": "Barsaebic Ayleid builders",
       "period": "Ancient substrate, reused in the Fourth Era",
       "record": "The plaza and southern gardens expose earlier white stone remains.",
-      "interpretation": "Keep the broken arch profiles legible without inventing a royal cipher. Imperial court arches have separate stonework.",
+      "interpretation": "A broken arched line and two crowned and two truncated columns, with paired curved petals climbing toward a missing centre. The column carving is inferred. Do not reassign this stonework to the Imperial ward.",
       "condition": "Reused, eroded fragments. No council mark cut into ancient fabric.",
       "exterior": {
         "Twyllbek": {
+          "Plaza": 2
+        },
+        "Shard": {
+          "Plaza": 2
+        },
+        "Stele": {
+          "Plaza": 2
+        },
+        "SteleFoot": {
           "Plaza": 2
         }
       },
@@ -578,6 +587,97 @@
           "anchor": "Imperial architecture"
         }
       ]
+    },
+    {
+      "id": "records-court",
+      "patron": "Provincial judiciary, inherited by the city council",
+      "period": "Imperial commission of unknown date. Council use in 4E 201.",
+      "record": "The courthouse and archive remain in use. A courthouse bell rings. The art brief calls for notice boards.",
+      "interpretation": "A radial stone rosette echoes the sixteen divisions on the hearing hall floor. The newer madder and bronze seal borrows the paired fronds and lozenges of the local council standard. The pattern, date of refit and precise position of the bell are inferred.",
+      "condition": "The stone commission survives. The oak frame is sheltered. Keep the six notice positions free for separate readable writs. Replace the independent bell assembly if animated. No simulated quest or sound is baked in.",
+      "exterior": {
+        "Pronaos": {
+          "Courthouse": 1
+        },
+        "WritFrame": {
+          "Courthouse": 1
+        },
+        "SessionBell": {
+          "Courthouse": 1
+        }
+      },
+      "interiors": [
+        "HearingHall"
+      ],
+      "sources": [
+        {
+          "path": "story/data/db/place.jsonl",
+          "lines": [
+            275,
+            275
+          ],
+          "anchor": "The courthouse bell rings"
+        },
+        {
+          "path": "docs/research/new-art/identity-vs-lore.md",
+          "lines": [
+            80,
+            80
+          ],
+          "anchor": "courthouse notice boards"
+        },
+        {
+          "path": "story/lore/gideon.md",
+          "lines": [
+            99,
+            103
+          ],
+          "anchor": "courthouse"
+        }
+      ]
+    },
+    {
+      "id": "empty-ducal-base",
+      "patron": "Ducal household at Castle Giovesse",
+      "period": "Imperial occupation, abandoned by 4E 201. No surviving date for this fitting.",
+      "record": "The ducal seat is a grey ruin. Its arms were hacked away.",
+      "interpretation": "A robbed grey mounting block replaces the white plaza stone. Cut sockets and a broken iron dog imply a missing object. There is no assertion that a particular statue stood here.",
+      "condition": "Unoccupied inner ward. This is neither a working altar nor a sign of later residents.",
+      "exterior": {
+        "DucalBase": {
+          "Giovesse": 1
+        },
+        "DucalSteps": {
+          "Giovesse": 1
+        }
+      },
+      "interiors": [],
+      "sources": [
+        {
+          "path": "story/design/world/regions/kotherra-mangroves.md",
+          "lines": [
+            117,
+            119
+          ],
+          "anchor": "Grey, root-split"
+        },
+        {
+          "path": "story/lore/gideon.md",
+          "lines": [
+            48,
+            50
+          ],
+          "anchor": "ducal seat"
+        },
+        {
+          "path": "story/data/db/place.jsonl",
+          "lines": [
+            266,
+            266
+          ],
+          "anchor": "hacked"
+        }
+      ]
     }
   ],
   "protected": [
@@ -589,6 +689,14 @@
     "Twyllbek",
     "Belvedere",
     "Bastion",
-    "Throat"
+    "Throat",
+    "Pronaos",
+    "WritFrame",
+    "SessionBell",
+    "Stele",
+    "Shard",
+    "SteleFoot",
+    "DucalBase",
+    "DucalSteps"
   ]
 }
