@@ -12,7 +12,7 @@ def _phase(f,x,y,z,shift):
  u,v,w=f.R@[x,y,z]+f.org
  return (u*31.213+v*43.741+w*27.017+shift[0]*9.42+shift[1]*5.18)%tau
 
-def _dress(W,D,r,s,t,loss=0):
+def _dress(W,D,r,s,t,loss=0,metres=0.):
  # The broad face and edge get different plane cuts. The one worn corner runs
  # farther down the stock on one face. Values are bounded by the section.
  result=[]
@@ -23,6 +23,15 @@ def _dress(W,D,r,s,t,loss=0):
   width=depth*(.94+.13*sin(2.31*a+t*7.85))
   u=i*(W*.5-r*(.056+.041*sin(a+t*7.59)))
   v=k*(D*.5-r*(.051+.047*cos(a*1.78+t*6.43)))
+  # The edge wanders in metres independently from the whole-stock camber.
+  # Vary both the position and the bevel width while protecting squared ends.
+  l=metres
+  weight=4*t*(1-t)
+  bias=.59*sin(5.23*l+a)+.38*cos(9.6*l-1.5*a)+.26*sin(25.4*l+2.17*a)
+  u+=i*weight*min(.00232,r*.312)*bias
+  v+=k*weight*min(.00176,r*.293)*(.74*cos(6.7*l-a)+.35*sin(19.43*l+a))
+  depth*=1+.247*weight*bias
+  width*=1+.216*weight*sin(13.2*l+1.39*a)
   cut=[(u,v-k*min(depth,.31*D)),(u-i*min(width,.31*W),v)]
   result.extend(cut if i*k>0 else reversed(cut))
  return result
@@ -56,6 +65,15 @@ def timber(f,m,x,y,z,w,d,h,b,shift):
    knots.extend(((at-pitch,0.),(at,.463*radius),(at+pitch*.633,0.)))
   else:knots.append((L*(.525+.138*cos(s)),0.))
  knots.append((L-lip,0.))
+ if L>1.13 and thin>.058:
+  # Insert shoulders only in the long unworked intervals.
+  for lo,hi in list(zip(knots,knots[1:])):
+   run=hi[0]-lo[0]
+   n=math.ceil(run/.49)
+   for j in range(1,n):
+    l=lo[0]+(j+.168*sin(s*2.74+lo[0]+j*2.2))*run/n
+    knots.append((l,0.))
+  knots.sort()
  bow=min(.005,L*.0037,thin*.043)
  centre=(x,y,z)
  def xyz(u,v,l):
@@ -66,7 +84,7 @@ def timber(f,m,x,y,z,w,d,h,b,shift):
   t=l/L;camber=bow*4*t*(1-t)
   dx=camber*(.47*cos(s+1.47*t)+.239*sin(3*s+5.824*t))
   dy=camber*(.45*sin(s-.94*t)-.286+.171*cos(2*s+6.71*t))
-  rings.append([xyz(u+dx,v+dy,l) for u,v in _dress(W,D,radius,s,t,loss)])
+  rings.append([xyz(u+dx,v+dy,l) for u,v in _dress(W,D,radius,s,t,loss,l)])
  edge=_perimeter(rings[0])
  for j,(left,right) in enumerate(zip(rings,rings[1:])):
   _band(f,m,left,right,edge,knots[j][0],knots[j+1][0],shift)
@@ -180,6 +198,13 @@ def ferrule(f,x,y,z,stock,height,metal='iron'):
 def newel(f,m,x,y,base,shoulder,stock,cap='cedar',bands=()):
  """Square stock, turned cap and blind tenon. Stock and band stations in metres."""
  from polish import circle
+ # A pair of rails meeting on a landing must nominate one post owner.
+ anchor=f.R@[x,y,shoulder]+f.org
+ posts=vars(f).setdefault('_rail_posts',[])
+ for other,w in posts:
+  if abs(anchor[2]-other[2])<.20 and dist(anchor[:2],other[:2])<.45*(stock+w):
+   raise ValueError((f.key,'overlapping rail posts, share the corner',anchor,other))
+ posts.append((anchor,stock))
  f.box(m,x,y,(base+shoulder)/2,stock,stock,shoulder-base,.078*stock)
  for z in bands:ferrule(f,x,y,z,stock,.37*stock)
  # Scale the crown, socket and peg together; keep its seat on the datum.
@@ -262,12 +287,14 @@ def loft_grain(f,m,rings,shift,cap):
  centres=p.mean(1)
  span=np.linalg.norm(np.diff(centres,axis=0),axis=1).sum()
  if span<1e-7:return False
- if cap and p.shape[:2]==(2,4):
+ if cap and p.shape[1]==4 and len(p) in (2,3):
   run=np.linalg.norm(np.roll(p,-1,axis=1)-p,axis=2).mean(axis=0)
   j=int(run[1]+run[3]>run[0]+run[2])
-  if (run[j]+run[j+2])*.5>span:
+  if (run[j]+run[j+2])*.5>span and (len(p)==2 or min(run[j],run[j+2])>4*span):
    q=np.roll(p,-j,axis=1)
-   p=np.array([[q[0,i],q[0,k],q[1,k],q[1,i]] for i,k in [(0,3),(1,2)]])
+   # The upper shoulder of a riven board belongs to the same face as
+   # its planks. Reorient the entire cross-section, including the bevel.
+   p=np.array([[q[0,i],*q[:,k],*q[:0:-1,i]] for i,k in [(0,3),(1,2)]])
    centres=p.mean(1)
  section=np.linalg.norm(np.ptp(p,axis=1),axis=1).mean()
  along=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(centres,axis=0),axis=1))]
@@ -305,3 +332,23 @@ def loft_grain(f,m,rings,shift,cap):
  edges=np.r_[0.,np.cumsum(arc)]
  for j,(a,b) in enumerate(zip(p,p[1:])):_band(f,m,a,b,edges,along[j],along[j+1],shift)
  return True
+
+def plane_strokes(rows, ids, repeat, material):
+ """Longitudinal cuts per stock face. Return a single offset at each weld.
+ U across springwood and V along grain, both in metres. Reduce the local
+ high spot in overlapping passes. Drifting stroke widths keep their
+ direction down the board, independent of the assembly's world axes.
+ """
+ u,v=rows[:,6:].T.astype('d')*repeat
+ blade=u+.0025*np.sin(13.5*v+9.2*u)+.0014*np.sin(27.7*v-18.91*u)
+ trough=np.sin(73.2*blade+.84*np.sin(19.6*blade)+.71*np.sin(4.71*v))
+ jack=np.sin(132.3*blade+1.61*np.sin(37.7*u+4.21*v)-.53*np.sin(11.1*v))
+ stop=np.clip(.572+.31*np.sin(7.94*v+15.8*blade)+.37*np.sin(14.79*v-22.6*blade),0,1)
+ skew=np.sin(49.8*v+23.8*blade+1.4*np.sin(10.4*v-32.5*blade))
+ cut=(.86*trough+.64*jack*stop+.24*skew-.64*stop*stop-.18)*.001
+ if material=='drift':cut*=1.28
+ elif material=='cedar':cut*=.91
+ # A crease shares displacement across both sides. UV seam or duplicated
+ # triangle corners must not open a split in a formerly solid member.
+ count=np.bincount(ids)
+ return np.column_stack([np.bincount(ids,weights=n*cut)/count for n in rows[:,3:6].T])

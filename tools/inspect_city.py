@@ -14,6 +14,36 @@ def connect(index):
     return db
 def rows(db,sql,*args):
     return [dict(r) for r in db.execute(sql,args)]
+def daylight(db,key=None,host=None):
+    """Reassemble the generated survey, or select one room by shell or entry slot."""
+    meta=db.execute("select v from meta where k='daylight'").fetchone()
+    if not meta:
+        if key:raise SystemExit('No daylight survey in this index.')
+        return None
+    sql=('select d.shell,d.details_json from daylight_room d '
+         'join interior_trial t on t.slot=d.slot and t.shell=d.shell '
+         'join interior_brief b on b.id=t.brief')
+    params=()
+    if key:
+        sql+=' where d.shell=? or d.slot=?'
+        params=(key,key)
+    elif host:
+        sql+=' where b.host=?'
+        params=(host,)
+    rooms={shell:json.loads(raw) for shell,raw in db.execute(sql,params)}
+    for shell,room in rooms.items():
+        room['openings']=[json.loads(r[0]) for r in db.execute(
+            'select details_json from daylight_opening where shell=? order by seq',(shell,))]
+    if key:
+        if len(rooms)!=1:raise SystemExit('Unknown or ambiguous daylight shell or entry slot.')
+        return next(iter(rooms.values()))
+    if host:return rooms
+    data=json.loads(meta[0])
+    if 'pieces' in data:
+        data['pieces']={k:json.loads(v) for k,v in db.execute('select piece,details_json from daylight_piece')}
+    data['rooms']=rooms
+    return data
+
 def report(db,label):
     h=rows(db,'select * from host where id=? or label=? collate nocase',label,label)
     if not h:raise SystemExit('Unknown host. List labels with --list or use a key from hosts.tsv.')
@@ -34,6 +64,8 @@ def report(db,label):
         info['reservations']=rows(db,'select r.* from reservation r join placement p on p.id=r.placement where p.host=?',key)
         info['enclosed']=rows(db,'select * from enclosed_programme where host=?',key)
         info['briefs']=rows(db,'select * from interior_brief where host=?',key)
+    linked=daylight(db,host=key)
+    if linked is not None:info['daylight']=linked
     info['nearby_destinations']=rows(db,'select name,mode,walkable,x,y,z,error,metres from destination order by (x-?)*(x-?)+(y-?)*(y-?)+(z-?)*(z-?) limit 10',info['x'],info['x'],info['y'],info['y'],info['z'],info['z'])
     return info
 def main():
@@ -41,12 +73,17 @@ def main():
     cli.add_argument('label',nargs='?')
     cli.add_argument('--index',type=Path,default=INDEX)
     cli.add_argument('--sql')
+    cli.add_argument('--daylight',nargs='?',const='',metavar='SHELL_OR_SLOT',
+                     help='show all daylight evidence or one room in local metres')
     cli.add_argument('--list',action='store_true')
     cli.add_argument('--schema',action='store_true')
     cli.add_argument('--near',type=float,nargs=3,metavar=('E','N','RADIUS'))
     a=cli.parse_args()
     db=connect(a.index)
     if a.sql:result=rows(db,a.sql)
+    elif a.daylight is not None:
+        result=daylight(db,key=a.daylight)
+        if result is None:result=dict(available=False,rooms={})
     elif a.schema:result=[r[0] for r in db.execute('select sql from sqlite_master where sql is not null')]
     elif a.near:
         x,y,r=a.near

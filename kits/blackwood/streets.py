@@ -27,6 +27,7 @@ def bay(f,m,kind='light',bars=False):
   if b:B(m,0,.19,b/2,w,.38,b,hit=True)
   top=b+h
   B(m,0,.19,(3.4+top)/2,w,.38,3.4-top,hit=True)
+  f.bedding(m,.174,w,top,b)
   if door:
    f.socket('load',0,.103,0)
    B('freestone',0,-.036,.002,1.86,.72,.07,.013)
@@ -37,7 +38,7 @@ def bay(f,m,kind='light',bars=False):
   else:
    f.socket('light',0,0,b)
    joinery.casing(f,w,b,h,timber,m=='brick')
-   B('quarry' if not bars else 'shadow',0,.183,b+h/2,w,.045,h)
+   B('quarry',0,.183,b+h/2,w,.045,h)
    for i in range(1,4 if not bars else 7):
     B('iron' if bars else 'oak',w*(i/(7 if bars else 4)-.5),.089,b+h/2,.036,.062,h,.005)
    for i in (1,2):B('oak',0,.056,b+i*h/3,w,.086,.058,.006)
@@ -82,9 +83,19 @@ def order(f,h=3.4,m='ivory'):
   for i in range(12):
    with f.at(a=i*tau/12):f.beam(m,(0,-.245,.57),(0,-.196,z-.148),.032,rounds=5)
 def loggia(f):
- order(f,3.12)
+ # Bed the arch on the abacus. Recess the spandrels behind its outer ring.
+ order(f,2.687)
+ for s in (-1,1):
+  for i in range(6):
+   def pt(v):
+    a=v*pi/12
+    return 1.6+s*1.60*cos(a),2.676+.774*sin(a)
+   x,z=pt(i);u,v=pt(i+1)
+   if z>=3.339:break
+   if v>3.339:u=x+(u-x)*(3.339-z)/(v-z);v=3.339
+   f.slab('ivory',[(x,z),(x,3.354),(u,3.354),(u,v)][::s],0,.348)
  f.arch('freestone',1.6,0,2.676,1.333,.258,.486,15,.532)
- f.box('ivory',1.6,0,3.401,3.2,.615,.161,.014)
+ f.box('ivory',1.6,0,3.418,3.2,.615,.211,.014)
 def rail(f):
  B=f.box
  B('freestone',0,0,.094,3.2,.41,.188,.015)

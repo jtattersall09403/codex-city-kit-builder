@@ -132,33 +132,8 @@ def deckhouse(f):
  for i in range(12):
   a=i*pi/6;f.beam('bronze',(.091*cos(a),-.16,2.736+.091*sin(a)),(.251*cos(a),-.16,2.736+.251*sin(a)),.048)
  f.socket('load',0,-.036,0)
-def sail(f):
- f.turn('oak',0,0,[(0,.204),(.54,.198),(6.67,.142),(8.41,.115),(8.562,.05)],14)
- f.hit(0,0,4,.356,.356,8)
- for z,r in [(.318,.226),(1.824,.211),(5.697,.177),(7.687,.151),(8.386,.162)]:f.turn('bronze',0,0,[(z,r),(z+.139,r)],12)
- f.beam('drift',(-.135,-4.532,6.684),(-.135,4.532,6.684),.206,rounds=10)
- for i in range(11):
-  y=(i-5.5)*.766
-  rings=[]
-  for j in range(7):
-   u=j/6;r=.136+.064*sin(pi*u);z=6.585-.186*sin(pi*u)**.74
-   rings.append([(-.147+r*cos(a),y+.766*u,z-r*sin(a)) for a in np.arange(8)*tau/8])
-  f.loft('plaster',rings,(0,i*.14))
-  f.beam('cord',(-.147,y,6.603),(-.147,y+.048,6.603),.421,rounds=10)
- for s in [-1,1]:
-  line(f,(0,0,8.216),(-.14,4.441*s,6.691),.047,.122)
-  line(f,(0,0,7.914),(-5.66,1.041*s,.43),.038,.131)
-  line(f,(0,0,7.943),(5.409,1.626*s,2.349),.039,.082)
-  for k in range(4):
-   x=.256*k-.614
-   line(f,(.16*x,0,7.086),(x,s*2.128,.033),.043,.038)
-   f.beam('cedar',(x,s*1.902,.7),(x,s*2.02,.7),.224,rounds=9)
-   f.beam('bronze',(x,s*1.887,.7),(x,s*2.052,.7),.071,rounds=7)
-  for z in np.arange(1.046,6.48,.304):
-   t=(7.086-z)/7.06
-   f.beam('cord',(-.642*(.148+.852*t),2.131*s*t,z),(.184*(.148+.852*t),2.131*s*t,z),.031)
-  for j in range(5):f.turn('oak',-1.27+j*.17,s*2.094,[(.121,.044),(.582,.044),(.62,.062)],7)
-  f.box('drift',-.929,s*2.087,.314,1.048,.114,.126,.014)
+from portcraft import rig as sail
+
 def hatch(f):
  f.box('drift',0,0,.039,2.326,1.949,.166,.016,True)
  for i in range(12):f.box('oak' if i==8 else 'drift',(i-5.5)*.191,0,.142,.187,1.924,.091,.009)
@@ -187,7 +162,9 @@ def painter(f):
  line(f,(0,0,0),(4,0,-.713),.067,.396,18)
 
 def register_parts(lib):
- lib.update(Lighter=lambda f:hull(f,12.89,3.66,LIGHTER_DRAFT,.917),BoardStrip=boardstrip,Coaster=hull,Cabin=deckhouse,Rig=sail,Hatch=hatch,Gangway=gang,Painter=painter)
+ lib.update(Lighter=lambda f:hull(f,12.89,3.66,LIGHTER_DRAFT,.917),BoardStrip=boardstrip,Coaster=hull,Cabin=deckhouse,Hatch=hatch,Gangway=gang,Painter=painter)
+ from portcraft import register_parts as wharf_parts
+ wharf_parts(lib)
 def launch(lib,put,at):
  register_parts(lib)
  # aft and forward bollards connect to actual outer pier piles

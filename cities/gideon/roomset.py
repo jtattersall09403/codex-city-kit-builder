@@ -93,7 +93,7 @@ def bake(directory,lib,layout,meta,*,interior=True):
      parts.append([m,out.tell(),len(v)]);used.add(m)
      out.write(v.astype('<f4',copy=False).tobytes())
     if f.reduction:reduction[key]=f.reduction
-    check(parts,key,'missing geometry at level',level)
+    if not (level and key in ('Ivy','Creeper')):check(parts,key,'missing geometry at level',level)
   counts.append(sum(n//3 for k,*_ in layout for m,i,n in pieces[k][str(level)]))
  model=dict(pieces=pieces,layout=layout,surfaces={m:meta[m] for m in sorted(used)})
  write(directory/'burial.json',reduction)

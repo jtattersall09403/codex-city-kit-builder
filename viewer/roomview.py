@@ -80,7 +80,16 @@ def scene_for(directory,room,args):
   film.setup(scene)
  return scene
 
-def graze(scene,side,eye,aim):
+def graze(scene,side,eye,aim,fixed=None):
+ if fixed is not None:
+  if fixed['side']!=side or fixed['watts']<=0 or fixed['radius']<=0:
+   raise ValueError('Invalid grazing light reference')
+  lamp=b.data.objects.get('Inspection')
+  if not lamp:lamp=obj(scene,'Inspection',b.data.lights.new('Inspection','POINT'))
+  lamp.location=fixed['source']
+  lamp.data.energy=fixed['watts']
+  lamp.data.shadow_soft_size=fixed['radius']
+  return fixed
  # Orient the inspection key relative to the camera and the actual hit plane.
  graph=b.context.evaluated_depsgraph_get()
  ray=(Vector(aim)-Vector(eye)).normalized()
@@ -100,7 +109,7 @@ def graze(scene,side,eye,aim):
  lamp.location=p+.004*n+direction*distance
  lamp.data.shadow_soft_size=.04*distance
  lamp.data.energy=255*distance**2/(2**scene.view_settings.exposure)
- return dict(side=side,point=list(p),normal=list(n),source=list(lamp.location),watts=lamp.data.energy)
+ return dict(side=side,point=list(p),normal=list(n),source=list(lamp.location),watts=lamp.data.energy,radius=lamp.data.shadow_soft_size)
 
 from room_review import revision, look
 
@@ -134,7 +143,15 @@ def run(args):
    eye,aim,lens=room['views'][k]
    cam.location=eye;cam.rotation_euler=(Vector(aim)-Vector(eye)).to_track_quat('-Z','Y').to_euler()
    cam.data.lens=lens;scene.render.filepath=str((folder/(k+'.png')).resolve())
-   if args.graze:inspection[k]=graze(scene,args.graze,eye,aim)
+   if args.graze:
+    frozen=None
+    if args.match_light:
+     anchor=json.loads(args.match_light.read_text())
+     if (anchor['room']!=room['name'] or anchor['captures'][k]['pose']!=room['views'][k]
+         or abs(anchor['exposure']-room['exposure'])>1e-5 or anchor['lights']!=room['lights']):
+      raise ValueError('Grazing comparisons require the same room, pose, lights and exposure')
+     frozen=anchor['graze'][k]
+    inspection[k]=graze(scene,args.graze,eye,aim,frozen)
    # BEGIN RECEIPT
    settings=dict(level=0,grey=args.clay,raw=args.raw,graze=args.graze,aspect=args.res/(args.res*3//4))
    if args.graze:settings['inspection']=inspection[k]
@@ -161,11 +178,13 @@ if __name__=='__main__':
  cli.add_argument('--maps',type=int,default=0,choices=(0,128,256,512,1024,2048,4096,8192),help='legacy flag, ignored to preserve native resolution')
  cli.add_argument('--clay',action='store_true',default=os.getenv('CLAY')=='1')
  cli.add_argument('--graze',choices=('left','right'),default=os.getenv('GRAZE'))
+ cli.add_argument('--match-light',type=Path,help='Lock grazing source, power and radius to a previous pass.json')
  cli.add_argument('--raw',action='store_true',help='skip external denoising')
  group=cli.add_mutually_exclusive_group()
  group.add_argument('--first',action='store_true');group.add_argument('--views',nargs='+')
  cli.add_argument('--only',nargs='+')
  args=cli.parse_args(sys.argv[sys.argv.index('--')+1:])
  if not re.fullmatch('[A-Za-z0-9_-]+',args.label) or args.res<64 or args.spp<1 or args.maps<0:cli.error('invalid pass or render settings')
+ if args.match_light and not args.graze:cli.error("--match-light requires --graze")
  if args.maps:print('Requested texture limit ignored. Native material resolution is required.');args.maps=0
  run(args)

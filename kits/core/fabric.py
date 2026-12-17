@@ -89,6 +89,16 @@ class Fabric:
   with self.at(*p,axes=np.stack([x,np.cross(z,x),z],1)):
    if rounds:self.turn(m,0,0,[(0,w/2),(h,w/2)],rounds)
    else:self.box(m,0,0,h/2,w,d or w,h,bevel,hit)
+ def bedding(self,m,y,clear,head,base=0,height=3.4,seat=.092):
+  # A recessed continuous bed behind the seam between the returned jambs
+  # and the infill. Keep collision, stop, reveal and clear opening intact.
+  if min(clear,seat,head-base,height-head)<=0 or base<0:raise ValueError('invalid wall opening')
+  for a,b in ((head,height),(0,base)):
+   if b-a<.016:continue
+   w=clear/2+seat
+   q=[(-w,y,a+.003),(w,y,a+.003),(w,y,b-.003),(-w,y,b-.003)]
+   self.face(m,q)
+   self.face(m,q[::-1])
  def slab(self,m,outline,y,d):
   # outline CCW in X,Z
   self.loft(m,[[(x,y+d/2,z) for x,z in outline],[(x,y-d/2,z) for x,z in outline]])
@@ -133,7 +143,7 @@ class Fabric:
     parts.append(np.concatenate((p,np.repeat(N[:,None,:],3,axis=1),uv),2).reshape(-1,8))
    out[mat]=np.concatenate(parts).astype('<f4')
   from relief import form
-  form(self.key,self.lod,out,detail,origin=getattr(self,'surface_origin',None))
+  form(self.key,self.lod,out,detail,meta=meta,origin=getattr(self,'surface_origin',None))
   # Reduce only complete triangles buried inside independent closed stock.
   # Doors, scenery and moving objects stay separate at every scale.
   self.reduction={}

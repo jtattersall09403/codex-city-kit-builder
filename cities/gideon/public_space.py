@@ -2,6 +2,28 @@
 from fabric import *
 import shapely as sh
 from scipy.spatial import cKDTree
+def arrival(pg,seed,fixtures,clearance=.436):
+ # Keep the original seed for paving and the full zone polygon for reporting.
+ # A destination is a place to stand facing a fixture, never its centre.
+ from shapely.ops import nearest_points
+ target=sh.Point(*seed)
+ rim=pg.buffer(-clearance)
+ if rim.is_empty:rim=pg
+ blocked=[(slot,shape) for slot,shape in fixtures if shape.intersects(pg)]
+ if blocked:
+  safe=rim.difference(sh.union_all([shape for slot,shape in blocked]).buffer(clearance))
+  if safe.is_empty:raise ValueError(('No clear approach to zone',seed))
+  rim=safe
+ return nearest_points(target,rim)[1],[i for i,_ in blocked]
+
+def obstacles(scene,rect):
+ # Envelope of the projecting bowl and seat, from the wall socket.
+ stock={'WallFont':(2.45,1.69,-.752),'StoneSeat':(2.18,.79,-.362)}
+ for i,(key,x,y,z,a,_,sx,sy,sz) in enumerate(scene):
+  if key not in stock:continue
+  w,d,cy=stock[key];dx,dy=around(0,cy*sy,a)
+  yield i,rect(x+dx,y+dy,w*abs(sx),d*abs(sy),a)
+
 def install(lib,put,sample,wall,mesh,homes,roads,width,rect,closed=()):
  specs=json.loads((Path(__file__).parents[1]/'plans/spaces.json').read_text())
  polygon=sh.Polygon(wall)
@@ -59,12 +81,41 @@ def install(lib,put,sample,wall,mesh,homes,roads,width,rect,closed=()):
   if i==11:pg=arena
   else:pg=pg.difference(arena)
   if pg.area<.01:continue
-  pt=sh.ops.nearest_points(sh.Point(x,y),pg.buffer(-.436) if not pg.buffer(-.436).is_empty else pg)[1]
+  pt,slots=arrival(pg,(x,y),())
   qx,qy=pt.x,pt.y
   z=float(sample(np.array([qx]),np.array([qy]))[0])+.047
-  items.append(dict(name=name,kind=kind,centre=[qx,qy,z],material=m,purpose=job,area=pg.area,geometry=sh.geometry.mapping(pg),keys=[k for k,zones in patches if i in zones],dressing='requires inspection',ground='intentional sand on arena mesh' if i==11 else 'stone or paved cover'))
+  items.append(dict(name=name,kind=kind,pavingSeed=[x,y],fixtureSlots=slots,centre=[qx,qy,z],material=m,purpose=job,area=pg.area,geometry=sh.geometry.mapping(pg),keys=[k for k,zones in patches if i in zones],dressing='requires inspection',ground='intentional sand on arena mesh' if i==11 else 'stone or paved cover'))
  import register
  cx,cy=register.place(104,34,'Giovesse')
  shared=sh.box(cx-17.895,cy-23.99,cx-3.925,cy-13.47).difference(roofs)
  items.append(dict(name='Giovesse common',kind='court',centre=[cx-11.4,cy-19.54,13.232],material='earth',purpose='collect runoff, share water and work at the built-in tables',area=shared.area,geometry=sh.geometry.mapping(shared),keys=['ReedCourt','Runoff'],dressing='scarp catchment, log drains and wicker worktables',ground='red grit and reclaimed stones over a continuous foundation'))
  Path('survey/spaces.json').write_text(json.dumps(dict(inside=polygon.area,uncoveredPlanArea=missing.area,patches=len(cells),triangles=len(p),zones=items),indent=1))
+
+def finalise(scene,rect,sample,roads,width):
+ # Resolve after every street, pavement and late promenade is in place.
+ path=Path('survey/spaces.json')
+ data=json.loads(path.read_text())
+ fixtures=list(obstacles(scene,rect))
+ streets=sh.union_all([sh.LineString(np.array(a)[:,:2]).buffer(width(k)*.5) for k,a in roads.items()])
+ for zone in data['zones']:
+  if 'pavingSeed' not in zone:continue
+  pg=sh.geometry.shape(zone['geometry'])
+  seed=zone['pavingSeed']
+  pt,slots=arrival(pg,seed,fixtures)
+  zone['fixtureSlots']=slots
+  if not slots:continue
+  # If the seed is inside a fixture approach its usable front. A point
+  # behind the bowl or tight against the house wall is not a water stop.
+  for slot,shape in fixtures:
+   if slot not in slots or not shape.covers(sh.Point(*seed)):continue
+   key,x,y,z,a,group,sx,sy,sz=scene[slot]
+   dx,dy=around(0,(-2.203 if key=='WallFont' else -1.41)*sy,a)
+   front=sh.Point(x+dx,y+dy)
+   if pg.distance(front)>.436 or not pg.union(streets).buffer(-.436).covers(front) or any(front.distance(q)<.436 for _,q in fixtures):continue
+   pt=front
+   zone['facingSlot']=slot
+   zone['arrivalOnStreet']=not pg.covers(pt)
+   break
+  z=float(sample(np.array([pt.x]),np.array([pt.y]))[0])+.047
+  zone['centre']=[pt.x,pt.y,z]
+ path.write_text(json.dumps(data,indent=1))

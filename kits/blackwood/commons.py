@@ -22,13 +22,15 @@ def watercourt(A,benches=2,light=True):
  for j in range(benches):A('StoneSeat',(-1+2*j)*2.821,-.229)
  A('Repair',-4.23,-.032,.624)
 def portico(A,count=7,roof=True):
- if count<1 or roof and count!=7:raise ValueError('the long hip covers seven bays')
+ from watchwalk import canopy
+ if type(count)!=int or count<1 or type(roof)!=bool:raise ValueError('positive bay count and boolean roof')
+ if roof:key=canopy(count)
  for j in range(count):
   x=3.2*(j-count/2)
   A('ArcadeSeat',x+1.6)
   for side in [-1,1]:A('Loggia',x,side*1.212)
- for side in [-1,1]:A('Order',1.6*count,side*1.212,0,0,1,1,3.12/3.4)
- if roof:A('QuayCanopy',0,0,3.39)
+ for side in [-1,1]:A('Order',1.6*count,side*1.212,0,0,1,1,2.687/3.4)
+ if roof:A(key,0,0,3.38)
 def council(A,temple=False):
  for i in [-1,0,1]:
   for j in [-1,0,1]:A('Plinth',3.2*i,3.2*j,1.08)

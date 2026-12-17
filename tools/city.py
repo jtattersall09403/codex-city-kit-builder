@@ -101,6 +101,7 @@ def run_task(args):
         shutil.copyfile(OUT/'survey/views.json',OUT/'atlas/views.json')
         run(sys.executable,'src/finish.py')
         run(sys.executable,'src/native_maps.py')
+        if (OUT/'atlas/rooms/index.json').exists():run(sys.executable,'src/daylight.py')
         run(sys.executable,'src/viewer_manifest.py')
     if args.task=='interiors':
         checkout('recast','https://github.com/recastnavigation/recastnavigation.git','6dc1667f580357e8a2154c28b7867bea7e8ad3a7')
@@ -121,6 +122,7 @@ def run_task(args):
             except Exception:
                 if previous:previous.rename(folder)
                 raise
+            run(sys.executable,'src/daylight.py')
             run(sys.executable,'src/room_review.py')
             run(sys.executable,'src/viewer_manifest.py')
     if args.task=='review':

@@ -8,6 +8,64 @@ def load(path):return json.loads(Path(path+'.json').read_text())
 def dump(o):return json.dumps(o,separators=(',',':'),allow_nan=False)
 def ident(key):return hashlib.sha256(key.encode()).hexdigest()[:16]
 def slug(name):return re.sub('[^a-z0-9]+','-',name.lower().replace(' -1',' west')).strip('-')
+def index_daylight(db,source=Path('survey/daylight.json'),atlas=Path('atlas')):
+ """Bind local opening coordinates to stable room slots without changing review status."""
+ source,atlas=Path(source),Path(atlas)
+ if not source.exists() and not source.is_symlink():return
+ from room_review import revision
+ def checked_pairs(pairs):
+  values=dict(pairs)
+  if len(values)!=len(pairs):raise ValueError('Duplicate daylight or room field')
+  return values
+ def read(path):
+  return json.loads(path.read_text(),object_pairs_hook=checked_pairs)
+ data=read(source)
+ if (not isinstance(data,dict) or type(data.get('schema')) is not int or data['schema']!=1
+     or not isinstance(data.get('rooms'),dict) or not isinstance(data.get('pieces',{}),dict)):
+  raise ValueError('Unknown daylight survey format')
+ if 'exteriorSignature' in data:
+  from daylight import exterior_signature
+  if data['exteriorSignature']!=exterior_signature(atlas):
+   raise ValueError('Stale daylight exterior signature')
+ trials={shell:(slot,brief) for shell,slot,brief in db.execute('SELECT shell,slot,brief FROM interior_trial')}
+ index=read(atlas/'rooms/index.json')
+ active={r['shell']:r for r in index.values()}
+ if (not active or len(active)!=len(index) or set(active)!=set(data['rooms']) or set(active)!=set(trials)
+     or len(trials)!=db.execute('SELECT count(*) FROM interior_trial').fetchone()[0]):
+  raise ValueError('Daylight survey must cover the current room set')
+ rooms=[];openings=[]
+ for shell,room in data['rooms'].items():
+  r=active[shell]
+  if (not re.fullmatch('[A-Za-z0-9_-]+',shell) or not isinstance(room,dict)
+      or room.get('shell')!=shell or (r['slot'],r['brief'])!=trials[shell]
+      or room.get('slot')!=r['slot'] or room.get('revision')!=r['revision']
+      or r['revision']!=revision(atlas/'rooms'/shell)):
+   raise ValueError('Stale daylight room, slot or revision for '+shell)
+  if not isinstance(room.get('openings'),list):raise ValueError('Missing daylight openings for '+shell)
+  rooms.append((shell,r['slot'],r['revision'],dump({k:v for k,v in room.items() if k!='openings'})))
+  seen=set()
+  for seq,item in enumerate(room['openings']):
+   point=item.get('position') if isinstance(item,dict) else None
+   if (not isinstance(point,list) or len(point)!=3 or not all(type(x) in (int,float) and math.isfinite(x) for x in point)
+       or type(item.get('id')) not in (int,str) or item['id']=='' or item['id'] in seen
+       or not all(isinstance(item.get(k),str) and item[k] for k in ('role','state'))):
+    raise ValueError('Invalid or duplicate daylight opening in '+shell)
+   seen.add(item['id'])
+   openings.append((shell,seq,item['id'],item['role'],item['state'],*point,dump(item)))
+ totals=data.get('totals',{})
+ counts=dict(rooms=len(rooms),openings=len(openings),states=dict(Counter(o[4] for o in openings)))
+ if not isinstance(totals,dict) or any(k in totals and totals[k]!=v for k,v in counts.items()):
+  raise ValueError('Stale daylight survey totals')
+ header={k:v for k,v in data.items() if k!='rooms'}
+ if 'pieces' in header:header['pieces']={}
+ db.execute('INSERT INTO meta VALUES (?,?)',('daylight',dump(header)))
+ db.execute('CREATE TABLE daylight_room(shell TEXT PRIMARY KEY,slot UNIQUE REFERENCES interior_trial(slot),revision,details_json)')
+ db.execute('CREATE TABLE daylight_opening(shell REFERENCES daylight_room,seq,id,role,state,x,y,z,details_json,PRIMARY KEY(shell,id),UNIQUE(shell,seq))')
+ db.execute('CREATE TABLE daylight_piece(piece TEXT PRIMARY KEY,details_json)')
+ db.executemany('INSERT INTO daylight_room VALUES (?,?,?,?)',rooms)
+ db.executemany('INSERT INTO daylight_opening VALUES (?,?,?,?,?,?,?,?,?)',openings)
+ db.executemany('INSERT INTO daylight_piece VALUES (?,?)',((k,dump(v)) for k,v in data.get('pieces',{}).items()))
+
 def make():
  city=load('atlas/city');site=load('survey/district');blocks=load('survey/blocks')
  review=load('Review/scrutiny');register=load('Review/register')
@@ -135,6 +193,7 @@ def make():
  for r in csv.DictReader(open('Review/views-cost.csv')):put('cost',r['view'],*[int(r[k]) for k in ['nearTris','nearShapes','distantSourceTris','distantSourceShapes']])
  import interiors,reservations
  interiors.index(db)
+ index_daylight(db)
  for r in reservations.write(city):
   put('reservation',r['slot'],r['id'],positions[r['placement']],r['sig'],r['role'],r['proxy'],dump(r['position']),dump(r['actor']),dump(r))
  for item in load('survey/backing'):

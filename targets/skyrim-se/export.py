@@ -3,6 +3,7 @@ import csv,io,json,math,hashlib,struct,subprocess,sys
 from pathlib import Path
 import numpy as np
 import reservations,finish
+from uvpack import pack_uv
 from tools.navmesh.nif import Nif,collision
 from tools.navmesh.nif_bounds import bounds
 out=Path(__import__("os").environ.get("MESH_OUT","Data/meshes/Argonia/Gideon"));out.mkdir(parents=True,exist_ok=True)
@@ -35,33 +36,7 @@ def bake(key,scale,distant):
    piece=v[start:start+60000]
    # Per-triangle integer UV shift preserves texel phase while bounding half-float coordinates.
    uv=piece[:,6:].reshape(-1,3,2)
-   uv-=np.floor(uv.mean(axis=1,keepdims=True))
-   def differences(uv):
-    q=uv.astype('f2').astype('f')
-    return q[:,1:]-q[:,:1]
-   delta=differences(uv)
-   # A near-collinear UV may lose its tangent in half precision. Snap just that
-   # triangle to the nearest integer tile at its first vertex, preserving phase.
-   weak=np.linalg.det(delta)==0
-   if weak.any():
-    uv[weak]-=np.round(uv[weak,:1])
-    delta=differences(uv)
-   for idx in np.flatnonzero(np.linalg.det(delta)==0):
-    p=uv[idx];area=np.linalg.det(p[1:]-p[:1])
-    best=None
-    for j in range(3):
-     for axis in range(2):
-      for sign in [-1,1]:
-       q=p.astype('f2');q[j,axis]=np.nextafter(q[j,axis],np.float16(sign*np.inf))
-       value=np.linalg.det(q[1:].astype('f')-q[:1].astype('f'))
-       if value*area<=0:continue
-       error=abs(value-area)
-       if best is None or error<best[0]:best=error,q
-    if best is None:raise ValueError((key,p,area))
-    uv[idx]=best[1]
-   delta=differences(uv)
-   assert np.all(abs(np.linalg.det(delta))>0),key
-   minuv=min(minuv,float(abs(np.linalg.det(delta)).min()))
+   minuv=min(minuv,pack_uv(uv,key))
    verts,index=np.unique(piece,axis=0,return_inverse=True)
    index=index.astype('<u2').ravel()
    parts.append((m,verts,index))

@@ -32,7 +32,11 @@ class House:
   self.left=-self.flight[1]/2-(.069 if n==2 else 0)
   self.right=self.left+self.flight[1]
   for j in range(self.levels-1):
-   self.checks['foot'+str(j)]=[max(-W+.917,self.left-.721),self.stairy+self.depth/2,H*j+(.146 if n==2 else 0)]
+   # Narrow plans start the route at the centre of the first tread.
+   # Keep the inspection foot off the nosing, measured from the flight.
+   risers,run=self.flight
+   first=self.left+run/(2*(risers-1)) if n==2 else max(-W+.917,self.left-.721)
+   self.checks['foot'+str(j)]=[first,self.stairy+self.depth/2,H*j+(H/risers if n==2 else 0)]
    self.checks['landing'+str(j)]=[min(W-.917,self.right+.721),self.stairy+self.depth/2,H*(j+1)]
    a=self.checks['foot'+str(j)];b=self.checks['landing'+str(j)]
    self.routes['rise'+str(j)]=[a,*([] if n==2 else [[self.left,a[1],H*j+.095]]),[self.right,b[1],H*j+3.318],b]
@@ -226,6 +230,7 @@ def bay(f,c,m,w=3.2,rank=1,brace=False):
   for s in (-1,1):wall(s*(w*.5+r)*.5,H/2,w*.5-r,H)
   wall(0,(head+H)/2,2*r,H-head)
   if base:wall(0,base/2,2*r,base)
+  f.bedding(m,.061,2*r,head,base,H)
   if door:
    f.socket('gallery' if c=='C' else 'load',0,.103,0,pi)
    if c=='C':f.socket('daylight',0,.247,1.612)
@@ -290,7 +295,6 @@ def stair(f,n,run,depth,top):
  short=run<4.7
  start=.865 if short else .123
  shopfloor.rail(f,start,step+start*.711,run-.71,H-.54,.004)
- newel(f,start,.004,step+start*.711)
  if not short:
   for h in (.11,.224):B('oak',start,.004,h,.172,.168,.134,.009)
   f.beam('oak',(-.008,.017,.059),(.601,.017,.463),.151,.111,.011)
@@ -298,9 +302,10 @@ def stair(f,n,run,depth,top):
   if not f.lod:
    z=step*(j+1)
    for t in (.113,depth-.119):f.turn('iron',tread*(j+.287),t,[(z-.005,.013),(z+.001,.014)],6)
- shopfloor.rail(f,.855 if run!=4.727 else 0,H,run-.553,H,.015)
+ corner=.855 if run!=4.727 else 0
+ shopfloor.rail(f,corner,H,run-.553,H,.015)
  if top:
-  with f.at((.855 if run!=4.727 else -.048),0,H,pi/2):shopfloor.rail(f,0,0,depth,0,0)
+  with f.at(corner,.015,H,pi/2):shopfloor.rail(f,0,0,depth-.015,0,0,start=False)
  B('oak',run/2,-.056,H-.164,run+.192,.137,.271,.008)
 
 def houses():
@@ -308,18 +313,6 @@ def houses():
 def register(lib):
  for h in houses():lib[h.shell]=h.build
 def rooms():return {h.name:h.room() for h in houses()}
-
-def newel(f,x,y,z):
- B=f.box
- B('oak',x,y,z+.45,.139,.139,1.019,.014)
- for h in (.054,.839):
-  B('cedar',x,y,z+h,.174,.174,.065,.007)
-  B('iron',x,y,z+h-.054,.149,.149,.038,.003)
- if not f.lod:
-  for h in (.204,.694):
-   for q in (-.028,.028):
-    f.beam('iron',(x+q,y-.063,z+h),(x+q,y-.082,z+h),.028,rounds=5)
-  f.turn('cedar',x,y,[(z+.967,.071),(z+1.013,.082),(z+1.063,.062),(z+1.098,.013)],9)
 
 def knee(f,rank):
  # Short quadrant between the front post and the binding joist.

@@ -122,7 +122,7 @@ def tie_ring(f,name):
  f.socket('base',0,0,0)
  for i in range(12):
   with f.at(a=pi*i/6):
-   f.box('drift',0,-4.414,3.4,2.398,.147,.243,.013)
+   f.box('drift',0,-4.414,3.255,2.398,.147,.243,.013)
    p=(0,-4.66,3.142);q=(0,-5.118,2.786)
    f.beam('drift',p,q,.202,.213,.012)
    # Crown binding catches the tip outside the short fibres.
@@ -134,26 +134,8 @@ def tie_ring(f,name):
     # Corner of rolled wall mat under the barge course.
     if i:
      f.beam('cord',(-.842,-3.341,3.23),(.842,-3.341,3.23),.077,rounds=7)
- n={'Spate':4,'Ripple':3,'Fork':2}[name]
- for i in range(0,12,2):
-  with f.at(a=pi*i/6):
-   for side in (-1,1):
-    # At each riser, short split poles pass through bed and cap. Tie cords between.
-    def point(r,u):
-     z=4.435+(3.43-r)*.697 if r<3.43 else 4.435+(3.43-r)*.789
-     return ((r+.124)*sin(u*side),-(r+.124)*cos(u),z+.076)
-    for j in range(n):
-     u=.43*j/n;v=.43*(j+1)/n
-     r=2.615+1.342*j/n
-     a,b,c=point(r,u),point(r,v),point(r+1.342/n,v)
-     for p,q in [(a,b),(b,c)]:f.beam('lozenge',p,q,.098,.104,.007)
-     for rad,t in [(r,u),(r,v)]:
-      if j==0 and u==t and side<0:continue
-      p=point(rad,t)
-      f.beam('drift',np.multiply(p,[.909,.909,.955]),p,.083,rounds=6)
-      if not f.lod:
-       f.beam('cord',np.subtract(p,[0,0,.069]),np.add(p,[0,0,.073]),.122,rounds=7)
-    f.beam('drift',np.multiply(c,[.909,.909,.955]),c,.09,rounds=6)
+ from thatching import pattern
+ pattern(f,name)
  # Lash the two uprights under load, and pin projecting threshold braces to the sleeves.
  for s in (-1,1):
   x=s*1.707
@@ -173,25 +155,7 @@ def tie_ring(f,name):
   for z in [.099,.823,1.514,2.202]:
    f.box('cord',s*.921,-3.387,z,.251,.062,.055,.012)
 
-def split_ends(f):
- # Stitch the rafter hoop to the overhanging mat. A long and a short leg per split.
- if f.lod:
-  f.loft('rush',[[(r*cos(j*pi/18),r*sin(j*pi/18),z) for j in range(36)] for r,z in [(4.927,2.94),(4.612,3.423)]],cap=False)
-  return
- for j in range(181):
-  with f.at(a=tau*(j+f.r.uniform(-.31,.31))/181):
-   r=f.r.uniform(4.894,5.134)
-   reach=f.r.uniform(.075,.318)
-   for k in range(4):
-    x=(k-1.5)*.043
-    w=f.r.uniform(.009,.025)
-    z=3.111-reach*f.r.uniform(.53,1.12)
-    q=r+f.r.uniform(-.046,.033)
-    p=[(x-.026,-4.543,3.518),(x-.031,-r,3.094),(x-w,-q,z),
-       (x+w,-q-.007,z+.018),(x+.016,-r-.013,3.096),(x+.022,-4.534,3.511)]
-    for a,b in [(0,1),(1,2)]:
-     pts=[p[a],p[b],p[5-b],p[5-a]]
-     for d in [1,-1]:f.face('rush' if k else 'straw',pts[::d])
+from thatching import hem as split_ends
 def register_parts(lib):
  lib.update(ThatchHem=split_ends,WarpEye=warp_eye,WearSill=wear_sill,PileSister=sister)
  for name in ('Fork','Ripple','Spate'):

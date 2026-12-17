@@ -87,26 +87,15 @@ def end(f,door=False):
   f.turn('patina',x,0,[(-1.111,.351),(.095,.335),(.337,.238)],7,f.r.random())
  B('drift',0,0,.323,5.841,.264,.26,.015)
 def cover(f):
+ from thatching import purlin,gable
  for s in (-1,1):
   for y in [-1.057,.18]:
-   f.beam('drift',(0,y,5.383),(s*3.572,y,1.614),.247,rounds=9)
+   purlin(f,(0,y,5.383),(s*3.572,y,1.614),.1235,30)
   for t in [.023,.267,.521,.817,.974]:
    x,z=3.576*t,5.512-3.737*t
-   f.beam('drift',(s*x,-1.2,z),(s*x,1.2,z),.168,rounds=7)
+   purlin(f,(s*x,-1.2,z),(s*x,1.2,z),.084,25)
   f.slab('rush',[(0,5.572),(3.742*s,1.649),(3.742*s,1.925),(0,5.925)][::s],0,2.4)
-  if f.lod:continue
-  for j in range(4):
-   for i in range(13):
-    y=-1.108+i*.184+f.r.uniform(-.02,.02)
-    a=.918*j-.04;b=a+f.r.uniform(1.037,1.196);q=f.r.uniform(.111,.141)
-    top=6.039-.048*j+f.r.uniform(-.048,.073)
-    def xyz(t,u,w):return s*t,y+q*u,top-1.046*t+w
-    p=[xyz(a,-.817,.01),xyz(b,-1,.158),xyz(b,1,.161),xyz(a,.912,.01)][::s]
-    f.loft('rush',[[(x,u,z-.156) for x,u,z in p],p],(f.r.random(),f.r.random()))
-    for u in [-.88,-.54,-.21,.12,.39,.72]:
-     t=f.r.uniform(.051,.244)
-     tri=[xyz(b-.096,u-.12,.175),xyz(b+t,u,.106),xyz(b-.056,u+.206,.174)]
-     f.face('rush',tri);f.face('rush',tri[::-1])
+  gable(f,s)
  f.beam('drift',(0,-1.2,5.931),(0,1.2,5.931),.338,rounds=11)
  if not f.lod:
   for y in np.arange(-1.1,1.19,.599):f.beam('cord',(0,y,5.931),(0,y+.089,5.931),.386,rounds=10)

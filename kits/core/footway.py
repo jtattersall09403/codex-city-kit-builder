@@ -48,3 +48,49 @@ def shoe(f):
 def register(lib):
  lib['Stoop']=stoop
  lib['RainShoe']=shoe
+
+def flag(f,m,w,d,*,track=0.,depth=.058):
+ """A single foot or wheel-worn flag. Local zero is the unworn surface.
+ Use metre dimensions net of mortar. Track is traffic at this particular stone.
+ """
+ if m not in ('patina','worn','basalt','freestone','ivory'):
+  raise ValueError('Use single-stone grain on a cut flag, never a bonded masonry pattern')
+ if min(w,d)<.138 or depth<.032 or not 0<=track<=1:raise ValueError('invalid flag')
+ if f.lod:
+  f.box(m,0,0,-depth*.5,w,d,depth)
+  return
+ r=f.r;shift=(r.random(),r.random())
+ a,b=w*.5,d*.5
+ # The same worn arris is shared by the lip and the falling bevel.
+ corners=[(-a,-b),(a,-b),(a,b),(-a,b)]
+ edge=[]
+ for start,end in zip(corners,corners[1:]+corners[:1]):
+  length=math.dist(start,end);n=ceil(length/.031)
+  chip=r.uniform(.12,.88)
+  for k in range(n):
+   t=(k+r.uniform(-.069,.069))/n if k else 0.
+   x,y=np.add(start,np.subtract(end,start)*t)
+   corner=max(0.,1-min(t,1-t)*length/.052)**2
+   loss=.013*math.exp(-((t-chip)*length/.039)**2) if chip<.59 else 0.
+   edge.append((x,y,corner,loss))
+ tangent=r.uniform(-.0025,.0025);angle=r.uniform(0,tau)
+ def point(x,y,z):
+  return (x,y,z+tangent*x/a+.00073*cos(19*x+23*y+angle)+.00042*sin(57*x-34*y-angle))
+ courses=[]
+ for x,y,c,chip in edge:
+  n=r.uniform(-.001,.001)
+  def cut(inset,z):return point(x*(1-inset/a),y*(1-inset/b),z)
+  loss=chip+.011*c
+  courses.append([cut(.002+n,-depth),cut(.002+n+.33*loss,-.013-.4*loss),
+                  cut(.005+n+loss,-.0028-.22*loss),
+                  cut(.011+.81*loss+1.4*n,-.0005-.12*loss)])
+ for j,p in enumerate(courses):
+  q=courses[j-1]
+  for h in range(3):f.face(m,[q[h],p[h],p[h+1],q[h+1]],shift)
+ # Carry one UV projection through the dish. Avoid a visible radial grain fan.
+ lip=[p[-1] for p in courses]
+ inner=[point(.54*x,.54*y,-.003*track+r.uniform(-.00075,.00075)) for x,y,z in lip]
+ center=point(.027,-.016,-.0052*track)
+ for j,p in enumerate(lip):
+  for tri in ([lip[j-1],p,inner[j]],[lip[j-1],inner[j],inner[j-1]],[inner[j-1],inner[j],center]):
+   f.face(m,tri,shift,uv=[v[:2] for v in tri])

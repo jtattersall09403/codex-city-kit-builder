@@ -37,24 +37,8 @@ def thatch(f,W,D,H,slope):
    for i in range(3 if not f.lod else 1):
     t=y+.036*i
     f.beam('cord',pt(x,t,.161),pt(x,t+.035,.161+slope*.035),.279,rounds=10)
- rows=1 if f.lod else round(abs(front)/.763);cols=1 if f.lod else round(W/.235)
- for j in range(rows):
-  for i in range(cols):
-   w=(right-left)/cols
-   l=left+w*i;r=l+w+.027
-   a=front+j*(.226-front)/rows+f.r.uniform(-.12,.014)
-   b=front+(j+1)*(.226-front)/rows+.071
-   top=f.r.uniform(.196,.296)
-   def q(x,y,dz=0):
-    return pt(x,y,top+(.124 if y==a else -.038)+dz)
-   points=[q(l,a),q(r,a),q(r,b),q(l,b)]
-   f.loft('rush',[[(x,y,z-.253) for x,y,z in points],points],(f.r.random(),f.r.random()))
-   if f.lod:continue
-   for u in (.08,.23,.31,.47,.535,.69,.83,.958):
-    x=l+u*w;v=f.r.uniform(.074,.215);t=f.r.uniform(.011,.044)
-    p=[q(x-.031,a,t-.03),pt(x+f.r.uniform(-.033,.03),a-v,top+f.r.uniform(-.012,.055)),q(x+.029,a,t-.018)]
-    f.face('straw' if f.r.random()<.176 else 'rush',p)
-    f.face('rush',p[::-1])
+ from thatching import lean
+ lean(f,right-left,front,lift)
  for y,h,m,r in [(.114,.308,'drift',.147),(.218,.434,'rush',.138),(.344,.537,'drift',.114)]:
   timber(f,pt(left,y,h),pt(right,y,h),r,m,.012)
 def lintel(f,w,side):

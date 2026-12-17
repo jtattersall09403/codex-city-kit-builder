@@ -79,7 +79,7 @@ class Receipts(unittest.TestCase):
         (self.src/'finish.py').write_text("assign('pine',.6)\nassign('slate',.9)\n")
         self.check('captured')
         (self.maps/'pine_r.png').write_bytes(b'new polish')
-        self.assertIn('Surface',self.check('changed'))
+        self.assertIn('Surface inputs changed · pine',self.check('changed'))
         (self.maps/'pine.png').unlink()
         self.check('unverified')
 
@@ -115,3 +115,66 @@ class Receipts(unittest.TestCase):
         self.check('captured')
         renderer.write_text('# BEGIN RECEIPT\nreceipt=True\n# END RECEIPT\n# different renderer')
         self.check('changed')
+
+    def test_room_program_tracks_only_active_modes_and_render_operations(self):
+        self.room=dict(exposure=1,operator='home',lights=[])
+        script=self.src/'roomview.py'
+        text="""def graze(scene):
+    scene.power=12
+
+def render(args,scene):
+    if args.graze:
+        graze(scene)
+    scene.bounces=4
+
+cli.add_argument('--layer',help='Example')
+"""
+        script.write_text(text)
+        normal=self.scene().receipt(self.pose,self.settings)
+        grazing=dict(self.settings,graze='left',inspection=dict(source=[1,6,1],point=[0,6,1],watts=100))
+        comparison=self.scene().receipt(self.pose,grazing)
+        script.write_text('# documentation\n'+text.replace('Example','Reworded'))
+        self.check('captured',normal)
+        self.check('captured',comparison)
+        script.write_text(text.replace('power=12','power=14'))
+        self.check('captured',normal)
+        self.assertIn('Renderer',self.check('changed',comparison))
+        script.write_text(text.replace('bounces=4','bounces=5'))
+        self.assertIn('Renderer',self.check('changed',normal))
+        self.assertIn('Renderer',self.check('changed',comparison))
+
+    def test_legacy_renderer_option_requires_other_inputs_and_unlocked_source(self):
+        from unittest.mock import patch
+        self.room=dict(exposure=1,operator='home',lights=[])
+        self.settings.update(raw=False)
+        script=self.src/'roomview.py'
+        before=proof.file_hash(script)
+        old=self.scene().receipt(self.pose,self.settings)
+        del old['roomProgram']
+        script.write_text('# additional replay option')
+        after=proof.file_hash(script)
+        self.check('changed',old)
+        with patch.object(proof,'_LOCK_OPTION',after),patch.object(proof,'_BEFORE_LOCK',before):
+            self.check('captured',old)
+            self.assertIsNone(proof.prior_renderer(after,dict(inspection=dict(radius=.1))))
+            (self.src/'film.py').write_text('denoise=2')
+            self.assertIn('Renderer',self.check('changed',old))
+            (self.src/'film.py').write_text('# renderer')
+            script.write_text('energy=999')
+            self.assertIn('Renderer',self.check('changed',old))
+
+    def test_canonical_and_flat_source_layouts_agree(self):
+        import shutil
+        self.room=dict(exposure=1,operator='home',lights=[])
+        self.settings.update(raw=False)
+        old=self.scene().receipt(self.pose,self.settings)
+        review=self.src.parent/'review'
+        review.mkdir()
+        for item in self.src.iterdir():
+            folder=self.src.parent/('kits/materials' if item.name=='finish.py' else 'viewer')
+            folder.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(item,folder/item.name)
+        self.src=review
+        self.check('captured',old)
+        (review.parent/'viewer'/'roomview.py').write_text('exposure=1.')
+        self.assertIn('Renderer',self.check('changed',old))

@@ -121,7 +121,16 @@ def tower(f,roof=True):
     for x in (-2.4,-1.2,0,1.2):
      B('oldstone',x,-2.4,11.94,.76,.74,1.1,.018)
      B('freestone',x,-2.4,12.52,.87,.89,.143,.021)
- if roof:hip(f,6.30,6.30,14.69,2.12,.13)
+ if roof:
+  hip(f,6.30,6.30,14.69,2.46,.13,'umber')
+  # Weather the termination over all four half-round caps. A seated
+  # copper cover carries a pinned clay bud, with a drip lip over the seam.
+  with f.at(z=17.15):
+   f.turn('bronze',0,0,[(-.144,.369),(-.068,.374),(.012,.353),(.192,.226),(.241,.18)],19)
+   f.turn('smoked',0,0,[(.19,.133),(.234,.172),(.292,.177),(.32,.119),(.454,.187),(.531,.177),(.621,.117),(.762,.034)],18)
+   if not f.lod:
+    f.turn('bronze',0,0,[(.284,.175),(.308,.181),(.329,.15),(.347,.142)],18)
+    f.turn('bronze',0,0,[(.677,.086),(.728,.062),(.787,.023)],13)
 
 from roofing import hip
 def gallery(f):

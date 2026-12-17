@@ -14,7 +14,7 @@ def run(recipe,params):
    assert k==q[0] and p[5:]==q[5:]
    assert np.linalg.norm(frame(v)@np.array(p[1:4])+t-q[1:4])<.00001
    assert abs(q[4]-v-p[4])<.00001
-   assert k in catalog or k.startswith(('Saddle','RimLink','Hip','LeanTo','LeanReed','Dormer','Soaker'))
+   assert k in catalog or k.startswith(('ArcadeRoof','Saddle','RimLink','Hip','LeanTo','LeanReed','Dormer','Soaker','MarchJoint','Pavement','TideSeat','Precinct'))
  codes=Counter(p[0] for p in a);used.update(codes)
  seen=set()
  for k,x,y,z,rot,label,u,v,w in a:
@@ -23,8 +23,14 @@ def run(recipe,params):
   seen.add(key)
   if k in ('Leaf','Casement','Strongbox','Hatch'):assert u==v==w==1
  if recipe in ('hut','house'):assert codes['Leaf']==1 and codes['Casement']==len(params.get('balcony',[]))
- if recipe in ['berth','slip']:assert codes['Painter']==2
+ if recipe in ['berth','slip','landing']:assert codes['Painter']==2
  if recipe=='house':assert codes['Plinth']==int(np.prod(params['bays']))
+ if recipe=='watchwalk':
+  n=params.get('count',5)
+  assert codes['WatchWalk']==n and codes['WatchGuard']==2*n-1
+  assert codes['WatchFoot']==codes['WatchTurn']==1 and codes['WatchFlight']==6
+  assert codes['TowerStep']==2 and codes['Bastion']==2*params.get('defences',True)
+  assert codes['QuayFlight']==int(params.get('lower',True))
  if recipe=='quay':
   assert codes['Landing']==params['bays'].count('stairs')
   assert codes['Davit']==params['bays'].count('hoist')
@@ -40,9 +46,14 @@ for k in ('lodge','customs'):run(k,{})
 for k in ['Causeway','Walk','Ruin','Loggia','Terrace','Rail','Colonnade','Ropewalk','ReedSide','Order','Twyllbek','Viaduct']:
  run('repeat',dict(piece=k,count=4,pitch=[0,4,0] if k in ('Causeway','Walk','Ropewalk') else [0,6.4,0] if k=='Viaduct' else [6.4 if k=='Ruin' else 5.84 if k=='Twyllbek' else 2.4 if k=='ReedSide' else 3.2,0,0]))
 for k in ['coaster','twin','lighter']:run('berth',dict(craft=k))
+for key in ('Canoe','TailRaft','Wherry','Ferry'):
+ for light in (True,False):run('landing',dict(craft=key,light=light))
 for k in ['Canoe','TailRaft']:run('slip',dict(craft=k))
+run('ruin-gate',dict(left=1,right=2,standing=-1,buttresses=True,debris=True))
+run('ruin-gate',dict(left=3,right=1,standing=1,debris=False))
 for n in [3,5,7]:
- run('ruins',dict(width=n,depth=n+1,raised=n!=3))
+ for damage in ('legacy','breach','fallen'):
+  run('ruins',dict(width=n,depth=n+1,raised=n!=3,damage=damage,phase=n))
  run('garden',dict(bays=n+2,broken=[1,3],openings=[0]))
  run('bridge',dict(count=n,arched=n!=3))
  run('boardwalk',dict(nodes=[[0,0],[0,n*4],[11,n*4],[11,0]]))
@@ -55,6 +66,11 @@ for j,(n,d) in enumerate([(11,3),(4,3),(4,2),(7,3),(8,3),(2,4)]):
 run('house',dict(bays=[3,2],raised=True,shop={'waste':True}))
 run('gate',dict(left=1,right=2,roof=False))
 for k in ['forecourt','portico','council','watercourt','pit','shelter','lookout']:run(k,{})
+for count in range(2,13):run('portico',dict(count=count))
+run('watchwalk',{})
+run('watchwalk',dict(count=3,stair=2,standards=False))
+run('watchwalk',dict(count=8,stair=6,defences=False,ivy=False))
+run('watchwalk',dict(count=12,lower=False,roof=False))
 run('council',dict(temple=True));run('portico',dict(count=3,roof=False))
 for n in [2,3,5]:run('cloister',dict(count=n))
 for d in (1,2,3):
@@ -81,6 +97,11 @@ run('stalls',dict(start=24,uses=['shop','bench','forge','gate','draper','trough'
 run('stalls',dict(start=8,uses=['bench','gate','blind'],flues=[2]))
 run('stalls',dict(start=24,flues=[0],ivy=[1]))
 for passage in [True,False]:run('return',dict(ends=[[0,0],[0,6.4],[7,3],[3.8,7.2]],passage=passage))
+for bays in (4,6,9):
+ run('promenade',dict(bays=bays,start=1,count=bays-2,font=bays-1,seats=[1],drops=[0],hang=[bays-2]))
+for drift in (-1,0,1):run('inlay',dict(points=[[-10,0],[0,0],[11,drift]]))
+garden=json.load(open('plans/twyllbek.json'))
+run('precinct',{k:v for k,v in garden.items() if k not in ('pose','name')})
 example=json.load(open('plans/trades.json'))
 parts=compile_plan(example)
 counts=Counter(r[0] for r in parts)

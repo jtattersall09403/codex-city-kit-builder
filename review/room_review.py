@@ -19,7 +19,11 @@ import re
 import shutil
 from functools import lru_cache
 
-import dependencies
+if __package__:
+    from . import dependencies, scene_dependencies as provenance
+else:
+    import dependencies
+    import scene_dependencies as provenance
 
 SRC=Path(__file__).resolve().parent
 ROOMS=Path('atlas/rooms')
@@ -42,12 +46,12 @@ def sha(file):
 def surface(name):
     return dependencies.surface_input(name,None,{},Path('materials'))
 
-def look(directory,room,clay,raw):
+def look(directory,room,clay,raw,renderer=None):
     # This function also runs in Blender. Keep image processing imports local.
-    key=[dependencies.hashit(dependencies.render_bytes(SRC/'roomview.py')),room['operator'],clay,raw]
-    if not raw:key.append(sha(SRC/'film.py'))
+    key=[renderer or dependencies.hashit(dependencies.render_bytes(provenance.script_path(SRC,'roomview.py'))),room['operator'],clay,raw]
+    if not raw:key.append(sha(provenance.script_path(SRC,'film.py')))
     if not clay:
-        common,profiles=dependencies.finish_inputs(SRC/'finish.py',stable=True)
+        common,profiles=dependencies.finish_inputs(provenance.script_path(SRC,'finish.py'),stable=True)
         key.append(common)
         for name in sorted(load(directory/'atlas/city.json')['surfaces']):
             key.append((name,profiles.get(name),surface(name)))
@@ -109,7 +113,6 @@ def classify(record,room,pose,geometry,looks):
     if entry.get('pose') and entry['pose']!=pose:return 'stale','Camera changed'
     if 'dependencies' in entry:
         if entry.get('sha256')!=record['image']:return 'unverified','Original image proof missing'
-        import scene_dependencies as provenance
         if 'scene' not in looks:
             shared=looks['shared']
             if 'inputs' not in shared:shared['inputs']=provenance.Inputs(SRC,Path('materials'))
@@ -123,7 +126,13 @@ def classify(record,room,pose,geometry,looks):
         return 'unverified','Original pose, checksum or lighting and material inputs incomplete'
     mode=(log['clay'],log['raw'])
     if mode not in looks:looks[mode]=look(ROOMS/room['shell'],room,*mode)
-    if log['look']!=looks[mode]:return 'stale','Materials or renderer changed'
+    if log['look']!=looks[mode]:
+        script=dependencies.hashit(dependencies.render_bytes(provenance.script_path(SRC,'roomview.py')))
+        old=provenance.prior_renderer(script,dict(inspection=log.get('graze',{}).get(record['camera'],{})))
+        if not old:return 'stale','Materials or renderer changed'
+        key=(*mode,old)
+        if key not in looks:looks[key]=look(ROOMS/room['shell'],room,*mode,renderer=old)
+        if log['look']!=looks[key]:return 'stale','Materials or renderer changed'
     return 'captured','Room, camera, lighting, materials and image match'
 
 def records():

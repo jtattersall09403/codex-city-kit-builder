@@ -85,7 +85,7 @@ def _flat(f,left,right,y,lb,rb,z,mat,starter):
             f.face(mat,poly if not k else poly[::-1],phase)
 
 
-def tiles(f,width,slope,*,bed=.032,top=None,spacing=.312,course=.42,overhang=.063):
+def tiles(f,width,slope,*,bed=.032,top=None,spacing=.312,course=.42,overhang=.063,dark=False):
     """Dress an existing roof plane. The hidden water barrier belongs to the host."""
     top=width if top is None else top
     if min(width,slope,spacing,course)<=0 or not 0<=top<=width:
@@ -100,7 +100,7 @@ def tiles(f,width,slope,*,bed=.032,top=None,spacing=.312,course=.42,overhang=.06
         # Cut through the support line, sheltered under the hip roll.
         return slope if top==width else min(slope,slope*(width-2*abs(x))/(width-top))
     def colour(prob):
-        return 'smoked' if rng.random()<prob else 'fired'
+        return 'smoked' if rng.random()<(1.-prob if dark else prob) else 'fired'
     # Pans span from one barrel to the next, including partial edge pans.
     for lane in range(count+1):
         l=max(-width/2-.006,(lane-.5)*pitch-width/2)
@@ -199,7 +199,7 @@ def sheet(f,width,slope,*,top=None,bed=.031,thickness=.166,m='clay'):
     if top: outline.append((-top/2,slope))
     f.loft(m if f.lod else 'smoked',
            [[(x,y,z) for x,y in outline] for z in (bed-thickness,bed)])
-    tiles(f,width,slope,bed=bed,top=top)
+    tiles(f,width,slope,bed=bed,top=top,dark=m=='umber')
 
 
 def seam(f,p,q):

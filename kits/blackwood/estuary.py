@@ -65,40 +65,8 @@ def collar(f,r,z,m='cord',w=.067):
  for j in range(n):
   with f.at(a=tau*j/n):f.box(m,0,-r,z,2*r*math.tan(pi/n)+.017,w,w)
 def roof(f,home=True):
- n=36 if not f.lod else 18
- # scallop individual bundles while keeping a sealed breathing layer underneath
- profile=[(4.747,3.231),(4.79,3.362),(3.43,4.435),(2.298,5.224),(1.002,6.083),(.389,6.97),(.276,7.17)]
- f.turn('rush',0,0,[(z,r) for r,z in profile],36)
- if not f.lod:
-  for i,((r,z),(R,Z)) in enumerate(zip(profile[1:],profile[2:])):
-   count=round(r*22)
-   for j in range(count):
-    with f.at(a=tau*(j+.25*i)/count):
-     q=pi*r/count*1.21
-     reach=f.r.uniform(.087,.296)
-     t=f.r.uniform(.034,.122)
-     # trapezoidal tails with undercuts and bevel visible at eaves
-     p=[(-q,-r-reach,z-reach*.86),(q,-r-reach,z-reach*.86+.014),(q*R/r,-R-.035,Z+.034),(-q*R/r,-R-.035,Z+.034)]
-     f.loft('rush',[[(x,y,h-.092) for x,y,h in p],[(x,y-t,h+.026) for x,y,h in p]],(f.r.random(),f.r.random()))
-     if not i:
-      for u in (-.74,-.21,.236,.616):
-       e=f.r.uniform(.047,.206)
-       x=q*u
-       ps=[(x-.024,-r-reach-t+.011,z-reach*.86+.017),(x,-r-reach-t-e,z-reach*.86-e*1.22),(x+.031,-r-reach-t+.017,z-reach*.86+.004)]
-       f.face('rush',ps);f.face('rush',ps[::-1])
-  for r,z in [(4.214,3.951),(1.276,6.073),(.893,6.372)]:collar(f,r,z)
-  for j in range(21):
-   with f.at(a=tau*j/21):
-    f.beam('rush',(0,-.213,6.959),(.027,-f.r.uniform(.256,.492),f.r.uniform(7.325,7.684)),.093,rounds=5)
-  binding(f,0,0,6.948,.373,5)
-  for i in range(60):
-   with f.at(a=f.r.uniform(0,tau)):
-    x=f.r.uniform(-.22,.22);y=f.r.uniform(-4.91,-4.71)
-    a=(x,y,3.31)
-    for j in range(f.r.randint(2,9)):
-     b=(a[0]+f.r.uniform(-.064,.042),a[1]-.026,a[2]-.094)
-     p=[(a[0]-.021,*a[1:]),(b[0]-.008,*b[1:]),(b[0]+.012,b[1]-.018,b[2]-.041),(a[0]+.025,*a[1:])]
-     f.face('moss',p);f.face('moss',p[::-1]);a=b
+ from thatching import round_thatch
+ round_thatch(f,home)
  for i in range(12):
   with f.at(a=i*pi/6):
    f.beam('drift',(0,-.18,6.616),(0,-4.82,3.017),.229,rounds=8)
@@ -106,7 +74,8 @@ def roof(f,home=True):
     f.beam('drift',(0,-3.411,.002),(0,-3.411,3.84),.283,rounds=9)
     f.hit(0,-3.411,1.85,.273,.281,3.7)
     f.beam('drift',(0,-3.41,2.084),(0,-4.527,3.313),.152,rounds=7)
-    binding(f,0,-3.411,2.091,.162,4)
+    from thatching import post_binding
+    post_binding(f,0,-3.411,2.091,.162,4)
 def lodge(f):
  roof(f)
  for i in range(1,12):
@@ -115,11 +84,16 @@ def lodge(f):
    f.box('lozenge',0,-3.312,1.812,1.808,.041,.513)
    for z in [.108,1.518,2.102,2.714,3.166]:f.box('drift',0,-3.304,z,1.809,.101,.092)
    f.beam('drift',(.849,-3.384,.131),(-.858,-3.384,1.477),.138)
-   with f.at(a=pi/12):
-    f.turn('drift',0,-3.381,[(-.096,.158),(3.982,.164)],9)
-    binding(f,0,-3.381,.267,.181,3)
+   # Intermediate poles stand between two wicker panels. At the last
+   # joint the load door's left jamb already carries the lintel.
+   if i < 11:
+    with f.at(a=pi/12):
+     f.turn('drift',0,-3.381,[(-.096,.158),(3.982,.164)],9)
+     from thatching import post_binding
+     post_binding(f,0,-3.381,.267,.181,3)
    if i in (2,4,7,10):
-    f.box('shadow',0,-3.358,2.432,.932,.102,.553)
+    f.box('quarry',0,-3.358,2.432,.932,.102,.553)
+    f.socket('screen',0,-3.358,2.432)
     for j in range(5):f.box('drift',-.392+j*.196,-3.431,2.431,.053,.081,.625)
  f.socket('load',0,-3.204,0)
  f.box('drift',0,-3.196,2.973,1.936,.338,1.386)

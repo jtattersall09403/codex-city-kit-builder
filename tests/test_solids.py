@@ -85,7 +85,7 @@ class SolidCover(unittest.TestCase):
             with self.subTest(triangles=len(outer)):
                 mask, _ = cover(np.concatenate([outer, shell*.33]))
                 self.assertTrue((mask == -1).all())
-        for material in ('quarry', 'glaze', 'unknown'):
+        for material in ('quarry', 'glaze', 'rush', 'cord', 'brocade', 'unknown'):
             mesh = {'oak': packed(shell[:-1]), material: packed(shell[-1:]),
                     'iron': packed(shell*.3)}
             self.assertIn('iron', exterior(mesh))
@@ -98,6 +98,19 @@ class SolidCover(unittest.TestCase):
         self.assertEqual((mask[-5:] >= 0).tolist(), [True, True, False, False, False])
         mask, _ = cover(scene, margin=.003)
         self.assertEqual((mask[-5:] >= 0).tolist(), [True, False, False, False, False])
+
+    def test_sloping_cover_and_hidden_point_contact(self):
+        # All these triangles have ample clearance from the bounding box
+        # after rotation. Only the first clears the actual sloping face.
+        samples = np.array([[[x, -.14, 0], [.6, .03, -.11], [.42, -.08, .17]]
+                            for x in (.998, .9999, 1., 1.002)], dtype='f')
+        rotation = np.array([[.8, -.6, 0], [.6, .8, 0], [0, 0, 1]])
+        scene = np.concatenate([box(), samples]) @ rotation
+        outer = scene[:-4].reshape(-1, 3)
+        self.assertTrue(np.all(scene[-4:] > outer.min(0)+.2))
+        self.assertTrue(np.all(scene[-4:] < outer.max(0)-.2))
+        mask, _ = cover(scene)
+        self.assertEqual((mask[-4:] >= 0).tolist(), [True, False, False, False])
 
     def test_concave_shell_crossing_and_void(self):
         candidates = np.array([[[-1, 1, 0], [1, 1, 0], [0, -.7, 0]],
@@ -150,6 +163,8 @@ class SolidCover(unittest.TestCase):
         np.testing.assert_array_equal(reduced['iron'], reference['iron'])
         self.assertEqual(current.hulls, original.hulls)
         self.assertEqual(current.sockets, original.sockets)
+        self.assertEqual(current.reduction['buried'], len(reference['bronze'])//3)
+        self.assertEqual(original.reduction, {})
         for kwargs in ({'detail': 'master'}, {'lod': 1}, {'key': 'Datum'}):
             self.assertIn('bronze', build(**kwargs)[0])
 

@@ -36,6 +36,6 @@ def dress(lib,homes,at):
     break
   if j in (15,16,20,21,23,28,32):
    A('StoneSeat',-1.6*(h['bays'][0]-1),-h['bays'][1]*1.6-.239,-.246)
- for j in [0,2,6,9]:at(-82.717,5.9-j*3.2,-pi/2,'Port',2.61)('WallLamp',0,-.287,2.814)
+ for j in [0,2,4,5]:at(-83.455,-.5-j*3.2,-pi/2,'Port',2.61)('WallLamp',0,-.298,3.041)
  customs(at(-83.315,-5.288,-pi/2,'Port customs',2.61))
- signboard(at(-82.717,-3.7,-pi/2,'Port customs',2.61),'customs',0,-.29,3.46,board='bound')
+ signboard(at(-83.455,-3.7,-pi/2,'Port customs',2.61),'customs',0,-.29,3.46,board='bound')

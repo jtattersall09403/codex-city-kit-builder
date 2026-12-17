@@ -66,7 +66,7 @@ def twin(A):
  for s in [-1,1]:A('Float',0,s*1.58)
  A('TwinDeck');A('ReedCabin',-.314,0,.913,-pi/2);A('Leaf',-.413,0,.913,-pi/2);A('BoardStrip',-1.92,2.057,.936,0,1,.532)
 def trader(A):
- A('Coaster');A('Rig',-1.527,0,1.39);A('Cabin',3.671,0,1.39,-pi/2);A('Leaf',3.635,0,1.39,-pi/2);A('Hatch',1.417,-.964,1.397);A('Gangway',0,2.213,1.02,0,1,.815)
+ A('Coaster');A('Rig',-1.527,0,1.39);A('HeadSpar',-1.527,0,1.39);A('Cabin',3.671,0,1.39,-pi/2);A('Leaf',3.635,0,1.39,-pi/2);A('Hatch',1.417,-.964,1.397);A('Gangway',0,2.213,1.02,0,1,.815)
 def lighter(A):
  A('Lighter');A('Rig',-1.506,0,.917,0,.74,.74,.74);A('Hatch',1.93,0,.923);A('BoardStrip',0,1.625,.935,0,1,.511)
 from waterside import gang,moor,reedberth
@@ -76,25 +76,46 @@ def bridge(A,count=3,arched=True):
  pitch=6.4 if arched else 4
  repeat(A,'Viaduct' if arched else 'Causeway',count,[0,pitch,0])
  for y in (-pitch/2-.51,pitch*(count-.5)+.51):A('Abutment',0,y,-.003)
-def ruins(A,width=3,depth=3,growth=True,raised=False):
- if width%2!=1 or width<3 or depth<2:raise ValueError('central gate needs odd bays')
+def ruins(A,width=3,depth=3,growth=True,raised=False,damage='breach',phase=0):
+ """6.4 m wall grid with loss states and an unobstructed central entrance.
+
+ Choose damage='legacy' for the old intact corner posts. Advance the integer
+ phase to move the opening in the curtain and change which corner stands high.
+ """
+ import breach
+ from math import pi, sin, cos
+ if type(width)!=int or type(depth)!=int or width%2!=1 or width<3 or depth<2:raise ValueError('central gate needs odd bays')
+ if type(phase)!=int:raise ValueError('phase must be an integer')
+ profiles={
+   'legacy':(('Keep',),('Ruin',)),
+   'breach':(('KeepRiven','KeepWard','KeepBeacon','KeepStub'),('RuinScarp','RuinFall','RuinRake','RuinLoophole','RuinTooth')),
+   'fallen':(('KeepStub','KeepRiven','KeepStub','KeepOratory'),('RuinFall','RuinBreach','RuinRake','RuinBreach')),
+ }
+ if damage not in profiles:raise ValueError('damage is legacy, breach or fallen')
+ towers,walls=profiles[damage]
  dx=(width+1)*3.2;dy=(depth+1)*3.2
- for s in [-1,1]:
+ def curtain(i,x,y,a):
+  A(walls[(i+phase)%len(walls)],x,y,0,a)
+  if raised:A('Scarp',x,y,0,a)
+ for s in (-1,1):
   for i in range(depth):
-   for k in (['Ruin','Scarp'] if raised else ['Ruin']):A(k,s*dx,(i-(depth-1)*.5)*6.4,0,s*pi/2)
-  for t in [-1,1]:
-   A('Keep',s*dx,t*dy)
-   if raised:
-    for a in (0,pi/2,pi,3*pi/2):A('Scarp',s*dx+2.964*sin(a),t*dy-2.964*cos(a),0,a)
-   if growth:A('Creeper',s*dx,t*dy-3.548,9.84,0,1.547,1,3.17)
+   curtain(i+(depth+1 if s<0 else 0),s*dx,(i-(depth-1)*.5)*6.4,s*pi/2)
+ for i,(s,t) in enumerate(((-1,-1),(-1,1),(1,1),(1,-1))):
+  kind=towers[(i+phase)%len(towers)]
+  yaw = (pi/2,0,-pi/2,pi)[i] if kind=='KeepWard' else 0
+  A(kind,s*dx,t*dy,0,yaw)
+  if raised:
+   for a in (0,pi/2,pi,3*pi/2):A('Scarp',s*dx+2.964*sin(a),t*dy-2.964*cos(a),0,a)
+  if growth:
+   bed=10.24 if kind=='KeepWard' else 9.84 if kind=='Keep' else breach.TOWERS[kind][0]
+   offset=3.52 if kind=='KeepWard' else 3.548 if kind=='Keep' else 3.4
+   A('Creeper',s*dx+sin(yaw)*offset,t*dy-cos(yaw)*offset,bed,yaw,1.37,1,min(3.17,bed*.428))
  for i in range(width):
   x=(i-(width-1)*.5)*6.4
-  A('Ruin',x,dy,0,pi)
-  if x:A('Ruin',x,-dy)
-  if raised:
-   A('Scarp',x,dy,0,pi)
-   if x:A('Scarp',x,-dy)
+  curtain(i+2,x,dy,pi)
+  if x:curtain(i+width+3,x,-dy,0)
  A('Twyllbek',0,-dy,0,0,1.42,1.52,1.43)
+
 def garden(A,bays=6,broken=(),openings=(),planted=True):
  if bays<4:raise ValueError('at least four bays')
  r=5.84/(2*math.tan(pi/bays))
@@ -104,6 +125,7 @@ def garden(A,bays=6,broken=(),openings=(),planted=True):
   A('Shard' if j in broken else 'Twyllbek',*around(0,-r,a),0,a)
   if planted:A('Ivy',*around(1.83,-r-.44,a),3.322,a,.66,.66,.72)
  A('Stele')
+import watchwalk
 from commons import forecourt,portico,watercourt,council,lookout,shelter
 import chapel
 import castle
@@ -122,7 +144,8 @@ def common(A,drains=True):
 def pier_repair(A,side=1):
  if side not in (1,-1):raise ValueError('repair side')
  A('Ropewalk');A('PileSister',side*1.465,0,0,side*pi/2)
-recipes={'common':common,'pier-repair':pier_repair,'arena':arena_blocks.court,'arena-join':arena_blocks.link,'outshut':reedcourt.house,'gallery':backing.gallery,'doorway':streetcraft.doorway,'stair-flanks':castle.flanks,'stalls':rings.stalls,'return':returns.wing,'sign':signboard,'row':blocks.row,'cloister':cloister,'shelter':shelter,'lookout':lookout,'council':council,'portico':portico,'forecourt':forecourt,'watercourt':watercourt,'pit':lambda A:A('Arena'),'garden':garden,'ruins':ruins,'bridge':bridge,'flight':flight,'terrace':parapet,'boardwalk':gang,'berth':moor,'slip':reedberth,'house':house,'hut':assemble,'quay':quay,'gate':gate,'repeat':repeat,'lodge':reed,'customs':customs}
+import promenade,portcraft,twyllbek
+recipes={'ruin-gate':castle.gate,'watchwalk':watchwalk.article,'precinct':twyllbek.precinct,'landing':portcraft.landing,'promenade':promenade.gallery,'inlay':promenade.run,'common':common,'pier-repair':pier_repair,'arena':arena_blocks.court,'arena-join':arena_blocks.link,'outshut':reedcourt.house,'gallery':backing.gallery,'doorway':streetcraft.doorway,'stair-flanks':castle.flanks,'stalls':rings.stalls,'return':returns.wing,'sign':signboard,'row':blocks.row,'cloister':cloister,'shelter':shelter,'lookout':lookout,'council':council,'portico':portico,'forecourt':forecourt,'watercourt':watercourt,'pit':lambda A:A('Arena'),'garden':garden,'ruins':ruins,'bridge':bridge,'flight':flight,'terrace':parapet,'boardwalk':gang,'berth':moor,'slip':reedberth,'house':house,'hut':assemble,'quay':quay,'gate':gate,'repeat':repeat,'lodge':reed,'customs':customs}
 class Group:
  def __init__(self,rows,name='',origin=(0,0,0),angle=0):self.rows=rows;self.name=name;self.origin=np.array(origin);self.angle=angle
  def pos(self,x,y,z):return self.origin+frame(self.angle)@[x,y,z]
@@ -159,7 +182,7 @@ def catalogue():
  city=json.load(open('atlas/city.json'))
  entries={}
  for key,v in city['pieces'].items():
-  if key in ('Water','Land') or key.startswith(('Lane','Yard','Saddle','LeanTo','RimLink','LeanReed','Dormer','Soaker')):continue
+  if key in ('Water','Land') or key.startswith(('Lane','Yard','Saddle','LeanTo','RimLink','LeanReed','Dormer','Soaker','MarchJoint','Pavement','TideSeat','Precinct')):continue
   g=geometry(city,key,0);pos=np.concatenate(list(g.values()))[:,:3]
   entries[key]=dict(bounds=[f(pos,0).astype(float).round(5).tolist() for f in (np.min,np.max)],materials=list(g),sockets=v['sockets'],proxies=len(v['hulls']),near=sum(n for _,i,n in v['0'])//3,far=sum(n for _,i,n in v['1'])//3)
  Path('survey/catalogue.json').write_text(json.dumps(entries,indent=1))
@@ -191,12 +214,17 @@ def variants(rows,entries):
  import roofing
  dormers={}
  roofing.register_dormers(dormers,40)
+ castle.register_parts(dormers)
 
  extras={}
  for key in dict.fromkeys(r[0] for r in rows):
   if key in entries:continue
+  if key in ('WatchRoof','QuayCanopy') or key.startswith('ArcadeRoof'):
+   extras[key]=watchwalk.fitted(key);continue
+  if key.startswith('MarchJoint'):extras[key]=promenade.fitting(key);continue
   if key.startswith('Soaker'):extras[key]=roofing.fitted(key);continue
   if key in dormers:extras[key]=dormers[key];continue
+  if key in twyllbek.variants:extras[key]=twyllbek.variants[key];continue
   if key in reedcourt.variants:extras[key]=reedcourt.variants[key];continue
   if key in backing.variants:extras[key]=backing.variants[key];continue
   if key in returns.variants:extras[key]=returns.variants[key];continue

@@ -52,7 +52,7 @@ def density(key,kind,detail):
  # authoring master for a full hand-distance trial at uniform sampling.
  return .034,dict(wood=.144,stone=.209,hearth=.177,forged=.096,
                   fibre=.142,glass=.175)[kind]
-def form(key,level,mesh,detail='site',*,origin=None):
+def form(key,level,mesh,detail='site',*,origin=None,meta=None):
  if key in ('Land','Water','Datum'):return
  from tooling import profiles,identify,smooth,displace
  import os
@@ -62,13 +62,24 @@ def form(key,level,mesh,detail='site',*,origin=None):
   kind=lookup[mat]
   if not level:
    pitch,span=density(key,kind,detail)
-   v=mesh[mat]=profiles(v,pitch,span,ribbons=pitch<=.036)
+   # On turned timber a shallow change in facet normal is a continuous
+   # face, not another arris. Price smooth and hard rails independently.
+   angle=2.56
+   if mat in ('oak','cedar','drift') and pitch>.036:
+    pitch,span=(.107,.43) if mat=='drift' else (.052,.171)
+    angle=28.
+   v=mesh[mat]=profiles(v,pitch,span,angle=angle,ribbons=pitch<=.036)
   seed=int.from_bytes(hashlib.sha256((key+'/'+kind).encode()).digest()[:4],'little')
   pos=v[:,:3].reshape(-1,3,3)
   before=pos.astype(float)
   # Repeated positions must share displacement, even across UV seams.
   unique,ids=identify(before.reshape(-1,3))
-  d=warp(unique,seed,kind)[ids.ravel()].reshape(pos.shape)
+  offset=warp(unique,seed,kind)
+  if not level and mat in ('oak','cedar','drift'):
+   from worked import plane_strokes
+   repeat=meta[mat][0] if meta else (1.93 if mat=='drift' else .91)
+   offset+=plane_strokes(v,ids.ravel(),repeat,mat)
+  d=offset[ids.ravel()].reshape(pos.shape)
   if key.startswith(('Yard','Lane')):
    d*=.73
    d[np.any(np.isclose(np.abs(before[:,:,:2]),9.5 if key.startswith('Yard') else 12),axis=2)]=0
@@ -78,6 +89,11 @@ def form(key,level,mesh,detail='site',*,origin=None):
    field=warp(unique+origin,316279,kind)
    d[:,:,:2]=0
    d[:,:,2]=field[:,2][ids.ravel()].reshape(pos.shape[:2])*.791
+  elif mat in ('cedar','drift','oak'):
+   # Zero height is often a floorboard face. Flattening it destroys its
+   # dressing. Keep the walkable datum by limiting relief around that plane.
+   mask=abs(before[:,:,2])<.006
+   d[:,:,2][mask]=.0021*np.tanh(d[:,:,2][mask]/.0021)
   else:d[:,:,2]*=np.minimum(1,abs(pos[:,:,2])/.027)
   if key in ('Leaf','Casement','Strongbox','Hatch'):d*=.53
   if key in ('GalleryBay','Knee'):d*=1.29

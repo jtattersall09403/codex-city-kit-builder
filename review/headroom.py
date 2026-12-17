@@ -35,6 +35,9 @@ def route_segments(site,city):
    yield from lines('gallery',home['name']+' '+str(j+1),points)
  for kind,routes in [('road',site['roads']),('walk',load('survey/walks.json')),('arena',load('survey/arena.json')['walks'])]:
   for name,points in routes.items():yield from lines(kind,name,points,True)
+ if any(k=='WatchFoot' for k,*_ in city['layout']):
+  from watchwalk import routes as harbour_paths
+  for name,points in harbour_paths().items():yield from lines('watchwalk',name,points)
  yield from lines('quay','Quay',[[-85,22,2.61],[-85,-36,2.61]],True)
  for j,(y,L) in enumerate([(16,17),(-.51,22),(-17,13),(-33,18)],1):
   points=[[-85.38,y,2.61],[-88.307,y,2.61],[-91.987,y,1.015],[-91.987-L+.61,y,1.02]]

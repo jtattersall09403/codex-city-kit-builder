@@ -64,7 +64,21 @@ def reedcabin(f):
   for y in [0,1.814,3.597]:
    f.turn('drift',1.484*s,y,[(0,.126),(2.615,.119)],10)
    binding(f,1.484*s,y,1.734,.151)
-  B('lozenge',1.514*s,1.838,1.49,.067,3.664,.51)
+  # The same two light screens as the cabin cell. Keep the dyed belt
+  # below their sill, and the centre post in the mullion gap.
+  B('lozenge',1.514*s,1.838,.799,.067,3.664,.389)
+  for mid in [.887,2.662]:
+   with f.at(s*1.526,mid,1.329,s*pi/2):
+    B('quarry',0,0,0,1.514,.047,.546)
+    f.socket('screen',0,0,0)
+    for sign in (-1,1):
+     B('drift',0,-.026,sign*.306,1.641,.091,.081,.009)
+     B('drift',sign*.79,-.034,0,.077,.068,.565,.008)
+    if not f.lod:
+     for i in range(5):
+      x=(i-2)*.297
+      for sign in (-1,1):
+       f.beam('cord',(x-.149,-.052,-sign*.273),(x+.149,-.052,sign*.273),.023,rounds=5)
  B('wicker',0,3.614,1.255,2.962,.156,2.505,hit=True)
  B('lozenge',0,-.109,2.395,2.986,.171,.223)
  B('drift',0,-.061,2.612,3.224,.213,.234,.013)

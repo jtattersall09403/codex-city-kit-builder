@@ -72,6 +72,11 @@ def build(lib,put):
      if side in adjacent or arena_blocks.party(name,side,i,lvl):k='Party'
      if wing and side==0 and not entry:k='ochresolid'
      if man and not wing and side==0 and not entry and 3<=i<=7:k='Paired'
+     if side==3 and name in ('Governor','Governor wing -1') and not entry:
+      # Index along the entire west frontage from north to south.
+      bay=i+(3 if wing else 0)
+      if lvl:k='ochresolid' if bay in (0,3) else 'Paired'
+      elif bay==4:k='ochresolid'
      from joinery import select
      k=select(k,i,lvl,side)
      if k=='Party':A(k,*point(U,V,b,0,.15),lvl*step,b)
@@ -175,23 +180,8 @@ def build(lib,put):
  for x in [8,28]:
   for y in [-46,-50]:put('Stele',x,y,2.6,0,'Plaza')
  reserve(sh.box(7,-57,31,-44),2.6)
- for row in range(9):
-  for col in range(10):
-   x=6+col*3.2;y=-87-row*3.2
-   if row in (1,4,7) or col in (1,5,8):put('Apron',x,y,1.74,0,'Gardens')
-   if col in (0,9) or row in (0,8):
-    a=pi/2 if col in (0,9) else 0
-    if (row,col) not in ((0,1),(8,5)):put('Rail',x,y,1.74,a,'Gardens')
-    if (col+row)%3==1:put('Stele',x,y,1.74,0,'Gardens')
- # Garden courts. Preserve entry gap and trace the former sanctuary round an open court.
- G=at(20.681,-98.63,0,'Gardens',1.74)
- for j in [0,1,2,4,6]:
-  a=j*tau/7+.21
-  G('Twyllbek' if j in [0,2,4] else 'Shard',8.32*sin(a),-8.32*cos(a),0,a)
- for i,(x,y,a) in enumerate([(-11.422,7.5,-1.53),(-11.11,1.6,-1.53),(-10.844,-7.79,.03),(10.273,7.496,1.53)]):
-  G('Shard',x,y,0,a,1,1,[.861,1,.879,1.039][i])
-  G('Ivy',x+1.864*cos(a)+.5*sin(a),y+1.864*sin(a)-.5*cos(a),3.372,a,.683,1,.779)
- for a in np.arange(.13,tau,.7854):G('Stele',3.82*sin(a),-3.82*cos(a),0,a,.56,.56,.43+.22*cos(a))
+ import twyllbek
+ twyllbek.install(lib,at)
  reserve(sh.box(4,-115,37,-85),1.81)
  # Bridge over the tidal cut
  repeat('Viaduct',(75.2,-44.4),(103,-42),2.601,6.4,'East Bridge',-pi/2)
@@ -243,7 +233,15 @@ def build(lib,put):
    extensions.append(apron)
  lanes.install(lib,put,roads,width,grade,cut,extensions,apron_z=2.6)
  for k in ['Land','Water']:put(k,0,0,0,0,'Landscape')
+ from portcraft import install as portwork
+ portwork(lib,put,scene or [])
  Path('survey/district.json').write_text(json.dumps(dict(homes=homes,roads=roads,pads=[(list(p.exterior.coords),z) for p,z in pads]),indent=1))
+ import promenade
+ promenade.register(lib)
+ promenade.west(at)
+ public_space.finalise(scene or (),rect,sample,roads,width)
+ if scene is not None:
+  lib.update({k:promenade.fitting(k) for k,*_ in scene if k.startswith('MarchJoint')})
  import roofing
  lib.update({k:roofing.fitted(k) for k,*_ in scene if k.startswith('Soaker')} if scene is not None else roofing.variants)
  print('Buildings',len(homes),flush=True)

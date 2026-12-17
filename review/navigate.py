@@ -33,6 +33,10 @@ def grid(vis):
   if proc.wait():raise RuntimeError('Recast failed')
   out.seek(0);return np.fromfile(out,'<i4').reshape(-1,8)
 def targets():
+ if any(k=='WatchFoot' for k,*_ in city['layout']):
+  from watchwalk import routes as harbour_paths
+  for name,points in harbour_paths().items():
+   for j,p in enumerate(points):yield f'{name} station {j+1}',p
  yield 'South gate',[-3,-65,2.6]
  for h in site['homes']:
   for j,(x,y,z,a) in enumerate(h['doors']):yield h['name']+(f' entrance {j+1}' if j else ''),[x+.97*math.sin(a),y-.97*math.cos(a),z]
@@ -51,7 +55,11 @@ def targets():
   if 'door' in b:
    x,y,z,a=b['door']
    yield b['name']+' cabin',[x+1.01*math.sin(a),y-1.01*math.cos(a),z]
- for k,x,y,z,a,g,*_ in city['layout']:
+ for k,x,y,z,a,g,u,v,w in city['layout']:
+  if k=='KeepWard':
+   from breach import ascent
+   for i,position in enumerate(ascent()):
+    yield f'{g} tower climb {i+1}',(frame(a)@(np.array(position)*[u,v,w])+[x,y,z]).tolist()
   if k=='Strongbox':yield g+' deposit',[x+1.242*math.sin(a),y-1.242*math.cos(a),z-.534]
   if k=='Hatch' and g=='Giovesse':yield g+' hatch',[x,y-1.334,z]
   if k=='WatchDrum':yield 'Watch ground',[x,y-6,z];yield 'Watch interior court',[x,y,z]
@@ -72,7 +80,7 @@ def run(vis):
  assert len(set(keys))==len(keys)
  tree=cKDTree(v);dist,idx=tree.query(points)
  components,cl=connected_components(public,directed=True,connection='strong')
- anchors={'Watch':int(idx[keys.index('Watch ground')]),'City':int(idx[0]),'Arena':int(idx[0])}
+ anchors={'Watch':int(idx[keys.index('Watch ground')]),'City':int(idx[keys.index('South gate')]),'Arena':int(idx[keys.index('South gate')])}
  routes={}
  for group,root in anchors.items():
   if group=='Arena':_,cl=connected_components(adj,directed=True,connection='strong')

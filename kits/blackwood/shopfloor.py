@@ -17,6 +17,7 @@ def bay(f,kind,material):
   for s in (-1,1):wall(s*(3.2+w)/4,1.7,(3.2-w)/2,3.4)
   wall(0,(3.4+top)*.5,w,3.4-top)
   if b:wall(0,b*.5,w,b)
+  f.bedding(material,.174,w,top,b)
   for s in (-1,1):
    x=s*(w*.5+.043)
    B('oak',x,.366,b+h*.5,.139,.176,h,.011)

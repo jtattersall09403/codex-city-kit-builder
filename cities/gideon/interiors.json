@@ -139,6 +139,8 @@
   "Saxhleel": ["Saxhleel", "open", "Stilt settlement", [["ropewalk junctions", "lodge landings"]], "Treat the winding walks as exterior circulation between the nine separate shells.", "Verify each leaf resolves to its own lodge even though the assembly shares a section name."]
  },
  "openCraft": {
+  "Wherry": ["Open river wherry", [["paddler", "mast step", "cargo well"]], "Leave the bottom open behind the stepped mast.", "Check boarding at the low stage and the secured standing rig."],
+  "Ferry": ["Covered ferry canoe", [["paddler", "cargo well", "aft shelter"]], "Keep the open forward well clear beneath the shoulder of the hood.", "Check the low landing and both painter leads."],
   "Canoe": ["Single dugout", [["paddler", "cargo well"]], "Keep sitting volume inside the 1.31 m beam and the open hull at the slip.", "Check paddle clearance and the approach from the surveyed landing."],
   "TailRaft": ["Shallow transport raft", [["standing deck", "lash points"]], "Distribute deck loads across tied floats. There is no enclosed hold.", "Check step-off, deck tilt and pole clearance past the mooring stakes."]
  },

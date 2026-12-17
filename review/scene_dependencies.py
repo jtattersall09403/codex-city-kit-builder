@@ -5,6 +5,7 @@ supports and likely light blockers. Recalculate on the current scene so that an
 object moving into the frame also invalidates a receipt. The broad phase cannot
 prove absence of every indirect reflection.
 """
+import ast
 import hashlib
 import itertools
 import json
@@ -13,7 +14,10 @@ from pathlib import Path
 import re
 import struct
 
-import dependencies
+if __package__:
+    from . import dependencies
+else:
+    import dependencies
 
 METHOD='camera-groups-v1'
 
@@ -27,13 +31,71 @@ def file_hash(path):
         return hashlib.file_digest(stream,'sha256').hexdigest()
 
 
+# Earlier receipts stored only the SHA-256 of the complete script. The sole
+# rendering change between these two audited sources was an optional frozen
+# grazing lamp. Pre-option captures have no frozen radius. Require an exact
+# source match, and still recompute all shader, sky and postprocessing inputs.
+_LOCK_OPTION='7c7d26ff0ec1c61bbd980fdc5bf67ad9536eb898c042445423d58193c2a86471'
+_BEFORE_LOCK='5083b48e23903e59ee941dba20204b9707c39617508bfcbd70c13056ef641a4d'
+
+
+def prior_renderer(script,settings):
+    if script==_LOCK_OPTION and 'radius' not in (settings.get('inspection') or {}):
+        return _BEFORE_LOCK
+    return None
+
+
+def room_program(path,graze,grey):
+    """Hash the active Python program, excluding documentation and inactive helpers."""
+    source=dependencies.render_bytes(path)
+    try:
+        tree=ast.parse(source)
+    except SyntaxError:
+        return hashlib.sha256(source).hexdigest()
+    if not tree.body:return hashlib.sha256(source).hexdigest()
+    class Active(ast.NodeTransformer):
+        def visit_If(self,node):
+            node=self.generic_visit(node)
+            condition=node.test
+            if (isinstance(condition,ast.Attribute) and isinstance(condition.value,ast.Name)
+                and condition.value.id=='args' and condition.attr in ('graze','clay')):
+                active=graze if condition.attr=='graze' else grey
+                return node.body if active else node.orelse
+            return node
+
+        def visit_Call(self,node):
+            if isinstance(node.func,ast.Attribute) and node.func.attr=='add_argument':
+                node.keywords=[kw for kw in node.keywords if not (
+                    kw.arg=='help' and isinstance(kw.value,ast.Constant))]
+            return self.generic_visit(node)
+
+    tree=Active().visit(tree)
+    used={n.id for n in ast.walk(tree) if isinstance(n,ast.Name) and isinstance(n.ctx,ast.Load)}
+    for node in list(tree.body):
+        if isinstance(node,ast.Expr) and isinstance(node.value,ast.Constant) and isinstance(node.value.value,str):
+            tree.body.remove(node)
+        elif (isinstance(node,ast.FunctionDef) and node.name in ('graze','material') and node.name not in used
+              and not node.decorator_list and not node.args.kw_defaults
+              and all(isinstance(x,ast.Constant) for x in node.args.defaults)):
+            tree.body.remove(node)
+    return digest(ast.unparse(tree))
+
+
+def script_path(source,name):
+    """Resolve the checked-in split layout and the flat Blender workspace."""
+    source=Path(source)
+    if source.name=='review' and (source.parent/'viewer'/'roomview.py').is_file():
+        return source.parent/('kits/materials' if name=='finish.py' else 'viewer')/name
+    return source/name
+
+
 class Inputs:
     """One cache for a single render batch or register refresh."""
     def __init__(self,source,materials):
         self.source=Path(source)
         self.materials=Path(materials)
         self.cache={}
-        self.finish,self.profiles=dependencies.finish_inputs(self.source/'finish.py',stable=True)
+        self.finish,self.profiles=dependencies.finish_inputs(script_path(self.source,'finish.py'),stable=True)
 
     def file(self,path,required=True):
         if path not in self.cache:
@@ -48,18 +110,27 @@ class Inputs:
 
     def surface(self,name):
         if not re.fullmatch(r'[\w-]+',name):raise ValueError('Invalid material name')
-        if self.finish is None:raise FileNotFoundError(self.source/'finish.py')
+        if self.finish is None:raise FileNotFoundError(script_path(self.source,'finish.py'))
         files=[self.file(self.materials/(name+s+'.png'),s!='_r') for s in ('','_n','_r')]
         if name=='silt':files.append(self.file(self.materials/'earth.png'))
         return digest([self.profiles.get(name),files])
 
-    def renderer(self,room,settings):
-        result=[self.file(self.source/('roomview.py' if room else 'render.py'))]
+    def renderer(self,room,settings,mode='full'):
+        path=script_path(self.source,'roomview.py' if room else 'render.py')
+        script=self.file(path)
+        if mode=='active':
+            key=(path,bool(settings.get('graze')),bool(settings.get('grey')))
+            if key not in self.cache:self.cache[key]=room_program(*key)
+            script=self.cache[key]
+        elif mode=='prior':
+            script=prior_renderer(script,settings)
+            if not script:return None
+        result=[script]
         if not settings.get('grey'):result.append(self.finish)
         if not settings.get('raw'):
-            result.extend(self.file(self.source/script) for script in ('film.py','filter.py'))
+            result.extend(self.file(script_path(self.source,script)) for script in ('film.py','filter.py'))
         if not room:
-            result.append(self.file(self.source/'light.py'))
+            result.append(self.file(script_path(self.source,'light.py')))
             if not settings.get('neutral'):result.append(self.file(self.materials/'sky.hdr'))
         return digest(result)
 
@@ -228,10 +299,12 @@ class Scene:
         lights=[lamps]
         if self.room:
             lights.extend([self.room['exposure'],self.room['operator']])
-        return dict(method=METHOD,pose=digest(pose),settings=settings,
+        proof=dict(method=METHOD,pose=digest(pose),settings=settings,
                     geometry=digest(sorted(g[3] for g in chosen)),groups=len(chosen),
                     pieces=sorted({g[1] for g in chosen}),materials=materials,lighting=digest(lights),
                     renderer=self.inputs.renderer(self.room,settings))
+        if self.room:proof['roomProgram']=self.inputs.renderer(self.room,settings,'active')
+        return proof
 
 
 def compare(scene,pose,old):
@@ -243,5 +316,14 @@ def compare(scene,pose,old):
     for field,reason in [('pose','Camera pose'),('geometry','Mesh ranges, placement or shadow blockers'),
                           ('materials','Surface inputs'),('lighting','Lighting'),('renderer','Renderer or sky')]:
         if field not in old:return 'unverified','Incomplete source receipt'
-        if old[field]!=current[field]:return 'changed',reason+' changed'
+        if old[field]==current[field]:continue
+        if field=='renderer' and scene.room and old.get('renderer'):
+            if old.get('roomProgram')==current['roomProgram']:continue
+            if old['renderer']==scene.inputs.renderer(scene.room,old['settings'],'prior'):
+                continue
+        if field=='materials' and isinstance(old[field],dict):
+            names=sorted(k for k in old[field].keys()|current[field].keys()
+                         if old[field].get(k)!=current[field].get(k))
+            return 'changed',reason+' changed · '+', '.join(names)
+        return 'changed',reason+' changed'
     return 'captured','Camera, mesh ranges, surfaces and lighting match'

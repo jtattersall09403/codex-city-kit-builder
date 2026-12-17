@@ -8,6 +8,7 @@ bed=np.load('survey/height.npy')
 wharf=[]
 for k,x,y,z,a,who,u,v,w in city['layout']:
  if k=='Slip':wharf.append((rect(x-5.762*sin(a),y+5.762*cos(a),2.388,1.488,a),k,x,y,z-2.16,a))
+ if k=="LowStage":wharf.append((rect(x-1.476*sin(a),y+1.476*cos(a),2.652,1.386,a),k,x,y,z-.552,a))
  if k in ('Ropewalk','Turn','Walk','Bank','Trestle'):
   dx,dy={'Turn':(3.32,3.32),'Bank':(4.8,6.8),'Trestle':(7.38,7.94)}.get(k,(3.2,4))
   wharf.append((rect(x,y,u*dx,v*dy,a),k,x,y,z,a))

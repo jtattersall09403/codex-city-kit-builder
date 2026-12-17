@@ -77,9 +77,9 @@ def design(spec):
 
 def registry(rows):
  import build, blocks, landmarks, streetcraft, fittings, hamlet, chapel, port, civic, boats, marshboats, paving
- import outposts, castle, reedcourt, terrace, returns, quaywork
+ import promenade, outposts, castle, reedcourt, terrace, returns, quaywork
  lib=build.lib.copy()
- for fn in (landmarks.install,blocks.register,footway.register,streetcraft.register,fittings.fit,hamlet.register_parts,chapel.register,civic.register_parts,port.register_parts,boats.register_parts,marshboats.register_parts,terrace.register,returns.register,outposts.register_parts,castle.register_parts,reedcourt.register_parts,quaywork.register_parts):fn(lib)
+ for fn in (promenade.register,landmarks.install,blocks.register,footway.register,streetcraft.register,fittings.fit,hamlet.register_parts,chapel.register,civic.register_parts,port.register_parts,boats.register_parts,marshboats.register_parts,terrace.register,returns.register,outposts.register_parts,castle.register_parts,reedcourt.register_parts,quaywork.register_parts):fn(lib)
  for k in ('Belvedere','Throat','Bastion','Curtain'):
   def fit(f,k=k,model=lib[k]):model(f);build.fit_defences(k,f)
   lib[k]=fit
@@ -135,6 +135,8 @@ def compile_site(source,output,walk=False,reference=None,interiors=False):
   import housing,clearance
   roomroot=output/'rooms'
   jobs=housing.compile_rooms(rows,data,roomroot,walk=walk)
+  import daylight
+  daylight.save(survey/'daylight.json',daylight.generate(output/'atlas',roomroot))
   for host,room in jobs.items():
    data['houses'][host]['interior']=dict(shell=room['shell'],slot=room['slot'],revision=room['revision'])
    review_rows.append(dict(kind='interior',id=host,accepted=False))

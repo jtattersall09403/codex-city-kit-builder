@@ -16,6 +16,7 @@ python src/scrutiny.py
 python src/grain.py
 python src/grain.py --far
 if test -f ../project/newworld/story/data/db/place_give.jsonl; then python src/services.py ../project; fi
+if test -f atlas/rooms/index.json; then python src/daylight.py; fi
 python src/almanac.py
 python src/recipes.py
 python src/verify_recipes.py
