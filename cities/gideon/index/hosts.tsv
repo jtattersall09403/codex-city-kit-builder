@@ -121,52 +121,52 @@ road/route-quayside	Route Quayside	-80.0	-27.0	2.6	0	0	0
 road/route-south	Route south	-1.46	-85.53	2.6	0	0	0
 road/route-toll-lane	Route Toll Lane	-80.0	10.0	2.6	0	0	0
 road/route-triumph	Route Triumph	-7.0	-42.0	2.6	0	0	0
-space/ground-arcade-alley	Ground Arcade alley	-16.0	-22.0	2.49	0	0	0
-space/ground-barracks-court	Ground Barracks court	48.0	13.0	2.49	0	0	0
-space/ground-bathhouse-steam-court	Ground Bathhouse steam court	-38.15	15.86	2.47	0	0	0
-space/ground-castle-bank	Ground Castle bank	62.75	9.55	2.7	0	0	0
-space/ground-cloister-north	Ground Cloister north	-54.68	2.52	2.51	0	0	0
-space/ground-cloister-south	Ground Cloister south	-61.0	-17.5	2.5	0	0	0
-space/ground-company-lane	Ground Company lane	-49.0	38.0	2.52	0	0	0
-space/ground-company-yard	Ground Company yard	-65.0	26.0	2.5	0	0	0
-space/ground-court-of-justice	Ground Court of justice	21.0	-11.4	11.4	0	0	0
-space/ground-court-record-walk	Ground Court record walk	14.57	21.69	11.52	0	0	0
-space/ground-east-abutment	Ground East abutment	46.0	-40.0	2.7	0	0	0
-space/ground-east-curtain-walk	Ground East curtain walk	69.23	-0.07	2.5	0	0	0
-space/ground-east-vomitory	Ground East vomitory	-27.7	-40.0	2.62	0	0	0
-space/ground-farriers-court	Ground Farriers court	-16.1	-43.38	2.7	0	0	0
-space/ground-fish-court	Ground Fish court	-59.02	-30.48	2.65	0	0	0
-space/ground-gate-of-the-baths	Ground Gate of the baths	-41.02	33.78	2.71	0	0	0
-space/ground-gatehouse-yard	Ground Gatehouse yard	-10.0	-58.0	2.51	0	0	0
+space/ground-arcade-alley	Ground Arcade alley	-16.0	-22.0	2.49	0	2	0
+space/ground-barracks-court	Ground Barracks court	48.0	13.0	2.49	0	4	0
+space/ground-bathhouse-steam-court	Ground Bathhouse steam court	-38.15	15.86	2.47	0	5	0
+space/ground-castle-bank	Ground Castle bank	62.75	9.55	2.7	0	4	0
+space/ground-cloister-north	Ground Cloister north	-54.68	2.52	2.51	0	2	0
+space/ground-cloister-south	Ground Cloister south	-61.0	-17.5	2.5	0	1	0
+space/ground-company-lane	Ground Company lane	-49.0	38.0	2.52	0	4	0
+space/ground-company-yard	Ground Company yard	-65.0	26.0	2.5	0	1	0
+space/ground-court-of-justice	Ground Court of justice	21.0	-11.4	11.4	0	3	0
+space/ground-court-record-walk	Ground Court record walk	14.57	21.69	11.52	0	4	0
+space/ground-east-abutment	Ground East abutment	46.0	-40.0	2.7	0	3	0
+space/ground-east-curtain-walk	Ground East curtain walk	69.23	-0.07	2.5	0	4	0
+space/ground-east-vomitory	Ground East vomitory	-27.7	-40.0	2.62	0	3	0
+space/ground-farriers-court	Ground Farriers court	-16.1	-43.38	2.7	0	2	0
+space/ground-fish-court	Ground Fish court	-59.02	-30.48	2.65	0	2	0
+space/ground-gate-of-the-baths	Ground Gate of the baths	-41.02	33.78	2.71	0	2	0
+space/ground-gatehouse-yard	Ground Gatehouse yard	-10.0	-58.0	2.51	0	2	0
 space/ground-giovesse-common	Ground Giovesse common	113.6	59.84	13.25	0	0	0
-space/ground-governor-garden-walk	Ground Governor garden walk	-10.0	-9.0	11.3	0	0	0
-space/ground-grille-passage	Ground Grille passage	-49.31	17.37	2.72	0	0	0
-space/ground-herbalists-end	Ground Herbalists end	23.0	44.0	2.7	0	0	0
-space/ground-herbalists-yard	Ground Herbalists yard	-1.0	54.0	2.49	0	0	0
-space/ground-jail-lane	Ground Jail lane	42.0	30.0	2.71	0	0	0
-space/ground-linen-frontage	Ground Linen frontage	9.5	40.66	2.7	0	0	0
-space/ground-linen-passage	Ground Linen passage	0.15	37.6	2.49	0	0	0
-space/ground-lower-arcade	Ground Lower arcade	-35.92	-2.48	2.48	0	0	0
-space/ground-lower-east-walk	Ground Lower east walk	34.05	-22.13	4.04	0	0	0
-space/ground-netmakers-lane	Ground Netmakers lane	-71.0	15.0	2.72	0	0	0
-space/ground-north-curtain-walk	Ground North curtain walk	-23.74	54.31	2.41	0	0	0
-space/ground-palace-return	Ground Palace return	-26.91	8.4	11.4	0	0	0
-space/ground-pilgrim-court	Ground Pilgrim court	-18.63	-31.44	2.7	0	0	0
-space/ground-quay-backwalk	Ground Quay backwalk	-71.0	-11.0	2.5	0	0	0
+space/ground-governor-garden-walk	Ground Governor garden walk	-10.0	-9.0	11.3	0	4	0
+space/ground-grille-passage	Ground Grille passage	-49.31	17.37	2.72	0	4	0
+space/ground-herbalists-end	Ground Herbalists end	23.0	44.0	2.7	0	3	0
+space/ground-herbalists-yard	Ground Herbalists yard	-1.0	54.0	2.49	0	4	0
+space/ground-jail-lane	Ground Jail lane	42.0	30.0	2.71	0	3	0
+space/ground-linen-frontage	Ground Linen frontage	9.5	40.66	2.7	0	2	0
+space/ground-linen-passage	Ground Linen passage	0.15	37.6	2.49	0	3	0
+space/ground-lower-arcade	Ground Lower arcade	-35.92	-2.48	2.48	0	6	0
+space/ground-lower-east-walk	Ground Lower east walk	34.05	-22.13	4.04	0	1	0
+space/ground-netmakers-lane	Ground Netmakers lane	-71.0	15.0	2.72	0	2	0
+space/ground-north-curtain-walk	Ground North curtain walk	-23.74	54.31	2.41	0	2	0
+space/ground-palace-return	Ground Palace return	-26.91	8.4	11.4	0	3	0
+space/ground-pilgrim-court	Ground Pilgrim court	-18.63	-31.44	2.7	0	2	0
+space/ground-quay-backwalk	Ground Quay backwalk	-71.0	-11.0	2.5	0	3	0
 space/ground-ruction-ring	Ground Ruction ring	-43.0	-40.0	2.62	0	0	0
-space/ground-scriptorium-passage	Ground Scriptorium passage	-21.0	34.51	2.52	0	0	0
-space/ground-slag-passage	Ground Slag passage	-24.8	-54.39	2.5	0	0	0
-space/ground-south-curtain-walk	Ground South curtain walk	21.0	-51.42	2.57	0	0	0
-space/ground-south-prospect	Ground South prospect	2.56	-48.21	2.49	0	0	0
-space/ground-spice-market	Ground Spice market	20.62	-31.27	2.7	0	0	0
-space/ground-spice-passage	Ground Spice passage	10.0	-23.0	2.51	0	0	0
-space/ground-temple-entry	Ground Temple entry	-52.3	-7.0	2.71	0	0	0
-space/ground-toll-court	Ground Toll court	-58.01	12.52	2.7	0	0	0
+space/ground-scriptorium-passage	Ground Scriptorium passage	-21.0	34.51	2.52	0	3	0
+space/ground-slag-passage	Ground Slag passage	-24.8	-54.39	2.5	0	3	0
+space/ground-south-curtain-walk	Ground South curtain walk	21.0	-51.42	2.57	0	3	0
+space/ground-south-prospect	Ground South prospect	2.56	-48.21	2.49	0	6	0
+space/ground-spice-market	Ground Spice market	20.62	-31.27	2.7	0	3	0
+space/ground-spice-passage	Ground Spice passage	10.0	-23.0	2.51	0	2	0
+space/ground-temple-entry	Ground Temple entry	-52.3	-7.0	2.71	0	3	0
+space/ground-toll-court	Ground Toll court	-58.01	12.52	2.7	0	2	0
 space/ground-triumphal-stair	Ground Triumphal stair	-10.25	-36.55	2.7	0	0	0
-space/ground-twyllbek-forecourt	Ground Twyllbek forecourt	13.0	-50.0	2.57	0	0	0
-space/ground-upper-gate-court	Ground Upper gate court	39.3	37.18	2.7	0	0	0
-space/ground-upper-mews	Ground Upper mews	-9.0	25.0	11.62	0	0	0
-space/ground-warden-court	Ground Warden court	49.56	-14.92	2.5	0	0	0
+space/ground-twyllbek-forecourt	Ground Twyllbek forecourt	13.0	-50.0	2.57	0	1	0
+space/ground-upper-gate-court	Ground Upper gate court	39.3	37.18	2.7	0	1	0
+space/ground-upper-mews	Ground Upper mews	-9.0	25.0	11.62	0	2	0
+space/ground-warden-court	Ground Warden court	49.56	-14.92	2.5	0	6	0
 space/ground-west-vomitory	Ground West vomitory	-61.74	-40.0	2.65	0	0	0
 vessel/bank-courier	Bank courier	-100.49	21.02	0.0	0	4	0
 vessel/dispatch-boat	Dispatch boat	-102.99	4.12	0.0	0	4	0

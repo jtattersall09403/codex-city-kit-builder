@@ -13,13 +13,19 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def build_hash():
  h=hashlib.sha256()
  for p in [root/k for k in ['atlas/city.json','atlas/city0.bin','atlas/city1.bin','src/light.py','src/render.py','src/film.py','src/export.py','src/writer.cpp']]+sorted((root/'materials').glob('*')):
-  h.update(p.name.encode());h.update(dependencies.render_bytes(p) if p.name=='render.py' else p.read_bytes())
+  h.update(p.name.encode())
+  if p.name=='render.py':h.update(dependencies.render_bytes(p))
+  else:
+   with p.open('rb') as stream:
+    for data in iter(lambda:stream.read(1<<20),b''):h.update(data)
  # Account for all emitters in the build digest, and only sampled contributors
  # in each camera digest. A new socket selector can leave distant views intact.
  city=json.loads((root/'atlas/city.json').read_text())
  if 'pieces' in city:h.update(dependencies.key(sorted(dependencies.lamps(city))).encode())
  for script in ('src/filter.py','src/finish.py'):
   if (root/script).is_file():h.update((root/script).read_bytes())
+ for path in dependencies.soil_paths(root/'src'):
+  if path.is_file():h.update(path.name.encode());h.update(path.read_bytes())
  return h.hexdigest()
 def fingerprint(revision,pose):return hashlib.sha256((revision+json.dumps(pose)).encode()).hexdigest()
 def load():

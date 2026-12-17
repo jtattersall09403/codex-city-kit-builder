@@ -95,6 +95,7 @@ class Inputs:
         self.source=Path(source)
         self.materials=Path(materials)
         self.cache={}
+        self.soil=None
         self.finish,self.profiles=dependencies.finish_inputs(script_path(self.source,'finish.py'),stable=True)
 
     def file(self,path,required=True):
@@ -205,13 +206,14 @@ class Scene:
         self.room=room
         self.city=city if city is not None else json.loads((self.atlas/'city.json').read_text())
         self.levels={}
+        self.minimum={}
 
     def groups(self,level):
         if level not in (0,1):raise ValueError('Unknown mesh level')
         if level not in self.levels:
             ranges={};groups=[]
             with (self.atlas/f'city{level}.bin').open('rb') as stream:
-                for name,x,y,z,angle,_,sx,sy,sz in self.city['layout']:
+                for name,x,y,z,angle,section,sx,sy,sz in self.city['layout']:
                     transform=[x,y,z,angle,sx,sy,sz]
                     for mat,offset,n in self.city['pieces'][name][str(level)]:
                         if offset<0 or offset%32 or n<=0 or n%3:raise ValueError('Invalid triangle range')
@@ -221,9 +223,10 @@ class Scene:
                             if len(raw)!=n*32:raise ValueError('Incomplete triangle range')
                             ranges[offset,n]=extent(raw),hashlib.sha256(raw).hexdigest()
                         box,sha=ranges[offset,n]
+                        self.minimum[level,name]=min(self.minimum.get((level,name),math.inf),box[0][2])
                         # Offsets and labels are storage details. Hash the selected
                         # bytes, material assignment and placement in world space.
-                        groups.append((transformed(box,transform),name,mat,digest([name,transform,mat,n,sha])))
+                        groups.append((transformed(box,transform),name,mat,digest([name,transform,mat,n,sha]),section))
             self.levels[level]=groups
         return self.levels[level]
 
@@ -293,6 +296,23 @@ class Scene:
                 or inspection_hit(g[0]) or blocker(g[0])]
         return chosen,sorted(lamps)
 
+    def deposits(self,chosen,settings):
+        force=(settings.get('soil') or {}).get('force')
+        if settings.get('grey') or settings.get('clay') or force=='clean':return {}
+        if self.inputs.soil is None:self.inputs.soil=dependencies.Soil(self.inputs.source)
+        recipe=self.inputs.soil
+        room=self.room.get('shell') if self.room else None
+        level=settings.get('level',0)
+        by_material={}
+        for _,name,mat,group,section in chosen:
+            preset=recipe.preset(name,section,room,force)
+            if preset=='clean':continue
+            response=recipe.response(name,[mat],self.minimum[level,name])
+            # Preserve the association between colour and geometry even if
+            # two identical stock meshes exchange locations in the plan.
+            by_material.setdefault(mat,[]).append([group,recipe.profiles[preset],response])
+        return {m:digest(sorted(rows)) for m,rows in by_material.items()}
+
     def receipt(self,pose,settings):
         chosen,lamps=self.selected(pose,settings)
         materials={} if settings.get('grey') else {m:self.inputs.surface(m) for m in sorted({g[2] for g in chosen})}
@@ -304,6 +324,8 @@ class Scene:
                     pieces=sorted({g[1] for g in chosen}),materials=materials,lighting=digest(lights),
                     renderer=self.inputs.renderer(self.room,settings))
         if self.room:proof['roomProgram']=self.inputs.renderer(self.room,settings,'active')
+        soil=self.deposits(chosen,settings)
+        if soil:proof['soil']=soil
         return proof
 
 
@@ -314,7 +336,14 @@ def compare(scene,pose,old):
     except (KeyError,TypeError,ValueError,OSError,ZeroDivisionError,OverflowError):
         return 'unverified','Source inputs missing or unreadable'
     for field,reason in [('pose','Camera pose'),('geometry','Mesh ranges, placement or shadow blockers'),
-                          ('materials','Surface inputs'),('lighting','Lighting'),('renderer','Renderer or sky')]:
+                          ('materials','Surface inputs'),('soil','Deposited dirt'),('lighting','Lighting'),('renderer','Renderer or sky')]:
+        if field=='soil':
+            a,b=old.get('soil',{}),current.get('soil',{})
+            if not isinstance(a,dict):return 'unverified','Invalid deposited dirt receipt'
+            if a!=b:
+                changed=sorted(k for k in a.keys()|b.keys() if a.get(k)!=b.get(k))
+                return 'changed',reason+' changed · '+', '.join(changed)
+            continue
         if field not in old:return 'unverified','Incomplete source receipt'
         if old[field]==current[field]:continue
         if field=='renderer' and scene.room and old.get('renderer'):

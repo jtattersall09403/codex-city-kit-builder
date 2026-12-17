@@ -14,7 +14,8 @@ o=obj('West',sun);o.rotation_euler=mu.Vector((.58,.76,-1.12)).to_track_quat('-Z'
 atlas=Path(os.getenv('ASSEMBLY','atlas'))
 data=json.load(open(atlas/'city.json'))
 import sys;sys.path.insert(0,str(Path(__file__).resolve().parent))
-import finish
+import finish,soil_render
+coats=soil_render.Coats(data,clay=bool(os.getenv('CLAY')))
 mats={m:finish.material(b,m) for m in data['surfaces']}
 L=int(os.getenv('LEVEL','0'));stream=np.memmap(atlas/f'city{L}.bin',dtype='f',mode='r').reshape(-1,8)
 meshes={}
@@ -39,9 +40,11 @@ for k,info in data['pieces'].items():
  if k not in ('Land','Water'):
   mesh.polygons.foreach_set('use_smooth',np.ones(len(p)//3,dtype=bool))
   mesh.normals_split_custom_set(v[:,3:6].copy())
+ coats.attach(k,mesh,v,groups,lambda m:finish.material(b,m,soiled=True))
+soil_settings=coats.settings()
 for k,x,y,z,a,g,sx,sy,sz in data['layout']:
  if k not in meshes:continue
- o=obj(k,meshes[k]);o.location=(x,y,z);o.rotation_euler.z=a;o.scale=(sx,sy,sz)
+ o=obj(k,coats.mesh(k,g));o.location=(x,y,z);o.rotation_euler.z=a;o.scale=(sx,sy,sz)
 import sys;sys.path.insert(0,os.path.abspath("src"))
 import light;light.apply(s,sun,mats)
 if not os.getenv('CLAY') and not os.getenv('NEUTRAL'):
@@ -84,7 +87,7 @@ for k in os.getenv('VIEWS','Approach,Spandrel,Soffit').split(','):
  # BEGIN RECEIPT
  if atlas!=Path('atlas'):
   settings=dict(level=L,grey=bool(os.getenv('CLAY')),neutral=bool(os.getenv('NEUTRAL')),raw=bool(os.getenv('RAW')),
-                aspect=s.render.resolution_x/s.render.resolution_y)
+                aspect=s.render.resolution_x/s.render.resolution_y,**soil_settings)
   receipt=source_scene.receipt(views[k],settings)
  # END RECEIPT
  if first:
@@ -106,4 +109,4 @@ for k in os.getenv('VIEWS','Approach,Spandrel,Soffit').split(','):
   note.write_text(json.dumps(details,indent=1))
   # END RECEIPT
  else:
-  scrutiny.captured(k,s.render.filepath,views[k],revision,clay=bool(os.getenv("CLAY")),spp=s.cycles.samples,resolution=s.render.resolution_x,neutral=bool(os.getenv('NEUTRAL')),lod=L,raw=bool(os.getenv('RAW')))
+  scrutiny.captured(k,s.render.filepath,views[k],revision,clay=bool(os.getenv("CLAY")),spp=s.cycles.samples,resolution=s.render.resolution_x,neutral=bool(os.getenv('NEUTRAL')),lod=L,raw=bool(os.getenv('RAW')),**soil_settings)

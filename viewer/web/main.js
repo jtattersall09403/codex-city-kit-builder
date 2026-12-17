@@ -1,6 +1,7 @@
 import {geometryManifest,createGeometryStream} from './geometry-stream.js';
 import {createTextureStream} from './texture-stream.js';
 import {createRooms} from './room-explorer.js';
+import {createSoil} from './soil.js';
 import * as T from 'three';
 import {OrbitControls} from './OrbitControls.js';
 import {RGBELoader} from './RGBELoader.js';
@@ -26,7 +27,8 @@ const cloud=0x9cabb4;scene.background=new T.Color(cloud);scene.fog=new T.FogExp2
 let renderer,textures,views={},model,materials={},neutral=false,display='scene',selected='Throat',queued=false,showing='',busy=true;
 let stream,cityBytes,farOnly=false;
 let exitView='South',selection='',navigation=0,loadDistrict,districtPromise;
-const rooms=createRooms({geometry,materials,schedule,go,drawer});
+const soil=createSoil(schedule);
+const rooms=createRooms({geometry,materials,schedule,go,drawer,soil});
 const meshes={},batches=[],keys=new Set(),base=new T.Vector3();
 function schedule(){if(queued||!renderer||busy)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh();const active=display==='room'?rooms.scene:scene;
  renderer.render(active,camera);textures?.update(active,camera,display==='room'?rooms.model:display==='kit'?solo:district);
@@ -163,6 +165,7 @@ async function piece(k){
   if(!ready){notice('Near mesh unavailable.');go(exitView);return}
  }
  for(const name of parts){
+  soil.single(meshes[name],name);
   const m=new T.Mesh(meshes[name],Object.values(materials));m.castShadow=m.receiveShadow=true;solo.add(m);
  }
  const box=new T.Box3().setFromObject(solo),c=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3()),r=size.length()*1.19;
@@ -264,7 +267,10 @@ function refresh(){
   for(const o of objects){
    if(o.draw<0)continue;
    const i=o.draw===1||!maps[0]?1:0;
-   if(maps[i])maps[i].setMatrixAt(counts[i]++,o.mat);
+   if(maps[i]){
+    soil.write(maps[i].geometry,counts[i],o.soil);
+    maps[i].setMatrixAt(counts[i]++,o.mat);
+   }
   }
   maps.forEach((m,i)=>{if(m){m.visible=counts[i]>0;m.count=counts[i];m.instanceMatrix.needsUpdate=true;m.boundingSphere=null}})
  }
@@ -273,7 +279,7 @@ async function init(){
  renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
  renderer.setPixelRatio(Math.min(1.6,devicePixelRatio));renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;resize();
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.00015;sun.shadow.normalBias=.042;sun.shadow.autoUpdate=false;
- const [raw,v]=await Promise.all([fetch('city.json').then(r=>r.arrayBuffer()),fetch('views.json').then(r=>r.json()),rooms.init()]);
+ const [raw,v]=await Promise.all([fetch('city.json').then(r=>r.arrayBuffer()),fetch('views.json').then(r=>r.json()),rooms.init(),soil.init()]);
  const m=JSON.parse(new TextDecoder().decode(raw));cityBytes=new Uint8Array(raw);model=m;views=v;
  Object.assign(views,{"WaterTablet":[[-73.58,2.05,4.23],[-77.13,2.73,4.5],39],"CompanyStreet":[[-58.99294804450079,16.9873192465492,4.58],[-65.40520382725984,15.709697161238614,4.983],25],"ReverseBlade":[[-67.68,14.7,5.34],[-65.36,15.54,5.78],37],"WaterClose":[[-75.43,3.84,4.39],[-77.13,2.6,4.57],46]});
  Object.assign(views,{Arena:[[-45,-62,22],[-43,-40,4],31],Twyllbek:[[3,-132,11],[18,-98,3],40],Lanes:[[-17,-34,4.3],[-34,-24,5],31]});
@@ -290,6 +296,7 @@ async function init(){
  }
  materials.amber.emissive.setHex(0xff9949);materials.amber.emissiveIntensity=.94;
  materials.tidal=new T.MeshStandardMaterial({color:0x13292c,normalScale:new T.Vector2(.19,.14),roughness:.17,metalness:.19});
+ soil.install(materials);
  textures=createTextureStream(renderer,materials,schedule,updateStatus);
  new RGBELoader().load('sky.hdr',t=>{t.mapping=T.EquirectangularReflectionMapping;scene.environment=scene.background=t;scene.environmentIntensity=.57;scene.backgroundIntensity=.63;scene.backgroundRotation.x=scene.environmentRotation.x=Math.PI/2;schedule()});
  loadDistrict=async()=>{
@@ -315,6 +322,7 @@ async function init(){
   groups.get(k).push(row);
  }
  function instance(key,g,count){
+  soil.prepare(g,key,count);
   const mesh=new T.InstancedMesh(g,Object.values(materials),count);
   mesh.name=key;mesh.castShadow=!['Water','Land','Way'].includes(key);mesh.receiveShadow=true;
   mesh.visible=false;mesh.frustumCulled=false;district.add(mesh);
@@ -340,7 +348,7 @@ async function init(){
   }
   const objects=refs.map(([key,x,y,z,a,group,sx,sy,sz])=>{
    const mat=new T.Matrix4().makeRotationZ(a).scale(new T.Vector3(sx,sy,sz)).setPosition(x,y,z);
-   return {mat,bound:sphere.clone().applyMatrix4(mat)}
+   return {mat,bound:sphere.clone().applyMatrix4(mat),soil:soil.profile(key,group)}
   });
   const batch={maps,objects,key:k,casts:!['Water','Land','Way'].includes(k)};
   batches.push(batch);library.set(k,batch);
@@ -366,7 +374,7 @@ async function init(){
  };
  controls.addEventListener('change',schedule);controls.addEventListener('end',()=>{lamps();schedule()});
  canvas.addEventListener('dblclick',e=>{let ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),camera);let r=ray.intersectObjects((display==='kit'?solo:display==='room'?rooms.model:district).children.filter(m=>m.visible))[0];if(r){controls.target.copy(r.point);controls.update();lamps();schedule()}});
- busy=false;await go(location.hash.slice(1));window.survey={renderer,controls,model,go,piece,rooms,textures,get geometry(){return stream}};schedule()
+ busy=false;await go(location.hash.slice(1));window.survey={renderer,controls,model,go,piece,rooms,textures,soil,get geometry(){return stream}};schedule()
 }
 document.addEventListener('keydown',e=>{
  if(e.target.tagName==='SELECT')return;
@@ -377,4 +385,4 @@ document.addEventListener('keydown',e=>{
  if(k==='q'||k==='e')dir.copy(camera.up);
  dir.multiplyScalar((e.shiftKey?3:.48)*('asq'.includes(k)?-1:1));camera.position.add(dir);controls.target.add(dir);controls.update();lamps();schedule()
 });
-init().catch(err=>{console.error(err);renderer=null;canvas.hidden=true;$('kit').hidden=$('light').hidden=$('routes').hidden=$('rooms').hidden=true;$('busy').hidden=true;$('key').hidden=false;$('key').textContent='WebGL unavailable. Still images appear for destinations with saved renders.';go('South')})
+init().catch(err=>{console.error(err);renderer=null;canvas.hidden=true;$('soil')?.remove();$('kit').hidden=$('light').hidden=$('routes').hidden=$('rooms').hidden=true;$('busy').hidden=true;$('key').hidden=false;$('key').textContent='WebGL unavailable. Still images appear for destinations with saved renders.';go('South')})

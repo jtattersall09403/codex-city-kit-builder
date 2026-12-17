@@ -20,10 +20,10 @@ profiles={}
 def assign(keys,*settings):
  for key in keys.split():profiles[key]=Finish(*settings)
 # Saw-cut ends absorb oil. Hardwood shoulders are rubbed, weathered boards lose softer springwood.
-assign('oak signpaint',.91,.61,1.17,.29,8,.32,14,74)
+assign('oak signpaint greyoak',.91,.61,1.17,.29,8,.32,14,74)
 assign('cedar',.88,.58,1.13,.31,10,.36,18,79)
 assign('drift',.96,.67,1.21,.26,6,.29,9,65)
-assign('endgrain',.97,.73,1.11,.22,5,.24,8,52)
+assign('endgrain greycross',.97,.73,1.11,.22,5,.24,8,52)
 assign('iron',.72,.32,.84,.44,31,.73,53,182,.75)
 assign('bronze',.62,.24,.73,.51,52,.9,79,215,.84)
 assign('freestone ivory',.89,.63,1.07,.37,10,.35,14,66)
@@ -47,7 +47,7 @@ assign('glaze quarry',.46,.18,.54,.51,66,.81,77,211)
 assign('amber',.53,.29,.57,.45,40,.72,42,179)
 assign('shadow',.99,.89,.86,.12,4,.13,4,26)
 
-def material(b,m,root='materials'):
+def material(b,m,root='materials',*,soiled=False):
  """Create the same measured material in room, district or asset lighting."""
  root=Path(root).resolve()
  p=profiles[m]
@@ -80,6 +80,14 @@ def material(b,m,root='materials'):
  if m=='amber':
   bs.inputs['Emission Color'].default_value=(1,.39,.08,1)
   bs.inputs['Emission Strength'].default_value=.85
+ if soiled:
+  # Per-corner linear absorption multiplies the diffuse map after any
+  # terrain mixing. Keep the independent bump and finish maps untouched.
+  attr=n.new('ShaderNodeVertexColor');attr.layer_name='Soil'
+  mix=n.new('ShaderNodeMixRGB');mix.name='Soil absorption'
+  mix.blend_type='MULTIPLY';mix.inputs[0].default_value=1
+  nt.links.new(result,mix.inputs[1]);nt.links.new(attr.outputs['Color'],mix.inputs[2])
+  result=mix.outputs[0]
  nt.links.new(result,bs.inputs['Base Color'])
  return mat
 

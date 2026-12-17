@@ -106,6 +106,7 @@ def run_task(args):
     if args.task=='assets':return sources()
     if args.task in ('build','maps'):
         for m in ('ancient','fibre','cobbles','exposure','glazier','heartwood','kiln','native_large','signpaint','finish'):
+            if m=='finish':run(sys.executable,'src/grey_oak.py','--ends')
             run(sys.executable,'src/'+m+'.py')
         if args.task=='maps':return
     if args.task in ('build','survey'):
@@ -117,6 +118,7 @@ def run_task(args):
         run(sys.executable,'src/native_maps.py')
         stream_exterior()
         if (OUT/'atlas/rooms/index.json').exists():run(sys.executable,'src/daylight.py')
+        run(sys.executable,'src/soiling.py')
         run(sys.executable,'src/viewer_manifest.py')
     if args.task=='interiors':
         checkout('recast','https://github.com/recastnavigation/recastnavigation.git','6dc1667f580357e8a2154c28b7867bea7e8ad3a7')
@@ -140,6 +142,7 @@ def run_task(args):
                 raise
             run(sys.executable,'src/daylight.py')
             run(sys.executable,'src/room_review.py')
+            run(sys.executable,'src/soiling.py')
             run(sys.executable,'src/viewer_manifest.py')
     if args.task=='review':
         checkout('recast','https://github.com/recastnavigation/recastnavigation.git','6dc1667f580357e8a2154c28b7867bea7e8ad3a7')

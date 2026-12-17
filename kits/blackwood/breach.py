@@ -266,7 +266,12 @@ def watch(f):
     top = 8*rise*n
     rng = Random(f.key+'/parapet')
     f.box('oldstone',0,0,(top-.52)/2,run,run,top+.37,.013,True)
-    f.box('flags',0,0,-.189,5.734,5.74,.378,.016,True)
+    # The coping on the four batter walls projects under the perimeter.
+    # Bed the margin higher where it bears on those stones.
+    from settled_flags import floor
+    def margin(x,y):
+        return .016*max(0,min(1,(max(abs(x),abs(y))-2.097)/.299))
+    floor(f,5.734,5.74,.378,camber=margin)
     f.socket('entry',1.858,-3.588,.012,0)
     f.socket('crown',-1.89,1.89,top,.5*pi)
     for j in range(4):
@@ -284,7 +289,16 @@ def watch(f):
                 with f.at(x=1.834):
                     arch(f,y,2.62,.792,.857,d,weather=True)
                 doorway_weather(f,rng)
-                f.box('flags',1.834,y,-.181,1.87,1.263,.37,.012,True)
+                # Preserve the approach bearing. The visible threshold
+                # ends against the first course instead of passing under it.
+                if f.lod:
+                    f.box('flags',1.834,y,-.181,1.87,1.263,.37,.012,True)
+                else:
+                    f.hit(1.834,y,-.181,1.87,1.263,.37)
+                    # The adjacent corner spur stands 19 mm above the ring.
+                    with f.at(1.834,-3.287,.022):
+                        floor(f,1.87,.843,.388,pitch=(2,1),seed='sill',
+                              camber=lambda x,y:.013,hit=False)
             # Arrowslits follow the landings, illuminating each turn. The
             # interior reveal sits flush with the stair-facing wall.
             z = 0 if j else 5.12
@@ -333,7 +347,11 @@ def watch(f):
     for i in range(n+1):
         with f.at(a=(i+1)*pi/2):
             z = 8*rise*i
-            f.box('flags',-1.9,-1.9,z-.153,1.697,1.697,.306,.013,True)
+            if i:
+                f.box('flags',-1.9,-1.9,z-.153,1.697,1.697,.306,.013,True)
+            else:
+                # The paved floor already forms the first landing.
+                f.hit(-1.9,-1.9,z-.153,1.697,1.697,.306)
             if i==n:
                 continue
             if f.lod:

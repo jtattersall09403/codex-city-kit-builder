@@ -1,7 +1,7 @@
 """View-local validity. Generate during sight checks and retain the revision archive.
 Visible surface and receiver, shadow and vicinity samples are evidence, never aesthetic approval.
 """
-import json,hashlib,os
+import json,hashlib,os,re
 from pathlib import Path
 from functools import lru_cache
 root=Path(__file__).resolve().parents[1]
@@ -40,8 +40,20 @@ def lamps(city):
 
 def local_key(db,pose,settings):
  if settings.get('lod',0):return None
- table='unlit' if settings.get('clay') or settings.get('neutral') else 'cameras'
- return db.get(table,{}).get(key(pose))
+ clay=settings.get('clay') or settings.get('grey')
+ plain=bool(clay or settings.get('neutral'))
+ token=key(pose)
+ force='clean' if clay else (settings.get('soil') or {}).get('force')
+ if force and 'soil' in db:
+  survey=db['soil']
+  if token not in survey['views']:return None
+  lit,unlit,groups=survey['views'][token]
+  base=unlit if plain else lit
+  if force=='clean':return base
+  if force not in survey['profiles']:return None
+  return key([base,groups,survey['profiles'][force]]) if groups else base
+ if force and not clay:return None
+ return db.get('unlit' if plain else 'cameras',{}).get(token)
 
 def for_capture(revision,pose,settings):
  if not revision or revision.startswith('external-'):return None
@@ -93,7 +105,7 @@ def contributing_lamps(D,pts,lights):
  clear=(hit['geomID'].reshape(distance.shape)<0)|(hit['tfar'].reshape(distance.shape)>=distance-.012)
  return np.flatnonzero((clear|(distance<4)).any(axis=0)).tolist()
 
-def finish_inputs(path,stable=False):
+def finish_inputs(path,stable=False,assignment='assign'):
  # Literal profile assignments affect only pieces using those materials.
  # Every other edit to the common shading implementation affects every view.
  import ast
@@ -103,7 +115,7 @@ def finish_inputs(path,stable=False):
  profiles={};common=[]
  for statement in tree.body:
   call=statement.value if isinstance(statement,ast.Expr) else None
-  if isinstance(call,ast.Call) and isinstance(call.func,ast.Name) and call.func.id=='assign' and not call.keywords:
+  if isinstance(call,ast.Call) and isinstance(call.func,ast.Name) and call.func.id==assignment and not call.keywords:
    try:
     names,*values=[ast.literal_eval(arg) for arg in call.args]
     for name in names.split():profiles[name]=values
@@ -113,6 +125,76 @@ def finish_inputs(path,stable=False):
   # Blender and system Python can omit different empty fields in ast.dump.
   common.append(ast.get_source_segment(source,statement) if stable else ast.dump(statement))
  return key(common),profiles
+
+def soil_paths(source):
+ """Same active recipe as the renderer, including its adjacent contact file."""
+ source=Path(source)
+ split=source.name=='review' and (source.parent/'viewer'/'roomview.py').is_file()
+ shaders=source.parent/'kits/materials' if split else source
+ viewer=source.parent/'viewer' if split else source
+ plan=source.parent/('cities/gideon/soil.json' if split else 'plans/soil.json')
+ plan=Path(os.environ.get('SOIL_PLAN',plan))
+ return shaders/'soiling.py',viewer/'soil_render.py',shaders/'soil_beds.py',plan,plan.with_name('soil-beds.json')
+
+class Soil:
+ """Recipe projected onto a placement. No imports of Blender or build code.
+
+ Retain only the first matching rules and the responses of contributing
+ materials. A view-independent settings.soil.sha256 is provenance, never
+ proof that a particular camera changed.
+ """
+ def __init__(self,source):
+  shader,render,beds,plan,contacts=soil_paths(source)
+  self.doc=json.loads(plan.read_bytes()) if plan.is_file() else {'default':'clean'}
+  self.profiles={name:key(values) for name,values in self.doc.get('profiles',{}).items() if name!='clean'}
+  self.skip=set(self.doc.get('skip',()))
+  common,self.materials=finish_inputs(shader,stable=True,assignment='register')
+  self.materials.update(self.doc.get('materials',{}))
+  self.program=key([common,*[hashit(p.read_bytes()) if p.is_file() else None for p in (render,beds)]])
+  contact=json.loads(contacts.read_bytes()) if contacts.is_file() else {}
+  self.beds=[(re.compile(pattern),float(z)) for pattern,z in contact.get('rules',[])]
+  self.grids=[(re.compile(pattern),float(pitch)) for pattern,pitch in contact.get('grids',[])]
+  self.cache={}
+
+ def preset(self,mesh,section,room=None,force=None):
+  if mesh in self.skip:return 'clean'
+  if force:return force
+  for pattern,name in self.doc.get('roomRules' if room else 'rules',()):
+   if re.search(pattern,room or section or '',re.I):return name
+  return self.doc.get('default','clean')
+
+ def response(self,mesh,materials,minimum=None):
+  # minimum is needed when an invisible range of an otherwise selected
+  # mesh sets the foot height. For entire meshes it is already in the bytes.
+  tag=(mesh,tuple(sorted(set(materials))),minimum)
+  if tag not in self.cache:
+   bed=next((z for pattern,z in self.beds if pattern.fullmatch(mesh)),minimum)
+   origin=(0.,0.)
+   for pattern,pitch in self.grids:
+    match=pattern.fullmatch(mesh)
+    if match:
+     ew,i,ns,j=match.groups()
+     origin=(((1 if ew=='E' else -1)*int(i)+.5)*pitch,
+             ((1 if ns=='N' else -1)*int(j)+.5)*pitch)
+     break
+   seam=self.doc.get('seams',{}).get(mesh,0)
+   self.cache[tag]=key([self.program,mesh,bed,origin,seam,[(m,self.materials[m]) for m in tag[1]]])
+  return self.cache[tag]
+
+ def placement(self,row,piece,room=None,force=None):
+  mesh,section=row[0],row[5]
+  if mesh in self.skip or not self.profiles or not piece['0']:return None,None
+  group=key([row,self.response(mesh,(m for m,_,_ in piece['0']))])
+  name=self.preset(mesh,section,room,force)
+  return (key([group,self.profiles[name]]) if name!='clean' else None),group
+
+def soil_keys(lit,unlit,groups):
+ """Default lit/unlit, plus a compact replay key for any forced preset."""
+ active=sorted(a for a,_ in groups if a)
+ possible=sorted(b for _,b in groups if b)
+ replay=[lit,unlit,key(possible) if possible else None]
+ if not active:return lit,unlit,replay
+ return key([lit,active]),key([unlit,active]),replay
 
 def surface_input(name,settings,profiles,directory):
  files=[directory/(name+suffix+'.png') for suffix in ('','_n','_s','_r')]
@@ -136,12 +218,14 @@ def sample(D,views,current):
  finish,profiles=finish_inputs(Path('src/finish.py'))
  city=json.load(open('atlas/city.json'));parts=details(city,profiles)
  lookup=[key([r,parts[r[0]]]) for r in city['layout']]
+ recipe=Soil(root/'src')
+ coatings=[recipe.placement(r,city['pieces'][r[0]]) for r in city['layout']]
  lighting=key([finish]+[hashit(render_bytes(Path(f)) if f=='src/render.py' else Path(f).read_bytes()) for f in ['src/render.py','src/light.py','src/film.py','src/filter.py',*(['materials/sky.hdr'] if Path('materials/sky.hdr').exists() else [])]])
  ground=np.array(Image.open('materials/silt.png'))
  soil_finish=key([profiles.get('silt'),*[hashit(p.read_bytes()) for name in ('silt_n','silt_r','earth') if (p:=Path('materials')/(name+'.png')).is_file()]])
  land=D.names.index(('Land','Landscape'));xmin=-663*600/1280;ymax=542*600/1259
  lights=np.asarray(sorted(lamps(city)),dtype=float)
- cache={};unlit={};emitters={}
+ cache={};unlit={};emitters={};replay={}
  def local(eye,aim,lens):
   eye=np.asarray(eye,dtype=float);aim=np.asarray(aim,dtype=float);fwd=unit(aim-eye)
   right=unit(np.cross(fwd,[0,0,1])) if abs(fwd[2])<.999999 else np.array([1.,0.,0.])
@@ -172,13 +256,16 @@ def sample(D,views,current):
   ids.update(np.flatnonzero(distance<=3.8).tolist());ids.discard(land)
   base=key([lighting,sorted(lookup[i] for i in ids),soil])
   active=contributing_lamps(D,pts,lights)
-  return key([base,lights[active].tolist()]),base,active
+  if soil:ids.add(land)
+  lit,plain,saved=soil_keys(key([base,lights[active].tolist()]),base,[coatings[i] for i in ids])
+  return lit,plain,active,saved
  for name,pose in views.items():
   token=key(pose)
-  if token not in cache:cache[token],unlit[token],emitters[token]=local(*pose)
+  if token not in cache:cache[token],unlit[token],emitters[token],replay[token]=local(*pose)
  if build_hash()!=current:raise RuntimeError('build changed during dependency survey')
  path=archive(current);path.parent.mkdir(exist_ok=True)
  data=dict(build=current,method=METHOD,lamps=lights.tolist(),emitters=emitters,unlit=unlit,parts=parts,lighting=lighting,cameras=cache,views={k:key(p) for k,p in views.items()})
+ data['soil']=dict(profiles=recipe.profiles,views=replay)
  previous=path.parent/'latest'
  if previous.exists():
   old=records(previous.read_text().strip());former=old.get('cameras',{})

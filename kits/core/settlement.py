@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse, hashlib, json, math, tempfile, os
 import numpy as np
 import shapely as sh
-import compose, footway, lanes
+import compose, footway, lanes, finish_choice
 from roomset import bake, check, valid, write
 
 def design(spec):
@@ -63,6 +63,8 @@ def design(spec):
    check(poly.distance(sh.LineString(street['axis']))>=street['width']/2+1.38-1e-6,'cross street impinges',key,name)
  plan=dict(site=site,definitions=spec.get('definitions',{}))
  rows=compose.compile_plan(plan)
+ if 'finishes' in spec:
+  plan['finishes']=finish_choice.validate(spec['finishes'],{r[0] for r in rows})
  for host,h in houses.items():
   doors=[p for p in rows if p[5]==host and p[0]=='Leaf']
   check(len(doors)==1,'door count',host)
@@ -102,10 +104,15 @@ def compile_site(source,output,walk=False,reference=None,interiors=False):
  raw=source.read_bytes();spec=json.loads(raw)
  rows,plan,data,views=design(spec)
  lib=registry(rows);pavement(lib,rows,data)
+ meta=json.loads(Path('materials/index.json').read_text())
+ options=finish_choice.validate(plan.get('finishes',{}),lib,meta)
  output.mkdir(parents=True,exist_ok=False)
  survey=output/'survey';survey.mkdir();review=output/'Review';review.mkdir()
- meta=json.loads(Path('materials/index.json').read_text())
  model,cost=bake(output,lib,rows,meta,interior=False)
+ if options:
+  finish_choice.apply_index(model,meta,options)
+  write(output/'atlas/city.json',model)
+  data['finishes']=options
  from signfit import measure
  bearing={k:measure(output/'atlas',i) for i,k in enumerate(('near','far'))}
  write(review/'signfit.json',bearing)

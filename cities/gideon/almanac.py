@@ -66,6 +66,104 @@ def index_daylight(db,source=Path('survey/daylight.json'),atlas=Path('atlas')):
  db.executemany('INSERT INTO daylight_opening VALUES (?,?,?,?,?,?,?,?,?)',openings)
  db.executemany('INSERT INTO daylight_piece VALUES (?,?)',((k,dump(v)) for k,v in data.get('pieces',{}).items()))
 
+def index_ground(db,source=Path('survey/ground-dressing.json')):
+ """Bind fixed paving stock to its surveyed space and actual, pre-fitting beds.
+
+ Bed samples can lie on a different grade from the zone's designated arrival.
+ They do not promote hidden foundations to the paving survey's exposed layer.
+ """
+ source=Path(source)
+ expected={i for i, in db.execute("SELECT ordinal FROM placement WHERE section LIKE 'Ground %'")}
+ if not source.exists() and not source.is_symlink():
+  if expected:raise ValueError('Missing ground-dressing survey for fitted spaces')
+  return
+ from ground_fittings import KIT
+ import shapely as sh
+ ledger=json.loads(source.read_text())
+ if not isinstance(ledger,dict) or not isinstance(ledger.get('placements'),list):
+  raise ValueError('Invalid ground-dressing survey')
+ hosts={label:(key,kind) for label,key,kind in db.execute('SELECT label,id,kind FROM host')}
+ spaces={key:json.loads(desc) for key,desc in db.execute("SELECT id,description_json FROM host WHERE kind='space'")}
+ shapes={k:sh.geometry.shape(v['geometry']).buffer(0) for k,v in spaces.items()}
+ seen=set();fittings=[];beds=[]
+ def number(x):return type(x) in (int,float) and math.isfinite(x)
+ for item in ledger['placements']:
+  if not isinstance(item,dict):raise ValueError('Invalid ground fitting')
+  i=item.get('placement');slot=item.get('slot');k=item.get('key');zone=item.get('zone')
+  if (type(i)!=int or i not in expected or not isinstance(slot,str) or slot in seen
+      or not isinstance(k,str) or k not in KIT or not isinstance(zone,str)):
+   raise ValueError(('Stale or duplicate ground fitting',slot,i))
+  expected.remove(i);seen.add(slot)
+  pid,host,section,piece,x,y,z,a,u,v,w=db.execute(
+      'SELECT id,host,section,piece,x,y,z,yaw,sx,sy,sz FROM placement WHERE ordinal=?',(i,)).fetchone()
+  pose=item.get('pose')
+  if (section!='Ground '+zone or hosts.get(section)!=(host,'space') or piece!=k or (u,v,w)!=(1,1,1)
+      or not isinstance(pose,list) or len(pose)!=4 or not all(map(number,pose)) or pose!=[x,y,z,a]):
+   raise ValueError(('Wrong ground fitting pose or space',slot))
+  radius,delta,margin=(item.get(name) for name in ('radius','delta','margin'))
+  mesh=KIT[k];role=mesh['kind'];context=item.get('context')
+  if (not all(map(number,(radius,delta,margin))) or radius!=mesh['radius']
+      or not 0<=delta<=mesh['max_delta'] or margin<0):
+   raise ValueError(('Invalid ground fitting clearance',slot))
+  # The planner's margin is spare room *after* its 35 mm bedding allowance.
+  reach=radius+.035
+  point=sh.Point(x,y);shape=shapes[host]
+  if not shape.covers(point) or shape.boundary.distance(point)+1.e-6<reach+margin:
+   raise ValueError(('Ground fitting outside surveyed space',slot))
+  match=re.fullmatch(r'(kerb|wall|edge)/(.+?)/([0-9]+)(?:/(-?1))?/([0-9]+)',slot)
+  if not match:raise ValueError(('Invalid ground fitting address',slot))
+  source_kind,label,step,side,_=match.groups()
+  corner=role=='guard'
+  if ((side is not None)!=(source_kind=='kerb') or (corner and source_kind!='wall')
+      or context!=('corner' if corner else source_kind)):
+   raise ValueError(('Wrong ground fitting context',slot))
+  if source_kind=='kerb':
+   label='Route '+label
+   anchor=hosts.get(label)
+   if not anchor or anchor[1]!='road' or not db.execute(
+       'SELECT 1 FROM segment WHERE route=? AND step=?',(anchor[0],int(step))).fetchone():
+    raise ValueError(('Unknown fitted road segment',slot))
+   location=f"along {label[6:]} segment {int(step)+1}"
+  elif source_kind=='wall':
+   anchor=hosts.get(label)
+   if not anchor or anchor[1]!='building' or int(step)>3:raise ValueError(('Unknown fitted wall',slot))
+   location=f"at the {('front','right','rear','left')[int(step)]} wall of {label}"
+  else:
+   if label!=zone:raise ValueError(('Wrong yard edge',slot))
+   anchor=hosts[section];location='on the edge of '+zone
+  purpose={'guard':'Protect the masonry corner from passing wheels',
+           'drain':'Collect surface runoff','cover':'Mark a covered inspection point'}[role]
+  reason=item.get('reason',purpose+' '+location)
+  if not isinstance(reason,str) or not reason.strip():raise ValueError(('Missing fitting purpose',slot))
+  support=item.get('support')
+  if (not isinstance(support,list) or not support or any(type(j)!=int or not 0<=j<i for j in support)
+      or len(support)!=len(set(support))):
+   raise ValueError(('Invalid bedding references',slot))
+  links=[]
+  for j in support:
+   bed=db.execute('''SELECT id,piece FROM placement WHERE ordinal=?
+       AND lo_x<=? AND hi_x>=? AND lo_y<=? AND hi_y>=? AND lo_z<=? AND hi_z>=?''',
+       (j,x+reach,x-reach,y+reach,y-reach,z+.001,z-delta-.001)).fetchone()
+   if not bed or not (bed[1].startswith(('Lane','Yard')) or bed[1]=='Apron'):
+    raise ValueError(('Wrong fitting bed',slot,j))
+   links.append(bed[0]);beds.append((slot,bed[0]))
+  record=dict(item,id=pid,anchor=anchor[0],reason=reason,role=role,beds=links)
+  spaces[host].setdefault('groundFittings',[]).append(record)
+  fittings.append((slot,pid,host,anchor[0],role,context,reason,x,y,z,a,radius,delta,margin,dump(record)))
+ if expected:raise ValueError(('Ground-dressing ledger incomplete',sorted(expected)))
+ db.execute('''CREATE TABLE ground_fitting(slot TEXT PRIMARY KEY,placement UNIQUE REFERENCES placement,
+   host REFERENCES host,anchor REFERENCES host,role,context,reason,x,y,z,yaw,radius,delta,margin,details_json)''')
+ db.execute('''CREATE TABLE ground_support(slot REFERENCES ground_fitting,bed REFERENCES placement,
+   PRIMARY KEY(slot,bed))''')
+ db.executemany('INSERT INTO ground_fitting VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',fittings)
+ db.executemany('INSERT INTO ground_support VALUES (?,?)',beds)
+ db.executemany('UPDATE host SET description_json=? WHERE id=?',
+     ((dump(desc),key) for key,desc in spaces.items() if 'groundFittings' in desc))
+ header={k:v for k,v in ledger.items() if k!='placements'}
+ header.update(count=len(fittings),units='metres, yaw radians',margin='surplus beyond radius plus 0.035 m',
+               delta='highest minus lowest sampled bed elevation')
+ db.execute('INSERT INTO meta VALUES (?,?)',('ground-dressing',dump(header)))
+
 def make():
  city=load('atlas/city');site=load('survey/district');blocks=load('survey/blocks')
  review=load('Review/scrutiny');register=load('Review/register')
@@ -204,6 +302,7 @@ def make():
     i=measure['placement']
     if city['layout'][i][0]!=measure['key']:raise ValueError(('Wrong pavement owner',name,i))
     put('paving',ids['Ground '+name],positions[i],layer,measure['hits'],measure['low'],measure['high'],*measure['nearest'],int(layer=='top' and i==zone['arrivalPlacement']))
+ index_ground(db)
  import interiors,reservations
  interiors.index(db)
  index_daylight(db)

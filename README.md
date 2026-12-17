@@ -1,5 +1,6 @@
 # City Kit Builder
 Read [the three levels of responsibility](AGENTS.md) before starting work. Keep physical materials, kit assembly and individual places independently reusable.
+Consult [finishes and dirt controls](docs/finishes.md) for the oak options, material and locale presets, game export, and seam checks.
 
 
 Build modular settlements from concept art, maps and a measured architectural programme. The first full site is **Gideon, Castle Giovesse and Gideon South Watch**. The exterior and matched interior prototypes are **drafts awaiting review**. Skyrim integration and runtime testing remain open.

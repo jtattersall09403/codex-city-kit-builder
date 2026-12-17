@@ -9,7 +9,7 @@ async function load(path,signal,binary=false){
 }
 
 // One independent local scene at a time. The exterior owns the shared textures.
-export function createRooms({geometry,materials,schedule,go,drawer}){
+export function createRooms({geometry,materials,schedule,go,drawer,soil}){
  const catalogue=new Map();
  let local=null,request=null,markers=false,far=false;
  async function init(){
@@ -42,8 +42,12 @@ export function createRooms({geometry,materials,schedule,go,drawer}){
   }
   for(const [i,buffer] of [near,distant].entries()){
    const cache=new Map();
-   for(const [key,x,y,z,a,,sx,sy,sz] of city.layout){
-    if(!cache.has(key))cache.set(key,geometry(key,buffer,i,city));
+   for(const [key,x,y,z,a,section,sx,sy,sz] of city.layout){
+    if(!cache.has(key)){
+     const g=geometry(key,buffer,i,city);
+     soil?.single(g,key,section,record.shell);
+     cache.set(key,g);
+    }
     const mesh=new T.Mesh(cache.get(key),materialList);
     mesh.position.set(x,y,z);mesh.rotation.z=a;mesh.scale.set(sx,sy,sz);
     mesh.name=key;mesh.castShadow=mesh.receiveShadow=true;levels[i].add(mesh);

@@ -11,12 +11,21 @@ from collections import Counter, defaultdict
 from itertools import combinations
 from math import ceil, cos, floor, sin
 from pathlib import Path
-import argparse, hashlib, json, os, shutil, subprocess, sys
+import argparse, hashlib, json, os, re, shutil, subprocess, sys
 import numpy as np
 
 from reservations import NO_MESH as LAND, BAYS
 KEEP=LAND|set(BAYS)|{'Leaf','Hatch','Casement','WallLamp','GuildBoard',
            'Medallion','ReedSign','Ivy','Creeper','Standard'}
+
+SOIL_MESSAGE = ('Merged static assemblies cannot recover their members’ local soil fields. '
+                'Use SOILING=0 for a clean assembly export or SOILING=1 with export.py '
+                'on the original unmerged atlas.')
+
+def require_local_frame(key,info):
+ # Older atlases used the same reserved Fixed name, without the marker.
+ if info.get('mergedStatic') or re.fullmatch(r'Fixed[0-9a-f]{16}',key):
+  raise ValueError(SOIL_MESSAGE+' Piece '+key)
 
 def cell(row,origin):
  return tuple(floor(round(q*70+b,4)/4096) for q,b in zip(row[1:3],origin))
@@ -104,13 +113,16 @@ def costs(rows,lib):
     result['triangles'+d]+=n//3;result['shapes'+d]+=ceil(n/60000)
  return result
 
-def run(out,origin,limit=800,span=10):
- out=Path(out).resolve();out.mkdir(parents=True,exist_ok=False)
- for p in ['atlas','survey','Review']:(out/p).mkdir()
+def run(out,origin,limit=800,span=10,*,painted_export=False):
  src=json.loads(Path('atlas/city.json').read_text());lib=src['pieces'];rows=src['layout']
- read=[np.memmap(f'atlas/city{i}.bin',mode='r',dtype='<f4').reshape(-1,8) for i in range(2)]
  groups=assemble(rows,lib,origin,limit,span)
  assert sorted(i for g in groups for i in g)==list(range(len(rows)))
+ if painted_export:
+  if any(len(g)>1 for g in groups):raise ValueError(SOIL_MESSAGE)
+  for row in rows:require_local_frame(row[0],lib[row[0]])
+ out=Path(out).resolve();out.mkdir(parents=True,exist_ok=False)
+ for p in ['atlas','survey','Review']:(out/p).mkdir()
+ read=[np.memmap(f'atlas/city{i}.bin',mode='r',dtype='<f4').reshape(-1,8) for i in range(2)]
  new=[];pieces={};variants={}
  streams=[(out/f'atlas/city{i}.bin').open('wb') for i in range(2)]
  def write(k,d,m,v):
@@ -133,7 +145,7 @@ def run(out,origin,limit=800,span=10):
   assert all(cell(rows[i],origin)==cell(record,origin) and rows[i][5]==row[5] for i in group)
   new.append(record)
   if k in pieces:continue
-  pieces[k]=piece={'0':[],'1':[],'hulls':[],'sockets':[]}
+  pieces[k]=piece={'0':[],'1':[],'hulls':[],'sockets':[],'mergedStatic':True}
   for d in range(2):
    per=defaultdict(list)
    for i in group:
@@ -179,7 +191,8 @@ if __name__=='__main__':
  cli.add_argument('--span',type=float,default=10,help='maximum per-axis origin span in metres')
  cli.add_argument('--export',action='store_true')
  args=cli.parse_args()
- run(args.output,args.anchor,args.limit,args.span)
+ run(args.output,args.anchor,args.limit,args.span,
+     painted_export=args.export and os.environ.get('SOILING')=='1')
  if args.export:
   env={**os.environ,'MESH_OUT':'Data/meshes/Argonia/Gideon'}
   subprocess.run([sys.executable,str(Path(__file__).with_name('export.py').resolve())],cwd=args.output,env=env,check=True)

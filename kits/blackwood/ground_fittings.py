@@ -5,10 +5,8 @@ the curb and -Y faces traffic. The stones bed below the datum and the
 bars span a recessed, dark invert. These are surface inlets on continuous
 paving, not holes through the terrain or entrances to another cell.
 """
-from functools import partial
-from math import pi, tau, cos, sin
-import numpy as np
-from footway import flag
+from functools import partial, wraps
+from math import pi, tau, cos, sin, ceil, hypot, exp
 from weathering import Loss, variant
 
 def _stock(kind,radius):
@@ -35,8 +33,71 @@ def _peen(f,x,y,z,r=.012,m='iron'):
         rings.append([(x+w*cos(i*pi/2),y+w*sin(i*pi/2),z+h) for i in range(4)])
     f.loft(m,rings)
 
-def _bed(f,w,d,material):
-    with f.at(z=.017):flag(f,material,w,d,track=.74,depth=.096)
+def _bed(f,a,b,stone,limit,*,round_plan=False):
+    """Broken bedding stones and packed joints. a,b measure the metal half spans.
+    The exposed edge dies below paving level even on the low side of a seat.
+    """
+    outline=[]
+    if round_plan:
+        n=16 if f.lod else 100
+        for j in range(n):
+            u,v=cos(tau*j/n),sin(tau*j/n)
+            outline.append((u,v))
+    else:
+        corners=[(-1,-1),(1,-1),(1,1),(-1,1)]
+        for (u,v),(x,y) in zip(corners,corners[1:]+corners[:1]):
+            n=3 if f.lod else ceil(hypot(a*(x-u),b*(y-v))/.018)
+            outline.extend((u+(x-u)*i/n,v+(y-v)*i/n) for i in range(n))
+    r=f.r
+    phase=r.random()*tau
+    # Spaced stone repairs and the approach of a silted wheel track depend
+    # only on the stock key. Do not vary an instanced mesh on placement.
+    fault=r.randint(5,8)
+    track=r.uniform(-.6,.6)*a
+    width=r.uniform(.019,.042)
+    shift=(r.random(),r.random())
+    bands=[]
+    for i,(u,v) in enumerate(outline):
+        x,y=u*a,v*b
+        def point(dist,h):
+            return (x+dist*u,y+dist*v,h)
+        # Keep even the splayed corners and their relief inside the original
+        # radial clearance. The buried skirt provides the required embedment.
+        space=(limit-.008-hypot(x,y))/hypot(u,v)
+        if f.lod:
+            bands.append(([point(-.012,.021),point(.025,.021),
+                           point(.044,.008),point(.044,-.069)],(stone,stone,'worn')))
+            continue
+        t=i*tau/len(outline)
+        wash=max(0,cos(t*9+phase+.49*sin(17*t)))**5
+        # Narrow mortar beds interrupt the lip. Recess the shared end of
+        # each pair of stones and carry the same break through the shoulder.
+        seam=(i+int(phase*5))%max(1,round(len(outline)/fault))
+        crack=1 if seam==0 else .25 if seam==1 else 0
+        rough=r.uniform(-1,1)
+        sink=.003*cos(4*t+phase)+.0013*rough-.008*crack-.003*wash
+        chip=.009*crack+.004*wash
+        rim=max(.014,.030+.003*sin(15*t+phase)+.003*rough-chip)
+        joint=rim+.004+.002*wash+.003*crack
+        # The approach is from -Y. The joint widens on the wheel track,
+        # with short, interrupted fans of grit away from the dipped edge.
+        trail=max(0,-v)*exp(-((x-track)/width)**2)
+        toe=min(space,joint+.017+.012*wash+.006*rough+trail*.064)
+        dirt='wet' if wash>.31 else 'earth'
+        face='basalt' if seam==0 else ('worn' if wash>.34 else stone)
+        bands.append(([
+            point(-.010,.017),point(.003,.020+.46*sink),
+            point(.008,.024+.69*sink),point(rim-.004,.023+sink),
+            point(rim,.016+.47*sink),point(joint,.011+.2*sink),
+            point(joint+.003,.013+.24*sink),
+            point(joint+.63*(toe-joint),.007+.003*rough),
+            point(toe,-.008),point(toe,-.069)],
+            ('basalt','worn',face,face,'basalt',dirt,'worn' if trail<.23 else 'basalt',dirt,'earth')))
+    for j,(p,finishes) in enumerate(bands):
+        q=bands[j-1][0]
+        for k,m in enumerate(finishes):
+            pts=[q[k],q[k+1],p[k+1],p[k]]
+            f.face(m,pts,shift,uv=[pt[:2] for pt in pts] if k<len(finishes)-1 else None)
 
 def _frame(f,w,d,m):
     # Rebated socket and the two through rails. Drop the end bars between
@@ -49,12 +110,21 @@ def _frame(f,w,d,m):
             _peen(f,t*(w-.049)/2,s*(d-.036)/2,.029,.013,
                   'bronze' if m=='iron' else 'iron')
 
+def _settled(build):
+    # Common fitting datum. The lower ironwork still clears the uncut
+    # paving by about 9 mm at the bottom of the grate openings.
+    @wraps(build)
+    def place(f,**options):
+        with f.at(z=-.010):build(f,**options)
+    return place
+
+@_settled
 def slot(f,*,quay=False):
     # The broad quay variant catches straw on two runs of sloped teeth.
     # The street grate has narrow parallel slots and a repaired end cramp.
     w,d=(.734,.367) if quay else (.712,.303)
-    _bed(f,w,d,'basalt' if quay else 'patina')
     a,b=w-.086,d-.081
+    _bed(f,a/2,b/2,'basalt' if quay else 'patina',KIT['QuayScupper' if quay else 'DrainSlot']['radius'])
     _frame(f,a,b,'iron')
     n=10 if quay else 13
     span=a-.071
@@ -74,9 +144,10 @@ def slot(f,*,quay=False):
             f.box('iron',x,y,.014,.041,.064,.038,.005)
             _peen(f,x,y,.032,.01)
 
+@_settled
 def grid(f):
     # Removable inlaid lattice. One direction of flat bar laps the other.
-    _bed(f,.487,.486,'freestone')
+    _bed(f,.201,.201,'patina',KIT['CoverGrid']['radius'])
     _frame(f,.402,.402,'bronze')
     for i in range(-3,4):
         x=i*.045
@@ -88,10 +159,11 @@ def grid(f):
 def _pan(f,rad,stone):
     # A splayed stone shoulder beds the cast-iron rebate. The dark
     # backing sits below all the openwork, clear of the parent paving.
-    f.turn(stone,0,0,[(-.077,rad),(.004,rad),(.017,rad-.017)],20)
+    _bed(f,rad-.042,rad-.042,stone,rad+.015,round_plan=True)
     f.turn('iron',0,0,[(.006,rad-.042),(.027,rad-.047),(.028,rad-.074),(.015,rad-.077)],24)
     f.turn('shadow',0,0,[(.011,rad-.072),(.019,rad-.072)],24)
 
+@_settled
 def shell(f):
     # A fluted scallop grate. Each rib starts in the transverse hinge
     # and ends on the cast ring, following a fan instead of a cartwheel.
@@ -107,11 +179,12 @@ def shell(f):
     for a in (0,pi/2,pi):
         _peen(f,.245*cos(a),.245*sin(a),.028,.013,'bronze')
 
+@_settled
 def round_cover(f):
     # A fitted inspection plate. Closed sectors between the radial ribs
     # distinguish the cover from an open drain. The two lifting eyes are
     # cast slots under a bar, not projecting handles.
-    _pan(f,.315,'freestone')
+    _pan(f,.315,'patina')
     f.turn('iron',0,0,[(.013,.229),(.025,.227)],22)
     for i in range(8):
         with f.at(a=tau*i/8):

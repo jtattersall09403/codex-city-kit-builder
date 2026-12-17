@@ -14,7 +14,12 @@ template<typename T> vector<T> readArray(istream& in,size_t count){
 }
 unsigned num(istream &in){return readArray<unsigned>(in,1)[0];}
 int main(int argc,char** argv){
- if(argc!=3||string(argv[2])!="--finish-v1")return 1;
+ if(argc!=3)return 1;
+ // v2 adds three linear bytes per vertex immediately before the index buffer.
+ // v1 retains the original packed layout and shader flags.
+ const bool painted=string(argv[2])=="--finish-v2";
+ if(!painted&&string(argv[2])!="--finish-v1")return 1;
+ vector<vector<uint8_t>> rgb;
  vector<pair<float,float>> finishes;
  NifFile f;
  f.Create(NiVersion::getSSE());
@@ -33,6 +38,7 @@ int main(int argc,char** argv){
   auto pos=readArray<Vector3>(cin,nv);
   auto uv=readArray<Vector2>(cin,nv);
   auto normal=readArray<Vector3>(cin,nv);
+  if(painted)rgb.push_back(readArray<uint8_t>(cin,3*nv));
   auto faces=readArray<Triangle>(cin,nt);
   auto* s=f.CreateShapeFromData(mat+to_string(g),&pos,&faces,&uv,&normal);
   if(!s)return 4;
@@ -45,6 +51,15 @@ int main(int argc,char** argv){
   shader->bslspShaderType=0;
   shader->shaderFlags1=0x80000301;
   shader->shaderFlags2=0x8001;
+  if(painted){
+   vector<Color4> colors;
+   colors.reserve(nv);
+   const auto& bytes=rgb.back();
+   for(size_t i=0;i<bytes.size();i+=3)
+    colors.emplace_back(bytes[i]/255.f,bytes[i+1]/255.f,bytes[i+2]/255.f,1.f);
+   f.SetColorsForShape(s,colors);
+   shader->SetVertexColors(true);
+  }
   shader->SetGlossiness(response[0]);
   shader->SetSpecularStrength(response[1]);
   if(mat=="bronze")shader->SetSpecularColor(Vector3(1.0f,0.714f,0.394f));
@@ -85,6 +100,18 @@ int main(int argc,char** argv){
   auto expected=finishes.at(idx++);
   if(!response || response->GetGlossiness()!=expected.first ||
      response->GetSpecularStrength()!=expected.second)return 12;
+  if(s->HasVertexColors()!=painted||response->HasVertexColors()!=painted||
+     response->HasVertexAlpha())return 13;
+  if(painted){
+   const auto& bytes=rgb.at(idx-1);
+   auto* mesh=dynamic_cast<BSTriShape*>(s);
+   if(!mesh||mesh->vertData.size()*3!=bytes.size())return 14;
+   size_t j=0;
+   for(const auto& v:mesh->vertData){
+    for(int k=0;k<3;k++)if(v.colorData[k]!=bytes[j++])return 15;
+    if(v.colorData[3]!=255)return 16;
+   }
+  }
   vector<Triangle> r;s->GetTriangles(r);tris-=r.size();
   if(!s->HasNormals()||!s->HasTangents())return 9;
  }

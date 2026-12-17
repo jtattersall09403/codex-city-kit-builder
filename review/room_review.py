@@ -46,15 +46,23 @@ def sha(file):
 def surface(name):
     return dependencies.surface_input(name,None,{},Path('materials'))
 
-def look(directory,room,clay,raw,renderer=None):
+def look(directory,room,clay,raw,renderer=None,*,force=None):
     # This function also runs in Blender. Keep image processing imports local.
     key=[renderer or dependencies.hashit(dependencies.render_bytes(provenance.script_path(SRC,'roomview.py'))),room['operator'],clay,raw]
     if not raw:key.append(sha(provenance.script_path(SRC,'film.py')))
     if not clay:
         common,profiles=dependencies.finish_inputs(provenance.script_path(SRC,'finish.py'),stable=True)
         key.append(common)
-        for name in sorted(load(directory/'atlas/city.json')['surfaces']):
+        city=load(directory/'atlas/city.json')
+        for name in sorted(city['surfaces']):
             key.append((name,profiles.get(name),surface(name)))
+        # Legacy captures lack selected groups. Limit their fallback to this
+        # room and its used stock, preserving the previous clean signature.
+        if force is None:force=os.getenv('SOIL_FORCE','').strip()
+        if force!='clean':
+            recipe=dependencies.Soil(SRC)
+            coats=[recipe.placement(r,city['pieces'][r[0]],room['shell'],force)[0] for r in city.get('layout',())]
+            if any(coats):key.append(sorted(c for c in coats if c))
     return dependencies.key(key)
 
 def revision(directory):
@@ -124,14 +132,15 @@ def classify(record,room,pose,geometry,looks):
         if field in log and log[field]!=room[field]:return 'stale','Room lighting changed'
     if not (log.get('revision') and entry.get('pose') and entry.get('sha256') and log.get('look') and 'lights' in log and 'exposure' in log):
         return 'unverified','Original pose, checksum or lighting and material inputs incomplete'
-    mode=(log['clay'],log['raw'])
-    if mode not in looks:looks[mode]=look(ROOMS/room['shell'],room,*mode)
+    force=(log.get('soil') or {}).get('force') or ''
+    mode=(log['clay'],log['raw'],force)
+    if mode not in looks:looks[mode]=look(ROOMS/room['shell'],room,*mode[:2],force=force)
     if log['look']!=looks[mode]:
         script=dependencies.hashit(dependencies.render_bytes(provenance.script_path(SRC,'roomview.py')))
         old=provenance.prior_renderer(script,dict(inspection=log.get('graze',{}).get(record['camera'],{})))
         if not old:return 'stale','Materials or renderer changed'
         key=(*mode,old)
-        if key not in looks:looks[key]=look(ROOMS/room['shell'],room,*mode,renderer=old)
+        if key not in looks:looks[key]=look(ROOMS/room['shell'],room,*mode[:2],renderer=old,force=force)
         if log['look']!=looks[key]:return 'stale','Materials or renderer changed'
     return 'captured','Room, camera, lighting, materials and image match'
 
@@ -151,6 +160,7 @@ def shorten(record,room,pose,geometry,looks):
     log=record['log']
     settings=dict(spp=log['spp'],resolution=log['width'],textureLimit=log.get('textureLimit'),clay=log.get('clay',False),
                   graze=log.get('graze',{}).get(record['camera'],{}).get('side'),raw=log.get('raw'))
+    if log.get('soil'):settings['soil']=log['soil']
     retained=status=='captured' and log.get('revision')!=room['revision']
     return dict(status=status,retained=retained,reason=reason,label=record['label'],captureTime=record['time'],settings=settings,
                 image=record['image'],preview=record['preview'],revision=log.get('revision'))

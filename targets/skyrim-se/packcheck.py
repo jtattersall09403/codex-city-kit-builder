@@ -45,6 +45,8 @@ class Site:
 # This is the specific unskinned SSE BSTriShape layout written by writer.cpp.
 VERTEX=np.dtype([('xyz','<f4',3),('bx','<f4'),('uv','<f2',2),('normal','u1',3),('by','u1'),('tangent','u1',3),('bz','u1')])
 
+PAINTED=np.dtype(VERTEX.descr+[('rgba','u1',4)])
+
 @lru_cache(maxsize=40)
 def decode(path):
  raw=path.read_bytes();n=Nif(raw);reader=_Reader(n)
@@ -55,11 +57,13 @@ def decode(path):
   assert np.array_equal(reader.av_object(i)[0],np.eye(4))
   if not i:continue
   o=n.offsets[i];desc,nt,nv,size=struct.unpack_from('<QHHI',raw,o+100)
-  assert kind=='BSTriShape' and n.u32(o+4)==0 and desc==0x1b00000650407
-  assert nt and nv and size==nv*VERTEX.itemsize+nt*6
+  painted=desc==0x3b00007650408
+  dtype=PAINTED if painted else VERTEX
+  assert kind=='BSTriShape' and n.u32(o+4)==0 and (painted or desc==0x1b00000650407)
+  assert nt and nv and size==nv*dtype.itemsize+nt*6
   shader=n.i32(o+92);tex=n.i32(n.offsets[shader]+40)
   assert n.types[shader]=='BSLightingShaderProperty' and n.types[tex]=='BSShaderTextureSet'
-  assert struct.unpack_from('<II',raw,n.offsets[shader]+16)==(0x80000301,0x8001)
+  assert struct.unpack_from('<II',raw,n.offsets[shader]+16)==(0x80000301,0x8021 if painted else 0x8001)
   name=n.strings[n.i32(o)]
   assert name.endswith(str(shape))
   mat=name[:-len(str(shape))];shape+=1
@@ -68,8 +72,9 @@ def decode(path):
    length=n.u32(offset);offset+=4
    assert raw[offset:offset+length]==('textures\\Argonia\\Gideon\\'+mat+suffix).encode()
    offset+=length
-  v=np.frombuffer(raw,VERTEX,nv,o+116)
-  index=np.frombuffer(raw,'<u2',nt*3,o+116+nv*VERTEX.itemsize)
+  v=np.frombuffer(raw,dtype,nv,o+116)
+  if painted:assert np.all(v['rgba'][:,3]==255)
+  index=np.frombuffer(raw,'<u2',nt*3,o+116+nv*dtype.itemsize)
   assert np.isfinite(v['bx']).all() and np.isfinite(v['uv']).all()
   parts[mat].append(v[index])
  c=collision(raw)

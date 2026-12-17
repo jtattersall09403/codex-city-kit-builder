@@ -144,26 +144,8 @@ def shrine(f,*,broken=False):
  f.turn('ivory',0,0,[(.387,.54),(.495,.54),(.544,.501),(.562,.511),(.622,.403),(.717,.406)],16)
  f.hit(0,0,.076,1.084,1.084,1.265)
  if broken:
-  # Split through the shaft itself, leaving the lower bed unbroken.
-  from math import tau as circle
-  n=18 if f.lod else 76
-  shell=[]
-  for t in [0,.17,.36,.53,.71,.86,.945,.98,1]:
-   row=[]
-   for i in range(n):
-    a=i*circle/n
-    plane=1.372+.146*sin(a+.62)+.049*sin(4*a+1.1)+.034*sin(9*a)+.019*cos(21*a)+.008*sin(35*a)
-    r=.41-.049*t-t**9*(.014+.014*cos(5*a)+.01*sin(11*a))-.023*t**37
-    row.append((r*cos(a),r*sin(a),.698+(plane-.698)*t))
-   shell.append(row)
-  f.loft('ivory',shell,cap=False)
-  f.face('ivory',shell[0][::-1])
-  last=shell[-1]
-  for t in [.927,.815,.66,.52,.41,.292,.195,.083]:
-   inner=[(x*t,y*t,1.343+(z-1.343)*t+.014*sin(x*36*t+y*19*t)+.012*cos(y*43*t-x*37*t)) for x,y,z in shell[-1]]
-   for i in range(n):f.face('patina',[last[i-1],last[i],inner[i],inner[i-1]])
-   last=inner
-  for i in range(n):f.face('patina',[last[i-1],last[i],(0,0,1.355)])
+  from fracture import drum
+  drum(f,'ivory','patina',.698,.41,1.364,.365)
   f.hit(0,0,1.018,.704,.704,.694)
   return
  f.turn('ivory',0,0,[(.697,.41),(.826,.388),(2.731,.3),(2.808,.321),(2.972,.495),(3.026,.491),(3.119,.445),(3.222,.617),(3.26,.592)],16)

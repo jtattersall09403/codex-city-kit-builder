@@ -13,23 +13,26 @@ import numpy as np
 from mathutils import Vector
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
+import soil_render
 
 def obj(scene,key,data):
  o=b.data.objects.new(key,data)
  scene.collection.objects.link(o)
  return o
 
-def material(key,store):
+def material(key,store,*,soiled=False):
  import finish
- mat=finish.material(b,key)
+ mat=finish.material(b,key,soiled=soiled)
  nt=mat.node_tree
  if key=='quarry' and store:
   bs=nt.nodes['Principled BSDF']
   diffuse=bs.inputs['Base Color'].links[0].from_socket
+  # The window carries a separate light source. Soil affects diffuse only.
+  if soiled:diffuse=nt.nodes['Soil absorption'].inputs[1].links[0].from_socket
   nt.links.new(diffuse,bs.inputs['Emission Color']);bs.inputs['Emission Strength'].default_value=5
  return mat
 
-def scene_for(directory,room,args):
+def scene_for(directory,room,args,*,settings=None):
  b.ops.wm.read_factory_settings(use_empty=True)
  scene=b.context.scene
  scene.render.engine='CYCLES';scene.cycles.samples=args.spp;scene.cycles.seed=14
@@ -41,19 +44,21 @@ def scene_for(directory,room,args):
  scene.view_settings.exposure=room['exposure']
  scene.world=b.data.worlds.new('Interior');scene.world.color=(.002,.002,.003)
  atlas=directory/'atlas';city=json.loads((atlas/'city.json').read_text())
+ coats=soil_render.Coats(city,room=room['shell'],clay=args.clay)
+ if settings is not None:settings.update(coats.settings())
+ store=room['operator'] in ('shopfloor','homestead','smithy','gaol')
  if args.clay:
   clay=b.data.materials.new('Untextured clay');clay.use_nodes=True
   shader=clay.node_tree.nodes['Principled BSDF']
   shader.inputs['Base Color'].default_value=(.47,.47,.47,1)
   shader.inputs['Roughness'].default_value=.76
   mats=dict.fromkeys(city['surfaces'],clay)
- else:mats={m:material(m,room['operator'] in ('shopfloor','homestead','smithy','gaol')) for m in city['surfaces']}
+ else:mats={m:material(m,store) for m in city['surfaces']}
  src=np.memmap(atlas/'city0.bin',mode='r',dtype='<f4').reshape(-1,8)
- meshes={}
  for k,info in city['pieces'].items():
   groups=info['0'];v=np.concatenate([src[i//32:i//32+n] for _,i,n in groups])
   ids=np.arange(len(v),dtype='i')
-  mesh=meshes[k]=b.data.meshes.new(k)
+  mesh=b.data.meshes.new(k)
   mesh.vertices.add(len(v));mesh.vertices.foreach_set('co',v[:,:3].copy().ravel())
   mesh.loops.add(len(v));mesh.loops.foreach_set('vertex_index',ids)
   mesh.polygons.add(len(v)//3);mesh.polygons.foreach_set('loop_start',ids[::3].copy())
@@ -62,8 +67,9 @@ def scene_for(directory,room,args):
   mesh.polygons.foreach_set('material_index',np.repeat(np.arange(len(groups),dtype='i'),[n//3 for _,_,n in groups]))
   mesh.update();mesh.polygons.foreach_set('use_smooth',np.ones(len(v)//3,dtype=bool))
   mesh.normals_split_custom_set(v[:,3:6].copy())
+  coats.attach(k,mesh,v,groups,lambda m:material(m,store,soiled=True))
  for k,x,y,z,a,g,u,v,w in city['layout']:
-  o=obj(scene,k,meshes[k]);o.location=(x,y,z);o.rotation_euler.z=a;o.scale=(u,v,w)
+  o=obj(scene,k,coats.mesh(k,g));o.location=(x,y,z);o.rotation_euler.z=a;o.scale=(u,v,w)
  for light in room['lights']:
   area='direction' in light
   lamp=b.data.lights.new('Window' if area else 'Lamp','AREA' if area else 'POINT')
@@ -136,7 +142,8 @@ def run(args):
   local=provenance.Scene(directory/'atlas',inputs,room)
   # END RECEIPT
   signature=look(directory,room,args.clay,args.raw)
-  scene=scene_for(directory,room,args);cam=scene.camera
+  soil_settings={}
+  scene=scene_for(directory,room,args,settings=soil_settings);cam=scene.camera
   inspection={};captures={}
   folder.mkdir(parents=True)
   for k in cameras:
@@ -153,7 +160,7 @@ def run(args):
      frozen=anchor['graze'][k]
     inspection[k]=graze(scene,args.graze,eye,aim,frozen)
    # BEGIN RECEIPT
-   settings=dict(level=0,grey=args.clay,raw=args.raw,graze=args.graze,aspect=args.res/(args.res*3//4))
+   settings=dict(level=0,grey=args.clay,raw=args.raw,graze=args.graze,aspect=args.res/(args.res*3//4),**soil_settings)
    if args.graze:settings['inspection']=inspection[k]
    receipt=local.receipt(room['views'][k],settings)
    # END RECEIPT
@@ -167,7 +174,7 @@ def run(args):
    # END RECEIPT
   log=dict(room=room['name'],revision=room['revision'],views=cameras,blender=b.app.version_string,
            spp=args.spp,width=args.res,raw=args.raw,textureLimit=args.maps,exposure=room['exposure'],
-           clay=args.clay,look=signature,graze=inspection,captures=captures,lights=room['lights'])
+           clay=args.clay,look=signature,graze=inspection,captures=captures,lights=room['lights'],**soil_settings)
   (folder/'pass.json').write_text(json.dumps(log,indent=1))
   print(room['shell'],cameras,'->',folder,flush=True)
 

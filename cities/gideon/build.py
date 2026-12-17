@@ -45,6 +45,11 @@ def bake():
  if missing:raise ValueError('undefined parts '+str(missing))
  meta=json.load(open('materials/index.json'))
  if 'Land' not in lib:meta.pop('silt',None)
+ options=Path('plans/finishes.json')
+ finishes=json.loads(options.read_bytes()) if options.exists() and 'Land' in lib else {}
+ if finishes:
+  import finish_choice
+  finishes=finish_choice.validate(finishes,lib,meta)
  index={};rows=[];root=Path('atlas');reduction={}
  for level in [0,1]:
   with open(root/f'city{level}.bin','wb') as stream:
@@ -52,6 +57,9 @@ def bake():
     f=Fabric(k,level);fn(f)
     fit_defences(k,f)
     out=f.pack(meta)
+    if finishes:
+     import finish_choice
+     out=finish_choice.apply(k,out,finishes)
     if f.reduction:reduction[k]=f.reduction
     groups=[]
     for m,data in out.items():
@@ -64,6 +72,12 @@ def bake():
      index[k].update(hulls=f.hulls,sockets=f.sockets)
      rows.append([k,n,len(groups),len(f.hulls),sum(1 for p in scene if p[0]==k)])
     else:rows[list(lib).index(k)].append(n)
+ if 'Land' in lib and 'DrainSlot' in lib:
+  import ground_dress
+  from collections import Counter
+  ground_dress.place(scene,index,root/'city0.bin')
+  counts=Counter(r[0] for r in scene)
+  for row in rows:row[4]=counts[row[0]]
  Path("survey/burial.json").write_text(json.dumps(reduction,indent=1))
  with open('inventory.csv','w') as w:
   t=csv.writer(w);t.writerow(['key','near','materials','proxies','count','far']);t.writerows(rows)

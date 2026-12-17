@@ -247,14 +247,14 @@ def publish(spec,folder):
      groups.append([m,stream.tell(),len(data)]);stream.write(data.tobytes())
  manifest=dict(pieces=index,layout=rows,surfaces=meta)
  (out/'city.json').write_text(json.dumps(manifest,separators=(',',':')))
- print(len(rows),'placements',len(index),'parts',len(extras),'fitted roofs')
+ print(len(rows),'placements',len(index),'parts',len(extras),'built from source')
 def variants(rows,entries):
  import roofing
- dormers={}
- roofing.register_dormers(dormers,40)
- castle.register_parts(dormers)
- ground_fittings.register(dormers)
- dormers.update(watchwalk.wear_options())
+ builders={}
+ roofing.register_dormers(builders,40)
+ castle.register_parts(builders)
+ ground_fittings.register(builders)
+ builders.update(watchwalk.wear_options())
 
  extras={}
  for key in dict.fromkeys(r[0] for r in rows):
@@ -263,7 +263,7 @@ def variants(rows,entries):
    extras[key]=watchwalk.fitted(key);continue
   if key.startswith('MarchJoint'):extras[key]=promenade.fitting(key);continue
   if key.startswith('Soaker'):extras[key]=roofing.fitted(key);continue
-  if key in dormers:extras[key]=dormers[key];continue
+  if key in builders:extras[key]=builders[key];continue
   if key in twyllbek.variants:extras[key]=twyllbek.variants[key];continue
   if key in reedcourt.variants:extras[key]=reedcourt.variants[key];continue
   if key in backing.variants:extras[key]=backing.variants[key];continue
