@@ -53,6 +53,41 @@ def plume(f,x,y,z,w,h,m='bronze'):
    return (x+w*(j*.199*t**1.54+i*.058*sin(pi*t)),y-.029*(1-abs(i)),z+h*(1-.139*abs(j))*t)
   for a,b in zip([.015,.33,.66],[.33,.66,.986]):
    for i in [-1,0]:f.face(m,[pt(a,i),pt(a,i+1),pt(b,i+1),pt(b,i)])
+def links(f,x,material='iron'):
+ """Captive ring links two eyes perpendicular to the blade. z in board space."""
+ # Lower loop is tenoned through the metal binding at z = .375.
+ # Upper loop is under a wrapped collar, clear of the tapered shaft.
+ low,high=.403,.536
+ # 31 mm eye radius, 10 mm wire radius. The connecting hoop has 11 mm wire.
+ # The inner seat on each eye lies 21 mm from its centre.
+ r=(high-low)/2+.031-.010-.011
+ if f.lod:
+  # A shared sweep has no doubled end caps at segment joins.
+  with f.at(x,0,.4695):
+   band=[]
+   for t in np.arange(13)*tau/12:
+    band.append([((.113+.013*cos(a))*cos(t),-.013*sin(a),(.113+.013*cos(a))*sin(t)) for a in np.arange(4)*tau/4])
+   f.loft(material,band,cap=False)
+  return
+ hoop(f,x,0,(low+high)*.5,r,.022,material)
+ for z in [low,high]:
+  hoop(f,x,0,z,.031,.020,material,pi/2)
+ if not f.lod:
+  f.box(material,x,0,.369,.046,.074,.038,.004)
+  f.box('iron',x,0,.577,.042,.056,.025,.004)
+  with f.at(x,0,.604,axes=np.array([[0,0,1],[1,0,0],[0,1,0]])):
+   f.turn('iron',0,0,[(-.024,.042),(-.020,.047),(-.013,.046),(.017,.046),(.023,.042)],10)
+
+def swaged_bar(f):
+ """Taper a forged square bar with unequal arrises, rolled at the socket."""
+ rings=[]
+ for z in ([.016,.105,.755,1.128] if f.lod else np.linspace(.016,1.128,40)):
+  w=.0355-.0094*z+.009*math.exp(-z*22)
+  a=w*.71
+  profile=[(-a,-w),(a,-w),(w,-a),(w,a),(a,w),(-a,w),(-w,a),(-w,-a)]
+  rings.append([(x+.00128*sin(z*63+i*1.52)+.00071*cos(z*24-i),y+.00112*sin(z*85-i*2)+.00113*cos(z*15+i*.8),z)for i,(x,y)in enumerate(profile)])
+ f.loft('iron',rings)
+
 def blade_arm(f):
  """Short, through-bolted socket for a projecting board. Wall face is Y=0.
  Keep all four bolts on one structural band, with the root keyed into it.
@@ -82,7 +117,7 @@ def blade_arm(f):
  # Hold the board rings at their original stations.
  axes=np.array([[1,0,0],[0,0,-1],[0,1,0]])
  with f.at(axes=axes):
-  f.turn('iron',0,0,[(.015,.049),(.033,.05),(.051,.046),(.091,.039),(.21,.036),(.76,.031),(1.074,.028),(1.127,.029)],12)
+  swaged_bar(f)
   f.turn('bronze',0,0,[(1.074,.029),(1.079,.046),(1.09,.048),(1.102,.044),(1.137,.044),(1.146,.05),(1.157,.047),(1.166,.031),(1.182,.012)],12)
   if not f.lod:
    f.turn('bronze',0,0,[(.063,.042),(.067,.046),(.084,.045),(.091,.041)],12)
@@ -94,7 +129,7 @@ def blade_arm(f):
 def sign(f):
  blade_arm(f)
  with f.at(0,-.692,-.604,pi/2):
-  for x in (-.258,.258):hoop(f,x,0,.494,.111,.024)
+  for x in (-.258,.258):links(f,x)
   shape=[(-.397,-.167),(0,-.498),(.397,-.167),(.397,.242),(.248,.388),(-.248,.388),(-.397,.242)]
   from heraldry import panel
   panel(f,shape,'madder','bronze')

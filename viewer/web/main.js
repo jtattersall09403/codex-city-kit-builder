@@ -10,7 +10,7 @@ $('gallery').hidden=!available.gallery;
 $('routes').hidden=!available.paths;
 $('review').hidden=!available.studies.length&&!available.register;
 if(!available.studies.length)$('review').textContent='Register';
-const scenes={South:'The southern approach',West:'The estuary',North:'Beyond Giovesse',East:'East road',Plan:'City plan',Map:'600 m survey',StudyCity:'South gate',Street:'Blackwood Way',Court:'Governor’s court',Port:'Western docks',WatchwalkStudy:'Harbour · upper arcade',WatchwalkWalk:'Harbour · on the wall',WatchwalkEstuary:'Harbour · from the water',WatchwalkRoof:'Harbour · hip and eaves',WatchwalkOrders:'Harbour · carved capitals',WatchwalkTurn:'Harbour · tower stair',Waterline:'Quayside',Saxhleel:'Saxhleel quarter',Giovesse:'Castle Giovesse',Watch:'Gideon South Watch',Arena:'Arena',Twyllbek:'Twyllbek gardens',Lanes:'Pilgrim Lane',Hut1:'Giovesse · path house',Hut2:'Giovesse · porch house',Hut3:'Giovesse · long house',Lodge4:'Reed lodge',Reed4:'Reed threshold',Turn:'Backwater boardwalk',Track:'Walk the quay',Landing3:'Pier 3 · ascension',Lower3:'Pier 3 · descent',Coaster:'Soulrest coaster',Cabin:'Stern entrance',Board:'Boarding plank',Bow:'Carved stem',Fleet:'Harbour',Quay:'Along the quay',Shop:'Trading lane',Customs:'Customs office',Hoist:'Harbour crane',GaolHatch:'Giovesse · hatch',TwinStudy:'Visiting houseboat',Mooring1:'Backwater landing',Slip1:'Boardwalk steps',Steps:'Cloister lane',Heights:'The upper terraces',Terraces:'Waterfront elevation',Rise:'Lower flight',Climb:'Upper flight',Arc:'Corner gallery',Font:'The public basin',Chapel:'Dibellaseum',CloisterWalk:'Cloister walk',Lily:'Lily hangings',Newel:'Corner post',Finial:'Crown and rail',Lip:'Cove and lip',Joint:'Housed rail',Linen:'Linen Row',Herbs:'Herbalists Row',RowSky:'Party walls',InnerQuay:'Inner quay',CastleBank:'Castle bank',MarketTurn:'Market passage',StreetEdge:'Scriptorium',Boot:'Rain channel',RiseMerge:'Upper junction'};
+const scenes={South:'The southern approach',West:'The estuary',North:'Beyond Giovesse',East:'East road',Plan:'City plan',Map:'600 m survey',StudyCity:'South gate',Street:'Blackwood Way',Court:'Governor’s court',Port:'Western docks',WatchwalkStudy:'Harbour · upper arcade',WatchwalkWalk:'Harbour · on the wall',WatchwalkEstuary:'Harbour · from the water',WatchwalkRoof:'Harbour · hip and eaves',WatchwalkOrders:'Harbour · carved capitals',WatchwalkTurn:'Harbour · tower stair',Waterline:'Quayside',Saxhleel:'Saxhleel quarter',Giovesse:'Castle Giovesse',Watch:'Gideon South Watch',Arena:'Arena',Twyllbek:'Twyllbek gardens',Lanes:'Pilgrim Lane',Hut1:'Giovesse · path house',Hut2:'Giovesse · porch house',Hut3:'Giovesse · long house',Lodge4:'Reed lodge',Reed4:'Reed threshold',Turn:'Backwater boardwalk',Track:'Walk the quay',Landing3:'Pier 3 · ascension',Lower3:'Pier 3 · descent',Coaster:'Soulrest coaster',Cabin:'Stern entrance',Board:'Boarding plank',Bow:'Carved stem',Fleet:'Harbour',Quay:'Along the quay',Shop:'Trading lane',CompanyStreet:'Toll Lane · factor’s house',BadgeSail:'Topal Bay Company · painted cog',ReverseBlade:'Topal Bay Company · reverse',BadgeCup:'Bathhouse · fish and cup',WaterTablet:'Water gate · reed carving',WaterClose:'Water gate · stone relief',Customs:'Customs office',Hoist:'Harbour crane',GaolHatch:'Giovesse · hatch',TwinStudy:'Visiting houseboat',Mooring1:'Backwater landing',Slip1:'Boardwalk steps',Steps:'Cloister lane',Heights:'The upper terraces',Terraces:'Waterfront elevation',Rise:'Lower flight',Climb:'Upper flight',Arc:'Corner gallery',Font:'The public basin',Chapel:'Dibellaseum',CloisterWalk:'Cloister walk',Lily:'Lily hangings',Newel:'Corner post',Finial:'Crown and rail',Lip:'Cove and lip',Joint:'Housed rail',Linen:'Linen Row',Herbs:'Herbalists Row',RowSky:'Party walls',InnerQuay:'Inner quay',CastleBank:'Castle bank',MarketTurn:'Market passage',StreetEdge:'Scriptorium',Boot:'Rain channel',RiseMerge:'Upper junction'};
 function cityDestinations(){
  dest.replaceChildren();
  for(const [k,v] of Object.entries(scenes))dest.add(new Option(v,k));
@@ -20,7 +20,7 @@ const scene=new T.Scene(),district=new T.Group(),solo=new T.Group();
 scene.add(district,solo);
 const camera=new T.PerspectiveCamera(42,innerWidth/innerHeight,.08,1600);camera.up.set(0,0,1);
 const controls=new OrbitControls(camera,canvas);controls.maxDistance=860;controls.minDistance=.25;controls.screenSpacePanning=true;controls.maxPolarAngle=Math.PI*.993;controls.zoomToCursor=true;
-const sun=new T.DirectionalLight(0xffe3bd,2.03),fill=new T.HemisphereLight(0xe2eeff,0x997b61,.86);
+const sun=new T.DirectionalLight(0xffe3bd,2.03),fill=new T.HemisphereLight(0xe2eeff,0x997b61,1.09);
 fill.position.set(0,0,1);scene.add(sun,fill,sun.target);sun.castShadow=true;
 const cloud=0x9cabb4;scene.background=new T.Color(cloud);scene.fog=new T.FogExp2(cloud,.00154);
 let renderer,textures,views={},model,materials={},neutral=false,display='scene',selected='Throat',queued=false,showing='',busy=true;
@@ -136,7 +136,7 @@ function move(d){let n=dest.length;go(dest.options[(dest.selectedIndex+d+n)%n].v
 dest.onchange=()=>go(dest.value);$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 $('reset').onclick=()=>display==='kit'?piece(selected):go(dest.value);
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
-$('light').onclick=()=>{neutral=!neutral;rooms.update(neutral);sun.intensity=neutral?1.07:2.03;fill.intensity=neutral?2.22:.86;scene.fog=neutral?null:new T.FogExp2(cloud,.00154);$('light').textContent=neutral?'Neutral':'Light';$('light').classList.toggle('active',neutral);schedule()};
+$('light').onclick=()=>{neutral=!neutral;rooms.update(neutral);sun.intensity=neutral?1.07:2.03;fill.intensity=neutral?2.22:1.09;scene.fog=neutral?null:new T.FogExp2(cloud,.00154);$('light').textContent=neutral?'Neutral':'Light';$('light').classList.toggle('active',neutral);schedule()};
 $('help').onclick=()=>{let t=$('key');t.hidden=!t.hidden;t.innerHTML='<small>Navigation</small><p>Drag to orbit. Right-drag or use two fingers to pan. Scroll or pinch to zoom. Double-click a surface to centre it.</p><p>Move with W A S D. Rise with E and descend with Q. Hold Shift for speed. Reset restores this view.</p><p>Light toggles neutral inspection. Kit isolates individual meshes. Rooms opens local interiors. Choose another camera below or return to the city. Studies opens the reference comparison.</p><details><summary>Surface maps</summary><p id="usage"></p><p>Loaded width / source width. Move closer for finer detail. Open a map at its original size.</p><div id="surfaces"></div></details><span id="credits">Sky · Kloofendal 48d, Poly Haven · CC0</span>';updateStatus()};
 function exists(k){return Boolean(model?.pieces[k]?.[0]?.length)}
 async function piece(k){
@@ -273,6 +273,7 @@ async function init(){
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.00015;sun.shadow.normalBias=.042;sun.shadow.autoUpdate=false;
  const [raw,v]=await Promise.all([fetch('city.json').then(r=>r.arrayBuffer()),fetch('views.json').then(r=>r.json()),rooms.init()]);
  const m=JSON.parse(new TextDecoder().decode(raw));cityBytes=new Uint8Array(raw);model=m;views=v;
+ Object.assign(views,{"WaterTablet":[[-73.58,2.05,4.23],[-77.13,2.73,4.5],39],"CompanyStreet":[[-58.99294804450079,16.9873192465492,4.58],[-65.40520382725984,15.709697161238614,4.983],25],"ReverseBlade":[[-67.68,14.7,5.34],[-65.36,15.54,5.78],37],"WaterClose":[[-75.43,3.84,4.39],[-77.13,2.6,4.57],46]});
  Object.assign(views,{Arena:[[-45,-62,22],[-43,-40,4],31],Twyllbek:[[3,-132,11],[18,-98,3],40],Lanes:[[-17,-34,4.3],[-34,-24,5],31]});
  $('progress').textContent='Setting the light';
  const response=await fetch('response.json').then(r=>r.json());
@@ -280,13 +281,15 @@ async function init(){
   const p=response[name];
   materials[name]=new T.MeshPhysicalMaterial({
    normalScale:new T.Vector2(p.normal,p.normal),
-   roughness:1,metalness:p.metal,specularIntensity:2*p.specular
+   // The dark wrought iron atlas includes oxidised scale. Retain a diffuse
+   // response in shaded webs and collars under the browser's single sky.
+   roughness:1,metalness:name==='iron' ? p.metal*.6 : p.metal,specularIntensity:2*p.specular
   });
  }
  materials.amber.emissive.setHex(0xff9949);materials.amber.emissiveIntensity=.94;
  materials.tidal=new T.MeshStandardMaterial({color:0x13292c,normalScale:new T.Vector2(.19,.14),roughness:.17,metalness:.19});
  textures=createTextureStream(renderer,materials,schedule,updateStatus);
- new RGBELoader().load('sky.hdr',t=>{t.mapping=T.EquirectangularReflectionMapping;scene.environment=scene.background=t;scene.environmentIntensity=.31;scene.backgroundIntensity=.63;scene.backgroundRotation.x=scene.environmentRotation.x=Math.PI/2;schedule()});
+ new RGBELoader().load('sky.hdr',t=>{t.mapping=T.EquirectangularReflectionMapping;scene.environment=scene.background=t;scene.environmentIntensity=.57;scene.backgroundIntensity=.63;scene.backgroundRotation.x=scene.environmentRotation.x=Math.PI/2;schedule()});
  loadDistrict=async()=>{
  async function binary(path){
   const response=await fetch(path);

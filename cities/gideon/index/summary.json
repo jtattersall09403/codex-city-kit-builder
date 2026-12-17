@@ -1,6 +1,6 @@
 {
-  "revision": "cb3db9494ad7f39caba11803aeb9cf892b380318025f561226d493212d5724bd",
-  "sha256": "d83f55efd4b9d41271f3c7f4e19aa470ccea63745b73f623cab5edfa6e1128bf",
+  "revision": "d631390cb90431f681e71352087af55949dbfd983ca3901ee04a4328dea26038",
+  "sha256": "ea191d4adf2ef3eb42a37a1a1ab9eb1d2722dba5f8ad4107e395e6f4bc0ebd09",
   "tables": {
     "meta": 7,
     "host": 196,
@@ -34,9 +34,9 @@
     "interior_review": 109,
     "daylight_room": 61,
     "daylight_opening": 570,
-    "daylight_piece": 32,
-    "motif": 11,
-    "motif_placement": 88,
+    "daylight_piece": 30,
+    "motif": 12,
+    "motif_placement": 113,
     "motif_room": 18,
     "motif_attachment": 1,
     "sign_fit": 20
@@ -53,7 +53,7 @@
     },
     "inspections": 118,
     "coverage": 3668,
-    "revision": "cb3db9494ad7f39caba11803aeb9cf892b380318025f561226d493212d5724bd",
+    "revision": "d631390cb90431f681e71352087af55949dbfd983ca3901ee04a4328dea26038",
     "rendered": 167,
     "reviewed": 95,
     "renders": 431,

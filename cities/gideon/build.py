@@ -1,6 +1,6 @@
 from kit import *
 import csv,sys
-lib={'Curtain':curtain,'Throat':lambda f:curtain(f,True),'Belvedere':tower,'Bastion':lambda f:tower(f,False),'Standard':flag,'Creeper':garland}
+lib={'Curtain':curtain,'Throat':lambda f:curtain(f,True),'Belvedere':lambda f:tower(f,design='delta'),'Bastion':lambda f:tower(f,False,design='delta'),'Standard':flag,'Creeper':garland}
 import paving
 lib.update(Causeway=paving.causeway)
 import streets

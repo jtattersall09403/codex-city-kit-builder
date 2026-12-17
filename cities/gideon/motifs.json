@@ -179,7 +179,7 @@
       "patron": "Topal Bay Company, Cassena house",
       "period": "Founded 4E 173, under Opilia in 4E 201",
       "record": "Project art specifies blue on linen, a cog upon three waves within a ring. Restricted to the Company and its confirmed property.",
-      "interpretation": "Transfer the cloth emblem to a round ground painted on a strapped sign. Blue-green glaze approximates dyed blue.",
+      "interpretation": "Transfer the blue cog and three waves of the cloth emblem to a round ochre-edged lime ground on a strapped oak sign. Scuppers, seams and a short pennon are the painter’s interpretation. Keep weathering independent on each face.",
       "condition": "Working factor house. No vessel here has confirmed Company ownership.",
       "exterior": {
         "MarkSail": {
@@ -531,6 +531,53 @@
           "anchor": "own ships"
         }
       ]
+    },
+    {
+      "id": "water-road",
+      "patron": "Civic defences of Gideon, workshop unknown",
+      "period": "Inferred Imperial building tradition retained in 4E 201. Construction dates unknown.",
+      "record": "Gideon retains civic institutions and Imperial building practices. Market goods move between Blackwood Way and the river quay.",
+      "interpretation": "A public stonework pattern. Pairs of leaves above the paths through the gates recur on the flanking towers, where a fan of reeds springs from a low ripple. The delta palmette is a workshop invention, unrelated to the trading company or to the private religious life of residents.",
+      "condition": "Carved in the masonry under the changing banners. Lower faces are damp. Do not recolour the stone when civic control changes.",
+      "exterior": {
+        "Belvedere": {
+          "Curtain": 8,
+          "South": 2,
+          "East": 2,
+          "North": 2
+        },
+        "Bastion": {
+          "Quay": 2,
+          "Curtain": 2,
+          "Water": 2
+        },
+        "Throat": {
+          "Quay": 1,
+          "South": 1,
+          "East": 1,
+          "North": 1,
+          "Water": 1
+        }
+      },
+      "interiors": [],
+      "sources": [
+        {
+          "path": "story/design/world/regions/kotherra-mangroves.md",
+          "lines": [
+            43,
+            47
+          ],
+          "anchor": "River boats"
+        },
+        {
+          "path": "story/lore/gideon.md",
+          "lines": [
+            42,
+            45
+          ],
+          "anchor": "Imperial architecture"
+        }
+      ]
     }
   ],
   "protected": [
@@ -539,6 +586,9 @@
     "Petal",
     "Standard",
     "RimBanner",
-    "Twyllbek"
+    "Twyllbek",
+    "Belvedere",
+    "Bastion",
+    "Throat"
   ]
 }

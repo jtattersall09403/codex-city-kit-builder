@@ -105,7 +105,7 @@ def run_task(args):
     if args.task=='plan':return plan(args.input or ROOT/'examples/trades.json')
     if args.task=='assets':return sources()
     if args.task in ('build','maps'):
-        for m in ('ancient','fibre','cobbles','exposure','glazier','heartwood','kiln','native_large','finish'):
+        for m in ('ancient','fibre','cobbles','exposure','glazier','heartwood','kiln','native_large','signpaint','finish'):
             run(sys.executable,'src/'+m+'.py')
         if args.task=='maps':return
     if args.task in ('build','survey'):

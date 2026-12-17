@@ -20,7 +20,7 @@ profiles={}
 def assign(keys,*settings):
  for key in keys.split():profiles[key]=Finish(*settings)
 # Saw-cut ends absorb oil. Hardwood shoulders are rubbed, weathered boards lose softer springwood.
-assign('oak',.91,.61,1.17,.29,8,.32,14,74)
+assign('oak signpaint',.91,.61,1.17,.29,8,.32,14,74)
 assign('cedar',.88,.58,1.13,.31,10,.36,18,79)
 assign('drift',.96,.67,1.21,.26,6,.29,9,65)
 assign('endgrain',.97,.73,1.11,.22,5,.24,8,52)

@@ -88,11 +88,20 @@ def shape(name):
  else:raise KeyError(name)
  return sh.union_all(a).buffer(.39,quad_segs=2).buffer(-.3,quad_segs=2).simplify(.16,preserve_topology=True)
 def boss(f,x,y,z,r,metal='bronze'):
+ # Peen a cut rivet into a raised square rose. The head grows from the
+ # sunk shoulder and narrows to an off-centre struck flat.
  with f.at(x,y,z,axes=np.array([[1,0,0],[0,0,-1],[0,1,0]])):
-  f.turn('iron',0,0,[(-.002,r*1.21),(.002,r*1.23),(.004,r*1.04)],14)
-  f.turn(metal,0,0,[(.003,r),(.007,r*1.015),(.007+r*.34,r*.882),(.007+r*.54,r*.607),(.007+r*.63,r*.198)],14)
-  if not f.lod:
-   f.beam('shadow',(-.44*r,0,.006+r*.63),(.39*r,0,.006+r*.63),.0022)
+  rings=[]
+  for h,w in ([(-.16,1.09),(.57,.75)] if f.lod else [(-.16,1.09),(.13,1.12),(.25,1.01),(.59,.79),(.85,.27)]):
+   section=[]
+   for j in range(8 if f.lod else 16):
+    a=j*tau/(8 if f.lod else 16)+.132+.28*x+.23*z
+    d=r*w*(1+.115*cos(4*a)+.027*sin(3*a+4*x)+.022*cos(7*a+3*z))
+    section.append((d*cos(a)+r*.084*h,d*sin(a),r*h))
+   rings.append(section)
+  f.loft(metal,rings,cap=False)
+  for p,q in zip(rings[-1],rings[-1][1:]+rings[-1][:1]):
+   f.face(metal,[p,q,(.102*r,0,r*(.61 if f.lod else .926))])
 def emblem(f,name):
  import shapely as sh
  design=shape(name)
@@ -136,49 +145,25 @@ def emblem(f,name):
         f.face('bronze',[station(a[i],h),station(a[j],h),station(c[j],l),station(c[i],l)])
     for x,z in [(-30,0),(30,0),(0,-34)]:
      boss(f,x*.01,-.064,z*.01,.0171)
-def _paint(f,outline,trim,limewash,marks):
- """A thin edged slip bedded into each cheek of the oak signboard.
-
- Cut the pigments as geometry with common metre UVs. Keep successive faces
- clear of independent material relief and the oak's recessed board joints.
- Both sides read the same way from the street.
- """
- import shapely as sh
- def cheek(material,area,depth,seat=None):
-  for pg in sh.get_parts(area):
-   if pg.area<.025:continue
-   if seat is not None:
-    # Return the edge through the lower layer so the colours stay attached
-    # at grazing angles even after the independent surface warps.
-    pg=sh.orient_polygons(pg)
-    for boundary in (pg.exterior,*pg.interiors):
-     line=np.asarray(boundary.coords)[:-1]*.01
-     f.loft(material,[[(x,-d,z) for x,z in line] for d in (seat,depth)],cap=False)
-   for t in sh.get_parts(sh.constrained_delaunay_triangles(pg)):
-    q=np.asarray(sh.orient_polygons(t).exterior.coords)[:3]*.01
-    f.face(material,[(x,-depth,z) for x,z in q],uv=q)
- with f.at(0,-.692,-.604,pi/2):
-  for angle in (0,pi):
-   with f.at(a=angle):
-    rim=np.asarray(sh.orient_polygons(outline).exterior.coords)[:-1]
-    f.loft('oak',[[(x*.01*s,-d,z*.01*s) for x,z in rim] for s,d in [(1,.057),(1,.07),(.988,.074)]],cap=False)
-    cheek('oak',sh.Polygon(rim*.988),.074)
-    cheek('ochre',trim,.0797,.067 if not f.lod else None)
-    cheek('ivory',limewash,.087,.074 if not f.lod else None)
-    for material,area in marks:cheek(material,area,.094,.08 if not f.lod else None)
-
 def topal_factor(f):
+ from signpaint import facing
+ facing(f,0)
+
+def bathhouse_inn(f):
+ from signpaint import facing
+ facing(f,1)
+
+def factor_design():
  """Blackwood Way. A square-rigged cog, three wave crests and a double ring.
  The existing blue-green glaze approximates the factor's blue pigment.
  """
  import shapely as sh
- def disc(r):return sh.Point(0,0).buffer(r,quad_segs=8 if f.lod else 24)
+ def disc(r):return sh.Point(0,0).buffer(r,quad_segs=48)
  def stroke(*p,w=1.2):return sh.LineString(p).buffer(.5*w,quad_segs=2)
  # High aftercastle, curved clinker hull, projecting stem and open scuppers.
  hull=sh.Polygon([(-23,2),(-17,0),(-14,-3),(11,-3),(11,1),(21,1),(20,-4),
                   (17,-5),(14,-10),(-11,-10),(-16,-8),(-19,-4)])
- if not f.lod:
-  hull=hull.difference(sh.union_all([sh.Point(x,-6.3).buffer(.84,quad_segs=3) for x in range(-12,15,5)]))
+ hull=hull.difference(sh.union_all([sh.Point(x,-6.3).buffer(.84,quad_segs=3) for x in range(-12,15,5)]))
  sail=sh.Polygon([(-12,15),(11,15),(8,10),(7.5,6),(9,0),(3,1),(-4,1),
                   (-15,-.6),(-13,5),(-12,10)])
  rig=[stroke((0,-4),(0,24),w=1.9),stroke((-13.6,15.6),(12.6,15.6),w=1.7),
@@ -189,11 +174,15 @@ def topal_factor(f):
   z=-13-i*4.5
   waves.append(stroke(*[(x,z+1.05*sin(.51*x-.8*i)) for x in np.linspace(-half,half,17)],w=2.1))
  marks=sh.union_all([hull,sail,*rig,*waves])
- if not f.lod:
-  marks=marks.difference(stroke((-10.3,4.35),(-9,8),(-9,12.7),w=.86))
- _paint(f,disc(31.6),disc(30.2),disc(27.45),[('glaze',marks)])
+ marks=marks.difference(stroke((-10.3,4.35),(-9,8),(-9,12.7),w=.86))
+ # Carvers and painters use different line weights. Leave light through the aftercastle.
+ cuts=[stroke((-14,-5.1),(-4,-6.5),(9,-6.35),(17,-4.9),w=.57),
+       stroke((-13,-7.6),(-5,-8.6),(7,-8.45),(14,-7.2),w=.48)]
+ cuts+=[sh.box(x,-2.6,x+1.26,-.47) for x in [12.3,15.4,18.4]]
+ marks=marks.difference(sh.union_all(cuts))
+ return disc(30.2),disc(27.45),[('glaze',marks)]
 
-def bathhouse_inn(f):
+def inn_design():
  """A marsh fish above a red earthen cup on a scalloped timber cartouche."""
  import shapely as sh
  def stroke(*p,w=1.2):return sh.LineString(p).buffer(.5*w,quad_segs=3)
@@ -206,15 +195,14 @@ def bathhouse_inn(f):
                   (16,13),(21,17),(26,18),(23,11),(26,3),(21,5),(16,9),
                   (7,5),(4,2),(-3,1),(-1,4),(-11,4),(-19,6),(-24,9),(-20,10)])
  cuts=[spot(-18,13.5,1.65),stroke((-13,16),(-11.5,12.4),(-12.6,9),(-14,7.6),w=1.45)]
- if not f.lod:
-  cuts.extend(stroke((x,15),(x+1.5,12.3),(x,9.75),w=.94) for x in (-7,-2,3,8))
+ cuts.extend(stroke((x,15),(x+1.5,12.3),(x,9.75),w=.94) for x in (-7,-2,3,8))
  fish=fish.difference(sh.union_all(cuts))
  cup=sh.Polygon([(-15,-5),(11,-5),(10,-14),(7,-18),(.5,-20),(.5,-23),
                  (7,-24),(8,-26),(-12,-26),(-11,-24),(-4.5,-23),(-4.5,-20),(-10,-18),(-14,-13)])
  handle=stroke((10,-8),(14,-7),(16.4,-8.5),(16,-12),(12,-15),(8,-15),w=2.7)
  cup=sh.union_all([cup,handle,stroke((-16,-4),(12,-4),w=3.1)])
  cup=cup.difference(stroke((-11,-8),(-10,-12),(-7,-15),w=1.65))
- _paint(f,field,field.buffer(-1.2),field.buffer(-3.35),[('glaze',fish),('madder',cup)])
+ return field.buffer(-1.2),field.buffer(-3.35),[('glaze',fish),('madder',cup)]
 
 def register(lib):
  lib.update(Medallion=lambda f:hanger(f,True),GuildBoard=lambda f:hanger(f,False))
@@ -222,7 +210,7 @@ def register(lib):
 
 boards={'shield':'ReedSign','round':'Medallion','bound':'GuildBoard'}
 def hanger(f,roundel):
- from fittings import blade_arm,hoop
+ from fittings import blade_arm,links
  blade_arm(f)
  with f.at(0,-.692,-.604,pi/2):
   if roundel:
@@ -233,7 +221,7 @@ def hanger(f,roundel):
    profile=[(-.461,-.272),(-.334,-.413),(.334,-.413),(.461,-.272),(.461,.278),(.359,.375),(-.359,.375),(-.461,.278)]
    field='oak';straps=[-.363,.363]
   for x in straps:
-   hoop(f,x,0,.491,.116,.026,'bronze' if roundel else 'iron')
+   links(f,x,'bronze' if roundel else 'iron')
   panel(f,profile,field,'bronze' if roundel else 'iron',roundel)
   for a in (0,pi):
    with f.at(a=a):
@@ -244,13 +232,11 @@ def hanger(f,roundel):
       if abs(sin(t))>.978:continue
       x=.413*cos(t);z=.37*sin(t)
       f.beam('ivory',(x,-.062,z),(x,-.077,z),.015,rounds=6)
-     for x in straps:f.beam('bronze',(x,-.029,.343),(x,-.029,.437),.054,rounds=7)
     else:
      for x in straps:
       f.box('iron',x,-.074,-.006,.059,.034,.728,.005)
       for z in [-.291,.008,.284]:boss(f,x,-.091,z,.019)
-     if not f.lod:
-      for z in (-.226,-.059,.119,.285):f.face('shadow',[(-.332,-.066,z),(.332,-.066,z),(.332,-.066,z+.004),(-.332,-.066,z+.004)])
+
 
 def panel(f,profile,field,trim,roundel=False):
  # Single substrate with two inset faces. Continuous rolled lip replaces capped fragments.

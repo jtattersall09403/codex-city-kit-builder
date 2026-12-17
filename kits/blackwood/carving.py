@@ -55,15 +55,44 @@ def spout(f):
  f.beam('freestone',(0,-.34,0),(0,-.402,-.047),.415,rounds=8)
  f.beam('patina',(0,-.73,-.21),(0,-.167,-.55),.18,.21,.027)
 
-def tablet(f):
+def carved_stem(f,points,*,z=1.88,bed=2.849):
+ """Draw a varying, round-backed stroke into the grey bed. Widths in metres."""
+ from scipy.interpolate import CubicSpline
+ p=np.array(points)
+ t=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(p[:,:2],axis=0),axis=1))]
+ c=CubicSpline(t,p,bc_type='natural')
+ s=np.linspace(0,t[-1],1+ceil(t[-1]/.036))
+ x,y,r=c(s).T
+ dx,dy,_=c(s,1).T
+ norm=np.hypot(dx,dy)
+ # Leave the lower edge in the matrix. The separate strokes share a bed.
+ strip=[]
+ for a in (-1,-.72,-.19,.41,.84,1):
+  u=x-a*dy*r/norm
+  v=y+a*dx*r/norm
+  depth=(1-a*a)**.64*np.minimum(.061,r*.84)
+  strip.append(np.stack([u,-bed-depth,v+z],axis=1))
+ for l,h in zip(strip,strip[1:]):
+  for j in range(len(s)-1):
+   q=np.array([l[j],l[j+1],h[j+1],h[j]])
+   f.face('freestone',q,uv=q[:,[0,2]])
+
+def delta_tablet(f):
+ """An inferred local civic stonecutters' pattern. No sign of a faction."""
+ # Split a Nibenese palmette into a stand of reeds rising from tidal water.
+ # The left and right halves wear and trail off at different lengths.
+ for side in (-1,1):
+  def cut(points):carved_stem(f,[(side*x,y+side*.011*sin(9*x),r) for x,y,r in points])
+  cut([(.02,-.181,.037),(.178,-.061,.056),(.27,.118,.074),(.449,.271,.009)])
+  cut([(.08,-.184,.027),(.306,-.102,.067),(.582,.083,.092),(.862,.103,.011)])
+  cut([(.294,-.173,.024),(.578,-.146,.046),(.794,-.037,.061),(1.036,-.073,.012)])
+  cut([(.033,-.292,.038),(.271,-.25,.033),(.614,-.318,.042),(.872,-.26,.033),(1.06,-.29,.012)])
+ carved_stem(f,[(.003,-.249,.024),(.014,-.078,.077),(-.012,.189,.092),(.012,.392,.012)])
+
+def tablet(f,design=None):
  B=f.box
  B('patina',0,-2.688,1.88,2.62,.331,1.219,.028)
  for z in (1.29,2.48):B('freestone',0,-2.77,z,2.82,.416,.146,.014)
  for s in [-1,1]:B('freestone',s*1.207,-2.813,1.88,.156,.227,1.03,.011)
- if not f.lod:
-  for x in [-.67,0,.67]:
-   for sign in [-1,1]:
-    for i in range(12):
-     def pt(t):return x+.369*cos(t*pi/6),-2.891,1.88+.225*sin(t*pi/6)+sign*.136
-     f.beam('freestone',pt(i),pt(i+1),.052)
-   f.beam('patina',(x,-2.87,1.88),(x,-2.962,1.88),.139,rounds=7)
+ if design not in (None,'delta'):raise ValueError(design)
+ if not f.lod and design=='delta':delta_tablet(f)

@@ -6,7 +6,7 @@ import numpy as np
 from collections import defaultdict
 # Displacement amplitudes in millimetres. A material without a family fails at source.
 families={
- 'wood':('oak','cedar','drift','endgrain','shadow'),
+ 'wood':('oak','cedar','drift','endgrain','shadow','signpaint'),
  'stone':('patina','freestone','splash','basalt','ivory','oldstone','flags','damp','ashlar','brick','worn','wet','earth','wash','setts','silt'),
  'hearth':('clay','umber','ochre','plaster','fired','smoked'),
  'forged':('bronze','iron'),

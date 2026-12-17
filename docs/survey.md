@@ -110,3 +110,11 @@ Check the arrival against the final game collision after terrain substitution. A
 ### Bearing measurements
 
 `python tools/inspect_city.py Company` returns `sign_supports` alongside the patron and mark. The [mounting check](services.md#fit-and-inspect-the-ironwork) is repeated from the packed triangles at index time. Join `sign_fit.mark` to `sign.placement` and `sign_fit.board` to `placement.id`. Offsets are signed millimetres. The first four readings correspond to the bolt sockets in order. The other fifteen traverse three rows from bottom to top and left to right in the local frame. Missing support yields a null worst distance. Check `valid` and `obstructions_json` as well as the offsets.
+
+### Trace an image back to a placement
+
+Use the original uncropped Blender district frame and the exact pose file used to render it. Coordinates are integer pixel indices from the upper left. In the workspace run the following, substituting your real raster size and camera key.
+
+    python src/screenray.py BadgeSail --size 920 690 --pixel 375 366 --pixel 200 250
+
+The [pixel tracer](../review/screenray.py) intersects the full assembly, using two-sided triangles and positive depth. It returns the nearest piece, owner, packed group offset and local triangle, side, position and distance per pixel. Supply `--level 1` for a distant render, `--poses path.json` for an archived pose set, or repeat `--skip ORDINAL` to investigate the surface behind a foreground object. A null hit can mean sky. Reproduce the lens, image aspect, version and placements before interpreting a miss. The tool assumes the district camera and a horizontal sensor fit. Browser captures, room cameras, depth effects and refracted or transparent surfaces require separate checks. A visible roof below a chimney still needs a physical bearing test.
