@@ -2,7 +2,33 @@
 from fabric import *
 import shapely as sh
 from footway import stone
-def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,apron_z=None,*,flat=('Bath approach','Forge approach','Common entry'),detailed=lambda x,y:abs(x)<87 and abs(y)<73):
+class Apron:
+ """Drop a level walk into a lower yard, in the frame of a surveyed coping.
+ Facing along the top edge a positive side falls to the left. All units m.
+ """
+ def __init__(self,start,end,run,drop,landing,*,side=1):
+  self.a=np.array(start,float);self.b=np.array(end,float)
+  self.width=np.linalg.norm(self.b-self.a)
+  if (self.a.shape!=(3,) or self.b.shape!=(3,) or not np.isfinite([*self.a,*self.b,run,drop,landing]).all() or
+      side not in (-1,1) or self.width<.5 or abs(self.a[2]-self.b[2])>.001 or
+      run<=0 or drop<=0 or drop/run>.125 or landing<=0):raise ValueError('Invalid paved transition')
+  self.u=(self.b-self.a)/self.width
+  self.v=np.cross([0.,0.,1.],self.u)*side
+  self.run=run;self.drop=drop;self.landing=landing
+  self.top=self.a[2]
+  self.shape=sh.Polygon([p[:2]for p in (self.a-self.v*landing,self.b-self.v*landing,self.b+self.v*run,self.a+self.v*run)])
+ def section(self,x,y):
+  return (x-self.a[0])*self.v[0]+(y-self.a[1])*self.v[1]
+ def height(self,x,y,h):
+  along=self.section(x,y)
+  return np.where(sh.intersects_xy(self.shape.buffer(.0001),x,y)&(along>=-.001),
+                  self.top-np.clip(along/self.run,0,1)*self.drop,h)
+ def supports(self):
+  p=(self.a+self.b)*.5
+  return [(p-self.v*self.landing,p,self.width),(p,p+self.v*self.run-[0,0,self.drop],self.width)]
+
+def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,apron_z=None,*,aprons=(),flat=('Bath approach','Forge approach','Common entry'),detailed=lambda x,y:abs(x)<87 and abs(y)<73):
+ extensions=[*extensions,*(a.shape for a in aprons)]
  areas=[sh.LineString(np.array(p)[:,:2]).buffer(width(k)/2,quad_segs=4,cap_style='flat' if k in flat else 'round') for k,p in roads.items()]
  core=sh.union_all(areas)
  road=core.difference(cut)
@@ -21,7 +47,15 @@ def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,ap
     mid=(a+b)/2
     if cut.distance(sh.Point(mid[:2]))<.14:continue
     decks[key(mid)].append((a,b,width(k)))
- for band,pgs in enumerate([road,shoulder]):
+ # Insert break lines before triangulation. Each neighbour sees exactly
+ # the same edge coordinates and elevation at the top of a fall.
+ panels=[shoulder]
+ for apron in aprons:
+  ramp=sh.Polygon([p[:2] for p in (apron.a,apron.b,apron.b+apron.v*apron.run,apron.a+apron.v*apron.run)])
+  if core.intersection(ramp).area>1e-6 or cut.intersection(ramp).area>1e-6:raise ValueError('Yard fall enters road or cut')
+  panels=[v for pg in panels for v in (pg.difference(ramp),pg.intersection(ramp)) if v.area>1.e-6]
+  for a,b,w in apron.supports():decks[key((a+b)/2)].append((a,b,w))
+ for band,pgs in [(0,road),*((1,pg) for pg in panels)]:
   for pg in sh.get_parts(pgs):
    if pg.area<.00001:continue
    pg=sh.orient_polygons(sh.segmentize(pg,1.09 if band else 1.37))
@@ -35,6 +69,8 @@ def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,ap
      mask=sh.intersects_xy(e.buffer(.01),xy[:,:,0],xy[:,:,1])&(md>1.38)
      h[mask]=apron_z
    h+=band*(.092+.016*np.clip(md,0,1.7))
+   if band:
+    for apron in aprons:h=apron.height(xy[:,:,0],xy[:,:,1],h)
    for t,z in zip(xy,h):
     p=np.column_stack([t,z])
     if np.cross(p[1]-p[0],p[2]-p[0])[2]<0:p=p[::-1]
@@ -45,7 +81,10 @@ def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,ap
      for e in extensions:
       mask=sh.intersects_xy(e.buffer(.01),*pts.T)&(md>1.38)
       dz[mask]=apron_z+.092+.016*np.clip(md[mask],0,1.7)
+    if band:
+     for apron in aprons:dz=apron.height(*pts.T,dz)
     for a,b,c,d in zip(pts,pts[1:],dz,dz[1:]):
+     if band and aprons and shoulder.boundary.distance(sh.Point((a+b)*.5))>.0001:continue
      p=np.array([*a,c]);q=np.array([*b,d])
      record('basalt',np.array([p,q,q-[0,0,.377],p-[0,0,.377]]))
      if not band and np.linalg.norm(q-p)>.177 and (cut.is_empty or cut.distance(sh.Point((a+b)/2))>.32):

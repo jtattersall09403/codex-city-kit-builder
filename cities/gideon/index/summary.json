@@ -1,6 +1,6 @@
 {
-  "revision": "d631390cb90431f681e71352087af55949dbfd983ca3901ee04a4328dea26038",
-  "sha256": "ea191d4adf2ef3eb42a37a1a1ab9eb1d2722dba5f8ad4107e395e6f4bc0ebd09",
+  "revision": "c78e7d78786b48e03d8ab1d67b202712d2cb2ff6caa26b00d4519ae50d6ddfee",
+  "sha256": "91736ee9a3f4b7544f7747edeaccce4bfed48e2042ead680986beb003c62388f",
   "tables": {
     "meta": 7,
     "host": 196,
@@ -48,16 +48,15 @@
     "states": {
       "unseen": 5227,
       "unverified": 107,
-      "stale": 59,
-      "captured": 1
+      "stale": 60
     },
     "inspections": 118,
     "coverage": 3668,
-    "revision": "d631390cb90431f681e71352087af55949dbfd983ca3901ee04a4328dea26038",
+    "revision": "c78e7d78786b48e03d8ab1d67b202712d2cb2ff6caa26b00d4519ae50d6ddfee",
     "rendered": 167,
     "reviewed": 95,
     "renders": 431,
-    "retained": 1,
+    "retained": 0,
     "fullGrids": 13,
     "fullChecks": 0,
     "sightMeasured": 5394,

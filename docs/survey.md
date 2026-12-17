@@ -118,3 +118,13 @@ Use the original uncropped Blender district frame and the exact pose file used t
     python src/screenray.py BadgeSail --size 920 690 --pixel 375 366 --pixel 200 250
 
 The [pixel tracer](../review/screenray.py) intersects the full assembly, using two-sided triangles and positive depth. It returns the nearest piece, owner, packed group offset and local triangle, side, position and distance per pixel. Supply `--level 1` for a distant render, `--poses path.json` for an archived pose set, or repeat `--skip ORDINAL` to investigate the surface behind a foreground object. A null hit can mean sky. Reproduce the lens, image aspect, version and placements before interpreting a miss. The tool assumes the district camera and a horizontal sensor fit. Browser captures, room cameras, depth effects and refracted or transparent surfaces require separate checks. A visible roof below a chimney still needs a physical bearing test.
+
+### A street can pass a route test and still have a lip
+
+Run `python src/aproncheck.py plans/toll-walk.json` in the prepared Gideon directory. The selector lists every ground layer under the crossing. Set the ray ceiling above the highest paving and below any overhead structure. This measures vertical support at discrete samples on the selected meshes. It cannot replace collision inspection in the Creation Kit or a swept test of obstacles above ground.
+
+Compare [before](../cities/gideon/research/toll-before.json) and [after](../cities/gideon/research/toll-after.json) over 40,461 points. Worst absolute changes northward over 20 mm fell from 218.321 to 2.158 mm. Eastward over 40 mm they fell from 104.258 to 1.794 mm. The number of samples without a kit collision proxy fell from 39,291 to zero. Terrain and proxy coverage are reported separately so terrain cannot conceal a missing ramp.
+
+The 95th percentile absolute visible to combined collision difference is 14.54 mm. At the yard end (-70.76, 17.49 m) the positive offset reaches 40.551 mm. Recheck that corner against final LAND and final collision in the project. The current terrain is provisional. These values describe this crossing only.
+
+The optional `limitsMM` fields define a regression check for a continuous ramp at these pitches. Build and survey enforce it. The 42 mm ceiling guards the existing worst offset while its final LAND fit is outstanding. It does not approve that offset for gameplay. Respecify limits on changes of pitch, and split the sampled area at deliberate stair risers.

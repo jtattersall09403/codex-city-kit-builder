@@ -55,8 +55,8 @@ def spout(f):
  f.beam('freestone',(0,-.34,0),(0,-.402,-.047),.415,rounds=8)
  f.beam('patina',(0,-.73,-.21),(0,-.167,-.55),.18,.21,.027)
 
-def carved_stem(f,points,*,z=1.88,bed=2.849):
- """Draw a varying, round-backed stroke into the grey bed. Widths in metres."""
+def carved_stem(f,points,*,z=1.88,bed=2.846,reed=True):
+ """Cut a fading channel with two arrises into the grey bed. Widths in metres."""
  from scipy.interpolate import CubicSpline
  p=np.array(points)
  t=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(p[:,:2],axis=0),axis=1))]
@@ -67,10 +67,18 @@ def carved_stem(f,points,*,z=1.88,bed=2.849):
  norm=np.hypot(dx,dy)
  # Leave the lower edge in the matrix. The separate strokes share a bed.
  strip=[]
- for a in (-1,-.72,-.19,.41,.84,1):
+ # The ends descend under the bed. The far edge of a chipped leaf
+ # loses more depth than the sheltered base of the same cut.
+ fade=np.clip(np.minimum(s,t[-1]-s)/.063,0.,1.)**.68
+ phase=1.7*p[-1,0]+.89*p[-1,1]
+ widths=((-1,0),(-.81,.49),(-.38,.94),(-.16,.87),(.02,.46),(.22,.93),(.49,.82),(.86,.36),(1,0))
+ if not reed:widths=((-1,0),(-.68,.72),(-.27,1),(.41,.79),(.79,.48),(1,0))
+ for a,weight in widths:
   u=x-a*dy*r/norm
   v=y+a*dx*r/norm
-  depth=(1-a*a)**.64*np.minimum(.061,r*.84)
+  chatter=1+.086*np.sin(s*78+phase*1.2+a*9)+.06*np.sin(159*s+a*4.8)
+  scar=.67*np.exp(-((s/t[-1]-.56-.23*sin(phase))/.085)**2-((a-.46*cos(phase*3))/.39)**2)
+  depth=weight*np.minimum(.058,r*.85)*fade*chatter*(1-scar)
   strip.append(np.stack([u,-bed-depth,v+z],axis=1))
  for l,h in zip(strip,strip[1:]):
   for j in range(len(s)-1):
@@ -86,8 +94,8 @@ def delta_tablet(f):
   cut([(.02,-.181,.037),(.178,-.061,.056),(.27,.118,.074),(.449,.271,.009)])
   cut([(.08,-.184,.027),(.306,-.102,.067),(.582,.083,.092),(.862,.103,.011)])
   cut([(.294,-.173,.024),(.578,-.146,.046),(.794,-.037,.061),(1.036,-.073,.012)])
-  cut([(.033,-.292,.038),(.271,-.25,.033),(.614,-.318,.042),(.872,-.26,.033),(1.06,-.29,.012)])
- carved_stem(f,[(.003,-.249,.024),(.014,-.078,.077),(-.012,.189,.092),(.012,.392,.012)])
+ carved_stem(f,[(-1.083,-.292,.013),(-.89,-.272,.041),(-.6,-.326,.039),(-.254,-.264,.04),(-.04,-.297,.045),(.271,-.25,.033),(.614,-.318,.042),(.872,-.26,.033),(1.069,-.29,.012)],reed=False)
+ carved_stem(f,[(.003,-.328,.029),(.014,-.078,.077),(-.012,.189,.092),(.012,.392,.012)])
 
 def tablet(f,design=None):
  B=f.box

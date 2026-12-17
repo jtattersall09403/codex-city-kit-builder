@@ -111,6 +111,7 @@ def run_task(args):
     if args.task in ('build','survey'):
         for m in ('build','surveycams','craftcams','quality','signfit','fit_test','recipes','verify_recipes'):
             run(sys.executable,'src/'+m+'.py')
+        run(sys.executable,'src/aproncheck.py','plans/toll-walk.json')
         shutil.copyfile(OUT/'survey/views.json',OUT/'atlas/views.json')
         run(sys.executable,'src/finish.py')
         run(sys.executable,'src/native_maps.py')

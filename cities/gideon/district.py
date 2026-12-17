@@ -229,7 +229,10 @@ def build(lib,put):
    center=point(x,y,a,0,-1.6*d-1.034)
    apron=rect(*center,n*3.2+.157,2.297,a)
    extensions.append(apron)
- lanes.install(lib,put,roads,width,grade,cut,extensions,apron_z=2.6)
+ # Carry the Toll Lane pavement to the gate tower and west return of the
+ # factor's house. The yard beyond falls back to the surveyed lower setts.
+ toll=lanes.Apron((-80.12,14.97,2.7192),(-68.12,14.97,2.7192),2.6,.265,1.97)
+ lanes.install(lib,put,roads,width,grade,cut,extensions,apron_z=2.6,aprons=[toll])
  for k in ['Land','Water']:put(k,0,0,0,0,'Landscape')
  from portcraft import install as portwork
  portwork(lib,put,scene or [])

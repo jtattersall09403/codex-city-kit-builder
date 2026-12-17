@@ -1,0 +1,83 @@
+{
+  "samples": 40461,
+  "pitchMM": [
+    40.0,
+    20.0
+  ],
+  "visible": {
+    "misses": 0,
+    "across": {
+      "mm": 1.794,
+      "start": [
+        -71.72,
+        17.21
+      ]
+    },
+    "along": {
+      "mm": -2.158,
+      "start": [
+        -72.16,
+        16.73
+      ]
+    }
+  },
+  "kit": {
+    "misses": 0,
+    "across": {
+      "mm": 0.0,
+      "start": [
+        -76.84,
+        13.05
+      ]
+    },
+    "along": {
+      "mm": -2.043,
+      "start": [
+        -76.84,
+        14.97
+      ]
+    }
+  },
+  "terrain": {
+    "misses": 0,
+    "across": {
+      "mm": 59.207,
+      "start": [
+        -76.76,
+        17.15
+      ]
+    },
+    "along": {
+      "mm": -23.374,
+      "start": [
+        -76.8,
+        17.17
+      ]
+    }
+  },
+  "collision": {
+    "misses": 0,
+    "across": {
+      "mm": 0.0,
+      "start": [
+        -76.84,
+        13.05
+      ]
+    },
+    "along": {
+      "mm": -2.043,
+      "start": [
+        -76.84,
+        14.97
+      ]
+    }
+  },
+  "surfaceMinusCollision": {
+    "mm": 40.551,
+    "start": [
+      -70.76,
+      17.49
+    ]
+  },
+  "absolute95MM": 14.54
+}

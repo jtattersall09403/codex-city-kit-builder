@@ -1,0 +1,10 @@
+{
+ "name":"Toll Lane, water gate to company forecourt",
+ "pieces":["Land","YardW4N0","YardW5N0","LaneW3N0","LaneW4N0"],
+ "terrain":["Land"],
+ "bounds":[-76.84,12.65,-69.08,18.75],
+ "ceiling":3.08,
+ "pitch":[0.04,0.02],
+ "limitsMM":{"across":3,"along":3,"p95":16,"maximum":42},
+ "walk":[[-76.87,13.03],[-68.082,13.03],[-70.758,17.49],[-76.87,17.49]]
+}
