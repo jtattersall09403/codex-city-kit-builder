@@ -115,24 +115,90 @@ def turned(f,m,x,y,profile,n,phase):
   for i in range(n):f.face(m,[centre,row[i-1],row[i]][::s])
  f.loft(m,rings,cap=False)
 
+def curl_stations(path):
+ # Distribute stations continuously. Greedy reduction strands a short final
+ # segment and can starve one side of the turn where the radius changes.
+ p=np.asarray(path)
+ d=np.diff(p,axis=0)
+ length=np.linalg.norm(d,axis=1)
+ d/=length[:,None]
+ turn=np.arccos(np.clip((d[:-1]*d[1:]).sum(1),-1,1))
+ angle=.5*(np.r_[0.,turn]+np.r_[turn,0.])
+ # Approximate circular sagitta length * turn / 8. Also constrain the
+ # tight toe by turning angle, and avoid coincident knots on straight spans.
+ step=np.maximum(np.sqrt(length*angle/(8*.00082)),angle/.36)
+ station=np.r_[0.,np.maximum(step,length/.082).cumsum()]
+ cuts=np.linspace(0,station[-1],max(2,ceil(station[-1]))+1)
+ return list(np.array([np.interp(cuts,station,axis) for axis in p.T]).T)
+
+def rolled_normals(f,m,rings,*,square=False):
+ """Roll the highlights across the wire. Leave each end land hard.
+ Smooth before burial, after displacement. Preserve bar flats on square cuts.
+ """
+ guides=vars(f).setdefault('_rolled',{})
+ if not guides:
+  def apply(material,before,rows):
+   if material not in guides:return
+   from tooling import identify,smooth
+   cuts=guides[material]
+   tags=np.concatenate([p.reshape(-1,3) for p,s in cuts])
+   pos=before.reshape(-1,3).astype('f')
+   xyz,ids=identify(np.concatenate([tags,pos]))
+   labels=np.zeros(len(xyz),dtype='i')
+   marks=np.concatenate([np.repeat(np.arange(1,len(p)+1)*(-1 if s else 1),p.shape[1]) for p,s in cuts])
+   labels[ids[:len(tags)]]=marks
+   corners=labels[ids[len(tags):]].reshape(-1,3)
+   use=np.all(corners!=0,axis=1)&(np.ptp(corners,axis=1)>0)
+   if not use.any():return
+   rolled=rows.reshape(-1,3,8)[use].reshape(-1,8).copy()
+   p=rolled[:,:3].reshape(-1,3,3).astype(float)
+   area=np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0])
+   area/=np.maximum(np.linalg.norm(area,axis=1,keepdims=True),1.e-12)
+   original=rolled[:,3:6].copy()
+   rolled[:,3:6]=np.repeat(area,3,axis=0)
+   smooth(rolled,124.)
+   # One steep triangle at a tight toe may hit the hard-normal guard
+   # alone. Accept a shared compromise only when every face still clears it.
+   idx=ids[len(tags):].reshape(-1,3)[use].ravel()
+   n=rolled[:,3:6]
+   ref=np.empty((len(xyz),3),dtype='f')
+   ref[idx]=n
+   split=np.any(ref[idx]!=n,axis=1)&(corners[use].ravel()>0)
+   for k in np.unique(idx[split]):
+    mask=idx==k
+    mean=n[mask].mean(0)
+    mean/=max(np.linalg.norm(mean),1.e-12)
+    if np.min(area[np.flatnonzero(mask)//3]@mean)>.67:n[mask]=mean
+   blend=np.where(corners[use].reshape(-1,1)<0,.46,1.)
+   n=(1-blend)*original+blend*rolled[:,3:6]
+   n/=np.maximum(np.linalg.norm(n,axis=1,keepdims=True),1.e-12)
+   rows.reshape(-1,3,8)[use,:,3:6]=n.reshape(-1,3,3)
+  vars(f).setdefault('normal_guides',[]).append(apply)
+ points=np.asarray(rings)@f.R.T+f.org
+ guides.setdefault(m,[]).append((points.astype('f'),square))
+
 def loop(f,m,x,y,z,r,wire,phase=0):
  # Forged drop ring. No coincident caps where the two ends of the bend meet.
  steps=circle(r+wire,32,m)
  section=circle(wire,9,m)
+ roll=False
  if getattr(f,'profile','source')=='game' and lookup[m]=='forged':
   # Circumference error and wire error are independent. Leave enough
   # sides to share corner normals as the loop turns over both axes.
   steps=max(18,ceil(pi/acos(1-min(.0008/(r+wire),1.))))
   section=max(10,ceil(pi/acos(1-min(.00052/wire,1.))))
   if wire<=.0075 and r<=.10:
-   steps=max(15,ceil(pi/acos(1-min(.00146/(r+wire),1.))))
-   section=9
+   steps=max(22,ceil(pi/acos(1-min(.00059/(r+wire),1.))))
+   # Trade transverse sides for a smoother silhouette in the bend plane.
+   section=6
+   roll=True
  rings=[]
  for i in range(steps):
   t=i*tau/steps;rho=r*(1+.013*sin(3*t+phase)+.008*cos(7*t+phase*1.73))
   offset=wire*.18*cos(t*2+phase)
   w=wire*(1+.052*cos(5*t+phase)-.09*max(0,sin(t))**8)
   rings.append([(x+(rho+w*cos(u))*cos(t),y+offset-w*sin(u),z+(rho+w*cos(u))*sin(t)) for u in (j*tau/section for j in range(section))])
+ if roll:rolled_normals(f,m,rings)
  for i,p in enumerate(rings):
   q=rings[(i+1)%steps]
   for j in range(section):
@@ -151,6 +217,15 @@ def scroll(f,m,points,width,rounds=0):
  if s[2]>.0001 or s[1]<.00001:raise ValueError('supply a non-collinear planar bending pattern')
  N=V[2]
  # Clamp end knots. Extend the first and last tangents to their seats.
+ forged=getattr(f,'profile','source')=='game' and lookup[m]=='forged'
+ narrow=forged and not rounds and width<=.017
+ curl=False
+ if narrow and len(P)>7:
+  # Long, curled grille ends have a rolled edge on both faces. Keep the
+  # hard square section of shallow bows and bent structural straps.
+  dirs=np.diff(P,axis=0)
+  dirs/=np.maximum(np.linalg.norm(dirs,axis=1,keepdims=True),1.e-12)
+  curl=np.arccos(np.clip((dirs[1:]*dirs[:-1]).sum(1),-1,1)).sum()>1.5*pi
  path=[P[0]]
  for j,(a,b,c) in enumerate(zip(P,P[1:],P[2:])):
   lo=a if j==0 else (a+b)/2
@@ -158,13 +233,12 @@ def scroll(f,m,points,width,rounds=0):
   l,r=b-lo,hi-b
   if min(np.linalg.norm(l),np.linalg.norm(r))<1.e-6:raise ValueError('coincident control points')
   theta=acos(np.clip((l@r)/(np.linalg.norm(l)*np.linalg.norm(r)),-1,1))
-  steps=max(2,ceil(theta/.185),ceil(sqrt(np.linalg.norm(l-r)/.002)))
+  steps=max(2,ceil(theta/(.068 if curl else .185)),ceil(sqrt(np.linalg.norm(l-r)/.002)))
   for i in range(1,steps+1):
    t=i/steps
    path.append((1-t)**2*lo+2*t*(1-t)*b+t*t*hi)
- narrow=not rounds and width<=.017 and getattr(f,'profile','source')=='game' and lookup[m]=='forged'
- if getattr(f,'profile','source')=='game' and lookup[m]=='forged':
-  path=bent_stations(path,.00148 if narrow else .00068)
+ if curl:path=curl_stations(path)
+ elif forged:path=bent_stations(path,.00148 if narrow else .00068)
  R=width/2
  if rounds:
   n=circle(R,rounds,m)
@@ -173,18 +247,27 @@ def scroll(f,m,points,width,rounds=0):
   # A light grille is drawn from a solid square bar. Keep both opposing
   # bearing faces, the raised bent edges and one chart around the strip.
   xy=[(-R,-R),(R,-R),(R,R),(-R,R)]
+  if curl:
+   k=.67*R
+   xy=[(-R,-k),(0.,-R),(R,-k),(R,k),(0.,R),(-R,k)]
+   # Ease the exposed tip. Keep the end centre fixed.
+   run=path[-1]-path[-2]
+   path.insert(-1,path[-1]-run*min(.42,R*.45/np.linalg.norm(run)))
  else:
   k=R-min(edge(m,0,width),.32*R)
   xy=[(-k,-R),(k,-R),(R,-k),(R,k),(k,R),(-k,R),(-R,k),(-R,-k)]
  u=[0.]
  for j,p in enumerate(xy):u.append(u[-1]+hypot(p[0]-xy[j-1][0],p[1]-xy[j-1][1]))
- v=0.
+ v=0.;skin=[]
  for i,p in enumerate(path):
   t=path[min(i+1,len(path)-1)]-path[max(i-1,0)]
   t/=np.linalg.norm(t)
   across=np.cross(t,N)
   w=1+.026*sin(69*v)+.017*cos(118*v)+.008*sin(277*v)
   ring=[p+N*x*w+across*y*(2-w) for x,y in xy]
+  if curl:
+   if i==len(path)-1:ring=[p+.746*(q-p) for q in ring]
+   skin.append(ring)
   if i==0:f.face(m,ring[::-1])
   else:
    h=v+np.linalg.norm(p-path[i-1])
@@ -193,6 +276,7 @@ def scroll(f,m,points,width,rounds=0):
    v=h
   prev=ring
  f.face(m,ring)
+ if skin:rolled_normals(f,m,skin)
 
 
 def diamond(f,m,x,y,z,profile):
@@ -329,7 +413,7 @@ def iron_arch(f,m,x,y,z,r,t,d,rise):
  bev=min(.00162,.184*t,.17*d)
  radius=max(r,rise)+t
  thin=t<=.023 and d<=.038
- limit=.00134 if thin else .0008
+ limit=.00065 if thin else .0008
  n=max(12,ceil(.5*pi/acos(1-min(limit/radius,1.))))
  rings=[]
  h=d/2
@@ -339,6 +423,7 @@ def iron_arch(f,m,x,y,z,r,t,d,rise):
   row=[(0,-h+e),(e,-h),(t-e,-h),(t,-h+e),(t,h-e),(t-e,h),(e,h),(0,h-e)]
   if thin:row=[(0,-h),(t,-h),(t,h),(0,h)]
   rings.append([(x+(r+j)*cos(angle),y+k,z+(rise+j)*sin(angle)) for j,k in row])
+ if thin:rolled_normals(f,m,rings,square=True)
  f.loft(m,rings,wrap=True)
 
 def band(f,m,x,y,z,w,d,h,bevel):

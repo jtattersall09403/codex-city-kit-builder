@@ -21,6 +21,7 @@ int main(int argc,char** argv){
  if(!painted&&string(argv[2])!="--finish-v1")return 1;
  vector<vector<uint8_t>> rgb;
  vector<pair<float,float>> finishes;
+ vector<bool> cutouts;
  NifFile f;
  f.Create(NiVersion::getSSE());
  auto& hdr=f.GetHeader();
@@ -51,6 +52,15 @@ int main(int argc,char** argv){
   shader->bslspShaderType=0;
   shader->shaderFlags1=0x80000301;
   shader->shaderFlags2=0x8001;
+  cutouts.push_back(mat=="leafcards");
+  if(cutouts.back()){
+   // Rigid architectural foliage. Test cutout coverage without a blended pass.
+   shader->SetDoubleSided(true);
+   auto clip=make_unique<NiAlphaProperty>();
+   clip->flags=4844;
+   clip->threshold=127;
+   f.AssignAlphaProperty(s,move(clip));
+  }
   if(painted){
    vector<Color4> colors;
    colors.reserve(nv);
@@ -100,6 +110,10 @@ int main(int argc,char** argv){
   auto expected=finishes.at(idx++);
   if(!response || response->GetGlossiness()!=expected.first ||
      response->GetSpecularStrength()!=expected.second)return 12;
+  auto* alpha=check.GetAlphaProperty(s);
+  bool mask=cutouts.at(idx-1);
+  if(response->IsDoubleSided()!=mask || (alpha!=nullptr)!=mask
+     || (alpha && (alpha->flags!=4844 || alpha->threshold!=127)))return 17;
   if(s->HasVertexColors()!=painted||response->HasVertexColors()!=painted||
      response->HasVertexAlpha())return 13;
   if(painted){

@@ -139,7 +139,7 @@ function query(){
  return p.size?'?'+p:location.pathname
 }
 function renderLevels(){
- $('phase').textContent=(data.phase===4?'Final pass across all levels':'Now working on level '+data.phase+' · '+data.levels[data.phase])+'. Each item needs a current review of at least 90% before moving on. A dash means the item has no current score. Tests alone do not count as a rating.'
+ $('phase').textContent=(data.phase===4?'Final pass across all levels':'Now working on level '+data.phase+' · '+data.levels[data.phase])+'. Earned milestones stay on record. A later confirmed defect can reopen work. Verification checks the exact build. A dash means no rating yet.'
  for(const [num,name] of Object.entries(data.levels)){
   $('level').add(new Option('Level '+num,num))
   const all=data.items.filter(v=>String(v.level)===num)
@@ -153,7 +153,9 @@ function renderLevels(){
    stat.prepend(node('strong',n))
    figures.append(stat)
   }
-  b.append(figures,node('small',(all.length-data.belowTarget[num].length)+' of '+all.length+' at 90% or higher'))
+  const earned=all.filter(v=>(v.earned??v.score??0)>=90).length
+  const open=all.filter(v=>v.reviewReason).length
+  b.append(figures,node('small',earned+' of '+all.length+' reached 90%'),node('small',(all.length-data.belowTarget[num].length)+' at target · '+open+' to recheck'))
   b.onclick=()=>{
    $('level').value=$('level').value===num?'':num
    filter()
@@ -171,6 +173,9 @@ function details(v){
  }
  if(v.review?.comparison)block('Visual review · '+v.score+'%',v.review.comparison)
  if(v.review?.measurement)block('Measured result',v.review.measurement)
+ if(v.replay)block('Matching output',v.replay)
+ if(v.reviewReason)block('Recheck',v.reviewReason+' '+(v.recheck||[]).map(s=>s.split('/').pop()).join(', '))
+ if(v.earned>v.score)block('Earlier milestone','Reached '+v.earned+'%. The current review records an issue to resolve.')
  block('Next step',v.next)
  block('Verification criteria',v.accept)
  const list=node('ul')
@@ -230,7 +235,7 @@ function makeRow(v){
  b.type='button'
  b.setAttribute('aria-expanded',String(selected===v.id))
  const subject=node('span',null,'subject')
- subject.append(node('span',v.title,'title'),node('span',(v.score==null?'—':v.score+'%')+' · Level '+v.level+' · '+v.area+(v.deferred?' · Later phase':''),'area'))
+ subject.append(node('span',v.title,'title'),node('span',(v.score==null?'—':v.score+'%')+(v.reviewReason?' · Recheck':'')+(v.earned>v.score?' · Previously '+v.earned+'%':'')+' · Level '+v.level+' · '+v.area+(v.deferred?' · Later phase':''),'area'))
  b.append(node('span',v.id,'id'),subject,node('span',v.finding,'finding fine'),node('span',label(v.status),v.status),
     node('span',v.tested?'Tested':'Untested','fine'))
  b.onclick=()=>expand(v.id)

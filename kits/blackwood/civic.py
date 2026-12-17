@@ -159,8 +159,10 @@ def repair(f):
    f.box('brick',x,-.006,z,.262,.084,.133,.009)
 def planted(f):
  # larger dark ivy canopy and pendant leaves at the wet edge of stone
- if f.lod:return
  from fibre_stock import vine,blade
+ from leafcards import hanging,selected
+ cards=selected(f)
+ if f.lod and not cards:return
  for i in range(18):
   x=f.r.uniform(-1.37,1.37);p=x,.181,0
   length=round(12*abs(cos(x*1.69)))+f.r.randint(3,8)
@@ -173,5 +175,6 @@ def planted(f):
    with f.at(*q,a=f.r.uniform(-.81,.81)):
     s=f.r.choice([-1,1]);r=f.r.uniform(.059,.143)
     m=f.r.choice(['leaf','moss','moss'])
-    blade(f,m,s,r,phase,broad=True)
-  vine(f,path,0.016)
+    if not cards:blade(f,m,s,r,phase,broad=True)
+  if cards:hanging(f,path,0.016,i,broad=True)
+  else:vine(f,path,0.016)

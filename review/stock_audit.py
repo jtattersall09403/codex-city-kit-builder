@@ -26,7 +26,11 @@ def report(db,profile,lod,limit=12):
         return rows(db,sql,profile,lod,*([limit] if 'LIMIT ?' in sql else []))
     # Each carrier is unique within a scope. Aggregate events before joining
     # copies to avoid accidental cross products with materials or caller sites.
-    coverage=select("""
+    # Databases from earlier readers have no raw provenance. Leave it open.
+    rawTable='raw_sources' if db.execute(
+        "SELECT 1 FROM sqlite_master WHERE name='raw_sources'").fetchone() else (
+        "(SELECT NULL job,NULL material,NULL operator,NULL generator,NULL triangles WHERE 0)")
+    coverage=select(f"""
         WITH counts AS (
             SELECT o.job,
                 SUM(CASE WHEN f.kind='facet' THEN o.occurrences ELSE 0 END) facets,
@@ -34,7 +38,8 @@ def report(db,profile,lod,limit=12):
             FROM operations o JOIN families f ON f.id=o.family GROUP BY o.job
         ), parts AS (
             SELECT c.*,coalesce(n.operations,0) ops,coalesce(n.facets,0) facets,
-                   coalesce((SELECT sum(value) FROM json_each(c.raw)),0) rawTriangles
+                   coalesce((SELECT sum(value) FROM json_each(c.raw)),0) rawTriangles,
+                   coalesce((SELECT sum(triangles) FROM {rawTable} src WHERE src.job=c.job),0) namedRaw
             FROM coverage c LEFT JOIN counts n USING(job)
             WHERE c.profile=? AND c.lod=?
         )
@@ -44,11 +49,13 @@ def report(db,profile,lod,limit=12):
            SUM(CASE WHEN state='different' THEN copies ELSE 0 END) replayDifferent,
            SUM(CASE WHEN triangles=0 THEN copies ELSE 0 END) emptyInAtlas,
            SUM(CASE WHEN ops>0 THEN copies ELSE 0 END) withStock,
-           SUM(CASE WHEN ops>0 AND facets=0 AND rawTriangles=0 THEN copies ELSE 0 END) fullyAssigned,
+           SUM(CASE WHEN (ops>0 OR rawTriangles>0) AND facets=0 AND rawTriangles=namedRaw THEN copies ELSE 0 END) fullyAssigned,
            SUM(CASE WHEN rawTriangles>0 THEN copies ELSE 0 END) withRaw,
            SUM(CASE WHEN facets>0 THEN copies ELSE 0 END) withFacets,
            SUM(copies*ops) operations, SUM(copies*facets) unassignedFacets,
-           SUM(copies*rawTriangles) rawTriangles
+           SUM(copies*rawTriangles) rawTriangles,
+           SUM(copies*namedRaw) attributedRawTriangles,
+           SUM(copies*(rawTriangles-namedRaw)) unknownRawTriangles
         FROM parts GROUP BY zone ORDER BY zone""")
     if not coverage:
         raise ValueError('No such profile in the snapshot')
@@ -66,12 +73,13 @@ def report(db,profile,lod,limit=12):
             FROM placed_stock s JOIN json_each(s.generators) src
             WHERE profile=? AND lod=? AND s.kind='facet'
             GROUP BY zone,src.key ORDER BY facets DESC,zone,generator LIMIT ?"""),
-        raw=select("""
-            SELECT zone,g.key material,SUM(c.copies*g.value) triangles,
+        raw=select(f"""
+            SELECT zone,g.key material,src.operator,src.generator,SUM(c.copies*g.value) triangles,
                    COUNT(DISTINCT c.piece) pieces,MIN(c.piece) example
             FROM coverage c JOIN json_each(c.raw) g
+            LEFT JOIN {rawTable} src ON src.job=c.job AND src.material=g.key
             WHERE profile=? AND lod=?
-            GROUP BY zone,g.key ORDER BY triangles DESC,zone,material LIMIT ?"""),
+            GROUP BY zone,g.key,src.operator,src.generator ORDER BY triangles DESC,zone,material LIMIT ?"""),
         differences=select("""
             SELECT zone,piece,SUM(copies) placements,triangles,generatedTriangles
             FROM coverage WHERE profile=? AND lod=? AND state='different'

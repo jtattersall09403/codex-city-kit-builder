@@ -1,0 +1,50 @@
+{
+ "oak.dds": {
+  "sha256": "41c4e882149d81ba46e8e67999e0ff38ba580deeda2657c6ae27ad5ae7e91a90",
+  "bytes": 2796344
+ },
+ "oak_n.dds": {
+  "sha256": "16cc1a88209d45d5535d94e26010111fc979f487375f776d69360dd62e17855e",
+  "bytes": 5592560
+ },
+ "endgrain.dds": {
+  "sha256": "31763157b1fa3e98252f1e1d2d3097b12706ba5c77b6fc4cc1cc18c819cbda3d",
+  "bytes": 2796344
+ },
+ "endgrain_n.dds": {
+  "sha256": "0153cfc98e47ad959b23df5d0d2a86c18be3bc480866f6ebdd2eae9627d3bf4d",
+  "bytes": 5592560
+ },
+ "greyoak.dds": {
+  "sha256": "9acbd346aa224fe99351f66ca196cb4c8f02c0189f021a9f6d641d5b1f5ec0c3",
+  "bytes": 2796344
+ },
+ "greyoak_n.dds": {
+  "sha256": "201c1d76cce5c52803ecac4b7eab910c1cef70a44bd5c71fc35ff15405845bad",
+  "bytes": 5592560
+ },
+ "greycross.dds": {
+  "sha256": "4d9e23bd150afc391d9d9ad8c3c9a38878c5c7ea43bc279ea1c0c5ec62df17a1",
+  "bytes": 2796344
+ },
+ "greycross_n.dds": {
+  "sha256": "29355ca8f6f424d068d3f0947423ff3a3ad85cd391c7bbab8c385bc84e581008",
+  "bytes": 5592560
+ },
+ "setts.dds": {
+  "sha256": "0025ec4b2eafa67d68d1a975195e82aa021503e4ae3a8f04f0a87bb6ac116b85",
+  "bytes": 11184952
+ },
+ "setts_n.dds": {
+  "sha256": "7b6ebc560780377be568429c2e151c4cec72c8174f0c98b0b263c5d1090886aa",
+  "bytes": 22369776
+ },
+ "flags.dds": {
+  "sha256": "d968bf5f4dd3af9ceb1515e54b6870add2867586f033c64965daa1716ce2dc92",
+  "bytes": 2796344
+ },
+ "flags_n.dds": {
+  "sha256": "39bcc0d7ba225b45de919f4881a9c9a96802c90f4b23fe36e1bbac3e358ebccc",
+  "bytes": 5592560
+ }
+}

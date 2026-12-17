@@ -31,6 +31,54 @@ def current(root,row):
                 if hashlib.file_digest(file,'sha256').hexdigest()!=sha:return False
     return True
 
+def receipt(record):
+    """Freeze the actual reviewed revision. Rechecks are separate from attainment."""
+    return hashlib.sha256(json.dumps(record,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+
+def record(root,source,review):
+    """Record a human or agent's explicit review. Never invoke on a rebuild."""
+    from copy import deepcopy
+    need(source['status']!='verified','Reopen a verified issue before reassessment')
+    proposed=dict(source,milestone=review)
+    proposed.pop('reviewReceipt',None)
+    need(stage_review(Path(root).resolve(),proposed,dict(source)) is not None,
+         'Review requires matching input and evidence hashes')
+    old=source.get('milestone')
+    if old and receipt(old)!=receipt(review) and source.get('reviewReceipt')==receipt(old):
+        source.setdefault('reviewHistory',[]).append(deepcopy(old))
+    source['milestone']=deepcopy(review)
+    source['reviewReceipt']=receipt(review)
+    source.pop('reviewReason',None)
+
+def changed_inputs(root,record):
+    changed=[]
+    for rel,want in record.get('inputs',{}).items():
+        path=(root/rel).resolve()
+        if not path.is_relative_to(root) or not path.is_file():
+            changed.append(rel)
+        else:
+            with path.open('rb') as f:
+                if hashlib.file_digest(f,'sha256').hexdigest()!=want:changed.append(rel)
+    return changed
+
+def replay(root,source,reviewer,comparison,evidence):
+    """Attach a measured equivalence without modifying the original milestone."""
+    root=Path(root).resolve()
+    record=source['milestone']
+    need(source.get('reviewReceipt')==receipt(record),'Missing original review')
+    need(reviewer.strip() and comparison.strip() and evidence,'Incomplete comparison')
+    names=changed_inputs(root,record)
+    need(names,'No changed inputs to compare')
+    def digest(rel):
+        path=(root/rel).resolve()
+        need(path.is_relative_to(root) and path.is_file(),'Missing replay evidence or input')
+        with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+    proof=dict(scope=record['scope'],reviewer=reviewer,result=comparison,
+               original=receipt(record),inputs={f:digest(f) for f in names},
+               evidence={f:digest(f) for f in evidence})
+    need(current(root,dict(source,proof=proof)),'Check the scope before replaying')
+    source.setdefault('replays',[]).append(proof)
+
 def stage_review(root,source,row):
     # Milestones are assessed judgements. Passing a test only adds evidence.
     if row['status']=='verified':return 100
@@ -38,7 +86,23 @@ def stage_review(root,source,row):
     if not proof:return None
     score=proof.get('score')
     need(type(score)==int and 0<=score<100,'Invalid milestone score')
-    if not current(root,dict(source,proof=proof)):return None
+    valid=current(root,dict(source,proof=proof))
+    # Only a recorded review can retain an earned mark. Scoped final approval
+    # below still checks exact inputs, evidence and prerequisite signatures.
+    if source.get('reviewReceipt')==receipt(proof):
+        if not valid:
+            row['recheck']=changed_inputs(root,proof)
+            for trial in reversed(source.get('replays',[])):
+                if trial.get('original')!=receipt(proof) or not current(root,dict(source,proof=trial)):continue
+                adjusted=dict(proof,inputs={**proof['inputs'],**trial['inputs']})
+                if current(root,dict(source,proof=adjusted)):
+                    row.pop('recheck')
+                    row['replay']=trial['result']
+                    break
+            if 'recheck' in row:
+                row['reviewReason']=source.get('reviewReason','A generator input changed. Compare the reviewed output before attributing any regression.') if row['recheck'] else 'Review evidence or assignment changed. Verify the original receipt.'
+        row['earned']=score
+    elif not valid:return None
     if score>=90:
         need(all(isinstance(proof.get(k),str) and proof[k].strip()
                  for k in ('measurement','comparison','remaining')), 'Incomplete phase review')
@@ -79,6 +143,8 @@ def analyse(doc,root,gates=()):
                 row['status']='retest'
                 row['next']='Refresh the scoped proof and prerequisite checks. '+row['next']
         row['score']=stage_review(root,source,row)
+        past=[p['score'] for p in source.get('reviewHistory',[]) if isinstance(p.get('score'),int)]
+        row['earned']=max([row['score'] or 0,*past]) or None
         if row['score'] not in (100,None):
             row['review']={field:source['milestone'].get(field,'') for field in ('comparison','measurement','remaining')}
         rows[k]=row
@@ -92,7 +158,8 @@ def analyse(doc,root,gates=()):
         if row['deferred'] and row['status']=='active':row['status']='paused'
         if not row['deferred'] and row['status']=='paused':row['status']='queued'
     totals={level:dict(Counter(i['status'] for i in items if str(i['level'])==level)) for level in doc['levels']}
-    return dict(schema=1,levels=doc['levels'],items=items,counts=totals,phase=phase,belowTarget=missing)
+    achievements={str(i):sum(1 for r in items if r['level']==i and (r['earned'] or 0)>=90) for i in range(1,4)}
+    return dict(achievements=achievements,schema=1,levels=doc['levels'],items=items,counts=totals,phase=phase,belowTarget=missing)
 
 def publish(root,gates=(),write=True):
     root=Path(root)

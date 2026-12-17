@@ -20,6 +20,7 @@ def archway(f):
 def register(lib):lib['PassageArch']=archway
 def saddle(f,r,levels,openway):
  from roofing import _roll,cover_between
+ from fired_stock import fold,underlap
  p,q,a,b=r
  H=3.4*levels
  def V(v,h):return np.r_[v,h]
@@ -56,13 +57,14 @@ def saddle(f,r,levels,openway):
    t=j/m;u=(j+1)/m
    pt=[P(0,t),P(1,t),P(1,u),P(0,u)]
    f.face('oak',np.array(pt[::-1])-[0,0,.164])
-   f.face('clay' if f.lod else 'fired',pt,uv=[(0,t*length(hi-A)),(length(pt[1]-pt[0]),t*length(lo-B)),(length(pt[2]-pt[3]),u*length(lo-B)),(0,u*length(hi-A))])
-   if not f.lod:f.beam('smoked',pt[0],pt[1],.055,.058)
+   if f.lod:
+    f.face('clay',pt,uv=[(0,t*length(hi-A)),(length(pt[1]-pt[0]),t*length(lo-B)),(length(pt[2]-pt[3]),u*length(lo-B)),(0,u*length(hi-A))])
+   else:fold(f,pt,starter=j==0)
   if not f.lod:
    state=f.r.getstate()
    for t in (np.arange(n)+.5)/n:
-    # A closed starter and a continuous rib under the tile overlaps.
-    # Keep the two original axial cuts. Beds and upper laps belong
+    # A closed starter and a continuous upper rib bed.
+    # The lower cut follows the existing seat. Upper laps belong
     # to the same face as the pans across this twisted saddle.
     foot=P(t,-.016);seat=P(t,.09);limit=P(t,1)
     cover_between(f,foot,seat,.069,'fired',starter=True)
@@ -72,10 +74,13 @@ def saddle(f,r,levels,openway):
     steps=max(1,round((length(limit-foot)-stop)/1.43))
     height=(length(limit-foot)-stop)/steps
     with f.at(*foot,axes=np.column_stack((x,axis,np.cross(x,axis)))):
-     for j in range(steps):
-      start=stop+j*height-.031
-      end=stop+(j+1)*height
-      _roll(f,0,start,end,0,.054,'smoked',tail_radius=.044)
+     if getattr(f,'profile','source')=='game':
+      underlap(f,stop-.031,length(limit-foot),steps,.047)
+     else:
+      for j in range(steps):
+       start=stop+j*height-.031
+       end=stop+(j+1)*height
+       _roll(f,0,start,end,0,.054,'smoked',tail_radius=.044)
    f.r.setstate(state)
    for t in np.linspace(.04,.96,max(3,round(n/2))):
     f.beam('oak',P(t,.006)-[0,0,.226],P(t,.12)-[0,0,.25],.131,.162,.006)

@@ -112,6 +112,11 @@ def lancet(f,broken=False):
      terminal(f,m,m,-s*radius/2,y,3.58,radius,thick,d,a-.004,
               a+(b-a)*(.78 if y else 1.),side=s,phase=s*1.416+radius)
      continue
+    if broken and not f.lod:
+     from fracture import archivolt
+     left,right=(a,b) if s>0 else (pi-b,pi-a)
+     archivolt(f,m,-s*radius/2,y,3.58,radius,thick,d,left,right,trim=bool(y))
+     continue
     pts=[(s*(-radius/2+(radius+t)*cos(q)),3.58+(radius+t)*sin(q)) for q,t in [(a,0),(a,thick),(b,thick),(b,0)]]
     f.slab(m,pts[::s],y,d)
   if count<=4:
@@ -161,13 +166,13 @@ def shrine(f,*,broken=False):
  if broken:
   from functools import partial
   from fracture import battered
-  turn=partial(battered,f)
+  turn=partial(battered,f,grade=-.035)
  turn('patina',0,0,[(-.41,.641),(.24,.661),(.31,.653),(.362,.553),(.402,.53)],14)
  turn('ivory',0,0,[(.387,.54),(.495,.54),(.544,.501),(.562,.511),(.622,.403),(.717,.406)],16)
  f.hit(0,0,.076,1.084,1.084,1.265)
  if broken:
   from fracture import drum
-  drum(f,'ivory','ivory',.698,.41,1.364,.365)
+  drum(f,'ivory','ivory',.698,.41,1.364,.365,repeat=2.)
   f.hit(0,0,1.018,.704,.704,.694)
   return
  f.turn('ivory',0,0,[(.697,.41),(.826,.388),(2.731,.3),(2.808,.321),(2.972,.495),(3.026,.491),(3.119,.445),(3.222,.617),(3.26,.592)],16)

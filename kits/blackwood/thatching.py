@@ -272,9 +272,14 @@ def hem(f):
                     strand(f,path,max(.006,w*5)*1.86,mat=m,
                            sides=3,ends=.398)
                 continue
-            for k in (0,1):
-                p=[left[k],left[k+1],right[k+1],right[k]]
-                f.face(m,p,phase)
+            # The distant silhouette is visible underneath and across
+            # the water. Fold each cut into a closed eave section. The
+            # single reed group avoids a second shape for two straw tips.
+            for cut in (left,right):
+                x,y,z=cut[1]
+                z=max(z,cut[2][2]+.101)
+                cut[1]=(x,y,z)
+            f.loft('rush',[left,right],phase,wrap=False)
 
         # Salt and trailing moss break up the waterline, especially by the ribs.
         if f.lod or rng.random()>.157+.105*sin(8*a):continue

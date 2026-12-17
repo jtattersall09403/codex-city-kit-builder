@@ -16,7 +16,10 @@ def facing(f,column):
    with f.at(a=row*pi):
     for i,(l,r) in enumerate(zip(BOUNDS,BOUNDS[1:])):
      # Slightly different widths, crown and drift from the plane at each seam.
-     q=np.array([0.,.5,1.]) if f.lod else np.array([0.,.023,.249,.491,.743,.979,1.])
+     # Size each painted chamfer in metres. The board width can vary
+     # without pinching the registered mark across a steep shoulder.
+     q=np.array([0.,.5,1.]) if f.lod else np.array([
+        0.,.00415/(r-l),.249,.491,.743,1-.0038/(r-l),1.])
      z=np.linspace(-.405,.366,3 if f.lod else 26)
      x=l+(r-l)*q
      if not f.lod:x[0]+=.00038;x[-1]-=.00038
@@ -24,7 +27,7 @@ def facing(f,column):
      s=xy[:,:,1]
      if not f.lod:xy[:,:,0]+=.00097*np.sin(17*s+.9*xy[:,:,0])+.00031*np.cos(93*s+.48)
      depth=.074+.00125*np.sin(3.5*q+.8*i)+.00039*np.sin(s*38+2.7*q+i)
-     if not f.lod:depth+=np.array([-.005,-.00088,0,0,0,-.00069,-.004])
+     if not f.lod:depth+=np.array([-.003,-.00088,0,0,0,-.00069,-.00254])
      xyz=np.stack((xy[:,:,0],-depth,s),axis=2)
      uv=(xy/(2*HALF)+.5+[column,1-row])*.5
      for j in range(len(z)-1):

@@ -8,7 +8,8 @@ CACHE=WORK/'scratch'
 SITE=ROOT/'cities/gideon'
 FOLDERS=['kits/core','kits/blackwood','kits/materials','targets/skyrim-se','targets/skyrim-argonia',
          'cities/gideon','review','viewer','skills/authoring']
-def run(*args,where=OUT):
+def run(*args,where=None):
+    if where is None:where=OUT
     env=dict(os.environ,OPENBLAS_NUM_THREADS='1')
     env.pop('PROJECT_SITE',None)
     print('+',*args,flush=True)
@@ -24,6 +25,8 @@ def prepare():
             if source.name in files:raise RuntimeError('source name collision '+source.name)
             files[source.name]=str(source.relative_to(ROOT))
             shutil.copyfile(source,OUT/'src'/source.name)
+    files['bc3_audit.py']='tools/bc3_audit.py'
+    shutil.copyfile(ROOT/files['bc3_audit.py'],OUT/'src/bc3_audit.py')
     (OUT/'sources.json').write_text(json.dumps(files,indent=2))
     for src,dest in [('examples','plans'),('cities/gideon/research','Review'),('viewer/web','atlas')]:
         shutil.copytree(ROOT/src,OUT/dest,dirs_exist_ok=True)

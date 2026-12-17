@@ -8,6 +8,7 @@
     ["Yard([EW])([0-9]+)([NS])([0-9]+)", 19]
   ],
   "rules": [
+    ["SteleFoot", -0.035],
     ["Bank|Fender|TideStaff", -2.61],
     ["Walk|LowStage", -1.02],
     ["Landing", -1.01],

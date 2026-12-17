@@ -25,8 +25,37 @@ def master(src,key):
     p=json.loads((src/'city.json').read_text())['pieces'][key]
     return {m:np.memmap(src/'city0.bin','f','r',offset=o,shape=(n,8)) for m,o,n in p['0']}
 
+def strip_samples(phase,side,start,count):
+    """UV-centred ray origins and tangent frames for scanlines of one chart."""
+    import trim_bake as tb
+    x0,x1,y0,y1=chart(phase,side)
+    row,col=np.indices((count,x1-x0)).reshape(2,-1)
+    f=1-(row+start+.5)/(y1-y0)
+    x=(side-1+(col+.5)/(x1-x0))*HALF
+    idx=np.searchsorted(LENGTH,f)-1
+    k=((f-LENGTH[idx])/(LENGTH[idx+1]-LENGTH[idx]))[:,None]
+    yz=PITCH[idx]+(PITCH[idx+1]-PITCH[idx])*k
+    tangent=np.tile([1.,0.,0.],(len(x),1))
+    normal=tb.unit(AXIS[idx]*(1-k)+AXIS[idx+1]*k)
+    return np.column_stack([x,yz]),np.stack([tangent,np.cross(normal,tangent),normal],axis=1)
+
+def transfer(model,points,frame):
+    """Keep the shallow cast. Retry misses through the open joints to the bed."""
+    import trim_bake as tb
+    good,pix=tb.project(model,points,frame,.009)
+    missing=np.flatnonzero(~good)
+    if len(missing):
+        # The nominal paving slab is 92 mm thick. Only the first visible
+        # surface underneath it may darken and fill a joint in this chart.
+        ok,recess=tb.project(model,points[missing],frame[missing],.057)
+        ids=missing[ok]
+        good[ids]=True
+        pix[ids]=recess[ok]
+    return good,pix,len(missing)
+
 def bake(src,source_maps,dest):
     import trim_bake as tb
+    charts=[]
     out=np.empty((WIDTH,WIDTH,7),'f')
     images={}
     for j,key in enumerate(KEYS):
@@ -38,24 +67,20 @@ def bake(src,source_maps,dest):
             x0,x1,y0,y1=chart(j,side)
             mask=np.zeros((y1-y0,x1-x0),bool)
             values=np.zeros((*mask.shape,7),'f')
+            primary=0
             for a in range(0,len(mask),24):
-                grid=np.indices((min(24,len(mask)-a),x1-x0)).reshape(2,-1)
-                f=1-(grid[0]+a+.5)/(y1-y0)
-                x=(side-1+(grid[1]+.5)/(x1-x0))*HALF
-                idx=np.searchsorted(LENGTH,f)-1
-                yz=PITCH[idx]+(PITCH[idx+1]-PITCH[idx])*((f-LENGTH[idx])/(LENGTH[idx+1]-LENGTH[idx]))[:,None]
-                tangent=np.tile([1.,0.,0.],(len(x),1))
-                k=((f-LENGTH[idx])/(LENGTH[idx+1]-LENGTH[idx]))[:,None]
-                normal=tb.unit(AXIS[idx]*(1-k)+AXIS[idx+1]*k)
-                b=np.cross(normal,tangent)
-                frame=np.stack([tangent,b,np.cross(tangent,b)],axis=1)
-                good,pix=tb.project(model,np.column_stack([x,yz]),frame,.009)
+                points,frame=strip_samples(j,side,a,min(len(mask)-a,24))
+                good,pix,n=transfer(model,points,frame)
+                primary+=n
                 mask[a:a+24]=good.reshape(-1,x1-x0)
                 values[a:a+24]=pix.reshape(-1,x1-x0,7)
-            print(key,side,'miss rate',1-mask.mean(),flush=True)
-            if mask.mean()<.97:raise ValueError('Check projection cage')
+            charts.append(dict(key=key,side=side,texels=int(mask.size),
+                               primaryMisses=int(primary),residualMisses=int((~mask).sum())))
+            print(key,side,'primary misses',primary,'residual',int((~mask).sum()),flush=True)
+            if primary>.03*mask.size or mask.mean()<.997:raise ValueError('Check projection cage')
             out[y0-PAD:y1+PAD]=tb.dilate(values,mask,PAD)
     tb.save(out,dest,'steptile')
+    return charts
 
 def tread(phase,far=False):
     out=[]
@@ -71,28 +96,48 @@ def tread(phase,far=False):
         n=len(stations)-1
         for i,x in enumerate(sorted(stations)):
             fraction=(x-start)/HALF
-            # Correlated settlement of front and rear edges. Preserve top datum.
-            t=x*2.79+phase
             q=PITCH.copy()
-            q[:-1,0]+=.0013*np.sin(t)+.0009*np.sin(7.27*t)
-            q[3:,1]+=.0015*np.sin(4.41*t)+.00088*np.cos(8.6*t)
-            if not far and min(abs(x-joints))<1e-6:
-                q[3:7,0]+=.0052
-                q[5:,1]-=.0056
+            if far:
+                # Match the square far master. A bevel across a single long
+                # panel loses the crest by 7–11 mm when looking up the flight.
+                q[4]=(-.205,-.059)
+                q[5]=(-.205,0.)
+            else:
+                t=x*2.79+phase
+                q[:-1,0]+=.0013*np.sin(t)+.0009*np.sin(7.27*t)
+                q[3:,1]+=.0015*np.sin(4.41*t)+.00088*np.cos(8.6*t)
+                if min(abs(x-joints))<1e-6:
+                    q[3:7,0]+=.0052
+                    q[5:,1]-=.0056
             cols[side,i]=np.column_stack([np.full(len(q),x),q,AXIS,np.full(len(q),(x0+(x1-x0)*fraction)/WIDTH),1-(y1-LENGTH*(y1-y0))/WIDTH])
+        # Carry the rear arris below the landing's deepest mortar bed.
+        # Use the bottom 33 mm of the vertical riser chart on the return.
+        # Splitting its normals keeps the walking plane level. Recover
+        # those two triangles by collapsing a short hidden lower bevel.
+        def panels(col):
+            if far:
+                top=col[[5,8]].copy()
+                top[0,3:]=col[7,3:]
+                yield col[[0,4,5]]
+                yield top
+            else:
+                yield col[[0,1,2,4,5,6,7,8]]
+            turn=col[[8,8]].copy()
+            turn[1,2]-=.033
+            turn[:,3:6]=[0.,1.,0.]
+            turn[:,7]=col[0,7]+np.array([0.,.033/.113])*(col[1,7]-col[0,7])
+            yield turn
         for i in range(n):
-            left,right=cols[side,i],cols[side,i+1]
-            indices=[0,4,5,7,8] if far else range(len(left))
-            for a,b in zip(indices,indices[1:]):
-                for p,q,r in [(left[a],right[a],right[b]),(left[a],right[b],left[b])]:
-                    out.extend([p,q,r])
+            for left,right in zip(panels(cols[side,i]),panels(cols[side,i+1])):
+                for a in range(len(left)-1):
+                    out.extend([left[a],right[a],right[a+1],left[a],right[a+1],left[a+1]])
     return np.array(out,'f')
 
 def compile_trial(site,output):
     """Derive a staging atlas and SSE meshes for every scale in a built site.
 
-    This cut is open at the sides and back. Keep the source supports until
-    the trial has been audited between the actual abutments and at both ends.
+    The rear returns into the landing bed. The sides and underside still
+    require the enclosing assembly. Audit with check_nosing.py before use.
     """
     import os
     import finish,soiling

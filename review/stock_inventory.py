@@ -50,6 +50,9 @@ CREATE TABLE IF NOT EXISTS jobs (
 CREATE TABLE IF NOT EXISTS families (
     id TEXT PRIMARY KEY, kind TEXT, operator TEXT, joint TEXT, exposure TEXT,
     profileMM TEXT, materials TEXT, lod INTEGER);
+CREATE TABLE IF NOT EXISTS raw_sources (
+    job INTEGER, material TEXT, operator TEXT, generator TEXT, caller TEXT,
+    triangles INTEGER, PRIMARY KEY(job,material));
 CREATE TABLE IF NOT EXISTS operations (
     job INTEGER, family TEXT, occurrences INTEGER, polygons TEXT, cutsMM TEXT,
     generators TEXT, callers TEXT, PRIMARY KEY(job,family));
@@ -113,15 +116,28 @@ def sha(data):
 def recipe(root):
     # A changed source kit merits another trace even if the meshes are
     # coincident. The atlas itself is checked separately on every resumption.
-    import fabric
+    import fabric,stock_trace,stock_surfaces,finish
     src = Path(fabric.__file__).resolve().parent
     files = [*sorted(src.glob('*.py')),*sorted(src.glob('*.cpp')),Path(__file__).resolve(),
              *sorted((root/'plans').glob('*.json')),root/'survey/plan.json',
              root/'materials/index.json']
+    # Packaged review modules can live outside the Fabric source tree.
+    # Do not reuse a report across changes to the attribution definitions.
+    for module in (stock_trace,stock_surfaces):
+        path=Path(module.__file__).resolve()
+        if path not in files:
+            files.append(path)
     controls = ('SURFACE_DETAIL','MASTER','KEEP_BURIED','TEST_SHIFT','MAP_PIN','PROJECT_SITE')
     inputs = [(p.name,sha(p.read_bytes())) for p in files
               if p.name!='work.json' and p.is_file()]
     versions = [importlib.metadata.version(name) for name in ('numpy','scipy','shapely')]
+    if 'leafcards' in finish.profiles:
+        import leafcards,leafsheet
+        for module in (leafcards,leafsheet):
+            path=Path(module.__file__).resolve()
+            if path not in files:
+                inputs.append((path.name,sha(path.read_bytes())))
+        inputs.append(('option:leafcards',True))
     return sha(encoded([inputs,sys.version,versions,
                         {k:os.getenv(k) for k in controls}]).encode())
 
@@ -319,6 +335,12 @@ def record(db,job,stamp,result,elapsed,error=None):
         n = db.execute("SELECT job FROM jobs WHERE profile=? AND zone=? AND piece=? AND lod=?",
                        job).fetchone()[0]
         db.execute("DELETE FROM operations WHERE job=?",(n,))
+        db.execute("DELETE FROM raw_sources WHERE job=?",(n,))
+        for material,src in report.get('rawSources',{}).items():
+            if src['triangles']!=report['rawTriangles'].get(material):
+                raise ValueError('Raw triangle count mismatch for '+material)
+            db.execute("INSERT INTO raw_sources VALUES(?,?,?,?,?,?)",
+                       (n,material,src['operator'],src['generator'],src['caller'],src['triangles']))
         for row in report['rows']:
             fields = (row['id'],row['kind'],row['operator'],row['join'],row['exposure'],
                       encoded(row['profile']),encoded(row['materials']),row['lod'])
@@ -351,6 +373,8 @@ def main():
     parser.add_argument('db',type=Path)
     parser.add_argument('--atlas',type=Path,default=Path('atlas'))
     parser.add_argument('--profile',choices=('source','game'),default='source')
+    parser.add_argument('--leafcards',action='store_true',
+                        help='Trace optional masked game foliage without baking textures')
     parser.add_argument('--trace',action='store_true')
     parser.add_argument('--pack',action='store_true')
     parser.add_argument('--bindings',type=Path,help='Optional material-review/bindings.csv')
@@ -360,6 +384,29 @@ def main():
     args = parser.parse_args()
     if args.limit is not None and args.limit<=0:
         parser.error('--limit must be positive')
+    if args.leafcards and args.profile!='game':
+        parser.error('--leafcards requires --profile game')
+    return with_foliage(args)
+
+
+def with_foliage(args):
+    # Scope activation to this inventory. Also isolate a clean trace if
+    # a caller has previously enabled leaf cards in the same interpreter.
+    import finish,relief,soiling
+    tables=finish.profiles,relief.lookup,soiling.MATERIALS
+    if not args.leafcards and all('leafcards' not in t for t in tables):
+        return run(args)
+    with patch.dict(tables[0]),patch.dict(tables[1]),patch.dict(tables[2]):
+        if args.leafcards:
+            import leafsheet
+            leafsheet.enable()
+        else:
+            for t in tables:
+                t.pop('leafcards',None)
+        return run(args)
+
+
+def run(args):
     root = Path.cwd()
     stamp = recipe(root)
     db = database(args.db)
@@ -376,6 +423,8 @@ def main():
     if (args.trace or args.pack) and todo:
         libs = {}
         meta = json.loads((root/'materials/index.json').read_bytes())
+        if args.leafcards:
+            meta.setdefault('leafcards',[1.])
         finish_path = root/'plans/finishes.json'
         finishes = json.loads(finish_path.read_bytes()) if finish_path.is_file() else {}
         for zone,key,lod in todo:

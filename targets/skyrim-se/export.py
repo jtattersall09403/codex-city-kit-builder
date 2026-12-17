@@ -13,7 +13,7 @@ from functools import lru_cache
 from pathlib import Path
 import numpy as np
 import reservations,finish
-from uvpack import pack_uv
+from uvpack import pack_uv,area2
 out=Path(os.environ.get("MESH_OUT","Data/meshes/Argonia/Gideon"))
 writer=Path(os.environ.get('NIF_WRITER',Path(__file__).resolve().parents[2]/'scratch/nifwrite'))
 @lru_cache(maxsize=1)
@@ -60,6 +60,13 @@ def surface_header(stream,key):
  stream.write(struct.pack('<I',len(label)))
  stream.write(label)
  stream.write(struct.pack('<ff',*finish.game(key)))
+def wedge_key(rows):
+ # A vertex on a folded chart can have equal position, normal and UV on
+ # both sides, but a single NIF vertex can carry just one tangent frame.
+ # pack_uv already guarantees the same winding after half quantisation.
+ flip=area2(rows[:,6:8].reshape(-1,3,2))<0
+ if flip.all() or not flip.any():return rows
+ return np.column_stack((rows,np.repeat(flip,3)))
 def bake(key,scale,distant,preset="clean"):
  if preset!='clean' and soil_strength()==0:preset='clean'
  info=model_data()['pieces'][key];groups=info[str(distant)]
@@ -88,14 +95,16 @@ def bake(key,scale,distant,preset="clean"):
    piece=v[start:start+60000]
    # Per-triangle integer UV shift preserves texel phase while bounding half-float coordinates.
    uv=piece[:,6:].reshape(-1,3,2)
-   minuv=min(minuv,pack_uv(uv,key))
+   minuv=min(minuv,pack_uv(uv,key,atlas=m=="leafcards"))
    color=None
+   keyed=wedge_key(piece)
    if preset=='clean':
-    verts,index=np.unique(piece,axis=0,return_inverse=True)
+    verts,index=np.unique(keyed,axis=0,return_inverse=True)
    else:
     # Sample in unscaled local metres, preserving the v1 index order.
-    verts,first,index=np.unique(piece,axis=0,return_index=True,return_inverse=True)
+    verts,first,index=np.unique(keyed,axis=0,return_index=True,return_inverse=True)
     color=vertex_rgb(key,m,original[start+first],preset)
+   verts=verts[:,:8]
    index=index.astype('<u2').ravel()
    parts.append((m,verts,index,color))
    points.append(verts[:,:3])
@@ -180,7 +189,7 @@ def estimate(variants,indexed=False):
    if not parts:continue
    total+=258
    if not level and info['hulls']:total+=452+136*len(info['hulls'])
-   for _,offset,n in parts:
+   for m,offset,n in parts:
     total+=362*((n+59999)//60000)+2*n
     if not indexed:
      vertices+=n*ratio/3
@@ -189,9 +198,10 @@ def estimate(variants,indexed=False):
     for first in range(0,n,60000):
      g=rows[first:first+60000].copy()
      g[:,7]=1-g[:,7]
-     pack_uv(g[:,6:].reshape(-1,3,2),key)
+     pack_uv(g[:,6:].reshape(-1,3,2),key,atlas=m=="leafcards")
      g[g==0]=0
-     vertices+=len(np.unique(g.view('V32')))
+     keyed=wedge_key(g)
+     vertices+=len(np.unique(keyed.view('V'+str(keyed.shape[1]*keyed.itemsize))))
   return total,vertices
  def size(key,painted):
   fixed,vertices=geometry(key)

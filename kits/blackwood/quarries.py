@@ -47,6 +47,45 @@ def _came(f,y,edge,side,crown):
                              (.0003,crown),(-.0043,crown-.0006),(-.0056,.0015))][::side])
     f.loft('iron',rings)
 
+def _runs(x,z,w,h,period,shift):
+    """Clip both families of lead lines to the visible plate. The original
+    glass UV origin is preserved even on a cut or phase-shifted light."""
+    a,b=7/period,4/period
+    for sign in (-1,1):
+        center=a*x+7*shift[0]+sign*(b*z+4*shift[1])
+        span=.5*(a*w+b*h)
+        for k in range(ceil(center-span),floor(center+span)+1):
+            ox=(k-center)/a
+            left=max(-w/2,ox-b*h/(2*a))
+            right=min(w/2,ox+b*h/(2*a))
+            if right-left<.012:continue
+            yield ((x+left,z+sign*(ox-left)*a/b),
+                   (x+right,z+sign*(ox-right)*a/b),sign)
+
+def _leads(f,x,y,z,w,h,period,shift,side,bed):
+    # The base is captured by the opaque plate. One length per diagonal
+    # keeps the highlights continuous, with one leading strip riding
+    # over the other at the soldered crossings.
+    for (u,v),(U,V),sign in _runs(x,z,w,h,period,shift):
+        size=hypot(U-u,V-v)
+        dx,dz=(U-u)/size,(V-v)/size
+        value=.0058 if sign>0 else .0045
+        ring=((-.0065,-.0007),(-.0017,value-.0006),(.0002,value),
+              (.0019,value-.0005),(.0065,-.0007))
+        rings=[[(u+dx*t+dz*j,y+side*q,v+dz*t-dx*j) for j,q in ring]
+                for t in (0.,size)]
+        for i in range(len(ring)-1):
+            a,b=rings
+            p=[a[i],a[i+1],b[i+1],b[i]][::-side]
+            f.face('quarry',p,(-side*shift[0],shift[1]),[(-side*X,Z) for X,_,Z in p])
+    if bed:
+        # Seat the outermost clipped leads in a rebate behind the jamb.
+        trim='iron' if f.faces.get('iron') or not f.faces.get('oak') else 'oak'
+        for s in (-1,1):
+            for X,Z,W,H in ((x+s*(w/2-.009),z,.018,h),(x,z+s*(h/2-.009),w-.033,.018)):
+                f.loft(trim,[[(X+t*W/2,Y,Z+u*H/2) for t,u in ((-1,-1),(1,-1),(1,1),(-1,1))]
+                           for Y in sorted([y-side*.002,y+side*(bed+.006)],reverse=True)])
+
 def pane(f,x,y,z,w,d,h,*,hit=False,visible=-1,shift=(0.,0.),period=1.62,bed=0.):
     """Rectangle with centre xyz and dimensions w d h. Visible face normal ±Y.
     Bed is the distance from glass face to the frame rebate. Use zero for
@@ -63,6 +102,7 @@ def pane(f,x,y,z,w,d,h,*,hit=False,visible=-1,shift=(0.,0.),period=1.62,bed=0.):
                 seq=[(a,b),(A,B),(x,z)][::-side]
                 f.face('quarry',[(X,y+side*(d*.5+(.002 if (X,Z)==(x,z) else 0)),Z) for X,Z in seq],
                        (-side*shift[0],shift[1]),[(-side*X,Z) for X,Z in seq])
+        _leads(f,x,y+visible*d*.5,z,w,h,period,shift,visible,bed)
         return
     if f.lod:
         first=len(f.faces['quarry'])

@@ -105,6 +105,36 @@ def cage(f,low,high,*,n=6):
             # Bronze keeper pin through the lower guard.
             f.beam('bronze',(k*b-.003,0,a+.013),(k*b+.012,0,a+.013),.017,rounds=7)
 
+def reflector(f,n=6):
+    """Folded brass lining returned into the iron. The front lip and the
+    concave face below the hood are visible from the street. The central
+    opening remains clear of the glass stiles.
+    """
+    profile=[(.15,.158),(.14,.16),(.139,.167),(.143,.177),(.147,.179),
+             (.155,.179),(.164,.176),(.171,.184),(.179,.204),(.184,.215),
+             (.188,.215),(.19,.206),(.176,.177),(.15,.166)]
+    if n not in (4,6):raise ValueError('Use a four or six fold reflector')
+    game=getattr(f,'profile','source')=='game'
+    if n==4:
+        profile=[(1.641,.24),(1.631,.236),(1.624,.249),(1.627,.276),
+                 (1.631,.302),(1.635,.304),(1.639,.296),(1.641,.261)]
+    elif game:
+        profile=[(.149,.158),(.139,.163),(.144,.178),(.158,.179),
+                 (.173,.189),(.184,.216),(.19,.211),(.174,.174)]
+    if game:
+        pts=[(cos(tau*j/n),sin(tau*j/n))for j in range(n)]
+    else:
+        from polish import cut_profile
+        # Round the bends of the same six folds as the oil case.
+        corners=np.array([(cos(tau*j/n),sin(tau*j/n))for j in range(n)])
+        pts=[]
+        for j,q in enumerate(corners):
+            for t in (0.,.25,.5,.75,1.):
+                pts.append(q+(.092 if n==6 else .042)*((1-t)**2*(corners[j-1]-q)+t*t*(corners[(j+1)%n]-q)))
+        profile=cut_profile(profile,'bronze')
+    rows=[[(x*r,y*r,z) for x,y in pts]for z,r in profile]
+    f.loft('bronze',rows+rows[:1],(.365,.437),cap=False)
+
 def lantern(f,wall=False,*,eye=.434):
     if getattr(f,'profile','source')=='game':
         from game_light import lantern as cut
@@ -126,7 +156,7 @@ def lantern(f,wall=False,*,eye=.434):
         ring(f,'bronze',[(-.176,.151),(-.174,.157),(-.167,.157),(-.165,.153)])
         ring(f,'iron',[(.143,.171),(.147,.177),(.163,.178),(.17,.183),
            (.174,.187),(.181,.187),(.186,.181)])
-        ring(f,'bronze',[(.151,.175),(.154,.18),(.159,.18),(.161,.176)])
+        reflector(f)
         ring(f,'iron',[(.177,.166),(.188,.2),(.191,.212),(.195,.219),
            (.202,.22),(.207,.217),(.209,.207),(.211,.195),(.23,.155),
            (.258,.109),(.28,.082),(.295,.074),(.301,.069)])
@@ -165,6 +195,7 @@ def four_light(f):
         f.box(m,0,0,z,w,w,h,.008)
     with f.at(a=pi/4):
         panes(f,(1.245,.229),(1.647,.229),n=4)
+        if not f.lod:reflector(f,4)
         if f.lod:
             ring(f,'iron',[(1.685,.325),(1.724,.342),(1.887,.099),(1.91,.067)],n=4)
         else:

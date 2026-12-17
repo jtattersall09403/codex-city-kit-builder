@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[1]
-for path in ('kits/core','kits/materials','kits/blackwood','cities/gideon'):
+for path in ('kits/core','kits/materials','kits/blackwood','cities/gideon','targets/skyrim-se'):
     sys.path.insert(0,str(ROOT/path))
 
 from fabric import Fabric
@@ -61,6 +61,58 @@ class FractureStock(unittest.TestCase):
         np.testing.assert_array_equal(x[:,[0,1,2,6,7]],y[:,[0,1,2,6,7]])
         np.testing.assert_array_equal(x[x[:,0]>.728],y[y[:,0]>.728])
         self.assertGreater(np.linalg.norm(x[:,3:6]-y[:,3:6],axis=1).max(),.05)
+
+    def test_fallen_archivolt(self):
+        from fracture import archivolt
+        from uvpack import pack_uv
+        for profile in ('source','game'):
+            for free in (-1,0,1):
+                for trim,t,d in [(False,.823,.456),(True,.174,.167)]:
+                    with self.subTest(profile=profile,free=free,trim=trim):
+                        f=Fabric('OldArc4',profile=profile)
+                        archivolt(f,'ivory',0,0,0,2.821,t,d,.001,.168,free=free,trim=trim)
+                        v=self.sealed(self.packed(f))
+                        pack_uv(v[:,6:].copy().reshape(-1,3,2),'arch')
+                        a=np.arctan2(v[:,2],v[:,0])
+                        # At the free end keep the entire moulding behind
+                        # the advance of the wider load-bearing stone.
+                        if free:
+                            recession=(a.min()-.001 if free<0 else .168-a.max())/.167
+                            if trim:self.assertGreater(recession,.37)
+                            else:self.assertLess(recession,.365)
+                        self.assertFalse(f.hulls or f.sockets)
+
+    def test_fretted_plinth(self):
+        from uvpack import pack_uv
+        section=[(-.41,.641),(.24,.661),(.31,.653),(.362,.553),(.402,.53)]
+        for profile in ('source','game'):
+            with self.subTest(profile=profile):
+                f=Fabric('SteleFoot',profile=profile)
+                battered(f,'patina',0,0,section,14,grade=-.035)
+                mesh=f.pack({'patina':[2],'basalt':[2]},detail='assembly')
+                fillet=mesh['basalt']
+                self.assertLess(fillet[:,2].min(),-.087)
+                self.assertGreater(fillet[:,2].max(),0.)
+                self.assertLess(np.linalg.norm(fillet[:,:2],axis=1).max(),.665)
+                contact=mesh['patina']
+                r=np.linalg.norm(contact[abs(contact[:,2]+.035)<.047,:2],axis=1)
+                self.assertGreater(np.ptp(r),.02)
+                for k,v in mesh.items():pack_uv(v[:,6:].copy().reshape(-1,3,2),k)
+
+    def test_whole_tile_seam(self):
+        for profile in ('source','game'):
+            f=Fabric('SteleFoot',profile=profile)
+            drum(f,'ivory','freestone',.698,.41,1.364,.365,repeat=2.)
+            mesh=self.packed(f)
+            self.sealed(mesh)
+            # Exclude the bearing cap and compare the UVs at both copies
+            # of every point on the longitudinal cut modulo tile repeats.
+            v=mesh['ivory']
+            v=v[v[:,2]>.714]
+            _,first,idx=np.unique(v[:,:3],axis=0,return_index=True,return_inverse=True)
+            delta=v[:,6:]-v[first[idx.ravel()],6:]
+            self.assertGreater(np.abs(delta).max(),.99)
+            self.assertLess(np.abs(delta-np.round(delta)).max(),1.e-5)
 
     def test_seam_and_bed(self):
         for profile in ('source','game'):

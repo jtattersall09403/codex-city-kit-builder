@@ -8,8 +8,15 @@ def area2(uv):
     return a[..., 0]*b[..., 1] - a[..., 1]*b[..., 0]
 
 
-def pack_uv(uv, key):
+def pack_uv(uv, key, *, atlas=False):
     """Modify a writable UV view. Move across whole tile repeats before changing shape."""
+    if atlas:
+        if not np.isfinite(uv).all() or (uv<0).any() or (uv>1).any():
+            raise ValueError((key,'atlas coordinates outside the sheet'))
+        encoded=area2(uv.astype('f2'))
+        if not np.all(encoded*area2(uv)>0):
+            raise ValueError((key,'collapsed or reversed atlas triangle'))
+        return float(abs(encoded).min())
     uv -= np.rint(uv.mean(axis=1, keepdims=True))
     area = area2(uv)
     if not np.all(np.isfinite(area)) or (area == 0).any():

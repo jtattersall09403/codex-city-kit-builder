@@ -63,6 +63,20 @@ def screens(f,z,r,Z,R,n):
                     tri=[a,b,mid]
                     f.face('amber',tri,shift,[(x[1],x[2]-z) for x in tri])
 
+def _button(f,x,z,r,*,n=7):
+    """Hammered guard pin. X is the tip, rear in the metal flange."""
+    rim=[(r*cos(tau*i/n+.17),r*sin(tau*i/n+.17))for i in range(n)]
+    rows=[[(x-l,y*s,z+h*s)for y,h in rim]for l,s in ((.01,1.),(.0017,.94))]
+    f.loft('bronze',rows,cap=False)
+    for i,(u,v) in enumerate(rim):
+        a,b=rows[1][i-1],rows[1][i]
+        f.face('bronze',[a,b,(x,.00053,z)],(.263,.379),[rim[i-1],(u,v),(.00053,0)])
+
+def _stile(f):
+    """Paired bends in the forward face of the folded case."""
+    profile=[(-.013,-.0145),(.009,-.0145),(.013,-.0105),(.013,.0105),(.009,.0145),(-.013,.0145)]
+    f.loft('iron',[[(r+x,y,z)for x,y in profile]for z,r in ((-.161,.132),(.157,.157))])
+
 def lantern(f,wall,eye):
     if not wall:
         bar(f,'iron',(0,0,.405),(0,0,.604),.038,n=5)
@@ -78,23 +92,27 @@ def lantern(f,wall,eye):
         fold(f,'bronze',[(-.176,.156),(-.165,.156)])
         fold(f,'iron',[(.143,.176),(.171,.181),(.192,.218),(.206,.218),(.211,.195),
                       (.248,.123),(.28,.082),(.299,.069),(.3,.049),(.339,.046)])
-        fold(f,'bronze',[(.151,.18),(.16,.18)])
+        from light_stock import reflector
+        reflector(f)
         fold(f,'iron',[(.333,.074),(.341,.073),(.345,.043)],10)
-        fold(f,'iron',[(-.297,.022),(-.277,.023),(-.27,.027),(-.263,.049),(-.256,.049),
-                       (-.253,.042),(-.247,.042),(-.24,.071),(-.229,.071),(-.224,.061),(-.215,.072)],10)
-        fold(f,'bronze',[(-.302,.019),(-.296,.032),(-.29,.032),(-.285,.021)],10)
-        fold(f,'bronze',[(-.242,.066),(-.239,.073),(-.235,.074),(-.233,.069)],10)
-        fold(f,'iron',[(-.228,.09),(-.222,.106),(-.215,.108)],10)
+        fold(f,'iron',[(-.297,.022),(-.27,.026),(-.263,.049),(-.256,.049),
+                       (-.253,.042),(-.247,.042),(-.24,.071),(-.229,.071),(-.215,.072)],12)
+        fold(f,'bronze',[(-.302,.019),(-.296,.032),(-.29,.032),(-.285,.021)],12)
+        fold(f,'bronze',[(-.242,.066),(-.239,.073),(-.235,.074),(-.233,.069)],12)
+        fold(f,'iron',[(-.228,.09),(-.222,.106),(-.215,.108)],16)
         for i in range(12):
             with f.at(a=tau*i/12):
-                bar(f,'bronze',(.058,0,.291),(.058,0,.338),.009)
+                # Both ends hidden in solid folds of the hood.
+                f.loft('bronze',[[(.058+x,y,z) for x,y in ((-.0045,-.0045),(.0045,-.0045),
+                                  (.0045,.0045),(-.0045,.0045))] for z in (.291,.338)],cap=False)
     screens(f,-.161,.131,.157,.156,6)
     for i in range(6):
         with f.at(a=i*pi/3):
-            bar(f,'iron',(.132,0,-.161),(.157,0,.157),.026,.029)
+            if f.lod:bar(f,'iron',(.132,0,-.161),(.157,0,.157),.026,.029)
+            else:_stile(f)
             if f.lod:continue
             for z,x in ((-.13,.135),(.126,.155)):
-                bar(f,'bronze',(x+.009,0,z),(x+.018,0,z),.014,n=5)
+                _button(f,x+.018,z,.0073)
             # A narrow continuous fold along the cap seam.
             pts=[(.212,.206),(.19,.211),(.12,.248),(.078,.28),(.066,.298)]
             f.loft('bronze',[[(x+d,side,z+height) for d,side,height in
@@ -110,6 +128,9 @@ def four_light(f):
         bar(f,m,(0,0,z-h*.5),(0,0,z+h*.5),w)
     with f.at(a=pi/4):
         screens(f,1.245,.229,1.647,.229,4)
+        if not f.lod:
+            from light_stock import reflector
+            reflector(f,4)
         fold(f,'iron',[(1.685,.325),(1.724,.342),(1.887,.099),(1.91,.067)] if f.lod else
              [(1.685,.315),(1.709,.344),(1.724,.344),(1.745,.281),(1.815,.177),(1.879,.101),(1.91,.067)],4)
     for i in range(4):

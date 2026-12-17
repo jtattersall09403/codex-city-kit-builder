@@ -1,0 +1,120 @@
+{
+  "cage": [
+    {
+      "key": "ProcessionTread",
+      "chart": 0,
+      "texels": 967680,
+      "max_fallback_px": 9.0,
+      "max_exposed_px": 2.8284271247461903,
+      "away_from_joints": 0,
+      "primary": 6893,
+      "residual": 1090,
+      "side": 889,
+      "rear": 0,
+      "exposed": 201
+    },
+    {
+      "key": "ProcessionTread",
+      "chart": 1,
+      "texels": 967680,
+      "max_fallback_px": 8.0,
+      "max_exposed_px": 2.0,
+      "away_from_joints": 0,
+      "primary": 5889,
+      "residual": 998,
+      "side": 632,
+      "rear": 173,
+      "exposed": 193
+    },
+    {
+      "key": "ProcessionBond",
+      "chart": 0,
+      "texels": 967680,
+      "max_fallback_px": 8.94427190999916,
+      "max_exposed_px": 2.0,
+      "away_from_joints": 0,
+      "primary": 9778,
+      "residual": 2135,
+      "side": 1201,
+      "rear": 692,
+      "exposed": 242
+    },
+    {
+      "key": "ProcessionBond",
+      "chart": 1,
+      "texels": 967680,
+      "max_fallback_px": 7.810249675906654,
+      "max_exposed_px": 1.0,
+      "away_from_joints": 0,
+      "primary": 8960,
+      "residual": 1399,
+      "side": 918,
+      "rear": 275,
+      "exposed": 206
+    }
+  ],
+  "geometry": [
+    {
+      "lod": 0,
+      "steps": 55,
+      "contact": {
+        "down": 10145520,
+        "drops": 0,
+        "low": 0,
+        "side": 2059200,
+        "exposed": 0,
+        "least_side_cover": 0.0389941930770874,
+        "minimum_clear_half": 1.8809999999999079,
+        "raised": {
+          "ProcessionLamp": 8071
+        }
+      },
+      "rear": {
+        "rays": 672000,
+        "sky": 0,
+        "backface": 0,
+        "passed_bed": 0
+      },
+      "angles": {
+        "views": 55,
+        "pixel_hits": 3572464,
+        "changes_40mm": 30157,
+        "losses_180mm": 7959,
+        "sky": 0,
+        "backface": 0,
+        "retraced": 1
+      }
+    },
+    {
+      "lod": 1,
+      "steps": 55,
+      "contact": {
+        "down": 10145520,
+        "drops": 0,
+        "low": 0,
+        "side": 2059200,
+        "exposed": 0,
+        "least_side_cover": 0.04400569200515747,
+        "minimum_clear_half": 1.8840000000000119,
+        "raised": {
+          "ProcessionLamp": 7885
+        }
+      },
+      "rear": {
+        "rays": 672000,
+        "sky": 0,
+        "backface": 0,
+        "passed_bed": 0
+      },
+      "angles": {
+        "views": 55,
+        "pixel_hits": 3580998,
+        "changes_40mm": 18782,
+        "losses_180mm": 236,
+        "sky": 0,
+        "backface": 0,
+        "retraced": 2
+      }
+    }
+  ]
+}

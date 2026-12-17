@@ -1,0 +1,10 @@
+shop only source 37447 32306
+assembly 18 materials
+iron triangles before burial 16048 after 14188
+bronze triangles before burial 11936 after 9758
+room.npz exactly reproduces all nonmetal geometry and shading
+shop only game 12865 12666
+source0 same hulls, sockets, random True changed stock []
+source1 same hulls, sockets, random True changed stock []
+game0 same hulls, sockets, random True changed stock ['iron', 'bronze']
+game1 same hulls, sockets, random True changed stock []

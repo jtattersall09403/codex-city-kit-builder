@@ -167,7 +167,7 @@ class Fabric:
     V=np.cross(l,U)
     uv=q@np.stack([U,V],axis=2)/meta[mat][0]+sh[:,None,:]
     if self.key.startswith("Lane") and mat in ("wash","setts"):uv=q[:,:,:2]/meta[mat][0]
-    if mat in ("brocade","signpaint"):uv=q[:,:,:2]
+    if mat in ("brocade","signpaint","leafcards"):uv=q[:,:,:2]
     block=np.concatenate((p,np.repeat(N[:,None,:],3,axis=1),uv),2).reshape(-1,8)
     if kind:tiles[mat].append((kind==2,block.astype('<f4')))
     else:parts.append(block)

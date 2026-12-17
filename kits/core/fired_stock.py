@@ -62,3 +62,64 @@ def stack(f,x,y,z,sections=5):
         if f.lod:stations=[stations[0],(.56,.133),(.628,.133)]+([(.68,.118)] if i+1==sections else [])
         path.extend((z+i*.68+h,r) for h,r in stations)
     vessel(f,x,y,path,.076)
+
+def fold(f,points,*,starter=False):
+    """A tapering pan course across a skew roof. Corners run counter-
+    clockwise from left lip to right lip to right head to left head.
+    """
+    p,q,b,a=np.asarray(points,dtype=float)
+    width=max(np.linalg.norm(q-p),np.linalg.norm(b-a))
+    if width<.08 or min(np.linalg.norm(b-q),np.linalg.norm(a-p))<.043:
+        raise ValueError('Short course')
+    game=getattr(f,'profile','source')=='game'
+    n=max(1,ceil(width/(3.1 if game else .97)))
+    phase=(.37+.25*cos(p[2]*7+p[0]),.44+.37*sin(8*q[2]+q[1]))
+    rows=[]
+    for j in range(n+1):
+        t=j/n
+        low=(1-t)*p+t*q
+        high=(1-t)*a+t*b
+        h=.019+.003*sin(13*phase[0]+low[0]*4+low[1]*2.3)
+        turn=.006/np.linalg.norm(high-low)
+        rows.append([low-[0,0,.006],low+[0,0,h-.005],
+                     low+turn*(high-low)+[0,0,h],high+[0,0,.002],high-[0,0,.013]])
+    closed=starter or not game
+    uv=[]
+    for row in rows:
+        distance=np.r_[0,np.cumsum(np.linalg.norm(np.diff(row+row[:1],axis=0),axis=1))]
+        uv.append([(np.linalg.norm(u-v),d) for u,v,d in zip(row+row[:1],rows[0]+rows[0][:1],distance)])
+    for left,right,p,q in zip(rows,rows[1:],uv,uv[1:]):
+        for i in range(5 if closed else 3):
+            k=(i+1)%5
+            f.face('fired',[left[i],right[i],right[k],left[k]],phase,
+                   [p[i],q[i],q[i+1],p[i+1]])
+    if closed:
+        f.face('fired',rows[0],phase)
+        f.face('fired',rows[-1][::-1],phase)
+
+
+def underlap(f,start,end,count,r):
+    """Upper rib from one hidden bearing to another, on a continuous
+    bed. Each exposed section bows over the next joint. The broad
+    virtual underside is already closed off by the pan field.
+    """
+    if start>=end or r<.02 or count<1:raise ValueError('Invalid rolled bearing')
+    n=6
+    span=(end-start)/count
+    grain=((11.2*f.org[0]+f.org[2])%1,(3.66*f.org[1]-f.org[2])%1)
+    prev=None
+    for i in range(count+1):
+        h=start+i*span
+        R=r-.005*i/count
+        row=[]
+        for j in range(n+1):
+            a=pi*j/n
+            s=R+.0012*sin(a*4+5*h+grain[0]*6)
+            row.append((s*cos(a),h,s*sin(a)))
+        if prev:
+            for j in range(n):
+                u=pi*r*j/n
+                v=pi*r*(j+1)/n
+                f.face('smoked',[prev[j+1],prev[j],row[j],row[j+1]],grain,
+                       [(v,h-span),(u,h-span),(u,h),(v,h)])
+        prev=row

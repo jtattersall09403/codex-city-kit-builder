@@ -63,6 +63,11 @@ def material(b,m,root='materials',*,soiled=False):
   if linear:tex.image.colorspace_settings.name='Non-Color'
   return tex
  diffuse=image(m,False);normal=image(m+'_n',True)
+ if m=='leafcards':
+  coverage=image(m+'_a',True)
+  test=n.new('ShaderNodeMath');test.operation='GREATER_THAN'
+  test.inputs[1].default_value=.5
+  nt.links.new(coverage.outputs[0],test.inputs[0]);nt.links.new(test.outputs[0],bs.inputs['Alpha'])
  norm=n.new('ShaderNodeNormalMap');norm.inputs['Strength'].default_value=p.normal
  nt.links.new(normal.outputs[0],norm.inputs['Color']);nt.links.new(norm.outputs[0],bs.inputs['Normal'])
  if (root/(m+'_r.png')).is_file():
@@ -159,3 +164,7 @@ def main():
  for k in keys:bake(k)
  Path('atlas/response.json').write_text(json.dumps({k:response(k) for k in keys},indent=1))
 if __name__=='__main__':main()
+
+def optional_profiles():
+ """Sheet responses are activated only when the corresponding bake is requested."""
+ return {'leafcards':profiles['leaf'],'steptile':Finish(.94,.45,1,.37,13,.43,12,124)}

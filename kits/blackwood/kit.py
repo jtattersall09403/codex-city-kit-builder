@@ -61,8 +61,10 @@ def curtain(f,gate=False):
  for s in [-1,1]:f.socket('join',s*3.2,0,0,s*pi/2)
 
 def garland(f,width=2.6,height=2):
- if f.lod:return
  from fibre_stock import vine,blade
+ from leafcards import hanging,selected
+ cards=selected(f)
+ if f.lod and not cards:return
  for i in range(10):
   x=f.r.uniform(-width/2,width/2)
   L=height*f.r.uniform(.13,1.03)
@@ -77,8 +79,9 @@ def garland(f,width=2.6,height=2):
    for sign in (1,-1):
     u=f.r.uniform(.033,.083);m=f.r.choice(['moss','leaf','leaf'])
     with f.at(*q,a=f.r.uniform(-.65,.65)):
-     blade(f,m,sign,u,phase,broad=False)
-  vine(f,path,0.014)
+     if not cards:blade(f,m,sign,u,phase,broad=False)
+  if cards:hanging(f,path,0.014,i,broad=False)
+  else:vine(f,path,0.014)
 
 from carving import banner as flag,relief,spout,repairs,tablet
 def tower(f,roof=True,*,design=None):

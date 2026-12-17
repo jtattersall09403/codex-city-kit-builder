@@ -16,6 +16,7 @@ import sys
 
 import numpy as np
 from fabric import Fabric
+import stock_surfaces
 from dressed_stock import eligible
 
 ROOM_ALIASES = {'clay':'fired', 'umber':'smoked'}
@@ -190,6 +191,12 @@ RULES = {
     'fittings.hood': (
         'awning cloth','turned hem','street frontage',
         lambda a: (dict(strips=11),None)),
+    'fired_stock.fold': (
+        'splayed pan','lapped heel','roof',
+        lambda a: (dict(starter=bool(a['starter'])),mm(a['width']))),
+    'fired_stock.underlap': (
+        'bedded cover','lapped heel','roof',
+        lambda a: (dict(radius=mm(a['r']),spans=a['count']),mm(a['end']-a['start']))),
     'fired_stock.vessel': (
         'open fired sleeve','rolled socket','rainwater and smoke',
         lambda a: (dict(stations=[[mm(z-a['profile'][0][0]),mm(r)] for z,r in a['profile']],
@@ -274,6 +281,8 @@ RULES = {
         'bloom','applied relief','trim',
         lambda a: (dict(width=mm(a['w']),height=mm(a['h'])),None)),
 }
+RULES.update(stock_surfaces.composites(mm,shape))
+
 # Context is distinct from a surveyed visibility or physical contact test.
 JOINS = {
     'homestead.bay': 'wall bay', 'homestead.bay.<locals>.wall':'wall infill',
@@ -325,6 +334,10 @@ def operation(method, a, lod, site, environment):
     elif method == 'loft':
         p = shape([v for ring in a['rings'] for v in ring])
         p.update(rings=len(a['rings']),cap=bool(a['cap']))
+        if a.get('wrap') is not None:
+            p['wrap'] = bool(a['wrap'])
+        if site=='thatching.hem':
+            op,joint,exposure = 'reed fringe strip','eave return','roof'
     elif method == 'slab':
         p = dict(shape(a['outline']),depth=mm(a['d']))
     elif method == 'bedding':
@@ -335,6 +348,15 @@ def operation(method, a, lod, site, environment):
                  rise=mm(a['rise'] or a['r']),segments=int(a['n']),key=bool(a['key']))
     else:
         raise ValueError(method)
+    if lod:
+        # Fabric drops box and beam bevels, halves the side count of
+        # turnings (including round beams), and uses seven arch segments.
+        if method in ('box','beam') and 'bevel' in p:
+            p['bevel'] = 0.
+        if method in ('turn','beam') and 'sides' in p:
+            p['sides'] = max(5,p['sides']//2)
+        if method=='arch':
+            p['segments'] = 7
     return (op,p,joint,exposure,length)
 
 
@@ -379,6 +401,8 @@ class TracedFabric(Fabric):
         self._rules = RULES if rules is None else rules
         self._last = None
         self._events = []
+        self.raw = stock_surfaces.RawGroups(key)
+        self._panels = {}
 
     def _sizes(self):
         return Counter({m:len(rows) for m,rows in self.faces.items() if rows})
@@ -421,6 +445,28 @@ class TracedFabric(Fabric):
             source = caller(active.f_back) if active.f_back else origin
             kind = 'composite'
         elif method=='face':
+            origin = symbol(frame)
+            panel = None
+            if self._rules is RULES:
+                panel = stock_surfaces.panel(origin,frame.f_locals,next(iter(delta)),
+                    args[1] if len(args)>1 else kwargs['p'],self.lod,self.key,mm,shape)
+            if panel is not None:
+                op,joint,exposure,p,part = panel
+                # Direct faces can be interspersed with other stock. Keep
+                # one frame per registered site and count each cut once.
+                if origin not in self._panels or self._panels[origin][0] is not frame:
+                    self._panels[origin] = (frame,{})
+                units = self._panels[origin][1]
+                token = (op,part)
+                self._last = None
+                if token in units:
+                    units[token].update(delta)
+                    return
+                units[token] = delta
+                definition = dict(kind='surface',operator=op,profile=p,join=joint,
+                                  exposure=exposure,lod=self.lod)
+                self._events.append([definition,origin,caller(frame),None,delta])
+                return
             # Unclassified facets are accounted for, never treated as pins,
             # blocks, etc. Their count is reported independently.
             op,p,joint,exposure,length = 'facet',{},'unclassified',self._environment,None
@@ -448,6 +494,7 @@ class TracedFabric(Fabric):
     def finish(self):
         """Seal emission. Resolve stock and check coverage before any remaps."""
         self._last = None
+        self._panels.clear()
         self._closed = True
         recorded,groups = Counter(),{}
         for fields,origin,source,length,delta in self._events:
@@ -469,6 +516,7 @@ class TracedFabric(Fabric):
         if actual!=recorded:
             raise ValueError(f'unaccounted emission {self.key} added {actual-recorded} removed {recorded-actual}')
         return dict(piece=self.key,lod=self.lod,polygons=sum(actual.values()),
+                    rawSources=self.raw.sources() if isinstance(self.raw,stock_surfaces.RawGroups) else {},
                     rawTriangles={k:len(v)//3 for k,v in self.raw.items()},
                     rows=[groups[token] for token in sorted(groups)])
 

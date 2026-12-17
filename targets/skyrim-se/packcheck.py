@@ -47,6 +47,24 @@ VERTEX=np.dtype([('xyz','<f4',3),('bx','<f4'),('uv','<f2',2),('normal','u1',3),(
 
 PAINTED=np.dtype(VERTEX.descr+[('rgba','u1',4)])
 
+def check_surface(n,raw,offset,mat,painted):
+ """Only masked vegetation has double-sided shading and an alpha test."""
+ shader=n.i32(offset+92)
+ if not 0<=shader<len(n.types) or n.types[shader]!='BSLightingShaderProperty':
+  raise ValueError((mat,'invalid lighting shader'))
+ card=mat=='leafcards'
+ flags=struct.unpack_from('<II',raw,n.offsets[shader]+16)
+ expected=0x8001 | (0x20 if painted else 0) | (0x10 if card else 0)
+ if flags!=(0x80000301,expected):raise ValueError((mat,'unexpected shader flags',flags))
+ alpha=n.i32(offset+96)
+ if card:
+  if not 0<=alpha<len(n.types) or n.types[alpha]!='NiAlphaProperty':
+   raise ValueError((mat,'missing cutout property'))
+  if struct.unpack_from('<HB',raw,n.offsets[alpha]+12)!=(4844,127):
+   raise ValueError((mat,'wrong cutout threshold or flags'))
+ elif alpha!=-1:raise ValueError((mat,'unexpected alpha property'))
+ return shader
+
 @lru_cache(maxsize=40)
 def decode(path):
  raw=path.read_bytes();n=Nif(raw);reader=_Reader(n)
@@ -61,12 +79,12 @@ def decode(path):
   dtype=PAINTED if painted else VERTEX
   assert kind=='BSTriShape' and n.u32(o+4)==0 and (painted or desc==0x1b00000650407)
   assert nt and nv and size==nv*dtype.itemsize+nt*6
-  shader=n.i32(o+92);tex=n.i32(n.offsets[shader]+40)
-  assert n.types[shader]=='BSLightingShaderProperty' and n.types[tex]=='BSShaderTextureSet'
-  assert struct.unpack_from('<II',raw,n.offsets[shader]+16)==(0x80000301,0x8021 if painted else 0x8001)
   name=n.strings[n.i32(o)]
   assert name.endswith(str(shape))
   mat=name[:-len(str(shape))];shape+=1
+  shader=check_surface(n,raw,o,mat,painted)
+  tex=n.i32(n.offsets[shader]+40)
+  assert 0<=tex<len(n.types) and n.types[tex]=='BSShaderTextureSet'
   offset=n.offsets[tex]+4
   for suffix in ['.dds','_n.dds']:
    length=n.u32(offset);offset+=4
@@ -76,6 +94,10 @@ def decode(path):
   if painted:assert np.all(v['rgba'][:,3]==255)
   index=np.frombuffer(raw,'<u2',nt*3,o+116+nv*dtype.itemsize)
   assert np.isfinite(v['bx']).all() and np.isfinite(v['uv']).all()
+  if mat=='leafcards':
+   # Atlas quarters cannot be translated through a repeat like tiled stock.
+   if (v['uv']<0).any() or (v['uv']>1).any():
+    raise ValueError((mat,'atlas coordinates outside the sheet'))
   parts[mat].append(v[index])
  c=collision(raw)
  assert not c.skipped

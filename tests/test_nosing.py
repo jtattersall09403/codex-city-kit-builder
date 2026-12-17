@@ -34,3 +34,51 @@ class Tread(unittest.TestCase):
             self.assertAlmostEqual(p[0,6],127/255,places=5)
             sheet=tb.dilate(p.reshape(1,2,7),good.reshape(1,2),2)
             np.testing.assert_equal(sheet[4,5],p[0])
+
+    def test_rear_landing(self):
+        # The highest rear station can stand 2.4 mm above nominal grade.
+        # Bridge the 22.6 mm hinge bed at every X, including broken joints.
+        for phase in (0,1):
+            for lod in (0,1):
+                v=nosing.tread(phase,lod)
+                rear=v[np.isclose(v[:,1],.183)]
+                xs=np.unique(rear[:,0])
+                self.assertEqual(list(xs[[0,-1]]),list(np.float32([-2.415,2.415])))
+                for x in xs:
+                    col=rear[rear[:,0]==x]
+                    top=col[col[:,5]>.96]
+                    face=col[col[:,4]>.99]
+                    self.assertTrue(len(top)>0 and len(face)>0)
+                    self.assertEqual(top[:,2].max(),face[:,2].max())
+                    self.assertLess(face[:,2].min(),-.029)
+                if lod:
+                    crest=v[np.isclose(v[:,1],v[:,1].min())]
+                    self.assertLessEqual(crest[:,1].min(),-.204)
+                    self.assertAlmostEqual(crest[:,2].max(),0.,places=6)
+
+    def test_cage_retry(self):
+        # A deep mortar bed gets its own colour. A true gap remains
+        # marked for bounded dilation. Near texels keep their first hit.
+        floor=np.array([[0,0,0,0,0,1,0,0],[1,0,0,0,0,1,1,0],[0,1,0,0,0,1,0,1]],'f')
+        bed=floor.copy()
+        bed[:,0]+=1
+        bed[:,2]-=.092
+        c=np.ones((2,2,3),'f')
+        maps={'oak':(c*110,c*[127,127,255],c[:,:,:1]*127,finish.profiles['oak'])}
+        model=tb.Model({'oak':np.vstack([floor,bed])},maps)
+        p=np.array([[.25,.25,0],[1.25,.25,0],[2.25,.25,0]])
+        frame=np.tile(np.eye(3),(3,1,1))
+        primary,pix=tb.project(model,p,frame,.009)
+        mask,values,count=nosing.transfer(model,p,frame)
+        self.assertEqual(count,2)
+        self.assertEqual(mask.tolist(),[True,True,False])
+        np.testing.assert_equal(values[primary],pix[primary])
+        self.assertGreater(values[1,0],0)
+        self.assertLess(values[1,0],values[0,0])
+        # No chart drift across the split texture at the centre datum.
+        for phase in (0,1):
+            a,f=nosing.strip_samples(phase,0,0,1)
+            b,g=nosing.strip_samples(phase,1,0,1)
+            np.testing.assert_allclose(a[-1,1:],b[0,1:])
+            np.testing.assert_allclose(a[-1,0],-b[0,0])
+            np.testing.assert_allclose(f[-1],g[0])

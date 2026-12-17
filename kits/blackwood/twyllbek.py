@@ -25,14 +25,26 @@ def crownstone(f,x,y,z,w,d,h,rng):
  for j in range(len(b)):f.face('patina',[peak,b[j-1],b[j]])
 
 def tendril(f,pts,thick,mat='moss',taper=.78):
- # Connect successive pentagonal sections on the same centreline as the petioles.
- n=4 if f.lod else 6;rows=[];last=None
+ # Keep every petiole station. Slender shoots use four sides in game.
+ plant=mat in ('moss','worn') and getattr(f,'profile','source')=='game'
+ n=4 if f.lod or plant else 6;rows=[];last=None
  for i,c in enumerate(pts):
   dz=unit(np.subtract(pts[min(i+1,len(pts)-1)],pts[max(i-1,0)]))
   dx=unit(np.cross(dz,[0,1,0] if abs(dz[1])<.93 else [1,0,0])) if last is None else unit(last-dz*np.dot(dz,last))
   last=dx;dy=np.cross(dz,dx);r=thick*(1-taper*i/(len(pts)-1))
   rows.append([c+r*(cos(a*tau/n)*dx+sin(a*tau/n)*dy) for a in range(n)])
  f.loft(mat,rows)
+
+def folded_leaf(f,material,outline,centre,depth):
+ # Two distinct hubs meet a shared perimeter. Face each fan away from
+ # the other, even on a mirrored shoot. Avoid coplanar reversed cards.
+ p=np.asarray(outline,float)
+ mid=p.mean(axis=0)
+ normal=unit(np.cross(p-mid,np.roll(p,-1,axis=0)-mid).sum(axis=0))
+ shift=normal*(depth*.5)
+ for i in range(len(p)):
+  f.face(material,[centre+shift,p[i-1],p[i]])
+  f.face(material,[centre-shift,p[i],p[i-1]])
 
 def foliage(f,x,y,z,fall,w,seed):
  # The woody leader begins inside a bedding joint. Side shoots curl back
@@ -59,9 +71,8 @@ def foliage(f,x,y,z,fall,w,seed):
      mid=k*.53+[0,-.035,.031]
      chain=[(0,0,0),(.14*sign*q,-.34*q,.31*q),(.68*sign*q,-.32*q,.18*q),
             (.89*sign*q,-.31*q,-.27*q),k,(-.086*sign*q,-.62*q,-.87*q),(-.21*sign*q,-.58*q,-.36*q)]
-     for n in range(len(chain)):
-      tri=[mid,chain[n-1],chain[n]]
-      f.face(m,tri);f.face(m,tri[::-1])
+     if getattr(f,'profile','source')=='game':del chain[1]
+     folded_leaf(f,m,chain,mid,.083*q)
 
 def pier(f,x,y,h,seed,rich=False):
  rng=random.Random(seed);B=f.box
@@ -241,7 +252,14 @@ def remnant(f,length,angle):
     with f.at(0,3.21,0,-pi/2):wedge(f,'patina',a,b,2.831,.759,.228,.418)
     continue
    with f.at(0,3.21,0,axes=np.array([[1.,0,0],[0,0,1.],[0,-1.,0]])):
-    voussoir(f,'freestone',0,0,0,2.821,.823,.533+rng.uniform(-.077,.041),a-pi/2,b-pi/2,2.821)
+    depth=.533+rng.uniform(-.077,.041)
+    if j in (0,length-1):
+     from fracture import archivolt
+     for mat,y,r,w,d in (('freestone',0.,2.821,.823,depth),
+                         ('ivory',-.277,2.921,.174,.167),('patina',-.265,3.386,.18,.191)):
+      archivolt(f,mat,0,y,0,r,w,d,a-pi/2,b-pi/2,free=1 if j else -1,trim=bool(y))
+     continue
+    voussoir(f,'freestone',0,0,0,2.821,.823,depth,a-pi/2,b-pi/2,2.821)
     voussoir(f,'ivory',0,-.277,0,2.921,.174,.167,a-pi/2,b-pi/2,2.921)
     voussoir(f,'patina',0,-.265,0,3.386,.18,.191,a-pi/2,b-pi/2,3.386)
 
@@ -481,22 +499,28 @@ def cairn(f):
 def underleaf(f,x,y,z,height,radius,rng):
  # Low plants rise from mortar beds with a folded rib and pointed blades.
  # Split each blade along the rib, bending increasingly towards its tip.
+ from leafcards import selected,lance
+ cards=selected(f)
  for i in range(5 if f.lod else 11):
   a=i*2.39996+rng.uniform(-.375,.375);H=height*rng.uniform(.31,1.139);R=radius*rng.uniform(.463,1.18)
   b=rng.uniform(.073,.186);tw=rng.uniform(-.16,.16);curl=rng.uniform(.077,.626)
   mat='moss' if i%5==0 else 'leaf'
   with f.at(x,y,z,a):
-   last=None
-   for t in ([0,.5,1] if f.lod else [0,.246,.45,.702,.875,1]):
+   if cards:
+    lance(f,H,R,b,tw,curl,weathered=i%4==2)
+    continue
+   # Keep the arch and crisp midrib, then close the underside
+   # across both outer margins. Fold to points at ground and tip.
+   rows=[]
+   for t in ([.5] if f.lod else [.246,.45,.702,.875]):
     h=H*(1.42*t-(.42+curl)*t**2)
     k=R*(.42*t+.58*t**2)
-    d=b*max(.012,sin(pi*t)**.82)
-    line=[(k,tw*t*t+side*d,h-d*.344*abs(side)) for side in (-1,0,1)]
-    if last:
-     for j in [0,1]:
-      p=[last[j],line[j],line[j+1],last[j+1]]
-      f.face(mat,p);f.face(mat,p[::-1])
-    last=line
+    d=b*sin(pi*t)**.82
+    rows.append([(k,tw*t*t+side*d,h-d*.344*abs(side)) for side in (1,0,-1)])
+   f.loft(mat,rows,cap=False)
+   for j in range(3):
+    f.face(mat,[(.009,0,0),rows[0][j],rows[0][j-1]])
+    f.face(mat,[(R,tw,H*(1-curl)),rows[-1][j-1],rows[-1][j]])
 
 def thicket(f,variant):
  rng=random.Random(649+variant)
@@ -515,23 +539,28 @@ def thicket(f,variant):
 def brake(f,x,y,z,seed):
  # Pinnate ferns. Pin each folded leaflet to the rachis between two bends.
  if f.lod:return
+ from leafcards import frond,selected
+ cards=selected(f)
  rng=random.Random(seed)
  for i in range(6):
   R=rng.uniform(.429,.867);H=rng.uniform(.506,.881)
   with f.at(x,y,z,i*2.4+rng.uniform(-.389,.612)):
    axis=[(R*(.31*t+.69*t*t),.044*sin(t*5),H*t*(1.69-1.09*t)) for t in np.linspace(0,1,12)]
-   tendril(f,axis,.011,'moss')
+   tendril(f,axis[:3] if cards else axis,.011,'moss')
+   if cards:frond(f,axis,.423,roll=.24*sin(4.12*i+R))
    for j,P in enumerate(axis[2:]):
     for side in (-1,1):
      r=(1-j*.084)*rng.uniform(.134,.205);u=.039+.073*(j/10)
      m='moss' if (i+j)%5==2 else 'leaf'
+     if cards:continue
      with f.at(*P):
       tip=(u,side*r,.063-r*.51)
       fold=(u*.43,side*r*.55,.026)
       edge=[(0,0,0),(u*.41-r*.21,side*r*.589,.008),tip,(u*.46+r*.24,side*r*.488,.009)]
-      for k in range(4):
-       leaf=[edge[k-1],edge[k],fold]
-       f.face(m,leaf);f.face(m,leaf[::-1])
+      # Draw the hub towards the centroid as the last pinnules narrow.
+      # Keep the far fold within the projected margins on mirrored tips.
+      centre=np.mean(edge,axis=0)*.75+np.array(fold)*.25
+      folded_leaf(f,m,edge,centre,.003+.025*r)
 
 def soil(f,w,d,crack):
  rng=random.Random(f.key)

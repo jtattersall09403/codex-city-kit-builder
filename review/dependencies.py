@@ -141,7 +141,7 @@ def render_statements(tree):
  import ast
  body=[s for s in tree.body if not(isinstance(s,ast.If) and not s.orelse
        and ast.unparse(s.test)=="__name__ == '__main__'")]
- unused={'bake','game','game_mask','main','publish','response'}
+ unused={'bake','game','game_mask','main','publish','response','optional_profiles'}
  while True:
   referenced={n.id for stmt in body for n in ast.walk(stmt) if isinstance(n,ast.Name) and isinstance(n.ctx,ast.Load)}
   filtered=[s for s in body if not (isinstance(s,ast.FunctionDef) and s.name in unused-referenced
@@ -190,6 +190,25 @@ def finish_inputs(path,stable=False,assignment='assign',*,room=False):
  if not path.exists():return None,{}
  source=path.read_text()
  tree=ast.parse(source)
+ # Treat cutout-only code as a dependency of its material. Conditional
+ # statements with an else, dynamic tests or references are kept intact.
+ cutout=[]
+ if assignment=='assign':
+  lines=source.splitlines(keepends=True)
+  referenced={n.id for n in ast.walk(tree) if isinstance(n,ast.Name) and isinstance(n.ctx,ast.Load)}
+  for fn in tree.body:
+   if not isinstance(fn,ast.FunctionDef):continue
+   if fn.name=='material':
+    for node in fn.body:
+     if isinstance(node,ast.If) and not node.orelse and ast.unparse(node.test)=="m == 'leafcards'":
+      cutout.append(ast.get_source_segment(source,node))
+      lines[node.lineno-1:node.end_lineno]=['']*(node.end_lineno-node.lineno+1)
+   if fn.name=='optional_profiles' and fn.name not in referenced and not fn.decorator_list and not fn.returns and not fn.args.defaults and not fn.args.kw_defaults and not fn.args.args:
+    cutout.append(ast.get_source_segment(source,fn))
+    lines[fn.lineno-1:fn.end_lineno]=['']*(fn.end_lineno-fn.lineno+1)
+  if cutout:
+   source=''.join(lines)
+   tree=ast.parse(source)
  profiles={};common=[]
  body=render_statements(tree) if room else tree.body
  for statement in body:
@@ -204,6 +223,7 @@ def finish_inputs(path,stable=False,assignment='assign',*,room=False):
   # Blender and system Python can omit different empty fields in ast.dump.
   common.append(ast.get_source_segment(source,statement) if stable else ast.dump(statement))
  if room and assignment=='assign':profiles=room_profiles(body,profiles)
+ if cutout:profiles['leafcards']=[profiles.get('leaf'),key(cutout)]
  return key(common),profiles
 
 def soil_paths(source):

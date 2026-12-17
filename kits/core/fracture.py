@@ -2,7 +2,7 @@
 from math import tau, pi, sin, cos, hypot, atan2, tanh, ceil
 
 
-def wrap(f,material,rows,radius,angles,*,spread=None):
+def wrap(f,material,rows,radius,angles,*,spread=None,repeat=None):
     """Develop a stack of irregular round courses onto a single sheet.
 
     The first station is the back seam. Developed vertical distances include
@@ -12,6 +12,20 @@ def wrap(f,material,rows,radius,angles,*,spread=None):
     n=len(rows[0])
     def ring(row):
         return row+[row[0]]
+    def chart(u,v):return u,v
+    if repeat is not None:
+        # If a full tile or its diagonal fits the perimeter closely,
+        # rotate the entire chart so the back seam lands on repeats of
+        # the same texel. Develop the vertical distances at true scale.
+        if repeat<=0:raise ValueError('expected positive material repeat')
+        run=radius*tau
+        cycles=max(1,round(run/repeat))
+        a,b=min(((cycles,0),(cycles,1),(max(1,cycles-1),1)),key=lambda q:abs(run-repeat*hypot(*q)))
+        length=hypot(a,b)
+        if abs(length*repeat-run)<.18*run:
+            def chart(u,v):
+                q=u*repeat/run
+                return q*a-v*b/length,q*b+v*a/length
     prior=ring(rows[0])
     height=[p[2] for p in prior]
     distance=[radius*(a-angles[0]) for a in angles]+[radius*tau]
@@ -21,11 +35,9 @@ def wrap(f,material,rows,radius,angles,*,spread=None):
         following=([radius*(a-angles[0]+spread(a,j)) for a in angles]
                    +[radius*(tau+spread(angles[0],j))]) if spread else distance
         for i in range(n):
-            a,b=distance[i:i+2]
-            c,d=following[i:i+2]
             f.face(material,[prior[i],prior[i+1],current[i+1],current[i]],
-                   uv=[(a,height[i]),(b,height[i+1]),
-                       (d,level[i+1]),(c,level[i])])
+                   uv=[chart(distance[i],height[i]),chart(distance[i+1],height[i+1]),
+                       chart(following[i+1],level[i+1]),chart(following[i],level[i])])
         prior,height,distance=current,level,following
 
 
@@ -36,11 +48,13 @@ def _flake(a,at,left,right,depth):
     return depth*max(0.,min(1.-.34*t,1.38*(1.-t)))
 
 
-def drum(f,stone,core,z0,r0,z1,r1,*,phase=0.,seam=1.25*pi):
+def drum(f,stone,core,z0,r0,z1,r1,*,phase=0.,seam=1.25*pi,repeat=None):
     """Tapered remnant split obliquely through the core. Dimensions in metres.
 
     z0/r0 fix the lower bearing. z1/r1 give the centre and nominal radius
     of the fracture. Rotate the bedding plane with phase, independent of UVs.
+    Supply repeat in metres for seamless circumferential sampling when the
+    material permits a close whole-tile match.
     """
     from polish import circle
     if min(r0,r1,z1-z0)<=0:raise ValueError('invalid broken drum dimensions')
@@ -88,7 +102,8 @@ def drum(f,stone,core,z0,r0,z1,r1,*,phase=0.,seam=1.25*pi):
         # scars put a saw cut through every edge station on the rim.
         return max(_flake(b,.79,.42,.24,.341),_flake(b,1.06,.116,.29,.14),
                    _flake(b,-1.81,.16,.53,.21),_flake(b,-1.28,.138,.09,.099),
-                   _flake(b,2.64,.228,.19,.127))
+                   _flake(b,2.64,.228,.19,.127),_flake(b,-2.59,.297,.17,.223),
+                   _flake(b,-.597,.231,.139,.142))
     layers=[(0,0),(.46,0),(.78,.13),(.92,.4),(1.,1.)] if f.lod else [
         (0,0),(.131,0),(.251,0),(.316,0),(.442,0),(.526,0),(.629,.012),(.76,.026),(.87,.074),
         (.943,.133),(.966,.499),(.991,.65),(1.,1.)]
@@ -119,7 +134,9 @@ def drum(f,stone,core,z0,r0,z1,r1,*,phase=0.,seam=1.25*pi):
             # abruptly. The fault forks across the face of the cylinder.
             for x,y,width,thickness,depth in ((1.147,.451,.282,.204,.076),
                     (1.285,.296,.187,.153,.026),(.118,.568,.244,.312,.047),
-                    (-.05,.288,.189,.146,.043),(2.41,.71,.401,.124,.039)):
+                    (-.05,.288,.189,.146,.043),(2.41,.71,.401,.124,.039),
+                    (-2.41,.638,.293,.251,.087),(-2.177,.33,.177,.164,.052),
+                    (-.72,.523,.347,.166,.064),(-.58,.267,.135,.135,.037)):
                 g=atan2(sin(b-x),cos(b-x))
                 weather+=depth*max(0.,min(1.,1.81-abs(g)*1.81/width,
                                       2.62-abs(t-y-.27*g)*2.62/thickness))
@@ -141,7 +158,7 @@ def drum(f,stone,core,z0,r0,z1,r1,*,phase=0.,seam=1.25*pi):
         t=layers[j][0]
         return (open_cut(a,crack,.067)*min(1.,max(0.,(t-.435)/.28))
                +open_cut(a,crack+.289,.052)*min(1.,max(0.,(t-.531)/.276)))
-    wrap(f,stone,rows,(r0+r1)*.5,angles,spread=None if f.lod else spread)
+    wrap(f,stone,rows,(r0+r1)*.5,angles,spread=None if f.lod else spread,repeat=repeat)
     lower=rows[0]
     upper=rows[-1]
     def flat(material,poly):
@@ -191,8 +208,13 @@ def head(f,stone,core,width,depth,height,*,phase=0.,exposure=1.):
         u=x/X*cos(phase)+y/Y*sin(phase)
         v=y/Y*cos(phase)-x/X*sin(phase)
         step=tanh(19*(v-.286*u-.228))
-        return height*(.682-.146*u+.076*step+.018*sin(8*v+u)
-                       +.012*cos(10*u-5*v)+.009*sin(16*v-7*u))
+        # A second lamina shears away from the same sloping fault.
+        # Carry it across the core. Stop before the opposite arris.
+        sheet=max(0.,min(1.,22*(v-.332*u+.33),14*(.223-v+.28*u),
+                        8*(u+.512),6*(.658-u)))
+        return height*(.678-.146*u+.082*step+.012*sin(8*v+u)
+                       +.017*cos(10*u-5*v)+.007*sin(16*v-7*u)
+                       -.094*sheet*exposure)
     game=getattr(f,'profile','source')=='game'
     small=min(width,depth)<.15
     levels=(((0.,0.),(1.,1.)) if f.lod else
@@ -215,12 +237,18 @@ def head(f,stone,core,width,depth,height,*,phase=0.,exposure=1.):
             theta=atan2(v/Y,u/X)-phase
             flake=max(_flake(theta,.419,.421,.154,.27),
                       _flake(theta,.91,.13,.18,.075),
-                      _flake(theta,-2.31,.15,.359,.168))
+                      _flake(theta,-2.31,.15,.359,.168),
+                      _flake(theta,2.31,.279,.173,.254),
+                      _flake(theta,-.87,.316,.181,.189))
             loss=exposure*(flake+.024*(1.+sin(13*theta)*cos(7*theta)))
             top=plane(u,v)-height*loss*.804
             retreat=.043+loss
             for ring,(h,w) in zip(rings,levels):
-                shrink=1.-w*retreat*r/max(X,Y)
+                # A plate comes away from the side below the primary
+                # break, dying sharply into a broad shoulder on the bed.
+                lip=exposure*_flake(theta+.18*h,-1.784,.462,.23,.065)
+                lip*=max(0.,1.-abs(h-.71)*3.46)
+                shrink=1.-(w*retreat+lip)*r/max(X,Y)
                 ring.append((u*shrink,v*shrink,h*top))
         lengths.append(start+length)
     wrap(f,stone,rings,lengths[-1]/tau,[tau*u/lengths[-1] for u in lengths[:-1]])
@@ -229,14 +257,51 @@ def head(f,stone,core,width,depth,height,*,phase=0.,exposure=1.):
     for j,p in enumerate(rings[0]):
         face(stone,[(0,0,0),p,rings[0][j-1]])
     last=rings[-1]
-    paths=(.705,) if small else (.791,.431) if game else (.902,.693,.401)
+    if not small and not f.lod:
+        # Follow the bedding seam with paired rows. A convex inner bed
+        # lets the triangulation follow these rows instead of drawing a
+        # fan of long ridges toward one point in the middle of every cap.
+        from scipy.spatial import Delaunay
+        rows=[]
+        for station in range(len(last)):
+            x0,y0,_=rings[0][station]
+            t=.57/hypot(x0/X,y0/Y)
+            u,v=x0*t,y0*t
+            rows.append((u,v,plane(u,v)))
+        if not game:
+            half=[]
+            for (x,y,z),(a,b,_) in zip(last,rows):
+                u,v=.64*x+.36*a,.64*y+.36*b
+                half.append((u,v,plane(u,v)+(z-plane(x,y))*.27))
+            for j,p in enumerate(half):face(core,[last[j-1],last[j],p,half[j-1]])
+            last=half
+        for j,p in enumerate(rows):face(core,[last[j-1],last[j],p,rows[j-1]])
+        for k in range(5 if game else 9):
+            u=-.443+.886*k/(4 if game else 8)
+            for boundary in (-.37,-.28,.176,.278):
+                v=.286*u+boundary+.018*sin(u*12+phase)
+                if hypot(u,v)>.511:continue
+                x=X*(u*cos(phase)-v*sin(phase))
+                y=Y*(v*cos(phase)+u*sin(phase))
+                rows.append((x,y,plane(x,y)))
+        for i,j,k in Delaunay([(x/X,y/Y) for x,y,z in rows]).simplices:
+            face(core,[rows[i],rows[j],rows[k]])
+        return
+    paths=(.705,)
+    # A displaced core avoids a fan of ridges meeting at the precise
+    # centre of every break. Retain a single chart over the torn bed.
+    cx=.147*X*cos(phase+.83)
+    cy=.158*Y*sin(phase+.83)
     for t in (() if f.lod else paths):
-        row=[(t*x,t*y,plane(t*x,t*y)+(z-plane(x,y))*t**5) for x,y,z in rings[-1]]
+        row=[]
+        for x,y,z in rings[-1]:
+            u,v=t*x+(1.-t)*cx,t*y+(1.-t)*cy
+            row.append((u,v,plane(u,v)+(z-plane(x,y))*t**5))
         for j,p in enumerate(row):
             face(core,[last[j-1],last[j],p,row[j-1]])
         last=row
     for j,p in enumerate(last):
-        face(core,[last[j-1],p,(0,0,plane(0,0))])
+        face(core,[last[j-1],p,(cx,cy,plane(cx,cy))])
 
 
 def terminal(f,stone,core,x,y,z,radius,thickness,depth,start,end,*,side,phase,exposure=1.):
@@ -283,9 +348,11 @@ def sharpen(mesh,regions):
         v[take,3:6]=slab[:,3:6]
 
 
-def battered(f,m,x,y,profile,n=12,a=0,*,phase=0.,exposure=1.):
+def battered(f,m,x,y,profile,n=12,a=0,*,phase=0.,exposure=1.,grade=None):
     """Turned plinth with flakes at its projecting rim. Use the regular
     turned section and its UVs, keeping the shaft socket and foot untouched.
+    Supply grade in local metres to cut a scoured face and return a mineral
+    fillet to paving on the buried course only.
     """
     from polish import circle,cut_profile
     if f.lod:return f.turn(m,x,y,profile,n,a)
@@ -306,6 +373,18 @@ def battered(f,m,x,y,profile,n=12,a=0,*,phase=0.,exposure=1.):
             if min(abs(atan2(sin(angle-b),cos(angle-b))) for b in angles)>.036:angles.append(angle)
         angles.sort()
         n=len(angles)
+    # An exposed buried course is fretted where it meets paving. Insert
+    # new stations only in a tall unbroken stretch of the original face.
+    band={}
+    if grade is not None and exposure:
+        for j,((low,r0),(top,r1)) in enumerate(zip(p,p[1:])):
+            span=min(radius*.223,grade-low,(top-grade)*.756)
+            if span<.051:continue
+            for level in (-.381,.143,.516,.96):
+                h=grade+span*level
+                band[h]=(span,level)
+            p=[*p[:j+1],*((h,r0+(r1-r0)*(h-low)/(top-low)) for h in band),*p[j+1:]]
+            break
     rings=[]
     for h,r in p:
         points=[]
@@ -317,7 +396,10 @@ def battered(f,m,x,y,profile,n=12,a=0,*,phase=0.,exposure=1.):
                      _flake(q,.574-step*.067,.085,.137,.264),
                      _flake(q,1.354-step*.097,.158,.239,.393),
                      _flake(q,2.942-step*.064,.177,.307,.336),
-                     _flake(q,-1.54-step*.103,.347,.103,.771))
+                     _flake(q,-1.54-step*.103,.347,.103,.771),
+                     _flake(q,-.707+.077*step,.304,.181,.835),
+                     _flake(q,-.52+.113*step,.097,.113,.573),
+                     _flake(q,-2.377+.108*step,.162,.378,.677))
             # Rake and indentation both decay inside the shoulder.
             strike=amp*scale*max(0.,min(1.,1.15+step*.553))*(loss+.051+.037*sin(17*q+step))
             # An older strike follows the grain from the crown to the
@@ -327,9 +409,158 @@ def battered(f,m,x,y,profile,n=12,a=0,*,phase=0.,exposure=1.):
             strike=max(strike,amp*scale*notch*max(0.,min(1.,1.232-.196*step)))
             if h==start:strike=0.
             R=r-.876*strike
-            points.append((x+R*cos(t),y+R*sin(t),h-.576*strike))
+            Z=h-.576*strike
+            if h in band:
+                span,level=band[h]
+                run=.53+.18*cos(4*q+.21)+.13*sin(13*q)+.11*cos(23*q+.71)
+                chip=max(_flake(q,-.964-.217*level,.32,.198,.82),
+                         _flake(q,-2.27+.106*level,.167,.203,.68),
+                         _flake(q,.729+.302*level,.16,.312,.78),
+                         _flake(q,2.245-.143*level,.183,.257,.9))
+                wash=max(0.,1.-abs(level-.272)*1.98)
+                R-=exposure*span*((.194*run+.448*chip)*wash+.179*chip*max(0,level))
+                Z+=exposure*span*(run-.5)*.452
+            points.append((x+R*cos(t),y+R*sin(t),Z))
         rings.append(points)
     for row,sign in ((rings[0],-1),(rings[-1],1)):
         for j in range(n):
             f.face(m,[(x,y,row[0][2]),row[j-1],row[j]][::sign])
     f.loft(m,rings,cap=False)
+    if band:
+        # A broken collar of packed mineral fines settles into the
+        # undercut of a scoured plinth. The toe stays inside the original
+        # radial envelope and disappears below the adjacent flags.
+        rows=[[] for _ in range(4)]
+        for t in angles:
+            q=t-phase
+            lobe=.37+.153*cos(5*q)+.125*sin(11*q+.48)+.097*cos(17*q-.44)
+            lobe+=.241*_flake(q,-.894,.381,.192,1.)
+            height=span*max(.032,min(.597,lobe-.118))*exposure
+            for row,(inset,z) in zip(rows,((.71,-.484*span),(.011,-.484*span),
+                    (.065+.048*cos(7*q+.8),height*.236),(.71,height*1.36))):
+                R=radius-inset*span
+                row.append((x+R*cos(t),y+R*sin(t),grade+z))
+        wrap(f,'basalt',rows+[rows[0]],radius,angles)
+
+def archivolt(f,m,x,y,z,r,t,depth,start,end,*,free=0,trim=False):
+    """Surviving curved voussoir. Match the radial joint at each sound end.
+    free=-1 rives the starting end, +1 rives the finishing end. A moulding
+    breaks behind the body of the stone so it still bears on the core.
+    """
+    if free not in (-1,0,1) or not 0<end-start<pi/2 or min(r,t,depth)<=0:
+        raise ValueError('invalid arch stock')
+    from polish import edge
+    R=r+t*.5
+    game=getattr(f,'profile','source')=='game'
+    phase=25.64*start-2.81*y+1.354*z+.667*x+(3.54*r if trim else 0.)
+    C,S=cos(phase),sin(phase)
+    length=R*(end-start)
+    h=depth*.5
+    n=ceil(length/(.159 if game else .053))
+    if game and trim and not free:n=1
+    if free:n=max(n,3 if game else 6)
+    # Position each bevel along the original cut. The wider damage on
+    # the salient corner dwindles before reaching the bearing or return.
+    cut=min(.147*t,.167*depth,.147*length,edge(m,.021,min(t,depth)))
+    rows=[]
+    def fault(u,v):
+        g=u*C-v*S
+        k=u*S+v*C
+        shelf=max(0.,min(1.,10*(g-.162*k+.22),6*(.511-g+.21*k),4*(.562-k)))
+        bite=.148*max(0.,min(1.,6*(1.14-abs(u-.21)),6*(-v-.567)))
+        return .153-.082*g+.04*k+.079*tanh(17*(k-.23*g-.15))+.024*cos(g*7+k)+.135*shelf+bite
+    for j in range(n+1):
+        q=j/n
+        fade=((1-q) if free<0 else q) if free else 0.
+        def corner(k):
+            a=phase+1.626*k
+            gouge=max(0.,cos(a+.8))**2*max(0.,1.-abs(q-.49-.139*sin(a))*3.68)
+            return min(.319*t,.319*depth,cut*(.861+.233*sin(a+8*q)+.19*cos(15*q+2*a)+1.762*gouge+.84*fade))
+        d,e,g,k=map(corner,range(4))
+        section=[(0,-h+d),(d,-h),(t-e,-h),(t,-h+e),
+                 (t,h-g),(t-g,h),(k,h),(0,h-k)]
+        if free:
+            # Trace the wandering edge of the end cut. Intermediate
+            # stations also carry two shallow dish-shaped hammer blows.
+            points=[]
+            for a,(u,v) in enumerate(section):
+                points.append((u,v))
+                if a%2:
+                    b,c=section[(a+1)%8]
+                    count=(2 if trim else 3) if game else (3 if trim else 5)
+                    for i in range(1,count):
+                        s=i/count
+                        pinch=.19+.42*fade+.61*max(0.,1.-abs(.49-q)*3.45)*max(0.,sin(3*a+s))
+                        loss=cut*pinch*(.91+.71*sin(phase+q*6+9*s))
+                        if (trim and a==5) or (not trim and a==1):loss=min(.008,loss)
+                        points.append((u+s*(b-u)+loss*((a==7)-(a==3)),
+                                       v+s*(c-v)+loss*((a==1)-(a==5))))
+            section=points
+        def point(u,v,amount=0.):
+            loss=fault(2*u/t-1.,v/h)+amount
+            recession=(.438+.258*loss if trim else min(.365,max(.009,loss))) if free else 0.
+            # Shorten the sound moulding a little to free its mating
+            # joint. The other end follows the broken stone.
+            retreat=.009*free*(1-fade) if trim else 0.
+            a=start+(end-start)*(q-free*fade*recession+retreat)
+            return x+(r+u)*cos(a),y+v,z+(r+u)*sin(a)
+        if not trim and free:
+            # A single broad impact carries through the upper arris.
+            section=[(u,v+.093*depth*fade**3*max(0.,1.-abs(u/t-.62)*3.6)
+                        *max(0.,-v/h)) for u,v in section]
+        if not free and not trim and j in (0,n):
+            # Withdraw the two cheeks without thinning the radial bed.
+            # The joint opens onto the underlying recessed mortar.
+            section=[(u,v*(1.-cut/h*(.27+.312*sin(2.36*u+phase+j)**2))) for u,v in section]
+        rows.append([point(u,v) for u,v in section])
+        if j and j!=n:continue
+        side=1 if j else -1
+        def cap(poly):
+            f.face(m,[p for p,uv in poly][::side],uv=[uv for p,uv in poly][::side])
+        if free==side:
+            last=list(zip(rows[-1],section))
+            if not trim:
+                # Align short rows with the two sides of the step in
+                # the opened bedding plane. Keep a convex inner patch.
+                from scipy.spatial import Delaunay
+                inside=[]
+                for u,v in section:
+                    scale=.584/hypot(2*u/t-1,v/h)
+                    a,b=t*.5+(u-t*.5)*scale,v*scale
+                    inside.append((point(a,b,-.012),(a,b)))
+                for i,p in enumerate(inside):
+                    cap([last[i-1],last[i],p,inside[i-1]])
+                for g in (-.41,-.196,.045,.26,.441):
+                    for k in (-.295,.086,.229):
+                        k+=g*.23
+                        if hypot(g,k)>.526:continue
+                        a,b=t*.5*(1.+g*C+k*S),h*(k*C-g*S)
+                        inside.append((point(a,b,-.018),(a,b)))
+                for tri in Delaunay([uv for _,uv in inside]).simplices:
+                    cap([inside[q] for q in tri])
+                continue
+            for scale in ((.534,) if game else (.764,.381)):
+                inside=[]
+                for u,v in section:
+                    a,b=t*.5+(u-t*.5)*scale,v*scale
+                    inside.append((point(a,b,-.024*(1.-scale)),(a,b)))
+                for i,p in enumerate(inside):
+                    cap([last[i-1],last[i],p,inside[i-1]])
+                last=inside
+            centre=(point(.5*t,0.,-.024),(.5*t,0.))
+            for i,p in enumerate(last):cap([last[i-1],p,centre])
+        elif free:
+            centre=(point(.5*t,0.),(.5*t,0.))
+            last=list(zip(rows[-1],section))
+            for i,p in enumerate(last):cap([last[i-1],p,centre])
+        else:
+            cap(list(zip(rows[-1],section)))
+    f.loft(m,rows,((phase*.731)%1,(phase*.419)%1),cap=False)
+    if free:
+        import numpy as np
+        a=start if free<0 else end
+        c=R
+        axes=np.array([[cos(a),0,-sin(a)],[0,1,0],[sin(a),0,cos(a)]])
+        with f.at(x+c*cos(a),y,z+c*sin(a),axes=axes):
+            interval=(-.55*length,.011) if free>0 else (-.011,.55*length)
+            _shear(f,[m],t*.5,depth*.5,*interval)
