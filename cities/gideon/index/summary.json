@@ -1,13 +1,13 @@
 {
-  "revision": "cea68eac9d3f4ee930cc6cf3b64025b9683b04028e00fd66cc29b96470d861e6",
-  "sha256": "3af34cff944ccc3950bd59d6551a12bfeab89aa94982c2ac213b54741bda4553",
+  "revision": "cb3db9494ad7f39caba11803aeb9cf892b380318025f561226d493212d5724bd",
+  "sha256": "d83f55efd4b9d41271f3c7f4e19aa470ccea63745b73f623cab5edfa6e1128bf",
   "tables": {
     "meta": 7,
     "host": 196,
     "joinery": 62,
-    "piece": 500,
+    "piece": 501,
     "placement": 3668,
-    "socket": 3309,
+    "socket": 3348,
     "reservation": 15,
     "interaction": 78,
     "service": 19,
@@ -38,7 +38,8 @@
     "motif": 11,
     "motif_placement": 88,
     "motif_room": 18,
-    "motif_attachment": 1
+    "motif_attachment": 1,
+    "sign_fit": 20
   },
   "review": {
     "subjects": 1453,
@@ -46,16 +47,17 @@
     "views": 5394,
     "states": {
       "unseen": 5227,
-      "unverified": 114,
-      "stale": 53
+      "unverified": 107,
+      "stale": 59,
+      "captured": 1
     },
     "inspections": 118,
     "coverage": 3668,
-    "revision": "cea68eac9d3f4ee930cc6cf3b64025b9683b04028e00fd66cc29b96470d861e6",
+    "revision": "cb3db9494ad7f39caba11803aeb9cf892b380318025f561226d493212d5724bd",
     "rendered": 167,
     "reviewed": 95,
-    "renders": 428,
-    "retained": 0,
+    "renders": 431,
+    "retained": 1,
     "fullGrids": 13,
     "fullChecks": 0,
     "sightMeasured": 5394,

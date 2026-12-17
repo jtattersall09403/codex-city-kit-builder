@@ -109,7 +109,7 @@ def run_task(args):
             run(sys.executable,'src/'+m+'.py')
         if args.task=='maps':return
     if args.task in ('build','survey'):
-        for m in ('build','surveycams','craftcams','quality','fit_test','recipes','verify_recipes'):
+        for m in ('build','surveycams','craftcams','quality','signfit','fit_test','recipes','verify_recipes'):
             run(sys.executable,'src/'+m+'.py')
         shutil.copyfile(OUT/'survey/views.json',OUT/'atlas/views.json')
         run(sys.executable,'src/finish.py')

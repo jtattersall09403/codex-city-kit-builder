@@ -106,6 +106,11 @@ def compile_site(source,output,walk=False,reference=None,interiors=False):
  survey=output/'survey';survey.mkdir();review=output/'Review';review.mkdir()
  meta=json.loads(Path('materials/index.json').read_text())
  model,cost=bake(output,lib,rows,meta,interior=False)
+ from signfit import measure
+ bearing={k:measure(output/'atlas',i) for i,k in enumerate(('near','far'))}
+ write(review/'signfit.json',bearing)
+ data['signs']={'count':len(bearing['near']),'reviewRequired':sorted({r['ordinal'] for rows0 in bearing.values() for r in rows0 if not r['ok']})}
+ if data['signs']['reviewRequired']:print('Unresolved sign supports',data['signs']['reviewRequired'],flush=True)
  data['sourceSHA256']=hashlib.sha256(raw).hexdigest()
  if reference:
   ref=json.loads((reference/'summary.json').read_text())
@@ -145,6 +150,7 @@ def compile_site(source,output,walk=False,reference=None,interiors=False):
   checks={r['shell']:clearance.inspect(roomroot,r,.003) for r in jobs.values()}
   write(review/'clearance.json',checks)
   check(all(row['status']!='blocked' for row in checks.values()),'occupied volume, see Review/clearance.json')
+ check(not data['signs']['reviewRequired'],'unresolved sign supports, see Review/signfit.json')
 if __name__=='__main__':
  cli=argparse.ArgumentParser(description=__doc__)
  cli.add_argument('source',type=Path);cli.add_argument('output',type=Path)

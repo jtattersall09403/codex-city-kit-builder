@@ -222,8 +222,8 @@ def register(lib):
 
 boards={'shield':'ReedSign','round':'Medallion','bound':'GuildBoard'}
 def hanger(f,roundel):
- from fittings import mount,bend,hoop
- mount(f)
+ from fittings import blade_arm,hoop
+ blade_arm(f)
  with f.at(0,-.692,-.604,pi/2):
   if roundel:
    profile=[(.463*cos(t),.419*sin(t)) for t in np.arange(80 if not f.lod else 20)*tau/(80 if not f.lod else 20)]

@@ -53,8 +53,46 @@ def plume(f,x,y,z,w,h,m='bronze'):
    return (x+w*(j*.199*t**1.54+i*.058*sin(pi*t)),y-.029*(1-abs(i)),z+h*(1-.139*abs(j))*t)
   for a,b in zip([.015,.33,.66],[.33,.66,.986]):
    for i in [-1,0]:f.face(m,[pt(a,i),pt(a,i+1),pt(b,i+1),pt(b,i)])
+def blade_arm(f):
+ """Short, through-bolted socket for a projecting board. Wall face is Y=0.
+ Keep all four bolts on one structural band, with the root keyed into it.
+ """
+ f.socket('wall',0,0,0)
+ # Taper each wing of the plate between the central forged socket and
+ # the peened heads. The rolled lip follows the shoulders of the forging.
+ def boundary(k):
+  t=k*tau/(18 if f.lod else 56)
+  a,b=cos(t),sin(t)
+  x=.151*math.copysign(abs(a)**.59,a)
+  z=.054*math.copysign(abs(b)**.65,b)*(.84+.16*cos(3*pi*x/.151)**2)
+  return x,z
+ rim=[boundary(k) for k in range(18 if f.lod else 56)]
+ layers=[[(x*k,y,z*k) for x,z in rim] for k,y in [(1,.008),(1,-.014),(.962,-.021),(.922,-.023)]]
+ f.loft('iron',layers,cap=False)
+ for ring in (layers[0][::-1],layers[-1]):
+  for a,b in zip(ring,ring[1:]+ring[:1]):f.face('iron',[(0,a[1],0),a,b])
+ for s in [-1,1]:
+  for z in [-.021,.021]:
+   x=s*(.099+.004*s*z/.021)
+   f.socket('through-bolt',x,0,z)
+   if not f.lod:
+    f.beam('iron',(x,-.021,z),(x,-.029,z),.041,rounds=9)
+    f.beam('bronze',(x,-.027,z),(x,-.039,z),.027,rounds=7)
+ # One tapered forged cantilever with collars at the wall and the tip.
+ # Hold the board rings at their original stations.
+ axes=np.array([[1,0,0],[0,0,-1],[0,1,0]])
+ with f.at(axes=axes):
+  f.turn('iron',0,0,[(.015,.049),(.033,.05),(.051,.046),(.091,.039),(.21,.036),(.76,.031),(1.074,.028),(1.127,.029)],12)
+  f.turn('bronze',0,0,[(1.074,.029),(1.079,.046),(1.09,.048),(1.102,.044),(1.137,.044),(1.146,.05),(1.157,.047),(1.166,.031),(1.182,.012)],12)
+  if not f.lod:
+   f.turn('bronze',0,0,[(.063,.042),(.067,.046),(.084,.045),(.091,.041)],12)
+ if f.lod:return
+ # A returned iron scroll is welded into the underside. Keep curls clear
+ # of the first ring and the head of the blade.
+ for y,r in [(.139,.054),(.692,.058)]:
+  bend(f,'iron',[(0,-y-(r*(1-.076*t))*sin(t),-r-.022+r*(1-.076*t)*cos(t)) for t in np.linspace(0,2.42*pi,22)],.019)
 def sign(f):
- mount(f)
+ blade_arm(f)
  with f.at(0,-.692,-.604,pi/2):
   for x in (-.258,.258):hoop(f,x,0,.494,.111,.024)
   shape=[(-.397,-.167),(0,-.498),(.397,-.167),(.397,.242),(.248,.388),(-.248,.388),(-.397,.242)]
@@ -161,14 +199,18 @@ def fit(lib):
  register(lib)
  lib.update(WallFont=wallfont,GalleryBay=balcony,StoneSeat=stonebench,WallLamp=lamp,ReedSign=sign,Shade=hood,SpoutRun=chute,Grate=grate,RingBitt=bitt,Capstan=windlass,Fender=fender,TideStaff=gauge,Strongbox=safe,Dado=counter)
 from cranelift import hoist
-def frontage(A,bays,depth,levels,service='home',side=-1,shade=False,lit=False,waste=True,raised=False,board='shield'):
+def frontage(A,bays,depth,levels,service='home',side=-1,shade=False,lit=False,waste=True,raised=False,board='shield',*,roof_type='hip',timber_face=False):
  # A local façade composes by sockets. Empty slots explicitly preserve a passage.
  y=-1.6*depth
  door=1.6 if bays%2==0 else 0
  side=-1 if bays==2 else side
  if lit:A('WallLamp',door+side*1.19,y-.044,3.172)
  from heraldry import signboard
- signboard(A,service,door-side*1.187,y-.04,3.327,board=board)
+ # Seat against the storey band or the exposed eaves fascia.
+ seats={'hip':(.612,3.254),'pitch':(.645,3.254),'pan':(.4505,3.297)}
+ projection,level=seats[roof_type] if levels==1 else (.2115,3.327)
+ station=.951 if timber_face and levels>1 else 1.187
+ signboard(A,service,door-side*station,y-projection,level,board=board)
  if shade:A('Shade',door+3.2*side,y-.041,3.274)
  if waste:
   x=side*(1.6*bays-.274)

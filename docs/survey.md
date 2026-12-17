@@ -106,3 +106,7 @@ WHERE v.arrival=1 ORDER BY h.label
 ~~~
 
 Check the arrival against the final game collision after terrain substitution. A crossing at a different height can share these plan coordinates.
+
+### Bearing measurements
+
+`python tools/inspect_city.py Company` returns `sign_supports` alongside the patron and mark. The [mounting check](services.md#fit-and-inspect-the-ironwork) is repeated from the packed triangles at index time. Join `sign_fit.mark` to `sign.placement` and `sign_fit.board` to `placement.id`. Offsets are signed millimetres. The first four readings correspond to the bolt sockets in order. The other fifteen traverse three rows from bottom to top and left to right in the local frame. Missing support yields a null worst distance. Check `valid` and `obstructions_json` as well as the offsets.

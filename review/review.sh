@@ -6,6 +6,7 @@ python src/craftcams.py
 python src/quality.py
 python src/support.py
 python src/headroom.py --strict
+python src/signfit.py
 python src/berths.py
 python src/fit_test.py
 python src/navigate.py

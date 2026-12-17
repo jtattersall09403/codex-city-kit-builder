@@ -2,6 +2,7 @@
 from fabric import *
 from fittings import lantern,hoop
 from footway import stone
+from roofing import cover_between
 K=math.tan(pi/36)
 def tiles(f,corners):
  # Carry each cap from the hanging lip to the masonry seat along a diverging rafter.
@@ -11,24 +12,17 @@ def tiles(f,corners):
  f.loft('oak',[(np.array(v)-[0,0,d]).tolist() for d in [.197,.056]])
  n=1 if f.lod else max(4,round((math.dist(p,a)+math.dist(q,b))/.779))
  for j in range(n):
-  t=j/n;u=(j+1.074)/n
+  t=j/n;u=1. if j==n-1 else (j+1.074)/n
   f.loft('clay',[[P(s,r,z+(.038 if r==u else 0)) for s,r in [(0,u),(1,u),(1,t),(0,t)]] for z in [-.089,.0]])
   if f.lod:continue
   for k in range(11):
    s=(k+.5)/11;w=f.r.uniform(.058,.078)
    # Broken rhythm of overlapping clay barrels, open mouths at the eaves.
    m='umber' if f.r.random()<.34 else 'clay'
-   if j<n-1:
-    f.beam(m,P(s,t,.033),P(s,u,.057),2*w,rounds=7)
-   else:
-    y=P(s,t,.034);z=P(s,u+f.r.uniform(.001,.012),.066)
-    X=unit(b-a);Z=unit(np.cross(z-y,X))
-    def C(r):return [r*(X*cos(v)+Z*sin(v)) for v in np.linspace(0,pi,7)]
-    outer=C(w);inner=C(w-.019)
-    for k in range(6):
-     for ring,sign in ((outer,1),(inner,-1)):
-      e,g=ring[k:k+2];f.face(m,[y+e,z+e,z+g,y+g][::sign])
-     f.face(m,[z+outer[k],z+inner[k],z+inner[k+1],z+outer[k+1]])
+   first=j==n-1
+   lip=P(s,u+(f.r.uniform(.001,.012) if first else 0),.031)
+   head=P(s,t-.003,.009)
+   cover_between(f,lip,head,w,m,starter=first,run=(n-1-j)*.395)
  for s in np.linspace(.036,.964,6 if not f.lod else 2):
   f.beam('oak',P(s,0,-.237),P(s,1.024,-.248),.127,.169,.011)
   if not f.lod:f.beam('bronze',P(s,1.021,-.248),P(s,1.037,-.248),.041,rounds=6)
@@ -188,7 +182,31 @@ def cellar(f):
   f.box('iron',x,-.094,2.396+.207*sqrt(1-(x/.794)**2),.041,.063,.472*sqrt(1-(x/.794)**2),.004)
  with f.at(0,-.09,.057):stone(f,'patina',1.81,.54,.168,True)
  f.hit(0,-.09,-.04,1.81,.54,.194)
+def valance(f):
+ # The projecting roof already shelters the stall. Hang alternating dyed
+ # swatches on a rail below the front beam, inside the two rafter knees.
+ f.beam('oak',(-.951,-.279,3.012),(.951,-.279,3.012),.046,rounds=8)
+ for x in (-.86,.86):
+  f.beam('iron',(x,-.117,3.205),(x,-.29,3.205),.031,rounds=7)
+  f.beam('iron',(x,-.277,3.2),(x,-.277,2.978),.035,rounds=7)
+  f.beam('bronze',(x,-.24,3.015),(x,-.321,3.015),.05,rounds=7)
+ n=3 if f.lod else 9
+ for j in range(7):
+  def point(u,v):
+   l=.454+.051*cos(1.96*j)+.093*sin(pi*u)
+   x=(j-3)*.232+(u-.5)*.23+.009*v*sin(1.731*j+v)
+   y=-.282-.042*v-.026*sin(2*tau*u+.61*j+.75*v)*v
+   return x,y,3.015-l*v
+  for i in range(n):
+   a=i/n;b=(i+1)/n
+   steps=[0,.55,1] if f.lod else [0,.18,.47,.69,.857,.91,1]
+   for c,d in zip(steps,steps[1:]):
+    q=[point(a,c),point(a,d),point(b,d),point(b,c)]
+    mat='straw' if (c==.857 or j%2) else 'madder'
+    for s in (1,-1):f.face(mat,q[::s],uv=[(u*.23,v*.548)for u,v in [(a,c),(a,d),(b,d),(b,c)][::s]])
+
 def register(lib):
+ lib['RimValance']=valance
  lib['RimCellar']=cellar
  lib.update(RimRail=guard,RimGrill=vent,RimSmithBay=lambda f:stall(f,work='smith'),RimClothBay=lambda f:stall(f,work='cloth'),RimHighParty=lambda f:partition(f,high=True))
  lib.update(RimRoof=canopy,RimGateRoof=lambda f:canopy(f,5.387,3.936),RimHighRoof=lambda f:canopy(f,5.397),RimArch=lambda f:stall(f,True),RimStall=stall,RimBack=drum,RimParty=partition,RimGateParty=lambda f:partition(f,True),RimBase=base,RimBanner=pennon,RimWalk=footway,RimLanding=lambda f:footway(f,True),RimRack=rails)
@@ -206,13 +224,13 @@ def stalls(A,start=24,uses=('shop','bench','forge','gate','draper','trough'),flu
   if job in ('gate','bench','forge','draper'):
    radial({'gate':'RimArch','bench':'RimStall','forge':'RimSmithBay','draper':'RimClothBay'}[job],0,16.424,.024)
    if job=='bench':radial('RimRack',0,16.424,.024)
-   if job=='draper':radial('Shade',0,16.517,3.188)
+   if job=='draper':radial('RimValance',0,16.424,.024)
    if job in ('forge','draper','bench'):
     s=1 if job=='draper' else -1
     radial('WallLamp',s*1.274,15.417 if job=='bench' else 16.051,2.623,-s*pi/2)
    if job in ('forge','draper'):
-    x,y=around(-1.287 if job=='forge' else 1.296,-16.566,a)
-    signboard(A,'forge' if job=='forge' else 'clothier',x,y,3.295,a)
+    x,y=around(-1.110 if job=='forge' else 1.110,-17.030,a)
+    signboard(A,'forge' if job=='forge' else 'clothier',x,y,3.384,a)
   elif job=='cellar':
    radial('RimCellar',0,16.4,.016)
    radial('Leaf',0,16.297,.016)

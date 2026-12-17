@@ -37,3 +37,15 @@ To render a catalogue use a fresh output directory.
 
     python src/plate.py ../scratch/sign-study
     ASSEMBLY=../scratch/sign-study/atlas CAMERAS=../scratch/sign-study/views.json VIEWS=Emblems RES=1460 SPP=10 PASS=signs blender -b --python-exit-code 1 -P src/render.py
+
+## Fit and inspect the ironwork
+
+Use [frontage](../kits/blackwood/fittings.py) with the actual lower storey, bay width, roof form and storey count. Its hanging board and emblem share a pose. On a single storey, take support from the exposed fascia. On taller buildings use the projecting band, clear of posts and tenons. Inspect overhangs in section. A projecting tile, awning or rafter tail can cut through a plate with ample walking clearance below it.
+
+Run the check in the built working directory.
+
+    python src/signfit.py atlas --output Review/signfit.json
+
+For each board [the checker](../review/signfit.py) transforms surrounding render triangles into the mounting plate frame at both detail levels. It tests the foremost surface under four through-bolts and fifteen additional sample points. Positive offsets indicate a gap, negative offsets indicate penetration. The working tolerance is 6 mm. A second set of probes checks for obstructions across the hanging board. Missing support, a scaled bracket, overlapping paired emblems or a failed probe block the build. Inspect the underside, neighbouring timber joints, roof and corners between sample points. The check cannot establish structural capacity, identify the intended substrate or verify readability.
+
+The independent Madderbank example tests five signs on a rotated street. See `survey/site.json` for unresolved board ordinals and `Review/signfit.json` for individual measurements. In Gideon consult the [motif record](survey.md#look-up-a-motif) before using any specific house mark. The trading company and bathhouse paint recipes belong to Gideon's domestic assembly. A new settlement gets the common sail and cup until its own patronage is established.

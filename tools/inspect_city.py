@@ -80,6 +80,8 @@ def report(db,label):
         info['reservations']=rows(db,'select r.* from reservation r join placement p on p.id=r.placement where p.host=?',key)
         info['enclosed']=rows(db,'select * from enclosed_programme where host=?',key)
         info['briefs']=rows(db,'select * from interior_brief where host=?',key)
+    if db.execute("select 1 from sqlite_master where type='table' and name='sign_fit'").fetchone():
+        info['sign_supports']=rows(db,"select f.* from sign_fit f join sign s on s.placement=f.mark where s.host=? order by f.board,f.detail",key)
     history=motifs(db,key)
     if history is not None:info['motifs']=history
     linked=daylight(db,host=key)

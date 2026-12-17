@@ -28,7 +28,7 @@ def house(A,bays=(3,2),levels=2,style=('brick','plaster'),entry=None,blank=(),ch
  if raised:A('Stoop',(entry-(n-1)*.5)*3.2,-1.6*d)
  if shop is not None:
   if entry!=n//2 or n<2:raise ValueError('frontage recipe expects a central entry and a second bay')
-  frontage(A,n,d,levels,raised=raised,**shop)
+  frontage(A,n,d,levels,raised=raised,roof_type='pan' if neighbours else roof,timber_face=style[0]=='plaster',**shop)
  for i,z in balcony:
   if not 0<=i<n or not 1<=z<levels:raise ValueError('balcony needs upper floor and valid bay')
   A('GalleryBay',(i-(n-1)*.5)*3.2,-1.6*d-.097,3.4*z-.041)

@@ -15,11 +15,11 @@ from math import pi, cos, sin, hypot
 import numpy as np
 
 
-def _roll(f, x, a, b, base, r, mat, *, starter=False, crest=False):
+def _roll(f, x, a, b, base, r, mat, *, starter=False, crest=False, lining="smoked", divisions=None):
     """Cover tile along +Y. Mouth at a, covered end at b."""
     # Keep crown and eave silhouette chord errors near 0.7 mm.
     # Near overlaps receive an intermediate gauge over the lower 950 mm.
-    n=18 if crest else 12 if starter else 10 if a<.95 else 5
+    n=divisions or (18 if crest else 12 if starter else 10 if a<.95 else 5)
     thickness=.022 if crest else .016
     rng=f.r
     phase=(rng.random(),rng.random())
@@ -44,7 +44,7 @@ def _roll(f, x, a, b, base, r, mat, *, starter=False, crest=False):
         f.face(mat,[p,q,head[j],head[j+1]],phase,[(u,p[1]-a),(v,q[1]-a),(v,b-a),(u,b-a)])
         f.face(mat,[q,p,bore[j+1],bore[j]],phase,[(v,thickness),(u,thickness),(u,0),(v,0)])
         if starter:
-            f.face('smoked',[bore[j],bore[j+1],returning[j+1],returning[j]],phase,
+            f.face(lining,[bore[j],bore[j+1],returning[j+1],returning[j]],phase,
                    [(v,0),(u,0),(u,.16),(v,.16)])
     # At the eave the underside and both feet are visible from the street.
     if starter:
@@ -445,3 +445,19 @@ def dormer(f,d=2,kind='pan'):
             f.beam('cedar',(j*front,-run+.061,eave-.077),
                    (j*rear,-run+.061,eave-.077),.121,.159,.008)
     seam(f,(0,front-.058,peak+.027),(0,rear,peak+.027))
+
+def cover_between(f,mouth,tail,r,mat,*,starter=False,run=0):
+    """One radial tile on a sloped or fanning roof between arbitrary stations."""
+    y=np.subtract(tail,mouth)
+    length=np.linalg.norm(y)
+    if not .035<=r<=.15 or length<.15:raise ValueError('Unsuitable barrel tile')
+    y=y/length
+    x=np.cross(y,[0.,0.,1.])
+    if np.linalg.norm(x)<.01:raise ValueError('An upright roll needs an explicit ridge')
+    x=x/np.linalg.norm(x)
+    z=np.cross(x,y)
+    # One return material shared with the dark rows. Raising only the
+    # exposed mouth resolution limits cost over the entire roof.
+    n=18 if starter else 12 if run<.95 else 7
+    with f.at(*(mouth-y*run),axes=np.column_stack((x,y,z))):
+        _roll(f,0,run,run+length,0,r,mat,starter=starter,lining='umber',divisions=n)
