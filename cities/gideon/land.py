@@ -115,9 +115,11 @@ def field(pads,retaining=(),*,support=None):
  detail=noise(2.5)
  shoreline=signed(mask([[loc(p) for p in poly] for poly in plan['land']]))
  city=signed(mask([wall]))
- # Open each surveyed reach that a planned span has to clear.
+ # Open each surveyed reach that a planned span has to clear. A reach is one ring or a list of rings.
  for span in plan.get('spans',{}).values():
-  if span.get('reach'):shoreline=np.minimum(shoreline,-signed(mask([span['reach']])))
+  if span.get('reach'):
+   rings=span['reach'];rings=rings if np.ndim(rings[0][0]) else [rings]
+   shoreline=np.minimum(shoreline,-signed(mask(rings)))
  # keep channel clear beside the port
  shoreline=np.maximum(shoreline,city+1)
  shoreline=np.minimum(shoreline,np.where((x<-77)&(y>-41)&(y<33),x+79.,999))
@@ -228,6 +230,8 @@ def field(pads,retaining=(),*,support=None):
  for p,q in zip(roads['Castle Road'][6:],roads['Castle Road'][7:]):
   d,t=dist(x,y,p,q)
   z=np.where(d<2.95,np.minimum(z,p[2]+t*(q[2]-p[2])-.115),z)
+ # No graded crease may stand through an outbound carriageway or its shoulders.
+ for line,w in [(roads[k],width(k)) for k in ('east','south','Watch track')]:z=roadway.bed(x,y,z,line,w)
  from ground import surface
  surface(z,city,md,x0,y1)
  Image.fromarray(np.uint16(np.clip((z+12)/40,0,1)*65535)).save('survey/height.png')

@@ -229,7 +229,8 @@ def spans(put,name,crossings,ground=None,*,embed=.6,lib=None,width=None):
    w=round((width/2+SHOULDER+.55-2.3)*10)
    for p,s,posted in ((a,-1,k.get('posts',(1,1))[0]),(b,1,k.get('posts',(1,1))[1])):
     for o in (-1,1):
-     c=p+s*1.*u+o*(2.3+w*.05)*left
+     # A flush wing also reaches back beside the deck, under the corner of the route that turns across the seat.
+     c=p+s*(1. if posted else .1)*u+o*(2.3+w*.05)*left
      pts=np.array([c+left*i*w*.05+u*e*s for i in (-1,0,1) for e in (-2.2,-1.25,0,1.25)])
      h=int(np.clip(math.ceil((p[2]-.05-(float(np.min(ground(pts[:,0],pts[:,1])))-embed))*10),6,140))
      wing=f'RoadWing_{w}_{h}'+('' if posted else '_0');put(wing,c[0],c[1],p[2]-.05,yaw+(pi if o>0 else 0),'Bridge seats',1,1,1)
@@ -255,6 +256,17 @@ def spans(put,name,crossings,ground=None,*,embed=.6,lib=None,width=None):
    if lib is not None and 'key' in row:lib[row['key']]=fitted(row['key'])
    report.append(row)
  return report
+def bed(x,y,z,line,width,*,clear=.1):
+ """Hold ground at least clear below every segment of a route out to both shoulders.
+
+ Near a bend the lower segment wins: the inside of a climbing turn otherwise rises through the carriageway.
+ """
+ p=_line(line);reach=width/2+SHOULDER;cap=np.full(np.shape(z),np.inf)
+ for a,b in zip(p,p[1:]):
+  d=b-a;t=np.clip(((x-a[0])*d[0]+(y-a[1])*d[1])/(d[:2]@d[:2]),0,1)
+  near=np.hypot(x-a[0]-t*d[0],y-a[1]-t*d[1])<reach
+  cap=np.where(near,np.minimum(cap,a[2]+t*d[2]-clear),cap)
+ return np.minimum(z,cap)
 def breaks(line,width):
  """Section lines where the grade changes, across both shoulders."""
  p=_line(line);out=[]
@@ -332,7 +344,7 @@ def walks(line,width,crossings=(),reach=None):
  u=np.diff(p[:,:2],axis=0);u/=np.linalg.norm(u,axis=1)[:,None]
  n=np.column_stack((-u[:,1],u[:,0]))
  # Mitre each offset through the bends so a flank never strays onto the shoulder.
- m=np.vstack((n[:1],[(a+b)/(1+a@b) for a,b in zip(n,n[1:])],n[-1:]))
+ m=np.vstack((n[:1],np.reshape([(a+b)/(1+a@b) for a,b in zip(n,n[1:])],(-1,2)),n[-1:]))
  reach=min([width/2-.45 if reach is None else reach]+[STOCK[k['kind']]['walk'] for k in crossings])
  for name,o in (('centre',0),('left',reach),('right',-reach)):
   q=p+np.c_[m*o,np.zeros(len(p))]

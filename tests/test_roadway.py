@@ -186,6 +186,24 @@ class Roadway(unittest.TestCase):
         for key in ('RoadPier_70_19_2','RoadPier_70_19_05','RoadPier_x','RoadPier_900_19_20','RoadWing_3_20','RoadWing_12_x','RoadWing_12_02','RoadWing_12_20_1'):
             with self.assertRaises(ValueError):roadway.fitted(key)
 
+    def test_bed_and_flush_wing_at_a_turn(self):
+        # A left hand climbing turn of 55 degrees off a level seat, on ground that crests 0.2 m over the road.
+        line=np.array([[0,0,2.6],[4,0,2.6],[7.5,5,3.1],[11,10,3.6]])
+        x,y=np.meshgrid(np.arange(-2,14,.1),np.arange(-6,14,.1))
+        z=roadway.bed(x,y,np.full(x.shape,9.),line,4.4)
+        # Inside the turn the level landing wins over the climb; further up the climb holds its own grade.
+        self.assertLessEqual(z[np.hypot(x-4,y)<3.5].max(),2.5+1e-9)
+        self.assertLessEqual(z[(x>=0)&(x<4)&(abs(y)<3.5)].max(),2.5+1e-9)
+        self.assertLessEqual(z[np.hypot(x-11,y-10)<1].max(),3.5+1e-9)
+        self.assertGreater(z[np.hypot(x-11,y-10)<1].max(),3.3)
+        self.assertEqual(z[np.hypot(x-12,y+5)<1].min(),9.)
+        # The flush wing at the far seat of a slab reaches back beside the deck under the turning route.
+        rows=[];k=roadway.crossing([0,-20,2.6],[0,0,2.6],'deck',posts=(False,False))
+        roadway.spans(lambda *a:rows.append(a),'Turn',[k],lambda x,y:np.zeros(np.shape(x)),width=4.4)
+        flush=[r for r in rows if r[0].startswith('RoadWing_') and r[0].endswith('_0') and r[2]>-5]
+        self.assertEqual(len(flush),2)
+        for r in flush:self.assertLess(r[2]-roadway.WING/2,-1.)
+
     def test_plan_and_new_site(self):
         spec=json.loads((ROOT/'examples/fenward-road.json').read_text())
         rows=compose.compile_plan(spec)

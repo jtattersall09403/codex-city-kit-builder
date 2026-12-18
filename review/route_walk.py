@@ -2,6 +2,9 @@
 Run from the site folder after a survey: python src/route_walk.py [--out Review/route-walk.json]
 Reads survey/outbound.json and the atlas. Each route is walked along its centre, both
 flanks and across every landing, in both directions. Terrain counts as collision.
+Each walled route also has both shoulder edges sampled every 0.5 m against the terrain
+just beyond them. An edge more than the 377 mm skirt above it needs a wall, except at a
+seat or where another surveyed road meets it.
 """
 from pathlib import Path
 import argparse, json, sys
@@ -13,6 +16,9 @@ if (ROOT/'kits').exists():
     for part in ('kits/core','kits/materials','kits/blackwood','targets/skyrim-se','targets/skyrim-argonia'):
         sys.path.append(str(ROOT/part))
 import assembly_walk, roadway
+from embreex.rtcore_scene import EmbreeScene
+from embreex.mesh_construction import TriangleMesh
+SKIRT=.377;RAISE=.114
 from fabric import frame
 CUBE=np.array(list(product([-.5,.5],repeat=3)))
 
@@ -36,6 +42,28 @@ def parts(atlas,city,level,mode,zone):
         if keep.any():out.append((f'{i}/{g}/{key}',np.ascontiguousarray(world[keep],'f')))
     return out
 
+def edges(survey,land,roads={}):
+    """Unwalled shoulder edges standing above the ground beyond them, per route side."""
+    scene=EmbreeScene();TriangleMesh(scene,np.ascontiguousarray(land,'f'));top=float(land[...,2].max())+1
+    found=[k for group in survey['crossings'].values() for k in group];out={}
+    for name,walls in survey.get('walls',{}).items():
+        route=survey['routes'][name];p=np.asarray(route['stations'],float);w=route['width']
+        others=[np.asarray(q)[:,:2] for k,q in {**roads,**{k:r['stations'] for k,r in survey['routes'].items()}}.items() if k!=name]
+        blocked=sh.union_all([roadway.footprint(k,w/2+2.4).buffer(3.6) for k in found]+[sh.LineString(q).buffer(4.6) for q in others])
+        s=np.arange(0,roadway.chain(p)[-1],.5);q,n=roadway.along(p,s)
+        for side in (-1,1):
+            e=q[:,:2]+side*(w/2+roadway.SHOULDER)*n;ok=~sh.intersects_xy(blocked,*e.T)
+            probe=np.column_stack((e+side*.05*n,np.full(len(e),top)))
+            hit=scene.run(probe.astype('f'),np.tile([0,0,-1],(len(e),1)).astype('f'),output=1)
+            exposure=q[:,2]+RAISE-np.where(hit['geomID']>=0,top-hit['tfar'],-np.inf)
+            cover=np.zeros(len(s),bool)
+            for wall in walls:
+                if wall['side']==side:cover|=(s>=wall['start']-.1)&(s<=wall['end']+.1)
+            free=ok&~cover;bad=free&(exposure>SKIRT)
+            out[f'{name} {side:+d}']=dict(samples=int(ok.sum()),walled=int((cover&ok).sum()),open=int(bad.sum()),
+                worst=round(float(exposure[free].max()),3) if free.any() else 0.,first=[round(float(v),1) for v in s[bad][:8]])
+    return out
+
 def run(site,out=None):
     survey=json.loads((site/'survey/outbound.json').read_bytes())
     city=json.loads((site/'atlas/city.json').read_bytes())
@@ -53,6 +81,10 @@ def run(site,out=None):
     result=dict(routes=lengths,paths=len(walk),lods=[])
     for level in (0,1):
         result['lods'].append({mode:assembly_walk.sweep(parts(site/'atlas',city,level,mode,zone),routes) for mode in ('visual','collision')})
+    if survey.get('walls'):
+        land=[t for k,t in parts(site/'atlas',city,0,'visual',zone.buffer(8)) if k.endswith('/Land')]
+        roads=json.loads((site/'survey/district.json').read_bytes()).get('roads',{}) if (site/'survey/district.json').exists() else {}
+        result['edges']=edges(survey,np.concatenate(land),roads) if land else {}
     if out:out.write_text(json.dumps(result,indent=1))
     return result
 
@@ -65,4 +97,5 @@ if __name__=='__main__':
         for mode,s in streams.items():
             print(level,mode,s['segments'],'segments',s['columns'],'columns','worst',s['worst'],len(s['failures']),'failures',flush=True)
             for f in s['failures'][:20]:print('  ',f)
-    sys.exit(int(any(s['failures'] for level in report['lods'] for s in level.values())))
+    for side,e in report.get('edges',{}).items():print('edge',side,e)
+    sys.exit(int(any(s['failures'] for level in report['lods'] for s in level.values()) or any(e['open'] for e in report.get('edges',{}).values())))
