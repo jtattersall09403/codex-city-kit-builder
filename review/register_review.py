@@ -3,6 +3,9 @@ from pathlib import Path
 from collections import Counter,defaultdict
 from math import *
 import numpy as np, hashlib,json,csv,re
+def optional(path,default):
+ # A site without boardwalks, open spaces or a fleet indexes without them.
+ return json.loads(Path(path).read_text()) if Path(path).is_file() else default
 def make():
  scene=json.load(open('atlas/city.json'))
  site=json.load(open('survey/district.json'))
@@ -29,11 +32,11 @@ def make():
   if home['name'].startswith('Reed lodge'):
    used=[i for i in ids['Saxhleel'] if scene['layout'][i][0] in ['Trestle','Leaf','Saxhleel','Ivy','EndTie'] and dist([x,y],scene['layout'][i][1:3])<5]
   add(home['name'],'building',p[:3],p[3],used,home['levels']*1.8+1.2)
- for name,line in {**site['roads'],**json.load(open('survey/walks.json'))}.items():
+ for name,line in {**site['roads'],**optional('survey/walks.json',{})}.items():
   for j,(p,q) in enumerate(zip(line,line[1:])):
    add(name+' segment '+str(j+1),'route',[(x+y)*.5 for x,y in zip(p,q)],atan2(p[0]-q[0],q[1]-p[1]),[],.51)
  # A street or yard is an authored scene, with its own obligations and evidence.
- spaces=json.load(open('survey/spaces.json'))['zones']
+ spaces=optional('survey/spaces.json',{'zones':[]})['zones']
  from zones import survey
  surfaces=survey(scene,spaces,digest)
  for zone,surface in zip(spaces,surfaces['zones']):
@@ -55,7 +58,7 @@ def make():
  for key,idx in ids.items():
   if key in [h['name'] for h in site['homes']]:continue
   first=scene['layout'][idx[0]]
-  add(key+' district','vessel' if key in [b['name'] for b in json.load(open('survey/fleet.json'))] else 'assembly',first[1:4],first[4],idx,3.1)
+  add(key+' district','vessel' if key in [b['name'] for b in optional('survey/fleet.json',[])] else 'assembly',first[1:4],first[4],idx,3.1)
  # Every named city camera has its own review, including overview and specialist evidence.
  saved=json.load(open('survey/views.json'))
  legacy={'Row','Portal','Study','Scale','Gutter','Crossing'}
@@ -65,7 +68,8 @@ def make():
   views[name]=pose
   kind='skyline' if name in ['North','East','South','West','Plan','Map'] else 'view'
   records[key]=dict(label=name,kind=kind,placements=[],point=pose[1],views=[name],revision=digest)
- for label,extra in [('Giovesse hut 1',['Hut1','Porch1']),('Giovesse hut 2',['Hut2','Porch2']),('Giovesse hut 3',['Hut3','Porch3']),('Governor',['Court','Gallery','Mosaic','Arcade','Reverse']),('Soulrest coaster district',['Coaster','Board','Bow','Cabin'])]+[('Reed lodge '+str(i),['Lodge'+str(i),'Reed'+str(i)]) for i in range(1,10)]:
+ # Named site cameras that also inspect a subject, from the site's register-views.json.
+ for label,extra in optional('plans/register-views.json',{}).get('views',{}).items():
   k=label.replace(' ','-')
   if k in records:records[k]['views'].extend(extra)
  assert set(range(len(scene['layout'])))==set(i for item in records.values() for i in item['placements'])

@@ -18,6 +18,7 @@ python "$root"/src/quality.py
 python "$root"/src/support.py
 python "$root"/src/headroom.py --strict
 python "$root"/src/berths.py
+python "$root"/src/moorings.py --strict
 python "$root"/src/waterline.py
 python "$root"/src/navigate.py
 python "$root"/src/export.py

@@ -182,6 +182,13 @@ def run_task(args):
             run(sys.executable,'src/roomset.py',str(stage))
             run(sys.executable,'src/roomcheck.py',str(stage),'--out','Review/roomcheck','--strict')
             run(sys.executable,'src/clearance.py',str(stage),'--strict','--base-mm','3','--out','Review/clearance.json')
+            # Every load door, hatch and gallery casement walked from the street and from the room.
+            run(sys.executable,'src/door_pairs.py',str(stage),'--out','Review/door-pairs.json','--strict')
+            states=OUT/'plans/occupancy-states.json'
+            if states.is_file():
+                # Report only: the extra gate, seat and actor conditions each named shell records.
+                run(sys.executable,'src/room_occupancy.py',str(stage),'--only',*json.loads(states.read_text()),
+                    '--states',str(states),'--output','Review/occupancy-states.json')
             # A sight proof belongs only to a shell whose record gives a quiet and a direct route.
             if any('stealth' in json.loads(r.read_text()).get('routes',{}) for r in stage.glob('*/room.json')):
                 run(sys.executable,'src/watchproof.py',str(stage),'--terrain','atlas','--out','Review/WatchProof.json')
