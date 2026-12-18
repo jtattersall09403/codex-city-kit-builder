@@ -155,6 +155,8 @@ def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,ap
     for apron in aprons:h=apron.height(xy[:,:,0],xy[:,:,1],h)
    for t,z in zip(xy,h):
     p=np.column_stack([t,z])
+    # A skew cut can leave three collinear points. Such a face has no area and no texture frame.
+    if abs(np.cross(p[1]-p[0],p[2]-p[0])[2])<2e-5:continue
     if np.cross(p[1]-p[0],p[2]-p[0])[2]<0:p=p[::-1]
     record('wash' if band else 'setts',p)
    for boundary in [pg.exterior,*pg.interiors]:

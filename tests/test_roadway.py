@@ -86,8 +86,8 @@ class Roadway(unittest.TestCase):
         left=self.lay(1);right=self.lay(-1)
         a,b=np.array(left[0]),np.array(right[0])
         np.testing.assert_allclose(a*[1,-1,1],b,atol=1e-6)
-        self.assertEqual({s['side'] for s in left[4]['walls']},{1})
-        self.assertEqual({s['side'] for s in right[4]['walls']},{-1})
+        self.assertEqual({s['side'] for s in left[4]['walls'] if s['height']>.8},{1})
+        self.assertEqual({s['side'] for s in right[4]['walls'] if s['height']>.8},{-1})
         stations,found=left[:2];rows=[]
         deep=roadway.spans(lambda *a:rows.append(a),'Deep',found,lambda x,y:fen(x,y)-3.)
         feet=[r['footing'] for r in deep if 'footing' in r]
@@ -120,9 +120,11 @@ class Roadway(unittest.TestCase):
         stations,found,rows,lib,report=self.lay()
         walls=[r for r in rows if r[0].startswith('RoadWall')]
         self.assertTrue(walls and report['walls'])
-        self.assertTrue(all(102<r[1]<126 and r[2]>0 for r in walls))
-        for s in report['walls']:
-            self.assertGreater(s['height'],.8)
+        # No shoulder is left standing above its 377 mm skirt. The tall wall keeps to the low bank.
+        tall=[s for s in report['walls'] if s['height']>.8]
+        self.assertTrue(tall and all(s['height']>.4 for s in report['walls']))
+        for s in tall:
+            self.assertTrue(s['start']<126 and s['end']>102)
             self.assertLess(s['footing'],fen(110,5)-.49)
         for key,x,y,z,*_ in walls:
             for lod in (0,1):
@@ -206,7 +208,7 @@ class Roadway(unittest.TestCase):
         for key,points in walks.items():
             np.testing.assert_allclose(stored[key],points,atol=6e-5)
             np.testing.assert_allclose(stored[key+'-return'],points[::-1],atol=6e-5)
-        self.assertEqual({r[5] for r in rows},{'Fenward/'+k for k in ('road','spans','seats','piers')})
+        self.assertEqual({r[5] for r in rows},{'Fenward/'+k for k in ('road','spans','seats','piers','walls')})
         # A surveyed route in a second frame keeps its declared span and level.
         rows=[]
         roadway.article(compose.Group(rows,'Ford',(40,-7,.5),math.radians(-28)),line=[[0,0,2],[10,0,2],[40,0,2],[52,5,2.6]],

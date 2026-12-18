@@ -245,8 +245,9 @@ def build(lib,put):
  lanes.install(lib,put,roads,width,grade,cut,extensions,apron_z=2.6,aprons=[toll],bends=outbound)
  # Retain each outbound shoulder that stands above its sampled bank.
  walls={}
- for k in outbound:
-  made,rows,walls[k]=roadway.revet(roads[k],width(k),sample,found)
+ for k in (*outbound,'Castle Road'):
+  # Castle Road is retained from the north gate to the common. The streets inside the walls keep their own edges.
+  made,rows,walls[k]=roadway.revet(roads[k][4:] if k=='Castle Road' else roads[k],width(k),sample,found)
   lib.update(made)
   for key,x,y,z in rows:put(key,x,y,z,0,'Road walls')
  # One record for every installation beyond a gate, with the two roads that begin inside the walls.

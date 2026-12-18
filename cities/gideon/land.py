@@ -15,7 +15,13 @@ def geometry():
  roads['east'][-1]=[75.2,-44.4,2.6]
  roads['Blackwood Way'][-2:]=[[55,-38,2.6],roads['east'][-1]]
  roads['Castle Road'][0]=[43,-36,2.6]
- roads['east'][-2]=[103,-42,2.6]
+ # The east landing was surveyed at (103, -42). The river it must clear is wider than
+ # the first survey drew, so the plan extends the span along the same axis.
+ a,b=np.array(roads['east'][-1][:2]),np.array([103,-42.]);b+=(b-a)/np.linalg.norm(b-a)*plan.get('spans',{}).get('East Bridge',{}).get('extend',0)
+ roads['east'][-2]=[*b.round(3).tolist(),2.6]
+ # Drop any drawn station the longer span has overtaken, up to the Watch fork,
+ # and run straight off the seat before the road turns north-east.
+ roads['east'][6:-2]=[p for p in roads['east'][6:-2] if p[0]>b[0]+10]+[[*(b+(b-a)/np.linalg.norm(b-a)*4).round(3).tolist(),2.6]]
  roads['south'][:2]=[[-1.46,-85.53,2.6],[-9.38,-90.26,2.6]]
  roads['Blackwood Way'][0]=roads['south'][0]
  roads['North Rise'][4:9]=[[33,26,11.3],[23,30,11.3],[-15,30,11.3],[-27.9,26.5,11.3],[-29.6,5,11.3]]
@@ -65,6 +71,10 @@ def outbound(ground):
  # The south road is a dyke through the shallows with two sluices for the tide.
  sluices=[{'from':a,'to':a+12,'kind':'deck'} for a in (87,197)]
  roads['south'],crossings['South Road']=roadway.settle([p[:2] for p in roads['south']],width('south'),ground,start=2.6,dry=1.5,spans=sluices)
+ # The track leaves from the kerb of the east road. A deck begun on the centreline would stand proud of the falling carriageway.
+ i=line.index(fork);axis=unit(np.subtract(line[min(i+1,len(line)-1)][:2],line[max(i-1,0)][:2]))
+ away=unit(np.subtract(roads['Watch track'][1][:2],fork[:2]))
+ roads['Watch track'][0]=[*(np.array(fork[:2])+away*width('east')/2/abs(axis[0]*away[1]-axis[1]*away[0])).round(3).tolist(),2.6]
  roads['Watch track'],crossings['Watch Track']=roadway.settle([p[:2] for p in roads['Watch track']],width('Watch track'),ground,start=fork[2],end=7.143,dry=1.5)
 def width(k):
  return {'Blackwood Way':5.7,'North Rise':4.9,'Triumph':5.1,'east':5.2,'south':4.7,'Common entry':2.455,'Giovesse':3.7,'Bath approach':2.73,'Forge approach':3.05}.get(k,3.8)
@@ -104,6 +114,9 @@ def field(pads,retaining=(),*,support=None):
  detail=noise(2.5)
  shoreline=signed(mask([[loc(p) for p in poly] for poly in plan['land']]))
  city=signed(mask([wall]))
+ # Open each surveyed reach that a planned span has to clear.
+ for span in plan.get('spans',{}).values():
+  if span.get('reach'):shoreline=np.minimum(shoreline,-signed(mask([span['reach']])))
  # keep channel clear beside the port
  shoreline=np.maximum(shoreline,city+1)
  shoreline=np.minimum(shoreline,np.where((x<-77)&(y>-41)&(y<33),x+79.,999))
@@ -161,7 +174,7 @@ def field(pads,retaining=(),*,support=None):
  for k in ['Triumph','North Rise','east']:
   for q in roads[k]:
    radius=width(k)*.5
-   if k=='east' and q[0]<105:continue
+   if k=='east' and q[0]<roads['east'][-2][0]+2:continue
    d=np.hypot(x-q[0],y-q[1]);mask=(d<radius+.73)&(abs(height-q[2])<.8)&(~bridge)
    z[mask]=np.maximum(z[mask],height[mask]-.124)
  # Soil above the South Watch conduit, tapered clear of the eastern
