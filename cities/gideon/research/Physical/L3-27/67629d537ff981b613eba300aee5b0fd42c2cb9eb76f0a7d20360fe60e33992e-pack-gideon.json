@@ -1,0 +1,778 @@
+{
+ "policy": {
+  "limit": 2000,
+  "span": 10,
+  "member": 40000,
+  "dense": 6000,
+  "total": 150000,
+  "separate": [],
+  "view": {
+   "shapes": [
+    0.05,
+    10
+   ],
+   "triangles": [
+    0.1,
+    20000
+   ],
+   "floor": 0.5
+  },
+  "lights": {
+   "socket": "light",
+   "pieces": "(Lamp|Lantern|Torch|Brazier|Light)$",
+   "radius": 512,
+   "limit": 4,
+   "shadows": 4
+  },
+  "distant": {
+   "blockTriangles": 9327,
+   "smallUnits": 512
+  },
+  "near": {
+   "pieceTriangles": 8000
+  },
+  "tolerance": 0.05
+ },
+ "anchor": [
+  -242503.7,
+  -450.6
+ ],
+ "modular": {
+  "references": 3732,
+  "nearTriangles": 59895492,
+  "nearShapes": 17561,
+  "distantTriangles": 1314868,
+  "distantShapes": 13214
+ },
+ "packed": {
+  "references": 2559,
+  "nearTriangles": 59895492,
+  "nearShapes": 13485,
+  "distantTriangles": 1314868,
+  "distantShapes": 9709
+ },
+ "groups": {
+  "merged": 619,
+  "members": 1792,
+  "largest": 25,
+  "sharedMeshes": 220,
+  "repeatedPlacements": 399,
+  "addedStoredTriangles": 3549352,
+  "split": {
+   "lights": 14,
+   "views": 10
+  }
+ },
+ "independent": {
+  "Ivy": 106,
+  "Creeper": 100,
+  "ochrelight": 82,
+  "Leaf": 57,
+  "WallLamp": 49,
+  "RimBack": 34,
+  "RimBanner": 22,
+  "Standard": 21,
+  "Casement": 17,
+  "Belvedere": 14,
+  "Shade": 10,
+  "Bastion": 6,
+  "Canoe": 6,
+  "Throat": 5,
+  "Lily": 4,
+  "ReedSign": 4,
+  "Hatch": 4,
+  "EaveSpate": 3,
+  "EaveRipple": 3,
+  "EaveFork": 3,
+  "Medallion": 3,
+  "GuildBoard": 3,
+  "MarkAnvil": 2,
+  "Shard": 2,
+  "Twyllbek": 2,
+  "Stele": 2,
+  "SteleFoot": 2,
+  "Float": 2,
+  "Ferry": 2,
+  "Wherry": 2,
+  "Pronaos": 1,
+  "WritFrame": 1,
+  "SessionBell": 1,
+  "Petal": 1,
+  "RimSmithBay": 1,
+  "RimClothBay": 1,
+  "RimValance": 1,
+  "MarkShears": 1,
+  "DucalGate": 1,
+  "DucalSteps": 1,
+  "DucalBase": 1,
+  "LeanReed478baa1ae1": 1,
+  "LeanReed68edff441f": 1,
+  "LeanReedb880dbc33d": 1,
+  "Coaster": 1,
+  "Lighter": 1,
+  "ReedCabin": 1,
+  "MarkCup": 1,
+  "MarkSail": 1,
+  "MarkHerb": 1,
+  "MarkScales": 1,
+  "MarkShuttle": 1,
+  "MarkDrop": 1,
+  "MarkTower": 1,
+  "YardW2N2": 1,
+  "YardW1N1": 1,
+  "YardW1N0": 1,
+  "YardE0N0": 1,
+  "YardE0N1": 1,
+  "YardW3N2": 1,
+  "YardW3N1": 1,
+  "YardE3N0": 1,
+  "YardW2N1": 1,
+  "YardW2N0": 1,
+  "YardW1N2": 1,
+  "YardW4N2": 1,
+  "YardW3N0": 1,
+  "YardE0S1": 1,
+  "YardW1S1": 1,
+  "YardW4N1": 1,
+  "YardW5S1": 1,
+  "YardW4S1": 1,
+  "YardW4N0": 1,
+  "YardE2S1": 1,
+  "YardE1N0": 1,
+  "YardE2N0": 1,
+  "YardE0N2": 1,
+  "YardE1S1": 1,
+  "YardE1S2": 1,
+  "YardW1S3": 1,
+  "YardE0S2": 1,
+  "YardE1N1": 1,
+  "YardE2N2": 1,
+  "YardE3S2": 1,
+  "YardE2S2": 1,
+  "YardE3S1": 1,
+  "YardE2N1": 1,
+  "YardW2S1": 1,
+  "YardW1S2": 1,
+  "YardW4S2": 1,
+  "YardW2S2": 1,
+  "YardE2S3": 1,
+  "YardE0S3": 1,
+  "YardW5N0": 1,
+  "YardW3S1": 1,
+  "YardE3N1": 1,
+  "YardE1N2": 1,
+  "YardW3S2": 1,
+  "YardW4S3": 1,
+  "YardE1S3": 1,
+  "YardE0S4": 1,
+  "YardW5S2": 1,
+  "YardW2S3": 1,
+  "YardW1S4": 1,
+  "YardW3S3": 1,
+  "YardE1S4": 1,
+  "YardW2S4": 1,
+  "YardW3S4": 1,
+  "YardW5N1": 1,
+  "YardW5S3": 1,
+  "LaneW3S7": 1,
+  "LaneW3S8": 1,
+  "LaneW4S9": 1,
+  "LaneW5S9": 1,
+  "LaneW5S10": 1,
+  "LaneW5S11": 1,
+  "LaneW6S11": 1,
+  "LaneW6S12": 1,
+  "LaneW7S13": 1,
+  "LaneW6S13": 1,
+  "LaneW6S14": 1,
+  "LaneW6S15": 1,
+  "LaneW7S14": 1,
+  "LaneW7S12": 1,
+  "LaneW4S8": 1,
+  "LaneW3S6": 1,
+  "LaneW2S6": 1,
+  "LaneW2S5": 1,
+  "LaneW1S4": 1,
+  "LaneE0S4": 1,
+  "LaneW1S5": 1,
+  "LaneW3S9": 1,
+  "LaneW1S3": 1,
+  "LaneW1S2": 1,
+  "LaneW2S2": 1,
+  "LaneW2S1": 1,
+  "LaneW3S1": 1,
+  "LaneW3S2": 1,
+  "LaneW4S2": 1,
+  "LaneW3N0": 1,
+  "LaneE0S2": 1,
+  "LaneE1S2": 1,
+  "LaneE1S1": 1,
+  "LaneE1N0": 1,
+  "LaneE0S1": 1,
+  "LaneW1S1": 1,
+  "LaneW2N0": 1,
+  "LaneW2N1": 1,
+  "LaneE1N1": 1,
+  "LaneE0N1": 1,
+  "LaneW1N1": 1,
+  "LaneE2S2": 1,
+  "LaneE2S1": 1,
+  "LaneE2N0": 1,
+  "LaneW4N0": 1,
+  "LaneW3N1": 1,
+  "LaneE2N1": 1,
+  "LaneE2N2": 1,
+  "LaneE3N2": 1,
+  "LaneE4N2": 1,
+  "LaneE5N2": 1,
+  "LaneE3S2": 1,
+  "LaneW4S1": 1,
+  "LaneE5N3": 1,
+  "LaneE5S2": 1,
+  "LaneE6S1": 1,
+  "LaneE6N0": 1,
+  "LaneE7N0": 1,
+  "LaneE8N0": 1,
+  "LaneE9N0": 1,
+  "LaneE9N1": 1,
+  "LaneE10N2": 1,
+  "LaneE11N3": 1,
+  "LaneE12N3": 1,
+  "LaneE11N2": 1,
+  "LaneE10N1": 1,
+  "LaneE7S1": 1,
+  "LaneE5S1": 1,
+  "LaneE4S2": 1,
+  "LaneE10N3": 1,
+  "LaneE1N2": 1,
+  "LaneE6S2": 1,
+  "LaneE3S3": 1,
+  "LaneE0S3": 1,
+  "LaneW4S10": 1,
+  "LaneW1N0": 1
+ },
+ "doors": 78,
+ "sockets": {
+  "left": 791,
+  "right": 791,
+  "light": 587,
+  "seam": 184,
+  "join": 108,
+  "wall": 98,
+  "bitt": 75,
+  "load": 74,
+  "scraper": 72,
+  "post": 70,
+  "base": 56,
+  "top": 41,
+  "through-bolt": 40,
+  "screen": 40,
+  "sill": 36,
+  "banner": 34,
+  "inlet": 28,
+  "face": 26,
+  "lowSeat": 22,
+  "highSeat": 22,
+  "pipe": 22,
+  "springer": 22,
+  "bearing": 21,
+  "ridge": 20,
+  "bittCanoe": 18,
+  "bittTailRaft": 18,
+  "bittWherry": 18,
+  "bittFerry": 18,
+  "bed": 17,
+  "pile": 12,
+  "drain": 11,
+  "back": 10,
+  "front": 10,
+  "edge": 10,
+  "path": 10,
+  "berth": 9,
+  "drum": 8,
+  "low": 8,
+  "high": 8,
+  "trap": 7,
+  "spill": 6,
+  "through": 5,
+  "passage": 5,
+  "mast": 4,
+  "counter": 3,
+  "footing": 3,
+  "object-min": 2,
+  "object-max": 2,
+  "actor-min": 2,
+  "actor-max": 2,
+  "in": 2,
+  "out": 2,
+  "approach": 2,
+  "hook": 2,
+  "crank": 2,
+  "boarding": 2,
+  "shoe": 2,
+  "hopper": 2,
+  "notice1": 1,
+  "notice2": 1,
+  "notice3": 1,
+  "notice4": 1,
+  "notice5": 1,
+  "notice6": 1,
+  "sound": 1,
+  "pull": 1,
+  "object-smith": 1,
+  "actor-smith": 1,
+  "object-cloth": 1,
+  "actor-cloth": 1,
+  "planting": 1,
+  "entry": 1,
+  "crown": 1,
+  "hacked-arms": 1,
+  "stripped": 1,
+  "boss": 1,
+  "lookout": 1,
+  "mouth": 1,
+  "cabin": 1,
+  "storage": 1,
+  "activate": 1,
+  "drip": 1,
+  "pool": 1
+ },
+ "cameras": {
+  "count": 5601,
+  "order": "[median, 95th, most] of [triangles, shapes]",
+  "modular": [
+   [
+    4458191.0,
+    29622053.0,
+    58579831.0
+   ],
+   [
+    1078.0,
+    10591.0,
+    17466.0
+   ]
+  ],
+  "unrepaired": [
+   [
+    4624048.0,
+    29985881.0,
+    58579831.0
+   ],
+   [
+    938.0,
+    7951.0,
+    13294.0
+   ]
+  ],
+  "packed": [
+   [
+    4614097.0,
+    29943816.0,
+    58579831.0
+   ],
+   [
+    942.0,
+    8010.0,
+    13391.0
+   ]
+  ],
+  "fewerShapes": 4666,
+  "moreShapes": 408,
+  "moreTriangles": 4938,
+  "worse": 0,
+  "worst": [
+   {
+    "view": "Tenement-16-BootPin-1-Block",
+    "shapes": [
+     162,
+     205
+    ],
+    "triangles": [
+     1150331,
+     1465113
+    ]
+   },
+   {
+    "view": "Cloister-1-Pent-1-Edge",
+    "shapes": [
+     273,
+     314
+    ],
+    "triangles": [
+     2029200,
+     2228741
+    ]
+   },
+   {
+    "view": "Tenement-37-Scupper-1-Block",
+    "shapes": [
+     109,
+     146
+    ],
+    "triangles": [
+     586571,
+     730448
+    ]
+   },
+   {
+    "view": "Cloister-1-Pent-2-Edge",
+    "shapes": [
+     239,
+     275
+    ],
+    "triangles": [
+     1688618,
+     1885764
+    ]
+   },
+   {
+    "view": "Jail-Scupper-1-Block",
+    "shapes": [
+     103,
+     137
+    ],
+    "triangles": [
+     494456,
+     647326
+    ]
+   },
+   {
+    "view": "Ground-Jail-lane-district-Block",
+    "shapes": [
+     141,
+     173
+    ],
+    "triangles": [
+     895765,
+     1034768
+    ]
+   },
+   {
+    "view": "Water-Bastion-2-Edge",
+    "shapes": [
+     193,
+     224
+    ],
+    "triangles": [
+     1554804,
+     1639558
+    ]
+   },
+   {
+    "view": "Tenement-31-BootScroll-1-Block",
+    "shapes": [
+     190,
+     221
+    ],
+    "triangles": [
+     1011861,
+     1268583
+    ]
+   }
+  ],
+  "scope": "4:3 frustum on axis-aligned boxes, near stock in the 5x5 cells round the eye and distant stock beyond. No occlusion, fade, terrain, actors, shadows or timing."
+ },
+ "lights": {
+  "limit": 4,
+  "modularShapesOver": 227,
+  "packedShapesOver": 227,
+  "most": [
+   13,
+   13
+  ],
+  "count": 62,
+  "radiusUnits": 512,
+  "shadowCap": 4,
+  "crowded": 26
+ },
+ "collision": {
+  "boxes": 10318,
+  "triangles": 123816,
+  "mostInOneMesh": 251,
+  "note": "Oriented boxes only. No triangle collision is written."
+ },
+ "texturePairs": {
+  "cells": 34,
+  "most": 42,
+  "perCell": [
+   {
+    "cell": [
+     -61,
+     -1
+    ],
+    "near": 41,
+    "distant": 40,
+    "distantOnly": [
+     "umber"
+    ]
+   },
+   {
+    "cell": [
+     -61,
+     0
+    ],
+    "near": 39,
+    "distant": 37,
+    "distantOnly": [
+     "umber"
+    ]
+   },
+   {
+    "cell": [
+     -60,
+     -1
+    ],
+    "near": 36,
+    "distant": 33,
+    "distantOnly": []
+   },
+   {
+    "cell": [
+     -59,
+     -1
+    ],
+    "near": 34,
+    "distant": 31,
+    "distantOnly": [
+     "umber"
+    ]
+   },
+   {
+    "cell": [
+     -60,
+     0
+    ],
+    "near": 35,
+    "distant": 32,
+    "distantOnly": []
+   },
+   {
+    "cell": [
+     -59,
+     0
+    ],
+    "near": 33,
+    "distant": 31,
+    "distantOnly": [
+     "umber"
+    ]
+   },
+   {
+    "cell": [
+     -60,
+     -2
+    ],
+    "near": 32,
+    "distant": 33,
+    "distantOnly": [
+     "umber"
+    ]
+   },
+   {
+    "cell": [
+     -59,
+     -2
+    ],
+    "near": 22,
+    "distant": 21,
+    "distantOnly": [
+     "clay",
+     "umber"
+    ]
+   },
+   {
+    "cell": [
+     -58,
+     -1
+    ],
+    "near": 21,
+    "distant": 18,
+    "distantOnly": [
+     "clay",
+     "damp",
+     "umber"
+    ]
+   },
+   {
+    "cell": [
+     -58,
+     0
+    ],
+    "near": 23,
+    "distant": 16,
+    "distantOnly": []
+   },
+   {
+    "cell": [
+     -58,
+     1
+    ],
+    "near": 22,
+    "distant": 19,
+    "distantOnly": []
+   },
+   {
+    "cell": [
+     -62,
+     0
+    ],
+    "near": 21,
+    "distant": 16,
+    "distantOnly": []
+   }
+  ]
+ },
+ "distant": {
+  "lod4Blocks": {
+   "-16,-2": 7694,
+   "-16,-1": 211296,
+   "-16,0": 156565,
+   "-15,-1": 536332,
+   "-15,0": 396049,
+   "-14,0": 6932
+  },
+  "most": 536332,
+  "blockBudget": 9327,
+  "largeWithoutDistant": [],
+  "smallWithDistant": 222
+ },
+ "cutoutTriangles": 0,
+ "nearStock": {
+  "pieceTriangles": 8000,
+  "piecesOver": 224,
+  "placedShare": 0.8933,
+  "heaviest": [
+   {
+    "piece": "Belvedere",
+    "placements": 14,
+    "triangles": 262600,
+    "placedTriangles": 3676400
+   },
+   {
+    "piece": "ashlarlight",
+    "placements": 120,
+    "triangles": 24649,
+    "placedTriangles": 2957880
+   },
+   {
+    "piece": "ochrelightB",
+    "placements": 115,
+    "triangles": 24738,
+    "placedTriangles": 2844870
+   },
+   {
+    "piece": "plasterlightB",
+    "placements": 72,
+    "triangles": 34664,
+    "placedTriangles": 2495808
+   },
+   {
+    "piece": "Pan2",
+    "placements": 58,
+    "triangles": 37950,
+    "placedTriangles": 2201100
+   },
+   {
+    "piece": "ochrelight",
+    "placements": 82,
+    "triangles": 24683,
+    "placedTriangles": 2024006
+   },
+   {
+    "piece": "Saxhleel",
+    "placements": 9,
+    "triangles": 219114,
+    "placedTriangles": 1972026
+   },
+   {
+    "piece": "Ropewalk",
+    "placements": 62,
+    "triangles": 27819,
+    "placedTriangles": 1724778
+   },
+   {
+    "piece": "plasterlight",
+    "placements": 46,
+    "triangles": 34310,
+    "placedTriangles": 1578260
+   },
+   {
+    "piece": "Curtain",
+    "placements": 49,
+    "triangles": 29587,
+    "placedTriangles": 1449763
+   },
+   {
+    "piece": "Walk",
+    "placements": 23,
+    "triangles": 53682,
+    "placedTriangles": 1234686
+   },
+   {
+    "piece": "WallLamp",
+    "placements": 49,
+    "triangles": 25151,
+    "placedTriangles": 1232399
+   }
+  ]
+ },
+ "bounds": {
+  "groups": 619,
+  "medianGrowth": 1.7905655152678863,
+  "mostGrowth": 12.622296358946604
+ },
+ "metrics": {
+  "references": 2559,
+  "nearShapes": 13485,
+  "nearTriangles": 59895492,
+  "distantShapes": 9709,
+  "distantTriangles": 1314868,
+  "viewShapes95": 8010.0,
+  "viewTriangles95": 29943816.0,
+  "collisionBoxes": 10318,
+  "texturePairsCell": 42,
+  "lod4BlockTriangles": 536332,
+  "shapesOverLightLimit": 227
+ },
+ "fails": [],
+ "readback": {
+  "verified": {
+   "collisionMaxUnits": 6.104560338826559e-05,
+   "positionMaxUnits": 0.00017726047781252419,
+   "normalMaxComponent": 0.009264610635265597,
+   "tangentMaxComponent": 0.06031336488378569,
+   "tangentCornersOver04": 10,
+   "bitangentMaxComponent": 0.05490196078431375,
+   "bitangentCornersOver04": 10,
+   "groupedCorners": 46119195,
+   "socketMaxMetresOrDirection": 2.842170943040401e-14
+  },
+  "before": {
+   "objects": 3732,
+   "boxes": 10318,
+   "sockets": 3545,
+   "shapes0": 17561,
+   "triangles0": 59895492,
+   "shapes1": 13214,
+   "triangles1": 1314868,
+   "referencedMiB0": 585.3327035903931,
+   "bases0": 672,
+   "referencedMiB1": 25.16353416442871,
+   "bases1": 664
+  },
+  "after": {
+   "objects": 2559,
+   "boxes": 10318,
+   "sockets": 3545,
+   "shapes0": 13485,
+   "triangles0": 59895492,
+   "shapes1": 9709,
+   "triangles1": 1314868,
+   "referencedMiB0": 661.7052927017212,
+   "bases0": 752,
+   "referencedMiB1": 30.878498077392578,
+   "bases1": 744
+  },
+  "units": "MiB of unique referenced NIFs on disk. Level 0 is near and 1 is distant source."
+ }
+}

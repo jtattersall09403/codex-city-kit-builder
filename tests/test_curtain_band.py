@@ -44,6 +44,9 @@ class TestCurtain(unittest.TestCase):
                 self.assertAlmostEqual(math.cos(yaw-a-r.entry[3]),-1)
                 f=Fabric(r.shell,1,profile='game');r.build(f)
                 self.assertEqual(len(r.reserves),4)
+                # A berth turned onto the rear ledge stays in front of the party pier.
+                berth=r.reserves[0]
+                if not berth['position'][3]:self.assertLessEqual(berth['position'][1]+berth['extent'][1]/2,d-.374-.019)
                 self.assertEqual(sum(p[0]=='load' for p in f.sockets),1)
                 for fit_end in fit['returns']:
                     k=fit_end['key'];component=Fabric(k,1,profile='game')

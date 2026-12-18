@@ -1,0 +1,78 @@
+{
+ "scope": "Giovesse common, district build after the second survey; door audit door_pairs.py --strict over all 78 doors, actor r 0.457 m step 0.457 m",
+ "doorPairsStrict": {
+  "doors": 78,
+  "clear": 78,
+  "kinds": {
+   "Leaf": 57,
+   "Hatch": 4,
+   "Casement": 17
+  }
+ },
+ "giovesseDoors": {
+  "Giovesse/trap.1": {
+   "exterior": {
+    "clear": true,
+    "floorError": -0.0025,
+    "contacts": [],
+    "sides": 3
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0349,
+    "contacts": []
+   },
+   "issues": []
+  },
+  "Giovesse hut 1/entry.1": {
+   "exterior": {
+    "clear": true,
+    "floorError": -0.3837,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.1319,
+    "contacts": []
+   },
+   "issues": []
+  },
+  "Giovesse hut 2/entry.1": {
+   "exterior": {
+    "clear": true,
+    "floorError": -0.377,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.1311,
+    "contacts": []
+   },
+   "issues": []
+  },
+  "Giovesse hut 3/entry.1": {
+   "exterior": {
+    "clear": true,
+    "floorError": -0.3838,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.1268,
+    "contacts": []
+   },
+   "issues": []
+  }
+ },
+ "courtLiftM": 0.14,
+ "hut1hut2PartyLineOverlapM": 0.1,
+ "hut2WidthM": 4.56,
+ "hut2WidthBeforeM": 5.02,
+ "hut2StepsClearOfHut3EaveM": 0.191,
+ "hut3PlateOffPilasterMm": 10.6,
+ "hut3RoofLapIntoWallMm": 162.5,
+ "hutMasonryMaterials": 0
+}

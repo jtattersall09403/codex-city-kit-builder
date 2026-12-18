@@ -1,0 +1,2471 @@
+{
+ "agent": {
+  "radius": 0.45714285714285713,
+  "step": 0.45714285714285713
+ },
+ "doors": {
+  "General store/entry.1": {
+   "shell": "Shopfloor",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -44.847985358630034,
+    -1.985381573086257,
+    2.959,
+    -1.413716694115407
+   ],
+   "transform": [
+    0,
+    -3.097,
+    0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.3434,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0306,
+    "contacts": []
+   },
+   "arrivalGap": 1.134,
+   "arrivalRise": 0.04,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Soulrest coaster/entry.1": {
+   "shell": "RiverCabin",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -95.68499999999999,
+    -6.512,
+    1.39,
+    -1.5707963267948966
+   ],
+   "transform": [
+    0,
+    -0.036,
+    0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.2023,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0414,
+    "contacts": []
+   },
+   "arrivalGap": 1.096,
+   "arrivalRise": 0.03,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tide-Born visitor/entry.1": {
+   "shell": "PlaitCabin",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -99.823,
+    11.59,
+    0.913,
+    -1.5707963267948966
+   ],
+   "transform": [
+    0,
+    -0.099,
+    0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.0037,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.1039,
+    "contacts": []
+   },
+   "arrivalGap": 1.209,
+   "arrivalRise": 0.03,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Soulrest coaster/trap.1": {
+   "shell": "CoastHold",
+   "kind": "Hatch",
+   "exteriorPose": [
+    -97.90299999999999,
+    -7.475999999999999,
+    1.397,
+    0
+   ],
+   "transform": [
+    1.417,
+    -0.964,
+    2.107,
+    0
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.0054,
+    "contacts": [],
+    "sides": 3
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0292,
+    "contacts": []
+   },
+   "drop": 2.077,
+   "issues": []
+  },
+  "Salt lighter/trap.1": {
+   "shell": "SaltHold",
+   "kind": "Hatch",
+   "exteriorPose": [
+    -98.723,
+    -20.943,
+    0.923,
+    0
+   ],
+   "transform": [
+    1.93,
+    0,
+    2.133,
+    0
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.1867,
+    "contacts": [],
+    "sides": 1
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0284,
+    "contacts": []
+   },
+   "drop": 2.103,
+   "issues": []
+  },
+  "West arena yard/entry.1": {
+   "shell": "RuctionHall",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -57.113616005474995,
+    -31.851499999999994,
+    2.616,
+    4.1887902047863905
+   ],
+   "transform": [
+    0,
+    -18.957,
+    5.22,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.0381,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0412,
+    "contacts": []
+   },
+   "arrivalGap": 0.754,
+   "arrivalRise": 0.04,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Giovesse/trap.1": {
+   "shell": "Gaol",
+   "kind": "Hatch",
+   "exteriorPose": [
+    119.91,
+    77.494,
+    17.959,
+    0
+   ],
+   "transform": [
+    0,
+    0,
+    3.8,
+    0
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.0025,
+    "contacts": [],
+    "sides": 3
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0349,
+    "contacts": []
+   },
+   "drop": 3.759,
+   "issues": []
+  },
+  "Courthouse/entry.1": {
+   "shell": "HearingHall",
+   "kind": "Leaf",
+   "exteriorPose": [
+    21.0,
+    -4.697000000000001,
+    12.696,
+    0.0
+   ],
+   "transform": [
+    0,
+    -12.697000000000001,
+    0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.0026,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0367,
+    "contacts": []
+   },
+   "arrivalGap": 1.121,
+   "arrivalRise": 0.04,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Records/entry.1": {
+   "shell": "Archive",
+   "kind": "Leaf",
+   "exteriorPose": [
+    21.0,
+    28.487000000000002,
+    11.3,
+    3.141592653589793
+   ],
+   "transform": [
+    0,
+    -3.097,
+    0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.1197,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0367,
+    "contacts": []
+   },
+   "arrivalGap": 1.121,
+   "arrivalRise": 0.04,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Giovesse hut 1/entry.1": {
+   "shell": "Outshut1",
+   "kind": "Leaf",
+   "exteriorPose": [
+    111.883,
+    64.313,
+    13.739999999999998,
+    0
+   ],
+   "transform": [
+    0,
+    -2.15,
+    0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.3837,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.1319,
+    "contacts": []
+   },
+   "arrivalGap": 1.097,
+   "arrivalRise": 0.028,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Giovesse hut 2/entry.1": {
+   "shell": "Outshut2",
+   "kind": "Leaf",
+   "exteriorPose": [
+    116.605,
+    65.13,
+    13.739999999999998,
+    0
+   ],
+   "transform": [
+    0,
+    -1.767,
+    0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.377,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.1311,
+    "contacts": []
+   },
+   "arrivalGap": 1.097,
+   "arrivalRise": 0.028,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Giovesse hut 3/entry.1": {
+   "shell": "Outshut3",
+   "kind": "Leaf",
+   "exteriorPose": [
+    117.833,
+    60.907999999999994,
+    13.739999999999998,
+    -1.5707963267948966
+   ],
+   "transform": [
+    0,
+    -1.7249999999999999,
+    0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.3838,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.1268,
+    "contacts": []
+   },
+   "arrivalGap": 1.097,
+   "arrivalRise": 0.028,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Saxhleel/entry.1": {
+   "shell": "Lodge1",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -126.43287235998187,
+    46.13425528003627,
+    2.6,
+    -0.4636476090008061
+   ],
+   "transform": [
+    0,
+    -3.204,
+    0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.0129,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0366,
+    "contacts": []
+   },
+   "arrivalGap": 1.097,
+   "arrivalRise": 0.028,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Saxhleel/entry.2": {
+   "shell": "Lodge2",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -145.5632,
+    64.0776,
+    2.6,
+    -0.9272952180016122
+   ],
+   "transform": [
+    0,
+    -3.204,
+    0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.009,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.1286,
+    "contacts": []
+   },
+   "arrivalGap": 1.097,
+   "arrivalRise": 0.028,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Saxhleel/entry.3": {
+   "shell": "Lodge3",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -164.22291585738358,
+    59.891663429534354,
+    2.6,
+    0.24497866312686414
+   ],
+   "transform": [
+    0,
+    -3.204,
+    0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.0127,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.1002,
+    "contacts": []
+   },
+   "arrivalGap": 1.097,
+   "arrivalRise": 0.028,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Saxhleel/entry.4": {
+   "shell": "Lodge4",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -169.49809633454453,
+    45.001522932364374,
+    2.6,
+    2.2455372690184494
+   ],
+   "transform": [
+    0,
+    -3.204,
+    0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.0127,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.1258,
+    "contacts": []
+   },
+   "arrivalGap": 1.097,
+   "arrivalRise": 0.028,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Saxhleel/entry.5": {
+   "shell": "Lodge5",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -148.2655701269217,
+    40.7344298730783,
+    2.6,
+    -0.7853981633974483
+   ],
+   "transform": [
+    0,
+    -3.204,
+    0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.0126,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0398,
+    "contacts": []
+   },
+   "arrivalGap": 1.097,
+   "arrivalRise": 0.028,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Saxhleel/entry.6": {
+   "shell": "Lodge6",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -168.0721477982207,
+    17.698732354764754,
+    2.6,
+    1.1525719972156676
+   ],
+   "transform": [
+    0,
+    -3.204,
+    0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.0124,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0442,
+    "contacts": []
+   },
+   "arrivalGap": 1.097,
+   "arrivalRise": 0.028,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Saxhleel/entry.7": {
+   "shell": "Lodge7",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -158.81006427296145,
+    -3.0251606824036292,
+    2.6,
+    2.761086276477428
+   ],
+   "transform": [
+    0,
+    -3.204,
+    0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.0128,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0425,
+    "contacts": []
+   },
+   "arrivalGap": 1.097,
+   "arrivalRise": 0.028,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Saxhleel/entry.8": {
+   "shell": "Lodge8",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -141.84768080803988,
+    12.426851056007255,
+    2.6,
+    1.3909428270024184
+   ],
+   "transform": [
+    0,
+    -3.204,
+    0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.0129,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0415,
+    "contacts": []
+   },
+   "arrivalGap": 1.097,
+   "arrivalRise": 0.028,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Saxhleel/entry.9": {
+   "shell": "Lodge9",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -129.15231919196012,
+    1.4268510560072543,
+    2.6,
+    -1.3909428270024184
+   ],
+   "transform": [
+    0,
+    -3.204,
+    0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.009,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.1263,
+    "contacts": []
+   },
+   "arrivalGap": 1.097,
+   "arrivalRise": 0.028,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 14/entry.1": {
+   "shell": "Home14",
+   "kind": "Leaf",
+   "exteriorPose": [
+    50.87160359833504,
+    -23.90716609527034,
+    2.959,
+    0.7864899148988123
+   ],
+   "transform": [
+    1.5999999999999996,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.3592,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 15/entry.1": {
+   "shell": "Home15",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -61.554076318182986,
+    8.929031501457212,
+    2.959,
+    3.7473835573399015
+   ],
+   "transform": [
+    1.6,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.3585,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 15/gallery.1": {
+   "shell": "Home15",
+   "kind": "Casement",
+   "exteriorPose": [
+    -61.554076318182986,
+    8.929031501457212,
+    6.359,
+    3.7473835573399015
+   ],
+   "transform": [
+    1.6,
+    -3.097,
+    3.4,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.0255,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0055,
+    "contacts": []
+   },
+   "issues": []
+  },
+  "Tenement 16/entry.1": {
+   "shell": "Home16",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -19.307779633891492,
+    -28.7906332345114,
+    2.959,
+    -0.5672320068981571
+   ],
+   "transform": [
+    1.5999999999999996,
+    -1.497,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.2621,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 0.787,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 16/gallery.1": {
+   "shell": "Home16",
+   "kind": "Casement",
+   "exteriorPose": [
+    -24.705484887093963,
+    -25.351915741091727,
+    6.359,
+    -0.5672320068981571
+   ],
+   "transform": [
+    -4.800000000000001,
+    -1.497,
+    3.4,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.0255,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0031,
+    "contacts": []
+   },
+   "issues": []
+  },
+  "Tenement 17/entry.1": {
+   "shell": "Home17",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -13.7,
+    46.403,
+    2.959,
+    0.0
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.3588,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 17/gallery.1": {
+   "shell": "Home17",
+   "kind": "Casement",
+   "exteriorPose": [
+    -10.5,
+    46.403,
+    6.359,
+    0.0
+   ],
+   "transform": [
+    3.1999999999999997,
+    -3.097,
+    3.4,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.0255,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0028,
+    "contacts": []
+   },
+   "issues": []
+  },
+  "Tenement 18/entry.1": {
+   "shell": "Home18",
+   "kind": "Leaf",
+   "exteriorPose": [
+    18.948785527981418,
+    -30.66525369493518,
+    2.959,
+    0.23736477827122882
+   ],
+   "transform": [
+    1.5999999999999996,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.3585,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 19/entry.1": {
+   "shell": "Home19",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -46.34975622301625,
+    7.496426496627067,
+    2.959,
+    -1.413716694115407
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.2645,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 19/gallery.1": {
+   "shell": "Home19",
+   "kind": "Casement",
+   "exteriorPose": [
+    -45.84916593488751,
+    4.335823806722626,
+    6.359,
+    -1.413716694115407
+   ],
+   "transform": [
+    3.1999999999999997,
+    -3.097,
+    3.4,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.0253,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0069,
+    "contacts": []
+   },
+   "issues": []
+  },
+  "Tenement 20/entry.1": {
+   "shell": "Home20",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -0.06735300020191026,
+    -53.93190584212639,
+    2.959,
+    4.870005836782485
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -4.697000000000001,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.3421,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 20/gallery.1": {
+   "shell": "Home20",
+   "kind": "Casement",
+   "exteriorPose": [
+    -0.5696411667406212,
+    -50.771572537274636,
+    6.359,
+    4.870005836782485
+   ],
+   "transform": [
+    -3.2000000000000006,
+    -4.697000000000001,
+    3.4,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.0253,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0037,
+    "contacts": []
+   },
+   "issues": []
+  },
+  "Tenement 21/entry.1": {
+   "shell": "Home21",
+   "kind": "Leaf",
+   "exteriorPose": [
+    34.74,
+    -39.743,
+    2.959,
+    3.141592653589793
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.2636,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 22/entry.1": {
+   "shell": "Home22",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -25.500000000000004,
+    39.387,
+    2.959,
+    3.141592653589793
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -1.497,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.3598,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 0.787,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 23/entry.1": {
+   "shell": "Home23",
+   "kind": "Leaf",
+   "exteriorPose": [
+    63.38624219888643,
+    -13.905262408412081,
+    2.959,
+    4.468042885105484
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -1.497,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.3396,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 0.787,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 24/entry.1": {
+   "shell": "Home24",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -57.88045302897925,
+    -25.648686817277717,
+    2.959,
+    3.595378259108319
+   ],
+   "transform": [
+    1.6,
+    -1.497,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.3379,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 0.787,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 25/entry.1": {
+   "shell": "Home25",
+   "kind": "Leaf",
+   "exteriorPose": [
+    57.197,
+    4.510000000000001,
+    2.959,
+    1.5707963267948966
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.264,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 25/gallery.1": {
+   "shell": "Home25",
+   "kind": "Casement",
+   "exteriorPose": [
+    57.197,
+    7.710000000000001,
+    6.359,
+    1.5707963267948966
+   ],
+   "transform": [
+    3.1999999999999997,
+    -3.097,
+    3.4,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.0253,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0041,
+    "contacts": []
+   },
+   "issues": []
+  },
+  "Tenement 26/entry.1": {
+   "shell": "Home26",
+   "kind": "Leaf",
+   "exteriorPose": [
+    6.507684720576025,
+    -33.67507274264833,
+    2.959,
+    0.23736477827122882
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.3587,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 27/entry.1": {
+   "shell": "Home27",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -56.14130276698929,
+    27.808544606097094,
+    2.959,
+    1.064650843716541
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.258,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 27/gallery.1": {
+   "shell": "Home27",
+   "kind": "Casement",
+   "exteriorPose": [
+    -54.589911982201016,
+    30.60732766894316,
+    6.359,
+    1.064650843716541
+   ],
+   "transform": [
+    3.1999999999999997,
+    -3.097,
+    3.4,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.0253,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0036,
+    "contacts": []
+   },
+   "issues": []
+  },
+  "Tenement 28/entry.1": {
+   "shell": "Home28",
+   "kind": "Leaf",
+   "exteriorPose": [
+    21.939999999999998,
+    -39.743,
+    2.959,
+    3.141592653589793
+   ],
+   "transform": [
+    1.5999999999999996,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.2646,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 29/entry.1": {
+   "shell": "Home29",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -35.500895393498894,
+    -18.47448075425238,
+    2.959,
+    -0.5672320068981571
+   ],
+   "transform": [
+    1.6,
+    -1.497,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.2618,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 0.787,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 30/entry.1": {
+   "shell": "Home30",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -10.117900753645538,
+    -51.141901483054646,
+    2.959,
+    1.7976188829222068
+   ],
+   "transform": [
+    1.6,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.3421,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 30/gallery.1": {
+   "shell": "Home30",
+   "kind": "Casement",
+   "exteriorPose": [
+    -9.398276409410101,
+    -54.25993624924692,
+    6.359,
+    1.7976188829222068
+   ],
+   "transform": [
+    -1.6,
+    -3.097,
+    3.4,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.0253,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0052,
+    "contacts": []
+   },
+   "issues": []
+  },
+  "Tenement 31/entry.1": {
+   "shell": "Home31",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -15.900000000000002,
+    39.387,
+    2.959,
+    3.141592653589793
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -1.497,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.3602,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 0.787,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 31/gallery.1": {
+   "shell": "Home31",
+   "kind": "Casement",
+   "exteriorPose": [
+    -19.1,
+    39.387,
+    6.359,
+    3.141592653589793
+   ],
+   "transform": [
+    3.1999999999999997,
+    -1.497,
+    3.4,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.0255,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0036,
+    "contacts": []
+   },
+   "issues": []
+  },
+  "Tenement 32/entry.1": {
+   "shell": "Home32",
+   "kind": "Leaf",
+   "exteriorPose": [
+    51.47418801493704,
+    19.763435183445615,
+    2.959,
+    2.3736477827122884
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.3442,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 33/entry.1": {
+   "shell": "Home33",
+   "kind": "Leaf",
+   "exteriorPose": [
+    57.197,
+    -5.090000000000001,
+    2.959,
+    1.5707963267948966
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.2649,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 33/gallery.1": {
+   "shell": "Home33",
+   "kind": "Casement",
+   "exteriorPose": [
+    57.197,
+    -1.8900000000000006,
+    6.359,
+    1.5707963267948966
+   ],
+   "transform": [
+    3.1999999999999997,
+    -3.097,
+    3.4,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.0253,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0037,
+    "contacts": []
+   },
+   "issues": []
+  },
+  "Tenement 34/entry.1": {
+   "shell": "Home34",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -4.099999999999998,
+    46.403,
+    2.959,
+    0.0
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.3599,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 34/gallery.1": {
+   "shell": "Home34",
+   "kind": "Casement",
+   "exteriorPose": [
+    -7.299999999999998,
+    46.403,
+    6.359,
+    0.0
+   ],
+   "transform": [
+    -3.2000000000000006,
+    -3.097,
+    3.4,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.0255,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0031,
+    "contacts": []
+   },
+   "issues": []
+  },
+  "Tenement 35/entry.1": {
+   "shell": "Home35",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -42.037097929544814,
+    41.044366274440634,
+    2.959,
+    0.4014257279586958
+   ],
+   "transform": [
+    1.6,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.2629,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 36/entry.1": {
+   "shell": "Home36",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -6.300000000000001,
+    39.387,
+    2.959,
+    3.141592653589793
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -1.497,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.3574,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 0.787,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 37/entry.1": {
+   "shell": "Home37",
+   "kind": "Leaf",
+   "exteriorPose": [
+    65.70869239664324,
+    -4.590423436162513,
+    2.959,
+    4.468042885105484
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -1.497,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.3484,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 0.787,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 38/entry.1": {
+   "shell": "Home38",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -70.23763203930852,
+    -22.093455567193455,
+    2.959,
+    0.185
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -1.497,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.3583,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 0.787,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 39/entry.1": {
+   "shell": "Home39",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -52.128171132664576,
+    -22.843111477827623,
+    2.959,
+    3.595378259108319
+   ],
+   "transform": [
+    1.6,
+    -1.497,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.3576,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 0.787,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 40/entry.1": {
+   "shell": "Home40",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -30.10319014029643,
+    -21.913198247672053,
+    2.959,
+    -0.5672320068981571
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -1.497,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.2626,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 0.787,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Tenement 41/entry.1": {
+   "shell": "Home41",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -21.77312450119105,
+    -35.7850803972661,
+    2.959,
+    2.554
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -1.497,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.3599,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 0.787,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Weaver/entry.1": {
+   "shell": "HomeWeaver",
+   "kind": "Leaf",
+   "exteriorPose": [
+    15.430000000000001,
+    40.027,
+    2.959,
+    3.141592653589793
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -1.497,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.3587,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 0.787,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Dyer/entry.1": {
+   "shell": "HomeDyer",
+   "kind": "Leaf",
+   "exteriorPose": [
+    5.83,
+    40.027,
+    2.959,
+    3.141592653589793
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -1.497,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.361,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 0.787,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Company/entry.1": {
+   "shell": "HomeCompany",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -64.80492708200357,
+    17.01535286972556,
+    2.959,
+    0.5410520681182421
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.2575,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Company/gallery.1": {
+   "shell": "HomeCompany",
+   "kind": "Casement",
+   "exteriorPose": [
+    -62.061991719756804,
+    18.663474709437732,
+    6.359,
+    0.5410520681182421
+   ],
+   "transform": [
+    3.1999999999999997,
+    -3.097,
+    3.4,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.0255,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0052,
+    "contacts": []
+   },
+   "issues": []
+  },
+  "Herbalist/entry.1": {
+   "shell": "HomeHerbalist",
+   "kind": "Leaf",
+   "exteriorPose": [
+    8.700000000000003,
+    46.403,
+    2.959,
+    0.0
+   ],
+   "transform": [
+    1.5999999999999996,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.3582,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Herbalist/gallery.1": {
+   "shell": "HomeHerbalist",
+   "kind": "Casement",
+   "exteriorPose": [
+    2.3000000000000025,
+    46.403,
+    6.359,
+    0.0
+   ],
+   "transform": [
+    -4.800000000000001,
+    -3.097,
+    3.4,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.0255,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0057,
+    "contacts": []
+   },
+   "issues": []
+  },
+  "Bathhouse/entry.1": {
+   "shell": "BathInn",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -43.641637942777564,
+    26.88047013757319,
+    2.959,
+    3.7873644768276953
+   ],
+   "transform": [
+    1.5999999999999996,
+    -3.097,
+    0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.3593,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0588,
+    "contacts": []
+   },
+   "arrivalGap": 1.132,
+   "arrivalRise": 0.041,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Bathhouse/gallery.1": {
+   "shell": "BathInn",
+   "kind": "Casement",
+   "exteriorPose": [
+    -38.53037067847489,
+    30.7320862857463,
+    6.359,
+    3.7873644768276953
+   ],
+   "transform": [
+    -4.800000000000001,
+    -3.097,
+    3.4,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.0254,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": 0.0016,
+    "contacts": []
+   },
+   "issues": []
+  },
+  "Smithy/entry.1": {
+   "shell": "SmithyShop",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -19.882957887528377,
+    -47.88027720525249,
+    2.959,
+    1.71
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.2638,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0496,
+    "contacts": []
+   },
+   "arrivalGap": 1.13,
+   "arrivalRise": 0.038,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Governor/entry.1": {
+   "shell": "CouncilSeat",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -7.0,
+    13.302999999999999,
+    12.38,
+    0.0
+   ],
+   "transform": [
+    0,
+    -4.697,
+    0,
+    3.141592653589793
+   ],
+   "scale": [
+    1,
+    1,
+    1.2
+   ],
+   "exterior": {
+    "clear": true,
+    "floorError": -0.0027,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0268,
+    "contacts": []
+   },
+   "arrivalGap": 1.142,
+   "arrivalRise": 0.04,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Governor/gallery.1": {
+   "shell": "CouncilSeat",
+   "kind": "Casement",
+   "exteriorPose": [
+    -7.0,
+    13.302999999999999,
+    16.46,
+    0.0
+   ],
+   "transform": [
+    0,
+    -4.697,
+    4.08,
+    3.141592653589793
+   ],
+   "scale": [
+    1,
+    1,
+    1.2
+   ],
+   "exterior": {
+    "clear": true,
+    "floorError": -0.0,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": 0.0147,
+    "contacts": []
+   },
+   "issues": []
+  },
+  "Governor wing -1/gallery.1": {
+   "shell": "CouncilSeat",
+   "kind": "Casement",
+   "exteriorPose": [
+    -19.8,
+    3.7029999999999994,
+    16.46,
+    0.0
+   ],
+   "transform": [
+    -12.8,
+    -14.297,
+    4.08,
+    3.141592653589793
+   ],
+   "scale": [
+    1,
+    1,
+    1.2
+   ],
+   "exterior": {
+    "clear": true,
+    "floorError": -0.0,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": 0.001,
+    "contacts": []
+   },
+   "issues": []
+  },
+  "Governor wing 1/gallery.1": {
+   "shell": "CouncilSeat",
+   "kind": "Casement",
+   "exteriorPose": [
+    5.800000000000001,
+    3.7029999999999994,
+    16.46,
+    0.0
+   ],
+   "transform": [
+    12.8,
+    -14.297,
+    4.08,
+    3.141592653589793
+   ],
+   "scale": [
+    1,
+    1,
+    1.2
+   ],
+   "exterior": {
+    "clear": true,
+    "floorError": -0.0,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0012,
+    "contacts": []
+   },
+   "issues": []
+  },
+  "Dibellaseum/entry.1": {
+   "shell": "Dibellaseum",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -60.303,
+    -7.0,
+    2.6,
+    1.5707963267948966
+   ],
+   "transform": [
+    0.0,
+    -4.697000000000001,
+    0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.0766,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0548,
+    "contacts": []
+   },
+   "arrivalGap": 1.196,
+   "arrivalRise": 0.036,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Cloister -1/entry.1": {
+   "shell": "Retreat",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -58.6,
+    -11.902999999999999,
+    2.664,
+    3.141592653589793
+   ],
+   "transform": [
+    1.6,
+    -1.497,
+    0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.0007,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0345,
+    "contacts": []
+   },
+   "arrivalGap": 1.318,
+   "arrivalRise": 0.036,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Cloister 1/entry.1": {
+   "shell": "Vesting",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -58.6,
+    -2.0970000000000004,
+    2.664,
+    0.0
+   ],
+   "transform": [
+    -1.6,
+    -1.497,
+    0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.0007,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0345,
+    "contacts": []
+   },
+   "arrivalGap": 1.318,
+   "arrivalRise": 0.036,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Jail/entry.1": {
+   "shell": "Custody",
+   "kind": "Leaf",
+   "exteriorPose": [
+    44.56852593168598,
+    26.43215553985199,
+    2.959,
+    2.3736477827122884
+   ],
+   "transform": [
+    0,
+    -3.097,
+    0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.3403,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0372,
+    "contacts": []
+   },
+   "arrivalGap": 1.102,
+   "arrivalRise": 0.04,
+   "facing": -1.0,
+   "issues": []
+  },
+  "Watch/trap.1": {
+   "shell": "WatchCellar",
+   "kind": "Hatch",
+   "exteriorPose": [
+    162.21875,
+    -171.5647,
+    5.58,
+    0
+   ],
+   "transform": [
+    0,
+    0,
+    4.2,
+    0
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.0062,
+    "contacts": [],
+    "sides": 2
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0309,
+    "contacts": []
+   },
+   "drop": 4.167,
+   "issues": []
+  }
+ },
+ "scope": "Visible geometry only. Exterior sweep from 2.25 m to 0.62 m outside each leaf, one stand 0.62 m outside each gallery casement and 1.05 m beside each hatch. Interior sweep from the arrival or gallery station to 0.62 m inside the leaf. Excludes moving leaves, load links and game navigation.",
+ "totals": {
+  "doors": 78,
+  "clear": 78,
+  "kinds": {
+   "Leaf": 57,
+   "Hatch": 4,
+   "Casement": 17
+  }
+ }
+}

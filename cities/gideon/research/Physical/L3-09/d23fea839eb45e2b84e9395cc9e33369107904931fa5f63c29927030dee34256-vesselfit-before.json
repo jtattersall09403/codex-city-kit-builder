@@ -1,0 +1,228 @@
+{
+ "Soulrest cabin": {
+  "vessel": "Soulrest coaster",
+  "shell": "RiverCabin",
+  "slot": "Soulrest coaster/entry.1",
+  "door": "Leaf",
+  "doorPoseErrorMm": 0.0,
+  "outsideBoundsMm": 0.0,
+  "stationCells": 1074,
+  "cellsWithoutSkin": 802,
+  "leastSkinMm": 98.3,
+  "proudCells": 0,
+  "proud": [],
+  "floorAboveKeelM": 2.144,
+  "arrival": [
+   -96.781,
+   -6.512,
+   1.42
+  ],
+  "arrivalDropM": -0.03
+ },
+ "Tide-Born cabin": {
+  "vessel": "Tide-Born visitor",
+  "shell": "PlaitCabin",
+  "slot": "Tide-Born visitor/entry.1",
+  "door": "Leaf",
+  "doorPoseErrorMm": 0.0,
+  "outsideBoundsMm": 0.0,
+  "stationCells": 934,
+  "cellsWithoutSkin": 764,
+  "leastSkinMm": 134.0,
+  "proudCells": 0,
+  "proud": [],
+  "floorAboveKeelM": 1.054,
+  "arrival": [
+   -101.032,
+   11.59,
+   0.943
+  ],
+  "arrivalDropM": -0.03
+ },
+ "Soulrest hold": {
+  "vessel": "Soulrest coaster",
+  "shell": "CoastHold",
+  "slot": "Soulrest coaster/trap.1",
+  "door": "Hatch",
+  "doorPoseErrorMm": 0.0,
+  "outsideBoundsMm": 0.0,
+  "stationCells": 1936,
+  "cellsWithoutSkin": 0,
+  "leastSkinMm": -321.4,
+  "proudCells": 120,
+  "proud": [
+   [
+    0.38,
+    1,
+    -0.85,
+    -321
+   ],
+   [
+    2.62,
+    1,
+    -0.85,
+    -318
+   ],
+   [
+    2.38,
+    1,
+    -0.85,
+    -316
+   ],
+   [
+    -0.88,
+    1,
+    -0.85,
+    -312
+   ],
+   [
+    0.38,
+    -1,
+    -0.85,
+    -311
+   ],
+   [
+    -0.62,
+    1,
+    -0.85,
+    -306
+   ],
+   [
+    -0.62,
+    -1,
+    -0.85,
+    -305
+   ],
+   [
+    -0.88,
+    -1,
+    -0.85,
+    -304
+   ],
+   [
+    -1.88,
+    -1,
+    -0.85,
+    -302
+   ],
+   [
+    2.62,
+    -1,
+    -0.85,
+    -302
+   ],
+   [
+    -2.88,
+    -1,
+    -0.85,
+    -301
+   ],
+   [
+    -1.88,
+    1,
+    -0.85,
+    -299
+   ]
+  ],
+  "floorAboveKeelM": 0.115,
+  "arrival": [
+   -97.903,
+   -6.402,
+   -0.68
+  ],
+  "arrivalDropM": 2.077
+ },
+ "Salt hold": {
+  "vessel": "Salt lighter",
+  "shell": "SaltHold",
+  "slot": "Salt lighter/trap.1",
+  "door": "Hatch",
+  "doorPoseErrorMm": 0.0,
+  "outsideBoundsMm": 0.0,
+  "stationCells": 1529,
+  "cellsWithoutSkin": 8,
+  "leastSkinMm": -153.9,
+  "proudCells": 409,
+  "proud": [
+   [
+    -3.88,
+    -1,
+    0.05,
+    -154
+   ],
+   [
+    -3.88,
+    1,
+    0.05,
+    -147
+   ],
+   [
+    3.88,
+    1,
+    0.05,
+    -116
+   ],
+   [
+    3.88,
+    -1,
+    0.05,
+    -112
+   ],
+   [
+    4.38,
+    1,
+    0.05,
+    -110
+   ],
+   [
+    4.38,
+    -1,
+    0.05,
+    -102
+   ],
+   [
+    -2.88,
+    -1,
+    0.05,
+    -100
+   ],
+   [
+    -2.88,
+    1,
+    0.05,
+    -98
+   ],
+   [
+    3.12,
+    -1,
+    0.05,
+    -96
+   ],
+   [
+    3.12,
+    1,
+    0.05,
+    -96
+   ],
+   [
+    -3.88,
+    -1,
+    0.15,
+    -91
+   ],
+   [
+    3.62,
+    1,
+    0.05,
+    -88
+   ]
+  ],
+  "floorAboveKeelM": 0.238,
+  "arrival": [
+   -98.723,
+   -21.323,
+   -1.18
+  ],
+  "arrivalDropM": 2.103
+ }
+}

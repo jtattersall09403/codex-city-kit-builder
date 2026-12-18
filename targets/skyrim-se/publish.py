@@ -85,7 +85,7 @@ def validate(source,site,game):
  reserved=validate_slots(planned,refs,nif)
  if site:
   city=json.loads((source/'atlas/city.json').read_text())
-  assert reservations.generate(city)==planned,'stale reservation list'
+  assert reservations.generate(city,atlas=source/'atlas')==planned,'stale reservation list'
   assert sum(k not in reservations.NO_MESH for k,*_ in city['layout'])==len(refs)
   assert sum(k in reservations.DOORS for k,*_ in city['layout'])==sum(r['type']=='DOOR' for r in refs)
  result=dict(reservations=dict(Counter(row['role'] for row in planned)),nifs=len(nif),dds=len(dds),placements=len(refs),journeys=counts,textureHashes=dds)
@@ -111,10 +111,16 @@ def validate(source,site,game):
  print(source,counts,len(refs),len(nif),len(dds))
  return result
 if __name__=='__main__':
- import sys
+ import argparse,shutil
  from tempfile import mkdtemp
- a,b=map(Path,sys.argv[1:])
- main=validate(Path('.'),'survey',a);proj=validate(b,'',b/'Data')
+ cli=argparse.ArgumentParser(description=__doc__)
+ cli.add_argument('data',type=Path);cli.add_argument('project',type=Path)
+ cli.add_argument('--source',type=Path,default=Path('.'),help='packed survey site written by pack.py. Defaults to the modular survey')
+ args=cli.parse_args()
+ a,b,packed=args.data,args.project,args.source
+ main=validate(packed,'survey',a);proj=validate(b,'',b/'Data')
+ grouped=packed.resolve()!=Path('.').resolve()
+ if (b/'groups.json').is_file()!=grouped:raise ValueError('Survey and project must both be packed or both modular')
  import surface_bake
  keys=set(json.loads(Path('materials/index.json').read_bytes()))
  if main.get('cutoutTriangles') or proj.get('cutoutTriangles'):keys.add('leafcards')
@@ -133,4 +139,13 @@ if __name__=='__main__':
  (a/'meshes').rename('Data/meshes')
  if Path('ProjectDraft').exists():Path('ProjectDraft').rename(cache/'ProjectDraft')
  b.rename('ProjectDraft')
- Path('Review/transfer.json').write_text(json.dumps(dict(survey=main,project=proj),indent=1))
+ # Data/meshes, survey/placements.json and Review/readback.csv always describe the same export.
+ # survey/groups.json maps each packed placement to its rows in the editable atlas.
+ Path('survey/groups.json').unlink(missing_ok=True)
+ pack=None
+ if grouped:
+  for name in ('survey/placements.json','survey/groups.json','Review/readback.csv','Review/pack.json','Review/pack-views.csv','Review/packcheck.json','Review/packing.json'):
+   shutil.copyfile(packed/name,name)
+  pack=json.loads(Path('Review/pack.json').read_text())
+  pack=dict(policy=pack['policy'],modular=pack['modular'],packed=pack['packed'],readback=pack['readback']['verified'])
+ Path('Review/transfer.json').write_text(json.dumps(dict(survey=main,project=proj,pack=pack),indent=1))

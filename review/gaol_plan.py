@@ -26,10 +26,10 @@ for k,r in rooms.items():
 for k,r in rooms.items():
  x,y=pos(*k);end=len(r['exits'])==1
  c=amber if k==(0,0) else '#324f56' if k[1]==2 or k==(0,1) else '#534538'
- rect(x,y,179,101,'#27343a' if end else c)
+ rect(x,y,179,101,'#6b4426' if r['kind']=='state' else '#27343a' if end else c)
  ink='#152931' if k==(0,0) else '#f3ede2'
  label(x,y-10,r['name'],ink,17,'Sans-Bold')
- label(x,y+17,dict(shaft='Entry and return',flight='16 steps',bridge='Crossing over tank',guard='Vacant',hall='Barred window',gallery='Cell threshold',release='Drain outlet').get(r['kind'],'Optional spur'),ink,13)
+ label(x,y+17,dict(shaft='Entry and return',flight='16 steps',bridge='Crossing over tank',guard='Vacant',hall='Barred window',gallery='Cell threshold',release='Drain outlet',state='Rusted door and chest').get(r['kind'],'Optional spur'),ink,13)
 label(65,389,'NORTH FLIGHT',blue,14,'Sans-Bold','lm')
 label(65,415,'Cistern circuit',a='lm')
 label(65,467,'EAST FLIGHT',amber,14,'Sans-Bold','lm')
@@ -38,5 +38,5 @@ rect(570,625,1016,1,'#41535a')
 for i,(a,b) in enumerate([('Court hatch','17.959 m'),('Ladder landing','14.159 m'),('Prison floor','11.279 m'),('Tank water','10.576 m')]):
  x=66+i*266
  label(x,663,a,blue,15,'Sans-Bold','lm');label(x,697,b,size=25,face='Serif',a='lm')
-label(65,756,'Elevations above estuary water    /    3.80 m ladder + 2.88 m stair descent    /    Tavia’s tower cell lies above ground.',size=15,a='lm')
+label(65,756,'Elevations above estuary water    /    3.80 m ladder + 2.88 m stair descent    /    Tavia’s cell lies east of the inspection hall.',size=15,a='lm')
 im.resize((1140,800),Image.Resampling.LANCZOS).save('Review/Giovesse-plan.png')

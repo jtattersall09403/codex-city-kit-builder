@@ -76,7 +76,8 @@ def costs(report, source, data=None):
         for name, model in group['models'].items():
             if name in shapes:
                 raise ValueError('Duplicate model name across spaces')
-            spans = pieces[model['piece']][str(model['lod'])]
+            # A packed exterior lists the material spans of each merged mesh itself.
+            spans = model.get('spans') or pieces[model['piece']][str(model['lod'])]
             if (sum(n//3 for _, _, n in spans) != model['triangles'] or
                 sum((n+59999)//60000 for _, _, n in spans) != model['shapes']):
                 raise ValueError('Different packed geometry '+name)

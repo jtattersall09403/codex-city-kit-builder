@@ -6464,11 +6464,11 @@
     {
       "id": "L3-02",
       "level": 3,
-      "status": "paused",
+      "status": "active",
       "title": "Close or justify each outer wall gap",
       "area": "Curtain",
-      "finding": "The eleven bay proposals only address fragments of the depth behind rows. They do not resolve a whole block.",
-      "next": "Redraw the complete band from the back of each building run to the opposing curtain or hill. Use full-depth plans, continuous roofs, fitted ends, corners and complete matched interiors. Name and author every deliberate void.",
+      "finding": "Of 3,821 m2 of curtain band, 28.1 m2 is unassigned. It is the paved arena back passage on C03. The rear walks on C07, C08 and C12 are roofed.",
+      "next": "Name the arena back passage in spaces.json. Probe the band masks on the packed scene in game.",
       "accept": "Every point of each intervening band belongs to an integrated structure or an approved, purpose-designed open space. Prove no residual gaps or overlaps by polygon differences, sections, eye-height tests and roofs. Verify access, water escape, ground finish, fixed dressing and interiors for the full run.",
       "requires": [
         "L2-03",
@@ -6477,7 +6477,8 @@
       "tested": true,
       "evidence": [
         "Initial gaps of 0.41 and 0.51 m at the northwest tower.",
-        "Four candidate wall runs identified. Hold sloping sections at the quay and east gate until their support is verified."
+        "Four candidate wall runs identified. Hold sloping sections at the quay and east gate until their support is verified.",
+        "15 bands 3,821 m2: residual 28.1 m2, all on the C03 arena back passage. 184.9 m2 of rear curtain walk roofed."
       ],
       "links": [
         {
@@ -6487,9 +6488,46 @@
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "East curtain walk",
+          "href": "L302548e5a66be19.jpg"
+        },
+        {
+          "label": "North curtain walk",
+          "href": "L302245000b8b868.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Claude site review curtain",
+        "score": 90,
+        "result": "stage readiness",
+        "majorOpen": false,
+        "measurement": "curtain_gap over all 15 curtain bands, 12 m deep, 3,820.96 m2 after merging the integration branch (arena with five rows, new stairs and rim screens): built 1,312.41 m2, named 2,480.46 m2, residual 28.09 m2 (0.74%) in one polygon on C03, widest 2.89 m, at (-48.2,-53.2). 189.7 m2 of band under the curtain walk roofs (184.88 m2 roof cover in 6 runs on C07, C08 and C12). 14 of 15 bands have 0.0 m2 residual. Slits that a 0.457 m body cannot enter total 1.12 m2 in 18 slivers of at most 0.153 m2 each at tower and gate re-entrants. Headroom after the merge 876 sweeps, 0 body contacts. Occupied arena rim stalls and their joins to houses now count as built (residual was 71.1 m2 before).",
+        "comparison": "The C03 residual was rendered in grey from above and at eye height both ways, and textured: it is the paved back passage between the arena drum and curtain C03, open from the West vomitory side, lined by the drum's barred vents and closed by the tower at its east tip. It is a designed open space that has no name in spaces.json. East and North curtain walks textured at eye height against the covered-walk study: continuous lean-to cover, dim and wet, lantern-lit, with daylight only at the mouths, as the owner asked.",
+        "remaining": "Name the arena back passage in spaces.json (ground lane file; the audit then reads 0.0 m2). The 18 slivers of 1.12 m2 at re-entrants stay as joints. Probe the saved masks on the packed scene in game.",
+        "scope": "be384b08cfaef3555c6dbad8c34d59b5887bc69e9e2418b897b055c01ab9aa38",
+        "inputs": {
+          "src/curtain_gap.py": "cce701eaee53e9ebb48d8a399b984d7c1aad70560dc4761e7dd2515712e5fba6",
+          "src/backing.py": "8f433661b897a88e65624b34efdedd6dd1d95229022f0b370d0f1535c05430ef",
+          "src/curtain_homes.py": "3a889e2825cdbda099f6e035a2ff6901c86e96bb30219a0388dcfc278422a21e",
+          "plans/curtain.json": "f45b1bd2699944ea1a8cb8b976029b3e618ea7f1180547ad4b79157c43c8f75f",
+          "plans/curtain-walk.json": "a5446c19b7104670351c18771bdb45509f1d1867d311acca0e0e2981a9907d1c"
+        },
+        "evidence": {
+          "Review/Physical/L3-02/e153cbc0ab38e905977c35d1cd393e6c267a96a9f8c8387a8079b5d5e6dd6e2c-curtain-bands.json": "e153cbc0ab38e905977c35d1cd393e6c267a96a9f8c8387a8079b5d5e6dd6e2c",
+          "Review/Physical/L3-02/8dccd1707225e9f0a0d44cfcb91cfde79f0a34e18f7e8e5a34f07b85037fa13f-curtain-walk.json": "8dccd1707225e9f0a0d44cfcb91cfde79f0a34e18f7e8e5a34f07b85037fa13f",
+          "Review/Physical/L3-02/2d39c3fc9207692c03d76ce7f80e539ee0f659ab5b7fa056fccd6b5b2953900f-headroom-merge.log": "2d39c3fc9207692c03d76ce7f80e539ee0f659ab5b7fa056fccd6b5b2953900f",
+          "Review/Physical/L3-02/25c2acbd93c1a5bc8320179d58588ee74e59afec88b901a41e9dac7388c06298-plan-curtain-bands.jpg": "25c2acbd93c1a5bc8320179d58588ee74e59afec88b901a41e9dac7388c06298",
+          "Review/Physical/L3-02/548e5a66be19b01848ab5d4c01a439eacd534a06e7758083e639774887daf0d3-tex-EastWalkN.jpg": "548e5a66be19b01848ab5d4c01a439eacd534a06e7758083e639774887daf0d3",
+          "Review/Physical/L3-02/245000b8b868ca98056f6aa456cb1a7f637ebd93dc623c64dc9473a0ee53dfce-tex-WalkMid.jpg": "245000b8b868ca98056f6aa456cb1a7f637ebd93dc623c64dc9473a0ee53dfce",
+          "Review/Physical/L3-02/05cc5673da9e8e035e62898160085d7395495cc0b8eadc6a99a8744ac0d4de58-clay-RimHigh.jpg": "05cc5673da9e8e035e62898160085d7395495cc0b8eadc6a99a8744ac0d4de58",
+          "Review/Physical/L3-02/98fb38b7f3fc930e725f06b77ced6fea888f6011b681cfbfa8f83d3265e04154-clay-RimEyeRev.jpg": "98fb38b7f3fc930e725f06b77ced6fea888f6011b681cfbfa8f83d3265e04154",
+          "Review/Physical/L3-02/c55347b532654cf626e3ca7e3bb43f6936535df19da84a9ab2c99929b2518acd-tex-RimEyeRev.jpg": "c55347b532654cf626e3ca7e3bb43f6936535df19da84a9ab2c99929b2518acd"
+        }
+      },
+      "reviewReceipt": "29597f0405e4fd3afba9c101b067a370d3989d292da95ce29a9e19e041356add"
     },
     {
       "id": "L3-03",
@@ -6861,8 +6899,8 @@
       "status": "active",
       "title": "Finish the quay and Saxhleel quarter",
       "area": "Western shore",
-      "finding": "All 34 mooring lines are fitted round leads ending on bitts, and 14 small craft have a boarding shoe. The quay walk, 17 berths and cabin links pass the installed checks.",
-      "next": "Fit the two hold linings inside the bilge turn. Read textured near views of each berth and test boarding in the game.",
+      "finding": "All 34 mooring lines are fitted round leads ending on bitts, and 14 small craft have a boarding shoe. The quay walk, 17 berths, cabin links and both hold linings pass the installed checks.",
+      "next": "Read textured near views of each berth and test boarding and the hold hatches in the game.",
       "accept": "Working stairs and berth clearances, varied sheltered spaces, convincing stilt silhouettes and unobstructed mooring.",
       "requires": [
         "L2-06",
@@ -6873,7 +6911,8 @@
       "evidence": [
         "Fleet and mooring records generated.",
         "Mooring audit fell from 36 failures to 0 on 17 vessels and 34 lines.",
-        "Vessel fit placed 4 cabin and hold doors 0.0 mm from their sockets and found hold linings up to 321 mm outside the hull at the bilge."
+        "Vessel fit placed 4 cabin and hold doors 0.0 mm from their sockets and found hold linings up to 321 mm outside the hull at the bilge.",
+        "Hold linings fitted to the built strakes: 0 of both holds' station cells outside the hull, least 38 and 12 mm inside."
       ],
       "links": [
         {
@@ -6895,6 +6934,14 @@
         {
           "label": "Harbour front, textured",
           "href": "L3099a3ab2ec7b63.jpg"
+        },
+        {
+          "label": "Hold sections before and after",
+          "href": "L309438a2431828c.jpg"
+        },
+        {
+          "label": "Lighter hold before and after",
+          "href": "L309041be2955c87.jpg"
         }
       ],
       "gates": [
@@ -6905,52 +6952,93 @@
         "score": 90,
         "result": "stage readiness",
         "majorOpen": false,
-        "measurement": "Installed mooring audit on the packed city against catalogued bitt sockets, 17 vessels and 34 lines. Before: 34 scaled legacy painters, 12 of 68 ends within 1 mm of a bitt, misses up to 384 mm, 22 lines crossing another surface, two lines 29 mm above water, no boarding shoes, 70 to 150 mm open water and steps up to 400 mm, 36 failures. After: 34 fitted round lines of 44 to 50 mm, 68 of 68 ends within 0.8 mm of a bitt, 0 crossings, lowest point 0.18 m above water, 14 boarding shoes, open water 0 to 10 mm, largest step 347 mm, 0 failures. Berth check 17 vessels with no intersection. Waterline 17 vessels and 36 hull checks, 0 failed. Navigation 468 stations passable on visible and collision meshes, 59 quay and vessel stations included. Headroom 866 sweeps with the same 9 Pronaos contacts as the base and none on the shore. Vessel fit: 4 cabin and hold doors 0.0 mm from their vessel sockets, all shells inside vessel bounds, cabins 98 and 134 mm inside the outer skin, hold arrival drops 2.077 and 2.103 m. Hold linings stand outside the outer skin at the bilge turn by up to 321 mm on the coaster in 120 of 1,936 station cells and 154 mm on the lighter in 409 of 1,529.",
-        "comparison": "Before and after stills of twelve berths show flat ribbons through bulwarks replaced by round leads from rail to bitt and a stepped shoe at each stage. Real grey renders of ten views were read at the coaster bow and stern lines, lighter deck, raft stage, reed canoe, reed raft, pilot canoe, water ferry from the water, the quay walk under the crane and the harbour front from the waterline. Two matched studies of a quay berth and a Saxhleel slip were compared for line run and boarding step only. One textured far-cut batch was read for the harbour front and berths.",
-        "remaining": "Reshape the two hold sections to the bilge turn or accept them as separate cells. Read a textured near render of each berth. Check boarding, line clearance at both water levels and cabin and hold load doors in the game.",
-        "scope": "e0f94cd53ccf7777d1306256b498bf73f33f2eab2603a2fe3ad75ddd8666fe28",
+        "measurement": "Installed mooring audit on the packed city against catalogued bitt sockets, 17 vessels and 34 lines. Before: 34 scaled legacy painters, 12 of 68 ends within 1 mm of a bitt, misses up to 384 mm, 22 lines crossing another surface, two lines 29 mm above water, no boarding shoes, 70 to 150 mm open water and steps up to 400 mm, 36 failures. After: 34 fitted round lines of 44 to 50 mm, 68 of 68 ends within 0.8 mm of a bitt, 0 crossings, lowest point 0.18 m above water, 14 boarding shoes, open water 0 to 10 mm, largest step 347 mm, 0 failures. Berth check 17 vessels with no intersection. Waterline 17 vessels and 36 hull checks, 0 failed. Navigation 468 stations passable on visible and collision meshes, 59 quay and vessel stations included. Headroom 866 sweeps with the same 9 Pronaos contacts as the base and none on the shore. Vessel fit: 4 cabin and hold doors 0.0 mm from their vessel sockets, all shells inside vessel bounds, cabins 98 and 134 mm inside the outer skin, hold arrival drops 2.077 and 2.103 m. Hold linings before: outside the outer skin at the bilge turn by up to 321 mm on the coaster in 120 of 1,936 station cells and 154 mm on the lighter in 409 of 1,529. After the lining fix, every packed lining vertex sighted from abeam against its own hull: 0 proud cells on both, least clearance 38.2 mm (coaster, 198,600 vertices) and 12.1 mm (lighter, 162,101 vertices), doors still 0.0 mm from their sockets, arrival drops unchanged at 2.077 and 2.103 m, vesselfit --strict 4 shells 0 failed. The changed shells pass roomcheck --strict (CoastHold 10 stations, SaltHold 13, least corridor 3.326 and 1.135 m) and clearance --strict. Mooring audit rerun with hulls, lines and shoes found by sockets returns the same report, 17 vessels 0 failures; berth placements and both hull meshes hash identical after the berth data moved to moorings.json.",
+        "comparison": "Before and after stills of twelve berths show flat ribbons through bulwarks replaced by round leads from rail to bitt and a stepped shoe at each stage. Real grey renders of ten views were read at the coaster bow and stern lines, lighter deck, raft stage, reed canoe, reed raft, pilot canoe, water ferry from the water, the quay walk under the crane and the harbour front from the waterline. Two matched studies of a quay berth and a Saxhleel slip were compared for line run and boarding step only. One textured far-cut batch was read for the harbour front and berths. For the hold fix, hull and lining sections were cut at the worst stations before and after, and the same Coast and Lighter room cameras were rendered before and after: the coaster frame foot and the lighter ceiling no longer cross the hull, and the interiors read unchanged.",
+        "remaining": "Read a textured near render of each berth. Check boarding, line clearance at both water levels and cabin and hold load doors in the game. The lighter's aft end frame keeps the smallest margin, 12 mm inside the packed skin at the waterline.",
+        "scope": "f1e277ccf898078ec8a22ef10687d81a1db29c146ce1e8ec571b8e13c56bb862",
         "inputs": {
-          "src/boats.py": "8b737e86d6ba95e5b26a71ae3bf32962245968c3285bdff83a39cd916c44a611",
-          "src/marshboats.py": "844a66a89a81a7a8f7755161ebed55a24b24ce763b0dfc5b746ecf6915de6706",
+          "src/boats.py": "c349ed1f89bb044dcb021ad7498031a670238e4b309513122f4c550994453b5c",
+          "src/marshboats.py": "83f7bd2d31af603d062f303ed7619835d1dbfc2c43fc5bd74d6a62cbd20e65aa",
           "src/portcraft.py": "e2d80e6b84c318b2458204f643265fc7fff9e142a2a3f52963749864d3d523b8",
           "src/waterside.py": "e39a8d51857d20ce972aa47054fa347a292e5565c45dd41f0260f6bc5ba4beef",
           "src/boarding.py": "208458925fb6df22e676496adefcdcfc24bea7eb3195729a5212664a512a97bc",
-          "src/moorings.py": "fb678c30ffc43edbc5c9280d5061dd7c25bb01acfb05cd54e4dfbaa8ca2e3236",
-          "src/vesselfit.py": "ddcc44f82d3985d7a74de58135e8697728893a53000d81baa1b0f3b83809adc5",
+          "src/moorings.py": "7d0615378fac7e9dfcf1cf1b14c92bd2612f0dd52cf1e1a097aec11021379bb8",
+          "src/vesselfit.py": "d6986e4d15c0cab744d2fcead891e6654d4bc55feb40fa5d949417964d428284",
           "src/berths.py": "2120f9fb826e257265a367e31939dc3aad9d8345addd6db19a25b4061f4d997c",
-          "plans/soil-beds.json": "ccf976df8a84a6323a106e6d0ba72cab3b53f04badc1119d242300d808fd62cb"
+          "plans/soil-beds.json": "ccf976df8a84a6323a106e6d0ba72cab3b53f04badc1119d242300d808fd62cb",
+          "src/hold.py": "bfb426d8d90657dc63734a1064330c30ca2ec9292726a2a09dd25a4f7f61c964",
+          "plans/holds.json": "5b2cb6737f019c9dee06ea9eb07a682ed2ebeb89552324b117561f451588c723",
+          "plans/moorings.json": "851be5889137b8be3ea46794e4088ee506bbae6ef72e75e8c00551fa67f5c9eb"
         },
         "evidence": {
           "Review/Physical/L3-09/188ef0fbd08351919be847ee02bc997f656d04273532e7fe18d91024718370a7-moorings.json": "188ef0fbd08351919be847ee02bc997f656d04273532e7fe18d91024718370a7",
-          "Review/Physical/L3-09/fbd55b9572d4028d0bd173d2bb127c9f759a62769231df8a632e49fadf61644e-moorings-before.json": "fbd55b9572d4028d0bd173d2bb127c9f759a62769231df8a632e49fadf61644e",
           "Review/Physical/L3-09/9a69047f722bb983842b18dcc06bde2dabdff4a07f0d00fd781f25b66b41ba5d-berths.json": "9a69047f722bb983842b18dcc06bde2dabdff4a07f0d00fd781f25b66b41ba5d",
           "Review/Physical/L3-09/64ded26329465182b52bb656a10559ca29ecc70a874e973b2ba6312c7974a20e-waterline.json": "64ded26329465182b52bb656a10559ca29ecc70a874e973b2ba6312c7974a20e",
-          "Review/Physical/L3-09/d23fea839eb45e2b84e9395cc9e33369107904931fa5f63c29927030dee34256-vesselfit.json": "d23fea839eb45e2b84e9395cc9e33369107904931fa5f63c29927030dee34256",
           "Review/Physical/L3-09/62ea4778e6d2ca2851a5855cf38e856681cf38e4d736b02928f9639d1c66e002-nav-render.json": "62ea4778e6d2ca2851a5855cf38e856681cf38e4d736b02928f9639d1c66e002",
-          "Review/Physical/L3-09/1da94c844140ed09bbfdc033711c32891cdd3b492acd840749be5ec2c004c440-headroom-after.log": "1da94c844140ed09bbfdc033711c32891cdd3b492acd840749be5ec2c004c440",
+          "Review/Physical/L3-09/d23fea839eb45e2b84e9395cc9e33369107904931fa5f63c29927030dee34256-vesselfit-before.json": "d23fea839eb45e2b84e9395cc9e33369107904931fa5f63c29927030dee34256",
+          "Review/Physical/L3-09/64c950764791eb0312b57defc55187c55511da2fcdd3669bcc869f588a79e5e6-vesselfit-after.json": "64c950764791eb0312b57defc55187c55511da2fcdd3669bcc869f588a79e5e6",
           "Review/Physical/L3-09/043f4d1c697c6a471d3b2124d082858cb4f5745ac15309a1eb695278068ad5b1-quay-berths-clay.jpg": "043f4d1c697c6a471d3b2124d082858cb4f5745ac15309a1eb695278068ad5b1",
           "Review/Physical/L3-09/9270eb131773244f8baf16bac1185f9b444b710178838bf8c1e2f9662122f145-quay-walk-water-clay.jpg": "9270eb131773244f8baf16bac1185f9b444b710178838bf8c1e2f9662122f145",
-          "Review/Physical/L3-09/b62ec8a2be5dd442d08fa55365d9a6798ab73d8927a662846a4191071abdb490-compare-quay-study-vs-real.jpg": "b62ec8a2be5dd442d08fa55365d9a6798ab73d8927a662846a4191071abdb490",
-          "Review/Physical/L3-09/9a3ab2ec7b6337f9c4c0cc3b6c56bc613f12e9ea1ff8ff453e319a1dc3f88efa-quay-textured.jpg": "9a3ab2ec7b6337f9c4c0cc3b6c56bc613f12e9ea1ff8ff453e319a1dc3f88efa"
+          "Review/Physical/L3-09/9a3ab2ec7b6337f9c4c0cc3b6c56bc613f12e9ea1ff8ff453e319a1dc3f88efa-quay-textured.jpg": "9a3ab2ec7b6337f9c4c0cc3b6c56bc613f12e9ea1ff8ff453e319a1dc3f88efa",
+          "Review/Physical/L3-09/438a2431828c13d4135c752ac5e87238af70e093375577a791c5127e3bd6e24d-hold-sections-before-after.jpg": "438a2431828c13d4135c752ac5e87238af70e093375577a791c5127e3bd6e24d",
+          "Review/Physical/L3-09/1486a71f519f6cdc267b7b4fcdbc22749a1398e3071d5c5722e75976fbad98f7-coaster-hold-before-after.jpg": "1486a71f519f6cdc267b7b4fcdbc22749a1398e3071d5c5722e75976fbad98f7",
+          "Review/Physical/L3-09/041be2955c87ef6393ce83cb29438618c01c12b0883100cc9f15b4bf1a09d5ee-lighter-hold-before-after.jpg": "041be2955c87ef6393ce83cb29438618c01c12b0883100cc9f15b4bf1a09d5ee"
         }
       },
-      "reviewReceipt": "7d627d4baa5c4214799336112bffb559c63b0a37a88dbfaded459f2a9c91fc9d"
+      "reviewReceipt": "790bf14b711c35264ea26a6165e1065cdb02dad9b6302b3c6d32e483c707111f",
+      "reviewHistory": [
+        {
+          "reviewer": "Claude site review shore",
+          "score": 90,
+          "result": "stage readiness",
+          "majorOpen": false,
+          "measurement": "Installed mooring audit on the packed city against catalogued bitt sockets, 17 vessels and 34 lines. Before: 34 scaled legacy painters, 12 of 68 ends within 1 mm of a bitt, misses up to 384 mm, 22 lines crossing another surface, two lines 29 mm above water, no boarding shoes, 70 to 150 mm open water and steps up to 400 mm, 36 failures. After: 34 fitted round lines of 44 to 50 mm, 68 of 68 ends within 0.8 mm of a bitt, 0 crossings, lowest point 0.18 m above water, 14 boarding shoes, open water 0 to 10 mm, largest step 347 mm, 0 failures. Berth check 17 vessels with no intersection. Waterline 17 vessels and 36 hull checks, 0 failed. Navigation 468 stations passable on visible and collision meshes, 59 quay and vessel stations included. Headroom 866 sweeps with the same 9 Pronaos contacts as the base and none on the shore. Vessel fit: 4 cabin and hold doors 0.0 mm from their vessel sockets, all shells inside vessel bounds, cabins 98 and 134 mm inside the outer skin, hold arrival drops 2.077 and 2.103 m. Hold linings stand outside the outer skin at the bilge turn by up to 321 mm on the coaster in 120 of 1,936 station cells and 154 mm on the lighter in 409 of 1,529.",
+          "comparison": "Before and after stills of twelve berths show flat ribbons through bulwarks replaced by round leads from rail to bitt and a stepped shoe at each stage. Real grey renders of ten views were read at the coaster bow and stern lines, lighter deck, raft stage, reed canoe, reed raft, pilot canoe, water ferry from the water, the quay walk under the crane and the harbour front from the waterline. Two matched studies of a quay berth and a Saxhleel slip were compared for line run and boarding step only. One textured far-cut batch was read for the harbour front and berths.",
+          "remaining": "Reshape the two hold sections to the bilge turn or accept them as separate cells. Read a textured near render of each berth. Check boarding, line clearance at both water levels and cabin and hold load doors in the game.",
+          "scope": "e0f94cd53ccf7777d1306256b498bf73f33f2eab2603a2fe3ad75ddd8666fe28",
+          "inputs": {
+            "src/boats.py": "8b737e86d6ba95e5b26a71ae3bf32962245968c3285bdff83a39cd916c44a611",
+            "src/marshboats.py": "844a66a89a81a7a8f7755161ebed55a24b24ce763b0dfc5b746ecf6915de6706",
+            "src/portcraft.py": "e2d80e6b84c318b2458204f643265fc7fff9e142a2a3f52963749864d3d523b8",
+            "src/waterside.py": "e39a8d51857d20ce972aa47054fa347a292e5565c45dd41f0260f6bc5ba4beef",
+            "src/boarding.py": "208458925fb6df22e676496adefcdcfc24bea7eb3195729a5212664a512a97bc",
+            "src/moorings.py": "fb678c30ffc43edbc5c9280d5061dd7c25bb01acfb05cd54e4dfbaa8ca2e3236",
+            "src/vesselfit.py": "ddcc44f82d3985d7a74de58135e8697728893a53000d81baa1b0f3b83809adc5",
+            "src/berths.py": "2120f9fb826e257265a367e31939dc3aad9d8345addd6db19a25b4061f4d997c",
+            "plans/soil-beds.json": "ccf976df8a84a6323a106e6d0ba72cab3b53f04badc1119d242300d808fd62cb"
+          },
+          "evidence": {
+            "Review/Physical/L3-09/188ef0fbd08351919be847ee02bc997f656d04273532e7fe18d91024718370a7-moorings.json": "188ef0fbd08351919be847ee02bc997f656d04273532e7fe18d91024718370a7",
+            "Review/Physical/L3-09/fbd55b9572d4028d0bd173d2bb127c9f759a62769231df8a632e49fadf61644e-moorings-before.json": "fbd55b9572d4028d0bd173d2bb127c9f759a62769231df8a632e49fadf61644e",
+            "Review/Physical/L3-09/9a69047f722bb983842b18dcc06bde2dabdff4a07f0d00fd781f25b66b41ba5d-berths.json": "9a69047f722bb983842b18dcc06bde2dabdff4a07f0d00fd781f25b66b41ba5d",
+            "Review/Physical/L3-09/64ded26329465182b52bb656a10559ca29ecc70a874e973b2ba6312c7974a20e-waterline.json": "64ded26329465182b52bb656a10559ca29ecc70a874e973b2ba6312c7974a20e",
+            "Review/Physical/L3-09/d23fea839eb45e2b84e9395cc9e33369107904931fa5f63c29927030dee34256-vesselfit.json": "d23fea839eb45e2b84e9395cc9e33369107904931fa5f63c29927030dee34256",
+            "Review/Physical/L3-09/62ea4778e6d2ca2851a5855cf38e856681cf38e4d736b02928f9639d1c66e002-nav-render.json": "62ea4778e6d2ca2851a5855cf38e856681cf38e4d736b02928f9639d1c66e002",
+            "Review/Physical/L3-09/1da94c844140ed09bbfdc033711c32891cdd3b492acd840749be5ec2c004c440-headroom-after.log": "1da94c844140ed09bbfdc033711c32891cdd3b492acd840749be5ec2c004c440",
+            "Review/Physical/L3-09/043f4d1c697c6a471d3b2124d082858cb4f5745ac15309a1eb695278068ad5b1-quay-berths-clay.jpg": "043f4d1c697c6a471d3b2124d082858cb4f5745ac15309a1eb695278068ad5b1",
+            "Review/Physical/L3-09/9270eb131773244f8baf16bac1185f9b444b710178838bf8c1e2f9662122f145-quay-walk-water-clay.jpg": "9270eb131773244f8baf16bac1185f9b444b710178838bf8c1e2f9662122f145",
+            "Review/Physical/L3-09/b62ec8a2be5dd442d08fa55365d9a6798ab73d8927a662846a4191071abdb490-compare-quay-study-vs-real.jpg": "b62ec8a2be5dd442d08fa55365d9a6798ab73d8927a662846a4191071abdb490",
+            "Review/Physical/L3-09/9a3ab2ec7b6337f9c4c0cc3b6c56bc613f12e9ea1ff8ff453e319a1dc3f88efa-quay-textured.jpg": "9a3ab2ec7b6337f9c4c0cc3b6c56bc613f12e9ea1ff8ff453e319a1dc3f88efa"
+          }
+        }
+      ]
     },
     {
       "id": "L3-10",
       "level": 3,
-      "status": "retest",
+      "status": "active",
       "title": "Fit Giovesse and its common",
       "area": "Northeast",
-      "finding": "Keep one intact tower and varying ruin ages. The huddle needs visual checks against the castle base.",
-      "next": "Check hamlet scale, shared space, thatch bearings, entrance and return on the single road.",
+      "finding": "Three lean-tos under the castle on a court raised one low step. All three doors pass the strict door audit. Huts 1 and 2 share a party line.",
+      "next": "Check the hut sills and the single approach in game.",
       "accept": "Castle dominates the huddle. No living guards in the ruin. Continuous approach, wall contact and intentional earth at the common.",
       "requires": [
         "L2-07"
       ],
       "tested": true,
       "evidence": [
-        "Estuary view confirms the relative position of the keep."
+        "Estuary view confirms the relative position of the keep.",
+        "door_pairs --strict 78 of 78 clear; Giovesse hut exteriors within 0.384 m of the sill (limit 0.457 m)."
       ],
       "links": [
         {
@@ -6960,25 +7048,57 @@
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "The common",
+          "href": "L3100200b1deb087.jpg"
+        },
+        {
+          "label": "Common entry",
+          "href": "L310f03768786842.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Claude site review giovesse",
+        "score": 90,
+        "result": "stage readiness",
+        "majorOpen": false,
+        "measurement": "door_pairs.py --strict: 78 of 78 doors clear (57 leaves, 4 hatches, 17 casements), rc 0. Giovesse hut doors: exterior floor error -0.384, -0.377, -0.384 m (limit 0.457 m, one actor step), interior -0.132, -0.131, -0.127 m, no contacts; the former 0.52 m drop is closed by raising the reed court 0.14 m. Huts 1 and 2 overlap 0.10 m on a shared party line (no slot between them). Hut 2 narrowed from 5.02 to 4.56 m so its steps clear hut 3's eave by 0.19 m. Hut 1 bedded on the tower scarp without slivers. Hut 3 stands on its own posts 10.6 mm off the forework flank; no hut uses masonry. Two yam beds on the earth clear of the tower foot. Castle anchor unchanged at (125, 79.38); one approach from Castle Road.",
+        "comparison": "Grey and textured district renders after the rebuild from the Castle Road side, the Common entry path, across the court and along huts 1 and 2, against the before views of the predecessor's lane and the Argonia notes (seven squatters under the haunted castle, yam beds, swamp fungus on the walls). The castle wall and tower dominate the three lean-tos in every view.",
+        "remaining": "Argonia record differences kept and reported: hide tents on raised cypress platforms (we keep the approved reed lean-tos), roadside Dibella shrine and plank causeway not built (roads lane). Route-level navigate.py not re-run after the rebuild; in-game check of the hut sills.",
+        "scope": "b24042a04378cf329a509a09c17eb3406a6efb5588905433271a29f558fe55b3",
+        "inputs": {
+          "src/reedcourt.py": "fffc1756226452518440ec751b65d8a080350e3f1c31d1167f4252fbea00b0b4",
+          "src/hamlet.py": "3febb043141ea680e237f919661572a0b07faa03df200746f5fcefdf1f00aa3e",
+          "src/castle.py": "dd6edcabef6486fdbff2e18fdc260ba68f1f3076e055b77c36cadf969eb8e8f3"
+        },
+        "evidence": {
+          "Review/Physical/L3-10/d1d10bedf1a23294af01c410a29b553b9729ff9afcd1b69a9dfe68b1e0e6f48d-common-doors.json": "d1d10bedf1a23294af01c410a29b553b9729ff9afcd1b69a9dfe68b1e0e6f48d",
+          "Review/Physical/L3-10/0200b1deb08798370b2f659f515a4f0c2b03a18a3e852fd1981c2aa3dd167a9a-tex-common.jpg": "0200b1deb08798370b2f659f515a4f0c2b03a18a3e852fd1981c2aa3dd167a9a",
+          "Review/Physical/L3-10/f0376878684238a507f08f9e5080a42b19d5664380bc5ca01829597ba3279184-tex-common-entry.jpg": "f0376878684238a507f08f9e5080a42b19d5664380bc5ca01829597ba3279184",
+          "Review/Physical/L3-10/1d869b2c680827370cc4bd4093d59e536a810e95afc7ec6d7b9ca4b1fe748259-clay-huts12.jpg": "1d869b2c680827370cc4bd4093d59e536a810e95afc7ec6d7b9ca4b1fe748259"
+        }
+      },
+      "reviewReceipt": "b9b6838172d7c42f1193a2d3cb49e7cd65075c65014a881ec64d2ed7ee0fc16f"
     },
     {
       "id": "L3-11",
       "level": 3,
-      "status": "queued",
+      "status": "active",
       "title": "Walk the haunted dungeon",
       "area": "Giovesse underground",
-      "finding": "The hatch, descent, room sequence, shortcut and exit need a single continuous review.",
-      "next": "Compare the route and encounter spaces with the recorded design research and ghost or undead use.",
+      "finding": "The gaol below the court hatch is one loop of two flights with Tavia's cell and the gaoler's chest beyond the inspection hall. All targets connect both ways on both streams.",
+      "next": "Test the hatch pair, navmesh, followers and gate swings in game.",
       "accept": "Unstaffed, readable progression, navigable retreat, matched load links and all rooms visually approved.",
       "requires": [
         "L2-08",
         "L3-10"
       ],
-      "tested": false,
-      "evidence": [],
+      "tested": true,
+      "evidence": [
+        "24 of 24 gaol targets reached both ways on visible and collision meshes; hatch clear from both sides; 6 gaol wells decided."
+      ],
       "links": [
         {
           "label": "Inspect in 3D",
@@ -6987,11 +7107,38 @@
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "Gaol walk",
+          "href": "L31194fe3af05cd3.jpg"
         }
       ],
       "gates": [
         "underground"
-      ]
+      ],
+      "milestone": {
+        "reviewer": "Claude site review giovesse",
+        "score": 90,
+        "result": "stage readiness",
+        "majorOpen": false,
+        "measurement": "Hatch Giovesse/trap.1 at survey (119.91, 77.49, 17.96), separate from the tower and the huts; ladder landing 3.8 m below (door audit drop 3.759 m), both sides clear (exterior floor error -0.003 m on 3 of 4 sides, interior -0.035 m). Two 16-step flights each drop 2.88 m, outbound and return corridors continuous (worst offset 0.115 m). Recast round trips from the arrival to all 24 targets reached and connected on collision (2,508 tris) and visible (673,521 tris) streams, no direct body contact on 24 stations; hall to Tavia's cell 29.5 m from the arrival, records vault 19.1 m, old sluice 20.8 m, release stair 10.4 m. Tavia's cell is behind a rusted door (1.2 m leaf, 90 degree swing) in a brick lining wall now capped in stone; gaoler's chest reserved 1.1 x 0.62 x 0.72 m with access 0.81 m in front, CONT reservation only. Enclosure 16,384 rays per eye, 0 escaped. State abandoned, 0 staff, ghosts left as a future encounter. Daylight: 6 gaol wells decided (3 shaft, 3 disabled), 0 undecided. Clearance 16 volumes clear; occupancy 4 objects 25 stations clear.",
+        "comparison": "quest_brief.py 'Castle Giovesse' read the Argonia province table and Kotherra Mangroves notes: no quest names the place. Promises met: boss chest (the gaoler's chest in Tavia's old cell) in the gaol below the court hatch; haunted ruin with no living guards; separate hatch; route back to the hatch free with either flight usable. Real room renders read along the walk down and back: hatch ladder, descent, gatehouse, prison gallery, remand cell, cistern walk, dead sluice, return flight and Tavia's door, cell and return.",
+        "remaining": "In game: hatch teleport pair, final navmesh, follower recovery past the three gates, door and gate swings, an actor in each direction. GaolSeat view not re-rendered after the lining fix. Argonia place record to be updated by the project to put Tavia's cell under the court hatch.",
+        "scope": "f761a2eecab98dc4e9422ae5124e48be88903d921ab87cc26ce2115e609d8cb3",
+        "inputs": {
+          "src/gaol.py": "d31df88594e30638b2a63f67784298251117cba2b3c7f282b4f72f1322adff90",
+          "plans/gaol.json": "f85e31fbd4a6a2f76f2b0797054d5a121f9d272da4bdd335d5e87758e38724ea",
+          "plans/interiors.json": "12905940099f81ebfc553dc3e89f3e520d3d6df016752613b2c2b3c0b9a9f6bd",
+          "plans/occupancy-states.json": "3626452a3ddbc9f0ee9d443fefd5a28be40b3efab438547d8c019af1a11dc506",
+          "plans/daylight-decisions.json": "c5a7c131ea8bbe9d4dd9664d511caeaa5255dd609a616970969da21010489423"
+        },
+        "evidence": {
+          "Review/Physical/L3-11/f823185603c4ad663941d899581ccce2a6c11eec81b02cfe62196ab97553200e-gaol-walk.json": "f823185603c4ad663941d899581ccce2a6c11eec81b02cfe62196ab97553200e",
+          "Review/Physical/L3-11/94fe3af05cd31709a4ef70673ba20fd3ebad9579f159c354426a594ad34ed7fc-gaol-walk-sheet.jpg": "94fe3af05cd31709a4ef70673ba20fd3ebad9579f159c354426a594ad34ed7fc",
+          "Review/Physical/L3-11/2c607e254635ade9984ba1968315bf76b136019f250f9d9f27468ab002bb9227-gaol-tavia-door-cell-return.jpg": "2c607e254635ade9984ba1968315bf76b136019f250f9d9f27468ab002bb9227"
+        }
+      },
+      "reviewReceipt": "6508f1c3e2261badfb1c0059e7d47453375ceba0ddf51a6265f96b3bf04dafc1"
     },
     {
       "id": "L3-12",
@@ -7044,7 +7191,7 @@
         "score": 90,
         "result": "stage readiness",
         "majorOpen": false,
-        "measurement": "Cellar bearings on 12 piers at both detail levels. Before: pier heads stopped 400 to 534 mm short of the groin on aisle sight lines and open beds were 19 to 53 mm deep. After: 0 mm and 0 mm on all 12, for 34,251 to 35,187 near and 4,172 to 4,812 far triangles in the crossing. Room check clear at 13 stations on visible and collision meshes, clearance clear. Watch proof passed: the walk lane shows 0 of 210 samples to the sentry eye, the nave 85 of 141, the lock access is reached by the walk alone in 30.8 m and by the nave alone in 23.8 m, neither is reached with both stopped, the reserved chest is seen at 6 of 6 marks from the stair foot 18.9 m away, and cover is 0.38 to 3.08 m below ground. Outside: 75 Watch stations passable on both meshes with 0.30 m largest error, landing route to the tip of a 14.56 m pier of four 3.64 m bays 2.43 m wide, two lost bays as four leaning piles with pile collision only, trap 23.0 m from the tower axis and 48.7 m from the pier root, lean 9 degrees, lantern floor at 7.22 m by a 44-riser spiral. Planning sockets: boss and lookout on the lantern floor, two stow places and one mooring on the pier tip, chest, lock access, sentry, follower and ladder return below.",
+        "measurement": "Cellar bearings on 12 piers at both detail levels. Before: pier heads stopped 400 to 534 mm short of the groin on aisle sight lines and open beds were 19 to 53 mm deep. After: 0 mm and 0 mm on all 12, for 34,251 to 35,187 near and 4,172 to 4,812 far triangles in the crossing. Room check clear at 13 stations on visible and collision meshes, clearance clear. Watch proof passed: the walk lane shows 0 of 210 samples to the sentry eye, the nave 85 of 141, the lock access is reached by the walk alone in 30.8 m and by the nave alone in 23.8 m, neither is reached with both stopped, the reserved chest is seen at 6 of 6 marks from the stair foot 18.9 m away, and cover is 0.38 to 3.08 m below ground. Outside: 75 Watch stations passable on both meshes with 0.30 m largest error, landing route to the tip of a 14.56 m pier of four 3.64 m bays 2.43 m wide, two lost bays as four leaning piles with pile collision only, trap 23.0 m from the tower axis and 48.7 m from the pier root, lean 9 degrees, lantern floor at 7.22 m by a 44-riser spiral. Planning sockets: boss and lookout on the lantern floor, two stow places and one mooring on the pier tip, chest, lock access, sentry, follower and ladder return below. WatchProof rerun after the proof room was found from its own record rather than by name: ok.",
         "comparison": "The quest brief for the place was read and each promise checked against the build. Before and after cellar stills show the skewback now carrying each pier head into the vault. Real grey renders of nine outside views and one textured far-cut batch were read from the channel, along the pier both ways, under the trestles, at the plinth weed, the door, the trap and the lantern floor. One matched study of the Watch from the channel was compared for the lost bays and weed only. Real cellar views were read at the hall, piers, side walk and cache.",
         "remaining": "The place record differs in eight measured points listed in docs/south-watch.md and will be changed to match. The lantern floor is a 2.45 m walk of about 21 square metres for the boss fight. Terrain, mangrove and water are placeholders. Test the fight, the quiet lane, lock use, follower recovery, the trap load pair and swimmers under the pier in the game.",
         "scope": "8afb2b23538e5acc59b1074ca446ace2a4b9c9fc85262dd1265630aa1ef293a3",
@@ -7052,7 +7199,7 @@
           "src/southwatch.py": "7508c370086998aec51f05f0d7d7646a7c95bec8a2bab5192379a60fdc51305e",
           "src/southcellar.py": "3b5e1501581722cb15a4a5c713c78f7d54999291f8f2ec5216a64a7c1e7cd886",
           "src/outposts.py": "495b21e3e7ecac0474e21ef282d0bc3b055c9f092b7ebb30e4ec78ff9646fcf8",
-          "src/watchproof.py": "7f573680e53960d5bb536d23c67ee7db1a267f0e44f365bb5d089e4486ab0ceb",
+          "src/watchproof.py": "148c15b8dfa8186aed6785f21e5920b53b4e0196c262d6131c98185bdb6e83fe",
           "src/bearing_stock.py": "ce5a8a8228e138fea5236a3a8c5e5bbaf407f64b26b874be09c98ec761cf7213",
           "plans/southcellar.json": "c8e0975d9eb6045a18f6de2a902993bb7c5549aa8d38043690b7f10b4f7d729a"
         },
@@ -7070,7 +7217,40 @@
           "Review/Physical/L3-12/28dba7a39d642bd81888a061a017cf126c1aff952c0af68f682b11e75a335ee3-cellar-real.jpg": "28dba7a39d642bd81888a061a017cf126c1aff952c0af68f682b11e75a335ee3"
         }
       },
-      "reviewReceipt": "ced3b7f84378dcfc7a3c08408fed74a308ab754b2a49694b93d04a85d6b5feb5"
+      "reviewReceipt": "9db3d9cf42b021520e42e23ebeeceb55bb7070eba987b6b79341e1fcf7231ed6",
+      "reviewHistory": [
+        {
+          "reviewer": "Claude site review shore",
+          "score": 90,
+          "result": "stage readiness",
+          "majorOpen": false,
+          "measurement": "Cellar bearings on 12 piers at both detail levels. Before: pier heads stopped 400 to 534 mm short of the groin on aisle sight lines and open beds were 19 to 53 mm deep. After: 0 mm and 0 mm on all 12, for 34,251 to 35,187 near and 4,172 to 4,812 far triangles in the crossing. Room check clear at 13 stations on visible and collision meshes, clearance clear. Watch proof passed: the walk lane shows 0 of 210 samples to the sentry eye, the nave 85 of 141, the lock access is reached by the walk alone in 30.8 m and by the nave alone in 23.8 m, neither is reached with both stopped, the reserved chest is seen at 6 of 6 marks from the stair foot 18.9 m away, and cover is 0.38 to 3.08 m below ground. Outside: 75 Watch stations passable on both meshes with 0.30 m largest error, landing route to the tip of a 14.56 m pier of four 3.64 m bays 2.43 m wide, two lost bays as four leaning piles with pile collision only, trap 23.0 m from the tower axis and 48.7 m from the pier root, lean 9 degrees, lantern floor at 7.22 m by a 44-riser spiral. Planning sockets: boss and lookout on the lantern floor, two stow places and one mooring on the pier tip, chest, lock access, sentry, follower and ladder return below.",
+          "comparison": "The quest brief for the place was read and each promise checked against the build. Before and after cellar stills show the skewback now carrying each pier head into the vault. Real grey renders of nine outside views and one textured far-cut batch were read from the channel, along the pier both ways, under the trestles, at the plinth weed, the door, the trap and the lantern floor. One matched study of the Watch from the channel was compared for the lost bays and weed only. Real cellar views were read at the hall, piers, side walk and cache.",
+          "remaining": "The place record differs in eight measured points listed in docs/south-watch.md and will be changed to match. The lantern floor is a 2.45 m walk of about 21 square metres for the boss fight. Terrain, mangrove and water are placeholders. Test the fight, the quiet lane, lock use, follower recovery, the trap load pair and swimmers under the pier in the game.",
+          "scope": "8afb2b23538e5acc59b1074ca446ace2a4b9c9fc85262dd1265630aa1ef293a3",
+          "inputs": {
+            "src/southwatch.py": "7508c370086998aec51f05f0d7d7646a7c95bec8a2bab5192379a60fdc51305e",
+            "src/southcellar.py": "3b5e1501581722cb15a4a5c713c78f7d54999291f8f2ec5216a64a7c1e7cd886",
+            "src/outposts.py": "495b21e3e7ecac0474e21ef282d0bc3b055c9f092b7ebb30e4ec78ff9646fcf8",
+            "src/watchproof.py": "7f573680e53960d5bb536d23c67ee7db1a267f0e44f365bb5d089e4486ab0ceb",
+            "src/bearing_stock.py": "ce5a8a8228e138fea5236a3a8c5e5bbaf407f64b26b874be09c98ec761cf7213",
+            "plans/southcellar.json": "c8e0975d9eb6045a18f6de2a902993bb7c5549aa8d38043690b7f10b4f7d729a"
+          },
+          "evidence": {
+            "Review/Physical/L3-12/e23f7271151f69a5748a036ec063b16153864ec654da6f36ffa317dc5abd9f94-WatchProof.json": "e23f7271151f69a5748a036ec063b16153864ec654da6f36ffa317dc5abd9f94",
+            "Review/Physical/L3-12/e6508be7bf66f25be10f367f4e8bc728828ea71540518ccf9fe139aec43c93ea-watch-rooms-after.log": "e6508be7bf66f25be10f367f4e8bc728828ea71540518ccf9fe139aec43c93ea",
+            "Review/Physical/L3-12/9fefffb8f27a109c6fef9a815af314e09aeae51ade2459b40d0771121eff5dd0-cellar-bearings-before.txt": "9fefffb8f27a109c6fef9a815af314e09aeae51ade2459b40d0771121eff5dd0",
+            "Review/Physical/L3-12/7fd2d903d72c10b8d4e7b2aad6e8da772e6caa63c7ecbd7cdbc6568dc37bc6aa-cellar-bearings-after.txt": "7fd2d903d72c10b8d4e7b2aad6e8da772e6caa63c7ecbd7cdbc6568dc37bc6aa",
+            "Review/Physical/L3-12/e6c43f95f987601f8a59ac883ac4fadfe2abd2ce039a3711d03498c52acf51eb-nav-collision.json": "e6c43f95f987601f8a59ac883ac4fadfe2abd2ce039a3711d03498c52acf51eb",
+            "Review/Physical/L3-12/3d8df38ca8575558c16434b3c73981b027f9b0e789ce083a698a1e73a797decd-SouthWatch.md": "3d8df38ca8575558c16434b3c73981b027f9b0e789ce083a698a1e73a797decd",
+            "Review/Physical/L3-12/0ff746dcbe7c76bdd6795fbbdc8d122b6b93aa614c813d3aec0502be42d2a1a6-watch-pier-clay.jpg": "0ff746dcbe7c76bdd6795fbbdc8d122b6b93aa614c813d3aec0502be42d2a1a6",
+            "Review/Physical/L3-12/68ef3596960cf73788ed0c4476b41f75509d6a018a64b1b7f7b77aee7920c49a-watch-door-hatch-top-clay.jpg": "68ef3596960cf73788ed0c4476b41f75509d6a018a64b1b7f7b77aee7920c49a",
+            "Review/Physical/L3-12/b139ee41fb0f06d472b219f6f4ad7b3d49800c3f6586e4c77d4d26a27d87827f-watch-textured.jpg": "b139ee41fb0f06d472b219f6f4ad7b3d49800c3f6586e4c77d4d26a27d87827f",
+            "Review/Physical/L3-12/05b84fb6ddf646896361bfabe5a39caf22e5c8fb93177834d46d9b7d5b8b002b-compare-watch-study-vs-real.jpg": "05b84fb6ddf646896361bfabe5a39caf22e5c8fb93177834d46d9b7d5b8b002b",
+            "Review/Physical/L3-12/28dba7a39d642bd81888a061a017cf126c1aff952c0af68f682b11e75a335ee3-cellar-real.jpg": "28dba7a39d642bd81888a061a017cf126c1aff952c0af68f682b11e75a335ee3"
+          }
+        }
+      ]
     },
     {
       "id": "L3-13",
@@ -7226,7 +7406,8 @@
       "tested": true,
       "evidence": [
         "545 paired openings of 570. 61 rooms and 17 galleries checked for stale ordinals.",
-        "545 of 570 openings paired, 19 decided, 6 gaol wells open. 75 of 78 doors clear from both sides. 20 homes carry their tested fits."
+        "545 of 570 openings paired, 19 decided, 6 gaol wells open. 75 of 78 doors clear from both sides. 20 homes carry their tested fits.",
+        "78 of 78 doors clear under the strict audit after the Giovesse hut and gaol repairs. 25 of 25 unpaired openings decided."
       ],
       "links": [
         {
@@ -7254,36 +7435,68 @@
         "interiors"
       ],
       "milestone": {
-        "reviewer": "Claude site review interiors",
-        "score": 88,
+        "reviewer": "Claude site review integration",
+        "score": 90,
         "result": "stage readiness",
         "majorOpen": false,
-        "measurement": "61 shells rebuilt and installed. roomcheck --strict 61 of 61 clear. Clearance 61 rooms, 317 volumes clear. Occupancy with the reviewed states: 54 shells clear as built and 7 clear in their reviewed state (gates open, vault door open, seat stands, duel origin, cabin scale); before, 27 needed review, 20 of them homes now carrying their tested fits. New door audit of 78 doors (57 leaves, 4 hatches, 17 gallery casements), swept from 2.25 m outside to the leaf and from the arrival back to it: 75 clear; arrival 0.75 to 1.13 m inside each leaf, facing in, within 0.12 m of the sill. Three Giovesse hut doors fail the street side only: the ground drops 0.52 m within 1.4 m of the sill. Daylight: 570 openings, 545 paired (2 former ambiguous cabin records were one pane behind a face sheet), 19 of the other 25 decided with a measured basis (4 Ruction shafts, 12 diffuse screens, 3 disabled), 6 gaol wells undecided. Ruction Ring: 29 risers of 0.18 m down 5.22 m, west and east ring routes both clear.",
+        "measurement": "61 shells rebuilt and installed. roomcheck --strict 61 of 61 clear. Clearance 61 rooms, 317 volumes clear. Occupancy with the reviewed states: 54 shells clear as built and 7 clear in their reviewed state (gates open, vault door open, seat stands, duel origin, cabin scale); before, 27 needed review, 20 of them homes now carrying their tested fits. Door audit rerun on the Giovesse lane build after the hut and gaol repairs: door_pairs --strict passes with 78 of 78 doors clear from both sides (57 leaves, 4 hatches, 17 gallery casements); it was 75 of 78. The three Giovesse hut doors now have an outside floor error of 0.377 to 0.384 m against the 0.457 m limit after the reed court was raised 0.14 m, and the Giovesse hatch is clear on both sides. All 25 unpaired openings are decided, including the six gaol wells (3 shaft, 3 disabled); none is left undecided. The outshut screens are closed on a shared party line and the scarp sliver is bedded.",
         "comparison": "About 75 real room views read frame by frame on this build: full camera sets for smithy, bath inn, Company house and the Ruction Ring, and arrival and return pairs for a sample of each room type (row houses, reed lodge, Giovesse hut, store, temple, council hall, courthouse, jail). Every sampled arrival faces into the room and every return view shows the door. The Ruction descent shows the pit over the landing rail before the ring, the fixer sits behind a barred screen with no sign. Quest records were read and each promise listed as met or open. By instruction the remaining shells rest on the measured audits, not on renders.",
-        "remaining": "About 270 of 343 registered camera stations have no fresh render. Three Giovesse hut sills and six gaol wells belong to the Giovesse lane. Outshut 1 east and Outshut 2 west screens face each other 0.08 m apart and Outshut 1 west meets the scarp at 0.04 m. The four Ruction quarry lights have no grating in West arena yard. Game lights, load-door pairs, final navmesh, leaf and gate swings and follower recovery are unchecked.",
+        "remaining": "About 270 of 343 registered camera stations have no fresh render. The four Ruction quarry lights have no grating in West arena yard; their bearing differs by about one sector between the hall plan and the daylight projection. Game lights, load-door pairs, final navmesh, leaf and gate swings and follower recovery are unchecked and belong to the downstream project.",
         "scope": "69281e52946af7d06a88bb739c259672c66c825319112133924217fecb5187fb",
         "inputs": {
           "src/door_pairs.py": "8e7e92db54bdba8a57c92fdd90de624da232b75cc33324d651c7dede28b6d358",
           "src/daylight.py": "823d43b23fab716ce4e2d0bf849ceda13803c57d1dab526fd069fb0c4408a3f9",
-          "plans/daylight-decisions.json": "cdc7b9256a7a04e9fd7ac892eb4f2c23b950851148172f360b706cde6d685a0e",
-          "plans/occupancy-states.json": "79ba80507e29914e3ab1c9f7a38510c5f0d253d5a6befcd7d1a7c7b716dc6891",
+          "plans/daylight-decisions.json": "c5a7c131ea8bbe9d4dd9664d511caeaa5255dd609a616970969da21010489423",
+          "plans/occupancy-states.json": "3626452a3ddbc9f0ee9d443fefd5a28be40b3efab438547d8c019af1a11dc506",
           "plans/homestead.json": "14dadcb75138ba9b4917cd3cd55af72e6b92ef2892ea951f17d4a542434b94e6",
-          "plans/interiors.json": "a285fddce2ded63a56f1bb5d601e8913df13baeca0d6edc794e1b5aef3e30a8b",
+          "plans/interiors.json": "12905940099f81ebfc553dc3e89f3e520d3d6df016752613b2c2b3c0b9a9f6bd",
           "src/roomset.py": "c505b8493024131609875813f37102a723b380ded4a193c63ed095a6464221f3"
         },
         "evidence": {
-          "Review/Physical/L3-15/46fe921231f2db580999d605c929c96520fbbd2b272835e6f6e81328348e81dc-door-pairs.json": "46fe921231f2db580999d605c929c96520fbbd2b272835e6f6e81328348e81dc",
-          "Review/Physical/L3-15/194b7be041e430f852ff2c1b76763a6c2162201c8cb821785cfc064c603c0718-daylight-review.json": "194b7be041e430f852ff2c1b76763a6c2162201c8cb821785cfc064c603c0718",
-          "Review/Physical/L3-15/aacd843a6bca2dac2c4552b08a2725e9ec696d8f99a811266ec96d249848b9c7-occupancy.json": "aacd843a6bca2dac2c4552b08a2725e9ec696d8f99a811266ec96d249848b9c7",
-          "Review/Physical/L3-15/698f6234ff49e60b1586f4bc47c488676f9668d5862163258e6d0f4590d63e48-roomcheck-installed.json": "698f6234ff49e60b1586f4bc47c488676f9668d5862163258e6d0f4590d63e48",
-          "Review/Physical/L3-15/5145c525b96d1d8c3e6543ed8b27fc2b51d62a6ce41f72ce8d86962e6997718a-clearance.json": "5145c525b96d1d8c3e6543ed8b27fc2b51d62a6ce41f72ce8d86962e6997718a",
-          "Review/Physical/L3-15/471c57fb8e3a5a81de7aad131b4bc8ff4e734255c2207a39e359d8f4bcf521be-ruction-promises.md": "471c57fb8e3a5a81de7aad131b4bc8ff4e734255c2207a39e359d8f4bcf521be",
-          "Review/Physical/L3-15/cbf109bd0be1b797e485b4356739548ff36b7d978e96444c92dfceabd4bc228e-RuctionViews.jpg": "cbf109bd0be1b797e485b4356739548ff36b7d978e96444c92dfceabd4bc228e",
-          "Review/Physical/L3-15/11607863352815583518c072eac2b0ec6b73b193cf8268f7cfad8a11ddca5192-RoomPairs.jpg": "11607863352815583518c072eac2b0ec6b73b193cf8268f7cfad8a11ddca5192",
-          "Review/Physical/L3-15/030f0a2a95fe0e9b7cfeb64a183b5f3aa044bb77cb4e858da05184aa1424bc12-CivicArrivals.jpg": "030f0a2a95fe0e9b7cfeb64a183b5f3aa044bb77cb4e858da05184aa1424bc12"
+          "Review/Physical/L3-15/32ece4b204a31726ea0f7325be21c7e04bb8808acaaac0d4bd62cdfd237ddc04-door-pairs.json": "32ece4b204a31726ea0f7325be21c7e04bb8808acaaac0d4bd62cdfd237ddc04",
+          "Review/Physical/L3-15/698f6234ff49e60b1586f4bc47c488676f9668d5862163258e6d0f4590d63e48-698f6234ff49e60b1586f4bc47c488676f9668d5862163258e6d0f4590d63e48-roomcheck-installed.json": "698f6234ff49e60b1586f4bc47c488676f9668d5862163258e6d0f4590d63e48",
+          "Review/Physical/L3-15/194b7be041e430f852ff2c1b76763a6c2162201c8cb821785cfc064c603c0718-194b7be041e430f852ff2c1b76763a6c2162201c8cb821785cfc064c603c0718-daylight-review.json": "194b7be041e430f852ff2c1b76763a6c2162201c8cb821785cfc064c603c0718",
+          "Review/Physical/L3-15/471c57fb8e3a5a81de7aad131b4bc8ff4e734255c2207a39e359d8f4bcf521be-471c57fb8e3a5a81de7aad131b4bc8ff4e734255c2207a39e359d8f4bcf521be-ruction-promises.md": "471c57fb8e3a5a81de7aad131b4bc8ff4e734255c2207a39e359d8f4bcf521be",
+          "Review/Physical/L3-15/cbf109bd0be1b797e485b4356739548ff36b7d978e96444c92dfceabd4bc228e-cbf109bd0be1b797e485b4356739548ff36b7d978e96444c92dfceabd4bc228e-RuctionViews.jpg": "cbf109bd0be1b797e485b4356739548ff36b7d978e96444c92dfceabd4bc228e",
+          "Review/Physical/L3-15/5145c525b96d1d8c3e6543ed8b27fc2b51d62a6ce41f72ce8d86962e6997718a-5145c525b96d1d8c3e6543ed8b27fc2b51d62a6ce41f72ce8d86962e6997718a-clearance.json": "5145c525b96d1d8c3e6543ed8b27fc2b51d62a6ce41f72ce8d86962e6997718a",
+          "Review/Physical/L3-15/030f0a2a95fe0e9b7cfeb64a183b5f3aa044bb77cb4e858da05184aa1424bc12-030f0a2a95fe0e9b7cfeb64a183b5f3aa044bb77cb4e858da05184aa1424bc12-CivicArrivals.jpg": "030f0a2a95fe0e9b7cfeb64a183b5f3aa044bb77cb4e858da05184aa1424bc12",
+          "Review/Physical/L3-15/11607863352815583518c072eac2b0ec6b73b193cf8268f7cfad8a11ddca5192-11607863352815583518c072eac2b0ec6b73b193cf8268f7cfad8a11ddca5192-RoomPairs.jpg": "11607863352815583518c072eac2b0ec6b73b193cf8268f7cfad8a11ddca5192",
+          "Review/Physical/L3-15/aacd843a6bca2dac2c4552b08a2725e9ec696d8f99a811266ec96d249848b9c7-aacd843a6bca2dac2c4552b08a2725e9ec696d8f99a811266ec96d249848b9c7-occupancy.json": "aacd843a6bca2dac2c4552b08a2725e9ec696d8f99a811266ec96d249848b9c7"
         }
       },
-      "reviewReceipt": "90ea5e47e82639498a1503809e050dd311e0b5597f45ffd95a8d53a5e6df26f6"
+      "reviewReceipt": "159560d182952df0e9e44fce73106f2effb6902a2ee36a8f483d33e211c56985",
+      "reviewHistory": [
+        {
+          "reviewer": "Claude site review interiors",
+          "score": 88,
+          "result": "stage readiness",
+          "majorOpen": false,
+          "measurement": "61 shells rebuilt and installed. roomcheck --strict 61 of 61 clear. Clearance 61 rooms, 317 volumes clear. Occupancy with the reviewed states: 54 shells clear as built and 7 clear in their reviewed state (gates open, vault door open, seat stands, duel origin, cabin scale); before, 27 needed review, 20 of them homes now carrying their tested fits. New door audit of 78 doors (57 leaves, 4 hatches, 17 gallery casements), swept from 2.25 m outside to the leaf and from the arrival back to it: 75 clear; arrival 0.75 to 1.13 m inside each leaf, facing in, within 0.12 m of the sill. Three Giovesse hut doors fail the street side only: the ground drops 0.52 m within 1.4 m of the sill. Daylight: 570 openings, 545 paired (2 former ambiguous cabin records were one pane behind a face sheet), 19 of the other 25 decided with a measured basis (4 Ruction shafts, 12 diffuse screens, 3 disabled), 6 gaol wells undecided. Ruction Ring: 29 risers of 0.18 m down 5.22 m, west and east ring routes both clear.",
+          "comparison": "About 75 real room views read frame by frame on this build: full camera sets for smithy, bath inn, Company house and the Ruction Ring, and arrival and return pairs for a sample of each room type (row houses, reed lodge, Giovesse hut, store, temple, council hall, courthouse, jail). Every sampled arrival faces into the room and every return view shows the door. The Ruction descent shows the pit over the landing rail before the ring, the fixer sits behind a barred screen with no sign. Quest records were read and each promise listed as met or open. By instruction the remaining shells rest on the measured audits, not on renders.",
+          "remaining": "About 270 of 343 registered camera stations have no fresh render. Three Giovesse hut sills and six gaol wells belong to the Giovesse lane. Outshut 1 east and Outshut 2 west screens face each other 0.08 m apart and Outshut 1 west meets the scarp at 0.04 m. The four Ruction quarry lights have no grating in West arena yard. Game lights, load-door pairs, final navmesh, leaf and gate swings and follower recovery are unchecked.",
+          "scope": "69281e52946af7d06a88bb739c259672c66c825319112133924217fecb5187fb",
+          "inputs": {
+            "src/door_pairs.py": "8e7e92db54bdba8a57c92fdd90de624da232b75cc33324d651c7dede28b6d358",
+            "src/daylight.py": "823d43b23fab716ce4e2d0bf849ceda13803c57d1dab526fd069fb0c4408a3f9",
+            "plans/daylight-decisions.json": "cdc7b9256a7a04e9fd7ac892eb4f2c23b950851148172f360b706cde6d685a0e",
+            "plans/occupancy-states.json": "79ba80507e29914e3ab1c9f7a38510c5f0d253d5a6befcd7d1a7c7b716dc6891",
+            "plans/homestead.json": "14dadcb75138ba9b4917cd3cd55af72e6b92ef2892ea951f17d4a542434b94e6",
+            "plans/interiors.json": "a285fddce2ded63a56f1bb5d601e8913df13baeca0d6edc794e1b5aef3e30a8b",
+            "src/roomset.py": "c505b8493024131609875813f37102a723b380ded4a193c63ed095a6464221f3"
+          },
+          "evidence": {
+            "Review/Physical/L3-15/46fe921231f2db580999d605c929c96520fbbd2b272835e6f6e81328348e81dc-door-pairs.json": "46fe921231f2db580999d605c929c96520fbbd2b272835e6f6e81328348e81dc",
+            "Review/Physical/L3-15/194b7be041e430f852ff2c1b76763a6c2162201c8cb821785cfc064c603c0718-daylight-review.json": "194b7be041e430f852ff2c1b76763a6c2162201c8cb821785cfc064c603c0718",
+            "Review/Physical/L3-15/aacd843a6bca2dac2c4552b08a2725e9ec696d8f99a811266ec96d249848b9c7-occupancy.json": "aacd843a6bca2dac2c4552b08a2725e9ec696d8f99a811266ec96d249848b9c7",
+            "Review/Physical/L3-15/698f6234ff49e60b1586f4bc47c488676f9668d5862163258e6d0f4590d63e48-roomcheck-installed.json": "698f6234ff49e60b1586f4bc47c488676f9668d5862163258e6d0f4590d63e48",
+            "Review/Physical/L3-15/5145c525b96d1d8c3e6543ed8b27fc2b51d62a6ce41f72ce8d86962e6997718a-clearance.json": "5145c525b96d1d8c3e6543ed8b27fc2b51d62a6ce41f72ce8d86962e6997718a",
+            "Review/Physical/L3-15/471c57fb8e3a5a81de7aad131b4bc8ff4e734255c2207a39e359d8f4bcf521be-ruction-promises.md": "471c57fb8e3a5a81de7aad131b4bc8ff4e734255c2207a39e359d8f4bcf521be",
+            "Review/Physical/L3-15/cbf109bd0be1b797e485b4356739548ff36b7d978e96444c92dfceabd4bc228e-RuctionViews.jpg": "cbf109bd0be1b797e485b4356739548ff36b7d978e96444c92dfceabd4bc228e",
+            "Review/Physical/L3-15/11607863352815583518c072eac2b0ec6b73b193cf8268f7cfad8a11ddca5192-RoomPairs.jpg": "11607863352815583518c072eac2b0ec6b73b193cf8268f7cfad8a11ddca5192",
+            "Review/Physical/L3-15/030f0a2a95fe0e9b7cfeb64a183b5f3aa044bb77cb4e858da05184aa1424bc12-CivicArrivals.jpg": "030f0a2a95fe0e9b7cfeb64a183b5f3aa044bb77cb4e858da05184aa1424bc12"
+          }
+        }
+      ]
     },
     {
       "id": "L3-16",
@@ -8165,11 +8378,11 @@
     {
       "id": "L3-21",
       "level": 3,
-      "status": "paused",
+      "status": "active",
       "title": "Fit occupied homes in the Castle bank wall",
       "area": "Curtain C09",
-      "finding": "Trial pair on C09 has ten pane centres within 0.208 mm of the matching rooms. A gallery brace hit a fanlight hood in the earlier mesh.",
-      "next": "Render final correction, link both households and check seated and standing access. Compare repeated galleries and blank side returns.",
+      "finding": "Five households on C09, C10 and C11 are built with linked rooms. All 66 rooms are clear and the three bands have no residual.",
+      "next": "Author furniture, containers and actors downstream. Check the navmesh and the seated and standing sweep at each gallery door in game.",
       "accept": "Inhabited elevation and working interior links with no route, roof or tower clashes. Individual rooms are partial evidence only. Verify the complete rear band and end conditions across neighbouring lots.",
       "requires": [
         "L2-12"
@@ -8178,15 +8391,50 @@
       "evidence": [
         "The inward margin passed 189 of 189 surface probes.",
         "Trial pair on C09 has ten pane centres within 0.208 mm of the matching rooms. A gallery brace hit a fanlight hood in the earlier mesh.",
-        "Parked trial only. Both matched rooms passed local traversal. Review the deep sill at the ledger and full wall interval before promotion."
+        "Parked trial only. Both matched rooms passed local traversal. Review the deep sill at the ledger and full wall interval before promotion.",
+        "Five curtain households on C09, C10 and C11 with linked rooms. 66 of 66 rooms clear. C09 to C11 bands 0.0 m2 residual."
       ],
       "links": [
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "Upper gate households",
+          "href": "L32102bf8c41211d.jpg"
+        },
+        {
+          "label": "Castle gate toll house",
+          "href": "L32137b9be27786b.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Claude site review curtain",
+        "score": 90,
+        "result": "stage readiness",
+        "majorOpen": false,
+        "measurement": "Five curtain households seated on C09 (Castle bank factors, Castle bank tally house), C10 (Castle gate toll house) and C11 (Upper gate eel seller, Upper gate herb dryer), appended after every numbered plot so no existing door slot moved. All 66 rooms clear in the clearance survey (337 volumes, 66 clear) with the five new linked rooms included. Band audit after merging the integration branch: C09, C10 and C11 bands 244.9, 225.8 and 254.7 m2 with 0.0 m2 residual and 0.06/0.08/0.0 m2 of slit. Headroom after the merge: 876 sweeps, 0 body contacts, 0 overhead advisories. Installer refuses any roof or porch within 0.06 m of a tower or gate.",
+        "comparison": "Textured eye-height renders of C09, C10 and C11 against the Gideon study of occupied homes on the curtain and against the earlier parked C09 trial: two-storey brick households with galleries tucked under the curtain's blind arcade, towers clear at both ends, doors and lamps at street level, no blank side returns. C11 rendered on the merged build; C09 and C10 textured views are from the same household source before the merge (the merge did not touch these runs; band audit unchanged).",
+        "remaining": "Furniture, containers and actor reservations stay for Skyrim objects downstream. In-game navmesh and seated/standing animation sweep at the gallery doors. Roomcheck strict still stops on SmithyShop body/Wicket, which is in the base build and not in this lane.",
+        "scope": "3c20c8fdf812a15eb34d30a99a2c2d2ad87b69c79eb9a56217323238c64334fc",
+        "inputs": {
+          "src/curtain_homes.py": "3a889e2825cdbda099f6e035a2ff6901c86e96bb30219a0388dcfc278422a21e",
+          "src/curtain_band.py": "323a529169c46b1d59174e320b8ca09188a980f3bee6159464240708b5613f58",
+          "src/backing.py": "8f433661b897a88e65624b34efdedd6dd1d95229022f0b370d0f1535c05430ef",
+          "plans/curtain.json": "f45b1bd2699944ea1a8cb8b976029b3e618ea7f1180547ad4b79157c43c8f75f",
+          "plans/wallhomes.json": "23600a833bb27c3fcf07ba831cb0b255a5075ac0993b98b9b7b882541d19e571"
+        },
+        "evidence": {
+          "Review/Physical/L3-21/0c40f1334467b91b3110b4ce62071191bd1ebbb44bb7d35bc60ae689f5609e51-wallhomes.json": "0c40f1334467b91b3110b4ce62071191bd1ebbb44bb7d35bc60ae689f5609e51",
+          "Review/Physical/L3-21/e153cbc0ab38e905977c35d1cd393e6c267a96a9f8c8387a8079b5d5e6dd6e2c-curtain-bands.json": "e153cbc0ab38e905977c35d1cd393e6c267a96a9f8c8387a8079b5d5e6dd6e2c",
+          "Review/Physical/L3-21/d7965c3ff1d9e4aca2ec66fa028c97386c581b0cd3360d20a5200ab94ae53e9b-clearance.json": "d7965c3ff1d9e4aca2ec66fa028c97386c581b0cd3360d20a5200ab94ae53e9b",
+          "Review/Physical/L3-21/02bf8c41211d177e50be9ea5747bf4ff821ffb65590b5e7c23c722268d5f71b2-tex-C11Eye.jpg": "02bf8c41211d177e50be9ea5747bf4ff821ffb65590b5e7c23c722268d5f71b2",
+          "Review/Physical/L3-21/37b9be27786b6474b777e72e17cc3a13f474427cee21a40d9976b8775df19d88-tex-C10Eye.jpg": "37b9be27786b6474b777e72e17cc3a13f474427cee21a40d9976b8775df19d88",
+          "Review/Physical/L3-21/58f913e41e6dd66bc8a1959b6eb02709ccacdb2cf02fce8206324d2a2c9f8b39-tex-C09Eye.jpg": "58f913e41e6dd66bc8a1959b6eb02709ccacdb2cf02fce8206324d2a2c9f8b39"
+        }
+      },
+      "reviewReceipt": "0cf77be06dc5d744cd9df6fa06b4157d8c0927b4ea6ca0ec21b85e007bd1b7cd"
     },
     {
       "id": "L3-22",
@@ -8331,11 +8579,11 @@
     {
       "id": "L3-24",
       "level": 3,
-      "status": "paused",
+      "status": "active",
       "title": "Resolve skewed gate returns",
       "area": "Quay and east gates",
-      "finding": "Integrated inner band and corner tests repeated with the revised stair. Zero terrain hits from the eye rays.",
-      "next": "Replay after the new stair and houses. Inspect the resulting shoulders at street level and check the water boundary.",
+      "finding": "No terrain is exposed inside the curtain at any of the five gates after the merge. The shoulders meet the street paving flush.",
+      "next": "Check the navmesh across the kerb returns in game. The roads lane should finish the outer apron at the East gate re-entrant.",
       "accept": "The expanded mask has no unintended bare terrain, step hazards or lost water area.",
       "requires": [
         "L2-05"
@@ -8344,15 +8592,49 @@
       "evidence": [
         "Of 14 centres, nine exposed terrain. The new 8 m band trial closed all 1,337,181 probes.",
         "The packed trial covers all 1,337,181 inner samples. The 22,246 shoulder samples include 844 on other paving and zero exposed ground hits.",
-        "Integrated inner band and corner tests repeated with the revised stair. Zero terrain hits from the eye rays."
+        "Integrated inner band and corner tests repeated with the revised stair. Zero terrain hits from the eye rays.",
+        "0.00 m2 visible terrain inside the curtain at all five gates after the merge. East re-entrant outside the face 0.0375 m2 flush."
       ],
       "links": [
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "Quay gate from inside",
+          "href": "L3242d5d8297d2a9.jpg"
+        },
+        {
+          "label": "East gate from inside",
+          "href": "L324778e8edee54d.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Claude site review curtain",
+        "score": 90,
+        "result": "stage readiness",
+        "majorOpen": false,
+        "measurement": "After merging the integration branch, actor-head first-hit probe inside each gate: 0.00 m2 of visible terrain inside the curtain at Quay, South, East, North and Water gates (oblique 0.00 m2). Downward 5 cm probe within 10 m of each throat and behind its outer face: 0 terrain hits at Quay (52,403 samples), South (56,264), North (54,546) and Water (53,179). East has 15 hits (0.0375 m2) in the re-entrant between the south tower plinth and the gate pilaster. That point is 2.6 m out on the field side of the curtain line, laid flush with the approach and has no step.",
+        "comparison": "Textured eye-height views from inside the Quay and East gates and grey views from outside and above. Compared with the gate-return study and earlier grey passes. Shoulders meet the paving at street level, the kerb returns are skewed to the throat, and the Quay apron is carried on the quay arches with the water boundary intact. The East notch was checked in grey at eye height: the ground is continuous and flush with no step.",
+        "remaining": "Roads lane to finish the outer apron ground at the East gate re-entrant (outside this scope). Ground lane re-probe uses the same five gates. In-game navmesh across the kerb returns.",
+        "scope": "fcb9d2cd20f98ecd828caaf64eb6155fc483067fb56b1814c30ceb3867157618",
+        "inputs": {
+          "src/curtain_band.py": "323a529169c46b1d59174e320b8ca09188a980f3bee6159464240708b5613f58",
+          "plans/returns.json": "93488f44c9df603a221f6961da9c3a3eb2d9c47ea1a6214dfdd0cf28c1fb7a59",
+          "plans/curtain.json": "f45b1bd2699944ea1a8cb8b976029b3e618ea7f1180547ad4b79157c43c8f75f"
+        },
+        "evidence": {
+          "Review/Physical/L3-24/274eebbb43a678556c46c0be21b9f3116c44753b82c8639e01840d404f50f463-gate-returns.json": "274eebbb43a678556c46c0be21b9f3116c44753b82c8639e01840d404f50f463",
+          "Review/Physical/L3-24/7a0515f30b8b65b5aa548f4e8ea6e0bc6ea39ff8411c248fe5ac5c7db29c1f67-gate-probe.json": "7a0515f30b8b65b5aa548f4e8ea6e0bc6ea39ff8411c248fe5ac5c7db29c1f67",
+          "Review/Physical/L3-24/2d5d8297d2a93def32746a78154d990890e1ecff9fcc61329be3fcd556c095d2-tex-QuayIn.jpg": "2d5d8297d2a93def32746a78154d990890e1ecff9fcc61329be3fcd556c095d2",
+          "Review/Physical/L3-24/778e8edee54d6d4e128b1f783ffbddccab6d82dfb13689dc6a94844c1f3f717e-tex-EastIn.jpg": "778e8edee54d6d4e128b1f783ffbddccab6d82dfb13689dc6a94844c1f3f717e",
+          "Review/Physical/L3-24/cf708b2fee82d9131d753730a697f02cbc9f77ff00c1daed014a368d9532476c-clay-QuayOut.jpg": "cf708b2fee82d9131d753730a697f02cbc9f77ff00c1daed014a368d9532476c",
+          "Review/Physical/L3-24/caaefe97335ca5c2b7e79646159872ed65d4933efa1bebfdde978f63ee94fab9-clay-EastOut.jpg": "caaefe97335ca5c2b7e79646159872ed65d4933efa1bebfdde978f63ee94fab9",
+          "Review/Physical/L3-24/32a069353d7a778e703528afeb6e91565fe35d478b618fa949ab598ed40248e2-clay-EastNotch.jpg": "32a069353d7a778e703528afeb6e91565fe35d478b618fa949ab598ed40248e2"
+        }
+      },
+      "reviewReceipt": "34141d7167f1afd590db94074e78b12e0a3ef13516287cc64f7fcf0df3ca7a11"
     },
     {
       "id": "L2-16",
@@ -8394,37 +8676,118 @@
     {
       "id": "L3-26",
       "level": 3,
-      "status": "queued",
+      "status": "active",
       "title": "Rebuild the Giovesse castle stair as original fabric",
       "area": "Castle Giovesse",
-      "finding": "One hamlet hut backs onto the side of the castle stair. The wall behind it is an extra piece added only to carry the hut. The stair otherwise has plain raking edge walls. No castle builder would have made that wall.",
-      "next": "Redesign the stair from existing Level 1 stock so the structure beside the flight reads as original castle work or its semi-ruined remains, and gives the later hut its backing. Keep the tower as built.",
+      "finding": "The gate stair climbs between two original flank walls of the forework. Hut 3 leans on the west flank as later work. The approved 01 design is reproduced exactly in the district build.",
+      "next": "Check the stair navmesh and the hut 3 back in game.",
       "accept": "The castle predates the huts in every view. Whatever a hut leans on makes sense as part of the first castle. The stair stays walkable both ways and the hut keeps a fitted, weathertight back.",
       "requires": [
         "L2-07",
         "L3-10"
       ],
-      "tested": false,
-      "evidence": [],
-      "links": [],
-      "gates": []
+      "tested": true,
+      "evidence": [
+        "96 of 96 stair rows and 10 of 10 stair pieces in the district build match the approved 01 source; coupon renders pixel-identical to 01 on five cameras."
+      ],
+      "links": [
+        {
+          "label": "Stair and hut 3",
+          "href": "L32638486f72098e.jpg"
+        },
+        {
+          "label": "From Castle Road",
+          "href": "L326011b506a2bdc.jpg"
+        }
+      ],
+      "gates": [],
+      "milestone": {
+        "reviewer": "Claude site review giovesse",
+        "score": 90,
+        "result": "stage readiness",
+        "majorOpen": false,
+        "measurement": "Approved 01 design reproduced exactly: coupon renders from current source are pixel-identical to 01 (RMSE 0) on five cameras. In the district build all 96 Giovesse stair rows, 77 castle rows and 4 hut 3 rows match the source rows within 2 mm and 0.0001 rad, and all 10 stair piece meshes (Tread, Cheek, StairSeat, UrnPier, Scarp, RuinScarp, RuinBreach, RuinRake, RuinFall, RuinScree) match vertex count and bounds. Clear walk between cheeks 3.951 m; flank walls 10.47 m long, bedded 69 mm into the gate jambs, reaching 1.78 m beyond the stair foot; hut 3 back plate 10.6 mm off the pilaster face on its own posts, roof lapped 162 mm under the wall crest, crest 122 mm above its ridge; no masonry material in any hut; flank corner 2.04 m from the Castle Road centre (half width 1.85 m).",
+        "comparison": "Before (slab wall belonging to hut 3 beside raking stair wings) against the owner-approved 01 design and the current source on the same five cameras; then the real district build in grey (up, down, hut back, east flank, road) and textured (hut back, Castle Road). The stair climbs a walled cleft between two podium-height flank walls of the first castle with the same battered scarp, pilasters and blind arches as the podium; hut 3 leans on the west flank as later fabric. No reference image beyond the approved 01 renders.",
+        "remaining": "In-game check of the stair navmesh and the hut 3 back against the flank wall; textured StairUp/StairDown not re-rendered (grey only).",
+        "scope": "e1a221bd31d7ae5d6fd4c2a993e1077c24dba046ad2d1674f0af35b65d52e2cf",
+        "inputs": {
+          "src/castle.py": "dd6edcabef6486fdbff2e18fdc260ba68f1f3076e055b77c36cadf969eb8e8f3",
+          "src/keep_parts.py": "0180edaf2809076f288193cb1f0f2f65562d4288eebbfdf5d7c83509759eb83b",
+          "src/terrace_parts.py": "d0c8f511b4bf80248d37b2517cf128f0f4cb3891da743c13999b128194c84c20",
+          "src/reedcourt.py": "fffc1756226452518440ec751b65d8a080350e3f1c31d1167f4252fbea00b0b4"
+        },
+        "evidence": {
+          "Review/Physical/L3-26/85f218543e976247249a0f8d643de0de41f9a0128750b4d1ef096a4889fa9b39-stair-survives.json": "85f218543e976247249a0f8d643de0de41f9a0128750b4d1ef096a4889fa9b39",
+          "Review/Physical/L3-26/8f16dcd62bba91d8039d5c37007f5d85fc55edff0eeb524eedc1a843ab252550-giovesse-stair-measure.json": "8f16dcd62bba91d8039d5c37007f5d85fc55edff0eeb524eedc1a843ab252550",
+          "Review/Physical/L3-26/84ea4d3be21e03e67988f1a931c02794b27ac91d186175b6e14f9109a8a64f0f-triptych-hutback.jpg": "84ea4d3be21e03e67988f1a931c02794b27ac91d186175b6e14f9109a8a64f0f",
+          "Review/Physical/L3-26/38486f72098e286d0d160a8e4d51b2f8738e6da239c733969ff51d0321cc3084-tex-stair-hutback.jpg": "38486f72098e286d0d160a8e4d51b2f8738e6da239c733969ff51d0321cc3084",
+          "Review/Physical/L3-26/011b506a2bdc131ea9fb885348e84a5e06865a760b459719d133f882e29364b8-tex-stair-road.jpg": "011b506a2bdc131ea9fb885348e84a5e06865a760b459719d133f882e29364b8",
+          "Review/Physical/L3-26/d6cd9af73438748a02bae3a7fb4bb41768ff823b2d1764cbeb1b30cc6ea6fbc6-clay-stair-up.jpg": "d6cd9af73438748a02bae3a7fb4bb41768ff823b2d1764cbeb1b30cc6ea6fbc6",
+          "Review/Physical/L3-26/b6d17b947c0959bfa3b6fcd1bbd7b9a70edb95c9ee03d140054a9dc7b518aa40-clay-stair-down.jpg": "b6d17b947c0959bfa3b6fcd1bbd7b9a70edb95c9ee03d140054a9dc7b518aa40"
+        }
+      },
+      "reviewReceipt": "e28b3b7c01015027e4445ff4326d2bd6260f7e10c04f4e35875f3ad862249fa1"
     },
     {
       "id": "L3-27",
       "level": 3,
-      "status": "queued",
+      "status": "active",
       "title": "Pack the city the Skyrim way before export",
       "area": "Skyrim SE",
-      "finding": "Batching fixed pieces into shared meshes was only run as a trial on an old survey. The default transfer still exports modular pieces. Other engine-side economies (distant meshes, light and shadow limits per shape, occlusion and room bounds proposals, texture sharing, collision weight) are described in the guides but not applied or checked as one automatic step.",
-      "next": "Make packing and its checks a default stage of the export for every city and new site, driven by recorded policy. Run it on the integrated Gideon build and report the measured before and after.",
+      "finding": "Packing and its checks are now a default stage. city.py review runs pack.py --check (plan, economies, camera and budget gate); new-site runs the same check; city.py transfer and site_export.py write the packed export and read it back against the modular meshes, failing on any difference. Policy is kit defaults plus cities/gideon/pack.json. On the lane build: 3,732 -> 2,559 references, 17,561 -> 13,485 near shapes, 95th camera shapes 10,591 -> 8,010, triangles, collision and sockets unchanged, no camera worse.",
+      "next": "Integrator: after the merged rebuild run city.py review, record the budget with pack.py --check --record into cities/gideon/pack.json, then city.py transfer. Downstream: measure frame time, generate object LOD (LOD4 block density is high) and author lights, occlusion and room bounds.",
       "accept": "The standard export of any city applies the packing policy and fails on a readback or budget regression without anyone asking. Gideon's packed export passes readback with doors, lamps, signs and other independent items intact, and offline shape and triangle counts at the survey cameras are reported against the modular export. Runtime frame time is measured downstream.",
       "requires": [
         "L2-11"
       ],
-      "tested": false,
-      "evidence": [],
-      "links": [],
-      "gates": []
+      "tested": true,
+      "evidence": [
+        "Gideon lane build packed and read back: 46.1 M grouped corners within 0.00018 units, UV identical, normals within 0.0093; 5,601 cameras, none worse than modular.",
+        "Saffron Hook new-site export packed by kit defaults: 146 -> 112 references, readback within 0.00006 units."
+      ],
+      "links": [
+        {
+          "label": "Packing policy trials",
+          "href": "L32766c98ba9be39.jpg"
+        },
+        {
+          "label": "Modular, packed and difference",
+          "href": "L327f1c7e18a0ea3.jpg"
+        }
+      ],
+      "gates": [],
+      "milestone": {
+        "reviewer": "Claude site review perf",
+        "score": 90,
+        "result": "stage readiness",
+        "majorOpen": false,
+        "measurement": "Default packing stage on the lane build (anchor -242503.7 -450.6, 5,601 cameras), policy limit 2000 / span 10 / caps 40,000-6,000-150,000 chosen from 9 measured trials. Read back from written NIFs: references 3,732 -> 2,559; near shapes 17,561 -> 13,485; distant shapes 13,214 -> 9,709; near NIF 585.3 -> 661.7 MiB; distant 25.2 -> 30.9 MiB; placed triangles 59,895,492 near and 1,314,868 distant unchanged; collision boxes 10,318 and sockets 3,545 unchanged. Cameras: median shapes 1,078 -> 942, 95th 10,591 -> 8,010; median triangles 4.46 M -> 4.61 M, 95th 29.62 M -> 29.94 M; 4,666 views fewer shapes, 408 more, 0 past the rule (24 groups split: 10 for views, 14 for lamps). Readback of 46,119,195 grouped corners: position <= 0.00018 units, collision <= 0.00006 units, UV identical, normal <= 0.0093, tangent <= 0.060 on 10 apex corners of Pinnacle3 (all others <= 0.04), sockets 3e-14. Review gate pack.py --check: 20 s, 1.3 GB; full stage 210 s, 1.6 GB. Other economies: 227 shapes within 512 units of more than 4 lamps, unchanged by packing (most 13); up to 42 texture pairs in one cell; densest LOD4 block 536,332 distant triangles against Skyrim's 9,327 90th percentile; 224 near kinds over 8,000 triangles hold 89% of placed near triangles. New-site Saffron Hook with kit defaults: 146 -> 112 references, 725 -> 591 near shapes, readback position <= 0.00006 units.",
+        "comparison": "Packed against modular export of the same atlas at every registered camera and corner by corner in the decoded NIFs; policies compared with each other (800/10 old caps up to 2000/10 wide caps). Clay renders of the modular and packed atlas at Street and StreetTenement25 (NEAR 45 m): 99.4% and 98.4% of pixels identical, blurred max difference 6/255 and 3/255; the residue sits where the renderer's NEAR cut switches a merged group's detail level, not in the export. Earlier trial on an older survey (docs/performance.md history) saved more shapes at 800 because the old caps then excluded little; on today's heavy stock the old caps excluded most walls and roofs. Reference for 'the Skyrim way': downstream research at 2ad3c04e (skyrim-tooling.md 70, 168-169, 203; interiors.md 49-56; buildings.md 108, 232, 275-277; design/lod.md 29-36).",
+        "remaining": "Run on the integrated build after all lanes merge: city.py review (pack gate), then pack.py --check --record into cities/gideon/pack.json, then city.py transfer. Not run here: the full city.py transfer (project.sh stops at headroom --strict on the base build), so project.sh registration packing and publish.py's packed branch are covered only by stub tests. Game-side: frame time, memory, shadow selection, object LOD generation, occlusion and room bounds are downstream. The LOD4 block density (57x Skyrim's 90th percentile) and 227 lamp-crowded shapes are open findings for the distant-mesh and lighting owners.",
+        "scope": "97de80adb875a48a4bbb0d473f4fe8d292f91e0a668663b69d3714b06691676b",
+        "inputs": {
+          "src/pack.py": "842966dc124859bbaf168b41f29ee953826be5909811470f04c47fa7267e8702",
+          "src/consolidate.py": "e6e058b26e37e37acf3d13e29e22dceefdd54914050d95d6219d7d52af774825",
+          "src/packcheck.py": "e410fee1edad7ea1fa805fc1b4d23ca2cbcded696160d26daa70274d14352b4d",
+          "src/export.py": "6d91bab4a0c5220346342a6c4441a221f3d720ea5e9b6e10dd701f04251aa76e",
+          "src/transfer.sh": "abd48c680f3ff12acd06fd8417c65753bfc65d28730adaa7f98ff9f60ef7d37d",
+          "plans/pack.json": "f62112c1e83e222063e0d5d6d423fe33fb14efcf8f51ae1758fa7ea0abf87b1f"
+        },
+        "evidence": {
+          "Review/Physical/L3-27/67629d537ff981b613eba300aee5b0fd42c2cb9eb76f0a7d20360fe60e33992e-pack-gideon.json": "67629d537ff981b613eba300aee5b0fd42c2cb9eb76f0a7d20360fe60e33992e",
+          "Review/Physical/L3-27/d0f654b71c46a218394bf5aec3f4c774aaef2c52332f7d369c3fd4328d882125-packcheck-gideon.json": "d0f654b71c46a218394bf5aec3f4c774aaef2c52332f7d369c3fd4328d882125",
+          "Review/Physical/L3-27/65d39aa18e935749eb9f55ab4df9963baadbdcb5baf4db2b1cbad116f76d4d56-explore2.json": "65d39aa18e935749eb9f55ab4df9963baadbdcb5baf4db2b1cbad116f76d4d56",
+          "Review/Physical/L3-27/628f6f5a6a68da0728ede49bf90b9709bdb495254277166fdeee88ccb86051ee-explore3.json": "628f6f5a6a68da0728ede49bf90b9709bdb495254277166fdeee88ccb86051ee",
+          "Review/Physical/L3-27/c828c4ab27f6b61de4639ef27fcd94842a950f00b5b52f973e5e50c81742c620-render-diff.json": "c828c4ab27f6b61de4639ef27fcd94842a950f00b5b52f973e5e50c81742c620",
+          "Review/Physical/L3-27/18f06641db45b108125e1b7bccbf09959f43845c909011e3c2d9ee0a275b3ea0-pack-newsite-hook.json": "18f06641db45b108125e1b7bccbf09959f43845c909011e3c2d9ee0a275b3ea0",
+          "Review/Physical/L3-27/66c98ba9be39d775939cece4084bc95f390b8937149c164fd90fb3ff21639b1d-L3-27-policy-trials.jpg": "66c98ba9be39d775939cece4084bc95f390b8937149c164fd90fb3ff21639b1d",
+          "Review/Physical/L3-27/61516930c8ea221019a10cc8479bf059f3725533885dbe7f89a201b1d560c8e0-L3-27-camera-deltas.jpg": "61516930c8ea221019a10cc8479bf059f3725533885dbe7f89a201b1d560c8e0",
+          "Review/Physical/L3-27/f1c7e18a0ea3264c38171ef001f222821b3b698112d17e3c8907202b4c7703b1-L3-27-Street-modular-packed-diffx8.jpg": "f1c7e18a0ea3264c38171ef001f222821b3b698112d17e3c8907202b4c7703b1",
+          "Review/Physical/L3-27/530f0bfd0432fb0ab1cbcc53a4abc50cdac83887b685e824ea301fde5c575fa0-L3-27-StreetTenement25-modular-packed-diffx8.jpg": "530f0bfd0432fb0ab1cbcc53a4abc50cdac83887b685e824ea301fde5c575fa0",
+          "Review/Physical/L3-27/65bd101ac4cedbe65a607c1444c18af17e7b12446da1e6187c65ab15748be446-L3-27-Street-packed-clay.jpg": "65bd101ac4cedbe65a607c1444c18af17e7b12446da1e6187c65ab15748be446"
+        }
+      },
+      "reviewReceipt": "359a765f8c6a520fb8619e8d2b4b0793d2f9b61f241553e361c5b3583766dc0a"
     }
   ]
 }

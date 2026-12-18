@@ -339,3 +339,20 @@ def article(A,runs,*,guards=()):
     for key,x,y,z,yaw,tag,sx,sy,sz in panels:A(key,x,y,z,yaw,sx,sy,sz)
     for x,y,a,name,z,values in pending:A.child([x,y,z,a*180/pi],name)(*values)
     return report
+
+def seat(lib,at,scene,specs,homes,reserve,towers,porch):
+    """Install occupied runs after every other house. Reserve each floor and a
+    porch strip of the given depth on the court level, clear of the towers.
+    Return the closed end rooms and the survey record."""
+    built,fits,rooms,report=install(lib,at,scene,specs,[list(g.exterior.coords)[:-1] for g in towers])
+    if {h['name'] for h in built}&{h['name'] for h in homes}:raise ValueError('Duplicate household')
+    closed=[];keep=unary_union(list(towers))
+    for fit in fits:
+        x,y,z,a=fit['frame'];w=fit['width']
+        reserve(Polygon(fit['footprint']),z-.15)
+        # Stoop, gallery posts and a clear turn stand on the court level.
+        strip=Polygon([(x+u,y+v) for u,v in (around(s*w/2,t,a) for s,t in ((-1,-porch),(1,-porch),(1,0),(-1,0)))])
+        reserve(strip.difference(keep),z-.15)
+        closed.extend(Polygon(r['outline']) for r in fit.get('returns',[]))
+    homes.extend(built)
+    return closed,dict(fits=fits,report=report,rooms=[r.room() for r in rooms])

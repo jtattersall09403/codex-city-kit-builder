@@ -196,6 +196,29 @@ def flanks(A):
   for s in [-1,1]:
    A('StairWing' if s==1 else 'StairWingLeft',2.541*s,1.2+2.4*i,.759+1.2*i,pi/2)
 
+def forework(A,run,rise,west,east,*,offset=2.95,jamb=.98,reach=1.75,thin=.8):
+ """A walled gate stair. Origin at the foot of the flight on the lower
+ grade, +Y up to the gate centreline, the bailey `rise` above.
+
+ Both flank walls leave the outer jamb faces and stand on the same scarp as
+ the podium, so the flight climbs in a cleft of the first build. Name the
+ surviving curtain traces from the gate outwards. A lean-to may back onto
+ either outer face along the whole run and `reach` beyond the foot.
+ The west traces read from the gate, the east traces towards it.
+ """
+ if not np.isfinite([run,rise,offset,jamb,reach,thin]).all() or not 3.2<=rise<=5.5 or run<2*rise or reach<0 or not .72<=thin<=1:
+  raise ValueError('forework rise, run or reach')
+ if offset-.774*thin<2.0055 or offset-.575>2.511:
+  raise ValueError('flank walls bear on the stair cheeks')
+ for s,names in ((-1,west),(1,east)):
+  if not names:raise ValueError('a forework has two flank walls')
+  L=(run-jamb+reach)/len(names)
+  if not 4.8<=L<=7.2:raise ValueError('flank bays stay within a quarter of the 6.4 m grid')
+  for i,k in enumerate(names):
+   y=run-jamb-(i+.5)*L
+   A(k,s*offset,y,rise,s*pi/2,L/6.4,thin)
+   A('Scarp',s*offset,y,rise,s*pi/2,L/6.4)
+
 def gate(A,left=1,right=2,standing=-1,buttresses=True,debris=True,armorial=None):
  """Freestanding ruined gate on grade, centred on the road facing -Y.
 

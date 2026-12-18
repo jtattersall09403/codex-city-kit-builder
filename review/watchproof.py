@@ -1,4 +1,4 @@
-"""South Watch sight, occupied route and landscape evidence, after roomset.
+"""Sight, occupied route and landscape proof for each shell that records a quiet and a direct route, after roomset.
 
 python src/watchproof.py atlas/rooms --terrain atlas --out Review/WatchProof.json
 
@@ -111,18 +111,38 @@ def cover(atlas, city, mode, land, base):
     return records
 
 
-def run(root, terrain):
-    folder = root / 'WatchCellar'
+def proofs(root):
+    """Shells whose own record gives a quiet and a direct route, one sentry and one chest."""
+    found = []
+    for file in sorted(root.glob('*/room.json')):
+        room = read(file)
+        roles = [s.get('role') for s in room.get('reserves',[])]
+        if {'stealth','direct'} <= set(room.get('routes',{})) and 'sentry marker' in roles:
+            found.append(file.parent.name)
+    return found
+
+
+def run(root, terrain, shells=None):
+    """One report for a single proof room, as at Gideon. Several are keyed by shell. None is no failure."""
+    shells = shells or proofs(root)
+    rows = {shell:prove(root,terrain,shell) for shell in shells}
+    if len(rows)==1:
+        return next(iter(rows.values()))
+    return dict(ok=all(r['ok'] for r in rows.values()), rooms=rows)
+
+
+def prove(root, terrain, shell):
+    folder = root / shell
     atlas = folder / 'atlas'
     room = read(folder/'room.json')
     city = read(atlas/'city.json')
     sha = digest([atlas/file for file in ('city.json','city0.bin','city1.bin')])
-    if sha != room['revision'] or room['slot'] != 'Watch/trap.1':
-        raise ValueError('WatchCellar atlas or link is stale')
+    if sha != room['revision']:
+        raise ValueError(shell+' atlas or link is stale')
     result = dict(revision=sha, ok=True, slot=room['slot'])
     if terrain:
         outer = read(terrain/'city.json')
-        doors = [row for row in outer['layout'] if row[0]=='Hatch' and row[5]=='Watch']
+        doors = [row for row in outer['layout'] if row[0]==room['door'] and row[5]==room['exterior']]
         if len(doors)!=1 or doors[0][4] != room['transform'][3]:
             raise ValueError('unexpected hatch layout or rotation')
         base = np.subtract(doors[0][1:4],room['transform'][:3])
@@ -141,13 +161,13 @@ def run(root, terrain):
             targets = {'arrival':room['arrival'][:3], **{k:v for k,v in room['checks'].items()
                        if k not in ('sentry marker','cache')}}
             full = np.concatenate([tri,blockers(atlas,room)])
-            r['occupied'] = validate(full,driver,4,targets,room['routes'],'WatchCellar')
+            r['occupied'] = validate(full,driver,4,targets,room['routes'],shell)
             # Each lane must finish alone. Both stopped is the control and must fail.
             goal = {'arrival':targets['arrival'], 'lock access':targets['lock access']}
             stops = {k:barrier(atlas,room,k) for k in ('nave','walk')}
             r['alone'] = {}
             for name,parts in (('walk only',['nave']),('nave only',['walk']),('neither',['nave','walk'])):
-                way = validate(np.concatenate([full,*[stops[k] for k in parts]]),driver,4,goal,{},'WatchCellar')
+                way = validate(np.concatenate([full,*[stops[k] for k in parts]]),driver,4,goal,{},shell)
                 got = way.get('routes',{}).get('lock access',{})
                 r['alone'][name] = dict(reached=bool(got.get('reached')),length=got.get('length'))
             r['reveal'] = reveal(model,room)
@@ -166,8 +186,9 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('root',type=Path)
     p.add_argument('--terrain',type=Path)
+    p.add_argument('--shell',nargs='+',help='proof rooms, by default every shell that records both routes')
     p.add_argument('--out',type=Path,required=True)
     args = p.parse_args()
-    result = run(args.root,args.terrain)
+    result = run(args.root,args.terrain,args.shell)
     save(args.out,result)
     raise SystemExit(0 if result['ok'] else 1)

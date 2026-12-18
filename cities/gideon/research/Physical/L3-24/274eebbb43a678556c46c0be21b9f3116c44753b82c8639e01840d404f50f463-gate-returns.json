@@ -1,0 +1,267 @@
+{
+ "Quay": {
+  "pose": [
+   -80.0,
+   -27.0,
+   2.6,
+   -1.5707963267948966
+  ],
+  "bands": {
+   "insideCurtain": {
+    "visibleM2": 0.0,
+    "obliqueM2": 0.0,
+    "zRange": null,
+    "world": null
+   },
+   "inner": {
+    "visibleM2": 18.62,
+    "obliqueM2": 20.05,
+    "zRange": [
+     0.0,
+     1.686
+    ],
+    "uRange": [
+     7.33,
+     15.98
+    ]
+   },
+   "throat": {
+    "visibleM2": 38.44,
+    "obliqueM2": 44.97,
+    "zRange": [
+     -3.727,
+     2.375
+    ],
+    "uRange": [
+     -15.97,
+     15.98
+    ]
+   },
+   "outer": {
+    "visibleM2": 36.83,
+    "obliqueM2": 38.56,
+    "zRange": [
+     -3.273,
+     0.781
+    ],
+    "uRange": [
+     -15.97,
+     15.98
+    ]
+   }
+  },
+  "cells": []
+ },
+ "South": {
+  "pose": [
+   -3.0,
+   -65.0,
+   2.6,
+   0.075
+  ],
+  "bands": {
+   "insideCurtain": {
+    "visibleM2": 0.0,
+    "obliqueM2": 0.0,
+    "zRange": null,
+    "world": null
+   },
+   "inner": {
+    "visibleM2": 5.79,
+    "obliqueM2": 5.69,
+    "zRange": [
+     2.739,
+     3.878
+    ],
+    "uRange": [
+     -16.0,
+     -10.32
+    ]
+   },
+   "throat": {
+    "visibleM2": 70.23,
+    "obliqueM2": 80.07,
+    "zRange": [
+     0.0,
+     3.952
+    ],
+    "uRange": [
+     -16.0,
+     16.0
+    ]
+   },
+   "outer": {
+    "visibleM2": 43.7,
+    "obliqueM2": 43.7,
+    "zRange": [
+     0.0,
+     1.992
+    ],
+    "uRange": [
+     -16.0,
+     16.0
+    ]
+   }
+  },
+  "cells": []
+ },
+ "East": {
+  "pose": [
+   55.0,
+   -38.0,
+   2.6,
+   1.179
+  ],
+  "bands": {
+   "insideCurtain": {
+    "visibleM2": 0.0,
+    "obliqueM2": 0.0,
+    "zRange": null,
+    "world": null
+   },
+   "inner": {
+    "visibleM2": 17.0,
+    "obliqueM2": 16.94,
+    "zRange": [
+     2.449,
+     3.58
+    ],
+    "uRange": [
+     -16.0,
+     -8.29
+    ]
+   },
+   "throat": {
+    "visibleM2": 38.97,
+    "obliqueM2": 43.45,
+    "zRange": [
+     2.673,
+     3.611
+    ],
+    "uRange": [
+     -16.0,
+     -3.83
+    ]
+   },
+   "outer": {
+    "visibleM2": 35.65,
+    "obliqueM2": 35.65,
+    "zRange": [
+     2.604,
+     3.283
+    ],
+    "uRange": [
+     -16.0,
+     8.21
+    ]
+   }
+  },
+  "cells": []
+ },
+ "North": {
+  "pose": [
+   48.0,
+   46.0,
+   2.6,
+   2.351592653589793
+  ],
+  "bands": {
+   "insideCurtain": {
+    "visibleM2": 0.0,
+    "obliqueM2": 0.0,
+    "zRange": null,
+    "world": null
+   },
+   "inner": {
+    "visibleM2": 14.1,
+    "obliqueM2": 15.2,
+    "zRange": [
+     1.605,
+     2.595
+    ],
+    "uRange": [
+     8.13,
+     16.0
+    ]
+   },
+   "throat": {
+    "visibleM2": 77.13,
+    "obliqueM2": 79.27,
+    "zRange": [
+     0.963,
+     2.944
+    ],
+    "uRange": [
+     -16.0,
+     16.0
+    ]
+   },
+   "outer": {
+    "visibleM2": 71.25,
+    "obliqueM2": 71.51,
+    "zRange": [
+     1.234,
+     3.163
+    ],
+    "uRange": [
+     -15.99,
+     15.98
+    ]
+   }
+  },
+  "cells": []
+ },
+ "Water": {
+  "pose": [
+   -80.0,
+   10.0,
+   2.6,
+   -1.5707963267948966
+  ],
+  "bands": {
+   "insideCurtain": {
+    "visibleM2": 0.0,
+    "obliqueM2": 0.0,
+    "zRange": null,
+    "world": null
+   },
+   "inner": {
+    "visibleM2": 9.0,
+    "obliqueM2": 9.02,
+    "zRange": [
+     0.0,
+     2.241
+    ],
+    "uRange": [
+     -15.97,
+     -8.32
+    ]
+   },
+   "throat": {
+    "visibleM2": 47.28,
+    "obliqueM2": 54.47,
+    "zRange": [
+     -2.767,
+     2.403
+    ],
+    "uRange": [
+     -15.97,
+     15.97
+    ]
+   },
+   "outer": {
+    "visibleM2": 77.32,
+    "obliqueM2": 79.17,
+    "zRange": [
+     -2.704,
+     0.782
+    ],
+    "uRange": [
+     -15.97,
+     15.97
+    ]
+   }
+  },
+  "cells": []
+ }
+}

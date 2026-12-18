@@ -6,7 +6,7 @@ from fabric import *
 from functools import partial
 from fittings import lantern,hoop
 from estuary import binding
-from boats import breadth,rise_fraction
+from boats import skin
 
 def rooms():
  return site_plan('holds.json')
@@ -273,10 +273,10 @@ def cargo(f,spec):
  start,end=-.578*L,.686*L
  left,right=xh-1.051,xh+1.051
  assert start+.72<mast<left-.5 and right<end-.43 and deck+draft-h>.198 and 2.089<=h<3.6
- def width(x,z):
-  u=rise_fraction(z-h+deck,draft,deck)
-  t=x/(L*(.861+.139*min(1,u)))
-  return W*breadth(t)*(.28+.72*max(0,sin(min(1,u*1.23)*pi/2))**.72)-(.063 if salt else .124)
+ # Inner face of the ceiling planks. The 63 mm plank stands 61 mm inside the flat
+ # strakes of the built hull, 31 mm in the narrow lighter, never on the smooth section.
+ built=skin(2*L,2*W,draft,deck)
+ def width(x,z):return built(x,z-h+deck)-(.094 if salt else .124)
  assert width(xh,H)>abs(yh)+.908
  f.socket('exit',xh,yh,h,a)
  f.socket('arrival',*spec['arrival'])
@@ -286,7 +286,10 @@ def cargo(f,spec):
   n=max(1,round((q-p)/pitch)) if p!=left else 1
   xs.extend(np.linspace(p,q,n+1)[:-1])
  xs.append(end)
- heights=[-.073,.086,.256,.477,.714,1.018,1.331,1.591,1.831,H+.035]
+ heights=[0,.086,.256,.477,.714,1.018,1.331,1.591,1.831,H+.035]
+ # The built section turns in at the course line nearest the waterline. Put a seam there so no plank or frame bridges the turn.
+ turn=min(np.linspace(-draft,deck,11),key=abs)+h-deck
+ k=min(range(2,9),key=lambda i:abs(heights[i]-turn));heights[k]=turn
  for k,(p,q) in enumerate(zip(xs,xs[1:])):
   aperture=p==left
   for s in (-1,1):
@@ -321,7 +324,10 @@ def cargo(f,spec):
      low=a+(b-a)*u/n;high=a+(b-a)*(u+1)/n
      top=z+.056 if z else .001
      bottom=z if z else -.082
-     return [(low,bottom+.006),(low+.006,bottom),(high-.005,bottom),(high,bottom+.005),(high,top-.009),(high-.007,top),(low+.004,top),(low,top-.006)]
+     # The underside narrows with the turn of the bilge below the walking face.
+     under=width(x,bottom)+.033
+     return [(max(-under,min(under,y)) if v<top-.02 else y,v) for y,v in
+             [(low,bottom+.006),(low+.006,bottom),(high-.005,bottom),(high,bottom+.005),(high,top-.009),(high-.007,top),(low+.004,top),(low,top-.006)]]
     loft_x(f,'oak' if (i+k)%4 else 'drift',p,q,bed)
     # Leave the inboard and outboard hatch edges free of seam stock.
     if i and not (hole and i==count//2):
@@ -347,7 +353,8 @@ def cargo(f,spec):
   if aperture:continue
   # Fixed eyes at tie-down points, clear of the central bilge covers.
   for s in (-1,1):
-   y=s*(width(p,.347 if salt else .526)-.142)
+   # The lighter's eyes sit close on the ceiling. Both walks beside its mast stay 0.98 m clear.
+   y=s*(width(p,.347 if salt else .526)-(.081 if salt else .142))
    B('iron',p,y,.355 if salt else .54,.102,.122,.127,.009)
    hoop(f,p,y-.053*s,.256 if salt else .441,.083,.022)
    f.socket('tie',p,y,.291 if salt else .468)
@@ -365,20 +372,27 @@ def cargo(f,spec):
  for x in xs:
   w=width(x,H)
   B('oak',x,0,H-.053,.135,2*w+.029,.127,.012,True)
+  # The frame is sided 129 mm. Toward the ends the hull narrows across it, so fit its narrower face.
+  def fw(t):return min(width(x+d,t) for d in (-.0645,0,.0645))
   for s in (-1,1):
    for j,(z,v) in enumerate(zip(heights,heights[1:])):
-    def p(t):return x,s*(width(x,t)-.007),t
-    f.beam('oak',p(z),p(v),.129,.144,.01)
+    def p(t):return x,s*(fw(t)-.007),t
+    if j>1:f.beam('oak',p(z),p(v),.129,.144,.01)
+    elif not j:
+     # The foot is cut level on the floor. A square end would dip through the turn of the bilge.
+     f.loft('oak',[[(x+a*.0645,s*(fw(t)-.007+b*.072),t) for a,b in ((-1,-1),(1,-1),(1,1),(-1,1))][::s] for t in (0,*heights[1:3])],(f.r.random(),f.r.random()))
     if j in (2,4,6):
      y=p(z)[1]
      f.beam('iron',(x,y,z),(x,y-s*.144,z),.057,rounds=7)
    f.beam('drift',(x,s*(w-.071),H-(.314 if salt else .513)),(x,s*(w-(.314 if salt else .502)),H-.053),.147,.125,.011)
    if salt:
-    B('cedar',x,s*(w-.142),1.54,.101,.115,.512,.009)
+    # The post hangs plumb, so its foot sets how far out it may stand.
+    B('cedar',x,s*(min(w-.142,width(x,1.284)-.058)),1.54,.101,.115,.512,.009)
  for x,t in [(start,-1),(end,1)]:
   f.hit(x,0,H/2,.149,2*width(x,H),H)
   for z,v in zip(heights,heights[1:]):
-   w,u=width(x,z)+.038,width(x,v)+.038
+   # The hull narrows across the plank. Cut both edges to the narrower face.
+   w,u=[min(width(x+d,q) for d in (-.048,.048))+.038 for q in (z,v)]
    # Sweep along the breadth of the cross-planks. The end cuts follow the flared hull.
    rings=[[(x-.048,s*w,z),(x-.048,s*u,v),(x+.048,s*u,v),(x+.048,s*w,z)] for s in (-1,1)]
    f.loft('cedar' if salt else 'drift',rings,(f.r.random(),f.r.random()))
