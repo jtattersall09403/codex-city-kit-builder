@@ -126,6 +126,7 @@ def build(lib,put):
    reserve(rect(x,y,6.14,6.14,a))
   offsets.append([point(x,y,a,-pad,0),point(x,y,a,pad,0)])
  # A panel end at a joint named in curtain.json "trim" takes the inner-trimmed pilaster base.
+ from fabric import site_plan
  joints=[tuple(t['joint']) for t in site_plan('curtain.json').get('trim',())]
  def trimmed(x,y,a,scale):
   ends=[s for s in (-1,1) if any(math.dist((x+s*3.2*scale*cos(a),y+s*3.2*scale*sin(a)),j)<.3 for j in joints)]
