@@ -1,0 +1,79 @@
+{
+ "inputSHA256": "06d5717b87ea84cbcfb0887ebc375e8d7df2798113740fb859e7a2d8373005ba",
+ "comparison": "All seven unscaled mesh, scaled geometry and owner digests exactly match the supplied scan before any patch.",
+ "scope": "Isolated packed game meshes at actual scale. No water material, surrounding ships, game renderer, attachments or weather. The ray sample checks geometry visibility and provides no production review credit.",
+ "room": "For each family, 28 face probes per surviving triangle, actual check positions plus arrival at 1.60 m eye offset, synthetic grid of 12 by 11 at 1.20, 1.60 and 1.77 m including positions near furniture. Contact rays start 0.02 mm along the normal. A reverse exit is evidence of possible burial rather than a solid-volume proof.",
+ "deck": "Each side tested with 91 locations near and inside each triangle and 256 directions across a hemisphere. Confirmed from 30 m by exact first hit on the nominated triangle. Witness shots stop just beyond the hull bounding box at least 0.55 m from the surface. Camera categories overlap. Best fields are sample witnesses chosen by angular score and pixel coverage and are not exhaustive maxima. The near-water category begins at 0 m, deckHeight is 1.50 m above water. Culling simulates up to 40 successive rear hits with 0.02 mm steps.",
+ "rows": [
+  {
+   "index": 82,
+   "family": "ce7cfd856170f8902481332d",
+   "method": "deck underside",
+   "piece": "Coaster",
+   "lod": 1,
+   "path": "ce7cfd856170f8902481332d.json",
+   "disposition": "Reverse exposure from outside. Use the paired oak sheet trial.",
+   "note": "All 4 orbit hits are from underwater cameras. The independent reverse hemisphere confirms 3,336 unobstructed paths from positions above the water surface. From the recorded external camera at 0.040 m, 222 pixels first see the reverse. Ignoring those and any later reverse faces, 196 pixels have no front surface on the isolated asset. The paired trial includes an opposite front for each backing triangle. From 1.523 m, 727 pixels see a reverse surface and 1 have no later front hit."
+  },
+  {
+   "index": 613,
+   "family": "393712a9a4b28fe8767f97c8",
+   "method": "deck underside",
+   "piece": "Lighter",
+   "lod": 0,
+   "path": "393712a9a4b28fe8767f97c8.json",
+   "disposition": "Reverse exposure from outside. Use the paired oak sheet trial.",
+   "note": "All 8 orbit hits are from underwater cameras. The independent reverse hemisphere confirms 4,555 unobstructed paths from positions above the water surface. From the recorded external camera at 0.339 m, 667 pixels first see the reverse. Ignoring those and any later reverse faces, 0 pixels have no front surface on the isolated asset. The paired trial includes an opposite front for each backing triangle."
+  },
+  {
+   "index": 614,
+   "family": "28475badbdbd52d59326a025",
+   "method": "deck underside",
+   "piece": "Lighter",
+   "lod": 1,
+   "path": "28475badbdbd52d59326a025.json",
+   "disposition": "Reverse exposure from outside. Use the paired oak sheet trial.",
+   "note": "All 3 orbit hits are from underwater cameras. The independent reverse hemisphere confirms 4,031 unobstructed paths from positions above the water surface. From the recorded external camera at 0.054 m, 918 pixels first see the reverse. Ignoring those and any later reverse faces, 787 pixels have no front surface on the isolated asset. The paired trial includes an opposite front for each backing triangle."
+  },
+  {
+   "index": 1709,
+   "family": "c98fb56b491b92381804c73a",
+   "method": "loft",
+   "piece": "Outshut1",
+   "lod": 0,
+   "path": "c98fb56b491b92381804c73a.json",
+   "disposition": "Captive after packing. No external fix indicated.",
+   "note": "Right rear return of the under-eave post lashing. No first hits from four authored cameras or 247,632 directed samples across 6 authored stations and 396 standing or crouching probes. All 616 surface-normal probes encounter geometry. 495 meet a reverse-facing surface first, consistent with embedded contact. The full loft closes the first and last rings before culling."
+  },
+  {
+   "index": 1711,
+   "family": "1a90290010fa18bdc1364d41",
+   "method": "loft",
+   "piece": "Outshut2",
+   "lod": 0,
+   "path": "1a90290010fa18bdc1364d41.json",
+   "disposition": "Captive after packing. No external fix indicated.",
+   "note": "Left wall upright weft tie at 2.018 m. No first hits from four authored cameras or 134,736 directed samples across 5 authored stations and 396 standing or crouching probes. All 336 surface-normal probes encounter geometry. 306 meet a reverse-facing surface first, consistent with embedded contact. The full loft closes the first and last rings before culling."
+  },
+  {
+   "index": 1711,
+   "family": "4dfd76262db68276f6099f63",
+   "method": "loft",
+   "piece": "Outshut2",
+   "lod": 0,
+   "path": "4dfd76262db68276f6099f63.json",
+   "disposition": "Captive after packing. No external fix indicated.",
+   "note": "Right rear return of the under-eave post lashing. No first hits from four authored cameras or 325,612 directed samples across 5 authored stations and 396 standing or crouching probes. All 812 surface-normal probes encounter geometry. 627 meet a reverse-facing surface first, consistent with embedded contact. The full loft closes the first and last rings before culling."
+  },
+  {
+   "index": 1713,
+   "family": "14298e7b49281f54166d6e0f",
+   "method": "loft",
+   "piece": "Outshut3",
+   "lod": 0,
+   "path": "14298e7b49281f54166d6e0f.json",
+   "disposition": "Captive after packing. No external fix indicated.",
+   "note": "Right rear return of the under-eave post lashing. No first hits from four authored cameras or 224,000 directed samples across 4 authored stations and 396 standing or crouching probes. All 560 surface-normal probes encounter geometry. 450 meet a reverse-facing surface first, consistent with embedded contact. The full loft closes the first and last rings before culling."
+  }
+ ]
+}

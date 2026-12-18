@@ -212,6 +212,45 @@ class TestSurfaceBake(unittest.TestCase):
             bake.ensure('leafcards')
         self.assertEqual(self.calls,['leafcards.dds'])
 
+    def test_cutout_rejects_moved_texels_before_commit(self):
+        bake.ensure('leafcards')
+        receipt=bake.CACHE/'leafcards.json'
+        published=[receipt,self.dds.out/'leafcards.dds',self.dds.out/'leafcards_n.dds']
+        before=[p.read_bytes() for p in published]
+        # Swap a foreground and a background texel. The fixture encoder
+        # still emits 32 accepted texels in the original positions.
+        path=Path('materials/leafcards_a.png')
+        with Image.open(path) as im:
+            alpha=im.copy()
+        alpha.putpixel((1,0),128)
+        alpha.putpixel((1,4),127)
+        alpha.save(path)
+        for audit in (False,True):
+            with self.assertRaisesRegex(ValueError,'cutout differs at 2 base texels'):
+                bake.ensure('leafcards',audit=audit)
+            self.assertEqual(before,[p.read_bytes() for p in published])
+
+    def test_old_cutout_receipt_requires_diffuse_recheck(self):
+        bake.ensure('leafcards')
+        receipt=bake.CACHE/'leafcards.json'
+        for field,value in [('changedAlphaTestTexels',1),('changedAlphaTestTexels',None),
+                            ('alphaThreshold',127)]:
+            with self.subTest(field=field,value=value):
+                item=bake._cached(receipt)
+                diffuse=item['maps']['leafcards.dds']
+                if value is None:
+                    del diffuse[field]
+                else:
+                    diffuse[field]=value
+                bake._store(receipt,item)
+                self.calls.clear()
+                with self.assertRaisesRegex(ValueError,'leafcards.dds cutout differs'):
+                    self.transfer('leafcards')
+                self.assertFalse(self.calls)
+                bake.ensure('leafcards')
+                self.assertEqual(self.calls,['leafcards.dds'])
+                self.assertEqual(self.transfer('leafcards'),{'verified':1,'dds':2})
+
     def test_cache_corruption_and_unknown_inputs(self):
         result=bake.ensure('oak')
         path=bake.CACHE/'oak.json'

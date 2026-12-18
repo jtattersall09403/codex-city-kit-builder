@@ -1,0 +1,70 @@
+[
+ {
+  "key": "Coaster",
+  "lod": 0,
+  "before": {
+   "tri": 44054,
+   "mesh": "f531d8fd0256f51a4d9955e2cdee8ef80393b8c48d2dfb435070041f87ed1635"
+  },
+  "after": {
+   "tri": 43726,
+   "mesh": "6f5cb5a049ed16bd86facc10330238b1b4b9fe89ea7423a3c5156d44a882354b"
+  },
+  "sameTriangles": 37366,
+  "trim": [
+   6688,
+   6360
+  ],
+  "trimVertices": 3186,
+  "directed": 19080,
+  "unpaired": 0,
+  "removed": 328
+ },
+ {
+  "key": "Coaster",
+  "lod": 1,
+  "before": {
+   "tri": 2820,
+   "mesh": "81445221f7a94715b8a07d43845b07b770c81586ce12df181c018971092b6529"
+  },
+  "after": {
+   "tri": 2820,
+   "mesh": "81445221f7a94715b8a07d43845b07b770c81586ce12df181c018971092b6529"
+  },
+  "sameTriangles": 2820
+ },
+ {
+  "key": "Lighter",
+  "lod": 0,
+  "before": {
+   "tri": 43896,
+   "mesh": "458c0b64db999399c66aeb38b546328d4d5f559f1ea452bb0200e1dc319eb535"
+  },
+  "after": {
+   "tri": 43672,
+   "mesh": "256cdf6548dbbda46444d7148d8dfe710ef3cc40685be047544648f590c8b849"
+  },
+  "sameTriangles": 37389,
+  "trim": [
+   6507,
+   6283
+  ],
+  "trimVertices": 3185,
+  "directed": 18849,
+  "unpaired": 89,
+  "removed": 224
+ },
+ {
+  "key": "Lighter",
+  "lod": 1,
+  "before": {
+   "tri": 2820,
+   "mesh": "6e42adde9cec4e37ac871b96bf96b26e465dc89d946233798b85cf20524cc983"
+  },
+  "after": {
+   "tri": 2820,
+   "mesh": "6e42adde9cec4e37ac871b96bf96b26e465dc89d946233798b85cf20524cc983"
+  },
+  "sameTriangles": 2820
+ }
+]

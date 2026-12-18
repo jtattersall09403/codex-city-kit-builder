@@ -1,5 +1,8 @@
 """The oak backing must close the view through each hull after backface culling."""
+from collections import Counter
 import json
+import os
+from unittest.mock import patch
 from pathlib import Path
 import sys
 import unittest
@@ -39,6 +42,42 @@ def front_hits(triangles, eye, direction):
 
 
 class DeckClosure(unittest.TestCase):
+    def test_lap_end_welds(self):
+        lib = {}
+        register_parts(lib)
+        path = ROOT / 'kits/materials/scales.json'
+        scales = json.loads((path if path.exists() else Path('materials/index.json')).read_text())
+        for key, length in (('Coaster', 17.6), ('Lighter', 12.89)):
+            for lod in (0, 1):
+                with self.subTest(key=key, lod=lod):
+                    f = Fabric(key, lod, profile='game')
+                    lib[key](f)
+                    # Include cuts hidden inside the separate stem timbers
+                    # in this weld check. Test ordinary culling below.
+                    ends = [p for p, _, _ in f.faces['drift'] if len(p)==4
+                            and abs(p[:, 0].mean()) > .4*length and p[0, 1] < 0 < p[1, 1]
+                            and .135 < np.ptp(p[:, 2]) < 1.6 and np.ptp(p[:, 0]) > .015]
+                    with patch.dict(os.environ, KEEP_BURIED='1'):
+                        mesh = f.pack(scales)
+                    stock = np.concatenate([mesh[m][:, :3] for m in ('drift', 'oak')])
+                    _, codes = np.unique(stock, axis=0, return_inverse=True)
+                    codes = codes.reshape(-1, 3)
+                    edges = Counter(zip(codes.ravel(), np.roll(codes, -1, axis=1).ravel()))
+                    triangles = mesh['drift'][:, :3].reshape(-1, 3, 3)
+                    for end in (-1, 1):
+                        faces = [p for p in ends if p[0, 0]*end > 0]
+                        self.assertEqual(len(faces), 4 if lod else 10)
+                        for p in faces:
+                            for side in (-1, 1):
+                                lo, hi = sorted(p[p[:, 1]*side > 0], key=lambda v:v[2])
+                                cut = np.array([lo, hi + [0, .028*side, 0], hi])[::end*side]
+                                # Locate the cut in its placed winding after relief.
+                                error = np.linalg.norm(triangles - cut, axis=2).max(axis=1)
+                                self.assertLess(error.min(), .012)
+                                tri = codes[error.argmin()]
+                                for a, b in zip(tri, np.roll(tri, -1)):
+                                    self.assertEqual((edges[a, b], edges[b, a]), (1, 1))
+
     def test_pairs_and_stern_sightlines(self):
         lib = {}
         register_parts(lib)
@@ -68,11 +107,19 @@ class DeckClosure(unittest.TestCase):
                     self.assertEqual(keys(sheet[up]), keys(sheet[~up]))
                     eye, near, far = WITNESSES[key]
                     ray = far if lod else near
-                    # Removing only the downward face reopens a genuine
-                    # sightline to the sky through the entire packed hull.
+                    # Each original sky leak now meets a fitted return
+                    # before reaching the secondary oak backing.
                     rest = np.vstack([v[:, :3] for m, v in mesh.items() if m != 'oak'] +
-                                     [oak[~mask, :, :3].reshape(-1, 3)])
-                    self.assertFalse(front_hits(rest.reshape(-1, 3, 3), eye, ray).any())
+                                     [oak[~mask, :, :3].reshape(-1, 3)]).reshape(-1, 3, 3)
+                    first = rest[front_hits(rest, eye, ray)]
+                    self.assertEqual(len(first), 1)
+                    self.assertGreater(first[0, :, 0].min(), .4*length)
+                    # With equal course counts the broad end panel itself
+                    # can also be the blocker at the distant switch.
+                    differences = np.abs(first[0] - np.roll(first[0], 1, axis=0))
+                    lip = (np.linalg.norm(differences - [0, .028, 0], axis=1) < .004).any()
+                    panel = first[0, :, 1].min() < 0 < first[0, :, 1].max()
+                    self.assertTrue(lip or panel)
                     self.assertFalse(front_hits(p[up], eye, ray).any())
                     self.assertEqual(front_hits(p[~up], eye, ray).sum(), 1)
 

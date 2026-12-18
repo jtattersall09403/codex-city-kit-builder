@@ -1,0 +1,44 @@
+[
+ {
+  "key": "Coaster",
+  "lod": 0,
+  "before": {
+   "tri": 45530,
+   "mesh": "f876d54c68d94aecdf1ee6459462f26f8cde57a5c2d3a5e5e8070fab5d9a9006"
+  },
+  "after": {
+   "tri": 45202,
+   "mesh": "a8c57ecafe9a5c1dd56af4234c85752c0bb775fa5df7c14d876da3fb20b973d6"
+  },
+  "sameTriangles": 38842,
+  "trim": [
+   6688,
+   6360
+  ],
+  "trimVertices": 3186,
+  "directed": 19080,
+  "unpaired": 0,
+  "removed": 328
+ },
+ {
+  "key": "Lighter",
+  "lod": 0,
+  "before": {
+   "tri": 45532,
+   "mesh": "9e0731c712ae68c23791d5744c2bc92b7aae0a4b97cbba53f68a2cdc171a9247"
+  },
+  "after": {
+   "tri": 45204,
+   "mesh": "bd77da8cbce754d4412ee334612ab8abfd93b13969ddd45aedf899294fe135a9"
+  },
+  "sameTriangles": 38844,
+  "trim": [
+   6688,
+   6360
+  ],
+  "trimVertices": 3186,
+  "directed": 19080,
+  "unpaired": 0,
+  "removed": 328
+ }
+]

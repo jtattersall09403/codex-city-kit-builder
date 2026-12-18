@@ -121,6 +121,15 @@ def recipe(root):
     files = [*sorted(src.glob('*.py')),*sorted(src.glob('*.cpp')),Path(__file__).resolve(),
              *sorted((root/'plans').glob('*.json')),root/'survey/plan.json',
              root/'materials/index.json']
+    # In a checkout Fabric sees only kits/core. Include the constructors,
+    # material choices, placement registries and game paths that are siblings
+    # in a prepared src. Keep generated outputs and other sites out of the key.
+    if src.name=='core' and src.parent.name=='kits':
+        checkout=src.parent.parent
+        for folder in ('kits/blackwood','kits/materials','cities/gideon',
+                       'targets/skyrim-se','targets/skyrim-argonia'):
+            for pattern in ('*.py','*.cpp'):
+                files.extend(sorted((checkout/folder).glob(pattern)))
     # Packaged review modules can live outside the Fabric source tree.
     # Do not reuse a report across changes to the attribution definitions.
     for module in (stock_trace,stock_surfaces):

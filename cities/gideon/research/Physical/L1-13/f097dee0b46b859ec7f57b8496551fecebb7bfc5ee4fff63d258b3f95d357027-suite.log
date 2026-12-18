@@ -1,0 +1,10 @@
+test_binding (test_wale.HullSeats.test_binding) ... ok
+test_hull (test_wale.HullSeats.test_hull) ... ok
+test_panel_diagonal (test_wale.HullSeats.test_panel_diagonal) ... ok
+test_lap_end_welds (test_boat_deck_closure.DeckClosure.test_lap_end_welds) ... ok
+test_pairs_and_stern_sightlines (test_boat_deck_closure.DeckClosure.test_pairs_and_stern_sightlines) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 17.166s
+
+OK

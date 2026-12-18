@@ -1,0 +1,364 @@
+{
+ "game": "scan158 near",
+ "receiverCount": 5,
+ "method": "Exact observed reverse ray replay using packed game triangles with front culling. Terrace rows within 20 m of placed roof origin are transformed into roof-local space using actual placement, yaw and scale. Family sweep uses seven interior barycentric points and 512 reverse directions per triangle. Exact observed points use 2048 reverse directions. 20 micrometre positive origin offset. Open means no outward-facing opaque blocker to infinity. A closer eye without intervening front was separately checked for containment inside the host before burial using a 0.1 mm triangular probe and solids.cover clearance of 0.25 mm.",
+ "warnings": [
+  "Screens sight geometry only. No installed player-access, light, material, runtime or occlusion guarantee.",
+  "Containment uses shell before culling. Blocked approach uses actual post-culling triangles.",
+  "Retain contact geometry and require a rear supporting return. Retest when roof profile, placement or host changes."
+ ],
+ "focus": [
+  {
+   "piece": "LeanTo0e8ee5bf9a86",
+   "family": "d9a7f3528c6c21cfdf300e27",
+   "orbit": 5,
+   "pixel": 7373,
+   "blockedBy": {
+    "row": 2249,
+    "advanceM": 4.0879049,
+    "operator": "box",
+    "family": "e3021f28a7e51a779da816e5",
+    "materials": [
+     "oldstone"
+    ],
+    "primitive": 106
+   },
+   "enclosingWalls": [
+    2251
+   ],
+   "isolatedOpen": 904,
+   "withHostOpen": 0,
+   "samples": 2048,
+   "inside45cm": 1102,
+   "inside2m": 173
+  },
+  {
+   "piece": "LeanTo0e8ee5bf9a86",
+   "family": "d9a7f3528c6c21cfdf300e27",
+   "orbit": 11,
+   "pixel": 8888,
+   "blockedBy": {
+    "row": 2251,
+    "advanceM": 7.5174419,
+    "operator": "box",
+    "family": "41a078dd0bb655a43f84a0d8",
+    "materials": [
+     "splash"
+    ],
+    "primitive": 24
+   },
+   "enclosingWalls": [
+    2251
+   ],
+   "isolatedOpen": 757,
+   "withHostOpen": 0,
+   "samples": 2048,
+   "inside45cm": 800,
+   "inside2m": 18
+  },
+  {
+   "piece": "LeanTob6eef6accc64",
+   "family": "dae57bfe7b068aae4f40a29c",
+   "orbit": 5,
+   "pixel": 4327,
+   "blockedBy": {
+    "row": 2194,
+    "advanceM": 5.4557766,
+    "operator": "box",
+    "family": "e3021f28a7e51a779da816e5",
+    "materials": [
+     "oldstone"
+    ],
+    "primitive": 110
+   },
+   "enclosingWalls": [
+    2199
+   ],
+   "isolatedOpen": 1032,
+   "withHostOpen": 0,
+   "samples": 2048,
+   "inside45cm": 1,
+   "inside2m": 0
+  },
+  {
+   "piece": "LeanToceb8f7d6d7e7",
+   "family": "c7542343780d4778d48975d4",
+   "orbit": 11,
+   "pixel": 9195,
+   "blockedBy": {
+    "row": 2210,
+    "advanceM": 7.1796613,
+    "operator": "box",
+    "family": "41a078dd0bb655a43f84a0d8",
+    "materials": [
+     "splash"
+    ],
+    "primitive": 24
+   },
+   "enclosingWalls": [
+    2210
+   ],
+   "isolatedOpen": 818,
+   "withHostOpen": 0,
+   "samples": 2048,
+   "inside45cm": 874,
+   "inside2m": 29
+  }
+ ],
+ "expanded": {
+  "isolated": {
+   "samples": 369152,
+   "open": 25928
+  },
+  "withTerrace": {
+   "samples": 369152,
+   "open": 1
+  }
+ },
+ "grazing": {
+  "piece": "LeanTo53028be7bc86",
+  "size": [
+   641,
+   481
+  ],
+  "lensMM": 54,
+  "note": "One unblocked reverse approach across the broader sweep, aimed at another tile location. Front-culling reveals lower tiles and the fired pan. Lens access unverified.",
+  "details": [
+   {
+    "eye": [
+     2.850540098423128,
+     5.397099400536312,
+     5.688087338500856
+    ],
+    "worldEye": [
+     -18.7765457322116,
+     -19.05770592777142,
+     8.647087338500857
+    ],
+    "aim": [
+     2.408128125667572,
+     5.479106245040893,
+     5.694908175468445
+    ],
+    "dist": 0.45,
+    "front": 9182,
+    "reverse": 232,
+    "central": [
+     [
+      5284,
+      "barrel tile:fired",
+      0.45000000000000007,
+      false,
+      -0.5791015624999999
+     ],
+     [
+      8414,
+      "scribed pan course:fired",
+      0.5834562760161602,
+      true,
+      0.04152317294610496
+     ],
+     [
+      4997,
+      "barrel tile:fired",
+      0.6090948273910829,
+      true,
+      0.627850399668963
+     ],
+     [
+      28643,
+      "Terrace",
+      0.6714046395111466,
+      true,
+      0.6815293741847166
+     ],
+     [
+      5005,
+      "barrel tile:fired",
+      0.707843001791256,
+      false,
+      -0.5251796769544892
+     ],
+     [
+      3,
+      "loft:smoked",
+      0.7564725458661574,
+      true,
+      0.053348475140935665
+     ],
+     [
+      11,
+      "loft:smoked",
+      0.9131073621075286,
+      false,
+      -0.6813576755761854
+     ]
+    ],
+    "facingDepthMM": [
+     22.87,
+     163.29
+    ],
+    "nextFront": {
+     "barrel tile:fired": 12,
+     "scribed pan course:fired": 220
+    }
+   },
+   {
+    "eye": [
+     4.177776016689797,
+     5.1510788670225685,
+     5.667624827598091
+    ],
+    "worldEye": [
+     -17.78935304847209,
+     -19.97832088029975,
+     8.626624827598091
+    ],
+    "aim": [
+     2.408128125667572,
+     5.479106245040893,
+     5.694908175468445
+    ],
+    "dist": 1.8,
+    "front": 177,
+    "reverse": 7,
+    "central": [
+     [
+      5284,
+      "barrel tile:fired",
+      1.7999999999999994,
+      false,
+      -0.5791015624999999
+     ],
+     [
+      8414,
+      "scribed pan course:fired",
+      1.9334562760161809,
+      true,
+      0.04152317294610496
+     ],
+     [
+      4997,
+      "barrel tile:fired",
+      1.959094827391084,
+      true,
+      0.627850399668963
+     ],
+     [
+      28643,
+      "Terrace",
+      2.021404639511147,
+      true,
+      0.6815293741847166
+     ],
+     [
+      5005,
+      "barrel tile:fired",
+      2.0578430017912552,
+      false,
+      -0.5251796769544892
+     ],
+     [
+      3,
+      "loft:smoked",
+      2.106472545866171,
+      true,
+      0.053348475140935665
+     ],
+     [
+      11,
+      "loft:smoked",
+      2.26310736210753,
+      false,
+      -0.6813576755761854
+     ]
+    ],
+    "facingDepthMM": [
+     87.13,
+     150.58
+    ],
+    "nextFront": {
+     "scribed pan course:fired": 7
+    }
+   },
+   {
+    "eye": [
+     6.340678994605849,
+     4.750156516111283,
+     5.634278513534325
+    ],
+    "worldEye": [
+     -16.180594600896598,
+     -21.478582284419993,
+     8.593278513534326
+    ],
+    "aim": [
+     2.408128125667572,
+     5.479106245040893,
+     5.694908175468445
+    ],
+    "dist": 4.0,
+    "front": 31,
+    "reverse": 2,
+    "central": [
+     [
+      5284,
+      "barrel tile:fired",
+      4.0,
+      false,
+      -0.5791015624999999
+     ],
+     [
+      8414,
+      "scribed pan course:fired",
+      4.133456276016179,
+      true,
+      0.04152317294610496
+     ],
+     [
+      4997,
+      "barrel tile:fired",
+      4.159094827391083,
+      true,
+      0.627850399668963
+     ],
+     [
+      28643,
+      "Terrace",
+      4.221404639511148,
+      true,
+      0.6815293741847166
+     ],
+     [
+      5005,
+      "barrel tile:fired",
+      4.2578430017912545,
+      false,
+      -0.5251796769544892
+     ],
+     [
+      3,
+      "loft:smoked",
+      4.306472545866166,
+      true,
+      0.053348475140935665
+     ],
+     [
+      11,
+      "loft:smoked",
+      4.46310736210753,
+      false,
+      -0.6813576755761854
+     ]
+    ],
+    "facingDepthMM": [
+     99.9,
+     133.45
+    ],
+    "nextFront": {
+     "scribed pan course:fired": 2
+    }
+   }
+  ]
+ }
+}

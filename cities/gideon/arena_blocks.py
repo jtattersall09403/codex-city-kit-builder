@@ -29,6 +29,16 @@ def endwall(f,p,q,h,g):
    f.box('patina',x,.024,.558,.319,.276,.214,.017)
    if j:f.beam('oak',(x,-.04,top-.121),(x-(L-.178)/n*.648,-.04,top-1.137),.112,.13,.012)
   for z in (.699,2.476):f.box('oak',L*.5,-.037,z,L,.147,.137,.012)
+def joint_spline(f,ridge,eave):
+ # Loose tongue inside the 141 mm deck. A single owner at the right
+ # edge closes hairline gaps from independent weathering at a butt joint.
+ p,q=np.array(ridge,float),np.array(eave,float)
+ v=q-p
+ n=unit(np.array([-v[1],v[0],0.]))*.028
+ # Ends sit under the two lead aprons. Leave both exposed pans alone.
+ f.loft('oak',[[t+s*n+[0,0,z] for s,z in ((-1,-.159),(1,-.159),(1,-.094),(-1,-.094))]
+               for t in (p+.006*unit(v),q-.006*unit(v))])
+
 def wedge(f,xy,l,r):
  p,q,a,b=xy
  # p,q = arena chord. a,b = rear bearing at the house. High apron against arena.
@@ -40,6 +50,7 @@ def wedge(f,xy,l,r):
   f.beam('patina',(*x,z+.097),(*y,z+.097),.218,.25,.013)
  if l:endwall(f,p,a,h,g)
  if r:endwall(f,b,q,g,h)
+ if not r:joint_spline(f,(*q,h),(*b,g))
 def fill(lib,at,homes,reserve,roads,width):
  x,y,z=settlement_plan()['centre']
  plots={h['name']:h for h in homes}

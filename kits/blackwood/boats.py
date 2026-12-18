@@ -34,7 +34,7 @@ def _panel(points,side,u,v):
  else:p,q,r,w,t=d,b,a,v,1-u-v
  return (1-w-t)*p+w*q+t*r,unit(np.cross(q-p,r-p))
 
-def _wave(f,points,side):
+def _wave(f,points,side,*,start=True,stop=True):
  # One rolled bar with a continuous outer crown. The inner web bites
  # the skin along the entire wave. Return both ends into their stops.
  rings=[]
@@ -43,7 +43,11 @@ def _wave(f,points,side):
   p,_=_panel(points,side,t,(.162+.092*sin(t*tau))/.349)
   section=((-12,-14.5),(15,-14.5),(19,-10.5),(19,10.5),(15,14.5),(-12,14.5))
   rings.append([(p[0],p[1]+side*w*.001,p[2]+h*.001) for w,h in section[::side]])
- f.loft('bronze',rings)
+ # Consecutive bays use the same end ring. Cap only the exposed
+ # ends by the stem posts and the edges of the boarding break.
+ if start:f.face('bronze',rings[0][::-1])
+ if stop:f.face('bronze',rings[-1])
+ f.loft('bronze',rings,cap=False)
 
 def deck_planks(f,rail,count=18):
  """Fore-and-aft boards clipped at the sheer. Set the staggered butts
@@ -176,6 +180,8 @@ def hull(f,L=17.6,B=4.8,draft=.95,deck=1.39):
  from polish import stud
  from worked import mooring_post
  n=12 if f.lod else 24;steps=np.linspace(-1,1,n+1)
+ courses=np.linspace(-draft,deck,5 if f.lod else 11)
+ lap=.028
  def pt(t,s,z,delta=0):
   u=rise_fraction(z,draft,deck)
   if draft==LIGHTER_DRAFT and z<0 and abs(t)>.78:
@@ -196,8 +202,8 @@ def hull(f,L=17.6,B=4.8,draft=.95,deck=1.39):
    opening=s==1 and a>=-.17 and b<=.17
    backing=[pt(j,s,h,.048) for j,h in ((a,deck-.29),(a,deck+.059),(b,deck+.059),(b,deck-.29))]
    low=-draft
-   for j,z in enumerate(np.linspace(-draft,deck,5 if f.lod else 11)[1:]):
-    p,q,r,t=pt(a,s,low),pt(a,s,z,.028),pt(b,s,z,.028),pt(b,s,low)
+   for j,z in enumerate(courses[1:]):
+    p,q,r,t=pt(a,s,low),pt(a,s,z,lap),pt(b,s,z,lap),pt(b,s,low)
     uv=[(v[2]/1.93,(v[0]+abs(v[1])*.166)/1.93) for v in [p,q,r,t][::s]]
     f.face('drift' if j%4 else 'oak',[p,q,r,t][::s],uv=uv)
     if not f.lod and j>3:
@@ -231,7 +237,9 @@ def hull(f,L=17.6,B=4.8,draft=.95,deck=1.39):
    if f.lod:continue
    if int(round((a+1)*12))%3==0:
     f.beam('bronze',pt(a,s,deck-.508,.065),pt(a,s,deck+.093,.065),.073,.055,.006)
-   if not opening:_wave(f,backing,s)
+   if not opening:
+    _wave(f,backing,s,start=a==-1 or (s==1 and abs(a-1/6)<1.e-6),
+          stop=b==1 or (s==1 and abs(b+1/6)<1.e-6))
   for t in [-.766,-.623,-.487,.36,.55,.757]:
    p=pt(t,s,deck,-.199)
    mooring_post(f,'drift',*p)
@@ -244,8 +252,12 @@ def hull(f,L=17.6,B=4.8,draft=.95,deck=1.39):
   f.sheet('oak',[(p[0],p[1],p[2]-.028) for p in [pt(a,-1,deck),pt(b,-1,deck),pt(b,1,deck),pt(a,1,deck)]])
  deck_planks(f,[pt(t,1,deck) for t in steps])
  for t in [-1,1]:
-  for z,w in zip(np.linspace(-draft,deck,11),np.linspace(-draft,deck,11)[1:]):
+  # The projecting edge of each clinker strake has its own end cut.
+  # Share both course heights and all three arrises with the side.
+  for z,w in zip(courses,courses[1:]):
    f.face('drift',[pt(t,-1,z),pt(t,1,z),pt(t,1,w),pt(t,-1,w)][::t])
+   for side in (-1,1):
+    f.face('drift',[pt(t,side,z),pt(t,side,w,lap),pt(t,side,w)][::t*side])
   for z in [deck-.33,deck+.074]:f.beam('cedar',pt(t,-1,z),pt(t,1,z),.119)
  f.beam('oak',(-L*.454,0,-draft*.88),(-L*.514,0,deck+1.966),.274,.326,.018)
  # scrolled stem, rubbed gilt backing and strakes

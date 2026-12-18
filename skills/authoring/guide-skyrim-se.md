@@ -126,7 +126,18 @@ Check job coverage, missing keys, unmatched installed meshes and unassigned tria
 
 Use `python src/stock_delta.py old.db game.db --out changes.json` to compare complete game snapshots. Match zone, piece, detail level and exact three-axis scale. Follow stable family IDs through reordering and distinguish owner changes from geometry changes. Check transforms, adjacent geometry, pose, shade, maps and cutout thresholds independently for each relevant view. Freeze the work plan and review directories with the geometry for the duration of the scan. Keep a separate working copy for new reviews.
 
-For each missed target, write one JSON line with index, family, geometry digest from the matching orbit variant, status, finding and evidence path relative to the evidence directory. An optional camera holds local eye and aim vectors. Use open, local, external, room, connected, host, projected or enclosed. Run `python src/stock_followup.py triage orbit.jsonl.gz notes.jsonl evidence atlas/stock/followup.json` beside the matching gallery. The table keeps uninvestigated groups open. A documented decision to retain a contact needs no claim of complete occlusion. Check what happens if the stock is omitted. Test pitch between planks and plaster behind jambs from normal standing positions and along the joint. One escape through the hull can justify a low-exposure seal.
+To remeasure a small change, run stock_sight.py and stock_focus.py on the new database with the original settings and one --piece for each changed key. Include all scales and both levels of detail. Keep the two original full scans and the corresponding databases. Recombine independently for each scanner, for example from the prepared site with sibling directories old and next.
+
+~~~sh
+for scan in orbit focus
+do
+  python src/stock_resume.py ../old/game.db ../next/game.db ../old/$scan.jsonl.gz ../next/partial-$scan.jsonl.gz ../next/$scan.jsonl.gz --maps materials --piece Coaster --piece Lighter
+done
+~~~
+
+If scanner versions, effective options, cutout, ownership, variant order or unselected geometry invalidate this shortcut, perform a fresh complete scan. Recompute triage with the new matched captures. Reuse of camera evidence confers no visual grade.
+
+Write one JSON line for each target whose orbit, focus and render counts are all zero. Supply index, family, geometry digest from the matching orbit variant, status, finding and evidence path relative to the evidence directory. An optional camera holds local eye and aim vectors. Use open, local, external, room, connected, host, projected or enclosed. Run `python src/stock_followup.py triage orbit.jsonl.gz notes.jsonl evidence atlas/stock/followup.json` beside the matching gallery. The table keeps uninvestigated groups open. A documented decision to retain a contact needs no claim of complete occlusion. Check what happens if the stock is omitted. Test pitch between planks and plaster behind jambs from normal standing positions and along the joint. One escape through the hull can justify a low-exposure seal.
 
 On the next pass, include previous capture folders with --gallery when collecting evidence, then --previous in stock_page.py. Only reuse images that match the new carrier, family, painted surfaces and scale. Use the following commands with a frozen old gallery. Keep the evidence paths resolvable in the new evidence directory.
 
@@ -137,7 +148,7 @@ python src/stock_reproject.py game.db changes.json old/followup.json repeat.json
 
 The first command retains only matching isolated observations. The second re-aims earlier local cameras at changed geometry. Inspect the centre hit, front samples and surrounding blockers. A changed family may have been replaced entirely. Never substitute a nearby family. Check room, access and host evidence again where the actual setting matters. Incorporate the inspected findings into a new notes file, then regenerate the table.
 
-From the repository root, verify every native pair and mip under the current encoder. Use a separate report directory for each build. Continuous mode can stage and discard one pair at a time. Check decoded colour, normal angle, specular error, alpha coverage and highlight movement. Inspect worse outliers individually. A rolling survey cannot prove that the installation contains those bytes.
+From the repository root, verify every native pair and mip under the current encoder. Use a separate report directory for each build. Continuous mode can stage and discard one pair at a time. Use independent copies for bake trials. Check decoded colour, normal angle, specular error, alpha coverage and highlight movement. Require zero altered base-level cutout decisions at GREATER 127, checking every texel. Equal total coverage can hide a moved cutout. Rebuild an unproven channel. Reject a missing receipt or mismatched threshold even when file sizes agree. Inspect worse outliers individually. A rolling survey cannot prove that the installation contains those bytes.
 
 ~~~sh
 python tools/surface_survey.py work/Gideon work/report --continuous

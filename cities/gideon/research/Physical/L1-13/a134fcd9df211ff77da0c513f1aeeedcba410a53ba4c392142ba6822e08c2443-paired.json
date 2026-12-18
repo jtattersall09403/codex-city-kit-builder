@@ -1,0 +1,421 @@
+{
+ "sourceSHA256": "c863d09a07a5f628c344839511ab0d9231edf1a869f3f787e903d39f1d052e64",
+ "scriptSHA256": "685a9f8fa57b8f0b9fd2cc313bee6cb3a025e502453ee39847d1293b14c2cdc0",
+ "profile": "game",
+ "method": "Each pair requires a 1:1 identical XYZ front and UV, reversed cyclic order and opposite face normal. The first pass intersects both sides. The second removes every back-facing triangle relative to each eye before intersection. Depth in metres. Repeated original 12 exterior 152 by 114 orbits and 25 by 19 local focus. Focus is inside the hull and confers no external review credit.",
+ "inputs": {
+  "fabric.py": "cfc897b14539911205c45ec2f8119cdf76705cdf574a800ec61f2f019e72f1e6",
+  "stock_sight.py": "de6d078522b189e79def7e553077993f1775749473c10d464c2fca2222820fce",
+  "stock_pack.py": "0a07b8a0077ff9e20832b888587fc6c3a2975a9f9bdba902821955613a902cd4",
+  "stock_lens.py": "da786bd3a6c632319972c4e3df1a93b9867ceea6f09e93f24a5e149a7ce366f4"
+ },
+ "rows": [
+  {
+   "piece": "Coaster",
+   "index": 82,
+   "family": "ce7cfd856170f8902481332d",
+   "lod": 1,
+   "method": "deck underside",
+   "zone": "exterior",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "scan": {
+    "mesh": "b0629cc5f3ee2000cb121e90ea4ec86161a4fc850d51d36b9c78b5461a35de09",
+    "geometry": "af072c8a75a14a87e38218cf9a4b9987f5efccf059b87d73f05548a972b70047",
+    "owners": "005ae3f8b221a35c12763861c9b4c6a255831e632c1d5ca5582de7d48e4acf33",
+    "boatsSHA256": "05f83fb02e9427a7c2ceaa57ca9864ccd9c476667adff8f3310ae2103fc5fcdc",
+    "matchesTarget": true,
+    "meshTriangles": 2828,
+    "faces": 48,
+    "pairs": 24,
+    "exactReverseWithUV": 24,
+    "shadingNormalDotRange": [
+     -1.0,
+     -0.9999999403953552
+    ],
+    "trianglesSHA256": "458b4e54142e8b279914479278950bb48b0fbe7a9d09bfe404dfc804757eb06d",
+    "orbit": [
+     {
+      "camera": 1,
+      "eye": [
+       17.183820093641852,
+       12.52500586239851,
+       -13.84781452436588
+      ],
+      "front": 0,
+      "reverse": 1,
+      "frontCulled": 1,
+      "samePartner": 1,
+      "maxDepthDeltaMM": 0.0,
+      "hits": [
+       {
+        "pixel": [
+         42,
+         20
+        ],
+        "first": 500,
+        "afterCull": 503,
+        "depth": [
+         21.1785831451416,
+         21.1785831451416
+        ]
+       }
+      ]
+     },
+     {
+      "camera": 9,
+      "eye": [
+       17.183820093641856,
+       -12.531315610094444,
+       -13.847814524365887
+      ],
+      "front": 0,
+      "reverse": 1,
+      "frontCulled": 1,
+      "samePartner": 1,
+      "maxDepthDeltaMM": 0.0,
+      "hits": [
+       {
+        "pixel": [
+         109,
+         20
+        ],
+        "first": 500,
+        "afterCull": 503,
+        "depth": [
+         21.17754554748535,
+         21.17754554748535
+        ]
+       }
+      ]
+     },
+     {
+      "camera": 11,
+      "eye": [
+       -0.05971384048461914,
+       -0.0031548738479614258,
+       -20.83571896139068
+      ],
+      "front": 0,
+      "reverse": 2,
+      "frontCulled": 2,
+      "samePartner": 2,
+      "maxDepthDeltaMM": 0.0,
+      "hits": [
+       {
+        "pixel": [
+         17,
+         53
+        ],
+        "first": 500,
+        "afterCull": 503,
+        "depth": [
+         24.202880859375,
+         24.202880859375
+        ]
+       },
+       {
+        "pixel": [
+         17,
+         60
+        ],
+        "first": 500,
+        "afterCull": 503,
+        "depth": [
+         24.202367782592773,
+         24.202367782592773
+        ]
+       }
+      ]
+     }
+    ],
+    "focus": {
+     "front": 282,
+     "reverse": 193,
+     "frontCulled": 475,
+     "samePartner": 193,
+     "maxDepthDeltaMM": 1.49e-05
+    }
+   },
+   "fitted": {
+    "mesh": "81445221f7a94715b8a07d43845b07b770c81586ce12df181c018971092b6529",
+    "geometry": "31a687b15ab8055859c725fcaa8b8f4c032d046868d3a8ddd0a5f32771e6eb87",
+    "owners": "1482a9a65be52e3f66c74234c9fa732df98c6bd381491a90f9002f3871fc2b2a",
+    "boatsSHA256": "8cc07bb2966f047cf478d44d5a10d185edcdea5c9bd90dad2945ef6e69815f20",
+    "matchesTarget": false,
+    "meshTriangles": 2820,
+    "faces": 48,
+    "pairs": 24,
+    "exactReverseWithUV": 24,
+    "shadingNormalDotRange": [
+     -1.0,
+     -0.9999999403953552
+    ],
+    "trianglesSHA256": "458b4e54142e8b279914479278950bb48b0fbe7a9d09bfe404dfc804757eb06d",
+    "orbit": [
+     {
+      "camera": 1,
+      "eye": [
+       17.183820093641852,
+       12.52500586239851,
+       -13.84781452436588
+      ],
+      "front": 0,
+      "reverse": 1,
+      "frontCulled": 1,
+      "samePartner": 1,
+      "maxDepthDeltaMM": 0.0,
+      "hits": [
+       {
+        "pixel": [
+         42,
+         20
+        ],
+        "first": 500,
+        "afterCull": 503,
+        "depth": [
+         21.1785831451416,
+         21.1785831451416
+        ]
+       }
+      ]
+     },
+     {
+      "camera": 9,
+      "eye": [
+       17.183820093641856,
+       -12.531315610094444,
+       -13.847814524365887
+      ],
+      "front": 0,
+      "reverse": 1,
+      "frontCulled": 1,
+      "samePartner": 1,
+      "maxDepthDeltaMM": 0.0,
+      "hits": [
+       {
+        "pixel": [
+         109,
+         20
+        ],
+        "first": 500,
+        "afterCull": 503,
+        "depth": [
+         21.17754554748535,
+         21.17754554748535
+        ]
+       }
+      ]
+     }
+    ],
+    "focus": {
+     "front": 282,
+     "reverse": 193,
+     "frontCulled": 475,
+     "samePartner": 193,
+     "maxDepthDeltaMM": 1.49e-05
+    }
+   },
+   "backingExact": true
+  },
+  {
+   "piece": "Lighter",
+   "index": 614,
+   "family": "28475badbdbd52d59326a025",
+   "lod": 1,
+   "method": "deck underside",
+   "zone": "exterior",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "scan": {
+    "mesh": "88a1731b75bd124e1c6a18ef6f3a215833a3d34c6de8f9ee591d3a476fdfca0a",
+    "geometry": "d485b35b822f134474558758e5565c0ce5a86c52a82b148110bf4d431c8cf3bd",
+    "owners": "7d9e1212673d8eacf26398bdfb838487b0376740957c48f7614cce4220c8c5ae",
+    "boatsSHA256": "05f83fb02e9427a7c2ceaa57ca9864ccd9c476667adff8f3310ae2103fc5fcdc",
+    "matchesTarget": true,
+    "meshTriangles": 2828,
+    "faces": 48,
+    "pairs": 24,
+    "exactReverseWithUV": 24,
+    "shadingNormalDotRange": [
+     -1.0000001192092896,
+     -0.9999999403953552
+    ],
+    "trianglesSHA256": "e5f33af5c295de1a8955791a8b34dc128006a5e210a0172dd53bcce4a6046b0f",
+    "orbit": [
+     {
+      "camera": 1,
+      "eye": [
+       13.448271412044804,
+       9.831297404163186,
+       -11.109249705516392
+      ],
+      "front": 0,
+      "reverse": 1,
+      "frontCulled": 1,
+      "samePartner": 1,
+      "maxDepthDeltaMM": 0.0,
+      "hits": [
+       {
+        "pixel": [
+         46,
+         21
+        ],
+        "first": 500,
+        "afterCull": 503,
+        "depth": [
+         16.83232879638672,
+         16.83232879638672
+        ]
+       }
+      ]
+     },
+     {
+      "camera": 9,
+      "eye": [
+       13.448271412044804,
+       -9.834129459255049,
+       -11.109249705516396
+      ],
+      "front": 0,
+      "reverse": 2,
+      "frontCulled": 2,
+      "samePartner": 2,
+      "maxDepthDeltaMM": 0.0,
+      "hits": [
+       {
+        "pixel": [
+         105,
+         21
+        ],
+        "first": 500,
+        "afterCull": 503,
+        "depth": [
+         16.836015701293945,
+         16.836015701293945
+        ]
+       },
+       {
+        "pixel": [
+         116,
+         28
+        ],
+        "first": 500,
+        "afterCull": 503,
+        "depth": [
+         17.805517196655273,
+         17.805517196655273
+        ]
+       }
+      ]
+     }
+    ],
+    "focus": {
+     "front": 141,
+     "reverse": 334,
+     "frontCulled": 475,
+     "samePartner": 334,
+     "maxDepthDeltaMM": 2.98e-05
+    }
+   },
+   "fitted": {
+    "mesh": "6e42adde9cec4e37ac871b96bf96b26e465dc89d946233798b85cf20524cc983",
+    "geometry": "447fa1604df6b16475cf9743477e3a3b88840fadc529eb3da44a90a5d47c332f",
+    "owners": "7f9f31524639ffc665e52cb308b58abfcb848a69c293af7192478ee8bd931f5a",
+    "boatsSHA256": "8cc07bb2966f047cf478d44d5a10d185edcdea5c9bd90dad2945ef6e69815f20",
+    "matchesTarget": false,
+    "meshTriangles": 2820,
+    "faces": 48,
+    "pairs": 24,
+    "exactReverseWithUV": 24,
+    "shadingNormalDotRange": [
+     -1.0000001192092896,
+     -0.9999999403953552
+    ],
+    "trianglesSHA256": "e5f33af5c295de1a8955791a8b34dc128006a5e210a0172dd53bcce4a6046b0f",
+    "orbit": [
+     {
+      "camera": 1,
+      "eye": [
+       13.448271412044804,
+       9.831297404163186,
+       -11.109249705516392
+      ],
+      "front": 0,
+      "reverse": 1,
+      "frontCulled": 1,
+      "samePartner": 1,
+      "maxDepthDeltaMM": 0.0,
+      "hits": [
+       {
+        "pixel": [
+         46,
+         21
+        ],
+        "first": 500,
+        "afterCull": 503,
+        "depth": [
+         16.83232879638672,
+         16.83232879638672
+        ]
+       }
+      ]
+     },
+     {
+      "camera": 9,
+      "eye": [
+       13.448271412044804,
+       -9.834129459255049,
+       -11.109249705516396
+      ],
+      "front": 0,
+      "reverse": 2,
+      "frontCulled": 2,
+      "samePartner": 2,
+      "maxDepthDeltaMM": 0.0,
+      "hits": [
+       {
+        "pixel": [
+         105,
+         21
+        ],
+        "first": 500,
+        "afterCull": 503,
+        "depth": [
+         16.836015701293945,
+         16.836015701293945
+        ]
+       },
+       {
+        "pixel": [
+         116,
+         28
+        ],
+        "first": 500,
+        "afterCull": 503,
+        "depth": [
+         17.805517196655273,
+         17.805517196655273
+        ]
+       }
+      ]
+     }
+    ],
+    "focus": {
+     "front": 141,
+     "reverse": 334,
+     "frontCulled": 475,
+     "samePartner": 334,
+     "maxDepthDeltaMM": 2.98e-05
+    }
+   },
+   "backingExact": true
+  }
+ ]
+}

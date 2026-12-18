@@ -1,0 +1,22 @@
+F
+======================================================================
+FAIL: test_splayed_butt_joint (test_splay_joint.PairedDeck.test_splayed_butt_joint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1861, in _inner
+    return f(*args, **kw)
+           ^^^^^^^^^^^^^^
+  File "/workspace/scratch/bower153/slabs/check161/test_splay_joint.py", line 50, in test_splayed_butt_joint
+    self.assertTrue((hit['geomID']>=0).all(),(lod,sign))
+AssertionError: np.False_ is not true : (0, 1)
+
+----------------------------------------------------------------------
+Ran 1 test in 10.410s
+
+FAILED (failures=1)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.496s
+
+OK
+old False new True

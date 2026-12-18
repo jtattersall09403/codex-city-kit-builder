@@ -155,6 +155,10 @@ def _chain(path,width,code,cutout,key):
                         changed=int(np.count_nonzero(test!=native))
                         if 0<visible<width*width and coverage[0] in (0,width*width):
                             raise ValueError(f'{path.name} cutout lost in export')
+                        # Equal counts can hide opposing changes to a stem and
+                        # its background. Only the native level must match bitwise.
+                        if changed:
+                            raise ValueError(f'{path.name} cutout differs at {changed} base texels')
     out=dict(format='BC1' if code=='DXT1' else 'BC3',fourCC=code,
              fileBytes=128+sum(sizes),mipBytes=sum(sizes),levelBytes=sizes,
              levels=len(sizes),width=width)
@@ -162,6 +166,13 @@ def _chain(path,width,code,cutout,key):
         out.update(alphaThreshold=THRESHOLD,coveredTexels=coverage,
                    nativeCoveredTexels=visible,changedAlphaTestTexels=changed)
     return out
+
+
+def _cutout_proven(record):
+    # Older receipts recorded flips without rejecting them. Do not transfer
+    # or reuse that diffuse map until a fresh decode proves its coverage.
+    return (record.get('alphaThreshold')==THRESHOLD
+            and record.get('changedAlphaTestTexels')==0)
 
 
 def _emit(dds,stage,key,normal):
@@ -209,6 +220,8 @@ def _verify_one(key,finish,versions,directory,staged):
         record=before['maps'][name]
         if record['fingerprint']!=stamp:
             return name+' recipe changed'
+        if key==CUTOUT and not normal and not _cutout_proven(record):
+            return name+' cutout differs or lacks base-level evidence'
         if not (directory/name).is_file() or _digest(directory/name)!=record['sha256']:
             return name+' missing or changed'
         if any(copy.get(name)!=record['sha256'] for copy in staged):
@@ -265,7 +278,8 @@ def _one(key,dds,bc,versions):
             previous=before.get('maps',{}).get(name,{})
             current=_digest(dest) if dest.is_file() else None
             path=dest
-            if not current or current!=previous.get('sha256') or stamp!=previous.get('fingerprint'):
+            if (not current or current!=previous.get('sha256') or stamp!=previous.get('fingerprint')
+                    or (cutout and not _cutout_proven(previous))):
                 _emit(dds,Path(tmp),key,normal)
                 path=Path(tmp)/name
                 candidate=_digest(path)

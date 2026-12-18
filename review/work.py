@@ -136,7 +136,7 @@ def stage_review(root,source,row):
                     row['replay']=trial['result']
                     break
             if 'recheck' in row:
-                row['reviewReason']=source.get('reviewReason','A generator input changed. Compare the reviewed output before attributing any regression.') if row['recheck'] else 'Review evidence or assignment changed. Verify the original receipt.'
+                row['reviewReason']=((source.get('reviewReason') or '').strip() or 'A generator input changed. Compare the reviewed output before attributing any regression.') if row['recheck'] else 'Review evidence or assignment changed. Verify the original receipt.'
         row['earned']=score
     elif not valid:return None
     if score>=90:

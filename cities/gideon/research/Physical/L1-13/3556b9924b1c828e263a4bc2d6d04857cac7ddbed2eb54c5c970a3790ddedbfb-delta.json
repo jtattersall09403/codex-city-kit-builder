@@ -1,0 +1,98 @@
+[
+  {
+    "key": "Coaster",
+    "lod": 0,
+    "geometry": [
+      "4641e732c1f17912a25ab8d62e0013e7e3f0f77c4456cec731ef79943b3ba18b",
+      "fc3a403a15c4be708aadaad1a8a03bcc9db9dac5509db5d98977ea3fa1a0b04b"
+    ],
+    "mesh": [
+      "b6170133a54d5f28e14816527d8baaa0d93514f6d5638d250d7612a53295490a",
+      "b412a18651f5972f6fe095145c0a142daeb5b36277935d9c07f38a87f172e5e6"
+    ],
+    "triangles": [
+      43972,
+      44020
+    ],
+    "exactUVOpposites": 48,
+    "otherTriangles": 43924,
+    "otherSame": true,
+    "untouchedCount": 43924,
+    "upperEqual": false,
+    "hullsAndSockets": true,
+    "materials": true,
+    "upperVertexChangeMM": 1.7901822328567505
+  },
+  {
+    "key": "Coaster",
+    "lod": 1,
+    "geometry": [
+      "ea60ef3bee9f95db21ab01ad4204edfd8e28238bd97e6cfc7a833e7d2c6147f9",
+      "af072c8a75a14a87e38218cf9a4b9987f5efccf059b87d73f05548a972b70047"
+    ],
+    "mesh": [
+      "1a435b0ad7baa714fa35d7621e5df15653075841ba07f41daa555092e41eec58",
+      "b0629cc5f3ee2000cb121e90ea4ec86161a4fc850d51d36b9c78b5461a35de09"
+    ],
+    "triangles": [
+      2804,
+      2828
+    ],
+    "exactUVOpposites": 24,
+    "otherTriangles": 2780,
+    "otherSame": true,
+    "untouchedCount": 2780,
+    "upperEqual": true,
+    "hullsAndSockets": true,
+    "materials": true,
+    "upperVertexChangeMM": 0.0
+  },
+  {
+    "key": "Lighter",
+    "lod": 0,
+    "geometry": [
+      "9bf411d927eca3454a7a737fbe6698e9329ab1e9e8b8fb9280f0f62fb079e094",
+      "24c80f5eafc9d6a97f736396babdcf617d1c2ee46b33461ee35bcc1230f9c605"
+    ],
+    "mesh": [
+      "821760085391c9cfd08cdb00943cdd5026565c62aed948df81d0d10692efb800",
+      "43f45dc4b97f9e02ba7a4f6b4f1675da50a1a6ee12fb21bdb785a3ec42b49166"
+    ],
+    "triangles": [
+      43812,
+      43860
+    ],
+    "exactUVOpposites": 48,
+    "otherTriangles": 43764,
+    "otherSame": true,
+    "untouchedCount": 43764,
+    "upperEqual": false,
+    "hullsAndSockets": true,
+    "materials": true,
+    "upperVertexChangeMM": 1.867058277130127
+  },
+  {
+    "key": "Lighter",
+    "lod": 1,
+    "geometry": [
+      "8265feaa553bc21d47da0627670e2cb7fac0fb222cb680df7beb4f9bc2c7e9c9",
+      "d485b35b822f134474558758e5565c0ce5a86c52a82b148110bf4d431c8cf3bd"
+    ],
+    "mesh": [
+      "65e628bad2ea1a0186bb5cc364fe1f2200aa664af557b6dcb15f95563b6a4709",
+      "88a1731b75bd124e1c6a18ef6f3a215833a3d34c6de8f9ee591d3a476fdfca0a"
+    ],
+    "triangles": [
+      2804,
+      2828
+    ],
+    "exactUVOpposites": 24,
+    "otherTriangles": 2780,
+    "otherSame": true,
+    "untouchedCount": 2780,
+    "upperEqual": true,
+    "hullsAndSockets": true,
+    "materials": true,
+    "upperVertexChangeMM": 0.0
+  }
+]
