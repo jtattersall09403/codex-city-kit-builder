@@ -76,7 +76,7 @@ Together that is 108,500 m², three tenths of the square. Of the 9,162 m² that 
 
 Measured on the trial, the skirt averages 43 metres wide. Its added gradient has a median of 0.14 (8°) and a 95th percentile of 0.32 (17°). 4.4 % of it is steeper than 1 in 3. The steepest samples, up to 3.0 beside the footprint and 1.1 beyond two samples from it, are not the rule's doing. They lie east of the curtain where the trial world cuts a river 14 metres straight down through the Giovesse pad, so the required change itself jumps by 14 metres between neighbouring samples.
 
-Three quarters of the skirt's cut is the world's Giovesse rise, which sits 44 metres from the city's castle and inside the skirts of the castle, Castle Road and the north-east wall. Move the downstream pin onto the city's castle and most of that cut and of the ground cut goes away.
+About 107,000 m³ of the skirt's cut, seven tenths, is the world's Giovesse rise above 6 metres, and 56,600 m³ of the ground cut lies in the same north-east quarter. The rise sits 44 metres from the city's castle and inside the skirts of the castle, Castle Road and the north-east wall. Move the downstream pin onto the city's castle and most of that cut and of the ground cut goes away.
 
 ## Check the tool
 
