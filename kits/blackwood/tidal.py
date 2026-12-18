@@ -3,7 +3,26 @@ from fabric import *
 from footway import flag
 
 
-def riser(f,m,x,y,z,w,d,h,rng):
+def _riser_stations(run):
+ # Retain both end returns, drawing the entire wear field before thinning.
+ # Each candidate chord must stay within 1.6 mm at all five rings,
+ # including the lip, the shoulder of the spall and the buried bed.
+ def close(i,j):
+  for k in range(i+1,j):
+   t=(k-i)/(j-i)
+   for p,v,q in zip(run[i],run[k],run[j]):
+    if math.dist(v,tuple(a+(b-a)*t for a,b in zip(p,q)))>.0016:return False
+  return True
+ yield run[0]
+ i=1
+ while i<len(run):
+  yield run[i]
+  j=min(i+4,len(run)-1)
+  while j>i+1 and not close(i,j):j-=1
+  i=max(j,i+1)
+
+
+def riser(f,m,x,y,z,w,d,h,rng,*,field=False):
  # Carry a snapped arris across both cheeks and the wearing face. The same
  # loss appears in the side profile and nosing, leaving the bed intact.
  if f.lod:
@@ -16,6 +35,7 @@ def riser(f,m,x,y,z,w,d,h,rng):
   l=math.dist(p,q);n=ceil(l/.038)
   cut=l*rng.uniform(.13,.88)
   size=rng.uniform(.023,.056) if j==0 or rng.random()<.27 else .009
+  run=[]
   for i in range(n):
    s=l*i/n;u=p[0]+(q[0]-p[0])*i/n;v=p[1]+(q[1]-p[1])*i/n
    loss=max(0.,size-abs(s-cut)*.68)+.026*(max(0,1-min(s,l-s)/.073))**2
@@ -23,8 +43,9 @@ def riser(f,m,x,y,z,w,d,h,rng):
    tip=.003*sin(phase+13*u+6*v)+rng.uniform(-.001,.001)
    def pt(trim,drop):
     return (x+u*(1-trim/a),y+v*(1-trim/b),z-drop+tip)
-   edge.append([pt(.004,h),pt(.001,.051+.87*loss),pt(.004+.24*loss,.017+.57*loss),
+   run.append([pt(.004,h),pt(.001,.051+.87*loss),pt(.004+.24*loss,.017+.57*loss),
                 pt(.012+.71*loss,.005+.213*loss),pt(.023+loss,.001)])
+  edge.extend(_riser_stations(run) if field and f.profile=='game' else run)
  for i,line in enumerate(edge):
   prev=edge[i-1]
   for j in range(4):f.face(m,[prev[j],line[j],line[j+1],prev[j+1]],shift)
@@ -99,21 +120,21 @@ def bank(f,freeboard=2.61):
    top=r.uniform(-.001,.008)-.005*max(0,y)
    with f.at((u+l)*.5,y,top):
     m='wet' if j<3 or r.random()<.66 else r.choice(['worn','patina','worn'])
-    flag(f,m,u-l-.006,b-v-.007,track=track,depth=.063)
+    flag(f,m,u-l-.006,b-v-.007,track=track,depth=.063,field=True)
  for i in range(7):
   x=(i-3)*4.8/7
-  riser(f,'wet' if i%3 else 'worn',x,-3.191,.039+r.uniform(-.003,.003),4.8/7-.005,.417,.26,r)
+  riser(f,'wet' if i%3 else 'worn',x,-3.191,.039+r.uniform(-.003,.003),4.8/7-.005,.417,.26,r,field=True)
   # Drain and shoulder at the arcade. The grate is an independent fitting.
   B('basalt',x,1.467,-.064,4.8/7-.004,.49,.104,.011)
   if not f.lod:
    B('wet',x,1.284,-.031,4.8/7-.005,.122,.067,.012)
    B('wet',x,1.675,-.032,4.8/7-.007,.084,.071,.009)
-  riser(f,'worn' if i%3==2 else 'wet',x,1.822,.051,4.8/7-.007,.214,.186,r)
+  riser(f,'worn' if i%3==2 else 'wet',x,1.822,.051,4.8/7-.007,.214,.186,r,field=True)
   B('basalt',x,2.665,-.063,4.8/7-.007,1.471,.158,.015)
  for side in (-1,1):
   x=side*1.933
   B('splash',x,-3.435,-2.075,.748,.573,3.854,.023)
-  riser(f,'worn',x,-3.45,-.035,.801,.66,.322,r)
+  riser(f,'worn',x,-3.45,-.035,.801,.66,.322,r,field=True)
   # Keep the face clear for the warp eye, tide staff and fender shoe.
   for u in (-1,1):
    plate(f,x+.297*u,-3.776,-.026,.113,.347,(0,))

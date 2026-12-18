@@ -123,6 +123,7 @@ def deck(f):
   for y in [-1.58,1.58]:
    for j in [-1,0,1]:f.beam('cord',(x+.176,y+j*.056,.47),(x-.15,y+j*.056,.47),.052,rounds=6)
 def reedcabin(f):
+ from reed_stock import sheaf, splint
  B=f.box
  for s in (-1,1):
   B('wicker',s*1.133,0,1.264,.754,.162,2.527,hit=True)
@@ -130,7 +131,7 @@ def reedcabin(f):
   B('drift',s*.845,-.147,1.183,.196,.227,2.366,.011)
   for y in [0,1.814,3.597]:
    f.turn('drift',1.484*s,y,[(0,.126),(2.615,.119)],10)
-   binding(f,1.484*s,y,1.734,.151)
+   binding(f,1.484*s,y,1.734,.151,seat=.11)
   # The same two light screens as the cabin cell. Keep the dyed belt
   # below their sill, and the centre post in the mullion gap.
   B('lozenge',1.514*s,1.838,.799,.067,3.664,.389)
@@ -157,7 +158,7 @@ def reedcabin(f):
    for s in [-1,1]:
     for i in range(33-8*j):
      x=(i-16+j*4)*.129
-     f.beam('rush',(x,1.803+s*(2.59-j*.611),2.29+a-f.r.uniform(.023,.218)+(.056 if s<0 and not j else 0)),(x*.688,1.803+s*(1.937-j*.531),3.14+a),.134,rounds=5)
+     sheaf(f,(x,1.803+s*(2.59-j*.611),2.29+a-f.r.uniform(.023,.218)+(.056 if s<0 and not j else 0)),(x*.688,1.803+s*(1.937-j*.531),3.14+a),.134)
  B('drift',0,1.804,3.916,1.948,2.948,.147,.018)
  for x in [-.879,.879]:
   for y in [.42,3.193]:B('drift',x,y,4.357,.092,.092,.864)
@@ -172,35 +173,35 @@ def reedcabin(f):
   for s in [-1,1]:
    for i in range(47):
     y=1.804+(i-23)*.109
-    f.beam('rush',(s*2.062,y,2.258-f.r.uniform(.028,.18)),(s*1.331,1.804+(y-1.804)*.74,3.122),f.r.uniform(.114,.149),rounds=5)
+    sheaf(f,(s*2.062,y,2.258-f.r.uniform(.028,.18)),(s*1.331,1.804+(y-1.804)*.74,3.122),f.r.uniform(.114,.149))
    for i in range(80):
     v=f.r.uniform(-1,1)
     for x,y in [(s*2.09,v*2.54),(v*2.04,s*2.62)]:
      # Clip the front tails above the return to the companionway, retaining loose tips.
      hem=2.228 if y< -2.53 and abs(x)<1.98 else 2.099
-     f.beam('straw' if i%5==0 else 'rush',(x,1.804+y,hem+f.r.uniform(-.142,.14)),(x*.91,1.804+y*.92,2.59),.029)
+     splint(f,'straw' if i%5==0 else 'rush',(x,1.804+y,hem+f.r.uniform(-.142,.14)),(x*.91,1.804+y*.92,2.59),.029)
  for s in [-1,1]:
   for x in [.91,1.49]:
-   for z in [.116,1.822,2.013]:binding(f,x*s,-.133,z,.151,3)
+   for z in [.116,1.822,2.013]:binding(f,x*s,-.133,z,.151,3,seat=.085)
   B('lozenge',1.209*s,-.105,1.49,.596,.093,.514)
   f.beam('drift',(s*.892,-.167,1.87),(s*1.313,-.163,2.371),.133,rounds=7)
   for y in [0,1.814,3.597]:
    f.beam('drift',(s*1.502,y,1.821),(s*1.896,y,2.391),.104,rounds=7)
-   binding(f,1.484*s,y,.156,.145)
+   binding(f,1.484*s,y,.156,.145,seat=.11)
   B('drift',1.513*s,1.831,.103,.193,3.746,.171,.013)
  # outside of sheltered port cheek. Ladder climbs to the edge of the upper rack.
  for y in [1.397,2.148]:
   f.beam('drift',(-2.142,y,.006),(-2.156,y,2.384),.113,rounds=8)
   f.beam('drift',(-2.156,y,2.384),(-.923,y,4.169),.116,rounds=8)
   f.beam('drift',(-2.14,y,1.823),(-1.474,y,1.823),.092)
-  for z in [.14,1.868,2.313]:binding(f,-2.148,y,z,.066,2)
+  for z in [.14,1.868,2.313]:binding(f,-2.148,y,z,.066,2,seat=.044)
  for i in range(14):
   z=.24+.277*i;x=-2.204+.7*max(z-2.41,0)
   f.beam('oak',(x,1.291,z),(x,2.254,z),.105,rounds=7)
  for x in [-.879,.879]:
   for y in [.42,3.193]:
-   binding(f,x,y,4.513,.077,3)
-   binding(f,x,y,4.03,.075,2)
+   binding(f,x,y,4.513,.077,3,seat=.04)
+   binding(f,x,y,4.03,.075,2,seat=.04)
  for i in range(13):B('oak',0,.48+i*.219,4.003,1.984,.208,.044,.005)
  f.socket('load',0,-.099,0)
 def cleat(f):

@@ -1,0 +1,176 @@
+{
+ "sources": {
+  "atlas/city.json": "980748d23ac6f73a82d4996456d45a8130d0066d6a3ca6b23147c0b1944627fa",
+  "survey/catalogue.json": "37724b6c05ec6b56fa7150b0b1316bf449dc670009800a10db161c897452624b",
+  "survey/height.npy": "0d7d673fd7ca9ef911ed0d2a7e900d363d4822b8d1e408712ef3996f00b53710",
+  "survey/district.json": "296b1674bdc3c4d6d0c840707478de2f5c7c8498ea23d6df3800767d9e29c9e2",
+  "roofing.py": "5ba9440cf152e3cfd3a3a461138b6d37391101f386c264408315717b37995f7b"
+ },
+ "trials": {
+  "partial": {
+   "selected": [],
+   "instances": {
+    "Hip3x2": [
+     {
+      "ordinal": 0,
+      "section": "High",
+      "status": "eligible",
+      "maxFoot": 1.0,
+      "access": "terrain",
+      "eyeGap": 4.88,
+      "window": [
+       -8.48,
+       -7.87,
+       10.48,
+       7.87
+      ]
+     },
+     {
+      "ordinal": 1,
+      "section": "Second",
+      "status": "eligible",
+      "maxFoot": 1.0,
+      "access": "terrain",
+      "eyeGap": 5.880000000000001,
+      "window": [
+       -26.87,
+       0.5199999999999996,
+       -11.129999999999999,
+       19.48
+      ]
+     }
+    ]
+   },
+   "reviewed": false,
+   "profile": "game",
+   "eyeHeight": 1.83,
+   "minimumClearance": 4.0,
+   "rawTriangles": 42496
+  },
+  "high": {
+   "selected": [
+    "Hip3x2"
+   ],
+   "instances": {
+    "Hip3x2": [
+     {
+      "ordinal": 0,
+      "section": "High",
+      "status": "eligible",
+      "maxFoot": 1.0,
+      "access": "terrain",
+      "eyeGap": 4.88,
+      "window": [
+       -8.48,
+       -7.87,
+       10.48,
+       7.87
+      ]
+     },
+     {
+      "ordinal": 1,
+      "section": "Second",
+      "status": "eligible",
+      "maxFoot": 1.0,
+      "access": "terrain",
+      "eyeGap": 5.880000000000001,
+      "window": [
+       -26.87,
+       0.5199999999999996,
+       -11.129999999999999,
+       19.48
+      ]
+     }
+    ]
+   },
+   "reviewed": true,
+   "profile": "game",
+   "eyeHeight": 1.83,
+   "minimumClearance": 4.0,
+   "rawTriangles": 33574
+  },
+  "mixed": {
+   "selected": [],
+   "instances": {
+    "Hip3x2": [
+     {
+      "ordinal": 0,
+      "section": "High",
+      "status": "eligible",
+      "maxFoot": 1.0,
+      "access": "terrain",
+      "eyeGap": 4.88,
+      "window": [
+       -8.48,
+       -7.87,
+       10.48,
+       7.87
+      ]
+     },
+     {
+      "ordinal": 1,
+      "section": "Low",
+      "status": "close access",
+      "maxFoot": 1.0,
+      "access": "terrain",
+      "eyeGap": 1.2800000000000002,
+      "window": [
+       -26.87,
+       0.5199999999999996,
+       -11.129999999999999,
+       19.48
+      ]
+     }
+    ]
+   },
+   "reviewed": true,
+   "profile": "game",
+   "eyeHeight": 1.83,
+   "minimumClearance": 4.0,
+   "rawTriangles": 42496
+  },
+  "gallery": {
+   "selected": [],
+   "instances": {
+    "Hip3x2": [
+     {
+      "ordinal": 0,
+      "section": "High",
+      "status": "eligible",
+      "maxFoot": 1.0,
+      "access": "terrain",
+      "eyeGap": 4.88,
+      "window": [
+       -8.48,
+       -7.87,
+       10.48,
+       7.87
+      ]
+     },
+     {
+      "ordinal": 1,
+      "section": "Second",
+      "status": "player gallery",
+      "maxFoot": 5.6,
+      "access": "Casement@2",
+      "eyeGap": 1.2800000000000011,
+      "window": [
+       -26.87,
+       0.5199999999999996,
+       -11.129999999999999,
+       19.48
+      ],
+      "anchors": [
+       "Casement@2"
+      ]
+     }
+    ]
+   },
+   "reviewed": true,
+   "profile": "game",
+   "eyeHeight": 1.83,
+   "minimumClearance": 4.0,
+   "rawTriangles": 42496
+  }
+ }
+}

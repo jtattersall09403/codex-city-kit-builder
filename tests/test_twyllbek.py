@@ -253,5 +253,67 @@ class SanctuaryPlans(unittest.TestCase):
                 assemble({}, {**compact(), key: value})
 
 
+
+    def test_walk_wholly_cut_by_ring_or_stair(self):
+        for pts in ([[0,0],[1,0]], [[-10.7,0],[-9.1,0]]):
+            with self.subTest(pts=pts):
+                lib={}
+                spec=dict(compact(),paths=[[2.31,pts]])
+                with self.assertRaisesRegex(ValueError, 'Empty walk after ring and stair cuts'):
+                    key,=[k for k,*_ in assemble(lib,spec) if k.startswith('PavementWalk')]
+                    piece(lib,key)
+
+    def test_stair_cut_leaving_only_six_mm_has_no_walk(self):
+        # x=-7.38 ends the stair. The remaining 0.01386 m² spans
+        # several rows, each smaller than the 0.01 m² flag threshold.
+        strip=[2.31,[[-9,0],[-7.374,0]]]
+        with self.assertRaisesRegex(ValueError, 'Empty walk after ring and stair cuts'):
+            lib={}
+            rows=assemble(lib,dict(compact(),paths=[strip]))
+            key,=[k for k,*_ in rows if k.startswith('PavementWalk')]
+            piece(lib,key)
+
+        # Do not let a separate viable path keep invisible bearings alive.
+        lib={}
+        paths=[strip,[2.4,[[0,-9],[0,7]]]]
+        rows=assemble(lib,dict(compact(),paths=paths))
+        key,=[k for k,*_ in rows if k.startswith('PavementWalk')]
+        for lod in (0,1):
+            boxes=piece(lib,key,lod).hulls
+            self.assertTrue(boxes)
+            self.assertTrue(all(abs(h[0])<2 for h in boxes))
+
+    def test_walk_bearings_bridge_joints_and_fit_open_cuts(self):
+        import shapely as sh
+        from shapely.affinity import affine_transform
+        # Only the walk and first outer band may cooperate. The exposed bed
+        # must stay open even at a slanted junction across several path runs.
+        angled=compact()
+        angled['paths'].append([2.05,[[-7,6],[1.5,4.91],[3.8,5.73],[6.95,-5.2]]])
+        for spec in (compact(),angled,site_plan('twyllbek.json')):
+            paths=spec['paths']
+            x,y,_,r,_=spec['well']
+            sx,sy,_,length,width=spec['stoop']
+            run=sh.union_all([sh.LineString(pts).buffer(w/2,cap_style='flat',
+                               join_style='bevel') for w,pts in paths])
+            run-=sh.Point(x,y).buffer(r-.014,quad_segs=15)
+            run-=sh.box(sx-1,sy-width*.5-.03,sx+length,sy+width*.5+.03)
+            lib={}
+            key,=[k for k,*_ in assemble(lib,spec) if k.startswith('PavementWalk')]
+            near,far=[piece(lib,key,d).hulls for d in [0,1]]
+            self.assertEqual(near,far)
+            self.assertLess(len(near),max(12,run.area*.5))
+            boxes=[]
+            for a,b,z,w,d,h,*axes in near:
+                self.assertAlmostEqual(z+h*.5,.032)
+                self.assertGreater(min(w,d),.04)
+                boxes.append(affine_transform(sh.box(-w/2,-d/2,w/2,d/2),
+                              [axes[0],axes[1],axes[3],axes[4],a,b]))
+            bed=sh.union_all(boxes)
+            self.assertLess((run-bed).area,1e-6)
+            self.assertLess((bed-run.buffer(.1)-sh.Point(x,y).buffer(r)).area,1e-6)
+            self.assertGreater(sh.Point(x,y).distance(bed),r-.70)
+
+
 if __name__ == '__main__':
     unittest.main()

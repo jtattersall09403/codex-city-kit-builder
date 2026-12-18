@@ -1,0 +1,1864 @@
+{
+ "trials": 478,
+ "unchangedFiles": 1095,
+ "removed": [],
+ "added": [],
+ "fileDeltas": [
+  {
+   "model": "near/ARGGidBank",
+   "key": "Bank",
+   "delta": {
+    "tri": -26245,
+    "shapes": -2,
+    "coll": 0,
+    "vertices": -56442,
+    "bytes": -1738554
+   },
+   "texturesAdded": [],
+   "texturesRemoved": []
+  },
+  {
+   "model": "near/ARGGidLeanReed683e70ed72",
+   "key": "LeanReed683e70ed72",
+   "delta": {
+    "tri": -10665,
+    "shapes": -1,
+    "coll": 0,
+    "vertices": -5699,
+    "bytes": -223919
+   },
+   "texturesAdded": [],
+   "texturesRemoved": []
+  },
+  {
+   "model": "near/ARGGidLeanReeda42762302a",
+   "key": "LeanReeda42762302a",
+   "delta": {
+    "tri": -9138,
+    "shapes": -1,
+    "coll": 0,
+    "vertices": -4718,
+    "bytes": -187289
+   },
+   "texturesAdded": [],
+   "texturesRemoved": []
+  },
+  {
+   "model": "near/ARGGidLeanReedb84e873ce0",
+   "key": "LeanReedb84e873ce0",
+   "delta": {
+    "tri": -11252,
+    "shapes": -1,
+    "coll": 0,
+    "vertices": -5936,
+    "bytes": -234077
+   },
+   "texturesAdded": [],
+   "texturesRemoved": []
+  },
+  {
+   "model": "near/ARGGidPavementWalk4b78f3d346e8",
+   "key": "PavementWalk4b78f3d346e8",
+   "delta": {
+    "tri": -33066,
+    "shapes": -1,
+    "coll": -1620,
+    "vertices": -68381,
+    "bytes": -2131787
+   },
+   "texturesAdded": [],
+   "texturesRemoved": []
+  },
+  {
+   "model": "near/ARGGidPavementWalkac09276d8a70",
+   "key": "PavementWalkac09276d8a70",
+   "delta": {
+    "tri": -108333,
+    "shapes": -5,
+    "coll": -5304,
+    "vertices": -223793,
+    "bytes": -6978136
+   },
+   "texturesAdded": [],
+   "texturesRemoved": []
+  },
+  {
+   "model": "near/ARGGidReedCabin",
+   "key": "ReedCabin",
+   "delta": {
+    "tri": -54971,
+    "shapes": -3,
+    "coll": 0,
+    "vertices": -57960,
+    "bytes": -1953779
+   },
+   "texturesAdded": [],
+   "texturesRemoved": []
+  },
+  {
+   "model": "near/ARGGidReedGable",
+   "key": "ReedGable",
+   "delta": {
+    "tri": -7100,
+    "shapes": 0,
+    "coll": 0,
+    "vertices": -3897,
+    "bytes": -151716
+   },
+   "texturesAdded": [],
+   "texturesRemoved": []
+  },
+  {
+   "model": "near/ARGGidReedGable_22a36afac",
+   "key": "ReedGable",
+   "delta": {
+    "tri": -7100,
+    "shapes": 0,
+    "coll": 0,
+    "vertices": -3897,
+    "bytes": -151716
+   },
+   "texturesAdded": [],
+   "texturesRemoved": []
+  },
+  {
+   "model": "near/ARGGidReedGable_2b4b34a62",
+   "key": "ReedGable",
+   "delta": {
+    "tri": -7100,
+    "shapes": 0,
+    "coll": 0,
+    "vertices": -3897,
+    "bytes": -151716
+   },
+   "texturesAdded": [],
+   "texturesRemoved": []
+  },
+  {
+   "model": "near/ARGGidReedGable_3113b84fe",
+   "key": "ReedGable",
+   "delta": {
+    "tri": -7100,
+    "shapes": 0,
+    "coll": 0,
+    "vertices": -3897,
+    "bytes": -151716
+   },
+   "texturesAdded": [],
+   "texturesRemoved": []
+  },
+  {
+   "model": "near/ARGGidReedGable_373c14a59",
+   "key": "ReedGable",
+   "delta": {
+    "tri": -7100,
+    "shapes": 0,
+    "coll": 0,
+    "vertices": -3897,
+    "bytes": -151716
+   },
+   "texturesAdded": [],
+   "texturesRemoved": []
+  },
+  {
+   "model": "near/ARGGidReedGable_436696cc7",
+   "key": "ReedGable",
+   "delta": {
+    "tri": -7100,
+    "shapes": 0,
+    "coll": 0,
+    "vertices": -3897,
+    "bytes": -151716
+   },
+   "texturesAdded": [],
+   "texturesRemoved": []
+  },
+  {
+   "model": "near/ARGGidReedGable_5e131368d",
+   "key": "ReedGable",
+   "delta": {
+    "tri": -7100,
+    "shapes": 0,
+    "coll": 0,
+    "vertices": -3897,
+    "bytes": -151716
+   },
+   "texturesAdded": [],
+   "texturesRemoved": []
+  },
+  {
+   "model": "near/ARGGidReedGable_63f5fa5a6",
+   "key": "ReedGable",
+   "delta": {
+    "tri": -7100,
+    "shapes": 0,
+    "coll": 0,
+    "vertices": -3897,
+    "bytes": -151716
+   },
+   "texturesAdded": [],
+   "texturesRemoved": []
+  },
+  {
+   "model": "near/ARGGidReedGable_677f52272",
+   "key": "ReedGable",
+   "delta": {
+    "tri": -7100,
+    "shapes": 0,
+    "coll": 0,
+    "vertices": -3897,
+    "bytes": -151716
+   },
+   "texturesAdded": [],
+   "texturesRemoved": []
+  },
+  {
+   "model": "near/ARGGidReedGable_75053376a",
+   "key": "ReedGable",
+   "delta": {
+    "tri": -7100,
+    "shapes": 0,
+    "coll": 0,
+    "vertices": -3897,
+    "bytes": -151716
+   },
+   "texturesAdded": [],
+   "texturesRemoved": []
+  },
+  {
+   "model": "near/ARGGidReedGable_a6824e49f",
+   "key": "ReedGable",
+   "delta": {
+    "tri": -7100,
+    "shapes": 0,
+    "coll": 0,
+    "vertices": -3897,
+    "bytes": -151716
+   },
+   "texturesAdded": [],
+   "texturesRemoved": []
+  },
+  {
+   "model": "near/ARGGidReedGable_ad6b1b2d0",
+   "key": "ReedGable",
+   "delta": {
+    "tri": -7100,
+    "shapes": 0,
+    "coll": 0,
+    "vertices": -3897,
+    "bytes": -151716
+   },
+   "texturesAdded": [],
+   "texturesRemoved": []
+  },
+  {
+   "model": "near/ARGGidReedGable_d29ee6694",
+   "key": "ReedGable",
+   "delta": {
+    "tri": -7100,
+    "shapes": 0,
+    "coll": 0,
+    "vertices": -3897,
+    "bytes": -151716
+   },
+   "texturesAdded": [],
+   "texturesRemoved": []
+  },
+  {
+   "model": "near/ARGGidReedGable_e7315d0b2",
+   "key": "ReedGable",
+   "delta": {
+    "tri": -7100,
+    "shapes": 0,
+    "coll": 0,
+    "vertices": -3897,
+    "bytes": -151716
+   },
+   "texturesAdded": [],
+   "texturesRemoved": []
+  }
+ ],
+ "trialDeltas": [
+  {
+   "id": 36,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 104875,
+     "shapes": 73,
+     "coll": 300
+    },
+    "far": {
+     "tri": 3958,
+     "shapes": 52,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -21300,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 37,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 98394,
+     "shapes": 59,
+     "coll": 264
+    },
+    "far": {
+     "tri": 3446,
+     "shapes": 39,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -21300,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 38,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 88182,
+     "shapes": 52,
+     "coll": 228
+    },
+    "far": {
+     "tri": 2648,
+     "shapes": 33,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -21300,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 39,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 105506,
+     "shapes": 75,
+     "coll": 312
+    },
+    "far": {
+     "tri": 3750,
+     "shapes": 51,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -21300,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 40,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 95294,
+     "shapes": 68,
+     "coll": 276
+    },
+    "far": {
+     "tri": 2952,
+     "shapes": 45,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -21300,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 41,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 105506,
+     "shapes": 75,
+     "coll": 312
+    },
+    "far": {
+     "tri": 3750,
+     "shapes": 51,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -21300,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 42,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 95294,
+     "shapes": 68,
+     "coll": 276
+    },
+    "far": {
+     "tri": 2952,
+     "shapes": 45,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -21300,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 43,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 105506,
+     "shapes": 75,
+     "coll": 312
+    },
+    "far": {
+     "tri": 3750,
+     "shapes": 51,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -21300,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 44,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 95294,
+     "shapes": 68,
+     "coll": 276
+    },
+    "far": {
+     "tri": 2952,
+     "shapes": 45,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -21300,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 45,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 126315,
+     "shapes": 76,
+     "coll": 300
+    },
+    "far": {
+     "tri": 4070,
+     "shapes": 51,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -28400,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 46,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 116103,
+     "shapes": 69,
+     "coll": 264
+    },
+    "far": {
+     "tri": 3272,
+     "shapes": 45,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -28400,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 47,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 133427,
+     "shapes": 92,
+     "coll": 348
+    },
+    "far": {
+     "tri": 4374,
+     "shapes": 63,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -28400,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 48,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 123215,
+     "shapes": 85,
+     "coll": 312
+    },
+    "far": {
+     "tri": 3576,
+     "shapes": 57,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -28400,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 49,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 133427,
+     "shapes": 92,
+     "coll": 348
+    },
+    "far": {
+     "tri": 4374,
+     "shapes": 63,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -28400,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 50,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 123215,
+     "shapes": 85,
+     "coll": 312
+    },
+    "far": {
+     "tri": 3576,
+     "shapes": 57,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -28400,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 51,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 133427,
+     "shapes": 92,
+     "coll": 348
+    },
+    "far": {
+     "tri": 4374,
+     "shapes": 63,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -28400,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 52,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 123215,
+     "shapes": 85,
+     "coll": 312
+    },
+    "far": {
+     "tri": 3576,
+     "shapes": 57,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -28400,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 53,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 154236,
+     "shapes": 93,
+     "coll": 336
+    },
+    "far": {
+     "tri": 4694,
+     "shapes": 63,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -35500,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 54,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 144024,
+     "shapes": 86,
+     "coll": 300
+    },
+    "far": {
+     "tri": 3896,
+     "shapes": 57,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -35500,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 55,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 161348,
+     "shapes": 109,
+     "coll": 384
+    },
+    "far": {
+     "tri": 4998,
+     "shapes": 75,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -35500,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 56,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 151136,
+     "shapes": 102,
+     "coll": 348
+    },
+    "far": {
+     "tri": 4200,
+     "shapes": 69,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -35500,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 57,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 161348,
+     "shapes": 109,
+     "coll": 384
+    },
+    "far": {
+     "tri": 4998,
+     "shapes": 75,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -35500,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 58,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 151136,
+     "shapes": 102,
+     "coll": 348
+    },
+    "far": {
+     "tri": 4200,
+     "shapes": 69,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -35500,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 59,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 161348,
+     "shapes": 109,
+     "coll": 384
+    },
+    "far": {
+     "tri": 4998,
+     "shapes": 75,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -35500,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 60,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 151136,
+     "shapes": 102,
+     "coll": 348
+    },
+    "far": {
+     "tri": 4200,
+     "shapes": 69,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -35500,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 61,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 210078,
+     "shapes": 127,
+     "coll": 408
+    },
+    "far": {
+     "tri": 5942,
+     "shapes": 87,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -49700,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 62,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 199866,
+     "shapes": 120,
+     "coll": 372
+    },
+    "far": {
+     "tri": 5144,
+     "shapes": 81,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -49700,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 63,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 217190,
+     "shapes": 143,
+     "coll": 456
+    },
+    "far": {
+     "tri": 6246,
+     "shapes": 99,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -49700,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 64,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 206978,
+     "shapes": 136,
+     "coll": 420
+    },
+    "far": {
+     "tri": 5448,
+     "shapes": 93,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -49700,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 65,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 217190,
+     "shapes": 143,
+     "coll": 456
+    },
+    "far": {
+     "tri": 6246,
+     "shapes": 99,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -49700,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 66,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 206978,
+     "shapes": 136,
+     "coll": 420
+    },
+    "far": {
+     "tri": 5448,
+     "shapes": 93,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -49700,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 67,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 217190,
+     "shapes": 143,
+     "coll": 456
+    },
+    "far": {
+     "tri": 6246,
+     "shapes": 99,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -49700,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 68,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 206978,
+     "shapes": 136,
+     "coll": 420
+    },
+    "far": {
+     "tri": 5448,
+     "shapes": 93,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -49700,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 72,
+   "recipe": "quay",
+   "before": {
+    "near": {
+     "tri": 218044,
+     "shapes": 52,
+     "coll": 264
+    },
+    "far": {
+     "tri": 5220,
+     "shapes": 34,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -78735,
+     "shapes": -6,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 73,
+   "recipe": "quay",
+   "before": {
+    "near": {
+     "tri": 421297,
+     "shapes": 94,
+     "coll": 420
+    },
+    "far": {
+     "tri": 13214,
+     "shapes": 63,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -157470,
+     "shapes": -12,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 89,
+   "recipe": "berth",
+   "before": {
+    "near": {
+     "tri": 196509,
+     "shapes": 77,
+     "coll": 372
+    },
+    "far": {
+     "tri": 6624,
+     "shapes": 36,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -54971,
+     "shapes": -3,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 389,
+   "recipe": "outshut",
+   "before": {
+    "near": {
+     "tri": 43637,
+     "shapes": 13,
+     "coll": 240
+    },
+    "far": {
+     "tri": 2532,
+     "shapes": 9,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -9138,
+     "shapes": -1,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 390,
+   "recipe": "outshut",
+   "before": {
+    "near": {
+     "tri": 50364,
+     "shapes": 13,
+     "coll": 252
+    },
+    "far": {
+     "tri": 2820,
+     "shapes": 9,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -10665,
+     "shapes": -1,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 391,
+   "recipe": "outshut",
+   "before": {
+    "near": {
+     "tri": 59859,
+     "shapes": 13,
+     "coll": 252
+    },
+    "far": {
+     "tri": 3028,
+     "shapes": 9,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -11252,
+     "shapes": -1,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 418,
+   "recipe": "quay",
+   "before": {
+    "near": {
+     "tri": 215418,
+     "shapes": 54,
+     "coll": 264
+    },
+    "far": {
+     "tri": 5316,
+     "shapes": 36,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -78735,
+     "shapes": -6,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 449,
+   "recipe": "precinct",
+   "before": {
+    "near": {
+     "tri": 564996,
+     "shapes": 510,
+     "coll": 8268
+    },
+    "far": {
+     "tri": 52528,
+     "shapes": 351,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -108333,
+     "shapes": -5,
+     "coll": -5304
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 464,
+   "recipe": "hut",
+   "before": {
+    "near": {
+     "tri": 157540,
+     "shapes": 115,
+     "coll": 384
+    },
+    "far": {
+     "tri": 4640,
+     "shapes": 81,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -35500,
+     "shapes": 0,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 465,
+   "recipe": "quay",
+   "before": {
+    "near": {
+     "tri": 427503,
+     "shapes": 106,
+     "coll": 420
+    },
+    "far": {
+     "tri": 13694,
+     "shapes": 73,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -157470,
+     "shapes": -12,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 467,
+   "recipe": "berth",
+   "before": {
+    "near": {
+     "tri": 196365,
+     "shapes": 77,
+     "coll": 372
+    },
+    "far": {
+     "tri": 6624,
+     "shapes": 36,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -54971,
+     "shapes": -3,
+     "coll": 0
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  },
+  {
+   "id": 477,
+   "recipe": "precinct",
+   "before": {
+    "near": {
+     "tri": 174868,
+     "shapes": 111,
+     "coll": 3168
+    },
+    "far": {
+     "tri": 16436,
+     "shapes": 73,
+     "coll": 0
+    }
+   },
+   "delta": {
+    "near": {
+     "tri": -33066,
+     "shapes": -1,
+     "coll": -1620
+    },
+    "far": {
+     "tri": 0,
+     "shapes": 0,
+     "coll": 0
+    }
+   }
+  }
+ ],
+ "largest": {
+  "near/tri": [
+   [
+    405,
+    "market-row",
+    513593
+   ],
+   [
+    449,
+    "precinct",
+    456663
+   ],
+   [
+    181,
+    "row",
+    416448
+   ],
+   [
+    180,
+    "row",
+    371971
+   ],
+   [
+    139,
+    "house",
+    345345
+   ],
+   [
+    179,
+    "row",
+    327498
+   ],
+   [
+    35,
+    "house",
+    324038
+   ],
+   [
+    172,
+    "watchwalk",
+    312301
+   ],
+   [
+    432,
+    "arena",
+    307245
+   ],
+   [
+    437,
+    "arena-house",
+    305343
+   ]
+  ],
+  "near/shapes": [
+   [
+    405,
+    "market-row",
+    735
+   ],
+   [
+    181,
+    "row",
+    731
+   ],
+   [
+    180,
+    "row",
+    661
+   ],
+   [
+    432,
+    "arena",
+    635
+   ],
+   [
+    435,
+    "arena-house",
+    598
+   ],
+   [
+    179,
+    "row",
+    591
+   ],
+   [
+    437,
+    "arena-house",
+    581
+   ],
+   [
+    434,
+    "arena-house",
+    555
+   ],
+   [
+    35,
+    "house",
+    533
+   ],
+   [
+    436,
+    "arena-house",
+    520
+   ]
+  ],
+  "near/coll": [
+   [
+    126,
+    "ruins",
+    9048
+   ],
+   [
+    118,
+    "ruins",
+    7512
+   ],
+   [
+    172,
+    "watchwalk",
+    7500
+   ],
+   [
+    127,
+    "ruins",
+    7164
+   ],
+   [
+    170,
+    "watchwalk",
+    7140
+   ],
+   [
+    173,
+    "watchwalk",
+    7116
+   ],
+   [
+    171,
+    "watchwalk",
+    6636
+   ],
+   [
+    435,
+    "arena-house",
+    6252
+   ],
+   [
+    119,
+    "ruins",
+    5628
+   ],
+   [
+    437,
+    "arena-house",
+    5580
+   ]
+  ],
+  "far/tri": [
+   [
+    173,
+    "watchwalk",
+    74412
+   ],
+   [
+    172,
+    "watchwalk",
+    58156
+   ],
+   [
+    405,
+    "market-row",
+    56500
+   ],
+   [
+    170,
+    "watchwalk",
+    52612
+   ],
+   [
+    449,
+    "precinct",
+    52528
+   ],
+   [
+    432,
+    "arena",
+    50382
+   ],
+   [
+    435,
+    "arena-house",
+    46348
+   ],
+   [
+    437,
+    "arena-house",
+    44724
+   ],
+   [
+    434,
+    "arena-house",
+    43860
+   ],
+   [
+    125,
+    "ruins",
+    42948
+   ]
+  ],
+  "far/shapes": [
+   [
+    405,
+    "market-row",
+    615
+   ],
+   [
+    432,
+    "arena",
+    603
+   ],
+   [
+    435,
+    "arena-house",
+    544
+   ],
+   [
+    181,
+    "row",
+    541
+   ],
+   [
+    437,
+    "arena-house",
+    540
+   ],
+   [
+    434,
+    "arena-house",
+    508
+   ],
+   [
+    409,
+    "ceremonial-stair",
+    501
+   ],
+   [
+    410,
+    "ceremonial-stair",
+    501
+   ],
+   [
+    411,
+    "ceremonial-stair",
+    501
+   ],
+   [
+    436,
+    "arena-house",
+    488
+   ]
+  ],
+  "far/coll": [
+   [
+    0,
+    "house",
+    0
+   ],
+   [
+    1,
+    "house",
+    0
+   ],
+   [
+    2,
+    "house",
+    0
+   ],
+   [
+    3,
+    "house",
+    0
+   ],
+   [
+    4,
+    "house",
+    0
+   ],
+   [
+    5,
+    "house",
+    0
+   ],
+   [
+    6,
+    "house",
+    0
+   ],
+   [
+    7,
+    "house",
+    0
+   ],
+   [
+    8,
+    "house",
+    0
+   ],
+   [
+    9,
+    "house",
+    0
+   ]
+  ]
+ },
+ "changesByRecipe": {
+  "hut": 34,
+  "quay": 4,
+  "berth": 2,
+  "outshut": 3,
+  "precinct": 2
+ }
+}

@@ -1,0 +1,1146 @@
+{
+  "refit": "f0033321b8291f6dd7eb5c7b11e4507eb1f274adf6246d623a69f6c968dfeb25",
+  "writer": "4b308e7635254439a1d5dfbb745e68dc1cbe6a294b2951cbccdadd6b6d70ff79",
+  "top": 10,
+  "scope": "Independent trial placements and distinct scale variants. Shapes are NIF batches. No estimate of runtime draw calls, culling, lighting or frame time.",
+  "basis": "Stock groups use the original key and trial groups use the recipe. Each peak has its own witness. Limits flag every sample above the stated value, including unranked alternates.",
+  "units": {
+    "tri": "render triangles",
+    "shapes": "BSTriShape count",
+    "coll": "collision triangles",
+    "bytes": "NIF bytes"
+  },
+  "missingFar": {
+    "models": [
+      "ARGGidCreeper_1eacc7f2f",
+      "ARGGidCreeper_46111c793",
+      "ARGGidCreeper_62a6f46de",
+      "ARGGidCreeper_9b7b702cd",
+      "ARGGidCreeper_d3c57046f",
+      "ARGGidIvy_0a30892c9",
+      "ARGGidIvy_0f623650f",
+      "ARGGidIvy_10302c86c",
+      "ARGGidIvy_122f85781",
+      "ARGGidIvy_156f24648",
+      "ARGGidIvy_1a2ddaed0",
+      "ARGGidIvy_23a017158",
+      "ARGGidIvy_4466f7999",
+      "ARGGidIvy_58db4d7c2",
+      "ARGGidIvy_5e49a0676",
+      "ARGGidIvy_6554cdc6f",
+      "ARGGidIvy_69fd6b942",
+      "ARGGidIvy_6ae96dd34",
+      "ARGGidIvy_8b920b291",
+      "ARGGidIvy_8e1fe7378",
+      "ARGGidIvy_944ed55ec",
+      "ARGGidIvy_9aaf2e0b9",
+      "ARGGidIvy_d3d35721b",
+      "ARGGidIvy_d4ec41256",
+      "ARGGidIvy_ddd1deff8",
+      "ARGGidIvy_e65e9dfd7",
+      "ARGGidIvy_f47775b46",
+      "ARGGidIvy_f8dfac7cd"
+    ],
+    "placementsByTrial": {
+      "109": 4,
+      "110": 4,
+      "111": 4,
+      "112": 4,
+      "116": 4,
+      "117": 4,
+      "118": 4,
+      "119": 4,
+      "120": 6,
+      "124": 6,
+      "125": 4,
+      "126": 4,
+      "127": 4,
+      "128": 8,
+      "132": 7,
+      "170": 5,
+      "171": 3,
+      "176": 5,
+      "177": 5,
+      "178": 7,
+      "397": 5,
+      "402": 1,
+      "403": 1,
+      "409": 6,
+      "410": 6,
+      "411": 6,
+      "432": 6,
+      "434": 5,
+      "435": 5,
+      "436": 5,
+      "437": 5,
+      "438": 2,
+      "440": 1,
+      "443": 5,
+      "444": 6,
+      "445": 8,
+      "473": 1
+    },
+    "placementsByKey": {
+      "Creeper": 36,
+      "Ivy": 134
+    }
+  },
+  "limits": {},
+  "exceededLimits": [],
+  "stock": {
+    "near": {
+      "samples": 572,
+      "groups": 456,
+      "tri": {
+        "top": [
+          {
+            "group": "Hip11x3",
+            "alternatives": 1,
+            "min": 140698,
+            "peak": 140698,
+            "witness": "ARGGidHip11x3"
+          },
+          {
+            "group": "ArcadeRoof12",
+            "alternatives": 1,
+            "min": 127811,
+            "peak": 127811,
+            "witness": "ARGGidArcadeRoof12"
+          },
+          {
+            "group": "ArcadeRoof11",
+            "alternatives": 1,
+            "min": 118786,
+            "peak": 118786,
+            "witness": "ARGGidArcadeRoof11"
+          },
+          {
+            "group": "ArcadeRoof10",
+            "alternatives": 1,
+            "min": 109298,
+            "peak": 109298,
+            "witness": "ARGGidArcadeRoof10"
+          },
+          {
+            "group": "Hip8x3",
+            "alternatives": 1,
+            "min": 107832,
+            "peak": 107832,
+            "witness": "ARGGidHip8x3"
+          },
+          {
+            "group": "ArcadeRoof9",
+            "alternatives": 1,
+            "min": 100490,
+            "peak": 100490,
+            "witness": "ARGGidArcadeRoof9"
+          },
+          {
+            "group": "Hip7x3",
+            "alternatives": 1,
+            "min": 97179,
+            "peak": 97179,
+            "witness": "ARGGidHip7x3"
+          },
+          {
+            "group": "ArcadeRoof8",
+            "alternatives": 1,
+            "min": 91521,
+            "peak": 91521,
+            "witness": "ARGGidArcadeRoof8"
+          },
+          {
+            "group": "Hip6x3",
+            "alternatives": 1,
+            "min": 86516,
+            "peak": 86516,
+            "witness": "ARGGidHip6x3"
+          },
+          {
+            "group": "PavementWalkac09276d8a70",
+            "alternatives": 1,
+            "min": 85638,
+            "peak": 85638,
+            "witness": "ARGGidPavementWalkac09276d8a70"
+          }
+        ]
+      },
+      "shapes": {
+        "top": [
+          {
+            "group": "ArcadeRoof12",
+            "alternatives": 1,
+            "min": 16,
+            "peak": 16,
+            "witness": "ARGGidArcadeRoof12"
+          },
+          {
+            "group": "ArcadeRoof10",
+            "alternatives": 1,
+            "min": 15,
+            "peak": 15,
+            "witness": "ARGGidArcadeRoof10"
+          },
+          {
+            "group": "ArcadeRoof11",
+            "alternatives": 1,
+            "min": 15,
+            "peak": 15,
+            "witness": "ARGGidArcadeRoof11"
+          },
+          {
+            "group": "ArcadeRoof8",
+            "alternatives": 1,
+            "min": 15,
+            "peak": 15,
+            "witness": "ARGGidArcadeRoof8"
+          },
+          {
+            "group": "ArcadeRoof9",
+            "alternatives": 1,
+            "min": 15,
+            "peak": 15,
+            "witness": "ARGGidArcadeRoof9"
+          },
+          {
+            "group": "RimLink112ccb98fc7f",
+            "alternatives": 1,
+            "min": 15,
+            "peak": 15,
+            "witness": "ARGGidRimLink112ccb98fc7f"
+          },
+          {
+            "group": "ArcadeRoof3",
+            "alternatives": 1,
+            "min": 14,
+            "peak": 14,
+            "witness": "ARGGidArcadeRoof3"
+          },
+          {
+            "group": "ArcadeRoof4",
+            "alternatives": 1,
+            "min": 14,
+            "peak": 14,
+            "witness": "ARGGidArcadeRoof4"
+          },
+          {
+            "group": "ArcadeRoof6",
+            "alternatives": 1,
+            "min": 14,
+            "peak": 14,
+            "witness": "ARGGidArcadeRoof6"
+          },
+          {
+            "group": "QuayCanopy",
+            "alternatives": 1,
+            "min": 14,
+            "peak": 14,
+            "witness": "ARGGidQuayCanopy"
+          }
+        ]
+      },
+      "coll": {
+        "top": [
+          {
+            "group": "Arena",
+            "alternatives": 1,
+            "min": 3012,
+            "peak": 3012,
+            "witness": "ARGGidArena"
+          },
+          {
+            "group": "KeepWard",
+            "alternatives": 1,
+            "min": 1956,
+            "peak": 1956,
+            "witness": "ARGGidKeepWard"
+          },
+          {
+            "group": "WatchDrum",
+            "alternatives": 1,
+            "min": 1896,
+            "peak": 1896,
+            "witness": "ARGGidWatchDrum"
+          },
+          {
+            "group": "RimLink112ccb98fc7f",
+            "alternatives": 1,
+            "min": 1200,
+            "peak": 1200,
+            "witness": "ARGGidRimLink112ccb98fc7f"
+          },
+          {
+            "group": "QuayFlight",
+            "alternatives": 1,
+            "min": 828,
+            "peak": 828,
+            "witness": "ARGGidQuayFlight"
+          },
+          {
+            "group": "PavementBed361983765627",
+            "alternatives": 1,
+            "min": 720,
+            "peak": 720,
+            "witness": "ARGGidPavementBed361983765627"
+          },
+          {
+            "group": "RimLink0386486ca2d2",
+            "alternatives": 1,
+            "min": 696,
+            "peak": 696,
+            "witness": "ARGGidRimLink0386486ca2d2"
+          },
+          {
+            "group": "RimLink359ed24ee8a8",
+            "alternatives": 1,
+            "min": 660,
+            "peak": 660,
+            "witness": "ARGGidRimLink359ed24ee8a8"
+          },
+          {
+            "group": "WardReturnRJ336036230012691191",
+            "alternatives": 1,
+            "min": 624,
+            "peak": 624,
+            "witness": "ARGGidWardReturnRJ336036230012691191"
+          },
+          {
+            "group": "WardReturnLJ336036230012691191",
+            "alternatives": 1,
+            "min": 612,
+            "peak": 612,
+            "witness": "ARGGidWardReturnLJ336036230012691191"
+          }
+        ]
+      },
+      "bytes": {
+        "top": [
+          {
+            "group": "Hip11x3",
+            "alternatives": 1,
+            "min": 7152000,
+            "peak": 7152000,
+            "witness": "ARGGidHip11x3"
+          },
+          {
+            "group": "ArcadeRoof12",
+            "alternatives": 1,
+            "min": 6364486,
+            "peak": 6364486,
+            "witness": "ARGGidArcadeRoof12"
+          },
+          {
+            "group": "PavementWalkac09276d8a70",
+            "alternatives": 1,
+            "min": 5930858,
+            "peak": 5930858,
+            "witness": "ARGGidPavementWalkac09276d8a70"
+          },
+          {
+            "group": "ArcadeRoof11",
+            "alternatives": 1,
+            "min": 5866399,
+            "peak": 5866399,
+            "witness": "ARGGidArcadeRoof11"
+          },
+          {
+            "group": "Hip8x3",
+            "alternatives": 1,
+            "min": 5452663,
+            "peak": 5452663,
+            "witness": "ARGGidHip8x3"
+          },
+          {
+            "group": "ArcadeRoof10",
+            "alternatives": 1,
+            "min": 5405655,
+            "peak": 5405655,
+            "witness": "ARGGidArcadeRoof10"
+          },
+          {
+            "group": "ArcadeRoof9",
+            "alternatives": 1,
+            "min": 4986427,
+            "peak": 4986427,
+            "witness": "ARGGidArcadeRoof9"
+          },
+          {
+            "group": "Hip7x3",
+            "alternatives": 1,
+            "min": 4900878,
+            "peak": 4900878,
+            "witness": "ARGGidHip7x3"
+          },
+          {
+            "group": "ArcadeRoof8",
+            "alternatives": 1,
+            "min": 4519641,
+            "peak": 4519641,
+            "witness": "ARGGidArcadeRoof8"
+          },
+          {
+            "group": "Hip6x3",
+            "alternatives": 1,
+            "min": 4381200,
+            "peak": 4381200,
+            "witness": "ARGGidHip6x3"
+          }
+        ]
+      }
+    },
+    "far": {
+      "samples": 544,
+      "groups": 454,
+      "tri": {
+        "top": [
+          {
+            "group": "Arena",
+            "alternatives": 1,
+            "min": 14036,
+            "peak": 14036,
+            "witness": "ARGGidArena"
+          },
+          {
+            "group": "PavementWalkac09276d8a70",
+            "alternatives": 1,
+            "min": 7636,
+            "peak": 7636,
+            "witness": "ARGGidPavementWalkac09276d8a70"
+          },
+          {
+            "group": "Belvedere",
+            "alternatives": 1,
+            "min": 7174,
+            "peak": 7174,
+            "witness": "ARGGidBelvedere"
+          },
+          {
+            "group": "WatchDrum",
+            "alternatives": 1,
+            "min": 5912,
+            "peak": 5912,
+            "witness": "ARGGidWatchDrum"
+          },
+          {
+            "group": "KeepWard",
+            "alternatives": 1,
+            "min": 4752,
+            "peak": 4752,
+            "witness": "ARGGidKeepWard"
+          },
+          {
+            "group": "Bastion",
+            "alternatives": 1,
+            "min": 4236,
+            "peak": 4236,
+            "witness": "ARGGidBastion"
+          },
+          {
+            "group": "ArcadeRoof12",
+            "alternatives": 1,
+            "min": 4040,
+            "peak": 4040,
+            "witness": "ARGGidArcadeRoof12"
+          },
+          {
+            "group": "Saxhleel",
+            "alternatives": 1,
+            "min": 3912,
+            "peak": 3912,
+            "witness": "ARGGidSaxhleel"
+          },
+          {
+            "group": "ArcadeRoof11",
+            "alternatives": 1,
+            "min": 3824,
+            "peak": 3824,
+            "witness": "ARGGidArcadeRoof11"
+          },
+          {
+            "group": "Davit",
+            "alternatives": 1,
+            "min": 3710,
+            "peak": 3710,
+            "witness": "ARGGidDavit"
+          }
+        ]
+      },
+      "shapes": {
+        "top": [
+          {
+            "group": "ArcadeRoof10",
+            "alternatives": 1,
+            "min": 13,
+            "peak": 13,
+            "witness": "ARGGidArcadeRoof10"
+          },
+          {
+            "group": "ArcadeRoof11",
+            "alternatives": 1,
+            "min": 13,
+            "peak": 13,
+            "witness": "ARGGidArcadeRoof11"
+          },
+          {
+            "group": "ArcadeRoof12",
+            "alternatives": 1,
+            "min": 13,
+            "peak": 13,
+            "witness": "ARGGidArcadeRoof12"
+          },
+          {
+            "group": "ArcadeRoof2",
+            "alternatives": 1,
+            "min": 13,
+            "peak": 13,
+            "witness": "ARGGidArcadeRoof2"
+          },
+          {
+            "group": "ArcadeRoof3",
+            "alternatives": 1,
+            "min": 13,
+            "peak": 13,
+            "witness": "ARGGidArcadeRoof3"
+          },
+          {
+            "group": "ArcadeRoof4",
+            "alternatives": 1,
+            "min": 13,
+            "peak": 13,
+            "witness": "ARGGidArcadeRoof4"
+          },
+          {
+            "group": "ArcadeRoof6",
+            "alternatives": 1,
+            "min": 13,
+            "peak": 13,
+            "witness": "ARGGidArcadeRoof6"
+          },
+          {
+            "group": "ArcadeRoof8",
+            "alternatives": 1,
+            "min": 13,
+            "peak": 13,
+            "witness": "ARGGidArcadeRoof8"
+          },
+          {
+            "group": "ArcadeRoof9",
+            "alternatives": 1,
+            "min": 13,
+            "peak": 13,
+            "witness": "ARGGidArcadeRoof9"
+          },
+          {
+            "group": "QuayCanopy",
+            "alternatives": 1,
+            "min": 13,
+            "peak": 13,
+            "witness": "ARGGidQuayCanopy"
+          }
+        ]
+      },
+      "coll": {
+        "top": [
+          {
+            "group": "Abutment",
+            "alternatives": 1,
+            "min": 0,
+            "peak": 0,
+            "witness": "ARGGidAbutment"
+          },
+          {
+            "group": "Apron",
+            "alternatives": 2,
+            "min": 0,
+            "peak": 0,
+            "witness": "ARGGidApron"
+          },
+          {
+            "group": "ArcadeRoof10",
+            "alternatives": 1,
+            "min": 0,
+            "peak": 0,
+            "witness": "ARGGidArcadeRoof10"
+          },
+          {
+            "group": "ArcadeRoof11",
+            "alternatives": 1,
+            "min": 0,
+            "peak": 0,
+            "witness": "ARGGidArcadeRoof11"
+          },
+          {
+            "group": "ArcadeRoof12",
+            "alternatives": 1,
+            "min": 0,
+            "peak": 0,
+            "witness": "ARGGidArcadeRoof12"
+          },
+          {
+            "group": "ArcadeRoof2",
+            "alternatives": 1,
+            "min": 0,
+            "peak": 0,
+            "witness": "ARGGidArcadeRoof2"
+          },
+          {
+            "group": "ArcadeRoof3",
+            "alternatives": 1,
+            "min": 0,
+            "peak": 0,
+            "witness": "ARGGidArcadeRoof3"
+          },
+          {
+            "group": "ArcadeRoof4",
+            "alternatives": 1,
+            "min": 0,
+            "peak": 0,
+            "witness": "ARGGidArcadeRoof4"
+          },
+          {
+            "group": "ArcadeRoof6",
+            "alternatives": 1,
+            "min": 0,
+            "peak": 0,
+            "witness": "ARGGidArcadeRoof6"
+          },
+          {
+            "group": "ArcadeRoof8",
+            "alternatives": 1,
+            "min": 0,
+            "peak": 0,
+            "witness": "ARGGidArcadeRoof8"
+          }
+        ]
+      },
+      "bytes": {
+        "top": [
+          {
+            "group": "Arena",
+            "alternatives": 1,
+            "min": 1086916,
+            "peak": 1086916,
+            "witness": "ARGGidArena"
+          },
+          {
+            "group": "PavementWalkac09276d8a70",
+            "alternatives": 1,
+            "min": 501461,
+            "peak": 501461,
+            "witness": "ARGGidPavementWalkac09276d8a70"
+          },
+          {
+            "group": "Belvedere",
+            "alternatives": 1,
+            "min": 450104,
+            "peak": 450104,
+            "witness": "ARGGidBelvedere"
+          },
+          {
+            "group": "WatchDrum",
+            "alternatives": 1,
+            "min": 396045,
+            "peak": 396045,
+            "witness": "ARGGidWatchDrum"
+          },
+          {
+            "group": "ArcadeRoof12",
+            "alternatives": 1,
+            "min": 306318,
+            "peak": 306318,
+            "witness": "ARGGidArcadeRoof12"
+          },
+          {
+            "group": "KeepWard",
+            "alternatives": 1,
+            "min": 299901,
+            "peak": 299901,
+            "witness": "ARGGidKeepWard"
+          },
+          {
+            "group": "Saxhleel",
+            "alternatives": 1,
+            "min": 297103,
+            "peak": 297103,
+            "witness": "ARGGidSaxhleel"
+          },
+          {
+            "group": "ArcadeRoof11",
+            "alternatives": 1,
+            "min": 285618,
+            "peak": 285618,
+            "witness": "ARGGidArcadeRoof11"
+          },
+          {
+            "group": "Bastion",
+            "alternatives": 1,
+            "min": 278912,
+            "peak": 278912,
+            "witness": "ARGGidBastion"
+          },
+          {
+            "group": "ArcadeRoof10",
+            "alternatives": 1,
+            "min": 270938,
+            "peak": 270938,
+            "witness": "ARGGidArcadeRoof10"
+          }
+        ]
+      }
+    }
+  },
+  "trial": {
+    "near": {
+      "samples": 478,
+      "groups": 54,
+      "tri": {
+        "top": [
+          {
+            "group": "market-row",
+            "alternatives": 2,
+            "min": 288853,
+            "peak": 513593,
+            "witness": 405
+          },
+          {
+            "group": "precinct",
+            "alternatives": 2,
+            "min": 141802,
+            "peak": 456663,
+            "witness": 449
+          },
+          {
+            "group": "row",
+            "alternatives": 3,
+            "min": 327498,
+            "peak": 416448,
+            "witness": 181
+          },
+          {
+            "group": "house",
+            "alternatives": 61,
+            "min": 36173,
+            "peak": 345345,
+            "witness": 139
+          },
+          {
+            "group": "watchwalk",
+            "alternatives": 4,
+            "min": 212776,
+            "peak": 312301,
+            "witness": 172
+          },
+          {
+            "group": "arena",
+            "alternatives": 1,
+            "min": 307245,
+            "peak": 307245,
+            "witness": 432
+          },
+          {
+            "group": "arena-house",
+            "alternatives": 4,
+            "min": 259715,
+            "peak": 305343,
+            "witness": 437
+          },
+          {
+            "group": "cloister",
+            "alternatives": 3,
+            "min": 158034,
+            "peak": 304510,
+            "witness": 178
+          },
+          {
+            "group": "terrace-row",
+            "alternatives": 1,
+            "min": 298589,
+            "peak": 298589,
+            "witness": 146
+          },
+          {
+            "group": "quay",
+            "alternatives": 4,
+            "min": 136683,
+            "peak": 270033,
+            "witness": 465
+          }
+        ]
+      },
+      "shapes": {
+        "top": [
+          {
+            "group": "market-row",
+            "alternatives": 2,
+            "min": 423,
+            "peak": 735,
+            "witness": 405
+          },
+          {
+            "group": "row",
+            "alternatives": 3,
+            "min": 591,
+            "peak": 731,
+            "witness": 181
+          },
+          {
+            "group": "arena",
+            "alternatives": 1,
+            "min": 635,
+            "peak": 635,
+            "witness": 432
+          },
+          {
+            "group": "arena-house",
+            "alternatives": 4,
+            "min": 520,
+            "peak": 598,
+            "witness": 435
+          },
+          {
+            "group": "house",
+            "alternatives": 61,
+            "min": 51,
+            "peak": 533,
+            "witness": 35
+          },
+          {
+            "group": "ceremonial-stair",
+            "alternatives": 3,
+            "min": 513,
+            "peak": 513,
+            "witness": 409
+          },
+          {
+            "group": "precinct",
+            "alternatives": 2,
+            "min": 110,
+            "peak": 505,
+            "witness": 449
+          },
+          {
+            "group": "terrace-row",
+            "alternatives": 1,
+            "min": 435,
+            "peak": 435,
+            "witness": 146
+          },
+          {
+            "group": "curtain-band",
+            "alternatives": 2,
+            "min": 405,
+            "peak": 405,
+            "witness": 406
+          },
+          {
+            "group": "cloister",
+            "alternatives": 3,
+            "min": 196,
+            "peak": 404,
+            "witness": 178
+          }
+        ]
+      },
+      "coll": {
+        "top": [
+          {
+            "group": "ruins",
+            "alternatives": 9,
+            "min": 1188,
+            "peak": 9048,
+            "witness": 126
+          },
+          {
+            "group": "watchwalk",
+            "alternatives": 4,
+            "min": 6636,
+            "peak": 7500,
+            "witness": 172
+          },
+          {
+            "group": "arena-house",
+            "alternatives": 4,
+            "min": 4692,
+            "peak": 6252,
+            "witness": 435
+          },
+          {
+            "group": "arena",
+            "alternatives": 1,
+            "min": 4920,
+            "peak": 4920,
+            "witness": 432
+          },
+          {
+            "group": "market-row",
+            "alternatives": 2,
+            "min": 2208,
+            "peak": 3900,
+            "witness": 405
+          },
+          {
+            "group": "curtain-band",
+            "alternatives": 2,
+            "min": 3168,
+            "peak": 3600,
+            "witness": 407
+          },
+          {
+            "group": "terrace-row",
+            "alternatives": 1,
+            "min": 3456,
+            "peak": 3456,
+            "witness": 146
+          },
+          {
+            "group": "south-watch",
+            "alternatives": 4,
+            "min": 2052,
+            "peak": 3444,
+            "witness": 166
+          },
+          {
+            "group": "row",
+            "alternatives": 3,
+            "min": 2592,
+            "peak": 3360,
+            "witness": 181
+          },
+          {
+            "group": "pit",
+            "alternatives": 1,
+            "min": 3012,
+            "peak": 3012,
+            "witness": 152
+          }
+        ]
+      }
+    },
+    "far": {
+      "samples": 478,
+      "groups": 54,
+      "tri": {
+        "top": [
+          {
+            "group": "watchwalk",
+            "alternatives": 4,
+            "min": 39356,
+            "peak": 74412,
+            "witness": 173
+          },
+          {
+            "group": "market-row",
+            "alternatives": 2,
+            "min": 32614,
+            "peak": 56500,
+            "witness": 405
+          },
+          {
+            "group": "precinct",
+            "alternatives": 2,
+            "min": 16436,
+            "peak": 52528,
+            "witness": 449
+          },
+          {
+            "group": "arena",
+            "alternatives": 1,
+            "min": 50382,
+            "peak": 50382,
+            "witness": 432
+          },
+          {
+            "group": "arena-house",
+            "alternatives": 4,
+            "min": 42172,
+            "peak": 46348,
+            "witness": 435
+          },
+          {
+            "group": "ruins",
+            "alternatives": 9,
+            "min": 10764,
+            "peak": 42948,
+            "witness": 125
+          },
+          {
+            "group": "curtain-band",
+            "alternatives": 2,
+            "min": 34700,
+            "peak": 35516,
+            "witness": 407
+          },
+          {
+            "group": "terrace-row",
+            "alternatives": 1,
+            "min": 31244,
+            "peak": 31244,
+            "witness": 146
+          },
+          {
+            "group": "ceremonial-stair",
+            "alternatives": 3,
+            "min": 29632,
+            "peak": 29632,
+            "witness": 409
+          },
+          {
+            "group": "row",
+            "alternatives": 3,
+            "min": 20828,
+            "peak": 25028,
+            "witness": 181
+          }
+        ]
+      },
+      "shapes": {
+        "top": [
+          {
+            "group": "market-row",
+            "alternatives": 2,
+            "min": 357,
+            "peak": 615,
+            "witness": 405
+          },
+          {
+            "group": "arena",
+            "alternatives": 1,
+            "min": 603,
+            "peak": 603,
+            "witness": 432
+          },
+          {
+            "group": "arena-house",
+            "alternatives": 4,
+            "min": 488,
+            "peak": 544,
+            "witness": 435
+          },
+          {
+            "group": "row",
+            "alternatives": 3,
+            "min": 417,
+            "peak": 541,
+            "witness": 181
+          },
+          {
+            "group": "ceremonial-stair",
+            "alternatives": 3,
+            "min": 501,
+            "peak": 501,
+            "witness": 409
+          },
+          {
+            "group": "house",
+            "alternatives": 61,
+            "min": 36,
+            "peak": 485,
+            "witness": 139
+          },
+          {
+            "group": "curtain-band",
+            "alternatives": 2,
+            "min": 379,
+            "peak": 379,
+            "witness": 406
+          },
+          {
+            "group": "terrace-row",
+            "alternatives": 1,
+            "min": 377,
+            "peak": 377,
+            "witness": 146
+          },
+          {
+            "group": "cloister",
+            "alternatives": 3,
+            "min": 172,
+            "peak": 368,
+            "witness": 178
+          },
+          {
+            "group": "precinct",
+            "alternatives": 2,
+            "min": 73,
+            "peak": 351,
+            "witness": 449
+          }
+        ]
+      },
+      "coll": {
+        "top": [
+          {
+            "group": "arena",
+            "alternatives": 1,
+            "min": 0,
+            "peak": 0,
+            "witness": 432
+          },
+          {
+            "group": "arena-house",
+            "alternatives": 4,
+            "min": 0,
+            "peak": 0,
+            "witness": 434
+          },
+          {
+            "group": "arena-join",
+            "alternatives": 1,
+            "min": 0,
+            "peak": 0,
+            "witness": 433
+          },
+          {
+            "group": "berth",
+            "alternatives": 6,
+            "min": 0,
+            "peak": 0,
+            "witness": 88
+          },
+          {
+            "group": "boardwalk",
+            "alternatives": 3,
+            "min": 0,
+            "peak": 0,
+            "witness": 114
+          },
+          {
+            "group": "bridge",
+            "alternatives": 3,
+            "min": 0,
+            "peak": 0,
+            "witness": 113
+          },
+          {
+            "group": "ceremonial-stair",
+            "alternatives": 3,
+            "min": 0,
+            "peak": 0,
+            "witness": 409
+          },
+          {
+            "group": "cloister",
+            "alternatives": 3,
+            "min": 0,
+            "peak": 0,
+            "witness": 176
+          },
+          {
+            "group": "common",
+            "alternatives": 2,
+            "min": 0,
+            "peak": 0,
+            "witness": 415
+          },
+          {
+            "group": "council",
+            "alternatives": 2,
+            "min": 0,
+            "peak": 0,
+            "witness": 150
+          }
+        ]
+      }
+    }
+  }
+}

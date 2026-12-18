@@ -288,6 +288,38 @@
             "Review/Physical/L1-01/eb61f2a3f451759baf0701797eba4f10aa0dc21873b85879d59d14f0dd0b79cb-test.log": "eb61f2a3f451759baf0701797eba4f10aa0dc21873b85879d59d14f0dd0b79cb",
             "Review/Physical/L1-01/139bc190abf007407b95d5e42291692a7a335f5fc43381d731412b3289a146f9-L1-16.json": "139bc190abf007407b95d5e42291692a7a335f5fc43381d731412b3289a146f9"
           }
+        },
+        {
+          "scope": "e27844f2fe58cfe24ff95ddc281ba43a275a045d693925956ef202efd44b1393",
+          "reviewer": "Codex differential review 168",
+          "result": "Trace coverage now includes bound sheaves and split fibres. The cabin reports nine separate groups and long-edge candidates. Keep both warnings for placement review. Both distance variants were decoded.",
+          "original": "b4ff8050bd3dd43c53cb283236c829a85705074e02245f89b1d4e007141e61e1",
+          "inputs": {
+            "src/keep_parts.py": "8d8b510feca1e45380a61a9273404f81b5c95c67e1e960f604899f29c17df152",
+            "src/reed_stock.py": "d5551d46ba7401293d0b205b47d7b4be0bc8c6b235c54272d4c1faa7cf6c81ac",
+            "src/stock_followup.py": "3e821f352581958d0f361babce368a8d8792b2f8797768b5ce08d92ab4a311fd",
+            "src/stock_lens.py": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101",
+            "src/stock_surfaces.py": "27cf152c975994db748040b931310acbbabbaa62bd059258e765f6362f094f6b",
+            "src/stock_trace.py": "b356dcbafeb5c0c0449f9202f11bdeac12bdd29d9238faa8051c30215778c3fa"
+          },
+          "evidence": {
+            "Review/Physical/L1-01/9b4cd92d2fc1ed4a746a49cb506a1c32e5e1fa13192c8ee097ca88d89b1c069f-suite165.log": "9b4cd92d2fc1ed4a746a49cb506a1c32e5e1fa13192c8ee097ca88d89b1c069f",
+            "Review/Physical/L1-01/fba79651fe66d25245c373b7e8e75d24146373d00ce45cf6593f0009c84d49f4-summary.json": "fba79651fe66d25245c373b7e8e75d24146373d00ce45cf6593f0009c84d49f4",
+            "Review/Physical/L1-01/ae744c022a29cbae5ef72cd5ec0323fbcb9868f6836bda6b0f94278493e41d71-L1-01.json": "ae744c022a29cbae5ef72cd5ec0323fbcb9868f6836bda6b0f94278493e41d71",
+            "Review/Physical/L1-01/aa759419c11af8fb806f0651301d08eb0c4db76834a7703408c45d1e06f81a57-sill.json": "aa759419c11af8fb806f0651301d08eb0c4db76834a7703408c45d1e06f81a57",
+            "Review/Physical/L1-01/065a5458d88bd96b6350bcd80452dff497b4d6dc8e29b53b2f4c403d933bd5c2-lens-tests.log": "065a5458d88bd96b6350bcd80452dff497b4d6dc8e29b53b2f4c403d933bd5c2",
+            "Review/Physical/L1-01/844cbfd82c9621710a29e7785a17b1527922d26c5732a90e66fba2dfde546e56-captured.json": "844cbfd82c9621710a29e7785a17b1527922d26c5732a90e66fba2dfde546e56",
+            "Review/Physical/L1-01/0106d0fddc33310bea6745e79b034264428b6b96f8fd38bc0f849805b1b47041-trace.diff": "0106d0fddc33310bea6745e79b034264428b6b96f8fd38bc0f849805b1b47041",
+            "Review/Physical/L1-01/eb61f2a3f451759baf0701797eba4f10aa0dc21873b85879d59d14f0dd0b79cb-test.log": "eb61f2a3f451759baf0701797eba4f10aa0dc21873b85879d59d14f0dd0b79cb",
+            "Review/Physical/L1-01/139bc190abf007407b95d5e42291692a7a335f5fc43381d731412b3289a146f9-L1-16.json": "139bc190abf007407b95d5e42291692a7a335f5fc43381d731412b3289a146f9",
+            "Review/Physical/L1-01/ebb2c3be0db7dd4d6becd346b618e7d395ca8276634302c7f38e4f9405a086c5-unit175.log": "ebb2c3be0db7dd4d6becd346b618e7d395ca8276634302c7f38e4f9405a086c5",
+            "Review/Physical/L1-01/7d589f35962925756a58642abd7540fe9be93a9ff5f81391dec5d4b7dd415d48-change175.json": "7d589f35962925756a58642abd7540fe9be93a9ff5f81391dec5d4b7dd415d48",
+            "Review/Physical/L1-01/1c2fe53372a42b324d2ef77d0614fa4adc96867467b394eba5814b52d0119378-replay170.log": "1c2fe53372a42b324d2ef77d0614fa4adc96867467b394eba5814b52d0119378",
+            "Review/Physical/L1-01/fa2843634eb74ada583fd3b1f08dbf6c7ee7f23954d6bd59e613c091eacc0fd0-final.json": "fa2843634eb74ada583fd3b1f08dbf6c7ee7f23954d6bd59e613c091eacc0fd0",
+            "Review/Physical/L1-01/7fecf2d3254c9af8a4f37b9bfb5744f53f90d7800003966c4a5814597383eba8-final.log": "7fecf2d3254c9af8a4f37b9bfb5744f53f90d7800003966c4a5814597383eba8",
+            "Review/Physical/L1-01/9f5cf43f8a44cfefc7f744011d2a3aaa3797500a65e940cf872f467480e3440f-lean.json": "9f5cf43f8a44cfefc7f744011d2a3aaa3797500a65e940cf872f467480e3440f",
+            "Review/Physical/L1-01/25cf046b8e402019a3b66881c5ecf0b548e9191c1babf8b2002166dd6514df3b-related.json": "25cf046b8e402019a3b66881c5ecf0b548e9191c1babf8b2002166dd6514df3b"
+          }
         }
       ]
     },
@@ -1936,6 +1968,43 @@
             "Review/Physical/L1-10/45fd941a7ff47320b58d1c088153447ca8434f75af28b74d16720d81223bd6af-summary.json": "45fd941a7ff47320b58d1c088153447ca8434f75af28b74d16720d81223bd6af",
             "Review/Physical/L1-10/610b7e51a58c264e7972e226bcc0055bb53c154f370c7c4892ac40003e20df55-added.log": "610b7e51a58c264e7972e226bcc0055bb53c154f370c7c4892ac40003e20df55"
           }
+        },
+        {
+          "scope": "7cd06d2fe8b151c0d7803a1407ae260fe20fe4633d0ba6bbff6cabd31e9e9253",
+          "reviewer": "Codex differential review 168",
+          "result": "Only selected high hips can use alternate cuts. Broad paving preserves visual joints with a continuous walking bed. Independent cut flags retain their boxes. The 224 variable plans, empty and six millimetre remnants and a separate surviving run passed.",
+          "original": "256ad7b8a1801113969752cdd80128ea6067690143336c5487c8c07db8ee51b1",
+          "inputs": {
+            "src/arena_blocks.py": "e5a07b48911970adda6bf042f23d8cfa0fb1825626e7020d4e9a2b7dfd31aa28",
+            "src/arena_parts.py": "202a9b9b5684c0520d46c69fab9d317b6b8240555a2c2b4f0b9eb161f8c2855e",
+            "src/footway.py": "8c6201491c2060d3e1d4c3d931e2396d00b866736a7ad6d5d3bf7a3762676b53",
+            "src/rings.py": "6ce17896dc564cc5c6260fec933299ebb90c180f3bec152f2d4ec56a0de4622f",
+            "src/roof_access.py": "93185aad2715d9336d0051190480fd2d6989f74fb3ac15366b351eeb8094edf1",
+            "src/roofing.py": "5ba9440cf152e3cfd3a3a461138b6d37391101f386c264408315717b37995f7b",
+            "src/smithy.py": "35a3c51c61a0ecaa14af32b8e699c37b1ddd417d34a50b2b9e4ee69b979ceec1",
+            "src/terraceband.py": "1893e9c42f9e372a2bbefc03382474c23fbb47a5767eb77dc75e4c6ce75a5205",
+            "src/twyllbek.py": "c6abea6590b3105cbd1c45a25122d5868a979a73c3b4eb0d2dbaa173cc0efe8e"
+          },
+          "evidence": {
+            "Review/Physical/L1-10/e2f57bf5a2e8cc47c230c3fcc30132b05ab41fe49743d0da7a87f61f2d1f973a-L1-10.json": "e2f57bf5a2e8cc47c230c3fcc30132b05ab41fe49743d0da7a87f61f2d1f973a",
+            "Review/Physical/L1-10/289eb1cdc6ee9f6d674f2502704db13f57ef59c786256c100bdd1924d7d9679c-L1-10.json": "289eb1cdc6ee9f6d674f2502704db13f57ef59c786256c100bdd1924d7d9679c",
+            "Review/Physical/L1-10/a87df28c490eac635274de14dd7bdd4de6245b5fd84e0cc80bfb12a7c5126a5e-arena.json": "a87df28c490eac635274de14dd7bdd4de6245b5fd84e0cc80bfb12a7c5126a5e",
+            "Review/Physical/L1-10/ee12a9dc223054cee20eb20b462b68123867994f762c5cbaff04b4a7e8cd8c78-hidden.json": "ee12a9dc223054cee20eb20b462b68123867994f762c5cbaff04b4a7e8cd8c78",
+            "Review/Physical/L1-10/bb953574e235ec162b0332bd2b06b8fbb4582c73b1762d2d08cd9c0f62e65857-links.json": "bb953574e235ec162b0332bd2b06b8fbb4582c73b1762d2d08cd9c0f62e65857",
+            "Review/Physical/L1-10/df511c8a58b3230d214a3a8624678f63f9314e9b1e1666c12b4f66b2bbacb459-near.json": "df511c8a58b3230d214a3a8624678f63f9314e9b1e1666c12b4f66b2bbacb459",
+            "Review/Physical/L1-10/97a945b9222e7a37e96c4eabf2be4737776d91c824ee963a94ede97e75c336c5-pans.json": "97a945b9222e7a37e96c4eabf2be4737776d91c824ee963a94ede97e75c336c5",
+            "Review/Physical/L1-10/a50a4db6b056ae03a3c2cb530c788686843d6832455beb7d1ea9c5c504e62a19-view.json": "a50a4db6b056ae03a3c2cb530c788686843d6832455beb7d1ea9c5c504e62a19",
+            "Review/Physical/L1-10/b3b60876bff6805eedb47681bebd5f35957c36ea512beb6c64995008b51c2400-view.jpg": "b3b60876bff6805eedb47681bebd5f35957c36ea512beb6c64995008b51c2400",
+            "Review/Physical/L1-10/45fd941a7ff47320b58d1c088153447ca8434f75af28b74d16720d81223bd6af-summary.json": "45fd941a7ff47320b58d1c088153447ca8434f75af28b74d16720d81223bd6af",
+            "Review/Physical/L1-10/610b7e51a58c264e7972e226bcc0055bb53c154f370c7c4892ac40003e20df55-added.log": "610b7e51a58c264e7972e226bcc0055bb53c154f370c7c4892ac40003e20df55",
+            "Review/Physical/L1-10/ebb2c3be0db7dd4d6becd346b618e7d395ca8276634302c7f38e4f9405a086c5-unit175.log": "ebb2c3be0db7dd4d6becd346b618e7d395ca8276634302c7f38e4f9405a086c5",
+            "Review/Physical/L1-10/7d589f35962925756a58642abd7540fe9be93a9ff5f81391dec5d4b7dd415d48-change175.json": "7d589f35962925756a58642abd7540fe9be93a9ff5f81391dec5d4b7dd415d48",
+            "Review/Physical/L1-10/51f914bacdb17f80414519319bbb46d25a773321ae0ecf9b08e7f80649a50c09-trial.json": "51f914bacdb17f80414519319bbb46d25a773321ae0ecf9b08e7f80649a50c09",
+            "Review/Physical/L1-10/a654edf32368563a7892a3ff9c55e6c31152aa71eb0ca38742fdacbe2ee099a8-proof.json": "a654edf32368563a7892a3ff9c55e6c31152aa71eb0ca38742fdacbe2ee099a8",
+            "Review/Physical/L1-10/241dabdf5bd6aad3d1a1970836ec88899f7baccd7cae2b8531799563440a8852-walk175.json": "241dabdf5bd6aad3d1a1970836ec88899f7baccd7cae2b8531799563440a8852",
+            "Review/Physical/L1-10/81dc62d2eb0b0445b00271226bf25a96e628f704429b77d430a1b2de4c82a087-collision.json": "81dc62d2eb0b0445b00271226bf25a96e628f704429b77d430a1b2de4c82a087",
+            "Review/Physical/L1-10/843134772a0804ca2694827a03dbac6b2abe80049c01ad470d702d45a1de956d-report.json": "843134772a0804ca2694827a03dbac6b2abe80049c01ad470d702d45a1de956d"
+          }
         }
       ],
       "reviewHistory": [
@@ -3144,6 +3213,48 @@
             "Review/Physical/L1-13/8fa8f64a3e44a1c306a14f1a08ec940882d18d292e41421b5092e74e96ca7d2c-focus.json": "8fa8f64a3e44a1c306a14f1a08ec940882d18d292e41421b5092e74e96ca7d2c",
             "Review/Physical/L1-13/d906064d1271edd7058ad1a2cdf01d513b5966f0485c843f5c20dc0a5d412887-vessel.log": "d906064d1271edd7058ad1a2cdf01d513b5966f0485c843f5c20dc0a5d412887"
           }
+        },
+        {
+          "scope": "f8e197c5768d5a0618233267f1f492747a39f972c1001ade57bc0d48d07f941c",
+          "reviewer": "Codex differential review 168",
+          "result": "Inspected folded tips and pinched sheaf throats, headroom and canopy. ReedGable reduces axial sampling, retaining shoulder and ring counts. Default far and contact geometry agree. The garden cut affects paving only.",
+          "original": "bea9c99eca60ac3785ac9966d85760414e5c148304c311c3d37625a21269ca16",
+          "inputs": {
+            "src/boarding.py": "208458925fb6df22e676496adefcdcfc24bea7eb3195729a5212664a512a97bc",
+            "src/boats.py": "5ed3c5c6f16274adfa3e55c5b298f5cf9d1d9edf225a1291cc71bea38dd09370",
+            "src/estuary.py": "062426d243b0d9dd372fe7afc3eb0168424a213bc20398deb62164a67c40c1af",
+            "src/fittings.py": "785d414f165487d269ae838f1303f4af85d22b9b82b496cbdb20d98d9b0cacd1",
+            "src/marshboats.py": "026724589b8d8247e2560f8278d8bde576fcf4f5fe0fe835192b2ec45fe18a3e",
+            "src/portcraft.py": "5d58e595004c1a38ecaa9cf142ec405d796529165e9915d2878751f7823704b2",
+            "src/reed_stock.py": "d5551d46ba7401293d0b205b47d7b4be0bc8c6b235c54272d4c1faa7cf6c81ac",
+            "src/reedrooms.py": "de8f6fa369c35bba2f7df6256e70dad1504c1911cb8bc3b6cce123477ff910c7",
+            "src/thatching.py": "b501b6eac995cbd4e1b60dfbf0e418e0fffaf7abd6858239eb2b139e05a883e0",
+            "src/twyllbek.py": "c6abea6590b3105cbd1c45a25122d5868a979a73c3b4eb0d2dbaa173cc0efe8e",
+            "src/waterside.py": "e39a8d51857d20ce972aa47054fa347a292e5565c45dd41f0260f6bc5ba4beef"
+          },
+          "evidence": {
+            "Review/Physical/L1-13/cordsame.json": "03a2613cc05b092515920e3bde41ca985d618b0958376cd2893c1a5cbf75f272",
+            "Review/Physical/L1-13/236958be41408fd07575bcbf193502ed01269cc5720fda309fff90b896952524-L1-13.json": "236958be41408fd07575bcbf193502ed01269cc5720fda309fff90b896952524",
+            "Review/Physical/L1-13/2dddc42163453b91415beb3a3974eb5c12cef08fb95c66612af12040642c0762-Afloat.json": "2dddc42163453b91415beb3a3974eb5c12cef08fb95c66612af12040642c0762",
+            "Review/Physical/L1-13/af8c565dca292a9e477051698d882297fcf28f0e5a39fdd075b39532b99500cb-v3.swept.json": "af8c565dca292a9e477051698d882297fcf28f0e5a39fdd075b39532b99500cb",
+            "Review/Physical/L1-13/f05f53be88a33cc9c663d28ba771b9c3aa696f85a313d3e19b543af2458c7f87-Afloat.jpg": "f05f53be88a33cc9c663d28ba771b9c3aa696f85a313d3e19b543af2458c7f87",
+            "Review/Physical/L1-13/ec0e0320d301d3b093c5726d881699f14a323b02943a9702e775e8a3eaa0db7c-receipt.json": "ec0e0320d301d3b093c5726d881699f14a323b02943a9702e775e8a3eaa0db7c",
+            "Review/Physical/L1-13/d69361bde1ba8aab1af70a3556098b5665563bcba76fd8b234c1d318ac66b5f3-live.json": "d69361bde1ba8aab1af70a3556098b5665563bcba76fd8b234c1d318ac66b5f3",
+            "Review/Physical/L1-13/832fc4ff243129607c60c5216c14be2ea5a26e7b3f1394a51ce7625c68ed3739-feet0.json": "832fc4ff243129607c60c5216c14be2ea5a26e7b3f1394a51ce7625c68ed3739",
+            "Review/Physical/L1-13/6933a5b1458f7a768a4d2dd57cc541e9c6334248959a7b3a04f651af92fefaed-feet1.json": "6933a5b1458f7a768a4d2dd57cc541e9c6334248959a7b3a04f651af92fefaed",
+            "Review/Physical/L1-13/604916677784d1ec392c47383de74597d3ea34322713fcdaa38d00a9a074f80f-foot.diff": "604916677784d1ec392c47383de74597d3ea34322713fcdaa38d00a9a074f80f",
+            "Review/Physical/L1-13/6779cba4c8fe808c7d95efa9752ffa97a019a9625cabdc687d87f8c601be7ed5-testsI.log": "6779cba4c8fe808c7d95efa9752ffa97a019a9625cabdc687d87f8c601be7ed5",
+            "Review/Physical/L1-13/aa5c1038c49adbde85e336f1469e317a81393b6f8fc48ade431909a7900ce010-hatch.diff": "aa5c1038c49adbde85e336f1469e317a81393b6f8fc48ade431909a7900ce010",
+            "Review/Physical/L1-13/8fa8f64a3e44a1c306a14f1a08ec940882d18d292e41421b5092e74e96ca7d2c-focus.json": "8fa8f64a3e44a1c306a14f1a08ec940882d18d292e41421b5092e74e96ca7d2c",
+            "Review/Physical/L1-13/d906064d1271edd7058ad1a2cdf01d513b5966f0485c843f5c20dc0a5d412887-vessel.log": "d906064d1271edd7058ad1a2cdf01d513b5966f0485c843f5c20dc0a5d412887",
+            "Review/Physical/L1-13/ebb2c3be0db7dd4d6becd346b618e7d395ca8276634302c7f38e4f9405a086c5-unit175.log": "ebb2c3be0db7dd4d6becd346b618e7d395ca8276634302c7f38e4f9405a086c5",
+            "Review/Physical/L1-13/7d589f35962925756a58642abd7540fe9be93a9ff5f81391dec5d4b7dd415d48-change175.json": "7d589f35962925756a58642abd7540fe9be93a9ff5f81391dec5d4b7dd415d48",
+            "Review/Physical/L1-13/1c2fe53372a42b324d2ef77d0614fa4adc96867467b394eba5814b52d0119378-replay170.log": "1c2fe53372a42b324d2ef77d0614fa4adc96867467b394eba5814b52d0119378",
+            "Review/Physical/L1-13/fa2843634eb74ada583fd3b1f08dbf6c7ee7f23954d6bd59e613c091eacc0fd0-final.json": "fa2843634eb74ada583fd3b1f08dbf6c7ee7f23954d6bd59e613c091eacc0fd0",
+            "Review/Physical/L1-13/7fecf2d3254c9af8a4f37b9bfb5744f53f90d7800003966c4a5814597383eba8-final.log": "7fecf2d3254c9af8a4f37b9bfb5744f53f90d7800003966c4a5814597383eba8",
+            "Review/Physical/L1-13/9f5cf43f8a44cfefc7f744011d2a3aaa3797500a65e940cf872f467480e3440f-lean.json": "9f5cf43f8a44cfefc7f744011d2a3aaa3797500a65e940cf872f467480e3440f",
+            "Review/Physical/L1-13/25cf046b8e402019a3b66881c5ecf0b548e9191c1babf8b2002166dd6514df3b-related.json": "25cf046b8e402019a3b66881c5ecf0b548e9191c1babf8b2002166dd6514df3b"
+          }
         }
       ],
       "reviewHistory": [
@@ -4084,6 +4195,35 @@
             "Review/Physical/L1-14/45fd941a7ff47320b58d1c088153447ca8434f75af28b74d16720d81223bd6af-summary.json": "45fd941a7ff47320b58d1c088153447ca8434f75af28b74d16720d81223bd6af",
             "Review/Physical/L1-14/610b7e51a58c264e7972e226bcc0055bb53c154f370c7c4892ac40003e20df55-added.log": "610b7e51a58c264e7972e226bcc0055bb53c154f370c7c4892ac40003e20df55"
           }
+        },
+        {
+          "scope": "b46d21efdfd83f64f4fa683894feea5c9a413a12258b6c13aa291653c63f6831",
+          "reviewer": "Codex differential review 168",
+          "result": "Default roof and distant cuts retain the reviewed form. Six high-eave candidates require explicit selection and exclusion of player approaches. The reduced treatment is optional and still needs site light checks.",
+          "original": "97666c543ac5ce70502bdb1aedb48ccae64b87fd82b9da2721e40f1a38579fb9",
+          "inputs": {
+            "src/fittings.py": "785d414f165487d269ae838f1303f4af85d22b9b82b496cbdb20d98d9b0cacd1",
+            "src/returns.py": "8faf1416497866e4d50ac6667ee569e5d56e426309896a63cd84ab19c594befa",
+            "src/roof_access.py": "93185aad2715d9336d0051190480fd2d6989f74fb3ac15366b351eeb8094edf1",
+            "src/roofing.py": "5ba9440cf152e3cfd3a3a461138b6d37391101f386c264408315717b37995f7b",
+            "src/terraceband.py": "1893e9c42f9e372a2bbefc03382474c23fbb47a5767eb77dc75e4c6ce75a5205"
+          },
+          "evidence": {
+            "Review/Physical/L1-14/b299e8dae3926b3ebcdf0997c071715c968667e002745de01a47ebc9421da6da-Saddle-turn.json": "b299e8dae3926b3ebcdf0997c071715c968667e002745de01a47ebc9421da6da",
+            "Review/Physical/L1-14/postdeck.json": "9ca779981fb89d2c7a9ca3ac5425b5976b1978a44e29852b052597ef531e1a91",
+            "Review/Physical/L1-14/L1-14-159.json": "f7593e520b922146a869e8477befb54a3245d36b97af23cbe1dffd281128236b",
+            "Review/Physical/L1-14/df511c8a58b3230d214a3a8624678f63f9314e9b1e1666c12b4f66b2bbacb459-near.json": "df511c8a58b3230d214a3a8624678f63f9314e9b1e1666c12b4f66b2bbacb459",
+            "Review/Physical/L1-14/97a945b9222e7a37e96c4eabf2be4737776d91c824ee963a94ede97e75c336c5-pans.json": "97a945b9222e7a37e96c4eabf2be4737776d91c824ee963a94ede97e75c336c5",
+            "Review/Physical/L1-14/a50a4db6b056ae03a3c2cb530c788686843d6832455beb7d1ea9c5c504e62a19-view.json": "a50a4db6b056ae03a3c2cb530c788686843d6832455beb7d1ea9c5c504e62a19",
+            "Review/Physical/L1-14/b3b60876bff6805eedb47681bebd5f35957c36ea512beb6c64995008b51c2400-view.jpg": "b3b60876bff6805eedb47681bebd5f35957c36ea512beb6c64995008b51c2400",
+            "Review/Physical/L1-14/45fd941a7ff47320b58d1c088153447ca8434f75af28b74d16720d81223bd6af-summary.json": "45fd941a7ff47320b58d1c088153447ca8434f75af28b74d16720d81223bd6af",
+            "Review/Physical/L1-14/610b7e51a58c264e7972e226bcc0055bb53c154f370c7c4892ac40003e20df55-added.log": "610b7e51a58c264e7972e226bcc0055bb53c154f370c7c4892ac40003e20df55",
+            "Review/Physical/L1-14/ebb2c3be0db7dd4d6becd346b618e7d395ca8276634302c7f38e4f9405a086c5-unit175.log": "ebb2c3be0db7dd4d6becd346b618e7d395ca8276634302c7f38e4f9405a086c5",
+            "Review/Physical/L1-14/7d589f35962925756a58642abd7540fe9be93a9ff5f81391dec5d4b7dd415d48-change175.json": "7d589f35962925756a58642abd7540fe9be93a9ff5f81391dec5d4b7dd415d48",
+            "Review/Physical/L1-14/1c2fe53372a42b324d2ef77d0614fa4adc96867467b394eba5814b52d0119378-replay170.log": "1c2fe53372a42b324d2ef77d0614fa4adc96867467b394eba5814b52d0119378",
+            "Review/Physical/L1-14/51f914bacdb17f80414519319bbb46d25a773321ae0ecf9b08e7f80649a50c09-trial.json": "51f914bacdb17f80414519319bbb46d25a773321ae0ecf9b08e7f80649a50c09",
+            "Review/Physical/L1-14/a654edf32368563a7892a3ff9c55e6c31152aa71eb0ca38742fdacbe2ee099a8-proof.json": "a654edf32368563a7892a3ff9c55e6c31152aa71eb0ca38742fdacbe2ee099a8"
+          }
         }
       ]
     },
@@ -4243,6 +4383,36 @@
             "Review/Physical/L1-15/610b7e51a58c264e7972e226bcc0055bb53c154f370c7c4892ac40003e20df55-added.log": "610b7e51a58c264e7972e226bcc0055bb53c154f370c7c4892ac40003e20df55",
             "Review/Physical/L1-15/af3f26ffef83c5ec42c3825361fcc710846a3671a97392ca9964758b09cbc361-route4.json": "af3f26ffef83c5ec42c3825361fcc710846a3671a97392ca9964758b09cbc361",
             "Review/Physical/L1-15/c3f0d2a3380af97c6c5e1efeac4fc90241895c614b5b0acb717043f316c61d66-Porch.jpg": "c3f0d2a3380af97c6c5e1efeac4fc90241895c614b5b0acb717043f316c61d66"
+          }
+        },
+        {
+          "scope": "388a6fd41e77ab266154cd7a765062572a086fce079b7d5fd9642944444720e2",
+          "reviewer": "Codex differential review 168",
+          "result": "A change confined to walk flags and collision leaves the fracture constructors intact. The three earlier broken spans match at both distances. Rechecked the independent clipped shell and walking surface.",
+          "original": "11646c3757d1c2909f8dc55f2f6b9208cfd5efc115272c486b4f1b4381657e83",
+          "inputs": {
+            "plans/soil-beds.json": "039d1b995c2639ad41f944aaca8bf5c16d1508dd30d090bffb0121aa171f8f81",
+            "src/landmarks.py": "66889ad3114b312f5db349122dd02fc075b7e01dca3621c985ba3d020f476653",
+            "src/twyllbek.py": "c6abea6590b3105cbd1c45a25122d5868a979a73c3b4eb0d2dbaa173cc0efe8e"
+          },
+          "evidence": {
+            "Review/Physical/L1-15/arches159.json": "8cd01c0f31888550d151fab6f62a56cc712040146d9dfc7b904b50755ccb61a7",
+            "Review/Physical/L1-15/1c9d1493d73d1c8f25844da1b4dde0fa486a11e7e71704713bc379eda170b7e3-L1-15.json": "1c9d1493d73d1c8f25844da1b4dde0fa486a11e7e71704713bc379eda170b7e3",
+            "Review/Physical/L1-15/bed0ccbe6fb82800b6b9de99f5b44e23d114496f8b058b7c0a2c2e17a1b27943-porch.diff": "bed0ccbe6fb82800b6b9de99f5b44e23d114496f8b058b7c0a2c2e17a1b27943",
+            "Review/Physical/L1-15/edcd590fe523e29377c803ecce9535e63d755c8a5d6d8421b5d51f266a1e0a1b-summary.json": "edcd590fe523e29377c803ecce9535e63d755c8a5d6d8421b5d51f266a1e0a1b",
+            "Review/Physical/L1-15/b9df646dc9558a60a5217e95441e8ceb5303d66ef67e0a72c841028b64f00d18-alternate0.json": "b9df646dc9558a60a5217e95441e8ceb5303d66ef67e0a72c841028b64f00d18",
+            "Review/Physical/L1-15/f35d7bcb14eb98b7668a3bcf86f521b8c0a9fcb9dfd1adf62f70ece9e0143832-alternate1.json": "f35d7bcb14eb98b7668a3bcf86f521b8c0a9fcb9dfd1adf62f70ece9e0143832",
+            "Review/Physical/L1-15/c18d5a5f3fd2b597f73bc494929a33cc3753f40efd04823c3af86fbe4344187f-new-aisle.json": "c18d5a5f3fd2b597f73bc494929a33cc3753f40efd04823c3af86fbe4344187f",
+            "Review/Physical/L1-15/559f49c9fa9490e9eaa05d9af4f66d8df1b63462db79cf637e3fbbee14ba1042-seat.diff": "559f49c9fa9490e9eaa05d9af4f66d8df1b63462db79cf637e3fbbee14ba1042",
+            "Review/Physical/L1-15/610b7e51a58c264e7972e226bcc0055bb53c154f370c7c4892ac40003e20df55-added.log": "610b7e51a58c264e7972e226bcc0055bb53c154f370c7c4892ac40003e20df55",
+            "Review/Physical/L1-15/af3f26ffef83c5ec42c3825361fcc710846a3671a97392ca9964758b09cbc361-route4.json": "af3f26ffef83c5ec42c3825361fcc710846a3671a97392ca9964758b09cbc361",
+            "Review/Physical/L1-15/c3f0d2a3380af97c6c5e1efeac4fc90241895c614b5b0acb717043f316c61d66-Porch.jpg": "c3f0d2a3380af97c6c5e1efeac4fc90241895c614b5b0acb717043f316c61d66",
+            "Review/Physical/L1-15/ebb2c3be0db7dd4d6becd346b618e7d395ca8276634302c7f38e4f9405a086c5-unit175.log": "ebb2c3be0db7dd4d6becd346b618e7d395ca8276634302c7f38e4f9405a086c5",
+            "Review/Physical/L1-15/7d589f35962925756a58642abd7540fe9be93a9ff5f81391dec5d4b7dd415d48-change175.json": "7d589f35962925756a58642abd7540fe9be93a9ff5f81391dec5d4b7dd415d48",
+            "Review/Physical/L1-15/1c2fe53372a42b324d2ef77d0614fa4adc96867467b394eba5814b52d0119378-replay170.log": "1c2fe53372a42b324d2ef77d0614fa4adc96867467b394eba5814b52d0119378",
+            "Review/Physical/L1-15/241dabdf5bd6aad3d1a1970836ec88899f7baccd7cae2b8531799563440a8852-walk175.json": "241dabdf5bd6aad3d1a1970836ec88899f7baccd7cae2b8531799563440a8852",
+            "Review/Physical/L1-15/81dc62d2eb0b0445b00271226bf25a96e628f704429b77d430a1b2de4c82a087-collision.json": "81dc62d2eb0b0445b00271226bf25a96e628f704429b77d430a1b2de4c82a087",
+            "Review/Physical/L1-15/843134772a0804ca2694827a03dbac6b2abe80049c01ad470d702d45a1de956d-report.json": "843134772a0804ca2694827a03dbac6b2abe80049c01ad470d702d45a1de956d"
           }
         }
       ]
@@ -5383,6 +5553,35 @@
             "Review/Physical/L2-06/8fa8f64a3e44a1c306a14f1a08ec940882d18d292e41421b5092e74e96ca7d2c-focus.json": "8fa8f64a3e44a1c306a14f1a08ec940882d18d292e41421b5092e74e96ca7d2c",
             "Review/Physical/L2-06/d906064d1271edd7058ad1a2cdf01d513b5966f0485c843f5c20dc0a5d412887-vessel.log": "d906064d1271edd7058ad1a2cdf01d513b5966f0485c843f5c20dc0a5d412887"
           }
+        },
+        {
+          "scope": "2b9f6f4371b4bf8196e69ea3b7a05a0ca20462e40884efa585a318f141338d4b",
+          "reviewer": "Codex differential review 168",
+          "result": "Rechecked deck, raft, landing, mooring and dugout, changed cabin roof and tidal steps. Retained fixed sockets, supports and canopy coverage. Front roof samples clear 2.06 m. Check the placed doorway and tide at the actual berth.",
+          "original": "b4d23e00ca6bee72b961aa2ec1fa323a70573014f5f4f22d2605dafaf835c21b",
+          "inputs": {
+            "src/boats.py": "5ed3c5c6f16274adfa3e55c5b298f5cf9d1d9edf225a1291cc71bea38dd09370",
+            "src/estuary.py": "062426d243b0d9dd372fe7afc3eb0168424a213bc20398deb62164a67c40c1af",
+            "src/footway.py": "8c6201491c2060d3e1d4c3d931e2396d00b866736a7ad6d5d3bf7a3762676b53",
+            "src/marshboats.py": "026724589b8d8247e2560f8278d8bde576fcf4f5fe0fe835192b2ec45fe18a3e",
+            "src/reed_stock.py": "d5551d46ba7401293d0b205b47d7b4be0bc8c6b235c54272d4c1faa7cf6c81ac",
+            "src/tidal.py": "d3abc224899eef225b4f60622b7fa2d7275c27953f608273697d53ec8ce65537"
+          },
+          "evidence": {
+            "Review/Physical/L2-06/604916677784d1ec392c47383de74597d3ea34322713fcdaa38d00a9a074f80f-foot.diff": "604916677784d1ec392c47383de74597d3ea34322713fcdaa38d00a9a074f80f",
+            "Review/Physical/L2-06/6933a5b1458f7a768a4d2dd57cc541e9c6334248959a7b3a04f651af92fefaed-feet1.json": "6933a5b1458f7a768a4d2dd57cc541e9c6334248959a7b3a04f651af92fefaed",
+            "Review/Physical/L2-06/aa5c1038c49adbde85e336f1469e317a81393b6f8fc48ade431909a7900ce010-hatch.diff": "aa5c1038c49adbde85e336f1469e317a81393b6f8fc48ade431909a7900ce010",
+            "Review/Physical/L2-06/8fa8f64a3e44a1c306a14f1a08ec940882d18d292e41421b5092e74e96ca7d2c-focus.json": "8fa8f64a3e44a1c306a14f1a08ec940882d18d292e41421b5092e74e96ca7d2c",
+            "Review/Physical/L2-06/d906064d1271edd7058ad1a2cdf01d513b5966f0485c843f5c20dc0a5d412887-vessel.log": "d906064d1271edd7058ad1a2cdf01d513b5966f0485c843f5c20dc0a5d412887",
+            "Review/Physical/L2-06/ebb2c3be0db7dd4d6becd346b618e7d395ca8276634302c7f38e4f9405a086c5-unit175.log": "ebb2c3be0db7dd4d6becd346b618e7d395ca8276634302c7f38e4f9405a086c5",
+            "Review/Physical/L2-06/7d589f35962925756a58642abd7540fe9be93a9ff5f81391dec5d4b7dd415d48-change175.json": "7d589f35962925756a58642abd7540fe9be93a9ff5f81391dec5d4b7dd415d48",
+            "Review/Physical/L2-06/1c2fe53372a42b324d2ef77d0614fa4adc96867467b394eba5814b52d0119378-replay170.log": "1c2fe53372a42b324d2ef77d0614fa4adc96867467b394eba5814b52d0119378",
+            "Review/Physical/L2-06/fa2843634eb74ada583fd3b1f08dbf6c7ee7f23954d6bd59e613c091eacc0fd0-final.json": "fa2843634eb74ada583fd3b1f08dbf6c7ee7f23954d6bd59e613c091eacc0fd0",
+            "Review/Physical/L2-06/7fecf2d3254c9af8a4f37b9bfb5744f53f90d7800003966c4a5814597383eba8-final.log": "7fecf2d3254c9af8a4f37b9bfb5744f53f90d7800003966c4a5814597383eba8",
+            "Review/Physical/L2-06/9f5cf43f8a44cfefc7f744011d2a3aaa3797500a65e940cf872f467480e3440f-lean.json": "9f5cf43f8a44cfefc7f744011d2a3aaa3797500a65e940cf872f467480e3440f",
+            "Review/Physical/L2-06/25cf046b8e402019a3b66881c5ecf0b548e9191c1babf8b2002166dd6514df3b-related.json": "25cf046b8e402019a3b66881c5ecf0b548e9191c1babf8b2002166dd6514df3b",
+            "Review/Physical/L2-06/d30a510c08ad7637d59a25a5c163c1987000ac8a0c693299a207d87d8777aeff-Bank.json": "d30a510c08ad7637d59a25a5c163c1987000ac8a0c693299a207d87d8777aeff"
+          }
         }
       ]
     },
@@ -5448,7 +5647,29 @@
           "Review/Physical/L2-07/073975b53893832fe14a6a05c9e17df405e5bc44c9f6650cdad8a5cdc5254251-Court.jpg": "073975b53893832fe14a6a05c9e17df405e5bc44c9f6650cdad8a5cdc5254251"
         }
       },
-      "reviewReceipt": "e447de8a6f55e4d0f53c1c9d1cafd7527b48047a064c648520f18e473a5688da"
+      "reviewReceipt": "e447de8a6f55e4d0f53c1c9d1cafd7527b48047a064c648520f18e473a5688da",
+      "replays": [
+        {
+          "scope": "300da18c9bcea1a4e9fdad8b851d43cf5b1252df6657f0b1b023da69d100bb9b",
+          "reviewer": "Codex differential review 168",
+          "result": "Three lean-to sizes retain attachment poses, collision and far treatment. Near splints change in the cord group alone. Retained stepped landings and flexible roof pitch.",
+          "original": "e447de8a6f55e4d0f53c1c9d1cafd7527b48047a064c648520f18e473a5688da",
+          "inputs": {
+            "src/reed_stock.py": "d5551d46ba7401293d0b205b47d7b4be0bc8c6b235c54272d4c1faa7cf6c81ac",
+            "src/reedcourt.py": "9a98d48d1ea4711bb7a12cd1aff6a31d1689f1232993de9a461ee9eaf5285744",
+            "src/thatching.py": "b501b6eac995cbd4e1b60dfbf0e418e0fffaf7abd6858239eb2b139e05a883e0"
+          },
+          "evidence": {
+            "Review/Physical/L2-07/ebb2c3be0db7dd4d6becd346b618e7d395ca8276634302c7f38e4f9405a086c5-unit175.log": "ebb2c3be0db7dd4d6becd346b618e7d395ca8276634302c7f38e4f9405a086c5",
+            "Review/Physical/L2-07/7d589f35962925756a58642abd7540fe9be93a9ff5f81391dec5d4b7dd415d48-change175.json": "7d589f35962925756a58642abd7540fe9be93a9ff5f81391dec5d4b7dd415d48",
+            "Review/Physical/L2-07/1c2fe53372a42b324d2ef77d0614fa4adc96867467b394eba5814b52d0119378-replay170.log": "1c2fe53372a42b324d2ef77d0614fa4adc96867467b394eba5814b52d0119378",
+            "Review/Physical/L2-07/fa2843634eb74ada583fd3b1f08dbf6c7ee7f23954d6bd59e613c091eacc0fd0-final.json": "fa2843634eb74ada583fd3b1f08dbf6c7ee7f23954d6bd59e613c091eacc0fd0",
+            "Review/Physical/L2-07/7fecf2d3254c9af8a4f37b9bfb5744f53f90d7800003966c4a5814597383eba8-final.log": "7fecf2d3254c9af8a4f37b9bfb5744f53f90d7800003966c4a5814597383eba8",
+            "Review/Physical/L2-07/9f5cf43f8a44cfefc7f744011d2a3aaa3797500a65e940cf872f467480e3440f-lean.json": "9f5cf43f8a44cfefc7f744011d2a3aaa3797500a65e940cf872f467480e3440f",
+            "Review/Physical/L2-07/25cf046b8e402019a3b66881c5ecf0b548e9191c1babf8b2002166dd6514df3b-related.json": "25cf046b8e402019a3b66881c5ecf0b548e9191c1babf8b2002166dd6514df3b"
+          }
+        }
+      ]
     },
     {
       "id": "L2-08",
@@ -5812,7 +6033,7 @@
       "title": "Budget and export the kit",
       "area": "Skyrim SE",
       "finding": "Scene totals are not runtime costs. Model and LOD budgets still need matched game measurements.",
-      "next": "Address large pavement and roof costs, then profile cell visibility, world LOD, foliage, lighting and frame times with the actual game, shaders and actors. Offline geometry and local frame checks cannot certify gameplay or engine performance.",
+      "next": "Profile each installed cell and its neighbours with world LOD, transitions, occlusion, lights, foliage, actors and target shaders. Review the marked rush highlights and coping heights. Require actual Skyrim SE timings and playthrough before release.",
       "accept": "All game meshes transfer with stable transforms and collision. Actual game benchmarks meet the agreed machine target.",
       "requires": [
         "L1-12"
@@ -5826,7 +6047,8 @@
         "Estimated 270 exterior camera costs under both registrations. The Cheek pair appears 26 times and would save 52 near shape submissions for a maximum estimated 148 extra visible triangles.",
         "The 95-placement trial drops from 239 to 187 near submissions and 212 to 160 far with pairs. Triangles are unchanged. Checked 5,595 cameras.",
         "The detached MintReach transfer produced 58 decoded NIF files, 62 placements, 120 transformed sockets and 302 read-back collision boxes. Maximum corner difference below 0.000046 game units. Three paired doors and five reserved spaces.",
-        "Replayed 478 trials across 54 recipes, 458 keys and five poses. Decoded 572 close and 544 distant NIF variants. All 42,530 placements and 825 door poses passed. Worst collision discrepancy under 0.000066 game units. All 56 texture paths present on the masked fired court."
+        "Replayed 478 trials across 54 recipes, 458 keys and five poses. Decoded 572 close and 544 distant NIF variants. All 42,530 placements and 825 door poses passed. Worst collision discrepancy under 0.000066 game units. All 56 texture paths present on the masked fired court.",
+        "All 478 alternatives across 54 recipes re-exported. Read 572 near and 544 distant variants at five poses with 42,530 placements, 46,305 sockets and 825 door poses. The 45 affected trials have no increases in measured triangles, collision triangles or shapes. 1,095 files match the previous run exactly."
       ],
       "links": [
         {
@@ -5848,6 +6070,30 @@
         {
           "label": "West",
           "href": "L211e67c55aa1522.jpg"
+        },
+        {
+          "label": "matched",
+          "href": "L21160b06881d25f.jpg"
+        },
+        {
+          "label": "final",
+          "href": "L211c220b8439cbe.jpg"
+        },
+        {
+          "label": "lean",
+          "href": "L211f8e68b15e2b0.jpg"
+        },
+        {
+          "label": "related",
+          "href": "L211c73399506533.jpg"
+        },
+        {
+          "label": "small",
+          "href": "L21132c9862bf98b.jpg"
+        },
+        {
+          "label": "review",
+          "href": "L211a31395f7bc46.jpg"
         }
       ],
       "gates": [
@@ -5856,13 +6102,13 @@
       ],
       "milestone": {
         "reviewer": "Codex integrated review 168",
-        "score": 88,
+        "score": 90,
         "scope": "558358ad1e7851afa75b3760d32b214abe28883fb78cf7db5c673370bf8b8578",
-        "majorOpen": true,
-        "result": "continue kit trials",
-        "measurement": "Replayed 478 trials across 54 recipes, 458 keys and five poses. Decoded 572 close and 544 distant NIF variants. All 42,530 placements and 825 door poses passed. Worst collision discrepancy under 0.000066 game units. All 56 texture paths present on the masked fired court.",
-        "comparison": "Precise growth resolved 59 bad placements. Six hatch cases required true frame sockets. A gallery opening recovers 586 missing courthouse rays out of 952 surveyed. Grouping three fixed stair members saves 255 shapes at each distance. The world and district viewer are separate. The full district trial uses 147 MB for the lossless near stream. High-end trials still include a 193,971-triangle walkway and large roofs.",
-        "remaining": "Address large pavement and roof costs, then profile cell visibility, world LOD, foliage, lighting and frame times with the actual game, shaders and actors. Offline geometry and local frame checks cannot certify gameplay or engine performance.",
+        "majorOpen": false,
+        "result": "stage readiness",
+        "measurement": "All 478 alternatives across 54 recipes re-exported. Read 572 near and 544 distant variants at five poses with 42,530 placements, 46,305 sockets and 825 door poses. The 45 affected trials have no increases in measured triangles, collision triangles or shapes. 1,095 files match the previous run exactly.",
+        "comparison": "The garden walk drops from 193,971 to 85,638 triangles and 476 to 34 collision boxes. Reviewed walk and wet edge, folded rush and tile eaves. The 38,092 triangle reed cabin retains nine groups and the highest roofs exceed 100,000 triangles. Keep full eaves at unknown or accessible sites. Leave window grouping off pending engine measurements. Export and triage are ready for site assembly.",
+        "remaining": "Profile each installed cell and its neighbours with world LOD, transitions, occlusion, lights, foliage, actors and target shaders. Review the marked rush highlights and coping heights. Require actual Skyrim SE timings and playthrough before release.",
         "inputs": {
           "src/budget.py": "0b476534256be25e5610fa76f4ecf33e86a8138251cc35789cf27beb332a7f89",
           "src/export.py": "a0ce6059936e320640e6c65f5bb4cedd2ea966d3122744d3073e6c39a71b6c15",
@@ -5874,11 +6120,19 @@
           "src/settlement.py": "c8eaf25b4cf075858ccf80127a0f3e5adecbc5269f4c8b56d2301bbde35922f3",
           "src/boats.py": "5ed3c5c6f16274adfa3e55c5b298f5cf9d1d9edf225a1291cc71bea38dd09370",
           "src/settled_flags.py": "d5c77e1f149d12d2225ecf8060426ea34c22929397d31e252969ea571e29c8cc",
-          "src/roofing.py": "4a692b59e1ab32af06f56579c0259fd05d80302741623990f7f9f185f7595bd6",
+          "src/roofing.py": "5ba9440cf152e3cfd3a3a461138b6d37391101f386c264408315717b37995f7b",
           "src/terraceband.py": "1893e9c42f9e372a2bbefc03382474c23fbb47a5767eb77dc75e4c6ce75a5205",
           "src/web_build.py": "a44eb53dba8c40831cf5e6fdb2f4d257ad3a74d3cff50d80d85f95c09601706b",
           "src/assembly_walk.py": "2076083ab916f793c9bc385a985fc0fc3e1c47faeb7a400256cf8f4c4c1218c5",
-          "plans/court-market.json": "35af948882ddd63b1b9a413d5b146fcabcba6c880487bb5e2f6d9bcb465cb88a"
+          "plans/court-market.json": "35af948882ddd63b1b9a413d5b146fcabcba6c880487bb5e2f6d9bcb465cb88a",
+          "src/roof_access.py": "93185aad2715d9336d0051190480fd2d6989f74fb3ac15366b351eeb8094edf1",
+          "src/tidal.py": "d3abc224899eef225b4f60622b7fa2d7275c27953f608273697d53ec8ce65537",
+          "src/footway.py": "8c6201491c2060d3e1d4c3d931e2396d00b866736a7ad6d5d3bf7a3762676b53",
+          "src/twyllbek.py": "c6abea6590b3105cbd1c45a25122d5868a979a73c3b4eb0d2dbaa173cc0efe8e",
+          "src/reed_stock.py": "d5551d46ba7401293d0b205b47d7b4be0bc8c6b235c54272d4c1faa7cf6c81ac",
+          "src/marshboats.py": "026724589b8d8247e2560f8278d8bde576fcf4f5fe0fe835192b2ec45fe18a3e",
+          "src/reedcourt.py": "9a98d48d1ea4711bb7a12cd1aff6a31d1689f1232993de9a461ee9eaf5285744",
+          "src/thatching.py": "b501b6eac995cbd4e1b60dfbf0e418e0fffaf7abd6858239eb2b139e05a883e0"
         },
         "evidence": {
           "Review/Physical/L2-11/01c19aa49911df6296b84a451a252cd7866854ea42a6a9238995354b25510fca-report.md": "01c19aa49911df6296b84a451a252cd7866854ea42a6a9238995354b25510fca",
@@ -5920,10 +6174,34 @@
           "Review/Physical/L2-11/933b722d12d6bb5ec383d6e967ad85ebd0e5cfb7f20a52f9ca200c689767ce9b-receipt.json": "933b722d12d6bb5ec383d6e967ad85ebd0e5cfb7f20a52f9ca200c689767ce9b",
           "Review/Physical/L2-11/a6a7f72616b85f867b40369553c886c406be042bcbf436751210893292090c65-after.json": "a6a7f72616b85f867b40369553c886c406be042bcbf436751210893292090c65",
           "Review/Physical/L2-11/e7966b85d1ebc63d49673f4c0582c256e2d0e8e07eeca5b9629528b41ac53d42-report.json": "e7966b85d1ebc63d49673f4c0582c256e2d0e8e07eeca5b9629528b41ac53d42",
-          "Review/Physical/L2-11/31250056f18f5e59b112378950a9c23b6dd74327cc7143573592dbd508c1a96b-thin.json": "31250056f18f5e59b112378950a9c23b6dd74327cc7143573592dbd508c1a96b"
+          "Review/Physical/L2-11/31250056f18f5e59b112378950a9c23b6dd74327cc7143573592dbd508c1a96b-thin.json": "31250056f18f5e59b112378950a9c23b6dd74327cc7143573592dbd508c1a96b",
+          "Review/Physical/L2-11/9d50fe1439ce2e2d1e25d5b16acaf32b014c9fca2c755e6dc0f255b5f01c5b2e-coverage.json": "9d50fe1439ce2e2d1e25d5b16acaf32b014c9fca2c755e6dc0f255b5f01c5b2e",
+          "Review/Physical/L2-11/ee736c95bc7d626ad96ab4b961757bb9e0ec8c33650d15779955d1bc60e8814c-manifest.json": "ee736c95bc7d626ad96ab4b961757bb9e0ec8c33650d15779955d1bc60e8814c",
+          "Review/Physical/L2-11/8636c4ee23cfaaa3708c4e9f672fa512c991cbeb0e602178996dd2c9358846ec-frames.gz": "8636c4ee23cfaaa3708c4e9f672fa512c991cbeb0e602178996dd2c9358846ec",
+          "Review/Physical/L2-11/e4dfb0b111dbf44b4b687ba2ceca22d876d5bf5e3653553be105c277e196323a-stream.gz": "e4dfb0b111dbf44b4b687ba2ceca22d876d5bf5e3653553be105c277e196323a",
+          "Review/Physical/L2-11/5bebb0a0e2ac352da2fe776ba1b6c73ff52f390e3565d6665cc83ba678d110c2-rank175.json": "5bebb0a0e2ac352da2fe776ba1b6c73ff52f390e3565d6665cc83ba678d110c2",
+          "Review/Physical/L2-11/ebb2c3be0db7dd4d6becd346b618e7d395ca8276634302c7f38e4f9405a086c5-unit175.log": "ebb2c3be0db7dd4d6becd346b618e7d395ca8276634302c7f38e4f9405a086c5",
+          "Review/Physical/L2-11/7d589f35962925756a58642abd7540fe9be93a9ff5f81391dec5d4b7dd415d48-change175.json": "7d589f35962925756a58642abd7540fe9be93a9ff5f81391dec5d4b7dd415d48",
+          "Review/Physical/L2-11/241dabdf5bd6aad3d1a1970836ec88899f7baccd7cae2b8531799563440a8852-walk175.json": "241dabdf5bd6aad3d1a1970836ec88899f7baccd7cae2b8531799563440a8852",
+          "Review/Physical/L2-11/60b06881d25ff3d495e47a140a2c0bcbc1cf6b729d7aa9ff35bf7340b5d30b7e-matched.jpg": "60b06881d25ff3d495e47a140a2c0bcbc1cf6b729d7aa9ff35bf7340b5d30b7e",
+          "Review/Physical/L2-11/843134772a0804ca2694827a03dbac6b2abe80049c01ad470d702d45a1de956d-report.json": "843134772a0804ca2694827a03dbac6b2abe80049c01ad470d702d45a1de956d",
+          "Review/Physical/L2-11/080919d658ce2883b60d3114bee462d2647771ee07f60a7a465fd067126fc886-cull.json": "080919d658ce2883b60d3114bee462d2647771ee07f60a7a465fd067126fc886",
+          "Review/Physical/L2-11/81dc62d2eb0b0445b00271226bf25a96e628f704429b77d430a1b2de4c82a087-collision.json": "81dc62d2eb0b0445b00271226bf25a96e628f704429b77d430a1b2de4c82a087",
+          "Review/Physical/L2-11/c220b8439cbe47056d5133334994c0fa459aa395bfa00e0e55e27889ddfdf79d-final.jpg": "c220b8439cbe47056d5133334994c0fa459aa395bfa00e0e55e27889ddfdf79d",
+          "Review/Physical/L2-11/fa2843634eb74ada583fd3b1f08dbf6c7ee7f23954d6bd59e613c091eacc0fd0-final.json": "fa2843634eb74ada583fd3b1f08dbf6c7ee7f23954d6bd59e613c091eacc0fd0",
+          "Review/Physical/L2-11/122ef456d8df4929f14afd047b21ab373f09e5b6e3a3d4fc81ed815ac7076a7e-split.json": "122ef456d8df4929f14afd047b21ab373f09e5b6e3a3d4fc81ed815ac7076a7e",
+          "Review/Physical/L2-11/f8e68b15e2b0b818b5f8396c7877a9aab8c8c6bc691a111c715335573f4d6d73-lean.jpg": "f8e68b15e2b0b818b5f8396c7877a9aab8c8c6bc691a111c715335573f4d6d73",
+          "Review/Physical/L2-11/c733995065338a96911b3b814fe9146086c29885da4f442a2bebc73813d38d47-related.jpg": "c733995065338a96911b3b814fe9146086c29885da4f442a2bebc73813d38d47",
+          "Review/Physical/L2-11/d30a510c08ad7637d59a25a5c163c1987000ac8a0c693299a207d87d8777aeff-Bank.json": "d30a510c08ad7637d59a25a5c163c1987000ac8a0c693299a207d87d8777aeff",
+          "Review/Physical/L2-11/32c9862bf98b1d640bd431ab7dc7f39644cb6ffc0d3531f268a420518bdd029c-small.jpg": "32c9862bf98b1d640bd431ab7dc7f39644cb6ffc0d3531f268a420518bdd029c",
+          "Review/Physical/L2-11/51f914bacdb17f80414519319bbb46d25a773321ae0ecf9b08e7f80649a50c09-trial.json": "51f914bacdb17f80414519319bbb46d25a773321ae0ecf9b08e7f80649a50c09",
+          "Review/Physical/L2-11/a31395f7bc46cf99b060a9e1b182ff37505bcdc7090cfe29dfbc3611f2ffb0a4-review.jpg": "a31395f7bc46cf99b060a9e1b182ff37505bcdc7090cfe29dfbc3611f2ffb0a4",
+          "Review/Physical/L2-11/a654edf32368563a7892a3ff9c55e6c31152aa71eb0ca38742fdacbe2ee099a8-proof.json": "a654edf32368563a7892a3ff9c55e6c31152aa71eb0ca38742fdacbe2ee099a8",
+          "Review/Physical/L2-11/879eb594f8c23c5d01214ce5852d11b998642814e280f76c85a483039a472e2e-readback.json": "879eb594f8c23c5d01214ce5852d11b998642814e280f76c85a483039a472e2e",
+          "Review/Physical/L2-11/ecf693e919441ba51bab539e9f979dc869288bf6506bce2ba62e9d10dca602ad-windows.json": "ecf693e919441ba51bab539e9f979dc869288bf6506bce2ba62e9d10dca602ad"
         }
       },
-      "reviewReceipt": "35ac14484242f174699904b82b7d29cb53a423c4b0330680d15ce9477d366d7b",
+      "reviewReceipt": "0c05066f4f26460fc41f62b800204d603038fddcf30748be9b7800a6f971be21",
       "reviewHistory": [
         {
           "reviewer": "Codex kit review 164",
@@ -5990,6 +6268,75 @@
             "Review/Physical/L2-11/1c9c0719b6d4e7a680818ce330c2bf1332e0e4ac4ae42d51d36a2103e79bc798-costs.json": "1c9c0719b6d4e7a680818ce330c2bf1332e0e4ac4ae42d51d36a2103e79bc798",
             "Review/Physical/L2-11/13068997e00b2fa6742bef5da298626e7ff794832fab482f0a4ad668650bb1df-snapshots.json": "13068997e00b2fa6742bef5da298626e7ff794832fab482f0a4ad668650bb1df",
             "Review/Physical/L2-11/6779cba4c8fe808c7d95efa9752ffa97a019a9625cabdc687d87f8c601be7ed5-testsI.log": "6779cba4c8fe808c7d95efa9752ffa97a019a9625cabdc687d87f8c601be7ed5"
+          }
+        },
+        {
+          "reviewer": "Codex integrated review 168",
+          "score": 88,
+          "scope": "558358ad1e7851afa75b3760d32b214abe28883fb78cf7db5c673370bf8b8578",
+          "majorOpen": true,
+          "result": "continue kit trials",
+          "measurement": "Replayed 478 trials across 54 recipes, 458 keys and five poses. Decoded 572 close and 544 distant NIF variants. All 42,530 placements and 825 door poses passed. Worst collision discrepancy under 0.000066 game units. All 56 texture paths present on the masked fired court.",
+          "comparison": "Precise growth resolved 59 bad placements. Six hatch cases required true frame sockets. A gallery opening recovers 586 missing courthouse rays out of 952 surveyed. Grouping three fixed stair members saves 255 shapes at each distance. The world and district viewer are separate. The full district trial uses 147 MB for the lossless near stream. High-end trials still include a 193,971-triangle walkway and large roofs.",
+          "remaining": "Address large pavement and roof costs, then profile cell visibility, world LOD, foliage, lighting and frame times with the actual game, shaders and actors. Offline geometry and local frame checks cannot certify gameplay or engine performance.",
+          "inputs": {
+            "src/budget.py": "0b476534256be25e5610fa76f4ecf33e86a8138251cc35789cf27beb332a7f89",
+            "src/export.py": "a0ce6059936e320640e6c65f5bb4cedd2ea966d3122744d3073e6c39a71b6c15",
+            "src/consolidate.py": "3a5454e8aeddfef5a192f0ca5ea5a772ac3b199a34474822a7f309d74765556f",
+            "src/site_export.py": "f910838d180252482ea6ce8901a8c991b98bb6637d3db35c2c5ff2ed93d409bb",
+            "src/reservations.py": "9bb35494921d36f84dd024e708ec086cd8a3b7097160d9420dc2e85399aea2ac",
+            "src/cell_plan.py": "f679047371806ddbb347dd698160b9f7060569a4a47199efbae04a55eaab1a39",
+            "src/cell_rehearsal.py": "bb58eea131b2da2c2762cd5b5084cae6f3f8f496ebe3b9bda560299e08b2bb84",
+            "src/settlement.py": "c8eaf25b4cf075858ccf80127a0f3e5adecbc5269f4c8b56d2301bbde35922f3",
+            "src/boats.py": "5ed3c5c6f16274adfa3e55c5b298f5cf9d1d9edf225a1291cc71bea38dd09370",
+            "src/settled_flags.py": "d5c77e1f149d12d2225ecf8060426ea34c22929397d31e252969ea571e29c8cc",
+            "src/roofing.py": "4a692b59e1ab32af06f56579c0259fd05d80302741623990f7f9f185f7595bd6",
+            "src/terraceband.py": "1893e9c42f9e372a2bbefc03382474c23fbb47a5767eb77dc75e4c6ce75a5205",
+            "src/web_build.py": "a44eb53dba8c40831cf5e6fdb2f4d257ad3a74d3cff50d80d85f95c09601706b",
+            "src/assembly_walk.py": "2076083ab916f793c9bc385a985fc0fc3e1c47faeb7a400256cf8f4c4c1218c5",
+            "plans/court-market.json": "35af948882ddd63b1b9a413d5b146fcabcba6c880487bb5e2f6d9bcb465cb88a"
+          },
+          "evidence": {
+            "Review/Physical/L2-11/01c19aa49911df6296b84a451a252cd7866854ea42a6a9238995354b25510fca-report.md": "01c19aa49911df6296b84a451a252cd7866854ea42a6a9238995354b25510fca",
+            "Review/Physical/L2-11/433be01945eaae7b3dc5d0c0dd63a2f1157b17e55e9bee041fee77725391c14f-views.json": "433be01945eaae7b3dc5d0c0dd63a2f1157b17e55e9bee041fee77725391c14f",
+            "Review/Physical/L2-11/3240db7113fcdf8c9d25583644273bb317561b1f2d5748ad5f8116e25974403c-costs.json": "3240db7113fcdf8c9d25583644273bb317561b1f2d5748ad5f8116e25974403c",
+            "Review/Physical/L2-11/ffe16946dbb49c1f0355c89a15ffd96e85f653952ccff4a561f68cab062771d7-trial.json": "ffe16946dbb49c1f0355c89a15ffd96e85f653952ccff4a561f68cab062771d7",
+            "Review/Physical/L2-11/6b735572267d809bb99c00dea505751a1775c6abed748aac57ce8f030de6d1a2-receipt.json": "6b735572267d809bb99c00dea505751a1775c6abed748aac57ce8f030de6d1a2",
+            "Review/Physical/L2-11/1c9c0719b6d4e7a680818ce330c2bf1332e0e4ac4ae42d51d36a2103e79bc798-costs.json": "1c9c0719b6d4e7a680818ce330c2bf1332e0e4ac4ae42d51d36a2103e79bc798",
+            "Review/Physical/L2-11/13068997e00b2fa6742bef5da298626e7ff794832fab482f0a4ad668650bb1df-snapshots.json": "13068997e00b2fa6742bef5da298626e7ff794832fab482f0a4ad668650bb1df",
+            "Review/Physical/L2-11/6779cba4c8fe808c7d95efa9752ffa97a019a9625cabdc687d87f8c601be7ed5-testsI.log": "6779cba4c8fe808c7d95efa9752ffa97a019a9625cabdc687d87f8c601be7ed5",
+            "Review/Physical/L2-11/282e80c6b240e1f9ac9008e3d39c7227b515233915794e2725abb1f01d7c4587-coverage.json": "282e80c6b240e1f9ac9008e3d39c7227b515233915794e2725abb1f01d7c4587",
+            "Review/Physical/L2-11/529c62f0f94321eaa12fceb5b736d002c1be290a4533d71b6c74403525f5530a-manifest.json": "529c62f0f94321eaa12fceb5b736d002c1be290a4533d71b6c74403525f5530a",
+            "Review/Physical/L2-11/811199908125484e34edde7dbf469e88abd51b3480227febf92928d8b4475b73-frames.gz": "811199908125484e34edde7dbf469e88abd51b3480227febf92928d8b4475b73",
+            "Review/Physical/L2-11/0bd1145c56dd120212f9bcb10458f40fec74a50efacc684f41b76879f35c2d3b-stream.gz": "0bd1145c56dd120212f9bcb10458f40fec74a50efacc684f41b76879f35c2d3b",
+            "Review/Physical/L2-11/0bcda508d90556d968d2911686844a08071090170646aa988049e9ab65f34dde-crosscheck.json": "0bcda508d90556d968d2911686844a08071090170646aa988049e9ab65f34dde",
+            "Review/Physical/L2-11/8fa8f64a3e44a1c306a14f1a08ec940882d18d292e41421b5092e74e96ca7d2c-focus.json": "8fa8f64a3e44a1c306a14f1a08ec940882d18d292e41421b5092e74e96ca7d2c",
+            "Review/Physical/L2-11/7cfde07eb21ec7b4809fdff5fca5c488b03d685be5cdee4effc628137c2b6204-verified.json": "7cfde07eb21ec7b4809fdff5fca5c488b03d685be5cdee4effc628137c2b6204",
+            "Review/Physical/L2-11/967079eb5119ce9f7c7ebbc8b085ec169667c51c28db1672fead55f91848495f-receipt.json": "967079eb5119ce9f7c7ebbc8b085ec169667c51c28db1672fead55f91848495f",
+            "Review/Physical/L2-11/d906064d1271edd7058ad1a2cdf01d513b5966f0485c843f5c20dc0a5d412887-vessel.log": "d906064d1271edd7058ad1a2cdf01d513b5966f0485c843f5c20dc0a5d412887",
+            "Review/Physical/L2-11/cb2b17a1c13f0c3243ea837596481b99bbbce0b3d0e4d9521e7b2a83483eb539-suite170.log": "cb2b17a1c13f0c3243ea837596481b99bbbce0b3d0e4d9521e7b2a83483eb539",
+            "Review/Physical/L2-11/610b7e51a58c264e7972e226bcc0055bb53c154f370c7c4892ac40003e20df55-added.log": "610b7e51a58c264e7972e226bcc0055bb53c154f370c7c4892ac40003e20df55",
+            "Review/Physical/L2-11/5562ba4263c9ac9111221184536e17f5ddcabb30b1df88cf61082d3b303a5274-growth.log": "5562ba4263c9ac9111221184536e17f5ddcabb30b1df88cf61082d3b303a5274",
+            "Review/Physical/L2-11/44d2c35b6d5956412fcd109684fe65e6604095d78c80754479438d86f55da10d-paving.log": "44d2c35b6d5956412fcd109684fe65e6604095d78c80754479438d86f55da10d",
+            "Review/Physical/L2-11/0ec478001631cfd33801c04e3bc640b5df91ba6cbc2777c147f9fe66a75ff8dd-paired.json": "0ec478001631cfd33801c04e3bc640b5df91ba6cbc2777c147f9fe66a75ff8dd",
+            "Review/Physical/L2-11/abcf87cd025fd70b7aaed9187cf886e09a65386b579d2e2ab231b5bd685ad519-field172.json": "abcf87cd025fd70b7aaed9187cf886e09a65386b579d2e2ab231b5bd685ad519",
+            "Review/Physical/L2-11/d07863d0f5f670c4b5dcb954606462644944982764ec8caa3560f0c291548ee5-field172.png": "d07863d0f5f670c4b5dcb954606462644944982764ec8caa3560f0c291548ee5",
+            "Review/Physical/L2-11/f748c256113830fa449361aa12e2efc53634dc32509e067668ba9fc2a0de0070-seated.json": "f748c256113830fa449361aa12e2efc53634dc32509e067668ba9fc2a0de0070",
+            "Review/Physical/L2-11/638f2b248e77fe11014a0853770d39294cdc3b424c1cd4a23c4fcb18271d0eb9-seatedBatch.json": "638f2b248e77fe11014a0853770d39294cdc3b424c1cd4a23c4fcb18271d0eb9",
+            "Review/Physical/L2-11/04414e962d058462831dc6a202f2649c8fdeb2c4724ea6736fa057d4e28c06f5-Comparison.jpg": "04414e962d058462831dc6a202f2649c8fdeb2c4724ea6736fa057d4e28c06f5",
+            "Review/Physical/L2-11/425137121ea2687ce8a1591916f9bb47902c51fd0969adea6f110cb50e2475d5-Loft.jpg": "425137121ea2687ce8a1591916f9bb47902c51fd0969adea6f110cb50e2475d5",
+            "Review/Physical/L2-11/0baf4bb494ebb107c88638c103d569a266ba123c5d44f9e96b9f155974c192f3-district170.json": "0baf4bb494ebb107c88638c103d569a266ba123c5d44f9e96b9f155974c192f3",
+            "Review/Physical/L2-11/87bda05463540c1d0d357db163f7676ba12e67716bc67cc77c3f7f0a0cd35f7a-South.jpg": "87bda05463540c1d0d357db163f7676ba12e67716bc67cc77c3f7f0a0cd35f7a",
+            "Review/Physical/L2-11/e67c55aa15226df0885bdf98d46fd6178f51f8a092bb45814c23659f4d1e2549-West.jpg": "e67c55aa15226df0885bdf98d46fd6178f51f8a092bb45814c23659f4d1e2549",
+            "Review/Physical/L2-11/e4701ed89251baa584a08efdbb8ad125a4848fc7b0af60ec84d8f0943ade8b46-Saved.json": "e4701ed89251baa584a08efdbb8ad125a4848fc7b0af60ec84d8f0943ade8b46",
+            "Review/Physical/L2-11/a7e9b357f31460e291497e87fa00a9b489751749f9aec74c87d84bb815d77ab4-StairSaved.json": "a7e9b357f31460e291497e87fa00a9b489751749f9aec74c87d84bb815d77ab4",
+            "Review/Physical/L2-11/a2a89d3cc2d5ddb6cff6cea98e8045d26e0f9ffb710401c75ba8f6318891ae1f-EveningSaved.json": "a2a89d3cc2d5ddb6cff6cea98e8045d26e0f9ffb710401c75ba8f6318891ae1f",
+            "Review/Physical/L2-11/c6b2aaa411560116098605bc3f4164d3d85ca347ad85641729c384d6ab9411da-Store.json": "c6b2aaa411560116098605bc3f4164d3d85ca347ad85641729c384d6ab9411da",
+            "Review/Physical/L2-11/5ebdd57cecfb954f9ebc47c3167e3cfbd1ac452df8e872eddf04a41cc4223b3a-origins.json": "5ebdd57cecfb954f9ebc47c3167e3cfbd1ac452df8e872eddf04a41cc4223b3a",
+            "Review/Physical/L2-11/933b722d12d6bb5ec383d6e967ad85ebd0e5cfb7f20a52f9ca200c689767ce9b-receipt.json": "933b722d12d6bb5ec383d6e967ad85ebd0e5cfb7f20a52f9ca200c689767ce9b",
+            "Review/Physical/L2-11/a6a7f72616b85f867b40369553c886c406be042bcbf436751210893292090c65-after.json": "a6a7f72616b85f867b40369553c886c406be042bcbf436751210893292090c65",
+            "Review/Physical/L2-11/e7966b85d1ebc63d49673f4c0582c256e2d0e8e07eeca5b9629528b41ac53d42-report.json": "e7966b85d1ebc63d49673f4c0582c256e2d0e8e07eeca5b9629528b41ac53d42",
+            "Review/Physical/L2-11/31250056f18f5e59b112378950a9c23b6dd74327cc7143573592dbd508c1a96b-thin.json": "31250056f18f5e59b112378950a9c23b6dd74327cc7143573592dbd508c1a96b"
           }
         }
       ]
@@ -7269,6 +7616,29 @@
             "Review/Physical/L2-15/aa5c1038c49adbde85e336f1469e317a81393b6f8fc48ade431909a7900ce010-hatch.diff": "aa5c1038c49adbde85e336f1469e317a81393b6f8fc48ade431909a7900ce010",
             "Review/Physical/L2-15/8fa8f64a3e44a1c306a14f1a08ec940882d18d292e41421b5092e74e96ca7d2c-focus.json": "8fa8f64a3e44a1c306a14f1a08ec940882d18d292e41421b5092e74e96ca7d2c",
             "Review/Physical/L2-15/d906064d1271edd7058ad1a2cdf01d513b5966f0485c843f5c20dc0a5d412887-vessel.log": "d906064d1271edd7058ad1a2cdf01d513b5966f0485c843f5c20dc0a5d412887"
+          }
+        },
+        {
+          "scope": "d003f154b9ffdc9c09a6a1e4d57bc0e95a067e08cb80dc787a8b537d66071710",
+          "reviewer": "Codex differential review 168",
+          "result": "The cabin roof change does not alter the waterline. Deck, dugout, float, raft, stake and slip compare identically at both distances. Recheck each final mooring for wet floors.",
+          "original": "f7b68f61367cd60fb715fdf072f735cf42c0a843ec7ee9e639fe34e5e87c440a",
+          "inputs": {
+            "src/boats.py": "5ed3c5c6f16274adfa3e55c5b298f5cf9d1d9edf225a1291cc71bea38dd09370",
+            "src/marshboats.py": "026724589b8d8247e2560f8278d8bde576fcf4f5fe0fe835192b2ec45fe18a3e",
+            "src/portcraft.py": "5d58e595004c1a38ecaa9cf142ec405d796529165e9915d2878751f7823704b2",
+            "src/reed_stock.py": "d5551d46ba7401293d0b205b47d7b4be0bc8c6b235c54272d4c1faa7cf6c81ac"
+          },
+          "evidence": {
+            "Review/Physical/L2-15/d69361bde1ba8aab1af70a3556098b5665563bcba76fd8b234c1d318ac66b5f3-live.json": "d69361bde1ba8aab1af70a3556098b5665563bcba76fd8b234c1d318ac66b5f3",
+            "Review/Physical/L2-15/16125006c2f2fd1ff00e699834441599457da3eabf366bdce617ce1b489dd6c0-fleet168.log": "16125006c2f2fd1ff00e699834441599457da3eabf366bdce617ce1b489dd6c0",
+            "Review/Physical/L2-15/cf9cc1fc9cb081a142c937728bb9b078eaf34de3e04d3f94a963bf025c6f38ff-bed.json": "cf9cc1fc9cb081a142c937728bb9b078eaf34de3e04d3f94a963bf025c6f38ff",
+            "Review/Physical/L2-15/aa5c1038c49adbde85e336f1469e317a81393b6f8fc48ade431909a7900ce010-hatch.diff": "aa5c1038c49adbde85e336f1469e317a81393b6f8fc48ade431909a7900ce010",
+            "Review/Physical/L2-15/8fa8f64a3e44a1c306a14f1a08ec940882d18d292e41421b5092e74e96ca7d2c-focus.json": "8fa8f64a3e44a1c306a14f1a08ec940882d18d292e41421b5092e74e96ca7d2c",
+            "Review/Physical/L2-15/d906064d1271edd7058ad1a2cdf01d513b5966f0485c843f5c20dc0a5d412887-vessel.log": "d906064d1271edd7058ad1a2cdf01d513b5966f0485c843f5c20dc0a5d412887",
+            "Review/Physical/L2-15/ebb2c3be0db7dd4d6becd346b618e7d395ca8276634302c7f38e4f9405a086c5-unit175.log": "ebb2c3be0db7dd4d6becd346b618e7d395ca8276634302c7f38e4f9405a086c5",
+            "Review/Physical/L2-15/7d589f35962925756a58642abd7540fe9be93a9ff5f81391dec5d4b7dd415d48-change175.json": "7d589f35962925756a58642abd7540fe9be93a9ff5f81391dec5d4b7dd415d48",
+            "Review/Physical/L2-15/1c2fe53372a42b324d2ef77d0614fa4adc96867467b394eba5814b52d0119378-replay170.log": "1c2fe53372a42b324d2ef77d0614fa4adc96867467b394eba5814b52d0119378"
           }
         }
       ]

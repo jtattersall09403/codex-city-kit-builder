@@ -1,0 +1,264 @@
+{
+ "scope": "Detached clean game SSE, export.bake and tools.navmesh.nif.collision readback in memory at scale 1. No engine trial, terrain or wall placement. Only Walk, Stair and Bed for navigation. Use paired rows after integration of field=True.",
+ "selection": "Oriented path runs and clipped angular patches. Clip against the exact planned walk, retain only shallow overlap at the higher ring, then bisect exposed corner fills until within the outer margin. Close each shared end by 1 mm. A continuous 32 mm walking bed bridges the 16\u201349 mm stone heights. A maximum 1 mm extra bearing at the cut meets the original bottom stair.",
+ "sources": {
+  "joined.py": "70d7405ba46784186fed65362d4c9372f367ebb3a1eacd836a8bb9905be3218b",
+  "rear.py": "a74947010b3b81af4bc455a8327cd3f0e5b6875bd0638f336c12125911affcb2",
+  "footway.py": "8c6201491c2060d3e1d4c3d931e2396d00b866736a7ad6d5d3bf7a3762676b53",
+  "joined.diff": "0a63b4a9b6723c71bb16730212766e4a615cbd639586f650d4b66c454a3e8d18",
+  "tests.diff": "f91fdafd551f940af159ce6422d3f9ac0b5a5bcf28dbd2934692d099374976fb",
+  "report.json": "25bc0d5811753f2795cb6419f0b3bcb15c294d1735e8c0ad1a01358cf1b2c331",
+  "support.json": "2d9fad60ef00d4302d489aab9226e76286bba3794c6efab5c6bf9a4c94226402"
+ },
+ "tests": "11 tests passed. Unmodified implementation fails coverage/count regression. 72 deterministic randomized path plans supplementary, no missed plan area or support farther than 100 mm outside walk or ring.",
+ "rows": {
+  "PavementWalkac09276d8a70": {
+   "plan": 449,
+   "heightSource": "Top of local bearing before world pose",
+   "sameVisualNear": "4d62f1e420eaec8a4fa3c35a419a8f96158470867dd25acb0e4fbf00947a31aa",
+   "sameVisualFar": "8a259155c7e53b88205e5b2d15b19246b904eb83bcff94022365db611ef48904",
+   "before": {
+    "footprint": {
+     "boxes": 476,
+     "planArea": 213.81734,
+     "openArea": 4.1975953,
+     "outsideAreaExcludingRing": 6.01964,
+     "outside100mm": 2.38943138,
+     "centerClearanceMetres": 4.9801
+    },
+    "nif": {
+     "stem": "ARGGidPavementWalkac09276d8a70",
+     "shapes": 9,
+     "vertices": 193159,
+     "tri": 85638,
+     "coll": 5712,
+     "minUV": 4.933681339025497e-07,
+     "bytes": 5990970,
+     "sha256": "5b3bab2cceb2b5aa2b6cbd71425a7b5fdde7dd68b6035915efcf67b0818e5631",
+     "groups": {
+      "basalt": 1,
+      "patina": 2,
+      "ivory": 1,
+      "freestone": 1,
+      "worn": 2,
+      "leaf": 1,
+      "moss": 1
+     },
+     "collision": "efdde2b4dd6647024b24fae4569264f7d44e92abd1409171bf62075a1ff1dbfc"
+    },
+    "readback": {
+     "count": 342125,
+     "misses": 7235,
+     "visualMiss": 6623,
+     "over30mm": 900,
+     "surfaceMM": [
+      16.042,
+      33.083,
+      48.98
+     ],
+     "pairedDeltaMM": [
+      0.0,
+      1.123,
+      4.295,
+      8.538,
+      168.813
+     ],
+     "midFieldMaximumMM": 65.5069
+    }
+   },
+   "after": {
+    "footprint": {
+     "boxes": 34,
+     "planArea": 213.81734,
+     "openArea": 0.0,
+     "outsideAreaExcludingRing": 0.19481,
+     "outside100mm": 0.0,
+     "centerClearanceMetres": 4.7884
+    },
+    "nif": {
+     "stem": "ARGGidPavementWalkac09276d8a70",
+     "shapes": 9,
+     "vertices": 193159,
+     "tri": 85638,
+     "coll": 408,
+     "minUV": 4.933681339025497e-07,
+     "bytes": 5930858,
+     "sha256": "d3ee9c32605f7557cd2b4688eb6f19ea78df4f89dd5f46dd74e91df72646b7d0",
+     "groups": {
+      "basalt": 1,
+      "patina": 2,
+      "ivory": 1,
+      "freestone": 1,
+      "worn": 2,
+      "leaf": 1,
+      "moss": 1
+     },
+     "collision": "41a40dc215a6ae9966cb4c0ebba37bbcfd747ceb08b89713dadd8f2f700c6142"
+    },
+    "readback": {
+     "count": 342125,
+     "misses": 0,
+     "visualMiss": 6623,
+     "over30mm": 1270,
+     "surfaceMM": [
+      32.0,
+      32.0,
+      32.0
+     ],
+     "pairedDeltaMM": [
+      0.0,
+      8.074,
+      16.026,
+      18.767,
+      178.971
+     ],
+     "midFieldMaximumMM": 56.9999
+    }
+   },
+   "interiorCount": 248162,
+   "interiorMissing": 0,
+   "interiorOver30mm": 13,
+   "direct": {
+    "segments": 89,
+    "columns": 18752,
+    "worst": {
+     "path": "81",
+     "deviation": 0.09600001573562622,
+     "owner": "PavementStair0301bfbaebad"
+    },
+    "failures": []
+   },
+   "recast": {
+    "spans": 62911,
+    "breaks": []
+   },
+   "initialEdgeStops": 8,
+   "initialLinearGradeAlerts": 3
+  },
+  "PavementWalk4b78f3d346e8": {
+   "plan": 477,
+   "heightSource": "Top of local bearing before world pose",
+   "sameVisualNear": "053513b23021eca02bf7289c93d5af801c7ac5775ab64d197184a577b7bf16d7",
+   "sameVisualFar": "5c7a4d61842082605fc49a518bc7f310d6baf0d5b61ef00dd2d49c3623b1c00d",
+   "before": {
+    "footprint": {
+     "boxes": 138,
+     "planArea": 59.45686,
+     "openArea": 1.2086894,
+     "outsideAreaExcludingRing": 0.0,
+     "outside100mm": 0.0,
+     "centerClearanceMetres": 4.585
+    },
+    "nif": {
+     "stem": "ARGGidPavementWalk4b78f3d346e8",
+     "shapes": 7,
+     "vertices": 58190,
+     "tri": 25755,
+     "coll": 1656,
+     "minUV": 4.933681339025497e-07,
+     "bytes": 1805852,
+     "sha256": "1a205811669fd657494962a57d551a81c58f059bccdd8e429e27989d14bb4479",
+     "groups": {
+      "basalt": 1,
+      "patina": 1,
+      "ivory": 1,
+      "freestone": 1,
+      "worn": 1,
+      "leaf": 1,
+      "moss": 1
+     },
+     "collision": "777cd7cbab9cfc877e8bffeac0b28be7a7a7b267fe13e08c462651c588a2c08f"
+    },
+    "readback": {
+     "count": 94979,
+     "misses": 2173,
+     "visualMiss": 2228,
+     "over30mm": 338,
+     "surfaceMM": [
+      16.042,
+      32.604,
+      48.265
+     ],
+     "pairedDeltaMM": [
+      0.0,
+      1.313,
+      4.487,
+      9.457,
+      169.091
+     ],
+     "midFieldMaximumMM": 14.9839
+    }
+   },
+   "after": {
+    "footprint": {
+     "boxes": 3,
+     "planArea": 59.45686,
+     "openArea": 0.0,
+     "outsideAreaExcludingRing": 0.05604,
+     "outside100mm": 0.0,
+     "centerClearanceMetres": 4.4789
+    },
+    "nif": {
+     "stem": "ARGGidPavementWalk4b78f3d346e8",
+     "shapes": 7,
+     "vertices": 58190,
+     "tri": 25755,
+     "coll": 36,
+     "minUV": 4.933681339025497e-07,
+     "bytes": 1787492,
+     "sha256": "53ef56317d63edb029a56ac41533f31cfd9d9779b2c426ef7a3650856ab23b47",
+     "groups": {
+      "basalt": 1,
+      "patina": 1,
+      "ivory": 1,
+      "freestone": 1,
+      "worn": 1,
+      "leaf": 1,
+      "moss": 1
+     },
+     "collision": "3a91d6a366420062df4c1de6638a4582a9daa9e6cbb182c01cb87b2537e4f55d"
+    },
+    "readback": {
+     "count": 94979,
+     "misses": 0,
+     "visualMiss": 2228,
+     "over30mm": 392,
+     "surfaceMM": [
+      32.0,
+      32.0,
+      32.0
+     ],
+     "pairedDeltaMM": [
+      0.0,
+      6.538,
+      17.583,
+      19.776,
+      174.718
+     ],
+     "midFieldMaximumMM": 21.2382
+    }
+   },
+   "interiorCount": 67962,
+   "interiorMissing": 0,
+   "interiorOver30mm": 0,
+   "direct": {
+    "segments": 76,
+    "columns": 15653,
+    "worst": {
+     "path": "68",
+     "deviation": 0.07875001430511475,
+     "owner": "PavementStairf84746d24f7a"
+    },
+    "failures": []
+   },
+   "recast": {
+    "spans": 27445,
+    "breaks": []
+   },
+   "initialEdgeStops": 5,
+   "initialLinearGradeAlerts": 0
+  }
+ },
+ "sampling": "NIF collision and the packed render walk sampled straight down on same 25 mm XY lattice inside the plan. p50 and p95 measured on paired hits only. Deep returns and holes are visible joints in isolated visual stock. Inner samples exclude 100 mm path perimeter and approximately 42 mm at flag-bed edges. 13 high points at the exposed corner coping around (\u221210.2,8.2) m near a reentrant junction. Prior worst 65.51 mm, now 57 mm. No visual change or new visual hole. Collision deviation from visual is higher on most stones.",
+ "navigation": "Direct sweep along each exposed clipped path, 64 chords between spokes on the walkway ring, three stair grades from top through final step. 4/70 m Recast checks include every through-joint, terminal stops at most 0.52 m inward for actor radius at unconnected edges. Initial tests aimed at unsupported dead-end edges, and drawn from top edge to beyond the final step, documented separately."
+}

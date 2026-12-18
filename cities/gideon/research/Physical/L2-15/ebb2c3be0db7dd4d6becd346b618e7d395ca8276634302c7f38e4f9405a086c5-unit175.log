@@ -1,0 +1,37 @@
+test_ambulatory_collision_carries_every_radial_joint (test_twyllbek.SanctuaryPlans.test_ambulatory_collision_carries_every_radial_joint) ... ok
+test_bowed_wall_matches_bearings_and_replays_at_other_angles (test_twyllbek.SanctuaryPlans.test_bowed_wall_matches_bearings_and_replays_at_other_angles) ... ok
+test_causeway_risers_meet_at_the_measured_grade (test_twyllbek.SanctuaryPlans.test_causeway_risers_meet_at_the_measured_grade) ... ok
+test_gideon_planting_socket_and_existing_destination (test_twyllbek.SanctuaryPlans.test_gideon_planting_socket_and_existing_destination) ... ok
+test_joined_walls_own_one_pier_at_each_corner (test_twyllbek.SanctuaryPlans.test_joined_walls_own_one_pier_at_each_corner) ... ok
+test_offset_seat_under_bridge_joint (test_twyllbek.SanctuaryPlans.test_offset_seat_under_bridge_joint) ... ok
+test_precinct_blueprint_replays_from_an_empty_registry (test_twyllbek.SanctuaryPlans.test_precinct_blueprint_replays_from_an_empty_registry) ... ok
+test_reject_incomplete_or_pinched_layouts (test_twyllbek.SanctuaryPlans.test_reject_incomplete_or_pinched_layouts) ... ok
+test_rotate_all_children_about_new_anchor (test_twyllbek.SanctuaryPlans.test_rotate_all_children_about_new_anchor) ... ok
+test_shared_library_retains_different_fitted_cuts (test_twyllbek.SanctuaryPlans.test_shared_library_retains_different_fitted_cuts) ... ok
+test_stair_cut_leaving_only_six_mm_has_no_walk (test_twyllbek.SanctuaryPlans.test_stair_cut_leaving_only_six_mm_has_no_walk) ... ok
+test_walk_bearings_bridge_joints_and_fit_open_cuts (test_twyllbek.SanctuaryPlans.test_walk_bearings_bridge_joints_and_fit_open_cuts) ... ok
+test_walk_wholly_cut_by_ring_or_stair (test_twyllbek.SanctuaryPlans.test_walk_wholly_cut_by_ring_or_stair) ... ok
+test_actual_joint_gaps (test_flag_shell.FlagShell.test_actual_joint_gaps) ... ok
+test_concave (test_flag_shell.FlagShell.test_concave) ... ok
+test_hole (test_flag_shell.FlagShell.test_hole) ... ok
+test_bent_splint (test_reed_cost.ReedBudget.test_bent_splint) ... ok
+test_cabin (test_reed_cost.ReedBudget.test_cabin) ... ok
+test_gable (test_reed_cost.ReedBudget.test_gable) ... ok
+test_outshuts (test_reed_cost.ReedBudget.test_outshuts) ... ok
+test_sheaf (test_reed_cost.ReedBudget.test_sheaf) ... ok
+test_every_use (test_roof_access.Policy.test_every_use) ... ok
+test_fail_closed (test_roof_access.Policy.test_fail_closed) ... ok
+test_graded_and_scaled (test_roof_access.Policy.test_graded_and_scaled) ... ok
+test_costs_separate (test_refit_delta.TransferChanges.test_costs_separate) ... ok
+test_hash_only (test_refit_delta.TransferChanges.test_hash_only) ... ok
+test_moved_or_reassigned (test_refit_delta.TransferChanges.test_moved_or_reassigned) ... ok
+test_all_flags_even_outside_top_and_equal_is_allowed (test_refit_triage.RefitTriage.test_all_flags_even_outside_top_and_equal_is_allowed) ... ok
+test_bad_limits (test_refit_triage.RefitTriage.test_bad_limits) ... ok
+test_bad_receipts (test_refit_triage.RefitTriage.test_bad_receipts) ... ok
+test_separate_witnesses (test_refit_triage.RefitTriage.test_separate_witnesses) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 22.345s
+
+OK
+/workspace/codex-city-kit-builder/../Gideon/src/twyllbek.py /workspace/codex-city-kit-builder/../Gideon/src/reed_stock.py

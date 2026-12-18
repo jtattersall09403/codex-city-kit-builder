@@ -1,0 +1,207 @@
+{
+  "changedDuringRun": [],
+  "refit": "f0033321b8291f6dd7eb5c7b11e4507eb1f274adf6246d623a69f6c968dfeb25",
+  "writer": "4b308e7635254439a1d5dfbb745e68dc1cbe6a294b2951cbccdadd6b6d70ff79",
+  "trials": 478,
+  "recipes": 54,
+  "errors": [],
+  "failed": [],
+  "placements": 8521,
+  "keys": 458,
+  "compiledScaleKeys": 594,
+  "distinctNear": 572,
+  "poses": [
+    [
+      0,
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      17,
+      [
+        -242503.7,
+        -450.6,
+        0.0
+      ]
+    ],
+    [
+      90,
+      [
+        4096.0,
+        -4096.0,
+        1024.0
+      ]
+    ],
+    [
+      156,
+      [
+        -242503.7,
+        -450.6,
+        0.0
+      ]
+    ],
+    [
+      274,
+      [
+        4096.0,
+        -4096.0,
+        1024.0
+      ]
+    ]
+  ],
+  "levels": [
+    {
+      "models": 572,
+      "shapes": 2850,
+      "bytes": 279803176,
+      "tris": 5522603,
+      "collision": 34104,
+      "uniqueDDS": 80,
+      "maxCorner": 6.538870863657449e-05,
+      "maxVertex": 6.103515625e-05,
+      "largest": [
+        [
+          7152000,
+          "ARGGidHip11x3"
+        ],
+        [
+          6364486,
+          "ARGGidArcadeRoof12"
+        ],
+        [
+          5930858,
+          "ARGGidPavementWalkac09276d8a70"
+        ],
+        [
+          5866399,
+          "ARGGidArcadeRoof11"
+        ],
+        [
+          5452663,
+          "ARGGidHip8x3"
+        ],
+        [
+          5405655,
+          "ARGGidArcadeRoof10"
+        ],
+        [
+          4986427,
+          "ARGGidArcadeRoof9"
+        ],
+        [
+          4900878,
+          "ARGGidHip7x3"
+        ]
+      ]
+    },
+    {
+      "models": 544,
+      "shapes": 2176,
+      "bytes": 23921095,
+      "tris": 348063,
+      "collision": 0,
+      "uniqueDDS": 80,
+      "maxCorner": 0.0,
+      "maxVertex": 6.103515625e-05,
+      "largest": [
+        [
+          1086916,
+          "ARGGidArena"
+        ],
+        [
+          501461,
+          "ARGGidPavementWalkac09276d8a70"
+        ],
+        [
+          450104,
+          "ARGGidBelvedere"
+        ],
+        [
+          396045,
+          "ARGGidWatchDrum"
+        ],
+        [
+          306318,
+          "ARGGidArcadeRoof12"
+        ],
+        [
+          299901,
+          "ARGGidKeepWard"
+        ],
+        [
+          297103,
+          "ARGGidSaxhleel"
+        ],
+        [
+          285618,
+          "ARGGidArcadeRoof11"
+        ]
+      ]
+    }
+  ],
+  "doors": {
+    "Leaf": 148,
+    "Hatch": 6,
+    "Casement": 11
+  },
+  "types": {
+    "STAT": 8341,
+    "DOOR": 165
+  },
+  "doorScales": {
+    "(1, 1, 1)": 165
+  },
+  "legacyTrials": {
+    "garden": {
+      "112": 4,
+      "120": 6,
+      "128": 8,
+      "397": 5
+    },
+    "cloister": {
+      "176": 5,
+      "177": 5,
+      "178": 7
+    },
+    "promenade": {
+      "443": 5,
+      "444": 6,
+      "445": 8
+    }
+  },
+  "legacyGrowthBlocked": 59,
+  "reservedMarkers": {
+    "Strongbox": 1,
+    "StoneSeat": 14,
+    "RimSmithBay": 4,
+    "RimClothBay": 4
+  },
+  "missingFar": {
+    "Creeper": 36,
+    "Ivy": 134
+  },
+  "metrics": {
+    "nonUniform": 1043,
+    "baked": 1043,
+    "scaledRef": 63,
+    "registeredRefs": 42530,
+    "doorPoses": 825,
+    "socketPoses": 46305,
+    "reservedPoses": 115
+  },
+  "maximums": {
+    "maxCorner": 6.538870863657449e-05,
+    "maxVertex": 6.103515625e-05,
+    "maxScaleDelta": 4.771814614557002e-06,
+    "socketPositionUnits": 0.0008400000103213517,
+    "socketYawRad": 9.020562075079397e-16
+  },
+  "caveats": [
+    "Reused local NIF readback by unique variant. Independent trial registries with trial-scoped identities.",
+    "No world registration, plugin links, actor clearances, game profiling or texture checks.",
+    "Original furniture and container proxies excluded from NIF and reserved separately."
+  ]
+}

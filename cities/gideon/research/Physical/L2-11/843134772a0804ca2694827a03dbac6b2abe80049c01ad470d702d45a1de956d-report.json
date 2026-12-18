@@ -1,0 +1,166 @@
+{
+ "PavementWalkac09276d8a70": {
+  "full": 154,
+  "hulls": 476,
+  "trial": 449,
+  "old": {
+   "stem": "ARGGidPavementWalkac09276d8a70",
+   "shapes": 14,
+   "vertices": 416952,
+   "tri": 193971,
+   "coll": 5712,
+   "minUV": 4.933681339025497e-07,
+   "bytes": 12908994,
+   "sha256": "0a54c7ab2408425344faef7fb91f02f655d26a0a1759fe63719bcda30636b950",
+   "groups": {
+    "basalt": 1,
+    "patina": 5,
+    "ivory": 1,
+    "freestone": 2,
+    "worn": 3,
+    "leaf": 1,
+    "moss": 1
+   },
+   "collision": "efdde2b4dd6647024b24fae4569264f7d44e92abd1409171bf62075a1ff1dbfc"
+  },
+  "new": {
+   "stem": "ARGGidPavementWalkac09276d8a70",
+   "shapes": 9,
+   "vertices": 193159,
+   "tri": 85638,
+   "coll": 5712,
+   "minUV": 4.933681339025497e-07,
+   "bytes": 5990970,
+   "sha256": "5b3bab2cceb2b5aa2b6cbd71425a7b5fdde7dd68b6035915efcf67b0818e5631",
+   "groups": {
+    "basalt": 1,
+    "patina": 2,
+    "ivory": 1,
+    "freestone": 1,
+    "worn": 2,
+    "leaf": 1,
+    "moss": 1
+   },
+   "collision": "efdde2b4dd6647024b24fae4569264f7d44e92abd1409171bf62075a1ff1dbfc"
+  },
+  "identical": true,
+  "surface": {
+   "rays": 473088,
+   "common": 463298,
+   "vanished": 569,
+   "added": 444,
+   "p50p95p99max_mm": [
+    0.1975,
+    1.1618,
+    1.8804,
+    81.2195
+   ]
+  },
+  "core": {
+   "n": 414002,
+   "common": 414002,
+   "max_mm": 3.149144411087036,
+   "p95_mm": 1.0770107507705688,
+   "p99_mm": 1.5645623207092285
+  },
+  "maxDepthIntoJoint_mm": 5.21829692761544,
+  "views": [
+   {
+    "camera": "Approach",
+    "eye": [
+     1.875999999999986,
+     -13.262153607036247,
+     1.6983301984046322
+    ],
+    "aim": [
+     2.215999999999986,
+     -11.262153607036247,
+     0.02833019840463218
+    ],
+    "lens": 32,
+    "mean": 1.4271624911611753
+   },
+   {
+    "camera": "Near",
+    "eye": [
+     1.795999999999986,
+     -12.182153607036248,
+     0.4123301984046322
+    ],
+    "aim": [
+     2.215999999999986,
+     -11.598153607036247,
+     0.02833019840463218
+    ],
+    "lens": 35,
+    "mean": 2.064452932699623
+   }
+  ]
+ },
+ "PavementWalk4b78f3d346e8": {
+  "full": 47,
+  "hulls": 138,
+  "trial": 477,
+  "old": {
+   "stem": "ARGGidPavementWalk4b78f3d346e8",
+   "shapes": 8,
+   "vertices": 126571,
+   "tri": 58821,
+   "coll": 1656,
+   "minUV": 4.933681339025497e-07,
+   "bytes": 3919279,
+   "sha256": "b19fdf23829db0ce0688a487fdb16b8498eb1ad7ed3ec1c25f1086ea45639c1d",
+   "groups": {
+    "basalt": 1,
+    "patina": 2,
+    "ivory": 1,
+    "freestone": 1,
+    "worn": 1,
+    "leaf": 1,
+    "moss": 1
+   },
+   "collision": "777cd7cbab9cfc877e8bffeac0b28be7a7a7b267fe13e08c462651c588a2c08f"
+  },
+  "new": {
+   "stem": "ARGGidPavementWalk4b78f3d346e8",
+   "shapes": 7,
+   "vertices": 58190,
+   "tri": 25755,
+   "coll": 1656,
+   "minUV": 4.933681339025497e-07,
+   "bytes": 1805852,
+   "sha256": "1a205811669fd657494962a57d551a81c58f059bccdd8e429e27989d14bb4479",
+   "groups": {
+    "basalt": 1,
+    "patina": 1,
+    "ivory": 1,
+    "freestone": 1,
+    "worn": 1,
+    "leaf": 1,
+    "moss": 1
+   },
+   "collision": "777cd7cbab9cfc877e8bffeac0b28be7a7a7b267fe13e08c462651c588a2c08f"
+  },
+  "identical": true,
+  "surface": {
+   "rays": 144384,
+   "common": 141458,
+   "vanished": 158,
+   "added": 103,
+   "p50p95p99max_mm": [
+    0.2106,
+    1.2014,
+    1.845,
+    76.5411
+   ]
+  },
+  "core": {
+   "n": 126342,
+   "common": 126342,
+   "max_mm": 2.9663517475128174,
+   "p95_mm": 1.1200052499771118,
+   "p99_mm": 1.5561918020248413
+  },
+  "maxDepthIntoJoint_mm": 4.477510700244047
+ }
+}

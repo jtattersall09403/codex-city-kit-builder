@@ -1,0 +1,110 @@
+{
+ "Hip11x3": {
+  "original": {
+   "hash": "c9dc7c55da4a419e1ed3907dc13a1897705533e4a863a0af0246297f7bfc219a",
+   "tri": 140698,
+   "vertices": 225128,
+   "shapes": 11,
+   "bytes": 7152000
+  },
+  "trial": {
+   "hash": "b83917c59bc27c99c954ae05eceb6617b5931e7e3bd673e8be2ab4ab2536a2c7",
+   "tri": 110762,
+   "vertices": 186882,
+   "shapes": 9,
+   "bytes": 5900772,
+   "maxVertex": 0.0,
+   "minUV": 2.7954578399658203e-05
+  }
+ },
+ "ArcadeRoof12": {
+  "original": {
+   "hash": "2d24cb62ccf2245b91176622710ea879a8f6eabbed9d9f0a1fd3c8f7a52b7f09",
+   "tri": 127811,
+   "vertices": 199699,
+   "shapes": 16,
+   "bytes": 6364486
+  },
+  "trial": {
+   "hash": "1d851ae210bc974a0f3695180f65bc422f01102787fedd194e58ef463018dedd",
+   "tri": 108132,
+   "vertices": 177083,
+   "shapes": 15,
+   "bytes": 5612803,
+   "maxVertex": 0.0,
+   "minUV": 2.1904706954956055e-05
+  }
+ },
+ "Hip3x3": {
+  "original": {
+   "hash": "277f028c077925faf032d0d3f6afdec8b7852fed357a65252c7613906532e194",
+   "tri": 53716,
+   "vertices": 83995,
+   "shapes": 7,
+   "bytes": 2676940
+  },
+  "trial": {
+   "hash": "bdf691c5c562d49351bfc7dcede1d9f7a665a26f13072a6bca52c5d1af5ab359",
+   "tri": 42114,
+   "vertices": 71073,
+   "shapes": 6,
+   "bytes": 2245152,
+   "maxVertex": 0.0,
+   "minUV": 2.9206275939941406e-05
+  }
+ },
+ "WatchRoof": {
+  "original": {
+   "hash": "418edc3b0151ba6ee95de7900693a0a8044721a546728527d0a9e08b96da61b9",
+   "tri": 64176,
+   "vertices": 97064,
+   "shapes": 14,
+   "bytes": 3108174
+  },
+  "trial": {
+   "hash": "50a04e1d8721fd13f762b953c04bc04f1ab841f35a7fd811a880470fd7cf29d3",
+   "tri": 54783,
+   "vertices": 85699,
+   "shapes": 14,
+   "bytes": 2733596,
+   "maxVertex": 0.0,
+   "minUV": 2.1457672119140625e-05
+  }
+ },
+ "QuayCanopy": {
+  "original": {
+   "hash": "c1899418f80637ba8ef19f5730d5eb814f70d4d32b2a6b73a4f979a89fc448c8",
+   "tri": 82536,
+   "vertices": 126787,
+   "shapes": 14,
+   "bytes": 4050578
+  },
+  "trial": {
+   "hash": "9dafa76e8671b8fad0bdb505193924a148c633d585a1892fae93246856f0232c",
+   "tri": 70158,
+   "vertices": 112326,
+   "shapes": 14,
+   "bytes": 3571402,
+   "maxVertex": 0.0,
+   "minUV": 2.1457672119140625e-05
+  }
+ },
+ "Hip2x1": {
+  "original": {
+   "hash": "1a852fc2883560805c9af2454c8ef69cae010ad85964046796c974415e57e663",
+   "tri": 22258,
+   "vertices": 32869,
+   "shapes": 5,
+   "bytes": 1055944
+  },
+  "trial": {
+   "hash": "b2e1bfe1bc9f91cf21acca8c9d7483cdbb7d7e72faba66ad16183f8411797ede",
+   "tri": 17475,
+   "vertices": 28603,
+   "shapes": 5,
+   "bytes": 907798,
+   "maxVertex": 0.0,
+   "minUV": 2.6174820959568024e-05
+  }
+ }
+}

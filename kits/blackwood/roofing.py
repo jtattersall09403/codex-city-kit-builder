@@ -88,6 +88,14 @@ def _roll(f,x,a,b,base,r,mat,*,starter=False,crest=False,divisions=None,tail_rad
     # needs one chord per three mouth cuts. No T-junctions on either skin.
     fan=starter and not crest
     if fan:n=18 if game else 33
+    if game and getattr(f,'compact_hip',False) and not terminal and not f.lod:
+        # Keep both terminal crest sections full. The rest of each run
+        # still has a crown, the original gauge and a separate chipped lip.
+        # Twelve eave stations have four buried uphill stations, and the
+        # broad crest still carries independent vertical legs.
+        if fan:n=12
+        elif crest and not starter:n=8
+        elif not crest:n=4
     chip=max(1,min(n-1,round(strike*n/gauge))) if strike>0 else -1
     thick=.022 if crest else .016
     end=r-(.029 if crest else .019) if tail_radius is None else tail_radius
@@ -126,6 +134,11 @@ def _roll(f,x,a,b,base,r,mat,*,starter=False,crest=False,divisions=None,tail_rad
         bore.append((x+inside*c,y+.003,base+inside*s))
         head.append((x+end*c,b,base+end*s))
         heel.append((x+tail*c,b,base+tail*s))
+    if game and not f.lod and not closed and getattr(f,'compact_hip',False):
+        # Four equal chords turn by 45 degrees, just over the stock
+        # ceramic hard edge. Roll only the outer span, never the lip.
+        from polish import rolled_normals
+        rolled_normals(f,mat,[mouth,head])
     if crest:
         # Extend both legs through the pan valleys with continuous corners.
         for row in (mouth,lip,bore,head,heel):
@@ -281,6 +294,29 @@ def _rivet(f,anchor,normal,r=.016):
         crown=[(.9*x,.9*y,.006) for x,y in ring]
         f.loft('bronze',[foot,crown],cap=False)
         for j in range(6):f.face('bronze',[crown[j-1],crown[j],(0,0,.012)])
+
+
+def compact_hips(lib,keys):
+    """Opt into a coarser sequence of near tile cuts only on selected game hips."""
+    import re
+    selected=set(keys)
+    if selected-lib.keys() or any(not re.fullmatch(
+            r'Hip[1-9][0-9]*x[1-9][0-9]*|ArcadeRoof[1-9][0-9]*|WatchRoof|QuayCanopy',k)
+            for k in selected):
+        raise ValueError('Unknown or unsupported hip')
+    def wrap(build):
+        def apply(f):
+            if f.lod or f.profile!='game':
+                return build(f)
+            previous=getattr(f,'compact_hip',None)
+            f.compact_hip=True
+            try:
+                return build(f)
+            finally:
+                if previous is None:del f.compact_hip
+                else:f.compact_hip=previous
+        return apply
+    return {**lib,**{k:wrap(lib[k]) for k in selected}}
 
 
 def fired_roof_keys(layout):

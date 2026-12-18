@@ -1,0 +1,150 @@
+{
+ "ReedGable": [
+  {
+   "tris": 21483,
+   "shapes": 5,
+   "byMaterial": {
+    "drift": 14316,
+    "endgrain": 694,
+    "rush": 3594,
+    "straw": 311,
+    "cord": 2568
+   },
+   "sha": "ce78a433f017afc4930e5442f566e55a0166714511ba0879bbefe35c08b8c103"
+  },
+  {
+   "tris": 14383,
+   "shapes": 5,
+   "byMaterial": {
+    "drift": 7216,
+    "endgrain": 694,
+    "rush": 3594,
+    "straw": 311,
+    "cord": 2568
+   },
+   "sha": "81f43bed5fd2f02ea773dfc7ca110ce907bf1b6ff40d6780e7c7f03fe2a38f82"
+  },
+  [
+   "drift"
+  ]
+ ],
+ "0": {
+  "samples": 120000,
+  "changedOutline": 1,
+  "mm": [
+   0.0,
+   3.634,
+   7.5675,
+   375.4236
+  ],
+  "oldEyePixels": 64036,
+  "shots": [
+   [
+    64036,
+    2080
+   ],
+   [
+    64037,
+    2080
+   ]
+  ]
+ },
+ "1": {
+  "samples": 120000,
+  "changedOutline": 1,
+  "mm": [
+   0.0,
+   4.1857,
+   7.3791,
+   284.5176
+  ],
+  "oldEyePixels": 81993,
+  "shots": [
+   [
+    81993,
+    2750
+   ],
+   [
+    81992,
+    2750
+   ]
+  ]
+ },
+ "Saxhleel": {
+  "tris": 60820,
+  "shapes": 12,
+  "byMaterial": {
+   "rush": 20930,
+   "shadow": 72,
+   "straw": 1350,
+   "cord": 24946,
+   "drift": 10204,
+   "endgrain": 1172,
+   "wicker": 194,
+   "lozenge": 501,
+   "quarry": 160,
+   "bronze": 1291
+  },
+  "sha": "26ec97d6b2cfe3980ba8d59e150de29f3348af46bf272dbb699ca0a9b9c4b0cf"
+ },
+ "Thatch": {
+  "tris": 50580,
+  "shapes": 8,
+  "byMaterial": {
+   "rush": 20874,
+   "shadow": 72,
+   "straw": 1323,
+   "cord": 20347,
+   "drift": 7244,
+   "endgrain": 720
+  },
+  "sha": "ac5e9e7e1d7ec897b81f7087ab17a3acd53241d31669282e46644c56283322c3"
+ },
+ "LeanReed478baa1ae1": {
+  "tris": 47484,
+  "shapes": 9,
+  "byMaterial": {
+   "rush": 5146,
+   "endgrain": 1097,
+   "drift": 11920,
+   "cord": 27631,
+   "straw": 394,
+   "wicker": 342,
+   "madder": 129,
+   "patina": 825
+  },
+  "sha": "54f6c3a25b62b5c92549c601d3e29d1db20900e001b98863cdc6018b25c1d5a7"
+ },
+ "LeanReed68edff441f": {
+  "tris": 42427,
+  "shapes": 9,
+  "byMaterial": {
+   "rush": 4623,
+   "endgrain": 934,
+   "drift": 10770,
+   "cord": 24417,
+   "straw": 422,
+   "wicker": 305,
+   "madder": 128,
+   "patina": 828
+  },
+  "sha": "efd88242079e11f88118d892b0f734c75903765cfc1e885abda7f22c37eceb83"
+ },
+ "LeanReedb880dbc33d": {
+  "tris": 43973,
+  "shapes": 11,
+  "byMaterial": {
+   "rush": 4475,
+   "endgrain": 1006,
+   "drift": 11199,
+   "cord": 25270,
+   "straw": 385,
+   "wicker": 342,
+   "madder": 136,
+   "patina": 1049,
+   "oldstone": 69,
+   "splash": 42
+  },
+  "sha": "a53a68d2ff70618de3bbe41958240005268405c1faebdcd4b8d1c89b5e2f3ade"
+ }
+}

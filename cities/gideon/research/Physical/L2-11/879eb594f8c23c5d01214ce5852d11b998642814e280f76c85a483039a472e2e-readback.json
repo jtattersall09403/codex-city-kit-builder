@@ -1,0 +1,228 @@
+[
+  {
+    "trial": 173,
+    "keys": [
+      "Loggia"
+    ],
+    "score": 300,
+    "span": 3.3,
+    "before": [
+      {
+        "files": 1,
+        "refs": 24,
+        "bytes": 224110,
+        "tris": 99720,
+        "shapes": 96,
+        "collisionTris": 1152
+      },
+      {
+        "files": 1,
+        "refs": 24,
+        "bytes": 42665,
+        "tris": 18432,
+        "shapes": 96,
+        "collisionTris": 0
+      }
+    ],
+    "after": [
+      {
+        "files": 1,
+        "refs": 12,
+        "bytes": 446060,
+        "tris": 99720,
+        "shapes": 48,
+        "collisionTris": 1152
+      },
+      {
+        "files": 1,
+        "refs": 12,
+        "bytes": 83617,
+        "tris": 18432,
+        "shapes": 48,
+        "collisionTris": 0
+      }
+    ],
+    "groups": {
+      "2": 12
+    },
+    "errors": {
+      "collisionMaxUnits": 2.241581910311652e-06,
+      "positionMaxUnits": 3.0517578352373675e-05,
+      "normalMaxComponent": 0,
+      "tangentMaxComponent": 0.007843137254901933,
+      "bitangentMaxComponent": 0.007843137254902044,
+      "groupedCorners": 354456
+    }
+  },
+  {
+    "trial": 173,
+    "keys": [
+      "WatchGuard"
+    ],
+    "score": 300,
+    "span": 3.3,
+    "before": [
+      {
+        "files": 1,
+        "refs": 23,
+        "bytes": 92840,
+        "tris": 53498,
+        "shapes": 46,
+        "collisionTris": 276
+      },
+      {
+        "files": 1,
+        "refs": 23,
+        "bytes": 41761,
+        "tris": 17388,
+        "shapes": 46,
+        "collisionTris": 0
+      }
+    ],
+    "after": [
+      {
+        "files": 2,
+        "refs": 12,
+        "bytes": 277080,
+        "tris": 53498,
+        "shapes": 24,
+        "collisionTris": 276
+      },
+      {
+        "files": 2,
+        "refs": 12,
+        "bytes": 124290,
+        "tris": 17388,
+        "shapes": 24,
+        "collisionTris": 0
+      }
+    ],
+    "groups": {
+      "2": 11,
+      "1": 1
+    },
+    "errors": {
+      "collisionMaxUnits": 2.241581896100797e-06,
+      "positionMaxUnits": 1.5258789289873675e-05,
+      "normalMaxComponent": 0,
+      "tangentMaxComponent": 0.007843137254901933,
+      "bitangentMaxComponent": 0.007843137254902044,
+      "groupedCorners": 203412
+    }
+  },
+  {
+    "trial": 432,
+    "keys": [
+      "RimRail",
+      "RimBase"
+    ],
+    "score": 150,
+    "span": 3.3,
+    "before": [
+      {
+        "files": 2,
+        "refs": 57,
+        "bytes": 67486,
+        "tris": 30753,
+        "shapes": 171,
+        "collisionTris": 684
+      },
+      {
+        "files": 2,
+        "refs": 57,
+        "bytes": 20098,
+        "tris": 7092,
+        "shapes": 171,
+        "collisionTris": 0
+      }
+    ],
+    "after": [
+      {
+        "files": 4,
+        "refs": 22,
+        "bytes": 287186,
+        "tris": 30753,
+        "shapes": 66,
+        "collisionTris": 684
+      },
+      {
+        "files": 4,
+        "refs": 22,
+        "bytes": 86796,
+        "tris": 7092,
+        "shapes": 66,
+        "collisionTris": 0
+      }
+    ],
+    "groups": {
+      "2": 13,
+      "4": 6,
+      "1": 1,
+      "3": 2
+    },
+    "errors": {
+      "collisionMaxUnits": 5.7763214954320574e-05,
+      "positionMaxUnits": 8.181625537417858e-05,
+      "normalMaxComponent": 0.008338205615691208,
+      "tangentMaxComponent": 0.010787952679229496,
+      "bitangentMaxComponent": 0.013505041141833728,
+      "groupedCorners": 110670
+    }
+  },
+  {
+    "trial": 126,
+    "keys": [
+      "Scarp"
+    ],
+    "score": 150,
+    "span": 3.3,
+    "before": [
+      {
+        "files": 1,
+        "refs": 45,
+        "bytes": 62576,
+        "tris": 45630,
+        "shapes": 135,
+        "collisionTris": 2700
+      },
+      {
+        "files": 1,
+        "refs": 45,
+        "bytes": 18617,
+        "tris": 11880,
+        "shapes": 135,
+        "collisionTris": 0
+      }
+    ],
+    "after": [
+      {
+        "files": 2,
+        "refs": 37,
+        "bytes": 185928,
+        "tris": 45630,
+        "shapes": 111,
+        "collisionTris": 2700
+      },
+      {
+        "files": 2,
+        "refs": 37,
+        "bytes": 54498,
+        "tris": 11880,
+        "shapes": 111,
+        "collisionTris": 0
+      }
+    ],
+    "groups": {
+      "1": 29,
+      "2": 8
+    },
+    "errors": {
+      "collisionMaxUnits": 1.0345280259116407e-05,
+      "positionMaxUnits": 2.5024414071594947e-05,
+      "normalMaxComponent": 1.734723475976807e-16,
+      "tangentMaxComponent": 1.734723475976807e-16,
+      "bitangentMaxComponent": 0.007843137254901933,
+      "groupedCorners": 61344
+    }
+  }
+]

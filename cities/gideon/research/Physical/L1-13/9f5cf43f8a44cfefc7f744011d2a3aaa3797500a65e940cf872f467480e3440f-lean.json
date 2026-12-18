@@ -1,0 +1,107 @@
+{
+ "LeanReeda42762302a": [
+  {
+   "tris": 41101,
+   "shapes": 9,
+   "byMaterial": {
+    "rush": 4116,
+    "endgrain": 927,
+    "drift": 10437,
+    "cord": 24061,
+    "straw": 300,
+    "wicker": 303,
+    "madder": 131,
+    "patina": 826
+   },
+   "sha": "12b5ada26e4af351035b017268dcdeea71b016156b5de0c5ff3b47b71b564e75"
+  },
+  {
+   "tris": 31963,
+   "shapes": 8,
+   "byMaterial": {
+    "rush": 4116,
+    "endgrain": 927,
+    "drift": 10437,
+    "cord": 14923,
+    "straw": 300,
+    "wicker": 303,
+    "madder": 131,
+    "patina": 826
+   },
+   "sha": "a7f9649ac05034e5279c75e881953c98aed39a1e39e53a3fc01cfae391e2f784"
+  },
+  [
+   "cord"
+  ]
+ ],
+ "LeanReed683e70ed72": [
+  {
+   "tris": 47828,
+   "shapes": 9,
+   "byMaterial": {
+    "rush": 5678,
+    "endgrain": 1081,
+    "drift": 12284,
+    "cord": 27113,
+    "straw": 370,
+    "wicker": 347,
+    "madder": 133,
+    "patina": 822
+   },
+   "sha": "695436e14d795d9eef49362f75d42ba72fe2606c1a384942f1a75fe8cebe9d63"
+  },
+  {
+   "tris": 37163,
+   "shapes": 8,
+   "byMaterial": {
+    "rush": 5678,
+    "endgrain": 1081,
+    "drift": 12284,
+    "cord": 16448,
+    "straw": 370,
+    "wicker": 347,
+    "madder": 133,
+    "patina": 822
+   },
+   "sha": "011b5e2fdd841aeae0237a9c1768a48538d898d578e466643db45a340a55304f"
+  },
+  [
+   "cord"
+  ]
+ ],
+ "LeanReedb84e873ce0": [
+  {
+   "tris": 57323,
+   "shapes": 9,
+   "byMaterial": {
+    "rush": 8863,
+    "endgrain": 1249,
+    "drift": 15203,
+    "cord": 30009,
+    "straw": 696,
+    "wicker": 342,
+    "madder": 133,
+    "patina": 828
+   },
+   "sha": "db798cd5bbb0fce297a664f002fc7ce8482df1e9bd550dc2b121b62f5d4b248f"
+  },
+  {
+   "tris": 46071,
+   "shapes": 8,
+   "byMaterial": {
+    "rush": 8863,
+    "endgrain": 1249,
+    "drift": 15203,
+    "cord": 18757,
+    "straw": 696,
+    "wicker": 342,
+    "madder": 133,
+    "patina": 828
+   },
+   "sha": "8a79cd3a327d1b69edb8ded30ab209a5ffbb26fb9cdc981ecdef3ca3f069a0c9"
+  },
+  [
+   "cord"
+  ]
+ ]
+}

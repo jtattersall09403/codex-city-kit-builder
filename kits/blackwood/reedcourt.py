@@ -72,7 +72,7 @@ def lintel(f,w,side):
 def counter(f,x,y,s):
  for u in [-.724,.724]:
   timber(f,(x+u,y,.086),(x+u,y,1.231),.093)
-  binding(f,x+u,y,1.048,.098,2)
+  binding(f,x+u,y,1.048,.098,2,seat=.072)
   timber(f,(x+u,y+.037,.57),(x+u,y-.293,1.139),.068)
  for j in range(4):
   f.box('drift',x,y-.181+.163*j,1.236+f.r.uniform(-.01,.009),1.716,.163,.109,.013)
@@ -99,7 +99,7 @@ def build(f,W,D,rise,bench,cheek):
   for x,y,h in [(s*.876,-D-.146,3.261),(s*(w-.21),-D-.538,3.263-.538*slope),(s*(w-.193),-.196,H-.093)]:
    f.turn('patina',x,y,[(-.258,.227),(.323,.245),(.469,.218)],9)
    timber(f,(x,y,.313),(x-.056*s,y+.06,h),.139,bend=.159 if abs(x)>.98 else .03)
-   for z in [.623,h-.427]:binding(f,x,y,z,.16,3)
+   for z in [.623,h-.427]:binding(f,x,y,z,.16,3,seat=.117)
    f.hit(x,y,h/2,.284,.267,h)
   x=s*(w-.21)
   timber(f,(x,-D-.528,2.115),(x-.57*s,-D-.51,3.029-.505*slope),.083)

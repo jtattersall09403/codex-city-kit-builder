@@ -1,0 +1,217 @@
+Focused differential checks for eight construction and assembly reviews
+Previous checkout e57341f7256d4160e5f78e65aecf7b19ac31554c
+Comparison of previous effective receipt digests with git blobs at the above revision
+L1-01 MATCH stock_trace
+L1-10 MATCH roofing twyllbek
+L1-13 MATCH thatching twyllbek marshboats
+L1-14 MATCH roofing
+L1-15 MATCH twyllbek
+L2-06 MATCH marshboats tidal
+L2-07 MATCH reedcourt
+L2-15 MATCH marshboats
+
+Synced inputs in repository and prepared district, SHA-256
+8c6201491c2060d3e1d4c3d931e2396d00b866736a7ad6d5d3bf7a3762676b53 kits/core/footway.py
+026724589b8d8247e2560f8278d8bde576fcf4f5fe0fe835192b2ec45fe18a3e kits/blackwood/marshboats.py
+d5551d46ba7401293d0b205b47d7b4be0bc8c6b235c54272d4c1faa7cf6c81ac kits/blackwood/reed_stock.py
+9a98d48d1ea4711bb7a12cd1aff6a31d1689f1232993de9a461ee9eaf5285744 kits/blackwood/reedcourt.py
+93185aad2715d9336d0051190480fd2d6989f74fb3ac15366b351eeb8094edf1 review/roof_access.py
+5ba9440cf152e3cfd3a3a461138b6d37391101f386c264408315717b37995f7b kits/blackwood/roofing.py
+b356dcbafeb5c0c0449f9202f11bdeac12bdd29d9238faa8051c30215778c3fa review/stock_trace.py
+b501b6eac995cbd4e1b60dfbf0e418e0fffaf7abd6858239eb2b139e05a883e0 kits/blackwood/thatching.py
+d3abc224899eef225b4f60622b7fa2d7275c27953f608273697d53ec8ce65537 kits/blackwood/tidal.py
+c6abea6590b3105cbd1c45a25122d5868a979a73c3b4eb0d2dbaa173cc0efe8e kits/blackwood/twyllbek.py
+
+L1-01   Constructor ownership on Bank and ReedCabin. No new unaccounted emission.
+L1-10   Bank flag and riser retention, walk and stair cuts, fired profiles.
+L1-13   ReedCabin sheaves, gable purlins, three outshut widths, fitted contacts.
+L1-14   Standard WatchRoof replay, explicit compact option, glass and roof fittings.
+L1-15   OldArc 4, 6 and 8 direct packed replay at both distances.
+L2-06   Quay bearings, boarding, mooring, seven marsh pieces and Bank.
+L2-07   Outshut screen, roof, contact and hull checks at multiple cuts.
+L2-15   Packed dry boat, pressure and waterline controls, deck and hull replay.
+
+Scope is local game stock and kit fixtures. No full district, exported game, weather or release approval is inferred.
+Previous versus current game geometry. Each row gives piece, LOD, previous and current triangle counts, differing material buffers, hull and socket agreement, and current digest of sorted material hashes. Each comparison also asserted unchanged generator RNG. The second WatchRoof row per LOD explicitly enables compact hips.
+ReedCabin {'bound rush sheaf': 210, 'timber': 46, 'round bar': 66, 'turn': 6, 'beam': 2, 'loft': 2, 'box': 14, 'compression wrap': 38, 'split rush': 320}
+Bank {'box': 43, 'salt band': 10, 'shell colony': 8, 'turn': 16, 'worn flag': 57, 'tidal nosing': 16, 'round bar': 8, 'arch': 1, 'stone course': 7}
+Slip 0 5089 5089 [] same hulls True same sockets True 2d76bb75975519012de495efa9bc70fbfe18cbeaf0e5278ea85fe339075ae50f
+Canoe 0 6541 6541 [] same hulls True same sockets True d44ed6b2d278c9f87f6ce3cc36a0cf367ca1ccf1a9d9dc8d49d8c393bebe3170
+Float 0 6040 6040 [] same hulls True same sockets True 106f9a4f685210c44824c87403fae476844eb91607a4f0aba80b479edca9d612
+TailRaft 0 6470 6470 [] same hulls True same sockets True 6aa4eb8bd20a57924e231dbf328b56ad2961a1081da4d54c843f0f1074a2c1f5
+ReedCabin 0 93063 38092 ['cord', 'rush', 'straw'] same hulls True same sockets True 126b610848a0c6350806c29c3c9534869e235d3e5b457d737f73167be46e9716
+TwinDeck 0 20878 20878 [] same hulls True same sockets True eee8eb9a69afcafcc1dd18e43151b04351af47f492a937a7acd440df44fdc7f7
+Stake 0 2150 2150 [] same hulls True same sockets True 48e138a355eb3b342c30232fa1003efa031ae39f32ee67474952b18c17a990a7
+LeanReeda42762302a 0 41101 31963 ['cord'] same hulls True same sockets True b399fc88b1a06aacad8ff9469e7a353d56235f77302551303ab09e722e50fd0b
+LeanReed683e70ed72 0 47828 37163 ['cord'] same hulls True same sockets True 1dcbf79ad90844a9ea06b5f9a1de474f6fea57b0e3e540dbd18762e3fa7b40ca
+LeanReedb84e873ce0 0 57323 46071 ['cord'] same hulls True same sockets True 47c0737c9aaeecf1ceedea33accdb9294cf87411758bd0cca4de141b553ff292
+Slip 1 692 692 [] same hulls True same sockets True 53c0cceca1c4a986e9b6943cf5ce0902e006222faaf592fb53b02d7986333f67
+Canoe 1 828 828 [] same hulls True same sockets True 47c6f85896ecf6ce582f10fc1e38ed836a486e66ad9c460420af802dcda9abb4
+Float 1 828 828 [] same hulls True same sockets True b8c749cbd64f5c5aa43080d48695bb82a34f25a06de49eb62539092de46a3929
+TailRaft 1 1060 1060 [] same hulls True same sockets True 9f91754b74af5f269988e3b41c801c134487f36d2563193a4abd2d672260aebc
+ReedCabin 1 1280 1280 [] same hulls True same sockets True 2f2ee9df4c71856174eb88196757d318f0a83fe5e55347730df2e30ff7e4b61d
+TwinDeck 1 2404 2404 [] same hulls True same sockets True ca570945785ac89b09b5e5c88c3c99013ceb352ea759f9cc715e994b3bfa9461
+Stake 1 26 26 [] same hulls True same sockets True 3904e38139b8f269d078bd3a52b043f83024df9f9305ba23c1d3912c666970b4
+LeanReeda42762302a 1 2448 2448 [] same hulls True same sockets True 8b8b29cd684211fadbd0bcab82715a690346e72330a87b2d0e65c4a23d2a5570
+LeanReed683e70ed72 1 2736 2736 [] same hulls True same sockets True 7813bf456ceff21f7ea1e0125ce646b58aeb8a58584969e8d0c905063c724df7
+LeanReedb84e873ce0 1 2944 2944 [] same hulls True same sockets True ab217dd7422793dda662be0bf639d64a958f928be7cb94a5e0caa05e88efe98e
+OldArc4 0 1188 1188 [] same hulls True same sockets True f76376072efa2d0737f2192c2f3ca323046080f9fcc1d108dda1ca354c048907
+OldArc6 0 1463 1463 [] same hulls True same sockets True 5903490c8b92436f58504750f2e397b393df296af317321eb6e578103fd07b94
+OldArc8 0 1706 1706 [] same hulls True same sockets True 6cc5952b9b6a69963c537bd77c538717b06c9946f1b30cd648ca682e19f0e1ce
+ReedGable 0 21483 14383 ['drift'] same hulls True same sockets True 1d27c167909d116d30558cac7c38fb6139e85b6a09b106d17e46958b3a8bbb40
+WatchRoof 0 64176 64176 [] same hulls True same sockets True d5d61b1d0b41ed151dfc168c19511ef047de6f6084c85af4cded4374637cf9ba
+WatchRoof 0 64176 54783 ['fired', 'smoked'] same hulls True same sockets True eb3c04c90c3fc7de19d00bfad7bc812329c0d380b82ffcf5244400e06a2a0a9b
+OldArc4 1 112 112 [] same hulls True same sockets True 9ac993e1955e47218782c0e5f5da55e9ad92e1d9e762218a0530682edc67b423
+OldArc6 1 168 168 [] same hulls True same sockets True ed4e08e8f09aeb92457213879a11fbfc27fc8420144f58f54f3517da6a4f6e54
+OldArc8 1 224 224 [] same hulls True same sockets True d402afa94f21b5e2297cad402752e4d3bab41c3f3db7deb35345f6b70c597e9e
+ReedGable 1 304 304 [] same hulls True same sockets True 4a7458bdc7effad0ac7782bad20d06e084b1b190b92214abf675aec6543e9f08
+WatchRoof 1 2528 2528 [] same hulls True same sockets True 974d94421363904da8a41995178680c1791325de6112a4c92f04f835fe4717e2
+WatchRoof 1 2528 2528 [] same hulls True same sockets True 974d94421363904da8a41995178680c1791325de6112a4c92f04f835fe4717e2
+
+Bank paired trial. Original and revised raw operation counts, packed triangle counts and packed SHA prefix.
+game 0 original 58348 {'flag': 40392, 'riser': 9020, 'colony': 4577, 'tide': 5314} {'splash': 154, 'basalt': 2168, 'wet': 40362, 'worn': 10340, 'patina': 3000, 'iron': 1364, 'bronze': 960} 26a0ef2883abbff4
+game 0 tidal 32103 {'flag': 17055, 'riser': 5610, 'colony': 4577, 'tide': 5314} {'splash': 154, 'basalt': 2168, 'wet': 19045, 'worn': 5862, 'patina': 2550, 'iron': 1364, 'bronze': 960} 8c8438c50e11d02e
+game 1 original 1224 {'flag': 684, 'riser': 192, 'tide': 0} {'splash': 60, 'basalt': 180, 'wet': 684, 'worn': 204, 'patina': 96} 311c683043fc9212
+game 1 tidal 1224 {'flag': 684, 'riser': 192, 'tide': 0} {'splash': 60, 'basalt': 180, 'wet': 684, 'worn': 204, 'patina': 96} 311c683043fc9212
+source 0 original 67362 {'flag': 40392, 'riser': 9020, 'colony': 4577, 'tide': 5314} {'splash': 1412, 'basalt': 7966, 'wet': 40605, 'worn': 10360, 'patina': 4186, 'iron': 1873, 'bronze': 960} 40aeb478c48b249f
+source 0 tidal 67362 {'flag': 40392, 'riser': 9020, 'colony': 4577, 'tide': 5314} {'splash': 1412, 'basalt': 7966, 'wet': 40605, 'worn': 10360, 'patina': 4186, 'iron': 1873, 'bronze': 960} 40aeb478c48b249f
+
+Consolidated completed unittest groups on repository sources. Corrected roof rerun includes targets/skyrim-se for uvpack. Garden and access group rerun after the stair sliver fix.
+test_composites_no_double_count (test_stock_trace.TestTrace.test_composites_no_double_count) ... ok
+test_nonintrusive_and_exactly_once (test_stock_trace.TestTrace.test_nonintrusive_and_exactly_once) ... ok
+test_order_repeat_and_duplicate (test_stock_trace.TestTrace.test_order_repeat_and_duplicate) ... ok
+test_raw_and_unattributed (test_stock_trace.TestTrace.test_raw_and_unattributed) ... ok
+test_real_scupper_and_grille (test_stock_trace.TestTrace.test_real_scupper_and_grille) ... ok
+test_existing_roll_stations_and_rivets (test_stock_tags.StockTags.test_existing_roll_stations_and_rivets) ... ok
+test_nested_quay_stock (test_stock_tags.StockTags.test_nested_quay_stock) ... ok
+test_plants_and_post_binding (test_stock_tags.StockTags.test_plants_and_post_binding) ... ok
+test_regular_and_terminal_kerbs (test_stock_tags.StockTags.test_regular_and_terminal_kerbs) ... ok
+test_unmodified_emission_and_random_state (test_stock_tags.StockTags.test_unmodified_emission_and_random_state) ... ok
+test_unrelated_facet_kept (test_stock_tags.StockTags.test_unrelated_facet_kept) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 4.639s
+
+OK
+test_only_near_game_wearing_surfaces (test_bank_field.TestBankField.test_only_near_game_wearing_surfaces) ... ok
+test_stations_hold_each_of_the_five_rings (test_bank_field.TestBankField.test_stations_hold_each_of_the_five_rings) ... ok
+test_bearing_plane_and_sills (test_tidal.HarbourStock.test_bearing_plane_and_sills) ... ok
+test_crane_housing (test_tidal.HarbourStock.test_crane_housing) ... ok
+test_repeat_span_and_immersed_stock (test_tidal.HarbourStock.test_repeat_span_and_immersed_stock) ... ok
+test_ten_tread_centres (test_tidal.HarbourStock.test_ten_tread_centres) ... ok
+test_stations (test_field_flags.FieldFlags.test_stations) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.196s
+
+OK
+test_cabin (test_reed_cost.ReedBudget.test_cabin) ... ok
+test_gable (test_reed_cost.ReedBudget.test_gable) ... ok
+test_outshuts (test_reed_cost.ReedBudget.test_outshuts) ... ok
+test_sheaf (test_reed_cost.ReedBudget.test_sheaf) ... ok
+test_bundle_and_diagonals (test_reed_contacts.ReedContacts.test_bundle_and_diagonals) ... ok
+test_hood_motifs (test_reed_contacts.ReedContacts.test_hood_motifs) ... ok
+test_lintel_mount (test_reed_contacts.ReedContacts.test_lintel_mount) ... ok
+test_outshut_free_weft_and_borders (test_reed_ends.FreeWeftEnds.test_outshut_free_weft_and_borders) ... ok
+test_two_opposite_cuts_at_any_yaw (test_reed_ends.FreeWeftEnds.test_two_opposite_cuts_at_any_yaw) ... ok
+test_distant_outshut_frontage (test_thatching.ReedRoofs.test_distant_outshut_frontage) ... ok
+test_distant_outshut_roll (test_thatching.ReedRoofs.test_distant_outshut_roll) ... ok
+test_gable_joints (test_thatching.ReedRoofs.test_gable_joints) ... ok
+test_lodge_entrances (test_thatching.ReedRoofs.test_lodge_entrances) ... ok
+test_lodge_jamb_inlay (test_thatching.ReedRoofs.test_lodge_jamb_inlay) ... ok
+test_outshut_weather_layer (test_thatching.ReedRoofs.test_outshut_weather_layer) ... ok
+test_round_weather_layer_and_crown (test_thatching.ReedRoofs.test_round_weather_layer_and_crown) ... ok
+test_screen_mats (test_thatching.ReedRoofs.test_screen_mats) ... ok
+test_court_doors_vents_and_liners (test_reed_set.ReedSet.test_court_doors_vents_and_liners) ... ok
+test_rakes_and_door (test_reed_set.ReedSet.test_rakes_and_door) ... ok
+test_reject_impossible_sites (test_reed_set.ReedSet.test_reject_impossible_sites) ... ok
+test_round_street (test_reed_set.ReedSet.test_round_street) ... ok
+test_stairs_have_continuous_bearing (test_reed_set.ReedSet.test_stairs_have_continuous_bearing) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 28.529s
+
+OK
+test_loaded_route (test_boarding.Boarding.test_loaded_route) ... ok
+test_raft_tails (test_boarding.Boarding.test_raft_tails) ... ok
+test_ship_bridges (test_boarding.Boarding.test_ship_bridges) ... ok
+test_columns_end_before_the_towers (test_harbour.Harbour.test_columns_end_before_the_towers) ... ok
+test_entrance_tracks_the_return_stair (test_harbour.Harbour.test_entrance_tracks_the_return_stair) ... ok
+test_other_sites_replay_roof_lengths (test_harbour.Harbour.test_other_sites_replay_roof_lengths) ... ok
+test_return_steps_and_landings (test_harbour.Harbour.test_return_steps_and_landings) ... ok
+test_roof_contacts_and_returns (test_harbour.Harbour.test_roof_contacts_and_returns) ... ok
+test_bound_raft_platform (test_dry_boats.Hull.test_bound_raft_platform) ... ok
+test_collision_beam_matches_timber_axes (test_dry_boats.Hull.test_collision_beam_matches_timber_axes) ... ok
+test_dry_well_at_both_levels (test_dry_boats.Hull.test_dry_well_at_both_levels) ... ok
+test_slip_handrail_core (test_dry_boats.Hull.test_slip_handrail_core) ... ok
+test_far_only_regression (test_waterline.PackedWaterline.test_far_only_regression) ... ok
+test_hood_cannot_conceal_submerged_sole (test_waterline.PackedWaterline.test_hood_cannot_conceal_submerged_sole) ... ok
+test_misplaced_and_missing_assets (test_waterline.PackedWaterline.test_misplaced_and_missing_assets) ... ok
+test_raft_platform_reserve_excludes_floating_logs (test_waterline.PackedWaterline.test_raft_platform_reserve_excludes_floating_logs) ... ok
+test_transforms_and_both_streams (test_waterline.PackedWaterline.test_transforms_and_both_streams) ... ok
+test_water_mismatch_and_no_reserve (test_waterline.PackedWaterline.test_water_mismatch_and_no_reserve) ... ok
+test_measurements (test_mooring_snaps.Mooring.test_measurements) ... ok
+test_packed_lead (test_mooring_snaps.Mooring.test_packed_lead) ... ok
+test_placement (test_mooring_snaps.Mooring.test_placement) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 21.817s
+
+OK
+test_cuts_and_materials (test_fired_roofs.DistantRoofTrial.test_cuts_and_materials) ... ok
+test_near_and_source_unchanged (test_fired_roofs.DistantRoofTrial.test_near_and_source_unchanged) ... ok
+test_invalid (test_fired_stock.FiredTests.test_invalid) ... ok
+test_open_fittings (test_fired_stock.FiredTests.test_open_fittings) ... ok
+test_sections (test_fired_stock.FiredTests.test_sections) ... ok
+test_bedded (test_fired_fold.FoldTest.test_bedded) ... ok
+test_same_seat (test_fired_fold.FoldTest.test_same_seat) ... ok
+test_skew (test_fired_fold.FoldTest.test_skew) ... ok
+test_fitted_hem (test_roof.FittedAprons.test_fitted_hem) ... ok
+test_choice (test_site_roofs.SiteRoofs.test_choice) ... ok
+test_far_selection (test_site_roofs.SiteRoofs.test_far_selection) ... ok
+test_station_limits (test_lean_roof.LeanRoof.test_station_limits) ... ok
+test_came (test_glass_light.GlassTest.test_came) ... ok
+test_foil (test_glass_light.GlassTest.test_foil) ... ok
+test_wall_wick (test_glass_light.GlassTest.test_wall_wick) ... ok
+test_cost_cap_edges_and_normals (test_compact_hips.CompactHips.test_cost_cap_edges_and_normals) ... ok
+test_scope (test_compact_hips.CompactHips.test_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 37.768s
+
+OK
+test_actual_joint_gaps (test_flag_shell.FlagShell.test_actual_joint_gaps) ... ok
+test_concave (test_flag_shell.FlagShell.test_concave) ... ok
+test_hole (test_flag_shell.FlagShell.test_hole) ... ok
+test_contacts_and_phase (test_flag_beds.WalkingBed.test_contacts_and_phase) ... ok
+test_inlay_support (test_flag_beds.WalkingBed.test_inlay_support) ... ok
+test_unaffected (test_flag_beds.WalkingBed.test_unaffected) ... ok
+test_bed_and_cost (test_settled_flags.SettledPavement.test_bed_and_cost) ... ok
+test_first_landing_has_one_walking_surface (test_settled_flags.SettledPavement.test_first_landing_has_one_walking_surface) ... ok
+test_invalid_polygon (test_settled_flags.SettledPavement.test_invalid_polygon) ... ok
+test_limits (test_settled_flags.SettledPavement.test_limits) ... ok
+test_skewed_floor (test_settled_flags.SettledPavement.test_skewed_floor) ... ok
+test_ambulatory_collision_carries_every_radial_joint (test_twyllbek.SanctuaryPlans.test_ambulatory_collision_carries_every_radial_joint) ... ok
+test_bowed_wall_matches_bearings_and_replays_at_other_angles (test_twyllbek.SanctuaryPlans.test_bowed_wall_matches_bearings_and_replays_at_other_angles) ... ok
+test_causeway_risers_meet_at_the_measured_grade (test_twyllbek.SanctuaryPlans.test_causeway_risers_meet_at_the_measured_grade) ... ok
+test_gideon_planting_socket_and_existing_destination (test_twyllbek.SanctuaryPlans.test_gideon_planting_socket_and_existing_destination) ... ok
+test_joined_walls_own_one_pier_at_each_corner (test_twyllbek.SanctuaryPlans.test_joined_walls_own_one_pier_at_each_corner) ... ok
+test_offset_seat_under_bridge_joint (test_twyllbek.SanctuaryPlans.test_offset_seat_under_bridge_joint) ... ok
+test_precinct_blueprint_replays_from_an_empty_registry (test_twyllbek.SanctuaryPlans.test_precinct_blueprint_replays_from_an_empty_registry) ... ok
+test_reject_incomplete_or_pinched_layouts (test_twyllbek.SanctuaryPlans.test_reject_incomplete_or_pinched_layouts) ... ok
+test_rotate_all_children_about_new_anchor (test_twyllbek.SanctuaryPlans.test_rotate_all_children_about_new_anchor) ... ok
+test_shared_library_retains_different_fitted_cuts (test_twyllbek.SanctuaryPlans.test_shared_library_retains_different_fitted_cuts) ... ok
+test_stair_cut_leaving_only_six_mm_has_no_walk (test_twyllbek.SanctuaryPlans.test_stair_cut_leaving_only_six_mm_has_no_walk) ... ok
+test_walk_bearings_bridge_joints_and_fit_open_cuts (test_twyllbek.SanctuaryPlans.test_walk_bearings_bridge_joints_and_fit_open_cuts) ... ok
+test_walk_wholly_cut_by_ring_or_stair (test_twyllbek.SanctuaryPlans.test_walk_wholly_cut_by_ring_or_stair) ... ok
+test_shaft_and_split (test_fracture.Fracture.test_shaft_and_split) ... ok
+test_every_use (test_roof_access.Policy.test_every_use) ... ok
+test_fail_closed (test_roof_access.Policy.test_fail_closed) ... ok
+test_graded_and_scaled (test_roof_access.Policy.test_graded_and_scaled) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 10.723s
+
+OK
+
+106 distinct tests passed. No duplicate tests counted.

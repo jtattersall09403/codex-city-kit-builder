@@ -1,0 +1,1100 @@
+{
+ "Cart track": {
+  "pixels": 197744,
+  "silhouetteChanges": 22,
+  "depthMM": [
+   0.2,
+   1.654,
+   3.123,
+   29.256,
+   172.041
+  ],
+  "materialChanges": 286,
+  "maxSilhouettePx": 1.0,
+  "interiorLostToVoid": 0,
+  "interiorAddedFromVoid": 0,
+  "before": {
+   "eye": [
+    0.8,
+    1.1,
+    1.62
+   ],
+   "aim": [
+    0.0,
+    -0.88,
+    0.0
+   ],
+   "sun": [
+    0.7731305956840515,
+    -0.5411913990974426,
+    0.33072808384895325
+   ],
+   "lens": 35,
+   "width": 536,
+   "height": 402,
+   "ambientSamples": 8,
+   "covered": 197760,
+   "reverse": 0,
+   "materials": {
+    "basalt": [
+     "a5e2dcde5f24b090127a3e6658f45aa9757c682948c9a0b6ae7358a95368b660",
+     "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+    ],
+    "wet": [
+     "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+     "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+    ],
+    "worn": [
+     "e6b6880a04d29360489b4aaadbaff52048ff57a705ae8bb089180f8c3caa045a",
+     "db045f9b2d42b69b1cb5c61bc027886e6169daaca4e73fb184084dfbba7fdce4"
+    ],
+    "iron": [
+     "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+     "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "wet",
+     "operator": "Bank",
+     "pixels": 186836,
+     "reversePixels": 0,
+     "seenTriangles": 13191,
+     "peakPixels": 216,
+     "peak": [
+      "wet",
+      37146
+     ],
+     "largestDiscMM": 36.09,
+     "largest": [
+      "wet",
+      24299
+     ]
+    },
+    {
+     "family": "worn",
+     "operator": "Bank",
+     "pixels": 8896,
+     "reversePixels": 0,
+     "seenTriangles": 1103,
+     "peakPixels": 34,
+     "peak": [
+      "worn",
+      8243
+     ],
+     "largestDiscMM": 35.28,
+     "largest": [
+      "worn",
+      3953
+     ]
+    },
+    {
+     "family": "basalt",
+     "operator": "Bank",
+     "pixels": 1243,
+     "reversePixels": 0,
+     "seenTriangles": 2,
+     "peakPixels": 1071,
+     "peak": [
+      "basalt",
+      16
+     ],
+     "largestDiscMM": 3269.95,
+     "largest": [
+      "basalt",
+      17
+     ]
+    },
+    {
+     "family": "iron",
+     "operator": "Bank",
+     "pixels": 785,
+     "reversePixels": 0,
+     "seenTriangles": 152,
+     "peakPixels": 88,
+     "peak": [
+      "iron",
+      335
+     ],
+     "largestDiscMM": 107.64,
+     "largest": [
+      "iron",
+      270
+     ]
+    }
+   ],
+   "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only."
+  },
+  "after": {
+   "eye": [
+    0.8,
+    1.1,
+    1.62
+   ],
+   "aim": [
+    0.0,
+    -0.88,
+    0.0
+   ],
+   "sun": [
+    0.7731305956840515,
+    -0.5411913990974426,
+    0.33072808384895325
+   ],
+   "lens": 35,
+   "width": 536,
+   "height": 402,
+   "ambientSamples": 8,
+   "covered": 197750,
+   "reverse": 0,
+   "materials": {
+    "basalt": [
+     "a5e2dcde5f24b090127a3e6658f45aa9757c682948c9a0b6ae7358a95368b660",
+     "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+    ],
+    "wet": [
+     "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+     "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+    ],
+    "worn": [
+     "e6b6880a04d29360489b4aaadbaff52048ff57a705ae8bb089180f8c3caa045a",
+     "db045f9b2d42b69b1cb5c61bc027886e6169daaca4e73fb184084dfbba7fdce4"
+    ],
+    "iron": [
+     "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+     "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "wet",
+     "operator": "Bank",
+     "pixels": 186709,
+     "reversePixels": 0,
+     "seenTriangles": 5827,
+     "peakPixels": 773,
+     "peak": [
+      "wet",
+      17470
+     ],
+     "largestDiscMM": 108.89,
+     "largest": [
+      "wet",
+      18884
+     ]
+    },
+    {
+     "family": "worn",
+     "operator": "Bank",
+     "pixels": 8904,
+     "reversePixels": 0,
+     "seenTriangles": 609,
+     "peakPixels": 157,
+     "peak": [
+      "worn",
+      4834
+     ],
+     "largestDiscMM": 109.74,
+     "largest": [
+      "worn",
+      5524
+     ]
+    },
+    {
+     "family": "basalt",
+     "operator": "Bank",
+     "pixels": 1352,
+     "reversePixels": 0,
+     "seenTriangles": 2,
+     "peakPixels": 1151,
+     "peak": [
+      "basalt",
+      16
+     ],
+     "largestDiscMM": 3269.95,
+     "largest": [
+      "basalt",
+      17
+     ]
+    },
+    {
+     "family": "iron",
+     "operator": "Bank",
+     "pixels": 785,
+     "reversePixels": 0,
+     "seenTriangles": 152,
+     "peakPixels": 88,
+     "peak": [
+      "iron",
+      335
+     ],
+     "largestDiscMM": 107.64,
+     "largest": [
+      "iron",
+      270
+     ]
+    }
+   ],
+   "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only."
+  },
+  "greyMAE": 1.362,
+  "texturedMAE": 2.473
+ },
+ "Coping": {
+  "pixels": 191828,
+  "silhouetteChanges": 15,
+  "depthMM": [
+   0.013,
+   3.049,
+   6.968,
+   29.193,
+   763.353
+  ],
+  "materialChanges": 964,
+  "maxSilhouettePx": 1.0,
+  "interiorLostToVoid": 0,
+  "interiorAddedFromVoid": 0,
+  "before": {
+   "eye": [
+    1.42,
+    -4.28,
+    0.36
+   ],
+   "aim": [
+    1.66,
+    -3.42,
+    0.005
+   ],
+   "sun": [
+    0.7731305956840515,
+    -0.5411913990974426,
+    0.33072808384895325
+   ],
+   "lens": 39,
+   "width": 536,
+   "height": 402,
+   "ambientSamples": 8,
+   "covered": 191841,
+   "reverse": 0,
+   "materials": {
+    "splash": [
+     "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "basalt": [
+     "a5e2dcde5f24b090127a3e6658f45aa9757c682948c9a0b6ae7358a95368b660",
+     "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+    ],
+    "wet": [
+     "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+     "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+    ],
+    "worn": [
+     "e6b6880a04d29360489b4aaadbaff52048ff57a705ae8bb089180f8c3caa045a",
+     "db045f9b2d42b69b1cb5c61bc027886e6169daaca4e73fb184084dfbba7fdce4"
+    ],
+    "iron": [
+     "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+     "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "wet",
+     "operator": "Bank",
+     "pixels": 75359,
+     "reversePixels": 0,
+     "seenTriangles": 4725,
+     "peakPixels": 1256,
+     "peak": [
+      "wet",
+      25976
+     ],
+     "largestDiscMM": 91.61,
+     "largest": [
+      "wet",
+      26440
+     ]
+    },
+    {
+     "family": "worn",
+     "operator": "Bank",
+     "pixels": 74662,
+     "reversePixels": 0,
+     "seenTriangles": 1072,
+     "peakPixels": 1364,
+     "peak": [
+      "worn",
+      10188
+     ],
+     "largestDiscMM": 35.83,
+     "largest": [
+      "worn",
+      5391
+     ]
+    },
+    {
+     "family": "iron",
+     "operator": "Bank",
+     "pixels": 17646,
+     "reversePixels": 0,
+     "seenTriangles": 105,
+     "peakPixels": 4644,
+     "peak": [
+      "iron",
+      142
+     ],
+     "largestDiscMM": 86.59,
+     "largest": [
+      "iron",
+      143
+     ]
+    },
+    {
+     "family": "splash",
+     "operator": "Bank",
+     "pixels": 17106,
+     "reversePixels": 0,
+     "seenTriangles": 2,
+     "peakPixels": 17019,
+     "peak": [
+      "splash",
+      5
+     ],
+     "largestDiscMM": 2960.02,
+     "largest": [
+      "splash",
+      5
+     ]
+    },
+    {
+     "family": "basalt",
+     "operator": "Bank",
+     "pixels": 7068,
+     "reversePixels": 0,
+     "seenTriangles": 38,
+     "peakPixels": 6225,
+     "peak": [
+      "basalt",
+      4
+     ],
+     "largestDiscMM": 3269.68,
+     "largest": [
+      "basalt",
+      16
+     ]
+    }
+   ],
+   "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only."
+  },
+  "after": {
+   "eye": [
+    1.42,
+    -4.28,
+    0.36
+   ],
+   "aim": [
+    1.66,
+    -3.42,
+    0.005
+   ],
+   "sun": [
+    0.7731305956840515,
+    -0.5411913990974426,
+    0.33072808384895325
+   ],
+   "lens": 39,
+   "width": 536,
+   "height": 402,
+   "ambientSamples": 8,
+   "covered": 191830,
+   "reverse": 0,
+   "materials": {
+    "splash": [
+     "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "basalt": [
+     "a5e2dcde5f24b090127a3e6658f45aa9757c682948c9a0b6ae7358a95368b660",
+     "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+    ],
+    "wet": [
+     "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+     "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+    ],
+    "worn": [
+     "e6b6880a04d29360489b4aaadbaff52048ff57a705ae8bb089180f8c3caa045a",
+     "db045f9b2d42b69b1cb5c61bc027886e6169daaca4e73fb184084dfbba7fdce4"
+    ],
+    "iron": [
+     "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+     "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "worn",
+     "operator": "Bank",
+     "pixels": 74687,
+     "reversePixels": 0,
+     "seenTriangles": 624,
+     "peakPixels": 4476,
+     "peak": [
+      "worn",
+      5786
+     ],
+     "largestDiscMM": 113.61,
+     "largest": [
+      "worn",
+      5854
+     ]
+    },
+    {
+     "family": "wet",
+     "operator": "Bank",
+     "pixels": 74620,
+     "reversePixels": 0,
+     "seenTriangles": 2346,
+     "peakPixels": 4212,
+     "peak": [
+      "wet",
+      11706
+     ],
+     "largestDiscMM": 108.77,
+     "largest": [
+      "wet",
+      18976
+     ]
+    },
+    {
+     "family": "iron",
+     "operator": "Bank",
+     "pixels": 17646,
+     "reversePixels": 0,
+     "seenTriangles": 105,
+     "peakPixels": 4644,
+     "peak": [
+      "iron",
+      142
+     ],
+     "largestDiscMM": 86.59,
+     "largest": [
+      "iron",
+      143
+     ]
+    },
+    {
+     "family": "splash",
+     "operator": "Bank",
+     "pixels": 17101,
+     "reversePixels": 0,
+     "seenTriangles": 2,
+     "peakPixels": 17014,
+     "peak": [
+      "splash",
+      5
+     ],
+     "largestDiscMM": 2960.02,
+     "largest": [
+      "splash",
+      5
+     ]
+    },
+    {
+     "family": "basalt",
+     "operator": "Bank",
+     "pixels": 7776,
+     "reversePixels": 0,
+     "seenTriangles": 39,
+     "peakPixels": 6925,
+     "peak": [
+      "basalt",
+      4
+     ],
+     "largestDiscMM": 3269.68,
+     "largest": [
+      "basalt",
+      16
+     ]
+    }
+   ],
+   "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only."
+  },
+  "greyMAE": 1.179,
+  "texturedMAE": 2.742
+ },
+ "Tide face": {
+  "pixels": 129677,
+  "silhouetteChanges": 10,
+  "depthMM": [
+   0.0,
+   0.159,
+   1.477,
+   6.747,
+   258.663
+  ],
+  "materialChanges": 216,
+  "maxSilhouettePx": 1.0,
+  "interiorLostToVoid": 0,
+  "interiorAddedFromVoid": 0,
+  "before": {
+   "eye": [
+    -2.5,
+    -6.1,
+    -0.91
+   ],
+   "aim": [
+    -0.71,
+    -3.5,
+    -0.28
+   ],
+   "sun": [
+    0.7731305956840515,
+    -0.5411913990974426,
+    0.33072808384895325
+   ],
+   "lens": 31,
+   "width": 536,
+   "height": 402,
+   "ambientSamples": 8,
+   "covered": 129681,
+   "reverse": 0,
+   "materials": {
+    "splash": [
+     "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "basalt": [
+     "a5e2dcde5f24b090127a3e6658f45aa9757c682948c9a0b6ae7358a95368b660",
+     "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+    ],
+    "wet": [
+     "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+     "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+    ],
+    "worn": [
+     "e6b6880a04d29360489b4aaadbaff52048ff57a705ae8bb089180f8c3caa045a",
+     "db045f9b2d42b69b1cb5c61bc027886e6169daaca4e73fb184084dfbba7fdce4"
+    ],
+    "patina": [
+     "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+     "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+    ],
+    "iron": [
+     "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+     "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf"
+    ],
+    "bronze": [
+     "939e6aded9e9d46796b1636b1fd1c95617e10c5df557cce5a124b7d582d27e0c",
+     "68e7942d4db6686496ff7d8b49827d960e0886ba7ebd552feec8e5bc1888d580"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "splash",
+     "operator": "Bank",
+     "pixels": 74683,
+     "reversePixels": 0,
+     "seenTriangles": 28,
+     "peakPixels": 40315,
+     "peak": [
+      "splash",
+      5
+     ],
+     "largestDiscMM": 2960.02,
+     "largest": [
+      "splash",
+      5
+     ]
+    },
+    {
+     "family": "patina",
+     "operator": "Bank",
+     "pixels": 20270,
+     "reversePixels": 0,
+     "seenTriangles": 316,
+     "peakPixels": 478,
+     "peak": [
+      "patina",
+      1914
+     ],
+     "largestDiscMM": 190.03,
+     "largest": [
+      "patina",
+      2932
+     ]
+    },
+    {
+     "family": "wet",
+     "operator": "Bank",
+     "pixels": 13886,
+     "reversePixels": 0,
+     "seenTriangles": 327,
+     "peakPixels": 6305,
+     "peak": [
+      "wet",
+      26864
+     ],
+     "largestDiscMM": 551.75,
+     "largest": [
+      "wet",
+      26863
+     ]
+    },
+    {
+     "family": "worn",
+     "operator": "Bank",
+     "pixels": 13323,
+     "reversePixels": 0,
+     "seenTriangles": 575,
+     "peakPixels": 255,
+     "peak": [
+      "worn",
+      7340
+     ],
+     "largestDiscMM": 218.42,
+     "largest": [
+      "worn",
+      7346
+     ]
+    },
+    {
+     "family": "basalt",
+     "operator": "Bank",
+     "pixels": 3671,
+     "reversePixels": 0,
+     "seenTriangles": 108,
+     "peakPixels": 1958,
+     "peak": [
+      "basalt",
+      5
+     ],
+     "largestDiscMM": 166.3,
+     "largest": [
+      "basalt",
+      4
+     ]
+    },
+    {
+     "family": "iron",
+     "operator": "Bank",
+     "pixels": 3541,
+     "reversePixels": 0,
+     "seenTriangles": 114,
+     "peakPixels": 574,
+     "peak": [
+      "iron",
+      37
+     ],
+     "largestDiscMM": 103.6,
+     "largest": [
+      "iron",
+      293
+     ]
+    },
+    {
+     "family": "bronze",
+     "operator": "Bank",
+     "pixels": 307,
+     "reversePixels": 0,
+     "seenTriangles": 231,
+     "peakPixels": 4,
+     "peak": [
+      "bronze",
+      8
+     ],
+     "largestDiscMM": 5.18,
+     "largest": [
+      "bronze",
+      291
+     ]
+    }
+   ],
+   "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only."
+  },
+  "after": {
+   "eye": [
+    -2.5,
+    -6.1,
+    -0.91
+   ],
+   "aim": [
+    -0.71,
+    -3.5,
+    -0.28
+   ],
+   "sun": [
+    0.7731305956840515,
+    -0.5411913990974426,
+    0.33072808384895325
+   ],
+   "lens": 31,
+   "width": 536,
+   "height": 402,
+   "ambientSamples": 8,
+   "covered": 129683,
+   "reverse": 0,
+   "materials": {
+    "splash": [
+     "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "basalt": [
+     "a5e2dcde5f24b090127a3e6658f45aa9757c682948c9a0b6ae7358a95368b660",
+     "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+    ],
+    "wet": [
+     "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+     "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+    ],
+    "worn": [
+     "e6b6880a04d29360489b4aaadbaff52048ff57a705ae8bb089180f8c3caa045a",
+     "db045f9b2d42b69b1cb5c61bc027886e6169daaca4e73fb184084dfbba7fdce4"
+    ],
+    "patina": [
+     "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+     "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+    ],
+    "iron": [
+     "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+     "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf"
+    ],
+    "bronze": [
+     "939e6aded9e9d46796b1636b1fd1c95617e10c5df557cce5a124b7d582d27e0c",
+     "68e7942d4db6686496ff7d8b49827d960e0886ba7ebd552feec8e5bc1888d580"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "splash",
+     "operator": "Bank",
+     "pixels": 74682,
+     "reversePixels": 0,
+     "seenTriangles": 28,
+     "peakPixels": 40311,
+     "peak": [
+      "splash",
+      5
+     ],
+     "largestDiscMM": 2960.02,
+     "largest": [
+      "splash",
+      5
+     ]
+    },
+    {
+     "family": "patina",
+     "operator": "Bank",
+     "pixels": 20270,
+     "reversePixels": 0,
+     "seenTriangles": 316,
+     "peakPixels": 478,
+     "peak": [
+      "patina",
+      1614
+     ],
+     "largestDiscMM": 190.03,
+     "largest": [
+      "patina",
+      2482
+     ]
+    },
+    {
+     "family": "wet",
+     "operator": "Bank",
+     "pixels": 13860,
+     "reversePixels": 0,
+     "seenTriangles": 221,
+     "peakPixels": 6305,
+     "peak": [
+      "wet",
+      12306
+     ],
+     "largestDiscMM": 551.75,
+     "largest": [
+      "wet",
+      12305
+     ]
+    },
+    {
+     "family": "worn",
+     "operator": "Bank",
+     "pixels": 13301,
+     "reversePixels": 0,
+     "seenTriangles": 383,
+     "peakPixels": 857,
+     "peak": [
+      "worn",
+      3038
+     ],
+     "largestDiscMM": 218.42,
+     "largest": [
+      "worn",
+      4150
+     ]
+    },
+    {
+     "family": "basalt",
+     "operator": "Bank",
+     "pixels": 3720,
+     "reversePixels": 0,
+     "seenTriangles": 108,
+     "peakPixels": 1965,
+     "peak": [
+      "basalt",
+      5
+     ],
+     "largestDiscMM": 166.3,
+     "largest": [
+      "basalt",
+      4
+     ]
+    },
+    {
+     "family": "iron",
+     "operator": "Bank",
+     "pixels": 3543,
+     "reversePixels": 0,
+     "seenTriangles": 114,
+     "peakPixels": 574,
+     "peak": [
+      "iron",
+      37
+     ],
+     "largestDiscMM": 103.6,
+     "largest": [
+      "iron",
+      293
+     ]
+    },
+    {
+     "family": "bronze",
+     "operator": "Bank",
+     "pixels": 307,
+     "reversePixels": 0,
+     "seenTriangles": 231,
+     "peakPixels": 4,
+     "peak": [
+      "bronze",
+      8
+     ],
+     "largestDiscMM": 5.18,
+     "largest": [
+      "bronze",
+      291
+     ]
+    }
+   ],
+   "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only."
+  },
+  "greyMAE": 0.39,
+  "texturedMAE": 0.355
+ },
+ "Drain": {
+  "pixels": 203667,
+  "silhouetteChanges": 0,
+  "depthMM": [
+   0.0,
+   0.587,
+   1.661,
+   8.51,
+   139.221
+  ],
+  "materialChanges": 76,
+  "maxSilhouettePx": 0.0,
+  "interiorLostToVoid": 0,
+  "interiorAddedFromVoid": 0,
+  "before": {
+   "eye": [
+    -0.77,
+    0.668,
+    0.79
+   ],
+   "aim": [
+    0.1,
+    1.75,
+    0.0
+   ],
+   "sun": [
+    0.7731305956840515,
+    -0.5411913990974426,
+    0.33072808384895325
+   ],
+   "lens": 41,
+   "width": 536,
+   "height": 402,
+   "ambientSamples": 8,
+   "covered": 203667,
+   "reverse": 0,
+   "materials": {
+    "basalt": [
+     "a5e2dcde5f24b090127a3e6658f45aa9757c682948c9a0b6ae7358a95368b660",
+     "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+    ],
+    "wet": [
+     "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+     "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+    ],
+    "worn": [
+     "e6b6880a04d29360489b4aaadbaff52048ff57a705ae8bb089180f8c3caa045a",
+     "db045f9b2d42b69b1cb5c61bc027886e6169daaca4e73fb184084dfbba7fdce4"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "basalt",
+     "operator": "Bank",
+     "pixels": 118986,
+     "reversePixels": 0,
+     "seenTriangles": 70,
+     "peakPixels": 13920,
+     "peak": [
+      "basalt",
+      253
+     ],
+     "largestDiscMM": 3269.95,
+     "largest": [
+      "basalt",
+      17
+     ]
+    },
+    {
+     "family": "wet",
+     "operator": "Bank",
+     "pixels": 74481,
+     "reversePixels": 0,
+     "seenTriangles": 798,
+     "peakPixels": 6035,
+     "peak": [
+      "wet",
+      24607
+     ],
+     "largestDiscMM": 92.14,
+     "largest": [
+      "wet",
+      24554
+     ]
+    },
+    {
+     "family": "worn",
+     "operator": "Bank",
+     "pixels": 10200,
+     "reversePixels": 0,
+     "seenTriangles": 260,
+     "peakPixels": 415,
+     "peak": [
+      "worn",
+      9825
+     ],
+     "largestDiscMM": 33.65,
+     "largest": [
+      "worn",
+      5033
+     ]
+    }
+   ],
+   "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only."
+  },
+  "after": {
+   "eye": [
+    -0.77,
+    0.668,
+    0.79
+   ],
+   "aim": [
+    0.1,
+    1.75,
+    0.0
+   ],
+   "sun": [
+    0.7731305956840515,
+    -0.5411913990974426,
+    0.33072808384895325
+   ],
+   "lens": 41,
+   "width": 536,
+   "height": 402,
+   "ambientSamples": 8,
+   "covered": 203667,
+   "reverse": 0,
+   "materials": {
+    "basalt": [
+     "a5e2dcde5f24b090127a3e6658f45aa9757c682948c9a0b6ae7358a95368b660",
+     "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+    ],
+    "wet": [
+     "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+     "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+    ],
+    "worn": [
+     "e6b6880a04d29360489b4aaadbaff52048ff57a705ae8bb089180f8c3caa045a",
+     "db045f9b2d42b69b1cb5c61bc027886e6169daaca4e73fb184084dfbba7fdce4"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "basalt",
+     "operator": "Bank",
+     "pixels": 119010,
+     "reversePixels": 0,
+     "seenTriangles": 70,
+     "peakPixels": 13920,
+     "peak": [
+      "basalt",
+      253
+     ],
+     "largestDiscMM": 3269.95,
+     "largest": [
+      "basalt",
+      17
+     ]
+    },
+    {
+     "family": "wet",
+     "operator": "Bank",
+     "pixels": 74467,
+     "reversePixels": 0,
+     "seenTriangles": 540,
+     "peakPixels": 6035,
+     "peak": [
+      "wet",
+      10781
+     ],
+     "largestDiscMM": 92.14,
+     "largest": [
+      "wet",
+      10728
+     ]
+    },
+    {
+     "family": "worn",
+     "operator": "Bank",
+     "pixels": 10190,
+     "reversePixels": 0,
+     "seenTriangles": 189,
+     "peakPixels": 802,
+     "peak": [
+      "worn",
+      5559
+     ],
+     "largestDiscMM": 82.78,
+     "largest": [
+      "worn",
+      1985
+     ]
+    }
+   ],
+   "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only."
+  },
+  "greyMAE": 0.293,
+  "texturedMAE": 0.641
+ }
+}

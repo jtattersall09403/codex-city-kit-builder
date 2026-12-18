@@ -1,0 +1,1951 @@
+{
+ "evidence": [
+  [
+   {
+    "bricklight": {
+     "shapes": 11,
+     "bytes": 229532,
+     "tri": 5323,
+     "collision": 48,
+     "hash": "7faacf3185f3f124f27b6f9b34279e0fd0f6c80ac4c756eeb859c8368d3c7cf8"
+    },
+    "bricklightPane": {
+     "shapes": 1,
+     "bytes": 7684,
+     "tri": 144,
+     "collision": 48,
+     "hash": "b1aa12cd77401e93c0df06db6e5ea038ea5ffbfe91a3699303f547175c3e4c81"
+    },
+    "bricklightB": {
+     "shapes": 11,
+     "bytes": 231590,
+     "tri": 5372,
+     "collision": 48,
+     "hash": "f12f5dc437b512a22723a906dec9643e1e4c9a0f33e35cbc5a5bf594bd3f924c"
+    },
+    "bricklightBPane": {
+     "shapes": 1,
+     "bytes": 8852,
+     "tri": 152,
+     "collision": 48,
+     "hash": "6cfe72cc7dd3af54bf566bf13964bb7badecf2cb7d676db91e1227d157f5afa6"
+    },
+    "plasterlight": {
+     "shapes": 8,
+     "bytes": 222595,
+     "tri": 4459,
+     "collision": 48,
+     "hash": "0cb520601d2a04f0568c29ccec8ccbd10d11fc8a4b56bd009d8385ebf79a0ac0"
+    },
+    "plasterlightPane": {
+     "shapes": 1,
+     "bytes": 7684,
+     "tri": 144,
+     "collision": 48,
+     "hash": "f0c1d8911ffe722201a0317bc18c34a7c02ed21ab91ab60bd6c75daded0ab21c"
+    },
+    "plasterlightB": {
+     "shapes": 8,
+     "bytes": 222401,
+     "tri": 4436,
+     "collision": 48,
+     "hash": "73ec34e3988b97dde0d4ca11c4b8840dd9aa6ca85dfebfcb2d7cdfcd9a0b744b"
+    },
+    "plasterlightBPane": {
+     "shapes": 1,
+     "bytes": 9636,
+     "tri": 152,
+     "collision": 48,
+     "hash": "e2cccd14348271c6964d083ca08f0efe4ba7903d23d90445df65e2d4cfaf1ba6"
+    },
+    "bricklightPairbricklightB": {
+     "shapes": 10,
+     "bytes": 441221,
+     "tri": 10399,
+     "collision": 0,
+     "hash": "907cec6cbfb8eb63d970681235835ec262268acfcc3a03b832cb0aadc85e1588"
+    },
+    "bricklightBPairbricklight": {
+     "shapes": 10,
+     "bytes": 441221,
+     "tri": 10399,
+     "collision": 0,
+     "hash": "8ee81772590c22aabb8fa549e4cb72b1b0879cf196227791a34c0e51e28dc014"
+    },
+    "plasterlightPairplasterlightB": {
+     "shapes": 7,
+     "bytes": 425393,
+     "tri": 8599,
+     "collision": 0,
+     "hash": "52dc0b2f0a1cf373655ffc686c400825f554148f10fea897182014a2c0cb2a35"
+    },
+    "plasterlightBPairplasterlight": {
+     "shapes": 7,
+     "bytes": 425393,
+     "tri": 8599,
+     "collision": 0,
+     "hash": "a647936bc8b87bfceafa66110d76e376914e9c523c32f756fca5e9f933dce329"
+    }
+   },
+   {
+    "xyz": 1.52587890625e-05,
+    "normal": 0,
+    "tangent": 0.00784313725490196,
+    "bx": 4.017353057861328e-05,
+    "by": 0.00784313725490196,
+    "bz": 0.00784313725490196,
+    "corners": 113988
+   }
+  ],
+  [
+   {
+    "bricklight": {
+     "shapes": 9,
+     "bytes": 29522,
+     "tri": 404,
+     "collision": 0,
+     "hash": "529dcd70f10af3ed254084041d854ab07d3d95635f363b91dfb3a19e3c301f89"
+    },
+    "bricklightPane": {
+     "shapes": 1,
+     "bytes": 1365,
+     "tri": 12,
+     "collision": 0,
+     "hash": "6480a2c9045bb62d172e67035b9e38102f0e6122c65e7fcfa7fa509f9d081d1b"
+    },
+    "bricklightB": {
+     "shapes": 9,
+     "bytes": 29914,
+     "tri": 404,
+     "collision": 0,
+     "hash": "4e3185acab2e7085fafe612de67444cec45f59f8f6910d9d2648296954ea3500"
+    },
+    "bricklightBPane": {
+     "shapes": 1,
+     "bytes": 1589,
+     "tri": 12,
+     "collision": 0,
+     "hash": "0bb95c9e1fa55ebc6308769a13789b7799f1fc2a629c6552332712c7aa94f896"
+    },
+    "plasterlight": {
+     "shapes": 4,
+     "bytes": 25846,
+     "tri": 308,
+     "collision": 0,
+     "hash": "f68a3b4c63ec7da1bf7d0bcbdb4d880497bcc38f005a6ffc89b667b1a3a0a161"
+    },
+    "plasterlightPane": {
+     "shapes": 1,
+     "bytes": 1365,
+     "tri": 12,
+     "collision": 0,
+     "hash": "dbdd47c76ecdf7bdbf8da8d841f0460074be84cb64d0b4e8fca937e1c8bd1c7a"
+    },
+    "plasterlightB": {
+     "shapes": 4,
+     "bytes": 25846,
+     "tri": 308,
+     "collision": 0,
+     "hash": "710c23f07d805e80988d13d73dbfa883ce652b60d703d5a4869e1da30d7d2b32"
+    },
+    "plasterlightBPane": {
+     "shapes": 1,
+     "bytes": 1701,
+     "tri": 12,
+     "collision": 0,
+     "hash": "ecf8d66506140975498a6820b0672b62a8c3d642c3a196b0bac50c7cb3591860"
+    },
+    "bricklightPairbricklightB": {
+     "shapes": 8,
+     "bytes": 53839,
+     "tri": 784,
+     "collision": 0,
+     "hash": "ccde957a6329bc4cf2f22191905be2c105f1b782dcb409f15727eb7338ae9726"
+    },
+    "bricklightBPairbricklight": {
+     "shapes": 8,
+     "bytes": 53839,
+     "tri": 784,
+     "collision": 0,
+     "hash": "fedd49ae694b82eb72d57b67e37e9ff501796a0ec098ae5f1a6704ed67ce2acb"
+    },
+    "plasterlightPairplasterlightB": {
+     "shapes": 3,
+     "bytes": 47795,
+     "tri": 592,
+     "collision": 0,
+     "hash": "24703adde295fd6ead6eed81039e832ace4aa63a9841420ea0fc7ecd097782f1"
+    },
+    "plasterlightBPairplasterlight": {
+     "shapes": 3,
+     "bytes": 47795,
+     "tri": 592,
+     "collision": 0,
+     "hash": "47b3941a3c7dac03b0f6c4a1731baf87e5565f9a1b9cd9be2f95769641fdc997"
+    }
+   },
+   {
+    "xyz": 1.52587890625e-05,
+    "normal": 0,
+    "tangent": 0,
+    "bx": 1.7881393432617188e-07,
+    "by": 0,
+    "bz": 0,
+    "corners": 8256
+   }
+  ]
+ ],
+ "trials": {
+  "6": {
+   "recipe": "house",
+   "pairs": {
+    "bricklightB+bricklight": 2
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 9,
+      "nifBytes": 461122,
+      "tri": 48152,
+      "shapes": 99,
+      "collision": 432
+     },
+     "after": {
+      "refs": 11,
+      "nifBytes": 918879,
+      "tri": 48152,
+      "shapes": 79,
+      "collision": 432
+     }
+    },
+    {
+     "before": {
+      "refs": 9,
+      "nifBytes": 59436,
+      "tri": 3636,
+      "shapes": 81,
+      "collision": 0
+     },
+     "after": {
+      "refs": 11,
+      "nifBytes": 116229,
+      "tri": 3636,
+      "shapes": 65,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "7": {
+   "recipe": "house",
+   "pairs": {
+    "bricklightB+bricklight": 2
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 9,
+      "nifBytes": 461122,
+      "tri": 48152,
+      "shapes": 99,
+      "collision": 432
+     },
+     "after": {
+      "refs": 11,
+      "nifBytes": 918879,
+      "tri": 48152,
+      "shapes": 79,
+      "collision": 432
+     }
+    },
+    {
+     "before": {
+      "refs": 9,
+      "nifBytes": 59436,
+      "tri": 3636,
+      "shapes": 81,
+      "collision": 0
+     },
+     "after": {
+      "refs": 11,
+      "nifBytes": 116229,
+      "tri": 3636,
+      "shapes": 65,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "8": {
+   "recipe": "house",
+   "pairs": {
+    "bricklightB+bricklight": 2,
+    "plasterlightB+plasterlight": 2
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 19,
+      "nifBytes": 906118,
+      "tri": 92604,
+      "shapes": 179,
+      "collision": 912
+     },
+     "after": {
+      "refs": 23,
+      "nifBytes": 1806588,
+      "tri": 92604,
+      "shapes": 145,
+      "collision": 912
+     }
+    },
+    {
+     "before": {
+      "refs": 19,
+      "nifBytes": 111128,
+      "tri": 6716,
+      "shapes": 121,
+      "collision": 0
+     },
+     "after": {
+      "refs": 23,
+      "nifBytes": 218782,
+      "tri": 6716,
+      "shapes": 99,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "15": {
+   "recipe": "house",
+   "pairs": {
+    "bricklightB+bricklight": 2
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 11,
+      "nifBytes": 461122,
+      "tri": 58847,
+      "shapes": 121,
+      "collision": 528
+     },
+     "after": {
+      "refs": 13,
+      "nifBytes": 918879,
+      "tri": 58847,
+      "shapes": 101,
+      "collision": 528
+     }
+    },
+    {
+     "before": {
+      "refs": 11,
+      "nifBytes": 59436,
+      "tri": 4444,
+      "shapes": 99,
+      "collision": 0
+     },
+     "after": {
+      "refs": 13,
+      "nifBytes": 116229,
+      "tri": 4444,
+      "shapes": 83,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "16": {
+   "recipe": "house",
+   "pairs": {
+    "bricklightB+bricklight": 2
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 11,
+      "nifBytes": 461122,
+      "tri": 58847,
+      "shapes": 121,
+      "collision": 528
+     },
+     "after": {
+      "refs": 13,
+      "nifBytes": 918879,
+      "tri": 58847,
+      "shapes": 101,
+      "collision": 528
+     }
+    },
+    {
+     "before": {
+      "refs": 11,
+      "nifBytes": 59436,
+      "tri": 4444,
+      "shapes": 99,
+      "collision": 0
+     },
+     "after": {
+      "refs": 13,
+      "nifBytes": 116229,
+      "tri": 4444,
+      "shapes": 83,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "17": {
+   "recipe": "house",
+   "pairs": {
+    "plasterlightB+plasterlight": 3,
+    "bricklightB+bricklight": 2
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 23,
+      "nifBytes": 906118,
+      "tri": 112217,
+      "shapes": 217,
+      "collision": 1104
+     },
+     "after": {
+      "refs": 28,
+      "nifBytes": 1806588,
+      "tri": 112217,
+      "shapes": 176,
+      "collision": 1104
+     }
+    },
+    {
+     "before": {
+      "refs": 23,
+      "nifBytes": 111128,
+      "tri": 8140,
+      "shapes": 147,
+      "collision": 0
+     },
+     "after": {
+      "refs": 28,
+      "nifBytes": 218782,
+      "tri": 8140,
+      "shapes": 122,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "18": {
+   "recipe": "house",
+   "pairs": {
+    "bricklight+bricklightB": 3
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 11,
+      "nifBytes": 461122,
+      "tri": 58847,
+      "shapes": 121,
+      "collision": 528
+     },
+     "after": {
+      "refs": 14,
+      "nifBytes": 918879,
+      "tri": 58847,
+      "shapes": 91,
+      "collision": 528
+     }
+    },
+    {
+     "before": {
+      "refs": 11,
+      "nifBytes": 59436,
+      "tri": 4444,
+      "shapes": 99,
+      "collision": 0
+     },
+     "after": {
+      "refs": 14,
+      "nifBytes": 116229,
+      "tri": 4444,
+      "shapes": 75,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "19": {
+   "recipe": "house",
+   "pairs": {
+    "bricklight+bricklightB": 3
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 11,
+      "nifBytes": 461122,
+      "tri": 58847,
+      "shapes": 121,
+      "collision": 528
+     },
+     "after": {
+      "refs": 14,
+      "nifBytes": 918879,
+      "tri": 58847,
+      "shapes": 91,
+      "collision": 528
+     }
+    },
+    {
+     "before": {
+      "refs": 11,
+      "nifBytes": 59436,
+      "tri": 4444,
+      "shapes": 99,
+      "collision": 0
+     },
+     "after": {
+      "refs": 14,
+      "nifBytes": 116229,
+      "tri": 4444,
+      "shapes": 75,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "20": {
+   "recipe": "house",
+   "pairs": {
+    "bricklight+bricklightB": 3,
+    "plasterlight+plasterlightB": 3
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 23,
+      "nifBytes": 906118,
+      "tri": 112217,
+      "shapes": 217,
+      "collision": 1104
+     },
+     "after": {
+      "refs": 29,
+      "nifBytes": 1806588,
+      "tri": 112217,
+      "shapes": 166,
+      "collision": 1104
+     }
+    },
+    {
+     "before": {
+      "refs": 23,
+      "nifBytes": 111128,
+      "tri": 8140,
+      "shapes": 147,
+      "collision": 0
+     },
+     "after": {
+      "refs": 29,
+      "nifBytes": 218782,
+      "tri": 8140,
+      "shapes": 114,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "21": {
+   "recipe": "house",
+   "pairs": {
+    "bricklight+bricklightB": 3
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 13,
+      "nifBytes": 461122,
+      "tri": 69493,
+      "shapes": 143,
+      "collision": 624
+     },
+     "after": {
+      "refs": 16,
+      "nifBytes": 918879,
+      "tri": 69493,
+      "shapes": 113,
+      "collision": 624
+     }
+    },
+    {
+     "before": {
+      "refs": 13,
+      "nifBytes": 59436,
+      "tri": 5252,
+      "shapes": 117,
+      "collision": 0
+     },
+     "after": {
+      "refs": 16,
+      "nifBytes": 116229,
+      "tri": 5252,
+      "shapes": 93,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "22": {
+   "recipe": "house",
+   "pairs": {
+    "bricklight+bricklightB": 3
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 13,
+      "nifBytes": 461122,
+      "tri": 69493,
+      "shapes": 143,
+      "collision": 624
+     },
+     "after": {
+      "refs": 16,
+      "nifBytes": 918879,
+      "tri": 69493,
+      "shapes": 113,
+      "collision": 624
+     }
+    },
+    {
+     "before": {
+      "refs": 13,
+      "nifBytes": 59436,
+      "tri": 5252,
+      "shapes": 117,
+      "collision": 0
+     },
+     "after": {
+      "refs": 16,
+      "nifBytes": 116229,
+      "tri": 5252,
+      "shapes": 93,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "23": {
+   "recipe": "house",
+   "pairs": {
+    "bricklight+bricklightB": 3,
+    "plasterlight+plasterlightB": 3
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 27,
+      "nifBytes": 906118,
+      "tri": 131781,
+      "shapes": 255,
+      "collision": 1296
+     },
+     "after": {
+      "refs": 33,
+      "nifBytes": 1806588,
+      "tri": 131781,
+      "shapes": 204,
+      "collision": 1296
+     }
+    },
+    {
+     "before": {
+      "refs": 27,
+      "nifBytes": 111128,
+      "tri": 9564,
+      "shapes": 173,
+      "collision": 0
+     },
+     "after": {
+      "refs": 33,
+      "nifBytes": 218782,
+      "tri": 9564,
+      "shapes": 140,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "24": {
+   "recipe": "house",
+   "pairs": {
+    "bricklightB+bricklight": 4,
+    "bricklight+bricklightB": 2
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 15,
+      "nifBytes": 461122,
+      "tri": 80237,
+      "shapes": 165,
+      "collision": 720
+     },
+     "after": {
+      "refs": 21,
+      "nifBytes": 1360100,
+      "tri": 80237,
+      "shapes": 105,
+      "collision": 720
+     }
+    },
+    {
+     "before": {
+      "refs": 15,
+      "nifBytes": 59436,
+      "tri": 6060,
+      "shapes": 135,
+      "collision": 0
+     },
+     "after": {
+      "refs": 21,
+      "nifBytes": 170068,
+      "tri": 6060,
+      "shapes": 87,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "25": {
+   "recipe": "house",
+   "pairs": {
+    "bricklightB+bricklight": 4,
+    "bricklight+bricklightB": 2
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 15,
+      "nifBytes": 461122,
+      "tri": 80237,
+      "shapes": 165,
+      "collision": 720
+     },
+     "after": {
+      "refs": 21,
+      "nifBytes": 1360100,
+      "tri": 80237,
+      "shapes": 105,
+      "collision": 720
+     }
+    },
+    {
+     "before": {
+      "refs": 15,
+      "nifBytes": 59436,
+      "tri": 6060,
+      "shapes": 135,
+      "collision": 0
+     },
+     "after": {
+      "refs": 21,
+      "nifBytes": 170068,
+      "tri": 6060,
+      "shapes": 87,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "26": {
+   "recipe": "house",
+   "pairs": {
+    "plasterlightB+plasterlight": 5,
+    "bricklightB+bricklight": 4,
+    "bricklight+bricklightB": 2
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 31,
+      "nifBytes": 906118,
+      "tri": 151397,
+      "shapes": 293,
+      "collision": 1488
+     },
+     "after": {
+      "refs": 42,
+      "nifBytes": 2247809,
+      "tri": 151397,
+      "shapes": 198,
+      "collision": 1488
+     }
+    },
+    {
+     "before": {
+      "refs": 31,
+      "nifBytes": 111128,
+      "tri": 10988,
+      "shapes": 199,
+      "collision": 0
+     },
+     "after": {
+      "refs": 42,
+      "nifBytes": 272621,
+      "tri": 10988,
+      "shapes": 136,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "27": {
+   "recipe": "house",
+   "pairs": {
+    "bricklightB+bricklight": 4
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 13,
+      "nifBytes": 461122,
+      "tri": 69542,
+      "shapes": 143,
+      "collision": 624
+     },
+     "after": {
+      "refs": 17,
+      "nifBytes": 918879,
+      "tri": 69542,
+      "shapes": 103,
+      "collision": 624
+     }
+    },
+    {
+     "before": {
+      "refs": 13,
+      "nifBytes": 59436,
+      "tri": 5252,
+      "shapes": 117,
+      "collision": 0
+     },
+     "after": {
+      "refs": 17,
+      "nifBytes": 116229,
+      "tri": 5252,
+      "shapes": 85,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "28": {
+   "recipe": "house",
+   "pairs": {
+    "bricklightB+bricklight": 4
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 13,
+      "nifBytes": 461122,
+      "tri": 69542,
+      "shapes": 143,
+      "collision": 624
+     },
+     "after": {
+      "refs": 17,
+      "nifBytes": 918879,
+      "tri": 69542,
+      "shapes": 103,
+      "collision": 624
+     }
+    },
+    {
+     "before": {
+      "refs": 13,
+      "nifBytes": 59436,
+      "tri": 5252,
+      "shapes": 117,
+      "collision": 0
+     },
+     "after": {
+      "refs": 17,
+      "nifBytes": 116229,
+      "tri": 5252,
+      "shapes": 85,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "29": {
+   "recipe": "house",
+   "pairs": {
+    "bricklightB+bricklight": 4,
+    "plasterlight+plasterlightB": 4
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 27,
+      "nifBytes": 906118,
+      "tri": 131784,
+      "shapes": 255,
+      "collision": 1296
+     },
+     "after": {
+      "refs": 35,
+      "nifBytes": 1806588,
+      "tri": 131784,
+      "shapes": 187,
+      "collision": 1296
+     }
+    },
+    {
+     "before": {
+      "refs": 27,
+      "nifBytes": 111128,
+      "tri": 9564,
+      "shapes": 173,
+      "collision": 0
+     },
+     "after": {
+      "refs": 35,
+      "nifBytes": 218782,
+      "tri": 9564,
+      "shapes": 129,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "30": {
+   "recipe": "house",
+   "pairs": {
+    "bricklightB+bricklight": 4
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 15,
+      "nifBytes": 461122,
+      "tri": 80188,
+      "shapes": 165,
+      "collision": 720
+     },
+     "after": {
+      "refs": 19,
+      "nifBytes": 918879,
+      "tri": 80188,
+      "shapes": 125,
+      "collision": 720
+     }
+    },
+    {
+     "before": {
+      "refs": 15,
+      "nifBytes": 59436,
+      "tri": 6060,
+      "shapes": 135,
+      "collision": 0
+     },
+     "after": {
+      "refs": 19,
+      "nifBytes": 116229,
+      "tri": 6060,
+      "shapes": 103,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "31": {
+   "recipe": "house",
+   "pairs": {
+    "bricklightB+bricklight": 4
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 15,
+      "nifBytes": 461122,
+      "tri": 80188,
+      "shapes": 165,
+      "collision": 720
+     },
+     "after": {
+      "refs": 19,
+      "nifBytes": 918879,
+      "tri": 80188,
+      "shapes": 125,
+      "collision": 720
+     }
+    },
+    {
+     "before": {
+      "refs": 15,
+      "nifBytes": 59436,
+      "tri": 6060,
+      "shapes": 135,
+      "collision": 0
+     },
+     "after": {
+      "refs": 19,
+      "nifBytes": 116229,
+      "tri": 6060,
+      "shapes": 103,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "32": {
+   "recipe": "house",
+   "pairs": {
+    "bricklightB+bricklight": 4,
+    "plasterlight+plasterlightB": 4
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 31,
+      "nifBytes": 906118,
+      "tri": 151348,
+      "shapes": 293,
+      "collision": 1488
+     },
+     "after": {
+      "refs": 39,
+      "nifBytes": 1806588,
+      "tri": 151348,
+      "shapes": 225,
+      "collision": 1488
+     }
+    },
+    {
+     "before": {
+      "refs": 31,
+      "nifBytes": 111128,
+      "tri": 10988,
+      "shapes": 199,
+      "collision": 0
+     },
+     "after": {
+      "refs": 39,
+      "nifBytes": 218782,
+      "tri": 10988,
+      "shapes": 155,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "33": {
+   "recipe": "house",
+   "pairs": {
+    "bricklightB+bricklight": 6
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 17,
+      "nifBytes": 461122,
+      "tri": 90932,
+      "shapes": 187,
+      "collision": 816
+     },
+     "after": {
+      "refs": 23,
+      "nifBytes": 918879,
+      "tri": 90932,
+      "shapes": 127,
+      "collision": 816
+     }
+    },
+    {
+     "before": {
+      "refs": 17,
+      "nifBytes": 59436,
+      "tri": 6868,
+      "shapes": 153,
+      "collision": 0
+     },
+     "after": {
+      "refs": 23,
+      "nifBytes": 116229,
+      "tri": 6868,
+      "shapes": 105,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "34": {
+   "recipe": "house",
+   "pairs": {
+    "bricklightB+bricklight": 6
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 17,
+      "nifBytes": 461122,
+      "tri": 90932,
+      "shapes": 187,
+      "collision": 816
+     },
+     "after": {
+      "refs": 23,
+      "nifBytes": 918879,
+      "tri": 90932,
+      "shapes": 127,
+      "collision": 816
+     }
+    },
+    {
+     "before": {
+      "refs": 17,
+      "nifBytes": 59436,
+      "tri": 6868,
+      "shapes": 153,
+      "collision": 0
+     },
+     "after": {
+      "refs": 23,
+      "nifBytes": 116229,
+      "tri": 6868,
+      "shapes": 105,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "35": {
+   "recipe": "house",
+   "pairs": {
+    "bricklightB+bricklight": 6,
+    "plasterlightB+plasterlight": 6
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 35,
+      "nifBytes": 906118,
+      "tri": 170964,
+      "shapes": 331,
+      "collision": 1680
+     },
+     "after": {
+      "refs": 47,
+      "nifBytes": 1806588,
+      "tri": 170964,
+      "shapes": 229,
+      "collision": 1680
+     }
+    },
+    {
+     "before": {
+      "refs": 35,
+      "nifBytes": 111128,
+      "tri": 12412,
+      "shapes": 225,
+      "collision": 0
+     },
+     "after": {
+      "refs": 47,
+      "nifBytes": 218782,
+      "tri": 12412,
+      "shapes": 159,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "135": {
+   "recipe": "house",
+   "pairs": {
+    "bricklight+bricklightB": 3,
+    "plasterlightB+plasterlight": 3
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 22,
+      "nifBytes": 906118,
+      "tri": 107758,
+      "shapes": 209,
+      "collision": 1056
+     },
+     "after": {
+      "refs": 28,
+      "nifBytes": 1806588,
+      "tri": 107758,
+      "shapes": 158,
+      "collision": 1056
+     }
+    },
+    {
+     "before": {
+      "refs": 22,
+      "nifBytes": 111128,
+      "tri": 7832,
+      "shapes": 143,
+      "collision": 0
+     },
+     "after": {
+      "refs": 28,
+      "nifBytes": 218782,
+      "tri": 7832,
+      "shapes": 110,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "138": {
+   "recipe": "house",
+   "pairs": {
+    "bricklight+bricklightB": 3,
+    "plasterlightB+plasterlight": 3,
+    "bricklightB+bricklight": 2,
+    "plasterlight+plasterlightB": 2
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 26,
+      "nifBytes": 906118,
+      "tri": 127420,
+      "shapes": 247,
+      "collision": 1248
+     },
+     "after": {
+      "refs": 36,
+      "nifBytes": 2443670,
+      "tri": 127420,
+      "shapes": 162,
+      "collision": 1248
+     }
+    },
+    {
+     "before": {
+      "refs": 26,
+      "nifBytes": 111128,
+      "tri": 9256,
+      "shapes": 169,
+      "collision": 0
+     },
+     "after": {
+      "refs": 36,
+      "nifBytes": 290894,
+      "tri": 9256,
+      "shapes": 114,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "141": {
+   "recipe": "house",
+   "pairs": {
+    "plasterlightB+plasterlight": 2
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 15,
+      "nifBytes": 444996,
+      "tri": 66701,
+      "shapes": 120,
+      "collision": 720
+     },
+     "after": {
+      "refs": 17,
+      "nifBytes": 887709,
+      "tri": 66701,
+      "shapes": 106,
+      "collision": 720
+     }
+    },
+    {
+     "before": {
+      "refs": 15,
+      "nifBytes": 51692,
+      "tri": 4620,
+      "shapes": 60,
+      "collision": 0
+     },
+     "after": {
+      "refs": 17,
+      "nifBytes": 102553,
+      "tri": 4620,
+      "shapes": 54,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "142": {
+   "recipe": "house",
+   "pairs": {
+    "bricklight+bricklightB": 7,
+    "bricklightB+bricklight": 2
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 25,
+      "nifBytes": 461122,
+      "tri": 133663,
+      "shapes": 275,
+      "collision": 1200
+     },
+     "after": {
+      "refs": 34,
+      "nifBytes": 1360100,
+      "tri": 133663,
+      "shapes": 185,
+      "collision": 1200
+     }
+    },
+    {
+     "before": {
+      "refs": 25,
+      "nifBytes": 59436,
+      "tri": 10100,
+      "shapes": 225,
+      "collision": 0
+     },
+     "after": {
+      "refs": 34,
+      "nifBytes": 170068,
+      "tri": 10100,
+      "shapes": 153,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "146": {
+   "recipe": "terrace-row",
+   "pairs": {
+    "bricklightB+bricklight": 2,
+    "plasterlight+plasterlightB": 2
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 16,
+      "nifBytes": 906118,
+      "tri": 79990,
+      "shapes": 158,
+      "collision": 768
+     },
+     "after": {
+      "refs": 20,
+      "nifBytes": 1352403,
+      "tri": 79990,
+      "shapes": 124,
+      "collision": 768
+     }
+    },
+    {
+     "before": {
+      "refs": 16,
+      "nifBytes": 111128,
+      "tri": 5888,
+      "shapes": 114,
+      "collision": 0
+     },
+     "after": {
+      "refs": 20,
+      "nifBytes": 163022,
+      "tri": 5888,
+      "shapes": 92,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "179": {
+   "recipe": "row",
+   "pairs": {
+    "plasterlightB+plasterlight": 6,
+    "bricklight+bricklightB": 5
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 45,
+      "nifBytes": 906118,
+      "tri": 218100,
+      "shapes": 420,
+      "collision": 2160
+     },
+     "after": {
+      "refs": 56,
+      "nifBytes": 1806588,
+      "tri": 218100,
+      "shapes": 328,
+      "collision": 2160
+     }
+    },
+    {
+     "before": {
+      "refs": 45,
+      "nifBytes": 111128,
+      "tri": 15780,
+      "shapes": 280,
+      "collision": 0
+     },
+     "after": {
+      "refs": 56,
+      "nifBytes": 218782,
+      "tri": 15780,
+      "shapes": 222,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "180": {
+   "recipe": "row",
+   "pairs": {
+    "plasterlightB+plasterlight": 6,
+    "bricklight+bricklightB": 5
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 48,
+      "nifBytes": 906118,
+      "tri": 233182,
+      "shapes": 450,
+      "collision": 2304
+     },
+     "after": {
+      "refs": 59,
+      "nifBytes": 1806588,
+      "tri": 233182,
+      "shapes": 358,
+      "collision": 2304
+     }
+    },
+    {
+     "before": {
+      "refs": 48,
+      "nifBytes": 111128,
+      "tri": 16896,
+      "shapes": 302,
+      "collision": 0
+     },
+     "after": {
+      "refs": 59,
+      "nifBytes": 218782,
+      "tri": 16896,
+      "shapes": 244,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "181": {
+   "recipe": "row",
+   "pairs": {
+    "plasterlightB+plasterlight": 6,
+    "bricklight+bricklightB": 5,
+    "bricklightB+bricklight": 2
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 51,
+      "nifBytes": 906118,
+      "tri": 248385,
+      "shapes": 480,
+      "collision": 2448
+     },
+     "after": {
+      "refs": 64,
+      "nifBytes": 2247809,
+      "tri": 248385,
+      "shapes": 368,
+      "collision": 2448
+     }
+    },
+    {
+     "before": {
+      "refs": 51,
+      "nifBytes": 111128,
+      "tri": 18012,
+      "shapes": 324,
+      "collision": 0
+     },
+     "after": {
+      "refs": 64,
+      "nifBytes": 272621,
+      "tri": 18012,
+      "shapes": 250,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "404": {
+   "recipe": "market-row",
+   "pairs": {
+    "bricklightB+bricklight": 2
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 14,
+      "nifBytes": 683523,
+      "tri": 71072,
+      "shapes": 142,
+      "collision": 672
+     },
+     "after": {
+      "refs": 16,
+      "nifBytes": 909690,
+      "tri": 71072,
+      "shapes": 122,
+      "collision": 672
+     }
+    },
+    {
+     "before": {
+      "refs": 14,
+      "nifBytes": 85282,
+      "tri": 5272,
+      "shapes": 106,
+      "collision": 0
+     },
+     "after": {
+      "refs": 16,
+      "nifBytes": 112161,
+      "tri": 5272,
+      "shapes": 90,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "405": {
+   "recipe": "market-row",
+   "pairs": {
+    "bricklight+bricklightB": 6,
+    "plasterlightB+plasterlight": 2
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 27,
+      "nifBytes": 906118,
+      "tri": 137158,
+      "shapes": 273,
+      "collision": 1296
+     },
+     "after": {
+      "refs": 35,
+      "nifBytes": 1806588,
+      "tri": 137158,
+      "shapes": 199,
+      "collision": 1296
+     }
+    },
+    {
+     "before": {
+      "refs": 27,
+      "nifBytes": 111128,
+      "tri": 10140,
+      "shapes": 203,
+      "collision": 0
+     },
+     "after": {
+      "refs": 35,
+      "nifBytes": 218782,
+      "tri": 10140,
+      "shapes": 149,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "437": {
+   "recipe": "arena-house",
+   "pairs": {
+    "bricklightB+bricklight": 2
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 7,
+      "nifBytes": 461122,
+      "tri": 37359,
+      "shapes": 77,
+      "collision": 336
+     },
+     "after": {
+      "refs": 9,
+      "nifBytes": 687289,
+      "tri": 37359,
+      "shapes": 57,
+      "collision": 336
+     }
+    },
+    {
+     "before": {
+      "refs": 7,
+      "nifBytes": 59436,
+      "tri": 2828,
+      "shapes": 63,
+      "collision": 0
+     },
+     "after": {
+      "refs": 9,
+      "nifBytes": 86315,
+      "tri": 2828,
+      "shapes": 47,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "453": {
+   "recipe": "house",
+   "pairs": {
+    "bricklight+bricklightB": 2,
+    "bricklightB+bricklight": 2
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 17,
+      "nifBytes": 906118,
+      "tri": 86442,
+      "shapes": 172,
+      "collision": 816
+     },
+     "after": {
+      "refs": 21,
+      "nifBytes": 1805096,
+      "tri": 86442,
+      "shapes": 132,
+      "collision": 816
+     }
+    },
+    {
+     "before": {
+      "refs": 17,
+      "nifBytes": 111128,
+      "tri": 6388,
+      "shapes": 128,
+      "collision": 0
+     },
+     "after": {
+      "refs": 21,
+      "nifBytes": 221760,
+      "tri": 6388,
+      "shapes": 96,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "454": {
+   "recipe": "house",
+   "pairs": {
+    "bricklight+bricklightB": 4,
+    "bricklightB+bricklight": 4,
+    "plasterlight+plasterlightB": 3
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 23,
+      "nifBytes": 906118,
+      "tri": 116681,
+      "shapes": 232,
+      "collision": 1104
+     },
+     "after": {
+      "refs": 34,
+      "nifBytes": 1564092,
+      "tri": 116681,
+      "shapes": 131,
+      "collision": 1104
+     }
+    },
+    {
+     "before": {
+      "refs": 23,
+      "nifBytes": 111128,
+      "tri": 8620,
+      "shapes": 172,
+      "collision": 0
+     },
+     "after": {
+      "refs": 34,
+      "nifBytes": 187339,
+      "tri": 8620,
+      "shapes": 99,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "457": {
+   "recipe": "house",
+   "pairs": {
+    "bricklight+bricklightB": 4,
+    "bricklightB+bricklight": 4,
+    "plasterlight+plasterlightB": 3
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 23,
+      "nifBytes": 906118,
+      "tri": 116681,
+      "shapes": 232,
+      "collision": 1104
+     },
+     "after": {
+      "refs": 34,
+      "nifBytes": 1564092,
+      "tri": 116681,
+      "shapes": 131,
+      "collision": 1104
+     }
+    },
+    {
+     "before": {
+      "refs": 23,
+      "nifBytes": 111128,
+      "tri": 8620,
+      "shapes": 172,
+      "collision": 0
+     },
+     "after": {
+      "refs": 34,
+      "nifBytes": 187339,
+      "tri": 8620,
+      "shapes": 99,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "458": {
+   "recipe": "house",
+   "pairs": {
+    "plasterlight+plasterlightB": 9
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 21,
+      "nifBytes": 444996,
+      "tri": 93432,
+      "shapes": 168,
+      "collision": 1008
+     },
+     "after": {
+      "refs": 30,
+      "nifBytes": 665308,
+      "tri": 93432,
+      "shapes": 105,
+      "collision": 1008
+     }
+    },
+    {
+     "before": {
+      "refs": 21,
+      "nifBytes": 51692,
+      "tri": 6468,
+      "shapes": 84,
+      "collision": 0
+     },
+     "after": {
+      "refs": 30,
+      "nifBytes": 76707,
+      "tri": 6468,
+      "shapes": 57,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "459": {
+   "recipe": "house",
+   "pairs": {
+    "bricklight+bricklightB": 4,
+    "bricklightB+bricklight": 4,
+    "plasterlight+plasterlightB": 3
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 23,
+      "nifBytes": 906118,
+      "tri": 116681,
+      "shapes": 232,
+      "collision": 1104
+     },
+     "after": {
+      "refs": 34,
+      "nifBytes": 1564092,
+      "tri": 116681,
+      "shapes": 131,
+      "collision": 1104
+     }
+    },
+    {
+     "before": {
+      "refs": 23,
+      "nifBytes": 111128,
+      "tri": 8620,
+      "shapes": 172,
+      "collision": 0
+     },
+     "after": {
+      "refs": 34,
+      "nifBytes": 187339,
+      "tri": 8620,
+      "shapes": 99,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "460": {
+   "recipe": "house",
+   "pairs": {
+    "bricklight+bricklightB": 4,
+    "bricklightB+bricklight": 4,
+    "plasterlight+plasterlightB": 3
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 23,
+      "nifBytes": 906118,
+      "tri": 116681,
+      "shapes": 232,
+      "collision": 1104
+     },
+     "after": {
+      "refs": 34,
+      "nifBytes": 1564092,
+      "tri": 116681,
+      "shapes": 131,
+      "collision": 1104
+     }
+    },
+    {
+     "before": {
+      "refs": 23,
+      "nifBytes": 111128,
+      "tri": 8620,
+      "shapes": 172,
+      "collision": 0
+     },
+     "after": {
+      "refs": 34,
+      "nifBytes": 187339,
+      "tri": 8620,
+      "shapes": 99,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "461": {
+   "recipe": "house",
+   "pairs": {
+    "plasterlight+plasterlightB": 5
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 13,
+      "nifBytes": 444996,
+      "tri": 57852,
+      "shapes": 104,
+      "collision": 624
+     },
+     "after": {
+      "refs": 18,
+      "nifBytes": 665308,
+      "tri": 57852,
+      "shapes": 69,
+      "collision": 624
+     }
+    },
+    {
+     "before": {
+      "refs": 13,
+      "nifBytes": 51692,
+      "tri": 4004,
+      "shapes": 52,
+      "collision": 0
+     },
+     "after": {
+      "refs": 18,
+      "nifBytes": 76707,
+      "tri": 4004,
+      "shapes": 37,
+      "collision": 0
+     }
+    }
+   ]
+  },
+  "462": {
+   "recipe": "house",
+   "pairs": {
+    "plasterlight+plasterlightB": 7
+   },
+   "profiles": [
+    {
+     "before": {
+      "refs": 15,
+      "nifBytes": 444996,
+      "tri": 66701,
+      "shapes": 120,
+      "collision": 720
+     },
+     "after": {
+      "refs": 22,
+      "nifBytes": 665114,
+      "tri": 66701,
+      "shapes": 71,
+      "collision": 720
+     }
+    },
+    {
+     "before": {
+      "refs": 15,
+      "nifBytes": 51692,
+      "tri": 4620,
+      "shapes": 60,
+      "collision": 0
+     },
+     "after": {
+      "refs": 22,
+      "nifBytes": 76707,
+      "tri": 4620,
+      "shapes": 39,
+      "collision": 0
+     }
+    }
+   ]
+  }
+ }
+}

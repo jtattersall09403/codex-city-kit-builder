@@ -409,7 +409,7 @@ def wreath(f,r,w,count):
     wedge(f,'ivory',a*i+.001,a*(i+1)-.001,radius,.068,.093,.069)
 
 
-def flag_shell(f,material,part,top,base=-.127):
+def flag_shell(f,material,part,top,base=-.127,*,hit=True):
  """One closed stone per clipped outline, with no walls on cap diagonals."""
  import shapely as sh
  oriented=sh.orient_polygons(part)
@@ -418,13 +418,47 @@ def flag_shell(f,material,part,top,base=-.127):
   pts=list(sh.orient_polygons(triangle).exterior.coords)[:-1]
   f.face(material,[(u,v,base) for u,v in reversed(pts)])
   f.face(material,[(u,v,top) for u,v in pts])
-  # Retain each original bearing box at the same height and in the same order.
-  a,b,c,d=triangle.bounds
-  f.hit((a+c)/2,(b+d)/2,top-.095,c-a,d-b,.19)
+  # A standalone clipped flag still carries its own bearings.
+  if hit:
+   a,b,c,d=triangle.bounds
+   f.hit((a+c)/2,(b+d)/2,top-.095,c-a,d-b,.19)
  for loop in loops:
   for i,(x,y) in enumerate(loop):
    u,v=loop[i-1]
    f.face(material,[(u,v,base),(x,y,base),(x,y,top),(u,v,top)])
+
+def path_bearings(f,run,paths,x,y,r):
+ """Continuous walk bed. Fit the clipped junctions independently from the flag joints."""
+ import shapely as sh
+ # The first 0.65 m inside the walk belongs to the higher ring paving.
+ # Remain outside its inner curb for the shallowest permitted annulus.
+ allowed=run.buffer(.064) | (sh.Point(x,y).buffer(r+.008)-sh.Point(x,y).buffer(r-.65))
+ sh.prepare(allowed)
+ parts=[]
+ def lay(p):
+  if p.area<1e-7:return
+  box=p.minimum_rotated_rectangle
+  (x0,y0),(x1,y1),(x2,y2),*_ = box.exterior.coords
+  a,b=math.dist((x0,y0),(x1,y1)),math.dist((x1,y1),(x2,y2))
+  angle=atan2(y1-y0,x1-x0)
+  if not allowed.covers(box):
+   if a<b:angle+=pi/2
+   u,v=cos(angle),sin(angle)
+   cx,cy=box.centroid.coords[0]
+   span=a+b
+   cutter=sh.Polygon([(cx+span*(i*u-j*v),cy+span*(i*v+j*u)) for i,j in [(0,1),(1,1),(1,-1),(0,-1)]])
+   for portion in [p&cutter,p-cutter]:
+    for q in sh.get_parts(portion):lay(q)
+   return
+  parts.append(box)
+  with f.at((x0+x2)*.5,(y0+y2)*.5,0,angle):
+   f.hit(0,0,-.064,max(.046,a+.002),max(.046,b+.002),.192)
+ for w,pts in paths:
+  for a,b in zip(pts,pts[1:]):
+   span=sh.LineString([a,b]).buffer(w*.5,cap_style='flat')
+   for q in sh.get_parts(span&run):lay(q)
+ # Bevels at outside turns fall beyond both segment ends.
+ for q in sh.get_parts(run-sh.union_all(parts)):lay(q)
 
 def flagging(f,paths,x,y,r,steps):
  import shapely as sh
@@ -434,41 +468,56 @@ def flagging(f,paths,x,y,r,steps):
  run=run-sh.Point(x,y).buffer(r-.014,quad_segs=15)
  sx,sy,ht,length,width=steps
  run=run-sh.box(sx-1,sy-width*.5-.03,sx+length,sy+width*.5+.03)
+ # Keep one course grid across disconnected runs. A residual sliver
+ # behind a stair cannot support collision if all its flags are culled.
+ if run.is_empty:raise ValueError('Empty walk after ring and stair cuts')
+ x1,y1,x2,y2=run.bounds
+ def stations(shape):
+  a,b,c,d=shape.bounds
+  for j,v in enumerate(np.arange(y1,y2,.744)):
+   if v>b-.736 and v<d:
+    for u in np.arange(x1-1.088*(j%2)*.5,x2,1.088):
+     if u>a-1.079 and u<c:yield u,v
+ def usable(shape):
+  for u,v in stations(shape):
+   unit=sh.box(u,v,u+1.079,v+.736)
+   if any(p.area>=.01 for p in sh.get_parts(unit&shape)):return True
+  return False
+ islands=list(sh.get_parts(run))
+ kept=[q for q in islands if usable(q)]
+ if not kept:raise ValueError('Empty walk after ring and stair cuts')
+ if len(kept)!=len(islands):run=sh.union_all(kept)
+ path_bearings(f,run,paths,x,y,r)
  border=sh.orient_polygons(run,exterior_cw=True)
  for shape in sh.get_parts(border):
   margin(f,list(shape.exterior.coords))
- x1,y1,x2,y2=run.bounds
- for j,v in enumerate(np.arange(y1,y2,.744)):
-  for u in np.arange(x1-1.088*(j%2)*.5,x2,1.088):
-   unit=sh.box(u,v,u+1.079,v+.736)
-   if not run.intersects(unit):continue
-   hi=rng.uniform(.016,.049)
-   material=rng.choice(['patina','freestone','patina','worn','patina','worn'])
-   full=run.covers(unit)
-   if full:
-    with f.at(u+.54,v+.368,hi):
-     flag(f,material,1.078,.736,track=weather.uniform(.39,.99),depth=.167)
-     f.hit(0,0,-.114,1.078,.736,.228)
-     if weather.random()<.58:
-      # Keep both tips on this stone, inside the chipped corner allowance.
-      offset,run_length=weather.uniform(-.26,.26),weather.uniform(.27,.64)
-      limit=1.078/2-.026-run_length/2
-      seam(f,max(-limit,min(limit,offset)),-.366,-.003,run_length,weather.uniform(.043,.102),weather,seat=.034)
-     if weather.random()<.42:
-      offset,run_length=weather.uniform(-.13,.13),weather.uniform(.25,.448)
-      limit=.736/2-.026-run_length/2
-      with f.at(.537,max(-limit,min(limit,offset)),-.005,pi/2):
-       seam(f,0,0,0,run_length,weather.uniform(.038,.091),weather,seat=.034)
+ for u,v in stations(run):
+  unit=sh.box(u,v,u+1.079,v+.736)
+  if not run.intersects(unit):continue
+  hi=rng.uniform(.016,.049)
+  material=rng.choice(['patina','freestone','patina','worn','patina','worn'])
+  full=run.covers(unit)
+  if full:
+   with f.at(u+.54,v+.368,hi):
+    flag(f,material,1.078,.736,track=weather.uniform(.39,.99),depth=.167,field=True)
+    if weather.random()<.58:
+     # Keep both tips on this stone, inside the chipped corner allowance.
+     offset,run_length=weather.uniform(-.26,.26),weather.uniform(.27,.64)
+     limit=1.078/2-.026-run_length/2
+     seam(f,max(-limit,min(limit,offset)),-.366,-.003,run_length,weather.uniform(.043,.102),weather,seat=.034)
+    if weather.random()<.42:
+     offset,run_length=weather.uniform(-.13,.13),weather.uniform(.25,.448)
+     limit=.736/2-.026-run_length/2
+     with f.at(.537,max(-limit,min(limit,offset)),-.005,pi/2):
+      seam(f,0,0,0,run_length,weather.uniform(.038,.091),weather,seat=.034)
+   continue
+  for part in sh.get_parts(unit&run):
+   if part.area<.01:continue
+   if not part.equals(part.convex_hull):
+    flag_shell(f,material,part,hi,hit=False)
     continue
-   for part in sh.get_parts(unit&run):
-    if part.area<.01:continue
-    if not part.equals(part.convex_hull):
-     flag_shell(f,material,part,hi)
-     continue
-    pts=list(sh.orient_polygons(part).exterior.coords)[:-1]
-    f.loft(material,[[(u,v,z) for u,v in pts] for z in (-.127,hi)])
-    a,b,c,d=part.bounds
-    f.hit((a+c)/2,(b+d)/2,hi-.095,c-a,d-b,.19)
+   pts=list(sh.orient_polygons(part).exterior.coords)[:-1]
+   f.loft(material,[[(u,v,z) for u,v in pts] for z in (-.127,hi)])
 
 def approach(f,h,length,w,seat=None):
  # Extend an offset heel under the blind corner of an earlier road.

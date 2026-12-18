@@ -49,7 +49,7 @@ def register(lib):
  lib['Stoop']=stoop
  lib['RainShoe']=shoe
 
-def flag(f,m,w,d,*,track=0.,depth=.058):
+def flag(f,m,w,d,*,track=0.,depth=.058,field=False):
  """A single foot or wheel-worn flag. Local zero is the unworn surface.
  Use metre dimensions net of mortar. Track is traffic at this particular stone.
  """
@@ -84,12 +84,21 @@ def flag(f,m,w,d,*,track=0.,depth=.058):
   courses.append([cut(.002+n,-depth),cut(.002+n+.33*loss,-.013-.4*loss),
                   cut(.005+n+loss,-.0028-.22*loss),
                   cut(.011+.81*loss+1.4*n,-.0005-.12*loss)])
- for j,p in enumerate(courses):
-  q=courses[j-1]
-  for h in range(3):f.face(m,[q[h],p[h],p[h+1],q[h+1]],shift)
  # Carry one UV projection through the dish. Avoid a visible radial grain fan.
  lip=[p[-1] for p in courses]
  inner=[point(.54*x,.54*y,-.003*track+r.uniform(-.00075,.00075)) for x,y,z in lip]
+ if field and f.profile=='game':
+  # Preserve the corners and spalls at the source stations. Sample longer
+  # runs at a coarser pitch. All rings share the same selection, made only
+  # after the wear field consumes its seed so the next stone cannot move.
+  keep=[i for i,(_,_,corner,chip) in enumerate(edge)
+        if i%5==0 or corner or chip>.001]
+  courses=[courses[i] for i in keep]
+  lip=[lip[i] for i in keep]
+  inner=[inner[i] for i in keep]
+ for j,p in enumerate(courses):
+  q=courses[j-1]
+  for h in range(3):f.face(m,[q[h],p[h],p[h+1],q[h+1]],shift)
  center=point(.027,-.016,-.0052*track)
  for j,p in enumerate(lip):
   for tri in ([lip[j-1],p,inner[j]],[lip[j-1],inner[j],inner[j-1]],[inner[j-1],inner[j],center]):

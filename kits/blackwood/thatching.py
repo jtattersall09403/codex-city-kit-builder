@@ -459,8 +459,12 @@ def purlin(f,a,b,r,n):
     span=np.linalg.norm(b-a)
     phase=.455*a[0]+.166*a[1]+a[2]
     shift=(phase%1,(phase*1.61)%1)
+    # Only the 1.4 mm ripple changes down a purlin. At 0.215 rad/m a
+    # 700 mm span costs <4 microns of axial sag. Keep both shoulders
+    # and all original ring stations around the exposed circumference.
+    spacing=.70 if f.profile=='game' else .231
     rings=[]
-    for y,d in [(0,-.006),*((t,0) for t in np.linspace(.009,span-.009,1+ceil(span/.231))),(span,-.006)]:
+    for y,d in [(0,-.006),*((t,0) for t in np.linspace(.009,span-.009,1+ceil(span/spacing))),(span,-.006)]:
         ring=[]
         for j in range(n):
             t=tau*j/n

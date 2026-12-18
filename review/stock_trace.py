@@ -237,6 +237,12 @@ RULES = {
         lambda a: (dict(wall=bool(a['wall']),eye=mm(a['eye'])),None)),
     'light_stock.four_light': (
         'beacon','plinth','street',lambda a: (dict(panes=4),None)),
+    'reed_stock.sheaf': (
+        'bound rush sheaf','broken lip','roof',
+        lambda a: (dict(width=mm(a['width'])),mm(math.dist(a['a'],a['b'])))),
+    'reed_stock.splint': (
+        'split rush','drip edge','roof',
+        lambda a: (dict(width=mm(a['width'])),mm(math.dist(a['a'],a['b'])))),
     'fibre_stock.seizing': (
         'compression wrap','round core','cordage',
         lambda a: (dict(radius=mm(a['r']),seat=mm(a['seat']),turns=int(a['n']),sides=int(a['sides'])),None)),
