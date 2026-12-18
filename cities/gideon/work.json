@@ -6513,11 +6513,11 @@
     {
       "id": "L3-05",
       "level": 3,
-      "status": "retest",
+      "status": "active",
       "title": "Inspect the arena perimeter and west yard",
       "area": "Arena",
-      "finding": "Eight wedges serve the smithy, Tenement 41 and the shared edge of 39 and 24.",
-      "next": "Check spectator routes, side alleys, stairs to enclosed rooms and the remaining uncovered sectors.",
+      "finding": "Gates, sand, yard stalls and the cellar door join both ways and the north arc is continuous. The dead slot against the curtain is closed by two wicket screens. Seating rows have a stair but still fail the site walking test.",
+      "next": "Give the seating a stair at least 1.4 m wide without a side drop. Settle the bearing of the four Ruction Ring quarry lights with the interior before adding gratings.",
       "accept": "Every sector has a function, support, continuous paving and a clear two-way path where intended.",
       "requires": [
         "L2-04",
@@ -6526,7 +6526,9 @@
       "tested": true,
       "evidence": [
         "18 occupied sectors and eight join records on the ring.",
-        "Hold the splayed fish workroom trial for a design across the whole exposed back of the row."
+        "Hold the splayed fish workroom trial for a design across the whole exposed back of the row.",
+        "Six slot sectors are closed in both streams by two screens bedded 0.25 m into the curtain.",
+        "4 of 3,244 seating spans join the gates under the 0.457 m body radius test."
       ],
       "links": [
         {
@@ -6536,9 +6538,52 @@
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "Cellar door",
+          "href": "L3058e8a852e5756.jpg"
+        },
+        {
+          "label": "Slot screen",
+          "href": "L305a45a3e07f89f.jpg"
+        },
+        {
+          "label": "Spectator stair",
+          "href": "L305e05c6423d255.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Claude site review streets",
+        "score": 84,
+        "result": "stage readiness",
+        "majorOpen": true,
+        "measurement": "Arena, 36 sectors of 10 degrees. 18 occupied: West arena yard 24-29 (cellar door, bench, forge, gate, draper, trough), South yard 4-5, East yard 8-9, Forge lean-to 6-7, Fighters passage 10, Fishmongers back court 19-23. Recast spans in both streams: west gate, east gate, both gate throats, the sand, every yard stall and the Ruction Ring cellar door (12.1 m from the west gate) join both ways. The north arc between the gates is continuous at 96.0-97.2 m with 7.0-7.8 m clear width across sectors 12-18. The south arc is closed by design: sectors 32-35 and 0-1 were a paved slot 0.9-2.3 m wide between the drum and the curtain, entered from both ends and pinched shut at sector 34. Two brick screens with locked iron wickets now close it from the left pilasters of sectors 32 and 2 to the curtain at 16.61 m and the tower base at 16.45 m radius, bedded 0.25 m into each; those six sectors are unreachable in both streams and sectors 30-31 and 2-3 stay two-way. Gate thresholds step 115-128 mm. The cellar door carries no sign; the only signboards are the forge at sector 26 and the clothier at sector 28. Seating: no seating span was joined to the gates before. A spectator stair now runs beside each gate aisle in sectors 10 and 28: two aisle steps and five half steps, every rise 0.153-0.185 m and every tread at least 0.3 m (unit test). The site Recast test with its 0.457 m body radius still joins only 4 of 3,244 seating spans, because the 0.78 m rows and the 2.25 m aisle are narrower than the 1.14 m corridor that test needs. Unit tests: test_arena_seams 6 pass with the new screen and stair cases.",
+        "comparison": "Blender clay aerial from the west, clay and textured stills of the west yard cellar door, the west gate and both slot screens, clay stills of the new spectator stair from the sand and from the top rows, same-camera previews of the slot before, and a generated study of a west yard used only to judge stall dressing density. The yard reads as a working service row with a plain cellar door; the slot now reads as a locked fire break.",
+        "remaining": "Major: seating rows are not joined under the site walking test. A stair at least 1.4 m wide with no side drop is needed, for example one flank sector rebuilt as a radial flight or an outside stair to the top row. Open from the interior review: the four Ruction Ring quarry lights sit in the hall wall at about 11.1 m radius under the seating, with their heads 0.28 m above the arena floor, so no flush yard grating can sit over them; their bearing against the arena sectors must be settled with the interior before a barred drum vent or riser grating is placed. The forge apron handover and the rear of the south-west drum against the curtain were not re-dressed. The screen and yard stills predate the stair rebuild; that rebuild changed only the arena piece.",
+        "scope": "64991eb707a2e9c7a7d35cfc84508d808c3bdd422a8c3401f6a3881410e39a9e",
+        "inputs": {
+          "src/arena_blocks.py": "c54e48636f2cb13e486a16d2197f1e449943bc6a47018939fe0fd0395f09d607",
+          "plans/arena.json": "329da6402a0347eb25abb20de659340acdda6240ec3e48453a737847dedf2c44",
+          "src/rings.py": "bed7effc4d0b12ae5ccc2e5945189fd3c9bb643d745b5f2a69bac7600a862411",
+          "src/arena_parts.py": "202a9b9b5684c0520d46c69fab9d317b6b8240555a2c2b4f0b9eb161f8c2855e",
+          "src/landmarks.py": "319017ef5e7408a93d9225a49686fd038cc7a6a76f0cfe66c7420a84b0af569d"
+        },
+        "evidence": {
+          "Review/Physical/L3-05/b024a0ed104d062eabb15e93f48ff3e658b70ab0bb8289d291d88e05f99fba9f-arena-routes.json": "b024a0ed104d062eabb15e93f48ff3e658b70ab0bb8289d291d88e05f99fba9f",
+          "Review/Physical/L3-05/794e3350d6e69cc851ea5973988f9f2fa6f2aca025d461a37e8525fdd38b4900-arena-routes-before-screens.json": "794e3350d6e69cc851ea5973988f9f2fa6f2aca025d461a37e8525fdd38b4900",
+          "Review/Physical/L3-05/2240fe89e8da897d83efba50015e0a0332d77810560172cb1f8906020ecd7b6f-arena-stands.json": "2240fe89e8da897d83efba50015e0a0332d77810560172cb1f8906020ecd7b6f",
+          "Review/Physical/L3-05/dfb8945eff5b44152f2b4a8448432091395ff927eee180e8ed79c219a8fea443-ArAirW2-clay.jpg": "dfb8945eff5b44152f2b4a8448432091395ff927eee180e8ed79c219a8fea443",
+          "Review/Physical/L3-05/8e8a852e57565b9c46f85005dfc6352636a155bdd7e5df1fbd2ef7c827495609-ArFace24-clay.jpg": "8e8a852e57565b9c46f85005dfc6352636a155bdd7e5df1fbd2ef7c827495609",
+          "Review/Physical/L3-05/17e02622ad6a9de73633e8780f890b6d081ee94b0b81fda682af9b7299c3ccc1-ArFace24-tex.jpg": "17e02622ad6a9de73633e8780f890b6d081ee94b0b81fda682af9b7299c3ccc1",
+          "Review/Physical/L3-05/eaf36bf477e4b0200cb588b7e38beb91ff9f66cbdcc148a0e7b1e908302146f9-ArFace27-clay.jpg": "eaf36bf477e4b0200cb588b7e38beb91ff9f66cbdcc148a0e7b1e908302146f9",
+          "Review/Physical/L3-05/a45a3e07f89f4097fe0c434cf3aef2646e008d99da2d3be1fe02815067b92694-ArScreenW-clay.jpg": "a45a3e07f89f4097fe0c434cf3aef2646e008d99da2d3be1fe02815067b92694",
+          "Review/Physical/L3-05/2371041baea8354a6415ff619e0a532d05cb19a39aaf0b5637a68c16d2f47f68-ArScreenE-clay.jpg": "2371041baea8354a6415ff619e0a532d05cb19a39aaf0b5637a68c16d2f47f68",
+          "Review/Physical/L3-05/e05c6423d255c6e97737cb153a19828a86f96ba44601629e668ae78060425e23-ArStair-clay.jpg": "e05c6423d255c6e97737cb153a19828a86f96ba44601629e668ae78060425e23",
+          "Review/Physical/L3-05/1fd9e507b0754250c180ad6f9ff78f60a632303fc089ce873ae86c58cf3d4ad8-ArStairTop-clay.jpg": "1fd9e507b0754250c180ad6f9ff78f60a632303fc089ce873ae86c58cf3d4ad8"
+        }
+      },
+      "reviewReceipt": "8670f1ec978e44034cf96c21be8b3aaa2f8f4101ba5ea037531ed3da507f987f"
     },
     {
       "id": "L3-06",
