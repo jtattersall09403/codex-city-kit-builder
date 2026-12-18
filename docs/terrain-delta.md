@@ -66,19 +66,21 @@ The footprint is the curtain and everything inside it, the Giovesse boxes with t
 
 | Part | Area m² | Changed over 0.5 m | Mean m | 95 % m | Max m | Fill m³ | Cut m³ | Water added m² | Water removed m² |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Ground required | 34,938 | 28,505 | 4.03 | 11.24 | 13.81 | 74,412 | 66,261 | 0 | 5,999 |
-| Water required | 9,596 | 4,838 | 1.53 | 4.59 | 16.56 | 0 | 14,655 | 1,742 | 0 |
-| Blend skirt | 63,543 | 50,673 | 3.00 | 9.38 | 14.50 | 33,459 | 157,027 | 4,230 | 3,133 |
+| Ground required | 34,928 | 28,495 | 4.02 | 11.24 | 13.81 | 74,412 | 66,158 | 0 | 5,999 |
+| Water required | 9,606 | 4,848 | 1.54 | 4.62 | 16.56 | 0 | 14,784 | 1,752 | 0 |
+| Blend skirt | 63,560 | 51,476 | 3.22 | 10.92 | 15.16 | 33,156 | 171,619 | 5,788 | 3,046 |
 
-Together that is 108,100 m², three tenths of the square. Of the 9,596 m² that must be water, 7,854 m² already is and 1,742 m² of world land has to be dredged.
+Together that is 108,100 m², three tenths of the square. Of the 9,606 m² that must be water, 7,854 m² already is and 1,752 m² of world land has to be dredged.
 
-**Span, do not dam.** A piece of required ground of 500 m² or less that stands on world water and touches required water stays water, and the skirt may not raise the water it joins. Two pieces qualify, 435 m² together: the way off the east bridge, where the world's river runs 25 metres east of the city's and filling it left a shard of land north of the bridge, and a channel under the south way at the edge of the square. Both need a longer span or a culvert downstream, about 20 metres more at the east bridge.
+**Span, do not dam.** A piece of required ground of 500 m² or less that stands on world water and touches required water stays water, and the skirt may not raise the water it joins. Two pieces qualify, 435 m² together, with a 10 m² nib of the old east abutment: the way off the east bridge, where the world's river runs 25 metres east of the city's and filling it left a shard of land north of the bridge, and a channel under the south way at the edge of the square. Both need a longer span or a culvert downstream. Along the east way the water now runs unbroken for 46.5 metres, from x 77 to x 122, against 28.4 metres of bridge today. Extend the east bridge by about 20 metres on its east end, following the way's turn to the north-east, to a deck of about 49 metres between seats.
+
+**No spits.** Skirt ground narrower than 16 metres with water on both sides is taken to half a metre under water and the membrane is laid again round it, and a nib of required ground smaller than a 16 metre square left alone between waters goes with it. Opening the patched shore by an 8 metre disc is what finds them, so it also rounds the points off. On the trial this drowns 846 m² in a dozen places, chiefly the tongue on the west bank north of the east bridge and the islet south of it, and costs about 14,900 m³ more cut. Required ground with ground beside it, causeways included, is never trimmed.
 
 **Skirt rule.** From every footprint edge the skirt reaches 6 metres for each metre of difference there, never less than 8 and never more than 60. Inside it the change is the membrane between the required difference at the footprint and none at the outer line, with both creases rounded, so there is no step at either end and two works closer than their skirts ramp into each other. The rule gives a mean added gradient of 1 in 6 (9.5°) until the cap. A 16 metre difference at the cap is 1 in 3.75.
 
-Measured on the trial, the skirt averages 43 metres wide. Its added gradient has a median of 0.14 (8°) and a 95th percentile of 0.30 (17°). 4.0 % of it is steeper than 1 in 3. The steepest samples, up to 3.0 beside the footprint and 0.9 beyond two samples from it, are not the rule's doing. They lie east of the curtain where the trial world cuts a river 14 metres straight down through the Giovesse pad, so the required change itself jumps by 14 metres between neighbouring samples.
+Measured on the trial, the skirt averages 43 metres wide. Its added gradient has a median of 0.14 (8°) and a 95th percentile of 0.32 (18°). 4.6 % of it is steeper than 1 in 3. The steepest samples, up to 3.9 beside the footprint and 1.8 beyond two samples from it, are not the skirt width's doing. They lie east of the curtain where the trial world cuts a river 14 metres straight down through the Giovesse pad, so the required change itself jumps by 14 metres between neighbouring samples. The drowned spits there start from the same 14 metre pad.
 
-About 108,000 m³ of the skirt's cut, seven tenths, is the world's Giovesse rise above 6 metres, and 56,600 m³ of the ground cut lies in the same north-east quarter. The rise sits 44 metres from the city's castle and inside the skirts of the castle, Castle Road and the north-east wall. Move the downstream pin onto the city's castle and most of that cut and of the ground cut goes away.
+About 108,000 m³ of the skirt's cut, more than six tenths, is the world's Giovesse rise above 6 metres, and 56,600 m³ of the ground cut lies in the same north-east quarter. The rise sits 44 metres from the city's castle and inside the skirts of the castle, Castle Road and the north-east wall. Move the downstream pin onto the city's castle and most of that cut and of the ground cut goes away.
 
 ## Check the tool
 
@@ -86,4 +88,4 @@ About 108,000 m³ of the skirt's cut, seven tenths, is the world's Giovesse rise
 python -m unittest tests.test_terrain_delta tests.test_macro
 ~~~
 
-The tests place a known plane, a moved anchor, mixed cut, fill and water, skewed regions, and a terrace and two basins with their skirt, and a way that crosses a world river beside the city's own. Rerun the comparison whenever the survey landform, the anchor or the downstream base changes.
+The tests place a known plane, a moved anchor, mixed cut, fill and water, skewed regions, and a terrace and two basins with their skirt, a way that crosses a world river beside the city's own, and a ridge, a neck and a nib between waters. Rerun the comparison whenever the survey landform, the anchor or the downstream base changes.

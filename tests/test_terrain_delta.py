@@ -90,4 +90,23 @@ class Register(unittest.TestCase):
         r,f=t.patch(city,wide,way&(city>0),way&(city<=0))
         self.assertEqual(r['water']['spanned'],0.);self.assertTrue((f['after'][58,60:100]>0).all())
 
+    def test_no_spit_is_left_between_two_waters(self):
+        # two world rivers 7 m apart. A basin is dredged in the west one, so its skirt takes in the ridge.
+        n=120;world=np.full((n,n),2.);world[:,40:50]=-1.;world[:,54:64]=-1.;city=world.copy()
+        basin=np.zeros((n,n),bool);basin[50:60,40:50]=True;city[basin]=-2.
+        r,f=t.patch(city,world,np.zeros((n,n),bool),basin)
+        self.assertGreater(r['skirt']['trimmed'],0)
+        self.assertTrue((f['after'][50:60,50:54]<=0).all())            # the ridge beside the basin is under water
+        self.assertEqual(f['after'][10,52],2.)                         # outside the patch the world is untouched
+        # a 37 m neck between the rivers is ground, not a spit
+        world=np.full((n,n),2.);world[:,40:50]=-1.;world[:,70:80]=-1.;city=world.copy();city[basin]=-2.
+        r,f=t.patch(city,world,np.zeros((n,n),bool),basin)
+        self.assertEqual(r['skirt']['trimmed'],0.);self.assertTrue((f['after'][50:60,51:70]>0).all())
+        # a nib of required ground left between waters goes under with them, broad ground does not
+        world=np.full((n,n),-1.);city=np.full((n,n),-2.);nib=np.zeros((n,n),bool);nib[55:57,60:62]=True;world[nib]=1.;city[nib]=2.
+        isle=np.zeros((n,n),bool);isle[20:40,20:40]=True;world[isle]=1.;city[isle]=2.
+        wet=np.zeros((n,n),bool);wet[50:62,50:70]=True
+        r,f=t.patch(city,world,nib|isle,wet&~nib)
+        self.assertTrue((f['after'][55:57,60:62]<=0).all() and (f['after'][isle]==2.).all())
+
 if __name__=='__main__':unittest.main()
