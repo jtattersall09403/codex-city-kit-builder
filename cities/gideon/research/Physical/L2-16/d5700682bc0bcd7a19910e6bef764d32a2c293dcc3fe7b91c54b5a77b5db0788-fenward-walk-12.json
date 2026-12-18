@@ -1,0 +1,50 @@
+{
+  "plan": "22810de529df6ba84346e70442494d084e63a4025ceb63295088af8043897936",
+  "placements": 46,
+  "lods": [
+    {
+      "visual": {
+        "segments": 146,
+        "columns": 47950,
+        "worst": {
+          "path": "right/18",
+          "deviation": 0.04000958800315857,
+          "owner": "28/Fenward/spans/Causeway"
+        },
+        "failures": []
+      },
+      "collision": {
+        "segments": 146,
+        "columns": 47950,
+        "worst": {
+          "path": "left/5",
+          "deviation": 0.0301438570022583,
+          "owner": "2/Fenward/road/Lane5b2a2befE1N0"
+        },
+        "failures": []
+      }
+    },
+    {
+      "visual": {
+        "segments": 146,
+        "columns": 47950,
+        "worst": {
+          "path": "right/6",
+          "deviation": 0.03498810529708862,
+          "owner": "2/Fenward/road/Lane5b2a2befE1N0"
+        },
+        "failures": []
+      },
+      "collision": {
+        "segments": 146,
+        "columns": 47950,
+        "worst": {
+          "path": "left/5",
+          "deviation": 0.0301438570022583,
+          "owner": "2/Fenward/road/Lane5b2a2befE1N0"
+        },
+        "failures": []
+      }
+    }
+  ]
+}

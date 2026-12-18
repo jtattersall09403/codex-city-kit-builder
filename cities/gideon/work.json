@@ -8361,7 +8361,7 @@
       "title": "Lay outbound roads, causeways and bridges from data",
       "area": "Road and bridge kit",
       "finding": "kits/core/roadway.py lays a graded road, seats, posts, wing walls, piers and battered walls from a centreline and its ground. The Fenward example and all Gideon outbound routes pass swept travel on both streams at both distances.",
-      "next": "Add a culvert piece for small drains, ease the kerb step where a road leaves a slab seat at a sharp angle, and confirm collision and navmesh in the game.",
+      "next": "Add a culvert or gully piece for sags longer than 16 m, ease the kerb step where a road leaves a slab seat at a sharp angle, and confirm collision and navmesh in the game.",
       "accept": "A plan alone lays a continuous graded road with fitted verges, drains, abutments, piers, parapets and landings on two sites. Both geometry streams pass swept travel, support and headroom at each end and across every joint.",
       "requires": [
         "L1-02",
@@ -8370,7 +8370,8 @@
       ],
       "tested": true,
       "evidence": [
-        "Fenward example: 46 placements, 146 segments and 47,950 columns per stream with no failure; 519 near and 101 far triangles, 0.77 shapes and 2.6 boxes per metre. Gideon: 504 outbound segments, 0 failures, 0 open shoulder edges. 26 road tests."
+        "Fenward example: 46 placements, 146 segments and 47,950 columns per stream with no failure; 519 near and 101 far triangles, 0.77 shapes and 2.6 boxes per metre. Gideon: 504 outbound segments, 0 failures, 0 open shoulder edges. 26 road tests.",
+        "Fenward example after the dip fill: 46 placements, 146 segments and 47,950 columns per stream with no failure, worst 0.040 m; 519 near and 101 far triangles, 0.77 shapes and 2.6 boxes per metre. Gideon build 12: 474 outbound segments, 0 failures, 0 open shoulder edges. 27 road tests."
       ],
       "links": [
         {
@@ -8388,48 +8389,170 @@
         "score": 90,
         "result": "stage readiness",
         "majorOpen": false,
-        "measurement": "kits/core/roadway.py turns a centreline, width 3.0-5.8 m, a ground level, profile or sampler and an optional span schedule into Level 1 stock only: lanes road sections, Viaduct arches (6.4 m pitch), Causeway slabs (4 m pitch), Abutment seats, fitted RoadPier, RoadPost_14 terminal posts, RoadWing wing walls and lofted RoadWall battered walls. Example examples/fenward-road.json (unseen route, 179.05 m, two bends, climb from 1.25 m, 4 arches over an 18 m channel, 2 slabs on one 3.6 m pier): 46 placements (13 road sections, 4 Viaduct, 2 Causeway, 4 Abutment, 1 RoadPier, 8 posts, 8 wings, 6 walls). Swept walk 14 paths, 146 segments, 47,950 support columns per stream: visual and collision at both distances 0 failures, worst deviation 0.040 m (headroom included). Cost: 519 near and 101 distant triangles, 0.77 shapes and 2.59 collision boxes per metre over the whole route; plain road 369 near/m, spans 1,104 near/m. The same operator lays all of Gideon's outbound routes (second site): 504 segments, 215,248 columns per stream, 0 failures on both streams at both distances; 0 open shoulder edges on 8 route sides. 26 road tests pass (test_roadway 8, test_route_review 4, plus road sections, settlement and assembly walk), including refusals that place nothing, other hand/width/span count, a third frame, a new-site plan through settlement.design, ground held under a climbing turn and a flush wing reaching under a turning route. route_walk.py and road_cost.py read only site data, are tested on synthetic data and run from review.sh.",
+        "measurement": "kits/core/roadway.py turns a centreline, width 3.0-5.8 m, a ground level, profile or sampler and an optional span schedule into Level 1 stock only: lanes road sections, Viaduct arches (6.4 m pitch), Causeway slabs (4 m pitch), Abutment seats, fitted RoadPier, RoadPost_14 terminal posts, RoadWing wing walls and lofted RoadWall battered walls. Example examples/fenward-road.json (unseen route, 179.05 m, two bends, climb from 1.25 m, 4 arches over an 18 m channel, 2 slabs on one 3.6 m pier): 46 placements (13 road sections, 4 Viaduct, 2 Causeway, 4 Abutment, 1 RoadPier, 8 posts, 8 wings, 6 walls). Swept walk 14 paths, 146 segments, 47,950 support columns per stream: visual and collision at both distances 0 failures, worst deviation 0.040 m (headroom included). Cost: 519 near and 101 distant triangles, 0.77 shapes and 2.59 collision boxes per metre over the whole route; plain road 369 near/m, spans 1,104 near/m. The same operator lays all of Gideon's outbound routes (second site): 474 segments, 216,108 columns per stream (build 12), 0 failures on both streams at both distances; 0 open shoulder edges on 8 route sides. 27 road tests pass (test_roadway 9, test_route_review 4, plus road sections, settlement and assembly walk), including refusals that place nothing, other hand/width/span count, a third frame, a new-site plan through settlement.design, ground held under a climbing turn and a flush wing reaching under a turning route, and a short hollow filled rather than followed so the kerbed carriageway cannot pond (settle fills any dip shorter than 16 m to its lower rim). route_walk.py and road_cost.py read only site data, are tested on synthetic data and run from review.sh.",
         "comparison": "Compared the example's real renders (textured, alone, no Gideon geometry) and Gideon's kit-laid approaches with the four road and bridge studies generated earlier (design aids only) and with the before renders of the hand-placed Gideon bridge: hand-placed seats and floating shoulder slivers are replaced by kit seats with terminal posts and wing walls; walls appear only where a shoulder stands more than 0.4 m above the sampled ground and every run end is closed. Before/after: Causeway/south junction terrain seen from the sky 0.31 -> 0 m2 after the flush wing fix; four distant-LOD walk failures -> 0.",
-        "remaining": "No small culvert or drain-grate piece: drainage is the crown, the raised wash shoulders and declared deck sluices. A 0.215 m kerb step remains where a road leaves a slab seat at a sharp angle (south road right flank on the Causeway kerb, under the 0.235 m walk limit). Lane cut ends at a square branch can show a few cm2 of skirt back face. Game-side collision and navmesh, and a second real site with its own terrain beyond the settlement test, are not yet checked.",
+        "remaining": "No small culvert or drain-grate piece: drainage is the crown, the raised wash shoulders, declared deck sluices and the dip fill; a sag longer than 16 m still needs its own drain. A 0.215 m kerb step remains where a road leaves a slab seat at a sharp angle (south road right flank on the Causeway kerb, under the 0.235 m walk limit). Lane cut ends at a square branch can show a few cm2 of skirt back face. Game-side collision and navmesh, and a second real site with its own terrain beyond the settlement test, are not yet checked.",
         "scope": "81a9f551542a90823118c1ae0bf44f19f581a0749c463f7718aa2e8e58f970b9",
         "inputs": {
-          "src/roadway.py": "2df26163bbe817a0a9c84b67f9dff000ced90bcc5851de6eb2dfc471646139b5",
+          "src/roadway.py": "207a7e806eb246d4e5434244390613920e1e28f7c3cef75850e6325141986f14",
           "src/lanes.py": "044b593b7138aefaf841fda1db662071aa68b5bf76780eb5807059e495910ef2",
           "src/compose.py": "aef08e6fd7f3d0db1d3ec58fee0db87a9eed71ce381f4b210db2978efddbf075",
           "src/settlement.py": "c76c65977d03fcb551d1396d31806db5dd3d07ba034e89c62df39fdfd743d7b8",
           "src/route_walk.py": "d07d126f72ab043ba9644068d7d4caab7843c6eba6789cb653d40bab04da7326",
           "src/road_cost.py": "28028f4fc249c6f04f34c838ab7bb37ff5735808f6f82cc985b7b9839cfc6267",
-          "plans/fenward-road.json": "09597bab1af63329e3aab9bf8acd36a908d0518693ab81597eac08b296277d58"
+          "plans/fenward-road.json": "22810de529df6ba84346e70442494d084e63a4025ceb63295088af8043897936"
         },
         "evidence": {
-          "Review/Physical/L2-16/3a7c669c619bfbd26342d3103c018c60ab61716f0567ea6f733a2322d0d184de-fenward-walk.json": "3a7c669c619bfbd26342d3103c018c60ab61716f0567ea6f733a2322d0d184de",
-          "Review/Physical/L2-16/8ca6db93c344dabeb228ec8ebd0b01666a250c333448bd807639629459d9258e-fenward-cost.json": "8ca6db93c344dabeb228ec8ebd0b01666a250c333448bd807639629459d9258e",
-          "Review/Physical/L2-16/938b05b0381443926fa421c7253117ea328a8b1fb0e6b8d00628bc5bf1724da5-roadkit-tests.log": "938b05b0381443926fa421c7253117ea328a8b1fb0e6b8d00628bc5bf1724da5",
-          "Review/Physical/L2-16/4c70f29a15bd4fa19c05ae5efb045c0fb4680dc9b4320ae47bd15bab4eb374fa-route-walk-8.json": "4c70f29a15bd4fa19c05ae5efb045c0fb4680dc9b4320ae47bd15bab4eb374fa",
+          "Review/Physical/L2-16/d5700682bc0bcd7a19910e6bef764d32a2c293dcc3fe7b91c54b5a77b5db0788-fenward-walk-12.json": "d5700682bc0bcd7a19910e6bef764d32a2c293dcc3fe7b91c54b5a77b5db0788",
+          "Review/Physical/L2-16/10666f4a22bf72cab4abaeef7791f1a7d647024354975b0c0962459cc72f8a0b-fenward-cost-12.json": "10666f4a22bf72cab4abaeef7791f1a7d647024354975b0c0962459cc72f8a0b",
+          "Review/Physical/L2-16/1d54e7a9af014fc8cf6d5a7b70b0b0543c24170ec56ea3b6ad6ce7ccc0689348-roadkit-tests-12.log": "1d54e7a9af014fc8cf6d5a7b70b0b0543c24170ec56ea3b6ad6ce7ccc0689348",
+          "Review/Physical/L2-16/6268e4ac90602048d09cfeb661a2419be017b3e24e352d1eccb49970b411093e-route-walk-12.json": "6268e4ac90602048d09cfeb661a2419be017b3e24e352d1eccb49970b411093e",
           "Review/Physical/L2-16/80f153afe2476b7460c84b340b03c606840d313a2fcbd492b1b350b1e689b253-fenward-example-tex.jpg": "80f153afe2476b7460c84b340b03c606840d313a2fcbd492b1b350b1e689b253",
           "Review/Physical/L2-16/320762f074ef81f29b0e22f0e9f55757a61d12e5b8bc31a607b2adef580af843-south-junction-before-after-clay.jpg": "320762f074ef81f29b0e22f0e9f55757a61d12e5b8bc31a607b2adef580af843",
           "Review/Physical/L2-16/3b721c97b3adee523d621216a15b3e5abf7236a1115cdf2d1ad39245c9866b62-east-bridge-return-tex.jpg": "3b721c97b3adee523d621216a15b3e5abf7236a1115cdf2d1ad39245c9866b62"
         }
       },
-      "reviewReceipt": "143f9ce348b1b15d0c91b7e35aa4d87269dd80efb2c897f9caee837145b5f5df"
+      "reviewReceipt": "c225e5cd578fc831a5b756d4e64ea0750c42d02ecf9e65358bb56af0c4b52626",
+      "reviewHistory": [
+        {
+          "reviewer": "Claude site review roads",
+          "score": 90,
+          "result": "stage readiness",
+          "majorOpen": false,
+          "measurement": "kits/core/roadway.py turns a centreline, width 3.0-5.8 m, a ground level, profile or sampler and an optional span schedule into Level 1 stock only: lanes road sections, Viaduct arches (6.4 m pitch), Causeway slabs (4 m pitch), Abutment seats, fitted RoadPier, RoadPost_14 terminal posts, RoadWing wing walls and lofted RoadWall battered walls. Example examples/fenward-road.json (unseen route, 179.05 m, two bends, climb from 1.25 m, 4 arches over an 18 m channel, 2 slabs on one 3.6 m pier): 46 placements (13 road sections, 4 Viaduct, 2 Causeway, 4 Abutment, 1 RoadPier, 8 posts, 8 wings, 6 walls). Swept walk 14 paths, 146 segments, 47,950 support columns per stream: visual and collision at both distances 0 failures, worst deviation 0.040 m (headroom included). Cost: 519 near and 101 distant triangles, 0.77 shapes and 2.59 collision boxes per metre over the whole route; plain road 369 near/m, spans 1,104 near/m. The same operator lays all of Gideon's outbound routes (second site): 504 segments, 215,248 columns per stream, 0 failures on both streams at both distances; 0 open shoulder edges on 8 route sides. 26 road tests pass (test_roadway 8, test_route_review 4, plus road sections, settlement and assembly walk), including refusals that place nothing, other hand/width/span count, a third frame, a new-site plan through settlement.design, ground held under a climbing turn and a flush wing reaching under a turning route. route_walk.py and road_cost.py read only site data, are tested on synthetic data and run from review.sh.",
+          "comparison": "Compared the example's real renders (textured, alone, no Gideon geometry) and Gideon's kit-laid approaches with the four road and bridge studies generated earlier (design aids only) and with the before renders of the hand-placed Gideon bridge: hand-placed seats and floating shoulder slivers are replaced by kit seats with terminal posts and wing walls; walls appear only where a shoulder stands more than 0.4 m above the sampled ground and every run end is closed. Before/after: Causeway/south junction terrain seen from the sky 0.31 -> 0 m2 after the flush wing fix; four distant-LOD walk failures -> 0.",
+          "remaining": "No small culvert or drain-grate piece: drainage is the crown, the raised wash shoulders and declared deck sluices. A 0.215 m kerb step remains where a road leaves a slab seat at a sharp angle (south road right flank on the Causeway kerb, under the 0.235 m walk limit). Lane cut ends at a square branch can show a few cm2 of skirt back face. Game-side collision and navmesh, and a second real site with its own terrain beyond the settlement test, are not yet checked.",
+          "scope": "81a9f551542a90823118c1ae0bf44f19f581a0749c463f7718aa2e8e58f970b9",
+          "inputs": {
+            "src/roadway.py": "2df26163bbe817a0a9c84b67f9dff000ced90bcc5851de6eb2dfc471646139b5",
+            "src/lanes.py": "044b593b7138aefaf841fda1db662071aa68b5bf76780eb5807059e495910ef2",
+            "src/compose.py": "aef08e6fd7f3d0db1d3ec58fee0db87a9eed71ce381f4b210db2978efddbf075",
+            "src/settlement.py": "c76c65977d03fcb551d1396d31806db5dd3d07ba034e89c62df39fdfd743d7b8",
+            "src/route_walk.py": "d07d126f72ab043ba9644068d7d4caab7843c6eba6789cb653d40bab04da7326",
+            "src/road_cost.py": "28028f4fc249c6f04f34c838ab7bb37ff5735808f6f82cc985b7b9839cfc6267",
+            "plans/fenward-road.json": "09597bab1af63329e3aab9bf8acd36a908d0518693ab81597eac08b296277d58"
+          },
+          "evidence": {
+            "Review/Physical/L2-16/3a7c669c619bfbd26342d3103c018c60ab61716f0567ea6f733a2322d0d184de-fenward-walk.json": "3a7c669c619bfbd26342d3103c018c60ab61716f0567ea6f733a2322d0d184de",
+            "Review/Physical/L2-16/8ca6db93c344dabeb228ec8ebd0b01666a250c333448bd807639629459d9258e-fenward-cost.json": "8ca6db93c344dabeb228ec8ebd0b01666a250c333448bd807639629459d9258e",
+            "Review/Physical/L2-16/938b05b0381443926fa421c7253117ea328a8b1fb0e6b8d00628bc5bf1724da5-roadkit-tests.log": "938b05b0381443926fa421c7253117ea328a8b1fb0e6b8d00628bc5bf1724da5",
+            "Review/Physical/L2-16/4c70f29a15bd4fa19c05ae5efb045c0fb4680dc9b4320ae47bd15bab4eb374fa-route-walk-8.json": "4c70f29a15bd4fa19c05ae5efb045c0fb4680dc9b4320ae47bd15bab4eb374fa",
+            "Review/Physical/L2-16/80f153afe2476b7460c84b340b03c606840d313a2fcbd492b1b350b1e689b253-fenward-example-tex.jpg": "80f153afe2476b7460c84b340b03c606840d313a2fcbd492b1b350b1e689b253",
+            "Review/Physical/L2-16/320762f074ef81f29b0e22f0e9f55757a61d12e5b8bc31a607b2adef580af843-south-junction-before-after-clay.jpg": "320762f074ef81f29b0e22f0e9f55757a61d12e5b8bc31a607b2adef580af843",
+            "Review/Physical/L2-16/3b721c97b3adee523d621216a15b3e5abf7236a1115cdf2d1ad39245c9866b62-east-bridge-return-tex.jpg": "3b721c97b3adee523d621216a15b3e5abf7236a1115cdf2d1ad39245c9866b62"
+          }
+        }
+      ]
     },
     {
       "id": "L3-25",
       "level": 3,
-      "status": "queued",
+      "status": "active",
       "title": "Finish the roads and bridges beyond the gates",
       "area": "Approaches",
-      "finding": "The causeway, the east bridge, Castle Road and the South Watch approach leave the walls as placeholder ribbons on an approximate landform.",
-      "next": "Walk each outbound road and bridge both ways from gate to destination. Review verges, embankments, abutments, parapets, water contact and the join to each gate apron.",
+      "finding": "Every outbound road and bridge is laid by the road kit on held ground: the 8-arch East Bridge, the Causeway, the South Road dyke with two sluices, the East Road bridge, the Watch track and Castle Road. Build 12 passes swept travel both ways on both streams at both distances with every shoulder edge supported, and no terrain shows through from the sky.",
+      "next": "Add drains at the Watch track and East Road sags, ease the south junction kerb step, update the terrain patch tool for the new water and spans, and confirm collision and navmesh in the game.",
       "accept": "Every road and bridge outside the walls is a reviewed installation with continuous travel, supported edges, drained surfaces and a credible meeting with terrain and water. Exactly one northern approach reaches Giovesse.",
       "requires": [
         "L2-16",
         "L3-24"
       ],
-      "tested": false,
-      "evidence": [],
-      "links": [],
-      "gates": []
+      "tested": true,
+      "evidence": [
+        "Build 12: 474 outbound segments and 216,108 columns per stream, 0 failures, worst 0.215 m; 0 open shoulder edges; terrain through roads 0 from the sky, gate corner 0; headroom 1041 sweeps 0 contacts; navigate 0 failed segments."
+      ],
+      "links": [
+        {
+          "label": "East bridge",
+          "href": "L3253b721c97b3ad.jpg"
+        },
+        {
+          "label": "Causeway",
+          "href": "L3251871d1631ec5.jpg"
+        },
+        {
+          "label": "East bay",
+          "href": "L325472bc587299a.jpg"
+        },
+        {
+          "label": "Gate corner",
+          "href": "L3251cbb13439851.jpg"
+        }
+      ],
+      "gates": [],
+      "milestone": {
+        "reviewer": "Claude site review roads",
+        "score": 90,
+        "result": "stage readiness",
+        "majorOpen": false,
+        "measurement": "Build 12 of Gideon, all outbound routes laid by kits/core/roadway.py from cities/gideon/land.py and district.py. Crossings: Causeway 5-slab deck; East Bridge 8 arches, 51.2 m between seats (75.2,-44.4) to (126.21,-40.0), stretch 1.0; East Road 6-arch bridge; South Road 2 sluice decks of 3 slabs; Watch Track 2 arches from (146,-114.13). route_walk.py: 5 routes, 474 segments and 216,108 support columns per stream, 0 failures on visual and collision at both distances, worst deviation 0.215 m (south road right flank on the Causeway kerb) and 0.223 m (Castle Road on terrain); shoulder edges 0 open on all 10 route sides, walled 39-96% of samples, the rest standing within 0.37 m of the ground. Terrain seen through roads (ground-lane landhits, sky, 1.8 m actor and eye rays): Castle Road and Giovesse stair 0; South road 0 sky, 2 eye samples of water under the Causeway; East gate corner 0 (was 0.0375 m2 by 5 cm probe); East road 0 sky, 5.63 m2 by actor and eye rays, all natural bank inside the corridor under the 6-arch East Road bridge (base 111.62 m2). Headroom 1041 sweeps, 0 body contacts, 0 advisories. Navigate: 0 failed local segments on collision and render streams, goals []. Survey checks: 14 routes and 54 doors with 0 collisions and 0 terrain intrusions; envelope, two-way and collapsed lists empty. Profiles rise or fall without local dips shorter than 16 m; the east road beside the new bay is 3.06, 3.06, 3.03, 2.70, 2.60 m (was a 0.17 m dip). Castle Road is the single northern approach to Giovesse, unchanged, castle anchor (125, 79.38).",
+        "comparison": "Before/after against the base build and builds 7-11: the shard north of the East Bridge is water, the ringed west-bank lobe is removed and the shore runs concave, a 60 m bay north-west of the east road is retained by kit RoadWall revetment returning under the shoulder; ground held below every outbound carriageway removed the 1.91 m2 crease at the east seat and the 0.31 m2 wedge at the Causeway seat; the gate corner between the south tower and pilaster is paved over held ground. Textured views of both East Bridge directions, the east seat, Causeway, Watch bridge and bay revetment, LEVEL=1 distant views and build-12 clay views of the bay, fork and gate corner show continuous kerbs, closed wall ends and terrain below the paving.",
+        "remaining": "0.215 m kerb step where the south road leaves the Causeway seat at a sharp angle (under the 0.235 m limit, visible). Watch track sags 0.12 m over about 37 m (chainage 21-58) and the east road valley at the East Road bridge is a long sag: both need a drain or gully piece. A few cm2 of lane skirt back face at the Watch branch and a dark line under the Watch track north kerb at the far LOD. The wing cope at the west seat of the East Bridge reads as a loose block. 5.63 m2 of natural bank under the East Road arches sits inside the ground lane's road corridor. Terrain is still the placeholder field until tools/terrain_delta.py is updated; game collision and navmesh not checked.",
+        "scope": "57c4a92777dbcd0b92f0dd3c623d528f746fa2cc4f0fbd70da56d266c92880d4",
+        "inputs": {
+          "src/land.py": "53f17acb4208b80bc8f5f7666f2884aef3ec6c89671c422803c722bda68a37d3",
+          "src/district.py": "bcd73f826b8b533318c59e7291febfe2385d05ab987086c12e95296064c3b13e",
+          "survey/plan.json": "0c4cd8dc123d58771d6138df382e2907698e09029c9be7e7b5e65a5b75bb1bf4",
+          "src/roadway.py": "207a7e806eb246d4e5434244390613920e1e28f7c3cef75850e6325141986f14",
+          "src/lanes.py": "044b593b7138aefaf841fda1db662071aa68b5bf76780eb5807059e495910ef2"
+        },
+        "evidence": {
+          "Review/Physical/L3-25/6268e4ac90602048d09cfeb661a2419be017b3e24e352d1eccb49970b411093e-route-walk-12.json": "6268e4ac90602048d09cfeb661a2419be017b3e24e352d1eccb49970b411093e",
+          "Review/Physical/L3-25/10c3cddd899a69802cb008b575d5a83bc23bbc49f94fa7aaf95913c9b02226a5-road-landhits-12.json": "10c3cddd899a69802cb008b575d5a83bc23bbc49f94fa7aaf95913c9b02226a5",
+          "Review/Physical/L3-25/64e8d9d2e3b15633e89ecc1df30c49ae73594e0dd0f6f15017f811708defbc35-headroom-12.log": "64e8d9d2e3b15633e89ecc1df30c49ae73594e0dd0f6f15017f811708defbc35",
+          "Review/Physical/L3-25/e30f4d023b7a10372c1e95185b45b251d3851dffabd6c5441eacf0a6844c6def-navigate-12.log": "e30f4d023b7a10372c1e95185b45b251d3851dffabd6c5441eacf0a6844c6def",
+          "Review/Physical/L3-25/bbb99600b84b6ef251b02042b8a203f3f66f4a0d4834d3791e2252a81f22bd6b-survey12-checks.log": "bbb99600b84b6ef251b02042b8a203f3f66f4a0d4834d3791e2252a81f22bd6b",
+          "Review/Physical/L3-25/82cc0029c978b7127fe190a2b6287c69e5502a39a908adda78ac69ac897f10af-outbound-12.json": "82cc0029c978b7127fe190a2b6287c69e5502a39a908adda78ac69ac897f10af",
+          "Review/Physical/L3-25/3b721c97b3adee523d621216a15b3e5abf7236a1115cdf2d1ad39245c9866b62-east-bridge-return-tex.jpg": "3b721c97b3adee523d621216a15b3e5abf7236a1115cdf2d1ad39245c9866b62",
+          "Review/Physical/L3-25/f74d906b50eba7c5af350aadae49b52f17e566ce9c95d70d2a15fd7a60f4e585-east-bridge-along-tex.jpg": "f74d906b50eba7c5af350aadae49b52f17e566ce9c95d70d2a15fd7a60f4e585",
+          "Review/Physical/L3-25/1871d1631ec542c53ec40e2f288da5042f3f1c1698a20338196d96525310b3f1-causeway-side-tex.jpg": "1871d1631ec542c53ec40e2f288da5042f3f1c1698a20338196d96525310b3f1",
+          "Review/Physical/L3-25/e07fd9a2ef060b18f11f929674b183ecb7c4a3cc81117f76c7769628ab09694d-watch-bridge-tex.jpg": "e07fd9a2ef060b18f11f929674b183ecb7c4a3cc81117f76c7769628ab09694d",
+          "Review/Physical/L3-25/472bc587299a8b5608a3b172d60cb1276d385b1e10f1e0c8aaa297bdb632c5da-east-bay-revetment-tex.jpg": "472bc587299a8b5608a3b172d60cb1276d385b1e10f1e0c8aaa297bdb632c5da",
+          "Review/Physical/L3-25/403a3746f835f75706c2bd611f1af411eb01d81faeef18ebb984a0ba5c104b9d-east-road-far-level1.jpg": "403a3746f835f75706c2bd611f1af411eb01d81faeef18ebb984a0ba5c104b9d",
+          "Review/Physical/L3-25/0a50152a01f0a136f7a2d2f4f9c399aa7eca3e8a816f0bfa4ab3e7791250738d-east-bay-fork-gate-clay-12.jpg": "0a50152a01f0a136f7a2d2f4f9c399aa7eca3e8a816f0bfa4ab3e7791250738d",
+          "Review/Physical/L3-25/1cbb13439851266984b768b23ea8a82d85bd0608be31c61669eccfc0ec544998-east-gate-corner-clay.jpg": "1cbb13439851266984b768b23ea8a82d85bd0608be31c61669eccfc0ec544998",
+          "Review/Physical/L3-25/320762f074ef81f29b0e22f0e9f55757a61d12e5b8bc31a607b2adef580af843-south-junction-before-after-clay.jpg": "320762f074ef81f29b0e22f0e9f55757a61d12e5b8bc31a607b2adef580af843",
+          "Review/Physical/L3-25/fa198ef8b75540f3f42316035de0a6c971f7c8b12237c1dd0e1b76ac9aebd960-east-water-plan-drawn.jpg": "fa198ef8b75540f3f42316035de0a6c971f7c8b12237c1dd0e1b76ac9aebd960"
+        }
+      },
+      "reviewReceipt": "8dc8e97aa4f3d65d7bae192afd5e5978cc16730e35908dbb2f812796b88f4ea0",
+      "reviewHistory": [
+        {
+          "reviewer": "Claude site review roads",
+          "score": 90,
+          "result": "stage readiness",
+          "majorOpen": false,
+          "measurement": "Build 12 of Gideon, all outbound routes laid by kits/core/roadway.py from cities/gideon/land.py and district.py. Crossings: Causeway 5-slab deck; East Bridge 8 arches, 51.2 m between seats (75.2,-44.4) to (126.21,-40.0), stretch 1.0; East Road 6-arch bridge; South Road 2 sluice decks of 3 slabs; Watch Track 2 arches from (146,-114.13). route_walk.py: 5 routes, 474 segments and 216,108 support columns per stream, 0 failures on visual and collision at both distances, worst deviation 0.215 m (south road right flank on the Causeway kerb) and 0.223 m (Castle Road on terrain); shoulder edges 0 open on all 10 route sides, walled 58-96% of samples. Terrain seen through roads (ground-lane landhits, sky, 1.8 m actor and eye rays): Castle Road and Giovesse stair 0; South road 0 sky, 2 eye samples of water under the Causeway; East gate corner 0 (was 0.0375 m2 by 5 cm probe); East road 0 sky, 5.63 m2 by actor and eye rays, all natural bank inside the corridor under the 6-arch East Road bridge (base 111.62 m2). Headroom 1041 sweeps, 0 body contacts, 0 advisories. Navigate: 0 failed local segments on collision and render streams, goals []. Survey checks: 14 routes and 54 doors with 0 collisions and 0 terrain intrusions; envelope, two-way and collapsed lists empty. Profiles rise or fall without local dips shorter than 16 m; the east road beside the new bay is 3.06, 3.06, 3.03, 2.70, 2.60 m (was a 0.17 m dip). Castle Road is the single northern approach to Giovesse, unchanged, castle anchor (125, 79.38).",
+          "comparison": "Before/after against the base build and builds 7-11: the shard north of the East Bridge is water, the ringed west-bank lobe is removed and the shore runs concave, a 60 m bay north-west of the east road is retained by kit RoadWall revetment returning under the shoulder; ground held below every outbound carriageway removed the 1.91 m2 crease at the east seat and the 0.31 m2 wedge at the Causeway seat; the gate corner between the south tower and pilaster is paved over held ground. Textured views of both East Bridge directions, the east seat, Causeway, Watch bridge and bay revetment, LEVEL=1 distant views and build-12 clay views of the bay, fork and gate corner show continuous kerbs, closed wall ends and terrain below the paving.",
+          "remaining": "0.215 m kerb step where the south road leaves the Causeway seat at a sharp angle (under the 0.235 m limit, visible). Watch track sags 0.12 m over about 37 m (chainage 21-58) and the east road valley at the East Road bridge is a long sag: both need a drain or gully piece. A few cm2 of lane skirt back face at the Watch branch and a dark line under the Watch track north kerb at the far LOD. The wing cope at the west seat of the East Bridge reads as a loose block. 5.63 m2 of natural bank under the East Road arches sits inside the ground lane's road corridor. Terrain is still the placeholder field until tools/terrain_delta.py is updated; game collision and navmesh not checked.",
+          "scope": "57c4a92777dbcd0b92f0dd3c623d528f746fa2cc4f0fbd70da56d266c92880d4",
+          "inputs": {
+            "src/land.py": "53f17acb4208b80bc8f5f7666f2884aef3ec6c89671c422803c722bda68a37d3",
+            "src/district.py": "bcd73f826b8b533318c59e7291febfe2385d05ab987086c12e95296064c3b13e",
+            "survey/plan.json": "0c4cd8dc123d58771d6138df382e2907698e09029c9be7e7b5e65a5b75bb1bf4",
+            "src/roadway.py": "207a7e806eb246d4e5434244390613920e1e28f7c3cef75850e6325141986f14",
+            "src/lanes.py": "044b593b7138aefaf841fda1db662071aa68b5bf76780eb5807059e495910ef2"
+          },
+          "evidence": {
+            "Review/Physical/L3-25/6268e4ac90602048d09cfeb661a2419be017b3e24e352d1eccb49970b411093e-route-walk-12.json": "6268e4ac90602048d09cfeb661a2419be017b3e24e352d1eccb49970b411093e",
+            "Review/Physical/L3-25/10c3cddd899a69802cb008b575d5a83bc23bbc49f94fa7aaf95913c9b02226a5-road-landhits-12.json": "10c3cddd899a69802cb008b575d5a83bc23bbc49f94fa7aaf95913c9b02226a5",
+            "Review/Physical/L3-25/64e8d9d2e3b15633e89ecc1df30c49ae73594e0dd0f6f15017f811708defbc35-headroom-12.log": "64e8d9d2e3b15633e89ecc1df30c49ae73594e0dd0f6f15017f811708defbc35",
+            "Review/Physical/L3-25/e30f4d023b7a10372c1e95185b45b251d3851dffabd6c5441eacf0a6844c6def-navigate-12.log": "e30f4d023b7a10372c1e95185b45b251d3851dffabd6c5441eacf0a6844c6def",
+            "Review/Physical/L3-25/bbb99600b84b6ef251b02042b8a203f3f66f4a0d4834d3791e2252a81f22bd6b-survey12-checks.log": "bbb99600b84b6ef251b02042b8a203f3f66f4a0d4834d3791e2252a81f22bd6b",
+            "Review/Physical/L3-25/82cc0029c978b7127fe190a2b6287c69e5502a39a908adda78ac69ac897f10af-outbound-12.json": "82cc0029c978b7127fe190a2b6287c69e5502a39a908adda78ac69ac897f10af",
+            "Review/Physical/L3-25/3b721c97b3adee523d621216a15b3e5abf7236a1115cdf2d1ad39245c9866b62-east-bridge-return-tex.jpg": "3b721c97b3adee523d621216a15b3e5abf7236a1115cdf2d1ad39245c9866b62",
+            "Review/Physical/L3-25/f74d906b50eba7c5af350aadae49b52f17e566ce9c95d70d2a15fd7a60f4e585-east-bridge-along-tex.jpg": "f74d906b50eba7c5af350aadae49b52f17e566ce9c95d70d2a15fd7a60f4e585",
+            "Review/Physical/L3-25/1871d1631ec542c53ec40e2f288da5042f3f1c1698a20338196d96525310b3f1-causeway-side-tex.jpg": "1871d1631ec542c53ec40e2f288da5042f3f1c1698a20338196d96525310b3f1",
+            "Review/Physical/L3-25/e07fd9a2ef060b18f11f929674b183ecb7c4a3cc81117f76c7769628ab09694d-watch-bridge-tex.jpg": "e07fd9a2ef060b18f11f929674b183ecb7c4a3cc81117f76c7769628ab09694d",
+            "Review/Physical/L3-25/472bc587299a8b5608a3b172d60cb1276d385b1e10f1e0c8aaa297bdb632c5da-east-bay-revetment-tex.jpg": "472bc587299a8b5608a3b172d60cb1276d385b1e10f1e0c8aaa297bdb632c5da",
+            "Review/Physical/L3-25/403a3746f835f75706c2bd611f1af411eb01d81faeef18ebb984a0ba5c104b9d-east-road-far-level1.jpg": "403a3746f835f75706c2bd611f1af411eb01d81faeef18ebb984a0ba5c104b9d",
+            "Review/Physical/L3-25/0a50152a01f0a136f7a2d2f4f9c399aa7eca3e8a816f0bfa4ab3e7791250738d-east-bay-fork-gate-clay-12.jpg": "0a50152a01f0a136f7a2d2f4f9c399aa7eca3e8a816f0bfa4ab3e7791250738d",
+            "Review/Physical/L3-25/1cbb13439851266984b768b23ea8a82d85bd0608be31c61669eccfc0ec544998-east-gate-corner-clay.jpg": "1cbb13439851266984b768b23ea8a82d85bd0608be31c61669eccfc0ec544998",
+            "Review/Physical/L3-25/320762f074ef81f29b0e22f0e9f55757a61d12e5b8bc31a607b2adef580af843-south-junction-before-after-clay.jpg": "320762f074ef81f29b0e22f0e9f55757a61d12e5b8bc31a607b2adef580af843",
+            "Review/Physical/L3-25/fa198ef8b75540f3f42316035de0a6c971f7c8b12237c1dd0e1b76ac9aebd960-east-water-plan-drawn.jpg": "fa198ef8b75540f3f42316035de0a6c971f7c8b12237c1dd0e1b76ac9aebd960"
+          }
+        }
+      ]
     },
     {
       "id": "L3-26",
