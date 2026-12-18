@@ -6,9 +6,9 @@ Every Skyrim SE export of a city is packed, checked and read back by default. Th
 
 | Step | Command | What the packing stage does |
 | --- | --- | --- |
-| Review of any built city | `python tools/city.py review` (`review/review.sh` runs `src/pack.py --check`) | Plans the groups, counts every offline economy below, writes `Review/pack.json` and `Review/pack-views.csv` and fails on a gate. No mesh is written. About 20 s and 1.3 GB on Gideon. |
+| Review of any built city | `python tools/city.py review` (`review/review.sh` runs `src/pack.py --check`) | Plans the groups, counts every offline economy below, writes `Review/pack.json`, `Review/pack-views.csv` and `Review/lamps.json` and fails on a gate. No mesh is written. About 61 s and 1.5 GB on Gideon, most of it the object LOD plan. |
 | New independent site | `python tools/city.py new-site` | Runs the same `pack.py --check` on the new site with the kit defaults, or with the site's own `plans/pack.json`. Cameras are the registered views, else two eye-height views at every door. |
-| Gideon transfer | `python tools/city.py transfer` (`targets/skyrim-se/transfer.sh`) | After the modular export: plan, write the packed site, export it, read both exports back, compare them, then hand only the packed meshes and placements to the project build and `publish.py`. The registered project draft is packed again in its own frame by `targets/skyrim-argonia/project.sh`. |
+| Gideon transfer | `python tools/city.py transfer` (`targets/skyrim-se/transfer.sh`) | After the modular export: plan, write the packed site, export it, read both exports back, compare them, then hand only the packed meshes and placements to the project build and `publish.py`. The object LOD candidates are written beside `Data` as `LOD`. The registered project draft is packed again in its own frame by `targets/skyrim-argonia/project.sh`, which stages `ProjectDraft/LOD` and `ProjectDraft/Review/lamps.json`. |
 | New-site game export | `targets/skyrim-se/site_export.py` | Packs the exterior after the modular emission at the export origin and reads both back before keeping anything. Doors, signs, lamps, sockets, reservations and interiors keep their addresses. |
 | Opt out | `python tools/city.py transfer --modular`, `PACK=0` for the shell scripts, `site_export.py --modular` | One mesh per piece, unchanged from before, for editing or diagnosis. |
 
@@ -21,8 +21,11 @@ Packing depends on final placements, so it runs on the build that will ship. On 
 1. **Group.** Nearby fixed pieces in the same section and the same 4,096-unit exterior cell join one mesh. Pairs sharing materials and repeated arrangements are preferred. A repeated arrangement stores one NIF for every copy. `limit` is the weighted extra stored triangles accepted per saved near shape. `span` is the widest group in metres. `member`, `dense` and `total` cap a candidate piece, its triangles per shape and a whole group.
 2. **Keep independent stock apart.** Doors, the hatch, strongboxes, lamps and light carriers, signs, banners, marks, motif carriers, climbing plants, water, land, the Watch registration and anything listed in `separate` are never merged.
 3. **Repair.** A group is split again when it makes a camera materially worse than modular, or when it puts a merged shape within reach of more lamps than `lights.limit`. A camera is worse when its shapes or triangles rise by more than the larger of the fraction and the count in `view`, unless the camera still ends below the `view.floor` quantile of all modular cameras. A cheap view has that room by definition. Splitting picks the groups that add most to each failing camera and repeats until nothing fails.
-4. **Gate.** The stage fails if any placement is lost or duplicated, if an independent kind or a door is merged, if a group crosses a cell or section, if any camera is still worse, if packing adds shapes over the light limit, if placed near or distant triangles change, or if a recorded budget metric is exceeded by more than `tolerance`.
-5. **Write and read back.** The packed site is exported with the same writer. `packcheck.py` decodes both exports and compares every grouped corner position, half-float UV, normal, tangent and bitangent, texture binding, collision box corner and layer, every socket, cell and section. Unmerged meshes must match byte for byte. Placed triangles, shapes, collision boxes and sockets must agree with the plan. Any difference stops the transfer before the project build, and nothing is adopted.
+4. **Propose lamp radii and shadows.** Every lamp starts at the planning reach `lights.radius`. Where a near shape is reached by more than `lights.limit` lamps, the farther lamps are shortened to stop just short of it, never below `lights.floor`. Shadow casting is then proposed for the widest lamps first, while no lamp position is reached by more than `lights.shadows` casters. Repair and the light gate use the proposed radii. The proposals go to `Review/lamps.json` (row of the modular layout, piece, section, position in survey-frame game units, `radiusUnits`, `shadow`). They are proposals for the downstream light records. No game record is written.
+5. **Plan object LOD.** Every static whose bounds diagonal, at its placed scale, reaches `lod.smallUnits` gets a coarse massing for each level in `lod.levels`. Smaller statics get no object LOD, as in Skyrim. The massing is a k-DOP, the intersection of the half-spaces that bound the piece's distant geometry along the six axes and its own largest face directions. It keeps the bounds, wall planes and roof pitches, fills openings and drops joinery, dressing and the base face. A piece that the convex massing would overfill in an axis view by more than 40 percent (a curved lane, a stair, an L plan) is split in half along its longest extent, up to the split depth, and each half is massed alone. Each LOD block takes the finest `lod.massing` option of [extra face directions, split depth] that keeps it within `lod.blockTriangles`. A kind used in several blocks takes the coarsest of their options, because one model serves every reference. A merged model is massed member by member in its own frame, so its bounds stay inside the source's. Totals are counted by placement position in 4x4 (LOD4) and 8x8 (LOD8) cell blocks.
+6. **Gate.** The stage fails if any placement is lost or duplicated, if an independent kind or a door is merged, if a group crosses a cell or section, if any camera is still worse, if packing adds shapes over the light limit, if placed near or distant triangles change, if an object LOD block exceeds its budget even at the coarsest option, or if a recorded budget metric is exceeded by more than `tolerance`.
+7. **Write and read back.** The packed site is exported with the same writer. `packcheck.py` decodes both exports and compares every grouped corner position, half-float UV, normal, tangent and bitangent, texture binding, collision box corner and layer, every socket, cell and section. Unmerged meshes must match byte for byte. Placed triangles, shapes, collision boxes and sockets must agree with the plan. Any difference stops the transfer before the project build, and nothing is adopted.
+8. **Stage object LOD.** For every exported model that holds a static over `lod.smallUnits`, the stage writes `LOD/meshes/<mesh path>/<mesh>_lod_0.nif` (LOD4) and `_lod_1.nif` (LOD8) with the writer's `--lod` mode and reads each back. Each file must have a BSFadeNode root with only BSTriShape, BSLightingShaderProperty and BSShaderTextureSet blocks, shader flags 0x80400300 and 0x8001, no collision, the planned triangle count, UVs inside 0..1 and bounds inside the source model's. `LOD/lod.json` lists every model, its members and triangles. `--adopt` moves `LOD` into the staging root.
 
 A merged mesh welds vertices only within each member and breaks shapes at 60,000 corners only between members (`consolidate.chunks`). Each member therefore keeps exactly the vertices and tangent frames of its own mesh.
 
@@ -37,12 +40,12 @@ The kit defaults suit a city with no file. `cities/<city>/pack.json` (staged as 
 | `member`, `dense`, `total` | 40,000, 6,000, 150,000 | Largest candidate piece, triangles per shape, triangles per group |
 | `separate` | [] | Further kinds to keep independent |
 | `view` | shapes [0.05, 10], triangles [0.10, 20,000], floor 0.5 | Allowed rise per camera as [fraction, count], and the modular quantile below which a view has room |
-| `lights` | socket `light`, radius 512 units, limit 4, shadows 4 | Lamp sockets, planning reach and the per-shape limit |
-| `distant` | blockTriangles 9,327, smallUnits 512 | Skyrim's 90th percentile LOD4 block and the size below which nothing gets object LOD |
+| `lights` | socket `light`, radius 512 units, floor 256 units, limit 4, shadows 4 | Lamp sockets, the planning reach and shortest proposed radius, lamps per near shape, shadow casters reaching one lamp |
+| `lod` | levels [4, 8], blockTriangles [9,327, 14,263], smallUnits 512, massing options per level | Skyrim's 90th percentile LOD4 and LOD8 object blocks, the size below which nothing gets object LOD, and [extra face directions, split depth] options from finest to coarsest |
 | `near` | pieceTriangles 8,000 | Heaviest four-metre piece in the guide's planning range. Heavier stock is listed, not failed |
 | `budget`, `tolerance` | {}, 0.05 | Recorded metrics and the allowed rise |
 
-Record a budget after an accepted rebuild with `python src/pack.py --check --record` from `work/Gideon` and copy the printed block into `cities/gideon/pack.json`. Later reviews then fail on a rise of references, near or distant shapes and triangles, 95th percentile camera shapes or triangles, collision boxes, texture pairs per cell, LOD4 block triangles or shapes over the light limit.
+Record a budget after an accepted rebuild with `python src/pack.py --check --record` from `work/Gideon` and copy the printed block into `cities/gideon/pack.json`. Later reviews then fail on a rise of references, near or distant shapes and triangles, 95th percentile camera shapes or triangles, collision boxes, texture pairs per cell, LOD4 or LOD8 object block triangles or shapes over the light limit with the proposed radii.
 
 ## Gideon measurements
 
@@ -84,6 +87,53 @@ Same-camera clay renders of the modular and packed atlas (`Street`, `StreetTenem
 
 Run times on the shared host: `pack.py --check` 20 s, 1.3 GB peak. The full packed stage (plan, write 1.6 GB of packed atlas, export 1,542 packed NIF files and read both exports back) 210 s, 1.6 GB peak, about 2.3 GB of scratch disk on top of the modular export.
 
+## Object LOD
+
+Skyrim draws the loaded cells (5x5 by default) with full models. Beyond them the game reads only object LOD blocks (`.bto`) that a generator merges from each base's `<model>_lod_0.nif` (LOD4) and `_lod_1.nif` (LOD8), and their textures into an atlas (`docs/design/lod.md:30-53` in the downstream checkout). The generator never decimates, so the block budget has to be met by the models themselves. The kit's tiers are used as follows.
+
+| Tier | File | Used by | Not used by |
+| --- | --- | --- | --- |
+| Near | `Data/meshes/.../<mesh>.nif` | The game in loaded cells, review renders at LEVEL 0 | |
+| Distant (mid tier) | `Data/meshes/.../<mesh>_lod_0.nif` | The web explorer and review renders beyond the NEAR cut, the 5x5 planning model in `pack.py`, readback and `publish.py` | The LOD generator. It is far too dense for a block and includes small kinds |
+| Object LOD candidates | `LOD/meshes/.../<mesh>_lod_0.nif`, `_lod_1.nif` | The downstream LOD generator run only | The game at runtime, which reads only the generated blocks |
+
+Budget, from `docs/design/lod.md:35-40`: what our models add to one block is capped at the 90th percentile of Skyrim's own object LOD, 9,327 triangles a LOD4 block and 14,263 a LOD8 block. No LOD16 budget is defined there, so no `_lod_2` is staged and the generator should give the city nothing at LOD16 and LOD32 beyond terrain.
+
+Textures: each massing face names the substrate texture of the material with most area facing the same way near its plane (`textures\Argonia\Gideon\<substrate>.dds`) and carries UVs inside 0..1, one texture square per face at the face's own aspect. Nothing tiles, so the generator can place every texture in its atlas. The staged files do not include smaller LOD textures. The generator downsamples what it atlases.
+
+### Downstream steps
+
+1. Take `ProjectDraft/LOD/meshes` from the transfer and keep it out of the mod's `Data`. Read `ProjectDraft/LOD/lod.json` for the model list and per-level triangles.
+2. For the LOD generator run only, lay `LOD/meshes` over the mod's `meshes`. It replaces the mid-tier `_lod_0.nif` of every listed model and adds `_lod_1.nif`. Hide the remaining mid-tier `*_lod_0.nif` under `meshes\Argonia\Gideon` from the generator, or every small kind gets object LOD from its mid tier.
+3. List the Gideon models as statics with LOD models of their own (`lod_models.json` in `tools/newworld/world/lodplan.py`), so `lodplan` neither derives another LOD model nor adds a `Full` rule for them. DynDOLOD then finds `_lod_0` and `_lod_1` by name. Where a mesh rule is wanted, use LOD4 `Level0` and LOD8 `Level1` with `FarLOD`, and None beyond.
+4. Run TexGen, DynDOLOD and LODGen as the downstream `world-lod` skill describes, then read the city's blocks back with `lodplan coverage`. Every listed model should be drawn from its own `_lod_N` file. The densest city blocks should hold no more than the staged worst blocks below, plus whatever else downstream places there.
+5. Walk out of the loaded cells along the northern road and the south approach and compare the city's outline with the near city at the LOD switch.
+
+### Gideon measurements
+
+Integration build of 2026-12-18 (after the lane merge), `pack.py --check`.
+
+| Level | Budget | Worst block before (mid tier) | Worst block staged | Blocks | Options used, kinds |
+| --- | ---: | ---: | ---: | --- | --- |
+| LOD4 | 9,327 | 536,332 | 8,616 | 239, 7,190, 8,405, 8,616, 8,213, 243 | [16, 4] 86, [12, 3] 35, [8, 3] 90, [4, 3] 38 |
+| LOD8 | 14,263 | not counted | 11,663 | 11,663, 10,908, 243 | [12, 3] 9, [4, 3] 132, [2, 3] 108 |
+
+716 placements in 249 kinds reach 512 units. A staging trial wrote and read back 321 models (40 of them merged) and 642 files, 4.5 MiB, in 2 s after the 61 s plan. The heaviest LOD4 model has 277 triangles. 222 small kinds keep only their mid tier.
+
+Same-camera clay renders of the mid tier and the LOD4 massing (`/home/user/lanes/_show/perf/L3-27-LOD-*-mid-vs-massing.jpg`, red mid-tier roofline, blue massing roofline, measured against a terrain-only render): `SkylineSouth`, eye 290 m south at 22 m height, roofline median 3 px, 90th percentile 19 px, 70 percent of columns within 5 px, built-area IoU 0.71. `South`, 285 m aerial, median 4 px, 90th 24 px, IoU 0.68. `FarWatch`, Giovesse and South Watch from 340 m east, median 2 px, 90th 10 px, 87 percent within 5 px. The curtain wall, towers, keep, arena drum, roof ridges and both satellites keep their outline and height. Arcades, gates, crenels and ruin gaps fill in, as in Skyrim's own LOD. Closer than the loaded cells the massing is not meant to be seen.
+
+## Lamps
+
+Gideon, 62 lamp sockets, `pack.py --check` on the integration build.
+
+| | Uniform 512 units | Proposed radii, modular | Proposed radii, packed |
+| --- | ---: | ---: | ---: |
+| Near shapes reached by more than 4 lamps | 227 | 31 | 31 |
+| Most lamps on one shape | 13 | 8 | 8 |
+| Lamps with more than 4 lamps reaching them | 26 | 0 | 0 |
+
+43 lamps are shortened, 18 of them to the 256-unit floor. The 31 shapes still over are all unmerged ground shapes, one per material, of pieces about 25 m across: 20 street-surface shapes of `LaneW1S2`, `LaneW2S1`, `LaneW3S1`, `LaneW3N0`, `LaneW2N0` and `LaneW2N1`, 4 district-pavement shapes of three yards, and 7 shapes of the `Arena` drum (five lamps each, up to eight on `LaneW2N1`). Two to six of the lamps reaching each one are already at the floor, because the lamps stand on that pavement. A shorter radius would leave the street dark. The remaining fix is to cut those ground pieces into quarters at export, which would add about three shapes for each of the 31. It changes generated geometry and is left open. All 62 lamps can cast shadows with no lamp reached by more than four casters. That is a proximity proxy. The game test decides how many shadowed lights a busy view can hold.
+
 ## Inventory of engine-side economies
 
 Sources are in the downstream checkout at revision 2ad3c04e and are cited by file and line. Engine behaviour not in those notes is left as a question for the game test.
@@ -96,10 +146,11 @@ Sources are in the downstream checkout at revision 2ad3c04e and are cited by fil
 | Camera regression check against modular | Applied by default | `pack.py` repair and gate | 5,601 cameras, none worse |
 | Culling-bound growth from wide merges | Applied by default, bounded by `span` and reported | `pack.py` `bounds` | Median growth 1.8, worst 12.6 times the largest member |
 | Groups never cross a cell or section | Applied by default | `pack.py` gate, `consolidate.run`, `packcheck.verify` | References belong to one exterior cell (`skyrim-tooling.md:203`) |
-| Lights touching a shape | Applied by default: report, split, gate on increase | `pack.py` `lights` | Four shadow casters at once and about two non-shadow lights a mesh (`docs/research/new-art/interiors.md:55-56`). Gideon: 62 lamp sockets, 227 shapes within 512 units of more than four lamps both modular and packed, at most 13. The radius is a planning reach until downstream light records exist |
-| Shadow-casting lights crowding one spot | Reported | `pack.py` `lights.crowded` | 26 lamps have more than four lamps within reach. Shadow selection needs the game |
+| Lights touching a shape | Applied by default: per-lamp radius proposals, split, gate on increase and on the recorded count | `pack.py` `lights`, `Review/lamps.json` | Four shadow casters at once and about two non-shadow lights a mesh (`docs/research/new-art/interiors.md:55-56`). Gideon: 62 lamps. Shapes over four lamps fall from 227 at a uniform 512 units (most 13) to 31 with the proposals (most 8), modular and packed alike. The radii are proposals until downstream light records exist |
+| Shadow-casting lights crowding one spot | Proposed (`shadow` per lamp) and reported | `pack.py` `lights.shadowCasters`, `lights.crowded` | With the proposed radii no lamp is reached by more than four lamps (26 before). Shadow flags are a proximity proxy. The game test decides |
 | Texture pairs per cell | Reported and budgeted | `pack.py` `texturePairs` | At most 42 substrate pairs in one Gideon cell, 34 cells. Distant-only pairs (`umber`) are listed per cell |
-| Distant `_lod_0` meshes and object LOD block density | Reported and budgeted. LOD generation belongs downstream | `pack.py` `distant` | `docs/design/lod.md:29-36`. The densest Gideon LOD4 block holds 536,332 distant triangles against Skyrim's 90th percentile of 9,327. No large piece lacks a distant mesh. 222 small kinds under 512 units have one, which object LOD would skip |
+| Object LOD candidates and block density | Applied by default: planned, gated per block, written and read back. The generator run belongs downstream | `objectlod.py`, `pack.py` `lod`, `LOD/` | `docs/design/lod.md:29-53`. Worst LOD4 block 8,616 of 9,327 (the mid tier would put 536,332 there), worst LOD8 block 11,663 of 14,263. 716 placements over 512 units get massing. The 222 small kinds are excluded |
+| Distant mid tier | Kept for the explorer, renders and planning | `export.py` `_lod_0` | Not for the LOD generator (see Object LOD) |
 | Heavy near stock | Reported | `pack.py` `nearStock` | 224 kinds exceed 8,000 triangles and hold 89 percent of placed near triangles. `Belvedere` is 262,600 triangles in 14 placements |
 | Collision weight | Applied by the kit (oriented boxes only), reported and budgeted | `export.py`, `pack.py` `collision` | 10,318 boxes, no triangle collision. Box, list and MOPP options (`docs/research/new-art/skyrim-asset-pipeline.md:32-36`) |
 | Alpha-tested foliage | Reported (`cutoutTriangles`) | `pack.py` | Cards are two-sided and alpha tested (`docs/research/new-art/vegetation-and-vessels-by-hand.md:20-22,80`). The default Gideon export has none. The leaf-card build is a separate transfer |
