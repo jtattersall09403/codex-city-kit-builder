@@ -189,6 +189,10 @@ def court(f,lift=.14):
    v=f.r.random()
    m=settled_flags.single('splash' if v<.68 else 'patina' if v<.76 else 'damp')
    f.loft(m,[[(x,y,lift-.035) for x,y in pg],[(x,y,lift+z-.024) for x,y in pg],[(*((np.array([x,y])-mid)*.822+mid),lift+z+f.r.uniform(-.009,.009)) for x,y in pg]])
+def packing(f,W=1.2,D=5.35):
+ # Rammed grit and reclaimed stone between a lean-to back wall and the masonry
+ # it leans on. The top meets the court paving so no slit of bare ground is left.
+ f.box('earth',0,0,-.1,W,D,.51,.015,True)
 def yambed(f,L=3.4,W=2.0):
  """A squatter's yam bed. Origin at the middle on the grade, ridges along Y.
  The kerb is robbed castle stone laid dry. Each ridge carries staked vines."""
@@ -243,6 +247,7 @@ HUTS=((-13.117,-10.848,0,5.084,4.138,1.93,1),(-8.395,-10.797,0,4.56,3.372,1.613,
 def register_parts(lib):
  lib['ReedCourt']=court
  lib['Runoff']=runoff
+ lib['HutPacking']=packing
  lib['YamBed']=yambed
  lib['YamRow']=lambda f:yambed(f,4.4,2.2)
 def place(lib,at,reserve,homes,rect):
@@ -260,6 +265,8 @@ def place(lib,at,reserve,homes,rect):
  C('Ivy',-5.818,-11.046,7.367,0,.838,1,1.169)
  C('Runoff',-16.518,-16.712,.166)
  C('Runoff',-11.302,-16.712,.166,0,.677)
+ # Close the strip behind the third hut, against the gate forework.
+ C('HutPacking',-3.4,-18.472)
  C('Creeper',-2.95,-21.44,4.694,0,.748,1,.914)
  # Yam beds on the open earth clear of the tower foot, kerbed with stone robbed from the fallen parapet.
  C('YamRow',-21.3,-16.9,-.1)
