@@ -1,0 +1,8 @@
+{
+  "autoCompactWindow": 400000,
+  "env": {
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "400000",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-opus-5-5",
+    "CLAUDE_CODE_SUBAGENT_EFFORT": "medium"
+  }
+}
