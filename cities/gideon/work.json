@@ -6464,11 +6464,11 @@
     {
       "id": "L3-02",
       "level": 3,
-      "status": "paused",
+      "status": "active",
       "title": "Close or justify each outer wall gap",
       "area": "Curtain",
-      "finding": "The eleven bay proposals only address fragments of the depth behind rows. They do not resolve a whole block.",
-      "next": "Redraw the complete band from the back of each building run to the opposing curtain or hill. Use full-depth plans, continuous roofs, fitted ends, corners and complete matched interiors. Name and author every deliberate void.",
+      "finding": "Of 3,821 m2 of curtain band, 28.1 m2 is unassigned. It is the paved arena back passage on C03. The rear walks on C07, C08 and C12 are roofed.",
+      "next": "Name the arena back passage in spaces.json. Probe the band masks on the packed scene in game.",
       "accept": "Every point of each intervening band belongs to an integrated structure or an approved, purpose-designed open space. Prove no residual gaps or overlaps by polygon differences, sections, eye-height tests and roofs. Verify access, water escape, ground finish, fixed dressing and interiors for the full run.",
       "requires": [
         "L2-03",
@@ -6477,7 +6477,8 @@
       "tested": true,
       "evidence": [
         "Initial gaps of 0.41 and 0.51 m at the northwest tower.",
-        "Four candidate wall runs identified. Hold sloping sections at the quay and east gate until their support is verified."
+        "Four candidate wall runs identified. Hold sloping sections at the quay and east gate until their support is verified.",
+        "15 bands 3,821 m2: residual 28.1 m2, all on the C03 arena back passage. 184.9 m2 of rear curtain walk roofed."
       ],
       "links": [
         {
@@ -6487,9 +6488,46 @@
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "East curtain walk",
+          "href": "L302548e5a66be19.jpg"
+        },
+        {
+          "label": "North curtain walk",
+          "href": "L302245000b8b868.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Claude site review curtain",
+        "score": 90,
+        "result": "stage readiness",
+        "majorOpen": false,
+        "measurement": "curtain_gap over all 15 curtain bands, 12 m deep, 3,820.96 m2 after merging the integration branch (arena with five rows, new stairs and rim screens): built 1,312.41 m2, named 2,480.46 m2, residual 28.09 m2 (0.74%) in one polygon on C03, widest 2.89 m, at (-48.2,-53.2). 189.7 m2 of band under the curtain walk roofs (184.88 m2 roof cover in 6 runs on C07, C08 and C12). 14 of 15 bands have 0.0 m2 residual. Slits that a 0.457 m body cannot enter total 1.12 m2 in 18 slivers of at most 0.153 m2 each at tower and gate re-entrants. Headroom after the merge 876 sweeps, 0 body contacts. Occupied arena rim stalls and their joins to houses now count as built (residual was 71.1 m2 before).",
+        "comparison": "The C03 residual was rendered in grey from above and at eye height both ways, and textured: it is the paved back passage between the arena drum and curtain C03, open from the West vomitory side, lined by the drum's barred vents and closed by the tower at its east tip. It is a designed open space that has no name in spaces.json. East and North curtain walks textured at eye height against the covered-walk study: continuous lean-to cover, dim and wet, lantern-lit, with daylight only at the mouths, as the owner asked.",
+        "remaining": "Name the arena back passage in spaces.json (ground lane file; the audit then reads 0.0 m2). The 18 slivers of 1.12 m2 at re-entrants stay as joints. Probe the saved masks on the packed scene in game.",
+        "scope": "be384b08cfaef3555c6dbad8c34d59b5887bc69e9e2418b897b055c01ab9aa38",
+        "inputs": {
+          "src/curtain_gap.py": "cce701eaee53e9ebb48d8a399b984d7c1aad70560dc4761e7dd2515712e5fba6",
+          "src/backing.py": "8f433661b897a88e65624b34efdedd6dd1d95229022f0b370d0f1535c05430ef",
+          "src/curtain_homes.py": "3a889e2825cdbda099f6e035a2ff6901c86e96bb30219a0388dcfc278422a21e",
+          "plans/curtain.json": "f45b1bd2699944ea1a8cb8b976029b3e618ea7f1180547ad4b79157c43c8f75f",
+          "plans/curtain-walk.json": "a5446c19b7104670351c18771bdb45509f1d1867d311acca0e0e2981a9907d1c"
+        },
+        "evidence": {
+          "Review/Physical/L3-02/e153cbc0ab38e905977c35d1cd393e6c267a96a9f8c8387a8079b5d5e6dd6e2c-curtain-bands.json": "e153cbc0ab38e905977c35d1cd393e6c267a96a9f8c8387a8079b5d5e6dd6e2c",
+          "Review/Physical/L3-02/8dccd1707225e9f0a0d44cfcb91cfde79f0a34e18f7e8e5a34f07b85037fa13f-curtain-walk.json": "8dccd1707225e9f0a0d44cfcb91cfde79f0a34e18f7e8e5a34f07b85037fa13f",
+          "Review/Physical/L3-02/2d39c3fc9207692c03d76ce7f80e539ee0f659ab5b7fa056fccd6b5b2953900f-headroom-merge.log": "2d39c3fc9207692c03d76ce7f80e539ee0f659ab5b7fa056fccd6b5b2953900f",
+          "Review/Physical/L3-02/25c2acbd93c1a5bc8320179d58588ee74e59afec88b901a41e9dac7388c06298-plan-curtain-bands.jpg": "25c2acbd93c1a5bc8320179d58588ee74e59afec88b901a41e9dac7388c06298",
+          "Review/Physical/L3-02/548e5a66be19b01848ab5d4c01a439eacd534a06e7758083e639774887daf0d3-tex-EastWalkN.jpg": "548e5a66be19b01848ab5d4c01a439eacd534a06e7758083e639774887daf0d3",
+          "Review/Physical/L3-02/245000b8b868ca98056f6aa456cb1a7f637ebd93dc623c64dc9473a0ee53dfce-tex-WalkMid.jpg": "245000b8b868ca98056f6aa456cb1a7f637ebd93dc623c64dc9473a0ee53dfce",
+          "Review/Physical/L3-02/05cc5673da9e8e035e62898160085d7395495cc0b8eadc6a99a8744ac0d4de58-clay-RimHigh.jpg": "05cc5673da9e8e035e62898160085d7395495cc0b8eadc6a99a8744ac0d4de58",
+          "Review/Physical/L3-02/98fb38b7f3fc930e725f06b77ced6fea888f6011b681cfbfa8f83d3265e04154-clay-RimEyeRev.jpg": "98fb38b7f3fc930e725f06b77ced6fea888f6011b681cfbfa8f83d3265e04154",
+          "Review/Physical/L3-02/c55347b532654cf626e3ca7e3bb43f6936535df19da84a9ab2c99929b2518acd-tex-RimEyeRev.jpg": "c55347b532654cf626e3ca7e3bb43f6936535df19da84a9ab2c99929b2518acd"
+        }
+      },
+      "reviewReceipt": "29597f0405e4fd3afba9c101b067a370d3989d292da95ce29a9e19e041356add"
     },
     {
       "id": "L3-03",
@@ -8165,11 +8203,11 @@
     {
       "id": "L3-21",
       "level": 3,
-      "status": "paused",
+      "status": "active",
       "title": "Fit occupied homes in the Castle bank wall",
       "area": "Curtain C09",
-      "finding": "Trial pair on C09 has ten pane centres within 0.208 mm of the matching rooms. A gallery brace hit a fanlight hood in the earlier mesh.",
-      "next": "Render final correction, link both households and check seated and standing access. Compare repeated galleries and blank side returns.",
+      "finding": "Five households on C09, C10 and C11 are built with linked rooms. All 66 rooms are clear and the three bands have no residual.",
+      "next": "Author furniture, containers and actors downstream. Check the navmesh and the seated and standing sweep at each gallery door in game.",
       "accept": "Inhabited elevation and working interior links with no route, roof or tower clashes. Individual rooms are partial evidence only. Verify the complete rear band and end conditions across neighbouring lots.",
       "requires": [
         "L2-12"
@@ -8178,15 +8216,50 @@
       "evidence": [
         "The inward margin passed 189 of 189 surface probes.",
         "Trial pair on C09 has ten pane centres within 0.208 mm of the matching rooms. A gallery brace hit a fanlight hood in the earlier mesh.",
-        "Parked trial only. Both matched rooms passed local traversal. Review the deep sill at the ledger and full wall interval before promotion."
+        "Parked trial only. Both matched rooms passed local traversal. Review the deep sill at the ledger and full wall interval before promotion.",
+        "Five curtain households on C09, C10 and C11 with linked rooms. 66 of 66 rooms clear. C09 to C11 bands 0.0 m2 residual."
       ],
       "links": [
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "Upper gate households",
+          "href": "L32102bf8c41211d.jpg"
+        },
+        {
+          "label": "Castle gate toll house",
+          "href": "L32137b9be27786b.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Claude site review curtain",
+        "score": 90,
+        "result": "stage readiness",
+        "majorOpen": false,
+        "measurement": "Five curtain households seated on C09 (Castle bank factors, Castle bank tally house), C10 (Castle gate toll house) and C11 (Upper gate eel seller, Upper gate herb dryer), appended after every numbered plot so no existing door slot moved. All 66 rooms clear in the clearance survey (337 volumes, 66 clear) with the five new linked rooms included. Band audit after merging the integration branch: C09, C10 and C11 bands 244.9, 225.8 and 254.7 m2 with 0.0 m2 residual and 0.06/0.08/0.0 m2 of slit. Headroom after the merge: 876 sweeps, 0 body contacts, 0 overhead advisories. Installer refuses any roof or porch within 0.06 m of a tower or gate.",
+        "comparison": "Textured eye-height renders of C09, C10 and C11 against the Gideon study of occupied homes on the curtain and against the earlier parked C09 trial: two-storey brick households with galleries tucked under the curtain's blind arcade, towers clear at both ends, doors and lamps at street level, no blank side returns. C11 rendered on the merged build; C09 and C10 textured views are from the same household source before the merge (the merge did not touch these runs; band audit unchanged).",
+        "remaining": "Furniture, containers and actor reservations stay for Skyrim objects downstream. In-game navmesh and seated/standing animation sweep at the gallery doors. Roomcheck strict still stops on SmithyShop body/Wicket, which is in the base build and not in this lane.",
+        "scope": "3c20c8fdf812a15eb34d30a99a2c2d2ad87b69c79eb9a56217323238c64334fc",
+        "inputs": {
+          "src/curtain_homes.py": "3a889e2825cdbda099f6e035a2ff6901c86e96bb30219a0388dcfc278422a21e",
+          "src/curtain_band.py": "323a529169c46b1d59174e320b8ca09188a980f3bee6159464240708b5613f58",
+          "src/backing.py": "8f433661b897a88e65624b34efdedd6dd1d95229022f0b370d0f1535c05430ef",
+          "plans/curtain.json": "f45b1bd2699944ea1a8cb8b976029b3e618ea7f1180547ad4b79157c43c8f75f",
+          "plans/wallhomes.json": "23600a833bb27c3fcf07ba831cb0b255a5075ac0993b98b9b7b882541d19e571"
+        },
+        "evidence": {
+          "Review/Physical/L3-21/0c40f1334467b91b3110b4ce62071191bd1ebbb44bb7d35bc60ae689f5609e51-wallhomes.json": "0c40f1334467b91b3110b4ce62071191bd1ebbb44bb7d35bc60ae689f5609e51",
+          "Review/Physical/L3-21/e153cbc0ab38e905977c35d1cd393e6c267a96a9f8c8387a8079b5d5e6dd6e2c-curtain-bands.json": "e153cbc0ab38e905977c35d1cd393e6c267a96a9f8c8387a8079b5d5e6dd6e2c",
+          "Review/Physical/L3-21/d7965c3ff1d9e4aca2ec66fa028c97386c581b0cd3360d20a5200ab94ae53e9b-clearance.json": "d7965c3ff1d9e4aca2ec66fa028c97386c581b0cd3360d20a5200ab94ae53e9b",
+          "Review/Physical/L3-21/02bf8c41211d177e50be9ea5747bf4ff821ffb65590b5e7c23c722268d5f71b2-tex-C11Eye.jpg": "02bf8c41211d177e50be9ea5747bf4ff821ffb65590b5e7c23c722268d5f71b2",
+          "Review/Physical/L3-21/37b9be27786b6474b777e72e17cc3a13f474427cee21a40d9976b8775df19d88-tex-C10Eye.jpg": "37b9be27786b6474b777e72e17cc3a13f474427cee21a40d9976b8775df19d88",
+          "Review/Physical/L3-21/58f913e41e6dd66bc8a1959b6eb02709ccacdb2cf02fce8206324d2a2c9f8b39-tex-C09Eye.jpg": "58f913e41e6dd66bc8a1959b6eb02709ccacdb2cf02fce8206324d2a2c9f8b39"
+        }
+      },
+      "reviewReceipt": "0cf77be06dc5d744cd9df6fa06b4157d8c0927b4ea6ca0ec21b85e007bd1b7cd"
     },
     {
       "id": "L3-22",
@@ -8331,11 +8404,11 @@
     {
       "id": "L3-24",
       "level": 3,
-      "status": "paused",
+      "status": "active",
       "title": "Resolve skewed gate returns",
       "area": "Quay and east gates",
-      "finding": "Integrated inner band and corner tests repeated with the revised stair. Zero terrain hits from the eye rays.",
-      "next": "Replay after the new stair and houses. Inspect the resulting shoulders at street level and check the water boundary.",
+      "finding": "No terrain is exposed inside the curtain at any of the five gates after the merge. The shoulders meet the street paving flush.",
+      "next": "Check the navmesh across the kerb returns in game. The roads lane should finish the outer apron at the East gate re-entrant.",
       "accept": "The expanded mask has no unintended bare terrain, step hazards or lost water area.",
       "requires": [
         "L2-05"
@@ -8344,15 +8417,49 @@
       "evidence": [
         "Of 14 centres, nine exposed terrain. The new 8 m band trial closed all 1,337,181 probes.",
         "The packed trial covers all 1,337,181 inner samples. The 22,246 shoulder samples include 844 on other paving and zero exposed ground hits.",
-        "Integrated inner band and corner tests repeated with the revised stair. Zero terrain hits from the eye rays."
+        "Integrated inner band and corner tests repeated with the revised stair. Zero terrain hits from the eye rays.",
+        "0.00 m2 visible terrain inside the curtain at all five gates after the merge. East re-entrant outside the face 0.0375 m2 flush."
       ],
       "links": [
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "Quay gate from inside",
+          "href": "L3242d5d8297d2a9.jpg"
+        },
+        {
+          "label": "East gate from inside",
+          "href": "L324778e8edee54d.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Claude site review curtain",
+        "score": 90,
+        "result": "stage readiness",
+        "majorOpen": false,
+        "measurement": "After merging the integration branch, actor-head first-hit probe inside each gate: 0.00 m2 of visible terrain inside the curtain at Quay, South, East, North and Water gates (oblique 0.00 m2). Downward 5 cm probe within 10 m of each throat and behind its outer face: 0 terrain hits at Quay (52,403 samples), South (56,264), North (54,546) and Water (53,179). East has 15 hits (0.0375 m2) in the re-entrant between the south tower plinth and the gate pilaster. That point is 2.6 m out on the field side of the curtain line, laid flush with the approach and has no step.",
+        "comparison": "Textured eye-height views from inside the Quay and East gates and grey views from outside and above. Compared with the gate-return study and earlier grey passes. Shoulders meet the paving at street level, the kerb returns are skewed to the throat, and the Quay apron is carried on the quay arches with the water boundary intact. The East notch was checked in grey at eye height: the ground is continuous and flush with no step.",
+        "remaining": "Roads lane to finish the outer apron ground at the East gate re-entrant (outside this scope). Ground lane re-probe uses the same five gates. In-game navmesh across the kerb returns.",
+        "scope": "fcb9d2cd20f98ecd828caaf64eb6155fc483067fb56b1814c30ceb3867157618",
+        "inputs": {
+          "src/curtain_band.py": "323a529169c46b1d59174e320b8ca09188a980f3bee6159464240708b5613f58",
+          "plans/returns.json": "93488f44c9df603a221f6961da9c3a3eb2d9c47ea1a6214dfdd0cf28c1fb7a59",
+          "plans/curtain.json": "f45b1bd2699944ea1a8cb8b976029b3e618ea7f1180547ad4b79157c43c8f75f"
+        },
+        "evidence": {
+          "Review/Physical/L3-24/274eebbb43a678556c46c0be21b9f3116c44753b82c8639e01840d404f50f463-gate-returns.json": "274eebbb43a678556c46c0be21b9f3116c44753b82c8639e01840d404f50f463",
+          "Review/Physical/L3-24/7a0515f30b8b65b5aa548f4e8ea6e0bc6ea39ff8411c248fe5ac5c7db29c1f67-gate-probe.json": "7a0515f30b8b65b5aa548f4e8ea6e0bc6ea39ff8411c248fe5ac5c7db29c1f67",
+          "Review/Physical/L3-24/2d5d8297d2a93def32746a78154d990890e1ecff9fcc61329be3fcd556c095d2-tex-QuayIn.jpg": "2d5d8297d2a93def32746a78154d990890e1ecff9fcc61329be3fcd556c095d2",
+          "Review/Physical/L3-24/778e8edee54d6d4e128b1f783ffbddccab6d82dfb13689dc6a94844c1f3f717e-tex-EastIn.jpg": "778e8edee54d6d4e128b1f783ffbddccab6d82dfb13689dc6a94844c1f3f717e",
+          "Review/Physical/L3-24/cf708b2fee82d9131d753730a697f02cbc9f77ff00c1daed014a368d9532476c-clay-QuayOut.jpg": "cf708b2fee82d9131d753730a697f02cbc9f77ff00c1daed014a368d9532476c",
+          "Review/Physical/L3-24/caaefe97335ca5c2b7e79646159872ed65d4933efa1bebfdde978f63ee94fab9-clay-EastOut.jpg": "caaefe97335ca5c2b7e79646159872ed65d4933efa1bebfdde978f63ee94fab9",
+          "Review/Physical/L3-24/32a069353d7a778e703528afeb6e91565fe35d478b618fa949ab598ed40248e2-clay-EastNotch.jpg": "32a069353d7a778e703528afeb6e91565fe35d478b618fa949ab598ed40248e2"
+        }
+      },
+      "reviewReceipt": "34141d7167f1afd590db94074e78b12e0a3ef13516287cc64f7fcf0df3ca7a11"
     },
     {
       "id": "L2-16",

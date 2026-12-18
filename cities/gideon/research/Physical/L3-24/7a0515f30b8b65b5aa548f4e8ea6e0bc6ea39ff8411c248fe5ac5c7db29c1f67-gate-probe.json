@@ -1,0 +1,82 @@
+{
+ "Quay": {
+  "at": [
+   -80.0,
+   -27.0
+  ],
+  "samples": 52403,
+  "droppedBeyondFront": 0,
+  "outward": [
+   -1.0,
+   -0.0
+  ],
+  "landHits": 0,
+  "exposed_m2": 0.0,
+  "noHit": 0,
+  "top": null
+ },
+ "South": {
+  "at": [
+   -3.0,
+   -65.0
+  ],
+  "samples": 56264,
+  "droppedBeyondFront": 0,
+  "outward": [
+   0.075,
+   -0.997
+  ],
+  "landHits": 0,
+  "exposed_m2": 0.0,
+  "noHit": 0,
+  "top": null
+ },
+ "East": {
+  "at": [
+   55.0,
+   -38.0
+  ],
+  "samples": 87007,
+  "droppedBeyondFront": 22552,
+  "outward": [
+   0.924,
+   -0.382
+  ],
+  "landHits": 15,
+  "exposed_m2": 0.0375,
+  "noHit": 0,
+  "top": null
+ },
+ "North": {
+  "at": [
+   48.0,
+   46.0
+  ],
+  "samples": 54546,
+  "droppedBeyondFront": 0,
+  "outward": [
+   0.71,
+   0.704
+  ],
+  "landHits": 0,
+  "exposed_m2": 0.0,
+  "noHit": 0,
+  "top": null
+ },
+ "Water": {
+  "at": [
+   -80.0,
+   10.0
+  ],
+  "samples": 53179,
+  "droppedBeyondFront": 0,
+  "outward": [
+   -1.0,
+   -0.0
+  ],
+  "landHits": 0,
+  "exposed_m2": 0.0,
+  "noHit": 0,
+  "top": null
+ }
+}
