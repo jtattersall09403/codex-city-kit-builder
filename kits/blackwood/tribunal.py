@@ -131,7 +131,7 @@ def seal(f):
  for i in range(nx):
   for j in range(ny):
    p,q=zip(*(pt(k,l) for k,l in [(i,j+1),(i+1,j+1),(i+1,j),(i,j)]))
-   for s in (-1,1):f.face('brocade',p[::s],uv=q[::s])
+   f.sheet('brocade',p,uv=q)
 
 def rosette(f):
  f.turn('basalt',0,0,[(-.027,1.44),(.009,1.44)],48)

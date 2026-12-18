@@ -1,0 +1,114 @@
+{
+ "Coaster-game": {
+  "before": {
+   "faces": 1518,
+   "area": 68.95227813720703,
+   "projected": 68.95228022346413,
+   "negative": 0,
+   "tiny": 147.85089111328125,
+   "unpaired": 160,
+   "gaps": 0,
+   "half": 1.8924474716186523e-05
+  },
+  "after": {
+   "faces": 1518,
+   "area": 68.95228576660156,
+   "projected": 68.95228022346413,
+   "negative": 0,
+   "tiny": 147.85089111328125,
+   "unpaired": 160,
+   "gaps": 0,
+   "half": 1.8924474716186523e-05
+  },
+  "maxMM": [
+   0.0,
+   9.378552436828613,
+   0.0
+  ],
+  "edgeEquality": true
+ },
+ "Coaster-source": {
+  "before": {
+   "faces": 16506,
+   "area": 68.95228576660156,
+   "projected": 68.95228022346413,
+   "negative": 0,
+   "tiny": 42.770877838134766,
+   "unpaired": 474,
+   "gaps": 0,
+   "half": 6.616115570068359e-06
+  },
+  "after": {
+   "faces": 16506,
+   "area": 68.95228576660156,
+   "projected": 68.95228022346413,
+   "negative": 0,
+   "tiny": 41.77399444580078,
+   "unpaired": 474,
+   "gaps": 0,
+   "half": 6.616115570068359e-06
+  },
+  "maxMM": [
+   0.0,
+   9.378552436828613,
+   0.0
+  ],
+  "edgeEquality": true
+ },
+ "Lighter-game": {
+  "before": {
+   "faces": 1520,
+   "area": 38.50602722167969,
+   "projected": 38.50602870519006,
+   "negative": 0,
+   "tiny": 3.7416605949401855,
+   "unpaired": 160,
+   "gaps": 0,
+   "half": 7.450580596923828e-07
+  },
+  "after": {
+   "faces": 1520,
+   "area": 38.50602722167969,
+   "projected": 38.50602870519006,
+   "negative": 0,
+   "tiny": 3.7416605949401855,
+   "unpaired": 160,
+   "gaps": 0,
+   "half": 7.450580596923828e-07
+  },
+  "maxMM": [
+   0.0,
+   8.016467094421387,
+   0.0
+  ],
+  "edgeEquality": true
+ },
+ "Lighter-source": {
+  "before": {
+   "faces": 12873,
+   "area": 38.50603103637695,
+   "projected": 38.50602870519006,
+   "negative": 0,
+   "tiny": 3.5745279788970947,
+   "unpaired": 397,
+   "gaps": 0,
+   "half": 7.450580596923828e-07
+  },
+  "after": {
+   "faces": 12873,
+   "area": 38.50602722167969,
+   "projected": 38.50602870519006,
+   "negative": 0,
+   "tiny": 3.5745279788970947,
+   "unpaired": 397,
+   "gaps": 0,
+   "half": 7.450580596923828e-07
+  },
+  "maxMM": [
+   0.0,
+   8.016467094421387,
+   0.0
+  ],
+  "edgeEquality": true
+ }
+}

@@ -203,7 +203,7 @@ def relief(f):
     u=(k-4)*.053;p.append((x+u,-.086+.014*sin(k*2.56),1.347-.831*abs(u)))
    top=[(u,v-.019,3.185) for u,v,w in p]
    q=p+top[::-1]
-   for v in (q,q[::-1]):f.face('glaze',v)
+   f.sheet('glaze',q)
   for j in range(-2,3):
    f.beam('bronze',(x,-.124,1.577),(x+j*.079,-.126,2.576-.154*abs(j)),.019)
  B('freestone',0,-.041,1.108,1.954,.19,.165,.013)

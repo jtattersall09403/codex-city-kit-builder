@@ -107,6 +107,36 @@ def fallback(packed,parts,target,reverse=False):
     return aim+n*(-.22 if reverse else .22),aim
 
 
+def inset(packed,parts,maps,target,width,samples):
+    """Section camera on the target side. Never infer external visibility."""
+    key=target['family']
+    choices=[]
+    for mat,(data,tags) in packed.items():
+        ids=np.flatnonzero(np.array([a['id']==key for a in parts])[tags])
+        if not len(ids):continue
+        triangles=data.reshape(-1,3,8)[ids,:,:3].astype(float)
+        normals=np.cross(triangles[:,1]-triangles[:,0],triangles[:,2]-triangles[:,0])
+        for tri,n in zip(triangles,normals):
+            size=np.linalg.norm(n)
+            if size>1e-12:choices.append((size,tri.mean(axis=0),n/size))
+    best=(0,None,{})
+    for _,aim,n in sorted(choices,key=lambda c:-c[0])[:3]:
+        for length in (.21,.09,.016):
+            shot=aim+length*n
+            sun=n*.48+lens.unit(np.cross(n,[.71,.29,.93]))
+            try:
+                frame,report=lens.snapshot(packed,parts,maps,shot,aim,54,width,sun,samples,
+                                           masked='leafcards' in packed)
+            except ValueError as error:
+                if str(error)!='Empty framing':raise
+                continue
+            hits=sum(e['pixels']-e['reversePixels']for e in report['exposed']if e['family']==key)
+            if hits>best[0]:
+                report['sectionCamera']=True
+                best=(hits,frame,report)
+            if hits>=width*width*.06:return best
+    return best
+
 def observe(packed,parts,maps,target,width,samples):
     eye,aim = pose(packed,target) if target.get('witness') else fallback(packed,parts,target)
     direction=lens.unit(eye-aim)
@@ -130,6 +160,9 @@ def observe(packed,parts,maps,target,width,samples):
             best=(hits,frame,report)
         if hits>=max(512,width*width*.008):
             break
+    if best is None or best[0]<128:
+        alternative=inset(packed,parts,maps,target,width,samples)
+        if alternative[0]>(0 if best is None else best[0]):best=alternative
     if best is None:return 0,None,{}
     best[2]['attempts']=history
     return best

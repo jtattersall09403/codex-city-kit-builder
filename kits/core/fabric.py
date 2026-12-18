@@ -41,6 +41,28 @@ class Fabric:
   p=np.asarray(p,dtype=float)
   if len(p)<3:return
   self.faces[m].append((p@self.R.T+self.org,p if uv is None else np.column_stack((uv,np.zeros(len(p)))),shift))
+ def sheet(self,m,p,shift=(0,0),uv=None,*,register=True):
+  """Zero-thickness sheet on both sides of one triangle fan.
+
+  Use face() chart units and a perimeter visible from vertex zero.
+  Use bound stock for a real hem. Omit the reverse for materials with
+  shader-side double-sided rendering. Use register=False for independent
+  front and rear projection on wall closures.
+  """
+  p=np.asarray(p,dtype=float)
+  if p.ndim!=2 or p.shape[1]!=3 or len(p)<3 or not np.isfinite(p).all():
+   raise ValueError('Expected a finite sheet perimeter with at least three corners')
+  if uv is not None:
+   uv=np.asarray(uv,dtype=float)
+   if uv.shape!=(len(p),2) or not np.isfinite(uv).all():
+    raise ValueError('Expected one finite UV pair per sheet corner')
+  order=[0,*range(len(p)-1,0,-1)]
+  self.face(m,p,shift,uv)
+  self.face(m,p[order],shift,None if uv is None else uv[order])
+  if not register:return
+  # Project both sides in the front fan frame. Only the normal flips.
+  if not hasattr(self,'_sheet_backs'):self._sheet_backs=set()
+  self._sheet_backs.add(id(self.faces[m][-1][0]))
  def box(self,m,x,y,z,w,d,h,b=0,hit=False,*,drip=False,exposed=False,max_recess=None,lining=None,as_course=True):
   if exposed=='crosscut' and m not in WOOD:raise ValueError('A timber crosscut needs solid wood')
   if exposed=='both' and m not in ('ashlar','splash'):
@@ -174,8 +196,7 @@ class Fabric:
     end=self.org+self.R@[0,y,lo if a==0 else hi]
     vars(self).setdefault('_bed_ends',[]).append((m,end,self.R.copy(),w))
    q=[(-w,y,lo),(w,y,lo),(w,y,hi),(-w,y,hi)]
-   self.face(m,q)
-   self.face(m,q[::-1])
+   self.sheet(m,q,register=False)
  def slab(self,m,outline,y,d):
   # outline CCW in X,Z
   self.loft(m,[[(x,y+d/2,z) for x,z in outline],[(x,y-d/2,z) for x,z in outline]])
@@ -218,6 +239,9 @@ class Fabric:
     p,q,N,L,sh=p[keep],q[keep],N[keep],L[keep],sh[keep]
     N/=L[:,None]
     l=np.cross(q[:,1]-q[:,0],q[:,2]-q[:,0]);l/=np.linalg.norm(l,axis=1)[:,None]
+    if hasattr(self,'_sheet_backs'):
+     backs=np.fromiter((id(row[0]) in self._sheet_backs for row in rows),bool,count=len(rows))
+     if backs.any():l[np.repeat(backs,size-2)[keep]]*=-1
     a=np.zeros_like(l);a[:,2]=1
     a[abs(l[:,2])>.94]=[0,1,0]
     U=np.cross(a,l);U/=np.linalg.norm(U,axis=1)[:,None]

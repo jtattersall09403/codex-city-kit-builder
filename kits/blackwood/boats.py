@@ -80,11 +80,20 @@ def deck_planks(f,rail,count=18):
   up=axes[:,2]
   shift=(pieces[:,:,:3]-before[use])@up
   pieces[:,:,:3]=before[use]+up*(.002*np.tanh(shift/.002))[:,:,None]
+  pieces[:,:,:3]+=axes[:,1]*sprung(x[use],y[use])[:,:,None]
   a,b,c=pieces[:,:,:3].transpose(1,0,2)
   N=np.cross(b-a,c-a)
   pieces[:,:,3:6]=(N/np.linalg.norm(N,axis=1)[:,None])[:,None,:]
   from tooling import smooth
   smooth(pieces.reshape(-1,8),34)
+  # Ease the weathered shoulder towards the laid plane. Keep the
+  # caulking groove sharp. Follow the same cut on both welded cheeks.
+  normal=pieces[:,:,3:6]
+  side=np.clip((abs(normal@axes[:,1])-.5)/.25,0,1)
+  high=np.clip(1+(z[use]-np.interp(x[use],X,Z))/.006,0,1)
+  roll=side*high*(.29+.18*np.tanh(shift/.001))
+  eased=normal+roll[:,:,None]*up
+  normal[:]=eased/np.linalg.norm(eased,axis=2,keepdims=True)
   mesh[use]=pieces
  vars(f).setdefault('normal_guides',[]).append(dress)
  # Keep all stations at the outermost planks. Allow longer inner spans
@@ -100,6 +109,21 @@ def deck_planks(f,rail,count=18):
    j+=1
   stops.append(j)
  w=2*max(Y)/count
+ # Both edges of a seam spring together on the existing beam stations.
+ # Taper before the nearest sheer cut on either side of each station.
+ knots=X[stops]
+ clear=np.zeros(len(knots))
+ for j in range(1,len(knots)-1):
+  clear[j]=min(Y[stops[j-1]:stops[j+1]+1])
+ def sprung(x,y):
+  j=np.clip(np.searchsorted(knots,x),1,len(knots)-1)
+  k=y/w
+  def bend(h):
+   taper=np.clip((clear[h]-abs(y))/w,0,1)
+   return taper*(.55*np.sin(2.17*k+1.208*h)+.45*np.sin(4.41*k-.74*h))
+  u=(x-knots[j-1])/(knots[j]-knots[j-1])
+  inside=(x>X[0]+.0001)&(x<X[-1]-.0001)
+  return inside*min(.010,.042*w)*((1-u)*bend(j-1)+u*bend(j))
  for i in range(count):
   lo=(i-count*.5)*w
   hi=(i+1-count*.5)*w
@@ -217,7 +241,7 @@ def hull(f,L=17.6,B=4.8,draft=.95,deck=1.39):
   y=min(breadth(a),breadth(b))*B
   x=(a+b)*L/4
   f.hit(x,0,(deck-draft)*.5+rake((a+b)/2),L/n+.006,y,deck+draft-.024)
-  f.face('oak',[(p[0],p[1],p[2]-.028) for p in [pt(a,-1,deck),pt(b,-1,deck),pt(b,1,deck),pt(a,1,deck)]])
+  f.sheet('oak',[(p[0],p[1],p[2]-.028) for p in [pt(a,-1,deck),pt(b,-1,deck),pt(b,1,deck),pt(a,1,deck)]])
  deck_planks(f,[pt(t,1,deck) for t in steps])
  for t in [-1,1]:
   for z,w in zip(np.linspace(-draft,deck,11),np.linspace(-draft,deck,11)[1:]):

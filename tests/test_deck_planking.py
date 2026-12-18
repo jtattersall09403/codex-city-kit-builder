@@ -4,6 +4,7 @@ from collections import Counter
 import sys
 import unittest
 import numpy as np
+import shapely as sh
 
 for rel in ('review','kits/core','kits/blackwood','kits/materials','cities/gideon','targets/skyrim-argonia','targets/skyrim-se'):
     sys.path.append(str(Path(__file__).resolve().parents[1]/rel))
@@ -25,6 +26,11 @@ class Planking(unittest.TestCase):
                         # Tangent is across the run. Grain follows developed length.
                         for p,uv,_ in f.faces['drift']:
                             np.testing.assert_allclose(uv[:,0],-p[:,1])
+                        # Match packed corners to their undeformed positions after
+                        # adaptive subdivision and before the surface guides run.
+                        original=[]
+                        if not lod:
+                            f.normal_guides.append(lambda _,p,v: original.append(p.copy()))
                         mesh=f.pack({'drift':[1.93]})['drift']
                         self.assertGreater(pack_uv(mesh[:,6:].reshape(-1,3,2).copy(),key),0.)
                         p=mesh[:,:3].reshape(-1,3,3)
@@ -34,6 +40,36 @@ class Planking(unittest.TestCase):
                         self.assertGreater(projected.min(),0.)
                         if lod:continue
                         x,y,z=rail.T
+                        # Only the shoulder of a long bevel is eased. Check its
+                        # stored normals against the physical face at that edge.
+                        N=np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0])
+                        N/=np.linalg.norm(N,axis=1)[:,None]
+                        shading=mesh[:,3:6].reshape(-1,3,3)
+                        np.testing.assert_allclose(np.linalg.norm(shading,axis=2),1.,atol=1e-5)
+                        cosine=np.sum(shading*N[:,None],axis=2)
+                        self.assertGreater(cosine.min(),.4)
+                        if profile=='game':
+                            long=(np.ptp(p[:,:,0],axis=1)>1.2)&(abs(N[:,1])>.56)
+                            self.assertTrue(long.any())
+                            self.assertGreater(np.mean(np.ptp(cosine[long],axis=1)),.006)
+                        base,=original
+                        self.assertEqual(p.shape,base.shape)
+                        np.testing.assert_array_equal(p[:,:,0],base[:,:,0])
+                        drift=p[:,:,1]-base[:,:,1]
+                        self.assertGreater(np.max(abs(drift)),.004)
+                        self.assertLessEqual(np.max(abs(drift)),.010001)
+                        # No lateral movement at either cut end or curved sheer.
+                        u,v=base[:,:,0],base[:,:,1]
+                        sheer=(abs(u)>length/2-.0001)|(abs(np.interp(u,x,y)-abs(v))<1e-5)
+                        self.assertTrue(sheer.any())
+                        self.assertEqual(abs(drift[sheer]).max(),0.)
+                        # Area alone cannot distinguish overlap from a matching gap.
+                        # Check the actual union against the complete rail polygon.
+                        target=sh.Polygon(np.column_stack((np.r_[x,x[::-1]],np.r_[y,-y[::-1]])))
+                        facesXY=sh.polygons(p[:,:,:2].astype(float))
+                        footprint=sh.union_all(facesXY)
+                        self.assertLess(float(sh.area(facesXY).sum())-footprint.area,1e-7)
+                        self.assertLess(footprint.symmetric_difference(target).area,1e-5)
                         area=(np.diff(x)*(y[1:]+y[:-1])).sum()
                         self.assertAlmostEqual(area,.5*projected.sum(),delta=.0001)
                         pts,t=np.unique(p.reshape(-1,3),axis=0,return_inverse=True)

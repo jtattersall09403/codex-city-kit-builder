@@ -82,6 +82,9 @@ class Rails(Fabric):
             self.panels[key]=(kind,key,w,h,fn.__module__+'.'+fn.__name__,motif,material,
                               (self.org+self.R@witness).tolist())
 
+    # A sheet has the same rail witness as its first fan. Collect only
+    # that face and retain the original constructor as the calling frame.
+    sheet=face
 
 def embedded(shell,operator):
     import tribunal,reedrooms,sanctuary,undercroft

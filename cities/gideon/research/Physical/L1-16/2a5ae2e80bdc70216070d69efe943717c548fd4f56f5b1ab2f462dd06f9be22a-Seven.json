@@ -1,0 +1,448 @@
+{
+ "image": "a3d05f2b8d0b9a7eff2c7fa574ac537deeeab86b4837ca9139ed05de73681673",
+ "frames": [
+  {
+   "index": 1609,
+   "piece": "GaolPrisongallery",
+   "family": "0632c59f09635c2e0d4a200b",
+   "geometry": "55d2a54496a40f22029acb83156109fb7a8996b751b2df6bc858e60353c9f5ff",
+   "owners": "c14f5412daa0f9483b324decfc56e58f83aa6eb27c1dae6f107e30bd59cb5069",
+   "camera": [
+    [
+     -0.94,
+     -0.172,
+     1.683
+    ],
+    [
+     -2.487,
+     -1.732,
+     1.705
+    ],
+    29
+   ],
+   "section": [
+    2,
+    1.535,
+    [
+     -2.472,
+     -1.725
+    ],
+    0.527
+   ],
+   "projected": 216,
+   "projectedBehindOther": 216,
+   "firstFront": 0,
+   "firstOpaqueOther": 216,
+   "blockers": [
+    {
+     "family": "dbc2b2655f042cabdddb51bd",
+     "pixels": 207,
+     "op": "timber",
+     "material": [
+      [
+       "oak",
+       207
+      ]
+     ]
+    },
+    {
+     "family": "1a5f855e18294ab83e27d99e",
+     "pixels": 9,
+     "op": "timber",
+     "material": [
+      [
+       "oak",
+       9
+      ]
+     ]
+    }
+   ],
+   "overlaps": []
+  },
+  {
+   "index": 1609,
+   "piece": "GaolPrisongallery",
+   "family": "1a5acbd2d8709201ae8fa4ea",
+   "geometry": "55d2a54496a40f22029acb83156109fb7a8996b751b2df6bc858e60353c9f5ff",
+   "owners": "c14f5412daa0f9483b324decfc56e58f83aa6eb27c1dae6f107e30bd59cb5069",
+   "camera": [
+    [
+     0.25,
+     -1.005,
+     1.713
+    ],
+    [
+     -2.43,
+     -1.685,
+     1.77
+    ],
+    32
+   ],
+   "section": [
+    2,
+    2.268,
+    [
+     -2.472,
+     -1.679
+    ],
+    0.527
+   ],
+   "projected": 201,
+   "projectedBehindOther": 201,
+   "firstFront": 0,
+   "firstOpaqueOther": 201,
+   "blockers": [
+    {
+     "family": "dbc2b2655f042cabdddb51bd",
+     "pixels": 181,
+     "op": "timber",
+     "material": [
+      [
+       "oak",
+       181
+      ]
+     ]
+    },
+    {
+     "family": "1a5f855e18294ab83e27d99e",
+     "pixels": 20,
+     "op": "timber",
+     "material": [
+      [
+       "oak",
+       20
+      ]
+     ]
+    }
+   ],
+   "overlaps": []
+  },
+  {
+   "index": 1730,
+   "piece": "TribunalArc",
+   "family": "513da7a77e8ef5f3deb10db5",
+   "geometry": "175dd1127c90ddc91f9e1e768dd0b80ea8f762ba2707aec15afda6703d3661cd",
+   "owners": "4cc9185026597a81a5237ec432eeaf5b3fa69f6f5a8a1f877023acad679ba03a",
+   "camera": [
+    [
+     0.42,
+     -1.85,
+     2.56
+    ],
+    [
+     0.077,
+     0.0,
+     2.991
+    ],
+    47
+   ],
+   "section": [
+    1,
+    -0.081,
+    [
+     0.127,
+     3.084
+    ],
+    0.735
+   ],
+   "projected": 2335,
+   "projectedBehindOther": 2335,
+   "firstFront": 0,
+   "firstOpaqueOther": 2335,
+   "blockers": [
+    {
+     "family": "15596983413c37f03ce91ecd",
+     "pixels": 1266,
+     "op": "arch",
+     "material": [
+      [
+       "patina",
+       1266
+      ]
+     ]
+    },
+    {
+     "family": "3bb89d7f0e370fc65fa874ba",
+     "pixels": 1069,
+     "op": "stone course",
+     "material": [
+      [
+       "ivory",
+       1069
+      ]
+     ]
+    }
+   ],
+   "overlaps": []
+  },
+  {
+   "index": 1730,
+   "piece": "TribunalArc",
+   "family": "99ecadcc5044fc32eff59455",
+   "geometry": "175dd1127c90ddc91f9e1e768dd0b80ea8f762ba2707aec15afda6703d3661cd",
+   "owners": "4cc9185026597a81a5237ec432eeaf5b3fa69f6f5a8a1f877023acad679ba03a",
+   "camera": [
+    [
+     -0.42,
+     -1.85,
+     2.56
+    ],
+    [
+     -0.077,
+     0.0,
+     2.991
+    ],
+    47
+   ],
+   "section": [
+    1,
+    -0.081,
+    [
+     -0.127,
+     3.084
+    ],
+    0.735
+   ],
+   "projected": 2332,
+   "projectedBehindOther": 2332,
+   "firstFront": 0,
+   "firstOpaqueOther": 2332,
+   "blockers": [
+    {
+     "family": "15596983413c37f03ce91ecd",
+     "pixels": 1272,
+     "op": "arch",
+     "material": [
+      [
+       "patina",
+       1272
+      ]
+     ]
+    },
+    {
+     "family": "3bb89d7f0e370fc65fa874ba",
+     "pixels": 1060,
+     "op": "stone course",
+     "material": [
+      [
+       "ivory",
+       1060
+      ]
+     ]
+    }
+   ],
+   "overlaps": []
+  },
+  {
+   "index": 1747,
+   "piece": "Vesting",
+   "family": "18fd30ae1d92b8afb032555d",
+   "geometry": "30d7d6ec72735702376991612a5163f447aa0c0b334fd1bb6a2ef5c7ca075d2a",
+   "owners": "ffb5386b10b4a0d093463bbc170a5fa1ff9080a3ee1d45ab0e8c8a9fa126a259",
+   "camera": [
+    [
+     -0.71,
+     -0.168,
+     0.46
+    ],
+    [
+     -0.978,
+     0.734,
+     0.791
+    ],
+    52
+   ],
+   "section": [
+    0,
+    -0.981,
+    [
+     0.735,
+     0.743
+    ],
+    0.429
+   ],
+   "projected": 1928,
+   "projectedBehindOther": 1928,
+   "firstFront": 0,
+   "firstOpaqueOther": 1928,
+   "blockers": [
+    {
+     "family": "c374a00c4489b9fa5473484c",
+     "pixels": 1917,
+     "op": "round bar",
+     "material": [
+      [
+       "cedar",
+       1744
+      ],
+      [
+       "endgrain",
+       173
+      ]
+     ]
+    },
+    {
+     "family": "58da8d97ce2f52fa66affa3e",
+     "pixels": 11,
+     "op": "round bar",
+     "material": [
+      [
+       "bronze",
+       11
+      ]
+     ]
+    }
+   ],
+   "overlaps": []
+  },
+  {
+   "index": 423,
+   "piece": "Knee",
+   "family": "97397cb6e92b7a1af5e26a73",
+   "geometry": "f2e4813e680fa87147b2c19d92519c776fc06ef6aa712267e7ca3a923326b263",
+   "owners": "fa5dc44cd685988e9a289c3ea9cfb91121693113939794763c1bfe332a174da8",
+   "camera": [
+    [
+     1.32,
+     -1.75,
+     -0.81
+    ],
+    [
+     0.0,
+     -1.33,
+     -0.217
+    ],
+    49
+   ],
+   "section": [
+    0,
+    0.033,
+    [
+     -1.358,
+     -0.163
+    ],
+    0.732
+   ],
+   "projected": 5749,
+   "projectedBehindOther": 5749,
+   "firstFront": 0,
+   "firstOpaqueOther": 5749,
+   "blockers": [
+    {
+     "family": "1dd43ccd212e07f13de61e71",
+     "pixels": 3412,
+     "op": "stone course",
+     "material": [
+      [
+       "patina",
+       3412
+      ]
+     ]
+    },
+    {
+     "family": "97a2871ae78e29ab7e5cadca",
+     "pixels": 2337,
+     "op": "beam",
+     "material": [
+      [
+       "freestone",
+       2337
+      ]
+     ]
+    }
+   ],
+   "overlaps": []
+  },
+  {
+   "index": 618,
+   "piece": "Loggia",
+   "family": "0b253417469593a6d7e87158",
+   "geometry": "18e50c67d4a7fdba8d6cc4567c07bb7ff0574df2c9ccc7ff41e9e1eaf7f1cf75",
+   "owners": "a82b2273b41ba6a059e60e56461002a5014d3985723f0a31c85027a1135a81d2",
+   "camera": [
+    [
+     0.59,
+     -2.21,
+     2.43
+    ],
+    [
+     0.173,
+     0.0,
+     2.973
+    ],
+    46
+   ],
+   "section": [
+    2,
+    3.075,
+    [
+     0.082,
+     0
+    ],
+    0.856
+   ],
+   "projected": 2821,
+   "projectedBehindOther": 2821,
+   "firstFront": 0,
+   "firstOpaqueOther": 2821,
+   "blockers": [
+    {
+     "family": "da678da67f469f96e7742971",
+     "pixels": 2061,
+     "op": "box",
+     "material": [
+      [
+       "brick",
+       2061
+      ]
+     ]
+    },
+    {
+     "family": "81841e36282fca05c478e8cf",
+     "pixels": 324,
+     "op": "box",
+     "material": [
+      [
+       "patina",
+       324
+      ]
+     ]
+    },
+    {
+     "family": "766d42bbab9f4bc1daa205e5",
+     "pixels": 234,
+     "op": "slab",
+     "material": [
+      [
+       "brick",
+       234
+      ]
+     ]
+    },
+    {
+     "family": "3965f2c651be5fd2c850a23a",
+     "pixels": 165,
+     "op": "arch",
+     "material": [
+      [
+       "freestone",
+       165
+      ]
+     ]
+    },
+    {
+     "family": "d2c583fc0680c2b28d1e5772",
+     "pixels": 37,
+     "op": "slab",
+     "material": [
+      [
+       "brick",
+       37
+      ]
+     ]
+    }
+   ],
+   "overlaps": []
+  }
+ ]
+}

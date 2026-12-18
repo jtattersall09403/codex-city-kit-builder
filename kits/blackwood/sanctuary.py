@@ -49,7 +49,7 @@ def standard(f,w,h,notch):
  for j in range(n):
   a,b=j/n,(j+1)/n
   q=[pt(a,1),pt(b,1),pt(b,0),pt(a,0)]
-  f.face('madder',q);f.face('madder',q[::-1])
+  f.sheet('madder',q)
   for t in (.022,.965):f.beam('bronze',pt(a,t),pt(b,t),.021)
  for s in (.028,.972):f.beam('bronze',pt(s,.027),pt(s,.983),.014)
  flower(f,0,-.084,-.696*h,w*.834,h*.544)

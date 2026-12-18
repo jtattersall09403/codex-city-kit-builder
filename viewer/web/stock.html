@@ -10,12 +10,25 @@
 #coverage div{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:12px}
 #coverage strong{display:block;font-size:23px;color:#edca89;font-variant-numeric:tabular-nums}
 .sample{padding:.25rem 0;font-size:13px;color:#bdd1c6;font-variant-numeric:tabular-nums}
+#misses{margin:1.7rem 0;border-block:1px solid var(--rule);padding:1rem 0}#misses summary{cursor:pointer;color:var(--accent);font-size:1.1rem}#cases{overflow:auto;max-height:57vh;margin:.8rem 0}#misses p{max-width:86ch}#misses table{width:100%;border-spacing:0;text-align:left;font-size:14px}#misses th{position:sticky;top:0;padding:.6rem;background:#263633;font-weight:500}#cases td{padding:.8rem .6rem;border-bottom:1px solid var(--rule);max-width:32rem;vertical-align:top;overflow-wrap:anywhere}#cases td:first-child{min-width:9rem}#cases td:last-child{min-width:14rem}#cases small{display:block;color:#a4afa9}#cases [data-state=open]{color:#f7b695}#choices{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#choices>*{max-width:100%}#cases code{font-size:.74rem;white-space:normal}#cases summary{font-size:.85rem;margin-top:.35rem}
 </style></head><body>
 <header><a href="work.html?item=L1-16">‹ Physical review</a><span>Gideon &nbsp; / &nbsp; construction studies</span><a href="materials.html">Material register ↗</a></header>
 <h1>Grey form &amp; surface finish</h1>
 <p id="context">Loading paired views…</p>
 <p>Each pair shows isolated game geometry at one camera. The left half shows grey relief and the right half uses native surface maps. The camera can be inside a joint. Open the image to inspect the full capture.</p>
 <section id="coverage" hidden></section>
+<details id="misses" hidden>
+ <summary id="noteTitle">Follow-up observations</summary>
+ <p>These groups had no front sample in the original sweep. A local camera may be inside a support. Directional cover applies only along the tested lines. Enclosed groups have separate physical measurements. Each result belongs to this frozen scan. Final review includes the installed surroundings.</p>
+ <div id="choices">
+  <select id="caseState" aria-label="Observation"><option value="">Every observation</option></select>
+  <input id="caseQuery" type="search" placeholder="Piece, method or family" aria-label="Search observations">
+  <select id="caseOrder" aria-label="Sort observations"><option value="issue">Open first</option><option value="copies">Most placements</option><option value="cost">Most placed triangles</option><option value="name">Piece name</option></select>
+  <span id="shown" aria-live="polite"></span>
+ </div>
+ <div id="cases" tabindex="0"><table><thead><tr><th>Piece</th><th>Finding</th><th>Copies</th><th>Faces</th><th>Inspection</th></tr></thead><tbody id="findings"></tbody></table></div>
+ <a href="stock/followup.json" download>Observation data ↓</a>
+</details>
 <aside><input id="q" type="search" placeholder="Find a piece, method or material" aria-label="Search"><select id="zone" aria-label="Setting"><option value="">Both settings</option><option value="exterior">Exterior</option><option value="room">Interior</option></select>
 <select id="mode" aria-label="Focus"><option value="">All views</option><option value="low">Low coverage</option><option value="mask">Leaf cards</option><option value="reverse">Reverse faces</option><option value="far">Distant</option></select>
 <select id="order" aria-label="Order"><option value="name">By method</option><option value="count">Most placements</option><option value="gaps">Most variants unseen</option><option value="pixels">Fewest target pixels</option></select><span id="tally" aria-live="polite"></span></aside>
@@ -39,6 +52,43 @@ function coverage(c){
  panel.hidden=false
 }
 function item(type,txt,cls){const elem=document.createElement(type);elem.textContent=txt;if(cls)elem.className=cls;return elem}
+async function observations(d){
+ if(!d.triageSHA256)return
+ const response=await fetch('stock/followup.json',{cache:'no-cache'})
+ if(!response.ok)return
+ const book=await response.json()
+ if(book.triageSHA256!==d.triageSHA256 || book.rows.length!==d.coverage.totals.noFront)return
+ const status=el('caseState'),search=el('caseQuery'),order=el('caseOrder')
+ const list=el('findings'),rank=Object.keys(book.labels)
+ for(const k of rank)if(book.counts[k])status.add(new Option(book.labels[k]+' · '+num(book.counts[k]),k))
+ el('noteTitle').textContent='Follow-up on '+num(book.rows.length)+' missed groups · '+num(book.counts.open||0)+' still open'
+ function update(){
+  const q=search.value.toLowerCase().trim()
+  const wanted=book.rows.filter(r=>(!status.value||status.value===r.status)&&[r.piece,r.method,r.family,r.finding].join(' ').toLowerCase().includes(q))
+  wanted.sort((a,b)=>(order.value==='cost'?b.copies*b.faces-a.copies*a.faces:order.value==='copies'?b.copies-a.copies:order.value==='issue'?rank.indexOf(a.status)-rank.indexOf(b.status):0)||a.piece.localeCompare(b.piece))
+  const frag=document.createDocumentFragment()
+  for(const r of wanted){
+   const tr=item('tr',''),name=item('td',r.piece),desc=item('td',r.finding),details=item('details','')
+   tr.dataset.state=r.status
+   name.append(item('small',r.method+' · '+(r.lod?'far':'near')+' · '+r.zone))
+   details.append(item('summary','Evidence and coordinates'))
+   const c=r.camera,vector=v=>v.map(t=>t.toFixed(4)).join(', ')
+   if(c)details.append(item('small','Local eye (m) '+vector(c.eye)),item('small','Aim (m) '+vector(c.aim)))
+   details.append(item('code','#'+r.index+' / '+r.family+' · '+(r.evidence||'Awaiting evidence')))
+   desc.append(details)
+   tr.append(name,item('td',book.labels[r.status]),item('td',num(r.copies)),item('td',num(r.faces)),desc)
+   frag.append(tr)
+  }
+  list.replaceChildren(frag)
+  el('shown').textContent=num(wanted.length)+' of '+num(book.rows.length)
+  el('cases').scrollTop=0
+ }
+ for(const control of [status,search,order])control.addEventListener('input',update)
+ const panel=el('misses')
+ panel.hidden=false
+ panel.addEventListener('toggle',()=>{if(panel.open)update()})
+ if(location.hash==='#misses'){panel.open=true;panel.scrollIntoView()}
+}
 function render(){
  const q=el('q').value.toLowerCase().trim(),m=el('mode').value,z=el('zone').value,o=el('order').value
  const selected=data.filter(x=>(!z||z===x.zone)&&[x.key,x.op,x.family,...x.maps].join(' ').toLowerCase().includes(q)&&(!m||({low:x.pixels<128,mask:x.alpha,reverse:x.reverse>0,far:x.lod})[m]))
@@ -54,7 +104,7 @@ function render(){
   const c=audit?.method[x.op]
   if(c)card.append(item('div',num(c.front)+' of '+num(c.groups)+' variants sampled across this method  ·  '+num(c.noFront)+' unseen','sample'))
   const d=item('details','')
-  d.append(item('summary','Camera and coverage'),item('p',x.lens+' mm lens   ·   '+x.distance+' m from target   ·   '+x.reverse+' opaque reverse pixels   ·   '+x.maskBack+' leaf backs'),item('code','Family '+x.family+'   /   Geometry '+x.geometry))
+  d.append(item('summary',x.sectionCamera?'Section camera inside assembly':'Camera and coverage'),item('p',x.lens+' mm lens   ·   '+x.distance+' m from target   ·   '+x.reverse+' opaque reverse pixels   ·   '+x.maskBack+' leaf backs'),item('code','Family '+x.family+'   /   Geometry '+x.geometry))
   card.append(d);rows.append(card)
  }
 }
@@ -63,6 +113,7 @@ fetch('stock/index.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
  data=d.records
  audit=d.coverage
  coverage(audit)
+ observations(d).catch(()=>{el("misses").hidden=true})
  el('context').textContent='Frozen trial '+d.snapshot.slice(0,9)+' covers '+d.methods+' construction methods in this sample. The views are for inspection. They do not establish approval, installed visibility or Skyrim performance.'
  render()
 }).catch(()=>el('context').textContent='This build has no published gallery. See the physical review for the current evidence.')

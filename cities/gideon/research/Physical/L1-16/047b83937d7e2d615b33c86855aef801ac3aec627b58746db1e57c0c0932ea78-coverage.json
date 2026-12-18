@@ -1,0 +1,458 @@
+{
+ "source": "7c69796b3456105a50cfce713d27415b94a75b29a143df87b5c717358e228206",
+ "alpha": "868d411b30280be75b0fe577ff3748d9d3c5f87d3ec51d7a0f4f5a943fb44244",
+ "targets": "775c561ccba35647933684f1b7bbe09386886ecff38d650eec6fbeb5becb738e",
+ "matched": 15,
+ "outcome": {
+  "visible": [
+   1593,
+   1594
+  ],
+  "lostBorder": [
+   1710,
+   1712,
+   1714
+  ],
+  "rearFromApproach": [],
+  "otherScreened": 10
+ },
+ "totals": {
+  "localFront": 30100,
+  "localRear": 836,
+  "authoredEyes": 137,
+  "extraEyes": 9683,
+  "rays": 1057231,
+  "frontEyes": 120,
+  "front": 152,
+  "rear": 0,
+  "resolvedOpens": 0
+ },
+ "method": "Exact scan158 geometry, metadata and ordered ownership. Repeated 97 by 73 local views and cast 384 directions per camera. Used seven points on every target triangle from room views, checks and arrivals, valid floor probes at 1.60 m eye height and exterior authored walk and synthetic frontage samples. Floor probes require clear direct line to an authored eye, support and approximate radial clearance. Counts repeat per LOD. Cameras outside the tested module are excluded in compound rooms. Single rooms include the matching door. Exterior envelope probes omit adjacent objects and are conservative. This finite test does not certify navigation, burial or full installations.",
+ "auxiliary": {
+  "entry": "Across the 1.632 by 0.200 m lintel crop at 2 mm pitch each Outshut room and LOD had zero madder in 81,600 tests, also with rear culling. The entry view from arrival had only cord reverse pixels in near models and no reverse hits at distance.",
+  "entryNearCordBackOf120000": [
+   156,
+   242,
+   213
+  ],
+  "stair": "A secondary 128 reverse pixels behind the far stair are the two deliberately opposed surfaces of sanctuary.standard (sanctuary.py:52). The target itself has only forward hits."
+ },
+ "groups": [
+  {
+   "role": "Tower facing",
+   "site": "kit.py:101",
+   "note": "Behind courses and carved tablet. Local eyes start in the tower body.",
+   "status": "covered",
+   "variants": [
+    {
+     "index": 35,
+     "piece": "Bastion",
+     "lod": 0,
+     "family": "92b133e44580a32eb6c11a4d",
+     "scope": [
+      "Curtain",
+      "Quay",
+      "Water"
+     ],
+     "copies": 6,
+     "localFront": 179,
+     "localRear": 88,
+     "eyeToNearestReverseMM": 135.2934,
+     "localRearDirectionsOf384": 223,
+     "resolvedOpens": 0,
+     "authoredEyes": 10,
+     "extraEyes": 1728,
+     "rays": 194656,
+     "frontEyes": 0,
+     "front": 0,
+     "rear": 0
+    },
+    {
+     "index": 37,
+     "piece": "Belvedere",
+     "lod": 0,
+     "family": "0d7080e9635071280d1318c4",
+     "scope": [
+      "Curtain",
+      "East",
+      "North",
+      "South"
+     ],
+     "copies": 14,
+     "localFront": 172,
+     "localRear": 427,
+     "eyeToNearestReverseMM": 78.0544,
+     "localRearDirectionsOf384": 251,
+     "resolvedOpens": 0,
+     "authoredEyes": 0,
+     "extraEyes": 1728,
+     "rays": 193536,
+     "frontEyes": 0,
+     "front": 0,
+     "rear": 0
+    }
+   ]
+  },
+  {
+   "role": "Flashings",
+   "site": "backing.py:36,155-156",
+   "note": "Bronze flash pin under iron dog. Gutter rod within sarking. No front under the surveyed shelters.",
+   "status": "covered",
+   "variants": [
+    {
+     "index": 601,
+     "piece": "LeanTo7e99a7b6e98e",
+     "lod": 0,
+     "family": "16593b0372ede50974e233f8",
+     "scope": [
+      "Tenement 40"
+     ],
+     "copies": 1,
+     "localFront": 128,
+     "localRear": 0,
+     "eyeToNearestReverseMM": 3.8289,
+     "localRearDirectionsOf384": 359,
+     "resolvedOpens": 0,
+     "authoredEyes": 0,
+     "extraEyes": 125,
+     "rays": 109375,
+     "frontEyes": 0,
+     "front": 0,
+     "rear": 0
+    },
+    {
+     "index": 611,
+     "piece": "LeanToeb39938f10a2",
+     "lod": 0,
+     "family": "d655d2953f528930813d0034",
+     "scope": [
+      "Bathhouse"
+     ],
+     "copies": 1,
+     "localFront": 319,
+     "localRear": 0,
+     "eyeToNearestReverseMM": 10.1594,
+     "localRearDirectionsOf384": 197,
+     "resolvedOpens": 0,
+     "authoredEyes": 0,
+     "extraEyes": 427,
+     "rays": 29890,
+     "frontEyes": 0,
+     "front": 0,
+     "rear": 0
+    }
+   ]
+  },
+  {
+   "role": "Stair divider",
+   "site": "shopfloor.py:100-102",
+   "note": "Intentional oak backing glimpsed through 4 mm cedar joints on the shrine stair. Keep the backing.",
+   "status": "visible front",
+   "variants": [
+    {
+     "index": 1593,
+     "piece": "Dibellaseum",
+     "lod": 0,
+     "family": "115ffd3cc1ad258a998473cd",
+     "scope": "Dibellaseum",
+     "copies": 1,
+     "localFront": 4354,
+     "localRear": 0,
+     "eyeToNearestReverseMM": 4.7518,
+     "localRearDirectionsOf384": 297,
+     "resolvedOpens": 0,
+     "authoredEyes": 28,
+     "extraEyes": 1816,
+     "rays": 129080,
+     "frontEyes": 106,
+     "front": 137,
+     "rear": 0,
+     "witness": {
+      "points": 1816,
+      "rays": 127120,
+      "reached": 106,
+      "front": 137,
+      "rear": 0,
+      "bestName": "floor207",
+      "eye": [
+       6.663578510284424,
+       -2.946692943572998,
+       1.6015003776550294
+      ],
+      "aim": [
+       5.222492909431458,
+       1.6203725934028625,
+       1.8492655341746287
+      ],
+      "frame": [
+       71,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "index": 1594,
+     "piece": "Dibellaseum",
+     "lod": 1,
+     "family": "a58d485d15a56289255dd1c2",
+     "scope": "Dibellaseum",
+     "copies": 1,
+     "localFront": 4280,
+     "localRear": 0,
+     "eyeToNearestReverseMM": 1.2343,
+     "localRearDirectionsOf384": 292,
+     "resolvedOpens": 0,
+     "authoredEyes": 28,
+     "extraEyes": 1828,
+     "rays": 155904,
+     "frontEyes": 14,
+     "front": 15,
+     "rear": 0,
+     "witness": {
+      "points": 1828,
+      "rays": 153552,
+      "reached": 14,
+      "front": 15,
+      "rear": 0,
+      "bestName": "floor100",
+      "eye": [
+       5.2488322257995605,
+       -3.512298583984375,
+       1.601458296775818
+      ],
+      "aim": [
+       4.193205606937409,
+       1.620450735092163,
+       1.512617728242185
+      ],
+      "frame": [
+       63,
+       0,
+       128
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "role": "Slipped render",
+   "site": "gaol.py:506",
+   "note": "Remnant chip within the basalt course, one of 96 retained after burial.",
+   "status": "covered",
+   "variants": [
+    {
+     "index": 1609,
+     "piece": "GaolPrisongallery",
+     "lod": 0,
+     "family": "4c0aa1353bd3ff1676f83b7c",
+     "scope": "Gaol",
+     "copies": 1,
+     "localFront": 97,
+     "localRear": 4,
+     "eyeToNearestReverseMM": 34.4131,
+     "localRearDirectionsOf384": 249,
+     "resolvedOpens": 0,
+     "authoredEyes": 1,
+     "extraEyes": 232,
+     "rays": 26096,
+     "frontEyes": 0,
+     "front": 0,
+     "rear": 0
+    }
+   ]
+  },
+  {
+   "role": "Entrance border",
+   "site": "reedrooms.py:49,134-141,162,197",
+   "note": "The cloth lies behind the header and a bent pole in both profiles sampled. Re-seat if decoration is intended.",
+   "status": "lost decoration",
+   "variants": [
+    {
+     "index": 1710,
+     "piece": "Outshut1",
+     "lod": 1,
+     "family": "c5cd64589a9c03a9976a1ad7",
+     "scope": "Outshut1",
+     "copies": 1,
+     "localFront": 898,
+     "localRear": 0,
+     "eyeToNearestReverseMM": 4.8981,
+     "localRearDirectionsOf384": 314,
+     "resolvedOpens": 0,
+     "authoredEyes": 10,
+     "extraEyes": 113,
+     "rays": 10332,
+     "frontEyes": 0,
+     "front": 0,
+     "rear": 0
+    },
+    {
+     "index": 1712,
+     "piece": "Outshut2",
+     "lod": 1,
+     "family": "c5cd64589a9c03a9976a1ad7",
+     "scope": "Outshut2",
+     "copies": 1,
+     "localFront": 5032,
+     "localRear": 0,
+     "eyeToNearestReverseMM": 2.6576,
+     "localRearDirectionsOf384": 218,
+     "resolvedOpens": 0,
+     "authoredEyes": 9,
+     "extraEyes": 95,
+     "rays": 8736,
+     "frontEyes": 0,
+     "front": 0,
+     "rear": 0
+    },
+    {
+     "index": 1714,
+     "piece": "Outshut3",
+     "lod": 1,
+     "family": "c5cd64589a9c03a9976a1ad7",
+     "scope": "Outshut3",
+     "copies": 1,
+     "localFront": 855,
+     "localRear": 0,
+     "eyeToNearestReverseMM": 0.6514,
+     "localRearDirectionsOf384": 306,
+     "resolvedOpens": 0,
+     "authoredEyes": 8,
+     "extraEyes": 61,
+     "rays": 5796,
+     "frontEyes": 0,
+     "front": 0,
+     "rear": 0
+    }
+   ]
+  },
+  {
+   "role": "Cabin lintel",
+   "site": "hold.py:180",
+   "note": "Facing hides the lintel. Backing at the head of the portal closes the shell.",
+   "status": "covered",
+   "variants": [
+    {
+     "index": 1720,
+     "piece": "RiverCabin",
+     "lod": 1,
+     "family": "bb6333551851f859a52fc422",
+     "scope": "RiverCabin",
+     "copies": 1,
+     "localFront": 3622,
+     "localRear": 0,
+     "eyeToNearestReverseMM": 13.2842,
+     "localRearDirectionsOf384": 291,
+     "resolvedOpens": 0,
+     "authoredEyes": 3,
+     "extraEyes": 48,
+     "rays": 4284,
+     "frontEyes": 0,
+     "front": 0,
+     "rear": 0
+    }
+   ]
+  },
+  {
+   "role": "Upper braces",
+   "site": "shopfloor.py:177,215",
+   "note": "Two retained oak brace fragments obscured by wall frame.",
+   "status": "covered",
+   "variants": [
+    {
+     "index": 1725,
+     "piece": "Shopfloor",
+     "lod": 0,
+     "family": "d09780967d96be0870374a3e",
+     "scope": "Shopfloor",
+     "copies": 1,
+     "localFront": 1450,
+     "localRear": 173,
+     "eyeToNearestReverseMM": 9.2961,
+     "localRearDirectionsOf384": 348,
+     "resolvedOpens": 0,
+     "authoredEyes": 7,
+     "extraEyes": 482,
+     "rays": 102690,
+     "frontEyes": 0,
+     "front": 0,
+     "rear": 0
+    }
+   ]
+  },
+  {
+   "role": "Brick flue",
+   "site": "smithy.py:81-82",
+   "note": "Brick cap inside hood. Rear pixels are confined to the local probe.",
+   "status": "covered",
+   "variants": [
+    {
+     "index": 1727,
+     "piece": "SmithyShop",
+     "lod": 0,
+     "family": "d3bc46dbd2c7188b93d0f685",
+     "scope": "SmithyShop",
+     "copies": 1,
+     "localFront": 2889,
+     "localRear": 144,
+     "eyeToNearestReverseMM": 20.2218,
+     "localRearDirectionsOf384": 224,
+     "resolvedOpens": 0,
+     "authoredEyes": 16,
+     "extraEyes": 386,
+     "rays": 45024,
+     "frontEyes": 0,
+     "front": 0,
+     "rear": 0
+    },
+    {
+     "index": 1728,
+     "piece": "SmithyShop",
+     "lod": 1,
+     "family": "8c2b624c5a18b7a8b0b1f4d4",
+     "scope": "SmithyShop",
+     "copies": 1,
+     "localFront": 5675,
+     "localRear": 0,
+     "eyeToNearestReverseMM": 38.3775,
+     "localRearDirectionsOf384": 185,
+     "resolvedOpens": 0,
+     "authoredEyes": 16,
+     "extraEyes": 387,
+     "rays": 33852,
+     "frontEyes": 0,
+     "front": 0,
+     "rear": 0
+    }
+   ]
+  },
+  {
+   "role": "Socket marks",
+   "site": "southcellar.py:132,154",
+   "note": "Former grille socket marker screened by returned jamb. Verify exposed jamb if this story detail matters.",
+   "status": "covered",
+   "variants": [
+    {
+     "index": 1757,
+     "piece": "WatchToll",
+     "lod": 0,
+     "family": "a491ccfac89f1a8a7f733600",
+     "scope": "WatchCellar",
+     "copies": 1,
+     "localFront": 150,
+     "localRear": 0,
+     "eyeToNearestReverseMM": 0.4108,
+     "localRearDirectionsOf384": 253,
+     "resolvedOpens": 0,
+     "authoredEyes": 1,
+     "extraEyes": 227,
+     "rays": 7980,
+     "frontEyes": 0,
+     "front": 0,
+     "rear": 0
+    }
+   ]
+  }
+ ]
+}

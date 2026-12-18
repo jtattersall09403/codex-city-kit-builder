@@ -13,7 +13,7 @@
       "title": "Trace exposed defects to shared constructors",
       "area": "All stock",
       "finding": "A warning may describe a buried bearing, a hard cut or a visible fault.",
-      "next": "Refresh changed families only. Verify actual contacts after game placement, especially mirrors, obliques and distant openings.",
+      "next": "Check all revised sheets against their host, including clips at tilted seams and paired banner positions.",
       "accept": "All placed details have traceable stock, measurements and a disposition for exposed warnings.",
       "requires": [],
       "tested": true,
@@ -26,7 +26,8 @@
         "The geometry audit now records each warning against its packed triangle and owner, then probes isolated front access and saves a repeatable camera for that precise defect. The first 1,082 matching variants reproduce the independent warning totals. Four Shade variants changed while the bearing was corrected.",
         "Every game job completed, 1,168 at two detail levels with 1,758 scaled variants and 86,485 surviving construction family and scale combinations. The independent access and ownership passes agree on every variant and warning count. The measured scope includes 3,740 exterior placements and 627 room placements per level. No unassigned triangles, collapsed triangles or missing records. The earlier independent source replay also completed 1,168 jobs with none unassigned.",
         "Both packed inventories completed 1,168 jobs and showed zero degenerate faces. At the five highest-impact reverse-only examples we located three inverted sign rings and two reversed pedestal recess variants.",
-        "86,402 scaled families in the frozen game scan, 85,586 with a positive sample. Orbit and close probes now agree on cutout implementation. Post-scan window contact strips across 677,040 near-game rays fell from 4,526 openings to zero without adding triangles."
+        "86,402 scaled families in the frozen game scan, 85,586 with a positive sample. Orbit and close probes now agree on cutout implementation. Post-scan window contact strips across 677,040 near-game rays fell from 4,526 openings to zero without adding triangles.",
+        "Shared two-sided sheets give 8,096 paired shoot triangles and zero mapped colour disagreement on 16,192 matching samples. Independent wall charts retain all 27 bedding colours across 6,653,952 rays."
       ],
       "links": [
         {
@@ -60,16 +61,24 @@
         {
           "label": "Comparison 6",
           "href": "L101Comparison.jpg"
+        },
+        {
+          "label": "SillGame",
+          "href": "L101a0b4c3c9ef7a.jpg"
         }
       ],
       "gates": [],
       "milestone": {
+        "reviewer": "Codex physical review 160",
         "score": 90,
-        "reviewer": "Codex physical review 159",
-        "result": "stage readiness",
         "scope": "e27844f2fe58cfe24ff95ddc281ba43a275a045d693925956ef202efd44b1393",
+        "majorOpen": false,
+        "result": "stage readiness",
+        "measurement": "Shared two-sided sheets give 8,096 paired shoot triangles and zero mapped colour disagreement on 16,192 matching samples. Independent wall charts retain all 27 bedding colours across 6,653,952 rays.",
+        "comparison": "Two different diagonals could put a bent shoot 58.4 mm from its reverse. The shared fan closes the mismatch. Wall seals use independent projection because copying the front would have changed 19 of 27 sampled colours. The exterior placement and room collectors still need independent integration checks.",
+        "remaining": "Check all revised sheets against their host, including clips at tilted seams and paired banner positions.",
         "inputs": {
-          "src/stock_trace.py": "860008af225ab8ff7446ae8c8e14b30456283038503a84781173c135f483764d",
+          "src/stock_trace.py": "f1f5c827b1a3c8cfc262e920fae8015fa9cd43873ce9c0db7c73453ea736ac39",
           "src/stock_surfaces.py": "39196f2f74f054cac06a9c2fab7bce59ca2f236eebb7fb98ccfc5be604ceffb9",
           "src/stock_pack.py": "0a07b8a0077ff9e20832b888587fc6c3a2975a9f9bdba902821955613a902cd4",
           "src/stock_pack_report.py": "5b8ae4d0a766198ad418e7debc333ccc4bb6397e9aa359d6312776935dc38a1a",
@@ -77,7 +86,11 @@
           "src/stock_disposition.py": "15d048c7cd66cf1ce54ed87bb2fe5975deb256fae29ebd240d3708b495d5f989",
           "src/stock_risk.py": "5bb9e73d7a07f16c54d8ebc4c851f0eca2c9f1cffd87424fe0c05543197d4db3",
           "src/stock_evidence.py": "37f36ba1a340ab18bb0e52eb50d2e6cdd240bab5dcba049b94a7660e6c7d9e89",
-          "src/grain.cpp": "6461562585b74b06b3a763a178dd7c0dcece987f5ef8a1fbea7e6a28bad0dbb9"
+          "src/grain.cpp": "6461562585b74b06b3a763a178dd7c0dcece987f5ef8a1fbea7e6a28bad0dbb9",
+          "src/stock_angles.py": "2b605c438fbaefbb6ac4c2a563673b68778548dbd951026d4086ba1994fde150",
+          "src/stock_seam.py": "0bd2a4c8079d9e577bc5c5d514583f2d2ce855d416191b9d681ce6b8e485c27b",
+          "src/stock_followup.py": "2db6a4bec7449a3ee15e6e3613a6ace36561c93b3096953a36cc2deb4217e06a",
+          "src/stock_delta.py": "b1b2d77cfa84cca42f73f91c3e57d899d237585f9ff634e74341120f93bde551"
         },
         "evidence": {
           "Review/Physical/L1-01/game.json": "ad543b87c578503e6eab8cba3e1b5cfc4409f5701f3b74a4a1aeda7ab19426a4",
@@ -98,14 +111,17 @@
           "Review/Physical/L1-01/endproof.json": "d383dd9c6fc3f9c76c513473047bd576ef013f0d2bd3b2e756609609a0691463",
           "Review/Physical/L1-01/synced-trial.json": "b21d9d176b94515086526c81a05884711e9641163c9bd7f768a827cb0b8fc3c3",
           "Review/Physical/L1-01/gameContacts.json": "9e99f8b249ecea9f10f099b4897c6ad7b4bbf3cff7f696ccd93b53a4805a19e1",
-          "Review/Physical/L1-01/capped159.json": "1e631d8471ddf2bed29cb99f1aac87d01216d0ae1a6d19b9d6376121d551aece"
-        },
-        "majorOpen": false,
-        "comparison": "Twenty-two of 85 potential leaks were already sealed by neighbours. Closing only the outer bedding edge covered the other 63. In three woven side rooms, rays entered an unsealed cord end. Free-end caps removed the reverse hits for 84 triangles per near room.",
-        "remaining": "Refresh changed families only. Verify actual contacts after game placement, especially mirrors, obliques and distant openings.",
-        "measurement": "86,402 scaled families in the frozen game scan, 85,586 with a positive sample. Orbit and close probes now agree on cutout implementation. Post-scan window contact strips across 677,040 near-game rays fell from 4,526 openings to zero without adding triangles."
+          "Review/Physical/L1-01/capped159.json": "1e631d8471ddf2bed29cb99f1aac87d01216d0ae1a6d19b9d6376121d551aece",
+          "Review/Physical/L1-01/922406c19f90f8ecdfb96d662e535de523453c1e0d9bb55047584e1f684f6b74-audit.json": "922406c19f90f8ecdfb96d662e535de523453c1e0d9bb55047584e1f684f6b74",
+          "Review/Physical/L1-01/68ddede8985f680212bde80289c3d69f156d22719e2fd9207af48f318ffaf218-replay.json": "68ddede8985f680212bde80289c3d69f156d22719e2fd9207af48f318ffaf218",
+          "Review/Physical/L1-01/421eb35332d629c7ff53d614006003cced0718fdb14f5629fbd7ca7c2a998a95-wall.json": "421eb35332d629c7ff53d614006003cced0718fdb14f5629fbd7ca7c2a998a95",
+          "Review/Physical/L1-01/4afa8f148b12cba1ba2ab150f5031659547d5ee9c94e14d19c752e547a306eaf-beds.json": "4afa8f148b12cba1ba2ab150f5031659547d5ee9c94e14d19c752e547a306eaf",
+          "Review/Physical/L1-01/3ab37776503f788d6577cfc123f21350a57d85af50bc63d14c1e28ab9ca06847-panels.json": "3ab37776503f788d6577cfc123f21350a57d85af50bc63d14c1e28ab9ca06847",
+          "Review/Physical/L1-01/a0b4c3c9ef7a8a1148318447497c5a1b5a10faa939e12071a61c256b89a4912f-SillGame.jpg": "a0b4c3c9ef7a8a1148318447497c5a1b5a10faa939e12071a61c256b89a4912f",
+          "Review/Physical/L1-01/74adecc163a4d08499aad25c8d11a1bd72702bbc59a0ef795264980d72729eea-sillGame.json": "74adecc163a4d08499aad25c8d11a1bd72702bbc59a0ef795264980d72729eea"
+        }
       },
-      "reviewReceipt": "821b8bf0121b9af45da1d070844300cec530b99ec57b99046ba11387b9edd1cf",
+      "reviewReceipt": "b4ff8050bd3dd43c53cb283236c829a85705074e02245f89b1d4e007141e61e1",
       "reviewHistory": [
         {
           "score": 90,
@@ -175,6 +191,48 @@
           "comparison": "The corrected pedestal keeps its socket outlines and shows its floor and lining from above. All 24 orbit views now face outward. Opposing sides of a parchment or joint backing need an independent positive front check. The orbit and close scans used different mask restart offsets.",
           "remaining": "Reconcile the new full profiles with the same cutout implementation and verify blockers in the actual assembly.",
           "measurement": "Both packed inventories completed 1,168 jobs and showed zero degenerate faces. At the five highest-impact reverse-only examples we located three inverted sign rings and two reversed pedestal recess variants."
+        },
+        {
+          "score": 90,
+          "reviewer": "Codex physical review 159",
+          "result": "stage readiness",
+          "scope": "e27844f2fe58cfe24ff95ddc281ba43a275a045d693925956ef202efd44b1393",
+          "inputs": {
+            "src/stock_trace.py": "860008af225ab8ff7446ae8c8e14b30456283038503a84781173c135f483764d",
+            "src/stock_surfaces.py": "39196f2f74f054cac06a9c2fab7bce59ca2f236eebb7fb98ccfc5be604ceffb9",
+            "src/stock_pack.py": "0a07b8a0077ff9e20832b888587fc6c3a2975a9f9bdba902821955613a902cd4",
+            "src/stock_pack_report.py": "5b8ae4d0a766198ad418e7debc333ccc4bb6397e9aa359d6312776935dc38a1a",
+            "src/stock_lens.py": "da786bd3a6c632319972c4e3df1a93b9867ceea6f09e93f24a5e149a7ce366f4",
+            "src/stock_disposition.py": "15d048c7cd66cf1ce54ed87bb2fe5975deb256fae29ebd240d3708b495d5f989",
+            "src/stock_risk.py": "5bb9e73d7a07f16c54d8ebc4c851f0eca2c9f1cffd87424fe0c05543197d4db3",
+            "src/stock_evidence.py": "37f36ba1a340ab18bb0e52eb50d2e6cdd240bab5dcba049b94a7660e6c7d9e89",
+            "src/grain.cpp": "6461562585b74b06b3a763a178dd7c0dcece987f5ef8a1fbea7e6a28bad0dbb9"
+          },
+          "evidence": {
+            "Review/Physical/L1-01/game.json": "ad543b87c578503e6eab8cba3e1b5cfc4409f5701f3b74a4a1aeda7ab19426a4",
+            "Review/Physical/L1-01/disposition.json": "3638e8ecd618b23846cdbbd0e4f2e7bb55c470c83168feb2aa1c33bb17c29af9",
+            "Review/Physical/L1-01/summary.json": "71fbec9dbd04cee661b238e2f7d486622c693fb02c1c16138f9b98687eef40be",
+            "Review/Physical/L1-01/Method0.jpg": "1f998886710137dc3d2a4ba762c74c3e143e433d78d4c61d9c3e10e4c518dd57",
+            "Review/Physical/L1-01/context.jpg": "91fb0b7138f7f0e52871f4e057fe7fb2f5ddb023bd6cc0f7b270edb9903bef48",
+            "Review/Physical/L1-01/Stair.jpg": "900f61ec50fd5491f69f26447e24fc5ce6bdeefb14a1b34fe359cdc6f9c0b6f6",
+            "Review/Physical/L1-01/seat.log": "3543fe5f10b85ee67df34c7447b0a0745214289458ebc7dcb2f2bdafe05a1387",
+            "Review/Physical/L1-01/Diver.jpg": "cc483fbb2f79b60d7dc583ae3a2316d3cfd6c4d4142284a8f6c3402795ef5f11",
+            "Review/Physical/L1-01/deepjoins.log": "383dcde45bc3996eb59fd34cc20e11ec6e2c59bf64222404a0797aa98eb7470c",
+            "Review/Physical/L1-01/source.json": "75e6fe7c0c9d953e9d8080de456cdc3002199f06c69b16500337a501f54432df",
+            "Review/Physical/L1-01/orbit-summary.json": "108c559a4fd14bf277310ba202ef15f4d5eb1fe1d2fd03dfecfe2844d3e4d523",
+            "Review/Physical/L1-01/Comparison.jpg": "b6ebb6309e93c191b9d72a72e964f904aceb7abf4a9205280743b9ec8f2eed0d",
+            "Review/Physical/L1-01/proof.json": "a3a059a0aa0e448138c4117cd4d57c092abcf9ee1b888724eb6b522a2f706960",
+            "Review/Physical/L1-01/exceptions.json": "e75f628fd773d37655b3c5c5e51146dc145772c761506fca1c1a5e488a3d6988",
+            "Review/Physical/L1-01/triage158.json": "fa50871c0def5c6305c47e36293812047d84ab66ce84693e9d6755beba1327d8",
+            "Review/Physical/L1-01/endproof.json": "d383dd9c6fc3f9c76c513473047bd576ef013f0d2bd3b2e756609609a0691463",
+            "Review/Physical/L1-01/synced-trial.json": "b21d9d176b94515086526c81a05884711e9641163c9bd7f768a827cb0b8fc3c3",
+            "Review/Physical/L1-01/gameContacts.json": "9e99f8b249ecea9f10f099b4897c6ad7b4bbf3cff7f696ccd93b53a4805a19e1",
+            "Review/Physical/L1-01/capped159.json": "1e631d8471ddf2bed29cb99f1aac87d01216d0ae1a6d19b9d6376121d551aece"
+          },
+          "majorOpen": false,
+          "comparison": "Twenty-two of 85 potential leaks were already sealed by neighbours. Closing only the outer bedding edge covered the other 63. In three woven side rooms, rays entered an unsealed cord end. Free-end caps removed the reverse hits for 84 triangles per near room.",
+          "remaining": "Refresh changed families only. Verify actual contacts after game placement, especially mirrors, obliques and distant openings.",
+          "measurement": "86,402 scaled families in the frozen game scan, 85,586 with a positive sample. Orbit and close probes now agree on cutout implementation. Post-scan window contact strips across 677,040 near-game rays fell from 4,526 openings to zero without adding triangles."
         }
       ]
     },
@@ -2147,7 +2205,7 @@
       "title": "Inspect thatch, cordage, cloth and climbing growth",
       "area": "Fibre",
       "finding": "Merged shadows can conceal flat strands and repeated fronds.",
-      "next": "Check repeated binding, free cord ends, deck transition and tuft root contacts at installed positions. Profile ship cost at harbour scale.",
+      "next": "Resolve door gap diagnostics. Recheck changes in the stock sweep, then inspect bound edges and deck highlights at the actual game transition.",
       "accept": "Irregular silhouette and working joints at contact and distance. No detached strands or excessive alpha cost.",
       "requires": [],
       "tested": true,
@@ -2163,7 +2221,8 @@
         "Fifteen decoded NIFs across three houses. The distant roof, screen and band revisions use 7,988 triangles and 23 shapes against 7,508 and 20. All three near meshes remain identical. Mixed survey, shifted and soiled export trials each validate 1,896 cutout triangles, 11 NIFs and 8 DDS.",
         "Davit game detail fell from 92,546 to 30,093 triangles including the worked heel. Six line and baulk tests passed. Checked thirteen woven screens. Lodge3 recovers 92,928 front pixels at the failing lens.",
         "Game Coaster 102,652 to 41,781 triangles and Lighter 102,407 to 41,628 at the first fitted rail revision. Seated 288 fixings and 44 trims per hull. 310 rooted pavement ends have backing. No reverse hits in 128 targeted upper views.",
-        "The revised game Coaster and Lighter use 43,972 and 43,812 near triangles, 2,804 each distant. Both deck projections match the clipped waterline plan within 0.00001 square metres. Slip drops from 13,544 to 5,059 near triangles, 656 to 632 distant. All 637 checked seats have contact."
+        "The revised game Coaster and Lighter use 43,972 and 43,812 near triangles, 2,804 each distant. Both deck projections match the clipped waterline plan within 0.00001 square metres. Slip drops from 13,544 to 5,059 near triangles, 656 to 632 distant. All 637 checked seats have contact.",
+        "All 252 Outshut weft ends fit inside bound edges. Across 8,524,800 first-hit tests the following doorway and wrap revision reduced reverse contacts from 6,609 to one, adding 1.43 percent to the combined near and far room totals."
       ],
       "links": [
         {
@@ -2273,14 +2332,38 @@
         {
           "label": "Comparison 26",
           "href": "L113Seated.jpg"
+        },
+        {
+          "label": "Hulls",
+          "href": "L113fda9165d63d3.jpg"
+        },
+        {
+          "label": "Spring",
+          "href": "L1139b692f1a9bd8.jpg"
+        },
+        {
+          "label": "Roll",
+          "href": "L11312132888658a.jpg"
+        },
+        {
+          "label": "Match",
+          "href": "L11346dd2588a7e4.jpg"
+        },
+        {
+          "label": "Reeds",
+          "href": "L11304c6efb003ac.jpg"
         }
       ],
       "gates": [],
       "milestone": {
+        "reviewer": "Codex physical review 160",
         "score": 90,
-        "reviewer": "Codex physical review 159",
-        "result": "stage readiness",
         "scope": "f8e197c5768d5a0618233267f1f492747a39f972c1001ade57bc0d48d07f941c",
+        "majorOpen": false,
+        "result": "stage readiness",
+        "measurement": "All 252 Outshut weft ends fit inside bound edges. Across 8,524,800 first-hit tests the following doorway and wrap revision reduced reverse contacts from 6,609 to one, adding 1.43 percent to the combined near and far room totals.",
+        "comparison": "The reed roll covers bare triangular ends. Player-height comparisons retain the header pattern, lashings and woven joints. The single residual hit was an existing smoked hood edge. On both full-size hulls springing the seam leaves the perimeter fixed. Easing high shoulders halves peak glare with unchanged geometry counts.",
+        "remaining": "Resolve door gap diagnostics. Recheck changes in the stock sweep, then inspect bound edges and deck highlights at the actual game transition.",
         "inputs": {
           "src/fibre_stock.py": "ac42d3156d457de00a2d6b1f0da7c06ed2a68825e6577a502683323c39de99c9",
           "src/thatching.py": "3f681afaa5741615fac916dbaa40d9215b44c8054b7543c0cd838341a0f11664",
@@ -2295,7 +2378,10 @@
           "src/fittings.py": "e67cf67464e1e2acf10e7f288b64f0e81e7e51c7b238da48cb0e9fd80af37596",
           "src/twyllbek.py": "746f7e776b0043456048e0d7b29bd94fc7073fd082cf5865b24cf9d84cc9fe46",
           "src/carving.py": "a1346661f3597f7d60b70a7b857fde9eafc1d28c8f321e99830b406157f4bc90",
-          "src/polish.py": "c86b2fe7c48d4ab4c3f5d39d93448ba90f40afdedf7833155f0acc4f79e56ee3"
+          "src/polish.py": "c86b2fe7c48d4ab4c3f5d39d93448ba90f40afdedf7833155f0acc4f79e56ee3",
+          "src/reedrooms.py": "aaea077bcb762831f8754245f996843d4dc0e59700c66390b8dda02bdc756156",
+          "src/boats.py": "b34ddf6b8d3be9fa8d7ef2fdc2df7411c6357d35a1c334630475ff287c4d6a5a",
+          "src/breach.py": "d9daf17cdb3007fe736ed8bf3e3a85b40a254a20350cf0d12dbe1f373a59adfe"
         },
         "evidence": {
           "Review/Physical/L1-13/filterDistantGrey.jpg": "7a3fda7bddd8171289318416c4aca6afab1970b95023697e7bf8446113084cba",
@@ -2359,14 +2445,22 @@
           "Review/Physical/L1-13/Seats.json": "0a1fb0e7a3bedd22739f52c62eb6c9e8539244dfabbd7ce41687e1d24f8f91b0",
           "Review/Physical/L1-13/slip-final.json": "5832c5088937512755b19e3cda249adb0e8c1d2bcbe04b33704758af0c22e2b1",
           "Review/Physical/L1-13/readback-final.json": "855b751d912e6329bd5cc75b6d3f5d3d80c7a4fe66aba4815d733f1e79799a84",
-          "Review/Physical/L1-13/capped159.json": "1e631d8471ddf2bed29cb99f1aac87d01216d0ae1a6d19b9d6376121d551aece"
-        },
-        "majorOpen": false,
-        "comparison": "At the grazing angle all 1,068 glint samples struck fitted deck timber. The two lit bevels are 3.32 and 3.65 mm across. The binding remained seated by at least 2.96 mm. Side room cord caps now stop rear views into the strands.",
-        "remaining": "Check repeated binding, free cord ends, deck transition and tuft root contacts at installed positions. Profile ship cost at harbour scale.",
-        "measurement": "The revised game Coaster and Lighter use 43,972 and 43,812 near triangles, 2,804 each distant. Both deck projections match the clipped waterline plan within 0.00001 square metres. Slip drops from 13,544 to 5,059 near triangles, 656 to 632 distant. All 637 checked seats have contact."
+          "Review/Physical/L1-13/capped159.json": "1e631d8471ddf2bed29cb99f1aac87d01216d0ae1a6d19b9d6376121d551aece",
+          "Review/Physical/L1-13/fda9165d63d3ce5cadff2b96fc67faed551b5aa5cb8bccee7f0881a1687c8c7b-Hulls.jpg": "fda9165d63d3ce5cadff2b96fc67faed551b5aa5cb8bccee7f0881a1687c8c7b",
+          "Review/Physical/L1-13/9b692f1a9bd81308dae0e4df6be172e54c00f1f1202df3291f384580f3561d9d-Spring.jpg": "9b692f1a9bd81308dae0e4df6be172e54c00f1f1202df3291f384580f3561d9d",
+          "Review/Physical/L1-13/12132888658a773095f35d1cc7edeea9edac1a9f826a7cfe9a45fbab3656e7a0-Roll.jpg": "12132888658a773095f35d1cc7edeea9edac1a9f826a7cfe9a45fbab3656e7a0",
+          "Review/Physical/L1-13/fac9d5ccaa4690a760370a7b1f0dae399e72c4912b04740a24dfb111bc01ff06-gauge.json": "fac9d5ccaa4690a760370a7b1f0dae399e72c4912b04740a24dfb111bc01ff06",
+          "Review/Physical/L1-13/cce6292282c2db496b069385ffe612950555e8668da815ff318c66efd60bb1b9-quality.log": "cce6292282c2db496b069385ffe612950555e8668da815ff318c66efd60bb1b9",
+          "Review/Physical/L1-13/b3f59695d0fbdcdeefb712532e3d4e60ca3f61ba4568ab69bb6921de5d7e9335-qa.json": "b3f59695d0fbdcdeefb712532e3d4e60ca3f61ba4568ab69bb6921de5d7e9335",
+          "Review/Physical/L1-13/46dd2588a7e455744860a4d3ac70b20ab9b190681ccbcce6735229126e08f382-Match.jpg": "46dd2588a7e455744860a4d3ac70b20ab9b190681ccbcce6735229126e08f382",
+          "Review/Physical/L1-13/04c6efb003ac783e183c3456091a28cde10fea22562073e3c3de59b08c77ee57-Reeds.jpg": "04c6efb003ac783e183c3456091a28cde10fea22562073e3c3de59b08c77ee57",
+          "Review/Physical/L1-13/e5870b0c9404fd4b12d1a32061192deffc01273aae29e4d6b0735ff3f6cb943b-reeds.json": "e5870b0c9404fd4b12d1a32061192deffc01273aae29e4d6b0735ff3f6cb943b",
+          "Review/Physical/L1-13/8528f6c6d5870f2725dfcf5817cd8927c2d05790daab595ef5fb8d72e3f3e9b8-totals.json": "8528f6c6d5870f2725dfcf5817cd8927c2d05790daab595ef5fb8d72e3f3e9b8",
+          "Review/Physical/L1-13/7c1191e999cd0f95a10518dd263daac185f2b05a5fd66cd3dbfe29b1c9809858-same.log": "7c1191e999cd0f95a10518dd263daac185f2b05a5fd66cd3dbfe29b1c9809858",
+          "Review/Physical/L1-13/5b2c086d34c19bf67e09db564ff45be9f2c90f572fa9111fa850d72414419f4a-bar.log": "5b2c086d34c19bf67e09db564ff45be9f2c90f572fa9111fa850d72414419f4a"
+        }
       },
-      "reviewReceipt": "c05b3033ead0bf0eeab22f929c936864eae90e96e2c2e2ae8678c097face7808",
+      "reviewReceipt": "1d106ab979ff8aa0754e03472355856c04fa11fdb7dd69b3eed4b65a4170e2cc",
       "replays": [
         {
           "scope": "f8e197c5768d5a0618233267f1f492747a39f972c1001ade57bc0d48d07f941c",
@@ -2688,6 +2782,96 @@
           "comparison": "Closing the hull cut ends resolves the light strip. Compact binding keeps a rounded bundle but exposes a flat mooring head. On woven banners the tucked reverse removes show-through. Ground triangles intercept all eight original underground views before the tufts.",
           "remaining": "Recheck the mooring head and bevel margins. Verify narrow deck seams and transition in game and inspect repeated tuft edge highlights.",
           "measurement": "Game Coaster 102,652 to 41,781 triangles and Lighter 102,407 to 41,628 at the first fitted rail revision. Seated 288 fixings and 44 trims per hull. 310 rooted pavement ends have backing. No reverse hits in 128 targeted upper views."
+        },
+        {
+          "score": 90,
+          "reviewer": "Codex physical review 159",
+          "result": "stage readiness",
+          "scope": "f8e197c5768d5a0618233267f1f492747a39f972c1001ade57bc0d48d07f941c",
+          "inputs": {
+            "src/fibre_stock.py": "ac42d3156d457de00a2d6b1f0da7c06ed2a68825e6577a502683323c39de99c9",
+            "src/thatching.py": "3f681afaa5741615fac916dbaa40d9215b44c8054b7543c0cd838341a0f11664",
+            "src/kit.py": "7a0877ff137f4649b3972c018d6f68d966f6d5dab5e7f7fccd607f091658d4a2",
+            "src/estuary.py": "3424a4eabc8668d741b7141e3734d39e846520535a1c8451603dab2edfac8b75",
+            "src/portcraft.py": "7054737b1fc3a650d62830a6866529a4e32ba3a17e147d6926222b862dd02c8d",
+            "src/leafsheet.py": "a2e4fbd017def92004dbca3e0beaa169dcfbe8c2d43b382abeb1ced4bc0ec525",
+            "src/leafcards.py": "f3ccaaf94d0d6744f0539a1c70dd0b4b923bf4a87c1f3130652c6b142a9dd890",
+            "src/dds.py": "92ea74144b7ed7fb2fd6f0311488d5d061fe0bfb82965dc09e878c79f9903fbe",
+            "src/mossbed.py": "3bfe0f02012acacaa33ed4dbb463b83a7c97a3a266bfdf04ba785c4cfa74361b",
+            "src/bedcap.py": "37e4ade1af928a65f59bec7a11756ccc923b46fb0194228364b216fd1d54c6b8",
+            "src/fittings.py": "e67cf67464e1e2acf10e7f288b64f0e81e7e51c7b238da48cb0e9fd80af37596",
+            "src/twyllbek.py": "746f7e776b0043456048e0d7b29bd94fc7073fd082cf5865b24cf9d84cc9fe46",
+            "src/carving.py": "a1346661f3597f7d60b70a7b857fde9eafc1d28c8f321e99830b406157f4bc90",
+            "src/polish.py": "c86b2fe7c48d4ab4c3f5d39d93448ba90f40afdedf7833155f0acc4f79e56ee3"
+          },
+          "evidence": {
+            "Review/Physical/L1-13/filterDistantGrey.jpg": "7a3fda7bddd8171289318416c4aca6afab1970b95023697e7bf8446113084cba",
+            "Review/Physical/L1-13/filterStemColour.jpg": "01811d71bad282a35fc644959dd62ca23145182b60919a0778231586072ff9f3",
+            "Review/Physical/L1-13/paired.json": "43753ff1b7ae2dbd66ebc2fc4314b3cd100ad58632b46d30c7c76edccd413e89",
+            "Review/Physical/L1-13/connected.json": "c07acdd90a4f2d42f5b3dbeee810d74193701939c5c27196069a7eaf2c8123e9",
+            "Review/Physical/L1-13/trial.json": "d20846fe28a22f438012f72d3dae10e0e154060cd695eee13a39667089c84e0a",
+            "Review/Physical/L1-13/suite.log": "19d897c7cf99c8fe3cda2232e6257937e229983ea90abac071abe7759e7c4e42",
+            "Review/Physical/L1-13/field.log": "d32c509396632a3ba274b0954cb2936bb722b9c3f96a642665bc971c1504bc34",
+            "Review/Physical/L1-13/pileup.jpg": "af238bc95131fa5b55d0780f446db9475d7cf85637be5ef6150aa3246cb1e9f6",
+            "Review/Physical/L1-13/SmoothedCloseColour.jpg": "86de55f29b169038b424cec3fac60e345004c22ed8006b6ff2970b6634592afb",
+            "Review/Physical/L1-13/shared.log": "b31466bbd9dc114b51a22220142b6a15f92186e480dc7407e638dd1e22f08384",
+            "Review/Physical/L1-13/recheck.log": "55c9729c0bb0b50c644a63aaa80da91cdef088197d3130df88cf19f222148c64",
+            "Review/Physical/L1-13/olive-native.log": "942a9a2139f367a6499a9266eb1f3ccfae98ccbd73b5a8fa396710c4208a380d",
+            "Review/Physical/L1-13/inspections.json": "8ab13feaf9ae66c003d2e7ed1ce3341603efd7a12a259adabcd0c99c74d5479a",
+            "Review/Physical/L1-13/final-roll.log": "08b94bb9e5920dd294788af2e394e31e4b573f583d923bdb9ad4c239742c7b30",
+            "Review/Physical/L1-13/Roll-Scallop-source0.jpg": "93ff3e1cc2f6c7e336100fbd110d0c6f285eabbdf535e7d4ef0d81d3ee4d43ce",
+            "Review/Physical/L1-13/Notch-game0.jpg": "b94bcab9b390f78641b5073b7cff129c4a54573b62feec0d7c517c52d0ea2c96",
+            "Review/Physical/L1-13/preview.jpg": "1e41088a9e35a0ffb515f3277418da6dc64e8bc6639c5fd4796250a1e000a132",
+            "Review/Physical/L1-13/proof.log": "441b9ccfe2608bb5186b229030dd30083e107ff0cb1c50b369cf70c7a8342b00",
+            "Review/Physical/L1-13/final2.log": "f9bec45c29e446a560bc4082eeb9d5e93ca88d8dbf1387ddd0a6f6d78b869898",
+            "Review/Physical/L1-13/summary.log": "25bf76c3efc42a12453ae578ed4d9cac46b2c3e21da6310788ab673dcf6e352a",
+            "Review/Physical/L1-13/combined.json": "86e05d4cae7635ef0cc9a3014192cde3d28872e114ef59d4c5442263ae6549f4",
+            "Review/Physical/L1-13/L1-13.json": "fc5f52f531c31aaec0cb520d120a3b1a68076c1da0cb09e2f250b88d9a295b18",
+            "Review/Physical/L1-13/Pennon.jpg": "939800d298d7ec448d7129e214f9ed206264d752aa53fa7ad08ce57052c68d79",
+            "Review/Physical/L1-13/finished.log": "1a883dc630da07e6490f5e7539549c93bfd8456209b936ad2a2a94f93349a1ac",
+            "Review/Physical/L1-13/result.log": "da7866d6dd0d9d47606640d3cfc961e38afb8854b4a8258cdd34fa8d80f56fb0",
+            "Review/Physical/L1-13/proof.json": "f67299df527420ae0e20059c5025f6b6f2b0214a241a6c878c54c8dfdd104068",
+            "Review/Physical/L1-13/metrics.json": "17f86fa805cd1965c757f0c8ecc117676bf4e4910e39203b09f6c155d9a3df78",
+            "Review/Physical/L1-13/Porch.jpg": "2063e9be9cb9ff477e12fb41a7f660c220ef900dd0a013bee8b5738ba1958c1f",
+            "Review/Physical/L1-13/Results.jpg": "84079f24424ae4da4ad9b551e2054e98101f9ed8585409dfb3ff4cb68ece4be0",
+            "Review/Physical/L1-13/IvyClosefront.jpg": "72194a0edcf5e0282948bedea7ae900b09143c390bbabfd8fa91e73e176c8ce9",
+            "Review/Physical/L1-13/CreeperCloseback.jpg": "0dc308c6e92c83c093b56aeece87ef8df529a2ff822557349b69d9feaeca1e3a",
+            "Review/Physical/L1-13/tests.log": "60c19d5cfefe2e615d2f4f0fcaa5ee0a193eb94bb3094a88843ec3bd100a083c",
+            "Review/Physical/L1-13/trimdrum.jpg": "649c7f8d250c01efcb1224135a8bb3d7c36a1aebd882c25eebccafdd1facfa11",
+            "Review/Physical/L1-13/endheel.jpg": "fb56ae36952932fefc2462ba085e5fd747d9de480fce5ec9102a5af183f9384f",
+            "Review/Physical/L1-13/costs.log": "2813fe6e5283d2e522dd8e608b6fb59c3b672a4afa97a23242d65ded95f95f54",
+            "Review/Physical/L1-13/bearing.log": "f9ffcfb53160bbe1b8cc36f43aa548387985c8bb9d00676b13794f8f6979e3f4",
+            "Review/Physical/L1-13/cutmetrics.log": "adbe150ea927a3695c66a36771f1247a3e0af1301800154a54314a7da1c124ea",
+            "Review/Physical/L1-13/verdict.json": "18f26ce4fcced3395409e13a5f6196637a058328a5646ce61c52f6cfcb3438e4",
+            "Review/Physical/L1-13/Recheck.jpg": "446f07ae38278bdbe2f2092e9c9d7a767ed5f13e08ae4e5ac8818b2e399e7551",
+            "Review/Physical/L1-13/replay.log": "e06540645db4f4a93847896f2ad8c3b0b5e1c4fe5098519de8b29dbdb8d6f144",
+            "Review/Physical/L1-13/exposure.log": "4ca9f537bd6e238283ab47fd9b163ac0172864254fb0402024e1be8c342c636d",
+            "Review/Physical/L1-13/seats.log": "19454692026bfca87bcd964e405dfada1d6df2dfafda840d67c2090912ec10d4",
+            "Review/Physical/L1-13/rake.jpg": "88021534648caa6f15c645ce3b7232923a6f7ca4becaa9ec813ad17303497792",
+            "Review/Physical/L1-13/trim.jpg": "cffb2bf1d00c3d713c38fa5b5f0993ae3860cf1af502622a378550d3e5ff35e8",
+            "Review/Physical/L1-13/moor.jpg": "f4e3919c72f017195dbd06ad7f506f678ce2c8d986c1f8039c5a22d4d30a6252",
+            "Review/Physical/L1-13/gameseat.json": "567e64abbd64ed2f5bd644c60567e165f293a0a91019d2473ce43c2c141758d8",
+            "Review/Physical/L1-13/atlasseat.json": "653006c79a84f9d90dd7bc3b16f1a15f958b9a4406da6e1748986b8b12c0cbb3",
+            "Review/Physical/L1-13/finals.log": "80bae8be273fac7632da7d1491ad7106c8cf48f499e180cf3d629932b37b7e0a",
+            "Review/Physical/L1-13/baseBanner.jpg": "152a6bd88a987937649da62e7399a1be6d7298e87c9b59e0788680e0146e4b71",
+            "Review/Physical/L1-13/trialBanner.jpg": "c8dd8160442f3f11a0094a291ea7a1d0caa481caf35909ea4f013bb7a4eaaf1a",
+            "Review/Physical/L1-13/post-moor.jpg": "17a612ae9b423972cb803c91295d7834000d10c3fad0c40a68d9b91af7a29921",
+            "Review/Physical/L1-13/seats4.log": "666435ff595987b1a3d520cb01cf8c8bb0f49aa08734ad6cc030cdbfda74b0a3",
+            "Review/Physical/L1-13/raking.jpg": "0bd2b57025b14c34902714b7490c1cfa69e3686637c84551d58409a1e6af08b8",
+            "Review/Physical/L1-13/verified.log": "1510e114a0bb6b1f289ddb95123f345c10373b07fe91ed055ee1694d40e7f782",
+            "Review/Physical/L1-13/styled.log": "5752daea8383f330260232a16b229fefda8d2a1a9817366c032cc2928dfa1203",
+            "Review/Physical/L1-13/glint.log": "b93e01fd3fd90056c8495825457169119fe6af2f7fa42c67ce0416d2cf0ebbfb",
+            "Review/Physical/L1-13/slot.log": "61aca4edc95094b068293f6d68979b9c6b4284c066d6c92d77882e567aea11d4",
+            "Review/Physical/L1-13/Seated.jpg": "f4dd1b6df97fafeb9cdca31267474629d43d07c5df96b21555786a3fe6414203",
+            "Review/Physical/L1-13/Seats.json": "0a1fb0e7a3bedd22739f52c62eb6c9e8539244dfabbd7ce41687e1d24f8f91b0",
+            "Review/Physical/L1-13/slip-final.json": "5832c5088937512755b19e3cda249adb0e8c1d2bcbe04b33704758af0c22e2b1",
+            "Review/Physical/L1-13/readback-final.json": "855b751d912e6329bd5cc75b6d3f5d3d80c7a4fe66aba4815d733f1e79799a84",
+            "Review/Physical/L1-13/capped159.json": "1e631d8471ddf2bed29cb99f1aac87d01216d0ae1a6d19b9d6376121d551aece"
+          },
+          "majorOpen": false,
+          "comparison": "At the grazing angle all 1,068 glint samples struck fitted deck timber. The two lit bevels are 3.32 and 3.65 mm across. The binding remained seated by at least 2.96 mm. Side room cord caps now stop rear views into the strands.",
+          "remaining": "Check repeated binding, free cord ends, deck transition and tuft root contacts at installed positions. Profile ship cost at harbour scale.",
+          "measurement": "The revised game Coaster and Lighter use 43,972 and 43,812 near triangles, 2,804 each distant. Both deck projections match the clipped waterline plan within 0.00001 square metres. Slip drops from 13,544 to 5,059 near triangles, 656 to 632 distant. All 637 checked seats have contact."
         }
       ]
     },
@@ -3186,7 +3370,7 @@
       "title": "Complete physical evidence for all stock",
       "area": "Physical acceptance",
       "finding": "Geometry, material and visual evidence are separate. No family has final signoff.",
-      "next": "Check blocked approaches against installed hosts. Never count a local camera inside a wall as an exterior witness. Recheck changes to openings, paving, cord and ships since the frozen scan.",
+      "next": "Correct the twisted arena roof support and retest both distances. Reconcile the new full inventory with placement and host findings. Small or local samples alone cannot establish visual acceptance.",
       "accept": "Every exposed construction variant has current evidence and each exception has a documented reason.",
       "requires": [
         "L1-01",
@@ -3216,7 +3400,8 @@
         "Frozen game trial completed 1,168 jobs and 1,758 scaled variants. No degenerate or unassigned triangles. Of 169 earlier stills, 133 retain matching measurements, 35 need a matching version and one uses other maps. The survey predates the subsequent porch and lining work.",
         "Scan 155 measured all 1,168 game jobs and 1,758 variants. No degenerate faces. 86,385 family and variant pairs, including 76,832 with open local rays. The previous gallery sampled 172 methods. Its failed screen has a new comparison. This scan precedes the latest crane heel and roof cost changes.",
         "The orbit and close tests found front hits in 83,013 of 86,385 pairs in scan 155. The 174 method views each show their target. The images directly sample 1,056 pairs including surrounding details. Cross-checks show narrow cords hidden at triangle incentres and a need for overlap at window bases. Removing wall bedding exposed through gaps on 190 groups.",
-        "Scan 158 sampled 85,586 of 86,402 scaled families from the front. All 176 paired gallery frames show their targets. Separate oblique approaches recovered local front samples for 221 lofted families and 16 of 17 miscellaneous details. The remaining davit pin lies at least 6.388 mm inside its housing. Of 67 slab groups, 23 are enclosed, 12 have front witnesses and 32 still need evidence."
+        "Scan 158 sampled 85,586 of 86,402 scaled families from the front. All 176 paired gallery frames show their targets. Separate oblique approaches recovered local front samples for 221 lofted families and 16 of 17 miscellaneous details. The remaining davit pin lies at least 6.388 mm inside its housing. Of 67 slab groups, 23 are enclosed, 12 have front witnesses and 32 still need evidence.",
+        "The frozen 158 sweep found 85,586 front samples across 86,402 groups. Every one of the 816 initial misses now has a follow-up record. 530 local views, 158 outside views, 22 room views, 33 clear approaches, 36 enclosures, 23 directional covers, nine host-dependent backs and five unresolved contacts."
       ],
       "links": [
         {
@@ -3226,6 +3411,10 @@
         {
           "label": "Construction gallery",
           "href": "stock.html"
+        },
+        {
+          "label": "Follow-up by variant",
+          "href": "stock.html#misses"
         },
         {
           "label": "Comparison 1",
@@ -3242,11 +3431,49 @@
         {
           "label": "Comparison 4",
           "href": "L116Return.jpg"
+        },
+        {
+          "label": "Seven",
+          "href": "L116a3d05f2b8d0b.jpg"
+        },
+        {
+          "label": "Roof",
+          "href": "L116ecc618a7ab09.jpg"
         }
       ],
       "gates": [
         "near"
-      ]
+      ],
+      "milestone": {
+        "reviewer": "Codex physical review 160",
+        "score": 85,
+        "scope": "ced93f6f7368bae5b39c499bbb947b4a8a972f975b2c242388f88eafbb85db60",
+        "majorOpen": true,
+        "result": "more physical work",
+        "measurement": "The frozen 158 sweep found 85,586 front samples across 86,402 groups. Every one of the 816 initial misses now has a follow-up record. 530 local views, 158 outside views, 22 room views, 33 clear approaches, 36 enclosures, 23 directional covers, nine host-dependent backs and five unresolved contacts.",
+        "comparison": "Paired images cover 176 construction methods. Of 67 slab groups, 35 are enclosed, 12 have exterior witnesses and 15 have local witnesses. Keep the other five contacts. None of their diagnostic views establishes complete enclosure. Larger crops of two apparently tiny clay tips found that the arena roof backing cuts through the courses.",
+        "remaining": "Correct the twisted arena roof support and retest both distances. Reconcile the new full inventory with placement and host findings. Small or local samples alone cannot establish visual acceptance.",
+        "inputs": {
+          "src/stock_sight.py": "de6d078522b189e79def7e553077993f1775749473c10d464c2fca2222820fce",
+          "src/stock_focus.py": "e61a6e6f854fa9e28f4e3e612a5de6a741386c56a67216a6a785b77a15838841",
+          "src/stock_lens.py": "da786bd3a6c632319972c4e3df1a93b9867ceea6f09e93f24a5e149a7ce366f4",
+          "src/stock_pack.py": "0a07b8a0077ff9e20832b888587fc6c3a2975a9f9bdba902821955613a902cd4",
+          "src/stock_evidence.py": "37f36ba1a340ab18bb0e52eb50d2e6cdd240bab5dcba049b94a7660e6c7d9e89",
+          "src/stock_triage.py": "592d70fd5df004319fd09b63e6d08d81c009a7c0366f7ab0f621529fc4f608e7",
+          "src/stock_followup.py": "2db6a4bec7449a3ee15e6e3613a6ace36561c93b3096953a36cc2deb4217e06a",
+          "src/rings.py": "218b4622a5d5e2e38c98420d026a2c751682bc2680c5e7521bd098604aa92a69"
+        },
+        "evidence": {
+          "Review/Physical/L1-16/fa50871c0def5c6305c47e36293812047d84ab66ce84693e9d6755beba1327d8-triage158.json": "fa50871c0def5c6305c47e36293812047d84ab66ce84693e9d6755beba1327d8",
+          "Review/Physical/L1-16/296e936b8d1b0a02d4196d405553d63fbf6f4456df2a5a17d481a2029eaa96f3-followup158.json.gz": "296e936b8d1b0a02d4196d405553d63fbf6f4456df2a5a17d481a2029eaa96f3",
+          "Review/Physical/L1-16/a3d05f2b8d0b9a7eff2c7fa574ac537deeeab86b4837ca9139ed05de73681673-Seven.jpg": "a3d05f2b8d0b9a7eff2c7fa574ac537deeeab86b4837ca9139ed05de73681673",
+          "Review/Physical/L1-16/2a5ae2e80bdc70216070d69efe943717c548fd4f56f5b1ab2f462dd06f9be22a-Seven.json": "2a5ae2e80bdc70216070d69efe943717c548fd4f56f5b1ab2f462dd06f9be22a",
+          "Review/Physical/L1-16/26deae72b8310c737070d0ad536f36ad21fba5c0f94eaff4a2bddd12f091c58e-ivory.json": "26deae72b8310c737070d0ad536f36ad21fba5c0f94eaff4a2bddd12f091c58e",
+          "Review/Physical/L1-16/ecc618a7ab092106cdf136480df57c7a03eab58e8f964c396d26413cc9942594-Roof.jpg": "ecc618a7ab092106cdf136480df57c7a03eab58e8f964c396d26413cc9942594",
+          "Review/Physical/L1-16/5868ddeb69cfb489ce7cdb130a4e112a7cf9919b1c79367f4f84464dd0b3a55a-final.json": "5868ddeb69cfb489ce7cdb130a4e112a7cf9919b1c79367f4f84464dd0b3a55a"
+        }
+      },
+      "reviewReceipt": "db674ee466a676eda7dda63a675712c1baefc6f50e157df05cc971ac23a654bf"
     },
     {
       "id": "L2-01",

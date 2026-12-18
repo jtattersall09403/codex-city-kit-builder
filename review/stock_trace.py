@@ -406,7 +406,8 @@ def _wrap(fn):
         delta = self._sizes()-before
         if delta:
             frame = sys._getframe(1)
-            self._capture(frame, name, signature, args, kwargs, delta)
+            # A two-sided sheet belongs to the caller's panel, like face().
+            self._capture(frame, 'face' if name=='sheet' else name, signature, args, kwargs, delta)
         return result
     return traced
 
@@ -502,6 +503,7 @@ class TracedFabric(Fabric):
                                   lod=self.lod),origin,source,length,delta])
 
     face = _wrap(Fabric.face)
+    sheet = _wrap(Fabric.sheet)
     box = _wrap(Fabric.box)
     beam = _wrap(Fabric.beam)
     loft = _wrap(Fabric.loft)

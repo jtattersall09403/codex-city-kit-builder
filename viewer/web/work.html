@@ -74,16 +74,16 @@ ul{padding-left:20px;color:var(--sub);font-size:14px}li+li{margin-top:6px}
 <main>
 <h1>Work register</h1>
 <p id="phase"></p>
-<p>Follow a finding from the construction detail to the finished site. Open any item to see the next step, the evidence and what it takes to verify the work.</p>
+<p>Open an item to see its evidence and next step. Items that meet the 90% target can still need a recheck. Earned milestones stay on record even if a later review lowers the rating.</p>
 <p id="notice" role="status">Loading the work register…</p>
 <noscript><a href="work.json">Read the work data</a></noscript>
 <section id="register" hidden>
 <div id="levels" role="group" aria-label="Whole register by level. Choose a level to filter its items."></div>
-<p>Open items await verification. Tested counts items with a recorded test, including those still open.</p>
+<p>Open items await verification. Tested includes open items with a recorded test. <a href="?status=recheck">Show items awaiting recheck</a></p>
 <form role="search">
-<label>Search<input id="q" type="search" placeholder="Item, area, finding or evidence" autocomplete="off"></label>
+<label>Search<input id="q" type="search" placeholder="Item, review, evidence or file" autocomplete="off"></label>
 <label>Level<select id="level"><option value="">All levels</option></select></label>
-<label>Status<select id="status"><option value="">All items</option><option value="open">All open</option>
+<label>Status<select id="status"><option value="">All items</option><option value="open">All open</option><option value="recheck">Needs recheck</option>
 <option value="active">Active</option><option value="retest">Retest</option><option value="paused">Paused</option><option value="queued">Queued</option><option value="blocked">Blocked</option><option value="verified">Verified</option>
 <optgroup label="Testing"><option value="tested">Tested</option><option value="untested">Untested</option></optgroup></select></label>
 <label>Sort by<select id="sort"><option value="progress">Progress</option><option value="active">Active first</option><option value="level">Level and ID</option><option value="area">Area</option><option value="title">Title</option><option value="requires">Most prerequisites</option></select></label>
@@ -116,7 +116,16 @@ const tally=items=>{
  const tested=items.filter(x=>x.tested).length,verified=items.filter(x=>x.status==='verified').length
  return [[items.length-verified,'Open'],[tested,'Tested'],[verified,'Verified']]
 }
+const needsRecheck=v=>Boolean(v.reviewReason)
+const searchText=(v,level)=>[
+ v.id,v.title,v.area,v.status,v.finding,v.next,v.accept,level,
+ ...v.requires,...v.evidence,...v.links.map(x=>x.label),
+ v.review?.comparison,v.review?.measurement,v.review?.remaining,v.replay,
+ needsRecheck(v)?'needs recheck':'',v.reviewReason,...(v.recheck||[]),
+ v.score==null?'':v.score+'%',v.earned==null?'':'earned '+v.earned+'%'
+].join(' ').toLowerCase()
 const chosen=(v,filter)=>!filter||(
+ filter==='recheck'?needsRecheck(v):
  filter==='open'?v.status!=='verified':filter==='tested'?v.tested:
  filter==='untested'?!v.tested:v.status===filter)
 const compareRows=(a,b)=>{
@@ -139,7 +148,7 @@ function query(){
  return p.size?'?'+p:location.pathname
 }
 function renderLevels(){
- $('phase').textContent=(data.phase===4?'Final pass across all levels':'Now working on level '+data.phase+' · '+data.levels[data.phase])+'. Earned milestones stay on record. A later confirmed defect can reopen work. Verification checks the exact build. A dash means no rating yet.'
+ $('phase').textContent=(data.phase===4?'Final pass across all levels':'Now working on level '+data.phase+' · '+data.levels[data.phase])+'. Ratings show the latest review. A dash means no rating yet. Verification checks the exact build.'
  for(const [num,name] of Object.entries(data.levels)){
   $('level').add(new Option('Level '+num,num))
   const all=data.items.filter(v=>String(v.level)===num)
@@ -154,8 +163,8 @@ function renderLevels(){
    figures.append(stat)
   }
   const earned=all.filter(v=>(v.earned??v.score??0)>=90).length
-  const open=all.filter(v=>v.reviewReason).length
-  b.append(figures,node('small',earned+' of '+all.length+' reached 90%'),node('small',(all.length-data.belowTarget[num].length)+' at target · '+open+' to recheck'))
+  const rechecks=all.filter(needsRecheck).length
+  b.append(figures,node('small',earned+' of '+all.length+' have reached 90%'),node('small',(all.length-data.belowTarget[num].length)+' now at target · '+rechecks+' to recheck'))
   b.onclick=()=>{
    $('level').value=$('level').value===num?'':num
    filter()
@@ -283,7 +292,7 @@ try{
   v.requires??=[]
   v.links??=[]
   v.evidence??=[]
-  v.text=[v.id,v.title,v.area,v.status,v.finding,v.next,v.accept,data.levels[v.level],...v.requires,...v.evidence,...v.links.map(x=>x.label)].join(' ').toLowerCase()
+  v.text=searchText(v,data.levels[v.level])
  }
  renderLevels()
  $('register').hidden=false

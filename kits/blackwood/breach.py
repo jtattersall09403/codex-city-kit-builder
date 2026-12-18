@@ -473,15 +473,13 @@ def seep(f,rng,x,y,z,depth,sign=1):
     p=(x,y,z)
     root=(x,y-sign*.218,z-.179)
     strand=[root,p,(x-.032,y,z),(x-.032,root[1],root[2])]
-    f.face('moss',strand)
-    f.face('moss',strand[::-1])
+    f.sheet('moss',strand)
     for i in range(n):
         d=depth*(i+1)/n
         q=(x+.076*sin(1.+i*.713),y+sign*(.012+.036*sin(i*.517)),z-d)
         u=rng.uniform(.03,.073)
         strand=[p,q,(q[0]-.009,q[1],q[2]),(p[0]-.009,p[1],p[2])]
-        f.face('moss',strand)
-        f.face('moss',strand[::-1])
+        f.sheet('moss',strand)
         for s in (-1,1):
             p0,p1,p2=q
             u*=.78 if (i+s//2)%2 else 1.06
@@ -490,8 +488,7 @@ def seep(f,rng,x,y,z,depth,sign=1):
             blade=[q,(p0+s*u,p1+sign*.57*u,p2+.28*u),
                    (p0+s*1.389*u,p1+sign*1.149*u,p2-1.658*u),
                    (p0+.21*s*u,p1+sign*.98*u,p2-1.272*u)]
-            f.face('moss',blade)
-            f.face('moss',blade[::-1])
+            f.sheet('moss',blade)
         p=q
 
 

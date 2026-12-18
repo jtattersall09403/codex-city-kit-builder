@@ -1,0 +1,672 @@
+{
+  "key": "ClothSill",
+  "sourceMetres": [
+    1.44,
+    0.38,
+    0.16
+  ],
+  "scale": [
+    1.15,
+    1.0,
+    1.0
+  ],
+  "metadata": {
+    "freestone": [
+      2,
+      24,
+      1.146
+    ]
+  },
+  "views": [
+    {
+      "profile": "source",
+      "lod": 0,
+      "triangles": 2040,
+      "mesh": "b5f60a53f15e867c42c343e397be7b7a92a0dbf1d4df720e30acf608358dfb6a",
+      "geometry": "15add93df766c23f2bee797cb0cc56ca47a78bea3b6e1ae62fe52caef4fc67db",
+      "owners": "a4aa72ba9f92c19f9b8f8893c63bf4d08087e1c803f863a742e5317b8f69f2c7",
+      "hulls": [
+        [
+          0.0,
+          0.07,
+          0.08,
+          1.44,
+          0.24,
+          0.16,
+          1.0,
+          -0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          -0.12,
+          0.05,
+          1.44,
+          0.14,
+          0.1,
+          1.0,
+          -0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "sockets": [
+        [
+          "bed",
+          0.0,
+          0.07,
+          0.16,
+          0.0
+        ]
+      ],
+      "section": [
+        {
+          "x": -0.52,
+          "seat": 0.15977632999420166,
+          "fall": 0.0499916672706604,
+          "drip": 0.00556635856628418
+        },
+        {
+          "x": 0.0,
+          "seat": 0.15890395641326904,
+          "fall": 0.05357229709625244,
+          "drip": 0.005690574645996094
+        },
+        {
+          "x": 0.52,
+          "seat": 0.15922820568084717,
+          "fall": 0.055402159690856934,
+          "drip": 0.005727291107177734
+        }
+      ],
+      "image": "source-lod0.jpg",
+      "imageSHA256": "70e6fdbf84f4aa908c63224d9755776eee33b49c06b3f133a482cfc875f228cf",
+      "eye": [
+        0.9979864136227452,
+        -1.746476223839804,
+        0.7686106253996942
+      ],
+      "aim": [
+        0.0,
+        0.0,
+        0.08
+      ],
+      "sun": [
+        0.5854008197784424,
+        -0.7836817502975464,
+        0.20772287249565125
+      ],
+      "lens": 38,
+      "width": 320,
+      "height": 240,
+      "ambientSamples": 8,
+      "covered": 11195,
+      "reverse": 0,
+      "materials": {
+        "freestone": [
+          "aabdfcd3c49f20340be56330ada6bcf9c4860b11ae9c3834328f6b55bff082f5",
+          "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+        ]
+      },
+      "pigments": {},
+      "exposed": [
+        {
+          "family": "c64860fa36f92ce2859e1b47",
+          "operator": "loft",
+          "pixels": 11008,
+          "reversePixels": 0,
+          "seenTriangles": 1152,
+          "peakPixels": 61,
+          "peak": [
+            "freestone",
+            1939
+          ],
+          "largestDiscMM": 31.63,
+          "largest": [
+            "freestone",
+            212
+          ]
+        },
+        {
+          "family": "f629b0f0adb048c41e7fc049",
+          "operator": "mixed resampling seam",
+          "pixels": 138,
+          "reversePixels": 0,
+          "seenTriangles": 12,
+          "peakPixels": 35,
+          "peak": [
+            "freestone",
+            2022
+          ],
+          "largestDiscMM": 83.45,
+          "largest": [
+            "freestone",
+            2022
+          ]
+        },
+        {
+          "family": "d1dccdf42bb270762e60f27a",
+          "operator": "facet",
+          "pixels": 49,
+          "reversePixels": 0,
+          "seenTriangles": 4,
+          "peakPixels": 22,
+          "peak": [
+            "freestone",
+            2026
+          ],
+          "largestDiscMM": 56.1,
+          "largest": [
+            "freestone",
+            2026
+          ]
+        }
+      ],
+      "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only."
+    },
+    {
+      "profile": "game",
+      "lod": 0,
+      "triangles": 760,
+      "mesh": "c16b1850dbf108f9ac7e086a5e9c2a9d049d369c099c46d34c8009a03d7aec28",
+      "geometry": "ab201d87170d1d4311b04c84d93f2e2b8f01469b5e4ed1253d2fb0ceac8080a1",
+      "owners": "d1d48aa6522ead72f391f44823f2259fce7d93e7af3f5f54ad8e0d5d453329a4",
+      "hulls": [
+        [
+          0.0,
+          0.07,
+          0.08,
+          1.44,
+          0.24,
+          0.16,
+          1.0,
+          -0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          -0.12,
+          0.05,
+          1.44,
+          0.14,
+          0.1,
+          1.0,
+          -0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "sockets": [
+        [
+          "bed",
+          0.0,
+          0.07,
+          0.16,
+          0.0
+        ]
+      ],
+      "section": [
+        {
+          "x": -0.52,
+          "seat": 0.1595187783241272,
+          "fall": 0.048568129539489746,
+          "drip": 0.0055931806564331055
+        },
+        {
+          "x": 0.0,
+          "seat": 0.15889328718185425,
+          "fall": 0.05358046293258667,
+          "drip": 0.005691647529602051
+        },
+        {
+          "x": 0.52,
+          "seat": 0.15907621383666992,
+          "fall": 0.05396604537963867,
+          "drip": 0.00567626953125
+        }
+      ],
+      "image": "game-lod0.jpg",
+      "imageSHA256": "d79af5698aca5f14cadcf579bbe7080cda9ee2cc7efde45abb6c0284fb12b40c",
+      "eye": [
+        0.9979864136227452,
+        -1.746476223839804,
+        0.7686106253996942
+      ],
+      "aim": [
+        0.0,
+        0.0,
+        0.08
+      ],
+      "sun": [
+        0.5854008197784424,
+        -0.7836817502975464,
+        0.20772287249565125
+      ],
+      "lens": 38,
+      "width": 320,
+      "height": 240,
+      "ambientSamples": 8,
+      "covered": 11192,
+      "reverse": 0,
+      "materials": {
+        "freestone": [
+          "aabdfcd3c49f20340be56330ada6bcf9c4860b11ae9c3834328f6b55bff082f5",
+          "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+        ]
+      },
+      "pigments": {},
+      "exposed": [
+        {
+          "family": "e94b06f2000b5029c1246bcf",
+          "operator": "loft",
+          "pixels": 11005,
+          "reversePixels": 0,
+          "seenTriangles": 416,
+          "peakPixels": 174,
+          "peak": [
+            "freestone",
+            659
+          ],
+          "largestDiscMM": 73.23,
+          "largest": [
+            "freestone",
+            92
+          ]
+        },
+        {
+          "family": "d1dccdf42bb270762e60f27a",
+          "operator": "facet",
+          "pixels": 187,
+          "reversePixels": 0,
+          "seenTriangles": 20,
+          "peakPixels": 35,
+          "peak": [
+            "freestone",
+            742
+          ],
+          "largestDiscMM": 83.45,
+          "largest": [
+            "freestone",
+            742
+          ]
+        }
+      ],
+      "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only."
+    },
+    {
+      "profile": "source",
+      "lod": 1,
+      "triangles": 200,
+      "mesh": "ef96713dde90b746d20eb0138b79d922ef37e0b7f568352a15c5e84d406d1ef5",
+      "geometry": "7e821f382fcf92479e1faa6d7bbb1a68619ccfa181370614f391ad8783f540ef",
+      "owners": "999f75087587040ee318b990bc14bf922b02e202fce80dbdf711203656bed92d",
+      "hulls": [
+        [
+          0.0,
+          0.07,
+          0.08,
+          1.44,
+          0.24,
+          0.16,
+          1.0,
+          -0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          -0.12,
+          0.05,
+          1.44,
+          0.14,
+          0.1,
+          1.0,
+          -0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "sockets": [
+        [
+          "bed",
+          0.0,
+          0.07,
+          0.16,
+          0.0
+        ]
+      ],
+      "section": [
+        {
+          "x": -0.52,
+          "seat": 0.15934085845947266,
+          "fall": 0.05354267358779907,
+          "drip": 0.0055533647537231445
+        },
+        {
+          "x": 0.0,
+          "seat": 0.1588914394378662,
+          "fall": 0.053600311279296875,
+          "drip": 0.005691945552825928
+        },
+        {
+          "x": 0.52,
+          "seat": 0.15946775674819946,
+          "fall": 0.05211609601974487,
+          "drip": 0.005905568599700928
+        }
+      ],
+      "image": "source-lod1.jpg",
+      "imageSHA256": "97fb15b09c7741ce3e8ffbcaab2ccba2a3efb9370202b836e8d7aa69ceb5dba3",
+      "eye": [
+        0.9979864136227452,
+        -1.746476223839804,
+        0.7686106253996942
+      ],
+      "aim": [
+        0.0,
+        0.0,
+        0.08
+      ],
+      "sun": [
+        0.5854008197784424,
+        -0.7836817502975464,
+        0.20772287249565125
+      ],
+      "lens": 38,
+      "width": 320,
+      "height": 240,
+      "ambientSamples": 8,
+      "covered": 11205,
+      "reverse": 0,
+      "materials": {
+        "freestone": [
+          "aabdfcd3c49f20340be56330ada6bcf9c4860b11ae9c3834328f6b55bff082f5",
+          "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+        ]
+      },
+      "pigments": {},
+      "exposed": [
+        {
+          "family": "46d3f38f315d1baa79fb420e",
+          "operator": "loft",
+          "pixels": 11018,
+          "reversePixels": 0,
+          "seenTriangles": 76,
+          "peakPixels": 1163,
+          "peak": [
+            "freestone",
+            99
+          ],
+          "largestDiscMM": 149.34,
+          "largest": [
+            "freestone",
+            52
+          ]
+        },
+        {
+          "family": "3fb1bfbd5683a8c51a2ea0e5",
+          "operator": "facet",
+          "pixels": 187,
+          "reversePixels": 0,
+          "seenTriangles": 20,
+          "peakPixels": 35,
+          "peak": [
+            "freestone",
+            182
+          ],
+          "largestDiscMM": 83.45,
+          "largest": [
+            "freestone",
+            182
+          ]
+        }
+      ],
+      "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only."
+    },
+    {
+      "profile": "game",
+      "lod": 1,
+      "triangles": 200,
+      "mesh": "ef96713dde90b746d20eb0138b79d922ef37e0b7f568352a15c5e84d406d1ef5",
+      "geometry": "7e821f382fcf92479e1faa6d7bbb1a68619ccfa181370614f391ad8783f540ef",
+      "owners": "999f75087587040ee318b990bc14bf922b02e202fce80dbdf711203656bed92d",
+      "hulls": [
+        [
+          0.0,
+          0.07,
+          0.08,
+          1.44,
+          0.24,
+          0.16,
+          1.0,
+          -0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          -0.12,
+          0.05,
+          1.44,
+          0.14,
+          0.1,
+          1.0,
+          -0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "sockets": [
+        [
+          "bed",
+          0.0,
+          0.07,
+          0.16,
+          0.0
+        ]
+      ],
+      "section": [
+        {
+          "x": -0.52,
+          "seat": 0.15934085845947266,
+          "fall": 0.05354267358779907,
+          "drip": 0.0055533647537231445
+        },
+        {
+          "x": 0.0,
+          "seat": 0.1588914394378662,
+          "fall": 0.053600311279296875,
+          "drip": 0.005691945552825928
+        },
+        {
+          "x": 0.52,
+          "seat": 0.15946775674819946,
+          "fall": 0.05211609601974487,
+          "drip": 0.005905568599700928
+        }
+      ],
+      "image": "game-lod1.jpg",
+      "imageSHA256": "97fb15b09c7741ce3e8ffbcaab2ccba2a3efb9370202b836e8d7aa69ceb5dba3",
+      "eye": [
+        0.9979864136227452,
+        -1.746476223839804,
+        0.7686106253996942
+      ],
+      "aim": [
+        0.0,
+        0.0,
+        0.08
+      ],
+      "sun": [
+        0.5854008197784424,
+        -0.7836817502975464,
+        0.20772287249565125
+      ],
+      "lens": 38,
+      "width": 320,
+      "height": 240,
+      "ambientSamples": 8,
+      "covered": 11205,
+      "reverse": 0,
+      "materials": {
+        "freestone": [
+          "aabdfcd3c49f20340be56330ada6bcf9c4860b11ae9c3834328f6b55bff082f5",
+          "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+        ]
+      },
+      "pigments": {},
+      "exposed": [
+        {
+          "family": "46d3f38f315d1baa79fb420e",
+          "operator": "loft",
+          "pixels": 11018,
+          "reversePixels": 0,
+          "seenTriangles": 76,
+          "peakPixels": 1163,
+          "peak": [
+            "freestone",
+            99
+          ],
+          "largestDiscMM": 149.34,
+          "largest": [
+            "freestone",
+            52
+          ]
+        },
+        {
+          "family": "3fb1bfbd5683a8c51a2ea0e5",
+          "operator": "facet",
+          "pixels": 187,
+          "reversePixels": 0,
+          "seenTriangles": 20,
+          "peakPixels": 35,
+          "peak": [
+            "freestone",
+            182
+          ],
+          "largestDiscMM": 83.45,
+          "largest": [
+            "freestone",
+            182
+          ]
+        }
+      ],
+      "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only."
+    }
+  ],
+  "sheetSHA256": "a0b4c3c9ef7a8a1148318447497c5a1b5a10faa939e12071a61c256b89a4912f",
+  "nifSignatureChecked": true,
+  "nifWritten": true,
+  "scope": "Isolated stock. Section measurements, hulls and sockets are unscaled local coordinates. Views use scaled geometry. Native PNG, no compressed map, host or engine test.",
+  "sse": {
+    "key": "ClothSill",
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "writerSHA256": "4b308e7635254439a1d5dfbb745e68dc1cbe6a294b2951cbccdadd6b6d70ff79",
+    "totals": {
+      "near": {
+        "shapes": 1,
+        "triangles": 760,
+        "collisionTriangles": 24,
+        "fileBytes": 20833
+      },
+      "far": {
+        "shapes": 1,
+        "triangles": 200,
+        "collisionTriangles": 0,
+        "fileBytes": 8606
+      }
+    },
+    "meshes": {
+      "near": {
+        "path": "Data/meshes/Argonia/Gideon/ARGGidClothSill.nif",
+        "sha256": "53a3fafe8f539b38ab7fb3069b0f2467325dace3a2c2ba0b70e7a8d1952a30ce",
+        "shapes": 1,
+        "parts": [
+          {
+            "material": "freestone",
+            "triangles": 760,
+            "vertices": 533,
+            "cutout": false
+          }
+        ],
+        "vertices": 533,
+        "triangles": 760,
+        "collisionTriangles": 24,
+        "minHalfUVArea2": 4.0061771869659424e-05,
+        "fileBytes": 20833
+      },
+      "far": {
+        "path": "Data/meshes/Argonia/Gideon/ARGGidClothSill_lod_0.nif",
+        "sha256": "ee4b41a291e5ada0fe759e06757a5dcfa0205140d8cedc8a8f6f312b79746be9",
+        "shapes": 1,
+        "parts": [
+          {
+            "material": "freestone",
+            "triangles": 200,
+            "vertices": 242,
+            "cutout": false
+          }
+        ],
+        "vertices": 242,
+        "triangles": 200,
+        "collisionTriangles": 0,
+        "minHalfUVArea2": 3.795325756072998e-05,
+        "fileBytes": 8606
+      }
+    },
+    "targets": {
+      "stock.json": "fb05ca1fbb2bab02de15104bf27200e47cd0cde745f52dfa27ba3550cbfee6a3",
+      "Data/meshes/Argonia/Gideon/ARGGidClothSill.nif": "53a3fafe8f539b38ab7fb3069b0f2467325dace3a2c2ba0b70e7a8d1952a30ce",
+      "Data/meshes/Argonia/Gideon/ARGGidClothSill_lod_0.nif": "ee4b41a291e5ada0fe759e06757a5dcfa0205140d8cedc8a8f6f312b79746be9",
+      "Data/textures/Argonia/Gideon/freestone.dds": "944af8c142b865ce70f8249ed5f8f0cff431d1b6df5417fbe8a08f41936f8f35",
+      "Data/textures/Argonia/Gideon/freestone_n.dds": "4fe06c2ce2e6122a95e15aec735f98e4b3311d7ef488c54a97452b2906812053"
+    },
+    "scope": "Skyrim SE local stock and readback. No placement or engine test."
+  }
+}

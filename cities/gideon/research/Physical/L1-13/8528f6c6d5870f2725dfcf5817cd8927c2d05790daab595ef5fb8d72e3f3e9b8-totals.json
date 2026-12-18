@@ -1,0 +1,236 @@
+{
+  "integrated": {
+    "source": "76ac4c6513b535bd24feb5025318a4b987c801a5e93396e6a4098051a6c68bdd",
+    "counts": {
+      "section": {
+        "cord": 535
+      },
+      "arrival": {
+        "cord": 2287
+      },
+      "other": {
+        "cord": 3714,
+        "straw": 68,
+        "madder": 4,
+        "smoked": 1
+      }
+    },
+    "triangles": {
+      "Outshut1-0": 33945,
+      "Outshut1-1": 3542,
+      "Outshut2-0": 31061,
+      "Outshut2-1": 2692,
+      "Outshut3-0": 33747,
+      "Outshut3-1": 3364,
+      "Lodge1-0": 66212,
+      "Lodge1-1": 6456,
+      "Lodge2-0": 71560,
+      "Lodge2-1": 7478,
+      "Lodge3-0": 70409,
+      "Lodge3-1": 7024,
+      "Lodge4-0": 66776,
+      "Lodge4-1": 6392,
+      "Lodge5-0": 70749,
+      "Lodge5-1": 7630,
+      "Lodge6-0": 70660,
+      "Lodge6-1": 7228,
+      "Lodge7-0": 68539,
+      "Lodge7-1": 6796,
+      "Lodge8-0": 68045,
+      "Lodge8-1": 6620,
+      "Lodge9-0": 68286,
+      "Lodge9-1": 6776
+    },
+    "front_madder": {
+      "Outshut1-0": 0,
+      "Outshut1-1": 0,
+      "Outshut2-0": 0,
+      "Outshut2-1": 0,
+      "Outshut3-0": 0,
+      "Outshut3-1": 0,
+      "Lodge1-0": 6977,
+      "Lodge1-1": 0,
+      "Lodge2-0": 10818,
+      "Lodge2-1": 0,
+      "Lodge3-0": 3805,
+      "Lodge3-1": 0,
+      "Lodge4-0": 3769,
+      "Lodge4-1": 0,
+      "Lodge5-0": 3796,
+      "Lodge5-1": 0,
+      "Lodge6-0": 7973,
+      "Lodge6-1": 0,
+      "Lodge7-0": 3783,
+      "Lodge7-1": 0,
+      "Lodge8-0": 3803,
+      "Lodge8-1": 0,
+      "Lodge9-0": 4644,
+      "Lodge9-1": 0
+    }
+  },
+  "fixed": {
+    "source": "aaea077bcb762831f8754245f996843d4dc0e59700c66390b8dda02bdc756156",
+    "counts": {
+      "section": {},
+      "arrival": {},
+      "other": {
+        "smoked": 1
+      }
+    },
+    "triangles": {
+      "Outshut1-0": 34269,
+      "Outshut1-1": 3578,
+      "Outshut2-0": 31236,
+      "Outshut2-1": 2728,
+      "Outshut3-0": 33680,
+      "Outshut3-1": 3400,
+      "Lodge1-0": 67429,
+      "Lodge1-1": 6516,
+      "Lodge2-0": 72591,
+      "Lodge2-1": 7514,
+      "Lodge3-0": 71744,
+      "Lodge3-1": 7096,
+      "Lodge4-0": 67991,
+      "Lodge4-1": 6428,
+      "Lodge5-0": 71927,
+      "Lodge5-1": 7666,
+      "Lodge6-0": 71678,
+      "Lodge6-1": 7264,
+      "Lodge7-0": 69624,
+      "Lodge7-1": 6848,
+      "Lodge8-0": 69164,
+      "Lodge8-1": 6656,
+      "Lodge9-0": 69466,
+      "Lodge9-1": 6812
+    },
+    "front_madder": {
+      "Outshut1-0": 31925,
+      "Outshut1-1": 40741,
+      "Outshut2-0": 34056,
+      "Outshut2-1": 41552,
+      "Outshut3-0": 31204,
+      "Outshut3-1": 40856,
+      "Lodge1-0": 30689,
+      "Lodge1-1": 40520,
+      "Lodge2-0": 32133,
+      "Lodge2-1": 40818,
+      "Lodge3-0": 34692,
+      "Lodge3-1": 41511,
+      "Lodge4-0": 33173,
+      "Lodge4-1": 40754,
+      "Lodge5-0": 32028,
+      "Lodge5-1": 40486,
+      "Lodge6-0": 35953,
+      "Lodge6-1": 40131,
+      "Lodge7-0": 30290,
+      "Lodge7-1": 39834,
+      "Lodge8-0": 35060,
+      "Lodge8-1": 40464,
+      "Lodge9-0": 33477,
+      "Lodge9-1": 40459
+    }
+  },
+  "rays": {
+    "front": 1958400,
+    "arrival": 2880000,
+    "authored": 3686400
+  },
+  "triangle_deltas": {
+    "Outshut1-0": [
+      324,
+      0.95
+    ],
+    "Outshut1-1": [
+      36,
+      1.02
+    ],
+    "Outshut2-0": [
+      175,
+      0.56
+    ],
+    "Outshut2-1": [
+      36,
+      1.34
+    ],
+    "Outshut3-0": [
+      -67,
+      -0.2
+    ],
+    "Outshut3-1": [
+      36,
+      1.07
+    ],
+    "Lodge1-0": [
+      1217,
+      1.84
+    ],
+    "Lodge1-1": [
+      60,
+      0.93
+    ],
+    "Lodge2-0": [
+      1031,
+      1.44
+    ],
+    "Lodge2-1": [
+      36,
+      0.48
+    ],
+    "Lodge3-0": [
+      1335,
+      1.9
+    ],
+    "Lodge3-1": [
+      72,
+      1.03
+    ],
+    "Lodge4-0": [
+      1215,
+      1.82
+    ],
+    "Lodge4-1": [
+      36,
+      0.56
+    ],
+    "Lodge5-0": [
+      1178,
+      1.67
+    ],
+    "Lodge5-1": [
+      36,
+      0.47
+    ],
+    "Lodge6-0": [
+      1018,
+      1.44
+    ],
+    "Lodge6-1": [
+      36,
+      0.5
+    ],
+    "Lodge7-0": [
+      1085,
+      1.58
+    ],
+    "Lodge7-1": [
+      52,
+      0.77
+    ],
+    "Lodge8-0": [
+      1119,
+      1.64
+    ],
+    "Lodge8-1": [
+      36,
+      0.54
+    ],
+    "Lodge9-0": [
+      1180,
+      1.73
+    ],
+    "Lodge9-1": [
+      36,
+      0.53
+    ]
+  }
+}

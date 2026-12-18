@@ -1,0 +1,106 @@
+[
+  {
+    "index": 1467,
+    "family": "80da39be5f71d869388e84f8",
+    "sha": "e7eb71f0d23496618e23b0553b8896dfc97688b30c0764ffc4dd40798f4df36a",
+    "ids": [
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151
+    ],
+    "pair": [
+      {
+        "status": "occluded",
+        "towardEye": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "setback": 0.56,
+        "tolerance": 1e-06,
+        "front": 4,
+        "witness": null,
+        "projectedMM2": 2139328.588192712,
+        "residualMM2": 0.0
+      },
+      {
+        "status": "visible",
+        "towardEye": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "setback": 0.56,
+        "tolerance": 1e-06,
+        "front": 4,
+        "witness": {
+          "eye": [
+            0.47368682818594215,
+            0.7357394671440125,
+            3.3973631477184325
+          ],
+          "aim": [
+            0.47368682818594215,
+            0.17409547663736313,
+            3.3973631477184325
+          ],
+          "triangle": 146,
+          "marginMM": 25.430998655443737,
+          "radiusMM": 1.1847608362387285
+        },
+        "projectedMM2": 2139328.588192712,
+        "residualMM2": 11.883017458297983
+      }
+    ]
+  },
+  {
+    "index": 1475,
+    "family": "8b491f683dbc3f935d26efbb",
+    "sha": "a3cbd2e3444d0d1adfb9435bf6d78a0c51461c96f2d5c5dc0368aa60434ed78b",
+    "ids": [
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55
+    ],
+    "pair": [
+      {
+        "status": "occluded",
+        "towardEye": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "setback": 0.56,
+        "tolerance": 1e-06,
+        "front": 4,
+        "witness": null,
+        "projectedMM2": 2139328.588192712,
+        "residualMM2": 0.0
+      },
+      {
+        "status": "occluded",
+        "towardEye": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "setback": 0.56,
+        "tolerance": 1e-06,
+        "front": 4,
+        "witness": null,
+        "projectedMM2": 2139328.588192712,
+        "residualMM2": 0.0
+      }
+    ]
+  }
+]

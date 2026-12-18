@@ -4,16 +4,54 @@ from fittings import lantern,hoop
 from footway import stone
 from roofing import cover_between
 K=math.tan(pi/36)
+def _departure(points):
+ # Vertical discrepancy at the unused corner of each facet on the splay.
+ # A rectangular or planar seat needs no extra stations.
+ a,b,c,d=np.asarray(points,float)
+ out=0.
+ for start,u,v,test in ((a,b,d,c),(b,c,a,d),(c,d,b,a),(d,a,c,b)):
+  n=np.cross(u-start,v-start)
+  if abs(n[2])<1e-8:raise ValueError('Degenerate tile seat')
+  out=max(out,abs((test-start)@n/n[2]))
+ return out
+
+def _pitch(f,P,material,stations,low,high,lip=0):
+ # One continuous thickness section. Advancing along the fall keeps the
+ # same top diagonal as the clay courses. No internal end faces.
+ f.loft(material,[[P(s,t,z+lip*t) for s,z in ((0,low),(1,low),(1,high),(0,high))]
+                  for t in np.linspace(0.,1.,stations+1)])
+
+def _course(f,P,t,u,strips):
+ # The pan follows the chord at its head and mouth. Interpolate down
+ # each rafter at intermediate stations to avoid bridged corners.
+ f.loft('fired',[[P(s,r,z+(.038 if r==u else 0))
+                  for r,z in ((t,-.106),(u,-.106),(u,0.),(t,0.))]
+                 for s in np.linspace(1.,0.,strips+1)])
+
 def tiles(f,corners):
  # Carry each cap from the hanging lip to the masonry seat along a diverging rafter.
  p,q,a,b=corners
  def P(s,t,h=0):return (p*(1-s)+q*s)*(1-t)+(a*(1-s)+b*s)*t+[0,0,h]
  v=[a,b,q,p]
- f.loft('oak',[(np.array(v)-[0,0,d]).tolist() for d in [.197,.056]])
+ departure=_departure(v)
+ dressed=departure>.004
  n=1 if f.lod else max(4,round((math.dist(p,a)+math.dist(q,b))/.779))
+ if dressed:
+  # The backing must follow the same bilinear seat as the cap rolls.
+  stations=min(12 if f.lod else 48,max(3,math.ceil(departure/(.25 if f.lod else .085))))
+  _pitch(f,P,'oak',stations,-.197,-.056)
+  if f.lod:
+   _pitch(f,P,'clay',stations,-.106,0.,.038)
+   n=0
+ else:
+  f.loft('oak',[(np.array(v)-[0,0,d]).tolist() for d in [.197,.056]])
  for j in range(n):
   t=j/n;u=1. if j==n-1 else (j+1.074)/n
-  f.loft('clay' if f.lod else 'fired',[[P(s,r,z+(.038 if r==u else 0)) for s,r in [(0,u),(1,u),(1,t),(0,t)]] for z in [-.089,.0]])
+  if dressed:
+   strips=min(11,max(1,math.ceil(departure*(u-t)/.056)))
+   _course(f,P,t,u,strips)
+  else:
+   f.loft('clay' if f.lod else 'fired',[[P(s,r,z+(.038 if r==u else 0)) for s,r in [(0,u),(1,u),(1,t),(0,t)]] for z in [-.089,.0]])
   if f.lod:continue
   for k in range(11):
    s=(k+.5)/11;w=f.r.uniform(.058,.078)
@@ -205,7 +243,7 @@ def valance(f):
    for c,d in zip(steps,steps[1:]):
     q=[point(a,c),point(a,d),point(b,d),point(b,c)]
     mat='straw' if (c==.857 or j%2) else 'madder'
-    for s in (1,-1):f.face(mat,q[::s],uv=[(u*.23,v*.548)for u,v in [(a,c),(a,d),(b,d),(b,c)][::s]])
+    f.sheet(mat,q,uv=[(u*.23,v*.548)for u,v in [(a,c),(a,d),(b,d),(b,c)]])
 
 def register(lib):
  lib['RimValance']=valance

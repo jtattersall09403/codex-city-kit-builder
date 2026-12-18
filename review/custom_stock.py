@@ -5,10 +5,20 @@ python custom_stock.py --src . --bake --out work/ClothSill --verify
 
 Use --src /path/to/checkout for split kit sources, or --src /path/to/prepared/src.
 Use --bake for a temporary native set. Alternatively --site needs index.json, freestone.png and freestone_n.png under
-materials/. The game writer call is checked by signature only. No NIF is emitted.
+materials/. By default the game writer call is checked by signature only. No NIF is emitted.
+
+For optional Skyrim SE export, use a prepared site with freestone_r.png too,
+a compiled SSE writer and the project containing tools.navmesh on PYTHONPATH.
+Supply two fresh separate output directories outside the prepared site.
+
+python custom_stock.py --site work/Gideon --out work/ClothSill --writer bin/write --game-out work/SillGame
+
+Repeat the same command with --verify to rebuild both outputs temporarily and
+check proof files, stock.json and every recorded NIF and DDS. Only views use
+--scale. The two meshes in the game output use the local unit-scale model.
 """
 import argparse
-from contextlib import chdir
+from contextlib import chdir, ExitStack
 import hashlib
 import inspect
 import json
@@ -108,7 +118,7 @@ def load_kit(root):
     return stock_pack, stock_lens, stock_build
 
 
-def run(site, src, out, scale, width):
+def run(site, src, out, scale, width, *, writer=None, game=None):
     pack, lens, builder = load_kit(src)
     mats = site/'materials'
     meta = {'freestone': json.loads((mats/'index.json').read_text())['freestone']}
@@ -158,7 +168,47 @@ def run(site, src, out, scale, width):
     report = dict(key=KEY, sourceMetres=SIZE, scale=scale, metadata=meta, views=records,
                   sheetSHA256=digest(out/'proof.jpg'), nifSignatureChecked=True, nifWritten=False,
                   scope='Isolated stock. Section measurements, hulls and sockets are unscaled local coordinates. Views use scaled geometry. Native PNG, no compressed map, host or engine test.')
+    if game is not None:
+        report['sse'] = export_game(builder, site, writer, game, records)
+        report['nifWritten'] = True
     (out/'proof.json').write_text(json.dumps(report, indent=2, allow_nan=False)+'\n')
+
+
+def export_game(builder, site, writer, game, records):
+    """Bind stock_build's NIF and DDS readbacks to the same local game meshes."""
+    stock = builder.generate(site, [KEY], game, registry={KEY:sill},
+                             writer=writer, leafcards=False)
+    require(stock['writerSHA256']==digest(writer), 'SSE writer changed')
+    targets = {'stock.json':digest(game/'stock.json')}
+    views = {r['lod']:r for r in records if r['profile']=='game'}
+    for lod, level in enumerate(('near','far')):
+        view = views[lod]
+        model = stock['game'][KEY][level]
+        data = stock['meshes'][KEY][level]
+        # generate() decodes NIF shapes, UVs and collisions. Check its actual
+        # counts against the independent traced pack, before --scale.
+        require(model['carrier']==view['mesh'], f'{level} mesh differs from proof')
+        totals = dict(shapes=len(data['parts']), triangles=view['triangles'],
+                      collisionTriangles=0 if lod else 12*len(view['hulls']),
+                      fileBytes=(game/data['path']).stat().st_size)
+        require(stock['totals'][level]==totals and all(data[k]==v for k,v in totals.items())
+                and totals['shapes']==1 and sum(p['triangles'] for p in data['parts'])==view['triangles'],
+                f'{level} readback differs from proof')
+        targets[data['path']] = data['sha256']
+    textures = stock['textures']
+    maps = textures['materials']['freestone']['maps']
+    require(set(maps)=={'freestone.dds','freestone_n.dds'}, 'Missing compressed maps')
+    for name, info in maps.items():
+        targets[str(Path(textures['directory'])/name)] = info['sha256']
+    check_targets(game, targets)
+    return dict(key=KEY, scale=[1,1,1], writerSHA256=stock['writerSHA256'],
+                totals=stock['totals'], meshes=stock['meshes'][KEY],
+                targets=targets, scope='Skyrim SE local stock and readback. No placement or engine test.')
+
+
+def check_targets(game, targets):
+    for name, sha in targets.items():
+        require(digest(game/name)==sha, f'Game target differs for {name}')
 
 
 def example_materials(site, src):
@@ -175,7 +225,9 @@ def example_materials(site, src):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--site', type=Path, default=Path.cwd())
+    parser.add_argument('--site', type=Path)
+    parser.add_argument('--writer', type=Path, help='Compiled SSE writer, requires --site and --game-out')
+    parser.add_argument('--game-out', type=Path, help='Separate directory for SSE stock, requires --site and --writer')
     parser.add_argument('--src', type=Path)
     parser.add_argument('--bake', action='store_true', help='Generate native freestone in temporary storage')
     parser.add_argument('--out', type=Path, required=True)
@@ -183,23 +235,46 @@ def main():
     parser.add_argument('--scale', type=float, nargs=3, default=[1.15,1.,1.])
     parser.add_argument('--verify', action='store_true', help='Rebuild temporarily and compare all recorded results')
     args = parser.parse_args()
-    src = (args.src or args.site/'src').resolve()
+    if args.writer or args.game_out:
+        if not (args.site and args.writer and args.game_out) or args.bake:
+            parser.error('SSE export requires --site, --writer and --game-out together without --bake')
+    site = (args.site or Path.cwd()).resolve()
+    src = (args.src or site/'src').resolve()
     out = args.out.absolute()
-    if not args.verify and out.exists():
-        parser.error('Use a fresh output or --verify')
-    out.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=out.parent) as temp:
+    destinations = [out]
+    if args.game_out:
+        target = args.game_out.absolute()
+        if (target.resolve().is_relative_to(out.resolve()) or out.resolve().is_relative_to(target.resolve())
+                or any(p.resolve().is_relative_to(site) for p in (out,target))):
+            parser.error('Use separate output directories outside the prepared site')
+        destinations.append(target)
+    for path in destinations:
+        if not args.verify and (path.exists() or path.is_symlink()):
+            parser.error('Use a fresh output or --verify')
+        if args.verify and not path.is_dir():
+            parser.error(f'Missing output directory {path}')
+    for path in destinations:
+        path.parent.mkdir(parents=True, exist_ok=True)
+    with ExitStack() as stack:
+        temp = stack.enter_context(tempfile.TemporaryDirectory(dir=out.parent))
+        game = None
+        if args.game_out:
+            stage = stack.enter_context(tempfile.TemporaryDirectory(dir=target.parent))
+            game = Path(stage)/'stock'
         fresh = Path(temp)/'proof'
         fresh.mkdir()
-        site = args.site.resolve()
         if args.bake:
             site = Path(temp).resolve()
             example_materials(site, src)
-        run(site, src, fresh, args.scale, args.width)
+        run(site, src, fresh, args.scale, args.width, writer=args.writer, game=game)
         if args.verify:
             for path in fresh.iterdir():
                 require(digest(path)==digest(out/path.name), f'Replay differs for {path.name}')
+            if game:
+                check_targets(target, json.loads((fresh/'proof.json').read_text())['sse']['targets'])
         else:
+            if game:
+                game.rename(target)
             fresh.rename(out)
     print('Verified' if args.verify else 'Created', out/'proof.json')
 

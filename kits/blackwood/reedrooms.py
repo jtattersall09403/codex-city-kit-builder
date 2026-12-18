@@ -14,10 +14,10 @@ APOTHEM=3.209
 VENTS=(2,4,7,10)
 PITCH=pi/6
 
-def stick(f,a,b,d,mat='drift',*,caps=False):
+def stick(f,a,b,d,mat='drift',*,caps=True):
  if mat=='cord' and d<.039:
-  # A captive binding terminates inside its pole. Free weft ends
-  # need one triangle at each cut to close the triangular strand.
+  # A single triangle closes each cut. Only a weft with known
+  # bearings in the end posts may omit both returns.
   ax=np.array(b)-a;ax=ax/hypot(*ax)
   u=np.cross(ax,[0,0,1] if abs(ax[2])<.95 else [0,1,0]);u=u/np.linalg.norm(u)
   v=np.cross(ax,u)
@@ -27,35 +27,70 @@ def stick(f,a,b,d,mat='drift',*,caps=False):
 def lash(f,x,y,z,r,turns=3,axis=2):
  # Alternately opposed crossed turns cinch the twin horizontal wraps.
  if f.lod:return
+ from fibre_stock import strand
  d=min(.031,r*.31)
+ # Close each binding as a single compressed bundle. The shared
+ # valleys replace hidden sidewalls between adjacent turns. The
+ # continuous inner return covers the gaps left by a bent stem.
+ sides=9 if f.profile!='game' or r>.14 else (8 if r>.1 else 6)
  with f.at(x,y,z,axes=np.roll(np.eye(3),axis-2,axis=0)):
-  for k in range(turns):
-   ang=f.r.random()*tau;tilt=.48 if k<turns-1 else 1.37
-   t=(k-(turns-1)/2)*d*.92
-   def ring(h,R):
-    return [(R*cos(a),R*sin(a),t+h+d*tilt*cos(a-ang)) for a in np.arange(9)*tau/9]
-   f.loft('cord',[ring(-d*.53,r*.966),ring(d*.038,r+d*.512),ring(d*.55,r*.971)],cap=False)
+  phase=[f.r.random()*tau for _ in range(turns)]
+  angles=np.arange(sides)*tau/sides
+  def ring(t,R,a):
+   return [(R*cos(u),R*sin(u),d*(t+.64*cos(u-phase[0])+.144*cos(u-a))) for u in angles]
+  level=-(turns-1)*.46
+  rows=[ring(level-.53,r-d*.365,phase[0])]
+  for k,a in enumerate(phase):
+   rows.append(ring(level+.028,r+d*.512,a))
+   rows.append(ring(level+.48,r+d*(.032 if k+1<turns else -.365),a))
+   level+=.92
+  f.loft('cord',rows+rows[:1],cap=False)
   if r>.068:
    for sign in (-1,1):
-    def edge(t):return ((r+d*.598)*sin(t),(r+d*.598)*cos(t),sign*d*t*1.87)
-    for k in range(-2,2):stick(f,edge(k*.468),edge((k+1)*.468),d*.94,'cord')
-def rhomb(f,x,y,z,w,h,ink='straw',fill='madder'):
+    # One continuous strand for each diagonal. Feed both ends back
+    # into the nearest turns rather than leaving mitres open.
+    def edge(t):
+     a=r+d*(.598-.91*(t/.936)**4)
+     return (a*sin(t),a*cos(t),sign*d*t*1.21)
+    strand(f,[edge(k*.468) for k in range(-2,3)],d*.542,sides=3)
+def rhomb(f,x,y,z,w,h,ink='straw',fill='madder',*,layer=.004):
  # Four nested bands in the plane of the weave. Positive Y faces the room.
  if f.lod:return
  for j,(pct,mat) in enumerate(((1,ink),(.861,fill),(.473,ink),(.322,fill))):
-  a=w*pct/2;b=h*pct/2;t=y+.004*j
+  a=w*pct/2;b=h*pct/2;t=y+layer*j
   f.face(mat,[(x-a,t,z),(x,t,z+b),(x+a,t,z),(x,t,z-b)])
-def border(f,L,z,h,trim,*,free_ends=False):
+def _selvedge(f,L):
+ # The weft is nipped in a continuous bound reed at each free side.
+ # Oval rather than round, to gather both the inset and raised courses.
+ # Set the ends into the low and high rails and alternate the lash bevels.
+ n=8 if f.profile=='game' else 14
+ for side in (-1,1):
+  x=side*(L*.5-.014)
+  def section(z,relief=0,slope=0,phase=0):
+   return [(x+(.029+relief)*cos(t),.040+(.053+relief)*sin(t),
+            z+side*slope*cos(t+phase)) for t in np.arange(n)*tau/n]
+  f.loft('cord',[section(.108),section(1.172,.002),section(2.046)])
+  # A diagonal cinch at the rails and a cross-lashing in the hand zone.
+  for at,fall,phase,mat,lift in ((.791,.014,.27,'madder',.006),
+                                 (1.439,-.030,1.14,'cord',.006),
+                                 (1.442,.032,1.14,'madder',.010),
+                                 (1.949,.018,.47,'madder',.006)):
+   f.loft(mat,[section(at+offset,lift,fall,phase) for offset in (-.009,.009)])
+
+def border(f,L,z,h,trim,*,free_ends=False,mounted=False):
  f.box('madder' if trim!='straw' else 'umber',0,.021,z,L,.022,h)
  for s in (-1,1):
+  if mounted:f.box('drift',s*L*.5,.033,z,.069,.126,h+.143,.006)
   v=z+s*h*.5
   stick(f,(-L/2,.051,v),(L/2,.051,v),.074)
   if not f.lod:
-   stick(f,(-L/2,.063,v+.044*s),(L/2,.063,v+.044*s),.032,'cord',caps=free_ends)
+   reach=L*.5-.014 if free_ends else L*.5
+   stick(f,(-reach,.063,v+.044*s),(reach,.063,v+.044*s),.032,'cord',caps=free_ends)
  if f.lod:return
  n=max(2,round(L/.522))
  for i in range(n):
-  rhomb(f,(i+.5-n/2)*L/n,.043,z,L/n*.944,h*.932,'cord','madder' if trim!='straw' else 'umber')
+  rhomb(f,(i+.5-n/2)*L/n,.033 if mounted else .043,z,L/n*.944,h*.932,
+        'cord','madder' if trim!='straw' else 'umber',layer=.001 if mounted else .004)
 def banner(f,x,y,top,w,h,trim):
  # Pinned to the beam, warped at the lower points with individual plied tassels.
  stick(f,(x-w*.63,y,top),(x+w*.63,y,top),.057)
@@ -84,12 +119,14 @@ def banner(f,x,y,top,w,h,trim):
   if j%2==0:
    f.turn('straw',X,Y,[(Z-length-.101,.036),(Z-length,.015),(Z-length+.028,.022)],6)
  for i in range(2):rhomb(f,x,y+.087,top-h*(.241+.383*i),w*.892,h*.356,'cord','madder')
-def panel(f,L,H,trim,vent=False,rise=0,stone=False,*,free_ends=False):
+def panel(f,L,H,trim,vent=False,rise=0,stone=False,*,free_ends=False,mitred=False):
  # Woven panel normal points into +Y. The inner skin sits at Y=0.
  half=L*.5+.027
  f.slab('wicker',[(-half,-.12),(half,-.12),(half,H+rise),(-half,H)],-.073,.146)
  f.hit(0,-.034,min(H,H+rise)*.5,L,.232,min(H,H+rise))
- border(f,L,.493,.532,trim,free_ends=free_ends)
+ # A raised rail can show its ends past an angled corner post even
+ # when the recessed weft behind it remains captive.
+ border(f,L,.493,.532,trim,free_ends=free_ends or mitred)
  for z in (.115,2.047):
   stick(f,(-half,.041,z),(half,.044,z+.009),.107)
  n=max(3,round(L/.322))
@@ -109,15 +146,18 @@ def panel(f,L,H,trim,vent=False,rise=0,stone=False,*,free_ends=False):
   for z in (.827,2.018):
    if i%2:lash(f,x,.019,z,.034,2)
  if not f.lod:
+  if free_ends:_selvedge(f,L)
+  reach=L*.5-.014 if free_ends else half
   for j in range(19):
    z=.869+j*.061
-   stick(f,(-half,.017,z),(half,.021,z+f.r.uniform(-.022,.022)),f.r.uniform(.022,.037),'cord',caps=free_ends)
+   stick(f,(-reach,.017,z),(reach,.021,z+f.r.uniform(-.022,.022)),f.r.uniform(.022,.037),'cord',caps=free_ends)
   for i in range(1,n):
    x=L*(i/n-.5)
    for j in (0,1):
     z=.934+((i*3)%7)*.068+j*.622
-    stick(f,(x-.031,.057,z-.083),(x+.032,.053,z+.063),.017,'cord')
-    stick(f,(x-.029,.051,z+.085),(x+.031,.057,z-.057),.015,'cord')
+    # The crossing sinks into the outer reed and the adjacent weft.
+    stick(f,(x-.031,.039,z-.083),(x+.032,.038,z+.063),.017,'cord')
+    stick(f,(x-.029,.042,z+.085),(x+.031,.041,z-.057),.015,'cord')
  if vent:
   f.box('shadow',0,.046,2.432,1.074,.109,.686)
   f.box('quarry',0,.111,2.432,.954,.042,.574)
@@ -138,7 +178,12 @@ def entry(f,h,offset):
   for z in (.19,1.038,2.056):lash(f,s*.836,-.033,z,.181)
  stick(f,(-1.138,.053,2.364),(1.138,.053,2.364),.221)
  f.box('drift',0,-.018,-.048,1.824,.793,.167,.017)
- border(f,1.637,2.554,.202,'madder')
+ # Seat the woven band on the room side of the header, ahead of
+ # the transverse pole. The end blocks receive both parallel cords.
+ L=1.637;z=2.493
+ f.box('drift',0,.108,z,L,.182,.23,.008)
+ with f.at(y=.184):
+  border(f,L,z,.202,'madder',mounted=True)
 def floorboards(f,w,d,lodge):
  # A continuous dark substrate receives the riven boards and seals plank gaps.
  f.box('drift',0,0,-.181,w,d,.165)
@@ -208,11 +253,17 @@ def mat(f,r,trim):
  n=24 if f.lod else 48
  f.turn('madder' if trim!='straw' else 'wicker',0,0,[(.002,r+.067),(.018,r+.051)],n)
  if f.lod:return
+ def p(t,d,z):return (d*cos(t),d*sin(t),z)
+ # Share the triangular section at each mitre. The rim stays closed
+ # without adding two end triangles to every short length of cord.
+ for radius in (r+.036,r-.128,.898*r,.39*r,.282*r):
+  rows=[[p(i*tau/n,radius+.01327*cos(t),.021-.01327*sin(t))
+         for t in (0,tau/3,2*tau/3)] for i in range(n)]
+  f.loft('cord',rows+rows[:1],cap=False)
  for i in range(n):
   a=tau*i/n;b=a+tau/n
-  def p(t,d,z):return (d*cos(t),d*sin(t),z)
-  for t,m in ((r+.036,'cord'),(r,'straw'),(r-.128,'cord'),(.665*r,'straw'),(.898*r,'cord'),(.39*r,'cord'),(.282*r,'cord')):
-   stick(f,p(a,t,.021),p(b,t,.021),.023,m)
+  stick(f,p(a,r,.021),p(b,r,.021),.023,'straw')
+  stick(f,p(a,.665*r,.021),p(b,.665*r,.021),.023,'straw')
   if i%2==0:
    f.face('straw',[p(a,r-.067,.027),p(b,r-.013,.027),p(b+tau/n,r-.067,.027),p(b,r-.117,.027)])
 def lodge(f,h):
@@ -226,7 +277,7 @@ def lodge(f,h):
  for i in range(12):
   with f.at(0,0,0,i*PITCH):
    with f.at(0,-R):
-    if i:panel(f,span,3.992,trim,vent=i in VENTS)
+    if i:panel(f,span,3.992,trim,vent=i in VENTS,mitred=True)
     else:entry(f,4.062,-.082)
     stick(f,(-span*.52,.043,3.575),(span*.52,.049,3.598),.086)
     # Each post meets a principal rafter and carries two bracing knees.
@@ -298,10 +349,19 @@ def hearth(f,kind,w,d,z,h):
  f.loft('umber',[ring(base,size),ring(base+.212,size-.043),ring(top,.284),ring(high,.265),ring(high,.194),ring(top,.194),ring(base+.144,size-.126),ring(base,size-.093),ring(base,size)],cap=False)
  for b,R in ((base,size),(top,.273),(high-.32,.259)):
   for j,(a,v) in enumerate(zip(ring(b,R),np.roll(ring(b,R),1,axis=0))):stick(f,a,v,.073,'umber')
- for j in range(n):
-  with f.at(0,.132*wall,0,j*tau/n):
-   with f.at(0,-(size-.021)*(.883+.115*abs(sin(j*tau/n))),base+.135,pi):
-    rhomb(f,0,.021,0,.269,.119,'straw','madder')
+ # Follow the real trapezoidal faces of the flared hood. A radial
+ # frame would lift each diamond away from the elliptical return.
+ if not f.lod:
+  lo=np.array(ring(base,size))
+  hi=np.array(ring(base+.212,size-.043))
+  for j in range(n):
+   e=lo[j-1]-lo[j];width=np.linalg.norm(e)
+   u=e/width
+   bot=(lo[j-1]+lo[j])*.5;toprow=(hi[j-1]+hi[j])*.5
+   slope=toprow-bot
+   out=np.cross(slope,u);out/=np.linalg.norm(out)
+   with f.at(*(bot+slope*(.135/.212)),axes=np.column_stack((u,out,np.cross(u,out)))):
+    rhomb(f,0,.001,0,min(.269,width*.85),.119,'straw','madder',layer=.001)
  f.socket('fire',0,0,z+.163)
  f.socket('flue',0,.132*wall,high)
 def mount(f,kind,w,d,z,h):
@@ -320,7 +380,7 @@ def mount(f,kind,w,d,z,h):
    timber(f,(s*(w/2-.036),0,0),(s*(w/2-.036),0,z+.106),.081)
   for q in (.188,z):stick(f,(-w/2,0,q),(w/2,0,q),.121)
   B('wicker',0,0,z*.5,w-.128,.078,z-.263)
-  with f.at(0,-.067,0,pi):border(f,w-.16,.553,.364,h['trim'])
+  with f.at(0,-.024,0,pi):border(f,w-.16,.553,.364,h['trim'],mounted=True)
   f.hit(0,0,z*.5,w,d,z)
   return
  # Through-pegged work surface, supported by short cross bearers and a tension rail.
