@@ -5,7 +5,9 @@
 
 HEIGHTMAP is float32 game units, north-up, row 0 the north edge, one sample every 128 units, as the
 skyrim-argonia terrain build writes it (its terrain_build row gives the origin). The city field is
-work/Gideon/survey/height.npy in metres above water, two samples a metre. Registration is the staging
+SITE/survey/height.npy (default work/Gideon) in metres above water, two samples a metre. The report
+regions, the named sites and the ground and water the built work requires come from the site's
+plans/terrain-delta.json (cities/gideon/terrain-delta.json). Registration is the staging
 transform: world = anchor + 70 * (east, north) metres, water at the world's own level. Nothing is written
 to either project. Positive difference means the world must be raised to meet the city (fill)."""
 import argparse,json
@@ -185,17 +187,55 @@ def shade(z,water=0.):
     sea=np.array([70,110,128.])+(np.array([28,52,74.])-np.array([70,110,128.]))*np.clip(-z/5,0,1)[...,None]
     return np.clip(np.where((z>water)[...,None],land*light,sea),0,255).astype(np.uint8)
 
+def rect(x,y,bounds):
+    """Samples strictly inside [west, south, east, north]."""
+    w,s,e,n=bounds;return (x>w)&(x<e)&(y>s)&(y<n)
+
+def area(term,x,y,city,wall,ring,routes,sites,hosts):
+    """One site-file term: every key it names must hold (AND). Keys: all, wall, outside (not inside the
+    curtain), above / atMost (city height), curtain (half width of a band on the ring), rect, disc with
+    radius (a named site or [x, y]), roads with half (corridors along index routes), hosts (boxes of
+    surveyed placements: labels, prefix, kinds, pad)."""
+    m=np.ones(x.shape,bool)
+    if term.get('wall'):m&=wall
+    if term.get('outside'):m&=~wall
+    if 'above' in term:m&=city>term['above']
+    if 'atMost' in term:m&=city<=term['atMost']
+    if 'curtain' in term:m&=corridor(x,y,ring+ring[:1],term['curtain'])
+    if 'rect' in term:m&=rect(x,y,term['rect'])
+    if 'disc' in term:
+        c=term['disc'];m&=disc(x,y,sites[c] if isinstance(c,str) else c,term['radius'])
+    if 'roads' in term:
+        ways=np.zeros(x.shape,bool)
+        for k in term['roads']:
+            if k in routes:ways|=corridor(x,y,routes[k],term['half'])
+        m&=ways
+    if 'hosts' in term:m&=cover(x,y,hosts(term['hosts']),term['hosts'].get('pad',0.))
+    return m
+
+def any_of(terms,*args):
+    out=np.zeros(args[0].shape,bool)
+    for t in terms:out|=area(t,*args)
+    return out
+
+def missing(spec,routes):
+    """Route names the site file asks for that the survey index does not hold. Reported, never ignored."""
+    named={k for t in spec.get('regions',[])+spec['required']['land']+spec['required']['water'] for k in t.get('roads',[])}
+    return sorted(named-set(routes))
+
 def main():
     cli=argparse.ArgumentParser(description=__doc__.split('\n')[0])
     cli.add_argument('heightmap');cli.add_argument('--origin',nargs=2,type=float,required=True);cli.add_argument('--anchor',nargs=2,type=float,required=True)
-    cli.add_argument('--site',default='work/Gideon');cli.add_argument('--out',default='work/Gideon/Review');cli.add_argument('--water',type=float,default=0.)
-    cli.add_argument('--watch',nargs=2,type=float,help='project pin of the watch in metres from the anchor, if it differs from the survey')
-    a=cli.parse_args();site=Path(a.site);out=Path(a.out)
+    cli.add_argument('--site',default='work/Gideon');cli.add_argument('--out',default=None,help='default SITE/Review');cli.add_argument('--water',type=float,default=0.)
+    cli.add_argument('--spec',help='regions and required ground, default SITE/plans/terrain-delta.json')
+    cli.add_argument('--watch',nargs=2,type=float,help='project pin of the moved site in metres from the anchor, if it differs from the survey')
+    a=cli.parse_args();site=Path(a.site);out=Path(a.out) if a.out else site/'Review'
+    spec=json.loads(Path(a.spec or site/'plans/terrain-delta.json').read_text())
     import sys;sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'review'));import macro
     from scipy.ndimage import map_coordinates
     plan=json.loads((site/'survey/plan.json').read_text());field=np.load(site/'survey/height.npy');x0,y1=macro.loc(plan,[0,0])
-    world=np.load(a.heightmap,mmap_mode='r')
-    x,y=grid(a.anchor,x0,y1,plan['metres'][0]);ok=(x>=x0)&(x<=x0+600)&(y<=y1)&(y>=y1-600)
+    world=np.load(a.heightmap,mmap_mode='r');W,H=plan['metres']
+    x,y=grid(a.anchor,x0,y1,W);ok=(x>=x0)&(x<=x0+W)&(y<=y1)&(y>=y1-H)
     x,y=x[ok.any(1)][:,ok.any(0)],y[ok.any(1)][:,ok.any(0)]
     city=map_coordinates(field,[(y1-y)*2,(x-x0)*2],order=1,mode='nearest');real=register(world,a.origin,a.anchor,x,y,a.water)
     import gzip,sqlite3
@@ -203,26 +243,25 @@ def main():
     routes={}
     for r,ax,ay,bx,by in db.execute("select route,ax,ay,bx,by from segment where route like 'road/%' order by route,step"):
         routes.setdefault(r,[]).append((ax,ay));routes[r].append((bx,by))
-    castle=db.execute("select avg((lo_x+hi_x)/2),avg((lo_y+hi_y)/2) from placement p join host h on h.id=p.host where h.label='Giovesse'").fetchone()
-    watch=db.execute("select x,y from host where label='Watch'").fetchone()
-    ring=macro.solved(plan,{l:(u,v) for l,u,v in db.execute('select label,x,y from host')})
-    wall=inside(x,y,ring);outer=np.zeros(x.shape,bool)
-    for k in ('road/route-east','road/route-south','road/route-castle-road','road/route-giovesse'):outer|=corridor(x,y,routes[k],6.)
-    outer&=~wall
-    regions={'Whole 600 m survey':np.ones(x.shape,bool),'Inside the curtain':wall,'Civic hill terrace':wall&(city>9),
-        'Lower town inside the curtain':wall&(city<=9),'Curtain band, 12 m either side':corridor(x,y,ring+ring[:1],12.),
-        'Quay and Saxhleel water, west':(x<-80)&(x>-180)&(y>-52)&(y<77),'Giovesse mound and hamlet, 80 m':disc(x,y,castle,80.),
-        'South Watch, 40 m':disc(x,y,watch,40.),'Roads beyond the gates, 6 m either side':outer,
-        'Twyllbek gardens':disc(x,y,(19.3,-99.),22.)}
-    report=dict(heightmap=str(a.heightmap),origin=a.origin,anchor=a.anchor,water=a.water,sampleMetres=round(STEP/UNITS,3),
-        regions={k:compare(city,real,m) for k,m in regions.items() if m.any()})
+    host={l:(u,v) for l,u,v in db.execute('select label,x,y from host')}
+    sites={k:macro.where(db,v,host) for k,v in spec.get('sites',{}).items()}
+    ring=macro.solved(plan,host)
+    def hosts(q):
+        """Boxes of placements whose host has one of the labels, label prefixes (case as SQL LIKE) or kinds."""
+        terms=[('h.label=?',v) for v in q.get('labels',[])]+[('h.label like ?',v+'%') for v in q.get('prefix',[])]+[('h.kind=?',v) for v in q.get('kinds',[])]
+        if not terms:return []
+        return db.execute("select lo_x,lo_y,hi_x,hi_y from placement p join host h on h.id=p.host where "+' or '.join(t for t,_ in terms),[v for _,v in terms]).fetchall()
+    wall=inside(x,y,ring);args=(x,y,city,wall,ring,routes,sites,hosts)
+    report=dict(heightmap=str(a.heightmap),origin=a.origin,anchor=a.anchor,water=a.water,sampleMetres=round(STEP/UNITS,3),missingRoutes=missing(spec,routes),
+        regions={t['name']:compare(city,real,m) for t in spec.get('regions',[]) if (m:=area(t,*args)).any()})
+    if report['missingRoutes']:print('Routes named in the site file but not in the survey index:',report['missingRoutes'])
     if a.watch:
-        dx,dy=a.watch[0]-watch[0],a.watch[1]-watch[1];m=disc(x,y,watch,40.)
-        moved=register(world,a.origin,a.anchor,x[m]+dx,y[m]+dy,a.water)
-        report['regions']['South Watch at the project pin, 40 m']=compare(city[m],moved)
+        moved=spec['moved'];c=sites[moved['site']]
+        dx,dy=a.watch[0]-c[0],a.watch[1]-c[1];m=disc(x,y,c,moved['radius'])
+        report['regions'][moved['name']]=compare(city[m],register(world,a.origin,a.anchor,x[m]+dx,y[m]+dy,a.water))
     P=lambda u,v:((u-x[0,0])/(STEP/UNITS),(y[0,0]-v)/(STEP/UNITS))
     lines=[[P(*p) for p in ring+ring[:1]]]+[[P(*p) for p in l] for l in routes.values()]
-    labels=[(P(0,0),'Gideon'),(P(*castle),'Giovesse'),(P(*watch),'South Watch')]
+    labels=[(P(*(sites[at] if isinstance(at,str) else at)),text) for text,at in spec.get('labels',[])]
     d=city-real
     sheet([('City landform, m above water',shade(city)),('World heightmap, m above water',shade(real)),
            ('City minus world: red fill, blue cut, full colour at 10 m',colour(d))],out/'terrain-delta.jpg',2,lines,labels)
@@ -230,18 +269,10 @@ def main():
     wet[(city<=0)&(real<=0)]=(120,160,180);wet[(city>0)&(real<=0)]=(190,60,40);wet[(city<=0)&(real>0)]=(40,80,160)
     sheet([('Water: grey-blue both wet, red city dry on world water, blue city water on world land',wet)],out/'terrain-water.jpg',3,lines,labels)
     # what the built work needs: ground under it, water under the floating and stilted work, and the ways out
-    box=lambda where,pad:cover(x,y,db.execute(f"select lo_x,lo_y,hi_x,hi_y from placement p join host h on h.id=p.host where {where}").fetchall(),pad)
-    ways=np.zeros(x.shape,bool)
-    for k in ('road/route-east','road/route-south','road/route-castle-road','road/route-giovesse','road/route-common-entry'):ways|=corridor(x,y,routes[k],5.)
-    mound=disc(x,y,castle,100.)&(city>6.)
-    bank=disc(x,y,watch,45.)&(city>2.)
-    built=corridor(x,y,ring+ring[:1],3.)|wall|box("h.label like 'Giovesse%'",6.)|mound|box("h.label='Watch'",6.)|bank|box("h.label in('Gardens','Causeway','East Bridge','Bridge seats')",3.)|ways
-    afloat=box("h.kind in('vessel','boardwalk') or h.label like 'Reed lodge%' or h.label in('Port','Saxhleel','Quay','Water','Port customs')",4.)|((x<-79)&(x>-118)&(y>-45)&(y<33))
+    built=any_of(spec['required']['land'],*args);afloat=any_of(spec['required']['water'],*args)
     land=built&(city>0);water=(afloat|built)&(city<=0)
     need,f=patch(city,real,land,water)
     report['required']=need
-    tint=shade(f['after']).astype(float);tint[f['skirt']]=tint[f['skirt']]*.55+np.array([250,210,60.])*.45
-    edge=(f['land']|f['water'])
     mark=shade(real).astype(float);mark[f['land']]=mark[f['land']]*.4+np.array([200,120,60.])*.6;mark[f['water']]=mark[f['water']]*.4+np.array([60,140,220.])*.6;mark[f['skirt']]=mark[f['skirt']]*.5+np.array([250,210,60.])*.5
     sheet([('Required: brown ground, blue water, yellow blend skirt, over the world',mark.astype(np.uint8)),('World after the patch and blend',shade(f['after'])),
            ('Change applied: red fill, blue cut, full colour at 10 m',colour(f['applied']))],out/'terrain-required.jpg',2,lines,labels)
