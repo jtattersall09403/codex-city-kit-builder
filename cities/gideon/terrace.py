@@ -35,14 +35,15 @@ def place(lib,put,at,roads):
  # Excavate and mesh in front of both stair-head bays after every surveyed chord.
  trace.extend(seats)
  # Chord strips leave the hill standing outside a convex joint: 2 m of paved
- # mound behind Tenement 29. Fan narrow cuts round that joint, after the
- # surveyed chords so roof seats keep their indices. The east joints stay:
- # their wedges carry the graded flank of the lower east walk.
+ # mound behind Tenement 29 and the wedges at the Justice stair foot. Fan narrow
+ # cuts round those joints, after the surveyed chords so roof seats keep their
+ # indices. The lower North Rise flank beside the east joints stands on its own cheek wall.
+ joints=[(-31.77,-13.81),(25.54,-17.764),(30.71,-15.73),(34.642,-9.531)]
  for x,y,z,a,d in chords:
   q=np.array([x,y])+[cos(a)*d/2,sin(a)*d/2]
   for u,v,w,b,e in chords:
    turn=atan2(sin(b-a),cos(b-a))
-   if hypot(*(q-[u-cos(b)*e/2,v-sin(b)*e/2]))<.05 and turn>.05 and hypot(*(q-[-31.77,-13.81]))<.05:
+   if hypot(*(q-[u-cos(b)*e/2,v-sin(b)*e/2]))<.05 and turn>.05 and min(hypot(*(q-j)) for j in joints)<.05:
     n=int(np.ceil(turn/.14))
     trace.extend((*q,z,a+turn*k/n,0.) for k in range(1,n))
  return trace

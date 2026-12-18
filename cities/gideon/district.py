@@ -252,6 +252,12 @@ def build(lib,put):
  # factor's house. The yard beyond falls back to the surveyed lower setts.
  toll=lanes.Apron((-80.12,14.97,2.7192),(-68.12,14.97,2.7192),2.6,.265,1.97)
  lanes.install(lib,put,roads,width,grade,cut,extensions,apron_z=2.6,aprons=[toll],bends=outbound)
+ # The lower North Rise shoulder stands on a cheek wall above the level court and hill walk, west side only.
+ line=cheek();east=sh.LineString(np.array(line)[:,:2]).buffer(-12,single_sided=True)
+ others=[sh.LineString(np.array(p)[:,:2]).buffer(width(j)/2+roadway.SHOULDER+.6,cap_style='flat') for j,p in roads.items() if j!='North Rise']
+ made,rows,cheeks=roadway.revet(line,width('North Rise'),sample,skip=[east,*others],least=.3)
+ lib.update(made)
+ for key,x,y,z in rows:put(key,x,y,z,0,'Road walls')
  # Retain each outbound shoulder that stands above its sampled bank.
  walls={}
  for k in (*outbound,'Castle Road'):

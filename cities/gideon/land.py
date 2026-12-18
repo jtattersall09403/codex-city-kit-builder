@@ -77,6 +77,9 @@ def outbound(ground):
  square=np.array([-axis[1],axis[0]]);square*=np.sign(square@np.subtract(roads['Watch track'][1][:2],fork[:2]))
  roads['Watch track'][:1]=[[*(np.array(fork[:2])+square*d).round(3).tolist(),2.6] for d in (width('east')/2,width('east')/2+7)]
  roads['Watch track'],crossings['Watch Track']=roadway.settle([p[:2] for p in roads['Watch track']],width('Watch track'),ground,start=fork[2],end=7.143,dry=1.5)
+def cheek():
+ # The run of North Rise whose west shoulder is retained above the level yard.
+ return roads['North Rise'][:3]
 def width(k):
  return {'Blackwood Way':5.7,'North Rise':4.9,'Triumph':5.1,'east':5.2,'south':4.7,'Common entry':2.455,'Giovesse':3.7,'Bath approach':2.73,'Forge approach':3.05}.get(k,3.8)
 def dist(x,y,p,q):
@@ -94,11 +97,13 @@ def curtain_support(stations,offsets,*,inset=1.04):
  # Each gate has two flanking towers on the road axis. The straight curtain
  # joins their shoulders. Keep the centre mask and add only the inside of
  # a splayed bay, stopping within the wall body (1.05 m to its inner face).
+ # Where a gate axis turns its towers, the centre mask can bulge past the
+ # built chord. Clip it there so no town paving runs outside the curtain.
  if len(stations)!=len(offsets) or inset<0:raise ValueError('curtain stations')
  ring=sh.Polygon([p for shoulders in offsets for p in shoulders])
  plan_area=sh.Polygon(stations)
  if not ring.is_valid or not plan_area.is_valid:raise ValueError('crossed curtain')
- support=plan_area.union(ring.buffer(-inset,join_style='mitre'))
+ support=plan_area.intersection(ring).union(ring.buffer(-inset,join_style='mitre'))
  if support.geom_type!='Polygon' or support.interiors:raise ValueError('broken curtain')
  return list(support.exterior.coords)[:-1]
 
@@ -206,6 +211,13 @@ def field(pads,retaining=(),*,support=None):
   new=2.456+.021*detail[i,j]+np.clip((outward-9)*.7,0,1)*1.33
   away=np.minimum(abs(along)-length*.5,0)
   z[i,j]=np.where(local,np.minimum(z[i,j],new),z[i,j])
+ # The lower North Rise stands on a cheek wall where it passes the court and the hill walk.
+ # Hold the yard at the wall foot rather than feather an earth wedge up to the shoulder.
+ for p,q in zip(cheek()[:-1],cheek()[1:]):
+  d,t=dist(x,y,p,q)
+  west=(q[0]-p[0])*(y-p[1])-(q[1]-p[1])*(x-p[0])>0
+  low=west&(t>0)&(t<1)&(md>1.25)&(d<width('North Rise')/2+6)&(z<p[2]+(q[2]-p[2])*t)
+  z=np.where(low,np.minimum(z,2.456+.021*detail),z)
  for p,q in [(roads['Triumph'][1],roads['Triumph'][2]),(roads['Triumph'][4],roads['Triumph'][5])]:
   d,t=dist(x,y,p,q)
   h=p[2]+(q[2]-p[2])*t
@@ -262,6 +274,10 @@ def triangulation(sample,lod):
   if samples:pts=np.unique(np.vstack([pts,np.round(np.vstack(samples),5)]),axis=0)
  # Follow each outbound roadbed, both shoulders and the wall line beyond the fine city grid.
  import roadway
+ # Under a retained shoulder the yard steps down just inside the wall face, never across it.
+ line=np.asarray(cheek());q,n=roadway.along(line,np.arange(0,roadway.chain(line)[-1],.75 if not lod else 3.))
+ w=width('North Rise')/2
+ pts=np.unique(np.vstack([pts,*[np.round(q[:,:2]+n*o,4) for o in (w+1.2,w+1.3,w+1.5,w+2.1,w+2.8)]]),axis=0)
  for line,w in getattr(sample,'routes',()):
   line=np.asarray(line);q,n=roadway.along(line,np.arange(0,roadway.chain(line)[-1],1.5 if not lod else 3.))
   offsets=np.r_[0,w/2-.02,w/2+.02,w/2+1.36,w/2+2.1,w/2+3.2,w/2+4.6]
