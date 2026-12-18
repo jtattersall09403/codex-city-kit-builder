@@ -223,6 +223,11 @@ def check_fabrication(city, fabrication):
     check(leaf_transfer.enabled(city) == fabrication['exteriorLeafcards'], 'Leaf card selection changed')
 
 
+def mesh_prefix(namespace, shell=None):
+    # Prefix with the site as well as cell to isolate identically named local road cuts.
+    return 'Site' + sha256((namespace + '/' + (shell or 'exterior')).encode()).hexdigest()[:12] + '_'
+
+
 def emit(directory, expected, output, writer, namespace, origin, shell=None, *, paths, fabrication=None):
     from tools.navmesh.nif import collision, SOLID_LAYERS
     city, buffers, revision = atlas_data(directory, expected)
@@ -233,8 +238,7 @@ def emit(directory, expected, output, writer, namespace, origin, shell=None, *, 
     used = {ref['mesh'] for ref in refs}
     models = {}
     textures = set()
-    # Prefix with the site as well as cell to isolate identically named local road cuts.
-    prefix = 'Site' + sha256((namespace + '/' + (shell or 'exterior')).encode()).hexdigest()[:12] + '_'
+    prefix = mesh_prefix(namespace, shell)
     with leaf_transfer.bindings(leaf_transfer.enabled(city)):
         for stem in sorted(used):
             name, scale, preset = variants[stem]
@@ -285,15 +289,28 @@ class Emitted:
         return packcheck.Site.sockets(self, i)
 
 
-def pack_exterior(source, exterior, output, writer, namespace, origin, paths, policy=None):
-    """Replace the modular exterior with verified groups. Addresses of independent stock and sockets stay."""
+def object_lod(site, groups, city, rules, levels, lod, writer, namespace):
+    """Write and read back <model>_lod_0.nif (LOD4) and _lod_1.nif (LOD8) for every exported model of the packed city."""
+    import objectlod
+    staged = objectlod.stage(site.stock, site.rows, groups, city, levels, rules['lod']['smallUnits'],
+                             lod/'meshes/Argonia/Gideon', writer, mesh_prefix(namespace))
+    lod.mkdir(parents=True, exist_ok=True)
+    (lod/'lod.json').write_text(json.dumps(staged, indent=1) + '\n')
+    return {k: v for k, v in staged.items() if k != 'meshes'}
+
+
+def pack_exterior(source, exterior, output, writer, namespace, origin, paths, policy=None, lod=None):
+    """Replace the modular exterior with verified groups. Addresses of independent stock and sockets stay.
+    With lod, the object LOD tier of the packed models is written there and read back."""
     import consolidate, pack
     rules = pack.policy(source/'plans/pack.json' if policy is None else policy)
     site, groups, views, trace, result = pack.survey(source, origin[:2], rules)
     check(not result['fails'], 'Packing gate', result['fails'])
     summary = {k: result[k] for k in ('policy', 'modular', 'packed', 'groups', 'cameras', 'lights', 'metrics')}
-    if not any(len(g) > 1 for g in groups):
-        return dict(exterior, packing=dict(summary, readback=None))
+    levels = result['objectLod']['levels']
+    if not any(len(g) > 1 for g in groups) and not site.cuts:
+        staged = lod and object_lod(site, groups, dict(pieces=site.lib, layout=site.rows), rules, levels, lod, writer, namespace)
+        return dict(exterior, packing=dict(summary, readback=None), objectLod=staged)
     with TemporaryDirectory(dir=output.parent) as work:
         trial = Path(work)/'site'
         consolidate.run(trial, origin[:2], rules['limit'], rules['span'], separate=rules['separate'],
@@ -315,7 +332,9 @@ def pack_exterior(source, exterior, output, writer, namespace, origin, paths, po
             group = groups[ref['ordinal']]
             if len(group) == 1:
                 kept = old[group[0]]
-                check(packed['models'][ref['mesh']]['sha256'] == exterior['models'][kept['mesh']]['sha256'],
+                # A piece cut along lamp reach is rewritten in place. verify() has compared its triangles.
+                check(site.rows[group[0]][0] in site.cuts or
+                      packed['models'][ref['mesh']]['sha256'] == exterior['models'][kept['mesh']]['sha256'],
                       'Independent mesh changed', kept['address'])
                 refs.append(kept)
                 continue
@@ -333,17 +352,18 @@ def pack_exterior(source, exterior, output, writer, namespace, origin, paths, po
         spans = load(trial/'atlas/city.json')['pieces']
         for model in packed['models'].values():
             info = spans[model['piece']]
-            if info.get('mergedStatic'):
+            if info.get('mergedStatic') or info.get('cut'):
                 # One span per written shape, since a merged part breaks between members.
                 seams = info['seams'][str(model['lod'])]
                 model['spans'] = [[m, 0, b - a] for m, _, n in info[str(model['lod'])]
-                                  for a, b in consolidate.chunks(n, seams.get(m))]
+                                  for a, b in consolidate.chunks(n, seams.get(m), info.get('cut', False))]
+        staged = lod and object_lod(site, groups, load(trial/'atlas/city.json'), rules, levels, lod, writer, namespace)
         for name in exterior['models']:
             (output/(name + '.nif')).unlink()
         for name in packed['models']:
             (meshes/(name + '.nif')).rename(output/(name + '.nif'))
     return dict(packed, refs=refs, sockets=sockets, reservations=exterior['reservations'],
-                revision=exterior['revision'], packing=dict(summary, readback=verified))
+                revision=exterior['revision'], packing=dict(summary, readback=verified), objectLod=staged)
 
 
 def links_for(exterior, interior, record, house):
@@ -402,7 +422,7 @@ def build(source, root, writer, namespace, origin, *, modular=False, policy=None
                     paths=door_routes(site), fabrication=site['fabrication'])
     check_frames(exterior)
     if not modular:
-        exterior = pack_exterior(source, exterior, output, writer, namespace, origin, door_routes(site), policy)
+        exterior = pack_exterior(source, exterior, output, writer, namespace, origin, door_routes(site), policy, root/'LOD')
         check_frames(exterior)
     entries = {r['address']: r for r in exterior['refs'] if r['slot'] == 'entry'}
     check(len(entries) == len(site['houses']), 'Wrong exterior loading door count')

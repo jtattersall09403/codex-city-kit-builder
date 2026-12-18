@@ -15,7 +15,7 @@ def stock(data,geo):
    g=info[str(l)]
    # A merged mesh breaks its parts between members, which can add a shape.
    seams=info.get('seams',{}).get(str(l),{})
-   cost[k].extend([sum(n for _,_,n in g)//3,sum(len(chunks(n,seams.get(m))) for m,_,n in g)])
+   cost[k].extend([sum(n for _,_,n in g)//3,sum(len(chunks(n,seams.get(m),info.get('cut',False))) for m,_,n in g)])
    for _,i,n in g:
     p=geo[l][i//32:i//32+n,:3]
     if n:parts.extend([p.min(0),p.max(0)])

@@ -109,8 +109,15 @@ def decode(path):
  assert not c.skipped
  return {m:np.concatenate(p) for m,p in parts.items()},c.tris,c.layers
 
+def same_order(corners):
+ """Triangles sorted by their corner positions, UVs and normals, so two orders of one set compare equal."""
+ t=corners.reshape(-1,3)
+ key=np.column_stack([np.ascontiguousarray(t[f]).view(np.uint8).reshape(len(t),-1) for f in ('xyz','uv','normal')])
+ order=np.lexsort(key.reshape(len(t),-1).T[::-1])
+ return t[order].reshape(-1)
+
 def verify(a,b,groups,anchor):
- errors=Counter();unchanged=set()
+ errors=Counter();unchanged={}
  def check(label,delta,tolerance):
   peak=float(np.max(abs(delta),initial=0))
   assert peak<=tolerance,(label,peak,j,group)
@@ -124,7 +131,7 @@ def verify(a,b,groups,anchor):
    assert a.rows[i]==t
    if j in b.refs:
     assert a.refs[i]==b.refs[j]
-    unchanged.add(b.refs[j]['mesh'])
+    unchanged[b.refs[j]['mesh']]=t[0]
    continue
   assert t[6:]==[1,1,1] and b.refs[j]['type']=='STAT' and b.refs[j]['scale']==1
   assert all(a.refs[i]['type']=='STAT' and a.rows[i][0] not in KEEP and not a.rows[i][0].startswith('Mark')
@@ -162,10 +169,23 @@ def verify(a,b,groups,anchor):
       errors[field+'CornersOver04']+=int((abs(delta).max(1,initial=0)>.04).sum())
      errors['groupedCorners']+=len(old)
    assert idx==len(boxes) and cursor=={k:len(v) for k,v in data.items()}
- for key in unchanged:
+ for key,kind in unchanged.items():
   for suffix in ['','_lod_0']:
    name=key+suffix
-   if name in a.csv:
+   if name not in a.csv:continue
+   if b.lib[kind].get('cut'):
+    # A cut piece holds the same triangles in another order and more shapes. Compare them as sets.
+    old,oldboxes,oldlayers=decode(a.root/(name+'.nif'));new,boxes,layers=decode(b.root/(name+'.nif'))
+    assert np.array_equal(oldboxes,boxes) and np.array_equal(oldlayers,layers) and old.keys()==new.keys(),name
+    for mat in old:
+     x,y=same_order(old[mat]),same_order(new[mat])
+     assert len(x)==len(y),(name,mat)
+     for field in ('xyz','uv','normal'):assert np.array_equal(x[field],y[field]),(name,mat,field)
+     def frame(v):return np.column_stack(((v['tangent']/127.5-1),v['bx'],v['by']/127.5-1,v['bz']/127.5-1))
+     delta=frame(x)-frame(y)
+     check('cutTangentMaxComponent',delta,.08)
+     errors['cutCorners']+=len(x);errors['cutCornersOver04']+=int((abs(delta).max(1,initial=0)>.04).sum())
+   else:
     assert (a.root/(name+'.nif')).read_bytes()==(b.root/(name+'.nif')).read_bytes(),name
  assert [r for r in a.refs.values() if r['slot']]==[r for r in b.refs.values() if r['slot']]
  return errors

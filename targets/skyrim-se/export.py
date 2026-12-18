@@ -108,7 +108,7 @@ def bake(key,scale,distant,preset="clean",*,bundle=None):
   seams=info.get('seams',{}).get(str(distant),{}).get(m)
   member=np.repeat(np.arange(len(seams)),seams) if seams else None
   from consolidate import chunks
-  for start,stop in chunks(len(v),seams):
+  for start,stop in chunks(len(v),seams,info.get('cut',False)):
    piece=v[start:stop]
    # Per-triangle integer UV shift preserves texel phase while bounding half-float coordinates.
    uv=piece[:,6:].reshape(-1,3,2)

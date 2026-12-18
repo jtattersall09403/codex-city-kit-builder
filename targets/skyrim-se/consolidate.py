@@ -209,13 +209,19 @@ def repeated_stock(rows,lib,origin,repeat,step,batch=2,also=(),*,separate=(),mot
  if len(groups)==len(rows):raise ValueError('No complete repeated runs')
  return list(groups.values())
 
-def chunks(n,seams=None):
+def chunks(n,seams=None,cut=False):
  """Corner ranges of the shapes export.py writes for one material part.
 
  A merged part breaks only between its members (seams lists their corner
  counts), so each member's vertices weld and take tangents exactly as in its
- own mesh. A member over one shape is cut where its own mesh is cut."""
+ own mesh. A member over one shape is cut where its own mesh is cut. A cut
+ piece (cut=True) breaks at every seam: each run of its part is a shape."""
  if not seams:return [(s,min(s+60000,n)) for s in range(0,n,60000)]
+ if cut:
+  out=[];pos=0
+  for size in seams:out+=[(pos+a,pos+b) for a,b in chunks(size)];pos+=size
+  if pos!=n:raise ValueError('Seams do not cover the part')
+  return out
  out=[];start=pos=0
  for size in seams:
   end=pos+size
@@ -228,7 +234,40 @@ def chunks(n,seams=None):
 
 def shapes(info,level):
  seams=info.get('seams',{}).get(str(level),{})
- return sum(len(chunks(n,seams.get(m))) for m,_,n in info[str(level)])
+ return sum(len(chunks(n,seams.get(m),info.get('cut',False))) for m,_,n in info[str(level)])
+
+def cut_order(data,grid,eps=.02):
+ """Triangle order and run corner counts that cut one near part (N,8 corners) into a grid by grid plan over its own
+ extent. Positions, UVs and normals are untouched and triangles keep their order within a run. A run never crosses
+ the part's own 60,000-corner shapes, and triangles meeting at a vertex whose faces disagree in tangent frame stay in
+ one cell, so every written tangent is the one the whole part had."""
+ from scipy.sparse import coo_matrix
+ from scipy.sparse.csgraph import connected_components
+ t=np.asarray(data,np.float64).reshape(-1,3,8);n=len(t)
+ c=t[:,:,:2].mean(1);lo,hi=c.min(0),c.max(0)
+ cell=np.clip(((c-lo)/np.maximum(hi-lo,1e-9)*grid).astype(int),0,grid-1);cell=cell[:,0]*grid+cell[:,1]
+ shape=np.arange(n)//20000
+ # Face tangent and bitangent from positions and UVs.
+ e1,e2=t[:,1,:3]-t[:,0,:3],t[:,2,:3]-t[:,0,:3];d1,d2=t[:,1,6:8]-t[:,0,6:8],t[:,2,6:8]-t[:,0,6:8]
+ det=d1[:,0]*d2[:,1]-d2[:,0]*d1[:,1];det=np.where(abs(det)<1e-12,1e-12,det)
+ frame=np.hstack([(e1*d2[:,1:]-e2*d1[:,1:])/det[:,None],(e2*d1[:,:1]-e1*d2[:,:1])/det[:,None]])
+ frame/=np.maximum(np.linalg.norm(frame.reshape(n,2,3),axis=2).repeat(3,1),1e-12)
+ # Corners that weld in the export: same position, normal and UV within one shape.
+ keys=np.column_stack([np.ascontiguousarray(np.asarray(data,'<f4')).view('<u4').reshape(-1,8),np.repeat(shape,3)])
+ _,vertex=np.unique(keys,axis=0,return_inverse=True);vertex=vertex.ravel();owner=np.repeat(np.arange(n),3)
+ order=np.argsort(vertex,kind='stable');v,o=vertex[order],owner[order]
+ first=np.r_[0,np.flatnonzero(np.diff(v))+1];head=np.repeat(o[first],np.diff(np.r_[first,len(v)]))
+ spread=np.zeros(len(first))
+ np.maximum.at(spread,np.searchsorted(first,np.arange(len(v)),side='right')-1,np.abs(frame[o]-frame[head]).max(1))
+ tight=np.repeat(spread>eps,np.diff(np.r_[first,len(v)]))
+ graph=coo_matrix((np.ones(int(tight.sum())),(o[tight],head[tight])),shape=(n,n))
+ _,component=connected_components(graph,directed=False)
+ # A joined group takes the cell that holds most of it.
+ votes=np.zeros((component.max()+1,grid*grid));np.add.at(votes,(component,cell),1)
+ cell=votes.argmax(1)[component]
+ index=shape*grid*grid+cell
+ return np.argsort(index,kind='stable'),[int(r)*3 for r in np.bincount(index) if r]
+
 
 def costs(rows,lib):
  result=Counter()
@@ -280,8 +319,9 @@ def batch_plan(rows,lib,origin,keys,limit,span,*,separate=(),motifs=None):
  if not used<=chosen:raise ValueError('Attempted to batch unreviewed stock')
  return groups
 
-def run(out,origin,limit=800,span=10,*,painted_export=False,batch_stock=None,repeat=None,step=None,batch=2,also=(),separate=(),motifs=None,groups=None,source='.'):
+def run(out,origin,limit=800,span=10,*,painted_export=False,batch_stock=None,repeat=None,step=None,batch=2,also=(),separate=(),motifs=None,groups=None,source='.',cuts=None):
  # pack.py supplies its own checked partition as groups. source is the built site root.
+ # cuts {kind: {material: grid}} reorders those near parts into grid cells and breaks a shape at each cell.
  source=Path(source)
  src=json.loads((source/'atlas/city.json').read_text());lib=src['pieces'];rows=src['layout']
  if groups is not None and (batch_stock is not None or repeat is not None):
@@ -327,8 +367,20 @@ def run(out,origin,limit=800,span=10,*,painted_export=False,batch_stock=None,rep
    k=row[0];new.append(row)
    if k in pieces:continue
    pieces[k]={**lib[k],'0':[],'1':[]}
+   cut=(cuts or {}).get(k)
+   if cut:
+    if len({m for m,_,_ in lib[k]['0']})!=len(lib[k]['0']) or set(cut)-{m for m,_,_ in lib[k]['0']}:
+     raise ValueError('A cut needs one near part per material: '+k)
+    pieces[k].update(cut=True,seams={'0':{},'1':{}})
    for d in range(2):
-    for m,p,n in lib[k][str(d)]:write(k,d,m,read[d][p//32:p//32+n])
+    for m,p,n in lib[k][str(d)]:
+     data=read[d][p//32:p//32+n]
+     if cut:
+      if d==0 and m in cut:
+       order,runs=cut_order(data,cut[m]);data=np.asarray(data).reshape(-1,3,8)[order].reshape(-1,8)
+      else:runs=[n]
+      pieces[k]['seams'][str(d)][m]=runs
+     write(k,d,m,data)
    continue
   center=np.mean([rows[i][1:4] for i in group],axis=0)
   yaw=row[4]

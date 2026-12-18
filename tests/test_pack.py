@@ -254,6 +254,26 @@ class ObjectLod(unittest.TestCase):
         # What the blocks counted is what was written: every model here has one placement.
         self.assertEqual(sum(levels[0]['blocks'].values()),lod['triangles']['4'])
 
+    @unittest.skipUnless(os.environ.get('NIF_WRITER'),'needs the nifly writer')
+    def test_site_export_writes_the_tier(self):
+        # A new site with no policy file gets its LOD tier from the export itself, named after its own meshes.
+        import export,objectlod,site_export
+        root=big(Path(self.temp.name)/'halls',town()[:5])
+        lod=Path(self.temp.name)/'bundle/LOD'
+        out=site_export.pack_exterior(root,dict(refs=[]),Path(self.temp.name)/'bundle/Data/meshes/Argonia/Gideon',
+                                      Path(os.environ['NIF_WRITER']),'bay',[0,0,0],[],lod=lod)
+        staged=json.loads((lod/'lod.json').read_text())
+        self.assertEqual({k:v for k,v in staged.items() if k!='meshes'},out['objectLod'])
+        self.assertEqual((staged['models'],staged['files']),(3,6))
+        prefix=site_export.mesh_prefix('bay')
+        names={prefix+r['mesh'] for r in export.plan(model=json.loads((root/'atlas/city.json').read_text()))[1]}
+        for entry in staged['meshes']:
+            self.assertIn(entry['mesh'],names)
+            for level in entry['levels']:
+                self.assertTrue(level['file'].startswith(entry['mesh']+'_lod_'))
+                back=objectlod.read(lod/'meshes/Argonia/Gideon'/level['file'])
+                self.assertEqual(back['triangles'],level['triangles'])
+
 class Lamps(unittest.TestCase):
     def test_radius_proposals_relieve_crowded_shapes(self):
         temp=tempfile.TemporaryDirectory();self.addCleanup(temp.cleanup)
@@ -281,6 +301,87 @@ class Lamps(unittest.TestCase):
         saved=json.loads((root/'Review/lamps.json').read_text())
         self.assertEqual(saved['lamps'],lights['proposals'])
         self.assertNotIn('proposals',json.loads((root/'Review/pack.json').read_text())['lights'])
+
+def pave(folder,rows,side=20,steps=40):
+    # One flat paving part, side metres square in steps by steps quads, with UVs a metre a tile.
+    folder=site(folder,rows,{'WallLamp':[['light',0,0,0,0]]})
+    city=json.loads((folder/'atlas/city.json').read_text())
+    g=np.linspace(-side/2,side/2,steps+1);x,y=np.meshgrid(g,g,indexing='ij')
+    q=[(i,j) for i in range(steps) for j in range(steps)]
+    corner=lambda i,j:[x[i,j],y[i,j],0,0,0,1,x[i,j],y[i,j]]
+    tri=np.array([corner(*c) for i,j in q for c in ((i,j),(i+1,j),(i+1,j+1),(i,j),(i+1,j+1),(i,j+1))],'<f4')
+    data=[bytearray((folder/f'atlas/city{l}.bin').read_bytes()) for l in (0,1)]
+    city['pieces']['Pave']={'hulls':[[0,0,0,side,side,.2,1,0,0,0,1,0,0,0,1]],'sockets':[]}
+    for level in (0,1):
+        city['pieces']['Pave'][str(level)]=[['setts',len(data[level]),len(tri)]]
+        data[level]+=tri.tobytes()
+    (folder/'atlas/city.json').write_text(json.dumps(city))
+    for level in (0,1):(folder/f'atlas/city{level}.bin').write_bytes(bytes(data[level]))
+    return folder
+
+class Cuts(unittest.TestCase):
+    # A square of paving with a pair of lamps in each corner, an arrangement the city never builds.
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
+        pairs=[(30+sx*a,30+sy*b) for sx in (-1,1) for sy in (-1,1) for a,b in ((7,7),(8,6))]
+        rows=[['Pave',30,30,0,0,'Yard',1,1,1]]+[['WallLamp',float(x),float(y),.5,0,'Yard',1,1,1] for x,y in pairs]
+        self.root=pave(Path(self.temp.name)/'yard',rows)
+
+    def survey(self,**lights):
+        policy=pack.policy(self.root/'plans/pack.json')
+        policy['lights'].update(dict(radius=10*70,floor=4*70,limit=3),**lights)
+        return pack.survey(self.root,[0,0],policy)
+
+    def test_crowded_ground_is_cut_along_lamp_reach(self):
+        site,groups,_,_,result=self.survey()
+        lights=result['lights']
+        self.assertGreater(lights['uncutShapesOver'],0)
+        self.assertEqual((lights['modularShapesOver'],lights['packedShapesOver']),(0,0))
+        self.assertIn('Pave',lights['cuts'])
+        self.assertGreater(lights['cutShapes'],0)
+        self.assertEqual(result['fails'],[])
+        # The cut costs exactly the extra shapes the cells make, and no triangle is added.
+        self.assertEqual(result['packed']['nearShapes']-result['modular']['nearShapes'],lights['cutShapes'])
+        self.assertEqual(result['packed']['nearTriangles'],result['modular']['nearTriangles'])
+        # Opt out keeps every part whole and reports the crowding.
+        kept=self.survey(cut=[])[4]['lights']
+        self.assertEqual((kept['cuts'],kept['cutShapes']),({},0))
+        self.assertEqual(kept['packedShapesOver'],lights['uncutShapesOver'])
+
+    def test_cut_keeps_every_triangle_and_written_seams(self):
+        site,groups,_,_,result=self.survey()
+        out=Path(self.temp.name)/'out'
+        policy=pack.policy(self.root/'plans/pack.json')
+        consolidate.run(out,[0,0],policy['limit'],policy['span'],groups=groups,source=self.root,cuts=site.cuts)
+        city=json.loads((out/'atlas/city.json').read_text())
+        piece=city['pieces']['Pave']
+        self.assertTrue(piece['cut'])
+        (m,start,n),=piece['0']
+        runs=piece['seams']['0'][m]
+        self.assertEqual(sum(runs),n)
+        self.assertEqual(len(consolidate.chunks(n,runs,True)),len(runs))
+        self.assertEqual(len(runs),lights_cells:=site.cuts['Pave'][m]**2)
+        written=np.fromfile(out/'atlas/city0.bin','<f4').reshape(-1,8)[start//32:start//32+n]
+        source=np.fromfile(self.root/'atlas/city0.bin','<f4').reshape(-1,8)
+        _,s0,_=json.loads((self.root/'atlas/city.json').read_text())['pieces']['Pave']['0'][0]
+        tris=lambda a:sorted(map(bytes,np.ascontiguousarray(a).reshape(-1,24)))
+        self.assertEqual(tris(written),tris(source[s0//32:s0//32+n]))
+        # Each run is one cell: its triangles sit in one quarter of the square for a grid of two.
+        pos=0
+        for size in runs:
+            c=written[pos:pos+size,:2].reshape(-1,3,2).mean(1);pos+=size
+            self.assertTrue(((c.max(0)-c.min(0))<=20/site.cuts['Pave'][m]+1e-3).all())
+
+    def test_cut_order_keeps_tangent_seams_whole(self):
+        # A part whose UVs flip at x=0 keeps both sides of the welded seam in one cell.
+        tri=np.array([[0,0,0,0,0,1,0,0],[1,0,0,0,0,1,1,0],[0,1,0,0,0,1,0,1],
+                      [0,0,0,0,0,1,0,0],[0,1,0,0,0,1,0,1],[-1,0,0,0,0,1,1,0],
+                      [5,5,0,0,0,1,0,0],[6,5,0,0,0,1,1,0],[5,6,0,0,0,1,0,1]],'<f4')
+        order,runs=consolidate.cut_order(tri,2)
+        self.assertEqual(sorted(order.tolist()),[0,1,2])
+        self.assertEqual(sum(runs),9)
+        self.assertEqual(len(runs),2)
+        self.assertEqual(sorted(order[:2].tolist()),[0,1])
 
 class Seams(unittest.TestCase):
     def test_shapes_break_between_members(self):

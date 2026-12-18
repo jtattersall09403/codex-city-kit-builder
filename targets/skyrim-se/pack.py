@@ -45,7 +45,8 @@ DEFAULT=dict(
  view=dict(shapes=[.05,10],triangles=[.10,20000],floor=.5),
  # radius is a planning reach in game units until the downstream light record exists.
  # floor is the smallest radius proposed for a lamp: below it a wall lamp no longer lights the frontage it hangs on.
- lights=dict(socket='light',pieces='(Lamp|Lantern|Torch|Brazier|Light)$',radius=512,floor=256,limit=4,shadows=4),
+ # cut lists the grids tried, smallest first, for a large unmerged part still over limit. [] keeps every part whole.
+ lights=dict(socket='light',pieces='(Lamp|Lantern|Torch|Brazier|Light)$',radius=512,floor=256,limit=4,shadows=4,cut=[2,3,4]),
  # Downstream docs/design/lod.md: the 90th percentile LOD4 and LOD8 object blocks of Skyrim, and the size below which
  # nothing gets object LOD. massing lists [face directions beyond the six axes, split depth] options per level, best first.
  lod=dict(objectlod.DEFAULT),
@@ -82,6 +83,8 @@ class Site:
   self.lib=src['pieces'];self.rows=src['layout'];self.anchor=np.asarray(anchor,float)
   geo=[stream(root/f'atlas/city{i}.bin') for i in (0,1)]
   self.stock=objectlod.Stock(src,geo)
+  # Cut pieces {kind: {material: grid}}: near parts split into grid cells, one shape a cell (consolidate.cut_order).
+  self.cuts={};self._runs={}
   self.chunks={}
   for k in {r[0] for r in self.rows}-consolidate.LAND:
    self.chunks[k]=[[(m,*((p.min(0),p.max(0)) if n else (np.zeros(3),np.zeros(3))),n)
@@ -107,7 +110,20 @@ class Site:
   for i in group:
    for m,_,_,n in self.chunks[self.rows[i][0]][level]:per[m].append(n)
   return per
- def table(self,groups):
+ def runs(self,k,c,grid):
+  """Local [lo, hi, corners] of each cell of near part c of kind k cut by grid."""
+  if (k,c,grid) not in self._runs:
+   m,i,n=self.lib[k]['0'][c];data=np.asarray(self.stock.geo[0][i//32:i//32+n])
+   order,sizes=consolidate.cut_order(data,grid);t=data[:,:3].reshape(-1,3,3)[order].reshape(-1,3);out=[];pos=0
+   for size in sizes:out.append((t[pos:pos+size].min(0),t[pos:pos+size].max(0),size));pos+=size
+   self._runs[k,c,grid]=out
+  return self._runs[k,c,grid]
+ def parts(self,k,level,cut=True):
+  """(material, entry, [corner counts of its shapes' runs]) of one unmerged kind, with any cut."""
+  grid=self.cuts.get(k,{}) if cut and level==0 else {}
+  return [(m,c,[r[2] for r in self.runs(k,c,grid[m])] if m in grid else None)
+          for c,(m,_,_,_) in enumerate(self.chunks[k][level])]
+ def table(self,groups,cut=True):
   """Boxes [lo,hi] and [near triangles, near shapes, distant triangles, distant shapes] for each meshed group."""
   at={i:j for j,i in enumerate(self.ids)}
   boxes=[];costs=[];owners=[]
@@ -118,8 +134,9 @@ class Site:
    for level in (0,1):
     per=self.corners(g,level) if len(g)>1 else None
     if per is None:
-     per=[n for *_,n in self.chunks[self.rows[g[0]][0]][level]]
-     row+=[sum(per)//3,sum(ceil(n/CORNERS) for n in per)]
+     k=self.rows[g[0]][0];per=[n for *_,n in self.chunks[k][level]]
+     row+=[sum(per)//3,sum(ceil(n/CORNERS) if seams is None else len(consolidate.chunks(n,seams,True))
+                           for n,(_,_,seams) in zip(per,self.parts(k,level,cut)))]
     else:row+=[sum(map(sum,per.values()))//3,sum(len(consolidate.chunks(sum(n),n)) for n in per.values())]
    boxes.append([b[:,0].min(0),b[:,1].max(0)]);costs.append(row);owners.append(g)
   return np.array(boxes).reshape(-1,2,3),np.array(costs,float).reshape(-1,4),owners
@@ -179,8 +196,12 @@ def shapes(site,groups,points,radius):
   parts=defaultdict(list)
   for i in g:
    if i not in at or not len(reach(points,*site.box[at[i]],far)):continue
-   for c,(m,lo,hi,count) in enumerate(site.chunks[site.rows[i][0]][0]):
-    if count:parts[m if len(g)>1 else (m,c)].append(site.world(i,lo,hi))
+   k=site.rows[i][0];grid=site.cuts.get(k,{}) if len(g)==1 else {}
+   for c,(m,lo,hi,count) in enumerate(site.chunks[k][0]):
+    if not count:continue
+    if m in grid:
+     for r,(a,b,_) in enumerate(site.runs(k,c,grid[m])):parts[(m,c,r)].append(site.world(i,a,b))
+    else:parts[m if len(g)>1 else (m,c)].append(site.world(i,lo,hi))
   for m,boxes in parts.items():
    b=np.array(boxes);result.append((n,m,b[:,0].min(0),b[:,1].max(0)))
  return result
@@ -292,6 +313,23 @@ def plan(site,pol,views,motifs=None):
  # Lamps keep the proposed radii on the modular shapes, and packing must not crowd any merged shape beyond them.
  radius=radii(site,single,points,pol['lights']) if len(points) else np.zeros(0)
  planning=lit(site,single,points,uniform) if len(points) else []
+ uncut=lit(site,single,points,radius) if len(points) else []
+ # A large unmerged part still over the limit is cut into grid cells, one shape each: the smallest grid that brings
+ # every cell within the limit, else the one with the fewest lamps on a cell. Then the radii are proposed again.
+ floor=pol['lights']['floor']/UNIT
+ for n,key,count in uncut:
+  if count<=limit or not pol['lights']['cut']:continue
+  i=single[n][0];k=rows[i][0];m,c=key
+  if len({e[0] for e in lib[k]['0']})!=len(lib[k]['0']):continue
+  best=(count,None)
+  for grid in pol['lights']['cut']:
+   boxes=[(0,0,*site.world(i,a,b)) for a,b,_ in site.runs(k,c,grid)]
+   # Judged at the floor radius, the shortest reach the radii proposed next can give each lamp.
+   most=int((gaps(points,boxes)<=floor).sum(1).max())
+   if most<best[0]:best=(most,grid)
+   if most<=limit:break
+  if best[1]:site.cuts.setdefault(k,{})[m]=max(best[1],site.cuts.get(k,{}).get(m,0))
+ if site.cuts:radius=radii(site,single,points,pol['lights'])
  base=lit(site,single,points,radius) if len(points) else []
  split=Counter();first=None
  at={i:j for j,i in enumerate(site.ids)}
@@ -329,7 +367,7 @@ def plan(site,pol,views,motifs=None):
  pb,pc,_=site.table(groups)
  after=view_cost(site,pb,pc,views) if views else before
  return groups,dict(before=before,after=after,first=before if first is None else first,split=dict(split),
-                    lit=dict(planning=planning,modular=base,packed=lit(site,groups,points,radius) if len(points) else []),
+                    lit=dict(planning=planning,uncut=uncut,modular=base,packed=lit(site,groups,points,radius) if len(points) else []),
                     points=points,radius=radius)
 
 def spread(values):
@@ -341,11 +379,11 @@ def measure(site,groups,pol,views,trace):
  single=[[i] for i in range(len(rows))]
  keep=consolidate.protected(lib,separate=pol['separate'],motifs=trace.get('motifs'))
  def totals(part):
-  _,c,owners=site.table(part)
+  _,c,owners=site.table(part,cut=part is groups)
   return dict(references=len(owners),nearTriangles=int(c[:,0].sum()),nearShapes=int(c[:,1].sum()),
               distantTriangles=int(c[:,2].sum()),distantShapes=int(c[:,3].sum()))
  limit=pol['lights']['limit']
- over={name:[c for _,_,c in trace['lit'][name] if c>limit] for name in ('planning','modular','packed')}
+ over={name:[c for _,_,c in trace['lit'][name] if c>limit] for name in ('planning','uncut','modular','packed')}
  points,radius=trace['points'],trace['radius']
  eco=economies(site,groups,pol,points,radius)
  lamprows=[(i,r) for i,r in enumerate(rows) if re.search(pol['lights']['pieces'],r[0])
@@ -380,9 +418,12 @@ def measure(site,groups,pol,views,trace):
    worst=[dict(view=names[v],shapes=[int(trace['before'][v,1]),int(trace['after'][v,1])],
                triangles=[int(trace['before'][v,0]),int(trace['after'][v,0])]) for v in order if delta[v,1]>0],
    scope='4:3 frustum on axis-aligned boxes, near stock in the 5x5 cells round the eye and distant stock beyond. No occlusion, fade, terrain, actors, shadows or timing.'),
-  lights=dict(limit=limit,planningShapesOver=len(over['planning']),modularShapesOver=len(over['modular']),packedShapesOver=len(over['packed']),
-              most=[max(over['planning'],default=0),max(over['modular'],default=0),max(over['packed'],default=0)],
-              order='[uniform planning radius, proposed radii on modular shapes, proposed radii on packed shapes]',
+  lights=dict(limit=limit,planningShapesOver=len(over['planning']),uncutShapesOver=len(over['uncut']),
+              modularShapesOver=len(over['modular']),packedShapesOver=len(over['packed']),
+              most=[max(over[k],default=0) for k in ('planning','uncut','modular','packed')],
+              order='[uniform planning radius, proposed radii before cuts, proposed radii on modular shapes with cuts, on packed shapes]',
+              cuts={k:dict(v) for k,v in sorted(site.cuts.items())},
+              cutShapes=int(site.table(single,cut=True)[1][:,1].sum()-site.table(single,cut=False)[1][:,1].sum()),
               shortened=int((radius<pol['lights']['radius']/UNIT-1e-9).sum()),atFloor=int((radius<=pol['lights']['floor']/UNIT+1e-9).sum()),
               shadowCasters=int(cast.sum()),proposals=proposals,**eco.pop('lamps')),
   objectLod=dict(candidates=len(candidates),levels=lod,
@@ -408,6 +449,7 @@ def gates(result,pol,site,groups,motifs=None):
   if len({(rows[i][5],*consolidate.cell(rows[i],list(site.anchor))) for i in g})>1:fails.append(f'group at row {g[0]} crosses a cell or section')
  if result['cameras']['worse']:fails.append(f"{result['cameras']['worse']} cameras are worse than modular")
  if result['lights']['packedShapesOver']>result['lights']['modularShapesOver']:fails.append('packing put more shapes over the light limit')
+ if result['lights']['most'][2]>result['lights']['most'][1]:fails.append('lamp cuts put more lamps on a shape')
  for level in result['objectLod']['levels']:
   if not level['fits']:fails.append(f"LOD{level['level']} block holds {level['worst']} triangles, over the {level['budget']} budget even as boxes")
  for key in ('nearTriangles','distantTriangles'):
@@ -463,7 +505,7 @@ def stage(out,anchor,pol,*,namespace='gideon',meshes='Data/meshes/Argonia/Gideon
  save(result,views,trace,Path('Review'))
  report(result)
  if result['fails']:raise SystemExit('Packing gate failed. See Review/pack.json')
- consolidate.run(out,list(anchor),pol['limit'],pol['span'],separate=pol['separate'],motifs=trace['motifs'],groups=groups)
+ consolidate.run(out,list(anchor),pol['limit'],pol['span'],separate=pol['separate'],motifs=trace['motifs'],groups=groups,cuts=site.cuts)
  if exporter is None:
   def exporter(folder):
    # The export runs inside the new folder, so relative reader paths must be resolved here.

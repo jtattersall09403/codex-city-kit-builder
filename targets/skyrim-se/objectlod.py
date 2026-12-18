@@ -322,9 +322,10 @@ def qualifies(stock, row, small):
             and stock.size(row[0], scale_of(row))*factor(row) >= small)
 
 
-def stage(stock, rows, groups, packed, levels, small, folder, writer):
+def stage(stock, rows, groups, packed, levels, small, folder, writer, prefix=''):
     """Write <mesh>_lod_N.nif for every exported model that holds a static over small, read each back and
-    return the manifest. groups are the packed groups of the modular rows, in packed layout order."""
+    return the manifest. groups are the packed groups of the modular rows, in packed layout order.
+    prefix is the site's own mesh prefix, so each LOD file carries its full model name."""
     import export, reservations
     variants, refs = export.plan(model=packed)
     placed = [n for n, r in enumerate(packed['layout']) if r[0] not in reservations.NO_MESH]
@@ -338,11 +339,11 @@ def stage(stock, rows, groups, packed, levels, small, folder, writer):
         if len(group) > 1: assert np.allclose(np.mean([rows[i][1:4] for i in group], 0), record[1:4]) and rows[group[0]][4] == record[4]
         # The source's distant geometry in the model frame bounds every LOD model.
         pts = np.concatenate([v[:, :3] @ rotation(turn).T + t for _, k, s, turn, t in pieces for v in stock.parts(k, s).values()])*UNIT
-        entry = dict(mesh=name, references=uses[name], members=len(group), kept=len(pieces), levels=[])
+        entry = dict(mesh=prefix + name, references=uses[name], members=len(group), kept=len(pieces), levels=[])
         for index, level in enumerate(levels):
             parts = model(stock, pieces, level['choice'])
             if not parts: continue
-            path = folder/f'{name}_lod_{index}.nif'
+            path = folder/f'{prefix}{name}_lod_{index}.nif'
             write(path, parts, writer)
             back = read(path)
             if back['triangles'] != count(parts): raise ValueError(f'{path.name}: {back["triangles"]} triangles read back, {count(parts)} written')
