@@ -8,9 +8,9 @@ CACHE=WORK/'scratch'
 SITE=ROOT/'cities/gideon'
 FOLDERS=['kits/core','kits/blackwood','kits/materials','targets/skyrim-se','targets/skyrim-argonia',
          'cities/gideon','review','viewer','skills/authoring']
-def run(*args,where=None):
+def run(*args,where=None,**extra):
     if where is None:where=OUT
-    env=dict(os.environ,OPENBLAS_NUM_THREADS='1')
+    env=dict(os.environ,OPENBLAS_NUM_THREADS='1',**extra)
     env.pop('PROJECT_SITE',None)
     print('+',*args,flush=True)
     subprocess.run(args,cwd=where,check=True,env=env)
@@ -115,6 +115,8 @@ def new_site(args):
         if getattr(args,'fired_roofs',False):flags+=['--fired-roofs']
         if args.reference:flags+=['--reference',str(args.reference.resolve())]
         run(sys.executable,'src/settlement.py',str(args.input.resolve()),str(destination),*flags,where=stage)
+        # The same packing plan and budget gate as a city review, with kit defaults or the site's own plans/pack.json.
+        run(sys.executable,str(stage/'src/pack.py'),'--check','--anchor','0','0',where=destination)
 def stream_exterior():
     """Install a verified manifest last so open tabs can finish previous requests."""
     import tempfile
@@ -187,7 +189,7 @@ def run_task(args):
         checkout('nifly','https://github.com/ousnius/nifly.git','108d7d6168aae5dbbc4bd7169b70fbdc8fa5f515')
         run('bash','src/compile.sh')
         run(sys.executable,'src/dds.py')
-        run('bash','src/transfer.sh')
+        run('bash','src/transfer.sh',PACK='0' if args.modular else '1')
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('task',choices=['prepare','plan','new-site','assets','maps','build','survey','interiors','review','transfer'])
@@ -197,8 +199,11 @@ if __name__=='__main__':
     cli.add_argument('--scales',type=Path)
     cli.add_argument('--walk',action='store_true')
     cli.add_argument('--interiors',action='store_true')
+    cli.add_argument('--modular',action='store_true',
+                     help='transfer only. Keep one mesh per piece for editing and skip packing.')
     cli.add_argument('--fired-roofs',action='store_true',
                      help='new-site with KIT_PROFILE=game only. Use fired ceramic on supported distant roofs.')
     args=cli.parse_args()
     if args.fired_roofs and args.task!='new-site':cli.error('--fired-roofs requires new-site')
+    if args.modular and args.task!='transfer':cli.error('--modular requires transfer')
     run_task(args)

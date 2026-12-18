@@ -17,6 +17,7 @@ if test -f plans/arena.json; then python src/seat_reach.py --strict; fi
 python src/register_review.py
 python src/sight.py
 python src/budget.py
+python src/pack.py --check
 python src/scrutiny.py
 python src/grain.py
 python src/grain.py --far

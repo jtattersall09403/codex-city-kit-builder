@@ -80,8 +80,12 @@ def signature(rows,group):
                  round(Z-z,8),round(cos(A-a),10),round(sin(A-a),10)])
  return tuple(map(tuple,result))
 
-def assemble(rows,lib,origin,limit,span,*,separate=(),motifs=None):
- """Prefer nearby, repeated pairs sharing materials. Recompute costs after each pass."""
+def assemble(rows,lib,origin,limit,span,*,separate=(),motifs=None,member=7000,dense=1300,total=75000):
+ """Prefer nearby, repeated pairs sharing materials. Recompute costs after each pass.
+
+ member and dense cap a candidate's triangles and its triangles per shape.
+ total caps a group.
+ """
  keep=protected(lib,separate=separate,motifs=motifs)
  bins=defaultdict(list)
  groups={i:[i] for i in range(len(rows))}
@@ -96,7 +100,7 @@ def assemble(rows,lib,origin,limit,span,*,separate=(),motifs=None):
   # Separate registration offsets can shift Watch. Keep it individually staged.
   if k in keep or g.startswith('Watch'):continue
   t,_,n=stats([i])
-  if t>7000 or t>1300*n:continue
+  if t>member or t>dense*n:continue
   bins[g,cell(row,origin)].append(i)
  def info(g):
   return (*stats(g),signature(rows,g),[min(rows[j][l] for j in g) for l in (1,2,3)],
@@ -108,7 +112,7 @@ def assemble(rows,lib,origin,limit,span,*,separate=(),motifs=None):
   for ids in bins.values():
    for i,j in combinations([i for i in ids if i in groups],2):
     t,h,n,key,p,q=indices[i];T,H,N,K,P,Q=indices[j]
-    if t+T>75000 or h+H>86:continue
+    if t+T>total or h+H>86:continue
     diam=max(max(b,d)-min(a,c) for a,b,c,d in zip(p,q,P,Q))
     if diam>span or (not step and diam>6.5):continue
     choices[key,K,signature(rows,[i,j])].append((i,j,diam))
@@ -205,6 +209,27 @@ def repeated_stock(rows,lib,origin,repeat,step,batch=2,also=(),*,separate=(),mot
  if len(groups)==len(rows):raise ValueError('No complete repeated runs')
  return list(groups.values())
 
+def chunks(n,seams=None):
+ """Corner ranges of the shapes export.py writes for one material part.
+
+ A merged part breaks only between its members (seams lists their corner
+ counts), so each member's vertices weld and take tangents exactly as in its
+ own mesh. A member over one shape is cut where its own mesh is cut."""
+ if not seams:return [(s,min(s+60000,n)) for s in range(0,n,60000)]
+ out=[];start=pos=0
+ for size in seams:
+  end=pos+size
+  if end-start>60000 and pos>start:out.append((start,pos));start=pos
+  while end-start>60000:out.append((start,start+60000));start+=60000
+  pos=end
+ if pos>start:out.append((start,pos))
+ if pos!=n:raise ValueError('Seams do not cover the part')
+ return out
+
+def shapes(info,level):
+ seams=info.get('seams',{}).get(str(level),{})
+ return sum(len(chunks(n,seams.get(m))) for m,_,n in info[str(level)])
+
 def costs(rows,lib):
  result=Counter()
  for k,*_ in rows:
@@ -213,8 +238,8 @@ def costs(rows,lib):
   result['boxes']+=len(lib[k]['hulls'])
   result['sockets']+=len(lib[k]['sockets'])
   for d in '01':
-   for m,p,n in lib[k][d]:
-    result['triangles'+d]+=n//3;result['shapes'+d]+=ceil(n/60000)
+   result['shapes'+d]+=shapes(lib[k],d)
+   for m,p,n in lib[k][d]:result['triangles'+d]+=n//3
  return result
 
 def batch_plan(rows,lib,origin,keys,limit,span,*,separate=(),motifs=None):
@@ -255,8 +280,12 @@ def batch_plan(rows,lib,origin,keys,limit,span,*,separate=(),motifs=None):
  if not used<=chosen:raise ValueError('Attempted to batch unreviewed stock')
  return groups
 
-def run(out,origin,limit=800,span=10,*,painted_export=False,batch_stock=None,repeat=None,step=None,batch=2,also=(),separate=(),motifs=None):
- src=json.loads(Path('atlas/city.json').read_text());lib=src['pieces'];rows=src['layout']
+def run(out,origin,limit=800,span=10,*,painted_export=False,batch_stock=None,repeat=None,step=None,batch=2,also=(),separate=(),motifs=None,groups=None,source='.'):
+ # pack.py supplies its own checked partition as groups. source is the built site root.
+ source=Path(source)
+ src=json.loads((source/'atlas/city.json').read_text());lib=src['pieces'];rows=src['layout']
+ if groups is not None and (batch_stock is not None or repeat is not None):
+  raise ValueError('A supplied partition replaces the narrow modes')
  if batch_stock is not None:
   if repeat is not None:raise ValueError('Choose either weighted batches or fixed repetitions')
   if painted_export:raise ValueError(SOIL_MESSAGE)
@@ -268,22 +297,25 @@ def run(out,origin,limit=800,span=10,*,painted_export=False,batch_stock=None,rep
   raise ValueError('Repeat options require --repeat-stock')
  if repeat is not None and (painted_export or os.getenv('SOILING')=='1'):
   raise ValueError(SOIL_MESSAGE)
- if motifs is None and Path('plans/motifs.json').is_file():
-  motifs=json.loads(Path('plans/motifs.json').read_text())
+ if motifs is None and (source/'plans/motifs.json').is_file():
+  motifs=json.loads((source/'plans/motifs.json').read_text())
  policy=dict(separate=tuple(separate) if not isinstance(separate,str) else separate,motifs=motifs)
  keep=protected(lib,**policy)
- groups=(batch_plan(rows,lib,origin,batch_stock,limit,span,**policy) if batch_stock is not None else
+ groups=([list(g) for g in groups] if groups is not None else
+         batch_plan(rows,lib,origin,batch_stock,limit,span,**policy) if batch_stock is not None else
          assemble(rows,lib,origin,limit,span,**policy) if repeat is None else
          repeated_stock(rows,lib,origin,repeat,step,batch,also,**policy))
  if any(rows[i][0] in keep for g in groups if len(g)>1 for i in g):
   raise ValueError('An independent carrier was merged')
- assert sorted(i for g in groups for i in g)==list(range(len(rows)))
+ if sorted(i for g in groups for i in g)!=list(range(len(rows))):
+  raise ValueError('Groups must hold every layout row once')
  if painted_export:
   if any(len(g)>1 for g in groups):raise ValueError(SOIL_MESSAGE)
   for row in rows:require_local_frame(row[0],lib[row[0]])
  out=Path(out).resolve();out.mkdir(parents=True,exist_ok=False)
  for p in ['atlas','survey','Review']:(out/p).mkdir()
- read=[np.memmap(f'atlas/city{i}.bin',mode='r',dtype='<f4').reshape(-1,8) for i in range(2)]
+ read=[np.memmap(f,mode='r',dtype='<f4').reshape(-1,8) if f.stat().st_size else np.empty((0,8),'<f4')
+       for f in (source/f'atlas/city{i}.bin' for i in range(2))]
  new=[];pieces={};variants={}
  streams=[(out/f'atlas/city{i}.bin').open('wb') for i in range(2)]
  def write(k,d,m,v):
@@ -303,7 +335,8 @@ def run(out,origin,limit=800,span=10,*,painted_export=False,batch_stock=None,rep
   key=signature(rows,group)
   k=variants.setdefault(key,repeat_name(key) if repeat is not None or batch_stock is not None else 'Fixed'+hashlib.sha256(json.dumps(key).encode()).hexdigest()[:16])
   record=[k,*center,yaw,row[5],1,1,1]
-  assert all(cell(rows[i],origin)==cell(record,origin) and rows[i][5]==row[5] for i in group)
+  if not all(cell(rows[i],origin)==cell(record,origin) and rows[i][5]==row[5] for i in group):
+   raise ValueError('A group crosses a cell or section')
   new.append(record)
   if k in pieces:continue
   pieces[k]=piece={'0':[],'1':[],'hulls':[],'sockets':[],'mergedStatic':True}
@@ -329,7 +362,9 @@ def run(out,origin,limit=800,span=10,*,painted_export=False,batch_stock=None,rep
      normal=base[:,3:6]/scale@R.T
      data[:,3:6]=normal/np.linalg.norm(normal,axis=1,keepdims=True)
      per[mat].append(data)
-   for mat,parts in sorted(per.items()):write(k,d,mat,np.concatenate(parts))
+   for mat,parts in sorted(per.items()):
+    write(k,d,mat,np.concatenate(parts))
+    piece.setdefault('seams',{'0':{},'1':{}})[str(d)][mat]=[len(x) for x in parts]
  # Narrow mode changes only the selected placements. Preserve all unrelated
  # library exports, even when their authored stock has no current placements.
  if repeat is not None or batch_stock is not None:
@@ -346,7 +381,7 @@ def run(out,origin,limit=800,span=10,*,painted_export=False,batch_stock=None,rep
  (out/'atlas/city.json').write_text(json.dumps({**src,'pieces':pieces,'layout':new},separators=(',',':')))
  (out/'survey/groups.json').write_text(json.dumps(groups))
  for f in ('views.json','checks.json'):
-  if Path('survey',f).is_file():shutil.copyfile(Path('survey',f),out/'survey'/Path(f))
+  if (source/'survey'/f).is_file():shutil.copyfile(source/'survey'/f,out/'survey'/f)
  report=dict(independent=sorted(keep & lib.keys()),origin=list(origin),limit=limit,span=span,clusters=sum(len(g)>1 for g in groups),
              assemblies=len(variants),before=before,after=after,bytes=sum(Path(f.name).stat().st_size for f in streams))
  if batch_stock is not None:

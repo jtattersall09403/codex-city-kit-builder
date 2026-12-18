@@ -74,7 +74,8 @@ class CellOrigin(unittest.TestCase):
 
             def trial(origin):
                 with patch.object(target, 'emit', side_effect=emit):
-                    return target.build(root, root/'trial', root/'survey/site.json', 'Reach', origin)
+                    # emit is stubbed, so there are no meshes to pack. Packing is tested in test_pack.
+                    return target.build(root, root/'trial', root/'survey/site.json', 'Reach', origin, modular=True)
 
             offset = [8761.25, -12461.5, 819.75]
             a, b = trial([0]*3), trial(offset)

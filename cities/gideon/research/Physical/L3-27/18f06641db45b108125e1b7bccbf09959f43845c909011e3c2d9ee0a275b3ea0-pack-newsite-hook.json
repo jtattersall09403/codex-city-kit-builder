@@ -1,0 +1,119 @@
+{
+ "site": "Saffron Hook new-site, KIT_PROFILE=game, origin -8190 4090 1, kit default policy",
+ "policy": {
+  "limit": 2000,
+  "span": 10,
+  "member": 40000,
+  "dense": 6000,
+  "total": 150000,
+  "separate": [],
+  "view": {
+   "shapes": [
+    0.05,
+    10
+   ],
+   "triangles": [
+    0.1,
+    20000
+   ],
+   "floor": 0.5
+  },
+  "lights": {
+   "socket": "light",
+   "pieces": "(Lamp|Lantern|Torch|Brazier|Light)$",
+   "radius": 512,
+   "limit": 4,
+   "shadows": 4
+  },
+  "distant": {
+   "blockTriangles": 9327,
+   "smallUnits": 512
+  },
+  "near": {
+   "pieceTriangles": 8000
+  },
+  "tolerance": 0.05
+ },
+ "modular": {
+  "references": 146,
+  "nearTriangles": 453918,
+  "nearShapes": 725,
+  "distantTriangles": 36633,
+  "distantShapes": 627
+ },
+ "packed": {
+  "references": 112,
+  "nearTriangles": 453918,
+  "nearShapes": 591,
+  "distantTriangles": 36633,
+  "distantShapes": 514
+ },
+ "groups": {
+  "merged": 14,
+  "members": 48,
+  "largest": 9,
+  "sharedMeshes": 10,
+  "repeatedPlacements": 4,
+  "addedStoredTriangles": 81566,
+  "split": {
+   "lights": 0,
+   "views": 8
+  }
+ },
+ "cameras": {
+  "count": 15,
+  "order": "[median, 95th, most] of [triangles, shapes]",
+  "modular": [
+   [
+    302924.0,
+    424803.6,
+    453918.0
+   ],
+   [
+    438.0,
+    678.8,
+    725.0
+   ]
+  ],
+  "unrepaired": [
+   [
+    364107.0,
+    435720.1,
+    453918.0
+   ],
+   [
+    222.0,
+    271.4,
+    284.0
+   ]
+  ],
+  "packed": [
+   [
+    319301.0,
+    424907.19999999995,
+    453918.0
+   ],
+   [
+    374.0,
+    550.4,
+    591.0
+   ]
+  ],
+  "fewerShapes": 14,
+  "moreShapes": 0,
+  "moreTriangles": 11,
+  "worse": 0,
+  "scope": "4:3 frustum on axis-aligned boxes, near stock in the 5x5 cells round the eye and distant stock beyond. No occlusion, fade, terrain, actors, shadows or timing."
+ },
+ "readback": {
+  "collisionMaxUnits": 1.4733484476892045e-05,
+  "positionMaxUnits": 6.205240890722052e-05,
+  "normalMaxComponent": 0.007843137254901933,
+  "tangentMaxComponent": 0.007843137254902155,
+  "tangentCornersOver04": 0,
+  "bitangentMaxComponent": 0.007843137254902155,
+  "bitangentCornersOver04": 0,
+  "groupedCorners": 418563,
+  "socketMaxMetresOrDirection": 3.552713678800501e-15
+ }
+}

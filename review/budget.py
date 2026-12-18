@@ -3,23 +3,46 @@ import csv, json, math, argparse
 from pathlib import Path
 from collections import Counter,defaultdict
 import numpy as np
+from consolidate import chunks
 def unit(v):return v/np.linalg.norm(v)
-def run(anchor=(0,0)):
- data=json.load(open('atlas/city.json'))
- geo=[np.memmap(f'atlas/city{i}.bin',dtype='<f4',mode='r').reshape(-1,8) for i in (0,1)]
+def stock(data,geo):
+ """Local bounds and [near triangles, near shapes, distant triangles, distant shapes] for each meshed piece."""
  boxes={};cost={}
  for k,info in data['pieces'].items():
   if k in ('Water','Land'):continue
   parts=[];cost[k]=[]
   for l in (0,1):
    g=info[str(l)]
-   cost[k].extend([sum(n for _,_,n in g)//3,sum(math.ceil(n/60000) for _,_,n in g)])
+   # A merged mesh breaks its parts between members, which can add a shape.
+   seams=info.get('seams',{}).get(str(l),{})
+   cost[k].extend([sum(n for _,_,n in g)//3,sum(len(chunks(n,seams.get(m))) for m,_,n in g)])
    for _,i,n in g:
     p=geo[l][i//32:i//32+n,:3]
     if n:parts.extend([p.min(0),p.max(0)])
   if not parts:continue
   lo,hi=np.min(parts,0),np.max(parts,0)
   boxes[k]=((hi+lo)*.5,(hi-lo)*.5)
+ return boxes,cost
+def frustum(eye,aim,lens,p,r):
+ """Boxes with centres p and half sizes r that touch a 4:3 view. Negative lens is an orthographic width."""
+ f=unit(np.subtract(aim,eye))
+ u=unit(np.cross(f,[0,0,1] if abs(f[2])<.999999 else [0,1,0]))
+ v=np.cross(u,f)
+ tangents=np.array([u,-u,v,-v]);width=abs(lens)/2 if lens<0 else 18/lens
+ spans=width*np.array([1,1,.75,.75])
+ planes=np.vstack([f,tangents if lens<0 else tangents+np.outer(spans,f)])
+ d=(p-eye)@planes.T+r@np.abs(planes.T)
+ if lens<0:d[:,1:]+=spans
+ return (d>=0).all(1)
+def cameras(folder='survey'):
+ views=json.loads((Path(folder)/'views.json').read_text())
+ checks=Path(folder)/'checks.json'
+ if checks.is_file():views.update(json.loads(checks.read_text()))
+ return views
+def run(anchor=(0,0)):
+ data=json.load(open('atlas/city.json'))
+ geo=[np.memmap(f'atlas/city{i}.bin',dtype='<f4',mode='r').reshape(-1,8) for i in (0,1)]
+ boxes,cost=stock(data,geo)
  rows=[];count=Counter();sections=defaultdict(Counter);bysection=Counter()
  for k,x,y,z,a,g,u,v,w in data['layout']:
   if k not in boxes:continue
@@ -35,21 +58,11 @@ def run(anchor=(0,0)):
  def cell(x):return np.floor((x*70+anchor)/4096)
  lo=cell(p[:,:2]-r[:,:2]);hi=cell(p[:,:2]+r[:,:2])
  def total(mask):return a[mask,6:].sum(0).astype(int).tolist()
- views=json.load(open('survey/views.json'))
- checks=Path('survey/checks.json')
- if checks.is_file():views.update(json.loads(checks.read_text()))
+ views=cameras()
  estimates=[]
  for name,(eye,aim,lens) in views.items():
   if np.linalg.norm(np.subtract(aim,eye))<1e-5:raise ValueError(name)
-  f=unit(np.subtract(aim,eye))
-  u=unit(np.cross(f,[0,0,1] if abs(f[2])<.999999 else [0,1,0]))
-  v=np.cross(u,f)
-  tangents=np.array([u,-u,v,-v]);width=abs(lens)/2 if lens<0 else 18/lens
-  spans=width*np.array([1,1,.75,.75])
-  planes=np.vstack([f,tangents if lens<0 else tangents+np.outer(spans,f)])
-  d=(p-eye)@planes.T+r@np.abs(planes.T)
-  if lens<0:d[:,1:]+=spans
-  inside=(d>=0).all(1)
+  inside=frustum(eye,aim,lens,p,r)
   centre=cell(np.array(eye[:2]))
   loaded=((hi>=centre-2)&(lo<=centre+2)).all(1)
   near,shapes,_,_=total(loaded&inside)
