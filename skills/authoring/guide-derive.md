@@ -42,13 +42,17 @@ Read [assemblies](references/assemblies.md), [interiors](references/interiors.md
 
 Prove a small home, a long run, a corner, a multi-storey workplace and a constrained host junction appropriate to the new tradition. Include alternative elevations, mixed-era joins, occupied backs, working interiors and functional routes. For every specialised domain supply at least two meaningfully different examples. Remove or merge a part if doing so preserves all required fits, silhouette, variation, interaction and performance. Measure the result.
 
-Compile a second plan in an empty workspace. Change use, frontage, density, site dimensions, handedness, elevation and route layout. Exercise previously unseen combinations. In this implementation a small independent example can be compiled from the repository root.
+Move only the kit, the brief and the new design to a blank workspace. Leave out the first city, its imports, placements, cached meshes and images. Build an independent settlement that exercises previously unseen combinations of use, frontage, turns, density, slope, service signs and interior access. Keep a written design, separately sourced visual evidence and a measured plan. A diagram drawn from the plan tests calibration only.
+
+In this repository run the portable demonstration from the root with fresh destinations. It packages the shared source, builds Saffron Hook, records source and output hashes and checks passage travel. Use docs/site-kit.md for dependencies, the pinned walker and the recipient command.
 
 ~~~sh
-python tools/city.py new-site --input examples/madderbank.json --reference work/cloth-source --output work/cloth --walk --interiors
+python -B tools/site_kit.py demo ../Hook
+python -B tools/site_kit.py verify ../Hook --current
+python -B tools/site_kit.py pack ../Starter
 ~~~
 
-Read the example’s limitations before extrapolating. Add missing operations to the kit and rerun both plans. At 90% a place author can build the required combinations by choosing recipes and writing site data.
+Rebuild with the recipient copy. Compare placement IDs, doors, window pairs, functional clearances and both packed streams. Explain differing bytes such as timings explicitly. Test a second hand, width and grade and remove or replace the load-bearing piece at the same camera. Record which socket, sightline or function is lost. A successful empty-site build proves portability only for the exercised recipes. Use the full workshop for painted surfaces and engine export. Fix missing operations in shared stock, test both settlements and renew their tests. At 90% a place author should be able to specify the required combinations entirely through recipes and site data.
 
 ### Level 3 · The actual place
 

@@ -24,12 +24,26 @@ groups={
  'Drop':'dyer'}
 service={k:n for n,v in groups.items() for k in v.split()}
 silent={'fence','trader-fence','home'}
-def signboard(A,service_id='trader-general',x=0,y=0,z=3.327,yaw=0,board='shield'):
- if service_id in silent:return
- if service_id not in service:raise ValueError('No public sign assignment for '+service_id)
+def mark_for(service_id,marks=None):
+ """An explicit local vocabulary replaces the complete default. None is quiet."""
+ if service_id in silent:return None
+ if marks is None:
+  if service_id not in service:raise ValueError('No public sign assignment for '+str(service_id))
+  return 'Mark'+service[service_id]
+ import re
+ if not isinstance(marks,dict) or service_id not in marks:
+  raise ValueError('No local sign assignment for '+str(service_id))
+ key=marks[service_id]
+ if key is not None and (not isinstance(key,str) or not re.fullmatch('Mark[A-Za-z0-9_]+',key)):
+  raise ValueError('Expected a separate Mark piece or null')
+ return key
+def signboard(A,service_id='trader-general',x=0,y=0,z=3.327,yaw=0,board='shield',*,marks=None):
+ mark=mark_for(service_id,marks)
+ if mark is None:return
  if board not in boards:raise ValueError('unknown board '+board)
+ if mark=='MarkTopal' and board!='bound':raise ValueError('Topal insert fits GuildBoard only')
  A(boards[board],x,y,z,yaw)
- A('Mark'+service[service_id],x,y,z,yaw)
+ A(mark,x,y,z,yaw)
 def shape(name,*,refine=False):
  import shapely as sh
  from shapely import affinity

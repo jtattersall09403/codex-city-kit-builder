@@ -1,0 +1,174 @@
+{
+ "0/0": {
+  "render": {
+   "West": {
+    "n": 18966,
+    "leaks": 0,
+    "minRoof": 2.9682
+   },
+   "Middle": {
+    "n": 80352,
+    "leaks": 0,
+    "minRoof": 3.6145,
+    "lap": 0.2978,
+    "offset": 0.0,
+    "overlap": 0.1482,
+    "vents": 4
+   },
+   "East": {
+    "n": 34528,
+    "leaks": 0,
+    "minRoof": 3.6695,
+    "lap": 0.3905,
+    "offset": 0.0,
+    "overlap": 0.642,
+    "vents": 4
+   }
+  },
+  "collision": {}
+ },
+ "0/1": {
+  "render": {
+   "West": {
+    "n": 18966,
+    "leaks": 0,
+    "minRoof": 2.9969
+   },
+   "Middle": {
+    "n": 80352,
+    "leaks": 0,
+    "minRoof": 3.6267,
+    "lap": 0.2949,
+    "offset": 0.0,
+    "overlap": 0.1482,
+    "vents": 4
+   },
+   "East": {
+    "n": 34528,
+    "leaks": 0,
+    "minRoof": 3.6926,
+    "lap": 0.385,
+    "offset": 0.0,
+    "overlap": 0.642,
+    "vents": 4
+   }
+  },
+  "collision": {}
+ },
+ "1/0": {
+  "render": {
+   "deck": {
+    "n": 540602,
+    "gaps": 0,
+    "deepest": -0.10453
+   },
+   "piles": {
+    "n": 57,
+    "miss": 0,
+    "minEmbed": 1.2885
+   },
+   "A": {
+    "n": 47055,
+    "leaks": 0,
+    "minRoof": 4.3944
+   },
+   "B": {
+    "n": 47055,
+    "leaks": 0,
+    "minRoof": 4.7226,
+    "baffle": 0.2495
+   },
+   "C": {
+    "n": 47055,
+    "leaks": 0,
+    "minRoof": 4.5347
+   }
+  },
+  "collision": {
+   "deck": {
+    "n": 540602,
+    "gaps": 0,
+    "deepest": -0.0
+   }
+  }
+ },
+ "1/1": {
+  "render": {
+   "deck": {
+    "n": 540602,
+    "gaps": 0,
+    "deepest": -0.00241
+   },
+   "piles": {
+    "n": 57,
+    "miss": 0,
+    "minEmbed": 1.2881
+   },
+   "A": {
+    "n": 47055,
+    "leaks": 0,
+    "minRoof": 4.3875
+   },
+   "B": {
+    "n": 47055,
+    "leaks": 0,
+    "minRoof": 4.716,
+    "baffle": 0.2495
+   },
+   "C": {
+    "n": 47055,
+    "leaks": 0,
+    "minRoof": 4.5321
+   }
+  },
+  "collision": {
+   "deck": {
+    "n": 540602,
+    "gaps": 0,
+    "deepest": -0.0
+   }
+  }
+ },
+ "2/0": {
+  "render": {
+   "A": {
+    "n": 159669,
+    "leaks": 0,
+    "minRoof": 3.864
+   },
+   "B": {
+    "n": 20130,
+    "leaks": 0,
+    "minRoof": 3.6614
+   },
+   "C": {
+    "n": 89001,
+    "leaks": 0,
+    "minRoof": 3.6821,
+    "lap": 0.3889
+   }
+  },
+  "collision": {}
+ },
+ "2/1": {
+  "render": {
+   "A": {
+    "n": 159669,
+    "leaks": 0,
+    "minRoof": 3.8603
+   },
+   "B": {
+    "n": 20130,
+    "leaks": 0,
+    "minRoof": 3.684
+   },
+   "C": {
+    "n": 89001,
+    "leaks": 0,
+    "minRoof": 3.6928,
+    "lap": 0.3851
+   }
+  },
+  "collision": {}
+ }
+}

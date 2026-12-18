@@ -1,0 +1,169 @@
+{
+ "market_sha": "544c7d54c0699336342a6b8f1b5f9a2cfa5f94c55e22ef420a33a0cbe07cc306",
+ "checks": [
+  {
+   "side": "Ink",
+   "lod": 1,
+   "placements": 77,
+   "surplus": 0,
+   "missing": 0,
+   "render": {
+    "paths": 7,
+    "hits": [],
+    "probes": 1280,
+    "floor": {
+     "failed": 0,
+     "miss": 0,
+     "min": 3.405226469039917,
+     "max": 3.410756826400757
+    },
+    "overhead": {
+     "failed": 0,
+     "miss": 0,
+     "min": 6.323883056640625,
+     "max": 6.647197723388672
+    }
+   },
+   "collision": {
+    "paths": 7,
+    "hits": [],
+    "probes": 1280,
+    "floor": {
+     "failed": 0,
+     "miss": 0,
+     "min": 3.4089999198913574,
+     "max": 3.4089999198913574
+    },
+    "overhead": {
+     "failed": 0,
+     "miss": 1280,
+     "min": null,
+     "max": null
+    }
+   }
+  },
+  {
+   "side": "Gold",
+   "lod": 1,
+   "placements": 77,
+   "surplus": 0,
+   "missing": 0,
+   "render": {
+    "paths": 7,
+    "hits": [],
+    "probes": 1280,
+    "floor": {
+     "failed": 0,
+     "miss": 0,
+     "min": 3.405226469039917,
+     "max": 3.410756826400757
+    },
+    "overhead": {
+     "failed": 0,
+     "miss": 0,
+     "min": 6.323883056640625,
+     "max": 6.647197723388672
+    }
+   },
+   "collision": {
+    "paths": 7,
+    "hits": [],
+    "probes": 1280,
+    "floor": {
+     "failed": 0,
+     "miss": 0,
+     "min": 3.4089999198913574,
+     "max": 3.4089999198913574
+    },
+    "overhead": {
+     "failed": 0,
+     "miss": 1280,
+     "min": null,
+     "max": null
+    }
+   }
+  },
+  {
+   "side": "Ink",
+   "lod": 0,
+   "placements": 77,
+   "surplus": 0,
+   "missing": 0,
+   "render": {
+    "paths": 7,
+    "hits": [],
+    "probes": 1280,
+    "floor": {
+     "failed": 0,
+     "miss": 0,
+     "min": 3.405198574066162,
+     "max": 3.410459518432617
+    },
+    "overhead": {
+     "failed": 0,
+     "miss": 0,
+     "min": 6.322962284088135,
+     "max": 6.647197723388672
+    }
+   },
+   "collision": {
+    "paths": 7,
+    "hits": [],
+    "probes": 1280,
+    "floor": {
+     "failed": 0,
+     "miss": 0,
+     "min": 3.4089999198913574,
+     "max": 3.4089999198913574
+    },
+    "overhead": {
+     "failed": 0,
+     "miss": 1280,
+     "min": null,
+     "max": null
+    }
+   }
+  },
+  {
+   "side": "Gold",
+   "lod": 0,
+   "placements": 77,
+   "surplus": 0,
+   "missing": 0,
+   "render": {
+    "paths": 7,
+    "hits": [],
+    "probes": 1280,
+    "floor": {
+     "failed": 0,
+     "miss": 0,
+     "min": 3.405198574066162,
+     "max": 3.410459518432617
+    },
+    "overhead": {
+     "failed": 0,
+     "miss": 0,
+     "min": 6.322962284088135,
+     "max": 6.647197723388672
+    }
+   },
+   "collision": {
+    "paths": 7,
+    "hits": [],
+    "probes": 1280,
+    "floor": {
+     "failed": 0,
+     "miss": 0,
+     "min": 3.4089999198913574,
+     "max": 3.4089999198913574
+    },
+    "overhead": {
+     "failed": 0,
+     "miss": 1280,
+     "min": null,
+     "max": null
+    }
+   }
+  }
+ ]
+}

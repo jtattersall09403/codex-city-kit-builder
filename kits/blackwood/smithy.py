@@ -190,6 +190,12 @@ def structure(f,W,D,flue):
      f.box('splash',x*(W+2)*.5,-.036,.345,W-2,.128,.667,.014)
      f.box('patina',x*(W+2)*.5,-.048,.698,W-2,.163,.087,.011)
 
+def sales_line(D):
+ # Reserve a full turn from the public aisle to the merchant. Take the
+ # actual bench edge, the end cap of the grille and an unobstructed
+ # 1.246 m aisle. Deeper halls can keep the original sales line.
+ return min(2.7-D,D-.961-.777/2-1.463-1.246)
+
 def places(h):
  W,D,x=dimensions(h);y=2.7-D
  # Select the innermost actual niche, allowing an even number of openings.
@@ -202,7 +208,7 @@ def places(h):
  'Wheel':([-W+1.55,D-1.1,.017,pi],[1.229,.86,1.57],[-W+2.719,D-1.562,.016]),
  'Armour':([W-1.682,D-.961,.014,pi],[1.73,.777,1.461],[W-1.331,D-1.971,.011]),
  'Fuel':([fuel,D-.792,.568,pi],[.754,.351,.905],[fuel,D-1.674,.016]),
- 'Sales':([W-2.321,y-.748,1.061,-pi/2],[.657,.404,.327],[seller,y-.561,.015])}
+ 'Sales':([W-2.321,sales_line(D)-.748,1.061,-pi/2],[.657,.404,.327],[seller,sales_line(D)-.561,.015])}
 def reserves(h):
  return [dict(role=k,position=p,extent=e,access=a,fit='provisional clearance pending game bounds') for k,(p,e,a) in places(h).items()]
 def windows(h):
@@ -226,7 +232,8 @@ def build(f,h):
  structure(f,W,D,h["flue"])
  with f.at(0,D-.656):wall_niches(f,h['niches'])
  with f.at(-W+1.148,y,0,pi/2):hood(f,h['flue'][1]-y,-h['flue'][0]-W+1.148)
- with f.at(W-2.321,y,0,-pi/2):shop(f)
+ rail=sales_line(D)
+ with f.at(W-2.321,rail,0,-pi/2):shop(f)
  for s in (-1,1):
   with f.at(s*(h['niches']*.669+.458),D-.498,2.238):
    B('iron',0,-.166,.439,.048,.49,.068,.008)
@@ -239,8 +246,8 @@ def build(f,h):
    lantern(f)
  for k,(p,e,a) in places(h).items():
   f.socket('station-'+k,*a);f.socket('reserve-'+k,*p)
- f.socket('station-Customer',W-3.379,y,.016)
- f.socket('station-Wicket',W-1.611,y+1.942,.016)
+ f.socket('station-Customer',W-3.379,rail,.016)
+ f.socket('station-Wicket',W-1.517,rail+.069,.016)
 
 def lights(h):
  W,D,x=dimensions(h)

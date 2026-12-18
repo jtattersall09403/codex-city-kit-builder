@@ -1,0 +1,76 @@
+{
+ "houses": {
+  "West": {
+   "eyes": {
+    "@arrival": 0.9779,
+    "Entry": 0.37636,
+    "Back": 0.54721
+   },
+   "collisionBlocked": [],
+   "renderBlocked": [],
+   "checks": 3,
+   "collision": {
+    "tris": 120,
+    "spans": 1499,
+    "issues": []
+   },
+   "render": {
+    "tris": 16180,
+    "spans": 3709,
+    "issues": []
+   }
+  },
+  "Middle": {
+   "eyes": {
+    "@arrival": 1.1463,
+    "Entry": 0.5888,
+    "Back": 0.09853
+   },
+   "collisionBlocked": [],
+   "renderBlocked": [],
+   "checks": 5,
+   "collision": {
+    "tris": 216,
+    "spans": 10080,
+    "issues": []
+   },
+   "render": {
+    "tris": 29227,
+    "spans": 22617,
+    "issues": []
+   }
+  },
+  "East": {
+   "eyes": {
+    "@arrival": 1.14555,
+    "Entry": 0.5888,
+    "Back": 0.39007
+   },
+   "collisionBlocked": [],
+   "renderBlocked": [],
+   "checks": 5,
+   "collision": {
+    "tris": 168,
+    "spans": 3154,
+    "issues": []
+   },
+   "render": {
+    "tris": 36573,
+    "spans": 8182,
+    "issues": []
+   }
+  }
+ },
+ "surfaces": {
+  "collision": {
+   "tris": 972,
+   "spans": 119818,
+   "issues": []
+  },
+  "render": {
+   "tris": 378680,
+   "spans": 141204,
+   "issues": []
+  }
+ }
+}

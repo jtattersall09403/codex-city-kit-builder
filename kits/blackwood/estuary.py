@@ -8,7 +8,7 @@ def binding(f,x,y,z,r,n=3,*,seat=None):
  for i in range(n):
   v=z+.043*i
   f.turn('cord',x,y,[(v,r),(v+.012,r+.011),(v+.035,r+.009),(v+.046,r)],9)
-def plank(f,y,width,depth,z,m='drift'):
+def plank(f,y,width,depth,z,m='drift',*,lap=False):
  # riven edges, longitudinal grain, slight rotation, crowned surface
  a=f.r.uniform(-.0022,.0022)
  with f.at(f.r.uniform(-.014,.014),y,z,pi/2+a):
@@ -17,6 +17,12 @@ def plank(f,y,width,depth,z,m='drift'):
   p=[(-d,-half+f.r.uniform(-.019,.019)),(d,-half+f.r.uniform(-.019,.019)),(d,half+f.r.uniform(-.019,.019)),(-d,half+f.r.uniform(-.019,.019))]
   shift=(f.r.random(),f.r.random())
   f.loft(m,[[(x,y,-.119) for x,y in p],[(x,y,-.009) for x,y in p],[(x*.933,y*.991,0) for x,y in p]],shift)
+ if lap:
+  # Slip the loose tongue of the lower board under the next board. Keep
+  # the upper arris open for drainage and stay clear of the exposed end cuts.
+  r=f.r.getstate()
+  f.box('oak',0,y+depth/2,z-.075,width-.105,.058,.043,.003)
+  f.r.setstate(r)
 def pier(f,rails=True):
  f.hit(0,0,-.101,3.2,4,.202)
  if f.lod:f.box('drift',0,0,-.062,3.18,4,.123)
@@ -46,7 +52,7 @@ def landingpad(f):
  f.hit(0,0,-.119,3.32,3.32,.238)
  if f.lod:f.box('drift',0,0,-.066,3.32,3.32,.132)
  else:
-  for j in range(13):plank(f,(j-6)*.256,3.31,.256,f.r.uniform(-.008,.004))
+  for j in range(13):plank(f,(j-6)*.256,3.31,.256,f.r.uniform(-.008,.004),lap=j<12)
  for s in (-1,1):
   f.box('drift',s*.923,0,-.225,.247,3.31,.294,.011)
   for d in (-1,1):f.turn('drift',s*.924,d*1.2,[(-8,.208),(-.115,.167)],9)

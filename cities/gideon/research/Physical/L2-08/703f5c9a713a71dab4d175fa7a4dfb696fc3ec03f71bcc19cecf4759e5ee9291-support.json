@@ -1,0 +1,299 @@
+{
+ "Home16/berth": {
+  "riseMm": {
+   "render": 0,
+   "collision": 0
+  },
+  "support": {
+   "render": {
+    "rays": 247,
+    "hits": 247,
+    "fraction": 1.0,
+    "cornerFraction": 1.0,
+    "p10": -0.010577,
+    "median": -0.008669,
+    "p90": -0.006797,
+    "medianGap": 0.008669
+   },
+   "collision": {
+    "rays": 247,
+    "hits": 247,
+    "fraction": 1.0,
+    "cornerFraction": 1.0,
+    "p10": -0.0085,
+    "median": -0.0085,
+    "p90": -0.0085
+   }
+  }
+ },
+ "Home16/wake": {
+  "riseMm": {
+   "render": 0,
+   "collision": 0
+  },
+  "support": {
+   "render": {
+    "rays": 169,
+    "hits": 169,
+    "fraction": 1.0,
+    "cornerFraction": 1.0,
+    "p10": -0.011186,
+    "median": -0.009466,
+    "p90": -0.008201,
+    "medianGap": 0.009466
+   },
+   "collision": {
+    "rays": 169,
+    "hits": 169,
+    "fraction": 1.0,
+    "cornerFraction": 1.0,
+    "p10": -0.0085,
+    "median": -0.0085,
+    "p90": -0.0085
+   }
+  }
+ },
+ "Home24/seat": {
+  "riseMm": {
+   "render": 0,
+   "collision": 0
+  },
+  "support": {
+   "render": {
+    "rays": 169,
+    "hits": 169,
+    "fraction": 1.0,
+    "cornerFraction": 1.0,
+    "p10": -0.021,
+    "median": -0.01171,
+    "p90": -0.006303,
+    "medianGap": 0.01171
+   },
+   "collision": {
+    "rays": 169,
+    "hits": 169,
+    "fraction": 1.0,
+    "cornerFraction": 1.0,
+    "p10": -0.021,
+    "median": -0.021,
+    "p90": -0.021
+   }
+  }
+ },
+ "Home25/ledger container": {
+  "riseMm": {
+   "render": 0,
+   "collision": 0
+  },
+  "support": {
+   "render": {
+    "rays": 169,
+    "hits": 169,
+    "fraction": 1.0,
+    "cornerFraction": 1.0,
+    "p10": -0.010617,
+    "median": -0.008827,
+    "p90": -0.007164,
+    "medianGap": 0.008827
+   },
+   "collision": {
+    "rays": 169,
+    "hits": 169,
+    "fraction": 1.0,
+    "cornerFraction": 1.0,
+    "p10": -0.0085,
+    "median": -0.0085,
+    "p90": -0.0085
+   }
+  }
+ },
+ "Home29/personal chest": {
+  "riseMm": {
+   "render": 0,
+   "collision": 0
+  },
+  "support": {
+   "render": {
+    "rays": 169,
+    "hits": 169,
+    "fraction": 1.0,
+    "cornerFraction": 1.0,
+    "p10": -0.008916,
+    "median": -0.005204,
+    "p90": -0.004531,
+    "medianGap": 0.005204
+   },
+   "collision": {
+    "rays": 169,
+    "hits": 169,
+    "fraction": 1.0,
+    "cornerFraction": 1.0,
+    "p10": -0.019,
+    "median": -0.019,
+    "p90": -0.019
+   }
+  }
+ },
+ "Home30/oil container": {
+  "riseMm": {
+   "render": 0,
+   "collision": 0
+  },
+  "support": {
+   "render": {
+    "rays": 169,
+    "hits": 169,
+    "fraction": 1.0,
+    "cornerFraction": 1.0,
+    "p10": -0.019,
+    "median": -0.006991,
+    "p90": -0.006468,
+    "medianGap": 0.006991
+   },
+   "collision": {
+    "rays": 169,
+    "hits": 169,
+    "fraction": 1.0,
+    "cornerFraction": 1.0,
+    "p10": -0.019,
+    "median": -0.019,
+    "p90": -0.019
+   }
+  }
+ },
+ "Home31/writing seats": {
+  "riseMm": {
+   "render": 0,
+   "collision": 0
+  },
+  "support": {
+   "render": {
+    "rays": 169,
+    "hits": 169,
+    "fraction": 1.0,
+    "cornerFraction": 1.0,
+    "p10": -0.012372,
+    "median": -0.008297,
+    "p90": -0.006398,
+    "medianGap": 0.008297
+   },
+   "collision": {
+    "rays": 169,
+    "hits": 169,
+    "fraction": 1.0,
+    "cornerFraction": 1.0,
+    "p10": -0.021,
+    "median": -0.021,
+    "p90": -0.021
+   }
+  }
+ },
+ "Home31/scribe markers": {
+  "riseMm": {
+   "render": 0,
+   "collision": 0
+  },
+  "support": {
+   "render": {
+    "rays": 169,
+    "hits": 169,
+    "fraction": 1.0,
+    "cornerFraction": 1.0,
+    "p10": -0.021,
+    "median": -0.008756,
+    "p90": -0.005551,
+    "medianGap": 0.008756
+   },
+   "collision": {
+    "rays": 169,
+    "hits": 169,
+    "fraction": 1.0,
+    "cornerFraction": 1.0,
+    "p10": -0.021,
+    "median": -0.021,
+    "p90": -0.021
+   }
+  }
+ },
+ "Home35/twine container": {
+  "riseMm": {
+   "render": 0,
+   "collision": 0
+  },
+  "support": {
+   "render": {
+    "rays": 169,
+    "hits": 169,
+    "fraction": 1.0,
+    "cornerFraction": 1.0,
+    "p10": -0.010006,
+    "median": -0.005403,
+    "p90": -0.003402,
+    "medianGap": 0.005403
+   },
+   "collision": {
+    "rays": 169,
+    "hits": 169,
+    "fraction": 1.0,
+    "cornerFraction": 1.0,
+    "p10": -0.019,
+    "median": -0.019,
+    "p90": -0.019
+   }
+  }
+ },
+ "Home36/reader seat": {
+  "riseMm": {
+   "render": 0,
+   "collision": 0
+  },
+  "support": {
+   "render": {
+    "rays": 169,
+    "hits": 169,
+    "fraction": 1.0,
+    "cornerFraction": 1.0,
+    "p10": -0.013483,
+    "median": -0.011407,
+    "p90": -0.009048,
+    "medianGap": 0.011407
+   },
+   "collision": {
+    "rays": 169,
+    "hits": 169,
+    "fraction": 1.0,
+    "cornerFraction": 1.0,
+    "p10": -0.0105,
+    "median": -0.0105,
+    "p90": -0.0105
+   }
+  }
+ },
+ "HomeWeaver/stool": {
+  "riseMm": {
+   "render": 0,
+   "collision": 0
+  },
+  "support": {
+   "render": {
+    "rays": 169,
+    "hits": 169,
+    "fraction": 1.0,
+    "cornerFraction": 1.0,
+    "p10": -0.012016,
+    "median": -0.010681,
+    "p90": -0.007662,
+    "medianGap": 0.010681
+   },
+   "collision": {
+    "rays": 169,
+    "hits": 169,
+    "fraction": 1.0,
+    "cornerFraction": 1.0,
+    "p10": -0.021,
+    "median": -0.021,
+    "p90": -0.021
+   }
+  }
+ }
+}

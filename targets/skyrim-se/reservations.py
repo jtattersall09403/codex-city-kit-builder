@@ -19,7 +19,13 @@ def excluded(name):
 def bounds(points):
  return [np.min(points,axis=0).tolist(),np.max(points,axis=0).tolist()]
 
-def generate(city):
+def identity(text,namespace='gideon'):
+ """Keep authored slots separate across sites, with unchanged Gideon IDs."""
+ if not isinstance(namespace,str) or not namespace.strip() or '/' in namespace or '\\' in namespace:
+  raise ValueError('Expected a non-empty site key')
+ return namespace+'/'+hashlib.sha256(text.encode()).hexdigest()[:16]
+
+def generate(city,*,namespace='gideon',atlas=Path('atlas')):
  """Survey metres, CCW radians, front along local -Y. Preserve layout ordinals."""
  slots=Counter()
  result=[]
@@ -41,7 +47,7 @@ def generate(city):
   if k in PROXIES:
    role=PROXIES[k]
    if k not in proxy_bounds:
-    geo=np.memmap('atlas/city0.bin',mode='r',dtype='<f4').reshape(-1,8)
+    geo=np.memmap(Path(atlas)/'city0.bin',mode='r',dtype='<f4').reshape(-1,8)
     proxy_bounds[k]=bounds(np.concatenate([geo[j//32:j//32+n,:3] for _,j,n in info['0'] if n]))
    box=proxy_bounds[k]
    if k=='Strongbox':
@@ -61,7 +67,7 @@ def generate(city):
   stub=section+'/'+role
   slots[stub]+=1
   slot=stub+'.'+str(slots[stub])
-  ident='gideon/'+hashlib.sha256(slot.encode()).hexdigest()[:16]
+  ident=identity(slot,namespace)
   obj=corners(box);space=corners(actor_box)
   result.append(dict(slot=slot,id=ident,section=section,placement=i,piece=k,role=role,
                      sig='CONT' if k=='Strongbox' else 'FURN',proxy=k in PROXIES,

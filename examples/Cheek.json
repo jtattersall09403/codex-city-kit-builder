@@ -1,0 +1,42 @@
+{
+ "pose": [
+  -4.1,
+  -11,
+  1.2,
+  -79
+ ],
+ "houses": [
+  {
+   "id": "A",
+   "type": "hut",
+   "x": -14,
+   "width": 8.7,
+   "count": 5,
+   "height": 1.24,
+   "porched": false,
+   "vent": 3
+  },
+  {
+   "id": "B",
+   "type": "outshut",
+   "x": 0,
+   "width": 4.36,
+   "depth": 3.28,
+   "rise": 1.13,
+   "cheek": true
+  },
+  {
+   "id": "C",
+   "type": "outshut",
+   "x": 13.1,
+   "width": 8.2,
+   "depth": 7.2,
+   "rise": 4.392,
+   "bench": -1,
+   "ruin": {
+    "height": 8.67,
+    "depth": 1.28
+   }
+  }
+ ]
+}

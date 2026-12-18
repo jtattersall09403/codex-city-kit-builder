@@ -4,7 +4,7 @@ import argparse, hashlib, json, math, tempfile, os
 import numpy as np
 import shapely as sh
 import compose, footway, lanes, finish_choice
-from roomset import bake, check, valid, write
+from roomkit import bake, check, valid, write
 
 def design(spec):
  """Author in metres east/north. A positive flank is left facing down the street."""
@@ -27,7 +27,9 @@ def design(spec):
    check(side in (-1,1) and type(side)==int,'flank must be +1 or -1')
    plots=run['plots'];w=sum(p['width'] for p in plots)*3.2
    start=run.get('offset',(length-w)/2)
-   check(start>=-1e-6 and start+w<=length+1e-6,'run overhang',name)
+   if start< -1e-6 or start+w>length+1e-6:
+    import street_turn
+    street_turn.extension(spec,run,start,start+w-length)
    inner=width/2+1.38
    center=a+u*(start+w/2)+v*side*(inner+d*1.6)
    angle=math.degrees(math.atan2(side*u[1],side*u[0]))
@@ -61,6 +63,10 @@ def design(spec):
    if other<key:check(poly.intersection(q).area<1e-5,'overlapping plots',key,other)
   for name,street in axes.items():
    check(poly.distance(sh.LineString(street['axis']))>=street['width']/2+1.38-1e-6,'cross street impinges',key,name)
+ turns={}
+ if spec.get('turns'):
+  import street_turn
+  turns=street_turn.connect(spec['turns'],houses,axes,site,polys,views,stations,routes)
  plan=dict(site=site,definitions=spec.get('definitions',{}))
  rows=compose.compile_plan(plan)
  if 'finishes' in spec:
@@ -75,15 +81,18 @@ def design(spec):
  for name,pose in spec.get('views',{}).items():
   check(valid(name) not in views,'duplicate camera',name)
   views[name]=pose
- return rows,plan,dict(name=spec['name'],datum=z,streets=axes,houses=houses,stations=stations,paths=routes),views
+ return rows,plan,dict(name=spec['name'],datum=z,streets=axes,houses=houses,stations=stations,paths=routes,**({'turns':turns} if turns else {})),views
 
 def registry(rows):
- import build, blocks, landmarks, streetcraft, fittings, hamlet, chapel, port, civic, boats, marshboats, paving
- import promenade, outposts, castle, reedcourt, terrace, returns, quaywork
- lib=build.lib.copy()
- for fn in (promenade.register,landmarks.install,blocks.register,footway.register,streetcraft.register,fittings.fit,hamlet.register_parts,chapel.register,civic.register_parts,port.register_parts,boats.register_parts,marshboats.register_parts,terrace.register,returns.register,outposts.register_parts,castle.register_parts,reedcourt.register_parts,quaywork.register_parts):fn(lib)
+ import base_stock, blocks, landmarks, streetcraft, fittings, hamlet, chapel, port, civic, boats, marshboats, paving
+ import promenade, outpost_parts, keep_parts, reedcourt, terrace_parts, returns, quaywork
+ import records,heraldry
+ lib=base_stock.lib.copy()
+ records.register(lib)
+ lib['MarkTopal']=heraldry.topal_factor
+ for fn in (promenade.register,landmarks.install,blocks.register,footway.register,streetcraft.register,fittings.fit,hamlet.register_parts,chapel.register,civic.register_parts,port.register_parts,boats.register_parts,marshboats.register_parts,terrace_parts.register,returns.register,outpost_parts.register_parts,keep_parts.register_parts,reedcourt.register_parts,quaywork.register_parts):fn(lib)
  for k in ('Belvedere','Throat','Bastion','Curtain'):
-  def fit(f,k=k,model=lib[k]):model(f);build.fit_defences(k,f)
+  def fit(f,k=k,model=lib[k]):model(f);base_stock.fit_defences(k,f)
   lib[k]=fit
  import re,roofing
  depths=[int(m[1]) for key,*_ in rows if (m:=re.fullmatch('Dormer(?:Pan|Pitch|Hip|End)([1-9][0-9]?)',key))]
@@ -98,7 +107,8 @@ def pavement(lib,rows,data):
   d=np.minimum.reduce([sh.distance(sh.points(x,y),sh.LineString(path))-width(k)/2 for k,path in roads.items()])
   return d,np.full_like(x,data['datum'])
  def put(*a):rows.append([*a,1,1,1])
- lanes.install(lib,put,roads,width,grade,sh.Polygon(),flat=(),detailed=lambda x,y:True)
+ extensions=[sh.Polygon(t['apron']).buffer(.012,join_style='mitre') for t in data.get('turns',{}).values()]
+ lanes.install(lib,put,roads,width,grade,sh.Polygon(),extensions=extensions,flat=(),detailed=lambda x,y:True)
 
 def compile_site(source,output,walk=False,reference=None,interiors=False):
  raw=source.read_bytes();spec=json.loads(raw)
@@ -125,11 +135,18 @@ def compile_site(source,output,walk=False,reference=None,interiors=False):
        archiveSHA256=hashlib.sha256((reference/'files.sha256').read_bytes()).hexdigest())
   write(survey/'reference.json',ref)
  data['profile']=os.getenv('SURFACE_DETAIL','assembly')
+ # Keep profile as the legacy surface setting. Record the actual mesh options too.
+ import leaf_transfer
+ data['fabrication']=dict(profile=os.getenv('KIT_PROFILE','source'),surfaceDetail=data['profile'],
+                          leafcardsRequested=leaf_transfer.requested(),exteriorLeafcards=leaf_transfer.enabled(model),
+                          materialIndexSHA256=hashlib.sha256(Path('materials/index.json').read_bytes()).hexdigest())
  data['geometrySHA256']={name:hashlib.file_digest((output/'atlas'/name).open('rb'),'sha256').hexdigest() for name in ('city0.bin','city1.bin','city.json')}
  data['triangles']=dict(near=cost[0],far=cost[1])
  data['placements']=len(rows)
  for key,obj in [('site',data),('plan',plan),('views',views),('input',spec)]:write(survey/(key+'.json'),obj)
- review_rows=[dict(kind=kind,id=k,accepted=False) for kind,keys in [('street',data['streets']),('building',data['houses']),('view',views),('piece',model['pieces']),('material',model['surfaces']),('placement',[str(i) for i in range(len(rows))])] for k in keys]
+ if 'turns' in data:
+  write(survey/'blocks.json',dict(wings=[dict(name=k,**v) for k,v in data['turns'].items()]))
+ review_rows=[dict(kind=kind,id=k,accepted=False) for kind,keys in [('street',data['streets']),('building',data['houses']),('turn',data.get('turns',{})),('view',views),('piece',model['pieces']),('material',model['surfaces']),('placement',[str(i) for i in range(len(rows))])] for k in keys]
  write(review/'pending.json',review_rows)
  print(len(data['houses']),'addresses,',len(rows),'placements,',len(views),'views, near/far triangles',cost,flush=True)
  if walk:
@@ -155,6 +172,8 @@ def compile_site(source,output,walk=False,reference=None,interiors=False):
    for v in room['views']:review_rows.append(dict(kind='interior-camera',id=host+'/'+v,accepted=False))
   write(survey/'site.json',data);write(review/'pending.json',review_rows)
   checks={r['shell']:clearance.inspect(roomroot,r,.003) for r in jobs.values()}
+  # This report travels with the site. Resolve its room root relative to the site.
+  for row in checks.values():row['root']=roomroot.relative_to(output).as_posix()
   write(review/'clearance.json',checks)
   check(all(row['status']!='blocked' for row in checks.values()),'occupied volume, see Review/clearance.json')
  check(not data['signs']['reviewRequired'],'unresolved sign supports, see Review/signfit.json')

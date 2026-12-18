@@ -1,0 +1,218 @@
+{
+ "centre": [
+  -43,
+  -40,
+  2.6
+ ],
+ "walks": {
+  "West walk": [
+   [
+    -43,
+    -40,
+    2.62
+   ],
+   [
+    -62,
+    -40,
+    2.63
+   ],
+   [
+    -65,
+    -40,
+    2.51
+   ],
+   [
+    -65,
+    -25,
+    2.58
+   ]
+  ],
+  "East walk": [
+   [
+    -43,
+    -40,
+    2.62
+   ],
+   [
+    -24.36,
+    -40,
+    2.63
+   ],
+   [
+    -19.97,
+    -42.084,
+    2.51
+   ],
+   [
+    -17.92,
+    -43.01,
+    2.51
+   ],
+   [
+    -14.57,
+    -44.62,
+    2.61
+   ]
+  ]
+ },
+ "runs": [
+  {
+   "name": "West arena yard",
+   "start": 24,
+   "uses": [
+    "cellar",
+    "bench",
+    "forge",
+    "gate",
+    "draper",
+    "trough"
+   ],
+   "ivy": [
+    5
+   ]
+  },
+  {
+   "name": "South arena yard",
+   "start": 4,
+   "shared": [
+    1
+   ],
+   "uses": [
+    "shop",
+    "bench"
+   ],
+   "ivy": [
+    0
+   ]
+  },
+  {
+   "name": "East arena yard",
+   "start": 8,
+   "shared": [
+    -1
+   ],
+   "uses": [
+    "bench",
+    "gate"
+   ]
+  }
+ ],
+ "abutments": [
+  {
+   "name": "Forge lean-to",
+   "sectors": [
+    6,
+    7
+   ],
+   "rear": [
+    "Smithy"
+   ],
+   "cut": [
+    -3.43289347,
+    4.438742
+   ],
+   "rooms": [
+    {
+     "use": "forge",
+     "count": 2,
+     "levels": 1,
+     "window": null,
+     "pose": [
+      -22.95,
+      -48.31,
+      2.959,
+      1.71
+     ],
+     "bays": [
+      3,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Fighters passage",
+   "sectors": [
+    10
+   ],
+   "rear": [
+    "Tenement 41"
+   ],
+   "cut": [
+    1.6,
+    4.8
+   ],
+   "rooms": [
+    {
+     "use": "wrap",
+     "count": 1,
+     "levels": 2,
+     "window": 0,
+     "pose": [
+      -22.603,
+      -37.031,
+      2.959,
+      2.554
+     ],
+     "bays": [
+      3,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Fishmongers back court",
+   "sectors": [
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "rear": [
+    "Tenement 39",
+    "Tenement 24"
+   ],
+   "cut": [
+    -3.2,
+    3.2
+   ],
+   "rooms": [
+    {
+     "use": "ice",
+     "count": 3,
+     "levels": 1,
+     "window": null,
+     "pose": [
+      -50.03385905184266,
+      -23.487212330274954,
+      2.959,
+      3.595378259108319
+     ],
+     "bays": [
+      2,
+      1
+     ]
+    },
+    {
+     "use": "smoke",
+     "cheek": 0.56,
+     "count": 2,
+     "levels": 2,
+     "window": 0,
+     "pose": [
+      -55.78614094815733,
+      -26.292787669725048,
+      2.959,
+      3.595378259108319
+     ],
+     "bays": [
+      2,
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}

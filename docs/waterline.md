@@ -30,7 +30,7 @@ Each row identifies the hull, section, pose, scale and level of detail. The inbo
 - `floodedM2` estimates exposed water within the hull piece. It counts sampled columns at or below the waterline.
 - `hiddenM2` adds flooded columns found below coverings. Neither number measures water volume.
 - `misses` counts samples without a hull surface.
-- `depthM` is the largest measured intrusion. `clearanceM` is the smallest signed height over still water. Open wells require at least 100 mm clearance including seams. A log raft has no sealed well and only needs to clear the still-water plane.
+- `depthM` is the largest measured intrusion. `clearanceM` is the smallest signed height over still water. Open wells and the raised working platform of a log raft require at least 100 mm of clearance over still water, including seams. Test the full wicker walking surface between the end lashings. The exposed flotation logs beyond this platform may be wet.
 - `waterErrorM` is the maximum absolute difference between the preview water and the specified game plane.
 
 When adding hull types, add their native dimensions and inboard sampling shape to the checker. Keep tests for both levels, missing triangles, transformed placements and the hidden well beneath a canopy. A grid cannot exclude gaps narrower than its pitch.

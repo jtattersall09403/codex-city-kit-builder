@@ -1,0 +1,144 @@
+{
+ "sweep": [
+  {
+   "lod": 1,
+   "depth": 2.39,
+   "datum": -0.035,
+   "barMin": 0.018366511911153793,
+   "barMax": 0.018870482221245766,
+   "issues": [],
+   "minimumAir": 0.04797118902206421
+  },
+  {
+   "lod": 1,
+   "depth": 2.39,
+   "datum": -0.03,
+   "barMin": 0.018358033150434494,
+   "barMax": 0.01868041232228279,
+   "issues": [],
+   "minimumAir": 0.04790602996945381
+  },
+  {
+   "lod": 1,
+   "depth": 3.8,
+   "datum": -0.035,
+   "barMin": 0.01846083626151085,
+   "barMax": 0.01878775656223297,
+   "issues": [],
+   "minimumAir": 0.038435205817222595
+  },
+  {
+   "lod": 1,
+   "depth": 3.8,
+   "datum": -0.03,
+   "barMin": 0.018298454582691193,
+   "barMax": 0.01868361234664917,
+   "issues": [],
+   "minimumAir": 0.0382978692650795
+  },
+  {
+   "lod": 1,
+   "depth": 7.55,
+   "datum": -0.035,
+   "barMin": 0.018242744728922844,
+   "barMax": 0.018560659140348434,
+   "issues": [],
+   "minimumAir": 0.03791132941842079
+  },
+  {
+   "lod": 1,
+   "depth": 7.55,
+   "datum": -0.03,
+   "barMin": 0.018383106216788292,
+   "barMax": 0.018707621842622757,
+   "issues": [],
+   "minimumAir": 0.03824302926659584
+  },
+  {
+   "lod": 0,
+   "depth": 2.39,
+   "datum": -0.035,
+   "barMin": 0.0183517187833786,
+   "barMax": 0.018892545253038406,
+   "issues": [],
+   "minimumAir": 0.04379371926188469
+  },
+  {
+   "lod": 0,
+   "depth": 2.39,
+   "datum": -0.03,
+   "barMin": 0.018355712294578552,
+   "barMax": 0.018680516630411148,
+   "issues": [],
+   "minimumAir": 0.04383501783013344
+  },
+  {
+   "lod": 0,
+   "depth": 3.8,
+   "datum": -0.035,
+   "barMin": 0.01846402883529663,
+   "barMax": 0.018779892474412918,
+   "issues": [],
+   "minimumAir": 0.03881791606545448
+  },
+  {
+   "lod": 0,
+   "depth": 3.8,
+   "datum": -0.03,
+   "barMin": 0.018291493877768517,
+   "barMax": 0.018684934824705124,
+   "issues": [],
+   "minimumAir": 0.03864743188023567
+  },
+  {
+   "lod": 0,
+   "depth": 7.55,
+   "datum": -0.035,
+   "barMin": 0.018230639398097992,
+   "barMax": 0.018557623028755188,
+   "issues": [],
+   "minimumAir": 0.03828291594982147
+  },
+  {
+   "lod": 0,
+   "depth": 7.55,
+   "datum": -0.03,
+   "barMin": 0.018376439809799194,
+   "barMax": 0.01872089132666588,
+   "issues": [],
+   "minimumAir": 0.03845914825797081
+  }
+ ],
+ "nominal": [
+  {
+   "key": "BackCourt84a396031058",
+   "lod": 1,
+   "bytes_sha": "330e3b8d07597e7479d8c61b2e7b5771469732ba0656acda2d4e169f1273aa94"
+  },
+  {
+   "key": "BackCourt84a396031058",
+   "lod": 0,
+   "bytes_sha": "f018e084a39d61fd3ba83fa955b1eaf553eb60df48c3681db6a59c8d39a4f2c9"
+  },
+  {
+   "key": "BackCourt190cdbc9bdb7",
+   "lod": 1,
+   "bytes_sha": "f77eb2a84fdadc0e6afc683d0081de3c163acee97210a6afe53247de970a83e4"
+  },
+  {
+   "key": "BackCourt190cdbc9bdb7",
+   "lod": 0,
+   "bytes_sha": "e57c81baec012ae81c6f72aa573c6650a27b926319c57347426915ec3ae61fbe"
+  },
+  {
+   "key": "BackCourt39cd808941fb",
+   "lod": 1,
+   "bytes_sha": "f019514e5adcca284416371bea50a6c620ce15458ae87eec21ca3d4b3bf74a0d"
+  },
+  {
+   "key": "BackCourt39cd808941fb",
+   "lod": 0,
+   "bytes_sha": "eab0853185489268b05218b8afc36b6bdf723579fc7e42fa463f86e69def1da0"
+  }
+ ]
+}

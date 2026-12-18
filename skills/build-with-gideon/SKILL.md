@@ -47,15 +47,17 @@ Use [construction](references/construction.md) and [Skyrim SE export](references
 
 Read [the assembly grammar](references/assemblies.md) and [site authorship](references/site.md). Lay out frontage, complete rear depth, corners and the ground in the same operation. Test disconnected, attached and host-built variants at both ends of a row. When changing scale, vary bay count, hand, returns and construction depth. Keep existing interaction and circulation gauges.
 
-For a separate site inspect examples/madderbank.md beside examples/madderbank.json, then substitute an authored brief and plan in this example. Use fresh destinations.
+For a new project, begin with docs/site-kit.md. Run the Saffron Hook demonstration to test an independent kit and four matched rooms. Verify against the current checkout, then use a clean destination and the new brief. The full workshop supports a separate measured street example in examples/madderbank.md and examples/madderbank.json. Substitute an authored reference and layout in the latter workflow.
 
 ~~~sh
+python -B tools/site_kit.py demo ../Hook
+python -B tools/site_kit.py verify ../Hook --current
 python tools/reference.py --input examples/madderbank.md --output work/cloth-source
 python tools/reference.py --verify work/cloth-source
 python tools/city.py new-site --input examples/madderbank.json --reference work/cloth-source --output work/cloth --walk --interiors
 ~~~
 
-Inspect docs/new-settlement.md and docs/standalone.md for the limits of the straight street compiler and its viewer. Compose slopes, angled corners, rear hosts, harbour edges, closed courts and crossings explicitly and test their routes again. For local sign and frontage trials use [the complete trade fixture](references/trades.json). Use service IDs from the active project. Keep signs, emblem designs, holders and banner records independent.
+Use docs/new-settlement.md and docs/standalone.md to check the boundaries of each compiler. The portable package supplies geometry and route checks. Use the full workshop to bake textures, render and export. Resolve every recipe using a fresh registry before attaching it to a city. Check the complete approach, each side and all upper floors. For sign and frontage trials use [the complete trade fixture](references/trades.json). Use service IDs from the active project. Keep signs, emblem designs, holders and banner records independent.
 
 Use [water and vessels](references/water.md) to fit water gates, the quay, decks, trestles, huts and moored craft. Use [functional interiors](references/interiors.md) for the places enclosed by load doors. Once a footprint is fixed, match the shell, apertures, circulation, activity space and local history in its own cell. Leave movable furnishings and gameplay objects to Skyrim. Provide fixed counters, built-in structures and clearly identified reservations.
 

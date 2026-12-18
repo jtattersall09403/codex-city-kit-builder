@@ -1,0 +1,998 @@
+{
+ "game1Base": {
+  "spec": {
+   "bays": 3,
+   "ground": "ashlar",
+   "upper": "ochre",
+   "rear": [
+    "SWW",
+    "WSW"
+   ],
+   "flue": [
+    -3.1872,
+    0.511
+   ],
+   "screen": true,
+   "merchant": true
+  },
+  "profile": "game",
+  "lod": 1,
+  "mesh": "afe29d2240af38be4af86f4a17a9eb8487b97a3405081b5cceaa79c629b7dbe6",
+  "hulls": "3330c3305b364f1f111df6af21ff4bb5adb3c2f05534690a18f322f3097240a1",
+  "arrival": [
+   0.0,
+   -1.97,
+   0.04,
+   0.0
+  ],
+  "private": [
+   -3.4300000000000006,
+   -1.47,
+   3.4
+  ],
+  "lights": 9,
+  "eyes": 9,
+  "rays": 73728,
+  "escapes": 0,
+  "visual": {
+   "ok": false,
+   "markers": 11,
+   "obstacles": 3,
+   "checks": 996,
+   "issues": [
+    "reach/private",
+    "body/private",
+    "body/route/foot",
+    "body/route/landing",
+    "body/route/loft",
+    "body/route/trade",
+    "body/route/keeper",
+    "body/route/bedAccess",
+    "body/route/chestAccess",
+    "body/route/actor/bedAccess",
+    "body/route/actor/chestAccess"
+   ],
+   "clashes": [
+    {
+     "actor": "private",
+     "object": "bed",
+     "intrusion": 0.457143
+    }
+   ],
+   "unclassified": []
+  },
+  "collision": {
+   "ok": false,
+   "markers": 11,
+   "obstacles": 3,
+   "checks": 994,
+   "issues": [
+    "reach/private",
+    "body/private"
+   ],
+   "clashes": [
+    {
+     "actor": "private",
+     "object": "bed",
+     "intrusion": 0.457143
+    }
+   ],
+   "unclassified": []
+  }
+ },
+ "game1Latest": {
+  "spec": {
+   "bays": 3,
+   "ground": "ashlar",
+   "upper": "ochre",
+   "rear": [
+    "SWW",
+    "WSW"
+   ],
+   "flue": [
+    -3.1872,
+    0.511
+   ],
+   "screen": true,
+   "merchant": true
+  },
+  "profile": "game",
+  "lod": 1,
+  "mesh": "afe29d2240af38be4af86f4a17a9eb8487b97a3405081b5cceaa79c629b7dbe6",
+  "hulls": "3330c3305b364f1f111df6af21ff4bb5adb3c2f05534690a18f322f3097240a1",
+  "arrival": [
+   -0.125,
+   -1.97,
+   0.04,
+   0.0
+  ],
+  "private": [
+   -3.4300000000000006,
+   -0.881,
+   3.4
+  ],
+  "lights": 9,
+  "eyes": 9,
+  "rays": 73728,
+  "escapes": 0,
+  "visual": {
+   "ok": true,
+   "markers": 11,
+   "obstacles": 3,
+   "checks": 1145,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  },
+  "collision": {
+   "ok": true,
+   "markers": 11,
+   "obstacles": 3,
+   "checks": 1141,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "game0Base": {
+  "spec": {
+   "bays": 3,
+   "ground": "ashlar",
+   "upper": "ochre",
+   "rear": [
+    "SWW",
+    "WSW"
+   ],
+   "flue": [
+    -3.1872,
+    0.511
+   ],
+   "screen": true,
+   "merchant": true
+  },
+  "profile": "game",
+  "lod": 0,
+  "mesh": "152a680d378e6832176a0e0c942c0091a527c8d5af94eaf297128efb41c24c51",
+  "hulls": "3330c3305b364f1f111df6af21ff4bb5adb3c2f05534690a18f322f3097240a1",
+  "arrival": [
+   0.0,
+   -1.97,
+   0.04,
+   0.0
+  ],
+  "private": [
+   -3.4300000000000006,
+   -1.47,
+   3.4
+  ],
+  "lights": 9,
+  "eyes": 9,
+  "rays": 73728,
+  "escapes": 0,
+  "visual": {
+   "ok": false,
+   "markers": 11,
+   "obstacles": 3,
+   "checks": 1016,
+   "issues": [
+    "reach/private",
+    "body/private",
+    "body/route/foot",
+    "body/route/landing",
+    "body/route/loft",
+    "body/route/trade",
+    "body/route/keeper",
+    "body/route/bedAccess",
+    "body/route/chestAccess",
+    "body/route/actor/bedAccess",
+    "body/route/actor/chestAccess"
+   ],
+   "clashes": [
+    {
+     "actor": "private",
+     "object": "bed",
+     "intrusion": 0.457143
+    }
+   ],
+   "unclassified": []
+  },
+  "collision": {
+   "ok": false,
+   "markers": 11,
+   "obstacles": 3,
+   "checks": 994,
+   "issues": [
+    "reach/private",
+    "body/private"
+   ],
+   "clashes": [
+    {
+     "actor": "private",
+     "object": "bed",
+     "intrusion": 0.457143
+    }
+   ],
+   "unclassified": []
+  }
+ },
+ "game0Latest": {
+  "spec": {
+   "bays": 3,
+   "ground": "ashlar",
+   "upper": "ochre",
+   "rear": [
+    "SWW",
+    "WSW"
+   ],
+   "flue": [
+    -3.1872,
+    0.511
+   ],
+   "screen": true,
+   "merchant": true
+  },
+  "profile": "game",
+  "lod": 0,
+  "mesh": "152a680d378e6832176a0e0c942c0091a527c8d5af94eaf297128efb41c24c51",
+  "hulls": "3330c3305b364f1f111df6af21ff4bb5adb3c2f05534690a18f322f3097240a1",
+  "arrival": [
+   -0.125,
+   -1.97,
+   0.04,
+   0.0
+  ],
+  "private": [
+   -3.4300000000000006,
+   -0.881,
+   3.4
+  ],
+  "lights": 9,
+  "eyes": 9,
+  "rays": 73728,
+  "escapes": 0,
+  "visual": {
+   "ok": true,
+   "markers": 11,
+   "obstacles": 3,
+   "checks": 1169,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  },
+  "collision": {
+   "ok": true,
+   "markers": 11,
+   "obstacles": 3,
+   "checks": 1141,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "source1Base": {
+  "spec": {
+   "bays": 3,
+   "ground": "ashlar",
+   "upper": "ochre",
+   "rear": [
+    "SWW",
+    "WSW"
+   ],
+   "flue": [
+    -3.1872,
+    0.511
+   ],
+   "screen": true,
+   "merchant": true
+  },
+  "profile": "source",
+  "lod": 1,
+  "mesh": "afe29d2240af38be4af86f4a17a9eb8487b97a3405081b5cceaa79c629b7dbe6",
+  "hulls": "3330c3305b364f1f111df6af21ff4bb5adb3c2f05534690a18f322f3097240a1",
+  "arrival": [
+   0.0,
+   -1.97,
+   0.04,
+   0.0
+  ],
+  "private": [
+   -3.4300000000000006,
+   -1.47,
+   3.4
+  ],
+  "lights": 9
+ },
+ "source1Latest": {
+  "spec": {
+   "bays": 3,
+   "ground": "ashlar",
+   "upper": "ochre",
+   "rear": [
+    "SWW",
+    "WSW"
+   ],
+   "flue": [
+    -3.1872,
+    0.511
+   ],
+   "screen": true,
+   "merchant": true
+  },
+  "profile": "source",
+  "lod": 1,
+  "mesh": "afe29d2240af38be4af86f4a17a9eb8487b97a3405081b5cceaa79c629b7dbe6",
+  "hulls": "3330c3305b364f1f111df6af21ff4bb5adb3c2f05534690a18f322f3097240a1",
+  "arrival": [
+   -0.125,
+   -1.97,
+   0.04,
+   0.0
+  ],
+  "private": [
+   -3.4300000000000006,
+   -0.881,
+   3.4
+  ],
+  "lights": 9
+ },
+ "source0Base": {
+  "spec": {
+   "bays": 3,
+   "ground": "ashlar",
+   "upper": "ochre",
+   "rear": [
+    "SWW",
+    "WSW"
+   ],
+   "flue": [
+    -3.1872,
+    0.511
+   ],
+   "screen": true,
+   "merchant": true
+  },
+  "profile": "source",
+  "lod": 0,
+  "mesh": "24c2621f88287e736b409ab60e3c9db59f6958fb8e4baeef9b465586ea370bc3",
+  "hulls": "3330c3305b364f1f111df6af21ff4bb5adb3c2f05534690a18f322f3097240a1",
+  "arrival": [
+   0.0,
+   -1.97,
+   0.04,
+   0.0
+  ],
+  "private": [
+   -3.4300000000000006,
+   -1.47,
+   3.4
+  ],
+  "lights": 9
+ },
+ "source0Latest": {
+  "spec": {
+   "bays": 3,
+   "ground": "ashlar",
+   "upper": "ochre",
+   "rear": [
+    "SWW",
+    "WSW"
+   ],
+   "flue": [
+    -3.1872,
+    0.511
+   ],
+   "screen": true,
+   "merchant": true
+  },
+  "profile": "source",
+  "lod": 0,
+  "mesh": "24c2621f88287e736b409ab60e3c9db59f6958fb8e4baeef9b465586ea370bc3",
+  "hulls": "3330c3305b364f1f111df6af21ff4bb5adb3c2f05534690a18f322f3097240a1",
+  "arrival": [
+   -0.125,
+   -1.97,
+   0.04,
+   0.0
+  ],
+  "private": [
+   -3.4300000000000006,
+   -0.881,
+   3.4
+  ],
+  "lights": 9
+ },
+ "3-True-False": {
+  "spec": {
+   "bays": 3,
+   "ground": "ashlar",
+   "upper": "ochre",
+   "rear": [
+    "SWW",
+    "WSW"
+   ],
+   "flue": [
+    -3.1872000000000007,
+    0.511
+   ],
+   "screen": false,
+   "merchant": true
+  },
+  "profile": "game",
+  "lod": 0,
+  "mesh": "859c9520875d1343f0bb273f518586c9638ccebebe366864c9a2044ce733d585",
+  "hulls": "8db09ebfe4778b32d97a734627caac88c7a1dad6033e890c3ee6bc9aa09b4dbd",
+  "arrival": [
+   -0.125,
+   -1.97,
+   0.04,
+   0.0
+  ],
+  "private": [
+   -3.4300000000000006,
+   -0.881,
+   3.4
+  ],
+  "lights": 9,
+  "eyes": 9,
+  "rays": 73728,
+  "escapes": 0,
+  "visual": {
+   "ok": true,
+   "markers": 11,
+   "obstacles": 3,
+   "checks": 1152,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  },
+  "collision": {
+   "ok": true,
+   "markers": 11,
+   "obstacles": 3,
+   "checks": 1121,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "3-False-True": {
+  "spec": {
+   "bays": 3,
+   "ground": "ashlar",
+   "upper": "ochre",
+   "rear": [
+    "SWW",
+    "WSW"
+   ],
+   "flue": [
+    -3.1872000000000007,
+    0.511
+   ],
+   "screen": true,
+   "merchant": false
+  },
+  "profile": "game",
+  "lod": 0,
+  "mesh": "ece1b2f0dfef5cb857fa52e934e3b4270925ddf1651d3e186e0cb11613e6f8df",
+  "hulls": "7c290facffc99913d795aa6099f1fd3c32801aedccf7625f1eba1eea077893c7",
+  "arrival": [
+   -0.125,
+   -1.97,
+   0.04,
+   0.0
+  ],
+  "private": [
+   -3.4300000000000006,
+   -0.881,
+   3.4
+  ],
+  "lights": 9,
+  "eyes": 7,
+  "rays": 57344,
+  "escapes": 0,
+  "visual": {
+   "ok": true,
+   "markers": 9,
+   "obstacles": 2,
+   "checks": 1080,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  },
+  "collision": {
+   "ok": true,
+   "markers": 9,
+   "obstacles": 2,
+   "checks": 1070,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "3-False-False": {
+  "spec": {
+   "bays": 3,
+   "ground": "ashlar",
+   "upper": "ochre",
+   "rear": [
+    "SWW",
+    "WSW"
+   ],
+   "flue": [
+    -3.1872000000000007,
+    0.511
+   ],
+   "screen": false,
+   "merchant": false
+  },
+  "profile": "game",
+  "lod": 0,
+  "mesh": "64bdfb7ae3bd19a63101d60fad01dd98cd32787271255e40a9adeb956ed59256",
+  "hulls": "4c245faf71149532db50fa37d2ed9b51da56753f6d220471e887fbcaa9b87b89",
+  "arrival": [
+   -0.125,
+   -1.97,
+   0.04,
+   0.0
+  ],
+  "private": [
+   -3.4300000000000006,
+   -0.881,
+   3.4
+  ],
+  "lights": 9,
+  "eyes": 7,
+  "rays": 57344,
+  "escapes": 0,
+  "visual": {
+   "ok": true,
+   "markers": 9,
+   "obstacles": 2,
+   "checks": 1060,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  },
+  "collision": {
+   "ok": true,
+   "markers": 9,
+   "obstacles": 2,
+   "checks": 1050,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "4-True-True": {
+  "spec": {
+   "bays": 4,
+   "ground": "ashlar",
+   "upper": "ochre",
+   "rear": [
+    "SWWW",
+    "WSSW"
+   ],
+   "flue": [
+    -4.7872,
+    0.511
+   ],
+   "screen": true,
+   "merchant": true
+  },
+  "profile": "game",
+  "lod": 0,
+  "mesh": "58ec49eb3ffe3bc6883481509473dcb00b79a8a45838ca56679c6290612360db",
+  "hulls": "94ac42896d4db964cc12787a45ceb2b800fa90b4e97b1a5a85374ed2797ead3a",
+  "arrival": [
+   1.475,
+   -1.97,
+   0.04,
+   0.0
+  ],
+  "private": [
+   -5.03,
+   -0.881,
+   3.4
+  ],
+  "lights": 12,
+  "eyes": 9,
+  "rays": 73728,
+  "escapes": 0,
+  "visual": {
+   "ok": true,
+   "markers": 11,
+   "obstacles": 3,
+   "checks": 1333,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  },
+  "collision": {
+   "ok": true,
+   "markers": 11,
+   "obstacles": 3,
+   "checks": 1309,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "4-True-False": {
+  "spec": {
+   "bays": 4,
+   "ground": "ashlar",
+   "upper": "ochre",
+   "rear": [
+    "SWWW",
+    "WSSW"
+   ],
+   "flue": [
+    -4.7872,
+    0.511
+   ],
+   "screen": false,
+   "merchant": true
+  },
+  "profile": "game",
+  "lod": 0,
+  "mesh": "e06f9467434474284f0740cb78d562e16d85bb15e21b705b4ceb6a0dbb1d078e",
+  "hulls": "b5f1348abd2b3be8af53ba08186dd1c51edc59a87cade966368c309d4cac44e2",
+  "arrival": [
+   1.475,
+   -1.97,
+   0.04,
+   0.0
+  ],
+  "private": [
+   -5.03,
+   -0.881,
+   3.4
+  ],
+  "lights": 12,
+  "eyes": 9,
+  "rays": 73728,
+  "escapes": 0,
+  "visual": {
+   "ok": true,
+   "markers": 11,
+   "obstacles": 3,
+   "checks": 1314,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  },
+  "collision": {
+   "ok": true,
+   "markers": 11,
+   "obstacles": 3,
+   "checks": 1291,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "4-False-True": {
+  "spec": {
+   "bays": 4,
+   "ground": "ashlar",
+   "upper": "ochre",
+   "rear": [
+    "SWWW",
+    "WSSW"
+   ],
+   "flue": [
+    -4.7872,
+    0.511
+   ],
+   "screen": true,
+   "merchant": false
+  },
+  "profile": "game",
+  "lod": 0,
+  "mesh": "a1dbacc08203f269cd2b5228b6b97853ef3ff9661032627ed7671857c219ad62",
+  "hulls": "b83fdc147b9acfd6d25989d64a41390e7253804da3cc9c998178d30bb1002701",
+  "arrival": [
+   1.475,
+   -1.97,
+   0.04,
+   0.0
+  ],
+  "private": [
+   -5.03,
+   -0.881,
+   3.4
+  ],
+  "lights": 12,
+  "eyes": 7,
+  "rays": 57344,
+  "escapes": 0,
+  "visual": {
+   "ok": true,
+   "markers": 9,
+   "obstacles": 2,
+   "checks": 1196,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  },
+  "collision": {
+   "ok": true,
+   "markers": 9,
+   "obstacles": 2,
+   "checks": 1194,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "4-False-False": {
+  "spec": {
+   "bays": 4,
+   "ground": "ashlar",
+   "upper": "ochre",
+   "rear": [
+    "SWWW",
+    "WSSW"
+   ],
+   "flue": [
+    -4.7872,
+    0.511
+   ],
+   "screen": false,
+   "merchant": false
+  },
+  "profile": "game",
+  "lod": 0,
+  "mesh": "95f055f68376406e04bf54ea8f8819e860b2ecc632064859dbaf294e10be6e0f",
+  "hulls": "8db4f78437d7fb5db332417643d5f53795dec8bb449b803519ffd6e7a1b9141f",
+  "arrival": [
+   1.475,
+   -1.97,
+   0.04,
+   0.0
+  ],
+  "private": [
+   -5.03,
+   -0.881,
+   3.4
+  ],
+  "lights": 12,
+  "eyes": 7,
+  "rays": 57344,
+  "escapes": 0,
+  "visual": {
+   "ok": true,
+   "markers": 9,
+   "obstacles": 2,
+   "checks": 1178,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  },
+  "collision": {
+   "ok": true,
+   "markers": 9,
+   "obstacles": 2,
+   "checks": 1176,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "5-True-True": {
+  "spec": {
+   "bays": 5,
+   "ground": "ashlar",
+   "upper": "ochre",
+   "rear": [
+    "SWWWW",
+    "WSSSW"
+   ],
+   "flue": [
+    -6.3872,
+    0.511
+   ],
+   "screen": true,
+   "merchant": true
+  },
+  "profile": "game",
+  "lod": 0,
+  "mesh": "f35131bb7f253f539aacc1f796b219d15d429bce1b6cdbf0a51f5af3a592c216",
+  "hulls": "d23314f79c02405af48fd6544a2a553b9ff599df48cb96f8f630c63938165999",
+  "arrival": [
+   0,
+   -1.97,
+   0.04,
+   0.0
+  ],
+  "private": [
+   -6.63,
+   -0.881,
+   3.4
+  ],
+  "lights": 15,
+  "eyes": 9,
+  "rays": 73728,
+  "escapes": 0,
+  "visual": {
+   "ok": true,
+   "markers": 11,
+   "obstacles": 3,
+   "checks": 1609,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  },
+  "collision": {
+   "ok": true,
+   "markers": 11,
+   "obstacles": 3,
+   "checks": 1578,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "5-True-False": {
+  "spec": {
+   "bays": 5,
+   "ground": "ashlar",
+   "upper": "ochre",
+   "rear": [
+    "SWWWW",
+    "WSSSW"
+   ],
+   "flue": [
+    -6.3872,
+    0.511
+   ],
+   "screen": false,
+   "merchant": true
+  },
+  "profile": "game",
+  "lod": 0,
+  "mesh": "5afed30dc50cb4b1a5da19c4ec6c695efcd4b8457885042f1de3971e04034eb6",
+  "hulls": "d3be22f1459f3c628a144aceffe0287f6a0f40de9ba961db89517c4493fb3952",
+  "arrival": [
+   0,
+   -1.97,
+   0.04,
+   0.0
+  ],
+  "private": [
+   -6.63,
+   -0.881,
+   3.4
+  ],
+  "lights": 15,
+  "eyes": 9,
+  "rays": 73728,
+  "escapes": 0,
+  "visual": {
+   "ok": true,
+   "markers": 11,
+   "obstacles": 3,
+   "checks": 1591,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  },
+  "collision": {
+   "ok": true,
+   "markers": 11,
+   "obstacles": 3,
+   "checks": 1560,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "5-False-True": {
+  "spec": {
+   "bays": 5,
+   "ground": "ashlar",
+   "upper": "ochre",
+   "rear": [
+    "SWWWW",
+    "WSSSW"
+   ],
+   "flue": [
+    -6.3872,
+    0.511
+   ],
+   "screen": true,
+   "merchant": false
+  },
+  "profile": "game",
+  "lod": 0,
+  "mesh": "8c44991b38ffe43605cfe8798692e9fb1902ec07dfd17b03c52d75121780f71b",
+  "hulls": "07e01347d4dd9859918f9d273af445e62ba2bcf9923b4e4194b310df4fb1ca47",
+  "arrival": [
+   0,
+   -1.97,
+   0.04,
+   0.0
+  ],
+  "private": [
+   -6.63,
+   -0.881,
+   3.4
+  ],
+  "lights": 15,
+  "eyes": 7,
+  "rays": 57344,
+  "escapes": 0,
+  "visual": {
+   "ok": true,
+   "markers": 9,
+   "obstacles": 2,
+   "checks": 1479,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  },
+  "collision": {
+   "ok": true,
+   "markers": 9,
+   "obstacles": 2,
+   "checks": 1458,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "5-False-False": {
+  "spec": {
+   "bays": 5,
+   "ground": "ashlar",
+   "upper": "ochre",
+   "rear": [
+    "SWWWW",
+    "WSSSW"
+   ],
+   "flue": [
+    -6.3872,
+    0.511
+   ],
+   "screen": false,
+   "merchant": false
+  },
+  "profile": "game",
+  "lod": 0,
+  "mesh": "29aac425e485496769d1e2a0bcc2f8e7ed968a8c13af9f7137126507c92df481",
+  "hulls": "9387063144537b3719c390d851e066167be4d7c192aba03b21238045b6ffd5a7",
+  "arrival": [
+   0,
+   -1.97,
+   0.04,
+   0.0
+  ],
+  "private": [
+   -6.63,
+   -0.881,
+   3.4
+  ],
+  "lights": 15,
+  "eyes": 7,
+  "rays": 57344,
+  "escapes": 0,
+  "visual": {
+   "ok": true,
+   "markers": 9,
+   "obstacles": 2,
+   "checks": 1459,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  },
+  "collision": {
+   "ok": true,
+   "markers": 9,
+   "obstacles": 2,
+   "checks": 1440,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ }
+}

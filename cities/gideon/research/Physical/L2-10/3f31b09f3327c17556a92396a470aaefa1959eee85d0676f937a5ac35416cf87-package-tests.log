@@ -1,0 +1,9 @@
+test_first_walk_fetch_without_prepared_city (test_site_kit.PortableKit.test_first_walk_fetch_without_prepared_city) ... + git init /dev
+test_material_or_source_drift (test_site_kit.PortableKit.test_material_or_source_drift) ... ok
+test_missing_example_report (test_site_kit.PortableKit.test_missing_example_report) ... ok
+test_pack_and_move (test_site_kit.PortableKit.test_pack_and_move) ... ok
+test_flat_kit_uses_its_own_sources (test_leaf_install.LeafInstall.test_flat_kit_uses_its_own_sources) ... ok
+test_game_distant_geometry_is_a_separate_cost (test_leaf_install.LeafInstall.test_game_distant_geometry_is_a_separate_cost) ... ok
+test_split_source_dependencies (test_leaf_install.LeafInstall.test_split_source_dependencies) ... ok
+Ran 7 tests in 3.194s
+OK

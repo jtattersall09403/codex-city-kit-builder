@@ -1,6 +1,5 @@
 """Gable houses at the foot of the Imperial ruin. Pitch, plinth and frontage are independent."""
 from estuary import *
-import register
 def fork(f):
  for s in [-1,1]:
   f.beam('drift',(-s*3.49,.122*s,1.629),(s*.631,.122*s,5.951),.294,rounds=9)
@@ -10,11 +9,17 @@ def fork(f):
    for i in range(3):
     f.beam('cord',(s*.284-.05*i,-.289,5.479),(s*-.287-.05*i,-.284,5.12),.041,rounds=5)
     f.beam('cord',(s*.274-.05*i,-.289,5.479),(s*.274-.05*i,.238,5.472),.041,rounds=5)
+def treads(f):
+ for i in range(3):
+  f.box('drift',0,-.991+.343*i,.18*(i+1)-.088,2.34-i*.089,.357,.176,.021,True)
+ # Close the 126.5 mm unsupported band between the top tread and decking.
+ f.box('drift',0,-.063,.455,2.158,.162,.17,.008,True)
+
 def porch(f):
+ treads(f)
  B=f.box
  for i in range(3):
   z=.18*(i+1)
-  B('drift',0,-.991+.343*i,z-.088,2.34-i*.089,.357,.176,.021,True)
   f.beam('drift',(-1.119+i*.043,-1.134+i*.343,z-.072),(1.119-i*.043,-1.134+i*.343,z-.072),.141,rounds=10)
  for s in (-1,1):
   f.beam('drift',(s*.817,-1.126,-.066),(s*.817,-.132,.348),.176,.211,.014)
@@ -58,7 +63,8 @@ def side(f,vent):
  f.turn('drift',-1.102,-.058,[(.274,.14),(2.475,.122)],9)
  binding(f,-1.102,-.058,1.347,.157,3)
  if vent:
-  B('shadow',0,-.131,1.754,1.024,.118,.617)
+  B('quarry',0,-.131,1.754,1.024,.118,.617)
+  f.socket('screen',0,-.19,1.754)
   for j in range(5):B('drift',.203*(j-2),-.201,1.733,.073,.087,.687,.009)
   B('drift',0,-.167,2.07,1.234,.224,.082,.012)
  else:
@@ -67,7 +73,7 @@ def end(f,door=False):
  B=f.box
  for s in (-1,1):
   B('wicker',s*1.898,0,1.439,1.923,.19,1.903,hit=True)
-  f.slab('wicker',[(0,2.228),(2.674*s,2.228),(0,5.277)][::s],0,.19)
+  f.slab('wicker',[(0,2.228),(2.674*s,2.228),(0,5.277)][::s],.119 if door else 0,.19)
   f.turn('drift',s*2.769,-.067,[(.24,.132),(2.212,.13)],8)
   B('drift',s*1.9,-.076,1.439,1.96,.139,.13,.013)
   B('drift',s*1.846,-.09,.625,2.082,.158,.156,.016)
@@ -118,23 +124,31 @@ def scarf(f):
   for t in (.19,.48,.76,.94):
    f.beam('cord',(s*t*3.75,-.084,5.96-t*3.929),(s*t*3.75,.338,5.916-t*3.92),.062,rounds=6)
 def register_parts(lib):
- lib['HutStep']=lambda f:[f.box('drift',0,-.991+.343*i,.18*(i+1)-.088,2.34-i*.089,.357,.176,.021,True) for i in range(3)]
+ lib['HutStep']=treads
  lib['ReedAbutment']=scarf
  lib.update(ReedInfill=gable_infill,ReedFloor=footing,ReedSide=lambda f:side(f,False),ReedVent=lambda f:side(f,True),ReedFront=lambda f:end(f,True),ReedEnd=end,HutPorch=porch,PorchFloor=wing,ReedGable=cover,RidgeFork=fork)
+def side_fit(height):
+ # Extend the sill into the footboard while keeping the upper tie on the roof.
+ scale=height-min(0.,.495-.457*height)/(2.349-.457)
+ return 2.349*(height-scale),scale
+
 def assemble(A,count=2,width=5.68,porched=True,vent=2,height=1.,abutting=False):
- assert count>=1 and 5.68<=width<=8.7 and .95<=height<=1.24
+ if (type(count)!=int or count<1 or not 5.68<=width<=8.7 or not .95<=height<=1.24
+     or type(vent) not in (bool,int) or vent<0 or not all(type(v)==bool for v in (porched,abutting))):
+  raise ValueError('invalid hut span, height, bay count or ventilation period')
+ lower,scale=side_fit(height)
  w=width/5.68;front=-1.2*count;rear=-front
  for j in range(count):
   y=front+1.2+2.4*j
   A('ReedFloor',0,y,0,0,w)
   for s in [-1,1]:
-   A('ReedVent' if vent and (j+(s==1))%vent==0 else 'ReedSide',s*width/2,y,0,s*pi/2,1,1,height)
+   A('ReedVent' if vent and (j+(s==1))%vent==0 else 'ReedSide',s*width/2,y,lower,s*pi/2,1,1,scale)
  for y,b,k in [(front,0,'ReedFront'),(rear,pi,'ReedEnd')]:
   # Variable-width ends keep metric door frames via supplemental side stiles
-  A(k,0,y)
+  A(k,0,y,0,b)
   A('ReedInfill',0,y,0,b,w,1,height)
   if abs(width-5.68)>.001:
-   for s in [-1,1]:A('ReedSide',s*(width+5.68)*.25,y,0,b,abs(width-5.68)/4.8,1,height)
+   for s in [-1,1]:A('ReedSide',s*(width+5.68)*.25,y,lower,b,max(.126,width-5.68)/4.8,1,scale)
  A('Leaf',0,front-.081,.54)
  length=2.4*count+(1.44 if porched else 0)
  start=front-(1.44 if porched else 0)
@@ -146,9 +160,9 @@ def assemble(A,count=2,width=5.68,porched=True,vent=2,height=1.,abutting=False):
  A('ReedGable',0,(start+front-.72)/2,0,0,w,(front-start+.72)/2.4,height)
  if not abutting:
   A('ReedGable',0,rear+.36,0,0,w,.3,height)
-  A('RidgeFork',0,rear+.72,5.697*height-5.328,pi)
+  A('RidgeFork',0,rear+.72,.369*height,pi,w,1,height)
  else:A('ReedAbutment',0,rear,0,0,w,1,height)
- A('RidgeFork',0,start-.72,5.697*height-5.328)
+ A('RidgeFork',0,start-.72,.369*height,0,w,1,height)
  return start,front,rear
 def hamlet(lib,put,at,reserve,homes,rect):
  register_parts(lib)

@@ -1,0 +1,425 @@
+{
+ "Court/Ink/Wall": {
+  "reserves": 4,
+  "controls": 11,
+  "routes": [
+   "rise0",
+   "gallery",
+   "through"
+  ],
+  "conflicts": [],
+  "bearing": [],
+  "enclosure": {
+   "arrival": [
+    0,
+    0.578
+   ],
+   "Rise": [
+    0,
+    0.737
+   ],
+   "Work": [
+    0,
+    0.546
+   ],
+   "Entry": [
+    0,
+    0.738
+   ],
+   "Craft": [
+    0,
+    0.545
+   ],
+   "Loft": [
+    0,
+    0.689
+   ],
+   "Rear": [
+    0,
+    0.892
+   ]
+  },
+  "render": {
+   "triangles": 63006,
+   "spans": 20455,
+   "issues": [],
+   "contacts": {}
+  },
+  "collision": {
+   "triangles": 1224,
+   "spans": 21502,
+   "issues": [],
+   "contacts": {}
+  },
+  "openings": {
+   "paired": 8
+  },
+  "floor": [
+   3.3973464965820312,
+   3.400648593902588
+  ],
+  "ceiling": [
+   5.838281154632568,
+   6.011688709259033
+  ],
+  "galleries": [
+   {
+    "slot": "Court/Ink/Wall/gallery.1",
+    "ordinal": 2,
+    "transform": [
+     -4.440892098500626e-16,
+     -1.497,
+     3.4,
+     3.141592653589793
+    ],
+    "exteriorOrdinal": 22,
+    "exteriorPose": [
+     7.408000000000001,
+     15.642999999999997,
+     3.411,
+     0.0
+    ]
+   }
+  ]
+ },
+ "Court/Ink/Common": {
+  "reserves": 4,
+  "controls": 11,
+  "routes": [
+   "rise0",
+   "gallery",
+   "through"
+  ],
+  "conflicts": [],
+  "bearing": [],
+  "enclosure": {
+   "arrival": [
+    0,
+    0.578
+   ],
+   "Hearth": [
+    0,
+    0.611
+   ],
+   "Rise": [
+    0,
+    0.576
+   ],
+   "Work": [
+    0,
+    0.545
+   ],
+   "Entry": [
+    0,
+    0.361
+   ],
+   "Craft": [
+    0,
+    0.28
+   ],
+   "Loft": [
+    0,
+    0.694
+   ],
+   "Rear": [
+    0,
+    0.894
+   ]
+  },
+  "render": {
+   "triangles": 63986,
+   "spans": 19420,
+   "issues": [],
+   "contacts": {}
+  },
+  "collision": {
+   "triangles": 1332,
+   "spans": 20217,
+   "issues": [],
+   "contacts": {}
+  },
+  "openings": {
+   "paired": 8
+  },
+  "floor": [
+   3.3986687660217285,
+   3.4011778831481934
+  ],
+  "ceiling": [
+   5.839175701141357,
+   6.012118339538574
+  ],
+  "galleries": [
+   {
+    "slot": "Court/Ink/Common/gallery.1",
+    "ordinal": 2,
+    "transform": [
+     -4.440892098500626e-16,
+     -1.497,
+     3.4,
+     3.141592653589793
+    ],
+    "exteriorOrdinal": 41,
+    "exteriorPose": [
+     17.008000000000003,
+     15.642999999999997,
+     3.411,
+     0.0
+    ]
+   }
+  ]
+ },
+ "Court/Gold/Wall": {
+  "reserves": 4,
+  "controls": 11,
+  "routes": [
+   "rise0",
+   "gallery",
+   "through"
+  ],
+  "conflicts": [],
+  "bearing": [],
+  "enclosure": {
+   "arrival": [
+    0,
+    0.576
+   ],
+   "Hearth": [
+    0,
+    0.608
+   ],
+   "Rise": [
+    0,
+    0.569
+   ],
+   "Work": [
+    0,
+    0.545
+   ],
+   "Entry": [
+    0,
+    0.361
+   ],
+   "Craft": [
+    0,
+    0.543
+   ],
+   "Loft": [
+    0,
+    0.696
+   ],
+   "Rear": [
+    0,
+    0.892
+   ]
+  },
+  "render": {
+   "triangles": 65839,
+   "spans": 19841,
+   "issues": [],
+   "contacts": {}
+  },
+  "collision": {
+   "triangles": 1284,
+   "spans": 20866,
+   "issues": [],
+   "contacts": {}
+  },
+  "openings": {
+   "paired": 8
+  },
+  "floor": [
+   3.3983521461486816,
+   3.401390314102173
+  ],
+  "ceiling": [
+   5.839819431304932,
+   6.012030601501465
+  ],
+  "galleries": [
+   {
+    "slot": "Court/Gold/Wall/gallery.1",
+    "ordinal": 2,
+    "transform": [
+     -4.440892098500626e-16,
+     -1.497,
+     3.4,
+     3.141592653589793
+    ],
+    "exteriorOrdinal": 22,
+    "exteriorPose": [
+     -17.008,
+     15.642999999999997,
+     3.411,
+     0.0
+    ]
+   }
+  ]
+ },
+ "Court/Gold/Common": {
+  "reserves": 4,
+  "controls": 11,
+  "routes": [
+   "rise0",
+   "gallery",
+   "through"
+  ],
+  "conflicts": [],
+  "bearing": [],
+  "enclosure": {
+   "arrival": [
+    0,
+    0.575
+   ],
+   "Rise": [
+    0,
+    0.737
+   ],
+   "Work": [
+    0,
+    0.546
+   ],
+   "Entry": [
+    0,
+    0.734
+   ],
+   "Craft": [
+    0,
+    0.279
+   ],
+   "Loft": [
+    0,
+    0.693
+   ],
+   "Rear": [
+    0,
+    0.892
+   ]
+  },
+  "render": {
+   "triangles": 62659,
+   "spans": 20020,
+   "issues": [],
+   "contacts": {}
+  },
+  "collision": {
+   "triangles": 1272,
+   "spans": 20821,
+   "issues": [],
+   "contacts": {}
+  },
+  "openings": {
+   "paired": 8
+  },
+  "floor": [
+   3.3984241485595703,
+   3.4026055335998535
+  ],
+  "ceiling": [
+   5.834831237792969,
+   6.0120344161987305
+  ],
+  "galleries": [
+   {
+    "slot": "Court/Gold/Common/gallery.1",
+    "ordinal": 2,
+    "transform": [
+     -4.440892098500626e-16,
+     -1.497,
+     3.4,
+     3.141592653589793
+    ],
+    "exteriorOrdinal": 42,
+    "exteriorPose": [
+     -7.407999999999998,
+     15.642999999999997,
+     3.411,
+     0.0
+    ]
+   }
+  ]
+ },
+ "Court/Ink/Wall4": {
+  "reserves": 4,
+  "controls": 11,
+  "routes": [
+   "rise0",
+   "gallery",
+   "through"
+  ],
+  "conflicts": [],
+  "bearing": [],
+  "enclosure": {
+   "arrival": [
+    0,
+    0.755
+   ],
+   "Rise": [
+    0,
+    0.759
+   ],
+   "Work": [
+    0,
+    0.546
+   ],
+   "Entry": [
+    0,
+    0.738
+   ],
+   "Craft": [
+    0,
+    0.967
+   ],
+   "Loft": [
+    0,
+    0.694
+   ],
+   "Rear": [
+    0,
+    0.889
+   ]
+  },
+  "render": {
+   "triangles": 75049,
+   "spans": 29326,
+   "issues": [],
+   "contacts": {}
+  },
+  "collision": {
+   "triangles": 1452,
+   "spans": 30887,
+   "issues": [],
+   "contacts": {}
+  },
+  "openings": {
+   "paired": 11
+  },
+  "floor": [
+   3.3968334197998047,
+   3.400359630584717
+  ],
+  "ceiling": [
+   5.839901447296143,
+   6.011013984680176
+  ],
+  "galleries": [
+   {
+    "slot": "Court/Ink/Wall/gallery.1",
+    "ordinal": 2,
+    "transform": [
+     1.5999999999999996,
+     -1.497,
+     3.4,
+     3.141592653589793
+    ],
+    "exteriorOrdinal": 28,
+    "exteriorPose": [
+     10.608,
+     15.642999999999997,
+     3.411,
+     0.0
+    ]
+   }
+  ]
+ }
+}

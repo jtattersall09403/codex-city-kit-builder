@@ -134,7 +134,10 @@ def build(f,W,D,rise,bench,cheek):
   for i in range(3):
    z=.18*(i+1);y=-1.144+.404*i
    for j in range(2):
-    B('drift',0,y+.193*j,z-.079,2.331-i*.129,.202,.163,.023,True)
+    B('drift',0,y+.193*j,z-.079,2.331-i*.129,.202,.163,.023)
+   # One bearing across the riven pair. Close the 9 mm collision gaps.
+   sill=.041 if i==2 else 0
+   f.hit(0,y+.0965+sill/2,z-.079,2.331-i*.129,.406+sill,.163)
    timber(f,(-1.097,y-.079,z-.102),(1.122,y-.079,z-.109),.065,bend=.019)
   for s in [-1,1]:
    timber(f,(s*.868,-1.142,-.119),(s*.873,-.158,.366),.094)

@@ -61,6 +61,31 @@ class Hull(unittest.TestCase):
                 self.assertFalse(set(core.faces))
                 self.assertFalse(core.sockets)
 
+    def test_bound_raft_platform(self):
+        path=ROOT/'kits/materials/scales.json'
+        meta=json.loads((path if path.exists() else Path('materials/index.json')).read_text())
+        # Measure only the wicker platform. Logs cannot conceal a missing seam.
+        for profile in ('source','game'):
+            for lod in (0,1):
+                for n,pitch,width in ((10,.274,1.46),(7,.331,1.23)):
+                    with self.subTest(profile=profile,lod=lod,panels=n):
+                        f=Fabric('TailRaft',lod,profile=profile)
+                        if n==10:
+                            marshboats.raft(f)
+                            self.assertEqual(len(f.hulls),1)
+                            self.assertAlmostEqual(f.hulls[0][2]+f.hulls[0][5]/2,.155)
+                        else:
+                            marshboats._raft_mat(f,n,pitch,width)
+                        stock=f.pack(meta)['wicker']
+                        scene=EmbreeScene()
+                        geom=TriangleMesh(scene,np.ascontiguousarray(stock[:, :3].reshape(-1,3,3)))
+                        seams=pitch*(np.arange(1,n)-n/2)
+                        x=np.r_[np.linspace(-n*pitch/2+.01,n*pitch/2-.01,n*40),seams]
+                        xx,yy=np.meshgrid(x,np.linspace(-width/2+.003,width/2-.003,267))
+                        h=heights(scene,np.column_stack((xx.ravel(),yy.ravel())))
+                        self.assertGreaterEqual(h.min(),.100)
+                        self.assertAlmostEqual(h.max(),.161,delta=.009)
+
     def test_dry_well_at_both_levels(self):
         lib={}
         marshboats.register_parts(lib)

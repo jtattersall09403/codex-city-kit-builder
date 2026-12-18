@@ -27,7 +27,7 @@ class Apron:
   p=(self.a+self.b)*.5
   return [(p-self.v*self.landing,p,self.width),(p,p+self.v*self.run-[0,0,self.drop],self.width)]
 
-def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,apron_z=None,*,aprons=(),flat=('Bath approach','Forge approach','Common entry'),detailed=lambda x,y:abs(x)<87 and abs(y)<73):
+def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,apron_z=None,*,aprons=(),breaks=(),flat=('Bath approach','Forge approach','Common entry'),detailed=lambda x,y:abs(x)<87 and abs(y)<73):
  extensions=[*extensions,*(a.shape for a in aprons)]
  areas=[sh.LineString(np.array(p)[:,:2]).buffer(width(k)/2,quad_segs=4,cap_style='flat' if k in flat else 'round') for k,p in roads.items()]
  core=sh.union_all(areas)
@@ -41,12 +41,16 @@ def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,ap
  for k,line in roads.items():
   for p,q in zip(line,line[1:]):
    p,q=np.array(p),np.array(q)
-   d=np.linalg.norm(q-p)
-   if d<.01:continue
-   for a,b in zip(*[np.linspace(p,q,math.ceil(d/3.6)+1)[i:] for i in [0,1]]):
-    mid=(a+b)/2
-    if cut.distance(sh.Point(mid[:2]))<.14:continue
-    decks[key(mid)].append((a,b,width(k)))
+   axis=q[:2]-p[:2];length=axis@axis
+   if length<.0001:continue
+   # Split in plan first. A midpoint decision can leave almost half a
+   # collision box under a bridge, or remove that much of its approach.
+   for segment in sh.get_parts(sh.LineString([p[:2],q[:2]]).difference(cut)):
+    if segment.length<.001:continue
+    t=(np.asarray(segment.coords)[[0,-1]]-p[:2])@axis/length
+    a,b=p+t[:,None]*(q-p)
+    points=np.linspace(a,b,math.ceil(np.linalg.norm(b-a)/3.6)+1)
+    for u,v in zip(points,points[1:]):decks[key((u+v)/2)].append((u,v,width(k)))
  # Insert break lines before triangulation. Each neighbour sees exactly
  # the same edge coordinates and elevation at the top of a fall.
  panels=[shoulder]
@@ -55,7 +59,17 @@ def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,ap
   if core.intersection(ramp).area>1e-6 or cut.intersection(ramp).area>1e-6:raise ValueError('Yard fall enters road or cut')
   panels=[v for pg in panels for v in (pg.difference(ramp),pg.intersection(ramp)) if v.area>1.e-6]
   for a,b,w in apron.supports():decks[key((a+b)/2)].append((a,b,w))
- for band,pgs in [(0,road),*((1,pg) for pg in panels)]:
+ # Optional transverse survey lines across the full section. The break
+ # must cross both pavement edges. Preserve kerb mitres and omit skirts
+ # at these internal cuts, even at a level-to-gradient transition.
+ sections=[(0,road),*((1,pg) for pg in panels)]
+ if breaks:
+  from shapely.ops import split
+  for line in breaks:
+   line=sh.LineString(line)
+   sections=[(band,p) for band,pg in sections if not pg.is_empty
+             for p in sh.get_parts(split(pg,line)) if p.area>1.e-6]
+ for band,pgs in sections:
   for pg in sh.get_parts(pgs):
    if pg.area<.00001:continue
    pg=sh.orient_polygons(sh.segmentize(pg,1.09 if band else 1.37))
@@ -84,12 +98,30 @@ def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,ap
     if band:
      for apron in aprons:dz=apron.height(*pts.T,dz)
     for j,(a,b,c,d) in enumerate(zip(pts,pts[1:],dz,dz[1:])):
-     if band and aprons and shoulder.boundary.distance(sh.Point((a+b)*.5))>.0001:continue
+     edge=shoulder if band else road
      p=np.array([*a,c]);q=np.array([*b,d])
+     if (breaks or (band and aprons)) and edge.boundary.distance(sh.Point((a+b)*.5))>.0001:
+      # A pair of independently packed chunk origins can differ by a
+      # fraction of a millimetre. Bed the cut once, below both grades.
+      if breaks and tuple(a)<tuple(b) and math.dist(a,b)>.02:
+       u=unit(q-p);v=np.cross([0,0,1],u)*.041
+       p=p-.006*u-[0,0,.021];q=q+.006*u-[0,0,.021]
+       record('basalt',np.array([p-v,q-v,q+v,p+v]))
+      continue
      record('basalt',np.array([p,q,q-[0,0,.377],p-[0,0,.377]]))
      if not band and np.linalg.norm(q-p)>.177 and (cut.is_empty or cut.distance(sh.Point((a+b)/2))>.32):
       last=pts[(j-1)%(len(pts)-1)];nxt=pts[(j+2)%(len(pts)-1)]
+      if breaks:
+       if road.boundary.distance(sh.Point((a+last)*.5))>.0001:last=a-(b-a)
+       if road.boundary.distance(sh.Point((b+nxt)*.5))>.0001:nxt=b+(b-a)
       kerbs[key((p+q)/2)].append((p,q,coping.corner(a-last,b-a),coping.corner(b-a,nxt-b,-1)))
+ # A support or kerb can have its centre in an otherwise empty chunk.
+ # Bind it to the nearest rendered chunk rather than dropping collisions
+ # or creating a placement with no visual geometry.
+ for bins in (kerbs,decks):
+  for empty in sorted(bins.keys()-pieces.keys()):
+   dst=min(pieces,key=lambda k:math.dist(k,empty))
+   bins[dst].extend(bins.pop(empty))
  for (i,j),faces in pieces.items():
   o=np.r_[np.array(origin)+np.array([i+.5,j+.5])*chunk,0]
   name='Lane'+('W' if i<0 else 'E')+str(abs(i))+('S' if j<0 else 'N')+str(abs(j))

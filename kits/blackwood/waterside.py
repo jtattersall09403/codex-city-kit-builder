@@ -13,6 +13,8 @@ def reedberth(A,craft='Canoe'):
  A(craft)
  r=7.236 if c else 7.342
  A('Slip',0,r,2.622,pi);A('Turn',0,r,2.622)
+ import boarding
+ boarding.fit(A,craft,r-6.483,.462,pi)
  for s in [-1,1]:
   u=s*(3.129 if c else 1.41)
   v=1.154 if c else .919

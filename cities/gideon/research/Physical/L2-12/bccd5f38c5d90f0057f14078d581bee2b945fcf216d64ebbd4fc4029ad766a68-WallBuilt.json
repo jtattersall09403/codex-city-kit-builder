@@ -1,0 +1,182 @@
+{
+ "A1": {
+  "image": "evidence/OverviewColour.jpg",
+  "rect": [
+   0.1482758620689655,
+   0.16411042944785276,
+   0.2655172413793103,
+   0.26993865030674846
+  ],
+  "feature": "Merlons and first relief arch",
+  "note": "The fort coping continues above the independently seated rooms. A brick panel sits behind the stone arch.",
+  "missing": false,
+  "defects": [
+   "No brazier or broken plaster patch on this run."
+  ]
+ },
+ "B1": {
+  "image": "evidence/BondColour.jpg",
+  "rect": [
+   0.3390804597701149,
+   0.0705521472392638,
+   0.3896551724137931,
+   0.2791411042944785
+  ],
+  "feature": "High seat across the corner",
+  "note": "Blind arches and corbels step to the second heading at the stone bond. The guard walk crosses behind the parapet on both physical streams.",
+  "missing": false,
+  "defects": [
+   "Brick and mortar wear remain more even than the study."
+  ]
+ },
+ "C1": {
+  "image": "evidence/OverviewColour.jpg",
+  "rect": [
+   0.4,
+   0.1656441717791411,
+   0.2517241379310345,
+   0.30214723926380366
+  ],
+  "feature": "Upper door through the rampart",
+  "note": "The study opens its upper wall over the lower roof. The test keeps the fort closed and puts the stairs entirely inside the houses.",
+  "missing": true,
+  "defects": [
+   "No high door or external flight. A garrison access variant would need an independent opening."
+  ]
+ },
+ "D1": {
+  "image": "evidence/GateColour.jpg",
+  "rect": [
+   0.6045977011494252,
+   0.1656441717791411,
+   0.34022988505747126,
+   0.35429447852760737
+  ],
+  "feature": "Tower and wall termination",
+  "note": "The armed gate is protected by its two reserved approaches. The straight bastion has a cap and slit windows.",
+  "missing": false,
+  "defects": [
+   "The existing tower is square and carries no hanging field banner in this isolated assembly."
+  ]
+ },
+ "A2": {
+  "image": "evidence/OverviewColour.jpg",
+  "rect": [
+   0.29310344827586204,
+   0.26533742331288346,
+   0.28160919540229884,
+   0.3588957055214724
+  ],
+  "feature": "Roof pitch over paired light",
+  "note": "The pan face rises to the rear seat behind a true projecting pier. Two stone lights occupy the short bay.",
+  "missing": false,
+  "defects": [
+   "Tile colour varies less than the damp study roof."
+  ]
+ },
+ "B2": {
+  "image": "evidence/EndColour.jpg",
+  "rect": [
+   0.3425287356321839,
+   0.0,
+   0.5022988505747127,
+   0.49693251533742333
+  ],
+  "feature": "Braced upper gallery",
+  "note": "The X rails, corbels and posts are separate stock. The fixed gallery screen has a continuous glazed opening behind it.",
+  "missing": false,
+  "defects": [
+   "No open balcony access or hung linens in the household module."
+  ]
+ },
+ "C2": {
+  "image": "evidence/StreetColour.jpg",
+  "rect": [
+   0.39425287356321836,
+   0.2469325153374233,
+   0.34022988505747126,
+   0.3343558282208589
+  ],
+  "feature": "Alternating stone light and timber screen",
+  "note": "The side-by-side light and screen continue beneath two roof depths and the thin ivy reaches the return.",
+  "missing": false,
+  "defects": [
+   "The study has a more prominent trailing plant."
+  ]
+ },
+ "D2": {
+  "image": "evidence/OverviewColour.jpg",
+  "rect": [
+   0.5712643678160919,
+   0.29141104294478526,
+   0.30344827586206896,
+   0.4187116564417178
+  ],
+  "feature": "End bay at tower shoulder",
+  "note": "An independent two-storey end room closes the last span. The narrower terminal light preserves the gap to the tower.",
+  "missing": false,
+  "defects": [
+   "The bay uses a full-height window in place of an extra entry canopy. Dock and water are outside this fixture."
+  ]
+ },
+ "A3": {
+  "image": "evidence/EndColour.jpg",
+  "rect": [
+   0.2896551724137931,
+   0.3880368098159509,
+   0.506896551724138,
+   0.602760736196319
+  ],
+  "feature": "Ground fanlight and lantern",
+  "note": "A hanging light, ironwork, glazed fan and hinges sit below the projecting timbers. The door remains a separate movable reference.",
+  "missing": false,
+  "defects": [
+   "The study has broad crumbling plaster and loose containers."
+  ]
+ },
+ "B3": {
+  "image": "evidence/StreetColour.jpg",
+  "rect": [
+   0.6448275862068965,
+   0.47699386503067487,
+   0.3413793103448276,
+   0.455521472392638
+  ],
+  "feature": "Street sill and door",
+  "note": "The freestone stoop reaches the raised leaf above the pavement. No loose chests or sacks occupy the approach.",
+  "missing": false,
+  "defects": [
+   "The seating is cleaner and less irregular than the study."
+  ]
+ },
+ "C3": {
+  "image": "evidence/SliceColour.jpg",
+  "rect": [
+   0.1471264367816092,
+   0.3236196319018405,
+   0.47701149425287354,
+   0.5015337423312883
+  ],
+  "feature": "Passage to the upper guard door",
+  "note": "The cutaway shows the internal flight instead. Each house owns a full stair and aligned landing.",
+  "missing": true,
+  "defects": [
+   "A public stair under the arch is absent. The gate trial preserves the original city passage separately."
+  ]
+ },
+ "D3": {
+  "image": "evidence/GateColour.jpg",
+  "rect": [
+   0.5448275862068965,
+   0.3941717791411043,
+   0.4494252873563218,
+   0.4570552147239264
+  ],
+  "feature": "Street clearance past the final dwelling",
+  "note": "The opening remains broad past the last wall bay. Both gate centre lines clear the swept actor.",
+  "missing": false,
+  "defects": [
+   "Market supports, carts and foreground roof are excluded from the partial street."
+  ]
+ }
+}

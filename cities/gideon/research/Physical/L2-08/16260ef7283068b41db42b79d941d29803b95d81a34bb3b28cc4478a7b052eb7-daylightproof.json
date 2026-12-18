@@ -1,0 +1,38 @@
+{
+ "(3, True)": {
+  "lights": 9,
+  "maxError": 0.0,
+  "door": 0.0,
+  "revision": "0e08e7e66fe9ece698796d54785f01a37473c3f933c81a1cccb221848923fd2e"
+ },
+ "(3, False)": {
+  "lights": 9,
+  "maxError": 0.0,
+  "door": 0.0,
+  "revision": "0e08e7e66fe9ece698796d54785f01a37473c3f933c81a1cccb221848923fd2e"
+ },
+ "(4, True)": {
+  "lights": 12,
+  "maxError": 0.0,
+  "door": 0.0,
+  "revision": "44222b0946c5bcf2f732bfc43482bcabc8bbf2afda1af637617c8e7b874863e8"
+ },
+ "(4, False)": {
+  "lights": 12,
+  "maxError": 0.0,
+  "door": 0.0,
+  "revision": "44222b0946c5bcf2f732bfc43482bcabc8bbf2afda1af637617c8e7b874863e8"
+ },
+ "(5, True)": {
+  "lights": 15,
+  "maxError": 0.0,
+  "door": 0.0,
+  "revision": "389471959bc8e7dcabf65ba2dbcbed5038a35043fe53eb1dd9991bc711ca1538"
+ },
+ "(5, False)": {
+  "lights": 15,
+  "maxError": 0.0,
+  "door": 0.0,
+  "revision": "389471959bc8e7dcabf65ba2dbcbed5038a35043fe53eb1dd9991bc711ca1538"
+ }
+}

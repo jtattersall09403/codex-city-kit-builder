@@ -1,0 +1,1121 @@
+{
+ "Shopfloor": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 3,
+  "actors": 3,
+  "sweep": {
+   "ok": true,
+   "markers": 3,
+   "obstacles": 3,
+   "checks": 306,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "Outshut1": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 2,
+  "actors": 10,
+  "sweep": {
+   "ok": true,
+   "markers": 10,
+   "obstacles": 2,
+   "checks": 190,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "Outshut2": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 3,
+  "actors": 8,
+  "sweep": {
+   "ok": true,
+   "markers": 8,
+   "obstacles": 3,
+   "checks": 96,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "Outshut3": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 2,
+  "actors": 6,
+  "sweep": {
+   "ok": true,
+   "markers": 6,
+   "obstacles": 2,
+   "checks": 72,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "Lodge1": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 2,
+  "actors": 9,
+  "sweep": {
+   "ok": true,
+   "markers": 9,
+   "obstacles": 2,
+   "checks": 235,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "Lodge2": {
+  "clashes": [
+   {
+    "actor": "needleWork",
+    "object": "needleWork",
+    "intrusion": 0.457143
+   },
+   {
+    "actor": "actor/needleWorkAccess",
+    "object": "needleWork",
+    "intrusion": 0.457143
+   }
+  ],
+  "unknown": [],
+  "objects": 2,
+  "actors": 7,
+  "sweep": {
+   "ok": false,
+   "markers": 7,
+   "obstacles": 2,
+   "checks": 166,
+   "issues": [
+    "reach/needleWork",
+    "reach/actor/needleWorkAccess",
+    "body/needleWork",
+    "body/actor/needleWorkAccess"
+   ],
+   "clashes": [
+    {
+     "actor": "needleWork",
+     "object": "needleWork",
+     "intrusion": 0.457143
+    },
+    {
+     "actor": "actor/needleWorkAccess",
+     "object": "needleWork",
+     "intrusion": 0.457143
+    }
+   ],
+   "unclassified": []
+  }
+ },
+ "Lodge3": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 1,
+  "actors": 8,
+  "sweep": {
+   "ok": true,
+   "markers": 8,
+   "obstacles": 1,
+   "checks": 239,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "Lodge4": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 2,
+  "actors": 10,
+  "sweep": {
+   "ok": true,
+   "markers": 10,
+   "obstacles": 2,
+   "checks": 288,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "Lodge5": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 3,
+  "actors": 9,
+  "sweep": {
+   "ok": true,
+   "markers": 9,
+   "obstacles": 3,
+   "checks": 281,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "Lodge6": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 2,
+  "actors": 9,
+  "sweep": {
+   "ok": true,
+   "markers": 9,
+   "obstacles": 2,
+   "checks": 245,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "Lodge7": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 2,
+  "actors": 6,
+  "sweep": {
+   "ok": true,
+   "markers": 6,
+   "obstacles": 2,
+   "checks": 153,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "Lodge8": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 2,
+  "actors": 10,
+  "sweep": {
+   "ok": true,
+   "markers": 10,
+   "obstacles": 2,
+   "checks": 322,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "Lodge9": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 1,
+  "actors": 7,
+  "sweep": {
+   "ok": true,
+   "markers": 7,
+   "obstacles": 1,
+   "checks": 170,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "Home14": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 1,
+  "actors": 7,
+  "sweep": {
+   "ok": true,
+   "markers": 7,
+   "obstacles": 1,
+   "checks": 363,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "Home15": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 1,
+  "actors": 10,
+  "sweep": {
+   "ok": true,
+   "markers": 10,
+   "obstacles": 1,
+   "checks": 1040,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "Home16": {
+  "clashes": [
+   {
+    "actor": "work",
+    "object": "scribe seat",
+    "intrusion": 0.457143
+   }
+  ],
+  "unknown": [],
+  "objects": 2,
+  "actors": 9,
+  "sweep": {
+   "ok": false,
+   "markers": 9,
+   "obstacles": 2,
+   "checks": 764,
+   "issues": [
+    "reach/gallery",
+    "reach/work",
+    "body/work"
+   ],
+   "clashes": [
+    {
+     "actor": "work",
+     "object": "scribe seat",
+     "intrusion": 0.457143
+    }
+   ],
+   "unclassified": []
+  }
+ },
+ "Home17": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 2,
+  "actors": 11,
+  "sweep": {
+   "ok": true,
+   "markers": 11,
+   "obstacles": 2,
+   "checks": 1492,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "Home18": {
+  "clashes": [
+   {
+    "actor": "work",
+    "object": "buyer seat",
+    "intrusion": 0.457143
+   }
+  ],
+  "unknown": [],
+  "objects": 3,
+  "actors": 9,
+  "sweep": {
+   "ok": false,
+   "markers": 9,
+   "obstacles": 3,
+   "checks": 993,
+   "issues": [
+    "reach/work",
+    "body/work"
+   ],
+   "clashes": [
+    {
+     "actor": "work",
+     "object": "buyer seat",
+     "intrusion": 0.457143
+    }
+   ],
+   "unclassified": []
+  }
+ },
+ "Home19": {
+  "clashes": [
+   {
+    "actor": "private",
+    "object": "stool",
+    "intrusion": 0.221143
+   }
+  ],
+  "unknown": [],
+  "objects": 2,
+  "actors": 10,
+  "sweep": {
+   "ok": false,
+   "markers": 10,
+   "obstacles": 2,
+   "checks": 1061,
+   "issues": [
+    "reach/private",
+    "body/private"
+   ],
+   "clashes": [
+    {
+     "actor": "private",
+     "object": "stool",
+     "intrusion": 0.221143
+    }
+   ],
+   "unclassified": []
+  }
+ },
+ "Home20": {
+  "clashes": [
+   {
+    "actor": "private",
+    "object": "beds",
+    "intrusion": 0.146143
+   }
+  ],
+  "unknown": [],
+  "objects": 2,
+  "actors": 10,
+  "sweep": {
+   "ok": false,
+   "markers": 10,
+   "obstacles": 2,
+   "checks": 1341,
+   "issues": [
+    "body/private",
+    "body/route/private"
+   ],
+   "clashes": [
+    {
+     "actor": "private",
+     "object": "beds",
+     "intrusion": 0.146143
+    }
+   ],
+   "unclassified": []
+  }
+ },
+ "Home21": {
+  "clashes": [],
+  "unknown": [
+   "baking station"
+  ],
+  "objects": 1,
+  "actors": 9,
+  "sweep": {
+   "ok": false,
+   "markers": 9,
+   "obstacles": 1,
+   "checks": 912,
+   "issues": [],
+   "clashes": [],
+   "unclassified": [
+    "baking station"
+   ]
+  }
+ },
+ "Home22": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 1,
+  "actors": 5,
+  "sweep": {
+   "ok": true,
+   "markers": 5,
+   "obstacles": 1,
+   "checks": 113,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "Home23": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 2,
+  "actors": 8,
+  "sweep": {
+   "ok": true,
+   "markers": 8,
+   "obstacles": 2,
+   "checks": 820,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "Home24": {
+  "clashes": [
+   {
+    "actor": "private",
+    "object": "bedroll",
+    "intrusion": 0.011643
+   }
+  ],
+  "unknown": [],
+  "objects": 2,
+  "actors": 7,
+  "sweep": {
+   "ok": false,
+   "markers": 7,
+   "obstacles": 2,
+   "checks": 68,
+   "issues": [
+    "reach/foot0",
+    "reach/landing0",
+    "reach/private",
+    "reach/wake",
+    "reach/actor/wake",
+    "body/private"
+   ],
+   "clashes": [
+    {
+     "actor": "private",
+     "object": "bedroll",
+     "intrusion": 0.011643
+    }
+   ],
+   "unclassified": []
+  }
+ },
+ "Home25": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 3,
+  "actors": 13,
+  "sweep": {
+   "ok": false,
+   "markers": 13,
+   "obstacles": 3,
+   "checks": 2326,
+   "issues": [
+    "reach/storage"
+   ],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "Home26": {
+  "clashes": [],
+  "unknown": [
+   "grinding station"
+  ],
+  "objects": 2,
+  "actors": 9,
+  "sweep": {
+   "ok": false,
+   "markers": 9,
+   "obstacles": 2,
+   "checks": 924,
+   "issues": [],
+   "clashes": [],
+   "unclassified": [
+    "grinding station"
+   ]
+  }
+ },
+ "Home27": {
+  "clashes": [
+   {
+    "actor": "work",
+    "object": "stool",
+    "intrusion": 0.457143
+   }
+  ],
+  "unknown": [],
+  "objects": 2,
+  "actors": 11,
+  "sweep": {
+   "ok": false,
+   "markers": 11,
+   "obstacles": 2,
+   "checks": 1279,
+   "issues": [
+    "reach/work",
+    "body/work"
+   ],
+   "clashes": [
+    {
+     "actor": "work",
+     "object": "stool",
+     "intrusion": 0.457143
+    }
+   ],
+   "unclassified": []
+  }
+ },
+ "Home28": {
+  "clashes": [
+   {
+    "actor": "work",
+    "object": "dining seats",
+    "intrusion": 0.457143
+   }
+  ],
+  "unknown": [],
+  "objects": 2,
+  "actors": 9,
+  "sweep": {
+   "ok": false,
+   "markers": 9,
+   "obstacles": 2,
+   "checks": 1013,
+   "issues": [
+    "reach/work",
+    "body/work"
+   ],
+   "clashes": [
+    {
+     "actor": "work",
+     "object": "dining seats",
+     "intrusion": 0.457143
+    }
+   ],
+   "unclassified": []
+  }
+ },
+ "Home29": {
+  "clashes": [
+   {
+    "actor": "private",
+    "object": "bedroll",
+    "intrusion": 0.011643
+   }
+  ],
+  "unknown": [],
+  "objects": 2,
+  "actors": 8,
+  "sweep": {
+   "ok": false,
+   "markers": 8,
+   "obstacles": 2,
+   "checks": 232,
+   "issues": [
+    "reach/private",
+    "reach/wake",
+    "reach/storage",
+    "reach/actor/wake",
+    "body/private"
+   ],
+   "clashes": [
+    {
+     "actor": "private",
+     "object": "bedroll",
+     "intrusion": 0.011643
+    }
+   ],
+   "unclassified": []
+  }
+ },
+ "Home30": {
+  "clashes": [
+   {
+    "actor": "arrival",
+    "object": "oil container",
+    "intrusion": 0.002473
+   }
+  ],
+  "unknown": [],
+  "objects": 2,
+  "actors": 10,
+  "sweep": {
+   "ok": false,
+   "markers": 10,
+   "obstacles": 2,
+   "checks": 1031,
+   "issues": [
+    "body/arrival",
+    "body/route/gallery",
+    "body/route/foot0",
+    "body/route/landing0",
+    "body/route/work",
+    "body/route/central",
+    "body/route/private",
+    "body/route/wake",
+    "body/route/storage",
+    "body/route/actor/wake"
+   ],
+   "clashes": [
+    {
+     "actor": "arrival",
+     "object": "oil container",
+     "intrusion": 0.002473
+    }
+   ],
+   "unclassified": []
+  }
+ },
+ "Home31": {
+  "clashes": [
+   {
+    "actor": "work",
+    "object": "writing seats",
+    "intrusion": 0.457143
+   }
+  ],
+  "unknown": [],
+  "objects": 2,
+  "actors": 9,
+  "sweep": {
+   "ok": false,
+   "markers": 9,
+   "obstacles": 2,
+   "checks": 97,
+   "issues": [
+    "reach/gallery",
+    "reach/foot0",
+    "reach/landing0",
+    "reach/work",
+    "reach/private",
+    "reach/wake",
+    "reach/actor/wake",
+    "body/work",
+    "body/actor/scribe markers",
+    "body/route/actor/scribe markers"
+   ],
+   "clashes": [
+    {
+     "actor": "work",
+     "object": "writing seats",
+     "intrusion": 0.457143
+    }
+   ],
+   "unclassified": []
+  }
+ },
+ "Home32": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 2,
+  "actors": 9,
+  "sweep": {
+   "ok": true,
+   "markers": 9,
+   "obstacles": 2,
+   "checks": 1059,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "Home33": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 2,
+  "actors": 11,
+  "sweep": {
+   "ok": true,
+   "markers": 11,
+   "obstacles": 2,
+   "checks": 1101,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "Home34": {
+  "clashes": [
+   {
+    "actor": "work",
+    "object": "stool",
+    "intrusion": 0.457143
+   },
+   {
+    "actor": "private",
+    "object": "berth",
+    "intrusion": 0.146143
+   }
+  ],
+  "unknown": [],
+  "objects": 2,
+  "actors": 10,
+  "sweep": {
+   "ok": false,
+   "markers": 10,
+   "obstacles": 2,
+   "checks": 1044,
+   "issues": [
+    "reach/work",
+    "body/work",
+    "body/private",
+    "body/route/private"
+   ],
+   "clashes": [
+    {
+     "actor": "work",
+     "object": "stool",
+     "intrusion": 0.457143
+    },
+    {
+     "actor": "private",
+     "object": "berth",
+     "intrusion": 0.146143
+    }
+   ],
+   "unclassified": []
+  }
+ },
+ "Home35": {
+  "clashes": [
+   {
+    "actor": "arrival",
+    "object": "twine container",
+    "intrusion": 0.311798
+   }
+  ],
+  "unknown": [],
+  "objects": 2,
+  "actors": 12,
+  "sweep": {
+   "ok": false,
+   "markers": 12,
+   "obstacles": 2,
+   "checks": 70,
+   "issues": [
+    "reach/arrival",
+    "reach/foot0",
+    "reach/landing0",
+    "reach/return0",
+    "reach/return1",
+    "reach/work",
+    "reach/central",
+    "reach/private",
+    "reach/wake",
+    "reach/storage",
+    "reach/actor/wake",
+    "reach/actor/repair marker",
+    "body/arrival"
+   ],
+   "clashes": [
+    {
+     "actor": "arrival",
+     "object": "twine container",
+     "intrusion": 0.311798
+    }
+   ],
+   "unclassified": []
+  }
+ },
+ "Home36": {
+  "clashes": [
+   {
+    "actor": "private",
+    "object": "reader seat",
+    "intrusion": 0.221143
+   }
+  ],
+  "unknown": [],
+  "objects": 2,
+  "actors": 8,
+  "sweep": {
+   "ok": false,
+   "markers": 8,
+   "obstacles": 2,
+   "checks": 391,
+   "issues": [
+    "reach/private",
+    "reach/wake",
+    "reach/actor/wake",
+    "body/private"
+   ],
+   "clashes": [
+    {
+     "actor": "private",
+     "object": "reader seat",
+     "intrusion": 0.221143
+    }
+   ],
+   "unclassified": []
+  }
+ },
+ "Home37": {
+  "clashes": [
+   {
+    "actor": "work",
+    "object": "stool",
+    "intrusion": 0.457143
+   }
+  ],
+  "unknown": [],
+  "objects": 2,
+  "actors": 8,
+  "sweep": {
+   "ok": false,
+   "markers": 8,
+   "obstacles": 2,
+   "checks": 685,
+   "issues": [
+    "reach/work",
+    "body/work"
+   ],
+   "clashes": [
+    {
+     "actor": "work",
+     "object": "stool",
+     "intrusion": 0.457143
+    }
+   ],
+   "unclassified": []
+  }
+ },
+ "Home38": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 2,
+  "actors": 8,
+  "sweep": {
+   "ok": true,
+   "markers": 8,
+   "obstacles": 2,
+   "checks": 822,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "Home39": {
+  "clashes": [
+   {
+    "actor": "work",
+    "object": "seat",
+    "intrusion": 0.457143
+   }
+  ],
+  "unknown": [],
+  "objects": 2,
+  "actors": 3,
+  "sweep": {
+   "ok": false,
+   "markers": 3,
+   "obstacles": 2,
+   "checks": 43,
+   "issues": [
+    "reach/work",
+    "body/work"
+   ],
+   "clashes": [
+    {
+     "actor": "work",
+     "object": "seat",
+     "intrusion": 0.457143
+    }
+   ],
+   "unclassified": []
+  }
+ },
+ "Home40": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 2,
+  "actors": 5,
+  "sweep": {
+   "ok": true,
+   "markers": 5,
+   "obstacles": 2,
+   "checks": 135,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "Home41": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 2,
+  "actors": 8,
+  "sweep": {
+   "ok": true,
+   "markers": 8,
+   "obstacles": 2,
+   "checks": 820,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "HomeWeaver": {
+  "clashes": [
+   {
+    "actor": "shuttle",
+    "object": "stool",
+    "intrusion": 0.457143
+   }
+  ],
+  "unknown": [],
+  "objects": 3,
+  "actors": 10,
+  "sweep": {
+   "ok": false,
+   "markers": 10,
+   "obstacles": 3,
+   "checks": 786,
+   "issues": [
+    "reach/work",
+    "reach/shuttle",
+    "reach/actor/weaving idle",
+    "body/shuttle"
+   ],
+   "clashes": [
+    {
+     "actor": "shuttle",
+     "object": "stool",
+     "intrusion": 0.457143
+    }
+   ],
+   "unclassified": []
+  }
+ },
+ "HomeDyer": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 3,
+  "actors": 12,
+  "sweep": {
+   "ok": true,
+   "markers": 12,
+   "obstacles": 3,
+   "checks": 1114,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "HomeCompany": {
+  "clashes": [
+   {
+    "actor": "inventory",
+    "object": "spell inventory",
+    "intrusion": 0.067143
+   }
+  ],
+  "unknown": [
+   "vault door"
+  ],
+  "objects": 3,
+  "actors": 19,
+  "sweep": {
+   "ok": false,
+   "markers": 19,
+   "obstacles": 3,
+   "checks": 1676,
+   "issues": [
+    "body/inventory",
+    "body/route/inventory"
+   ],
+   "clashes": [
+    {
+     "actor": "inventory",
+     "object": "spell inventory",
+     "intrusion": 0.067143
+    }
+   ],
+   "unclassified": [
+    "vault door"
+   ]
+  }
+ },
+ "HomeHerbalist": {
+  "clashes": [],
+  "unknown": [
+   "alchemy laboratory station"
+  ],
+  "objects": 3,
+  "actors": 20,
+  "sweep": {
+   "ok": false,
+   "markers": 20,
+   "obstacles": 3,
+   "checks": 1937,
+   "issues": [],
+   "clashes": [],
+   "unclassified": [
+    "alchemy laboratory station"
+   ]
+  }
+ },
+ "BathInn": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 10,
+  "actors": 25,
+  "sweep": {
+   "ok": true,
+   "markers": 25,
+   "obstacles": 10,
+   "checks": 2129,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "SmithyShop": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 5,
+  "actors": 6,
+  "sweep": {
+   "ok": false,
+   "markers": 6,
+   "obstacles": 5,
+   "checks": 151,
+   "issues": [
+    "reach/use/Armour",
+    "reach/use/Sales"
+   ],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "Dibellaseum": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 4,
+  "actors": 31,
+  "sweep": {
+   "ok": true,
+   "markers": 31,
+   "obstacles": 4,
+   "checks": 3927,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "Retreat": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 1,
+  "actors": 7,
+  "sweep": {
+   "ok": true,
+   "markers": 7,
+   "obstacles": 1,
+   "checks": 124,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "Vesting": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 1,
+  "actors": 8,
+  "sweep": {
+   "ok": true,
+   "markers": 8,
+   "obstacles": 1,
+   "checks": 199,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ },
+ "WatchCellar": {
+  "clashes": [],
+  "unknown": [],
+  "objects": 1,
+  "actors": 17,
+  "sweep": {
+   "ok": true,
+   "markers": 17,
+   "obstacles": 1,
+   "checks": 2798,
+   "issues": [],
+   "clashes": [],
+   "unclassified": []
+  }
+ }
+}

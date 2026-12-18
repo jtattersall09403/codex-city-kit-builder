@@ -38,7 +38,11 @@ For a prepared kit, register mesh makers with `register(lib)` and return destina
 
 ## Reserve the action
 
-Build the counter where it ties into the wall. Leave a gap behind it for the keeper and mark where the till opens. Keep usable furniture, workstations, containers, shrines, loose goods, actors and controlled lights separate. Exclude planning proxies from exported meshes, collision and placed references.
+Build the counter where it ties into the building. Test the turn behind it at both ends and along the full stock reserve. In a shallow smithy the rail, till, cabinet and associated approach markers may need to move together. Keep usable equipment, containers, shrines, loose goods, actors and controlled lights separate. Exclude all planning proxies from exported meshes, collision and placed references.
+
+From a prepared workspace run python src/room_occupancy.py atlas/rooms --output Review/occupancy.json. Check both visual and collision geometry. Keep the baseline, then rerun with --states pointing to an authored JSON file. For a lockable gate measure both closed and open states, removing only that moving leaf from the open trial. For a seat preserve the object volume and move the interaction approach to its usable side. Give public and restricted routes separate origins and targets. For a narrow aisle compare two raster scales with a direct capsule sweep before changing the walls. Record the proxy dimensions and replace them with measured game objects at integration.
+
+Where a house needs an individual placement, use occupancyFit.places for the complete position and yaw of a reserved role and occupancyFit.checks for the actor approach. Retain extents, paired doors and structural parts. Test full support under every shifted footprint and access in each legal state. Rotate a second assembly and pair glazing again. An opaque transom painted like glass does not transmit daylight.
 
 Give each reservation a stable ID, intended class such as `FURN` or `CONT`, object envelope, facing, independent user position, approach, animation sweep and exit. A room’s `reserves` entries use `role`, `position` as [x, y, base Z, yaw] and `extent` as full width, depth and height in metres. Use radians for yaw. Keep base IDs unset until verified. Gideon allows 32 units of actor radius and 128 of height at 70 units per metre. Before hashing, run `roomset.seat` on actual floors and collision. Check centre and perimeter support, preserve hinges and move associated sockets and route endpoints together.
 

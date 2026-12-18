@@ -45,7 +45,19 @@ def cheek(f,splay=0):
     axes=np.array([[1.,-x0/BAY,0.],[0.,1.,0.],[0.,slope,1.]])
     with f.at(x0,0,0,axes=axes):
         B=f.box
+        # The coping rake is real. The wall web beneath is laid in level
+        # courses. Three courses rise per repeat and half the texture width
+        # fits a bay. Adjacent bays keep the same joint phase on both hands.
+        start=len(f.faces['oldstone'])
         B('oldstone',0,.9,-4.46,.483,1.807,9.812,.011)
+        web=f.faces['oldstone']
+        for k in range(start,len(web)):
+            p,chart,shift=web[k]
+            if np.ptp(chart[:,1])<1 or np.ptp(chart[:,2])<1:continue
+            side=1 if chart[:,0].mean()>0 else -1
+            chart[:,2]=(chart[:,2]+chart[:,1]*slope)/RISE
+            chart[:,1]*=2/BAY
+            web[k]=(p,chart,(0,.011))
         B('ashlar',0,.9,.39,.5,1.798,.471,.01)
         for i in range(3):
             B('basalt',0,.3+.6*i,.614,.531,.601,.059,.008)
@@ -59,6 +71,16 @@ def relieving(f):
     B=f.box
     f.arch('patina',0,-.062,1.538,1.296,.231,.227,13,1.056)
     f.arch('freestone',0,-.087,1.538,1.534,.068,.194,15,1.287,False)
+    # Recess a damp, horizontally coursed tympanum behind the ring.
+    # Follow its actual elliptical intrados. The side facing the street
+    # is 45 mm proud of the core, behind the springing and its shoulders.
+    web=[(-1.302,-.14),(1.302,-.14)]
+    web.extend((1.302*cos(t),1.538+1.062*sin(t)) for t in np.linspace(0,pi,14))
+    f.slab('splash',web,-.009,.082)
+    B('basalt',0,-.089,.158,2.622,.232,.583,.021)
+    B('worn',0,-.114,.487,2.668,.273,.122,.013)
+    B('patina',0,-.104,.573,2.634,.248,.071,.007)
+    f.hit(0,-.097,.226,2.625,.255,.789)
     for s in (-1,1):
         B('oldstone',1.432*s,-.037,.665,.341,.259,1.783,.014)
         B('patina',1.432*s,-.083,1.47,.437,.297,.193,.012)
@@ -67,6 +89,7 @@ def relieving(f):
         f.hit(1.432*s,-.07,.692,.352,.282,1.865)
 
 def beacon(f):
+    f.hit(0,0,.039,.756,.756,.438)
     B=f.box
     f.hit(0,0,.698,.672,.672,1.697)
     for m,w,h,z in [('basalt',.756,.318,-.011),('patina',.701,.119,.19),
@@ -77,13 +100,124 @@ def beacon(f):
     four_light(f)
 
 def threshold(f):
-    f.box('oldstone',0,0,-.316,5.459,1.17,.632,hit=True)
+    f.hit(0,0,-.316,5.459,1.17,.632)
+    f.box('oldstone',0,0,-.346,5.459,1.17,.572)
     for j in range(8):
         x=(j-3.5)*.682
         f.box('patina',x,0,-.038,.679,1.159,.074,.009)
         for s in (-1,1):f.box('freestone',x,.459*s,.001,.677,.077,.025,.004)
 
-def hinge(f,half,l,r):
+def landing_face(f,width,height):
+    """Battered shoulders directly under the lantern piers. Local -Y faces out."""
+    if width<1.19 or height<1.24:return
+    B=f.box
+    half=width/2
+    # Course ends turn the corner and thicken into the two jambs.
+    for sign in (-1,1):
+        x=sign*(half-.203)
+        toe=min(.614,height*.28)
+        B('damp',x,-.119,.5*toe-.138,.581,.534,toe+.276,.023)
+        B('worn',x,-.119,toe+.042,.567,.528,.122,.014)
+        f.hit(x,-.133,height*.49,.44,.335,height+.26)
+        if height>1.3:
+            f.loft('ashlar',[[(x+u*w,-d if v<0 else .087,z)
+                              for u,v in ((-1,-1),(1,-1),(1,1),(-1,1))]
+                             for z,w,d in ((toe+.087,.242,.321),(height-.333,.19,.168))])
+        B('patina',x,-.077,height-.331,.523,.399,.151,.014)
+        B('freestone',x,-.111,height-.203,.591,.473,.119,.014)
+    B('patina',0,-.061,height-.079,width+.174,.384,.189,.016)
+    B('basalt',0,-.072,height+.028,width+.087,.314,.069,.009)
+    B('damp',0,-.052,.072,width-.38,.232,.598,.016)
+    B('worn',0,-.082,.383,width-.374,.316,.126,.011)
+    # The small barred opening is a closed former weep chamber. Its blind
+    # back is keyed into the retaining core, with water staining on the sill.
+    if width<1.72 or height<2.34:return
+    r=min(1.033,half-.62)
+    rise=min(r*.94,height*.28)
+    spring=.456+.476*(height-.999)
+    span=r+.183
+    f.arch('patina',0,-.079,spring,r,.166,.224,11,rise)
+    for sign in (-1,1):
+        x=sign*(r+.086)
+        B('patina',x,-.078,(spring+.426)*.5,.175,.218,spring-.417,.009)
+        B('freestone',x,-.092,spring-.064,.246,.286,.115,.01)
+    B('damp',0,-.073,.513,2*span,.222,.142,.009)
+    B('basalt',0,-.098,.611,2*span+.032,.356,.104,.013)
+    # The arch seats against a darker jointed wall. A narrow square drain
+    # interrupts that backing, keeping the voussoirs above in full relief.
+    contour=[(-r,.585),(r,.585)]+[(r*cos(t),spring+rise*sin(t)) for t in np.linspace(0,pi,14)]
+    f.slab('splash',contour,-.006,.084)
+    mouth=min(.938,r*1.61)
+    B('basalt',0,-.067,.945,mouth,.093,.693,.013)
+    B('shadow',0,-.116,.917,mouth*.82,.026,.509)
+    B('wet',0,-.224,.664,mouth,.151,.021,.004)
+    for x in np.linspace(-.32,.32,5)*mouth:
+        B('iron',x,-.153,.945,.038,.048,.609,.004)
+    B('iron',0,-.164,1.011,mouth,.04,.043,.005)
+    B('worn',0,-.132,1.278,mouth+.215,.278,.127,.014)
+
+def gutter_x(y):
+    """Clear the splayed stone cheek and the outside pavement on both hands."""
+    return 3.343-.273*min(1.,max(0.,(y-.621)/.968))
+
+def runoff(f):
+    """Shallow cross drain and two silt traps at the bottom threshold."""
+    B=f.box
+    # The road meets the channel from the south at z=0. The damp invert
+    # lies 25 mm below the raised edging, entirely above the existing road.
+    f.hit(0,-1.35,-.046,6.791,.521,.142)
+    B('basalt',0,-1.349,-.044,6.808,.448,.098)
+    for i in range(10):
+        x=(i-4.5)*.676
+        for sign in (-1,1):
+            B('worn' if i%4 else 'damp',x,-1.35+sign*.187,-.024,.672,.127,.116,.009)
+        B('wet',x,-1.349,.007,.678,.259,.016)
+        B('iron',x-.322,-1.349,.023,.038,.284,.022,.003)
+        for j in range(6):
+            B('iron',x+(j-2.5)*.1,-1.349,.023,.032,.274,.027,.003)
+    for sign in (-1,1):
+        # A stone return covers the exposed corner of the stair apron.
+        B('patina',3.006*sign,-.546,-.086,.254,1.152,.215,.012,True)
+        B('damp',3.348*sign,-.513,-.075,.448,1.115,.17,.013)
+        B('iron',3.141*sign,-.536,.019,.036,1.237,.033,.004)
+        B('worn',3.724*sign,-.562,-.061,.304,1.116,.187,.014)
+        B('basalt',3.417*sign,-1.351,-.061,.391,.482,.167,.016)
+        # The silt box drops alongside the first treads into the lower yard.
+        # Broken bands of wash and damp stone bracket its wet centreline.
+        # Develop stone courses between surveyed break stations. The
+        # collision boxes follow the centreline in short horizontal slices.
+        stops=(-.007,.621,1.105,1.589,2.313,3.037,3.761)
+        for j,(start,end) in enumerate(zip(stops,stops[1:])):
+            y=(start+end)/2
+            d=end-start
+            z=-.017-.019*(y-.307)
+            x=sign*gutter_x(y)
+            shear=sign*(gutter_x(end)-gutter_x(start))/d
+            with f.at(x,y,z,axes=np.array(((1,shear,0),(0,1,0),(0,-.019,1)))):
+                B('damp' if j in (1,2,5) else 'worn',0,0,-.114,.733,d+.006,.204,.014)
+                B('wet',0,0,-.009,.336,d+.004,.027,.004)
+                for side in (-1,1):
+                    B('damp',.259*side,0,0,.204,d+.012,.029,.003)
+                    B('patina' if j%3 else 'worn',.259*side,0,-.064,.189,d-.003,.195,.013)
+            n=4 if shear else 1
+            for part in range(n):
+                sy=start+(part+.5)*d/n
+                f.hit(sign*gutter_x(sy),sy,z-.075-.019*(sy-y),.733+abs(shear)*d/n,d/n+.002,.182)
+        # Inset removable grate over the service pocket closest to the lamp.
+        for j in range(8):
+            B('iron',sign*3.343,.043+j*.078,.002-j*.0015,.393,.031,.036,.004)
+        B('basalt',gutter_x(3.806)*sign,3.806,-.129,.743,.18,.143,.012)
+        # Triangular haunch at the splayed return. Keep every joint away
+        # from the first tread's actual bearing surface.
+        for j in range(4):
+            near=j*.397;far=near+.394
+            outer=gutter_x(far)-.345
+            inner=2.882-j*.112
+            B('damp' if j==1 else 'worn',sign*(outer+inner)/2,(near+far)/2,
+              -.102-.017*j,outer-inner,.394,.221,.009)
+
+
+def hinge(f,half,l,r,height=3.9):
     # Developed width X follows each end tangent. V interpolates between
     # the two mitres. No superposed rectangular seats at the inside corner.
     c=cos(half);s=sin(half)
@@ -92,7 +226,7 @@ def hinge(f,half,l,r):
     def slab(m,u,w,v,t,z,h):
         ring=[xy(x,y) for x,y in [(u,v),(w,v),(w,t),(u,t)]]
         f.loft(m,[[(x,y,q) for x,y in ring] for q in [z-h,z]])
-    slab('oldstone',-2.479,2.479,0,1,-.062,4.548)
+    slab('oldstone',-2.479,2.479,0,1,-.062,height+.648)
     slab('basalt',-2.46,2.46,0,1,-.023,.128)
     for i in range(14):
         for j in range(10):
@@ -109,7 +243,9 @@ def hinge(f,half,l,r):
         q=np.array(xy(sign*CENTRE,1))
         d=np.linalg.norm(q-p);v=(q+p)*.5
         with f.at(*v,0,atan2(*(q-p)[::-1])-pi/2):
-            f.box('ashlar',0,0,-1.688,.509,d,4.677,.01,True)
+            f.box('ashlar',0,0,.159-height/2,.509,d,height+.988,.01,True)
+            with f.at(sign*.254,0,-height-.027,sign*pi/2):
+                landing_face(f,d,height)
             f.box('basalt',0,0,.643,.536,d,.071,.007)
             for k in range(4):
                 y=d*(k-1.5)/4
@@ -120,10 +256,10 @@ def register(lib):
     lib.update(ProcessionTread=lambda f:tread(f,0),ProcessionBond=lambda f:tread(f,1),
                ProcessionCheek=cheek,ProcessionLeft=lambda f:cheek(f,-1),
                ProcessionRight=lambda f:cheek(f,1),ProcessionLamp=beacon,
-               ProcessionArch=relieving,ProcessionSeat=threshold)
+               ProcessionArch=relieving,ProcessionSeat=threshold,ProcessionRunoff=runoff)
 
 variants={}
-def from_plan(A,axis):
+def from_plan(A,axis,ivy=True):
     """Foot, lower flight end, bend, upper flight start, head, in local XYZ."""
     axis=np.asarray(axis,float)
     if axis.shape!=(5,3) or not np.isfinite(axis).all():raise ValueError('Five 3D stations required')
@@ -134,9 +270,9 @@ def from_plan(A,axis):
     unit=segments/lengths[:,None]
     if min(unit[0]@unit[1],unit[2]@unit[3])<.9999 or unit[1]@unit[2]<.77:
         raise ValueError('Approaches must be tangent to their flights and turn under 39 degrees')
-    build(variants,A,[axis[0],*axis,axis[-1]])
+    build(variants,A,[axis[0],*axis,axis[-1]],ivy=ivy)
 
-def build(lib,A,points):
+def build(lib,A,points,*,ivy=True):
     register(lib)
     bearings=[]
     bottom=points[1][2]
@@ -167,12 +303,21 @@ def build(lib,A,points):
                 if j+1>count or (not tier and j*5*h<2.78):continue
                 at('ProcessionArch',sign*(CENTRE+.248),j*d*5,
                    (.033 if not tier else bottom-p[2]+.01),sign*pi/2)
+            if ivy and count>=3:
+                # Root against the exposed outside band just below its cap.
+                # Keep the walking face free and stop short of lamp bases.
+                for cut,width,drop in ((.32,.39,.86),(.79,.31,1.08)) if tier else ((.58,.43,1.16),):
+                    station=cut if sign==1 else 1-cut
+                    at('Ivy',sign*(CENTRE+.291),station*L,H*station+.536,sign*pi/2,
+                       width,.78,min(drop,(H*station+.25)/1.6))
+        if not tier:at('ProcessionRunoff',0,0,0)
         at('ProcessionSeat',0,L+.545 if tier else -.545,(H if tier else 0)+.022,0,.916 if tier else 1.061)
     a,b=bearings
     l,r=[np.linalg.norm(np.subtract(points[j],points[3])[:2]) for j in (2,4)]
     from hashlib import sha256
     turn=atan2(sin(a-b),cos(a-b))
-    key='ProcessionHinge'+sha256(np.round([turn,l,r],7).astype('<f8').tobytes()).hexdigest()[:10]
-    lib[key]=lambda f:hinge(f,turn/2,l,r)
+    height=points[3][2]-bottom
+    key='ProcessionHinge'+sha256(np.round([turn,l,r,height],7).astype('<f8').tobytes()).hexdigest()[:10]
+    lib[key]=lambda f:hinge(f,turn/2,l,r,height)
     x,y,z=points[3]
     A(key,x,y,z+.027,a-turn/2)

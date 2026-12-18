@@ -2,7 +2,36 @@
 import json,ast,sys
 from pathlib import Path
 from collections import Counter
-from heraldry import service,silent,boards
+from heraldry import service,silent,boards,mark_for
+def survey(layout,offers,hosts,*,marks=None):
+ """Separate sign poses, service instances and advertised hosts.
+ Keys in hosts may be individual sequence numbers for repeated services.
+ Pass only public-facing service categories to offers. Hidden keys and
+ explicitly quiet assignments retain their own offer records.
+ """
+ sites=[];used=set()
+ for i,(name,*pose) in enumerate(layout):
+  if name not in boards.values():continue
+  matches=[j for j,(k,*pos) in enumerate(layout) if k.startswith('Mark') and pos==pose]
+  if len(matches)!=1 or matches[0] in used:raise ValueError((name,pose,matches))
+  j=matches[0];used.add(j)
+  sites.append(dict(host=pose[4],board=name,emblem=layout[j][0],pose=pose))
+ if used!={j for j,r in enumerate(layout)if r[0].startswith('Mark')}:raise ValueError('unpaired emblem')
+ rows=[];seen=set();assigned=set()
+ for r in offers:
+  seq=r['seq'];k=r['give_kind_id']
+  if seq in seen:raise ValueError(('Duplicate service sequence',seq))
+  seen.add(seq)
+  host=hosts.get(seq,hosts.get(k))
+  asset=mark_for(k,marks)
+  if host is not None:
+   if not host or asset is None or sum(s['host']==host and s['emblem']==asset for s in sites)!=1:
+    raise ValueError(('Invalid service assignment',seq,k,host))
+   assigned.add(seq if seq in hosts else k)
+  rows.append(dict(seq=seq,service=k,option=asset,publicHost=host,policy='hidden' if asset is None else 'placed' if host else 'no separate advertisement'))
+ if set(hosts)!=assigned:raise ValueError(('Unused sign assignments',set(hosts)-assigned))
+ return sites,rows
+
 def audit(root):
  db=root/'newworld/story/data/db'
  def records(path):
@@ -25,21 +54,7 @@ def audit(root):
  by_kind=Counter(kinds[k] for k in canonical)
  assignments={'trader-general':'General store','trader-blacksmith':'Smithy','trader-innkeeper':'Bathhouse','trader-apothecary':'Herbalist'}
  layout=json.load(open('atlas/city.json'))['layout']
- sites=[]
- for name,*pose in layout:
-  if name not in boards.values():continue
-  faces=[k for k,*pos in layout if k.startswith('Mark') and pos==pose]
-  if len(faces)!=1:raise ValueError((name,pose,faces))
-  sites.append(dict(host=pose[4],board=name,emblem=faces[0],pose=pose))
- if sum(x[0].startswith('Mark') for x in layout)!=len(sites):raise ValueError('unpaired emblem')
- gideon=[]
- for r in allg:
-  k=r['give_kind_id']
-  if r['place_id']!='gideon' or k not in canonical:continue
-  host=assignments.get(k)
-  asset='Mark'+service[k] if k in service else None
-  if host and sum(s['host']==host and s['emblem']==asset for s in sites)!=1:raise ValueError(host)
-  gideon.append(dict(seq=r['seq'],service=k,option=asset,publicHost=host,policy='hidden' if k in silent else 'placed' if host else 'no separate advertisement'))
+ sites,gideon=survey(layout,[r for r in allg if r['place_id']=='gideon' and r['give_kind_id'] in canonical],assignments)
  print(dict(by_kind),len(vendors),'trade IDs,',len(set(skills.values())),'trainer disciplines,',len(gideon),'Gideon records,',len(sites),'fitted signs')
  return dict(canonical={k:kinds[k] for k in sorted(canonical)},vendors=sorted(vendors),aliases=sorted(other-canonical),trainer={k:'MarkLaurel' for k in skills},options={k:'Mark'+v for k,v in sorted(service.items())},suppressed=sorted(silent),gideon=gideon,fittings=sites)
 if __name__=='__main__':

@@ -35,6 +35,16 @@ From the repository root run `python tools/city.py plan --input examples/trades.
 
 Measure shared bearing at matching elevations, isolated ordinary footprints, unused frontage and longest empty interval. Exclude decorative contacts and shared paving. Inspect both street directions, each roof joint and the alley from inside.
 
+## Choose the occupied boundary
+
+* Around a street turn, use the turns in examples/saffron-hook.json and the corner tests in tests/test_street_turn.py. Derive the common floor, supporting web, roof mitre and room from the same intersection. Test each hand, obtuse and acute angles, and a solid and a walk-through ground storey. Aim enclosure rays above the ceiling and below the verge as well as at the party wall. Check upstairs boards even when the walls seal perfectly.
+* Along fortifications use curtain-band. Measure each rear bay to the actual inner wall, return it into the next bay around bends and close the tower ends. Match wardrooms to that same survey. Sweep the guard route on the parapet and reach it from a legitimate stair. A private loft should not silently open on a secure rampart. Document any departure from the study in the corresponding grid cell.
+* At a retaining edge use terrace-row. Place the origin at the left rear corner, with the street toward −Y. Set plots three or four 3.2 m bays wide and give knots in the whole row frame. Use the same knots, pitch, wall height, datum and plot keys for terrace_row.cells. End the actual upper rooms at the wall, with fitted cheek returns. Measure the whole band by polygon difference and sections. Assign the space beneath to public use only where both lateral approaches, the pavement, drainage and overhead clearances work.
+* For an inhabited market use market-row. Provide one upper opening per plot, a continuous weather bed below the gallery boards and an accessible covered street. Count stall, lamp and growth bays from zero across the run. Leave each shop entry clear. With two three-bay shops, reserve bays 1 and 4 for approaches. Use market-walk separately only for a frontage already fitted for a continuous gallery. Avoid duplicate balcony slabs.
+* Beside an open arena use the measured sectors in examples/arena-rooms.json and the drumrooms tests. Cut the back of each host on the actual curve, reconcile every passage centre and keep the ring outdoors. Check returns, service counters and stair intrusion from both room and yard. Sweep public and combatant routes separately. Keep sumps outside the route.
+
+Test the whole assembly by casting down through seams and along each end, including the approach around the last column. Extend the authored ground beyond each turn. A navigation raster can bridge a real slot. Test dense support and headroom against the packed render geometry and collision at both distances. Place a second camera beneath the exposed ends.
+
 ## Vary detached buildings by use
 
 Give a freestanding building a reason for its separation, a finished back, a working approach and an appropriate foundation. Vary proportions, entrance side, grouped openings, porch, service wing, roof direction, repair and exposure together. Follow a consistent household or workshop practice. Avoid alternating the same pair of silhouettes down a street.
@@ -48,7 +58,9 @@ Give a freestanding building a reason for its separation, a finished back, a wor
 
 ## Carry the street to every threshold
 
-Assign every designed surface a boundary, purpose, finish, grade, maintenance and outlet. Carry paving below stairs and up to footings. Give deliberate earth its own edge and wear. Weld adjoining road sections in world coordinates. Inspect exposed top surfaces, foundation support and collision independently across bends, chunk edges, gate mouths and bridge returns.
+Assign every designed surface a boundary, purpose, finish, grade, material and owner. Connect threshold, footway, gutter, carriageway and approach as an actual section. Include fixed ground dressing, an exit for rainwater and inspectable access around it. In terrace rows set datum to finished rear paving minus sill elevation, between −0.55 and −0.03 m. A street at −0.024 m and sill at +0.011 m needs −0.035 m. Check clearance below the elbow, the grate height and rail posts at both distances. Keep the room datum fixed.
+
+Carry changes of grade across the full section. Use lanes.install with explicit breaks through both shoulders and a joint bed at a bridge approach. Spring the barrel from seats on both piers and test the underside collision. Trace the drain from the grate out through the masonry with visual rays. Retain a continuous walking hull across the grate. Walk both directions, turn at the landing, and probe where the shoulder and road change pitch independently.
 
 Use `lanes.Apron(start,end,run,drop,landing,side=1)` for a falling crossing. The level lip spans at least 0.5 m with at most 1 mm height difference. Positive side falls left along the lip. Limit drop/run to 0.125. Stop the kerb at the crossing and continue drainage. Probe both shoulders and the centre in each direction.
 

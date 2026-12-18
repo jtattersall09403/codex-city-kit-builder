@@ -25,7 +25,15 @@ Get the scope hash with `python src/work.py --item L1-01`, substituting the actu
 
 Pass the resolved site root, plan item and explicit review to `work.record(root, row, review)`. Supply reviewer, result, scope and nonempty inputs and evidence dictionaries mapping relative files to SHA-256. Use an integer score from 0 through 99. At 90 or above include measured and visual evidence in at least two files, nonempty measurement, comparison, remaining and boolean majorOpen=false. Save the mutated plan. Run `python src/work.py --audit-archive` to verify the current and historical evidence files, then republish.
 
-Keep the earned mark, current judgement and final verification separate. Rebuilds must preserve receipts. For changed inputs compare the specific output again. If equivalent, use `work.replay(root, row, reviewer, comparison, [relative_path])` with actual comparison evidence and save the plan. If degraded, reopen any verified row and record a fresh assessment. Preserve reviewHistory. A replay cannot grant final approval. If a recorded file has gone missing, restore only an exact hash match and audit every dependent review. Never replace a lost original with a similar render.
+Keep the earned mark, current judgement and final verification separate. Preserve the first two across unrelated rebuilds. Given a changed input, compare the actual dependency with the most recent substantiated result, including earlier replays. Match packed faces, materials, normals, UVs, construction signatures, sockets, interaction bounds and hulls separately at both distances. If the relevant output is equivalent, use work.replay(root, row, reviewer, comparison, [relative_path]) with all supporting evidence and save the plan. If only collision changed, retain the visual evidence and rerun support and travel. A changed appearance or socket needs its own review. Reopen verified regressions explicitly and keep reviewHistory. A missing original requires an exact hash match.
+
+For a new source-only assembly use stock_trial.py with the trusted design function, a plan, a key and the actual host. In a prepared workshop run the following with the Huddle fixture and a fresh output directory.
+
+~~~sh
+python src/stock_trial.py reed_set:design plans/Huddle.json ReedVent --host Middle --maps materials --out WindowTrial --replace ReedSide --eye .2 -3.48 1.67 --aim 0 0 1.52 --lens 29
+~~~
+
+Compare isolated, assembled, removed and substituted views from the same pose. Examine first-hit depths, occlusion, reverse faces, missing sockets and shifted support in report.json and both images. Treat depths within one millimetre as ambiguous. A cheaper solid panel may keep its collision yet lose a window. Use --use to identify a repeated occurrence and --include for nearby hosts. Repeat on other scales and on the actual finished installation. Portable comparisons earn no automatic review credit.
 
 ## Register every view
 

@@ -1,0 +1,15 @@
+{
+ "name":"SaffronHook","datum":2.125,
+ "streets":[
+  {"id":"Market","axis":[[-18,-7],[19,-7]],"width":6.4,"runs":[
+   {"id":"MarketNorth","side":1,"depth":2,"offset":1.1,"plots":[
+    {"name":"Dyer","width":3,"levels":1,"style":["ochre"],"shop":{"service":"dyer","board":"round","lit":true}},
+    {"name":"Ledger","width":3,"levels":2,"style":["brick","plaster"]}]}]},
+  {"id":"Mill","axis":[[19,-7],[19,30]],"width":6.4,"runs":[
+   {"id":"MillWest","side":1,"depth":2,"offset":16.7,"plots":[
+    {"name":"Keeper","width":3,"levels":2,"style":["ashlar","ochre"]},
+    {"name":"Loom","width":3,"levels":1,"style":["brick"],"shop":{"service":"weaver","board":"bound","lit":true}}]}]}
+ ],
+ "turns":[{"id":"DyePass","from":"MarketNorth/Ledger","to":"MillWest/Keeper","owner":"MarketNorth/Ledger","face":"ochre","passage":true}],
+ "views":{"Crossroads":[[18,-6,3.76],[8,4,6.2],31],"Overhead":[[2,10,48],[2,10,1],-55]}
+}

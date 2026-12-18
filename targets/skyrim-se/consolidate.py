@@ -3,6 +3,11 @@
 python src/consolidate.py ../trial --anchor -242503.7 -450.6 --export
 python src/packcheck.py ../trial
 
+For repeated clean runs supply --repeat-stock KEY --step DX DY DZ --batch 2
+and any additional --also-anchor X Y offsets. Review the static for independent
+uses, lights and culling before replacing references. This mode preserves the
+unrelated kit and bypasses automatic weighting and span selection.
+
 Use the actual stage.py site anchor. A lower --limit favours smaller mesh payload.
 Rerun after changing the atlas, anchor or placement transforms. The input kit,
 interactive order and material files are untouched. No game archives required.
@@ -101,6 +106,74 @@ def assemble(rows,lib,origin,limit,span):
   if not taken:break
  return list(groups.values())
 
+def repeat_name(token):
+ # Numeric equality must produce the same name despite 1 vs 1.0 and signed zero.
+ canonical=[[key,*[float(v) if v else 0. for v in values]] for key,*values in token]
+ return 'Fixed'+hashlib.sha256(json.dumps(canonical).encode()).hexdigest()[:16]
+
+def repeated_stock(rows,lib,origin,repeat,step,batch=2,also=()):
+ """Opt-in repeated straight runs of one clean, fixed static.
+
+ step is a local XYZ displacement in metres between adjacent origins.
+ An incomplete tail or ambiguous run stays separate. Repeating across a
+ cell boundary, a socket, a movable base or a local soil frame is unsafe.
+ """
+ if repeat not in lib or repeat in KEEP or repeat.startswith(('Mark','Lane','Yard')):
+  raise ValueError('Choose an existing fixed static without reservations')
+ piece=lib[repeat]
+ require_local_frame(repeat,piece)
+ if piece['sockets'] or any(m in ('leafcards','glaze','quarry','amber') for d in ('0','1') for m,_,_ in piece[d]):
+  raise ValueError('Keep socket, masked and lamp assets independent')
+ if batch not in (2,3) or not piece['0'] or len(piece['hulls'])*batch>86:
+  raise ValueError('Expected two or three nonempty pieces within the collision budget')
+ if not any(ceil(n*batch/60000)<batch*ceil(n/60000) for m,p,n in piece['0']):
+  raise ValueError('No near shape reduction')
+ pitch=np.asarray(step,dtype=float)
+ if pitch.shape!=(3,) or not np.isfinite(pitch).all() or np.linalg.norm(pitch)<1.e-5:
+  raise ValueError('A nonzero local XYZ step in metres is required')
+ anchors=[origin,*also]
+ bins=defaultdict(list)
+ for i,row in enumerate(rows):
+  k,x,y,z,a,g,u,v,w=row
+  if k!=repeat or g.startswith('Watch'):continue
+  if not np.isfinite([x,y,z,a,u,v,w]).all() or min(u,v,w)<=0:raise ValueError('Invalid placement')
+  bins[g,a,u,v,w,tuple(cell(row,o) for o in anchors)].append(i)
+ choices=defaultdict(list)
+ for key,ids in bins.items():
+  direction=rotation(key[1])@pitch
+  xyz=np.array([rows[i][1:4] for i in ids])
+  links={};parents={}
+  for j,p in enumerate(xyz):
+   hit=np.flatnonzero(np.max(abs(xyz-p-direction),axis=1)<1.e-8)
+   if len(hit)>1 or (len(hit) and ids[hit[0]] in parents):
+    raise ValueError('Ambiguous run of '+repeat)
+   if len(hit):
+    links[ids[j]]=ids[hit[0]]
+    parents[ids[hit[0]]]=ids[j]
+  for i in ids:
+   if i in parents:continue
+   run=[]
+   while True:
+    run.append(i)
+    if i not in links:break
+    i=links[i]
+   for j in range(0,len(run)-batch+1,batch):
+    group=run[j:j+batch]
+    center=np.mean([rows[t][1:4] for t in group],axis=0)
+    if tuple(cell([repeat,*center],o) for o in anchors)!=key[-1]:
+     raise ValueError('The new centre crosses a registration boundary')
+    choices[signature(rows,group)].append(group)
+ groups={i:[i] for i in range(len(rows))}
+ for token,sets in choices.items():
+  if len(sets)<2:continue
+  name=repeat_name(token)
+  if name in lib:raise ValueError('Assembly name already used '+name)
+  for group in sets:
+   groups[group[0]]=group
+   for i in group[1:]:del groups[i]
+ if len(groups)==len(rows):raise ValueError('No complete repeated runs')
+ return list(groups.values())
+
 def costs(rows,lib):
  result=Counter()
  for k,*_ in rows:
@@ -113,9 +186,16 @@ def costs(rows,lib):
     result['triangles'+d]+=n//3;result['shapes'+d]+=ceil(n/60000)
  return result
 
-def run(out,origin,limit=800,span=10,*,painted_export=False):
+def run(out,origin,limit=800,span=10,*,painted_export=False,repeat=None,step=None,batch=2,also=()):
  src=json.loads(Path('atlas/city.json').read_text());lib=src['pieces'];rows=src['layout']
- groups=assemble(rows,lib,origin,limit,span)
+ if repeat is not None and not __debug__:
+  raise RuntimeError('Use Python without -O to check assemblies')
+ if repeat is None and (step is not None or also or batch!=2):
+  raise ValueError('Repeat options require --repeat-stock')
+ if repeat is not None and (painted_export or os.getenv('SOILING')=='1'):
+  raise ValueError(SOIL_MESSAGE)
+ groups=(assemble(rows,lib,origin,limit,span) if repeat is None else
+         repeated_stock(rows,lib,origin,repeat,step,batch,also))
  assert sorted(i for g in groups for i in g)==list(range(len(rows)))
  if painted_export:
   if any(len(g)>1 for g in groups):raise ValueError(SOIL_MESSAGE)
@@ -140,7 +220,7 @@ def run(out,origin,limit=800,span=10,*,painted_export=False):
   center=np.mean([rows[i][1:4] for i in group],axis=0)
   yaw=row[4]
   key=signature(rows,group)
-  k=variants.setdefault(key,'Fixed'+hashlib.sha256(json.dumps(key).encode()).hexdigest()[:16])
+  k=variants.setdefault(key,repeat_name(key) if repeat is not None else 'Fixed'+hashlib.sha256(json.dumps(key).encode()).hexdigest()[:16])
   record=[k,*center,yaw,row[5],1,1,1]
   assert all(cell(rows[i],origin)==cell(record,origin) and rows[i][5]==row[5] for i in group)
   new.append(record)
@@ -169,6 +249,14 @@ def run(out,origin,limit=800,span=10,*,painted_export=False):
      data[:,3:6]=normal/np.linalg.norm(normal,axis=1,keepdims=True)
      per[mat].append(data)
    for mat,parts in sorted(per.items()):write(k,d,mat,np.concatenate(parts))
+ # Narrow mode changes only the selected placements. Preserve all unrelated
+ # library exports, even when their authored stock has no current placements.
+ if repeat is not None:
+  for k,entry in lib.items():
+   if k==repeat or k in pieces:continue
+   pieces[k]={**entry,'0':[],'1':[]}
+   for d in range(2):
+    for m,p,n in entry[str(d)]:write(k,d,m,read[d][p//32:p//32+n])
  for f in streams:f.close()
  before,after=costs(rows,lib),costs(new,pieces)
  assert len(variants)==len(set(variants.values()))
@@ -180,6 +268,8 @@ def run(out,origin,limit=800,span=10,*,painted_export=False):
   if Path('survey',f).is_file():shutil.copyfile(Path('survey',f),out/'survey'/Path(f))
  report=dict(origin=list(origin),limit=limit,span=span,clusters=sum(len(g)>1 for g in groups),
              assemblies=len(variants),before=before,after=after,bytes=sum(Path(f.name).stat().st_size for f in streams))
+ if repeat is not None:
+  report.update(repeat=repeat,localStep=list(step),batch=batch,otherAnchors=list(also))
  (out/'Review/packing.json').write_text(json.dumps(report,indent=1))
  print(report,flush=True)
 
@@ -190,8 +280,13 @@ if __name__=='__main__':
  cli.add_argument('--limit',type=int,default=800,help='weighted extra stored triangles per saved near shape')
  cli.add_argument('--span',type=float,default=10,help='maximum per-axis origin span in metres')
  cli.add_argument('--export',action='store_true')
+ cli.add_argument('--repeat-stock',help='Restrict folding to this reviewed static. Use --step. Replaces weighted assembly.')
+ cli.add_argument('--step',type=float,nargs=3,help='Local displacement in metres between adjacent instances')
+ cli.add_argument('--batch',type=int,default=2,choices=(2,3))
+ cli.add_argument('--also-anchor',type=float,nargs=2,action='append',default=[],help='Additional registration XY in game units')
  args=cli.parse_args()
  run(args.output,args.anchor,args.limit,args.span,
+     repeat=args.repeat_stock,step=args.step,batch=args.batch,also=args.also_anchor,
      painted_export=args.export and os.environ.get('SOILING')=='1')
  if args.export:
   env={**os.environ,'MESH_OUT':'Data/meshes/Argonia/Gideon'}

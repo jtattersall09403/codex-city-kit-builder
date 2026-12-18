@@ -1,0 +1,42 @@
+{
+ "pose": [
+  4,
+  -1,
+  2.6,
+  -31
+ ],
+ "water": [
+  -3.1,
+  -1.8,
+  -6.71
+ ],
+ "houses": [
+  {
+   "id": "A",
+   "type": "lodge",
+   "x": -12,
+   "pitch": 0.86,
+   "trim": "lozenge",
+   "reach": 4.7,
+   "offset": 2
+  },
+  {
+   "id": "B",
+   "type": "lodge",
+   "x": 0,
+   "pitch": 1.177,
+   "trim": "straw",
+   "reach": 9.083,
+   "hearth": true
+  },
+  {
+   "id": "C",
+   "type": "lodge",
+   "x": 13.1,
+   "pitch": 1.0,
+   "trim": "madder",
+   "reach": 6.11,
+   "offset": 8
+  }
+ ]
+}

@@ -3,10 +3,13 @@ from metalstock import cast, pin
 from fabric import *
 from landmarks import fronton
 
+def register(lib):
+ lib.update(WritFrame=lambda f:writs(f,seal=council),SessionBell=bell)
+
 def install(lib,put):
  lib['Pronaos']=fronton
  put('Pronaos',21,-7.12,11.3,0,'Courthouse')
- lib.update(WritFrame=lambda f:writs(f,seal=council),SessionBell=bell)
+ register(lib)
  put('WritFrame',17.395,-4.8,12.696,0,'Courthouse')
  put('SessionBell',19.105,-4.8,12.696,0,'Courthouse')
 

@@ -78,6 +78,17 @@ class PackedWaterline(unittest.TestCase):
         self.assertEqual(row['floodedM2'],0.)
         self.assertGreater(row['hiddenM2'],2.)
 
+    def test_raft_platform_reserve_excludes_floating_logs(self):
+        water = waterline.Surface(panel(0, 4, 3)[:, :3].reshape(-1, 3, 3))
+        plane = ['Water',0,0,0,0,'River',1,1,1]
+        hull = ['TailRaft',0,0,0,.56,'Raft',1,1,1]
+        for z, expected in ((.135, []), (.09, ['less than 100 mm dry reserve'])):
+            # Log ends continue beyond the raised deck and may stay wet.
+            tri = np.vstack([panel(-.08,2,.77), panel(z,1.36,.73)])
+            result = waterline.inspect(hull,tri[:, :3].reshape(-1,3,3),water,plane,.012,0.)
+            self.assertEqual(result['failures'],expected)
+            self.assertAlmostEqual(result['clearanceM'],z,places=5)
+
     def test_water_mismatch_and_no_reserve(self):
         self.write()
         self.assertEqual(self.run_check(game=.18),1)

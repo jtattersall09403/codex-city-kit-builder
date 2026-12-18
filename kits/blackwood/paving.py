@@ -4,9 +4,11 @@ from fabric import *
 def causeway(f):
  # 4 m run, tread width 5.6 m. Deck has slight camber and two dropped drainage gutters.
  B=f.box
- B('splash',0,0,-.517,6.37,4, .838,hit=True)
- B('basalt',0,0,-.079,5.66,4,.068)
- if f.lod:B('damp',0,0,-.045,5.58,4,.09)
+ # Collide at tread height, not at the top of the buried deck core.
+ f.hit(0,0,-.468,6.37,4,.936)
+ B('splash',0,0,-.548,6.37,4,.776)
+ B('basalt',0,0,-.107,4.87,4,.136)
+ if f.lod:B('damp',0,0,-.045,4.86,4,.09)
  else:
   for j in range(10):
    y=-1.8+j*.4
@@ -16,13 +18,23 @@ def causeway(f):
     z=.019-.029*(abs(x)/2.45)**2-.019*math.exp(-((abs(x)-.943)/.314)**2)+f.r.uniform(-.008,.008)
     B(f.r.choice(['patina','basalt','basalt','basalt','basalt','basalt']),x,y,z-.079,b-a-.007,.394,.158,.012)
  for s in [-1,1]:
+  # Rain escapes under the coping, between the returns of the fascia.
+  # Leave the same open throat under the distant grating.
+  for a,b in [(-2.,-1.023),(-.577,2.)]:
+   B('oldstone',s*3.096,(a+b)/2,-.568,.43,b-a,1.11)
+   B('basalt',s*2.677,(a+b)/2,-.115,.495,b-a,.158)
+  B('oldstone',s*3.096,-.8,-.648,.43,.461,.95)
+  B('basalt',s*3.055,-.8,-.185,.692,.495,.064,.008)
   for j in range(5):
    y=(j-2)*.8
-   B('patina',s*2.99,y,.024,.39,.796,.378,.021,True)
-   B('basalt',s*2.607,y,-.077,.336,.797,.076,.011)
-   if not f.lod and j==1:
-    for i in range(9):B('iron',s*2.607,y+(i-4)*.089,-.022,.372,.037,.05,.008)
-  B('oldstone',s*3.096,0,-.568,.43,4,1.11)
+   B('patina',s*2.99,y,.057 if j==1 else .024,.39,.796,.312 if j==1 else .378,.021,True)
+   if j==1:
+    # Continuous iron seat down both sides. Each bar bears on both.
+    for x in (2.454,2.761):B('iron',s*x,y,-.045,.056,.802,.077,.006)
+    for i in range(-4,5,2 if f.lod else 1):
+     B('iron',s*2.607,y+i*.089,-.006,.35,.037,.045,.008)
+   else:
+    B('basalt',s*2.607,y,-.074+.004*abs(j-1),.336,.797,.086,.011)
  f.socket('path',0,-2,0);f.socket('path',0,2,0,pi)
 def gauge(f):
  for i in range(8):
@@ -35,18 +47,47 @@ def viaduct(f):
   x=side*2.87
   with f.at(x,0,-2.85,pi/2):
    f.arch('patina',0,0,0,2.529,.389,.858,19,1.61)
-   for i in range(16):
-    p=i*pi/16;q=(i+1)*pi/16
-    f.slab('splash',[(2.62*cos(p),1.61*sin(p)),(2.62*cos(p),2.28),(2.62*cos(q),2.28),(2.62*cos(q),1.61*sin(q))],0,.643)
   f.box('oldstone',x,0,-.386,.484,6.4,.64,.018)
-  f.box('freestone',x,0,.025,.486,6.4,.197,.019,True)
-  for y in (-2.94,0):
-   f.box('patina',x,y,.387,.495,.49,.764,.012,True)
-   f.box('freestone',x,y,.811,.55,.551,.096,.01)
+  # Let the crossfall discharge under the sill, away from the pier.
+  # One continuous proxy carries the player over these small outlets.
+  f.hit(x,0,.025,.486,6.4,.197)
+  for a,b in ((-3.2,-1.736),(-1.464,1.464),(1.736,3.2)):
+   f.box('freestone',x,(a+b)/2,.025,.486,b-a,.197,.014)
+  for y in (-1.6,1.6):
+   f.box('freestone',x,y,.087,.486,.269,.073,.008)
+   f.box('patina',side*2.985,y,-.049,.673,.338,.043,.007)
+  # Opposed half-posts close the shared parapet line at each joint.
+  for s in (-1,0,1):
+   f.box('patina',x,s*3.076,.387,.495,.246 if s else .49,.764,.012,True)
+   f.box('freestone',x,s*3.062,.811,.55,.274 if s else .551,.096,.01)
   f.box('oldstone',x,0,.311,.349,6.4,.54,.013,True)
   f.box('patina',x,0,.622,.419,6.397,.159,.016)
- f.box('splash',0,-3.2,-3.872,6.329,1.344,6.88,.027,True)
- f.box('oldstone',0,0,-.42,5.795,6.4,.681,.012,True)
+ # Each span owns both half-piers. The last arch also needs bearing
+ # under the entire width of the springers, outside the road abutment.
+ for s in (-1,1):
+  f.box('splash',0,s*2.864,-3.872,6.329,.672,6.88,.016,True)
+  f.box('patina',0,s*2.82,-2.944,6.695,.756,.223,.016)
+ # Bond the two facing arches with a continuous barrel under the deck.
+ # A recessed course above the outer ring ties the spandrel to the fascia.
+ with f.at(0,0,-2.85,pi/2):
+  n=15 if f.lod else 19
+  for i in range(n):
+   p=i*pi/n;q=(i+1)*pi/n
+   f.slab('splash',[(2.529*cos(p),1.61*sin(p)),(2.529*cos(p),2.29),
+                    (2.529*cos(q),2.29),(2.529*cos(q),1.61*sin(q))],0,6.276)
+ f.box('oldstone',0,0,-.396,5.795,6.4,.729,.012)
+ # Overlay the deck hit with short tangent bands on the soffit. Keep
+ # their upper corners below the footway at the steep returns.
+ f.hit(0,0,-.381,5.795,6.4,.758)
+ for s in (-1,1):
+  for i in range(6):
+   a=i*pi/12;b=a+pi/12
+   y0,y1=2.529*sin(a),2.529*sin(b)
+   z0,z1=1.61*cos(a)-2.85,1.61*cos(b)-2.85
+   dy=y1-y0;dz=z1-z0;L=hypot(dy,dz)
+   R=np.array([[s,0.,0.],[0.,s*dy/L,-s*dz/L],[0.,dz/L,dy/L]])
+   with f.at(0,s*(y0+y1)*.5,(z0+z1)*.5,axes=R):
+    f.hit(0,0,.327,6.275,L+.012,.648)
  for i in range(8):
   for j in range(11):
-   f.box('basalt' if i%5 else ('damp' if f.lod else settled_flags.single('damp')),(j-5)*.486,(i-3.5)*.8,-.063,.478,.795,.123,.009)
+   f.box('basalt' if i%5 else ('damp' if f.lod else settled_flags.single('damp')),(j-5)*.486,(i-3.5)*.8,-.045-.007*abs(j-5),.478,.795,.123,.009)

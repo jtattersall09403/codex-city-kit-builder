@@ -99,7 +99,7 @@ def saddle(f,r,levels,openway):
     right=(j+1)*span/cuts+(.018 if j+1<cuts else 0.)
     _roll(f,0,left,right,0,.131,'fired',starter=j==0,crest=True,terminal=j==cuts-1)
  for t in [0,1]:f.socket('ridge',*mix(L,R,t))
-def wing(A,ends,levels=2,passage=False,upper='plaster',registry=None,*,face=None,shades=None,folds=(),ivy=()):
+def wing(A,ends,levels=2,passage=False,upper='plaster',registry=None,*,face=None,shades=None,folds=(),ivy=(),turn=None):
  r=np.array(ends,float)
  if r.shape!=(4,2) or not np.isfinite(r).all() or levels not in (1,2,3):raise ValueError('four section points and storey count')
  p,q,a,b=r
@@ -107,13 +107,20 @@ def wing(A,ends,levels=2,passage=False,upper='plaster',registry=None,*,face=None
  for u,w in zip(v,np.roll(v,-1,axis=0)):
   if u[0]*w[1]-u[1]*w[0]<.36:raise ValueError('nonconvex return or insufficient bearing')
  if min(map(length,v))<1.64:raise ValueError('narrow end')
- key='Saddle'+hashlib.sha256(r.round(6).tobytes()+bytes([levels,int(passage)])).hexdigest()[:12]
- (variants if registry is None else registry)[key]=lambda f:saddle(f,r,levels,passage)
+ stamp=r.round(6).tobytes()+bytes([levels,int(passage)])
+ if turn:stamp+=json.dumps(turn,sort_keys=True).encode()
+ key='Saddle'+hashlib.sha256(stamp).hexdigest()[:12]
+ def build(f):
+  saddle(f,r,levels,passage)
+  if turn:
+   from street_turn import support
+   support(f,np.asarray(turn['apron']),-.461,-.253)
+ (variants if registry is None else registry)[key]=build
  A(key)
  from joinery import select
  for side,(o,e) in enumerate([(p,a),(b,q)]):
   L=length(e-o);angle=atan2(*(e-o)[::-1])
-  bays=max(1,round(L/3.2));spacing=L/bays
+  bays=turn['counts'][side] if turn else max(1,round(L/3.2));spacing=L/bays
   if not side:
    # Explicit schedules use zero-based bays along the public frontage.
    # Keep corner lamps clear of projecting canvas and all passage arches open.

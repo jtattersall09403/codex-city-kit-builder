@@ -1,0 +1,812 @@
+{
+ "before": {
+  "travel": {
+   "collision": {
+    "issues": [],
+    "direct": {
+     "arrival": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       114.2,
+       60.51,
+       13.2
+      ],
+      "missing": 0,
+      "floorError": 0.0145
+     },
+     "Giovesse hut 1": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       111.933,
+       63.603,
+       13.56
+      ],
+      "missing": 0,
+      "floorError": 0.0025
+     },
+     "Giovesse hut 2": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       116.985,
+       64.42,
+       13.56
+      ],
+      "missing": 0,
+      "floorError": 0.0025
+     },
+     "Giovesse hut 3": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       117.854,
+       61.308,
+       13.56
+      ],
+      "missing": 0,
+      "floorError": 0.0025
+     },
+     "route/Giovesse hut 1": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 49,
+      "worst": [
+       112.0,
+       63.1429,
+       13.3857
+      ],
+      "missing": 0,
+      "floorError": -0.1712
+     },
+     "route/Giovesse hut 2": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 59,
+      "worst": [
+       116.9143,
+       63.9429,
+       13.3857
+      ],
+      "missing": 0,
+      "floorError": -0.1712
+     },
+     "route/Giovesse hut 3": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 41,
+      "worst": [
+       117.7714,
+       61.3143,
+       13.4857
+      ],
+      "missing": 0,
+      "floorError": -0.1032
+     },
+     "line/Giovesse hut 1": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 11,
+      "worst": [
+       111.933,
+       63.5185,
+       13.515
+      ],
+      "missing": 0,
+      "floorError": -0.1325
+     },
+     "line/Giovesse hut 2": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 11,
+      "worst": [
+       116.985,
+       64.3355,
+       13.515
+      ],
+      "missing": 0,
+      "floorError": -0.1325
+     },
+     "line/Giovesse hut 3": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 11,
+      "worst": [
+       117.7695,
+       61.308,
+       13.515
+      ],
+      "missing": 0,
+      "floorError": -0.1325
+     }
+    },
+    "targets": {
+     "arrival": [
+      114.2,
+      60.51,
+      13.2
+     ],
+     "Giovesse hut 1": [
+      111.93299999999999,
+      63.603,
+      13.559999999999999
+     ],
+     "Giovesse hut 2": [
+      116.985,
+      64.42,
+      13.559999999999999
+     ],
+     "Giovesse hut 3": [
+      117.854,
+      61.30799999999999,
+      13.559999999999999
+     ]
+    },
+    "lines": {
+     "Giovesse hut 1": [
+      [
+       111.93299999999999,
+       62.672000000000004,
+       13.2
+      ],
+      [
+       111.93299999999999,
+       62.984,
+       13.2
+      ],
+      [
+       111.93299999999999,
+       63.265,
+       13.379999999999999
+      ],
+      [
+       111.93299999999999,
+       63.603,
+       13.559999999999999
+      ]
+     ],
+     "Giovesse hut 2": [
+      [
+       116.985,
+       63.489,
+       13.2
+      ],
+      [
+       116.985,
+       63.800999999999995,
+       13.2
+      ],
+      [
+       116.985,
+       64.082,
+       13.379999999999999
+      ],
+      [
+       116.985,
+       64.42,
+       13.559999999999999
+      ]
+     ],
+     "Giovesse hut 3": [
+      [
+       116.92299999999999,
+       61.30799999999999,
+       13.2
+      ],
+      [
+       117.235,
+       61.30799999999999,
+       13.2
+      ],
+      [
+       117.51599999999999,
+       61.30799999999999,
+       13.379999999999999
+      ],
+      [
+       117.854,
+       61.30799999999999,
+       13.559999999999999
+      ]
+     ]
+    },
+    "tris": 1026
+   }
+  },
+  "pieces": {
+   "LeanReed478baa1ae1": {
+    "boxes": 23,
+    "sockets": [
+     [
+      "load",
+      0.0,
+      -4.219,
+      0.54,
+      0.0
+     ],
+     [
+      "bearing",
+      0.0,
+      0.321,
+      5.593,
+      0.0
+     ]
+    ],
+    "render": "54f6c3a25b62b5c92549c601d3e29d1db20900e001b98863cdc6018b25c1d5a7"
+   },
+   "LeanReed68edff441f": {
+    "boxes": 22,
+    "sockets": [
+     [
+      "load",
+      0.0,
+      -3.453,
+      0.54,
+      0.0
+     ],
+     [
+      "bearing",
+      0.0,
+      0.321,
+      5.276,
+      0.0
+     ]
+    ],
+    "render": "efd88242079e11f88118d892b0f734c75903765cfc1e885abda7f22c37eceb83"
+   },
+   "LeanReedb880dbc33d": {
+    "boxes": 28,
+    "sockets": [
+     [
+      "load",
+      0.0,
+      -3.3689999999999998,
+      0.54,
+      0.0
+     ],
+     [
+      "bearing",
+      0.0,
+      0.321,
+      5.241,
+      0.0
+     ]
+    ],
+    "render": "a53a68d2ff70618de3bbe41958240005268405c1faebdcd4b8d1c89b5e2f3ade"
+   }
+  }
+ },
+ "after": {
+  "travel": {
+   "collision": {
+    "issues": [],
+    "direct": {
+     "arrival": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       114.2,
+       60.51,
+       13.2
+      ],
+      "missing": 0,
+      "floorError": 0.0145
+     },
+     "Giovesse hut 1": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       111.933,
+       63.603,
+       13.56
+      ],
+      "missing": 0,
+      "floorError": 0.0025
+     },
+     "Giovesse hut 2": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       116.985,
+       64.42,
+       13.56
+      ],
+      "missing": 0,
+      "floorError": 0.0025
+     },
+     "Giovesse hut 3": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       117.854,
+       61.308,
+       13.56
+      ],
+      "missing": 0,
+      "floorError": 0.0025
+     },
+     "route/Giovesse hut 1": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 49,
+      "worst": [
+       112.0,
+       63.1429,
+       13.3857
+      ],
+      "missing": 0,
+      "floorError": -0.1712
+     },
+     "route/Giovesse hut 2": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 59,
+      "worst": [
+       116.9143,
+       63.9429,
+       13.3857
+      ],
+      "missing": 0,
+      "floorError": -0.1712
+     },
+     "route/Giovesse hut 3": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 42,
+      "worst": [
+       117.3714,
+       61.3143,
+       13.3857
+      ],
+      "missing": 0,
+      "floorError": -0.1712
+     },
+     "line/Giovesse hut 1": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 11,
+      "worst": [
+       111.933,
+       63.5185,
+       13.515
+      ],
+      "missing": 0,
+      "floorError": -0.1325
+     },
+     "line/Giovesse hut 2": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 11,
+      "worst": [
+       116.985,
+       64.3355,
+       13.515
+      ],
+      "missing": 0,
+      "floorError": -0.1325
+     },
+     "line/Giovesse hut 3": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 11,
+      "worst": [
+       117.7695,
+       61.308,
+       13.515
+      ],
+      "missing": 0,
+      "floorError": -0.1325
+     }
+    },
+    "targets": {
+     "arrival": [
+      114.2,
+      60.51,
+      13.2
+     ],
+     "Giovesse hut 1": [
+      111.93299999999999,
+      63.603,
+      13.559999999999999
+     ],
+     "Giovesse hut 2": [
+      116.985,
+      64.42,
+      13.559999999999999
+     ],
+     "Giovesse hut 3": [
+      117.854,
+      61.30799999999999,
+      13.559999999999999
+     ]
+    },
+    "lines": {
+     "Giovesse hut 1": [
+      [
+       111.93299999999999,
+       62.672000000000004,
+       13.2
+      ],
+      [
+       111.93299999999999,
+       62.984,
+       13.2
+      ],
+      [
+       111.93299999999999,
+       63.265,
+       13.379999999999999
+      ],
+      [
+       111.93299999999999,
+       63.603,
+       13.559999999999999
+      ]
+     ],
+     "Giovesse hut 2": [
+      [
+       116.985,
+       63.489,
+       13.2
+      ],
+      [
+       116.985,
+       63.800999999999995,
+       13.2
+      ],
+      [
+       116.985,
+       64.082,
+       13.379999999999999
+      ],
+      [
+       116.985,
+       64.42,
+       13.559999999999999
+      ]
+     ],
+     "Giovesse hut 3": [
+      [
+       116.92299999999999,
+       61.30799999999999,
+       13.2
+      ],
+      [
+       117.235,
+       61.30799999999999,
+       13.2
+      ],
+      [
+       117.51599999999999,
+       61.30799999999999,
+       13.379999999999999
+      ],
+      [
+       117.854,
+       61.30799999999999,
+       13.559999999999999
+      ]
+     ]
+    },
+    "tris": 918
+   },
+   "render": {
+    "issues": [],
+    "direct": {
+     "arrival": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       114.2,
+       60.51,
+       13.2
+      ],
+      "missing": 0,
+      "floorError": 0.0224
+     },
+     "Giovesse hut 1": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       111.933,
+       63.603,
+       13.56
+      ],
+      "missing": 0,
+      "floorError": -0.0026
+     },
+     "Giovesse hut 2": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       116.985,
+       64.42,
+       13.56
+      ],
+      "missing": 0,
+      "floorError": 0.0007
+     },
+     "Giovesse hut 3": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 2,
+      "worst": [
+       117.854,
+       61.308,
+       13.56
+      ],
+      "missing": 0,
+      "floorError": -0.0023
+     },
+     "route/Giovesse hut 1": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 50,
+      "worst": [
+       113.3657,
+       62.7429,
+       13.3829
+      ],
+      "missing": 0,
+      "floorError": -0.1002
+     },
+     "route/Giovesse hut 2": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 61,
+      "worst": [
+       114.7714,
+       62.6571,
+       13.3857
+      ],
+      "missing": 0,
+      "floorError": -0.1204
+     },
+     "route/Giovesse hut 3": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 43,
+      "worst": [
+       117.3714,
+       60.8571,
+       13.3857
+      ],
+      "missing": 0,
+      "floorError": -0.1075
+     },
+     "line/Giovesse hut 1": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 11,
+      "worst": [
+       111.933,
+       62.776,
+       13.2
+      ],
+      "missing": 0,
+      "floorError": 0.141
+     },
+     "line/Giovesse hut 2": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 11,
+      "worst": [
+       116.985,
+       64.3355,
+       13.515
+      ],
+      "missing": 0,
+      "floorError": -0.1334
+     },
+     "line/Giovesse hut 3": {
+      "clear": true,
+      "supported": true,
+      "contacts": [],
+      "stations": 11,
+      "worst": [
+       117.685,
+       61.308,
+       13.47
+      ],
+      "missing": 0,
+      "floorError": -0.0895
+     }
+    },
+    "targets": {
+     "arrival": [
+      114.2,
+      60.51,
+      13.2
+     ],
+     "Giovesse hut 1": [
+      111.93299999999999,
+      63.603,
+      13.559999999999999
+     ],
+     "Giovesse hut 2": [
+      116.985,
+      64.42,
+      13.559999999999999
+     ],
+     "Giovesse hut 3": [
+      117.854,
+      61.30799999999999,
+      13.559999999999999
+     ]
+    },
+    "lines": {
+     "Giovesse hut 1": [
+      [
+       111.93299999999999,
+       62.672000000000004,
+       13.2
+      ],
+      [
+       111.93299999999999,
+       62.984,
+       13.2
+      ],
+      [
+       111.93299999999999,
+       63.265,
+       13.379999999999999
+      ],
+      [
+       111.93299999999999,
+       63.603,
+       13.559999999999999
+      ]
+     ],
+     "Giovesse hut 2": [
+      [
+       116.985,
+       63.489,
+       13.2
+      ],
+      [
+       116.985,
+       63.800999999999995,
+       13.2
+      ],
+      [
+       116.985,
+       64.082,
+       13.379999999999999
+      ],
+      [
+       116.985,
+       64.42,
+       13.559999999999999
+      ]
+     ],
+     "Giovesse hut 3": [
+      [
+       116.92299999999999,
+       61.30799999999999,
+       13.2
+      ],
+      [
+       117.235,
+       61.30799999999999,
+       13.2
+      ],
+      [
+       117.51599999999999,
+       61.30799999999999,
+       13.379999999999999
+      ],
+      [
+       117.854,
+       61.30799999999999,
+       13.559999999999999
+      ]
+     ]
+    },
+    "tris": 466146
+   }
+  },
+  "pieces": {
+   "LeanReed478baa1ae1": {
+    "boxes": 20,
+    "sockets": [
+     [
+      "load",
+      0.0,
+      -4.219,
+      0.54,
+      0.0
+     ],
+     [
+      "bearing",
+      0.0,
+      0.321,
+      5.593,
+      0.0
+     ]
+    ],
+    "render": "54f6c3a25b62b5c92549c601d3e29d1db20900e001b98863cdc6018b25c1d5a7"
+   },
+   "LeanReed68edff441f": {
+    "boxes": 19,
+    "sockets": [
+     [
+      "load",
+      0.0,
+      -3.453,
+      0.54,
+      0.0
+     ],
+     [
+      "bearing",
+      0.0,
+      0.321,
+      5.276,
+      0.0
+     ]
+    ],
+    "render": "efd88242079e11f88118d892b0f734c75903765cfc1e885abda7f22c37eceb83"
+   },
+   "LeanReedb880dbc33d": {
+    "boxes": 25,
+    "sockets": [
+     [
+      "load",
+      0.0,
+      -3.3689999999999998,
+      0.54,
+      0.0
+     ],
+     [
+      "bearing",
+      0.0,
+      0.321,
+      5.241,
+      0.0
+     ]
+    ],
+    "render": "a53a68d2ff70618de3bbe41958240005268405c1faebdcd4b8d1c89b5e2f3ade"
+   }
+  }
+ }
+}

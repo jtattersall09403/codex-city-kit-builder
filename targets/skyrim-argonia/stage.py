@@ -28,7 +28,7 @@ def logical_mesh(ref,clean):
   raise ValueError('Mesh does not match the current atlas for '+base)
  return base
 
-def draft(city,refs,clean,section_origin,cell_units,read_bounds):
+def draft(city,refs,clean,section_origin,cell_units,read_bounds,*,namespace='gideon'):
  import reservations
  interactive=[];slots={}
  bases={};records={};seen=set()
@@ -36,6 +36,9 @@ def draft(city,refs,clean,section_origin,cell_units,read_bounds):
  rows=(r for r in city['layout'] if r[0] not in reservations.NO_MESH)
  for ref,legacy,source in zip(refs,clean,rows,strict=True):
   identity_mesh=logical_mesh(ref,legacy)
+  role=reservations.DOORS.get(source[0])
+  if ref.get('slot')!=role or ref['type']!=('DOOR' if role else 'STAT') or ref['section']!=source[5]:
+   raise ValueError('Gameplay role differs from source placement '+source[0])
   if identity_mesh!=ref['mesh']:
    require_local_frame(source[0],city['pieces'][source[0]])
   key=ref['mesh'];model='Argonia\\Gideon\\'+key+'.nif'
@@ -49,13 +52,13 @@ def draft(city,refs,clean,section_origin,cell_units,read_bounds):
   cell=[math.floor(x/cell_units) for x in p[:2]];a=ref['yaw'];rot=[0,0,a]
   # Use canonical serialisation even when another writer expanded 1 to 1.0.
   payload=[identity_mesh,p,legacy['yaw'],legacy['scale']]
-  identity='gideon/'+hashlib.sha256(json.dumps(payload).encode()).hexdigest()[:16]
+  identity=reservations.identity(json.dumps(payload),namespace)
   if ref.get('slot'):
    if ref['type']!='DOOR':raise ValueError('Unexpected slot on '+key)
    stub=ref['section']+'/'+ref['slot']
    slots[stub]=slots.get(stub,0)+1
    slot=stub+'.'+str(slots[stub])
-   identity='gideon/'+hashlib.sha256(slot.encode()).hexdigest()[:16]
+   identity=reservations.identity(slot,namespace)
    interactive.append(dict(slot=slot,id=identity,sig=ref['type'],base=key,pos=p,cell=cell,project_ref_id=None,space_id=None))
   if identity in seen:raise ValueError('duplicate '+str(ref))
   seen.add(identity)

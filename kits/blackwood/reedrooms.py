@@ -9,7 +9,9 @@ from fabric import site_plan
 from estuary import plank
 from reedcourt import timber
 
-PLAN=site_plan('reedrooms.json')['rooms']
+def _site_rooms():
+ # Generic panels, roundhouses and hearths work before a site survey exists.
+ return site_plan('reedrooms.json')['rooms']
 APOTHEM=3.209
 VENTS=(2,4,7,10)
 PITCH=pi/6
@@ -341,6 +343,7 @@ def hearth(f,kind,w,d,z,h):
     stick(f,(0,-.77,2.158),(0,-2.386,4.271),.038,'iron')
  base=1.668 if wall else 2.169
  top=base+1.071;high=(2.852+h['span'][2]-.13-(h['span'][1]*.5-1.127)*h['span'][2]/h['span'][1]) if wall else 5.945
+ high=h.get('flueZ',high)
  n=12 if not f.lod else 8
  def ring(z,r):
   return [(r*cos(a),.132*wall+.863*r*sin(a),z) for a in np.arange(n)*tau/n]
@@ -513,7 +516,7 @@ def lights(h):
  return lights
 def rooms():
  data={}
- for name,h in PLAN.items():
+ for name,h in _site_rooms().items():
   door,arrival=positions(h);slots,checks=schedule(h)
   lodge='span' not in h
   host='Saxhleel' if lodge else name
@@ -530,7 +533,7 @@ def rooms():
   data[name]=dict(shell=h['shell'],exterior=host,slot=slot,door='Leaf',transform=door,arrival=arrival,reserves=slots,checks=checks,lights=lights(h),exposure=.356 if lodge else .238,views=views)
  return data
 def register(lib):
- for h in PLAN.values():lib[h['shell']]=partial(build,h=h)
+ for h in _site_rooms().values():lib[h['shell']]=partial(build,h=h)
 
 def audit():
  """Run from the assembled workspace. No writes. Also run roomcheck.py against
@@ -549,6 +552,7 @@ def audit():
  def read(name):return json.loads(Path(name).read_text())
  def obb(x,y,a,w,d):
   return rotate(box(x-w/2,y-d/2,x+w/2,y+d/2),a,origin=(x,y))
+ PLAN=_site_rooms()
  homes={p['name']:p for p in read('survey/district.json')['homes']}
  city=read('atlas/city.json');doors=read('survey/interiors.json')['loadDestinations']
  result={}

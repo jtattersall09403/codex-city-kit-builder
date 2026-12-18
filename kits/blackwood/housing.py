@@ -23,8 +23,8 @@ from pathlib import Path
 import numpy as np
 from fabric import frame, around
 import homestead as kit
-import roomset
-from roomset import check
+import roomkit
+from roomkit import check
 
 
 H=kit.H
@@ -70,7 +70,7 @@ def recover(rows,host,plot):
  return dict(walls=[[''.join(w) for w in level] for level in walls],style=materials,
              trade=service,flue=flue,rank=2 if service.startswith('trader-') else 1,
              paving='damp' if service=='dyer' else 'clay' if service in ('weaver','trader-apothecary') else 'flags',
-             leaves=ends)
+             leaves=ends,**({'wing':plot['wing']} if 'wing' in plot else {}))
 
 class Dwelling(kit.House):
  """Parametric shell and furniture clearances. Trades use the free end bay."""
@@ -162,6 +162,14 @@ class Dwelling(kit.House):
     self.reserve('bed',x,-D+.783,bedZ,2.049,.857,1.163)
     if self.thin:self.station('wake',x+(1.568 if x<0 else -1.568),-D+.783,bedZ)
     else:self.station('wake',x,-D+1.891,bedZ,a=math.pi)
+  if self.wing:
+   # Reserve the far part of each occupied return beyond the passage.
+   # Keep the same clear station in the room check and the slot audit.
+   poly=np.asarray(self.wing['polygon'])
+   far=poly[[1,2] if self.openSide==1 else [0,3]].mean(0)
+   loc=.59*poly.mean(0)+.41*far
+   for j in range(self.wing['first'],self.wing['levels']):
+    self.station('return'+str(j)+' access',*loc,H*j+.02)
   self.spec['services']=[dict(service=trade,reserves=[r['role'] for r in self.reserves])]
  def fitting(self,f):
   D,W=self.D,self.W
@@ -204,17 +212,17 @@ class Dwelling(kit.House):
 
 def assemble(rows,site):
  """Pair a local room and mesh operator with each measured leaf on a street."""
- jobs={};library={'Leaf':roomset.leaf,'Casement':roomset.casement}
+ jobs={};library={'Leaf':roomkit.leaf,'Casement':roomkit.casement}
  panels=defaultdict(list)
  for row in rows:panels[row[5]].append(row)
  check(site['houses'],'settlement has no residential plots')
  for host,plot in site['houses'].items():
   model=Dwelling(host,recover(panels[host],host,plot))
-  key=roomset.valid(model.shell)
+  key=roomkit.valid(model.shell)
   check(key not in library,'shell name collision',key)
   library[key]=model.build
   spec=model.room()
-  spec.update(roomset.exterior({'layout':rows},spec),name=host,operator='homestead')
+  spec.update(roomkit.exterior({'layout':rows},spec),name=host,operator='homestead')
   check(spec['slot']==plot['loadSlot'] and np.allclose(spec['exteriorPose'],plot['leaf']),host,'door pairing')
   jobs[host]=spec
  return jobs,library
@@ -228,7 +236,7 @@ def occupied(output,jobs):
   _,driver=roomcheck.recast(Path(tmp))
   for host,record in jobs.items():
    key=record['shell'];atlas=output/key/'atlas'
-   model=roomset.read(atlas/'city.json')
+   model=roomkit.read(atlas/'city.json')
    targets,lines=roomcheck.programme(record,model)
    box=Fabric('Occupied');objects=[]
    for slot in record['reserves']:
@@ -245,37 +253,37 @@ def occupied(output,jobs):
                     lines=lines,issues=result['issues'],clear=result['ok'])
  path=output/'Review'/'occupied.json'
  path.parent.mkdir(parents=True,exist_ok=True)
- roomset.write(path,report)
+ roomkit.write(path,report)
  check(all(item['clear'] for item in report.values()),'interference with future fixtures, see',path)
 
 def compile_rooms(rows,site,output,walk=False):
  jobs,library=assemble(rows,site)
  output=Path(output)
  output.mkdir(parents=True,exist_ok=False)
- meta=roomset.read('materials/index.json')
+ meta=roomkit.read('materials/index.json')
  for host,record in jobs.items():
   key=record['shell'];directory=output/key
   parts=[[key,0,0,0,0],['Leaf',*record['transform']],*record['parts']]
   layout=[[*p,host,1,1,1] for p in parts]
-  city,counts=roomset.bake(directory,library,layout,meta)
-  roomset.seat(directory,city,record)
+  city,counts=roomkit.bake(directory,library,layout,meta)
+  roomkit.seat(directory,city,record)
   digest=hashlib.sha256()
   for path in ('city.json','city0.bin','city1.bin'):
    with (directory/'atlas'/path).open('rb') as stream:
     for chunk in iter(lambda:stream.read(1<<20),b''):digest.update(chunk)
-  record.update(lights=roomset.lights('homestead',city),triangles=counts,
+  record.update(lights=roomkit.lights('homestead',city),triangles=counts,
                 boxes=sum(len(city['pieces'][p[0]]['hulls']) for p in parts),
-                enclosure=roomset.enclosure(directory,record,city),revision=digest.hexdigest())
+                enclosure=roomkit.enclosure(directory,record,city),revision=digest.hexdigest())
   check(record['lights'],key,'no lighting sockets')
   sockets=city['pieces'][key]['sockets']
   for tag,pose in [('load',record['transform']),('arrival',record['arrival'])]:
    check(any(t==tag and np.allclose(p,pose,atol=.0001) for t,*p in sockets),key,'socket mismatch',tag)
   flue=record['programme']['flue']
   if flue:check(any(t=='flue' and np.allclose(p[:2],flue,atol=.0001) for t,*p in sockets),key,'flue mismatch')
-  roomset.write(directory/'room.json',record)
-  roomset.write(directory/'atlas/views.json',record['views'])
+  roomkit.write(directory/'room.json',record)
+  roomkit.write(directory/'atlas/views.json',record['views'])
   print(host,key,record['slot'],counts,'triangles',len(record['reserves']),'reservations',flush=True)
- roomset.write(output/'index.json',jobs)
+ roomkit.write(output/'index.json',jobs)
  if walk:
   import roomcheck
   report=roomcheck.run(output,output/'Review'/'roomcheck')
@@ -308,7 +316,7 @@ if __name__=='__main__':
  spec=regression() if args.regression else json.loads(args.source.read_text())
  rows,_,site,_=settlement.design(spec)
  jobs=compile_rooms(rows,site,args.output,args.walk)
- roomset.write(args.output/'source.json',spec)
+ roomkit.write(args.output/'source.json',spec)
  if args.regression:
   check(len(jobs)==6 and sum(len(r['galleries']) for r in jobs.values())==6,'missing interior or gallery')
   check(jobs['Rooks/Narrow']['programme']['flue'] is None,'spurious chimney')

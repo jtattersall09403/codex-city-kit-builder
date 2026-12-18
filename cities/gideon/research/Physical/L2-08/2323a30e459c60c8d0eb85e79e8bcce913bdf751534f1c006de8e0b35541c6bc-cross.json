@@ -1,0 +1,1918 @@
+{
+ "schema": 1,
+ "dimensions": [
+  0.45714285714285713,
+  1.8285714285714285
+ ],
+ "kernel": "20d0ab9c454d71b2a71bb1cd58e9963518ec4d2dfd4c064dc06ac39c7f27792a",
+ "rooms": {
+  "Shopfloor": {
+   "name": "General store",
+   "revision": "3d9a7c9d297cca3a5a3cbde4896cd4dbaa16b638a5df356259b4fc10d4eca076",
+   "slot": "General store/entry.1",
+   "objects": [
+    "reserves/0/till",
+    "reserves/1/bed",
+    "reserves/2/chest"
+   ],
+   "actors": [
+    "reserves/3/bedAccess",
+    "reserves/4/chestAccess"
+   ],
+   "markers": 9,
+   "conflicts": [
+    {
+     "marker": "private",
+     "object": "reserves/1/bed",
+     "bodyGap": -0.457143
+    }
+   ],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 1320,
+     "sha256": "62fbbc4aa41f56bbbf8e326a15abc21c65b29628065f5203c55037e2a3909b8f",
+     "issues": [
+      "reach/private",
+      "body/private"
+     ],
+     "checks": 690,
+     "reachable": 8
+    }
+   }
+  },
+  "RiverCabin": {
+   "name": "Soulrest cabin",
+   "revision": "191b0bbf0e7b761d7e7b27ade5f194296d81ab4bef91f08254acac3db20e15ab",
+   "slot": "Soulrest coaster/entry.1",
+   "objects": [
+    "reserve/0/captain berth",
+    "reserve/1/chart bench"
+   ],
+   "actors": [],
+   "markers": 4,
+   "conflicts": [],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 132,
+     "sha256": "7c8ea34c61d56ae4ab2fee8729168d5ed0248363214a5fb9475e87cda91fd5e6",
+     "issues": [
+      "reach/walk1.2",
+      "corridor/walk1"
+     ],
+     "checks": 34,
+     "reachable": 3
+    }
+   }
+  },
+  "PlaitCabin": {
+   "name": "Tide-Born cabin",
+   "revision": "757d7e468709f9cbd752c0c39cc298842b81ca159e69d864429abd6a35086167",
+   "slot": "Tide-Born visitor/entry.1",
+   "objects": [
+    "reserve/0/sleeping mat",
+    "reserve/1/dry locker"
+   ],
+   "actors": [],
+   "markers": 4,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 132,
+     "sha256": "03f0b4aff98af7f0233dc261eb2c3c4737d51dc4a1371c8d4652168d14b5419a",
+     "issues": [],
+     "checks": 55,
+     "reachable": 4
+    }
+   }
+  },
+  "CoastHold": {
+   "name": "Soulrest hold",
+   "revision": "8af263797f0a28117b8b562270bda54f178172eb6d7dc0ecc6d7724078c33b39",
+   "slot": "Soulrest coaster/trap.1",
+   "objects": [
+    "reserve/0/cargo",
+    "reserve/1/cargo"
+   ],
+   "actors": [],
+   "markers": 10,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 1548,
+     "sha256": "c3cbb0c361d5d82bee8fb5e1a07ec7a5ef9510317cc979bcc8227f9a592c7093",
+     "issues": [],
+     "checks": 340,
+     "reachable": 10
+    }
+   }
+  },
+  "SaltHold": {
+   "name": "Salt hold",
+   "revision": "7516d57da267842e5a775d6ac62a90ee18c994cec9658880aa1d54dc7aa1b0c1",
+   "slot": "Salt lighter/trap.1",
+   "objects": [
+    "reserve/0/salt bin"
+   ],
+   "actors": [],
+   "markers": 13,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 1548,
+     "sha256": "b50400510247148ec201a069d02d773cac561cd14b426ab917f8a6384726bcab",
+     "issues": [],
+     "checks": 415,
+     "reachable": 13
+    }
+   }
+  },
+  "RuctionHall": {
+   "name": "Ruction Ring",
+   "revision": "2d89abefe33ec956175e1b2ac8734b2ca5964faaa348b76b80ee9459c59345bf",
+   "slot": "West arena yard/entry.1",
+   "objects": [
+    "reserves/11/private vendor inventory"
+   ],
+   "actors": [
+    "reserves/0/challenger queue marker",
+    "reserves/1/challenger second marker",
+    "reserves/2/challenger duel start marker",
+    "reserves/3/challenger spectator marker",
+    "reserves/4/novice queue marker",
+    "reserves/5/novice second marker",
+    "reserves/6/novice duel start marker",
+    "reserves/7/novice spectator marker",
+    "reserves/8/yield marker",
+    "reserves/9/Drusus Faleria marker",
+    "reserves/10/customer marker"
+   ],
+   "markers": 20,
+   "conflicts": [],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 2736,
+     "sha256": "ee67cea5031f400e9e9b5c8b8f6026d8fe6dc0b300cb2f7c258ce8bfe85227c4",
+     "issues": [
+      "reach/reserves/2/challenger duel start marker",
+      "reach/reserves/6/novice duel start marker",
+      "reach/reserves/8/yield marker"
+     ],
+     "checks": 5538,
+     "reachable": 17
+    }
+   }
+  },
+  "Gaol": {
+   "name": "Giovesse",
+   "revision": "05138ed4d6d516fc231954dc3760ec77441d6a810d3c242951092b854514fa0d",
+   "slot": "Giovesse/trap.1",
+   "objects": [
+    "reserves/2/Records vault rusted gate",
+    "reserves/6/Remand cell rusted gate",
+    "reserves/10/Isolation cell rusted gate"
+   ],
+   "actors": [
+    "reserves/0/hatch return marker",
+    "reserves/1/hatch follower marker",
+    "reserves/3/GaolRecordsvault latch marker",
+    "reserves/4/GaolRecordsvault visitor marker",
+    "reserves/5/GaolRecordsvault follower marker",
+    "reserves/7/GaolRemandcell latch marker",
+    "reserves/8/GaolRemandcell visitor marker",
+    "reserves/9/GaolRemandcell follower marker",
+    "reserves/11/GaolIsolationcell latch marker",
+    "reserves/12/GaolIsolationcell visitor marker",
+    "reserves/13/GaolIsolationcell follower marker"
+   ],
+   "markers": 24,
+   "conflicts": [],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 2496,
+     "sha256": "880b6867dea7c7c38fa008fc4b158d82a15e7e7418f31fd7d6c51bf3fcf4d818",
+     "issues": [
+      "reach/GaolRecordsvault visitor",
+      "reach/GaolRecordsvault follower",
+      "reach/GaolRemandcell visitor",
+      "reach/GaolRemandcell follower",
+      "reach/GaolIsolationcell visitor",
+      "reach/GaolIsolationcell follower",
+      "reach/Recordsvault",
+      "reach/Remandcell",
+      "reach/Isolationcell",
+      "corridor/GaolRecordsvault passage",
+      "corridor/GaolRemandcell passage",
+      "corridor/GaolIsolationcell passage",
+      "body/line/GaolRecordsvault passage",
+      "body/line/GaolRemandcell passage",
+      "body/line/GaolIsolationcell passage"
+     ],
+     "checks": 2528,
+     "reachable": 15
+    }
+   }
+  },
+  "HearingHall": {
+   "name": "Courthouse",
+   "revision": "007716c6b717e75f5923131f76ae6b9f9658a2e54c3e6b40c1ac247089a89a0e",
+   "slot": "Courthouse/entry.1",
+   "objects": [
+    "objects/publicSeatsA/publicSeatsA",
+    "objects/publicSeatsB/publicSeatsB",
+    "objects/judgeSeat/judgeSeat",
+    "objects/caseContainer/caseContainer",
+    "objects/chambersDesk/chambersDesk"
+   ],
+   "actors": [],
+   "markers": 13,
+   "conflicts": [
+    {
+     "marker": "judge",
+     "object": "objects/judgeSeat/judgeSeat",
+     "bodyGap": -0.457143
+    }
+   ],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 3408,
+     "sha256": "c114b10cc35ec4efa39e9011875b6e282bc1f6f856220d04a0b0d93fb02b1e9a",
+     "issues": [
+      "reach/judge",
+      "corridor/judgement",
+      "body/judge",
+      "body/line/judgement"
+     ],
+     "checks": 3618,
+     "reachable": 12
+    }
+   }
+  },
+  "Archive": {
+   "name": "Records",
+   "revision": "6599590aae95bb208bc32d1b0992f6428cfb00b1f7716a7139d741407c14c485",
+   "slot": "Records/entry.1",
+   "objects": [
+    "objects/copyDesk/copyDesk",
+    "objects/dryingTable/dryingTable",
+    "objects/archiveContainer/archiveContainer"
+   ],
+   "actors": [],
+   "markers": 6,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 588,
+     "sha256": "b5da38b84ee958380fee36e58eba580d1dab9975f667114da0389c95f4230a31",
+     "issues": [],
+     "checks": 287,
+     "reachable": 6
+    }
+   }
+  },
+  "Outshut1": {
+   "name": "Giovesse hut 1",
+   "revision": "e491d391b677bcb5265bb2b475af8541653e8573c70cb174da375f1896479c21",
+   "slot": "Giovesse hut 1/entry.1",
+   "objects": [
+    "reserves/0/freeBedroll",
+    "reserves/2/seat"
+   ],
+   "actors": [
+    "reserves/1/freeBedrollAccess",
+    "reserves/3/seatAccess",
+    "reserves/4/mealIdle",
+    "reserves/5/mealIdleAccess"
+   ],
+   "markers": 7,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 204,
+     "sha256": "b6475bb6bb1ebbd8363bc9f8f9545fa9be3c452c09177a451e7ea798faa19201",
+     "issues": [],
+     "checks": 132,
+     "reachable": 7
+    }
+   }
+  },
+  "Outshut2": {
+   "name": "Giovesse hut 2",
+   "revision": "405be40e77bb2d21ede9db481073f33ba7b5b928f8b690bb35fe6fb7be62b97f",
+   "slot": "Giovesse hut 2/entry.1",
+   "objects": [
+    "reserves/0/keeperBedroll",
+    "reserves/2/guestBedroll",
+    "reserves/4/keyContainer"
+   ],
+   "actors": [
+    "reserves/1/keeperBedrollAccess",
+    "reserves/3/guestBedrollAccess",
+    "reserves/5/keyContainerAccess"
+   ],
+   "markers": 5,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 204,
+     "sha256": "5cbbd309aa1e19b49f9ace6d0bc8b65c6acfd53fe823c3d58f609a5a51ae333d",
+     "issues": [],
+     "checks": 56,
+     "reachable": 5
+    }
+   }
+  },
+  "Outshut3": {
+   "name": "Giovesse hut 3",
+   "revision": "cc4ce46bc2afcf830fadbe9179672a3458f82b95c45da4121c98e8997b1af13f",
+   "slot": "Giovesse hut 3/entry.1",
+   "objects": [
+    "reserves/0/sleepingMat",
+    "reserves/2/produceContainer"
+   ],
+   "actors": [
+    "reserves/1/sleepingMatAccess",
+    "reserves/3/produceContainerAccess"
+   ],
+   "markers": 4,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 252,
+     "sha256": "b9e797111d2a5781bbf1c3dba7547469dc4765ed24c822e6113f372410c248ef",
+     "issues": [],
+     "checks": 44,
+     "reachable": 4
+    }
+   }
+  },
+  "Lodge1": {
+   "name": "Reed lodge 1",
+   "revision": "dab4f61d6233c1b6c68ce43c19c292f59886f7b1e8c059c0187d8e13a9f370bf",
+   "slot": "Saxhleel/entry.1",
+   "objects": [
+    "reserves/0/firstMat",
+    "reserves/2/secondMat"
+   ],
+   "actors": [
+    "reserves/1/firstMatAccess",
+    "reserves/3/secondMatAccess",
+    "reserves/4/routeMarker",
+    "reserves/5/routeMarkerAccess"
+   ],
+   "markers": 5,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 240,
+     "sha256": "b67c56d9365652b7b75ba94cf05a9a7039502a4ec02044b0011bd001cbff0fcd",
+     "issues": [],
+     "checks": 139,
+     "reachable": 5
+    }
+   }
+  },
+  "Lodge2": {
+   "name": "Reed lodge 2",
+   "revision": "b57fc0f96f26624db4062d2b85a6834a723ca70e462bfedca97c011ed2ebe45f",
+   "slot": "Saxhleel/entry.2",
+   "objects": [
+    "reserves/2/bedroll"
+   ],
+   "actors": [
+    "reserves/0/needleWork",
+    "reserves/1/needleWorkAccess",
+    "reserves/3/bedrollAccess"
+   ],
+   "markers": 5,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 312,
+     "sha256": "ff78db479baa10eecc2a95d1bb085bffef5dd65a37fe1ea86979d5af2ae81873",
+     "issues": [],
+     "checks": 133,
+     "reachable": 5
+    }
+   }
+  },
+  "Lodge3": {
+   "name": "Reed lodge 3",
+   "revision": "488c95693686f68e95767103efb3758e0ceb71edb06dd808cbf6dd9368fdb2f3",
+   "slot": "Saxhleel/entry.3",
+   "objects": [
+    "reserves/0/foldingCot"
+   ],
+   "actors": [
+    "reserves/1/foldingCotAccess",
+    "reserves/2/stitchIdle",
+    "reserves/3/stitchIdleAccess"
+   ],
+   "markers": 5,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 288,
+     "sha256": "93c80ae881d054946fb5498adaf0fb7224fbdbea77da1c34f41c19ca727bb08b",
+     "issues": [],
+     "checks": 138,
+     "reachable": 5
+    }
+   }
+  },
+  "Lodge4": {
+   "name": "Reed lodge 4",
+   "revision": "3b4fac8d80291a341a191b58ac57f77cc7c80f155f5330f73b3b801b5e2328a2",
+   "slot": "Saxhleel/entry.4",
+   "objects": [
+    "reserves/0/nightMat",
+    "reserves/2/seat"
+   ],
+   "actors": [
+    "reserves/1/nightMatAccess",
+    "reserves/3/seatAccess",
+    "reserves/4/watchMarker",
+    "reserves/5/watchMarkerAccess"
+   ],
+   "markers": 6,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 264,
+     "sha256": "b8bb0f8e2a28e7acc6124628ab5c100d5a2489cffc0e395a392d0994a3b2cf05",
+     "issues": [],
+     "checks": 151,
+     "reachable": 6
+    }
+   }
+  },
+  "Lodge5": {
+   "name": "Reed lodge 5",
+   "revision": "904f0a0de0c84539c99dcbf642f690b778b2f76c6ba61eaf9034b02fefadfd78",
+   "slot": "Saxhleel/entry.5",
+   "objects": [
+    "reserves/0/cookingPot",
+    "reserves/2/northSeat",
+    "reserves/4/southSeat"
+   ],
+   "actors": [
+    "reserves/1/cookingPotAccess",
+    "reserves/3/northSeatAccess",
+    "reserves/5/southSeatAccess"
+   ],
+   "markers": 6,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 264,
+     "sha256": "0c9411fb535ac2cf010e924e6df6b4704542a33dbd4ee040649e3fd5dfd6ddda",
+     "issues": [],
+     "checks": 187,
+     "reachable": 6
+    }
+   }
+  },
+  "Lodge6": {
+   "name": "Reed lodge 6",
+   "revision": "9cca4f0ffa4e01eace660e31e6f26315a51203f18978659e2314ba6d3710732e",
+   "slot": "Saxhleel/entry.6",
+   "objects": [
+    "reserves/2/cordageContainer",
+    "reserves/4/sleepingMat"
+   ],
+   "actors": [
+    "reserves/0/splicingIdle",
+    "reserves/1/splicingIdleAccess",
+    "reserves/3/cordageContainerAccess",
+    "reserves/5/sleepingMatAccess"
+   ],
+   "markers": 5,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 288,
+     "sha256": "322780ffa8f3d3272527043fcedfea6fde7c198c93eb7610f8bc520183e6ec2a",
+     "issues": [],
+     "checks": 129,
+     "reachable": 5
+    }
+   }
+  },
+  "Lodge7": {
+   "name": "Reed lodge 7",
+   "revision": "0242827f235e463bba1c8768f2a7c79a24efd5a9da517156ab364b2a8e7adfe4",
+   "slot": "Saxhleel/entry.7",
+   "objects": [
+    "reserves/0/bedroll",
+    "reserves/2/ingredientContainer"
+   ],
+   "actors": [
+    "reserves/1/bedrollAccess",
+    "reserves/3/ingredientContainerAccess"
+   ],
+   "markers": 4,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 276,
+     "sha256": "b173340263cca086adcb2903eb794c1355f957089a46519d4ab9730c80eb73e0",
+     "issues": [],
+     "checks": 93,
+     "reachable": 4
+    }
+   }
+  },
+  "Lodge8": {
+   "name": "Reed lodge 8",
+   "revision": "23f5740ccec0b0a58b10336744448d5ce6d57427a5cdda6b031c158a67a1f6fc",
+   "slot": "Saxhleel/entry.8",
+   "objects": [
+    "reserves/2/stool",
+    "reserves/4/sleepingMat"
+   ],
+   "actors": [
+    "reserves/0/shavingIdle",
+    "reserves/1/shavingIdleAccess",
+    "reserves/3/stoolAccess",
+    "reserves/5/sleepingMatAccess"
+   ],
+   "markers": 7,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 288,
+     "sha256": "7e9fb7231b23973dca3c2857f1e6060829ea285aeb1672c6bfa96e8312f48b7e",
+     "issues": [],
+     "checks": 228,
+     "reachable": 7
+    }
+   }
+  },
+  "Lodge9": {
+   "name": "Reed lodge 9",
+   "revision": "2165859cf5a747009335668fd54cc4909006d8a2677cd07b7b06e7997467c759",
+   "slot": "Saxhleel/entry.9",
+   "objects": [
+    "reserves/0/nightBerth"
+   ],
+   "actors": [
+    "reserves/1/nightBerthAccess",
+    "reserves/2/watchMarker",
+    "reserves/3/watchMarkerAccess"
+   ],
+   "markers": 4,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 264,
+     "sha256": "3b9a27b5a8193e8eff726c493a4b9f4b01b351c3f993be0f2defea08e92a2436",
+     "issues": [],
+     "checks": 89,
+     "reachable": 4
+    }
+   }
+  },
+  "Home14": {
+   "name": "Tenement 14",
+   "revision": "3cd57747f84f83515ba82bcaea936c018aa0c5e733057389fd4d8c6dbfa01426",
+   "slot": "Tenement 14/entry.1",
+   "objects": [
+    "reserves/0/single bed"
+   ],
+   "actors": [
+    "reserves/1/wake",
+    "reserves/2/harness idle"
+   ],
+   "markers": 7,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 3852,
+     "sha256": "dd5ca11b437310a59752cbab87f7caa8eedca228e6ab0b8ccc451549a67e20f3",
+     "issues": [],
+     "checks": 389,
+     "reachable": 7
+    }
+   }
+  },
+  "Home15": {
+   "name": "Tenement 15",
+   "revision": "adb8b2f37bea1a43425ae4c9fa226147e743fd0d8d96158a2171d32bb8b6d201",
+   "slot": "Tenement 15/entry.1",
+   "objects": [
+    "reserves/0/bed"
+   ],
+   "actors": [
+    "reserves/1/wake",
+    "reserves/2/candle dipping idle"
+   ],
+   "markers": 9,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 1140,
+     "sha256": "76b4c268201708697d34eaed21d69e2156630223650e786fc3af905c9dbb4524",
+     "issues": [],
+     "checks": 855,
+     "reachable": 9
+    }
+   }
+  },
+  "Home16": {
+   "name": "Tenement 16",
+   "revision": "128e8ab2c65f3d4a9416be72e1a9de423c02f0b66fddbe168e1a6f2e58073a17",
+   "slot": "Tenement 16/entry.1",
+   "objects": [
+    "reserves/0/berth",
+    "reserves/2/scribe seat"
+   ],
+   "actors": [
+    "reserves/1/wake",
+    "reserves/3/writing idle"
+   ],
+   "markers": 8,
+   "conflicts": [
+    {
+     "marker": "work",
+     "object": "reserves/2/scribe seat",
+     "bodyGap": -0.457143
+    }
+   ],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 1344,
+     "sha256": "f078743bfe2e51ef99818d983572545a1c549fd0807f131b9ee56754e10882b0",
+     "issues": [
+      "reach/gallery",
+      "reach/work",
+      "body/work"
+     ],
+     "checks": 608,
+     "reachable": 6
+    }
+   }
+  },
+  "Home17": {
+   "name": "Tenement 17",
+   "revision": "4b63ceaf598a6b9fd593ba805ba09ab57ef42ab2f6ab3f502c5a7d08e976acc3",
+   "slot": "Tenement 17/entry.1",
+   "objects": [
+    "reserves/0/beds",
+    "reserves/2/storage chest"
+   ],
+   "actors": [
+    "reserves/1/wake"
+   ],
+   "markers": 11,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 5040,
+     "sha256": "a92479647aebf44e68eb19fe8c709b0dc44e21074ae25348e1bc977d5d391b5e",
+     "issues": [],
+     "checks": 1548,
+     "reachable": 11
+    }
+   }
+  },
+  "Home18": {
+   "name": "Tenement 18",
+   "revision": "bcf20886321b309b1a2917264f6c6033ba32fd5a5cead52aff4090e6630e52a4",
+   "slot": "Tenement 18/entry.1",
+   "objects": [
+    "reserves/0/berth",
+    "reserves/2/buyer seat",
+    "reserves/3/sample container"
+   ],
+   "actors": [
+    "reserves/1/wake"
+   ],
+   "markers": 8,
+   "conflicts": [
+    {
+     "marker": "work",
+     "object": "reserves/2/buyer seat",
+     "bodyGap": -0.457143
+    }
+   ],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 1524,
+     "sha256": "6815a356199f60fde01388ce97ed1786d7c1e56a0a18e474616485c669252086",
+     "issues": [
+      "reach/work",
+      "body/work"
+     ],
+     "checks": 768,
+     "reachable": 7
+    }
+   }
+  },
+  "Home19": {
+   "name": "Tenement 19",
+   "revision": "2fae8a0bab562ac686b794754f3fc2b8dc18e6f379c63a47f18cc25c7a4f13aa",
+   "slot": "Tenement 19/entry.1",
+   "objects": [
+    "reserves/0/berth",
+    "reserves/2/stool"
+   ],
+   "actors": [
+    "reserves/1/wake",
+    "reserves/3/needlework idle"
+   ],
+   "markers": 9,
+   "conflicts": [
+    {
+     "marker": "private",
+     "object": "reserves/2/stool",
+     "bodyGap": -0.221143
+    }
+   ],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 1104,
+     "sha256": "79c85a21aab4f038732e9cad79febee8848a979d8635f128abc65d93aac8a4ee",
+     "issues": [
+      "reach/private",
+      "body/private"
+     ],
+     "checks": 861,
+     "reachable": 8
+    }
+   }
+  },
+  "Home20": {
+   "name": "Tenement 20",
+   "revision": "7687cd75745de72593406aa6ef9e7f62173bf5f5d4e01f40ee954cd2634202f3",
+   "slot": "Tenement 20/entry.1",
+   "objects": [
+    "reserves/0/beds",
+    "reserves/2/cupboard container"
+   ],
+   "actors": [
+    "reserves/1/wake"
+   ],
+   "markers": 9,
+   "conflicts": [
+    {
+     "marker": "private",
+     "object": "reserves/0/beds",
+     "bodyGap": -0.146143
+    }
+   ],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 1548,
+     "sha256": "1061f35d3232a5b659909fe66e8fa99f5f1fbe202a838e326ca837dfd013096d",
+     "issues": [
+      "body/private",
+      "body/route/private"
+     ],
+     "checks": 1111,
+     "reachable": 9
+    }
+   }
+  },
+  "Home21": {
+   "name": "Tenement 21",
+   "revision": "0144bffbd42193c89a7486a17aa0aa9f728f2f2c04e0c1618dadef2acc273fee",
+   "slot": "Tenement 21/entry.1",
+   "objects": [
+    "reserves/0/berth",
+    "reserves/2/baking station"
+   ],
+   "actors": [
+    "reserves/1/wake",
+    "reserves/3/prep idle"
+   ],
+   "markers": 8,
+   "conflicts": [
+    {
+     "marker": "work",
+     "object": "reserves/2/baking station",
+     "bodyGap": -0.457143
+    }
+   ],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 1224,
+     "sha256": "93569dc3bc6d24bb202b664a5751f6a51f11de578abffadb8ca1fc95b2550977",
+     "issues": [
+      "reach/work",
+      "body/work"
+     ],
+     "checks": 681,
+     "reachable": 7
+    }
+   }
+  },
+  "Home22": {
+   "name": "Tenement 22",
+   "revision": "e48b9746253729135adbf3e2ee1afff100c2107973b8d16c7aba4fa23b1cc66b",
+   "slot": "Tenement 22/entry.1",
+   "objects": [
+    "reserves/0/bedroll"
+   ],
+   "actors": [
+    "reserves/1/wake",
+    "reserves/2/stitching marker"
+   ],
+   "markers": 4,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 432,
+     "sha256": "dece4b50f08eeeb081e804c1924672039dff4667d4a9cf5fe3864c26697849b3",
+     "issues": [],
+     "checks": 84,
+     "reachable": 4
+    }
+   }
+  },
+  "Home23": {
+   "name": "Tenement 23",
+   "revision": "1095cf55a3bc3f911c8e3fb4aff7387ff6889adf29b7daf002aa2efdae59d174",
+   "slot": "Tenement 23/entry.1",
+   "objects": [
+    "reserves/0/bed",
+    "reserves/2/dispatch container"
+   ],
+   "actors": [
+    "reserves/1/wake"
+   ],
+   "markers": 7,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 1116,
+     "sha256": "ea57e2eb3f15ecbfb9717e956cdf321f41ab50630063a7aa98aa207d16471714",
+     "issues": [],
+     "checks": 669,
+     "reachable": 7
+    }
+   }
+  },
+  "Home24": {
+   "name": "Tenement 24",
+   "revision": "3e3107dbc1235c8d25b6ef5482c48e77822b75d3c6695aa0ba7740f4205e11b4",
+   "slot": "Tenement 24/entry.1",
+   "objects": [
+    "reserves/0/bedroll",
+    "reserves/2/seat"
+   ],
+   "actors": [
+    "reserves/1/wake"
+   ],
+   "markers": 6,
+   "conflicts": [
+    {
+     "marker": "private",
+     "object": "reserves/0/bedroll",
+     "bodyGap": -0.011643
+    }
+   ],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 792,
+     "sha256": "7d99fc514474c1baca0c372358e746ae1b0328a0f6967d66b1a6069bd31cc68e",
+     "issues": [
+      "reach/foot0",
+      "reach/landing0",
+      "reach/private",
+      "reach/wake",
+      "body/private"
+     ],
+     "checks": 66,
+     "reachable": 2
+    }
+   }
+  },
+  "Home25": {
+   "name": "Tenement 25",
+   "revision": "19895a52a284559f4d8657bcaa0f62f6862842fb4f52da29473b44d5956bd682",
+   "slot": "Tenement 25/entry.1",
+   "objects": [
+    "reserves/0/berth",
+    "reserves/2/clerk seat",
+    "reserves/3/ledger container"
+   ],
+   "actors": [
+    "reserves/1/wake"
+   ],
+   "markers": 13,
+   "conflicts": [],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 4200,
+     "sha256": "baad59e12fd6ab69228fa1f957dd498ca6b03ed639189ff41224ce6c2b9acad9",
+     "issues": [
+      "reach/storage"
+     ],
+     "checks": 2144,
+     "reachable": 12
+    }
+   }
+  },
+  "Home26": {
+   "name": "Tenement 26",
+   "revision": "3178b1fcbdd2be233d5e2e67c969a1374fc94e38c8d1917f69caf8526f1ff3a3",
+   "slot": "Tenement 26/entry.1",
+   "objects": [
+    "reserves/0/berth",
+    "reserves/2/grinding station",
+    "reserves/3/grain container"
+   ],
+   "actors": [
+    "reserves/1/wake"
+   ],
+   "markers": 8,
+   "conflicts": [
+    {
+     "marker": "work",
+     "object": "reserves/2/grinding station",
+     "bodyGap": -0.457143
+    }
+   ],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 1236,
+     "sha256": "9e9d904cb566d1df7e0b87e47d973c38a2b926f1f423732ed33fb29fcd1e17d9",
+     "issues": [
+      "reach/work",
+      "body/work"
+     ],
+     "checks": 690,
+     "reachable": 7
+    }
+   }
+  },
+  "Home27": {
+   "name": "Tenement 27",
+   "revision": "454a8849e8e29a51728c063edfbbe5b92672e6b89044dc012936de7efdc97387",
+   "slot": "Tenement 27/entry.1",
+   "objects": [
+    "reserves/0/berth",
+    "reserves/2/stool"
+   ],
+   "actors": [
+    "reserves/1/wake",
+    "reserves/3/splicing idle"
+   ],
+   "markers": 11,
+   "conflicts": [
+    {
+     "marker": "work",
+     "object": "reserves/2/stool",
+     "bodyGap": -0.457143
+    }
+   ],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 5652,
+     "sha256": "cfb73c260aba83e3dc70f2430bf4ba4c15e75d4792a56cbc88fda536a7d70c5f",
+     "issues": [
+      "reach/work",
+      "body/work"
+     ],
+     "checks": 1301,
+     "reachable": 10
+    }
+   }
+  },
+  "Home28": {
+   "name": "Tenement 28",
+   "revision": "2fa89ae68439681cdc8b39f5ad1ddc7cc54d792e6a43b176598f7fadbda4c14c",
+   "slot": "Tenement 28/entry.1",
+   "objects": [
+    "reserves/0/berth",
+    "reserves/2/dining seats"
+   ],
+   "actors": [
+    "reserves/1/wake",
+    "reserves/3/meal idles"
+   ],
+   "markers": 8,
+   "conflicts": [
+    {
+     "marker": "work",
+     "object": "reserves/2/dining seats",
+     "bodyGap": -0.457143
+    }
+   ],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 1512,
+     "sha256": "ce35eb0292d2fd922e1e1a44c469aaa6949151168c438738910aa554173e45dd",
+     "issues": [
+      "reach/work",
+      "body/work"
+     ],
+     "checks": 788,
+     "reachable": 7
+    }
+   }
+  },
+  "Home29": {
+   "name": "Tenement 29",
+   "revision": "fdf0cbacd191cf83686ebc0496cb8611c35c12fe2230a188c6ca502c8e75f4aa",
+   "slot": "Tenement 29/entry.1",
+   "objects": [
+    "reserves/0/bedroll",
+    "reserves/2/personal chest"
+   ],
+   "actors": [
+    "reserves/1/wake"
+   ],
+   "markers": 7,
+   "conflicts": [
+    {
+     "marker": "private",
+     "object": "reserves/0/bedroll",
+     "bodyGap": -0.011643
+    }
+   ],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 840,
+     "sha256": "493175fab9569b03a113d52cd29599ad43f15b8adcb6958d69a221a14a6b0c29",
+     "issues": [
+      "reach/private",
+      "reach/wake",
+      "reach/storage",
+      "body/private"
+     ],
+     "checks": 230,
+     "reachable": 4
+    }
+   }
+  },
+  "Home30": {
+   "name": "Tenement 30",
+   "revision": "8c721c48d11869d3453ff3302ee1aeadf93c94511efe28f62b0c7eb289ab8c66",
+   "slot": "Tenement 30/entry.1",
+   "objects": [
+    "reserves/0/bed",
+    "reserves/2/oil container"
+   ],
+   "actors": [
+    "reserves/1/wake"
+   ],
+   "markers": 9,
+   "conflicts": [
+    {
+     "marker": "arrival",
+     "object": "reserves/2/oil container",
+     "bodyGap": -0.002473
+    }
+   ],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 1152,
+     "sha256": "bbd4a7297b2c8440f98f09c39ac26a895389cfbe690b0358d821a241dd8ccd92",
+     "issues": [
+      "body/arrival",
+      "body/route/gallery",
+      "body/route/foot0",
+      "body/route/landing0",
+      "body/route/work",
+      "body/route/central",
+      "body/route/private",
+      "body/route/wake",
+      "body/route/storage"
+     ],
+     "checks": 871,
+     "reachable": 9
+    }
+   }
+  },
+  "Home31": {
+   "name": "Tenement 31",
+   "revision": "4e80e1ebb0e60825db3cc73110ee3e9d237ec5306525fd6654940516b7eb28e2",
+   "slot": "Tenement 31/entry.1",
+   "objects": [
+    "reserves/0/berth",
+    "reserves/2/writing seats"
+   ],
+   "actors": [
+    "reserves/1/wake",
+    "reserves/3/scribe markers"
+   ],
+   "markers": 8,
+   "conflicts": [
+    {
+     "marker": "work",
+     "object": "reserves/2/writing seats",
+     "bodyGap": -0.457143
+    }
+   ],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 1056,
+     "sha256": "4ac582d00d19419dd0803171ba3f344cbea86d33d68210d5cdc798f91531a07d",
+     "issues": [
+      "reach/gallery",
+      "reach/foot0",
+      "reach/landing0",
+      "reach/work",
+      "reach/private",
+      "reach/wake",
+      "body/work",
+      "body/reserves/3/scribe markers",
+      "body/route/reserves/3/scribe markers"
+     ],
+     "checks": 95,
+     "reachable": 2
+    }
+   }
+  },
+  "Home32": {
+   "name": "Tenement 32",
+   "revision": "47470923922155fd101d39e9bceca9c726e41661762645d0c09c1dbd2eb7ca0f",
+   "slot": "Tenement 32/entry.1",
+   "objects": [
+    "reserves/0/bunks",
+    "reserves/2/armour container"
+   ],
+   "actors": [
+    "reserves/1/wake"
+   ],
+   "markers": 8,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 1116,
+     "sha256": "ac0549b998a852b007624a28dbc39382a04c9e1af46a24e6e345a6b1e9ed734a",
+     "issues": [],
+     "checks": 859,
+     "reachable": 8
+    }
+   }
+  },
+  "Home33": {
+   "name": "Tenement 33",
+   "revision": "0b2b231b4e563e8fb0523a5052bceb1171ba6764d9b95a02a79be3183bccda5e",
+   "slot": "Tenement 33/entry.1",
+   "objects": [
+    "reserves/0/berth",
+    "reserves/2/cargo container"
+   ],
+   "actors": [
+    "reserves/1/wake",
+    "reserves/3/packing marker"
+   ],
+   "markers": 10,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 1104,
+     "sha256": "24cb96f300714c983f7c05403d01cbce08bd99b77e142cb3cb49b237852e5eb0",
+     "issues": [],
+     "checks": 899,
+     "reachable": 10
+    }
+   }
+  },
+  "Home34": {
+   "name": "Tenement 34",
+   "revision": "1e71085bba56d2657372dd289a89024b4771994043e1ee89b3960949430970ca",
+   "slot": "Tenement 34/entry.1",
+   "objects": [
+    "reserves/0/berth",
+    "reserves/2/stool"
+   ],
+   "actors": [
+    "reserves/1/wake",
+    "reserves/3/weaving marker"
+   ],
+   "markers": 9,
+   "conflicts": [
+    {
+     "marker": "work",
+     "object": "reserves/2/stool",
+     "bodyGap": -0.457143
+    },
+    {
+     "marker": "private",
+     "object": "reserves/0/berth",
+     "bodyGap": -0.146143
+    }
+   ],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 1104,
+     "sha256": "4d7fa98befbc314cf682de0528e5cd289666476b45ae6f1c40bac19087293521",
+     "issues": [
+      "reach/work",
+      "body/work",
+      "body/private",
+      "body/route/private"
+     ],
+     "checks": 867,
+     "reachable": 8
+    }
+   }
+  },
+  "Home35": {
+   "name": "Tenement 35",
+   "revision": "49caf67ba38acf483ba2442fd43cba5ec5eec311598299e91c2b3fae4ed7cc7d",
+   "slot": "Tenement 35/entry.1",
+   "objects": [
+    "reserves/0/berth",
+    "reserves/2/twine container"
+   ],
+   "actors": [
+    "reserves/1/wake",
+    "reserves/3/repair marker"
+   ],
+   "markers": 13,
+   "conflicts": [
+    {
+     "marker": "arrival",
+     "object": "reserves/2/twine container",
+     "bodyGap": -0.311798
+    }
+   ],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 7920,
+     "sha256": "8beb5eebef93a507121b93f376d8841abe86ee588fd22cfb28eec78b4244171d",
+     "issues": [
+      "reach/arrival",
+      "reach/foot0",
+      "reach/landing0",
+      "reach/return0",
+      "reach/return1",
+      "reach/work",
+      "reach/central",
+      "reach/private",
+      "reach/wake",
+      "reach/storage",
+      "reach/North-walk-1-0",
+      "reach/North-walk-1-1",
+      "reach/reserves/3/repair marker",
+      "body/arrival"
+     ],
+     "checks": 72,
+     "reachable": 0
+    }
+   }
+  },
+  "Home36": {
+   "name": "Tenement 36",
+   "revision": "3544ea1d43de76ffee49806bfd5de522c0c566bbbce18d6f7cff0a70fd517155",
+   "slot": "Tenement 36/entry.1",
+   "objects": [
+    "reserves/0/berth",
+    "reserves/2/reader seat"
+   ],
+   "actors": [
+    "reserves/1/wake",
+    "reserves/3/study marker"
+   ],
+   "markers": 7,
+   "conflicts": [
+    {
+     "marker": "private",
+     "object": "reserves/2/reader seat",
+     "bodyGap": -0.221143
+    }
+   ],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 1068,
+     "sha256": "b9f20def910fa7ce22a77e408447ff1cac58aecc3a1551800b697f6d16846c33",
+     "issues": [
+      "reach/private",
+      "reach/wake",
+      "body/private"
+     ],
+     "checks": 389,
+     "reachable": 5
+    }
+   }
+  },
+  "Home37": {
+   "name": "Tenement 37",
+   "revision": "3bcaa9f840f45445bbc29438cd26f2197ad050c732cf22031f5dc3582fd6311c",
+   "slot": "Tenement 37/entry.1",
+   "objects": [
+    "reserves/0/berth",
+    "reserves/2/stool"
+   ],
+   "actors": [
+    "reserves/1/wake",
+    "reserves/3/leatherworking idle"
+   ],
+   "markers": 7,
+   "conflicts": [
+    {
+     "marker": "work",
+     "object": "reserves/2/stool",
+     "bodyGap": -0.457143
+    }
+   ],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 1116,
+     "sha256": "94136b9a97bebd99069385d14ed5ca24fdc8e95d545d4a9215b50067ad111905",
+     "issues": [
+      "reach/work",
+      "body/work"
+     ],
+     "checks": 534,
+     "reachable": 6
+    }
+   }
+  },
+  "Home38": {
+   "name": "Tenement 38",
+   "revision": "1f901440528b5db415cda69a4b2604de617ef319ef821c4c5f8dce98d4db0b52",
+   "slot": "Tenement 38/entry.1",
+   "objects": [
+    "reserves/0/bed",
+    "reserves/2/food container"
+   ],
+   "actors": [
+    "reserves/1/wake"
+   ],
+   "markers": 7,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 1164,
+     "sha256": "54e0e299a9298a622bdee1e107090c771c5f612dd1959cdd5c03dcef05cff89d",
+     "issues": [],
+     "checks": 671,
+     "reachable": 7
+    }
+   }
+  },
+  "Home39": {
+   "name": "Tenement 39",
+   "revision": "34a454f361894b050673ad8662e34080c4498fae370720107ada4792c7cf6046",
+   "slot": "Tenement 39/entry.1",
+   "objects": [
+    "reserves/0/seat",
+    "reserves/1/fish container"
+   ],
+   "actors": [],
+   "markers": 3,
+   "conflicts": [
+    {
+     "marker": "work",
+     "object": "reserves/0/seat",
+     "bodyGap": -0.457143
+    }
+   ],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 324,
+     "sha256": "c5497ba7043d861cf41b7cec4527ed2980d632813a3f42704ed739d9a2d30c5d",
+     "issues": [
+      "reach/work",
+      "body/work"
+     ],
+     "checks": 43,
+     "reachable": 2
+    }
+   }
+  },
+  "Home40": {
+   "name": "Tenement 40",
+   "revision": "da4cd58e541b20b46c0fb6ccd28936715deb238763ba496a2a7685116d599f9e",
+   "slot": "Tenement 40/entry.1",
+   "objects": [
+    "reserves/0/bedroll",
+    "reserves/2/linen container"
+   ],
+   "actors": [
+    "reserves/1/wake"
+   ],
+   "markers": 4,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 396,
+     "sha256": "7aa83cf4f68eba9472938dc45a5b382e2d08198f25a3454020fe1dc44b1e4174",
+     "issues": [],
+     "checks": 105,
+     "reachable": 4
+    }
+   }
+  },
+  "Home41": {
+   "name": "Tenement 41",
+   "revision": "9e338c096f7c8f1307acb7216976fa46d0e2ed6d791172eb15255754232b682f",
+   "slot": "Tenement 41/entry.1",
+   "objects": [
+    "reserves/0/beds",
+    "reserves/2/wraps chest"
+   ],
+   "actors": [
+    "reserves/1/wake"
+   ],
+   "markers": 7,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 1116,
+     "sha256": "906e21f6481ca0805aaa1e007dd8c2885524eb2cba927f6cec43a25ba769bbe5",
+     "issues": [],
+     "checks": 669,
+     "reachable": 7
+    }
+   }
+  },
+  "HomeWeaver": {
+   "name": "Weaver",
+   "revision": "69be161ed6c8897c4dc6e4a3f153ca7f16cd1b768bf0cc0ae53b683de9cdc2f3",
+   "slot": "Weaver/entry.1",
+   "objects": [
+    "reserves/0/berth",
+    "reserves/3/stool",
+    "reserves/4/loom"
+   ],
+   "actors": [
+    "reserves/1/wake",
+    "reserves/2/weaving idle"
+   ],
+   "markers": 9,
+   "conflicts": [
+    {
+     "marker": "shuttle",
+     "object": "reserves/3/stool",
+     "bodyGap": -0.457143
+    }
+   ],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 1200,
+     "sha256": "105386b4a0750b0ebf8103aa2aed0a57e3b7de9ca3a7260e94c5b3dfe7634693",
+     "issues": [
+      "reach/work",
+      "reach/shuttle",
+      "reach/reserves/2/weaving idle",
+      "body/shuttle"
+     ],
+     "checks": 636,
+     "reachable": 6
+    }
+   }
+  },
+  "HomeDyer": {
+   "name": "Dyer",
+   "revision": "04f5dd8dc18648471900976ac0ce6d49437b1d84788b10246825e76bb68746ec",
+   "slot": "Dyer/entry.1",
+   "objects": [
+    "reserves/0/berth",
+    "reserves/3/ingredient container",
+    "reserves/4/kettle"
+   ],
+   "actors": [
+    "reserves/1/wake",
+    "reserves/2/stirring idle"
+   ],
+   "markers": 12,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 2160,
+     "sha256": "d251a9de30659d190c5473a84dee2e9661142b0296c09c7d2df316a735b441bf",
+     "issues": [],
+     "checks": 1102,
+     "reachable": 12
+    }
+   }
+  },
+  "HomeCompany": {
+   "name": "Company",
+   "revision": "0347db4031f6a4230a6765297cdc2efbcafec9c6bd2bbe9cfeed532aa2d68d4b",
+   "slot": "Company/entry.1",
+   "objects": [
+    "reserves/0/berth",
+    "reserves/4/spell inventory",
+    "reserves/5/vault door",
+    "reserves/6/evidence chest"
+   ],
+   "actors": [
+    "reserves/1/wake",
+    "reserves/2/Company mage",
+    "reserves/3/client",
+    "reserves/7/guard"
+   ],
+   "markers": 16,
+   "conflicts": [
+    {
+     "marker": "inventory",
+     "object": "reserves/4/spell inventory",
+     "bodyGap": -0.067143
+    }
+   ],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 2868,
+     "sha256": "897ebea497723922bc33f6ca8b09923b8df5198d2f76b54f3dd74bf26dec9b41",
+     "issues": [
+      "reach/vault",
+      "body/inventory",
+      "body/route/inventory"
+     ],
+     "checks": 1445,
+     "reachable": 15
+    }
+   }
+  },
+  "HomeHerbalist": {
+   "name": "Herbalist",
+   "revision": "f3b9fc2e7f7c470e0d976578c0181d71d97c5aa1fa8afce7c10a0993bda2568b",
+   "slot": "Herbalist/entry.1",
+   "objects": [
+    "reserves/0/single bed",
+    "reserves/4/vendor inventory container",
+    "reserves/5/alchemy laboratory station",
+    "reserves/8/private container"
+   ],
+   "actors": [
+    "reserves/1/wake",
+    "reserves/2/herbalist vendor",
+    "reserves/3/buyer",
+    "reserves/6/alchemist",
+    "reserves/7/observer"
+   ],
+   "markers": 15,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 1608,
+     "sha256": "eebe493221aeca8a307b6477682fad8665f2bab94efc6a2ade1f0acdd70a877a",
+     "issues": [],
+     "checks": 1584,
+     "reachable": 15
+    }
+   }
+  },
+  "BathInn": {
+   "name": "Bathhouse",
+   "revision": "c842fb95ecbaa1af72ceef6d507e9af99be2def73b5ab556924b60279c0fcff3",
+   "slot": "Bathhouse/entry.1",
+   "objects": [
+    "reserves/0/till",
+    "reserves/1/guest-bed",
+    "reserves/2/host-bed",
+    "reserves/3/changing-bench",
+    "reserves/4/clothing-container",
+    "reserves/5/linen-storage",
+    "reserves/6/cooking-pot",
+    "reserves/7/dining-table",
+    "reserves/8/chair",
+    "reserves/9/chair"
+   ],
+   "actors": [
+    "reserves/10/innkeeper-access",
+    "reserves/11/customer-access",
+    "reserves/12/cook-access",
+    "reserves/13/bather-access",
+    "reserves/14/attendant-access",
+    "reserves/15/guest-access",
+    "reserves/16/host-access",
+    "reserves/17/linen-access"
+   ],
+   "markers": 25,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 1920,
+     "sha256": "09d96942665b3eabd08e7f3c61611bd5f9f7b53a28f299bc63125d5c46244617",
+     "issues": [],
+     "checks": 2129,
+     "reachable": 25
+    }
+   }
+  },
+  "SmithyShop": {
+   "name": "Smithy",
+   "revision": "3015b4b855d707de0a6ce70cd611236df8e588157ebabb01c1ef194ae4677fc9",
+   "slot": "Smithy/entry.1",
+   "objects": [
+    "reserves/0/Forge",
+    "reserves/1/Wheel",
+    "reserves/2/Armour",
+    "reserves/3/Fuel",
+    "reserves/4/Sales"
+   ],
+   "actors": [
+    "reserves/0/access/Forge access",
+    "reserves/1/access/Wheel access",
+    "reserves/2/access/Armour access",
+    "reserves/3/access/Fuel access",
+    "reserves/4/access/Sales access"
+   ],
+   "markers": 8,
+   "conflicts": [
+    {
+     "marker": "Wicket",
+     "object": "reserves/2/Armour",
+     "bodyGap": -0.048643
+    }
+   ],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 552,
+     "sha256": "f055a96be6e1c9959dcbe61bdb3eb798c9c884f81b5a81c55186851337e6035a",
+     "issues": [
+      "reach/Armour",
+      "reach/Sales",
+      "reach/Wicket",
+      "body/Wicket"
+     ],
+     "checks": 182,
+     "reachable": 5
+    }
+   }
+  },
+  "CouncilSeat": {
+   "name": "Governor",
+   "revision": "63f7f68af0e5724c0bd539c2739b047597f0256c348f82661fc23107e1997f48",
+   "slot": "Governor/entry.1",
+   "objects": [
+    "objects/merchantDesk/merchantDesk",
+    "objects/dispatchDesk/dispatchDesk",
+    "objects/copyDesk/copyDesk",
+    "objects/correspondenceDesk/correspondenceDesk",
+    "objects/minutesCabinet/minutesCabinet",
+    "objects/visitorSeats/visitorSeats",
+    "objects/receivingDesk/receivingDesk",
+    "objects/councilSeat1/councilSeat1",
+    "objects/councilSeat2/councilSeat2",
+    "objects/councilSeat3/councilSeat3",
+    "objects/councilSeat4/councilSeat4",
+    "objects/councilSeat5/councilSeat5"
+   ],
+   "actors": [],
+   "markers": 22,
+   "conflicts": [
+    {
+     "marker": "councillor",
+     "object": "objects/councilSeat3/councilSeat3",
+     "bodyGap": -0.457143
+    }
+   ],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 5964,
+     "sha256": "f152cc6a82b16a3e11ca36ff054439daddfe1672450eb13d0d887a2af7bc2203",
+     "issues": [
+      "reach/councillor",
+      "body/councillor"
+     ],
+     "checks": 6762,
+     "reachable": 21
+    }
+   }
+  },
+  "Dibellaseum": {
+   "name": "Dibellaseum",
+   "revision": "a6cc878fcfa4350888294f6231e2a10b02043a64d84e5a7224495de28430985c",
+   "slot": "Dibellaseum/entry.1",
+   "objects": [
+    "reserves/0/DibellaShrine",
+    "reserves/2/tomeContainer",
+    "reserves/8/choirSeat1",
+    "reserves/10/choirSeat2"
+   ],
+   "actors": [
+    "reserves/1/DibellaShrineAccess",
+    "reserves/3/tomeContainerAccess",
+    "reserves/4/spellIdle",
+    "reserves/5/spellIdleAccess",
+    "reserves/6/restorationIdle",
+    "reserves/7/restorationIdleAccess",
+    "reserves/9/choirSeat1Access",
+    "reserves/11/choirSeat2Access",
+    "reserves/12/musicIdle",
+    "reserves/13/musicIdleAccess",
+    "reserves/14/privatePrayer",
+    "reserves/15/privatePrayerAccess"
+   ],
+   "markers": 19,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 2460,
+     "sha256": "fadf8f71a41dbb1c84c69b5fbbe1b6570faac1156963f06bb7e0f0a65c9de1b3",
+     "issues": [],
+     "checks": 2381,
+     "reachable": 19
+    }
+   }
+  },
+  "Retreat": {
+   "name": "Cloister -1",
+   "revision": "455c20cf7f16f09bb6ae61983e2935335fea98fd5b038dafea280388cecc478b",
+   "slot": "Cloister -1/entry.1",
+   "objects": [
+    "reserves/0/singleBed"
+   ],
+   "actors": [
+    "reserves/1/singleBedAccess",
+    "reserves/2/prayerIdle",
+    "reserves/3/prayerIdleAccess"
+   ],
+   "markers": 4,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 264,
+     "sha256": "b43472d34cbf91fa6ff36135fdcf81b1c3b5390f0fa73f057db6a20b653dd9ef",
+     "issues": [],
+     "checks": 69,
+     "reachable": 4
+    }
+   }
+  },
+  "Vesting": {
+   "name": "Cloister 1",
+   "revision": "2516b63c8a4878110b42b3676fd1e97ac302c539aad5a25f95bb553a8f1d723d",
+   "slot": "Cloister 1/entry.1",
+   "objects": [
+    "reserves/0/linenContainer"
+   ],
+   "actors": [
+    "reserves/1/linenContainerAccess",
+    "reserves/2/changingIdle",
+    "reserves/3/changingIdleAccess"
+   ],
+   "markers": 5,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 336,
+     "sha256": "f2bdb297ffa412b383ea2ba5c09299a093a096b8185dd2c6c5f78de4cbc44571",
+     "issues": [],
+     "checks": 98,
+     "reachable": 5
+    }
+   }
+  },
+  "Custody": {
+   "name": "Jail",
+   "revision": "7371b9b79c2cb7ac888340f5d8b38ca4dff5d664812652a9b2132953e07d5d8f",
+   "slot": "Jail/entry.1",
+   "objects": [
+    "reserves/0/desk wicket",
+    "reserves/1/search gate",
+    "reserves/2/staff gate",
+    "reserves/3/evidence gate",
+    "reserves/4/left gate",
+    "reserves/5/warder bunk -1",
+    "reserves/6/evidence STOL",
+    "reserves/7/right gate",
+    "reserves/8/warder bunk 1",
+    "reserves/9/evidence PLCN",
+    "reserves/10/left prison bed",
+    "reserves/11/right prison bed"
+   ],
+   "actors": [
+    "reserves/12/guard",
+    "reserves/13/prisoner",
+    "reserves/14/release",
+    "reserves/15/sentence"
+   ],
+   "markers": 17,
+   "conflicts": [
+    {
+     "marker": "foot",
+     "object": "reserves/2/staff gate",
+     "bodyGap": -0.276643
+    },
+    {
+     "marker": "evidenceGate",
+     "object": "reserves/3/evidence gate",
+     "bodyGap": -0.457143
+    }
+   ],
+   "status": "review",
+   "streams": {
+    "collision": {
+     "triangles": 1764,
+     "sha256": "e5793392f7aac28c473c9e2846383fd94369bf4756871cf2de857dac73d22e55",
+     "issues": [
+      "reach/guard",
+      "reach/inspection",
+      "reach/leftCell",
+      "reach/rightCell",
+      "reach/sentence",
+      "reach/prisoner",
+      "reach/foot",
+      "reach/landing",
+      "reach/bunkOne",
+      "reach/bunkTwo",
+      "reach/evidenceGate",
+      "reach/stolen",
+      "reach/inventory",
+      "reach/turn",
+      "corridor/escort",
+      "corridor/release",
+      "corridor/desk",
+      "corridor/stair",
+      "corridor/evidence",
+      "body/foot",
+      "body/evidenceGate",
+      "body/line/escort",
+      "body/line/release",
+      "body/line/desk",
+      "body/line/staff",
+      "body/line/stair",
+      "body/line/evidence"
+     ],
+     "checks": 344,
+     "reachable": 3
+    }
+   }
+  },
+  "WatchCellar": {
+   "name": "South Watch",
+   "revision": "ace8a342dbf12d5e21e0a9178b93e87d76d19988e9b76aac7d53da1bf3e6f8b6",
+   "slot": "Watch/trap.1",
+   "objects": [
+    "reserves/0/smugglers chest"
+   ],
+   "actors": [
+    "reserves/1/lock access",
+    "reserves/2/sentry marker",
+    "reserves/3/follower marker",
+    "reserves/4/ladder return marker"
+   ],
+   "markers": 13,
+   "conflicts": [],
+   "status": "sampled routes clear",
+   "streams": {
+    "collision": {
+     "triangles": 1776,
+     "sha256": "e8862422376ac77b1faae670a71e979f5f9423b53b6f539a0d9dbca965d6e68e",
+     "issues": [],
+     "checks": 2226,
+     "reachable": 13
+    }
+   }
+  }
+ }
+}

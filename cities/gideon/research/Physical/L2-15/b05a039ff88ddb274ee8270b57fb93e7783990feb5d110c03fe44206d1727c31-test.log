@@ -1,0 +1,15 @@
+test_far_only_regression (test_waterline.PackedWaterline.test_far_only_regression) ... ok
+test_hood_cannot_conceal_submerged_sole (test_waterline.PackedWaterline.test_hood_cannot_conceal_submerged_sole) ... ok
+test_misplaced_and_missing_assets (test_waterline.PackedWaterline.test_misplaced_and_missing_assets) ... ok
+test_raft_platform_reserve_excludes_floating_logs (test_waterline.PackedWaterline.test_raft_platform_reserve_excludes_floating_logs) ... ok
+test_transforms_and_both_streams (test_waterline.PackedWaterline.test_transforms_and_both_streams) ... ok
+test_water_mismatch_and_no_reserve (test_waterline.PackedWaterline.test_water_mismatch_and_no_reserve) ... ok
+test_bound_raft_platform (test_dry_boats.Hull.test_bound_raft_platform) ... ok
+test_collision_beam_matches_timber_axes (test_dry_boats.Hull.test_collision_beam_matches_timber_axes) ... ok
+test_dry_well_at_both_levels (test_dry_boats.Hull.test_dry_well_at_both_levels) ... ok
+test_slip_handrail_core (test_dry_boats.Hull.test_slip_handrail_core) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 7.772s
+
+OK

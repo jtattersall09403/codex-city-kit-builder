@@ -1,0 +1,17 @@
+light and passages Tenement 24 [('paired', 'ashlarlight'), ('paired', 'ochrelightB'), ('paired', 'ochrelight'), ('paired', 'ochrelight'), ('paired', 'RimLink1e73f1f9e8d6')] [0. 0.]
+light and passages Tenement 39 [('paired', 'bricklight'), ('paired', 'bricklightB')] [0.]
+light and passages Tenement 41 [('paired', 'ashlarlight'), ('paired', 'ashlarlight'), ('paired', 'ashlarlight'), ('paired', 'ashlarlight'), ('paired', 'plasterlightB'), ('paired', 'plasterlight'), ('paired', 'plasterlightB'), ('paired', 'plasterlight'), ('paired', 'plasterlightB'), ('paired', 'RimLink1e73f1f9e8d6')] [0.]
+light and passages Smithy [('paired', 'bricklight'), ('paired', 'bricklight'), ('paired', 'bricklight'), ('paired', 'bricklightB'), ('paired', 'bricklight')] []
+Ruction flanks 2.45 rightmost cut -1.716 clear to route center 1.2588
+Ruction flanks 2.959 rightmost cut -1.716 clear to route center 1.2588
+Ruction flanks 3.15 rightmost cut -1.716 clear to route center 1.2588
+Ruction flanks 4.1 rightmost cut -1.716 clear to route center 1.2588
+lights 23 false daylight 0
+stock Smithy gully [-0.002]
+stock Smithy shoulder [0.126 0.125 0.078 0.075]
+stock Smithy pad [0.018 0.067 0.067 0.   ]
+Smithy triangle count 8607
+stock Tenement 41 gully [-0.023]
+stock Tenement 41 shoulder [0.092 0.12  0.117 0.093]
+stock Tenement 41 pad [-0.001  0.001 -0.001  0.   ]
+Tenement 41 triangle count 4240

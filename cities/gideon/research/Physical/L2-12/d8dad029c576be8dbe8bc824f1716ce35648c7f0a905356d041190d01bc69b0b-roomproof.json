@@ -1,0 +1,244 @@
+{
+ "C09-HomeCastleBankFactors": {
+  "version": "20d0ab9c454d71b2a71bb1cd58e9963518ec4d2dfd4c064dc06ac39c7f27792a",
+  "markers": 9,
+  "render": {
+   "ok": true,
+   "issues": [],
+   "sha": "a16fbea5460f13922f6dc09c4f57039d501b7d1f54688c65c7e11f05cf0b69b1",
+   "faces": 44614,
+   "samples": 725,
+   "solved": 9
+  },
+  "collision": {
+   "ok": true,
+   "issues": [],
+   "sha": "d6fd5a319c2331643d4ea32348a16c2db8ad4dddd1131dd3f3d8edd0b1df9a43",
+   "faces": 876,
+   "samples": 723,
+   "solved": 9
+  },
+  "enclosureRays": 147456,
+  "misses": 0
+ },
+ "C09-HomeCastleBankTallyHouse": {
+  "version": "20d0ab9c454d71b2a71bb1cd58e9963518ec4d2dfd4c064dc06ac39c7f27792a",
+  "markers": 9,
+  "render": {
+   "ok": true,
+   "issues": [],
+   "sha": "2f7d5e7495c743007de0f5b33c3f0c33c4cb9062bf05a186d902fcb367c5f779",
+   "faces": 45933,
+   "samples": 732,
+   "solved": 9
+  },
+  "collision": {
+   "ok": true,
+   "issues": [],
+   "sha": "5355ec122c8e00bd96b6fb8c4171a51e57050850452c6b3172ac7372ece45d0d",
+   "faces": 876,
+   "samples": 727,
+   "solved": 9
+  },
+  "enclosureRays": 147456,
+  "misses": 0
+ },
+ "C01-HomeCastleBankFactors": {
+  "version": "20d0ab9c454d71b2a71bb1cd58e9963518ec4d2dfd4c064dc06ac39c7f27792a",
+  "markers": 11,
+  "render": {
+   "ok": true,
+   "issues": [],
+   "sha": "4d3944c4b70004784107ff1087b453df7853f56725c07fa1ddd17032f408386e",
+   "faces": 53236,
+   "samples": 962,
+   "solved": 11
+  },
+  "collision": {
+   "ok": true,
+   "issues": [],
+   "sha": "ccb1570e616f0ec9ad53456562a9adbd79e7703c57bf579e7fd6ddb429443689",
+   "faces": 1308,
+   "samples": 943,
+   "solved": 11
+  },
+  "enclosureRays": 180224,
+  "misses": 0
+ },
+ "convex-HomeCastleBankFactors0": {
+  "version": "20d0ab9c454d71b2a71bb1cd58e9963518ec4d2dfd4c064dc06ac39c7f27792a",
+  "markers": 9,
+  "render": {
+   "ok": true,
+   "issues": [],
+   "sha": "59035530a1c6cb2c1ae94a98d37550d614203d7f181f436c878bfcd6006975ed",
+   "faces": 45242,
+   "samples": 726,
+   "solved": 9
+  },
+  "collision": {
+   "ok": true,
+   "issues": [],
+   "sha": "3579627707c80cab1517be2ff698fb86a6ba90eac31be732eddc050fe8ab85da",
+   "faces": 876,
+   "samples": 719,
+   "solved": 9
+  },
+  "enclosureRays": 147456,
+  "misses": 0
+ },
+ "convex-HomeCastleBankTallyHouse0": {
+  "version": "20d0ab9c454d71b2a71bb1cd58e9963518ec4d2dfd4c064dc06ac39c7f27792a",
+  "markers": 9,
+  "render": {
+   "ok": true,
+   "issues": [],
+   "sha": "68b478c5deabb6e683e0d506e6cdd9f156bf826351d07cd0162e0cd70a683c2f",
+   "faces": 47791,
+   "samples": 724,
+   "solved": 9
+  },
+  "collision": {
+   "ok": true,
+   "issues": [],
+   "sha": "f9f06d52c33e2bfda6aa08716e5045551619f3e040b93b83e8a979c7b5d9d965",
+   "faces": 1260,
+   "samples": 724,
+   "solved": 9
+  },
+  "enclosureRays": 147456,
+  "misses": 0
+ },
+ "convex-HomeCastleBankFactors1": {
+  "version": "20d0ab9c454d71b2a71bb1cd58e9963518ec4d2dfd4c064dc06ac39c7f27792a",
+  "markers": 9,
+  "render": {
+   "ok": true,
+   "issues": [],
+   "sha": "323352ec1680f70def971ea7ebd70ebc6220d611584cce552ac901782c23a666",
+   "faces": 46587,
+   "samples": 721,
+   "solved": 9
+  },
+  "collision": {
+   "ok": true,
+   "issues": [],
+   "sha": "2e12ada5b1503d4aaa09f457b2c2387a7bd97a7c92652670867b41e21c358a2e",
+   "faces": 1260,
+   "samples": 724,
+   "solved": 9
+  },
+  "enclosureRays": 147456,
+  "misses": 0
+ },
+ "convex-HomeCastleBankTallyHouse1": {
+  "version": "20d0ab9c454d71b2a71bb1cd58e9963518ec4d2dfd4c064dc06ac39c7f27792a",
+  "markers": 9,
+  "render": {
+   "ok": true,
+   "issues": [],
+   "sha": "3774e8641c17cd5335047a3e9120fd7b4cea6631eb0d06d510fd77d078a8d1de",
+   "faces": 46376,
+   "samples": 728,
+   "solved": 9
+  },
+  "collision": {
+   "ok": true,
+   "issues": [],
+   "sha": "857ca4656e46d1cbc2fe6da883d33ad3d98d5721bb493d4d03c080958ce16ef3",
+   "faces": 876,
+   "samples": 724,
+   "solved": 9
+  },
+  "enclosureRays": 147456,
+  "misses": 0
+ },
+ "concave-HomeCastleBankFactors0": {
+  "version": "20d0ab9c454d71b2a71bb1cd58e9963518ec4d2dfd4c064dc06ac39c7f27792a",
+  "markers": 9,
+  "render": {
+   "ok": true,
+   "issues": [],
+   "sha": "59035530a1c6cb2c1ae94a98d37550d614203d7f181f436c878bfcd6006975ed",
+   "faces": 45242,
+   "samples": 726,
+   "solved": 9
+  },
+  "collision": {
+   "ok": true,
+   "issues": [],
+   "sha": "3579627707c80cab1517be2ff698fb86a6ba90eac31be732eddc050fe8ab85da",
+   "faces": 876,
+   "samples": 719,
+   "solved": 9
+  },
+  "enclosureRays": 147456,
+  "misses": 0
+ },
+ "concave-HomeCastleBankTallyHouse0": {
+  "version": "20d0ab9c454d71b2a71bb1cd58e9963518ec4d2dfd4c064dc06ac39c7f27792a",
+  "markers": 9,
+  "render": {
+   "ok": true,
+   "issues": [],
+   "sha": "38820701be51e23900e46300e703ab3c50dc676640934da2788c2302c85706c0",
+   "faces": 46281,
+   "samples": 724,
+   "solved": 9
+  },
+  "collision": {
+   "ok": true,
+   "issues": [],
+   "sha": "97759bc0871deda91ceaf4a96c96b09593a983e4be4edf95db3a17867a969336",
+   "faces": 1044,
+   "samples": 724,
+   "solved": 9
+  },
+  "enclosureRays": 147456,
+  "misses": 0
+ },
+ "concave-HomeCastleBankFactors1": {
+  "version": "20d0ab9c454d71b2a71bb1cd58e9963518ec4d2dfd4c064dc06ac39c7f27792a",
+  "markers": 9,
+  "render": {
+   "ok": true,
+   "issues": [],
+   "sha": "89d7b65853f09479dd5fe12a94d57f5488630e95732bd2bfbe2a21a510e74f66",
+   "faces": 45116,
+   "samples": 709,
+   "solved": 9
+  },
+  "collision": {
+   "ok": true,
+   "issues": [],
+   "sha": "f52a23d406ae2cc461c88cb237b3741dddb3b0720d1e8425c1bc1f3affcbba4a",
+   "faces": 1044,
+   "samples": 718,
+   "solved": 9
+  },
+  "enclosureRays": 147456,
+  "misses": 0
+ },
+ "concave-HomeCastleBankTallyHouse1": {
+  "version": "20d0ab9c454d71b2a71bb1cd58e9963518ec4d2dfd4c064dc06ac39c7f27792a",
+  "markers": 9,
+  "render": {
+   "ok": true,
+   "issues": [],
+   "sha": "3774e8641c17cd5335047a3e9120fd7b4cea6631eb0d06d510fd77d078a8d1de",
+   "faces": 46376,
+   "samples": 728,
+   "solved": 9
+  },
+  "collision": {
+   "ok": true,
+   "issues": [],
+   "sha": "857ca4656e46d1cbc2fe6da883d33ad3d98d5721bb493d4d03c080958ce16ef3",
+   "faces": 876,
+   "samples": 724,
+   "solved": 9
+  },
+  "enclosureRays": 147456,
+  "misses": 0
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "pose": [
+  2,
+  1,
+  1.9,
+  17
+ ],
+ "houses": [
+  {
+   "id": "West",
+   "type": "hut",
+   "x": -13,
+   "width": 5.68,
+   "count": 1,
+   "height": 0.95,
+   "porched": false,
+   "trim": "lozenge"
+  },
+  {
+   "id": "Middle",
+   "type": "hut",
+   "x": 1,
+   "width": 7.43,
+   "count": 3,
+   "height": 1.16,
+   "hearth": true,
+   "ruin": {
+    "height": 7.59,
+    "depth": 1.48
+   }
+  },
+  {
+   "id": "East",
+   "type": "outshut",
+   "x": 16,
+   "width": 5.42,
+   "depth": 4.37,
+   "rise": 1.81,
+   "hearth": true,
+   "bench": 1,
+   "ruin": {
+    "height": 6.61,
+    "depth": 0.74
+   },
+   "trim": "straw"
+  }
+ ]
+}

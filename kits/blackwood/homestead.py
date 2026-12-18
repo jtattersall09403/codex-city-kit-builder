@@ -57,7 +57,28 @@ class House:
   self.views['Work']=[[W-.68,-.674 if d==1 else -.877,1.55],[-W+.802,.175,1.449],19]
   self.views['Entry']=[[-W+1.091,-.676 if d==1 else -1.502,1.66],[W-.788,-.475,1.446],20]
   self.programme()
+  if 'occupancyFit' in spec:self.fit_occupancy(spec['occupancyFit'])
   if self.levels>1:self.views['Loft']=[[W-.885,-.718 if d==1 else -1.667,H+1.585],[-W+.681,.122,H+1.413],20]
+ def fit_occupancy(self,data):
+  """Adjust measured use points without moving structural door or stair datums.
+
+  A check is a standing approach. A reserved object or actor keeps its role
+  and complete dimensions. Re-run bearing and occupied travel on both meshes.
+  """
+  if not isinstance(data,dict) or set(data)-{'checks','places'}:raise ValueError('occupancy fields')
+  def pose(v,size):
+   if (not isinstance(v,list) or len(v)!=size or any(type(n) not in (int,float) for n in v)
+       or not np.isfinite(v).all() or not 0<=v[2]<self.levels*H
+       or abs(v[0])>self.W or abs(v[1])>self.D):raise ValueError('occupancy pose')
+   return list(v)
+  for key,v in data.get('checks',{}).items():
+   if key not in self.checks or key.startswith(('foot','landing','return','gallery')):
+    raise ValueError('unknown or structural approach '+key)
+   self.checks[key]=pose(v,3)
+  for role,v in data.get('places',{}).items():
+   matches=[q for q in self.reserves if q['role']==role]
+   if len(matches)!=1:raise ValueError('expected unique reservation '+role)
+   matches[0]['position']=pose(v,4)
  def room(self):
   return dict(services=self.spec.get('services',[]),exposure=.065 if self.levels>1 else .31,shell=self.shell,exterior=self.name,door='Leaf',transform=self.entry,arrival=self.arrival,
               views=self.views,reserves=self.reserves,checks=self.checks,routes=self.routes,
@@ -79,6 +100,7 @@ class House:
        continue
       for l,c in enumerate(m):
        with f.at((l-(len(m)-1)/2)*3.2,0):
+        if i==2 and getattr(self,'rear',None) and self.rear(f,j,l,c,mat):continue
         bay(f,c,mat,rank=self.spec['rank'],brace=i==0)
     for x in np.arange(-W+3.2,W-.1,3.2):
      far=self.stairy if j+1<self.levels else D-.083
@@ -94,6 +116,7 @@ class House:
 
   self.fitting(f)
   if self.wing:wing(f,self.wing,self.openSide)
+  if getattr(self,'extension',None):self.extension(f)
  def programme(self):
   W,D=self.W,self.D
   rank=self.spec['rank'];s=self.spec
@@ -201,12 +224,13 @@ class House:
    self.views['Lab']=[[1.413,-1.517,1.539],[5.329,-.182,1.274],18]
  def fitting(self,f):
   W,D=self.W,self.D
-  x,y=self.spec['flue']
-  if self.n==2 and self.thin and self.levels>1:vent(f,x,y)
-  else:
-   v=0 if self.thin else -1.249 if self.n==2 else (.167 if self.trade=='factor' else -.165)
-   with f.at(-W,v,0,-pi/2):hearth(f,W+x,y-v,self.levels,self.spec['trade']=='bake')
-  f.socket('flue',x,y,H*self.levels)
+  if self.spec['flue'] is not None:
+   x,y=self.spec['flue']
+   if self.n==2 and self.thin and self.levels>1:vent(f,x,y)
+   else:
+    v=0 if self.thin else -1.249 if self.n==2 else (.167 if self.trade=='factor' else -.165)
+    with f.at(-W,v,0,-pi/2):hearth(f,W+x,y-v,self.levels,self.spec['trade']=='bake')
+   f.socket('flue',x,y,H*self.levels)
   for r in self.reserves:f.socket('reserve-'+r['role'].replace(' ','-'),*r['position'])
   with f.at(self.bench,-D if not self.under else .906,0,0 if not self.under else pi):
    if self.trade in ('herbs','factor'):pass
@@ -418,7 +442,13 @@ def wing(f,w,side):
  def pos(a,b,t):return (1-t)*a+t*b
  def plank(m,z0,z1):
   if m=='flags':settled_flags.splayed(f,poly,z1-z0,stone='freestone',seed=w['name'])
+  elif w.get('turn') and not f.lod:
+   from street_turn import deck
+   deck(f,poly,z0,z1)
   else:f.loft(m,[[(*v,z) for v in poly] for z in [z0,z1]])
+  if w.get('turn'):
+   from street_turn import support
+   return support(f,poly,z0,z1)
   # A splayed room has no single rectangular collision box. The narrow
   # strips abut within the wall thickness and overlap at cut edges.
   n=ceil(np.ptp(poly[:,0])/.081)
@@ -432,7 +462,9 @@ def wing(f,w,side):
    plank('oak' if j else 'flags',-.174,0)
    for idx,(l,r) in enumerate([(p,a),(a,b),(b,q),(q,p)]):
     if idx==(1 if west else 3):continue
-    dist=np.linalg.norm(r-l);n=max(1,round(dist/3.2));width=dist/n
+    dist=np.linalg.norm(r-l);n=max(1,round(dist/3.2))
+    if w.get('turn') and idx in (0,2):n=w['counts'][idx//2]
+    width=dist/n
     for i in range(n):
      with f.at(*pos(l,r,(i+.5)/n),0,atan2(*(r-l)[::-1])):
       kind='S' if idx%2 or (idx==2 and (i%2 or not j)) or width<2.22 else 'W'

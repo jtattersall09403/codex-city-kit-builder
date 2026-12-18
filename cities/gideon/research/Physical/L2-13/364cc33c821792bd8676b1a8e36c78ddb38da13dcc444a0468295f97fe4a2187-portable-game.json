@@ -1,0 +1,199 @@
+{
+ "Binders/West": {
+  "reserves": 4,
+  "controls": 9,
+  "routes": [
+   "rise0",
+   "through"
+  ],
+  "conflicts": [],
+  "bearing": [],
+  "enclosure": {
+   "arrival": [
+    0,
+    0.575
+   ],
+   "Hearth": [
+    0,
+    0.609
+   ],
+   "Rise": [
+    0,
+    0.578
+   ],
+   "Work": [
+    0,
+    0.545
+   ],
+   "Entry": [
+    0,
+    0.361
+   ],
+   "Craft": [
+    0,
+    0.542
+   ],
+   "Loft": [
+    0,
+    0.696
+   ],
+   "Rear": [
+    0,
+    0.89
+   ]
+  },
+  "render": {
+   "triangles": 65788,
+   "spans": 15871,
+   "issues": [],
+   "contacts": {}
+  },
+  "collision": {
+   "triangles": 1548,
+   "spans": 16837,
+   "issues": [],
+   "contacts": {}
+  },
+  "openings": {
+   "paired": 8
+  },
+  "floor": [
+   3.398996591567993,
+   3.4026575088500977
+  ],
+  "ceiling": [
+   5.841824531555176,
+   6.0115790367126465
+  ]
+ },
+ "Binders/Middle": {
+  "reserves": 4,
+  "controls": 10,
+  "routes": [
+   "rise0",
+   "through"
+  ],
+  "conflicts": [],
+  "bearing": [],
+  "enclosure": {
+   "arrival": [
+    0,
+    0.755
+   ],
+   "Rise": [
+    0,
+    0.755
+   ],
+   "Work": [
+    0,
+    0.546
+   ],
+   "Entry": [
+    0,
+    0.734
+   ],
+   "Craft": [
+    0,
+    0.28
+   ],
+   "Loft": [
+    0,
+    0.696
+   ],
+   "Rear": [
+    0,
+    0.897
+   ]
+  },
+  "render": {
+   "triangles": 73328,
+   "spans": 32725,
+   "issues": [],
+   "contacts": {}
+  },
+  "collision": {
+   "triangles": 1884,
+   "spans": 34001,
+   "issues": [],
+   "contacts": {}
+  },
+  "openings": {
+   "paired": 11
+  },
+  "floor": [
+   3.397493600845337,
+   3.4011082649230957
+  ],
+  "ceiling": [
+   5.8401384353637695,
+   6.01071834564209
+  ]
+ },
+ "Binders/East": {
+  "reserves": 4,
+  "controls": 10,
+  "routes": [
+   "rise0",
+   "through"
+  ],
+  "conflicts": [],
+  "bearing": [],
+  "enclosure": {
+   "arrival": [
+    0,
+    0.579
+   ],
+   "Hearth": [
+    0,
+    0.61
+   ],
+   "Rise": [
+    0,
+    0.582
+   ],
+   "Work": [
+    0,
+    0.546
+   ],
+   "Entry": [
+    0,
+    0.36
+   ],
+   "Craft": [
+    0,
+    0.28
+   ],
+   "Loft": [
+    0,
+    0.695
+   ],
+   "Rear": [
+    0,
+    0.892
+   ]
+  },
+  "render": {
+   "triangles": 67360,
+   "spans": 26966,
+   "issues": [],
+   "contacts": {}
+  },
+  "collision": {
+   "triangles": 1464,
+   "spans": 27699,
+   "issues": [],
+   "contacts": {}
+  },
+  "openings": {
+   "paired": 8
+  },
+  "floor": [
+   3.3978359699249268,
+   3.401186943054199
+  ],
+  "ceiling": [
+   5.840747833251953,
+   6.01146125793457
+  ]
+ }
+}

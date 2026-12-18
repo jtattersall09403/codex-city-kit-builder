@@ -27,7 +27,7 @@ def pose(row, anchor):
     """Compose local offsets with the actual placed scale before the yaw."""
     _,x,y,z,a,_,sx,sy,sz = row
     u,v,w,b = anchor
-    if min(sx,sy,sz)<=0:
+    if min(sx,sy,sz)<=0 or not all(map(math.isfinite,(x,y,z,a,sx,sy,sz,u,v,w,b))):
         raise ValueError('Invalid banner scale')
     c,s = math.cos(a),math.sin(a)
     yaw = a + math.atan2(sy*math.sin(b),sx*math.cos(b))
@@ -70,6 +70,9 @@ class Rails(Fabric):
         if fn.__name__=='standard':
             kind,local,w,h,motif = 'sanctuary hanging',(0,0,0),p['w'],p['h'],'martius-lily'
         elif fn.__name__=='seal':
+            # The first point is at 1/4 drop far, 1/9 near. The last point
+            # is the common upper-left corner at the rail in both cuts.
+            witness=points[3]
             kind,local,w,h,motif = 'judicial seal',(0,0,.071),.959,2.79,'council-fronds'
         elif fn.__name__=='banner':
             kind,local,w,h,motif = 'woven hanging',(p['x'],p['y'],p['top']),p['w'],p['h'],'marsh-weave'
@@ -87,6 +90,7 @@ class Rails(Fabric):
     sheet=face
 
 def embedded(shell,operator):
+    """Return kind, rail pose, width, drop, source, motif, material and witness."""
     import tribunal,reedrooms,sanctuary,undercroft
     lib={}
     module={m.__name__:m for m in (tribunal,reedrooms,sanctuary,undercroft)}[operator]
@@ -97,10 +101,16 @@ def embedded(shell,operator):
 
 
 def verify(path,piece,panels):
-    """Check every replayed corner against the baked near mesh after relief."""
-    stream=np.memmap(path/'city0.bin',dtype='<f4',mode='r').reshape(-1,8)
+    """Check every replayed corner against both available cuts after relief."""
+    for level in ('0','1'):
+        if level=='1' and level not in piece:
+            continue
+        stream=np.memmap(path/f'city{level}.bin',mode='r',dtype='<f4').reshape(-1,8)
+        verify_cut(stream,piece[level],panels,path)
+
+def verify_cut(stream,groups,panels,path):
     for *_,material,witness in panels:
-        for mat,offset,n in piece['0']:
+        for mat,offset,n in groups:
             if material!=mat:
                 continue
             vertices=stream[offset//32:offset//32+n,:3]
@@ -110,9 +120,16 @@ def verify(path,piece,panels):
             raise ValueError(('Unverified banner corner',str(path),material,witness))
 
 
-def index(db,city,positions,rooms=None,*,atlas=Path('atlas')):
-    """Called after motifs.index. Reads source constructors and packed artifacts only."""
-    if len(positions)!=len(city['layout']):
+def index(db,city,positions,rooms=None,*,atlas=Path('atlas'),exterior=None,interiors=None):
+    """Called after motifs.index. Alternate stock passes its own rail table.
+    Use a separate operator -> collector dict for custom interior cloth.
+    A collector takes a shell and returns tuples as documented in embedded.
+    No implicit heraldry or swatches when supplying a replacement table.
+    """
+    defaults=exterior is None
+    rails=EXTERIOR if defaults else exterior
+    operators=OPERATORS if interiors is None and defaults else (interiors or {})
+    if len(positions)!=len(city['layout']) or len(set(positions))!=len(positions):
         raise ValueError('Banner placement index mismatch')
     db.execute("""CREATE TABLE banner(
         id TEXT PRIMARY KEY,state TEXT CHECK(state IN ('installed','reserved','candidate')),
@@ -126,7 +143,11 @@ def index(db,city,positions,rooms=None,*,atlas=Path('atlas')):
         scales=row[6:] if state!='candidate' else (None,)*3
         details=dict(details,frame='shell' if shell else 'survey',carrierPose=row[1:5])
         if w is not None:
-            w*=math.hypot(row[6]*math.cos(point[3]-row[4]),row[7]*math.sin(point[3]-row[4]))
+            # Stretch the LOCAL rail direction. The world yaw already
+            # includes one anisotropic scaling and must not be reused.
+            if not (0<w<math.inf and 0<h<math.inf):raise ValueError(('Invalid cloth dimensions',identity))
+            heading=details['local'][3]
+            w*=math.hypot(row[6]*math.cos(heading),row[7]*math.sin(heading))
             h*=row[8]
         db.execute('INSERT INTO banner VALUES ('+','.join('?'*23)+')',
                    (identity,state,kind,attachment,pid,ordinal,row[5],shell,slot,row[0],*point,
@@ -141,20 +162,20 @@ def index(db,city,positions,rooms=None,*,atlas=Path('atlas')):
         for j,(role,*local) in enumerate(piece.get('sockets',[])):
             if role=='banner':
                 sockets.append((i,j,pose(row,local)))
-        if key not in EXTERIOR and key!='RimValance':
+        if key not in rails and not (defaults and key=='RimValance'):
             continue
-        swatches=key=='RimValance'
+        swatches=defaults and key=='RimValance'
         for n in range(7 if swatches else 1):
             if swatches:
                 kind,local,w,h='draper swatch',((n-3)*.232,-.282,3.015,0),.23,.547+.051*math.cos(1.96*n)
                 source,motif,mat='rings.valance',None,'straw' if n%2 else 'madder'
             else:
-                kind,local,w,h,source,motif,mat=EXTERIOR[key]
-            if not any(m==mat and count for m,_,count in piece['0']):
+                kind,local,w,h,source,motif,mat=rails[key]
+            cuts=('0','1') if '1' in piece else ('0',)
+            if not all(any(m==mat and count for m,_,count in piece.get(level,())) for level in cuts):
                 raise ValueError(('Missing cloth',pid,mat))
             point=pose(row,local)
-            if key=='RimBanner':
-                used.append(point)
+            used.append(point)
             action=('Replace the entire valance reference or rebuild its seven swatches together.'
                     if swatches else 'Swap this separate reference at its carrier pose and preserve the mounting offset.')
             add(pid+'/cloth/'+str(n+1),'installed',kind,'assembly' if swatches else 'separate',
@@ -184,10 +205,10 @@ def index(db,city,positions,rooms=None,*,atlas=Path('atlas')):
     if {r['shell'] for r in entries.values()}!=set(rooms):
         raise ValueError('Banner shell index mismatch')
     for r in entries.values():
-        if r['operator'] not in OPERATORS:
+        if r['operator'] not in operators:
             continue
         shell=r['shell']
-        panels=embedded(shell,r['operator'])
+        panels=(embedded(shell,r['operator']) if interiors is None else interiors[r['operator']](shell))
         if not panels:
             continue
         path=root/shell/'atlas'

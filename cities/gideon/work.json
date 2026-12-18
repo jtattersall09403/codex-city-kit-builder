@@ -851,6 +851,40 @@
             "Review/Physical/L1-04/postdeck.json": "9ca779981fb89d2c7a9ca3ac5425b5976b1978a44e29852b052597ef531e1a91",
             "Review/Physical/L1-04/L1-04-159.json": "11d4ef5d293a9bdd056fc7a617c0b80d25dad0826d6575543e4eb36a31fb7bb6"
           }
+        },
+        {
+          "scope": "250303b108634fe6e1d192abfedd64445ffdefa0e3cb61311813ec89681aba64",
+          "reviewer": "Codex kit review 164",
+          "result": "8 Knee configurations compared with c83d846 in both profiles and distances. Placement records, packed vertices, UVs, sockets and collision match. New street turns are reviewed separately in L2-02.",
+          "original": "77c90f3c0ca0d1606a3e00ce0afaf305e9c8ae6c3d4d1d0b6d7df3c812ac013a",
+          "inputs": {
+            "src/carpenter.py": "bd88e3af27da2b62951333719e9b570faf91bbab83c123025b13d4eb290dada2",
+            "src/worked.py": "c5dfc9780977d9064f90e13376f878591e6fbfd9e7cfe9468c80c5ac954f91ef",
+            "src/relief.py": "516c0b78a66e09ca14feb326087459c29618d43776453ff8a8a088f5fb073db1",
+            "src/homestead.py": "a393a7cf58a022c6d912d90ef82b087debcc05bd6f9c813b043f415164620e0c"
+          },
+          "evidence": {
+            "Review/Physical/L1-04/8c3d47525e1f02a54e9acdac3596f8c1013298bc9b26f6a9f4fa436f843b0999-Knee-turn.json": "8c3d47525e1f02a54e9acdac3596f8c1013298bc9b26f6a9f4fa436f843b0999",
+            "Review/Physical/L1-04/postdeck.json": "9ca779981fb89d2c7a9ca3ac5425b5976b1978a44e29852b052597ef531e1a91",
+            "Review/Physical/L1-04/L1-04-159.json": "11d4ef5d293a9bdd056fc7a617c0b80d25dad0826d6575543e4eb36a31fb7bb6"
+          }
+        },
+        {
+          "scope": "250303b108634fe6e1d192abfedd64445ffdefa0e3cb61311813ec89681aba64",
+          "reviewer": "Codex kit review 164",
+          "result": "8 Knee configurations compared with c83d846 in both profiles and distances. Placement records, packed vertices, UVs, sockets and collision match. New street turns are reviewed separately in L2-02.",
+          "original": "77c90f3c0ca0d1606a3e00ce0afaf305e9c8ae6c3d4d1d0b6d7df3c812ac013a",
+          "inputs": {
+            "src/carpenter.py": "bd88e3af27da2b62951333719e9b570faf91bbab83c123025b13d4eb290dada2",
+            "src/worked.py": "c5dfc9780977d9064f90e13376f878591e6fbfd9e7cfe9468c80c5ac954f91ef",
+            "src/relief.py": "516c0b78a66e09ca14feb326087459c29618d43776453ff8a8a088f5fb073db1",
+            "src/homestead.py": "56054dff7be44ccdec00ee962b6dfa2e3be364e9b30c4abe6e5f8e05cddcc385"
+          },
+          "evidence": {
+            "Review/Physical/L1-04/8c3d47525e1f02a54e9acdac3596f8c1013298bc9b26f6a9f4fa436f843b0999-Knee-turn.json": "8c3d47525e1f02a54e9acdac3596f8c1013298bc9b26f6a9f4fa436f843b0999",
+            "Review/Physical/L1-04/postdeck.json": "9ca779981fb89d2c7a9ca3ac5425b5976b1978a44e29852b052597ef531e1a91",
+            "Review/Physical/L1-04/L1-04-159.json": "11d4ef5d293a9bdd056fc7a617c0b80d25dad0826d6575543e4eb36a31fb7bb6"
+          }
         }
       ],
       "reviewHistory": [
@@ -3609,6 +3643,36 @@
             "Review/Physical/L1-14/postdeck.json": "9ca779981fb89d2c7a9ca3ac5425b5976b1978a44e29852b052597ef531e1a91",
             "Review/Physical/L1-14/L1-14-159.json": "f7593e520b922146a869e8477befb54a3245d36b97af23cbe1dffd281128236b"
           }
+        },
+        {
+          "scope": "b46d21efdfd83f64f4fa683894feea5c9a413a12258b6c13aa291653c63f6831",
+          "reviewer": "Codex kit review 164",
+          "result": "16 Saddle configurations compared with c83d846 in both profiles and distances. Placement records, packed vertices, UVs, sockets and collision match. New street turns are reviewed separately in L2-02.",
+          "original": "97666c543ac5ce70502bdb1aedb48ccae64b87fd82b9da2721e40f1a38579fb9",
+          "inputs": {
+            "src/fittings.py": "e67cf67464e1e2acf10e7f288b64f0e81e7e51c7b238da48cb0e9fd80af37596",
+            "src/returns.py": "8faf1416497866e4d50ac6667ee569e5d56e426309896a63cd84ab19c594befa"
+          },
+          "evidence": {
+            "Review/Physical/L1-14/b299e8dae3926b3ebcdf0997c071715c968667e002745de01a47ebc9421da6da-Saddle-turn.json": "b299e8dae3926b3ebcdf0997c071715c968667e002745de01a47ebc9421da6da",
+            "Review/Physical/L1-14/postdeck.json": "9ca779981fb89d2c7a9ca3ac5425b5976b1978a44e29852b052597ef531e1a91",
+            "Review/Physical/L1-14/L1-14-159.json": "f7593e520b922146a869e8477befb54a3245d36b97af23cbe1dffd281128236b"
+          }
+        },
+        {
+          "scope": "b46d21efdfd83f64f4fa683894feea5c9a413a12258b6c13aa291653c63f6831",
+          "reviewer": "Codex kit review 164",
+          "result": "16 Saddle configurations compared with c83d846 in both profiles and distances. Placement records, packed vertices, UVs, sockets and collision match. New street turns are reviewed separately in L2-02.",
+          "original": "97666c543ac5ce70502bdb1aedb48ccae64b87fd82b9da2721e40f1a38579fb9",
+          "inputs": {
+            "src/fittings.py": "785d414f165487d269ae838f1303f4af85d22b9b82b496cbdb20d98d9b0cacd1",
+            "src/returns.py": "8faf1416497866e4d50ac6667ee569e5d56e426309896a63cd84ab19c594befa"
+          },
+          "evidence": {
+            "Review/Physical/L1-14/b299e8dae3926b3ebcdf0997c071715c968667e002745de01a47ebc9421da6da-Saddle-turn.json": "b299e8dae3926b3ebcdf0997c071715c968667e002745de01a47ebc9421da6da",
+            "Review/Physical/L1-14/postdeck.json": "9ca779981fb89d2c7a9ca3ac5425b5976b1978a44e29852b052597ef531e1a91",
+            "Review/Physical/L1-14/L1-14-159.json": "f7593e520b922146a869e8477befb54a3245d36b97af23cbe1dffd281128236b"
+          }
         }
       ]
     },
@@ -3898,38 +3962,136 @@
     {
       "id": "L2-01",
       "level": 2,
-      "status": "retest",
+      "status": "active",
       "title": "Prove the minimum reusable stock set",
       "area": "All kit families",
       "finding": "The catalogue has assembly trials. Deletion and alternate-site coverage remain separate checks.",
-      "next": "Remove each candidate duplicate and replay joins, arbitrary shapes and cut ends.",
+      "next": "Complete the functional redundancy review outside these examples, including high-cost lean-to details.",
       "accept": "Each retained piece has an irreplaceable role, alternate reuse proof and valid snaps.",
       "requires": [
         "L1-01"
       ],
       "tested": true,
       "evidence": [
-        "299 catalogue parts exercised in the previous assembly suite."
+        "299 catalogue parts exercised in the previous assembly suite.",
+        "All 434 earlier refits replayed. Their 6,594 placements exercise the 307-entry baseline. Nineteen dimensional roof presets match their constructors at both distances before packing.",
+        "Compared 95 placements with grouped variants. The 54 repeated cheek pieces admit 26 pairs or 18 triples. The pair trial preserves hulls and counts, with a shift under 3.1 micrometres.",
+        "450 trials across all 53 registered recipes. All 423 distinct names in 7,774 placements now resolve in a clean registry, including the record board and company emblem."
       ],
       "links": [
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "lod0",
+          "href": "L2016c8992d1e210.jpg"
+        },
+        {
+          "label": "lod1",
+          "href": "L2012c704e35b3bc.jpg"
+        },
+        {
+          "label": "lod0",
+          "href": "L20177632a7e3e1c.jpg"
+        },
+        {
+          "label": "lod1",
+          "href": "L2016ada1d6eb9ed.jpg"
         }
       ],
       "gates": [
         "kit",
         "reuse"
+      ],
+      "milestone": {
+        "reviewer": "Codex kit review 164",
+        "score": 83,
+        "scope": "3c3bd81e22b733de629772fc9dede563ddc522816055bc964b49db10bd29194a",
+        "majorOpen": true,
+        "result": "continue kit trials",
+        "measurement": "450 trials across all 53 registered recipes. All 423 distinct names in 7,774 placements now resolve in a clean registry, including the record board and company emblem.",
+        "comparison": "Replacing ReedVent saves 77 near triangles but loses a window socket. A separate lean-to trial preserved geometry yet changed 23 collision boxes to 20. All 98 overlapping builder comparisons agree.",
+        "remaining": "Complete the functional redundancy review outside these examples, including high-cost lean-to details.",
+        "inputs": {
+          "Review/refit.json": "9666acf08c59a23668f198b9896ea3ad62ad4608d63dec7707f6fff17eda748c",
+          "src/consolidate.py": "c3b534b66896a94132a5190f53da0fbabbfade94d6963fd9e86ea5fd4814447f",
+          "src/fit_test.py": "868a0470489ed56efd89310e77046bfc9851b257a80f1f65946f56abb0d96c9b",
+          "src/stock_trial.py": "aeff3fa90206af51480771d716589c189b99918ef75c53b3a2c4b526bd3b2cad",
+          "src/records.py": "e53d35e2d595434d6062cce09da803b4758dc5b0c37a8f5cc2c54f6debfc55fd"
+        },
+        "evidence": {
+          "Review/Physical/L2-01/01c19aa49911df6296b84a451a252cd7866854ea42a6a9238995354b25510fca-report.md": "01c19aa49911df6296b84a451a252cd7866854ea42a6a9238995354b25510fca",
+          "Review/Physical/L2-01/aa42c288b8da94c6135285f9c5318e251871bb0f369f0d864d0a50bdf3a3c1ff-fallback.json": "aa42c288b8da94c6135285f9c5318e251871bb0f369f0d864d0a50bdf3a3c1ff",
+          "Review/Physical/L2-01/34552d394d1e7b9e1dce6ccccb9106fd3464d9412a4fbfd74f640c51f4581cdf-alternates.json": "34552d394d1e7b9e1dce6ccccb9106fd3464d9412a4fbfd74f640c51f4581cdf",
+          "Review/Physical/L2-01/f3a0f55de812cd74c73a0671ac581505d7a1069fb4e65a98a29aeeabf0e89340-roofs.json": "f3a0f55de812cd74c73a0671ac581505d7a1069fb4e65a98a29aeeabf0e89340",
+          "Review/Physical/L2-01/3240db7113fcdf8c9d25583644273bb317561b1f2d5748ad5f8116e25974403c-costs.json": "3240db7113fcdf8c9d25583644273bb317561b1f2d5748ad5f8116e25974403c",
+          "Review/Physical/L2-01/ffe16946dbb49c1f0355c89a15ffd96e85f653952ccff4a561f68cab062771d7-trial.json": "ffe16946dbb49c1f0355c89a15ffd96e85f653952ccff4a561f68cab062771d7",
+          "Review/Physical/L2-01/01cd4d7270fdb650379e8073710b3da484a025ef109f0928392fa8835a823ac6-summary.json": "01cd4d7270fdb650379e8073710b3da484a025ef109f0928392fa8835a823ac6",
+          "Review/Physical/L2-01/53a0a0605ff2f42d6ebc87cc2c74506fd36c79a90a20f8c4b68d506923784fb0-after.json": "53a0a0605ff2f42d6ebc87cc2c74506fd36c79a90a20f8c4b68d506923784fb0",
+          "Review/Physical/L2-01/aeef8201b25915a55021ffbeb8a56acaf2732a0d06ebdf82e82f7a598551f83d-pairs.json": "aeef8201b25915a55021ffbeb8a56acaf2732a0d06ebdf82e82f7a598551f83d",
+          "Review/Physical/L2-01/e6ca13b3d064dcd0330c56b6863ba03d328d384201557dbd9e06f48af72cf38b-report.json": "e6ca13b3d064dcd0330c56b6863ba03d328d384201557dbd9e06f48af72cf38b",
+          "Review/Physical/L2-01/6c8992d1e210dfb62416bfabef9e0b8bc261d3f0570bb374849640c77dac2543-lod0.jpg": "6c8992d1e210dfb62416bfabef9e0b8bc261d3f0570bb374849640c77dac2543",
+          "Review/Physical/L2-01/2c704e35b3bc2298c6d6d4a43cf17fb7a71ef08c84f62d31be6dcd294fc40095-lod1.jpg": "2c704e35b3bc2298c6d6d4a43cf17fb7a71ef08c84f62d31be6dcd294fc40095",
+          "Review/Physical/L2-01/2380e832a9026cfbc9d848b8e9698d7494907eb84fc8a7ebb07e0a72817ac5b5-report.json": "2380e832a9026cfbc9d848b8e9698d7494907eb84fc8a7ebb07e0a72817ac5b5",
+          "Review/Physical/L2-01/77632a7e3e1c98089e62d5901a7fd562509587189ea02343fe1e1f5b4d2a22ae-lod0.jpg": "77632a7e3e1c98089e62d5901a7fd562509587189ea02343fe1e1f5b4d2a22ae",
+          "Review/Physical/L2-01/6ada1d6eb9ede5cdb0703dcc5658e20bda8033ea8f61055091fb2b59ce163122-lod1.jpg": "6ada1d6eb9ede5cdb0703dcc5658e20bda8033ea8f61055091fb2b59ce163122"
+        }
+      },
+      "reviewReceipt": "3d0682905d40d967374848f0eeb645470e32d2a2ea23fc09fe3622ba76b8725f",
+      "reviewHistory": [
+        {
+          "reviewer": "Codex kit review 164",
+          "score": 61,
+          "scope": "3c3bd81e22b733de629772fc9dede563ddc522816055bc964b49db10bd29194a",
+          "majorOpen": true,
+          "result": "continue kit trials",
+          "measurement": "All 434 earlier refits replayed. Their 6,594 placements exercise the 307-entry baseline. Nineteen dimensional roof presets match their constructors at both distances before packing.",
+          "comparison": "The survey distinguishes two gameplay markers from 305 physical keys. Eight unplaced single-trial names had a second placement test. Pose alone cannot demonstrate physical substitution.",
+          "remaining": "Check fitted alternatives in place and prove each socket or loss of function when substituting. Include the new stair drain and turning streets in the next inventory.",
+          "inputs": {
+            "Review/refit.json": "9666acf08c59a23668f198b9896ea3ad62ad4608d63dec7707f6fff17eda748c"
+          },
+          "evidence": {
+            "Review/Physical/L2-01/01c19aa49911df6296b84a451a252cd7866854ea42a6a9238995354b25510fca-report.md": "01c19aa49911df6296b84a451a252cd7866854ea42a6a9238995354b25510fca",
+            "Review/Physical/L2-01/aa42c288b8da94c6135285f9c5318e251871bb0f369f0d864d0a50bdf3a3c1ff-fallback.json": "aa42c288b8da94c6135285f9c5318e251871bb0f369f0d864d0a50bdf3a3c1ff",
+            "Review/Physical/L2-01/34552d394d1e7b9e1dce6ccccb9106fd3464d9412a4fbfd74f640c51f4581cdf-alternates.json": "34552d394d1e7b9e1dce6ccccb9106fd3464d9412a4fbfd74f640c51f4581cdf",
+            "Review/Physical/L2-01/f3a0f55de812cd74c73a0671ac581505d7a1069fb4e65a98a29aeeabf0e89340-roofs.json": "f3a0f55de812cd74c73a0671ac581505d7a1069fb4e65a98a29aeeabf0e89340",
+            "Review/Physical/L2-01/3240db7113fcdf8c9d25583644273bb317561b1f2d5748ad5f8116e25974403c-costs.json": "3240db7113fcdf8c9d25583644273bb317561b1f2d5748ad5f8116e25974403c"
+          }
+        },
+        {
+          "reviewer": "Codex kit review 164",
+          "score": 70,
+          "scope": "3c3bd81e22b733de629772fc9dede563ddc522816055bc964b49db10bd29194a",
+          "majorOpen": true,
+          "result": "continue kit trials",
+          "measurement": "Compared 95 placements with grouped variants. The 54 repeated cheek pieces admit 26 pairs or 18 triples. The pair trial preserves hulls and counts, with a shift under 3.1 micrometres.",
+          "comparison": "The grouped model saves draws without losing a bearing. It does not demonstrate that all other stock is necessary.",
+          "remaining": "Run removal and substitution tests on the expanded library and check snap coverage.",
+          "inputs": {
+            "Review/refit.json": "9666acf08c59a23668f198b9896ea3ad62ad4608d63dec7707f6fff17eda748c",
+            "src/consolidate.py": "c3b534b66896a94132a5190f53da0fbabbfade94d6963fd9e86ea5fd4814447f"
+          },
+          "evidence": {
+            "Review/Physical/L2-01/01c19aa49911df6296b84a451a252cd7866854ea42a6a9238995354b25510fca-report.md": "01c19aa49911df6296b84a451a252cd7866854ea42a6a9238995354b25510fca",
+            "Review/Physical/L2-01/aa42c288b8da94c6135285f9c5318e251871bb0f369f0d864d0a50bdf3a3c1ff-fallback.json": "aa42c288b8da94c6135285f9c5318e251871bb0f369f0d864d0a50bdf3a3c1ff",
+            "Review/Physical/L2-01/34552d394d1e7b9e1dce6ccccb9106fd3464d9412a4fbfd74f640c51f4581cdf-alternates.json": "34552d394d1e7b9e1dce6ccccb9106fd3464d9412a4fbfd74f640c51f4581cdf",
+            "Review/Physical/L2-01/f3a0f55de812cd74c73a0671ac581505d7a1069fb4e65a98a29aeeabf0e89340-roofs.json": "f3a0f55de812cd74c73a0671ac581505d7a1069fb4e65a98a29aeeabf0e89340",
+            "Review/Physical/L2-01/3240db7113fcdf8c9d25583644273bb317561b1f2d5748ad5f8116e25974403c-costs.json": "3240db7113fcdf8c9d25583644273bb317561b1f2d5748ad5f8116e25974403c",
+            "Review/Physical/L2-01/ffe16946dbb49c1f0355c89a15ffd96e85f653952ccff4a561f68cab062771d7-trial.json": "ffe16946dbb49c1f0355c89a15ffd96e85f653952ccff4a561f68cab062771d7"
+          }
+        }
       ]
     },
     {
       "id": "L2-02",
       "level": 2,
-      "status": "paused",
+      "status": "active",
       "title": "Join crooked streets around corners",
       "area": "Street kit",
       "finding": "Party walls and splayed returns work. Repetitive hood and shutter schedules weaken long rows.",
-      "next": "Check grouped shades, return lofts, shutters, roof seams, street frontage and upstairs daylight in alternate lengths.",
+      "next": "Review the installed runs at both distances in their final light and test their junctions with the public paving.",
       "accept": "No blocked glazing or traffic and no open party ends. Inside and outside corner tests pass.",
       "requires": [
         "L1-02",
@@ -3937,7 +4099,9 @@
       ],
       "tested": true,
       "evidence": [
-        "Ten existing wings. Candidate return keeps all 31 daylight matches."
+        "Ten existing wings. Candidate return keeps all 31 daylight matches.",
+        "Six two- and three-storey corner assemblies, including both hands and a room over a passage. No gaps in 29,512 party seam, 1,032 roof and 470 window checks. Both streams clear at 61 distinct interior targets and 54 exterior positions.",
+        "All six two- and three-storey turns include upper boards. Checked 61 inside and 54 outside targets, 29,512 party seam probes, 1,032 roof probes and 470 window probes."
       ],
       "links": [
         {
@@ -3947,18 +4111,105 @@
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "FrontColour",
+          "href": "L20286c0caa697d6.jpg"
+        },
+        {
+          "label": "PitchColour",
+          "href": "L202074c9c28c4ed.jpg"
+        },
+        {
+          "label": "RoomColour",
+          "href": "L202afa8b9657cc2.jpg"
+        },
+        {
+          "label": "Loft",
+          "href": "L2025c5666900406.jpg"
+        },
+        {
+          "label": "BeforeAfter",
+          "href": "L2023e0fbbb79a2c.jpg"
+        },
+        {
+          "label": "CrossColour",
+          "href": "L202ecd602e5c0eb.jpg"
+        },
+        {
+          "label": "GateColour",
+          "href": "L202d62905311470.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Codex kit review 164",
+        "score": 90,
+        "scope": "7807e9172b2c090279c5ff2290baa8b524674cb905973005074dc1f8a76862d2",
+        "majorOpen": false,
+        "result": "stage readiness",
+        "measurement": "All six two- and three-storey turns include upper boards. Checked 61 inside and 54 outside targets, 29,512 party seam probes, 1,032 roof probes and 470 window probes.",
+        "comparison": "Both hands work with either a solid corner or a through passage. Repeated the enclosure checks after closing the missing upper board strip. No escapes from 47 eyes.",
+        "remaining": "Review the installed runs at both distances in their final light and test their junctions with the public paving.",
+        "inputs": {
+          "src/compose.py": "2901b39a361639513816881ebe022466fb98fd71b3d63c4c2031272897b9fe45",
+          "src/street_turn.py": "afbd79058d6f17f91413c28339d278dd69141f2b629f0d24cd43345cda453d45",
+          "src/returns.py": "8faf1416497866e4d50ac6667ee569e5d56e426309896a63cd84ab19c594befa",
+          "src/homestead.py": "56054dff7be44ccdec00ee962b6dfa2e3be364e9b30c4abe6e5f8e05cddcc385",
+          "src/housing.py": "e51d9de3cee48101fa6c2734aed37ad9a828ba7bf347ac7b30d7b14249fa833b",
+          "src/settlement.py": "b8422ded561775990e9d21b1bc763c941c61cc1a3fb90c651c6bc54ddc01b443"
+        },
+        "evidence": {
+          "Review/Physical/L2-02/69680f0b31bf86f651816aa09fe5f2b4ce7e80645cdd76ecd6f62530155b684b-final.jsonl": "69680f0b31bf86f651816aa09fe5f2b4ce7e80645cdd76ecd6f62530155b684b",
+          "Review/Physical/L2-02/618283b8daf06eacab2cd93799b26c96e8f7cdb0697402ec8a1eb6fc81a43ce1-before.jsonl": "618283b8daf06eacab2cd93799b26c96e8f7cdb0697402ec8a1eb6fc81a43ce1",
+          "Review/Physical/L2-02/86c0caa697d68eebf262bac20592c08536b27ed25167df121ba176ba27c0a6a1-FrontColour.jpg": "86c0caa697d68eebf262bac20592c08536b27ed25167df121ba176ba27c0a6a1",
+          "Review/Physical/L2-02/074c9c28c4ed392b0d60b332b5c43870dfcc6a084820bb69b081b1240039fa2d-PitchColour.jpg": "074c9c28c4ed392b0d60b332b5c43870dfcc6a084820bb69b081b1240039fa2d",
+          "Review/Physical/L2-02/afa8b9657cc202eedf1a4a4d2097243d72b9c56818d99b3e4de542a23008f820-RoomColour.jpg": "afa8b9657cc202eedf1a4a4d2097243d72b9c56818d99b3e4de542a23008f820",
+          "Review/Physical/L2-02/5c56669004066a60001ba12f0d956d7412e4ac2209e74acf5898008d79a297ee-Loft.jpg": "5c56669004066a60001ba12f0d956d7412e4ac2209e74acf5898008d79a297ee",
+          "Review/Physical/L2-02/0acaf4f513e8640ec72d7ad59921fcbfe60d351c8303dfd13f967ebed4ddb065-boards.jsonl": "0acaf4f513e8640ec72d7ad59921fcbfe60d351c8303dfd13f967ebed4ddb065",
+          "Review/Physical/L2-02/3e0fbbb79a2cdb05519e8ba5208f1e13305149d2586737f6f2c1b680cebb2e37-BeforeAfter.jpg": "3e0fbbb79a2cdb05519e8ba5208f1e13305149d2586737f6f2c1b680cebb2e37",
+          "Review/Physical/L2-02/ecd602e5c0ebce0e1fb8116b669a31c2b56630663c6242f52589130b0a097581-CrossColour.jpg": "ecd602e5c0ebce0e1fb8116b669a31c2b56630663c6242f52589130b0a097581",
+          "Review/Physical/L2-02/d62905311470e1dbd9de85ce8e17087e5a0c38c493281212dbc3a594a136a307-GateColour.jpg": "d62905311470e1dbd9de85ce8e17087e5a0c38c493281212dbc3a594a136a307"
+        }
+      },
+      "reviewReceipt": "e2b652378c3500c91e46bdd0af18c8d6870e17fed8d3fc685df4e0692660e8df",
+      "reviewHistory": [
+        {
+          "reviewer": "Codex kit review 164",
+          "score": 82,
+          "scope": "7807e9172b2c090279c5ff2290baa8b524674cb905973005074dc1f8a76862d2",
+          "majorOpen": true,
+          "result": "continue kit trials",
+          "measurement": "Six two- and three-storey corner assemblies, including both hands and a room over a passage. No gaps in 29,512 party seam, 1,032 roof and 470 window checks. Both streams clear at 61 distinct interior targets and 54 exterior positions.",
+          "comparison": "Frontage and roof form a continuous bend. The textured ground-floor room connects through a framed opening. A grey upper floor lacks board relief.",
+          "remaining": "Fit the upper floor to the angle, inspect it in close-up, repeat enclosure, frontage and return tests. Exercise all enclosed cells.",
+          "inputs": {
+            "src/compose.py": "9e1e1e7312b94948a66c08d8c1eefe44774e6a398f761b11da267614bd8819a4",
+            "src/street_turn.py": "be3aa26497b5e66cee718933affd2cabd843a43ca05550dedba09e5fb87a21f1",
+            "src/returns.py": "8faf1416497866e4d50ac6667ee569e5d56e426309896a63cd84ab19c594befa",
+            "src/homestead.py": "a393a7cf58a022c6d912d90ef82b087debcc05bd6f9c813b043f415164620e0c",
+            "src/housing.py": "2c5e344cdb39f64a28ceb9fd069b19d3fdddb3b4a24d60b36b42103c7ee30820",
+            "src/settlement.py": "d1ffbdca209766cd02ff20aa2fdd414977ac1e6e83caaa1ac977f414dfd79e3d"
+          },
+          "evidence": {
+            "Review/Physical/L2-02/69680f0b31bf86f651816aa09fe5f2b4ce7e80645cdd76ecd6f62530155b684b-final.jsonl": "69680f0b31bf86f651816aa09fe5f2b4ce7e80645cdd76ecd6f62530155b684b",
+            "Review/Physical/L2-02/618283b8daf06eacab2cd93799b26c96e8f7cdb0697402ec8a1eb6fc81a43ce1-before.jsonl": "618283b8daf06eacab2cd93799b26c96e8f7cdb0697402ec8a1eb6fc81a43ce1",
+            "Review/Physical/L2-02/86c0caa697d68eebf262bac20592c08536b27ed25167df121ba176ba27c0a6a1-FrontColour.jpg": "86c0caa697d68eebf262bac20592c08536b27ed25167df121ba176ba27c0a6a1",
+            "Review/Physical/L2-02/074c9c28c4ed392b0d60b332b5c43870dfcc6a084820bb69b081b1240039fa2d-PitchColour.jpg": "074c9c28c4ed392b0d60b332b5c43870dfcc6a084820bb69b081b1240039fa2d",
+            "Review/Physical/L2-02/afa8b9657cc202eedf1a4a4d2097243d72b9c56818d99b3e4de542a23008f820-RoomColour.jpg": "afa8b9657cc202eedf1a4a4d2097243d72b9c56818d99b3e4de542a23008f820",
+            "Review/Physical/L2-02/5c56669004066a60001ba12f0d956d7412e4ac2209e74acf5898008d79a297ee-Loft.jpg": "5c56669004066a60001ba12f0d956d7412e4ac2209e74acf5898008d79a297ee"
+          }
+        }
+      ]
     },
     {
       "id": "L2-03",
       "level": 2,
-      "status": "paused",
+      "status": "active",
       "title": "Fit house backs to hills and curtains",
       "area": "Rear connections",
       "finding": "The eleven bay proposals only address fragments of the depth behind rows. They do not resolve a whole block.",
-      "next": "Redraw the complete band from the back of each building run to the opposing curtain or hill. Use full-depth plans, continuous roofs, fitted ends, corners and complete matched interiors. Name and author every deliberate void.",
+      "next": "Repeat the polygon differences and exit sweeps against each installed boundary including changes of grade.",
       "accept": "Every point of each intervening band belongs to an integrated structure or an approved, purpose-designed open space. Prove no residual gaps or overlaps by polygon differences, sections, eye-height tests and roofs. Verify access, water escape, ground finish, fixed dressing and interiors for the full run.",
       "requires": [
         "L1-02",
@@ -3967,31 +4218,61 @@
       "tested": true,
       "evidence": [
         "Current retaining connections provide 52.36 m of bearing.",
-        "Measured 36 properties against curtain, hill and arena geometry. The preferred 11 rear cuts across 10 houses offer 125.46 square metres gross."
+        "Measured 36 properties against curtain, hill and arena geometry. The preferred 11 rear cuts across 10 houses offer 125.46 square metres gross.",
+        "Continuous rear bands occupy 110.467 and 136.208 square metres across separate straight and mixed-width trials. No uncovered band or overlap. The fortified row has 136 tested rear contacts."
       ],
       "links": [
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "CourtSection",
+          "href": "L203ee1f41a68b27.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Codex kit review 164",
+        "score": 90,
+        "scope": "e4a67b1fcf51d585016c544e7f1de65c8e9b1810701fb3ceb59a546ac467eae3",
+        "majorOpen": false,
+        "result": "stage readiness",
+        "measurement": "Continuous rear bands occupy 110.467 and 136.208 square metres across separate straight and mixed-width trials. No uncovered band or overlap. The fortified row has 136 tested rear contacts.",
+        "comparison": "Sections and roof rays confirm the upper rooms follow the actual boundary. The passage below them has public paving and lateral exits. Extending paving at each end removed 940 misses per affected trial.",
+        "remaining": "Repeat the polygon differences and exit sweeps against each installed boundary including changes of grade.",
+        "inputs": {
+          "src/terraceband.py": "2e87803b108080c1480360ceb5b20aa895ab825d934c56a9db4555f131f4b50a",
+          "src/terrace_row.py": "7b73a8c6de80ef8477c55810510014eade4ce82de8da6bf82b83e6d8f74dcb54",
+          "src/curtain_band.py": "ced98ba8a79902880eff65e0ae651c15b51824f6d348c8a21d80e75aae26d779"
+        },
+        "evidence": {
+          "Review/Physical/L2-03/5d2c327dcc26bc2fee40200026efbe5eb072d5b86a4b7bb1336bd25094ee8877-exterior.json": "5d2c327dcc26bc2fee40200026efbe5eb072d5b86a4b7bb1336bd25094ee8877",
+          "Review/Physical/L2-03/ac1107dbdc24088d0ba3b0189bead12006a26b91c2187e4336d86330592c54a5-seals.json": "ac1107dbdc24088d0ba3b0189bead12006a26b91c2187e4336d86330592c54a5",
+          "Review/Physical/L2-03/d8af630f7f5dc9120a72b58dab341f37147a5ec44f015972bcf1e476dbe4128a-ends.json": "d8af630f7f5dc9120a72b58dab341f37147a5ec44f015972bcf1e476dbe4128a",
+          "Review/Physical/L2-03/02c5811a976e01f57318bf9470cf2fb82fd4a1d7e4339f13e79e5d91f8a6396c-returns_high.json": "02c5811a976e01f57318bf9470cf2fb82fd4a1d7e4339f13e79e5d91f8a6396c",
+          "Review/Physical/L2-03/470cf772e9db50b9031d31f4d309c8a18c69b10c2217ed4bc42057e617eb7f9b-outerproof.json": "470cf772e9db50b9031d31f4d309c8a18c69b10c2217ed4bc42057e617eb7f9b",
+          "Review/Physical/L2-03/ee1f41a68b2750735946a1255593f3430ff0b3eb72532d0e430515f42a22f3f2-CourtSection.jpg": "ee1f41a68b2750735946a1255593f3430ff0b3eb72532d0e430515f42a22f3f2"
+        }
+      },
+      "reviewReceipt": "0450b75214b1d3d4de7e8cdfc2ad546b916ba6b7feb41625141af8a4981fb3c1"
     },
     {
       "id": "L2-04",
       "level": 2,
-      "status": "retest",
+      "status": "active",
       "title": "Join the arena and its undercroft",
       "area": "Arena kit",
       "finding": "The outer wedges connect four hosts. The vault had internal duplicate faces.",
-      "next": "Check radial joins at different spans, descending route and undercroft sightlines from below.",
+      "next": "Inspect the stair corner, keep the basin out of navigation and replay separate fighter and public access.",
       "accept": "No coincident radial partitions, open seams or inaccessible yard exits. The open ring stays outdoors.",
       "requires": [
         "L1-02"
       ],
       "tested": true,
       "evidence": [
-        "Test vault eliminated 4,637 over-shared brick edges and 1,318 duplicate faces."
+        "Test vault eliminated 4,637 over-shared brick edges and 1,318 duplicate faces.",
+        "Five transformed trials, four aligned passages, 22 matched windows, 35 interior positions and 491,520 enclosure rays. The ring stays outdoors."
       ],
       "links": [
         {
@@ -4001,18 +4282,53 @@
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "Gate",
+          "href": "L2049dbbb729271a.jpg"
+        },
+        {
+          "label": "Well",
+          "href": "L204da5c0efe1cec.jpg"
+        },
+        {
+          "label": "Handoff",
+          "href": "L2042f53fbf8eafb.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Codex kit review 164",
+        "score": 85,
+        "scope": "83a318ec195c053870ede6fcb39049aebc5310e44ffb4a6e6df62bd332b8ae25",
+        "majorOpen": true,
+        "result": "continue kit trials",
+        "measurement": "Five transformed trials, four aligned passages, 22 matched windows, 35 interior positions and 491,520 enclosure rays. The ring stays outdoors.",
+        "comparison": "The brick returns and framed handoff connect the service fronts to the drum. The southern lane works. A path over the catch basin needs exclusion and the stair reduces usable area in one room.",
+        "remaining": "Inspect the stair corner, keep the basin out of navigation and replay separate fighter and public access.",
+        "inputs": {
+          "src/arena_parts.py": "f956100dd6430d739c42a4f470ae294a3fc045f85e73f5ebef6f39bfc226d959",
+          "src/drumrooms.py": "0b6ecd8775506a7082a36a6542de3c83d16a51d033ca398b5b060235d2a601b5"
+        },
+        "evidence": {
+          "Review/Physical/L2-04/aefcb7a9ae373eadb76780f0ae152d15aef11676032067d9abcbcae270fed7f2-auditlog": "aefcb7a9ae373eadb76780f0ae152d15aef11676032067d9abcbcae270fed7f2",
+          "Review/Physical/L2-04/5d4532455cb7a6bd851468e93d49632459453ced9fff13e5f5c184fa87954f4f-fitlog": "5d4532455cb7a6bd851468e93d49632459453ced9fff13e5f5c184fa87954f4f",
+          "Review/Physical/L2-04/1c3770d96f8f15480c6ad09e6b5b087ad63811f1dd4fc7319c22564e91cb2a28-walklog": "1c3770d96f8f15480c6ad09e6b5b087ad63811f1dd4fc7319c22564e91cb2a28",
+          "Review/Physical/L2-04/9dbbb729271a23b246240635b692c1d650a3cc62980278a4428e0df217ae848f-Gate.jpg": "9dbbb729271a23b246240635b692c1d650a3cc62980278a4428e0df217ae848f",
+          "Review/Physical/L2-04/da5c0efe1cec88b239576e148cbffd370816c82fb7b50674ab7974b0d40207c3-Well.jpg": "da5c0efe1cec88b239576e148cbffd370816c82fb7b50674ab7974b0d40207c3",
+          "Review/Physical/L2-04/2f53fbf8eafb0095fc2c2cbf8ad3e48d56e772f216b934e494dcb8235b33d43b-Handoff.jpg": "2f53fbf8eafb0095fc2c2cbf8ad3e48d56e772f216b934e494dcb8235b33d43b"
+        }
+      },
+      "reviewReceipt": "0473dcf07e3bf6c16aead58781fc17d18fad29e67b8d74f32c8e0049e150d654"
     },
     {
       "id": "L2-05",
       "level": 2,
-      "status": "paused",
+      "status": "active",
       "title": "Connect public spaces, stairs and bridges",
       "area": "Ground kit",
       "finding": "A continuous ground layer still needs visible local construction at each transition.",
-      "next": "Fit reusable margins, thresholds, walkways, end caps, grade breaks and terrain handoff masks.",
+      "next": "Complete the public square and grade transition review with the full stair and shop returns.",
       "accept": "Prove coverage, drainage, turn clearance, approach and reverse travel at varied grades.",
       "requires": [
         "L1-07",
@@ -4024,7 +4340,8 @@
       "evidence": [
         "Both visual and collision networks checked against 468 destinations.",
         "The single-lane test flags 58 shared misses and 288 height discrepancies over 160 mm. Check against the full adjoining route, ramp and step geometry in both directions.",
-        "Probes above the ceremonial stair reached high surfaces at indices 4, 23, 24, 25 and 54. Check side furniture and the clear walking width separately before changing the abutments."
+        "Probes above the ceremonial stair reached high surfaces at indices 4, 23, 24, 25 and 54. Check side furniture and the clear walking width separately before changing the abutments.",
+        "Nineteen configurations, 246 directed sweeps and 246 Recast corridor checks across near, far and collision geometry. No missing stops. Grade creases reduce axis errors from 78 mm to 1.3 mm or less."
       ],
       "links": [
         {
@@ -4034,18 +4351,57 @@
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "orig-arch",
+          "href": "L2055ce4c6192eba.jpg"
+        },
+        {
+          "label": "final-arch",
+          "href": "L2052021032b4116.jpg"
+        },
+        {
+          "label": "orig-gully",
+          "href": "L20590d2bb0c7aa7.jpg"
+        },
+        {
+          "label": "final-gully",
+          "href": "L20556deb5c759a5.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Codex kit review 164",
+        "score": 87,
+        "scope": "91c81af198acea23103cac7b9f1a2d0785bc228e7879eb237db00a9cc111ac0d",
+        "majorOpen": true,
+        "result": "continue kit trials",
+        "measurement": "Nineteen configurations, 246 directed sweeps and 246 Recast corridor checks across near, far and collision geometry. No missing stops. Grade creases reduce axis errors from 78 mm to 1.3 mm or less.",
+        "comparison": "The vault now bears on half piers. The original blind grating failed every exit ray. Both outlets now clear 468 of 468 rays at both distances.",
+        "remaining": "Complete the public square and grade transition review with the full stair and shop returns.",
+        "inputs": {
+          "src/paving.py": "b69b0e89884e5a9a8f3ddfd743200ee5cf7a628577e671ad79e3a1e300d7a176",
+          "src/terrace_parts.py": "cb173450e7f2f6780aa0bff5b904dac850e8e1d7b32d4e9fa2451ac8d6135a2d",
+          "src/lanes.py": "34a96a4caede5a48304fcc18a9d2a11f1738808ba2d5a18f861c70dfe9a43863"
+        },
+        "evidence": {
+          "Review/Physical/L2-05/8080fc637182110834765f573eb2f3c46d12c1f18b90e23ef9c6b65763304a99-final.json": "8080fc637182110834765f573eb2f3c46d12c1f18b90e23ef9c6b65763304a99",
+          "Review/Physical/L2-05/5ce4c6192ebad36f8aa2864401f1d37f02211e568eca1924e28fb02c3f544ace-orig-arch.jpg": "5ce4c6192ebad36f8aa2864401f1d37f02211e568eca1924e28fb02c3f544ace",
+          "Review/Physical/L2-05/2021032b4116d2abbcb2b22b48f059ae192281764ed591051be91c0eee355bcc-final-arch.jpg": "2021032b4116d2abbcb2b22b48f059ae192281764ed591051be91c0eee355bcc",
+          "Review/Physical/L2-05/90d2bb0c7aa7a001b1123529db971d4077348a07bad08fadf606a5805e5d769b-orig-gully.jpg": "90d2bb0c7aa7a001b1123529db971d4077348a07bad08fadf606a5805e5d769b",
+          "Review/Physical/L2-05/56deb5c759a5d68f2c979b2dd4128ca796c13924cbbba120b0e420e90039bb7d-final-gully.jpg": "56deb5c759a5d68f2c979b2dd4128ca796c13924cbbba120b0e420e90039bb7d"
+        }
+      },
+      "reviewReceipt": "ac48db08190a9b38198573c8013b8cd845d684436d022d9cb3875072a4bd9123"
     },
     {
       "id": "L2-06",
       "level": 2,
-      "status": "retest",
+      "status": "active",
       "title": "Assemble working quays and moored hulls",
       "area": "Waterfront kit",
       "finding": "Spars, boarding turns, steps, pile contacts and cabin thresholds must work together.",
-      "next": "Test alternate water levels, boat sizes and stair orientations in the kit.",
+      "next": "Verify the pile ties against actual contact points and replay complete berth chains.",
       "accept": "No blocked headroom or unsupported boards. Verify mooring, draft, collision and larger boat rooms.",
       "requires": [
         "L1-03",
@@ -4055,7 +4411,8 @@
       ],
       "tested": true,
       "evidence": [
-        "Both exterior navigation streams tested."
+        "Both exterior navigation streams tested.",
+        "162 rotated approach tests across near, far and collision. Four cabin paths. Minimum bed depth 2.142 m. Removing treads one by one exposed missing contacts."
       ],
       "links": [
         {
@@ -4065,41 +4422,116 @@
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "Q",
+          "href": "L206dd390145ef04.jpg"
+        },
+        {
+          "label": "threequarter",
+          "href": "L206d3b7a0eddc08.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Codex kit review 164",
+        "score": 84,
+        "scope": "2b9f6f4371b4bf8196e69ea3b7a05a0ca20462e40884efa585a318f141338d4b",
+        "majorOpen": true,
+        "result": "continue kit trials",
+        "measurement": "162 rotated approach tests across near, far and collision. Four cabin paths. Minimum bed depth 2.142 m. Removing treads one by one exposed missing contacts.",
+        "comparison": "The new shoes close the support gap and the spar clears the wherry arrival. Installed berths still use the previous sockets.",
+        "remaining": "Verify the pile ties against actual contact points and replay complete berth chains.",
+        "inputs": {
+          "src/boarding.py": "4b6136e303d8d465cb57bb0fa445397213ecbe693b4474fdcb346eb297c20086",
+          "src/waterside.py": "e22540c58a2dffc1ce7ffe2bf08c978ee75bf1bf07c3849f2dcae67741357eae",
+          "src/portcraft.py": "fd3639d55520d7f737afc8ff7e946172fc66fc9e7af48799a5e3453ffb8c0cc8",
+          "src/marshboats.py": "dada82c61a84eb193bb23be093df08987e0f539d920d8b8638b0b16e4b48e013",
+          "src/estuary.py": "b5fc6fe65bdaadebcf225b17b51e0d7ae0c492437e78f9e0e9c4f491a8b95800",
+          "src/boats.py": "be637127c672eb8fb02aa28b6b86b4f47daaf8e2257a2eb1ae60f11053d3975e"
+        },
+        "evidence": {
+          "Review/Physical/L2-06/feb4d6fc3fabc76fee1d632a6d2b6e1157ea4d06ebd72190f155374c16885d9c-rotation.json": "feb4d6fc3fabc76fee1d632a6d2b6e1157ea4d06ebd72190f155374c16885d9c",
+          "Review/Physical/L2-06/b28ef89b79d11d6d6085344bef0f73326b99a6592a2302a39ebc0b2ffa4e21fe-bearing.json": "b28ef89b79d11d6d6085344bef0f73326b99a6592a2302a39ebc0b2ffa4e21fe",
+          "Review/Physical/L2-06/1ac69c377b530af62ae19fd6cdb4ec9717c44c4b1742d279bbdeff6320cb95d4-test2.json": "1ac69c377b530af62ae19fd6cdb4ec9717c44c4b1742d279bbdeff6320cb95d4",
+          "Review/Physical/L2-06/dd390145ef042ae7197ffed4dc23c9adb76b4e794af855330f9ba431e1bef9ed-Q.jpg": "dd390145ef042ae7197ffed4dc23c9adb76b4e794af855330f9ba431e1bef9ed",
+          "Review/Physical/L2-06/d3b7a0eddc08e787f49524b27bb9409c3757f90b9aa67c90384167cc0dacd712-threequarter.jpg": "d3b7a0eddc08e787f49524b27bb9409c3757f90b9aa67c90384167cc0dacd712"
+        }
+      },
+      "reviewReceipt": "032d92821f730bcbcde0148cb8cc10fd411f6b59def685f842601fd6b26fc560"
     },
     {
       "id": "L2-07",
       "level": 2,
-      "status": "queued",
+      "status": "active",
       "title": "Vary huts, platforms and ruin sockets",
       "area": "Saxhleel and ruin kits",
       "finding": "Free-standing reed dwellings and wall-built shelters require separate contact tests.",
-      "next": "Build alternate huddles, round huts and stilt junctions against varied ruins.",
+      "next": "Review the installed wall cluster, wet landings, water clearance and smoke outlets against actual terrain.",
       "accept": "No silhouette repetition or hidden water gaps. Hearth, drainage, wall access and fitted interiors work.",
       "requires": [
         "L1-13",
         "L1-15"
       ],
-      "tested": false,
-      "evidence": [],
+      "tested": true,
+      "evidence": [
+        "Nine matched interiors and exteriors, 38 room stations, 57 piles seated at least 1.288 m and 540,602 deck probes per stream. No leak across 543,811 roof rays per distance."
+      ],
       "links": [
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "Show",
+          "href": "L2077919e96a98c0.jpg"
+        },
+        {
+          "label": "Fire",
+          "href": "L207b59bc2d2bef7.jpg"
+        },
+        {
+          "label": "Court",
+          "href": "L207073975b53893.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Codex kit review 164",
+        "score": 90,
+        "scope": "300da18c9bcea1a4e9fdad8b851d43cf5b1252df6657f0b1b023da69d100bb9b",
+        "majorOpen": false,
+        "result": "stage readiness",
+        "measurement": "Nine matched interiors and exteriors, 38 room stations, 57 piles seated at least 1.288 m and 540,602 deck probes per stream. No leak across 543,811 roof rays per distance.",
+        "comparison": "A dry cluster, stilt group and wall lean-to share framing with different spans and hearths. Three existing placements retain render geometry with simpler collision.",
+        "remaining": "Review the installed wall cluster, wet landings, water clearance and smoke outlets against actual terrain.",
+        "inputs": {
+          "src/reed_set.py": "1abfb15ea7bfae84bb00b7a5b290ed2d87c371436181b0ce71a4f534a6bb6edb",
+          "src/reedcourt.py": "bf109069ee495d8eef67958dcac40d63d8d2e4d17b84f58efb72bd9475a00768",
+          "src/reedrooms.py": "de8f6fa369c35bba2f7df6256e70dad1504c1911cb8bc3b6cce123477ff910c7",
+          "src/hamlet.py": "3febb043141ea680e237f919661572a0b07faa03df200746f5fcefdf1f00aa3e"
+        },
+        "evidence": {
+          "Review/Physical/L2-07/e18a1b20f667dc2fba97e00ea1ed87d6fe2fff5783d51e83893e574532cf63c8-case0.json": "e18a1b20f667dc2fba97e00ea1ed87d6fe2fff5783d51e83893e574532cf63c8",
+          "Review/Physical/L2-07/9ed34b7d910b79d218e513ca4426dca276a0d2054671adcd3e8dbabc1b86db0d-case1.json": "9ed34b7d910b79d218e513ca4426dca276a0d2054671adcd3e8dbabc1b86db0d",
+          "Review/Physical/L2-07/4d7e88f6fa5f93317ab49a4ba17bc3fd22d3b2d20cf76a697f4186b1235de102-case2.json": "4d7e88f6fa5f93317ab49a4ba17bc3fd22d3b2d20cf76a697f4186b1235de102",
+          "Review/Physical/L2-07/769ca33a269378cc57f54cae414bb293ff875a3d2ba59176d8cd7ab0a116e396-contacts.json": "769ca33a269378cc57f54cae414bb293ff875a3d2ba59176d8cd7ab0a116e396",
+          "Review/Physical/L2-07/bf8e91b06e3bdd0df3fd0469cfe0d8875774429bb697b1751ea58dede3486108-local.json": "bf8e91b06e3bdd0df3fd0469cfe0d8875774429bb697b1751ea58dede3486108",
+          "Review/Physical/L2-07/7919e96a98c02272b395249b8635876e536f50823639d29abc9c4fa660100e5c-Show.jpg": "7919e96a98c02272b395249b8635876e536f50823639d29abc9c4fa660100e5c",
+          "Review/Physical/L2-07/b59bc2d2bef73056f6b9611380922bb6bf2a66322cccb0696be840262363c34b-Fire.jpg": "b59bc2d2bef73056f6b9611380922bb6bf2a66322cccb0696be840262363c34b",
+          "Review/Physical/L2-07/073975b53893832fe14a6a05c9e17df405e5bc44c9f6650cdad8a5cdc5254251-Court.jpg": "073975b53893832fe14a6a05c9e17df405e5bc44c9f6650cdad8a5cdc5254251"
+        }
+      },
+      "reviewReceipt": "e447de8a6f55e4d0f53c1c9d1cafd7527b48047a064c648520f18e473a5688da"
     },
     {
       "id": "L2-08",
       "level": 2,
-      "status": "paused",
+      "status": "active",
       "title": "Match enclosed functional interiors",
       "area": "Interior kits",
       "finding": "Workshop beams, counter corners and fixtures need stronger structural logic.",
-      "next": "Test work surfaces, roof ties, sales screens, multi-storey transitions, stairs and fixed details by use. Keep interactive assets separate.",
+      "next": "Install the tested site fits during Level 3. Bind actual game objects and animation envelopes. Recheck daylight, sightlines and door states in engine.",
       "accept": "Each use has varied footprints, matching shells, verified arrival and return, windows and reserved animation space.",
       "requires": [
         "L1-04",
@@ -4110,7 +4542,9 @@
       "tested": true,
       "evidence": [
         "61 shells and 17 galleries checked for door numbering.",
-        "Check Watch groin bearings with the fitted shoulder stock. Trial sections found 250–282 mm upper gaps. Review 31 nonuniform shutter transforms and the scaled Leaf and three Casements before assembly acceptance."
+        "Check Watch groin bearings with the fitted shoulder stock. Trial sections found 250–282 mm upper gaps. Review 31 nonuniform shutter transforms and the scaled Leaf and three Casements before assembly acceptance.",
+        "Twelve shop variants, 96 functional stations, 786,432 enclosure rays. The initial cross-check of 61 rooms cleared 33 directly and flagged 28. The smithy rail now leaves a 1.246 m turn.",
+        "All 28 baseline findings have a tested fit or explicit interaction state. Twenty home trials include 17,776 visual and 17,877 collision checks. Eleven shifted roles have full support. Six merchant templates have 72 paired windows and six reciprocal door placements."
       ],
       "links": [
         {
@@ -4122,16 +4556,70 @@
           "href": "inspection.html"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Codex kit review 164",
+        "score": 90,
+        "scope": "5e7d2941f2a994d73dcd38c9d4fc1b94d6f7458bb49329de6c2f6e5947d14a8f",
+        "majorOpen": false,
+        "result": "stage readiness",
+        "measurement": "All 28 baseline findings have a tested fit or explicit interaction state. Twenty home trials include 17,776 visual and 17,877 collision checks. Eleven shifted roles have full support. Six merchant templates have 72 paired windows and six reciprocal door placements.",
+        "comparison": "Keeping gate, seat and combat states separate preserves the closed baseline. Equipment and actor volumes are provisional. Decorative opaque transoms intentionally provide no light.",
+        "remaining": "Install the tested site fits during Level 3. Bind actual game objects and animation envelopes. Recheck daylight, sightlines and door states in engine.",
+        "inputs": {
+          "src/shopfloor.py": "3548eb2af3c8c374e3126cf2f5883296ffdc699cf4e2f979486293708e666da8",
+          "src/room_occupancy.py": "8ada3a2ef39e89cd3abe71acabd74ba8fa134da9420b428faee39d36be8d588b",
+          "src/smithy.py": "35a3c51c61a0ecaa14af32b8e699c37b1ddd417d34a50b2b9e4ee69b979ceec1",
+          "src/homestead.py": "c167fa927be909eaa400029013c98cb439e98314a8551509c6bd31a246663f78"
+        },
+        "evidence": {
+          "Review/Physical/L2-08/de2d4a5771d1062c7d250faeff9b34a5028a4abc0361def4f203f480e3eb3f63-shops.json": "de2d4a5771d1062c7d250faeff9b34a5028a4abc0361def4f203f480e3eb3f63",
+          "Review/Physical/L2-08/73e702bd304cd6ccaeb819a412368eee208f554217b54f4583c59c2693942705-sweep.json": "73e702bd304cd6ccaeb819a412368eee208f554217b54f4583c59c2693942705",
+          "Review/Physical/L2-08/2323a30e459c60c8d0eb85e79e8bcce913bdf751534f1c006de8e0b35541c6bc-cross.json": "2323a30e459c60c8d0eb85e79e8bcce913bdf751534f1c006de8e0b35541c6bc",
+          "Review/Physical/L2-08/0ba7924e66b812c3ee4e144518ec83cc054d3f877b16dba1a81854e9713b3980-baselog": "0ba7924e66b812c3ee4e144518ec83cc054d3f877b16dba1a81854e9713b3980",
+          "Review/Physical/L2-08/df1e1a804142f059e4858fec4eaf67f28abd6c5014c587122674fe1adc6c045c-fixlog": "df1e1a804142f059e4858fec4eaf67f28abd6c5014c587122674fe1adc6c045c",
+          "Review/Physical/L2-08/a77b9fb798f326f65928fca8eee35afc3cd9a11ded05e6ab30ba7b35f7be4ae3-homeproof.json": "a77b9fb798f326f65928fca8eee35afc3cd9a11ded05e6ab30ba7b35f7be4ae3",
+          "Review/Physical/L2-08/703f5c9a713a71dab4d175fa7a4dfb696fc3ec03f71bcc19cecf4759e5ee9291-support.json": "703f5c9a713a71dab4d175fa7a4dfb696fc3ec03f71bcc19cecf4759e5ee9291",
+          "Review/Physical/L2-08/b3d7bb28d1394837a9007957cc1f0e7eb0260642c0d134c427f5017d6e77f732-scenarios.json": "b3d7bb28d1394837a9007957cc1f0e7eb0260642c0d134c427f5017d6e77f732",
+          "Review/Physical/L2-08/16260ef7283068b41db42b79d941d29803b95d81a34bb3b28cc4478a7b052eb7-daylightproof.json": "16260ef7283068b41db42b79d941d29803b95d81a34bb3b28cc4478a7b052eb7",
+          "Review/Physical/L2-08/fcf1ec4f2f8b9434f6b38dea9837c6f115258069c203f64de86a80f397440ce5-findings.md": "fcf1ec4f2f8b9434f6b38dea9837c6f115258069c203f64de86a80f397440ce5",
+          "Review/Physical/L2-08/79ba80507e29914e3ab1c9f7a38510c5f0d253d5a6befcd7d1a7c7b716dc6891-states.json": "79ba80507e29914e3ab1c9f7a38510c5f0d253d5a6befcd7d1a7c7b716dc6891"
+        }
+      },
+      "reviewReceipt": "c8d8d3a36e43ae70b820ded06dac320e62d04e468588f3695d071a2ae6ba6603",
+      "reviewHistory": [
+        {
+          "reviewer": "Codex kit review 164",
+          "score": 76,
+          "scope": "5e7d2941f2a994d73dcd38c9d4fc1b94d6f7458bb49329de6c2f6e5947d14a8f",
+          "majorOpen": true,
+          "result": "continue kit trials",
+          "measurement": "Twelve shop variants, 96 functional stations, 786,432 enclosure rays. The initial cross-check of 61 rooms cleared 33 directly and flagged 28. The smithy rail now leaves a 1.246 m turn.",
+          "comparison": "The smithy needed a moved counter. Several other constraints depend on whether a gate is open or a seat occupied. The equipment bounds are still provisional.",
+          "remaining": "Replay each flagged room with explicit use states and all equipment reserves. Verify door swings and usable work sides.",
+          "inputs": {
+            "src/shopfloor.py": "3548eb2af3c8c374e3126cf2f5883296ffdc699cf4e2f979486293708e666da8",
+            "src/room_occupancy.py": "f8aff36966f27da18d3892eaf7f5e86197b83be3df46969956310b0b7af0ea18",
+            "src/smithy.py": "35a3c51c61a0ecaa14af32b8e699c37b1ddd417d34a50b2b9e4ee69b979ceec1"
+          },
+          "evidence": {
+            "Review/Physical/L2-08/de2d4a5771d1062c7d250faeff9b34a5028a4abc0361def4f203f480e3eb3f63-shops.json": "de2d4a5771d1062c7d250faeff9b34a5028a4abc0361def4f203f480e3eb3f63",
+            "Review/Physical/L2-08/73e702bd304cd6ccaeb819a412368eee208f554217b54f4583c59c2693942705-sweep.json": "73e702bd304cd6ccaeb819a412368eee208f554217b54f4583c59c2693942705",
+            "Review/Physical/L2-08/2323a30e459c60c8d0eb85e79e8bcce913bdf751534f1c006de8e0b35541c6bc-cross.json": "2323a30e459c60c8d0eb85e79e8bcce913bdf751534f1c006de8e0b35541c6bc",
+            "Review/Physical/L2-08/0ba7924e66b812c3ee4e144518ec83cc054d3f877b16dba1a81854e9713b3980-baselog": "0ba7924e66b812c3ee4e144518ec83cc054d3f877b16dba1a81854e9713b3980",
+            "Review/Physical/L2-08/df1e1a804142f059e4858fec4eaf67f28abd6c5014c587122674fe1adc6c045c-fixlog": "df1e1a804142f059e4858fec4eaf67f28abd6c5014c587122674fe1adc6c045c"
+          }
+        }
+      ]
     },
     {
       "id": "L2-09",
       "level": 2,
-      "status": "retest",
+      "status": "active",
       "title": "Make services and history swappable",
       "area": "Identity and dressing",
       "finding": "Shop signs, historic carvings and replacement banners have different owners.",
-      "next": "Verify service coverage, bespoke mount heights, contextual motifs, container identities and cloth anchors.",
+      "next": "Compare the updated placement census with the final district. Verify historical cuts and actual game references independently.",
       "accept": "Local signs retained, each historic cut justified and every gameplay reference transferred independently.",
       "requires": [
         "L1-02",
@@ -4139,7 +4627,8 @@
       ],
       "tested": true,
       "evidence": [
-        "Ten sign fittings checked in both levels of detail. 85 banner records linked."
+        "Ten sign fittings checked in both levels of detail. 85 banner records linked.",
+        "Mapped 38 project IDs, 11 traders and 18 disciplines. Ten physical sign fittings, 14 decisions, 124 associations and 19 room links. Counted 85 installed banners."
       ],
       "links": [
         {
@@ -4151,16 +4640,42 @@
           "href": "inspection.html"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Codex kit review 164",
+        "score": 86,
+        "scope": "105ad262c708f1f79caa24e0e30a8019271129a5372ae425c91eef7c298b3cfb",
+        "majorOpen": true,
+        "result": "continue kit trials",
+        "measurement": "Mapped 38 project IDs, 11 traders and 18 disciplines. Ten physical sign fittings, 14 decisions, 124 associations and 19 room links. Counted 85 installed banners.",
+        "comparison": "The local boards stay in use. Correcting high and low cloth registration at a shared corner reduced the worst discrepancy to 4.16 mm. The interactive bounds are synthetic.",
+        "remaining": "Compare the updated placement census with the final district. Verify historical cuts and actual game references independently.",
+        "inputs": {
+          "src/heraldry.py": "8b2c39c3f3b3c9e41278fd39e01ed93e6540e55a36fff7a2a3d6ab59322d3118",
+          "src/fittings.py": "785d414f165487d269ae838f1303f4af85d22b9b82b496cbdb20d98d9b0cacd1",
+          "src/services.py": "ab165b088f62f627faffb3a51edb2daf50bcac2613bc817fc846c3397959d798",
+          "src/signfit.py": "4897d30b6e2725589bcb860f7e4f4f784c297b2d00ae95d3fee63548dd0d949d",
+          "src/motifs.py": "da1bd42d9bac11a259f8d2a3b5a6d1c6ea9413f4660ebf981d6b3fab6d26494f",
+          "src/banner_register.py": "70d45aa5c5690c28858ce06d96d0b522c6cb06695b25200787967b36af99f884",
+          "src/reservations.py": "4ac69bba555b964b6a0b3ba6b10b4689b7583b51eedaabe3907db477aaf403ce"
+        },
+        "evidence": {
+          "Review/Physical/L2-09/42ed74eead7f93c2b83143b9a1e3c2c85c034941e827aa10c83ffd6090b83cb7-proof.json": "42ed74eead7f93c2b83143b9a1e3c2c85c034941e827aa10c83ffd6090b83cb7",
+          "Review/Physical/L2-09/75714015283a865af4528e4ada70cbed5f208c27338310ca4ceed5955eba5f89-fresh.json": "75714015283a865af4528e4ada70cbed5f208c27338310ca4ceed5955eba5f89",
+          "Review/Physical/L2-09/27020cae0ebd74bd57873e433f2574e5305378558b0cd2783ec27b9f1e31f016-seat.json": "27020cae0ebd74bd57873e433f2574e5305378558b0cd2783ec27b9f1e31f016",
+          "Review/Physical/L2-09/3c2b5c43cab2347d54b609ef16b29b5ddaef03b4d999da5fa1444ab41954a245-sign_owners.json": "3c2b5c43cab2347d54b609ef16b29b5ddaef03b4d999da5fa1444ab41954a245"
+        }
+      },
+      "reviewReceipt": "1c1d664ab8c614f3784f1874fca18a1e6be462385ef86f5ff889f4144a95b883"
     },
     {
       "id": "L2-10",
       "level": 2,
-      "status": "paused",
+      "status": "active",
       "title": "Rebuild a second settlement from clean inputs",
       "area": "Portability",
       "finding": "New-site functions require a clean-room test from both prose and artwork.",
-      "next": "Follow the two generated skills in a clean checkout and test another modular settlement.",
+      "next": "Repeat from a separately sourced reference and fresh game target before final release.",
       "accept": "No private cache or Gideon-specific dependency, complete builds and reproducible handoff.",
       "requires": [
         "L2-01",
@@ -4177,8 +4692,10 @@
         "L2-14",
         "L2-15"
       ],
-      "tested": false,
-      "evidence": [],
+      "tested": true,
+      "evidence": [
+        "Built Saffron Hook three ways, including an independent kit without the city tree. 146 placements, four rooms, 43 paired openings. All 15 atlas files agree byte for byte. The CLI trial verified 243 input hashes."
+      ],
       "links": [
         {
           "label": "Field register",
@@ -4188,16 +4705,39 @@
       "gates": [
         "package",
         "skills"
-      ]
+      ],
+      "milestone": {
+        "reviewer": "Codex kit review 164",
+        "score": 90,
+        "scope": "0b671e4e15fc5a93089d1d890a028af763789a392a78f86207535237c0c858c8",
+        "majorOpen": false,
+        "result": "stage readiness",
+        "measurement": "Built Saffron Hook three ways, including an independent kit without the city tree. 146 placements, four rooms, 43 paired openings. All 15 atlas files agree byte for byte. The CLI trial verified 243 input hashes.",
+        "comparison": "The portable package and recipient checks passed. The map was authored from the same brief. Timing and run metadata account for the remaining output differences.",
+        "remaining": "Repeat from a separately sourced reference and fresh game target before final release.",
+        "inputs": {
+          "src/settlement.py": "b8422ded561775990e9d21b1bc763c941c61cc1a3fb90c651c6bc54ddc01b443",
+          "src/roomkit.py": "8cd29294e0c69b55bed3637342f0e249cfc00ee3b9e9faf3f998a924878ed268",
+          "src/base_stock.py": "2bc7f20effe4a4cf186d376cd5be5d65673ba7dcf24416056ce0ffc21602031d"
+        },
+        "evidence": {
+          "Review/Physical/L2-10/2946f31cf1e878e36cd25d1444b6c413e2bc909b466218c3bab4f1d735fc00c9-proof.json": "2946f31cf1e878e36cd25d1444b6c413e2bc909b466218c3bab4f1d735fc00c9",
+          "Review/Physical/L2-10/ad9c9bbb6a36ab7d1524af406573991c3ca53398a1f36cafb2f2bae0ca011c5d-comparison.json": "ad9c9bbb6a36ab7d1524af406573991c3ca53398a1f36cafb2f2bae0ca011c5d",
+          "Review/Physical/L2-10/6ebfdf0fb5d456c9f3486c5c461fd51244b7546f8ad8e641bac27fe324aa8ae5-cli-result.json": "6ebfdf0fb5d456c9f3486c5c461fd51244b7546f8ad8e641bac27fe324aa8ae5",
+          "Review/Physical/L2-10/d141c572ec9548f981c0e4476f10f1a633082eb4ef03d2129e06a11bb0cc93ee-cli-sources.json": "d141c572ec9548f981c0e4476f10f1a633082eb4ef03d2129e06a11bb0cc93ee",
+          "Review/Physical/L2-10/3f31b09f3327c17556a92396a470aaefa1959eee85d0676f937a5ac35416cf87-package-tests.log": "3f31b09f3327c17556a92396a470aaefa1959eee85d0676f937a5ac35416cf87"
+        }
+      },
+      "reviewReceipt": "6d729dd40bdd9859077a4bb94b249e2c67627d399ab083f5f7ed9b80297b036b"
     },
     {
       "id": "L2-11",
       "level": 2,
-      "status": "paused",
+      "status": "active",
       "title": "Budget and export the kit",
       "area": "Skyrim SE",
       "finding": "Scene totals are not runtime costs. Model and LOD budgets still need matched game measurements.",
-      "next": "Read back geometry, UVs, flags and simplified collision. Measure visible triangle and draw-call budgets at busy views.",
+      "next": "Expand the cost and export audit to new assemblies. Verify occlusion, draw counts, light overlap and VRAM in the target engine.",
       "accept": "All game meshes transfer with stable transforms and collision. Actual game benchmarks meet the agreed machine target.",
       "requires": [
         "L1-12"
@@ -4207,7 +4747,9 @@
         "50 representative meshes passed readback in build 133.",
         "Re-run the isolated SmithyShop NIF benchmark before combining lighting zones. Separate light tests per shape and account for per-cell shared DDS cost. A single merged mesh still has independent shape submissions. Never claim portal culling without testing the two sides.",
         "The SmithyShop stress test on the 60,350-triangle export found 13 of 22 visible shapes with vertex contacts from over four lights at nine preview positions and a hypothetical 1.75 m radius. This is a stress fixture. Author game light states separately, then split only where it reduces verified conflicts.",
-        "Use the verified bearing_stock core, pad and offset springer trial in the South Watch and Giovesse vaults. The existing room plans still need the adjusted kit cuts."
+        "Use the verified bearing_stock core, pad and offset springer trial in the South Watch and Giovesse vaults. The existing room plans still need the adjusted kit cuts.",
+        "Estimated 270 exterior camera costs under both registrations. The Cheek pair appears 26 times and would save 52 near shape submissions for a maximum estimated 148 extra visible triangles.",
+        "The 95-placement trial drops from 239 to 187 near submissions and 212 to 160 far with pairs. Triangles are unchanged. Checked 5,595 cameras."
       ],
       "links": [
         {
@@ -4218,6 +4760,49 @@
       "gates": [
         "nif",
         "budget"
+      ],
+      "milestone": {
+        "reviewer": "Codex kit review 164",
+        "score": 67,
+        "scope": "558358ad1e7851afa75b3760d32b214abe28883fb78cf7db5c673370bf8b8578",
+        "majorOpen": true,
+        "result": "continue kit trials",
+        "measurement": "The 95-placement trial drops from 239 to 187 near submissions and 212 to 160 far with pairs. Triangles are unchanged. Checked 5,595 cameras.",
+        "comparison": "Triples can increase visible submissions in one view. Keep consolidation opt-in for static pairs with matching lighting and no soiling. No game frame times measured.",
+        "remaining": "Expand the cost and export audit to new assemblies. Verify occlusion, draw counts, light overlap and VRAM in the target engine.",
+        "inputs": {
+          "src/budget.py": "0b476534256be25e5610fa76f4ecf33e86a8138251cc35789cf27beb332a7f89",
+          "src/export.py": "8c6c734f63a73c342109d8a5cb75082a23cec58a17826ba2cd8a86a35188c563",
+          "src/consolidate.py": "c3b534b66896a94132a5190f53da0fbabbfade94d6963fd9e86ea5fd4814447f"
+        },
+        "evidence": {
+          "Review/Physical/L2-11/01c19aa49911df6296b84a451a252cd7866854ea42a6a9238995354b25510fca-report.md": "01c19aa49911df6296b84a451a252cd7866854ea42a6a9238995354b25510fca",
+          "Review/Physical/L2-11/433be01945eaae7b3dc5d0c0dd63a2f1157b17e55e9bee041fee77725391c14f-views.json": "433be01945eaae7b3dc5d0c0dd63a2f1157b17e55e9bee041fee77725391c14f",
+          "Review/Physical/L2-11/3240db7113fcdf8c9d25583644273bb317561b1f2d5748ad5f8116e25974403c-costs.json": "3240db7113fcdf8c9d25583644273bb317561b1f2d5748ad5f8116e25974403c",
+          "Review/Physical/L2-11/ffe16946dbb49c1f0355c89a15ffd96e85f653952ccff4a561f68cab062771d7-trial.json": "ffe16946dbb49c1f0355c89a15ffd96e85f653952ccff4a561f68cab062771d7"
+        }
+      },
+      "reviewReceipt": "54383894f9f673629052f4ca796245c9837a8f2e53d5bdb3e0b70dfffd71ec04",
+      "reviewHistory": [
+        {
+          "reviewer": "Codex kit review 164",
+          "score": 54,
+          "scope": "558358ad1e7851afa75b3760d32b214abe28883fb78cf7db5c673370bf8b8578",
+          "majorOpen": true,
+          "result": "continue kit trials",
+          "measurement": "Estimated 270 exterior camera costs under both registrations. The Cheek pair appears 26 times and would save 52 near shape submissions for a maximum estimated 148 extra visible triangles.",
+          "comparison": "Texture payloads, survey bounds and per-material writer chunks are separate estimates. 54 signatures would cut submissions overall but raise triangle cost from some views.",
+          "remaining": "Measure packed game bounds, merged geometry and collision, compare both offsets, light and portal exposure, and benchmark the transferred site.",
+          "inputs": {
+            "src/budget.py": "0b476534256be25e5610fa76f4ecf33e86a8138251cc35789cf27beb332a7f89",
+            "src/export.py": "8c6c734f63a73c342109d8a5cb75082a23cec58a17826ba2cd8a86a35188c563"
+          },
+          "evidence": {
+            "Review/Physical/L2-11/01c19aa49911df6296b84a451a252cd7866854ea42a6a9238995354b25510fca-report.md": "01c19aa49911df6296b84a451a252cd7866854ea42a6a9238995354b25510fca",
+            "Review/Physical/L2-11/433be01945eaae7b3dc5d0c0dd63a2f1157b17e55e9bee041fee77725391c14f-views.json": "433be01945eaae7b3dc5d0c0dd63a2f1157b17e55e9bee041fee77725391c14f",
+            "Review/Physical/L2-11/3240db7113fcdf8c9d25583644273bb317561b1f2d5748ad5f8116e25974403c-costs.json": "3240db7113fcdf8c9d25583644273bb317561b1f2d5748ad5f8116e25974403c"
+          }
+        }
       ]
     },
     {
@@ -4931,11 +5516,11 @@
     {
       "id": "L2-12",
       "level": 2,
-      "status": "paused",
+      "status": "active",
       "title": "Build occupied curtain bays",
       "area": "Host-dependent housing",
       "finding": "Two inhabited single-pitch sections now use the curtain as a back wall. Nine roof and masonry seats meet it at both levels.",
-      "next": "Review the corrected gallery braces, party ends, fanlights and rear circulation. Test a changed depth and a second alignment.",
+      "next": "Verify actual tower stair access and site-specific gate clearances. Review the roof line alongside the full curtain.",
       "accept": "Full WallBuilt study grid and roof-height section show shared load paths. Matched rooms and a usable guard walk. Individual rooms are partial evidence only. Verify the complete rear band and end conditions across neighbouring lots.",
       "requires": [
         "L1-02",
@@ -4945,24 +5530,67 @@
       ],
       "tested": true,
       "evidence": [
-        "Two inhabited single-pitch sections now use the curtain as a back wall. Nine roof and masonry seats meet it at both levels."
+        "Two inhabited single-pitch sections now use the curtain as a back wall. Nine roof and masonry seats meet it at both levels.",
+        "Eleven rooms, 101 actor positions, 1,654,784 enclosure rays, 136 rear contacts and 582 guard walk probes. No leaks or blocked routes. Tested turns of 26 and minus 17 degrees."
       ],
       "links": [
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "SliceColour",
+          "href": "L212a9a2501735aa.jpg"
+        },
+        {
+          "label": "W1",
+          "href": "L2128b0d3dc999c6.jpg"
+        },
+        {
+          "label": "W2",
+          "href": "L21266ec483cec3a.jpg"
+        },
+        {
+          "label": "W3",
+          "href": "L21228711f5adc15.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Codex kit review 164",
+        "score": 90,
+        "scope": "aa644704c8ae6616550e42b7e1b866ababefe0de127e62b193019697e07b99dd",
+        "majorOpen": false,
+        "result": "stage readiness",
+        "measurement": "Eleven rooms, 101 actor positions, 1,654,784 enclosure rays, 136 rear contacts and 582 guard walk probes. No leaks or blocked routes. Tested turns of 26 and minus 17 degrees.",
+        "comparison": "All twelve study regions reviewed. Ten correspond directly. C1 and C3 show access to the rampart. Here private stairs end inside each dwelling and access to the secure wall walk stays separate.",
+        "remaining": "Verify actual tower stair access and site-specific gate clearances. Review the roof line alongside the full curtain.",
+        "inputs": {
+          "src/curtain_band.py": "ced98ba8a79902880eff65e0ae651c15b51824f6d348c8a21d80e75aae26d779",
+          "src/wardrooms.py": "8df7af63b2b45f919fefc6840d3a105c2d50aa11209707433d8ab421c2a94bde",
+          "src/wallhomes.py": "ed19507f9664ad13dd07f805da953c0e598440b3c846b5c736f2b371b66358bc"
+        },
+        "evidence": {
+          "Review/Physical/L2-12/470cf772e9db50b9031d31f4d309c8a18c69b10c2217ed4bc42057e617eb7f9b-outerproof.json": "470cf772e9db50b9031d31f4d309c8a18c69b10c2217ed4bc42057e617eb7f9b",
+          "Review/Physical/L2-12/d8dad029c576be8dbe8bc824f1716ce35648c7f0a905356d041190d01bc69b0b-roomproof.json": "d8dad029c576be8dbe8bc824f1716ce35648c7f0a905356d041190d01bc69b0b",
+          "Review/Physical/L2-12/bccd5f38c5d90f0057f14078d581bee2b945fcf216d64ebbd4fc4029ad766a68-WallBuilt.json": "bccd5f38c5d90f0057f14078d581bee2b945fcf216d64ebbd4fc4029ad766a68",
+          "Review/Physical/L2-12/9dcf768a0c9631915b70fb0c0c253da020eddc47b3a354c59418c2d5dc6fe59c-report.md": "9dcf768a0c9631915b70fb0c0c253da020eddc47b3a354c59418c2d5dc6fe59c",
+          "Review/Physical/L2-12/a9a2501735aaad16091f2e6076af418547bcefb1408c941932df378c33425b88-SliceColour.jpg": "a9a2501735aaad16091f2e6076af418547bcefb1408c941932df378c33425b88",
+          "Review/Physical/L2-12/8b0d3dc999c632a0edaff0bc0f07d9255fcf7b32a40846c20cd538d990f42dd1-W1.jpg": "8b0d3dc999c632a0edaff0bc0f07d9255fcf7b32a40846c20cd538d990f42dd1",
+          "Review/Physical/L2-12/66ec483cec3ad9d9ab9dcd23515e70ebd7d790f96798faa2e08c9382c93769b6-W2.jpg": "66ec483cec3ad9d9ab9dcd23515e70ebd7d790f96798faa2e08c9382c93769b6",
+          "Review/Physical/L2-12/28711f5adc1534652cda61becf5b4b85d205660c26976e426a3f3819d90887e9-W3.jpg": "28711f5adc1534652cda61becf5b4b85d205660c26976e426a3f3819d90887e9"
+        }
+      },
+      "reviewReceipt": "868c442504556e9834b0057f35f66b35546aeef9dec9d0f147f6ad8728eb32d5"
     },
     {
       "id": "L2-13",
       "level": 2,
-      "status": "paused",
+      "status": "active",
       "title": "Occupy the terrace below the coping",
       "area": "Hill housing",
       "finding": "A loft trial uses a cut roof over an arched passage. First interior incline failed the upper body and destination checks.",
-      "next": "Rebuild the access, then verify clearance through the shell, glazing, floor and vault. Carry that section to more than one bearing angle.",
+      "next": "Check the site-specific paving and drain destinations under each rear passage.",
       "accept": "Show the interface in section, at eye level and from above. No independent hidden hip or inaccessible false room. Individual rooms are partial evidence only. Verify the complete rear band and end conditions across neighbouring lots.",
       "requires": [
         "L1-02",
@@ -4971,24 +5599,74 @@
       ],
       "tested": true,
       "evidence": [
-        "A loft trial uses a cut roof over an arched passage. First interior incline failed the upper body and destination checks."
+        "A loft trial uses a cut roof over an arched passage. First interior incline failed the upper body and destination checks.",
+        "Two assemblies with 21 and 27 matched openings. At each distance 911,376 and 983,291 enclosure rays check continuous returns. Tested 30 outlet configurations and 320 walk samples."
       ],
       "links": [
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "West",
+          "href": "L213f6e9e7af875d.jpg"
+        },
+        {
+          "label": "Outlet",
+          "href": "L213de5c8f587a12.jpg"
+        },
+        {
+          "label": "CourtBindery",
+          "href": "L21381a50dfcf2c8.jpg"
+        },
+        {
+          "label": "CourtRake",
+          "href": "L213f6345e83260b.jpg"
+        },
+        {
+          "label": "CourtSection",
+          "href": "L213ee1f41a68b27.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Codex kit review 164",
+        "score": 90,
+        "scope": "1883b6d54c403a9027be2973c3de2e7881d00840b2f8ff65fc9db389308e3087",
+        "majorOpen": false,
+        "result": "stage readiness",
+        "measurement": "Two assemblies with 21 and 27 matched openings. At each distance 911,376 and 983,291 enclosure rays check continuous returns. Tested 30 outlet configurations and 320 walk samples.",
+        "comparison": "The integrated row replaces hidden roofs with usable rooms. Mixed lengths fit the coping. Raised paving uses threshold-relative outlets, with at least 37.9 mm between outlet and grate in the high trials.",
+        "remaining": "Check the site-specific paving and drain destinations under each rear passage.",
+        "inputs": {
+          "src/terrace_row.py": "7b73a8c6de80ef8477c55810510014eade4ce82de8da6bf82b83e6d8f74dcb54",
+          "src/terraceband.py": "2e87803b108080c1480360ceb5b20aa895ab825d934c56a9db4555f131f4b50a"
+        },
+        "evidence": {
+          "Review/Physical/L2-13/1cfb7924043bfb5d12b38f8e876116dab37123f4239730e746d83806707ba06d-assembly-game.json": "1cfb7924043bfb5d12b38f8e876116dab37123f4239730e746d83806707ba06d",
+          "Review/Physical/L2-13/364cc33c821792bd8676b1a8e36c78ddb38da13dcc444a0468295f97fe4a2187-portable-game.json": "364cc33c821792bd8676b1a8e36c78ddb38da13dcc444a0468295f97fe4a2187",
+          "Review/Physical/L2-13/ac1107dbdc24088d0ba3b0189bead12006a26b91c2187e4336d86330592c54a5-seals.json": "ac1107dbdc24088d0ba3b0189bead12006a26b91c2187e4336d86330592c54a5",
+          "Review/Physical/L2-13/0df6f30284431840eab34f34c319378e926eee81c8c1e6d78e8173248fe71024-rooms.json": "0df6f30284431840eab34f34c319378e926eee81c8c1e6d78e8173248fe71024",
+          "Review/Physical/L2-13/65c3a98fa05e3e6a7e077ca173f3bf7913fa3e088a32b52f4d69a824a162a9c5-walks.json": "65c3a98fa05e3e6a7e077ca173f3bf7913fa3e088a32b52f4d69a824a162a9c5",
+          "Review/Physical/L2-13/4be8831aeda0a3c83bcb930f1fe357bb1300508e49bc8333930c2817de8eb725-datum.json": "4be8831aeda0a3c83bcb930f1fe357bb1300508e49bc8333930c2817de8eb725",
+          "Review/Physical/L2-13/da92ca9f26ddcd6dc2521199988629fce3de3238c8140a3c9fdba7c0b11c9429-high.json": "da92ca9f26ddcd6dc2521199988629fce3de3238c8140a3c9fdba7c0b11c9429",
+          "Review/Physical/L2-13/f6e9e7af875deb5b44fcb679531e79c77f555c10435d4e46331f905b742b9a40-West.jpg": "f6e9e7af875deb5b44fcb679531e79c77f555c10435d4e46331f905b742b9a40",
+          "Review/Physical/L2-13/de5c8f587a1224186d3062b18199cc3866e81ec4a61463b56cfb3415eff88728-Outlet.jpg": "de5c8f587a1224186d3062b18199cc3866e81ec4a61463b56cfb3415eff88728",
+          "Review/Physical/L2-13/81a50dfcf2c8d79a70f0cba003581ab673ca2ca705a13485116e825b3b201e2b-CourtBindery.jpg": "81a50dfcf2c8d79a70f0cba003581ab673ca2ca705a13485116e825b3b201e2b",
+          "Review/Physical/L2-13/f6345e83260bc26de734c2b1c6585f04b4f7acd5e694ea675c69ed46d1964bfc-CourtRake.jpg": "f6345e83260bc26de734c2b1c6585f04b4f7acd5e694ea675c69ed46d1964bfc",
+          "Review/Physical/L2-13/ee1f41a68b2750735946a1255593f3430ff0b3eb72532d0e430515f42a22f3f2-CourtSection.jpg": "ee1f41a68b2750735946a1255593f3430ff0b3eb72532d0e430515f42a22f3f2"
+        }
+      },
+      "reviewReceipt": "035c0c3ead39039c4729cd1bca64e5ac91997dc6fd76d4e2f18ca8e9d1c8b14d"
     },
     {
       "id": "L2-14",
       "level": 2,
-      "status": "paused",
+      "status": "active",
       "title": "Rebuild the ceremonial stair",
       "area": "Civic circulation",
       "finding": "55 nosings, eight lamps and a mitred rest replace the old flight. The first assembly exposed raised pavement along the turn.",
-      "next": "Verify full-width pavement cut and narrower terrain core on the packed model. Add permanent drainage and resolve the landing side.",
+      "next": "Rematch the four study crops. Resolve the square surface, landing treatment and drainage at the edge of the arcade.",
       "accept": "Reproduce the public stair relationship from all twelve HillBuilt crops. Clear arrivals and continuous actor travel on both streams.",
       "requires": [
         "L1-02",
@@ -4996,24 +5674,65 @@
       ],
       "tested": true,
       "evidence": [
-        "55 nosings, eight lamps and a mitred rest replace the old flight. The first assembly exposed raised pavement along the turn."
+        "55 nosings, eight lamps and a mitred rest replace the old flight. The first assembly exposed raised pavement along the turn.",
+        "31,768 central probes per distance and 20 sweeps. Side discrepancies below 38 mm. Assembled market tests add 29 routes and 5,829 floor probes on each stream at both distances with no missing samples."
       ],
       "links": [
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "H2",
+          "href": "L214f8323e947e45.jpg"
+        },
+        {
+          "label": "Street",
+          "href": "L2149e4a3fe8fa9e.jpg"
+        },
+        {
+          "label": "Aisle",
+          "href": "L2145dd8d297cbe6.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Codex kit review 164",
+        "score": 85,
+        "scope": "e37433d9a7286089860f2c80cd977f2f93408827e07f4c8f39c80d3a207b9db6",
+        "majorOpen": true,
+        "result": "continue kit trials",
+        "measurement": "31,768 central probes per distance and 20 sweeps. Side discrepancies below 38 mm. Assembled market tests add 29 routes and 5,829 floor probes on each stream at both distances with no missing samples.",
+        "comparison": "Four gaps in the first twelve study matches led to a full inhabited market frontage. Added a continuous weather bed after a ray slipped between deck boards.",
+        "remaining": "Rematch the four study crops. Resolve the square surface, landing treatment and drainage at the edge of the arcade.",
+        "inputs": {
+          "src/processional.py": "600c958cd7f9729935b4f45a25f077654ce581ac888691a52251e4a8d5b90905",
+          "src/market_walk.py": "028d0745d5845b361cfac89e38832db6fef7d61f3514517e15b98813f9cef2d0",
+          "src/terrace_row.py": "7b73a8c6de80ef8477c55810510014eade4ce82de8da6bf82b83e6d8f74dcb54",
+          "src/terraceband.py": "2e87803b108080c1480360ceb5b20aa895ab825d934c56a9db4555f131f4b50a"
+        },
+        "evidence": {
+          "Review/Physical/L2-14/7e78938148c0463b323721ef80b7f9bdf6a87215205fb0a7e292a52305fda319-nav.log": "7e78938148c0463b323721ef80b7f9bdf6a87215205fb0a7e292a52305fda319",
+          "Review/Physical/L2-14/77cbc8f2c7c2a8a0e976b417cea33d6892a2820489c6b2b10ae6562ce0a608f9-walk.log": "77cbc8f2c7c2a8a0e976b417cea33d6892a2820489c6b2b10ae6562ce0a608f9",
+          "Review/Physical/L2-14/9244303d80ab09effb75cb50528d6dce8408c44052ecf5918ff280596143b4ec-side.log": "9244303d80ab09effb75cb50528d6dce8408c44052ecf5918ff280596143b4ec",
+          "Review/Physical/L2-14/7aee2cb153736cf842908a6622632cae65fe975596316596bd9933bc535b1274-HillBuilt.json": "7aee2cb153736cf842908a6622632cae65fe975596316596bd9933bc535b1274",
+          "Review/Physical/L2-14/f8323e947e45c20528968a6458fed3892b4ad8a25f15ce3fc167af0c5fd5ccda-H2.jpg": "f8323e947e45c20528968a6458fed3892b4ad8a25f15ce3fc167af0c5fd5ccda",
+          "Review/Physical/L2-14/31d365f05bd97c1fe0fb0df270397e2a788c370941076253ae7c043561aa39f0-proof0.json": "31d365f05bd97c1fe0fb0df270397e2a788c370941076253ae7c043561aa39f0",
+          "Review/Physical/L2-14/8617839e26a5050629b7507e8c5531658f0b66306a520a645f43c8c8cab4dade-proof1.json": "8617839e26a5050629b7507e8c5531658f0b66306a520a645f43c8c8cab4dade",
+          "Review/Physical/L2-14/9e4a3fe8fa9edc9faf02508046c591c5cd5c7cc3026f9df98f946889f9de96bf-Street.jpg": "9e4a3fe8fa9edc9faf02508046c591c5cd5c7cc3026f9df98f946889f9de96bf",
+          "Review/Physical/L2-14/5dd8d297cbe6c6d3e3a5bcec1e2a0a87a99ce9b9926fa9201b9f5dd188c1db63-Aisle.jpg": "5dd8d297cbe6c6d3e3a5bcec1e2a0a87a99ce9b9926fa9201b9f5dd188c1db63"
+        }
+      },
+      "reviewReceipt": "fca45196b3786eea201902a173f7e7f452401886919801c6ba28052d6c88c8fd"
     },
     {
       "id": "L2-15",
       "level": 2,
-      "status": "paused",
+      "status": "active",
       "title": "Keep small craft dry",
       "area": "Boat stock",
       "finding": "All 36 hull and level checks pass on the packed exterior. Runtime water remains outstanding.",
-      "next": "Run the waterline regression on final packed data, the transferred map and an in-game wave cycle. Check player approach to the hooded boats at the forward offset.",
+      "next": "Recheck the installed fleet and game waves. Measure target crests and adapt freeboard or backing if needed. The older explorer still has the earlier decks. Boarding paths are a separate quay check.",
       "accept": "No water visible inside playable hulls in either detail level, including in game under waves.",
       "requires": [
         "L1-05"
@@ -5022,7 +5741,9 @@
       "evidence": [
         "Six canoes, two wherries, two ferries and two smaller floats use the affected construction.",
         "Six canoes, two floats, two wherries and two ferries needed raised soles. All 24 repaired near and far wells clear still water by at least 105.7 mm in isolation.",
-        "All 36 hull and level checks pass on the packed exterior. Runtime water remains outstanding."
+        "All 36 hull and level checks pass on the packed exterior. Runtime water remains outstanding.",
+        "Eighteen vessels at two distances clear the regional still water. At 1 mm spacing the raised platform now has at least 129.74 mm under its entire woven bed. No uncovered area remains at a 120 mm rise.",
+        "Eighteen vessels at two distances clear the regional still water. At 1 mm spacing the raised platform now has at least 129.74 mm under its entire woven bed. No uncovered area remains at a 120 mm rise. Replayed seven craft at both distances after the boarding changes. No flooded samples."
       ],
       "links": [
         {
@@ -5032,9 +5753,67 @@
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "Scene",
+          "href": "L215e18916038fb8.jpg"
+        },
+        {
+          "label": "Raft",
+          "href": "L2155b501df4ea85.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Codex kit review 164",
+        "score": 90,
+        "scope": "d003f154b9ffdc9c09a6a1e4d57bc0e95a067e08cb80dc787a8b537d66071710",
+        "majorOpen": false,
+        "result": "stage readiness",
+        "measurement": "Eighteen vessels at two distances clear the regional still water. At 1 mm spacing the raised platform now has at least 129.74 mm under its entire woven bed. No uncovered area remains at a 120 mm rise. Replayed seven craft at both distances after the boarding changes. No flooded samples.",
+        "comparison": "The same player eye exposed water at 2,672 seam samples with a simulated 100 mm rise before the backing and zero afterwards. A 150 mm rise exceeds this fixture. This is a kit test on the current generators with surveyed transforms.",
+        "remaining": "Recheck the installed fleet and game waves. Measure target crests and adapt freeboard or backing if needed. The older explorer still has the earlier decks. Boarding paths are a separate quay check.",
+        "inputs": {
+          "src/marshboats.py": "dada82c61a84eb193bb23be093df08987e0f539d920d8b8638b0b16e4b48e013",
+          "src/waterline.py": "9eb0939828d1814ba3b7d56939610bf76b3f3eb44da5ec458dd25fcfa3989026",
+          "src/boats.py": "be637127c672eb8fb02aa28b6b86b4f47daaf8e2257a2eb1ae60f11053d3975e",
+          "src/portcraft.py": "fd3639d55520d7f737afc8ff7e946172fc66fc9e7af48799a5e3453ffb8c0cc8",
+          "survey/fleet.json": "7f9f09fdc97be81eeeff7ebf3710bcde15ab8cd55d77230d3d3dc5697d3db57a"
+        },
+        "evidence": {
+          "Review/Physical/L2-15/93d717c81d22f14b5db3cd8153d0ea89748a0bdf616310fbf7c360ef6f06cfa4-L2-15.json": "93d717c81d22f14b5db3cd8153d0ea89748a0bdf616310fbf7c360ef6f06cfa4",
+          "Review/Physical/L2-15/e18916038fb8c85e1e9ca0cd9ee636bd270186dbbfecd86fb5b3f1e26d2b3649-Scene.jpg": "e18916038fb8c85e1e9ca0cd9ee636bd270186dbbfecd86fb5b3f1e26d2b3649",
+          "Review/Physical/L2-15/5b501df4ea85b8fc770cb8e96d9ec25de4047914c5d2285cd127ab1165f6c826-Raft.jpg": "5b501df4ea85b8fc770cb8e96d9ec25de4047914c5d2285cd127ab1165f6c826",
+          "Review/Physical/L2-15/b05a039ff88ddb274ee8270b57fb93e7783990feb5d110c03fe44206d1727c31-test.log": "b05a039ff88ddb274ee8270b57fb93e7783990feb5d110c03fe44206d1727c31",
+          "Review/Physical/L2-15/8825750df04e0fb299a8365caa563067f30fea96a42e04864bdff27ae84de992-fleet.log": "8825750df04e0fb299a8365caa563067f30fea96a42e04864bdff27ae84de992"
+        }
+      },
+      "reviewReceipt": "f7b68f61367cd60fb715fdf072f735cf42c0a843ec7ee9e639fe34e5e87c440a",
+      "reviewHistory": [
+        {
+          "reviewer": "Codex kit review 164",
+          "score": 90,
+          "scope": "d003f154b9ffdc9c09a6a1e4d57bc0e95a067e08cb80dc787a8b537d66071710",
+          "majorOpen": false,
+          "result": "stage readiness",
+          "measurement": "Eighteen vessels at two distances clear the regional still water. At 1 mm spacing the raised platform now has at least 129.74 mm under its entire woven bed. No uncovered area remains at a 120 mm rise.",
+          "comparison": "The same player eye exposed water at 2,672 seam samples with a simulated 100 mm rise before the backing and zero afterwards. A 150 mm rise exceeds this fixture. This is a kit test on the current generators with surveyed transforms.",
+          "remaining": "Recheck the installed fleet and game waves. Measure target crests and adapt freeboard or backing if needed. The older explorer still has the earlier decks. Boarding paths are a separate quay check.",
+          "inputs": {
+            "src/marshboats.py": "46d4af7950a301a4ab85f4329280864943e74ebdcab041ef20c6a4671df0cf0e",
+            "src/waterline.py": "9eb0939828d1814ba3b7d56939610bf76b3f3eb44da5ec458dd25fcfa3989026",
+            "src/boats.py": "8cc07bb2966f047cf478d44d5a10d185edcdea5c9bd90dad2945ef6e69815f20",
+            "src/portcraft.py": "7054737b1fc3a650d62830a6866529a4e32ba3a17e147d6926222b862dd02c8d",
+            "survey/fleet.json": "7f9f09fdc97be81eeeff7ebf3710bcde15ab8cd55d77230d3d3dc5697d3db57a"
+          },
+          "evidence": {
+            "Review/Physical/L2-15/93d717c81d22f14b5db3cd8153d0ea89748a0bdf616310fbf7c360ef6f06cfa4-L2-15.json": "93d717c81d22f14b5db3cd8153d0ea89748a0bdf616310fbf7c360ef6f06cfa4",
+            "Review/Physical/L2-15/e18916038fb8c85e1e9ca0cd9ee636bd270186dbbfecd86fb5b3f1e26d2b3649-Scene.jpg": "e18916038fb8c85e1e9ca0cd9ee636bd270186dbbfecd86fb5b3f1e26d2b3649",
+            "Review/Physical/L2-15/5b501df4ea85b8fc770cb8e96d9ec25de4047914c5d2285cd127ab1165f6c826-Raft.jpg": "5b501df4ea85b8fc770cb8e96d9ec25de4047914c5d2285cd127ab1165f6c826",
+            "Review/Physical/L2-15/b05a039ff88ddb274ee8270b57fb93e7783990feb5d110c03fe44206d1727c31-test.log": "b05a039ff88ddb274ee8270b57fb93e7783990feb5d110c03fe44206d1727c31"
+          }
+        }
+      ]
     },
     {
       "id": "L3-21",

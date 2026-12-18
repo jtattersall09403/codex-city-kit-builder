@@ -1,0 +1,37 @@
+{
+  "inputs": [
+    "Prose, repository-only snapshot",
+    "Prose with metadata fix, PYTHONHASHSEED=311",
+    "Prose and authored diagram, shared kit extraction, no cities/, PYTHONHASHSEED=137"
+  ],
+  "allFiles": 47,
+  "identicalFiles": 39,
+  "identicalAtlases": {
+    "atlas/city.json": "dd13ade62fc7c62510a5d953f16b99656c73e265b1d15a4cfe182eff97824fb9",
+    "atlas/city0.bin": "f8965d21161543fa27d8cf747bff3a279e4b6e22d9a5686755f512cbd86627e1",
+    "atlas/city1.bin": "fdfbd43a4a4ba73711595716f2fd7f6018457a8b433fd6fcbbb9c0f76790b1da",
+    "rooms/HomeMarketNorth__Dyer/atlas/city.json": "14839739fff7e54270e6889b723e5ce1d0a4bf70a8e6fbc1ab56b764a6fa5a77",
+    "rooms/HomeMarketNorth__Dyer/atlas/city0.bin": "98cb9ede1149ef51f1af29e64b9d57e84d22f994fe42c5dd2ce09e2cb9d06482",
+    "rooms/HomeMarketNorth__Dyer/atlas/city1.bin": "6fad1419b375896d1199a0ec0123d9e889df2335604ef3856a884999882785fe",
+    "rooms/HomeMarketNorth__Ledger/atlas/city.json": "c96972a81a45540f3dc5e682f854f6100b4ebbb4de7132cf806ec4c8c008cdb8",
+    "rooms/HomeMarketNorth__Ledger/atlas/city0.bin": "ae98c2f9d4ae413cb1becec44ce868b8dc09bf0c008606124862e39588a59f7a",
+    "rooms/HomeMarketNorth__Ledger/atlas/city1.bin": "fe0b5ce766ff4867ff11ab328267aa0b43a3c2bc06bef005f8a4b0600980494c",
+    "rooms/HomeMillWest__Keeper/atlas/city.json": "cea84f653439b1d9ea654c19e2507c9d36fcf8290c9c84e811ecab966b22fe1c",
+    "rooms/HomeMillWest__Keeper/atlas/city0.bin": "541eb6a08633a205743a76ec9a2caf079436b9d48d34558219c298b178e6df2f",
+    "rooms/HomeMillWest__Keeper/atlas/city1.bin": "4ed3344b5d628bd88e8fdb3218b6d6dac2454f0a026742303d1d6061cd6f45d7",
+    "rooms/HomeMillWest__Loom/atlas/city.json": "8930338da4bc9d24dfa23a62bb630f4df7dbd6bacbf93bf3dbda6720fb4cb58b",
+    "rooms/HomeMillWest__Loom/atlas/city0.bin": "bfaed1ed13dbc354171e81784b5f4a3992a776713797a77d1ef6068c03980b18",
+    "rooms/HomeMillWest__Loom/atlas/city1.bin": "e77cb439860cbc0ee8cd20f9739dd18411055d4018f9e97b2fc64fb47fb7975e"
+  },
+  "otherChanges": [
+    "Review/clearance.json",
+    "rooms/Review/roomcheck/index.json",
+    "rooms/Review/roomcheck/reports/HomeMarketNorth__Dyer/96a11713250fe04bfc10b45e274f0c883c61347cf42b9fe718fe7bb34dc37d9d.json",
+    "rooms/Review/roomcheck/reports/HomeMarketNorth__Ledger/2dcbeef193558ed88b700c551cce794c9ff1e42473809196ce99c766a7bb96fa.json",
+    "rooms/Review/roomcheck/reports/HomeMillWest__Keeper/4f677ad4deab2b1f91ca7d563ef05404b9d6683c2790cac56298df3d18675fc9.json",
+    "rooms/Review/roomcheck/reports/HomeMillWest__Loom/78604a354e29cf23d9a21b9604df0332965f2ae7750d877b5a27ee2a861105b8.json",
+    "survey/reference.json",
+    "survey/site.json"
+  ],
+  "explanation": "Measured room durations, reference and fabrication manifest metadata, site-relative room root only. No manual acceptances."
+}

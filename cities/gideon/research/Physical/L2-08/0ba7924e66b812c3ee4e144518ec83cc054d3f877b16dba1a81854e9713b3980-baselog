@@ -1,0 +1,16 @@
+[{'role': 'Forge', 'position': [-3.359000000000001, -0.5, 0.139, -1.5707963267948966], 'extent': [1.807, 1.24, 1.595], 'access': [-1.8090000000000006, -0.5, 0.017], 'fit': 'provisional clearance pending game bounds'}, {'role': 'Wheel', 'position': [-3.250000000000001, 2.1, 0.017, 3.141592653589793], 'extent': [1.229, 0.86, 1.57], 'access': [-2.081000000000001, 1.6380000000000001, 0.016], 'fit': 'provisional clearance pending game bounds'}, {'role': 'Armour', 'position': [3.1180000000000008, 2.2390000000000003, 0.014, 3.141592653589793], 'extent': [1.73, 0.777, 1.461], 'access': [3.4690000000000007, 1.229, 0.011], 'fit': 'provisional clearance pending game bounds'}, {'role': 'Fuel', 'position': [0, 2.4080000000000004, 0.568, 3.141592653589793], 'extent': [0.754, 0.351, 0.905], 'access': [0, 1.5260000000000002, 0.016], 'fit': 'provisional clearance pending game bounds'}, {'role': 'Sales', 'position': [2.4790000000000005, -1.248, 1.061, -1.5707963267948966], 'extent': [0.657, 0.404, 0.327], 'access': [3.338000000000001, -1.061, 0.015], 'fit': 'provisional clearance pending game bounds'}]
+{'arrival': [-4.440892098500626e-16, -1.967, 0.038], 'Forge': [-1.8090000000000006, -0.5, 0.017], 'Wheel': [-2.081000000000001, 1.6380000000000001, 0.016], 'Armour': [3.4690000000000007, 1.229, 0.011], 'Fuel': [0.0, 1.5260000000000002, 0.016], 'Sales': [3.338000000000001, -1.061, 0.015], 'Customer': [1.4210000000000007, -0.5, 0.016], 'Wicket': [3.189000000000001, 1.442, 0.016]}
+collision ['reach/use/Armour', 'reach/use/Sales'] []
+arrival [0.0, -1.9429, 0.0143] True 0.0338
+use/Forge [-1.8286, -0.5143, 0.0143] True 0.0244
+use/Wheel [-2.0571, 1.6571, 0.0143] True 0.0306
+use/Armour [3.4857, 1.2571, 0.0143] False 0.0329
+use/Fuel [0.0, 1.5429, 0.0143] True 0.0169
+use/Sales [3.3143, -1.0857, 0.0143] False 0.0343
+render ['reach/use/Armour', 'reach/use/Sales'] []
+arrival [0.0, -1.9429, 0.0143] True 0.0338
+use/Forge [-1.8286, -0.5143, 0.0143] True 0.0244
+use/Wheel [-2.0571, 1.6571, 0.0143] True 0.0306
+use/Armour [3.4857, 1.2571, 0.0143] False 0.0329
+use/Fuel [0.0, 1.5429, 0.0143] True 0.0169
+use/Sales [3.3143, -1.0857, 0.0143] False 0.0343

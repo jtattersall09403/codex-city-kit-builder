@@ -1,0 +1,303 @@
+{
+ "phase": "L2-15",
+ "measurement": "Current construction packed in memory, both levels, 18 hulls with atlas/city.json transforms and regional Water mesh, 5 mm grid. Seven game variants. 36 sampled sections at still water passed. Vessel survey, packed game origin, runtime waves and final assembled build remain separate gates.",
+ "subjects": "Actual wicker working area including the nine seams. Logs and projecting ends outside the 2.72 by 1.454 m footprint are excluded. The support layer uses a single 28 mm bound weave under the 10 planks, fitted into log crowns. Existing platform top and collision are preserved.",
+ "planes": "Grid at 1 mm. Planar height offsets in mm are simulated still-water tests. Conservative ungridded check projects only front-facing wicker triangles entirely above the chosen height and measures the platform area outside the union.",
+ "hashes": {
+  "atlas/city.json": "980748d23ac6f73a82d4996456d45a8130d0066d6a3ca6b23147c0b1944627fa",
+  "survey/fleet.json": "7f9f09fdc97be81eeeff7ebf3710bcde15ab8cd55d77230d3d3dc5697d3db57a",
+  "materials/index.json": "b7e09224f26a3798e85d65aaec5ac18755a5d702a7080fa45d7b74ce3a0d9d16",
+  "src/boats.py": "8cc07bb2966f047cf478d44d5a10d185edcdea5c9bd90dad2945ef6e69815f20",
+  "src/portcraft.py": "7054737b1fc3a650d62830a6866529a4e32ba3a17e147d6926222b862dd02c8d"
+ },
+ "kit": {
+  "marshboats.py": "46d4af7950a301a4ab85f4329280864943e74ebdcab041ef20c6a4671df0cf0e",
+  "waterline.py": "9eb0939828d1814ba3b7d56939610bf76b3f3eb44da5ec458dd25fcfa3989026"
+ },
+ "checks": [
+  {
+   "key": "TailRaft",
+   "lod": 0,
+   "hulls": 4,
+   "samples": 631040,
+   "minimumMM": 129.838,
+   "unchanged": false
+  },
+  {
+   "key": "Canoe",
+   "lod": 0,
+   "hulls": 6,
+   "samples": 1153464,
+   "minimumMM": 106.534,
+   "unchanged": true
+  },
+  {
+   "key": "Wherry",
+   "lod": 0,
+   "hulls": 2,
+   "samples": 612024,
+   "minimumMM": 107.306,
+   "unchanged": true
+  },
+  {
+   "key": "Ferry",
+   "lod": 0,
+   "hulls": 2,
+   "samples": 784256,
+   "minimumMM": 107.317,
+   "unchanged": true
+  },
+  {
+   "key": "Float",
+   "lod": 0,
+   "hulls": 2,
+   "samples": 780692,
+   "minimumMM": 106.119,
+   "unchanged": true
+  },
+  {
+   "key": "Coaster",
+   "lod": 0,
+   "hulls": 1,
+   "samples": 2715316,
+   "minimumMM": 1382.248,
+   "unchanged": true
+  },
+  {
+   "key": "Lighter",
+   "lod": 0,
+   "hulls": 1,
+   "samples": 1508216,
+   "minimumMM": 909.06,
+   "unchanged": true
+  },
+  {
+   "key": "TailRaft",
+   "lod": 1,
+   "hulls": 4,
+   "samples": 631040,
+   "minimumMM": 129.755,
+   "unchanged": false
+  },
+  {
+   "key": "Canoe",
+   "lod": 1,
+   "hulls": 6,
+   "samples": 1153464,
+   "minimumMM": 123.206,
+   "unchanged": true
+  },
+  {
+   "key": "Wherry",
+   "lod": 1,
+   "hulls": 2,
+   "samples": 612024,
+   "minimumMM": 121.566,
+   "unchanged": true
+  },
+  {
+   "key": "Ferry",
+   "lod": 1,
+   "hulls": 2,
+   "samples": 784256,
+   "minimumMM": 120.891,
+   "unchanged": true
+  },
+  {
+   "key": "Float",
+   "lod": 1,
+   "hulls": 2,
+   "samples": 780692,
+   "minimumMM": 122.857,
+   "unchanged": true
+  },
+  {
+   "key": "Coaster",
+   "lod": 1,
+   "hulls": 1,
+   "samples": 2715316,
+   "minimumMM": 1387.308,
+   "unchanged": true
+  },
+  {
+   "key": "Lighter",
+   "lod": 1,
+   "hulls": 1,
+   "samples": 1508216,
+   "minimumMM": 914.972,
+   "unchanged": true
+  }
+ ],
+ "raft": [
+  {
+   "profile": "game",
+   "lod": 0,
+   "before": "8133035bcf0af6ee37ff381a2861bacd8fe5296b4b5661b5ccc7891810d67b1f",
+   "after": "35fcc5a8888b095408ff35502efff941ab7eaf44d5e213abe2ce7ca255366abb",
+   "triangles": [
+    5546,
+    5562
+   ],
+   "samples": 3954880,
+   "clearanceMM": [
+    56.42592906951904,
+    129.82678413391113
+   ],
+   "exposedM2": {
+    "0": [
+     0.0,
+     0.0
+    ],
+    "50": [
+     0.0,
+     0.0
+    ],
+    "100": [
+     0.016711,
+     0.0
+    ],
+    "120": [
+     0.04183,
+     0.0
+    ],
+    "150": [
+     0.064564,
+     0.064564
+    ]
+   },
+   "uncoveredUprightWickerM2": {
+    "100": 0.0,
+    "120": 1.4421243844441085e-22
+   },
+   "collision": "2b65350afd6b1cab7642839b717c4e3df05e09c20504b754c8ab610401fa9f12"
+  },
+  {
+   "profile": "game",
+   "lod": 1,
+   "before": "386f4b510840d86f4b56aa4ce6fd23892a06a5f8c2c5d884cba6fb8871c5a7f7",
+   "after": "813ae606d9c688661d406c66d2113a1b98da48203628aa448ad17dee4d2301c2",
+   "triangles": [
+    1048,
+    1060
+   ],
+   "samples": 3954880,
+   "clearanceMM": [
+    1.2241601943969727,
+    129.7454833984375
+   ],
+   "exposedM2": {
+    "0": [
+     0.0,
+     0.0
+    ],
+    "50": [
+     0.008074999999999999,
+     0.0
+    ],
+    "100": [
+     0.016940999999999998,
+     0.0
+    ],
+    "120": [
+     0.056909999999999995,
+     0.0
+    ],
+    "150": [
+     0.06360199999999999,
+     0.06360199999999999
+    ]
+   },
+   "uncoveredUprightWickerM2": {
+    "100": 0.0,
+    "120": 0.0
+   },
+   "collision": "2b65350afd6b1cab7642839b717c4e3df05e09c20504b754c8ab610401fa9f12"
+  },
+  {
+   "profile": "source",
+   "lod": 0,
+   "before": "0e6850f5ba5ba30683da99a5ce1a4500e927083f861587998d6af2268a7cb370",
+   "after": "79111e1f7bf39e25f102469a49c009e8bff4c34d0fa8b7ee225a7f889859a240",
+   "triangles": [
+    21777,
+    22065
+   ],
+   "samples": 3954880,
+   "clearanceMM": [
+    59.96978282928467,
+    129.3565034866333
+   ],
+   "exposedM2": {
+    "0": [
+     0.0,
+     0.0
+    ],
+    "50": [
+     0.0,
+     0.0
+    ],
+    "100": [
+     0.014992,
+     0.0
+    ],
+    "120": [
+     0.037452,
+     0.0
+    ],
+    "150": [
+     0.064299,
+     0.064299
+    ]
+   },
+   "uncoveredUprightWickerM2": {
+    "100": 0.0,
+    "120": 3.7438856268640114e-19
+   },
+   "collision": "2b65350afd6b1cab7642839b717c4e3df05e09c20504b754c8ab610401fa9f12"
+  },
+  {
+   "profile": "source",
+   "lod": 1,
+   "before": "386f4b510840d86f4b56aa4ce6fd23892a06a5f8c2c5d884cba6fb8871c5a7f7",
+   "after": "813ae606d9c688661d406c66d2113a1b98da48203628aa448ad17dee4d2301c2",
+   "triangles": [
+    1048,
+    1060
+   ],
+   "samples": 3954880,
+   "clearanceMM": [
+    1.2241601943969727,
+    129.7454833984375
+   ],
+   "exposedM2": {
+    "0": [
+     0.0,
+     0.0
+    ],
+    "50": [
+     0.008074999999999999,
+     0.0
+    ],
+    "100": [
+     0.016940999999999998,
+     0.0
+    ],
+    "120": [
+     0.056909999999999995,
+     0.0
+    ],
+    "150": [
+     0.06360199999999999,
+     0.06360199999999999
+    ]
+   },
+   "uncoveredUprightWickerM2": {
+    "100": 0.0,
+    "120": 0.0
+   },
+   "collision": "2b65350afd6b1cab7642839b717c4e3df05e09c20504b754c8ab610401fa9f12"
+  }
+ ],
+ "boarding": "Headroom sweep for radius 32/70 and height 128/70 m from 0.468 m low stage to 0.130 m collision surface, straight to centre on Canoe and 550 mm forward on Ferry and Wherry. All game and source cases cleared at both distances. These are optional sweep coordinates, not added routes.",
+ "limitations": "No in-game wave or clipping claim. Verify the entire active fleet after transfer and regeneration. A 150 mm calm-plane rise reaches some seams in these fixtures."
+}

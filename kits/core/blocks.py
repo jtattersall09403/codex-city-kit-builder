@@ -60,12 +60,13 @@ def register(lib):
   lib['Pan'+str(d)]=lambda f,d=d:pan(f,d)
   lib['Firebreak'+str(d)]=lambda f,d=d:fire(f,d)
  lib['Party']=lambda f:f.box('oldstone',0,0,1.7,3.199,.309,3.398,hit=True)
-def roof(A,n,d,h,left,right):
+def roof(A,n,d,h,left,right,*,cap=True):
  if d not in range(1,4):raise ValueError('row depth must be 1, 2 or 3')
- for j in range(n):A('Pan'+str(d),(j-(n-1)/2)*3.2,0,h*3.4)
+ if cap:
+  for j in range(n):A('Pan'+str(d),(j-(n-1)/2)*3.2,0,h*3.4)
  for side,adj in [(-1,left),(1,right)]:
   x=side*n*1.6
-  if not adj or h>adj or (h==adj and side==1):
+  if cap and (not adj or h>adj or (h==adj and side==1)):
    A('Firebreak'+str(d),x,0,h*3.4)
   if not adj:continue
   for i in range(d):

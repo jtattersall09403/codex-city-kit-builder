@@ -42,7 +42,9 @@ def camera(eye,aim,lens,w,h):
 def maps(root,material):
     paths=[root/(material+s+'.png') for s in ('','_n')]
     fields=tuple(np.asarray(Image.open(p).convert('RGB')) for p in paths)
-    if fields[0].shape!=fields[1].shape:raise ValueError('Colour and normal resolutions differ')
+    if material=='silt':
+        if [a.shape[:2] for a in fields]!=[(4096,4096),(2048,2048)]:raise ValueError('Expected 4K terrain tint and tiled 2K normal')
+    elif fields[0].shape!=fields[1].shape:raise ValueError('Colour and normal resolutions differ')
     return *fields,[hashlib.sha256(p.read_bytes()).hexdigest() for p in paths]
 
 def sample(a,uv):
@@ -192,7 +194,8 @@ def snapshot(packed,parts,root,eye,aim,lens,width,sun,ambient_samples=8,*,masked
             rgb=finish.pigment(key,uv3).reshape(-1,3,3)
             u,v=hits['u'][keep][which],hits['v'][keep][which]
             colour[which]*=np.einsum('ij,ijk->ik',np.stack([1-u-v,u,v],1),rgb)
-        slope=sample(ts,uv)/127.5-1
+        # The 600 m soil tint spans the survey. Match the detail scale in finish.py.
+        slope=sample(ts,uv*245 if key=='silt' else uv)/127.5-1
         response='leaf' if key=='leafcards' else finish.substrate(key)
         slope[:,:2]*=finish.profiles[response].normal
         mapped[which]=unit(T[which]*slope[:,0:1]+B[which]*slope[:,1:2]+N[which]*slope[:,2:3])

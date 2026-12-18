@@ -32,9 +32,9 @@ def prepare():
     for src,dest in [('examples','plans'),('cities/gideon/research','Review'),('viewer/web','atlas')]:
         shutil.copytree(ROOT/src,OUT/dest,dirs_exist_ok=True)
     # Expose just the linked public images. The archive also holds local measurement logs.
-    for file in (OUT/'Review/Physical').glob('L1-??/*.jpg'):
+    for file in (OUT/'Review/Physical').glob('L[123]-??/*.jpg'):
         prefix=file.parent.name.replace('-','')
-        shutil.copyfile(file,OUT/'atlas'/(prefix+file.name))
+        shutil.copyfile(file,OUT/'atlas'/(prefix+file.name if prefix.startswith('L1') else prefix+file.name[:12]+'.jpg'))
     for asset in SITE.glob('*.json'):
         if asset.name not in ('plan.json','views.json'):shutil.copyfile(asset,OUT/'plans'/asset.name)
     for name in ('plan.json','views.json'):shutil.copyfile(SITE/name,OUT/'survey'/name)
@@ -60,11 +60,24 @@ def sources():
 def checkout(name,url,rev):
     path=CACHE/name
     if not path.exists():
-        run('git','init',str(path))
+        # A standalone walk can be the first operation in a new checkout.
+        CACHE.mkdir(parents=True,exist_ok=True)
+        run('git','init',str(path),where=CACHE)
         run('git','fetch','--depth','1',url,rev,where=path)
         run('git','checkout','--detach','FETCH_HEAD',where=path)
     if subprocess.check_output(['git','rev-parse','HEAD'],cwd=path,text=True).strip()!=rev:
         raise ValueError(f'Unexpected revision of {path}. Preserve it and provide the pinned dependency.')
+def site_sources(root=ROOT):
+    """Use the identical portable source set for a build and its handoff."""
+    names=set()
+    for folder in FOLDERS:
+        if folder.startswith('cities/'):continue
+        for source in sorted((root/folder).iterdir()):
+            if source.suffix not in ('.py','.cpp'):continue
+            if source.name in names:raise ValueError('duplicate source '+source.name)
+            names.add(source.name)
+            yield source
+
 def new_site(args):
     import tempfile
     if not args.output or not args.input:
@@ -83,12 +96,8 @@ def new_site(args):
         stage=Path(work)
         (stage/'src').mkdir()
         (stage/'materials').mkdir()
-        for folder in FOLDERS:
-            for source in (ROOT/folder).iterdir():
-                if source.suffix not in ('.py','.cpp'):continue
-                dest=stage/'src'/source.name
-                if dest.exists():raise ValueError('duplicate source '+source.name)
-                shutil.copyfile(source,dest)
+        for source in site_sources():
+            shutil.copyfile(source,stage/'src'/source.name)
         shutil.copyfile(args.scales or ROOT/'kits/materials/scales.json',stage/'materials/index.json')
         flags=['--walk'] if args.walk else []
         if args.interiors:flags+=['--interiors']

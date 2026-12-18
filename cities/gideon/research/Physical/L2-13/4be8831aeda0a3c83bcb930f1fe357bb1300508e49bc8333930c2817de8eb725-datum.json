@@ -1,0 +1,180 @@
+{
+ "sweep": [
+  {
+   "lod": 1,
+   "depth": 2.39,
+   "datum": -0.55,
+   "barMin": 0.01839302107691765,
+   "barMax": 0.019106250256299973,
+   "issues": []
+  },
+  {
+   "lod": 1,
+   "depth": 2.39,
+   "datum": -0.072,
+   "barMin": 0.01838696002960205,
+   "barMax": 0.019129786640405655,
+   "issues": []
+  },
+  {
+   "lod": 1,
+   "depth": 2.39,
+   "datum": -0.06,
+   "barMin": 0.017987951636314392,
+   "barMax": 0.018772199749946594,
+   "issues": []
+  },
+  {
+   "lod": 1,
+   "depth": 3.8,
+   "datum": -0.55,
+   "barMin": 0.01803993433713913,
+   "barMax": 0.01872441917657852,
+   "issues": []
+  },
+  {
+   "lod": 1,
+   "depth": 3.8,
+   "datum": -0.072,
+   "barMin": 0.018294136971235275,
+   "barMax": 0.01898936554789543,
+   "issues": []
+  },
+  {
+   "lod": 1,
+   "depth": 3.8,
+   "datum": -0.06,
+   "barMin": 0.01860085502266884,
+   "barMax": 0.019399624317884445,
+   "issues": []
+  },
+  {
+   "lod": 1,
+   "depth": 7.55,
+   "datum": -0.55,
+   "barMin": 0.01792982965707779,
+   "barMax": 0.019002079963684082,
+   "issues": []
+  },
+  {
+   "lod": 1,
+   "depth": 7.55,
+   "datum": -0.072,
+   "barMin": 0.018009517341852188,
+   "barMax": 0.019301898777484894,
+   "issues": []
+  },
+  {
+   "lod": 1,
+   "depth": 7.55,
+   "datum": -0.06,
+   "barMin": 0.018175669014453888,
+   "barMax": 0.01882985606789589,
+   "issues": []
+  },
+  {
+   "lod": 0,
+   "depth": 2.39,
+   "datum": -0.55,
+   "barMin": 0.018409769982099533,
+   "barMax": 0.01910211890935898,
+   "issues": []
+  },
+  {
+   "lod": 0,
+   "depth": 2.39,
+   "datum": -0.072,
+   "barMin": 0.01841677352786064,
+   "barMax": 0.019138596951961517,
+   "issues": []
+  },
+  {
+   "lod": 0,
+   "depth": 2.39,
+   "datum": -0.06,
+   "barMin": 0.01797080785036087,
+   "barMax": 0.018737826496362686,
+   "issues": []
+  },
+  {
+   "lod": 0,
+   "depth": 3.8,
+   "datum": -0.55,
+   "barMin": 0.018027067184448242,
+   "barMax": 0.018707115203142166,
+   "issues": []
+  },
+  {
+   "lod": 0,
+   "depth": 3.8,
+   "datum": -0.072,
+   "barMin": 0.01832142472267151,
+   "barMax": 0.01899183914065361,
+   "issues": []
+  },
+  {
+   "lod": 0,
+   "depth": 3.8,
+   "datum": -0.06,
+   "barMin": 0.018631059676408768,
+   "barMax": 0.019385259598493576,
+   "issues": []
+  },
+  {
+   "lod": 0,
+   "depth": 7.55,
+   "datum": -0.55,
+   "barMin": 0.01793484017252922,
+   "barMax": 0.019002143293619156,
+   "issues": []
+  },
+  {
+   "lod": 0,
+   "depth": 7.55,
+   "datum": -0.072,
+   "barMin": 0.01800520345568657,
+   "barMax": 0.019311979413032532,
+   "issues": []
+  },
+  {
+   "lod": 0,
+   "depth": 7.55,
+   "datum": -0.06,
+   "barMin": 0.01816648617386818,
+   "barMax": 0.0187993161380291,
+   "issues": []
+  }
+ ],
+ "nominal": [
+  {
+   "key": "BackCourt84a396031058",
+   "lod": 1,
+   "bytes_sha": "330e3b8d07597e7479d8c61b2e7b5771469732ba0656acda2d4e169f1273aa94"
+  },
+  {
+   "key": "BackCourt84a396031058",
+   "lod": 0,
+   "bytes_sha": "f018e084a39d61fd3ba83fa955b1eaf553eb60df48c3681db6a59c8d39a4f2c9"
+  },
+  {
+   "key": "BackCourt190cdbc9bdb7",
+   "lod": 1,
+   "bytes_sha": "f77eb2a84fdadc0e6afc683d0081de3c163acee97210a6afe53247de970a83e4"
+  },
+  {
+   "key": "BackCourt190cdbc9bdb7",
+   "lod": 0,
+   "bytes_sha": "e57c81baec012ae81c6f72aa573c6650a27b926319c57347426915ec3ae61fbe"
+  },
+  {
+   "key": "BackCourt39cd808941fb",
+   "lod": 1,
+   "bytes_sha": "f019514e5adcca284416371bea50a6c620ce15458ae87eec21ca3d4b3bf74a0d"
+  },
+  {
+   "key": "BackCourt39cd808941fb",
+   "lod": 0,
+   "bytes_sha": "eab0853185489268b05218b8afc36b6bdf723579fc7e42fa463f86e69def1da0"
+  }
+ ]
+}

@@ -178,11 +178,42 @@ def partition(f,d):
  B('oak',0,0,2.384,.222,2.989,.179,.009,True)
  B('plaster',0,0,2.779,.155,2.892,.642,hit=True)
 
+def arrival(bays):
+ # Align directly to the foot-side of the trimmer while retaining the sill.
+ return [(1.6 if bays==4 else 0)-(.125 if bays<5 else 0),-1.97,.04,0.]
+
+def private(W):
+ # The former approach crossed the reserved bed. Stay on its access side.
+ return [-W+1.37,-.881,3.4]
+
+def framing(f,bays,W,merchant,screen):
+ # Additional bay lines support the wider upper deck. Tie each back to
+ # the wall posts, bracing below the ceiling rather than in the passage.
+ for j in range(1,bays-1):
+  if j==1 and merchant:continue
+  x=-W+3.2*j
+  corbel(f,x,-1.593)
+  f.box('oak',x,0,3.003,.22,5.728,.222,.012)
+ if bays==3:return
+ for j in range(1,bays):
+  x=-W+3.2*j
+  if screen and bays==4 and j==2:continue
+  f.box('oak',x,0,6.424,.207,5.742,.237,.012)
+  for s in (-1,1):
+   f.box('oak',x,s*2.677,4.865,.193,.235,2.931,.011,True)
+   f.box('cedar',x,s*2.665,6.218,.242,.316,.213,.011)
+   f.beam('oak',(x,s*2.665,5.609),(x,s*1.426,6.367),.132,.151,.009)
+
 def room(f,bays,ground,upper,rear,flue,screen=True,merchant=True):
- if bays not in (3,4,5) or len(rear)!=2 or any(len(s)!=bays or set(s)-set('WS') for s in rear):
+ if type(bays) is not int or bays not in (3,4,5) or len(rear)!=2 or any(len(s)!=bays or set(s)-set('WS') for s in rear):
   raise ValueError('expected 3–5 bays, two storeys and rear window masks')
  W=bays*1.6;X=W-.16-4.119
- if not -W+1.43<flue[0]<-2.51 or not -1.5<flue[1]<1.67:raise ValueError('flue requires a west hearth bay')
+ # This west pier keeps the 1.899 m firebox apron clear of the side
+ # bindings. The opposite shoulder enters the screen rebate. The collar
+ # stays between the chest and berth approaches in the room above.
+ if len(flue)!=2 or not 1.592<=flue[0]+W<=1.724 or not .364<=flue[1]<=.639:
+  raise ValueError('west hearth conflicts with the counter or berth clearance')
+ if merchant and rear[0][0]!='S':raise ValueError('blank rear bay required at trading counter')
  B=f.box
  for j,m in enumerate((ground,upper)):
   z=j*3.4
@@ -214,7 +245,6 @@ def room(f,bays,ground,upper,rear,flue,screen=True,merchant=True):
  if screen:
   with f.at(-1.206 if bays%2 else 0,0,3.4):partition(f,2.847)
  if merchant:
-  if rear[0][0]!='S':raise ValueError('blank rear bay required at trading counter')
   # The space behind the desk is accessible from its free end.
   sales(f,-W+3.144)
   brickbond(f,W)
@@ -231,9 +261,12 @@ def room(f,bays,ground,upper,rear,flue,screen=True,merchant=True):
    for j in range(24):bloom(f,(j-11.5)*.23,0,0,.211,.134)
   for slot in reserves(W):f.socket(slot['role'],*slot['position'])
   B('oak',x-.491,.377,3.002,1.387,.193,.219,.011)
- f.socket('arrival',1.6 if bays%2==0 else 0,-1.97,.04)
- f.socket('trade',-W+3.636,-.49,.037)
- f.socket('private',-W+1.37,-1.47,3.4)
+ framing(f,bays,W,merchant,screen)
+ f.socket('arrival',*arrival(bays))
+ if merchant:f.socket('trade',-W+3.636,-.49,.037)
+ else:
+  for slot in reserves(W)[1:]:f.socket(slot['role'],*slot['position'])
+ f.socket('private',*private(W))
 
 def register(lib):
  for h in site_plan('shopfloor.json').values():
@@ -249,12 +282,27 @@ def reserves(W):
     ('bedAccess',-W+1.614,-.881,3.413,pi,.932,.932,1.9),
     ('chestAccess',-W+2.579,1.549,3.413,0,.932,.932,1.9)]]
 
+def record(name,h):
+ n=h['bays'];W=1.6*n;X=W-.16-4.119;x=1.6 if n%2==0 else 0
+ merchant=h.get('merchant',True)
+ places=reserves(W)[0 if merchant else 1:]
+ foot=[X-.646,-.541,0.]
+ landing=[X+3.301,.465,1.7]
+ loft=[X-.646,1.471,3.4]
+ checks=dict(foot=foot,landing=landing,loft=loft,private=private(W))
+ if merchant:
+  checks.update(trade=[-W+3.636,-.49,.037],keeper=[-W+3.472,1.475,.034])
+ for q in places:
+  if q['role'].endswith('Access'):checks[q['role']]=q['position'][:3]
+ path=[foot,[X,foot[1],.085],[X+2.25,foot[1],1.615],
+       [landing[0],foot[1],1.7],landing,[landing[0],loft[1],1.7],
+       [X+2.25,loft[1],1.785],[X,loft[1],3.315],loft]
+ return dict(exposure=.704,exterior=name,shell=h['shell'],door='Leaf',
+      transform=[x,-3.097,0,pi],arrival=arrival(n),reserves=places,checks=checks,
+      routes={'stair':path})
+
 def rooms():
- result={}
- for name,h in site_plan('shopfloor.json').items():
-  x=1.6 if h['bays']%2==0 else 0
-  result[name]=dict(exposure=.704,exterior=name,shell=h['shell'],door='Leaf',transform=[x,-3.097,0,pi],arrival=[x,-1.97,.04,0],reserves=reserves(1.6*h['bays']) if h.get('merchant',True) else [])
- return result
+ return {name:record(name,h) for name,h in site_plan('shopfloor.json').items()}
 
 def bloom(f,x,y,z,w,h,m='freestone'):
  # Lobed palmette cut with two bevels along each leaf.

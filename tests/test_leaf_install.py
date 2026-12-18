@@ -31,6 +31,9 @@ class LeafInstall(unittest.TestCase):
                 stamp = inventory.recipe(site)
                 for relative in ('kits/blackwood/civic.py', 'kits/blackwood/kit.py',
                                  'kits/blackwood/twyllbek.py', 'kits/materials/finish.py',
+                                 'kits/core/roomkit.py', 'kits/blackwood/base_stock.py',
+                                 'kits/blackwood/terrace_parts.py', 'kits/blackwood/keep_parts.py',
+                                 'kits/blackwood/arena_parts.py', 'kits/blackwood/outpost_parts.py',
                                  'cities/gideon/build.py', 'cities/gideon/roomset.py',
                                  'targets/skyrim-se/uvpack.py', 'targets/skyrim-se/writer.cpp',
                                  'targets/skyrim-argonia/stage.py'):

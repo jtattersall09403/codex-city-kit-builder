@@ -251,7 +251,7 @@ def fit(lib):
  register(lib)
  lib.update(WallFont=wallfont,GalleryBay=balcony,StoneSeat=stonebench,WallLamp=lamp,ReedSign=sign,Shade=hood,SpoutRun=chute,Grate=grate,RingBitt=bitt,Capstan=windlass,Fender=fender,TideStaff=gauge,Strongbox=safe,Dado=counter)
 from cranelift import hoist
-def frontage(A,bays,depth,levels,service='home',side=-1,shade=False,lit=False,waste=True,raised=False,board='shield',*,roof_type='hip',timber_face=False):
+def frontage(A,bays,depth,levels,service='home',side=-1,shade=False,lit=False,waste=True,raised=False,board='shield',*,roof_type='hip',timber_face=False,marks=None):
  # A local façade composes by sockets. Empty slots explicitly preserve a passage.
  y=-1.6*depth
  door=1.6 if bays%2==0 else 0
@@ -268,7 +268,7 @@ def frontage(A,bays,depth,levels,service='home',side=-1,shade=False,lit=False,wa
   projection-=.0025
   station=.951
  else:station=1.187
- signboard(A,service,door-side*station,y-projection,level,board=board)
+ signboard(A,service,door-side*station,y-projection,level,board=board,marks=marks)
  if shade:A('Shade',door+3.2*side,y-.041,3.274)
  if waste:
   x=side*(1.6*bays-.274)

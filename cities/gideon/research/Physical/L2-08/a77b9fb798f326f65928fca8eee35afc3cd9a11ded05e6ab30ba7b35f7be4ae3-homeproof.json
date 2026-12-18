@@ -1,0 +1,717 @@
+{
+ "Home16": {
+  "revision": "128e8ab2c65f3d4a9416be72e1a9de423c02f0b66fddbe168e1a6f2e58073a17",
+  "controls": {
+   "checks": {
+    "work": [
+     -3.469000000000001,
+     -0.606,
+     0.019
+    ],
+    "wake": [
+     3.193,
+     -0.816,
+     3.408
+    ]
+   },
+   "places": {
+    "berth": [
+     4.757,
+     -0.816,
+     3.408,
+     0
+    ],
+    "wake": [
+     3.193,
+     -0.816,
+     3.408,
+     0
+    ]
+   }
+  },
+  "baseline": [
+   "reach/gallery",
+   "reach/work",
+   "body/work"
+  ],
+  "render": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 822
+  },
+  "collision": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 830
+  }
+ },
+ "Home18": {
+  "revision": "bcf20886321b309b1a2917264f6c6033ba32fd5a5cead52aff4090e6630e52a4",
+  "controls": {
+   "checks": {
+    "work": [
+     -3.729000000000001,
+     -1.7690000000000001,
+     0.019
+    ]
+   }
+  },
+  "baseline": [
+   "reach/work",
+   "body/work"
+  ],
+  "render": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 807
+  },
+  "collision": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 817
+  }
+ },
+ "Home19": {
+  "revision": "2fae8a0bab562ac686b794754f3fc2b8dc18e6f379c63a47f18cc25c7a4f13aa",
+  "controls": {
+   "checks": {
+    "private": [
+     0.293,
+     -1.6760000000000002,
+     3.4
+    ]
+   }
+  },
+  "baseline": [
+   "reach/private",
+   "body/private"
+  ],
+  "render": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 1018
+  },
+  "collision": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 1037
+  }
+ },
+ "Home20": {
+  "revision": "7687cd75745de72593406aa6ef9e7f62173bf5f5d4e01f40ee954cd2634202f3",
+  "controls": {
+   "checks": {
+    "private": [
+     -0.13900000000000068,
+     -3.037000000000001,
+     3.4
+    ]
+   }
+  },
+  "baseline": [
+   "body/private",
+   "body/route/private"
+  ],
+  "render": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 1105
+  },
+  "collision": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 1109
+  }
+ },
+ "Home21": {
+  "revision": "0144bffbd42193c89a7486a17aa0aa9f728f2f2c04e0c1618dadef2acc273fee",
+  "controls": {
+   "checks": {
+    "work": [
+     -2.1290000000000004,
+     -1.7690000000000001,
+     0.019
+    ]
+   }
+  },
+  "baseline": [
+   "reach/work",
+   "body/work"
+  ],
+  "render": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 702
+  },
+  "collision": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 704
+  }
+ },
+ "Home24": {
+  "revision": "3e3107dbc1235c8d25b6ef5482c48e77822b75d3c6695aa0ba7740f4205e11b4",
+  "controls": {
+   "checks": {
+    "private": [
+     0.09200000000000008,
+     -0.8160000000000001,
+     3.4
+    ]
+   },
+   "places": {
+    "seat": [
+     2.312,
+     0.11,
+     0.021,
+     3.141592653589793
+    ]
+   }
+  },
+  "baseline": [
+   "reach/foot0",
+   "reach/landing0",
+   "reach/private",
+   "reach/wake",
+   "body/private"
+  ],
+  "render": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 490
+  },
+  "collision": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 512
+  }
+ },
+ "Home25": {
+  "revision": "19895a52a284559f4d8657bcaa0f62f6862842fb4f52da29473b44d5956bd682",
+  "controls": {
+   "checks": {
+    "storage": [
+     1.826,
+     -1.018,
+     3.419
+    ]
+   },
+   "places": {
+    "ledger container": [
+     0.914,
+     -1.018,
+     3.408,
+     0
+    ]
+   }
+  },
+  "baseline": [
+   "reach/storage"
+  ],
+  "render": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 2286
+  },
+  "collision": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 2293
+  }
+ },
+ "Home26": {
+  "revision": "3178b1fcbdd2be233d5e2e67c969a1374fc94e38c8d1917f69caf8526f1ff3a3",
+  "controls": {
+   "checks": {
+    "work": [
+     -2.1290000000000004,
+     -1.7690000000000001,
+     0.019
+    ]
+   }
+  },
+  "baseline": [
+   "reach/work",
+   "body/work"
+  ],
+  "render": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 710
+  },
+  "collision": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 713
+  }
+ },
+ "Home27": {
+  "revision": "454a8849e8e29a51728c063edfbbe5b92672e6b89044dc012936de7efdc97387",
+  "controls": {
+   "checks": {
+    "work": [
+     -2.1290000000000004,
+     -1.7690000000000001,
+     0.019
+    ]
+   }
+  },
+  "baseline": [
+   "reach/work",
+   "body/work"
+  ],
+  "render": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 1280
+  },
+  "collision": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 1324
+  }
+ },
+ "Home28": {
+  "revision": "2fa89ae68439681cdc8b39f5ad1ddc7cc54d792e6a43b176598f7fadbda4c14c",
+  "controls": {
+   "checks": {
+    "work": [
+     -3.729000000000001,
+     -1.7690000000000001,
+     0.019
+    ]
+   }
+  },
+  "baseline": [
+   "reach/work",
+   "body/work"
+  ],
+  "render": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 841
+  },
+  "collision": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 837
+  }
+ },
+ "Home29": {
+  "revision": "fdf0cbacd191cf83686ebc0496cb8611c35c12fe2230a188c6ca502c8e75f4aa",
+  "controls": {
+   "checks": {
+    "private": [
+     0.09200000000000008,
+     -0.8160000000000001,
+     3.4
+    ],
+    "storage": [
+     2.295,
+     -0.565,
+     0.019
+    ]
+   },
+   "places": {
+    "personal chest": [
+     2.442,
+     0.659,
+     0.019,
+     0
+    ]
+   }
+  },
+  "baseline": [
+   "reach/private",
+   "reach/wake",
+   "reach/storage",
+   "body/private"
+  ],
+  "render": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 520
+  },
+  "collision": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 524
+  }
+ },
+ "Home30": {
+  "revision": "8c721c48d11869d3453ff3302ee1aeadf93c94511efe28f62b0c7eb289ab8c66",
+  "controls": {
+   "checks": {
+    "storage": [
+     0.592,
+     -1.32,
+     0.019
+    ]
+   },
+   "places": {
+    "oil container": [
+     0.592,
+     -2.308,
+     0.019,
+     0
+    ]
+   }
+  },
+  "baseline": [
+   "body/arrival",
+   "body/route/gallery",
+   "body/route/foot0",
+   "body/route/landing0",
+   "body/route/work",
+   "body/route/central",
+   "body/route/private",
+   "body/route/wake",
+   "body/route/storage"
+  ],
+  "render": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 857
+  },
+  "collision": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 849
+  }
+ },
+ "Home31": {
+  "revision": "4e80e1ebb0e60825db3cc73110ee3e9d237ec5306525fd6654940516b7eb28e2",
+  "controls": {
+   "places": {
+    "writing seats": [
+     3.71,
+     0.542,
+     0.021,
+     3.141592653589793
+    ],
+    "scribe markers": [
+     3.343,
+     -0.597,
+     0.021,
+     3.141592653589793
+    ]
+   }
+  },
+  "baseline": [
+   "reach/gallery",
+   "reach/foot0",
+   "reach/landing0",
+   "reach/work",
+   "reach/private",
+   "reach/wake",
+   "body/work",
+   "body/reserves/3/scribe markers",
+   "body/route/reserves/3/scribe markers"
+  ],
+  "render": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 702
+  },
+  "collision": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 697
+  }
+ },
+ "Home34": {
+  "revision": "1e71085bba56d2657372dd289a89024b4771994043e1ee89b3960949430970ca",
+  "controls": {
+   "checks": {
+    "work": [
+     -2.1290000000000004,
+     -1.7690000000000001,
+     0.019
+    ],
+    "private": [
+     -0.13900000000000068,
+     -1.4370000000000003,
+     3.4
+    ]
+   }
+  },
+  "baseline": [
+   "reach/work",
+   "body/work",
+   "body/private",
+   "body/route/private"
+  ],
+  "render": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 876
+  },
+  "collision": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 888
+  }
+ },
+ "Home35": {
+  "revision": "49caf67ba38acf483ba2442fd43cba5ec5eec311598299e91c2b3fae4ed7cc7d",
+  "controls": {
+   "checks": {
+    "storage": [
+     2.433,
+     -1.306,
+     0.019
+    ]
+   },
+   "places": {
+    "twine container": [
+     2.536,
+     -2.281,
+     0.019,
+     0
+    ]
+   }
+  },
+  "baseline": [
+   "reach/arrival",
+   "reach/foot0",
+   "reach/landing0",
+   "reach/return0",
+   "reach/return1",
+   "reach/work",
+   "reach/central",
+   "reach/private",
+   "reach/wake",
+   "reach/storage",
+   "reach/North-walk-1-0",
+   "reach/North-walk-1-1",
+   "reach/reserves/3/repair marker",
+   "body/arrival"
+  ],
+  "render": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 1280
+  },
+  "collision": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 1256
+  }
+ },
+ "Home36": {
+  "revision": "3544ea1d43de76ffee49806bfd5de522c0c566bbbce18d6f7cff0a70fd517155",
+  "controls": {
+   "places": {
+    "reader seat": [
+     -3.986,
+     0.628,
+     3.4099999999999997,
+     0
+    ]
+   }
+  },
+  "baseline": [
+   "reach/private",
+   "reach/wake",
+   "body/private"
+  ],
+  "render": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 666
+  },
+  "collision": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 675
+  }
+ },
+ "Home37": {
+  "revision": "3bcaa9f840f45445bbc29438cd26f2197ad050c732cf22031f5dc3582fd6311c",
+  "controls": {
+   "checks": {
+    "work": [
+     2.104000000000001,
+     -0.606,
+     0.019
+    ]
+   }
+  },
+  "baseline": [
+   "reach/work",
+   "body/work"
+  ],
+  "render": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 551
+  },
+  "collision": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 556
+  }
+ },
+ "Home39": {
+  "revision": "34a454f361894b050673ad8662e34080c4498fae370720107ada4792c7cf6046",
+  "controls": {
+   "checks": {
+    "work": [
+     -0.5290000000000001,
+     -0.606,
+     0.019
+    ]
+   }
+  },
+  "baseline": [
+   "reach/work",
+   "body/work"
+  ],
+  "render": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 65
+  },
+  "collision": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 63
+  }
+ },
+ "HomeWeaver": {
+  "revision": "69be161ed6c8897c4dc6e4a3f153ca7f16cd1b768bf0cc0ae53b683de9cdc2f3",
+  "controls": {
+   "places": {
+    "stool": [
+     2.125,
+     0.55,
+     0.021,
+     3.141592653589793
+    ]
+   }
+  },
+  "baseline": [
+   "reach/work",
+   "reach/shuttle",
+   "reach/reserves/2/weaving idle",
+   "body/shuttle"
+  ],
+  "render": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 725
+  },
+  "collision": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 724
+  }
+ },
+ "HomeCompany": {
+  "revision": "0347db4031f6a4230a6765297cdc2efbcafec9c6bd2bbe9cfeed532aa2d68d4b",
+  "controls": {
+   "checks": {
+    "inventory": [
+     3.411,
+     -2.31,
+     0.021
+    ]
+   }
+  },
+  "baseline": [
+   "reach/vault",
+   "body/inventory",
+   "body/route/inventory"
+  ],
+  "render": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 1473
+  },
+  "collision": {
+   "issues": [],
+   "conflicts": [],
+   "reservations": [],
+   "pairs": [],
+   "checks": 1469
+  }
+ }
+}

@@ -6,9 +6,11 @@ from fittings import frontage,dockbay,customs
 from kit import hip
 from collections import Counter
 import shutil
-def house(A,bays=(3,2),levels=2,style=('brick','plaster'),entry=None,blank=(),chimney=True,shop=None,dormers=(),balcony=(),roof="hip",neighbours=None,raised=False):
+def house(A,bays=(3,2),levels=2,style=('brick','plaster'),entry=None,blank=(),chimney=True,shop=None,dormers=(),balcony=(),roof="hip",neighbours=None,raised=False,party=(),underpass=(),court=None):
  n,d=bays
  if min(n,d,levels)<1 or not all(type(q)==int for q in [n,d,levels]):raise ValueError('positive bay and storey counts required')
+ if court is not None and (not isinstance(court,terrace_row.Bay) or d!=1 or n not in (3,4) or levels!=2 or not neighbours or abs(n*3.2-court.width)>.00001):
+  raise ValueError('a terrace court requires the two-storey row builder')
  if entry==None:entry=n//2
  if not 0<=entry<n:raise ValueError('entrance index outside frontage')
  balconies={tuple(p) for p in balcony}
@@ -21,6 +23,20 @@ def house(A,bays=(3,2),levels=2,style=('brick','plaster'),entry=None,blank=(),ch
   for i in range(w):
    u,v=around((i-(w-1)*.5)*3.2,-1.6*length,a)
    for j in range(levels):
+    if court and side==2 and j:continue
+    if side in party:
+     if side not in (1,3):raise ValueError('party ends only')
+     if side in underpass and j==0:
+      A('bricksolid',u,v,0,a)
+     else:
+      # Bury 6 mm past internal joints to cover the two relieved edges.
+      # Preserve terminal limits and keep the exterior gable bed level.
+      lo=.006*(i>0);hi=.006*(i<w-1)
+      bottom=.006*(j>0);top=.006*(j<levels-1)
+      x,y=around((hi-lo)/2,.15,a)
+      sz=(3.4+bottom+top)/3.398
+      A('Party',u+x,v+y,3.4*j-bottom-.001*sz,a,(3.2+lo+hi)/3.199,1,sz)
+     continue
     opening='entry' if side==0 and ((not j and i==entry) or (i,j) in balconies) else 'solid' if side in blank else 'light'
     from joinery import select
     A(select(style[min(j,len(style)-1)]+opening,i,j,side),u,v,3.4*j,a)
@@ -31,9 +47,10 @@ def house(A,bays=(3,2),levels=2,style=('brick','plaster'),entry=None,blank=(),ch
   frontage(A,n,d,levels,raised=raised,roof_type='pan' if neighbours else roof,timber_face=style[0]=='plaster',**shop)
  for i,z in balcony:
   if not 0<=i<n or not 1<=z<levels:raise ValueError('balcony needs upper floor and valid bay')
-  A('GalleryBay',(i-(n-1)*.5)*3.2,-1.6*d-.097,3.4*z-.041)
+  # The terrace row connects to a continuous deck supplied by the arcade.
+  if court is None:A('GalleryBay',(i-(n-1)*.5)*3.2,-1.6*d-.097,3.4*z-.041)
  if roof not in ['hip','pitch']:raise ValueError('unknown roof type')
- if neighbours:blocks.roof(A,n,d,levels,*neighbours)
+ if neighbours:blocks.roof(A,n,d,levels,*neighbours,cap=not court)
  else:A(roof.title()+'%dx%d'%(n,d),0,0,3.4*levels)
  if chimney:A('Chimney',-n*1.012,.511,3.4*levels+(.82*d if neighbours else .19*d))
  for x in dormers:
@@ -49,11 +66,14 @@ def quay(A,bays,drains=(),rub=(),rings=(),wear=()):
   if j in rings:P('WarpEye',-1.933,-3.7215,-.535)
   if j in wear:P('WearSill',-1.923,-3.352)
   if kind=='stairs':P('Landing',0,-5.232,-1.60)
-def gate(A,left=1,right=1,roof=True):
+def gate(A,left=1,right=1,roof=True,*,standard='Standard'):
+ # Omit the cloth or select a registered cut with the same rail offset.
+ if standard is not None and (not isinstance(standard,str) or not re.fullmatch('[A-Za-z][A-Za-z0-9_]*',standard)):
+  raise ValueError('Expected a standard piece or null')
  A('Throat')
  for s,n in [(-1,left),(1,right)]:
   A('Belvedere' if roof else 'Bastion',s*7.27)
-  A('Standard',s*7.27,-2.885,10.915)
+  if standard is not None:A(standard,s*7.27,-2.885,10.915)
   for j in range(n):A('Curtain',s*(13.227+j*6.4))
 def repeat(A,piece,count,pitch):
  if count<1 or not any(pitch):raise ValueError('invalid array')
@@ -70,7 +90,7 @@ def trader(A):
 def lighter(A):
  A('Lighter');A('Rig',-1.506,0,.917,0,.74,.74,.74);A('Hatch',1.93,0,.923);A('BoardStrip',0,1.625,.935,0,1,.511)
 from waterside import gang,moor,reedberth
-from terrace import parapet,flight,pitched
+from terrace_parts import parapet,flight,pitched
 def bridge(A,count=3,arched=True):
  if type(count)!=int or count<1:raise ValueError('positive span count')
  pitch=6.4 if arched else 4
@@ -128,14 +148,14 @@ def garden(A,bays=6,broken=(),openings=(),planted=True,truncated=False):
 import watchwalk, southwatch
 from commons import forecourt,portico,watercourt,council,lookout,shelter
 import chapel
-import castle
+import keep_parts as castle
 def cloister(A,count=2,fountain=-1):
  chapel.court(A,count)
  for s in (-1,1):chapel.assemble(A,count,s,s==fountain)
 import blocks
 import processional,arcades,returns,rings,backing,streetcraft,reedcourt
 from heraldry import signboard
-import arena_blocks
+import arena_parts as arena_blocks
 def common(A,drains=True):
  A('ReedCourt')
  if drains:
@@ -183,6 +203,16 @@ def factor(A,*,height=3.327):
  A('MarkTopal',0,0,height)
 recipes={"ceremonial-stair":processional.from_plan,"street-tie":arcades.bridge,'ducal-pedestal':castle.stripped,'records-board':writs,'topal-factor':factor,'south-watch':southwatch.article,'ruin-gate':castle.gate,'watchwalk':watchwalk.article,'precinct':twyllbek.precinct,'landing':portcraft.landing,'promenade':promenade.gallery,'inlay':promenade.run,'common':common,'pier-repair':pier_repair,'arena':arena_blocks.court,'arena-join':arena_blocks.link,'outshut':reedcourt.house,'gallery':backing.gallery,'doorway':streetcraft.doorway,'stair-flanks':castle.flanks,'stalls':rings.stalls,'return':returns.wing,'sign':signboard,'row':blocks.row,'cloister':cloister,'shelter':shelter,'lookout':lookout,'council':council,'portico':portico,'forecourt':forecourt,'watercourt':watercourt,'pit':lambda A:A('Arena'),'garden':garden,'ruins':ruins,'bridge':bridge,'flight':flight,'terrace':parapet,'boardwalk':gang,'berth':moor,'slip':reedberth,'house':house,'hut':assemble,'quay':quay,'gate':gate,'repeat':repeat,'lodge':reed,'customs':customs}
 recipes['kerb']=kerb
+import curtain_band
+recipes['curtain-band']=curtain_band.article
+import terrace_row
+import market_walk
+recipes["market-walk"]=market_walk.street
+recipes["market-row"]=market_walk.row
+import drumrooms
+recipes["arena-house"]=drumrooms.article
+recipes['terrace-row']=terrace_row.row
+
 class Group:
  def __init__(self,rows,name='',origin=(0,0,0),angle=0):self.rows=rows;self.name=name;self.origin=np.array(origin);self.angle=angle
  def pos(self,x,y,z):return self.origin+frame(self.angle)@[x,y,z]
@@ -219,7 +249,7 @@ def catalogue():
  city=json.load(open('atlas/city.json'))
  entries={}
  for key,v in city['pieces'].items():
-  if key in ('Water','Land') or key.startswith(('Lane','Yard','TieFall','TieTile','TieArch','ProcessionHinge','Saddle','LeanTo','RimLink','LeanReed','Dormer','Soaker','MarchJoint','Pavement','TideSeat','Precinct')):continue
+  if key in ('Water','Land') or key.startswith(('Lane','Yard','BackCourt','TieFall','TieTile','TieArch','ProcessionHinge','Saddle','LeanTo','RimLink','LeanReed','Dormer','Soaker','MarchJoint','Pavement','TideSeat','Precinct')):continue
   g=geometry(city,key,0);pos=np.concatenate(list(g.values()))[:,:3]
   entries[key]=dict(bounds=[f(pos,0).astype(float).round(5).tolist() for f in (np.min,np.max)],materials=list(g),sockets=v['sockets'],proxies=len(v['hulls']),near=sum(n for _,i,n in v['0'])//3,far=sum(n for _,i,n in v['1'])//3)
   if key in ground_fittings.KIT:entries[key]['bedding']=ground_fittings.KIT[key].copy()
@@ -227,7 +257,6 @@ def catalogue():
  return entries
 def publish(spec,folder):
  rows=compile_plan(spec)
- import build
  from streets import library
  city=json.load(open('atlas/city.json'));entries=catalogue()
  extras=variants(rows,entries)
@@ -254,6 +283,7 @@ def variants(rows,entries):
  roofing.register_dormers(builders,40)
  castle.register_parts(builders)
  ground_fittings.register(builders)
+ market_walk.register(builders)
  builders.update(watchwalk.wear_options())
 
  extras={}
@@ -262,10 +292,12 @@ def variants(rows,entries):
   if key in ('WatchRoof','QuayCanopy') or key.startswith('ArcadeRoof'):
    extras[key]=watchwalk.fitted(key);continue
   if key.startswith('MarchJoint'):extras[key]=promenade.fitting(key);continue
+  if key.startswith('Ward'):extras[key]=curtain_band.fitted(key);continue
   if key.startswith('Soaker'):extras[key]=roofing.fitted(key);continue
   if key in builders:extras[key]=builders[key];continue
   if key in twyllbek.variants:extras[key]=twyllbek.variants[key];continue
   if key in reedcourt.variants:extras[key]=reedcourt.variants[key];continue
+  if key in terrace_row.variants:extras[key]=terrace_row.variants[key];continue
   if key in backing.variants:extras[key]=backing.variants[key];continue
   if key in processional.variants:extras[key]=processional.variants[key];continue
   if key in returns.variants:extras[key]=returns.variants[key];continue

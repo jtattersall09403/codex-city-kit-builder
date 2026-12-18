@@ -1,0 +1,156 @@
+{
+  "daylight": {
+    "openings": 43,
+    "rooms": 4,
+    "states": {
+      "paired": 43
+    }
+  },
+  "exterior": {
+    "materials": 25,
+    "pieces": 34,
+    "placements": 146,
+    "revision": "04e0c0d5ba56bd893f22722aa34972b87024f340eab1eb5235f977e58c8cf644",
+    "sha256": {
+      "city.json": "dd13ade62fc7c62510a5d953f16b99656c73e265b1d15a4cfe182eff97824fb9",
+      "city0.bin": "f8965d21161543fa27d8cf747bff3a279e4b6e22d9a5686755f512cbd86627e1",
+      "city1.bin": "fdfbd43a4a4ba73711595716f2fd7f6018457a8b433fd6fcbbb9c0f76790b1da"
+    },
+    "triangles": [
+      453918,
+      36633
+    ]
+  },
+  "fabrication": {
+    "exteriorLeafcards": false,
+    "leafcardsRequested": false,
+    "materialIndexSHA256": "fcc8b7c22852b44d81b7a04d88b56d25fceca73cdc9c9f11166a4b0675f51461",
+    "profile": "game",
+    "surfaceDetail": "assembly"
+  },
+  "name": "SaffronHook",
+  "owner": "MarketNorth/Ledger",
+  "paths": {
+    "collision": {
+      "corridors": 7,
+      "direct": 26,
+      "routes": 10,
+      "triangles": 6336
+    },
+    "render": {
+      "corridors": 7,
+      "direct": 26,
+      "routes": 10,
+      "triangles": 453918
+    }
+  },
+  "pending": {
+    "building": 4,
+    "interior": 4,
+    "interior-camera": 21,
+    "material": 25,
+    "piece": 34,
+    "placement": 146,
+    "street": 2,
+    "turn": 1,
+    "view": 15
+  },
+  "reference": {
+    "panelCells": 12,
+    "panels": 1,
+    "sourceCells": 12,
+    "sources": 1
+  },
+  "rooms": {
+    "MarketNorth/Dyer": {
+      "materials": 15,
+      "occupied": [
+        "kettle"
+      ],
+      "pieces": 2,
+      "placements": 2,
+      "rays": 81920,
+      "revision": "c8b8d766d4d4f3248b1c3228333709874ba729cb42cc6188a65c0caeb8568d2b",
+      "sha256": {
+        "city.json": "14839739fff7e54270e6889b723e5ce1d0a4bf70a8e6fbc1ab56b764a6fa5a77",
+        "city0.bin": "98cb9ede1149ef51f1af29e64b9d57e84d22f994fe42c5dd2ce09e2cb9d06482",
+        "city1.bin": "6fad1419b375896d1199a0ec0123d9e889df2335604ef3856a884999882785fe"
+      },
+      "slot": "MarketNorth/Dyer/entry.1",
+      "stations": 2,
+      "triangles": [
+        34748,
+        6568
+      ],
+      "views": 4
+    },
+    "MarketNorth/Ledger": {
+      "materials": 15,
+      "occupied": [
+        "bed"
+      ],
+      "pieces": 2,
+      "placements": 2,
+      "rays": 131072,
+      "revision": "fd9cf40c52436083d8a8dd1d48b568acdd1ec6bde258c6a3ad9a418a055794cb",
+      "sha256": {
+        "city.json": "c96972a81a45540f3dc5e682f854f6100b4ebbb4de7132cf806ec4c8c008cdb8",
+        "city0.bin": "ae98c2f9d4ae413cb1becec44ce868b8dc09bf0c008606124862e39588a59f7a",
+        "city1.bin": "fe0b5ce766ff4867ff11ab328267aa0b43a3c2bc06bef005f8a4b0600980494c"
+      },
+      "slot": "MarketNorth/Ledger/entry.1",
+      "stations": 9,
+      "triangles": [
+        90123,
+        13264
+      ],
+      "views": 7
+    },
+    "MillWest/Keeper": {
+      "materials": 15,
+      "occupied": [
+        "bed"
+      ],
+      "pieces": 2,
+      "placements": 2,
+      "rays": 114688,
+      "revision": "adbf80c86493cc17a8c87680af37688ca48c8b2ff9e6a20cbbaac9385f1e309d",
+      "sha256": {
+        "city.json": "cea84f653439b1d9ea654c19e2507c9d36fcf8290c9c84e811ecab966b22fe1c",
+        "city0.bin": "541eb6a08633a205743a76ec9a2caf079436b9d48d34558219c298b178e6df2f",
+        "city1.bin": "4ed3344b5d628bd88e8fdb3218b6d6dac2454f0a026742303d1d6061cd6f45d7"
+      },
+      "slot": "MillWest/Keeper/entry.1",
+      "stations": 6,
+      "triangles": [
+        69184,
+        9596
+      ],
+      "views": 6
+    },
+    "MillWest/Loom": {
+      "materials": 13,
+      "occupied": [
+        "loom"
+      ],
+      "pieces": 2,
+      "placements": 2,
+      "rays": 81920,
+      "revision": "40b988f50a4e1797872cc8bcc256851639a27d86d4203f965f665e15fb595282",
+      "sha256": {
+        "city.json": "8930338da4bc9d24dfa23a62bb630f4df7dbd6bacbf93bf3dbda6720fb4cb58b",
+        "city0.bin": "bfaed1ed13dbc354171e81784b5f4a3992a776713797a77d1ef6068c03980b18",
+        "city1.bin": "e77cb439860cbc0ee8cd20f9739dd18411055d4018f9e97b2fc64fb47fb7975e"
+      },
+      "slot": "MillWest/Loom/entry.1",
+      "stations": 2,
+      "triangles": [
+        39073,
+        5236
+      ],
+      "views": 4
+    }
+  },
+  "signs": 2,
+  "streetCount": 2
+}

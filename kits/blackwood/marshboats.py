@@ -62,6 +62,13 @@ def dugout(f,l=6.32,b=1.31):
  if not f.lod:
   count=2*round(b*.747/.37)+1
   for a,c in zip(sections,sections[1:]):_boards(f,a,c,count)
+def _raft_mat(f,count=10,pitch=.274,width=1.46,top=.161):
+ # A bound base weave laps every gap between replaceable cross strips.
+ # Its underside beds in the log crowns. Keep the outer logs exposed.
+ if count<2 or pitch<=.024 or width<=.08:raise ValueError('invalid raft mat')
+ f.box('wicker',0,0,top-.043,count*pitch+.004,width+.014,.028,.004)
+ for j in range(count):
+  f.box('wicker',pitch*(j-(count-1)/2),0,top-.023,pitch-.005,width,.046,.006)
 def raft(f):
  for j in range(8):
   y=(j-3.5)*.189
@@ -69,17 +76,22 @@ def raft(f):
   for s in (-1,1):
    for k in [-1,0,1]:f.beam('cord',(s*1.407+k*.052,y-.093,.243),(s*1.407+k*.052,y+.093,-.121),.049,rounds=6)
  for x in [-1.407,1.407]:f.beam('oak',(x,-.792,.144),(x,.792,.144),.143,rounds=7)
- for j in range(10):f.box('wicker',.274*(j-4.5),0,.138,.269,1.46,.046,.006)
+ _raft_mat(f)
  f.hit(.033,0,.013,3.75,1.45,.284)
 def deck(f):
  for x in [-3.68,-2.29,-.93,.933,2.29,3.68]:
   f.beam('drift',(x,-2.32,.593),(x,2.32,.593),.23,rounds=8)
   for y in [-1.58,1.58]:
+   # Bed the cross-tree on the rising gunwales of the paired dugouts.
+   t=abs(x)/5.125
+   seat=.361+.268*t**3
+   width=1.637*(1-.864*t**2.6)
+   f.box('oak',x,y,(seat+.492)/2,.22,width+.066,.520-seat,.008)
    for j in [-1,0,1]:
     f.beam('cord',(x+j*.053,y-.248,.383),(x+j*.053,y+.166,.712),.041,rounds=5)
  for y in [-2.121,-.73,.73,2.121]:f.box('drift',0,y,.741,8.264,.137,.178,.013)
  for j in range(34):
-  with f.at(a=pi/2):plank(f,(j-16.5)*.242,4.524,.242,.914)
+  with f.at(a=pi/2):plank(f,(j-16.5)*.242,4.524,.242,.914,lap=j<33)
  f.hit(0,0,.719,8.21,4.532,.399)
  for y in [-2.198,2.198]:
   for x in [-3.68,-2.89,-.815,1.93,3.68]:
@@ -223,6 +235,6 @@ def slip(f):
    binding(f,x,y,z+.485,.113,3,seat=.104)
   f.beam('drift',a,b,.119,.128,.009)
   f.beam('drift',(x,b[1],-1.461),(x,6.24,-1.461),.118,.125,.01)
-  f.beam('drift',(x,5.046,-2.4),(x,6.379,-2.4),.154,.154,.008)
- for i in range(6):plank(f,5.169+i*.239,2.388,.239,-2.16)
+  f.beam('drift',(x,5.016,-2.327),(x,6.456,-2.327),.154,.154,.008)
+ for i in range(6):plank(f,5.169+i*.239,2.388,.239,-2.16,lap=i<5)
  f.hit(0,5.762,-2.241,2.388,1.488,.162)

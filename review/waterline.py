@@ -138,7 +138,7 @@ def inspect(row, tri, water, plane, pitch, game):
         faults.append('preview and game datum disagree')
     if minimum <= 0:
         faults.append('flooded')
-    elif key in OPEN and minimum < .100:
+    elif (key in OPEN or key == 'TailRaft') and minimum < .100:
         faults.append('less than 100 mm dry reserve')
     if z + float(tri[:, :, 2].min()) * scale[2] >= game:
         faults.append('hull above water')

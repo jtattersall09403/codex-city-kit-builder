@@ -42,14 +42,17 @@ def bind(data,city,rooms=None,project=None):
    if len(q)!=1 or hook['status']!='candidate' or hook['host']!=hook['section']:raise ValueError(hook)
    i,(_,x,y,z,a,_,sx,sy,sz)=q[0]
    u,v,w,b=hook['local'];c,s=math.cos(a),math.sin(a)
-   hooks[key]=(i,[x+c*u*sx-s*v*sy,y+s*u*sx+c*v*sy,z+w*sz,a+b])
+   if min(sx,sy,sz)<=0 or not all(math.isfinite(v) for v in (x,y,z,a,sx,sy,sz,u,v,w,b)):raise ValueError(hook)
+   bearing=a+math.atan2(sy*math.sin(b),sx*math.cos(b))
+   hooks[key]=(i,[x+c*u*sx-s*v*sy,y+s*u*sx+c*v*sy,z+w*sz,bearing])
  for i,r in enumerate(city['layout']):
   if i not in bound and (r[0].startswith('Mark') or r[0] in data.get('protected',())):raise ValueError(('Missing attribution',i,r[0]))
  return bound,links,hooks
 
-def index(db,city,positions,rooms=None):
- data=site_plan('motifs.json')
- bound,links,hooks=bind(data,city,rooms)
+def index(db,city,positions,rooms=None,*,data=None,project=None):
+ if data is None:data=site_plan('motifs.json')
+ if len(positions)!=len(city['layout']) or len(set(positions))!=len(positions):raise ValueError('Motif placement index mismatch')
+ bound,links,hooks=bind(data,city,rooms,project)
  db.executescript("""
  CREATE TABLE motif(id TEXT PRIMARY KEY, patron, period, record, interpretation, condition, sources_json);
  CREATE TABLE motif_placement(placement PRIMARY KEY REFERENCES placement,motif REFERENCES motif);

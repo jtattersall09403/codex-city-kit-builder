@@ -1,12 +1,18 @@
 """Independent application of repeated assemblies. Tests transformations, role counts, sockets and creative variants."""
-from compose import compile_plan,catalogue,Group,Path,json,np,Counter,frame
+from compose import compile_plan,catalogue,Group,Path,json,np,Counter,frame,recipes as assembly_recipes
 from itertools import product
 from ground_fittings import KIT
+from settlement import registry
 catalog=catalogue()
 trials=[];used=Counter()
 def run(recipe,params):
  def make(pose):return compile_plan({'site':[dict(recipe=recipe,id='test',parameters=params,pose=pose)]})
  a=make([0,0,0,0]);assert len(a)
+ # The catalogue can contain city-only placements or lack new stock.
+ # Resolve from constructors after compiling the local assembly.
+ library=registry(a)
+ for key in {p[0] for p in a}:
+  if not callable(library.get(key)):raise ValueError((recipe,key,'missing constructor'))
  for yaw in [17,90,156,274]:
   t=[-231.4,308.26,8.614]
   b=make([*t,yaw]);assert len(a)==len(b)
@@ -15,7 +21,6 @@ def run(recipe,params):
    assert k==q[0] and p[5:]==q[5:]
    assert np.linalg.norm(frame(v)@np.array(p[1:4])+t-q[1:4])<.00001
    assert abs(q[4]-v-p[4])<.00001
-   assert k in catalog or k.startswith(('TieFall','TieTile','TieArch','ProcessionHinge','ArcadeRoof','Saddle','RimLink','Hip','LeanTo','LeanReed','Dormer','Soaker','MarchJoint','Pavement','TideSeat','Precinct'))
  codes=Counter(p[0] for p in a);used.update(codes)
  seen=set()
  for k,x,y,z,rot,label,u,v,w in a:
@@ -25,6 +30,9 @@ def run(recipe,params):
   if k in ('Leaf','Casement','Strongbox','Hatch'):assert u==v==w==1
  if recipe in ('hut','house'):assert codes['Leaf']==1 and codes['Casement']==len(params.get('balcony',[]))
  if recipe in ['berth','slip','landing']:assert codes['Painter']==2
+ if recipe=='slip' or (recipe=='landing' and params.get('shoe',True)):
+  assert codes['RaftShoe' if params['craft']=='TailRaft' else 'BoatShoe']==1
+  if params.get('host'):assert codes['Walk']==2
  if recipe=='house':assert codes['Plinth']==int(np.prod(params['bays']))
  if recipe=='south-watch':
   assert codes['WatchApron']==codes['WatchDrum']==1
@@ -63,6 +71,7 @@ for k in ['Causeway','Walk','Ruin','Loggia','Terrace','Rail','Colonnade','Ropewa
 for k in ['coaster','twin','lighter']:run('berth',dict(craft=k))
 for key in ('Canoe','TailRaft','Wherry','Ferry'):
  for light in (True,False):run('landing',dict(craft=key,light=light))
+ run('landing',dict(craft=key,host=True))
 for k in ['Canoe','TailRaft']:run('slip',dict(craft=k))
 for finish in ('defaced','plain'):run('ruin-gate',dict(left=2,right=1,standing=1,armorial=finish))
 run('ruin-gate',dict(left=1,right=2,standing=-1,buttresses=True,debris=True))
@@ -80,6 +89,7 @@ for n,d in [(2,2),(3,2),(4,2),(3,1),(2,1),(4,3)]:
 for j,(n,d) in enumerate([(11,3),(4,3),(4,2),(7,3),(8,3),(2,4)]):
  run('house',dict(bays=[n,d],levels=2,style=[['ashlar','ochre','plaster','brick'][j%4]],blank=[2],shop=dict(service='trade',lit=True,shade=True)))
 run('house',dict(bays=[3,2],raised=True,shop={'waste':True}))
+run('terrace-row',{'plots': [{'name': 'West', 'width': 3}, {'name': 'Middle', 'width': 4, 'style': ['ashlar', 'ochre'], 'chimney': False}, {'name': 'East', 'width': 3}], 'knots': [[0, 2.76], [3.1, 2.76], [12, 3.94], [24.31, 5.24], [32, 5.51]], 'pitch': 0.31})
 run('gate',dict(left=1,right=2,roof=False))
 for k in ['forecourt','portico','council','watercourt','pit','shelter','lookout']:run(k,{})
 for count in range(2,13):run('portico',dict(count=count))
@@ -104,6 +114,17 @@ for side in (-1,0,1):run('records-board',dict(bell=side))
 for tiered in (False,True):run('ducal-pedestal',dict(steps=tiered))
 run('garden',dict(bays=5,truncated=True))
 run('topal-factor',{})
+run('topal-factor',dict(height=3.61))
+for n in (4,7):run('market-walk',dict(n=n,stalls=[0,n-1],lamps=[2],growth=[1]))
+for widths in ((3,3),(4,3,4)):
+ n=sum(widths)
+ run('market-row',dict(plots=[dict(name=str(i),width=w) for i,w in enumerate(widths)],
+     knots=[[0,3.8],[n*3.2,3.8]],stalls=[0,n-1],datum=-.035))
+for degrees in (22,31):
+ run('curtain-band',dict(runs=[
+     dict(spans=[6.4]*3,turn=i*degrees,depth=3.36,pitch=3.6,
+          homes=[dict(name=f'Home{i*2+j}',face=face,door=j,gallery=i)
+                 for j,face in enumerate(('brick','ochre'))]) for i in range(2)]))
 run('stair-flanks',{})
 for drift in [-.32,.21,0.]:
  u=np.array([drift,(1-drift**2)**.5])
@@ -122,6 +143,10 @@ run('gallery',dict(span=2.464,left=4.105,right=4.687,pitch=.54,low=True))
 run('doorway',dict(step='Split',boot=-1,walk='Set',font=[-3.2,'Cut'],pipe=[4.526,'Short',2]))
 run('arena',dict(runs=[dict(start=8,uses=['bench','gate','shop']),dict(start=24,uses=['shop','bench','forge','gate','draper','trough'])]))
 run('arena-join',dict(start=0,count=3,rear=[[-4,-17],[5,-17.64]]))
+run('arena-house',dict(start=2,use='smoke',count=2,skew=9))
+run('arena-house',dict(start=32,use='wrap',count=1,bays=[3,1],skew=-8))
+run('arena-house',dict(start=12,use='ice',levels=1,count=3,skew=-12))
+run('arena-house',dict(start=21,use='forge',levels=1,count=2,bays=[3,2]))
 run('stalls',dict(start=24,uses=['shop','bench','forge','gate','draper','trough'],ivy=[0,5]))
 run('stalls',dict(start=8,uses=['bench','gate','blind'],flues=[2]))
 run('stalls',dict(start=24,flues=[0],ivy=[1]))
@@ -175,6 +200,8 @@ for kind in ['pan','pitch','hip','end']:
     assert len(f.faces) and all(np.isfinite(p).all() for rows in f.faces.values() for p,_,_ in rows)
   derived.append(list(recipes))
 spec=json.load(open('plans/crossing.json'));sc=compile_plan(spec);assert sc==compile_plan(spec)
-result=dict(trials=trials,fitted=derived,rotations=4*len(trials),crossing=len(sc),kitParts=len(catalog),covered=sorted(set(catalog)&set(used)),untried=sorted(set(catalog)-set(used)),scope='Transformation and assembly tests only. No aesthetic or traversal verdict.')
+untried_recipes=sorted(set(assembly_recipes)-{row['recipe'] for row in trials})
+if untried_recipes:raise ValueError(('untested recipes',untried_recipes))
+result=dict(registryChecked=len(used),outsideCatalogue=sorted(set(used)-set(catalog)),trials=trials,fitted=derived,rotations=4*len(trials),crossing=len(sc),kitParts=len(catalog),covered=sorted(set(catalog)&set(used)),untried=sorted(set(catalog)-set(used)),scope='Transformation and assembly tests only. No aesthetic or traversal verdict.')
 Path('Review/refit.json').write_text(json.dumps(result,indent=1))
 print(len(trials),result['rotations'],len(result['covered']),'out of',len(catalog),len(sc))

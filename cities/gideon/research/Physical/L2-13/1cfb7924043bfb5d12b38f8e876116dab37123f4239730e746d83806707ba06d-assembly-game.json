@@ -1,0 +1,179 @@
+{
+ "Tenement 36": {
+  "reserves": 5,
+  "controls": 9,
+  "routes": [
+   "rise0",
+   "through"
+  ],
+  "conflicts": [],
+  "bearing": [],
+  "enclosure": {
+   "arrival": [
+    0,
+    0.578
+   ],
+   "Hearth": [
+    0,
+    0.608
+   ],
+   "Rise": [
+    0,
+    0.576
+   ],
+   "Work": [
+    0,
+    0.545
+   ],
+   "Entry": [
+    0,
+    0.361
+   ],
+   "Craft": [
+    0,
+    0.544
+   ],
+   "Loft": [
+    0,
+    0.693
+   ],
+   "Rear": [
+    0,
+    0.77
+   ]
+  },
+  "render": {
+   "triangles": 68726,
+   "spans": 14184,
+   "issues": [],
+   "contacts": {}
+  },
+  "collision": {
+   "triangles": 1380,
+   "spans": 15127,
+   "issues": [],
+   "contacts": {}
+  },
+  "openings": {
+   "paired": 7
+  }
+ },
+ "Tenement 31": {
+  "reserves": 5,
+  "controls": 10,
+  "routes": [
+   "rise0",
+   "through"
+  ],
+  "conflicts": [],
+  "bearing": [],
+  "enclosure": {
+   "arrival": [
+    0,
+    0.579
+   ],
+   "Hearth": [
+    0,
+    0.606
+   ],
+   "Rise": [
+    0,
+    0.569
+   ],
+   "Work": [
+    0,
+    0.545
+   ],
+   "Entry": [
+    0,
+    0.361
+   ],
+   "Craft": [
+    0,
+    0.278
+   ],
+   "Loft": [
+    0,
+    0.689
+   ],
+   "Rear": [
+    0,
+    0.89
+   ]
+  },
+  "render": {
+   "triangles": 63004,
+   "spans": 16934,
+   "issues": [],
+   "contacts": {}
+  },
+  "collision": {
+   "triangles": 1512,
+   "spans": 17755,
+   "issues": [],
+   "contacts": {}
+  },
+  "openings": {
+   "paired": 7
+  }
+ },
+ "Tenement 22": {
+  "reserves": 4,
+  "controls": 10,
+  "routes": [
+   "rise0",
+   "through"
+  ],
+  "conflicts": [],
+  "bearing": [],
+  "enclosure": {
+   "arrival": [
+    0,
+    0.577
+   ],
+   "Hearth": [
+    0,
+    0.609
+   ],
+   "Rise": [
+    0,
+    0.58
+   ],
+   "Work": [
+    0,
+    0.545
+   ],
+   "Entry": [
+    0,
+    0.361
+   ],
+   "Craft": [
+    0,
+    0.281
+   ],
+   "Loft": [
+    0,
+    0.697
+   ],
+   "Rear": [
+    0,
+    0.894
+   ]
+  },
+  "render": {
+   "triangles": 67906,
+   "spans": 27347,
+   "issues": [],
+   "contacts": {}
+  },
+  "collision": {
+   "triangles": 2256,
+   "spans": 27934,
+   "issues": [],
+   "contacts": {}
+  },
+  "openings": {
+   "paired": 7
+  }
+ }
+}

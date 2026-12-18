@@ -1,0 +1,5 @@
+{} 159 5
+{'start': 2, 'use': 'smoke', 'count': 2, 'skew': 9} 159 5
+{'start': 32, 'use': 'wrap', 'count': 1, 'bays': [3, 1], 'skew': -8} 168 3
+{'start': 12, 'use': 'ice', 'levels': 1, 'count': 3, 'skew': -12} 157 4
+{'start': 21, 'use': 'forge', 'levels': 1, 'count': 2, 'bays': [3, 2]} 166 3

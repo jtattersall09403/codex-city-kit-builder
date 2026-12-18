@@ -1,0 +1,204 @@
+{
+ "C09": {
+  "households": 2,
+  "nominalFloor": 59.36660941245196,
+  "guards": [
+   37,
+   35
+  ],
+  "orderedWalls": [
+   113,
+   114,
+   115
+  ],
+  "render": {
+   "sha": "8030bf9edcf34b382b2f1eab72d93ff933aed1bc105e91bc39a52ee73b9a6674",
+   "triangles": 84880,
+   "hostSha": "b099c21ab625c67df61dce871d025787e89c2089fd099bbb8b666ee3c365d458",
+   "guardGap": [
+    0.03769,
+    0.04221
+   ],
+   "sweeps": 3,
+   "contacts": [],
+   "seats": 24,
+   "misses": 0,
+   "depths": [
+    0.59096,
+    0.65132
+   ],
+   "walk": 97,
+   "unbacked": 0,
+   "heightError": 0.0050144195556640625
+  },
+  "collision": {
+   "sha": "2e204708c775d82bbb80862380bc6c6cadffedd2f13d3e1f8732499a72df675a",
+   "triangles": 1152,
+   "hostSha": "53cb9fb1485e8b660d4d63d97f23d25c18a573533f8ca5899d0f555dcb630f71",
+   "guardGap": [
+    0.08058,
+    0.08542
+   ],
+   "sweeps": 3,
+   "contacts": [],
+   "seats": 24,
+   "misses": 0,
+   "depths": [
+    0.65,
+    0.65
+   ],
+   "walk": 97,
+   "unbacked": 0,
+   "heightError": 0.09799951314926147
+  }
+ },
+ "C01": {
+  "households": 1,
+  "nominalFloor": 55.78020000000005,
+  "guards": [
+   2,
+   60,
+   0,
+   54
+  ],
+  "orderedWalls": [
+   64,
+   65,
+   66
+  ],
+  "render": {
+   "sha": "dd87c56db73c0b9f63a1c6127f0b851a1ba0075135ef473d0229b4728e58da3a",
+   "triangles": 55686,
+   "hostSha": "5508d5107b23552f8f58f4bfbafe69b98e7780f22627d6a70d19f7e7a1d93935",
+   "guardGap": [
+    0.19476,
+    0.19496,
+    5.39234,
+    5.39254
+   ],
+   "sweeps": 4,
+   "contacts": [],
+   "seats": 16,
+   "misses": 0,
+   "depths": [
+    0.58868,
+    0.65167
+   ],
+   "walk": 97,
+   "unbacked": 0,
+   "heightError": 0.005038201808929443
+  },
+  "collision": {
+   "sha": "0f40948fd39541cd15f7fc33deff43407bd0d285f83bc33cc8d88fd72c67fa70",
+   "triangles": 1020,
+   "hostSha": "2eb2b1784ffc6ad5bb16d07449d3723ee1d76526cfa0d92a77b7833ae0c10f70",
+   "guardGap": [
+    0.23637,
+    0.2369,
+    5.4345,
+    5.4345
+   ],
+   "sweeps": 4,
+   "contacts": [],
+   "seats": 16,
+   "misses": 0,
+   "depths": [
+    0.64999,
+    0.64999
+   ],
+   "walk": 97,
+   "unbacked": 0,
+   "heightError": 0.0979994535446167
+  }
+ },
+ "convex": {
+  "households": 4,
+  "nominalFloor": 136.50798384587952,
+  "guards": [],
+  "orderedWalls": [
+   2,
+   1,
+   0,
+   5,
+   4,
+   3
+  ],
+  "render": {
+   "sha": "c4d5e89535a4e7eacbd0c9ea5fff76948edf103680ec8c963af5fc5f168c5616",
+   "triangles": 179143,
+   "hostSha": "4460b19715cbe4f9035bad2d85f42812cdd8ea93ed1b0edd58c1c69cdf4ac2a8",
+   "sweeps": 5,
+   "contacts": [],
+   "seats": 48,
+   "misses": 0,
+   "depths": [
+    0.58978,
+    0.65165
+   ],
+   "walk": 194,
+   "unbacked": 0,
+   "heightError": 0.005518198013305664
+  },
+  "collision": {
+   "sha": "01f983ee904134e1e94420237743775d6a4a45a13f136686f80b8cadddc71895",
+   "triangles": 3072,
+   "hostSha": "07d197bc18ad0fba40704db046e48e7f93abfbe9581d295a135bf06ab466ceb9",
+   "sweeps": 5,
+   "contacts": [],
+   "seats": 48,
+   "misses": 0,
+   "depths": [
+    0.65,
+    0.65
+   ],
+   "walk": 194,
+   "unbacked": 0,
+   "heightError": 0.0979994535446167
+  }
+ },
+ "concave": {
+  "households": 4,
+  "nominalFloor": 129.11818639296106,
+  "guards": [],
+  "orderedWalls": [
+   2,
+   1,
+   0,
+   5,
+   4,
+   3
+  ],
+  "render": {
+   "sha": "081eef0803d01f1c47c0d8e45fff24e3bee299d6d1af92e45a6b46d0afbc0dea",
+   "triangles": 173709,
+   "hostSha": "ba35eb9516cab165c087ac10dfd1543352a5fb1cbacb82ceb9ba8079d152635e",
+   "sweeps": 5,
+   "contacts": [],
+   "seats": 48,
+   "misses": 0,
+   "depths": [
+    0.59042,
+    0.65165
+   ],
+   "walk": 194,
+   "unbacked": 0,
+   "heightError": 0.005072474479675293
+  },
+  "collision": {
+   "sha": "5b076e207ed173f11ea980e893b99624d43d1a6d21ecfbddb4627f95c81d7739",
+   "triangles": 2652,
+   "hostSha": "15e6f0e02abf94c123f2976d408109e53c64a77483b6304df0ce5588dc3159dc",
+   "sweeps": 5,
+   "contacts": [],
+   "seats": 48,
+   "misses": 0,
+   "depths": [
+    0.65,
+    0.65
+   ],
+   "walk": 194,
+   "unbacked": 0,
+   "heightError": 0.0979994535446167
+  }
+ }
+}

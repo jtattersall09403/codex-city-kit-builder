@@ -1,0 +1,182 @@
+{
+ "A1": {
+  "image": "CourtRake.jpg",
+  "rect": [
+   0.1,
+   0.26,
+   0.8300000000000001,
+   0.58
+  ],
+  "feature": "Coping, finial and lower roof",
+  "note": "Separate stone finial rises from the balustrade directly above the tiled roof.",
+  "missing": false,
+  "defects": [
+   "Compare the carved panel rhythm and the drip edge at the end."
+  ]
+ },
+ "B1": {
+  "image": "CourtSection.jpg",
+  "rect": [
+   0.01,
+   0.05,
+   0.9299999999999999,
+   0.5199999999999999
+  ],
+  "feature": "Retained wall and the sloping roof",
+  "note": "The separately tested continuous terrace assembly takes the roof to the retaining line and contains an upper room.",
+  "missing": false,
+  "defects": [
+   "This section has not been joined to the real stair ends."
+  ]
+ },
+ "C1": {
+  "image": "Court.jpg",
+  "rect": [
+   0.31,
+   0.3,
+   0.49000000000000005,
+   0.23000000000000004
+  ],
+  "feature": "Upper landing and civic skyline",
+  "note": "The two beacons frame the crest. The guard rail is visible behind them.",
+  "missing": true,
+  "defects": [
+   "The study has a high temple. The crop omits most of the civic buildings."
+  ]
+ },
+ "D1": {
+  "image": "Return.jpg",
+  "rect": [
+   0.47,
+   0.11,
+   0.51,
+   0.43000000000000005
+  ],
+  "feature": "Upper light and parade parapet",
+  "note": "Approach from the bend. The rise clears the finials.",
+  "missing": false,
+  "defects": [
+   "Canopy excluded from the architecture kit."
+  ]
+ },
+ "A2": {
+  "image": "CourtSection.jpg",
+  "rect": [
+   0.07,
+   0.24,
+   0.71,
+   0.66
+  ],
+  "feature": "Habitable balcony over covered walk",
+  "note": "This section of the terrace kit proves how the outer room bears over the route.",
+  "missing": true,
+  "defects": [
+   "There is no balcony looking out onto the flight here."
+  ]
+ },
+ "B2": {
+  "image": "Above.jpg",
+  "rect": [
+   0.27,
+   0.36,
+   0.29000000000000004,
+   0.32999999999999996
+  ],
+  "feature": "Red-bordered turning platform",
+  "note": "The mitred border follows the turn without an open corner. The outer seat is longer than the inside.",
+  "missing": false,
+  "defects": [
+   "Assess the stone joints at the uphill end on foot."
+  ]
+ },
+ "C2": {
+  "image": "Court.jpg",
+  "rect": [
+   0.2,
+   0.33,
+   0.6000000000000001,
+   0.53
+  ],
+  "feature": "Stepped silhouette with a level return",
+  "note": "Both flights climb in the same direction with a tangent change. The caps carry through the bend.",
+  "missing": false,
+  "defects": [
+   "No inhabited arcade frames the stair yet."
+  ]
+ },
+ "D2": {
+  "image": "Side.jpg",
+  "rect": [
+   0.34,
+   0.34,
+   0.6499999999999999,
+   0.6499999999999999
+  ],
+  "feature": "Occupied arch and staggered abutments",
+  "note": "The abutment includes a barred drain and blind relieving arch.",
+  "missing": true,
+  "defects": [
+   "The occupied shop gallery is missing along the lower street."
+  ]
+ },
+ "A3": {
+  "image": "Pier.jpg",
+  "rect": [
+   0.04,
+   0.17,
+   0.9199999999999999,
+   0.8099999999999999
+  ],
+  "feature": "Street side below the landing",
+  "note": "The drain is a closed wet chamber, separate from any usable interior.",
+  "missing": true,
+  "defects": [
+   "The recessed shop counter at the side of the flight still needs an appropriate frontage."
+  ]
+ },
+ "B3": {
+  "image": "Sump.jpg",
+  "rect": [
+   0.08,
+   0.02,
+   0.7000000000000001,
+   0.62
+  ],
+  "feature": "Stair noses and approach lamp",
+  "note": "An alternating stone bond meets a splayed plinth and a separate threshold.",
+  "missing": false,
+  "defects": [
+   "Surface wear reads too evenly across the step edges."
+  ]
+ },
+ "C3": {
+  "image": "Court.jpg",
+  "rect": [
+   0.25,
+   0.54,
+   0.44999999999999996,
+   0.44999999999999996
+  ],
+  "feature": "Flared entrance at walking scale",
+  "note": "The lower pitch widens into a street apron. The lamp blocks are excluded from the walked drain bands.",
+  "missing": false,
+  "defects": [
+   "Check short-range material transitions under the inner lamp."
+  ]
+ },
+ "D3": {
+  "image": "Sump.jpg",
+  "rect": [
+   0.04,
+   0.41,
+   0.9199999999999999,
+   0.5800000000000001
+  ],
+  "feature": "Road gutter and side sump",
+  "note": "An iron grate receives both returns and the shoulders fall away from the cheek.",
+  "missing": false,
+  "defects": [
+   "The punched grate at the lower road has a different alignment from the curved channel in the study."
+  ]
+ }
+}

@@ -103,6 +103,8 @@ def topyard(f):
   cord(f,(-.283,s*3.415,13.196),(-.283,s*5.471,9.11),.052,.077)
 
 def register_parts(lib):
+ import boarding
+ boarding.register(lib)
  lib.update(Rig=rig,HeadSpar=topyard,PileLight=lightpile,LowStage=ledge,Wherry=partial(ferry,hood=False),Ferry=partial(ferry,hood=True))
 
 def ledge(f):
@@ -111,13 +113,14 @@ def ledge(f):
   if f.lod:f.box('drift',0,y,z-.073,2.652,d,.146)
   else:
    n=6 if d>1 else 2
-   for j in range(n):plank(f,y+d*((j+.5)/n-.5),2.652,d/n,z)
+   for j in range(n):plank(f,y+d*((j+.5)/n-.5),2.652,d/n,z,lap=j<n-1)
   f.hit(0,y,z-.071,2.648,d,.142)
  for s in [-1,1]:
   x=1.202*s
   f.turn('drift',x,1.903,[(-8,.176),(-.68,.134),(.267,.128),(.308,.113)],9)
   f.hit(x,1.903,-.374,.221,.221,1.318)
-  f.beam('oak',(x,-.611,-.204),(x,.961,-.815),.197,.19,.012)
+  # Bear the two short upper treads on the sloping cheek.
+  f.beam('oak',(x,-.397,-.126),(x,.997,-.791),.203,.236,.012)
   f.beam('drift',(x,.572,-.739),(x,2.203,-.739),.174,.179,.008)
   f.beam('drift',(x,.278,-.542),(x,1.907,-1.722),.162,.174,.009)
   binding(f,x,1.903,-.043,.133,4)
@@ -144,12 +147,13 @@ def ferry(f,hood):
  if not hood:
   # Foremast stepped in the keelson. Empty lugsail yard secured alongside.
   u=-.309*L
-  f.turn('drift',u,0,[(-.192,.081),(.37,.094),(3.99,.061),(4.144,.034)],8)
+  f.turn('drift',u,0,[(-.192,.081),(.37,.094),(4.59,.061),(4.744,.034)],8)
   f.beam('oak',(u-.314,-.098,1.103),(u+.31,-.089,3.73),.104,rounds=8)
   binding(f,u,0,.462,.093,3)
   binding(f,u,-.061,2.348,.122,4)
+  # Lead above the boarding headspace at x=-.342 m, forward of centre.
   for s in (-1,1):
-   cord(f,(u,0,3.844),(.309*L,s*W*.368,.493),.038,.088)
+   cord(f,(u,0,4.51),(.309*L,s*W*.368,.493),.038,.088)
   return
  def bow(x,t):
   a=pi*t
@@ -190,14 +194,20 @@ def lightpile(f):
 
 CRAFT={'Canoe':(6.32,1.31,.337),'TailRaft':(4.,1.52,.092),'Wherry':(7.144,1.84,.337),'Ferry':(8.067,2.087,.337)}
 
-def landing(A,craft='Wherry',light=False):
+def landing(A,craft='Wherry',light=False,*,shoe=True,host=False):
  """Moored craft with fitted low step, origin on the outer pier edge.
  +Y points into the river, deck at 1.02m, water at 0.
+ Centre on a Walk joint so the pile clears the step. host adds the
+ measured pair here. Omit shoe on a shore-only service landing.
  """
  from waterside import line
  if craft not in CRAFT:raise ValueError('invalid low landing vessel')
  L,B,draft=CRAFT[craft];reach=2.31+B*.5
  A(craft,0,reach);A('LowStage',0,0,1.02)
+ import boarding
+ if shoe:boarding.fit(A,craft,2.169,.468)
+ if host:
+  for x in (-2,2):A('Walk',x,-1.6,1.02,pi/2)
  for s in (-1,1):
   if craft=='TailRaft':tie=(s*1.407,reach-.77,.211)
   else:tie=(s*.496*L,reach,.502)
@@ -222,7 +232,7 @@ def install(lib,put,scene):
   def point(u,v,w):
    X,Y=around(u,v,a);return [x+X,y+Y,w]
   def A(k,u=0,v=0,w=0,b=0,sx=1,sy=1,sz=1):put(k,*point(u,v,w),a+b,name,sx,sy,sz)
-  L,B,draft,reach=landing(A,key)
+  L,B,draft,reach=landing(A,key,shoe=False)
   route=[point(0,t,z) for t,z in ((-1.35,1.02),(-.026,1.02),(.832,.468),(1.48,.468))]
   walks[name+' stage']=route
   fleet.append(dict(name=name,type=key,centre=point(0,reach,0),yaw=a,length=L,beam=B,draft=draft,stage=route[-1]))
