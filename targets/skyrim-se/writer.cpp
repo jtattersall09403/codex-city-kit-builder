@@ -21,7 +21,9 @@ int main(int argc,char** argv){
  // texture set with a distinct finish name in the geometry inventory.
  const bool mixed=string(argv[2])=="--finish-v3";
  const bool painted=string(argv[2])=="--finish-v2";
- if(!painted&&!mixed&&string(argv[2])!="--finish-v1")return 1;
+ // An object LOD model is laid out as Skyrim's own *_lod_*.nif: no specular bit, no collision, no extra data.
+ const bool lod=string(argv[2])=="--lod";
+ if(!painted&&!mixed&&!lod&&string(argv[2])!="--finish-v1")return 1;
  vector<vector<uint8_t>> rgb;
  vector<pair<float,float>> finishes;
  vector<bool> cutouts;
@@ -60,9 +62,9 @@ int main(int argc,char** argv){
   auto* shader=dynamic_cast<BSLightingShaderProperty*>(f.GetShader(s));
   if(!shader)return 5;
   shader->bslspShaderType=0;
-  shader->shaderFlags1=0x80000301;
+  shader->shaderFlags1=lod?0x80400300:0x80000301;
   shader->shaderFlags2=0x8001;
-  cutouts.push_back(mat=="leafcards");
+  cutouts.push_back(!lod&&mat=="leafcards");
   if(cutouts.back()){
    // Rigid architectural foliage. Test cutout coverage without a blended pass.
    shader->SetDoubleSided(true);
@@ -86,6 +88,7 @@ int main(int argc,char** argv){
   tris+=nt;
  }
  unsigned boxes=num(cin);
+ if(lod&&boxes)return 18;
  if(boxes){
   auto list=make_unique<bhkListShape>();list->SetMaterial(3741512247u);
   for(unsigned i=0;i<boxes;i++){
