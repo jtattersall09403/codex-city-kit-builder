@@ -1,0 +1,9 @@
+{
+ "Gaol":{"open":["Records vault rusted gate","Remand cell rusted gate","Isolation cell rusted gate"]},
+ "Custody":{"open":["desk wicket","search gate","staff gate","evidence gate","left gate","right gate"]},
+ "HomeCompany":{"open":["vault door"]},
+ "RuctionHall":{"secondary":{"origin":"sand","markers":["reserves/2/challenger duel start marker","reserves/6/novice duel start marker","reserves/8/yield marker"]}},
+ "HearingHall":{"seats":{"judge":[0,5.106,0.54]}},
+ "CouncilSeat":{"seats":{"councillor":[0,1.51,4.08]}},
+ "RiverCabin":{"scale":8}
+}
