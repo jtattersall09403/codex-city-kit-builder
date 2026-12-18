@@ -104,4 +104,22 @@ class Stations(unittest.TestCase):
         high,*_=self.solve(awning=4.)
         self.assertEqual(len(high['reserved']),1)
 
+    def test_lamp_on_flat_wall_overhead(self):
+        # A lamp hangs on the store wall above head height and displaces no ground stock.
+        before,*_=self.solve(-.8)
+        self.programme['Salt court']['lights']=1
+        r,rect,area,site=self.solve(-.8)
+        lamps=[f for f in r['fixtures'] if f['key']=='WallLamp']
+        self.assertEqual((len(lamps),r['unmet']),(1,[]))
+        self.assertEqual(before['fixtures'],[f for f in r['fixtures'] if f['key']!='WallLamp'])
+        self.assertEqual(before['reserved'],r['reserved'])
+        spec=gd.FURNITURE['WallLamp']
+        self.assertAlmostEqual(sh.Point(lamps[0]['pose'][:2]).distance(rect),spec['back'],places=3)
+        self.assertAlmostEqual(lamps[0]['pose'][2],1.+spec['height'],places=5)
+        # No wall, no lamp; a sheet across the lantern's reach also refuses it.
+        bare,*_=self.solve(-.8,hall=False)
+        self.assertIn(['Salt court','WallLamp',1],bare['unmet'])
+        covered,*_=self.solve(-.8,awning=4.)
+        self.assertIn(['Salt court','WallLamp',1],covered['unmet'])
+
 if __name__=='__main__':unittest.main()

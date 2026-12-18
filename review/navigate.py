@@ -57,6 +57,8 @@ def targets():
   # Stand at every public seat and tether, and where each stall or cart attendant will stand.
   stations=json.loads(ledger.read_text()).get('stations',{})
   for r in stations.get('fixtures',[]):
+   # A wall lamp hangs overhead; nobody stands at it.
+   if r['key']=='WallLamp':continue
    x,y,z,a=r['pose'];d=1.37 if r['key']=='StoneSeat' else 1.
    yield 'Station '+r['slot'],[x+d*math.sin(a),y-d*math.cos(a),z]
   for r in stations.get('reserved',[]):yield 'Station '+r['slot'],r['actor']

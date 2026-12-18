@@ -184,7 +184,10 @@ THROAT=(1.3,2.2)
 # Furthest wall face behind a tether post.
 TETHER=2.
 FURNITURE={'StoneSeat':dict(kind='seat',half=1.09,depth=.75,back=.022,out=.239,stand=.62),
-           'RingBitt':dict(kind='tether',radius=.55)}
+           'RingBitt':dict(kind='tether',radius=.55),
+           'WallLamp':dict(kind='light',half=.35,out=.3,back=.03,height=3.05,reach=1.)}
+# Wall fittings a lamp bracket keeps 1.2 m clear of.
+FITTED=('WallLamp','ProcessionLamp','Shade','ReedSign','GuildBoard','Medallion','Mark','Ivy','Creeper','ShutterFold','GalleryBay','SpoutRun','WallFont','Leaf','Throat','RimBanner','Standard','PassageArch','Casement')
 
 def rectangle(x,y,a,half,near,far):
  # Local X follows the wall and -Y faces the open ground, as for a facade.
@@ -268,6 +271,7 @@ def furnish(scene,path,site,spaces,walks,width,programme,*,fitted=(),stock=FURNI
  # Every bay of a covered arcade stays open for a body on both sides of its arch.
  blocks+=[(f'{g}/arch/{i}',rectangle(x,y,a,THROAT[0],-THROAT[1],THROAT[1]),.05) for i,(k,x,y,z,a,g,*_) in enumerate(scene['layout']) if k.startswith('PassageArch')]
  index=sh.STRtree([b[1] for b in blocks])
+ lamps=sh.STRtree([sh.Point(r[1],r[2]) for r in scene['layout'] if r[0].startswith(FITTED)] or [sh.Point(1e9,1e9)])
  far=max(b[2] for b in blocks)+3
  def room(shape,own=None):
   near=index.query(shape,predicate='dwithin',distance=far)
@@ -307,6 +311,21 @@ def furnish(scene,path,site,spaces,walks,width,programme,*,fitted=(),stock=FURNI
     # A survey edge may be only a line between two spaces. Two rays look for the wall a post is set beside.
     behind=[((*p,level+h),(-math.sin(a),math.cos(a),0),TETHER) for h in (.5,1.2)]
     propose(slot,'RingBitt',zone,p,a,shape,ring,spokes+behind,gap)
+  if want.get('lights'):
+   spec=stock['WallLamp'];head=level+spec['height']
+   edges=[('lamp/'+slot[5:],p,a) for slot,p,a in edge_slots(area,zone['name'],inset=spec['out'],step=.8)]
+   for slot,p,a in [('lamp/'+s[5:],p,a) for s,_,p,a in wall_slots(site,spec)]+edges:
+    shape=rectangle(*p,a,spec['half'],-spec['out'],spec['reach'])
+    if not area.buffer(spec['out']+.05).covers(shape):continue
+    if lamps.query(sh.Point(p),predicate='dwithin',distance=1.2).size:
+     reject[zone['name'],'WallLamp','clearance']+=1;continue
+    # Six rays find flat masonry behind the bracket, never a window or door head.
+    # Six more keep the lantern's reach and the bracket's height free of eaves, sheets, signs and the next house.
+    back=[((*offset(*p,a,u,.3),head+h),(-math.sin(a),math.cos(a),0),.9) for u in (-.25,.25) for h in (-.2,0,.2)]
+    front=[((*offset(*p,a,u,.05),head+h),(math.sin(a),-math.cos(a),0),spec['reach']+.2) for u in (-.3,.3) for h in (-.75,0)]
+    front+=[((*offset(*p,a,0,d),head-.8),(0,0,1),1.) for d in (.5,.95)]
+    # The bracket hangs above head height, so walks and entrances below do not bar it.
+    propose(slot,'WallLamp',zone,p,a,shape,[(*p,level)],back+front,far)
   for k,(role,w,d) in enumerate(want.get('pitches',())):
    inner=area.buffer(-(min(w,d)/2+.15))
    if inner.is_empty:continue
@@ -345,6 +364,17 @@ def furnish(scene,path,site,spaces,walks,width,programme,*,fitted=(),stock=FURNI
    shift=float(wall.min())-stock[key]['back']
    p=offset(*p,a,0,-shift)
    shape=rectangle(*p,a,stock[key]['half'],0,stock[key]['depth']+stock[key]['stand'])
+  if key=='WallLamp':
+   wall=span[:6]-.3
+   if not np.isfinite(wall).all() or wall.min()<-.05 or wall.max()>.6 or np.ptp(wall)>.04:
+    reject[zone['name'],key,'backing']+=1;continue
+   if (span[6:]<=limit[6:]).any():
+    reject[zone['name'],key,'obstructed']+=1;continue
+   shift=float(wall.min())-stock[key]['back']
+   p=offset(*p,a,0,-shift)
+   ready.append(dict(slot=slot,key=key,zone=zone['name'],pose=[*map(float,p),float(floor.max())+stock[key]['height'],float(a)],
+      margin=float(gap),delta=0.,seated=round(shift,4),footprint=[list(map(float,c)) for c in rectangle(*p,a,stock[key]['half'],0,stock[key]['reach']).exterior.coords[:-1]]))
+   continue
   if key=='RingBitt':
    if not (span[8:]<=limit[8:]).all():
     reject[zone['name'],key,'backing']+=1;continue
@@ -360,16 +390,17 @@ def furnish(scene,path,site,spaces,walks,width,programme,*,fitted=(),stock=FURNI
   for r in np.array(ready,object)[inside]:reject[r['zone'],r['key'],'enclosed']+=1
   ready=[r for r,b in zip(ready,inside) if not b]
  fixtures=[];reserved=[];taken=[]
- quota={(z,k):programme[z].get(n,0) for z in programme for k,n in (('StoneSeat','seats'),('RingBitt','tethers'))}
+ quota={(z,k):programme[z].get(n,0) for z in programme for k,n in (('StoneSeat','seats'),('RingBitt','tethers'),('WallLamp','lights'))}
  # Fixed stock first, each by an independent draw. Envelopes then take
  # the roomiest remaining station, so a stall never straddles a bench.
  for r in sorted((r for r in ready if r['key'] in stock),key=lambda r:number(seed,r['slot'],'priority')):
   shape=sh.Polygon(r['footprint'])
-  if not quota[r['zone'],r['key']] or any(shape.distance(q)<(6 if k==r['key'] else 1.2) for k,q in taken):continue
+  # A lamp bracket hangs overhead and spaces only against other lamps.
+  if not quota[r['zone'],r['key']] or any(shape.distance(q)<(6 if k==r['key'] else 1.2) for k,q in taken if (k=='WallLamp')==(r['key']=='WallLamp')):continue
   quota[r['zone'],r['key']]-=1;taken.append((r['key'],shape));fixtures.append(r)
  for zone,want in sorted(programme.items()):
   for k,(role,w,d) in enumerate(want.get('pitches',())):
-   options=[r for r in ready if r['slot'].startswith(f'pitch/{zone}/{k}/') and all(sh.Polygon(r['footprint']).distance(q)>=.6 for _,q in taken)]
+   options=[r for r in ready if r['slot'].startswith(f'pitch/{zone}/{k}/') and all(sh.Polygon(r['footprint']).distance(q)>=.6 for k,q in taken if k!='WallLamp')]
    if not options:continue
    r=max(options,key=lambda r:(round(min(r['margin'],1.5),1),number(seed,r['slot'],'priority')))
    x,y,_,a=r['pose']
