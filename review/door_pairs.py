@@ -36,9 +36,19 @@ def outside(kind,pose):
   # Stand beside the frame on any of four sides. One clear side is a usable return.
   return {f'side{j}':[[x+1.05*math.sin(a+j*math.pi/2),y-1.05*math.cos(a+j*math.pi/2),z]]*2 for j in range(4)}
  # A gallery is shallower than a street approach. Stand once at its casement.
- # Two offset lines read the floor, since one ray can drop through a board gap.
- reach=(.62,.62) if kind=='Casement' else (2.25,.62)
- return {k:[[x+d*math.sin(a)+o*math.cos(a),y-d*math.cos(a)+o*math.sin(a),z] for d in reach] for k,o in (('approach',0),('left',-.2),('right',.2))}
+ return {'approach':[[x+d*math.sin(a),y-d*math.cos(a),z] for d in ((.62,.62) if kind=='Casement' else (2.25,.62))]}
+
+def ground(tri,lines,foot=.04):
+ """Worst floor error along each line. A foot spans a board gap, so each
+ station keeps the highest of three hits 40 mm apart along the walk."""
+ scene=roomcheck.EmbreeScene();mesh=roomcheck.TriangleMesh(scene,np.asarray(tri,'f'));out={}
+ for k,(p,q) in lines.items():
+  p,q=np.array(p,float),np.array(q,float);n=max(2,int(np.linalg.norm(q-p)/.05)+1)
+  v=(q-p)/max(np.linalg.norm(q-p),1e-9) if np.linalg.norm(q-p)>1e-6 else np.array([1.,0,0])
+  s=(p+(q-p)*np.linspace(0,1,n)[:,None])[:,None,:]+v*np.array([-foot,0,foot])[None,:,None]+[0,0,STEP]
+  t=scene.run(s.reshape(-1,3).astype('f'),np.tile([0,0,-1.],(n*3,1)).astype('f'),output=1)['tfar'].reshape(n,3).min(1)
+  out[k]=None if not np.isfinite(t).all() or t.max()>50 else round(float((STEP-t)[abs(STEP-t).argmax()]),4)
+ return out
 
 def inside(r):
  """Room-side lines by slot. A room transform points in as its exterior pose points out."""
@@ -63,13 +73,12 @@ def run(root,atlas,strict=False):
   folder=root/r['shell'];local=read(folder/'atlas/city.json')
   inner.update(roomcheck.direct(roomcheck.geometry(folder/'atlas',local,'render'),inside(r)))
  outer=roomcheck.direct(tri,{slot+'|'+k:v for shell,slot,kind,pose,*_ in doors for k,v in outside(kind,pose).items()})
+ floors=ground(tri,{slot+'|'+k:v for shell,slot,kind,pose,*_ in doors for k,v in outside(kind,pose).items()})
  for shell,slot,kind,pose,transform,scale in doors:
   r=next(v for v in rooms.values() if v['shell']==shell)
   ext={k:v for k,v in outer.items() if k.rsplit('|',1)[0]==slot}
   best=min(ext.values(),key=lambda v:(not v['clear'],v['floorError'] is None,abs(v['floorError'] or 9)))
-  if kind!='Hatch':
-   floors=[v['floorError'] for v in ext.values() if v['floorError'] is not None]
-   best=dict(ext[slot+'|approach'],floorError=min(floors,key=abs) if floors else None)
+  if kind!='Hatch':best=dict(best,floorError=floors[slot+'|approach'])
   side=inner[slot]
   arrival=r['arrival'] if kind!='Casement' else None
   row=dict(shell=shell,kind=kind,exteriorPose=pose,transform=transform,scale=scale,

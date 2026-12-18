@@ -1,0 +1,991 @@
+{
+ "agent": {
+  "radius": 0.45714285714285713,
+  "height": 1.8285714285714285,
+  "step": 0.45714285714285713,
+  "slopeDegrees": 45,
+  "cell": 0.05714285714285714,
+  "cellHeight": 0.02857142857142857
+ },
+ "scope": "Local metres. Arrival round trips on strongly connected Recast compact spans, separate visible and collision streams. Swept actor disk above step height with sampled floor bearing. Excludes future objects, animation, runtime navigation and external links.",
+ "rooms": {
+  "Shopfloor": {
+   "name": "General store",
+   "slot": "General store/entry.1",
+   "revision": "2c838e6278a85b61a52eac9fbbb99ec3b9ae96db04fa73e78a851709d7d91b3c",
+   "stations": 9,
+   "lineCount": 1,
+   "key": "91853ad257fe23c68d9934f32707ffa48cd7eee5c23a62bc2f2caa66f07a7260",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Shopfloor/91853ad257fe23c68d9934f32707ffa48cd7eee5c23a62bc2f2caa66f07a7260.json",
+   "seconds": 4.277
+  },
+  "RiverCabin": {
+   "name": "Soulrest cabin",
+   "slot": "Soulrest coaster/entry.1",
+   "revision": "6cb234de2b72e4d8ba3a56ca5e6082ff309516080cbfa12f15f2b706f47399ff",
+   "stations": 4,
+   "lineCount": 1,
+   "key": "9e83fe3849f547791a88ec60d1d240c745654a2f149888b14f68ae5a99976a2f",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/RiverCabin/9e83fe3849f547791a88ec60d1d240c745654a2f149888b14f68ae5a99976a2f.json",
+   "seconds": 0.474
+  },
+  "PlaitCabin": {
+   "name": "Tide-Born cabin",
+   "slot": "Tide-Born visitor/entry.1",
+   "revision": "09a776aa33fdca90691cbf7cf285f9953770cdf45ff9165d3e05b355adc3f4bf",
+   "stations": 4,
+   "lineCount": 1,
+   "key": "ff9bbda2af6729f7c945822f140b86b1b532e37280b5b6417726c92eab5cf617",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/PlaitCabin/ff9bbda2af6729f7c945822f140b86b1b532e37280b5b6417726c92eab5cf617.json",
+   "seconds": 0.435
+  },
+  "CoastHold": {
+   "name": "Soulrest hold",
+   "slot": "Soulrest coaster/trap.1",
+   "revision": "1963d0a2a7eadf07afe7859c5942f7720035d881edcd24ca59e9005e92ebc847",
+   "stations": 10,
+   "lineCount": 2,
+   "key": "d461b05351c6f24cef97ba4c03b1cd3d2d528172226623232206057ea8a69e9a",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/CoastHold/d461b05351c6f24cef97ba4c03b1cd3d2d528172226623232206057ea8a69e9a.json",
+   "seconds": 1.186
+  },
+  "SaltHold": {
+   "name": "Salt hold",
+   "slot": "Salt lighter/trap.1",
+   "revision": "245fc8d54b01e8fadbab47f4c95bfecb8ca46fd77b32ab75fae2a842c80f0ddd",
+   "stations": 13,
+   "lineCount": 2,
+   "key": "58a97a7ae6da66ffc2da4a0fca3745d3ec6ced6dd2e567a0bf20d003f36c0c86",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/SaltHold/58a97a7ae6da66ffc2da4a0fca3745d3ec6ced6dd2e567a0bf20d003f36c0c86.json",
+   "seconds": 1.029
+  },
+  "RuctionHall": {
+   "name": "Ruction Ring",
+   "slot": "West arena yard/entry.1",
+   "revision": "98a599685ddc63a3313a1302128ef550e234a9041ca8da06f9b723113182d13e",
+   "stations": 17,
+   "lineCount": 10,
+   "key": "f932ec9ac306521a2d04475347ed799ab78056e8a1433f52e8cee76b4d611151",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/RuctionHall/f932ec9ac306521a2d04475347ed799ab78056e8a1433f52e8cee76b4d611151.json",
+   "seconds": 3.628
+  },
+  "Gaol": {
+   "name": "Giovesse",
+   "slot": "Giovesse/trap.1",
+   "revision": "61cbbfcb837598d95292cc0dc212ad449794b7ef65c9cd2787765f66a0ee9ed1",
+   "stations": 24,
+   "lineCount": 11,
+   "key": "3383337bbc411d2c214d5965d29831c1025e5074441dea0211e11b8675e19e74",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Gaol/3383337bbc411d2c214d5965d29831c1025e5074441dea0211e11b8675e19e74.json",
+   "seconds": 3.092
+  },
+  "HearingHall": {
+   "name": "Courthouse",
+   "slot": "Courthouse/entry.1",
+   "revision": "a7d7f5e7b946137a5f6607775dfa71c28c9ad28b48d12958e5468350226c90c3",
+   "stations": 13,
+   "lineCount": 7,
+   "key": "3883a0c10a18b3aa9919ff7ec594e186ee1d08cbaf57e5b418a2ae936761e20d",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HearingHall/3883a0c10a18b3aa9919ff7ec594e186ee1d08cbaf57e5b418a2ae936761e20d.json",
+   "seconds": 7.899
+  },
+  "Archive": {
+   "name": "Records",
+   "slot": "Records/entry.1",
+   "revision": "e7c77bed531476814f455c1422bede4cc15bfe2e4411b73b0e0f46faa46da74f",
+   "stations": 6,
+   "lineCount": 3,
+   "key": "4a7dd7b27b8923986c6a9b9b781ea0a4131b1f1c5e98674a291c56839210b296",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Archive/4a7dd7b27b8923986c6a9b9b781ea0a4131b1f1c5e98674a291c56839210b296.json",
+   "seconds": 1.083
+  },
+  "Outshut1": {
+   "name": "Giovesse hut 1",
+   "slot": "Giovesse hut 1/entry.1",
+   "revision": "ba4e52dbfef80af876f5041a56a05123060b46d68c508099a17832100620ab45",
+   "stations": 6,
+   "lineCount": 0,
+   "key": "82090fac7a54bcea98ef9e362816c5dd37317ead200c8184e4282b8927565364",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Outshut1/82090fac7a54bcea98ef9e362816c5dd37317ead200c8184e4282b8927565364.json",
+   "seconds": 0.553
+  },
+  "Outshut2": {
+   "name": "Giovesse hut 2",
+   "slot": "Giovesse hut 2/entry.1",
+   "revision": "b33cc471e687df915fd65c278991e8a51cd6063c58d5ccf69f97a48876a0918c",
+   "stations": 5,
+   "lineCount": 0,
+   "key": "43e711725abbc7edf7df8e285224dd6a92b3f5afe1f073f2d5b23aa5f8de40dc",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Outshut2/43e711725abbc7edf7df8e285224dd6a92b3f5afe1f073f2d5b23aa5f8de40dc.json",
+   "seconds": 0.508
+  },
+  "Outshut3": {
+   "name": "Giovesse hut 3",
+   "slot": "Giovesse hut 3/entry.1",
+   "revision": "fe1309e7635a0dcae6479b751269fd81d501c7e60b73160df8cfd01ac8f4f642",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "de1ffd843ec1b0fa3fed465516b10ff932f444b6fb3510a31e7938ea6b64ac82",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Outshut3/de1ffd843ec1b0fa3fed465516b10ff932f444b6fb3510a31e7938ea6b64ac82.json",
+   "seconds": 0.541
+  },
+  "Lodge1": {
+   "name": "Reed lodge 1",
+   "slot": "Saxhleel/entry.1",
+   "revision": "be6f888bc93e192145092bc7eae333dc8dc6bffce8ee73c06f230e1b2925954e",
+   "stations": 5,
+   "lineCount": 0,
+   "key": "2d13015583e20e7dac9ad6ebba2b836ccf56ba7254801a5da2f2b844ad903f8d",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Lodge1/2d13015583e20e7dac9ad6ebba2b836ccf56ba7254801a5da2f2b844ad903f8d.json",
+   "seconds": 1.019
+  },
+  "Lodge2": {
+   "name": "Reed lodge 2",
+   "slot": "Saxhleel/entry.2",
+   "revision": "906dfbc9f2de503d6018f6011bbdd8e315c3e4717bfb8e7912445199220a9dfb",
+   "stations": 5,
+   "lineCount": 0,
+   "key": "5277c63d0c4f647b194f215527b60cdf3fbc6a3560bf7a60ef7ec89c008baaa9",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Lodge2/5277c63d0c4f647b194f215527b60cdf3fbc6a3560bf7a60ef7ec89c008baaa9.json",
+   "seconds": 0.998
+  },
+  "Lodge3": {
+   "name": "Reed lodge 3",
+   "slot": "Saxhleel/entry.3",
+   "revision": "5bce5a3bb42c2dc3b9ce53353055d28b2884556f04507cc5b026479706887108",
+   "stations": 5,
+   "lineCount": 0,
+   "key": "99a013d2e5a28cd858eb4dd10826c24ff626e18aeff6c6409212b23525772bb0",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Lodge3/99a013d2e5a28cd858eb4dd10826c24ff626e18aeff6c6409212b23525772bb0.json",
+   "seconds": 0.989
+  },
+  "Lodge4": {
+   "name": "Reed lodge 4",
+   "slot": "Saxhleel/entry.4",
+   "revision": "301c3692eb57561572fe283aac80c127b9a48c11b20a82d8e8bd51da9915cfff",
+   "stations": 6,
+   "lineCount": 0,
+   "key": "bd85997105622338264f51578cf507ccabf6ad226e95fbc7af436d3683faf228",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Lodge4/bd85997105622338264f51578cf507ccabf6ad226e95fbc7af436d3683faf228.json",
+   "seconds": 1.005
+  },
+  "Lodge5": {
+   "name": "Reed lodge 5",
+   "slot": "Saxhleel/entry.5",
+   "revision": "d1e52f5461571ce692ce969256aa038639bbb5e9e46cbc2768bcede0114f6e67",
+   "stations": 6,
+   "lineCount": 0,
+   "key": "b79ff15e6f8bbd4e32f220c69c2752df3b0bfaa80bc4ab0a8bf54a815611a1cc",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Lodge5/b79ff15e6f8bbd4e32f220c69c2752df3b0bfaa80bc4ab0a8bf54a815611a1cc.json",
+   "seconds": 1.055
+  },
+  "Lodge6": {
+   "name": "Reed lodge 6",
+   "slot": "Saxhleel/entry.6",
+   "revision": "953094ad94157a883ef32f991f06efa93707e7d48cfe89f0b30e9fe664f7a2ce",
+   "stations": 5,
+   "lineCount": 0,
+   "key": "d5f31c8acd7876aac781494953ef036744adbb6975cea304e4a3452093abd8d8",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Lodge6/d5f31c8acd7876aac781494953ef036744adbb6975cea304e4a3452093abd8d8.json",
+   "seconds": 0.988
+  },
+  "Lodge7": {
+   "name": "Reed lodge 7",
+   "slot": "Saxhleel/entry.7",
+   "revision": "091f86acb1025223aed8645d5f70379a7a11eae45ae65d0d1d4d497bce415985",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "3c45f2e8fde0a5c669ceb8a76d2320635a48cb3132d74c5712b1684e7da789d3",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Lodge7/3c45f2e8fde0a5c669ceb8a76d2320635a48cb3132d74c5712b1684e7da789d3.json",
+   "seconds": 1.024
+  },
+  "Lodge8": {
+   "name": "Reed lodge 8",
+   "slot": "Saxhleel/entry.8",
+   "revision": "994f08fdc226fb0ef38d451e677bd9df24d7405ebbffe7e520f94d53e26d2993",
+   "stations": 6,
+   "lineCount": 0,
+   "key": "76141f3459038c22e7c3b045d5a77a39af721d896dec8cc7de9675840fbbe175",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Lodge8/76141f3459038c22e7c3b045d5a77a39af721d896dec8cc7de9675840fbbe175.json",
+   "seconds": 1.271
+  },
+  "Lodge9": {
+   "name": "Reed lodge 9",
+   "slot": "Saxhleel/entry.9",
+   "revision": "c5bf46877497742d9cb89e69e6736f6ca6727419560c366d601d80a17dc5c21d",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "9ed831fc71e92a768771440181066e86f752e64bb6f47fca64a1144d3330a17c",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Lodge9/9ed831fc71e92a768771440181066e86f752e64bb6f47fca64a1144d3330a17c.json",
+   "seconds": 0.968
+  },
+  "Home14": {
+   "name": "Tenement 14",
+   "slot": "Tenement 14/entry.1",
+   "revision": "c56d402c8bf5c2e7cb7208dbfa37e5d9f63a493ede64e68985d3071c0363e17c",
+   "stations": 6,
+   "lineCount": 0,
+   "key": "f2db31973d5ef09ece698fb5082904443d646979c0ca48ff8fd944681c1f677e",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home14/f2db31973d5ef09ece698fb5082904443d646979c0ca48ff8fd944681c1f677e.json",
+   "seconds": 1.448
+  },
+  "Home15": {
+   "name": "Tenement 15",
+   "slot": "Tenement 15/entry.1",
+   "revision": "4582a270ed4ed993bb621461d44a53545f80f04b6ebbc25d548f05e2b3f6906e",
+   "stations": 8,
+   "lineCount": 1,
+   "key": "ccb725e8cf1cea58aae95713bc424d9a2486f80ef01796462d61c5f4cec0e2c0",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home15/ccb725e8cf1cea58aae95713bc424d9a2486f80ef01796462d61c5f4cec0e2c0.json",
+   "seconds": 1.812
+  },
+  "Home16": {
+   "name": "Tenement 16",
+   "slot": "Tenement 16/entry.1",
+   "revision": "fea24b8ebe7c3c252f4674cb2e0d03e31611c77338aab9b7f9e092051c5f8f30",
+   "stations": 7,
+   "lineCount": 1,
+   "key": "92b733c7e9cdbd74f17c0aa675707b5ea347b58ea641013c36366ec9a36e950a",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home16/92b733c7e9cdbd74f17c0aa675707b5ea347b58ea641013c36366ec9a36e950a.json",
+   "seconds": 3.901
+  },
+  "Home17": {
+   "name": "Tenement 17",
+   "slot": "Tenement 17/entry.1",
+   "revision": "1a954af38b4659a3981d7934422419466694a67890158f4c1a41f9c2f5b0bfd4",
+   "stations": 11,
+   "lineCount": 1,
+   "key": "626d362554364ce8ddcf5696d488a237763075439dd28eacbbfad139c83292ea",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home17/626d362554364ce8ddcf5696d488a237763075439dd28eacbbfad139c83292ea.json",
+   "seconds": 3.379
+  },
+  "Home18": {
+   "name": "Tenement 18",
+   "slot": "Tenement 18/entry.1",
+   "revision": "60a8a260103bf5f6bf9d8c4586e9f0377f135ee38d65462cc6541d929f1249e4",
+   "stations": 8,
+   "lineCount": 1,
+   "key": "617e3ac6a2ebd0507e16dba50c7080f810432b18f6078fb0a47e57690b028a56",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home18/617e3ac6a2ebd0507e16dba50c7080f810432b18f6078fb0a47e57690b028a56.json",
+   "seconds": 2.738
+  },
+  "Home19": {
+   "name": "Tenement 19",
+   "slot": "Tenement 19/entry.1",
+   "revision": "bc497fdb03db34c0569d2dc4bfc224e559171fd1ecdc1dd62c7146eff369610c",
+   "stations": 8,
+   "lineCount": 1,
+   "key": "589afd158d713e30ca4bc1db1d787ed071afc421e69034623f415266d0a77bdc",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home19/589afd158d713e30ca4bc1db1d787ed071afc421e69034623f415266d0a77bdc.json",
+   "seconds": 2.154
+  },
+  "Home20": {
+   "name": "Tenement 20",
+   "slot": "Tenement 20/entry.1",
+   "revision": "07d0d8330ed091af424267ea9082ca47c4d914bda7cb6d7ce88c46e842e106a2",
+   "stations": 9,
+   "lineCount": 1,
+   "key": "680ab465480565df7fa6a85d3d124d504b920ac6339b4dec02366c164bdce6f2",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home20/680ab465480565df7fa6a85d3d124d504b920ac6339b4dec02366c164bdce6f2.json",
+   "seconds": 2.915
+  },
+  "Home21": {
+   "name": "Tenement 21",
+   "slot": "Tenement 21/entry.1",
+   "revision": "68a2670b47e13f0c9b4990041e875661390c5c0a5b94d54559c684cfa60c2410",
+   "stations": 7,
+   "lineCount": 1,
+   "key": "e87cf57bf3552dd433d92d64bf5bbe9e03d6b547de06657f91abd2e413382831",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home21/e87cf57bf3552dd433d92d64bf5bbe9e03d6b547de06657f91abd2e413382831.json",
+   "seconds": 2.463
+  },
+  "Home22": {
+   "name": "Tenement 22",
+   "slot": "Tenement 22/entry.1",
+   "revision": "3e14a385e4f1ba190c49b5177dc61bab158171d423c17e5bc3f4f772b4688af0",
+   "stations": 3,
+   "lineCount": 0,
+   "key": "6dd57502df89641dd716fec0bd1eac2bb33c8d00061f9d5b23e324c2f1f8537d",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home22/6dd57502df89641dd716fec0bd1eac2bb33c8d00061f9d5b23e324c2f1f8537d.json",
+   "seconds": 0.518
+  },
+  "Home23": {
+   "name": "Tenement 23",
+   "slot": "Tenement 23/entry.1",
+   "revision": "5c2de8d8e29dd60ffa57df7d1921a54a768e7211181aaa0410a01adcff7cd34b",
+   "stations": 7,
+   "lineCount": 1,
+   "key": "80976e975032593634fd1b9200dc2dc0f6e064bf638a7b9afc553c7992d72fe3",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home23/80976e975032593634fd1b9200dc2dc0f6e064bf638a7b9afc553c7992d72fe3.json",
+   "seconds": 2.177
+  },
+  "Home24": {
+   "name": "Tenement 24",
+   "slot": "Tenement 24/entry.1",
+   "revision": "bc7811e8c0b54f08bb5b28c4f367039034676c49bdcbd7fa73ece87dff941639",
+   "stations": 6,
+   "lineCount": 1,
+   "key": "da5ef4ebe1575d7d7ab36aa2adbda30fe7983856cc5a0d9bf62c5163eca1dee8",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home24/da5ef4ebe1575d7d7ab36aa2adbda30fe7983856cc5a0d9bf62c5163eca1dee8.json",
+   "seconds": 1.325
+  },
+  "Home25": {
+   "name": "Tenement 25",
+   "slot": "Tenement 25/entry.1",
+   "revision": "0f60c3793c47b76ee76909bc15bd094da216c8c40bc53c0fa4edd17e06345143",
+   "stations": 13,
+   "lineCount": 2,
+   "key": "5da2a0acf5f636b0b0dc5ca388e175659fcd18d4c8f0716c08f23ee9fa1a1c39",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home25/5da2a0acf5f636b0b0dc5ca388e175659fcd18d4c8f0716c08f23ee9fa1a1c39.json",
+   "seconds": 4.7
+  },
+  "Home26": {
+   "name": "Tenement 26",
+   "slot": "Tenement 26/entry.1",
+   "revision": "9914e54b478ad4c2d64afe446dc1117062d344abfd569c063d2fe0cb9ac3f463",
+   "stations": 8,
+   "lineCount": 1,
+   "key": "102ae016ff31bbcb1aecae6dc3a6cda14d90fb00a02cd87c90441d08d9f1322e",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home26/102ae016ff31bbcb1aecae6dc3a6cda14d90fb00a02cd87c90441d08d9f1322e.json",
+   "seconds": 2.099
+  },
+  "Home27": {
+   "name": "Tenement 27",
+   "slot": "Tenement 27/entry.1",
+   "revision": "5f05c8a34ea7c0bd884641b860f64491ba9bfa21244750c59d0b2c1e82db147a",
+   "stations": 10,
+   "lineCount": 1,
+   "key": "fc7cba16edfb3eeeb8c1d817004fa4b5c00285fc8c3046217e43189710ff94ad",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home27/fc7cba16edfb3eeeb8c1d817004fa4b5c00285fc8c3046217e43189710ff94ad.json",
+   "seconds": 2.95
+  },
+  "Home28": {
+   "name": "Tenement 28",
+   "slot": "Tenement 28/entry.1",
+   "revision": "264def94e127101bb1f72d94794f1e86c06956cfc92a20edb0186251bbcf2fec",
+   "stations": 7,
+   "lineCount": 1,
+   "key": "861a0c005b7b187a7227b6ab9334f0b6999ab3918535eb0d0a9a57b66a0d0431",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home28/861a0c005b7b187a7227b6ab9334f0b6999ab3918535eb0d0a9a57b66a0d0431.json",
+   "seconds": 2.491
+  },
+  "Home29": {
+   "name": "Tenement 29",
+   "slot": "Tenement 29/entry.1",
+   "revision": "3a293135ac24ffc0e0e80aa244f767e63e9a472d37a854874d372872a5be2fd4",
+   "stations": 7,
+   "lineCount": 1,
+   "key": "c871be047f696307abe0deb1ea0e9d6e810bf863852171896d44427593155b80",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home29/c871be047f696307abe0deb1ea0e9d6e810bf863852171896d44427593155b80.json",
+   "seconds": 1.386
+  },
+  "Home30": {
+   "name": "Tenement 30",
+   "slot": "Tenement 30/entry.1",
+   "revision": "93ee4f5205760109c8f6b8b75c85dbc3d855ab3c59bb53b39603597621c53194",
+   "stations": 9,
+   "lineCount": 1,
+   "key": "2ecb483fda21083a48dcaf4abefea77c0e47ac86250422f91486e58e17f2bac7",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home30/2ecb483fda21083a48dcaf4abefea77c0e47ac86250422f91486e58e17f2bac7.json",
+   "seconds": 1.758
+  },
+  "Home31": {
+   "name": "Tenement 31",
+   "slot": "Tenement 31/entry.1",
+   "revision": "779c86c0ff780baeae38531d10e4ea8650384d85042e78732e328e70d58b9406",
+   "stations": 7,
+   "lineCount": 1,
+   "key": "448cf927422566870aaee7559d4ffef2bfeb8a7c23c78618ef1c17a90171293f",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home31/448cf927422566870aaee7559d4ffef2bfeb8a7c23c78618ef1c17a90171293f.json",
+   "seconds": 1.73
+  },
+  "Home32": {
+   "name": "Tenement 32",
+   "slot": "Tenement 32/entry.1",
+   "revision": "821f8d06ddfed3b82684af472c832cd7ab2cecc3c8a57785766a7df6c4535a80",
+   "stations": 8,
+   "lineCount": 1,
+   "key": "03cece617c1c189ee2e1f51dacab724ef567ed2c6be80ea710b6dc6740f9ded0",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home32/03cece617c1c189ee2e1f51dacab724ef567ed2c6be80ea710b6dc6740f9ded0.json",
+   "seconds": 2.266
+  },
+  "Home33": {
+   "name": "Tenement 33",
+   "slot": "Tenement 33/entry.1",
+   "revision": "c4cad19efecd6b2743d74e1d85d1b79cd31660e5d7474a7401724430dee78d53",
+   "stations": 9,
+   "lineCount": 1,
+   "key": "8c4e4eab76660b6f5955fd83b10ccc9be3461b535509061442c940b802cdcb8d",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home33/8c4e4eab76660b6f5955fd83b10ccc9be3461b535509061442c940b802cdcb8d.json",
+   "seconds": 2.166
+  },
+  "Home34": {
+   "name": "Tenement 34",
+   "slot": "Tenement 34/entry.1",
+   "revision": "2be3e9a8aebbba9e3d4f20043e6d349851c50bc51fa7a33de39ab4f69675ffd0",
+   "stations": 8,
+   "lineCount": 1,
+   "key": "0bbc9a2be9c72ba7c812dc5c06a8f6c410eeec1f536b25af9194da0a087eedaa",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home34/0bbc9a2be9c72ba7c812dc5c06a8f6c410eeec1f536b25af9194da0a087eedaa.json",
+   "seconds": 2.099
+  },
+  "Home35": {
+   "name": "Tenement 35",
+   "slot": "Tenement 35/entry.1",
+   "revision": "f22c75ad16ad3110fa1f50cfafe67402740503fd475a4d656b01917a82f6c9fa",
+   "stations": 12,
+   "lineCount": 1,
+   "key": "b5433d79d4a2ef1e8834393b59f8651f4d5527156e1c03cb198bb0ccb4886519",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home35/b5433d79d4a2ef1e8834393b59f8651f4d5527156e1c03cb198bb0ccb4886519.json",
+   "seconds": 3.427
+  },
+  "Home36": {
+   "name": "Tenement 36",
+   "slot": "Tenement 36/entry.1",
+   "revision": "dd686035b0c72b1fa5d6af65e1004a0119ed4606bcfcf5a85fc543ec6673e02f",
+   "stations": 6,
+   "lineCount": 1,
+   "key": "cf2f02031ec9b06433844a8cf70faee4c25c27651125ba8658a10a8d32eb8f73",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home36/cf2f02031ec9b06433844a8cf70faee4c25c27651125ba8658a10a8d32eb8f73.json",
+   "seconds": 1.737
+  },
+  "Home37": {
+   "name": "Tenement 37",
+   "slot": "Tenement 37/entry.1",
+   "revision": "e2eb5ad9ce827f867aea0e260070361aaf577f1001b0c5cfecbd84bd41e81542",
+   "stations": 6,
+   "lineCount": 1,
+   "key": "3f9c621829a05c6bfe573285d9e6fa3f703c92d39a148f8fe20daa2f46187603",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home37/3f9c621829a05c6bfe573285d9e6fa3f703c92d39a148f8fe20daa2f46187603.json",
+   "seconds": 1.802
+  },
+  "Home38": {
+   "name": "Tenement 38",
+   "slot": "Tenement 38/entry.1",
+   "revision": "16f7095d121db36bfe41aee714c81c02616ffcf6ce25bfd5b2af4a334ca78306",
+   "stations": 7,
+   "lineCount": 1,
+   "key": "7ac3c01e8a1f32202cdb5cb466b875bf5187a7cec305e9132c7bf74b6e015b9f",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home38/7ac3c01e8a1f32202cdb5cb466b875bf5187a7cec305e9132c7bf74b6e015b9f.json",
+   "seconds": 1.866
+  },
+  "Home39": {
+   "name": "Tenement 39",
+   "slot": "Tenement 39/entry.1",
+   "revision": "7e646f997c107c9653d83fdf46fb2d8187e0c462c8c4335bfb5dcff22bf38309",
+   "stations": 3,
+   "lineCount": 0,
+   "key": "5c74e44bf158471273505a207d3540f68210798eb036f8da5e23bc6a69d73f7f",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home39/5c74e44bf158471273505a207d3540f68210798eb036f8da5e23bc6a69d73f7f.json",
+   "seconds": 0.365
+  },
+  "Home40": {
+   "name": "Tenement 40",
+   "slot": "Tenement 40/entry.1",
+   "revision": "4aa013ffafa9c0b93ca5606111e0a96c0e82a609db1a2335603c033d70c91aa9",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "f2ac5a76fa4a8fc7e55a57ef009333ee49ed626550755d38427d5292f3aa84cf",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home40/f2ac5a76fa4a8fc7e55a57ef009333ee49ed626550755d38427d5292f3aa84cf.json",
+   "seconds": 0.404
+  },
+  "Home41": {
+   "name": "Tenement 41",
+   "slot": "Tenement 41/entry.1",
+   "revision": "a283ffb849dd74287f894cf82aad8354a96bb9d726d440203d4e817caa6d9a48",
+   "stations": 7,
+   "lineCount": 1,
+   "key": "2e52642b4ac5eb8a85235fbedf39df3c3e8e37a789176c7809973f01f1353a09",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Home41/2e52642b4ac5eb8a85235fbedf39df3c3e8e37a789176c7809973f01f1353a09.json",
+   "seconds": 2.018
+  },
+  "HomeWeaver": {
+   "name": "Weaver",
+   "slot": "Weaver/entry.1",
+   "revision": "afda2641a570d7586101a0cb59c325bb19256e0bbac9fcad5578036c69ea98ab",
+   "stations": 8,
+   "lineCount": 1,
+   "key": "39e5354e89c398d0ef87a7d1043144483b3905d58511334eec7e270fbb1099c9",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeWeaver/39e5354e89c398d0ef87a7d1043144483b3905d58511334eec7e270fbb1099c9.json",
+   "seconds": 1.872
+  },
+  "HomeDyer": {
+   "name": "Dyer",
+   "slot": "Dyer/entry.1",
+   "revision": "1bfeb1f6103483fe232c902606b75529d175b70ade348b0e636b722a122271d8",
+   "stations": 11,
+   "lineCount": 1,
+   "key": "937c7b03f29442f3ddce3278c4b5d56d1c029c66c89635fc390dd126ff0754ca",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeDyer/937c7b03f29442f3ddce3278c4b5d56d1c029c66c89635fc390dd126ff0754ca.json",
+   "seconds": 1.985
+  },
+  "HomeCompany": {
+   "name": "Company",
+   "slot": "Company/entry.1",
+   "revision": "48ab153435b6391a79c62886332695e962b49b4ed489c7e6d6984eab0dced9ac",
+   "stations": 16,
+   "lineCount": 1,
+   "key": "25040a1783acef0982540aaef96768cdb02bd264709ddf6dbb8e8d3a5dd0a253",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeCompany/25040a1783acef0982540aaef96768cdb02bd264709ddf6dbb8e8d3a5dd0a253.json",
+   "seconds": 2.655
+  },
+  "HomeHerbalist": {
+   "name": "Herbalist",
+   "slot": "Herbalist/entry.1",
+   "revision": "3ce492aeaba82689a1fe8afcc85f031178bd4151380a357c4085796e4fdc0aa4",
+   "stations": 15,
+   "lineCount": 1,
+   "key": "e80bdd14223a35b9f420d3476f2508334df753f65fb7d45cb3a0b91f23dc3b25",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeHerbalist/e80bdd14223a35b9f420d3476f2508334df753f65fb7d45cb3a0b91f23dc3b25.json",
+   "seconds": 2.953
+  },
+  "BathInn": {
+   "name": "Bathhouse",
+   "slot": "Bathhouse/entry.1",
+   "revision": "d4d8d663509126efeaf7bbda7bf40454534a30b776e0d6c40e6dc6baebcf1f24",
+   "stations": 17,
+   "lineCount": 0,
+   "key": "5a747484d0de8e5484bd9cfaf52cd6dec819229e240b6cedfce5dd1da6ca0bfa",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/BathInn/5a747484d0de8e5484bd9cfaf52cd6dec819229e240b6cedfce5dd1da6ca0bfa.json",
+   "seconds": 3.57
+  },
+  "SmithyShop": {
+   "name": "Smithy",
+   "slot": "Smithy/entry.1",
+   "revision": "0d7e8d2e912b84f476a5d43e22ab4137255159a996f6b960c587a7ac3e8cc301",
+   "stations": 8,
+   "lineCount": 1,
+   "key": "03e3e315a999187a4a7412a0d77db6012f5ec3f86af9a7c195296cff4c614b6c",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/SmithyShop/03e3e315a999187a4a7412a0d77db6012f5ec3f86af9a7c195296cff4c614b6c.json",
+   "seconds": 1.403
+  },
+  "CouncilSeat": {
+   "name": "Governor",
+   "slot": "Governor/entry.1",
+   "revision": "90f1392b9619f06e4c79ee7e0c147f10ca2f127b3bf1e8cf28ccd7189a205df5",
+   "stations": 22,
+   "lineCount": 14,
+   "key": "879711466a59e22d95dc53c6e9161b07ac76dbde2990ec6ab9587cfd8d32d70f",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/CouncilSeat/879711466a59e22d95dc53c6e9161b07ac76dbde2990ec6ab9587cfd8d32d70f.json",
+   "seconds": 15.564
+  },
+  "Dibellaseum": {
+   "name": "Dibellaseum",
+   "slot": "Dibellaseum/entry.1",
+   "revision": "0946d420d9a75efe979f2dccc17f9e8167393a9da49457dc01c0c287b255f7e1",
+   "stations": 19,
+   "lineCount": 0,
+   "key": "721f9e2ec7b1a289f7f061f7bd0d1cc420288ee085b0cd7727461bd9758e8056",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Dibellaseum/721f9e2ec7b1a289f7f061f7bd0d1cc420288ee085b0cd7727461bd9758e8056.json",
+   "seconds": 5.913
+  },
+  "Retreat": {
+   "name": "Cloister -1",
+   "slot": "Cloister -1/entry.1",
+   "revision": "33a705152e45ecbeab8200a3b6846affc293275d0776a886d95cf4dd285447a5",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "bccfd45f711fe6e79eeab32e401c38a2e2843a8d3562073709b6b645da85e7ad",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Retreat/bccfd45f711fe6e79eeab32e401c38a2e2843a8d3562073709b6b645da85e7ad.json",
+   "seconds": 0.634
+  },
+  "Vesting": {
+   "name": "Cloister 1",
+   "slot": "Cloister 1/entry.1",
+   "revision": "5a0f2a7ad53bbf78d41c0c820ef5027d87b14b1742c8dedff7d605ff2d40f9d7",
+   "stations": 5,
+   "lineCount": 0,
+   "key": "a98174fdd2ba251ce8a72b9b335da3349c7f6b02fe65f1bd74a550e708b97b03",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Vesting/a98174fdd2ba251ce8a72b9b335da3349c7f6b02fe65f1bd74a550e708b97b03.json",
+   "seconds": 0.679
+  },
+  "Custody": {
+   "name": "Jail",
+   "slot": "Jail/entry.1",
+   "revision": "c8bc2c1871c2157d7d8d928db7c3fcd8d52d32ab57feb5062b3dcc11bf351784",
+   "stations": 17,
+   "lineCount": 6,
+   "key": "2b8c487c933a6b7e4b3ef60364a0b6d3554e9b26629a249e845cfa46f16e6aaf",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/Custody/2b8c487c933a6b7e4b3ef60364a0b6d3554e9b26629a249e845cfa46f16e6aaf.json",
+   "seconds": 2.843
+  },
+  "WatchCellar": {
+   "name": "South Watch",
+   "slot": "Watch/trap.1",
+   "revision": "cae3661c53d5229260ec0ca676888fca5126fc199318ca0a4ba7a4d8df6b7439",
+   "stations": 13,
+   "lineCount": 5,
+   "key": "2b7209c9173e08382eacc75794f53aafb1ddf16476ed0197c3b8f3b8765bde8e",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/WatchCellar/2b7209c9173e08382eacc75794f53aafb1ddf16476ed0197c3b8f3b8765bde8e.json",
+   "seconds": 1.766
+  }
+ },
+ "tested": 61,
+ "clear": 61
+}

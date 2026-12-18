@@ -6746,11 +6746,11 @@
     {
       "id": "L3-14",
       "level": 3,
-      "status": "paused",
+      "status": "active",
       "title": "Retest smithy, baths and company rooms",
       "area": "Current interior comparisons",
-      "finding": "The full smithy study exposes a light truss, bright wall, shallow barred bays and repeated flags.",
-      "next": "Compare all 12 tiles to fresh crops. Review grab heights, alcoves and clear floor for real equipment.",
+      "finding": "The smithy wicket stand and shallow barred stores are fixed at the kit. All 12 study tiles match fresh crops. Baths and Company house show no major defect.",
+      "next": "Check forge, grindstone, workbench and cooking pot against real game bounds. Add soot to the fireback if the game forge does not cover it.",
       "accept": "New and retained shots with matching geometry and lights pass every feature and clearance check.",
       "requires": [
         "L2-08",
@@ -6759,7 +6759,8 @@
       ],
       "tested": true,
       "evidence": [
-        "SmithyShop133 covers all twelve tiles. Further work remains."
+        "SmithyShop133 covers all twelve tiles. Further work remains.",
+        "Smithy strict route check clear after the wicket stand moved a full body off the counter top. Three barred stores are now 0.35 m pockets. 12 of 12 study tiles matched on the installed room."
       ],
       "links": [
         {
@@ -6769,18 +6770,59 @@
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "Smithy, six views",
+          "href": "L31468c35b5017b2.jpg"
+        },
+        {
+          "label": "Barred stores before and after",
+          "href": "L31464b65f90713e.jpg"
+        },
+        {
+          "label": "Bath inn",
+          "href": "L314e00a4812f35e.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Claude site review interiors",
+        "score": 90,
+        "result": "stage readiness",
+        "majorOpen": false,
+        "measurement": "roomcheck --strict: 61 of 61 shells clear on visible and collision meshes (base: SmithyShop failed body/Wicket by 0.26 mm at 0.92 m height). The wicket stand now sits 0.467 m beyond the edge of the 0.692 m counter top. Barred fuel stores: 3 pockets 1.166 m wide and 0.35 m deep through a 0.25 m inner leaf on a 0.15 m fire skin (before: bars 0.03 m in front of a slab). Smithy 500,008 visible and 9,172 collision triangles, enclosure 0 of 16,384 rays escaped per eye. Clearance 61 rooms, 317 reserved volumes clear at 3 mm base. Occupancy: smithy 5 reserved objects and 8 stations clear with both hands; bath inn 10 objects and 25 stations clear; Company house clear with the vault door open (closed, only the locked strongroom is unreachable). Hook rail at 1.72 m and shelf at 2.05 m clear the 1.57 m wheel and 1.46 m armour reserves.",
+        "comparison": "A fresh study of the smithy (arrangement and dressing only) was split into 12 tiles and each matched to a crop of six new 800 px renders of the installed room; all 12 have a matching feature. Before and after renders show the barred stores change from flat bars to dark recesses. The tie truss (0.269 by 0.321 m tie, post, struts, strap) reads as heavy as the study and was left alone. Bath inn (8 views) and Company house (11 views before, 3 after the fit) were read frame by frame: vaulted bath, pool beds, spouts, counter, cook hearth, guest stair and gallery; hall, counter, stair, strongroom with barred lunette. No major defect.",
+        "remaining": "No fixed hoist chain on the tie. Forge fireback is clean brick, no soot. The quench trough and bellows come with the game forge object. Plaster reads bright in the preview exposure; soot soiling is assigned but faint. Bath pool beds wait for game mud and steam. Company strongroom reserves one chest where the quest records say chests. Preview renders are 576 to 800 px at 10 to 16 samples. In-game light, forge and furniture markers unchecked.",
+        "scope": "0def35dc6cc9cecd8ee04b953785788a45504a16dce8cba78dfee5a6fab3fe7b",
+        "inputs": {
+          "src/smithy.py": "5806d6a74893ac77e773c4b48cf24ae0d28bf2ae94e8c3de8d7cafd2e4dff106",
+          "plans/smithy.json": "e1f97d59a2a6e0525644a3eb343580162c87b2dde5799e7ac69d801783c688c5",
+          "plans/baths.json": "b76fb143559710ef8a0ffdbb3303d313f060472341452be88a535b88c0ba173b",
+          "plans/homestead.json": "14dadcb75138ba9b4917cd3cd55af72e6b92ef2892ea951f17d4a542434b94e6",
+          "src/roomcheck.py": "45064945055c5f552d35f0ce19e1e3dee042b8d10807a99796e469b9020ef980"
+        },
+        "evidence": {
+          "Review/Physical/L3-14/698f6234ff49e60b1586f4bc47c488676f9668d5862163258e6d0f4590d63e48-roomcheck-installed.json": "698f6234ff49e60b1586f4bc47c488676f9668d5862163258e6d0f4590d63e48",
+          "Review/Physical/L3-14/28e4a7ffd406ae97bf51c978155f277771d03a10a20cb5f5f5f79c147fa0dc9d-smithy-tiles.json": "28e4a7ffd406ae97bf51c978155f277771d03a10a20cb5f5f5f79c147fa0dc9d",
+          "Review/Physical/L3-14/aacd843a6bca2dac2c4552b08a2725e9ec696d8f99a811266ec96d249848b9c7-occupancy.json": "aacd843a6bca2dac2c4552b08a2725e9ec696d8f99a811266ec96d249848b9c7",
+          "Review/Physical/L3-14/020235f62dcb44e6a223f8ca38c06e14ee0dc81fdaa764b669e47ddb4910170c-interiors-tests.log": "020235f62dcb44e6a223f8ca38c06e14ee0dc81fdaa764b669e47ddb4910170c",
+          "Review/Physical/L3-14/68c35b5017b2ecab4fbc72b13a3422e4ac0488c22212fb7bc79b5b14b492b9dc-SmithyViews.jpg": "68c35b5017b2ecab4fbc72b13a3422e4ac0488c22212fb7bc79b5b14b492b9dc",
+          "Review/Physical/L3-14/64b65f90713e250aabfe1ec008a7e0c4813af75aa4754c48473b0e3caedd8824-SmithyStores.jpg": "64b65f90713e250aabfe1ec008a7e0c4813af75aa4754c48473b0e3caedd8824",
+          "Review/Physical/L3-14/83674f92e8ac0cbb260f932c0e2ed27bc6be495f92602125808a171de3ee9811-SmithyCrops.jpg": "83674f92e8ac0cbb260f932c0e2ed27bc6be495f92602125808a171de3ee9811",
+          "Review/Physical/L3-14/e00a4812f35e805ac40cee169fa4b3161984b93730db8a1a0f99d999c96d327a-BathViews.jpg": "e00a4812f35e805ac40cee169fa4b3161984b93730db8a1a0f99d999c96d327a",
+          "Review/Physical/L3-14/11607863352815583518c072eac2b0ec6b73b193cf8268f7cfad8a11ddca5192-RoomPairs.jpg": "11607863352815583518c072eac2b0ec6b73b193cf8268f7cfad8a11ddca5192"
+        }
+      },
+      "reviewReceipt": "7f1316fcdc72f7c1efbec363999075e9607d04281dbfab2ed6da047f9ed1931e"
     },
     {
       "id": "L3-15",
       "level": 3,
-      "status": "paused",
+      "status": "active",
       "title": "Complete enclosed interiors and daylight",
       "area": "All 61 shells",
-      "finding": "There are 25 opening records needing review beyond the paired windows.",
-      "next": "Check four exterior matches, six wells and fifteen screens. Revisit all functional rooms, cabins and return markers.",
+      "finding": "All 61 shells pass route, clearance and occupancy checks. 75 of 78 doors pass from both sides. 19 of 25 unpaired openings carry a measured light decision.",
+      "next": "Settle the three Giovesse hut sills and six gaol wells with the Giovesse work. Render the remaining camera stations when the machine is free.",
       "accept": "All 343 interior camera stations reviewed with current evidence, appropriate fixed fittings and game-light instructions.",
       "requires": [
         "L2-08",
@@ -6790,7 +6832,8 @@
       ],
       "tested": true,
       "evidence": [
-        "545 paired openings of 570. 61 rooms and 17 galleries checked for stale ordinals."
+        "545 paired openings of 570. 61 rooms and 17 galleries checked for stale ordinals.",
+        "545 of 570 openings paired, 19 decided, 6 gaol wells open. 75 of 78 doors clear from both sides. 20 homes carry their tested fits."
       ],
       "links": [
         {
@@ -6800,11 +6843,54 @@
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "Ruction Ring descent",
+          "href": "L315cbf109bd0be1.jpg"
+        },
+        {
+          "label": "Arrival and return sample",
+          "href": "L315116078633528.jpg"
+        },
+        {
+          "label": "Civic arrivals",
+          "href": "L315030f0a2a95fe.jpg"
         }
       ],
       "gates": [
         "interiors"
-      ]
+      ],
+      "milestone": {
+        "reviewer": "Claude site review interiors",
+        "score": 88,
+        "result": "stage readiness",
+        "majorOpen": false,
+        "measurement": "61 shells rebuilt and installed. roomcheck --strict 61 of 61 clear. Clearance 61 rooms, 317 volumes clear. Occupancy with the reviewed states: 54 shells clear as built and 7 clear in their reviewed state (gates open, vault door open, seat stands, duel origin, cabin scale); before, 27 needed review, 20 of them homes now carrying their tested fits. New door audit of 78 doors (57 leaves, 4 hatches, 17 gallery casements), swept from 2.25 m outside to the leaf and from the arrival back to it: 75 clear; arrival 0.75 to 1.13 m inside each leaf, facing in, within 0.12 m of the sill. Three Giovesse hut doors fail the street side only: the ground drops 0.52 m within 1.4 m of the sill. Daylight: 570 openings, 545 paired (2 former ambiguous cabin records were one pane behind a face sheet), 19 of the other 25 decided with a measured basis (4 Ruction shafts, 12 diffuse screens, 3 disabled), 6 gaol wells undecided. Ruction Ring: 29 risers of 0.18 m down 5.22 m, west and east ring routes both clear.",
+        "comparison": "About 75 real room views read frame by frame on this build: full camera sets for smithy, bath inn, Company house and the Ruction Ring, and arrival and return pairs for a sample of each room type (row houses, reed lodge, Giovesse hut, store, temple, council hall, courthouse, jail). Every sampled arrival faces into the room and every return view shows the door. The Ruction descent shows the pit over the landing rail before the ring, the fixer sits behind a barred screen with no sign. Quest records were read and each promise listed as met or open. By instruction the remaining shells rest on the measured audits, not on renders.",
+        "remaining": "About 270 of 343 registered camera stations have no fresh render. Three Giovesse hut sills and six gaol wells belong to the Giovesse lane. Outshut 1 east and Outshut 2 west screens face each other 0.08 m apart and Outshut 1 west meets the scarp at 0.04 m. The four Ruction quarry lights have no grating in West arena yard. Game lights, load-door pairs, final navmesh, leaf and gate swings and follower recovery are unchecked.",
+        "scope": "69281e52946af7d06a88bb739c259672c66c825319112133924217fecb5187fb",
+        "inputs": {
+          "src/door_pairs.py": "8e7e92db54bdba8a57c92fdd90de624da232b75cc33324d651c7dede28b6d358",
+          "src/daylight.py": "823d43b23fab716ce4e2d0bf849ceda13803c57d1dab526fd069fb0c4408a3f9",
+          "plans/daylight-decisions.json": "cdc7b9256a7a04e9fd7ac892eb4f2c23b950851148172f360b706cde6d685a0e",
+          "plans/occupancy-states.json": "79ba80507e29914e3ab1c9f7a38510c5f0d253d5a6befcd7d1a7c7b716dc6891",
+          "plans/homestead.json": "14dadcb75138ba9b4917cd3cd55af72e6b92ef2892ea951f17d4a542434b94e6",
+          "plans/interiors.json": "a285fddce2ded63a56f1bb5d601e8913df13baeca0d6edc794e1b5aef3e30a8b",
+          "src/roomset.py": "c505b8493024131609875813f37102a723b380ded4a193c63ed095a6464221f3"
+        },
+        "evidence": {
+          "Review/Physical/L3-15/46fe921231f2db580999d605c929c96520fbbd2b272835e6f6e81328348e81dc-door-pairs.json": "46fe921231f2db580999d605c929c96520fbbd2b272835e6f6e81328348e81dc",
+          "Review/Physical/L3-15/194b7be041e430f852ff2c1b76763a6c2162201c8cb821785cfc064c603c0718-daylight-review.json": "194b7be041e430f852ff2c1b76763a6c2162201c8cb821785cfc064c603c0718",
+          "Review/Physical/L3-15/aacd843a6bca2dac2c4552b08a2725e9ec696d8f99a811266ec96d249848b9c7-occupancy.json": "aacd843a6bca2dac2c4552b08a2725e9ec696d8f99a811266ec96d249848b9c7",
+          "Review/Physical/L3-15/698f6234ff49e60b1586f4bc47c488676f9668d5862163258e6d0f4590d63e48-roomcheck-installed.json": "698f6234ff49e60b1586f4bc47c488676f9668d5862163258e6d0f4590d63e48",
+          "Review/Physical/L3-15/5145c525b96d1d8c3e6543ed8b27fc2b51d62a6ce41f72ce8d86962e6997718a-clearance.json": "5145c525b96d1d8c3e6543ed8b27fc2b51d62a6ce41f72ce8d86962e6997718a",
+          "Review/Physical/L3-15/471c57fb8e3a5a81de7aad131b4bc8ff4e734255c2207a39e359d8f4bcf521be-ruction-promises.md": "471c57fb8e3a5a81de7aad131b4bc8ff4e734255c2207a39e359d8f4bcf521be",
+          "Review/Physical/L3-15/cbf109bd0be1b797e485b4356739548ff36b7d978e96444c92dfceabd4bc228e-RuctionViews.jpg": "cbf109bd0be1b797e485b4356739548ff36b7d978e96444c92dfceabd4bc228e",
+          "Review/Physical/L3-15/11607863352815583518c072eac2b0ec6b73b193cf8268f7cfad8a11ddca5192-RoomPairs.jpg": "11607863352815583518c072eac2b0ec6b73b193cf8268f7cfad8a11ddca5192",
+          "Review/Physical/L3-15/030f0a2a95fe0e9b7cfeb64a183b5f3aa044bb77cb4e858da05184aa1424bc12-CivicArrivals.jpg": "030f0a2a95fe0e9b7cfeb64a183b5f3aa044bb77cb4e858da05184aa1424bc12"
+        }
+      },
+      "reviewReceipt": "90ea5e47e82639498a1503809e050dd311e0b5597f45ffd95a8d53a5e6df26f6"
     },
     {
       "id": "L3-16",

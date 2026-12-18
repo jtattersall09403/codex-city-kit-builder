@@ -20,7 +20,6 @@ class Pairs(unittest.TestCase):
         out=door_pairs.outside('Leaf',[10,20,2,math.pi/2])['approach']
         self.assertEqual([[12.25,20,2],[10.62,20,2]],[[round(v,6) for v in p] for p in out])
         self.assertEqual(1,len({tuple(p) for p in door_pairs.outside('Casement',[0,0,0,0])['approach']}))
-        self.assertEqual([-.2,.2],[door_pairs.outside('Leaf',[0,0,0,0])[k][0][0] for k in ('left','right')])
         self.assertEqual(4,len(door_pairs.outside('Hatch',[0,0,0,0])))
     def test_blocked_street(self):
         # A post in the approach fails. The same street without it passes.
@@ -28,5 +27,12 @@ class Pairs(unittest.TestCase):
         line=dict(a=door_pairs.outside('Leaf',[0,0,0,math.pi/2])['approach'])
         self.assertTrue(roomcheck.direct(np.array(street,float),line)['a']['clear'])
         self.assertFalse(roomcheck.direct(np.array(street+post,float),line)['a']['clear'])
+
+    def test_board_gap(self):
+        # A 15 mm gap between deck boards is floor. A 0.3 m hole is not.
+        def deck(gap):return np.array(slab(-1,-3,1,-1-gap/2,0)+slab(-1,-1+gap/2,1,1,0),float)
+        line=dict(a=door_pairs.outside('Leaf',[0,0,0,0])['approach'])
+        self.assertAlmostEqual(0,door_pairs.ground(deck(.015),line)['a'],3)
+        self.assertIsNone(door_pairs.ground(deck(.3),line)['a'])
 
 if __name__=='__main__':unittest.main()
