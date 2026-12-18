@@ -50,4 +50,29 @@ class Register(unittest.TestCase):
         self.assertTrue(ring[20,20] and ring[14,30] and not ring[20,10] and not ring[5,20])
         self.assertEqual(int(t.disc(x,y,(3,-4),1.5).sum()),9)
 
+    def test_patch_blends_a_terrace_and_only_dredges_water(self):
+        # a 4 m terrace and a basin 3 m deep on a flat world 1 m above water. A second basin is already deeper.
+        n=160;m=128/70;world=np.full((n,n),1.);city=world.copy()
+        land=np.zeros((n,n),bool);land[60:90,30:60]=True;city[land]=5.
+        wet=np.zeros((n,n),bool);wet[60:90,100:130]=True;city[wet]=-3.
+        deep=np.zeros((n,n),bool);deep[120:140,60:80]=True;city[deep]=-2.;world[deep]=-6.
+        r,f=t.patch(city,world,land,wet|deep)
+        self.assertEqual((r['land']['mean'],r['land']['max'],r['land']['cut']),(4.,4.,0.))
+        self.assertAlmostEqual(r['water']['cut'],900*m*m*4,delta=2)
+        self.assertEqual(r['water']['fill'],0.)
+        self.assertAlmostEqual(r['water']['waterAdded'],900*m*m,delta=1)
+        # 6 m of skirt a metre of difference: 24 m wide to the sample, a mean gradient of 1 in 6, no step
+        self.assertAlmostEqual(r['skirt']['widthMax'],24.,delta=m)
+        self.assertLess(r['skirt']['slopeP95'],.25)
+        self.assertLess(r['skirt']['maxSlope'],.4)
+        row=f['after'][75,:32];self.assertEqual(row[0],1.)
+        self.assertTrue(np.all(np.diff(row)>=0) and np.diff(row).max()<.55)
+        # two works closer than their skirts ramp into each other instead of leaving a notch
+        both=land.copy();both[60:90,70:80]=True;near=city.copy();near[60:90,70:80]=-2.
+        r2,f2=t.patch(near,world,both,wet|deep);gap=f2['after'][75,60:70]
+        self.assertTrue(np.all(np.diff(gap)<0) and np.abs(np.diff(f2['after'][75,58:72])).max()<1.6)
+        self.assertFalse(f['skirt'][130,70] or f['skirt'][130,50])   # nothing to blend beside the deep basin
+        self.assertGreater(r['skirt']['waterAdded'],0)
+        with self.assertRaises(ValueError):t.patch(city,world,np.zeros((n,n),bool),np.zeros((n,n),bool))
+
 if __name__=='__main__':unittest.main()

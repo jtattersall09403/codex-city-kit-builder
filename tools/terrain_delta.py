@@ -57,6 +57,61 @@ def inside(x,y,ring):
     im=Image.new('L',(x.shape[1],x.shape[0]));ImageDraw.Draw(im).polygon([((u-x0)*s,(y1-v)*s) for u,v in r],fill=1)
     return np.asarray(im).astype(bool)
 
+def cover(x,y,boxes,pad=0.):
+    """Samples inside any axis-aligned box [(lo_x,lo_y,hi_x,hi_y)] grown by a pad."""
+    out=np.zeros(x.shape,bool)
+    for ax,ay,bx,by in boxes:out|=(x>=ax-pad)&(x<=bx+pad)&(y>=ay-pad)&(y<=by+pad)
+    return out
+
+RULE=dict(perMetre=6.,floor=8.,cap=60.)
+def patch(city,world,land,water,rule=RULE,level=0.,tolerance=.5):
+    """The ground built work needs and the skirt that eases it into the world. Metres, same samples.
+    land: the city height is required either way. water: the bed may be deeper than the city's but not
+    shallower, so only cut counts. The skirt reaches perMetre times the difference at the nearest edge,
+    floor to cap, from every edge sample. Inside it the change is the membrane between the required
+    difference at the footprint and none at the outer line, so two works closer than their skirts ramp
+    into each other, then both creases are rounded. The mean gradient across a skirt is 1 / perMetre
+    until the cap."""
+    from scipy.ndimage import distance_transform_edt,gaussian_filter,binary_dilation
+    from scipy.sparse import coo_matrix,identity
+    from scipy.sparse.linalg import spsolve
+    land=np.asarray(land,bool);water=np.asarray(water,bool)&~land;foot=land|water
+    if not foot.any():raise ValueError('Empty footprint')
+    m=STEP/UNITS;a=m*m
+    d=np.where(land,city-world,np.where(water,np.minimum(city-world,0.),0.))
+    rim=foot&binary_dilation(~foot);reach=np.clip(rule['perMetre']*np.abs(gaussian_filter(np.where(foot,d,0.),1.)/np.maximum(gaussian_filter(foot*1.,1.),1e-6)),rule['floor'],rule['cap'])
+    dist=distance_transform_edt(~foot)*m;skirt=np.zeros(foot.shape,bool);width=np.zeros(foot.shape)
+    for w in np.arange(rule['floor'],rule['cap']+1e-6,m):
+        near=distance_transform_edt(~(rim&(reach>=w)))*m<w if (rim&(reach>=w)).any() else skirt&False
+        near&=~foot;width[near]=w;skirt|=near
+    # membrane: every skirt sample is the mean of its four neighbours, footprint and outside held
+    index=-np.ones(foot.shape,int);index[skirt]=np.arange(skirt.sum());n=int(skirt.sum());applied=d.copy()
+    if n:
+        i,j=np.nonzero(skirt);rows,cols,vals=[],[],[];b=np.zeros(n);held=np.pad(d,1,mode='edge');ix=np.pad(index,1,constant_values=-1)
+        for di,dj in((1,0),(-1,0),(0,1),(0,-1)):
+            k=ix[i+1+di,j+1+dj];free=k>=0
+            rows.append(index[i,j][free]);cols.append(k[free]);vals.append(np.full(free.sum(),-.25))
+            b[index[i,j][~free]]+=.25*held[i+1+di,j+1+dj][~free]
+        h=spsolve((identity(n)+coo_matrix((np.concatenate(vals),(np.concatenate(rows),np.concatenate(cols))),shape=(n,n))).tocsc(),b)
+        applied[skirt]=h
+        for _ in range(2):
+            soft=gaussian_filter(applied,1.5,mode='nearest');applied=np.where(skirt,soft,applied)
+    skirt&=np.abs(applied)>.02;applied=np.where(foot|skirt,applied,0.);after=world+applied
+    gy,gx=np.gradient(applied,m);slope=np.hypot(gx,gy)
+    def part(mask):
+        if not mask.any():return dict(area=0.)
+        q=applied[mask];w,z=world[mask],after[mask]
+        return dict(area=round(float(mask.sum()*a),0),change=round(float((np.abs(q)>tolerance).sum()*a),0),mean=round(float(np.abs(q).mean()),2),
+            p95=round(float(np.percentile(np.abs(q),95)),2),max=round(float(np.abs(q).max()),2),fill=round(float(q[q>0].sum()*a),0),cut=round(float(-q[q<0].sum()*a),0),
+            waterAdded=round(float(((w>level)&(z<=level)).sum()*a),0),waterRemoved=round(float(((w<=level)&(z>level)).sum()*a),0))
+    report=dict(rule=dict(rule,meanSlope=round(1/rule['perMetre'],3)),land=part(land),water=part(water),skirt=part(skirt))
+    if skirt.any():
+        clear=skirt&(dist>2*m);q=np.percentile(slope[skirt],[50,95])
+        report['skirt'].update(widthMean=round(float(width[skirt].mean()),1),widthMax=round(float(width[skirt].max()),1),
+            slopeMedian=round(float(q[0]),3),slopeP95=round(float(q[1]),3),maxSlope=round(float(slope[skirt].max()),3),
+            maxSlopeClear=round(float(slope[clear].max()),3) if clear.any() else 0.,overThird=round(float((slope[skirt]>1/3).mean()),4))
+    return report,dict(land=land,water=water,skirt=skirt,applied=applied,after=after)
+
 def colour(d,limit=10.):
     """Blue where the world must be cut, red where it must be filled, pale within half a metre."""
     t=np.clip(d/limit,-1,1)[...,None];pale=np.array([244,241,234.]);red=np.array([170,40,30.]);blue=np.array([30,70,150.])
@@ -123,6 +178,23 @@ def main():
     wet=np.zeros(d.shape+(3,),np.uint8)+np.array([236,232,222],np.uint8)
     wet[(city<=0)&(real<=0)]=(120,160,180);wet[(city>0)&(real<=0)]=(190,60,40);wet[(city<=0)&(real>0)]=(40,80,160)
     sheet([('Water: grey-blue both wet, red city dry on world water, blue city water on world land',wet)],out/'terrain-water.jpg',3,lines,labels)
+    # what the built work needs: ground under it, water under the floating and stilted work, and the ways out
+    box=lambda where,pad:cover(x,y,db.execute(f"select lo_x,lo_y,hi_x,hi_y from placement p join host h on h.id=p.host where {where}").fetchall(),pad)
+    ways=np.zeros(x.shape,bool)
+    for k in ('road/route-east','road/route-south','road/route-castle-road','road/route-giovesse','road/route-common-entry'):ways|=corridor(x,y,routes[k],5.)
+    mound=disc(x,y,castle,100.)&(city>6.)
+    bank=disc(x,y,watch,45.)&(city>2.)
+    built=corridor(x,y,ring+ring[:1],3.)|wall|box("h.label like 'Giovesse%'",6.)|mound|box("h.label='Watch'",6.)|bank|box("h.label in('Gardens','Causeway','East Bridge','Bridge seats')",3.)|ways
+    afloat=box("h.kind in('vessel','boardwalk') or h.label like 'Reed lodge%' or h.label in('Port','Saxhleel','Quay','Water','Port customs')",4.)|((x<-79)&(x>-118)&(y>-45)&(y<33))
+    land=built&(city>0);water=(afloat|built)&(city<=0)
+    need,f=patch(city,real,land,water)
+    report['required']=need
+    tint=shade(f['after']).astype(float);tint[f['skirt']]=tint[f['skirt']]*.55+np.array([250,210,60.])*.45
+    edge=(f['land']|f['water'])
+    mark=shade(real).astype(float);mark[f['land']]=mark[f['land']]*.4+np.array([200,120,60.])*.6;mark[f['water']]=mark[f['water']]*.4+np.array([60,140,220.])*.6;mark[f['skirt']]=mark[f['skirt']]*.5+np.array([250,210,60.])*.5
+    sheet([('Required: brown ground, blue water, yellow blend skirt, over the world',mark.astype(np.uint8)),('World after the patch and blend',shade(f['after'])),
+           ('Change applied: red fill, blue cut, full colour at 10 m',colour(f['applied']))],out/'terrain-required.jpg',2,lines,labels)
+    for k in ('land','water','skirt'):print('Required',k+':',', '.join(f'{u} {v:g}' for u,v in need[k].items()))
     (out/'terrain-delta.json').write_text(json.dumps(report,indent=1))
     for k,v in report['regions'].items():print(f"{k}: {v['area']:.0f} m2, change {v['share']:.0%}, |dz| mean {v['mean']} median {v['median']} p95 {v['p95']} max {v['max']} m, fill {v['fill']:.0f} cut {v['cut']:.0f} m3")
 

@@ -58,10 +58,30 @@ The whole-square row overstates the work. Outside the built places the city's gr
 
 `ProjectDraft/LAND.npz` from the [transfer](argonia.md) already holds the city's heights on the world's samples with a blend weight. It is the natural body of the patch. Expect to keep its shore line and to ease it into the world over more than its 26 metre margin on the north-east side.
 
+## Required patch and blend
+
+The owner's question is narrower than the square: only the ground the built work stands on, eased into the world. The tool reports it as `required` and draws `terrain-required.jpg`. These figures are still from the locally regenerated trial terrain and not the pinned heightmap. Rerun them on the real one.
+
+The footprint is the curtain and everything inside it, the Giovesse boxes with the mound above 6 metres and its hamlet, the watch and its bank, the gardens, causeway and bridge seats, and the five outbound ways with 5 metres either side. Where the city is dry the world must take the city's height. Where the city is wet (quay, moorings, lodges, boardwalks and the wall foot) the world only has to be at least as deep, so those samples count cut and never fill.
+
+| Part | Area m² | Changed over 0.5 m | Mean m | 95 % m | Max m | Fill m³ | Cut m³ | Water added m² | Water removed m² |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Ground required | 35,373 | 28,936 | 4.01 | 11.23 | 13.81 | 75,724 | 66,261 | 0 | 6,433 |
+| Water required | 9,162 | 4,838 | 1.60 | 4.67 | 16.56 | 0 | 14,655 | 1,742 | 0 |
+| Blend skirt | 63,964 | 50,764 | 2.94 | 9.21 | 14.42 | 33,797 | 154,493 | 4,183 | 3,294 |
+
+Together that is 108,500 m², three tenths of the square. Of the 9,162 m² that must be water, 7,420 m² already is and 1,742 m² of world land has to be dredged.
+
+**Skirt rule.** From every footprint edge the skirt reaches 6 metres for each metre of difference there, never less than 8 and never more than 60. Inside it the change is the membrane between the required difference at the footprint and none at the outer line, with both creases rounded, so there is no step at either end and two works closer than their skirts ramp into each other. The rule gives a mean added gradient of 1 in 6 (9.5°) until the cap. A 16 metre difference at the cap is 1 in 3.75.
+
+Measured on the trial, the skirt averages 43 metres wide. Its added gradient has a median of 0.14 (8°) and a 95th percentile of 0.32 (17°). 4.4 % of it is steeper than 1 in 3. The steepest samples, up to 3.0 beside the footprint and 1.1 beyond two samples from it, are not the rule's doing. They lie east of the curtain where the trial world cuts a river 14 metres straight down through the Giovesse pad, so the required change itself jumps by 14 metres between neighbouring samples.
+
+Three quarters of the skirt's cut is the world's Giovesse rise, which sits 44 metres from the city's castle and inside the skirts of the castle, Castle Road and the north-east wall. Move the downstream pin onto the city's castle and most of that cut and of the ground cut goes away.
+
 ## Check the tool
 
 ~~~sh
 python -m unittest tests.test_terrain_delta tests.test_macro
 ~~~
 
-The tests place a known plane, a moved anchor, mixed cut, fill and water, and skewed regions. Rerun the comparison whenever the survey landform, the anchor or the downstream base changes.
+The tests place a known plane, a moved anchor, mixed cut, fill and water, skewed regions, and a terrace and two basins with their skirt. Rerun the comparison whenever the survey landform, the anchor or the downstream base changes.
