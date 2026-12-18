@@ -1,0 +1,145 @@
+{
+ "house": {
+  "name": "Tenement 22",
+  "centre": [
+   -25.500000000000004,
+   37.89,
+   2.959
+  ],
+  "bays": [
+   3,
+   1
+  ],
+  "levels": 1,
+  "doors": [
+   [
+    -25.500000000000004,
+    39.49,
+    2.959,
+    3.141592653589793
+   ]
+  ]
+ },
+ "interior": {
+  "shell": "Home22",
+  "slot": "Tenement 22/entry.1",
+  "door": "Leaf",
+  "exteriorPose": [
+   -25.500000000000004,
+   39.387,
+   2.959,
+   3.141592653589793
+  ],
+  "views": [
+   "Hearth",
+   "Work",
+   "Entry",
+   "Craft"
+  ],
+  "reserves": [
+   "bedroll",
+   "wake",
+   "stitching marker"
+  ]
+ },
+ "drainCourtRoof": {
+  "key": "LeanToe87b276c546a",
+  "bays": [
+   0,
+   1
+  ],
+  "frontM": 2.464,
+  "depthsM": [
+   4.105,
+   4.687
+  ],
+  "low": true,
+  "coverageM2": 10.83
+ },
+ "passageClearance": [
+  {
+   "house": "Dyer",
+   "use": "cloth drying passage",
+   "frontM": 5.66,
+   "depthsM": [
+    2.1,
+    2.57
+   ],
+   "bestLine": {
+    "offset": 1.0,
+    "minHead": 4.128,
+    "floorMin": 2.509,
+    "floorMax": 2.551
+   },
+   "clearWidthM": 1.79
+  },
+  {
+   "house": "Tenement 36",
+   "use": "Linen arch west walk",
+   "frontM": 5.66,
+   "depthsM": [
+    2.64,
+    2.96
+   ],
+   "bestLine": {
+    "offset": 1.75,
+    "minHead": 4.475,
+    "floorMin": 2.432,
+    "floorMax": 2.498
+   },
+   "clearWidthM": 2.2
+  },
+  {
+   "house": "Tenement 31",
+   "use": "Scriptorium walk",
+   "frontM": 5.66,
+   "depthsM": [
+    3.0,
+    3.32
+   ],
+   "bestLine": {
+    "offset": 2.05,
+    "minHead": 4.78,
+    "floorMin": 2.483,
+    "floorMax": 2.516
+   },
+   "clearWidthM": 2.61
+  },
+  {
+   "house": "Tenement 22",
+   "use": "Scriptorium drain court",
+   "frontM": 2.46,
+   "depthsM": [
+    4.11,
+    4.69
+   ],
+   "bestLine": {
+    "offset": 3.25,
+    "minHead": 4.253,
+    "floorMin": 2.488,
+    "floorMax": 2.505
+   },
+   "clearWidthM": 3.83
+  }
+ ],
+ "bandZoneM2": {
+  "paving": 43.38,
+  "built": 20.12,
+  "serviceRoof": 19.0
+ },
+ "navigation": {
+  "Ground Scriptorium passage": {
+   "render": {
+    "passable": true,
+    "error": 0.135,
+    "distance": 228.6
+   },
+   "collision": {
+    "passable": true,
+    "error": 0.086,
+    "distance": 232.1
+   }
+  }
+ },
+ "upperChamber": "not present in tracked source; the house is built as one room on one level"
+}

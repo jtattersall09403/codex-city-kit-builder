@@ -1,0 +1,51 @@
+{
+ "west": {
+  "samples": 1541,
+  "minGuardM": 0.927,
+  "longestOpeningMM": 0,
+  "owners": {
+   "UrnPier": 202,
+   "Rail": 1049,
+   "ProcessionReturna7e87e0599": 251,
+   "ProcessionLamp": 39
+  }
+ },
+ "east": {
+  "samples": 1574,
+  "minGuardM": 1.035,
+  "longestOpeningMM": 0,
+  "owners": {
+   "UrnPier": 202,
+   "Rail": 1248,
+   "ProcessionReturnd01f041bfe": 85,
+   "ProcessionLamp": 39
+  }
+ },
+ "westMargin": {
+  "samples": 1401,
+  "lowMM": -34,
+  "highMM": 1926,
+  "owners": {
+   "Rail": 6,
+   "Terrace": 48,
+   "ProcessionReturna7e87e0599": 1259,
+   "UrnPier": 80,
+   "LaneW1S1": 4,
+   "ProcessionLamp": 4
+  }
+ },
+ "westFoot": {
+  "samples": 1062,
+  "highestAboveYardMM": 10,
+  "over150mmM2": 0.0
+ },
+ "eastFoot": {
+  "samples": 1038,
+  "highestAboveYardMM": 8914,
+  "over150mmM2": 0.015
+ },
+ "eastOversail": {
+  "samples": 1632,
+  "floatingM2": 0.015
+ }
+}

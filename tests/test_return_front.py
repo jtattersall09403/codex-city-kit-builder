@@ -45,6 +45,35 @@ class Frontage(unittest.TestCase):
         np.testing.assert_allclose(next(r[1:4] for r in revised if r[0]=='Ivy'),
                                    [5.75,-.245,6.654])
 
+    def test_sealed_bend(self):
+        import shapely as sh
+        for a,levels,seal in ((.83,2,(False,True)),(-1.9,3,(True,True))):
+            ends=np.array([(0,0),(-1.1,5.9),(9.2,1.4),(9.6,6.4)])@frame(a)[:2,:2].T
+            built={}
+            for mode in ((False,False),seal):
+                lib={}
+                wing(lambda *row:None,ends,levels,False,'ochre',registry=lib,seal=mode)
+                (key,make),=[(k,v) for k,v in lib.items() if k.startswith('Saddle')]
+                f=Fabric(key,0);make(f);built[mode]=key,f
+            self.assertNotEqual(built[(False,False)][0],built[seal][0])
+            walls=built[seal][1].hulls[len(built[(False,False)][1].hulls):]
+            self.assertEqual(len(walls),sum(seal))
+            inside=sh.Polygon(ends[[0,2,3,1]]).buffer(.002)
+            # A skew cut may bury an inner corner in the front or rear wall, never beyond it.
+            fabric=inside.buffer(.38)
+            for (x,y,z,w,d,h,*R),(u,v) in zip(walls,[e for e,on in zip((ends[:2],ends[2:]),seal) if on]):
+                R=np.array(R).reshape(3,3)
+                self.assertAlmostEqual(w,np.linalg.norm(v-u));self.assertAlmostEqual(h,3.4*levels+.36)
+                corners=[np.array([x,y])+R[:2,:2]@[sx*w/2,sy*d/2] for sx in (-1,1) for sy in (-1,1)]
+                self.assertTrue(all(fabric.covers(sh.Point(c)) for c in corners))
+                self.assertTrue(inside.covers(sh.Point(x,y)))
+                self.assertAlmostEqual(z-h/2,-.36)
+            # Visible masonry never leaves the plot except for the plinth projection into the passage.
+            new=[q for m in ('brick','splash') for q,_,_ in built[seal][1].faces[m][len(built[(False,False)][1].faces[m]):]]
+            self.assertTrue(new)
+            self.assertTrue(all(inside.buffer(.045).covers(sh.Point(*c[:2])) for q in new for c in q))
+        with self.assertRaises(ValueError):assemble(passage=True,seal=(True,False))
+
     def test_actual_connections(self):
         lib={}
         streets.library(lib)

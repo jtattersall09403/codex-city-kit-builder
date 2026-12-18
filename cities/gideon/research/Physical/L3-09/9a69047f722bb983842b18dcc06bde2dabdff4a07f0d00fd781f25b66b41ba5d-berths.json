@@ -1,0 +1,325 @@
+{
+  "Soulrest coaster": {
+    "minDepth": 2.944,
+    "underKeel": 1.994,
+    "samples": 13603,
+    "access": "Walk",
+    "separation": 1.935,
+    "intersect": 0.0,
+    "pierPoint": [
+      -95.65366666666665,
+      -2.1772000000000005,
+      1.02
+    ],
+    "hullPoint": [
+      -95.65366666666665,
+      -4.112
+    ],
+    "moorings": 2,
+    "otherHulls": []
+  },
+  "Salt lighter": {
+    "minDepth": 3.317,
+    "underKeel": 1.787,
+    "samples": 7708,
+    "access": "Walk",
+    "separation": 0.446,
+    "intersect": 0.0,
+    "pierPoint": [
+      -94.208,
+      -18.6672,
+      1.02
+    ],
+    "hullPoint": [
+      -94.208,
+      -19.113
+    ],
+    "moorings": 2,
+    "otherHulls": []
+  },
+  "Tide-Born visitor": {
+    "minDepth": 3.653,
+    "underKeel": 3.316,
+    "samples": 7930,
+    "access": "Walk",
+    "separation": 0.352,
+    "intersect": 0.0,
+    "pierPoint": [
+      -94.285,
+      14.332799999999999,
+      1.02
+    ],
+    "hullPoint": [
+      -94.285,
+      13.981
+    ],
+    "moorings": 2,
+    "otherHulls": []
+  },
+  "Reed mooring 1": {
+    "minDepth": 4.138,
+    "underKeel": 3.801,
+    "samples": 1360,
+    "access": "Slip",
+    "separation": 0.075,
+    "intersect": 0.0,
+    "pierPoint": [
+      -97.40660936086582,
+      40.55348680691535,
+      0.46199999999999974
+    ],
+    "hullPoint": [
+      -97.3779013653676,
+      40.62277498046953
+    ],
+    "moorings": 2,
+    "otherHulls": []
+  },
+  "Reed mooring 2": {
+    "minDepth": 2.738,
+    "underKeel": 2.598,
+    "samples": 1020,
+    "access": "Slip",
+    "separation": 0.076,
+    "intersect": 0.0,
+    "pierPoint": [
+      -114.90007059170291,
+      25.386099024527404,
+      0.46199999999999974
+    ],
+    "hullPoint": [
+      -114.88522423719289,
+      25.311563222675126
+    ],
+    "moorings": 2,
+    "otherHulls": []
+  },
+  "Reed mooring 3": {
+    "minDepth": 3.025,
+    "underKeel": 2.885,
+    "samples": 1020,
+    "access": "Slip",
+    "separation": 0.076,
+    "intersect": 0.0,
+    "pierPoint": [
+      -134.25358554681722,
+      58.607083875795794,
+      0.46199999999999974
+    ],
+    "hullPoint": [
+      -134.19039180335065,
+      58.64930414091436
+    ],
+    "moorings": 2,
+    "otherHulls": []
+  },
+  "Reed mooring 4": {
+    "minDepth": 4.169,
+    "underKeel": 3.832,
+    "samples": 1360,
+    "access": "Slip",
+    "separation": 0.075,
+    "intersect": 0.0,
+    "pierPoint": [
+      -128.44724518565525,
+      14.594521661051912,
+      0.46199999999999974
+    ],
+    "hullPoint": [
+      -128.37796286058764,
+      14.623243768098956
+    ],
+    "moorings": 2,
+    "otherHulls": []
+  },
+  "Reed mooring 5": {
+    "minDepth": 2.55,
+    "underKeel": 2.213,
+    "samples": 1360,
+    "access": "Slip",
+    "separation": 0.075,
+    "intersect": 0.0,
+    "pierPoint": [
+      -82.53273329727706,
+      31.388572430898392,
+      0.46199999999999974
+    ],
+    "hullPoint": [
+      -82.46345097220943,
+      31.41729453794545
+    ],
+    "moorings": 2,
+    "otherHulls": []
+  },
+  "Bank courier": {
+    "minDepth": 2.6,
+    "underKeel": 2.263,
+    "samples": 2781,
+    "access": "LowStage",
+    "separation": 0.141,
+    "intersect": 0.0,
+    "pierPoint": [
+      -99.161,
+      19.8362,
+      0.46799999999999997
+    ],
+    "hullPoint": [
+      -99.161,
+      19.9772
+    ],
+    "moorings": 2,
+    "otherHulls": []
+  },
+  "Net ferry": {
+    "minDepth": 3.402,
+    "underKeel": 3.065,
+    "samples": 1360,
+    "access": "LowStage",
+    "separation": 0.141,
+    "intersect": 0.0,
+    "pierPoint": [
+      -111.15599999999999,
+      17.326,
+      0.46799999999999997
+    ],
+    "hullPoint": [
+      -111.297,
+      17.326
+    ],
+    "moorings": 2,
+    "otherHulls": []
+  },
+  "Reed carrier": {
+    "minDepth": 3.983,
+    "underKeel": 3.843,
+    "samples": 1020,
+    "access": "LowStage",
+    "separation": 0.141,
+    "intersect": 0.0,
+    "pierPoint": [
+      -94.32766667000001,
+      3.3262,
+      0.46799999999999997
+    ],
+    "hullPoint": [
+      -94.32766667000001,
+      3.4672
+    ],
+    "moorings": 2,
+    "otherHulls": []
+  },
+  "Dispatch boat": {
+    "minDepth": 4.728,
+    "underKeel": 4.391,
+    "samples": 1360,
+    "access": "LowStage",
+    "separation": 0.141,
+    "intersect": 0.0,
+    "pierPoint": [
+      -101.661,
+      3.3262,
+      0.46799999999999997
+    ],
+    "hullPoint": [
+      -101.661,
+      3.467199999999999
+    ],
+    "moorings": 2,
+    "otherHulls": []
+  },
+  "Shuttle": {
+    "minDepth": 3.539,
+    "underKeel": 3.202,
+    "samples": 2184,
+    "access": "LowStage",
+    "separation": 0.141,
+    "intersect": 0.0,
+    "pierPoint": [
+      -99.32766667000001,
+      -13.1638,
+      0.46799999999999997
+    ],
+    "hullPoint": [
+      -99.32766667000001,
+      -13.0228
+    ],
+    "moorings": 2,
+    "otherHulls": []
+  },
+  "Marsh ferry": {
+    "minDepth": 4.223,
+    "underKeel": 3.886,
+    "samples": 2781,
+    "access": "LowStage",
+    "separation": 0.141,
+    "intersect": 0.0,
+    "pierPoint": [
+      -99.661,
+      -29.1638,
+      0.46799999999999997
+    ],
+    "hullPoint": [
+      -99.661,
+      -29.0228
+    ],
+    "moorings": 2,
+    "otherHulls": []
+  },
+  "Pilot canoe": {
+    "minDepth": 3.997,
+    "underKeel": 3.66,
+    "samples": 1360,
+    "access": "LowStage",
+    "separation": 0.141,
+    "intersect": 0.0,
+    "pierPoint": [
+      -97.81299999999999,
+      -36.8362,
+      0.46799999999999997
+    ],
+    "hullPoint": [
+      -97.81299999999999,
+      -36.977199999999996
+    ],
+    "moorings": 2,
+    "otherHulls": []
+  },
+  "Salt boat": {
+    "minDepth": 3.58,
+    "underKeel": 3.243,
+    "samples": 2184,
+    "access": "LowStage",
+    "separation": 0.141,
+    "intersect": 0.0,
+    "pierPoint": [
+      -112.15599999999999,
+      -31.674,
+      0.46799999999999997
+    ],
+    "hullPoint": [
+      -112.297,
+      -31.674
+    ],
+    "moorings": 2,
+    "otherHulls": []
+  },
+  "River float": {
+    "minDepth": 3.249,
+    "underKeel": 3.109,
+    "samples": 1020,
+    "access": "LowStage",
+    "separation": 0.141,
+    "intersect": 0.0,
+    "pierPoint": [
+      -110.103,
+      -40.068999999999996,
+      0.46799999999999997
+    ],
+    "hullPoint": [
+      -110.103,
+      -40.21
+    ],
+    "moorings": 2,
+    "otherHulls": []
+  }
+}

@@ -57,6 +57,10 @@ Load only enclosed spaces. Place the hatch frame at the fixed deck sill on the v
 ~~~sh
 python src/berths.py
 python src/waterline.py --out Review/waterline.json
+python src/moorings.py --strict
+python src/vesselfit.py
 ~~~
+
+The mooring audit reads the packed city. It requires two round lines per vessel, both ends within 1 mm of a catalogued bitt, no line through another surface, 100 mm above water at the lowest point and no more than 120 mm of open water at a small-craft shoe. The vessel fit compares each cabin and hold lining with the outer skin of its own hull on a 250 × 100 mm station grid. Correct the tie height, pile anchor, shoe reach or hold section at the constructor and repeat both.
 
 Read docs/waterline.md. Run near and far against the actual fleet and game datum. Measure exposed and hidden water area, intrusion, seams and rim clearance. Require at least 100 mm inside open wells for the current calm-water fixture. Add allowance for the target waves. Evaluate the two hulls separately. A raft’s wet logs need a dry walking deck. Check the water plane through apertures from above and below in the target game. Test every berth from street to cabin and back.

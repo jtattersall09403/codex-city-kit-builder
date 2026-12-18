@@ -49,6 +49,31 @@ def blockers(atlas, room):
     return geometry(atlas, refs, 'collision')
 
 
+def barrier(atlas, room, lane):
+    """One full-height stop across the nave or the side walk, midway along the covered run."""
+    way = np.asarray(room['routes']['stealth'])
+    x = (way[2][0]+way[3][0])/2
+    y, z = way[2][1:]
+    span = dict(nave=(0, 2*abs(y)-2.6), walk=(y, 3.4))[lane]
+    refs = dict(layout=[['stop',0,0,0,0,'watch',1,1,1]],
+                pieces={'stop':dict(hulls=[[x, span[0], z+1.2, .4, span[1], 2.6, *frame(0).flatten()]])})
+    return geometry(atlas, refs, 'collision')
+
+
+def reveal(model, room):
+    """The reserved chest seen standing at the foot of the stair, before either lane is chosen."""
+    chest = next(s for s in room['reserves'] if s['role']=='smugglers chest')
+    x, y, z, _ = chest['position']
+    eye = np.asarray(room['checks']['stairFoot']) + [0, 0, 1.62]
+    marks = np.array([[x, y+v, z+w] for v in (-.4, 0, .4) for w in (.25, .6)])
+    delta = marks-eye
+    length = np.linalg.norm(delta, axis=1)
+    hits = model[0].run(np.tile(eye,(len(marks),1)).astype('f'),
+                        (delta/length[:,None]).astype('f'), output=1)
+    return dict(marks=len(marks), seen=int((hits['tfar'] >= length-.025).sum()),
+                distance=float(length.min()))
+
+
 def heights(model, points):
     eye = np.ones((len(points),3), dtype='f')
     eye[:,:2] = points[:,:2]
@@ -117,12 +142,23 @@ def run(root, terrain):
                        if k not in ('sentry marker','cache')}}
             full = np.concatenate([tri,blockers(atlas,room)])
             r['occupied'] = validate(full,driver,4,targets,room['routes'],'WatchCellar')
+            # Each lane must finish alone. Both stopped is the control and must fail.
+            goal = {'arrival':targets['arrival'], 'lock access':targets['lock access']}
+            stops = {k:barrier(atlas,room,k) for k in ('nave','walk')}
+            r['alone'] = {}
+            for name,parts in (('walk only',['nave']),('nave only',['walk']),('neither',['nave','walk'])):
+                way = validate(np.concatenate([full,*[stops[k] for k in parts]]),driver,4,goal,{},'WatchCellar')
+                got = way.get('routes',{}).get('lock access',{})
+                r['alone'][name] = dict(reached=bool(got.get('reached')),length=got.get('length'))
+            r['reveal'] = reveal(model,room)
             result['ok'] &= bool(not r['stealth']['visible'] and r['direct']['visible']
-                                 and r['occupied']['ok'])
+                                 and r['occupied']['ok'] and r['reveal']['seen']
+                                 and r['alone']['walk only']['reached'] and r['alone']['nave only']['reached']
+                                 and not r['alone']['neither']['reached'])
             if terrain:
                 r['cover'] = cover(atlas,city,mode,land,base)
                 result['ok'] &= all(row['belowGround'] for row in r['cover'].values())
-            print(mode,r['stealth'],r['direct'],r['occupied']['issues'])
+            print(mode,r['stealth'],r['direct'],r['occupied']['issues'],r['alone'],r['reveal'])
     return result
 
 

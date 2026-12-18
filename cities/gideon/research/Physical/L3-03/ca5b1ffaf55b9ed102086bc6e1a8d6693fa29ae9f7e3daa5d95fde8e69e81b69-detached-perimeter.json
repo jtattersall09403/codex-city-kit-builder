@@ -1,0 +1,478 @@
+{
+ "Tenement 15": {
+  "front": {
+   "ground": {
+    "minMetres": 7.974,
+    "medianMetres": 8.338,
+    "within12m": {
+     "Company": 31
+    },
+    "samples": 31,
+    "openBeyond12m": 0
+   },
+   "upper": {
+    "minMetres": 1.828,
+    "medianMetres": 8.298,
+    "within12m": {
+     "Company": 28,
+     "Tenement 15": 3
+    },
+    "samples": 31,
+    "openBeyond12m": 0
+   },
+   "underfoot": {
+    "Street surfaces": 96,
+    "own fabric": 34
+   },
+   "groundZ": [
+    2.599,
+    3.968
+   ]
+  },
+  "right": {
+   "ground": {
+    "minMetres": 3.52,
+    "medianMetres": 7.694,
+    "within12m": {
+     "Dibellaseum": 22
+    },
+    "samples": 31,
+    "openBeyond12m": 9
+   },
+   "upper": {
+    "minMetres": 3.539,
+    "medianMetres": 7.853,
+    "within12m": {
+     "Dibellaseum": 22
+    },
+    "samples": 31,
+    "openBeyond12m": 9
+   },
+   "underfoot": {
+    "District pavement": 123,
+    "own fabric": 7
+   },
+   "groundZ": [
+    2.47,
+    3.968
+   ]
+  },
+  "rear": {
+   "ground": {
+    "minMetres": 2.195,
+    "medianMetres": 4.456,
+    "within12m": {
+     "Cloister 1": 17
+    },
+    "samples": 31,
+    "openBeyond12m": 14
+   },
+   "upper": {
+    "minMetres": 4.104,
+    "medianMetres": 60.75,
+    "within12m": {
+     "Cloister 1": 10
+    },
+    "samples": 31,
+    "openBeyond12m": 21
+   },
+   "underfoot": {
+    "District pavement": 103,
+    "own fabric": 14,
+    "Chandler's shelter": 8,
+    "Street surfaces": 4,
+    "Cloister 1": 1
+   },
+   "groundZ": [
+    2.497,
+    5.257
+   ]
+  },
+  "left": {
+   "ground": {
+    "minMetres": 8.466,
+    "medianMetres": 14.774,
+    "within12m": {
+     "Bath gallery": 7,
+     "Tenement 19": 4
+    },
+    "samples": 31,
+    "openBeyond12m": 20
+   },
+   "upper": {
+    "minMetres": 8.466,
+    "medianMetres": 10.301,
+    "within12m": {
+     "Bath gallery": 25,
+     "Tenement 19": 4
+    },
+    "samples": 31,
+    "openBeyond12m": 2
+   },
+   "underfoot": {
+    "District pavement": 63,
+    "Street surfaces": 60,
+    "own fabric": 7
+   },
+   "groundZ": [
+    2.522,
+    3.969
+   ]
+  }
+ },
+ "Tenement 20": {
+  "front": {
+   "ground": {
+    "minMetres": 8.856,
+    "medianMetres": 9.329,
+    "within12m": {
+     "Tenement 30": 27
+    },
+    "samples": 47,
+    "openBeyond12m": 20
+   },
+   "upper": {
+    "minMetres": 1.828,
+    "medianMetres": 9.368,
+    "within12m": {
+     "Tenement 30": 25,
+     "Tenement 20": 3
+    },
+    "samples": 47,
+    "openBeyond12m": 19
+   },
+   "underfoot": {
+    "Street surfaces": 154,
+    "own fabric": 40,
+    "Ground South prospect": 1
+   },
+   "groundZ": [
+    2.611,
+    3.969
+   ]
+  },
+  "right": {
+   "ground": {
+    "minMetres": 3.259,
+    "medianMetres": 3.828,
+    "within12m": {
+     "South": 27,
+     "Curtain": 20
+    },
+    "samples": 47,
+    "openBeyond12m": 0
+   },
+   "upper": {
+    "minMetres": 3.464,
+    "medianMetres": 3.9,
+    "within12m": {
+     "South": 27,
+     "Curtain": 20
+    },
+    "samples": 47,
+    "openBeyond12m": 0
+   },
+   "underfoot": {
+    "District pavement": 176,
+    "own fabric": 14,
+    "Ground South prospect": 5
+   },
+   "groundZ": [
+    2.47,
+    3.969
+   ]
+  },
+  "rear": {
+   "ground": {
+    "minMetres": 2.458,
+    "medianMetres": 12.709,
+    "within12m": {
+     "Plaza": 21,
+     "Tenement 28": 1
+    },
+    "samples": 47,
+    "openBeyond12m": 25
+   },
+   "upper": {
+    "minMetres": 2.618,
+    "medianMetres": 60.75,
+    "within12m": {
+     "Plaza": 12,
+     "Tenement 28": 1
+    },
+    "samples": 47,
+    "openBeyond12m": 34
+   },
+   "underfoot": {
+    "Plaza": 178,
+    "own fabric": 14,
+    "Ground Twyllbek forecourt": 3
+   },
+   "groundZ": [
+    2.56,
+    3.969
+   ]
+  },
+  "left": {
+   "ground": {
+    "minMetres": 13.401,
+    "medianMetres": 14.905,
+    "within12m": {},
+    "samples": 47,
+    "openBeyond12m": 47
+   },
+   "upper": {
+    "minMetres": 13.401,
+    "medianMetres": 14.199,
+    "within12m": {},
+    "samples": 47,
+    "openBeyond12m": 47
+   },
+   "underfoot": {
+    "District pavement": 174,
+    "own fabric": 14,
+    "Ground South prospect": 3,
+    "Plaza": 2,
+    "Seed arcade": 2
+   },
+   "groundZ": [
+    2.438,
+    5.248
+   ]
+  }
+ },
+ "Tenement 30": {
+  "front": {
+   "ground": {
+    "minMetres": 8.854,
+    "medianMetres": 9.241,
+    "within12m": {
+     "Tenement 20": 23
+    },
+    "samples": 31,
+    "openBeyond12m": 8
+   },
+   "upper": {
+    "minMetres": 1.828,
+    "medianMetres": 9.237,
+    "within12m": {
+     "Tenement 20": 20,
+     "Tenement 30": 3
+    },
+    "samples": 31,
+    "openBeyond12m": 8
+   },
+   "underfoot": {
+    "Street surfaces": 103,
+    "own fabric": 24,
+    "Ground Gatehouse yard": 3
+   },
+   "groundZ": [
+    2.6,
+    3.967
+   ]
+  },
+  "right": {
+   "ground": {
+    "minMetres": 10.874,
+    "medianMetres": 19.282,
+    "within12m": {
+     "Tenement 41": 6
+    },
+    "samples": 31,
+    "openBeyond12m": 25
+   },
+   "upper": {
+    "minMetres": 11.091,
+    "medianMetres": 19.139,
+    "within12m": {
+     "Tenement 41": 5
+    },
+    "samples": 31,
+    "openBeyond12m": 26
+   },
+   "underfoot": {
+    "District pavement": 102,
+    "Street surfaces": 21,
+    "own fabric": 7
+   },
+   "groundZ": [
+    2.506,
+    3.969
+   ]
+  },
+  "rear": {
+   "ground": {
+    "minMetres": 2.43,
+    "medianMetres": 17.805,
+    "within12m": {
+     "Smithy": 5
+    },
+    "samples": 31,
+    "openBeyond12m": 26
+   },
+   "upper": {
+    "minMetres": 3.461,
+    "medianMetres": 19.025,
+    "within12m": {
+     "Smithy": 2
+    },
+    "samples": 31,
+    "openBeyond12m": 29
+   },
+   "underfoot": {
+    "District pavement": 94,
+    "Street surfaces": 17,
+    "own fabric": 14,
+    "Smithy": 4,
+    "Lamp arch": 1
+   },
+   "groundZ": [
+    2.458,
+    5.23
+   ]
+  },
+  "left": {
+   "ground": {
+    "minMetres": 6.133,
+    "medianMetres": 6.435,
+    "within12m": {
+     "South": 28,
+     "Curtain": 3
+    },
+    "samples": 31,
+    "openBeyond12m": 0
+   },
+   "upper": {
+    "minMetres": 6.242,
+    "medianMetres": 6.763,
+    "within12m": {
+     "South": 28,
+     "Curtain": 3
+    },
+    "samples": 31,
+    "openBeyond12m": 0
+   },
+   "underfoot": {
+    "District pavement": 123,
+    "own fabric": 7
+   },
+   "groundZ": [
+    2.449,
+    3.967
+   ]
+  }
+ },
+ "Tenement 38": {
+  "front": {
+   "ground": {
+    "minMetres": 20.262,
+    "medianMetres": 60.75,
+    "within12m": {},
+    "samples": 47,
+    "openBeyond12m": 47
+   },
+   "upper": {
+    "minMetres": 20.26,
+    "medianMetres": 60.75,
+    "within12m": {},
+    "samples": 47,
+    "openBeyond12m": 47
+   },
+   "underfoot": {
+    "Street surfaces": 162,
+    "own fabric": 33
+   },
+   "groundZ": [
+    2.598,
+    3.969
+   ]
+  },
+  "right": {
+   "ground": {
+    "minMetres": 29.357,
+    "medianMetres": 34.195,
+    "within12m": {},
+    "samples": 15,
+    "openBeyond12m": 15
+   },
+   "upper": {
+    "minMetres": 32.407,
+    "medianMetres": 34.51,
+    "within12m": {},
+    "samples": 15,
+    "openBeyond12m": 15
+   },
+   "underfoot": {
+    "District pavement": 49,
+    "Street surfaces": 12,
+    "Ground Cloister south": 4
+   },
+   "groundZ": [
+    2.489,
+    2.713
+   ]
+  },
+  "rear": {
+   "ground": {
+    "minMetres": 3.209,
+    "medianMetres": 14.828,
+    "within12m": {
+     "Dibellaseum": 15,
+     "Port": 2
+    },
+    "samples": 47,
+    "openBeyond12m": 30
+   },
+   "upper": {
+    "minMetres": 3.258,
+    "medianMetres": 14.206,
+    "within12m": {
+     "Dibellaseum": 15,
+     "Port": 2
+    },
+    "samples": 47,
+    "openBeyond12m": 30
+   },
+   "underfoot": {
+    "District pavement": 179,
+    "own fabric": 14,
+    "Brine arcade": 2
+   },
+   "groundZ": [
+    2.443,
+    5.248
+   ]
+  },
+  "left": {
+   "ground": {
+    "minMetres": 1.661,
+    "medianMetres": 2.195,
+    "within12m": {
+     "Quay": 15
+    },
+    "samples": 15,
+    "openBeyond12m": 0
+   },
+   "upper": {
+    "minMetres": 2.03,
+    "medianMetres": 2.254,
+    "within12m": {
+     "Quay": 15
+    },
+    "samples": 15,
+    "openBeyond12m": 0
+   },
+   "underfoot": {
+    "District pavement": 48,
+    "own fabric": 7,
+    "Quay": 5,
+    "Street surfaces": 5
+   },
+   "groundZ": [
+    2.474,
+    5.197
+   ]
+  }
+ }
+}

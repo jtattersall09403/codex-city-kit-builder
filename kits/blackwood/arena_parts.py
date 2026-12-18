@@ -81,6 +81,7 @@ def court(A,runs=None,links=()):
    used.add(j)
  finish(A,runs,used)
 def finish(A,runs,used,supplied=()):
+ seat=rings.seating();open_rail=rings.railless(36,seat['gates'],seat['stairs'])
  for j in range(36):
   if j in (9,27) or j in supplied:continue
   if not any((j-v['start'])%36<len(v['uses']) for v in runs):A('RimBack',0,0,0,j*pi/18)
@@ -88,6 +89,7 @@ def finish(A,runs,used,supplied=()):
    A('RimBase',0,0,0,j*pi/18)
    if j%3==0:A('RimGrill',0,0,0,j*pi/18)
    if j%5==2:A('Ivy',*around(.837,-13.616,j*pi/18),6.11,j*pi/18,.618,1,1.327)
-  if j not in (8,10,26,28):A('RimRail',0,0,0,j*pi/18)
+  # No rail crosses the aisle flanks or the spectator stair beside each gate.
+  if j not in open_rail:A('RimRail',0,0,0,j*pi/18)
   if j%3==0:A('RimBanner',*around(0,-26.585,j*pi/18),-.039,j*pi/18+pi)
   if j%3==1:A('RimBanner',0,0,0,j*pi/18)
