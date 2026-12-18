@@ -42,7 +42,7 @@
  "Giovesse hut 1/entry.1/Outshut1/reed-screen/0": {
   "decision": "disabled",
   "light": "No daylight. The hearth carries the room.",
-  "basis": "Measured outward on the exterior: the west screen meets the Giovesse scarp at 0.04 m and the east screen meets the wall of hut 2 at 0.08 m.",
+  "basis": "Measured outward on the exterior: the west screen beds 0.01 m into the batter of the Giovesse scarp and the east screen closes on the west screen of hut 2 with a 0.02 m lap.",
   "at": [
    -2.116,
    -0.0,
@@ -52,7 +52,7 @@
  "Giovesse hut 1/entry.1/Outshut1/reed-screen/1": {
   "decision": "disabled",
   "light": "No daylight. The hearth carries the room.",
-  "basis": "Measured outward on the exterior: the west screen meets the Giovesse scarp at 0.04 m and the east screen meets the wall of hut 2 at 0.08 m.",
+  "basis": "Measured outward on the exterior: the west screen beds 0.01 m into the batter of the Giovesse scarp and the east screen closes on the west screen of hut 2 with a 0.02 m lap.",
   "at": [
    2.116,
    0.0,
@@ -62,7 +62,7 @@
  "Giovesse hut 2/entry.1/Outshut2/reed-screen/0": {
   "decision": "disabled",
   "light": "No daylight. The hearth carries the room.",
-  "basis": "Measured outward on the exterior: the west screen meets the wall of hut 1 at 0.08 m.",
+  "basis": "Measured outward on the exterior: the west screen closes on the east screen of hut 1 with a 0.02 m lap.",
   "at": [
    -2.084,
    0.0,
@@ -72,7 +72,7 @@
  "Giovesse hut 2/entry.1/Outshut2/reed-screen/1": {
   "decision": "diffuse",
   "light": "One dim cool fill behind the wicker by day only.",
-  "basis": "Measured outward on the exterior: 2.9 m of open air to the stair wing through a wicker panel with no glass.",
+  "basis": "Measured outward on the exterior: 2.08 m of open air to the west flank wall of the gate forework through a wicker panel with no glass.",
   "at": [
    2.084,
    0.0,
@@ -82,7 +82,7 @@
  "Giovesse hut 3/entry.1/Outshut3/reed-screen/0": {
   "decision": "diffuse",
   "light": "One dim cool fill behind the wicker by day only.",
-  "basis": "Measured outward on the exterior: at least 5.3 m of open air through a wicker panel with no glass.",
+  "basis": "Measured outward on the exterior: 4.9 m of open air to the curtain on the north side and open ground on the south, through a wicker panel with no glass.",
   "at": [
    -2.048,
    -0.0,
@@ -92,7 +92,7 @@
  "Giovesse hut 3/entry.1/Outshut3/reed-screen/1": {
   "decision": "diffuse",
   "light": "One dim cool fill behind the wicker by day only.",
-  "basis": "Measured outward on the exterior: at least 5.3 m of open air through a wicker panel with no glass.",
+  "basis": "Measured outward on the exterior: 4.9 m of open air to the curtain on the north side and open ground on the south, through a wicker panel with no glass.",
   "at": [
    2.048,
    0.0,
@@ -187,6 +187,66 @@
    0.0,
    0.0,
    5.813
+  ]
+ },
+ "Giovesse/trap.1/Gaol/well/5": {
+  "decision": "shaft",
+  "light": "One cool non-shadowing shaft light under the coaming by day, only while the court trap stands open. Off at night.",
+  "basis": "The socket is 0.70 m below the court hatch at survey (119.91, 77.49, 17.96), at the head of the 3.8 m ladder shaft. The hatch is the only opening to the sky.",
+  "at": [
+   0.0,
+   -0.262,
+   3.097
+  ]
+ },
+ "Giovesse/trap.1/GaolRemandcell/well/3": {
+  "decision": "disabled",
+  "light": "No daylight. The fixed ruin light of the gaol carries the bay.",
+  "basis": "The barred vent head is 4.48 m below the bailey paving at survey (138.82, 83.09), 5.4 m inside the east curtain. The court above has no grating or shaft within 4.5 m. The vent reads as a dead flue.",
+  "at": [
+   18.906,
+   5.6,
+   -0.635
+  ]
+ },
+ "Giovesse/trap.1/GaolTaviascell/well/2": {
+  "decision": "disabled",
+  "light": "No daylight. The fixed ruin light of the gaol carries the bay.",
+  "basis": "The barred vent head is 4.48 m below the bailey paving at survey (138.82, 88.69), 5.4 m inside the east curtain. The nearest court piece is a wall trace 4.28 m away and no grating stands above. The vent reads as a dead flue.",
+  "at": [
+   18.906,
+   11.2,
+   -0.635
+  ]
+ },
+ "Giovesse/trap.1/GaolCisternwalk/well/0": {
+  "decision": "disabled",
+  "light": "No daylight. The fixed ruin light of the gaol carries the bay.",
+  "basis": "The cistern mouth is 6.29 m below the bailey paving at survey (125.82, 86.82). The ducal steps stand 2.76 m away and the court has no well head above it.",
+  "at": [
+   5.91,
+   9.324,
+   -2.451
+  ]
+ },
+ "Giovesse/trap.1/GaolReleasecourt/well/3": {
+  "decision": "disabled",
+  "light": "No daylight. The fixed ruin light of the gaol carries the bay.",
+  "basis": "The outlet is 5.88 m below the bailey paving at survey (120.36, 90.75), under the oratory 1.8 m away. No opening reaches the court.",
+  "at": [
+   0.45,
+   13.252,
+   -2.042
+  ]
+ },
+ "Giovesse/trap.1/GaolOldsluice/well/2": {
+  "decision": "disabled",
+  "light": "No daylight. The fixed ruin light of the gaol carries the bay.",
+  "basis": "The sluice head is 4.97 m below the bailey paving at survey (112.41, 88.69), 3.07 m inside the west wall trace. The drain is choked and no opening reaches the mound face.",
+  "at": [
+   -7.498,
+   11.2,
+   -1.129
   ]
  }
 }

@@ -16,6 +16,8 @@ for directory in ('kits/core', 'kits/blackwood', 'kits/materials', 'cities/gideo
 import gaol
 from fabric import Fabric
 
+SCALES = json.loads((ROOT/'kits/materials/scales.json').read_text())
+
 LINE = dict(name='Trial', state='abandoned', shaft=4.1,
             allowances=dict(offset=.55, gateExtent=[1.902, .122, 2.61], doorExtent=[1.05, .08, 2.1],
                             chestExtent=[.9, .5, .6]),
@@ -82,6 +84,16 @@ class StateCell(unittest.TestCase):
                 self.assertAlmostEqual(max(b[2] for a, b in seat), z, delta=.012)
                 a = np.subtract(chest['access'], [X, Y, Z])
                 self.assertFalse(overlaps(part, [a[0]-.458, a[1]-.458, .05], [a[0]+.458, a[1]+.458, 1.84]))
+                if not lod:
+                    # Visible stone clears both movable volumes, as the clearance audit reads them.
+                    tri = np.vstack([v[:, :3] for v in part.pack(SCALES).values()]).reshape(-1, 3, 3)
+                    k = np.array([[1, 0, 0], [0, 1, 0], [0, 0, 1], [.5, .5, 0], [.5, 0, .5], [0, .5, .5],
+                                  [1/3, 1/3, 1/3]])
+                    samples = np.einsum('sk,tkc->tsc', k, tri).reshape(-1, 3)
+                    for lo, hi in (([x-t/2, -w/2, .03], [x+t/2, w/2, h+.026]),
+                                   ([u-c/2, v-d/2, z], [u+c/2, v+d/2, z+e])):
+                        inside = ((samples > np.add(lo, .001)) & (samples < np.subtract(hi, .001))).all(1)
+                        self.assertFalse(inside.any(), (lo, hi, samples[inside][:3]))
                 for name in ('visitor', 'follower'):
                     m = np.subtract(room['checks'][f'{key} {name}'], [X, Y, Z])
                     self.assertFalse(overlaps(part, [m[0]-.458, m[1]-.458, .05], [m[0]+.458, m[1]+.458, 1.84]))

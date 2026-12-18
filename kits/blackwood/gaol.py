@@ -277,7 +277,7 @@ def programme(spec):
    reserves.append(dict(role=role,position=[x,Y,z,-pi/2],extent=[w,t,h]))
    gates.append(dict(role=role,hinge=[x,Y+w/2,z],swingDegrees=90,
                      open=[x+w/2,Y+w/2,z,0]))
-   reserves.append(dict(role=options.get('chest','strongbox'),position=[X+.62,Y-half+.332+d/2,Z+.149,0],extent=[c,d,e],
+   reserves.append(dict(role=options.get('chest','strongbox'),position=[X+.62,Y-half+.38+d/2,Z+.149,0],extent=[c,d,e],
                         access=[X+.62,Y-half+1.5,Z+.026]))
    marker(key+' latch',x-.99,Y,z,-pi/2)
    marker(key+' visitor',X+.2,Y+.75,z,pi/2)
@@ -422,11 +422,11 @@ def breach(f):
 
 def strongroom(f):
  # The inspection arch was walled up in brick for one prisoner. A stone
- # frame keeps a 1.2 m doorway. The movable iron door is a marker only.
+ # frame keeps a 1.22 m doorway for a 1.2 m leaf. The movable iron door is a marker only.
  B=f.box
  for s in (-1,1):
-  B('brick',s*1.07,.466,1.52,.94,.418,3.04,hit=True)
-  for j in range(7):B('patina' if j%2 else 'freestone',s*(.695+.04*(j%2)),.466,.166+j*.333,.19+.08*(j%2),.452,.33,.012)
+  B('brick',s*1.08,.466,1.52,.94,.418,3.04,hit=True)
+  for j in range(7):B('patina' if j%2 else 'freestone',s*(.705+.04*(j%2)),.466,.166+j*.333,.19+.08*(j%2),.452,.33,.012)
   if not f.lod:
    for j in range(9):
     for i in range(2):
