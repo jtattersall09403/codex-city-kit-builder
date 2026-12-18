@@ -19,10 +19,14 @@ python src/host_audit.py . --decisions plans/host-decisions.json --out ../scratc
 Then difference the whole band behind each straight curtain run. Every point must lie in a structure or a named space. The tool lists unassigned area, its widest circle and any slit against the wall that a standing body cannot enter. Probe the saved masks on the packed scene as well.
 
 ~~~sh
-python src/curtain_gap.py . --wallhomes survey/wallhomes.json --out ../scratch/curtain-gap
+python src/curtain_gap.py . --out ../scratch/curtain-gap
 ~~~
 
+plans/curtain.json holds the site numbers for these tools. It names the wall piece, its inner face and panel length, the keep-out size of each tower and gate, the porch depth, the wall segment prefix, the band depth and any round structure counted as solid. The review run repeats the audit for every site with that file.
+
 Occupy an empty run with curtain households from plans/wallhomes.json. Give each run its axis on the wall centre line, a trim at both towers and one gallery bay for each house. The installer refuses a roof or porch within 0.06 m of a tower or gate and appends the houses after every numbered plot, so no existing door slot moves. A new slot needs the full interior build.
+
+Roof the rear service walk between a house row and the wall from plans/curtain-walk.json. Each entry names a house, its rear bays and a pitch. backing.shelter measures both ends to the inner wall face, seats the high ledger there and refuses a bent run, a tower or another house. Join consecutive entries into one continuous cover. Keep the walk a dim, enclosed back alley: narrow, shadowed, few openings and daylight only at the mouths. The owner wants an atmospheric, murky, dingy, seedy back alley here and reserves it for later quests, so do not open it up or brighten it. Check headroom and navigation under every roof, then render it at eye height from inside, in grey and with textures.
 
 Compare opportunities.json, households.csv and the assignment footprints to the installed meshes. Planning coverage and actual closure are separate counts. Test a previously unseen corner with a sloping abutment, a constrained passage and a changed neighbour. Inspect rear rooms, cut sections, the wall walk above and oblique roof views. Check light and air for any room that lost an opening.
 

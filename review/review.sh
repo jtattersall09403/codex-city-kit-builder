@@ -11,6 +11,7 @@ python src/berths.py
 python src/waterline.py
 python src/fit_test.py
 python src/navigate.py
+if test -f plans/curtain.json; then python src/curtain_gap.py . --out Review/curtain-gap; fi
 python src/register_review.py
 python src/sight.py
 python src/budget.py

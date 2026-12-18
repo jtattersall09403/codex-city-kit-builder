@@ -204,6 +204,55 @@ def gallery(A,span,left,right,pitch=.47,low=False,registry=None):
  A(key)
  return key
 
+def guards(scene,sizes):
+ """Keep-out plans for protected pieces. sizes maps a piece key to its [along, across] metres."""
+ from shapely.affinity import rotate,translate
+ out=[]
+ for k,x,y,z,a,*_ in scene:
+  size=sizes.get(k)
+  if size:out.append(translate(rotate(sh.box(-size[0]/2,-size[1]/2,size[0]/2,size[1]/2),a,origin=(0,0),use_radians=True),x,y))
+ return out
+
+def shelter(lib,at,scene,homes,specs,wall,blocks=()):
+ """Continuous lean-to cover from a house back to a straight wall row behind it.
+
+ wall names the row piece, its inner face offset from the piece axis and the
+ panel length at unit scale, in metres. Bays count from the local left. The
+ high ledger seats on that face. A bent row, a block or another house refuses.
+ """
+ half=wall['panel']/2;faces=[]
+ for k,x,y,z,a,n,sx,*_ in scene:
+  if k!=wall['piece']:continue
+  p=np.array([x,y])+around(0,wall['face'],a)
+  faces.append(sh.LineString([p+around(s*half*sx,0,a) for s in (-1,1)]))
+ edge=sh.union_all(faces);keep=sh.union_all(list(blocks))
+ others={h['name']:h for h in homes if 'bays' in h}
+ records=[]
+ for spec in specs:
+  h=others[spec['house']];x,y,z=h['centre'];a=h['yaw'];n,d=h['bays']
+  i,j=spec['bays'];a0,a1=spec.get('inset',[.08,.08])
+  if not 0<=i<j<=n or h['levels']<2:raise ValueError((h['name'],'check rear bays'))
+  W=(j-i)*3.2-a0-a1
+  origin=np.array([x,y])+around((i-n/2)*3.2+a0,1.6*d,a)
+  across=np.array(around(1,0,a));up=np.array(around(0,1,a))
+  def measure(X):
+   p=origin+across*X;q=sh.LineString([p,p+up*9]).intersection(edge)
+   if q.geom_type!='Point':raise ValueError((h['name'],X,'unseated'))
+   return q.distance(sh.Point(p))
+  depths=[measure(X) for X in (0,W)]
+  back=[origin+across*X+up*t for X,t in zip((0,W),depths)]
+  seam=sh.LineString(back)
+  if max(seam.interpolate(t,normalized=True).distance(edge) for t in np.linspace(0,1,41))>.002:raise ValueError((h['name'],'bent curtain'))
+  pg=sh.Polygon([origin,origin+across*W,*back[::-1]])
+  if pg.intersects(keep):raise ValueError((h['name'],'tower'))
+  for name,o in others.items():
+   q=sh.Polygon([(o['centre'][0]+u,o['centre'][1]+v) for u,v in (around(s*1.6*o['bays'][0],t*1.6*o['bays'][1],o['yaw']) for s,t in ((-1,-1),(1,-1),(1,1),(-1,1)))])
+   if name!=h['name'] and pg.intersection(q).area>.01:raise ValueError((h['name'],'conflict with',name))
+  key=gallery(at(*origin,a,h['name'],z),W,*depths,spec['pitch'],False,lib)
+  records.append(dict(key=key,**spec,origin=[*origin,z],yaw=a,coverage=pg.area,front=W,depths=depths,
+   footprint=[list(c) for c in pg.exterior.coords][:-1],clearUnder=3.736-.087-.33))
+ return records
+
 def place(lib,at,homes,retaining,roads,width,reserve):
  """Fit from the assembled back line and terrace trace. No supports on public paving."""
  from cityblocks import face

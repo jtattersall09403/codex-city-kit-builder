@@ -7,7 +7,8 @@ import shapely as sh
 ROOT=Path(__file__).resolve().parents[1]
 for sub in ('kits/core','kits/materials','kits/blackwood','cities/gideon','review'):
     sys.path.append(str(ROOT/sub))
-import curtain_homes
+import curtain_homes,backing
+RULES=json.loads((ROOT/'cities/gideon/curtain.json').read_text())
 from fabric import around
 
 def site(angle=19.,span=7.,count=3,skew=(-15.,21.),trim=(1.7,1.5)):
@@ -28,7 +29,7 @@ class TestCurtainHomes(unittest.TestCase):
         def at(x,y,a,name,z=2.6):
             def add(k,*v):rows.append((k,name))
             return add
-        with tempfile.TemporaryDirectory() as d,patch.object(curtain_homes,'site_plan',lambda n:spec):
+        with tempfile.TemporaryDirectory() as d,patch.object(curtain_homes,'site_plan',lambda n:RULES if n=='curtain.json' else spec):
             cwd=os.getcwd();os.chdir(d);os.mkdir('survey')
             try:
                 closed=curtain_homes.place({},at,scene,homes,lambda p,z=None:lots.append((p,z)))
@@ -62,7 +63,7 @@ class TestCurtainHomes(unittest.TestCase):
         spec=[dict(house='Row',bays=bays,pitch=.42,use='walk')];rows=[];lib={}
         def at(x,y,a,name,z=2.6):
             return lambda k,*v:rows.append((k,x,y,z,a,name))
-        with tempfile.TemporaryDirectory() as d,patch.object(curtain_homes,'site_plan',lambda n:spec):
+        with tempfile.TemporaryDirectory() as d,patch.object(curtain_homes,'site_plan',lambda n:RULES if n=='curtain.json' else spec):
             cwd=os.getcwd();os.chdir(d);os.mkdir('survey')
             try:return curtain_homes.shelter(lib,at,scene,[house]),rows,lib,scene
             finally:os.chdir(cwd)
@@ -83,6 +84,24 @@ class TestCurtainHomes(unittest.TestCase):
             self.assertAlmostEqual(abs(off),1.05,5)
     def test_walk_refuses_tower(self):
         with self.assertRaises(ValueError):self.shelter([0,3],skew=-31.)
+    def test_kit_walk_on_other_wall(self):
+        # Another kit's wall: 5 m panels at 1.5 scale, face 0.8 m inside the axis, one keep.
+        wall=dict(piece='Rampart',face=.8,panel=5.);a=math.radians(33.);u=np.array(around(1,0,a+math.pi))
+        back=np.array([40.,9.])+np.array(around(0,6.4+3.1+.8,a))
+        scene=[['Rampart',*(back+u*7.5*i),0.,a+math.pi,'Rampart',1.5,1,1] for i in (-1,0,1)]
+        scene.append(['Keep',*(back+u*14.),0.,a,'Rampart',1,1,1])
+        house=dict(name='Inn',centre=[40.,9.,.3],yaw=a,bays=[5,4],levels=3);rows=[];lib={}
+        at=lambda x,y,a,name,z=0.:lambda k,*v:rows.append((k,name,z))
+        blocks=backing.guards(scene,{'Keep':[6.,4.]})
+        self.assertAlmostEqual(blocks[0].area,24.)
+        [r]=backing.shelter(lib,at,scene,[house],[dict(house='Inn',bays=[1,4],pitch=.5)],wall,blocks)
+        self.assertEqual(rows,[(r['key'],'Inn',.3)])
+        np.testing.assert_allclose(r['depths'],[3.1,3.1],atol=1e-9)
+        self.assertAlmostEqual(r['coverage'],9.44*3.1)
+        with self.assertRaisesRegex(ValueError,'tower'):
+            backing.shelter(lib,at,scene,[house],[dict(house='Inn',bays=[1,4],pitch=.5)],wall,backing.guards(scene,{'Keep':[22.,4.]}))
+        with self.assertRaisesRegex(ValueError,'unseated'):
+            backing.shelter(lib,at,scene,[house],[dict(house='Inn',bays=[1,4],pitch=.5)],dict(wall,piece='Curtain'))
     def test_no_scene(self):
         self.assertEqual(curtain_homes.place({},None,None,[],None),[])
 
