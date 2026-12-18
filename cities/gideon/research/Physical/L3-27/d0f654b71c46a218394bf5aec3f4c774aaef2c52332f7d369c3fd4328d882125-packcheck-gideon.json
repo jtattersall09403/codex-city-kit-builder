@@ -1,0 +1,46 @@
+{
+  "origin": [
+    -242503.7,
+    -450.6
+  ],
+  "limit": 2000,
+  "span": 10,
+  "before": {
+    "objects": 3732,
+    "boxes": 10318,
+    "sockets": 3545,
+    "shapes0": 17561,
+    "triangles0": 59895492,
+    "shapes1": 13214,
+    "triangles1": 1314868,
+    "referencedMiB0": 585.3327035903931,
+    "bases0": 672,
+    "referencedMiB1": 25.16353416442871,
+    "bases1": 664
+  },
+  "after": {
+    "objects": 2559,
+    "boxes": 10318,
+    "sockets": 3545,
+    "shapes0": 13485,
+    "triangles0": 59895492,
+    "shapes1": 9709,
+    "triangles1": 1314868,
+    "referencedMiB0": 661.7052927017212,
+    "bases0": 752,
+    "referencedMiB1": 30.878498077392578,
+    "bases1": 744
+  },
+  "units": "MiB of unique referenced NIFs on disk. Level 0 is near and 1 is distant source.",
+  "verified": {
+    "collisionMaxUnits": 6.104560338826559e-05,
+    "positionMaxUnits": 0.00017726047781252419,
+    "normalMaxComponent": 0.009264610635265597,
+    "tangentMaxComponent": 0.06031336488378569,
+    "tangentCornersOver04": 10,
+    "bitangentMaxComponent": 0.05490196078431375,
+    "bitangentCornersOver04": 10,
+    "groupedCorners": 46119195,
+    "socketMaxMetresOrDirection": 2.842170943040401e-14
+  }
+}
