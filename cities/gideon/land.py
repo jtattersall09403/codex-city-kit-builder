@@ -15,7 +15,13 @@ def geometry():
  roads['east'][-1]=[75.2,-44.4,2.6]
  roads['Blackwood Way'][-2:]=[[55,-38,2.6],roads['east'][-1]]
  roads['Castle Road'][0]=[43,-36,2.6]
- roads['east'][-2]=[103,-42,2.6]
+ # The east landing was surveyed at (103, -42). The river it must clear is wider than
+ # the first survey drew, so the plan extends the span along the same axis.
+ a,b=np.array(roads['east'][-1][:2]),np.array([103,-42.]);b+=(b-a)/np.linalg.norm(b-a)*plan.get('spans',{}).get('East Bridge',{}).get('extend',0)
+ roads['east'][-2]=[*b.round(3).tolist(),2.6]
+ # Drop any drawn station the longer span has overtaken, up to the Watch fork,
+ # and run straight off the seat before the road turns north-east.
+ roads['east'][6:-2]=[p for p in roads['east'][6:-2] if p[0]>b[0]+10]+[[*(b+(b-a)/np.linalg.norm(b-a)*4).round(3).tolist(),2.6]]
  roads['south'][:2]=[[-1.46,-85.53,2.6],[-9.38,-90.26,2.6]]
  roads['Blackwood Way'][0]=roads['south'][0]
  roads['North Rise'][4:9]=[[33,26,11.3],[23,30,11.3],[-15,30,11.3],[-27.9,26.5,11.3],[-29.6,5,11.3]]
@@ -46,6 +52,31 @@ def geometry():
  roads['Castle Road'].append(base.tolist())
  assert 'north' not in roads and roads['Castle Road'][-1]==roads['Giovesse'][0]
  roads['Common entry']=[[*register.place(x,y,'Giovesse'),13.2] for x,y in [(92,7.397),(92,10),(92,13.8)]]
+ # A garrison track leaves the east road for the South Watch. Levels follow in field().
+ wx,wy=register.place(139.21875,-171.5647,'Watch')
+ roads['Watch track']=[[*roads['east'][5][:2],2.6],[147.5,-52,2.6],[146,-82,2.6],[146,-100,2.6],[146+(wx-139.21875)*.5,-140+(wy+171.5647)*.5,2.6],[wx+4.8,wy+21.6,2.6],[wx+2.4,wy+9.2,2.6]]
+crossings={}
+def outbound(ground):
+ # Routes beyond the gates take their levels, spans and landings from the
+ # ground they meet. The two surveyed crossings at the walls stay declared.
+ import roadway
+ crossings.clear()
+ way=roads['Blackwood Way']
+ # The gate jambs close the near parapets and the south road turns across the far seat.
+ crossings['Causeway']=[roadway.crossing(way[1],way[0],'deck',posts=(False,False))]
+ crossings['East Bridge']=[roadway.crossing(roads['east'][-1],roads['east'][-2])]
+ line,found=roadway.settle([p[:2] for p in roads['east'][-2::-1]],width('east'),ground,start=2.6,dry=1.5,fill=[(0,16)])
+ fork=min(line,key=lambda p:math.dist(p[:2],roads['Watch track'][0][:2]))
+ roads['east'][:-1]=line[::-1];crossings['East Road']=found
+ # The south road is a dyke through the shallows with two sluices for the tide.
+ sluices=[{'from':a,'to':a+12,'kind':'deck'} for a in (87,197)]
+ roads['south'],crossings['South Road']=roadway.settle([p[:2] for p in roads['south']],width('south'),ground,start=2.6,dry=1.5,spans=sluices)
+ # The track leaves square from the kerb of the east road and turns south after 7 m.
+ # A deck begun on the centreline, or running beside the falling carriageway, would stand proud of it.
+ i=line.index(fork);axis=unit(np.subtract(line[min(i+1,len(line)-1)][:2],line[max(i-1,0)][:2]))
+ square=np.array([-axis[1],axis[0]]);square*=np.sign(square@np.subtract(roads['Watch track'][1][:2],fork[:2]))
+ roads['Watch track'][:1]=[[*(np.array(fork[:2])+square*d).round(3).tolist(),2.6] for d in (width('east')/2,width('east')/2+7)]
+ roads['Watch track'],crossings['Watch Track']=roadway.settle([p[:2] for p in roads['Watch track']],width('Watch track'),ground,start=fork[2],end=7.143,dry=1.5)
 def width(k):
  return {'Blackwood Way':5.7,'North Rise':4.9,'Triumph':5.1,'east':5.2,'south':4.7,'Common entry':2.455,'Giovesse':3.7,'Bath approach':2.73,'Forge approach':3.05}.get(k,3.8)
 def dist(x,y,p,q):
@@ -84,6 +115,11 @@ def field(pads,retaining=(),*,support=None):
  detail=noise(2.5)
  shoreline=signed(mask([[loc(p) for p in poly] for poly in plan['land']]))
  city=signed(mask([wall]))
+ # Open each surveyed reach that a planned span has to clear. A reach is one ring or a list of rings.
+ for span in plan.get('spans',{}).values():
+  if span.get('reach'):
+   rings=span['reach'];rings=rings if np.ndim(rings[0][0]) else [rings]
+   shoreline=np.minimum(shoreline,-signed(mask(rings)))
  # keep channel clear beside the port
  shoreline=np.maximum(shoreline,city+1)
  shoreline=np.minimum(shoreline,np.where((x<-77)&(y>-41)&(y<33),x+79.,999))
@@ -115,6 +151,7 @@ def field(pads,retaining=(),*,support=None):
   d=sh.distance(sh.points(x[i,j],y[i,j]),polygon)
   blend=np.clip(1-(d-.55)/3.3,0,1)
   z[i,j]+=blend*(level-.143-z[i,j])
+ outbound(lambda u,v:map_coordinates(z,[(y1-np.asarray(v))*2,(np.asarray(u)-x0)*2],order=1,mode='nearest'))
  # confine expensive roadbed evaluation to its corridor
  md=np.full_like(z,999.);height=z.copy()
  for k,line in roads.items():
@@ -132,14 +169,15 @@ def field(pads,retaining=(),*,support=None):
  # Match both sidewalks before feathering into the hillside.
  z=np.where(bank,np.minimum(z,height-.115+np.maximum(0,md-1.65)*.765),z)
  blend=np.clip(1-(md-.57)/3.6,0,1)
- bridge=((x>77)&(x<102.35)&(abs(y+42)<8))|((y< -66.68)&(y> -84.51)&(abs(x)<7+np.sin(y*.6)))
+ import roadway
+ bridge=roadway.channel(x,y,[k for found in crossings.values() for k in found])
  z+=blend*(height-.103-z)*(~bridge)
  z[bridge]=np.minimum(z[bridge],-1.47+.07*detail[bridge])
  # The foot of the steep rise and the two concave lane joins need independent anchoring.
  for k in ['Triumph','North Rise','east']:
   for q in roads[k]:
    radius=width(k)*.5
-   if k=='east' and q[0]<105:continue
+   if k=='east' and q[0]<roads['east'][-2][0]+2:continue
    d=np.hypot(x-q[0],y-q[1]);mask=(d<radius+.73)&(abs(height-q[2])<.8)&(~bridge)
    z[mask]=np.maximum(z[mask],height[mask]-.124)
  # Soil above the South Watch conduit, tapered clear of the eastern
@@ -157,7 +195,7 @@ def field(pads,retaining=(),*,support=None):
    i=slice(max(0,int((y1-max(p[1],q[1])-2)*2)),min(n,int((y1-min(p[1],q[1])+2)*2)))
    j=slice(max(0,int((min(p[0],q[0])-x0-2)*2)),min(n,int((max(p[0],q[0])-x0+2)*2)))
    d,t=dist(x[i,j],y[i,j],p,q)
-   z[i,j]=np.where(d<1.127,np.maximum(z[i,j],p[2]+(q[2]-p[2])*t-.097),z[i,j])
+   z[i,j]=np.where((d<1.127)&~bridge[i,j],np.maximum(z[i,j],p[2]+(q[2]-p[2])*t-.097),z[i,j])
  # Excavate only on the exposed side of the actual supporting masonry.
  for u,v,b,a,length in retaining:
   i=slice(int(2*(y1-v-13)),int(2*(y1-v+13)))
@@ -192,12 +230,19 @@ def field(pads,retaining=(),*,support=None):
  for p,q in zip(roads['Castle Road'][6:],roads['Castle Road'][7:]):
   d,t=dist(x,y,p,q)
   z=np.where(d<2.95,np.minimum(z,p[2]+t*(q[2]-p[2])-.115),z)
+ # No graded crease may stand through an outbound carriageway or its shoulders.
+ # The east gate apron beyond the tower faces counts as part of its outbound route.
+ ways=[(roads[k],width(k)) for k in ('east','south','Watch track')]+[(roads['Blackwood Way'][-2:],width('Blackwood Way'))]
+ # Its paved corner against the south tower reaches a metre past the shoulder for the first 3 m.
+ a,b=np.array(roads['Blackwood Way'][-2:]);ways.append(([a.tolist(),(a+(b-a)*3/math.dist(a[:2],b[:2])).tolist()],7.7))
+ for line,w in ways:z=roadway.bed(x,y,z,line,w)
  from ground import surface
  surface(z,city,md,x0,y1)
  Image.fromarray(np.uint16(np.clip((z+12)/40,0,1)*65535)).save('survey/height.png')
  np.save('survey/height.npy',z.astype('f'))
  def sample(x,y):return map_coordinates(z,[(y1-y)*2,(x-x0)*2],order=1,mode='nearest')
  sample.seats=retaining
+ sample.routes=ways
  return sample
 def triangulation(sample,lod):
  # Adaptive sampling tightly follows streets and water edges.
@@ -215,6 +260,12 @@ def triangulation(sample,lod):
    t,h=np.meshgrid(np.linspace(-L*.5-.31,L*.5+.31,14),np.arange(-1.34,1.24,.177))
    samples.append(np.stack((u+t*cos(a)+h*sin(a),v+t*sin(a)-h*cos(a)),2).reshape(-1,2))
   if samples:pts=np.unique(np.vstack([pts,np.round(np.vstack(samples),5)]),axis=0)
+ # Follow each outbound roadbed, both shoulders and the wall line beyond the fine city grid.
+ import roadway
+ for line,w in getattr(sample,'routes',()):
+  line=np.asarray(line);q,n=roadway.along(line,np.arange(0,roadway.chain(line)[-1],1.5 if not lod else 3.))
+  offsets=np.r_[0,w/2-.02,w/2+.02,w/2+1.36,w/2+2.1,w/2+3.2,w/2+4.6]
+  pts=np.unique(np.vstack([pts,*[np.round(q[:,:2]+n*o*s,4) for o in offsets for s in (-1,1)]]),axis=0)
  tr=Delaunay(pts).simplices
  p=np.column_stack([pts,sample(*pts.T)])[tr]
  return p

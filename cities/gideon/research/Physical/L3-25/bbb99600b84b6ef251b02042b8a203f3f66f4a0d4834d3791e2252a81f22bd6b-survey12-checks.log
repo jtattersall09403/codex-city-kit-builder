@@ -1,0 +1,264 @@
++ /home/user/codex-city-kit-builder/.venv/bin/python src/work.py --publish
+Current phase 3 Remaining by level {'1': [], '2': [], '3': ['L3-01', 'L3-02', 'L3-04', 'L3-06', 'L3-07', 'L3-08', 'L3-10', 'L3-11', 'L3-15', 'L3-16', 'L3-18', 'L3-19', 'L3-20', 'L3-21', 'L3-22', 'L3-24', 'L3-25', 'L3-26', 'L3-27']}
+{'1': {'active': 12, 'retest': 5}, '2': {'active': 16}, '3': {'active': 12, 'queued': 11, 'retest': 3, 'blocked': 1}}
+L1-01 active Trace exposed defects to shared constructors
+L1-02 active Finish projecting stone, returns and lintels
+L1-03 active Break up pins and peened studs
+L1-04 retest Check continuous timber knees
+L1-05 active Work broad board edges and end grain
+L1-06 retest Calibrate warm and grey wood
+L1-07 active Bed iron fittings in graded stone
+L1-08 retest Vary kerb and channel stone
+L1-09 retest Separate wet crowns from drained paving
+L1-10 active Fit individual fired tiles and flags
+L1-11 retest Separate dirt from wear and moisture
+L1-12 active Check paint, UVs, mipmaps and normal detail
+L1-13 active Inspect thatch, cordage, cloth and climbing growth
+L1-14 active Inspect glass, light fittings and hard fired stock
+L1-15 active Erode weathered and broken stone
+L1-16 active Complete physical evidence for all stock
+L2-01 active Prove the minimum reusable stock set
+L2-02 active Join crooked streets around corners
+L2-03 active Fit house backs to hills and curtains
+L2-04 active Join the arena and its undercroft
+L2-05 active Connect public spaces, stairs and bridges
+L2-06 active Assemble working quays and moored hulls
+L2-07 active Vary huts, platforms and ruin sockets
+L2-08 active Match enclosed functional interiors
+L2-09 active Make services and history swappable
+L2-10 active Rebuild a second settlement from clean inputs
+L2-11 active Budget and export the kit
+L3-01 active Reconcile layout and distant silhouettes
+L3-02 queued Close or justify each outer wall gap
+L3-03 active Resolve four detached street plots
+L3-04 active Complete the hill-platform backs
+L3-05 active Inspect the arena perimeter and west yard
+L3-06 queued Eliminate unintended exposed terrain
+L3-07 queued Dress and inspect each named outdoor space
+L3-08 retest Travel the whole district in both directions
+L3-09 active Finish the quay and Saxhleel quarter
+L3-10 retest Fit Giovesse and its common
+L3-11 queued Walk the haunted dungeon
+L3-12 active Review the South Watch and cellar
+L3-13 active Retest North walk shops
+L3-14 active Retest smithy, baths and company rooms
+L3-15 active Complete enclosed interiors and daylight
+L3-16 retest Publish place data and integration anchors
+L3-17 active Check browser detail and memory
+L3-18 queued Finish placement and view reviews
+L3-19 blocked Verify in the actual game
+L3-20 queued Final review and reusable release
+L1-17 active Recover timber detail in the explorer
+L2-12 active Build occupied curtain bays
+L2-13 active Occupy the terrace below the coping
+L2-14 active Rebuild the ceremonial stair
+L2-15 active Keep small craft dry
+L3-21 queued Fit occupied homes in the Castle bank wall
+L3-22 active Tie the scriptorium into the hill
+L3-23 active Repair the stair from the arena road
+L3-24 queued Resolve skewed gate returns
+L2-16 active Lay outbound roads, causeways and bridges from data
+L3-25 queued Finish the roads and bridges beyond the gates
+L3-26 queued Rebuild the Giovesse castle stair as original fabric
+L3-27 queued Pack the city the Skyrim way before export
++ /home/user/codex-city-kit-builder/.venv/bin/python src/build.py
+Street components [[9, 12, 17, 27, 34, 35], [10, 14, 25, 32, 33], [11], [15], [18, 26], [20], [21, 28], [23, 37], [24, 39], [30], [38], [41], [8, 13, 16, 19, 22, 29, 31, 36, 40, 43, 44]]
+Covered passages 12 bearing m 62.792
+Buildings 56
+3931 instances 60963354 near tris
+{'rooms': 61, 'galleries': 17, 'changedLinks': 0, 'changedFiles': 0, 'written': 0}
+{"buildings": 56, "wings": 10, "vessels": 17, "briefs": 109, "modes": {"load": 54, "link": 12, "hatch": 4, "proposed": 2, "open": 32, "undercroft": 1, "cabin": 2, "candidate": 1, "shell": 1}, "interactions": {"entry": 57, "gallery": 17, "trap": 4}, "functions": {"gideon": 19, "giovesse": 3}, "loadDestinations": 61, "prototypes": 61, "classifications": {"enclosed load destination": 61, "unassigned volume": 14, "exterior": 34}}
++ /home/user/codex-city-kit-builder/.venv/bin/python src/surveycams.py
++ /home/user/codex-city-kit-builder/.venv/bin/python src/craftcams.py
++ /home/user/codex-city-kit-builder/.venv/bin/python src/quality.py
+routes.csv 14 collisions 0 terrain intrusions 0
+doors.csv 54 collisions 0 terrain intrusions 0
+{'mapPins': {'Gideon': (0.0, 0.0), 'Giovesse': (103.59375, 34.31294678316124), 'SouthWatch': (139.21875, -171.5647339158062)}, 'anchors': {'Gideon': (0, 0), 'Giovesse': (125.0, 79.38), 'SouthWatch': (139.21875, -171.5647)}, 'levels': {'0': {'tris': 60963354, 'submissions': 17306, 'libraryBytes': 1644948576}, '1': {'tris': 1488947, 'submissions': 13779, 'libraryBytes': 49007520}}, 'buildings': 56, 'proxies': 11510, 'agent': [0.45714285714285713, 1.8285714285714285], 'placements': 3931}
+Envelope conflicts []
+Two-way issues []
+collapsed []
++ /home/user/codex-city-kit-builder/.venv/bin/python src/signfit.py
+near 10 fittings []
+far 10 fittings []
++ /home/user/codex-city-kit-builder/.venv/bin/python src/waterline.py
+17 vessels, 36 hull checks, 0 failed
++ /home/user/codex-city-kit-builder/.venv/bin/python src/fit_test.py
+480 1920 315 out of 360 209
++ /home/user/codex-city-kit-builder/.venv/bin/python src/recipes.py
+derive-architecture-kit 15 files
+build-with-gideon 16 files
++ /home/user/codex-city-kit-builder/.venv/bin/python src/verify_recipes.py
+{
+  "derive-architecture-kit": {
+    "words": 23049,
+    "files": 15,
+    "indexWords": 1728,
+    "sha256": "dc5f61bd0ac2c354318dace6aa7f528b33f01d25e23d96b51b06db2430d92a60",
+    "archiveSha256": "eda4f9a4c8d297c5a5e35689b75ef9f1e78bdfa67cbf32053fff332fc370d199"
+  },
+  "build-with-gideon": {
+    "words": 22922,
+    "files": 16,
+    "indexWords": 1601,
+    "sha256": "a0cb13c4b4c973bf1eb75c46c75b3152609fee8905f000330e31b92835d46564",
+    "archiveSha256": "bf7b622d2f3f65162536fc9275cbecc51e1fa8f2f5ef05f028f43b1d17b8cc3c"
+  }
+}
+
++ /home/user/codex-city-kit-builder/.venv/bin/python src/aproncheck.py plans/toll-walk.json
+{
+  "samples": 40461,
+  "pitchMM": [
+    40.0,
+    20.0
+  ],
+  "visible": {
+    "misses": 0,
+    "across": {
+      "mm": 1.623,
+      "start": [
+        -72.4,
+        17.41
+      ]
+    },
+    "along": {
+      "mm": -2.158,
+      "start": [
+        -72.16,
+        16.73
+      ]
+    }
+  },
+  "kit": {
+    "misses": 0,
+    "across": {
+      "mm": 0.0,
+      "start": [
+        -76.84,
+        13.05
+      ]
+    },
+    "along": {
+      "mm": -2.043,
+      "start": [
+        -76.84,
+        14.97
+      ]
+    }
+  },
+  "terrain": {
+    "misses": 0,
+    "across": {
+      "mm": 2.036,
+      "start": [
+        -74.12,
+        16.07
+      ]
+    },
+    "along": {
+      "mm": -1.177,
+      "start": [
+        -76.76,
+        15.97
+      ]
+    }
+  },
+  "collision": {
+    "misses": 0,
+    "across": {
+      "mm": 0.0,
+      "start": [
+        -76.84,
+        13.05
+      ]
+    },
+    "along": {
+      "mm": -2.043,
+      "start": [
+        -76.84,
+        14.97
+      ]
+    }
+  },
+  "surfaceMinusCollision": {
+    "mm": 40.969,
+    "start": [
+      -70.76,
+      17.49
+    ]
+  },
+  "absolute95MM": 14.539
+}
++ /home/user/codex-city-kit-builder/.venv/bin/python src/finish.py
+freestone roughness [0.722 0.771 0.834]
+ivory roughness [0.722 0.771 0.834]
+basalt roughness [0.609 0.666 0.76 ]
+ochre roughness [0.774 0.813 0.901]
+plaster roughness [0.772 0.813 0.905]
+moss roughness [0.861 0.909 0.948]
+earth roughness [0.871 0.899 0.964]
+leaf roughness [0.569 0.651 0.725]
+ashlar roughness [0.765 0.806 0.906]
+brick roughness [0.806 0.851 0.92 ]
+flags roughness [0.651 0.701 0.825]
+madder roughness [0.751 0.803 0.857]
+shadow roughness [0.937 0.945 0.954]
+glaze roughness [0.284 0.336 0.387]
+amber roughness [0.374 0.424 0.474]
+clay roughness [0.612 0.694 0.796]
+oak roughness [0.722 0.772 0.834]
+cedar roughness [0.695 0.741 0.8  ]
+straw roughness [0.793 0.849 0.919]
+iron roughness [0.443 0.547 0.676]
+bronze roughness [0.38  0.455 0.579]
+oldstone roughness [0.752 0.811 0.909]
+splash roughness [0.516 0.611 0.755]
+patina roughness [0.638 0.709 0.815]
+damp roughness [0.516 0.609 0.764]
+brocade roughness [0.747 0.798 0.863]
+wicker roughness [0.709 0.781 0.872]
+lozenge roughness [0.701 0.785 0.862]
+drift roughness [0.776 0.827 0.885]
+rush roughness [0.789 0.853 0.918]
+cord roughness [0.789 0.854 0.916]
+setts roughness [0.106 0.254 0.667]
+wash roughness [0.234 0.44  0.671]
+umber roughness [0.611 0.694 0.797]
+quarry roughness [0.279 0.325 0.426]
+endgrain roughness [0.829 0.857 0.895]
+fired roughness [0.727 0.788 0.877]
+smoked roughness [0.727 0.788 0.877]
+worn roughness [0.569 0.641 0.779]
+wet roughness [0.163 0.237 0.413]
+signpaint roughness [0.735 0.783 0.833]
+greyoak roughness [0.718 0.77  0.841]
+greycross roughness [0.828 0.857 0.896]
+silt roughness [0.871 0.899 0.964]
++ /home/user/codex-city-kit-builder/.venv/bin/python src/native_maps.py
+132 source and web texture pairs verified
++ /home/user/codex-city-kit-builder/.venv/bin/python src/web_geometry.py atlas --output /home/user/lanes/roads/work/scratch/tmpekbasu5w/geometry
+{
+  "pieces": 644,
+  "files": 644,
+  "originalBytes": 1644948576,
+  "compressedBytes": 405377320,
+  "nearSHA256": "d551a5410fd080fbe95afe0eb43af106f666b6d0ed91eb8e4d7c930a3c798ff9",
+  "verified": false
+}
++ /home/user/codex-city-kit-builder/.venv/bin/python src/web_geometry.py atlas --output /home/user/lanes/roads/work/scratch/tmpekbasu5w/geometry --verify
+{
+  "pieces": 644,
+  "files": 644,
+  "originalBytes": 1644948576,
+  "compressedBytes": 405377320,
+  "nearSHA256": "d551a5410fd080fbe95afe0eb43af106f666b6d0ed91eb8e4d7c930a3c798ff9",
+  "verified": true
+}
+Traceback (most recent call last):
+  File "/home/user/lanes/roads/tools/city.py", line 201, in <module>
+    run_task(args)
+  File "/home/user/lanes/roads/tools/city.py", line 149, in run_task
+    stream_exterior()
+  File "/home/user/lanes/roads/tools/city.py", line 128, in stream_exterior
+    os.replace(piece,folder/piece.name)
+OSError: [Errno 18] Invalid cross-device link: '/home/user/lanes/roads/work/scratch/tmpekbasu5w/geometry/b4e3a2f4237e820a0ec8061c1fbbd89a27e183d916162f7cd5a5f413b4e1b088.bin' -> '/home/user/lanes/roads/work/Gideon/atlas/geometry/b4e3a2f4237e820a0ec8061c1fbbd89a27e183d916162f7cd5a5f413b4e1b088.bin'

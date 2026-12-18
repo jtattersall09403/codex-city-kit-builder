@@ -13,6 +13,8 @@ if test -f atlas/rooms/index.json; then python src/vesselfit.py --strict; fi
 python src/waterline.py
 python src/fit_test.py
 python src/navigate.py
+if test -f survey/outbound.json; then python src/route_walk.py --out Review/route-walk.json; fi
+for plan in $(grep -l '"recipe": *"roadway"' plans/*.json); do python -B src/road_cost.py "$plan" > "Review/$(basename "$plan" .json)-cost.json"; done
 if test -f plans/arena.json; then python src/seat_reach.py --strict; fi
 if test -f plans/curtain.json; then python src/curtain_gap.py . --out Review/curtain-gap; fi
 if test -f plans/open-yards.json; then python src/open_band.py; fi

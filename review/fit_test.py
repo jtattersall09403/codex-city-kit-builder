@@ -7,6 +7,8 @@ catalog=catalogue()
 trials=[];used=Counter()
 def run(recipe,params):
  def make(pose):return compile_plan({'site':[dict(recipe=recipe,id='test',parameters=params,pose=pose)]})
+ # Road sections are cut on the fixed site grid and walls are lofted in site axes. The rigid parts must still follow the pose.
+ rigid=lambda rows:[p for p in rows if recipe!='roadway' or not p[0].startswith(('Lane','RoadWall'))]
  a=make([0,0,0,0]);assert len(a)
  # The catalogue can contain city-only placements or lack new stock.
  # Resolve from constructors after compiling the local assembly.
@@ -15,8 +17,8 @@ def run(recipe,params):
   if not callable(library.get(key)):raise ValueError((recipe,key,'missing constructor'))
  for yaw in [17,90,156,274]:
   t=[-231.4,308.26,8.614]
-  b=make([*t,yaw]);assert len(a)==len(b)
-  for p,q in zip(a,b):
+  b=make([*t,yaw]);assert len(rigid(a))==len(rigid(b)) and (len(a)==len(b) or recipe=='roadway')
+  for p,q in zip(rigid(a),rigid(b)):
    k=p[0];v=np.radians(yaw)
    assert k==q[0] and p[5:]==q[5:]
    assert np.linalg.norm(frame(v)@np.array(p[1:4])+t-q[1:4])<.00001
@@ -236,6 +238,11 @@ run('precinct',dict(well=[0,0,1.58,4.71,16],stoop=[-14,0,.63,4.19,3.2],
     walls=[[[-12,-11],[-12,-6],[2]],[[12,-5],[12,5],[3,2]]],
     shutters=[[8.1,-7.5,0]],springers=[[-8.08,-8.1,0,4],[8.08,7.49,0,6],[-10.55,9.42,0,8]],
     returns=[[5.22,-2.13,5.22,3.24,.531,4]]))
+# An unseen dyke with a settled arch crossing, then a surveyed slab ford of the other width and hand.
+run('roadway',dict(line=[[0,0],[30,0],[52,-12],[92,-12]],width=5.,start=2.3,
+    ground=[[0,2.],[60,2.1],[64,-1.2],[83,-1.4],[87,2.4],[96,3.1]]))
+run('roadway',dict(line=[[0,0,2],[10,0,2],[40,0,2],[52,-5,2.6]],width=5.6,walls=False,
+    ground=[[0,1.8],[14,1.7],[16,-.9],[32,-1.],[34,1.9],[60,2.4]],spans=[{'from':14,'to':34,'kind':'deck'}]))
 
 untried_recipes=sorted(set(assembly_recipes)-{row['recipe'] for row in trials})
 if untried_recipes:raise ValueError(('untested recipes',untried_recipes))

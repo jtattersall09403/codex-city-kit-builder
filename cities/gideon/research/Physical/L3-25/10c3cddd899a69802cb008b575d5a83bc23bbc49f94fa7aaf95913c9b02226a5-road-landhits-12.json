@@ -1,0 +1,196 @@
+{
+ "source": {
+  "layout": "88d399526b558653cb54a3a62b4666e2c4367278675b854dccea67d340df6ee2",
+  "near": "d551a5410fd080fbe95afe0eb43af106f666b6d0ed91eb8e4d7c930a3c798ff9"
+ },
+ "rays": "Sky down, 1.8 m down and four eye rays 0.85 m away at 1.62 m. Front faces only. A sample or eye under a back face is inside masonry.",
+ "limits": "Geometry only. Landscape textures, grass and collision are separate game checks.",
+ "domains": [
+  {
+   "name": "Gate corner",
+   "expect": "covered",
+   "owner": null,
+   "pitch": 0.05,
+   "planArea": 0.9,
+   "samples": 360,
+   "terrainMissing": 0,
+   "underwater": 0,
+   "dry": 360,
+   "underSkin": 0,
+   "sky": 0,
+   "actor": 0,
+   "eye": 0,
+   "seen": 0,
+   "seenArea": 0.0,
+   "unintended": 0,
+   "layer": null,
+   "grass": null,
+   "note": null,
+   "allowed": [],
+   "clusters": []
+  },
+  {
+   "name": "South road",
+   "expect": "covered",
+   "owner": "roads",
+   "pitch": 0.1,
+   "planArea": 1395.99,
+   "samples": 139597,
+   "terrainMissing": 0,
+   "underwater": 7914,
+   "dry": 131683,
+   "underSkin": 0,
+   "sky": 0,
+   "actor": 0,
+   "eye": 2,
+   "seen": 2,
+   "seenArea": 0.02,
+   "unintended": 2,
+   "layer": null,
+   "grass": null,
+   "note": null,
+   "allowed": [],
+   "clusters": [
+    {
+     "area": 0.01,
+     "centre": [
+      -2.69,
+      -84.26
+     ],
+     "bounds": [
+      -2.69,
+      -84.26,
+      -2.69,
+      -84.26
+     ],
+     "z": [
+      0.031,
+      0.031
+     ],
+     "sky": 0,
+     "actor": 0,
+     "eye": 1,
+     "above": {
+      "Causeway": 1
+     }
+    },
+    {
+     "area": 0.01,
+     "centre": [
+      -2.39,
+      -84.16
+     ],
+     "bounds": [
+      -2.39,
+      -84.16,
+      -2.39,
+      -84.16
+     ],
+     "z": [
+      0.026,
+      0.026
+     ],
+     "sky": 0,
+     "actor": 0,
+     "eye": 1,
+     "above": {
+      "Causeway": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "East road",
+   "expect": "covered",
+   "owner": "roads",
+   "pitch": 0.1,
+   "planArea": 1280.13,
+   "samples": 128012,
+   "terrainMissing": 0,
+   "underwater": 40523,
+   "dry": 87489,
+   "underSkin": 0,
+   "sky": 0,
+   "actor": 474,
+   "eye": 89,
+   "seen": 563,
+   "seenArea": 5.63,
+   "unintended": 563,
+   "layer": null,
+   "grass": null,
+   "note": null,
+   "allowed": [],
+   "clusters": [
+    {
+     "area": 2.83,
+     "centre": [
+      208.02,
+      10.13
+     ],
+     "bounds": [
+      206.14,
+      8.26,
+      209.64,
+      11.96
+     ],
+     "z": [
+      0.021,
+      2.606
+     ],
+     "sky": 0,
+     "actor": 234,
+     "eye": 283,
+     "above": {
+      "Viaduct": 283
+     }
+    },
+    {
+     "area": 2.8,
+     "centre": [
+      235.09,
+      35.44
+     ],
+     "bounds": [
+      233.44,
+      33.46,
+      236.94,
+      37.36
+     ],
+     "z": [
+      0.027,
+      2.649
+     ],
+     "sky": 0,
+     "actor": 240,
+     "eye": 280,
+     "above": {
+      "Viaduct": 280
+     }
+    }
+   ]
+  },
+  {
+   "name": "Castle road and Giovesse stair",
+   "expect": "covered",
+   "owner": "roads",
+   "pitch": 0.1,
+   "planArea": 348.18,
+   "samples": 34824,
+   "terrainMissing": 0,
+   "underwater": 0,
+   "dry": 34824,
+   "underSkin": 0,
+   "sky": 0,
+   "actor": 0,
+   "eye": 0,
+   "seen": 0,
+   "seenArea": 0.0,
+   "unintended": 0,
+   "layer": null,
+   "grass": null,
+   "note": null,
+   "allowed": [],
+   "clusters": []
+  }
+ ]
+}

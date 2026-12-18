@@ -1,0 +1,80 @@
+{
+ "Fenward": {
+  "length": 179.05,
+  "spanned": 31.44,
+  "groups": {
+   "road": {
+    "placements": 13,
+    "near": 54401,
+    "nearShapes": 50,
+    "far": 8462,
+    "farShapes": 50,
+    "boxes": 295
+   },
+   "spans": {
+    "placements": 6,
+    "near": 34702,
+    "nearShapes": 34,
+    "far": 8520,
+    "farShapes": 36,
+    "boxes": 122
+   },
+   "seats": {
+    "placements": 20,
+    "near": 3276,
+    "nearShapes": 40,
+    "far": 768,
+    "farShapes": 40,
+    "boxes": 28
+   },
+   "piers": {
+    "placements": 1,
+    "near": 88,
+    "nearShapes": 2,
+    "far": 24,
+    "farShapes": 2,
+    "boxes": 1
+   },
+   "walls": {
+    "placements": 6,
+    "near": 404,
+    "nearShapes": 12,
+    "far": 320,
+    "farShapes": 12,
+    "boxes": 18
+   }
+  },
+  "total": {
+   "placements": 46,
+   "near": 92871,
+   "nearShapes": 138,
+   "far": 18094,
+   "farShapes": 140,
+   "boxes": 464
+  },
+  "perMetre": {
+   "placements": 0.26,
+   "near": 518.69,
+   "nearShapes": 0.77,
+   "far": 101.06,
+   "farShapes": 0.78,
+   "boxes": 2.59
+  },
+  "roadPerMetre": {
+   "placements": 0.09,
+   "near": 368.55,
+   "nearShapes": 0.34,
+   "far": 57.33,
+   "farShapes": 0.34,
+   "boxes": 2.0
+  },
+  "spanPerMetre": {
+   "placements": 0.19,
+   "near": 1103.69,
+   "nearShapes": 1.08,
+   "far": 270.98,
+   "farShapes": 1.14,
+   "boxes": 3.88
+  }
+ }
+}

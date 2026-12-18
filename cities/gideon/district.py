@@ -183,10 +183,6 @@ def build(lib,put):
  reserve(sh.box(7,-57,31,-44),2.6)
  twyllbek.install(lib,at)
  reserve(sh.box(4,-115,37,-85),1.81)
- # Bridge over the tidal cut
- repeat('Viaduct',(75.2,-44.4),(103,-42),2.601,6.4,'East Bridge',-pi/2)
- # The landing and its wing walls bridge the gap between the final pier and the LAND sampling grid.
- for x,y,a in [(103.87,-41.619,-1.1624),(74.63,-44.463,-1.4823),(-1.48,-86.385,.076),(-3.2,-64.84,.076)]:put('Abutment',x,y,2.6,a,'Bridge seats')
  # Castle Giovesse and watch
  for x,y,z,name in [(104,34,18.,'Giovesse'),(139,-171,7.16,'Watch')]:
   x,y=register.place(x,y,name)
@@ -207,7 +203,6 @@ def build(lib,put):
  # landings and stilt homes
  from port import harbour
  harbour(lib,put,repeat,at,homes)
- for j in range(5):put('Causeway',-3.02+j*.304,-67.598-3.99*j,2.6,.076,'Causeway')
  from boats import launch
  launch(lib,put,at)
  quaywork.install(lib,put,at,homes,scene)
@@ -222,12 +217,18 @@ def build(lib,put):
  curtain_homes.shelter(lib,at,scene,homes)
  support=curtain_support(wall,offsets)
  sample=field(pads,retaining,support=support)
+ # Spans, seats and piers over every crossing the outbound survey found, on the sampled bed.
+ import roadway
+ outbound=('east','south','Watch track')
+ found=[k for group in crossings.values() for k in group]
+ span_width=lambda name:width({'Causeway':'Blackwood Way','Watch Track':'Watch track','South Road':'south'}.get(name,'east'))
+ piers={name:roadway.spans(put,name,group,sample,lib=lib,width=span_width(name)) for name,group in crossings.items()}
  import public_space
  public_space.install(lib,put,sample,support,triangulation,homes,roads,width,rect,closed)
  lib['Land']=lambda f:terrain(f,sample)
  lib['Water']=lambda f:f.face('glaze',[(-2500,-2500,0),(2500,-2500,0),(2500,2500,0),(-2500,2500,0)])
  import lanes
- cut=sh.union_all([sh.box(-10,-85.6,10,-65.6),sh.LineString([(75.2,-44.4),(103,-42)]).buffer(3.34,cap_style='flat')])
+ cut=sh.union_all([roadway.cut(group,span_width(name)) for name,group in crossings.items()])
  cx,cy=register.place(104,34,'Giovesse')
  cut=sh.union_all([cut,sh.box(cx-17.894,cy-13.47-10.52,cx-3.925,cy-13.47)])
  start,end=roads['Giovesse'][-3:-1]
@@ -239,6 +240,8 @@ def build(lib,put):
  # Beyond the skew head the east shoulder would oversail the retaining face by 0.75 m.
  cut=sh.union_all([cut,sh.box(3.6,-21,6,-19.25)])
  extensions=extra+[sh.box(-53.84,-14.24,-49.81,1.421),sh.box(-45.08,-7.08,-43.86,1)]
+ # Pave the corner between the east gate's south tower and the shoulder of the outbound apron.
+ extensions.append(sh.box(55.2,-43.2,56.6,-42.2))
  for h in homes:
   if h['name'].startswith(('Tenement','Cloister','General store','Company','Jail','Herbalist','Bathhouse','Smithy','Weaver','Dyer')):
    x,y,z=h['centre'];a=h['yaw'];n,d=h['bays']
@@ -248,7 +251,22 @@ def build(lib,put):
  # Carry the Toll Lane pavement to the gate tower and west return of the
  # factor's house. The yard beyond falls back to the surveyed lower setts.
  toll=lanes.Apron((-80.12,14.97,2.7192),(-68.12,14.97,2.7192),2.6,.265,1.97)
- lanes.install(lib,put,roads,width,grade,cut,extensions,apron_z=2.6,aprons=[toll])
+ lanes.install(lib,put,roads,width,grade,cut,extensions,apron_z=2.6,aprons=[toll],bends=outbound)
+ # Retain each outbound shoulder that stands above its sampled bank.
+ walls={}
+ for k in (*outbound,'Castle Road'):
+  # Castle Road is retained from the north gate to the common. The streets inside the walls keep their own edges.
+  # No wall may stand in another carriageway or shoulder where two routes meet.
+  others=[sh.LineString(np.array(p)[:,:2]).buffer(width(j)/2+roadway.SHOULDER+.6,cap_style='flat') for j,p in roads.items() if j!=k]
+  made,rows,walls[k]=roadway.revet(roads[k][4:] if k=='Castle Road' else roads[k],width(k),sample,found,skip=others)
+  lib.update(made)
+  for key,x,y,z in rows:put(key,x,y,z,0,'Road walls')
+ # One record for every installation beyond a gate, with the two roads that begin inside the walls.
+ routes={k:dict(stations=roads[k],width=width(k)) for k in outbound}
+ # The south gate throat is 5.43 m between its jambs and the garden stair lands on the east margin of the far seat.
+ routes['Causeway']=dict(stations=roads['Blackwood Way'][2::-1],width=width('Blackwood Way'),reach=1.8)
+ routes['Castle Road']=dict(stations=roads['Castle Road'][4:],width=width('Castle Road'))
+ Path('survey/outbound.json').write_text(json.dumps(dict(routes=routes,crossings=crossings,piers=piers,walls=walls),indent=1))
  for k in ['Land','Water']:put(k,0,0,0,0,'Landscape')
  from portcraft import install as portwork
  portwork(lib,put,scene or [])

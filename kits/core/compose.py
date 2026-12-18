@@ -214,6 +214,8 @@ recipes["market-row"]=market_walk.row
 import drumrooms
 recipes["arena-house"]=drumrooms.article
 recipes['terrace-row']=terrace_row.row
+import roadway
+recipes['roadway']=roadway.article
 
 class Group:
  def __init__(self,rows,name='',origin=(0,0,0),angle=0):self.rows=rows;self.name=name;self.origin=np.array(origin);self.angle=angle
@@ -251,7 +253,7 @@ def catalogue():
  city=json.load(open('atlas/city.json'))
  entries={}
  for key,v in city['pieces'].items():
-  if key in ('Water','Land') or key.startswith(('Lane','Yard','BackCourt','TieFall','TieTile','TieArch','ProcessionHinge','Saddle','LeanTo','RimLink','LeanReed','Dormer','Soaker','MarchJoint','Pavement','TideSeat','Precinct')):continue
+  if key in ('Water','Land') or key.startswith(('Lane','Yard','BackCourt','TieFall','TieTile','TieArch','ProcessionHinge','Saddle','LeanTo','RimLink','LeanReed','Dormer','Soaker','MarchJoint','RoadWall','Pavement','TideSeat','Precinct')):continue
   g=geometry(city,key,0);pos=np.concatenate(list(g.values()))[:,:3]
   entries[key]=dict(bounds=[f(pos,0).astype(float).round(5).tolist() for f in (np.min,np.max)],materials=list(g),sockets=v['sockets'],proxies=len(v['hulls']),near=sum(n for _,i,n in v['0'])//3,far=sum(n for _,i,n in v['1'])//3)
   if key in ground_fittings.KIT:entries[key]['bedding']=ground_fittings.KIT[key].copy()
@@ -301,6 +303,8 @@ def variants(rows,entries):
   if key.startswith('Ward'):extras[key]=curtain_band.fitted(key);continue
   if key.startswith('Soaker'):extras[key]=roofing.fitted(key);continue
   if key in builders:extras[key]=builders[key];continue
+  if key in roadway.variants:extras[key]=roadway.variants[key];continue
+  if key.startswith(('RoadPier_','RoadWing_')) or key==roadway.POST:extras[key]=roadway.fitted(key);continue
   if key in twyllbek.variants:extras[key]=twyllbek.variants[key];continue
   if key in reedcourt.variants:extras[key]=reedcourt.variants[key];continue
   if key in terrace_row.variants:extras[key]=terrace_row.variants[key];continue

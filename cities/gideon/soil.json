@@ -34,7 +34,7 @@
     ["^Giovesse( stair)?$", "ruin"],
     ["^(Gardens|Plaza)$", "twyllbek"],
     ["^(Smithy|Forge lean-to|Tenement 24)$", "soot"],
-    ["^(Causeway|Bridge seats|East Bridge|Fishmongers back court|Netmakers|Bathhouse|Bath gallery|Bath return|Dyer|Tenement (19|27|35|39|40))$", "canal"],
+    ["^(Causeway|Bridge seats|Bridge piers|Road walls|East Bridge|East Road|Watch Track|Fishmongers back court|Netmakers|Bathhouse|Bath gallery|Bath return|Dyer|Tenement (19|27|35|39|40))$", "canal"],
     ["^(Arena|(East|West|South) arena yard|Fighters passage|Tenement 41)$", "ring"],
     ["^(Court|Courthouse|Governor( wing -?1)?|Records|Dibellaseum|Cloister -?1|Temple)$", "civic"],
     ["^(Upper terraces|West promenade)$", "terrace"],
