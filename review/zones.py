@@ -41,9 +41,11 @@ def trace(scene,path,points):
  bykey=defaultdict(list)
  for i,row in enumerate(scene['layout']):bykey[row[0]].append(i)
  spatial=cKDTree(points[:,:2])
- with Path(path).open('rb') as src:
+ # A streaming build can supply exact local triangles per key.
+ from contextlib import nullcontext
+ with (nullcontext(path) if callable(path) else Path(path).open('rb')) as src:
   for key,ids in bykey.items():
-   tri=positions(src,scene['pieces'][key])
+   tri=src(key) if callable(src) else positions(src,scene['pieces'][key])
    if not len(tri):continue
    lo=tri.reshape(-1,3).min(0);hi=tri.reshape(-1,3).max(0)
    mid=(lo+hi)*.5

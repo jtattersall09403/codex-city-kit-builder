@@ -1,0 +1,83 @@
+{
+ "before": {
+  "fields": [
+   "ARGGidWatchStrongroom_lod_0",
+   16,
+   9070,
+   4246,
+   0,
+   7.68899917602539e-05,
+   285472
+  ],
+  "materials": {
+   "basalt": 144,
+   "worn": 876,
+   "wet": 708,
+   "patina": 794,
+   "shadow": 212,
+   "oldstone": 504,
+   "damp": 24,
+   "splash": 264,
+   "iron": 48,
+   "smoked": 168,
+   "earth": 168,
+   "oak": 80,
+   "endgrain": 48,
+   "brick": 96,
+   "glaze": 96,
+   "drift": 16
+  },
+  "nifSha256": "d19c200131ced094fb34a2766adb391bd35c14e28f0b7e6f310ef159b12829da",
+  "hulls": 25,
+  "sockets": [
+   [
+    "akatosh-recess",
+    1.514,
+    -2.035,
+    0.849,
+    0.0
+   ]
+  ]
+ },
+ "after": {
+  "fields": [
+   "ARGGidWatchStrongroom_lod_0",
+   17,
+   10278,
+   5720,
+   0,
+   3.28943133354187e-06,
+   328513
+  ],
+  "materials": {
+   "basalt": 750,
+   "worn": 876,
+   "wet": 708,
+   "patina": 794,
+   "shadow": 212,
+   "oldstone": 504,
+   "damp": 24,
+   "splash": 264,
+   "iron": 48,
+   "smoked": 168,
+   "earth": 168,
+   "oak": 80,
+   "endgrain": 48,
+   "brick": 96,
+   "glaze": 96,
+   "freestone": 868,
+   "drift": 16
+  },
+  "nifSha256": "835e754a20c2a7d9703f676eefc4f9eff7f2f9b4ef06545913f1cfa866e55f07",
+  "hulls": 25,
+  "sockets": [
+   [
+    "akatosh-recess",
+    1.514,
+    -2.035,
+    0.849,
+    0.0
+   ]
+  ]
+ }
+}

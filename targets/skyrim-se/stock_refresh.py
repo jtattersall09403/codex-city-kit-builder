@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 import argparse,json,os,hashlib
 from PIL import Image
 import finish,native_maps,surface_bake
-CHOICES=('freestone','ivory','basalt','leaf','amber','glaze','madder','shadow','moss','ashlar','flags')
+CHOICES=finish.refreshed_fields()
 
 def run(out,names,keep=False):
     out=Path(out).resolve()

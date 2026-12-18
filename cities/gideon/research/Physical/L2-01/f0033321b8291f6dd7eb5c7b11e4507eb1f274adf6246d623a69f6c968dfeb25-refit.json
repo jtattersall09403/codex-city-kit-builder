@@ -1,0 +1,7442 @@
+{
+ "registryChecked": 458,
+ "outsideCatalogue": [
+  "ArcadeRoof10",
+  "ArcadeRoof11",
+  "ArcadeRoof12",
+  "ArcadeRoof2",
+  "ArcadeRoof3",
+  "ArcadeRoof4",
+  "ArcadeRoof6",
+  "ArcadeRoof8",
+  "ArcadeRoof9",
+  "BackCourt5dafbac47f6f",
+  "BackCourt6b6eed701b8c",
+  "BackCourt8a45333b1681",
+  "BackCourt98d4c44e36be",
+  "BackCourta28e6b21fca5",
+  "BackCourtcbdaa1896f84",
+  "BackCourte7095eb16ea6",
+  "BackCourtf31a1ae581f2",
+  "BoatShoe",
+  "DormerPitch1",
+  "DormerPitch2",
+  "DormerPitch3",
+  "DucalPlain",
+  "FlagBand_basalt_3900_1040_724_780_0",
+  "FlagBand_basalt_3900_1040_724_780_1",
+  "FlagBand_basalt_4100_1040_724_780_0",
+  "FlagBand_basalt_4100_1040_724_780_1",
+  "FlagBand_freestone_3900_2760_721_560_0",
+  "FlagBand_freestone_3900_2760_721_560_1",
+  "FlagBand_freestone_4100_2760_721_560_0",
+  "FlagBand_freestone_4100_2760_721_560_1",
+  "FlagBand_patina_3900_3160_818_748_0",
+  "FlagBand_patina_3900_3160_818_748_1",
+  "FlagBand_patina_4100_3160_818_748_0",
+  "FlagBand_patina_4100_3160_818_748_1",
+  "Hip1x3",
+  "Hip1x5",
+  "Hip5x1",
+  "Hip5x2",
+  "Hip6x1",
+  "Hip6x2",
+  "Hip6x3",
+  "LeanReed683e70ed72",
+  "LeanReeda42762302a",
+  "LeanReedb84e873ce0",
+  "LeanTo6c2f42551856",
+  "LeanTo84f7a2867793",
+  "Lunettea3f6cf132c10",
+  "MarchJoint-9066",
+  "MarchJoint0",
+  "MarchJoint9066",
+  "MarketL",
+  "MarketOutfall",
+  "MarketOutfallR",
+  "MarketR",
+  "MarketRill",
+  "MarketStall",
+  "MarketWalk",
+  "Painter_1154_345_44",
+  "Painter_1363_161_50",
+  "Painter_1885_325_50",
+  "Painter_2117_234_50",
+  "Painter_2246_347_44",
+  "Painter_2732_347_44",
+  "Painter_2819_325_50",
+  "Painter_3271_191_44",
+  "Painter_3447_793_50",
+  "Painter_3579_161_50",
+  "Painter_414_840_44",
+  "Painter_438_148_44",
+  "Painter_5016_793_50",
+  "Painter_5384_701_50",
+  "Painter_899_161_50",
+  "PavementBed361983765627",
+  "PavementBed7271063e4bc3",
+  "PavementStair0301bfbaebad",
+  "PavementStairf84746d24f7a",
+  "PavementWalk4b78f3d346e8",
+  "PavementWalkac09276d8a70",
+  "Precinct426667G1",
+  "Precinct426667G2",
+  "Precinct426667G3",
+  "Precinct426667G4",
+  "Precinct426667G5",
+  "Precinct464000G1",
+  "Precinct464000G2",
+  "Precinct464000G3",
+  "Precinct464000G4",
+  "Precinct475000G1",
+  "Precinct475000G4",
+  "Precinct480000G1",
+  "Precinct480000G2",
+  "Precinct480000G3",
+  "Precinct487955G3",
+  "Precinct490000G1",
+  "Precinct490000G3",
+  "Precinct500000G2",
+  "Precinct500000G3",
+  "Precinct548000G1",
+  "ProcessionHinge242e6e4ebd",
+  "ProcessionHinge9d014b7c9e",
+  "ProcessionHingee12326a8de",
+  "ProcessionRunoff",
+  "RaftShoe",
+  "RimLink01e90679a922",
+  "RimLink0386486ca2d2",
+  "RimLink112ccb98fc7f",
+  "RimLink1e73f1f9e8d6",
+  "RimLink309fd8d678bb",
+  "RimLink359ed24ee8a8",
+  "RimLink3fed03d0150e",
+  "RimLink5b50df80aa",
+  "RimLink66eed430e441",
+  "RimLink6a1428cf30a6",
+  "RimLink6c2502f8e5ce",
+  "RimLink7cc872b1c48c",
+  "RimLink9eaa95a8176b",
+  "RimLinkb2d7eaf9a2",
+  "RimLinkc0e9c462464a",
+  "RimLinke049784493",
+  "RimLinkeb3094a62b51",
+  "Saddle70e0ea43be0f",
+  "Saddlea2b17b1c9c25",
+  "SoakerPitch1_3078_461",
+  "SoakerPitch1_3114_443",
+  "SoakerPitch2_3078_461",
+  "SoakerPitch2_3114_443",
+  "SoakerPitch2_3134_433",
+  "SoakerPitch3_3134_433",
+  "TideSeat5612D751",
+  "TideSeat6418D971",
+  "TideSeat8270D971",
+  "TideSeat9580D971",
+  "TieArch9d3a5dedf5",
+  "TieFallbc2cce3962",
+  "TieTilebc2cce3962",
+  "WardBondP3839724",
+  "WardBondP5410521",
+  "WardBrickPortal",
+  "WardCoping3600x3360",
+  "WardKnee3600x3360",
+  "WardLights",
+  "WardOchrePortal",
+  "WardOver3600x3360",
+  "WardParty3600x3360",
+  "WardReturnLF336024000002400000",
+  "WardReturnLJ336032572172604099",
+  "WardReturnLJ336036230012691191",
+  "WardReturnRF336024000002400000",
+  "WardReturnRJ336032572172604099",
+  "WardReturnRJ336036230012691191",
+  "WardScreen",
+  "WardShoe3600x3360",
+  "WardTiles3600x3360"
+ ],
+ "trials": [
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     2,
+     1
+    ],
+    "levels": 1,
+    "entry": 1,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 11,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     2,
+     1
+    ],
+    "levels": 2,
+    "entry": 1,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 17,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     2,
+     1
+    ],
+    "levels": 3,
+    "entry": 1,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 23,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     2,
+     2
+    ],
+    "levels": 1,
+    "entry": 1,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 15,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     2,
+     2
+    ],
+    "levels": 2,
+    "entry": 1,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 23,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     2,
+     2
+    ],
+    "levels": 3,
+    "entry": 1,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 31,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     2,
+     3
+    ],
+    "levels": 1,
+    "entry": 1,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 19,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     2,
+     3
+    ],
+    "levels": 2,
+    "entry": 1,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 29,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     2,
+     3
+    ],
+    "levels": 3,
+    "entry": 1,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 39,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     3,
+     1
+    ],
+    "levels": 1,
+    "entry": 2,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 14,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     3,
+     1
+    ],
+    "levels": 2,
+    "entry": 2,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 22,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     3,
+     1
+    ],
+    "levels": 3,
+    "entry": 2,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 30,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     3,
+     2
+    ],
+    "levels": 1,
+    "entry": 2,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 19,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     3,
+     2
+    ],
+    "levels": 2,
+    "entry": 2,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 29,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     3,
+     2
+    ],
+    "levels": 3,
+    "entry": 2,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 39,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     3,
+     3
+    ],
+    "levels": 1,
+    "entry": 2,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 24,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     3,
+     3
+    ],
+    "levels": 2,
+    "entry": 2,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 36,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     3,
+     3
+    ],
+    "levels": 3,
+    "entry": 2,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 48,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     5,
+     1
+    ],
+    "levels": 1,
+    "entry": 4,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 20,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     5,
+     1
+    ],
+    "levels": 2,
+    "entry": 4,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 32,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     5,
+     1
+    ],
+    "levels": 3,
+    "entry": 4,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 44,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     5,
+     2
+    ],
+    "levels": 1,
+    "entry": 4,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 27,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     5,
+     2
+    ],
+    "levels": 2,
+    "entry": 4,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 41,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     5,
+     2
+    ],
+    "levels": 3,
+    "entry": 4,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 55,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     5,
+     3
+    ],
+    "levels": 1,
+    "entry": 4,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 34,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     5,
+     3
+    ],
+    "levels": 2,
+    "entry": 4,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 50,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     5,
+     3
+    ],
+    "levels": 3,
+    "entry": 4,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 66,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     6,
+     1
+    ],
+    "levels": 1,
+    "entry": 5,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 23,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     6,
+     1
+    ],
+    "levels": 2,
+    "entry": 5,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 37,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     6,
+     1
+    ],
+    "levels": 3,
+    "entry": 5,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 51,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     6,
+     2
+    ],
+    "levels": 1,
+    "entry": 5,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 31,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     6,
+     2
+    ],
+    "levels": 2,
+    "entry": 5,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 47,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     6,
+     2
+    ],
+    "levels": 3,
+    "entry": 5,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 63,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     6,
+     3
+    ],
+    "levels": 1,
+    "entry": 5,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 39,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     6,
+     3
+    ],
+    "levels": 2,
+    "entry": 5,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 57,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     6,
+     3
+    ],
+    "levels": 3,
+    "entry": 5,
+    "style": [
+     "brick",
+     "ochre",
+     "plaster"
+    ]
+   },
+   "placements": 75,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 2,
+    "width": 5.68,
+    "abutting": true
+   },
+   "placements": 18,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 1,
+    "width": 5.68,
+    "porched": true
+   },
+   "placements": 15,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 1,
+    "width": 5.68,
+    "porched": false
+   },
+   "placements": 14,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 1,
+    "width": 6.49,
+    "porched": true
+   },
+   "placements": 19,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 1,
+    "width": 6.49,
+    "porched": false
+   },
+   "placements": 18,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 1,
+    "width": 7.43,
+    "porched": true
+   },
+   "placements": 19,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 1,
+    "width": 7.43,
+    "porched": false
+   },
+   "placements": 18,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 1,
+    "width": 8.7,
+    "porched": true
+   },
+   "placements": 19,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 1,
+    "width": 8.7,
+    "porched": false
+   },
+   "placements": 18,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 2,
+    "width": 5.68,
+    "porched": true
+   },
+   "placements": 19,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 2,
+    "width": 5.68,
+    "porched": false
+   },
+   "placements": 18,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 2,
+    "width": 6.49,
+    "porched": true
+   },
+   "placements": 23,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 2,
+    "width": 6.49,
+    "porched": false
+   },
+   "placements": 22,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 2,
+    "width": 7.43,
+    "porched": true
+   },
+   "placements": 23,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 2,
+    "width": 7.43,
+    "porched": false
+   },
+   "placements": 22,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 2,
+    "width": 8.7,
+    "porched": true
+   },
+   "placements": 23,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 2,
+    "width": 8.7,
+    "porched": false
+   },
+   "placements": 22,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 3,
+    "width": 5.68,
+    "porched": true
+   },
+   "placements": 23,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 3,
+    "width": 5.68,
+    "porched": false
+   },
+   "placements": 22,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 3,
+    "width": 6.49,
+    "porched": true
+   },
+   "placements": 27,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 3,
+    "width": 6.49,
+    "porched": false
+   },
+   "placements": 26,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 3,
+    "width": 7.43,
+    "porched": true
+   },
+   "placements": 27,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 3,
+    "width": 7.43,
+    "porched": false
+   },
+   "placements": 26,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 3,
+    "width": 8.7,
+    "porched": true
+   },
+   "placements": 27,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 3,
+    "width": 8.7,
+    "porched": false
+   },
+   "placements": 26,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 5,
+    "width": 5.68,
+    "porched": true
+   },
+   "placements": 31,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 5,
+    "width": 5.68,
+    "porched": false
+   },
+   "placements": 30,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 5,
+    "width": 6.49,
+    "porched": true
+   },
+   "placements": 35,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 5,
+    "width": 6.49,
+    "porched": false
+   },
+   "placements": 34,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 5,
+    "width": 7.43,
+    "porched": true
+   },
+   "placements": 35,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 5,
+    "width": 7.43,
+    "porched": false
+   },
+   "placements": 34,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 5,
+    "width": 8.7,
+    "porched": true
+   },
+   "placements": 35,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 5,
+    "width": 8.7,
+    "porched": false
+   },
+   "placements": 34,
+   "orientations": 4
+  },
+  {
+   "recipe": "gate",
+   "args": {
+    "left": 1,
+    "right": 1
+   },
+   "placements": 7,
+   "orientations": 4
+  },
+  {
+   "recipe": "gate",
+   "args": {
+    "left": 1,
+    "right": 3
+   },
+   "placements": 9,
+   "orientations": 4
+  },
+  {
+   "recipe": "gate",
+   "args": {
+    "left": 0,
+    "right": 5
+   },
+   "placements": 10,
+   "orientations": 4
+  },
+  {
+   "recipe": "quay",
+   "args": {
+    "bays": [
+     "warp",
+     "stairs",
+     "bitt"
+    ],
+    "drains": [
+     1
+    ],
+    "rub": [
+     0
+    ]
+   },
+   "placements": 7,
+   "orientations": 4
+  },
+  {
+   "recipe": "quay",
+   "args": {
+    "bays": [
+     "stairs",
+     "gauge",
+     "hoist",
+     "bitt",
+     "clear",
+     "warp"
+    ],
+    "drains": [
+     1
+    ],
+    "rub": [
+     0
+    ]
+   },
+   "placements": 12,
+   "orientations": 4
+  },
+  {
+   "recipe": "lodge",
+   "args": {},
+   "placements": 5,
+   "orientations": 4
+  },
+  {
+   "recipe": "customs",
+   "args": {},
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "repeat",
+   "args": {
+    "piece": "Causeway",
+    "count": 4,
+    "pitch": [
+     0,
+     4,
+     0
+    ]
+   },
+   "placements": 4,
+   "orientations": 4
+  },
+  {
+   "recipe": "repeat",
+   "args": {
+    "piece": "Walk",
+    "count": 4,
+    "pitch": [
+     0,
+     4,
+     0
+    ]
+   },
+   "placements": 4,
+   "orientations": 4
+  },
+  {
+   "recipe": "repeat",
+   "args": {
+    "piece": "Ruin",
+    "count": 4,
+    "pitch": [
+     6.4,
+     0,
+     0
+    ]
+   },
+   "placements": 4,
+   "orientations": 4
+  },
+  {
+   "recipe": "repeat",
+   "args": {
+    "piece": "Loggia",
+    "count": 4,
+    "pitch": [
+     3.2,
+     0,
+     0
+    ]
+   },
+   "placements": 4,
+   "orientations": 4
+  },
+  {
+   "recipe": "repeat",
+   "args": {
+    "piece": "Terrace",
+    "count": 4,
+    "pitch": [
+     3.2,
+     0,
+     0
+    ]
+   },
+   "placements": 4,
+   "orientations": 4
+  },
+  {
+   "recipe": "repeat",
+   "args": {
+    "piece": "Rail",
+    "count": 4,
+    "pitch": [
+     3.2,
+     0,
+     0
+    ]
+   },
+   "placements": 4,
+   "orientations": 4
+  },
+  {
+   "recipe": "repeat",
+   "args": {
+    "piece": "Colonnade",
+    "count": 4,
+    "pitch": [
+     3.2,
+     0,
+     0
+    ]
+   },
+   "placements": 4,
+   "orientations": 4
+  },
+  {
+   "recipe": "repeat",
+   "args": {
+    "piece": "Ropewalk",
+    "count": 4,
+    "pitch": [
+     0,
+     4,
+     0
+    ]
+   },
+   "placements": 4,
+   "orientations": 4
+  },
+  {
+   "recipe": "repeat",
+   "args": {
+    "piece": "ReedSide",
+    "count": 4,
+    "pitch": [
+     2.4,
+     0,
+     0
+    ]
+   },
+   "placements": 4,
+   "orientations": 4
+  },
+  {
+   "recipe": "repeat",
+   "args": {
+    "piece": "Order",
+    "count": 4,
+    "pitch": [
+     3.2,
+     0,
+     0
+    ]
+   },
+   "placements": 4,
+   "orientations": 4
+  },
+  {
+   "recipe": "repeat",
+   "args": {
+    "piece": "Twyllbek",
+    "count": 4,
+    "pitch": [
+     5.84,
+     0,
+     0
+    ]
+   },
+   "placements": 4,
+   "orientations": 4
+  },
+  {
+   "recipe": "repeat",
+   "args": {
+    "piece": "Viaduct",
+    "count": 4,
+    "pitch": [
+     0,
+     6.4,
+     0
+    ]
+   },
+   "placements": 4,
+   "orientations": 4
+  },
+  {
+   "recipe": "berth",
+   "args": {
+    "craft": "coaster"
+   },
+   "placements": 15,
+   "orientations": 4
+  },
+  {
+   "recipe": "berth",
+   "args": {
+    "craft": "twin"
+   },
+   "placements": 12,
+   "orientations": 4
+  },
+  {
+   "recipe": "berth",
+   "args": {
+    "craft": "lighter"
+   },
+   "placements": 10,
+   "orientations": 4
+  },
+  {
+   "recipe": "landing",
+   "args": {
+    "craft": "Canoe",
+    "light": true
+   },
+   "placements": 6,
+   "orientations": 4
+  },
+  {
+   "recipe": "landing",
+   "args": {
+    "craft": "Canoe",
+    "light": false
+   },
+   "placements": 5,
+   "orientations": 4
+  },
+  {
+   "recipe": "landing",
+   "args": {
+    "craft": "Canoe",
+    "host": true
+   },
+   "placements": 7,
+   "orientations": 4
+  },
+  {
+   "recipe": "landing",
+   "args": {
+    "craft": "TailRaft",
+    "light": true
+   },
+   "placements": 6,
+   "orientations": 4
+  },
+  {
+   "recipe": "landing",
+   "args": {
+    "craft": "TailRaft",
+    "light": false
+   },
+   "placements": 5,
+   "orientations": 4
+  },
+  {
+   "recipe": "landing",
+   "args": {
+    "craft": "TailRaft",
+    "host": true
+   },
+   "placements": 7,
+   "orientations": 4
+  },
+  {
+   "recipe": "landing",
+   "args": {
+    "craft": "Wherry",
+    "light": true
+   },
+   "placements": 6,
+   "orientations": 4
+  },
+  {
+   "recipe": "landing",
+   "args": {
+    "craft": "Wherry",
+    "light": false
+   },
+   "placements": 5,
+   "orientations": 4
+  },
+  {
+   "recipe": "landing",
+   "args": {
+    "craft": "Wherry",
+    "host": true
+   },
+   "placements": 7,
+   "orientations": 4
+  },
+  {
+   "recipe": "landing",
+   "args": {
+    "craft": "Ferry",
+    "light": true
+   },
+   "placements": 6,
+   "orientations": 4
+  },
+  {
+   "recipe": "landing",
+   "args": {
+    "craft": "Ferry",
+    "light": false
+   },
+   "placements": 5,
+   "orientations": 4
+  },
+  {
+   "recipe": "landing",
+   "args": {
+    "craft": "Ferry",
+    "host": true
+   },
+   "placements": 7,
+   "orientations": 4
+  },
+  {
+   "recipe": "slip",
+   "args": {
+    "craft": "Canoe"
+   },
+   "placements": 8,
+   "orientations": 4
+  },
+  {
+   "recipe": "slip",
+   "args": {
+    "craft": "TailRaft"
+   },
+   "placements": 8,
+   "orientations": 4
+  },
+  {
+   "recipe": "ruin-gate",
+   "args": {
+    "left": 2,
+    "right": 1,
+    "standing": 1,
+    "armorial": "defaced"
+   },
+   "placements": 12,
+   "orientations": 4
+  },
+  {
+   "recipe": "ruin-gate",
+   "args": {
+    "left": 2,
+    "right": 1,
+    "standing": 1,
+    "armorial": "plain"
+   },
+   "placements": 12,
+   "orientations": 4
+  },
+  {
+   "recipe": "ruin-gate",
+   "args": {
+    "left": 1,
+    "right": 2,
+    "standing": -1,
+    "buttresses": true,
+    "debris": true
+   },
+   "placements": 12,
+   "orientations": 4
+  },
+  {
+   "recipe": "ruin-gate",
+   "args": {
+    "left": 3,
+    "right": 1,
+    "standing": 1,
+    "debris": false
+   },
+   "placements": 11,
+   "orientations": 4
+  },
+  {
+   "recipe": "ruins",
+   "args": {
+    "width": 3,
+    "depth": 4,
+    "raised": false,
+    "damage": "legacy",
+    "phase": 3
+   },
+   "placements": 22,
+   "orientations": 4
+  },
+  {
+   "recipe": "ruins",
+   "args": {
+    "width": 3,
+    "depth": 4,
+    "raised": false,
+    "damage": "breach",
+    "phase": 3
+   },
+   "placements": 22,
+   "orientations": 4
+  },
+  {
+   "recipe": "ruins",
+   "args": {
+    "width": 3,
+    "depth": 4,
+    "raised": false,
+    "damage": "fallen",
+    "phase": 3
+   },
+   "placements": 22,
+   "orientations": 4
+  },
+  {
+   "recipe": "garden",
+   "args": {
+    "bays": 5,
+    "broken": [
+     1,
+     3
+    ],
+    "openings": [
+     0
+    ]
+   },
+   "placements": 9,
+   "orientations": 4
+  },
+  {
+   "recipe": "bridge",
+   "args": {
+    "count": 3,
+    "arched": false
+   },
+   "placements": 5,
+   "orientations": 4
+  },
+  {
+   "recipe": "boardwalk",
+   "args": {
+    "nodes": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      12
+     ],
+     [
+      11,
+      12
+     ],
+     [
+      11,
+      0
+     ]
+    ]
+   },
+   "placements": 25,
+   "orientations": 4
+  },
+  {
+   "recipe": "flight",
+   "args": {
+    "start": [
+     0,
+     0,
+     0
+    ],
+    "end": [
+     3,
+     6,
+     1.7399999999999998
+    ],
+    "lo": 0,
+    "hi": 0
+   },
+   "placements": 36,
+   "orientations": 4
+  },
+  {
+   "recipe": "terrace",
+   "args": {
+    "points": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      9.600000000000001,
+      0
+     ],
+     [
+      10,
+      9.600000000000001,
+      0
+     ]
+    ]
+   },
+   "placements": 18,
+   "orientations": 4
+  },
+  {
+   "recipe": "ruins",
+   "args": {
+    "width": 5,
+    "depth": 6,
+    "raised": true,
+    "damage": "legacy",
+    "phase": 5
+   },
+   "placements": 67,
+   "orientations": 4
+  },
+  {
+   "recipe": "ruins",
+   "args": {
+    "width": 5,
+    "depth": 6,
+    "raised": true,
+    "damage": "breach",
+    "phase": 5
+   },
+   "placements": 67,
+   "orientations": 4
+  },
+  {
+   "recipe": "ruins",
+   "args": {
+    "width": 5,
+    "depth": 6,
+    "raised": true,
+    "damage": "fallen",
+    "phase": 5
+   },
+   "placements": 67,
+   "orientations": 4
+  },
+  {
+   "recipe": "garden",
+   "args": {
+    "bays": 7,
+    "broken": [
+     1,
+     3
+    ],
+    "openings": [
+     0
+    ]
+   },
+   "placements": 13,
+   "orientations": 4
+  },
+  {
+   "recipe": "bridge",
+   "args": {
+    "count": 5,
+    "arched": true
+   },
+   "placements": 7,
+   "orientations": 4
+  },
+  {
+   "recipe": "boardwalk",
+   "args": {
+    "nodes": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      20
+     ],
+     [
+      11,
+      20
+     ],
+     [
+      11,
+      0
+     ]
+    ]
+   },
+   "placements": 33,
+   "orientations": 4
+  },
+  {
+   "recipe": "flight",
+   "args": {
+    "start": [
+     0,
+     0,
+     0
+    ],
+    "end": [
+     5,
+     10,
+     2.9
+    ],
+    "lo": 0,
+    "hi": 0
+   },
+   "placements": 57,
+   "orientations": 4
+  },
+  {
+   "recipe": "terrace",
+   "args": {
+    "points": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      16.0,
+      0
+     ],
+     [
+      10,
+      16.0,
+      0
+     ]
+    ]
+   },
+   "placements": 25,
+   "orientations": 4
+  },
+  {
+   "recipe": "ruins",
+   "args": {
+    "width": 7,
+    "depth": 8,
+    "raised": true,
+    "damage": "legacy",
+    "phase": 7
+   },
+   "placements": 83,
+   "orientations": 4
+  },
+  {
+   "recipe": "ruins",
+   "args": {
+    "width": 7,
+    "depth": 8,
+    "raised": true,
+    "damage": "breach",
+    "phase": 7
+   },
+   "placements": 83,
+   "orientations": 4
+  },
+  {
+   "recipe": "ruins",
+   "args": {
+    "width": 7,
+    "depth": 8,
+    "raised": true,
+    "damage": "fallen",
+    "phase": 7
+   },
+   "placements": 83,
+   "orientations": 4
+  },
+  {
+   "recipe": "garden",
+   "args": {
+    "bays": 9,
+    "broken": [
+     1,
+     3
+    ],
+    "openings": [
+     0
+    ]
+   },
+   "placements": 17,
+   "orientations": 4
+  },
+  {
+   "recipe": "bridge",
+   "args": {
+    "count": 7,
+    "arched": true
+   },
+   "placements": 9,
+   "orientations": 4
+  },
+  {
+   "recipe": "boardwalk",
+   "args": {
+    "nodes": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      28
+     ],
+     [
+      11,
+      28
+     ],
+     [
+      11,
+      0
+     ]
+    ]
+   },
+   "placements": 41,
+   "orientations": 4
+  },
+  {
+   "recipe": "flight",
+   "args": {
+    "start": [
+     0,
+     0,
+     0
+    ],
+    "end": [
+     7,
+     14,
+     4.06
+    ],
+    "lo": 0,
+    "hi": 0
+   },
+   "placements": 75,
+   "orientations": 4
+  },
+  {
+   "recipe": "terrace",
+   "args": {
+    "points": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      22.400000000000002,
+      0
+     ],
+     [
+      10,
+      22.400000000000002,
+      0
+     ]
+    ]
+   },
+   "placements": 31,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     2,
+     2
+    ],
+    "levels": 2,
+    "roof": "pitch",
+    "style": [
+     "brick",
+     "plaster"
+    ],
+    "dormers": [
+     0
+    ],
+    "balcony": [
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "placements": 27,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     3,
+     2
+    ],
+    "levels": 2,
+    "roof": "pitch",
+    "style": [
+     "brick",
+     "plaster"
+    ],
+    "dormers": [
+     0
+    ],
+    "balcony": [
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "placements": 33,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     4,
+     2
+    ],
+    "levels": 2,
+    "roof": "pitch",
+    "style": [
+     "brick",
+     "plaster"
+    ],
+    "dormers": [
+     0
+    ],
+    "balcony": [
+     [
+      3,
+      1
+     ]
+    ]
+   },
+   "placements": 39,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     3,
+     1
+    ],
+    "levels": 2,
+    "roof": "pitch",
+    "style": [
+     "brick",
+     "plaster"
+    ],
+    "dormers": [
+     0
+    ],
+    "balcony": [
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "placements": 26,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     2,
+     1
+    ],
+    "levels": 2,
+    "roof": "pitch",
+    "style": [
+     "brick",
+     "plaster"
+    ],
+    "dormers": [
+     0
+    ],
+    "balcony": [
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "placements": 21,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     4,
+     3
+    ],
+    "levels": 2,
+    "roof": "pitch",
+    "style": [
+     "brick",
+     "plaster"
+    ],
+    "dormers": [
+     0
+    ],
+    "balcony": [
+     [
+      3,
+      1
+     ]
+    ]
+   },
+   "placements": 47,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     11,
+     3
+    ],
+    "levels": 2,
+    "style": [
+     "ashlar"
+    ],
+    "blank": [
+     2
+    ],
+    "shop": {
+     "service": "trade",
+     "lit": true,
+     "shade": true
+    }
+   },
+   "placements": 99,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     4,
+     3
+    ],
+    "levels": 2,
+    "style": [
+     "ochre"
+    ],
+    "blank": [
+     2
+    ],
+    "shop": {
+     "service": "trade",
+     "lit": true,
+     "shade": true
+    }
+   },
+   "placements": 50,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     4,
+     2
+    ],
+    "levels": 2,
+    "style": [
+     "plaster"
+    ],
+    "blank": [
+     2
+    ],
+    "shop": {
+     "service": "trade",
+     "lit": true,
+     "shade": true
+    }
+   },
+   "placements": 42,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     7,
+     3
+    ],
+    "levels": 2,
+    "style": [
+     "brick"
+    ],
+    "blank": [
+     2
+    ],
+    "shop": {
+     "service": "trade",
+     "lit": true,
+     "shade": true
+    }
+   },
+   "placements": 71,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     8,
+     3
+    ],
+    "levels": 2,
+    "style": [
+     "ashlar"
+    ],
+    "blank": [
+     2
+    ],
+    "shop": {
+     "service": "trade",
+     "lit": true,
+     "shade": true
+    }
+   },
+   "placements": 78,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     2,
+     4
+    ],
+    "levels": 2,
+    "style": [
+     "ochre"
+    ],
+    "blank": [
+     2
+    ],
+    "shop": {
+     "service": "trade",
+     "lit": true,
+     "shade": true
+    }
+   },
+   "placements": 42,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     3,
+     2
+    ],
+    "raised": true,
+    "shop": {
+     "waste": true
+    }
+   },
+   "placements": 34,
+   "orientations": 4
+  },
+  {
+   "recipe": "terrace-row",
+   "args": {
+    "plots": [
+     {
+      "name": "West",
+      "width": 3
+     },
+     {
+      "name": "Middle",
+      "width": 4,
+      "style": [
+       "ashlar",
+       "ochre"
+      ],
+      "chimney": false
+     },
+     {
+      "name": "East",
+      "width": 3
+     }
+    ],
+    "knots": [
+     [
+      0,
+      2.76
+     ],
+     [
+      3.1,
+      2.76
+     ],
+     [
+      12,
+      3.94
+     ],
+     [
+      24.31,
+      5.24
+     ],
+     [
+      32,
+      5.51
+     ]
+    ],
+    "pitch": 0.31
+   },
+   "placements": 81,
+   "orientations": 4
+  },
+  {
+   "recipe": "gate",
+   "args": {
+    "left": 1,
+    "right": 2,
+    "roof": false
+   },
+   "placements": 8,
+   "orientations": 4
+  },
+  {
+   "recipe": "forecourt",
+   "args": {},
+   "placements": 34,
+   "orientations": 4
+  },
+  {
+   "recipe": "portico",
+   "args": {},
+   "placements": 24,
+   "orientations": 4
+  },
+  {
+   "recipe": "council",
+   "args": {},
+   "placements": 51,
+   "orientations": 4
+  },
+  {
+   "recipe": "watercourt",
+   "args": {},
+   "placements": 12,
+   "orientations": 4
+  },
+  {
+   "recipe": "pit",
+   "args": {},
+   "placements": 1,
+   "orientations": 4
+  },
+  {
+   "recipe": "shelter",
+   "args": {},
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "lookout",
+   "args": {},
+   "placements": 3,
+   "orientations": 4
+  },
+  {
+   "recipe": "portico",
+   "args": {
+    "count": 2
+   },
+   "placements": 9,
+   "orientations": 4
+  },
+  {
+   "recipe": "portico",
+   "args": {
+    "count": 3
+   },
+   "placements": 12,
+   "orientations": 4
+  },
+  {
+   "recipe": "portico",
+   "args": {
+    "count": 4
+   },
+   "placements": 15,
+   "orientations": 4
+  },
+  {
+   "recipe": "portico",
+   "args": {
+    "count": 5
+   },
+   "placements": 18,
+   "orientations": 4
+  },
+  {
+   "recipe": "portico",
+   "args": {
+    "count": 6
+   },
+   "placements": 21,
+   "orientations": 4
+  },
+  {
+   "recipe": "portico",
+   "args": {
+    "count": 7
+   },
+   "placements": 24,
+   "orientations": 4
+  },
+  {
+   "recipe": "portico",
+   "args": {
+    "count": 8
+   },
+   "placements": 27,
+   "orientations": 4
+  },
+  {
+   "recipe": "portico",
+   "args": {
+    "count": 9
+   },
+   "placements": 30,
+   "orientations": 4
+  },
+  {
+   "recipe": "portico",
+   "args": {
+    "count": 10
+   },
+   "placements": 33,
+   "orientations": 4
+  },
+  {
+   "recipe": "portico",
+   "args": {
+    "count": 11
+   },
+   "placements": 36,
+   "orientations": 4
+  },
+  {
+   "recipe": "portico",
+   "args": {
+    "count": 12
+   },
+   "placements": 39,
+   "orientations": 4
+  },
+  {
+   "recipe": "south-watch",
+   "args": {},
+   "placements": 12,
+   "orientations": 4
+  },
+  {
+   "recipe": "south-watch",
+   "args": {
+    "shore": false,
+    "cache": false
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "south-watch",
+   "args": {
+    "bays": 1,
+    "start": 9,
+    "depth": 1.23,
+    "distance": 25
+   },
+   "placements": 11,
+   "orientations": 4
+  },
+  {
+   "recipe": "south-watch",
+   "args": {
+    "bays": 8,
+    "start": 23,
+    "cache": false
+   },
+   "placements": 14,
+   "orientations": 4
+  },
+  {
+   "recipe": "watchwalk",
+   "args": {},
+   "placements": 67,
+   "orientations": 4
+  },
+  {
+   "recipe": "watchwalk",
+   "args": {
+    "count": 3,
+    "stair": 2,
+    "standards": false
+   },
+   "placements": 46,
+   "orientations": 4
+  },
+  {
+   "recipe": "watchwalk",
+   "args": {
+    "count": 8,
+    "stair": 6,
+    "defences": false,
+    "ivy": false
+   },
+   "placements": 81,
+   "orientations": 4
+  },
+  {
+   "recipe": "watchwalk",
+   "args": {
+    "count": 12,
+    "lower": false,
+    "roof": false
+   },
+   "placements": 81,
+   "orientations": 4
+  },
+  {
+   "recipe": "council",
+   "args": {
+    "temple": true
+   },
+   "placements": 51,
+   "orientations": 4
+  },
+  {
+   "recipe": "portico",
+   "args": {
+    "count": 3,
+    "roof": false
+   },
+   "placements": 11,
+   "orientations": 4
+  },
+  {
+   "recipe": "cloister",
+   "args": {
+    "count": 2
+   },
+   "placements": 55,
+   "orientations": 4
+  },
+  {
+   "recipe": "cloister",
+   "args": {
+    "count": 3
+   },
+   "placements": 70,
+   "orientations": 4
+  },
+  {
+   "recipe": "cloister",
+   "args": {
+    "count": 5
+   },
+   "placements": 100,
+   "orientations": 4
+  },
+  {
+   "recipe": "row",
+   "args": {
+    "depth": 1,
+    "plots": [
+     {
+      "name": "0",
+      "width": 2,
+      "levels": 2
+     },
+     {
+      "name": "1",
+      "width": 3,
+      "levels": 3
+     },
+     {
+      "name": "2",
+      "width": 2,
+      "levels": 3
+     },
+     {
+      "name": "3",
+      "width": 4,
+      "levels": 1
+     }
+    ]
+   },
+   "placements": 93,
+   "orientations": 4
+  },
+  {
+   "recipe": "row",
+   "args": {
+    "depth": 2,
+    "plots": [
+     {
+      "name": "0",
+      "width": 2,
+      "levels": 2
+     },
+     {
+      "name": "1",
+      "width": 3,
+      "levels": 3
+     },
+     {
+      "name": "2",
+      "width": 2,
+      "levels": 3
+     },
+     {
+      "name": "3",
+      "width": 4,
+      "levels": 1
+     }
+    ]
+   },
+   "placements": 116,
+   "orientations": 4
+  },
+  {
+   "recipe": "row",
+   "args": {
+    "depth": 3,
+    "plots": [
+     {
+      "name": "0",
+      "width": 2,
+      "levels": 2
+     },
+     {
+      "name": "1",
+      "width": 3,
+      "levels": 3
+     },
+     {
+      "name": "2",
+      "width": 2,
+      "levels": 3
+     },
+     {
+      "name": "3",
+      "width": 4,
+      "levels": 1
+     }
+    ]
+   },
+   "placements": 139,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-general",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trade",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "market",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "moneylender",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-blacksmith",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "smith",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "anvil",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "forge",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "grindstone",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "armour-workbench",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "smelter",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "repair",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-apothecary",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "apothecary",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "alchemy-lab",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "healer",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "cure",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-innkeeper",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "tavern",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "cooking-pot",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "oven",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "inn-room",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "lodging",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "beds",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "free-bed",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "player-home",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-spells",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "spells",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "spell-tome",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "arcane-enchanter",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "staff-enchanter",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "altar-power",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "standing-stone",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "atronach-forge",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-fletcher",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-clothier",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-tailor",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "clothier",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-jeweller",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-bookseller",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "skill-book",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-hunter",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "tanning-rack",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "boat-stop",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "boat",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "ferry",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "boatwright",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "coach-stop",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "rootworm-stop",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trainer",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "train",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "teach",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "guild-hall",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "follower",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "shrine-blessing",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "shrine",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "temple",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "communion",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "blessing",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "word-wall",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "council",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "court",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "licence-office",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "customs",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "company",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "factor",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "weaver",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "dyer",
+    "board": "shield"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-general",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trade",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "market",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "moneylender",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-blacksmith",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "smith",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "anvil",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "forge",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "grindstone",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "armour-workbench",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "smelter",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "repair",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-apothecary",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "apothecary",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "alchemy-lab",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "healer",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "cure",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-innkeeper",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "tavern",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "cooking-pot",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "oven",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "inn-room",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "lodging",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "beds",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "free-bed",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "player-home",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-spells",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "spells",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "spell-tome",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "arcane-enchanter",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "staff-enchanter",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "altar-power",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "standing-stone",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "atronach-forge",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-fletcher",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-clothier",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-tailor",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "clothier",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-jeweller",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-bookseller",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "skill-book",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-hunter",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "tanning-rack",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "boat-stop",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "boat",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "ferry",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "boatwright",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "coach-stop",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "rootworm-stop",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trainer",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "train",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "teach",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "guild-hall",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "follower",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "shrine-blessing",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "shrine",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "temple",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "communion",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "blessing",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "word-wall",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "council",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "court",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "licence-office",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "customs",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "company",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "factor",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "weaver",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "dyer",
+    "board": "round"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-general",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trade",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "market",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "moneylender",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-blacksmith",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "smith",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "anvil",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "forge",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "grindstone",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "armour-workbench",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "smelter",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "repair",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-apothecary",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "apothecary",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "alchemy-lab",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "healer",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "cure",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-innkeeper",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "tavern",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "cooking-pot",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "oven",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "inn-room",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "lodging",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "beds",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "free-bed",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "player-home",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-spells",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "spells",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "spell-tome",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "arcane-enchanter",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "staff-enchanter",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "altar-power",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "standing-stone",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "atronach-forge",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-fletcher",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-clothier",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-tailor",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "clothier",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-jeweller",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-bookseller",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "skill-book",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trader-hunter",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "tanning-rack",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "boat-stop",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "boat",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "ferry",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "boatwright",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "coach-stop",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "rootworm-stop",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "trainer",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "train",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "teach",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "guild-hall",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "follower",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "shrine-blessing",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "shrine",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "temple",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "communion",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "blessing",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "word-wall",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "council",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "court",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "licence-office",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "customs",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "company",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "factor",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "weaver",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "sign",
+   "args": {
+    "service_id": "dyer",
+    "board": "bound"
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "outshut",
+   "args": {
+    "width": 4.45,
+    "depth": 3.6,
+    "rise": 1.41
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "outshut",
+   "args": {
+    "width": 5.5,
+    "depth": 4.24,
+    "rise": 1.83
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "outshut",
+   "args": {
+    "width": 7.62,
+    "depth": 5.71,
+    "rise": 2.571
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "records-board",
+   "args": {
+    "bell": -1
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "records-board",
+   "args": {
+    "bell": 0
+   },
+   "placements": 1,
+   "orientations": 4
+  },
+  {
+   "recipe": "records-board",
+   "args": {
+    "bell": 1
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "ducal-pedestal",
+   "args": {
+    "steps": false
+   },
+   "placements": 1,
+   "orientations": 4
+  },
+  {
+   "recipe": "ducal-pedestal",
+   "args": {
+    "steps": true
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "garden",
+   "args": {
+    "bays": 5,
+    "truncated": true
+   },
+   "placements": 11,
+   "orientations": 4
+  },
+  {
+   "recipe": "topal-factor",
+   "args": {},
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "topal-factor",
+   "args": {
+    "height": 3.61
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "paving-field",
+   "args": {
+    "width": 8.2,
+    "bands": [
+     [
+      3.16,
+      "patina",
+      0.818,
+      0.748
+     ],
+     [
+      1.04,
+      "basalt",
+      0.724,
+      0.78
+     ],
+     [
+      2.76,
+      "freestone",
+      0.721,
+      0.56
+     ]
+    ]
+   },
+   "placements": 6,
+   "orientations": 4
+  },
+  {
+   "recipe": "paving-field",
+   "args": {
+    "width": 15.6,
+    "bands": [
+     [
+      3.16,
+      "patina",
+      0.818,
+      0.748
+     ],
+     [
+      1.04,
+      "basalt",
+      0.724,
+      0.78
+     ],
+     [
+      2.76,
+      "freestone",
+      0.721,
+      0.56
+     ]
+    ]
+   },
+   "placements": 12,
+   "orientations": 4
+  },
+  {
+   "recipe": "market-walk",
+   "args": {
+    "n": 4,
+    "stalls": [
+     0,
+     3
+    ],
+    "lamps": [
+     2
+    ],
+    "growth": [
+     1
+    ]
+   },
+   "placements": 18,
+   "orientations": 4
+  },
+  {
+   "recipe": "market-walk",
+   "args": {
+    "n": 7,
+    "stalls": [
+     0,
+     6
+    ],
+    "lamps": [
+     2
+    ],
+    "growth": [
+     1
+    ]
+   },
+   "placements": 27,
+   "orientations": 4
+  },
+  {
+   "recipe": "market-row",
+   "args": {
+    "plots": [
+     {
+      "name": "0",
+      "width": 3
+     },
+     {
+      "name": "1",
+      "width": 3
+     }
+    ],
+    "knots": [
+     [
+      0,
+      3.8
+     ],
+     [
+      19.200000000000003,
+      3.8
+     ]
+    ],
+    "stalls": [
+     0,
+     5
+    ],
+    "drainage": true,
+    "datum": -0.035
+   },
+   "placements": 83,
+   "orientations": 4
+  },
+  {
+   "recipe": "market-row",
+   "args": {
+    "plots": [
+     {
+      "name": "0",
+      "width": 4
+     },
+     {
+      "name": "1",
+      "width": 3
+     },
+     {
+      "name": "2",
+      "width": 4
+     }
+    ],
+    "knots": [
+     [
+      0,
+      3.8
+     ],
+     [
+      35.2,
+      3.8
+     ]
+    ],
+    "stalls": [
+     0,
+     10
+    ],
+    "drainage": true,
+    "datum": -0.035
+   },
+   "placements": 143,
+   "orientations": 4
+  },
+  {
+   "recipe": "curtain-band",
+   "args": {
+    "runs": [
+     {
+      "spans": [
+       6.4,
+       6.4,
+       6.4
+      ],
+      "turn": 0,
+      "depth": 3.36,
+      "pitch": 3.6,
+      "homes": [
+       {
+        "name": "Home0",
+        "face": "brick",
+        "door": 0,
+        "gallery": 0
+       },
+       {
+        "name": "Home1",
+        "face": "ochre",
+        "door": 1,
+        "gallery": 0
+       }
+      ]
+     },
+     {
+      "spans": [
+       6.4,
+       6.4,
+       6.4
+      ],
+      "turn": 22,
+      "depth": 3.36,
+      "pitch": 3.6,
+      "homes": [
+       {
+        "name": "Home2",
+        "face": "brick",
+        "door": 0,
+        "gallery": 1
+       },
+       {
+        "name": "Home3",
+        "face": "ochre",
+        "door": 1,
+        "gallery": 1
+       }
+      ]
+     }
+    ]
+   },
+   "placements": 71,
+   "orientations": 4
+  },
+  {
+   "recipe": "curtain-band",
+   "args": {
+    "runs": [
+     {
+      "spans": [
+       6.4,
+       6.4,
+       6.4
+      ],
+      "turn": 0,
+      "depth": 3.36,
+      "pitch": 3.6,
+      "homes": [
+       {
+        "name": "Home0",
+        "face": "brick",
+        "door": 0,
+        "gallery": 0
+       },
+       {
+        "name": "Home1",
+        "face": "ochre",
+        "door": 1,
+        "gallery": 0
+       }
+      ]
+     },
+     {
+      "spans": [
+       6.4,
+       6.4,
+       6.4
+      ],
+      "turn": 31,
+      "depth": 3.36,
+      "pitch": 3.6,
+      "homes": [
+       {
+        "name": "Home2",
+        "face": "brick",
+        "door": 0,
+        "gallery": 1
+       },
+       {
+        "name": "Home3",
+        "face": "ochre",
+        "door": 1,
+        "gallery": 1
+       }
+      ]
+     }
+    ]
+   },
+   "placements": 71,
+   "orientations": 4
+  },
+  {
+   "recipe": "stair-flanks",
+   "args": {},
+   "placements": 8,
+   "orientations": 4
+  },
+  {
+   "recipe": "ceremonial-stair",
+   "args": {
+    "axis": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      9,
+      3.9
+     ],
+     [
+      0,
+      10.6,
+      3.9
+     ],
+     [
+      -0.5184000000000001,
+      12.13481641898958,
+      3.9
+     ],
+     [
+      -3.9744,
+      22.366925878920117,
+      8.7
+     ]
+    ]
+   },
+   "placements": 101,
+   "orientations": 4
+  },
+  {
+   "recipe": "ceremonial-stair",
+   "args": {
+    "axis": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      9,
+      3.9
+     ],
+     [
+      0,
+      10.6,
+      3.9
+     ],
+     [
+      0.3402,
+      12.183876245165639,
+      3.9
+     ],
+     [
+      2.6082,
+      22.743051212936557,
+      8.7
+     ]
+    ]
+   },
+   "placements": 101,
+   "orientations": 4
+  },
+  {
+   "recipe": "ceremonial-stair",
+   "args": {
+    "axis": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      9,
+      3.9
+     ],
+     [
+      0,
+      10.6,
+      3.9
+     ],
+     [
+      0.0,
+      12.219999999999999,
+      3.9
+     ],
+     [
+      0.0,
+      23.02,
+      8.7
+     ]
+    ]
+   },
+   "placements": 101,
+   "orientations": 4
+  },
+  {
+   "recipe": "street-tie",
+   "args": {
+    "seq": [
+     [
+      [
+       0,
+       0
+      ]
+     ],
+     [
+      [
+       0,
+       4
+      ]
+     ]
+    ],
+    "profile": "arch"
+   },
+   "placements": 1,
+   "orientations": 4
+  },
+  {
+   "recipe": "street-tie",
+   "args": {
+    "seq": [
+     [
+      [
+       2.7,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     [
+      [
+       2.7,
+       4
+      ],
+      [
+       0,
+       4
+      ]
+     ]
+    ],
+    "profile": "tile"
+   },
+   "placements": 1,
+   "orientations": 4
+  },
+  {
+   "recipe": "street-tie",
+   "args": {
+    "seq": [
+     [
+      [
+       2.7,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     [
+      [
+       2.7,
+       4
+      ],
+      [
+       0,
+       4
+      ]
+     ]
+    ],
+    "profile": "fall"
+   },
+   "placements": 1,
+   "orientations": 4
+  },
+  {
+   "recipe": "common",
+   "args": {},
+   "placements": 3,
+   "orientations": 4
+  },
+  {
+   "recipe": "pier-repair",
+   "args": {
+    "side": -1
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "pier-repair",
+   "args": {
+    "side": 1
+   },
+   "placements": 2,
+   "orientations": 4
+  },
+  {
+   "recipe": "quay",
+   "args": {
+    "bays": [
+     "warp",
+     "stairs",
+     "bitt"
+    ],
+    "rings": [
+     0
+    ],
+    "wear": [
+     2
+    ]
+   },
+   "placements": 8,
+   "orientations": 4
+  },
+  {
+   "recipe": "lodge",
+   "args": {
+    "trim": "Spate",
+    "offset": 0
+   },
+   "placements": 5,
+   "orientations": 4
+  },
+  {
+   "recipe": "lodge",
+   "args": {
+    "trim": "Ripple",
+    "offset": 1
+   },
+   "placements": 5,
+   "orientations": 4
+  },
+  {
+   "recipe": "lodge",
+   "args": {
+    "trim": "Fork",
+    "offset": 2
+   },
+   "placements": 5,
+   "orientations": 4
+  },
+  {
+   "recipe": "doorway",
+   "args": {
+    "step": "Bow",
+    "boot": 1,
+    "walk": "Fan",
+    "font": [
+     -3.2,
+     "Oval"
+    ],
+    "pipe": [
+     3.348,
+     "Fine",
+     1
+    ]
+   },
+   "placements": 7,
+   "orientations": 4
+  },
+  {
+   "recipe": "doorway",
+   "args": {
+    "step": "Bow",
+    "boot": 1,
+    "walk": "Fan",
+    "font": [
+     -3.2,
+     "Oval"
+    ],
+    "pipe": [
+     3.348,
+     "Long",
+     1
+    ]
+   },
+   "placements": 7,
+   "orientations": 4
+  },
+  {
+   "recipe": "doorway",
+   "args": {
+    "step": "Narrow",
+    "boot": 1,
+    "walk": "Fan",
+    "font": [
+     -3.2,
+     "Oval"
+    ],
+    "pipe": [
+     3.348,
+     "Fine",
+     1
+    ]
+   },
+   "placements": 7,
+   "orientations": 4
+  },
+  {
+   "recipe": "doorway",
+   "args": {
+    "step": "Narrow",
+    "boot": 1,
+    "walk": "Fan",
+    "font": [
+     -3.2,
+     "Oval"
+    ],
+    "pipe": [
+     3.348,
+     "Long",
+     1
+    ]
+   },
+   "placements": 7,
+   "orientations": 4
+  },
+  {
+   "recipe": "doorway",
+   "args": {
+    "step": "Set",
+    "boot": 1,
+    "walk": "Fan",
+    "font": [
+     -3.2,
+     "Oval"
+    ],
+    "pipe": [
+     3.348,
+     "Fine",
+     1
+    ]
+   },
+   "placements": 7,
+   "orientations": 4
+  },
+  {
+   "recipe": "doorway",
+   "args": {
+    "step": "Set",
+    "boot": 1,
+    "walk": "Fan",
+    "font": [
+     -3.2,
+     "Oval"
+    ],
+    "pipe": [
+     3.348,
+     "Long",
+     1
+    ]
+   },
+   "placements": 7,
+   "orientations": 4
+  },
+  {
+   "recipe": "stalls",
+   "args": {
+    "start": 24,
+    "uses": [
+     "cellar",
+     "bench",
+     "forge",
+     "gate",
+     "draper",
+     "trough"
+    ]
+   },
+   "placements": 41,
+   "orientations": 4
+  },
+  {
+   "recipe": "gallery",
+   "args": {
+    "span": 5.664,
+    "left": 2.642,
+    "right": 2.958,
+    "pitch": 0.47
+   },
+   "placements": 1,
+   "orientations": 4
+  },
+  {
+   "recipe": "gallery",
+   "args": {
+    "span": 2.464,
+    "left": 4.105,
+    "right": 4.687,
+    "pitch": 0.54,
+    "low": true
+   },
+   "placements": 1,
+   "orientations": 4
+  },
+  {
+   "recipe": "doorway",
+   "args": {
+    "step": "Split",
+    "boot": -1,
+    "walk": "Set",
+    "font": [
+     -3.2,
+     "Cut"
+    ],
+    "pipe": [
+     4.526,
+     "Short",
+     2
+    ]
+   },
+   "placements": 8,
+   "orientations": 4
+  },
+  {
+   "recipe": "arena",
+   "args": {
+    "runs": [
+     {
+      "start": 8,
+      "uses": [
+       "bench",
+       "gate",
+       "shop"
+      ]
+     },
+     {
+      "start": 24,
+      "uses": [
+       "shop",
+       "bench",
+       "forge",
+       "gate",
+       "draper",
+       "trough"
+      ]
+     }
+    ]
+   },
+   "placements": 179,
+   "orientations": 4
+  },
+  {
+   "recipe": "arena-join",
+   "args": {
+    "start": 0,
+    "count": 3,
+    "rear": [
+     [
+      -4,
+      -17
+     ],
+     [
+      5,
+      -17.64
+     ]
+    ]
+   },
+   "placements": 3,
+   "orientations": 4
+  },
+  {
+   "recipe": "arena-house",
+   "args": {
+    "start": 2,
+    "use": "smoke",
+    "count": 2,
+    "skew": 9
+   },
+   "placements": 159,
+   "orientations": 4
+  },
+  {
+   "recipe": "arena-house",
+   "args": {
+    "start": 32,
+    "use": "wrap",
+    "count": 1,
+    "bays": [
+     3,
+     1
+    ],
+    "skew": -8
+   },
+   "placements": 168,
+   "orientations": 4
+  },
+  {
+   "recipe": "arena-house",
+   "args": {
+    "start": 12,
+    "use": "ice",
+    "levels": 1,
+    "count": 3,
+    "skew": -12
+   },
+   "placements": 157,
+   "orientations": 4
+  },
+  {
+   "recipe": "arena-house",
+   "args": {
+    "start": 21,
+    "use": "forge",
+    "levels": 1,
+    "count": 2,
+    "bays": [
+     3,
+     2
+    ]
+   },
+   "placements": 166,
+   "orientations": 4
+  },
+  {
+   "recipe": "stalls",
+   "args": {
+    "start": 24,
+    "uses": [
+     "shop",
+     "bench",
+     "forge",
+     "gate",
+     "draper",
+     "trough"
+    ],
+    "ivy": [
+     0,
+     5
+    ]
+   },
+   "placements": 42,
+   "orientations": 4
+  },
+  {
+   "recipe": "stalls",
+   "args": {
+    "start": 8,
+    "uses": [
+     "bench",
+     "gate",
+     "blind"
+    ],
+    "flues": [
+     2
+    ]
+   },
+   "placements": 18,
+   "orientations": 4
+  },
+  {
+   "recipe": "stalls",
+   "args": {
+    "start": 24,
+    "flues": [
+     0
+    ],
+    "ivy": [
+     1
+    ]
+   },
+   "placements": 42,
+   "orientations": 4
+  },
+  {
+   "recipe": "return",
+   "args": {
+    "ends": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      6.4
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      3.8,
+      7.2
+     ]
+    ],
+    "passage": true
+   },
+   "placements": 8,
+   "orientations": 4
+  },
+  {
+   "recipe": "return",
+   "args": {
+    "ends": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      6.4
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      3.8,
+      7.2
+     ]
+    ],
+    "passage": false
+   },
+   "placements": 9,
+   "orientations": 4
+  },
+  {
+   "recipe": "promenade",
+   "args": {
+    "bays": 4,
+    "start": 1,
+    "count": 2,
+    "font": 3,
+    "seats": [
+     1
+    ],
+    "drops": [
+     0
+    ],
+    "hang": [
+     2
+    ]
+   },
+   "placements": 29,
+   "orientations": 4
+  },
+  {
+   "recipe": "promenade",
+   "args": {
+    "bays": 6,
+    "start": 1,
+    "count": 4,
+    "font": 5,
+    "seats": [
+     1
+    ],
+    "drops": [
+     0
+    ],
+    "hang": [
+     4
+    ]
+   },
+   "placements": 41,
+   "orientations": 4
+  },
+  {
+   "recipe": "promenade",
+   "args": {
+    "bays": 9,
+    "start": 1,
+    "count": 7,
+    "font": 8,
+    "seats": [
+     1
+    ],
+    "drops": [
+     0
+    ],
+    "hang": [
+     7
+    ]
+   },
+   "placements": 60,
+   "orientations": 4
+  },
+  {
+   "recipe": "inlay",
+   "args": {
+    "points": [
+     [
+      -10,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      11,
+      -1
+     ]
+    ]
+   },
+   "placements": 7,
+   "orientations": 4
+  },
+  {
+   "recipe": "inlay",
+   "args": {
+    "points": [
+     [
+      -10,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      11,
+      0
+     ]
+    ]
+   },
+   "placements": 7,
+   "orientations": 4
+  },
+  {
+   "recipe": "inlay",
+   "args": {
+    "points": [
+     [
+      -10,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      11,
+      1
+     ]
+    ]
+   },
+   "placements": 7,
+   "orientations": 4
+  },
+  {
+   "recipe": "precinct",
+   "args": {
+    "well": [
+     -0.72,
+     0,
+     2.02,
+     5.27,
+     20
+    ],
+    "walls": [
+     [
+      [
+       -14,
+       -10.2
+      ],
+      [
+       -10.5,
+       -13.6
+      ],
+      [
+       3
+      ]
+     ],
+     [
+      [
+       -10.5,
+       -13.6
+      ],
+      [
+       -1,
+       -13.6
+      ],
+      [
+       4,
+       1
+      ]
+     ],
+     [
+      [
+       5,
+       -13.6
+      ],
+      [
+       14.8,
+       -13.6
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     [
+      [
+       14.8,
+       -13.6
+      ],
+      [
+       14.8,
+       12
+      ],
+      [
+       2,
+       1,
+       3,
+       5,
+       4,
+       2
+      ]
+     ],
+     [
+      [
+       14.8,
+       12
+      ],
+      [
+       -8.4,
+       12
+      ],
+      [
+       4,
+       2,
+       1,
+       3,
+       1
+      ]
+     ],
+     [
+      [
+       -14,
+       9
+      ],
+      [
+       -14,
+       -10.2
+      ],
+      [
+       2,
+       3,
+       1,
+       3
+      ]
+     ],
+     [
+      [
+       -10.63,
+       -9.96
+      ],
+      [
+       -5.15,
+       -9.96
+      ],
+      [
+       1
+      ]
+     ]
+    ],
+    "arches": [
+     [
+      "Crown",
+      1.65,
+      -8.52,
+      0
+     ],
+     [
+      "Half",
+      7.2,
+      -0.17,
+      1.571
+     ],
+     [
+      "Wound",
+      4.73,
+      5.55,
+      2.356
+     ],
+     [
+      "Scar",
+      -8.62,
+      -0.18,
+      -1.571
+     ],
+     [
+      "Half",
+      -5.82,
+      -5.86,
+      -0.785
+     ],
+     [
+      "Wound",
+      -0.76,
+      8.06,
+      3.142
+     ]
+    ],
+    "seat": [
+     1.178,
+     -0.912,
+     1.006,
+     0.045
+    ],
+    "stoop": [
+     -19.18,
+     11.58,
+     0.96,
+     5.08,
+     3.43
+    ],
+    "paths": [
+     [
+      3.14,
+      [
+       [
+        -18.16,
+        11.58
+       ],
+       [
+        -10.84,
+        11.58
+       ],
+       [
+        -8.31,
+        8.74
+       ],
+       [
+        -0.72,
+        0
+       ]
+      ]
+     ],
+     [
+      3.85,
+      [
+       [
+        2,
+        -15.38
+       ],
+       [
+        1.64,
+        -8.47
+       ],
+       [
+        -0.72,
+        0
+       ]
+      ]
+     ],
+     [
+      2.58,
+      [
+       [
+        11.33,
+        -10.27
+       ],
+       [
+        11.25,
+        -0.17
+       ],
+       [
+        -0.72,
+        0
+       ]
+      ]
+     ],
+     [
+      2.05,
+      [
+       [
+        11.25,
+        -0.17
+       ],
+       [
+        11.16,
+        6.71
+       ]
+      ]
+     ],
+     [
+      2.32,
+      [
+       [
+        -11.32,
+        -7.49
+       ],
+       [
+        -11.29,
+        0
+       ],
+       [
+        -0.72,
+        0
+       ]
+      ]
+     ],
+     [
+      2.16,
+      [
+       [
+        -11.29,
+        0
+       ],
+       [
+        -11.13,
+        11.33
+       ]
+      ]
+     ],
+     [
+      2.11,
+      [
+       [
+        2.15,
+        2.12
+       ],
+       [
+        4.55,
+        5.49
+       ],
+       [
+        5.04,
+        6.32
+       ],
+       [
+        8.33,
+        6.05
+       ],
+       [
+        11.12,
+        6.12
+       ]
+      ]
+     ],
+     [
+      2.21,
+      [
+       [
+        -0.72,
+        0
+       ],
+       [
+        -0.78,
+        9.94
+       ]
+      ]
+     ]
+    ],
+    "returns": [
+     [
+      3.32,
+      6.96,
+      7.719,
+      8.83,
+      0.481,
+      3
+     ]
+    ],
+    "shutters": [
+     [
+      10.012,
+      8.83,
+      0
+     ]
+    ],
+    "springers": [
+     [
+      6.41,
+      -11.71,
+      -0.391,
+      8
+     ],
+     [
+      -10.44,
+      -14.654,
+      -0.387,
+      6
+     ],
+     [
+      -3.69,
+      11.29,
+      0.021,
+      4
+     ]
+    ],
+    "banks": [
+     [
+      -16.39,
+      13.44,
+      3.14159,
+      5.612,
+      0.751
+     ],
+     [
+      15.339,
+      8.312,
+      1.571,
+      6.418,
+      0.971
+     ],
+     [
+      15.339,
+      0.947,
+      1.571,
+      8.27,
+      0.971
+     ],
+     [
+      15.339,
+      -7.99,
+      1.571,
+      9.58,
+      0.971
+     ]
+    ],
+    "bedmarks": [
+     [
+      -10.83,
+      -8.63,
+      0.5
+     ],
+     [
+      9.98,
+      -5.88,
+      -0.47
+     ],
+     [
+      -4.65,
+      10.94,
+      3.18
+     ],
+     [
+      9.42,
+      9.91,
+      2.7
+     ],
+     [
+      -4.35,
+      -11.67,
+      -2.59
+     ],
+     [
+      6.77,
+      -11.06,
+      0.82
+     ],
+     [
+      -12.56,
+      5.67,
+      1.57
+     ],
+     [
+      12.91,
+      4.86,
+      -1.72
+     ]
+    ],
+    "beds": [
+     [
+      "Wet",
+      7.63,
+      -7.29,
+      0.27
+     ],
+     [
+      "Wet",
+      -6.39,
+      -11.74,
+      0.07
+     ],
+     [
+      "Tipped",
+      -8.38,
+      4.321,
+      1.28
+     ],
+     [
+      "Tipped",
+      8.97,
+      -3.86,
+      1.14
+     ],
+     [
+      "Tipped",
+      4.45,
+      9.91,
+      -0.18
+     ],
+     [
+      "Tipped",
+      9.267,
+      3.26,
+      1.42
+     ],
+     [
+      "Tipped",
+      3.34,
+      -5.47,
+      -0.29
+     ]
+    ],
+    "thickets": [
+     [
+      -12.82,
+      6.56,
+      1.37
+     ],
+     [
+      -12.91,
+      3.18,
+      1.61
+     ],
+     [
+      -12.92,
+      -1.56,
+      1.41
+     ],
+     [
+      -12.61,
+      -6.67,
+      -1.73
+     ],
+     [
+      -11.57,
+      -11.18,
+      0.21
+     ],
+     [
+      -8.1,
+      -8.66,
+      0.12
+     ],
+     [
+      -4.19,
+      -8.27,
+      1.19
+     ],
+     [
+      -2.46,
+      -10.73,
+      1.44
+     ],
+     [
+      -1.64,
+      -12.4,
+      1.21
+     ],
+     [
+      5.12,
+      -10.82,
+      -1.47
+     ],
+     [
+      7.23,
+      -12.5,
+      0.02
+     ],
+     [
+      10.93,
+      -12.35,
+      0.16
+     ],
+     [
+      13.6,
+      -9.06,
+      1.81
+     ],
+     [
+      13.71,
+      -4.41,
+      1.61
+     ],
+     [
+      13.89,
+      -0.17,
+      1.61
+     ],
+     [
+      13.57,
+      6.62,
+      1.63
+     ],
+     [
+      13.62,
+      9.02,
+      1.72
+     ],
+     [
+      6.86,
+      8.84,
+      0.88
+     ],
+     [
+      11.56,
+      10.77,
+      0.42
+     ],
+     [
+      -5.55,
+      11.383,
+      0.02
+     ],
+     [
+      -7.32,
+      9.91,
+      0.24
+     ],
+     [
+      -5.22,
+      -3.98,
+      -0.94
+     ],
+     [
+      -6.76,
+      -2.44,
+      1.21
+     ],
+     [
+      -9.36,
+      3.61,
+      0.81
+     ],
+     [
+      4.49,
+      -3.84,
+      0.59
+     ],
+     [
+      7.64,
+      -2.78,
+      0.21
+     ],
+     [
+      7.51,
+      2.48,
+      1.19
+     ],
+     [
+      6.38,
+      4.644,
+      0.16
+     ],
+     [
+      1.18,
+      8.57,
+      0.41
+     ]
+    ],
+    "views": {
+     "Twyllbek": [
+      [
+       3,
+       -132,
+       11
+      ],
+      [
+       18,
+       -98,
+       3
+      ],
+      40
+     ],
+     "Sward": [
+      [
+       44,
+       -134,
+       29
+      ],
+      [
+       20,
+       -99,
+       3
+      ],
+      32
+     ],
+     "Grove": [
+      [
+       22,
+       -115.06,
+       3.365
+      ],
+      [
+       20,
+       -101.4,
+       7.394
+      ],
+      22
+     ],
+     "Closed": [
+      [
+       31.126,
+       -98.012,
+       3.411
+      ],
+      [
+       29.642,
+       -90.17,
+       4.848
+      ],
+      22
+     ],
+     "Portage": [
+      [
+       1.2,
+       -86.71,
+       4.25
+      ],
+      [
+       14.21,
+       -91.22,
+       3.42
+      ],
+      23
+     ],
+     "Garth": [
+      [
+       18.82,
+       -102.77,
+       3.418
+      ],
+      [
+       26.21,
+       -96.95,
+       4.947
+      ],
+      21
+     ]
+    }
+   },
+   "placements": 107,
+   "orientations": 4
+  },
+  {
+   "recipe": "kerb",
+   "args": {
+    "slots": [
+     [
+      "RubPost",
+      5,
+      0.01,
+      0.055
+     ],
+     [
+      "DrainSlot",
+      0,
+      -0.012,
+      0.003
+     ],
+     [
+      "RubStone",
+      -5,
+      -0.038,
+      0.001
+     ]
+    ]
+   },
+   "placements": 3,
+   "orientations": 4
+  },
+  {
+   "recipe": "kerb",
+   "args": {
+    "quay": true,
+    "slots": [
+     [
+      "CoverRound",
+      0,
+      0,
+      0
+     ],
+     [
+      "QuayScupper",
+      4.4,
+      0.013,
+      0.02
+     ],
+     [
+      "CoverGrid",
+      8.8,
+      0.022,
+      0.03
+     ],
+     [
+      "CoverRound",
+      13.2,
+      0.031,
+      0.043
+     ],
+     [
+      "DrainShell",
+      17.6,
+      0.021,
+      0.032
+     ]
+    ]
+   },
+   "placements": 5,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     2,
+     2
+    ],
+    "roof": "pitch",
+    "levels": 3,
+    "chimney": false,
+    "style": [
+     "plaster",
+     "brick"
+    ],
+    "blank": [
+     1,
+     3
+    ]
+   },
+   "placements": 30,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     3,
+     2
+    ],
+    "roof": "pitch",
+    "levels": 3,
+    "chimney": false,
+    "style": [
+     "plaster",
+     "brick"
+    ],
+    "blank": [
+     1,
+     3
+    ],
+    "raised": true,
+    "shop": {
+     "service": "dyer",
+     "waste": true,
+     "side": 1,
+     "board": "round"
+    }
+   },
+   "placements": 46,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     4,
+     2
+    ],
+    "roof": "pitch",
+    "levels": 3,
+    "chimney": false,
+    "style": [
+     "plaster",
+     "brick"
+    ],
+    "blank": [
+     1,
+     3
+    ],
+    "raised": true,
+    "shop": {
+     "service": "dyer",
+     "waste": true,
+     "side": 1,
+     "board": "round"
+    }
+   },
+   "placements": 54,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     3,
+     1
+    ],
+    "roof": "pitch",
+    "levels": 1,
+    "chimney": false,
+    "style": [
+     "plaster",
+     "brick"
+    ],
+    "blank": [
+     1,
+     3
+    ],
+    "raised": true,
+    "shop": {
+     "service": "dyer",
+     "waste": true,
+     "side": 1,
+     "board": "round"
+    }
+   },
+   "placements": 19,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     2,
+     1
+    ],
+    "roof": "pitch",
+    "levels": 1,
+    "chimney": false,
+    "style": [
+     "plaster",
+     "brick"
+    ],
+    "blank": [
+     1,
+     3
+    ]
+   },
+   "placements": 10,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     4,
+     3
+    ],
+    "roof": "pitch",
+    "levels": 3,
+    "chimney": false,
+    "style": [
+     "plaster",
+     "brick"
+    ],
+    "blank": [
+     1,
+     3
+    ],
+    "raised": true,
+    "shop": {
+     "service": "dyer",
+     "waste": true,
+     "side": 1,
+     "board": "round"
+    }
+   },
+   "placements": 64,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     11,
+     3
+    ],
+    "roof": "hip",
+    "levels": 1,
+    "chimney": false,
+    "style": [
+     "plaster",
+     "brick"
+    ],
+    "blank": [
+     1,
+     3
+    ]
+   },
+   "placements": 63,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     4,
+     3
+    ],
+    "roof": "hip",
+    "levels": 3,
+    "chimney": false,
+    "style": [
+     "plaster",
+     "brick"
+    ],
+    "blank": [
+     1,
+     3
+    ]
+   },
+   "placements": 56,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     4,
+     2
+    ],
+    "roof": "hip",
+    "levels": 3,
+    "chimney": false,
+    "style": [
+     "plaster",
+     "brick"
+    ],
+    "blank": [
+     1,
+     3
+    ]
+   },
+   "placements": 46,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     7,
+     3
+    ],
+    "roof": "hip",
+    "levels": 1,
+    "chimney": false,
+    "style": [
+     "plaster",
+     "brick"
+    ],
+    "blank": [
+     1,
+     3
+    ]
+   },
+   "placements": 43,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     8,
+     3
+    ],
+    "roof": "hip",
+    "levels": 1,
+    "chimney": false,
+    "style": [
+     "plaster",
+     "brick"
+    ],
+    "blank": [
+     1,
+     3
+    ]
+   },
+   "placements": 48,
+   "orientations": 4
+  },
+  {
+   "recipe": "house",
+   "args": {
+    "bays": [
+     2,
+     4
+    ],
+    "roof": "hip",
+    "levels": 3,
+    "chimney": false,
+    "style": [
+     "plaster",
+     "brick"
+    ],
+    "blank": [
+     1,
+     3
+    ]
+   },
+   "placements": 46,
+   "orientations": 4
+  },
+  {
+   "recipe": "hut",
+   "args": {
+    "count": 4,
+    "width": 7.43,
+    "height": 1.13,
+    "porched": false,
+    "vent": 3,
+    "abutting": true
+   },
+   "placements": 29,
+   "orientations": 4
+  },
+  {
+   "recipe": "quay",
+   "args": {
+    "bays": [
+     "bitt",
+     "hoist",
+     "clear",
+     "warp",
+     "gauge",
+     "stairs"
+    ],
+    "wear": [
+     0
+    ],
+    "rub": [
+     2
+    ],
+    "rings": [
+     3
+    ],
+    "drains": [
+     1
+    ]
+   },
+   "placements": 15,
+   "orientations": 4
+  },
+  {
+   "recipe": "berth",
+   "args": {
+    "craft": "coaster",
+    "anchors": [
+     [
+      -6.4,
+      4.537,
+      1.265
+     ],
+     [
+      9.6,
+      4.537,
+      1.265
+     ]
+    ]
+   },
+   "placements": 15,
+   "orientations": 4
+  },
+  {
+   "recipe": "berth",
+   "args": {
+    "craft": "twin",
+    "anchors": [
+     [
+      -3.18,
+      2.945,
+      1.265
+     ],
+     [
+      4.82,
+      2.945,
+      1.265
+     ]
+    ]
+   },
+   "placements": 12,
+   "orientations": 4
+  },
+  {
+   "recipe": "berth",
+   "args": {
+    "craft": "lighter",
+    "anchors": [
+     [
+      -5.67,
+      2.478,
+      1.265
+     ],
+     [
+      2.33,
+      2.478,
+      1.265
+     ]
+    ]
+   },
+   "placements": 10,
+   "orientations": 4
+  },
+  {
+   "recipe": "ruin-gate",
+   "args": {
+    "left": 1,
+    "right": 3,
+    "standing": -1,
+    "armorial": "defaced",
+    "debris": false,
+    "buttresses": false
+   },
+   "placements": 7,
+   "orientations": 4
+  },
+  {
+   "recipe": "forecourt",
+   "args": {
+    "n": 7,
+    "d": 3,
+    "balustrade": false
+   },
+   "placements": 22,
+   "orientations": 4
+  },
+  {
+   "recipe": "garden",
+   "args": {
+    "bays": 8,
+    "openings": [
+     1,
+     4
+    ],
+    "broken": [
+     5
+    ],
+    "planted": false,
+    "truncated": true
+   },
+   "placements": 7,
+   "orientations": 4
+  },
+  {
+   "recipe": "common",
+   "args": {
+    "drains": false
+   },
+   "placements": 1,
+   "orientations": 4
+  },
+  {
+   "recipe": "stalls",
+   "args": {
+    "start": 8,
+    "uses": [
+     "shop",
+     "gate",
+     "cellar",
+     "trough"
+    ],
+    "ivy": [
+     3
+    ]
+   },
+   "placements": 23,
+   "orientations": 4
+  },
+  {
+   "recipe": "doorway",
+   "args": {
+    "step": "Split",
+    "boot": 1,
+    "walk": "Set",
+    "font": [
+     3.45,
+     "Cut"
+    ],
+    "pipe": [
+     -3.34,
+     "Short",
+     1
+    ],
+    "pavement": -0.282
+   },
+   "placements": 7,
+   "orientations": 4
+  },
+  {
+   "recipe": "doorway",
+   "args": {
+    "step": "Narrow",
+    "boot": -1,
+    "pipe": [
+     2.45,
+     "Short",
+     3
+    ],
+    "pavement": -0.247
+   },
+   "placements": 7,
+   "orientations": 4
+  },
+  {
+   "recipe": "kerb",
+   "args": {
+    "quay": true,
+    "slots": [
+     [
+      "RubStone",
+      0,
+      -0.012,
+      0.018
+     ],
+     [
+      "QuayScupper",
+      4.78,
+      -0.008,
+      0.003
+     ],
+     [
+      "DrainShell",
+      10.25,
+      0.018,
+      0.028
+     ],
+     [
+      "DrainSlot",
+      15.57,
+      0.026,
+      0.038
+     ],
+     [
+      "CoverGrid",
+      21.6,
+      0.021,
+      0.035
+     ],
+     [
+      "RubPost",
+      26.2,
+      0.031,
+      0.055
+     ]
+    ]
+   },
+   "placements": 6,
+   "orientations": 4
+  },
+  {
+   "recipe": "precinct",
+   "args": {
+    "well": [
+     0,
+     0,
+     1.58,
+     4.71,
+     16
+    ],
+    "stoop": [
+     -14,
+     0,
+     0.63,
+     4.19,
+     3.2
+    ],
+    "paths": [
+     [
+      2.8,
+      [
+       [
+        -13,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     ],
+     [
+      2.4,
+      [
+       [
+        0,
+        -14
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        14
+       ]
+      ]
+     ]
+    ],
+    "arches": [
+     [
+      "Crown",
+      0,
+      -8.52,
+      0
+     ],
+     [
+      "Scar",
+      -7.6,
+      0,
+      -1.5707963267948966
+     ]
+    ],
+    "walls": [
+     [
+      [
+       -12,
+       -11
+      ],
+      [
+       -12,
+       -6
+      ],
+      [
+       2
+      ]
+     ],
+     [
+      [
+       12,
+       -5
+      ],
+      [
+       12,
+       5
+      ],
+      [
+       3,
+       2
+      ]
+     ]
+    ],
+    "shutters": [
+     [
+      8.1,
+      -7.5,
+      0
+     ]
+    ],
+    "springers": [
+     [
+      -8.08,
+      -8.1,
+      0,
+      4
+     ],
+     [
+      8.08,
+      7.49,
+      0,
+      6
+     ],
+     [
+      -10.55,
+      9.42,
+      0,
+      8
+     ]
+    ],
+    "returns": [
+     [
+      5.22,
+      -2.13,
+      5.22,
+      3.24,
+      0.531,
+      4
+     ]
+    ]
+   },
+   "placements": 18,
+   "orientations": 4
+  }
+ ],
+ "fitted": [
+  [
+   "DormerPan1",
+   "SoakerPan1_3200_3000"
+  ],
+  [
+   "DormerPan2",
+   "SoakerPan2_3200_3000"
+  ],
+  [
+   "DormerPan3",
+   "SoakerPan3_3200_3000"
+  ],
+  [
+   "DormerPitch1",
+   "SoakerPitch1_3146_2919"
+  ],
+  [
+   "DormerPitch2",
+   "SoakerPitch2_3146_2919"
+  ],
+  [
+   "DormerPitch3",
+   "SoakerPitch3_3146_2919"
+  ],
+  [
+   "DormerHip1",
+   "SoakerHip1_3098_1298"
+  ],
+  [
+   "DormerHip2",
+   "SoakerHip2_3098_1298"
+  ],
+  [
+   "DormerHip3",
+   "SoakerHip3_3098_1298"
+  ],
+  [
+   "DormerEnd1",
+   "SoakerEnd1_3098_1298"
+  ],
+  [
+   "DormerEnd2",
+   "SoakerEnd2_3098_1298"
+  ],
+  [
+   "DormerEnd3",
+   "SoakerEnd3_3098_1298"
+  ]
+ ],
+ "rotations": 1912,
+ "crossing": 209,
+ "kitParts": 307,
+ "covered": [
+  "Abutment",
+  "Apron",
+  "ArcadeSeat",
+  "Arena",
+  "Bank",
+  "BarredArch",
+  "Bastion",
+  "Belvedere",
+  "BoardStrip",
+  "BootPin",
+  "BootScroll",
+  "Border",
+  "Cabin",
+  "Canoe",
+  "Capstan",
+  "Casement",
+  "CatchFine",
+  "CatchLong",
+  "CatchShort",
+  "Causeway",
+  "Cheek",
+  "Chimney",
+  "CisternCut",
+  "CisternOval",
+  "CloisterArc",
+  "Coaster",
+  "Colonnade",
+  "Compass",
+  "Cornice",
+  "CoverGrid",
+  "CoverRound",
+  "Creeper",
+  "Curtain",
+  "Dado",
+  "Davit",
+  "DeltaCellar",
+  "DeltaGrade",
+  "DeltaPier",
+  "DeltaSeat",
+  "DeltaTip",
+  "DoorFlagsFan",
+  "DoorFlagsSet",
+  "DrainShell",
+  "DrainSlot",
+  "DucalBase",
+  "DucalGate",
+  "DucalSteps",
+  "EaveFork",
+  "EaveRipple",
+  "EaveSpate",
+  "EndTie",
+  "Fender",
+  "Ferry",
+  "Firebreak1",
+  "Firebreak2",
+  "Firebreak3",
+  "Float",
+  "FontRoof",
+  "Frieze",
+  "Fulcrum0",
+  "Fulcrum1",
+  "Fulcrum2",
+  "Gable",
+  "GalleryBay",
+  "Gangway",
+  "Grate",
+  "Grille",
+  "GuildBoard",
+  "Hatch",
+  "HeadSpar",
+  "Hip11x3",
+  "Hip1x2",
+  "Hip2x1",
+  "Hip2x2",
+  "Hip2x3",
+  "Hip2x4",
+  "Hip3x1",
+  "Hip3x2",
+  "Hip3x3",
+  "Hip4x2",
+  "Hip4x3",
+  "Hip5x3",
+  "Hip7x3",
+  "Hip8x3",
+  "HutPorch",
+  "HutStep",
+  "Ivy",
+  "IvyMat0",
+  "IvyMat1",
+  "IvyMat2",
+  "IvyMat3",
+  "IvyPlotTipped",
+  "IvyPlotWet",
+  "Keep",
+  "KeepBeacon",
+  "KeepBelfry",
+  "KeepOratory",
+  "KeepRiven",
+  "KeepStub",
+  "KeepWard",
+  "Knee",
+  "Landing",
+  "Leaf",
+  "Lighter",
+  "Lily",
+  "Loggia",
+  "LowStage",
+  "Lunette64a280c5c1c2",
+  "MarchRose",
+  "MarchStone",
+  "MarkAntlers",
+  "MarkAnvil",
+  "MarkBook",
+  "MarkCup",
+  "MarkDrop",
+  "MarkFletch",
+  "MarkHerb",
+  "MarkJewel",
+  "MarkKey",
+  "MarkLaurel",
+  "MarkLily",
+  "MarkOar",
+  "MarkRoot",
+  "MarkSail",
+  "MarkScales",
+  "MarkShears",
+  "MarkShuttle",
+  "MarkSpells",
+  "MarkTopal",
+  "MarkTower",
+  "MarkWheel",
+  "Medallion",
+  "OgiveCrown",
+  "OgiveHalf",
+  "OgiveScar",
+  "OgiveWound",
+  "OldArc4",
+  "OldArc6",
+  "OldArc8",
+  "Order",
+  "Paired",
+  "Pan1",
+  "Pan2",
+  "Pan3",
+  "Party",
+  "PassageArch",
+  "Pent",
+  "PentEnd",
+  "Petal",
+  "PileLight",
+  "PileSister",
+  "Pinnacle0",
+  "Pinnacle1",
+  "Pinnacle2",
+  "Pinnacle3",
+  "Pinnacle4",
+  "Pinnacle5",
+  "Pinnacle6",
+  "Pitch2x1",
+  "Pitch2x2",
+  "Pitch3x1",
+  "Pitch3x2",
+  "Pitch4x2",
+  "Pitch4x3",
+  "Plinth",
+  "PorchFloor",
+  "PorticoFoot",
+  "ProcessionArch",
+  "ProcessionBond",
+  "ProcessionCheek",
+  "ProcessionLamp",
+  "ProcessionLeft",
+  "ProcessionRight",
+  "ProcessionSeat",
+  "ProcessionTread",
+  "Pronaos",
+  "QuayCanopy",
+  "QuayFlight",
+  "QuayLip",
+  "QuayRespond",
+  "QuayReturn",
+  "QuayScupper",
+  "Rail",
+  "RailCord",
+  "RainHead",
+  "RainRail",
+  "RainShoe",
+  "ReedAbutment",
+  "ReedCabin",
+  "ReedCourt",
+  "ReedEnd",
+  "ReedFloor",
+  "ReedFront",
+  "ReedGable",
+  "ReedInfill",
+  "ReedSide",
+  "ReedSign",
+  "ReedVent",
+  "Repair",
+  "RidgeFork",
+  "Rig",
+  "RimArch",
+  "RimBack",
+  "RimBanner",
+  "RimBase",
+  "RimCellar",
+  "RimClothBay",
+  "RimGateParty",
+  "RimGateRoof",
+  "RimGrill",
+  "RimHighParty",
+  "RimHighRoof",
+  "RimLanding",
+  "RimParty",
+  "RimRack",
+  "RimRail",
+  "RimRoof",
+  "RimSmithBay",
+  "RimStall",
+  "RimValance",
+  "RimWalk",
+  "RingBitt",
+  "Ropewalk",
+  "RubPost",
+  "RubStone",
+  "Rubble",
+  "Ruin",
+  "RuinBreach",
+  "RuinFall",
+  "RuinGate",
+  "RuinHaunch",
+  "RuinLoophole",
+  "RuinRake",
+  "RuinScarp",
+  "RuinScree",
+  "RuinTooth",
+  "Runoff",
+  "Saxhleel",
+  "Scarp",
+  "Scupper",
+  "SessionBell",
+  "Shade",
+  "Shard",
+  "ShutterFold",
+  "Slip",
+  "SpoutRun",
+  "Stair",
+  "StairSeat",
+  "StairWing",
+  "StairWingLeft",
+  "Stake",
+  "Standard",
+  "Stele",
+  "SteleFoot",
+  "StoneSeat",
+  "Stoop",
+  "StoopBow",
+  "StoopNarrow",
+  "StoopSet",
+  "StoopSplit",
+  "Strongbox",
+  "TailRaft",
+  "Terrace",
+  "Thatch",
+  "ThatchHem",
+  "Throat",
+  "TideStaff",
+  "TowerStep",
+  "Tread",
+  "Trestle",
+  "Turn",
+  "TwinDeck",
+  "Twyllbek",
+  "UrnPier",
+  "Viaduct",
+  "Walk",
+  "WallFont",
+  "WallLamp",
+  "WarpEye",
+  "WatchApron",
+  "WatchDrum",
+  "WatchFlight",
+  "WatchFoot",
+  "WatchGuard",
+  "WatchRoof",
+  "WatchTurn",
+  "WatchWalk",
+  "WearSill",
+  "Wherry",
+  "WritFrame",
+  "ashlarentry",
+  "ashlarlight",
+  "ashlarsolid",
+  "brickentry",
+  "bricklight",
+  "bricklightB",
+  "bricksolid",
+  "ochreentry",
+  "ochrelight",
+  "ochrelightB",
+  "ochresolid",
+  "plasterentry",
+  "plasterlight",
+  "plasterlightB",
+  "plastersolid"
+ ],
+ "untried": [
+  "DucalReturn",
+  "Painter"
+ ],
+ "scope": "Transformation and assembly tests only. No aesthetic or traversal verdict."
+}

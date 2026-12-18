@@ -1,0 +1,3381 @@
+{
+ "method": "Independent row design using settlement.design and housing.assemble. Checked packed game near geometry, collision and render using clearance via bearing.verify, then each empty mode plus occupied collision through Recast scale 4 and direct swept tests. The occupancy pass fills all non-actor reservations. In-memory geometry used the same eight-float buffers and target names as roomkit. Room revision in the matrix is SHA256 of local near vertex data only. No visual or game acceptance.",
+ "recipes": {
+  "homestead.py": "b1077e38d7100aeab1d6492bfe214810396c23bf437e5455176e059603b06145",
+  "housing.py": "5c789db8111a4523f8d769f639a1d21245bf3044e6e8d6d4b53043384eeb7991",
+  "test_trade_bays.py": "68d661f929d1d864aaf922c11605164f4e7130c56a032924d1342a4aff616bbf",
+  "check.py": "582713d624f042015e777a9e724de19c2b9e960c4aa672b79ba4ee0ced8d8637",
+  "trade.patch": "8b8ccdd74c90cedcf1826ae64ac70c3c6211a68493f3b5ade836f254b13232af"
+ },
+ "baseline": {
+  "sample": {
+   "record": "47fc36084dda3d15ad012ce715e00dbd739af7d83d82d194261b357ce0ea37ca",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "kettle",
+     "position": [
+      -1.492,
+      -0.7290000000000001,
+      0.339,
+      0.0
+     ],
+     "extent": [
+      0.488,
+      0.488,
+      0.481
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "dyer",
+     "position": [
+      -0.6230000000000001,
+      -0.687,
+      0.021,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.916,
+      0.916,
+      1.846
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "status": "blocked",
+   "streams": {
+    "collision": {
+     "reserves/1": [
+      {
+       "part": "0/HomeNorth__Cloth/hull-26",
+       "intersections": 4,
+       "baseContacts": 0,
+       "riseMm": 283,
+       "firstTriangle": 314
+      },
+      {
+       "part": "0/HomeNorth__Cloth/hull-29",
+       "intersections": 8,
+       "baseContacts": 0,
+       "riseMm": 618,
+       "firstTriangle": 348
+      }
+     ]
+    },
+    "render": {
+     "reserves/1": [
+      {
+       "part": "0/HomeNorth__Cloth/patina",
+       "intersections": 34,
+       "baseContacts": 0,
+       "riseMm": 632,
+       "firstTriangle": 1246
+      },
+      {
+       "part": "0/HomeNorth__Cloth/iron",
+       "intersections": 32,
+       "baseContacts": 0,
+       "riseMm": 668,
+       "firstTriangle": 8562
+      },
+      {
+       "part": "0/HomeNorth__Cloth/basalt",
+       "intersections": 98,
+       "baseContacts": 4,
+       "riseMm": 626,
+       "firstTriangle": 15078
+      }
+     ]
+    }
+   }
+  },
+  "gallery": {
+   "record": "66426ae856ff78a038f086c618451b531088738aff7b9f605c801f4f5b7616a8",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "kettle",
+     "position": [
+      -1.492,
+      -2.329,
+      0.339,
+      0.0
+     ],
+     "extent": [
+      0.488,
+      0.488,
+      0.481
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "dyer",
+     "position": [
+      -0.6230000000000001,
+      -2.287,
+      0.021,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.916,
+      0.916,
+      1.846
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "status": "blocked",
+   "streams": {
+    "collision": {
+     "reserves/1": [
+      {
+       "part": "0/HomeNorth__Cloth/hull-32",
+       "intersections": 4,
+       "baseContacts": 0,
+       "riseMm": 283,
+       "firstTriangle": 386
+      },
+      {
+       "part": "0/HomeNorth__Cloth/hull-35",
+       "intersections": 8,
+       "baseContacts": 0,
+       "riseMm": 618,
+       "firstTriangle": 420
+      }
+     ]
+    },
+    "render": {
+     "reserves/1": [
+      {
+       "part": "0/HomeNorth__Cloth/patina",
+       "intersections": 34,
+       "baseContacts": 0,
+       "riseMm": 633,
+       "firstTriangle": 1481
+      },
+      {
+       "part": "0/HomeNorth__Cloth/iron",
+       "intersections": 33,
+       "baseContacts": 0,
+       "riseMm": 668,
+       "firstTriangle": 10230
+      },
+      {
+       "part": "0/HomeNorth__Cloth/basalt",
+       "intersections": 98,
+       "baseContacts": 6,
+       "riseMm": 626,
+       "firstTriangle": 18036
+      }
+     ]
+    }
+   }
+  }
+ },
+ "units": "test_work_and_stair_access (test_trade_bays.TradeBays.test_work_and_stair_access) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 10.003s\n\nOK\n",
+ "namedCases": [
+  {
+   "case": [
+    "demo",
+    2,
+    1,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "anchors": {
+    "dyer": [
+     -0.008999999999999897,
+     -0.687,
+     0.021
+    ]
+   },
+   "slots": [
+    {
+     "role": "kettle",
+     "position": [
+      -1.492,
+      -0.7290000000000001,
+      0.339,
+      0
+     ],
+     "extent": [
+      0.488,
+      0.488,
+      0.481
+     ]
+    },
+    {
+     "role": "dyer",
+     "position": [
+      -0.008999999999999897,
+      -0.687,
+      0.021,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.916,
+      0.916,
+      1.846
+     ]
+    }
+   ],
+   "revision": "caed0bdd7705805cf3f785e62db988d0c3e6a9b17e024706fc4c1a1613b45eb7",
+   "faces": 20981,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "gallery",
+    2,
+    2,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "anchors": {
+    "dyer": [
+     -0.008999999999999897,
+     -2.287,
+     0.021
+    ]
+   },
+   "slots": [
+    {
+     "role": "kettle",
+     "position": [
+      -1.492,
+      -2.329,
+      0.339,
+      0
+     ],
+     "extent": [
+      0.488,
+      0.488,
+      0.481
+     ]
+    },
+    {
+     "role": "dyer",
+     "position": [
+      -0.008999999999999897,
+      -2.287,
+      0.021,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.916,
+      0.916,
+      1.846
+     ]
+    }
+   ],
+   "revision": "c7c2f76b0dcaf550d47e3fce7b5ad8b90b74e0c462afa3b49733b1dc4d4f30a9",
+   "faces": 24779,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "main",
+    3,
+    2,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "anchors": {
+    "dyer": [
+     1.8250000000000006,
+     -2.287,
+     0.021
+    ]
+   },
+   "slots": [
+    {
+     "role": "kettle",
+     "position": [
+      3.3080000000000007,
+      -2.329,
+      0.339,
+      0
+     ],
+     "extent": [
+      0.488,
+      0.488,
+      0.481
+     ]
+    },
+    {
+     "role": "dyer",
+     "position": [
+      1.8250000000000006,
+      -2.287,
+      0.021,
+      -1.5707963267948966
+     ],
+     "extent": [
+      0.916,
+      0.916,
+      1.846
+     ]
+    }
+   ],
+   "revision": "cf9b3c37c8c7d0b9d604b01e5120f903f834c4321732296f3d920f9643720359",
+   "faces": 31647,
+   "adjusted": 0
+  }
+ ],
+ "matrixCount": 110,
+ "tradeCounts": {
+  "demo": 1,
+  "gallery": 1,
+  "main": 1,
+  "dyer": 25,
+  "trader-apothecary": 8,
+  "trader-innkeeper": 8,
+  "weaver": 22,
+  "home": 24,
+  "trader-general": 20
+ },
+ "afterDyerChange": [
+  {
+   "case": [
+    "trader-apothecary",
+    3,
+    3,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [
+     "body/foot0",
+     "body/route/foot0",
+     "body/line/rise0"
+    ],
+    "render": [
+     "body/foot0",
+     "body/route/foot0",
+     "body/line/rise0"
+    ],
+    "occupied": [
+     "body/foot0",
+     "body/route/foot0",
+     "body/line/rise0"
+    ]
+   },
+   "revision": "5474b3e018c23b63c925b8539f77793d48be98f8608e135ba36ce58d26304b1e",
+   "faces": 116690,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-apothecary",
+    3,
+    3,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [
+     "body/foot0",
+     "body/route/foot0",
+     "body/line/rise0"
+    ],
+    "render": [
+     "body/foot0",
+     "body/route/foot0",
+     "body/line/rise0"
+    ],
+    "occupied": [
+     "body/foot0",
+     "body/route/foot0",
+     "body/line/rise0"
+    ]
+   },
+   "revision": "676d195a6737beb7d2352f00eadb71d30024e20b088a4f38c7759852678fc8c8",
+   "faces": 119150,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    2,
+    1,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [
+     "reach/weaver"
+    ],
+    "render": [
+     "reach/weaver"
+    ],
+    "occupied": [
+     "reach/weaver"
+    ]
+   },
+   "revision": "1532900d5b8364923e83c3411218cd89bf8700d56789befd53ff79b6cd10751c",
+   "faces": 22469,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    2,
+    1,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [
+     "reach/weaver"
+    ],
+    "render": [
+     "reach/weaver"
+    ],
+    "occupied": [
+     "reach/weaver"
+    ]
+   },
+   "revision": "c8b86aa0612d4862b72b1f90f7bca72b743c575b410d7ff679ce38905721e8fc",
+   "faces": 24454,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    2,
+    2,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": [
+     "reach/weaver"
+    ]
+   },
+   "revision": "e34367bba49529a477f1d7b166c6be98a74f0b3d2887ba01108d74ce12a53658",
+   "faces": 29101,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    2,
+    2,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [
+     "body/route/foot0"
+    ],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "cdf8da1eed1f7200056b0f893be57ae2695c6ba667fe4f01046c7e145f5aada5",
+   "faces": 63925,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    2,
+    2,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": [
+     "reach/weaver"
+    ]
+   },
+   "revision": "05ad9020872134e000a4b7fe6aecd3fc172f1e58802558c0bbfd80c453b26bcd",
+   "faces": 66078,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    2,
+    3,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": [
+     "reach/weaver"
+    ]
+   },
+   "revision": "54e682a448b8ab79533ef75564f909941e0e194e571bfd4b8c68c9e642fb2cee",
+   "faces": 35797,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    2,
+    3,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": [
+     "reach/weaver"
+    ]
+   },
+   "revision": "97e939cf85639f93e70d2bdb19977e42b5192461e1ed9e70d90b08218103d224",
+   "faces": 76613,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    2,
+    1,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [
+     "body/route/foot0"
+    ],
+    "render": [],
+    "occupied": [
+     "body/route/foot0"
+    ]
+   },
+   "revision": "4789e127ebe2dd5609426e733fec75729bde7a8b0671cb7d05cd71c11ac78db0",
+   "faces": 48925,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    2,
+    1,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [
+     "body/route/foot0"
+    ],
+    "render": [],
+    "occupied": [
+     "body/route/foot0"
+    ]
+   },
+   "revision": "ca85c3d10670b084150cf35609ac61f8a187ac3f46b592a3b445d43dee1d2307",
+   "faces": 48712,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-apothecary",
+    3,
+    2,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [
+     "body/foot0",
+     "body/route/foot0",
+     "body/line/rise0"
+    ],
+    "render": [
+     "body/foot0",
+     "body/route/foot0",
+     "body/line/rise0"
+    ],
+    "occupied": [
+     "body/foot0",
+     "body/route/foot0",
+     "body/line/rise0"
+    ]
+   },
+   "revision": "27642beee7061fb8ca2e56b559f8b7700e7c9ff430c5ad90bfa7813c082cc7e3",
+   "faces": 103901,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-apothecary",
+    3,
+    2,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [
+     "body/foot0",
+     "body/route/foot0",
+     "body/line/rise0"
+    ],
+    "render": [
+     "body/foot0",
+     "body/route/foot0",
+     "body/line/rise0"
+    ],
+    "occupied": [
+     "body/foot0",
+     "body/route/foot0",
+     "body/line/rise0"
+    ]
+   },
+   "revision": "f3c38eee2bc706dd321912c42bbdf46c406a5fe70225b1b7ee0f962bc9cf820a",
+   "faces": 106323,
+   "adjusted": 0
+  }
+ ],
+ "reruns": [
+  {
+   "case": [
+    "weaver",
+    2,
+    1,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "4a713bb1bed21137449d37ed6c7db702fdacbd12f5ab54c808e9c6b3e1dd3497",
+   "faces": 22488,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    2,
+    1,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "6d619c3483fdc512c01646897c9312557c8d0d928e36565af18681ccf853f7ad",
+   "faces": 24529,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    2,
+    2,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "2e3e959b96fe118d728b98e0250be200c8e86757444a045953bd72c41ca4d3c8",
+   "faces": 27005,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    2,
+    2,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "e70854e0f54880d138a80fbe357dc08a0a241159fad408cc16216d7f24da43cd",
+   "faces": 29104,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    2,
+    2,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "930272e883c60e61ff51f9ce9908300fdab02186ef3d8066a830b801cbaf1938",
+   "faces": 63927,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    2,
+    2,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "91a397c7038f4c9d2f0ff9325261ab6c5a4881c146506bb69332e0f2afd08e8d",
+   "faces": 66079,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    2,
+    3,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "916500e07dd5a5df49e14e43a2f82df2243df9de2d7ba4fb6ea19a2bb7c1060e",
+   "faces": 33546,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    2,
+    3,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "957d20d6c82686a8f32faa5a511431fb87b8bad804d5551679decbf6892b54c8",
+   "faces": 35737,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    2,
+    3,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "30af053753d60c53473b7462ad5ab76bfd7532e1ff3066cdd51b2d2df57c3bc0",
+   "faces": 74355,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    2,
+    3,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "105963981b81eb4c480b988e4cb512ecb21c840220d55b7dda01883711f138cb",
+   "faces": 76607,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    2,
+    1,
+    2,
+    true,
+    1,
+    1
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "d1dc0d9db09d22f906e3596a754996a6141ae877e84429c974e0a6aae950c019",
+   "faces": 48702,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    2,
+    1,
+    2,
+    true,
+    1,
+    0
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "03c74a8915eca9bb5b5fc0eff0c2dafa7cb683f7f93a257efb822ed6848440bd",
+   "faces": 48686,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    2,
+    1,
+    2,
+    false,
+    1,
+    1
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "d4574d5d5faac284be80f9cd012a624a811d8483058b32297639974ef77d499a",
+   "faces": 48915,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    2,
+    1,
+    2,
+    false,
+    1,
+    0
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "d2965cff54781a21ef5af9fbe9c7d711aee18fe6f64c320653bcc79bd89137c5",
+   "faces": 48899,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    2,
+    1,
+    3,
+    true,
+    1,
+    1
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "a6386172b4ff8f216f560c5db6aa335be0016b8c3a71da58d63a187dad2ab1d2",
+   "faces": 77794,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    2,
+    1,
+    3,
+    true,
+    1,
+    0
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "4661395b57a8b1fc0555fae2cda033b7999b5e87421ab179b023cac7f3700472",
+   "faces": 77774,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    2,
+    1,
+    3,
+    false,
+    1,
+    1
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "4db6e66516edd3f4cd1693542d9dfd21534b4fe11235d15cac94569fc5834a3e",
+   "faces": 77921,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    2,
+    1,
+    3,
+    false,
+    1,
+    0
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "eea0db9e7ffd98dc121ccf633562d6a19af0e5c0a4896f8fa1e35cdc3815d19b",
+   "faces": 77901,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    2,
+    1,
+    4,
+    true,
+    1,
+    1
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "80f8a16afdda5ad1b2807dc6466562df3cc21ade0bf4ce61329915f45039ec1c",
+   "faces": 106685,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    2,
+    1,
+    4,
+    true,
+    1,
+    0
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "36a62d28474f5a7812ea7f0c3bc454aa6453bff023a015e383147c5d35f37e97",
+   "faces": 106639,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    2,
+    1,
+    4,
+    false,
+    1,
+    1
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "03d7a75c1afc6dfc7a4e0954bc317ab9b993d5240c8b94b608d7d425d63839c0",
+   "faces": 106812,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    2,
+    1,
+    4,
+    false,
+    1,
+    0
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "d9316e2ef0a33ab95631595f71cf1ea52f450be2d1de70f2fd450421c21fa13c",
+   "faces": 106766,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-apothecary",
+    3,
+    2,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "7a47355b6396df3f3b9d32c299497db98bbeb834a34787db2d17dc5772287ef9",
+   "faces": 103868,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-apothecary",
+    3,
+    2,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "6f85047e85cd33e76b5c75947ca53ce6b09c6f9c3e2469f7f2d1fe40c3bac8f6",
+   "faces": 106288,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-apothecary",
+    3,
+    2,
+    3,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "ae6562a8f623b7f1a114c63564ce917aa9e742300f0a2b208f7a9b1f31a06397",
+   "faces": 145440,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-apothecary",
+    3,
+    2,
+    3,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "acd22f3ba6e21eb73153aa494279638f4f7b898dc9f41b79ff879f9f16f7ef45",
+   "faces": 147877,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-apothecary",
+    3,
+    3,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "9d9bc39d12c693b3bed450d817f76a17fe33d04a3bfb059163aeb9ab8c6e1cf9",
+   "faces": 116682,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-apothecary",
+    3,
+    3,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "99cb20e8bd95cc218c9d154ca474028a3306ed075bbaf1d848f93140ee581dc6",
+   "faces": 119140,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-apothecary",
+    3,
+    3,
+    3,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "e37e82e3d2bb30c9810c9bcc782b57a16a33877052ae7eb91dac4f92c3cc55eb",
+   "faces": 162515,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-apothecary",
+    3,
+    3,
+    3,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "dad88362bdfe8aae1927267b7804f210c011cb768abd1551474e33a79600207a",
+   "faces": 164982,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-apothecary",
+    4,
+    2,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "49d4de538df864aa75cc7928fd02cff327dfa78efb216f1a69d83a14af408ac4",
+   "faces": 118463,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-apothecary",
+    4,
+    2,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "8d9db8f3764939f5ee54748403ac6a2dd365d8b95cdcc9e339256ef55d75a70e",
+   "faces": 120757,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-apothecary",
+    4,
+    2,
+    3,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "29ace9a06e4953d53f628a0e264bed771286148a27e5589575d279e7a9428c4f",
+   "faces": 165789,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-apothecary",
+    4,
+    2,
+    3,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "09f75f1c30508c367430cce1c7a2cba8844684b92af4d9d7f628ad46c279a71a",
+   "faces": 168164,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-apothecary",
+    4,
+    3,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "a532a0dae76c4d12bd19206b02a5e7bcb5e0e5619460551a7fe49e6fc96a76e6",
+   "faces": 134057,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-apothecary",
+    4,
+    3,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "2e5687e61de462f67af5e970d7cffcf1c8463270af4ab78ffa75b588573eb2e0",
+   "faces": 136443,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-apothecary",
+    4,
+    3,
+    3,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "b3f8ccd823dcc2a9d1c43791aefe87fecc8d193e20d2118d0d6bd90b46bfbcf8",
+   "faces": 185091,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-apothecary",
+    4,
+    3,
+    3,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "27f0da709b32b0875efceecf3fe0a04faae467dd008c7b8d68e3a2f4532956dd",
+   "faces": 187504,
+   "adjusted": 0
+  }
+ ],
+ "clearAfterTargetedReruns": 110,
+ "matrix": [
+  {
+   "case": [
+    "demo",
+    2,
+    1,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "caed0bdd7705805cf3f785e62db988d0c3e6a9b17e024706fc4c1a1613b45eb7",
+   "faces": 20981,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "gallery",
+    2,
+    2,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "c7c2f76b0dcaf550d47e3fce7b5ad8b90b74e0c462afa3b49733b1dc4d4f30a9",
+   "faces": 24779,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "main",
+    3,
+    2,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "cf9b3c37c8c7d0b9d604b01e5120f903f834c4321732296f3d920f9643720359",
+   "faces": 31647,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "dyer",
+    2,
+    1,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "caed0bdd7705805cf3f785e62db988d0c3e6a9b17e024706fc4c1a1613b45eb7",
+   "faces": 20981,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "dyer",
+    2,
+    1,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "41ba1acc3a1846015bf44dea9321d041dec0571136e1a7d2896ca8eacf2d5996",
+   "faces": 23091,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "dyer",
+    2,
+    2,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "c7c2f76b0dcaf550d47e3fce7b5ad8b90b74e0c462afa3b49733b1dc4d4f30a9",
+   "faces": 24779,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "dyer",
+    2,
+    2,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "d3b8e4b1b0c10098a4eb775b3a3599f21dd5aaa9ad0769946d91d6af214037e6",
+   "faces": 26923,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "dyer",
+    2,
+    2,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "23239505bcf6bf74fb11ee1ef0fef4271a21d2b52dd92263171ca3568f3947c2",
+   "faces": 61632,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "dyer",
+    2,
+    2,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "d3331bc56333630cdc18ec2b53e779831d32d394eaafe1085102c79f61c1410a",
+   "faces": 63819,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "dyer",
+    2,
+    3,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "6909c629e8bfba17d0fbbaf0ce66cea92c2278d1f0bab3f849f701fa62340769",
+   "faces": 29636,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "dyer",
+    2,
+    3,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "85d2fe573a7603f867dd8c0858d4d9f766fccf8db92cf19ca64f4b9236b1d84c",
+   "faces": 31970,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "dyer",
+    2,
+    3,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "fe8e45c0ab94c7a2a79366dac5c24ee676ecdcd731861d696e854722c02be746",
+   "faces": 70500,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "dyer",
+    2,
+    3,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "d09305d42cab8fb13a36ec9da4c0f69c838afab587ec420a8ff5c477cd23177f",
+   "faces": 72887,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "dyer",
+    2,
+    2,
+    1,
+    true,
+    -1
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "d3b8e4b1b0c10098a4eb775b3a3599f21dd5aaa9ad0769946d91d6af214037e6",
+   "faces": 26923,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "dyer",
+    3,
+    1,
+    1,
+    true,
+    -1
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "34260bd57bfe55dc760af1cd50bad0e00257d022688012f237094d5634340b60",
+   "faces": 29898,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "dyer",
+    4,
+    2,
+    3,
+    true,
+    -1
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "ee8478316f02919f712844afa4144c4e00a946cf099159c61e1381a34dc74090",
+   "faces": 134665,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "dyer",
+    3,
+    1,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "e2aa6408a14282a90aa96dba0c62eebcdbcb5cb51f5f94a9722f97b82016eae7",
+   "faces": 27867,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "dyer",
+    3,
+    1,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "34260bd57bfe55dc760af1cd50bad0e00257d022688012f237094d5634340b60",
+   "faces": 29898,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "dyer",
+    3,
+    1,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "6e6a6b91ee734b119c72ac407bf42e2fefd0be0a89aa644e2419cb74fdf6285d",
+   "faces": 67553,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "dyer",
+    3,
+    1,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "c9582e8449d2b65a3a1c04afbd5e865cbd4d0bee65b1aa5dd2e8f87a667b5357",
+   "faces": 69649,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-apothecary",
+    3,
+    3,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "9d9bc39d12c693b3bed450d817f76a17fe33d04a3bfb059163aeb9ab8c6e1cf9",
+   "faces": 116682,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-apothecary",
+    3,
+    3,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "99cb20e8bd95cc218c9d154ca474028a3306ed075bbaf1d848f93140ee581dc6",
+   "faces": 119140,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-innkeeper",
+    3,
+    2,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "3c57303384f43b7e407369ba90d80949a88a72ff077bafebdc9b58cddeef47d8",
+   "faces": 35555,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-innkeeper",
+    3,
+    2,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "80e777f56aae0cead2cd22d97898b20ab577c53f334d96d00346303e6371c9b3",
+   "faces": 38080,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-innkeeper",
+    3,
+    2,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "03586af6bcc70a46d2700fbd6a6e499d9e924d9f87dad6e5a8034e7aa61b2a1a",
+   "faces": 81486,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-innkeeper",
+    3,
+    2,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "93473415340e15d3310f10f7035d731822780e19931351b255a9ea1a630468b6",
+   "faces": 84058,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-innkeeper",
+    3,
+    3,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "75e73ca522a3af528798b4ce2dceb6fdfd9fb264fb6e765ed5f45b42637a4836",
+   "faces": 41181,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-innkeeper",
+    3,
+    3,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "6fb48b1cafa3332f32d344b1dde83b3722237518dafdbe74f9c0fdd4cb2d9c5f",
+   "faces": 43763,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-innkeeper",
+    3,
+    3,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "d16f96704e09d1e86691eb21b766962d43fc482036a635868be9cb8c1fb9f860",
+   "faces": 91489,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-innkeeper",
+    3,
+    3,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "74544955fa0c97edbe1a7903ef4ca3b7aba962621eccdaf7ac5ce9702bdfd996",
+   "faces": 94069,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "dyer",
+    3,
+    2,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "cf9b3c37c8c7d0b9d604b01e5120f903f834c4321732296f3d920f9643720359",
+   "faces": 31647,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "dyer",
+    3,
+    2,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "d6d4f2f312758fb806a2a9959a522b1f5dc79e4e554c15fb304e1e712278b67a",
+   "faces": 34010,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "dyer",
+    3,
+    2,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "c5b3fff9388c8fb2aa31fa6452a4dcf065a62abd30e3c0ec49c4405f7e95c58c",
+   "faces": 75683,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "dyer",
+    3,
+    2,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "de81f91e3f65b9274122908340544827fc4a7ef54b12bcf1dea20c7037cdf098",
+   "faces": 78088,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "dyer",
+    3,
+    3,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "1ba07c07e7f3b31b06290b5462df75afc52fadcc4707fad104c083d8b35686f9",
+   "faces": 37280,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "dyer",
+    3,
+    3,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "00e1dd5191428aeda060702f2dcccc899f5580b23dff25be65347da805c70979",
+   "faces": 39721,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "dyer",
+    3,
+    3,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "07c1c4bcba2b0c5b0636e9f1771be4de4158fe19452156963078982c891071d6",
+   "faces": 85269,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "dyer",
+    3,
+    3,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "ee916f5e7911b42d2b95ff8902518de544b8ce828e2e3abab504033c55d18095",
+   "faces": 87762,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    2,
+    1,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "4a713bb1bed21137449d37ed6c7db702fdacbd12f5ab54c808e9c6b3e1dd3497",
+   "faces": 22488,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    2,
+    1,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "6d619c3483fdc512c01646897c9312557c8d0d928e36565af18681ccf853f7ad",
+   "faces": 24529,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    2,
+    2,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "2e3e959b96fe118d728b98e0250be200c8e86757444a045953bd72c41ca4d3c8",
+   "faces": 27005,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    2,
+    2,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "e70854e0f54880d138a80fbe357dc08a0a241159fad408cc16216d7f24da43cd",
+   "faces": 29104,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    2,
+    2,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "930272e883c60e61ff51f9ce9908300fdab02186ef3d8066a830b801cbaf1938",
+   "faces": 63927,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    2,
+    2,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "91a397c7038f4c9d2f0ff9325261ab6c5a4881c146506bb69332e0f2afd08e8d",
+   "faces": 66079,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    2,
+    3,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "916500e07dd5a5df49e14e43a2f82df2243df9de2d7ba4fb6ea19a2bb7c1060e",
+   "faces": 33546,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    2,
+    3,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "957d20d6c82686a8f32faa5a511431fb87b8bad804d5551679decbf6892b54c8",
+   "faces": 35737,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    2,
+    3,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "30af053753d60c53473b7462ad5ab76bfd7532e1ff3066cdd51b2d2df57c3bc0",
+   "faces": 74355,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    2,
+    3,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "105963981b81eb4c480b988e4cb512ecb21c840220d55b7dda01883711f138cb",
+   "faces": 76607,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    3,
+    1,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "05175fc8b63ec2d26e8cc4f5e30bb1cc7bee305df55cf77bf2b681535e150bbb",
+   "faces": 30775,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    3,
+    1,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "d347be7ff81798b7cc4c77e698e4bcd5a3511904c08cc874aab9bf264e0c690e",
+   "faces": 32850,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    3,
+    1,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "aa671494d58a6db59e2617ef6a0e7a9e76dae11440db292d3f76e439dfd2484c",
+   "faces": 70376,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    3,
+    1,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "a87994797abbdda20819ba9bc48cca4b0929cb7561956a1bbc4278e87822aab4",
+   "faces": 72504,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    3,
+    2,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "62a3e38df25a1bd667a01d9bc1c09b91eed449e3192e58c04d7fc5abc77a2492",
+   "faces": 35841,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    3,
+    2,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "b0e5ede112c957bb8af2f32cf1a87d05b780acd54f75886e214a236528ebee61",
+   "faces": 38215,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    3,
+    2,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "aba57e2000c87df8abc8498a38adeaf493f1c2a5242e446afbe53099d7cbd976",
+   "faces": 79815,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    3,
+    2,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "0cc18f6ca6639b304b6f549ed890183f1ea3d9c8b6544ca830f6ed1da2296d02",
+   "faces": 82217,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    3,
+    3,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "30b287735aa646dfb92fa53664871d433a98e97b88b3788cd3695fd9c0d3f408",
+   "faces": 44332,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    3,
+    3,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "db198efc8d09da744ed54517bc3b72eb3ce9be78a8c17c74559a379a2679c1b1",
+   "faces": 46729,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    3,
+    3,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "f7ecfd4cc7e985ab2122dc3557828b00e6a27101dcaf8bff53c2f55a182c65da",
+   "faces": 92127,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "weaver",
+    3,
+    3,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "9a7c331bb1804be46b82840d87599842be804473b66e1b9eda2d69b20943489a",
+   "faces": 94570,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    2,
+    1,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "2551a485655075ee3c6b4d085c16d923b4ffaa7eae9d92e7cd5d9ac756799947",
+   "faces": 16448,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    2,
+    1,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "5674494003f0f8084fd4972f2593e2d520a24243fb20f2cc611e26a9f3521cb0",
+   "faces": 18505,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    2,
+    1,
+    2,
+    false,
+    1,
+    1
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "d4574d5d5faac284be80f9cd012a624a811d8483058b32297639974ef77d499a",
+   "faces": 48915,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    2,
+    1,
+    2,
+    true,
+    1,
+    1
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "d1dc0d9db09d22f906e3596a754996a6141ae877e84429c974e0a6aae950c019",
+   "faces": 48702,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    2,
+    2,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "cd09062c427a99c1ff8d5b6b6c8b3541e58ffdcf0ce6c74a7ab1256a061a4591",
+   "faces": 20940,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    2,
+    2,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "08b868487c13b11730591afa5faec7e998df6f2ba380f58c6a22042e5566f3df",
+   "faces": 23089,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    2,
+    2,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "3694d3cdafeb4489199aa7b568aaff74bae837de5c9bd2a6ab00ec1d47356083",
+   "faces": 57866,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    2,
+    2,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "ae29c58000c832ca4a3f74ed12fb4b9d50dfb8701eb1a2cbdf136a102cf8a6c5",
+   "faces": 60053,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    2,
+    3,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "e4a46263e2e3dda4fff5a56b10ff8f569aa7261ed233097b8afcfc7878df4bb6",
+   "faces": 25790,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    2,
+    3,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "fb3fb3b3386804354cfd31bb083eb33c8f8ccc50711d28db94013130bc21cf92",
+   "faces": 28146,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    2,
+    3,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "52a3281278f337d52252000c4473b173b678321c3f9140eaf7c63613f6594698",
+   "faces": 66715,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    2,
+    3,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "a7a897e38bbd082abb0532319669f03915322e110df519b5d0fa347b300b7019",
+   "faces": 69089,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    3,
+    1,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "edd4eb14fcbf404d1e34c874936950ef9ce887f1fc51ba3b817c8b98501e4a5e",
+   "faces": 23294,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    3,
+    1,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "0860c0b09697fdf520f6fdba63d6ba2a21e9f87e7827fd19e6d20c2e516c173f",
+   "faces": 25444,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    3,
+    1,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "8647dd68e31131df96452842a2028313f1bb3835d9e10bfc18e6a479b9b64618",
+   "faces": 62945,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    3,
+    1,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "4acb7aff3b3bd56d812fffc5d7cd39a5ca75460ae8f2d5a452003a3d452892a1",
+   "faces": 65174,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    3,
+    2,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "1b47ba46389c84e885ff3ba13d7a00073c2d269f2f1b6cac6111dfbc7c46d377",
+   "faces": 28056,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    3,
+    2,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "ccfff1af4d652000e9fc160583affc5b2eeda5f2b51009942dc08376638fc007",
+   "faces": 30483,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    3,
+    2,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "9d3268e0e04d5d57d9114f58cd7aa1ec180d0dde6c9677bfdc23fe0218aca381",
+   "faces": 72029,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    3,
+    2,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "f5c6b2db42b2365ca0207be8ababb72086cc3f55c9b1343abd16c97de3017564",
+   "faces": 74510,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    3,
+    3,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "fde7b5065f3f551e56472eb26f0cf4ed88bd8dfe946f139f98210cdd3de8ec41",
+   "faces": 33395,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    3,
+    3,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "71c8179ac245b9ddf2f3e90c764e142d8bb194d236d4c0eff5fd2b690e742488",
+   "faces": 35849,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    3,
+    3,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "ab68726dbafab5dcf1210a12aee70c92260b15092e2e4cfe924111dc44a03f00",
+   "faces": 81414,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "home",
+    3,
+    3,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "5d8f4d7917f81da150c600c6070f1ecd871ac3483ce578018d314c5dc7e89182",
+   "faces": 83893,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-general",
+    2,
+    2,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "d1921b2ffea7b57a80e25c7de1f80cc1b016546fee027c033b068e1e173fd6c2",
+   "faces": 27049,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-general",
+    2,
+    2,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "c99b890b2b13d4e61076385bdd915073a99ea0c56b4182bb3efed38093c54dac",
+   "faces": 29074,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-general",
+    2,
+    2,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "cdc9158034165414d438e921a2dff933c39b9018a592baf8ce166e3a7de479d0",
+   "faces": 65391,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-general",
+    2,
+    2,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "799d3fb16ed1481e6400c0f952caee47bbfc6deb96dee832a852e962f2282348",
+   "faces": 67451,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-general",
+    2,
+    3,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "a1024ff77760f6e2d28ffb9b9f55f5f1a6a9155ce8232cfb24bfcf17011bf0c3",
+   "faces": 32192,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-general",
+    2,
+    3,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "3b81dc051d3dcb173047dc28d83b839aceb3931ae456d49ddf0ae4e1f02d03ca",
+   "faces": 34526,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-general",
+    2,
+    3,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "ac2c8e45280afe5a9d89f3d662df79f7d0a1a08bf506daafca3ff99612fa12ab",
+   "faces": 74825,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-general",
+    2,
+    3,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "dfc11fc2f4702fcc2e0bb0e497c45b00f216966de178f2435565d219118759cc",
+   "faces": 77208,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-general",
+    3,
+    1,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "e21ad23f57a7ed0440d901e0dfac8c6b5dcdb75ae516176dc52013c52331ebf0",
+   "faces": 28235,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-general",
+    3,
+    1,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "0da867960515374b99a4897426937bd6d0f176b3eeda004f69ad2a0ac6fb140f",
+   "faces": 30116,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-general",
+    3,
+    1,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "5f6deb1ed1b5de27778324c988bfffb0382b5081d9c6dcce544ba1b110b7c4c0",
+   "faces": 69496,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-general",
+    3,
+    1,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "f40f339e1eedffb995a156bd8831d200b40dbe894640d5e8ec129d85c0a12c77",
+   "faces": 71439,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-general",
+    3,
+    2,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "cae760e1d4ef4b358d578742a01fca4f6f5a7a9dc05dfa30b1bce7238d0b7e0a",
+   "faces": 34726,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-general",
+    3,
+    2,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "7a0713f501503bd481a280c88735e5dd97dffe9fcc6b90371faa32c76065d537",
+   "faces": 37137,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-general",
+    3,
+    2,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "577001df06d420580b1a6e005621e44cbdf638e3cb76a4bfa36f43171d0cf64a",
+   "faces": 80653,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-general",
+    3,
+    2,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "c448b291f672591e08cfd51187e4be2fac4fa6e1afed98f956f85600a551114b",
+   "faces": 83116,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-general",
+    3,
+    3,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "a3e62c9bfce6bb8af58b4e71d0a16ac18202c628c85d5ae7466333549ea16689",
+   "faces": 40294,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-general",
+    3,
+    3,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "11383541ef7dccba9ca4f296d31d46e66a61a108136131c312ca78378682d0c0",
+   "faces": 42759,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-general",
+    3,
+    3,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "aa159227eaa446b7a5925fc889538e0cecf035b017019ae900b76a7eeb54fe18",
+   "faces": 90602,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-general",
+    3,
+    3,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "891f83d27c66c799a9ec1d3f69ab52fa184944b6cbdf562ac7fe78dbfa4f6f46",
+   "faces": 93073,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-apothecary",
+    3,
+    2,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "3c692f5f7dd2cec5e15996bcd481dd8fde597c20a184d1b038ef232e936744bb",
+   "faces": 57895,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-apothecary",
+    3,
+    2,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "8327d1c6a4eb5cdba54f26b9bd9910c7e387353aef03265d2ddf33df9620c826",
+   "faces": 60281,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-apothecary",
+    3,
+    2,
+    2,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "7a47355b6396df3f3b9d32c299497db98bbeb834a34787db2d17dc5772287ef9",
+   "faces": 103868,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-apothecary",
+    3,
+    2,
+    2,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "6f85047e85cd33e76b5c75947ca53ce6b09c6f9c3e2469f7f2d1fe40c3bac8f6",
+   "faces": 106288,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-apothecary",
+    3,
+    3,
+    1,
+    false
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "0f1961b85cca9bbb5f237943465ddf72e43ef66bf82112d293a77968a839fa93",
+   "faces": 66642,
+   "adjusted": 0
+  },
+  {
+   "case": [
+    "trader-apothecary",
+    3,
+    3,
+    1,
+    true
+   ],
+   "bad": {},
+   "walk": {
+    "collision": [],
+    "render": [],
+    "occupied": []
+   },
+   "revision": "99c655315a3ea1d09258d349b204595afc43e0a71937da249866cb95f716129c",
+   "faces": 69042,
+   "adjusted": 0
+  }
+ ],
+ "limitations": "The initial 110-case pass was followed by targeted reruns for changed branches only. The matrix combines those results. Frame trial used equivalent arithmetic spellings and an earlier source without the unrelated household and pharmacy changes. The general use programme, door dimensions, fixed kettle socket and reserve sizes are retained. Furniture and animation still require game verification."
+}

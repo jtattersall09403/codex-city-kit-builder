@@ -33,10 +33,10 @@ def fill(lib,at,homes,reserve,roads,width):
   occupied.append(P)
   reserve(P,z)
   if j not in (9,27):closed.append(P)
- for run in settlement_plan()['runs']:
+ for run in rings.scheduled(settlement_plan()['runs']):
   name=run['name'];S=run['start'];jobs=run['uses']
   A=at(x,y,0,name,z)
-  rings.stalls(A,S,jobs,run.get('flues',()),run.get('ivy',()),run.get('shared',()))
+  rings.stalls(A,S,jobs,run.get('flues',()),run.get('ivy',()),run.get('shared',()),flanks=run.get('flanks',(None,None)))
   for i,job in enumerate(jobs):
    j=S+i
    record(j,sh.Polygon([origins+around(s*r*rings.K,-r,j*pi/18) for r,s in [(13.28,-1),(16.4,-1),(16.4,1),(13.28,1)]]))

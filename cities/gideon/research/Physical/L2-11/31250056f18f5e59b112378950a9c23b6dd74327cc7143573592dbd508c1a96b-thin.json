@@ -1,0 +1,218 @@
+{
+ "doors": [
+  {
+   "address": "North/Cloth/entry.1",
+   "exterior": "thin/2dd50bdc7adbd513",
+   "interior": "thin/8550d001e7edab95",
+   "shell": "HomeNorth__Cloth",
+   "arrival": {
+    "position": [
+     112.0,
+     -49.7,
+     2.24
+    ],
+    "yaw": 0
+   },
+   "approach": [
+    -210.14,
+    93.51999999999995,
+    94.15000000000002
+   ]
+  },
+  {
+   "address": "North/Stone/entry.1",
+   "exterior": "thin/3baf471f4661e443",
+   "interior": "thin/deef1984e335761c",
+   "shell": "HomeNorth__Stone",
+   "arrival": {
+    "position": [
+     112.0,
+     -49.7,
+     2.24
+    ],
+    "yaw": 0
+   },
+   "approach": [
+    148.26000000000008,
+    362.3199999999999,
+    94.15000000000002
+   ]
+  }
+ ],
+ "entries": [
+  {
+   "collision": {
+    "North/Cloth": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 25,
+     "worst": [
+      -2.5863,
+      0.7817,
+      1.21
+     ],
+     "missing": 0,
+     "floorError": -0.091
+    },
+    "North/Stone": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 25,
+     "worst": [
+      2.5337,
+      4.6217,
+      1.21
+     ],
+     "missing": 0,
+     "floorError": -0.091
+    }
+   },
+   "render": {
+    "North/Cloth": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 25,
+     "worst": [
+      -2.5863,
+      0.7817,
+      1.21
+     ],
+     "missing": 0,
+     "floorError": -0.0805
+    },
+    "North/Stone": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 25,
+     "worst": [
+      2.6789,
+      4.4282,
+      1.2
+     ],
+     "missing": 0,
+     "floorError": -0.0788
+    }
+   }
+  },
+  {
+   "collision": {
+    "arrival": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      1.6,
+      -0.71,
+      0.032
+     ],
+     "missing": 0,
+     "floorError": -0.032
+    },
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 3,
+     "worst": [
+      1.6,
+      -0.71,
+      0.032
+     ],
+     "missing": 0,
+     "floorError": -0.032
+    }
+   },
+   "render": {
+    "arrival": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      1.6,
+      -0.71,
+      0.032
+     ],
+     "missing": 0,
+     "floorError": -0.032
+    },
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 3,
+     "worst": [
+      1.6,
+      -0.71,
+      0.032
+     ],
+     "missing": 0,
+     "floorError": -0.032
+    }
+   }
+  },
+  {
+   "collision": {
+    "arrival": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      1.6,
+      -0.71,
+      0.032
+     ],
+     "missing": 0,
+     "floorError": -0.032
+    },
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 3,
+     "worst": [
+      1.6,
+      -0.71,
+      0.032
+     ],
+     "missing": 0,
+     "floorError": -0.032
+    }
+   },
+   "render": {
+    "arrival": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      1.6,
+      -0.71,
+      0.032
+     ],
+     "missing": 0,
+     "floorError": -0.032
+    },
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 3,
+     "worst": [
+      1.6,
+      -0.71,
+      0.032
+     ],
+     "missing": 0,
+     "floorError": -0.032
+    }
+   }
+  }
+ ]
+}

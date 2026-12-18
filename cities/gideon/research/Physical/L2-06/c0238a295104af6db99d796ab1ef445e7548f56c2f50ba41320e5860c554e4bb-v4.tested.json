@@ -1,0 +1,1440 @@
+{
+ "inputs": {
+  "estuary.py": "02540eb7eae56722a60f11a089f035b6d59bca24f1919807955af030a721b3f2",
+  "marshboats.py": "f9ce0591c24580b4133d63aa7ede93582012883a50c342949f55c693b71d25d2",
+  "portcraft.py": "5d58e595004c1a38ecaa9cf142ec405d796529165e9915d2878751f7823704b2",
+  "boarding.py": "208458925fb6df22e676496adefcdcfc24bea7eb3195729a5212664a512a97bc",
+  "stock_trial.py": "aeff3fa90206af51480771d716589c189b99918ef75c53b3a2c4b526bd3b2cad",
+  "stock_lens.py": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101"
+ },
+ "rows": [
+  {
+   "key": "BoatShoe",
+   "profile": "game",
+   "lod": 0,
+   "mesh": "35b3f599f29d6b058f87c48a4d2b27b83f047abfc55f309a7204f9ad54cb17bd",
+   "owners": "0d04bc08dc9eaaab8521a55b3c09a173e276f54321d0419c030ce46942e8192d",
+   "hulls": [
+    [
+     0.0,
+     -0.07650000000000001,
+     0.0,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.11049999999999996,
+     -0.015333333333333338,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.2975,
+     -0.030666666666666675,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.48449999999999993,
+     -0.04600000000000001,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "sockets": [
+    [
+     "step",
+     0.0,
+     0.338,
+     0.004739999999999993,
+     0.0
+    ]
+   ],
+   "triangles": 696,
+   "alerts": [],
+   "materials": {
+    "oak": {
+     "triangles": 64,
+     "substrate": "oak",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    },
+    "endgrain": {
+     "triangles": 72,
+     "substrate": "endgrain",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    },
+    "drift": {
+     "triangles": 160,
+     "substrate": "drift",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    },
+    "iron": {
+     "triangles": 400,
+     "substrate": "iron",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    }
+   },
+   "packed": {
+    "oak": [
+     64,
+     "ccda031944fdd3a26aba3d270edeea5920dd618991a9f5436dc74e6445d0e509"
+    ],
+    "endgrain": [
+     72,
+     "a734d046ff4a1f23a8ffac156180682e775197ff4cf3882a4176dca340f8f57e"
+    ],
+    "drift": [
+     160,
+     "747f2eb5b8477bb23c45c6591769193a345574c73e28a716f242990a36e8a78c"
+    ],
+    "iron": [
+     400,
+     "72efec99822678c7c67a66aca4bd5c5b3a66c64cf57df7d416ef3c5362e7ab29"
+    ]
+   },
+   "proof": {
+    "bearingAtPinMM": {
+     "n": 104,
+     "hits": 104,
+     "minimum": 27.779997,
+     "mean": 38.379688,
+     "maximum": 49.737213
+    },
+    "clearOverOakMM": {
+     "n": 17928,
+     "hits": 13606,
+     "minimum": 16.061068,
+     "mean": 32.251331,
+     "maximum": 152.648926
+    },
+    "exposedSamples": 0,
+    "supportFractionPerFoot": [
+     0.61,
+     0.624,
+     0.815,
+     0.795,
+     0.824,
+     0.808,
+     0.729,
+     0.747
+    ],
+    "capMM": {
+     "n": 104,
+     "hits": 104,
+     "minimum": 5.510449,
+     "mean": 7.137264,
+     "maximum": 9.460568
+    },
+    "exposedBackRays": {
+     "n": 104,
+     "hits": 104,
+     "minimum": -0.000358,
+     "mean": 3.1e-05,
+     "maximum": 0.000358
+    },
+    "headsMM": [
+     9.461,
+     8.151,
+     7.838,
+     8.505,
+     6.822,
+     6.685,
+     6.572,
+     7.415
+    ],
+    "seatEmbedAtPinMM": [
+     66.6022,
+     67.6837,
+     68.0044,
+     67.2918,
+     69.561,
+     69.762,
+     69.755,
+     68.5224
+    ]
+   }
+  },
+  {
+   "key": "RaftShoe",
+   "profile": "game",
+   "lod": 0,
+   "mesh": "fa6b9dfe9a6ebd2da76abf94ea3c58f90992b8a146d8f471712f7db7e4e878ae",
+   "owners": "af0102d5629ef80889b27536790d02514c38253e8b4036db409131caeea0462f",
+   "hulls": [
+    [
+     0.0,
+     -0.07650000000000001,
+     0.0,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.11049999999999996,
+     -0.08666666666666668,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.2975,
+     -0.17333333333333337,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.48449999999999993,
+     -0.26,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "sockets": [
+    [
+     "step",
+     0.0,
+     0.338,
+     -0.1365,
+     0.0
+    ]
+   ],
+   "triangles": 704,
+   "alerts": [],
+   "materials": {
+    "oak": {
+     "triangles": 72,
+     "substrate": "oak",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    },
+    "endgrain": {
+     "triangles": 72,
+     "substrate": "endgrain",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    },
+    "drift": {
+     "triangles": 160,
+     "substrate": "drift",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    },
+    "iron": {
+     "triangles": 400,
+     "substrate": "iron",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    }
+   },
+   "packed": {
+    "oak": [
+     72,
+     "400e6169b39dbbf0d625adf9842e92633290a5a1e035d95b91d36d8f9e794dff"
+    ],
+    "endgrain": [
+     72,
+     "1f8172b4b6c0690672354d4f2ae0d9a0ef535fa6a47945bf2290a74c6d6d5560"
+    ],
+    "drift": [
+     160,
+     "46c0597da636133c150e7578d30df83d4023aecace15c1125dcd65a4709181fd"
+    ],
+    "iron": [
+     400,
+     "45cf3db7da6c5bc0e1be5a181ee0718602dea8febce7909dd87173fe0e7ae754"
+    ]
+   },
+   "proof": {
+    "bearingAtPinMM": {
+     "n": 104,
+     "hits": 104,
+     "minimum": 7.916987,
+     "mean": 14.767927,
+     "maximum": 20.870209
+    },
+    "clearOverOakMM": {
+     "n": 17928,
+     "hits": 17404,
+     "minimum": 15.757918,
+     "mean": 60.195274,
+     "maximum": 134.753342
+    },
+    "exposedSamples": 0,
+    "supportFractionPerFoot": [
+     0.351,
+     0.373,
+     0.678,
+     0.711,
+     0.664,
+     0.723,
+     0.682,
+     0.71
+    ],
+    "capMM": {
+     "n": 104,
+     "hits": 104,
+     "minimum": 5.388737,
+     "mean": 7.732391,
+     "maximum": 11.065245
+    },
+    "exposedBackRays": {
+     "n": 104,
+     "hits": 104,
+     "minimum": -0.000358,
+     "mean": -1.7e-05,
+     "maximum": 0.000298
+    },
+    "headsMM": [
+     7.973,
+     6.275,
+     11.065,
+     9.932,
+     7.111,
+     8.265,
+     7.916,
+     7.866
+    ],
+    "seatEmbedAtPinMM": [
+     67.7223,
+     69.6049,
+     65.1979,
+     66.3822,
+     68.532,
+     68.0245,
+     68.0616,
+     68.179
+    ]
+   }
+  },
+  {
+   "key": "BoatShoe",
+   "profile": "game",
+   "lod": 1,
+   "mesh": "62160914e648a143bab94d16ceab24f733f55ebb55f9146f6f94389be58a388c",
+   "owners": "a7522b7bd302a51adb75699c5a113d59e76d9d37b4f270efe120d6baf5872fa2",
+   "hulls": [
+    [
+     0.0,
+     -0.07650000000000001,
+     0.0,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.11049999999999996,
+     -0.015333333333333338,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.2975,
+     -0.030666666666666675,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.48449999999999993,
+     -0.04600000000000001,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "sockets": [
+    [
+     "step",
+     0.0,
+     0.338,
+     0.004739999999999993,
+     0.0
+    ]
+   ],
+   "triangles": 72,
+   "alerts": [],
+   "materials": {
+    "oak": {
+     "triangles": 16,
+     "substrate": "oak",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    },
+    "endgrain": {
+     "triangles": 24,
+     "substrate": "endgrain",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    },
+    "drift": {
+     "triangles": 32,
+     "substrate": "drift",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    }
+   },
+   "packed": {
+    "oak": [
+     16,
+     "40019986e04eb7575c2980e7ddfca1f6e8b256b1ac660714487c2a304bb09dbf"
+    ],
+    "endgrain": [
+     24,
+     "0c7511bca4f94834557764d6e2c0969f14d522432177f04412e5c9620a43fd8c"
+    ],
+    "drift": [
+     32,
+     "53d648e783375c2180d03b8343db3b6875f9549d5c0cbabae7d0cbfd9a9e99e3"
+    ]
+   },
+   "proof": {
+    "bearingAtPinMM": {
+     "n": 104,
+     "hits": 104,
+     "minimum": 29.791355,
+     "mean": 40.496208,
+     "maximum": 51.334442
+    },
+    "clearOverOakMM": {
+     "n": 17928,
+     "hits": 13883,
+     "minimum": 16.460896,
+     "mean": 32.823071,
+     "maximum": 154.886002
+    },
+    "exposedSamples": 0,
+    "supportFractionPerFoot": [
+     0.63,
+     0.644,
+     0.822,
+     0.808,
+     0.852,
+     0.815,
+     0.78,
+     0.766
+    ]
+   }
+  },
+  {
+   "key": "RaftShoe",
+   "profile": "game",
+   "lod": 1,
+   "mesh": "f189977b14b63bbfd6ecbca2305e9bc5bf824eafeb65aa7531a28f9f59966791",
+   "owners": "a7522b7bd302a51adb75699c5a113d59e76d9d37b4f270efe120d6baf5872fa2",
+   "hulls": [
+    [
+     0.0,
+     -0.07650000000000001,
+     0.0,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.11049999999999996,
+     -0.08666666666666668,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.2975,
+     -0.17333333333333337,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.48449999999999993,
+     -0.26,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "sockets": [
+    [
+     "step",
+     0.0,
+     0.338,
+     -0.1365,
+     0.0
+    ]
+   ],
+   "triangles": 72,
+   "alerts": [],
+   "materials": {
+    "oak": {
+     "triangles": 16,
+     "substrate": "oak",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    },
+    "endgrain": {
+     "triangles": 24,
+     "substrate": "endgrain",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    },
+    "drift": {
+     "triangles": 32,
+     "substrate": "drift",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    }
+   },
+   "packed": {
+    "oak": [
+     16,
+     "214cdc91218f0b0f6284d85519a6902314a12d062742a4ec4e5d8b7e206a6fe0"
+    ],
+    "endgrain": [
+     24,
+     "797609222272c644f64fe5e4b63ffaf9a3debdd3bc72c208688dbeefffbbb62e"
+    ],
+    "drift": [
+     32,
+     "decbb6ea7848b9d45c791a245699e05cc3ae7ed605b9af948359caa7def04bac"
+    ]
+   },
+   "proof": {
+    "bearingAtPinMM": {
+     "n": 104,
+     "hits": 104,
+     "minimum": 10.265827,
+     "mean": 16.125957,
+     "maximum": 22.068262
+    },
+    "clearOverOakMM": {
+     "n": 17928,
+     "hits": 17496,
+     "minimum": 15.202165,
+     "mean": 61.94466,
+     "maximum": 133.905884
+    },
+    "exposedSamples": 0,
+    "supportFractionPerFoot": [
+     0.391,
+     0.398,
+     0.692,
+     0.739,
+     0.687,
+     0.728,
+     0.696,
+     0.706
+    ]
+   }
+  },
+  {
+   "key": "BoatShoe",
+   "profile": "source",
+   "lod": 0,
+   "mesh": "3659d0228eab9b797118d440cf4af27d7a4192d397935a28528739e494689d87",
+   "owners": "abb28164172e0b312a4a827ff9baa2219f298d623b9ea4397e43348bc7d14596",
+   "hulls": [
+    [
+     0.0,
+     -0.07650000000000001,
+     0.0,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.11049999999999996,
+     -0.015333333333333338,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.2975,
+     -0.030666666666666675,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.48449999999999993,
+     -0.04600000000000001,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "sockets": [
+    [
+     "step",
+     0.0,
+     0.338,
+     0.004739999999999993,
+     0.0
+    ]
+   ],
+   "triangles": 2974,
+   "alerts": [
+    "drift halfReversal 1"
+   ],
+   "materials": {
+    "oak": {
+     "triangles": 482,
+     "substrate": "oak",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    },
+    "endgrain": {
+     "triangles": 88,
+     "substrate": "endgrain",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    },
+    "drift": {
+     "triangles": 1252,
+     "substrate": "drift",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 1
+    },
+    "iron": {
+     "triangles": 1152,
+     "substrate": "iron",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    }
+   },
+   "packed": {
+    "oak": [
+     482,
+     "4c6ca625783909e78f1874c64895ed5e9e58e7828b4fc8bc054429195e154423"
+    ],
+    "endgrain": [
+     88,
+     "7cc9b8864248d7c69d0f97d70512d9709b8613db9ca8c95472e18264a303a0a9"
+    ],
+    "drift": [
+     1252,
+     "739432b503c359de008d336222e5e24c8af51fef6049ab7cdb27fa6c60b245d1"
+    ],
+    "iron": [
+     1152,
+     "17122d6682c853e50c8bd20daa702b247e38d46bd3cc2b209407c34089e51502"
+    ]
+   },
+   "proof": {
+    "bearingAtPinMM": {
+     "n": 104,
+     "hits": 104,
+     "minimum": -85.369347,
+     "mean": -62.021233,
+     "maximum": 41.167557
+    },
+    "clearOverOakMM": {
+     "n": 17928,
+     "hits": 13608,
+     "minimum": 15.767336,
+     "mean": 102.14064,
+     "maximum": 157.852524
+    },
+    "exposedSamples": 0,
+    "supportFractionPerFoot": [
+     0.366,
+     0.379,
+     0.115,
+     0.094,
+     0.468,
+     0.471,
+     0.106,
+     0.106
+    ],
+    "capMM": {
+     "n": 104,
+     "hits": 104,
+     "minimum": 6.335855,
+     "mean": 7.867984,
+     "maximum": 9.297013
+    },
+    "exposedBackRays": {
+     "n": 104,
+     "hits": 104,
+     "minimum": -0.000238,
+     "mean": 0.0,
+     "maximum": 0.000238
+    },
+    "headsMM": [
+     8.399,
+     8.875,
+     6.886,
+     8.31,
+     7.047,
+     8.917,
+     6.756,
+     7.77
+    ],
+    "seatEmbedAtPinMM": [
+     67.6069,
+     67.0079,
+     68.9868,
+     67.4897,
+     69.3542,
+     67.5261,
+     69.5047,
+     68.132
+    ]
+   }
+  },
+  {
+   "key": "RaftShoe",
+   "profile": "source",
+   "lod": 0,
+   "mesh": "863a0af9e1477c2426c3c8c85dfd5bdc3c685abb308f82bb0bb94678ccd4524c",
+   "owners": "0b56714e37ecf1724023c96c63cd8df44110aee090c05c412833b26d8d2d4e30",
+   "hulls": [
+    [
+     0.0,
+     -0.07650000000000001,
+     0.0,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.11049999999999996,
+     -0.08666666666666668,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.2975,
+     -0.17333333333333337,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.48449999999999993,
+     -0.26,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "sockets": [
+    [
+     "step",
+     0.0,
+     0.338,
+     -0.1365,
+     0.0
+    ]
+   ],
+   "triangles": 3152,
+   "alerts": [
+    "drift halfReversal 1"
+   ],
+   "materials": {
+    "oak": {
+     "triangles": 626,
+     "substrate": "oak",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    },
+    "endgrain": {
+     "triangles": 88,
+     "substrate": "endgrain",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    },
+    "drift": {
+     "triangles": 1286,
+     "substrate": "drift",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 1
+    },
+    "iron": {
+     "triangles": 1152,
+     "substrate": "iron",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    }
+   },
+   "packed": {
+    "oak": [
+     626,
+     "d7bca8a52e6f579263b4e6115c24f32b2a845ef1d6e0df487e47b898a09187d4"
+    ],
+    "endgrain": [
+     88,
+     "1d949d539d1a7ba09380d78b590f60c7b30fcb3b705e6218edd542737d3c14eb"
+    ],
+    "drift": [
+     1286,
+     "db16ea7781a2e66938fd7367e7f9f4038d8f4708340ba212a929fef973460cee"
+    ],
+    "iron": [
+     1152,
+     "3c8857196bff75fe605ce00063746756d9015eeaee09cf2aa7862cc9c9b48441"
+    ]
+   },
+   "proof": {
+    "bearingAtPinMM": {
+     "n": 104,
+     "hits": 104,
+     "minimum": 7.603109,
+     "mean": 13.73723,
+     "maximum": 20.38312
+    },
+    "clearOverOakMM": {
+     "n": 17928,
+     "hits": 17405,
+     "minimum": 17.608881,
+     "mean": 73.723915,
+     "maximum": 158.482437
+    },
+    "exposedSamples": 0,
+    "supportFractionPerFoot": [
+     0.295,
+     0.284,
+     0.405,
+     0.428,
+     0.666,
+     0.69,
+     0.441,
+     0.566
+    ],
+    "capMM": {
+     "n": 104,
+     "hits": 104,
+     "minimum": 5.952001,
+     "mean": 7.769612,
+     "maximum": 10.1794
+    },
+    "exposedBackRays": {
+     "n": 104,
+     "hits": 104,
+     "minimum": -0.000358,
+     "mean": -1.9e-05,
+     "maximum": 0.000298
+    },
+    "headsMM": [
+     7.699,
+     6.363,
+     9.957,
+     8.781,
+     6.928,
+     7.524,
+     7.032,
+     7.996
+    ],
+    "seatEmbedAtPinMM": [
+     68.0504,
+     69.4942,
+     66.2886,
+     67.5378,
+     68.7484,
+     68.7893,
+     68.9277,
+     68.0738
+    ]
+   }
+  },
+  {
+   "key": "BoatShoe",
+   "profile": "source",
+   "lod": 1,
+   "mesh": "62160914e648a143bab94d16ceab24f733f55ebb55f9146f6f94389be58a388c",
+   "owners": "a7522b7bd302a51adb75699c5a113d59e76d9d37b4f270efe120d6baf5872fa2",
+   "hulls": [
+    [
+     0.0,
+     -0.07650000000000001,
+     0.0,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.11049999999999996,
+     -0.015333333333333338,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.2975,
+     -0.030666666666666675,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.48449999999999993,
+     -0.04600000000000001,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "sockets": [
+    [
+     "step",
+     0.0,
+     0.338,
+     0.004739999999999993,
+     0.0
+    ]
+   ],
+   "triangles": 72,
+   "alerts": [],
+   "materials": {
+    "oak": {
+     "triangles": 16,
+     "substrate": "oak",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    },
+    "endgrain": {
+     "triangles": 24,
+     "substrate": "endgrain",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    },
+    "drift": {
+     "triangles": 32,
+     "substrate": "drift",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    }
+   },
+   "packed": {
+    "oak": [
+     16,
+     "40019986e04eb7575c2980e7ddfca1f6e8b256b1ac660714487c2a304bb09dbf"
+    ],
+    "endgrain": [
+     24,
+     "0c7511bca4f94834557764d6e2c0969f14d522432177f04412e5c9620a43fd8c"
+    ],
+    "drift": [
+     32,
+     "53d648e783375c2180d03b8343db3b6875f9549d5c0cbabae7d0cbfd9a9e99e3"
+    ]
+   },
+   "proof": {
+    "bearingAtPinMM": {
+     "n": 104,
+     "hits": 104,
+     "minimum": 29.791355,
+     "mean": 40.496208,
+     "maximum": 51.334442
+    },
+    "clearOverOakMM": {
+     "n": 17928,
+     "hits": 13883,
+     "minimum": 16.460896,
+     "mean": 32.823071,
+     "maximum": 154.886002
+    },
+    "exposedSamples": 0,
+    "supportFractionPerFoot": [
+     0.63,
+     0.644,
+     0.822,
+     0.808,
+     0.852,
+     0.815,
+     0.78,
+     0.766
+    ]
+   }
+  },
+  {
+   "key": "RaftShoe",
+   "profile": "source",
+   "lod": 1,
+   "mesh": "f189977b14b63bbfd6ecbca2305e9bc5bf824eafeb65aa7531a28f9f59966791",
+   "owners": "a7522b7bd302a51adb75699c5a113d59e76d9d37b4f270efe120d6baf5872fa2",
+   "hulls": [
+    [
+     0.0,
+     -0.07650000000000001,
+     0.0,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.11049999999999996,
+     -0.08666666666666668,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.2975,
+     -0.17333333333333337,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.48449999999999993,
+     -0.26,
+     1.326,
+     0.188,
+     0.07,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "sockets": [
+    [
+     "step",
+     0.0,
+     0.338,
+     -0.1365,
+     0.0
+    ]
+   ],
+   "triangles": 72,
+   "alerts": [],
+   "materials": {
+    "oak": {
+     "triangles": 16,
+     "substrate": "oak",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    },
+    "endgrain": {
+     "triangles": 24,
+     "substrate": "endgrain",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    },
+    "drift": {
+     "triangles": 32,
+     "substrate": "drift",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    }
+   },
+   "packed": {
+    "oak": [
+     16,
+     "214cdc91218f0b0f6284d85519a6902314a12d062742a4ec4e5d8b7e206a6fe0"
+    ],
+    "endgrain": [
+     24,
+     "797609222272c644f64fe5e4b63ffaf9a3debdd3bc72c208688dbeefffbbb62e"
+    ],
+    "drift": [
+     32,
+     "decbb6ea7848b9d45c791a245699e05cc3ae7ed605b9af948359caa7def04bac"
+    ]
+   },
+   "proof": {
+    "bearingAtPinMM": {
+     "n": 104,
+     "hits": 104,
+     "minimum": 10.265827,
+     "mean": 16.125957,
+     "maximum": 22.068262
+    },
+    "clearOverOakMM": {
+     "n": 17928,
+     "hits": 17496,
+     "minimum": 15.202165,
+     "mean": 61.94466,
+     "maximum": 133.905884
+    },
+    "exposedSamples": 0,
+    "supportFractionPerFoot": [
+     0.391,
+     0.398,
+     0.692,
+     0.739,
+     0.687,
+     0.728,
+     0.696,
+     0.706
+    ]
+   }
+  }
+ ]
+}

@@ -97,13 +97,18 @@ def changed_inputs(root,record):
                 if hashlib.file_digest(f,'sha256').hexdigest()!=want:changed.append(rel)
     return changed
 
-def replay(root,source,reviewer,comparison,evidence):
+def replay(root,source,reviewer,comparison,evidence,*,dependencies=()):
     """Attach a measured equivalence without modifying the original milestone."""
     root=Path(root).resolve()
     record=source['milestone']
     need(source.get('reviewReceipt')==receipt(record),'Missing original review')
     need(reviewer.strip() and comparison.strip() and evidence,'Incomplete comparison')
-    names=changed_inputs(root,record)
+    # A constructor can move to a new module without changing the reviewed surface.
+    # Keep those dependencies through later comparisons of the same milestone.
+    original=receipt(record)
+    extra={f for trial in source.get('replays',[]) if trial.get('original')==original
+           for f in trial.get('inputs',{}) if f not in record['inputs']}
+    names=sorted(set(changed_inputs(root,record))|extra|set(dependencies))
     need(names,'No changed inputs to compare')
     def digest(rel):
         path=(root/rel).resolve()
@@ -126,10 +131,16 @@ def stage_review(root,source,row):
     # Only a recorded review can retain an earned mark. Scoped final approval
     # below still checks exact inputs, evidence and prerequisite signatures.
     if source.get('reviewReceipt')==receipt(proof):
-        if not valid:
-            row['recheck']=changed_inputs(root,proof)
-            for trial in reversed(source.get('replays',[])):
-                if trial.get('original')!=receipt(proof) or not current(root,dict(source,proof=trial)):continue
+        trials=[t for t in reversed(source.get('replays',[])) if t.get('original')==receipt(proof)]
+        extra={f for t in trials for f in t['inputs'] if f not in proof['inputs']}
+        if not valid or extra:
+            baseline=proof['inputs']
+            last=next((t for t in trials if extra.issubset(t['inputs'])),None)
+            if last and (extra or changed_inputs(root,proof)) and not changed_inputs(root,dict(inputs=last['evidence'])):
+                baseline={**baseline,**last['inputs']}
+            row['recheck']=changed_inputs(root,dict(inputs=baseline))
+            for trial in trials:
+                if not extra.issubset(trial['inputs']) or not current(root,dict(source,proof=trial)):continue
                 adjusted=dict(proof,inputs={**proof['inputs'],**trial['inputs']})
                 if current(root,dict(source,proof=adjusted)):
                     row.pop('recheck')

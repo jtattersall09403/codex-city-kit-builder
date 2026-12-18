@@ -24,16 +24,44 @@ async function get(file){
  if(!response.ok)throw new Error('Missing file '+file);
  return file.endsWith('.bin')?response.arrayBuffer():response.json();
 }
+let frame=0,sky='loading';
+const retry=document.createElement('button');
+retry.textContent='Retry maps';retry.hidden=true;
+$('panel').insertBefore(retry,$('maps'));
+retry.onclick=()=>{stream.update(scene,camera,active,true);status()};
+async function preview(table){
+ if(!site.preview)return;
+ const {names,columns,size}=site.preview;
+ const image=new Image();
+ image.src='./preview.webp';
+ await image.decode();
+ const canvas=document.createElement('canvas');
+ canvas.width=canvas.height=size;
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});
+ for(const [i,name] of names.entries()){
+  ctx.clearRect(0,0,size,size);
+  ctx.drawImage(image,(i%columns)*size,Math.floor(i/columns)*size,size,size,0,0,size,size);
+  const pixels=new Uint8Array(ctx.getImageData(0,0,size,size).data.buffer);
+  table[name].userData.preview={pixels,size};
+ }
+}
 function status(){
- const label=pending?'Loading mesh':stream?.status();
- $('status').textContent=[site.clay?'Clay study':'',triangles.toLocaleString()+' triangles',label].filter(Boolean).join(' · ');
+ const stats=stream?.stats();
+ const phase=pending||queued?'geometry':site.clay?'ready':stats?.lost?'paused':stats?.pending?'refining':
+             stats?.failed||sky==='error'?'error':stats?.ready&&sky==='ready'?'ready':'loading';
+ const counter=stats?.wanted?stats.loaded+' / '+stats.wanted+' maps':'';
+ const label=phase==='ready'?(site.clay?'':'Textures ready'):phase==='error'?
+   (sky==='error'?'Sky unavailable · reload':'Maps unavailable · Inspect to retry'):
+   pending?'Loading mesh':stats?.lost?'Graphics paused':sky==='loading'?'Lighting and textures':'Refining textures';
+ retry.hidden=!stats?.failed;
+ Object.assign($('status').dataset,{phase,frame,loaded:stats?.loaded||0,wanted:stats?.wanted||0});
+ $('status').textContent=[site.clay?'Clay study':'',triangles.toLocaleString()+' triangles',label,counter].filter(Boolean).join(' · ');
  if($('panel').hidden)return;
  $('geometry').textContent=site.placements.toLocaleString()+' placements · '+parts.size+' pieces · '+materials.length+' materials';
  if(!stream)return;
- const stats=stream.stats();
  $('memory').textContent=stats.allocatedMiB+' MiB of '+stats.budgetMiB+' MiB estimated map budget';
  $('files').replaceChildren(...stats.maps.filter(m=>m.width).map(m=>{
-  const link=document.createElement('a');link.href=m.file;link.target='_blank';link.rel='noopener';
+  const link=document.createElement('a');link.href=(site.assetBase||'')+m.file;link.target='_blank';link.rel='noopener';
   const [name,channel]=m.file.split('.')[0].split('_');
   link.textContent=name+' '+(channel==='r'?'roughness':channel==='n'?'normal':'colour')+' · '+m.width+' / '+m.native+' px';
   return link;
@@ -44,7 +72,7 @@ function draw(){
  queued=true;
  requestAnimationFrame(()=>{
   queued=false;
-  renderer.render(scene,camera);
+  renderer.render(scene,camera);frame++;
   triangles=renderer.info.render.triangles;
   stream?.update(scene,camera,active);
   status();
@@ -88,11 +116,21 @@ function geometry(groups,buffer){
  for(const [name,size,offset] of [['position',3,0],['normal',3,3],['uv',2,6]]){
   mesh.setAttribute(name,new T.InterleavedBufferAttribute(data,size,offset));
  }
- let i=0;
+ let i=0,colors;
  for(const [material,offset,n] of groups){
   if(!contiguous)raw.set(new Float32Array(buffer,offset,n*8),i*8);
+  const tint=materials[indices.get(material)]?.userData.stain;
+  if(tint){
+   colors??=new Uint8Array(count*3);
+   for(let j=i;j<i+n;j++){
+    const u=raw[j*8+6]*2*Math.PI,v=raw[j*8+7]*2*Math.PI;
+    const wear=(.5-.41*Math.cos(u)-.09*Math.cos(3*u+v))**2;
+    for(let c=0;c<3;c++)colors[j*3+c]=Math.round(tint.deep[c]+(tint.worn[c]-tint.deep[c])*wear);
+   }
+  }
   mesh.addGroup(i,n,indices.get(material));i+=n;
  }
+ if(colors)mesh.setAttribute('color',new T.BufferAttribute(colors,3,true));
  return mesh;
 }
 async function level(index){
@@ -168,7 +206,7 @@ async function start(){
  [site,model,views]=await Promise.all(['site.json','city.json','views.json'].map(get));
  names=Object.keys(views);
  document.title=site.name+' · Site survey';$('name').textContent=site.name;
- $('numbers').textContent=site.houses+' houses · '+site.paths+' paths · '+names.length+' cameras';
+ $('numbers').textContent=(site.assembly?site.placements+' placements · '+Object.keys(model.pieces).length+' pieces':site.houses+' houses · '+site.paths+' paths')+' · '+names.length+' cameras';
  for(const key of names)$('camera').add(new Option(pretty(key),key));
  renderer=new T.WebGLRenderer({canvas:$('world'),antialias:true,powerPreference:'high-performance'});
  renderer.setPixelRatio(Math.min(1.6,devicePixelRatio));
@@ -180,21 +218,26 @@ async function start(){
   parts.get(key).push(new T.Matrix4().makeRotationZ(yaw).scale(new T.Vector3(sx,sy,sz)).setPosition(x,y,z));
  }
  const table={};
- for(const name of Object.keys(model.surfaces)){
-  const p=site.profiles[name];
+ for(const name of new Set([...Object.keys(model.surfaces),...Object.keys(site.profiles)])){
+  const tint=model.surfaces[name]?.[3],p=site.profiles[tint?.substrate||name];
   if(!p&&!site.clay)continue;
   const material=site.clay?new T.MeshStandardMaterial({color:0xccc3b4,roughness:.84}):
    new T.MeshPhysicalMaterial({normalScale:new T.Vector2(p.normal,p.normal),roughness:1,metalness:p.metal,specularIntensity:2*p.specular});
+  if(!site.clay&&tint?.substrate){material.vertexColors=true;material.userData.stain=tint}
+  if(!site.clay&&name==='amber'){material.emissive.setHex(0xff9949);material.emissiveIntensity=.94}
+  if(!site.clay&&name==='iron')material.metalness*=.6;
+  if(name==='leafcards'){material.side=T.DoubleSide;material.alphaTest=.5}
   indices.set(name,materials.length);materials.push(material);table[name]=material;
  }
  if(!site.clay){
-  stream=createTextureStream(renderer,table,draw,status);
+  try{await preview(table)}catch(error){console.warn('Initial colour unavailable',error)}
+  stream=createTextureStream(renderer,table,draw,status,site.profiles,site.assetBase||'');
   const {RGBELoader}=await import('./RGBELoader.js');
-  new RGBELoader().load('sky.hdr',t=>{
+  new RGBELoader().load((site.assetBase||'')+'sky.hdr',t=>{
    t.mapping=T.EquirectangularReflectionMapping;scene.environment=scene.background=t;
    scene.environmentIntensity=.3;scene.backgroundIntensity=.62;
-   scene.backgroundRotation.x=scene.environmentRotation.x=Math.PI/2;draw();
-  });
+   scene.backgroundRotation.x=scene.environmentRotation.x=Math.PI/2;sky='ready';draw();
+  },undefined,()=>{sky='error';draw()});
  }else $('maps').hidden=$('sky').hidden=true;
  await level(0);bind();fromHash();
  $('progress').hidden=true;

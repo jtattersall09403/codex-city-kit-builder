@@ -25,7 +25,7 @@ class ArenaHomes(unittest.TestCase):
             entries=[v[1:4]for v in ext.sockets if v[0]=='pass']
             self.assertEqual(len(entries),0 if c.use=='forge' else c.levels-c.start)
             if c.open:
-                pt=dr.sh.Point(dr.outlet(c),c.d+.588)
+                pt=dr.sh.Point(next(v[1:3]for v in ext.sockets if v[0]=='gully'))
                 self.assertGreater(c.plan.boundary.distance(pt),.402)
                 self.assertTrue(c.plan.contains(pt))
             if c.use=='forge':continue
@@ -43,6 +43,33 @@ class ArenaHomes(unittest.TestCase):
         local=(hull@frame(c.pose[3])[:2,:2].T+c.pose[:2]-center)@frame(angle)[:2,:2]
         self.assertLess(local[:,0].max(),-(1.32+.262/2+.19))
         self.assertLess(c.foot().plan.area,c.plan.area)
+        # Include the actual bearing post. Its diagonal is wider than half
+        # the post and can reach a vault even with a clear cut polygon.
+        f=Fabric('VaultSeat',1)
+        dr.inside(f,c)
+        heel=next(h for h in f.hulls if np.allclose(h[:2],c.foot().back[-1]))
+        corners=np.array([[-1,-1],[1,-1],[1,1],[-1,1]])*heel[3:5]/2
+        corners=corners@np.reshape(heel[6:],(3,3))[:2,:2].T+heel[:2]
+        local=(corners@frame(c.pose[3])[:2,:2].T+c.pose[:2]-center)@frame(angle)[:2,:2]
+        self.assertLess(local[:,0].max(),-(1.32+.262/2+.035))
+    def test_clear_gully(self):
+        # The leader collar and shoe must not occupy the player centre.
+        for c in dr.schedule().values():
+            if not c.open:continue
+            for lod in (0,1):
+                f=Fabric(c.key,lod,profile='game')
+                dr.outside(f,c)
+                x,y,z=next(v[1:4] for v in f.sockets if v[0]=='gully')
+                seat=dr.sh.Point(x,y)
+                self.assertTrue(c.plan.contains(seat.buffer(.402)))
+                for mat in ('bronze','iron'):
+                    for poly,_,_ in f.faces[mat]:
+                        if poly[:,2].max()<z+.10 or poly[:,2].min()>z+128/70:continue
+                        outline=dr.sh.MultiPoint(poly[:,:2]).convex_hull
+                        if poly[:,2].max()>z+32/70:
+                            self.assertGreater(outline.distance(seat),32/70)
+                        else:
+                            self.assertGreater(outline.distance(seat),.075)
     def test_keep_exits(self):
         for sector in (9,27):
             with self.assertRaises(ValueError):dr.article(lambda *args:None,start=sector)

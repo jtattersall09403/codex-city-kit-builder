@@ -1,0 +1,1296 @@
+{
+ "stage": "L1-16 limited supplement",
+ "receipt": "16dcad954baedafde7885a1e1c7175df55fd2590e9cfb21fc926cfc24e62285b",
+ "supersedesSHA": "139bc190abf007407b95d5e42291692a7a335f5fc43381d731412b3289a146f9",
+ "scopeSHA": "27c4635cccbb3fb7ac7650115eb6d096fa0f1ead3264ce758023b9abbeaa4d10",
+ "inputs": {
+  "src/landmarks.py": "66889ad3114b312f5db349122dd02fc075b7e01dca3621c985ba3d020f476653",
+  "src/processional.py": "c095a910e31132edacb6a376308529f2c5f2aa5426278df4fb856ed1d366b10e",
+  "src/streets.py": "e769b01910c6b7ee282bd18234ac4a183f71631c820a582d0de3764ab43a1f30"
+ },
+ "scope": "Only Pronaos, ProcessionBond and ProcessionTread in the original frozen sweep. Each row supersedes the matching one-based ordinal. No claim about new L2 placements or unexamined stock.",
+ "counts": {
+  "ordinals": 20,
+  "keys": 3,
+  "lodJobs": 6,
+  "formerlyExact": 18,
+  "formerlyRetained": 2,
+  "changed": 20,
+  "degenerate": 0,
+  "active": 178,
+  "frontOrbitOrFocus": 171,
+  "frontLocal": 7
+ },
+ "method": "stock_pack game, frozen XYZ, checksums and owner trace. 12 orbits at 152 wide and focus width 25, cap 32. Remaining recessed backing viewed from 1.57 m above the first directional seam opening, frames 97 by 72 and 97 by 73, 43 mm. Counts give front and reverse first-hit samples.",
+ "rows": [
+  {
+   "ordinal": 815,
+   "zone": "exterior",
+   "priorKey": "ProcessionBond",
+   "lod": 0,
+   "scale": [
+    1.0,
+    0.9288829375517679,
+    1.0
+   ],
+   "baseline": [
+    "f219534e5d88193f311588ecf8197cf53bccdab8a0d1a7003c9aa8182db0684a",
+    "416427a5fdc822966d73ca62c3f5791bf2426b2c68b643523d9acc499f8a6e9f",
+    "2f41f0c6f8bc03da9314cd28cb0fa8b10292ebcf5843cc0039767fc6b77f2fd1",
+    939,
+    "ac2cc3b8adf859a55a5d587b72c3833941f4fc926682d016f80f51f396d86d6c"
+   ],
+   "priorActive": 7,
+   "status": "exact",
+   "current": {
+    "k": "ProcessionBond",
+    "zone": "exterior",
+    "lod": 0,
+    "scale": [
+     1.0,
+     0.9288829375517679,
+     1.0
+    ],
+    "mesh": "f51f7f57e6cf68383f2f45a51131a0a1f56ce07c35500e1a3550f8805cab188a",
+    "owner": "049bfe1531e642f8001606e974a6ef2e529f29c21b3d32970291a6b99890db01",
+    "familyHash": "5db7c88139f21f08e550e70cbd12a0001631b99755f7532c613bf365dedf1b33",
+    "scaled": "1c38d3a5434c80464fe3b24470d9d57d71d5836c796a5fdc775695e501b9b60c",
+    "tris": 783,
+    "status": "changed",
+    "active": 7,
+    "misses": [],
+    "front": 7,
+    "degenerate": 0,
+    "shapes": 5,
+    "masked": 0
+   }
+  },
+  {
+   "ordinal": 816,
+   "zone": "exterior",
+   "priorKey": "ProcessionBond",
+   "lod": 0,
+   "scale": [
+    1.0,
+    1.0635478682493742,
+    1.0
+   ],
+   "baseline": [
+    "5c2acd1c694660e760e9a0a252f04612ffa81309abd94baec900c2f7f21683f4",
+    "416427a5fdc822966d73ca62c3f5791bf2426b2c68b643523d9acc499f8a6e9f",
+    "2f41f0c6f8bc03da9314cd28cb0fa8b10292ebcf5843cc0039767fc6b77f2fd1",
+    939,
+    "ac2cc3b8adf859a55a5d587b72c3833941f4fc926682d016f80f51f396d86d6c"
+   ],
+   "priorActive": 7,
+   "status": "exact",
+   "current": {
+    "k": "ProcessionBond",
+    "zone": "exterior",
+    "lod": 0,
+    "scale": [
+     1.0,
+     1.0635478682493742,
+     1.0
+    ],
+    "mesh": "f51f7f57e6cf68383f2f45a51131a0a1f56ce07c35500e1a3550f8805cab188a",
+    "owner": "049bfe1531e642f8001606e974a6ef2e529f29c21b3d32970291a6b99890db01",
+    "familyHash": "5db7c88139f21f08e550e70cbd12a0001631b99755f7532c613bf365dedf1b33",
+    "scaled": "fab9590c4f190e22b1c82f30a943b05dace4db4e140ce7d01851bf68a9279f01",
+    "tris": 783,
+    "status": "changed",
+    "active": 7,
+    "misses": [],
+    "front": 7,
+    "degenerate": 0,
+    "shapes": 5,
+    "masked": 0
+   }
+  },
+  {
+   "ordinal": 817,
+   "zone": "exterior",
+   "priorKey": "ProcessionBond",
+   "lod": 0,
+   "scale": [
+    1.0552795031055902,
+    0.9288829375517679,
+    1.0
+   ],
+   "baseline": [
+    "2e7ad81f29520c15eeb42b0b1e068f0d6af2d4a53b3b2c40dfec3374e87575a5",
+    "416427a5fdc822966d73ca62c3f5791bf2426b2c68b643523d9acc499f8a6e9f",
+    "2f41f0c6f8bc03da9314cd28cb0fa8b10292ebcf5843cc0039767fc6b77f2fd1",
+    939,
+    "ac2cc3b8adf859a55a5d587b72c3833941f4fc926682d016f80f51f396d86d6c"
+   ],
+   "priorActive": 7,
+   "status": "exact",
+   "current": {
+    "k": "ProcessionBond",
+    "zone": "exterior",
+    "lod": 0,
+    "scale": [
+     1.0552795031055902,
+     0.9288829375517679,
+     1.0
+    ],
+    "mesh": "f51f7f57e6cf68383f2f45a51131a0a1f56ce07c35500e1a3550f8805cab188a",
+    "owner": "049bfe1531e642f8001606e974a6ef2e529f29c21b3d32970291a6b99890db01",
+    "familyHash": "5db7c88139f21f08e550e70cbd12a0001631b99755f7532c613bf365dedf1b33",
+    "scaled": "f9bc8334cf8f0580f56346ab64891201990cc9540f596250e6d4ec7164b8bf61",
+    "tris": 783,
+    "status": "changed",
+    "active": 7,
+    "misses": [],
+    "front": 7,
+    "degenerate": 0,
+    "shapes": 5,
+    "masked": 0
+   }
+  },
+  {
+   "ordinal": 818,
+   "zone": "exterior",
+   "priorKey": "ProcessionBond",
+   "lod": 0,
+   "scale": [
+    1.1289855072463768,
+    0.9288829375517679,
+    1.0
+   ],
+   "baseline": [
+    "660ed57f40af8efc5239ce0f2c652fc41ae581bd2619bef38a46e43c250de704",
+    "416427a5fdc822966d73ca62c3f5791bf2426b2c68b643523d9acc499f8a6e9f",
+    "2f41f0c6f8bc03da9314cd28cb0fa8b10292ebcf5843cc0039767fc6b77f2fd1",
+    939,
+    "ac2cc3b8adf859a55a5d587b72c3833941f4fc926682d016f80f51f396d86d6c"
+   ],
+   "priorActive": 7,
+   "status": "exact",
+   "current": {
+    "k": "ProcessionBond",
+    "zone": "exterior",
+    "lod": 0,
+    "scale": [
+     1.1289855072463768,
+     0.9288829375517679,
+     1.0
+    ],
+    "mesh": "f51f7f57e6cf68383f2f45a51131a0a1f56ce07c35500e1a3550f8805cab188a",
+    "owner": "049bfe1531e642f8001606e974a6ef2e529f29c21b3d32970291a6b99890db01",
+    "familyHash": "5db7c88139f21f08e550e70cbd12a0001631b99755f7532c613bf365dedf1b33",
+    "scaled": "6fae28f2254187926aa18fe471d177ae0aa9abf12744b5613edf48fc50cd4e78",
+    "tris": 783,
+    "status": "changed",
+    "active": 7,
+    "misses": [],
+    "front": 7,
+    "degenerate": 0,
+    "shapes": 5,
+    "masked": 0
+   }
+  },
+  {
+   "ordinal": 819,
+   "zone": "exterior",
+   "priorKey": "ProcessionBond",
+   "lod": 1,
+   "scale": [
+    1.0,
+    0.9288829375517679,
+    1.0
+   ],
+   "baseline": [
+    "37138a74d65c5d2be27a17bbbb56bbffab5271c68f3bb76f911aff048038253a",
+    "a600043809afa288491d35eb8fe3c47664b3d94ce894d638f7e13b7ba5b46f6e",
+    "ff94b201c4cb41d4432294afd1c24c1fd91a364698d01dcd5bebd4f260eb9db8",
+    300,
+    "a6abd09ff884298ab747aefc293b4cd1d132c14db91f189dfa969f57bff2e25f"
+   ],
+   "priorActive": 7,
+   "status": "exact",
+   "current": {
+    "k": "ProcessionBond",
+    "zone": "exterior",
+    "lod": 1,
+    "scale": [
+     1.0,
+     0.9288829375517679,
+     1.0
+    ],
+    "mesh": "5ac7227d299894cca72342408da8fbeca61bdd274ea2da9be337bce58592b245",
+    "owner": "0c801136e317050e532b98b8ac3511ad0ede030871f18878f33d25a902b71257",
+    "familyHash": "7826012d78fe5b65e5e23eba8b2ac8636a50ead8ac62c5514c3fe78efe892b4c",
+    "scaled": "f4eddbca331c49fdd71a15c7cbad18f1b5aed975a53da7d161f300cb15125400",
+    "tris": 300,
+    "status": "changed",
+    "active": 7,
+    "misses": [],
+    "front": 7,
+    "degenerate": 0,
+    "shapes": 5,
+    "masked": 0
+   }
+  },
+  {
+   "ordinal": 820,
+   "zone": "exterior",
+   "priorKey": "ProcessionBond",
+   "lod": 1,
+   "scale": [
+    1.0,
+    1.0635478682493742,
+    1.0
+   ],
+   "baseline": [
+    "9f278357a0e7e384510ac4860227a6045d75d7a1a18502d63dced4aba4ca5f46",
+    "a600043809afa288491d35eb8fe3c47664b3d94ce894d638f7e13b7ba5b46f6e",
+    "ff94b201c4cb41d4432294afd1c24c1fd91a364698d01dcd5bebd4f260eb9db8",
+    300,
+    "a6abd09ff884298ab747aefc293b4cd1d132c14db91f189dfa969f57bff2e25f"
+   ],
+   "priorActive": 7,
+   "status": "exact",
+   "current": {
+    "k": "ProcessionBond",
+    "zone": "exterior",
+    "lod": 1,
+    "scale": [
+     1.0,
+     1.0635478682493742,
+     1.0
+    ],
+    "mesh": "5ac7227d299894cca72342408da8fbeca61bdd274ea2da9be337bce58592b245",
+    "owner": "0c801136e317050e532b98b8ac3511ad0ede030871f18878f33d25a902b71257",
+    "familyHash": "7826012d78fe5b65e5e23eba8b2ac8636a50ead8ac62c5514c3fe78efe892b4c",
+    "scaled": "ecd17fef29c7460271528e70cfc67f704a5f1cb1343d0757a5263768f330a060",
+    "tris": 300,
+    "status": "changed",
+    "active": 7,
+    "misses": [],
+    "front": 7,
+    "degenerate": 0,
+    "shapes": 5,
+    "masked": 0
+   }
+  },
+  {
+   "ordinal": 821,
+   "zone": "exterior",
+   "priorKey": "ProcessionBond",
+   "lod": 1,
+   "scale": [
+    1.0552795031055902,
+    0.9288829375517679,
+    1.0
+   ],
+   "baseline": [
+    "b508aaf2e7fd362181ca33cc2893f4a6816b2455a3fc9007242d8e54051828ae",
+    "a600043809afa288491d35eb8fe3c47664b3d94ce894d638f7e13b7ba5b46f6e",
+    "ff94b201c4cb41d4432294afd1c24c1fd91a364698d01dcd5bebd4f260eb9db8",
+    300,
+    "a6abd09ff884298ab747aefc293b4cd1d132c14db91f189dfa969f57bff2e25f"
+   ],
+   "priorActive": 7,
+   "status": "exact",
+   "current": {
+    "k": "ProcessionBond",
+    "zone": "exterior",
+    "lod": 1,
+    "scale": [
+     1.0552795031055902,
+     0.9288829375517679,
+     1.0
+    ],
+    "mesh": "5ac7227d299894cca72342408da8fbeca61bdd274ea2da9be337bce58592b245",
+    "owner": "0c801136e317050e532b98b8ac3511ad0ede030871f18878f33d25a902b71257",
+    "familyHash": "7826012d78fe5b65e5e23eba8b2ac8636a50ead8ac62c5514c3fe78efe892b4c",
+    "scaled": "f390b88fd6d2d4cee9202be0015e33be640c9630a44627f4850997a1c1c9267f",
+    "tris": 300,
+    "status": "changed",
+    "active": 7,
+    "misses": [],
+    "front": 7,
+    "degenerate": 0,
+    "shapes": 5,
+    "masked": 0
+   }
+  },
+  {
+   "ordinal": 822,
+   "zone": "exterior",
+   "priorKey": "ProcessionBond",
+   "lod": 1,
+   "scale": [
+    1.1289855072463768,
+    0.9288829375517679,
+    1.0
+   ],
+   "baseline": [
+    "a16c90b21095cecbbbfb234a6d1ca9ed9aa887c799c82c3fcd7e5152b5164872",
+    "a600043809afa288491d35eb8fe3c47664b3d94ce894d638f7e13b7ba5b46f6e",
+    "ff94b201c4cb41d4432294afd1c24c1fd91a364698d01dcd5bebd4f260eb9db8",
+    300,
+    "a6abd09ff884298ab747aefc293b4cd1d132c14db91f189dfa969f57bff2e25f"
+   ],
+   "priorActive": 7,
+   "status": "exact",
+   "current": {
+    "k": "ProcessionBond",
+    "zone": "exterior",
+    "lod": 1,
+    "scale": [
+     1.1289855072463768,
+     0.9288829375517679,
+     1.0
+    ],
+    "mesh": "5ac7227d299894cca72342408da8fbeca61bdd274ea2da9be337bce58592b245",
+    "owner": "0c801136e317050e532b98b8ac3511ad0ede030871f18878f33d25a902b71257",
+    "familyHash": "7826012d78fe5b65e5e23eba8b2ac8636a50ead8ac62c5514c3fe78efe892b4c",
+    "scaled": "33aab82d5e8e22362b30b12523afda8f2b1e874e4f52d172ba18ccb4f7108c1a",
+    "tris": 300,
+    "status": "changed",
+    "active": 7,
+    "misses": [],
+    "front": 7,
+    "degenerate": 0,
+    "shapes": 5,
+    "masked": 0
+   }
+  },
+  {
+   "ordinal": 839,
+   "zone": "exterior",
+   "priorKey": "ProcessionTread",
+   "lod": 0,
+   "scale": [
+    1.0,
+    0.9288829375517679,
+    1.0
+   ],
+   "baseline": [
+    "c85cfaf6cd17eaee37a22a0eec2fe056376eb18eaef97fa32c6e9d2493c2d7fb",
+    "25605c8ddd414e8c64f9c84cfc8c0c567c5fbad5c89d5f2525efa7c6572829b9",
+    "0cb7776fade773dae75a9bb5be09edf43d41e6c4eedc6dfb0f5873ae189ea2f8",
+    897,
+    "17c7cb5c08aeb667e89e9a284d66b36a02c126309d854b3edafaec1275ecf065"
+   ],
+   "priorActive": 5,
+   "status": "exact",
+   "current": {
+    "k": "ProcessionTread",
+    "zone": "exterior",
+    "lod": 0,
+    "scale": [
+     1.0,
+     0.9288829375517679,
+     1.0
+    ],
+    "mesh": "ab1f6f2d55a2760187f03eec3ccee1f55da578241e5d0593d7427807443c3461",
+    "owner": "13aa04b9d50565582ded9e1a9c85c115c64c112ad3f78da673c58ce531a01536",
+    "familyHash": "912c73b43d45bc25ebc194c1af323a51a759aceece12664c7ded1b05ee293437",
+    "scaled": "8e51d0953c02edbfaceb390edeecfb12f3f3f4faf2d31372f5c269789da63e8c",
+    "tris": 756,
+    "status": "changed",
+    "active": 5,
+    "misses": [],
+    "front": 5,
+    "degenerate": 0,
+    "shapes": 5,
+    "masked": 0
+   }
+  },
+  {
+   "ordinal": 840,
+   "zone": "exterior",
+   "priorKey": "ProcessionTread",
+   "lod": 0,
+   "scale": [
+    1.0,
+    1.0635478682493742,
+    1.0
+   ],
+   "baseline": [
+    "2d511abddb43934c613469eb6958c4f2ab5fa6c908748c7692ab87db0aa2d93f",
+    "25605c8ddd414e8c64f9c84cfc8c0c567c5fbad5c89d5f2525efa7c6572829b9",
+    "0cb7776fade773dae75a9bb5be09edf43d41e6c4eedc6dfb0f5873ae189ea2f8",
+    897,
+    "17c7cb5c08aeb667e89e9a284d66b36a02c126309d854b3edafaec1275ecf065"
+   ],
+   "priorActive": 5,
+   "status": "exact",
+   "current": {
+    "k": "ProcessionTread",
+    "zone": "exterior",
+    "lod": 0,
+    "scale": [
+     1.0,
+     1.0635478682493742,
+     1.0
+    ],
+    "mesh": "ab1f6f2d55a2760187f03eec3ccee1f55da578241e5d0593d7427807443c3461",
+    "owner": "13aa04b9d50565582ded9e1a9c85c115c64c112ad3f78da673c58ce531a01536",
+    "familyHash": "912c73b43d45bc25ebc194c1af323a51a759aceece12664c7ded1b05ee293437",
+    "scaled": "e2fbd78a744da6deba78d208284151b653921a301349c84439a95773e6ad2223",
+    "tris": 756,
+    "status": "changed",
+    "active": 5,
+    "misses": [],
+    "front": 5,
+    "degenerate": 0,
+    "shapes": 5,
+    "masked": 0
+   }
+  },
+  {
+   "ordinal": 841,
+   "zone": "exterior",
+   "priorKey": "ProcessionTread",
+   "lod": 0,
+   "scale": [
+    1.0184265010351967,
+    0.9288829375517679,
+    1.0
+   ],
+   "baseline": [
+    "03f392f52529646f58a0e9f505302c1a814880a554c5f48d9e985bc7c2262313",
+    "25605c8ddd414e8c64f9c84cfc8c0c567c5fbad5c89d5f2525efa7c6572829b9",
+    "0cb7776fade773dae75a9bb5be09edf43d41e6c4eedc6dfb0f5873ae189ea2f8",
+    897,
+    "17c7cb5c08aeb667e89e9a284d66b36a02c126309d854b3edafaec1275ecf065"
+   ],
+   "priorActive": 5,
+   "status": "exact",
+   "current": {
+    "k": "ProcessionTread",
+    "zone": "exterior",
+    "lod": 0,
+    "scale": [
+     1.0184265010351967,
+     0.9288829375517679,
+     1.0
+    ],
+    "mesh": "ab1f6f2d55a2760187f03eec3ccee1f55da578241e5d0593d7427807443c3461",
+    "owner": "13aa04b9d50565582ded9e1a9c85c115c64c112ad3f78da673c58ce531a01536",
+    "familyHash": "912c73b43d45bc25ebc194c1af323a51a759aceece12664c7ded1b05ee293437",
+    "scaled": "992cee9ffa0a6f9680b942605631b8942d56fd7d666a37e60a5d18733987b7c8",
+    "tris": 756,
+    "status": "changed",
+    "active": 5,
+    "misses": [],
+    "front": 5,
+    "degenerate": 0,
+    "shapes": 5,
+    "masked": 0
+   }
+  },
+  {
+   "ordinal": 842,
+   "zone": "exterior",
+   "priorKey": "ProcessionTread",
+   "lod": 0,
+   "scale": [
+    1.0921325051759834,
+    0.9288829375517679,
+    1.0
+   ],
+   "baseline": [
+    "6292d3ba50b3dd2f776a110ef261ad73cdac6129b6ce6ce1fb59fe5cd26dfcc8",
+    "25605c8ddd414e8c64f9c84cfc8c0c567c5fbad5c89d5f2525efa7c6572829b9",
+    "0cb7776fade773dae75a9bb5be09edf43d41e6c4eedc6dfb0f5873ae189ea2f8",
+    897,
+    "17c7cb5c08aeb667e89e9a284d66b36a02c126309d854b3edafaec1275ecf065"
+   ],
+   "priorActive": 5,
+   "status": "exact",
+   "current": {
+    "k": "ProcessionTread",
+    "zone": "exterior",
+    "lod": 0,
+    "scale": [
+     1.0921325051759834,
+     0.9288829375517679,
+     1.0
+    ],
+    "mesh": "ab1f6f2d55a2760187f03eec3ccee1f55da578241e5d0593d7427807443c3461",
+    "owner": "13aa04b9d50565582ded9e1a9c85c115c64c112ad3f78da673c58ce531a01536",
+    "familyHash": "912c73b43d45bc25ebc194c1af323a51a759aceece12664c7ded1b05ee293437",
+    "scaled": "eeee0a7e9703b9df3769d2def2d0ee1030eb9306fbb8e7f339f8ccc03bb8e8bc",
+    "tris": 756,
+    "status": "changed",
+    "active": 5,
+    "misses": [],
+    "front": 5,
+    "degenerate": 0,
+    "shapes": 5,
+    "masked": 0
+   }
+  },
+  {
+   "ordinal": 843,
+   "zone": "exterior",
+   "priorKey": "ProcessionTread",
+   "lod": 0,
+   "scale": [
+    1.1658385093167702,
+    0.9288829375517679,
+    1.0
+   ],
+   "baseline": [
+    "056740639924fba15c1b7e3624b17c814f7e264d4120de2bedc84b3cf47a8c39",
+    "25605c8ddd414e8c64f9c84cfc8c0c567c5fbad5c89d5f2525efa7c6572829b9",
+    "0cb7776fade773dae75a9bb5be09edf43d41e6c4eedc6dfb0f5873ae189ea2f8",
+    897,
+    "17c7cb5c08aeb667e89e9a284d66b36a02c126309d854b3edafaec1275ecf065"
+   ],
+   "priorActive": 5,
+   "status": "exact",
+   "current": {
+    "k": "ProcessionTread",
+    "zone": "exterior",
+    "lod": 0,
+    "scale": [
+     1.1658385093167702,
+     0.9288829375517679,
+     1.0
+    ],
+    "mesh": "ab1f6f2d55a2760187f03eec3ccee1f55da578241e5d0593d7427807443c3461",
+    "owner": "13aa04b9d50565582ded9e1a9c85c115c64c112ad3f78da673c58ce531a01536",
+    "familyHash": "912c73b43d45bc25ebc194c1af323a51a759aceece12664c7ded1b05ee293437",
+    "scaled": "3426c607af93c2739798a3bb0de2ed6f3ffc503a6ee61a962bcbb0d8fe433266",
+    "tris": 756,
+    "status": "changed",
+    "active": 5,
+    "misses": [],
+    "front": 5,
+    "degenerate": 0,
+    "shapes": 5,
+    "masked": 0
+   }
+  },
+  {
+   "ordinal": 844,
+   "zone": "exterior",
+   "priorKey": "ProcessionTread",
+   "lod": 1,
+   "scale": [
+    1.0,
+    0.9288829375517679,
+    1.0
+   ],
+   "baseline": [
+    "b4b6ff87c25c4e16b7990b818f05ec2d6ed7476f8cc25b8aa102bc6a75fddd65",
+    "bfd1ae6c5888af07371ebe10e5c092d83e95a06f5e0bbe8a6d329eeed53d9cd0",
+    "c4008545b30b870ae3a699da79735de7c735d4bfeb780c9b5ad8d39e602c02bc",
+    276,
+    "5549b3f7d89096ff037a074844db8d5fb231f7504d78952f8792e35e59aff4a4"
+   ],
+   "priorActive": 5,
+   "status": "exact",
+   "current": {
+    "k": "ProcessionTread",
+    "zone": "exterior",
+    "lod": 1,
+    "scale": [
+     1.0,
+     0.9288829375517679,
+     1.0
+    ],
+    "mesh": "01e37418a9138616f3e85e96e7466c1f27954b8b73be656d65bb339688420702",
+    "owner": "5f23949896c552e2f32eef7bf339d7abb38dcb4361d786446643bf6c065d896a",
+    "familyHash": "628c2a36c0ffbc2e7958ea01bce494b099c9682ce8ea814e9c6fc9c836ee452e",
+    "scaled": "a7c1051491d0d993c62e769db916720204cf77dc7185b752c564d11209cbcb99",
+    "tris": 276,
+    "status": "changed",
+    "active": 5,
+    "misses": [],
+    "front": 5,
+    "degenerate": 0,
+    "shapes": 5,
+    "masked": 0
+   }
+  },
+  {
+   "ordinal": 845,
+   "zone": "exterior",
+   "priorKey": "ProcessionTread",
+   "lod": 1,
+   "scale": [
+    1.0,
+    1.0635478682493742,
+    1.0
+   ],
+   "baseline": [
+    "743bcaf92690c0e948114ea0aba71f9a3d613d14a8930a38116cab65c24041de",
+    "bfd1ae6c5888af07371ebe10e5c092d83e95a06f5e0bbe8a6d329eeed53d9cd0",
+    "c4008545b30b870ae3a699da79735de7c735d4bfeb780c9b5ad8d39e602c02bc",
+    276,
+    "5549b3f7d89096ff037a074844db8d5fb231f7504d78952f8792e35e59aff4a4"
+   ],
+   "priorActive": 5,
+   "status": "exact",
+   "current": {
+    "k": "ProcessionTread",
+    "zone": "exterior",
+    "lod": 1,
+    "scale": [
+     1.0,
+     1.0635478682493742,
+     1.0
+    ],
+    "mesh": "01e37418a9138616f3e85e96e7466c1f27954b8b73be656d65bb339688420702",
+    "owner": "5f23949896c552e2f32eef7bf339d7abb38dcb4361d786446643bf6c065d896a",
+    "familyHash": "628c2a36c0ffbc2e7958ea01bce494b099c9682ce8ea814e9c6fc9c836ee452e",
+    "scaled": "f9a74ef775a4d7f07acd970aae0300959abc5f265d0f358566bf9082ce4a117e",
+    "tris": 276,
+    "status": "changed",
+    "active": 5,
+    "misses": [],
+    "front": 5,
+    "degenerate": 0,
+    "shapes": 5,
+    "masked": 0
+   }
+  },
+  {
+   "ordinal": 846,
+   "zone": "exterior",
+   "priorKey": "ProcessionTread",
+   "lod": 1,
+   "scale": [
+    1.0184265010351967,
+    0.9288829375517679,
+    1.0
+   ],
+   "baseline": [
+    "2518cc8c80ea41813f1e28b063e38b12f393c212054d5e2d8a73071a9b56485e",
+    "bfd1ae6c5888af07371ebe10e5c092d83e95a06f5e0bbe8a6d329eeed53d9cd0",
+    "c4008545b30b870ae3a699da79735de7c735d4bfeb780c9b5ad8d39e602c02bc",
+    276,
+    "5549b3f7d89096ff037a074844db8d5fb231f7504d78952f8792e35e59aff4a4"
+   ],
+   "priorActive": 5,
+   "status": "exact",
+   "current": {
+    "k": "ProcessionTread",
+    "zone": "exterior",
+    "lod": 1,
+    "scale": [
+     1.0184265010351967,
+     0.9288829375517679,
+     1.0
+    ],
+    "mesh": "01e37418a9138616f3e85e96e7466c1f27954b8b73be656d65bb339688420702",
+    "owner": "5f23949896c552e2f32eef7bf339d7abb38dcb4361d786446643bf6c065d896a",
+    "familyHash": "628c2a36c0ffbc2e7958ea01bce494b099c9682ce8ea814e9c6fc9c836ee452e",
+    "scaled": "91cd6988ce75f65189008f2962972c81bd637ee0d481122996bd40af536a32a7",
+    "tris": 276,
+    "status": "changed",
+    "active": 5,
+    "misses": [],
+    "front": 5,
+    "degenerate": 0,
+    "shapes": 5,
+    "masked": 0
+   }
+  },
+  {
+   "ordinal": 847,
+   "zone": "exterior",
+   "priorKey": "ProcessionTread",
+   "lod": 1,
+   "scale": [
+    1.0921325051759834,
+    0.9288829375517679,
+    1.0
+   ],
+   "baseline": [
+    "444de674d2be5971b2d661dfe1008df6c6ece107254736cbde48884538287366",
+    "bfd1ae6c5888af07371ebe10e5c092d83e95a06f5e0bbe8a6d329eeed53d9cd0",
+    "c4008545b30b870ae3a699da79735de7c735d4bfeb780c9b5ad8d39e602c02bc",
+    276,
+    "5549b3f7d89096ff037a074844db8d5fb231f7504d78952f8792e35e59aff4a4"
+   ],
+   "priorActive": 5,
+   "status": "exact",
+   "current": {
+    "k": "ProcessionTread",
+    "zone": "exterior",
+    "lod": 1,
+    "scale": [
+     1.0921325051759834,
+     0.9288829375517679,
+     1.0
+    ],
+    "mesh": "01e37418a9138616f3e85e96e7466c1f27954b8b73be656d65bb339688420702",
+    "owner": "5f23949896c552e2f32eef7bf339d7abb38dcb4361d786446643bf6c065d896a",
+    "familyHash": "628c2a36c0ffbc2e7958ea01bce494b099c9682ce8ea814e9c6fc9c836ee452e",
+    "scaled": "1dd36d672447dd57cd98d8c73b8569e755af5e188f7514197edb4e6faa1fcbd1",
+    "tris": 276,
+    "status": "changed",
+    "active": 5,
+    "misses": [],
+    "front": 5,
+    "degenerate": 0,
+    "shapes": 5,
+    "masked": 0
+   }
+  },
+  {
+   "ordinal": 848,
+   "zone": "exterior",
+   "priorKey": "ProcessionTread",
+   "lod": 1,
+   "scale": [
+    1.1658385093167702,
+    0.9288829375517679,
+    1.0
+   ],
+   "baseline": [
+    "b92252c4a4b04cfd609b08b0c17d00c88dc372175136548720dc658e64b3c881",
+    "bfd1ae6c5888af07371ebe10e5c092d83e95a06f5e0bbe8a6d329eeed53d9cd0",
+    "c4008545b30b870ae3a699da79735de7c735d4bfeb780c9b5ad8d39e602c02bc",
+    276,
+    "5549b3f7d89096ff037a074844db8d5fb231f7504d78952f8792e35e59aff4a4"
+   ],
+   "priorActive": 5,
+   "status": "exact",
+   "current": {
+    "k": "ProcessionTread",
+    "zone": "exterior",
+    "lod": 1,
+    "scale": [
+     1.1658385093167702,
+     0.9288829375517679,
+     1.0
+    ],
+    "mesh": "01e37418a9138616f3e85e96e7466c1f27954b8b73be656d65bb339688420702",
+    "owner": "5f23949896c552e2f32eef7bf339d7abb38dcb4361d786446643bf6c065d896a",
+    "familyHash": "628c2a36c0ffbc2e7958ea01bce494b099c9682ce8ea814e9c6fc9c836ee452e",
+    "scaled": "42017c8118b15c51c67970c00ed256f1a8669c9edd34590028d52f78c8f7c2ce",
+    "tris": 276,
+    "status": "changed",
+    "active": 5,
+    "misses": [],
+    "front": 5,
+    "degenerate": 0,
+    "shapes": 5,
+    "masked": 0
+   }
+  },
+  {
+   "ordinal": 849,
+   "zone": "exterior",
+   "priorKey": "Pronaos",
+   "lod": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "baseline": [
+    "9272adf52040295929ed4acf8402c7f481e744922f7753a5c08b8f8b87125ae9",
+    "7089caca94500428f49e6ad2575d7fecb8340a7f0f63b326859237e1a287fef5",
+    "313b2abc1f31fc856c7866c6ec7b15f7fb1279f7393cafbfd5e84bec339f638c",
+    39292,
+    "61f352c7228a617fa23283f38cbb1206a5232a3e66a236718810b786bd9629f8"
+   ],
+   "priorActive": 41,
+   "status": "retained only",
+   "current": {
+    "k": "Pronaos",
+    "zone": "exterior",
+    "lod": 0,
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mesh": "09fa33f8f47cd65b0d598167ab0fd9dc0279de15eadb0f7f76178f0eebae84cd",
+    "owner": "43fe747d4c56bbded6f62c91e56deb1dde70959fcd11a0d109e210077b115669",
+    "familyHash": "a6207eda7c9cc83f7c8018fe37ba6bcde3057b99eed3e4079058c666bd9c26a7",
+    "scaled": "3e21ca29cd99fceddf47bfac0e9b1f62a9f5c061576b17c029bdac03b5aa6f9e",
+    "tris": 39297,
+    "status": "changed",
+    "active": 49,
+    "misses": [
+     [
+      "318e1707fe4ea1ed0ec1563d",
+      8,
+      0,
+      "loft"
+     ],
+     [
+      "60ef3ea9850d7385873fec0a",
+      8,
+      0,
+      "loft"
+     ],
+     [
+      "69ab15d2e742f878096aa0de",
+      8,
+      0,
+      "loft"
+     ],
+     [
+      "93bbd59bee881f8f475f1351",
+      8,
+      0,
+      "loft"
+     ],
+     [
+      "96c433527ca6eb21a7fe04df",
+      8,
+      0,
+      "loft"
+     ],
+     [
+      "a77f368a43bbfc058782958e",
+      8,
+      0,
+      "loft"
+     ],
+     [
+      "ae5c2fb842baa2dcae6f5fd7",
+      6,
+      0,
+      "loft"
+     ]
+    ],
+    "front": 42,
+    "degenerate": 0,
+    "shapes": 6,
+    "masked": 0
+   }
+  },
+  {
+   "ordinal": 850,
+   "zone": "exterior",
+   "priorKey": "Pronaos",
+   "lod": 1,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "baseline": [
+    "7ecb9774267de8deb10c3dfcefd60dc37cbc551c7ab829e6e1a60ad6a9d6bd2a",
+    "be8b24f4b601f3cdfc490b9d1c2ee7d77faea5b51eeac2cdd6031a3a878276e8",
+    "f103435c2851742face541369f749a9ef447ea9df1a42da09a521aebd8a170d6",
+    2736,
+    "6937f28259be53f9f747b98fe3ee5dd2c2090600b1e8f05c94a1be491bce2620"
+   ],
+   "priorActive": 23,
+   "status": "retained only",
+   "current": {
+    "k": "Pronaos",
+    "zone": "exterior",
+    "lod": 1,
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mesh": "607e45614e113ef9c0c1ff3daa45cba3418d2ece9ce2acae8112a67a69796020",
+    "owner": "1517290ef19e45f82c5dd1957dc959f81c709fce69443b0d0d349373d8a10d48",
+    "familyHash": "7525b80dfb8fd9553d650c7b14d612062e2fa0edb7559b9ae4e3e809ff457ee5",
+    "scaled": "5088b34637ddb6a085449ec41c347340bea0889d172585df7a99d8153ac22c83",
+    "tris": 2736,
+    "status": "changed",
+    "active": 23,
+    "misses": [],
+    "front": 23,
+    "degenerate": 0,
+    "shapes": 5,
+    "masked": 0
+   }
+  }
+ ],
+ "recesses": [
+  {
+   "family": "318e1707fe4ea1ed0ec1563d",
+   "status": "visible",
+   "towardEye": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "setback": 1.57,
+   "tolerance": 1e-06,
+   "front": 3,
+   "witness": {
+    "eye": [
+     4.458293227389581,
+     -3.0035219001763336,
+     1.9021806192398072
+    ],
+    "aim": [
+     4.458293227389581,
+     -3.0035219001763336,
+     0.3317996200029574
+    ],
+    "triangle": 3077,
+    "marginMM": 160.76802989125173,
+    "radiusMM": 1.574584067793013,
+    "frontReverse97x73": [
+     25,
+     0
+    ],
+    "frontReverse97x72": [
+     24,
+     0
+    ]
+   },
+   "projectedMM2": 3658747.049357089,
+   "residualMM2": 6969.784555035542
+  },
+  {
+   "family": "60ef3ea9850d7385873fec0a",
+   "status": "visible",
+   "towardEye": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "setback": 1.57,
+   "tolerance": 1e-06,
+   "front": 4,
+   "witness": {
+    "eye": [
+     3.80778174288774,
+     -1.2560520934173947,
+     2.7730681371688846
+    ],
+    "aim": [
+     3.80778174288774,
+     -1.2560520934173947,
+     1.200276649110532
+    ],
+    "triangle": 3117,
+    "marginMM": 155.52760108206076,
+    "radiusMM": 1.521990496707503,
+    "frontReverse97x73": [
+     15,
+     0
+    ],
+    "frontReverse97x72": [
+     15,
+     0
+    ]
+   },
+   "projectedMM2": 3478512.379475944,
+   "residualMM2": 6931.665335780268
+  },
+  {
+   "family": "69ab15d2e742f878096aa0de",
+   "status": "visible",
+   "towardEye": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "setback": 1.57,
+   "tolerance": 1e-06,
+   "front": 4,
+   "witness": {
+    "eye": [
+     -3.9143153611562846,
+     -1.9530876845760192,
+     2.4241575074195865
+    ],
+    "aim": [
+     -3.9143153611562846,
+     -1.9530876845760192,
+     0.8540531520223213
+    ],
+    "triangle": 3101,
+    "marginMM": 159.19753318687623,
+    "radiusMM": 1.564975668462804,
+    "frontReverse97x73": [
+     25,
+     0
+    ],
+    "frontReverse97x72": [
+     24,
+     0
+    ]
+   },
+   "projectedMM2": 3551413.845775841,
+   "residualMM2": 6981.571593087537
+  },
+  {
+   "family": "93bbd59bee881f8f475f1351",
+   "status": "visible",
+   "towardEye": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "setback": 1.57,
+   "tolerance": 1e-06,
+   "front": 3,
+   "witness": {
+    "eye": [
+     -3.981854119923021,
+     -3.0368242357308537,
+     1.726152755022049
+    ],
+    "aim": [
+     -3.981854119923021,
+     -3.0368242357308537,
+     0.1520693494704486
+    ],
+    "triangle": 3070,
+    "marginMM": 180.58883147745,
+    "radiusMM": 1.539311846172532,
+    "frontReverse97x73": [
+     15,
+     0
+    ],
+    "frontReverse97x72": [
+     15,
+     0
+    ]
+   },
+   "projectedMM2": 3688340.9789207918,
+   "residualMM2": 6850.630584540643
+  },
+  {
+   "family": "96c433527ca6eb21a7fe04df",
+   "status": "visible",
+   "towardEye": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "setback": 1.57,
+   "tolerance": 1e-06,
+   "front": 4,
+   "witness": {
+    "eye": [
+     0.5675058241476564,
+     -1.6033955818445778,
+     2.5976523828506473
+    ],
+    "aim": [
+     0.5675058241476564,
+     -1.6033955818445778,
+     1.0257848579903457
+    ],
+    "triangle": 3109,
+    "marginMM": 152.88870545465838,
+    "radiusMM": 1.5470353132872152,
+    "frontReverse97x73": [
+     25,
+     0
+    ],
+    "frontReverse97x72": [
+     24,
+     0
+    ]
+   },
+   "projectedMM2": 3494237.6680256473,
+   "residualMM2": 6872.279295895446
+  },
+  {
+   "family": "a77f368a43bbfc058782958e",
+   "status": "visible",
+   "towardEye": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "setback": 1.57,
+   "tolerance": 1e-06,
+   "front": 5,
+   "witness": {
+    "eye": [
+     3.9758527578687626,
+     -2.3261367618193165,
+     2.075114078521729
+    ],
+    "aim": [
+     3.9758527578687626,
+     -2.3261367618193165,
+     0.5045021021177085
+    ],
+    "triangle": 3086,
+    "marginMM": 158.9844879501605,
+    "radiusMM": 1.5445663502374456,
+    "frontReverse97x73": [
+     14,
+     0
+    ],
+    "frontReverse97x72": [
+     13,
+     0
+    ]
+   },
+   "projectedMM2": 3618068.084254844,
+   "residualMM2": 6789.125241773815
+  },
+  {
+   "family": "ae5c2fb842baa2dcae6f5fd7",
+   "status": "visible",
+   "towardEye": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "setback": 1.57,
+   "tolerance": 1e-06,
+   "front": 4,
+   "witness": {
+    "eye": [
+     -0.8613673177309648,
+     -0.9014500759140729,
+     2.946312613487244
+    ],
+    "aim": [
+     -0.8613673177309648,
+     -0.9014500759140729,
+     1.375608763704345
+    ],
+    "triangle": 3125,
+    "marginMM": 1061.9682448162264,
+    "radiusMM": 1.5363475483660836,
+    "frontReverse97x73": [
+     25,
+     0
+    ],
+    "frontReverse97x72": [
+     24,
+     0
+    ]
+   },
+   "projectedMM2": 3424520.4550402802,
+   "residualMM2": 6890.082079029653
+  }
+ ],
+ "gallery": {
+  "note": "Replayed archived cameras. The new shaft length changed its family ID. Rebound by unique operator on the same key at the same LOD, material and scale. Old petal camera remains partly inside geometry with 50,516 reverse samples, unchanged from archive. Use the separate exterior views for legibility.",
+  "original": [
+   {
+    "file": "camera83.jpg",
+    "sha": "6cded7e76c54f836bd3be1676f21d23cd2aa6effa47e08c48ae07e8a3f28852d",
+    "prior": "36ec04c3aa23afd6ee7a8b8b5fe3cd7b253eeac40e6600fb414f751a95cbedb8",
+    "op": "fluted shaft",
+    "priorFamily": "8ba5f925daa59535c16a8737",
+    "family": "1e44a47b93a16d575995329f",
+    "original": 36222,
+    "now": 33561,
+    "reverse": 0,
+    "camera": {
+     "eye": [
+      2.062913656234741,
+      -1.1469011306762695,
+      5.824076175689697
+     ],
+     "aim": [
+      2.737257009260769,
+      -0.21556807342930795,
+      5.8045860738959885
+     ],
+     "lens": 43,
+     "width": 352,
+     "sun": [
+      -0.9637678265571594,
+      0.257773756980896,
+      -0.06858772039413452
+     ],
+     "ambientSamples": 4
+    }
+   },
+   {
+    "file": "camera84.jpg",
+    "sha": "992fc47db1472528023f66b3a35a18c32261022fae95a6389897c4ab73d5535b",
+    "prior": "577dc22ddc25fc5a18fc28f73148046ca81aca5bb338b36ac5d8e893910d0009",
+    "op": "pediment petal",
+    "priorFamily": "4e5afe70689368836e43964e",
+    "family": "4e5afe70689368836e43964e",
+    "original": 6063,
+    "now": 6063,
+    "reverse": 50516,
+    "camera": {
+     "eye": [
+      0.7042116522789001,
+      -0.5447953343391418,
+      9.049063682556152
+     ],
+     "aim": [
+      0.625316007512412,
+      -0.5569477129421425,
+      8.923251004468842
+     ],
+     "lens": 43,
+     "width": 352,
+     "sun": [
+      -0.18587148189544678,
+      -0.7690801620483398,
+      0.6115289330482483
+     ],
+     "ambientSamples": 4
+    }
+   }
+  ],
+  "outside": [
+   {
+    "file": "outside83.jpg",
+    "sha": "c04c765597b6c52f6c413625c2225aa929b5a9f34749733cada9b6370c523a0e",
+    "priorFamily": "8ba5f925daa59535c16a8737",
+    "family": "1e44a47b93a16d575995329f",
+    "front": 34436,
+    "reverse": 0,
+    "camera": {
+     "eye": [
+      2.1179136562347414,
+      -1.1469011306762695,
+      5.824076175689697
+     ],
+     "aim": [
+      2.7922570092607693,
+      -0.21556807342930795,
+      5.8045860738959885
+     ],
+     "lens": 43,
+     "width": 352,
+     "sun": [
+      -0.9637678265571594,
+      0.257773756980896,
+      -0.06858772039413452
+     ],
+     "ambientSamples": 4
+    }
+   },
+   {
+    "file": "outside84.jpg",
+    "sha": "84bbe08d42e066ff60c950a5a23900ebd400fdc1cd01231a33661b698e108760",
+    "priorFamily": "4e5afe70689368836e43964e",
+    "family": "4e5afe70689368836e43964e",
+    "front": 19380,
+    "reverse": 0,
+    "camera": {
+     "eye": [
+      0.699316,
+      -1.956948,
+      9.049251
+     ],
+     "aim": [
+      0.625316007512412,
+      -0.5569477129421425,
+      8.923251004468842
+     ],
+     "lens": 43,
+     "width": 352,
+     "sun": [
+      -0.18587148189544678,
+      -0.7690801620483398,
+      0.6115289330482483
+     ],
+     "ambientSamples": 4
+    }
+   }
+  ]
+ }
+}

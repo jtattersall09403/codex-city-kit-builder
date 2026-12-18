@@ -1,0 +1,95 @@
+{
+ "summary": "Two separate occupied room cells and one street. Controls cover closed loading doors on render and collision geometry. Totals across spaces are stock inventories, not runtime draws.",
+ "patchSHA256": "1b58c89200a60f9c1df5742d0039f3570f7363bf37e171600a8844aed62d89f6",
+ "doors": 6,
+ "controls": [
+  {
+   "name": "control",
+   "before": "exported",
+   "after": "exported",
+   "delivered": true,
+   "stable": true
+  },
+  {
+   "name": "move",
+   "before": "exported",
+   "after": "exported",
+   "delivered": true,
+   "stable": true
+  },
+  {
+   "name": "swapped-bed",
+   "before": "exported",
+   "after": "ValueError",
+   "delivered": false,
+   "stable": null
+  },
+  {
+   "name": "duplicate-host",
+   "before": "exported",
+   "after": "ValueError",
+   "delivered": false,
+   "stable": null
+  },
+  {
+   "name": "outside-arrival",
+   "before": "exported",
+   "after": "ValueError",
+   "delivered": false,
+   "stable": null
+  },
+  {
+   "name": "wrong-door-section",
+   "before": "exported",
+   "after": "ValueError",
+   "delivered": false,
+   "stable": null
+  },
+  {
+   "name": "blocked-outside",
+   "before": "exported",
+   "after": "ValueError",
+   "delivered": false,
+   "stable": null
+  },
+  {
+   "name": "blocked-inside",
+   "before": "exported",
+   "after": "ValueError",
+   "delivered": false,
+   "stable": null
+  },
+  {
+   "name": "misbind",
+   "before": "ValueError",
+   "after": "ValueError",
+   "delivered": false,
+   "stable": null
+  },
+  {
+   "name": "stale",
+   "before": "ValueError",
+   "after": "ValueError",
+   "delivered": false,
+   "stable": null
+  }
+ ],
+ "near": {
+  "placedTriangles": 13814,
+  "placedShapes": 28,
+  "collisionTriangles": 72,
+  "files": 5,
+  "meshBytes": 454950,
+  "distinctBytes": 183865,
+  "repeatedBytes": 271085
+ },
+ "far": {
+  "placedTriangles": 720,
+  "placedShapes": 14,
+  "collisionTriangles": 0,
+  "files": 5,
+  "meshBytes": 52307,
+  "distinctBytes": 22449,
+  "repeatedBytes": 29858
+ }
+}

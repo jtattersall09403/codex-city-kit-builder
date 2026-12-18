@@ -1,0 +1,359 @@
+{
+ "source": "062426d243b0d9dd372fe7afc3eb0168424a213bc20398deb62164a67c40c1af",
+ "lods": [
+  {
+   "Thatch": {
+    "hash": "6610a8bc2e22dd6fb6d3779f390e29a50f3ff449db5549381ba4a527641cfaca",
+    "geometry": "12b4926ffc87227cb286d9843b3beece1856f4d8667e613d04056fb6e521542c",
+    "triangles": 50580,
+    "posts": [
+     {
+      "samples": 2809,
+      "valid": 2749,
+      "overlap": 2610,
+      "minGapMM": -22.64699935913086,
+      "medianGapMM": -20.163999557495117
+     },
+     {
+      "samples": 2809,
+      "valid": 2610,
+      "overlap": 2595,
+      "minGapMM": -26.485000610351562,
+      "medianGapMM": -23.599000930786133
+     },
+     {
+      "samples": 2809,
+      "valid": 2618,
+      "overlap": 2602,
+      "minGapMM": -24.47599983215332,
+      "medianGapMM": -16.43899917602539
+     },
+     {
+      "samples": 2809,
+      "valid": 2753,
+      "overlap": 2634,
+      "minGapMM": -26.233999252319336,
+      "medianGapMM": -21.243000030517578
+     },
+     {
+      "samples": 2809,
+      "valid": 2664,
+      "overlap": 2654,
+      "minGapMM": -32.16600036621094,
+      "medianGapMM": -26.8799991607666
+     },
+     {
+      "samples": 2809,
+      "valid": 2570,
+      "overlap": 2548,
+      "minGapMM": -31.625999450683594,
+      "medianGapMM": -29.013999938964844
+     },
+     {
+      "samples": 2809,
+      "valid": 2754,
+      "overlap": 2617,
+      "minGapMM": -22.986000061035156,
+      "medianGapMM": -21.59000015258789
+     },
+     {
+      "samples": 2809,
+      "valid": 2697,
+      "overlap": 2681,
+      "minGapMM": -30.433000564575195,
+      "medianGapMM": -27.006000518798828
+     },
+     {
+      "samples": 2809,
+      "valid": 2583,
+      "overlap": 2583,
+      "minGapMM": -26.788000106811523,
+      "medianGapMM": -22.275999069213867
+     },
+     {
+      "samples": 2809,
+      "valid": 2732,
+      "overlap": 2576,
+      "minGapMM": -27.277000427246094,
+      "medianGapMM": -24.19300079345703
+     },
+     {
+      "samples": 2809,
+      "valid": 2624,
+      "overlap": 2615,
+      "minGapMM": -23.8700008392334,
+      "medianGapMM": -17.906999588012695
+     },
+     {
+      "samples": 2809,
+      "valid": 2676,
+      "overlap": 2648,
+      "minGapMM": -26.145000457763672,
+      "medianGapMM": -22.760000228881836
+     }
+    ]
+   },
+   "Saxhleel": {
+    "hash": "6673f356e5b6d91f0bcace87a9d8be0032b3e57bdd4f36477d1fccf2c9b923e6",
+    "geometry": "c733be3751bd43a25ca32882d55e8b9214d5ec87484e8cfd067dffb816bf74d4",
+    "triangles": 60820,
+    "posts": [
+     {
+      "samples": 2809,
+      "valid": 2588,
+      "overlap": 2549,
+      "minGapMM": -24.01099967956543,
+      "medianGapMM": -22.5049991607666
+     },
+     {
+      "samples": 2809,
+      "valid": 2662,
+      "overlap": 2631,
+      "minGapMM": -26.235000610351562,
+      "medianGapMM": -17.784000396728516
+     },
+     {
+      "samples": 2809,
+      "valid": 2739,
+      "overlap": 2603,
+      "minGapMM": -26.61400032043457,
+      "medianGapMM": -24.027000427246094
+     },
+     {
+      "samples": 2809,
+      "valid": 2696,
+      "overlap": 2685,
+      "minGapMM": -30.257999420166016,
+      "medianGapMM": -26.46299934387207
+     },
+     {
+      "samples": 2809,
+      "valid": 2611,
+      "overlap": 2589,
+      "minGapMM": -32.46799850463867,
+      "medianGapMM": -29.663999557495117
+     },
+     {
+      "samples": 2809,
+      "valid": 2756,
+      "overlap": 2604,
+      "minGapMM": -24.531999588012695,
+      "medianGapMM": -22.06599998474121
+     },
+     {
+      "samples": 2809,
+      "valid": 2711,
+      "overlap": 2695,
+      "minGapMM": -31.218000411987305,
+      "medianGapMM": -26.450000762939453
+     },
+     {
+      "samples": 2809,
+      "valid": 2589,
+      "overlap": 2573,
+      "minGapMM": -27.538000106811523,
+      "medianGapMM": -23.1560001373291
+     },
+     {
+      "samples": 2809,
+      "valid": 2763,
+      "overlap": 2604,
+      "minGapMM": -26.215999603271484,
+      "medianGapMM": -20.43000030517578
+     },
+     {
+      "samples": 2809,
+      "valid": 2619,
+      "overlap": 2604,
+      "minGapMM": -20.45599937438965,
+      "medianGapMM": -15.411999702453613
+     },
+     {
+      "samples": 2809,
+      "valid": 2695,
+      "overlap": 2656,
+      "minGapMM": -23.729000091552734,
+      "medianGapMM": -22.39900016784668
+     }
+    ]
+   }
+  },
+  {
+   "Thatch": {
+    "hash": "6610a8bc2e22dd6fb6d3779f390e29a50f3ff449db5549381ba4a527641cfaca",
+    "geometry": "449ba24565b992a04c3a65d56bacc9b762f5250877acc55d62f5ad4a6b204af7",
+    "triangles": 2044,
+    "posts": [
+     {
+      "samples": 2809,
+      "valid": 2154,
+      "overlap": 2154,
+      "minGapMM": -24.121000289916992,
+      "medianGapMM": -22.458999633789062
+     },
+     {
+      "samples": 2809,
+      "valid": 2159,
+      "overlap": 2159,
+      "minGapMM": -25.79599952697754,
+      "medianGapMM": -24.371000289916992
+     },
+     {
+      "samples": 2809,
+      "valid": 2159,
+      "overlap": 2158,
+      "minGapMM": -23.12700080871582,
+      "medianGapMM": -21.531999588012695
+     },
+     {
+      "samples": 2809,
+      "valid": 2159,
+      "overlap": 2159,
+      "minGapMM": -23.17099952697754,
+      "medianGapMM": -21.02199935913086
+     },
+     {
+      "samples": 2809,
+      "valid": 2115,
+      "overlap": 2112,
+      "minGapMM": -24.801000595092773,
+      "medianGapMM": -23.635000228881836
+     },
+     {
+      "samples": 2809,
+      "valid": 2175,
+      "overlap": 2175,
+      "minGapMM": -26.239999771118164,
+      "medianGapMM": -24.299999237060547
+     },
+     {
+      "samples": 2809,
+      "valid": 2174,
+      "overlap": 2173,
+      "minGapMM": -25.451000213623047,
+      "medianGapMM": -23.929000854492188
+     },
+     {
+      "samples": 2809,
+      "valid": 2156,
+      "overlap": 2155,
+      "minGapMM": -24.90999984741211,
+      "medianGapMM": -23.391000747680664
+     },
+     {
+      "samples": 2809,
+      "valid": 2169,
+      "overlap": 2169,
+      "minGapMM": -22.95599937438965,
+      "medianGapMM": -21.569000244140625
+     },
+     {
+      "samples": 2809,
+      "valid": 2147,
+      "overlap": 2145,
+      "minGapMM": -26.20800018310547,
+      "medianGapMM": -23.131999969482422
+     },
+     {
+      "samples": 2809,
+      "valid": 2188,
+      "overlap": 2187,
+      "minGapMM": -24.88800048828125,
+      "medianGapMM": -24.238000869750977
+     },
+     {
+      "samples": 2809,
+      "valid": 2158,
+      "overlap": 2157,
+      "minGapMM": -25.2450008392334,
+      "medianGapMM": -23.68199920654297
+     }
+    ]
+   },
+   "Saxhleel": {
+    "hash": "6673f356e5b6d91f0bcace87a9d8be0032b3e57bdd4f36477d1fccf2c9b923e6",
+    "geometry": "e6a0b704634516a7deeac3c8cd2587088c10a510940f7aab07fee56d443b2e74",
+    "triangles": 3912,
+    "posts": [
+     {
+      "samples": 2809,
+      "valid": 2224,
+      "overlap": 2127,
+      "minGapMM": -24.273000717163086,
+      "medianGapMM": -22.264999389648438
+     },
+     {
+      "samples": 2809,
+      "valid": 2260,
+      "overlap": 2168,
+      "minGapMM": -24.90399932861328,
+      "medianGapMM": -22.03499984741211
+     },
+     {
+      "samples": 2809,
+      "valid": 2231,
+      "overlap": 2133,
+      "minGapMM": -25.475000381469727,
+      "medianGapMM": -23.615999221801758
+     },
+     {
+      "samples": 2809,
+      "valid": 2251,
+      "overlap": 2164,
+      "minGapMM": -24.450000762939453,
+      "medianGapMM": -23.183000564575195
+     },
+     {
+      "samples": 2809,
+      "valid": 2291,
+      "overlap": 2199,
+      "minGapMM": -26.263999938964844,
+      "medianGapMM": -24.280000686645508
+     },
+     {
+      "samples": 2809,
+      "valid": 2251,
+      "overlap": 2153,
+      "minGapMM": -25.783000946044922,
+      "medianGapMM": -23.395000457763672
+     },
+     {
+      "samples": 2809,
+      "valid": 2254,
+      "overlap": 2157,
+      "minGapMM": -25.792999267578125,
+      "medianGapMM": -21.981000900268555
+     },
+     {
+      "samples": 2809,
+      "valid": 2260,
+      "overlap": 2163,
+      "minGapMM": -24.277000427246094,
+      "medianGapMM": -22.775999069213867
+     },
+     {
+      "samples": 2809,
+      "valid": 2253,
+      "overlap": 2163,
+      "minGapMM": -23.43199920654297,
+      "medianGapMM": -22.386999130249023
+     },
+     {
+      "samples": 2809,
+      "valid": 2264,
+      "overlap": 2173,
+      "minGapMM": -23.145999908447266,
+      "medianGapMM": -21.753999710083008
+     },
+     {
+      "samples": 2809,
+      "valid": 2262,
+      "overlap": 2170,
+      "minGapMM": -23.16699981689453,
+      "medianGapMM": -21.594999313354492
+     }
+    ]
+   }
+  }
+ ]
+}

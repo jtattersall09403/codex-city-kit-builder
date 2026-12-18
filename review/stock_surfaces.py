@@ -126,6 +126,8 @@ PANELS={
     'tidal.walk': ('plank end check','spike seat','pier','',lambda a:(a['j'],a['s'])),
     'castle.hacked_arms': ('defaced escutcheon','struck bed','gate','',combine),
     'castle.spoiled_base': ('spoiled plinth face','quarried edge','gate','',combine),
+    'keep_parts.hacked_arms': ('defaced escutcheon','struck bed','gate','',combine),
+    'keep_parts.spoiled_base': ('spoiled plinth face','quarried edge','gate','',combine),
     'records.writs': ('writ fragment','clinched corner','notice board','',lambda a:(a['x'],a['z'])),
     'southcellar.vault': ('watch vault web','haunch','cellar','h rise',combine),
     'gaol.vault': ('gaol vault web','haunch','cellar','',combine),

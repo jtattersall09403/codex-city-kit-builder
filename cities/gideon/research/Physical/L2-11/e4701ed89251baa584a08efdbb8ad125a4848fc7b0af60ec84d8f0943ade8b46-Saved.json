@@ -1,0 +1,1407 @@
+{
+  "planSHA256": "7b2a0d89e7e980ed15b26b1ed1120ebf3af0296152199c28af90fcc7e10ce08e",
+  "rooms": {
+    "CoastHold": {
+      "shell": "CoastHold",
+      "revision": "8af263797f0a28117b8b562270bda54f178172eb6d7dc0ecc6d7724078c33b39",
+      "recordSHA256": "eced4fcd79c2610df2aa7924809a61b50d2a455be35ccf0272db9d65f5b6240c",
+      "references": 2,
+      "chunks": 29,
+      "triangles": 387079,
+      "bounds": [
+        [
+          "L0",
+          [
+            -5.2093610763549805,
+            -2.3701584339141846,
+            -0.15909196436405182
+          ],
+          [
+            6.143513202667236,
+            2.372239112854004,
+            2.4289119243621826
+          ]
+        ]
+      ],
+      "portals": [],
+      "radiusUnits": 256,
+      "light": {
+        "point": {
+          "lamps": 4,
+          "probes": 43,
+          "over6": 0,
+          "peak": 3,
+          "at": [
+            -2.077,
+            0.762,
+            1.4286
+          ],
+          "lampPeak": 2,
+          "lampOver6": 0,
+          "shadowPeak": null,
+          "shadowOver4": null,
+          "lampShadowPeak": null,
+          "lampShadowOver4": null,
+          "box": {
+            "over4": 0,
+            "max": 4,
+            "shape": "0/CoastHold/endgrain/0"
+          },
+          "vertex": {
+            "over4": 0,
+            "max": 4,
+            "shape": "0/CoastHold/endgrain/0"
+          }
+        },
+        "area": {
+          "lamps": 0,
+          "probes": 43,
+          "over6": 0,
+          "peak": 0,
+          "at": [
+            1.417,
+            0.11,
+            1.4586
+          ],
+          "lampPeak": 0,
+          "lampOver6": 0,
+          "shadowPeak": null,
+          "shadowOver4": null,
+          "lampShadowPeak": null,
+          "lampShadowOver4": null,
+          "box": {
+            "over4": 0,
+            "max": 0,
+            "shape": "0/CoastHold/endgrain/0"
+          },
+          "vertex": {
+            "over4": 0,
+            "max": 0,
+            "shape": "0/CoastHold/endgrain/0"
+          }
+        },
+        "all": {
+          "lamps": 4,
+          "probes": 43,
+          "over6": 0,
+          "peak": 3,
+          "at": [
+            -2.077,
+            0.762,
+            1.4286
+          ],
+          "lampPeak": 2,
+          "lampOver6": 0,
+          "shadowPeak": null,
+          "shadowOver4": null,
+          "lampShadowPeak": null,
+          "lampShadowOver4": null,
+          "box": {
+            "over4": 0,
+            "max": 4,
+            "shape": "0/CoastHold/endgrain/0"
+          },
+          "vertex": {
+            "over4": 0,
+            "max": 4,
+            "shape": "0/CoastHold/endgrain/0"
+          }
+        },
+        "pointPlusDownward": {
+          "lamps": 4,
+          "probes": 43,
+          "over6": 0,
+          "peak": 3,
+          "at": [
+            -2.077,
+            0.762,
+            1.4286
+          ],
+          "lampPeak": 2,
+          "lampOver6": 0,
+          "shadowPeak": null,
+          "shadowOver4": null,
+          "lampShadowPeak": null,
+          "lampShadowOver4": null,
+          "box": {
+            "over4": 0,
+            "max": 4,
+            "shape": "0/CoastHold/endgrain/0"
+          },
+          "vertex": {
+            "over4": 0,
+            "max": 4,
+            "shape": "0/CoastHold/endgrain/0"
+          }
+        }
+      },
+      "loadDoors": [
+        "1/Hatch"
+      ],
+      "eyesOutside": [],
+      "seams": []
+    },
+    "Home20": {
+      "shell": "Home20",
+      "revision": "7687cd75745de72593406aa6ef9e7f62173bf5f5d4e01f40ee954cd2634202f3",
+      "recordSHA256": "09f00f3a774e8ee02516161622ccee768adc15bbafe1af5650778aefc0d56898",
+      "references": 3,
+      "chunks": 69,
+      "triangles": 1021454,
+      "bounds": [
+        [
+          "L0",
+          [
+            -4.861039638519287,
+            -4.865450382232666,
+            -0.2215019017457962
+          ],
+          [
+            4.949222087860107,
+            4.861170291900635,
+            3.32
+          ]
+        ],
+        [
+          "L1",
+          [
+            -4.861039638519287,
+            -4.865450382232666,
+            3.32
+          ],
+          [
+            4.949222087860107,
+            4.861170291900635,
+            6.835800647735596
+          ]
+        ]
+      ],
+      "portals": [
+        [
+          "L0",
+          "L1",
+          2,
+          3.32,
+          [
+            -2.4,
+            2.48
+          ],
+          [
+            2.4,
+            4.62
+          ]
+        ]
+      ],
+      "radiusUnits": 256,
+      "light": {
+        "point": {
+          "lamps": 0,
+          "probes": 37,
+          "over6": 0,
+          "peak": 0,
+          "at": [
+            -0.0,
+            -3.628,
+            1.4606
+          ],
+          "lampPeak": 0,
+          "lampOver6": 0,
+          "shadowPeak": null,
+          "shadowOver4": null,
+          "lampShadowPeak": null,
+          "lampShadowOver4": null,
+          "box": {
+            "over4": 0,
+            "max": 0,
+            "shape": "0/Home20/plaster/0"
+          },
+          "vertex": {
+            "over4": 0,
+            "max": 0,
+            "shape": "0/Home20/plaster/0"
+          }
+        },
+        "area": {
+          "lamps": 17,
+          "probes": 37,
+          "over6": 0,
+          "peak": 5,
+          "at": [
+            -3.2,
+            -3.697,
+            4.8286
+          ],
+          "lampPeak": 4,
+          "lampOver6": 0,
+          "shadowPeak": null,
+          "shadowOver4": null,
+          "lampShadowPeak": null,
+          "lampShadowOver4": null,
+          "box": {
+            "over4": 53,
+            "max": 17,
+            "shape": "0/Home20/quarry/0"
+          },
+          "vertex": {
+            "over4": 53,
+            "max": 17,
+            "shape": "0/Home20/quarry/0"
+          }
+        },
+        "all": {
+          "lamps": 17,
+          "probes": 37,
+          "over6": 0,
+          "peak": 5,
+          "at": [
+            -3.2,
+            -3.697,
+            4.8286
+          ],
+          "lampPeak": 4,
+          "lampOver6": 0,
+          "shadowPeak": null,
+          "shadowOver4": null,
+          "lampShadowPeak": null,
+          "lampShadowOver4": null,
+          "box": {
+            "over4": 53,
+            "max": 17,
+            "shape": "0/Home20/quarry/0"
+          },
+          "vertex": {
+            "over4": 53,
+            "max": 17,
+            "shape": "0/Home20/quarry/0"
+          }
+        },
+        "pointPlusDownward": {
+          "lamps": 17,
+          "probes": 37,
+          "over6": 0,
+          "peak": 5,
+          "at": [
+            -3.2,
+            -3.697,
+            4.8286
+          ],
+          "lampPeak": 4,
+          "lampOver6": 0,
+          "shadowPeak": null,
+          "shadowOver4": null,
+          "lampShadowPeak": null,
+          "lampShadowOver4": null,
+          "box": {
+            "over4": 53,
+            "max": 17,
+            "shape": "0/Home20/quarry/0"
+          },
+          "vertex": {
+            "over4": 53,
+            "max": 17,
+            "shape": "0/Home20/quarry/0"
+          }
+        }
+      },
+      "loadDoors": [
+        "1/Leaf",
+        "2/Casement"
+      ],
+      "eyesOutside": [],
+      "seams": [
+        {
+          "z": 3.32,
+          "levelShares": {
+            "0/Home20": [
+              372778,
+              621496,
+              3550
+            ]
+          },
+          "crossings": [
+            [
+              "rise0",
+              [
+                0.271,
+                3.553
+              ],
+              true
+            ]
+          ],
+          "vertical": {
+            "clear": 970,
+            "outside": 36,
+            "largestMisses": [
+              [
+                15,
+                [
+                  2.489,
+                  -4.815
+                ],
+                [
+                  3.889,
+                  -4.815
+                ]
+              ],
+              [
+                15,
+                [
+                  -4.811,
+                  -3.915
+                ],
+                [
+                  -4.811,
+                  -2.515
+                ]
+              ],
+              [
+                6,
+                [
+                  4.889,
+                  -4.615
+                ],
+                [
+                  4.889,
+                  -4.115
+                ]
+              ]
+            ],
+            "visibleFromEyes": 0,
+            "examples": [],
+            "openPerPortal": [
+              934
+            ]
+          },
+          "interlevelLOS": {
+            "pairs": 340,
+            "clear": 228,
+            "missing": 0,
+            "usedByRays": [
+              228
+            ],
+            "witnesses": []
+          }
+        }
+      ]
+    },
+    "HearingHall": {
+      "shell": "HearingHall",
+      "revision": "007716c6b717e75f5923131f76ae6b9f9658a2e54c3e6b40c1ac247089a89a0e",
+      "recordSHA256": "03c4a0f6985b6501d31d24c78816481992ea1ad744a44da50e99dbb9e2c6a7ae",
+      "references": 124,
+      "chunks": 694,
+      "triangles": 1462875,
+      "bounds": [
+        [
+          "L0",
+          [
+            -4.852246284484863,
+            -12.856901168823242,
+            -0.2800147831439972
+          ],
+          [
+            4.8505859375,
+            12.842239379882812,
+            3.32
+          ]
+        ],
+        [
+          "L1",
+          [
+            -4.852246284484863,
+            -12.856901168823242,
+            3.32
+          ],
+          [
+            4.8505859375,
+            12.842239379882812,
+            7.0504302978515625
+          ]
+        ]
+      ],
+      "portals": [
+        [
+          "L0",
+          "L1",
+          2,
+          3.32,
+          [
+            -2.42,
+            9.62
+          ],
+          [
+            2.42,
+            12.37
+          ]
+        ],
+        [
+          "L0",
+          "L1",
+          2,
+          3.32,
+          [
+            -1.914,
+            -9.6
+          ],
+          [
+            1.914,
+            6.4
+          ]
+        ]
+      ],
+      "radiusUnits": 256,
+      "light": {
+        "point": {
+          "lamps": 2,
+          "probes": 445,
+          "over6": 0,
+          "peak": 1,
+          "at": [
+            0.0,
+            -4.8,
+            1.4286
+          ],
+          "lampPeak": 1,
+          "lampOver6": 0,
+          "shadowPeak": null,
+          "shadowOver4": null,
+          "lampShadowPeak": null,
+          "lampShadowOver4": null,
+          "box": {
+            "over4": 0,
+            "max": 2,
+            "shape": "0/HearingHall/flags/0"
+          },
+          "vertex": {
+            "over4": 0,
+            "max": 2,
+            "shape": "0/HearingHall/ashlar/0"
+          }
+        },
+        "area": {
+          "lamps": 68,
+          "probes": 445,
+          "over6": 39,
+          "peak": 10,
+          "at": [
+            -2.75,
+            -10.91,
+            4.8286
+          ],
+          "lampPeak": 8,
+          "lampOver6": 34,
+          "shadowPeak": null,
+          "shadowOver4": null,
+          "lampShadowPeak": null,
+          "lampShadowOver4": null,
+          "box": {
+            "over4": 536,
+            "max": 68,
+            "shape": "0/HearingHall/ashlar/0"
+          },
+          "vertex": {
+            "over4": 533,
+            "max": 63,
+            "shape": "0/HearingHall/cedar/0"
+          }
+        },
+        "all": {
+          "lamps": 70,
+          "probes": 445,
+          "over6": 52,
+          "peak": 10,
+          "at": [
+            -2.75,
+            -10.91,
+            4.8286
+          ],
+          "lampPeak": 8,
+          "lampOver6": 34,
+          "shadowPeak": null,
+          "shadowOver4": null,
+          "lampShadowPeak": null,
+          "lampShadowOver4": null,
+          "box": {
+            "over4": 585,
+            "max": 70,
+            "shape": "0/HearingHall/ashlar/0"
+          },
+          "vertex": {
+            "over4": 577,
+            "max": 65,
+            "shape": "0/HearingHall/cedar/0"
+          }
+        },
+        "pointPlusDownward": {
+          "lamps": 36,
+          "probes": 445,
+          "over6": 0,
+          "peak": 5,
+          "at": [
+            -3.25,
+            1.6,
+            4.8286
+          ],
+          "lampPeak": 4,
+          "lampOver6": 0,
+          "shadowPeak": null,
+          "shadowOver4": null,
+          "lampShadowPeak": null,
+          "lampShadowOver4": null,
+          "box": {
+            "over4": 262,
+            "max": 36,
+            "shape": "0/HearingHall/ashlar/0"
+          },
+          "vertex": {
+            "over4": 256,
+            "max": 34,
+            "shape": "0/HearingHall/cedar/0"
+          }
+        }
+      },
+      "loadDoors": [
+        "1/Leaf"
+      ],
+      "eyesOutside": [],
+      "seams": [
+        {
+          "z": 3.32,
+          "levelShares": {
+            "0/HearingHall": [
+              137686,
+              112395,
+              3704
+            ],
+            "2/TribunalS": [
+              810,
+              56,
+              38
+            ],
+            "3/TribunalD": [
+              2634,
+              84,
+              59
+            ],
+            "4/TribunalW": [
+              7371,
+              77,
+              56
+            ],
+            "5/TribunalW": [
+              7371,
+              77,
+              56
+            ],
+            "6/TribunalW": [
+              7371,
+              77,
+              56
+            ],
+            "7/TribunalS": [
+              810,
+              56,
+              38
+            ],
+            "8/TribunalW": [
+              7371,
+              77,
+              56
+            ],
+            "9/TribunalW": [
+              7371,
+              77,
+              56
+            ],
+            "10/TribunalS": [
+              810,
+              56,
+              38
+            ],
+            "11/TribunalW": [
+              7371,
+              77,
+              56
+            ],
+            "12/TribunalW": [
+              7371,
+              77,
+              56
+            ],
+            "13/TribunalW": [
+              7371,
+              77,
+              56
+            ],
+            "14/TribunalS": [
+              810,
+              56,
+              38
+            ],
+            "15/TribunalW": [
+              7371,
+              77,
+              56
+            ],
+            "16/TribunalW": [
+              7371,
+              77,
+              56
+            ],
+            "17/TribunalW": [
+              7371,
+              77,
+              56
+            ],
+            "18/TribunalW": [
+              7371,
+              77,
+              56
+            ],
+            "19/TribunalW": [
+              7371,
+              77,
+              56
+            ],
+            "20/TribunalW": [
+              7371,
+              77,
+              56
+            ],
+            "21/TribunalW": [
+              7371,
+              77,
+              56
+            ],
+            "22/TribunalW": [
+              7371,
+              77,
+              56
+            ],
+            "23/TribunalW": [
+              7371,
+              77,
+              56
+            ]
+          },
+          "crossings": [
+            [
+              "stair",
+              [
+                0.233,
+                10.97
+              ],
+              true
+            ]
+          ],
+          "vertical": {
+            "clear": 6646,
+            "outside": 130,
+            "largestMisses": [
+              [
+                80,
+                [
+                  -2.002,
+                  6.893
+                ],
+                [
+                  1.998,
+                  7.393
+                ]
+              ],
+              [
+                11,
+                [
+                  -1.002,
+                  12.793
+                ],
+                [
+                  -0.002,
+                  12.793
+                ]
+              ],
+              [
+                6,
+                [
+                  2.198,
+                  12.793
+                ],
+                [
+                  2.698,
+                  12.793
+                ]
+              ],
+              [
+                6,
+                [
+                  -4.202,
+                  12.793
+                ],
+                [
+                  -3.702,
+                  12.793
+                ]
+              ],
+              [
+                4,
+                [
+                  0.498,
+                  12.793
+                ],
+                [
+                  0.798,
+                  12.793
+                ]
+              ]
+            ],
+            "visibleFromEyes": 0,
+            "examples": [],
+            "openPerPortal": [
+              975,
+              5541
+            ]
+          },
+          "interlevelLOS": {
+            "pairs": 48804,
+            "clear": 952,
+            "missing": 0,
+            "usedByRays": [
+              366,
+              586
+            ],
+            "witnesses": []
+          }
+        }
+      ]
+    },
+    "CouncilSeat": {
+      "shell": "CouncilSeat",
+      "revision": "63f7f68af0e5724c0bd539c2739b047597f0256c348f82661fc23107e1997f48",
+      "recordSHA256": "41873e93506ed56b8e8c286337811cfd12ee33fcb0f115f98e37d40f0f85ffb7",
+      "references": 319,
+      "chunks": 1664,
+      "triangles": 3920393,
+      "bounds": [
+        [
+          "L0",
+          [
+            -17.77159309387207,
+            -14.57120418548584,
+            -0.25259774923324585
+          ],
+          [
+            17.641664505004883,
+            4.8396148681640625,
+            4.0
+          ]
+        ],
+        [
+          "L1",
+          [
+            -17.77159309387207,
+            -14.57120418548584,
+            4.0
+          ],
+          [
+            17.641664505004883,
+            4.8396148681640625,
+            8.205596923828125
+          ]
+        ]
+      ],
+      "portals": [
+        [
+          "L0",
+          "L1",
+          2,
+          4.0,
+          [
+            -11.042,
+            -12.52
+          ],
+          [
+            -8.202,
+            -6.45
+          ]
+        ],
+        [
+          "L0",
+          "L1",
+          2,
+          4.0,
+          [
+            8.202,
+            -12.52
+          ],
+          [
+            11.042,
+            -6.45
+          ]
+        ]
+      ],
+      "radiusUnits": 256,
+      "light": {
+        "point": {
+          "lamps": 24,
+          "probes": 758,
+          "over6": 0,
+          "peak": 3,
+          "at": [
+            -14.51,
+            -10.65,
+            5.5086
+          ],
+          "lampPeak": 2,
+          "lampOver6": 0,
+          "shadowPeak": null,
+          "shadowOver4": null,
+          "lampShadowPeak": null,
+          "lampShadowOver4": null,
+          "box": {
+            "over4": 17,
+            "max": 24,
+            "shape": "0/CouncilSeat/flags/0"
+          },
+          "vertex": {
+            "over4": 13,
+            "max": 24,
+            "shape": "0/CouncilSeat/flags/0"
+          }
+        },
+        "area": {
+          "lamps": 98,
+          "probes": 758,
+          "over6": 0,
+          "peak": 6,
+          "at": [
+            -9.622,
+            -9.3928,
+            3.5389
+          ],
+          "lampPeak": 6,
+          "lampOver6": 0,
+          "shadowPeak": null,
+          "shadowOver4": null,
+          "lampShadowPeak": null,
+          "lampShadowOver4": null,
+          "box": {
+            "over4": 950,
+            "max": 98,
+            "shape": "0/CouncilSeat/flags/0"
+          },
+          "vertex": {
+            "over4": 925,
+            "max": 98,
+            "shape": "0/CouncilSeat/flags/0"
+          }
+        },
+        "all": {
+          "lamps": 122,
+          "probes": 758,
+          "over6": 29,
+          "peak": 7,
+          "at": [
+            -14.51,
+            -10.65,
+            5.5086
+          ],
+          "lampPeak": 7,
+          "lampOver6": 4,
+          "shadowPeak": null,
+          "shadowOver4": null,
+          "lampShadowPeak": null,
+          "lampShadowOver4": null,
+          "box": {
+            "over4": 1308,
+            "max": 122,
+            "shape": "0/CouncilSeat/flags/0"
+          },
+          "vertex": {
+            "over4": 1283,
+            "max": 122,
+            "shape": "0/CouncilSeat/flags/0"
+          }
+        },
+        "pointPlusDownward": {
+          "lamps": 73,
+          "probes": 758,
+          "over6": 0,
+          "peak": 5,
+          "at": [
+            -14.51,
+            -10.65,
+            5.5086
+          ],
+          "lampPeak": 4,
+          "lampOver6": 0,
+          "shadowPeak": null,
+          "shadowOver4": null,
+          "lampShadowPeak": null,
+          "lampShadowOver4": null,
+          "box": {
+            "over4": 658,
+            "max": 73,
+            "shape": "0/CouncilSeat/flags/0"
+          },
+          "vertex": {
+            "over4": 614,
+            "max": 73,
+            "shape": "0/CouncilSeat/flags/0"
+          }
+        }
+      },
+      "loadDoors": [
+        "1/Leaf",
+        "2/Casement",
+        "3/Casement",
+        "4/Casement"
+      ],
+      "eyesOutside": [],
+      "seams": [
+        {
+          "z": 4.0,
+          "levelShares": {
+            "0/CouncilSeat": [
+              11380,
+              11422,
+              829
+            ],
+            "5/CouncilWallP": [
+              20855,
+              78,
+              56
+            ],
+            "6/CouncilWallP": [
+              20855,
+              78,
+              56
+            ],
+            "7/CouncilWallD": [
+              10109,
+              84,
+              58
+            ],
+            "8/CouncilWallP": [
+              20855,
+              78,
+              56
+            ],
+            "9/CouncilWallP": [
+              20855,
+              78,
+              56
+            ],
+            "10/CouncilWallS": [
+              13337,
+              56,
+              38
+            ],
+            "11/CouncilWallW": [
+              17866,
+              78,
+              57
+            ],
+            "12/CouncilWallW": [
+              17866,
+              78,
+              57
+            ],
+            "13/CouncilWallW": [
+              17866,
+              78,
+              57
+            ],
+            "14/CouncilWallW": [
+              17866,
+              78,
+              57
+            ],
+            "15/CouncilWallS": [
+              13337,
+              56,
+              38
+            ],
+            "16/CouncilWallW": [
+              17866,
+              78,
+              57
+            ],
+            "17/CouncilWallW": [
+              17866,
+              78,
+              57
+            ],
+            "18/CouncilWallS": [
+              13337,
+              56,
+              38
+            ],
+            "19/CouncilWallW": [
+              17866,
+              78,
+              57
+            ],
+            "20/CouncilWallW": [
+              17866,
+              78,
+              57
+            ],
+            "21/CouncilWallS": [
+              13337,
+              56,
+              38
+            ],
+            "22/CouncilWallW": [
+              17866,
+              78,
+              57
+            ],
+            "23/CouncilWallW": [
+              17866,
+              78,
+              57
+            ],
+            "24/CouncilWallW": [
+              17866,
+              78,
+              57
+            ],
+            "25/CouncilWallS": [
+              13337,
+              56,
+              38
+            ],
+            "26/CouncilWallW": [
+              17866,
+              78,
+              57
+            ],
+            "75/CouncilWallS": [
+              13337,
+              56,
+              38
+            ],
+            "76/CouncilWallP": [
+              20855,
+              78,
+              56
+            ],
+            "77/CouncilWallS": [
+              13337,
+              56,
+              38
+            ],
+            "78/CouncilWallS": [
+              13337,
+              56,
+              38
+            ],
+            "79/CouncilWallW": [
+              17866,
+              78,
+              57
+            ],
+            "80/CouncilWallW": [
+              17866,
+              78,
+              57
+            ],
+            "81/CouncilWallW": [
+              17866,
+              78,
+              57
+            ],
+            "82/CouncilWallS": [
+              13337,
+              56,
+              38
+            ],
+            "83/CouncilWallW": [
+              17866,
+              78,
+              57
+            ],
+            "90/CouncilWallS": [
+              13337,
+              56,
+              38
+            ],
+            "91/CouncilWallP": [
+              20855,
+              78,
+              56
+            ],
+            "92/CouncilWallS": [
+              13337,
+              56,
+              38
+            ],
+            "93/CouncilWallS": [
+              13337,
+              56,
+              38
+            ],
+            "94/CouncilWallW": [
+              17866,
+              78,
+              57
+            ],
+            "95/CouncilWallW": [
+              17866,
+              78,
+              57
+            ],
+            "96/CouncilWallW": [
+              17866,
+              78,
+              57
+            ],
+            "97/CouncilWallS": [
+              13337,
+              56,
+              38
+            ],
+            "98/CouncilWallW": [
+              17866,
+              78,
+              57
+            ],
+            "126/CouncilFlue": [
+              9559,
+              28,
+              24
+            ],
+            "127/CouncilFlue": [
+              9559,
+              28,
+              24
+            ],
+            "134/CouncilStair": [
+              16441,
+              135187,
+              279
+            ],
+            "151/CouncilFlue": [
+              9559,
+              28,
+              24
+            ],
+            "152/CouncilFlue": [
+              9559,
+              28,
+              24
+            ],
+            "159/CouncilStair": [
+              16441,
+              135187,
+              279
+            ],
+            "192/CouncilStone": [
+              416,
+              416,
+              384
+            ],
+            "194/CouncilStone": [
+              416,
+              416,
+              384
+            ],
+            "196/CouncilStone": [
+              416,
+              416,
+              384
+            ],
+            "198/CouncilStone": [
+              416,
+              416,
+              384
+            ],
+            "200/CouncilStone": [
+              416,
+              416,
+              384
+            ],
+            "202/CouncilStone": [
+              416,
+              416,
+              384
+            ],
+            "204/CouncilStone": [
+              416,
+              416,
+              384
+            ],
+            "206/CouncilStone": [
+              416,
+              416,
+              384
+            ],
+            "208/CouncilStone": [
+              416,
+              416,
+              384
+            ],
+            "210/CouncilStone": [
+              416,
+              416,
+              384
+            ],
+            "212/CouncilStone": [
+              416,
+              416,
+              384
+            ],
+            "214/CouncilStone": [
+              416,
+              416,
+              384
+            ],
+            "216/CouncilStone": [
+              416,
+              416,
+              384
+            ],
+            "218/CouncilStone": [
+              416,
+              416,
+              384
+            ],
+            "220/CouncilStone": [
+              416,
+              416,
+              384
+            ]
+          },
+          "crossings": [
+            [
+              "westStair",
+              [
+                -9.622,
+                -8.735
+              ],
+              true
+            ],
+            [
+              "eastStair",
+              [
+                9.622,
+                -8.735
+              ],
+              true
+            ]
+          ],
+          "vertical": {
+            "clear": 2095,
+            "outside": 110,
+            "largestMisses": [
+              [
+                7,
+                [
+                  -17.722,
+                  -14.521
+                ],
+                [
+                  -17.422,
+                  -14.221
+                ]
+              ],
+              [
+                4,
+                [
+                  -16.022,
+                  -14.521
+                ],
+                [
+                  -15.822,
+                  -14.421
+                ]
+              ],
+              [
+                4,
+                [
+                  -14.422,
+                  -14.521
+                ],
+                [
+                  -14.222,
+                  -14.421
+                ]
+              ],
+              [
+                4,
+                [
+                  11.178,
+                  -14.521
+                ],
+                [
+                  11.378,
+                  -14.421
+                ]
+              ],
+              [
+                4,
+                [
+                  15.978,
+                  -14.521
+                ],
+                [
+                  16.178,
+                  -14.421
+                ]
+              ],
+              [
+                4,
+                [
+                  14.378,
+                  -14.521
+                ],
+                [
+                  14.578,
+                  -14.421
+                ]
+              ],
+              [
+                4,
+                [
+                  -17.722,
+                  -11.221
+                ],
+                [
+                  -17.622,
+                  -11.021
+                ]
+              ],
+              [
+                4,
+                [
+                  -17.722,
+                  -12.821
+                ],
+                [
+                  -17.622,
+                  -12.621
+                ]
+              ]
+            ],
+            "visibleFromEyes": 0,
+            "examples": [],
+            "openPerPortal": [
+              986,
+              999
+            ]
+          },
+          "interlevelLOS": {
+            "pairs": 143592,
+            "clear": 2167,
+            "missing": 0,
+            "usedByRays": [
+              1090,
+              1077
+            ],
+            "witnesses": []
+          }
+        }
+      ]
+    }
+  }
+}

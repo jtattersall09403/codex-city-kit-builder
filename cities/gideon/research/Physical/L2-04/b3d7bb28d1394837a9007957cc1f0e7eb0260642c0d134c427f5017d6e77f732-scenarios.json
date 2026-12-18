@@ -1,0 +1,195 @@
+{
+ "Gaol": {
+  "setup": {
+   "open": [
+    "Records vault rusted gate",
+    "Remand cell rusted gate",
+    "Isolation cell rusted gate"
+   ]
+  },
+  "streams": {
+   "collision": {
+    "triangles": 2460,
+    "sha256": "727330cdc09781910af80a75f59b3eabc4328c45771e9ba825190a395fb43afd",
+    "issues": [],
+    "checks": 4506,
+    "reachable": 24
+   },
+   "render": {
+    "triangles": 584491,
+    "sha256": "bb37d46633bec0f6bd9f32bb17dc786ef37a308fa79889a70c34083f1b59f5e9",
+    "issues": [],
+    "checks": 4561,
+    "reachable": 24
+   }
+  }
+ },
+ "Custody": {
+  "setup": {
+   "open": [
+    "desk wicket",
+    "search gate",
+    "staff gate",
+    "evidence gate",
+    "left gate",
+    "right gate"
+   ]
+  },
+  "streams": {
+   "collision": {
+    "triangles": 1692,
+    "sha256": "a5a5ddd8a5187b01d09586f7d625e7f03cb2ab1441c04b0b2c11ac3847f287ff",
+    "issues": [],
+    "checks": 1439,
+    "reachable": 17
+   },
+   "render": {
+    "triangles": 518468,
+    "sha256": "5299a896383734eda7701760953d5fb1ecfc0af62412cc3dc95e45cc76cea460",
+    "issues": [],
+    "checks": 1438,
+    "reachable": 17
+   }
+  }
+ },
+ "HomeCompany": {
+  "setup": {
+   "open": [
+    "vault door"
+   ]
+  },
+  "streams": {
+   "collision": {
+    "triangles": 2856,
+    "sha256": "3d29cabebb11be9b75a49df80b2e867186af4e1de99e2ab8d05e61755eef35ae",
+    "issues": [],
+    "checks": 1469,
+    "reachable": 16
+   },
+   "render": {
+    "triangles": 784651,
+    "sha256": "f641f445336acf72d0fab874297521a466631402e74e2912c09c1f3809a656b3",
+    "issues": [],
+    "checks": 1473,
+    "reachable": 16
+   }
+  }
+ },
+ "RuctionHall": {
+  "setup": {
+   "secondary": {
+    "origin": "sand",
+    "markers": [
+     "reserves/2/challenger duel start marker",
+     "reserves/6/novice duel start marker",
+     "reserves/8/yield marker"
+    ]
+   }
+  },
+  "streams": {
+   "collision": {
+    "triangles": 2736,
+    "sha256": "ee67cea5031f400e9e9b5c8b8f6026d8fe6dc0b300cb2f7c258ce8bfe85227c4",
+    "issues": [],
+    "checks": 5532,
+    "reachable": 17,
+    "secondary": {
+     "triangles": 2736,
+     "sha256": "ee67cea5031f400e9e9b5c8b8f6026d8fe6dc0b300cb2f7c258ce8bfe85227c4",
+     "issues": [],
+     "checks": 136,
+     "reachable": 4
+    }
+   },
+   "render": {
+    "triangles": 541043,
+    "sha256": "ef2c08d72425d5a5f5e6b66a244d2c43d52c4b0e413ef5027728514c48ae55fa",
+    "issues": [],
+    "checks": 5501,
+    "reachable": 17,
+    "secondary": {
+     "triangles": 541043,
+     "sha256": "ef2c08d72425d5a5f5e6b66a244d2c43d52c4b0e413ef5027728514c48ae55fa",
+     "issues": [],
+     "checks": 138,
+     "reachable": 4
+    }
+   }
+  }
+ },
+ "HearingHall": {
+  "setup": {
+   "seats": {
+    "judge": [
+     0,
+     5.106,
+     0.54
+    ]
+   }
+  },
+  "streams": {
+   "collision": {
+    "triangles": 3408,
+    "sha256": "c114b10cc35ec4efa39e9011875b6e282bc1f6f856220d04a0b0d93fb02b1e9a",
+    "issues": [],
+    "checks": 3807,
+    "reachable": 13
+   },
+   "render": {
+    "triangles": 1462935,
+    "sha256": "db8d3d842b50e831f1203d0497284b06546b0d676ba108abb97ceb888ccf8d8f",
+    "issues": [],
+    "checks": 3852,
+    "reachable": 13
+   }
+  }
+ },
+ "CouncilSeat": {
+  "setup": {
+   "seats": {
+    "councillor": [
+     0,
+     1.51,
+     4.08
+    ]
+   }
+  },
+  "streams": {
+   "collision": {
+    "triangles": 5964,
+    "sha256": "f152cc6a82b16a3e11ca36ff054439daddfe1672450eb13d0d887a2af7bc2203",
+    "issues": [],
+    "checks": 7179,
+    "reachable": 22
+   },
+   "render": {
+    "triangles": 3920537,
+    "sha256": "036eacd33b3e0cbed46038912c1a9ce0bcb0b52c4d7181867b1ad1e225819914",
+    "issues": [],
+    "checks": 7159,
+    "reachable": 22
+   }
+  }
+ },
+ "RiverCabin": {
+  "setup": {
+   "scale": 8
+  },
+  "streams": {
+   "collision": {
+    "triangles": 132,
+    "sha256": "7c8ea34c61d56ae4ab2fee8729168d5ed0248363214a5fb9475e87cda91fd5e6",
+    "issues": [],
+    "checks": 48,
+    "reachable": 4
+   },
+   "render": {
+    "triangles": 197076,
+    "sha256": "cc06693d4a33ebc5b40727608487d6de0e49bbb9b952a7c0e8f0ffd7c66b9ed7",
+    "issues": [],
+    "checks": 48,
+    "reachable": 4
+   }
+  }
+ }
+}

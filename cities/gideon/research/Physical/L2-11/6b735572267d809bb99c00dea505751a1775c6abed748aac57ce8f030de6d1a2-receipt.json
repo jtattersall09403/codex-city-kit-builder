@@ -1,0 +1,160 @@
+{
+ "scope": "Detached new-site export. No plugin or engine trial.",
+ "example": {
+  "name": "MintReach",
+  "datum": 1.12,
+  "streets": [
+   {
+    "id": "Fore",
+    "axis": [
+     [
+      -10,
+      -7.5
+     ],
+     [
+      10,
+      7.5
+     ]
+    ],
+    "width": 4.6,
+    "runs": [
+     {
+      "id": "North",
+      "side": 1,
+      "depth": 2,
+      "plots": [
+       {
+        "name": "Cloth",
+        "width": 3,
+        "levels": 1,
+        "entry": 1,
+        "chimney": false,
+        "shop": {
+         "service": "dyer"
+        }
+       },
+       {
+        "name": "Stone",
+        "width": 2,
+        "levels": 2,
+        "chimney": false,
+        "balcony": [
+         [
+          1,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "manifest": "7c4380628f6b385cda1ebb5beb96441d2d6806c8fc6aa2d31fef758df86e9b71",
+ "sitePatch": "701f1fee209a20982f8eae3eb0594a23900dd3bd0a5c9a8d32585183af350689",
+ "writer": "4b308e7635254439a1d5dfbb745e68dc1cbe6a294b2951cbccdadd6b6d70ff79",
+ "sources": {
+  "site_export.py": "b2a63757a2f0421241a40a55c7e7d8a010f65b8b9334573aef67534f68993c16",
+  "export.py": "bfc4ed48924a2113a3cc11dd02f20afeda3bad9d096a4f56911278c648f88e78",
+  "writer.cpp": "6230c654344d743cadc98c318de468e1561ed1c82580ace9f5cee65310d4751a"
+ },
+ "sites": [
+  {
+   "room": null,
+   "name": "ce65ae6b72dbdb4207089a8e3cf30ed463913e78ebb2c95fef09e2846a7af950",
+   "clearance": null,
+   "meshes": 48,
+   "refs": 57,
+   "sockets": 91,
+   "reserves": 0,
+   "instancesTriangles": [
+    192331,
+    13846
+   ],
+   "collisionBoxes": 164,
+   "instanceCornerError": 4.542853442397243e-05,
+   "uniqueMeshBytes": 4090065
+  },
+  {
+   "room": "HomeNorth__Cloth",
+   "name": "71730150fc90c6fbd5a194052ce066275d1249d0acb7ed4145aaeb9cec746b39",
+   "clearance": "clear",
+   "meshes": 4,
+   "refs": 2,
+   "sockets": 12,
+   "reserves": 2,
+   "instancesTriangles": [
+    31647,
+    5832
+   ],
+   "collisionBoxes": 49,
+   "instanceCornerError": 1.765510118994226e-05,
+   "uniqueMeshBytes": 2255601
+  },
+  {
+   "room": "HomeNorth__Stone",
+   "name": "6f92728ec909662668ca5d691b59ae1dad2bc924837136f0a24b0cf7ba736711",
+   "clearance": "clear",
+   "meshes": 6,
+   "refs": 3,
+   "sockets": 17,
+   "reserves": 3,
+   "instancesTriangles": [
+    59262,
+    8124
+   ],
+   "collisionBoxes": 89,
+   "instanceCornerError": 1.6442460212789385e-05,
+   "uniqueMeshBytes": 3592750
+  }
+ ],
+ "uniqueDDSPaths": 48,
+ "links": [
+  {
+   "address": "North/Cloth/entry.1",
+   "exterior": "mint/2dd50bdc7adbd513",
+   "interior": "mint/8550d001e7edab95",
+   "shell": "HomeNorth__Cloth",
+   "arrival": {
+    "position": [
+     -3.108624468950438e-14,
+     -141.96000000000004,
+     2.24
+    ],
+    "yaw": 0
+   },
+   "approach": [
+    -8489.74,
+    4116.32,
+    95.15000000000002
+   ]
+  },
+  {
+   "address": "North/Stone/entry.1",
+   "exterior": "mint/3baf471f4661e443",
+   "interior": "mint/deef1984e335761c",
+   "shell": "HomeNorth__Stone",
+   "arrival": {
+    "position": [
+     112.0,
+     -141.96000000000004,
+     2.24
+    ],
+    "yaw": 0
+   },
+   "approach": [
+    -7952.14,
+    4519.5199999999995,
+    95.15000000000002
+   ]
+  },
+  {
+   "address": "North/Stone/gallery.1",
+   "exterior": "mint/308f50b04727944f",
+   "interior": "mint/ad197eccaf4413e9",
+   "shell": "HomeNorth__Stone"
+  }
+ ],
+ "repeat": "All NIF digests, placement, socket and reservation IDs matched at exterior origins [-8190,4090,1] and [1000,-9000,7]. Independent transformed corner check on every near placement at first origin. Independent interior cell coordinates unchanged."
+}

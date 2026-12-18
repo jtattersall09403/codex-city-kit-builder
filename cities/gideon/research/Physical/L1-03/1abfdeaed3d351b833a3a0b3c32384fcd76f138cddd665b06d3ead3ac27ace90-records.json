@@ -1,0 +1,280 @@
+{
+ "before": "63a799dc9fe066bc4d28675da806ee6d9106ff9f84e47460f3cd07b8ab6c7635",
+ "now": "e53d35e2d595434d6062cce09da803b4758dc5b0c37a8f5cc2c54f6debfc55fd",
+ "identicalExistingPlacementRows": [
+  [
+   "Pronaos",
+   21,
+   -7.12,
+   11.3,
+   0,
+   "Courthouse"
+  ],
+  [
+   "WritFrame",
+   17.395,
+   -4.8,
+   12.696,
+   0,
+   "Courthouse"
+  ],
+  [
+   "SessionBell",
+   19.105,
+   -4.8,
+   12.696,
+   0,
+   "Courthouse"
+  ]
+ ],
+ "installedAndStandaloneIdenticalPackedCuts": {
+  "SessionBell0game": {
+   "materials": {
+    "oak": [
+     48,
+     "8d42acaa5548a4967d25b7f74050999d1939222e6f365734a7358f308e5ff70b"
+    ],
+    "endgrain": [
+     8,
+     "26aed5f1dde85919574797aeacb30453b1645d26173bf884d6777f7f5f47a7f5"
+    ],
+    "cedar": [
+     8,
+     "9a80fa0c51e6693386219e67721fa5b47bcea839c3470040008cf569372c1df9"
+    ],
+    "iron": [
+     650,
+     "7ee924ba03d0f8c7bff271342580807e1619df7d0ab42ae4c505355b25fee6ab"
+    ],
+    "bronze": [
+     1414,
+     "334d12a09c3c090c2fe800914a94e6c79f54c2dca340781135f26bc403b0a266"
+    ],
+    "cord": [
+     1080,
+     "1a77467eb9a3322c40a7d37be406515a61dbf64b52107da859039b9b89314480"
+    ]
+   },
+   "hulls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "sockets": "5f1822f6ee432a27c19bd9de772dc98ba6f1155617867e699b8f9599f533c156",
+   "zmin": 1.335456,
+   "tris": 3208
+  },
+  "SessionBell0source": {
+   "materials": {
+    "oak": [
+     397,
+     "afa7ab43f0c61aabf85eb16da6648a6b4446828adc1dc028bb4d7282705c5152"
+    ],
+    "endgrain": [
+     28,
+     "ab95f6cbd11c21b513909b4dadd37b8c338179bb8651fb1c1ada1d83c7bb8740"
+    ],
+    "cedar": [
+     105,
+     "ad92d5403702df4c08e9bb4ba197dba8822c6d6bec329a018ab9e8c41e75f8b4"
+    ],
+    "iron": [
+     1766,
+     "3005f62de69af18b45ee1bde8ce65cf53171c30e28105368dbb4f0201be865b0"
+    ],
+    "bronze": [
+     5967,
+     "7e79e6330b3ec7b14f242cd8c64306cf73a908fa53969214ce4762b9e2afe173"
+    ],
+    "cord": [
+     1128,
+     "b2c170365439cf330fdfc2e4a2c5594a246be04a957c994bb0675d816fa4654a"
+    ]
+   },
+   "hulls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "sockets": "5f1822f6ee432a27c19bd9de772dc98ba6f1155617867e699b8f9599f533c156",
+   "zmin": 1.335456,
+   "tris": 9391
+  },
+  "SessionBell1game": {
+   "materials": {
+    "oak": [
+     16,
+     "58bffb930fbe596b605be8144506a4c769d2ab1cfa964ee550319fa577e87865"
+    ],
+    "endgrain": [
+     12,
+     "bf4346bba4584d2cb3bb1591388b0367f64e04205b8976b7fcacd1c863f5bbd0"
+    ],
+    "cedar": [
+     8,
+     "1c0c6947cdf0f0f5dc90014173f133e2b22d7aaecd3d125ae00133901664a0f8"
+    ],
+    "iron": [
+     16,
+     "af61413256f7ebb4add7430d02376b9b26d3a158eb398a641e931a40eecd9e5c"
+    ],
+    "bronze": [
+     68,
+     "0d0771d8e0ae545a97293b46bc3478b7921dfcfb8fcb197709e9d96d11aa1a78"
+    ]
+   },
+   "hulls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "sockets": "5f1822f6ee432a27c19bd9de772dc98ba6f1155617867e699b8f9599f533c156",
+   "zmin": 1.782891,
+   "tris": 120
+  },
+  "SessionBell1source": {
+   "materials": {
+    "oak": [
+     16,
+     "58bffb930fbe596b605be8144506a4c769d2ab1cfa964ee550319fa577e87865"
+    ],
+    "endgrain": [
+     12,
+     "bf4346bba4584d2cb3bb1591388b0367f64e04205b8976b7fcacd1c863f5bbd0"
+    ],
+    "cedar": [
+     8,
+     "1c0c6947cdf0f0f5dc90014173f133e2b22d7aaecd3d125ae00133901664a0f8"
+    ],
+    "iron": [
+     16,
+     "af61413256f7ebb4add7430d02376b9b26d3a158eb398a641e931a40eecd9e5c"
+    ],
+    "bronze": [
+     68,
+     "0d0771d8e0ae545a97293b46bc3478b7921dfcfb8fcb197709e9d96d11aa1a78"
+    ]
+   },
+   "hulls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "sockets": "5f1822f6ee432a27c19bd9de772dc98ba6f1155617867e699b8f9599f533c156",
+   "zmin": 1.782891,
+   "tris": 120
+  },
+  "WritFrame0game": {
+   "materials": {
+    "cedar": [
+     1554,
+     "c08581dc20d7ab4c9c025d2afa725bd6409cc700424a5b9e77d90c7b8f993b6f"
+    ],
+    "endgrain": [
+     99,
+     "096bb5816f0407f2949653dc7abf1018e83be41f6ada8681c087e78d69840f69"
+    ],
+    "oak": [
+     941,
+     "2aa7b8a7be2bb1ea203b0b3f24843624b9c859bcb12b10329141a55c6a1fc7d9"
+    ],
+    "iron": [
+     2591,
+     "32c782e3f1d30f938220fc24ae6a8625145915184bcf8cf4c4178d80c8fdb0a7"
+    ],
+    "ochre": [
+     76,
+     "cfd2417ee17c461a0b33ffb0a0b74d112cd6736589aba84fd5bcc0ef5ce28c8b"
+    ],
+    "plaster": [
+     114,
+     "d9c56cdbe69b8c4ad1591bce74332e7364a897b836a24e6b059194c0c92415eb"
+    ],
+    "bronze": [
+     1339,
+     "1811026dc8ada18820ea159dcfb54f3fd00c795dcb6de9ca5f4220f185560593"
+    ],
+    "fired": [
+     972,
+     "300b0d85e55f3d61395c7708bcf43ca33df984fcae7aa78c793b4dad0a2e2bc1"
+    ]
+   },
+   "hulls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "sockets": "c79686bfee8acd62e64efb9e850da75a1278fcabfb922505512cf73477d32414",
+   "zmin": 0.787957,
+   "tris": 7686
+  },
+  "WritFrame0source": {
+   "materials": {
+    "cedar": [
+     2984,
+     "401bce0b0868c1356b6be7e264455bb94ce9bfff9f206ec9c808f5af032e7b1b"
+    ],
+    "endgrain": [
+     210,
+     "b6d24c723ae0d2952bbcb5e69f547c9c42a02e534ab7739a9e0e714dcd9445f3"
+    ],
+    "oak": [
+     6305,
+     "246909b2d10a2cc4a6647a19f4e730015050b0ef0ddb6cfa804e6195da083139"
+    ],
+    "iron": [
+     3002,
+     "b28dcee6d488adc08ccee21f9389f1d8c25d7d40332f3a631128eaec9a7d73aa"
+    ],
+    "ochre": [
+     76,
+     "5fe6cfec87df5e3b7f8efc96c71bc4de581d74e1cbf595f7ec996a0adbf99f66"
+    ],
+    "plaster": [
+     114,
+     "7a6eb56c75341f1ac6e486eb3577cce8bc437c2c2bf171090b67b0f8cc4fc457"
+    ],
+    "bronze": [
+     1355,
+     "ec8ba36500d85de12e14425b5a7df9627ad52c0cadf3a11866724c1f9aca69e9"
+    ],
+    "fired": [
+     972,
+     "d153df4b9ff85b569dc6f9d25678265eeaacdd6bd84011c0870791a09f473742"
+    ]
+   },
+   "hulls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "sockets": "c79686bfee8acd62e64efb9e850da75a1278fcabfb922505512cf73477d32414",
+   "zmin": 0.788153,
+   "tris": 15018
+  },
+  "WritFrame1game": {
+   "materials": {
+    "oak": [
+     328,
+     "fdb951933c8e4826ef668667f7ba8642599ff8228c559c540e1e3d518c788690"
+    ],
+    "endgrain": [
+     4,
+     "27c0da2d672bbedf7db130a1914859cbd9db8dd0eb2cff4ff96c91d890f23255"
+    ],
+    "iron": [
+     24,
+     "bb9c1f4ceb0893eda66e123b6559903630f44e7595c7c3933c7e5c8c68e86930"
+    ],
+    "fired": [
+     212,
+     "85e02d3f29309b6145aee64f861b3c15cd47400ed59bdd75b55370ec5db2712e"
+    ]
+   },
+   "hulls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "sockets": "c79686bfee8acd62e64efb9e850da75a1278fcabfb922505512cf73477d32414",
+   "zmin": 0.86686,
+   "tris": 568
+  },
+  "WritFrame1source": {
+   "materials": {
+    "oak": [
+     328,
+     "fdb951933c8e4826ef668667f7ba8642599ff8228c559c540e1e3d518c788690"
+    ],
+    "endgrain": [
+     4,
+     "27c0da2d672bbedf7db130a1914859cbd9db8dd0eb2cff4ff96c91d890f23255"
+    ],
+    "iron": [
+     24,
+     "bb9c1f4ceb0893eda66e123b6559903630f44e7595c7c3933c7e5c8c68e86930"
+    ],
+    "fired": [
+     212,
+     "85e02d3f29309b6145aee64f861b3c15cd47400ed59bdd75b55370ec5db2712e"
+    ]
+   },
+   "hulls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "sockets": "c79686bfee8acd62e64efb9e850da75a1278fcabfb922505512cf73477d32414",
+   "zmin": 0.86686,
+   "tris": 568
+  }
+ }
+}

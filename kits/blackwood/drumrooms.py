@@ -176,11 +176,17 @@ def brace(f,p,q,peak,foot,base):
    f.box('iron',u,0,h-.823,.24,.277,.081,.008)
    f.socket('pad',u,0,base)
    f.socket('shoulder',u,0,h)
+def gully_offset(c):
+ # Feed one end of the slot. Leave the grate centre and the approach
+ # clear of both the projecting shoe and the collars on the downpipe.
+ return (.188 if c.use=='forge' else -.188),.568
+
 def outlet(c):
  # Outlet and gully need a complete stone bed inside the splayed edge.
  u=c.l+1.42 if c.use=='forge' else c.r-.713
  for x in [u,*np.linspace(c.l+.63,c.r-.63,8)]:
-  pt=sh.Point(x,c.d+.588)
+  dx,dy=gully_offset(c)
+  pt=sh.Point(x+dx,c.d+.154+dy)
   if c.plan.contains(pt)and c.plan.boundary.distance(pt)>.412 and (c.use!='forge'or abs(x-c.passX)>1.367):
    return x
  raise ValueError('no clear drain bed')
@@ -200,10 +206,11 @@ def gutter(f,c,h):
   for z in np.linspace(base+.423,h-.32,max(3,round((h-base)/1.1))):
    B('iron',0,-.122,z,.086,.267,.072,.005)
    f.turn('bronze',0,0,[(z-.043,.078),(z-.037,.088),(z+.037,.088),(z+.043,.078)],10,game_error=.0022)
-  f.beam('iron',(0,0,base+.299),(0,.412,base+.103),.145,rounds=9)
-  B('shadow',0,.416,base+.094,.089,.023,.084,.006)
-  with f.at(0,.434,base+.007):ground_fittings.slot(f)
-  f.socket('gully',0,.434,base+.007)
+  dx,dy=gully_offset(c)
+  f.beam('iron',(0,0,base+.299),(0,dy-.058,base+.103),.145,rounds=9)
+  B('shadow',0,dy-.054,base+.094,.089,.023,.084,.006)
+  with f.at(dx,dy,base+.007):ground_fittings.slot(f)
+  f.socket('gully',dx,dy,base+.007)
   f.socket('rainhead',0,0,h-.084)
 
 def outside(f,c):
@@ -373,7 +380,13 @@ def inside(f,c):
       B('oak',x,.055,z*.5,.174,.181,z+.054,.009)
       if j and c.use!='ice':
        f.beam('oak',(x,.091,1.828),(x-length/n,.091,z-.15),.105,.112,.008)
-   for j,x in enumerate(c.back):B('basalt',*x,hi/2,.375,.392,hi+.065,.008,True)
+   for j,x in enumerate(c.back):
+    if c.reserve and not level and j==len(c.back)-1:
+     # Dress the stair-side pier square to the shortened chord. A square
+     # set to the host grid would push its diagonal into the cellar vault.
+     with f.at(*x,a=yaw(c.back[j-1],x)):
+      B('basalt',0,0,hi/2,.375,.392,hi+.065,.008,True)
+    else:B('basalt',*x,hi/2,.375,.392,hi+.065,.008,True)
    for x in c.front[[0,-1]]:B('oak',*x,lo/2,.179,.201,lo+.098,.009)
    B('oak',(c.l+c.r)/2,c.d,lo-.013,c.r-c.l+.098,.315,.151,.011)
    # Seat the hook at a known ceiling-rib station.

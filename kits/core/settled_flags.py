@@ -3,7 +3,8 @@
 Local Z=0 is the walking datum. Only the continuous bearing has collision.
 Camber is a rise in metres at (x,y), for example where the margin
 crosses a slightly proud footing. Use one grain of stone on each flag. The
-bonded flags texture stays on the bedding and simplified distance shell.
+bonded flags texture stays on the bedding. Joined game fields retain their
+wearing stone on the distant shell so broad bands survive the switch.
 """
 from math import sin, cos, hypot, isfinite, pi
 from random import Random
@@ -141,15 +142,26 @@ def _validate(width,depth,thickness,pitch,stone):
 
 
 def floor(f,width,depth,thickness,*,pitch=(.899,.682),stone='worn',
-          seed='floor',camber=None,hit=True):
+          seed='floor',camber=None,hit=True,joined=False):
     """Lay a centred rectangular field. Pitch gives nominal length and course depth."""
     _validate(width,depth,thickness,pitch,stone)
+    if joined and thickness<.15:raise ValueError("Bonded paving requires a deep bed")
     if hit:f.hit(0,0,-thickness/2,width,depth,thickness)
-    if f.lod:
+    if joined:
+        # Independently warped fields need a buried bearing across their
+        # cut. Keep both faces inset so neighbouring caps never coincide.
+        rings=[]
+        for z,b in ((-thickness,-.005),(-.072,.006),(0 if f.lod else -.017,-.005)):
+            rings.append([(i*(width/2+b),j*(depth/2+b),z)
+                          for i,j in ((-1,-1),(1,-1),(1,1),(-1,1))])
+        # Retain the band colour with a single material group at distance.
+        f.loft(stone if f.lod and f.profile=='game' else 'flags',rings)
+    elif f.lod:
         f.box('flags',0,0,-thickness/2,width,depth,thickness)
-        return
-    recess=.017
-    f.box('flags',0,0,-(thickness+recess)/2,width,depth,thickness-recess,.009)
+    else:
+        recess=.017
+        f.box('flags',0,0,-(thickness+recess)/2,width,depth,thickness-recess,.009)
+    if f.lod:return
     _rows(f,width,depth,pitch,stone,seed,camber)
 
 

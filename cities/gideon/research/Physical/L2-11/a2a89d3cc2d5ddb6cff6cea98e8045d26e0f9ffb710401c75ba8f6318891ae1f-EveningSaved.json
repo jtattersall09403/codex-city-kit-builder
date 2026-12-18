@@ -1,0 +1,199 @@
+{
+  "planSHA256": "2823a0fa26899378ca95fc9f7aeb3b63814056209a85ffc42d841a234a1ba84f",
+  "rooms": {
+    "CoastHold": {
+      "shell": "CoastHold",
+      "revision": "8af263797f0a28117b8b562270bda54f178172eb6d7dc0ecc6d7724078c33b39",
+      "recordSHA256": "eced4fcd79c2610df2aa7924809a61b50d2a455be35ccf0272db9d65f5b6240c",
+      "references": 2,
+      "chunks": 29,
+      "triangles": 387079,
+      "bounds": [
+        [
+          "L0",
+          [
+            -5.2093610763549805,
+            -2.3701584339141846,
+            -0.15909196436405182
+          ],
+          [
+            6.143513202667236,
+            2.372239112854004,
+            2.4289119243621826
+          ]
+        ]
+      ],
+      "portals": [],
+      "radiusUnits": 192,
+      "light": {
+        "point": {
+          "lamps": 4,
+          "probes": 43,
+          "over6": 0,
+          "peak": 3,
+          "at": [
+            -2.685,
+            0.0,
+            1.4286
+          ],
+          "lampPeak": 2,
+          "lampOver6": 0,
+          "shadowPeak": null,
+          "shadowOver4": null,
+          "lampShadowPeak": null,
+          "lampShadowOver4": null,
+          "box": {
+            "over4": 0,
+            "max": 4,
+            "shape": "0/CoastHold/endgrain/0"
+          },
+          "vertex": {
+            "over4": 0,
+            "max": 4,
+            "shape": "0/CoastHold/endgrain/0"
+          }
+        },
+        "area": {
+          "lamps": 0,
+          "probes": 43,
+          "over6": 0,
+          "peak": 0,
+          "at": [
+            1.417,
+            0.11,
+            1.4586
+          ],
+          "lampPeak": 0,
+          "lampOver6": 0,
+          "shadowPeak": null,
+          "shadowOver4": null,
+          "lampShadowPeak": null,
+          "lampShadowOver4": null,
+          "box": {
+            "over4": 0,
+            "max": 0,
+            "shape": "0/CoastHold/endgrain/0"
+          },
+          "vertex": {
+            "over4": 0,
+            "max": 0,
+            "shape": "0/CoastHold/endgrain/0"
+          }
+        },
+        "all": {
+          "lamps": 4,
+          "probes": 43,
+          "over6": 0,
+          "peak": 3,
+          "at": [
+            -2.685,
+            0.0,
+            1.4286
+          ],
+          "lampPeak": 2,
+          "lampOver6": 0,
+          "shadowPeak": null,
+          "shadowOver4": null,
+          "lampShadowPeak": null,
+          "lampShadowOver4": null,
+          "box": {
+            "over4": 0,
+            "max": 4,
+            "shape": "0/CoastHold/endgrain/0"
+          },
+          "vertex": {
+            "over4": 0,
+            "max": 4,
+            "shape": "0/CoastHold/endgrain/0"
+          }
+        },
+        "pointPlusDownward": {
+          "lamps": 4,
+          "probes": 43,
+          "over6": 0,
+          "peak": 3,
+          "at": [
+            -2.685,
+            0.0,
+            1.4286
+          ],
+          "lampPeak": 2,
+          "lampOver6": 0,
+          "shadowPeak": null,
+          "shadowOver4": null,
+          "lampShadowPeak": null,
+          "lampShadowOver4": null,
+          "box": {
+            "over4": 0,
+            "max": 4,
+            "shape": "0/CoastHold/endgrain/0"
+          },
+          "vertex": {
+            "over4": 0,
+            "max": 4,
+            "shape": "0/CoastHold/endgrain/0"
+          }
+        },
+        "evening": {
+          "lamps": 1,
+          "probes": 43,
+          "over6": 0,
+          "peak": 1,
+          "at": [
+            1.417,
+            0.11,
+            1.4586
+          ],
+          "lampPeak": 1,
+          "lampOver6": 0,
+          "shadowPeak": 1,
+          "shadowOver4": 0,
+          "lampShadowPeak": 1,
+          "lampShadowOver4": 0,
+          "box": {
+            "over4": 0,
+            "max": 1,
+            "shape": "0/CoastHold/endgrain/0"
+          },
+          "vertex": {
+            "over4": 0,
+            "max": 1,
+            "shape": "0/CoastHold/endgrain/0"
+          }
+        },
+        "dark": {
+          "lamps": 0,
+          "probes": 43,
+          "over6": 0,
+          "peak": 0,
+          "at": [
+            1.417,
+            0.11,
+            1.4586
+          ],
+          "lampPeak": 0,
+          "lampOver6": 0,
+          "shadowPeak": 0,
+          "shadowOver4": 0,
+          "lampShadowPeak": 0,
+          "lampShadowOver4": 0,
+          "box": {
+            "over4": 0,
+            "max": 0,
+            "shape": "0/CoastHold/endgrain/0"
+          },
+          "vertex": {
+            "over4": 0,
+            "max": 0,
+            "shape": "0/CoastHold/endgrain/0"
+          }
+        }
+      },
+      "loadDoors": [
+        "1/Hatch"
+      ],
+      "eyesOutside": [],
+      "seams": []
+    }
+  }
+}

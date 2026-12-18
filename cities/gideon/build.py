@@ -23,11 +23,12 @@ def test():
    put('Creeper',(10.86+i*6.4)*s,-1.415,9.052,0,'North',1,1,1+.5*i)
  lib['Approach']=lambda f:f.box('glaze',0,-.3,-.975,100,100,.03)
  put('Approach',0,0)
-def bake():
+def bake(web=None):
  import leaf_transfer
  with leaf_transfer.construction(json.loads(Path('materials/index.json').read_bytes())) as meta:
-  return _bake(meta)
-def _bake(meta):
+  return _bake(meta,web)
+def _bake(meta,web=None):
+ from contextlib import nullcontext
  missing={r[0] for r in scene}-set(lib)
  if missing:raise ValueError('undefined parts '+str(missing))
  if 'Land' not in lib:meta.pop('silt',None)
@@ -38,7 +39,7 @@ def _bake(meta):
   finishes=finish_choice.validate(finishes,lib,meta)
  index={};rows=[];root=Path('atlas');reduction={}
  for level in [0,1]:
-  with open(root/f'city{level}.bin','wb') as stream:
+  with (nullcontext(web) if not level and web is not None else open(root/f'city{level}.bin','wb')) as stream:
    for k,fn in lib.items():
     f=Fabric(k,level);fn(f)
     fit_defences(k,f)
@@ -52,6 +53,7 @@ def _bake(meta):
      assert np.isfinite(data).all(), (k,m)
      groups.append([m,stream.tell(),len(data)])
      stream.write(data.tobytes())
+    if not level and web is not None:web.seal(k)
     index.setdefault(k,{})[str(level)]=groups
     n=sum(g[-1] for g in groups)//3
     if not level:
@@ -61,7 +63,7 @@ def _bake(meta):
  if 'Land' in lib and 'DrainSlot' in lib:
   import ground_dress
   from collections import Counter
-  ground_dress.place(scene,index,root/'city0.bin')
+  ground_dress.place(scene,index,root/'city0.bin' if web is None else web.positions)
   counts=Counter(r[0] for r in scene)
   for row in rows:row[4]=counts[row[0]]
  Path("survey/burial.json").write_text(json.dumps(reduction,indent=1))
@@ -71,6 +73,7 @@ def _bake(meta):
  # Include logical carrier finishes for the district and linked rooms.
  meta.update(finish.surfaces(meta,[m for m in finish.STAINS if finish.substrate(m) in meta]))
  (root/'city.json').write_text(json.dumps(dict(pieces=index,layout=scene,surfaces=meta),separators=(',',':')))
+ if web is not None:web.publish()
  print(len(scene),'instances',sum(r[1]*r[4] for r in rows),'near tris')
 if __name__=='__main__':
  import os,leaf_transfer

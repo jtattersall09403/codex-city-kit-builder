@@ -1,0 +1,31 @@
+--- a/kits/blackwood/boats.py
++++ b/kits/blackwood/boats.py
+@@ -276,6 +276,9 @@
+  f.socket('mast',-1.506 if draft==LIGHTER_DRAFT else -1.527,0,deck)
+  if draft!=LIGHTER_DRAFT:f.socket('cabin',3.671,0,deck,-pi/2)
+  f.socket('boarding',0,B/2,deck)
++ # The deck frame is at the sill. The leaf's own trap marks its raised handle.
++ if draft==LIGHTER_DRAFT:f.socket('trap',1.93,0,deck+.006)
++ else:f.socket('trap',1.417,-.964,deck+.007)
+ def deckhouse(f):
+  # front at y=0, facing -Y. 1.5 × 2.29 m.
+  B=f.box
+--- a/targets/skyrim-se/site_export.py
++++ b/targets/skyrim-se/site_export.py
+@@ -190,7 +190,15 @@
+         if ref['type'] != 'DOOR':
+             continue
+         tag = 'gallery' if record and ref['piece'] == 'Casement' else 'load'
+-        matches = [s['id'] for s in anchors if s['label'] == tag and
++        # Hatches can use a trap sill or an ordinary load frame. Hold interiors
++        # also mark their return as exit. A handle on the leaf cannot host a door.
++        tags = {tag}
++        if ref['piece'] == 'Hatch':
++            tags.add('trap')
++            if record:
++                tags.add('exit')
++        matches = [s['id'] for s in anchors if s['label'] in tags and
++                   refs[s['owner']]['type'] == 'STAT' and
+                    refs[s['owner']]['section'] == ref['section'] and same_pose(s, ref)]
+         check(len(matches) == 1 and matches[0] not in used, 'Ambiguous or missing frame', ref['address'])
+         ref['frame'] = matches[0]

@@ -1,0 +1,5057 @@
+[
+ {
+  "name": "north",
+  "art": 0,
+  "triangles": [
+   39146,
+   5204
+  ],
+  "marks": {
+   "salt": "MarkScales",
+   "passage": null
+  },
+  "signs": [
+   {
+    "host": "Dock",
+    "board": "ReedSign",
+    "emblem": "MarkScales",
+    "pose": [
+     -10.11968919175446,
+     4.276134640316705,
+     5.197,
+     -0.5759586531581288,
+     "Dock",
+     1,
+     1,
+     1
+    ]
+   }
+  ],
+  "offers": [
+   {
+    "seq": 0,
+    "service": "salt",
+    "option": "MarkScales",
+    "publicHost": "Dock",
+    "policy": "placed"
+   },
+   {
+    "seq": 1,
+    "service": "salt",
+    "option": "MarkScales",
+    "publicHost": null,
+    "policy": "no separate advertisement"
+   },
+   {
+    "seq": 2,
+    "service": "passage",
+    "option": null,
+    "publicHost": null,
+    "policy": "hidden"
+   },
+   {
+    "seq": 3,
+    "service": "fence",
+    "option": null,
+    "publicHost": null,
+    "policy": "hidden"
+   }
+  ],
+  "motifs": {
+   "schema": 1,
+   "repository": "synthetic",
+   "revision": "b77c399e8df3620062163832232559b2216f653b",
+   "records": [
+    {
+     "id": "salt",
+     "patron": "north",
+     "period": "test",
+     "record": "fixture",
+     "interpretation": "test only",
+     "condition": "trial stock",
+     "sources": [
+      {
+       "path": "history.txt",
+       "lines": [
+        1,
+        1
+       ],
+       "anchor": "north"
+      }
+     ],
+     "exterior": {
+      "MarkScales": {
+       "Dock": 1
+      }
+     },
+     "interiors": []
+    },
+    {
+     "id": "pass",
+     "patron": "north",
+     "period": "test",
+     "record": "fixture",
+     "interpretation": "test only",
+     "condition": "trial stock",
+     "sources": [
+      {
+       "path": "history.txt",
+       "lines": [
+        1,
+        1
+       ],
+       "anchor": "north"
+      }
+     ],
+     "exterior": {
+      "OpenCloth": {
+       "Pass": 1
+      }
+     },
+     "interiors": []
+    },
+    {
+     "id": "wall",
+     "patron": "north",
+     "period": "test",
+     "record": "fixture",
+     "interpretation": "test only",
+     "condition": "trial stock",
+     "sources": [
+      {
+       "path": "history.txt",
+       "lines": [
+        1,
+        1
+       ],
+       "anchor": "north"
+      }
+     ],
+     "exterior": {
+      "DucalPlain": {
+       "Pass": 1
+      }
+     },
+     "interiors": []
+    }
+   ]
+  },
+  "checks": [
+   [
+    {
+     "host": "Dock",
+     "ordinal": 2,
+     "emblemOrdinal": 3,
+     "piece": "ReedSign",
+     "bolts": 4,
+     "supports": [
+      {
+       "ordinal": 0,
+       "piece": "ashlarentry",
+       "host": "Dock"
+      }
+     ],
+     "faceOffsetsMM": [
+      0.254,
+      0.09,
+      -0.501,
+      -0.558,
+      0.47,
+      -0.039,
+      -0.507,
+      -0.671,
+      -0.298,
+      0.355,
+      -0.139,
+      -0.594,
+      -0.762,
+      -0.39,
+      0.268,
+      -0.226,
+      -0.68,
+      -0.853,
+      -0.489
+     ],
+     "possibleObstructions": [],
+     "ok": true
+    }
+   ],
+   [
+    {
+     "host": "Dock",
+     "ordinal": 2,
+     "emblemOrdinal": 3,
+     "piece": "ReedSign",
+     "bolts": 4,
+     "supports": [
+      {
+       "ordinal": 0,
+       "piece": "ashlarentry",
+       "host": "Dock"
+      }
+     ],
+     "faceOffsetsMM": [
+      0.748,
+      0.889,
+      0.96,
+      1.1,
+      0.677,
+      0.745,
+      0.808,
+      0.871,
+      0.94,
+      0.793,
+      0.861,
+      0.924,
+      0.987,
+      1.056,
+      0.909,
+      0.977,
+      1.04,
+      1.103,
+      1.172
+     ],
+     "possibleObstructions": [],
+     "ok": true
+    }
+   ]
+  ],
+  "models": {
+   "ARGGidDucalPlain": {
+    "sha": "623357dfdf336614b912b4852d2f057a8e8ce5e86e66c4f9e1284559acde78e8",
+    "bounds": {
+     "lo": [
+      -262.9,
+      -69.8,
+      -58.8
+     ],
+     "hi": [
+      262.8,
+      69.8,
+      704.9
+     ],
+     "size": [
+      525.7,
+      139.6,
+      763.6
+     ],
+     "centre": [
+      -0.1,
+      0.0,
+      323.0
+     ]
+    },
+    "boxes": 13,
+    "shapes": 4
+   },
+   "ARGGidOpenCloth": {
+    "sha": "da2822b5eac129b0dec9cbad7705e792e179fa79ebca748241ca310483893488",
+    "bounds": {
+     "lo": [
+      -78.9,
+      -12.8,
+      -461.6
+     ],
+     "hi": [
+      78.8,
+      34.3,
+      12.3
+     ],
+     "size": [
+      157.7,
+      47.2,
+      473.9
+     ],
+     "centre": [
+      -0.0,
+      10.8,
+      -224.6
+     ]
+    },
+    "boxes": 0,
+    "shapes": 3
+   },
+   "ARGGidLeaf_lod_0": {
+    "sha": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "bounds": {
+     "lo": [
+      -51.9,
+      -5.0,
+      -0.0
+     ],
+     "hi": [
+      51.9,
+      6.2,
+      159.7
+     ],
+     "size": [
+      103.9,
+      11.2,
+      159.8
+     ],
+     "centre": [
+      -0.0,
+      0.6,
+      79.8
+     ]
+    },
+    "boxes": 0,
+    "shapes": 2
+   },
+   "ARGGidMarkScales": {
+    "sha": "2b5ed10ba8f71f39f703ecafa921624d89b68f349fb585e489ae5ba114093524",
+    "bounds": {
+     "lo": [
+      -5.8,
+      -71.0,
+      -67.7
+     ],
+     "hi": [
+      5.7,
+      -26.0,
+      -25.2
+     ],
+     "size": [
+      11.5,
+      45.0,
+      42.5
+     ],
+     "centre": [
+      -0.0,
+      -48.5,
+      -46.4
+     ]
+    },
+    "boxes": 0,
+    "shapes": 1
+   },
+   "ARGGidHatch_lod_0": {
+    "sha": "e358e5eb6c90dbcbe60d702ac43097417c8781d14c536f7b7e1593314cec2576",
+    "bounds": {
+     "lo": [
+      -82.9,
+      -69.4,
+      -3.1
+     ],
+     "hi": [
+      89.2,
+      69.4,
+      20.1
+     ],
+     "size": [
+      172.1,
+      138.8,
+      23.3
+     ],
+     "centre": [
+      3.2,
+      -0.0,
+      8.5
+     ]
+    },
+    "boxes": 0,
+    "shapes": 5
+   },
+   "ARGGidSpar_lod_0": {
+    "sha": "2879c3ea157b917f98f34310926ae325b47fb7fbea1fc87f7cfd0472ad014841",
+    "bounds": {
+     "lo": [
+      -80.1,
+      -9.0,
+      -8.3
+     ],
+     "hi": [
+      80.2,
+      8.7,
+      504.6
+     ],
+     "size": [
+      160.3,
+      17.7,
+      512.8
+     ],
+     "centre": [
+      0.0,
+      -0.1,
+      248.1
+     ]
+    },
+    "boxes": 0,
+    "shapes": 2
+   },
+   "ARGGidashlarentry_lod_0": {
+    "sha": "477a43ea3a0db3d7f0645732317f72513c4096604839265f2d4e576e4762cea6",
+    "bounds": {
+     "lo": [
+      -112.2,
+      -27.9,
+      -2.4
+     ],
+     "hi": [
+      112.2,
+      26.8,
+      238.2
+     ],
+     "size": [
+      224.4,
+      54.6,
+      240.6
+     ],
+     "centre": [
+      -0.0,
+      -0.6,
+      117.9
+     ]
+    },
+    "boxes": 0,
+    "shapes": 5
+   },
+   "ARGGidCasement": {
+    "sha": "a591d159ce599eb9bfcbf43cc78563c1f2dccca0cd6b12e6f75ac6c1ed994af2",
+    "bounds": {
+     "lo": [
+      -51.8,
+      -11.0,
+      -0.0
+     ],
+     "hi": [
+      51.8,
+      8.1,
+      159.7
+     ],
+     "size": [
+      103.6,
+      19.0,
+      159.7
+     ],
+     "centre": [
+      0.0,
+      -1.4,
+      79.8
+     ]
+    },
+    "boxes": 1,
+    "shapes": 6
+   },
+   "ARGGidDucalPlain_lod_0": {
+    "sha": "713b8b76cd35372760d55a2172a6908f550f931ffc366d1255b1e34cef2689a1",
+    "bounds": {
+     "lo": [
+      -262.9,
+      -69.8,
+      -58.8
+     ],
+     "hi": [
+      262.8,
+      69.8,
+      700.3
+     ],
+     "size": [
+      525.7,
+      139.6,
+      759.1
+     ],
+     "centre": [
+      -0.1,
+      0.0,
+      320.7
+     ]
+    },
+    "boxes": 0,
+    "shapes": 3
+   },
+   "ARGGidReedSign_lod_0": {
+    "sha": "3b37a6f5954512864c1e66bb5e383992799f1328e1aadb1a145bbd98359a05eb",
+    "bounds": {
+     "lo": [
+      -10.6,
+      -82.8,
+      -77.5
+     ],
+     "hi": [
+      10.5,
+      0.6,
+      3.8
+     ],
+     "size": [
+      21.1,
+      83.4,
+      81.3
+     ],
+     "centre": [
+      -0.0,
+      -41.1,
+      -36.9
+     ]
+    },
+    "boxes": 0,
+    "shapes": 4
+   },
+   "ARGGidCasement_lod_0": {
+    "sha": "8d84b4e7e5ec0241d211b732b142bb5c2bf62e332576668abb31b5884d3d948d",
+    "bounds": {
+     "lo": [
+      -51.8,
+      -2.4,
+      -0.0
+     ],
+     "hi": [
+      51.8,
+      8.1,
+      159.7
+     ],
+     "size": [
+      103.6,
+      10.6,
+      159.7
+     ],
+     "centre": [
+      0.0,
+      2.8,
+      79.8
+     ]
+    },
+    "boxes": 0,
+    "shapes": 3
+   },
+   "ARGGidashlarentry": {
+    "sha": "953f4f4337ec1573d0d774eb611718a51a13ae01145555f9394e725949a05d62",
+    "bounds": {
+     "lo": [
+      -112.2,
+      -27.9,
+      -2.4
+     ],
+     "hi": [
+      112.2,
+      26.8,
+      238.2
+     ],
+     "size": [
+      224.4,
+      54.6,
+      240.6
+     ],
+     "centre": [
+      0.0,
+      -0.6,
+      117.9
+     ]
+    },
+    "boxes": 3,
+    "shapes": 6
+   },
+   "ARGGidSpar": {
+    "sha": "43b5f03b0211b1f79693027cdb2f055f956face33616507f0640f5943cd1b247",
+    "bounds": {
+     "lo": [
+      -80.0,
+      -8.9,
+      -8.2
+     ],
+     "hi": [
+      80.1,
+      8.8,
+      504.5
+     ],
+     "size": [
+      160.2,
+      17.7,
+      512.7
+     ],
+     "centre": [
+      0.1,
+      -0.1,
+      248.2
+     ]
+    },
+    "boxes": 2,
+    "shapes": 2
+   },
+   "ARGGidHatch": {
+    "sha": "ef9afc5b154b6cfc011e12caa16c2584a5987b9554338de5da0dec46d90b867d",
+    "bounds": {
+     "lo": [
+      -82.9,
+      -69.4,
+      -3.1
+     ],
+     "hi": [
+      89.2,
+      69.4,
+      20.4
+     ],
+     "size": [
+      172.1,
+      138.8,
+      23.5
+     ],
+     "centre": [
+      3.2,
+      -0.0,
+      8.7
+     ]
+    },
+    "boxes": 1,
+    "shapes": 5
+   },
+   "ARGGidMarkScales_lod_0": {
+    "sha": "72cf9dc930d268ddf14c01b81526263daf9eedd661dfc4a612f13467331b0ce2",
+    "bounds": {
+     "lo": [
+      -5.4,
+      -71.0,
+      -67.6
+     ],
+     "hi": [
+      5.3,
+      -26.0,
+      -25.6
+     ],
+     "size": [
+      10.6,
+      44.9,
+      42.0
+     ],
+     "centre": [
+      -0.0,
+      -48.5,
+      -46.6
+     ]
+    },
+    "boxes": 0,
+    "shapes": 1
+   },
+   "ARGGidOpenCloth_lod_0": {
+    "sha": "8a7371a1b608408ce336ff99a2850013b1afe2533749809068190cd12b236077",
+    "bounds": {
+     "lo": [
+      -78.9,
+      -11.4,
+      -458.2
+     ],
+     "hi": [
+      78.8,
+      34.3,
+      12.3
+     ],
+     "size": [
+      157.7,
+      45.7,
+      470.5
+     ],
+     "centre": [
+      -0.0,
+      11.5,
+      -222.9
+     ]
+    },
+    "boxes": 0,
+    "shapes": 3
+   },
+   "ARGGidLeaf": {
+    "sha": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "bounds": {
+     "lo": [
+      -51.9,
+      -10.7,
+      -0.0
+     ],
+     "hi": [
+      51.9,
+      6.2,
+      159.7
+     ],
+     "size": [
+      103.8,
+      16.9,
+      159.7
+     ],
+     "centre": [
+      -0.0,
+      -2.3,
+      79.8
+     ]
+    },
+    "boxes": 1,
+    "shapes": 4
+   },
+   "ARGGidReedSign": {
+    "sha": "89c742d01d2ca651b42937285ca9f6f5f2c85e8c66ca385cf8828ddd5b7c6cc4",
+    "bounds": {
+     "lo": [
+      -10.6,
+      -82.8,
+      -78.0
+     ],
+     "hi": [
+      10.5,
+      0.6,
+      3.9
+     ],
+     "size": [
+      21.1,
+      83.4,
+      81.9
+     ],
+     "centre": [
+      -0.0,
+      -41.1,
+      -37.1
+     ]
+    },
+    "boxes": 0,
+    "shapes": 4
+   }
+  },
+  "doors": [
+   {
+    "slot": "Dock/entry.1",
+    "id": "north/03feac034718173a",
+    "sig": "DOOR",
+    "base": "ARGGidLeaf",
+    "pos": [
+     -243269.8232,
+     -87.5782,
+     177.9
+    ],
+    "cell": [
+     -60,
+     -1
+    ],
+    "project_ref_id": null,
+    "space_id": null
+   },
+   {
+    "slot": "Dock/trap.1",
+    "id": "north/5286dabb24d05f5b",
+    "sig": "DOOR",
+    "base": "ARGGidHatch",
+    "pos": [
+     -243084.8471,
+     68.7345,
+     177.9
+    ],
+    "cell": [
+     -60,
+     0
+    ],
+    "project_ref_id": null,
+    "space_id": null
+   },
+   {
+    "slot": "Dock/gallery.1",
+    "id": "north/b8714e1e21da48f9",
+    "sig": "DOOR",
+    "base": "ARGGidCasement",
+    "pos": [
+     -243140.9317,
+     -94.7435,
+     415.9
+    ],
+    "cell": [
+     -60,
+     -1
+    ],
+    "project_ref_id": null,
+    "space_id": null
+   }
+  ],
+  "reserved": [
+   {
+    "slot": "Dock/seat.1",
+    "id": "north/1cc411d156eeb47c",
+    "section": "Dock",
+    "placement": 4,
+    "piece": "StoneSeat",
+    "role": "seat",
+    "sig": "FURN",
+    "proxy": true,
+    "position": [
+     -243033.865,
+     -188.3401,
+     177.9
+    ],
+    "yaw": -2.5656340004316642,
+    "actor": [
+     -242995.5971,
+     -129.4126,
+     177.9
+    ],
+    "actorYaw": 0.5759586531581291,
+    "objectBounds": [
+     [
+      -243112.4123,
+      -252.3731,
+      167.8975
+     ],
+     [
+      -242955.324,
+      -124.303,
+      218.0432
+     ]
+    ],
+    "actorBounds": [
+     [
+      -243039.863,
+      -173.6785,
+      177.9
+     ],
+     [
+      -242951.3312,
+      -85.1467,
+      305.9
+     ]
+    ],
+    "objectCorners": [
+     [
+      -242955.324,
+      -207.3148,
+      167.8975
+     ],
+     [
+      -242955.324,
+      -207.3148,
+      218.0432
+     ],
+     [
+      -242984.5853,
+      -252.3731,
+      167.8975
+     ],
+     [
+      -242984.5853,
+      -252.3731,
+      218.0432
+     ],
+     [
+      -243083.1511,
+      -124.303,
+      167.8975
+     ],
+     [
+      -243083.1511,
+      -124.303,
+      218.0432
+     ],
+     [
+      -243112.4123,
+      -169.3613,
+      167.8975
+     ],
+     [
+      -243112.4123,
+      -169.3613,
+      218.0432
+     ]
+    ],
+    "actorCorners": [
+     [
+      -242951.3312,
+      -120.0036,
+      177.9
+     ],
+     [
+      -242951.3312,
+      -120.0036,
+      305.9
+     ],
+     [
+      -242986.1881,
+      -173.6785,
+      177.9
+     ],
+     [
+      -242986.1881,
+      -173.6785,
+      305.9
+     ],
+     [
+      -243005.0061,
+      -85.1467,
+      177.9
+     ],
+     [
+      -243005.0061,
+      -85.1467,
+      305.9
+     ],
+     [
+      -243039.863,
+      -138.8216,
+      177.9
+     ],
+     [
+      -243039.863,
+      -138.8216,
+      305.9
+     ]
+    ],
+    "units": "game units",
+    "status": "reserved",
+    "base": null,
+    "project_ref_id": null,
+    "scope": "Planning envelope. Select a separate game object and verify fit, animation and access.",
+    "survey": {
+     "slot": "Dock/seat.1",
+     "id": "north/1cc411d156eeb47c",
+     "section": "Dock",
+     "placement": 4,
+     "piece": "StoneSeat",
+     "role": "seat",
+     "sig": "FURN",
+     "proxy": true,
+     "position": [
+      -7.573071842346537,
+      3.7469272888376937,
+      1.87
+     ],
+     "yaw": 2.5656340004316642,
+     "actor": [
+      -7.0263870119506695,
+      4.588748105413207,
+      1.87
+     ],
+     "actorYaw": -0.5759586531581291,
+     "objectBounds": [
+      [
+       -8.695175957492859,
+       2.8321695805222085,
+       1.727106700539589
+      ],
+      [
+       -6.451057806767853,
+       4.661743495508394,
+       2.44347446680069
+      ]
+     ],
+     "actorBounds": [
+      [
+       -7.658757116161162,
+       3.956378001202715,
+       1.87
+      ],
+      [
+       -6.394016907740178,
+       5.2211182096236985,
+       3.6985714285714284
+      ]
+     ],
+     "objectCorners": [
+      [
+       -6.451057806767853,
+       3.4758597094209094,
+       1.727106700539589
+      ],
+      [
+       -6.451057806767853,
+       3.4758597094209094,
+       2.44347446680069
+      ],
+      [
+       -6.869075064140954,
+       2.8321695805222085,
+       1.727106700539589
+      ],
+      [
+       -6.869075064140954,
+       2.8321695805222085,
+       2.44347446680069
+      ],
+      [
+       -8.277158700119758,
+       4.661743495508394,
+       1.727106700539589
+      ],
+      [
+       -8.277158700119758,
+       4.661743495508394,
+       2.44347446680069
+      ],
+      [
+       -8.695175957492859,
+       4.018053366609693,
+       1.727106700539589
+      ],
+      [
+       -8.695175957492859,
+       4.018053366609693,
+       2.44347446680069
+      ]
+     ],
+     "actorCorners": [
+      [
+       -6.394016907740178,
+       4.723162520467103,
+       1.87
+      ],
+      [
+       -6.394016907740178,
+       4.723162520467103,
+       3.6985714285714284
+      ],
+      [
+       -6.891972596896774,
+       3.956378001202715,
+       1.87
+      ],
+      [
+       -6.891972596896774,
+       3.956378001202715,
+       3.6985714285714284
+      ],
+      [
+       -7.160801427004565,
+       5.2211182096236985,
+       1.87
+      ],
+      [
+       -7.160801427004565,
+       5.2211182096236985,
+       3.6985714285714284
+      ],
+      [
+       -7.658757116161162,
+       4.454333690359311,
+       1.87
+      ],
+      [
+       -7.658757116161162,
+       4.454333690359311,
+       3.6985714285714284
+      ]
+     ],
+     "units": "metres",
+     "status": "reserved",
+     "base": null,
+     "project_ref_id": null,
+     "scope": "Planning envelope. Select a separate game object and verify fit, animation and access."
+    },
+    "cell": [
+     -60,
+     -1
+    ],
+    "actorCell": [
+     -60,
+     -1
+    ]
+   },
+   {
+    "slot": "Dock/strongbox.1",
+    "id": "north/59c7c6aff490e8cf",
+    "section": "Dock",
+    "placement": 5,
+    "piece": "Strongbox",
+    "role": "strongbox",
+    "sig": "CONT",
+    "proxy": true,
+    "position": [
+     -243525.6862,
+     80.0836,
+     177.9
+    ],
+    "yaw": 2.1467549799530254,
+    "actor": [
+     -243598.6003,
+     127.4345,
+     140.52
+    ],
+    "actorYaw": -0.9948376736367677,
+    "objectBounds": [
+     [
+      -243562.2955,
+      46.3604,
+      177.6553
+     ],
+     [
+      -243495.9081,
+      118.2692,
+      225.2143
+     ]
+    ],
+    "actorBounds": [
+     [
+      -243642.8662,
+      83.1686,
+      140.52
+     ],
+     [
+      -243554.3343,
+      171.7004,
+      268.52
+     ]
+    ],
+    "objectCorners": [
+     [
+      -243529.9566,
+      118.2692,
+      177.6553
+     ],
+     [
+      -243529.9566,
+      118.2692,
+      225.2143
+     ],
+     [
+      -243495.9081,
+      96.1579,
+      177.6553
+     ],
+     [
+      -243495.9081,
+      96.1579,
+      225.2143
+     ],
+     [
+      -243562.2955,
+      68.4718,
+      177.6553
+     ],
+     [
+      -243562.2955,
+      68.4718,
+      225.2143
+     ],
+     [
+      -243528.2469,
+      46.3604,
+      177.6553
+     ],
+     [
+      -243528.2469,
+      46.3604,
+      225.2143
+     ]
+    ],
+    "actorCorners": [
+     [
+      -243608.0093,
+      171.7004,
+      140.52
+     ],
+     [
+      -243608.0093,
+      171.7004,
+      268.52
+     ],
+     [
+      -243554.3343,
+      136.8435,
+      140.52
+     ],
+     [
+      -243554.3343,
+      136.8435,
+      268.52
+     ],
+     [
+      -243642.8662,
+      118.0255,
+      140.52
+     ],
+     [
+      -243642.8662,
+      118.0255,
+      268.52
+     ],
+     [
+      -243589.1912,
+      83.1686,
+      140.52
+     ],
+     [
+      -243589.1912,
+      83.1686,
+      268.52
+     ]
+    ],
+    "units": "game units",
+    "status": "reserved",
+    "base": null,
+    "project_ref_id": null,
+    "scope": "Planning envelope. Select a separate game object and verify fit, animation and access.",
+    "survey": {
+     "slot": "Dock/strongbox.1",
+     "id": "north/59c7c6aff490e8cf",
+     "section": "Dock",
+     "placement": 5,
+     "piece": "Strongbox",
+     "role": "strongbox",
+     "sig": "CONT",
+     "proxy": true,
+     "position": [
+      -14.599089058684685,
+      7.581551721737064,
+      1.87
+     ],
+     "yaw": -2.1467549799530254,
+     "actor": [
+      -15.6407179040729,
+      8.257993403225727,
+      1.336
+     ],
+     "actorYaw": 0.9948376736367677,
+     "objectBounds": [
+      [
+       -15.122078002294632,
+       7.0997914458157005,
+       1.8665037556830795
+      ],
+      [
+       -14.17368721335096,
+       8.127060199094338,
+       2.5459181022644044
+      ]
+     ],
+     "actorBounds": [
+      [
+       -16.273088008283395,
+       7.625623299015236,
+       1.336
+      ],
+      [
+       -15.00834779986241,
+       8.89036350743622,
+       3.1645714285714286
+      ]
+     ],
+     "objectCorners": [
+      [
+       -14.66009454615797,
+       8.127060199094338,
+       1.8665037556830795
+      ],
+      [
+       -14.66009454615797,
+       8.127060199094338,
+       2.5459181022644044
+      ],
+      [
+       -14.17368721335096,
+       7.811183583782517,
+       1.8665037556830795
+      ],
+      [
+       -14.17368721335096,
+       7.811183583782517,
+       2.5459181022644044
+      ],
+      [
+       -15.122078002294632,
+       7.415668061127521,
+       1.8665037556830795
+      ],
+      [
+       -15.122078002294632,
+       7.415668061127521,
+       2.5459181022644044
+      ],
+      [
+       -14.63567066948762,
+       7.0997914458157005,
+       1.8665037556830795
+      ],
+      [
+       -14.63567066948762,
+       7.0997914458157005,
+       2.5459181022644044
+      ]
+     ],
+     "actorCorners": [
+      [
+       -15.775132319126797,
+       8.89036350743622,
+       1.336
+      ],
+      [
+       -15.775132319126797,
+       8.89036350743622,
+       3.1645714285714286
+      ],
+      [
+       -15.00834779986241,
+       8.392407818279624,
+       1.336
+      ],
+      [
+       -15.00834779986241,
+       8.392407818279624,
+       3.1645714285714286
+      ],
+      [
+       -16.273088008283395,
+       8.123578988171833,
+       1.336
+      ],
+      [
+       -16.273088008283395,
+       8.123578988171833,
+       3.1645714285714286
+      ],
+      [
+       -15.506303489019006,
+       7.625623299015236,
+       1.336
+      ],
+      [
+       -15.506303489019006,
+       7.625623299015236,
+       3.1645714285714286
+      ]
+     ],
+     "units": "metres",
+     "status": "reserved",
+     "base": null,
+     "project_ref_id": null,
+     "scope": "Planning envelope. Select a separate game object and verify fit, animation and access."
+    },
+    "cell": [
+     -60,
+     0
+    ],
+    "actorCell": [
+     -60,
+     0
+    ]
+   }
+  ],
+  "records": {
+   "-1": [
+    {
+     "id": "north/6293a1967f288dcd",
+     "base": "ArgoniaOwn.esp:ARGGidashlarentry",
+     "model": "Argonia\\Gideon\\ARGGidashlarentry.nif",
+     "cell": [
+      -60,
+      -1
+     ],
+     "x": -243273.75,
+     "y": -93.625,
+     "z": 177.9,
+     "pos": [
+      -243273.75,
+      -93.625,
+      177.9
+     ],
+     "rx": 0,
+     "ry": 0,
+     "rz": 0.5759586531581288,
+     "rot": [
+      0,
+      0,
+      0.5759586531581288
+     ],
+     "scale": 1,
+     "section": "Dock"
+    },
+    {
+     "id": "north/03feac034718173a",
+     "base": "ArgoniaOwn.esp:ARGGidLeaf",
+     "model": "Argonia\\Gideon\\ARGGidLeaf.nif",
+     "cell": [
+      -60,
+      -1
+     ],
+     "x": -243269.8232,
+     "y": -87.5782,
+     "z": 177.9,
+     "pos": [
+      -243269.8232,
+      -87.5782,
+      177.9
+     ],
+     "rx": 0,
+     "ry": 0,
+     "rz": 0.5759586531581288,
+     "rot": [
+      0,
+      0,
+      0.5759586531581288
+     ],
+     "scale": 1,
+     "section": "Dock"
+    },
+    {
+     "id": "north/921a72ce03829124",
+     "base": "ArgoniaOwn.esp:ARGGidReedSign",
+     "model": "Argonia\\Gideon\\ARGGidReedSign.nif",
+     "cell": [
+      -60,
+      -1
+     ],
+     "x": -243212.1282,
+     "y": -151.2956,
+     "z": 410.79,
+     "pos": [
+      -243212.1282,
+      -151.2956,
+      410.79
+     ],
+     "rx": 0,
+     "ry": 0,
+     "rz": 0.5759586531581288,
+     "rot": [
+      0,
+      0,
+      0.5759586531581288
+     ],
+     "scale": 1,
+     "section": "Dock"
+    },
+    {
+     "id": "north/6a0409665498cf54",
+     "base": "ArgoniaOwn.esp:ARGGidMarkScales",
+     "model": "Argonia\\Gideon\\ARGGidMarkScales.nif",
+     "cell": [
+      -60,
+      -1
+     ],
+     "x": -243212.1282,
+     "y": -151.2956,
+     "z": 410.79,
+     "pos": [
+      -243212.1282,
+      -151.2956,
+      410.79
+     ],
+     "rx": 0,
+     "ry": 0,
+     "rz": 0.5759586531581288,
+     "rot": [
+      0,
+      0,
+      0.5759586531581288
+     ],
+     "scale": 1,
+     "section": "Dock"
+    },
+    {
+     "id": "north/b8714e1e21da48f9",
+     "base": "ArgoniaOwn.esp:ARGGidCasement",
+     "model": "Argonia\\Gideon\\ARGGidCasement.nif",
+     "cell": [
+      -60,
+      -1
+     ],
+     "x": -243140.9317,
+     "y": -94.7435,
+     "z": 415.9,
+     "pos": [
+      -243140.9317,
+      -94.7435,
+      415.9
+     ],
+     "rx": 0,
+     "ry": 0,
+     "rz": 0.5759586531581288,
+     "rot": [
+      0,
+      0,
+      0.5759586531581288
+     ],
+     "scale": 1,
+     "section": "Dock"
+    }
+   ],
+   "0": [
+    {
+     "id": "north/5286dabb24d05f5b",
+     "base": "ArgoniaOwn.esp:ARGGidHatch",
+     "model": "Argonia\\Gideon\\ARGGidHatch.nif",
+     "cell": [
+      -60,
+      0
+     ],
+     "x": -243084.8471,
+     "y": 68.7345,
+     "z": 177.9,
+     "pos": [
+      -243084.8471,
+      68.7345,
+      177.9
+     ],
+     "rx": 0,
+     "ry": 0,
+     "rz": 0.5759586531581288,
+     "rot": [
+      0,
+      0,
+      0.5759586531581288
+     ],
+     "scale": 1,
+     "section": "Dock"
+    },
+    {
+     "id": "north/f522d49f68081b5c",
+     "base": "ArgoniaOwn.esp:ARGGidDucalPlain",
+     "model": "Argonia\\Gideon\\ARGGidDucalPlain.nif",
+     "cell": [
+      -60,
+      0
+     ],
+     "x": -241985.75,
+     "y": 459.375,
+     "z": 177.9,
+     "pos": [
+      -241985.75,
+      459.375,
+      177.9
+     ],
+     "rx": 0,
+     "ry": 0,
+     "rz": -1.0821041362364843,
+     "rot": [
+      0,
+      0,
+      -1.0821041362364843
+     ],
+     "scale": 1,
+     "section": "Pass"
+    },
+    {
+     "id": "north/ef1adff61a169ed6",
+     "base": "ArgoniaOwn.esp:ARGGidSpar",
+     "model": "Argonia\\Gideon\\ARGGidSpar.nif",
+     "cell": [
+      -60,
+      0
+     ],
+     "x": -241791.8582,
+     "y": 824.0324,
+     "z": 177.9,
+     "pos": [
+      -241791.8582,
+      824.0324,
+      177.9
+     ],
+     "rx": 0,
+     "ry": 0,
+     "rz": -1.0821041362364843,
+     "rot": [
+      0,
+      0,
+      -1.0821041362364843
+     ],
+     "scale": 1,
+     "section": "Pass"
+    },
+    {
+     "id": "north/6f6e72159ced85e7",
+     "base": "ArgoniaOwn.esp:ARGGidOpenCloth",
+     "model": "Argonia\\Gideon\\ARGGidOpenCloth.nif",
+     "cell": [
+      -60,
+      0
+     ],
+     "x": -241760.2752,
+     "y": 807.2394,
+     "z": 669.3,
+     "pos": [
+      -241760.2752,
+      807.2394,
+      669.3
+     ],
+     "rx": 0,
+     "ry": 0,
+     "rz": -1.0821041362364843,
+     "rot": [
+      0,
+      0,
+      -1.0821041362364843
+     ],
+     "scale": 1,
+     "section": "Pass"
+    }
+   ]
+  },
+  "physical": [
+   {
+    "mesh": "ARGGidashlarentry",
+    "type": "STAT",
+    "slot": null,
+    "position": [
+     -770.0,
+     357.0,
+     130.9
+    ],
+    "yaw": 0.5759586531581288,
+    "scale": 1,
+    "section": "Dock"
+   },
+   {
+    "mesh": "ARGGidLeaf",
+    "type": "DOOR",
+    "slot": "entry",
+    "position": [
+     -766.0731525575417,
+     363.04681479488653,
+     130.9
+    ],
+    "yaw": 0.5759586531581288,
+    "scale": 1,
+    "section": "Dock"
+   },
+   {
+    "mesh": "ARGGidReedSign",
+    "type": "STAT",
+    "slot": null,
+    "position": [
+     -708.3782434228123,
+     299.32942482216936,
+     363.79
+    ],
+    "yaw": 0.5759586531581288,
+    "scale": 1,
+    "section": "Dock"
+   },
+   {
+    "mesh": "ARGGidMarkScales",
+    "type": "STAT",
+    "slot": null,
+    "position": [
+     -708.3782434228123,
+     299.32942482216936,
+     363.79
+    ],
+    "yaw": 0.5759586531581288,
+    "scale": 1,
+    "section": "Dock"
+   },
+   {
+    "mesh": "ARGGidHatch",
+    "type": "DOOR",
+    "slot": "trap",
+    "position": [
+     -581.097098923478,
+     519.3594668163017,
+     130.9
+    ],
+    "yaw": 0.5759586531581288,
+    "scale": 1,
+    "section": "Dock"
+   },
+   {
+    "mesh": "ARGGidCasement",
+    "type": "DOOR",
+    "slot": "gallery",
+    "position": [
+     -637.1816692900396,
+     355.8815066296202,
+     368.9
+    ],
+    "yaw": 0.5759586531581288,
+    "scale": 1,
+    "section": "Dock"
+   },
+   {
+    "mesh": "ARGGidDucalPlain",
+    "type": "STAT",
+    "slot": null,
+    "position": [
+     518.0,
+     910.0,
+     130.9
+    ],
+    "yaw": -1.0821041362364843,
+    "scale": 1,
+    "section": "Pass"
+   },
+   {
+    "mesh": "ARGGidSpar",
+    "type": "STAT",
+    "slot": null,
+    "position": [
+     711.891755430573,
+     1274.6573558507368,
+     130.9
+    ],
+    "yaw": -1.0821041362364843,
+    "scale": 1,
+    "section": "Pass"
+   },
+   {
+    "mesh": "ARGGidOpenCloth",
+    "type": "STAT",
+    "slot": null,
+    "position": [
+     743.4747908271368,
+     1257.8643580498854,
+     622.3000000000001
+    ],
+    "yaw": -1.0821041362364843,
+    "scale": 1,
+    "section": "Pass"
+   }
+  ]
+ },
+ {
+  "name": "north",
+  "art": 1,
+  "triangles": [
+   38583,
+   5865
+  ],
+  "marks": {
+   "salt": "MarkDrop",
+   "passage": null
+  },
+  "signs": [
+   {
+    "host": "Dock",
+    "board": "ReedSign",
+    "emblem": "MarkDrop",
+    "pose": [
+     -10.11968919175446,
+     4.276134640316705,
+     5.197,
+     -0.5759586531581288,
+     "Dock",
+     1,
+     1,
+     1
+    ]
+   }
+  ],
+  "offers": [
+   {
+    "seq": 0,
+    "service": "salt",
+    "option": "MarkDrop",
+    "publicHost": "Dock",
+    "policy": "placed"
+   },
+   {
+    "seq": 1,
+    "service": "salt",
+    "option": "MarkDrop",
+    "publicHost": null,
+    "policy": "no separate advertisement"
+   },
+   {
+    "seq": 2,
+    "service": "passage",
+    "option": null,
+    "publicHost": null,
+    "policy": "hidden"
+   },
+   {
+    "seq": 3,
+    "service": "fence",
+    "option": null,
+    "publicHost": null,
+    "policy": "hidden"
+   }
+  ],
+  "motifs": {
+   "schema": 1,
+   "repository": "synthetic",
+   "revision": "b77c399e8df3620062163832232559b2216f653b",
+   "records": [
+    {
+     "id": "salt",
+     "patron": "north",
+     "period": "test",
+     "record": "fixture",
+     "interpretation": "test only",
+     "condition": "trial stock",
+     "sources": [
+      {
+       "path": "history.txt",
+       "lines": [
+        1,
+        1
+       ],
+       "anchor": "north"
+      }
+     ],
+     "exterior": {
+      "MarkDrop": {
+       "Dock": 1
+      }
+     },
+     "interiors": []
+    },
+    {
+     "id": "pass",
+     "patron": "north",
+     "period": "test",
+     "record": "fixture",
+     "interpretation": "test only",
+     "condition": "trial stock",
+     "sources": [
+      {
+       "path": "history.txt",
+       "lines": [
+        1,
+        1
+       ],
+       "anchor": "north"
+      }
+     ],
+     "exterior": {
+      "PilgrimCloth": {
+       "Pass": 1
+      }
+     },
+     "interiors": []
+    },
+    {
+     "id": "wall",
+     "patron": "north",
+     "period": "test",
+     "record": "fixture",
+     "interpretation": "test only",
+     "condition": "trial stock",
+     "sources": [
+      {
+       "path": "history.txt",
+       "lines": [
+        1,
+        1
+       ],
+       "anchor": "north"
+      }
+     ],
+     "exterior": {
+      "DucalGate": {
+       "Pass": 1
+      }
+     },
+     "interiors": []
+    }
+   ]
+  },
+  "checks": [
+   [
+    {
+     "host": "Dock",
+     "ordinal": 2,
+     "emblemOrdinal": 3,
+     "piece": "ReedSign",
+     "bolts": 4,
+     "supports": [
+      {
+       "ordinal": 0,
+       "piece": "ashlarentry",
+       "host": "Dock"
+      }
+     ],
+     "faceOffsetsMM": [
+      0.254,
+      0.09,
+      -0.501,
+      -0.558,
+      0.47,
+      -0.039,
+      -0.507,
+      -0.671,
+      -0.298,
+      0.355,
+      -0.139,
+      -0.594,
+      -0.762,
+      -0.39,
+      0.268,
+      -0.226,
+      -0.68,
+      -0.853,
+      -0.489
+     ],
+     "possibleObstructions": [],
+     "ok": true
+    }
+   ],
+   [
+    {
+     "host": "Dock",
+     "ordinal": 2,
+     "emblemOrdinal": 3,
+     "piece": "ReedSign",
+     "bolts": 4,
+     "supports": [
+      {
+       "ordinal": 0,
+       "piece": "ashlarentry",
+       "host": "Dock"
+      }
+     ],
+     "faceOffsetsMM": [
+      0.748,
+      0.889,
+      0.96,
+      1.1,
+      0.677,
+      0.745,
+      0.808,
+      0.871,
+      0.94,
+      0.793,
+      0.861,
+      0.924,
+      0.987,
+      1.056,
+      0.909,
+      0.977,
+      1.04,
+      1.103,
+      1.172
+     ],
+     "possibleObstructions": [],
+     "ok": true
+    }
+   ]
+  ],
+  "models": {
+   "ARGGidDucalGate": {
+    "sha": "46f9f12c9a58b33feeb637a7533edc0db9a1222c6f92b8cd00391a6145697a9f",
+    "bounds": {
+     "lo": [
+      -262.9,
+      -69.8,
+      -58.8
+     ],
+     "hi": [
+      262.8,
+      69.8,
+      704.9
+     ],
+     "size": [
+      525.7,
+      139.6,
+      763.6
+     ],
+     "centre": [
+      -0.1,
+      0.0,
+      323.0
+     ]
+    },
+    "boxes": 13,
+    "shapes": 4
+   },
+   "ARGGidLeaf_lod_0": {
+    "sha": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "bounds": {
+     "lo": [
+      -51.9,
+      -5.0,
+      -0.0
+     ],
+     "hi": [
+      51.9,
+      6.2,
+      159.7
+     ],
+     "size": [
+      103.9,
+      11.2,
+      159.8
+     ],
+     "centre": [
+      -0.0,
+      0.6,
+      79.8
+     ]
+    },
+    "boxes": 0,
+    "shapes": 2
+   },
+   "ARGGidHatch_lod_0": {
+    "sha": "e358e5eb6c90dbcbe60d702ac43097417c8781d14c536f7b7e1593314cec2576",
+    "bounds": {
+     "lo": [
+      -82.9,
+      -69.4,
+      -3.1
+     ],
+     "hi": [
+      89.2,
+      69.4,
+      20.1
+     ],
+     "size": [
+      172.1,
+      138.8,
+      23.3
+     ],
+     "centre": [
+      3.2,
+      -0.0,
+      8.5
+     ]
+    },
+    "boxes": 0,
+    "shapes": 5
+   },
+   "ARGGidSpar_lod_0": {
+    "sha": "2879c3ea157b917f98f34310926ae325b47fb7fbea1fc87f7cfd0472ad014841",
+    "bounds": {
+     "lo": [
+      -80.1,
+      -9.0,
+      -8.3
+     ],
+     "hi": [
+      80.2,
+      8.7,
+      504.6
+     ],
+     "size": [
+      160.3,
+      17.7,
+      512.8
+     ],
+     "centre": [
+      0.0,
+      -0.1,
+      248.1
+     ]
+    },
+    "boxes": 0,
+    "shapes": 2
+   },
+   "ARGGidashlarentry_lod_0": {
+    "sha": "477a43ea3a0db3d7f0645732317f72513c4096604839265f2d4e576e4762cea6",
+    "bounds": {
+     "lo": [
+      -112.2,
+      -27.9,
+      -2.4
+     ],
+     "hi": [
+      112.2,
+      26.8,
+      238.2
+     ],
+     "size": [
+      224.4,
+      54.6,
+      240.6
+     ],
+     "centre": [
+      -0.0,
+      -0.6,
+      117.9
+     ]
+    },
+    "boxes": 0,
+    "shapes": 5
+   },
+   "ARGGidPilgrimCloth_lod_0": {
+    "sha": "5a1f9968fd932abb62eb29360bc7531ab32b65e0efa3d032a4f086b6ec935d4b",
+    "bounds": {
+     "lo": [
+      -78.8,
+      -11.3,
+      -463.8
+     ],
+     "hi": [
+      78.9,
+      34.4,
+      12.4
+     ],
+     "size": [
+      157.7,
+      45.7,
+      476.2
+     ],
+     "centre": [
+      0.0,
+      11.5,
+      -225.7
+     ]
+    },
+    "boxes": 0,
+    "shapes": 3
+   },
+   "ARGGidCasement": {
+    "sha": "a591d159ce599eb9bfcbf43cc78563c1f2dccca0cd6b12e6f75ac6c1ed994af2",
+    "bounds": {
+     "lo": [
+      -51.8,
+      -11.0,
+      -0.0
+     ],
+     "hi": [
+      51.8,
+      8.1,
+      159.7
+     ],
+     "size": [
+      103.6,
+      19.0,
+      159.7
+     ],
+     "centre": [
+      0.0,
+      -1.4,
+      79.8
+     ]
+    },
+    "boxes": 1,
+    "shapes": 6
+   },
+   "ARGGidReedSign_lod_0": {
+    "sha": "3b37a6f5954512864c1e66bb5e383992799f1328e1aadb1a145bbd98359a05eb",
+    "bounds": {
+     "lo": [
+      -10.6,
+      -82.8,
+      -77.5
+     ],
+     "hi": [
+      10.5,
+      0.6,
+      3.8
+     ],
+     "size": [
+      21.1,
+      83.4,
+      81.3
+     ],
+     "centre": [
+      -0.0,
+      -41.1,
+      -36.9
+     ]
+    },
+    "boxes": 0,
+    "shapes": 4
+   },
+   "ARGGidMarkDrop_lod_0": {
+    "sha": "34bd3f30dcd03a70171a92bd80c098ea237c95323e6ff71051fa3325c7f6f7b5",
+    "bounds": {
+     "lo": [
+      -5.3,
+      -70.9,
+      -67.6
+     ],
+     "hi": [
+      5.4,
+      -25.9,
+      -24.7
+     ],
+     "size": [
+      10.8,
+      45.0,
+      42.9
+     ],
+     "centre": [
+      0.1,
+      -48.4,
+      -46.1
+     ]
+    },
+    "boxes": 0,
+    "shapes": 1
+   },
+   "ARGGidCasement_lod_0": {
+    "sha": "8d84b4e7e5ec0241d211b732b142bb5c2bf62e332576668abb31b5884d3d948d",
+    "bounds": {
+     "lo": [
+      -51.8,
+      -2.4,
+      -0.0
+     ],
+     "hi": [
+      51.8,
+      8.1,
+      159.7
+     ],
+     "size": [
+      103.6,
+      10.6,
+      159.7
+     ],
+     "centre": [
+      0.0,
+      2.8,
+      79.8
+     ]
+    },
+    "boxes": 0,
+    "shapes": 3
+   },
+   "ARGGidDucalGate_lod_0": {
+    "sha": "46af1e57b049f4d7c3d1e7d1cfbc4385e97613f8f305bde2f07c3f2d232d71bb",
+    "bounds": {
+     "lo": [
+      -262.9,
+      -69.8,
+      -58.8
+     ],
+     "hi": [
+      262.8,
+      69.8,
+      700.3
+     ],
+     "size": [
+      525.7,
+      139.6,
+      759.1
+     ],
+     "centre": [
+      -0.1,
+      0.0,
+      320.7
+     ]
+    },
+    "boxes": 0,
+    "shapes": 3
+   },
+   "ARGGidashlarentry": {
+    "sha": "953f4f4337ec1573d0d774eb611718a51a13ae01145555f9394e725949a05d62",
+    "bounds": {
+     "lo": [
+      -112.2,
+      -27.9,
+      -2.4
+     ],
+     "hi": [
+      112.2,
+      26.8,
+      238.2
+     ],
+     "size": [
+      224.4,
+      54.6,
+      240.6
+     ],
+     "centre": [
+      0.0,
+      -0.6,
+      117.9
+     ]
+    },
+    "boxes": 3,
+    "shapes": 6
+   },
+   "ARGGidSpar": {
+    "sha": "43b5f03b0211b1f79693027cdb2f055f956face33616507f0640f5943cd1b247",
+    "bounds": {
+     "lo": [
+      -80.0,
+      -8.9,
+      -8.2
+     ],
+     "hi": [
+      80.1,
+      8.8,
+      504.5
+     ],
+     "size": [
+      160.2,
+      17.7,
+      512.7
+     ],
+     "centre": [
+      0.1,
+      -0.1,
+      248.2
+     ]
+    },
+    "boxes": 2,
+    "shapes": 2
+   },
+   "ARGGidMarkDrop": {
+    "sha": "eb85f7e8162061bd560073b6c168428b17bad24610cac293b200aa519fc6cc0c",
+    "bounds": {
+     "lo": [
+      -5.8,
+      -71.0,
+      -67.6
+     ],
+     "hi": [
+      5.9,
+      -25.8,
+      -25.6
+     ],
+     "size": [
+      11.7,
+      45.2,
+      42.1
+     ],
+     "centre": [
+      0.1,
+      -48.4,
+      -46.6
+     ]
+    },
+    "boxes": 0,
+    "shapes": 1
+   },
+   "ARGGidHatch": {
+    "sha": "ef9afc5b154b6cfc011e12caa16c2584a5987b9554338de5da0dec46d90b867d",
+    "bounds": {
+     "lo": [
+      -82.9,
+      -69.4,
+      -3.1
+     ],
+     "hi": [
+      89.2,
+      69.4,
+      20.4
+     ],
+     "size": [
+      172.1,
+      138.8,
+      23.5
+     ],
+     "centre": [
+      3.2,
+      -0.0,
+      8.7
+     ]
+    },
+    "boxes": 1,
+    "shapes": 5
+   },
+   "ARGGidPilgrimCloth": {
+    "sha": "9a4a65762673cbf8e1ba9fb5905b43cb57be89971f8ff20e797bfb47443dbf76",
+    "bounds": {
+     "lo": [
+      -78.8,
+      -12.8,
+      -456.6
+     ],
+     "hi": [
+      78.9,
+      34.4,
+      12.4
+     ],
+     "size": [
+      157.7,
+      47.2,
+      468.9
+     ],
+     "centre": [
+      0.0,
+      10.8,
+      -222.1
+     ]
+    },
+    "boxes": 0,
+    "shapes": 3
+   },
+   "ARGGidLeaf": {
+    "sha": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "bounds": {
+     "lo": [
+      -51.9,
+      -10.7,
+      -0.0
+     ],
+     "hi": [
+      51.9,
+      6.2,
+      159.7
+     ],
+     "size": [
+      103.8,
+      16.9,
+      159.7
+     ],
+     "centre": [
+      -0.0,
+      -2.3,
+      79.8
+     ]
+    },
+    "boxes": 1,
+    "shapes": 4
+   },
+   "ARGGidReedSign": {
+    "sha": "89c742d01d2ca651b42937285ca9f6f5f2c85e8c66ca385cf8828ddd5b7c6cc4",
+    "bounds": {
+     "lo": [
+      -10.6,
+      -82.8,
+      -78.0
+     ],
+     "hi": [
+      10.5,
+      0.6,
+      3.9
+     ],
+     "size": [
+      21.1,
+      83.4,
+      81.9
+     ],
+     "centre": [
+      -0.0,
+      -41.1,
+      -37.1
+     ]
+    },
+    "boxes": 0,
+    "shapes": 4
+   }
+  },
+  "doors": [
+   {
+    "slot": "Dock/entry.1",
+    "id": "north/03feac034718173a",
+    "sig": "DOOR",
+    "base": "ARGGidLeaf",
+    "pos": [
+     -243269.8232,
+     -87.5782,
+     177.9
+    ],
+    "cell": [
+     -60,
+     -1
+    ],
+    "project_ref_id": null,
+    "space_id": null
+   },
+   {
+    "slot": "Dock/trap.1",
+    "id": "north/5286dabb24d05f5b",
+    "sig": "DOOR",
+    "base": "ARGGidHatch",
+    "pos": [
+     -243084.8471,
+     68.7345,
+     177.9
+    ],
+    "cell": [
+     -60,
+     0
+    ],
+    "project_ref_id": null,
+    "space_id": null
+   },
+   {
+    "slot": "Dock/gallery.1",
+    "id": "north/b8714e1e21da48f9",
+    "sig": "DOOR",
+    "base": "ARGGidCasement",
+    "pos": [
+     -243140.9317,
+     -94.7435,
+     415.9
+    ],
+    "cell": [
+     -60,
+     -1
+    ],
+    "project_ref_id": null,
+    "space_id": null
+   }
+  ],
+  "reserved": [
+   {
+    "slot": "Dock/seat.1",
+    "id": "north/1cc411d156eeb47c",
+    "section": "Dock",
+    "placement": 4,
+    "piece": "StoneSeat",
+    "role": "seat",
+    "sig": "FURN",
+    "proxy": true,
+    "position": [
+     -243033.865,
+     -188.3401,
+     177.9
+    ],
+    "yaw": -2.5656340004316642,
+    "actor": [
+     -242995.5971,
+     -129.4126,
+     177.9
+    ],
+    "actorYaw": 0.5759586531581291,
+    "objectBounds": [
+     [
+      -243112.4123,
+      -252.3731,
+      167.8975
+     ],
+     [
+      -242955.324,
+      -124.303,
+      218.0432
+     ]
+    ],
+    "actorBounds": [
+     [
+      -243039.863,
+      -173.6785,
+      177.9
+     ],
+     [
+      -242951.3312,
+      -85.1467,
+      305.9
+     ]
+    ],
+    "objectCorners": [
+     [
+      -242955.324,
+      -207.3148,
+      167.8975
+     ],
+     [
+      -242955.324,
+      -207.3148,
+      218.0432
+     ],
+     [
+      -242984.5853,
+      -252.3731,
+      167.8975
+     ],
+     [
+      -242984.5853,
+      -252.3731,
+      218.0432
+     ],
+     [
+      -243083.1511,
+      -124.303,
+      167.8975
+     ],
+     [
+      -243083.1511,
+      -124.303,
+      218.0432
+     ],
+     [
+      -243112.4123,
+      -169.3613,
+      167.8975
+     ],
+     [
+      -243112.4123,
+      -169.3613,
+      218.0432
+     ]
+    ],
+    "actorCorners": [
+     [
+      -242951.3312,
+      -120.0036,
+      177.9
+     ],
+     [
+      -242951.3312,
+      -120.0036,
+      305.9
+     ],
+     [
+      -242986.1881,
+      -173.6785,
+      177.9
+     ],
+     [
+      -242986.1881,
+      -173.6785,
+      305.9
+     ],
+     [
+      -243005.0061,
+      -85.1467,
+      177.9
+     ],
+     [
+      -243005.0061,
+      -85.1467,
+      305.9
+     ],
+     [
+      -243039.863,
+      -138.8216,
+      177.9
+     ],
+     [
+      -243039.863,
+      -138.8216,
+      305.9
+     ]
+    ],
+    "units": "game units",
+    "status": "reserved",
+    "base": null,
+    "project_ref_id": null,
+    "scope": "Planning envelope. Select a separate game object and verify fit, animation and access.",
+    "survey": {
+     "slot": "Dock/seat.1",
+     "id": "north/1cc411d156eeb47c",
+     "section": "Dock",
+     "placement": 4,
+     "piece": "StoneSeat",
+     "role": "seat",
+     "sig": "FURN",
+     "proxy": true,
+     "position": [
+      -7.573071842346537,
+      3.7469272888376937,
+      1.87
+     ],
+     "yaw": 2.5656340004316642,
+     "actor": [
+      -7.0263870119506695,
+      4.588748105413207,
+      1.87
+     ],
+     "actorYaw": -0.5759586531581291,
+     "objectBounds": [
+      [
+       -8.695175957492859,
+       2.8321695805222085,
+       1.727106700539589
+      ],
+      [
+       -6.451057806767853,
+       4.661743495508394,
+       2.44347446680069
+      ]
+     ],
+     "actorBounds": [
+      [
+       -7.658757116161162,
+       3.956378001202715,
+       1.87
+      ],
+      [
+       -6.394016907740178,
+       5.2211182096236985,
+       3.6985714285714284
+      ]
+     ],
+     "objectCorners": [
+      [
+       -6.451057806767853,
+       3.4758597094209094,
+       1.727106700539589
+      ],
+      [
+       -6.451057806767853,
+       3.4758597094209094,
+       2.44347446680069
+      ],
+      [
+       -6.869075064140954,
+       2.8321695805222085,
+       1.727106700539589
+      ],
+      [
+       -6.869075064140954,
+       2.8321695805222085,
+       2.44347446680069
+      ],
+      [
+       -8.277158700119758,
+       4.661743495508394,
+       1.727106700539589
+      ],
+      [
+       -8.277158700119758,
+       4.661743495508394,
+       2.44347446680069
+      ],
+      [
+       -8.695175957492859,
+       4.018053366609693,
+       1.727106700539589
+      ],
+      [
+       -8.695175957492859,
+       4.018053366609693,
+       2.44347446680069
+      ]
+     ],
+     "actorCorners": [
+      [
+       -6.394016907740178,
+       4.723162520467103,
+       1.87
+      ],
+      [
+       -6.394016907740178,
+       4.723162520467103,
+       3.6985714285714284
+      ],
+      [
+       -6.891972596896774,
+       3.956378001202715,
+       1.87
+      ],
+      [
+       -6.891972596896774,
+       3.956378001202715,
+       3.6985714285714284
+      ],
+      [
+       -7.160801427004565,
+       5.2211182096236985,
+       1.87
+      ],
+      [
+       -7.160801427004565,
+       5.2211182096236985,
+       3.6985714285714284
+      ],
+      [
+       -7.658757116161162,
+       4.454333690359311,
+       1.87
+      ],
+      [
+       -7.658757116161162,
+       4.454333690359311,
+       3.6985714285714284
+      ]
+     ],
+     "units": "metres",
+     "status": "reserved",
+     "base": null,
+     "project_ref_id": null,
+     "scope": "Planning envelope. Select a separate game object and verify fit, animation and access."
+    },
+    "cell": [
+     -60,
+     -1
+    ],
+    "actorCell": [
+     -60,
+     -1
+    ]
+   },
+   {
+    "slot": "Dock/strongbox.1",
+    "id": "north/59c7c6aff490e8cf",
+    "section": "Dock",
+    "placement": 5,
+    "piece": "Strongbox",
+    "role": "strongbox",
+    "sig": "CONT",
+    "proxy": true,
+    "position": [
+     -243525.6862,
+     80.0836,
+     177.9
+    ],
+    "yaw": 2.1467549799530254,
+    "actor": [
+     -243598.6003,
+     127.4345,
+     140.52
+    ],
+    "actorYaw": -0.9948376736367677,
+    "objectBounds": [
+     [
+      -243562.2955,
+      46.3604,
+      177.6553
+     ],
+     [
+      -243495.9081,
+      118.2692,
+      225.2143
+     ]
+    ],
+    "actorBounds": [
+     [
+      -243642.8662,
+      83.1686,
+      140.52
+     ],
+     [
+      -243554.3343,
+      171.7004,
+      268.52
+     ]
+    ],
+    "objectCorners": [
+     [
+      -243529.9566,
+      118.2692,
+      177.6553
+     ],
+     [
+      -243529.9566,
+      118.2692,
+      225.2143
+     ],
+     [
+      -243495.9081,
+      96.1579,
+      177.6553
+     ],
+     [
+      -243495.9081,
+      96.1579,
+      225.2143
+     ],
+     [
+      -243562.2955,
+      68.4718,
+      177.6553
+     ],
+     [
+      -243562.2955,
+      68.4718,
+      225.2143
+     ],
+     [
+      -243528.2469,
+      46.3604,
+      177.6553
+     ],
+     [
+      -243528.2469,
+      46.3604,
+      225.2143
+     ]
+    ],
+    "actorCorners": [
+     [
+      -243608.0093,
+      171.7004,
+      140.52
+     ],
+     [
+      -243608.0093,
+      171.7004,
+      268.52
+     ],
+     [
+      -243554.3343,
+      136.8435,
+      140.52
+     ],
+     [
+      -243554.3343,
+      136.8435,
+      268.52
+     ],
+     [
+      -243642.8662,
+      118.0255,
+      140.52
+     ],
+     [
+      -243642.8662,
+      118.0255,
+      268.52
+     ],
+     [
+      -243589.1912,
+      83.1686,
+      140.52
+     ],
+     [
+      -243589.1912,
+      83.1686,
+      268.52
+     ]
+    ],
+    "units": "game units",
+    "status": "reserved",
+    "base": null,
+    "project_ref_id": null,
+    "scope": "Planning envelope. Select a separate game object and verify fit, animation and access.",
+    "survey": {
+     "slot": "Dock/strongbox.1",
+     "id": "north/59c7c6aff490e8cf",
+     "section": "Dock",
+     "placement": 5,
+     "piece": "Strongbox",
+     "role": "strongbox",
+     "sig": "CONT",
+     "proxy": true,
+     "position": [
+      -14.599089058684685,
+      7.581551721737064,
+      1.87
+     ],
+     "yaw": -2.1467549799530254,
+     "actor": [
+      -15.6407179040729,
+      8.257993403225727,
+      1.336
+     ],
+     "actorYaw": 0.9948376736367677,
+     "objectBounds": [
+      [
+       -15.122078002294632,
+       7.0997914458157005,
+       1.8665037556830795
+      ],
+      [
+       -14.17368721335096,
+       8.127060199094338,
+       2.5459181022644044
+      ]
+     ],
+     "actorBounds": [
+      [
+       -16.273088008283395,
+       7.625623299015236,
+       1.336
+      ],
+      [
+       -15.00834779986241,
+       8.89036350743622,
+       3.1645714285714286
+      ]
+     ],
+     "objectCorners": [
+      [
+       -14.66009454615797,
+       8.127060199094338,
+       1.8665037556830795
+      ],
+      [
+       -14.66009454615797,
+       8.127060199094338,
+       2.5459181022644044
+      ],
+      [
+       -14.17368721335096,
+       7.811183583782517,
+       1.8665037556830795
+      ],
+      [
+       -14.17368721335096,
+       7.811183583782517,
+       2.5459181022644044
+      ],
+      [
+       -15.122078002294632,
+       7.415668061127521,
+       1.8665037556830795
+      ],
+      [
+       -15.122078002294632,
+       7.415668061127521,
+       2.5459181022644044
+      ],
+      [
+       -14.63567066948762,
+       7.0997914458157005,
+       1.8665037556830795
+      ],
+      [
+       -14.63567066948762,
+       7.0997914458157005,
+       2.5459181022644044
+      ]
+     ],
+     "actorCorners": [
+      [
+       -15.775132319126797,
+       8.89036350743622,
+       1.336
+      ],
+      [
+       -15.775132319126797,
+       8.89036350743622,
+       3.1645714285714286
+      ],
+      [
+       -15.00834779986241,
+       8.392407818279624,
+       1.336
+      ],
+      [
+       -15.00834779986241,
+       8.392407818279624,
+       3.1645714285714286
+      ],
+      [
+       -16.273088008283395,
+       8.123578988171833,
+       1.336
+      ],
+      [
+       -16.273088008283395,
+       8.123578988171833,
+       3.1645714285714286
+      ],
+      [
+       -15.506303489019006,
+       7.625623299015236,
+       1.336
+      ],
+      [
+       -15.506303489019006,
+       7.625623299015236,
+       3.1645714285714286
+      ]
+     ],
+     "units": "metres",
+     "status": "reserved",
+     "base": null,
+     "project_ref_id": null,
+     "scope": "Planning envelope. Select a separate game object and verify fit, animation and access."
+    },
+    "cell": [
+     -60,
+     0
+    ],
+    "actorCell": [
+     -60,
+     0
+    ]
+   }
+  ],
+  "records": {
+   "-1": [
+    {
+     "id": "north/6293a1967f288dcd",
+     "base": "ArgoniaOwn.esp:ARGGidashlarentry",
+     "model": "Argonia\\Gideon\\ARGGidashlarentry.nif",
+     "cell": [
+      -60,
+      -1
+     ],
+     "x": -243273.75,
+     "y": -93.625,
+     "z": 177.9,
+     "pos": [
+      -243273.75,
+      -93.625,
+      177.9
+     ],
+     "rx": 0,
+     "ry": 0,
+     "rz": 0.5759586531581288,
+     "rot": [
+      0,
+      0,
+      0.5759586531581288
+     ],
+     "scale": 1,
+     "section": "Dock"
+    },
+    {
+     "id": "north/03feac034718173a",
+     "base": "ArgoniaOwn.esp:ARGGidLeaf",
+     "model": "Argonia\\Gideon\\ARGGidLeaf.nif",
+     "cell": [
+      -60,
+      -1
+     ],
+     "x": -243269.8232,
+     "y": -87.5782,
+     "z": 177.9,
+     "pos": [
+      -243269.8232,
+      -87.5782,
+      177.9
+     ],
+     "rx": 0,
+     "ry": 0,
+     "rz": 0.5759586531581288,
+     "rot": [
+      0,
+      0,
+      0.5759586531581288
+     ],
+     "scale": 1,
+     "section": "Dock"
+    },
+    {
+     "id": "north/921a72ce03829124",
+     "base": "ArgoniaOwn.esp:ARGGidReedSign",
+     "model": "Argonia\\Gideon\\ARGGidReedSign.nif",
+     "cell": [
+      -60,
+      -1
+     ],
+     "x": -243212.1282,
+     "y": -151.2956,
+     "z": 410.79,
+     "pos": [
+      -243212.1282,
+      -151.2956,
+      410.79
+     ],
+     "rx": 0,
+     "ry": 0,
+     "rz": 0.5759586531581288,
+     "rot": [
+      0,
+      0,
+      0.5759586531581288
+     ],
+     "scale": 1,
+     "section": "Dock"
+    },
+    {
+     "id": "north/b1fbdad5fedadc41",
+     "base": "ArgoniaOwn.esp:ARGGidMarkDrop",
+     "model": "Argonia\\Gideon\\ARGGidMarkDrop.nif",
+     "cell": [
+      -60,
+      -1
+     ],
+     "x": -243212.1282,
+     "y": -151.2956,
+     "z": 410.79,
+     "pos": [
+      -243212.1282,
+      -151.2956,
+      410.79
+     ],
+     "rx": 0,
+     "ry": 0,
+     "rz": 0.5759586531581288,
+     "rot": [
+      0,
+      0,
+      0.5759586531581288
+     ],
+     "scale": 1,
+     "section": "Dock"
+    },
+    {
+     "id": "north/b8714e1e21da48f9",
+     "base": "ArgoniaOwn.esp:ARGGidCasement",
+     "model": "Argonia\\Gideon\\ARGGidCasement.nif",
+     "cell": [
+      -60,
+      -1
+     ],
+     "x": -243140.9317,
+     "y": -94.7435,
+     "z": 415.9,
+     "pos": [
+      -243140.9317,
+      -94.7435,
+      415.9
+     ],
+     "rx": 0,
+     "ry": 0,
+     "rz": 0.5759586531581288,
+     "rot": [
+      0,
+      0,
+      0.5759586531581288
+     ],
+     "scale": 1,
+     "section": "Dock"
+    }
+   ],
+   "0": [
+    {
+     "id": "north/5286dabb24d05f5b",
+     "base": "ArgoniaOwn.esp:ARGGidHatch",
+     "model": "Argonia\\Gideon\\ARGGidHatch.nif",
+     "cell": [
+      -60,
+      0
+     ],
+     "x": -243084.8471,
+     "y": 68.7345,
+     "z": 177.9,
+     "pos": [
+      -243084.8471,
+      68.7345,
+      177.9
+     ],
+     "rx": 0,
+     "ry": 0,
+     "rz": 0.5759586531581288,
+     "rot": [
+      0,
+      0,
+      0.5759586531581288
+     ],
+     "scale": 1,
+     "section": "Dock"
+    },
+    {
+     "id": "north/385c975ce68ff2c2",
+     "base": "ArgoniaOwn.esp:ARGGidDucalGate",
+     "model": "Argonia\\Gideon\\ARGGidDucalGate.nif",
+     "cell": [
+      -60,
+      0
+     ],
+     "x": -241985.75,
+     "y": 459.375,
+     "z": 177.9,
+     "pos": [
+      -241985.75,
+      459.375,
+      177.9
+     ],
+     "rx": 0,
+     "ry": 0,
+     "rz": -1.0821041362364843,
+     "rot": [
+      0,
+      0,
+      -1.0821041362364843
+     ],
+     "scale": 1,
+     "section": "Pass"
+    },
+    {
+     "id": "north/ef1adff61a169ed6",
+     "base": "ArgoniaOwn.esp:ARGGidSpar",
+     "model": "Argonia\\Gideon\\ARGGidSpar.nif",
+     "cell": [
+      -60,
+      0
+     ],
+     "x": -241791.8582,
+     "y": 824.0324,
+     "z": 177.9,
+     "pos": [
+      -241791.8582,
+      824.0324,
+      177.9
+     ],
+     "rx": 0,
+     "ry": 0,
+     "rz": -1.0821041362364843,
+     "rot": [
+      0,
+      0,
+      -1.0821041362364843
+     ],
+     "scale": 1,
+     "section": "Pass"
+    },
+    {
+     "id": "north/23d9ea76103242fb",
+     "base": "ArgoniaOwn.esp:ARGGidPilgrimCloth",
+     "model": "Argonia\\Gideon\\ARGGidPilgrimCloth.nif",
+     "cell": [
+      -60,
+      0
+     ],
+     "x": -241760.2752,
+     "y": 807.2394,
+     "z": 669.3,
+     "pos": [
+      -241760.2752,
+      807.2394,
+      669.3
+     ],
+     "rx": 0,
+     "ry": 0,
+     "rz": -1.0821041362364843,
+     "rot": [
+      0,
+      0,
+      -1.0821041362364843
+     ],
+     "scale": 1,
+     "section": "Pass"
+    }
+   ]
+  },
+  "physical": [
+   {
+    "mesh": "ARGGidashlarentry",
+    "type": "STAT",
+    "slot": null,
+    "position": [
+     -770.0,
+     357.0,
+     130.9
+    ],
+    "yaw": 0.5759586531581288,
+    "scale": 1,
+    "section": "Dock"
+   },
+   {
+    "mesh": "ARGGidLeaf",
+    "type": "DOOR",
+    "slot": "entry",
+    "position": [
+     -766.0731525575417,
+     363.04681479488653,
+     130.9
+    ],
+    "yaw": 0.5759586531581288,
+    "scale": 1,
+    "section": "Dock"
+   },
+   {
+    "mesh": "ARGGidReedSign",
+    "type": "STAT",
+    "slot": null,
+    "position": [
+     -708.3782434228123,
+     299.32942482216936,
+     363.79
+    ],
+    "yaw": 0.5759586531581288,
+    "scale": 1,
+    "section": "Dock"
+   },
+   {
+    "mesh": "ARGGidMarkDrop",
+    "type": "STAT",
+    "slot": null,
+    "position": [
+     -708.3782434228123,
+     299.32942482216936,
+     363.79
+    ],
+    "yaw": 0.5759586531581288,
+    "scale": 1,
+    "section": "Dock"
+   },
+   {
+    "mesh": "ARGGidHatch",
+    "type": "DOOR",
+    "slot": "trap",
+    "position": [
+     -581.097098923478,
+     519.3594668163017,
+     130.9
+    ],
+    "yaw": 0.5759586531581288,
+    "scale": 1,
+    "section": "Dock"
+   },
+   {
+    "mesh": "ARGGidCasement",
+    "type": "DOOR",
+    "slot": "gallery",
+    "position": [
+     -637.1816692900396,
+     355.8815066296202,
+     368.9
+    ],
+    "yaw": 0.5759586531581288,
+    "scale": 1,
+    "section": "Dock"
+   },
+   {
+    "mesh": "ARGGidDucalGate",
+    "type": "STAT",
+    "slot": null,
+    "position": [
+     518.0,
+     910.0,
+     130.9
+    ],
+    "yaw": -1.0821041362364843,
+    "scale": 1,
+    "section": "Pass"
+   },
+   {
+    "mesh": "ARGGidSpar",
+    "type": "STAT",
+    "slot": null,
+    "position": [
+     711.891755430573,
+     1274.6573558507368,
+     130.9
+    ],
+    "yaw": -1.0821041362364843,
+    "scale": 1,
+    "section": "Pass"
+   },
+   {
+    "mesh": "ARGGidPilgrimCloth",
+    "type": "STAT",
+    "slot": null,
+    "position": [
+     743.4747908271368,
+     1257.8643580498854,
+     622.3000000000001
+    ],
+    "yaw": -1.0821041362364843,
+    "scale": 1,
+    "section": "Pass"
+   }
+  ]
+ },
+ {
+  "name": "south",
+  "art": 1,
+  "triangles": [
+   38583,
+   5865
+  ],
+  "marks": {
+   "salt": "MarkDrop",
+   "passage": null
+  },
+  "signs": [
+   {
+    "host": "Dock",
+    "board": "ReedSign",
+    "emblem": "MarkDrop",
+    "pose": [
+     -10.11968919175446,
+     4.276134640316705,
+     5.197,
+     -0.5759586531581288,
+     "Dock",
+     1,
+     1,
+     1
+    ]
+   }
+  ],
+  "offers": [
+   {
+    "seq": 0,
+    "service": "salt",
+    "option": "MarkDrop",
+    "publicHost": "Dock",
+    "policy": "placed"
+   },
+   {
+    "seq": 1,
+    "service": "salt",
+    "option": "MarkDrop",
+    "publicHost": null,
+    "policy": "no separate advertisement"
+   },
+   {
+    "seq": 2,
+    "service": "passage",
+    "option": null,
+    "publicHost": null,
+    "policy": "hidden"
+   },
+   {
+    "seq": 3,
+    "service": "fence",
+    "option": null,
+    "publicHost": null,
+    "policy": "hidden"
+   }
+  ],
+  "motifs": {
+   "schema": 1,
+   "repository": "synthetic",
+   "revision": "e1a125a0965aa499e92d809ebb256ad25b6c1f46",
+   "records": [
+    {
+     "id": "salt",
+     "patron": "south",
+     "period": "test",
+     "record": "fixture",
+     "interpretation": "test only",
+     "condition": "trial stock",
+     "sources": [
+      {
+       "path": "history.txt",
+       "lines": [
+        1,
+        1
+       ],
+       "anchor": "south"
+      }
+     ],
+     "exterior": {
+      "MarkDrop": {
+       "Dock": 1
+      }
+     },
+     "interiors": []
+    },
+    {
+     "id": "pass",
+     "patron": "south",
+     "period": "test",
+     "record": "fixture",
+     "interpretation": "test only",
+     "condition": "trial stock",
+     "sources": [
+      {
+       "path": "history.txt",
+       "lines": [
+        1,
+        1
+       ],
+       "anchor": "south"
+      }
+     ],
+     "exterior": {
+      "PilgrimCloth": {
+       "Pass": 1
+      }
+     },
+     "interiors": []
+    },
+    {
+     "id": "wall",
+     "patron": "south",
+     "period": "test",
+     "record": "fixture",
+     "interpretation": "test only",
+     "condition": "trial stock",
+     "sources": [
+      {
+       "path": "history.txt",
+       "lines": [
+        1,
+        1
+       ],
+       "anchor": "south"
+      }
+     ],
+     "exterior": {
+      "DucalGate": {
+       "Pass": 1
+      }
+     },
+     "interiors": []
+    }
+   ]
+  },
+  "checks": [
+   [
+    {
+     "host": "Dock",
+     "ordinal": 2,
+     "emblemOrdinal": 3,
+     "piece": "ReedSign",
+     "bolts": 4,
+     "supports": [
+      {
+       "ordinal": 0,
+       "piece": "ashlarentry",
+       "host": "Dock"
+      }
+     ],
+     "faceOffsetsMM": [
+      0.254,
+      0.09,
+      -0.501,
+      -0.558,
+      0.47,
+      -0.039,
+      -0.507,
+      -0.671,
+      -0.298,
+      0.355,
+      -0.139,
+      -0.594,
+      -0.762,
+      -0.39,
+      0.268,
+      -0.226,
+      -0.68,
+      -0.853,
+      -0.489
+     ],
+     "possibleObstructions": [],
+     "ok": true
+    }
+   ],
+   [
+    {
+     "host": "Dock",
+     "ordinal": 2,
+     "emblemOrdinal": 3,
+     "piece": "ReedSign",
+     "bolts": 4,
+     "supports": [
+      {
+       "ordinal": 0,
+       "piece": "ashlarentry",
+       "host": "Dock"
+      }
+     ],
+     "faceOffsetsMM": [
+      0.748,
+      0.889,
+      0.96,
+      1.1,
+      0.677,
+      0.745,
+      0.808,
+      0.871,
+      0.94,
+      0.793,
+      0.861,
+      0.924,
+      0.987,
+      1.056,
+      0.909,
+      0.977,
+      1.04,
+      1.103,
+      1.172
+     ],
+     "possibleObstructions": [],
+     "ok": true
+    }
+   ]
+  ],
+  "models": {
+   "ARGGidDucalGate": {
+    "sha": "46f9f12c9a58b33feeb637a7533edc0db9a1222c6f92b8cd00391a6145697a9f",
+    "bounds": {
+     "lo": [
+      -262.9,
+      -69.8,
+      -58.8
+     ],
+     "hi": [
+      262.8,
+      69.8,
+      704.9
+     ],
+     "size": [
+      525.7,
+      139.6,
+      763.6
+     ],
+     "centre": [
+      -0.1,
+      0.0,
+      323.0
+     ]
+    },
+    "boxes": 13,
+    "shapes": 4
+   },
+   "ARGGidLeaf_lod_0": {
+    "sha": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "bounds": {
+     "lo": [
+      -51.9,
+      -5.0,
+      -0.0
+     ],
+     "hi": [
+      51.9,
+      6.2,
+      159.7
+     ],
+     "size": [
+      103.9,
+      11.2,
+      159.8
+     ],
+     "centre": [
+      -0.0,
+      0.6,
+      79.8
+     ]
+    },
+    "boxes": 0,
+    "shapes": 2
+   },
+   "ARGGidHatch_lod_0": {
+    "sha": "e358e5eb6c90dbcbe60d702ac43097417c8781d14c536f7b7e1593314cec2576",
+    "bounds": {
+     "lo": [
+      -82.9,
+      -69.4,
+      -3.1
+     ],
+     "hi": [
+      89.2,
+      69.4,
+      20.1
+     ],
+     "size": [
+      172.1,
+      138.8,
+      23.3
+     ],
+     "centre": [
+      3.2,
+      -0.0,
+      8.5
+     ]
+    },
+    "boxes": 0,
+    "shapes": 5
+   },
+   "ARGGidSpar_lod_0": {
+    "sha": "2879c3ea157b917f98f34310926ae325b47fb7fbea1fc87f7cfd0472ad014841",
+    "bounds": {
+     "lo": [
+      -80.1,
+      -9.0,
+      -8.3
+     ],
+     "hi": [
+      80.2,
+      8.7,
+      504.6
+     ],
+     "size": [
+      160.3,
+      17.7,
+      512.8
+     ],
+     "centre": [
+      0.0,
+      -0.1,
+      248.1
+     ]
+    },
+    "boxes": 0,
+    "shapes": 2
+   },
+   "ARGGidashlarentry_lod_0": {
+    "sha": "477a43ea3a0db3d7f0645732317f72513c4096604839265f2d4e576e4762cea6",
+    "bounds": {
+     "lo": [
+      -112.2,
+      -27.9,
+      -2.4
+     ],
+     "hi": [
+      112.2,
+      26.8,
+      238.2
+     ],
+     "size": [
+      224.4,
+      54.6,
+      240.6
+     ],
+     "centre": [
+      -0.0,
+      -0.6,
+      117.9
+     ]
+    },
+    "boxes": 0,
+    "shapes": 5
+   },
+   "ARGGidPilgrimCloth_lod_0": {
+    "sha": "5a1f9968fd932abb62eb29360bc7531ab32b65e0efa3d032a4f086b6ec935d4b",
+    "bounds": {
+     "lo": [
+      -78.8,
+      -11.3,
+      -463.8
+     ],
+     "hi": [
+      78.9,
+      34.4,
+      12.4
+     ],
+     "size": [
+      157.7,
+      45.7,
+      476.2
+     ],
+     "centre": [
+      0.0,
+      11.5,
+      -225.7
+     ]
+    },
+    "boxes": 0,
+    "shapes": 3
+   },
+   "ARGGidCasement": {
+    "sha": "a591d159ce599eb9bfcbf43cc78563c1f2dccca0cd6b12e6f75ac6c1ed994af2",
+    "bounds": {
+     "lo": [
+      -51.8,
+      -11.0,
+      -0.0
+     ],
+     "hi": [
+      51.8,
+      8.1,
+      159.7
+     ],
+     "size": [
+      103.6,
+      19.0,
+      159.7
+     ],
+     "centre": [
+      0.0,
+      -1.4,
+      79.8
+     ]
+    },
+    "boxes": 1,
+    "shapes": 6
+   },
+   "ARGGidReedSign_lod_0": {
+    "sha": "3b37a6f5954512864c1e66bb5e383992799f1328e1aadb1a145bbd98359a05eb",
+    "bounds": {
+     "lo": [
+      -10.6,
+      -82.8,
+      -77.5
+     ],
+     "hi": [
+      10.5,
+      0.6,
+      3.8
+     ],
+     "size": [
+      21.1,
+      83.4,
+      81.3
+     ],
+     "centre": [
+      -0.0,
+      -41.1,
+      -36.9
+     ]
+    },
+    "boxes": 0,
+    "shapes": 4
+   },
+   "ARGGidMarkDrop_lod_0": {
+    "sha": "34bd3f30dcd03a70171a92bd80c098ea237c95323e6ff71051fa3325c7f6f7b5",
+    "bounds": {
+     "lo": [
+      -5.3,
+      -70.9,
+      -67.6
+     ],
+     "hi": [
+      5.4,
+      -25.9,
+      -24.7
+     ],
+     "size": [
+      10.8,
+      45.0,
+      42.9
+     ],
+     "centre": [
+      0.1,
+      -48.4,
+      -46.1
+     ]
+    },
+    "boxes": 0,
+    "shapes": 1
+   },
+   "ARGGidCasement_lod_0": {
+    "sha": "8d84b4e7e5ec0241d211b732b142bb5c2bf62e332576668abb31b5884d3d948d",
+    "bounds": {
+     "lo": [
+      -51.8,
+      -2.4,
+      -0.0
+     ],
+     "hi": [
+      51.8,
+      8.1,
+      159.7
+     ],
+     "size": [
+      103.6,
+      10.6,
+      159.7
+     ],
+     "centre": [
+      0.0,
+      2.8,
+      79.8
+     ]
+    },
+    "boxes": 0,
+    "shapes": 3
+   },
+   "ARGGidDucalGate_lod_0": {
+    "sha": "46af1e57b049f4d7c3d1e7d1cfbc4385e97613f8f305bde2f07c3f2d232d71bb",
+    "bounds": {
+     "lo": [
+      -262.9,
+      -69.8,
+      -58.8
+     ],
+     "hi": [
+      262.8,
+      69.8,
+      700.3
+     ],
+     "size": [
+      525.7,
+      139.6,
+      759.1
+     ],
+     "centre": [
+      -0.1,
+      0.0,
+      320.7
+     ]
+    },
+    "boxes": 0,
+    "shapes": 3
+   },
+   "ARGGidashlarentry": {
+    "sha": "953f4f4337ec1573d0d774eb611718a51a13ae01145555f9394e725949a05d62",
+    "bounds": {
+     "lo": [
+      -112.2,
+      -27.9,
+      -2.4
+     ],
+     "hi": [
+      112.2,
+      26.8,
+      238.2
+     ],
+     "size": [
+      224.4,
+      54.6,
+      240.6
+     ],
+     "centre": [
+      0.0,
+      -0.6,
+      117.9
+     ]
+    },
+    "boxes": 3,
+    "shapes": 6
+   },
+   "ARGGidSpar": {
+    "sha": "43b5f03b0211b1f79693027cdb2f055f956face33616507f0640f5943cd1b247",
+    "bounds": {
+     "lo": [
+      -80.0,
+      -8.9,
+      -8.2
+     ],
+     "hi": [
+      80.1,
+      8.8,
+      504.5
+     ],
+     "size": [
+      160.2,
+      17.7,
+      512.7
+     ],
+     "centre": [
+      0.1,
+      -0.1,
+      248.2
+     ]
+    },
+    "boxes": 2,
+    "shapes": 2
+   },
+   "ARGGidMarkDrop": {
+    "sha": "eb85f7e8162061bd560073b6c168428b17bad24610cac293b200aa519fc6cc0c",
+    "bounds": {
+     "lo": [
+      -5.8,
+      -71.0,
+      -67.6
+     ],
+     "hi": [
+      5.9,
+      -25.8,
+      -25.6
+     ],
+     "size": [
+      11.7,
+      45.2,
+      42.1
+     ],
+     "centre": [
+      0.1,
+      -48.4,
+      -46.6
+     ]
+    },
+    "boxes": 0,
+    "shapes": 1
+   },
+   "ARGGidHatch": {
+    "sha": "ef9afc5b154b6cfc011e12caa16c2584a5987b9554338de5da0dec46d90b867d",
+    "bounds": {
+     "lo": [
+      -82.9,
+      -69.4,
+      -3.1
+     ],
+     "hi": [
+      89.2,
+      69.4,
+      20.4
+     ],
+     "size": [
+      172.1,
+      138.8,
+      23.5
+     ],
+     "centre": [
+      3.2,
+      -0.0,
+      8.7
+     ]
+    },
+    "boxes": 1,
+    "shapes": 5
+   },
+   "ARGGidPilgrimCloth": {
+    "sha": "9a4a65762673cbf8e1ba9fb5905b43cb57be89971f8ff20e797bfb47443dbf76",
+    "bounds": {
+     "lo": [
+      -78.8,
+      -12.8,
+      -456.6
+     ],
+     "hi": [
+      78.9,
+      34.4,
+      12.4
+     ],
+     "size": [
+      157.7,
+      47.2,
+      468.9
+     ],
+     "centre": [
+      0.0,
+      10.8,
+      -222.1
+     ]
+    },
+    "boxes": 0,
+    "shapes": 3
+   },
+   "ARGGidLeaf": {
+    "sha": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "bounds": {
+     "lo": [
+      -51.9,
+      -10.7,
+      -0.0
+     ],
+     "hi": [
+      51.9,
+      6.2,
+      159.7
+     ],
+     "size": [
+      103.8,
+      16.9,
+      159.7
+     ],
+     "centre": [
+      -0.0,
+      -2.3,
+      79.8
+     ]
+    },
+    "boxes": 1,
+    "shapes": 4
+   },
+   "ARGGidReedSign": {
+    "sha": "89c742d01d2ca651b42937285ca9f6f5f2c85e8c66ca385cf8828ddd5b7c6cc4",
+    "bounds": {
+     "lo": [
+      -10.6,
+      -82.8,
+      -78.0
+     ],
+     "hi": [
+      10.5,
+      0.6,
+      3.9
+     ],
+     "size": [
+      21.1,
+      83.4,
+      81.9
+     ],
+     "centre": [
+      -0.0,
+      -41.1,
+      -37.1
+     ]
+    },
+    "boxes": 0,
+    "shapes": 4
+   }
+  },
+  "doors": [
+   {
+    "slot": "Dock/entry.1",
+    "id": "south/03feac034718173a",
+    "sig": "DOOR",
+    "base": "ARGGidLeaf",
+    "pos": [
+     -243269.8232,
+     -87.5782,
+     177.9
+    ],
+    "cell": [
+     -60,
+     -1
+    ],
+    "project_ref_id": null,
+    "space_id": null
+   },
+   {
+    "slot": "Dock/trap.1",
+    "id": "south/5286dabb24d05f5b",
+    "sig": "DOOR",
+    "base": "ARGGidHatch",
+    "pos": [
+     -243084.8471,
+     68.7345,
+     177.9
+    ],
+    "cell": [
+     -60,
+     0
+    ],
+    "project_ref_id": null,
+    "space_id": null
+   },
+   {
+    "slot": "Dock/gallery.1",
+    "id": "south/b8714e1e21da48f9",
+    "sig": "DOOR",
+    "base": "ARGGidCasement",
+    "pos": [
+     -243140.9317,
+     -94.7435,
+     415.9
+    ],
+    "cell": [
+     -60,
+     -1
+    ],
+    "project_ref_id": null,
+    "space_id": null
+   }
+  ],
+  "reserved": [
+   {
+    "slot": "Dock/seat.1",
+    "id": "south/1cc411d156eeb47c",
+    "section": "Dock",
+    "placement": 4,
+    "piece": "StoneSeat",
+    "role": "seat",
+    "sig": "FURN",
+    "proxy": true,
+    "position": [
+     -243033.865,
+     -188.3401,
+     177.9
+    ],
+    "yaw": -2.5656340004316642,
+    "actor": [
+     -242995.5971,
+     -129.4126,
+     177.9
+    ],
+    "actorYaw": 0.5759586531581291,
+    "objectBounds": [
+     [
+      -243112.4123,
+      -252.3731,
+      167.8975
+     ],
+     [
+      -242955.324,
+      -124.303,
+      218.0432
+     ]
+    ],
+    "actorBounds": [
+     [
+      -243039.863,
+      -173.6785,
+      177.9
+     ],
+     [
+      -242951.3312,
+      -85.1467,
+      305.9
+     ]
+    ],
+    "objectCorners": [
+     [
+      -242955.324,
+      -207.3148,
+      167.8975
+     ],
+     [
+      -242955.324,
+      -207.3148,
+      218.0432
+     ],
+     [
+      -242984.5853,
+      -252.3731,
+      167.8975
+     ],
+     [
+      -242984.5853,
+      -252.3731,
+      218.0432
+     ],
+     [
+      -243083.1511,
+      -124.303,
+      167.8975
+     ],
+     [
+      -243083.1511,
+      -124.303,
+      218.0432
+     ],
+     [
+      -243112.4123,
+      -169.3613,
+      167.8975
+     ],
+     [
+      -243112.4123,
+      -169.3613,
+      218.0432
+     ]
+    ],
+    "actorCorners": [
+     [
+      -242951.3312,
+      -120.0036,
+      177.9
+     ],
+     [
+      -242951.3312,
+      -120.0036,
+      305.9
+     ],
+     [
+      -242986.1881,
+      -173.6785,
+      177.9
+     ],
+     [
+      -242986.1881,
+      -173.6785,
+      305.9
+     ],
+     [
+      -243005.0061,
+      -85.1467,
+      177.9
+     ],
+     [
+      -243005.0061,
+      -85.1467,
+      305.9
+     ],
+     [
+      -243039.863,
+      -138.8216,
+      177.9
+     ],
+     [
+      -243039.863,
+      -138.8216,
+      305.9
+     ]
+    ],
+    "units": "game units",
+    "status": "reserved",
+    "base": null,
+    "project_ref_id": null,
+    "scope": "Planning envelope. Select a separate game object and verify fit, animation and access.",
+    "survey": {
+     "slot": "Dock/seat.1",
+     "id": "south/1cc411d156eeb47c",
+     "section": "Dock",
+     "placement": 4,
+     "piece": "StoneSeat",
+     "role": "seat",
+     "sig": "FURN",
+     "proxy": true,
+     "position": [
+      -7.573071842346537,
+      3.7469272888376937,
+      1.87
+     ],
+     "yaw": 2.5656340004316642,
+     "actor": [
+      -7.0263870119506695,
+      4.588748105413207,
+      1.87
+     ],
+     "actorYaw": -0.5759586531581291,
+     "objectBounds": [
+      [
+       -8.695175957492859,
+       2.8321695805222085,
+       1.727106700539589
+      ],
+      [
+       -6.451057806767853,
+       4.661743495508394,
+       2.44347446680069
+      ]
+     ],
+     "actorBounds": [
+      [
+       -7.658757116161162,
+       3.956378001202715,
+       1.87
+      ],
+      [
+       -6.394016907740178,
+       5.2211182096236985,
+       3.6985714285714284
+      ]
+     ],
+     "objectCorners": [
+      [
+       -6.451057806767853,
+       3.4758597094209094,
+       1.727106700539589
+      ],
+      [
+       -6.451057806767853,
+       3.4758597094209094,
+       2.44347446680069
+      ],
+      [
+       -6.869075064140954,
+       2.8321695805222085,
+       1.727106700539589
+      ],
+      [
+       -6.869075064140954,
+       2.8321695805222085,
+       2.44347446680069
+      ],
+      [
+       -8.277158700119758,
+       4.661743495508394,
+       1.727106700539589
+      ],
+      [
+       -8.277158700119758,
+       4.661743495508394,
+       2.44347446680069
+      ],
+      [
+       -8.695175957492859,
+       4.018053366609693,
+       1.727106700539589
+      ],
+      [
+       -8.695175957492859,
+       4.018053366609693,
+       2.44347446680069
+      ]
+     ],
+     "actorCorners": [
+      [
+       -6.394016907740178,
+       4.723162520467103,
+       1.87
+      ],
+      [
+       -6.394016907740178,
+       4.723162520467103,
+       3.6985714285714284
+      ],
+      [
+       -6.891972596896774,
+       3.956378001202715,
+       1.87
+      ],
+      [
+       -6.891972596896774,
+       3.956378001202715,
+       3.6985714285714284
+      ],
+      [
+       -7.160801427004565,
+       5.2211182096236985,
+       1.87
+      ],
+      [
+       -7.160801427004565,
+       5.2211182096236985,
+       3.6985714285714284
+      ],
+      [
+       -7.658757116161162,
+       4.454333690359311,
+       1.87
+      ],
+      [
+       -7.658757116161162,
+       4.454333690359311,
+       3.6985714285714284
+      ]
+     ],
+     "units": "metres",
+     "status": "reserved",
+     "base": null,
+     "project_ref_id": null,
+     "scope": "Planning envelope. Select a separate game object and verify fit, animation and access."
+    },
+    "cell": [
+     -60,
+     -1
+    ],
+    "actorCell": [
+     -60,
+     -1
+    ]
+   },
+   {
+    "slot": "Dock/strongbox.1",
+    "id": "south/59c7c6aff490e8cf",
+    "section": "Dock",
+    "placement": 5,
+    "piece": "Strongbox",
+    "role": "strongbox",
+    "sig": "CONT",
+    "proxy": true,
+    "position": [
+     -243525.6862,
+     80.0836,
+     177.9
+    ],
+    "yaw": 2.1467549799530254,
+    "actor": [
+     -243598.6003,
+     127.4345,
+     140.52
+    ],
+    "actorYaw": -0.9948376736367677,
+    "objectBounds": [
+     [
+      -243562.2955,
+      46.3604,
+      177.6553
+     ],
+     [
+      -243495.9081,
+      118.2692,
+      225.2143
+     ]
+    ],
+    "actorBounds": [
+     [
+      -243642.8662,
+      83.1686,
+      140.52
+     ],
+     [
+      -243554.3343,
+      171.7004,
+      268.52
+     ]
+    ],
+    "objectCorners": [
+     [
+      -243529.9566,
+      118.2692,
+      177.6553
+     ],
+     [
+      -243529.9566,
+      118.2692,
+      225.2143
+     ],
+     [
+      -243495.9081,
+      96.1579,
+      177.6553
+     ],
+     [
+      -243495.9081,
+      96.1579,
+      225.2143
+     ],
+     [
+      -243562.2955,
+      68.4718,
+      177.6553
+     ],
+     [
+      -243562.2955,
+      68.4718,
+      225.2143
+     ],
+     [
+      -243528.2469,
+      46.3604,
+      177.6553
+     ],
+     [
+      -243528.2469,
+      46.3604,
+      225.2143
+     ]
+    ],
+    "actorCorners": [
+     [
+      -243608.0093,
+      171.7004,
+      140.52
+     ],
+     [
+      -243608.0093,
+      171.7004,
+      268.52
+     ],
+     [
+      -243554.3343,
+      136.8435,
+      140.52
+     ],
+     [
+      -243554.3343,
+      136.8435,
+      268.52
+     ],
+     [
+      -243642.8662,
+      118.0255,
+      140.52
+     ],
+     [
+      -243642.8662,
+      118.0255,
+      268.52
+     ],
+     [
+      -243589.1912,
+      83.1686,
+      140.52
+     ],
+     [
+      -243589.1912,
+      83.1686,
+      268.52
+     ]
+    ],
+    "units": "game units",
+    "status": "reserved",
+    "base": null,
+    "project_ref_id": null,
+    "scope": "Planning envelope. Select a separate game object and verify fit, animation and access.",
+    "survey": {
+     "slot": "Dock/strongbox.1",
+     "id": "south/59c7c6aff490e8cf",
+     "section": "Dock",
+     "placement": 5,
+     "piece": "Strongbox",
+     "role": "strongbox",
+     "sig": "CONT",
+     "proxy": true,
+     "position": [
+      -14.599089058684685,
+      7.581551721737064,
+      1.87
+     ],
+     "yaw": -2.1467549799530254,
+     "actor": [
+      -15.6407179040729,
+      8.257993403225727,
+      1.336
+     ],
+     "actorYaw": 0.9948376736367677,
+     "objectBounds": [
+      [
+       -15.122078002294632,
+       7.0997914458157005,
+       1.8665037556830795
+      ],
+      [
+       -14.17368721335096,
+       8.127060199094338,
+       2.5459181022644044
+      ]
+     ],
+     "actorBounds": [
+      [
+       -16.273088008283395,
+       7.625623299015236,
+       1.336
+      ],
+      [
+       -15.00834779986241,
+       8.89036350743622,
+       3.1645714285714286
+      ]
+     ],
+     "objectCorners": [
+      [
+       -14.66009454615797,
+       8.127060199094338,
+       1.8665037556830795
+      ],
+      [
+       -14.66009454615797,
+       8.127060199094338,
+       2.5459181022644044
+      ],
+      [
+       -14.17368721335096,
+       7.811183583782517,
+       1.8665037556830795
+      ],
+      [
+       -14.17368721335096,
+       7.811183583782517,
+       2.5459181022644044
+      ],
+      [
+       -15.122078002294632,
+       7.415668061127521,
+       1.8665037556830795
+      ],
+      [
+       -15.122078002294632,
+       7.415668061127521,
+       2.5459181022644044
+      ],
+      [
+       -14.63567066948762,
+       7.0997914458157005,
+       1.8665037556830795
+      ],
+      [
+       -14.63567066948762,
+       7.0997914458157005,
+       2.5459181022644044
+      ]
+     ],
+     "actorCorners": [
+      [
+       -15.775132319126797,
+       8.89036350743622,
+       1.336
+      ],
+      [
+       -15.775132319126797,
+       8.89036350743622,
+       3.1645714285714286
+      ],
+      [
+       -15.00834779986241,
+       8.392407818279624,
+       1.336
+      ],
+      [
+       -15.00834779986241,
+       8.392407818279624,
+       3.1645714285714286
+      ],
+      [
+       -16.273088008283395,
+       8.123578988171833,
+       1.336
+      ],
+      [
+       -16.273088008283395,
+       8.123578988171833,
+       3.1645714285714286
+      ],
+      [
+       -15.506303489019006,
+       7.625623299015236,
+       1.336
+      ],
+      [
+       -15.506303489019006,
+       7.625623299015236,
+       3.1645714285714286
+      ]
+     ],
+     "units": "metres",
+     "status": "reserved",
+     "base": null,
+     "project_ref_id": null,
+     "scope": "Planning envelope. Select a separate game object and verify fit, animation and access."
+    },
+    "cell": [
+     -60,
+     0
+    ],
+    "actorCell": [
+     -60,
+     0
+    ]
+   }
+  ],
+  "records": {
+   "-1": [
+    {
+     "id": "south/6293a1967f288dcd",
+     "base": "ArgoniaOwn.esp:ARGGidashlarentry",
+     "model": "Argonia\\Gideon\\ARGGidashlarentry.nif",
+     "cell": [
+      -60,
+      -1
+     ],
+     "x": -243273.75,
+     "y": -93.625,
+     "z": 177.9,
+     "pos": [
+      -243273.75,
+      -93.625,
+      177.9
+     ],
+     "rx": 0,
+     "ry": 0,
+     "rz": 0.5759586531581288,
+     "rot": [
+      0,
+      0,
+      0.5759586531581288
+     ],
+     "scale": 1,
+     "section": "Dock"
+    },
+    {
+     "id": "south/03feac034718173a",
+     "base": "ArgoniaOwn.esp:ARGGidLeaf",
+     "model": "Argonia\\Gideon\\ARGGidLeaf.nif",
+     "cell": [
+      -60,
+      -1
+     ],
+     "x": -243269.8232,
+     "y": -87.5782,
+     "z": 177.9,
+     "pos": [
+      -243269.8232,
+      -87.5782,
+      177.9
+     ],
+     "rx": 0,
+     "ry": 0,
+     "rz": 0.5759586531581288,
+     "rot": [
+      0,
+      0,
+      0.5759586531581288
+     ],
+     "scale": 1,
+     "section": "Dock"
+    },
+    {
+     "id": "south/921a72ce03829124",
+     "base": "ArgoniaOwn.esp:ARGGidReedSign",
+     "model": "Argonia\\Gideon\\ARGGidReedSign.nif",
+     "cell": [
+      -60,
+      -1
+     ],
+     "x": -243212.1282,
+     "y": -151.2956,
+     "z": 410.79,
+     "pos": [
+      -243212.1282,
+      -151.2956,
+      410.79
+     ],
+     "rx": 0,
+     "ry": 0,
+     "rz": 0.5759586531581288,
+     "rot": [
+      0,
+      0,
+      0.5759586531581288
+     ],
+     "scale": 1,
+     "section": "Dock"
+    },
+    {
+     "id": "south/b1fbdad5fedadc41",
+     "base": "ArgoniaOwn.esp:ARGGidMarkDrop",
+     "model": "Argonia\\Gideon\\ARGGidMarkDrop.nif",
+     "cell": [
+      -60,
+      -1
+     ],
+     "x": -243212.1282,
+     "y": -151.2956,
+     "z": 410.79,
+     "pos": [
+      -243212.1282,
+      -151.2956,
+      410.79
+     ],
+     "rx": 0,
+     "ry": 0,
+     "rz": 0.5759586531581288,
+     "rot": [
+      0,
+      0,
+      0.5759586531581288
+     ],
+     "scale": 1,
+     "section": "Dock"
+    },
+    {
+     "id": "south/b8714e1e21da48f9",
+     "base": "ArgoniaOwn.esp:ARGGidCasement",
+     "model": "Argonia\\Gideon\\ARGGidCasement.nif",
+     "cell": [
+      -60,
+      -1
+     ],
+     "x": -243140.9317,
+     "y": -94.7435,
+     "z": 415.9,
+     "pos": [
+      -243140.9317,
+      -94.7435,
+      415.9
+     ],
+     "rx": 0,
+     "ry": 0,
+     "rz": 0.5759586531581288,
+     "rot": [
+      0,
+      0,
+      0.5759586531581288
+     ],
+     "scale": 1,
+     "section": "Dock"
+    }
+   ],
+   "0": [
+    {
+     "id": "south/5286dabb24d05f5b",
+     "base": "ArgoniaOwn.esp:ARGGidHatch",
+     "model": "Argonia\\Gideon\\ARGGidHatch.nif",
+     "cell": [
+      -60,
+      0
+     ],
+     "x": -243084.8471,
+     "y": 68.7345,
+     "z": 177.9,
+     "pos": [
+      -243084.8471,
+      68.7345,
+      177.9
+     ],
+     "rx": 0,
+     "ry": 0,
+     "rz": 0.5759586531581288,
+     "rot": [
+      0,
+      0,
+      0.5759586531581288
+     ],
+     "scale": 1,
+     "section": "Dock"
+    },
+    {
+     "id": "south/385c975ce68ff2c2",
+     "base": "ArgoniaOwn.esp:ARGGidDucalGate",
+     "model": "Argonia\\Gideon\\ARGGidDucalGate.nif",
+     "cell": [
+      -60,
+      0
+     ],
+     "x": -241985.75,
+     "y": 459.375,
+     "z": 177.9,
+     "pos": [
+      -241985.75,
+      459.375,
+      177.9
+     ],
+     "rx": 0,
+     "ry": 0,
+     "rz": -1.0821041362364843,
+     "rot": [
+      0,
+      0,
+      -1.0821041362364843
+     ],
+     "scale": 1,
+     "section": "Pass"
+    },
+    {
+     "id": "south/ef1adff61a169ed6",
+     "base": "ArgoniaOwn.esp:ARGGidSpar",
+     "model": "Argonia\\Gideon\\ARGGidSpar.nif",
+     "cell": [
+      -60,
+      0
+     ],
+     "x": -241791.8582,
+     "y": 824.0324,
+     "z": 177.9,
+     "pos": [
+      -241791.8582,
+      824.0324,
+      177.9
+     ],
+     "rx": 0,
+     "ry": 0,
+     "rz": -1.0821041362364843,
+     "rot": [
+      0,
+      0,
+      -1.0821041362364843
+     ],
+     "scale": 1,
+     "section": "Pass"
+    },
+    {
+     "id": "south/23d9ea76103242fb",
+     "base": "ArgoniaOwn.esp:ARGGidPilgrimCloth",
+     "model": "Argonia\\Gideon\\ARGGidPilgrimCloth.nif",
+     "cell": [
+      -60,
+      0
+     ],
+     "x": -241760.2752,
+     "y": 807.2394,
+     "z": 669.3,
+     "pos": [
+      -241760.2752,
+      807.2394,
+      669.3
+     ],
+     "rx": 0,
+     "ry": 0,
+     "rz": -1.0821041362364843,
+     "rot": [
+      0,
+      0,
+      -1.0821041362364843
+     ],
+     "scale": 1,
+     "section": "Pass"
+    }
+   ]
+  },
+  "physical": [
+   {
+    "mesh": "ARGGidashlarentry",
+    "type": "STAT",
+    "slot": null,
+    "position": [
+     -770.0,
+     357.0,
+     130.9
+    ],
+    "yaw": 0.5759586531581288,
+    "scale": 1,
+    "section": "Dock"
+   },
+   {
+    "mesh": "ARGGidLeaf",
+    "type": "DOOR",
+    "slot": "entry",
+    "position": [
+     -766.0731525575417,
+     363.04681479488653,
+     130.9
+    ],
+    "yaw": 0.5759586531581288,
+    "scale": 1,
+    "section": "Dock"
+   },
+   {
+    "mesh": "ARGGidReedSign",
+    "type": "STAT",
+    "slot": null,
+    "position": [
+     -708.3782434228123,
+     299.32942482216936,
+     363.79
+    ],
+    "yaw": 0.5759586531581288,
+    "scale": 1,
+    "section": "Dock"
+   },
+   {
+    "mesh": "ARGGidMarkDrop",
+    "type": "STAT",
+    "slot": null,
+    "position": [
+     -708.3782434228123,
+     299.32942482216936,
+     363.79
+    ],
+    "yaw": 0.5759586531581288,
+    "scale": 1,
+    "section": "Dock"
+   },
+   {
+    "mesh": "ARGGidHatch",
+    "type": "DOOR",
+    "slot": "trap",
+    "position": [
+     -581.097098923478,
+     519.3594668163017,
+     130.9
+    ],
+    "yaw": 0.5759586531581288,
+    "scale": 1,
+    "section": "Dock"
+   },
+   {
+    "mesh": "ARGGidCasement",
+    "type": "DOOR",
+    "slot": "gallery",
+    "position": [
+     -637.1816692900396,
+     355.8815066296202,
+     368.9
+    ],
+    "yaw": 0.5759586531581288,
+    "scale": 1,
+    "section": "Dock"
+   },
+   {
+    "mesh": "ARGGidDucalGate",
+    "type": "STAT",
+    "slot": null,
+    "position": [
+     518.0,
+     910.0,
+     130.9
+    ],
+    "yaw": -1.0821041362364843,
+    "scale": 1,
+    "section": "Pass"
+   },
+   {
+    "mesh": "ARGGidSpar",
+    "type": "STAT",
+    "slot": null,
+    "position": [
+     711.891755430573,
+     1274.6573558507368,
+     130.9
+    ],
+    "yaw": -1.0821041362364843,
+    "scale": 1,
+    "section": "Pass"
+   },
+   {
+    "mesh": "ARGGidPilgrimCloth",
+    "type": "STAT",
+    "slot": null,
+    "position": [
+     743.4747908271368,
+     1257.8643580498854,
+     622.3000000000001
+    ],
+    "yaw": -1.0821041362364843,
+    "scale": 1,
+    "section": "Pass"
+   }
+  ]
+ }
+]

@@ -1,0 +1,4711 @@
+{
+ "sheet": {
+  "file": "Afloat.jpg",
+  "sha": "f05f53be88a33cc9c663d28ba771b9c3aa696f85a313d3e19b543af2458c7f87",
+  "rows": [
+   {
+    "key": "BoatShoe",
+    "comparison": {
+     "sha": "51885fc5af0c9743ab167db0c87616c6b0d60c0058fc00308f0305de80cf0781",
+     "eye": [
+      0.865,
+      -0.287,
+      0.306
+     ],
+     "aim": [
+      0.486,
+      0.092,
+      0.014
+     ],
+     "sun": [
+      0.5678187608718872,
+      0.10646602511405945,
+      0.8162394762039185
+     ],
+     "lens": 42,
+     "width": 640,
+     "height": 480,
+     "ambientSamples": 12,
+     "covered": 307200,
+     "reverse": 0,
+     "materials": {
+      "oak": [
+       "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      ],
+      "endgrain": [
+       "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      ],
+      "drift": [
+       "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      ],
+      "iron": [
+       "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+       "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf"
+      ],
+      "cedar": [
+       "1b6c8ed9339abb9bc3a667dbcfb61e1147fbe6842942c578d034b528d27f627c",
+       "31fc7574c6967c521884a79de2eace4d001ab683029379c45662c0d05620b41c"
+      ]
+     },
+     "pigments": {},
+     "exposed": [
+      {
+       "family": 0,
+       "operator": "BoatShoe",
+       "pixels": 238471,
+       "reversePixels": 0,
+       "seenTriangles": 469,
+       "peakPixels": 37875,
+       "peak": [
+        "drift",
+        26
+       ],
+       "largestDiscMM": 98.27,
+       "largest": [
+        "drift",
+        110
+       ]
+      },
+      {
+       "family": 2,
+       "operator": "Wherry",
+       "pixels": 58884,
+       "reversePixels": 0,
+       "seenTriangles": 101,
+       "peakPixels": 8069,
+       "peak": [
+        "oak",
+        329
+       ],
+       "largestDiscMM": 205.9,
+       "largest": [
+        "oak",
+        262
+       ]
+      },
+      {
+       "family": 1,
+       "operator": "LowStage",
+       "pixels": 9845,
+       "reversePixels": 0,
+       "seenTriangles": 4,
+       "peakPixels": 4838,
+       "peak": [
+        "drift",
+        276
+       ],
+       "largestDiscMM": 199.59,
+       "largest": [
+        "drift",
+        276
+       ]
+      }
+     ],
+     "note": "Local game near geometry. Native maps and vertex-interpolated quay soil in linear light. No compression, water, animation or unrelated surroundings.",
+     "visible": {
+      "BoatShoe/endgrain": 20358,
+      "BoatShoe/drift": 215195,
+      "BoatShoe/iron": 2918,
+      "LowStage/drift": 9845,
+      "Wherry/oak": 31396,
+      "Wherry/endgrain": 19,
+      "Wherry/drift": 16079,
+      "Wherry/cedar": 11390
+     },
+     "scene": [
+      [
+       "BoatShoe",
+       0,
+       0,
+       0
+      ],
+      [
+       "LowStage",
+       0.342,
+       -2.169,
+       0.552
+      ],
+      [
+       "Wherry",
+       0.342,
+       1.061,
+       -0.468
+      ]
+     ],
+     "geometry": "c4583b60e1c7bca1999399d20e84c13d7d172502f688be9f3797b8b5e56ee973",
+     "soilSHA": "b8661fffe56f222b36976082891dde4c7617ed1a5c03d47ebb22a391b929c178",
+     "recipe": "b22b383031fbf327dc9b7dd8efb0215504238011042767c50b63d7fee8943244",
+     "inputs": {
+      "estuary.py": "3424a4eabc8668d741b7141e3734d39e846520535a1c8451603dab2edfac8b75",
+      "marshboats.py": "deb130fc0bb0e262111141918f04534c821509d85958e21e0897f7eb074fbe52",
+      "portcraft.py": "7054737b1fc3a650d62830a6866529a4e32ba3a17e147d6926222b862dd02c8d",
+      "boarding.py": "4b6136e303d8d465cb57bb0fa445397213ecbe693b4474fdcb346eb297c20086",
+      "stock_trial.py": "aeff3fa90206af51480771d716589c189b99918ef75c53b3a2c4b526bd3b2cad",
+      "stock_lens.py": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101"
+     }
+    },
+    "current": {
+     "sha": "442dae96576937c36e7adce3314437875996ee3963015af6a1e334c5bdcc43be",
+     "eye": [
+      0.865,
+      -0.287,
+      0.306
+     ],
+     "aim": [
+      0.486,
+      0.092,
+      0.014
+     ],
+     "sun": [
+      0.5678187608718872,
+      0.10646602511405945,
+      0.8162394762039185
+     ],
+     "lens": 42,
+     "width": 640,
+     "height": 480,
+     "ambientSamples": 12,
+     "covered": 307200,
+     "reverse": 0,
+     "materials": {
+      "oak": [
+       "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      ],
+      "endgrain": [
+       "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      ],
+      "drift": [
+       "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      ],
+      "iron": [
+       "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+       "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf"
+      ],
+      "cedar": [
+       "1b6c8ed9339abb9bc3a667dbcfb61e1147fbe6842942c578d034b528d27f627c",
+       "31fc7574c6967c521884a79de2eace4d001ab683029379c45662c0d05620b41c"
+      ]
+     },
+     "pigments": {},
+     "exposed": [
+      {
+       "family": 0,
+       "operator": "BoatShoe",
+       "pixels": 238471,
+       "reversePixels": 0,
+       "seenTriangles": 228,
+       "peakPixels": 37883,
+       "peak": [
+        "drift",
+        26
+       ],
+       "largestDiscMM": 98.27,
+       "largest": [
+        "drift",
+        110
+       ]
+      },
+      {
+       "family": 2,
+       "operator": "Wherry",
+       "pixels": 58884,
+       "reversePixels": 0,
+       "seenTriangles": 101,
+       "peakPixels": 8069,
+       "peak": [
+        "oak",
+        359
+       ],
+       "largestDiscMM": 205.9,
+       "largest": [
+        "oak",
+        292
+       ]
+      },
+      {
+       "family": 1,
+       "operator": "LowStage",
+       "pixels": 9845,
+       "reversePixels": 0,
+       "seenTriangles": 4,
+       "peakPixels": 4838,
+       "peak": [
+        "drift",
+        276
+       ],
+       "largestDiscMM": 199.59,
+       "largest": [
+        "drift",
+        276
+       ]
+      }
+     ],
+     "note": "Local game near geometry. Native maps and vertex-interpolated quay soil in linear light. No compression, water, animation or unrelated surroundings.",
+     "visible": {
+      "BoatShoe/endgrain": 20358,
+      "BoatShoe/drift": 215567,
+      "BoatShoe/iron": 2546,
+      "LowStage/drift": 9845,
+      "Wherry/oak": 31396,
+      "Wherry/endgrain": 19,
+      "Wherry/drift": 16079,
+      "Wherry/cedar": 11390
+     },
+     "scene": [
+      [
+       "BoatShoe",
+       0,
+       0,
+       0
+      ],
+      [
+       "LowStage",
+       0.342,
+       -2.169,
+       0.552
+      ],
+      [
+       "Wherry",
+       0.342,
+       1.061,
+       -0.468
+      ]
+     ],
+     "geometry": "c0fc0770ad1f5d7e6c8e2a8fc98a29aff07209cde7c44eb096dbbca29d963500",
+     "soilSHA": "686705c72d9edb6462f34d9fbd7a36a1b4ff2f32cd686206f5bba39c9af043ca",
+     "recipe": "b22b383031fbf327dc9b7dd8efb0215504238011042767c50b63d7fee8943244",
+     "inputs": {
+      "estuary.py": "02540eb7eae56722a60f11a089f035b6d59bca24f1919807955af030a721b3f2",
+      "marshboats.py": "f9ce0591c24580b4133d63aa7ede93582012883a50c342949f55c693b71d25d2",
+      "portcraft.py": "5d58e595004c1a38ecaa9cf142ec405d796529165e9915d2878751f7823704b2",
+      "boarding.py": "208458925fb6df22e676496adefcdcfc24bea7eb3195729a5212664a512a97bc",
+      "stock_trial.py": "aeff3fa90206af51480771d716589c189b99918ef75c53b3a2c4b526bd3b2cad",
+      "stock_lens.py": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101"
+     }
+    }
+   },
+   {
+    "key": "RaftShoe",
+    "comparison": {
+     "sha": "dc1547af9034641aa66ff4c5946eb9224895d527204eea8a4abc77e0420ec061",
+     "eye": [
+      -1.026,
+      0.894,
+      0.49
+     ],
+     "aim": [
+      -0.46,
+      0.28,
+      -0.115
+     ],
+     "sun": [
+      -0.5609911680221558,
+      0.18699705600738525,
+      0.8064247965812683
+     ],
+     "lens": 44,
+     "width": 640,
+     "height": 480,
+     "ambientSamples": 12,
+     "covered": 286443,
+     "reverse": 0,
+     "materials": {
+      "oak": [
+       "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      ],
+      "endgrain": [
+       "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      ],
+      "drift": [
+       "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      ],
+      "iron": [
+       "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+       "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf"
+      ],
+      "wicker": [
+       "738180d41c11fe04205d2227e0296e85a9e7818d2596ca6b1b468cc852286a68",
+       "87e40220359a007ec8ef11fa98ad015012ece48efab9fee4245eba48fc8e7f3b"
+      ]
+     },
+     "pigments": {},
+     "exposed": [
+      {
+       "family": 0,
+       "operator": "RaftShoe",
+       "pixels": 210142,
+       "reversePixels": 0,
+       "seenTriangles": 395,
+       "peakPixels": 15364,
+       "peak": [
+        "drift",
+        131
+       ],
+       "largestDiscMM": 97.39,
+       "largest": [
+        "drift",
+        11
+       ]
+      },
+      {
+       "family": 1,
+       "operator": "LowStage",
+       "pixels": 39329,
+       "reversePixels": 0,
+       "seenTriangles": 41,
+       "peakPixels": 9329,
+       "peak": [
+        "drift",
+        269
+       ],
+       "largestDiscMM": 201.12,
+       "largest": [
+        "drift",
+        264
+       ]
+      },
+      {
+       "family": 2,
+       "operator": "TailRaft",
+       "pixels": 36972,
+       "reversePixels": 0,
+       "seenTriangles": 42,
+       "peakPixels": 15852,
+       "peak": [
+        "wicker",
+        94
+       ],
+       "largestDiscMM": 1099.11,
+       "largest": [
+        "wicker",
+        4
+       ]
+      }
+     ],
+     "note": "Local game near geometry. Native maps and vertex-interpolated quay soil in linear light. No compression, water, animation or unrelated surroundings.",
+     "visible": {
+      "RaftShoe/oak": 6966,
+      "RaftShoe/endgrain": 8850,
+      "RaftShoe/drift": 193068,
+      "RaftShoe/iron": 1258,
+      "LowStage/oak": 14089,
+      "LowStage/drift": 25240,
+      "TailRaft/wicker": 36972
+     },
+     "scene": [
+      [
+       "RaftShoe",
+       0,
+       0,
+       0
+      ],
+      [
+       "LowStage",
+       0,
+       -2.169,
+       0.552
+      ],
+      [
+       "TailRaft",
+       0,
+       0.9009999999999998,
+       -0.468
+      ]
+     ],
+     "geometry": "8333782b5170ad29fb3270b63440f61b8ae7ceff10027e25f6b96906868971b6",
+     "soilSHA": "ff2a5e1bebb9c6f13240e5a01578a4a16a9044989eabd3d25918f96dca53311e",
+     "recipe": "b22b383031fbf327dc9b7dd8efb0215504238011042767c50b63d7fee8943244",
+     "inputs": {
+      "estuary.py": "b5fc6fe65bdaadebcf225b17b51e0d7ae0c492437e78f9e0e9c4f491a8b95800",
+      "marshboats.py": "2a99bf53edb1ed4060d6cfa2168f75e6c96d9a4d03448bc236be2e15edc52ce3",
+      "portcraft.py": "abc7416031ef6f2d176aa0aea57d36940fe82837b755fc9db7492f8c3e864400",
+      "boarding.py": "4b6136e303d8d465cb57bb0fa445397213ecbe693b4474fdcb346eb297c20086",
+      "stock_trial.py": "aeff3fa90206af51480771d716589c189b99918ef75c53b3a2c4b526bd3b2cad",
+      "stock_lens.py": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101"
+     }
+    },
+    "current": {
+     "sha": "ed0b0c6ad1e4de23d7876b70bf292c913ece8374bcfec064cf401252f39cd35d",
+     "eye": [
+      -1.026,
+      0.894,
+      0.49
+     ],
+     "aim": [
+      -0.46,
+      0.28,
+      -0.115
+     ],
+     "sun": [
+      -0.5609911680221558,
+      0.18699705600738525,
+      0.8064247965812683
+     ],
+     "lens": 44,
+     "width": 640,
+     "height": 480,
+     "ambientSamples": 12,
+     "covered": 286406,
+     "reverse": 0,
+     "materials": {
+      "oak": [
+       "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      ],
+      "endgrain": [
+       "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      ],
+      "drift": [
+       "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      ],
+      "iron": [
+       "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+       "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf"
+      ],
+      "wicker": [
+       "738180d41c11fe04205d2227e0296e85a9e7818d2596ca6b1b468cc852286a68",
+       "87e40220359a007ec8ef11fa98ad015012ece48efab9fee4245eba48fc8e7f3b"
+      ]
+     },
+     "pigments": {},
+     "exposed": [
+      {
+       "family": 0,
+       "operator": "RaftShoe",
+       "pixels": 210391,
+       "reversePixels": 0,
+       "seenTriangles": 232,
+       "peakPixels": 15367,
+       "peak": [
+        "drift",
+        131
+       ],
+       "largestDiscMM": 98.46,
+       "largest": [
+        "oak",
+        42
+       ]
+      },
+      {
+       "family": 1,
+       "operator": "LowStage",
+       "pixels": 39010,
+       "reversePixels": 0,
+       "seenTriangles": 41,
+       "peakPixels": 9063,
+       "peak": [
+        "drift",
+        269
+       ],
+       "largestDiscMM": 201.12,
+       "largest": [
+        "drift",
+        264
+       ]
+      },
+      {
+       "family": 2,
+       "operator": "TailRaft",
+       "pixels": 37005,
+       "reversePixels": 0,
+       "seenTriangles": 41,
+       "peakPixels": 15852,
+       "peak": [
+        "wicker",
+        94
+       ],
+       "largestDiscMM": 1099.11,
+       "largest": [
+        "wicker",
+        4
+       ]
+      }
+     ],
+     "note": "Local game near geometry. Native maps and vertex-interpolated quay soil in linear light. No compression, water, animation or unrelated surroundings.",
+     "visible": {
+      "RaftShoe/oak": 4116,
+      "RaftShoe/endgrain": 8850,
+      "RaftShoe/drift": 196304,
+      "RaftShoe/iron": 1121,
+      "LowStage/oak": 14088,
+      "LowStage/drift": 24922,
+      "TailRaft/wicker": 37005
+     },
+     "scene": [
+      [
+       "RaftShoe",
+       0,
+       0,
+       0
+      ],
+      [
+       "LowStage",
+       0,
+       -2.169,
+       0.552
+      ],
+      [
+       "TailRaft",
+       0,
+       0.9009999999999998,
+       -0.468
+      ]
+     ],
+     "geometry": "ac5e3e6ca8132a9be7c7024a1e9abbd266f1e3e1729d043961a9a8c2b0b639fc",
+     "soilSHA": "46eb88cd0bc1cd57a323cdf75cbd13f1ed3bf473126cb68df1050cb85d48125f",
+     "recipe": "b22b383031fbf327dc9b7dd8efb0215504238011042767c50b63d7fee8943244",
+     "inputs": {
+      "estuary.py": "02540eb7eae56722a60f11a089f035b6d59bca24f1919807955af030a721b3f2",
+      "marshboats.py": "f9ce0591c24580b4133d63aa7ede93582012883a50c342949f55c693b71d25d2",
+      "portcraft.py": "5d58e595004c1a38ecaa9cf142ec405d796529165e9915d2878751f7823704b2",
+      "boarding.py": "208458925fb6df22e676496adefcdcfc24bea7eb3195729a5212664a512a97bc",
+      "stock_trial.py": "aeff3fa90206af51480771d716589c189b99918ef75c53b3a2c4b526bd3b2cad",
+      "stock_lens.py": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101"
+     }
+    }
+   },
+   {
+    "key": "Wherry",
+    "comparison": {
+     "sha": "3c951a0412661113614d006de90675fe4e637998aed16d14ea5b7a87a7600c5c",
+     "eye": [
+      0.791,
+      -2.095,
+      3.516
+     ],
+     "aim": [
+      -2.166,
+      0.0,
+      4.101
+     ],
+     "sun": [
+      0.602916955947876,
+      -0.7201508283615112,
+      0.34332770109176636
+     ],
+     "lens": 42,
+     "width": 640,
+     "height": 480,
+     "ambientSamples": 12,
+     "covered": 11529,
+     "reverse": 0,
+     "materials": {
+      "drift": [
+       "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      ],
+      "oak": [
+       "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      ],
+      "endgrain": [
+       "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      ],
+      "cord": [
+       "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+       "6b3d538e3277958a0a0c2d79162b1db6d9035c4d8e68807db4a2a92fdd4feb7c"
+      ]
+     },
+     "pigments": {},
+     "exposed": [
+      {
+       "family": 0,
+       "operator": "Wherry",
+       "pixels": 11529,
+       "reversePixels": 0,
+       "seenTriangles": 132,
+       "peakPixels": 1039,
+       "peak": [
+        "oak",
+        256
+       ],
+       "largestDiscMM": 45.05,
+       "largest": [
+        "drift",
+        2161
+       ]
+      }
+     ],
+     "note": "Local game near geometry. Native maps and vertex-interpolated quay soil in linear light. No compression, water, animation or unrelated surroundings.",
+     "visible": {
+      "Wherry/drift": 4103,
+      "Wherry/oak": 3821,
+      "Wherry/endgrain": 54,
+      "Wherry/cord": 3551
+     },
+     "scene": [
+      [
+       "Wherry",
+       0,
+       0,
+       0
+      ]
+     ],
+     "geometry": "719a3f59193ee07d26e9f218e1746a6f850722f97cd3c3619b62b4350d69fa87",
+     "soilSHA": "9f9a06748738c93693c25543808813cee0a4470474ba880e52199a5f6eb07019",
+     "recipe": "b22b383031fbf327dc9b7dd8efb0215504238011042767c50b63d7fee8943244",
+     "inputs": {
+      "estuary.py": "3424a4eabc8668d741b7141e3734d39e846520535a1c8451603dab2edfac8b75",
+      "marshboats.py": "deb130fc0bb0e262111141918f04534c821509d85958e21e0897f7eb074fbe52",
+      "portcraft.py": "7054737b1fc3a650d62830a6866529a4e32ba3a17e147d6926222b862dd02c8d",
+      "boarding.py": "4b6136e303d8d465cb57bb0fa445397213ecbe693b4474fdcb346eb297c20086",
+      "stock_trial.py": "aeff3fa90206af51480771d716589c189b99918ef75c53b3a2c4b526bd3b2cad",
+      "stock_lens.py": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101"
+     }
+    },
+    "current": {
+     "sha": "adb9e9833232c6e927ce824fe88c2a59c5bc27dde033cbe8402e0412231f16dc",
+     "eye": [
+      0.791,
+      -2.095,
+      3.516
+     ],
+     "aim": [
+      -2.166,
+      0.0,
+      4.101
+     ],
+     "sun": [
+      0.602916955947876,
+      -0.7201508283615112,
+      0.34332770109176636
+     ],
+     "lens": 42,
+     "width": 640,
+     "height": 480,
+     "ambientSamples": 12,
+     "covered": 19041,
+     "reverse": 0,
+     "materials": {
+      "drift": [
+       "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      ],
+      "oak": [
+       "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      ],
+      "endgrain": [
+       "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      ],
+      "cord": [
+       "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+       "6b3d538e3277958a0a0c2d79162b1db6d9035c4d8e68807db4a2a92fdd4feb7c"
+      ]
+     },
+     "pigments": {},
+     "exposed": [
+      {
+       "family": 0,
+       "operator": "Wherry",
+       "pixels": 19041,
+       "reversePixels": 0,
+       "seenTriangles": 251,
+       "peakPixels": 1312,
+       "peak": [
+        "drift",
+        2166
+       ],
+       "largestDiscMM": 45.1,
+       "largest": [
+        "drift",
+        2161
+       ]
+      }
+     ],
+     "note": "Local game near geometry. Native maps and vertex-interpolated quay soil in linear light. No compression, water, animation or unrelated surroundings.",
+     "visible": {
+      "Wherry/drift": 6805,
+      "Wherry/oak": 3828,
+      "Wherry/endgrain": 54,
+      "Wherry/cord": 8354
+     },
+     "scene": [
+      [
+       "Wherry",
+       0,
+       0,
+       0
+      ]
+     ],
+     "geometry": "a21babc8d6671e162e4b7f1e41c24f8f99c47d168ec77e7782a53bed58f93a6b",
+     "soilSHA": "f27dcbd9961f39dbf6f26de730f525cea0c1c8b5bc942c534ee63710cb9cc9af",
+     "recipe": "b22b383031fbf327dc9b7dd8efb0215504238011042767c50b63d7fee8943244",
+     "inputs": {
+      "estuary.py": "02540eb7eae56722a60f11a089f035b6d59bca24f1919807955af030a721b3f2",
+      "marshboats.py": "f9ce0591c24580b4133d63aa7ede93582012883a50c342949f55c693b71d25d2",
+      "portcraft.py": "5d58e595004c1a38ecaa9cf142ec405d796529165e9915d2878751f7823704b2",
+      "boarding.py": "2188f0817b13b0d293edc8a40718abbd6e1316cb686929d9fa6331675c6292f3",
+      "stock_trial.py": "aeff3fa90206af51480771d716589c189b99918ef75c53b3a2c4b526bd3b2cad",
+      "stock_lens.py": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101"
+     }
+    }
+   },
+   {
+    "key": "Wherry",
+    "comparison": {
+     "sha": "5781f07999cb4c8051d9752a3f28150d327645910e1cdbace46790e0a93b9147",
+     "eye": [
+      -1.72,
+      -0.49,
+      4.524
+     ],
+     "aim": [
+      -2.152,
+      0.0,
+      4.434
+     ],
+     "sun": [
+      0.602916955947876,
+      -0.7201508283615112,
+      0.34332770109176636
+     ],
+     "lens": 46,
+     "width": 512,
+     "height": 384,
+     "ambientSamples": 12,
+     "covered": 61595,
+     "reverse": 0,
+     "materials": {
+      "drift": [
+       "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      ],
+      "cord": [
+       "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+       "6b3d538e3277958a0a0c2d79162b1db6d9035c4d8e68807db4a2a92fdd4feb7c"
+      ]
+     },
+     "pigments": {},
+     "exposed": [
+      {
+       "family": 0,
+       "operator": "Wherry",
+       "pixels": 61595,
+       "reversePixels": 0,
+       "seenTriangles": 71,
+       "peakPixels": 10226,
+       "peak": [
+        "drift",
+        2166
+       ],
+       "largestDiscMM": 45.1,
+       "largest": [
+        "drift",
+        2161
+       ]
+      }
+     ],
+     "note": "Local game near geometry. Native maps and vertex-interpolated quay soil in linear light. No compression, water, animation or unrelated surroundings.",
+     "visible": {
+      "Wherry/drift": 42464,
+      "Wherry/cord": 19131
+     },
+     "scene": [
+      [
+       "Wherry",
+       0,
+       0,
+       0
+      ]
+     ],
+     "geometry": "cbd45b250972241886e4a265681340e690ad3cdc368132ea4600321e6675f379",
+     "soilSHA": "5309a3b70db3236b4ffc0c2334ef7c9d5ef73a0d733d2881f3004437f70c0508",
+     "recipe": "e3cb0127af0f72b4642c894ce9136c98995f0501938c94e19073f2778e7ff859",
+     "inputs": {
+      "estuary.py": "b5fc6fe65bdaadebcf225b17b51e0d7ae0c492437e78f9e0e9c4f491a8b95800",
+      "marshboats.py": "2a99bf53edb1ed4060d6cfa2168f75e6c96d9a4d03448bc236be2e15edc52ce3",
+      "portcraft.py": "abc7416031ef6f2d176aa0aea57d36940fe82837b755fc9db7492f8c3e864400",
+      "boarding.py": "4b6136e303d8d465cb57bb0fa445397213ecbe693b4474fdcb346eb297c20086",
+      "stock_trial.py": "aeff3fa90206af51480771d716589c189b99918ef75c53b3a2c4b526bd3b2cad",
+      "stock_lens.py": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101"
+     }
+    },
+    "current": {
+     "sha": "38cf6fd84da4f5383e092c7949cb5f16142639e5dad1f1e5baa6a8a75de03ab7",
+     "eye": [
+      -1.72,
+      -0.49,
+      4.524
+     ],
+     "aim": [
+      -2.152,
+      0.0,
+      4.434
+     ],
+     "sun": [
+      0.602916955947876,
+      -0.7201508283615112,
+      0.34332770109176636
+     ],
+     "lens": 46,
+     "width": 512,
+     "height": 384,
+     "ambientSamples": 12,
+     "covered": 65438,
+     "reverse": 0,
+     "materials": {
+      "drift": [
+       "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      ],
+      "cord": [
+       "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+       "6b3d538e3277958a0a0c2d79162b1db6d9035c4d8e68807db4a2a92fdd4feb7c"
+      ]
+     },
+     "pigments": {},
+     "exposed": [
+      {
+       "family": 0,
+       "operator": "Wherry",
+       "pixels": 65438,
+       "reversePixels": 0,
+       "seenTriangles": 207,
+       "peakPixels": 6432,
+       "peak": [
+        "drift",
+        2166
+       ],
+       "largestDiscMM": 45.1,
+       "largest": [
+        "drift",
+        2161
+       ]
+      }
+     ],
+     "note": "Local game near geometry. Native maps and vertex-interpolated quay soil in linear light. No compression, water, animation or unrelated surroundings.",
+     "visible": {
+      "Wherry/drift": 29172,
+      "Wherry/cord": 36266
+     },
+     "scene": [
+      [
+       "Wherry",
+       0,
+       0,
+       0
+      ]
+     ],
+     "geometry": "a21babc8d6671e162e4b7f1e41c24f8f99c47d168ec77e7782a53bed58f93a6b",
+     "soilSHA": "f27dcbd9961f39dbf6f26de730f525cea0c1c8b5bc942c534ee63710cb9cc9af",
+     "recipe": "e3cb0127af0f72b4642c894ce9136c98995f0501938c94e19073f2778e7ff859",
+     "inputs": {
+      "estuary.py": "02540eb7eae56722a60f11a089f035b6d59bca24f1919807955af030a721b3f2",
+      "marshboats.py": "f9ce0591c24580b4133d63aa7ede93582012883a50c342949f55c693b71d25d2",
+      "portcraft.py": "5d58e595004c1a38ecaa9cf142ec405d796529165e9915d2878751f7823704b2",
+      "boarding.py": "2188f0817b13b0d293edc8a40718abbd6e1316cb686929d9fa6331675c6292f3",
+      "stock_trial.py": "aeff3fa90206af51480771d716589c189b99918ef75c53b3a2c4b526bd3b2cad",
+      "stock_lens.py": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101"
+     }
+    }
+   },
+   {
+    "key": "TailRaft",
+    "comparison": {
+     "sha": "62c6756581f927042f6e7f451a3a7b1e5c701a5767192b520a76682cebc4199b",
+     "eye": [
+      0.549,
+      -0.357,
+      0.405
+     ],
+     "aim": [
+      0.548,
+      -0.302,
+      0.143
+     ],
+     "sun": [
+      0.5192475914955139,
+      -0.42937785387039185,
+      0.7389293313026428
+     ],
+     "lens": 48,
+     "width": 512,
+     "height": 384,
+     "ambientSamples": 12,
+     "covered": 196608,
+     "reverse": 0,
+     "materials": {
+      "drift": [
+       "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      ],
+      "wicker": [
+       "738180d41c11fe04205d2227e0296e85a9e7818d2596ca6b1b468cc852286a68",
+       "87e40220359a007ec8ef11fa98ad015012ece48efab9fee4245eba48fc8e7f3b"
+      ]
+     },
+     "pigments": {},
+     "exposed": [
+      {
+       "family": 0,
+       "operator": "TailRaft",
+       "pixels": 196608,
+       "reversePixels": 0,
+       "seenTriangles": 22,
+       "peakPixels": 88523,
+       "peak": [
+        "wicker",
+        222
+       ],
+       "largestDiscMM": 236.46,
+       "largest": [
+        "wicker",
+        222
+       ]
+      }
+     ],
+     "note": "Local game near geometry. Native maps and vertex-interpolated quay soil in linear light. No compression, water, animation or unrelated surroundings.",
+     "visible": {
+      "TailRaft/drift": 4286,
+      "TailRaft/wicker": 192322
+     },
+     "scene": [
+      [
+       "TailRaft",
+       0,
+       0,
+       0
+      ]
+     ],
+     "geometry": "234ab14f67e95885e5be164f2b14c22d2de416031db437a0132a428419c82b74",
+     "soilSHA": "be911e6cdc4e4bc8f16f15127cea26875d4c6af94eebb63e4d41664e66d3bffd",
+     "recipe": "e3cb0127af0f72b4642c894ce9136c98995f0501938c94e19073f2778e7ff859",
+     "inputs": {
+      "estuary.py": "3424a4eabc8668d741b7141e3734d39e846520535a1c8451603dab2edfac8b75",
+      "marshboats.py": "deb130fc0bb0e262111141918f04534c821509d85958e21e0897f7eb074fbe52",
+      "portcraft.py": "7054737b1fc3a650d62830a6866529a4e32ba3a17e147d6926222b862dd02c8d",
+      "boarding.py": "4b6136e303d8d465cb57bb0fa445397213ecbe693b4474fdcb346eb297c20086",
+      "stock_trial.py": "aeff3fa90206af51480771d716589c189b99918ef75c53b3a2c4b526bd3b2cad",
+      "stock_lens.py": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101"
+     }
+    },
+    "current": {
+     "sha": "2ef7597b75d177972a4941525bc238d025a38c2f4789f1e4b767e1d5169c4e26",
+     "eye": [
+      0.549,
+      -0.357,
+      0.405
+     ],
+     "aim": [
+      0.548,
+      -0.302,
+      0.143
+     ],
+     "sun": [
+      0.5192475914955139,
+      -0.42937785387039185,
+      0.7389293313026428
+     ],
+     "lens": 48,
+     "width": 512,
+     "height": 384,
+     "ambientSamples": 12,
+     "covered": 196608,
+     "reverse": 0,
+     "materials": {
+      "wicker": [
+       "738180d41c11fe04205d2227e0296e85a9e7818d2596ca6b1b468cc852286a68",
+       "87e40220359a007ec8ef11fa98ad015012ece48efab9fee4245eba48fc8e7f3b"
+      ]
+     },
+     "pigments": {},
+     "exposed": [
+      {
+       "family": 0,
+       "operator": "TailRaft",
+       "pixels": 196608,
+       "reversePixels": 0,
+       "seenTriangles": 11,
+       "peakPixels": 88523,
+       "peak": [
+        "wicker",
+        238
+       ],
+       "largestDiscMM": 1099.11,
+       "largest": [
+        "wicker",
+        4
+       ]
+      }
+     ],
+     "note": "Local game near geometry. Native maps and vertex-interpolated quay soil in linear light. No compression, water, animation or unrelated surroundings.",
+     "visible": {
+      "TailRaft/wicker": 196608
+     },
+     "scene": [
+      [
+       "TailRaft",
+       0,
+       0,
+       0
+      ]
+     ],
+     "geometry": "31f9265b5fd489acd3ef43daebbfdf26101d18ed8b829fb0a5eaf9f6ed0bdb2c",
+     "soilSHA": "6836eed4695bf3844112726ab9a61bb8edf7aef98d8b598dbbcf69722b1031ff",
+     "recipe": "e3cb0127af0f72b4642c894ce9136c98995f0501938c94e19073f2778e7ff859",
+     "inputs": {
+      "estuary.py": "02540eb7eae56722a60f11a089f035b6d59bca24f1919807955af030a721b3f2",
+      "marshboats.py": "f9ce0591c24580b4133d63aa7ede93582012883a50c342949f55c693b71d25d2",
+      "portcraft.py": "5d58e595004c1a38ecaa9cf142ec405d796529165e9915d2878751f7823704b2",
+      "boarding.py": "2188f0817b13b0d293edc8a40718abbd6e1316cb686929d9fa6331675c6292f3",
+      "stock_trial.py": "aeff3fa90206af51480771d716589c189b99918ef75c53b3a2c4b526bd3b2cad",
+      "stock_lens.py": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101"
+     }
+    }
+   },
+   {
+    "key": "TwinDeck",
+    "comparison": {
+     "sha": "f2f73abfb0098480bf5dbf800e607657c6fa9b4505e942af87529709200d2e27",
+     "eye": [
+      1.461,
+      -2.876,
+      0.427
+     ],
+     "aim": [
+      0.935,
+      -2.286,
+      0.443
+     ],
+     "sun": [
+      0.6350941061973572,
+      -0.6798191070556641,
+      0.3667445182800293
+     ],
+     "lens": 35,
+     "width": 640,
+     "height": 480,
+     "ambientSamples": 12,
+     "covered": 301489,
+     "reverse": 0,
+     "materials": {
+      "endgrain": [
+       "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      ],
+      "drift": [
+       "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      ],
+      "cord": [
+       "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+       "6b3d538e3277958a0a0c2d79162b1db6d9035c4d8e68807db4a2a92fdd4feb7c"
+      ],
+      "oak": [
+       "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      ],
+      "cedar": [
+       "1b6c8ed9339abb9bc3a667dbcfb61e1147fbe6842942c578d034b528d27f627c",
+       "31fc7574c6967c521884a79de2eace4d001ab683029379c45662c0d05620b41c"
+      ]
+     },
+     "pigments": {},
+     "exposed": [
+      {
+       "family": 0,
+       "operator": "TwinDeck",
+       "pixels": 158453,
+       "reversePixels": 0,
+       "seenTriangles": 531,
+       "peakPixels": 28831,
+       "peak": [
+        "drift",
+        184
+       ],
+       "largestDiscMM": 229.01,
+       "largest": [
+        "drift",
+        639
+       ]
+      },
+      {
+       "family": 1,
+       "operator": "Float",
+       "pixels": 139801,
+       "reversePixels": 0,
+       "seenTriangles": 122,
+       "peakPixels": 25857,
+       "peak": [
+        "drift",
+        1307
+       ],
+       "largestDiscMM": 318.62,
+       "largest": [
+        "drift",
+        1299
+       ]
+      },
+      {
+       "family": 2,
+       "operator": "Float",
+       "pixels": 3235,
+       "reversePixels": 0,
+       "seenTriangles": 114,
+       "peakPixels": 195,
+       "peak": [
+        "cedar",
+        893
+       ],
+       "largestDiscMM": 286.67,
+       "largest": [
+        "drift",
+        2514
+       ]
+      }
+     ],
+     "note": "Local game near geometry. Native maps and vertex-interpolated quay soil in linear light. No compression, water, animation or unrelated surroundings.",
+     "visible": {
+      "TwinDeck/endgrain": 27993,
+      "TwinDeck/drift": 124012,
+      "TwinDeck/cord": 6448,
+      "Float/endgrain": 80,
+      "Float/drift": 564,
+      "Float/oak": 172,
+      "Float/cedar": 2488,
+      "Float/cord": 11
+     },
+     "scene": [
+      [
+       "TwinDeck",
+       0,
+       0,
+       0
+      ],
+      [
+       "Float",
+       0,
+       -1.58,
+       0
+      ],
+      [
+       "Float",
+       0,
+       1.58,
+       0
+      ]
+     ],
+     "geometry": "62ddc18c155a4fa28428e5513e75d0fc3c5865e0e4f99529ef40f914ec304d17",
+     "soilSHA": "77ee3beb12c831114654bb75b5144329e63de76870740971a10249ad273cad8c",
+     "recipe": "b22b383031fbf327dc9b7dd8efb0215504238011042767c50b63d7fee8943244",
+     "inputs": {
+      "estuary.py": "3424a4eabc8668d741b7141e3734d39e846520535a1c8451603dab2edfac8b75",
+      "marshboats.py": "deb130fc0bb0e262111141918f04534c821509d85958e21e0897f7eb074fbe52",
+      "portcraft.py": "7054737b1fc3a650d62830a6866529a4e32ba3a17e147d6926222b862dd02c8d",
+      "boarding.py": "4b6136e303d8d465cb57bb0fa445397213ecbe693b4474fdcb346eb297c20086",
+      "stock_trial.py": "aeff3fa90206af51480771d716589c189b99918ef75c53b3a2c4b526bd3b2cad",
+      "stock_lens.py": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101"
+     }
+    },
+    "current": {
+     "sha": "456fdf347940acdd87ef9a7dee2f20ad12ada9c3733018b3611fc20e8801d960",
+     "eye": [
+      1.461,
+      -2.876,
+      0.427
+     ],
+     "aim": [
+      0.935,
+      -2.286,
+      0.443
+     ],
+     "sun": [
+      0.6350941061973572,
+      -0.6798191070556641,
+      0.3667445182800293
+     ],
+     "lens": 35,
+     "width": 640,
+     "height": 480,
+     "ambientSamples": 12,
+     "covered": 305262,
+     "reverse": 0,
+     "materials": {
+      "endgrain": [
+       "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+       "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+      ],
+      "drift": [
+       "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+       "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+      ],
+      "oak": [
+       "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+       "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+      ],
+      "cord": [
+       "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+       "6b3d538e3277958a0a0c2d79162b1db6d9035c4d8e68807db4a2a92fdd4feb7c"
+      ],
+      "cedar": [
+       "1b6c8ed9339abb9bc3a667dbcfb61e1147fbe6842942c578d034b528d27f627c",
+       "31fc7574c6967c521884a79de2eace4d001ab683029379c45662c0d05620b41c"
+      ]
+     },
+     "pigments": {},
+     "exposed": [
+      {
+       "family": 0,
+       "operator": "TwinDeck",
+       "pixels": 182502,
+       "reversePixels": 0,
+       "seenTriangles": 192,
+       "peakPixels": 28840,
+       "peak": [
+        "drift",
+        184
+       ],
+       "largestDiscMM": 227.6,
+       "largest": [
+        "drift",
+        614
+       ]
+      },
+      {
+       "family": 1,
+       "operator": "Float",
+       "pixels": 122760,
+       "reversePixels": 0,
+       "seenTriangles": 51,
+       "peakPixels": 25857,
+       "peak": [
+        "drift",
+        1307
+       ],
+       "largestDiscMM": 318.62,
+       "largest": [
+        "drift",
+        1299
+       ]
+      }
+     ],
+     "note": "Local game near geometry. Native maps and vertex-interpolated quay soil in linear light. No compression, water, animation or unrelated surroundings.",
+     "visible": {
+      "TwinDeck/endgrain": 41467,
+      "TwinDeck/drift": 102804,
+      "TwinDeck/oak": 37711,
+      "TwinDeck/cord": 520,
+      "Float/endgrain": 80,
+      "Float/drift": 87552,
+      "Float/oak": 186,
+      "Float/cedar": 34942
+     },
+     "scene": [
+      [
+       "TwinDeck",
+       0,
+       0,
+       0
+      ],
+      [
+       "Float",
+       0,
+       -1.58,
+       0
+      ],
+      [
+       "Float",
+       0,
+       1.58,
+       0
+      ]
+     ],
+     "geometry": "84065c7719b8f5e6c09d4e22ed6f1708261eaa21f25db7e79ba5fcb96ffb2d11",
+     "soilSHA": "d5c75ed5508530fb73b3cf57b909172c9799c40d0a3df7b074a21235f117bf14",
+     "recipe": "b22b383031fbf327dc9b7dd8efb0215504238011042767c50b63d7fee8943244",
+     "inputs": {
+      "estuary.py": "b5fc6fe65bdaadebcf225b17b51e0d7ae0c492437e78f9e0e9c4f491a8b95800",
+      "marshboats.py": "2a99bf53edb1ed4060d6cfa2168f75e6c96d9a4d03448bc236be2e15edc52ce3",
+      "portcraft.py": "abc7416031ef6f2d176aa0aea57d36940fe82837b755fc9db7492f8c3e864400",
+      "boarding.py": "4b6136e303d8d465cb57bb0fa445397213ecbe693b4474fdcb346eb297c20086",
+      "stock_trial.py": "aeff3fa90206af51480771d716589c189b99918ef75c53b3a2c4b526bd3b2cad",
+      "stock_lens.py": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101"
+     }
+    }
+   }
+  ]
+ },
+ "scope": "Local unique pieces. Replaces preliminary boat measurements and contact deltas. Other placements are untested. The boat shoe comparison uses new shoe geometry with the old bed fallback because neither shoe existed in c83d846. Diagnostic render, native PNGs, vertex soil, shadows, sampled ambient and diffuse. No water, engine compression or material gloss.",
+ "versions": {
+  "v0": "c83d846 boat operators",
+  "v1": "initial L2-boat trial",
+  "v2": "mooring snap with bindings, before rail and stay changes",
+  "v3": "corrected rail, paired masthead leads",
+  "v4": "compact shoe heads on top of v3"
+ },
+ "inputs": {
+  "v0": {
+   "estuary.py": "3424a4eabc8668d741b7141e3734d39e846520535a1c8451603dab2edfac8b75",
+   "marshboats.py": "deb130fc0bb0e262111141918f04534c821509d85958e21e0897f7eb074fbe52",
+   "portcraft.py": "7054737b1fc3a650d62830a6866529a4e32ba3a17e147d6926222b862dd02c8d",
+   "boarding.py": "4b6136e303d8d465cb57bb0fa445397213ecbe693b4474fdcb346eb297c20086",
+   "stock_trial.py": "aeff3fa90206af51480771d716589c189b99918ef75c53b3a2c4b526bd3b2cad",
+   "stock_lens.py": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101"
+  },
+  "v1": {
+   "estuary.py": "b5fc6fe65bdaadebcf225b17b51e0d7ae0c492437e78f9e0e9c4f491a8b95800",
+   "marshboats.py": "dada82c61a84eb193bb23be093df08987e0f539d920d8b8638b0b16e4b48e013",
+   "portcraft.py": "fd3639d55520d7f737afc8ff7e946172fc66fc9e7af48799a5e3453ffb8c0cc8",
+   "boarding.py": "4b6136e303d8d465cb57bb0fa445397213ecbe693b4474fdcb346eb297c20086",
+   "stock_trial.py": "aeff3fa90206af51480771d716589c189b99918ef75c53b3a2c4b526bd3b2cad",
+   "stock_lens.py": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101"
+  },
+  "v2": {
+   "estuary.py": "b5fc6fe65bdaadebcf225b17b51e0d7ae0c492437e78f9e0e9c4f491a8b95800",
+   "marshboats.py": "2a99bf53edb1ed4060d6cfa2168f75e6c96d9a4d03448bc236be2e15edc52ce3",
+   "portcraft.py": "abc7416031ef6f2d176aa0aea57d36940fe82837b755fc9db7492f8c3e864400",
+   "boarding.py": "4b6136e303d8d465cb57bb0fa445397213ecbe693b4474fdcb346eb297c20086",
+   "stock_trial.py": "aeff3fa90206af51480771d716589c189b99918ef75c53b3a2c4b526bd3b2cad",
+   "stock_lens.py": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101"
+  },
+  "v3": {
+   "estuary.py": "02540eb7eae56722a60f11a089f035b6d59bca24f1919807955af030a721b3f2",
+   "marshboats.py": "f9ce0591c24580b4133d63aa7ede93582012883a50c342949f55c693b71d25d2",
+   "portcraft.py": "5d58e595004c1a38ecaa9cf142ec405d796529165e9915d2878751f7823704b2",
+   "boarding.py": "2188f0817b13b0d293edc8a40718abbd6e1316cb686929d9fa6331675c6292f3",
+   "stock_trial.py": "aeff3fa90206af51480771d716589c189b99918ef75c53b3a2c4b526bd3b2cad",
+   "stock_lens.py": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101"
+  },
+  "v4": {
+   "estuary.py": "02540eb7eae56722a60f11a089f035b6d59bca24f1919807955af030a721b3f2",
+   "marshboats.py": "f9ce0591c24580b4133d63aa7ede93582012883a50c342949f55c693b71d25d2",
+   "portcraft.py": "5d58e595004c1a38ecaa9cf142ec405d796529165e9915d2878751f7823704b2",
+   "boarding.py": "208458925fb6df22e676496adefcdcfc24bea7eb3195729a5212664a512a97bc",
+   "stock_trial.py": "aeff3fa90206af51480771d716589c189b99918ef75c53b3a2c4b526bd3b2cad",
+   "stock_lens.py": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101"
+  }
+ },
+ "files": {
+  "proof.py": "010a684cdcf2e42ebcebdebaf518a7cc1e97824b528832878ee446d22cba2f83",
+  "photos.py": "b22b383031fbf327dc9b7dd8efb0215504238011042767c50b63d7fee8943244",
+  "gap.py": "e3cb0127af0f72b4642c894ce9136c98995f0501938c94e19073f2778e7ff859",
+  "tests.py": "2c3fadc61baf503656bd0a970357e644e8ac4fd911bc2bd99b9f3fb1f917f12c",
+  "controls.py": "941a5db4db863821d1ac47823563e71d8e92356fb85a71ba7d8da81a155a54a3",
+  "rigcheck.py": "a01592b00cfcf5628c6e76b6edcec50a57429ba337bd9939d33f5501cd233692",
+  "test_rail_stock.py": "0842d385866702a69083caf75c09ac726da15c1ec6f2b66d339a94a8713d4f23",
+  "swept.py": "4dd0f958b0ba94fa0ba1038fb6462d9760f9fe1fccfe604e2a00d34287a598d3"
+ },
+ "cuts": [
+  {
+   "key": "BoatShoe",
+   "profile": "game",
+   "lod": 0,
+   "stages": {
+    "v1": {
+     "mesh": "e378b2734fb6b0714b3c44e1bae8df1114c8458906d7c9310faac67f7a698261",
+     "triangles": 1448,
+     "deltaFromCurrent": [
+      "iron"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v2": {
+     "mesh": "e378b2734fb6b0714b3c44e1bae8df1114c8458906d7c9310faac67f7a698261",
+     "triangles": 1448,
+     "deltaFromCurrent": [
+      "iron"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v3": {
+     "mesh": "e378b2734fb6b0714b3c44e1bae8df1114c8458906d7c9310faac67f7a698261",
+     "triangles": 1448,
+     "deltaFromCurrent": [
+      "iron"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v4": {
+     "mesh": "35b3f599f29d6b058f87c48a4d2b27b83f047abfc55f309a7204f9ad54cb17bd",
+     "triangles": 696,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    }
+   },
+   "current": {
+    "mesh": "35b3f599f29d6b058f87c48a4d2b27b83f047abfc55f309a7204f9ad54cb17bd",
+    "owners": "0d04bc08dc9eaaab8521a55b3c09a173e276f54321d0419c030ce46942e8192d",
+    "packed": {
+     "oak": [
+      64,
+      "ccda031944fdd3a26aba3d270edeea5920dd618991a9f5436dc74e6445d0e509"
+     ],
+     "endgrain": [
+      72,
+      "a734d046ff4a1f23a8ffac156180682e775197ff4cf3882a4176dca340f8f57e"
+     ],
+     "drift": [
+      160,
+      "747f2eb5b8477bb23c45c6591769193a345574c73e28a716f242990a36e8a78c"
+     ],
+     "iron": [
+      400,
+      "72efec99822678c7c67a66aca4bd5c5b3a66c64cf57df7d416ef3c5362e7ab29"
+     ]
+    },
+    "alerts": [],
+    "proof": {
+     "bearingAtPinMM": {
+      "n": 104,
+      "hits": 104,
+      "minimum": 27.779997,
+      "mean": 38.379688,
+      "maximum": 49.737213
+     },
+     "clearOverOakMM": {
+      "n": 17928,
+      "hits": 13606,
+      "minimum": 16.061068,
+      "mean": 32.251331,
+      "maximum": 152.648926
+     },
+     "exposedSamples": 0,
+     "supportFractionPerFoot": [
+      0.61,
+      0.624,
+      0.815,
+      0.795,
+      0.824,
+      0.808,
+      0.729,
+      0.747
+     ],
+     "capMM": {
+      "n": 104,
+      "hits": 104,
+      "minimum": 5.510449,
+      "mean": 7.137264,
+      "maximum": 9.460568
+     },
+     "exposedBackRays": {
+      "n": 104,
+      "hits": 104,
+      "minimum": -0.000358,
+      "mean": 3.1e-05,
+      "maximum": 0.000358
+     },
+     "headsMM": [
+      9.461,
+      8.151,
+      7.838,
+      8.505,
+      6.822,
+      6.685,
+      6.572,
+      7.415
+     ],
+     "seatEmbedAtPinMM": [
+      66.6022,
+      67.6837,
+      68.0044,
+      67.2918,
+      69.561,
+      69.762,
+      69.755,
+      68.5224
+     ]
+    }
+   },
+   "oldHeadsMM": [
+    9.488,
+    8.203,
+    7.874,
+    8.539,
+    6.857,
+    6.73,
+    6.577,
+    7.448
+   ],
+   "maxCentreChangeMM": 0.052
+  },
+  {
+   "key": "RaftShoe",
+   "profile": "game",
+   "lod": 0,
+   "stages": {
+    "v1": {
+     "mesh": "789dc81bc8d8cc55da7e4da28f741889051adf4a2cca66bd0741b7fefa36bb45",
+     "triangles": 1454,
+     "deltaFromCurrent": [
+      "endgrain",
+      "iron",
+      "oak"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v2": {
+     "mesh": "789dc81bc8d8cc55da7e4da28f741889051adf4a2cca66bd0741b7fefa36bb45",
+     "triangles": 1454,
+     "deltaFromCurrent": [
+      "endgrain",
+      "iron",
+      "oak"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": true,
+     "measured": {
+      "bearingAtPinMM": {
+       "n": 104,
+       "hits": 104,
+       "minimum": -2.925336,
+       "mean": 30.019274,
+       "maximum": 64.181267
+      },
+      "clearOverOakMM": {
+       "n": 17928,
+       "hits": 17235,
+       "minimum": -19.421577,
+       "mean": 42.768829,
+       "maximum": 147.014023
+      },
+      "exposedSamples": 1492,
+      "supportFractionPerFoot": [
+       0.183,
+       0.226,
+       0.813,
+       0.873,
+       1.0,
+       0.988,
+       0.664,
+       0.642
+      ],
+      "capMM": {
+       "n": 104,
+       "hits": 104,
+       "minimum": 5.980492,
+       "mean": 8.317074,
+       "maximum": 11.32834
+      },
+      "exposedBackRays": {
+       "n": 104,
+       "hits": 104,
+       "minimum": -0.000238,
+       "mean": 3.647454,
+       "maximum": 75.89328
+      },
+      "headsMM": [
+       8.02,
+       6.296,
+       11.121,
+       9.97,
+       7.183,
+       8.299,
+       7.934,
+       7.912
+      ],
+      "seatEmbedAtPinMM": [
+       67.7289,
+       69.5612,
+       65.125,
+       66.3485,
+       68.4936,
+       68.0145,
+       68.0265,
+       68.1573
+      ]
+     }
+    },
+    "v3": {
+     "mesh": "2b9998b9f5318859a745f36900f986bc304321046bb1628175904e76ef854550",
+     "triangles": 1456,
+     "deltaFromCurrent": [
+      "iron"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v4": {
+     "mesh": "fa6b9dfe9a6ebd2da76abf94ea3c58f90992b8a146d8f471712f7db7e4e878ae",
+     "triangles": 704,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    }
+   },
+   "current": {
+    "mesh": "fa6b9dfe9a6ebd2da76abf94ea3c58f90992b8a146d8f471712f7db7e4e878ae",
+    "owners": "af0102d5629ef80889b27536790d02514c38253e8b4036db409131caeea0462f",
+    "packed": {
+     "oak": [
+      72,
+      "400e6169b39dbbf0d625adf9842e92633290a5a1e035d95b91d36d8f9e794dff"
+     ],
+     "endgrain": [
+      72,
+      "1f8172b4b6c0690672354d4f2ae0d9a0ef535fa6a47945bf2290a74c6d6d5560"
+     ],
+     "drift": [
+      160,
+      "46c0597da636133c150e7578d30df83d4023aecace15c1125dcd65a4709181fd"
+     ],
+     "iron": [
+      400,
+      "45cf3db7da6c5bc0e1be5a181ee0718602dea8febce7909dd87173fe0e7ae754"
+     ]
+    },
+    "alerts": [],
+    "proof": {
+     "bearingAtPinMM": {
+      "n": 104,
+      "hits": 104,
+      "minimum": 7.916987,
+      "mean": 14.767927,
+      "maximum": 20.870209
+     },
+     "clearOverOakMM": {
+      "n": 17928,
+      "hits": 17404,
+      "minimum": 15.757918,
+      "mean": 60.195274,
+      "maximum": 134.753342
+     },
+     "exposedSamples": 0,
+     "supportFractionPerFoot": [
+      0.351,
+      0.373,
+      0.678,
+      0.711,
+      0.664,
+      0.723,
+      0.682,
+      0.71
+     ],
+     "capMM": {
+      "n": 104,
+      "hits": 104,
+      "minimum": 5.388737,
+      "mean": 7.732391,
+      "maximum": 11.065245
+     },
+     "exposedBackRays": {
+      "n": 104,
+      "hits": 104,
+      "minimum": -0.000358,
+      "mean": -1.7e-05,
+      "maximum": 0.000298
+     },
+     "headsMM": [
+      7.973,
+      6.275,
+      11.065,
+      9.932,
+      7.111,
+      8.265,
+      7.916,
+      7.866
+     ],
+     "seatEmbedAtPinMM": [
+      67.7223,
+      69.6049,
+      65.1979,
+      66.3822,
+      68.532,
+      68.0245,
+      68.0616,
+      68.179
+     ]
+    }
+   },
+   "oldHeadsMM": [
+    8.02,
+    6.296,
+    11.121,
+    9.97,
+    7.183,
+    8.299,
+    7.934,
+    7.912
+   ],
+   "maxCentreChangeMM": 0.072
+  },
+  {
+   "key": "Wherry",
+   "profile": "game",
+   "lod": 0,
+   "stages": {
+    "v0": {
+     "mesh": "719a3f59193ee07d26e9f218e1746a6f850722f97cd3c3619b62b4350d69fa87",
+     "triangles": 11327,
+     "deltaFromCurrent": [
+      "cord",
+      "drift",
+      "endgrain"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": false
+    },
+    "v1": {
+     "mesh": "c7da3b806ba5ec490f1f5f9eae55225c0ebc65edc84423bfd49658a8ac1206c1",
+     "triangles": 11285,
+     "deltaFromCurrent": [
+      "cord"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": false
+    },
+    "v2": {
+     "mesh": "cbd45b250972241886e4a265681340e690ad3cdc368132ea4600321e6675f379",
+     "triangles": 11829,
+     "deltaFromCurrent": [
+      "cord"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v3": {
+     "mesh": "a21babc8d6671e162e4b7f1e41c24f8f99c47d168ec77e7782a53bed58f93a6b",
+     "triangles": 12181,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    }
+   },
+   "current": {
+    "mesh": "a21babc8d6671e162e4b7f1e41c24f8f99c47d168ec77e7782a53bed58f93a6b",
+    "owners": "c537fd56210a202e0ae297fdd4cd9eddc459cd15dfd4fae29243bcaeffa903bb",
+    "packed": {
+     "drift": [
+      2229,
+      "99313f1f10b4d71a6653b778287aba48730f33b200a3c8bb18671af2f2f2323c"
+     ],
+     "oak": [
+      282,
+      "64cae6fbe345699ad9f218dbf9a6924908c54b0d83477a622eb430a30c759188"
+     ],
+     "endgrain": [
+      952,
+      "ceaa231a8af52c00978d2b01eff9340a50d644e435d2618132ce448c2cb624a9"
+     ],
+     "cedar": [
+      688,
+      "3d81b810b5b61ae1b92ae8b3ec002cd4711a0f5f231ff8cbd45fb678f21f5111"
+     ],
+     "lozenge": [
+      214,
+      "3a93f09c7159e7a9009809ec0290b17bbe570ea3afa4851d1c7241df1909f5f6"
+     ],
+     "cord": [
+      7816,
+      "711103213cdc2b517889a942b58f4fd9988ea97faf4545bcd6ce3f43c19a6f91"
+     ]
+    },
+    "alerts": [],
+    "proof": {
+     "centre": [
+      -0.342,
+      -0.303521,
+      2.70344
+     ],
+     "lowestPoint": [
+      0.115143,
+      -0.371263,
+      2.286582
+     ],
+     "minOverShoeLipM": 1.829582,
+     "minOverHighEndM": 1.783582,
+     "maxCordZ": 4.52604
+    }
+   }
+  },
+  {
+   "key": "TwinDeck",
+   "profile": "game",
+   "lod": 0,
+   "stages": {
+    "v0": {
+     "mesh": "edb02b2941fba6f8a974f7d507729608adc9a5e191718b74c14b2de0957fe997",
+     "triangles": 20413,
+     "deltaFromCurrent": [
+      "cord",
+      "drift",
+      "endgrain",
+      "oak"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": false,
+     "measured": {
+      "floatTopM": {
+       "n": 216,
+       "hits": 216,
+       "minimum": 0.359668,
+       "mean": 0.402916,
+       "maximum": 0.479454
+      },
+      "beamBottomM": {
+       "n": 216,
+       "hits": 216,
+       "minimum": 0.474145,
+       "mean": 0.497111,
+       "maximum": 0.51263
+      },
+      "unbridgedGapMM": {
+       "n": 216,
+       "hits": 216,
+       "minimum": 14.576912,
+       "mean": 94.195274,
+       "maximum": 150.88678
+      },
+      "oakLowerOverlapMM": {
+       "n": 216,
+       "hits": 0
+      },
+      "oakUpperOverlapMM": {
+       "n": 216,
+       "hits": 0
+      },
+      "joinedSamplesBySeat": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "seatsWithMeasuredBridge": 0
+     }
+    },
+    "v1": {
+     "mesh": "73e8b2d894fe6192707191171d274549dda8c7acaaf2f9b464616a34672c67c7",
+     "triangles": 20878,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": false
+    },
+    "v2": {
+     "mesh": "73e8b2d894fe6192707191171d274549dda8c7acaaf2f9b464616a34672c67c7",
+     "triangles": 20878,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v3": {
+     "mesh": "73e8b2d894fe6192707191171d274549dda8c7acaaf2f9b464616a34672c67c7",
+     "triangles": 20878,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    }
+   },
+   "current": {
+    "mesh": "73e8b2d894fe6192707191171d274549dda8c7acaaf2f9b464616a34672c67c7",
+    "owners": "4e31466ac7a83a35310a5168afeb8f3d74f389910179213caabc342b2fa7e736",
+    "packed": {
+     "endgrain": [
+      876,
+      "916636495c45097dfa2130009c742e0b152856c0516edca4905bef5cf3ed6575"
+     ],
+     "drift": [
+      1200,
+      "46fde36454445eea34d5c9853310e28ecd956a23f90152bfc2cc83f9a9d9ab75"
+     ],
+     "oak": [
+      740,
+      "d46365fa8a49b27e74e81e02184d4efc8d64e2546c4e405b6f023763ae90d496"
+     ],
+     "cord": [
+      18062,
+      "d222509d9e6a4a08ee493e579d1ab743ef8970790600bafbabaef5e317d86783"
+     ]
+    },
+    "alerts": [],
+    "proof": {
+     "floatTopM": {
+      "n": 216,
+      "hits": 216,
+      "minimum": 0.359668,
+      "mean": 0.402916,
+      "maximum": 0.479454
+     },
+     "beamBottomM": {
+      "n": 216,
+      "hits": 216,
+      "minimum": 0.474145,
+      "mean": 0.497111,
+      "maximum": 0.51263
+     },
+     "unbridgedGapMM": {
+      "n": 216,
+      "hits": 216,
+      "minimum": 14.576912,
+      "mean": 94.195274,
+      "maximum": 150.88678
+     },
+     "oakLowerOverlapMM": {
+      "n": 216,
+      "hits": 216,
+      "minimum": 4.927874,
+      "mean": 13.582741,
+      "maximum": 30.905128
+     },
+     "oakUpperOverlapMM": {
+      "n": 216,
+      "hits": 216,
+      "minimum": -6.343603,
+      "mean": 8.091267,
+      "maximum": 30.166864
+     },
+     "joinedSamplesBySeat": [
+      15,
+      6,
+      6,
+      6,
+      6,
+      10,
+      9,
+      9,
+      6,
+      9,
+      6,
+      15
+     ],
+     "seatsWithMeasuredBridge": 12
+    }
+   }
+  },
+  {
+   "key": "TailRaft",
+   "profile": "game",
+   "lod": 0,
+   "stages": {
+    "v0": {
+     "mesh": "234ab14f67e95885e5be164f2b14c22d2de416031db437a0132a428419c82b74",
+     "triangles": 5546,
+     "deltaFromCurrent": [
+      "cord",
+      "wicker"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": false,
+     "measured": {
+      "wicker": {
+       "n": 15579,
+       "hits": 2249,
+       "minimum": 0.1219,
+       "mean": 0.145577,
+       "maximum": 0.158321
+      },
+      "whole": {
+       "n": 15579,
+       "hits": 15579,
+       "minimum": 0.056449,
+       "mean": 0.112801,
+       "maximum": 0.158321
+      },
+      "belowWaterOrMissing": 0,
+      "missesByJoint": [
+       1251,
+       1731,
+       1731,
+       1685,
+       577,
+       1178,
+       1731,
+       1731,
+       1715
+      ]
+     }
+    },
+    "v1": {
+     "mesh": "37a877eb2a7d2b2d5721151586333f2f536d1b28c49ba34ff66307679443ce0e",
+     "triangles": 5562,
+     "deltaFromCurrent": [
+      "cord"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": false
+    },
+    "v2": {
+     "mesh": "31f9265b5fd489acd3ef43daebbfdf26101d18ed8b829fb0a5eaf9f6ed0bdb2c",
+     "triangles": 6470,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v3": {
+     "mesh": "31f9265b5fd489acd3ef43daebbfdf26101d18ed8b829fb0a5eaf9f6ed0bdb2c",
+     "triangles": 6470,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    }
+   },
+   "current": {
+    "mesh": "31f9265b5fd489acd3ef43daebbfdf26101d18ed8b829fb0a5eaf9f6ed0bdb2c",
+    "owners": "65fb72470be10a55b3c421e544fc0053c0acf5c79a2260a20e642ae7689b2e40",
+    "packed": {
+     "endgrain": [
+      268,
+      "cf398e778144551c41cbd353f681963eb76f767ce7f5d7e629376bfe6629ca81"
+     ],
+     "drift": [
+      214,
+      "781c207475eb06b0d1fc9601e2a68a84619b8edffa40937e43e41f8d51bdf723"
+     ],
+     "cord": [
+      5516,
+      "3478a2a2b8b4f4a430bed4afbd2380f49755d420aa6fbb209c14b45715c326cb"
+     ],
+     "oak": [
+      44,
+      "3106c68a8d06b5873c458bf88745d62e576a16d591e01164f9c513d436d0b17d"
+     ],
+     "wicker": [
+      428,
+      "cd117fa5969ae3a1d0fe528191b62ac5faaad50268478f466b9d4c8236ba2956"
+     ]
+    },
+    "alerts": [],
+    "proof": {
+     "wicker": {
+      "n": 15579,
+      "hits": 15579,
+      "minimum": 0.129841,
+      "mean": 0.134172,
+      "maximum": 0.158321
+     },
+     "whole": {
+      "n": 15579,
+      "hits": 15579,
+      "minimum": 0.129841,
+      "mean": 0.134172,
+      "maximum": 0.158321
+     },
+     "belowWaterOrMissing": 0,
+     "missesByJoint": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "key": "BoatShoe",
+   "profile": "game",
+   "lod": 1,
+   "stages": {
+    "v1": {
+     "mesh": "62160914e648a143bab94d16ceab24f733f55ebb55f9146f6f94389be58a388c",
+     "triangles": 72,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v2": {
+     "mesh": "62160914e648a143bab94d16ceab24f733f55ebb55f9146f6f94389be58a388c",
+     "triangles": 72,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v3": {
+     "mesh": "62160914e648a143bab94d16ceab24f733f55ebb55f9146f6f94389be58a388c",
+     "triangles": 72,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v4": {
+     "mesh": "62160914e648a143bab94d16ceab24f733f55ebb55f9146f6f94389be58a388c",
+     "triangles": 72,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    }
+   },
+   "current": {
+    "mesh": "62160914e648a143bab94d16ceab24f733f55ebb55f9146f6f94389be58a388c",
+    "owners": "a7522b7bd302a51adb75699c5a113d59e76d9d37b4f270efe120d6baf5872fa2",
+    "packed": {
+     "oak": [
+      16,
+      "40019986e04eb7575c2980e7ddfca1f6e8b256b1ac660714487c2a304bb09dbf"
+     ],
+     "endgrain": [
+      24,
+      "0c7511bca4f94834557764d6e2c0969f14d522432177f04412e5c9620a43fd8c"
+     ],
+     "drift": [
+      32,
+      "53d648e783375c2180d03b8343db3b6875f9549d5c0cbabae7d0cbfd9a9e99e3"
+     ]
+    },
+    "alerts": [],
+    "proof": {
+     "bearingAtPinMM": {
+      "n": 104,
+      "hits": 104,
+      "minimum": 29.791355,
+      "mean": 40.496208,
+      "maximum": 51.334442
+     },
+     "clearOverOakMM": {
+      "n": 17928,
+      "hits": 13883,
+      "minimum": 16.460896,
+      "mean": 32.823071,
+      "maximum": 154.886002
+     },
+     "exposedSamples": 0,
+     "supportFractionPerFoot": [
+      0.63,
+      0.644,
+      0.822,
+      0.808,
+      0.852,
+      0.815,
+      0.78,
+      0.766
+     ]
+    }
+   }
+  },
+  {
+   "key": "RaftShoe",
+   "profile": "game",
+   "lod": 1,
+   "stages": {
+    "v1": {
+     "mesh": "0a09b7f62a34e04b02bbeb55ca1badd96119b33bfdd72ee6a4a6fdc438e6ac2c",
+     "triangles": 72,
+     "deltaFromCurrent": [
+      "endgrain",
+      "oak"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v2": {
+     "mesh": "0a09b7f62a34e04b02bbeb55ca1badd96119b33bfdd72ee6a4a6fdc438e6ac2c",
+     "triangles": 72,
+     "deltaFromCurrent": [
+      "endgrain",
+      "oak"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": true,
+     "measured": {
+      "bearingAtPinMM": {
+       "n": 104,
+       "hits": 104,
+       "minimum": -1.446128,
+       "mean": 31.224091,
+       "maximum": 63.144028
+      },
+      "clearOverOakMM": {
+       "n": 17928,
+       "hits": 17415,
+       "minimum": -19.346952,
+       "mean": 44.804123,
+       "maximum": 146.770233
+      },
+      "exposedSamples": 1358,
+      "supportFractionPerFoot": [
+       0.232,
+       0.249,
+       0.831,
+       0.903,
+       1.0,
+       0.988,
+       0.723,
+       0.683
+      ]
+     }
+    },
+    "v3": {
+     "mesh": "f189977b14b63bbfd6ecbca2305e9bc5bf824eafeb65aa7531a28f9f59966791",
+     "triangles": 72,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v4": {
+     "mesh": "f189977b14b63bbfd6ecbca2305e9bc5bf824eafeb65aa7531a28f9f59966791",
+     "triangles": 72,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    }
+   },
+   "current": {
+    "mesh": "f189977b14b63bbfd6ecbca2305e9bc5bf824eafeb65aa7531a28f9f59966791",
+    "owners": "a7522b7bd302a51adb75699c5a113d59e76d9d37b4f270efe120d6baf5872fa2",
+    "packed": {
+     "oak": [
+      16,
+      "214cdc91218f0b0f6284d85519a6902314a12d062742a4ec4e5d8b7e206a6fe0"
+     ],
+     "endgrain": [
+      24,
+      "797609222272c644f64fe5e4b63ffaf9a3debdd3bc72c208688dbeefffbbb62e"
+     ],
+     "drift": [
+      32,
+      "decbb6ea7848b9d45c791a245699e05cc3ae7ed605b9af948359caa7def04bac"
+     ]
+    },
+    "alerts": [],
+    "proof": {
+     "bearingAtPinMM": {
+      "n": 104,
+      "hits": 104,
+      "minimum": 10.265827,
+      "mean": 16.125957,
+      "maximum": 22.068262
+     },
+     "clearOverOakMM": {
+      "n": 17928,
+      "hits": 17496,
+      "minimum": 15.202165,
+      "mean": 61.94466,
+      "maximum": 133.905884
+     },
+     "exposedSamples": 0,
+     "supportFractionPerFoot": [
+      0.391,
+      0.398,
+      0.692,
+      0.739,
+      0.687,
+      0.728,
+      0.696,
+      0.706
+     ]
+    }
+   }
+  },
+  {
+   "key": "Wherry",
+   "profile": "game",
+   "lod": 1,
+   "stages": {
+    "v0": {
+     "mesh": "ff128a310d106792a0af50b5111ac9ff827fcae33f4b1423ceb86f52da7f26aa",
+     "triangles": 1204,
+     "deltaFromCurrent": [
+      "cord",
+      "drift"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": false
+    },
+    "v1": {
+     "mesh": "61e52d129b971a4682e6fa3ef5489dced3be6ae95770bc90c0587bc1510c68de",
+     "triangles": 1204,
+     "deltaFromCurrent": [
+      "cord"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": false
+    },
+    "v2": {
+     "mesh": "61e52d129b971a4682e6fa3ef5489dced3be6ae95770bc90c0587bc1510c68de",
+     "triangles": 1204,
+     "deltaFromCurrent": [
+      "cord"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v3": {
+     "mesh": "fd2b5085d0c76bd3de4b3505dad00b327123d5de5a2165f3f000effd82e9aa2b",
+     "triangles": 1204,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    }
+   },
+   "current": {
+    "mesh": "fd2b5085d0c76bd3de4b3505dad00b327123d5de5a2165f3f000effd82e9aa2b",
+    "owners": "d43016321d62768c7e002be74e94c6a4743d797124f81d86f3622474f1382eb6",
+    "packed": {
+     "drift": [
+      496,
+      "925ea4a3276154ec210bf414a4ad9172bc5ea6d6d98f65a0edd1d60a5724d9ef"
+     ],
+     "oak": [
+      132,
+      "006f64d92284c3a42f156a66d76a60dbfe35732c9a1482f45ad32dc6f845d4c1"
+     ],
+     "cedar": [
+      352,
+      "133191a0405583becbdc49201b6844dd815a230ffefc5f6483dd76733b79df92"
+     ],
+     "endgrain": [
+      132,
+      "13743ce51eb3469976f78975d1f6c025a7d51e2e8bb2e4898f0feaad16a52e4a"
+     ],
+     "lozenge": [
+      32,
+      "d27e94f54ea8cbaabb8844679fc7377a9d20797f18868022b1f16f64ce9d9d37"
+     ],
+     "cord": [
+      60,
+      "340965b805f6a9c84f5a4fd4adb94f4f60b4cdbf0dc9cdb9b55a436a0c47cba7"
+     ]
+    },
+    "alerts": [],
+    "proof": {
+     "centre": [
+      -0.342,
+      0.310962,
+      2.714793
+     ],
+     "lowestPoint": [
+      0.115143,
+      0.355284,
+      2.290411
+     ],
+     "minOverShoeLipM": 1.833411,
+     "minOverHighEndM": 1.787411,
+     "maxCordZ": 4.52604
+    }
+   }
+  },
+  {
+   "key": "TwinDeck",
+   "profile": "game",
+   "lod": 1,
+   "stages": {
+    "v0": {
+     "mesh": "c60345f0ad1e1fd1d5357306181f72c0df818f355b92c1d04f5b9d87b37b20fa",
+     "triangles": 1864,
+     "deltaFromCurrent": [
+      "drift",
+      "endgrain",
+      "oak"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": false,
+     "measured": {
+      "floatTopM": {
+       "n": 216,
+       "hits": 216,
+       "minimum": 0.361136,
+       "mean": 0.405846,
+       "maximum": 0.490249
+      },
+      "beamBottomM": {
+       "n": 216,
+       "hits": 216,
+       "minimum": 0.497465,
+       "mean": 0.506661,
+       "maximum": 0.521396
+      },
+      "unbridgedGapMM": {
+       "n": 216,
+       "hits": 216,
+       "minimum": 11.691332,
+       "mean": 100.814415,
+       "maximum": 158.201462
+      },
+      "oakLowerOverlapMM": {
+       "n": 216,
+       "hits": 0
+      },
+      "oakUpperOverlapMM": {
+       "n": 216,
+       "hits": 0
+      },
+      "joinedSamplesBySeat": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "seatsWithMeasuredBridge": 0
+     }
+    },
+    "v1": {
+     "mesh": "05c3e234b1d6ae5d396a12918742129b63101dfdba05c400e08f4d579f8390d4",
+     "triangles": 2404,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": false
+    },
+    "v2": {
+     "mesh": "05c3e234b1d6ae5d396a12918742129b63101dfdba05c400e08f4d579f8390d4",
+     "triangles": 2404,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v3": {
+     "mesh": "05c3e234b1d6ae5d396a12918742129b63101dfdba05c400e08f4d579f8390d4",
+     "triangles": 2404,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    }
+   },
+   "current": {
+    "mesh": "05c3e234b1d6ae5d396a12918742129b63101dfdba05c400e08f4d579f8390d4",
+    "owners": "601566d59c38870d5b97d9a89c0bbc8974b54b781630cc7d3e03451b5676f59c",
+    "packed": {
+     "drift": [
+      1080,
+      "fe8fd8a3b5f3d5be0a40c256996eded877ae54a4f1b62298836e4816516b0c25"
+     ],
+     "oak": [
+      360,
+      "6e027e88c4faa5ac258f4afb981c96d189407745a2628fa026e694583c40c22d"
+     ],
+     "endgrain": [
+      196,
+      "719a520098b55501f18bae83dfb70929e0cb0f47fe0004a55aeb254a2823648c"
+     ],
+     "cord": [
+      768,
+      "90cd69b46d7d10111d39c3cc54bc17e3a0de8f04c096cbbee9b8c02ba8d28d68"
+     ]
+    },
+    "alerts": [],
+    "proof": {
+     "floatTopM": {
+      "n": 216,
+      "hits": 216,
+      "minimum": 0.361136,
+      "mean": 0.405846,
+      "maximum": 0.490249
+     },
+     "beamBottomM": {
+      "n": 216,
+      "hits": 216,
+      "minimum": 0.497465,
+      "mean": 0.506661,
+      "maximum": 0.521396
+     },
+     "unbridgedGapMM": {
+      "n": 216,
+      "hits": 216,
+      "minimum": 11.691332,
+      "mean": 100.814415,
+      "maximum": 158.201462
+     },
+     "oakLowerOverlapMM": {
+      "n": 216,
+      "hits": 216,
+      "minimum": 11.859775,
+      "mean": 17.632605,
+      "maximum": 45.874359
+     },
+     "oakUpperOverlapMM": {
+      "n": 216,
+      "hits": 216,
+      "minimum": -14.428139,
+      "mean": -0.851234,
+      "maximum": 9.263515
+     },
+     "joinedSamplesBySeat": [
+      12,
+      9,
+      6,
+      9,
+      12,
+      6,
+      9,
+      6,
+      6,
+      9,
+      6,
+      8
+     ],
+     "seatsWithMeasuredBridge": 12
+    }
+   }
+  },
+  {
+   "key": "TailRaft",
+   "profile": "game",
+   "lod": 1,
+   "stages": {
+    "v0": {
+     "mesh": "c13a257200d748459bde7ac7f5ea6aa48587b1f172c375325d49f53cd5ab3a69",
+     "triangles": 1048,
+     "deltaFromCurrent": [
+      "wicker"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": false,
+     "measured": {
+      "wicker": {
+       "n": 15579,
+       "hits": 2185,
+       "minimum": 0.114098,
+       "mean": 0.146695,
+       "maximum": 0.162923
+      },
+      "whole": {
+       "n": 15579,
+       "hits": 15579,
+       "minimum": 0.002039,
+       "mean": 0.097778,
+       "maximum": 0.162923
+      },
+      "belowWaterOrMissing": 0,
+      "missesByJoint": [
+       1386,
+       1731,
+       1640,
+       1661,
+       779,
+       1031,
+       1731,
+       1731,
+       1704
+      ]
+     }
+    },
+    "v1": {
+     "mesh": "ad480b209fc0e937e86732b34c6f3ff09ab29d9dd706629b238e518d27ecad23",
+     "triangles": 1060,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": false
+    },
+    "v2": {
+     "mesh": "ad480b209fc0e937e86732b34c6f3ff09ab29d9dd706629b238e518d27ecad23",
+     "triangles": 1060,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v3": {
+     "mesh": "ad480b209fc0e937e86732b34c6f3ff09ab29d9dd706629b238e518d27ecad23",
+     "triangles": 1060,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    }
+   },
+   "current": {
+    "mesh": "ad480b209fc0e937e86732b34c6f3ff09ab29d9dd706629b238e518d27ecad23",
+    "owners": "33b6b241bd582d3e97304c2e7da03ded975a052179f9d9d4e42a56877d5cb711",
+    "packed": {
+     "drift": [
+      128,
+      "6f2615f2767d589da3f7ada4778731fb4c63e5b6be0ab2ec93958eb13873678a"
+     ],
+     "cord": [
+      768,
+      "1e0faf6d3d03a82bb3e8906896d2b58f98720ae22d33b7b93fed912bbbc16e78"
+     ],
+     "oak": [
+      32,
+      "ba44fc1578274f5250074711b6d393a414fce45a06d55339b26a52575f0f0738"
+     ],
+     "wicker": [
+      132,
+      "14ef6e33dfb8f05dfe5e0a01a573cb0b77372d1c2a4b68211192d0cb897e62c2"
+     ]
+    },
+    "alerts": [],
+    "proof": {
+     "wicker": {
+      "n": 15579,
+      "hits": 15579,
+      "minimum": 0.129758,
+      "mean": 0.13428,
+      "maximum": 0.162923
+     },
+     "whole": {
+      "n": 15579,
+      "hits": 15579,
+      "minimum": 0.129758,
+      "mean": 0.13428,
+      "maximum": 0.162923
+     },
+     "belowWaterOrMissing": 0,
+     "missesByJoint": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "key": "BoatShoe",
+   "profile": "source",
+   "lod": 0,
+   "stages": {
+    "v1": {
+     "mesh": "3659d0228eab9b797118d440cf4af27d7a4192d397935a28528739e494689d87",
+     "triangles": 2974,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v2": {
+     "mesh": "3659d0228eab9b797118d440cf4af27d7a4192d397935a28528739e494689d87",
+     "triangles": 2974,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v3": {
+     "mesh": "3659d0228eab9b797118d440cf4af27d7a4192d397935a28528739e494689d87",
+     "triangles": 2974,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v4": {
+     "mesh": "3659d0228eab9b797118d440cf4af27d7a4192d397935a28528739e494689d87",
+     "triangles": 2974,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    }
+   },
+   "current": {
+    "mesh": "3659d0228eab9b797118d440cf4af27d7a4192d397935a28528739e494689d87",
+    "owners": "abb28164172e0b312a4a827ff9baa2219f298d623b9ea4397e43348bc7d14596",
+    "packed": {
+     "oak": [
+      482,
+      "4c6ca625783909e78f1874c64895ed5e9e58e7828b4fc8bc054429195e154423"
+     ],
+     "endgrain": [
+      88,
+      "7cc9b8864248d7c69d0f97d70512d9709b8613db9ca8c95472e18264a303a0a9"
+     ],
+     "drift": [
+      1252,
+      "739432b503c359de008d336222e5e24c8af51fef6049ab7cdb27fa6c60b245d1"
+     ],
+     "iron": [
+      1152,
+      "17122d6682c853e50c8bd20daa702b247e38d46bd3cc2b209407c34089e51502"
+     ]
+    },
+    "alerts": [
+     "drift halfReversal 1"
+    ],
+    "proof": {
+     "bearingAtPinMM": {
+      "n": 104,
+      "hits": 104,
+      "minimum": -85.369347,
+      "mean": -62.021233,
+      "maximum": 41.167557
+     },
+     "clearOverOakMM": {
+      "n": 17928,
+      "hits": 13608,
+      "minimum": 15.767336,
+      "mean": 102.14064,
+      "maximum": 157.852524
+     },
+     "exposedSamples": 0,
+     "supportFractionPerFoot": [
+      0.366,
+      0.379,
+      0.115,
+      0.094,
+      0.468,
+      0.471,
+      0.106,
+      0.106
+     ],
+     "capMM": {
+      "n": 104,
+      "hits": 104,
+      "minimum": 6.335855,
+      "mean": 7.867984,
+      "maximum": 9.297013
+     },
+     "exposedBackRays": {
+      "n": 104,
+      "hits": 104,
+      "minimum": -0.000238,
+      "mean": 0.0,
+      "maximum": 0.000238
+     },
+     "headsMM": [
+      8.399,
+      8.875,
+      6.886,
+      8.31,
+      7.047,
+      8.917,
+      6.756,
+      7.77
+     ],
+     "seatEmbedAtPinMM": [
+      67.6069,
+      67.0079,
+      68.9868,
+      67.4897,
+      69.3542,
+      67.5261,
+      69.5047,
+      68.132
+     ]
+    }
+   }
+  },
+  {
+   "key": "RaftShoe",
+   "profile": "source",
+   "lod": 0,
+   "stages": {
+    "v1": {
+     "mesh": "303a35aa31ec7bd872bbff3d1c007b98596e1c02620ef108f67278f2f943e38d",
+     "triangles": 3118,
+     "deltaFromCurrent": [
+      "endgrain",
+      "iron",
+      "oak"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v2": {
+     "mesh": "303a35aa31ec7bd872bbff3d1c007b98596e1c02620ef108f67278f2f943e38d",
+     "triangles": 3118,
+     "deltaFromCurrent": [
+      "endgrain",
+      "iron",
+      "oak"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": true,
+     "measured": {
+      "bearingAtPinMM": {
+       "n": 104,
+       "hits": 104,
+       "minimum": -73.337196,
+       "mean": -0.529475,
+       "maximum": 63.211323
+      },
+      "clearOverOakMM": {
+       "n": 17928,
+       "hits": 16939,
+       "minimum": -17.787218,
+       "mean": 65.689087,
+       "maximum": 157.301666
+      },
+      "exposedSamples": 1405,
+      "supportFractionPerFoot": [
+       0.184,
+       0.217,
+       0.552,
+       0.057,
+       0.587,
+       0.719,
+       0.599,
+       0.485
+      ],
+      "capMM": {
+       "n": 104,
+       "hits": 104,
+       "minimum": 5.952001,
+       "mean": 7.769612,
+       "maximum": 10.1794
+      },
+      "exposedBackRays": {
+       "n": 104,
+       "hits": 104,
+       "minimum": -0.000358,
+       "mean": 6.559872,
+       "maximum": 75.893341
+      },
+      "headsMM": [
+       7.699,
+       6.363,
+       9.957,
+       8.781,
+       6.928,
+       7.524,
+       7.032,
+       7.996
+      ],
+      "seatEmbedAtPinMM": [
+       68.0504,
+       69.4942,
+       66.2886,
+       67.5378,
+       68.7484,
+       68.7893,
+       68.9277,
+       68.0738
+      ]
+     }
+    },
+    "v3": {
+     "mesh": "863a0af9e1477c2426c3c8c85dfd5bdc3c685abb308f82bb0bb94678ccd4524c",
+     "triangles": 3152,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v4": {
+     "mesh": "863a0af9e1477c2426c3c8c85dfd5bdc3c685abb308f82bb0bb94678ccd4524c",
+     "triangles": 3152,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    }
+   },
+   "current": {
+    "mesh": "863a0af9e1477c2426c3c8c85dfd5bdc3c685abb308f82bb0bb94678ccd4524c",
+    "owners": "0b56714e37ecf1724023c96c63cd8df44110aee090c05c412833b26d8d2d4e30",
+    "packed": {
+     "oak": [
+      626,
+      "d7bca8a52e6f579263b4e6115c24f32b2a845ef1d6e0df487e47b898a09187d4"
+     ],
+     "endgrain": [
+      88,
+      "1d949d539d1a7ba09380d78b590f60c7b30fcb3b705e6218edd542737d3c14eb"
+     ],
+     "drift": [
+      1286,
+      "db16ea7781a2e66938fd7367e7f9f4038d8f4708340ba212a929fef973460cee"
+     ],
+     "iron": [
+      1152,
+      "3c8857196bff75fe605ce00063746756d9015eeaee09cf2aa7862cc9c9b48441"
+     ]
+    },
+    "alerts": [
+     "drift halfReversal 1"
+    ],
+    "proof": {
+     "bearingAtPinMM": {
+      "n": 104,
+      "hits": 104,
+      "minimum": 7.603109,
+      "mean": 13.73723,
+      "maximum": 20.38312
+     },
+     "clearOverOakMM": {
+      "n": 17928,
+      "hits": 17405,
+      "minimum": 17.608881,
+      "mean": 73.723915,
+      "maximum": 158.482437
+     },
+     "exposedSamples": 0,
+     "supportFractionPerFoot": [
+      0.295,
+      0.284,
+      0.405,
+      0.428,
+      0.666,
+      0.69,
+      0.441,
+      0.566
+     ],
+     "capMM": {
+      "n": 104,
+      "hits": 104,
+      "minimum": 5.952001,
+      "mean": 7.769612,
+      "maximum": 10.1794
+     },
+     "exposedBackRays": {
+      "n": 104,
+      "hits": 104,
+      "minimum": -0.000358,
+      "mean": -1.9e-05,
+      "maximum": 0.000298
+     },
+     "headsMM": [
+      7.699,
+      6.363,
+      9.957,
+      8.781,
+      6.928,
+      7.524,
+      7.032,
+      7.996
+     ],
+     "seatEmbedAtPinMM": [
+      68.0504,
+      69.4942,
+      66.2886,
+      67.5378,
+      68.7484,
+      68.7893,
+      68.9277,
+      68.0738
+     ]
+    }
+   }
+  },
+  {
+   "key": "Wherry",
+   "profile": "source",
+   "lod": 0,
+   "stages": {
+    "v0": {
+     "mesh": "ab0ff4b62161558eb0681b1abed289724f3c4d7d8957ca174160022bfc076429",
+     "triangles": 54528,
+     "deltaFromCurrent": [
+      "cord",
+      "drift",
+      "endgrain",
+      "oak"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": false
+    },
+    "v1": {
+     "mesh": "6490f8737e3ac3602b59b6a7be63c6ca8e16e1f79327225804c6d6779007489e",
+     "triangles": 55128,
+     "deltaFromCurrent": [
+      "cord"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": false
+    },
+    "v2": {
+     "mesh": "90ae6eadd0cc89d0c043a3ac7315d3b49b996927e43074677caca5867de85ecd",
+     "triangles": 57688,
+     "deltaFromCurrent": [
+      "cord"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v3": {
+     "mesh": "070c44b431558ebf7e8bb1491289b4e1aa0e526f5e304fb9f9dcce6d3682e062",
+     "triangles": 59608,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    }
+   },
+   "current": {
+    "mesh": "070c44b431558ebf7e8bb1491289b4e1aa0e526f5e304fb9f9dcce6d3682e062",
+    "owners": "fecc5a0d94c8179e5bd39416ea04c9d1c75939abc6dc0556dcec92a956503d59",
+    "packed": {
+     "drift": [
+      16021,
+      "8d9d0683de700a97c99e261eee5de4bc751b68d3f5e9d8997e307cbf05f10c52"
+     ],
+     "oak": [
+      5721,
+      "fa402dc16f57cc7a8ce3e218f3ec240c5ce6d27bdb8219042ef3703ec2ceaf84"
+     ],
+     "endgrain": [
+      2484,
+      "d38ab05268cf0cab8a18beb52d8f121d45547e71f004a1d6662388d23f81e3db"
+     ],
+     "cedar": [
+      19872,
+      "db5dd66419a33400fc9d118d82cac8cebe4f174cd905341cd2e9788e9cc6564d"
+     ],
+     "lozenge": [
+      338,
+      "9731f4abb36478934bd0c390a3f03d63a854fddef7ca02d5e64573fbf091426b"
+     ],
+     "cord": [
+      15172,
+      "1ecbc399756ebd478a8560f39a324074b80c6f2cb2e6f69d9a8cdda055f14a1a"
+     ]
+    },
+    "alerts": [
+     "drift halfCollapse 256",
+     "drift halfReversal 1"
+    ],
+    "proof": {
+     "centre": [
+      -0.342,
+      -0.303417,
+      2.700442
+     ],
+     "lowestPoint": [
+      0.115143,
+      0.368406,
+      2.283439
+     ],
+     "minOverShoeLipM": 1.826439,
+     "minOverHighEndM": 1.780439,
+     "maxCordZ": 4.52604
+    }
+   }
+  },
+  {
+   "key": "TwinDeck",
+   "profile": "source",
+   "lod": 0,
+   "stages": {
+    "v0": {
+     "mesh": "c679dfb99339c2ca54d0cd7b52fbe35b7d4b5b83b809f58db58eb1764298e356",
+     "triangles": 71003,
+     "deltaFromCurrent": [
+      "cord",
+      "drift",
+      "endgrain",
+      "oak"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": false,
+     "measured": {
+      "floatTopM": {
+       "n": 216,
+       "hits": 216,
+       "minimum": 0.359689,
+       "mean": 0.40297,
+       "maximum": 0.48136
+      },
+      "beamBottomM": {
+       "n": 216,
+       "hits": 216,
+       "minimum": 0.475641,
+       "mean": 0.495179,
+       "maximum": 0.508395
+      },
+      "unbridgedGapMM": {
+       "n": 216,
+       "hits": 216,
+       "minimum": 14.522195,
+       "mean": 92.208916,
+       "maximum": 147.230865
+      },
+      "oakLowerOverlapMM": {
+       "n": 216,
+       "hits": 0
+      },
+      "oakUpperOverlapMM": {
+       "n": 216,
+       "hits": 0
+      },
+      "joinedSamplesBySeat": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "seatsWithMeasuredBridge": 0
+     }
+    },
+    "v1": {
+     "mesh": "1d733f826a8dde1c2d74f906fff728cc1fcb96b14040a327d3103fa631200b35",
+     "triangles": 87125,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": false
+    },
+    "v2": {
+     "mesh": "1d733f826a8dde1c2d74f906fff728cc1fcb96b14040a327d3103fa631200b35",
+     "triangles": 87125,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v3": {
+     "mesh": "1d733f826a8dde1c2d74f906fff728cc1fcb96b14040a327d3103fa631200b35",
+     "triangles": 87125,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    }
+   },
+   "current": {
+    "mesh": "1d733f826a8dde1c2d74f906fff728cc1fcb96b14040a327d3103fa631200b35",
+    "owners": "2e87d3001c6498d00501d2fc5d4f8690aa7d417b471628015ca01f2890c43940",
+    "packed": {
+     "endgrain": [
+      2552,
+      "0170a9263b3e9f90686f492877e896a1b001d48f8994c924a63fb22e47e2c99b"
+     ],
+     "drift": [
+      41571,
+      "57b10b1e985c61971f1b95cf9a8e9eadcde42e084c37d7388c868c336b68f657"
+     ],
+     "oak": [
+      17583,
+      "a1778704ca8f59b60bf5cb3baad861555c4dba8779c9a6771eb29790124afb41"
+     ],
+     "cord": [
+      25419,
+      "35efdd76eea5c34c05395f234c9c9e325a9df7883aa84db8f5307f027455e437"
+     ]
+    },
+    "alerts": [
+     "more than six material chunks",
+     "drift halfCollapse 336",
+     "oak halfReversal 1"
+    ],
+    "proof": {
+     "floatTopM": {
+      "n": 216,
+      "hits": 216,
+      "minimum": 0.359689,
+      "mean": 0.40297,
+      "maximum": 0.48136
+     },
+     "beamBottomM": {
+      "n": 216,
+      "hits": 216,
+      "minimum": 0.476072,
+      "mean": 0.532797,
+      "maximum": 0.709764
+     },
+     "unbridgedGapMM": {
+      "n": 216,
+      "hits": 216,
+      "minimum": 14.522195,
+      "mean": 129.826935,
+      "maximum": 347.103241
+     },
+     "oakLowerOverlapMM": {
+      "n": 216,
+      "hits": 216,
+      "minimum": 5.129218,
+      "mean": 13.173841,
+      "maximum": 34.967422
+     },
+     "oakUpperOverlapMM": {
+      "n": 216,
+      "hits": 216,
+      "minimum": -358.202942,
+      "mean": -34.814732,
+      "maximum": 28.090595
+     },
+     "joinedSamplesBySeat": [
+      12,
+      12,
+      15,
+      10,
+      6,
+      10,
+      5,
+      13,
+      10,
+      11,
+      10,
+      12
+     ],
+     "seatsWithMeasuredBridge": 12
+    }
+   }
+  },
+  {
+   "key": "TailRaft",
+   "profile": "source",
+   "lod": 0,
+   "stages": {
+    "v0": {
+     "mesh": "f31f83713b0527e1914cea3dc34780aa53ef211093244d1096a547cb2ed9a492",
+     "triangles": 21777,
+     "deltaFromCurrent": [
+      "cord",
+      "wicker"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": false,
+     "measured": {
+      "wicker": {
+       "n": 15579,
+       "hits": 1439,
+       "minimum": 0.120051,
+       "mean": 0.147459,
+       "maximum": 0.158237
+      },
+      "whole": {
+       "n": 15579,
+       "hits": 15579,
+       "minimum": 0.059513,
+       "mean": 0.112204,
+       "maximum": 0.158237
+      },
+      "belowWaterOrMissing": 0,
+      "missesByJoint": [
+       1456,
+       1621,
+       1660,
+       1573,
+       1440,
+       1546,
+       1707,
+       1676,
+       1461
+      ]
+     }
+    },
+    "v1": {
+     "mesh": "9e4612ca838713dab06ce3ea84082745a892f84554543ab1ed0c0a8b3f11b981",
+     "triangles": 22065,
+     "deltaFromCurrent": [
+      "cord"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": false
+    },
+    "v2": {
+     "mesh": "2ebc5f12d060bfb9492e84ef7e5d562887299ffd787f53bc353e3227449485c3",
+     "triangles": 26281,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v3": {
+     "mesh": "2ebc5f12d060bfb9492e84ef7e5d562887299ffd787f53bc353e3227449485c3",
+     "triangles": 26281,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    }
+   },
+   "current": {
+    "mesh": "2ebc5f12d060bfb9492e84ef7e5d562887299ffd787f53bc353e3227449485c3",
+    "owners": "fa1939ca3e2d5af83afa68299ee06641dfe56de5bc3a98b7cd589caf59271c5b",
+    "packed": {
+     "endgrain": [
+      640,
+      "9d66c5970a09fed775f833674d23332f2e00d8a76163f27364665008035062ea"
+     ],
+     "drift": [
+      9830,
+      "9e3ca3c74c4452785e34720395de32abe89a950c2c22a39392b0ff937da2b8cf"
+     ],
+     "cord": [
+      11128,
+      "48b8c6809c12d01656370eee98823035f08e42967051fa2c8fa1aec4cb126c95"
+     ],
+     "oak": [
+      2935,
+      "a874ea87155fe88b2324d06a8b8954072ebf40581e24cc9fabd5011994aa0076"
+     ],
+     "wicker": [
+      1748,
+      "d1e3bd148a76372d4449eca3d1c5a04b61309f784d3eb982bd7251d6bb4307af"
+     ]
+    },
+    "alerts": [
+     "drift halfCollapse 417"
+    ],
+    "proof": {
+     "wicker": {
+      "n": 15579,
+      "hits": 15579,
+      "minimum": 0.129366,
+      "mean": 0.133641,
+      "maximum": 0.158237
+     },
+     "whole": {
+      "n": 15579,
+      "hits": 15579,
+      "minimum": 0.129366,
+      "mean": 0.133641,
+      "maximum": 0.158237
+     },
+     "belowWaterOrMissing": 0,
+     "missesByJoint": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "key": "BoatShoe",
+   "profile": "source",
+   "lod": 1,
+   "stages": {
+    "v1": {
+     "mesh": "62160914e648a143bab94d16ceab24f733f55ebb55f9146f6f94389be58a388c",
+     "triangles": 72,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v2": {
+     "mesh": "62160914e648a143bab94d16ceab24f733f55ebb55f9146f6f94389be58a388c",
+     "triangles": 72,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v3": {
+     "mesh": "62160914e648a143bab94d16ceab24f733f55ebb55f9146f6f94389be58a388c",
+     "triangles": 72,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v4": {
+     "mesh": "62160914e648a143bab94d16ceab24f733f55ebb55f9146f6f94389be58a388c",
+     "triangles": 72,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    }
+   },
+   "current": {
+    "mesh": "62160914e648a143bab94d16ceab24f733f55ebb55f9146f6f94389be58a388c",
+    "owners": "a7522b7bd302a51adb75699c5a113d59e76d9d37b4f270efe120d6baf5872fa2",
+    "packed": {
+     "oak": [
+      16,
+      "40019986e04eb7575c2980e7ddfca1f6e8b256b1ac660714487c2a304bb09dbf"
+     ],
+     "endgrain": [
+      24,
+      "0c7511bca4f94834557764d6e2c0969f14d522432177f04412e5c9620a43fd8c"
+     ],
+     "drift": [
+      32,
+      "53d648e783375c2180d03b8343db3b6875f9549d5c0cbabae7d0cbfd9a9e99e3"
+     ]
+    },
+    "alerts": [],
+    "proof": {
+     "bearingAtPinMM": {
+      "n": 104,
+      "hits": 104,
+      "minimum": 29.791355,
+      "mean": 40.496208,
+      "maximum": 51.334442
+     },
+     "clearOverOakMM": {
+      "n": 17928,
+      "hits": 13883,
+      "minimum": 16.460896,
+      "mean": 32.823071,
+      "maximum": 154.886002
+     },
+     "exposedSamples": 0,
+     "supportFractionPerFoot": [
+      0.63,
+      0.644,
+      0.822,
+      0.808,
+      0.852,
+      0.815,
+      0.78,
+      0.766
+     ]
+    }
+   }
+  },
+  {
+   "key": "RaftShoe",
+   "profile": "source",
+   "lod": 1,
+   "stages": {
+    "v1": {
+     "mesh": "0a09b7f62a34e04b02bbeb55ca1badd96119b33bfdd72ee6a4a6fdc438e6ac2c",
+     "triangles": 72,
+     "deltaFromCurrent": [
+      "endgrain",
+      "oak"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v2": {
+     "mesh": "0a09b7f62a34e04b02bbeb55ca1badd96119b33bfdd72ee6a4a6fdc438e6ac2c",
+     "triangles": 72,
+     "deltaFromCurrent": [
+      "endgrain",
+      "oak"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": true,
+     "measured": {
+      "bearingAtPinMM": {
+       "n": 104,
+       "hits": 104,
+       "minimum": -1.446128,
+       "mean": 31.224091,
+       "maximum": 63.144028
+      },
+      "clearOverOakMM": {
+       "n": 17928,
+       "hits": 17415,
+       "minimum": -19.346952,
+       "mean": 44.804123,
+       "maximum": 146.770233
+      },
+      "exposedSamples": 1358,
+      "supportFractionPerFoot": [
+       0.232,
+       0.249,
+       0.831,
+       0.903,
+       1.0,
+       0.988,
+       0.723,
+       0.683
+      ]
+     }
+    },
+    "v3": {
+     "mesh": "f189977b14b63bbfd6ecbca2305e9bc5bf824eafeb65aa7531a28f9f59966791",
+     "triangles": 72,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v4": {
+     "mesh": "f189977b14b63bbfd6ecbca2305e9bc5bf824eafeb65aa7531a28f9f59966791",
+     "triangles": 72,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    }
+   },
+   "current": {
+    "mesh": "f189977b14b63bbfd6ecbca2305e9bc5bf824eafeb65aa7531a28f9f59966791",
+    "owners": "a7522b7bd302a51adb75699c5a113d59e76d9d37b4f270efe120d6baf5872fa2",
+    "packed": {
+     "oak": [
+      16,
+      "214cdc91218f0b0f6284d85519a6902314a12d062742a4ec4e5d8b7e206a6fe0"
+     ],
+     "endgrain": [
+      24,
+      "797609222272c644f64fe5e4b63ffaf9a3debdd3bc72c208688dbeefffbbb62e"
+     ],
+     "drift": [
+      32,
+      "decbb6ea7848b9d45c791a245699e05cc3ae7ed605b9af948359caa7def04bac"
+     ]
+    },
+    "alerts": [],
+    "proof": {
+     "bearingAtPinMM": {
+      "n": 104,
+      "hits": 104,
+      "minimum": 10.265827,
+      "mean": 16.125957,
+      "maximum": 22.068262
+     },
+     "clearOverOakMM": {
+      "n": 17928,
+      "hits": 17496,
+      "minimum": 15.202165,
+      "mean": 61.94466,
+      "maximum": 133.905884
+     },
+     "exposedSamples": 0,
+     "supportFractionPerFoot": [
+      0.391,
+      0.398,
+      0.692,
+      0.739,
+      0.687,
+      0.728,
+      0.696,
+      0.706
+     ]
+    }
+   }
+  },
+  {
+   "key": "Wherry",
+   "profile": "source",
+   "lod": 1,
+   "stages": {
+    "v0": {
+     "mesh": "ff128a310d106792a0af50b5111ac9ff827fcae33f4b1423ceb86f52da7f26aa",
+     "triangles": 1204,
+     "deltaFromCurrent": [
+      "cord",
+      "drift"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": false
+    },
+    "v1": {
+     "mesh": "61e52d129b971a4682e6fa3ef5489dced3be6ae95770bc90c0587bc1510c68de",
+     "triangles": 1204,
+     "deltaFromCurrent": [
+      "cord"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": false
+    },
+    "v2": {
+     "mesh": "61e52d129b971a4682e6fa3ef5489dced3be6ae95770bc90c0587bc1510c68de",
+     "triangles": 1204,
+     "deltaFromCurrent": [
+      "cord"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v3": {
+     "mesh": "fd2b5085d0c76bd3de4b3505dad00b327123d5de5a2165f3f000effd82e9aa2b",
+     "triangles": 1204,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    }
+   },
+   "current": {
+    "mesh": "fd2b5085d0c76bd3de4b3505dad00b327123d5de5a2165f3f000effd82e9aa2b",
+    "owners": "d43016321d62768c7e002be74e94c6a4743d797124f81d86f3622474f1382eb6",
+    "packed": {
+     "drift": [
+      496,
+      "925ea4a3276154ec210bf414a4ad9172bc5ea6d6d98f65a0edd1d60a5724d9ef"
+     ],
+     "oak": [
+      132,
+      "006f64d92284c3a42f156a66d76a60dbfe35732c9a1482f45ad32dc6f845d4c1"
+     ],
+     "cedar": [
+      352,
+      "133191a0405583becbdc49201b6844dd815a230ffefc5f6483dd76733b79df92"
+     ],
+     "endgrain": [
+      132,
+      "13743ce51eb3469976f78975d1f6c025a7d51e2e8bb2e4898f0feaad16a52e4a"
+     ],
+     "lozenge": [
+      32,
+      "d27e94f54ea8cbaabb8844679fc7377a9d20797f18868022b1f16f64ce9d9d37"
+     ],
+     "cord": [
+      60,
+      "340965b805f6a9c84f5a4fd4adb94f4f60b4cdbf0dc9cdb9b55a436a0c47cba7"
+     ]
+    },
+    "alerts": [],
+    "proof": {
+     "centre": [
+      -0.342,
+      0.310962,
+      2.714793
+     ],
+     "lowestPoint": [
+      0.115143,
+      0.355284,
+      2.290411
+     ],
+     "minOverShoeLipM": 1.833411,
+     "minOverHighEndM": 1.787411,
+     "maxCordZ": 4.52604
+    }
+   }
+  },
+  {
+   "key": "TwinDeck",
+   "profile": "source",
+   "lod": 1,
+   "stages": {
+    "v0": {
+     "mesh": "c60345f0ad1e1fd1d5357306181f72c0df818f355b92c1d04f5b9d87b37b20fa",
+     "triangles": 1864,
+     "deltaFromCurrent": [
+      "drift",
+      "endgrain",
+      "oak"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": false,
+     "measured": {
+      "floatTopM": {
+       "n": 216,
+       "hits": 216,
+       "minimum": 0.361136,
+       "mean": 0.405846,
+       "maximum": 0.490249
+      },
+      "beamBottomM": {
+       "n": 216,
+       "hits": 216,
+       "minimum": 0.497465,
+       "mean": 0.506661,
+       "maximum": 0.521396
+      },
+      "unbridgedGapMM": {
+       "n": 216,
+       "hits": 216,
+       "minimum": 11.691332,
+       "mean": 100.814415,
+       "maximum": 158.201462
+      },
+      "oakLowerOverlapMM": {
+       "n": 216,
+       "hits": 0
+      },
+      "oakUpperOverlapMM": {
+       "n": 216,
+       "hits": 0
+      },
+      "joinedSamplesBySeat": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "seatsWithMeasuredBridge": 0
+     }
+    },
+    "v1": {
+     "mesh": "05c3e234b1d6ae5d396a12918742129b63101dfdba05c400e08f4d579f8390d4",
+     "triangles": 2404,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": false
+    },
+    "v2": {
+     "mesh": "05c3e234b1d6ae5d396a12918742129b63101dfdba05c400e08f4d579f8390d4",
+     "triangles": 2404,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v3": {
+     "mesh": "05c3e234b1d6ae5d396a12918742129b63101dfdba05c400e08f4d579f8390d4",
+     "triangles": 2404,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    }
+   },
+   "current": {
+    "mesh": "05c3e234b1d6ae5d396a12918742129b63101dfdba05c400e08f4d579f8390d4",
+    "owners": "601566d59c38870d5b97d9a89c0bbc8974b54b781630cc7d3e03451b5676f59c",
+    "packed": {
+     "drift": [
+      1080,
+      "fe8fd8a3b5f3d5be0a40c256996eded877ae54a4f1b62298836e4816516b0c25"
+     ],
+     "oak": [
+      360,
+      "6e027e88c4faa5ac258f4afb981c96d189407745a2628fa026e694583c40c22d"
+     ],
+     "endgrain": [
+      196,
+      "719a520098b55501f18bae83dfb70929e0cb0f47fe0004a55aeb254a2823648c"
+     ],
+     "cord": [
+      768,
+      "90cd69b46d7d10111d39c3cc54bc17e3a0de8f04c096cbbee9b8c02ba8d28d68"
+     ]
+    },
+    "alerts": [],
+    "proof": {
+     "floatTopM": {
+      "n": 216,
+      "hits": 216,
+      "minimum": 0.361136,
+      "mean": 0.405846,
+      "maximum": 0.490249
+     },
+     "beamBottomM": {
+      "n": 216,
+      "hits": 216,
+      "minimum": 0.497465,
+      "mean": 0.506661,
+      "maximum": 0.521396
+     },
+     "unbridgedGapMM": {
+      "n": 216,
+      "hits": 216,
+      "minimum": 11.691332,
+      "mean": 100.814415,
+      "maximum": 158.201462
+     },
+     "oakLowerOverlapMM": {
+      "n": 216,
+      "hits": 216,
+      "minimum": 11.859775,
+      "mean": 17.632605,
+      "maximum": 45.874359
+     },
+     "oakUpperOverlapMM": {
+      "n": 216,
+      "hits": 216,
+      "minimum": -14.428139,
+      "mean": -0.851234,
+      "maximum": 9.263515
+     },
+     "joinedSamplesBySeat": [
+      12,
+      9,
+      6,
+      9,
+      12,
+      6,
+      9,
+      6,
+      6,
+      9,
+      6,
+      8
+     ],
+     "seatsWithMeasuredBridge": 12
+    }
+   }
+  },
+  {
+   "key": "TailRaft",
+   "profile": "source",
+   "lod": 1,
+   "stages": {
+    "v0": {
+     "mesh": "c13a257200d748459bde7ac7f5ea6aa48587b1f172c375325d49f53cd5ab3a69",
+     "triangles": 1048,
+     "deltaFromCurrent": [
+      "wicker"
+     ],
+     "hullsMatch": true,
+     "socketsMatch": false,
+     "measured": {
+      "wicker": {
+       "n": 15579,
+       "hits": 2185,
+       "minimum": 0.114098,
+       "mean": 0.146695,
+       "maximum": 0.162923
+      },
+      "whole": {
+       "n": 15579,
+       "hits": 15579,
+       "minimum": 0.002039,
+       "mean": 0.097778,
+       "maximum": 0.162923
+      },
+      "belowWaterOrMissing": 0,
+      "missesByJoint": [
+       1386,
+       1731,
+       1640,
+       1661,
+       779,
+       1031,
+       1731,
+       1731,
+       1704
+      ]
+     }
+    },
+    "v1": {
+     "mesh": "ad480b209fc0e937e86732b34c6f3ff09ab29d9dd706629b238e518d27ecad23",
+     "triangles": 1060,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": false
+    },
+    "v2": {
+     "mesh": "ad480b209fc0e937e86732b34c6f3ff09ab29d9dd706629b238e518d27ecad23",
+     "triangles": 1060,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    },
+    "v3": {
+     "mesh": "ad480b209fc0e937e86732b34c6f3ff09ab29d9dd706629b238e518d27ecad23",
+     "triangles": 1060,
+     "deltaFromCurrent": [],
+     "hullsMatch": true,
+     "socketsMatch": true
+    }
+   },
+   "current": {
+    "mesh": "ad480b209fc0e937e86732b34c6f3ff09ab29d9dd706629b238e518d27ecad23",
+    "owners": "33b6b241bd582d3e97304c2e7da03ded975a052179f9d9d4e42a56877d5cb711",
+    "packed": {
+     "drift": [
+      128,
+      "6f2615f2767d589da3f7ada4778731fb4c63e5b6be0ab2ec93958eb13873678a"
+     ],
+     "cord": [
+      768,
+      "1e0faf6d3d03a82bb3e8906896d2b58f98720ae22d33b7b93fed912bbbc16e78"
+     ],
+     "oak": [
+      32,
+      "ba44fc1578274f5250074711b6d393a414fce45a06d55339b26a52575f0f0738"
+     ],
+     "wicker": [
+      132,
+      "14ef6e33dfb8f05dfe5e0a01a573cb0b77372d1c2a4b68211192d0cb897e62c2"
+     ]
+    },
+    "alerts": [],
+    "proof": {
+     "wicker": {
+      "n": 15579,
+      "hits": 15579,
+      "minimum": 0.129758,
+      "mean": 0.13428,
+      "maximum": 0.162923
+     },
+     "whole": {
+      "n": 15579,
+      "hits": 15579,
+      "minimum": 0.129758,
+      "mean": 0.13428,
+      "maximum": 0.162923
+     },
+     "belowWaterOrMissing": 0,
+     "missesByJoint": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "latestControls": {
+  "modules": {
+   "fittings": "785d414f165487d269ae838f1303f4af85d22b9b82b496cbdb20d98d9b0cacd1",
+   "estuary": "02540eb7eae56722a60f11a089f035b6d59bca24f1919807955af030a721b3f2",
+   "heraldry": "8b2c39c3f3b3c9e41278fd39e01ed93e6540e55a36fff7a2a3d6ab59322d3118",
+   "shopfloor": "3548eb2af3c8c374e3126cf2f5883296ffdc699cf4e2f979486293708e666da8",
+   "boats": "15320ef9bc29467e95954c3daa3424ee8ca75e106cd495bc6b868528d57d9102",
+   "portcraft": "5d58e595004c1a38ecaa9cf142ec405d796529165e9915d2878751f7823704b2",
+   "marshboats": "f9ce0591c24580b4133d63aa7ede93582012883a50c342949f55c693b71d25d2",
+   "reedrooms": "de8f6fa369c35bba2f7df6256e70dad1504c1911cb8bc3b6cce123477ff910c7",
+   "smithy": "35a3c51c61a0ecaa14af32b8e699c37b1ddd417d34a50b2b9e4ee69b979ceec1",
+   "boarding": "208458925fb6df22e676496adefcdcfc24bea7eb3195729a5212664a512a97bc"
+  },
+  "cords": {
+   "Canoe": {
+    "cordOld": [
+     3072,
+     "3413985c1520d2f1c571aebba40a2b556f457243b4ea110961b9f616617776ce"
+    ],
+    "cordNew": [
+     3618,
+     "e0a4b11b4cdfc1a3d6d870c6f7f972c6c8509fbd7c2f39e475f8425cb5be4f29"
+    ],
+    "allPackedSHA": "e417dc8c11c64dc7fec0a89dfc7fe4c976fe7656819cfb3e360ac193ea3ed013",
+    "changed": [
+     "cord"
+    ],
+    "hullsMatch": true,
+    "socketsMatch": false
+   },
+   "Capstan": {
+    "cordOld": [
+     6336,
+     "29d75f07e6666c481b82397669dac2cc64931dca86ca3b97f2286b16a6a468cd"
+    ],
+    "cordNew": [
+     6336,
+     "29d75f07e6666c481b82397669dac2cc64931dca86ca3b97f2286b16a6a468cd"
+    ],
+    "allPackedSHA": "62db5b95c2716323d661b5f2ee4a6126b1aa4ef5adaa05230a4b880b5946faa2",
+    "changed": [],
+    "hullsMatch": true,
+    "socketsMatch": true
+   },
+   "Coaster": {
+    "cordOld": [
+     5264,
+     "ef149880bde1f11ea430367eb28cc8145645bc0f355f272f395e5a2a8daac641"
+    ],
+    "cordNew": [
+     5270,
+     "f0ae275d1932675e264e640da127179d6d7f97b6a5a04d2eaba918562ac8f582"
+    ],
+    "allPackedSHA": "c5e1d9db56ed9380457b5d997aa29d843e6ec76a5d996dc3b7b070ce39f486f6",
+    "changed": [
+     "cord",
+     "drift",
+     "endgrain"
+    ],
+    "hullsMatch": true,
+    "socketsMatch": false
+   },
+   "EndTie": {
+    "cordOld": [
+     4480,
+     "b3157aab5b720ec0910de9b58f6a7eef3f12b2cdb708a18eaed5ed9b8c79878e"
+    ],
+    "cordNew": [
+     4480,
+     "b3157aab5b720ec0910de9b58f6a7eef3f12b2cdb708a18eaed5ed9b8c79878e"
+    ],
+    "allPackedSHA": "0c1ce1acc61ab5c5f7f7a911b0d6c0226d38024ac8ed4d85cd626e344df8689e",
+    "changed": [],
+    "hullsMatch": true,
+    "socketsMatch": true
+   },
+   "Fender": {
+    "cordOld": [
+     3456,
+     "f63554df9c883d6181fa5d08fef0c4c9b352f888cd5fa37583ecbd47d06a671f"
+    ],
+    "cordNew": [
+     3456,
+     "f63554df9c883d6181fa5d08fef0c4c9b352f888cd5fa37583ecbd47d06a671f"
+    ],
+    "allPackedSHA": "673f3bf13a781ce0e5d38dae152de82d0fa793689c79d75d0f4671328278e4a1",
+    "changed": [],
+    "hullsMatch": true,
+    "socketsMatch": true
+   },
+   "Ferry": {
+    "cordOld": [
+     13427,
+     "4fd30d11e16527e5c96292d06dabab1521adb6429541198a31ac4630174965d7"
+    ],
+    "cordNew": [
+     13971,
+     "d1cfc5b4bec3050521e2e1113eeefd154a80f14d34c52a913444b9a55e9833b3"
+    ],
+    "allPackedSHA": "c345770f025d13fd9490a9680636f80fafb0a7411a6cab935af87722cac9880a",
+    "changed": [
+     "cord"
+    ],
+    "hullsMatch": true,
+    "socketsMatch": false
+   },
+   "Float": {
+    "cordOld": [
+     3072,
+     "aecc5ee485fb908c70894fbaa71c3af86efe7878031c647c0990afea68edf5a4"
+    ],
+    "cordNew": [
+     3072,
+     "aecc5ee485fb908c70894fbaa71c3af86efe7878031c647c0990afea68edf5a4"
+    ],
+    "allPackedSHA": "2000305453494254306c3d9aaa8b09d7564377d2d4e8fe4c8f3339991ac11679",
+    "changed": [],
+    "hullsMatch": true,
+    "socketsMatch": true
+   },
+   "HeadSpar": {
+    "cordOld": [
+     6241,
+     "5f1546008dedfc92ad26ef5bc20d87c286cb0b0ead193c0b82004c5087b91188"
+    ],
+    "cordNew": [
+     6241,
+     "5f1546008dedfc92ad26ef5bc20d87c286cb0b0ead193c0b82004c5087b91188"
+    ],
+    "allPackedSHA": "245b46666ffab3f308494aa4bb7df0b849ef11d783a187e2ec5c64e7e5d153fc",
+    "changed": [],
+    "hullsMatch": true,
+    "socketsMatch": true
+   },
+   "LeanReed478baa1ae1": {
+    "cordOld": [
+     27631,
+     "756fbcc779016c76dcfde87dfc61a807d0b934710aa79c2f7fa6ff33402a80cb"
+    ],
+    "cordNew": [
+     27631,
+     "756fbcc779016c76dcfde87dfc61a807d0b934710aa79c2f7fa6ff33402a80cb"
+    ],
+    "allPackedSHA": "ca90b00b7121b8d2d348a6166f5e80c60600614ee2089dec4d92714d194f07ff",
+    "changed": [],
+    "hullsMatch": true,
+    "socketsMatch": true
+   },
+   "LeanReed68edff441f": {
+    "cordOld": [
+     24417,
+     "385bff4402108a32f369bd2ff2d7a5c20120b68b02a7c2ffc245ee6a7284a994"
+    ],
+    "cordNew": [
+     24417,
+     "385bff4402108a32f369bd2ff2d7a5c20120b68b02a7c2ffc245ee6a7284a994"
+    ],
+    "allPackedSHA": "9fe6db93a000eeb23cbe5ac4df8af1900d8b702a1889e0b4fd79d43bbe0ec90c",
+    "changed": [],
+    "hullsMatch": true,
+    "socketsMatch": true
+   },
+   "LeanReedb880dbc33d": {
+    "cordOld": [
+     25270,
+     "f31529d18af61545704230937f87a0b710f1544900383f1fc73fc83e2d701b0c"
+    ],
+    "cordNew": [
+     25270,
+     "f31529d18af61545704230937f87a0b710f1544900383f1fc73fc83e2d701b0c"
+    ],
+    "allPackedSHA": "76362b94e375fe3b733ac7e2dfa55753578a4b16627f8a631c3a5be0ea7343e3",
+    "changed": [],
+    "hullsMatch": true,
+    "socketsMatch": true
+   },
+   "Lighter": {
+    "cordOld": [
+     5273,
+     "8238d56ba5ae0e91e1267b47b1f92dd295d2ef9f448df8168a6c69abfe65908b"
+    ],
+    "cordNew": [
+     5273,
+     "08f681c2a5da44c95895802b7ae67aff94bfb3265beb481844c9085672fcdffb"
+    ],
+    "allPackedSHA": "d54cdb1b97810c2028083a9e10cb0e7c8486b12f19eea6de5800151567326e86",
+    "changed": [
+     "cord",
+     "drift",
+     "endgrain"
+    ],
+    "hullsMatch": true,
+    "socketsMatch": false
+   },
+   "LowStage": {
+    "cordOld": [
+     4096,
+     "ece068e2cf9d4226f926599c321e5a63880ecc766ae06be80d646cdc17d7e2b2"
+    ],
+    "cordNew": [
+     4096,
+     "ece068e2cf9d4226f926599c321e5a63880ecc766ae06be80d646cdc17d7e2b2"
+    ],
+    "allPackedSHA": "98e62355f75c23285f5dad6531382c5443efbd02ec612466c0273b3fbde01a53",
+    "changed": [
+     "drift",
+     "endgrain",
+     "oak"
+    ],
+    "hullsMatch": true,
+    "socketsMatch": false
+   },
+   "PileLight": {
+    "cordOld": [
+     7907,
+     "af943ab4743c7784a532a8de1cc8b45ee31ac9a6223820830bae93ae85789f8c"
+    ],
+    "cordNew": [
+     7907,
+     "af943ab4743c7784a532a8de1cc8b45ee31ac9a6223820830bae93ae85789f8c"
+    ],
+    "allPackedSHA": "8c717bd563b0736e7d1e8bd2871031b0cbc13821fab3b2d54009225b7d38713d",
+    "changed": [],
+    "hullsMatch": true,
+    "socketsMatch": true
+   },
+   "ReedCabin": {
+    "cordOld": [
+     50003,
+     "cedc0ffcdc3b709e89bd13f233779cbf8d82aaab77d401743c25a3a17949174e"
+    ],
+    "cordNew": [
+     50003,
+     "cedc0ffcdc3b709e89bd13f233779cbf8d82aaab77d401743c25a3a17949174e"
+    ],
+    "allPackedSHA": "dc6472e056f3a33746474de8df8f326313028186b39ea94f0fd8cf890b0edc8c",
+    "changed": [],
+    "hullsMatch": true,
+    "socketsMatch": true
+   },
+   "Rig": {
+    "cordOld": [
+     22075,
+     "a45a5da5ff17ead364249065e5600023fd2e29d0209909e62b39ea0a1b8bcd85"
+    ],
+    "cordNew": [
+     22074,
+     "2197c9fea73622e5feda1d8355c48108d5a2d38e5fbde2d3d4471458e15f5af4"
+    ],
+    "allPackedSHA": "27c8f3c4661d3d9e4115c9d09882aefb2c176d0ff5c4039ea18692615184db01",
+    "changed": [
+     "cord",
+     "drift",
+     "endgrain"
+    ],
+    "hullsMatch": true,
+    "socketsMatch": false
+   },
+   "Ropewalk": {
+    "cordOld": [
+     4608,
+     "b9d71c9fdbfd01c1cdd2f80006c43cdb8aceddf0fe18a0a0393ccd72c20f6781"
+    ],
+    "cordNew": [
+     4608,
+     "b9d71c9fdbfd01c1cdd2f80006c43cdb8aceddf0fe18a0a0393ccd72c20f6781"
+    ],
+    "allPackedSHA": "335134334111a74c9a326a734d117120620ef5bd80429ee6b402aab5c8fe1876",
+    "changed": [],
+    "hullsMatch": true,
+    "socketsMatch": true
+   },
+   "SessionBell": {
+    "cordOld": [
+     1080,
+     "1a77467eb9a3322c40a7d37be406515a61dbf64b52107da859039b9b89314480"
+    ],
+    "cordNew": [
+     1080,
+     "1a77467eb9a3322c40a7d37be406515a61dbf64b52107da859039b9b89314480"
+    ],
+    "allPackedSHA": "3f1027cc4fc09b6a1ba68fa62eff203bed4ede938d6e56330bd4540ff6dffbe5",
+    "changed": [],
+    "hullsMatch": true,
+    "socketsMatch": true
+   },
+   "Slip": {
+    "cordOld": [
+     3414,
+     "42170ea443702af4fc341d634518bbd0bd36eefdfb1462f6ac0aae0771fa9bf2"
+    ],
+    "cordNew": [
+     3414,
+     "42170ea443702af4fc341d634518bbd0bd36eefdfb1462f6ac0aae0771fa9bf2"
+    ],
+    "allPackedSHA": "0dd1bc39c2d7466b4f67674b8a82be54cf9a4dd59978381d226e4b7d5210a28b",
+    "changed": [
+     "drift",
+     "endgrain",
+     "oak"
+    ],
+    "hullsMatch": true,
+    "socketsMatch": true
+   },
+   "Stake": {
+    "cordOld": [
+     2048,
+     "f19d66da9db746b330e2857e3cc6d46cb15e38153ad5e2b0c7a68d08da549fc9"
+    ],
+    "cordNew": [
+     2048,
+     "f19d66da9db746b330e2857e3cc6d46cb15e38153ad5e2b0c7a68d08da549fc9"
+    ],
+    "allPackedSHA": "0e451b73747c2471b86d0290d1317cb9cf67f18e2800b8ff98f311d41f077b86",
+    "changed": [],
+    "hullsMatch": true,
+    "socketsMatch": false
+   },
+   "Trestle": {
+    "cordOld": [
+     12160,
+     "4ab95e5f80ba849d0391c16f6d5cfbfe8fdfbc193cb43dd2db1e9975c7d57afe"
+    ],
+    "cordNew": [
+     12160,
+     "4ab95e5f80ba849d0391c16f6d5cfbfe8fdfbc193cb43dd2db1e9975c7d57afe"
+    ],
+    "allPackedSHA": "938b03fe9c7322e752e0e1a353efd5f27f672ad68f3c67b13dcd7f961f94ec9a",
+    "changed": [],
+    "hullsMatch": true,
+    "socketsMatch": true
+   },
+   "TwinDeck": {
+    "cordOld": [
+     18552,
+     "3224f28b3428c07e81015845c1dc46c46d6cd0ed8a3f3c5b62439ef017ebf338"
+    ],
+    "cordNew": [
+     18062,
+     "d222509d9e6a4a08ee493e579d1ab743ef8970790600bafbabaef5e317d86783"
+    ],
+    "allPackedSHA": "b0b8561e6e7f5aa6cf3f5cd926b4a7a388dac0d61d7e9cefd4cccd3ea450312f",
+    "changed": [
+     "cord",
+     "drift",
+     "endgrain",
+     "oak"
+    ],
+    "hullsMatch": true,
+    "socketsMatch": false
+   },
+   "Walk": {
+    "cordOld": [
+     2704,
+     "54fa1a46d00775ac6534eccc31fcc72666453366a5f2fdee09423b8aeb933d81"
+    ],
+    "cordNew": [
+     2704,
+     "54fa1a46d00775ac6534eccc31fcc72666453366a5f2fdee09423b8aeb933d81"
+    ],
+    "allPackedSHA": "c6c3dc3e8de08d05594cde6f3bb919bfb8e61e4965dfff5662ef2a8cb461e65e",
+    "changed": [],
+    "hullsMatch": true,
+    "socketsMatch": false
+   },
+   "Wherry": {
+    "cordOld": [
+     6962,
+     "3ecf9afd7cb915dceacb26adfcaea832bdd71379d45e79f9f03ce6bfa4acea99"
+    ],
+    "cordNew": [
+     7816,
+     "711103213cdc2b517889a942b58f4fd9988ea97faf4545bcd6ce3f43c19a6f91"
+    ],
+    "allPackedSHA": "2fe83d56f6371d6c1d5064e3a94fd943dd1ba11552943a689f176410c3c5c910",
+    "changed": [
+     "cord",
+     "drift",
+     "endgrain"
+    ],
+    "hullsMatch": true,
+    "socketsMatch": false
+   },
+   "PlaitCabin": {
+    "cordOld": [
+     41607,
+     "fc7bab58589061faeb23e9f4d28726b3579e0b025c097f8943c291cb76609866"
+    ],
+    "cordNew": [
+     41607,
+     "fc7bab58589061faeb23e9f4d28726b3579e0b025c097f8943c291cb76609866"
+    ],
+    "allPackedSHA": "90bef57513d4f0aef983a82d6bd724b6b16db571902a18564330bb6acf371c52",
+    "changed": [],
+    "hullsMatch": true,
+    "socketsMatch": true
+   }
+  },
+  "shoes": {
+   "RaftShoe": {
+    "oldBed": -0.3985593318939209,
+    "bed": -0.465,
+    "soil": {
+     "oak": {
+      "maxAbs": 0.035726,
+      "mean": 0.024222,
+      "before": "006f24cd1adbad20517197d8e92d82fbb56e03767209fb5cb58546779bf88b27",
+      "after": "f6546d78aa3c70ffaadb3a434a4e268f3f15709217aa6500b952ffabad1d1014"
+     },
+     "endgrain": {
+      "maxAbs": 0.035027,
+      "mean": 0.022023,
+      "before": "ff71aa951f5b6e610708d1545656d193d3c7628a914d5f042615d36a2c339bb0",
+      "after": "c0d5469129f11486a4619ddc60afe0f01616c6d8018c6ccc306689b85c08c76c"
+     },
+     "drift": {
+      "maxAbs": 0.03509,
+      "mean": 0.02109,
+      "before": "d654d3e1aa1c13702de4d959782c417020ff6302ddb15c805925a014aca2de9c",
+      "after": "2cf64fe90176a1c53b11d6da973b8c739b2e88356c24674aadb7ec84984eb92b"
+     },
+     "iron": {
+      "maxAbs": 0.028349,
+      "mean": 0.018936,
+      "before": "3a634b09467584e268cb1706507f9b7193e9f8712c385a25338b1786580eb70a",
+      "after": "f321899586358a76af0e9bc25064235f0a120f1f46b0c02c41f2849968209e2c"
+     }
+    }
+   },
+   "BoatShoe": {
+    "oldBed": -0.14846619963645935,
+    "bed": -0.465,
+    "soil": {
+     "oak": {
+      "maxAbs": 0.151766,
+      "mean": 0.116427,
+      "before": "cdc352d057b442f749b647a7f6f534f4303eae9c83707f3bb0b5a6def5572fa3",
+      "after": "64eb6c73f5349f99c6ed308af4ce68409b1250f97884e7a6e7a037bcf440588f"
+     },
+     "endgrain": {
+      "maxAbs": 0.15051,
+      "mean": 0.107102,
+      "before": "f86bd93aa3ce2f539ca4572aff09dafd4dab90a091c769f814d1001f5782b06a",
+      "after": "a332421528ac56be2fab2e5c9cbcba3ae608649cff4cb95ffebb4fe20fa96e12"
+     },
+     "drift": {
+      "maxAbs": 0.140594,
+      "mean": 0.101961,
+      "before": "d571db77afc71b26fbb9abc77e7e2d51b396be75cd1366d6fa5e0a35e71af74b",
+      "after": "11c199e281a1fe3350825d80150068ac8fbcd32dcaaa26892ccc65bde79f87e5"
+     },
+     "iron": {
+      "maxAbs": 0.133949,
+      "mean": 0.093196,
+      "before": "d1afaac8582dcf84d4e4efc9f4bfa7aa9ff85cda6e92d193c98cbfc9436b86fa",
+      "after": "63024dfb32bd77aa035aef3641b1a0d9b9ec9cf1285575cdd7a60195e5251af7"
+     }
+    }
+   }
+  }
+ },
+ "archiveCordChanges": [
+  "Canoe",
+  "Coaster",
+  "Ferry",
+  "Lighter",
+  "Rig",
+  "TwinDeck",
+  "Wherry"
+ ],
+ "rigCheck": {
+  "raw": {
+   "before": "4497c7bb345d9d6ec9c843b7ab038c8021cdd5fe52bc793464822fc466c716a5",
+   "after": "4497c7bb345d9d6ec9c843b7ab038c8021cdd5fe52bc793464822fc466c716a5",
+   "added": null,
+   "removed": null
+  },
+  "packed": {
+   "before": "a45a5da5ff17ead364249065e5600023fd2e29d0209909e62b39ea0a1b8bcd85",
+   "after": "2197c9fea73622e5feda1d8355c48108d5a2d38e5fbde2d3d4471458e15f5af4",
+   "added": {
+    "count": 17,
+    "bounds": [
+     [
+      0.0722000002861023,
+      0.06525000184774399,
+      8.967499732971191
+     ],
+     [
+      0.1447100043296814,
+      0.1440500020980835,
+      9.097649574279785
+     ]
+    ]
+   },
+   "removed": {
+    "count": 18,
+    "bounds": [
+     [
+      -0.12738999724388123,
+      -0.14512999355793,
+      8.96168041229248
+     ],
+     [
+      0.16309000551700592,
+      0.15782999992370605,
+      9.179969787597656
+     ]
+    ]
+   }
+  }
+ },
+ "sweep": {
+  "v0": {
+   "radius": 0.45714285714285713,
+   "height": 1.8285714285714285,
+   "method": "headroom.test over test_boarding Wherry route, binary search for first contact with Wherry stock",
+   "path": [
+    [
+     -0.34,
+     -1.75,
+     0.468
+    ],
+    [
+     -0.34,
+     -1.1099999999999999,
+     0.46
+    ],
+    [
+     -0.34,
+     -0.7399999999999998,
+     0.423
+    ],
+    [
+     -0.34,
+     0.0,
+     0.13
+    ]
+   ],
+   "sha": "e56901f56df9e053e23e80faca3cadc225a1e0be2c574e9b630ff13b7b8e7846",
+   "rows": [
+    {
+     "profile": "game",
+     "lod": 0,
+     "body": {
+      "heightLower": 1.65846,
+      "heightUpper": 1.65856,
+      "margin": -0.17011
+     },
+     "cord": {
+      "heightLower": 1.65846,
+      "heightUpper": 1.65856,
+      "margin": -0.17011
+     }
+    },
+    {
+     "profile": "game",
+     "lod": 1,
+     "body": {
+      "heightLower": 1.65856,
+      "heightUpper": 1.65867,
+      "margin": -0.17001
+     },
+     "cord": {
+      "heightLower": 1.65856,
+      "heightUpper": 1.65867,
+      "margin": -0.17001
+     }
+    },
+    {
+     "profile": "source",
+     "lod": 0,
+     "body": {
+      "heightLower": 1.6562,
+      "heightUpper": 1.65631,
+      "margin": -0.17237
+     },
+     "cord": {
+      "heightLower": 1.6562,
+      "heightUpper": 1.65631,
+      "margin": -0.17237
+     }
+    },
+    {
+     "profile": "source",
+     "lod": 1,
+     "body": {
+      "heightLower": 1.65856,
+      "heightUpper": 1.65867,
+      "margin": -0.17001
+     },
+     "cord": {
+      "heightLower": 1.65856,
+      "heightUpper": 1.65867,
+      "margin": -0.17001
+     }
+    }
+   ]
+  },
+  "v2": {
+   "radius": 0.45714285714285713,
+   "height": 1.8285714285714285,
+   "method": "headroom.test over test_boarding Wherry route, binary search for first contact with Wherry stock",
+   "path": [
+    [
+     -0.34,
+     -1.75,
+     0.468
+    ],
+    [
+     -0.34,
+     -1.1099999999999999,
+     0.46
+    ],
+    [
+     -0.34,
+     -0.7399999999999998,
+     0.423
+    ],
+    [
+     -0.34,
+     0.0,
+     0.13
+    ]
+   ],
+   "sha": "e56901f56df9e053e23e80faca3cadc225a1e0be2c574e9b630ff13b7b8e7846",
+   "rows": [
+    {
+     "profile": "game",
+     "lod": 0,
+     "body": {
+      "heightLower": 1.97535,
+      "heightUpper": 1.97546,
+      "margin": 0.14678
+     },
+     "cord": {
+      "heightLower": 1.97535,
+      "heightUpper": 1.97546,
+      "margin": 0.14678
+     }
+    },
+    {
+     "profile": "game",
+     "lod": 1,
+     "body": {
+      "heightLower": 1.97847,
+      "heightUpper": 1.97857,
+      "margin": 0.1499
+     },
+     "cord": {
+      "heightLower": 1.97847,
+      "heightUpper": 1.97857,
+      "margin": 0.1499
+     }
+    },
+    {
+     "profile": "source",
+     "lod": 0,
+     "body": {
+      "heightLower": 1.97739,
+      "heightUpper": 1.9775,
+      "margin": 0.14882
+     },
+     "cord": {
+      "heightLower": 1.97739,
+      "heightUpper": 1.9775,
+      "margin": 0.14882
+     }
+    },
+    {
+     "profile": "source",
+     "lod": 1,
+     "body": {
+      "heightLower": 1.97847,
+      "heightUpper": 1.97857,
+      "margin": 0.1499
+     },
+     "cord": {
+      "heightLower": 1.97847,
+      "heightUpper": 1.97857,
+      "margin": 0.1499
+     }
+    }
+   ]
+  },
+  "v3": {
+   "radius": 0.45714285714285713,
+   "height": 1.8285714285714285,
+   "method": "headroom.test over test_boarding Wherry route, binary search for first contact with Wherry stock",
+   "path": [
+    [
+     -0.34,
+     -1.75,
+     0.468
+    ],
+    [
+     -0.34,
+     -1.1099999999999999,
+     0.46
+    ],
+    [
+     -0.34,
+     -0.7399999999999998,
+     0.423
+    ],
+    [
+     -0.34,
+     0.0,
+     0.13
+    ]
+   ],
+   "sha": "e56901f56df9e053e23e80faca3cadc225a1e0be2c574e9b630ff13b7b8e7846",
+   "rows": [
+    {
+     "profile": "game",
+     "lod": 0,
+     "body": {
+      "heightLower": 1.97116,
+      "heightUpper": 1.97127,
+      "margin": 0.14259
+     },
+     "cord": {
+      "heightLower": 1.97116,
+      "heightUpper": 1.97127,
+      "margin": 0.14259
+     }
+    },
+    {
+     "profile": "game",
+     "lod": 1,
+     "body": {
+      "heightLower": 1.97396,
+      "heightUpper": 1.97406,
+      "margin": 0.14538
+     },
+     "cord": {
+      "heightLower": 1.97396,
+      "heightUpper": 1.97406,
+      "margin": 0.14538
+     }
+    },
+    {
+     "profile": "source",
+     "lod": 0,
+     "body": {
+      "heightLower": 1.9732,
+      "heightUpper": 1.97331,
+      "margin": 0.14463
+     },
+     "cord": {
+      "heightLower": 1.9732,
+      "heightUpper": 1.97331,
+      "margin": 0.14463
+     }
+    },
+    {
+     "profile": "source",
+     "lod": 1,
+     "body": {
+      "heightLower": 1.97396,
+      "heightUpper": 1.97406,
+      "margin": 0.14538
+     },
+     "cord": {
+      "heightLower": 1.97396,
+      "heightUpper": 1.97406,
+      "margin": 0.14538
+     }
+    }
+   ]
+  }
+ },
+ "tests": {
+  "paths.log": "test_measurements (test_mooring_snaps.Mooring.test_measurements) ... ok\ntest_packed_lead (test_mooring_snaps.Mooring.test_packed_lead) ... ok\ntest_placement (test_mooring_snaps.Mooring.test_placement) ... ok\ntest_loaded_route (test_boarding.Boarding.test_loaded_route) ... ok\ntest_raft_tails (test_boarding.Boarding.test_raft_tails) ... ok\ntest_ship_bridges (test_boarding.Boarding.test_ship_bridges) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 9.468s\n\nOK\n",
+  "railv4.log": "test_bearing_and_cover (test_rail_stock.RailStock.test_bearing_and_cover) ... ok\ntest_masthead (test_rail_stock.RailStock.test_masthead) ... ok\ntest_loaded_route (test_boarding.Boarding.test_loaded_route) ... ok\ntest_raft_tails (test_boarding.Boarding.test_raft_tails) ... ok\ntest_ship_bridges (test_boarding.Boarding.test_ship_bridges) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 8.976s\n\nOK\n"
+ },
+ "notes": [
+  "Packed hashes per material are SHA256 of little-endian float32 XYZ, normal and UV. The source profile is high-detail authoring geometry and has half precision UV warnings recorded below. Neither LOD in game has a stock_trial alert on these checks.",
+  "All five final carriers were tested in game and source at near and far LOD. Latest controls compare 25 additional or overlapping game near cord carriers against c83d846. Changed direct controls include new mooring work. TailRaft is additional to those 25.",
+  "Pin centres and 12 samples around each 9 mm radius. Tread crown grid over 8 rail footprints, 27 x 83 probes each. Top clearance measured where wood is hit. Packed underside and rail surfaces can lose hidden triangles. Signed post-cull backing deltas are not conclusive for missing undersides. test_rail_stock checks unculled pin bearings and caps on all four cuts. Positive overlap is required.",
+  "Measured change in linear RGB multiplier using the same final shoe mesh with old minimum-z fallback and new fixed bed. Quay profile and unit strength. Old renders also differ from current in pin form and adjacent wood.",
+  "Wherry sweep uses 32/70 m radius over test_boarding foot line with full end caps, 128/70 m body height. The exact plane at x=-.342 m describes a local rig section only. Swept headroom is the route measurement. Read body.heightLower in metres.",
+  "TailRaft 9 joints x 3 offsets x 577 positions, downward across the mat. Before the change the sampled gaps exposed log stock. No game near probe missed the entire old raft.",
+  "TwinDeck 12 seats with 18 paired vertical rays each over both rail lines in the Float hulls. Joined if seat bottom is below gunwale top and seat top above crossbeam underside. Partial overlap is expected beneath round beams. v2 photo uses the same local stock as v3 and the earlier metadatasheet. Mating timbers only."
+ ]
+}

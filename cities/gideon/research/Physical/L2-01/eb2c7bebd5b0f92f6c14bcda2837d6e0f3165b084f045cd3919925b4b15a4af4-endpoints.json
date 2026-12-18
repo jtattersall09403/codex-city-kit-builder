@@ -1,0 +1,642 @@
+{
+ "loaded": {
+  "Painter": 34,
+  "DucalReturn": 2
+ },
+ "legacy": [
+  {
+   "group": "Soulrest coaster",
+   "replacement": "Painter_4149_531_67",
+   "deltaMM": 0.45696,
+   "sagChangeMM": -195.3921
+  },
+  {
+   "group": "Soulrest coaster",
+   "replacement": "Painter_2539_439_67",
+   "deltaMM": 0.63795,
+   "sagChangeMM": -182.6165
+  },
+  {
+   "group": "Salt lighter",
+   "replacement": "Painter_2231_124_67",
+   "deltaMM": 0.23378,
+   "sagChangeMM": -15.2061
+  },
+  {
+   "group": "Salt lighter",
+   "replacement": "Painter_1979_215_67",
+   "deltaMM": 0.36316,
+   "sagChangeMM": -71.7138
+  },
+  {
+   "group": "Tide-Born visitor",
+   "replacement": "Painter_832_200_67",
+   "deltaMM": 0.01262,
+   "sagChangeMM": -91.1119
+  },
+  {
+   "group": "Tide-Born visitor",
+   "replacement": "Painter_1755_200_67",
+   "deltaMM": 0.47287,
+   "sagChangeMM": -68.9599
+  },
+  {
+   "group": "Reed mooring 1",
+   "replacement": "Painter_1154_153_67",
+   "deltaMM": 0.0,
+   "sagChangeMM": -57.2802
+  },
+  {
+   "group": "Reed mooring 1",
+   "replacement": "Painter_1154_153_67",
+   "deltaMM": 0.0,
+   "sagChangeMM": -57.2802
+  },
+  {
+   "group": "Reed mooring 2",
+   "replacement": "Painter_149_138_67",
+   "deltaMM": 0.0,
+   "sagChangeMM": -73.0692
+  },
+  {
+   "group": "Reed mooring 2",
+   "replacement": "Painter_149_138_67",
+   "deltaMM": 0.0,
+   "sagChangeMM": -73.0692
+  },
+  {
+   "group": "Reed mooring 3",
+   "replacement": "Painter_149_138_67",
+   "deltaMM": 0.0,
+   "sagChangeMM": -73.0692
+  },
+  {
+   "group": "Reed mooring 3",
+   "replacement": "Painter_149_138_67",
+   "deltaMM": 0.0,
+   "sagChangeMM": -73.0692
+  },
+  {
+   "group": "Reed mooring 4",
+   "replacement": "Painter_1154_153_67",
+   "deltaMM": 0.0,
+   "sagChangeMM": -57.2802
+  },
+  {
+   "group": "Reed mooring 4",
+   "replacement": "Painter_1154_153_67",
+   "deltaMM": 0.0,
+   "sagChangeMM": -57.2802
+  },
+  {
+   "group": "Reed mooring 5",
+   "replacement": "Painter_1154_153_67",
+   "deltaMM": 0.0,
+   "sagChangeMM": -57.2802
+  },
+  {
+   "group": "Reed mooring 5",
+   "replacement": "Painter_1154_153_67",
+   "deltaMM": 0.0,
+   "sagChangeMM": -57.2802
+  },
+  {
+   "group": "Bank courier",
+   "replacement": "Painter_3153_539_67",
+   "deltaMM": 0.27895,
+   "sagChangeMM": -223.6884
+  },
+  {
+   "group": "Bank courier",
+   "replacement": "Painter_3153_539_67",
+   "deltaMM": 0.27895,
+   "sagChangeMM": -223.6884
+  },
+  {
+   "group": "Net ferry",
+   "replacement": "Painter_2205_539_67",
+   "deltaMM": 0.2779,
+   "sagChangeMM": -246.4404
+  },
+  {
+   "group": "Net ferry",
+   "replacement": "Painter_2205_539_67",
+   "deltaMM": 0.2779,
+   "sagChangeMM": -246.4404
+  },
+  {
+   "group": "Reed carrier",
+   "replacement": "Painter_447_830_67",
+   "deltaMM": 0.19579,
+   "sagChangeMM": -450.2538
+  },
+  {
+   "group": "Reed carrier",
+   "replacement": "Painter_447_830_67",
+   "deltaMM": 0.19579,
+   "sagChangeMM": -450.2538
+  },
+  {
+   "group": "Dispatch boat",
+   "replacement": "Painter_2205_539_67",
+   "deltaMM": 0.2779,
+   "sagChangeMM": -246.4404
+  },
+  {
+   "group": "Dispatch boat",
+   "replacement": "Painter_2205_539_67",
+   "deltaMM": 0.2779,
+   "sagChangeMM": -246.4404
+  },
+  {
+   "group": "Shuttle",
+   "replacement": "Painter_2691_539_67",
+   "deltaMM": 0.31851,
+   "sagChangeMM": -234.7764
+  },
+  {
+   "group": "Shuttle",
+   "replacement": "Painter_2691_539_67",
+   "deltaMM": 0.31851,
+   "sagChangeMM": -234.7764
+  },
+  {
+   "group": "Marsh ferry",
+   "replacement": "Painter_3153_539_67",
+   "deltaMM": 0.27895,
+   "sagChangeMM": -223.6884
+  },
+  {
+   "group": "Marsh ferry",
+   "replacement": "Painter_3153_539_67",
+   "deltaMM": 0.27895,
+   "sagChangeMM": -223.6884
+  },
+  {
+   "group": "Pilot canoe",
+   "replacement": "Painter_2205_539_67",
+   "deltaMM": 0.2779,
+   "sagChangeMM": -246.4404
+  },
+  {
+   "group": "Pilot canoe",
+   "replacement": "Painter_2205_539_67",
+   "deltaMM": 0.2779,
+   "sagChangeMM": -246.4404
+  },
+  {
+   "group": "Salt boat",
+   "replacement": "Painter_2691_539_67",
+   "deltaMM": 0.31851,
+   "sagChangeMM": -234.7764
+  },
+  {
+   "group": "Salt boat",
+   "replacement": "Painter_2691_539_67",
+   "deltaMM": 0.31851,
+   "sagChangeMM": -234.7764
+  },
+  {
+   "group": "River float",
+   "replacement": "Painter_447_830_67",
+   "deltaMM": 0.19579,
+   "sagChangeMM": -450.2538
+  },
+  {
+   "group": "River float",
+   "replacement": "Painter_447_830_67",
+   "deltaMM": 0.19579,
+   "sagChangeMM": -450.2538
+  }
+ ],
+ "contacts": {
+  "0/88": {
+   "Painter_ eye": {
+    "endpoints": 4,
+    "unique": 4,
+    "maxMM": 0.56633
+   },
+   "Rig mast": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   },
+   "HeadSpar": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   },
+   "Cabin": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   },
+   "Cabin ReedCabin RimCellar load": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "0/89": {
+   "Painter_ eye": {
+    "endpoints": 4,
+    "unique": 4,
+    "maxMM": 0.17212
+   },
+   "Cabin ReedCabin RimCellar load": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "0/90": {
+   "Painter_ eye": {
+    "endpoints": 4,
+    "unique": 4,
+    "maxMM": 0.49958
+   },
+   "Rig mast": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "0/145": {
+   "RainShoe": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "0/420": {
+   "BootPin BootScroll bed": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "0/421": {
+   "BootPin BootScroll bed": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "0/422": {
+   "BootPin BootScroll bed": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "0/423": {
+   "BootPin BootScroll bed": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "0/424": {
+   "BootPin BootScroll bed": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "0/425": {
+   "BootPin BootScroll bed": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "0/426": {
+   "Cabin ReedCabin RimCellar load": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "0/429": {
+   "BootPin BootScroll bed": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "0/451": {
+   "RainShoe": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "0/452": {
+   "RainShoe": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "0/453": {
+   "RainShoe": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "0/455": {
+   "RainShoe": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "0/464": {
+   "Painter_ eye": {
+    "endpoints": 4,
+    "unique": 4,
+    "maxMM": 0.56633
+   },
+   "Rig mast": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   },
+   "HeadSpar": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   },
+   "Cabin": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   },
+   "Cabin ReedCabin RimCellar load": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "0/465": {
+   "Painter_ eye": {
+    "endpoints": 4,
+    "unique": 4,
+    "maxMM": 0.10679
+   },
+   "Cabin ReedCabin RimCellar load": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "0/466": {
+   "Painter_ eye": {
+    "endpoints": 4,
+    "unique": 4,
+    "maxMM": 0.49958
+   },
+   "Rig mast": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "0/471": {
+   "Cabin ReedCabin RimCellar load": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "0/472": {
+   "BootPin BootScroll bed": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "0/473": {
+   "BootPin BootScroll bed": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "1/88": {
+   "Painter_ eye": {
+    "endpoints": 4,
+    "unique": 4,
+    "maxMM": 0.56633
+   },
+   "Rig mast": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   },
+   "HeadSpar": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   },
+   "Cabin": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   },
+   "Cabin ReedCabin RimCellar load": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "1/89": {
+   "Painter_ eye": {
+    "endpoints": 4,
+    "unique": 4,
+    "maxMM": 0.17212
+   },
+   "Cabin ReedCabin RimCellar load": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "1/90": {
+   "Painter_ eye": {
+    "endpoints": 4,
+    "unique": 4,
+    "maxMM": 0.49958
+   },
+   "Rig mast": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "1/145": {
+   "RainShoe": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "1/420": {
+   "BootPin BootScroll bed": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "1/421": {
+   "BootPin BootScroll bed": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "1/422": {
+   "BootPin BootScroll bed": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "1/423": {
+   "BootPin BootScroll bed": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "1/424": {
+   "BootPin BootScroll bed": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "1/425": {
+   "BootPin BootScroll bed": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "1/426": {
+   "Cabin ReedCabin RimCellar load": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "1/429": {
+   "BootPin BootScroll bed": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "1/451": {
+   "RainShoe": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "1/452": {
+   "RainShoe": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "1/453": {
+   "RainShoe": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "1/455": {
+   "RainShoe": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "1/464": {
+   "Painter_ eye": {
+    "endpoints": 4,
+    "unique": 4,
+    "maxMM": 0.56633
+   },
+   "Rig mast": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   },
+   "HeadSpar": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   },
+   "Cabin": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   },
+   "Cabin ReedCabin RimCellar load": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "1/465": {
+   "Painter_ eye": {
+    "endpoints": 4,
+    "unique": 4,
+    "maxMM": 0.10679
+   },
+   "Cabin ReedCabin RimCellar load": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "1/466": {
+   "Painter_ eye": {
+    "endpoints": 4,
+    "unique": 4,
+    "maxMM": 0.49958
+   },
+   "Rig mast": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "1/471": {
+   "Cabin ReedCabin RimCellar load": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "1/472": {
+   "BootPin BootScroll bed": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  },
+  "1/473": {
+   "BootPin BootScroll bed": {
+    "endpoints": 1,
+    "unique": 1,
+    "maxMM": 0.0
+   }
+  }
+ }
+}

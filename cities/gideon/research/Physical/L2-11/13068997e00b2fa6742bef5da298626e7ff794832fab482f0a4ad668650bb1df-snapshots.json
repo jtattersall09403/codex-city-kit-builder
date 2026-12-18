@@ -1,0 +1,87 @@
+{
+ "scope": "Earlier Game92 NIFs. Independent geometry stress only at 960x540, opaque projected/nearest shape counts and triangles. Preview point positions tested as simultaneous isotropic 175 game-unit spheres. No actual game lights, engine or present profile claim.",
+ "rooms": {
+  "Home25": {
+   "id": "5c0083b892cfe78910857fb4ee0be0d2026b820d59ffdd3ffdc70526870c5e50",
+   "cost": {
+    "references": 3,
+    "uniqueMeshes": 3,
+    "uniqueNifBytes": 36099602,
+    "renderTris": 1151304,
+    "collisionTris": 4164,
+    "shapeBatches": 75,
+    "vertices": 1039844,
+    "geometryBytes": 36023456,
+    "uniqueGeometryBytes": 36023456,
+    "textureCount": 30,
+    "fullMipBytes": 201327192,
+    "afterTopMipBytes": 50332248
+   },
+   "stressPointCount": 0,
+   "vertexOverFour": 0,
+   "views": {
+    "Return": [
+     [
+      73,
+      1111304
+     ],
+     [
+      39,
+      642263
+     ]
+    ],
+    "Entry": [
+     [
+      51,
+      691077
+     ],
+     [
+      35,
+      512432
+     ]
+    ]
+   }
+  },
+  "CoastHold": {
+   "id": "c6646b8d0571af8017e057cea9b1f043848020bb4469b4a9fc4e716ef8f72f70",
+   "cost": {
+    "references": 2,
+    "uniqueMeshes": 2,
+    "uniqueNifBytes": 13529293,
+    "renderTris": 387079,
+    "collisionTris": 1524,
+    "shapeBatches": 29,
+    "vertices": 399205,
+    "geometryBytes": 13500214,
+    "uniqueGeometryBytes": 13500214,
+    "textureCount": 16,
+    "fullMipBytes": 67109184,
+    "afterTopMipBytes": 16777536
+   },
+   "stressPointCount": 4,
+   "vertexOverFour": 0,
+   "views": {
+    "Coast": [
+     [
+      28,
+      367079
+     ],
+     [
+      24,
+      361060
+     ]
+    ],
+    "Trap": [
+     [
+      28,
+      367079
+     ],
+     [
+      24,
+      361060
+     ]
+    ]
+   }
+  }
+ }
+}

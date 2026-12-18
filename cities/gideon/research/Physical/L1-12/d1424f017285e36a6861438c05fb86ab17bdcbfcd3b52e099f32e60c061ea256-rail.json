@@ -1,0 +1,386 @@
+{
+ "source0": [
+  {
+   "groups": {
+    "freestone": {
+     "triangles": 10182,
+     "substrate": "freestone",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    },
+    "ivory": {
+     "triangles": 2246,
+     "substrate": "ivory",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    }
+   },
+   "material": {
+    "freestone": "2e61e110a9ea06e6b692c8a52ca80cefd69a9e46623965e2bbb37bf6d0ade04b",
+    "ivory": "7da435db7bc56fef1744f46a3c48beee6ae7d9dc94e884a4ffbdf68dd068cdb6"
+   },
+   "hulls": [
+    [
+     [
+      0.0,
+      0.0,
+      0.51,
+      3.2,
+      0.34,
+      1.02,
+      1.0,
+      -0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    []
+   ],
+   "span": 3.2017345428466797
+  },
+  {
+   "groups": {
+    "freestone": {
+     "triangles": 10182,
+     "substrate": "freestone",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    },
+    "ivory": {
+     "triangles": 2246,
+     "substrate": "ivory",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    }
+   },
+   "material": {
+    "freestone": "2e61e110a9ea06e6b692c8a52ca80cefd69a9e46623965e2bbb37bf6d0ade04b",
+    "ivory": "4a59083474fbba72c653914d133280f98682021ec2d5f78cec2e4180e1d17fe2"
+   },
+   "hulls": [
+    [
+     [
+      0.0,
+      0.0,
+      0.51,
+      3.2,
+      0.34,
+      1.02,
+      1.0,
+      -0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    []
+   ],
+   "span": 3.2048096656799316
+  }
+ ],
+ "source1": [
+  {
+   "groups": {
+    "freestone": {
+     "triangles": 460,
+     "substrate": "freestone",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    },
+    "ivory": {
+     "triangles": 12,
+     "substrate": "ivory",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    }
+   },
+   "material": {
+    "freestone": "ee4fd079695a2d88efe022bbfd109283c7c4684d520ba0157808d7c94789fdbc",
+    "ivory": "545c9074825034f64afe2d47bb2df2e8c9968232aac2fad4620532775bac6afc"
+   },
+   "hulls": [
+    [
+     [
+      0.0,
+      0.0,
+      0.51,
+      3.2,
+      0.34,
+      1.02,
+      1.0,
+      -0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    []
+   ],
+   "span": 3.2018990516662598
+  },
+  {
+   "groups": {
+    "freestone": {
+     "triangles": 460,
+     "substrate": "freestone",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    },
+    "ivory": {
+     "triangles": 12,
+     "substrate": "ivory",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    }
+   },
+   "material": {
+    "freestone": "ee4fd079695a2d88efe022bbfd109283c7c4684d520ba0157808d7c94789fdbc",
+    "ivory": "765d8efe9f284f93a4e9c0b856105db0506e63e88a7d38dc265d4df71d4d0195"
+   },
+   "hulls": [
+    [
+     [
+      0.0,
+      0.0,
+      0.51,
+      3.2,
+      0.34,
+      1.02,
+      1.0,
+      -0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    []
+   ],
+   "span": 3.2049484252929688
+  }
+ ],
+ "game0": [
+  {
+   "groups": {
+    "freestone": {
+     "triangles": 1512,
+     "substrate": "freestone",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    },
+    "ivory": {
+     "triangles": 104,
+     "substrate": "ivory",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    }
+   },
+   "material": {
+    "freestone": "c37f807c91aae198c302362d421f9fa6aff324230d555246ddd1df776518e3d0",
+    "ivory": "5190434c4707998fdeed4f84bb0e7d916c08e76b459f4809747d23adae9fd129"
+   },
+   "hulls": [
+    [
+     [
+      0.0,
+      0.0,
+      0.51,
+      3.2,
+      0.34,
+      1.02,
+      1.0,
+      -0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    []
+   ],
+   "span": 3.200619697570801
+  },
+  {
+   "groups": {
+    "freestone": {
+     "triangles": 1512,
+     "substrate": "freestone",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    },
+    "ivory": {
+     "triangles": 104,
+     "substrate": "ivory",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    }
+   },
+   "material": {
+    "freestone": "c37f807c91aae198c302362d421f9fa6aff324230d555246ddd1df776518e3d0",
+    "ivory": "09ecab687885654ad84999cfd8c2ffe0799fad94af2625be85af9ac027ceb4d0"
+   },
+   "hulls": [
+    [
+     [
+      0.0,
+      0.0,
+      0.51,
+      3.2,
+      0.34,
+      1.02,
+      1.0,
+      -0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    []
+   ],
+   "span": 3.203582763671875
+  }
+ ],
+ "game1": [
+  {
+   "groups": {
+    "freestone": {
+     "triangles": 460,
+     "substrate": "freestone",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    },
+    "ivory": {
+     "triangles": 12,
+     "substrate": "ivory",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    }
+   },
+   "material": {
+    "freestone": "ee4fd079695a2d88efe022bbfd109283c7c4684d520ba0157808d7c94789fdbc",
+    "ivory": "545c9074825034f64afe2d47bb2df2e8c9968232aac2fad4620532775bac6afc"
+   },
+   "hulls": [
+    [
+     [
+      0.0,
+      0.0,
+      0.51,
+      3.2,
+      0.34,
+      1.02,
+      1.0,
+      -0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    []
+   ],
+   "span": 3.2018990516662598
+  },
+  {
+   "groups": {
+    "freestone": {
+     "triangles": 460,
+     "substrate": "freestone",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    },
+    "ivory": {
+     "triangles": 12,
+     "substrate": "ivory",
+     "chunks": 1,
+     "flatUV": 0,
+     "halfCollapse": 0,
+     "halfReversal": 0
+    }
+   },
+   "material": {
+    "freestone": "ee4fd079695a2d88efe022bbfd109283c7c4684d520ba0157808d7c94789fdbc",
+    "ivory": "765d8efe9f284f93a4e9c0b856105db0506e63e88a7d38dc265d4df71d4d0195"
+   },
+   "hulls": [
+    [
+     [
+      0.0,
+      0.0,
+      0.51,
+      3.2,
+      0.34,
+      1.02,
+      1.0,
+      -0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    []
+   ],
+   "span": 3.2049484252929688
+  }
+ ]
+}

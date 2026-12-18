@@ -1,0 +1,124 @@
+{
+ "source": "f0033321b8291f6dd7eb5c7b11e4507eb1f274adf6246d623a69f6c968dfeb25",
+ "scope": "Subsets only. Unchanged membership poses at 17 degrees. No paired destinations or actor routes.",
+ "cases": [
+  {
+   "trial": 75,
+   "stock": [
+    "Dado",
+    "Strongbox"
+   ],
+   "layout": 2,
+   "refs": 1,
+   "doors": 0,
+   "reserved": 1,
+   "sockets": 1,
+   "hashes": {
+    "city.json": "893acee82e40885f29ac913fd7faddadeb15a93b9aa8440a232ac99092832754",
+    "city0.bin": "e0da60c5a35d3b3fd41bb6f7ef6b82c83a49fd8222d3f15d1105d6d0c677305d",
+    "city1.bin": "ba63de603f0e9e35829caa7cb3d8208c14df968aeb4e26fbd48bbc5899f96a28"
+   },
+   "models": {
+    "Siteef23f607aa59_ARGGidDado": "0649ba38c3ad71d08127d023343cc7ba8c5a74161a21260c3399ff2d68e2b889",
+    "Siteef23f607aa59_ARGGidDado_lod_0": "518b810ee9c26cabb8beb11c97befaf04e34416f6184dd3f77d6f6b3e02d50a9"
+   },
+   "temporaryBytes": 239700
+  },
+  {
+   "trial": 112,
+   "stock": [
+    "Ivy"
+   ],
+   "layout": 4,
+   "refs": 4,
+   "doors": 0,
+   "reserved": 0,
+   "sockets": 0,
+   "hashes": {
+    "city.json": "3e7e67fb8fc0e2eaa54b0eba26cf8d52dd273a1b07f9b69a683f08e977369aa1",
+    "city0.bin": "cc276c5060c5df7a4690a6fe953aa0176db610a92a27aa7193e05d453ff3eb5a",
+    "city1.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "models": {
+    "Site369e016cda6d_ARGGidIvy_0a30892c9": "e787f856a22356c8e6be28e89acd2bf56da2eef77d4f781e6c472fa7c2381e7e"
+   },
+   "temporaryBytes": 636982
+  },
+  {
+   "trial": 133,
+   "stock": [
+    "Casement",
+    "Leaf",
+    "brickentry",
+    "plasterentry"
+   ],
+   "layout": 4,
+   "refs": 4,
+   "doors": 2,
+   "reserved": 0,
+   "sockets": 6,
+   "hashes": {
+    "city.json": "b0f47df4390783f640eee8d38f431f1cfd6c89e02c35f69e3a463a332ce1999a",
+    "city0.bin": "e4e338697f4e8cac5997e041b5115cb9aa12a65ef7633862fff32a70114a6af2",
+    "city1.bin": "ab201efbf42426e0a92eccaef5727e08ffbbc061f088d341a027e34e22b45be8"
+   },
+   "models": {
+    "Sitee5df47d3f887_ARGGidCasement": "a591d159ce599eb9bfcbf43cc78563c1f2dccca0cd6b12e6f75ac6c1ed994af2",
+    "Sitee5df47d3f887_ARGGidCasement_lod_0": "8d84b4e7e5ec0241d211b732b142bb5c2bf62e332576668abb31b5884d3d948d",
+    "Sitee5df47d3f887_ARGGidLeaf": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "Sitee5df47d3f887_ARGGidLeaf_lod_0": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "Sitee5df47d3f887_ARGGidbrickentry": "0716577cbec9949ad34cd537b3403bee15d379f2d01ec50a1e9fae0a4c393cd6",
+    "Sitee5df47d3f887_ARGGidbrickentry_lod_0": "4aca9750db8aa496943492310c8460a79a8ab9e906b3b21672f87cce5a6b293c",
+    "Sitee5df47d3f887_ARGGidplasterentry": "03ef856472950147d3343933dad7061f72710af6d177c3c5767a4e93ac685f4d",
+    "Sitee5df47d3f887_ARGGidplasterentry_lod_0": "c7e53a3b4feaadc407ad2a68a9644f224f72376c7e0b53af0789f73636be42d0"
+   },
+   "temporaryBytes": 1732597
+  },
+  {
+   "trial": 166,
+   "stock": [
+    "DeltaCellar",
+    "Hatch"
+   ],
+   "layout": 2,
+   "refs": 2,
+   "doors": 1,
+   "reserved": 0,
+   "sockets": 3,
+   "hashes": {
+    "city.json": "9a70409cdf878f482ed9a537b2e32896f6ad83a1de09458c1cc6532c4f62b5fd",
+    "city0.bin": "094f9db57b828ff6e379056adc6a0821331092b9e9cd164071fe485817253a22",
+    "city1.bin": "aa82a074098567002ba98dd42719151b5cdc08a9fed0016496a8543cc5af3149"
+   },
+   "models": {
+    "Site20b51414932a_ARGGidDeltaCellar": "9abffa56c417278dd721c8df9cee96aff59e79e308cd6ce48ca956284c977c40",
+    "Site20b51414932a_ARGGidDeltaCellar_lod_0": "7ce74fc07047ba324736380095d047d50ff292e07d16ad483ad48a151e99882e",
+    "Site20b51414932a_ARGGidHatch": "ef9afc5b154b6cfc011e12caa16c2584a5987b9554338de5da0dec46d90b867d",
+    "Site20b51414932a_ARGGidHatch_lod_0": "e358e5eb6c90dbcbe60d702ac43097417c8781d14c536f7b7e1593314cec2576"
+   },
+   "temporaryBytes": 1002195
+  },
+  {
+   "trial": 443,
+   "stock": [
+    "Ivy"
+   ],
+   "layout": 5,
+   "refs": 5,
+   "doors": 0,
+   "reserved": 0,
+   "sockets": 0,
+   "hashes": {
+    "city.json": "68f085464f58cbd00cf9516c941b4d1e22de611f99d25bbdc8d21ff5e282e5c6",
+    "city0.bin": "cc276c5060c5df7a4690a6fe953aa0176db610a92a27aa7193e05d453ff3eb5a",
+    "city1.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "models": {
+    "Site7a8981c9292a_ARGGidIvy_1a2ddaed0": "a33a56b25d984375aae24d6d265a59ce731bd863d183bb9c7cf44600a4237cff",
+    "Site7a8981c9292a_ARGGidIvy_23a017158": "4dbd134d637067550834c0e5e1fda433de0cb70dca0c31c46c6886f9363ce132",
+    "Site7a8981c9292a_ARGGidIvy_69fd6b942": "6d1c3ee76c14f16b4a21ac13ac54d8d439d553c5e67fe83491cdadd3bd758939"
+   },
+   "temporaryBytes": 1189028
+  }
+ ]
+}

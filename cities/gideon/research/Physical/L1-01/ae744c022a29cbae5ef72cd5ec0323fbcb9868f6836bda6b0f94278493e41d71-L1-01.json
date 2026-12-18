@@ -1,0 +1,659 @@
+{
+ "archiveFilesVerified": 26,
+ "extra": {
+  "src/custom_stock.py": "e5b23b2dc5cf40617bfc6e738300e8be9749fea1746d63f9b636f36655922cbe"
+ },
+ "measurement": {
+  "differences": [
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ]
+  ],
+  "followupReceipt": {
+   "evidence": {
+    "Review/Physical/L1-01/9b4cd92d2fc1ed4a746a49cb506a1c32e5e1fa13192c8ee097ca88d89b1c069f-suite165.log": "9b4cd92d2fc1ed4a746a49cb506a1c32e5e1fa13192c8ee097ca88d89b1c069f",
+    "Review/Physical/L1-01/fba79651fe66d25245c373b7e8e75d24146373d00ce45cf6593f0009c84d49f4-summary.json": "fba79651fe66d25245c373b7e8e75d24146373d00ce45cf6593f0009c84d49f4"
+   },
+   "inputs": {
+    "src/stock_followup.py": "3e821f352581958d0f361babce368a8d8792b2f8797768b5ce08d92ab4a311fd"
+   },
+   "original": "b4ff8050bd3dd43c53cb283236c829a85705074e02245f89b1d4e007141e61e1",
+   "result": "The revised follow-up collector joined findings for all 746 misses by exact variant and family. The new collector records source, geometry, notes and release hashes. The 707-test suite covers orphan and duplicate rows, changed geometry and rejected cameras. It assigns no approval.",
+   "reviewer": "Codex physical review 163",
+   "scope": "e27844f2fe58cfe24ff95ddc281ba43a275a045d693925956ef202efd44b1393"
+  },
+  "protocol": "custom_stock CLI, 320 px wide, source and game near and far. Both runs matched all recorded view fields including family ownership, visibility, material map and image hashes. The lens change handles silt alone. Earlier followup replay input and evidence match.",
+  "sill": [
+   {
+    "aim": [
+     0.0,
+     0.0,
+     0.08
+    ],
+    "ambientSamples": 8,
+    "covered": 11195,
+    "exposed": [
+     {
+      "family": "c64860fa36f92ce2859e1b47",
+      "largest": [
+       "freestone",
+       212
+      ],
+      "largestDiscMM": 31.63,
+      "operator": "loft",
+      "peak": [
+       "freestone",
+       1939
+      ],
+      "peakPixels": 61,
+      "pixels": 11008,
+      "reversePixels": 0,
+      "seenTriangles": 1152
+     },
+     {
+      "family": "f629b0f0adb048c41e7fc049",
+      "largest": [
+       "freestone",
+       2022
+      ],
+      "largestDiscMM": 83.45,
+      "operator": "mixed resampling seam",
+      "peak": [
+       "freestone",
+       2022
+      ],
+      "peakPixels": 35,
+      "pixels": 138,
+      "reversePixels": 0,
+      "seenTriangles": 12
+     },
+     {
+      "family": "d1dccdf42bb270762e60f27a",
+      "largest": [
+       "freestone",
+       2026
+      ],
+      "largestDiscMM": 56.1,
+      "operator": "facet",
+      "peak": [
+       "freestone",
+       2026
+      ],
+      "peakPixels": 22,
+      "pixels": 49,
+      "reversePixels": 0,
+      "seenTriangles": 4
+     }
+    ],
+    "eye": [
+     0.9979864136227452,
+     -1.746476223839804,
+     0.7686106253996942
+    ],
+    "geometry": "15add93df766c23f2bee797cb0cc56ca47a78bea3b6e1ae62fe52caef4fc67db",
+    "height": 240,
+    "hulls": [
+     [
+      0.0,
+      0.07,
+      0.08,
+      1.44,
+      0.24,
+      0.16,
+      1.0,
+      -0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      -0.12,
+      0.05,
+      1.44,
+      0.14,
+      0.1,
+      1.0,
+      -0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "image": "source-lod0.jpg",
+    "imageSHA256": "70e6fdbf84f4aa908c63224d9755776eee33b49c06b3f133a482cfc875f228cf",
+    "lens": 38,
+    "lod": 0,
+    "materials": {
+     "freestone": [
+      "aabdfcd3c49f20340be56330ada6bcf9c4860b11ae9c3834328f6b55bff082f5",
+      "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+     ]
+    },
+    "mesh": "b5f60a53f15e867c42c343e397be7b7a92a0dbf1d4df720e30acf608358dfb6a",
+    "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only.",
+    "owners": "a4aa72ba9f92c19f9b8f8893c63bf4d08087e1c803f863a742e5317b8f69f2c7",
+    "pigments": {},
+    "profile": "source",
+    "reverse": 0,
+    "section": [
+     {
+      "drip": 0.00556635856628418,
+      "fall": 0.0499916672706604,
+      "seat": 0.15977632999420166,
+      "x": -0.52
+     },
+     {
+      "drip": 0.005690574645996094,
+      "fall": 0.05357229709625244,
+      "seat": 0.15890395641326904,
+      "x": 0.0
+     },
+     {
+      "drip": 0.005727291107177734,
+      "fall": 0.055402159690856934,
+      "seat": 0.15922820568084717,
+      "x": 0.52
+     }
+    ],
+    "sockets": [
+     [
+      "bed",
+      0.0,
+      0.07,
+      0.16,
+      0.0
+     ]
+    ],
+    "sun": [
+     0.5854008197784424,
+     -0.7836817502975464,
+     0.20772287249565125
+    ],
+    "triangles": 2040,
+    "width": 320
+   },
+   {
+    "aim": [
+     0.0,
+     0.0,
+     0.08
+    ],
+    "ambientSamples": 8,
+    "covered": 11192,
+    "exposed": [
+     {
+      "family": "e94b06f2000b5029c1246bcf",
+      "largest": [
+       "freestone",
+       92
+      ],
+      "largestDiscMM": 73.23,
+      "operator": "loft",
+      "peak": [
+       "freestone",
+       659
+      ],
+      "peakPixels": 174,
+      "pixels": 11005,
+      "reversePixels": 0,
+      "seenTriangles": 416
+     },
+     {
+      "family": "d1dccdf42bb270762e60f27a",
+      "largest": [
+       "freestone",
+       742
+      ],
+      "largestDiscMM": 83.45,
+      "operator": "facet",
+      "peak": [
+       "freestone",
+       742
+      ],
+      "peakPixels": 35,
+      "pixels": 187,
+      "reversePixels": 0,
+      "seenTriangles": 20
+     }
+    ],
+    "eye": [
+     0.9979864136227452,
+     -1.746476223839804,
+     0.7686106253996942
+    ],
+    "geometry": "ab201d87170d1d4311b04c84d93f2e2b8f01469b5e4ed1253d2fb0ceac8080a1",
+    "height": 240,
+    "hulls": [
+     [
+      0.0,
+      0.07,
+      0.08,
+      1.44,
+      0.24,
+      0.16,
+      1.0,
+      -0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      -0.12,
+      0.05,
+      1.44,
+      0.14,
+      0.1,
+      1.0,
+      -0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "image": "game-lod0.jpg",
+    "imageSHA256": "d79af5698aca5f14cadcf579bbe7080cda9ee2cc7efde45abb6c0284fb12b40c",
+    "lens": 38,
+    "lod": 0,
+    "materials": {
+     "freestone": [
+      "aabdfcd3c49f20340be56330ada6bcf9c4860b11ae9c3834328f6b55bff082f5",
+      "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+     ]
+    },
+    "mesh": "c16b1850dbf108f9ac7e086a5e9c2a9d049d369c099c46d34c8009a03d7aec28",
+    "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only.",
+    "owners": "d1d48aa6522ead72f391f44823f2259fce7d93e7af3f5f54ad8e0d5d453329a4",
+    "pigments": {},
+    "profile": "game",
+    "reverse": 0,
+    "section": [
+     {
+      "drip": 0.0055931806564331055,
+      "fall": 0.048568129539489746,
+      "seat": 0.1595187783241272,
+      "x": -0.52
+     },
+     {
+      "drip": 0.005691647529602051,
+      "fall": 0.05358046293258667,
+      "seat": 0.15889328718185425,
+      "x": 0.0
+     },
+     {
+      "drip": 0.00567626953125,
+      "fall": 0.05396604537963867,
+      "seat": 0.15907621383666992,
+      "x": 0.52
+     }
+    ],
+    "sockets": [
+     [
+      "bed",
+      0.0,
+      0.07,
+      0.16,
+      0.0
+     ]
+    ],
+    "sun": [
+     0.5854008197784424,
+     -0.7836817502975464,
+     0.20772287249565125
+    ],
+    "triangles": 760,
+    "width": 320
+   },
+   {
+    "aim": [
+     0.0,
+     0.0,
+     0.08
+    ],
+    "ambientSamples": 8,
+    "covered": 11205,
+    "exposed": [
+     {
+      "family": "46d3f38f315d1baa79fb420e",
+      "largest": [
+       "freestone",
+       52
+      ],
+      "largestDiscMM": 149.34,
+      "operator": "loft",
+      "peak": [
+       "freestone",
+       99
+      ],
+      "peakPixels": 1163,
+      "pixels": 11018,
+      "reversePixels": 0,
+      "seenTriangles": 76
+     },
+     {
+      "family": "3fb1bfbd5683a8c51a2ea0e5",
+      "largest": [
+       "freestone",
+       182
+      ],
+      "largestDiscMM": 83.45,
+      "operator": "facet",
+      "peak": [
+       "freestone",
+       182
+      ],
+      "peakPixels": 35,
+      "pixels": 187,
+      "reversePixels": 0,
+      "seenTriangles": 20
+     }
+    ],
+    "eye": [
+     0.9979864136227452,
+     -1.746476223839804,
+     0.7686106253996942
+    ],
+    "geometry": "7e821f382fcf92479e1faa6d7bbb1a68619ccfa181370614f391ad8783f540ef",
+    "height": 240,
+    "hulls": [
+     [
+      0.0,
+      0.07,
+      0.08,
+      1.44,
+      0.24,
+      0.16,
+      1.0,
+      -0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      -0.12,
+      0.05,
+      1.44,
+      0.14,
+      0.1,
+      1.0,
+      -0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "image": "source-lod1.jpg",
+    "imageSHA256": "97fb15b09c7741ce3e8ffbcaab2ccba2a3efb9370202b836e8d7aa69ceb5dba3",
+    "lens": 38,
+    "lod": 1,
+    "materials": {
+     "freestone": [
+      "aabdfcd3c49f20340be56330ada6bcf9c4860b11ae9c3834328f6b55bff082f5",
+      "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+     ]
+    },
+    "mesh": "ef96713dde90b746d20eb0138b79d922ef37e0b7f568352a15c5e84d406d1ef5",
+    "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only.",
+    "owners": "999f75087587040ee318b990bc14bf922b02e202fce80dbdf711203656bed92d",
+    "pigments": {},
+    "profile": "source",
+    "reverse": 0,
+    "section": [
+     {
+      "drip": 0.0055533647537231445,
+      "fall": 0.05354267358779907,
+      "seat": 0.15934085845947266,
+      "x": -0.52
+     },
+     {
+      "drip": 0.005691945552825928,
+      "fall": 0.053600311279296875,
+      "seat": 0.1588914394378662,
+      "x": 0.0
+     },
+     {
+      "drip": 0.005905568599700928,
+      "fall": 0.05211609601974487,
+      "seat": 0.15946775674819946,
+      "x": 0.52
+     }
+    ],
+    "sockets": [
+     [
+      "bed",
+      0.0,
+      0.07,
+      0.16,
+      0.0
+     ]
+    ],
+    "sun": [
+     0.5854008197784424,
+     -0.7836817502975464,
+     0.20772287249565125
+    ],
+    "triangles": 200,
+    "width": 320
+   },
+   {
+    "aim": [
+     0.0,
+     0.0,
+     0.08
+    ],
+    "ambientSamples": 8,
+    "covered": 11205,
+    "exposed": [
+     {
+      "family": "46d3f38f315d1baa79fb420e",
+      "largest": [
+       "freestone",
+       52
+      ],
+      "largestDiscMM": 149.34,
+      "operator": "loft",
+      "peak": [
+       "freestone",
+       99
+      ],
+      "peakPixels": 1163,
+      "pixels": 11018,
+      "reversePixels": 0,
+      "seenTriangles": 76
+     },
+     {
+      "family": "3fb1bfbd5683a8c51a2ea0e5",
+      "largest": [
+       "freestone",
+       182
+      ],
+      "largestDiscMM": 83.45,
+      "operator": "facet",
+      "peak": [
+       "freestone",
+       182
+      ],
+      "peakPixels": 35,
+      "pixels": 187,
+      "reversePixels": 0,
+      "seenTriangles": 20
+     }
+    ],
+    "eye": [
+     0.9979864136227452,
+     -1.746476223839804,
+     0.7686106253996942
+    ],
+    "geometry": "7e821f382fcf92479e1faa6d7bbb1a68619ccfa181370614f391ad8783f540ef",
+    "height": 240,
+    "hulls": [
+     [
+      0.0,
+      0.07,
+      0.08,
+      1.44,
+      0.24,
+      0.16,
+      1.0,
+      -0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      -0.12,
+      0.05,
+      1.44,
+      0.14,
+      0.1,
+      1.0,
+      -0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "image": "game-lod1.jpg",
+    "imageSHA256": "97fb15b09c7741ce3e8ffbcaab2ccba2a3efb9370202b836e8d7aa69ceb5dba3",
+    "lens": 38,
+    "lod": 1,
+    "materials": {
+     "freestone": [
+      "aabdfcd3c49f20340be56330ada6bcf9c4860b11ae9c3834328f6b55bff082f5",
+      "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+     ]
+    },
+    "mesh": "ef96713dde90b746d20eb0138b79d922ef37e0b7f568352a15c5e84d406d1ef5",
+    "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only.",
+    "owners": "999f75087587040ee318b990bc14bf922b02e202fce80dbdf711203656bed92d",
+    "pigments": {},
+    "profile": "game",
+    "reverse": 0,
+    "section": [
+     {
+      "drip": 0.0055533647537231445,
+      "fall": 0.05354267358779907,
+      "seat": 0.15934085845947266,
+      "x": -0.52
+     },
+     {
+      "drip": 0.005691945552825928,
+      "fall": 0.053600311279296875,
+      "seat": 0.1588914394378662,
+      "x": 0.0
+     },
+     {
+      "drip": 0.005905568599700928,
+      "fall": 0.05211609601974487,
+      "seat": 0.15946775674819946,
+      "x": 0.52
+     }
+    ],
+    "sockets": [
+     [
+      "bed",
+      0.0,
+      0.07,
+      0.16,
+      0.0
+     ]
+    ],
+    "sun": [
+     0.5854008197784424,
+     -0.7836817502975464,
+     0.20772287249565125
+    ],
+    "triangles": 200,
+    "width": 320
+   }
+  ],
+  "silt": {
+   "atlasSilt": [
+    "Land"
+   ],
+   "prior.stock_lens": {
+    "error": "Colour and normal resolutions differ"
+   },
+   "stock_lens": {
+    "digest": [
+     "5977303451e7a716b016494055a9661189483d307fbc72b6640c07773dca6875",
+     "6feef6b4484a6df0c21018ec7c71c2d68fbd4e1a88ba4c66f68325acf7303d77"
+    ],
+    "silt": [
+     [
+      4096,
+      4096,
+      3
+     ],
+     [
+      2048,
+      2048,
+      3
+     ]
+    ]
+   }
+  },
+  "tests": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.440s\n\nOK"
+ },
+ "prior": {
+  "src/stock_followup.py": "3e821f352581958d0f361babce368a8d8792b2f8797768b5ce08d92ab4a311fd",
+  "src/stock_lens.py": "da786bd3a6c632319972c4e3df1a93b9867ceea6f09e93f24a5e149a7ce366f4"
+ },
+ "receipt": {
+  "changed": {
+   "src/stock_followup.py": "2db6a4bec7449a3ee15e6e3613a6ace36561c93b3096953a36cc2deb4217e06a",
+   "src/stock_lens.py": "da786bd3a6c632319972c4e3df1a93b9867ceea6f09e93f24a5e149a7ce366f4"
+  },
+  "inputs": {
+   "src/stock_followup.py": "3e821f352581958d0f361babce368a8d8792b2f8797768b5ce08d92ab4a311fd",
+   "src/stock_lens.py": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101"
+  },
+  "original": "b4ff8050bd3dd43c53cb283236c829a85705074e02245f89b1d4e007141e61e1"
+ },
+ "reference": "c83d846c4daf182d2d963a6b90a264fe81679bb1",
+ "schema": 1
+}

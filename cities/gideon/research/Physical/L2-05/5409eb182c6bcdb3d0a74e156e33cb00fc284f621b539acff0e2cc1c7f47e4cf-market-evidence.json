@@ -1,0 +1,148 @@
+{
+  "profile": "game",
+  "sha256": {
+    "market_floor.py": "488d12a8d1e309fdbe30dfaed1012de390d7c16e6c6a5cecae1369604f7bbeb7",
+    "/workspace/Gideon/src/market_walk.py": "3f3c1b81b39881fec990883faaf505ed567955d2e6d6ae7ba4350a63fa3d76e5",
+    "market_check.py": "25c9b06d51a57a7720c22b6ffdf62287f417eef3c9180a26ab096fbf48bcd360",
+    "routes.py": "29c4887736b783a1a3bd09ce0c265d6b51955827e6347f2b1701f546f1196e17"
+  },
+  "section": {
+    "shopSill": 0,
+    "paving": [
+      -3.7800000000000002,
+      -2.74
+    ],
+    "datum": -0.035,
+    "centre": -3.253,
+    "catchInset": 0.805,
+    "leaderInset": 0.044,
+    "seatOffset": 0.038
+  },
+  "fixture": {
+    "front": 15.54,
+    "sill": 0.011,
+    "bed": -0.024,
+    "paving": [
+      11.759999999999998,
+      12.799999999999999
+    ],
+    "pairedBays": 6,
+    "shopBays": [
+      1,
+      4
+    ],
+    "origin": [
+      -21.808,
+      2.608
+    ],
+    "actors": [
+      "ground passage",
+      "upper passage",
+      "counter",
+      "door",
+      "stair",
+      "inlet centre",
+      "external end turn"
+    ]
+  },
+  "lod": {
+    "0": {
+      "fourBay": {
+        "railSeatMM": [
+          34.841,
+          35.241
+        ],
+        "braceSeatMM": [
+          11.33,
+          82.83
+        ],
+        "gateCopings": "no packed triangle envelopes overlap from 14 mm inset tolerance through final seat",
+        "standingChecks": 8
+      },
+      "totalBefore": 65832,
+      "totalAfter": 34424,
+      "stock": {
+        "MarketRill": {
+          "triangles": 1248,
+          "materials": 4,
+          "boxes": 0
+        },
+        "MarketOutfall": {
+          "triangles": 3230,
+          "materials": 3,
+          "boxes": 1
+        },
+        "MarketOutfallR": {
+          "triangles": 3264,
+          "materials": 3,
+          "boxes": 1
+        }
+      },
+      "pairedSixBay": {
+        "visual": {
+          "routes": 49,
+          "columns": 9849,
+          "missing": 0,
+          "worst": 0.1906740814447403,
+          "contacts": []
+        },
+        "collision": {
+          "routes": 49,
+          "columns": 9849,
+          "missing": 0,
+          "worst": 0.18600022792816162,
+          "contacts": []
+        }
+      }
+    },
+    "1": {
+      "fourBay": {
+        "railSeatMM": [
+          34.626,
+          34.655
+        ],
+        "braceSeatMM": [
+          14.77,
+          73.11
+        ],
+        "gateCopings": "no packed triangle envelopes overlap from 14 mm inset tolerance through final seat",
+        "standingChecks": 8
+      },
+      "totalBefore": 6180,
+      "totalAfter": 5532,
+      "stock": {
+        "MarketRill": {
+          "triangles": 168,
+          "materials": 4,
+          "boxes": 0
+        },
+        "MarketOutfall": {
+          "triangles": 586,
+          "materials": 3,
+          "boxes": 1
+        },
+        "MarketOutfallR": {
+          "triangles": 586,
+          "materials": 3,
+          "boxes": 1
+        }
+      },
+      "pairedSixBay": {
+        "visual": {
+          "routes": 49,
+          "columns": 9849,
+          "missing": 0,
+          "worst": 0.19400013983249664,
+          "contacts": []
+        },
+        "collision": {
+          "routes": 49,
+          "columns": 9849,
+          "missing": 0,
+          "worst": 0.18600022792816162,
+          "contacts": []
+        }
+      }
+    }
+  }
+}

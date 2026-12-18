@@ -1,0 +1,2541 @@
+{
+ "id": "L1-13",
+ "diagnostic": {
+  "receiptDiffersFromCommit": {},
+  "unmapped": []
+ },
+ "baselineCommit": "c83d846c4daf182d2d963a6b90a264fe81679bb1",
+ "compare": "c83d846 source files matched to milestone + last replay, overriding mismatches only where the original milestone hash equals committed file. Current files from Gideon. Diagnostic comparison only.",
+ "priorScopes": [
+  "f8e197c5768d5a0618233267f1f492747a39f972c1001ade57bc0d48d07f941c",
+  "f8e197c5768d5a0618233267f1f492747a39f972c1001ade57bc0d48d07f941c"
+ ],
+ "change": {
+  "src/estuary.py": [
+   "3424a4eabc8668d741b7141e3734d39e846520535a1c8451603dab2edfac8b75",
+   "b5fc6fe65bdaadebcf225b17b51e0d7ae0c492437e78f9e0e9c4f491a8b95800"
+  ],
+  "src/portcraft.py": [
+   "7054737b1fc3a650d62830a6866529a4e32ba3a17e147d6926222b862dd02c8d",
+   "fd3639d55520d7f737afc8ff7e946172fc66fc9e7af48799a5e3453ffb8c0cc8"
+  ],
+  "src/fittings.py": [
+   "e67cf67464e1e2acf10e7f288b64f0e81e7e51c7b238da48cb0e9fd80af37596",
+   "785d414f165487d269ae838f1303f4af85d22b9b82b496cbdb20d98d9b0cacd1"
+  ],
+  "src/reedrooms.py": [
+   "aaea077bcb762831f8754245f996843d4dc0e59700c66390b8dda02bdc756156",
+   "de8f6fa369c35bba2f7df6256e70dad1504c1911cb8bc3b6cce123477ff910c7"
+  ],
+  "src/boats.py": [
+   "8cc07bb2966f047cf478d44d5a10d185edcdea5c9bd90dad2945ef6e69815f20",
+   "be637127c672eb8fb02aa28b6b86b4f47daaf8e2257a2eb1ae60f11053d3975e"
+  ]
+ },
+ "priorInputsSHA": "b3b61569cb5387392c5ad090a8bd9ef6406c0f1f49739d5fb172719ba822ae93",
+ "currentInputsSHA": "91927aae946a09bed6e1e5237dc27fbc049418b65dd6722d4f20944436bd68f0",
+ "inputCount": 17,
+ "priorEvidenceCount": 90,
+ "priorEvidenceSHA": "c811464b710c328a92b020523f710c410a86ce2593a83b1497aa2a4bc18e7606",
+ "evidenceDrift": [],
+ "method": "Old selected modules loaded from git with current shared dependencies. New from working kit, same plans and material index. Packed digest is SHA256 over compact key-sorted JSON {material:[triangleCount,SHA256(little-endian float32 XYZ,N,UV)]}. A match concerns those measured local cuts only. Excludes placed references, NIF, lighting, collisions in scene and visual acceptance.",
+ "inputsAtBuild": {
+  "old": {
+   "fittings": "e67cf67464e1e2acf10e7f288b64f0e81e7e51c7b238da48cb0e9fd80af37596",
+   "estuary": "3424a4eabc8668d741b7141e3734d39e846520535a1c8451603dab2edfac8b75",
+   "heraldry": "0b3d7087501c1f6b828e9c711fd1cfbd1e2cd5b1e133554dc7437c057d964e98",
+   "shopfloor": "1bb33e7547f35add5b400f833940f0afe15a443a6dadf98f7bd8fae29f179110",
+   "boats": "8cc07bb2966f047cf478d44d5a10d185edcdea5c9bd90dad2945ef6e69815f20",
+   "portcraft": "7054737b1fc3a650d62830a6866529a4e32ba3a17e147d6926222b862dd02c8d",
+   "marshboats": "deb130fc0bb0e262111141918f04534c821509d85958e21e0897f7eb074fbe52",
+   "reedrooms": "aaea077bcb762831f8754245f996843d4dc0e59700c66390b8dda02bdc756156",
+   "smithy": "a8fab114718eb3048a2ea22eb0067664e41dbb211bb39974e13a55000640a5f0"
+  },
+  "now": {
+   "fittings": "785d414f165487d269ae838f1303f4af85d22b9b82b496cbdb20d98d9b0cacd1",
+   "estuary": "b5fc6fe65bdaadebcf225b17b51e0d7ae0c492437e78f9e0e9c4f491a8b95800",
+   "heraldry": "8b2c39c3f3b3c9e41278fd39e01ed93e6540e55a36fff7a2a3d6ab59322d3118",
+   "shopfloor": "3548eb2af3c8c374e3126cf2f5883296ffdc699cf4e2f979486293708e666da8",
+   "boats": "be637127c672eb8fb02aa28b6b86b4f47daaf8e2257a2eb1ae60f11053d3975e",
+   "portcraft": "fd3639d55520d7f737afc8ff7e946172fc66fc9e7af48799a5e3453ffb8c0cc8",
+   "marshboats": "dada82c61a84eb193bb23be093df08987e0f539d920d8b8638b0b16e4b48e013",
+   "reedrooms": "de8f6fa369c35bba2f7df6256e70dad1504c1911cb8bc3b6cce123477ff910c7",
+   "smithy": "35a3c51c61a0ecaa14af32b8e699c37b1ddd417d34a50b2b9e4ee69b979ceec1"
+  }
+ },
+ "driftSinceBuild": [],
+ "recipe": {
+  "sample.py": "cf521cb24aaadc65d0f38e01ced116ff22044d1fbc26ad61e4dad702841d919a",
+  "more.py": "4a0b8bc48efc73c71fd0decafa125740609f2d33158f7e54a0ed4c5f7ea80b37",
+  "end.py": "a8e62d44ca28d025611a74edb26dc5c83a4ff41f07a235cff072e73aede33062",
+  "anchor.py": "e181a5515a93b3caa2081ec9f4ff1e5ba69ce7d6e282542e9d316f77ba8fce72",
+  "axial.py": "fa4ff3e6fc10316daeb1eb156a4add342695993e33fb751b50ce10f472e6eb3e",
+  "report.py": "3ee74893a820c28b6508d001eb57590539eafffab54a663778ef384d540652d9",
+  "recordcheck.py": "6a1e863ed8eea92f32db9752d2f6f980befa09b04a868b33ef7c64cb47401452"
+ },
+ "bands": {
+  "cuts": 62,
+  "exact": 32,
+  "packedEqual": 32,
+  "socketsOnly": 0,
+  "rows": [
+   {
+    "key": "BoardStrip",
+    "profile": "game",
+    "lod": 0,
+    "old": {
+     "tris": 280,
+     "packedDigest": "b32af22fdd166695c7406c27b4e98167f207d3b434d8092f5cbd9f65f5cbea9e",
+     "hulls": "33657e43d8c247bb249e73970c118004e6d1460a55bdf1e8fa4872fbc95fa5ae",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "new": {
+     "tris": 336,
+     "packedDigest": "84fa1b27092811f8402ef3cb2b488b9942cdd83e42b4e3cade0f19d2d5ebf61b",
+     "hulls": "33657e43d8c247bb249e73970c118004e6d1460a55bdf1e8fa4872fbc95fa5ae",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "delta": {
+     "endgrain": [
+      [
+       72,
+       "2eb17f6605592144ab5b0c882f3ea7592e05750bb6088575f668dc1344d9d73e"
+      ],
+      [
+       100,
+       "b7190af7120e174ee69f711b01f3382b3328150fb1712981b7dccf2e3d912386"
+      ]
+     ],
+     "oak": [
+      [
+       112,
+       "665403e8fb5b58ea1b2a26f9ee5d1414dc60c73c97b9210db974d19f8cde9509"
+      ],
+      [
+       140,
+       "2ae329fcb213bfe9d501fda111f4b4d581aecfb207e7654dcb42f8a4132cfbb5"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "BoardStrip",
+    "profile": "game",
+    "lod": 1,
+    "old": {
+     "tris": 184,
+     "packedDigest": "f9724a169ce9b05ede62daa29dbeb8d82d3d9309e8b6babc53ccf87ff653365a",
+     "hulls": "33657e43d8c247bb249e73970c118004e6d1460a55bdf1e8fa4872fbc95fa5ae",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "new": {
+     "tris": 268,
+     "packedDigest": "1609122a5cb5ab8e2aec4a3e1905a713994f9d9be24029a7021d841af8ef6e43",
+     "hulls": "33657e43d8c247bb249e73970c118004e6d1460a55bdf1e8fa4872fbc95fa5ae",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "delta": {
+     "endgrain": [
+      [
+       8,
+       "a39d53394f762743d8e055c7d1a10802def528766544637c53cfddf99b364eb4"
+      ],
+      [
+       36,
+       "57991da96197c7834b9d002b5dbd2fbdf45b362ecc0f44e19cde5931ebeac263"
+      ]
+     ],
+     "oak": [
+      [
+       16,
+       "5cf02de8cfeadb9fdae14ecd948bd594aa50963deb349609299a05c06dc6a734"
+      ],
+      [
+       72,
+       "98e2ccf1f192c5ecaebae8bb5dbceceefe5b5fdad11b84665bc3c9d6df624d92"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "BoardStrip",
+    "profile": "source",
+    "lod": 0,
+    "old": {
+     "tris": 2929,
+     "packedDigest": "50e0424b288554bf507c46db44526ab13205487aa70ef80393c9a7fab37011d1",
+     "hulls": "33657e43d8c247bb249e73970c118004e6d1460a55bdf1e8fa4872fbc95fa5ae",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "new": {
+     "tris": 3723,
+     "packedDigest": "197f4673d4b57d3c54b27357a421a6a6bcb9c39f12ccc8648efb6753e4aaabbc",
+     "hulls": "33657e43d8c247bb249e73970c118004e6d1460a55bdf1e8fa4872fbc95fa5ae",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "delta": {
+     "endgrain": [
+      [
+       256,
+       "8630b1dd31b8c890834faa167fe0ad81f043d7e7a1e64deaf8f7ca831f75eae6"
+      ],
+      [
+       298,
+       "9bd8bb17df13de8030642768ed2dd90104ded72143a427f6a16b1a83b146d49f"
+      ]
+     ],
+     "oak": [
+      [
+       1170,
+       "0c6c5c382b878348d2940e3fd6abf6818b7c98615a4663d9ae0d5e40a5d62ea5"
+      ],
+      [
+       1922,
+       "10dfc2632aa0351d5e958ce40b9d7e4b2efc035808a03251363a942b90cc4aa6"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "BoardStrip",
+    "profile": "source",
+    "lod": 1,
+    "old": {
+     "tris": 184,
+     "packedDigest": "f9724a169ce9b05ede62daa29dbeb8d82d3d9309e8b6babc53ccf87ff653365a",
+     "hulls": "33657e43d8c247bb249e73970c118004e6d1460a55bdf1e8fa4872fbc95fa5ae",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "new": {
+     "tris": 268,
+     "packedDigest": "1609122a5cb5ab8e2aec4a3e1905a713994f9d9be24029a7021d841af8ef6e43",
+     "hulls": "33657e43d8c247bb249e73970c118004e6d1460a55bdf1e8fa4872fbc95fa5ae",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "delta": {
+     "endgrain": [
+      [
+       8,
+       "a39d53394f762743d8e055c7d1a10802def528766544637c53cfddf99b364eb4"
+      ],
+      [
+       36,
+       "57991da96197c7834b9d002b5dbd2fbdf45b362ecc0f44e19cde5931ebeac263"
+      ]
+     ],
+     "oak": [
+      [
+       16,
+       "5cf02de8cfeadb9fdae14ecd948bd594aa50963deb349609299a05c06dc6a734"
+      ],
+      [
+       72,
+       "98e2ccf1f192c5ecaebae8bb5dbceceefe5b5fdad11b84665bc3c9d6df624d92"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "Canoe",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 5995,
+     "packedDigest": "db1137582551b9ea5586bab8e6ec0328bc2c92b56bbfefbaf0ce33ae8864dbe0",
+     "hulls": "bd939e691fa61c92ac7c2dbcbb469d853f004d4aacc27960d1b41bfd53e43546",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "Capstan",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 11442,
+     "packedDigest": "62db5b95c2716323d661b5f2ee4a6126b1aa4ef5adaa05230a4b880b5946faa2",
+     "hulls": "f4c0d63729546a69ba2bd2a10d4cd6b7bcee0473a67e88ff865739063cafcb39",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "Coaster",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 43726,
+     "packedDigest": "a7d8fcc955448a79c763b6173bf92c02ae8dfe1fab01ddccab1372f5ad8cb822",
+     "hulls": "ed06c547e82acd7c8d018f812b60324442d3f6ce07f840d3d9bd3518e7c4452f",
+     "sockets": "c2696e3adf211e7abc02ec43018a29f55f1979ca1b0cd54af9d508af74a2c930"
+    }
+   },
+   {
+    "key": "EndTie",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 4696,
+     "packedDigest": "0c1ce1acc61ab5c5f7f7a911b0d6c0226d38024ac8ed4d85cd626e344df8689e",
+     "hulls": "bb278df8c0817678d2b9810e9ea42560a4459a8e4fb418104fe0b49451c96ac4",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "Fender",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 4416,
+     "packedDigest": "673f3bf13a781ce0e5d38dae152de82d0fa793689c79d75d0f4671328278e4a1",
+     "hulls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "sockets": "d3f617c9ce0648464acc915f87fa6028861264fb7f49c8781eb9e395c7fc52d7"
+    }
+   },
+   {
+    "key": "Ferry",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 20099,
+     "packedDigest": "0ad0ce8bada00651c9d3a77672f14aa37e63b1f76df1b4b791f0a19242ed8eb8",
+     "hulls": "f87e3d93a53cc79f74f5ee7d944622df20aae9265d15e1d814b7ceb0a16f62f2",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "Ferry",
+    "profile": "game",
+    "lod": 1,
+    "same": {
+     "tris": 1236,
+     "packedDigest": "4439d6b099a53f980a30daed468bca2ceafa1f87e372de78349929313838ce26",
+     "hulls": "f87e3d93a53cc79f74f5ee7d944622df20aae9265d15e1d814b7ceb0a16f62f2",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "Ferry",
+    "profile": "source",
+    "lod": 0,
+    "same": {
+     "tris": 80761,
+     "packedDigest": "4595ea7eb78fe598f9e7cb54b35f1a2302b2433348f30d10f276b90f856639a2",
+     "hulls": "f87e3d93a53cc79f74f5ee7d944622df20aae9265d15e1d814b7ceb0a16f62f2",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "Ferry",
+    "profile": "source",
+    "lod": 1,
+    "same": {
+     "tris": 1236,
+     "packedDigest": "4439d6b099a53f980a30daed468bca2ceafa1f87e372de78349929313838ce26",
+     "hulls": "f87e3d93a53cc79f74f5ee7d944622df20aae9265d15e1d814b7ceb0a16f62f2",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "Float",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 6040,
+     "packedDigest": "2000305453494254306c3d9aaa8b09d7564377d2d4e8fe4c8f3339991ac11679",
+     "hulls": "aa8cb3a4998345040b1a44130f08e7af1b4c8a55e17ca48b379ecce7d38cc9cb",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "Gangway",
+    "profile": "game",
+    "lod": 0,
+    "old": {
+     "tris": 2075,
+     "packedDigest": "907542b7a94057f4f5b7ed85a608918fc2c5a80be95467420075474010ec8cd5",
+     "hulls": "e07e51880d443b29ad8c4d051dcb0e812d897aa4c44fc4c5ebdf86496dd2daeb",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "new": {
+     "tris": 2179,
+     "packedDigest": "e8c320f8f3caab42571aace65f2282918f23103e54a12839cf932b213fb1a0b7",
+     "hulls": "e07e51880d443b29ad8c4d051dcb0e812d897aa4c44fc4c5ebdf86496dd2daeb",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "delta": {
+     "endgrain": [
+      [
+       136,
+       "752c565d64d1a3f8c085a50fc91f9f6e4c489d089dbe6a963fe1597a85b3382b"
+      ],
+      [
+       188,
+       "ba1745cc3f9ea998f6b2ee03fc58ac3b33855b7fc791a045653bf3bf362a278b"
+      ]
+     ],
+     "oak": [
+      [
+       107,
+       "abcefa79adf557522ef9d7715c3f6db33dd8ba74bd710843ca42140f5dc5cfe8"
+      ],
+      [
+       159,
+       "f2e062e51606b8dac557e828fb34608d741285215c9be0a546b11429f240d8df"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "Gangway",
+    "profile": "game",
+    "lod": 1,
+    "old": {
+     "tris": 416,
+     "packedDigest": "66fc44b5c97cf5375e118934789d35412176776c8140ae0f7fe1a929bdc47ce7",
+     "hulls": "e07e51880d443b29ad8c4d051dcb0e812d897aa4c44fc4c5ebdf86496dd2daeb",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "new": {
+     "tris": 572,
+     "packedDigest": "1048d7f1efb200fa25ced1bdeccf85c1d4b600b8898f377d4e6c2b0f2095baf3",
+     "hulls": "e07e51880d443b29ad8c4d051dcb0e812d897aa4c44fc4c5ebdf86496dd2daeb",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "delta": {
+     "endgrain": [
+      [
+       24,
+       "86a48a2435661daf9a38189f3311672e1e77ae73734e3ef4c61bc51d06d32afa"
+      ],
+      [
+       76,
+       "0a029abef099148fddd4da4983cc1327c06346c1efe0bcac0f247df840ce2054"
+      ]
+     ],
+     "oak": [
+      [
+       16,
+       "4f8c62b69e6eb86501bc8d1e5d74bf3c9d77ee820eaada3479eac7e68a4a7733"
+      ],
+      [
+       120,
+       "40c12feef757bfd9be20b14b336f777142225daba2381b7aee419b3cc1a41832"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "Gangway",
+    "profile": "source",
+    "lod": 0,
+    "old": {
+     "tris": 8219,
+     "packedDigest": "80eb2a4fb7887fab28b49921d5a41bb83eb2500d7a0894bd0ee513811d6e60b2",
+     "hulls": "e07e51880d443b29ad8c4d051dcb0e812d897aa4c44fc4c5ebdf86496dd2daeb",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "new": {
+     "tris": 9773,
+     "packedDigest": "1b79051d9a75eba39ab852c5cac62746a3544dfe2f87f7c007e088b4bca1172c",
+     "hulls": "e07e51880d443b29ad8c4d051dcb0e812d897aa4c44fc4c5ebdf86496dd2daeb",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "delta": {
+     "endgrain": [
+      [
+       446,
+       "b9a51fd1c32a1d48b0cab8746a797018c18417b1bc89cc8afc461eddd55a81dc"
+      ],
+      [
+       523,
+       "ad78d45017d4547da0b9b7e5553a68b52148d4843bfcd948b0aa59186eb80c5d"
+      ]
+     ],
+     "oak": [
+      [
+       1969,
+       "62e4d7fd0f46b0ce4a66a53a76ad892387b6b4d16e4ae3c494e20d196a52b3a7"
+      ],
+      [
+       3446,
+       "3e09fd5bc5a57aeba7e8492c7ca060157190b6425df2f0026637dc859f828237"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "Gangway",
+    "profile": "source",
+    "lod": 1,
+    "old": {
+     "tris": 416,
+     "packedDigest": "66fc44b5c97cf5375e118934789d35412176776c8140ae0f7fe1a929bdc47ce7",
+     "hulls": "e07e51880d443b29ad8c4d051dcb0e812d897aa4c44fc4c5ebdf86496dd2daeb",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "new": {
+     "tris": 572,
+     "packedDigest": "1048d7f1efb200fa25ced1bdeccf85c1d4b600b8898f377d4e6c2b0f2095baf3",
+     "hulls": "e07e51880d443b29ad8c4d051dcb0e812d897aa4c44fc4c5ebdf86496dd2daeb",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "delta": {
+     "endgrain": [
+      [
+       24,
+       "86a48a2435661daf9a38189f3311672e1e77ae73734e3ef4c61bc51d06d32afa"
+      ],
+      [
+       76,
+       "0a029abef099148fddd4da4983cc1327c06346c1efe0bcac0f247df840ce2054"
+      ]
+     ],
+     "oak": [
+      [
+       16,
+       "4f8c62b69e6eb86501bc8d1e5d74bf3c9d77ee820eaada3479eac7e68a4a7733"
+      ],
+      [
+       120,
+       "40c12feef757bfd9be20b14b336f777142225daba2381b7aee419b3cc1a41832"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "HeadSpar",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 10778,
+     "packedDigest": "245b46666ffab3f308494aa4bb7df0b849ef11d783a187e2ec5c64e7e5d153fc",
+     "hulls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "HeadSpar",
+    "profile": "game",
+    "lod": 1,
+    "same": {
+     "tris": 798,
+     "packedDigest": "07aa4f76b443871a9850486b2cb1c234b017ea838425163bf5b6105fbfa00856",
+     "hulls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "HeadSpar",
+    "profile": "source",
+    "lod": 0,
+    "same": {
+     "tris": 18258,
+     "packedDigest": "61735c336bdc5daed28a09e8997db6762d764683b90b37b0b69584e8c3988ca1",
+     "hulls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "HeadSpar",
+    "profile": "source",
+    "lod": 1,
+    "same": {
+     "tris": 798,
+     "packedDigest": "07aa4f76b443871a9850486b2cb1c234b017ea838425163bf5b6105fbfa00856",
+     "hulls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "LeanReed478baa1ae1",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 47484,
+     "packedDigest": "ca90b00b7121b8d2d348a6166f5e80c60600614ee2089dec4d92714d194f07ff",
+     "hulls": "f0bbeac5c961af067610a660c33fb53c1c004e75b74ca04b2805fa77692b4ef5",
+     "sockets": "57ea44e4a59c808f66537e3a232527727eb003400a6132f8f99116b80406ac6c"
+    }
+   },
+   {
+    "key": "LeanReed68edff441f",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 42427,
+     "packedDigest": "9fe6db93a000eeb23cbe5ac4df8af1900d8b702a1889e0b4fd79d43bbe0ec90c",
+     "hulls": "fcfc43d8bda4b0765a75595c76c947fc32c21dd6da5fbcbef1510ba167fc17a5",
+     "sockets": "e00b577864ccde3bda566d3425a7545caeea496605c57e9583329457a74f3bc7"
+    }
+   },
+   {
+    "key": "LeanReedb880dbc33d",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 43973,
+     "packedDigest": "76362b94e375fe3b733ac7e2dfa55753578a4b16627f8a631c3a5be0ea7343e3",
+     "hulls": "a66c49d32cb76974ae68ca8858aebd2b5514553eeb9394ada4079a0b100666b7",
+     "sockets": "83d8038569b3bcd97f4360de8a01b3e8317bb181b8a8880bcdcf15d3149ab929"
+    }
+   },
+   {
+    "key": "Lighter",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 43672,
+     "packedDigest": "271604c7d7529e4abed6a613424fd9ee639cd812fdaf460baa7c286d602d9387",
+     "hulls": "7c69312a446e4f70cde1f7da6ad24e80558430ff726dd10b146ace381884a07a",
+     "sockets": "b00633ac59a654ba449ed60fc16098c198a36ba032b8e16b84eb569645aa833a"
+    }
+   },
+   {
+    "key": "LowStage",
+    "profile": "game",
+    "lod": 0,
+    "old": {
+     "tris": 5798,
+     "packedDigest": "4f10697813a7cd6e5844316e1688d037bd39389ad96aaea2e2d9a0d8e1033872",
+     "hulls": "dca4ec33632727cf262c88d7d0ffd92f33c32c6026015cb3954d2ebee18d8ae4",
+     "sockets": "fd359b5faf5306e03b71831d0dcda0313ec9bb3a06e4620110d0f40e4f013bfc"
+    },
+    "new": {
+     "tris": 5872,
+     "packedDigest": "98e62355f75c23285f5dad6531382c5443efbd02ec612466c0273b3fbde01a53",
+     "hulls": "dca4ec33632727cf262c88d7d0ffd92f33c32c6026015cb3954d2ebee18d8ae4",
+     "sockets": "fd359b5faf5306e03b71831d0dcda0313ec9bb3a06e4620110d0f40e4f013bfc"
+    },
+    "delta": {
+     "drift": [
+      [
+       560,
+       "df3680148b99f62c7ce20db89d0aa114a061afe01a55d59704e79e2233cd2c49"
+      ],
+      [
+       576,
+       "330cec947137b3ee0adaca63e4e683afdbfa5a51ac176b285544119c3e72bf31"
+      ]
+     ],
+     "endgrain": [
+      [
+       176,
+       "45545d0e87e03437ff7ec966ad4599a899dfe2a6718aa7ed662e419fe5ef3c60"
+      ],
+      [
+       204,
+       "c4036441a057f18aa080b89c7871d76486aa75f714eaa7e491967a727677aaa1"
+      ]
+     ],
+     "oak": [
+      [
+       166,
+       "4c71eb78a762d1f02e78a5bf1b305be502801e3c0b2c6c051f2bb8ada4625452"
+      ],
+      [
+       196,
+       "daee901677980a49cb1fcc9307fb45ef77543dec960a3a2142653fc6a504a653"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "LowStage",
+    "profile": "game",
+    "lod": 1,
+    "old": {
+     "tris": 316,
+     "packedDigest": "44fd19d02ffb824c1d36d85beb0b52dc33748b7ffa4f5303dedb34f7801d5a58",
+     "hulls": "dca4ec33632727cf262c88d7d0ffd92f33c32c6026015cb3954d2ebee18d8ae4",
+     "sockets": "fd359b5faf5306e03b71831d0dcda0313ec9bb3a06e4620110d0f40e4f013bfc"
+    },
+    "new": {
+     "tris": 316,
+     "packedDigest": "cd700855bd505e8d11f22369ffd64055991b7b3007ece5604d6d928db856bf8c",
+     "hulls": "dca4ec33632727cf262c88d7d0ffd92f33c32c6026015cb3954d2ebee18d8ae4",
+     "sockets": "fd359b5faf5306e03b71831d0dcda0313ec9bb3a06e4620110d0f40e4f013bfc"
+    },
+    "delta": {
+     "endgrain": [
+      [
+       64,
+       "0789bf5ca8167a12152b909a4922b9979c6f822fad36834b588e73cba9e68484"
+      ],
+      [
+       64,
+       "de9abc40b7e2f90aa333683c412f5f2a7b6d6553e5aba5fde6f02d9570290692"
+      ]
+     ],
+     "oak": [
+      [
+       24,
+       "f414a7fca4262a491a4695a704cead47c4bbf8721db5fb9a137905daa370df32"
+      ],
+      [
+       24,
+       "eedaeb98e5adc060c79a41b164fdbddfbff0d7248ffd9e930dbc57a4e85aa78f"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "LowStage",
+    "profile": "source",
+    "lod": 0,
+    "old": {
+     "tris": 20121,
+     "packedDigest": "e14f15e07744704f9b676fff3d2cbb1e0fd09e86a712e25bdcd4a6c6747b35c1",
+     "hulls": "dca4ec33632727cf262c88d7d0ffd92f33c32c6026015cb3954d2ebee18d8ae4",
+     "sockets": "fd359b5faf5306e03b71831d0dcda0313ec9bb3a06e4620110d0f40e4f013bfc"
+    },
+    "new": {
+     "tris": 21364,
+     "packedDigest": "c18f9b1331cc34cf01bdacaf0d5c2e111dfa873e26864f18bcb8137b74caeeab",
+     "hulls": "dca4ec33632727cf262c88d7d0ffd92f33c32c6026015cb3954d2ebee18d8ae4",
+     "sockets": "fd359b5faf5306e03b71831d0dcda0313ec9bb3a06e4620110d0f40e4f013bfc"
+    },
+    "delta": {
+     "drift": [
+      [
+       10959,
+       "5ca64319844805c63253a3400064717c293a25992178f1879075e6592a50eed4"
+      ],
+      [
+       10972,
+       "3b38caf8a1dc92aa1df57bf04dae71cd80af6737aea9e732dff043561a7c3c48"
+      ]
+     ],
+     "endgrain": [
+      [
+       550,
+       "1d53e199d229e91f2a98ddb85cdfd36634d4807438b94a2279fbf4e4fbaed1d8"
+      ],
+      [
+       608,
+       "4707e53ff4ca6cb7d247b3d3cf41d5ee0b23fb0d6b71878bac7dd24e8491996e"
+      ]
+     ],
+     "oak": [
+      [
+       2696,
+       "5ea6ff9116fcf39ee92c470b497a00cf6d1b6eb026e3fd82266909300c6ec375"
+      ],
+      [
+       3868,
+       "241a090b17e6d517b5f11893ae218c74127951bb05e1814f2bedc397ac13a065"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "LowStage",
+    "profile": "source",
+    "lod": 1,
+    "old": {
+     "tris": 316,
+     "packedDigest": "44fd19d02ffb824c1d36d85beb0b52dc33748b7ffa4f5303dedb34f7801d5a58",
+     "hulls": "dca4ec33632727cf262c88d7d0ffd92f33c32c6026015cb3954d2ebee18d8ae4",
+     "sockets": "fd359b5faf5306e03b71831d0dcda0313ec9bb3a06e4620110d0f40e4f013bfc"
+    },
+    "new": {
+     "tris": 316,
+     "packedDigest": "cd700855bd505e8d11f22369ffd64055991b7b3007ece5604d6d928db856bf8c",
+     "hulls": "dca4ec33632727cf262c88d7d0ffd92f33c32c6026015cb3954d2ebee18d8ae4",
+     "sockets": "fd359b5faf5306e03b71831d0dcda0313ec9bb3a06e4620110d0f40e4f013bfc"
+    },
+    "delta": {
+     "endgrain": [
+      [
+       64,
+       "0789bf5ca8167a12152b909a4922b9979c6f822fad36834b588e73cba9e68484"
+      ],
+      [
+       64,
+       "de9abc40b7e2f90aa333683c412f5f2a7b6d6553e5aba5fde6f02d9570290692"
+      ]
+     ],
+     "oak": [
+      [
+       24,
+       "f414a7fca4262a491a4695a704cead47c4bbf8721db5fb9a137905daa370df32"
+      ],
+      [
+       24,
+       "eedaeb98e5adc060c79a41b164fdbddfbff0d7248ffd9e930dbc57a4e85aa78f"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "PileLight",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 10149,
+     "packedDigest": "8c717bd563b0736e7d1e8bd2871031b0cbc13821fab3b2d54009225b7d38713d",
+     "hulls": "61022a7deb2f34d34755c9cc5cc41abdcf3b5c1fc1d6a8fb6378463b29dec647",
+     "sockets": "6119c9ce6556780f8572b3462e3526bc5b1cf870ad0b365e11aa3f40bae6044f"
+    }
+   },
+   {
+    "key": "PlaitCabin",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 58117,
+     "packedDigest": "90bef57513d4f0aef983a82d6bd724b6b16db571902a18564330bb6acf371c52",
+     "hulls": "8958e20b45df6665f301b898dec794b1ee4b76e6c795a447be190688f88c1621",
+     "sockets": "aef1db68530f40595d7b39b8994762627ccc143ca987ae8a3b9f9f72a8bc63e1"
+    }
+   },
+   {
+    "key": "ReedCabin",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 93063,
+     "packedDigest": "dc6472e056f3a33746474de8df8f326313028186b39ea94f0fd8cf890b0edc8c",
+     "hulls": "9c14ec25e637c232629b7e5fe427a68ce6c68b9d0b9518fa7eaafda8d6d35b8c",
+     "sockets": "dd20656bb448a58cf43c5c13615a58d79b7d8d0b54384d61c04f93b439a3b430"
+    }
+   },
+   {
+    "key": "Rig",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 39199,
+     "packedDigest": "a1b666cd2cdba2b950717edb390495d4a3c42c3ce88871ac9210930b1f64a13f",
+     "hulls": "23211e847b4b9e52fdf3751710f9fa07be877db41b8dbb517647f4885d663578",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "Rig",
+    "profile": "game",
+    "lod": 1,
+    "same": {
+     "tris": 2288,
+     "packedDigest": "2ac945b876524641bb57d2e9ef0ef3e1c12af3f09579185cb99f2935ab1bf6ee",
+     "hulls": "23211e847b4b9e52fdf3751710f9fa07be877db41b8dbb517647f4885d663578",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "Rig",
+    "profile": "source",
+    "lod": 0,
+    "same": {
+     "tris": 100365,
+     "packedDigest": "13fe7a3a7fbe1f0725c05e612ff7227a8b1d14aa34773884c955130cf5c96071",
+     "hulls": "23211e847b4b9e52fdf3751710f9fa07be877db41b8dbb517647f4885d663578",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "Rig",
+    "profile": "source",
+    "lod": 1,
+    "same": {
+     "tris": 2288,
+     "packedDigest": "2ac945b876524641bb57d2e9ef0ef3e1c12af3f09579185cb99f2935ab1bf6ee",
+     "hulls": "23211e847b4b9e52fdf3751710f9fa07be877db41b8dbb517647f4885d663578",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "Ropewalk",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 8148,
+     "packedDigest": "335134334111a74c9a326a734d117120620ef5bd80429ee6b402aab5c8fe1876",
+     "hulls": "b218c8cb0333fd8252e7df29b5c4277bae980fa4e6c18f2a134658479225c3c3",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "SessionBell",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 3208,
+     "packedDigest": "3f1027cc4fc09b6a1ba68fa62eff203bed4ede938d6e56330bd4540ff6dffbe5",
+     "hulls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "sockets": "5f1822f6ee432a27c19bd9de772dc98ba6f1155617867e699b8f9599f533c156"
+    }
+   },
+   {
+    "key": "Slip",
+    "profile": "game",
+    "lod": 0,
+    "old": {
+     "tris": 5059,
+     "packedDigest": "f382fbee429fc6adfd3cba83e8283e2976fd9ab035bd4b4a1461032b679733b4",
+     "hulls": "0218babcfed3e0686c05876f502c0e849f12aca6b5190d7a63f986ce8e07d765",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "new": {
+     "tris": 5089,
+     "packedDigest": "0dd1bc39c2d7466b4f67674b8a82be54cf9a4dd59978381d226e4b7d5210a28b",
+     "hulls": "0218babcfed3e0686c05876f502c0e849f12aca6b5190d7a63f986ce8e07d765",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "delta": {
+     "drift": [
+      [
+       1151,
+       "55d05ca4b051cf38b4628c8855abb2aee3e1fe6d94fa511d17d6d4669e161d50"
+      ],
+      [
+       1149,
+       "0355e2e719afd8c2c33f9445ca5f10bd439248288bd9c349c3306e026b938653"
+      ]
+     ],
+     "endgrain": [
+      [
+       398,
+       "c1d9cdf4ed9c95c5f9ca11e05d2831036e2511c5f06437968ae0116dafd7d6c1"
+      ],
+      [
+       410,
+       "37d95a77b3bc0496ed76426e73b526844e0381c20aecfac9e60f2b64709e3dee"
+      ]
+     ],
+     "oak": [
+      [
+       96,
+       "39135e4815c1be19cd310f79382c1e11a0f957dc910dcdbe73f96d1406dbd8db"
+      ],
+      [
+       116,
+       "0f44cfa596fab2eff0c6396158df26dc27b1307bd9d629542e26eedf7537e5be"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "Slip",
+    "profile": "game",
+    "lod": 1,
+    "old": {
+     "tris": 632,
+     "packedDigest": "1bdaa9d6ea9e9d496b8743ac409c17d73db8a87dcca314a2dc774f6fb9a18fa7",
+     "hulls": "0218babcfed3e0686c05876f502c0e849f12aca6b5190d7a63f986ce8e07d765",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "new": {
+     "tris": 692,
+     "packedDigest": "1c9368f67ae306bb39cd0632749d25ac541b9524ce9881bc0d5291ea115a0052",
+     "hulls": "0218babcfed3e0686c05876f502c0e849f12aca6b5190d7a63f986ce8e07d765",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "delta": {
+     "drift": [
+      [
+       408,
+       "6e3e046c132c193c72a15a9cf2742c6033a1a8e7e190154c216a4e70dc6641d0"
+      ],
+      [
+       408,
+       "22aa8d39de78c93c87f22738294d44d157bfc082a780d40599ef98069b185170"
+      ]
+     ],
+     "endgrain": [
+      [
+       128,
+       "2acc947c64657504bc5dfd751524867ba567137ea5641fd34877e158f101d0c8"
+      ],
+      [
+       148,
+       "3d2044f2a279015370f3bccdbb14e93aeba1706653b4c66956ea8aaaa9491f8d"
+      ]
+     ],
+     "oak": [
+      [
+       96,
+       "43a0171db6fe492b17928d58531d13f8cda518a9437f60220ee6094288e9b36d"
+      ],
+      [
+       136,
+       "0aeb5231398d3c3c8f25a115da76cf850ec09acecd22a0593d8456bc7addb809"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "Slip",
+    "profile": "source",
+    "lod": 0,
+    "old": {
+     "tris": 53922,
+     "packedDigest": "1fa0459b94b0e0b96b27516d424022128356c3cc2620aeef00d7e46b5247255a",
+     "hulls": "0218babcfed3e0686c05876f502c0e849f12aca6b5190d7a63f986ce8e07d765",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "new": {
+     "tris": 54642,
+     "packedDigest": "edaab2990b9f2981d9d3aa0ef39b16e645a780c7dc82281fe2c66dc3148851b5",
+     "hulls": "0218babcfed3e0686c05876f502c0e849f12aca6b5190d7a63f986ce8e07d765",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "delta": {
+     "drift": [
+      [
+       32363,
+       "c41b6d7976a567d93bce7941bb56fa2fbe7fb428d690f269aa3f6e69b7d5f386"
+      ],
+      [
+       32305,
+       "7fb92730b2b83bbd39cf50ad88aca65fea5fd924c1cb8e9516729fe39d2f24ed"
+      ]
+     ],
+     "endgrain": [
+      [
+       811,
+       "854cb611cdd4b00867e441846fb186bce66d8d2441bbe710d4448b03daba9280"
+      ],
+      [
+       829,
+       "c7c610d424318b2c28caef747fde20c210e5979baeebb6c4dcf33216856eab12"
+      ]
+     ],
+     "oak": [
+      [
+       5750,
+       "0a085a506db64e8978f8450e86a722238960b23852d87ac93b96fa3ac36ebd80"
+      ],
+      [
+       6510,
+       "e8b87e472ba2f90f1fe2380d3e568609ce4fdcff5a2c52e916d26d25a5ca5a45"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "Slip",
+    "profile": "source",
+    "lod": 1,
+    "old": {
+     "tris": 632,
+     "packedDigest": "1bdaa9d6ea9e9d496b8743ac409c17d73db8a87dcca314a2dc774f6fb9a18fa7",
+     "hulls": "0218babcfed3e0686c05876f502c0e849f12aca6b5190d7a63f986ce8e07d765",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "new": {
+     "tris": 692,
+     "packedDigest": "1c9368f67ae306bb39cd0632749d25ac541b9524ce9881bc0d5291ea115a0052",
+     "hulls": "0218babcfed3e0686c05876f502c0e849f12aca6b5190d7a63f986ce8e07d765",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "delta": {
+     "drift": [
+      [
+       408,
+       "6e3e046c132c193c72a15a9cf2742c6033a1a8e7e190154c216a4e70dc6641d0"
+      ],
+      [
+       408,
+       "22aa8d39de78c93c87f22738294d44d157bfc082a780d40599ef98069b185170"
+      ]
+     ],
+     "endgrain": [
+      [
+       128,
+       "2acc947c64657504bc5dfd751524867ba567137ea5641fd34877e158f101d0c8"
+      ],
+      [
+       148,
+       "3d2044f2a279015370f3bccdbb14e93aeba1706653b4c66956ea8aaaa9491f8d"
+      ]
+     ],
+     "oak": [
+      [
+       96,
+       "43a0171db6fe492b17928d58531d13f8cda518a9437f60220ee6094288e9b36d"
+      ],
+      [
+       136,
+       "0aeb5231398d3c3c8f25a115da76cf850ec09acecd22a0593d8456bc7addb809"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "Stake",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 2150,
+     "packedDigest": "0e451b73747c2471b86d0290d1317cb9cf67f18e2800b8ff98f311d41f077b86",
+     "hulls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "TailRaft",
+    "profile": "game",
+    "lod": 0,
+    "old": {
+     "tris": 5546,
+     "packedDigest": "72ebd23c7459a1c63407bc5125cb46a9f6dd26122d106e595b43e815fe1edcf2",
+     "hulls": "1059e24cfab0d0687fb349405f4088630aadafc6ee408131ec6c5bf5d540e929",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "new": {
+     "tris": 5562,
+     "packedDigest": "78a65746cb5cbb8bc4b71ebac5edffbe55cf83327e7013abbc04df69d78bf7c5",
+     "hulls": "1059e24cfab0d0687fb349405f4088630aadafc6ee408131ec6c5bf5d540e929",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "delta": {
+     "wicker": [
+      [
+       412,
+       "6638f757355bef6bdcff3573c2251f6a5e2fd47f45a8c315f9ba37e3bd99abc0"
+      ],
+      [
+       428,
+       "cd117fa5969ae3a1d0fe528191b62ac5faaad50268478f466b9d4c8236ba2956"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "TailRaft",
+    "profile": "game",
+    "lod": 1,
+    "old": {
+     "tris": 1048,
+     "packedDigest": "285841d68e60fc1a1ed1c2d5a247a5d0561058d67994ba78d62e5e9c26277091",
+     "hulls": "1059e24cfab0d0687fb349405f4088630aadafc6ee408131ec6c5bf5d540e929",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "new": {
+     "tris": 1060,
+     "packedDigest": "a0301da5ede71ddb7128e9ca5f6861037dec3e8f8ab28751223ca6c1e70b9544",
+     "hulls": "1059e24cfab0d0687fb349405f4088630aadafc6ee408131ec6c5bf5d540e929",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "delta": {
+     "wicker": [
+      [
+       120,
+       "4cd5c1dbc2d3aa8bcb3238cb756f0ca97283d2dc7fe229beb580cc09f3adde46"
+      ],
+      [
+       132,
+       "14ef6e33dfb8f05dfe5e0a01a573cb0b77372d1c2a4b68211192d0cb897e62c2"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "TailRaft",
+    "profile": "source",
+    "lod": 0,
+    "old": {
+     "tris": 21777,
+     "packedDigest": "67c0d09ee07fafeee379b28d9c1b6579b3e07ae16be890e1423914fae6bedd17",
+     "hulls": "1059e24cfab0d0687fb349405f4088630aadafc6ee408131ec6c5bf5d540e929",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "new": {
+     "tris": 22065,
+     "packedDigest": "b274c87846d6b0b9f7f0358c549a309a0f0bcb65c341981422ce503296c0cdf3",
+     "hulls": "1059e24cfab0d0687fb349405f4088630aadafc6ee408131ec6c5bf5d540e929",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "delta": {
+     "wicker": [
+      [
+       1460,
+       "6fff51dd485360871fd1556de2c0a67a811c794fe84c48d52364d9e0745209b2"
+      ],
+      [
+       1748,
+       "d1e3bd148a76372d4449eca3d1c5a04b61309f784d3eb982bd7251d6bb4307af"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "TailRaft",
+    "profile": "source",
+    "lod": 1,
+    "old": {
+     "tris": 1048,
+     "packedDigest": "285841d68e60fc1a1ed1c2d5a247a5d0561058d67994ba78d62e5e9c26277091",
+     "hulls": "1059e24cfab0d0687fb349405f4088630aadafc6ee408131ec6c5bf5d540e929",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "new": {
+     "tris": 1060,
+     "packedDigest": "a0301da5ede71ddb7128e9ca5f6861037dec3e8f8ab28751223ca6c1e70b9544",
+     "hulls": "1059e24cfab0d0687fb349405f4088630aadafc6ee408131ec6c5bf5d540e929",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "delta": {
+     "wicker": [
+      [
+       120,
+       "4cd5c1dbc2d3aa8bcb3238cb756f0ca97283d2dc7fe229beb580cc09f3adde46"
+      ],
+      [
+       132,
+       "14ef6e33dfb8f05dfe5e0a01a573cb0b77372d1c2a4b68211192d0cb897e62c2"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "Trestle",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 14342,
+     "packedDigest": "938b03fe9c7322e752e0e1a353efd5f27f672ad68f3c67b13dcd7f961f94ec9a",
+     "hulls": "397f1fab5fafea6546b2ba92d7ca1d5cd4de91095b58a0b691f1054ef4ae562a",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "Turn",
+    "profile": "game",
+    "lod": 0,
+    "old": {
+     "tris": 612,
+     "packedDigest": "1ad3c95d67d71d910ee7c0488845897a2c0829044ceb7cb06d60f48eb650d568",
+     "hulls": "758c191123798e86ad2d463acc2392a363dc8ef4222ea906be5aa3162c219cfe",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "new": {
+     "tris": 708,
+     "packedDigest": "19f6b765f359e3fa228aa655a3fca6e49396b5d10e535df2973fbb017cb185b5",
+     "hulls": "758c191123798e86ad2d463acc2392a363dc8ef4222ea906be5aa3162c219cfe",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "delta": {
+     "endgrain": [
+      [
+       132,
+       "ffafc10a8beac503331595c32852eaa2f6bff045bbc32a6fa6207375a1246eda"
+      ],
+      [
+       180,
+       "ebecf281992fab91f8fe3f0c0dde463eec6c1bc6569fbc842478699890ca7b79"
+      ]
+     ],
+     "oak": [
+      null,
+      [
+       48,
+       "489459b6aaf702a302f582bb366d8ed83ff2db903c83b2d8a56a9290e616d0c9"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "Turn",
+    "profile": "game",
+    "lod": 1,
+    "same": {
+     "tris": 100,
+     "packedDigest": "2743f57a2bed26d94e505e7396e244db9330fa279265efe357b870f3b2953b05",
+     "hulls": "758c191123798e86ad2d463acc2392a363dc8ef4222ea906be5aa3162c219cfe",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "Turn",
+    "profile": "source",
+    "lod": 0,
+    "old": {
+     "tris": 18644,
+     "packedDigest": "61ee0e818c036c1665f3dec4c04e951189e4d86ed10646edb32dac7136814c95",
+     "hulls": "758c191123798e86ad2d463acc2392a363dc8ef4222ea906be5aa3162c219cfe",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "new": {
+     "tris": 21227,
+     "packedDigest": "77e9726b1155ba1b6108eee3a43b488000437186c41c96539442771c651b485a",
+     "hulls": "758c191123798e86ad2d463acc2392a363dc8ef4222ea906be5aa3162c219cfe",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "delta": {
+     "endgrain": [
+      [
+       514,
+       "5924ed17e90c173b3088d56de9a11868313f5623d9737c5a52b93d50998c2645"
+      ],
+      [
+       586,
+       "6f08076d85aa2592612ee17806688af6bbe12d02ad8a812573e81d6d471acd98"
+      ]
+     ],
+     "oak": [
+      null,
+      [
+       2511,
+       "79ab7a1742672fb8ab08fb51f0597fd0d1a3714393bffd87b3cee231efd03a91"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "Turn",
+    "profile": "source",
+    "lod": 1,
+    "same": {
+     "tris": 100,
+     "packedDigest": "2743f57a2bed26d94e505e7396e244db9330fa279265efe357b870f3b2953b05",
+     "hulls": "758c191123798e86ad2d463acc2392a363dc8ef4222ea906be5aa3162c219cfe",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "TwinDeck",
+    "profile": "game",
+    "lod": 0,
+    "old": {
+     "tris": 20413,
+     "packedDigest": "df7f5b8df6e76cbb912080a8624fa9c57bd42a6a3e532a1fa14e00489a70a4ab",
+     "hulls": "ca09a41aa48b91f5ed12d67d4ccce4a4aa791e715394505fe1bc7d4d2e7afa57",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "new": {
+     "tris": 20878,
+     "packedDigest": "b0b8561e6e7f5aa6cf3f5cd926b4a7a388dac0d61d7e9cefd4cccd3ea450312f",
+     "hulls": "ca09a41aa48b91f5ed12d67d4ccce4a4aa791e715394505fe1bc7d4d2e7afa57",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "delta": {
+     "cord": [
+      [
+       18552,
+       "3224f28b3428c07e81015845c1dc46c46d6cd0ed8a3f3c5b62439ef017ebf338"
+      ],
+      [
+       18062,
+       "d222509d9e6a4a08ee493e579d1ab743ef8970790600bafbabaef5e317d86783"
+      ]
+     ],
+     "drift": [
+      [
+       1200,
+       "91190b7fe141ea02b3ab9fb3bc9a6f5ba0360bc7c3a7bf96d480c6576d49b227"
+      ],
+      [
+       1200,
+       "46fde36454445eea34d5c9853310e28ecd956a23f90152bfc2cc83f9a9d9ab75"
+      ]
+     ],
+     "endgrain": [
+      [
+       661,
+       "2427b002dd52d6664c324dd14b68beb58602c11ffa36c232b868690366e6c654"
+      ],
+      [
+       876,
+       "916636495c45097dfa2130009c742e0b152856c0516edca4905bef5cf3ed6575"
+      ]
+     ],
+     "oak": [
+      null,
+      [
+       740,
+       "d46365fa8a49b27e74e81e02184d4efc8d64e2546c4e405b6f023763ae90d496"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "TwinDeck",
+    "profile": "game",
+    "lod": 1,
+    "old": {
+     "tris": 1864,
+     "packedDigest": "cb08068ebd77426f7f46ac33e3e5b562ffaa97f66f60ada08b473b8448e2c763",
+     "hulls": "ca09a41aa48b91f5ed12d67d4ccce4a4aa791e715394505fe1bc7d4d2e7afa57",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "new": {
+     "tris": 2404,
+     "packedDigest": "e0c2444ecbf37e68a5e836e96726d953952f262a8e512e7f21be58c042325c8c",
+     "hulls": "ca09a41aa48b91f5ed12d67d4ccce4a4aa791e715394505fe1bc7d4d2e7afa57",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "delta": {
+     "drift": [
+      [
+       1080,
+       "af66eae6954e4924e273c7be3bd9f4ec605054c923298658f4be2d41249a7700"
+      ],
+      [
+       1080,
+       "fe8fd8a3b5f3d5be0a40c256996eded877ae54a4f1b62298836e4816516b0c25"
+      ]
+     ],
+     "endgrain": [
+      [
+       16,
+       "d3512ce11459348e62c1581d8a278384c0265c37c00e73eed9861a94e29809bd"
+      ],
+      [
+       196,
+       "719a520098b55501f18bae83dfb70929e0cb0f47fe0004a55aeb254a2823648c"
+      ]
+     ],
+     "oak": [
+      null,
+      [
+       360,
+       "6e027e88c4faa5ac258f4afb981c96d189407745a2628fa026e694583c40c22d"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "TwinDeck",
+    "profile": "source",
+    "lod": 0,
+    "old": {
+     "tris": 71003,
+     "packedDigest": "ec021bc77887c41982ccee1b0c11d12fbf4f859dca733a3708cd2cfd7670f710",
+     "hulls": "ca09a41aa48b91f5ed12d67d4ccce4a4aa791e715394505fe1bc7d4d2e7afa57",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "new": {
+     "tris": 87125,
+     "packedDigest": "2da87fff158d94da09cd2ae1612c9141608946cef87003e6f9c1a34ddd7a134c",
+     "hulls": "ca09a41aa48b91f5ed12d67d4ccce4a4aa791e715394505fe1bc7d4d2e7afa57",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "delta": {
+     "cord": [
+      [
+       26274,
+       "11db0cc732134da97239ce1abe06667ead835f453699a2c6f41ec30a3337bc8b"
+      ],
+      [
+       25419,
+       "35efdd76eea5c34c05395f234c9c9e325a9df7883aa84db8f5307f027455e437"
+      ]
+     ],
+     "drift": [
+      [
+       42659,
+       "b6d97ecf89dc6731f39c9bf7013bfbe4fa69e3cf0cff5a8e3b1abf2d18a279b3"
+      ],
+      [
+       41571,
+       "57b10b1e985c61971f1b95cf9a8e9eadcde42e084c37d7388c868c336b68f657"
+      ]
+     ],
+     "endgrain": [
+      [
+       2070,
+       "27a6843810cd838590886951d3d3abacf61545d46aab36384e77188cc0401b9c"
+      ],
+      [
+       2552,
+       "0170a9263b3e9f90686f492877e896a1b001d48f8994c924a63fb22e47e2c99b"
+      ]
+     ],
+     "oak": [
+      null,
+      [
+       17583,
+       "a1778704ca8f59b60bf5cb3baad861555c4dba8779c9a6771eb29790124afb41"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "TwinDeck",
+    "profile": "source",
+    "lod": 1,
+    "old": {
+     "tris": 1864,
+     "packedDigest": "cb08068ebd77426f7f46ac33e3e5b562ffaa97f66f60ada08b473b8448e2c763",
+     "hulls": "ca09a41aa48b91f5ed12d67d4ccce4a4aa791e715394505fe1bc7d4d2e7afa57",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "new": {
+     "tris": 2404,
+     "packedDigest": "e0c2444ecbf37e68a5e836e96726d953952f262a8e512e7f21be58c042325c8c",
+     "hulls": "ca09a41aa48b91f5ed12d67d4ccce4a4aa791e715394505fe1bc7d4d2e7afa57",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "delta": {
+     "drift": [
+      [
+       1080,
+       "af66eae6954e4924e273c7be3bd9f4ec605054c923298658f4be2d41249a7700"
+      ],
+      [
+       1080,
+       "fe8fd8a3b5f3d5be0a40c256996eded877ae54a4f1b62298836e4816516b0c25"
+      ]
+     ],
+     "endgrain": [
+      [
+       16,
+       "d3512ce11459348e62c1581d8a278384c0265c37c00e73eed9861a94e29809bd"
+      ],
+      [
+       196,
+       "719a520098b55501f18bae83dfb70929e0cb0f47fe0004a55aeb254a2823648c"
+      ]
+     ],
+     "oak": [
+      null,
+      [
+       360,
+       "6e027e88c4faa5ac258f4afb981c96d189407745a2628fa026e694583c40c22d"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "Walk",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 16760,
+     "packedDigest": "c6c3dc3e8de08d05594cde6f3bb919bfb8e61e4965dfff5662ef2a8cb461e65e",
+     "hulls": "487386019fc38aac5fc7b6a10b681222ac30e3455fd19c8a2d9cb97c199b08e1",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "Wherry",
+    "profile": "game",
+    "lod": 0,
+    "old": {
+     "tris": 11327,
+     "packedDigest": "9327860b8d71a73e6ea7b303f08ecae68c96d25554ed41015da3931fb655e1c9",
+     "hulls": "dc994d861a4d38ab5dc5a240de60caf985031a307fb522d255bff5acd2dc1990",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "new": {
+     "tris": 11285,
+     "packedDigest": "de4f679bcc90aae087d26795ce24849fc8a9e85e5cbe3f6ff36bac19da0764f1",
+     "hulls": "dc994d861a4d38ab5dc5a240de60caf985031a307fb522d255bff5acd2dc1990",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "delta": {
+     "cord": [
+      [
+       6962,
+       "3ecf9afd7cb915dceacb26adfcaea832bdd71379d45e79f9f03ce6bfa4acea99"
+      ],
+      [
+       6920,
+       "f1264c17327006a14a9a3fab121f79baab15ee12a2a147b33bd6ccfed8c24ae4"
+      ]
+     ],
+     "drift": [
+      [
+       2229,
+       "a23802cd309a14534a3f213bc07329fede4ea5be1bc60d8d75c53d5fcd6ba354"
+      ],
+      [
+       2229,
+       "99313f1f10b4d71a6653b778287aba48730f33b200a3c8bb18671af2f2f2323c"
+      ]
+     ],
+     "endgrain": [
+      [
+       952,
+       "ed275e8aa499952baa2e9b34252e72f71a01b9dbf880a4eea8356a02d9882d26"
+      ],
+      [
+       952,
+       "ceaa231a8af52c00978d2b01eff9340a50d644e435d2618132ce448c2cb624a9"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "Wherry",
+    "profile": "game",
+    "lod": 1,
+    "old": {
+     "tris": 1204,
+     "packedDigest": "c20d2ff11338fcbeae369b1db6c27c95c75d03cfb4b2545faed794cd239b7b12",
+     "hulls": "dc994d861a4d38ab5dc5a240de60caf985031a307fb522d255bff5acd2dc1990",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "new": {
+     "tris": 1204,
+     "packedDigest": "2877b4ea8e0fdfa9d3dec954f3951e3e5d2a00d3c12565362a91c87e293f9fd3",
+     "hulls": "dc994d861a4d38ab5dc5a240de60caf985031a307fb522d255bff5acd2dc1990",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "delta": {
+     "cord": [
+      [
+       60,
+       "4f4710805fbcff13506fc3211808aa373e0c2054caaca28e6ae853dd93983905"
+      ],
+      [
+       60,
+       "5353db86828e3974b1c31e97e3e23abfe8b4d00d97ee4f5b4a845b17c83e35b7"
+      ]
+     ],
+     "drift": [
+      [
+       496,
+       "560f6d6f1b46d341bb2dd4313f3e69f5dcef2fe335ce91a4b7b706ff50c58123"
+      ],
+      [
+       496,
+       "925ea4a3276154ec210bf414a4ad9172bc5ea6d6d98f65a0edd1d60a5724d9ef"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "Wherry",
+    "profile": "source",
+    "lod": 0,
+    "old": {
+     "tris": 54528,
+     "packedDigest": "0ece6c6f8a8656b02404942059a565219fcadbcf027ec79815b1fcb1e206f45c",
+     "hulls": "dc994d861a4d38ab5dc5a240de60caf985031a307fb522d255bff5acd2dc1990",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "new": {
+     "tris": 55128,
+     "packedDigest": "a6f376a6845ec163b9456e416b59a5d9ccf9d3c54688941caee56e72a2029e9b",
+     "hulls": "dc994d861a4d38ab5dc5a240de60caf985031a307fb522d255bff5acd2dc1990",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "delta": {
+     "cord": [
+      [
+       10470,
+       "a768623aeab2032b624412c6891b49c8c9be2b1bef5a2675ed3cdba9f626e0d3"
+      ],
+      [
+       10692,
+       "26b3dea37078abd5c28cacab766bf41128a8bfa1baf533cdd67315b0ec3421bf"
+      ]
+     ],
+     "drift": [
+      [
+       15637,
+       "616517b2ef6d352787e21a7c7c67286976e94265827ab3746be1f4dac1734b3b"
+      ],
+      [
+       16021,
+       "8d9d0683de700a97c99e261eee5de4bc751b68d3f5e9d8997e307cbf05f10c52"
+      ]
+     ],
+     "endgrain": [
+      [
+       2484,
+       "f0c60063ede76423061bcd6d5400c60d1d0ca1378cdb76de7a941df239f23c00"
+      ],
+      [
+       2484,
+       "d38ab05268cf0cab8a18beb52d8f121d45547e71f004a1d6662388d23f81e3db"
+      ]
+     ],
+     "oak": [
+      [
+       5727,
+       "1a3c569926c93f2cfada7470e95c8a9324e78fec1ff4a572bdeefbd61d9b7256"
+      ],
+      [
+       5721,
+       "fa402dc16f57cc7a8ce3e218f3ec240c5ce6d27bdb8219042ef3703ec2ceaf84"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "Wherry",
+    "profile": "source",
+    "lod": 1,
+    "old": {
+     "tris": 1204,
+     "packedDigest": "c20d2ff11338fcbeae369b1db6c27c95c75d03cfb4b2545faed794cd239b7b12",
+     "hulls": "dc994d861a4d38ab5dc5a240de60caf985031a307fb522d255bff5acd2dc1990",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "new": {
+     "tris": 1204,
+     "packedDigest": "2877b4ea8e0fdfa9d3dec954f3951e3e5d2a00d3c12565362a91c87e293f9fd3",
+     "hulls": "dc994d861a4d38ab5dc5a240de60caf985031a307fb522d255bff5acd2dc1990",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "delta": {
+     "cord": [
+      [
+       60,
+       "4f4710805fbcff13506fc3211808aa373e0c2054caaca28e6ae853dd93983905"
+      ],
+      [
+       60,
+       "5353db86828e3974b1c31e97e3e23abfe8b4d00d97ee4f5b4a845b17c83e35b7"
+      ]
+     ],
+     "drift": [
+      [
+       496,
+       "560f6d6f1b46d341bb2dd4313f3e69f5dcef2fe335ce91a4b7b706ff50c58123"
+      ],
+      [
+       496,
+       "925ea4a3276154ec210bf414a4ad9172bc5ea6d6d98f65a0edd1d60a5724d9ef"
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "reedrooms": {
+  "cuts": 12,
+  "exact": 12,
+  "packedEqual": 12,
+  "socketsOnly": 0,
+  "rows": [
+   {
+    "key": "Lodge1",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 67429,
+     "packedDigest": "3c1372cdc756b54ad011f6b7695b48f071747d137c750630b67d674ba99d2094",
+     "hulls": "bdbe3e513d8cd590408936ce5c190d369a16c5f1a3f05adeb30b5907a3480dca",
+     "sockets": "751d94dd0d10bba86f7ee103eb98ea76f0e74406db44a2b6f5b60c904abfc81b"
+    }
+   },
+   {
+    "key": "Lodge2",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 72591,
+     "packedDigest": "a92caec71f3e73c0b101406b9c8bb8c2d56fbf915872f03e1fcac33f02a84f3f",
+     "hulls": "115c98440867768bf2d2306b6a2653c512d186f3bf550db6987aea006ccadedc",
+     "sockets": "18cd4197f1c168eec4adacbdd4ff735535ac0c979c6aff68d0aab4791e049c98"
+    }
+   },
+   {
+    "key": "Lodge3",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 71744,
+     "packedDigest": "408b6ace74961c62a89670cb15cb7c71b79b0dd61291cc169069e564ae3d5d9f",
+     "hulls": "ae1d378cf593cb9a608d6b744af985d88ba0b2904bbaa9a908c61119bd288422",
+     "sockets": "cee972e85893ed9e3c85f6858b339bce72148c511f342e540c409f1391442c49"
+    }
+   },
+   {
+    "key": "Lodge4",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 67991,
+     "packedDigest": "8bb83d148c6380b4675ad1bed0ef6f4dafa34f1d61250b6f3b6339e5145e5c8e",
+     "hulls": "c44a1303e9149474456291a0a966081df338c594cb4e48b9ddcd2b7f471a5b2f",
+     "sockets": "a69af6f626d7acd3ff92df47f469edaae02098aaa63ffcc2d007601d12518994"
+    }
+   },
+   {
+    "key": "Lodge5",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 71927,
+     "packedDigest": "6a663bc5346fed27b4650b1b24cfe624c4d8fd6f08684e68dc88d77afd596995",
+     "hulls": "602f5c87fc7d63630e5a06d834bc8dbab3bb236c38d28816bee78c5e95fc6bb0",
+     "sockets": "8340a57f16776bebaa7d20e9672ab253225eda6cfe9935da9d3a69b03c05ed87"
+    }
+   },
+   {
+    "key": "Lodge6",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 71678,
+     "packedDigest": "fe0c030ee866ddda449d534ec7e042129079940ecd7db38edc4be1d72c4bfda6",
+     "hulls": "2018d42504d867ae0652acdfcc2320c47def72b0988337af779f8e4d0bcab585",
+     "sockets": "18fa56fc2a953632e0daa57cf27a91d2b2540a10431627404564ef7da5b0eeac"
+    }
+   },
+   {
+    "key": "Lodge7",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 69624,
+     "packedDigest": "a79093a30636ab79b05ba5469517d3a518d4f9929bc7a1059efaebe5ae10626e",
+     "hulls": "97dab860ef1f8973d291191290425e3cd7607368f5e7edf071ff3552e684d96a",
+     "sockets": "cd360f50cab5e872f6b32b40e70917bea87b41bfcdb949387fa5d4becb6931dd"
+    }
+   },
+   {
+    "key": "Lodge8",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 69164,
+     "packedDigest": "ae16172320dcf17a83f554e7cfa6b18dff629fa05186805a250cc197df5a7642",
+     "hulls": "718ea99e4aa3848f1fea40c08b3189ad685dce46facd7a0d455cb6029ffb5c7d",
+     "sockets": "346ca7e60a894ad012afb9b9a2f4cef4844288abaca89ca7b89f4e1cf1571cd3"
+    }
+   },
+   {
+    "key": "Lodge9",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 69466,
+     "packedDigest": "42816050bae1c00cb2613561faeac73646a6a34b99b0b78941bdf00e93311194",
+     "hulls": "f4b4ec17c86272c9d9c10955e770b67b38ee84d8227674e8e9d75a95a39d0461",
+     "sockets": "2baf75e4605c7455655952e4a037d959b8f98aef520982b19f9c23bf2feb939f"
+    }
+   },
+   {
+    "key": "Outshut1",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 34269,
+     "packedDigest": "d3f2b704edbb5ea3ca6f599557636021dede84f593709963a0e81b48b8148191",
+     "hulls": "3bbab2a7fec3763ac3717087c1b78fa8eac4fc08bd3e7c88eb745cf9d4c36949",
+     "sockets": "f3bc9efcff554899a0aac9da94ec7915cba6ac0c5ea7f6826ba11b37a9816f54"
+    }
+   },
+   {
+    "key": "Outshut2",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 31236,
+     "packedDigest": "dc129998db5026854606448c1c1ecb2c77222385039db0d45a9a7ffa06142661",
+     "hulls": "b748850a3331794fa1055514fb42656c1f4e6e0f0a9b605389655b6eb606b3b1",
+     "sockets": "d01ace1b8d1cb38c8a17eedca6696d0ee9e0111c9f7362f596fad9268fcb9d1f"
+    }
+   },
+   {
+    "key": "Outshut3",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 33680,
+     "packedDigest": "57457c253a95640d817567244ebcf9027d2807eba29a57e484fb3ca8c5e6ba91",
+     "hulls": "bf680f2cd4f0fb80fa37fd0265c26aadcde7a8e0436b6b78db2a960ea209c114",
+     "sockets": "17c5cb9b697fcc57e8b9ff22b45ab7fe2a8f0f093abb6a10f83ed7979e83b621"
+    }
+   }
+  ]
+ },
+ "flueOverrides": [],
+ "nearGameCordControls": {
+  "Canoe": {
+   "pre": [
+    3072,
+    "3413985c1520d2f1c571aebba40a2b556f457243b4ea110961b9f616617776ce"
+   ],
+   "current": [
+    3072,
+    "3413985c1520d2f1c571aebba40a2b556f457243b4ea110961b9f616617776ce"
+   ],
+   "historical": [
+    3072,
+    "3413985c1520d2f1c571aebba40a2b556f457243b4ea110961b9f616617776ce"
+   ],
+   "directEqual": true,
+   "historicalMatchesBaseline": true
+  },
+  "Capstan": {
+   "pre": [
+    6336,
+    "29d75f07e6666c481b82397669dac2cc64931dca86ca3b97f2286b16a6a468cd"
+   ],
+   "current": [
+    6336,
+    "29d75f07e6666c481b82397669dac2cc64931dca86ca3b97f2286b16a6a468cd"
+   ],
+   "historical": [
+    6336,
+    "29d75f07e6666c481b82397669dac2cc64931dca86ca3b97f2286b16a6a468cd"
+   ],
+   "directEqual": true,
+   "historicalMatchesBaseline": true
+  },
+  "Coaster": {
+   "pre": [
+    5264,
+    "ef149880bde1f11ea430367eb28cc8145645bc0f355f272f395e5a2a8daac641"
+   ],
+   "current": [
+    5264,
+    "ef149880bde1f11ea430367eb28cc8145645bc0f355f272f395e5a2a8daac641"
+   ],
+   "historical": [
+    18314,
+    "0c5c13856cf6a1a686b52e7a6c94d77c87b7c95e07ce9d5c1ddf0b755478a26e"
+   ],
+   "directEqual": true,
+   "historicalMatchesBaseline": false
+  },
+  "EndTie": {
+   "pre": [
+    4480,
+    "b3157aab5b720ec0910de9b58f6a7eef3f12b2cdb708a18eaed5ed9b8c79878e"
+   ],
+   "current": [
+    4480,
+    "b3157aab5b720ec0910de9b58f6a7eef3f12b2cdb708a18eaed5ed9b8c79878e"
+   ],
+   "historical": [
+    4480,
+    "b3157aab5b720ec0910de9b58f6a7eef3f12b2cdb708a18eaed5ed9b8c79878e"
+   ],
+   "directEqual": true,
+   "historicalMatchesBaseline": true
+  },
+  "Fender": {
+   "pre": [
+    3456,
+    "f63554df9c883d6181fa5d08fef0c4c9b352f888cd5fa37583ecbd47d06a671f"
+   ],
+   "current": [
+    3456,
+    "f63554df9c883d6181fa5d08fef0c4c9b352f888cd5fa37583ecbd47d06a671f"
+   ],
+   "historical": [
+    3456,
+    "f63554df9c883d6181fa5d08fef0c4c9b352f888cd5fa37583ecbd47d06a671f"
+   ],
+   "directEqual": true,
+   "historicalMatchesBaseline": true
+  },
+  "Ferry": {
+   "pre": [
+    13427,
+    "4fd30d11e16527e5c96292d06dabab1521adb6429541198a31ac4630174965d7"
+   ],
+   "current": [
+    13427,
+    "4fd30d11e16527e5c96292d06dabab1521adb6429541198a31ac4630174965d7"
+   ],
+   "historical": [
+    13427,
+    "4fd30d11e16527e5c96292d06dabab1521adb6429541198a31ac4630174965d7"
+   ],
+   "directEqual": true,
+   "historicalMatchesBaseline": true
+  },
+  "Float": {
+   "pre": [
+    3072,
+    "aecc5ee485fb908c70894fbaa71c3af86efe7878031c647c0990afea68edf5a4"
+   ],
+   "current": [
+    3072,
+    "aecc5ee485fb908c70894fbaa71c3af86efe7878031c647c0990afea68edf5a4"
+   ],
+   "historical": [
+    3072,
+    "aecc5ee485fb908c70894fbaa71c3af86efe7878031c647c0990afea68edf5a4"
+   ],
+   "directEqual": true,
+   "historicalMatchesBaseline": true
+  },
+  "HeadSpar": {
+   "pre": [
+    6241,
+    "5f1546008dedfc92ad26ef5bc20d87c286cb0b0ead193c0b82004c5087b91188"
+   ],
+   "current": [
+    6241,
+    "5f1546008dedfc92ad26ef5bc20d87c286cb0b0ead193c0b82004c5087b91188"
+   ],
+   "historical": [
+    6241,
+    "5f1546008dedfc92ad26ef5bc20d87c286cb0b0ead193c0b82004c5087b91188"
+   ],
+   "directEqual": true,
+   "historicalMatchesBaseline": true
+  },
+  "LeanReed478baa1ae1": {
+   "pre": [
+    27631,
+    "756fbcc779016c76dcfde87dfc61a807d0b934710aa79c2f7fa6ff33402a80cb"
+   ],
+   "current": [
+    27631,
+    "756fbcc779016c76dcfde87dfc61a807d0b934710aa79c2f7fa6ff33402a80cb"
+   ],
+   "historical": [
+    27631,
+    "756fbcc779016c76dcfde87dfc61a807d0b934710aa79c2f7fa6ff33402a80cb"
+   ],
+   "directEqual": true,
+   "historicalMatchesBaseline": true
+  },
+  "LeanReed68edff441f": {
+   "pre": [
+    24417,
+    "385bff4402108a32f369bd2ff2d7a5c20120b68b02a7c2ffc245ee6a7284a994"
+   ],
+   "current": [
+    24417,
+    "385bff4402108a32f369bd2ff2d7a5c20120b68b02a7c2ffc245ee6a7284a994"
+   ],
+   "historical": [
+    24417,
+    "385bff4402108a32f369bd2ff2d7a5c20120b68b02a7c2ffc245ee6a7284a994"
+   ],
+   "directEqual": true,
+   "historicalMatchesBaseline": true
+  },
+  "LeanReedb880dbc33d": {
+   "pre": [
+    25270,
+    "f31529d18af61545704230937f87a0b710f1544900383f1fc73fc83e2d701b0c"
+   ],
+   "current": [
+    25270,
+    "f31529d18af61545704230937f87a0b710f1544900383f1fc73fc83e2d701b0c"
+   ],
+   "historical": [
+    25270,
+    "f31529d18af61545704230937f87a0b710f1544900383f1fc73fc83e2d701b0c"
+   ],
+   "directEqual": true,
+   "historicalMatchesBaseline": true
+  },
+  "Lighter": {
+   "pre": [
+    5273,
+    "8238d56ba5ae0e91e1267b47b1f92dd295d2ef9f448df8168a6c69abfe65908b"
+   ],
+   "current": [
+    5273,
+    "8238d56ba5ae0e91e1267b47b1f92dd295d2ef9f448df8168a6c69abfe65908b"
+   ],
+   "historical": [
+    18369,
+    "8cfad01ac526c4035ebea30334297820ee086b26faba32a76759a4599a5167e8"
+   ],
+   "directEqual": true,
+   "historicalMatchesBaseline": false
+  },
+  "LowStage": {
+   "pre": [
+    4096,
+    "ece068e2cf9d4226f926599c321e5a63880ecc766ae06be80d646cdc17d7e2b2"
+   ],
+   "current": [
+    4096,
+    "ece068e2cf9d4226f926599c321e5a63880ecc766ae06be80d646cdc17d7e2b2"
+   ],
+   "historical": [
+    4096,
+    "ece068e2cf9d4226f926599c321e5a63880ecc766ae06be80d646cdc17d7e2b2"
+   ],
+   "directEqual": true,
+   "historicalMatchesBaseline": true
+  },
+  "PileLight": {
+   "pre": [
+    7907,
+    "af943ab4743c7784a532a8de1cc8b45ee31ac9a6223820830bae93ae85789f8c"
+   ],
+   "current": [
+    7907,
+    "af943ab4743c7784a532a8de1cc8b45ee31ac9a6223820830bae93ae85789f8c"
+   ],
+   "historical": [
+    7907,
+    "af943ab4743c7784a532a8de1cc8b45ee31ac9a6223820830bae93ae85789f8c"
+   ],
+   "directEqual": true,
+   "historicalMatchesBaseline": true
+  },
+  "ReedCabin": {
+   "pre": [
+    50003,
+    "cedc0ffcdc3b709e89bd13f233779cbf8d82aaab77d401743c25a3a17949174e"
+   ],
+   "current": [
+    50003,
+    "cedc0ffcdc3b709e89bd13f233779cbf8d82aaab77d401743c25a3a17949174e"
+   ],
+   "historical": [
+    50005,
+    "c88c9990cea3a9387785203caa14bfcd5067e36eb5de6c150c38e22709d2ffdd"
+   ],
+   "directEqual": true,
+   "historicalMatchesBaseline": false
+  },
+  "Rig": {
+   "pre": [
+    22075,
+    "a45a5da5ff17ead364249065e5600023fd2e29d0209909e62b39ea0a1b8bcd85"
+   ],
+   "current": [
+    22075,
+    "a45a5da5ff17ead364249065e5600023fd2e29d0209909e62b39ea0a1b8bcd85"
+   ],
+   "historical": [
+    22075,
+    "a45a5da5ff17ead364249065e5600023fd2e29d0209909e62b39ea0a1b8bcd85"
+   ],
+   "directEqual": true,
+   "historicalMatchesBaseline": true
+  },
+  "Ropewalk": {
+   "pre": [
+    4608,
+    "b9d71c9fdbfd01c1cdd2f80006c43cdb8aceddf0fe18a0a0393ccd72c20f6781"
+   ],
+   "current": [
+    4608,
+    "b9d71c9fdbfd01c1cdd2f80006c43cdb8aceddf0fe18a0a0393ccd72c20f6781"
+   ],
+   "historical": [
+    4608,
+    "b9d71c9fdbfd01c1cdd2f80006c43cdb8aceddf0fe18a0a0393ccd72c20f6781"
+   ],
+   "directEqual": true,
+   "historicalMatchesBaseline": true
+  },
+  "SessionBell": {
+   "pre": [
+    1080,
+    "1a77467eb9a3322c40a7d37be406515a61dbf64b52107da859039b9b89314480"
+   ],
+   "current": [
+    1080,
+    "1a77467eb9a3322c40a7d37be406515a61dbf64b52107da859039b9b89314480"
+   ],
+   "historical": [
+    1080,
+    "1a77467eb9a3322c40a7d37be406515a61dbf64b52107da859039b9b89314480"
+   ],
+   "directEqual": true,
+   "historicalMatchesBaseline": true
+  },
+  "Slip": {
+   "pre": [
+    3414,
+    "42170ea443702af4fc341d634518bbd0bd36eefdfb1462f6ac0aae0771fa9bf2"
+   ],
+   "current": [
+    3414,
+    "42170ea443702af4fc341d634518bbd0bd36eefdfb1462f6ac0aae0771fa9bf2"
+   ],
+   "historical": [
+    11855,
+    "cf9c823338100a5ec183145c90b0b640a39c3643b1e3a65369dc422ad1f2a76a"
+   ],
+   "directEqual": true,
+   "historicalMatchesBaseline": false
+  },
+  "Stake": {
+   "pre": [
+    2048,
+    "f19d66da9db746b330e2857e3cc6d46cb15e38153ad5e2b0c7a68d08da549fc9"
+   ],
+   "current": [
+    2048,
+    "f19d66da9db746b330e2857e3cc6d46cb15e38153ad5e2b0c7a68d08da549fc9"
+   ],
+   "historical": [
+    2048,
+    "f19d66da9db746b330e2857e3cc6d46cb15e38153ad5e2b0c7a68d08da549fc9"
+   ],
+   "directEqual": true,
+   "historicalMatchesBaseline": true
+  },
+  "Trestle": {
+   "pre": [
+    12160,
+    "4ab95e5f80ba849d0391c16f6d5cfbfe8fdfbc193cb43dd2db1e9975c7d57afe"
+   ],
+   "current": [
+    12160,
+    "4ab95e5f80ba849d0391c16f6d5cfbfe8fdfbc193cb43dd2db1e9975c7d57afe"
+   ],
+   "historical": [
+    12160,
+    "4ab95e5f80ba849d0391c16f6d5cfbfe8fdfbc193cb43dd2db1e9975c7d57afe"
+   ],
+   "directEqual": true,
+   "historicalMatchesBaseline": true
+  },
+  "TwinDeck": {
+   "pre": [
+    18552,
+    "3224f28b3428c07e81015845c1dc46c46d6cd0ed8a3f3c5b62439ef017ebf338"
+   ],
+   "current": [
+    18062,
+    "d222509d9e6a4a08ee493e579d1ab743ef8970790600bafbabaef5e317d86783"
+   ],
+   "historical": [
+    18552,
+    "3224f28b3428c07e81015845c1dc46c46d6cd0ed8a3f3c5b62439ef017ebf338"
+   ],
+   "directEqual": false,
+   "historicalMatchesBaseline": true
+  },
+  "Walk": {
+   "pre": [
+    2704,
+    "54fa1a46d00775ac6534eccc31fcc72666453366a5f2fdee09423b8aeb933d81"
+   ],
+   "current": [
+    2704,
+    "54fa1a46d00775ac6534eccc31fcc72666453366a5f2fdee09423b8aeb933d81"
+   ],
+   "historical": [
+    2704,
+    "54fa1a46d00775ac6534eccc31fcc72666453366a5f2fdee09423b8aeb933d81"
+   ],
+   "directEqual": true,
+   "historicalMatchesBaseline": true
+  },
+  "Wherry": {
+   "pre": [
+    6962,
+    "3ecf9afd7cb915dceacb26adfcaea832bdd71379d45e79f9f03ce6bfa4acea99"
+   ],
+   "current": [
+    6920,
+    "f1264c17327006a14a9a3fab121f79baab15ee12a2a147b33bd6ccfed8c24ae4"
+   ],
+   "historical": [
+    6962,
+    "3ecf9afd7cb915dceacb26adfcaea832bdd71379d45e79f9f03ce6bfa4acea99"
+   ],
+   "directEqual": false,
+   "historicalMatchesBaseline": true
+  },
+  "PlaitCabin": {
+   "pre": [
+    41607,
+    "fc7bab58589061faeb23e9f4d28726b3579e0b025c097f8943c291cb76609866"
+   ],
+   "current": [
+    41607,
+    "fc7bab58589061faeb23e9f4d28726b3579e0b025c097f8943c291cb76609866"
+   ],
+   "historical": [
+    41604,
+    "7e56aecf2dead496e4874579d7ed92efc71544382aaf3d642824c9aa7d178d0b"
+   ],
+   "directEqual": true,
+   "historicalMatchesBaseline": false
+  }
+ },
+ "priorArchive": "Review/Physical/L1-13/cordsame.json is earlier than c83d846. Direct comparison uses rebuilt c83d846, not the historical values.",
+ "wherry": [
+  {
+   "key": "Wherry",
+   "p": "game",
+   "d": 0,
+   "removed": 530,
+   "added": 488,
+   "fullSHA": [
+    "3ecf9afd7cb915dceacb26adfcaea832bdd71379d45e79f9f03ce6bfa4acea99",
+    "f1264c17327006a14a9a3fab121f79baab15ee12a2a147b33bd6ccfed8c24ae4"
+   ],
+   "minCordAtXminus342": [
+    2.31937,
+    2.70319
+   ]
+  },
+  {
+   "key": "Wherry",
+   "p": "game",
+   "d": 1,
+   "removed": 60,
+   "added": 60,
+   "fullSHA": [
+    "4f4710805fbcff13506fc3211808aa373e0c2054caaca28e6ae853dd93983905",
+    "5353db86828e3974b1c31e97e3e23abfe8b4d00d97ee4f5b4a845b17c83e35b7"
+   ],
+   "minCordAtXminus342": [
+    2.33307,
+    2.71477
+   ]
+  },
+  {
+   "key": "Wherry",
+   "p": "source",
+   "d": 0,
+   "removed": 2466,
+   "added": 2688,
+   "fullSHA": [
+    "a768623aeab2032b624412c6891b49c8c9be2b1bef5a2675ed3cdba9f626e0d3",
+    "26b3dea37078abd5c28cacab766bf41128a8bfa1baf533cdd67315b0ec3421bf"
+   ],
+   "minCordAtXminus342": [
+    2.31799,
+    2.70052
+   ]
+  },
+  {
+   "key": "Wherry",
+   "p": "source",
+   "d": 1,
+   "removed": 60,
+   "added": 60,
+   "fullSHA": [
+    "4f4710805fbcff13506fc3211808aa373e0c2054caaca28e6ae853dd93983905",
+    "5353db86828e3974b1c31e97e3e23abfe8b4d00d97ee4f5b4a845b17c83e35b7"
+   ],
+   "minCordAtXminus342": [
+    2.33307,
+    2.71477
+   ]
+  }
+ ],
+ "matchingTriangles": [
+  {
+   "key": "TwinDeck",
+   "profile": "game",
+   "lod": 0,
+   "material": "cord",
+   "before": 18552,
+   "after": 18062,
+   "removed": 490,
+   "added": 0,
+   "beforeSHA": "3224f28b3428c07e81015845c1dc46c46d6cd0ed8a3f3c5b62439ef017ebf338",
+   "afterSHA": "d222509d9e6a4a08ee493e579d1ab743ef8970790600bafbabaef5e317d86783",
+   "rawEqual": true,
+   "rawCount": 19968,
+   "occlusion": {
+    "valid": 8079,
+    "sample": 11760,
+    "minCoverMM": 0.2896,
+    "maxCoverMM": 3678.8474,
+    "bounds": [
+     [
+      -2.365,
+      -1.843,
+      0.3641
+     ],
+     [
+      2.3644,
+      1.3456,
+      0.4021
+     ]
+    ]
+   }
+  },
+  {
+   "key": "TwinDeck",
+   "profile": "game",
+   "lod": 1,
+   "material": "cord",
+   "before": 768,
+   "after": 768,
+   "removed": 0,
+   "added": 0,
+   "beforeSHA": "90cd69b46d7d10111d39c3cc54bc17e3a0de8f04c096cbbee9b8c02ba8d28d68",
+   "afterSHA": "90cd69b46d7d10111d39c3cc54bc17e3a0de8f04c096cbbee9b8c02ba8d28d68"
+  },
+  {
+   "key": "TwinDeck",
+   "profile": "source",
+   "lod": 0,
+   "material": "cord",
+   "before": 26274,
+   "after": 25419,
+   "removed": 855,
+   "added": 0,
+   "beforeSHA": "11db0cc732134da97239ce1abe06667ead835f453699a2c6f41ec30a3337bc8b",
+   "afterSHA": "35efdd76eea5c34c05395f234c9c9e325a9df7883aa84db8f5307f027455e437",
+   "rawEqual": true,
+   "rawCount": 29568,
+   "occlusion": {
+    "valid": 14325,
+    "sample": 20520,
+    "minCoverMM": 0.3159,
+    "maxCoverMM": 4165.6309,
+    "bounds": [
+     [
+      -2.3659,
+      -1.843,
+      0.3641
+     ],
+     [
+      2.3659,
+      1.4839,
+      0.5083
+     ]
+    ]
+   }
+  },
+  {
+   "key": "TwinDeck",
+   "profile": "source",
+   "lod": 1,
+   "material": "cord",
+   "before": 768,
+   "after": 768,
+   "removed": 0,
+   "added": 0,
+   "beforeSHA": "90cd69b46d7d10111d39c3cc54bc17e3a0de8f04c096cbbee9b8c02ba8d28d68",
+   "afterSHA": "90cd69b46d7d10111d39c3cc54bc17e3a0de8f04c096cbbee9b8c02ba8d28d68"
+  },
+  {
+   "key": "TailRaft",
+   "profile": "game",
+   "lod": 0,
+   "material": "wicker",
+   "before": 412,
+   "after": 428,
+   "removed": 0,
+   "added": 16,
+   "beforeSHA": "6638f757355bef6bdcff3573c2251f6a5e2fd47f45a8c315f9ba37e3bd99abc0",
+   "afterSHA": "cd117fa5969ae3a1d0fe528191b62ac5faaad50268478f466b9d4c8236ba2956",
+   "addedZ": [
+    0.1006999984383583,
+    0.13422000408172607
+   ]
+  },
+  {
+   "key": "TailRaft",
+   "profile": "game",
+   "lod": 1,
+   "material": "wicker",
+   "before": 120,
+   "after": 132,
+   "removed": 0,
+   "added": 12,
+   "beforeSHA": "4cd5c1dbc2d3aa8bcb3238cb756f0ca97283d2dc7fe229beb580cc09f3adde46",
+   "afterSHA": "14ef6e33dfb8f05dfe5e0a01a573cb0b77372d1c2a4b68211192d0cb897e62c2",
+   "addedZ": [
+    0.10044000297784805,
+    0.13402999937534332
+   ]
+  },
+  {
+   "key": "TailRaft",
+   "profile": "source",
+   "lod": 0,
+   "material": "wicker",
+   "before": 1460,
+   "after": 1748,
+   "removed": 0,
+   "added": 288,
+   "beforeSHA": "6fff51dd485360871fd1556de2c0a67a811c794fe84c48d52364d9e0745209b2",
+   "afterSHA": "d1e3bd148a76372d4449eca3d1c5a04b61309f784d3eb982bd7251d6bb4307af",
+   "addedZ": [
+    0.1006999984383583,
+    0.13467000424861908
+   ]
+  },
+  {
+   "key": "TailRaft",
+   "profile": "source",
+   "lod": 1,
+   "material": "wicker",
+   "before": 120,
+   "after": 132,
+   "removed": 0,
+   "added": 12,
+   "beforeSHA": "4cd5c1dbc2d3aa8bcb3238cb756f0ca97283d2dc7fe229beb580cc09f3adde46",
+   "afterSHA": "14ef6e33dfb8f05dfe5e0a01a573cb0b77372d1c2a4b68211192d0cb897e62c2",
+   "addedZ": [
+    0.10044000297784805,
+    0.13402999937534332
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "key": "TwinDeck",
+   "profile": "game",
+   "sampledRawOak": {
+    "valid": 8079,
+    "sample": 11760,
+    "minCoverMM": 0.2896,
+    "maxCoverMM": 3678.8474,
+    "bounds": [
+     [
+      -2.365,
+      -1.843,
+      0.3641
+     ],
+     [
+      2.3644,
+      1.3456,
+      0.4021
+     ]
+    ]
+   },
+   "sampledCurrentWood": {
+    "valid": 11760,
+    "sample": 11760,
+    "minCoverMM": 0.2896,
+    "maxCoverMM": 1106.636,
+    "bounds": [
+     [
+      -2.365,
+      -1.843,
+      0.3641
+     ],
+     [
+      2.3644,
+      1.3456,
+      0.4021
+     ]
+    ]
+   }
+  },
+  {
+   "key": "TwinDeck",
+   "profile": "source",
+   "sampledRawOak": {
+    "valid": 14333,
+    "sample": 20520,
+    "minCoverMM": 0.3159,
+    "maxCoverMM": 4165.6309,
+    "bounds": [
+     [
+      -2.3659,
+      -1.843,
+      0.3641
+     ],
+     [
+      2.3659,
+      1.4839,
+      0.5083
+     ]
+    ]
+   },
+   "sampledCurrentWood": {
+    "valid": 20520,
+    "sample": 20520,
+    "minCoverMM": 0.3159,
+    "maxCoverMM": 4013.6448,
+    "bounds": [
+     [
+      -2.3659,
+      -1.843,
+      0.3641
+     ],
+     [
+      2.3659,
+      1.4839,
+      0.5083
+     ]
+    ]
+   }
+  }
+ ],
+ "limits": "Wherry cord minimum local z taken at plane x=-.342 m by linear interpolation on all intersecting packed triangle edges. TwinDeck post-cull removal compared by full triangle bytes with multiplicity, unculled comparison via KEEP_BURIED=1. Each removed corner and centroid sent rays along 6 axes to current wood. Oak alone is incomplete. All wood includes oak, drift and endgrain. Sample supports enclosure, not exhaustive. TailRaft adds a backing weave below the old strips. Check Wherry stays and boarding, TailRaft seams and TwinDeck at gunwale seats. Other unchanged cord buffers can have adjacent timber differences."
+}

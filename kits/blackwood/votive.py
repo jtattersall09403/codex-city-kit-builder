@@ -95,20 +95,36 @@ def watch():
  return d
 
 def mount(f,design,material='patina',*,z=1.51,base=.27,depth=.001,ground=None,metric=False):
- if f.lod:return
+ # The distant mesh retains the authored relief, with a coarser field
+ # and wider smoothing in world space. Controls and footprint stay fixed.
  d=design()
  guides=hasattr(f,'faces')
  if guides:starts={m:len(f.faces.get(m,())) for m in (material,ground) if m}
- sigma=1.53
+ sigma=2.4 if f.lod else 1.53
  h=gaussian_filter(d.h,sigma)
  # Resolve the relief where a coarser interpolation has visible error.
  # The undetailed field and rear rim do not pay full chisel density.
  ids=np.flatnonzero(d.r<=520)
  x=d.x.ravel()[ids];y=d.y.ravel()[ids];height=h.ravel()[ids]
- a=np.arange(144)*2*pi/144
+ sides=36 if f.lod else 144
+ a=np.arange(sides)*2*pi/sides
  xy=np.vstack((np.stack((x,y),1),np.stack((542*np.cos(a),542*np.sin(a)),1)))
  values=np.r_[height,np.zeros(len(a))]
- selected=np.r_[np.arange(len(ids),len(xy)),np.flatnonzero((x%68==0)&(y%68==0))]
+ pitch,limit=(196,720) if f.lod else (68,6100)
+ selected=np.r_[np.arange(len(ids),len(xy)),np.flatnonzero((x%pitch==0)&(y%pitch==0))]
+ if f.lod:
+  # Sample the raised border and its shadow evenly all the way round.
+  ring=np.vstack([np.column_stack((r*np.cos(a),r*np.sin(a))) for r in (514,494)])
+  _,edge=cKDTree(xy[:len(ids)]).query(ring)
+  selected=np.unique(np.r_[selected,edge])
+  if ground:
+   # Follow the tone break to spend triangles on the readable outline.
+   contour=np.flatnonzero((np.abs(height-11.4)<1.7)&(d.r.ravel()[ids]<454))
+   order=contour[np.argsort(np.abs(height[contour]-11.4),kind='stable')]
+   keep=np.unique(np.floor(xy[order]/24),axis=0,return_index=True)[1]
+   if len(keep)>limit//2:
+    keep=keep[np.linspace(0,len(keep)-1,limit//2,dtype=int)]
+   selected=np.unique(np.r_[selected,order[keep]])
  for level in range(10):
   tri=Delaunay(xy[selected])
   ix=tri.find_simplex(xy[:len(ids)])
@@ -116,13 +132,14 @@ def mount(f,design,material='patina',*,z=1.51,base=.27,depth=.001,ground=None,me
   b=(weights[:,:2]@(xy[:len(ids)]-weights[:,2])[:,:,None]).squeeze(-1)
   z0=values[selected][tri.simplices[ix]]
   error=np.abs(z0[:,2]+((z0[:,:2]-z0[:,2:])*b).sum(1)-height)
+  if f.lod:error[d.r.ravel()[ids]>461]=0
   order=np.flatnonzero(error>2.1)
-  if not len(order) or len(selected)>=6100:break
+  if not len(order) or len(selected)>=limit:break
   order=order[np.argsort(-error[order],kind='stable')]
-  step=max(8,54-6*level)
+  step=max(8,54-6*level) if not f.lod else max(30,59-5*level)
   tiles=np.floor(xy[order]/step).astype(int)
   _,keep=np.unique(tiles,axis=0,return_index=True)
-  selected=np.r_[selected,order[np.sort(keep)[:6100-len(selected)]]]
+  selected=np.r_[selected,order[np.sort(keep)[:limit-len(selected)]]]
  tri=Delaunay(xy[selected])
  points=np.column_stack((-xy[:,0]*.001,base+depth*values,z+xy[:,1]*.001))
  faces=selected[tri.simplices]
@@ -138,6 +155,15 @@ def mount(f,design,material='patina',*,z=1.51,base=.27,depth=.001,ground=None,me
    f.face(material,p,uv=uv[ids])
    continue
   field=base+depth*11.4
+  if f.lod:
+   # Coarse faces use a single stone finish across the whole triangle.
+   centre=xy[ids].mean(0)
+   r=np.linalg.norm(centre)
+   # Read the surviving bead at its crest including damaged portions.
+   if r>=492:centre*=514/r
+   at=np.rint((centre-d.axis[0])/(d.axis[1]-d.axis[0])).astype(int)
+   f.face(material if h[at[1],at[0]]>11.4 else ground,p,uv=uv[ids])
+   continue
   for side,mat in [(1,material),(-1,ground)]:
    q=[];chart=[]
    for i,j in zip(ids,ids[[1,2,0]]):

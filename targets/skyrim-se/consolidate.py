@@ -8,6 +8,15 @@ and any additional --also-anchor X Y offsets. Review the static for independent
 uses, lights and culling before replacing references. This mode preserves the
 unrelated kit and bypasses automatic weighting and span selection.
 
+Supply --batch-stock KEY once per reviewed static for weighted grouping
+within an explicit list. Tune --span and --limit against instrumented views.
+Review reference migration separately. Merge only before plugin registration.
+
+Keep dynamic marks, banners and their rails separate. With a local
+plans/motifs.json, historical carriers and proposed attachment stock are
+also excluded. --motifs PATH overrides it. Pass --separate KEY for other
+replaceable items in a custom kit. These protections apply in both modes.
+
 Use the actual stage.py site anchor. A lower --limit favours smaller mesh payload.
 Rerun after changing the atlas, anchor or placement transforms. The input kit,
 interactive order and material files are untouched. No game archives required.
@@ -21,7 +30,28 @@ import numpy as np
 
 from reservations import NO_MESH as LAND, BAYS
 KEEP=LAND|set(BAYS)|{'Leaf','Hatch','Casement','WallLamp','GuildBoard',
-           'Medallion','ReedSign','Ivy','Creeper','Standard'}
+           'Medallion','ReedSign','Ivy','Creeper','Standard','RimBanner','RimValance',
+           'Shade','Lily','DucalGate','DucalPlain','DucalBase','WritFrame','SessionBell'}
+
+def protected(lib,*,separate=(),motifs=None):
+ # Replacement, historical attribution and mounting all need carrier IDs.
+ if isinstance(separate,str):raise ValueError('Use an iterable of stock keys')
+ separate=set(separate)
+ if separate-lib.keys():
+  raise ValueError('Expected existing separate stock keys')
+ keys=KEEP|separate
+ for k,piece in lib.items():
+  if k.startswith(('Mark','Lane','Yard')) or any(
+      s[0] in ('banner','through-bolt','hacked-arms')for s in piece.get('sockets',())):
+   keys.add(k)
+ if motifs is not None:
+  for key in motifs.get('protected',()):keys.add(key)
+  for row in motifs['records']:
+   for k in row['exterior']:
+    if k.endswith('*'):keys.update(n for n in lib if n.startswith(k[:-1]))
+    else:keys.add(k)
+   if 'attachment' in row:keys.add(row['attachment']['piece'])
+ return keys
 
 SOIL_MESSAGE = ('Merged static assemblies cannot recover their members’ local soil fields. '
                 'Use SOILING=0 for a clean assembly export or SOILING=1 with export.py '
@@ -50,8 +80,9 @@ def signature(rows,group):
                  round(Z-z,8),round(cos(A-a),10),round(sin(A-a),10)])
  return tuple(map(tuple,result))
 
-def assemble(rows,lib,origin,limit,span):
+def assemble(rows,lib,origin,limit,span,*,separate=(),motifs=None):
  """Prefer nearby, repeated pairs sharing materials. Recompute costs after each pass."""
+ keep=protected(lib,separate=separate,motifs=motifs)
  bins=defaultdict(list)
  groups={i:[i] for i in range(len(rows))}
  def stats(g):
@@ -63,7 +94,7 @@ def assemble(rows,lib,origin,limit,span):
  for i,row in enumerate(rows):
   k,g=row[0],row[5]
   # Separate registration offsets can shift Watch. Keep it individually staged.
-  if k in KEEP or k.startswith(('Mark','Lane','Yard')) or g.startswith('Watch'):continue
+  if k in keep or g.startswith('Watch'):continue
   t,_,n=stats([i])
   if t>7000 or t>1300*n:continue
   bins[g,cell(row,origin)].append(i)
@@ -111,14 +142,14 @@ def repeat_name(token):
  canonical=[[key,*[float(v) if v else 0. for v in values]] for key,*values in token]
  return 'Fixed'+hashlib.sha256(json.dumps(canonical).encode()).hexdigest()[:16]
 
-def repeated_stock(rows,lib,origin,repeat,step,batch=2,also=()):
+def repeated_stock(rows,lib,origin,repeat,step,batch=2,also=(),*,separate=(),motifs=None):
  """Opt-in repeated straight runs of one clean, fixed static.
 
  step is a local XYZ displacement in metres between adjacent origins.
  An incomplete tail or ambiguous run stays separate. Repeating across a
  cell boundary, a socket, a movable base or a local soil frame is unsafe.
  """
- if repeat not in lib or repeat in KEEP or repeat.startswith(('Mark','Lane','Yard')):
+ if repeat not in lib or repeat in protected(lib,separate=separate,motifs=motifs):
   raise ValueError('Choose an existing fixed static without reservations')
  piece=lib[repeat]
  require_local_frame(repeat,piece)
@@ -186,16 +217,66 @@ def costs(rows,lib):
     result['triangles'+d]+=n//3;result['shapes'+d]+=ceil(n/60000)
  return result
 
-def run(out,origin,limit=800,span=10,*,painted_export=False,repeat=None,step=None,batch=2,also=()):
+def batch_plan(rows,lib,origin,keys,limit,span,*,separate=(),motifs=None):
+ """Limit automatic grouping to reviewed clean statics. Preserve both cell conventions."""
+ if not __debug__:raise RuntimeError('Use Python without -O to check assemblies')
+ if os.getenv('SOILING')=='1':raise ValueError(SOIL_MESSAGE)
+ if isinstance(keys,str):raise ValueError('Expected an iterable of explicitly reviewed keys')
+ chosen=set(keys)
+ if not chosen or not chosen<={r[0] for r in rows} or not chosen<=lib.keys():
+  raise ValueError('Review only stock used by this assembly')
+ if (len(origin)!=2 or not np.isfinite([*origin,limit,span]).all() or limit<=0 or span<=0):
+  raise ValueError('Invalid cell anchor or span/weight')
+ denied=protected(lib,separate=separate,motifs=motifs)
+ for key in sorted(chosen):
+  piece=lib[key]
+  require_local_frame(key,piece)
+  if key in denied or piece.get('sockets') or not piece['0'] or not piece['1']:
+   raise ValueError(('Expected independent static stock with both levels and no sockets',key))
+  if any(m in ('leafcards','glaze','quarry','amber') for d in ('0','1') for m,_,_ in piece[d]):
+   raise ValueError(('Keep masked and lamp stock independent',key))
+ for key,x,y,z,a,_,u,v,w in rows:
+  if key in chosen and (not np.isfinite([x,y,z,a,u,v,w]).all() or min(u,v,w)<=0):
+   raise ValueError(('Invalid placement',key))
+ groups=assemble(rows,lib,origin,limit,span,separate=lib.keys()-chosen,motifs=motifs)
+ def owner(xy):
+  return tuple(floor((v*70+b)/4096) for v,b in zip(xy,origin))
+ used=set()
+ for group in groups:
+  if len(group)==1:continue
+  pivot=np.mean([rows[i][1:3] for i in group],axis=0)
+  for i in group:
+   used.add(rows[i][0])
+   if owner(rows[i][1:3])!=owner(pivot):
+    raise ValueError('Grouping would change placement ownership')
+  if repeat_name(signature(rows,group)) in lib:
+   raise ValueError('Assembly name already in use')
+ if not used:raise ValueError('No eligible material batches. Retain independent references')
+ if not used<=chosen:raise ValueError('Attempted to batch unreviewed stock')
+ return groups
+
+def run(out,origin,limit=800,span=10,*,painted_export=False,batch_stock=None,repeat=None,step=None,batch=2,also=(),separate=(),motifs=None):
  src=json.loads(Path('atlas/city.json').read_text());lib=src['pieces'];rows=src['layout']
+ if batch_stock is not None:
+  if repeat is not None:raise ValueError('Choose either weighted batches or fixed repetitions')
+  if painted_export:raise ValueError(SOIL_MESSAGE)
+  if isinstance(batch_stock,str):raise ValueError('Use an iterable of stock keys')
+  batch_stock=tuple(batch_stock)
  if repeat is not None and not __debug__:
   raise RuntimeError('Use Python without -O to check assemblies')
  if repeat is None and (step is not None or also or batch!=2):
   raise ValueError('Repeat options require --repeat-stock')
  if repeat is not None and (painted_export or os.getenv('SOILING')=='1'):
   raise ValueError(SOIL_MESSAGE)
- groups=(assemble(rows,lib,origin,limit,span) if repeat is None else
-         repeated_stock(rows,lib,origin,repeat,step,batch,also))
+ if motifs is None and Path('plans/motifs.json').is_file():
+  motifs=json.loads(Path('plans/motifs.json').read_text())
+ policy=dict(separate=tuple(separate) if not isinstance(separate,str) else separate,motifs=motifs)
+ keep=protected(lib,**policy)
+ groups=(batch_plan(rows,lib,origin,batch_stock,limit,span,**policy) if batch_stock is not None else
+         assemble(rows,lib,origin,limit,span,**policy) if repeat is None else
+         repeated_stock(rows,lib,origin,repeat,step,batch,also,**policy))
+ if any(rows[i][0] in keep for g in groups if len(g)>1 for i in g):
+  raise ValueError('An independent carrier was merged')
  assert sorted(i for g in groups for i in g)==list(range(len(rows)))
  if painted_export:
   if any(len(g)>1 for g in groups):raise ValueError(SOIL_MESSAGE)
@@ -220,7 +301,7 @@ def run(out,origin,limit=800,span=10,*,painted_export=False,repeat=None,step=Non
   center=np.mean([rows[i][1:4] for i in group],axis=0)
   yaw=row[4]
   key=signature(rows,group)
-  k=variants.setdefault(key,repeat_name(key) if repeat is not None else 'Fixed'+hashlib.sha256(json.dumps(key).encode()).hexdigest()[:16])
+  k=variants.setdefault(key,repeat_name(key) if repeat is not None or batch_stock is not None else 'Fixed'+hashlib.sha256(json.dumps(key).encode()).hexdigest()[:16])
   record=[k,*center,yaw,row[5],1,1,1]
   assert all(cell(rows[i],origin)==cell(record,origin) and rows[i][5]==row[5] for i in group)
   new.append(record)
@@ -251,9 +332,9 @@ def run(out,origin,limit=800,span=10,*,painted_export=False,repeat=None,step=Non
    for mat,parts in sorted(per.items()):write(k,d,mat,np.concatenate(parts))
  # Narrow mode changes only the selected placements. Preserve all unrelated
  # library exports, even when their authored stock has no current placements.
- if repeat is not None:
+ if repeat is not None or batch_stock is not None:
   for k,entry in lib.items():
-   if k==repeat or k in pieces:continue
+   if k==repeat or k in pieces or k in (batch_stock or ()):continue
    pieces[k]={**entry,'0':[],'1':[]}
    for d in range(2):
     for m,p,n in entry[str(d)]:write(k,d,m,read[d][p//32:p//32+n])
@@ -261,13 +342,15 @@ def run(out,origin,limit=800,span=10,*,painted_export=False,repeat=None,step=Non
  before,after=costs(rows,lib),costs(new,pieces)
  assert len(variants)==len(set(variants.values()))
  for key in ('boxes','sockets','triangles0','triangles1'):assert before[key]==after[key]
- assert [r for r in rows if r[0] in KEEP]==[r for r in new if r[0] in KEEP]
+ assert [r for r in rows if r[0] in keep]==[r for r in new if r[0] in keep]
  (out/'atlas/city.json').write_text(json.dumps({**src,'pieces':pieces,'layout':new},separators=(',',':')))
  (out/'survey/groups.json').write_text(json.dumps(groups))
  for f in ('views.json','checks.json'):
   if Path('survey',f).is_file():shutil.copyfile(Path('survey',f),out/'survey'/Path(f))
- report=dict(origin=list(origin),limit=limit,span=span,clusters=sum(len(g)>1 for g in groups),
+ report=dict(independent=sorted(keep & lib.keys()),origin=list(origin),limit=limit,span=span,clusters=sum(len(g)>1 for g in groups),
              assemblies=len(variants),before=before,after=after,bytes=sum(Path(f.name).stat().st_size for f in streams))
+ if batch_stock is not None:
+  report['batchStock']=sorted(set(batch_stock))
  if repeat is not None:
   report.update(repeat=repeat,localStep=list(step),batch=batch,otherAnchors=list(also))
  (out/'Review/packing.json').write_text(json.dumps(report,indent=1))
@@ -280,14 +363,19 @@ if __name__=='__main__':
  cli.add_argument('--limit',type=int,default=800,help='weighted extra stored triangles per saved near shape')
  cli.add_argument('--span',type=float,default=10,help='maximum per-axis origin span in metres')
  cli.add_argument('--export',action='store_true')
+ cli.add_argument('--batch-stock',action='append',metavar='KEY',help='Restrict weighted grouping to these reviewed clean statics. Repeat for more.')
  cli.add_argument('--repeat-stock',help='Restrict folding to this reviewed static. Use --step. Replaces weighted assembly.')
  cli.add_argument('--step',type=float,nargs=3,help='Local displacement in metres between adjacent instances')
  cli.add_argument('--batch',type=int,default=2,choices=(2,3))
  cli.add_argument('--also-anchor',type=float,nargs=2,action='append',default=[],help='Additional registration XY in game units')
+ cli.add_argument('--separate',action='append',default=[],metavar='KEY',help='Keep this stock independent. Repeat for more.')
+ cli.add_argument('--motifs',type=Path,help='Alternate motif dossier for historical carriers')
+ cli.add_argument('--namespace',default='gideon',help='Reservation site ID for --export')
  args=cli.parse_args()
  run(args.output,args.anchor,args.limit,args.span,
-     repeat=args.repeat_stock,step=args.step,batch=args.batch,also=args.also_anchor,
+     separate=args.separate,motifs=json.loads(args.motifs.read_text()) if args.motifs else None,
+     batch_stock=args.batch_stock,repeat=args.repeat_stock,step=args.step,batch=args.batch,also=args.also_anchor,
      painted_export=args.export and os.environ.get('SOILING')=='1')
  if args.export:
   env={**os.environ,'MESH_OUT':'Data/meshes/Argonia/Gideon'}
-  subprocess.run([sys.executable,str(Path(__file__).with_name('export.py').resolve())],cwd=args.output,env=env,check=True)
+  subprocess.run([sys.executable,str(Path(__file__).with_name('export.py').resolve()),'--namespace',args.namespace],cwd=args.output,env=env,check=True)

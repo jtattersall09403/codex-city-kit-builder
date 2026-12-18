@@ -1,0 +1,33 @@
+test_budget_and_finite_attributes (test_web_build.WebBuild.test_budget_and_finite_attributes) ... ok
+test_existing_loader_and_exact_mesh_equivalence (test_web_build.WebBuild.test_existing_loader_and_exact_mesh_equivalence) ... ok
+test_reject_bad_chunk_stale_city_and_damaged_far (test_web_build.WebBuild.test_reject_bad_chunk_stale_city_and_damaged_far) ... ok
+test_reuse_by_actual_bytes_and_disjoint_changes (test_web_build.WebBuild.test_reuse_by_actual_bytes_and_disjoint_changes) ... ok
+test_choice (test_site_roofs.SiteRoofs.test_choice) ... ok
+test_far_selection (test_site_roofs.SiteRoofs.test_far_selection) ... ok
+test_shifted_exterior_and_scaled_interior (test_cell_origin.CellOrigin.test_shifted_exterior_and_scaled_interior) ... ok
+test_cut_bands (test_court_support.CourtSupport.test_cut_bands) ... ok
+test_open_joints (test_court_support.CourtSupport.test_open_joints) ... ok
+test_portico_bearing (test_court_support.CourtSupport.test_portico_bearing) ... ok
+test_bad_path (test_assembly_walk.Walking.test_bad_path) ... ok
+test_missed_support (test_assembly_walk.Walking.test_missed_support) ... ok
+test_actual_entry_sweep (test_site_export.SiteTransfer.test_actual_entry_sweep) ... ok
+test_collision_transform (test_site_export.SiteTransfer.test_collision_transform) ... ok
+test_duplicate_names (test_site_export.SiteTransfer.test_duplicate_names) ... ok
+test_move_and_rotate (test_site_export.SiteTransfer.test_move_and_rotate) ... ok
+test_owner_and_repeated_reserves (test_site_export.SiteTransfer.test_owner_and_repeated_reserves) ... ok
+test_reject_partial_builds (test_site_export.SiteTransfer.test_reject_partial_builds) ... ok
+test_room_links (test_site_export.SiteTransfer.test_room_links) ... ok
+test_no_assumed_residency (test_site_costs.CellCosts.test_no_assumed_residency) ... ok
+test_shared_and_new_texture_paths (test_site_costs.CellCosts.test_shared_and_new_texture_paths) ... ok
+test_wrong_sources (test_site_costs.CellCosts.test_wrong_sources) ... ok
+test_growth (test_growth_scale.GrowthScale.test_growth) ... ok
+test_ordinary_unchanged (test_growth_scale.GrowthScale.test_ordinary_unchanged) ... ok
+test_leaf_alpha (test_compose_preview.Preview.test_leaf_alpha) ... ok
+test_named_camera (test_compose_preview.Preview.test_named_camera) ... ok
+test_shared_urls_and_transformed_bounds (test_compose_preview.Preview.test_shared_urls_and_transformed_bounds) ... ok
+test_unavailable_asset_or_invalid_url (test_compose_preview.Preview.test_unavailable_asset_or_invalid_url) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 6.527s
+
+OK

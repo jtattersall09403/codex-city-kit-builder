@@ -1,0 +1,359 @@
+{
+ "source": "02540eb7eae56722a60f11a089f035b6d59bca24f1919807955af030a721b3f2",
+ "lods": [
+  {
+   "Thatch": {
+    "hash": "6610a8bc2e22dd6fb6d3779f390e29a50f3ff449db5549381ba4a527641cfaca",
+    "geometry": "0092bfb854525daa763e1b6f5c74794b1681c0ff5cd3ffe82bd3893a39afd589",
+    "triangles": 50580,
+    "posts": [
+     {
+      "samples": 2809,
+      "valid": 2751,
+      "overlap": 0,
+      "minGapMM": 3.4609999656677246,
+      "medianGapMM": 5.675000190734863
+     },
+     {
+      "samples": 2809,
+      "valid": 2609,
+      "overlap": 0,
+      "minGapMM": 0.5580000281333923,
+      "medianGapMM": 1.815000057220459
+     },
+     {
+      "samples": 2809,
+      "valid": 2611,
+      "overlap": 0,
+      "minGapMM": 1.3680000305175781,
+      "medianGapMM": 9.13700008392334
+     },
+     {
+      "samples": 2809,
+      "valid": 2757,
+      "overlap": 0,
+      "minGapMM": 0.210999995470047,
+      "medianGapMM": 5.146999835968018
+     },
+     {
+      "samples": 2809,
+      "valid": 2668,
+      "overlap": 1481,
+      "minGapMM": -4.3460001945495605,
+      "medianGapMM": -0.23600000143051147
+     },
+     {
+      "samples": 2809,
+      "valid": 2571,
+      "overlap": 2386,
+      "minGapMM": -4.510000228881836,
+      "medianGapMM": -3.0460000038146973
+     },
+     {
+      "samples": 2809,
+      "valid": 2751,
+      "overlap": 0,
+      "minGapMM": 3.296999931335449,
+      "medianGapMM": 4.171999931335449
+     },
+     {
+      "samples": 2809,
+      "valid": 2696,
+      "overlap": 2480,
+      "minGapMM": -4.439000129699707,
+      "medianGapMM": -1.1549999713897705
+     },
+     {
+      "samples": 2809,
+      "valid": 2575,
+      "overlap": 580,
+      "minGapMM": -0.8980000019073486,
+      "medianGapMM": 3.322000026702881
+     },
+     {
+      "samples": 2809,
+      "valid": 2743,
+      "overlap": 128,
+      "minGapMM": -0.42899999022483826,
+      "medianGapMM": 2.2230000495910645
+     },
+     {
+      "samples": 2809,
+      "valid": 2610,
+      "overlap": 0,
+      "minGapMM": 2.7269999980926514,
+      "medianGapMM": 7.929999828338623
+     },
+     {
+      "samples": 2809,
+      "valid": 2656,
+      "overlap": 0,
+      "minGapMM": 0.625,
+      "medianGapMM": 3.313999891281128
+     }
+    ]
+   },
+   "Saxhleel": {
+    "hash": "6673f356e5b6d91f0bcace87a9d8be0032b3e57bdd4f36477d1fccf2c9b923e6",
+    "geometry": "079c6e4ddff9ee1a2fc8858765183353e00e0bc31343cf2991b32d3eb1da85b1",
+    "triangles": 60820,
+    "posts": [
+     {
+      "samples": 2809,
+      "valid": 2587,
+      "overlap": 0,
+      "minGapMM": 0.28700000047683716,
+      "medianGapMM": 3.25600004196167
+     },
+     {
+      "samples": 2809,
+      "valid": 2652,
+      "overlap": 0,
+      "minGapMM": 0.27000001072883606,
+      "medianGapMM": 8.321000099182129
+     },
+     {
+      "samples": 2809,
+      "valid": 2742,
+      "overlap": 771,
+      "minGapMM": -1.1440000534057617,
+      "medianGapMM": 2.7009999752044678
+     },
+     {
+      "samples": 2809,
+      "valid": 2693,
+      "overlap": 1978,
+      "minGapMM": -3.759000062942505,
+      "medianGapMM": -0.5699999928474426
+     },
+     {
+      "samples": 2809,
+      "valid": 2612,
+      "overlap": 2088,
+      "minGapMM": -4.813000202178955,
+      "medianGapMM": -3.928999900817871
+     },
+     {
+      "samples": 2809,
+      "valid": 2762,
+      "overlap": 0,
+      "minGapMM": 2.7300000190734863,
+      "medianGapMM": 4.396999835968018
+     },
+     {
+      "samples": 2809,
+      "valid": 2714,
+      "overlap": 1840,
+      "minGapMM": -4.550000190734863,
+      "medianGapMM": -1.3930000066757202
+     },
+     {
+      "samples": 2809,
+      "valid": 2577,
+      "overlap": 660,
+      "minGapMM": -1.430999994277954,
+      "medianGapMM": 2.1740000247955322
+     },
+     {
+      "samples": 2809,
+      "valid": 2773,
+      "overlap": 112,
+      "minGapMM": -1.1380000114440918,
+      "medianGapMM": 4.65500020980835
+     },
+     {
+      "samples": 2809,
+      "valid": 2614,
+      "overlap": 0,
+      "minGapMM": 4.8480000495910645,
+      "medianGapMM": 10.392000198364258
+     },
+     {
+      "samples": 2809,
+      "valid": 2687,
+      "overlap": 0,
+      "minGapMM": 0.12700000405311584,
+      "medianGapMM": 3.2829999923706055
+     }
+    ]
+   }
+  },
+  {
+   "Thatch": {
+    "hash": "6610a8bc2e22dd6fb6d3779f390e29a50f3ff449db5549381ba4a527641cfaca",
+    "geometry": "700db54039be48ca691e3a3690e3b483971af0305ba8cf913fef60176bc4f6f7",
+    "triangles": 2044,
+    "posts": [
+     {
+      "samples": 2809,
+      "valid": 2160,
+      "overlap": 0,
+      "minGapMM": 1.8380000591278076,
+      "medianGapMM": 3.0380001068115234
+     },
+     {
+      "samples": 2809,
+      "valid": 2140,
+      "overlap": 0,
+      "minGapMM": 1.1959999799728394,
+      "medianGapMM": 1.937999963760376
+     },
+     {
+      "samples": 2809,
+      "valid": 2147,
+      "overlap": 0,
+      "minGapMM": 3.0460000038146973,
+      "medianGapMM": 4.132999897003174
+     },
+     {
+      "samples": 2809,
+      "valid": 2164,
+      "overlap": 0,
+      "minGapMM": 3.36299991607666,
+      "medianGapMM": 4.40500020980835
+     },
+     {
+      "samples": 2809,
+      "valid": 2128,
+      "overlap": 0,
+      "minGapMM": 1.531999945640564,
+      "medianGapMM": 2.746999979019165
+     },
+     {
+      "samples": 2809,
+      "valid": 2162,
+      "overlap": 0,
+      "minGapMM": 1.0180000066757202,
+      "medianGapMM": 2.0239999294281006
+     },
+     {
+      "samples": 2809,
+      "valid": 2164,
+      "overlap": 0,
+      "minGapMM": 1.503000020980835,
+      "medianGapMM": 2.0880000591278076
+     },
+     {
+      "samples": 2809,
+      "valid": 2156,
+      "overlap": 0,
+      "minGapMM": 1.0889999866485596,
+      "medianGapMM": 2.250999927520752
+     },
+     {
+      "samples": 2809,
+      "valid": 2178,
+      "overlap": 0,
+      "minGapMM": 2.9519999027252197,
+      "medianGapMM": 3.921999931335449
+     },
+     {
+      "samples": 2809,
+      "valid": 2141,
+      "overlap": 0,
+      "minGapMM": 1.0080000162124634,
+      "medianGapMM": 2.931999921798706
+     },
+     {
+      "samples": 2809,
+      "valid": 2190,
+      "overlap": 0,
+      "minGapMM": 1.097000002861023,
+      "medianGapMM": 2.0329999923706055
+     },
+     {
+      "samples": 2809,
+      "valid": 2152,
+      "overlap": 0,
+      "minGapMM": 0.8999999761581421,
+      "medianGapMM": 2.190999984741211
+     }
+    ]
+   },
+   "Saxhleel": {
+    "hash": "6673f356e5b6d91f0bcace87a9d8be0032b3e57bdd4f36477d1fccf2c9b923e6",
+    "geometry": "316ee0e1358f096f86fc64fd19298aaef411542f84bcf02b91794fb9492a4284",
+    "triangles": 3912,
+    "posts": [
+     {
+      "samples": 2809,
+      "valid": 2211,
+      "overlap": 0,
+      "minGapMM": 0.9430000185966492,
+      "medianGapMM": 3.802999973297119
+     },
+     {
+      "samples": 2809,
+      "valid": 2260,
+      "overlap": 0,
+      "minGapMM": 1.062000036239624,
+      "medianGapMM": 3.5789999961853027
+     },
+     {
+      "samples": 2809,
+      "valid": 2231,
+      "overlap": 0,
+      "minGapMM": 1.090999960899353,
+      "medianGapMM": 2.428999900817871
+     },
+     {
+      "samples": 2809,
+      "valid": 2260,
+      "overlap": 0,
+      "minGapMM": 1.0210000276565552,
+      "medianGapMM": 2.6640000343322754
+     },
+     {
+      "samples": 2809,
+      "valid": 2297,
+      "overlap": 0,
+      "minGapMM": 0.9539999961853027,
+      "medianGapMM": 1.8650000095367432
+     },
+     {
+      "samples": 2809,
+      "valid": 2246,
+      "overlap": 0,
+      "minGapMM": 0.9229999780654907,
+      "medianGapMM": 2.4240000247955322
+     },
+     {
+      "samples": 2809,
+      "valid": 2251,
+      "overlap": 0,
+      "minGapMM": 0.8420000076293945,
+      "medianGapMM": 3.4230000972747803
+     },
+     {
+      "samples": 2809,
+      "valid": 2266,
+      "overlap": 0,
+      "minGapMM": 0.7319999933242798,
+      "medianGapMM": 3.1410000324249268
+     },
+     {
+      "samples": 2809,
+      "valid": 2259,
+      "overlap": 0,
+      "minGapMM": 0.6240000128746033,
+      "medianGapMM": 3.1059999465942383
+     },
+     {
+      "samples": 2809,
+      "valid": 2268,
+      "overlap": 0,
+      "minGapMM": 0.5460000038146973,
+      "medianGapMM": 4.229000091552734
+     },
+     {
+      "samples": 2809,
+      "valid": 2260,
+      "overlap": 0,
+      "minGapMM": 0.5860000252723694,
+      "medianGapMM": 3.614000082015991
+     }
+    ]
+   }
+  }
+ ]
+}

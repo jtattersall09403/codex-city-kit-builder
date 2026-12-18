@@ -1,0 +1,56 @@
+[
+ {
+  "source": "35af948882ddd63b1b9a413d5b146fcabcba6c880487bb5e2f6d9bcb465cb88a",
+  "score": 150,
+  "span": 3,
+  "one": [
+   {
+    "files": 11,
+    "refs": 75,
+    "bytes": 485283,
+    "tris": 53229,
+    "shapes": 375,
+    "collisionTris": 900
+   },
+   {
+    "files": 11,
+    "refs": 75,
+    "bytes": 194382,
+    "tris": 19188,
+    "shapes": 375,
+    "collisionTris": 0
+   }
+  ],
+  "two": [
+   {
+    "files": 6,
+    "refs": 24,
+    "bytes": 804052,
+    "tris": 53229,
+    "shapes": 120,
+    "collisionTris": 900
+   },
+   {
+    "files": 6,
+    "refs": 24,
+    "bytes": 306228,
+    "tris": 19188,
+    "shapes": 120,
+    "collisionTris": 0
+   }
+  ],
+  "errors": {
+   "collisionMaxUnits": 1.7653107647674915e-05,
+   "positionMaxUnits": 7.324218745452526e-05,
+   "normalMaxComponent": 0,
+   "tangentMaxComponent": 0.007843137254902155,
+   "bitangentMaxComponent": 0.007843137254901933,
+   "groupedCorners": 217251
+  },
+  "groups": {
+   "5": 1,
+   "4": 12,
+   "2": 11
+  }
+ }
+]

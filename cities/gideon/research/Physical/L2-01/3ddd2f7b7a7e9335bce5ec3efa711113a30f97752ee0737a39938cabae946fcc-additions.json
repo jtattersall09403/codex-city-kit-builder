@@ -1,0 +1,128 @@
+{
+ "Lunettea3f6cf132c10": [
+  {
+   "lod": 0,
+   "triangles": 10690,
+   "sha256": "b23f1f35bb16db9a2374b46e90dea80f33d6a698c7d48a65dee79e4e8f11f0ed",
+   "hulls": 4
+  },
+  {
+   "lod": 1,
+   "triangles": 336,
+   "sha256": "620c0a3ea7a849d7607316229e14c614c30f7b02e9e433bbbe829bd2158360f8",
+   "hulls": 4
+  }
+ ],
+ "Painter_2819_325_50": [
+  {
+   "lod": 0,
+   "triangles": 288,
+   "sha256": "4a08d921c4d30a260fe51ff828ee17741241a3fe4fc1cfdaad90fa2e43d1f99d",
+   "hulls": 0
+  },
+  {
+   "lod": 1,
+   "triangles": 30,
+   "sha256": "c2878720316f8575bcb479eb354f4e61b8892a96789ce51f96a46ed6c4116b71",
+   "hulls": 0
+  }
+ ],
+ "Painter_3447_793_50": [
+  {
+   "lod": 0,
+   "triangles": 336,
+   "sha256": "2215812bed5d9b3b35d1e25f705f7d34da382484356a29cba91ece497e450ece",
+   "hulls": 0
+  },
+  {
+   "lod": 1,
+   "triangles": 30,
+   "sha256": "380ec325139052389fd9e267f78e3b89440005b51c9e9136c174cc808728132e",
+   "hulls": 0
+  }
+ ],
+ "Painter_899_161_50": [
+  {
+   "lod": 0,
+   "triangles": 192,
+   "sha256": "fa116c41af5a9f8835e998af2fd941a63583c3642ed093e4739ffe15c03d29b0",
+   "hulls": 0
+  },
+  {
+   "lod": 1,
+   "triangles": 30,
+   "sha256": "5243970923c6149bd0ad25438f705d859221f3915082f96c133f794f9da7a2cd",
+   "hulls": 0
+  }
+ ],
+ "PavementBed7271063e4bc3": [
+  {
+   "lod": 0,
+   "triangles": 8810,
+   "sha256": "910273884c950a5fc93f5cd9be059c250be7e8ffd9001b356c59168b5f330b4a",
+   "hulls": 48
+  },
+  {
+   "lod": 1,
+   "triangles": 2812,
+   "sha256": "4f6b60fdb12cbc3237b353e7602268aa45d4ca9db0e64419648af19e446874fe",
+   "hulls": 48
+  }
+ ],
+ "PavementStairf84746d24f7a": [
+  {
+   "lod": 0,
+   "triangles": 6268,
+   "sha256": "82049d6f293dcb5210b396a65047984da89de38e1afe585415327b67f61a59c9",
+   "hulls": 21
+  },
+  {
+   "lod": 1,
+   "triangles": 1236,
+   "sha256": "cb4a4f7d310accc8396e66a23aeb15560fb12e8d9eae4f5e126c4160b6157647",
+   "hulls": 21
+  }
+ ],
+ "PavementWalk4b78f3d346e8": [
+  {
+   "lod": 0,
+   "triangles": 58821,
+   "sha256": "024c8cd21f96d2e76af111e110c74b0173e18d97f271d0e57dea6e2bae6724a2",
+   "hulls": 138
+  },
+  {
+   "lod": 1,
+   "triangles": 2292,
+   "sha256": "2ca7110c9a945706f5d7db8e92fac3e70f6a8f555f2b3bcb057770b068446a0b",
+   "hulls": 138
+  }
+ ],
+ "Precinct500000G2": [
+  {
+   "lod": 0,
+   "triangles": 2832,
+   "sha256": "13dcaacb3ec6fb733e6d5e54c6ebb21e033127258cd1db71cabe31fec2054b5e",
+   "hulls": 1
+  },
+  {
+   "lod": 1,
+   "triangles": 372,
+   "sha256": "8287d84263790b5ee29f21f08d3a3212fef0026f9a36da2d40827aeb3de26cbc",
+   "hulls": 1
+  }
+ ],
+ "Precinct500000G3": [
+  {
+   "lod": 0,
+   "triangles": 3425,
+   "sha256": "0b86ac210c07351a51167f801cd38981ec8b80ac8584362a73d75cda79ca18ea",
+   "hulls": 1
+  },
+  {
+   "lod": 1,
+   "triangles": 440,
+   "sha256": "aad9e8c964cff4236672a8a3d182ca99f4879a5eacd4f6e96c12550ffa2a0665",
+   "hulls": 1
+  }
+ ]
+}

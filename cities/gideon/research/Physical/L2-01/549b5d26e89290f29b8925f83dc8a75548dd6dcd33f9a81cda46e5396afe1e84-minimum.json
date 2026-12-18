@@ -1,0 +1,672 @@
+{
+ "item": "L2-01",
+ "baseline": "4a6c94cd29b827a3da07974da98fae4e68787cb577a353d55de1054ba440cc6c",
+ "inputs": {
+  "Review/refit.json": "f0033321b8291f6dd7eb5c7b11e4507eb1f274adf6246d623a69f6c968dfeb25",
+  "plans/court-market.json": "35af948882ddd63b1b9a413d5b146fcabcba6c880487bb5e2f6d9bcb465cb88a",
+  "src/compose.py": "9c01f2eb606414cf96b041650a190ea98ede4707b4d0c8636985943feddbe482",
+  "src/consolidate.py": "3a5454e8aeddfef5a192f0ca5ea5a772ac3b199a34474822a7f309d74765556f",
+  "src/fit_test.py": "863d16fc787e226033823527a1a97951710c9a93ae51f090c82f5a27d10261da",
+  "src/landmarks.py": "66889ad3114b312f5db349122dd02fc075b7e01dca3621c985ba3d020f476653",
+  "src/paved_field.py": "33231b5c69b7801fe081263855fa5fa47258fe5bb59d8d9bcbe04fdd41156678",
+  "src/processional.py": "c095a910e31132edacb6a376308529f2c5f2aa5426278df4fb856ed1d366b10e",
+  "src/records.py": "e53d35e2d595434d6062cce09da803b4758dc5b0c37a8f5cc2c54f6debfc55fd",
+  "src/settled_flags.py": "95b9faa01b181696e79fccfa39b0bff90c7b9db3ff4aa53c75366cc8aedaf786",
+  "src/settlement.py": "ce35cd86efa32e2a2f66837dc9afd6f73a4df37d9ab74f78bdf270dc74f444a0",
+  "src/stock_reuse.py": "f92e6964521b8d6dac9512ae417037e8063862d0f2c87e6502fcf5d15ccc3b2a",
+  "src/stock_roles.py": "ba581fce7dc7e744d5a808b1ace9e7f25e02db6f89f9ac0d68630621efed7e31",
+  "src/stock_trial.py": "aeff3fa90206af51480771d716589c189b99918ef75c53b3a2c4b526bd3b2cad",
+  "src/streets.py": "e769b01910c6b7ee282bd18234ac4a183f71631c820a582d0de3764ab43a1f30"
+ },
+ "changedInputs": [
+  "src/consolidate.py",
+  "src/paved_field.py"
+ ],
+ "scope": "Uninstalled assembly tests. Current city only supplies legacy counts. No map, NIF or runtime sign-off.",
+ "roster": {
+  "trials": 478,
+  "reportSHA256": "f0033321b8291f6dd7eb5c7b11e4507eb1f274adf6246d623a69f6c968dfeb25",
+  "placements": 8521,
+  "keys": 458,
+  "builders": 222,
+  "singlePlacementKeys": 110,
+  "singleTrialKeys": 152,
+  "singleBuilderKeys": [
+   "Dado",
+   "DucalSteps",
+   "Gable",
+   "Pronaos",
+   "Stair",
+   "Strongbox",
+   "Thatch"
+  ],
+  "unreviewed": [],
+  "alerts": [],
+  "rotations": 1912,
+  "recipes": 54,
+  "unexercisedFixed": [
+   "Dormer",
+   "DucalReturn",
+   "Painter"
+  ],
+  "historicalUntested": [
+   "DucalReturn",
+   "Painter"
+  ],
+  "legacyNote": "The current roster includes DormerPitch variants and fitted Painter keys. Legacy installed stock counts remain separate.",
+  "packedStockChecked": 67,
+  "repeatAlerts": [],
+  "structure": {
+   "Loggia to Loggia": 1045,
+   "Loggia to QuayRespond": 185,
+   "Colonnade to Colonnade": 170,
+   "Colonnade to MarketR": 20,
+   "Colonnade to Order": 15
+  },
+  "joins": {
+   "Causeway": {
+    "matches": 30,
+    "maxMetres": 4.0194366942304644e-14
+   },
+   "Terrace": {
+    "matches": 30,
+    "maxMetres": 3.1776437161565096e-14
+   },
+   "gutter": {
+    "matches": 280,
+    "maxMetres": 4.0194366942304644e-14
+   }
+  },
+  "scaledKeys": 596,
+  "singleUseScaled": 132,
+  "singleTrialScaled": 211,
+  "exact": {
+   "trialRows": "85f59d0f4e5f09e6a6f577954d04dc4a752d982e87263c90a018cf1fdb4e2060",
+   "groups": "2d39794e3de038e5c08be2446d1689d73373e4211713ff59d009ab981d3261e5",
+   "counts": "489b8ba37050760b7ec3301bf09fda9f744d8bf22e6fff087303f1c74c2000e0"
+  },
+  "reference": "before.gz and seated.gz use identical 478-trial lists. Source hashes differ only where indicated. Exact covers generated placement transforms, builder assignments and per-key XYZ scale x usage by recipe. No full mesh equality inferred.",
+  "stockRolesDiffer": [
+   "Pronaos near and far render hash and near triangle count only. Deletion and support checks identical."
+  ]
+ },
+ "contactReplay": {
+  "baselineTrials": 476,
+  "currentTrials": 478,
+  "original": "eb2c7bebd5b0f92f6c14bcda2837d6e0f3165b084f045cd3919925b4b15a4af4",
+  "trialHash": "Canonical sorted compact JSON, trial including recipe, arguments, placement and orientation counts. Keys are LOD/zero-based ordinal.",
+  "mapping": {
+   "0/88": [
+    "0/88",
+    "2ef510623fab73d48acb4ce145e09fc04c413cdd8cad0155075b38eda2d6eb73"
+   ],
+   "0/89": [
+    "0/89",
+    "1e2319d6bc386d50d870e360be941c092d2b5e8923ccdaa383a7611056390825"
+   ],
+   "0/90": [
+    "0/90",
+    "150ae24b20a3c5dc7782a033946b6a946b0e32c10a2187e5e7bfa719f86530c6"
+   ],
+   "0/145": [
+    "0/145",
+    "54fbfa34cd884c1e5478c988001c5b8cf8c670d334d476d45c1a5410a0eeb9e0"
+   ],
+   "0/420": [
+    "0/422",
+    "832fb97ed2db3274b1acbee8612bcda1ff410f3aaeb1216e82eaf8363608050c"
+   ],
+   "0/421": [
+    "0/423",
+    "73ca8b2c33cda0ece25aa3e3f698b173c110c5cd5e3969eb3ac4869845fa8f97"
+   ],
+   "0/422": [
+    "0/424",
+    "734e210657a8dac4b48186aff3066dbd5c73ba1a1c26706f9008843150a55a29"
+   ],
+   "0/423": [
+    "0/425",
+    "7df175c490752494681f14e906b732f8133cf137a2cc4438317fe0272d7bd000"
+   ],
+   "0/424": [
+    "0/426",
+    "d0939129259e5a9b79c9802d1533445f80dd66ee3c55e35194ffdda285fe41f1"
+   ],
+   "0/425": [
+    "0/427",
+    "79b4b9fe8d1eb0679fdf8ac8b88c8a206aa266ca4eb736a19e7db4bf0a738969"
+   ],
+   "0/426": [
+    "0/428",
+    "dd1daf188032a42db88ee124776cc73d548a2bef7930c4d1fc680d71ecccccef"
+   ],
+   "0/429": [
+    "0/431",
+    "9b5d791c473395d96d1b2724a85d0d21db28710ed2e3b62cd9b06dfa0aaa432f"
+   ],
+   "0/451": [
+    "0/453",
+    "c5a8bca711f509167c123ded90930a879e015920ff9a1602b4af7d8b8e8abc6b"
+   ],
+   "0/452": [
+    "0/454",
+    "eab580d73cd22c716f10407388fc37aa660382733d24abe922a6d8923793e8e5"
+   ],
+   "0/453": [
+    "0/455",
+    "333e28cc8fd8199248cee7e324c0d314c9c218c8afd49e55275c1909c90abc16"
+   ],
+   "0/455": [
+    "0/457",
+    "9b00f0903ede074a13a811fbde81b928458dd127b70b69f5294275211a6e4108"
+   ],
+   "0/464": [
+    "0/466",
+    "6bbe9da7ea62aba9283600af299bab355ea19e01f6f211b1499950b92a10c29f"
+   ],
+   "0/465": [
+    "0/467",
+    "8fc5ae859a29e896ad708c89169437ffec84d479c3c4d0587f9c5f8d38782adf"
+   ],
+   "0/466": [
+    "0/468",
+    "3f75301d1c6897e141699d81e739535f655d61740714b4d77fc857ffbc3b89a1"
+   ],
+   "0/471": [
+    "0/473",
+    "9326bbc4ddb84944fc7a5b11fa2d3d20fa025e394a37e4b2bae54afdda188edf"
+   ],
+   "0/472": [
+    "0/474",
+    "91745c462db5791e5c96b681f2fa4043890fa5d3b29664a6b1f67f0739dceda9"
+   ],
+   "0/473": [
+    "0/475",
+    "0cf2f659e22926fac1f47f3edf410fe9653c346b9375020bbcab8271e1a7bc58"
+   ],
+   "1/88": [
+    "1/88",
+    "2ef510623fab73d48acb4ce145e09fc04c413cdd8cad0155075b38eda2d6eb73"
+   ],
+   "1/89": [
+    "1/89",
+    "1e2319d6bc386d50d870e360be941c092d2b5e8923ccdaa383a7611056390825"
+   ],
+   "1/90": [
+    "1/90",
+    "150ae24b20a3c5dc7782a033946b6a946b0e32c10a2187e5e7bfa719f86530c6"
+   ],
+   "1/145": [
+    "1/145",
+    "54fbfa34cd884c1e5478c988001c5b8cf8c670d334d476d45c1a5410a0eeb9e0"
+   ],
+   "1/420": [
+    "1/422",
+    "832fb97ed2db3274b1acbee8612bcda1ff410f3aaeb1216e82eaf8363608050c"
+   ],
+   "1/421": [
+    "1/423",
+    "73ca8b2c33cda0ece25aa3e3f698b173c110c5cd5e3969eb3ac4869845fa8f97"
+   ],
+   "1/422": [
+    "1/424",
+    "734e210657a8dac4b48186aff3066dbd5c73ba1a1c26706f9008843150a55a29"
+   ],
+   "1/423": [
+    "1/425",
+    "7df175c490752494681f14e906b732f8133cf137a2cc4438317fe0272d7bd000"
+   ],
+   "1/424": [
+    "1/426",
+    "d0939129259e5a9b79c9802d1533445f80dd66ee3c55e35194ffdda285fe41f1"
+   ],
+   "1/425": [
+    "1/427",
+    "79b4b9fe8d1eb0679fdf8ac8b88c8a206aa266ca4eb736a19e7db4bf0a738969"
+   ],
+   "1/426": [
+    "1/428",
+    "dd1daf188032a42db88ee124776cc73d548a2bef7930c4d1fc680d71ecccccef"
+   ],
+   "1/429": [
+    "1/431",
+    "9b5d791c473395d96d1b2724a85d0d21db28710ed2e3b62cd9b06dfa0aaa432f"
+   ],
+   "1/451": [
+    "1/453",
+    "c5a8bca711f509167c123ded90930a879e015920ff9a1602b4af7d8b8e8abc6b"
+   ],
+   "1/452": [
+    "1/454",
+    "eab580d73cd22c716f10407388fc37aa660382733d24abe922a6d8923793e8e5"
+   ],
+   "1/453": [
+    "1/455",
+    "333e28cc8fd8199248cee7e324c0d314c9c218c8afd49e55275c1909c90abc16"
+   ],
+   "1/455": [
+    "1/457",
+    "9b00f0903ede074a13a811fbde81b928458dd127b70b69f5294275211a6e4108"
+   ],
+   "1/464": [
+    "1/466",
+    "6bbe9da7ea62aba9283600af299bab355ea19e01f6f211b1499950b92a10c29f"
+   ],
+   "1/465": [
+    "1/467",
+    "8fc5ae859a29e896ad708c89169437ffec84d479c3c4d0587f9c5f8d38782adf"
+   ],
+   "1/466": [
+    "1/468",
+    "3f75301d1c6897e141699d81e739535f655d61740714b4d77fc857ffbc3b89a1"
+   ],
+   "1/471": [
+    "1/473",
+    "9326bbc4ddb84944fc7a5b11fa2d3d20fa025e394a37e4b2bae54afdda188edf"
+   ],
+   "1/472": [
+    "1/474",
+    "91745c462db5791e5c96b681f2fa4043890fa5d3b29664a6b1f67f0739dceda9"
+   ],
+   "1/473": [
+    "1/475",
+    "0cf2f659e22926fac1f47f3edf410fe9653c346b9375020bbcab8271e1a7bc58"
+   ]
+  },
+  "shifted": 36,
+  "legacy": {
+   "Painter": 34,
+   "DucalReturn": 2
+  },
+  "pairs": 104,
+  "errors": 12,
+  "maxMM": 0.56633,
+  "note": "Only rounded Painter eyes differ from nominal. All measured contacts equal the corresponding archived record."
+ },
+ "surface": {
+  "previous": [
+   {
+    "lod": 0,
+    "steps": [
+     158408,
+     146,
+     184,
+     1384.226
+    ],
+    "bands": [
+     468500,
+     6287,
+     11734,
+     231.222
+    ],
+    "courtTriangles": 39291,
+    "bandTriangles": 17615
+   },
+   {
+    "lod": 1,
+    "steps": [
+     158408,
+     0,
+     0,
+     2.42
+    ],
+    "bands": [
+     468500,
+     3929,
+     11319,
+     240.683
+    ],
+    "courtTriangles": 2736,
+    "bandTriangles": 144
+   }
+  ],
+  "current": [
+   {
+    "lod": 0,
+    "steps": [
+     158408,
+     0,
+     0,
+     22.27
+    ],
+    "bands": [
+     468500,
+     0,
+     0,
+     50.843
+    ],
+    "courtTriangles": 39297,
+    "bandTriangles": 17245
+   },
+   {
+    "lod": 1,
+    "steps": [
+     158408,
+     0,
+     0,
+     2.42
+    ],
+    "bands": [
+     468500,
+     0,
+     0,
+     44.602
+    ],
+    "courtTriangles": 2736,
+    "bandTriangles": 240
+   }
+  ],
+  "format": "Rays, misses, hits below tolerance, max recess mm. Eight treads per level at 0.5 mm, 32 mm limit. Eight band joints across two fields at 4 mm along by 0.5 mm across \u00b16 mm, 70 mm limit. Triangle costs for one each of twelve separate band keys.",
+  "changedHullsOrSockets": [
+   "Pronaos/0",
+   "Pronaos/1"
+  ]
+ },
+ "regression": {
+  "repeatBatchIdentityTests": 11,
+  "flightAndCourtTests": 3,
+  "newTest": "test_portico_bearing in regression.diff. Failed unseated at \u22121.967 mm and passed both LODs after 4 mm embed. Upper datum fixed at 7.216 m.",
+  "columnFields": "Local metres. Rows list x, sample count, signed min median max gap mm, contacting count, gaps >3 mm. Flight and landing checks independent. No buried-face reduction during paired contact check.",
+  "before": [
+   [
+    [
+     -4.595,
+     4761,
+     -1.1297,
+     1.3176,
+     1.9671,
+     380,
+     0
+    ],
+    [
+     -2.917,
+     4761,
+     0.3304,
+     0.9063,
+     1.373,
+     0,
+     0
+    ],
+    [
+     -1.239,
+     4761,
+     -1.0987,
+     0.3826,
+     1.5335,
+     1395,
+     0
+    ],
+    [
+     1.239,
+     4761,
+     -3.2185,
+     -0.8557,
+     -0.314,
+     4761,
+     0
+    ],
+    [
+     2.917,
+     4761,
+     -4.3882,
+     -1.1844,
+     -0.3615,
+     4761,
+     0
+    ],
+    [
+     4.595,
+     4761,
+     -1.9938,
+     -0.9562,
+     -0.2969,
+     4761,
+     0
+    ]
+   ],
+   [
+    [
+     -4.595,
+     4761,
+     -0.9741,
+     0.7527,
+     1.7465,
+     765,
+     0
+    ],
+    [
+     -2.917,
+     4761,
+     -0.0314,
+     0.4222,
+     1.0799,
+     20,
+     0
+    ],
+    [
+     -1.239,
+     4761,
+     -1.6788,
+     0.1844,
+     1.0169,
+     1914,
+     0
+    ],
+    [
+     1.239,
+     4761,
+     -2.0588,
+     -0.7105,
+     -0.5804,
+     4761,
+     0
+    ],
+    [
+     2.917,
+     4761,
+     -2.4448,
+     -1.0379,
+     -0.2995,
+     4761,
+     0
+    ],
+    [
+     4.595,
+     4761,
+     -2.0684,
+     -1.0671,
+     -0.257,
+     4761,
+     0
+    ]
+   ]
+  ],
+  "after": [
+   [
+    [
+     -4.595,
+     4761,
+     -5.018,
+     -2.7345,
+     -2.1549,
+     4761,
+     0
+    ],
+    [
+     -2.917,
+     4761,
+     -3.5777,
+     -3.0855,
+     -2.63,
+     4761,
+     0
+    ],
+    [
+     -1.239,
+     4761,
+     -5.0415,
+     -3.552,
+     -2.5595,
+     4761,
+     0
+    ],
+    [
+     1.239,
+     4761,
+     -7.2152,
+     -4.7922,
+     -4.4486,
+     4761,
+     0
+    ],
+    [
+     2.917,
+     4761,
+     -8.285,
+     -5.244,
+     -4.3052,
+     4761,
+     0
+    ],
+    [
+     4.595,
+     4761,
+     -6.0826,
+     -5.0075,
+     -4.3237,
+     4761,
+     0
+    ]
+   ],
+   [
+    [
+     -4.595,
+     4761,
+     -4.821,
+     -3.235,
+     -2.2522,
+     4761,
+     0
+    ],
+    [
+     -2.917,
+     4761,
+     -4.0353,
+     -3.5471,
+     -2.9007,
+     4761,
+     0
+    ],
+    [
+     -1.239,
+     4761,
+     -5.6256,
+     -3.7864,
+     -3.0316,
+     4761,
+     0
+    ],
+    [
+     1.239,
+     4761,
+     -6.0883,
+     -4.6158,
+     -4.5135,
+     4761,
+     0
+    ],
+    [
+     2.917,
+     4761,
+     -6.3689,
+     -5.0484,
+     -4.1868,
+     4761,
+     0
+    ],
+    [
+     4.595,
+     4761,
+     -6.0912,
+     -5.0563,
+     -4.2748,
+     4761,
+     0
+    ]
+   ]
+  ]
+ },
+ "upper": [
+  [
+   "0",
+   "7.0",
+   "6533",
+   "c372b5d64a7fa6ffccf12420cb16b4ef9ab2d4663424492799bdb31496fdba1a"
+  ],
+  [
+   "1",
+   "7.0",
+   "1023",
+   "efeaf6c9e75a163045b2d7af931a769cbfd9b8d058f59e19caa1ef8ab6b09947"
+  ]
+ ],
+ "aisle": {
+  "scope": "Pronaos in court-market only. 22 direct raised body sweeps and 4,422 support samples per stream, starting on the steps. Full 127-path coarse Recast run + 26-path fine tribunal check. Coarse visual flags persist as noted, zero component breaks or proxy failures.",
+  "lods": [
+   {
+    "visual": {
+     "direct": 4422,
+     "support": 3261713,
+     "priorCoarse": [
+      "order-3.756:2",
+      "order-2.078:2",
+      "order2.078:2"
+     ],
+     "currentCoarse": [
+      "order-3.756:2",
+      "order-2.078:2",
+      "order2.078:2"
+     ],
+     "fine": []
+    },
+    "collision": {
+     "direct": 4422,
+     "support": 2145370,
+     "priorCoarse": [],
+     "currentCoarse": [],
+     "fine": []
+    }
+   },
+   {
+    "visual": {
+     "direct": 4422,
+     "support": 3261713,
+     "priorCoarse": [
+      "order-3.756:2",
+      "order-2.078:2",
+      "order2.078:2"
+     ],
+     "currentCoarse": [
+      "order-2.078:2",
+      "order2.078:2"
+     ],
+     "fine": []
+    },
+    "collision": {
+     "direct": 4422,
+     "support": 2145370,
+     "priorCoarse": [],
+     "currentCoarse": [],
+     "fine": []
+    }
+   }
+  ]
+ },
+ "artifacts": {
+  "before.gz": "653c2612c711727c6af7e3f294aa713e4ae9b357eec05c600bf3b90b6dd81576",
+  "seated.gz": "dd7d3fabbcf1de191addf67e4586f73777b706817b1fbb84726dc2162f5b611e",
+  "seated.json": "a1b0b16369a7a421397e6c49eb21e76bcaf9d9b5b7c642a2faa5a55201f500a4",
+  "finalreuse.json": "74f4eaefc28748ea045bf1a5ef779126e25ef3919b6842fd5cc873bbf07aed90",
+  "endpoints.json": "94ee2dbb8bd1ba88a404f0b1a966f73324c5c129ca212dde9f01ef0fee4d8d54"
+ }
+}

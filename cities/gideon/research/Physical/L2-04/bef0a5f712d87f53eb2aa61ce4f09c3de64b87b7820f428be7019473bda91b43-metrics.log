@@ -1,0 +1,19 @@
+aprons [(array([-74.12  ,  13.    ,   2.7192]), array([-74.12  ,  14.97  ,   2.7192]), np.float64(12.0)), (array([-74.12  ,  14.97  ,   2.7192]), array([-74.12  ,  17.57  ,   2.4542]), np.float64(12.0))] [['LaneW1S3', np.float64(-12.0), np.float64(-60.0), np.float64(0.0), 0, 'Street surfaces', 1, 1, 1]]
+G old 35
+collision 12780 2.457174782037735 2.4960757236480715
+render 12780 2.696068901896477 2.72077444601059
+abs mm [199.99 226.27 240.6  256.27 261.78 263.15] over .024, .24 12780 6630
+side 4566 ['floor/route/exchange', 'floor/route/court', 'floor/route/lane']
+exchange {'clear': True, 'supported': False, 'contacts': [], 'stations': 324, 'worst': [-18.2857, -52.4571, 2.7571], 'missing': 0, 'floorError': -0.2981}
+court {'clear': True, 'supported': False, 'contacts': [], 'stations': 315, 'worst': [-18.2857, -52.4571, 2.7571], 'missing': 0, 'floorError': -0.2981}
+lane {'clear': True, 'supported': False, 'contacts': [], 'stations': 264, 'worst': [-18.2857, -52.4571, 2.7571], 'missing': 0, 'floorError': -0.2981}
+aprons [(array([-18.07949954, -52.53607563,   2.719     ]), array([-18.13236501, -52.15876112,   2.719     ]), np.float64(2.199999999999999)), (array([-18.13236501, -52.15876112,   2.719     ]), array([-18.55279126, -49.1580709 ,   2.712     ]), np.float64(2.199999999999999))] [['LaneW1S3', np.float64(-12.0), np.float64(-60.0), np.float64(0.0), 0, 'Street surfaces', 1, 1, 1]]
+lane hulls 34 37
+G trial
+collision 12780 2.711004678487778 2.718000043511391
+render 12780 2.7100515108108523 2.7207852791547777
+abs mm [0.   1.08 1.7  2.32 2.52 2.79] over .024, .24 0 0
+side 4590 []
+exchange {'clear': True, 'supported': True, 'contacts': [], 'stations': 323, 'worst': [-23.7714, -40.1143, 2.6714], 'missing': 0, 'floorError': -0.2289}
+court {'clear': True, 'supported': True, 'contacts': [], 'stations': 312, 'worst': [-23.7714, -40.1143, 2.6714], 'missing': 0, 'floorError': -0.2289}
+lane {'clear': True, 'supported': True, 'contacts': [], 'stations': 264, 'worst': [-23.7714, -40.1143, 2.6714], 'missing': 0, 'floorError': -0.2289}

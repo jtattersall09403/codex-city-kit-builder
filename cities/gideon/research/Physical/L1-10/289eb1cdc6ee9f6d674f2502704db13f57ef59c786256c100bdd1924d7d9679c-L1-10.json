@@ -1,0 +1,1403 @@
+{
+ "archiveFilesVerified": 47,
+ "extra": {
+  "materials/index.json": "b7e09224f26a3798e85d65aaec5ac18755a5d702a7080fa45d7b74ce3a0d9d16",
+  "plans/arena.json": "be4e42c98d98aea42207362a532b2642abf140ba9f44bb8ce853425d735747c5",
+  "plans/smithy.json": "e1f97d59a2a6e0525644a3eb343580162c87b2dde5799e7ac69d801783c688c5",
+  "src/arena_parts.py": "202a9b9b5684c0520d46c69fab9d317b6b8240555a2c2b4f0b9eb161f8c2855e",
+  "src/district.py": "1661f0627de50598fa3535c3a9a9e8c8d7315d25f5f0a307dcd701b234f736bf"
+ },
+ "measurement": {
+  "arena": {
+   "added": [],
+   "afterRim": 162,
+   "beforeRim": 162,
+   "changes": {},
+   "live": "b6ef0518a2cb97cdef89199231c2c763923ef9fb1c130d4a7c4f82dbfc800413",
+   "prior": "b6ef0518a2cb97cdef89199231c2c763923ef9fb1c130d4a7c4f82dbfc800413",
+   "removed": []
+  },
+  "clayVisibility": {
+   "game/prior.smithy": {
+    "clayCulled": 1652,
+    "clayFaces": 17777,
+    "reduced": "dcd977dd1900004167dff746fd66c24beacdfc48c8eb773f45297716bcc9dc71",
+    "views": {
+     "Cold": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 31206
+     },
+     "CounterFoot": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 88665
+     },
+     "Fuel": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 19799
+     },
+     "Hot": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 46472
+     },
+     "OverCounter": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 560000,
+      "tileHits": 202403
+     },
+     "Service": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 21170
+     },
+     "Shop": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 38402
+     },
+     "Shutter": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 19407
+     },
+     "Ties": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 40074
+     },
+     "Vent": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 15184
+     },
+     "WicketFoot": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 52109
+     }
+    }
+   },
+   "game/smithy": {
+    "clayCulled": 1652,
+    "clayFaces": 17777,
+    "reduced": "9abe09673f09c28db383871ae1b5700bf04e6ccf2067f96138d9709bc18b73e8",
+    "views": {
+     "Cold": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 32408
+     },
+     "CounterFoot": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 98946
+     },
+     "Fuel": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 19799
+     },
+     "Hot": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 46472
+     },
+     "OverCounter": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 560000,
+      "tileHits": 228963
+     },
+     "Service": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 20946
+     },
+     "Shop": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 38705
+     },
+     "Shutter": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 19263
+     },
+     "Ties": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 40074
+     },
+     "Vent": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 14947
+     },
+     "WicketFoot": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 54795
+     }
+    }
+   },
+   "source/prior.smithy": {
+    "clayCulled": 5910,
+    "clayFaces": 58084,
+    "reduced": "9279a2313dbe53918a5ee66eb8a9e9d8548941bf9631f377d4fe0091ad2dc5f5",
+    "views": {
+     "Cold": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 31403
+     },
+     "CounterFoot": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 88775
+     },
+     "Fuel": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 19970
+     },
+     "Hot": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 46546
+     },
+     "OverCounter": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 560000,
+      "tileHits": 202599
+     },
+     "Service": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 21275
+     },
+     "Shop": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 38732
+     },
+     "Shutter": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 19391
+     },
+     "Ties": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 40480
+     },
+     "Vent": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 15686
+     },
+     "WicketFoot": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 52120
+     }
+    }
+   },
+   "source/smithy": {
+    "clayCulled": 5872,
+    "clayFaces": 58084,
+    "reduced": "8e8bd0e5d34cfaf02186978a7783ec4ec7f7033a839f735f684d3f4c5f9990d8",
+    "views": {
+     "Cold": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 32603
+     },
+     "CounterFoot": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 99047
+     },
+     "Fuel": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 19970
+     },
+     "Hot": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 46546
+     },
+     "OverCounter": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 560000,
+      "tileHits": 228616
+     },
+     "Service": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 21053
+     },
+     "Shop": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 39049
+     },
+     "Shutter": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 19272
+     },
+     "Ties": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 40480
+     },
+     "Vent": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 15499
+     },
+     "WicketFoot": {
+      "depthOver10um": 0,
+      "hiddenHits": 0,
+      "lost": 0,
+      "samples": 172800,
+      "tileHits": 54833
+     }
+    }
+   }
+  },
+  "floorArrays": {
+   "game0/Floor": {
+    "groups": {
+     "basalt": [
+      745,
+      "e757766dcc783702b29ed2a2238190e8a22f3759a6cf6725195c4ea547f763f2"
+     ],
+     "fired": [
+      1426,
+      "478509f9e7dcc280f841e7d1f2fe588ec1aabe9f7cdd9b4bbd11687c1bf9bb86"
+     ],
+     "smoked": [
+      10286,
+      "4d1a2a3fe74b08d8fef7135e23bfb6c03e3ace8ec78a43ea9de42d4143b35aff"
+     ],
+     "worn": [
+      3367,
+      "11638662c0e595b9d9ed963317ca84846e78e3aab79376d83c11dcdd2894d6c1"
+     ]
+    },
+    "hull": "253597212adf8b6ca0e40a6281897b2d029703982614346b3287ccffc8383a0d",
+    "hulls": 1,
+    "raw": "b45f930b13a02476ee9eb3740b1ea52e5c365f9a0c620b97d72f1ba5b8eef229",
+    "sockets": [],
+    "total": 15824
+   },
+   "game0/InstalledFloor": {
+    "groups": {
+     "basalt": [
+      745,
+      "4e4d3b672122ceea9b15047835fc8bc4f4fdcdd668200c9f48683f4dcbf03589"
+     ],
+     "fired": [
+      1426,
+      "478509f9e7dcc280f841e7d1f2fe588ec1aabe9f7cdd9b4bbd11687c1bf9bb86"
+     ],
+     "smoked": [
+      10286,
+      "4d1a2a3fe74b08d8fef7135e23bfb6c03e3ace8ec78a43ea9de42d4143b35aff"
+     ],
+     "worn": [
+      3367,
+      "93d651a88c1f68631f4a2ee9105ddc4261699e88f0e05411bd30f987c039b91a"
+     ]
+    },
+    "hull": "7182bb8063de46c877dbb3d4dd6f1c94c6a28eb8a3235d1df32361ca776403d1",
+    "hulls": 1,
+    "raw": "29c3730ae1655af38007d7396c0f7f9afde0bbb22741bc7a5a1e717695d232c7",
+    "sockets": [],
+    "total": 15824
+   },
+   "game1/Floor": {
+    "groups": {
+     "basalt": [
+      12,
+      "b883c5f883a69fd2a258197e342a9ee6d042ad7d16fcb70d0738b37506ca255b"
+     ]
+    },
+    "hull": "253597212adf8b6ca0e40a6281897b2d029703982614346b3287ccffc8383a0d",
+    "hulls": 1,
+    "raw": "2b0cc3e30ad2a13c5cf8632af5dc490f84620ac10d6e5ffb49312d187107af22",
+    "sockets": [],
+    "total": 12
+   },
+   "game1/InstalledFloor": {
+    "groups": {
+     "basalt": [
+      12,
+      "b883c5f883a69fd2a258197e342a9ee6d042ad7d16fcb70d0738b37506ca255b"
+     ]
+    },
+    "hull": "7182bb8063de46c877dbb3d4dd6f1c94c6a28eb8a3235d1df32361ca776403d1",
+    "hulls": 1,
+    "raw": "2b0cc3e30ad2a13c5cf8632af5dc490f84620ac10d6e5ffb49312d187107af22",
+    "sockets": [],
+    "total": 12
+   },
+   "source0/Floor": {
+    "groups": {
+     "basalt": [
+      4590,
+      "09b61f9bd1f47df97e1f26285349a10e4c70487659c9367988c99e7b65873d56"
+     ],
+     "fired": [
+      6838,
+      "7c1270425a27d1580fe19d42cd244bf7c63c1edf7450c002046dd76916111b08"
+     ],
+     "smoked": [
+      43521,
+      "2f68d12901dac02265b68a3ddc241a9f188497525f6bda205997b60520e02c49"
+     ],
+     "worn": [
+      18048,
+      "79bd1909e1effab11867cf0f0a05c89ce7b41fd4c9888a63b2d3fe2901b25c50"
+     ]
+    },
+    "hull": "253597212adf8b6ca0e40a6281897b2d029703982614346b3287ccffc8383a0d",
+    "hulls": 1,
+    "raw": "363eccbe239e8a4545159845f8cd0d5dad4d58e4eba2711730a98bf0f6470019",
+    "sockets": [],
+    "total": 72997
+   },
+   "source0/InstalledFloor": {
+    "groups": {
+     "basalt": [
+      4590,
+      "daf09d80ecc3d7d96fdcbebc34bbe9f07e5952d6653aea4e51ef5f7b2adea5cd"
+     ],
+     "fired": [
+      6838,
+      "7c1270425a27d1580fe19d42cd244bf7c63c1edf7450c002046dd76916111b08"
+     ],
+     "smoked": [
+      43521,
+      "2f68d12901dac02265b68a3ddc241a9f188497525f6bda205997b60520e02c49"
+     ],
+     "worn": [
+      18048,
+      "2c03c0ec77b9c706c41478443195c121bd5c003b95bb2acd03b9a53c94ae0923"
+     ]
+    },
+    "hull": "7182bb8063de46c877dbb3d4dd6f1c94c6a28eb8a3235d1df32361ca776403d1",
+    "hulls": 1,
+    "raw": "ce69530a7ea774653e3cd40c4b62b48b767e97e2ae321ad904e49ceaeeff6103",
+    "sockets": [],
+    "total": 72997
+   },
+   "source1/Floor": {
+    "groups": {
+     "basalt": [
+      12,
+      "b883c5f883a69fd2a258197e342a9ee6d042ad7d16fcb70d0738b37506ca255b"
+     ]
+    },
+    "hull": "253597212adf8b6ca0e40a6281897b2d029703982614346b3287ccffc8383a0d",
+    "hulls": 1,
+    "raw": "2b0cc3e30ad2a13c5cf8632af5dc490f84620ac10d6e5ffb49312d187107af22",
+    "sockets": [],
+    "total": 12
+   },
+   "source1/InstalledFloor": {
+    "groups": {
+     "basalt": [
+      12,
+      "b883c5f883a69fd2a258197e342a9ee6d042ad7d16fcb70d0738b37506ca255b"
+     ]
+    },
+    "hull": "7182bb8063de46c877dbb3d4dd6f1c94c6a28eb8a3235d1df32361ca776403d1",
+    "hulls": 1,
+    "raw": "2b0cc3e30ad2a13c5cf8632af5dc490f84620ac10d6e5ffb49312d187107af22",
+    "sockets": [],
+    "total": 12
+   }
+  },
+  "floorRays": {
+   "game": {
+    "c83": {
+     "after": "536c671e3cd8876e3221a0c6e720ce37274bad68ea5113316b30832da71a931c",
+     "proof": "b45f930b13a02476ee9eb3740b1ea52e5c365f9a0c620b97d72f1ba5b8eef229",
+     "raw": "6eb32c7eb170d05a7bef329aab5eb64ba5a4b5fb926d9be9c4e7142f637102fc",
+     "room": "dcd977dd1900004167dff746fd66c24beacdfc48c8eb773f45297716bcc9dc71"
+    },
+    "fromXY": [
+     0.58,
+     0.55
+    ],
+    "layerAfterCulling": {
+     "bounds": [
+      [
+       2.4477999210357666,
+       0.31460002064704895,
+       0.25
+      ],
+      [
+       2.597399950027466,
+       0.550000011920929,
+       0.25
+      ]
+     ],
+     "largestMM": 20.152166485786438,
+     "misses": [
+      0,
+      0
+     ],
+     "samplesOverMicron": 5106
+    },
+    "layerBeforeCulling": {
+     "bounds": [],
+     "largestMM": 0.0,
+     "misses": [
+      0,
+      0
+     ],
+     "samplesOverMicron": 0
+    },
+    "live": {
+     "after": "3cd8eb6c753da15560e5313f62f85016892be630ed8e066ee9d8771c58ae9bed",
+     "proof": "b45f930b13a02476ee9eb3740b1ea52e5c365f9a0c620b97d72f1ba5b8eef229",
+     "raw": "6eb32c7eb170d05a7bef329aab5eb64ba5a4b5fb926d9be9c4e7142f637102fc",
+     "room": "9abe09673f09c28db383871ae1b5700bf04e6ccf2067f96138d9709bc18b73e8"
+    },
+    "pitchMM": 2.2,
+    "proof": {
+     "bounds": [],
+     "largestMM": 0.0,
+     "misses": [
+      0,
+      0
+     ],
+     "samplesOverMicron": 0
+    },
+    "rays": 739200,
+    "room": {
+     "bounds": [
+      [
+       2.1552000045776367,
+       -0.8998000025749207,
+       0.25
+      ],
+      [
+       2.8063998222351074,
+       0.550000011920929,
+       0.25
+      ]
+     ],
+     "largestMM": 261.31054759025574,
+     "misses": [
+      0,
+      0
+     ],
+     "samplesOverMicron": 172338
+    },
+    "z": 0.25
+   },
+   "source": {
+    "c83": {
+     "after": "741401c8deb501ff40c752c00753af211565c7e0d9c2de83d3532f689e4ba279",
+     "proof": "363eccbe239e8a4545159845f8cd0d5dad4d58e4eba2711730a98bf0f6470019",
+     "raw": "bf507545c278d0a5ff3bfcc3b9b94ddaa7d9fa4c6a990369adf09ae8d736e83c",
+     "room": "9279a2313dbe53918a5ee66eb8a9e9d8548941bf9631f377d4fe0091ad2dc5f5"
+    },
+    "fromXY": [
+     0.58,
+     0.55
+    ],
+    "layerAfterCulling": {
+     "bounds": [
+      [
+       2.2453999519348145,
+       0.4466000199317932,
+       0.25
+      ],
+      [
+       2.7117998600006104,
+       0.550000011920929,
+       0.25
+      ]
+     ],
+     "largestMM": 20.452752709388733,
+     "misses": [
+      0,
+      0
+     ],
+     "samplesOverMicron": 5456
+    },
+    "layerBeforeCulling": {
+     "bounds": [],
+     "largestMM": 0.0,
+     "misses": [
+      0,
+      0
+     ],
+     "samplesOverMicron": 0
+    },
+    "live": {
+     "after": "c759a54c3182a7e5646e3538a7a1e9267a86f805a1848281e098a55e344d12c7",
+     "proof": "363eccbe239e8a4545159845f8cd0d5dad4d58e4eba2711730a98bf0f6470019",
+     "raw": "bf507545c278d0a5ff3bfcc3b9b94ddaa7d9fa4c6a990369adf09ae8d736e83c",
+     "room": "8e8bd0e5d34cfaf02186978a7783ec4ec7f7033a839f735f684d3f4c5f9990d8"
+    },
+    "pitchMM": 2.2,
+    "proof": {
+     "bounds": [],
+     "largestMM": 0.0,
+     "misses": [
+      0,
+      0
+     ],
+     "samplesOverMicron": 0
+    },
+    "rays": 739200,
+    "room": {
+     "bounds": [
+      [
+       2.1552000045776367,
+       -0.8998000025749207,
+       0.25
+      ],
+      [
+       2.8063998222351074,
+       0.550000011920929,
+       0.25
+      ]
+     ],
+     "largestMM": 260.11499762535095,
+     "misses": [
+      0,
+      0
+     ],
+     "samplesOverMicron": 171147
+    },
+    "z": 0.25
+   }
+  },
+  "linkedArrays": {
+   "game0/RimLink165ce27bb7": {
+    "hull": "088c3343ab210f8d7dbde252ad78bb216fbd6369b69a6dd7b3b6bb64b4bbc3db",
+    "n": 2,
+    "raw": "170653c5d881afd80162ea10a93982f3bda43a28e1704d96e71f0ac7330578ff",
+    "tris": 5456
+   },
+   "game0/RimLink1dbdb8215f": {
+    "hull": "61f36cb7def70248a3e8cae8b644f3d637cc222970b8790a2184e8f6e1610d38",
+    "n": 1,
+    "raw": "40bfd035543dc46f5f2f8a6e5a7d1369b7d1c21c5cbcd7adc7e1118f411958b0",
+    "tris": 6710
+   },
+   "game0/RimLink6f9f7b806c": {
+    "hull": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "n": 0,
+    "raw": "c9e2065a239a0cd314dcf538badaeb176b8d5c53ccd54384116583327c71f65f",
+    "tris": 4417
+   },
+   "game0/RimLink8e695f45e4": {
+    "hull": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "n": 0,
+    "raw": "92b5511f82938836353be29918eaa1ac5d52d5c86c0eee718d1dd78bedb2d274",
+    "tris": 4174
+   },
+   "game0/RimLink93ad840e2b": {
+    "hull": "d03dcda67746ea6b6fcb6eec4731294d58934f3a5afd7b7c444d86154d4f7042",
+    "n": 1,
+    "raw": "cc8566206311d97c72d22d6ad247552d2a61ce16aa733e8d424c5c63d375a6c8",
+    "tris": 5221
+   },
+   "game0/RimLink9b885d7e86": {
+    "hull": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "n": 0,
+    "raw": "7c9fe465afe3c7735556cda949112b3ea54bdd5a156dc6671890328013e25147",
+    "tris": 4177
+   },
+   "game0/RimLinkf0a3538e4f": {
+    "hull": "2ef0ceee4334cf8912c399cdea7b485d8b96ad286e5ab8370728912568a63c9c",
+    "n": 1,
+    "raw": "be3688d7f28bae3883d9bdd62827142bbb4587b4f5f5a4bc4fecc26cee4f6907",
+    "tris": 4810
+   },
+   "game0/RimLinkf0c498e503": {
+    "hull": "923701be2211f125217d0a6dce7eac2c4f80abc0e8b37c99082962ce1a8a22e3",
+    "n": 1,
+    "raw": "bbb482a0e7f02cad304f74ffeb48b99a6438abb469f2958fabee3105b2e9ba83",
+    "tris": 5305
+   },
+   "game1/RimLink165ce27bb7": {
+    "hull": "088c3343ab210f8d7dbde252ad78bb216fbd6369b69a6dd7b3b6bb64b4bbc3db",
+    "n": 2,
+    "raw": "dd2fb4825142715666a7fe194737fdca24ec674f5126b16d6c57cb15a8a94f95",
+    "tris": 600
+   },
+   "game1/RimLink1dbdb8215f": {
+    "hull": "61f36cb7def70248a3e8cae8b644f3d637cc222970b8790a2184e8f6e1610d38",
+    "n": 1,
+    "raw": "db68976837979c2ce28a9b9f6862146daf8d3cbd2b123781c1db9f9ea74adf0b",
+    "tris": 468
+   },
+   "game1/RimLink6f9f7b806c": {
+    "hull": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "n": 0,
+    "raw": "79233217a4a9e119130e53ddc3189a44b820142212d9b0565bcfffb789c1b5e4",
+    "tris": 140
+   },
+   "game1/RimLink8e695f45e4": {
+    "hull": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "n": 0,
+    "raw": "69bf240171450030c9837cd5cb3e1b7a372418a56058052f178f117b7c2c59bc",
+    "tris": 140
+   },
+   "game1/RimLink93ad840e2b": {
+    "hull": "d03dcda67746ea6b6fcb6eec4731294d58934f3a5afd7b7c444d86154d4f7042",
+    "n": 1,
+    "raw": "52dc082a7a9fb2bf96aca27ef45355ecd3e56b2fd4b11fe4a39d863c06a2e960",
+    "tris": 364
+   },
+   "game1/RimLink9b885d7e86": {
+    "hull": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "n": 0,
+    "raw": "4e6b52c0b40032140483112f7aabe67ac7a154558e189b731c9c913f7a0c1ccf",
+    "tris": 140
+   },
+   "game1/RimLinkf0a3538e4f": {
+    "hull": "2ef0ceee4334cf8912c399cdea7b485d8b96ad286e5ab8370728912568a63c9c",
+    "n": 1,
+    "raw": "bead7281624d2361bc386fef09e82d2c0b001973d1a9ac6813b01a4d0268c906",
+    "tris": 344
+   },
+   "game1/RimLinkf0c498e503": {
+    "hull": "923701be2211f125217d0a6dce7eac2c4f80abc0e8b37c99082962ce1a8a22e3",
+    "n": 1,
+    "raw": "cc585b72108b2f9d549eb1efe4982f23f52f31a48fe792466f5fe79c01f44b5a",
+    "tris": 368
+   },
+   "source0/RimLink165ce27bb7": {
+    "hull": "088c3343ab210f8d7dbde252ad78bb216fbd6369b69a6dd7b3b6bb64b4bbc3db",
+    "n": 2,
+    "raw": "76cfff62f71cd36af02b2ee291f7527b375b415255e76bff99ff3d227567c7aa",
+    "tris": 36159
+   },
+   "source0/RimLink1dbdb8215f": {
+    "hull": "61f36cb7def70248a3e8cae8b644f3d637cc222970b8790a2184e8f6e1610d38",
+    "n": 1,
+    "raw": "1ded3680420d14ef11eca8f90b32a88f892b7e4d30633fed4b55ab9039bc6c47",
+    "tris": 47417
+   },
+   "source0/RimLink6f9f7b806c": {
+    "hull": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "n": 0,
+    "raw": "b8ec9438dc1a49e0d9a2197e462c0014fd510fd0fa889cf37175301fdb084c58",
+    "tris": 24959
+   },
+   "source0/RimLink8e695f45e4": {
+    "hull": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "n": 0,
+    "raw": "ac14a4cf524deaf77aba64425eb6d787d9e90d1146a5b03414f3a33672bd6164",
+    "tris": 21710
+   },
+   "source0/RimLink93ad840e2b": {
+    "hull": "d03dcda67746ea6b6fcb6eec4731294d58934f3a5afd7b7c444d86154d4f7042",
+    "n": 1,
+    "raw": "90bb2e2ef1bb62bbf023278d765143ed2581194af19b366133e965d9059da931",
+    "tris": 32696
+   },
+   "source0/RimLink9b885d7e86": {
+    "hull": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "n": 0,
+    "raw": "ae2edf3727587c9606792ce8bf4d863589785860ac229285a6ce79ec1db8482c",
+    "tris": 21394
+   },
+   "source0/RimLinkf0a3538e4f": {
+    "hull": "2ef0ceee4334cf8912c399cdea7b485d8b96ad286e5ab8370728912568a63c9c",
+    "n": 1,
+    "raw": "9a8c42846a857af19c428232d99e80c36b8c1fbbc56b8f768751f7fba8f2e0af",
+    "tris": 28757
+   },
+   "source0/RimLinkf0c498e503": {
+    "hull": "923701be2211f125217d0a6dce7eac2c4f80abc0e8b37c99082962ce1a8a22e3",
+    "n": 1,
+    "raw": "89958f9291c3d8b7f6aa5ca7fc23ebd7422105d026a78f44fbf4c2565f44d1d0",
+    "tris": 35029
+   },
+   "source1/RimLink165ce27bb7": {
+    "hull": "088c3343ab210f8d7dbde252ad78bb216fbd6369b69a6dd7b3b6bb64b4bbc3db",
+    "n": 2,
+    "raw": "dd2fb4825142715666a7fe194737fdca24ec674f5126b16d6c57cb15a8a94f95",
+    "tris": 600
+   },
+   "source1/RimLink1dbdb8215f": {
+    "hull": "61f36cb7def70248a3e8cae8b644f3d637cc222970b8790a2184e8f6e1610d38",
+    "n": 1,
+    "raw": "db68976837979c2ce28a9b9f6862146daf8d3cbd2b123781c1db9f9ea74adf0b",
+    "tris": 468
+   },
+   "source1/RimLink6f9f7b806c": {
+    "hull": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "n": 0,
+    "raw": "79233217a4a9e119130e53ddc3189a44b820142212d9b0565bcfffb789c1b5e4",
+    "tris": 140
+   },
+   "source1/RimLink8e695f45e4": {
+    "hull": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "n": 0,
+    "raw": "69bf240171450030c9837cd5cb3e1b7a372418a56058052f178f117b7c2c59bc",
+    "tris": 140
+   },
+   "source1/RimLink93ad840e2b": {
+    "hull": "d03dcda67746ea6b6fcb6eec4731294d58934f3a5afd7b7c444d86154d4f7042",
+    "n": 1,
+    "raw": "52dc082a7a9fb2bf96aca27ef45355ecd3e56b2fd4b11fe4a39d863c06a2e960",
+    "tris": 364
+   },
+   "source1/RimLink9b885d7e86": {
+    "hull": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "n": 0,
+    "raw": "4e6b52c0b40032140483112f7aabe67ac7a154558e189b731c9c913f7a0c1ccf",
+    "tris": 140
+   },
+   "source1/RimLinkf0a3538e4f": {
+    "hull": "2ef0ceee4334cf8912c399cdea7b485d8b96ad286e5ab8370728912568a63c9c",
+    "n": 1,
+    "raw": "bead7281624d2361bc386fef09e82d2c0b001973d1a9ac6813b01a4d0268c906",
+    "tris": 344
+   },
+   "source1/RimLinkf0c498e503": {
+    "hull": "923701be2211f125217d0a6dce7eac2c4f80abc0e8b37c99082962ce1a8a22e3",
+    "n": 1,
+    "raw": "cc585b72108b2f9d549eb1efe4982f23f52f31a48fe792466f5fe79c01f44b5a",
+    "tris": 368
+   }
+  },
+  "links": {
+   "replays": [
+    {
+     "archive": "17e3a64e5a599681226d336750e282b00e9960733e81cce80b99e650358d108a",
+     "comparison": [
+      {
+       "count": 6710,
+       "mesh": "17e3a64e5a599681226d336750e282b00e9960733e81cce80b99e650358d108a",
+       "owners": "1b2bf4ab1f44353c133c0b0a8e35d472079c9048e69febacfecfea7bb2164791"
+      },
+      {
+       "count": 6710,
+       "mesh": "17e3a64e5a599681226d336750e282b00e9960733e81cce80b99e650358d108a",
+       "owners": "1b2bf4ab1f44353c133c0b0a8e35d472079c9048e69febacfecfea7bb2164791"
+      }
+     ],
+     "key": "RimLink1dbdb8215f",
+     "lod": 0,
+     "sector": 6
+    },
+    {
+     "archive": "c4626260826005783461fe54fa76919caa2dc7b6a6bb4ba28453b8fb9d6b4932",
+     "comparison": [
+      {
+       "count": 5221,
+       "mesh": "c4626260826005783461fe54fa76919caa2dc7b6a6bb4ba28453b8fb9d6b4932",
+       "owners": "9fd5c26f3fe3de8e8b08d28b6a76582ce944ca17634aa9315b85492568930918"
+      },
+      {
+       "count": 5221,
+       "mesh": "c4626260826005783461fe54fa76919caa2dc7b6a6bb4ba28453b8fb9d6b4932",
+       "owners": "9fd5c26f3fe3de8e8b08d28b6a76582ce944ca17634aa9315b85492568930918"
+      }
+     ],
+     "key": "RimLink93ad840e2b",
+     "lod": 0,
+     "sector": 7
+    },
+    {
+     "archive": "df8611844cf45c9206e149e7048803dd018bf3f815a4deadc8faeef571729eb8",
+     "comparison": [
+      {
+       "count": 468,
+       "mesh": "df8611844cf45c9206e149e7048803dd018bf3f815a4deadc8faeef571729eb8",
+       "owners": "5dc946d618325fd9609b2ae55efcd585e3ffce97cbf7908b7e16e9810e8eec17"
+      },
+      {
+       "count": 468,
+       "mesh": "df8611844cf45c9206e149e7048803dd018bf3f815a4deadc8faeef571729eb8",
+       "owners": "5dc946d618325fd9609b2ae55efcd585e3ffce97cbf7908b7e16e9810e8eec17"
+      }
+     ],
+     "key": "RimLink1dbdb8215f",
+     "lod": 1,
+     "sector": 6
+    },
+    {
+     "archive": "54515f5955c1355f7b60f755d18e20052bab6efd1b04ea3f1c150042518ad0a4",
+     "comparison": [
+      {
+       "count": 364,
+       "mesh": "54515f5955c1355f7b60f755d18e20052bab6efd1b04ea3f1c150042518ad0a4",
+       "owners": "a5f8511afc1510e223c3214e193bb9067b2913c09f6f18a87bc06a025c070c85"
+      },
+      {
+       "count": 364,
+       "mesh": "54515f5955c1355f7b60f755d18e20052bab6efd1b04ea3f1c150042518ad0a4",
+       "owners": "a5f8511afc1510e223c3214e193bb9067b2913c09f6f18a87bc06a025c070c85"
+      }
+     ],
+     "key": "RimLink93ad840e2b",
+     "lod": 1,
+     "sector": 7
+    },
+    {
+     "archive": null,
+     "comparison": [
+      {
+       "count": 5456,
+       "mesh": "58da33c714ccd47e587c3c5975b6b56dece6f6290ecb8352dbab4cc42a2d3f87",
+       "owners": "837f055a8dd5cb92ee33131be73fd2575714a94b20b4a5c5b88eb3cc03f79932"
+      },
+      {
+       "count": 5456,
+       "mesh": "58da33c714ccd47e587c3c5975b6b56dece6f6290ecb8352dbab4cc42a2d3f87",
+       "owners": "837f055a8dd5cb92ee33131be73fd2575714a94b20b4a5c5b88eb3cc03f79932"
+      }
+     ],
+     "key": "RimLink165ce27bb7",
+     "lod": 0,
+     "sector": 10
+    },
+    {
+     "archive": null,
+     "comparison": [
+      {
+       "count": 600,
+       "mesh": "69382a84d9d2a831ef58626ca32323a7ad4df76ff8d001bbbbdc5d2510365911",
+       "owners": "5d63b206fae7c27bc6e614f2edd48312490565d57f0ca7390302a344f212c08f"
+      },
+      {
+       "count": 600,
+       "mesh": "69382a84d9d2a831ef58626ca32323a7ad4df76ff8d001bbbbdc5d2510365911",
+       "owners": "5d63b206fae7c27bc6e614f2edd48312490565d57f0ca7390302a344f212c08f"
+      }
+     ],
+     "key": "RimLink165ce27bb7",
+     "lod": 1,
+     "sector": 10
+    },
+    {
+     "archive": "ed5e2ecdcf5e624d421f0113d3ec15f1a2dcc153d5c4e633296bf8326d0c2e4d",
+     "comparison": [
+      {
+       "count": 4810,
+       "mesh": "ed5e2ecdcf5e624d421f0113d3ec15f1a2dcc153d5c4e633296bf8326d0c2e4d",
+       "owners": "2b66fcfc2d468d18e16446473c1efb12156565b55a9b492d2f6b802eed0deba1"
+      },
+      {
+       "count": 4810,
+       "mesh": "ed5e2ecdcf5e624d421f0113d3ec15f1a2dcc153d5c4e633296bf8326d0c2e4d",
+       "owners": "2b66fcfc2d468d18e16446473c1efb12156565b55a9b492d2f6b802eed0deba1"
+      }
+     ],
+     "key": "RimLinkf0a3538e4f",
+     "lod": 0,
+     "sector": 19
+    },
+    {
+     "archive": "fc12489abcb6eb7912825f815bd7006b69e1558771d89b6a64d7648ee00c2c7c",
+     "comparison": [
+      {
+       "count": 4177,
+       "mesh": "fc12489abcb6eb7912825f815bd7006b69e1558771d89b6a64d7648ee00c2c7c",
+       "owners": "bfdfa29b42fb728798a9ba02984b9d0adbefb179ca03c696df281a31ea299d47"
+      },
+      {
+       "count": 4177,
+       "mesh": "fc12489abcb6eb7912825f815bd7006b69e1558771d89b6a64d7648ee00c2c7c",
+       "owners": "bfdfa29b42fb728798a9ba02984b9d0adbefb179ca03c696df281a31ea299d47"
+      }
+     ],
+     "key": "RimLink9b885d7e86",
+     "lod": 0,
+     "sector": 20
+    },
+    {
+     "archive": "53acb9eabc94f8bf9781da2f3e6b518fc06e53e4e0c0c193de71b9bb02c47bb4",
+     "comparison": [
+      {
+       "count": 344,
+       "mesh": "53acb9eabc94f8bf9781da2f3e6b518fc06e53e4e0c0c193de71b9bb02c47bb4",
+       "owners": "d81cdb5a75dad40a7506808af29bfec920b675e5b518573a9ebcfe4918c7c689"
+      },
+      {
+       "count": 344,
+       "mesh": "53acb9eabc94f8bf9781da2f3e6b518fc06e53e4e0c0c193de71b9bb02c47bb4",
+       "owners": "d81cdb5a75dad40a7506808af29bfec920b675e5b518573a9ebcfe4918c7c689"
+      }
+     ],
+     "key": "RimLinkf0a3538e4f",
+     "lod": 1,
+     "sector": 19
+    },
+    {
+     "archive": "6e46cf60633bd499bc00b257a6a61671fee1fde8f66be2eae9bedca18c28f49d",
+     "comparison": [
+      {
+       "count": 140,
+       "mesh": "6e46cf60633bd499bc00b257a6a61671fee1fde8f66be2eae9bedca18c28f49d",
+       "owners": "445b2e711a3b78cd99c44879eb9298128ef98d10ecd547b3976dfa9cd5c41c77"
+      },
+      {
+       "count": 140,
+       "mesh": "6e46cf60633bd499bc00b257a6a61671fee1fde8f66be2eae9bedca18c28f49d",
+       "owners": "445b2e711a3b78cd99c44879eb9298128ef98d10ecd547b3976dfa9cd5c41c77"
+      }
+     ],
+     "key": "RimLink9b885d7e86",
+     "lod": 1,
+     "sector": 20
+    },
+    {
+     "archive": "733d752797b90ce1aed2b545e2d50da30996030f3428ef1a488e6d464c33379f",
+     "comparison": [
+      {
+       "count": 4174,
+       "mesh": "733d752797b90ce1aed2b545e2d50da30996030f3428ef1a488e6d464c33379f",
+       "owners": "35e41aab8d25b4c54cb8dd08d48517cfb24bc531ee8491a5269031bea8735c75"
+      },
+      {
+       "count": 4174,
+       "mesh": "733d752797b90ce1aed2b545e2d50da30996030f3428ef1a488e6d464c33379f",
+       "owners": "35e41aab8d25b4c54cb8dd08d48517cfb24bc531ee8491a5269031bea8735c75"
+      }
+     ],
+     "key": "RimLink8e695f45e4",
+     "lod": 0,
+     "sector": 21
+    },
+    {
+     "archive": "ffdf7d85c5dee5d0b282203b699eb11337b2f53310154bd1c3fb28a716079c5e",
+     "comparison": [
+      {
+       "count": 140,
+       "mesh": "ffdf7d85c5dee5d0b282203b699eb11337b2f53310154bd1c3fb28a716079c5e",
+       "owners": "fee949096d6efa5a2c121348f7820082201de8fbc3147f1a7949befb91292913"
+      },
+      {
+       "count": 140,
+       "mesh": "ffdf7d85c5dee5d0b282203b699eb11337b2f53310154bd1c3fb28a716079c5e",
+       "owners": "fee949096d6efa5a2c121348f7820082201de8fbc3147f1a7949befb91292913"
+      }
+     ],
+     "key": "RimLink8e695f45e4",
+     "lod": 1,
+     "sector": 21
+    },
+    {
+     "archive": "d5d892b266b612bed2abf344b80215b85d34ef6b981951e81c4aea90ce3eb4d0",
+     "comparison": [
+      {
+       "count": 4417,
+       "mesh": "d5d892b266b612bed2abf344b80215b85d34ef6b981951e81c4aea90ce3eb4d0",
+       "owners": "b946a08ba1d12b2b5ca3ceda05e981456265840fe1558496ed159c16136f2fc8"
+      },
+      {
+       "count": 4417,
+       "mesh": "d5d892b266b612bed2abf344b80215b85d34ef6b981951e81c4aea90ce3eb4d0",
+       "owners": "b946a08ba1d12b2b5ca3ceda05e981456265840fe1558496ed159c16136f2fc8"
+      }
+     ],
+     "key": "RimLink6f9f7b806c",
+     "lod": 0,
+     "sector": 22
+    },
+    {
+     "archive": "1ec7a21432d2de3339020b92f38999050268241e4c39ea41a838fe4fcb555a5c",
+     "comparison": [
+      {
+       "count": 140,
+       "mesh": "1ec7a21432d2de3339020b92f38999050268241e4c39ea41a838fe4fcb555a5c",
+       "owners": "59962c60c9b29a0501417ddb576b5f9d6e8a1530591ebaddd09aec1ef7305d17"
+      },
+      {
+       "count": 140,
+       "mesh": "1ec7a21432d2de3339020b92f38999050268241e4c39ea41a838fe4fcb555a5c",
+       "owners": "59962c60c9b29a0501417ddb576b5f9d6e8a1530591ebaddd09aec1ef7305d17"
+      }
+     ],
+     "key": "RimLink6f9f7b806c",
+     "lod": 1,
+     "sector": 22
+    },
+    {
+     "archive": "865d6d51f5dd44bb3ac6e0f189dbf054c0a5db4bd3ab3b4fb790465833f83abc",
+     "comparison": [
+      {
+       "count": 5305,
+       "mesh": "865d6d51f5dd44bb3ac6e0f189dbf054c0a5db4bd3ab3b4fb790465833f83abc",
+       "owners": "7c1f33d5d8b3aa9bf6fa7a57f534ef285af6e4e904b9b4faa724e69f6b42e465"
+      },
+      {
+       "count": 5305,
+       "mesh": "865d6d51f5dd44bb3ac6e0f189dbf054c0a5db4bd3ab3b4fb790465833f83abc",
+       "owners": "7c1f33d5d8b3aa9bf6fa7a57f534ef285af6e4e904b9b4faa724e69f6b42e465"
+      }
+     ],
+     "key": "RimLinkf0c498e503",
+     "lod": 0,
+     "sector": 23
+    },
+    {
+     "archive": "4169667caaf419b70173ee5aa8bc0c1a233ad139fa9345bcc251aad966e47dc7",
+     "comparison": [
+      {
+       "count": 368,
+       "mesh": "4169667caaf419b70173ee5aa8bc0c1a233ad139fa9345bcc251aad966e47dc7",
+       "owners": "8ee3ba8ae074bf7ec1b57619ce730a2d17ab2ceea688db6e14687a2fb762128f"
+      },
+      {
+       "count": 368,
+       "mesh": "4169667caaf419b70173ee5aa8bc0c1a233ad139fa9345bcc251aad966e47dc7",
+       "owners": "8ee3ba8ae074bf7ec1b57619ce730a2d17ab2ceea688db6e14687a2fb762128f"
+      }
+     ],
+     "key": "RimLinkf0c498e503",
+     "lod": 1,
+     "sector": 23
+    }
+   ],
+   "seamProbes": [
+    [
+     6,
+     0,
+     232897,
+     0
+    ],
+    [
+     6,
+     1,
+     232897,
+     0
+    ],
+    [
+     19,
+     0,
+     232897,
+     0
+    ],
+    [
+     19,
+     1,
+     232897,
+     0
+    ],
+    [
+     20,
+     0,
+     232897,
+     0
+    ],
+    [
+     20,
+     1,
+     232897,
+     0
+    ],
+    [
+     21,
+     0,
+     232897,
+     0
+    ],
+    [
+     21,
+     1,
+     232897,
+     0
+    ],
+    [
+     22,
+     0,
+     232897,
+     0
+    ],
+    [
+     22,
+     1,
+     232897,
+     0
+    ]
+   ]
+  },
+  "probeTotals": {
+   "depthOver10um": 0,
+   "hiddenHits": 0,
+   "lost": 0,
+   "samples": 9152000,
+   "tileHits": 2384154
+  },
+  "protocol": "Real district link cuts and both Smithy floor protocols, standalone and packed in the room. LOD0 and LOD1 of game and source. Archive seam sweep repeated at 2401 by 97 rays per joint and LOD. The full room counter moved by -0.3585 m in Y. Clay faces differ after burial. Eleven planted and overhead probes per version and profile found no culled fired or smoked first hit. No inference of whole room equivalence.",
+  "roomDifferences": {
+   "game0/Room": {
+    "bronze": [
+     5798,
+     5617
+    ],
+    "cedar": [
+     1086,
+     1082
+    ],
+    "endgrain": [
+     557,
+     557
+    ],
+    "fired": [
+     0,
+     1
+    ],
+    "freestone": [
+     320,
+     320
+    ],
+    "iron": [
+     7554,
+     7258
+    ],
+    "oak": [
+     1658,
+     1673
+    ],
+    "patina": [
+     52,
+     52
+    ],
+    "smoked": [
+     6,
+     5
+    ],
+    "splash": [
+     36,
+     36
+    ]
+   },
+   "game1/Room": {
+    "bronze": [
+     264,
+     264
+    ],
+    "cedar": [
+     200,
+     200
+    ],
+    "endgrain": [
+     348,
+     348
+    ],
+    "freestone": [
+     48,
+     48
+    ],
+    "iron": [
+     720,
+     720
+    ],
+    "oak": [
+     852,
+     852
+    ],
+    "patina": [
+     24,
+     24
+    ],
+    "splash": [
+     12,
+     12
+    ]
+   },
+   "source0/Room": {
+    "amber": [
+     7,
+     0
+    ],
+    "bronze": [
+     15879,
+     14600
+    ],
+    "cedar": [
+     12053,
+     11873
+    ],
+    "endgrain": [
+     780,
+     786
+    ],
+    "freestone": [
+     1688,
+     1688
+    ],
+    "iron": [
+     25835,
+     22690
+    ],
+    "oak": [
+     26342,
+     26609
+    ],
+    "patina": [
+     101,
+     100
+    ],
+    "smoked": [
+     70,
+     108
+    ],
+    "splash": [
+     144,
+     144
+    ]
+   },
+   "source1/Room": {
+    "bronze": [
+     264,
+     264
+    ],
+    "cedar": [
+     200,
+     200
+    ],
+    "endgrain": [
+     348,
+     348
+    ],
+    "freestone": [
+     48,
+     48
+    ],
+    "iron": [
+     720,
+     720
+    ],
+    "oak": [
+     852,
+     852
+    ],
+    "patina": [
+     24,
+     24
+    ],
+    "splash": [
+     12,
+     12
+    ]
+   }
+  }
+ },
+ "prior": {
+  "src/arena_blocks.py": "2e7a13322c52819ac69ee7ecadbba8e2edbbcfc4597f479cc05a0985f0e598de",
+  "src/rings.py": "54873036554dd47e828bec29c8cdc15f91f92cf9e97249ddd4ffe86ca780d7b2",
+  "src/smithy.py": "a8fab114718eb3048a2ea22eb0067664e41dbb211bb39974e13a55000640a5f0"
+ },
+ "receipt": {
+  "changed": {
+   "src/arena_blocks.py": "2e7a13322c52819ac69ee7ecadbba8e2edbbcfc4597f479cc05a0985f0e598de",
+   "src/rings.py": "54873036554dd47e828bec29c8cdc15f91f92cf9e97249ddd4ffe86ca780d7b2",
+   "src/smithy.py": "a8fab114718eb3048a2ea22eb0067664e41dbb211bb39974e13a55000640a5f0"
+  },
+  "inputs": {
+   "src/arena_blocks.py": "e5a07b48911970adda6bf042f23d8cfa0fb1825626e7020d4e9a2b7dfd31aa28",
+   "src/rings.py": "6ce17896dc564cc5c6260fec933299ebb90c180f3bec152f2d4ec56a0de4622f",
+   "src/smithy.py": "35a3c51c61a0ecaa14af32b8e699c37b1ddd417d34a50b2b9e4ee69b979ceec1"
+  },
+  "original": "256ad7b8a1801113969752cdd80128ea6067690143336c5487c8c07db8ee51b1"
+ },
+ "reference": "c83d846c4daf182d2d963a6b90a264fe81679bb1",
+ "schema": 1
+}

@@ -5,7 +5,15 @@ def shoe(f,raft=False):
  w=1.326
  for s in (-1,1):
   x=s*.496
-  f.beam('oak',(x,-.126,-.062),(x,.553,lip-.468-.081),.114,.085,.006)
+  if raft:
+   # Follow the tread centres. The leading edges of the lower steps
+   # must still cover the sloping rail, with bearing under each pin.
+   fall=(.468+.035-lip)/(3*.187)
+   def axis(y):
+    return .035-.056-fall*(y+.17-.187/2)-.0425*(1+fall*fall)**.5
+   f.beam('oak',(x,-.126,axis(-.126)),(x,.553,axis(.553)),.114,.085,.006)
+  else:
+   f.beam('oak',(x,-.126,-.062),(x,.553,lip-.468-.081),.114,.085,.006)
  for j in range(4):
   y=-.17+(j+.5)*.187
   z=(lip-.468)*j/3+.035*(3-j)/3
@@ -13,7 +21,11 @@ def shoe(f,raft=False):
   f.hit(0,y,z-.035,w,.188,.070)
   if not f.lod:
    for s in (-1,1):
-    f.turn('iron',s*.496,y,[(z-.071,.011),(z+.001,.015),(z+.005,.013)],6)
+    if getattr(f,'profile','source')=='game':
+     from polish import stud
+     stud(f,'iron',(s*.496,y,z-.071),(s*.496,y,z+.005),.030,compact=True)
+    else:
+     f.turn('iron',s*.496,y,[(z-.071,.011),(z+.001,.015),(z+.005,.013)],6)
  f.socket('step',0,.338,(lip-.468)*.66+.012)
 def register(lib):
  lib['BoatShoe']=shoe

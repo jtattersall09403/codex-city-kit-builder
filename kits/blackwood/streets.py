@@ -198,7 +198,8 @@ def loggia(f):
 def rail(f):
  B=f.box
  B('freestone',0,0,.094,3.2,.41,.188,.015)
- B('ivory',0,0,.966,3.2,.382,.162,.016)
+ # Keep the coping weather joint closed across local end wear.
+ B('ivory',0,0,.966,3.203,.382,.162,.016)
  for i in range(8):
   f.turn('freestone',(i-3.5)*.399,0,[(.181,.113),(.28,.106),(.487,.068),(.715,.121),(.815,.095),(.892,.105)],8)
  f.hit(0,0,.51,3.2,.34,1.02)

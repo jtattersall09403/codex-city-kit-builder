@@ -1,0 +1,6686 @@
+{
+ "source": "35af948882ddd63b1b9a413d5b146fcabcba6c880487bb5e2f6d9bcb465cb88a",
+ "scales": "fcc8b7c22852b44d81b7a04d88b56d25fceca73cdc9c9f11166a4b0675f51461",
+ "writer": "4b308e7635254439a1d5dfbb745e68dc1cbe6a294b2951cbccdadd6b6d70ff79",
+ "origin": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "layout": 398,
+ "physical": 398,
+ "keys": 90,
+ "variants": 95,
+ "cards": true,
+ "firedRoofs": true,
+ "references": "d0c6b00bf17b494b91e96c628f6034be2dbf1eb33d1b0484cb217a88f218da3b",
+ "notes": [
+  "Game assembly profile. All close and all distant stock are two independent inventories.",
+  "Cells count reference pivots. Geometry also crossing a cell boundary retains one owner.",
+  "Geometry bytes are vertex and index streams. DDS costs count unique full mip blocks excluding headers.",
+  "Legacy DDS headers, when supplied, do not establish matching recipe hashes or current transfer readiness.",
+  "Cameras rasterize opaque double-sided NIF triangles including masked cards. Full shape costs are upper scenarios.",
+  "No terrain, actors, lights, shadows, occlusion portals, world LOD, shader evaluation or engine sampling."
+ ],
+ "batching": {
+  "independent": [],
+  "origin": [
+   0.0,
+   0.0
+  ],
+  "limit": 150.0,
+  "span": 3.0,
+  "clusters": 24,
+  "assemblies": 6,
+  "before": {
+   "objects": 75,
+   "boxes": 75,
+   "sockets": 0,
+   "triangles0": 53229,
+   "shapes0": 375,
+   "triangles1": 19188,
+   "shapes1": 375
+  },
+  "after": {
+   "objects": 24,
+   "boxes": 75,
+   "sockets": 0,
+   "triangles0": 53229,
+   "shapes0": 120,
+   "triangles1": 19188,
+   "shapes1": 120
+  },
+  "bytes": 1794528,
+  "batchStock": [
+   "ProcessionBond",
+   "ProcessionCheek",
+   "ProcessionTread"
+  ],
+  "membership": [
+   [
+    176,
+    177,
+    178,
+    179,
+    180
+   ],
+   [
+    181,
+    182,
+    183,
+    184
+   ],
+   [
+    185,
+    186,
+    187,
+    188
+   ],
+   [
+    189,
+    190,
+    191,
+    192
+   ],
+   [
+    193,
+    194,
+    195,
+    196
+   ],
+   [
+    197,
+    198,
+    199,
+    200
+   ],
+   [
+    202,
+    203
+   ],
+   [
+    204,
+    205
+   ],
+   [
+    211,
+    212
+   ],
+   [
+    213,
+    214
+   ],
+   [
+    221,
+    222,
+    223,
+    224
+   ],
+   [
+    225,
+    226,
+    227,
+    228
+   ],
+   [
+    229,
+    230,
+    231,
+    232
+   ],
+   [
+    233,
+    234,
+    235,
+    236
+   ],
+   [
+    237,
+    238,
+    239,
+    240
+   ],
+   [
+    241,
+    242,
+    243,
+    244
+   ],
+   [
+    245,
+    246,
+    247,
+    248
+   ],
+   [
+    249,
+    250
+   ],
+   [
+    251,
+    252
+   ],
+   [
+    253,
+    254
+   ],
+   [
+    255,
+    256
+   ],
+   [
+    263,
+    264
+   ],
+   [
+    265,
+    266
+   ],
+   [
+    267,
+    268
+   ]
+  ]
+ },
+ "sockets": 307,
+ "maxCornerDriftUnits": 3.3051239458857534e-05,
+ "dds": {
+  "paths": 56,
+  "unmeasured": [],
+  "measuredMipBytes": 388673304,
+  "topMipBytes": 291504128,
+  "pathsByBytes": {
+   "textures/Argonia/Gideon/amber.dds": 2796216,
+   "textures/Argonia/Gideon/amber_n.dds": 5592432,
+   "textures/Argonia/Gideon/ashlar.dds": 2796216,
+   "textures/Argonia/Gideon/ashlar_n.dds": 5592432,
+   "textures/Argonia/Gideon/basalt.dds": 2796216,
+   "textures/Argonia/Gideon/basalt_n.dds": 5592432,
+   "textures/Argonia/Gideon/brick.dds": 11184824,
+   "textures/Argonia/Gideon/brick_n.dds": 22369648,
+   "textures/Argonia/Gideon/bronze.dds": 2796216,
+   "textures/Argonia/Gideon/bronze_n.dds": 5592432,
+   "textures/Argonia/Gideon/cedar.dds": 2796216,
+   "textures/Argonia/Gideon/cedar_n.dds": 5592432,
+   "textures/Argonia/Gideon/damp.dds": 11184824,
+   "textures/Argonia/Gideon/damp_n.dds": 22369648,
+   "textures/Argonia/Gideon/drift.dds": 2796216,
+   "textures/Argonia/Gideon/drift_n.dds": 5592432,
+   "textures/Argonia/Gideon/endgrain.dds": 2796216,
+   "textures/Argonia/Gideon/endgrain_n.dds": 5592432,
+   "textures/Argonia/Gideon/fired.dds": 2796216,
+   "textures/Argonia/Gideon/fired_n.dds": 5592432,
+   "textures/Argonia/Gideon/flags.dds": 2796216,
+   "textures/Argonia/Gideon/flags_n.dds": 5592432,
+   "textures/Argonia/Gideon/freestone.dds": 2796216,
+   "textures/Argonia/Gideon/freestone_n.dds": 5592432,
+   "textures/Argonia/Gideon/glaze.dds": 2796216,
+   "textures/Argonia/Gideon/glaze_n.dds": 5592432,
+   "textures/Argonia/Gideon/iron.dds": 2796216,
+   "textures/Argonia/Gideon/iron_n.dds": 5592432,
+   "textures/Argonia/Gideon/ivory.dds": 2796216,
+   "textures/Argonia/Gideon/ivory_n.dds": 5592432,
+   "textures/Argonia/Gideon/leafcards.dds": 5592432,
+   "textures/Argonia/Gideon/leafcards_n.dds": 5592432,
+   "textures/Argonia/Gideon/moss.dds": 2796216,
+   "textures/Argonia/Gideon/moss_n.dds": 5592432,
+   "textures/Argonia/Gideon/oak.dds": 2796216,
+   "textures/Argonia/Gideon/oak_n.dds": 5592432,
+   "textures/Argonia/Gideon/ochre.dds": 11184824,
+   "textures/Argonia/Gideon/ochre_n.dds": 22369648,
+   "textures/Argonia/Gideon/oldstone.dds": 11184824,
+   "textures/Argonia/Gideon/oldstone_n.dds": 22369648,
+   "textures/Argonia/Gideon/patina.dds": 2796216,
+   "textures/Argonia/Gideon/patina_n.dds": 5592432,
+   "textures/Argonia/Gideon/plaster.dds": 11184824,
+   "textures/Argonia/Gideon/plaster_n.dds": 22369648,
+   "textures/Argonia/Gideon/quarry.dds": 2796216,
+   "textures/Argonia/Gideon/quarry_n.dds": 5592432,
+   "textures/Argonia/Gideon/shadow.dds": 2796216,
+   "textures/Argonia/Gideon/shadow_n.dds": 5592432,
+   "textures/Argonia/Gideon/smoked.dds": 2796216,
+   "textures/Argonia/Gideon/smoked_n.dds": 5592432,
+   "textures/Argonia/Gideon/splash.dds": 11184824,
+   "textures/Argonia/Gideon/splash_n.dds": 22369648,
+   "textures/Argonia/Gideon/wet.dds": 2796216,
+   "textures/Argonia/Gideon/wet_n.dds": 5592432,
+   "textures/Argonia/Gideon/worn.dds": 2796216,
+   "textures/Argonia/Gideon/worn_n.dds": 5592432
+  }
+ },
+ "total": {
+  "near": {
+   "refs": 398,
+   "missing": {},
+   "models": 95,
+   "placed": {
+    "triangles": 1214159,
+    "shapes": 1610,
+    "collision": 8952
+   },
+   "unique": {
+    "triangles": 459490,
+    "shapes": 389,
+    "collision": 3120,
+    "vertices": 676418,
+    "geometry": 21696644,
+    "nifBytes": 21935303
+   },
+   "largestTriangles": [
+    [
+     "MarketWalk",
+     98124
+    ],
+    [
+     "ashlarlight",
+     63008
+    ],
+    [
+     "Hip3x3",
+     53716
+    ],
+    [
+     "Colonnade",
+     45780
+    ],
+    [
+     "bricklight",
+     42584
+    ],
+    [
+     "Paired",
+     39567
+    ]
+   ],
+   "largestShapes": [
+    [
+     "ashlarlight",
+     144
+    ],
+    [
+     "MarketWalk",
+     96
+    ],
+    [
+     "bricklight",
+     88
+    ],
+    [
+     "Paired",
+     66
+    ],
+    [
+     "Grille",
+     60
+    ],
+    [
+     "ProcessionLamp",
+     56
+    ]
+   ],
+   "largestUniqueBytes": [
+    [
+     "Hip3x3",
+     2676940
+    ],
+    [
+     "BackCourt6a311f0ba767",
+     1705098
+    ],
+    [
+     "BackCourt96ddeddcb2f1",
+     1693316
+    ],
+    [
+     "BackCourt3f4ab9a6539c",
+     1687278
+    ],
+    [
+     "BackCourt48bbbb4b642b",
+     1683694
+    ],
+    [
+     "Pronaos",
+     1281721
+    ]
+   ],
+   "texturePaths": 56,
+   "missingHeaders": 0,
+   "measuredMipBytes": 388673304
+  },
+  "far": {
+   "refs": 398,
+   "missing": {},
+   "models": 95,
+   "placed": {
+    "triangles": 129390,
+    "shapes": 1363,
+    "collision": 0
+   },
+   "unique": {
+    "triangles": 46268,
+    "shapes": 318,
+    "collision": 0,
+    "vertices": 101655,
+    "geometry": 3123948,
+    "nifBytes": 3264115
+   },
+   "largestTriangles": [
+    [
+     "Colonnade",
+     10032
+    ],
+    [
+     "Paired",
+     9834
+    ],
+    [
+     "MarketWalk",
+     9096
+    ],
+    [
+     "Fixed6b31c64417959267",
+     8064
+    ],
+    [
+     "ashlarlight",
+     6464
+    ],
+    [
+     "Fixed9d980f905c2c9c74",
+     5760
+    ]
+   ],
+   "largestShapes": [
+    [
+     "ashlarlight",
+     144
+    ],
+    [
+     "MarketWalk",
+     84
+    ],
+    [
+     "bricklight",
+     72
+    ],
+    [
+     "Paired",
+     66
+    ],
+    [
+     "Grille",
+     60
+    ],
+    [
+     "ProcessionLamp",
+     56
+    ]
+   ],
+   "largestUniqueBytes": [
+    [
+     "BackCourt6a311f0ba767",
+     306599
+    ],
+    [
+     "BackCourt96ddeddcb2f1",
+     306371
+    ],
+    [
+     "BackCourt3f4ab9a6539c",
+     290681
+    ],
+    [
+     "BackCourt48bbbb4b642b",
+     290453
+    ],
+    [
+     "Hip3x3",
+     206145
+    ],
+    [
+     "ProcessionHingee23f81566a",
+     191881
+    ]
+   ],
+   "texturePaths": 52,
+   "missingHeaders": 0,
+   "measuredMipBytes": 371896008
+  }
+ },
+ "cells": {
+  "-1,-1": {
+   "near": {
+    "refs": 5,
+    "missing": {},
+    "models": 2,
+    "placed": {
+     "triangles": 22708,
+     "shapes": 10,
+     "collision": 60
+    },
+    "unique": {
+     "triangles": 9062,
+     "shapes": 4,
+     "collision": 24,
+     "vertices": 13750,
+     "geometry": 439372,
+     "nifBytes": 442488
+    },
+    "largestTriangles": [
+     [
+      "FlagBand_worn_5000_4900_736_580_0",
+      13752
+     ],
+     [
+      "FlagBand_worn_5000_4900_736_580_1",
+      8956
+     ]
+    ],
+    "largestShapes": [
+     [
+      "FlagBand_worn_5000_4900_736_580_0",
+      6
+     ],
+     [
+      "FlagBand_worn_5000_4900_736_580_1",
+      4
+     ]
+    ],
+    "largestUniqueBytes": [
+     [
+      "FlagBand_worn_5000_4900_736_580_0",
+      224894
+     ],
+     [
+      "FlagBand_worn_5000_4900_736_580_1",
+      217594
+     ]
+    ],
+    "texturePaths": 4,
+    "missingHeaders": 0,
+    "measuredMipBytes": 16777296
+   },
+   "far": {
+    "refs": 5,
+    "missing": {},
+    "models": 2,
+    "placed": {
+     "triangles": 100,
+     "shapes": 5,
+     "collision": 0
+    },
+    "unique": {
+     "triangles": 40,
+     "shapes": 2,
+     "collision": 0,
+     "vertices": 80,
+     "geometry": 2480,
+     "nifBytes": 3710
+    },
+    "largestTriangles": [
+     [
+      "FlagBand_worn_5000_4900_736_580_0",
+      60
+     ],
+     [
+      "FlagBand_worn_5000_4900_736_580_1",
+      40
+     ]
+    ],
+    "largestShapes": [
+     [
+      "FlagBand_worn_5000_4900_736_580_0",
+      3
+     ],
+     [
+      "FlagBand_worn_5000_4900_736_580_1",
+      2
+     ]
+    ],
+    "largestUniqueBytes": [
+     [
+      "FlagBand_worn_5000_4900_736_580_0",
+      1855
+     ],
+     [
+      "FlagBand_worn_5000_4900_736_580_1",
+      1855
+     ]
+    ],
+    "texturePaths": 2,
+    "missingHeaders": 0,
+    "measuredMipBytes": 8388648
+   }
+  },
+  "-1,0": {
+   "near": {
+    "refs": 176,
+    "missing": {},
+    "models": 76,
+    "placed": {
+     "triangles": 493523,
+     "shapes": 715,
+     "collision": 3636
+    },
+    "unique": {
+     "triangles": 252614,
+     "shapes": 281,
+     "collision": 1644,
+     "vertices": 373343,
+     "geometry": 11969288,
+     "nifBytes": 12139473
+    },
+    "largestTriangles": [
+     [
+      "MarketWalk",
+      49062
+     ],
+     [
+      "BackCourt3f4ab9a6539c",
+      35368
+     ],
+     [
+      "BackCourt96ddeddcb2f1",
+      34937
+     ],
+     [
+      "ashlarlight",
+      31504
+     ],
+     [
+      "Colonnade",
+      22890
+     ],
+     [
+      "bricklight",
+      21292
+     ]
+    ],
+    "largestShapes": [
+     [
+      "ashlarlight",
+      72
+     ],
+     [
+      "MarketWalk",
+      48
+     ],
+     [
+      "bricklight",
+      44
+     ],
+     [
+      "plasterlightB",
+      32
+     ],
+     [
+      "Grille",
+      30
+     ],
+     [
+      "ProcessionLamp",
+      28
+     ]
+    ],
+    "largestUniqueBytes": [
+     [
+      "BackCourt96ddeddcb2f1",
+      1693316
+     ],
+     [
+      "BackCourt3f4ab9a6539c",
+      1687278
+     ],
+     [
+      "MarketWalk",
+      373097
+     ],
+     [
+      "bricklightB",
+      231590
+     ],
+     [
+      "bricklight",
+      229532
+     ],
+     [
+      "ashlarentry",
+      226564
+     ]
+    ],
+    "texturePaths": 56,
+    "missingHeaders": 0,
+    "measuredMipBytes": 388673304
+   },
+   "far": {
+    "refs": 176,
+    "missing": {},
+    "models": 76,
+    "placed": {
+     "triangles": 49243,
+     "shapes": 599,
+     "collision": 0
+    },
+    "unique": {
+     "triangles": 21405,
+     "shapes": 221,
+     "collision": 0,
+     "vertices": 47189,
+     "geometry": 1449722,
+     "nifBytes": 1549707
+    },
+    "largestTriangles": [
+     [
+      "Colonnade",
+      5016
+     ],
+     [
+      "MarketWalk",
+      4548
+     ],
+     [
+      "BackCourt96ddeddcb2f1",
+      4136
+     ],
+     [
+      "BackCourt3f4ab9a6539c",
+      3999
+     ],
+     [
+      "Paired",
+      3576
+     ],
+     [
+      "ashlarlight",
+      3232
+     ]
+    ],
+    "largestShapes": [
+     [
+      "ashlarlight",
+      72
+     ],
+     [
+      "MarketWalk",
+      42
+     ],
+     [
+      "bricklight",
+      36
+     ],
+     [
+      "Grille",
+      30
+     ],
+     [
+      "ProcessionLamp",
+      28
+     ],
+     [
+      "Colonnade",
+      24
+     ]
+    ],
+    "largestUniqueBytes": [
+     [
+      "BackCourt96ddeddcb2f1",
+      306371
+     ],
+     [
+      "BackCourt3f4ab9a6539c",
+      290681
+     ],
+     [
+      "MarketWalk",
+      65849
+     ],
+     [
+      "Paired",
+      58782
+     ],
+     [
+      "Ivy",
+      56744
+     ],
+     [
+      "Colonnade",
+      50129
+     ]
+    ],
+    "texturePaths": 52,
+    "missingHeaders": 0,
+    "measuredMipBytes": 371896008
+   }
+  },
+  "0,-1": {
+   "near": {
+    "refs": 6,
+    "missing": {},
+    "models": 3,
+    "placed": {
+     "triangles": 23500,
+     "shapes": 13,
+     "collision": 72
+    },
+    "unique": {
+     "triangles": 9960,
+     "shapes": 7,
+     "collision": 36,
+     "vertices": 15762,
+     "geometry": 501096,
+     "nifBytes": 506157
+    },
+    "largestTriangles": [
+     [
+      "FlagBand_worn_5000_4900_736_580_1",
+      13434
+     ],
+     [
+      "FlagBand_worn_5000_4900_736_580_0",
+      9168
+     ],
+     [
+      "ProcessionSeat",
+      898
+     ]
+    ],
+    "largestShapes": [
+     [
+      "FlagBand_worn_5000_4900_736_580_1",
+      6
+     ],
+     [
+      "FlagBand_worn_5000_4900_736_580_0",
+      4
+     ],
+     [
+      "ProcessionSeat",
+      3
+     ]
+    ],
+    "largestUniqueBytes": [
+     [
+      "FlagBand_worn_5000_4900_736_580_0",
+      224894
+     ],
+     [
+      "FlagBand_worn_5000_4900_736_580_1",
+      217594
+     ],
+     [
+      "ProcessionSeat",
+      63669
+     ]
+    ],
+    "texturePaths": 10,
+    "missingHeaders": 0,
+    "measuredMipBytes": 67109064
+   },
+   "far": {
+    "refs": 6,
+    "missing": {},
+    "models": 3,
+    "placed": {
+     "triangles": 400,
+     "shapes": 8,
+     "collision": 0
+    },
+    "unique": {
+     "triangles": 340,
+     "shapes": 5,
+     "collision": 0,
+     "vertices": 714,
+     "geometry": 22032,
+     "nifBytes": 24624
+    },
+    "largestTriangles": [
+     [
+      "ProcessionSeat",
+      300
+     ],
+     [
+      "FlagBand_worn_5000_4900_736_580_1",
+      60
+     ],
+     [
+      "FlagBand_worn_5000_4900_736_580_0",
+      40
+     ]
+    ],
+    "largestShapes": [
+     [
+      "FlagBand_worn_5000_4900_736_580_1",
+      3
+     ],
+     [
+      "ProcessionSeat",
+      3
+     ],
+     [
+      "FlagBand_worn_5000_4900_736_580_0",
+      2
+     ]
+    ],
+    "largestUniqueBytes": [
+     [
+      "ProcessionSeat",
+      20914
+     ],
+     [
+      "FlagBand_worn_5000_4900_736_580_0",
+      1855
+     ],
+     [
+      "FlagBand_worn_5000_4900_736_580_1",
+      1855
+     ]
+    ],
+    "texturePaths": 8,
+    "missingHeaders": 0,
+    "measuredMipBytes": 58720416
+   }
+  },
+  "0,0": {
+   "near": {
+    "refs": 211,
+    "missing": {},
+    "models": 78,
+    "placed": {
+     "triangles": 674428,
+     "shapes": 872,
+     "collision": 5184
+    },
+    "unique": {
+     "triangles": 348110,
+     "shapes": 333,
+     "collision": 2496,
+     "vertices": 507341,
+     "geometry": 16294208,
+     "nifBytes": 16493938
+    },
+    "largestTriangles": [
+     [
+      "Hip3x3",
+      53716
+     ],
+     [
+      "MarketWalk",
+      49062
+     ],
+     [
+      "Pronaos",
+      39297
+     ],
+     [
+      "BackCourt6a311f0ba767",
+      35496
+     ],
+     [
+      "BackCourt48bbbb4b642b",
+      34850
+     ],
+     [
+      "ashlarlight",
+      31504
+     ]
+    ],
+    "largestShapes": [
+     [
+      "ashlarlight",
+      72
+     ],
+     [
+      "MarketWalk",
+      48
+     ],
+     [
+      "bricklight",
+      44
+     ],
+     [
+      "Paired",
+      42
+     ],
+     [
+      "Fixed6b31c64417959267",
+      35
+     ],
+     [
+      "Grille",
+      30
+     ]
+    ],
+    "largestUniqueBytes": [
+     [
+      "Hip3x3",
+      2676940
+     ],
+     [
+      "BackCourt6a311f0ba767",
+      1705098
+     ],
+     [
+      "BackCourt48bbbb4b642b",
+      1683694
+     ],
+     [
+      "Pronaos",
+      1281721
+     ],
+     [
+      "ProcessionRunoff",
+      457710
+     ],
+     [
+      "MarketWalk",
+      373097
+     ]
+    ],
+    "texturePaths": 56,
+    "missingHeaders": 0,
+    "measuredMipBytes": 388673304
+   },
+   "far": {
+    "refs": 211,
+    "missing": {},
+    "models": 78,
+    "placed": {
+     "triangles": 79647,
+     "shapes": 751,
+     "collision": 0
+    },
+    "unique": {
+     "triangles": 37207,
+     "shapes": 277,
+     "collision": 0,
+     "vertices": 80428,
+     "geometry": 2475226,
+     "nifBytes": 2596093
+    },
+    "largestTriangles": [
+     [
+      "Fixed6b31c64417959267",
+      8064
+     ],
+     [
+      "Paired",
+      6258
+     ],
+     [
+      "Fixed9d980f905c2c9c74",
+      5760
+     ],
+     [
+      "Colonnade",
+      5016
+     ],
+     [
+      "MarketWalk",
+      4548
+     ],
+     [
+      "BackCourt6a311f0ba767",
+      4216
+     ]
+    ],
+    "largestShapes": [
+     [
+      "ashlarlight",
+      72
+     ],
+     [
+      "MarketWalk",
+      42
+     ],
+     [
+      "Paired",
+      42
+     ],
+     [
+      "bricklight",
+      36
+     ],
+     [
+      "Fixed6b31c64417959267",
+      35
+     ],
+     [
+      "Grille",
+      30
+     ]
+    ],
+    "largestUniqueBytes": [
+     [
+      "BackCourt6a311f0ba767",
+      306599
+     ],
+     [
+      "BackCourt48bbbb4b642b",
+      290453
+     ],
+     [
+      "Hip3x3",
+      206145
+     ],
+     [
+      "ProcessionHingee23f81566a",
+      191881
+     ],
+     [
+      "ProcessionRunoff",
+      162777
+     ],
+     [
+      "Pronaos",
+      159668
+     ]
+    ],
+    "texturePaths": 52,
+    "missingHeaders": 0,
+    "measuredMipBytes": 371896008
+   }
+  }
+ },
+ "sections": {
+  "Dais": {
+   "near": {
+    "refs": 45,
+    "missing": {},
+    "models": 20,
+    "placed": {
+     "triangles": 132973,
+     "shapes": 90,
+     "collision": 540
+    },
+    "unique": {
+     "triangles": 59132,
+     "shapes": 40,
+     "collision": 240,
+     "vertices": 90020,
+     "geometry": 2875352,
+     "nifBytes": 2906596
+    },
+    "largestTriangles": [
+     [
+      "FlagBand_ivory_4846_4640_787_700_0",
+      13936
+     ],
+     [
+      "FlagBand_worn_4846_4980_830_713_1",
+      13576
+     ],
+     [
+      "FlagBand_basalt_4846_3100_743_540_0",
+      13280
+     ],
+     [
+      "FlagBand_patina_4846_4320_794_670_1",
+      11960
+     ],
+     [
+      "FlagBand_worn_4846_4980_830_713_0",
+      10440
+     ],
+     [
+      "FlagBand_ivory_4846_4640_787_700_1",
+      10032
+     ]
+    ],
+    "largestShapes": [
+     [
+      "FlagBand_basalt_4846_1760_743_540_0",
+      8
+     ],
+     [
+      "FlagBand_basalt_4846_3100_743_540_0",
+      8
+     ],
+     [
+      "FlagBand_ivory_4846_4640_787_700_0",
+      8
+     ],
+     [
+      "FlagBand_patina_4846_4320_794_670_1",
+      8
+     ],
+     [
+      "FlagBand_worn_4846_4980_830_713_1",
+      8
+     ],
+     [
+      "FlagBand_basalt_4846_1760_743_540_1",
+      6
+     ]
+    ],
+    "largestUniqueBytes": [
+     [
+      "FlagBand_worn_4846_4980_830_713_0",
+      173582
+     ],
+     [
+      "FlagBand_worn_4847_4980_830_713_1",
+      171830
+     ],
+     [
+      "FlagBand_ivory_4846_4640_787_700_0",
+      171621
+     ],
+     [
+      "FlagBand_ivory_4847_4640_787_700_0",
+      169863
+     ],
+     [
+      "FlagBand_ivory_4847_4640_787_700_1",
+      169359
+     ],
+     [
+      "FlagBand_basalt_4847_3100_743_540_0",
+      167922
+     ]
+    ],
+    "texturePaths": 10,
+    "missingHeaders": 0,
+    "measuredMipBytes": 41943240
+   },
+   "far": {
+    "refs": 45,
+    "missing": {},
+    "models": 20,
+    "placed": {
+     "triangles": 900,
+     "shapes": 45,
+     "collision": 0
+    },
+    "unique": {
+     "triangles": 400,
+     "shapes": 20,
+     "collision": 0,
+     "vertices": 800,
+     "geometry": 24800,
+     "nifBytes": 37184
+    },
+    "largestTriangles": [
+     [
+      "FlagBand_basalt_4846_1760_743_540_0",
+      80
+     ],
+     [
+      "FlagBand_basalt_4846_3100_743_540_0",
+      80
+     ],
+     [
+      "FlagBand_ivory_4846_4640_787_700_0",
+      80
+     ],
+     [
+      "FlagBand_patina_4846_4320_794_670_1",
+      80
+     ],
+     [
+      "FlagBand_worn_4846_4980_830_713_1",
+      80
+     ],
+     [
+      "FlagBand_basalt_4846_1760_743_540_1",
+      60
+     ]
+    ],
+    "largestShapes": [
+     [
+      "FlagBand_basalt_4846_1760_743_540_0",
+      4
+     ],
+     [
+      "FlagBand_basalt_4846_3100_743_540_0",
+      4
+     ],
+     [
+      "FlagBand_ivory_4846_4640_787_700_0",
+      4
+     ],
+     [
+      "FlagBand_patina_4846_4320_794_670_1",
+      4
+     ],
+     [
+      "FlagBand_worn_4846_4980_830_713_1",
+      4
+     ],
+     [
+      "FlagBand_basalt_4846_1760_743_540_1",
+      3
+     ]
+    ],
+    "largestUniqueBytes": [
+     [
+      "FlagBand_basalt_4846_1760_743_540_0",
+      1861
+     ],
+     [
+      "FlagBand_basalt_4846_1760_743_540_1",
+      1861
+     ],
+     [
+      "FlagBand_basalt_4846_3100_743_540_0",
+      1861
+     ],
+     [
+      "FlagBand_basalt_4846_3100_743_540_1",
+      1861
+     ],
+     [
+      "FlagBand_basalt_4847_1760_743_540_0",
+      1861
+     ],
+     [
+      "FlagBand_basalt_4847_1760_743_540_1",
+      1861
+     ]
+    ],
+    "texturePaths": 8,
+    "missingHeaders": 0,
+    "measuredMipBytes": 33554592
+   }
+  },
+  "Gold": {
+   "near": {
+    "refs": 86,
+    "missing": {},
+    "models": 31,
+    "placed": {
+     "triangles": 288338,
+     "shapes": 419,
+     "collision": 2208
+    },
+    "unique": {
+     "triangles": 141919,
+     "shapes": 160,
+     "collision": 1008,
+     "vertices": 202057,
+     "geometry": 6509110,
+     "nifBytes": 6598194
+    },
+    "largestTriangles": [
+     [
+      "MarketWalk",
+      49062
+     ],
+     [
+      "BackCourt3f4ab9a6539c",
+      35368
+     ],
+     [
+      "BackCourt96ddeddcb2f1",
+      34937
+     ],
+     [
+      "Colonnade",
+      22890
+     ],
+     [
+      "bricklight",
+      21292
+     ],
+     [
+      "ashlarlight",
+      19690
+     ]
+    ],
+    "largestShapes": [
+     [
+      "MarketWalk",
+      48
+     ],
+     [
+      "ashlarlight",
+      45
+     ],
+     [
+      "bricklight",
+      44
+     ],
+     [
+      "plasterlightB",
+      32
+     ],
+     [
+      "Colonnade",
+      24
+     ],
+     [
+      "MarketRill",
+      24
+     ]
+    ],
+    "largestUniqueBytes": [
+     [
+      "BackCourt96ddeddcb2f1",
+      1693316
+     ],
+     [
+      "BackCourt3f4ab9a6539c",
+      1687278
+     ],
+     [
+      "MarketWalk",
+      373097
+     ],
+     [
+      "bricklightB",
+      231590
+     ],
+     [
+      "bricklight",
+      229532
+     ],
+     [
+      "ashlarentry",
+      226564
+     ]
+    ],
+    "texturePaths": 54,
+    "missingHeaders": 0,
+    "measuredMipBytes": 380284656
+   },
+   "far": {
+    "refs": 86,
+    "missing": {},
+    "models": 31,
+    "placed": {
+     "triangles": 36753,
+     "shapes": 361,
+     "collision": 0
+    },
+    "unique": {
+     "triangles": 17169,
+     "shapes": 137,
+     "collision": 0,
+     "vertices": 38446,
+     "geometry": 1179502,
+     "nifBytes": 1237232
+    },
+    "largestTriangles": [
+     [
+      "Colonnade",
+      5016
+     ],
+     [
+      "MarketWalk",
+      4548
+     ],
+     [
+      "BackCourt96ddeddcb2f1",
+      4136
+     ],
+     [
+      "BackCourt3f4ab9a6539c",
+      3999
+     ],
+     [
+      "Rail",
+      2832
+     ],
+     [
+      "ashlarlight",
+      2020
+     ]
+    ],
+    "largestShapes": [
+     [
+      "ashlarlight",
+      45
+     ],
+     [
+      "MarketWalk",
+      42
+     ],
+     [
+      "bricklight",
+      36
+     ],
+     [
+      "Colonnade",
+      24
+     ],
+     [
+      "MarketRill",
+      24
+     ],
+     [
+      "Terrace",
+      24
+     ]
+    ],
+    "largestUniqueBytes": [
+     [
+      "BackCourt96ddeddcb2f1",
+      306371
+     ],
+     [
+      "BackCourt3f4ab9a6539c",
+      290681
+     ],
+     [
+      "MarketWalk",
+      65849
+     ],
+     [
+      "Colonnade",
+      50129
+     ],
+     [
+      "MarketOutfall",
+      37141
+     ],
+     [
+      "MarketOutfallR",
+      37113
+     ]
+    ],
+    "texturePaths": 50,
+    "missingHeaders": 0,
+    "measuredMipBytes": 363507360
+   }
+  },
+  "Ink": {
+   "near": {
+    "refs": 86,
+    "missing": {},
+    "models": 34,
+    "placed": {
+     "triangles": 287798,
+     "shapes": 420,
+     "collision": 2208
+    },
+    "unique": {
+     "triangles": 150011,
+     "shapes": 178,
+     "collision": 1104,
+     "vertices": 214371,
+     "geometry": 6902454,
+     "nifBytes": 7001281
+    },
+    "largestTriangles": [
+     [
+      "MarketWalk",
+      49062
+     ],
+     [
+      "BackCourt6a311f0ba767",
+      35496
+     ],
+     [
+      "BackCourt48bbbb4b642b",
+      34850
+     ],
+     [
+      "Colonnade",
+      22890
+     ],
+     [
+      "bricklight",
+      21292
+     ],
+     [
+      "ashlarlight",
+      19690
+     ]
+    ],
+    "largestShapes": [
+     [
+      "MarketWalk",
+      48
+     ],
+     [
+      "ashlarlight",
+      45
+     ],
+     [
+      "bricklight",
+      44
+     ],
+     [
+      "Colonnade",
+      24
+     ],
+     [
+      "MarketRill",
+      24
+     ],
+     [
+      "Terrace",
+      24
+     ]
+    ],
+    "largestUniqueBytes": [
+     [
+      "BackCourt6a311f0ba767",
+      1705098
+     ],
+     [
+      "BackCourt48bbbb4b642b",
+      1683694
+     ],
+     [
+      "MarketWalk",
+      373097
+     ],
+     [
+      "bricklightB",
+      231590
+     ],
+     [
+      "bricklight",
+      229532
+     ],
+     [
+      "ashlarentry",
+      226564
+     ]
+    ],
+    "texturePaths": 54,
+    "missingHeaders": 0,
+    "measuredMipBytes": 380284656
+   },
+   "far": {
+    "refs": 86,
+    "missing": {},
+    "models": 34,
+    "placed": {
+     "triangles": 36909,
+     "shapes": 370,
+     "collision": 0
+    },
+    "unique": {
+     "triangles": 18069,
+     "shapes": 154,
+     "collision": 0,
+     "vertices": 40376,
+     "geometry": 1238942,
+     "nifBytes": 1303629
+    },
+    "largestTriangles": [
+     [
+      "Colonnade",
+      5016
+     ],
+     [
+      "MarketWalk",
+      4548
+     ],
+     [
+      "BackCourt6a311f0ba767",
+      4216
+     ],
+     [
+      "BackCourt48bbbb4b642b",
+      3919
+     ],
+     [
+      "Rail",
+      2832
+     ],
+     [
+      "ashlarlight",
+      2020
+     ]
+    ],
+    "largestShapes": [
+     [
+      "ashlarlight",
+      45
+     ],
+     [
+      "MarketWalk",
+      42
+     ],
+     [
+      "bricklight",
+      36
+     ],
+     [
+      "Colonnade",
+      24
+     ],
+     [
+      "MarketRill",
+      24
+     ],
+     [
+      "Terrace",
+      24
+     ]
+    ],
+    "largestUniqueBytes": [
+     [
+      "BackCourt6a311f0ba767",
+      306599
+     ],
+     [
+      "BackCourt48bbbb4b642b",
+      290453
+     ],
+     [
+      "MarketWalk",
+      65849
+     ],
+     [
+      "Colonnade",
+      50129
+     ],
+     [
+      "MarketOutfall",
+      37141
+     ],
+     [
+      "MarketOutfallR",
+      37113
+     ]
+    ],
+    "texturePaths": 50,
+    "missingHeaders": 0,
+    "measuredMipBytes": 363507360
+   }
+  },
+  "Rise": {
+   "near": {
+    "refs": 50,
+    "missing": {},
+    "models": 18,
+    "placed": {
+     "triangles": 88490,
+     "shapes": 258,
+     "collision": 1884
+    },
+    "unique": {
+     "triangles": 34341,
+     "shapes": 85,
+     "collision": 864,
+     "vertices": 65705,
+     "geometry": 2045786,
+     "nifBytes": 2097602
+    },
+    "largestTriangles": [
+     [
+      "Fixed6b31c64417959267",
+      21546
+     ],
+     [
+      "Fixed9d980f905c2c9c74",
+      15390
+     ],
+     [
+      "ProcessionArch",
+      10158
+     ],
+     [
+      "ProcessionRunoff",
+      6961
+     ],
+     [
+      "Fixed59652cd077b4d074",
+      6552
+     ],
+     [
+      "Ivy",
+      5820
+     ]
+    ],
+    "largestShapes": [
+     [
+      "ProcessionLamp",
+      56
+     ],
+     [
+      "ProcessionArch",
+      36
+     ],
+     [
+      "Fixed6b31c64417959267",
+      35
+     ],
+     [
+      "Fixed59652cd077b4d074",
+      30
+     ],
+     [
+      "Fixed9d980f905c2c9c74",
+      25
+     ],
+     [
+      "Fixed96bc72af7aeabf83",
+      20
+     ]
+    ],
+    "largestUniqueBytes": [
+     [
+      "ProcessionRunoff",
+      457710
+     ],
+     [
+      "ProcessionHingee23f81566a",
+      286642
+     ],
+     [
+      "Fixed9d7f05e65d0535fd",
+      213617
+     ],
+     [
+      "Ivy",
+      205692
+     ],
+     [
+      "Fixed6b31c64417959267",
+      172629
+     ],
+     [
+      "Fixed9d980f905c2c9c74",
+      172629
+     ]
+    ],
+    "texturePaths": 32,
+    "missingHeaders": 0,
+    "measuredMipBytes": 212512056
+   },
+   "far": {
+    "refs": 50,
+    "missing": {},
+    "models": 18,
+    "placed": {
+     "triangles": 30940,
+     "shapes": 252,
+     "collision": 0
+    },
+    "unique": {
+     "triangles": 12844,
+     "shapes": 81,
+     "collision": 0,
+     "vertices": 25603,
+     "geometry": 793948,
+     "nifBytes": 828286
+    },
+    "largestTriangles": [
+     [
+      "Fixed6b31c64417959267",
+      8064
+     ],
+     [
+      "Fixed9d980f905c2c9c74",
+      5760
+     ],
+     [
+      "ProcessionHingee23f81566a",
+      2952
+     ],
+     [
+      "ProcessionRunoff",
+      2508
+     ],
+     [
+      "ProcessionArch",
+      2160
+     ],
+     [
+      "Fixed59652cd077b4d074",
+      2016
+     ]
+    ],
+    "largestShapes": [
+     [
+      "ProcessionLamp",
+      56
+     ],
+     [
+      "ProcessionArch",
+      36
+     ],
+     [
+      "Fixed6b31c64417959267",
+      35
+     ],
+     [
+      "Fixed59652cd077b4d074",
+      30
+     ],
+     [
+      "Fixed9d980f905c2c9c74",
+      25
+     ],
+     [
+      "Fixed96bc72af7aeabf83",
+      20
+     ]
+    ],
+    "largestUniqueBytes": [
+     [
+      "ProcessionHingee23f81566a",
+      191881
+     ],
+     [
+      "ProcessionRunoff",
+      162777
+     ],
+     [
+      "Fixed9d7f05e65d0535fd",
+      84542
+     ],
+     [
+      "Fixed6b31c64417959267",
+      68578
+     ],
+     [
+      "Fixed9d980f905c2c9c74",
+      68578
+     ],
+     [
+      "Ivy",
+      56744
+     ]
+    ],
+    "texturePaths": 30,
+    "missingHeaders": 0,
+    "measuredMipBytes": 204123408
+   }
+  },
+  "Square": {
+   "near": {
+    "refs": 80,
+    "missing": {},
+    "models": 16,
+    "placed": {
+     "triangles": 222480,
+     "shapes": 160,
+     "collision": 960
+    },
+    "unique": {
+     "triangles": 44496,
+     "shapes": 32,
+     "collision": 192,
+     "vertices": 67693,
+     "geometry": 2162380,
+     "nifBytes": 2187386
+    },
+    "largestTriangles": [
+     [
+      "FlagBand_worn_5000_4900_736_580_0",
+      22920
+     ],
+     [
+      "FlagBand_worn_5000_4900_736_580_1",
+      22390
+     ],
+     [
+      "FlagBand_worn_5000_4000_799_577_1",
+      17250
+     ],
+     [
+      "FlagBand_worn_5000_4000_799_577_0",
+      17210
+     ],
+     [
+      "FlagBand_patina_5000_4700_865_628_1",
+      17105
+     ],
+     [
+      "FlagBand_patina_5000_4700_865_628_0",
+      16490
+     ]
+    ],
+    "largestShapes": [
+     [
+      "FlagBand_basalt_5000_1040_724_780_0",
+      10
+     ],
+     [
+      "FlagBand_basalt_5000_1040_724_780_1",
+      10
+     ],
+     [
+      "FlagBand_freestone_5000_2760_721_560_0",
+      10
+     ],
+     [
+      "FlagBand_freestone_5000_2760_721_560_1",
+      10
+     ],
+     [
+      "FlagBand_patina_5000_3160_818_748_0",
+      10
+     ],
+     [
+      "FlagBand_patina_5000_3160_818_748_1",
+      10
+     ]
+    ],
+    "largestUniqueBytes": [
+     [
+      "FlagBand_worn_5000_4900_736_580_0",
+      224894
+     ],
+     [
+      "FlagBand_worn_5000_4900_736_580_1",
+      217594
+     ],
+     [
+      "FlagBand_worn_5000_4000_799_577_1",
+      170154
+     ],
+     [
+      "FlagBand_worn_5000_4000_799_577_0",
+      168902
+     ],
+     [
+      "FlagBand_patina_5000_4700_865_628_1",
+      165478
+     ],
+     [
+      "FlagBand_patina_5000_4700_865_628_0",
+      162640
+     ]
+    ],
+    "texturePaths": 10,
+    "missingHeaders": 0,
+    "measuredMipBytes": 41943240
+   },
+   "far": {
+    "refs": 80,
+    "missing": {},
+    "models": 16,
+    "placed": {
+     "triangles": 1600,
+     "shapes": 80,
+     "collision": 0
+    },
+    "unique": {
+     "triangles": 320,
+     "shapes": 16,
+     "collision": 0,
+     "vertices": 640,
+     "geometry": 19840,
+     "nifBytes": 29758
+    },
+    "largestTriangles": [
+     [
+      "FlagBand_basalt_5000_1040_724_780_0",
+      100
+     ],
+     [
+      "FlagBand_basalt_5000_1040_724_780_1",
+      100
+     ],
+     [
+      "FlagBand_freestone_5000_2760_721_560_0",
+      100
+     ],
+     [
+      "FlagBand_freestone_5000_2760_721_560_1",
+      100
+     ],
+     [
+      "FlagBand_patina_5000_3160_818_748_0",
+      100
+     ],
+     [
+      "FlagBand_patina_5000_3160_818_748_1",
+      100
+     ]
+    ],
+    "largestShapes": [
+     [
+      "FlagBand_basalt_5000_1040_724_780_0",
+      5
+     ],
+     [
+      "FlagBand_basalt_5000_1040_724_780_1",
+      5
+     ],
+     [
+      "FlagBand_freestone_5000_2760_721_560_0",
+      5
+     ],
+     [
+      "FlagBand_freestone_5000_2760_721_560_1",
+      5
+     ],
+     [
+      "FlagBand_patina_5000_3160_818_748_0",
+      5
+     ],
+     [
+      "FlagBand_patina_5000_3160_818_748_1",
+      5
+     ]
+    ],
+    "largestUniqueBytes": [
+     [
+      "FlagBand_freestone_5000_2760_721_560_0",
+      1870
+     ],
+     [
+      "FlagBand_freestone_5000_2760_721_560_1",
+      1870
+     ],
+     [
+      "FlagBand_basalt_5000_1040_724_780_0",
+      1861
+     ],
+     [
+      "FlagBand_basalt_5000_1040_724_780_1",
+      1861
+     ],
+     [
+      "FlagBand_patina_5000_3160_818_748_0",
+      1861
+     ],
+     [
+      "FlagBand_patina_5000_3160_818_748_1",
+      1861
+     ]
+    ],
+    "texturePaths": 8,
+    "missingHeaders": 0,
+    "measuredMipBytes": 33554592
+   }
+  },
+  "Tribunal": {
+   "near": {
+    "refs": 51,
+    "missing": {},
+    "models": 9,
+    "placed": {
+     "triangles": 194080,
+     "shapes": 263,
+     "collision": 1152
+    },
+    "unique": {
+     "triangles": 111763,
+     "shapes": 53,
+     "collision": 420,
+     "vertices": 147555,
+     "geometry": 4802118,
+     "nifBytes": 4831541
+    },
+    "largestTriangles": [
+     [
+      "Hip3x3",
+      53716
+     ],
+     [
+      "Paired",
+      39567
+     ],
+     [
+      "Pronaos",
+      39297
+     ],
+     [
+      "Grille",
+      24702
+     ],
+     [
+      "ashlarlight",
+      23628
+     ],
+     [
+      "Cornice",
+      5736
+     ]
+    ],
+    "largestShapes": [
+     [
+      "Paired",
+      66
+     ],
+     [
+      "Grille",
+      60
+     ],
+     [
+      "ashlarlight",
+      54
+     ],
+     [
+      "Cornice",
+      36
+     ],
+     [
+      "Plinth",
+      24
+     ],
+     [
+      "Hip3x3",
+      7
+     ]
+    ],
+    "largestUniqueBytes": [
+     [
+      "Hip3x3",
+      2676940
+     ],
+     [
+      "Pronaos",
+      1281721
+     ],
+     [
+      "ochreentry",
+      208371
+     ],
+     [
+      "Paired",
+      188535
+     ],
+     [
+      "Grille",
+      185591
+     ],
+     [
+      "ashlarlight",
+      167108
+     ]
+    ],
+    "texturePaths": 34,
+    "missingHeaders": 0,
+    "measuredMipBytes": 218104488
+   },
+   "far": {
+    "refs": 51,
+    "missing": {},
+    "models": 9,
+    "placed": {
+     "triangles": 22288,
+     "shapes": 255,
+     "collision": 0
+    },
+    "unique": {
+     "triangles": 7412,
+     "shapes": 45,
+     "collision": 0,
+     "vertices": 16887,
+     "geometry": 517308,
+     "nifBytes": 535950
+    },
+    "largestTriangles": [
+     [
+      "Paired",
+      9834
+     ],
+     [
+      "Pronaos",
+      2736
+     ],
+     [
+      "Grille",
+      2640
+     ],
+     [
+      "ashlarlight",
+      2424
+     ],
+     [
+      "Hip3x3",
+      2298
+     ],
+     [
+      "Cornice",
+      1584
+     ]
+    ],
+    "largestShapes": [
+     [
+      "Paired",
+      66
+     ],
+     [
+      "Grille",
+      60
+     ],
+     [
+      "ashlarlight",
+      54
+     ],
+     [
+      "Cornice",
+      36
+     ],
+     [
+      "Plinth",
+      24
+     ],
+     [
+      "Pronaos",
+      5
+     ]
+    ],
+    "largestUniqueBytes": [
+     [
+      "Hip3x3",
+      206145
+     ],
+     [
+      "Pronaos",
+      159668
+     ],
+     [
+      "Paired",
+      58782
+     ],
+     [
+      "Grille",
+      33850
+     ],
+     [
+      "ashlarlight",
+      30421
+     ],
+     [
+      "ochreentry",
+      27215
+     ]
+    ],
+    "texturePaths": 30,
+    "missingHeaders": 0,
+    "measuredMipBytes": 201327192
+   }
+  }
+ },
+ "models": {
+  "near": {
+   "ARGGidFlagBand_worn_5000_4900_736_580_0": {
+    "key": "FlagBand_worn_5000_4900_736_580_0",
+    "nif": "00435c87b87f18bf95bc347fc308f983e946284d2a89716bbce6473cdd8b7857",
+    "nifBytes": 224894,
+    "cornerUnits": 8.026374131627543e-06,
+    "shapes": 2,
+    "triangles": 4584,
+    "collision": 12,
+    "vertices": 6994,
+    "geometry": 223336,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_worn_5000_4900_736_580_1": {
+    "key": "FlagBand_worn_5000_4900_736_580_1",
+    "nif": "99c38fa1f14b8779173bb268929f76e0e289c5bbcb145357f2dca43ef93b571d",
+    "nifBytes": 217594,
+    "cornerUnits": 8.026374131627543e-06,
+    "shapes": 2,
+    "triangles": 4478,
+    "collision": 12,
+    "vertices": 6756,
+    "geometry": 216036,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_patina_5000_4700_865_628_0": {
+    "key": "FlagBand_patina_5000_4700_865_628_0",
+    "nif": "0a9a1c2b839dd0ff8446a0541620e63b08b8e8637b510fbe3329457d893c2e98",
+    "nifBytes": 162640,
+    "cornerUnits": 6.46963417396706e-06,
+    "shapes": 2,
+    "triangles": 3298,
+    "collision": 12,
+    "vertices": 5046,
+    "geometry": 161076,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_patina_5000_4700_865_628_1": {
+    "key": "FlagBand_patina_5000_4700_865_628_1",
+    "nif": "6583c911e87911b366638b03f8ac9dba094f944ac3082a4a3a9f73b100868e83",
+    "nifBytes": 165478,
+    "cornerUnits": 6.46963417396706e-06,
+    "shapes": 2,
+    "triangles": 3421,
+    "collision": 12,
+    "vertices": 5121,
+    "geometry": 163914,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_worn_5000_4000_868_688_1": {
+    "key": "FlagBand_worn_5000_4000_868_688_1",
+    "nif": "19195a81e7cbb8c09f5b66f3fd7b6a4a8cb268b2d18ce480dce01b0fc8025981",
+    "nifBytes": 142084,
+    "cornerUnits": 5.272241407579588e-06,
+    "shapes": 2,
+    "triangles": 2883,
+    "collision": 12,
+    "vertices": 4401,
+    "geometry": 140526,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_worn_5000_4000_868_688_0": {
+    "key": "FlagBand_worn_5000_4000_868_688_0",
+    "nif": "9f6d2e5e166d6199dd242f481fa6bea2c9a4f4ba28f67f7a71a0d85c81abbd97",
+    "nifBytes": 149490,
+    "cornerUnits": 5.272241407579588e-06,
+    "shapes": 2,
+    "triangles": 3030,
+    "collision": 12,
+    "vertices": 4634,
+    "geometry": 147932,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_patina_5000_3160_818_748_1": {
+    "key": "FlagBand_patina_5000_3160_818_748_1",
+    "nif": "142af90836c77341ff7db17d06d10a645f72a016807d931badc929b90913403b",
+    "nifBytes": 97550,
+    "cornerUnits": 3.89874328378538e-06,
+    "shapes": 2,
+    "triangles": 1979,
+    "collision": 12,
+    "vertices": 3004,
+    "geometry": 95986,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_patina_5000_3160_818_748_0": {
+    "key": "FlagBand_patina_5000_3160_818_748_0",
+    "nif": "a8c6df01627ef783fa6a8711bc787ed4cc0cca7a2f62b1dc5fdfcd3ae4ea7880",
+    "nifBytes": 97744,
+    "cornerUnits": 3.89874328378538e-06,
+    "shapes": 2,
+    "triangles": 1988,
+    "collision": 12,
+    "vertices": 3009,
+    "geometry": 96180,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_basalt_5000_1040_724_780_0": {
+    "key": "FlagBand_basalt_5000_1040_724_780_0",
+    "nif": "33b8609377db4f081c65a0079025d654f230969dd035023b40e6a0f643a825a2",
+    "nifBytes": 27256,
+    "cornerUnits": 1.978819296632332e-06,
+    "shapes": 2,
+    "triangles": 516,
+    "collision": 12,
+    "vertices": 807,
+    "geometry": 25692,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_basalt_5000_1040_724_780_1": {
+    "key": "FlagBand_basalt_5000_1040_724_780_1",
+    "nif": "25c0db7e1348b9cf3c7be63b38ddb2d7b04b4b3853fca5dedcac27f954479a62",
+    "nifBytes": 28594,
+    "cornerUnits": 1.978819296632332e-06,
+    "shapes": 2,
+    "triangles": 543,
+    "collision": 12,
+    "vertices": 849,
+    "geometry": 27030,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_freestone_5000_2760_721_560_0": {
+    "key": "FlagBand_freestone_5000_2760_721_560_0",
+    "nif": "b3d2fc61b17f48cc0744ba840ddce3f5eaee9ee73f5222d91044c76ed506c13e",
+    "nifBytes": 133365,
+    "cornerUnits": 2.9085634904401635e-06,
+    "shapes": 2,
+    "triangles": 2762,
+    "collision": 12,
+    "vertices": 4115,
+    "geometry": 131792,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_freestone_5000_2760_721_560_1": {
+    "key": "FlagBand_freestone_5000_2760_721_560_1",
+    "nif": "4be263af1ec0d9fa5a65fa3fe2beb14e4cc879b71e851c55679d43fbb8f901a7",
+    "nifBytes": 139265,
+    "cornerUnits": 2.9085634904401635e-06,
+    "shapes": 2,
+    "triangles": 2798,
+    "collision": 12,
+    "vertices": 4318,
+    "geometry": 137692,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_patina_5000_3440_738_642_1": {
+    "key": "FlagBand_patina_5000_3440_738_642_1",
+    "nif": "cbe258dfbd413ab5c57d468f2c108d5844cc1e495d3799d5aa207caca979c33a",
+    "nifBytes": 130902,
+    "cornerUnits": 4.345200326480913e-06,
+    "shapes": 2,
+    "triangles": 2647,
+    "collision": 12,
+    "vertices": 4052,
+    "geometry": 129338,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_patina_5000_3440_738_642_0": {
+    "key": "FlagBand_patina_5000_3440_738_642_0",
+    "nif": "adb3c106f3c7d811de1d322890b3932b74c3275535a221f82707edf976e6e3ec",
+    "nifBytes": 131474,
+    "cornerUnits": 4.345200326480913e-06,
+    "shapes": 2,
+    "triangles": 2677,
+    "collision": 12,
+    "vertices": 4066,
+    "geometry": 129910,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_worn_5000_4000_799_577_1": {
+    "key": "FlagBand_worn_5000_4000_799_577_1",
+    "nif": "ec3b8d36d905a09f38764dd7b6eca447946d547fccf9725845430b285ed27da5",
+    "nifBytes": 170154,
+    "cornerUnits": 5.272241407579588e-06,
+    "shapes": 2,
+    "triangles": 3450,
+    "collision": 12,
+    "vertices": 5282,
+    "geometry": 168596,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_worn_5000_4000_799_577_0": {
+    "key": "FlagBand_worn_5000_4000_799_577_0",
+    "nif": "6e2a78eefb0b565fc9426a0affec2c1c407b8b9f1e3e9a3463243bfa07aa20a5",
+    "nifBytes": 168902,
+    "cornerUnits": 5.272241407579588e-06,
+    "shapes": 2,
+    "triangles": 3442,
+    "collision": 12,
+    "vertices": 5239,
+    "geometry": 167344,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_basalt_4847_1760_743_540_0": {
+    "key": "FlagBand_basalt_4847_1760_743_540_0",
+    "nif": "4a5ef7b8b1b0d6c81b05ff820eaf949dc8396dae049a7ef07caa29e37a03a67d",
+    "nifBytes": 80252,
+    "cornerUnits": 8.146541797863936e-06,
+    "shapes": 2,
+    "triangles": 1616,
+    "collision": 12,
+    "vertices": 2464,
+    "geometry": 78688,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_basalt_4847_1760_743_540_1": {
+    "key": "FlagBand_basalt_4847_1760_743_540_1",
+    "nif": "3a1a0864232eb821acde80259ecec5a028b33882235c9152907308e0a4a76ce5",
+    "nifBytes": 78130,
+    "cornerUnits": 8.146541797863936e-06,
+    "shapes": 2,
+    "triangles": 1547,
+    "collision": 12,
+    "vertices": 2403,
+    "geometry": 76566,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_basalt_4846_1760_743_540_0": {
+    "key": "FlagBand_basalt_4846_1760_743_540_0",
+    "nif": "e081e2b20c3e37e7521be75f22ca01921631579b7d42cdd8a684794b87d6100b",
+    "nifBytes": 78706,
+    "cornerUnits": 1.9065029781425972e-06,
+    "shapes": 2,
+    "triangles": 1587,
+    "collision": 12,
+    "vertices": 2415,
+    "geometry": 77142,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_basalt_4846_1760_743_540_1": {
+    "key": "FlagBand_basalt_4846_1760_743_540_1",
+    "nif": "7fbf1748db22c5bb36b007d73d03e9b98264e24510c01ae1df1ec965cdf861c9",
+    "nifBytes": 83818,
+    "cornerUnits": 1.9065029781425972e-06,
+    "shapes": 2,
+    "triangles": 1725,
+    "collision": 12,
+    "vertices": 2568,
+    "geometry": 82254,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_ivory_4847_4640_787_700_0": {
+    "key": "FlagBand_ivory_4847_4640_787_700_0",
+    "nif": "7f39b68cac50e294e1a1e44baf7348ef66a1dc9f70167686958b3b8232c9100d",
+    "nifBytes": 169863,
+    "cornerUnits": 8.896693651002227e-06,
+    "shapes": 2,
+    "triangles": 3471,
+    "collision": 12,
+    "vertices": 5267,
+    "geometry": 168302,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_ivory_4847_4640_787_700_1": {
+    "key": "FlagBand_ivory_4847_4640_787_700_1",
+    "nif": "ab8b742fa82dad03a1fd845cd1dec1f13604b763feed79ad45c4189a3d32b42c",
+    "nifBytes": 169359,
+    "cornerUnits": 8.896693651002227e-06,
+    "shapes": 2,
+    "triangles": 3443,
+    "collision": 12,
+    "vertices": 5255,
+    "geometry": 167798,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_ivory_4846_4640_787_700_0": {
+    "key": "FlagBand_ivory_4846_4640_787_700_0",
+    "nif": "605092f712aaf7b99140ebbe2570155915b316637273064b09aa7737c94eb210",
+    "nifBytes": 171621,
+    "cornerUnits": 4.052131323279858e-06,
+    "shapes": 2,
+    "triangles": 3484,
+    "collision": 12,
+    "vertices": 5327,
+    "geometry": 170060,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_ivory_4846_4640_787_700_1": {
+    "key": "FlagBand_ivory_4846_4640_787_700_1",
+    "nif": "90677a0d26d924ba0db5476bb86bf9930de02d04cb7aa096382889a92176d411",
+    "nifBytes": 162913,
+    "cornerUnits": 4.052131323279858e-06,
+    "shapes": 2,
+    "triangles": 3344,
+    "collision": 12,
+    "vertices": 5046,
+    "geometry": 161352,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_patina_4847_4320_794_670_1": {
+    "key": "FlagBand_patina_4847_4320_794_670_1",
+    "nif": "d192f9915ec8fe20076a6adcb29312a285debb28a683c8034c661022aba7dd17",
+    "nifBytes": 151360,
+    "cornerUnits": 9.068218553470533e-06,
+    "shapes": 2,
+    "triangles": 3014,
+    "collision": 12,
+    "vertices": 4704,
+    "geometry": 149796,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_patina_4847_4320_794_670_0": {
+    "key": "FlagBand_patina_4847_4320_794_670_0",
+    "nif": "04a2a8d5b56ef9c0c627324a5da47b508d17b2ad990adeb8e7079557a8cce98d",
+    "nifBytes": 146354,
+    "cornerUnits": 9.068218553470533e-06,
+    "shapes": 2,
+    "triangles": 2959,
+    "collision": 12,
+    "vertices": 4537,
+    "geometry": 144790,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_patina_4846_4320_794_670_1": {
+    "key": "FlagBand_patina_4846_4320_794_670_1",
+    "nif": "2ab4bac3285479a50a2d63539804b655ef89acd19188830431c8387601d1118d",
+    "nifBytes": 143992,
+    "cornerUnits": 4.41601608634181e-06,
+    "shapes": 2,
+    "triangles": 2990,
+    "collision": 12,
+    "vertices": 4446,
+    "geometry": 142428,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_patina_4846_4320_794_670_0": {
+    "key": "FlagBand_patina_4846_4320_794_670_0",
+    "nif": "8756397b39951431fe1bc361c60c668f2e6fa5a4a9d021ab4fa6a120bb914e98",
+    "nifBytes": 145380,
+    "cornerUnits": 4.41601608634181e-06,
+    "shapes": 2,
+    "triangles": 2988,
+    "collision": 12,
+    "vertices": 4496,
+    "geometry": 143816,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_worn_4847_4980_830_713_1": {
+    "key": "FlagBand_worn_4847_4980_830_713_1",
+    "nif": "f2e3628c17f2a365c87ac284c61a92475204802c875b65d1321545ac963e30f8",
+    "nifBytes": 171830,
+    "cornerUnits": 1.0496785848107615e-05,
+    "shapes": 2,
+    "triangles": 3454,
+    "collision": 12,
+    "vertices": 5341,
+    "geometry": 170272,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_worn_4847_4980_830_713_0": {
+    "key": "FlagBand_worn_4847_4980_830_713_0",
+    "nif": "099d24ec034e8d1c1af30a5f558ea6a39e93aa96fe4b7379a916b1f05256a036",
+    "nifBytes": 161628,
+    "cornerUnits": 1.0496785848107615e-05,
+    "shapes": 2,
+    "triangles": 3261,
+    "collision": 12,
+    "vertices": 5018,
+    "geometry": 160070,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_worn_4846_4980_830_713_1": {
+    "key": "FlagBand_worn_4846_4980_830_713_1",
+    "nif": "ef5b66f912861cddb530eb5cff22c597b96592d1c893816c1bad37f0d6264199",
+    "nifBytes": 166458,
+    "cornerUnits": 6.888477588143458e-06,
+    "shapes": 2,
+    "triangles": 3394,
+    "collision": 12,
+    "vertices": 5162,
+    "geometry": 164900,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_worn_4846_4980_830_713_0": {
+    "key": "FlagBand_worn_4846_4980_830_713_0",
+    "nif": "46d4b61df99928b0564a7256288ec5fcf54ca46f5d940dbe941907354c0f8510",
+    "nifBytes": 173582,
+    "cornerUnits": 6.888477588143458e-06,
+    "shapes": 2,
+    "triangles": 3480,
+    "collision": 12,
+    "vertices": 5398,
+    "geometry": 172024,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_basalt_4847_3100_743_540_0": {
+    "key": "FlagBand_basalt_4847_3100_743_540_0",
+    "nif": "ed84f8a6bee3ae79a275067aefd65b1dce127d363dfa0500b53246d10af61fac",
+    "nifBytes": 167922,
+    "cornerUnits": 8.151928996385697e-06,
+    "shapes": 2,
+    "triangles": 3455,
+    "collision": 12,
+    "vertices": 5201,
+    "geometry": 166358,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_basalt_4847_3100_743_540_1": {
+    "key": "FlagBand_basalt_4847_3100_743_540_1",
+    "nif": "f44b511b5aae86ac5cf96a9e45676f7217724698dd7a0ed6b527106a0897125e",
+    "nifBytes": 165002,
+    "cornerUnits": 8.151928996385697e-06,
+    "shapes": 2,
+    "triangles": 3379,
+    "collision": 12,
+    "vertices": 5113,
+    "geometry": 163438,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_basalt_4846_3100_743_540_0": {
+    "key": "FlagBand_basalt_4846_3100_743_540_0",
+    "nif": "bd6c76187fb6ab495458f3a3a552ab6d69f56589f8ed66e7e66b8019b876dbde",
+    "nifBytes": 161708,
+    "cornerUnits": 1.929392832845697e-06,
+    "shapes": 2,
+    "triangles": 3320,
+    "collision": 12,
+    "vertices": 5008,
+    "geometry": 160144,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_basalt_4846_3100_743_540_1": {
+    "key": "FlagBand_basalt_4846_3100_743_540_1",
+    "nif": "82d9efd097b9c40774a284db72c50a54e05f42b8f0e65cd78349d76408cf75f2",
+    "nifBytes": 156718,
+    "cornerUnits": 1.929392832845697e-06,
+    "shapes": 2,
+    "triangles": 3221,
+    "collision": 12,
+    "vertices": 4851,
+    "geometry": 155154,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds"
+    ]
+   },
+   "ARGGidPlinth": {
+    "key": "Plinth",
+    "nif": "82db95bd909aaa6b957934f98d570e80956245643c545dcccf0bbc79e72f4db7",
+    "nifBytes": 6998,
+    "cornerUnits": 4.691809043596395e-06,
+    "shapes": 2,
+    "triangles": 74,
+    "collision": 12,
+    "vertices": 178,
+    "geometry": 5428,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds"
+    ]
+   },
+   "ARGGidPaired": {
+    "key": "Paired",
+    "nif": "53d1433ed5dac07d2851cf4831a781be54c314c4a5b05b3041d1768081cdc843",
+    "nifBytes": 188535,
+    "cornerUnits": 7.085319979186225e-06,
+    "shapes": 6,
+    "triangles": 3597,
+    "collision": 12,
+    "vertices": 5855,
+    "geometry": 185522,
+    "paths": [
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/glaze.dds",
+     "textures/Argonia/Gideon/glaze_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds",
+     "textures/Argonia/Gideon/ochre.dds",
+     "textures/Argonia/Gideon/ochre_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidCornice": {
+    "key": "Cornice",
+    "nif": "533081a1ee7a40d6deec00d2579ac5f2f82bcc2b57f25259344539555ec5dd7c",
+    "nifBytes": 29057,
+    "cornerUnits": 0.0,
+    "shapes": 3,
+    "triangles": 478,
+    "collision": 0,
+    "vertices": 887,
+    "geometry": 27704,
+    "paths": [
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidochreentry": {
+    "key": "ochreentry",
+    "nif": "faeb5f607fe18aaaa3d91531f4475f4765e245a7808a514f045116a09c75d702",
+    "nifBytes": 208371,
+    "cornerUnits": 7.780392412539513e-06,
+    "shapes": 6,
+    "triangles": 4010,
+    "collision": 36,
+    "vertices": 6465,
+    "geometry": 205080,
+    "paths": [
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/ochre.dds",
+     "textures/Argonia/Gideon/ochre_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/quarry.dds",
+     "textures/Argonia/Gideon/quarry_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds"
+    ]
+   },
+   "ARGGidLeaf": {
+    "key": "Leaf",
+    "nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "nifBytes": 87220,
+    "cornerUnits": 5.916923717299254e-06,
+    "shapes": 4,
+    "triangles": 2536,
+    "collision": 12,
+    "vertices": 2490,
+    "geometry": 84936,
+    "paths": [
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds"
+    ]
+   },
+   "ARGGidGrille": {
+    "key": "Grille",
+    "nif": "c278576ec05647a42af6979a3e69903b13a406f59b66bd832d9f4e99ed75b092",
+    "nifBytes": 185591,
+    "cornerUnits": 7.085319979186225e-06,
+    "shapes": 10,
+    "triangles": 4117,
+    "collision": 48,
+    "vertices": 5572,
+    "geometry": 180718,
+    "paths": [
+     "textures/Argonia/Gideon/ashlar.dds",
+     "textures/Argonia/Gideon/ashlar_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/ochre.dds",
+     "textures/Argonia/Gideon/ochre_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/quarry.dds",
+     "textures/Argonia/Gideon/quarry_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds"
+    ]
+   },
+   "ARGGidashlarlight": {
+    "key": "ashlarlight",
+    "nif": "1895f737b2becd49f6dc485bc08ab8c92395b1edc9395dbc0998af61821ff69c",
+    "nifBytes": 167108,
+    "cornerUnits": 7.085319979186225e-06,
+    "shapes": 9,
+    "triangles": 3938,
+    "collision": 48,
+    "vertices": 4963,
+    "geometry": 162592,
+    "paths": [
+     "textures/Argonia/Gideon/ashlar.dds",
+     "textures/Argonia/Gideon/ashlar_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/ochre.dds",
+     "textures/Argonia/Gideon/ochre_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/quarry.dds",
+     "textures/Argonia/Gideon/quarry_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds"
+    ]
+   },
+   "ARGGidHip3x3": {
+    "key": "Hip3x3",
+    "nif": "277f028c077925faf032d0d3f6afdec8b7852fed357a65252c7613906532e194",
+    "nifBytes": 2676940,
+    "cornerUnits": 0.0,
+    "shapes": 7,
+    "triangles": 53716,
+    "collision": 0,
+    "vertices": 83995,
+    "geometry": 2674156,
+    "paths": [
+     "textures/Argonia/Gideon/cedar.dds",
+     "textures/Argonia/Gideon/cedar_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/fired.dds",
+     "textures/Argonia/Gideon/fired_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/smoked.dds",
+     "textures/Argonia/Gideon/smoked_n.dds"
+    ]
+   },
+   "ARGGidPronaos": {
+    "key": "Pronaos",
+    "nif": "7d61ea3aefb7e348092df07cedb8f9addb818639d3a93a3cbe0d8b24b91c9922",
+    "nifBytes": 1281721,
+    "cornerUnits": 1.6448457509292745e-05,
+    "shapes": 6,
+    "triangles": 39297,
+    "collision": 252,
+    "vertices": 37150,
+    "geometry": 1275982,
+    "paths": [
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidFixed9d7f05e65d0535fd": {
+    "key": "Fixed9d7f05e65d0535fd",
+    "nif": "3c2efaa800d191290eb9a016f8a8b32eb2c11a70bd452f84cfcdca14fb2e669e",
+    "nifBytes": 213617,
+    "cornerUnits": 8.476247656858262e-06,
+    "shapes": 5,
+    "triangles": 3834,
+    "collision": 60,
+    "vertices": 6693,
+    "geometry": 210408,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidFixed9d980f905c2c9c74": {
+    "key": "Fixed9d980f905c2c9c74",
+    "nif": "8ab3674b7497a49a66e9ef117e8ba22c4a6bbdf60a6450bedf5f653a878360ea",
+    "nifBytes": 172629,
+    "cornerUnits": 6.120490586479621e-06,
+    "shapes": 5,
+    "triangles": 3078,
+    "collision": 48,
+    "vertices": 5396,
+    "geometry": 169556,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidProcessionLeft_e623822b2": {
+    "key": "ProcessionLeft",
+    "nif": "379ac52266f0a62c178299da516487946736cbc21bbc7d566dce31358768a6e8",
+    "nifBytes": 41491,
+    "cornerUnits": 2.37143390029458e-05,
+    "shapes": 5,
+    "triangles": 546,
+    "collision": 60,
+    "vertices": 1250,
+    "geometry": 38276,
+    "paths": [
+     "textures/Argonia/Gideon/ashlar.dds",
+     "textures/Argonia/Gideon/ashlar_n.dds",
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidFixed96bc72af7aeabf83": {
+    "key": "Fixed96bc72af7aeabf83",
+    "nif": "a9d99a29078ca0eee88b172336cde05fdf36c5206f19d527b963e3dd19fd0b02",
+    "nifBytes": 78799,
+    "cornerUnits": 2.5152870759624916e-05,
+    "shapes": 5,
+    "triangles": 1092,
+    "collision": 24,
+    "vertices": 2480,
+    "geometry": 75992,
+    "paths": [
+     "textures/Argonia/Gideon/ashlar.dds",
+     "textures/Argonia/Gideon/ashlar_n.dds",
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidProcessionLamp": {
+    "key": "ProcessionLamp",
+    "nif": "7f8cef1d3e4c9c587e2647f2a9dc5d4a5f0d37822d44ac0bdbd4cf98dfe5e053",
+    "nifBytes": 41190,
+    "cornerUnits": 3.0132735618751986e-06,
+    "shapes": 7,
+    "triangles": 604,
+    "collision": 24,
+    "vertices": 1216,
+    "geometry": 37672,
+    "paths": [
+     "textures/Argonia/Gideon/amber.dds",
+     "textures/Argonia/Gideon/amber_n.dds",
+     "textures/Argonia/Gideon/ashlar.dds",
+     "textures/Argonia/Gideon/ashlar_n.dds",
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidProcessionArch": {
+    "key": "ProcessionArch",
+    "nif": "e9c0914028a40186122520b878d78b3ba6af4deb25afc3328b65f27922c22328",
+    "nifBytes": 92054,
+    "cornerUnits": 4.065581226399041e-06,
+    "shapes": 6,
+    "triangles": 1693,
+    "collision": 36,
+    "vertices": 2807,
+    "geometry": 88754,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds",
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidIvy_f8dfac7cd": {
+    "key": "Ivy",
+    "nif": "05478ee65d1d1007c74a5d4258263cb2fb05235584fd3a5c836132ba9feda418",
+    "nifBytes": 51423,
+    "cornerUnits": 0.0,
+    "shapes": 2,
+    "triangles": 970,
+    "collision": 0,
+    "vertices": 1592,
+    "geometry": 50396,
+    "paths": [
+     "textures/Argonia/Gideon/leafcards.dds",
+     "textures/Argonia/Gideon/leafcards_n.dds",
+     "textures/Argonia/Gideon/moss.dds",
+     "textures/Argonia/Gideon/moss_n.dds"
+    ]
+   },
+   "ARGGidIvy_8b920b291": {
+    "key": "Ivy",
+    "nif": "73be840d7c06d08897e62ce3afda23c9da672db20396de15288f7468a3f726b6",
+    "nifBytes": 51423,
+    "cornerUnits": 0.0,
+    "shapes": 2,
+    "triangles": 970,
+    "collision": 0,
+    "vertices": 1592,
+    "geometry": 50396,
+    "paths": [
+     "textures/Argonia/Gideon/leafcards.dds",
+     "textures/Argonia/Gideon/leafcards_n.dds",
+     "textures/Argonia/Gideon/moss.dds",
+     "textures/Argonia/Gideon/moss_n.dds"
+    ]
+   },
+   "ARGGidIvy_10302c86c": {
+    "key": "Ivy",
+    "nif": "ca0eae475cd0b2290cadfc5f9319a0500cce8458f27b05c8a5cb6a8d248bfd06",
+    "nifBytes": 51423,
+    "cornerUnits": 0.0,
+    "shapes": 2,
+    "triangles": 970,
+    "collision": 0,
+    "vertices": 1592,
+    "geometry": 50396,
+    "paths": [
+     "textures/Argonia/Gideon/leafcards.dds",
+     "textures/Argonia/Gideon/leafcards_n.dds",
+     "textures/Argonia/Gideon/moss.dds",
+     "textures/Argonia/Gideon/moss_n.dds"
+    ]
+   },
+   "ARGGidIvy_4466f7999": {
+    "key": "Ivy",
+    "nif": "892db4a1f4733e1c4e60990ef18fa5fd6395f9b0c40a073e321797311d538f23",
+    "nifBytes": 51423,
+    "cornerUnits": 0.0,
+    "shapes": 2,
+    "triangles": 970,
+    "collision": 0,
+    "vertices": 1592,
+    "geometry": 50396,
+    "paths": [
+     "textures/Argonia/Gideon/leafcards.dds",
+     "textures/Argonia/Gideon/leafcards_n.dds",
+     "textures/Argonia/Gideon/moss.dds",
+     "textures/Argonia/Gideon/moss_n.dds"
+    ]
+   },
+   "ARGGidIvy_e65e9dfd7": {
+    "key": "Ivy",
+    "nif": "929a49e71d8ccbbf02d706236846f8e5886652181672f8d1c9ab96724038372c",
+    "nifBytes": 51423,
+    "cornerUnits": 0.0,
+    "shapes": 2,
+    "triangles": 970,
+    "collision": 0,
+    "vertices": 1592,
+    "geometry": 50396,
+    "paths": [
+     "textures/Argonia/Gideon/leafcards.dds",
+     "textures/Argonia/Gideon/leafcards_n.dds",
+     "textures/Argonia/Gideon/moss.dds",
+     "textures/Argonia/Gideon/moss_n.dds"
+    ]
+   },
+   "ARGGidProcessionRight_e623822b2": {
+    "key": "ProcessionRight",
+    "nif": "3b1507c9ef2deb2592aab297af87e4cdc35d06b2cb500082c069c2d1ad29d97a",
+    "nifBytes": 41433,
+    "cornerUnits": 2.37143390029458e-05,
+    "shapes": 5,
+    "triangles": 541,
+    "collision": 60,
+    "vertices": 1249,
+    "geometry": 38218,
+    "paths": [
+     "textures/Argonia/Gideon/ashlar.dds",
+     "textures/Argonia/Gideon/ashlar_n.dds",
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidProcessionRunoff": {
+    "key": "ProcessionRunoff",
+    "nif": "23a4ce5111df4b0616d965b010f4be598c94203312f2edb5cc3243161e93807f",
+    "nifBytes": 457710,
+    "cornerUnits": 8.189596072097357e-06,
+    "shapes": 6,
+    "triangles": 6961,
+    "collision": 324,
+    "vertices": 14622,
+    "geometry": 451182,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/damp.dds",
+     "textures/Argonia/Gideon/damp_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/wet.dds",
+     "textures/Argonia/Gideon/wet_n.dds",
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidProcessionSeat_a15e2876e": {
+    "key": "ProcessionSeat",
+    "nif": "719daab926e33584851e7f343515b9566e0b8ecf32d7559c065a0a4db4310fe0",
+    "nifBytes": 63669,
+    "cornerUnits": 3.4338816719626898e-06,
+    "shapes": 3,
+    "triangles": 898,
+    "collision": 12,
+    "vertices": 2012,
+    "geometry": 61724,
+    "paths": [
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidProcessionSeat_3d908128c": {
+    "key": "ProcessionSeat",
+    "nif": "96fe7281650ed852b995a76c6aa9f4fbc529d673e3992f58f2ec90188fa156d1",
+    "nifBytes": 63669,
+    "cornerUnits": 2.7085573614920732e-06,
+    "shapes": 3,
+    "triangles": 898,
+    "collision": 12,
+    "vertices": 2012,
+    "geometry": 61724,
+    "paths": [
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidFixed6b31c64417959267": {
+    "key": "Fixed6b31c64417959267",
+    "nif": "03824b07c741aa65a41a983fe8d982439504b4bc7fa0e1878789101e77731401",
+    "nifBytes": 172629,
+    "cornerUnits": 6.204095892462238e-06,
+    "shapes": 5,
+    "triangles": 3078,
+    "collision": 48,
+    "vertices": 5396,
+    "geometry": 169556,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidFixed6d4a8ad12dc7cdf1": {
+    "key": "Fixed6d4a8ad12dc7cdf1",
+    "nif": "d02775463e977371a9251556c25b27fe292e6bcd890e8d3392126a2ea8dc7937",
+    "nifBytes": 87579,
+    "cornerUnits": 5.6641026093596935e-06,
+    "shapes": 5,
+    "triangles": 1539,
+    "collision": 24,
+    "vertices": 2698,
+    "geometry": 84778,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidFixed59652cd077b4d074": {
+    "key": "Fixed59652cd077b4d074",
+    "nif": "d7cede4baa2736a7fe10a90c1bba4664827cc470df017e657ef2c93a8da778df",
+    "nifBytes": 78799,
+    "cornerUnits": 2.02210999300508e-05,
+    "shapes": 5,
+    "triangles": 1092,
+    "collision": 24,
+    "vertices": 2480,
+    "geometry": 75992,
+    "paths": [
+     "textures/Argonia/Gideon/ashlar.dds",
+     "textures/Argonia/Gideon/ashlar_n.dds",
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidProcessionHingee23f81566a": {
+    "key": "ProcessionHingee23f81566a",
+    "nif": "74bc0e1cb70bf4005e4e40b42820fb2c4d77fd23be892ebda26eab1a045115d6",
+    "nifBytes": 286642,
+    "cornerUnits": 1.093695666231124e-05,
+    "shapes": 12,
+    "triangles": 4607,
+    "collision": 108,
+    "vertices": 9026,
+    "geometry": 280370,
+    "paths": [
+     "textures/Argonia/Gideon/ashlar.dds",
+     "textures/Argonia/Gideon/ashlar_n.dds",
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/damp.dds",
+     "textures/Argonia/Gideon/damp_n.dds",
+     "textures/Argonia/Gideon/fired.dds",
+     "textures/Argonia/Gideon/fired_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/shadow.dds",
+     "textures/Argonia/Gideon/shadow_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds",
+     "textures/Argonia/Gideon/wet.dds",
+     "textures/Argonia/Gideon/wet_n.dds",
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidTerrace": {
+    "key": "Terrace",
+    "nif": "a8682b244c635a39299de4a26935ff4504b223f2c29fa6477e264d434742ef1d",
+    "nifBytes": 68037,
+    "cornerUnits": 1.6372077167054588e-05,
+    "shapes": 4,
+    "triangles": 1073,
+    "collision": 24,
+    "vertices": 2113,
+    "geometry": 65602,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds"
+    ]
+   },
+   "ARGGidRail": {
+    "key": "Rail",
+    "nif": "a4a9cfd28828d8b7f3d81dc74a826d54ea5d6662ef45ac174bfc6608128031d0",
+    "nifBytes": 46381,
+    "cornerUnits": 2.606846403703866e-06,
+    "shapes": 2,
+    "triangles": 1616,
+    "collision": 12,
+    "vertices": 1254,
+    "geometry": 44808,
+    "paths": [
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds"
+    ]
+   },
+   "ARGGidUrnPier": {
+    "key": "UrnPier",
+    "nif": "edba869ca187031d7955dab85ab1eea6b44e9c3d50754a033883d7d3c4275143",
+    "nifBytes": 20680,
+    "cornerUnits": 2.2619865095502997e-06,
+    "shapes": 2,
+    "triangles": 440,
+    "collision": 12,
+    "vertices": 588,
+    "geometry": 19104,
+    "paths": [
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidochrelightB": {
+    "key": "ochrelightB",
+    "nif": "05d331785ff86358acc22215cb2ed57f639a14c852d6583aa396f0d2399ece10",
+    "nifBytes": 148379,
+    "cornerUnits": 7.085319979186225e-06,
+    "shapes": 8,
+    "triangles": 3215,
+    "collision": 48,
+    "vertices": 4462,
+    "geometry": 144226,
+    "paths": [
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/ochre.dds",
+     "textures/Argonia/Gideon/ochre_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/quarry.dds",
+     "textures/Argonia/Gideon/quarry_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds"
+    ]
+   },
+   "ARGGidashlarentry": {
+    "key": "ashlarentry",
+    "nif": "953f4f4337ec1573d0d774eb611718a51a13ae01145555f9394e725949a05d62",
+    "nifBytes": 226564,
+    "cornerUnits": 7.780392412539513e-06,
+    "shapes": 6,
+    "triangles": 4671,
+    "collision": 36,
+    "vertices": 6973,
+    "geometry": 223270,
+    "paths": [
+     "textures/Argonia/Gideon/ashlar.dds",
+     "textures/Argonia/Gideon/ashlar_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/quarry.dds",
+     "textures/Argonia/Gideon/quarry_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds"
+    ]
+   },
+   "ARGGidCasement": {
+    "key": "Casement",
+    "nif": "a591d159ce599eb9bfcbf43cc78563c1f2dccca0cd6b12e6f75ac6c1ed994af2",
+    "nifBytes": 96645,
+    "cornerUnits": 5.992667320058457e-06,
+    "shapes": 6,
+    "triangles": 1835,
+    "collision": 12,
+    "vertices": 2951,
+    "geometry": 93638,
+    "paths": [
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/cedar.dds",
+     "textures/Argonia/Gideon/cedar_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/quarry.dds",
+     "textures/Argonia/Gideon/quarry_n.dds"
+    ]
+   },
+   "ARGGidashlarsolid": {
+    "key": "ashlarsolid",
+    "nif": "4e02a19cb6a4f71ea3d0a8d563517d7bec0773f2b48683359171d83cf356a7d0",
+    "nifBytes": 61634,
+    "cornerUnits": 7.085319979186225e-06,
+    "shapes": 4,
+    "triangles": 1694,
+    "collision": 12,
+    "vertices": 1756,
+    "geometry": 59332,
+    "paths": [
+     "textures/Argonia/Gideon/ashlar.dds",
+     "textures/Argonia/Gideon/ashlar_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds"
+    ]
+   },
+   "ARGGidochresolid": {
+    "key": "ochresolid",
+    "nif": "d4bfdb958b6f3e93f6cac6df373b300a6356855c701c322d061c0e4c8b2fed0c",
+    "nifBytes": 38139,
+    "cornerUnits": 7.085319979186225e-06,
+    "shapes": 4,
+    "triangles": 826,
+    "collision": 12,
+    "vertices": 1103,
+    "geometry": 35840,
+    "paths": [
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/ochre.dds",
+     "textures/Argonia/Gideon/ochre_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds"
+    ]
+   },
+   "ARGGidParty": {
+    "key": "Party",
+    "nif": "864e0db764565574d6bea5ca2fc629ff4196f4ab304def23401c0b81a1021d53",
+    "nifBytes": 4610,
+    "cornerUnits": 5.5482007254764e-06,
+    "shapes": 1,
+    "triangles": 44,
+    "collision": 12,
+    "vertices": 112,
+    "geometry": 3400,
+    "paths": [
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds"
+    ]
+   },
+   "ARGGidBackCourt48bbbb4b642b": {
+    "key": "BackCourt48bbbb4b642b",
+    "nif": "c32a1e3ec08243bd7f1e8f52daf0c586d910962892747ccfff50d4223b312566",
+    "nifBytes": 1683694,
+    "cornerUnits": 3.3051239458857534e-05,
+    "shapes": 11,
+    "triangles": 34850,
+    "collision": 204,
+    "vertices": 52414,
+    "geometry": 1676692,
+    "paths": [
+     "textures/Argonia/Gideon/brick.dds",
+     "textures/Argonia/Gideon/brick_n.dds",
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/fired.dds",
+     "textures/Argonia/Gideon/fired_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/ochre.dds",
+     "textures/Argonia/Gideon/ochre_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/plaster.dds",
+     "textures/Argonia/Gideon/plaster_n.dds",
+     "textures/Argonia/Gideon/smoked.dds",
+     "textures/Argonia/Gideon/smoked_n.dds"
+    ]
+   },
+   "ARGGidbricklight": {
+    "key": "bricklight",
+    "nif": "7faacf3185f3f124f27b6f9b34279e0fd0f6c80ac4c756eeb859c8368d3c7cf8",
+    "nifBytes": 229532,
+    "cornerUnits": 7.085319979186225e-06,
+    "shapes": 11,
+    "triangles": 5323,
+    "collision": 48,
+    "vertices": 6870,
+    "geometry": 224298,
+    "paths": [
+     "textures/Argonia/Gideon/brick.dds",
+     "textures/Argonia/Gideon/brick_n.dds",
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/ochre.dds",
+     "textures/Argonia/Gideon/ochre_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/quarry.dds",
+     "textures/Argonia/Gideon/quarry_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds"
+    ]
+   },
+   "ARGGidplasterlightB": {
+    "key": "plasterlightB",
+    "nif": "73ec34e3988b97dde0d4ca11c4b8840dd9aa6ca85dfebfcb2d7cdfcd9a0b744b",
+    "nifBytes": 222401,
+    "cornerUnits": 7.085319979186225e-06,
+    "shapes": 8,
+    "triangles": 4436,
+    "collision": 48,
+    "vertices": 6844,
+    "geometry": 218248,
+    "paths": [
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/cedar.dds",
+     "textures/Argonia/Gideon/cedar_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/plaster.dds",
+     "textures/Argonia/Gideon/plaster_n.dds",
+     "textures/Argonia/Gideon/quarry.dds",
+     "textures/Argonia/Gideon/quarry_n.dds"
+    ]
+   },
+   "ARGGidbrickentry": {
+    "key": "brickentry",
+    "nif": "0716577cbec9949ad34cd537b3403bee15d379f2d01ec50a1e9fae0a4c393cd6",
+    "nifBytes": 208479,
+    "cornerUnits": 7.780392412539513e-06,
+    "shapes": 6,
+    "triangles": 3986,
+    "collision": 36,
+    "vertices": 6474,
+    "geometry": 205188,
+    "paths": [
+     "textures/Argonia/Gideon/brick.dds",
+     "textures/Argonia/Gideon/brick_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/quarry.dds",
+     "textures/Argonia/Gideon/quarry_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds"
+    ]
+   },
+   "ARGGidplasterentry": {
+    "key": "plasterentry",
+    "nif": "03ef856472950147d3343933dad7061f72710af6d177c3c5767a4e93ac685f4d",
+    "nifBytes": 132510,
+    "cornerUnits": 7.780392412539513e-06,
+    "shapes": 6,
+    "triangles": 2230,
+    "collision": 36,
+    "vertices": 4137,
+    "geometry": 129216,
+    "paths": [
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/plaster.dds",
+     "textures/Argonia/Gideon/plaster_n.dds",
+     "textures/Argonia/Gideon/quarry.dds",
+     "textures/Argonia/Gideon/quarry_n.dds"
+    ]
+   },
+   "ARGGidbricksolid": {
+    "key": "bricksolid",
+    "nif": "50cea0684a591d1fe667933716a60db31507c00d2485a0f6367b07863dac28a1",
+    "nifBytes": 37137,
+    "cornerUnits": 7.085319979186225e-06,
+    "shapes": 4,
+    "triangles": 813,
+    "collision": 12,
+    "vertices": 1070,
+    "geometry": 34838,
+    "paths": [
+     "textures/Argonia/Gideon/brick.dds",
+     "textures/Argonia/Gideon/brick_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds"
+    ]
+   },
+   "ARGGidplastersolid": {
+    "key": "plastersolid",
+    "nif": "c3243686c9b1945c7244352cbaf2286aca77cdd95ff15da534a6a8c763861a57",
+    "nifBytes": 49184,
+    "cornerUnits": 7.085319979186225e-06,
+    "shapes": 3,
+    "triangles": 745,
+    "collision": 12,
+    "vertices": 1528,
+    "geometry": 47254,
+    "paths": [
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/plaster.dds",
+     "textures/Argonia/Gideon/plaster_n.dds"
+    ]
+   },
+   "ARGGidbricklightB": {
+    "key": "bricklightB",
+    "nif": "f12f5dc437b512a22723a906dec9643e1e4c9a0f33e35cbc5a5bf594bd3f924c",
+    "nifBytes": 231590,
+    "cornerUnits": 7.085319979186225e-06,
+    "shapes": 11,
+    "triangles": 5372,
+    "collision": 48,
+    "vertices": 6933,
+    "geometry": 226356,
+    "paths": [
+     "textures/Argonia/Gideon/brick.dds",
+     "textures/Argonia/Gideon/brick_n.dds",
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/ochre.dds",
+     "textures/Argonia/Gideon/ochre_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/quarry.dds",
+     "textures/Argonia/Gideon/quarry_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds"
+    ]
+   },
+   "ARGGidChimney": {
+    "key": "Chimney",
+    "nif": "3049e7078a88bbb075575636f0ad9040c95ad2c8baf5cb62386d716470efe32b",
+    "nifBytes": 40785,
+    "cornerUnits": 0.0,
+    "shapes": 4,
+    "triangles": 1024,
+    "collision": 0,
+    "vertices": 1176,
+    "geometry": 39072,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/brick.dds",
+     "textures/Argonia/Gideon/brick_n.dds",
+     "textures/Argonia/Gideon/fired.dds",
+     "textures/Argonia/Gideon/fired_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds"
+    ]
+   },
+   "ARGGidBackCourt6a311f0ba767": {
+    "key": "BackCourt6a311f0ba767",
+    "nif": "fe52f38e4987b0311825bcf675292b079906d3ee977069854b33b49c01cd01ff",
+    "nifBytes": 1705098,
+    "cornerUnits": 3.3051239458857534e-05,
+    "shapes": 11,
+    "triangles": 35496,
+    "collision": 204,
+    "vertices": 53040,
+    "geometry": 1698096,
+    "paths": [
+     "textures/Argonia/Gideon/brick.dds",
+     "textures/Argonia/Gideon/brick_n.dds",
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/fired.dds",
+     "textures/Argonia/Gideon/fired_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/ochre.dds",
+     "textures/Argonia/Gideon/ochre_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/plaster.dds",
+     "textures/Argonia/Gideon/plaster_n.dds",
+     "textures/Argonia/Gideon/smoked.dds",
+     "textures/Argonia/Gideon/smoked_n.dds"
+    ]
+   },
+   "ARGGidMarketRill": {
+    "key": "MarketRill",
+    "nif": "21d13501a236df9510294a9f883c168757d21dbe74e4ec4344ac08642c70c04e",
+    "nifBytes": 71091,
+    "cornerUnits": 0.0,
+    "shapes": 4,
+    "triangles": 1248,
+    "collision": 0,
+    "vertices": 2211,
+    "geometry": 69396,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/wet.dds",
+     "textures/Argonia/Gideon/wet_n.dds",
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidMarketOutfall": {
+    "key": "MarketOutfall",
+    "nif": "72d160032f36e03139cd50b2ef33e0828d011796d77a40d00c2e4c5d7ecfd4bb",
+    "nifBytes": 113844,
+    "cornerUnits": 9.385185222844202e-06,
+    "shapes": 3,
+    "triangles": 3230,
+    "collision": 12,
+    "vertices": 3305,
+    "geometry": 111920,
+    "paths": [
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/shadow.dds",
+     "textures/Argonia/Gideon/shadow_n.dds"
+    ]
+   },
+   "ARGGidMarketOutfallR": {
+    "key": "MarketOutfallR",
+    "nif": "e93d69142a5b14f5baa9aab0da1047c8e34e3988353a515474058c6c303ee34b",
+    "nifBytes": 116428,
+    "cornerUnits": 9.385185222844202e-06,
+    "shapes": 3,
+    "triangles": 3264,
+    "collision": 12,
+    "vertices": 3390,
+    "geometry": 114504,
+    "paths": [
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/shadow.dds",
+     "textures/Argonia/Gideon/shadow_n.dds"
+    ]
+   },
+   "ARGGidColonnade": {
+    "key": "Colonnade",
+    "nif": "37e8f1448282cacf968487046c755fc75591521034f977c375ab24cbc6d19271",
+    "nifBytes": 160982,
+    "cornerUnits": 2.6024684710337595e-06,
+    "shapes": 4,
+    "triangles": 3815,
+    "collision": 24,
+    "vertices": 4845,
+    "geometry": 158550,
+    "paths": [
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds",
+     "textures/Argonia/Gideon/ochre.dds",
+     "textures/Argonia/Gideon/ochre_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidMarketWalk": {
+    "key": "MarketWalk",
+    "nif": "7cd63a68f1d5c26b5d3fedbc19188f342b28ffc9b7413d977c4359b11e97610c",
+    "nifBytes": 373097,
+    "cornerUnits": 9.274630489273208e-06,
+    "shapes": 8,
+    "triangles": 8177,
+    "collision": 48,
+    "vertices": 11425,
+    "geometry": 368962,
+    "paths": [
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/cedar.dds",
+     "textures/Argonia/Gideon/cedar_n.dds",
+     "textures/Argonia/Gideon/drift.dds",
+     "textures/Argonia/Gideon/drift_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/fired.dds",
+     "textures/Argonia/Gideon/fired_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/smoked.dds",
+     "textures/Argonia/Gideon/smoked_n.dds"
+    ]
+   },
+   "ARGGidRainRail": {
+    "key": "RainRail",
+    "nif": "355bd0d0f998bcd222fc368cec19807928f1a75d219f0dc3aa51192c0ac9b96a",
+    "nifBytes": 53882,
+    "cornerUnits": 0.0,
+    "shapes": 2,
+    "triangles": 1108,
+    "collision": 0,
+    "vertices": 1652,
+    "geometry": 52904,
+    "paths": [
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds"
+    ]
+   },
+   "ARGGidMarketStall": {
+    "key": "MarketStall",
+    "nif": "ff9d06e7d73ccd6d1c3182293dd60aaa1a7bd159f0cbee606cb02451a3649342",
+    "nifBytes": 82771,
+    "cornerUnits": 2.3221396022131097e-06,
+    "shapes": 6,
+    "triangles": 1815,
+    "collision": 12,
+    "vertices": 2460,
+    "geometry": 79770,
+    "paths": [
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/damp.dds",
+     "textures/Argonia/Gideon/damp_n.dds",
+     "textures/Argonia/Gideon/drift.dds",
+     "textures/Argonia/Gideon/drift_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds"
+    ]
+   },
+   "ARGGidWallLamp": {
+    "key": "WallLamp",
+    "nif": "b981951399fad587486a75b6d6577ddc5c6816379f4e7224c34db1273f86f170",
+    "nifBytes": 93862,
+    "cornerUnits": 0.0,
+    "shapes": 3,
+    "triangles": 1990,
+    "collision": 0,
+    "vertices": 2878,
+    "geometry": 92524,
+    "paths": [
+     "textures/Argonia/Gideon/amber.dds",
+     "textures/Argonia/Gideon/amber_n.dds",
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds"
+    ]
+   },
+   "ARGGidMarketL": {
+    "key": "MarketL",
+    "nif": "e258deb8195c8551b7c983183d94346660cbbe93e913f10dbec7da5a99332953",
+    "nifBytes": 50103,
+    "cornerUnits": 5.103370382357627e-06,
+    "shapes": 4,
+    "triangles": 1240,
+    "collision": 12,
+    "vertices": 1442,
+    "geometry": 47816,
+    "paths": [
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/cedar.dds",
+     "textures/Argonia/Gideon/cedar_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds"
+    ]
+   },
+   "ARGGidMarketR": {
+    "key": "MarketR",
+    "nif": "f80504c91f9678bc537c01c6b2bd925ac77308dec9f0d2a8f579af3d376afbe3",
+    "nifBytes": 112622,
+    "cornerUnits": 8.913096121381089e-06,
+    "shapes": 6,
+    "triangles": 2907,
+    "collision": 48,
+    "vertices": 3277,
+    "geometry": 109198,
+    "paths": [
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/cedar.dds",
+     "textures/Argonia/Gideon/cedar_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds"
+    ]
+   },
+   "ARGGidBackCourt96ddeddcb2f1": {
+    "key": "BackCourt96ddeddcb2f1",
+    "nif": "491bc3e3de5b63a6a2edcdd184ecdf6b713f5368e55808ebf2e68b8da65b1e27",
+    "nifBytes": 1693316,
+    "cornerUnits": 3.3051239458857534e-05,
+    "shapes": 11,
+    "triangles": 34937,
+    "collision": 204,
+    "vertices": 52739,
+    "geometry": 1686314,
+    "paths": [
+     "textures/Argonia/Gideon/brick.dds",
+     "textures/Argonia/Gideon/brick_n.dds",
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/fired.dds",
+     "textures/Argonia/Gideon/fired_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/ochre.dds",
+     "textures/Argonia/Gideon/ochre_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/plaster.dds",
+     "textures/Argonia/Gideon/plaster_n.dds",
+     "textures/Argonia/Gideon/smoked.dds",
+     "textures/Argonia/Gideon/smoked_n.dds"
+    ]
+   },
+   "ARGGidBackCourt3f4ab9a6539c": {
+    "key": "BackCourt3f4ab9a6539c",
+    "nif": "39f233866ab24e844592e7b417ed5b23b5bb4bdd17087e6070a7d53b8ecbd87e",
+    "nifBytes": 1687278,
+    "cornerUnits": 3.3051239458857534e-05,
+    "shapes": 11,
+    "triangles": 35368,
+    "collision": 204,
+    "vertices": 52431,
+    "geometry": 1680276,
+    "paths": [
+     "textures/Argonia/Gideon/brick.dds",
+     "textures/Argonia/Gideon/brick_n.dds",
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/fired.dds",
+     "textures/Argonia/Gideon/fired_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/ochre.dds",
+     "textures/Argonia/Gideon/ochre_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/plaster.dds",
+     "textures/Argonia/Gideon/plaster_n.dds",
+     "textures/Argonia/Gideon/smoked.dds",
+     "textures/Argonia/Gideon/smoked_n.dds"
+    ]
+   }
+  },
+  "far": {
+   "ARGGidFlagBand_worn_5000_4900_736_580_0": {
+    "key": "FlagBand_worn_5000_4900_736_580_0",
+    "nif": "7cc1adc65c13128839c4f661a492bc6883197bf718df617ba12f9676d2fb2ae1",
+    "nifBytes": 1855,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_worn_5000_4900_736_580_1": {
+    "key": "FlagBand_worn_5000_4900_736_580_1",
+    "nif": "9a0c1bf38c0c588475b1c1e43acab7374d9de31908646b688ec6cbd3c3dff446",
+    "nifBytes": 1855,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_patina_5000_4700_865_628_0": {
+    "key": "FlagBand_patina_5000_4700_865_628_0",
+    "nif": "44e854225b214d52706e15975343aad3e27b3021d1a89211145f731ef98d54ed",
+    "nifBytes": 1861,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_patina_5000_4700_865_628_1": {
+    "key": "FlagBand_patina_5000_4700_865_628_1",
+    "nif": "08b296e21fd836f2a40529aa45f062c39c133d90c5ef048ddafd466b25890cc7",
+    "nifBytes": 1861,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_worn_5000_4000_868_688_1": {
+    "key": "FlagBand_worn_5000_4000_868_688_1",
+    "nif": "f08ff0a4579d5dc3b4a8786b98272cff6da51636341a0a61c5be1ff598d936a8",
+    "nifBytes": 1855,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_worn_5000_4000_868_688_0": {
+    "key": "FlagBand_worn_5000_4000_868_688_0",
+    "nif": "853b37323d04fde39e7103bb66c1786bc9345f24e9f2e678859be7f97a6a2de3",
+    "nifBytes": 1855,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_patina_5000_3160_818_748_1": {
+    "key": "FlagBand_patina_5000_3160_818_748_1",
+    "nif": "686d5c5c670d0e567dd91c0aa7db39da74280bb08742f7093bfbc6863e3ea677",
+    "nifBytes": 1861,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_patina_5000_3160_818_748_0": {
+    "key": "FlagBand_patina_5000_3160_818_748_0",
+    "nif": "06270d040d3e8a0ed5cc71e370a340d5f27240b08bb7256f32df467931bca881",
+    "nifBytes": 1861,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_basalt_5000_1040_724_780_0": {
+    "key": "FlagBand_basalt_5000_1040_724_780_0",
+    "nif": "982921d85372db9b155e02185b85b63c8ec7c8b16d2111d1063a7c73b8283da5",
+    "nifBytes": 1861,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_basalt_5000_1040_724_780_1": {
+    "key": "FlagBand_basalt_5000_1040_724_780_1",
+    "nif": "fa4ad41c85528473b97ccda9582b877f759b0cfcf7c466b500414cae04b265f3",
+    "nifBytes": 1861,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_freestone_5000_2760_721_560_0": {
+    "key": "FlagBand_freestone_5000_2760_721_560_0",
+    "nif": "70d2b22b14861329ccf0185932289a8aad8d91a65059a938c9f386092d930348",
+    "nifBytes": 1870,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_freestone_5000_2760_721_560_1": {
+    "key": "FlagBand_freestone_5000_2760_721_560_1",
+    "nif": "80dba70e64e8aa87113489d167d85b7041db24418f789654945a26a4acef686c",
+    "nifBytes": 1870,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_patina_5000_3440_738_642_1": {
+    "key": "FlagBand_patina_5000_3440_738_642_1",
+    "nif": "743bc1ce72bf3f5f4e7edd0e90369128bb022728d91697047a2b06d6291007f9",
+    "nifBytes": 1861,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_patina_5000_3440_738_642_0": {
+    "key": "FlagBand_patina_5000_3440_738_642_0",
+    "nif": "0274cfa9e629a253f1790ff03e9612755153ca986b73e5ea3e777956137ac150",
+    "nifBytes": 1861,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_worn_5000_4000_799_577_1": {
+    "key": "FlagBand_worn_5000_4000_799_577_1",
+    "nif": "298ce7b0ff39f572b41cbb72591ce9ad81f7656f9d5d06a4976c5d752126ac49",
+    "nifBytes": 1855,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_worn_5000_4000_799_577_0": {
+    "key": "FlagBand_worn_5000_4000_799_577_0",
+    "nif": "ab9632b34b073193f687a8a58bdc3436591be94f02fa79a8df2006ba2ca1e389",
+    "nifBytes": 1855,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_basalt_4847_1760_743_540_0": {
+    "key": "FlagBand_basalt_4847_1760_743_540_0",
+    "nif": "939bcfa6d417d3cdb81966bbfe3079175021727f8892d6f3b39f19366fb2b6fc",
+    "nifBytes": 1861,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_basalt_4847_1760_743_540_1": {
+    "key": "FlagBand_basalt_4847_1760_743_540_1",
+    "nif": "812c025f2115a860cc39a370af240d5a6e9e9a8e864771d0635db115d1365af5",
+    "nifBytes": 1861,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_basalt_4846_1760_743_540_0": {
+    "key": "FlagBand_basalt_4846_1760_743_540_0",
+    "nif": "e728a300a381f88bfa660bcb8a210e2e1af323d3f5e2f2717c348d160f153736",
+    "nifBytes": 1861,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_basalt_4846_1760_743_540_1": {
+    "key": "FlagBand_basalt_4846_1760_743_540_1",
+    "nif": "6d288d64b4c4dc3116926ae2fda6be152c6653a24e1cd98f48034f0890cffffb",
+    "nifBytes": 1861,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_ivory_4847_4640_787_700_0": {
+    "key": "FlagBand_ivory_4847_4640_787_700_0",
+    "nif": "5d28f44f9d8dbe8b53642acbe160f8494a4ff9d89d22d7841b867f0392fec7ba",
+    "nifBytes": 1858,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_ivory_4847_4640_787_700_1": {
+    "key": "FlagBand_ivory_4847_4640_787_700_1",
+    "nif": "b6a15b695c4baf74cc322e8b9c0b815394b98c76a54f57ddfc86afa0067f4447",
+    "nifBytes": 1858,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_ivory_4846_4640_787_700_0": {
+    "key": "FlagBand_ivory_4846_4640_787_700_0",
+    "nif": "ebc16deb00e73cb6d92657ad61f17b87e9fdd9eeda69a0f6074e3a77e5694322",
+    "nifBytes": 1858,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_ivory_4846_4640_787_700_1": {
+    "key": "FlagBand_ivory_4846_4640_787_700_1",
+    "nif": "a143ba383565aaa92040e6e42d0c187e5cbcb4ce505a0be5ec68976a8691a670",
+    "nifBytes": 1858,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_patina_4847_4320_794_670_1": {
+    "key": "FlagBand_patina_4847_4320_794_670_1",
+    "nif": "0af485af6936db62a3cbc07627e5f41dce5d46d4d9fe8a3a04b3d7c5ffe928c8",
+    "nifBytes": 1861,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_patina_4847_4320_794_670_0": {
+    "key": "FlagBand_patina_4847_4320_794_670_0",
+    "nif": "fb3ba91b75c703ff12e246b3784b5c96497bb25c498e94a33b852340e33d956f",
+    "nifBytes": 1861,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_patina_4846_4320_794_670_1": {
+    "key": "FlagBand_patina_4846_4320_794_670_1",
+    "nif": "17ea615b83ba36bbc4e95b121b55bef5ab5a634c32f7486385c38238d9fd44d5",
+    "nifBytes": 1861,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_patina_4846_4320_794_670_0": {
+    "key": "FlagBand_patina_4846_4320_794_670_0",
+    "nif": "b810dc142b034e603aaa013bf1f6c5ad6e503209560ee3d9e2772ba733dde3c6",
+    "nifBytes": 1861,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_worn_4847_4980_830_713_1": {
+    "key": "FlagBand_worn_4847_4980_830_713_1",
+    "nif": "dba2ae7bcc41f0793e7e48085569cf506e0f50d756b5bca70096d7d680f09101",
+    "nifBytes": 1855,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_worn_4847_4980_830_713_0": {
+    "key": "FlagBand_worn_4847_4980_830_713_0",
+    "nif": "a07c629c41822b8f90f9ae76992b40f867d4f867f797c50e9f76f4baa160d84f",
+    "nifBytes": 1855,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_worn_4846_4980_830_713_1": {
+    "key": "FlagBand_worn_4846_4980_830_713_1",
+    "nif": "ffddef5eb2527cfc769e839c28e2b743c7a92379eaec04a2bffcaf780e9dd0ee",
+    "nifBytes": 1855,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_worn_4846_4980_830_713_0": {
+    "key": "FlagBand_worn_4846_4980_830_713_0",
+    "nif": "bed8bc76a4370f56ff64df0dbe14d8251e69e944f499c4796665ca54e0b05f23",
+    "nifBytes": 1855,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_basalt_4847_3100_743_540_0": {
+    "key": "FlagBand_basalt_4847_3100_743_540_0",
+    "nif": "f1df3ed0861fafa0b29fcabfc12c8070426356c1cc0f34c44f18d2c8bc537079",
+    "nifBytes": 1861,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_basalt_4847_3100_743_540_1": {
+    "key": "FlagBand_basalt_4847_3100_743_540_1",
+    "nif": "3035208a52a1e1fbb76b20ddf449c42383e8d58cc8720a92050a676e505bebfc",
+    "nifBytes": 1861,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_basalt_4846_3100_743_540_0": {
+    "key": "FlagBand_basalt_4846_3100_743_540_0",
+    "nif": "c06d5c5700705e7f9dd67bbf784eb8167d1529cea656c60542e87c4e8c719798",
+    "nifBytes": 1861,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds"
+    ]
+   },
+   "ARGGidFlagBand_basalt_4846_3100_743_540_1": {
+    "key": "FlagBand_basalt_4846_3100_743_540_1",
+    "nif": "2847c8a5a9c89005eb57abc4c316a6237a012c34f008dec7eb44861c5421ae25",
+    "nifBytes": 1861,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 20,
+    "collision": 0,
+    "vertices": 40,
+    "geometry": 1240,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds"
+    ]
+   },
+   "ARGGidPlinth": {
+    "key": "Plinth",
+    "nif": "12a1ec3975642091dbbfa1137e88d402ab05ef41f4884340932afea6ced10c58",
+    "nifBytes": 2699,
+    "cornerUnits": 0.0,
+    "shapes": 2,
+    "triangles": 24,
+    "collision": 0,
+    "vertices": 56,
+    "geometry": 1712,
+    "paths": [
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds"
+    ]
+   },
+   "ARGGidPaired": {
+    "key": "Paired",
+    "nif": "23b04ab8c958a7a3910ad27c86450a17f10f81099d966981dcccffb4c49a1281",
+    "nifBytes": 58782,
+    "cornerUnits": 0.0,
+    "shapes": 6,
+    "triangles": 894,
+    "collision": 0,
+    "vertices": 1821,
+    "geometry": 56352,
+    "paths": [
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/glaze.dds",
+     "textures/Argonia/Gideon/glaze_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds",
+     "textures/Argonia/Gideon/ochre.dds",
+     "textures/Argonia/Gideon/ochre_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidCornice": {
+    "key": "Cornice",
+    "nif": "bd71699874c2f7dd89cb6544385caedafa67d0cc0d7e9a5679a3730579701c98",
+    "nifBytes": 9761,
+    "cornerUnits": 0.0,
+    "shapes": 3,
+    "triangles": 132,
+    "collision": 0,
+    "vertices": 272,
+    "geometry": 8408,
+    "paths": [
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidochreentry": {
+    "key": "ochreentry",
+    "nif": "909515364f30e4a9401c1e6d831d2b50b34a9ffd5a2cbbf52659ec06a2d1100d",
+    "nifBytes": 27215,
+    "cornerUnits": 0.0,
+    "shapes": 5,
+    "triangles": 400,
+    "collision": 0,
+    "vertices": 812,
+    "geometry": 25136,
+    "paths": [
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/ochre.dds",
+     "textures/Argonia/Gideon/ochre_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/quarry.dds",
+     "textures/Argonia/Gideon/quarry_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds"
+    ]
+   },
+   "ARGGidLeaf": {
+    "key": "Leaf",
+    "nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "nifBytes": 7409,
+    "cornerUnits": 0.0,
+    "shapes": 2,
+    "triangles": 84,
+    "collision": 0,
+    "vertices": 212,
+    "geometry": 6440,
+    "paths": [
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds"
+    ]
+   },
+   "ARGGidGrille": {
+    "key": "Grille",
+    "nif": "7fe53aa444ee92f81497813e62383ff7665d26856c60d30cbeeec4ec0de216ec",
+    "nifBytes": 33850,
+    "cornerUnits": 0.0,
+    "shapes": 10,
+    "triangles": 440,
+    "collision": 0,
+    "vertices": 976,
+    "geometry": 29968,
+    "paths": [
+     "textures/Argonia/Gideon/ashlar.dds",
+     "textures/Argonia/Gideon/ashlar_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/ochre.dds",
+     "textures/Argonia/Gideon/ochre_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/quarry.dds",
+     "textures/Argonia/Gideon/quarry_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds"
+    ]
+   },
+   "ARGGidashlarlight": {
+    "key": "ashlarlight",
+    "nif": "410dc8cc7aeaba709536d1c5e19a38870342f9bddcaba6ab1a7e25a24d80d055",
+    "nifBytes": 30421,
+    "cornerUnits": 0.0,
+    "shapes": 9,
+    "triangles": 404,
+    "collision": 0,
+    "vertices": 874,
+    "geometry": 26896,
+    "paths": [
+     "textures/Argonia/Gideon/ashlar.dds",
+     "textures/Argonia/Gideon/ashlar_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/ochre.dds",
+     "textures/Argonia/Gideon/ochre_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/quarry.dds",
+     "textures/Argonia/Gideon/quarry_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds"
+    ]
+   },
+   "ARGGidHip3x3": {
+    "key": "Hip3x3",
+    "nif": "108303611f456501353f85cd1d927e598fe42eeac8dad80eea399cea13cc001d",
+    "nifBytes": 206145,
+    "cornerUnits": 0.0,
+    "shapes": 3,
+    "triangles": 2298,
+    "collision": 0,
+    "vertices": 6822,
+    "geometry": 204804,
+    "paths": [
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/fired.dds",
+     "textures/Argonia/Gideon/fired_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds"
+    ]
+   },
+   "ARGGidPronaos": {
+    "key": "Pronaos",
+    "nif": "73f919b8f54ff4a1b8864a1dc2d830841c25d4a747fec835ebc9825a77bc7950",
+    "nifBytes": 159668,
+    "cornerUnits": 0.0,
+    "shapes": 5,
+    "triangles": 2736,
+    "collision": 0,
+    "vertices": 5042,
+    "geometry": 157592,
+    "paths": [
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/flags.dds",
+     "textures/Argonia/Gideon/flags_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidFixed9d7f05e65d0535fd": {
+    "key": "Fixed9d7f05e65d0535fd",
+    "nif": "33e1a846ddb3ca33cceb7a736c5cfc35b7bcc6af9283a3c758df4422e24c7229",
+    "nifBytes": 84542,
+    "cornerUnits": 0.0,
+    "shapes": 5,
+    "triangles": 1428,
+    "collision": 0,
+    "vertices": 2639,
+    "geometry": 82460,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidFixed9d980f905c2c9c74": {
+    "key": "Fixed9d980f905c2c9c74",
+    "nif": "e86cd0445e50e5a72b82d7250a501f180ab4b1612ebf1c3e4c392846a399c071",
+    "nifBytes": 68578,
+    "cornerUnits": 0.0,
+    "shapes": 5,
+    "triangles": 1152,
+    "collision": 0,
+    "vertices": 2128,
+    "geometry": 66496,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidProcessionLeft_e623822b2": {
+    "key": "ProcessionLeft",
+    "nif": "0289173c6447b9baa2a1b5279bb38de781ed2b80e83d882d0932e3b83f2be429",
+    "nifBytes": 13568,
+    "cornerUnits": 0.0,
+    "shapes": 5,
+    "triangles": 168,
+    "collision": 0,
+    "vertices": 374,
+    "geometry": 11480,
+    "paths": [
+     "textures/Argonia/Gideon/ashlar.dds",
+     "textures/Argonia/Gideon/ashlar_n.dds",
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidFixed96bc72af7aeabf83": {
+    "key": "Fixed96bc72af7aeabf83",
+    "nif": "f474be8d588afcfb8c9e576a1ff6c8be7ba38859fccf81642b514a36389db587",
+    "nifBytes": 24600,
+    "cornerUnits": 0.0,
+    "shapes": 5,
+    "triangles": 336,
+    "collision": 0,
+    "vertices": 732,
+    "geometry": 22512,
+    "paths": [
+     "textures/Argonia/Gideon/ashlar.dds",
+     "textures/Argonia/Gideon/ashlar_n.dds",
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidProcessionLamp": {
+    "key": "ProcessionLamp",
+    "nif": "f0fefe00683624c09b1679bacb1603595fed00e1a33a0c471bc1aed3ae261e2e",
+    "nifBytes": 17627,
+    "cornerUnits": 0.0,
+    "shapes": 7,
+    "triangles": 236,
+    "collision": 0,
+    "vertices": 479,
+    "geometry": 14828,
+    "paths": [
+     "textures/Argonia/Gideon/amber.dds",
+     "textures/Argonia/Gideon/amber_n.dds",
+     "textures/Argonia/Gideon/ashlar.dds",
+     "textures/Argonia/Gideon/ashlar_n.dds",
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidProcessionArch": {
+    "key": "ProcessionArch",
+    "nif": "7a764bc04834c818458df85a698be3ca928e66f47f4fe6cd68366fb2a1d727b7",
+    "nifBytes": 23897,
+    "cornerUnits": 0.0,
+    "shapes": 6,
+    "triangles": 360,
+    "collision": 0,
+    "vertices": 689,
+    "geometry": 21452,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds",
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidIvy_f8dfac7cd": {
+    "key": "Ivy",
+    "nif": "a750dd0cf584a9cc2bb4752719d9239158d875917cdcaa3aa47b52d7f5e7087b",
+    "nifBytes": 14186,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 218,
+    "collision": 0,
+    "vertices": 436,
+    "geometry": 13516,
+    "paths": [
+     "textures/Argonia/Gideon/leafcards.dds",
+     "textures/Argonia/Gideon/leafcards_n.dds"
+    ]
+   },
+   "ARGGidIvy_8b920b291": {
+    "key": "Ivy",
+    "nif": "1df85ca748b820283817f2e868ac90e86239c7dc27bc76d71638936022412f31",
+    "nifBytes": 14186,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 218,
+    "collision": 0,
+    "vertices": 436,
+    "geometry": 13516,
+    "paths": [
+     "textures/Argonia/Gideon/leafcards.dds",
+     "textures/Argonia/Gideon/leafcards_n.dds"
+    ]
+   },
+   "ARGGidIvy_10302c86c": {
+    "key": "Ivy",
+    "nif": "5a0deffb3dd18c3fb8102e27f838a8aff32aaf150b25a81cc23b91e18edf966c",
+    "nifBytes": 14186,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 218,
+    "collision": 0,
+    "vertices": 436,
+    "geometry": 13516,
+    "paths": [
+     "textures/Argonia/Gideon/leafcards.dds",
+     "textures/Argonia/Gideon/leafcards_n.dds"
+    ]
+   },
+   "ARGGidIvy_4466f7999": {
+    "key": "Ivy",
+    "nif": "22b4fd5b47bfbecb5835b034275e0e23dbb0f76d1cce756c7c603016c6e7c619",
+    "nifBytes": 14186,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 218,
+    "collision": 0,
+    "vertices": 436,
+    "geometry": 13516,
+    "paths": [
+     "textures/Argonia/Gideon/leafcards.dds",
+     "textures/Argonia/Gideon/leafcards_n.dds"
+    ]
+   },
+   "ARGGidIvy_e65e9dfd7": {
+    "key": "Ivy",
+    "nif": "ff8f73ea54d12924e3fd6318e3fe32b4576d52f8d009bb2f41fd2815a4f69e09",
+    "nifBytes": 14186,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 218,
+    "collision": 0,
+    "vertices": 436,
+    "geometry": 13516,
+    "paths": [
+     "textures/Argonia/Gideon/leafcards.dds",
+     "textures/Argonia/Gideon/leafcards_n.dds"
+    ]
+   },
+   "ARGGidProcessionRight_e623822b2": {
+    "key": "ProcessionRight",
+    "nif": "04f771641409c50bd86c423fcf24547a7cfd72a49fd90297ce43fe46d6f2b0ad",
+    "nifBytes": 13736,
+    "cornerUnits": 0.0,
+    "shapes": 5,
+    "triangles": 168,
+    "collision": 0,
+    "vertices": 380,
+    "geometry": 11648,
+    "paths": [
+     "textures/Argonia/Gideon/ashlar.dds",
+     "textures/Argonia/Gideon/ashlar_n.dds",
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidProcessionRunoff": {
+    "key": "ProcessionRunoff",
+    "nif": "709ec261485c6780402d0990958dae7b76d2709cf6a3e00224383e7346497b63",
+    "nifBytes": 162777,
+    "cornerUnits": 0.0,
+    "shapes": 6,
+    "triangles": 2508,
+    "collision": 0,
+    "vertices": 5190,
+    "geometry": 160368,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/damp.dds",
+     "textures/Argonia/Gideon/damp_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/wet.dds",
+     "textures/Argonia/Gideon/wet_n.dds",
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidProcessionSeat_a15e2876e": {
+    "key": "ProcessionSeat",
+    "nif": "e5c95240900a35c83532a1197675efdccf9762deda03285faf8c6226558f4bd3",
+    "nifBytes": 20914,
+    "cornerUnits": 0.0,
+    "shapes": 3,
+    "triangles": 300,
+    "collision": 0,
+    "vertices": 634,
+    "geometry": 19552,
+    "paths": [
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidProcessionSeat_3d908128c": {
+    "key": "ProcessionSeat",
+    "nif": "61b0874df6853df7449d50f8640e523d04a497ccacb14cacd8a1a4c639f4f28d",
+    "nifBytes": 20914,
+    "cornerUnits": 0.0,
+    "shapes": 3,
+    "triangles": 300,
+    "collision": 0,
+    "vertices": 634,
+    "geometry": 19552,
+    "paths": [
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidFixed6b31c64417959267": {
+    "key": "Fixed6b31c64417959267",
+    "nif": "83b6dec3801c0201fb1d406bafce98c013069f0669174a4b173ccd0e6a7aaffd",
+    "nifBytes": 68578,
+    "cornerUnits": 0.0,
+    "shapes": 5,
+    "triangles": 1152,
+    "collision": 0,
+    "vertices": 2128,
+    "geometry": 66496,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidFixed6d4a8ad12dc7cdf1": {
+    "key": "Fixed6d4a8ad12dc7cdf1",
+    "nif": "1a2c9bc89acef3fe770eb0d294d5671b50e2c33c7984d2b91d6d0e06219adeb2",
+    "nifBytes": 35330,
+    "cornerUnits": 0.0,
+    "shapes": 5,
+    "triangles": 576,
+    "collision": 0,
+    "vertices": 1064,
+    "geometry": 33248,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidFixed59652cd077b4d074": {
+    "key": "Fixed59652cd077b4d074",
+    "nif": "f9824b3779b3c293539f9c54a6a821484ec268a7565c3df41a39e9df8f5d0d09",
+    "nifBytes": 24600,
+    "cornerUnits": 0.0,
+    "shapes": 5,
+    "triangles": 336,
+    "collision": 0,
+    "vertices": 732,
+    "geometry": 22512,
+    "paths": [
+     "textures/Argonia/Gideon/ashlar.dds",
+     "textures/Argonia/Gideon/ashlar_n.dds",
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidProcessionHingee23f81566a": {
+    "key": "ProcessionHingee23f81566a",
+    "nif": "de1994af5c23110f84ebe6d529a5e3f4a73b1bb192cb3e47d6763f5cf13bdaf3",
+    "nifBytes": 191881,
+    "cornerUnits": 0.0,
+    "shapes": 12,
+    "triangles": 2952,
+    "collision": 0,
+    "vertices": 6056,
+    "geometry": 187280,
+    "paths": [
+     "textures/Argonia/Gideon/ashlar.dds",
+     "textures/Argonia/Gideon/ashlar_n.dds",
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/damp.dds",
+     "textures/Argonia/Gideon/damp_n.dds",
+     "textures/Argonia/Gideon/fired.dds",
+     "textures/Argonia/Gideon/fired_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/shadow.dds",
+     "textures/Argonia/Gideon/shadow_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds",
+     "textures/Argonia/Gideon/wet.dds",
+     "textures/Argonia/Gideon/wet_n.dds",
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidTerrace": {
+    "key": "Terrace",
+    "nif": "0265bee5a05b748c93b6d5d163f4f4f82244ae367219f56136dfa913188b5648",
+    "nifBytes": 22700,
+    "cornerUnits": 0.0,
+    "shapes": 4,
+    "triangles": 324,
+    "collision": 0,
+    "vertices": 680,
+    "geometry": 20984,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds"
+    ]
+   },
+   "ARGGidRail": {
+    "key": "Rail",
+    "nif": "26d4f5962d9e7eac1cdeaf645304696a8c94ede83103bb660e12d0d4553d5ea4",
+    "nifBytes": 21462,
+    "cornerUnits": 0.0,
+    "shapes": 2,
+    "triangles": 472,
+    "collision": 0,
+    "vertices": 630,
+    "geometry": 20472,
+    "paths": [
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds"
+    ]
+   },
+   "ARGGidUrnPier": {
+    "key": "UrnPier",
+    "nif": "edc3faa651db7dbc5385b3b54ad2fec9abf22f5336756e1b99f969d97d0b1b98",
+    "nifBytes": 7173,
+    "cornerUnits": 0.0,
+    "shapes": 2,
+    "triangles": 106,
+    "collision": 0,
+    "vertices": 198,
+    "geometry": 6180,
+    "paths": [
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidochrelightB": {
+    "key": "ochrelightB",
+    "nif": "80faf9bfea5d2c2c538dff84084d7f93a612c4222e6ac79fb697ffcf57d46a5f",
+    "nifBytes": 30114,
+    "cornerUnits": 0.0,
+    "shapes": 8,
+    "triangles": 404,
+    "collision": 0,
+    "vertices": 876,
+    "geometry": 26952,
+    "paths": [
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/ochre.dds",
+     "textures/Argonia/Gideon/ochre_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/quarry.dds",
+     "textures/Argonia/Gideon/quarry_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds"
+    ]
+   },
+   "ARGGidashlarentry": {
+    "key": "ashlarentry",
+    "nif": "477a43ea3a0db3d7f0645732317f72513c4096604839265f2d4e576e4762cea6",
+    "nifBytes": 27778,
+    "cornerUnits": 0.0,
+    "shapes": 5,
+    "triangles": 400,
+    "collision": 0,
+    "vertices": 832,
+    "geometry": 25696,
+    "paths": [
+     "textures/Argonia/Gideon/ashlar.dds",
+     "textures/Argonia/Gideon/ashlar_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/quarry.dds",
+     "textures/Argonia/Gideon/quarry_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds"
+    ]
+   },
+   "ARGGidCasement": {
+    "key": "Casement",
+    "nif": "8d84b4e7e5ec0241d211b732b142bb5c2bf62e332576668abb31b5884d3d948d",
+    "nifBytes": 15040,
+    "cornerUnits": 0.0,
+    "shapes": 3,
+    "triangles": 192,
+    "collision": 0,
+    "vertices": 448,
+    "geometry": 13696,
+    "paths": [
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/quarry.dds",
+     "textures/Argonia/Gideon/quarry_n.dds"
+    ]
+   },
+   "ARGGidashlarsolid": {
+    "key": "ashlarsolid",
+    "nif": "bd77a10fbc6d62fb681214ce5a18b5f3f128a71f081c31b93bf34639e963770e",
+    "nifBytes": 8679,
+    "cornerUnits": 0.0,
+    "shapes": 4,
+    "triangles": 96,
+    "collision": 0,
+    "vertices": 228,
+    "geometry": 6960,
+    "paths": [
+     "textures/Argonia/Gideon/ashlar.dds",
+     "textures/Argonia/Gideon/ashlar_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds"
+    ]
+   },
+   "ARGGidochresolid": {
+    "key": "ochresolid",
+    "nif": "6685d281eccf7a6703cb32a012d8058abda15c1c4d1a40b52b2bcf0219794fa7",
+    "nifBytes": 9068,
+    "cornerUnits": 0.0,
+    "shapes": 4,
+    "triangles": 96,
+    "collision": 0,
+    "vertices": 242,
+    "geometry": 7352,
+    "paths": [
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/ochre.dds",
+     "textures/Argonia/Gideon/ochre_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds"
+    ]
+   },
+   "ARGGidParty": {
+    "key": "Party",
+    "nif": "21f429d07affcc2a65eae4b803a7056a0ad6c26e1fdd448dd1dfa92b8c484677",
+    "nifBytes": 1595,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 12,
+    "collision": 0,
+    "vertices": 32,
+    "geometry": 968,
+    "paths": [
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds"
+    ]
+   },
+   "ARGGidBackCourt48bbbb4b642b": {
+    "key": "BackCourt48bbbb4b642b",
+    "nif": "15c90b1e9eb97927b1446de7fa892caa0f332e8a5e947fa4d3f2dbc9d0262cd8",
+    "nifBytes": 290453,
+    "cornerUnits": 0.0,
+    "shapes": 10,
+    "triangles": 3919,
+    "collision": 0,
+    "vertices": 9395,
+    "geometry": 286574,
+    "paths": [
+     "textures/Argonia/Gideon/brick.dds",
+     "textures/Argonia/Gideon/brick_n.dds",
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/fired.dds",
+     "textures/Argonia/Gideon/fired_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/ochre.dds",
+     "textures/Argonia/Gideon/ochre_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/plaster.dds",
+     "textures/Argonia/Gideon/plaster_n.dds"
+    ]
+   },
+   "ARGGidbricklight": {
+    "key": "bricklight",
+    "nif": "529dcd70f10af3ed254084041d854ab07d3d95635f363b91dfb3a19e3c301f89",
+    "nifBytes": 29522,
+    "cornerUnits": 0.0,
+    "shapes": 9,
+    "triangles": 404,
+    "collision": 0,
+    "vertices": 842,
+    "geometry": 26000,
+    "paths": [
+     "textures/Argonia/Gideon/brick.dds",
+     "textures/Argonia/Gideon/brick_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/ochre.dds",
+     "textures/Argonia/Gideon/ochre_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/quarry.dds",
+     "textures/Argonia/Gideon/quarry_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds"
+    ]
+   },
+   "ARGGidplasterlightB": {
+    "key": "plasterlightB",
+    "nif": "710c23f07d805e80988d13d73dbfa883ce652b60d703d5a4869e1da30d7d2b32",
+    "nifBytes": 25846,
+    "cornerUnits": 0.0,
+    "shapes": 4,
+    "triangles": 308,
+    "collision": 0,
+    "vertices": 796,
+    "geometry": 24136,
+    "paths": [
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/plaster.dds",
+     "textures/Argonia/Gideon/plaster_n.dds",
+     "textures/Argonia/Gideon/quarry.dds",
+     "textures/Argonia/Gideon/quarry_n.dds"
+    ]
+   },
+   "ARGGidbrickentry": {
+    "key": "brickentry",
+    "nif": "4aca9750db8aa496943492310c8460a79a8ab9e906b3b21672f87cce5a6b293c",
+    "nifBytes": 27215,
+    "cornerUnits": 0.0,
+    "shapes": 5,
+    "triangles": 400,
+    "collision": 0,
+    "vertices": 812,
+    "geometry": 25136,
+    "paths": [
+     "textures/Argonia/Gideon/brick.dds",
+     "textures/Argonia/Gideon/brick_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/quarry.dds",
+     "textures/Argonia/Gideon/quarry_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds"
+    ]
+   },
+   "ARGGidplasterentry": {
+    "key": "plasterentry",
+    "nif": "c7e53a3b4feaadc407ad2a68a9644f224f72376c7e0b53af0789f73636be42d0",
+    "nifBytes": 31098,
+    "cornerUnits": 0.0,
+    "shapes": 5,
+    "triangles": 412,
+    "collision": 0,
+    "vertices": 948,
+    "geometry": 29016,
+    "paths": [
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/plaster.dds",
+     "textures/Argonia/Gideon/plaster_n.dds",
+     "textures/Argonia/Gideon/quarry.dds",
+     "textures/Argonia/Gideon/quarry_n.dds"
+    ]
+   },
+   "ARGGidbricksolid": {
+    "key": "bricksolid",
+    "nif": "96e9c6a028719a8a55b870774f748cdddb88b09e42b4c74a80e38bdfe2ce9d5b",
+    "nifBytes": 8788,
+    "cornerUnits": 0.0,
+    "shapes": 4,
+    "triangles": 96,
+    "collision": 0,
+    "vertices": 232,
+    "geometry": 7072,
+    "paths": [
+     "textures/Argonia/Gideon/brick.dds",
+     "textures/Argonia/Gideon/brick_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds"
+    ]
+   },
+   "ARGGidplastersolid": {
+    "key": "plastersolid",
+    "nif": "35df57d84e0a695fbe3b3e0490a7d7bd5c16038dd915d64f2bf6311b7ec7267b",
+    "nifBytes": 11475,
+    "cornerUnits": 0.0,
+    "shapes": 3,
+    "triangles": 120,
+    "collision": 0,
+    "vertices": 336,
+    "geometry": 10128,
+    "paths": [
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/plaster.dds",
+     "textures/Argonia/Gideon/plaster_n.dds"
+    ]
+   },
+   "ARGGidbricklightB": {
+    "key": "bricklightB",
+    "nif": "4e3185acab2e7085fafe612de67444cec45f59f8f6910d9d2648296954ea3500",
+    "nifBytes": 29914,
+    "cornerUnits": 0.0,
+    "shapes": 9,
+    "triangles": 404,
+    "collision": 0,
+    "vertices": 856,
+    "geometry": 26392,
+    "paths": [
+     "textures/Argonia/Gideon/brick.dds",
+     "textures/Argonia/Gideon/brick_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/ochre.dds",
+     "textures/Argonia/Gideon/ochre_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/quarry.dds",
+     "textures/Argonia/Gideon/quarry_n.dds",
+     "textures/Argonia/Gideon/splash.dds",
+     "textures/Argonia/Gideon/splash_n.dds"
+    ]
+   },
+   "ARGGidChimney": {
+    "key": "Chimney",
+    "nif": "ca1601a5e4888d0abe52c552aec489a6d5b948c5776308628ad4eb5b25966f1e",
+    "nifBytes": 14321,
+    "cornerUnits": 0.0,
+    "shapes": 4,
+    "triangles": 216,
+    "collision": 0,
+    "vertices": 404,
+    "geometry": 12608,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/brick.dds",
+     "textures/Argonia/Gideon/brick_n.dds",
+     "textures/Argonia/Gideon/fired.dds",
+     "textures/Argonia/Gideon/fired_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds"
+    ]
+   },
+   "ARGGidBackCourt6a311f0ba767": {
+    "key": "BackCourt6a311f0ba767",
+    "nif": "dcb40536e794bed072079bc3e9d4d2cd72ae4ece14c500ed522cda6231137699",
+    "nifBytes": 306599,
+    "cornerUnits": 0.0,
+    "shapes": 10,
+    "triangles": 4216,
+    "collision": 0,
+    "vertices": 9908,
+    "geometry": 302720,
+    "paths": [
+     "textures/Argonia/Gideon/brick.dds",
+     "textures/Argonia/Gideon/brick_n.dds",
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/fired.dds",
+     "textures/Argonia/Gideon/fired_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/ochre.dds",
+     "textures/Argonia/Gideon/ochre_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/plaster.dds",
+     "textures/Argonia/Gideon/plaster_n.dds"
+    ]
+   },
+   "ARGGidMarketRill": {
+    "key": "MarketRill",
+    "nif": "cd4ac37b761f027f37425a7c605ef2543ec56552658c9ebda99a0897fc958fd6",
+    "nifBytes": 12783,
+    "cornerUnits": 0.0,
+    "shapes": 4,
+    "triangles": 168,
+    "collision": 0,
+    "vertices": 360,
+    "geometry": 11088,
+    "paths": [
+     "textures/Argonia/Gideon/basalt.dds",
+     "textures/Argonia/Gideon/basalt_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/wet.dds",
+     "textures/Argonia/Gideon/wet_n.dds",
+     "textures/Argonia/Gideon/worn.dds",
+     "textures/Argonia/Gideon/worn_n.dds"
+    ]
+   },
+   "ARGGidMarketOutfall": {
+    "key": "MarketOutfall",
+    "nif": "0496bfc4779a5c9bba8e2b9925404edc9437a46a42e3e821c72d580ba0bfeccc",
+    "nifBytes": 37141,
+    "cornerUnits": 0.0,
+    "shapes": 3,
+    "triangles": 586,
+    "collision": 0,
+    "vertices": 1153,
+    "geometry": 35800,
+    "paths": [
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/shadow.dds",
+     "textures/Argonia/Gideon/shadow_n.dds"
+    ]
+   },
+   "ARGGidMarketOutfallR": {
+    "key": "MarketOutfallR",
+    "nif": "16ec892f40a17105404302a303a5d535294c61db577d625c09d0e75ace9ba821",
+    "nifBytes": 37113,
+    "cornerUnits": 0.0,
+    "shapes": 3,
+    "triangles": 586,
+    "collision": 0,
+    "vertices": 1152,
+    "geometry": 35772,
+    "paths": [
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/shadow.dds",
+     "textures/Argonia/Gideon/shadow_n.dds"
+    ]
+   },
+   "ARGGidColonnade": {
+    "key": "Colonnade",
+    "nif": "0a1418e049c8a4f709236a599f9115e6da6fb6b5bf37ed8f7f2f536c944f3b90",
+    "nifBytes": 50129,
+    "cornerUnits": 0.0,
+    "shapes": 4,
+    "triangles": 836,
+    "collision": 0,
+    "vertices": 1550,
+    "geometry": 48416,
+    "paths": [
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/ivory.dds",
+     "textures/Argonia/Gideon/ivory_n.dds",
+     "textures/Argonia/Gideon/ochre.dds",
+     "textures/Argonia/Gideon/ochre_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds"
+    ]
+   },
+   "ARGGidMarketWalk": {
+    "key": "MarketWalk",
+    "nif": "ed116342fb80db2006a0a330bba67b49c4d9b5d26c783f77093247fbc8ebf44e",
+    "nifBytes": 65849,
+    "cornerUnits": 0.0,
+    "shapes": 7,
+    "triangles": 758,
+    "collision": 0,
+    "vertices": 2090,
+    "geometry": 63068,
+    "paths": [
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/cedar.dds",
+     "textures/Argonia/Gideon/cedar_n.dds",
+     "textures/Argonia/Gideon/drift.dds",
+     "textures/Argonia/Gideon/drift_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/fired.dds",
+     "textures/Argonia/Gideon/fired_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds"
+    ]
+   },
+   "ARGGidRainRail": {
+    "key": "RainRail",
+    "nif": "9113d96b8b31ef2537c6f74d68f499ffbbabd3af107a679b24568e58ac6b00ab",
+    "nifBytes": 6557,
+    "cornerUnits": 0.0,
+    "shapes": 1,
+    "triangles": 84,
+    "collision": 0,
+    "vertices": 194,
+    "geometry": 5936,
+    "paths": [
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds"
+    ]
+   },
+   "ARGGidMarketStall": {
+    "key": "MarketStall",
+    "nif": "ed2dcaa20db0bef1fcc1ee0565ee78641e601f54e302e5e1d01be25475ee530e",
+    "nifBytes": 31866,
+    "cornerUnits": 0.0,
+    "shapes": 6,
+    "triangles": 428,
+    "collision": 0,
+    "vertices": 960,
+    "geometry": 29448,
+    "paths": [
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/damp.dds",
+     "textures/Argonia/Gideon/damp_n.dds",
+     "textures/Argonia/Gideon/drift.dds",
+     "textures/Argonia/Gideon/drift_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds"
+    ]
+   },
+   "ARGGidWallLamp": {
+    "key": "WallLamp",
+    "nif": "261125010357cf3bf2df70416f98d7a1284a89a7e45d9df98db2d67fcdc38e96",
+    "nifBytes": 21210,
+    "cornerUnits": 0.0,
+    "shapes": 3,
+    "triangles": 344,
+    "collision": 0,
+    "vertices": 636,
+    "geometry": 19872,
+    "paths": [
+     "textures/Argonia/Gideon/amber.dds",
+     "textures/Argonia/Gideon/amber_n.dds",
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds"
+    ]
+   },
+   "ARGGidMarketL": {
+    "key": "MarketL",
+    "nif": "f8afa563ffc7aba250591848f241e73367c33d2d71a00931fc806c5f646aad95",
+    "nifBytes": 8341,
+    "cornerUnits": 0.0,
+    "shapes": 3,
+    "triangles": 84,
+    "collision": 0,
+    "vertices": 232,
+    "geometry": 7000,
+    "paths": [
+     "textures/Argonia/Gideon/cedar.dds",
+     "textures/Argonia/Gideon/cedar_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds"
+    ]
+   },
+   "ARGGidMarketR": {
+    "key": "MarketR",
+    "nif": "db8dcd660be4ea698219259f69b983fea52f134ec0b26488e19f43ce339c7013",
+    "nifBytes": 31870,
+    "cornerUnits": 0.0,
+    "shapes": 5,
+    "triangles": 468,
+    "collision": 0,
+    "vertices": 964,
+    "geometry": 29800,
+    "paths": [
+     "textures/Argonia/Gideon/cedar.dds",
+     "textures/Argonia/Gideon/cedar_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/freestone.dds",
+     "textures/Argonia/Gideon/freestone_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds"
+    ]
+   },
+   "ARGGidBackCourt96ddeddcb2f1": {
+    "key": "BackCourt96ddeddcb2f1",
+    "nif": "52824f3261fe26207766fae170d5083684f2471e646f8899b32c7418025a1f46",
+    "nifBytes": 306371,
+    "cornerUnits": 0.0,
+    "shapes": 10,
+    "triangles": 4136,
+    "collision": 0,
+    "vertices": 9917,
+    "geometry": 302492,
+    "paths": [
+     "textures/Argonia/Gideon/brick.dds",
+     "textures/Argonia/Gideon/brick_n.dds",
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/fired.dds",
+     "textures/Argonia/Gideon/fired_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/ochre.dds",
+     "textures/Argonia/Gideon/ochre_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/plaster.dds",
+     "textures/Argonia/Gideon/plaster_n.dds"
+    ]
+   },
+   "ARGGidBackCourt3f4ab9a6539c": {
+    "key": "BackCourt3f4ab9a6539c",
+    "nif": "b8b62b7aedac26860ba20d0568dccb08ad42e293dfcd7bc9f825509eb9298038",
+    "nifBytes": 290681,
+    "cornerUnits": 0.0,
+    "shapes": 10,
+    "triangles": 3999,
+    "collision": 0,
+    "vertices": 9386,
+    "geometry": 286802,
+    "paths": [
+     "textures/Argonia/Gideon/brick.dds",
+     "textures/Argonia/Gideon/brick_n.dds",
+     "textures/Argonia/Gideon/bronze.dds",
+     "textures/Argonia/Gideon/bronze_n.dds",
+     "textures/Argonia/Gideon/endgrain.dds",
+     "textures/Argonia/Gideon/endgrain_n.dds",
+     "textures/Argonia/Gideon/fired.dds",
+     "textures/Argonia/Gideon/fired_n.dds",
+     "textures/Argonia/Gideon/iron.dds",
+     "textures/Argonia/Gideon/iron_n.dds",
+     "textures/Argonia/Gideon/oak.dds",
+     "textures/Argonia/Gideon/oak_n.dds",
+     "textures/Argonia/Gideon/ochre.dds",
+     "textures/Argonia/Gideon/ochre_n.dds",
+     "textures/Argonia/Gideon/oldstone.dds",
+     "textures/Argonia/Gideon/oldstone_n.dds",
+     "textures/Argonia/Gideon/patina.dds",
+     "textures/Argonia/Gideon/patina_n.dds",
+     "textures/Argonia/Gideon/plaster.dds",
+     "textures/Argonia/Gideon/plaster_n.dds"
+    ]
+   }
+  }
+ },
+ "distantOnlyDDS": [],
+ "views": {
+  "Approach": {
+   "near": {
+    "camera": [
+     [
+      0,
+      -4,
+      1.65
+     ],
+     [
+      0,
+      12,
+      5.6
+     ],
+     21
+    ],
+    "image": [
+     480,
+     270
+    ],
+    "nearMetres": 0.05,
+    "projected": {
+     "shapes": 1373,
+     "submittedIfWholeShapeTris": 1013728,
+     "stock": {
+      "MarketWalk": 74186,
+      "ashlarlight": 57908,
+      "Hip3x3": 53716,
+      "Paired": 39567,
+      "Pronaos": 39297,
+      "BackCourt6a311f0ba767": 35496
+     }
+    },
+    "nearest": {
+     "shapes": 469,
+     "submittedIfWholeShapeTris": 428178,
+     "stock": {
+      "MarketWalk": 57896,
+      "Pronaos": 39196,
+      "BackCourt3f4ab9a6539c": 27585,
+      "BackCourt48bbbb4b642b": 27233,
+      "BackCourt96ddeddcb2f1": 24967,
+      "BackCourt6a311f0ba767": 23029
+     }
+    },
+    "hidden": {
+     "shapes": 904,
+     "submittedIfWholeShapeTris": 585550,
+     "stock": {
+      "ashlarlight": 49198,
+      "Hip3x3": 32954,
+      "bricklight": 25578,
+      "Grille": 24622,
+      "Paired": 21626,
+      "Rail": 17672
+     }
+    },
+    "occupiedPixels": 80771,
+    "projectedTriangles": 185652
+   },
+   "far": {
+    "camera": [
+     [
+      0,
+      -4,
+      1.65
+     ],
+     [
+      0,
+      12,
+      5.6
+     ],
+     21
+    ],
+    "image": [
+     480,
+     270
+    ],
+    "nearMetres": 0.05,
+    "projected": {
+     "shapes": 1177,
+     "submittedIfWholeShapeTris": 115116,
+     "stock": {
+      "Paired": 9834,
+      "Fixed6b31c64417959267": 8064,
+      "MarketWalk": 7408,
+      "Colonnade": 6688,
+      "ashlarlight": 5828,
+      "Fixed9d980f905c2c9c74": 5760
+     }
+    },
+    "nearest": {
+     "shapes": 389,
+     "submittedIfWholeShapeTris": 53408,
+     "stock": {
+      "MarketWalk": 5644,
+      "Colonnade": 5016,
+      "Paired": 4458,
+      "Fixed9d980f905c2c9c74": 4320,
+      "Fixed6b31c64417959267": 2880,
+      "Pronaos": 2724
+     }
+    },
+    "hidden": {
+     "shapes": 788,
+     "submittedIfWholeShapeTris": 61708,
+     "stock": {
+      "Paired": 5376,
+      "Fixed6b31c64417959267": 5184,
+      "Rail": 5180,
+      "ashlarlight": 5164,
+      "Terrace": 3888,
+      "BackCourt6a311f0ba767": 2818
+     }
+    },
+    "occupiedPixels": 80802,
+    "projectedTriangles": 67012
+   },
+   "depth": {
+    "shared": 80763,
+    "nearOnly": 8,
+    "farOnly": 39,
+    "percentilesMetres": {
+     "50": 0.0006239396566115829,
+     "90": 0.022442291256319174,
+     "99": 0.2971269173501678
+    }
+   }
+  },
+  "East aisle": {
+   "near": {
+    "camera": [
+     [
+      4.2,
+      9,
+      1.65
+     ],
+     [
+      13,
+      13.5,
+      2.65
+     ],
+     23
+    ],
+    "image": [
+     480,
+     270
+    ],
+    "nearMetres": 0.05,
+    "projected": {
+     "shapes": 385,
+     "submittedIfWholeShapeTris": 323160,
+     "stock": {
+      "MarketWalk": 38359,
+      "BackCourt6a311f0ba767": 35496,
+      "BackCourt48bbbb4b642b": 34850,
+      "bricklight": 20452,
+      "Colonnade": 19075,
+      "ashlarlight": 10696
+     }
+    },
+    "nearest": {
+     "shapes": 199,
+     "submittedIfWholeShapeTris": 153213,
+     "stock": {
+      "MarketWalk": 35212,
+      "Colonnade": 19075,
+      "bricklight": 9395,
+      "MarketRill": 6240,
+      "plasterlightB": 6137,
+      "FlagBand_worn_5000_4000_868_688_0": 6060
+     }
+    },
+    "hidden": {
+     "shapes": 186,
+     "submittedIfWholeShapeTris": 169947,
+     "stock": {
+      "BackCourt6a311f0ba767": 33232,
+      "BackCourt48bbbb4b642b": 32367,
+      "bricklight": 11057,
+      "FlagBand_ivory_4846_4640_787_700_0": 6968,
+      "FlagBand_worn_5000_4000_799_577_1": 6900,
+      "FlagBand_worn_5000_4000_799_577_0": 6884
+     }
+    },
+    "occupiedPixels": 94647,
+    "projectedTriangles": 95923
+   },
+   "far": {
+    "camera": [
+     [
+      4.2,
+      9,
+      1.65
+     ],
+     [
+      13,
+      13.5,
+      2.65
+     ],
+     23
+    ],
+    "image": [
+     480,
+     270
+    ],
+    "nearMetres": 0.05,
+    "projected": {
+     "shapes": 307,
+     "submittedIfWholeShapeTris": 30225,
+     "stock": {
+      "BackCourt6a311f0ba767": 4216,
+      "Colonnade": 4180,
+      "BackCourt48bbbb4b642b": 3919,
+      "MarketWalk": 3584,
+      "Rail": 1876,
+      "bricklight": 1616
+     }
+    },
+    "nearest": {
+     "shapes": 155,
+     "submittedIfWholeShapeTris": 14698,
+     "stock": {
+      "Colonnade": 4180,
+      "MarketWalk": 2528,
+      "MarketRill": 840,
+      "bricklight": 672,
+      "MarketOutfall": 574,
+      "MarketOutfallR": 574
+     }
+    },
+    "hidden": {
+     "shapes": 152,
+     "submittedIfWholeShapeTris": 15527,
+     "stock": {
+      "BackCourt6a311f0ba767": 3928,
+      "BackCourt48bbbb4b642b": 3583,
+      "Rail": 1876,
+      "Terrace": 1296,
+      "MarketWalk": 1056,
+      "bricklight": 944
+     }
+    },
+    "occupiedPixels": 94608,
+    "projectedTriangles": 21674
+   },
+   "depth": {
+    "shared": 94579,
+    "nearOnly": 68,
+    "farOnly": 29,
+    "percentilesMetres": {
+     "50": 0.005087866248223756,
+     "90": 0.036505596610264444,
+     "99": 0.45231106737989357
+    }
+   }
+  },
+  "Dais": {
+   "near": {
+    "camera": [
+     [
+      0,
+      22.6,
+      10.35
+     ],
+     [
+      0,
+      30.5,
+      11.62
+     ],
+     23
+    ],
+    "image": [
+     480,
+     270
+    ],
+    "nearMetres": 0.05,
+    "projected": {
+     "shapes": 282,
+     "submittedIfWholeShapeTris": 244347,
+     "stock": {
+      "Hip3x3": 53716,
+      "Paired": 39297,
+      "Pronaos": 36218,
+      "Grille": 24702,
+      "ashlarlight": 23628,
+      "FlagBand_worn_4846_4980_830_713_1": 10182
+     }
+    },
+    "nearest": {
+     "shapes": 52,
+     "submittedIfWholeShapeTris": 67985,
+     "stock": {
+      "Pronaos": 36218,
+      "Paired": 17715,
+      "ochreentry": 4010,
+      "Grille": 3774,
+      "ashlarlight": 3772,
+      "Leaf": 2496
+     }
+    },
+    "hidden": {
+     "shapes": 230,
+     "submittedIfWholeShapeTris": 176362,
+     "stock": {
+      "Hip3x3": 53716,
+      "Paired": 21582,
+      "Grille": 20928,
+      "ashlarlight": 19856,
+      "FlagBand_worn_4846_4980_830_713_1": 10182,
+      "FlagBand_basalt_4846_3100_743_540_0": 9960
+     }
+    },
+    "occupiedPixels": 108407,
+    "projectedTriangles": 75059
+   },
+   "far": {
+    "camera": [
+     [
+      0,
+      22.6,
+      10.35
+     ],
+     [
+      0,
+      30.5,
+      11.62
+     ],
+     23
+    ],
+    "image": [
+     480,
+     270
+    ],
+    "nearMetres": 0.05,
+    "projected": {
+     "shapes": 258,
+     "submittedIfWholeShapeTris": 21680,
+     "stock": {
+      "Paired": 9726,
+      "Grille": 2640,
+      "ashlarlight": 2424,
+      "Hip3x3": 2298,
+      "Pronaos": 2292,
+      "Cornice": 1188
+     }
+    },
+    "nearest": {
+     "shapes": 49,
+     "submittedIfWholeShapeTris": 8002,
+     "stock": {
+      "Paired": 4362,
+      "Pronaos": 2292,
+      "ashlarlight": 432,
+      "Grille": 432,
+      "ochreentry": 400,
+      "Leaf": 84
+     }
+    },
+    "hidden": {
+     "shapes": 209,
+     "submittedIfWholeShapeTris": 13678,
+     "stock": {
+      "Paired": 5364,
+      "Hip3x3": 2298,
+      "Grille": 2208,
+      "ashlarlight": 1992,
+      "Cornice": 1188,
+      "Plinth": 288
+     }
+    },
+    "occupiedPixels": 108555,
+    "projectedTriangles": 13837
+   },
+   "depth": {
+    "shared": 108392,
+    "nearOnly": 15,
+    "farOnly": 163,
+    "percentilesMetres": {
+     "50": 0.001361837524594226,
+     "90": 0.024759616640948254,
+     "99": 0.2467312468730258
+    }
+   }
+  },
+  "Overview": {
+   "near": {
+    "camera": [
+     [
+      -30,
+      -45,
+      29
+     ],
+     [
+      0,
+      17,
+      5
+     ],
+     38
+    ],
+    "image": [
+     480,
+     270
+    ],
+    "nearMetres": 0.05,
+    "projected": {
+     "shapes": 1584,
+     "submittedIfWholeShapeTris": 1196117,
+     "stock": {
+      "MarketWalk": 98124,
+      "ashlarlight": 62788,
+      "Hip3x3": 53716,
+      "Colonnade": 45780,
+      "Paired": 39567,
+      "Pronaos": 39297
+     }
+    },
+    "nearest": {
+     "shapes": 986,
+     "submittedIfWholeShapeTris": 937215,
+     "stock": {
+      "MarketWalk": 94370,
+      "Hip3x3": 51316,
+      "Colonnade": 44985,
+      "Pronaos": 39297,
+      "BackCourt96ddeddcb2f1": 34277,
+      "BackCourt48bbbb4b642b": 31478
+     }
+    },
+    "hidden": {
+     "shapes": 598,
+     "submittedIfWholeShapeTris": 258902,
+     "stock": {
+      "ashlarlight": 39408,
+      "bricklight": 26252,
+      "Paired": 21852,
+      "FlagBand_worn_5000_4000_799_577_0": 17210,
+      "FlagBand_worn_5000_4000_799_577_1": 13800,
+      "FlagBand_patina_5000_3440_738_642_0": 10728
+     }
+    },
+    "occupiedPixels": 64356,
+    "projectedTriangles": 158828
+   },
+   "far": {
+    "camera": [
+     [
+      -30,
+      -45,
+      29
+     ],
+     [
+      0,
+      17,
+      5
+     ],
+     38
+    ],
+    "image": [
+     480,
+     270
+    ],
+    "nearMetres": 0.05,
+    "projected": {
+     "shapes": 1341,
+     "submittedIfWholeShapeTris": 128754,
+     "stock": {
+      "Colonnade": 10032,
+      "Paired": 9834,
+      "MarketWalk": 9084,
+      "Fixed6b31c64417959267": 8064,
+      "ashlarlight": 6304,
+      "Fixed9d980f905c2c9c74": 5760
+     }
+    },
+    "nearest": {
+     "shapes": 849,
+     "submittedIfWholeShapeTris": 101018,
+     "stock": {
+      "Colonnade": 9732,
+      "MarketWalk": 9012,
+      "Fixed6b31c64417959267": 7728,
+      "Rail": 5664,
+      "Fixed9d980f905c2c9c74": 5520,
+      "Paired": 4362
+     }
+    },
+    "hidden": {
+     "shapes": 492,
+     "submittedIfWholeShapeTris": 27736,
+     "stock": {
+      "Paired": 5472,
+      "ashlarlight": 4084,
+      "bricklight": 1920,
+      "ProcessionArch": 1440,
+      "BackCourt6a311f0ba767": 1408,
+      "BackCourt3f4ab9a6539c": 1408
+     }
+    },
+    "occupiedPixels": 64388,
+    "projectedTriangles": 69518
+   },
+   "depth": {
+    "shared": 64354,
+    "nearOnly": 2,
+    "farOnly": 34,
+    "percentilesMetres": {
+     "50": 0.004107617422596377,
+     "90": 0.026064337306302802,
+     "99": 0.15569245929019512
+    }
+   }
+  }
+ }
+}

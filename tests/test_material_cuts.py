@@ -51,6 +51,8 @@ class ReliefGuard(unittest.TestCase):
                 im=normal.convert('RGBA' if key=='smoked' else 'RGB')
                 if key=='smoked':im.putalpha(99)
                 im.save('materials/'+key+'_n.png',compress_level=1 if key=='fired' else 6)
+            import finish
+            finish.roughness('leaf')[0].save('materials/leaf_r.png')
             index=Path('materials/index.json')
             index.write_text(json.dumps({'fired':[1],'smoked':[1],'leaf':[2]}))
             report=Path('Review/normal-sources.json')
@@ -60,6 +62,7 @@ class ReliefGuard(unittest.TestCase):
             self.assertFalse(list(Path("atlas").iterdir()))
             normal.putpixel((417,281),(120,123,251))
             normal.save('materials/leaf_n.png')
+            finish.roughness('leaf')[0].save('materials/leaf_r.png')
             with contextlib.redirect_stdout(io.StringIO()):
                 maps.check(encode=True)
             audit=json.loads(report.read_text())

@@ -110,10 +110,22 @@ def pavement(lib,rows,data):
  extensions=[sh.Polygon(t['apron']).buffer(.012,join_style='mitre') for t in data.get('turns',{}).values()]
  lanes.install(lib,put,roads,width,grade,sh.Polygon(),extensions=extensions,flat=(),detailed=lambda x,y:True)
 
-def compile_site(source,output,walk=False,reference=None,interiors=False):
+def distant_roofs(spec,rows,*,fired_roofs=False):
+ import roofing
+ requested=spec.get('firedRoofs',False)
+ check(type(requested) is bool and type(fired_roofs) is bool,'firedRoofs must be boolean')
+ if not (requested or fired_roofs):return None
+ check(os.getenv('KIT_PROFILE')=='game','firedRoofs requires KIT_PROFILE=game')
+ return sorted(roofing.fired_roof_keys(rows))
+
+def compile_site(source,output,walk=False,reference=None,interiors=False,*,fired_roofs=False):
  raw=source.read_bytes();spec=json.loads(raw)
  rows,plan,data,views=design(spec)
  lib=registry(rows);pavement(lib,rows,data)
+ selected=distant_roofs(spec,rows,fired_roofs=fired_roofs)
+ if selected:
+  import roofing
+  lib=roofing.fired_distant(lib,selected)
  meta=json.loads(Path('materials/index.json').read_text())
  options=finish_choice.validate(plan.get('finishes',{}),lib,meta)
  output.mkdir(parents=True,exist_ok=False)
@@ -140,6 +152,7 @@ def compile_site(source,output,walk=False,reference=None,interiors=False):
  data['fabrication']=dict(profile=os.getenv('KIT_PROFILE','source'),surfaceDetail=data['profile'],
                           leafcardsRequested=leaf_transfer.requested(),exteriorLeafcards=leaf_transfer.enabled(model),
                           materialIndexSHA256=hashlib.sha256(Path('materials/index.json').read_bytes()).hexdigest())
+ if selected is not None:data['fabrication']['firedRoofKeys']=selected
  data['geometrySHA256']={name:hashlib.file_digest((output/'atlas'/name).open('rb'),'sha256').hexdigest() for name in ('city0.bin','city1.bin','city.json')}
  data['triangles']=dict(near=cost[0],far=cost[1])
  data['placements']=len(rows)
@@ -183,4 +196,6 @@ if __name__=='__main__':
  cli.add_argument('--walk',action='store_true')
  cli.add_argument('--reference',type=Path)
  cli.add_argument('--interiors',action='store_true')
- args=cli.parse_args();compile_site(args.source,args.output,args.walk,args.reference,args.interiors)
+ cli.add_argument('--fired-roofs',action='store_true',help='Game only. Use fired ceramic on supported distant roofs.')
+ args=cli.parse_args()
+ compile_site(args.source,args.output,args.walk,args.reference,args.interiors,fired_roofs=args.fired_roofs)

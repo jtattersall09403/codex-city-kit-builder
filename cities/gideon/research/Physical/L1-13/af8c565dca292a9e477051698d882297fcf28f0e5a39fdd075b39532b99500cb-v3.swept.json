@@ -1,0 +1,86 @@
+{
+ "radius": 0.45714285714285713,
+ "height": 1.8285714285714285,
+ "method": "headroom.test over test_boarding Wherry route, binary search for first contact with Wherry stock",
+ "path": [
+  [
+   -0.34,
+   -1.75,
+   0.468
+  ],
+  [
+   -0.34,
+   -1.1099999999999999,
+   0.46
+  ],
+  [
+   -0.34,
+   -0.7399999999999998,
+   0.423
+  ],
+  [
+   -0.34,
+   0.0,
+   0.13
+  ]
+ ],
+ "sha": "e56901f56df9e053e23e80faca3cadc225a1e0be2c574e9b630ff13b7b8e7846",
+ "rows": [
+  {
+   "profile": "game",
+   "lod": 0,
+   "body": {
+    "heightLower": 1.97116,
+    "heightUpper": 1.97127,
+    "margin": 0.14259
+   },
+   "cord": {
+    "heightLower": 1.97116,
+    "heightUpper": 1.97127,
+    "margin": 0.14259
+   }
+  },
+  {
+   "profile": "game",
+   "lod": 1,
+   "body": {
+    "heightLower": 1.97396,
+    "heightUpper": 1.97406,
+    "margin": 0.14538
+   },
+   "cord": {
+    "heightLower": 1.97396,
+    "heightUpper": 1.97406,
+    "margin": 0.14538
+   }
+  },
+  {
+   "profile": "source",
+   "lod": 0,
+   "body": {
+    "heightLower": 1.9732,
+    "heightUpper": 1.97331,
+    "margin": 0.14463
+   },
+   "cord": {
+    "heightLower": 1.9732,
+    "heightUpper": 1.97331,
+    "margin": 0.14463
+   }
+  },
+  {
+   "profile": "source",
+   "lod": 1,
+   "body": {
+    "heightLower": 1.97396,
+    "heightUpper": 1.97406,
+    "margin": 0.14538
+   },
+   "cord": {
+    "heightLower": 1.97396,
+    "heightUpper": 1.97406,
+    "margin": 0.14538
+   }
+  }
+ ]
+}

@@ -71,9 +71,15 @@ def wedge_key(rows):
  flip=area2(rows[:,6:8].reshape(-1,3,2))<0
  if flip.all() or not flip.any():return rows
  return np.column_stack((rows,np.repeat(flip,3)))
-def bake(key,scale,distant,preset="clean"):
+def bake(key,scale,distant,preset="clean",*,bundle=None):
+ # An isolated clean export can provide (model, read_level, folder, executable).
+ # Soil variants use the prepared site and its shared local-bounds cache.
+ if bundle is None:model,read,folder,executable=model_data(),source,out,writer
+ else:
+  if preset!='clean':raise ValueError('Detached transfer requires clean stock')
+  model,read,folder,executable=bundle
  if preset!='clean' and soil_strength()==0:preset='clean'
- info=model_data()['pieces'][key];groups=info[str(distant)]
+ info=model['pieces'][key];groups=info[str(distant)]
  if preset!='clean':
   from consolidate import require_local_frame
   require_local_frame(key,info)
@@ -88,7 +94,7 @@ def bake(key,scale,distant,preset="clean"):
    boxes.append([*(scale*h[:3]*70/69.99125),*(ext*70/69.99125),*h[6:]])
  parts=[];points=[];minuv=1e9
  for m,i,n in groups:
-  original=source(distant)[i//32:i//32+n]
+  original=read(distant)[i//32:i//32+n]
   v=original.copy()
   v[:,:3]*=70*scale
   v[:,3:6]/=scale
@@ -128,9 +134,9 @@ def bake(key,scale,distant,preset="clean"):
   data.write(t.tobytes())
  num(len(boxes));data.write(np.asarray(boxes,'<f4').tobytes())
  target=slug(key,scale,preset)+('_lod_0' if distant else '')
- out.mkdir(parents=True,exist_ok=True)
- path=out/(target+'.nif')
- subprocess.run([str(writer),str(path),"--finish-v3" if mixed else "--finish-v1" if preset=="clean" else "--finish-v2"],check=True,input=data.getvalue())
+ folder.mkdir(parents=True,exist_ok=True)
+ path=folder/(target+'.nif')
+ subprocess.run([str(executable),str(path),"--finish-v3" if mixed else "--finish-v1" if preset=="clean" else "--finish-v2"],check=True,input=data.getvalue())
  raw=path.read_bytes();n=Nif(raw);c=collision(raw);b=bounds(raw)
  assert n.bsver==100 and n.types[0]=='BSFadeNode' and n.types.count('BSTriShape')==len(parts)
  assert len(c.tris)==12*len(boxes),(key,len(c.tris),len(boxes),c.skipped)
@@ -149,7 +155,7 @@ def slug(k,s,preset='clean'):
   if strength==0:preset='clean'
   elif strength!=1:preset+='__g'+struct.pack('>d',strength).hex()
  return 'ARGGid'+k+('' if np.all(s==1) else '_'+hashlib.sha1(np.asarray(s,'<f8').tobytes()).hexdigest()[:9])+('' if preset=='clean' else '_soil_'+preset)
-def plan(soiled=False,*,model=None):
+def plan(soiled=False,*,model=None,precise_growth=False):
  if model is None:model=model_data()
  # roomset symlinks the prepared room atlas into a separate export folder.
  room=None
@@ -176,7 +182,14 @@ def plan(soiled=False,*,model=None):
   s=np.round([sx,sy,sz],5)
   factor=1.
   if sx==sy==sz:factor=sx;s=np.ones(3)
-  elif key in ['Creeper','Ivy'] and sx==sy:factor=sx;s=np.array([1,1,round(sz/sx,2)])
+  elif key in ['Creeper','Ivy'] and sx==sy:
+   # Historical city atlases bucket growth scales by hundredths.
+   # Detached sites require the authored vertical scale. Preserve an
+   # existing stem whenever that bucket passes the placement check.
+   factor=sx
+   stretch=round(sz/sx,2)
+   if precise_growth and abs(factor*stretch-sz)>1e-5:stretch=sz/sx
+   s=np.array([1,1,stretch])
   preset=soiling.resolve(section,key,room) if painted else 'clean'
   name=add(key,s,preset)
   refs.append(dict(mesh=name,type='DOOR' if key in reservations.DOORS else 'STAT',slot=reservations.DOORS.get(key),position=[x*70,y*70,z*70],yaw=-a,scale=factor,section=section))
@@ -226,16 +239,17 @@ def estimate(variants,indexed=False):
              estimatedCleanBytes=round(clean),estimatedBytes=round(total),
              estimatedOverheadPercent=round((total/clean-1)*100,2) if clean else 0.)
 
-def run(*,estimate_only=False,indexed=False):
+def run(*,estimate_only=False,indexed=False,namespace='gideon'):
  import leaf_transfer
  with leaf_transfer.bindings(leaf_transfer.enabled(model_data())):
-  return _run(estimate_only=estimate_only,indexed=indexed)
-def _run(*,estimate_only=False,indexed=False):
+  return _run(estimate_only=estimate_only,indexed=indexed,namespace=namespace)
+def _run(*,estimate_only=False,indexed=False,namespace='gideon'):
+ reservations.identity('',namespace)
  soiled=os.environ.get('SOILING','0')=='1'
  variants,refs=plan(soiled)
  if estimate_only or indexed or soiled:print(json.dumps(estimate(variants,indexed)),flush=True)
  if estimate_only or indexed:return
- reservations.write(model_data())
+ reservations.write(model_data(),namespace=namespace)
  with open('Review/readback.csv','w') as stream:
   strength=soil_strength() if soiled else 1.
   report=strength!=1
@@ -262,5 +276,6 @@ if __name__=='__main__':
  mode=parser.add_mutually_exclusive_group()
  mode.add_argument('--estimate',action='store_true')
  mode.add_argument('--estimate-indexed',action='store_true')
+ parser.add_argument('--namespace',default='gideon',help='Reservation site ID. Pass the same value to stage.draft. Does not change model or texture paths.')
  options=parser.parse_args()
- run(estimate_only=options.estimate,indexed=options.estimate_indexed)
+ run(estimate_only=options.estimate,indexed=options.estimate_indexed,namespace=options.namespace)

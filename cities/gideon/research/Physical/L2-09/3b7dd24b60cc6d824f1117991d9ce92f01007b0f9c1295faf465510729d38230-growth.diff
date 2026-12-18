@@ -1,0 +1,38 @@
+--- a/targets/skyrim-se/export.py
++++ b/targets/skyrim-se/export.py
+@@ -155,7 +155,7 @@
+   if strength==0:preset='clean'
+   elif strength!=1:preset+='__g'+struct.pack('>d',strength).hex()
+  return 'ARGGid'+k+('' if np.all(s==1) else '_'+hashlib.sha1(np.asarray(s,'<f8').tobytes()).hexdigest()[:9])+('' if preset=='clean' else '_soil_'+preset)
+-def plan(soiled=False,*,model=None):
++def plan(soiled=False,*,model=None,precise_growth=False):
+  if model is None:model=model_data()
+  # roomset symlinks the prepared room atlas into a separate export folder.
+  room=None
+@@ -182,7 +182,14 @@
+   s=np.round([sx,sy,sz],5)
+   factor=1.
+   if sx==sy==sz:factor=sx;s=np.ones(3)
+-  elif key in ['Creeper','Ivy'] and sx==sy:factor=sx;s=np.array([1,1,round(sz/sx,2)])
++  elif key in ['Creeper','Ivy'] and sx==sy:
++   # Historical city atlases bucket growth scales by hundredths.
++   # Detached sites require the authored vertical scale. Preserve an
++   # existing stem whenever that bucket passes the placement check.
++   factor=sx
++   stretch=round(sz/sx,2)
++   if precise_growth and abs(factor*stretch-sz)>1e-5:stretch=sz/sx
++   s=np.array([1,1,stretch])
+   preset=soiling.resolve(section,key,room) if painted else 'clean'
+   name=add(key,s,preset)
+   refs.append(dict(mesh=name,type='DOOR' if key in reservations.DOORS else 'STAT',slot=reservations.DOORS.get(key),position=[x*70,y*70,z*70],yaw=-a,scale=factor,section=section))
+--- a/targets/skyrim-se/site_export.py
++++ b/targets/skyrim-se/site_export.py
+@@ -86,7 +86,7 @@
+ 
+ def placement_data(city, namespace, origin, shell=None):
+     """Logical addresses depend on section and sibling order, never on world coordinates."""
+-    variants, refs = export.plan(model=city)
++    variants, refs = export.plan(model=city, precise_growth=True)
+     rows = ((i, row) for i, row in enumerate(city['layout']) if row[0] not in reservations.NO_MESH)
+     counts = Counter()
+     sockets = []

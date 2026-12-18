@@ -57,7 +57,11 @@ python -B tools/site_kit.py verify ../Hook --current
 python -B tools/site_kit.py pack ../Starter
 ~~~
 
-Rebuild with the recipient copy. Compare placement IDs, doors, window pairs, functional clearances and both packed streams. Explain differing bytes such as timings explicitly. Test a second hand, width and grade and remove or replace the load-bearing piece at the same camera. Record which socket, sightline or function is lost. A successful empty-site build proves portability only for the exercised recipes. Use the full workshop for painted surfaces and engine export. Fix missing operations in shared stock, test both settlements and renew their tests. At 90% a place author should be able to specify the required combinations entirely through recipes and site data.
+Have a recipient rebuild from the independent copy. Keep geometry, surface production and game installation as distinct deliverables. The portable kit can emit placed meshes and an optional Skyrim SE geometry transfer. Use the full workshop for native textures, painted variants, rendering and scene budgets. Follow docs/site-kit.md through the transfer readback. Translate the whole site across a cell boundary, then compare addresses, paired doors, arrival bearings, reserved volumes, sockets, collision and decoded meshes. Verify that moving one door, reassigning one reservation and obstructing either approach all prevent delivery. Explain every legitimate difference, including timestamps and origins.
+
+Build the useful range into the acceptance test. Take a second hand, width and grade. Remove one bearing piece at the same camera and identify the lost function. Place every recipe at the design origin and in four rotated and translated poses. Reconcile labels, host frames, ownership, physical apertures, transformed sockets and reserved objects. Require deliberate absences to have reasons. A raised handle is a poor way to locate a hatch sill. A mirror test without working clearances can miss a blocked forge.
+
+Take one dense public assembly into neighbouring rooms. Inspect transitions, frame cost, lighting, sightlines and the joined street at the real viewing distance. Publish a secondary exterior using docs/streaming-build.md when there is an existing survey. A fresh-site build proves portability for the combinations exercised. Repair shared failures at their owning level and rerun both settlements. Before crossing 90%, a place author should be able to specify the required variations through recipes and site data.
 
 ### Level 3 · The actual place
 

@@ -77,8 +77,8 @@ def generate(city,*,namespace='gideon',atlas=Path('atlas')):
                      scope='Planning envelope. Select a separate game object and verify fit, animation and access.'))
  return result
 
-def write(city):
- rows=generate(city)
+def write(city,*,namespace='gideon'):
+ rows=generate(city,namespace=namespace)
  Path('survey/reservations.json').write_text(json.dumps(rows,indent=1,allow_nan=False)+'\n')
  return rows
 

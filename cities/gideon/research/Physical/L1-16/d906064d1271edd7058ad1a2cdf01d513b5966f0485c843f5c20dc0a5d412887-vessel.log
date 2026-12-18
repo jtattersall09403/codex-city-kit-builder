@@ -1,0 +1,52 @@
+test_hull (test_hatch_frames.HatchFrames.test_hull) ... ok
+test_traps (test_hatch_frames.HatchFrames.test_traps) ... ok
+test_shifted_exterior_and_scaled_interior (test_cell_origin.CellOrigin.test_shifted_exterior_and_scaled_interior) ... ok
+test_growth (test_growth_scale.GrowthScale.test_growth) ... ok
+test_ordinary_unchanged (test_growth_scale.GrowthScale.test_ordinary_unchanged) ... ok
+test_actual_entry_sweep (test_site_export.SiteTransfer.test_actual_entry_sweep) ... ok
+test_collision_transform (test_site_export.SiteTransfer.test_collision_transform) ... ok
+test_duplicate_names (test_site_export.SiteTransfer.test_duplicate_names) ... ok
+test_move_and_rotate (test_site_export.SiteTransfer.test_move_and_rotate) ... ok
+test_owner_and_repeated_reserves (test_site_export.SiteTransfer.test_owner_and_repeated_reserves) ... ok
+test_reject_partial_builds (test_site_export.SiteTransfer.test_reject_partial_builds) ... ok
+test_room_links (test_site_export.SiteTransfer.test_room_links) ... ok
+test_choice (test_site_roofs.SiteRoofs.test_choice) ... ok
+test_far_selection (test_site_roofs.SiteRoofs.test_far_selection) ... ok
+test_budget_and_finite_attributes (test_web_build.WebBuild.test_budget_and_finite_attributes) ... ok
+test_existing_loader_and_exact_mesh_equivalence (test_web_build.WebBuild.test_existing_loader_and_exact_mesh_equivalence) ... ok
+test_reject_bad_chunk_stale_city_and_damaged_far (test_web_build.WebBuild.test_reject_bad_chunk_stale_city_and_damaged_far) ... ok
+test_reuse_by_actual_bytes_and_disjoint_changes (test_web_build.WebBuild.test_reuse_by_actual_bytes_and_disjoint_changes) ... ok
+test_budget_and_bad_stream_never_publish_partial_set (test_web_geometry.WebGeometry.test_budget_and_bad_stream_never_publish_partial_set) ... ok
+test_corrupt_chunk (test_web_geometry.WebGeometry.test_corrupt_chunk) ... ok
+test_exact_round_trip (test_web_geometry.WebGeometry.test_exact_round_trip) ... ok
+test_javascript_decoder_and_cancellation (test_web_geometry.WebGeometry.test_javascript_decoder_and_cancellation) ... ok
+test_stale_source_and_manifest (test_web_geometry.WebGeometry.test_stale_source_and_manifest) ... ok
+test_drainage_and_solid_backing (test_stock_reuse.Contacts.test_drainage_and_solid_backing) ... ok
+test_endpoint_ray (test_stock_reuse.Contacts.test_endpoint_ray) ... ok
+test_removing_cap_fails (test_stock_reuse.Contacts.test_removing_cap_fails) ... ok
+test_snapped_gutter_is_not_an_origin (test_stock_reuse.Contacts.test_snapped_gutter_is_not_an_origin) ... ok
+test_keep_declared_carriers_and_rails (test_identity_transfer.IdentityTransfer.test_keep_declared_carriers_and_rails) ... ok
+test_panel_must_match_attribution_if_indexed (test_identity_transfer.IdentityTransfer.test_panel_must_match_attribution_if_indexed) ... ok
+test_proxy_site_ids (test_identity_transfer.IdentityTransfer.test_proxy_site_ids) ... ok
+test_removing_arms_keeps_the_same_gate (test_identity_transfer.IdentityTransfer.test_removing_arms_keeps_the_same_gate) ... ok
+test_far_pitch (test_pan_distant.DistantCovers.test_far_pitch) ... ok
+test_near_invariant (test_pan_distant.DistantCovers.test_near_invariant) ... ok
+test_lap_end_welds (test_boat_deck_closure.DeckClosure.test_lap_end_welds) ... ok
+test_pairs_and_stern_sightlines (test_boat_deck_closure.DeckClosure.test_pairs_and_stern_sightlines) ... ok
+test_distant_crown (test_deck_planking.Planking.test_distant_crown) ... ok
+test_sheer (test_deck_planking.Planking.test_sheer) ... ok
+test_bound_raft_platform (test_dry_boats.Hull.test_bound_raft_platform) ... ok
+test_collision_beam_matches_timber_axes (test_dry_boats.Hull.test_collision_beam_matches_timber_axes) ... ok
+test_dry_well_at_both_levels (test_dry_boats.Hull.test_dry_well_at_both_levels) ... ok
+test_slip_handrail_core (test_dry_boats.Hull.test_slip_handrail_core) ... ok
+test_far_only_regression (test_waterline.PackedWaterline.test_far_only_regression) ... ok
+test_hood_cannot_conceal_submerged_sole (test_waterline.PackedWaterline.test_hood_cannot_conceal_submerged_sole) ... ok
+test_misplaced_and_missing_assets (test_waterline.PackedWaterline.test_misplaced_and_missing_assets) ... ok
+test_raft_platform_reserve_excludes_floating_logs (test_waterline.PackedWaterline.test_raft_platform_reserve_excludes_floating_logs) ... ok
+test_transforms_and_both_streams (test_waterline.PackedWaterline.test_transforms_and_both_streams) ... ok
+test_water_mismatch_and_no_reserve (test_waterline.PackedWaterline.test_water_mismatch_and_no_reserve) ... ok
+
+----------------------------------------------------------------------
+Ran 47 tests in 17.018s
+
+OK

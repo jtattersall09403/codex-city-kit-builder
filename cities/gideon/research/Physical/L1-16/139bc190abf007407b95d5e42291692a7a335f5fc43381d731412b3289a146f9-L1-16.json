@@ -1,0 +1,2746 @@
+{
+ "stage": "L1-16",
+ "baseline": "c83d846c4daf182d2d963a6b90a264fe81679bb1",
+ "receipt": "16dcad954baedafde7885a1e1c7175df55fd2590e9cfb21fc926cfc24e62285b",
+ "inputs": {
+  "src/stock_lens.py": {
+   "old": "da786bd3a6c632319972c4e3df1a93b9867ceea6f09e93f24a5e149a7ce366f4",
+   "now": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101"
+  },
+  "src/rings.py": {
+   "old": "54873036554dd47e828bec29c8cdc15f91f92cf9e97249ddd4ffe86ca780d7b2",
+   "now": "6ce17896dc564cc5c6260fec933299ebb90c180f3bec152f2d4ec56a0de4622f"
+  },
+  "src/arena_blocks.py": {
+   "old": "2e7a13322c52819ac69ee7ecadbba8e2edbbcfc4597f479cc05a0985f0e598de",
+   "now": "e5a07b48911970adda6bf042f23d8cfa0fb1825626e7020d4e9a2b7dfd31aa28"
+  },
+  "src/boats.py": {
+   "old": "8cc07bb2966f047cf478d44d5a10d185edcdea5c9bd90dad2945ef6e69815f20",
+   "now": "15320ef9bc29467e95954c3daa3424ee8ca75e106cd495bc6b868528d57d9102"
+  }
+ },
+ "allOriginalInputs": 15,
+ "verifiedOriginalAttachments": 34,
+ "trace": {
+  "prior": "39196f2f74f054cac06a9c2fab7bce59ca2f236eebb7fb98ccfc5be604ceffb9",
+  "corrected": "27cf152c975994db748040b931310acbbabbaa62bd059258e765f6362f094f6b",
+  "note": "The moved keep_parts gate and plinth procedures lost their named panel ownership. Restored in this check. All four carry the original complete family table, ordered owners and geometry. The two paired images match bit for bit."
+ },
+ "frozen": {
+  "sha256": "d672ca14d7779677870459bb982c0d583ca8395d5ea9ad46c03396897900a24b",
+  "stamp": {
+   "atlas": "e4b5193d20316238f84c93be021c4584fc04207f935c6d1388248984e12b7650",
+   "chunkTriangles": 20000,
+   "columns": [
+    "faces",
+    "features",
+    "longEdges",
+    "flatDiscs",
+    "facetCandidates",
+    "degenerateFaces",
+    "nonManifoldEdges",
+    "longest",
+    "diameter",
+    "shapeTouches",
+    "firstTriangle"
+   ],
+   "jobs": 1168,
+   "kernel": "ed90f667c06e209b640f36949136c9cc19e5e5c117df93e61f82b61bb2aef1c1",
+   "leafcards": true,
+   "profile": "game",
+   "recipe": "f7bb5ad250dd5127e7f0737ba22db47ceea63a8f07ae569e5d01fb7e78f3de61",
+   "schema": 2
+  }
+ },
+ "coverage": {
+  "current": 372,
+  "original": 1758,
+  "replayedJobs": 200,
+  "changedJobs": 47,
+  "changedKeys": 26,
+  "exactReplays": 259,
+  "retainedWithoutFreshReplay": 1386,
+  "changedSameKey": 111,
+  "replacedKey": 2
+ },
+ "geometry": {
+  "kept": 1583,
+  "added": 179,
+  "removed": 64,
+  "before": 1647,
+  "after": 1762,
+  "orbitOrFocus": 1756,
+  "local": 6,
+  "degenerate": 0,
+  "unclassified": 0
+ },
+ "affectedColumns": [
+  "sourceOrdinal",
+  "priorKey",
+  "trialKey",
+  "lod",
+  "frozenScale",
+  "oldGroups",
+  "newGroups",
+  "firstFront",
+  "local",
+  "triangles",
+  "shapes"
+ ],
+ "affected": [
+  [
+   39,
+   "BoardStrip",
+   "BoardStrip",
+   0,
+   [
+    1.0,
+    0.511,
+    1.0
+   ],
+   9,
+   10,
+   10,
+   0,
+   336,
+   3
+  ],
+  [
+   40,
+   "BoardStrip",
+   "BoardStrip",
+   0,
+   [
+    1.0,
+    0.532,
+    1.0
+   ],
+   9,
+   10,
+   10,
+   0,
+   336,
+   3
+  ],
+  [
+   41,
+   "BoardStrip",
+   "BoardStrip",
+   1,
+   [
+    1.0,
+    0.511,
+    1.0
+   ],
+   9,
+   10,
+   10,
+   0,
+   268,
+   3
+  ],
+  [
+   42,
+   "BoardStrip",
+   "BoardStrip",
+   1,
+   [
+    1.0,
+    0.532,
+    1.0
+   ],
+   9,
+   10,
+   10,
+   0,
+   268,
+   3
+  ],
+  [
+   51,
+   "Canoe",
+   "Canoe",
+   0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   27,
+   28,
+   28,
+   0,
+   6541,
+   6
+  ],
+  [
+   65,
+   "Causeway",
+   "Causeway",
+   0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   14,
+   21,
+   21,
+   0,
+   4351,
+   5
+  ],
+  [
+   66,
+   "Causeway",
+   "Causeway",
+   1,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   6,
+   14,
+   14,
+   0,
+   564,
+   6
+  ],
+  [
+   81,
+   "Coaster",
+   "Coaster",
+   0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   23,
+   24,
+   24,
+   0,
+   43732,
+   8
+  ],
+  [
+   82,
+   "Coaster",
+   "Coaster",
+   1,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   19,
+   20,
+   20,
+   0,
+   2820,
+   6
+  ],
+  [
+   291,
+   "Ferry",
+   "Ferry",
+   0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   53,
+   54,
+   54,
+   0,
+   20643,
+   7
+  ],
+  [
+   313,
+   "Gangway",
+   "Gangway",
+   0,
+   [
+    1.0,
+    0.815,
+    1.0
+   ],
+   17,
+   18,
+   18,
+   0,
+   2179,
+   4
+  ],
+  [
+   314,
+   "Gangway",
+   "Gangway",
+   1,
+   [
+    1.0,
+    0.815,
+    1.0
+   ],
+   17,
+   18,
+   18,
+   0,
+   572,
+   4
+  ],
+  [
+   613,
+   "Lighter",
+   "Lighter",
+   0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   23,
+   24,
+   24,
+   0,
+   43672,
+   8
+  ],
+  [
+   614,
+   "Lighter",
+   "Lighter",
+   1,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   19,
+   20,
+   20,
+   0,
+   2820,
+   6
+  ],
+  [
+   619,
+   "LowStage",
+   "LowStage",
+   0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   18,
+   19,
+   19,
+   0,
+   5872,
+   5
+  ],
+  [
+   620,
+   "LowStage",
+   "LowStage",
+   1,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   10,
+   10,
+   10,
+   0,
+   316,
+   4
+  ],
+  [
+   813,
+   "ProcessionArch",
+   "ProcessionArch",
+   0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   6,
+   10,
+   10,
+   0,
+   1693,
+   6
+  ],
+  [
+   814,
+   "ProcessionArch",
+   "ProcessionArch",
+   1,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   6,
+   10,
+   10,
+   0,
+   360,
+   6
+  ],
+  [
+   823,
+   "ProcessionCheek",
+   "ProcessionCheek",
+   0,
+   [
+    1.0,
+    0.9288829375517678,
+    0.9811320754716981
+   ],
+   6,
+   6,
+   6,
+   0,
+   546,
+   5
+  ],
+  [
+   824,
+   "ProcessionCheek",
+   "ProcessionCheek",
+   0,
+   [
+    1.0,
+    1.0635478682493742,
+    1.0062893081761008
+   ],
+   6,
+   6,
+   6,
+   0,
+   546,
+   5
+  ],
+  [
+   825,
+   "ProcessionCheek",
+   "ProcessionCheek",
+   1,
+   [
+    1.0,
+    0.9288829375517678,
+    0.9811320754716981
+   ],
+   6,
+   6,
+   6,
+   0,
+   168,
+   5
+  ],
+  [
+   826,
+   "ProcessionCheek",
+   "ProcessionCheek",
+   1,
+   [
+    1.0,
+    1.0635478682493742,
+    1.0062893081761008
+   ],
+   6,
+   6,
+   6,
+   0,
+   168,
+   5
+  ],
+  [
+   827,
+   "ProcessionHingebd2ac273ae",
+   "ProcessionHinge1cf7b6f5a2",
+   0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   133,
+   156,
+   156,
+   0,
+   4698,
+   12
+  ],
+  [
+   828,
+   "ProcessionHingebd2ac273ae",
+   "ProcessionHinge1cf7b6f5a2",
+   1,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   149,
+   172,
+   172,
+   0,
+   2952,
+   12
+  ],
+  [
+   831,
+   "ProcessionLeft",
+   "ProcessionLeft",
+   0,
+   [
+    1.0,
+    0.9288829375517678,
+    0.9811320754716981
+   ],
+   6,
+   6,
+   6,
+   0,
+   546,
+   5
+  ],
+  [
+   832,
+   "ProcessionLeft",
+   "ProcessionLeft",
+   1,
+   [
+    1.0,
+    0.9288829375517678,
+    0.9811320754716981
+   ],
+   6,
+   6,
+   6,
+   0,
+   168,
+   5
+  ],
+  [
+   833,
+   "ProcessionRight",
+   "ProcessionRight",
+   0,
+   [
+    1.0,
+    0.9288829375517678,
+    0.9811320754716981
+   ],
+   6,
+   6,
+   6,
+   0,
+   541,
+   5
+  ],
+  [
+   834,
+   "ProcessionRight",
+   "ProcessionRight",
+   1,
+   [
+    1.0,
+    0.9288829375517678,
+    0.9811320754716981
+   ],
+   6,
+   6,
+   6,
+   0,
+   168,
+   5
+  ],
+  [
+   835,
+   "ProcessionSeat",
+   "ProcessionSeat",
+   0,
+   [
+    0.916,
+    1.0,
+    1.0
+   ],
+   2,
+   3,
+   3,
+   0,
+   898,
+   3
+  ],
+  [
+   836,
+   "ProcessionSeat",
+   "ProcessionSeat",
+   0,
+   [
+    1.061,
+    1.0,
+    1.0
+   ],
+   2,
+   3,
+   3,
+   0,
+   898,
+   3
+  ],
+  [
+   837,
+   "ProcessionSeat",
+   "ProcessionSeat",
+   1,
+   [
+    0.916,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   300,
+   3
+  ],
+  [
+   838,
+   "ProcessionSeat",
+   "ProcessionSeat",
+   1,
+   [
+    1.061,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   300,
+   3
+  ],
+  [
+   861,
+   "Rail",
+   "Rail",
+   0,
+   [
+    0.615,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   1616,
+   2
+  ],
+  [
+   862,
+   "Rail",
+   "Rail",
+   0,
+   [
+    0.8680816898843681,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   1616,
+   2
+  ],
+  [
+   863,
+   "Rail",
+   "Rail",
+   0,
+   [
+    0.9140625033386751,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   1616,
+   2
+  ],
+  [
+   864,
+   "Rail",
+   "Rail",
+   0,
+   [
+    0.9468646412902856,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   1616,
+   2
+  ],
+  [
+   865,
+   "Rail",
+   "Rail",
+   0,
+   [
+    0.9722082678190019,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   1616,
+   2
+  ],
+  [
+   866,
+   "Rail",
+   "Rail",
+   0,
+   [
+    0.9737133437420121,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   1616,
+   2
+  ],
+  [
+   867,
+   "Rail",
+   "Rail",
+   0,
+   [
+    0.9959296065736775,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   1616,
+   2
+  ],
+  [
+   868,
+   "Rail",
+   "Rail",
+   0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   1616,
+   2
+  ],
+  [
+   869,
+   "Rail",
+   "Rail",
+   0,
+   [
+    1.0213627921189417,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   1616,
+   2
+  ],
+  [
+   870,
+   "Rail",
+   "Rail",
+   0,
+   [
+    1.0450782674371544,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   1616,
+   2
+  ],
+  [
+   871,
+   "Rail",
+   "Rail",
+   0,
+   [
+    1.0682784301171078,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   1616,
+   2
+  ],
+  [
+   872,
+   "Rail",
+   "Rail",
+   0,
+   [
+    1.0913522042810297,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   1616,
+   2
+  ],
+  [
+   873,
+   "Rail",
+   "Rail",
+   0,
+   [
+    1.0974338075319452,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   1616,
+   2
+  ],
+  [
+   874,
+   "Rail",
+   "Rail",
+   0,
+   [
+    1.1018217835366033,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   1616,
+   2
+  ],
+  [
+   875,
+   "Rail",
+   "Rail",
+   0,
+   [
+    1.1454455499116927,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   1616,
+   2
+  ],
+  [
+   876,
+   "Rail",
+   "Rail",
+   0,
+   [
+    1.1458333333333333,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   1616,
+   2
+  ],
+  [
+   877,
+   "Rail",
+   "Rail",
+   0,
+   [
+    1.1470093692573147,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   1616,
+   2
+  ],
+  [
+   878,
+   "Rail",
+   "Rail",
+   0,
+   [
+    1.1572229858858232,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   1616,
+   2
+  ],
+  [
+   879,
+   "Rail",
+   "Rail",
+   0,
+   [
+    1.217407002431936,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   1616,
+   2
+  ],
+  [
+   880,
+   "Rail",
+   "Rail",
+   1,
+   [
+    0.615,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   472,
+   2
+  ],
+  [
+   881,
+   "Rail",
+   "Rail",
+   1,
+   [
+    0.8680816898843681,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   472,
+   2
+  ],
+  [
+   882,
+   "Rail",
+   "Rail",
+   1,
+   [
+    0.9140625033386751,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   472,
+   2
+  ],
+  [
+   883,
+   "Rail",
+   "Rail",
+   1,
+   [
+    0.9468646412902856,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   472,
+   2
+  ],
+  [
+   884,
+   "Rail",
+   "Rail",
+   1,
+   [
+    0.9722082678190019,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   472,
+   2
+  ],
+  [
+   885,
+   "Rail",
+   "Rail",
+   1,
+   [
+    0.9737133437420121,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   472,
+   2
+  ],
+  [
+   886,
+   "Rail",
+   "Rail",
+   1,
+   [
+    0.9959296065736775,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   472,
+   2
+  ],
+  [
+   887,
+   "Rail",
+   "Rail",
+   1,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   472,
+   2
+  ],
+  [
+   888,
+   "Rail",
+   "Rail",
+   1,
+   [
+    1.0213627921189417,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   472,
+   2
+  ],
+  [
+   889,
+   "Rail",
+   "Rail",
+   1,
+   [
+    1.0450782674371544,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   472,
+   2
+  ],
+  [
+   890,
+   "Rail",
+   "Rail",
+   1,
+   [
+    1.0682784301171078,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   472,
+   2
+  ],
+  [
+   891,
+   "Rail",
+   "Rail",
+   1,
+   [
+    1.0913522042810297,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   472,
+   2
+  ],
+  [
+   892,
+   "Rail",
+   "Rail",
+   1,
+   [
+    1.0974338075319452,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   472,
+   2
+  ],
+  [
+   893,
+   "Rail",
+   "Rail",
+   1,
+   [
+    1.1018217835366033,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   472,
+   2
+  ],
+  [
+   894,
+   "Rail",
+   "Rail",
+   1,
+   [
+    1.1454455499116927,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   472,
+   2
+  ],
+  [
+   895,
+   "Rail",
+   "Rail",
+   1,
+   [
+    1.1458333333333333,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   472,
+   2
+  ],
+  [
+   896,
+   "Rail",
+   "Rail",
+   1,
+   [
+    1.1470093692573147,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   472,
+   2
+  ],
+  [
+   897,
+   "Rail",
+   "Rail",
+   1,
+   [
+    1.1572229858858232,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   472,
+   2
+  ],
+  [
+   898,
+   "Rail",
+   "Rail",
+   1,
+   [
+    1.217407002431936,
+    1.0,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   472,
+   2
+  ],
+  [
+   963,
+   "Rig",
+   "Rig",
+   0,
+   [
+    0.74,
+    0.74,
+    0.74
+   ],
+   35,
+   35,
+   35,
+   0,
+   39198,
+   8
+  ],
+  [
+   964,
+   "Rig",
+   "Rig",
+   0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   35,
+   35,
+   35,
+   0,
+   39198,
+   8
+  ],
+  [
+   965,
+   "Rig",
+   "Rig",
+   1,
+   [
+    0.74,
+    0.74,
+    0.74
+   ],
+   30,
+   30,
+   30,
+   0,
+   2288,
+   7
+  ],
+  [
+   966,
+   "Rig",
+   "Rig",
+   1,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   30,
+   30,
+   30,
+   0,
+   2288,
+   7
+  ],
+  [
+   1048,
+   "Ropewalk",
+   "Ropewalk",
+   1,
+   [
+    1.0,
+    0.7530004681646915,
+    1.0
+   ],
+   7,
+   7,
+   7,
+   0,
+   168,
+   2
+  ],
+  [
+   1049,
+   "Ropewalk",
+   "Ropewalk",
+   1,
+   [
+    1.0,
+    0.8341636738451391,
+    1.0
+   ],
+   7,
+   7,
+   7,
+   0,
+   168,
+   2
+  ],
+  [
+   1050,
+   "Ropewalk",
+   "Ropewalk",
+   1,
+   [
+    1.0,
+    0.8733333333333325,
+    1.0
+   ],
+   7,
+   7,
+   7,
+   0,
+   168,
+   2
+  ],
+  [
+   1051,
+   "Ropewalk",
+   "Ropewalk",
+   1,
+   [
+    1.0,
+    0.8770590848279278,
+    1.0
+   ],
+   7,
+   7,
+   7,
+   0,
+   168,
+   2
+  ],
+  [
+   1052,
+   "Ropewalk",
+   "Ropewalk",
+   1,
+   [
+    1.0,
+    0.8917896096066235,
+    1.0
+   ],
+   7,
+   7,
+   7,
+   0,
+   168,
+   2
+  ],
+  [
+   1053,
+   "Ropewalk",
+   "Ropewalk",
+   1,
+   [
+    1.0,
+    0.9080339887498964,
+    1.0
+   ],
+   7,
+   7,
+   7,
+   0,
+   168,
+   2
+  ],
+  [
+   1054,
+   "Ropewalk",
+   "Ropewalk",
+   1,
+   [
+    1.0,
+    0.9177906583803288,
+    1.0
+   ],
+   7,
+   7,
+   7,
+   0,
+   168,
+   2
+  ],
+  [
+   1055,
+   "Ropewalk",
+   "Ropewalk",
+   1,
+   [
+    1.0,
+    0.9358034802834946,
+    1.0
+   ],
+   7,
+   7,
+   7,
+   0,
+   168,
+   2
+  ],
+  [
+   1056,
+   "Ropewalk",
+   "Ropewalk",
+   1,
+   [
+    1.0,
+    0.9464060593582118,
+    1.0
+   ],
+   7,
+   7,
+   7,
+   0,
+   168,
+   2
+  ],
+  [
+   1057,
+   "Ropewalk",
+   "Ropewalk",
+   1,
+   [
+    1.0,
+    0.960533988749896,
+    1.0
+   ],
+   7,
+   7,
+   7,
+   0,
+   168,
+   2
+  ],
+  [
+   1058,
+   "Ropewalk",
+   "Ropewalk",
+   1,
+   [
+    1.0,
+    0.9743892002959907,
+    1.0
+   ],
+   7,
+   7,
+   7,
+   0,
+   168,
+   2
+  ],
+  [
+   1059,
+   "Ropewalk",
+   "Ropewalk",
+   1,
+   [
+    1.0,
+    0.9831517552730284,
+    1.0
+   ],
+   7,
+   7,
+   7,
+   0,
+   168,
+   2
+  ],
+  [
+   1060,
+   "Ropewalk",
+   "Ropewalk",
+   1,
+   [
+    1.0,
+    1.0283541225631423,
+    1.0
+   ],
+   7,
+   7,
+   7,
+   0,
+   168,
+   2
+  ],
+  [
+   1061,
+   "Ropewalk",
+   "Ropewalk",
+   1,
+   [
+    1.0,
+    1.0283541225631427,
+    1.0
+   ],
+   7,
+   7,
+   7,
+   0,
+   168,
+   2
+  ],
+  [
+   1062,
+   "Ropewalk",
+   "Ropewalk",
+   1,
+   [
+    1.0,
+    1.0560304899342237,
+    1.0
+   ],
+   7,
+   7,
+   7,
+   0,
+   168,
+   2
+  ],
+  [
+   1063,
+   "Ropewalk",
+   "Ropewalk",
+   1,
+   [
+    1.0,
+    1.0592955176439853,
+    1.0
+   ],
+   7,
+   7,
+   7,
+   0,
+   168,
+   2
+  ],
+  [
+   1064,
+   "Ropewalk",
+   "Ropewalk",
+   1,
+   [
+    1.0,
+    1.1102192813739216,
+    1.0
+   ],
+   7,
+   7,
+   7,
+   0,
+   168,
+   2
+  ],
+  [
+   1065,
+   "Ropewalk",
+   "Ropewalk",
+   1,
+   [
+    1.0,
+    1.1133919529663683,
+    1.0
+   ],
+   7,
+   7,
+   7,
+   0,
+   168,
+   2
+  ],
+  [
+   1066,
+   "Ropewalk",
+   "Ropewalk",
+   1,
+   [
+    1.0,
+    1.153464450449029,
+    1.0
+   ],
+   7,
+   7,
+   7,
+   0,
+   168,
+   2
+  ],
+  [
+   1067,
+   "Ropewalk",
+   "Ropewalk",
+   1,
+   [
+    1.0,
+    1.1912500000000026,
+    1.0
+   ],
+   7,
+   7,
+   7,
+   0,
+   168,
+   2
+  ],
+  [
+   1068,
+   "Ropewalk",
+   "Ropewalk",
+   1,
+   [
+    1.0,
+    1.3838324035672516,
+    1.0
+   ],
+   7,
+   7,
+   7,
+   0,
+   168,
+   2
+  ],
+  [
+   1069,
+   "Ropewalk",
+   "Ropewalk",
+   1,
+   [
+    1.0,
+    1.4863349718747343,
+    1.0
+   ],
+   7,
+   7,
+   7,
+   0,
+   168,
+   2
+  ],
+  [
+   1070,
+   "Ropewalk",
+   "Ropewalk",
+   1,
+   [
+    1.0,
+    1.486334971874737,
+    1.0
+   ],
+   7,
+   7,
+   7,
+   0,
+   168,
+   2
+  ],
+  [
+   1137,
+   "Slip",
+   "Slip",
+   0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   16,
+   17,
+   17,
+   0,
+   5089,
+   4
+  ],
+  [
+   1138,
+   "Slip",
+   "Slip",
+   1,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   15,
+   16,
+   16,
+   0,
+   692,
+   3
+  ],
+  [
+   1199,
+   "TailRaft",
+   "TailRaft",
+   0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   4,
+   6,
+   6,
+   0,
+   6470,
+   5
+  ],
+  [
+   1200,
+   "TailRaft",
+   "TailRaft",
+   1,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   4,
+   5,
+   5,
+   0,
+   1060,
+   4
+  ],
+  [
+   1259,
+   "Tread",
+   "Tread",
+   0,
+   [
+    1.0,
+    0.6349206349206344,
+    1.0
+   ],
+   3,
+   3,
+   3,
+   0,
+   534,
+   3
+  ],
+  [
+   1260,
+   "Tread",
+   "Tread",
+   1,
+   [
+    1.0,
+    0.6349206349206344,
+    1.0
+   ],
+   2,
+   2,
+   2,
+   0,
+   84,
+   2
+  ],
+  [
+   1263,
+   "Turn",
+   "Turn",
+   0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   15,
+   16,
+   16,
+   0,
+   708,
+   3
+  ],
+  [
+   1265,
+   "TwinDeck",
+   "TwinDeck",
+   0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   41,
+   46,
+   46,
+   0,
+   20878,
+   4
+  ],
+  [
+   1266,
+   "TwinDeck",
+   "TwinDeck",
+   1,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   40,
+   45,
+   45,
+   0,
+   2404,
+   4
+  ],
+  [
+   1271,
+   "Viaduct",
+   "Viaduct",
+   0,
+   [
+    1.0,
+    1.0899767503971127,
+    1.0
+   ],
+   27,
+   35,
+   35,
+   0,
+   6500,
+   6
+  ],
+  [
+   1272,
+   "Viaduct",
+   "Viaduct",
+   1,
+   [
+    1.0,
+    1.0899767503971127,
+    1.0
+   ],
+   27,
+   31,
+   31,
+   0,
+   1848,
+   6
+  ],
+  [
+   1309,
+   "Wherry",
+   "Wherry",
+   0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   37,
+   39,
+   39,
+   0,
+   12181,
+   6
+  ],
+  [
+   1310,
+   "Wherry",
+   "Wherry",
+   1,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   16,
+   16,
+   16,
+   0,
+   1204,
+   6
+  ],
+  [
+   1727,
+   "SmithyShop",
+   "SmithyShop",
+   0,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   147,
+   147,
+   144,
+   3,
+   60663,
+   18
+  ],
+  [
+   1728,
+   "SmithyShop",
+   "SmithyShop",
+   1,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   105,
+   105,
+   102,
+   3,
+   8248,
+   16
+  ],
+  [
+   1756,
+   "WatchStrongroom",
+   "WatchStrongroom",
+   1,
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   109,
+   110,
+   110,
+   0,
+   5720,
+   17
+  ]
+ ],
+ "retainedPriorExceptions": {
+  "local": 475,
+  "external": 155,
+  "enclosed": 36,
+  "projected": 26,
+  "open": 5,
+  "host": 9,
+  "connected": 27,
+  "room": 8
+ },
+ "priorLocalRetested": 5,
+ "localAttempts": [
+  {
+   "index": 1727,
+   "zone": "room",
+   "piece": "SmithyShop",
+   "lod": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "family": "0f74d7c349042568956eadc5",
+   "camera": {
+    "aim": [
+     -2.6203741030693055,
+     -3.024161498709716,
+     0.8487875675814227
+    ],
+    "eye": [
+     -2.6203741030693055,
+     -3.3547506499290467,
+     0.8487875675814227
+    ]
+   },
+   "origin": "same",
+   "status": "front",
+   "first": {
+    "pixel": [
+     48,
+     36
+    ],
+    "triangle": 17585,
+    "family": "0f74d7c349042568956eadc5",
+    "reverse": false,
+    "masked": false
+   },
+   "targetSample": {
+    "pixel": [
+     48,
+     8
+    ],
+    "triangle": 17585,
+    "family": "0f74d7c349042568956eadc5",
+    "reverse": false,
+    "masked": false
+   },
+   "width": 97,
+   "height": 73,
+   "lensMM": 54,
+   "front": 65,
+   "reverse": 0,
+   "maskedFront": 0,
+   "maskedReverse": 0,
+   "otherFront": 7016,
+   "otherReverse": 0,
+   "empty": 0
+  },
+  {
+   "index": 1727,
+   "zone": "room",
+   "piece": "SmithyShop",
+   "lod": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "family": "d3bc46dbd2c7188b93d0f685",
+   "camera": {
+    "eye": [
+     -3.487505874044219,
+     -0.04456848050853282,
+     3.272741158803304
+    ],
+    "aim": [
+     -3.457570028305054,
+     0.14041364043951035,
+     3.367532825469971
+    ]
+   },
+   "origin": "same",
+   "status": "front",
+   "first": {
+    "pixel": [
+     48,
+     36
+    ],
+    "triangle": 46549,
+    "family": "d3bc46dbd2c7188b93d0f685",
+    "reverse": false,
+    "masked": false
+   },
+   "targetSample": {
+    "pixel": [
+     1,
+     23
+    ],
+    "triangle": 46562,
+    "family": "d3bc46dbd2c7188b93d0f685",
+    "reverse": false,
+    "masked": false
+   },
+   "width": 97,
+   "height": 73,
+   "lensMM": 54,
+   "front": 2889,
+   "reverse": 144,
+   "maskedFront": 0,
+   "maskedReverse": 0,
+   "otherFront": 4048,
+   "otherReverse": 0,
+   "empty": 0
+  },
+  {
+   "index": 1727,
+   "zone": "room",
+   "piece": "SmithyShop",
+   "lod": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "family": "efb2d5c873bf63a1852bd25f",
+   "camera": {
+    "aim": [
+     -0.7502985843553297,
+     -3.0254978665315586,
+     2.3226796748844207
+    ],
+    "eye": [
+     -0.7502985843553297,
+     -3.3572136330604554,
+     2.3226796748844207
+    ]
+   },
+   "origin": "far",
+   "status": "front",
+   "first": {
+    "pixel": [
+     48,
+     36
+    ],
+    "triangle": 17731,
+    "family": "efb2d5c873bf63a1852bd25f",
+    "reverse": false,
+    "masked": false
+   },
+   "targetSample": {
+    "pixel": [
+     48,
+     8
+    ],
+    "triangle": 17732,
+    "family": "efb2d5c873bf63a1852bd25f",
+    "reverse": false,
+    "masked": false
+   },
+   "width": 97,
+   "height": 73,
+   "lensMM": 54,
+   "front": 29,
+   "reverse": 0,
+   "maskedFront": 0,
+   "maskedReverse": 0,
+   "otherFront": 7052,
+   "otherReverse": 0,
+   "empty": 0
+  },
+  {
+   "index": 1728,
+   "zone": "room",
+   "piece": "SmithyShop",
+   "lod": 1,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "family": "282ebebb66fea5bbae2c8557",
+   "camera": {
+    "aim": [
+     -2.6203741030693055,
+     -3.024476649984976,
+     0.5300510677211918
+    ],
+    "eye": [
+     -2.6203741030693055,
+     -3.3547506499290467,
+     0.5300510677211918
+    ]
+   },
+   "origin": "same",
+   "status": "front",
+   "first": {
+    "pixel": [
+     48,
+     36
+    ],
+    "triangle": 268,
+    "family": "282ebebb66fea5bbae2c8557",
+    "reverse": false,
+    "masked": false
+   },
+   "targetSample": {
+    "pixel": [
+     48,
+     0
+    ],
+    "triangle": 268,
+    "family": "282ebebb66fea5bbae2c8557",
+    "reverse": false,
+    "masked": false
+   },
+   "width": 97,
+   "height": 73,
+   "lensMM": 54,
+   "front": 73,
+   "reverse": 0,
+   "maskedFront": 0,
+   "maskedReverse": 0,
+   "otherFront": 7008,
+   "otherReverse": 0,
+   "empty": 0
+  },
+  {
+   "index": 1728,
+   "zone": "room",
+   "piece": "SmithyShop",
+   "lod": 1,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "family": "8c2b624c5a18b7a8b0b1f4d4",
+   "camera": {
+    "eye": [
+     -3.1831578821008595,
+     -0.04497399176856545,
+     3.2492226918538414
+    ],
+    "aim": [
+     -3.1532220363616945,
+     0.14000812917947772,
+     3.344014358520508
+    ]
+   },
+   "origin": "same",
+   "status": "front",
+   "first": {
+    "pixel": [
+     48,
+     36
+    ],
+    "triangle": 4888,
+    "family": "8c2b624c5a18b7a8b0b1f4d4",
+    "reverse": false,
+    "masked": false
+   },
+   "targetSample": {
+    "pixel": [
+     0,
+     10
+    ],
+    "triangle": 4888,
+    "family": "8c2b624c5a18b7a8b0b1f4d4",
+    "reverse": false,
+    "masked": false
+   },
+   "width": 97,
+   "height": 73,
+   "lensMM": 54,
+   "front": 5675,
+   "reverse": 0,
+   "maskedFront": 0,
+   "maskedReverse": 0,
+   "otherFront": 1406,
+   "otherReverse": 0,
+   "empty": 0
+  },
+  {
+   "index": 1728,
+   "zone": "room",
+   "piece": "SmithyShop",
+   "lod": 1,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "family": "eeeeef63fe166f75e6c78067",
+   "camera": {
+    "aim": [
+     -0.7502985843553297,
+     -3.0254978665315586,
+     2.3226796748844207
+    ],
+    "eye": [
+     -0.7502985843553297,
+     -3.3572136330604554,
+     2.3226796748844207
+    ]
+   },
+   "origin": "same",
+   "status": "front",
+   "first": {
+    "pixel": [
+     48,
+     36
+    ],
+    "triangle": 320,
+    "family": "eeeeef63fe166f75e6c78067",
+    "reverse": false,
+    "masked": false
+   },
+   "targetSample": {
+    "pixel": [
+     48,
+     3
+    ],
+    "triangle": 321,
+    "family": "eeeeef63fe166f75e6c78067",
+    "reverse": false,
+    "masked": false
+   },
+   "width": 97,
+   "height": 73,
+   "lensMM": 54,
+   "front": 34,
+   "reverse": 0,
+   "maskedFront": 0,
+   "maskedReverse": 0,
+   "otherFront": 7047,
+   "otherReverse": 0,
+   "empty": 0
+  }
+ ],
+ "installedWorkRemaining": [
+  [
+   423,
+   "Knee",
+   0,
+   "97397cb6e92b7a1af5e26a73",
+   "open"
+  ],
+  [
+   591,
+   "LeanTo0e8ee5bf9a86",
+   0,
+   "e2dde4b77b8c11cfa29bb3d3",
+   "host"
+  ],
+  [
+   593,
+   "LeanTo0f92eb1c78d5",
+   0,
+   "831cb1a9b9c45468feeb066c",
+   "host"
+  ],
+  [
+   595,
+   "LeanTo3ba292072938",
+   0,
+   "5f1dd992b8a1cde985a1996e",
+   "host"
+  ],
+  [
+   601,
+   "LeanTo7e99a7b6e98e",
+   0,
+   "0ae5b13a3bef848187c4788d",
+   "host"
+  ],
+  [
+   601,
+   "LeanTo7e99a7b6e98e",
+   0,
+   "62683e1963136ec1403092d9",
+   "host"
+  ],
+  [
+   605,
+   "LeanToceb8f7d6d7e7",
+   0,
+   "4efb485f32bf5f14183516bb",
+   "host"
+  ],
+  [
+   607,
+   "LeanToe87b276c546a",
+   0,
+   "ec3e3c89a9455f57ed891f30",
+   "host"
+  ],
+  [
+   609,
+   "LeanToea4b77229d9f",
+   0,
+   "86a863a103fe0e4b2e1e186b",
+   "host"
+  ],
+  [
+   611,
+   "LeanToeb39938f10a2",
+   0,
+   "d8fcb1935fae07a380829944",
+   "host"
+  ],
+  [
+   618,
+   "Loggia",
+   1,
+   "0b253417469593a6d7e87158",
+   "open"
+  ],
+  [
+   1609,
+   "GaolPrisongallery",
+   0,
+   "0632c59f09635c2e0d4a200b",
+   "open"
+  ],
+  [
+   1609,
+   "GaolPrisongallery",
+   0,
+   "1a5acbd2d8709201ae8fa4ea",
+   "open"
+  ],
+  [
+   1747,
+   "Vesting",
+   0,
+   "18fd30ae1d92b8afb032555d",
+   "open"
+  ]
+ ],
+ "stockFrames": {
+  "verifiedPublished": 178,
+  "retested": 18,
+  "sameEncoded": 15,
+  "minimumTarget": 2134,
+  "diagnostics": [
+   {
+    "op": "dugout shell",
+    "family": "512e406c983d6fb0717ecfa3",
+    "front": 41882,
+    "previous": 41882,
+    "reverse": 38086,
+    "reverseWas": 38086,
+    "identical": true,
+    "previousImage": "bb5a82143ad396a8149803e3061f5127c34d9c178b6e694a5ffc427cb6019bf6",
+    "sha": "bb5a82143ad396a8149803e3061f5127c34d9c178b6e694a5ffc427cb6019bf6",
+    "piece": "Canoe",
+    "ordinal": 51
+   },
+   {
+    "op": "floorboard bay",
+    "family": "36cc179835d880b1fbc13828",
+    "front": 8448,
+    "previous": 8448,
+    "reverse": 0,
+    "reverseWas": 0,
+    "identical": false,
+    "previousImage": "dde0b76e2b015456715ef9ec811556ce353672ac7751f147eb0c72db582abd06",
+    "sha": "9b650f5f7f6a862706925210c744d06683e8a8b8f0a8a9b31c86d31d90f1e0cc",
+    "piece": "Canoe",
+    "ordinal": 51,
+    "absoluteRGBChange": 0.24302506600091828
+   },
+   {
+    "op": "bulwark band",
+    "family": "79149c28dc450dec8606fc5d",
+    "front": 56549,
+    "previous": 56549,
+    "reverse": 9446,
+    "reverseWas": 9446,
+    "identical": true,
+    "previousImage": "a3ad1a5fb2d3de5ebf6a6b2e59c9b1c1542eb758a72759c7b74b3edb192436b7",
+    "sha": "a3ad1a5fb2d3de5ebf6a6b2e59c9b1c1542eb758a72759c7b74b3edb192436b7",
+    "piece": "Coaster",
+    "ordinal": 81
+   },
+   {
+    "op": "deck plank",
+    "family": "affa781f61e7128020e9b71f",
+    "front": 104463,
+    "previous": 104463,
+    "reverse": 0,
+    "reverseWas": 0,
+    "identical": true,
+    "previousImage": "50ada232953f302b37e0e7f23428591f469015537dfe59c274a29b7fb0017eb5",
+    "sha": "50ada232953f302b37e0e7f23428591f469015537dfe59c274a29b7fb0017eb5",
+    "piece": "Coaster",
+    "ordinal": 81
+   },
+   {
+    "op": "deck underside",
+    "family": "837adbcad2efcd294e713fd7",
+    "front": 101539,
+    "previous": 101539,
+    "reverse": 9053,
+    "reverseWas": 9053,
+    "identical": true,
+    "previousImage": "bb30594339ce1d6636cdc8622b420a8396058e5d1088ebcfe28ca75e3a189d11",
+    "sha": "bb30594339ce1d6636cdc8622b420a8396058e5d1088ebcfe28ca75e3a189d11",
+    "piece": "Coaster",
+    "ordinal": 81
+   },
+   {
+    "op": "garboard floor",
+    "family": "e6a841a23a114bb59551388f",
+    "front": 56258,
+    "previous": 56258,
+    "reverse": 0,
+    "reverseWas": 0,
+    "identical": true,
+    "previousImage": "dfaea729f29f3b1be5ad1fe2755cd48ba7b70908d8fc9c25805db34ae98f7bce",
+    "sha": "dfaea729f29f3b1be5ad1fe2755cd48ba7b70908d8fc9c25805db34ae98f7bce",
+    "piece": "Coaster",
+    "ordinal": 81
+   },
+   {
+    "op": "side strake",
+    "family": "f7b7f51c18ca813508faedf4",
+    "front": 2236,
+    "previous": 2236,
+    "reverse": 0,
+    "reverseWas": 0,
+    "identical": true,
+    "previousImage": "3642b5376928e06a67588f21969cc790c82386a5cb0508a5f9f55f2b8b659472",
+    "sha": "3642b5376928e06a67588f21969cc790c82386a5cb0508a5f9f55f2b8b659472",
+    "piece": "Coaster",
+    "ordinal": 81
+   },
+   {
+    "op": "stem closure",
+    "family": "d368922b5de0a6d6fc0ce7b1",
+    "front": 53125,
+    "previous": 53125,
+    "reverse": 57467,
+    "reverseWas": 57467,
+    "identical": true,
+    "previousImage": "6ce697e40adda3c6b10d923676e81d5a7f1af3979d89c3e97f014d8f69935c02",
+    "sha": "6ce697e40adda3c6b10d923676e81d5a7f1af3979d89c3e97f014d8f69935c02",
+    "piece": "Coaster",
+    "ordinal": 81
+   },
+   {
+    "op": "spoiled plinth face",
+    "family": "d4eecbd4aa19151ff6b8217a",
+    "front": 66483,
+    "previous": 66483,
+    "reverse": 26445,
+    "reverseWas": 26445,
+    "identical": true,
+    "previousImage": "5eaf7b42c00971f42a1a787656675d3cf2c921aec5d8169f5e86811ea5a8bf8b",
+    "sha": "5eaf7b42c00971f42a1a787656675d3cf2c921aec5d8169f5e86811ea5a8bf8b",
+    "piece": "DucalBase",
+    "ordinal": 273
+   },
+   {
+    "op": "defaced escutcheon",
+    "family": "137c770652e7992e4c56f6e2",
+    "front": 42292,
+    "previous": 42292,
+    "reverse": 66217,
+    "reverseWas": 66217,
+    "identical": true,
+    "previousImage": "21b4d1d2e40943af2a018655a7f26f77449fcb08336a7df8d776cac9ce83a45a",
+    "sha": "21b4d1d2e40943af2a018655a7f26f77449fcb08336a7df8d776cac9ce83a45a",
+    "piece": "DucalGate",
+    "ordinal": 275
+   },
+   {
+    "op": "sewn reed skin",
+    "family": "aeb3c68c6a32e872c4096401",
+    "front": 24645,
+    "previous": 24645,
+    "reverse": 0,
+    "reverseWas": 0,
+    "identical": true,
+    "previousImage": "67166839fa9db1c9dacbc83c304b2eca5a5e9e0b4ad1dffb6564c78a727fee46",
+    "sha": "67166839fa9db1c9dacbc83c304b2eca5a5e9e0b4ad1dffb6564c78a727fee46",
+    "piece": "Ferry",
+    "ordinal": 291
+   },
+   {
+    "op": "compression wrap",
+    "family": "68f3d7cf95635814d3765376",
+    "front": 7680,
+    "previous": 7680,
+    "reverse": 102077,
+    "reverseWas": 102077,
+    "identical": true,
+    "previousImage": "6d856f80f652cb1d79f5e5aa68336904d572062e7255503b2ff4bff32c78d8d7",
+    "sha": "6d856f80f652cb1d79f5e5aa68336904d572062e7255503b2ff4bff32c78d8d7",
+    "piece": "Lighter",
+    "ordinal": 613
+   },
+   {
+    "op": "mooring post",
+    "family": "d20024949894b6176bef1e31",
+    "front": 15258,
+    "previous": 15258,
+    "reverse": 0,
+    "reverseWas": 0,
+    "identical": true,
+    "previousImage": "9244e802819bba373f9ffefa3bc5f97a5f0908c49bb21485291ac36365894efd",
+    "sha": "9244e802819bba373f9ffefa3bc5f97a5f0908c49bb21485291ac36365894efd",
+    "piece": "Lighter",
+    "ordinal": 613
+   },
+   {
+    "op": "rolled bulwark trim",
+    "family": "33a565f53a61f858964838dc",
+    "front": 2134,
+    "previous": 2134,
+    "reverse": 0,
+    "reverseWas": 0,
+    "identical": true,
+    "previousImage": "30cb71271de6999df30ba561f38df3962c5b64b607addceb64265d0b69f11800",
+    "sha": "30cb71271de6999df30ba561f38df3962c5b64b607addceb64265d0b69f11800",
+    "piece": "Lighter",
+    "ordinal": 613
+   },
+   {
+    "op": "rigging line",
+    "family": "b2e938442502d7e1d618422a",
+    "front": 5396,
+    "previous": 5396,
+    "reverse": 0,
+    "reverseWas": 0,
+    "identical": false,
+    "previousImage": "124d939791a448ba66a75660cb672678deaf243527afdbe9ab7b77fdaff70f6a",
+    "sha": "8b77730b93e78af4770b6a5bcb5c68e706412e207fd5b8166b1e083a2dc44a30",
+    "piece": "Rig",
+    "ordinal": 964,
+    "absoluteRGBChange": 1.148311954775023
+   },
+   {
+    "op": "settled paver",
+    "family": "e2d54e0c3136be1ddb29eb90",
+    "front": 31116,
+    "previous": 31116,
+    "reverse": 0,
+    "reverseWas": 0,
+    "identical": true,
+    "previousImage": "29cf67c0a1f5e447f72fc31729cf13797691e34a3dbb3302cd04b3020a48e077",
+    "sha": "29cf67c0a1f5e447f72fc31729cf13797691e34a3dbb3302cd04b3020a48e077",
+    "piece": "SmithyShop",
+    "ordinal": 1727
+   },
+   {
+    "op": "smithing rosette",
+    "family": "e49f787337a82ecca5979f4b",
+    "front": 3477,
+    "previous": 5881,
+    "reverse": 0,
+    "reverseWas": 0,
+    "identical": false,
+    "previousImage": "ec4627275f8f28cf227d771f69c1d55354f34bf8fd7b87da27d0d3834b44bbf5",
+    "sha": "f6c0842b6d0e7e4c47a016e3c6d8ef0f1bfa939ca63c12de4b3539d1687363f1",
+    "piece": "SmithyShop",
+    "ordinal": 1727,
+    "absoluteRGBChange": 14.614443178530093
+   },
+   {
+    "op": "soffit underlay",
+    "family": "f2e0ba61b0f3e7ca436f3101",
+    "front": 11159,
+    "previous": 11159,
+    "reverse": 46885,
+    "reverseWas": 46885,
+    "identical": true,
+    "previousImage": "337fca7eec204d401eb6d4e507aa75eaed1c24c30cb2c65a2960ef7bbe0d574f",
+    "sha": "337fca7eec204d401eb6d4e507aa75eaed1c24c30cb2c65a2960ef7bbe0d574f",
+    "piece": "SmithyShop",
+    "ordinal": 1727
+   }
+  ],
+  "materials": {
+   "serializedMapsChecked": 43,
+   "sourceImages": {
+    "scan158": 126,
+    "scan163": 52
+   },
+   "differentPairsInWorkingMaterials": [
+    "amber",
+    "ashlar",
+    "basalt",
+    "flags",
+    "freestone",
+    "glaze",
+    "ivory",
+    "leaf",
+    "madder",
+    "moss",
+    "shadow"
+   ],
+   "affectedViews": 100
+  }
+ },
+ "method": [
+  "Original sorted stock_pack order and exact scale retained. Scope denotes game profile plus masked leaf sheets, both levels. The kernel receipt matches. No new Level 2 keys or scales counted. The retired ProcessionHinge key now also includes height. The two replacement tests checked the old turn and span hash from its live closure first. Do not treat them as exact reuse.",
+  "Tested constructor deltas from the frozen source tree. Controls include 8 arena links, restored gate ownership, moved civic and stair constructors, all open and host-dependent cases and changed collision cells. Other physical surfaces retain their original attribution only. No new sweep count, deployment or changed placement credit.",
+  "A fresh exact match requires the SHA of full packed vertices, per-scale positions and normals, ordered ownership, full serialized family rows and triangle count. First-hit probes use stock_sight at 12 angles and width 152, stock_focus at width 25 cap 32. Six misses in SmithyShop resolved by stock_reproject at 97 by 73. Five prior local views and one additional near sample using the far camera. These lenses are diagnostic only.",
+  "All original JPEG filenames independently validated against bytes. Replay uses the published poses, including earlier retained frames, with exact inspection RGB and normal hashes and cedar substrate for redcedar. Ambient samples and focal lengths unchanged. Lens changes only affect silt, absent from the 178 views. Material results refer to the inspection maps only. Working native files differ on 11 pairs.",
+  "Canoe floorboard and rigging line kept identical target counts. The Smithy rosette is partly behind the adjacent stone in this direction. Its target remains clearly identifiable. Five retained joints and nine host-dependent backs still need installed verification. No visual or performance signoff."
+ ],
+ "attachments": {
+  "scope.json.gz": "27c4635cccbb3fb7ac7650115eb6d096fa0f1ead3264ce758023b9abbeaa4d10",
+  "before-after.jpg": "d77650b0f79369c025c0e936e77608f9afba062325b713e4f5d817cd3c762865",
+  "trace.diff": "0106d0fddc33310bea6745e79b034264428b6b96f8fd38bc0f849805b1b47041",
+  "test.diff": "72eb42777c40c3b0e9818916c574209eaa23ef4eefd94fec99a9cbee31b0cb5d",
+  "frozen-pairs.json": "eab770f0eeccf09003c08f9d769afeb0a45210922bf6d3a2f5fd2bbfef848325",
+  "verified-jobs.json": "00cb7392a551846482f4d7c5865fe5b151e91a6d9382324e2d4e4abfe896972c",
+  "verified.json": "530f45301ce222f0a9c03149ecc754990010440ed080519ef8a7b1ac95ece7df",
+  "test.log": "eb61f2a3f451759baf0701797eba4f10aa0dc21873b85879d59d14f0dd0b79cb"
+ }
+}

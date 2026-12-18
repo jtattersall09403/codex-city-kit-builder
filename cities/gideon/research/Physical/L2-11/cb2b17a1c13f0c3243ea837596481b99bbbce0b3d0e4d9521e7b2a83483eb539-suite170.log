@@ -1,0 +1,41 @@
+..........................................................................................oak {'texels': 64, 'srgbRMS': 0.0, 'linearRMS': 0.0, 'p95Byte': 0}
+........................................................................................................glaze roughness [0.335 0.335 0.335]
+.basalt roughness [0.673 0.673 0.673]
+basalt roughness [0.658 0.658 0.732]
+........................................................................................................3 refs 3 statics before LOD
+3 refs 3 statics before LOD
+..................................................................................................................................................................................................................3 instances 2648 near tris
+Sightlines changed, flagged, total [0, 1, 2]
++ git init /tmp/tmps0gptbgc/Fresh/work/scratch/test
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /tmp/tmps0gptbgc/Fresh/work/scratch/test/.git/
++ git fetch --depth 1 file:///tmp/tmps0gptbgc/Bundle 2b6ea91dd7adca82d26b16729d96998f6d37acd1
+From file:///tmp/tmps0gptbgc/Bundle
+ * branch            2b6ea91dd7adca82d26b16729d96998f6d37acd1 -> FETCH_HEAD
++ git checkout --detach FETCH_HEAD
+HEAD is now at 2b6ea91 Dependency
+........................................................................................................................................................................................................................................................1 paired images
+1 paired images
+1 paired images
+verified oak 0.02
+..verified oak 0.02
+reused oak
+.verified oak 0.02
+.verified oak 0.02
+...............................................................................
+----------------------------------------------------------------------
+Ran 840 tests in 240.619s
+
+OK

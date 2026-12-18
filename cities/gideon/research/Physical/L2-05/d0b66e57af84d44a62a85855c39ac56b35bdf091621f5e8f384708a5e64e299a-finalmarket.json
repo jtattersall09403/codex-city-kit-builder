@@ -1,0 +1,29 @@
+{
+  "name": "Court Market",
+  "placements": 449,
+  "pieces": 87,
+  "materials": 28,
+  "resources": 89,
+  "records": 578,
+  "cameras": [
+    "Street",
+    "Arcade",
+    "Loft",
+    "Below",
+    "Aisle",
+    "Drop",
+    "Steps",
+    "Turn",
+    "Shoe",
+    "Clamp",
+    "Foot",
+    "Return",
+    "Court",
+    "Roof"
+  ],
+  "triangles": [
+    1214159,
+    129390
+  ],
+  "signature": "39c6bb485c21c07a1d31e24948a1f6035dfc824ece8bde7f6a069a70be6269e8"
+}

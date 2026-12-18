@@ -25,7 +25,7 @@ def plank(f,y,width,depth,z,m='drift',*,lap=False):
   f.r.setstate(r)
 def pier(f,rails=True):
  f.hit(0,0,-.101,3.2,4,.202)
- if f.lod:f.box('drift',0,0,-.062,3.18,4,.123)
+ if f.lod:f.box('drift',0,0,-.062,3.18,4.004,.123)
  else:
   joints=np.linspace(-2,2,17)
   for i in range(1,16):joints[i]+=f.r.uniform(-.039,.039)
@@ -80,7 +80,8 @@ def roof(f,home=True):
   with f.at(a=i*pi/6):
    f.beam('drift',(0,-.18,6.616),(0,-4.82,3.017),.229,rounds=8)
    if not home or i:
-    f.beam('drift',(0,-3.411,.002),(0,-3.411,3.84),.283,rounds=9)
+    # Seat each post inside the riven trestle planks, including the far skin.
+    f.beam('drift',(0,-3.411,-.024),(0,-3.411,3.84),.283,rounds=9)
     f.hit(0,-3.411,1.85,.273,.281,3.7)
     f.beam('drift',(0,-3.41,2.084),(0,-4.527,3.313),.152,rounds=7)
     from thatching import post_binding

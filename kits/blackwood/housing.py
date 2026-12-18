@@ -142,11 +142,15 @@ class Dwelling(kit.House):
     self.reserve('guest table',-X,-D+1.849,.024,1.941,.832,1.072)
     self.station('dining',-X,-D+2.924,a=math.pi)
   elif self.fixture=='dyer':
-   self.reserve('kettle',X+.108,-D+.871,.339,.488,.488,.481)
-   self.station('dyer',X-(1.375 if S>0 else -.977),-D+.913,a=-S*math.pi/2)
+   # Keep both approaches the same distance from the actual pot axis.
+   # The matching gutter runs between the worker and the masonry.
+   kettle=X+.108
+   self.reserve('kettle',kettle,-D+.871,.339,.488,.488,.481)
+   self.station('dyer',kettle-1.483*S,-D+.913,a=-S*math.pi/2)
   elif self.fixture=='weaver':
    self.reserve('loom',X-.35*S,-D+2.076,.025,1.237,1.083,1.846)
-   self.station('weaver',X-.351*S,-D+.925)
+   # Approach the exposed end of the loom outside the winding post toes.
+   self.station('weaver',X-.351 if S>0 else X+.520,-D+.925)
   else:
    self.station('worker',X,-D+(.924 if self.thin else 1.592),a=math.pi)
   # Upper berths choose a window or solid bay away from every casement.
@@ -177,7 +181,7 @@ class Dwelling(kit.House):
   flue=self.spec['flue']
   if flue is not None:
    x,y=flue
-   if self.hearthY is None:kit.vent(f,x,y)
+   if self.hearthY is None:kit.vent(f,x,y,levels=self.levels)
    else:
     with f.at(-W,self.hearthY,0,-math.pi/2):
      jog=self.n==2 and self.d==2 and self.levels>2
@@ -194,8 +198,8 @@ class Dwelling(kit.House):
    if not ('W' in ''.join(walls) or 'C' in walls[0]):f.socket('light',0,-D+.956,H*j+2.923)
   for r in self.reserves:f.socket('reserve-'+r['role'].replace(' ','-'),*r['position'])
   with f.at(X,-D):
-   if self.fixture=='dyer':kit.dyehouse(f)
-   elif self.fixture=='weaver':kit.warp(f)
+   if self.fixture=='dyer':kit.dyehouse(f,hand=S)
+   elif self.fixture=='weaver':kit.warp(f,hand=S)
    elif self.fixture=='hatch':
     with f.at(-.123,.806,0,-math.pi/2):kit.counter(f,[(0,1.329,1.061)],True)
    elif self.fixture=='counter':
@@ -203,11 +207,15 @@ class Dwelling(kit.House):
      kit.counter(f,[(-.563,1.126,1.061),(.563,1.126,1.061)],True)
     if self.trade=='trader-apothecary':
      with f.at(0,1.72):kit.drying(f,2)
-   else:kit.craft(f,'scribe',self.thin,1,False)
+   else:
+    # House the writing board into the sill on the short stair approach.
+    inset=.048 if self.thin and self.n==2 and self.levels>1 and S<0 else 0
+    with f.at(y=-inset):kit.craft(f,'scribe',self.thin,1,False)
   if self.trade=='trader-innkeeper':
    with f.at(X,D,0,math.pi):kit.craft(f,'wash',False,1,False)
   if self.trade=='trader-apothecary':
-   with f.at(-X,D,0,math.pi):kit.craft(f,'wash',False,2,False)
+   # Leave turning room at the foot of the flight in a three-bay shop.
+   with f.at(-X,D,0,math.pi):kit.craft(f,'wash',self.n==3 and self.levels>1,2,False)
    with f.at(X,D-1.1):kit.drying(f,3)
 
 def assemble(rows,site):

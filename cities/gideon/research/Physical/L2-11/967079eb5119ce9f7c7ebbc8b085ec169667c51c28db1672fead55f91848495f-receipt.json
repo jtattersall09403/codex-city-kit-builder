@@ -1,0 +1,29 @@
+{
+  "near": {
+    "retainedNIFs": 89,
+    "addedNIFBytes": 318769,
+    "savedShapes": 255
+  },
+  "far": {
+    "retainedNIFs": 84,
+    "addedNIFBytes": 111846,
+    "savedShapes": 255
+  },
+  "sourceFiles": {
+    "court-market.json": "35af948882ddd63b1b9a413d5b146fcabcba6c880487bb5e2f6d9bcb465cb88a",
+    "compose_costs.py": "af5b24d117f636ad1593456d2c52d23dc224e6d80270f8b91a2dc690a93ff687",
+    "consolidate.py": "3a5454e8aeddfef5a192f0ca5ea5a772ac3b199a34474822a7f309d74765556f",
+    "processional.py": "c095a910e31132edacb6a376308529f2c5f2aa5426278df4fb856ed1d366b10e"
+  },
+  "files": {
+    "base.json": "b882e602aef20f769ad238b9e92cee2f74f7ec2548b19ed3e0ac6763fdbd4731",
+    "mix.json": "b331e0e0fb051b356ee19b28d6ba634ba94f767c5a6eb0c21615b173cf83d2d6",
+    "verified.json": "7cfde07eb21ec7b4809fdff5fca5c488b03d685be5cdee4effc628137c2b6204",
+    "poses.json": "5fa77e59049fac33788ebe1c014e43dfb1908595e3f1d4c1a5175dd1ff8a4f17",
+    "base.png": "ae6b63c6384a8294f8b483009a431b034b4a1637a34e390ba3567d691df4d24c",
+    "mix.png": "ae6b63c6384a8294f8b483009a431b034b4a1637a34e390ba3567d691df4d24c"
+  },
+  "limitations": [
+    "Two independent physical inventories. Walk checks, lighting and playtest excluded. DDS headers historical. Reference IDs changed by grouping."
+  ]
+}

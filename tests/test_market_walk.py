@@ -16,8 +16,8 @@ class Market(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     market_walk.row(a,ps,k,stalls=bad)
                 self.assertFalse(rows)
-            compose.recipes['market-row'](a,ps,k,stalls=[0,n-1],datum=-.035)
+            compose.recipes['market-row'](a,ps,k,stalls=[0,n-1],datum=-.035,drainage=True)
             lib=settlement.registry(rows)
             self.assertFalse({r[0] for r in rows}-set(lib))
-            for key,count in [('MarketWalk',n),('MarketStall',2),('MarketR',1),('Colonnade',n)]:
+            for key,count in [("MarketWalk",n),("MarketRill",n),('MarketStall',2),('MarketR',1),('Colonnade',n)]:
                 self.assertEqual(sum(r[0]==key for r in rows),count)

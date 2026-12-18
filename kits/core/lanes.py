@@ -27,6 +27,59 @@ class Apron:
   p=(self.a+self.b)*.5
   return [(p-self.v*self.landing,p,self.width),(p,p+self.v*self.run-[0,0,self.drop],self.width)]
 
+def _corner_decks(cut,road,pts,z):
+ # The safe straight band leaves a wedge on either side of a flat
+ # courtyard corner. Fit its two faces in their own horizontal frames.
+ # Never synthesize a box across a recess or beyond the road edge.
+ bite=sh.Polygon(pts)
+ sides=[]
+ for edge in sh.get_parts(cut.boundary.intersection(bite)):
+  if edge.length<.03:continue
+  vertices=np.asarray(edge.coords)
+  sides.extend((c,d) for c,d in zip(vertices,vertices[1:]) if np.linalg.norm(d-c)>=.03)
+ if len(sides)!=2:return
+ for c,d in sides:
+  run=unit(d-c);normal=np.array([-run[1],run[0]])
+  if cut.covers(sh.Point((c+d)/2+.0001*normal)):normal=-normal
+  uv=(pts-c)@np.column_stack((run,normal))
+  i,j=uv[:,0].min(),uv[:,0].max()
+  depth=max(.08,uv[:,1].max())
+  box=sh.Polygon([c+run*t+normal*w for t,w in [(i,0),(j,0),(j,depth),(i,depth)]])
+  if not road.covers(box) or box.intersection(cut).area>1.e-10:continue
+  a,b=[np.r_[c+run*t+normal*depth*.5,z]for t in (i+.013,j-.013)]
+  yield a,b,depth-.07
+
+def _side_decks(p,q,cut,width):
+ # A diagonal bite through the centreline can leave a wide strip of
+ # road beside the opening. Keep a bearing only where the full box
+ # clears the cut. A full transverse stair receives no deck.
+ length=np.linalg.norm(q[:2]-p[:2])
+ along=(q[:2]-p[:2])/length
+ left=np.array([-along[1],along[0]])
+ half=width/2+.035
+ # Include the 13 mm end overlap, grade tilt of the 311 mm deep
+ # support and a millimetre construction tolerance in the projection.
+ pad=.014+.311*abs(q[2]-p[2])/np.linalg.norm(q-p)
+ line=sh.LineString([p[:2],q[:2]])
+ for gap in sh.get_parts(line.intersection(cut)):
+  if gap.length<=.026:continue
+  lo,hi=sorted((np.asarray(gap.coords)[[0,-1]]-p[:2])@along)
+  if lo<=.001 or hi>=length-.001:continue
+  rect=sh.Polygon([p[:2]+along*t+left*w for t,w in
+                   [(lo-pad,-half),(hi+pad,-half),(hi+pad,half),(lo-pad,half)]])
+  across=(sh.get_coordinates(rect.intersection(cut))-p[:2])@left
+  for start,end in [(-half,across.min()-.001),(across.max()+.001,half)]:
+   if end-start<=.071:continue
+   mid=np.r_[left*((start+end)/2),0]
+   a,b=p+mid+(q-p)*np.array([[lo],[hi]])/length
+   # The routine fitting the box adds 35 mm on both sides.
+   yield a,b,end-start-.07
+   if p[2]==q[2] and hi-lo<=.5:
+    rim=min((start,end),key=abs)
+    pts=np.array([p[:2]+along*t+left*w for t,w in
+                  [(lo+.013,rim),(hi-.013,rim),(hi-.013,0),(lo+.013,0)]])
+    yield from _corner_decks(cut,line.buffer(half,cap_style='flat'),pts,p[2])
+
 def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,apron_z=None,*,aprons=(),breaks=(),flat=('Bath approach','Forge approach','Common entry'),detailed=lambda x,y:abs(x)<87 and abs(y)<73):
  extensions=[*extensions,*(a.shape for a in aprons)]
  areas=[sh.LineString(np.array(p)[:,:2]).buffer(width(k)/2,quad_segs=4,cap_style='flat' if k in flat else 'round') for k,p in roads.items()]
@@ -37,6 +90,9 @@ def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,ap
  pieces=defaultdict(list);kerbs=defaultdict(list);decks=defaultdict(list)
  def key(p):return tuple(np.floor((p[:2]-origin)/chunk).astype(int))
  def record(m,p):pieces[key(p.mean(axis=0))].append((m,p))
+ def add_deck(a,b,w):
+  points=np.linspace(a,b,math.ceil(np.linalg.norm(b-a)/3.6)+1)
+  for u,v in zip(points,points[1:]):decks[key((u+v)/2)].append((u,v,w))
  # Build collision strips from the original centrelines and grade. Clip at stairs and decks.
  for k,line in roads.items():
   for p,q in zip(line,line[1:]):
@@ -49,8 +105,8 @@ def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,ap
     if segment.length<.001:continue
     t=(np.asarray(segment.coords)[[0,-1]]-p[:2])@axis/length
     a,b=p+t[:,None]*(q-p)
-    points=np.linspace(a,b,math.ceil(np.linalg.norm(b-a)/3.6)+1)
-    for u,v in zip(points,points[1:]):decks[key((u+v)/2)].append((u,v,width(k)))
+    add_deck(a,b,width(k))
+   for a,b,w in _side_decks(p,q,cut,width(k)):add_deck(a,b,w)
  # Insert break lines before triangulation. Each neighbour sees exactly
  # the same edge coordinates and elevation at the top of a fall.
  panels=[shoulder]

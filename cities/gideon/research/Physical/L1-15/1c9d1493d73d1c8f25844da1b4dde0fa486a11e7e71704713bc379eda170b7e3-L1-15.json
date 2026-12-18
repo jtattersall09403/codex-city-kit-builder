@@ -1,0 +1,247 @@
+{
+ "id": "L1-15",
+ "diagnostic": {
+  "receiptDiffersFromCommit": {},
+  "unmapped": []
+ },
+ "baselineCommit": "c83d846c4daf182d2d963a6b90a264fe81679bb1",
+ "compare": "c83d846 source files matched to milestone + last replay, overriding mismatches only where the original milestone hash equals committed file. Current files from Gideon. Diagnostic comparison only.",
+ "priorScopes": [
+  "388a6fd41e77ab266154cd7a765062572a086fce079b7d5fd9642944444720e2",
+  "388a6fd41e77ab266154cd7a765062572a086fce079b7d5fd9642944444720e2"
+ ],
+ "change": {
+  "plans/soil-beds.json": [
+   "356328ebefe71cbb7606160921b331094b77f720e56069cb05b64d3b867b59fc",
+   "039d1b995c2639ad41f944aaca8bf5c16d1508dd30d090bffb0121aa171f8f81"
+  ]
+ },
+ "priorInputsSHA": "aace784bd0927e5722504e09c1b8825abaf291bc7399102eec45a5ea041d0813",
+ "currentInputsSHA": "6815591f12724a3c9cd5a8fcc51280965e36c5c3815603402b36df33fac0c96c",
+ "inputCount": 5,
+ "priorEvidenceCount": 11,
+ "priorEvidenceSHA": "13a0af4daa1d0eefa643719330d8310a60ee9b15786362c04020b1b4d62c09ff",
+ "evidenceDrift": [],
+ "method": "Old selected modules loaded from git with current shared dependencies. New from working kit, same plans and material index. Packed digest is SHA256 over compact key-sorted JSON {material:[triangleCount,SHA256(little-endian float32 XYZ,N,UV)]}. A match concerns those measured local cuts only. Excludes placed references, NIF, lighting, collisions in scene and visual acceptance.",
+ "inputsAtBuild": {
+  "old": {
+   "fittings": "e67cf67464e1e2acf10e7f288b64f0e81e7e51c7b238da48cb0e9fd80af37596",
+   "estuary": "3424a4eabc8668d741b7141e3734d39e846520535a1c8451603dab2edfac8b75",
+   "heraldry": "0b3d7087501c1f6b828e9c711fd1cfbd1e2cd5b1e133554dc7437c057d964e98",
+   "shopfloor": "1bb33e7547f35add5b400f833940f0afe15a443a6dadf98f7bd8fae29f179110",
+   "boats": "8cc07bb2966f047cf478d44d5a10d185edcdea5c9bd90dad2945ef6e69815f20",
+   "portcraft": "7054737b1fc3a650d62830a6866529a4e32ba3a17e147d6926222b862dd02c8d",
+   "marshboats": "deb130fc0bb0e262111141918f04534c821509d85958e21e0897f7eb074fbe52",
+   "reedrooms": "aaea077bcb762831f8754245f996843d4dc0e59700c66390b8dda02bdc756156",
+   "smithy": "a8fab114718eb3048a2ea22eb0067664e41dbb211bb39974e13a55000640a5f0"
+  },
+  "now": {
+   "fittings": "785d414f165487d269ae838f1303f4af85d22b9b82b496cbdb20d98d9b0cacd1",
+   "estuary": "b5fc6fe65bdaadebcf225b17b51e0d7ae0c492437e78f9e0e9c4f491a8b95800",
+   "heraldry": "8b2c39c3f3b3c9e41278fd39e01ed93e6540e55a36fff7a2a3d6ab59322d3118",
+   "shopfloor": "3548eb2af3c8c374e3126cf2f5883296ffdc699cf4e2f979486293708e666da8",
+   "boats": "be637127c672eb8fb02aa28b6b86b4f47daaf8e2257a2eb1ae60f11053d3975e",
+   "portcraft": "fd3639d55520d7f737afc8ff7e946172fc66fc9e7af48799a5e3453ffb8c0cc8",
+   "marshboats": "dada82c61a84eb193bb23be093df08987e0f539d920d8b8638b0b16e4b48e013",
+   "reedrooms": "de8f6fa369c35bba2f7df6256e70dad1504c1911cb8bc3b6cce123477ff910c7",
+   "smithy": "35a3c51c61a0ecaa14af32b8e699c37b1ddd417d34a50b2b9e4ee69b979ceec1"
+  }
+ },
+ "driftSinceBuild": [],
+ "recipe": {
+  "sample.py": "cf521cb24aaadc65d0f38e01ced116ff22044d1fbc26ad61e4dad702841d919a",
+  "more.py": "4a0b8bc48efc73c71fd0decafa125740609f2d33158f7e54a0ed4c5f7ea80b37",
+  "end.py": "a8e62d44ca28d025611a74edb26dc5c83a4ff41f07a235cff072e73aede33062",
+  "anchor.py": "e181a5515a93b3caa2081ec9f4ff1e5ba69ce7d6e282542e9d316f77ba8fce72",
+  "axial.py": "fa4ff3e6fc10316daeb1eb156a4add342695993e33fb751b50ce10f472e6eb3e",
+  "report.py": "3ee74893a820c28b6508d001eb57590539eafffab54a663778ef384d540652d9",
+  "recordcheck.py": "6a1e863ed8eea92f32db9752d2f6f980befa09b04a868b33ef7c64cb47401452"
+ },
+ "beds": {
+  "change": [
+   "BoatShoe|RaftShoe",
+   -0.465
+  ],
+  "remainingPlanAndGridsIdentical": true,
+  "mechanism": "soil_beds.bed uses re.fullmatch. Removing this one rule restores prior parsed plan exactly. It can change no other name, for arbitrary input floor values. An unchanged bed rule does not imply same colours where mesh or bounds moved.",
+  "scope": "scan158/game.db distinct scoped_job.piece plus sampled constructor keys",
+  "scanKeys": 581,
+  "scanKeysSHA": "0979f3cfdfe60f7aaab22388919e26a33e64bf3617cb736e3764536cbcb17020",
+  "allProbed": 595,
+  "probesSHA": "ea5685762d1f4e9e7b80c1503b73c105b33f4a67c49df4667b647422dd11de3b",
+  "exceptions": {
+   "BoatShoe": [
+    null,
+    -0.465
+   ],
+   "RaftShoe": [
+    null,
+    -0.465
+   ]
+  },
+  "hashes": {
+   "src/soil_beds.py": "4e0594b5224f9bbf9134be48551c263bf298e75fa866ce065d49602b4b62d8b9",
+   "src/soiling.py": "2319769d66a2f7891ab8f2bcd7c3dae540fa310ebb03f69c3aafde922cbbd440",
+   "src/soil_sources.py": "a1518a5f314b15c1b827e97b5c2814259178632587132dad1f1e3268cc0e10a1",
+   "plans/soil-beds.json": "039d1b995c2639ad41f944aaca8bf5c16d1508dd30d090bffb0121aa171f8f81",
+   "plans/soil.json": "8c3190db0e07a893ea168e8fddd157bd9edd0d8c2784a18a14735c7401973c78",
+   "plans/soil-fields.json": "26e30449ec7380e846e68a8270d41dc3e6d79f53fa99989d23cc5dbe882ac309",
+   "src/boarding.py": "4b6136e303d8d465cb57bb0fa445397213ecbe693b4474fdcb346eb297c20086"
+  }
+ },
+ "arches": {
+  "cuts": 12,
+  "exact": 12,
+  "packedEqual": 12,
+  "socketsOnly": 0,
+  "rows": [
+   {
+    "key": "OldArc4",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 1188,
+     "packedDigest": "c2f7ca93dd5edc9e1c29092523b7a879631bdfcb0b8e44b87241ee7f23dbadbd",
+     "hulls": "17abe508d273356417e482e81868f4b15413a99df5987a2cd77609d0b1d3dafa",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "OldArc4",
+    "profile": "game",
+    "lod": 1,
+    "same": {
+     "tris": 112,
+     "packedDigest": "d0a0559e3491fcbc7ed1f8a62984367d7d909044fd74544b7513300df8f6b897",
+     "hulls": "17abe508d273356417e482e81868f4b15413a99df5987a2cd77609d0b1d3dafa",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "OldArc4",
+    "profile": "source",
+    "lod": 0,
+    "same": {
+     "tris": 4488,
+     "packedDigest": "4228ed140ced858aa29f7470aff4439cb3f32b192bd65c3eb423a5bd2f4b9d49",
+     "hulls": "17abe508d273356417e482e81868f4b15413a99df5987a2cd77609d0b1d3dafa",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "OldArc4",
+    "profile": "source",
+    "lod": 1,
+    "same": {
+     "tris": 112,
+     "packedDigest": "d0a0559e3491fcbc7ed1f8a62984367d7d909044fd74544b7513300df8f6b897",
+     "hulls": "17abe508d273356417e482e81868f4b15413a99df5987a2cd77609d0b1d3dafa",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "OldArc6",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 1463,
+     "packedDigest": "6845353f7876f771c1dafcb2fae180d8d71feee4f537f31d987cd73ee55ddc4b",
+     "hulls": "51cf24fe3dfbd2fff78d1ff5a2c4c3581dff6af2476be4b71b942e2614a6ec2e",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "OldArc6",
+    "profile": "game",
+    "lod": 1,
+    "same": {
+     "tris": 168,
+     "packedDigest": "e0c83fba88cdc30cf45649bfd50261e0b199512fec5f969b7ed129dbaf005b51",
+     "hulls": "51cf24fe3dfbd2fff78d1ff5a2c4c3581dff6af2476be4b71b942e2614a6ec2e",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "OldArc6",
+    "profile": "source",
+    "lod": 0,
+    "same": {
+     "tris": 6059,
+     "packedDigest": "48927f0e0e8810a054a5d077d42d641b54e5f3ced42f8ad51e7836cfbe7d01fa",
+     "hulls": "51cf24fe3dfbd2fff78d1ff5a2c4c3581dff6af2476be4b71b942e2614a6ec2e",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "OldArc6",
+    "profile": "source",
+    "lod": 1,
+    "same": {
+     "tris": 168,
+     "packedDigest": "e0c83fba88cdc30cf45649bfd50261e0b199512fec5f969b7ed129dbaf005b51",
+     "hulls": "51cf24fe3dfbd2fff78d1ff5a2c4c3581dff6af2476be4b71b942e2614a6ec2e",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "OldArc8",
+    "profile": "game",
+    "lod": 0,
+    "same": {
+     "tris": 1706,
+     "packedDigest": "51e6a968d76c4671eae965e01536f5e186f41678ee46a20896461aee005b8356",
+     "hulls": "fc8ee64936f7459ea6250c6a847df7e1cc531734fd430cebff71f05f08930a17",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "OldArc8",
+    "profile": "game",
+    "lod": 1,
+    "same": {
+     "tris": 224,
+     "packedDigest": "99e1c92b30d24f8c3d22621c6c3d202a17eb91ea0022922dbbb9f7af8b9f7dd5",
+     "hulls": "fc8ee64936f7459ea6250c6a847df7e1cc531734fd430cebff71f05f08930a17",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "OldArc8",
+    "profile": "source",
+    "lod": 0,
+    "same": {
+     "tris": 7525,
+     "packedDigest": "4bb19312de743e361386d56c0be2c760284154ac486fefa2dc3666c6f0da16f3",
+     "hulls": "fc8ee64936f7459ea6250c6a847df7e1cc531734fd430cebff71f05f08930a17",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   },
+   {
+    "key": "OldArc8",
+    "profile": "source",
+    "lod": 1,
+    "same": {
+     "tris": 224,
+     "packedDigest": "99e1c92b30d24f8c3d22621c6c3d202a17eb91ea0022922dbbb9f7af8b9f7dd5",
+     "hulls": "fc8ee64936f7459ea6250c6a847df7e1cc531734fd430cebff71f05f08930a17",
+     "sockets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   }
+  ]
+ },
+ "arches159ExactMaterialTables": [
+  "OldArc40game",
+  "OldArc41game",
+  "OldArc40source",
+  "OldArc41source",
+  "OldArc60game",
+  "OldArc61game",
+  "OldArc60source",
+  "OldArc61source",
+  "OldArc80game",
+  "OldArc81game",
+  "OldArc80source",
+  "OldArc81source"
+ ],
+ "limits": "New shoe materials are oak, drift, endgrain and near iron. No masonry responds to the added rule."
+}

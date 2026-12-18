@@ -1,0 +1,50 @@
+{
+  "plan": "35af948882ddd63b1b9a413d5b146fcabcba6c880487bb5e2f6d9bcb465cb88a",
+  "placements": 449,
+  "lods": [
+    {
+      "visual": {
+        "segments": 127,
+        "columns": 40211,
+        "worst": {
+          "path": "stair-0.78:3/1",
+          "deviation": 0.19209234416484833,
+          "owner": "235/Rise/ProcessionTread"
+        },
+        "failures": []
+      },
+      "collision": {
+        "segments": 127,
+        "columns": 40211,
+        "worst": {
+          "path": "stair-29/1",
+          "deviation": 0.18600070476531982,
+          "owner": "246/Rise/ProcessionBond"
+        },
+        "failures": []
+      }
+    },
+    {
+      "visual": {
+        "segments": 127,
+        "columns": 40211,
+        "worst": {
+          "path": "stair1.29:3/1",
+          "deviation": 0.19711196422576904,
+          "owner": "246/Rise/ProcessionBond"
+        },
+        "failures": []
+      },
+      "collision": {
+        "segments": 127,
+        "columns": 40211,
+        "worst": {
+          "path": "stair-29/1",
+          "deviation": 0.18600070476531982,
+          "owner": "246/Rise/ProcessionBond"
+        },
+        "failures": []
+      }
+    }
+  ]
+}

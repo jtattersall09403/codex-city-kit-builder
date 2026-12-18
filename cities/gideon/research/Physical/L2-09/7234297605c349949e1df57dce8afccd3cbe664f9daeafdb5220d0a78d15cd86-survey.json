@@ -1,0 +1,414 @@
+{
+ "invalid": [],
+ "banner": [
+  [
+   "assembly",
+   "installed",
+   7
+  ],
+  [
+   "embedded",
+   "installed",
+   38
+  ],
+  [
+   "proposal",
+   "candidate",
+   1
+  ],
+  [
+   "separate",
+   "installed",
+   57
+  ],
+  [
+   "socket",
+   "reserved",
+   22
+  ]
+ ],
+ "history": {
+  "decisions": 14,
+  "rooms": 19,
+  "carriers": 124,
+  "proposals": 1,
+  "sourceRanges": 39,
+  "paths": {
+   "story/design/world/regions/kotherra-mangroves.md": "8c8668e0e1727f83207344a10f125f582824e8635d15f7a63d6ed16f2b94f89a",
+   "story/lore/gideon.md": "7091a71e7417b6c58056249d0e06800e5b3664280f78461fdb7e1f04a5c77a86",
+   "story/data/db/place.jsonl": "e0400c24dc65e569b30f7bee6db78c48992f648e755ccfc247b45ead45692ad6",
+   "story/lore/extrapolation/argonia-4e201-state.md": "cc36ec33f4ff81a7845087995f801d107cb299466b6d237e673f916a987f6211",
+   "story/design/quests/lines/pirates.md": "29fe9eddb18571fe1c0f87f364402dfae8ebcffb16949d304c2ea2a60e0e4602",
+   "story/design/quests/lines/merchants.md": "8697989b52e2edde57da8413556719fb2c7bc125413f9cfff0377faed5ccf2c7",
+   "newworld/sources/art/faction-emblems.json": "1acaca8f58d77a189a9a939868e7483d3199a531a4e559f0902ff3f22b192afe",
+   "newworld/sources/art/faction-banners.json": "23f62e0966beedafbab28160f56dcb4f4b4941e48184cecdb0b4a951b36a8498",
+   "newworld/sources/art/trade-marks.json": "75e213ccf3c3a460275108b7d06165f05779e9f11edaf34b099563a68a57bf43",
+   "docs/research/new-art/sign-design-brief.md": "ac5bb69e6cb487ce6f55dff4e5b6faa3a33ca680a15804cd2811a98dbc56d383",
+   "story/lore/topics/material-culture.md": "800eae0fe7ecc1d80f85e301919f604fd3853f04b5efae488008f75f8bbaccdd",
+   "docs/research/new-art/signs-how-skyrim-does-it.md": "8b8048be001045db336842876492572de2ce5dd8cc1a37f9337c7d215be4f045",
+   "docs/research/new-art/identity-vs-lore.md": "5ab29c39fd9b62e15933d6d96d78b47dd558c059ec7fc607f21047d9d54f66e1"
+  }
+ },
+ "roles": {
+  "FURN": 14,
+  "CONT": 1
+ },
+ "services": [
+  {
+   "seq": 0,
+   "service": "rootworm-stop",
+   "option": "MarkRoot",
+   "publicHost": null,
+   "policy": "no separate advertisement"
+  },
+  {
+   "seq": 1,
+   "service": "boat-stop",
+   "option": "MarkOar",
+   "publicHost": null,
+   "policy": "no separate advertisement"
+  },
+  {
+   "seq": 2,
+   "service": "trader-general",
+   "option": "MarkScales",
+   "publicHost": "General store",
+   "policy": "placed"
+  },
+  {
+   "seq": 3,
+   "service": "trader-blacksmith",
+   "option": "MarkAnvil",
+   "publicHost": "Smithy",
+   "policy": "placed"
+  },
+  {
+   "seq": 4,
+   "service": "forge",
+   "option": "MarkAnvil",
+   "publicHost": null,
+   "policy": "no separate advertisement"
+  },
+  {
+   "seq": 5,
+   "service": "grindstone",
+   "option": "MarkAnvil",
+   "publicHost": null,
+   "policy": "no separate advertisement"
+  },
+  {
+   "seq": 6,
+   "service": "armour-workbench",
+   "option": "MarkAnvil",
+   "publicHost": null,
+   "policy": "no separate advertisement"
+  },
+  {
+   "seq": 7,
+   "service": "trader-apothecary",
+   "option": "MarkHerb",
+   "publicHost": "Herbalist",
+   "policy": "placed"
+  },
+  {
+   "seq": 8,
+   "service": "alchemy-lab",
+   "option": "MarkHerb",
+   "publicHost": null,
+   "policy": "no separate advertisement"
+  },
+  {
+   "seq": 9,
+   "service": "trader-innkeeper",
+   "option": "MarkCup",
+   "publicHost": "Bathhouse",
+   "policy": "placed"
+  },
+  {
+   "seq": 10,
+   "service": "inn-room",
+   "option": "MarkKey",
+   "publicHost": null,
+   "policy": "no separate advertisement"
+  },
+  {
+   "seq": 11,
+   "service": "trader-spells",
+   "option": "MarkSpells",
+   "publicHost": null,
+   "policy": "no separate advertisement"
+  },
+  {
+   "seq": 12,
+   "service": "shrine-blessing",
+   "option": "MarkLily",
+   "publicHost": null,
+   "policy": "no separate advertisement"
+  },
+  {
+   "seq": 13,
+   "service": "trainer",
+   "option": "MarkLaurel",
+   "publicHost": null,
+   "policy": "no separate advertisement"
+  },
+  {
+   "seq": 14,
+   "service": "trainer",
+   "option": "MarkLaurel",
+   "publicHost": null,
+   "policy": "no separate advertisement"
+  },
+  {
+   "seq": 15,
+   "service": "fence",
+   "option": null,
+   "publicHost": null,
+   "policy": "hidden"
+  },
+  {
+   "seq": 16,
+   "service": "cooking-pot",
+   "option": "MarkCup",
+   "publicHost": null,
+   "policy": "no separate advertisement"
+  },
+  {
+   "seq": 17,
+   "service": "coach-stop",
+   "option": "MarkWheel",
+   "publicHost": null,
+   "policy": "no separate advertisement"
+  },
+  {
+   "seq": 18,
+   "service": "trader-spells",
+   "option": "MarkSpells",
+   "publicHost": null,
+   "policy": "no separate advertisement"
+  }
+ ],
+ "headers": {
+  "expected": 3725,
+  "actual": 3556,
+  "roles": {
+   "entry": 57,
+   "gallery": 17,
+   "trap": 4
+  }
+ },
+ "headerSHA": "980748d23ac6f73a82d4996456d45a8130d0066d6a3ca6b23147c0b1944627fa",
+ "targets": 180,
+ "runs": [
+  {
+   "anchor": [
+    0.0,
+    0.0
+   ],
+   "before": {
+    "total": 3060,
+    "lost": {
+     "RimBack": 32,
+     "RimValance": 1,
+     "RimBanner": 12
+    },
+    "ordinals": [
+     2009,
+     2015,
+     2034,
+     2043,
+     2036,
+     2051,
+     2057,
+     2081,
+     2086,
+     2089,
+     2100,
+     2090,
+     2094,
+     2102,
+     2105,
+     2107,
+     2109,
+     2108,
+     2110,
+     2123,
+     2126,
+     2113,
+     2119,
+     2131,
+     2135,
+     2122,
+     2134,
+     2139,
+     2144,
+     2152,
+     2155,
+     2146,
+     2154,
+     2147,
+     2149,
+     2160,
+     2161,
+     2163,
+     2168,
+     2181,
+     2185,
+     2171,
+     2184,
+     2172,
+     2176
+    ]
+   },
+   "after": {
+    "total": 3089,
+    "lost": {},
+    "ordinals": []
+   }
+  },
+  {
+   "anchor": [
+    -242503.7,
+    -450.6
+   ],
+   "before": {
+    "total": 3063,
+    "lost": {
+     "RimBack": 32,
+     "RimBanner": 20
+    },
+    "ordinals": [
+     2009,
+     2015,
+     2034,
+     2043,
+     2051,
+     2057,
+     2081,
+     2086,
+     2089,
+     2100,
+     2090,
+     2094,
+     2102,
+     2105,
+     2098,
+     2104,
+     2107,
+     2109,
+     2108,
+     2110,
+     2123,
+     2126,
+     2113,
+     2119,
+     2131,
+     2135,
+     2118,
+     2130,
+     2122,
+     2134,
+     2139,
+     2144,
+     2152,
+     2155,
+     2146,
+     2154,
+     2147,
+     2149,
+     2151,
+     2158,
+     2160,
+     2161,
+     2163,
+     2168,
+     2181,
+     2185,
+     2167,
+     2180,
+     2171,
+     2184,
+     2172,
+     2176
+    ]
+   },
+   "after": {
+    "total": 3095,
+    "lost": {},
+    "ordinals": []
+   }
+  },
+  {
+   "anchor": [
+    2866,
+    -1000
+   ],
+   "before": {
+    "total": 3056,
+    "lost": {
+     "RimBack": 32,
+     "RimBanner": 20
+    },
+    "ordinals": [
+     2009,
+     2015,
+     2034,
+     2043,
+     2051,
+     2057,
+     2081,
+     2086,
+     2089,
+     2100,
+     2090,
+     2094,
+     2102,
+     2105,
+     2098,
+     2104,
+     2107,
+     2109,
+     2108,
+     2110,
+     2123,
+     2126,
+     2113,
+     2119,
+     2131,
+     2135,
+     2118,
+     2130,
+     2122,
+     2134,
+     2139,
+     2144,
+     2152,
+     2155,
+     2146,
+     2154,
+     2147,
+     2149,
+     2151,
+     2158,
+     2160,
+     2161,
+     2163,
+     2168,
+     2181,
+     2185,
+     2167,
+     2180,
+     2171,
+     2184,
+     2172,
+     2176
+    ]
+   },
+   "after": {
+    "total": 3088,
+    "lost": {},
+    "ordinals": []
+   }
+  }
+ ]
+}

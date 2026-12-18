@@ -2,6 +2,8 @@
 Read [the three levels of responsibility](AGENTS.md) before starting work. Keep physical materials, kit assembly and individual places independently reusable.
 Track [work by level](cities/gideon/work.json) and [understand the verification rules](docs/register.md#work-by-level). See the [build 133 high view](viewer/web/Estuary.jpg).
 Consult [finishes and dirt controls](docs/finishes.md) for the oak options, material and locale presets, game export, and seam checks.
+Start with [the portable site kit](docs/site-kit.md). [Inspect a composed street](docs/compose-preview.md), [measure rendered and collision costs](docs/compose-costs.md) and [test visibility between rooms](docs/cell-planning.md).
+Use [the transfer matrix](docs/refit-transfer.md) to check every fitted variant. [Build a second exterior](docs/streaming-build.md) for camera and memory comparisons.
 
 
 Build modular settlements from concept art, maps and a measured architectural programme. The first full site is **Gideon, Castle Giovesse and Gideon South Watch**. The exterior and matched interior prototypes are **drafts awaiting review**. Skyrim integration and runtime testing remain open.

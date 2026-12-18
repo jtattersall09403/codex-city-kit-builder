@@ -1,0 +1,760 @@
+{
+  "namespace": "mint",
+  "atlasIndices": {
+    "exterior": "77f8240349f271b336ce53bb1541ae217e723f91afd0ba5d709178b3d6532504",
+    "HomeNorth__Cloth": "004a263bde6e5058c44a502bb5906f5ee8dca07973e1185d43a5a68e5ce5a7f6",
+    "HomeNorth__Stone": "b22a72e2575bfbb97e7a8efaea3f6e85d20ac579ed7a044599600742b7b0be17"
+  },
+  "groups": {
+    "exterior": {
+      "near": {
+        "placements": 57,
+        "missing": {},
+        "uniqueModels": 24,
+        "modelBytes": 3589812,
+        "placedShapes": 308,
+        "triangles": 192331,
+        "collisionTriangles": 1968,
+        "texturePaths": 46,
+        "fullMipBytes": 394265496,
+        "afterTopMipBytes": 98567064,
+        "largestShapeTotals": [
+          [
+            88,
+            "bricklight",
+            8
+          ],
+          [
+            44,
+            "bricklightB",
+            4
+          ],
+          [
+            25,
+            "Pan2",
+            5
+          ],
+          [
+            24,
+            "plasterlightB",
+            3
+          ]
+        ],
+        "largestTriangleTotals": [
+          [
+            44505,
+            "Pan2",
+            5
+          ],
+          [
+            42584,
+            "bricklight",
+            8
+          ],
+          [
+            21488,
+            "bricklightB",
+            4
+          ],
+          [
+            13308,
+            "plasterlightB",
+            3
+          ]
+        ]
+      },
+      "distant": {
+        "placements": 57,
+        "missing": {},
+        "uniqueModels": 24,
+        "modelBytes": 500253,
+        "placedShapes": 241,
+        "triangles": 13846,
+        "collisionTriangles": 0,
+        "texturePaths": 44,
+        "fullMipBytes": 385876848,
+        "afterTopMipBytes": 96469872,
+        "largestShapeTotals": [
+          [
+            72,
+            "bricklight",
+            8
+          ],
+          [
+            36,
+            "bricklightB",
+            4
+          ],
+          [
+            20,
+            "Plinth",
+            10
+          ],
+          [
+            15,
+            "Pan2",
+            5
+          ]
+        ],
+        "largestTriangleTotals": [
+          [
+            3232,
+            "bricklight",
+            8
+          ],
+          [
+            1616,
+            "bricklightB",
+            4
+          ],
+          [
+            924,
+            "plasterlightB",
+            3
+          ],
+          [
+            800,
+            "brickentry",
+            2
+          ]
+        ]
+      },
+      "distantOnlyPaths": [],
+      "nearOnlyPaths": [
+        "textures/Argonia/Gideon/smoked.dds",
+        "textures/Argonia/Gideon/smoked_n.dds"
+      ]
+    },
+    "HomeNorth__Cloth": {
+      "near": {
+        "placements": 2,
+        "missing": {},
+        "uniqueModels": 2,
+        "modelBytes": 1840940,
+        "placedShapes": 19,
+        "triangles": 31647,
+        "collisionTriangles": 588,
+        "texturePaths": 30,
+        "fullMipBytes": 176161368,
+        "afterTopMipBytes": 44040792,
+        "largestShapeTotals": [
+          [
+            15,
+            "HomeNorth__Cloth",
+            1
+          ],
+          [
+            4,
+            "Leaf",
+            1
+          ]
+        ],
+        "largestTriangleTotals": [
+          [
+            29111,
+            "HomeNorth__Cloth",
+            1
+          ],
+          [
+            2536,
+            "Leaf",
+            1
+          ]
+        ]
+      },
+      "distant": {
+        "placements": 2,
+        "missing": {},
+        "uniqueModels": 2,
+        "modelBytes": 414661,
+        "placedShapes": 16,
+        "triangles": 5832,
+        "collisionTriangles": 0,
+        "texturePaths": 28,
+        "fullMipBytes": 167772720,
+        "afterTopMipBytes": 41943600,
+        "largestShapeTotals": [
+          [
+            14,
+            "HomeNorth__Cloth",
+            1
+          ],
+          [
+            2,
+            "Leaf",
+            1
+          ]
+        ],
+        "largestTriangleTotals": [
+          [
+            5748,
+            "HomeNorth__Cloth",
+            1
+          ],
+          [
+            84,
+            "Leaf",
+            1
+          ]
+        ]
+      },
+      "distantOnlyPaths": [],
+      "nearOnlyPaths": [
+        "textures/Argonia/Gideon/wet.dds",
+        "textures/Argonia/Gideon/wet_n.dds"
+      ]
+    },
+    "HomeNorth__Stone": {
+      "near": {
+        "placements": 3,
+        "missing": {},
+        "uniqueModels": 3,
+        "modelBytes": 2977994,
+        "placedShapes": 23,
+        "triangles": 59262,
+        "collisionTriangles": 1068,
+        "texturePaths": 28,
+        "fullMipBytes": 192938544,
+        "afterTopMipBytes": 48235056,
+        "largestShapeTotals": [
+          [
+            13,
+            "HomeNorth__Stone",
+            1
+          ],
+          [
+            6,
+            "Casement",
+            1
+          ],
+          [
+            4,
+            "Leaf",
+            1
+          ]
+        ],
+        "largestTriangleTotals": [
+          [
+            54891,
+            "HomeNorth__Stone",
+            1
+          ],
+          [
+            2536,
+            "Leaf",
+            1
+          ],
+          [
+            1835,
+            "Casement",
+            1
+          ]
+        ]
+      },
+      "distant": {
+        "placements": 3,
+        "missing": {},
+        "uniqueModels": 3,
+        "modelBytes": 614756,
+        "placedShapes": 17,
+        "triangles": 8124,
+        "collisionTriangles": 0,
+        "texturePaths": 24,
+        "fullMipBytes": 176161248,
+        "afterTopMipBytes": 44040672,
+        "largestShapeTotals": [
+          [
+            12,
+            "HomeNorth__Stone",
+            1
+          ],
+          [
+            3,
+            "Casement",
+            1
+          ],
+          [
+            2,
+            "Leaf",
+            1
+          ]
+        ],
+        "largestTriangleTotals": [
+          [
+            7848,
+            "HomeNorth__Stone",
+            1
+          ],
+          [
+            192,
+            "Casement",
+            1
+          ],
+          [
+            84,
+            "Leaf",
+            1
+          ]
+        ]
+      },
+      "distantOnlyPaths": [],
+      "nearOnlyPaths": [
+        "textures/Argonia/Gideon/bronze.dds",
+        "textures/Argonia/Gideon/bronze_n.dds",
+        "textures/Argonia/Gideon/freestone.dds",
+        "textures/Argonia/Gideon/freestone_n.dds"
+      ]
+    }
+  },
+  "exteriorCells": [
+    {
+      "cell": [
+        -3,
+        0
+      ],
+      "near": {
+        "placements": 6,
+        "missing": {},
+        "uniqueModels": 5,
+        "modelBytes": 623590,
+        "placedShapes": 34,
+        "triangles": 19537,
+        "collisionTriangles": 432,
+        "texturePaths": 34,
+        "fullMipBytes": 293601960,
+        "afterTopMipBytes": 73401000,
+        "largestShapeTotals": [
+          [
+            22,
+            "bricklight",
+            2
+          ],
+          [
+            4,
+            "LaneW1S1",
+            1
+          ],
+          [
+            3,
+            "SpoutRun",
+            1
+          ],
+          [
+            3,
+            "Grate",
+            1
+          ]
+        ],
+        "largestTriangleTotals": [
+          [
+            10646,
+            "bricklight",
+            2
+          ],
+          [
+            5027,
+            "LaneW1S1",
+            1
+          ],
+          [
+            2845,
+            "SpoutRun",
+            1
+          ],
+          [
+            793,
+            "Grate",
+            1
+          ]
+        ]
+      },
+      "distant": {
+        "placements": 6,
+        "missing": {},
+        "uniqueModels": 5,
+        "modelBytes": 131195,
+        "placedShapes": 29,
+        "triangles": 2473,
+        "collisionTriangles": 0,
+        "texturePaths": 32,
+        "fullMipBytes": 285213312,
+        "afterTopMipBytes": 71303808,
+        "largestShapeTotals": [
+          [
+            18,
+            "bricklight",
+            2
+          ],
+          [
+            4,
+            "LaneW1S1",
+            1
+          ],
+          [
+            3,
+            "Grate",
+            1
+          ],
+          [
+            2,
+            "SpoutRun",
+            1
+          ]
+        ],
+        "largestTriangleTotals": [
+          [
+            808,
+            "bricklight",
+            2
+          ],
+          [
+            755,
+            "LaneW1S1",
+            1
+          ],
+          [
+            432,
+            "SpoutRun",
+            1
+          ],
+          [
+            252,
+            "Grate",
+            1
+          ]
+        ]
+      },
+      "distantOnlyPaths": [],
+      "nearOnlyPaths": [
+        "textures/Argonia/Gideon/bronze.dds",
+        "textures/Argonia/Gideon/bronze_n.dds"
+      ]
+    },
+    {
+      "cell": [
+        -3,
+        1
+      ],
+      "near": {
+        "placements": 33,
+        "missing": {},
+        "uniqueModels": 15,
+        "modelBytes": 2251811,
+        "placedShapes": 167,
+        "triangles": 107215,
+        "collisionTriangles": 696,
+        "texturePaths": 40,
+        "fullMipBytes": 343933728,
+        "afterTopMipBytes": 85984032,
+        "largestShapeTotals": [
+          [
+            44,
+            "bricklight",
+            4
+          ],
+          [
+            33,
+            "bricklightB",
+            3
+          ],
+          [
+            20,
+            "Pan2",
+            4
+          ],
+          [
+            16,
+            "Plinth",
+            8
+          ]
+        ],
+        "largestTriangleTotals": [
+          [
+            35604,
+            "Pan2",
+            4
+          ],
+          [
+            21292,
+            "bricklight",
+            4
+          ],
+          [
+            16116,
+            "bricklightB",
+            3
+          ],
+          [
+            9281,
+            "ReedSign",
+            1
+          ]
+        ]
+      },
+      "distant": {
+        "placements": 33,
+        "missing": {},
+        "uniqueModels": 15,
+        "modelBytes": 237652,
+        "placedShapes": 134,
+        "triangles": 6141,
+        "collisionTriangles": 0,
+        "texturePaths": 38,
+        "fullMipBytes": 360710904,
+        "afterTopMipBytes": 90178296,
+        "largestShapeTotals": [
+          [
+            36,
+            "bricklight",
+            4
+          ],
+          [
+            27,
+            "bricklightB",
+            3
+          ],
+          [
+            16,
+            "Plinth",
+            8
+          ],
+          [
+            12,
+            "Pan2",
+            4
+          ]
+        ],
+        "largestTriangleTotals": [
+          [
+            1616,
+            "bricklight",
+            4
+          ],
+          [
+            1212,
+            "bricklightB",
+            3
+          ],
+          [
+            748,
+            "ReedSign",
+            1
+          ],
+          [
+            512,
+            "Firebreak2",
+            2
+          ]
+        ]
+      },
+      "distantOnlyPaths": [
+        "textures/Argonia/Gideon/clay.dds",
+        "textures/Argonia/Gideon/clay_n.dds"
+      ],
+      "nearOnlyPaths": [
+        "textures/Argonia/Gideon/fired.dds",
+        "textures/Argonia/Gideon/fired_n.dds",
+        "textures/Argonia/Gideon/smoked.dds",
+        "textures/Argonia/Gideon/smoked_n.dds"
+      ]
+    },
+    {
+      "cell": [
+        -2,
+        0
+      ],
+      "near": {
+        "placements": 1,
+        "missing": {},
+        "uniqueModels": 1,
+        "modelBytes": 45108,
+        "placedShapes": 4,
+        "triangles": 970,
+        "collisionTriangles": 48,
+        "texturePaths": 8,
+        "fullMipBytes": 83886240,
+        "afterTopMipBytes": 20971680,
+        "largestShapeTotals": [
+          [
+            4,
+            "LaneE0S1",
+            1
+          ]
+        ],
+        "largestTriangleTotals": [
+          [
+            970,
+            "LaneE0S1",
+            1
+          ]
+        ]
+      },
+      "distant": {
+        "placements": 1,
+        "missing": {},
+        "uniqueModels": 1,
+        "modelBytes": 10761,
+        "placedShapes": 4,
+        "triangles": 138,
+        "collisionTriangles": 0,
+        "texturePaths": 8,
+        "fullMipBytes": 83886240,
+        "afterTopMipBytes": 20971680,
+        "largestShapeTotals": [
+          [
+            4,
+            "LaneE0S1",
+            1
+          ]
+        ],
+        "largestTriangleTotals": [
+          [
+            138,
+            "LaneE0S1",
+            1
+          ]
+        ]
+      },
+      "distantOnlyPaths": [],
+      "nearOnlyPaths": []
+    },
+    {
+      "cell": [
+        -2,
+        1
+      ],
+      "near": {
+        "placements": 17,
+        "missing": {},
+        "uniqueModels": 14,
+        "modelBytes": 2729145,
+        "placedShapes": 103,
+        "triangles": 64609,
+        "collisionTriangles": 792,
+        "texturePaths": 42,
+        "fullMipBytes": 352322376,
+        "afterTopMipBytes": 88081224,
+        "largestShapeTotals": [
+          [
+            22,
+            "bricklight",
+            2
+          ],
+          [
+            16,
+            "plasterlightB",
+            2
+          ],
+          [
+            11,
+            "bricklightB",
+            1
+          ],
+          [
+            8,
+            "plasterlight",
+            1
+          ]
+        ],
+        "largestTriangleTotals": [
+          [
+            10646,
+            "bricklight",
+            2
+          ],
+          [
+            8901,
+            "Pan2",
+            1
+          ],
+          [
+            8872,
+            "plasterlightB",
+            2
+          ],
+          [
+            8230,
+            "GalleryBay",
+            1
+          ]
+        ]
+      },
+      "distant": {
+        "placements": 17,
+        "missing": {},
+        "uniqueModels": 14,
+        "modelBytes": 325027,
+        "placedShapes": 74,
+        "triangles": 5094,
+        "collisionTriangles": 0,
+        "texturePaths": 38,
+        "fullMipBytes": 360710904,
+        "afterTopMipBytes": 90178296,
+        "largestShapeTotals": [
+          [
+            18,
+            "bricklight",
+            2
+          ],
+          [
+            9,
+            "bricklightB",
+            1
+          ],
+          [
+            8,
+            "plasterlightB",
+            2
+          ],
+          [
+            5,
+            "plasterentry",
+            1
+          ]
+        ],
+        "largestTriangleTotals": [
+          [
+            808,
+            "bricklight",
+            2
+          ],
+          [
+            760,
+            "GalleryBay",
+            1
+          ],
+          [
+            718,
+            "LaneE0N0",
+            1
+          ],
+          [
+            616,
+            "plasterlightB",
+            2
+          ]
+        ]
+      },
+      "distantOnlyPaths": [
+        "textures/Argonia/Gideon/clay.dds",
+        "textures/Argonia/Gideon/clay_n.dds"
+      ],
+      "nearOnlyPaths": [
+        "textures/Argonia/Gideon/cedar.dds",
+        "textures/Argonia/Gideon/cedar_n.dds",
+        "textures/Argonia/Gideon/fired.dds",
+        "textures/Argonia/Gideon/fired_n.dds",
+        "textures/Argonia/Gideon/smoked.dds",
+        "textures/Argonia/Gideon/smoked_n.dds"
+      ]
+    }
+  ],
+  "allUniqueTextures": 48,
+  "unionFullMipBytes": 402654144,
+  "notes": [
+    "Exterior cell rows use origin ownership. A cell excludes overlapping neighbours.",
+    "Each space and each model level is independent. No frustum, shadows or light state.",
+    "Largest totals list placed cost, piece, copies. Shared textures overlap.",
+    "Texture sizes use the supplied DDS headers only. Residency and frame times unknown."
+  ]
+}

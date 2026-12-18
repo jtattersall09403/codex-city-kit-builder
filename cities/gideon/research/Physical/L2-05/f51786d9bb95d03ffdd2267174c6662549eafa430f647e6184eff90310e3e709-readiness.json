@@ -1,0 +1,521 @@
+{
+ "errors": [],
+ "timing": [
+  [
+   4.38,
+   "Roof",
+   {
+    "label": "1,214,171 triangles \u00b7 Refining textures",
+    "phase": "refining",
+    "frame": "1",
+    "maps": 0,
+    "wanted": 0,
+    "webp": 1
+   }
+  ],
+  [
+   12.42,
+   "Roof",
+   {
+    "label": "1,214,171 triangles \u00b7 Refining textures",
+    "phase": "refining",
+    "frame": "1",
+    "maps": 0,
+    "wanted": 0,
+    "webp": 5
+   }
+  ],
+  [
+   12.75,
+   "Roof",
+   {
+    "label": "1,214,171 triangles \u00b7 Refining textures \u00b7 8 / 84 maps",
+    "phase": "refining",
+    "frame": "1",
+    "maps": 8,
+    "wanted": 84,
+    "webp": 12
+   }
+  ],
+  [
+   13.68,
+   "Roof",
+   {
+    "label": "1,214,171 triangles \u00b7 Refining textures \u00b7 12 / 84 maps",
+    "phase": "refining",
+    "frame": "1",
+    "maps": 12,
+    "wanted": 84,
+    "webp": 13
+   }
+  ],
+  [
+   14.01,
+   "Roof",
+   {
+    "label": "1,214,171 triangles \u00b7 Refining textures \u00b7 12 / 84 maps",
+    "phase": "refining",
+    "frame": "1",
+    "maps": 12,
+    "wanted": 84,
+    "webp": 17
+   }
+  ],
+  [
+   14.44,
+   "Roof",
+   {
+    "label": "1,214,171 triangles \u00b7 Refining textures \u00b7 16 / 84 maps",
+    "phase": "refining",
+    "frame": "1",
+    "maps": 16,
+    "wanted": 84,
+    "webp": 18
+   }
+  ],
+  [
+   14.81,
+   "Roof",
+   {
+    "label": "1,214,171 triangles \u00b7 Refining textures \u00b7 20 / 84 maps",
+    "phase": "refining",
+    "frame": "1",
+    "maps": 20,
+    "wanted": 84,
+    "webp": 22
+   }
+  ],
+  [
+   15.14,
+   "Roof",
+   {
+    "label": "1,214,171 triangles \u00b7 Refining textures \u00b7 24 / 84 maps",
+    "phase": "refining",
+    "frame": "1",
+    "maps": 24,
+    "wanted": 84,
+    "webp": 27
+   }
+  ],
+  [
+   22.4,
+   "Roof",
+   {
+    "label": "1,214,171 triangles \u00b7 Refining textures \u00b7 28 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 28,
+    "wanted": 84,
+    "webp": 31
+   }
+  ],
+  [
+   22.76,
+   "Roof",
+   {
+    "label": "1,214,171 triangles \u00b7 Refining textures \u00b7 32 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 32,
+    "wanted": 84,
+    "webp": 35
+   }
+  ],
+  [
+   23.09,
+   "Roof",
+   {
+    "label": "1,214,171 triangles \u00b7 Refining textures \u00b7 36 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 36,
+    "wanted": 84,
+    "webp": 39
+   }
+  ],
+  [
+   23.42,
+   "Roof",
+   {
+    "label": "1,214,171 triangles \u00b7 Refining textures \u00b7 40 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 40,
+    "wanted": 84,
+    "webp": 45
+   }
+  ],
+  [
+   23.74,
+   "Roof",
+   {
+    "label": "1,214,171 triangles \u00b7 Refining textures \u00b7 44 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 44,
+    "wanted": 84,
+    "webp": 49
+   }
+  ],
+  [
+   24.09,
+   "Roof",
+   {
+    "label": "1,214,171 triangles \u00b7 Refining textures \u00b7 48 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 48,
+    "wanted": 84,
+    "webp": 50
+   }
+  ],
+  [
+   24.43,
+   "Roof",
+   {
+    "label": "1,214,171 triangles \u00b7 Refining textures \u00b7 48 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 48,
+    "wanted": 84,
+    "webp": 51
+   }
+  ],
+  [
+   24.76,
+   "Roof",
+   {
+    "label": "1,214,171 triangles \u00b7 Refining textures \u00b7 48 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 48,
+    "wanted": 84,
+    "webp": 53
+   }
+  ],
+  [
+   25.09,
+   "Roof",
+   {
+    "label": "1,214,171 triangles \u00b7 Refining textures \u00b7 52 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 52,
+    "wanted": 84,
+    "webp": 57
+   }
+  ],
+  [
+   25.44,
+   "Roof",
+   {
+    "label": "1,214,171 triangles \u00b7 Refining textures \u00b7 56 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 56,
+    "wanted": 84,
+    "webp": 58
+   }
+  ],
+  [
+   25.77,
+   "Roof",
+   {
+    "label": "1,214,171 triangles \u00b7 Refining textures \u00b7 56 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 56,
+    "wanted": 84,
+    "webp": 61
+   }
+  ],
+  [
+   26.09,
+   "Roof",
+   {
+    "label": "1,214,171 triangles \u00b7 Refining textures \u00b7 60 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 60,
+    "wanted": 84,
+    "webp": 65
+   }
+  ],
+  [
+   26.78,
+   "Roof",
+   {
+    "label": "1,214,171 triangles \u00b7 Refining textures \u00b7 64 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 64,
+    "wanted": 84,
+    "webp": 67
+   }
+  ],
+  [
+   27.11,
+   "Roof",
+   {
+    "label": "1,214,171 triangles \u00b7 Refining textures \u00b7 68 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 68,
+    "wanted": 84,
+    "webp": 71
+   }
+  ],
+  [
+   27.82,
+   "Roof",
+   {
+    "label": "1,214,171 triangles \u00b7 Refining textures \u00b7 76 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 76,
+    "wanted": 84,
+    "webp": 78
+   }
+  ],
+  [
+   28.16,
+   "Roof",
+   {
+    "label": "1,214,171 triangles \u00b7 Refining textures \u00b7 80 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 80,
+    "wanted": 84,
+    "webp": 84
+   }
+  ],
+  [
+   28.56,
+   "Roof",
+   {
+    "label": "1,214,171 triangles \u00b7 Textures ready \u00b7 84 / 84 maps",
+    "phase": "ready",
+    "frame": "3",
+    "maps": 84,
+    "wanted": 84,
+    "webp": 85
+   }
+  ],
+  [
+   42.34,
+   "Roof",
+   {
+    "label": "129,402 triangles \u00b7 Refining textures \u00b7 84 / 84 maps",
+    "phase": "refining",
+    "frame": "5",
+    "maps": 84,
+    "wanted": 84,
+    "webp": 85
+   }
+  ],
+  [
+   45.06,
+   "Roof",
+   {
+    "label": "129,402 triangles \u00b7 Refining textures \u00b7 84 / 84 maps",
+    "phase": "refining",
+    "frame": "5",
+    "maps": 84,
+    "wanted": 84,
+    "webp": 89
+   }
+  ],
+  [
+   45.39,
+   "Roof",
+   {
+    "label": "129,402 triangles \u00b7 Refining textures \u00b7 68 / 78 maps",
+    "phase": "refining",
+    "frame": "6",
+    "maps": 68,
+    "wanted": 78,
+    "webp": 92
+   }
+  ],
+  [
+   45.72,
+   "Roof",
+   {
+    "label": "129,402 triangles \u00b7 Refining textures \u00b7 68 / 78 maps",
+    "phase": "refining",
+    "frame": "6",
+    "maps": 68,
+    "wanted": 78,
+    "webp": 94
+   }
+  ],
+  [
+   46.45,
+   "Roof",
+   {
+    "label": "129,402 triangles \u00b7 Refining textures \u00b7 71 / 78 maps",
+    "phase": "refining",
+    "frame": "6",
+    "maps": 71,
+    "wanted": 78,
+    "webp": 95
+   }
+  ],
+  [
+   47.15,
+   "Roof",
+   {
+    "label": "129,402 triangles \u00b7 Refining textures \u00b7 75 / 78 maps",
+    "phase": "refining",
+    "frame": "6",
+    "maps": 75,
+    "wanted": 78,
+    "webp": 99
+   }
+  ],
+  [
+   47.48,
+   "Roof",
+   {
+    "label": "129,402 triangles \u00b7 Refining textures \u00b7 75 / 78 maps",
+    "phase": "refining",
+    "frame": "6",
+    "maps": 75,
+    "wanted": 78,
+    "webp": 100
+   }
+  ],
+  [
+   48.15,
+   "Roof",
+   {
+    "label": "129,402 triangles \u00b7 Textures ready \u00b7 78 / 78 maps",
+    "phase": "ready",
+    "frame": "7",
+    "maps": 78,
+    "wanted": 78,
+    "webp": 100
+   }
+  ]
+ ],
+ "finished": [
+  "preview.webp",
+  "bronze.webp",
+  "patina.webp",
+  "iron.webp",
+  "worn.webp",
+  "freestone.webp",
+  "fired.webp",
+  "basalt.webp",
+  "ivory.webp",
+  "drift.webp",
+  "splash.webp",
+  "oldstone.webp",
+  "oak.webp",
+  "smoked.webp",
+  "plaster.webp",
+  "flags.webp",
+  "ochre.webp",
+  "ashlar.webp",
+  "brick.webp",
+  "wet.webp",
+  "cedar.webp",
+  "damp.webp",
+  "quarry.webp",
+  "leafcards.webp",
+  "glaze.webp",
+  "endgrain.webp",
+  "amber.webp",
+  "moss.webp",
+  "shadow.webp",
+  "patina_n.webp",
+  "patina_r.webp",
+  "bronze_n.webp",
+  "bronze_r.webp",
+  "iron_n.webp",
+  "iron_r.webp",
+  "worn_r.webp",
+  "worn_n.webp",
+  "freestone_n.webp",
+  "freestone_r.webp",
+  "fired_r.webp",
+  "fired_n.webp",
+  "basalt_n.webp",
+  "basalt_r.webp",
+  "ivory_r.webp",
+  "ivory_n.webp",
+  "drift_n.webp",
+  "drift_r.webp",
+  "splash_r.webp",
+  "splash_n.webp",
+  "oldstone_n.webp",
+  "oldstone_r.webp",
+  "oak_r.webp",
+  "oak_n.webp",
+  "smoked_n.webp",
+  "smoked_r.webp",
+  "plaster_r.webp",
+  "plaster_n.webp",
+  "flags_n.webp",
+  "flags_r.webp",
+  "ochre_n.webp",
+  "ochre_r.webp",
+  "ashlar_n.webp",
+  "ashlar_r.webp",
+  "brick_n.webp",
+  "brick_r.webp",
+  "wet_n.webp",
+  "wet_r.webp",
+  "cedar_n.webp",
+  "cedar_r.webp",
+  "damp_n.webp",
+  "damp_r.webp",
+  "quarry_n.webp",
+  "quarry_r.webp",
+  "leafcards_n.webp",
+  "leafcards_r.webp",
+  "glaze_n.webp",
+  "glaze_r.webp",
+  "endgrain_n.webp",
+  "endgrain_r.webp",
+  "amber_n.webp",
+  "amber_r.webp",
+  "moss_r.webp",
+  "moss_n.webp",
+  "shadow_n.webp",
+  "shadow_r.webp",
+  "patina.webp",
+  "plaster.webp",
+  "bronze.webp",
+  "iron.webp",
+  "quarry.webp",
+  "patina_n.webp",
+  "patina_r.webp",
+  "plaster_n.webp",
+  "plaster_r.webp",
+  "bronze_n.webp",
+  "bronze_r.webp",
+  "iron_n.webp",
+  "iron_r.webp",
+  "quarry_n.webp",
+  "quarry_r.webp"
+ ],
+ "results": [
+  {
+   "seconds": 36.13,
+   "name": "NearReady",
+   "view": "Roof",
+   "far": false,
+   "maps": 84,
+   "budget": "223 MiB of 448 MiB estimated map budget"
+  },
+  {
+   "seconds": 50.25,
+   "name": "FarReady",
+   "view": "Roof",
+   "far": true,
+   "maps": 78,
+   "budget": "26 MiB of 448 MiB estimated map budget"
+  }
+ ]
+}

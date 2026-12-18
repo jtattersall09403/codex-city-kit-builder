@@ -26,7 +26,14 @@ const colors={map:[163,140,113,255],normalMap:[128,128,255,255],roughnessMap:[18
 const mib=1024*1024;
 const bytes=n=>Math.ceil(n*n*4*4/3); // RGBA8 and mip chain
 const sizeFor=p=>Math.max(256,2**Math.ceil(Math.log2(p)));
-function placeholder(slot,name){
+function placeholder(slot,name,preview){
+ if(slot==='map'&&preview){
+  const texture=new T.DataTexture(preview.pixels,preview.size,preview.size);
+  texture.flipY=true;texture.colorSpace=T.SRGBColorSpace;
+  texture.wrapS=texture.wrapT=T.RepeatWrapping;
+  texture.minFilter=T.LinearMipmapLinearFilter;texture.magFilter=T.LinearFilter;
+  texture.generateMipmaps=true;texture.needsUpdate=true;return texture;
+ }
  const empty=name==='leafcards'&&slot==='map';
  const t=new T.DataTexture(new Uint8Array(empty?[0,0,0,0]:colors[slot]),1,1);
  if(slot==='map')t.colorSpace=T.SRGBColorSpace;
@@ -41,7 +48,7 @@ function webpWidth(header){
  if(type===0x56503820)return b.getUint16(26,true)&0x3fff;
  throw new Error('Unsupported WebP header');
 }
-export function createTextureStream(renderer,materials,schedule,updateStatus,response={}){
+export function createTextureStream(renderer,materials,schedule,updateStatus,response={},assetBase=''){
  const compact=(navigator.deviceMemory||8)<=4||matchMedia('(pointer:coarse)').matches;
  const budget=(compact?224:448)*mib;
  const ratio=new T.Vector2(),size=new T.Vector2();
@@ -55,7 +62,7 @@ export function createTextureStream(renderer,materials,schedule,updateStatus,res
    if(name==='tidal'&&slot!=='normalMap')continue;
    const repeat=name==='tidal'?[250,187]:name==='silt'&&slot!=='map'?[245,245]:[1,1];
    const file=(name==='tidal'?'wash':name)+suffix+'.webp';
-   material[slot]=placeholder(slot,name);
+   material[slot]=placeholder(slot,name,material.userData?.preview);
    const hint=response[name==='tidal'?'wash':name]?.mapSizes?.[file];
    entries.push({name,material,index,slot,repeat,file,native:Number.isInteger(hint)&&hint>0?hint:0,width:0,target:0,busy:false,error:false});
   }
@@ -73,14 +80,18 @@ export function createTextureStream(renderer,materials,schedule,updateStatus,res
  let signature='',timer,active=0,lost=false,epoch=0,pending=false,finished=0,total=0,slow=false;
  function release(entry){
   entry.material[entry.slot].dispose();
-  entry.material[entry.slot]=placeholder(entry.slot,entry.name);
+  entry.material[entry.slot]=placeholder(entry.slot,entry.name,entry.material.userData?.preview);
   entry.width=0;
  }
  async function load(entry){
   const generation=epoch;
-  const response=await fetch(entry.file,entry.retry?{cache:'reload'}:{});
-  if(!response.ok)throw new Error('Texture unavailable '+entry.file);
-  const blob=await response.blob();
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),45000);
+  let blob;
+  try{
+   const response=await fetch(assetBase+entry.file,{signal:controller.signal,cache:entry.retry?'reload':'default'});
+   if(!response.ok)throw new Error('Texture unavailable '+entry.file);
+   blob=await response.blob();
+  }finally{clearTimeout(timeout)}
   const native=webpWidth(await blob.slice(0,32).arrayBuffer());
   if(generation!==epoch||lost)return;
   if(native!==(entry.native||4096))rebalance=true;
@@ -134,6 +145,7 @@ export function createTextureStream(renderer,materials,schedule,updateStatus,res
     }else pump();
     // Batch updates. A city frame can submit millions of triangles.
     finished++;
+    if(active&&finished%4===0)updateStatus();
     if(!active||finished===Math.ceil(total/3)||(!slow&&(finished===5||finished===Math.ceil(total*.72))))schedule();
    });
   }
@@ -199,11 +211,12 @@ export function createTextureStream(renderer,materials,schedule,updateStatus,res
   slow=performance.now()-start>240;
   plan(counts,span,visible);
  }
- function update(scene,camera,group){
+ function update(scene,camera,group,retry=false){
   if(!group||lost)return;
   renderer.getDrawingBufferSize(size);
   const key=[group.uuid,group.userData.revision,group.children[0]?.uuid,size.x,size.y,...camera.matrixWorld.elements,...camera.projectionMatrix.elements].join(',');
-  if(key===signature)return;
+  if(retry)for(const e of entries)e.error=false;
+  if(!retry&&key===signature)return;
   signature=key;
   clearTimeout(timer);pending=true;
   timer=setTimeout(()=>{
@@ -219,9 +232,13 @@ export function createTextureStream(renderer,materials,schedule,updateStatus,res
  });
  function stats(){
   const maps=entries.filter(e=>e.target||e.width).map(({file,width,target,native,error})=>({file,width,target,native,error}));
-  return {pending:pending||!!active,active,finished,total,allocatedMiB:Math.round(entries.reduce((n,e)=>n+bytes(e.width),0)/mib),budgetMiB:budget/mib,maps};
+  const wanted=maps.filter(m=>m.target).length,failed=maps.filter(m=>m.error&&m.target).length;
+  const loaded=maps.filter(m=>m.target&&!m.error&&m.width===Math.min(m.native,m.target,renderer.capabilities.maxTextureSize)&&m.width>0).length;
+  const ready=!pending&&!active&&!lost&&!!lastDemand&&loaded===wanted&&!failed;
+  return {ready,loaded,wanted,failed,lost,pending:pending||!!active,active,finished,total,allocatedMiB:Math.round(entries.reduce((n,e)=>n+bytes(e.width),0)/mib),budgetMiB:budget/mib,maps};
  }
  function status(){
+  if(lost)return 'Graphics paused';
   if(pending||active)return 'Refining textures';
   return entries.some(e=>e.error&&e.target)?'Some maps unavailable':'';
  }

@@ -1,0 +1,34 @@
+diff --git a/targets/skyrim-se/export.py b/targets/skyrim-se/export.py
+index afc9fd6..0e5ea10 100644
+--- a/targets/skyrim-se/export.py
++++ b/targets/skyrim-se/export.py
+@@ -226,16 +226,17 @@ def estimate(variants,indexed=False):
+              estimatedCleanBytes=round(clean),estimatedBytes=round(total),
+              estimatedOverheadPercent=round((total/clean-1)*100,2) if clean else 0.)
+ 
+-def run(*,estimate_only=False,indexed=False):
++def run(*,estimate_only=False,indexed=False,namespace='gideon'):
+  import leaf_transfer
+  with leaf_transfer.bindings(leaf_transfer.enabled(model_data())):
+-  return _run(estimate_only=estimate_only,indexed=indexed)
+-def _run(*,estimate_only=False,indexed=False):
++  return _run(estimate_only=estimate_only,indexed=indexed,namespace=namespace)
++def _run(*,estimate_only=False,indexed=False,namespace='gideon'):
++ reservations.identity('',namespace)
+  soiled=os.environ.get('SOILING','0')=='1'
+  variants,refs=plan(soiled)
+  if estimate_only or indexed or soiled:print(json.dumps(estimate(variants,indexed)),flush=True)
+  if estimate_only or indexed:return
+- reservations.write(model_data())
++ reservations.write(model_data(),namespace=namespace)
+  with open('Review/readback.csv','w') as stream:
+   strength=soil_strength() if soiled else 1.
+   report=strength!=1
+@@ -262,5 +263,6 @@ if __name__=='__main__':
+  mode=parser.add_mutually_exclusive_group()
+  mode.add_argument('--estimate',action='store_true')
+  mode.add_argument('--estimate-indexed',action='store_true')
++ parser.add_argument('--namespace',default='gideon',help='Reservation site ID. Pass the same value to stage.draft. Does not change model or texture paths.')
+  options=parser.parse_args()
+- run(estimate_only=options.estimate,indexed=options.estimate_indexed)
++ run(estimate_only=options.estimate,indexed=options.estimate_indexed,namespace=options.namespace)

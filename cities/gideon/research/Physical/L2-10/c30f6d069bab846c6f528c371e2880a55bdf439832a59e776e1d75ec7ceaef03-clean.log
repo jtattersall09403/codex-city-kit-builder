@@ -1,0 +1,15 @@
+{"name": "SaffronHook", "totals": {"sources": 1, "panels": 1, "sourceCells": 12, "panelCells": 12}, "status": "Reference only. Geometry and visual review pending."}
+{"name": "SaffronHook", "totals": {"sources": 1, "panels": 1, "sourceCells": 12, "panelCells": 12}, "status": "Reference only. Geometry and visual review pending."}
++ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python src/settlement.py /dev/shm/gideon-review.7QXI9NiJ/Hook168/kit/examples/saffron-hook.json /dev/shm/gideon-review.7QXI9NiJ/Hook168/site --walk --interiors --reference /dev/shm/gideon-review.7QXI9NiJ/Hook168/source
+4 addresses, 146 placements, 15 views, near/far triangles [453918, 36633]
+collision []
+render []
+MarketNorth/Dyer HomeMarketNorth__Dyer MarketNorth/Dyer/entry.1 [34748, 6568] triangles 2 reservations
+MarketNorth/Ledger HomeMarketNorth__Ledger MarketNorth/Ledger/entry.1 [90123, 13264] triangles 4 reservations
+MillWest/Keeper HomeMillWest__Keeper MillWest/Keeper/entry.1 [69184, 9596] triangles 3 reservations
+MillWest/Loom HomeMillWest__Loom MillWest/Loom/entry.1 [39073, 5236] triangles 2 reservations
+HomeMarketNorth__Dyer clear 1.411 2 stations {'collision': [], 'render': []}
+HomeMarketNorth__Ledger clear 0.784 9 stations {'collision': [], 'render': []}
+HomeMillWest__Keeper clear 0.369 6 stations {'collision': [], 'render': []}
+HomeMillWest__Loom clear 0.165 2 stations {'collision': [], 'render': []}
+{"name": "SaffronHook", "owner": "MarketNorth/Ledger", "pending": 252, "placements": 146, "rooms": 4, "stations": 19, "triangles": {"far": 36633, "near": 453918}}

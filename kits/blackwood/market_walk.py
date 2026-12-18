@@ -98,15 +98,21 @@ def stall(f):
     f.socket('counter',0,0,.892)
 
 def register(lib):
+    import market_floor
+    market_floor.register(lib)
     lib.update(MarketWalk=top,MarketL=lambda f:return_end(f,-1),
                MarketR=lambda f:return_end(f,1),MarketStall=stall)
 
-def street(A,n,stalls=(),lamps=(),growth=()):
+def street(A,n,stalls=(),lamps=(),growth=(),*,drainage=False):
     """One run. Origin at the left corner of the shopfront. +Y into the house."""
     if type(n)!=int or n<2:raise ValueError('at least two full bearings required')
     for seq in (stalls,lamps,growth):
         if any(type(x)!=int or not 0<=x<n for x in seq) or len(set(seq))!=len(seq):
             raise ValueError('invalid or repeated market bay')
+    if type(drainage)!=bool:raise ValueError("drainage flag required")
+    if drainage:
+        import market_floor
+        market_floor.install(A,n)
     for j in range(n):
         x=(j+.5)*3.2
         A('Colonnade',x,-2.374,-.088)
@@ -118,7 +124,7 @@ def street(A,n,stalls=(),lamps=(),growth=()):
     A('MarketL',1.6)
     A('MarketR',3.2*n-1.6)
 
-def row(A,plots,knots,*,stalls=(),lamps=(),growth=(),**options):
+def row(A,plots,knots,*,stalls=(),lamps=(),growth=(),drainage=False,**options):
     """Fit the upper doors and a continuous front walk to one terrace row.
     Number frontage bays from zero across all plots. Reserve each entry bay.
     The caller supplies both paving and the route to the rear public passage.
@@ -136,5 +142,5 @@ def row(A,plots,knots,*,stalls=(),lamps=(),growth=(),**options):
             len(set(seq))!=len(seq) for seq in (stalls,lamps,growth)):
         raise ValueError('invalid or repeated market bay')
     bays=terrace_row.row(A,plots,knots,gallery=True,**options)
-    street(A.child([0,-3.2,0,0],'Portico'),n,stalls,lamps,growth)
+    street(A.child([0,-3.2,0,0],'Portico'),n,stalls,lamps,growth,drainage=drainage)
     return bays

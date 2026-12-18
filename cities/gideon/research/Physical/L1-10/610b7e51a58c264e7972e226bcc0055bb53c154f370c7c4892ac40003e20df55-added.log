@@ -1,0 +1,21 @@
+test_cut_bands (test_court_support.CourtSupport.test_cut_bands) ... ok
+test_open_joints (test_court_support.CourtSupport.test_open_joints) ... ok
+test_portico_bearing (test_court_support.CourtSupport.test_portico_bearing) ... ok
+test_draft_slots (test_court.Records.test_draft_slots) ... ok
+test_layers (test_court.Records.test_layers) ... ok
+test_lead_pockets_face_into_recess (test_court.Records.test_lead_pockets_face_into_recess) ... ok
+test_stairs (test_court.Records.test_stairs) ... ok
+test_fail_without_partial_output (test_court_market.CourtMarket.test_fail_without_partial_output) ... ok
+test_joint (test_court_market.CourtMarket.test_joint) ... ok
+test_split_and_recover (test_court_market.CourtMarket.test_split_and_recover) ... ok
+test_shifted_exterior_and_scaled_interior (test_cell_origin.CellOrigin.test_shifted_exterior_and_scaled_interior) ... ok
+test_cuts_and_materials (test_fired_roofs.DistantRoofTrial.test_cuts_and_materials) ... ok
+test_near_and_source_unchanged (test_fired_roofs.DistantRoofTrial.test_near_and_source_unchanged) ... ok
+test_far_pitch (test_pan_distant.DistantCovers.test_far_pitch) ... ok
+test_near_invariant (test_pan_distant.DistantCovers.test_near_invariant) ... ok
+test_seams (test_flight_beds.FlightBeds.test_seams) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 14.186s
+
+OK

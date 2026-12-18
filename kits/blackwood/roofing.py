@@ -252,9 +252,9 @@ def eaves(f,L,slope):
     tiles(f,L,slope)
 
 
-def _crest(f,length):
+def _crest(f,length,distant='clay'):
     if f.lod:
-        f.beam('clay',(0,0,0),(0,length,0),.296,rounds=8)
+        f.beam(distant_map(f,distant),(0,0,0),(0,length,0),.296,rounds=8)
         return
     n=max(1,round(length/.398))
     for i in range(n):
@@ -263,10 +263,10 @@ def _crest(f,length):
               'smoked' if f.r.random()<.21 else 'fired',starter=i==0,crest=True,terminal=i==n-1)
 
 
-def ridge(f,length,height):
+def ridge(f,length,height,*,distant='clay'):
     """Lay the terminal roll along X, centred at Y=0."""
     with f.at(-length*.5,0,height,-pi/2):
-        _crest(f,length)
+        _crest(f,length,distant)
 
 
 def _rivet(f,anchor,normal,r=.016):
@@ -283,8 +283,94 @@ def _rivet(f,anchor,normal,r=.016):
         for j in range(6):f.face('bronze',[crown[j-1],crown[j],(0,0,.012)])
 
 
-def pan(f,d):
+def fired_roof_keys(layout):
+    """Exact supported roof pieces from an assembled layout. Others stay unchanged."""
+    import re
+    return {key for key,*_ in layout if re.fullmatch(
+        r'MarketWalk|Hip[1-9][0-9]*x[1-9][0-9]*|BackCourt[0-9a-f]{12}|Pan[1-3]',key)}
+
+
+def fired_distant(lib,keys):
+    """Copy a registry, reusing the near ceramic substrate only at game distance."""
+    selected=set(keys)
+    if selected-lib.keys() or selected!=fired_roof_keys((k,) for k in selected):
+        raise ValueError('Unknown or unsupported distant roof')
+    def wrap(build):
+        def apply(f):
+            if not f.lod or f.profile!='game':
+                return build(f)
+            previous=getattr(f,'distant_ceramic',None)
+            f.distant_ceramic='fired'
+            try:
+                return build(f)
+            finally:
+                if previous is None:del f.distant_ceramic
+                else:f.distant_ceramic=previous
+        return apply
+    return {**lib,**{k:wrap(lib[k]) for k in selected}}
+
+
+def distant_map(f,material='clay'):
+    if material=='clay' and f.lod:
+        return getattr(f,'distant_ceramic',material)
+    return material
+
+
+def _far_pans(f,L,*,width=3.2,top=None,bed=.031,lower=(0.,0.),spacing=.312,lap=0.):
+    """Two-pitch covers with staggered laps. The sheathing seals the buried side.
+    The ridge can narrow to a point. The eave may follow a scribed rear cut.
+    """
+    if width<.176 or L-max(lower)<.19:return
+    top=width if top is None else top
+    rows=max(1,round((L-sum(lower)*.5)/.42))
+    dz=bed-.031
+    def side(x):return lower[0]+(lower[1]-lower[0])*(x/width+.5)
+    def half(y):return max(.002,width*.5+(top-width)*.5*y/L-.001)
+    count=max(1,min(round(width/spacing),int(width/.18)))
+    pitch=width/count
+    for lane in range(count):
+        x=(lane-(count-1)*.5)*pitch
+        low=max(side(x-.08),side(x+.08))
+        high=L if top==width else L*min(1.,(width-2*(abs(x)+.081))/(width-top))
+        if high-low<.128:continue
+        start=low+.002
+        stops=[low+(L-low)*i/rows for i in range(1+(lane*7+1)%5,rows,5)]
+        for end in [y for y in stops if y<high-.125]+[high]:
+            y=high-.036 if end==high else end+.018
+            angle=11*lane+23*round(rows*(end-low)/(L-low))
+            crown=.120+.007*sin(angle)
+            u,v,w=[(x+a,start,z+dz) for a,z in ((-.08,.026),(0,crown),(.08,.026))]
+            r,s,t=[(x+a,y,z+dz) for a,z in ((-.071,.026),(0,.091),(.071,.026))]
+            phase=(sin(angle),cos(angle))
+            for face in ((u,v,s,r),(v,w,t,s),(u,w,v)):
+                f.face('fired',face,phase)
+            if end==high:f.face('fired',(r,s,t),phase)
+            start=end-.007+.003*sin(angle)
+    for i in range(rows):
+        # Share a single pan row across all cover lanes. Limit the cut at
+        # each mitre to the actual slope span and wrap both exposed sides.
+        a=i*L/rows+.001
+        b=min(L+lap,(i+1)*L/rows+.008)
+        def edge(y,z):
+            return tuple((x,y+side(x)*(1-y/L),z+dz) for x in (-half(y),half(y)))
+        low=edge(a,.028)
+        lip=edge(a,.056+.002*sin(i*5))
+        heel=edge(b,.029)
+        phase=(cos(i*3),sin(i*3))
+        f.face('fired',(low[0],low[1],lip[1],lip[0]),phase)
+        f.face('fired',(lip[0],lip[1],heel[1],heel[0]),phase)
+        for j in (0,1):
+            cut=(low[j],lip[j],heel[j])
+            f.face('fired',cut if j==0 else cut[::-1],phase)
+
+
+def pan(f,d,*,distant='clay'):
     """Common 3.2 m roof unit. Unchanged parcel pitch, gable and seam datums."""
+    # Reuse the dominant near pan map only where a distant clay atlas
+    # would be an additional dependency. Its repeat differs, so choose
+    # the finish before packing. The near roof stays unchanged.
+    distant=distant_map(f,distant)
+    if distant not in ('clay','fired'):raise ValueError('Unknown distant pan finish')
     if d not in (1,2,3):raise ValueError('Expected one to three bays of depth')
     H=1.18*d+.68
     W=1.6*d+.393
@@ -294,22 +380,24 @@ def pan(f,d):
             with f.at(0,-W,0,axes=np.array([[1,0,0],[0,W/L,-H/L],[0,H/L,W/L]])):
                 # Butt boards extend past the seam to retain cover after relief.
                 layer=[(-1.607,0),(1.607,0),(1.607,L+.025),(-1.607,L+.025)]
-                f.loft('clay' if f.lod else 'smoked',
+                f.loft(distant if f.lod else 'smoked',
                        [[(x,y,z) for x,y in layer] for z in [-.135,.031]])
                 tiles(f,3.2,L,bed=.031)
+                if f.lod and distant=='fired':
+                    _far_pans(f,L,lap=.008)
             f.beam('oak',(-1.6,-W+.037,-.103),(1.6,-W+.037,-.103),.218,.189,.007)
             if not f.lod:
                 for j in range(6):
                     x=3.2*((j+.5)/6-.5)
                     f.beam('oak',(x,-W,-.239),(x,-W+.62,-.11),.151,.159,.009)
                     _rivet(f,(x,-W-.015,-.252),(0,-1,0),.018)
-    ridge(f,3.2,H)
+    ridge(f,3.2,H,distant=distant)
     for s in (-1,1):f.socket('seam',s*1.6,0,H)
 
 
-def register(lib):
+def register(lib,*,distant='clay'):
     for d in (1,2,3):
-        lib['Pan'+str(d)]=lambda f,d=d:pan(f,d)
+        lib['Pan'+str(d)]=lambda f,d=d:pan(f,d,distant=distant)
 
 
 def _weatherbed(f,width,slope,top,bed,thickness):
@@ -369,8 +457,10 @@ def sheet(f,width,slope,*,top=None,bed=.031,thickness=.166,m='clay'):
     else:
         outline=[(-width/2,0),(width/2,0),(top/2,slope)]
         if top: outline.append((-top/2,slope))
-        f.loft(m if f.lod else 'smoked',
+        far=distant_map(f,m)
+        f.loft(far if f.lod else 'smoked',
                [[(x,y,z) for x,y in outline] for z in (bed-thickness,bed)])
+        if f.lod and far=='fired':_far_pans(f,slope,width=width,top=top,bed=bed)
     tiles(f,width,slope,bed=bed,top=top,dark=m=='umber')
 
 

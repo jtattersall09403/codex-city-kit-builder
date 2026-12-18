@@ -20,7 +20,7 @@ boats.register_parts(lib)
 @lru_cache(None)
 def stock(k,lod):
     f=Fabric(k,max(lod,0),profile='game')
-    lib[k](f)
+    (waterside.fitted(k) if k.startswith('Painter_') else lib[k])(f)
     if lod>=0:
         return np.vstack([v[:,:3] for v in f.pack(meta).values()]).reshape(-1,3,3)
     cube=np.array(list(itertools.product([-.5,.5],repeat=3)))
@@ -47,13 +47,19 @@ def scene(k,slip,lod):
     return pts,{'step':ramp,'aboard':board}
 
 class Boarding(unittest.TestCase):
+    def test_raft_tails(self):
+        depth=max(-stock("TailRaft",lod)[:,:,2].min() for lod in (0,1))
+        margin=portcraft.CRAFT["TailRaft"][2]-depth
+        self.assertGreaterEqual(margin,0.)
+        self.assertLess(margin,.01)
+
     def test_loaded_route(self):
         for k in portcraft.CRAFT:
             for slip in ((False,True) if k in ('Canoe','TailRaft') else (False,)):
                 for lod in (-1,0,1):
                     with self.subTest(craft=k,slip=slip,lod=lod):
                         parts,lines=scene(k,slip,lod)
-                        self.assertEqual(sum(name=='Painter' for name,_ in parts),2)
+                        self.assertEqual(sum(name.startswith('Painter_') for name,_ in parts),2)
                         self.assertEqual(sum(name.endswith('Shoe') for name,_ in parts),1)
                         self.assertEqual(sum(name=='Walk' for name,_ in parts),0 if slip else 2)
                         tri=np.concatenate([v for _,v in parts]).astype('f')

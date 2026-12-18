@@ -1,0 +1,444 @@
+{
+ "0/collision": {
+  "North/Cloth": {
+   "clear": true,
+   "supported": true,
+   "contacts": [],
+   "stations": 25,
+   "worst": [
+    -3.8663,
+    -0.1783,
+    1.21
+   ],
+   "missing": 0,
+   "floorError": -0.091
+  },
+  "North/Stone": {
+   "clear": true,
+   "supported": true,
+   "contacts": [],
+   "stations": 25,
+   "worst": [
+    3.8137,
+    5.5817,
+    1.21
+   ],
+   "missing": 0,
+   "floorError": -0.091
+  }
+ },
+ "0/render": {
+  "North/Cloth": {
+   "clear": true,
+   "supported": true,
+   "contacts": [],
+   "stations": 25,
+   "worst": [
+    -3.7211,
+    -0.3718,
+    1.2
+   ],
+   "missing": 0,
+   "floorError": -0.0777
+  },
+  "North/Stone": {
+   "clear": true,
+   "supported": true,
+   "contacts": [],
+   "stations": 25,
+   "worst": [
+    3.9589,
+    5.3882,
+    1.2
+   ],
+   "missing": 0,
+   "floorError": -0.0807
+  }
+ },
+ "1/collision": {
+  "arrival": {
+   "clear": true,
+   "supported": true,
+   "contacts": [],
+   "stations": 2,
+   "worst": [
+    -0.0,
+    -2.028,
+    0.032
+   ],
+   "missing": 0,
+   "floorError": -0.032
+  },
+  "inside": {
+   "clear": true,
+   "supported": true,
+   "contacts": [],
+   "stations": 5,
+   "worst": [
+    -0.0,
+    -2.028,
+    0.032
+   ],
+   "missing": 0,
+   "floorError": -0.032
+  }
+ },
+ "1/render": {
+  "arrival": {
+   "clear": true,
+   "supported": true,
+   "contacts": [],
+   "stations": 2,
+   "worst": [
+    -0.0,
+    -2.028,
+    0.032
+   ],
+   "missing": 0,
+   "floorError": -0.032
+  },
+  "inside": {
+   "clear": true,
+   "supported": true,
+   "contacts": [],
+   "stations": 5,
+   "worst": [
+    -0.0,
+    -2.028,
+    0.032
+   ],
+   "missing": 0,
+   "floorError": -0.032
+  }
+ },
+ "2/collision": {
+  "arrival": {
+   "clear": true,
+   "supported": true,
+   "contacts": [],
+   "stations": 2,
+   "worst": [
+    1.6,
+    -2.028,
+    0.032
+   ],
+   "missing": 0,
+   "floorError": -0.032
+  },
+  "inside": {
+   "clear": true,
+   "supported": true,
+   "contacts": [],
+   "stations": 5,
+   "worst": [
+    1.6,
+    -2.028,
+    0.032
+   ],
+   "missing": 0,
+   "floorError": -0.032
+  }
+ },
+ "2/render": {
+  "arrival": {
+   "clear": true,
+   "supported": true,
+   "contacts": [],
+   "stations": 2,
+   "worst": [
+    1.6,
+    -2.028,
+    0.032
+   ],
+   "missing": 0,
+   "floorError": -0.032
+  },
+  "inside": {
+   "clear": true,
+   "supported": true,
+   "contacts": [],
+   "stations": 5,
+   "worst": [
+    1.6,
+    -2.028,
+    0.032
+   ],
+   "missing": 0,
+   "floorError": -0.032
+  }
+ },
+ "doors": [
+  {
+   "id": "mint/2dd50bdc7adbd513",
+   "slot": "North/Cloth/entry.1",
+   "piece": "Leaf",
+   "position": [
+    -8528.086,
+    4167.448,
+    104.53
+   ],
+   "yaw": -0.6435011087932844,
+   "levels": [
+    {
+     "sha256": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+     "piece": "Leaf",
+     "lod": 0,
+     "shapes": 4,
+     "vertices": 2490,
+     "triangles": 2536,
+     "collisionTriangles": 12,
+     "minHalfUVArea2": 1.3709068298339844e-05,
+     "bytes": 87220,
+     "maxCornerError": 5.916923717299254e-06
+    },
+    {
+     "sha256": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+     "piece": "Leaf",
+     "lod": 1,
+     "shapes": 2,
+     "vertices": 212,
+     "triangles": 84,
+     "collisionTriangles": 0,
+     "minHalfUVArea2": 0.0067985886707901955,
+     "bytes": 7409,
+     "maxCornerError": 0.0
+    }
+   ]
+  },
+  {
+   "id": "mint/3baf471f4661e443",
+   "slot": "North/Stone/entry.1",
+   "piece": "Leaf",
+   "position": [
+    -7990.486,
+    4570.648,
+    104.53
+   ],
+   "yaw": -0.6435011087932844,
+   "levels": [
+    {
+     "sha256": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+     "piece": "Leaf",
+     "lod": 0,
+     "shapes": 4,
+     "vertices": 2490,
+     "triangles": 2536,
+     "collisionTriangles": 12,
+     "minHalfUVArea2": 1.3709068298339844e-05,
+     "bytes": 87220,
+     "maxCornerError": 5.916923717299254e-06
+    },
+    {
+     "sha256": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+     "piece": "Leaf",
+     "lod": 1,
+     "shapes": 2,
+     "vertices": 212,
+     "triangles": 84,
+     "collisionTriangles": 0,
+     "minHalfUVArea2": 0.0067985886707901955,
+     "bytes": 7409,
+     "maxCornerError": 0.0
+    }
+   ]
+  },
+  {
+   "id": "mint/308f50b04727944f",
+   "slot": "North/Stone/gallery.1",
+   "piece": "Casement",
+   "position": [
+    -7990.486,
+    4570.648,
+    342.53
+   ],
+   "yaw": -0.6435011087932844,
+   "levels": [
+    {
+     "sha256": "a591d159ce599eb9bfcbf43cc78563c1f2dccca0cd6b12e6f75ac6c1ed994af2",
+     "piece": "Casement",
+     "lod": 0,
+     "shapes": 6,
+     "vertices": 2951,
+     "triangles": 1835,
+     "collisionTriangles": 12,
+     "minHalfUVArea2": 2.0028091967105865e-05,
+     "bytes": 96645,
+     "maxCornerError": 5.992667320058457e-06
+    },
+    {
+     "sha256": "8d84b4e7e5ec0241d211b732b142bb5c2bf62e332576668abb31b5884d3d948d",
+     "piece": "Casement",
+     "lod": 1,
+     "shapes": 3,
+     "vertices": 448,
+     "triangles": 192,
+     "collisionTriangles": 0,
+     "minHalfUVArea2": 0.0027894973754882812,
+     "bytes": 15040,
+     "maxCornerError": 0.0
+    }
+   ]
+  },
+  {
+   "id": "mint/8550d001e7edab95",
+   "slot": "room/HomeNorth__Cloth/North/Cloth/entry.1",
+   "piece": "Leaf",
+   "position": [
+    -3.108624468950438e-14,
+    -216.79,
+    0.0
+   ],
+   "yaw": -3.141592653589793,
+   "levels": [
+    {
+     "sha256": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+     "piece": "Leaf",
+     "lod": 0,
+     "shapes": 4,
+     "vertices": 2490,
+     "triangles": 2536,
+     "collisionTriangles": 12,
+     "minHalfUVArea2": 1.3709068298339844e-05,
+     "bytes": 87220,
+     "maxCornerError": 5.916923717299254e-06
+    },
+    {
+     "sha256": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+     "piece": "Leaf",
+     "lod": 1,
+     "shapes": 2,
+     "vertices": 212,
+     "triangles": 84,
+     "collisionTriangles": 0,
+     "minHalfUVArea2": 0.0067985886707901955,
+     "bytes": 7409,
+     "maxCornerError": 0.0
+    }
+   ]
+  },
+  {
+   "id": "mint/deef1984e335761c",
+   "slot": "room/HomeNorth__Stone/North/Stone/entry.1",
+   "piece": "Leaf",
+   "position": [
+    112.0,
+    -216.79,
+    0.0
+   ],
+   "yaw": -3.141592653589793,
+   "levels": [
+    {
+     "sha256": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+     "piece": "Leaf",
+     "lod": 0,
+     "shapes": 4,
+     "vertices": 2490,
+     "triangles": 2536,
+     "collisionTriangles": 12,
+     "minHalfUVArea2": 1.3709068298339844e-05,
+     "bytes": 87220,
+     "maxCornerError": 5.916923717299254e-06
+    },
+    {
+     "sha256": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+     "piece": "Leaf",
+     "lod": 1,
+     "shapes": 2,
+     "vertices": 212,
+     "triangles": 84,
+     "collisionTriangles": 0,
+     "minHalfUVArea2": 0.0067985886707901955,
+     "bytes": 7409,
+     "maxCornerError": 0.0
+    }
+   ]
+  },
+  {
+   "id": "mint/ad197eccaf4413e9",
+   "slot": "room/HomeNorth__Stone/North/Stone/gallery.1",
+   "piece": "Casement",
+   "position": [
+    112.0,
+    -216.79,
+    237.99999999999997
+   ],
+   "yaw": -3.141592653589793,
+   "levels": [
+    {
+     "sha256": "a591d159ce599eb9bfcbf43cc78563c1f2dccca0cd6b12e6f75ac6c1ed994af2",
+     "piece": "Casement",
+     "lod": 0,
+     "shapes": 6,
+     "vertices": 2951,
+     "triangles": 1835,
+     "collisionTriangles": 12,
+     "minHalfUVArea2": 2.0028091967105865e-05,
+     "bytes": 96645,
+     "maxCornerError": 5.992667320058457e-06
+    },
+    {
+     "sha256": "8d84b4e7e5ec0241d211b732b142bb5c2bf62e332576668abb31b5884d3d948d",
+     "piece": "Casement",
+     "lod": 1,
+     "shapes": 3,
+     "vertices": 448,
+     "triangles": 192,
+     "collisionTriangles": 0,
+     "minHalfUVArea2": 0.0027894973754882812,
+     "bytes": 15040,
+     "maxCornerError": 0.0
+    }
+   ]
+  }
+ ],
+ "control": {
+  "status": "exported",
+  "files": 58,
+  "stable": true
+ },
+ "move": {
+  "status": "exported",
+  "files": 58,
+  "stable": true
+ },
+ "swapped-bed": {
+  "status": "ValueError",
+  "error": "('Stale reservation clearance', 'North/Stone')",
+  "partialOutput": false
+ },
+ "duplicate-host": {
+  "status": "ValueError",
+  "error": "('Duplicate key in', PosixPath('/dev/shm/gideon-doors.iEGBWVeW/tmpkd1vtf9m/site/rooms/index.json'))",
+  "partialOutput": false
+ },
+ "outside-arrival": {
+  "status": "ValueError",
+  "error": "('Blocked or unsupported door', 'collision', 'arrival', {'clear': True, 'supported': False, 'contacts': [], 'stations': 2, 'worst': [18.6, -2.028, 0.032], 'missing': 2, 'floorError': None})",
+  "partialOutput": false
+ },
+ "wrong-door-section": {
+  "status": "ValueError",
+  "error": "('Wrong interior owner', 'North/Stone')",
+  "partialOutput": false
+ },
+ "blocked-outside": {
+  "status": "ValueError",
+  "error": "('Blocked or unsupported door', 'collision', 'North/Stone', {'clear': False, 'supported': True, 'contacts': [{'segment': 0, 'distance': 0.33, 'intrusion': 0.12714, 'height': 1.13, 'station': 2.54, 'contact': [3.398, 6.136, 2.355], 'feet': [3.596, 5.872, 1.225]}, {'segment': 1, 'distance': 0.0, 'intrusion': 0.45714, 'height': 1.01, 'station': 0.33, 'contact': [3.398, 6.136, 2.355], 'feet': [3.398, 6.136, 1.345]}], 'stations': 25, 'worst': [3.8137, 5.5817, 1.21], 'missing': 0, 'floorError': -0.091",
+  "partialOutput": false
+ },
+ "blocked-inside": {
+  "status": "ValueError",
+  "error": "('Blocked or unsupported door', 'collision', 'arrival', {'clear': False, 'supported': True, 'contacts': [{'segment': 0, 'distance': 0.1, 'intrusion': 0.35714, 'height': 0.4571, 'station': 0.0, 'contact': [1.6, -2.128, 0.4891], 'feet': [1.6, -2.028, 0.032]}], 'stations': 2, 'worst': [1.6, -2.028, 0.032], 'missing': 0, 'floorError': 0.0})",
+  "partialOutput": false
+ },
+ "misbind": {
+  "status": "ValueError",
+  "error": "('Wrong door pair', 'North/Stone/entry.1')",
+  "partialOutput": false
+ },
+ "stale": {
+  "status": "ValueError",
+  "error": "('Stale atlas', PosixPath('/dev/shm/gideon-doors.iEGBWVeW/tmpw82c7bxa/site'))",
+  "partialOutput": false
+ }
+}

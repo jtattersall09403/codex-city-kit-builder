@@ -1,0 +1,145 @@
+{
+  "planSHA256": "e5e2ea1d1a20454515fad434229570e761421e339b55062ecf09b5b6116a17ff",
+  "rooms": {
+    "HomeCopper__Store": {
+      "shell": "HomeCopper__Store",
+      "revision": "3eb48350f0adb53fb3ac4d22717c84b0f4526e1e41c5c641ce06a5238f2fa26c",
+      "recordSHA256": "5ff41096a3609bc49745f68448e778476b965c7c44d243716bc527b2785b660d",
+      "references": 2,
+      "chunks": 25,
+      "triangles": 202206,
+      "bounds": [
+        [
+          "L0",
+          [
+            -4.835298538208008,
+            -4.861398696899414,
+            -0.22140908241271973
+          ],
+          [
+            4.950077056884766,
+            4.860400199890137,
+            3.434083938598633
+          ]
+        ]
+      ],
+      "portals": [],
+      "radiusUnits": 256,
+      "light": {
+        "point": {
+          "lamps": 0,
+          "probes": 4,
+          "over6": 0,
+          "peak": 0,
+          "at": [
+            -0.0,
+            -3.628,
+            1.4606
+          ],
+          "lampPeak": 0,
+          "lampOver6": 0,
+          "shadowPeak": null,
+          "shadowOver4": null,
+          "lampShadowPeak": null,
+          "lampShadowOver4": null,
+          "box": {
+            "over4": 0,
+            "max": 0,
+            "shape": "0/HomeCopper__Store/ochre/0"
+          },
+          "vertex": {
+            "over4": 0,
+            "max": 0,
+            "shape": "0/HomeCopper__Store/ochre/0"
+          }
+        },
+        "area": {
+          "lamps": 5,
+          "probes": 4,
+          "over6": 0,
+          "peak": 2,
+          "at": [
+            -0.0,
+            -3.628,
+            1.4606
+          ],
+          "lampPeak": 3,
+          "lampOver6": 0,
+          "shadowPeak": null,
+          "shadowOver4": null,
+          "lampShadowPeak": null,
+          "lampShadowOver4": null,
+          "box": {
+            "over4": 15,
+            "max": 5,
+            "shape": "0/HomeCopper__Store/ochre/0"
+          },
+          "vertex": {
+            "over4": 15,
+            "max": 5,
+            "shape": "0/HomeCopper__Store/ochre/0"
+          }
+        },
+        "all": {
+          "lamps": 5,
+          "probes": 4,
+          "over6": 0,
+          "peak": 2,
+          "at": [
+            -0.0,
+            -3.628,
+            1.4606
+          ],
+          "lampPeak": 3,
+          "lampOver6": 0,
+          "shadowPeak": null,
+          "shadowOver4": null,
+          "lampShadowPeak": null,
+          "lampShadowOver4": null,
+          "box": {
+            "over4": 15,
+            "max": 5,
+            "shape": "0/HomeCopper__Store/ochre/0"
+          },
+          "vertex": {
+            "over4": 15,
+            "max": 5,
+            "shape": "0/HomeCopper__Store/ochre/0"
+          }
+        },
+        "pointPlusDownward": {
+          "lamps": 5,
+          "probes": 4,
+          "over6": 0,
+          "peak": 2,
+          "at": [
+            -0.0,
+            -3.628,
+            1.4606
+          ],
+          "lampPeak": 3,
+          "lampOver6": 0,
+          "shadowPeak": null,
+          "shadowOver4": null,
+          "lampShadowPeak": null,
+          "lampShadowOver4": null,
+          "box": {
+            "over4": 15,
+            "max": 5,
+            "shape": "0/HomeCopper__Store/ochre/0"
+          },
+          "vertex": {
+            "over4": 15,
+            "max": 5,
+            "shape": "0/HomeCopper__Store/ochre/0"
+          }
+        }
+      },
+      "loadDoors": [
+        "1/Leaf"
+      ],
+      "eyesOutside": [],
+      "seams": []
+    }
+  }
+}

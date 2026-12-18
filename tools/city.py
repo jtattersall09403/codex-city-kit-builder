@@ -14,6 +14,18 @@ def run(*args,where=None):
     env.pop('PROJECT_SITE',None)
     print('+',*args,flush=True)
     subprocess.run(args,cwd=where,check=True,env=env)
+def work_images(archive):
+    """Use work.attach digest aliases at every level and keep earlier public names."""
+    images={}
+    for file in sorted(archive.glob('L[123]-??/*.jpg')):
+        prefix=file.parent.name.replace('-','')
+        digest,separator,_=file.name.partition('-')
+        hashed=separator and len(digest)==64 and all(c in '0123456789abcdef' for c in digest)
+        alias=prefix+(digest[:12]+'.jpg' if hashed else file.name)
+        if alias in images and images[alias].read_bytes()!=file.read_bytes():
+            raise ValueError(f'Conflicting review images for {alias}')
+        images[alias]=file
+    return images
 def prepare():
     CACHE.mkdir(parents=True,exist_ok=True)
     for d in ('atlas','survey','src','materials','Review','plans','Data'):
@@ -32,9 +44,8 @@ def prepare():
     for src,dest in [('examples','plans'),('cities/gideon/research','Review'),('viewer/web','atlas')]:
         shutil.copytree(ROOT/src,OUT/dest,dirs_exist_ok=True)
     # Expose just the linked public images. The archive also holds local measurement logs.
-    for file in (OUT/'Review/Physical').glob('L[123]-??/*.jpg'):
-        prefix=file.parent.name.replace('-','')
-        shutil.copyfile(file,OUT/'atlas'/(prefix+file.name if prefix.startswith('L1') else prefix+file.name[:12]+'.jpg'))
+    for alias,file in work_images(OUT/'Review/Physical').items():
+        shutil.copyfile(file,OUT/'atlas'/alias)
     for asset in SITE.glob('*.json'):
         if asset.name not in ('plan.json','views.json'):shutil.copyfile(asset,OUT/'plans'/asset.name)
     for name in ('plan.json','views.json'):shutil.copyfile(SITE/name,OUT/'survey'/name)
@@ -101,6 +112,7 @@ def new_site(args):
         shutil.copyfile(args.scales or ROOT/'kits/materials/scales.json',stage/'materials/index.json')
         flags=['--walk'] if args.walk else []
         if args.interiors:flags+=['--interiors']
+        if getattr(args,'fired_roofs',False):flags+=['--fired-roofs']
         if args.reference:flags+=['--reference',str(args.reference.resolve())]
         run(sys.executable,'src/settlement.py',str(args.input.resolve()),str(destination),*flags,where=stage)
 def stream_exterior():
@@ -182,4 +194,8 @@ if __name__=='__main__':
     cli.add_argument('--scales',type=Path)
     cli.add_argument('--walk',action='store_true')
     cli.add_argument('--interiors',action='store_true')
-    run_task(cli.parse_args())
+    cli.add_argument('--fired-roofs',action='store_true',
+                     help='new-site with KIT_PROFILE=game only. Use fired ceramic on supported distant roofs.')
+    args=cli.parse_args()
+    if args.fired_roofs and args.task!='new-site':cli.error('--fired-roofs requires new-site')
+    run_task(args)

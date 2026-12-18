@@ -29,7 +29,7 @@ def run(recipe,params):
   seen.add(key)
   if k in ('Leaf','Casement','Strongbox','Hatch'):assert u==v==w==1
  if recipe in ('hut','house'):assert codes['Leaf']==1 and codes['Casement']==len(params.get('balcony',[]))
- if recipe in ['berth','slip','landing']:assert codes['Painter']==2
+ if recipe in ['berth','slip','landing']:assert sum(n for k,n in codes.items() if k.startswith('Painter_'))==2
  if recipe=='slip' or (recipe=='landing' and params.get('shoe',True)):
   assert codes['RaftShoe' if params['craft']=='TailRaft' else 'BoatShoe']==1
   if params.get('host'):assert codes['Walk']==2
@@ -115,11 +115,12 @@ for tiered in (False,True):run('ducal-pedestal',dict(steps=tiered))
 run('garden',dict(bays=5,truncated=True))
 run('topal-factor',{})
 run('topal-factor',dict(height=3.61))
+for width in (8.2,15.6):run('paving-field',dict(width=width,bands=[[3.16,'patina',.818,.748],[1.04,'basalt',.724,.78],[2.76,'freestone',.721,.56]]))
 for n in (4,7):run('market-walk',dict(n=n,stalls=[0,n-1],lamps=[2],growth=[1]))
 for widths in ((3,3),(4,3,4)):
  n=sum(widths)
  run('market-row',dict(plots=[dict(name=str(i),width=w) for i,w in enumerate(widths)],
-     knots=[[0,3.8],[n*3.2,3.8]],stalls=[0,n-1],datum=-.035))
+     knots=[[0,3.8],[n*3.2,3.8]],stalls=[0,n-1],drainage=True,datum=-.035))
 for degrees in (22,31):
  run('curtain-band',dict(runs=[
      dict(spans=[6.4]*3,turn=i*degrees,depth=3.36,pitch=3.6,
@@ -200,6 +201,42 @@ for kind in ['pan','pitch','hip','end']:
     assert len(f.faces) and all(np.isfinite(p).all() for rows in f.faces.values() for p,_,_ in rows)
   derived.append(list(recipes))
 spec=json.load(open('plans/crossing.json'));sc=compile_plan(spec);assert sc==compile_plan(spec)
+# Raised town shops at one and three storeys put rain shoes on the opposite
+# bearing from the unraised houses. The tiled pitches omit the dormer collars.
+for roofing_type,cuts in [('pitch',[(2,2),(3,2),(4,2),(3,1),(2,1),(4,3)]),
+                          ('hip',[(11,3),(4,3),(4,2),(7,3),(8,3),(2,4)])]:
+ for w,d in cuts:
+  options=dict(bays=[w,d],roof=roofing_type,levels=1 if w>4 or d==1 else 3,
+               chimney=False,style=['plaster','brick'],blank=[1,3])
+  if w>=3 and roofing_type=='pitch':
+   options.update(raised=True,shop=dict(service='dyer',waste=True,side=1,board='round'))
+  run('house',options)
+run('hut',dict(count=4,width=7.43,height=1.13,porched=False,vent=3,abutting=True))
+run('quay',dict(bays=['bitt','hoist','clear','warp','gauge','stairs'],wear=[0],
+                rub=[2],rings=[3],drains=[1]))
+# Lead to different measured mooring posts. Keep the walk under the gangway.
+for craft,left,right,y in [('coaster',-6.4,9.6,4.537),('twin',-3.18,4.82,2.945),
+                          ('lighter',-5.67,2.33,2.478)]:
+ run('berth',dict(craft=craft,anchors=[[left,y,1.265],[right,y,1.265]]))
+run('ruin-gate',dict(left=1,right=3,standing=-1,armorial='defaced',debris=False,buttresses=False))
+run('forecourt',dict(n=7,d=3,balustrade=False))
+run('garden',dict(bays=8,openings=[1,4],broken=[5],planted=False,truncated=True))
+run('common',dict(drains=False))
+run('stalls',dict(start=8,uses=['shop','gate','cellar','trough'],ivy=[3]))
+run('doorway',dict(step='Split',boot=1,walk='Set',font=[3.45,'Cut'],pipe=[-3.34,'Short',1],pavement=-.282))
+run('doorway',dict(step='Narrow',boot=-1,pipe=[2.45,'Short',3],pavement=-.247))
+# Different bed slopes, end guards and cover stations on a wharf edge.
+run('kerb',dict(quay=True,slots=[['RubStone',0,-.012,.018],['QuayScupper',4.78,-.008,.003],
+    ['DrainShell',10.25,.018,.028],['DrainSlot',15.57,.026,.038],
+    ['CoverGrid',21.6,.021,.035],['RubPost',26.2,.031,.055]]))
+# Second, compact well with a straight north walk and paired arched approaches.
+run('precinct',dict(well=[0,0,1.58,4.71,16],stoop=[-14,0,.63,4.19,3.2],
+    paths=[[2.8,[[-13,0],[0,0]]],[2.4,[[0,-14],[0,0],[0,14]]]],
+    arches=[['Crown',0,-8.52,0],['Scar',-7.6,0,-1.5707963267948966]],
+    walls=[[[-12,-11],[-12,-6],[2]],[[12,-5],[12,5],[3,2]]],
+    shutters=[[8.1,-7.5,0]],springers=[[-8.08,-8.1,0,4],[8.08,7.49,0,6],[-10.55,9.42,0,8]],
+    returns=[[5.22,-2.13,5.22,3.24,.531,4]]))
+
 untried_recipes=sorted(set(assembly_recipes)-{row['recipe'] for row in trials})
 if untried_recipes:raise ValueError(('untested recipes',untried_recipes))
 result=dict(registryChecked=len(used),outsideCatalogue=sorted(set(used)-set(catalog)),trials=trials,fitted=derived,rotations=4*len(trials),crossing=len(sc),kitParts=len(catalog),covered=sorted(set(catalog)&set(used)),untried=sorted(set(catalog)-set(used)),scope='Transformation and assembly tests only. No aesthetic or traversal verdict.')

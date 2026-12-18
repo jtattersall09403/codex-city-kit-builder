@@ -2,7 +2,7 @@
 from fabric import *
 from keep_parts import base, hacked_arms, portal, register_parts, wing_wall, flanks, gate, spoiled_base, stripped, ruined_dais
 def build(A,lib):
- register_parts(lib)
+ register_parts(lib,alternate=False)
  # South-west, south-east, north-west and north-east lost different
  # stretches of the parapet. Anchor each vine at a surviving string course.
  for s in (-1,1):

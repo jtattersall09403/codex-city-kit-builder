@@ -1,0 +1,94 @@
+{
+ "visual": {
+  "routes": 58,
+  "columns": 11658,
+  "missing": 0,
+  "worst": 0.19400013983249664,
+  "contacts": [
+   {
+    "distance": 0.31585,
+    "intrusion": 0.14129,
+    "height": 0.4571,
+    "station": 0.5757,
+    "contact": [
+     -0.7258,
+     27.8207,
+     10.5241
+    ],
+    "feet": [
+     -0.41,
+     27.8207,
+     10.067
+    ],
+    "sides": [
+     "Pronaos"
+    ]
+   },
+   {
+    "distance": 0.31584,
+    "intrusion": 0.14131,
+    "height": 0.4571,
+    "station": 0.5733,
+    "contact": [
+     0.7258,
+     27.8183,
+     10.5241
+    ],
+    "feet": [
+     0.41,
+     27.8183,
+     10.067
+    ],
+    "sides": [
+     "Pronaos"
+    ]
+   }
+  ]
+ },
+ "collision": {
+  "routes": 58,
+  "columns": 11658,
+  "missing": 0,
+  "worst": 0.18600022792816162,
+  "contacts": [
+   {
+    "distance": 0.365,
+    "intrusion": 0.09214,
+    "height": 0.4571,
+    "station": 0.31,
+    "contact": [
+     -0.775,
+     27.555,
+     10.5241
+    ],
+    "feet": [
+     -0.41,
+     27.555,
+     10.067
+    ],
+    "sides": [
+     "Pronaos"
+    ]
+   },
+   {
+    "distance": 0.365,
+    "intrusion": 0.09214,
+    "height": 0.4571,
+    "station": 0.31,
+    "contact": [
+     0.775,
+     27.555,
+     10.5241
+    ],
+    "feet": [
+     0.41,
+     27.555,
+     10.067
+    ],
+    "sides": [
+     "Pronaos"
+    ]
+   }
+  ]
+ }
+}

@@ -59,7 +59,8 @@ def yard(f,z,half,bays,depth):
 def rig(f):
  # Two partners hold the standing mast. A strip of clearance remains between
  # the chainplates and the boarding break. Every ratline ends on its shroud.
- f.turn('drift',0,0,[(0,.225),(.594,.209),(7.92,.174),(10.247,.153),(12.094,.125),(12.311,.088)],14)
+ f.socket('mast',0,0,0)
+ f.turn('drift',0,0,[(-.034,.225),(.594,.209),(7.92,.174),(10.247,.153),(12.094,.125),(12.311,.088)],14)
  f.hit(0,0,6,.356,.356,12)
  for z,r in [(.217,.264),(.441,.245),(1.45,.228),(8.713,.201),(9.404,.193),(11.618,.169),(12.061,.185)]:
   f.turn('bronze',0,0,[(z,r-.016),(z+.031,r),(z+.129,r),(z+.152,r-.021)],12)
@@ -107,6 +108,11 @@ def register_parts(lib):
  boarding.register(lib)
  lib.update(Rig=rig,HeadSpar=topyard,PileLight=lightpile,LowStage=ledge,Wherry=partial(ferry,hood=False),Ferry=partial(ferry,hood=True))
 
+def belay(craft,side):
+ if craft=='TailRaft':return (side*1.265,1.965,1.041)
+ if craft=='Ferry':return (side*1.248,1.816,1.041)
+ return (side*1.263,1.84,1.041)
+
 def ledge(f):
  # Three 184 mm drops, including a broad landing between two water piles.
  for y,z,d in ((.191,-.184,.405),(.586,-.368,.406),(1.476,-.552,1.386)):
@@ -124,6 +130,9 @@ def ledge(f):
   f.beam('drift',(x,.572,-.739),(x,2.203,-.739),.174,.179,.008)
   f.beam('drift',(x,.278,-.542),(x,1.907,-1.722),.162,.174,.009)
   binding(f,x,1.903,-.043,.133,4)
+  for craft in CRAFT:
+   u,v,w=belay(craft,s)
+   f.socket('bitt'+craft,u,v,w-1.02)
   for z in (-.357,.208):f.turn('iron',x,1.903,[(z,.144),(z+.067,.141)],10)
  f.box('drift',0,-.098,-.289,2.735,.18,.185,.006)
  f.box('oak',0,1.901,-.91,2.726,.199,.209,.011)
@@ -152,8 +161,10 @@ def ferry(f,hood):
   binding(f,u,0,.462,.093,3)
   binding(f,u,-.061,2.348,.122,4)
   # Lead above the boarding headspace at x=-.342 m, forward of centre.
+  # Opposite leads leave separate sides of the masthead whipping.
+  binding(f,u,0,4.381,.069,3,seat=.046)
   for s in (-1,1):
-   cord(f,(u,0,4.51),(.309*L,s*W*.368,.493),.038,.088)
+   cord(f,(u,s*.024,4.51),(.309*L,s*W*.368,.493),.038,.088)
   return
  def bow(x,t):
   a=pi*t
@@ -192,9 +203,10 @@ def lightpile(f):
   with f.at(0,-.028,z,axes=np.diag([1.,.498,1.])):binding(f,0,0,0,.344,3)
  with f.at(0,.557,2.68):lantern(f)
 
-CRAFT={'Canoe':(6.32,1.31,.337),'TailRaft':(4.,1.52,.092),'Wherry':(7.144,1.84,.337),'Ferry':(8.067,2.087,.337)}
+# Draft includes the binding tails below the raft logs.
+CRAFT={'Canoe':(6.32,1.31,.337),'TailRaft':(4.,1.52,.14),'Wherry':(7.144,1.84,.337),'Ferry':(8.067,2.087,.337)}
 
-def landing(A,craft='Wherry',light=False,*,shoe=True,host=False):
+def landing(A,craft='Wherry',light=False,*,shoe=True,host=False,legacy=False):
  """Moored craft with fitted low step, origin on the outer pier edge.
  +Y points into the river, deck at 1.02m, water at 0.
  Centre on a Walk joint so the pile clears the step. host adds the
@@ -209,9 +221,20 @@ def landing(A,craft='Wherry',light=False,*,shoe=True,host=False):
  if host:
   for x in (-2,2):A('Walk',x,-1.6,1.02,pi/2)
  for s in (-1,1):
-  if craft=='TailRaft':tie=(s*1.407,reach-.77,.211)
-  else:tie=(s*.496*L,reach,.502)
-  line(A,(s*1.202,1.903,1.041),tie)
+  if legacy:
+   tie=(s*1.407,reach-.77,.211) if craft=='TailRaft' else (s*.496*L,reach,.502)
+   line(A,(s*1.202,1.903,1.041),tie,legacy=True)
+  else:
+   # The line rises to the projecting stem above the top strake.
+   # Lead off the outboard quadrant of the belaying pile so it cannot
+   # saw into the corner of the stage or the hood's last hoop.
+   if craft=='TailRaft':
+    tie=(s*1.407,reach-.716,.201)
+   else:
+    from marshboats import stem_tie
+    u,v,w=stem_tie(L)
+    tie=(s*(.496*L+u),reach+v,w)
+   line(A,belay(craft,s),tie,diameter=.044)
  if light:A('PileLight',-1.884,.038)
  return L,B,draft,reach
 
@@ -232,7 +255,7 @@ def install(lib,put,scene):
   def point(u,v,w):
    X,Y=around(u,v,a);return [x+X,y+Y,w]
   def A(k,u=0,v=0,w=0,b=0,sx=1,sy=1,sz=1):put(k,*point(u,v,w),a+b,name,sx,sy,sz)
-  L,B,draft,reach=landing(A,key,shoe=False)
+  L,B,draft,reach=landing(A,key,shoe=False,legacy=True)
   route=[point(0,t,z) for t,z in ((-1.35,1.02),(-.026,1.02),(.832,.468),(1.48,.468))]
   walks[name+' stage']=route
   fleet.append(dict(name=name,type=key,centre=point(0,reach,0),yaw=a,length=L,beam=B,draft=draft,stage=route[-1]))

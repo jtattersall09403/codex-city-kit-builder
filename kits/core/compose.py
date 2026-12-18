@@ -207,6 +207,8 @@ import curtain_band
 recipes['curtain-band']=curtain_band.article
 import terrace_row
 import market_walk
+import paved_field
+recipes['paving-field']=paved_field.place
 recipes["market-walk"]=market_walk.street
 recipes["market-row"]=market_walk.row
 import drumrooms
@@ -289,6 +291,10 @@ def variants(rows,entries):
  extras={}
  for key in dict.fromkeys(r[0] for r in rows):
   if key in entries:continue
+  if key.startswith(paved_field.PREFIX):extras[key]=paved_field.fitted(key);continue
+  if key.startswith('Painter_'):
+   import waterside
+   extras[key]=waterside.fitted(key);continue
   if key in ('WatchRoof','QuayCanopy') or key.startswith('ArcadeRoof'):
    extras[key]=watchwalk.fitted(key);continue
   if key.startswith('MarchJoint'):extras[key]=promenade.fitting(key);continue

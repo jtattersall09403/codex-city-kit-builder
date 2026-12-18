@@ -138,8 +138,16 @@ def index(db,city,positions,rooms=None,*,atlas=Path('atlas'),exterior=None,inter
         sx REAL,sy REAL,sz REAL,width REAL,height REAL,source TEXT,instruction TEXT,
         details_json TEXT,motif TEXT,
         CHECK((shell IS NULL)=(placement IS NOT NULL)))""")
+    # Standalone mounting probes may have no dossier. Once indexed, the
+    # cloth must belong to the actual historical placement or room.
+    attributed=db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='motif'").fetchone()
     def add(identity,state,kind,attachment,pid,ordinal,row,point,source,action,details,
             motif=None,w=None,h=None,shell=None,slot=None):
+        if attributed and state=='installed' and motif is not None:
+            query=('SELECT 1 FROM motif_room WHERE shell=? AND motif=?' if shell is not None
+                   else 'SELECT 1 FROM motif_placement WHERE placement=? AND motif=?')
+            if not db.execute(query,(shell if shell is not None else pid,motif)).fetchone():
+                raise ValueError(('Unattributed cloth',identity,motif))
         scales=row[6:] if state!='candidate' else (None,)*3
         details=dict(details,frame='shell' if shell else 'survey',carrierPose=row[1:5])
         if w is not None:

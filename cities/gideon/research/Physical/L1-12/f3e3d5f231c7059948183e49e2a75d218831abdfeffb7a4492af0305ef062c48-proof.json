@@ -1,0 +1,3988 @@
+{
+ "reportSHA256": "00e94203f45b6b45e0e93b791334abdd126f4c5687eca72a25a2e15f7b10be7b",
+ "trials": 450,
+ "recipes": 53,
+ "untestedRecipes": [],
+ "placements": 7799,
+ "distinct": 436,
+ "missing": {},
+ "omittedPlacements": 0,
+ "fixed": 282,
+ "unexercisedFixed": [
+  "Dormer",
+  "DucalReturn",
+  "Painter"
+ ],
+ "fittedOnly": 166,
+ "possibleAlternatePaths": [
+  "DormerPitch1",
+  "DormerPitch2",
+  "DormerPitch3",
+  "DucalBase",
+  "DucalGate",
+  "DucalPlain",
+  "DucalSteps",
+  "Hip11x3",
+  "Hip2x1",
+  "Hip2x2",
+  "Hip2x3",
+  "Hip2x4",
+  "Hip3x1",
+  "Hip3x2",
+  "Hip3x3",
+  "Hip4x2",
+  "Hip4x3",
+  "Hip5x3",
+  "Hip7x3",
+  "Hip8x3",
+  "KeepBeacon",
+  "KeepBelfry",
+  "KeepOratory",
+  "KeepRiven",
+  "KeepStub",
+  "KeepWard",
+  "Pitch2x1",
+  "Pitch2x2",
+  "Pitch3x1",
+  "Pitch3x2",
+  "Pitch4x2",
+  "Pitch4x3",
+  "QuayCanopy",
+  "RuinBreach",
+  "RuinFall",
+  "RuinGate",
+  "RuinHaunch",
+  "RuinLoophole",
+  "RuinRake",
+  "RuinScarp",
+  "RuinScree",
+  "RuinTooth",
+  "Scarp",
+  "StairWing",
+  "StairWingLeft",
+  "WatchRoof"
+ ],
+ "singleRecipe": 339,
+ "catalogue": {
+  "sha256": "37724b6c05ec6b56fa7150b0b1316bf449dc670009800a10db161c897452624b",
+  "keys": 307,
+  "unused": [
+   "DucalReturn",
+   "Painter"
+  ],
+  "outside": 131,
+  "singleRecipe": 216,
+  "singleTrial": [
+   "BarredArch",
+   "BootPin",
+   "Border",
+   "Cabin",
+   "CatchShort",
+   "CisternCut",
+   "Coaster",
+   "Compass",
+   "CoverGrid",
+   "CoverRound",
+   "Dado",
+   "Davit",
+   "DoorFlagsSet",
+   "DrainShell",
+   "DrainSlot",
+   "DucalGate",
+   "DucalSteps",
+   "EaveRipple",
+   "EaveSpate",
+   "Fender",
+   "Firebreak1",
+   "Firebreak2",
+   "Firebreak3",
+   "Float",
+   "Frieze",
+   "Fulcrum0",
+   "Fulcrum1",
+   "Fulcrum2",
+   "Gable",
+   "Gangway",
+   "HeadSpar",
+   "Hip11x3",
+   "Hip1x2",
+   "Hip2x4",
+   "Hip4x2",
+   "Hip4x3",
+   "Hip7x3",
+   "Hip8x3",
+   "IvyMat0",
+   "IvyMat1",
+   "IvyMat2",
+   "IvyMat3",
+   "IvyPlotTipped",
+   "IvyPlotWet",
+   "Knee",
+   "Lighter",
+   "Lunette64a280c5c1c2",
+   "OgiveCrown",
+   "OgiveHalf",
+   "OgiveScar",
+   "OgiveWound",
+   "OldArc4",
+   "OldArc6",
+   "OldArc8",
+   "Pan1",
+   "Pan2",
+   "Pan3",
+   "PassageArch",
+   "Pinnacle0",
+   "Pinnacle1",
+   "Pinnacle2",
+   "Pinnacle3",
+   "Pinnacle4",
+   "Pinnacle5",
+   "Pinnacle6",
+   "Pitch2x1",
+   "Pitch2x2",
+   "Pitch3x1",
+   "Pitch3x2",
+   "Pitch4x2",
+   "Pitch4x3",
+   "Pronaos",
+   "QuayScupper",
+   "RainShoe",
+   "ReedAbutment",
+   "ReedCabin",
+   "ReedCourt",
+   "RimCellar",
+   "RimLanding",
+   "RubPost",
+   "RubStone",
+   "Rubble",
+   "Runoff",
+   "Stair",
+   "StairWing",
+   "StairWingLeft",
+   "SteleFoot",
+   "StoopSplit",
+   "Strongbox",
+   "Thatch",
+   "TideStaff",
+   "TwinDeck",
+   "WarpEye",
+   "WearSill"
+  ],
+  "singlePose": [
+   "BarredArch",
+   "BootPin",
+   "Cabin",
+   "CatchShort",
+   "CisternCut",
+   "Coaster",
+   "Compass",
+   "CoverGrid",
+   "Dado",
+   "Davit",
+   "DoorFlagsSet",
+   "DrainShell",
+   "DrainSlot",
+   "DucalGate",
+   "DucalSteps",
+   "EaveRipple",
+   "EaveSpate",
+   "Fender",
+   "Gable",
+   "Gangway",
+   "HeadSpar",
+   "Hip11x3",
+   "Hip2x4",
+   "Hip4x2",
+   "Hip4x3",
+   "Hip7x3",
+   "Hip8x3",
+   "Lighter",
+   "Lunette64a280c5c1c2",
+   "OgiveCrown",
+   "OgiveScar",
+   "OldArc4",
+   "OldArc6",
+   "OldArc8",
+   "Pitch2x1",
+   "Pitch2x2",
+   "Pitch3x1",
+   "Pitch3x2",
+   "Pitch4x2",
+   "Pitch4x3",
+   "Pronaos",
+   "QuayScupper",
+   "RainShoe",
+   "ReedAbutment",
+   "ReedCabin",
+   "ReedCourt",
+   "RimCellar",
+   "RimLanding",
+   "RubPost",
+   "RubStone",
+   "Stair",
+   "SteleFoot",
+   "StoopSplit",
+   "Strongbox",
+   "Thatch",
+   "TideStaff",
+   "TwinDeck",
+   "WarpEye",
+   "WearSill"
+  ]
+ },
+ "packed": {
+  "keys": 67,
+  "equalModes": 98,
+  "levels": [
+   "near",
+   "far"
+  ],
+  "signsAndBell": [
+   "MarkTopal",
+   "SessionBell",
+   "WritFrame"
+  ],
+  "collision": "Raw hull record only. No Havok conversion.",
+  "limit": "Same ordered local bytes at the last tested parameters. No saving of installed references.",
+  "repeated": {
+   "Causeway": [
+    0,
+    4,
+    0
+   ],
+   "Walk": [
+    0,
+    4,
+    0
+   ],
+   "Ruin": [
+    6.4,
+    0,
+    0
+   ],
+   "Loggia": [
+    3.2,
+    0,
+    0
+   ],
+   "Terrace": [
+    3.2,
+    0,
+    0
+   ],
+   "Rail": [
+    3.2,
+    0,
+    0
+   ],
+   "Colonnade": [
+    3.2,
+    0,
+    0
+   ],
+   "Ropewalk": [
+    0,
+    4,
+    0
+   ],
+   "ReedSide": [
+    2.4,
+    0,
+    0
+   ],
+   "Order": [
+    3.2,
+    0,
+    0
+   ],
+   "Twyllbek": [
+    5.84,
+    0,
+    0
+   ],
+   "Viaduct": [
+    0,
+    6.4,
+    0
+   ]
+  },
+  "costs": {
+   "Causeway": [
+    {
+     "hash": "fd3a44c37fb8a00c285e452b2545c516d77f82db3f5095763b4749a2de135f51",
+     "tri": 4351,
+     "chunks": 5,
+     "hulls": 11,
+     "sockets": [
+      [
+       "path",
+       0.0,
+       -2.0,
+       0.0,
+       0.0
+      ],
+      [
+       "path",
+       0.0,
+       2.0,
+       0.0,
+       3.141592653589793
+      ]
+     ],
+     "min": [
+      -3.401185,
+      -2.002716,
+      -1.124795
+     ],
+     "max": [
+      3.401436,
+      2.003643,
+      0.216179
+     ]
+    },
+    {
+     "hash": "8d5514ff39b7afd644fe577549182fc3315f38aea2b6d03c485cff19f64d800a",
+     "tri": 564,
+     "chunks": 6,
+     "hulls": 11,
+     "sockets": [
+      [
+       "path",
+       0.0,
+       -2.0,
+       0.0,
+       0.0
+      ],
+      [
+       "path",
+       0.0,
+       2.0,
+       0.0,
+       3.141592653589793
+      ]
+     ],
+     "min": [
+      -3.401214,
+      -2.002786,
+      -1.125058
+     ],
+     "max": [
+      3.400864,
+      2.003755,
+      0.215709
+     ]
+    }
+   ],
+   "Colonnade": [
+    {
+     "hash": "df6503a90fc8cca0cc845dd3fd1df88c163cae79931ec4dececa63317aae7684",
+     "tri": 3815,
+     "chunks": 4,
+     "hulls": 2,
+     "sockets": [],
+     "min": [
+      -1.974059,
+      -0.453888,
+      0.0
+     ],
+     "max": [
+      1.601365,
+      0.3853,
+      3.40275
+     ]
+    },
+    {
+     "hash": "5c26d8877fdcae42de229c2f0e174ef7970eb128d84182a765cd5564bb2c336b",
+     "tri": 836,
+     "chunks": 4,
+     "hulls": 2,
+     "sockets": [],
+     "min": [
+      -1.973201,
+      -0.45364,
+      0.0
+     ],
+     "max": [
+      1.601473,
+      0.384405,
+      3.402458
+     ]
+    }
+   ],
+   "DormerPitch1": [
+    {
+     "hash": "db3a5035e4802b812b24b158cdda403459e89ef93322a3f2597abd7dc746a047",
+     "tri": 2678,
+     "chunks": 10,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -0.722034,
+      -0.460601,
+      -0.038399
+     ],
+     "max": [
+      0.713801,
+      1.350554,
+      1.192498
+     ]
+    },
+    {
+     "hash": "0085c1b03feec9b6c2a7670378e99b2be974e78ddcedcc4eca7f46346ab14019",
+     "tri": 168,
+     "chunks": 7,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -0.621836,
+      -0.431855,
+      -0.037593
+     ],
+     "max": [
+      0.623502,
+      1.331013,
+      1.20443
+     ]
+    }
+   ],
+   "DormerPitch2": [
+    {
+     "hash": "830c3fca32ba79149b2440211dd50195628f55e0c2c4df8b4fa40c8e6259b2dd",
+     "tri": 5425,
+     "chunks": 10,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -0.982079,
+      -0.457766,
+      -0.038659
+     ],
+     "max": [
+      0.979729,
+      2.668345,
+      2.225112
+     ]
+    },
+    {
+     "hash": "b20ffdf3af3d024c672c132cae3390fa77ad85c1d8767d5759df583619c74192",
+     "tri": 192,
+     "chunks": 7,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -0.883781,
+      -0.432991,
+      -0.03882
+     ],
+     "max": [
+      0.884206,
+      2.648316,
+      2.232168
+     ]
+    }
+   ],
+   "DormerPitch3": [
+    {
+     "hash": "a73702a2806fab7150dbcdb6b630fdccda7bd9f05c2b098a0ae3ac2d1aab4a5b",
+     "tri": 5419,
+     "chunks": 10,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -0.979593,
+      -0.454265,
+      -0.038689
+     ],
+     "max": [
+      0.974578,
+      2.712524,
+      2.224444
+     ]
+    },
+    {
+     "hash": "0fa4d3e85466ca8ba2c047185434881b7016c61b5cc2e4d051680e9673db6c75",
+     "tri": 192,
+     "chunks": 7,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -0.886846,
+      -0.430777,
+      -0.038563
+     ],
+     "max": [
+      0.88408,
+      2.696659,
+      2.231295
+     ]
+    }
+   ],
+   "DucalBase": [
+    {
+     "hash": "014f7ee014b9551f1dce44e28381ea619db80ced4162829d28046a9a5a88a144",
+     "tri": 3331,
+     "chunks": 4,
+     "hulls": 6,
+     "sockets": [
+      [
+       "stripped",
+       0.0,
+       0.0,
+       1.218,
+       0.0
+      ]
+     ],
+     "min": [
+      -0.65469,
+      -0.658988,
+      -0.264887
+     ],
+     "max": [
+      0.655543,
+      0.658249,
+      1.220112
+     ]
+    },
+    {
+     "hash": "1351d6228bb3ba2b366f3a693da54dbfca123f13862d86e833a6652c222dbca5",
+     "tri": 244,
+     "chunks": 4,
+     "hulls": 6,
+     "sockets": [
+      [
+       "stripped",
+       0.0,
+       0.0,
+       1.218,
+       0.0
+      ]
+     ],
+     "min": [
+      -0.653321,
+      -0.657721,
+      -0.264051
+     ],
+     "max": [
+      0.656317,
+      0.657337,
+      1.220112
+     ]
+    }
+   ],
+   "DucalGate": [
+    {
+     "hash": "3c654d0c10e5baf413c437cb16571f4b4bc7cbd68998b611b40b429ff4c30479",
+     "tri": 6296,
+     "chunks": 4,
+     "hulls": 13,
+     "sockets": [
+      [
+       "hacked-arms",
+       0.0,
+       -0.823,
+       8.545,
+       0.0
+      ],
+      [
+       "passage",
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "min": [
+      -3.756374,
+      -0.996528,
+      -0.839564
+     ],
+     "max": [
+      3.75405,
+      0.997671,
+      10.069317
+     ]
+    },
+    {
+     "hash": "23f2f31b1f0dacf2d2a417741e09481183d3656041e5f9dde006607b481d897c",
+     "tri": 2403,
+     "chunks": 3,
+     "hulls": 13,
+     "sockets": [
+      [
+       "hacked-arms",
+       0.0,
+       -0.823,
+       8.545,
+       0.0
+      ],
+      [
+       "passage",
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "min": [
+      -3.756071,
+      -0.997014,
+      -0.839886
+     ],
+     "max": [
+      3.754323,
+      0.997511,
+      10.004086
+     ]
+    }
+   ],
+   "DucalPlain": [
+    {
+     "hash": "0fcdf3d16840b77245ba960d54d9aa3f8cb0bce07829d2afb599b2084fee9467",
+     "tri": 4679,
+     "chunks": 4,
+     "hulls": 13,
+     "sockets": [
+      [
+       "passage",
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "min": [
+      -3.756374,
+      -0.996528,
+      -0.839564
+     ],
+     "max": [
+      3.75405,
+      0.997671,
+      10.069317
+     ]
+    },
+    {
+     "hash": "44b7cf4a9a5b8bebd1e2588e7dd618c1caccd5845ef21ed4d4c13642b77ce057",
+     "tri": 1656,
+     "chunks": 3,
+     "hulls": 13,
+     "sockets": [
+      [
+       "passage",
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "min": [
+      -3.756071,
+      -0.997014,
+      -0.839886
+     ],
+     "max": [
+      3.754323,
+      0.997511,
+      10.004086
+     ]
+    }
+   ],
+   "DucalSteps": [
+    {
+     "hash": "5ccdbd855addb70956c8cdcb18748b14e8a2acc085230f2d9f81b30f1aebf404",
+     "tri": 9318,
+     "chunks": 2,
+     "hulls": 3,
+     "sockets": [],
+     "min": [
+      -2.068054,
+      -1.987198,
+      -0.266563
+     ],
+     "max": [
+      2.068328,
+      1.987466,
+      0.424668
+     ]
+    },
+    {
+     "hash": "0b59d8eda03fdcde9008f67f8942d31445438081bc85f7a55557823a41917545",
+     "tri": 36,
+     "chunks": 1,
+     "hulls": 3,
+     "sockets": [],
+     "min": [
+      -2.066885,
+      -1.987964,
+      -0.264975
+     ],
+     "max": [
+      2.067656,
+      1.986479,
+      0.421485
+     ]
+    }
+   ],
+   "Hip11x3": [
+    {
+     "hash": "6f5da9f8c70701b19940d746c698b62985e706fcaf5f7f9bcc87aa20b71202ed",
+     "tri": 140698,
+     "chunks": 11,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -18.279242,
+      -5.461321,
+      -0.286103
+     ],
+     "max": [
+      18.269918,
+      5.464378,
+      4.588671
+     ]
+    },
+    {
+     "hash": "b58687147ff5bff61ee9c517e253b51ec9f1ebe4e7235c4f881c362016d1e603",
+     "tri": 168,
+     "chunks": 3,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -18.242102,
+      -5.429505,
+      -0.282568
+     ],
+     "max": [
+      18.241356,
+      5.432878,
+      4.59824
+     ]
+    }
+   ],
+   "Hip2x1": [
+    {
+     "hash": "3379bdc4b69dd972b2ee18d7038510b8dd1c2dc5c4628394e215c11d31ee5e4c",
+     "tri": 22258,
+     "chunks": 5,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -3.881807,
+      -2.257007,
+      -0.285099
+     ],
+     "max": [
+      3.881178,
+      2.254289,
+      1.667092
+     ]
+    },
+    {
+     "hash": "8dad6e0642ac792ebf5f495bb2294c3c86b5b99f051dff90fc0f1caf01e21fb1",
+     "tri": 168,
+     "chunks": 3,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -3.849349,
+      -2.220073,
+      -0.282438
+     ],
+     "max": [
+      3.848116,
+      2.219454,
+      1.678272
+     ]
+    }
+   ],
+   "Hip2x2": [
+    {
+     "hash": "21e1d5d12ea55a0476d4c092c38e7bbe3b2c040d5dc408e38f1d251515c17308",
+     "tri": 32684,
+     "chunks": 6,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -3.878973,
+      -3.854134,
+      -0.286293
+     ],
+     "max": [
+      3.877204,
+      3.863281,
+      3.12476
+     ]
+    },
+    {
+     "hash": "4d54f508e9becb0c7afefda5442b70b838b29e173382fcc509be5d70fc618d09",
+     "tri": 168,
+     "chunks": 3,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -3.844562,
+      -3.826187,
+      -0.282352
+     ],
+     "max": [
+      3.842468,
+      3.830023,
+      3.13721
+     ]
+    }
+   ],
+   "Hip2x3": [
+    {
+     "hash": "4a7d598a43a4a8d5c48b086d263eb1a3c4bfb8d351dc3870a9f1498cdb142ff7",
+     "tri": 41129,
+     "chunks": 6,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -3.863284,
+      -5.475329,
+      -0.286842
+     ],
+     "max": [
+      3.86073,
+      5.478548,
+      3.126421
+     ]
+    },
+    {
+     "hash": "36a19ac14011141cdb5c04d1f47803295a4da51ef1ecf0c192b27c90b534e470",
+     "tri": 168,
+     "chunks": 3,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -3.830086,
+      -5.443052,
+      -0.280606
+     ],
+     "max": [
+      3.827468,
+      5.441846,
+      3.136271
+     ]
+    }
+   ],
+   "Hip2x4": [
+    {
+     "hash": "bd2f5f84b977c3ee1a0083c847cee6bbbdc84a2dc47e9502b1bf7a9e8e3f0746",
+     "tri": 49614,
+     "chunks": 6,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -3.860008,
+      -7.077633,
+      -0.283858
+     ],
+     "max": [
+      3.856959,
+      7.078821,
+      3.129049
+     ]
+    },
+    {
+     "hash": "141182aaa4761861fca49e1864532153d4d39a9543b2e76f36daec6360768c20",
+     "tri": 168,
+     "chunks": 3,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -3.829659,
+      -7.043188,
+      -0.282598
+     ],
+     "max": [
+      3.827596,
+      7.045568,
+      3.136426
+     ]
+    }
+   ],
+   "Hip3x1": [
+    {
+     "hash": "8ca8ce23b1b6e70a7b1b8cdddeed9deb2c4f83b2106d5890696c5f073884ccaa",
+     "tri": 28466,
+     "chunks": 5,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -5.48051,
+      -2.251698,
+      -0.283089
+     ],
+     "max": [
+      5.481089,
+      2.255177,
+      1.668407
+     ]
+    },
+    {
+     "hash": "e119030feabb1af8bd89a7fb1f571601cf191236b8215b36e17871a527f57bcd",
+     "tri": 168,
+     "chunks": 3,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -5.446981,
+      -2.220363,
+      -0.282327
+     ],
+     "max": [
+      5.448455,
+      2.22154,
+      1.678387
+     ]
+    }
+   ],
+   "Hip3x2": [
+    {
+     "hash": "6c5fbb62f226d4d630f341245407d17209b3f804e18a66fd3568489f007efd95",
+     "tri": 41112,
+     "chunks": 6,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -5.479276,
+      -3.861793,
+      -0.285272
+     ],
+     "max": [
+      5.473122,
+      3.857768,
+      3.125845
+     ]
+    },
+    {
+     "hash": "be3aa92fd408d10657dedbb348d1216317ab03c41ec9d3bbc154800f5c2475bc",
+     "tri": 168,
+     "chunks": 3,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -5.444572,
+      -3.829505,
+      -0.282859
+     ],
+     "max": [
+      5.444615,
+      3.82983,
+      3.135888
+     ]
+    }
+   ],
+   "Hip3x3": [
+    {
+     "hash": "7b3b3a9d9cddc95285569d768b118fd502fe80aa147dcdc08e72cca7f3d33d8f",
+     "tri": 53716,
+     "chunks": 7,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -5.471714,
+      -5.463529,
+      -0.285197
+     ],
+     "max": [
+      5.475228,
+      5.456453,
+      4.584097
+     ]
+    },
+    {
+     "hash": "f700ba54dc2e17e9f53c90009f9251ce75a31e6077eaf305838c6d04db40cf34",
+     "tri": 168,
+     "chunks": 3,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -5.443077,
+      -5.432681,
+      -0.283972
+     ],
+     "max": [
+      5.442145,
+      5.432321,
+      4.595185
+     ]
+    }
+   ],
+   "Hip4x2": [
+    {
+     "hash": "d92cbadb1b2e4439d36ccf4ee70dca7d8b3a925dcec0970c2dfe00ca4741c51b",
+     "tri": 49638,
+     "chunks": 6,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -7.080053,
+      -3.861061,
+      -0.285637
+     ],
+     "max": [
+      7.074779,
+      3.866233,
+      3.127608
+     ]
+    },
+    {
+     "hash": "f25e57d8921d9f5acea436493561119883ba0e37a115b6e54c231bffc9ab0ec7",
+     "tri": 168,
+     "chunks": 3,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -7.042448,
+      -3.828245,
+      -0.28219
+     ],
+     "max": [
+      7.042555,
+      3.829441,
+      3.13608
+     ]
+    }
+   ],
+   "Hip4x3": [
+    {
+     "hash": "2830b00a9accf8520b702eeac1ace006628bd6846a9428705973f24a6d3d26e0",
+     "tri": 64418,
+     "chunks": 7,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -7.068912,
+      -5.463542,
+      -0.284179
+     ],
+     "max": [
+      7.06985,
+      5.462686,
+      4.587825
+     ]
+    },
+    {
+     "hash": "02dd829b10cc80f23aadfddf135c610a0785130df476890883ab4192b9eb96da",
+     "tri": 168,
+     "chunks": 3,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -7.041838,
+      -5.431238,
+      -0.282475
+     ],
+     "max": [
+      7.043478,
+      5.433914,
+      4.596675
+     ]
+    }
+   ],
+   "Hip5x3": [
+    {
+     "hash": "8cc982a802e009279d97ff540d40d4d5d385b9caa0f1c18565a8211085e76640",
+     "tri": 75871,
+     "chunks": 7,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -8.679223,
+      -5.466663,
+      -0.284136
+     ],
+     "max": [
+      8.66987,
+      5.465765,
+      4.587887
+     ]
+    },
+    {
+     "hash": "1f998cc98b6fff189cd085643c883ba8b81fc9ce7c70867dd9d9adea9289a0bf",
+     "tri": 168,
+     "chunks": 3,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -8.642273,
+      -5.433349,
+      -0.281804
+     ],
+     "max": [
+      8.640683,
+      5.433616,
+      4.598131
+     ]
+    }
+   ],
+   "Hip7x3": [
+    {
+     "hash": "5771e3485b935c87506fc032bc8fe6ba79713701bc1d4875168cb70b2b98b146",
+     "tri": 97179,
+     "chunks": 8,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -11.872833,
+      -5.464975,
+      -0.286732
+     ],
+     "max": [
+      11.873322,
+      5.459584,
+      4.587814
+     ]
+    },
+    {
+     "hash": "464b85d433d69895c8e9870f1a6c4608f645825a8d21d3232df5c93224fd994d",
+     "tri": 168,
+     "chunks": 3,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -11.84056,
+      -5.433159,
+      -0.281788
+     ],
+     "max": [
+      11.844332,
+      5.429432,
+      4.597176
+     ]
+    }
+   ],
+   "Hip8x3": [
+    {
+     "hash": "fa58ee2ab524512b267bc0f0ec5982758e425c69d043b6aeba26c42f09ba699e",
+     "tri": 107832,
+     "chunks": 10,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -13.470879,
+      -5.459836,
+      -0.285291
+     ],
+     "max": [
+      13.469712,
+      5.46065,
+      4.58832
+     ]
+    },
+    {
+     "hash": "99423b8cf1edd819736e1da8827e99cb3c7d9cb990b39cabbbac92ca44b4b9d3",
+     "tri": 168,
+     "chunks": 3,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -13.442355,
+      -5.432115,
+      -0.281277
+     ],
+     "max": [
+      13.44136,
+      5.431738,
+      4.596471
+     ]
+    }
+   ],
+   "KeepBeacon": [
+    {
+     "hash": "b919feddbd6e2216444fe6dcbf0e66fb82f9e0d47f02eb78b4253a3e4f9f56ae",
+     "tri": 11925,
+     "chunks": 5,
+     "hulls": 14,
+     "sockets": [],
+     "min": [
+      -3.687973,
+      -3.688136,
+      -0.836953
+     ],
+     "max": [
+      3.688266,
+      3.688157,
+      15.647956
+     ]
+    },
+    {
+     "hash": "0e78e3848d557caffc51999c9a480642d55335d55ee87321b9f262f9f49726ae",
+     "tri": 2040,
+     "chunks": 4,
+     "hulls": 14,
+     "sockets": [],
+     "min": [
+      -3.683477,
+      -3.684583,
+      -0.837056
+     ],
+     "max": [
+      3.68441,
+      3.683632,
+      15.654872
+     ]
+    }
+   ],
+   "KeepBelfry": [
+    {
+     "hash": "b844ded3d0b3aa5b727c2fe61d5772b6e673f818fc6281b928e2b9acaecebf6d",
+     "tri": 12262,
+     "chunks": 5,
+     "hulls": 13,
+     "sockets": [],
+     "min": [
+      -3.688805,
+      -3.688968,
+      -0.835665
+     ],
+     "max": [
+      3.688076,
+      3.688354,
+      18.371275
+     ]
+    },
+    {
+     "hash": "9503867fcd94dc794308e437ace65136825cf156b48f7c141be13bf7682cb319",
+     "tri": 1980,
+     "chunks": 4,
+     "hulls": 13,
+     "sockets": [],
+     "min": [
+      -3.684395,
+      -3.684183,
+      -0.835563
+     ],
+     "max": [
+      3.684037,
+      3.682752,
+      18.11558
+     ]
+    }
+   ],
+   "KeepOratory": [
+    {
+     "hash": "2cf2940a76e3897ba0a245fd8c4903c7a45f05fe46b893b5d91336cf8c25bd62",
+     "tri": 10601,
+     "chunks": 5,
+     "hulls": 11,
+     "sockets": [],
+     "min": [
+      -3.688715,
+      -3.688517,
+      -0.834527
+     ],
+     "max": [
+      3.688169,
+      3.68898,
+      14.009223
+     ]
+    },
+    {
+     "hash": "fd5e6f914c902854bd1f63cd38c82045e13fbd6648b04cb7c2365bcb8536e56e",
+     "tri": 1560,
+     "chunks": 4,
+     "hulls": 11,
+     "sockets": [],
+     "min": [
+      -3.683846,
+      -3.684037,
+      -0.83441
+     ],
+     "max": [
+      3.68444,
+      3.684147,
+      13.571258
+     ]
+    }
+   ],
+   "KeepRiven": [
+    {
+     "hash": "2d834fb29be81f36f0f8d1d4d9b44cad006477bb6895495c9e78c20f922cd324",
+     "tri": 10664,
+     "chunks": 5,
+     "hulls": 12,
+     "sockets": [],
+     "min": [
+      -3.688542,
+      -3.687732,
+      -0.83536
+     ],
+     "max": [
+      3.689169,
+      3.688891,
+      13.849379
+     ]
+    },
+    {
+     "hash": "3c0b587c3eca7bda5d720f102674bb99143c226683a793de91f347fdcf8fe066",
+     "tri": 1680,
+     "chunks": 4,
+     "hulls": 12,
+     "sockets": [],
+     "min": [
+      -3.684509,
+      -3.684894,
+      -0.835244
+     ],
+     "max": [
+      3.684366,
+      3.683894,
+      13.825014
+     ]
+    }
+   ],
+   "KeepStub": [
+    {
+     "hash": "ca7af89d30094f4cb2735f31b62e9b21a11652da56842e93c43a4d9b8e0ea3fc",
+     "tri": 8264,
+     "chunks": 5,
+     "hulls": 9,
+     "sockets": [],
+     "min": [
+      -3.688349,
+      -3.688843,
+      -0.835979
+     ],
+     "max": [
+      3.68855,
+      3.688817,
+      9.340654
+     ]
+    },
+    {
+     "hash": "383f16e8c3e7bea52beb8d8bc6eb506257c0c306ceb355bc525b98c1bf2aad01",
+     "tri": 948,
+     "chunks": 4,
+     "hulls": 9,
+     "sockets": [],
+     "min": [
+      -3.683779,
+      -3.684614,
+      -0.835942
+     ],
+     "max": [
+      3.684842,
+      3.683031,
+      9.022641
+     ]
+    }
+   ],
+   "KeepWard": [
+    {
+     "hash": "0b94369cf7bd17b60c82222986754fdbfc126506b6681ac10f2d7b9805f854a7",
+     "tri": 28846,
+     "chunks": 7,
+     "hulls": 163,
+     "sockets": [
+      [
+       "entry",
+       1.858,
+       -3.588,
+       0.012,
+       0.0
+      ],
+      [
+       "crown",
+       -1.89,
+       1.89,
+       17.92,
+       1.5707963267948966
+      ]
+     ],
+     "min": [
+      -4.046533,
+      -4.096159,
+      -0.502788
+     ],
+     "max": [
+      4.047054,
+      4.045786,
+      20.016319
+     ]
+    },
+    {
+     "hash": "571b0a81451ca3bd668d895ef7aa87b9ce6801238f6a3d03a0cf19e0097f52c6",
+     "tri": 4752,
+     "chunks": 5,
+     "hulls": 51,
+     "sockets": [
+      [
+       "entry",
+       1.858,
+       -3.588,
+       0.012,
+       0.0
+      ],
+      [
+       "crown",
+       -1.89,
+       1.89,
+       17.92,
+       1.5707963267948966
+      ]
+     ],
+     "min": [
+      -3.920455,
+      -3.92087,
+      -0.502462
+     ],
+     "max": [
+      3.919779,
+      3.921026,
+      19.964727
+     ]
+    }
+   ],
+   "Loggia": [
+    {
+     "hash": "cad4dc9af8dc2b6cb9b9ca15c2fa44a255e0cea756b728501c901e532d6896c4",
+     "tri": 4155,
+     "chunks": 4,
+     "hulls": 4,
+     "sockets": [],
+     "min": [
+      -0.374501,
+      -0.371154,
+      0.0
+     ],
+     "max": [
+      3.200941,
+      0.371612,
+      3.538281
+     ]
+    },
+    {
+     "hash": "3e55a60e3a346fd1ae09542cd91d1a034c1a55debab0e8989dea42ca1726456b",
+     "tri": 768,
+     "chunks": 4,
+     "hulls": 4,
+     "sockets": [],
+     "min": [
+      -0.37385,
+      -0.372288,
+      0.0
+     ],
+     "max": [
+      3.200941,
+      0.371402,
+      3.53835
+     ]
+    }
+   ],
+   "MarkTopal": [
+    {
+     "hash": "fcf27f2e12834bc9c7ad8001825fc5910ea16fb7882b8244d454203aed19bfc0",
+     "tri": 4240,
+     "chunks": 1,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -0.079162,
+      -1.024446,
+      -1.012918
+     ],
+     "max": [
+      0.079974,
+      -0.360436,
+      -0.237098
+     ]
+    },
+    {
+     "hash": "83e1ffd0971beb3e5f82f0c62122fa8eb12a52f20f82f4668a212282aa350a5c",
+     "tri": 80,
+     "chunks": 1,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -0.078213,
+      -1.022054,
+      -1.012826
+     ],
+     "max": [
+      0.077941,
+      -0.363318,
+      -0.237054
+     ]
+    }
+   ],
+   "MarketL": [
+    {
+     "hash": "fe2d8e0eea90056a76ec9fb572218f0db03ecd4feabaf0193a36f94a01dfed9e",
+     "tri": 1240,
+     "chunks": 4,
+     "hulls": 1,
+     "sockets": [],
+     "min": [
+      -1.699729,
+      -2.915819,
+      3.337276
+     ],
+     "max": [
+      -1.489574,
+      -0.016107,
+      6.796718
+     ]
+    },
+    {
+     "hash": "84af19f346e8ab60e85d74ce48297b9ce885662bb4ec467f26f5a86320eb03c8",
+     "tri": 84,
+     "chunks": 3,
+     "hulls": 1,
+     "sockets": [],
+     "min": [
+      -1.699751,
+      -2.917799,
+      3.336681
+     ],
+     "max": [
+      -1.5006,
+      -0.015491,
+      6.799038
+     ]
+    }
+   ],
+   "MarketR": [
+    {
+     "hash": "c8a6a02cbf9f3d31a15c5805bf7758a21d1872acff803a5fdba7e1552f833c93",
+     "tri": 2907,
+     "chunks": 6,
+     "hulls": 4,
+     "sockets": [],
+     "min": [
+      0.94361,
+      -2.918199,
+      -0.088993
+     ],
+     "max": [
+      1.972513,
+      -0.01583,
+      6.799117
+     ]
+    },
+    {
+     "hash": "070954f3ac0935eda9e83c7b4bfc2aec86481d4f63d44505fdece9eb9b65af22",
+     "tri": 468,
+     "chunks": 5,
+     "hulls": 4,
+     "sockets": [],
+     "min": [
+      0.937703,
+      -2.920894,
+      -0.089126
+     ],
+     "max": [
+      1.97319,
+      -0.01396,
+      6.800632
+     ]
+    }
+   ],
+   "MarketStall": [
+    {
+     "hash": "756abf5745d1e18d997055b5ca1dc25a23b395864a7e43c1214d14d32e1722d1",
+     "tri": 1815,
+     "chunks": 6,
+     "hulls": 1,
+     "sockets": [
+      [
+       "counter",
+       0.0,
+       0.0,
+       0.892,
+       0.0
+      ]
+     ],
+     "min": [
+      -1.135647,
+      -0.35441,
+      -0.107264
+     ],
+     "max": [
+      1.134251,
+      0.311125,
+      0.896148
+     ]
+    },
+    {
+     "hash": "1f7309aef3b3b2b444198bbaed7e12c00f25ca45aba225597cb86403ec2030bb",
+     "tri": 428,
+     "chunks": 6,
+     "hulls": 1,
+     "sockets": [
+      [
+       "counter",
+       0.0,
+       0.0,
+       0.892,
+       0.0
+      ]
+     ],
+     "min": [
+      -1.136193,
+      -0.354489,
+      -0.107172
+     ],
+     "max": [
+      1.134032,
+      0.311843,
+      0.896096
+     ]
+    }
+   ],
+   "MarketWalk": [
+    {
+     "hash": "3a2107627b16564c96a516e52eb4be8f52a7e042b32222253a94e107dd71b875",
+     "tri": 8177,
+     "chunks": 8,
+     "hulls": 4,
+     "sockets": [
+      [
+       "gutter",
+       0.0,
+       -2.966,
+       6.097,
+       0.0
+      ],
+      [
+       "walk",
+       0.0,
+       -1.109,
+       3.407,
+       0.0
+      ]
+     ],
+     "min": [
+      -1.750132,
+      -2.995575,
+      2.997216
+     ],
+     "max": [
+      1.610284,
+      0.060052,
+      6.883443
+     ]
+    },
+    {
+     "hash": "f62986937004c601da2ad4f7233ace58ca5e61b1236228a12430d1e349dcba6d",
+     "tri": 612,
+     "chunks": 7,
+     "hulls": 4,
+     "sockets": [
+      [
+       "gutter",
+       0.0,
+       -2.966,
+       6.097,
+       0.0
+      ],
+      [
+       "walk",
+       0.0,
+       -1.109,
+       3.407,
+       0.0
+      ]
+     ],
+     "min": [
+      -1.750075,
+      -2.899373,
+      2.997817
+     ],
+     "max": [
+      1.610276,
+      0.059911,
+      6.815041
+     ]
+    }
+   ],
+   "Order": [
+    {
+     "hash": "7d7050572ce6d6b0e890d1343ac1f2e11d04ddcaee2c2172a84daf5d6e7b777e",
+     "tri": 1792,
+     "chunks": 2,
+     "hulls": 2,
+     "sockets": [],
+     "min": [
+      -0.370305,
+      -0.370038,
+      0.0
+     ],
+     "max": [
+      0.37232,
+      0.370576,
+      3.400948
+     ]
+    },
+    {
+     "hash": "e73ea72fa08dea633c09b94861e6f15b4d0be5ddc5c57cd9f03c7ae2618e1d1f",
+     "tri": 276,
+     "chunks": 2,
+     "hulls": 2,
+     "sockets": [],
+     "min": [
+      -0.370892,
+      -0.370552,
+      0.0
+     ],
+     "max": [
+      0.371223,
+      0.371044,
+      3.400729
+     ]
+    }
+   ],
+   "Pitch2x1": [
+    {
+     "hash": "2db58a198be9f68dc00e6490db215f7f4c0d14c9d2a100cd9d189eea7118a3c3",
+     "tri": 16415,
+     "chunks": 7,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -3.895392,
+      -2.318128,
+      -0.287552
+     ],
+     "max": [
+      3.876006,
+      2.317143,
+      1.990126
+     ]
+    },
+    {
+     "hash": "8fbb47adb7874f9017c5e66d77b29814dfcc6ef68f0667620b522204ac8283fe",
+     "tri": 608,
+     "chunks": 7,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -3.856236,
+      -2.246054,
+      -0.289055
+     ],
+     "max": [
+      3.854701,
+      2.245295,
+      1.998864
+     ]
+    }
+   ],
+   "Pitch2x2": [
+    {
+     "hash": "2465f641d2188d9896c3d328df42282b210c28d67f591539cc7d2606fe4e270b",
+     "tri": 21938,
+     "chunks": 7,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -3.888352,
+      -3.915845,
+      -0.285612
+     ],
+     "max": [
+      3.875541,
+      3.916469,
+      3.220114
+     ]
+    },
+    {
+     "hash": "cfd6f3a2f78f801b35e16d37540337f7c267aed8b5c89334febcb0bbc2b93dd4",
+     "tri": 656,
+     "chunks": 7,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -3.854715,
+      -3.845587,
+      -0.28766
+     ],
+     "max": [
+      3.855499,
+      3.845743,
+      3.228032
+     ]
+    }
+   ],
+   "Pitch3x1": [
+    {
+     "hash": "83ac2db5899fd2a4a93326e5bb21e9280105f236db200d46ee1bd6031e22618f",
+     "tri": 22854,
+     "chunks": 7,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -5.486352,
+      -2.31754,
+      -0.287114
+     ],
+     "max": [
+      5.476716,
+      2.317342,
+      1.990261
+     ]
+    },
+    {
+     "hash": "f5ff31914c99754b5b4a7376686aaf679b01c3498276a7ca3c1c6810491c2449",
+     "tri": 728,
+     "chunks": 7,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -5.455488,
+      -2.245179,
+      -0.288994
+     ],
+     "max": [
+      5.457296,
+      2.246751,
+      1.998654
+     ]
+    }
+   ],
+   "Pitch3x2": [
+    {
+     "hash": "e00c30b62bb5ca4adf4b1f1bf73b83d12095f353eb17da789a0ee7b9c8986921",
+     "tri": 30553,
+     "chunks": 8,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -5.494499,
+      -3.917699,
+      -0.286984
+     ],
+     "max": [
+      5.475193,
+      3.914087,
+      3.219009
+     ]
+    },
+    {
+     "hash": "75b1ff57d7ac869e2c96143765868597e8e221f796c37f1867a67150ad37ec2f",
+     "tri": 776,
+     "chunks": 7,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -5.455888,
+      -3.846009,
+      -0.289016
+     ],
+     "max": [
+      5.455543,
+      3.84796,
+      3.229362
+     ]
+    }
+   ],
+   "Pitch4x2": [
+    {
+     "hash": "ff71d27ba47da87ee0cb3d98c362d5cd6053c55b2a101324d95d808435d1cf22",
+     "tri": 39211,
+     "chunks": 8,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -7.088985,
+      -3.916631,
+      -0.286877
+     ],
+     "max": [
+      7.075892,
+      3.918294,
+      3.220869
+     ]
+    },
+    {
+     "hash": "f9b341d7f0569c3fb98d7eec42c4199039060fc8bbf3a86d9ee66c1e5ac9f236",
+     "tri": 896,
+     "chunks": 7,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -7.054948,
+      -3.847317,
+      -0.289244
+     ],
+     "max": [
+      7.055494,
+      3.846022,
+      3.230368
+     ]
+    }
+   ],
+   "Pitch4x3": [
+    {
+     "hash": "a83375f0b667b159786b01bfb332b06e15010791572658ffb9a78c0dbdee72cb",
+     "tri": 46960,
+     "chunks": 8,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -7.084378,
+      -5.51412,
+      -0.287314
+     ],
+     "max": [
+      7.075398,
+      5.515787,
+      4.450644
+     ]
+    },
+    {
+     "hash": "6b2acd761a51f50cfd736d1714ba05f8d969a133ba8bdd193d6899b7eab685ad",
+     "tri": 896,
+     "chunks": 7,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -7.053458,
+      -5.44428,
+      -0.289148
+     ],
+     "max": [
+      7.053727,
+      5.444616,
+      4.45732
+     ]
+    }
+   ],
+   "ProcessionRunoff": [
+    {
+     "hash": "f25b6744b1c7b58a197670510be4e70c2028496a7d20b8d23d764dea86ec4595",
+     "tri": 6961,
+     "chunks": 6,
+     "hulls": 27,
+     "sockets": [],
+     "min": [
+      -3.876369,
+      -1.604266,
+      -0.298114
+     ],
+     "max": [
+      3.877337,
+      3.896908,
+      0.037581
+     ]
+    },
+    {
+     "hash": "59ffeacea5e69e029e80186f3c659fc14340aef3ad2db236128abbe6cd217cdc",
+     "tri": 2508,
+     "chunks": 6,
+     "hulls": 27,
+     "sockets": [],
+     "min": [
+      -3.876561,
+      -1.60389,
+      -0.29758
+     ],
+     "max": [
+      3.877494,
+      3.897743,
+      0.037595
+     ]
+    }
+   ],
+   "QuayCanopy": [
+    {
+     "hash": "64f5852aad847cfbbf98480eaca9312bb73cb9719050c1fb5b45e77f3f4ff372",
+     "tri": 82536,
+     "chunks": 14,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -11.93062,
+      -2.465956,
+      -3.383013
+     ],
+     "max": [
+      11.922543,
+      2.466475,
+      2.64118
+     ]
+    },
+    {
+     "hash": "4a7d21042472e1c0e1a0d1ae7d266814dcdd07da7cd339abddd035497cbcce75",
+     "tri": 2960,
+     "chunks": 13,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -11.915843,
+      -2.434373,
+      -3.382926
+     ],
+     "max": [
+      11.915429,
+      2.432703,
+      2.641043
+     ]
+    }
+   ],
+   "QuayRespond": [
+    {
+     "hash": "ccbcd8620d94426156eb45df9f424cce3cb5b3d6d2387e6f61743cfd4ff37233",
+     "tri": 2794,
+     "chunks": 3,
+     "hulls": 4,
+     "sockets": [],
+     "min": [
+      -0.372927,
+      -0.372055,
+      0.0
+     ],
+     "max": [
+      0.373977,
+      0.371325,
+      2.491839
+     ]
+    },
+    {
+     "hash": "4b47a3a774f590dca42fc035fff6afc0a6c746e3d0e5e6eadfb5c598fe0d7c78",
+     "tri": 324,
+     "chunks": 3,
+     "hulls": 4,
+     "sockets": [],
+     "min": [
+      -0.37316,
+      -0.372479,
+      0.0
+     ],
+     "max": [
+      0.374157,
+      0.371174,
+      2.491807
+     ]
+    }
+   ],
+   "Rail": [
+    {
+     "hash": "deddecaf9a2e5540426cf89fada3ff6e5e2aaa4dd3db76001bbc9790387c4621",
+     "tri": 1616,
+     "chunks": 2,
+     "hulls": 1,
+     "sockets": [],
+     "min": [
+      -1.602623,
+      -0.206664,
+      0.0
+     ],
+     "max": [
+      1.60227,
+      0.205884,
+      1.049423
+     ]
+    },
+    {
+     "hash": "457735e318ffda30dd52e70068be2838789ed10aadeba343e01f622a916bf1c9",
+     "tri": 472,
+     "chunks": 2,
+     "hulls": 1,
+     "sockets": [],
+     "min": [
+      -1.603027,
+      -0.206729,
+      0.0
+     ],
+     "max": [
+      1.601921,
+      0.206097,
+      1.049677
+     ]
+    }
+   ],
+   "ReedSide": [
+    {
+     "hash": "69fb033032f19f3334a659723607b88cc0eae0cdc6616df7d17b194b58ae97b1",
+     "tri": 1778,
+     "chunks": 4,
+     "hulls": 1,
+     "sockets": [],
+     "min": [
+      -1.269618,
+      -0.225295,
+      0.271965
+     ],
+     "max": [
+      1.201851,
+      0.108376,
+      2.47761
+     ]
+    },
+    {
+     "hash": "c706a096adf0fddff7db9b47e403a12d42161d336853f163d43c89e4d85e9afb",
+     "tri": 76,
+     "chunks": 3,
+     "hulls": 1,
+     "sockets": [],
+     "min": [
+      -1.213913,
+      -0.201687,
+      0.272482
+     ],
+     "max": [
+      1.201669,
+      0.088735,
+      2.477029
+     ]
+    }
+   ],
+   "Ropewalk": [
+    {
+     "hash": "496161ad34efd15a7b5ec23c617887322aab4ea703223d515b12aa9d8c3742ab",
+     "tri": 8148,
+     "chunks": 7,
+     "hulls": 3,
+     "sockets": [],
+     "min": [
+      -1.678819,
+      -2.002871,
+      -8.003591
+     ],
+     "max": [
+      1.680307,
+      2.002275,
+      1.022864
+     ]
+    },
+    {
+     "hash": "8fea923c37f619ae31a601c587e5bcefbc58377a4bd5e29af49d06d0f43fac47",
+     "tri": 168,
+     "chunks": 2,
+     "hulls": 3,
+     "sockets": [],
+     "min": [
+      -1.636637,
+      -2.003774,
+      -8.003008
+     ],
+     "max": [
+      1.678057,
+      2.002745,
+      1.021827
+     ]
+    }
+   ],
+   "Ruin": [
+    {
+     "hash": "d7b6f5fcd57a0ffb68ecbf73c94f4a22eb43b475b356d028fe6fb088b7123ed0",
+     "tri": 2618,
+     "chunks": 4,
+     "hulls": 3,
+     "sockets": [],
+     "min": [
+      -3.317421,
+      -2.081363,
+      -1.620847
+     ],
+     "max": [
+      3.29495,
+      1.278408,
+      7.304577
+     ]
+    },
+    {
+     "hash": "fae328c85ce687b666364128c3165ac659f90be5d2a2318b6a4f882cf570f9ab",
+     "tri": 840,
+     "chunks": 4,
+     "hulls": 3,
+     "sockets": [],
+     "min": [
+      -3.33287,
+      -2.095699,
+      -1.620724
+     ],
+     "max": [
+      3.298411,
+      1.279261,
+      7.305133
+     ]
+    }
+   ],
+   "RuinBreach": [
+    {
+     "hash": "90f65b9cca55766608281bcd376b7c440bdf69b1d06d3fca0692c194214a0a17",
+     "tri": 2470,
+     "chunks": 4,
+     "hulls": 11,
+     "sockets": [],
+     "min": [
+      -3.260686,
+      -1.158241,
+      -0.724248
+     ],
+     "max": [
+      3.259272,
+      1.158015,
+      6.380538
+     ]
+    },
+    {
+     "hash": "52e19d4dd9eb3a28f1b735e58eec8a1ebdcd8e61fc6fba8c3db491f42da007d0",
+     "tri": 324,
+     "chunks": 3,
+     "hulls": 11,
+     "sockets": [],
+     "min": [
+      -3.260653,
+      -1.158078,
+      -0.724572
+     ],
+     "max": [
+      3.260003,
+      1.157265,
+      6.096109
+     ]
+    }
+   ],
+   "RuinFall": [
+    {
+     "hash": "2cc3acf1de911caa552a15f73355446ab59128e825500d4bb5b8e44175d5372b",
+     "tri": 2489,
+     "chunks": 5,
+     "hulls": 11,
+     "sockets": [],
+     "min": [
+      -3.261773,
+      -1.158568,
+      -0.724704
+     ],
+     "max": [
+      3.26139,
+      1.15831,
+      6.62146
+     ]
+    },
+    {
+     "hash": "7f102671e70c844ab0586f1ab1dca5a03500ffcf2aec5ae283092ebdb47d19a0",
+     "tri": 324,
+     "chunks": 3,
+     "hulls": 11,
+     "sockets": [],
+     "min": [
+      -3.261773,
+      -1.158477,
+      -0.724921
+     ],
+     "max": [
+      3.260835,
+      1.159095,
+      6.456168
+     ]
+    }
+   ],
+   "RuinGate": [
+    {
+     "hash": "44589c659420367d24751fc64c745f0941eeee661b9212555e5586654c6aec8c",
+     "tri": 2901,
+     "chunks": 5,
+     "hulls": 11,
+     "sockets": [],
+     "min": [
+      -3.259259,
+      -1.156675,
+      -0.72299
+     ],
+     "max": [
+      3.261323,
+      1.157916,
+      8.976423
+     ]
+    },
+    {
+     "hash": "2106f019418741ec63c03ade44d3bd0dc06014ca9dc2bc08b4302d0fadc208b7",
+     "tri": 420,
+     "chunks": 3,
+     "hulls": 11,
+     "sockets": [],
+     "min": [
+      -3.259602,
+      -1.15661,
+      -0.72328
+     ],
+     "max": [
+      3.260955,
+      1.158266,
+      8.789016
+     ]
+    }
+   ],
+   "RuinHaunch": [
+    {
+     "hash": "9ded3751c76999ad5d64ac75e7f82dafc0e2bbb8bf454ed41668ebf0cc9213ff",
+     "tri": 396,
+     "chunks": 3,
+     "hulls": 1,
+     "sockets": [],
+     "min": [
+      -0.908872,
+      -0.304981,
+      -5.767077
+     ],
+     "max": [
+      0.90918,
+      0.30556,
+      4.992167
+     ]
+    },
+    {
+     "hash": "01cca9794a6c954d36676c980b1b332d408777c38627c460830911bf3d789fe7",
+     "tri": 72,
+     "chunks": 3,
+     "hulls": 1,
+     "sockets": [],
+     "min": [
+      -0.90902,
+      -0.305001,
+      -5.766987
+     ],
+     "max": [
+      0.909318,
+      0.305282,
+      4.991781
+     ]
+    }
+   ],
+   "RuinLoophole": [
+    {
+     "hash": "5d52c05848ecc063e334a8f27bb22f31c61e322259a9c8e4c01c84faf2a9ba11",
+     "tri": 3321,
+     "chunks": 5,
+     "hulls": 11,
+     "sockets": [],
+     "min": [
+      -3.260252,
+      -1.157059,
+      -0.73858
+     ],
+     "max": [
+      3.270884,
+      1.156883,
+      8.443866
+     ]
+    },
+    {
+     "hash": "804856528e912c110ff994ab461622b1a42e447dc791132df020be5740ed6de5",
+     "tri": 552,
+     "chunks": 3,
+     "hulls": 11,
+     "sockets": [],
+     "min": [
+      -3.260057,
+      -1.156545,
+      -0.73878
+     ],
+     "max": [
+      3.261257,
+      1.157442,
+      8.15502
+     ]
+    }
+   ],
+   "RuinRake": [
+    {
+     "hash": "b36974304fb5ab748964f26807bf28c85df4c1f7a53336ed88d2ca698a0c2d74",
+     "tri": 2550,
+     "chunks": 5,
+     "hulls": 11,
+     "sockets": [],
+     "min": [
+      -3.271389,
+      -1.157083,
+      -0.722657
+     ],
+     "max": [
+      3.259967,
+      1.155996,
+      7.713596
+     ]
+    },
+    {
+     "hash": "23eda4586acbc532370ac5c48d90fbc69d664e22e99567d95484781bc780eac7",
+     "tri": 336,
+     "chunks": 3,
+     "hulls": 11,
+     "sockets": [],
+     "min": [
+      -3.260477,
+      -1.157306,
+      -0.722781
+     ],
+     "max": [
+      3.260306,
+      1.156016,
+      7.491757
+     ]
+    }
+   ],
+   "RuinScarp": [
+    {
+     "hash": "af652f80f02503e2d188bb7c1a7b676386c771e25ea902e71704c70b3d621208",
+     "tri": 2720,
+     "chunks": 5,
+     "hulls": 11,
+     "sockets": [],
+     "min": [
+      -3.262453,
+      -1.158313,
+      -0.724556
+     ],
+     "max": [
+      3.260552,
+      1.157521,
+      8.26857
+     ]
+    },
+    {
+     "hash": "4a863e680ba05ac21a90f6534efc34c75a81546f7d08482e21f66d8d90320d7e",
+     "tri": 372,
+     "chunks": 3,
+     "hulls": 11,
+     "sockets": [],
+     "min": [
+      -3.260849,
+      -1.159115,
+      -0.72434
+     ],
+     "max": [
+      3.25996,
+      1.156822,
+      8.056369
+     ]
+    }
+   ],
+   "RuinScree": [
+    {
+     "hash": "c1b7bd990bd1e01f2edcb0ba6353c16a47093e6ef9bbc82ee2522f8a7d9c88d6",
+     "tri": 1275,
+     "chunks": 2,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -2.252306,
+      -0.633639,
+      -0.222923
+     ],
+     "max": [
+      2.109239,
+      1.310228,
+      0.742603
+     ]
+    },
+    {
+     "hash": "56f0d3230b60900ccfb1dc35c2b395d7bf6e225e8db2a055b4a37e9f2a48bba7",
+     "tri": 96,
+     "chunks": 1,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -2.061509,
+      -0.652873,
+      -0.212767
+     ],
+     "max": [
+      2.000266,
+      0.518539,
+      0.395336
+     ]
+    }
+   ],
+   "RuinTooth": [
+    {
+     "hash": "89a9f4149b8d7b47588239e0955e6c9129bf3d4a8fa4ff9380186e75e45dff9b",
+     "tri": 2910,
+     "chunks": 5,
+     "hulls": 11,
+     "sockets": [],
+     "min": [
+      -3.279732,
+      -1.15764,
+      -0.72488
+     ],
+     "max": [
+      3.261505,
+      1.158181,
+      7.624007
+     ]
+    },
+    {
+     "hash": "eb2413fedd61794ac0faf5b2b3fdaee9b86535c46b29186b73e8e6b714771aa8",
+     "tri": 408,
+     "chunks": 3,
+     "hulls": 11,
+     "sockets": [],
+     "min": [
+      -3.260759,
+      -1.158073,
+      -0.724971
+     ],
+     "max": [
+      3.261132,
+      1.156806,
+      7.386039
+     ]
+    }
+   ],
+   "Scarp": [
+    {
+     "hash": "36412184c7c12265e5124d475d74e5b04f8e7378a6b637e0726ddab905943b77",
+     "tri": 1014,
+     "chunks": 3,
+     "hulls": 5,
+     "sockets": [],
+     "min": [
+      -3.201744,
+      -0.919527,
+      -5.7926
+     ],
+     "max": [
+      3.203005,
+      0.576649,
+      0.020473
+     ]
+    },
+    {
+     "hash": "b7fa409b310256e5a6740628147e0170b59cca895eb29221ca3c5ac01a5ca327",
+     "tri": 264,
+     "chunks": 3,
+     "hulls": 5,
+     "sockets": [],
+     "min": [
+      -3.201375,
+      -0.92051,
+      -5.793344
+     ],
+     "max": [
+      3.202515,
+      0.57699,
+      0.020818
+     ]
+    }
+   ],
+   "SessionBell": [
+    {
+     "hash": "f6837dee764242079965878c992c5f5271393785e688c17ed537db35c42f9bf9",
+     "tri": 3208,
+     "chunks": 6,
+     "hulls": 0,
+     "sockets": [
+      [
+       "sound",
+       0.0,
+       -0.282,
+       1.83,
+       0.0
+      ],
+      [
+       "pull",
+       0.0,
+       -0.282,
+       1.381,
+       0.0
+      ]
+     ],
+     "min": [
+      -0.13573,
+      -0.419225,
+      1.335456
+     ],
+     "max": [
+      0.135968,
+      0.006723,
+      2.242948
+     ]
+    },
+    {
+     "hash": "2101aa1f2c3acbbd1506aa930eb6b762c1bd5eaa7f3b4ca9af1e293cc9918c5d",
+     "tri": 120,
+     "chunks": 5,
+     "hulls": 0,
+     "sockets": [
+      [
+       "sound",
+       0.0,
+       -0.282,
+       1.83,
+       0.0
+      ],
+      [
+       "pull",
+       0.0,
+       -0.282,
+       1.381,
+       0.0
+      ]
+     ],
+     "min": [
+      -0.121911,
+      -0.410481,
+      1.782891
+     ],
+     "max": [
+      0.129998,
+      0.007591,
+      2.243119
+     ]
+    }
+   ],
+   "StairWing": [
+    {
+     "hash": "834fc152ad49996e175d734101e2730395ceacc4ac2c080fca3ff653c70f0b3b",
+     "tri": 239,
+     "chunks": 5,
+     "hulls": 0,
+     "sockets": [
+      [
+       "low",
+       -1.2,
+       0.0,
+       -0.6,
+       0.0
+      ],
+      [
+       "high",
+       1.2,
+       0.0,
+       0.6,
+       0.0
+      ]
+     ],
+     "min": [
+      -1.206704,
+      -0.413591,
+      -4.178169
+     ],
+     "max": [
+      1.208629,
+      0.25911,
+      0.683725
+     ]
+    },
+    {
+     "hash": "a7d0720135a92d5024f6160e79d5dbbbe6b01946fc093eac6ca9c1b349afee29",
+     "tri": 156,
+     "chunks": 5,
+     "hulls": 0,
+     "sockets": [
+      [
+       "low",
+       -1.2,
+       0.0,
+       -0.6,
+       0.0
+      ],
+      [
+       "high",
+       1.2,
+       0.0,
+       0.6,
+       0.0
+      ]
+     ],
+     "min": [
+      -1.206704,
+      -0.41301,
+      -4.17853
+     ],
+     "max": [
+      1.208629,
+      0.258299,
+      0.683725
+     ]
+    }
+   ],
+   "StairWingLeft": [
+    {
+     "hash": "6844acba1a12f789cdaa9ca8291eb415890d65884cca31feae5593897791c5df",
+     "tri": 238,
+     "chunks": 5,
+     "hulls": 0,
+     "sockets": [
+      [
+       "low",
+       -1.2,
+       0.0,
+       -0.6,
+       0.0
+      ],
+      [
+       "high",
+       1.2,
+       0.0,
+       0.6,
+       0.0
+      ]
+     ],
+     "min": [
+      -1.206895,
+      -0.257284,
+      -4.177943
+     ],
+     "max": [
+      1.204109,
+      0.413226,
+      0.683554
+     ]
+    },
+    {
+     "hash": "5b0285d1f2206e4274a16d0009291e0e3575da933edeababf7441cd91e71a2df",
+     "tri": 156,
+     "chunks": 5,
+     "hulls": 0,
+     "sockets": [
+      [
+       "low",
+       -1.2,
+       0.0,
+       -0.6,
+       0.0
+      ],
+      [
+       "high",
+       1.2,
+       0.0,
+       0.6,
+       0.0
+      ]
+     ],
+     "min": [
+      -1.206895,
+      -0.257135,
+      -4.178252
+     ],
+     "max": [
+      1.204109,
+      0.413143,
+      0.683554
+     ]
+    }
+   ],
+   "Terrace": [
+    {
+     "hash": "972195c6cfb33fb31bf6c19700f4f934451e871c1caca63e9de81c8dc38826bf",
+     "tri": 1073,
+     "chunks": 4,
+     "hulls": 2,
+     "sockets": [
+      [
+       "left",
+       -1.6,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       "right",
+       1.6,
+       0.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "min": [
+      -1.604057,
+      -0.814215,
+      -9.433677
+     ],
+     "max": [
+      1.604487,
+      0.603941,
+      0.054865
+     ]
+    },
+    {
+     "hash": "5d70be8619c6592a2e1deefedc292ad91d5fd499032d7009f1817e1923681a93",
+     "tri": 324,
+     "chunks": 4,
+     "hulls": 2,
+     "sockets": [
+      [
+       "left",
+       -1.6,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       "right",
+       1.6,
+       0.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "min": [
+      -1.604473,
+      -0.814835,
+      -9.434507
+     ],
+     "max": [
+      1.604344,
+      0.603798,
+      0.054312
+     ]
+    }
+   ],
+   "Twyllbek": [
+    {
+     "hash": "eb37d0a750f93ef56566768250814c43f1ddf4460d8924e74e0ba4d06e665c53",
+     "tri": 2930,
+     "chunks": 4,
+     "hulls": 12,
+     "sockets": [],
+     "min": [
+      -2.651048,
+      -0.667285,
+      -0.594194
+     ],
+     "max": [
+      2.650284,
+      0.665413,
+      7.310868
+     ]
+    },
+    {
+     "hash": "287b9af3657683d0797582a346f5e8add5bf5c73f351441ab1cdf7b388c32184",
+     "tri": 1380,
+     "chunks": 4,
+     "hulls": 12,
+     "sockets": [],
+     "min": [
+      -2.65104,
+      -0.668453,
+      -0.595835
+     ],
+     "max": [
+      2.651123,
+      0.665132,
+      7.310868
+     ]
+    }
+   ],
+   "Viaduct": [
+    {
+     "hash": "59231687d71636e6d19eaaff9c865b129f4ff0004a8bf041e01ce5abf8ab5498",
+     "tri": 6500,
+     "chunks": 6,
+     "hulls": 25,
+     "sockets": [],
+     "min": [
+      -3.351744,
+      -3.205844,
+      -7.314063
+     ],
+     "max": [
+      3.350241,
+      3.205284,
+      0.861473
+     ]
+    },
+    {
+     "hash": "e0d08b7e3799cafa07e32cb990f6b262eae934585a92046d084188393d7eb24c",
+     "tri": 1848,
+     "chunks": 6,
+     "hulls": 25,
+     "sockets": [],
+     "min": [
+      -3.350863,
+      -3.205656,
+      -7.313979
+     ],
+     "max": [
+      3.349258,
+      3.206155,
+      0.861197
+     ]
+    }
+   ],
+   "Walk": [
+    {
+     "hash": "086bfc00fde8d315bd01c1195cb56a31393e6061a5c1245191dd5f94eb2827eb",
+     "tri": 16760,
+     "chunks": 10,
+     "hulls": 1,
+     "sockets": [
+      [
+       "bitt",
+       -1.465,
+       0.0,
+       0.245,
+       0.0
+      ]
+     ],
+     "min": [
+      -1.676423,
+      -2.004374,
+      -8.003321
+     ],
+     "max": [
+      1.67888,
+      2.003197,
+      0.365278
+     ]
+    },
+    {
+     "hash": "70d24a1eaf27806a28ca86cedeed1fe59c9ec5f51a934b8471934acadcf1399c",
+     "tri": 218,
+     "chunks": 2,
+     "hulls": 1,
+     "sockets": [
+      [
+       "bitt",
+       -1.465,
+       0.0,
+       0.245,
+       0.0
+      ]
+     ],
+     "min": [
+      -1.638257,
+      -2.003959,
+      -8.002135
+     ],
+     "max": [
+      1.67907,
+      2.002438,
+      0.364447
+     ]
+    }
+   ],
+   "WatchRoof": [
+    {
+     "hash": "cc61eb0ae7f2be5651446ffbe19adb884a3bbc920d64f21db1125879d34f8e65",
+     "tri": 64176,
+     "chunks": 14,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -8.724901,
+      -2.466499,
+      -3.382864
+     ],
+     "max": [
+      8.732251,
+      2.457974,
+      2.63998
+     ]
+    },
+    {
+     "hash": "7ad13853a842faef88443190350c5ca1791749313e5cd05df55421b57ef31ffe",
+     "tri": 2528,
+     "chunks": 13,
+     "hulls": 0,
+     "sockets": [],
+     "min": [
+      -8.716268,
+      -2.432467,
+      -3.383224
+     ],
+     "max": [
+      8.714465,
+      2.431812,
+      2.639969
+     ]
+    }
+   ],
+   "WritFrame": [
+    {
+     "hash": "0b5c025854f15e6922a67fd59f9a53df3bc47f2b991a2650f1672f6cd8787140",
+     "tri": 7686,
+     "chunks": 8,
+     "hulls": 0,
+     "sockets": [
+      [
+       "notice1",
+       -0.33945600000000004,
+       -0.088,
+       1.238,
+       0.0
+      ],
+      [
+       "notice2",
+       0.0,
+       -0.088,
+       1.238,
+       0.0
+      ],
+      [
+       "notice3",
+       0.33945600000000004,
+       -0.088,
+       1.238,
+       0.0
+      ],
+      [
+       "notice4",
+       -0.33945600000000004,
+       -0.088,
+       1.66,
+       0.0
+      ],
+      [
+       "notice5",
+       0.0,
+       -0.088,
+       1.66,
+       0.0
+      ],
+      [
+       "notice6",
+       0.33945600000000004,
+       -0.088,
+       1.66,
+       0.0
+      ]
+     ],
+     "min": [
+      -0.68941,
+      -0.294826,
+      0.787957
+     ],
+     "max": [
+      0.693814,
+      0.018645,
+      2.450922
+     ]
+    },
+    {
+     "hash": "5d5256a168fff90f04523ecc4f657d1f586c4e3e59aca2b5b9dfc3738cfc7861",
+     "tri": 568,
+     "chunks": 4,
+     "hulls": 0,
+     "sockets": [
+      [
+       "notice1",
+       -0.33945600000000004,
+       -0.088,
+       1.238,
+       0.0
+      ],
+      [
+       "notice2",
+       0.0,
+       -0.088,
+       1.238,
+       0.0
+      ],
+      [
+       "notice3",
+       0.33945600000000004,
+       -0.088,
+       1.238,
+       0.0
+      ],
+      [
+       "notice4",
+       -0.33945600000000004,
+       -0.088,
+       1.66,
+       0.0
+      ],
+      [
+       "notice5",
+       0.0,
+       -0.088,
+       1.66,
+       0.0
+      ],
+      [
+       "notice6",
+       0.33945600000000004,
+       -0.088,
+       1.66,
+       0.0
+      ]
+     ],
+     "min": [
+      -0.689417,
+      -0.294384,
+      0.86686
+     ],
+     "max": [
+      0.689335,
+      0.016507,
+      2.452382
+     ]
+    }
+   ]
+  }
+ },
+ "contacts": {
+  "Causeway": {
+   "matches": 30,
+   "maxMetres": 4.0194366942304644e-14
+  },
+  "Terrace": {
+   "matches": 30,
+   "maxMetres": 3.1776437161565096e-14
+  },
+  "gutter": {
+   "matches": 280,
+   "maxMetres": 4.0194366942304644e-14
+  }
+ },
+ "structuralSupports": {
+  "Loggia to Loggia": 1045,
+  "Loggia to QuayRespond": 185,
+  "Colonnade to Colonnade": 170,
+  "Colonnade to MarketR": 20,
+  "Colonnade to Order": 15
+ },
+ "repeat": {
+  "near": {
+   "Causeway": {
+    "deck": {
+     "render": {
+      "window": [
+       -2.31,
+       2.31
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     },
+     "collision": {
+      "window": [
+       -2.31,
+       2.31
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     }
+    }
+   },
+   "Walk": {
+    "planks": {
+     "render": {
+      "window": [
+       -1.5,
+       1.5
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     },
+     "collision": {
+      "window": [
+       -1.5,
+       1.5
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     }
+    }
+   },
+   "Ropewalk": {
+    "planks": {
+     "render": {
+      "window": [
+       -1.5,
+       1.5
+      ],
+      "stepMM": 0.05,
+      "rays": 77441,
+      "missed": 27458,
+      "lines": 149,
+      "maxOpenMM": 10.05,
+      "through": 27193,
+      "throughMM": 10.05,
+      "uncoveredOnBothFlanks": 0,
+      "exampleOrigin": [
+       -0.01875,
+       1.99795,
+       0.12
+      ]
+     },
+     "collision": {
+      "window": [
+       -1.5,
+       1.5
+      ],
+      "stepMM": 0.05,
+      "rays": 77441,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     }
+    },
+    "internalDrainage": {
+     "gaps": 405,
+     "maxMM": 15.75,
+     "medianMM": 9.5
+    }
+   },
+   "Viaduct": {
+    "deck": {
+     "render": {
+      "window": [
+       -2.44,
+       2.44
+      ],
+      "stepMM": 0.05,
+      "rays": 77441,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     },
+     "collision": {
+      "window": [
+       -2.44,
+       2.44
+      ],
+      "stepMM": 0.05,
+      "rays": 77441,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     }
+    }
+   },
+   "Ruin": {
+    "wall": {
+     "render": {
+      "window": [
+       0.16,
+       4.78
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     },
+     "collision": {
+      "window": [
+       0.16,
+       4.78
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     }
+    }
+   },
+   "ReedSide": {
+    "wicker": {
+     "render": {
+      "window": [
+       0.52,
+       2.3
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     },
+     "collision": {
+      "window": [
+       0.52,
+       2.3
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     }
+    }
+   },
+   "Rail": {
+    "sill": {
+     "render": {
+      "window": [
+       0.03,
+       0.15
+      ],
+      "stepMM": 0.05,
+      "rays": 77441,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     },
+     "collision": {
+      "window": [
+       0.03,
+       0.15
+      ],
+      "stepMM": 0.05,
+      "rays": 77441,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     }
+    },
+    "coping": {
+     "render": {
+      "window": [
+       0.913,
+       1.012
+      ],
+      "stepMM": 0.05,
+      "rays": 77441,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     },
+     "collision": {
+      "window": [
+       0.913,
+       1.012
+      ],
+      "stepMM": 0.05,
+      "rays": 77441,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     }
+    }
+   },
+   "Terrace": {
+    "backing": {
+     "render": {
+      "window": [
+       -5.81,
+       -0.27
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     },
+     "collision": {
+      "window": [
+       -5.81,
+       -0.27
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     }
+    },
+    "coping": {
+     "render": {
+      "window": [
+       -0.128,
+       0.012
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     },
+     "collision": {
+      "window": [
+       -0.128,
+       0.012
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 4559,
+      "lines": 47,
+      "maxOpenMM": 24.25,
+      "uncoveredOnBothFlanks": 47,
+      "exampleOrigin": [
+       1.6,
+       -3.0,
+       -0.008125
+      ]
+     }
+    }
+   },
+   "Loggia": {
+    "spandrel": {
+     "render": {
+      "window": [
+       2.56,
+       3.49
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     }
+    },
+    "rightBearing": {
+     "Loggia": {
+      "samples": 1131,
+      "upperMiss": 0,
+      "lowerMiss": 0,
+      "separated": 0,
+      "gapMM": [
+       -151.445,
+       -10.536
+      ]
+     },
+     "QuayRespond": {
+      "samples": 1131,
+      "upperMiss": 0,
+      "lowerMiss": 0,
+      "separated": 0,
+      "gapMM": [
+       -12.388,
+       -10.311
+      ]
+     }
+    }
+   },
+   "Colonnade": {
+    "spandrel": {
+     "render": {
+      "window": [
+       2.27,
+       3.35
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     }
+    },
+    "rightBearing": {
+     "Colonnade": {
+      "samples": 1131,
+      "upperMiss": 0,
+      "lowerMiss": 0,
+      "separated": 0,
+      "gapMM": [
+       -108.295,
+       -89.347
+      ]
+     },
+     "Order": {
+      "samples": 1131,
+      "upperMiss": 0,
+      "lowerMiss": 0,
+      "separated": 0,
+      "gapMM": [
+       -107.905,
+       -88.658
+      ]
+     },
+     "MarketR": {
+      "samples": 1131,
+      "upperMiss": 0,
+      "lowerMiss": 0,
+      "separated": 0,
+      "gapMM": [
+       -108.072,
+       -90.871
+      ]
+     }
+    }
+   },
+   "Order": {
+    "spaceMM": 2457.375,
+    "supports": [
+     {
+      "axis": 0,
+      "render": {
+       "rays": 361,
+       "missed": 0,
+       "undersideMM": [
+        -0.0,
+        0.0
+       ]
+      },
+      "collision": {
+       "rays": 361,
+       "missed": 0,
+       "undersideMM": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    ]
+   },
+   "Twyllbek": {
+    "spaceMM": 538.668,
+    "supports": [
+     {
+      "axis": -1.97,
+      "render": {
+       "rays": 361,
+       "missed": 0,
+       "undersideMM": [
+        -593.433,
+        -592.837
+       ]
+      },
+      "collision": {
+       "rays": 361,
+       "missed": 0,
+       "undersideMM": [
+        -592.5,
+        -592.5
+       ]
+      }
+     },
+     {
+      "axis": 1.97,
+      "render": {
+       "rays": 361,
+       "missed": 0,
+       "undersideMM": [
+        -592.47,
+        -592.095
+       ]
+      },
+      "collision": {
+       "rays": 361,
+       "missed": 0,
+       "undersideMM": [
+        -592.5,
+        -592.5
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "far": {
+   "Causeway": {
+    "deck": {
+     "render": {
+      "window": [
+       -2.31,
+       2.31
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     },
+     "collision": {
+      "window": [
+       -2.31,
+       2.31
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     }
+    }
+   },
+   "Walk": {
+    "planks": {
+     "render": {
+      "window": [
+       -1.5,
+       1.5
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     },
+     "collision": {
+      "window": [
+       -1.5,
+       1.5
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     }
+    }
+   },
+   "Ropewalk": {
+    "planks": {
+     "render": {
+      "window": [
+       -1.5,
+       1.5
+      ],
+      "stepMM": 0.05,
+      "rays": 77441,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     },
+     "collision": {
+      "window": [
+       -1.5,
+       1.5
+      ],
+      "stepMM": 0.05,
+      "rays": 77441,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     }
+    },
+    "internalDrainage": {
+     "gaps": 0,
+     "maxMM": 0.0,
+     "medianMM": 0.0
+    }
+   },
+   "Viaduct": {
+    "deck": {
+     "render": {
+      "window": [
+       -2.44,
+       2.44
+      ],
+      "stepMM": 0.05,
+      "rays": 77441,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     },
+     "collision": {
+      "window": [
+       -2.44,
+       2.44
+      ],
+      "stepMM": 0.05,
+      "rays": 77441,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     }
+    }
+   },
+   "Ruin": {
+    "wall": {
+     "render": {
+      "window": [
+       0.16,
+       4.78
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     },
+     "collision": {
+      "window": [
+       0.16,
+       4.78
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     }
+    }
+   },
+   "ReedSide": {
+    "wicker": {
+     "render": {
+      "window": [
+       0.52,
+       2.3
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     },
+     "collision": {
+      "window": [
+       0.52,
+       2.3
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     }
+    }
+   },
+   "Rail": {
+    "sill": {
+     "render": {
+      "window": [
+       0.03,
+       0.15
+      ],
+      "stepMM": 0.05,
+      "rays": 77441,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     },
+     "collision": {
+      "window": [
+       0.03,
+       0.15
+      ],
+      "stepMM": 0.05,
+      "rays": 77441,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     }
+    },
+    "coping": {
+     "render": {
+      "window": [
+       0.913,
+       1.012
+      ],
+      "stepMM": 0.05,
+      "rays": 77441,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     },
+     "collision": {
+      "window": [
+       0.913,
+       1.012
+      ],
+      "stepMM": 0.05,
+      "rays": 77441,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     }
+    }
+   },
+   "Terrace": {
+    "backing": {
+     "render": {
+      "window": [
+       -5.81,
+       -0.27
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     },
+     "collision": {
+      "window": [
+       -5.81,
+       -0.27
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     }
+    },
+    "coping": {
+     "render": {
+      "window": [
+       -0.128,
+       0.012
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     },
+     "collision": {
+      "window": [
+       -0.128,
+       0.012
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 4559,
+      "lines": 47,
+      "maxOpenMM": 24.25,
+      "uncoveredOnBothFlanks": 47,
+      "exampleOrigin": [
+       1.6,
+       -3.0,
+       -0.008125
+      ]
+     }
+    }
+   },
+   "Loggia": {
+    "spandrel": {
+     "render": {
+      "window": [
+       2.56,
+       3.49
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     }
+    },
+    "rightBearing": {
+     "Loggia": {
+      "samples": 1131,
+      "upperMiss": 0,
+      "lowerMiss": 0,
+      "separated": 0,
+      "gapMM": [
+       -167.121,
+       -10.568
+      ]
+     },
+     "QuayRespond": {
+      "samples": 1131,
+      "upperMiss": 0,
+      "lowerMiss": 0,
+      "separated": 0,
+      "gapMM": [
+       -11.845,
+       -9.738
+      ]
+     }
+    }
+   },
+   "Colonnade": {
+    "spandrel": {
+     "render": {
+      "window": [
+       2.27,
+       3.35
+      ],
+      "stepMM": 0.25,
+      "rays": 15617,
+      "missed": 0,
+      "lines": 0,
+      "maxOpenMM": 0.0
+     }
+    },
+    "rightBearing": {
+     "Colonnade": {
+      "samples": 1131,
+      "upperMiss": 0,
+      "lowerMiss": 0,
+      "separated": 0,
+      "gapMM": [
+       -108.218,
+       -88.782
+      ]
+     },
+     "Order": {
+      "samples": 1131,
+      "upperMiss": 0,
+      "lowerMiss": 0,
+      "separated": 0,
+      "gapMM": [
+       -107.733,
+       -88.853
+      ]
+     },
+     "MarketR": {
+      "samples": 1131,
+      "upperMiss": 0,
+      "lowerMiss": 0,
+      "separated": 0,
+      "gapMM": [
+       -108.495,
+       -91.174
+      ]
+     }
+    }
+   },
+   "Order": {
+    "spaceMM": 2457.885,
+    "supports": [
+     {
+      "axis": 0,
+      "render": {
+       "rays": 361,
+       "missed": 0,
+       "undersideMM": [
+        0.0,
+        0.0
+       ]
+      },
+      "collision": {
+       "rays": 361,
+       "missed": 0,
+       "undersideMM": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    ]
+   },
+   "Twyllbek": {
+    "spaceMM": 537.838,
+    "supports": [
+     {
+      "axis": -1.97,
+      "render": {
+       "rays": 361,
+       "missed": 0,
+       "undersideMM": [
+        -594.158,
+        -593.057
+       ]
+      },
+      "collision": {
+       "rays": 361,
+       "missed": 0,
+       "undersideMM": [
+        -592.5,
+        -592.5
+       ]
+      }
+     },
+     {
+      "axis": 1.97,
+      "render": {
+       "rays": 361,
+       "missed": 0,
+       "undersideMM": [
+        -592.075,
+        -591.332
+       ]
+      },
+      "collision": {
+       "rays": 361,
+       "missed": 0,
+       "undersideMM": [
+        -592.5,
+        -592.5
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "probes": "Local metres, paired stock. Wall and rail through-rays along +Y. Road samples down to -0.19 with a 10 m follow-up. 161 transverse stations in declared windows. Widths are consecutive miss counts times sample pitch across \u00b112 mm. Collision means raw boxes. No converted shape or runtime assertion.",
+  "controls": "Arch repeats require a terminal support from their host. Orders and lancets are deliberately spaced. Terrace collision can end short of the crown along the full run. Near Ropewalk has intentional plank drainage.",
+  "alerts": []
+ }
+}

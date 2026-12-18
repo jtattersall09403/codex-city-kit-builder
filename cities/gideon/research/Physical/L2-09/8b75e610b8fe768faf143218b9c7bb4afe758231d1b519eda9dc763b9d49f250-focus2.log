@@ -1,0 +1,88 @@
+test_draft_slots (test_court.Records.test_draft_slots) ... ok
+test_layers (test_court.Records.test_layers) ... ok
+test_lead_pockets_face_into_recess (test_court.Records.test_lead_pockets_face_into_recess) ... ok
+test_stairs (test_court.Records.test_stairs) ... ok
+test_fail_without_partial_output (test_court_market.CourtMarket.test_fail_without_partial_output) ... ok
+test_joint (test_court_market.CourtMarket.test_joint) ... ok
+test_split_and_recover (test_court_market.CourtMarket.test_split_and_recover) ... ok
+test_cut_bands (test_court_support.CourtSupport.test_cut_bands) ... ok
+test_open_joints (test_court_support.CourtSupport.test_open_joints) ... ok
+test_seams (test_flight_beds.FlightBeds.test_seams) ... ok
+test_invalid (test_flights.Fixture.test_invalid) ... ok
+test_wrap (test_flights.Fixture.test_wrap) ... ok
+test_order (test_phases.Phases.test_order) ... ok
+test_retained_milestone_and_specific_regression (test_phases.Phases.test_retained_milestone_and_specific_regression) ... ok
+test_guard_compares_decoded_rgb_and_reports_accepted_pairs (test_material_cuts.ReliefGuard.test_guard_compares_decoded_rgb_and_reports_accepted_pairs) ... ok
+test_only_exact_declared_substrates_can_share (test_material_cuts.ReliefGuard.test_only_exact_declared_substrates_can_share) ... ok
+test_retained_rating_and_replay (test_work_recheck.WorkRecheck.test_retained_rating_and_replay) ... ok
+test_viewer_labels_and_filter (test_work_recheck.WorkRecheck.test_viewer_labels_and_filter) ... ok
+test_geometry_scope (test_stock_batch.Batches.test_geometry_scope) ... ok
+test_protect (test_stock_batch.Batches.test_protect) ... ok
+test_registration (test_stock_batch.Batches.test_registration) ... ok
+test_actual_entry_sweep (test_site_export.SiteTransfer.test_actual_entry_sweep) ... ok
+test_collision_transform (test_site_export.SiteTransfer.test_collision_transform) ... ok
+test_duplicate_names (test_site_export.SiteTransfer.test_duplicate_names) ... ok
+test_move_and_rotate (test_site_export.SiteTransfer.test_move_and_rotate) ... ok
+test_owner_and_repeated_reserves (test_site_export.SiteTransfer.test_owner_and_repeated_reserves) ... ok
+test_reject_partial_builds (test_site_export.SiteTransfer.test_reject_partial_builds) ... ok
+test_room_links (test_site_export.SiteTransfer.test_room_links) ... ok
+test_independent_masks_and_inconsistent_pigment (test_finish_handoff.MatchedFinish.test_independent_masks_and_inconsistent_pigment) ... glaze roughness [0.335 0.335 0.335]
+ok
+test_stale_roughness_rejected_before_publication (test_finish_handoff.MatchedFinish.test_stale_roughness_rejected_before_publication) ... basalt roughness [0.673 0.673 0.673]
+basalt roughness [0.658 0.658 0.732]
+ok
+test_leaf_alpha (test_compose_preview.Preview.test_leaf_alpha) ... ok
+test_named_camera (test_compose_preview.Preview.test_named_camera) ... ok
+test_shared_urls_and_transformed_bounds (test_compose_preview.Preview.test_shared_urls_and_transformed_bounds) ... ok
+test_unavailable_asset_or_invalid_url (test_compose_preview.Preview.test_unavailable_asset_or_invalid_url) ... ok
+test_bounds (test_cell_plan.Planning.test_bounds) ... ok
+test_disjoint_shape (test_cell_plan.Planning.test_disjoint_shape) ... ok
+test_links (test_cell_plan.Planning.test_links) ... ok
+test_shadow_and_radius (test_cell_plan.Planning.test_shadow_and_radius) ... ok
+test_hatch_and_states (test_cell_plan.Trial.test_hatch_and_states) ... ok
+test_multilevel_visibility (test_cell_plan.Trial.test_multilevel_visibility) ... ok
+test_stale_geometry (test_cell_plan.Trial.test_stale_geometry) ... ok
+test_far_pitch (test_pan_distant.DistantCovers.test_far_pitch) ... ok
+test_near_invariant (test_pan_distant.DistantCovers.test_near_invariant) ... ok
+test_custom_gate (test_identity_kit.Identity.test_custom_gate) ... ok
+test_foreign_support (test_identity_kit.Identity.test_foreign_support) ... ok
+test_independent_role (test_identity_kit.Identity.test_independent_role) ... ok
+test_new_patron_independent_of_standard (test_identity_kit.Identity.test_new_patron_independent_of_standard) ... ok
+test_seal_witness_both_cuts (test_identity_kit.Identity.test_seal_witness_both_cuts) ... ok
+test_service_owner (test_identity_kit.Identity.test_service_owner) ... ok
+test_keep_declared_carriers_and_rails (test_identity_transfer.IdentityTransfer.test_keep_declared_carriers_and_rails) ... ok
+test_panel_must_match_attribution_if_indexed (test_identity_transfer.IdentityTransfer.test_panel_must_match_attribution_if_indexed) ... ok
+test_proxy_site_ids (test_identity_transfer.IdentityTransfer.test_proxy_site_ids) ... ok
+test_removing_arms_keeps_the_same_gate (test_identity_transfer.IdentityTransfer.test_removing_arms_keeps_the_same_gate) ... ok
+test_interior_pose_and_stale_geometry (test_banners.BannerInventory.test_interior_pose_and_stale_geometry) ... ok
+test_mount_is_distinct_from_carrier_and_candidate (test_banners.BannerInventory.test_mount_is_distinct_from_carrier_and_candidate) ... ok
+test_real_constructor_replays (test_banners.BannerInventory.test_real_constructor_replays) ... ok
+test_blank_niche (test_motifs.History.test_blank_niche) ... ok
+test_dossier_boundary (test_motifs.History.test_dossier_boundary) ... ok
+test_fail_closed (test_motifs.History.test_fail_closed) ... ok
+test_readback (test_motifs.History.test_readback) ... ok
+test_gate_and_plinth (test_gate_trace.GateTrace.test_gate_and_plinth) ... ok
+test_anchor (test_paver.Paver.test_anchor) ... ok
+test_crowns (test_paver.Paver.test_crowns) ... ok
+test_invalid (test_fired_stock.FiredTests.test_invalid) ... ok
+test_open_fittings (test_fired_stock.FiredTests.test_open_fittings) ... ok
+test_sections (test_fired_stock.FiredTests.test_sections) ... ok
+test_fitted_hem (test_roof.FittedAprons.test_fitted_hem) ... ok
+test_arch_and_shaft_byte_identical (test_stock_surfaces.Surfaces.test_arch_and_shaft_byte_identical) ... ok
+test_cut_variants_and_levels (test_stock_surfaces.Surfaces.test_cut_variants_and_levels) ... ok
+test_distant_simplification (test_stock_surfaces.Surfaces.test_distant_simplification) ... ok
+test_hull_hardware_and_skins (test_stock_surfaces.Surfaces.test_hull_hardware_and_skins) ... ok
+test_raw_counts_and_same_material_unknown (test_stock_surfaces.Surfaces.test_raw_counts_and_same_material_unknown) ... ok
+test_sheet_counts_ignore_intervening_fasteners (test_stock_surfaces.Surfaces.test_sheet_counts_ignore_intervening_fasteners) ... ok
+test_skew_pan_courses (test_stock_surfaces.Surfaces.test_skew_pan_courses) ... ok
+test_guided_normals (test_surface_motifs.Registration.test_guided_normals) ... ok
+test_metric_repeat (test_surface_motifs.Registration.test_metric_repeat) ... ok
+test_painted_roll (test_surface_motifs.Registration.test_painted_roll) ... ok
+test_counts (test_stock_roles.Roles.test_counts) ... ok
+test_reject_noncallable (test_stock_roles.Roles.test_reject_noncallable) ... ok
+test_related_and_distinct (test_stock_roles.Roles.test_related_and_distinct) ... ok
+
+----------------------------------------------------------------------
+Ran 80 tests in 38.230s
+
+OK

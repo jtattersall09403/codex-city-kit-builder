@@ -1,0 +1,82 @@
+{
+  "delta": [
+    8761.25,
+    -12461.5,
+    819.75
+  ],
+  "exterior": {
+    "refs": {
+      "count": 52,
+      "maxShiftError": 0.0
+    },
+    "sockets": {
+      "count": 83,
+      "maxShiftError": 1.1368683772161603e-13
+    }
+  },
+  "links": [
+    {
+      "address": "North/Cloth/entry.1",
+      "exterior": "Reach/2dd50bdc7adbd513",
+      "interior": "Reach/8550d001e7edab95",
+      "shell": "HomeNorth__Cloth",
+      "arrival": {
+        "position": [
+          112.0,
+          -141.96000000000004,
+          2.24
+        ],
+        "yaw": 0
+      },
+      "approach": [
+        8551.11,
+        -12367.98,
+        913.9
+      ]
+    },
+    {
+      "address": "North/Stone/entry.1",
+      "exterior": "Reach/3baf471f4661e443",
+      "interior": "Reach/deef1984e335761c",
+      "shell": "HomeNorth__Stone",
+      "arrival": {
+        "position": [
+          112.0,
+          -141.96000000000004,
+          2.24
+        ],
+        "yaw": 0
+      },
+      "approach": [
+        8909.51,
+        -12099.18,
+        913.9
+      ]
+    },
+    {
+      "address": "North/Stone/gallery.1",
+      "exterior": "Reach/308f50b04727944f",
+      "interior": "Reach/ad197eccaf4413e9",
+      "shell": "HomeNorth__Stone"
+    }
+  ],
+  "interior": {
+    "HomeNorth__Cloth": {
+      "refs": 2,
+      "sockets": 10,
+      "eyes": 2,
+      "zeroRoot": true
+    },
+    "HomeNorth__Stone": {
+      "refs": 3,
+      "sockets": 17,
+      "eyes": 29,
+      "zeroRoot": true,
+      "galleryApproachMetres": [
+        1.2246467991473532e-16,
+        1.0,
+        0.0
+      ]
+    }
+  }
+}

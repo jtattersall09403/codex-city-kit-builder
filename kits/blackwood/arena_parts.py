@@ -66,13 +66,13 @@ def link(A,start,count,rear,registry=None):
 def court(A,runs=None,links=()):
  """Full circuit including its paired gate routes and any fitted rear returns."""
  if runs is None:runs=[dict(start=9,uses=['gate']),dict(start=24,uses=['shop','bench','forge','gate','draper','trough'])]
+ runs=list(rings.scheduled(runs))
  used=set()
  A('Arena')
  for run in runs:
   rings.stalls(A,**run)
   for i in range(len(run['uses'])):
    j=(run['start']+i)%36
-   if j in used:raise ValueError('overlapping stall runs')
    used.add(j)
  if not used.issuperset({9,27}):raise ValueError('provide both gate bays')
  for fit in links:

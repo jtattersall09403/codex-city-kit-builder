@@ -409,13 +409,23 @@ def hearth(f,run,cross,levels,bread):
    for a in range(pieces):
     B('smoked' if j>3 else 'fired',((a+.5)/pieces-.5)*.972,.294,.224+j*.178,.972/pieces-.006,.032,.17,.004)
 
-def vent(f,x,y):
+def vent(f,x,y,*,levels=2):
  # The narrow smoke room draws through a clay-lined rear exhaust into the loft.
  B=f.box
  B('brick',x,1.429,1.486,.766,.223,2.972,.007,True)
  B('shadow',x,1.301,1.593,.583,.059,.606,.005)
  for j in (-2,-1,0,1,2):B('iron',x+.112*j,1.257,1.592,.036,.061,.655,.004)
  for z in (1.285,1.902):B('patina',x,1.278,z,.816,.184,.104,.009)
+ if levels>2:
+  # Continue up the rear pier beside the intermediate flights. Turn
+  # to the roof socket only above the highest occupied landing.
+  u=x-.756
+  z=levels*H-1.015
+  f.beam('brick',(x,1.39,2.747),(u,1.346,3.221),.316,.306,.008)
+  B('brick',u,1.346,(z+3.096)/2,.345,.313,z-3.096,.008,True)
+  f.beam('brick',(u,1.346,z-.11),(x,y,z+.76),.323,.312,.008)
+  B('brick',x,y,z+.831,.375,.331,.394,.01,True)
+  return
  f.beam('brick',(x,1.431,2.766),(x,y,3.294),.337,.333,.007)
  B('brick',x,y,5.029,.375,.331,3.569,.01,True)
 
@@ -551,11 +561,13 @@ def craft(f,t,narrow,rank,under):
    B('iron',0,.185,1.913,w+.266,.105,.071,.009)
    for i in (-2,-1,0,1,2):f.beam('iron',(i*w/5,.185,1.919),(i*w/5,.367,1.881),.036,rounds=6)
 
-def warp(f):
+def warp(f,*,hand=1):
  # The weave interaction has its own floor envelope. Two posts carry the
  # winding rails at the blank end, clear of the shuttle and egress.
  B=f.box
- with f.at(1.476,1.682,0,pi/2):
+ # On the left work bay the flue occupies the wall. Set the upright
+ # inboard of the masonry and turn the winding rails toward the loom.
+ with f.at(1.476 if hand>0 else -.725,1.682,0,hand*pi/2):
   for s in (-1,1):
    x=s*1.109
    B('oak',x,.257,1.581,.143,.208,3.171,.009,True)
@@ -596,7 +608,7 @@ def warp(f):
   f.beam('cedar',(x,.148,.44),(x,.363,.781),.081,.079,.008)
   B('iron',x,.207,.412,.107,.127,.049,.003)
 
-def dyehouse(f):
+def dyehouse(f,*,hand=1):
  # An open masonry seat with an iron bearing ring, sized to receive a
  # separate copper kettle. A trapped stone drain follows the wet edge.
  B=f.box
@@ -624,17 +636,21 @@ def dyehouse(f):
    x,y,z=p(a);f.turn('bronze',x,y,[(z-.018,.019),(z+.049,.017)],6)
  B('basalt',.11,.234,.282,1.538,.218,.536,.012,True)
  B('patina',.077,.234,.565,1.637,.247,.104,.017)
- B('shadow',-.754,.946,.017,.191,1.487,.014)
- for s in (-1,1):B('iron',-.754+s*.091,.946,.032,.021,1.524,.029,.004)
- for i in range(26):B('iron',-.754,.246+i*.056,.031,.19,.018,.028,.004)
+ # Turn only the wet channel toward the open side of the work bay.
+ # Keep the copper seat and its registration socket at the same datum.
+ if hand not in (-1,1):raise ValueError('dyer drain hand')
+ def channel(x):return x if hand==1 else 2*.108-x
+ B('shadow',channel(-.754),.946,.017,.191,1.487,.014)
+ for s in (-1,1):B('iron',channel(-.754+s*.091),.946,.032,.021,1.524,.029,.004)
+ for i in range(26):B('iron',channel(-.754),.246+i*.056,.031,.19,.018,.028,.004)
  # Turn the runoff channel along the toe of the step towards the yard.
- B('shadow',-1.469,1.606,.017,1.229,.192,.014)
- for s in (-1,1):B('iron',-1.469,1.606+s*.091,.032,1.238,.021,.029,.004)
- for i in range(22):B('iron',-.888-i*.056,1.606,.031,.018,.19,.028,.004)
+ B('shadow',channel(-1.469),1.606,.017,1.229,.192,.014)
+ for s in (-1,1):B('iron',channel(-1.469),1.606+s*.091,.032,1.238,.021,.029,.004)
+ for i in range(22):B('iron',channel(-.888-i*.056),1.606,.031,.018,.19,.028,.004)
  for x,y in ((-.754,.275),(-.754,1.577),(-2.024,1.606)):
   for s in (-1,1):
    xx,yy=(x,y+.089*s) if x<-1 else (x+.089*s,y)
-   f.turn('bronze',xx,yy,[(.041,.017),(.054,.015)],6)
+   f.turn('bronze',channel(xx),yy,[(.041,.017),(.054,.015)],6)
  f.socket('kettle',.108,.871,.339)
 
 def sprig(f,x,y,z,size=.39):

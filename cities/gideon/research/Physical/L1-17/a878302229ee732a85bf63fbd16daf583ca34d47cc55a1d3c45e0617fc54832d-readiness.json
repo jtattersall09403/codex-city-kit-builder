@@ -1,0 +1,63 @@
+{
+ "captures": {
+  "HighHuddle": {
+   "geo": {
+    "pending": 0,
+    "active": 0,
+    "resident": 31,
+    "decodedMiB": 29,
+    "budgetMiB": 192,
+    "limited": 0,
+    "receivedBytes": 13264914,
+    "version": 31,
+    "failed": []
+   },
+   "t": {
+    "ready": true,
+    "loaded": 76,
+    "wanted": 76,
+    "failed": 0,
+    "lost": false,
+    "pending": false,
+    "active": 0,
+    "finished": 75,
+    "total": 75,
+    "allocatedMiB": 378,
+    "budgetMiB": 448
+   },
+   "hash": "#HighHuddle",
+   "load": true,
+   "tri": 495559
+  },
+  "Huddle": {
+   "geo": {
+    "pending": 0,
+    "active": 0,
+    "resident": 42,
+    "decodedMiB": 34,
+    "budgetMiB": 192,
+    "limited": 0,
+    "receivedBytes": 16292761,
+    "version": 42,
+    "failed": []
+   },
+   "t": {
+    "ready": true,
+    "loaded": 76,
+    "wanted": 76,
+    "failed": 0,
+    "lost": false,
+    "pending": false,
+    "active": 0,
+    "finished": 41,
+    "total": 41,
+    "allocatedMiB": 433,
+    "budgetMiB": 448
+   },
+   "hash": "#Huddle",
+   "load": true,
+   "tri": 607994
+  }
+ },
+ "errors": []
+}

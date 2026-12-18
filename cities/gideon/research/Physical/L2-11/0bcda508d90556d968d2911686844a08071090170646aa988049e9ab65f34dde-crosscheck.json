@@ -1,0 +1,213 @@
+{
+ "sameNames": 1109,
+ "identicalNIF": 1109,
+ "changed": [],
+ "removed": [
+  [
+   0,
+   "ARGGidIvy_5c07df8e4"
+  ],
+  [
+   0,
+   "ARGGidIvy_74264a15b"
+  ],
+  [
+   0,
+   "ARGGidIvy_74dce0682"
+  ],
+  [
+   0,
+   "ARGGidIvy_90ddea1f3"
+  ],
+  [
+   0,
+   "ARGGidIvy_a90afbc39"
+  ],
+  [
+   0,
+   "ARGGidIvy_f3ad4ed8d"
+  ],
+  [
+   0,
+   "ARGGidIvy_fb7b32cba"
+  ]
+ ],
+ "added": [
+  [
+   0,
+   "ARGGidIvy_0a30892c9"
+  ],
+  [
+   0,
+   "ARGGidIvy_0f623650f"
+  ],
+  [
+   0,
+   "ARGGidIvy_1a2ddaed0"
+  ],
+  [
+   0,
+   "ARGGidIvy_23a017158"
+  ],
+  [
+   0,
+   "ARGGidIvy_69fd6b942"
+  ],
+  [
+   0,
+   "ARGGidIvy_6ae96dd34"
+  ],
+  [
+   0,
+   "ARGGidIvy_d4ec41256"
+  ]
+ ],
+ "directlyMatched": 18,
+ "growthByteDifference": 0,
+ "topTrialCosts": {
+  "near": {
+   "tri": [
+    [
+     564996,
+     "449",
+     "precinct"
+    ],
+    [
+     513593,
+     "405",
+     "market-row"
+    ],
+    [
+     427503,
+     "465",
+     "quay"
+    ],
+    [
+     421297,
+     "73",
+     "quay"
+    ]
+   ],
+   "shapes": [
+    [
+     735,
+     "405",
+     "market-row"
+    ],
+    [
+     731,
+     "181",
+     "row"
+    ],
+    [
+     661,
+     "180",
+     "row"
+    ],
+    [
+     635,
+     "432",
+     "arena"
+    ]
+   ],
+   "coll": [
+    [
+     9048,
+     "126",
+     "ruins"
+    ],
+    [
+     8268,
+     "449",
+     "precinct"
+    ],
+    [
+     7512,
+     "118",
+     "ruins"
+    ],
+    [
+     7500,
+     "172",
+     "watchwalk"
+    ]
+   ]
+  },
+  "far": {
+   "tri": [
+    [
+     74412,
+     "173",
+     "watchwalk"
+    ],
+    [
+     58156,
+     "172",
+     "watchwalk"
+    ],
+    [
+     56500,
+     "405",
+     "market-row"
+    ],
+    [
+     52612,
+     "170",
+     "watchwalk"
+    ]
+   ],
+   "shapes": [
+    [
+     615,
+     "405",
+     "market-row"
+    ],
+    [
+     603,
+     "432",
+     "arena"
+    ],
+    [
+     544,
+     "435",
+     "arena-house"
+    ],
+    [
+     541,
+     "181",
+     "row"
+    ]
+   ],
+   "coll": [
+    [
+     0,
+     "99",
+     "landing"
+    ],
+    [
+     0,
+     "98",
+     "landing"
+    ],
+    [
+     0,
+     "97",
+     "landing"
+    ],
+    [
+     0,
+     "96",
+     "landing"
+    ]
+   ]
+  }
+ },
+ "hashes": {
+  "refit_transfer.py": "451193615fa43a63d9b746fa7480ea8c80c2944fe75f16dcebbd46c78e30f0a3",
+  "focus.json": "8fa8f64a3e44a1c306a14f1a08ec940882d18d292e41421b5092e74e96ca7d2c",
+  "current/manifest.json": "ada9228e24eca32b09c9c32dba63f5bed81cab6fa15fdfbeafa1d6ce03966366",
+  "current/coverage.json": "276faf4f9567180702edf332312163d236ddf52b4a9cab10f73829c9428aec6a",
+  "current/frames.gz": "45e5ac9a810caa2156b471aca0d2c5eacebb864e763a64c49271a2da138bfe71",
+  "current/stream.gz": "d453ef85a158f3495701d5b2853fc0b17419f526ba3683d343ece560146cd6cc"
+ }
+}

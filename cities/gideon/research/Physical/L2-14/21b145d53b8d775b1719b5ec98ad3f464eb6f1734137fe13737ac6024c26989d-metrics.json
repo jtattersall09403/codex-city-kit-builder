@@ -1,0 +1,214 @@
+{
+ "far": {
+  "groups": {
+   "flags": 150,
+   "oldstone": 130,
+   "ochre": 64,
+   "glaze": 11,
+   "patina": 208,
+   "freestone": 198,
+   "iron": 64,
+   "ivory": 82,
+   "quarry": 53,
+   "splash": 64,
+   "oak": 80,
+   "ashlar": 57,
+   "endgrain": 75,
+   "fired": 20,
+   "bronze": 51,
+   "basalt": 119,
+   "worn": 75,
+   "amber": 12,
+   "leafcards": 10,
+   "damp": 6,
+   "wet": 14,
+   "shadow": 7,
+   "brick": 20,
+   "plaster": 16,
+   "drift": 16,
+   "cedar": 16
+  },
+  "triangles": 129390,
+  "pairs": 1618
+ },
+ "proposed": {
+  "groups": {
+   "worn": 114,
+   "patina": 247,
+   "basalt": 147,
+   "freestone": 208,
+   "ivory": 91,
+   "oldstone": 130,
+   "flags": 25,
+   "ochre": 64,
+   "glaze": 11,
+   "iron": 64,
+   "quarry": 53,
+   "splash": 64,
+   "oak": 80,
+   "ashlar": 57,
+   "endgrain": 75,
+   "fired": 20,
+   "bronze": 51,
+   "amber": 12,
+   "leafcards": 10,
+   "damp": 6,
+   "wet": 14,
+   "shadow": 7,
+   "brick": 20,
+   "plaster": 16,
+   "drift": 16,
+   "cedar": 16
+  },
+  "triangles": 129390,
+  "pairs": 1618
+ },
+ "keys": 36,
+ "placements": 125,
+ "materials": [
+  "basalt",
+  "freestone",
+  "ivory",
+  "patina",
+  "worn"
+ ],
+ "browserVisible": {
+  "Roof": {
+   "Square-0-worn": {
+    "pixels": 47307,
+    "mean": 83.03
+   },
+   "Square-1-patina": {
+    "pixels": 50999,
+    "mean": 106.89
+   },
+   "Square-2-worn": {
+    "pixels": 49527,
+    "mean": 82.87
+   },
+   "Square-3-patina": {
+    "pixels": 41183,
+    "mean": 108.07
+   },
+   "Square-4-basalt": {
+    "pixels": 1931,
+    "mean": 60.38
+   },
+   "Square-5-freestone": {
+    "pixels": 18049,
+    "mean": 138.1
+   },
+   "Square-6-patina": {
+    "pixels": 1815,
+    "mean": 102.69
+   },
+   "Square-7-worn": {
+    "pixels": 896,
+    "mean": 79.66
+   },
+   "Dais-0-basalt": {
+    "pixels": 2137,
+    "mean": 99.46
+   },
+   "Dais-1-ivory": {
+    "pixels": 9116,
+    "mean": 206.3
+   },
+   "Dais-2-patina": {
+    "pixels": 10487,
+    "mean": 141.1
+   },
+   "Dais-3-worn": {
+    "pixels": 9271,
+    "mean": 104.82
+   },
+   "Dais-4-basalt": {
+    "pixels": 4500,
+    "mean": 88.04
+   }
+  },
+  "FarRoof": {
+   "Square-0-worn": {
+    "pixels": 47307,
+    "mean": 111.51
+   },
+   "Square-1-patina": {
+    "pixels": 50999,
+    "mean": 114.23
+   },
+   "Square-2-worn": {
+    "pixels": 49527,
+    "mean": 111.7
+   },
+   "Square-3-patina": {
+    "pixels": 41183,
+    "mean": 114.62
+   },
+   "Square-4-basalt": {
+    "pixels": 1931,
+    "mean": 81.54
+   },
+   "Square-5-freestone": {
+    "pixels": 18049,
+    "mean": 120.93
+   },
+   "Square-6-patina": {
+    "pixels": 1815,
+    "mean": 109.42
+   },
+   "Square-7-worn": {
+    "pixels": 896,
+    "mean": 119.37
+   },
+   "Dais-0-basalt": {
+    "pixels": 2137,
+    "mean": 152.51
+   },
+   "Dais-1-ivory": {
+    "pixels": 9116,
+    "mean": 155.16
+   },
+   "Dais-2-patina": {
+    "pixels": 10487,
+    "mean": 151.66
+   },
+   "Dais-3-worn": {
+    "pixels": 9271,
+    "mean": 148.84
+   },
+   "Dais-4-basalt": {
+    "pixels": 4500,
+    "mean": 146.28
+   }
+  }
+ },
+ "ddsDiagnostic": {
+  "Near bands \u00b7 rest distant": {
+   "meanY": [
+    98.76,
+    120.45,
+    97.79,
+    119.98
+   ],
+   "mae": 0.0
+  },
+  "Distant \u00b7 original": {
+   "meanY": [
+    132.56,
+    132.17,
+    131.41,
+    130.68
+   ],
+   "mae": 27.6498
+  },
+  "Distant \u00b7 proposed": {
+   "meanY": [
+    98.65,
+    121.47,
+    97.64,
+    120.81
+   ],
+   "mae": 10.3544
+  }
+ }
+}

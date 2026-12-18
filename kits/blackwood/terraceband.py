@@ -235,7 +235,16 @@ def cover(f,b):
                 cuts=[(-1.621,flue[1]-.291),(flue[1]+.291,None)]
             for a,c in cuts:
                 line=[(x,a),(y,a),(y,c or b.y(y)-EDGE),(x,c or b.y(x)-EDGE)]
-                f.loft('clay' if f.lod else 'smoked', [[(u,v,b.z(v)+h)for u,v in line]for h in (-.141,.031)])
+                far=roofing.distant_map(f)
+                f.loft(far if f.lod else 'smoked', [[(u,v,b.z(v)+h)for u,v in line]for h in (-.141,.031)])
+                if f.lod and far=='fired':
+                    # Reuse the actual chimney cut and bent gutter. Local X
+                    # reverses on the back pitch and Y climbs to the ridge.
+                    edge=max(line[2][1],line[3][1])
+                    lower=tuple((edge-p[1])*scale for p in line[2:4])
+                    up=np.array([[-1.,0,0],[0,-1/scale,b.pitch/scale],[0,b.pitch/scale,1/scale]])
+                    with f.at((x+y)/2,edge,b.z(edge),axes=up):
+                        roofing._far_pans(f,(edge-a)*scale,width=y-x,lower=lower,spacing=TILE)
     if flue:
         X,Y=flue
         f.socket('flue',X,Y,b.z(Y)-.27)

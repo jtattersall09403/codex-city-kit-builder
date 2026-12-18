@@ -22,6 +22,11 @@ def _boards(f,a,c,count):
    uv=[(point[1]+shift[h],point[0]) for point,h in zip(face,(k,k+1,k+1,k))]
    f.face('drift',face,(.143*j,.317*j),uv=uv)
 
+def stem_tie(l):
+ # The hooded ferry's last hoop requires an outward lead. The line
+ # seats on the forward quadrant of the slanted stem binding.
+ return (.156,-.042,.85) if l==8.067 else (.072,0.,.694)
+
 def dugout(f,l=6.32,b=1.31):
  n=18 if not f.lod else 10
  def station(t):
@@ -47,6 +52,13 @@ def dugout(f,l=6.32,b=1.31):
    f.beam('drift',(0,0,.491),(.217*s,0,.894),.132,rounds=7)
    f.beam('lozenge',(.205*s,0,.842),(.096*s,0,1.067),.128,rounds=6)
    binding(f,0,0,.363,.117)
+   if l<10:
+    u,v,w=stem_tie(l)
+    f.socket('bitt',s*u,v,w-.069)
+    if not f.lod:
+     p,h,R=f._beam_frame((0,0,.491),(.217*s,0,.894))
+     with f.at(*p,axes=R):
+      binding(f,0,0,h*(w-.56)/.403-.044,.071,2,seat=.056)
  for t in [-.727,-.332,0,.332,.727]:
   p=station(t)
   f.beam('drift',p[5],p[6],.024 if f.lod else .052,.078)
@@ -76,6 +88,12 @@ def raft(f):
   for s in (-1,1):
    for k in [-1,0,1]:f.beam('cord',(s*1.407+k*.052,y-.093,.243),(s*1.407+k*.052,y+.093,-.121),.049,rounds=6)
  for x in [-1.407,1.407]:f.beam('oak',(x,-.792,.144),(x,.792,.144),.143,rounds=7)
+ for s in (-1,1):
+  for t in (-1,1):
+   f.socket('bitt',s*1.407,t*.716,.201)
+   if not f.lod:
+    with f.at(s*1.407,t*.736,.144,axes=np.array([[1,0,0],[0,0,-1],[0,1,0]])):
+     binding(f,0,0,-.044,.076,2,seat=.06)
  _raft_mat(f)
  f.hit(.033,0,.013,3.75,1.45,.284)
 def deck(f):
@@ -97,6 +115,7 @@ def deck(f):
   for x in [-3.68,-2.89,-.815,1.93,3.68]:
    f.turn('drift',x,y,[(.64,.087),(1.302,.078)],8)
    binding(f,x,y,.99,.091,3)
+   if abs(x)==3.68 and y>0:f.socket('bitt',x,y,1.104)
   for x,u in [(-3.68,-2.89),(-2.89,-.815),(-.815,1.93),(1.93,3.68)]:
    if y>0 and u==-.815:continue
    f.beam('drift',(x,y,1.052),(u,y,1.052),.102,rounds=7)
@@ -185,11 +204,13 @@ def reedcabin(f):
  for i in range(13):B('oak',0,.48+i*.219,4.003,1.984,.208,.044,.005)
  f.socket('load',0,-.099,0)
 def cleat(f):
+ f.socket('bitt',0,0,.349)
  f.turn('drift',0,0,[(-6.4,.169),(.52,.118),(.61,.106)],9)
  binding(f,0,0,.258,.135,4)
 def register_parts(lib):
  lib.update(Slip=slip,Canoe=dugout,Float=lambda f:dugout(f,10.25,1.637),TailRaft=raft,ReedCabin=reedcabin,TwinDeck=deck,Stake=cleat)
 def install(lib,put,at,boats,ties):
+ from portcraft import CRAFT
  register_parts(lib)
  name='Tide-Born visitor'
  x,y=-99.41,11.59
@@ -215,7 +236,7 @@ def install(lib,put,at,boats,ties):
    U,V=around(u,0 if canoe else .77,a);X,Y=around(u,v,a)
    anchors.append(((x+U,y+V,.502 if canoe else .211),(x+X,y+Y,.349)))
   ties(name,anchors)
-  boats.append(dict(name=name,type=k,landing=[kx+5.78*cos(t),ky+5.78*sin(t),.462],centre=[x,y,0],yaw=a,length=6.32 if canoe else 4,beam=1.31 if canoe else 1.52,draft=.337 if canoe else .092))
+  boats.append(dict(name=name,type=k,landing=[kx+5.78*cos(t),ky+5.78*sin(t),.462],centre=[x,y,0],yaw=a,length=CRAFT[k][0],beam=CRAFT[k][1],draft=CRAFT[k][2]))
 def slip(f):
  # from a 2.622 m boardwalk. Upper end overlaps the knot, lower end seats just above the water.
  for j in range(12):

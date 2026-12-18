@@ -129,16 +129,31 @@ def game(key):
  p=profiles[substrate(key)]
  return (p.gloss,p.strength)
 
+def refreshed_fields():
+ # These public recipes derive wear from the current colour and relief.
+ # Other stocks can supply authored masks, including masked leaf sheets.
+ return ('freestone','ivory','basalt','leaf','amber','glaze','madder','shadow','moss','ashlar','flags')
+
+def check_roughness(key):
+ if key not in refreshed_fields():return
+ from PIL import Image
+ path=Path('materials')/(key+'_r.png')
+ expected,_=roughness(key)
+ with Image.open(path) as actual:
+  if actual.mode!='L' or actual.size!=expected.size or actual.tobytes()!=expected.tobytes():
+   raise ValueError(f'{key} stale roughness. Restore matching colour, normal and roughness together, or run finish.bake({key!r}) on the current native channels.')
+
 def game_mask(key):
  from PIL import Image
  p=profiles[key]
  path=Path('materials')/(key+'_r.png')
  if not path.exists():raise FileNotFoundError(f'Run src/finish.py to build {path}')
+ check_roughness(key)
  # SSE uses specular amplitude in tangent normal alpha. Do not pack roughness there.
  lut=[round(p.dark+(p.bright-p.dark)*min(1,max(0,(p.rough-i/255)/(p.rough-p.smooth)))) for i in range(256)]
  return Image.open(path).convert('L').point(lut)
 
-def bake(key):
+def roughness(key):
  import numpy as np
  from PIL import Image
  p=profiles[key]
@@ -173,6 +188,11 @@ def bake(key):
  wear=np.clip(.81*wear+.19*mean(wear,1),0,1)
  r=p.rough-(p.rough-p.smooth)*wear
  im=Image.fromarray(np.rint(r*255).astype('uint8'))
+ return im,r
+
+def bake(key):
+ import numpy as np
+ im,r=roughness(key)
  im.save('materials/'+key+'_r.png',compress_level=2)
  im.save('atlas/'+key+'_r.webp',lossless=True,method=1)
  print(key,'roughness',np.round(np.percentile(r,[5,50,95]),3),flush=True)

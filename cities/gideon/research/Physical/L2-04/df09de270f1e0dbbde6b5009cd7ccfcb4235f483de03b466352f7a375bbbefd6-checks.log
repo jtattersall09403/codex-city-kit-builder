@@ -1,0 +1,16 @@
+Home24 {'raysPerEye': 16384, 'escaped': 0, 'nearestMetres': {'@arrival': 0.75479, 'Rise': 0.70347, 'Work': 0.54498, 'Entry': 0.73639, 'Loft': 0.6934, 'Drum0': 1.4705, 'Drum1': 1.39585}}
+bearing 0 [] clear
+Home24 render 61914 11 []
+Home24 collision 2184 11 []
+Home39 {'raysPerEye': 16384, 'escaped': 0, 'nearestMetres': {'@arrival': 0.75479, 'Hearth': 0.68839, 'Work': 0.5446, 'Entry': 0.36094, 'Craft': 0.96865, 'Drum0': 0.80806}}
+bearing 0 [] clear
+Home39 render 32619 6 []
+Home39 collision 972 6 []
+Home41 {'raysPerEye': 16384, 'escaped': 0, 'nearestMetres': {'@arrival': 0.57547, 'Hearth': 0.60725, 'Rise': 0.5697, 'Work': 0.54508, 'Entry': 0.36036, 'Craft': 0.54223, 'Loft': 0.69264, 'Drum1': 0.77718}}
+bearing 0 [] clear
+Home41 render 68407 9 []
+Home41 collision 1692 9 []
+SmithyShop {'raysPerEye': 16384, 'escaped': 0, 'nearestMetres': {'@arrival': 1.07224, 'Shop': 0.44074, 'Hot': 1.19763, 'Cold': 1.04943, 'Shutter': 0.63546, 'Vent': 1.43334, 'Ties': 0.69789, 'Service': 0.89051, 'Fuel': 1.52792}}
+bearing 0 [] clear
+SmithyShop render 63990 9 []
+SmithyShop collision 540 9 []

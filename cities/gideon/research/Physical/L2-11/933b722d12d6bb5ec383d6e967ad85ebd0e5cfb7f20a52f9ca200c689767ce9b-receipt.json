@@ -1,0 +1,105 @@
+{
+  "verifiedFiles": 253,
+  "sourceSHA256": "4b2670ff941b6a99745b797f1ed13a0ccd8fb948779a051a7e07153fdfaccb7c",
+  "placements": 35,
+  "nifs": 44,
+  "changedMeshes": [
+    "Sitef671264fe405_ARGGidPan1_lod_0"
+  ],
+  "doorPairs": 2,
+  "matchingIndependentRooms": 2,
+  "unchanged": [
+    "default atlas against original tools",
+    "default export NIF records and placements",
+    "all near and unrelated distant meshes",
+    "origin and local references, links, placements, sockets, reservations",
+    "both room transfers",
+    "recipe and CLI geometry",
+    "recipe and CLI fabrication"
+  ],
+  "wrongFabricationRejected": true,
+  "weatheredOakPlusFired": {
+    "nifs": 36,
+    "finishes": {
+      "weatheredOak": [
+        "Pan1"
+      ]
+    }
+  },
+  "fabrication": {
+    "profile": "game",
+    "surfaceDetail": "assembly",
+    "leafcardsRequested": true,
+    "exteriorLeafcards": false,
+    "materialIndexSHA256": "fcc8b7c22852b44d81b7a04d88b56d25fceca73cdc9c9f11166a4b0675f51461",
+    "firedRoofKeys": [
+      "Pan1"
+    ]
+  },
+  "base": {
+    "geometry": {
+      "city0.bin": "2d330f8791352a96869968e7d3b5d76e2d54b0b5d0be50bdff256b91e46fcdab",
+      "city1.bin": "e5b86e5c864040a086ef23698f051b843e0fcc357735757efc4c96082af5778a",
+      "city.json": "22329db9dba1c4849fe5e42cb0695fdc19917907d55f76c14d438ec1c6a01c68"
+    },
+    "modelIndex": "f77bdfb5f9f098467bd9e731d62f6508124eb1962bc2d9320c6daed2d525b6b1",
+    "near": {
+      "triangles": 111894,
+      "placedShapes": 180,
+      "modelBytes": 2127564,
+      "fullMipBytes": 352322376
+    },
+    "far": {
+      "triangles": 8110,
+      "placedShapes": 149,
+      "modelBytes": 296863,
+      "fullMipBytes": 343933728
+    },
+    "distantOnly": [],
+    "pan1": {
+      "sha256": "1e4c08fda515b0658268a1df8e3d75918a36597a58f528ed5117f679a4f2df7c",
+      "piece": "Pan1",
+      "lod": 1,
+      "shapes": 3,
+      "vertices": 176,
+      "triangles": 64,
+      "collisionTriangles": 0,
+      "minHalfUVArea2": 0.00534704327583313,
+      "bytes": 6650,
+      "maxCornerError": 0.0
+    }
+  },
+  "trial": {
+    "geometry": {
+      "city0.bin": "2d330f8791352a96869968e7d3b5d76e2d54b0b5d0be50bdff256b91e46fcdab",
+      "city1.bin": "b0b0e06c1e67b207f6083cc45361e787a1a1361fb62b152f5bba79b92f765e4a",
+      "city.json": "fa2eb1d5dc55358d8bd2a703ae8a289d0301add65b88a2b933e075996503431c"
+    },
+    "modelIndex": "9353044a0d60fbaecb35ae21292feb36b359e336a918c90c429acb47037bf0e9",
+    "near": {
+      "triangles": 111894,
+      "placedShapes": 180,
+      "modelBytes": 2127564,
+      "fullMipBytes": 352322376
+    },
+    "far": {
+      "triangles": 9278,
+      "placedShapes": 149,
+      "modelBytes": 322026,
+      "fullMipBytes": 343933728
+    },
+    "distantOnly": [],
+    "pan1": {
+      "sha256": "c6a76bdafdd588cb2e8082081388e744d22917745041a24b186d568930b4300f",
+      "piece": "Pan1",
+      "lod": 1,
+      "shapes": 3,
+      "vertices": 1012,
+      "triangles": 356,
+      "collisionTriangles": 0,
+      "minHalfUVArea2": 0.005604233592748642,
+      "bytes": 31813,
+      "maxCornerError": 0.0
+    }
+  }
+}

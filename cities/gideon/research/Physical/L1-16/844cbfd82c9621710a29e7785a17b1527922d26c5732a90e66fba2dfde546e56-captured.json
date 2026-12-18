@@ -1,0 +1,753 @@
+{
+ "51": {
+  "index": 51,
+  "zone": "exterior",
+  "piece": "Canoe",
+  "lod": 0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "geometry": "98f49edce62a268bea3c2dc3779c07eb34e7fe067a202299fc1a825a8ceea6d8",
+  "mesh": "2eedaca099326a7643183bd27bf20874602c8ebe45a1a9b2e6d5cc1e989e2acd",
+  "owners": "6972a4dda3a0f2bda2aa362ee8fe1b36d72ea6f170987299555517ebd35be9cd",
+  "faces": 6541,
+  "familyHash": "e0ac5c2e784682d1b7294d558e6e97dee631d247776b5c74a5dd8da3f67864e1",
+  "views": [
+   {
+    "op": "dugout shell",
+    "family": "512e406c983d6fb0717ecfa3",
+    "image": "view0005.jpg",
+    "front": 41882,
+    "previous": 41882,
+    "reverse": 38086,
+    "reverseWas": 38086,
+    "identical": true,
+    "previousImage": "bb5a82143ad396a8149803e3061f5127c34d9c178b6e694a5ffc427cb6019bf6",
+    "sha": "bb5a82143ad396a8149803e3061f5127c34d9c178b6e694a5ffc427cb6019bf6"
+   },
+   {
+    "op": "floorboard bay",
+    "family": "36cc179835d880b1fbc13828",
+    "image": "view0006.jpg",
+    "front": 8448,
+    "previous": 8448,
+    "reverse": 0,
+    "reverseWas": 0,
+    "identical": false,
+    "previousImage": "dde0b76e2b015456715ef9ec811556ce353672ac7751f147eb0c72db582abd06",
+    "sha": "9b650f5f7f6a862706925210c744d06683e8a8b8f0a8a9b31c86d31d90f1e0cc"
+   }
+  ]
+ },
+ "81": {
+  "index": 81,
+  "zone": "exterior",
+  "piece": "Coaster",
+  "lod": 0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "geometry": "0fa707f85f7ae90a7b2669f5fa90b3b73e717c035c4aefe668ab2668041adb6c",
+  "mesh": "b868231e72201cef577520994e4a458dfa6c748ddc67c4caa9c2cb8023eaf557",
+  "owners": "de661902bc4f4bf374637f54c2df2e720f284a5823922c9a29d71ca8d96e0394",
+  "faces": 43732,
+  "familyHash": "ae908fe2d591ccc329618d5f4e99ec3dda731a5cc1482725bd691174193b68ac",
+  "views": [
+   {
+    "op": "bulwark band",
+    "family": "79149c28dc450dec8606fc5d",
+    "image": "view0011.jpg",
+    "front": 56549,
+    "previous": 56549,
+    "reverse": 9446,
+    "reverseWas": 9446,
+    "identical": true,
+    "previousImage": "a3ad1a5fb2d3de5ebf6a6b2e59c9b1c1542eb758a72759c7b74b3edb192436b7",
+    "sha": "a3ad1a5fb2d3de5ebf6a6b2e59c9b1c1542eb758a72759c7b74b3edb192436b7"
+   },
+   {
+    "op": "deck plank",
+    "family": "affa781f61e7128020e9b71f",
+    "image": "view0012.jpg",
+    "front": 104463,
+    "previous": 104463,
+    "reverse": 0,
+    "reverseWas": 0,
+    "identical": true,
+    "previousImage": "50ada232953f302b37e0e7f23428591f469015537dfe59c274a29b7fb0017eb5",
+    "sha": "50ada232953f302b37e0e7f23428591f469015537dfe59c274a29b7fb0017eb5"
+   },
+   {
+    "op": "deck underside",
+    "family": "837adbcad2efcd294e713fd7",
+    "image": "view0013.jpg",
+    "front": 101539,
+    "previous": 101539,
+    "reverse": 9053,
+    "reverseWas": 9053,
+    "identical": true,
+    "previousImage": "bb30594339ce1d6636cdc8622b420a8396058e5d1088ebcfe28ca75e3a189d11",
+    "sha": "bb30594339ce1d6636cdc8622b420a8396058e5d1088ebcfe28ca75e3a189d11"
+   },
+   {
+    "op": "garboard floor",
+    "family": "e6a841a23a114bb59551388f",
+    "image": "view0014.jpg",
+    "front": 56258,
+    "previous": 56258,
+    "reverse": 0,
+    "reverseWas": 0,
+    "identical": true,
+    "previousImage": "dfaea729f29f3b1be5ad1fe2755cd48ba7b70908d8fc9c25805db34ae98f7bce",
+    "sha": "dfaea729f29f3b1be5ad1fe2755cd48ba7b70908d8fc9c25805db34ae98f7bce"
+   },
+   {
+    "op": "side strake",
+    "family": "f7b7f51c18ca813508faedf4",
+    "image": "view0015.jpg",
+    "front": 2236,
+    "previous": 2236,
+    "reverse": 0,
+    "reverseWas": 0,
+    "identical": true,
+    "previousImage": "3642b5376928e06a67588f21969cc790c82386a5cb0508a5f9f55f2b8b659472",
+    "sha": "3642b5376928e06a67588f21969cc790c82386a5cb0508a5f9f55f2b8b659472"
+   },
+   {
+    "op": "stem closure",
+    "family": "d368922b5de0a6d6fc0ce7b1",
+    "image": "view0016.jpg",
+    "front": 53125,
+    "previous": 53125,
+    "reverse": 57467,
+    "reverseWas": 57467,
+    "identical": true,
+    "previousImage": "6ce697e40adda3c6b10d923676e81d5a7f1af3979d89c3e97f014d8f69935c02",
+    "sha": "6ce697e40adda3c6b10d923676e81d5a7f1af3979d89c3e97f014d8f69935c02"
+   }
+  ]
+ },
+ "273": {
+  "index": 273,
+  "zone": "exterior",
+  "piece": "DucalBase",
+  "lod": 0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "geometry": "901faba6ac86614f33bba10a370ee70969803e1b5f0b3452f80c7ff3432fa907",
+  "mesh": "85a8ac6605cfd5264de09d4f08a8d39081c95d67678ed431ab9664dc85d278fb",
+  "owners": "3df66cc67c7a96033778d0ec68f3a454a0952e4197ddbdf6bc2ca9e25f36e3e6",
+  "faces": 3331,
+  "familyHash": "14e32b5cc0b1aacaefbaf4a23f10cf947b3a88c443742081fe2918c12e8d2ae1",
+  "views": [
+   {
+    "op": "spoiled plinth face",
+    "family": "d4eecbd4aa19151ff6b8217a",
+    "image": "view0029.jpg",
+    "front": 66483,
+    "previous": 66483,
+    "reverse": 26445,
+    "reverseWas": 26445,
+    "identical": false,
+    "previousImage": "5eaf7b42c00971f42a1a787656675d3cf2c921aec5d8169f5e86811ea5a8bf8b",
+    "sha": "f36ef55d73f118190659dbb1e4b96fc0d57e69e883bbb8bab5f01a124e9c5ca7"
+   }
+  ]
+ },
+ "274": {
+  "index": 274,
+  "zone": "exterior",
+  "piece": "DucalBase",
+  "lod": 1,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "geometry": "4004131f11882ab4285e29d1c33fd07c23fb278e17c7405420e8205226e21c0b",
+  "mesh": "2752c6421002c9b62652fc8d864bc3a25bc9c7af215e9a3eca115e45c3d70947",
+  "owners": "ad8ea5057ec8b1a8ca7967e148fe270dc63404df7fc98538cfc33646c5ed54dd",
+  "faces": 244,
+  "familyHash": "19614636551aeaa2bfd339b8a752f4a1ccac63f0a2c6f969750a22a3c8330255",
+  "views": []
+ },
+ "275": {
+  "index": 275,
+  "zone": "exterior",
+  "piece": "DucalGate",
+  "lod": 0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "geometry": "214b08ab2cb367748d49ed9973d518bfc01c27a77aaa1da7025f2a804bd74dec",
+  "mesh": "b229c8446e3f03bc65f2464728c6255bce85378f9c03f6d1be81015857c59ad1",
+  "owners": "af0e8d37f5e25a88973f41ff52d36590ed34843f089bd0421fc2baaf1322cb6f",
+  "faces": 6296,
+  "familyHash": "519b171ee729210d30d6a686b39adbf707a188e20ec43b7d3f1893bd5043bae5",
+  "views": [
+   {
+    "op": "defaced escutcheon",
+    "family": "137c770652e7992e4c56f6e2",
+    "image": "view0030.jpg",
+    "front": 42292,
+    "previous": 42292,
+    "reverse": 66217,
+    "reverseWas": 66217,
+    "identical": true,
+    "previousImage": "21b4d1d2e40943af2a018655a7f26f77449fcb08336a7df8d776cac9ce83a45a",
+    "sha": "21b4d1d2e40943af2a018655a7f26f77449fcb08336a7df8d776cac9ce83a45a"
+   }
+  ]
+ },
+ "276": {
+  "index": 276,
+  "zone": "exterior",
+  "piece": "DucalGate",
+  "lod": 1,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "geometry": "5d3647a3fb462ab2fe2eee70f12dd1a638e13efe9c2fb03158ba546d6354b8e7",
+  "mesh": "9d471c7de46e7ea9b245aea1e40e5b1f32d0f185a7527972065d852ab94c806c",
+  "owners": "c895f194f2cf20a2088e59828a82aea2c216c70becb192e84473563e32cbc09b",
+  "faces": 2403,
+  "familyHash": "e4d018781863d6ba9e98cae7891b61ef9f3d5baa261599a3e30406902ab80b27",
+  "views": []
+ },
+ "291": {
+  "index": 291,
+  "zone": "exterior",
+  "piece": "Ferry",
+  "lod": 0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "geometry": "9f81a43bbefdce887fbd7cc123184d8d737a621af32f4ab4b6d3755aaf48e4d6",
+  "mesh": "e4e9e5ad22d8768684e3a1a7edec302719def5922866a68cd236f390e42a164c",
+  "owners": "a529b682ed1821e06a2ae50246a7b5ba3a48e15aff819f6fcf1d71c3176420b6",
+  "faces": 20643,
+  "familyHash": "1c534ee741050c6248ee17d43af90f8fa6ec862bd36df1c84b5679e2d5b09615",
+  "views": [
+   {
+    "op": "sewn reed skin",
+    "family": "aeb3c68c6a32e872c4096401",
+    "image": "view0034.jpg",
+    "front": 24645,
+    "previous": 24645,
+    "reverse": 0,
+    "reverseWas": 0,
+    "identical": true,
+    "previousImage": "67166839fa9db1c9dacbc83c304b2eca5a5e9e0b4ad1dffb6564c78a727fee46",
+    "sha": "67166839fa9db1c9dacbc83c304b2eca5a5e9e0b4ad1dffb6564c78a727fee46"
+   }
+  ]
+ },
+ "613": {
+  "index": 613,
+  "zone": "exterior",
+  "piece": "Lighter",
+  "lod": 0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "geometry": "a740f01f6706aa48b416cbd2c7a8cf3e4e5cb45eea277aad3a731df4c076b89b",
+  "mesh": "e0882b99f9537921833c95daa3559a41979c05cc067174147ed0163e31f72fb7",
+  "owners": "fd13124485df292caaba274f6bc937306c8326542f5b2e19032c5fd8697875d5",
+  "faces": 43672,
+  "familyHash": "cfa2eb45d37a5ebc7819b612ee015527181c4797d9d1f5ee6632b58218147ec3",
+  "views": [
+   {
+    "op": "compression wrap",
+    "family": "68f3d7cf95635814d3765376",
+    "image": "view0059.jpg",
+    "front": 7680,
+    "previous": 7680,
+    "reverse": 102077,
+    "reverseWas": 102077,
+    "identical": true,
+    "previousImage": "6d856f80f652cb1d79f5e5aa68336904d572062e7255503b2ff4bff32c78d8d7",
+    "sha": "6d856f80f652cb1d79f5e5aa68336904d572062e7255503b2ff4bff32c78d8d7"
+   },
+   {
+    "op": "mooring post",
+    "family": "d20024949894b6176bef1e31",
+    "image": "view0060.jpg",
+    "front": 15258,
+    "previous": 15258,
+    "reverse": 0,
+    "reverseWas": 0,
+    "identical": true,
+    "previousImage": "9244e802819bba373f9ffefa3bc5f97a5f0908c49bb21485291ac36365894efd",
+    "sha": "9244e802819bba373f9ffefa3bc5f97a5f0908c49bb21485291ac36365894efd"
+   },
+   {
+    "op": "rolled bulwark trim",
+    "family": "33a565f53a61f858964838dc",
+    "image": "view0061.jpg",
+    "front": 2134,
+    "previous": 2134,
+    "reverse": 0,
+    "reverseWas": 0,
+    "identical": true,
+    "previousImage": "30cb71271de6999df30ba561f38df3962c5b64b607addceb64265d0b69f11800",
+    "sha": "30cb71271de6999df30ba561f38df3962c5b64b607addceb64265d0b69f11800"
+   }
+  ]
+ },
+ "964": {
+  "index": 964,
+  "zone": "exterior",
+  "piece": "Rig",
+  "lod": 0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "geometry": "dd8733106d937a258ccfda347026d8f11036e42729cc3163906613411f6b72e4",
+  "mesh": "440d0a791810030324ef5dc140d76d87d0de5278df02f6e8ea952b807f339246",
+  "owners": "a7bd965e0e543fc77581f789325de8bfdf8a9f99c926b76f7bd4a94b1a43fa90",
+  "faces": 39198,
+  "familyHash": "7ed13ac82e4d47c79662b570cd5c77d3937f26465e83c563e3b38fcfce89c7f2",
+  "views": [
+   {
+    "op": "rigging line",
+    "family": "b2e938442502d7e1d618422a",
+    "image": "view0089.jpg",
+    "front": 5396,
+    "previous": 5396,
+    "reverse": 0,
+    "reverseWas": 0,
+    "identical": false,
+    "previousImage": "124d939791a448ba66a75660cb672678deaf243527afdbe9ab7b77fdaff70f6a",
+    "sha": "8b77730b93e78af4770b6a5bcb5c68e706412e207fd5b8166b1e083a2dc44a30"
+   }
+  ]
+ },
+ "1727": {
+  "index": 1727,
+  "zone": "room",
+  "piece": "SmithyShop",
+  "lod": 0,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "geometry": "eeb0a31b943c3438f3e8f72ca20d1f8fff2984aadf856885e5c1bd0067bc3e23",
+  "mesh": "238ed3dfd180f2679062a0d2f92ce5624ebf094295a314cc46049e4c51397ccd",
+  "owners": "28856686cbf5440c089b576ce93bb3140bb48ba9404dfe6f2e93594d2ce1fc6a",
+  "faces": 60663,
+  "familyHash": "e269b438a3c69ba0cc10f39edbaa72c0fe5fda1235e593bc36efc0c6d6900284",
+  "views": [
+   {
+    "op": "settled paver",
+    "family": "e2d54e0c3136be1ddb29eb90",
+    "image": "view0170.jpg",
+    "front": 31116,
+    "previous": 31116,
+    "reverse": 0,
+    "reverseWas": 0,
+    "identical": false,
+    "previousImage": "29cf67c0a1f5e447f72fc31729cf13797691e34a3dbb3302cd04b3020a48e077",
+    "sha": "0862b03cd6211aff133589c9823b3a73eb4cd7e5b6b82ad34760909c7be31516"
+   },
+   {
+    "op": "smithing rosette",
+    "family": "e49f787337a82ecca5979f4b",
+    "image": "view0171.jpg",
+    "front": 3477,
+    "previous": 5881,
+    "reverse": 0,
+    "reverseWas": 0,
+    "identical": false,
+    "previousImage": "ec4627275f8f28cf227d771f69c1d55354f34bf8fd7b87da27d0d3834b44bbf5",
+    "sha": "97ef29dc1c19c6698a7b2311370c0401f08c8fd7092c69ea1f1db0af2c90e684"
+   },
+   {
+    "op": "soffit underlay",
+    "family": "f2e0ba61b0f3e7ca436f3101",
+    "image": "view0172.jpg",
+    "front": 11159,
+    "previous": 11159,
+    "reverse": 46885,
+    "reverseWas": 46885,
+    "identical": true,
+    "previousImage": "337fca7eec204d401eb6d4e507aa75eaed1c24c30cb2c65a2960ef7bbe0d574f",
+    "sha": "337fca7eec204d401eb6d4e507aa75eaed1c24c30cb2c65a2960ef7bbe0d574f"
+   }
+  ],
+  "notes": [
+   {
+    "index": 1727,
+    "zone": "room",
+    "piece": "SmithyShop",
+    "lod": 0,
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "family": "0f74d7c349042568956eadc5",
+    "camera": {
+     "aim": [
+      -2.6203741030693055,
+      -3.024161498709716,
+      0.8487875675814227
+     ],
+     "eye": [
+      -2.6203741030693055,
+      -3.3547506499290467,
+      0.8487875675814227
+     ]
+    },
+    "origin": "same",
+    "status": "front",
+    "first": {
+     "pixel": [
+      48,
+      36
+     ],
+     "triangle": 17585,
+     "family": "0f74d7c349042568956eadc5",
+     "reverse": false,
+     "masked": false
+    },
+    "targetSample": {
+     "pixel": [
+      48,
+      8
+     ],
+     "triangle": 17585,
+     "family": "0f74d7c349042568956eadc5",
+     "reverse": false,
+     "masked": false
+    },
+    "width": 97,
+    "height": 73,
+    "lensMM": 54,
+    "front": 65,
+    "reverse": 0,
+    "maskedFront": 0,
+    "maskedReverse": 0,
+    "otherFront": 7016,
+    "otherReverse": 0,
+    "empty": 0
+   },
+   {
+    "index": 1727,
+    "zone": "room",
+    "piece": "SmithyShop",
+    "lod": 0,
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "family": "d3bc46dbd2c7188b93d0f685",
+    "camera": {
+     "eye": [
+      -3.487505874044219,
+      -0.04456848050853282,
+      3.272741158803304
+     ],
+     "aim": [
+      -3.457570028305054,
+      0.14041364043951035,
+      3.367532825469971
+     ]
+    },
+    "origin": "same",
+    "status": "front",
+    "first": {
+     "pixel": [
+      48,
+      36
+     ],
+     "triangle": 46549,
+     "family": "d3bc46dbd2c7188b93d0f685",
+     "reverse": false,
+     "masked": false
+    },
+    "targetSample": {
+     "pixel": [
+      1,
+      23
+     ],
+     "triangle": 46562,
+     "family": "d3bc46dbd2c7188b93d0f685",
+     "reverse": false,
+     "masked": false
+    },
+    "width": 97,
+    "height": 73,
+    "lensMM": 54,
+    "front": 2889,
+    "reverse": 144,
+    "maskedFront": 0,
+    "maskedReverse": 0,
+    "otherFront": 4048,
+    "otherReverse": 0,
+    "empty": 0
+   },
+   {
+    "index": 1727,
+    "zone": "room",
+    "piece": "SmithyShop",
+    "lod": 0,
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "family": "efb2d5c873bf63a1852bd25f",
+    "camera": {
+     "aim": [
+      -0.7502985843553297,
+      -3.0254978665315586,
+      2.3226796748844207
+     ],
+     "eye": [
+      -0.7502985843553297,
+      -3.3572136330604554,
+      2.3226796748844207
+     ]
+    },
+    "origin": "far",
+    "status": "front",
+    "first": {
+     "pixel": [
+      48,
+      36
+     ],
+     "triangle": 17731,
+     "family": "efb2d5c873bf63a1852bd25f",
+     "reverse": false,
+     "masked": false
+    },
+    "targetSample": {
+     "pixel": [
+      48,
+      8
+     ],
+     "triangle": 17732,
+     "family": "efb2d5c873bf63a1852bd25f",
+     "reverse": false,
+     "masked": false
+    },
+    "width": 97,
+    "height": 73,
+    "lensMM": 54,
+    "front": 29,
+    "reverse": 0,
+    "maskedFront": 0,
+    "maskedReverse": 0,
+    "otherFront": 7052,
+    "otherReverse": 0,
+    "empty": 0
+   }
+  ]
+ },
+ "1728": {
+  "index": 1728,
+  "zone": "room",
+  "piece": "SmithyShop",
+  "lod": 1,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "geometry": "dd96f1759814fc3c9d72266aaaa64f05676dbf329085d343273aa703f30abeff",
+  "mesh": "783cd633b8ae84b853e32bec58cc8de213617fd0f625e07d103ba638c3c82fa7",
+  "owners": "99529b4f5d57c28c68aea582e0006eb0d9b866292e750db34d0ce511837983e8",
+  "faces": 8248,
+  "familyHash": "6b6dff6395fea1562e367f5832bb2438a902240d83e5f2632e22d701f0f97f12",
+  "views": [],
+  "notes": [
+   {
+    "index": 1728,
+    "zone": "room",
+    "piece": "SmithyShop",
+    "lod": 1,
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "family": "282ebebb66fea5bbae2c8557",
+    "camera": {
+     "aim": [
+      -2.6203741030693055,
+      -3.024476649984976,
+      0.5300510677211918
+     ],
+     "eye": [
+      -2.6203741030693055,
+      -3.3547506499290467,
+      0.5300510677211918
+     ]
+    },
+    "origin": "same",
+    "status": "front",
+    "first": {
+     "pixel": [
+      48,
+      36
+     ],
+     "triangle": 268,
+     "family": "282ebebb66fea5bbae2c8557",
+     "reverse": false,
+     "masked": false
+    },
+    "targetSample": {
+     "pixel": [
+      48,
+      0
+     ],
+     "triangle": 268,
+     "family": "282ebebb66fea5bbae2c8557",
+     "reverse": false,
+     "masked": false
+    },
+    "width": 97,
+    "height": 73,
+    "lensMM": 54,
+    "front": 73,
+    "reverse": 0,
+    "maskedFront": 0,
+    "maskedReverse": 0,
+    "otherFront": 7008,
+    "otherReverse": 0,
+    "empty": 0
+   },
+   {
+    "index": 1728,
+    "zone": "room",
+    "piece": "SmithyShop",
+    "lod": 1,
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "family": "8c2b624c5a18b7a8b0b1f4d4",
+    "camera": {
+     "eye": [
+      -3.1831578821008595,
+      -0.04497399176856545,
+      3.2492226918538414
+     ],
+     "aim": [
+      -3.1532220363616945,
+      0.14000812917947772,
+      3.344014358520508
+     ]
+    },
+    "origin": "same",
+    "status": "front",
+    "first": {
+     "pixel": [
+      48,
+      36
+     ],
+     "triangle": 4888,
+     "family": "8c2b624c5a18b7a8b0b1f4d4",
+     "reverse": false,
+     "masked": false
+    },
+    "targetSample": {
+     "pixel": [
+      0,
+      10
+     ],
+     "triangle": 4888,
+     "family": "8c2b624c5a18b7a8b0b1f4d4",
+     "reverse": false,
+     "masked": false
+    },
+    "width": 97,
+    "height": 73,
+    "lensMM": 54,
+    "front": 5675,
+    "reverse": 0,
+    "maskedFront": 0,
+    "maskedReverse": 0,
+    "otherFront": 1406,
+    "otherReverse": 0,
+    "empty": 0
+   },
+   {
+    "index": 1728,
+    "zone": "room",
+    "piece": "SmithyShop",
+    "lod": 1,
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "family": "eeeeef63fe166f75e6c78067",
+    "camera": {
+     "aim": [
+      -0.7502985843553297,
+      -3.0254978665315586,
+      2.3226796748844207
+     ],
+     "eye": [
+      -0.7502985843553297,
+      -3.3572136330604554,
+      2.3226796748844207
+     ]
+    },
+    "origin": "same",
+    "status": "front",
+    "first": {
+     "pixel": [
+      48,
+      36
+     ],
+     "triangle": 320,
+     "family": "eeeeef63fe166f75e6c78067",
+     "reverse": false,
+     "masked": false
+    },
+    "targetSample": {
+     "pixel": [
+      48,
+      3
+     ],
+     "triangle": 321,
+     "family": "eeeeef63fe166f75e6c78067",
+     "reverse": false,
+     "masked": false
+    },
+    "width": 97,
+    "height": 73,
+    "lensMM": 54,
+    "front": 34,
+    "reverse": 0,
+    "maskedFront": 0,
+    "maskedReverse": 0,
+    "otherFront": 7047,
+    "otherReverse": 0,
+    "empty": 0
+   }
+  ]
+ }
+}

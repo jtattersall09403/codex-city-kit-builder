@@ -1,0 +1,356 @@
+{
+ "decodedUV": {
+  "BackCourt3f4ab9a6539c": {
+   "count": 1229,
+   "max": 1.0592709249712235,
+   "p99": 1.0443623920839626,
+   "flips": 0,
+   "maxTexelShift": 3.916015625,
+   "maxPositionError": 4.3596540244550397e-07
+  },
+  "BackCourt48bbbb4b642b": {
+   "count": 1229,
+   "max": 1.0657805617124312,
+   "p99": 1.0478204763673378,
+   "flips": 0,
+   "maxTexelShift": 3.916015625,
+   "maxPositionError": 4.3596540244550397e-07
+  },
+  "BackCourt6a311f0ba767": {
+   "count": 1398,
+   "max": 1.0508529591825064,
+   "p99": 1.039257862410893,
+   "flips": 0,
+   "maxTexelShift": 3.916015625,
+   "maxPositionError": 4.3596540244550397e-07
+  },
+  "BackCourt96ddeddcb2f1": {
+   "count": 1398,
+   "max": 1.0773543401486285,
+   "p99": 1.0586278373207423,
+   "flips": 0,
+   "maxTexelShift": 3.916015625,
+   "maxPositionError": 4.3596540244550397e-07
+  },
+  "Hip3x3": {
+   "count": 2250,
+   "max": 1.0752135416657385,
+   "p99": 1.0404047337766156,
+   "flips": 0,
+   "maxTexelShift": 3.958984375,
+   "maxPositionError": 2.1798270122275198e-07
+  },
+  "MarketWalk": {
+   "count": 158,
+   "max": 1.050814653139846,
+   "p99": 1.0496072473478244,
+   "flips": 0,
+   "maxTexelShift": 1.58740234375,
+   "maxPositionError": 2.1798270122275198e-07
+  }
+ },
+ "records": {
+  "BackCourt3f4ab9a6539c": {
+   "count": 1,
+   "original": [
+    "ARGGidBackCourt3f4ab9a6539c_lod_0",
+    10,
+    5995,
+    2846,
+    0,
+    0.0005129724740982056,
+    188812
+   ],
+   "candidate": [
+    "ARGGidBackCourt3f4ab9a6539c_lod_0",
+    10,
+    9386,
+    3999,
+    0,
+    0.0005129724740982056,
+    290681
+   ],
+   "unchanged": true,
+   "uv": {
+    "count": 1229,
+    "max": 1.0516019661919167,
+    "p99": 1.0410981293453816,
+    "flips": 0
+   }
+  },
+  "BackCourt48bbbb4b642b": {
+   "count": 1,
+   "original": [
+    "ARGGidBackCourt48bbbb4b642b_lod_0",
+    10,
+    6004,
+    2766,
+    0,
+    0.0005129724740982056,
+    188584
+   ],
+   "candidate": [
+    "ARGGidBackCourt48bbbb4b642b_lod_0",
+    10,
+    9395,
+    3919,
+    0,
+    0.0005129724740982056,
+    290453
+   ],
+   "unchanged": true,
+   "uv": {
+    "count": 1229,
+    "max": 1.0610334309795302,
+    "p99": 1.0479943121203101,
+    "flips": 0
+   }
+  },
+  "BackCourt6a311f0ba767": {
+   "count": 1,
+   "original": [
+    "ARGGidBackCourt6a311f0ba767_lod_0",
+    10,
+    6183,
+    2930,
+    0,
+    0.0005129724740982056,
+    194580
+   ],
+   "candidate": [
+    "ARGGidBackCourt6a311f0ba767_lod_0",
+    10,
+    9908,
+    4216,
+    0,
+    0.0005129724740982056,
+    306599
+   ],
+   "unchanged": true,
+   "uv": {
+    "count": 1398,
+    "max": 1.048112091553326,
+    "p99": 1.0376059901338162,
+    "flips": 0
+   }
+  },
+  "BackCourt96ddeddcb2f1": {
+   "count": 1,
+   "original": [
+    "ARGGidBackCourt96ddeddcb2f1_lod_0",
+    10,
+    6192,
+    2850,
+    0,
+    0.0005129724740982056,
+    194352
+   ],
+   "candidate": [
+    "ARGGidBackCourt96ddeddcb2f1_lod_0",
+    10,
+    9917,
+    4136,
+    0,
+    0.0005129724740982056,
+    306371
+   ],
+   "unchanged": true,
+   "uv": {
+    "count": 1398,
+    "max": 1.077670549455023,
+    "p99": 1.0597972563656965,
+    "flips": 0
+   }
+  },
+  "Hip3x3": {
+   "count": 1,
+   "original": [
+    "ARGGidHip3x3_lod_0",
+    3,
+    450,
+    168,
+    0,
+    0.00534704327583313,
+    14946
+   ],
+   "candidate": [
+    "ARGGidHip3x3_lod_0",
+    3,
+    6822,
+    2298,
+    0,
+    0.001060396432876587,
+    206145
+   ],
+   "unchanged": true,
+   "uv": {
+    "count": 2250,
+    "max": 1.0698214850977799,
+    "p99": 1.0392263977254623,
+    "flips": 0
+   }
+  },
+  "MarketWalk": {
+   "count": 12,
+   "original": [
+    "ARGGidMarketWalk_lod_0",
+    7,
+    1672,
+    612,
+    0,
+    0.0135650634765625,
+    53266
+   ],
+   "candidate": [
+    "ARGGidMarketWalk_lod_0",
+    7,
+    2090,
+    758,
+    0,
+    0.005604233592748642,
+    65849
+   ],
+   "unchanged": true,
+   "uv": {
+    "count": 158,
+    "max": 1.0541297483837488,
+    "p99": 1.0484116828073287,
+    "flips": 0
+   }
+  }
+ },
+ "costs": {
+  "old": {
+   "0": {
+    "materials": [
+     "amber",
+     "ashlar",
+     "basalt",
+     "brick",
+     "bronze",
+     "cedar",
+     "damp",
+     "drift",
+     "endgrain",
+     "fired",
+     "flags",
+     "freestone",
+     "glaze",
+     "iron",
+     "ivory",
+     "leaf",
+     "moss",
+     "oak",
+     "ochre",
+     "oldstone",
+     "patina",
+     "plaster",
+     "quarry",
+     "shadow",
+     "smoked",
+     "splash",
+     "wet",
+     "worn"
+    ],
+    "bytes": 385877088
+   },
+   "1": {
+    "materials": [
+     "amber",
+     "ashlar",
+     "basalt",
+     "brick",
+     "bronze",
+     "cedar",
+     "clay",
+     "damp",
+     "drift",
+     "endgrain",
+     "fired",
+     "flags",
+     "freestone",
+     "glaze",
+     "iron",
+     "ivory",
+     "oak",
+     "ochre",
+     "oldstone",
+     "patina",
+     "plaster",
+     "quarry",
+     "shadow",
+     "splash",
+     "wet",
+     "worn"
+    ],
+    "bytes": 394265616
+   }
+  },
+  "new": {
+   "0": {
+    "materials": [
+     "amber",
+     "ashlar",
+     "basalt",
+     "brick",
+     "bronze",
+     "cedar",
+     "damp",
+     "drift",
+     "endgrain",
+     "fired",
+     "flags",
+     "freestone",
+     "glaze",
+     "iron",
+     "ivory",
+     "leaf",
+     "moss",
+     "oak",
+     "ochre",
+     "oldstone",
+     "patina",
+     "plaster",
+     "quarry",
+     "shadow",
+     "smoked",
+     "splash",
+     "wet",
+     "worn"
+    ],
+    "bytes": 385877088
+   },
+   "1": {
+    "materials": [
+     "amber",
+     "ashlar",
+     "basalt",
+     "brick",
+     "bronze",
+     "cedar",
+     "damp",
+     "drift",
+     "endgrain",
+     "fired",
+     "flags",
+     "freestone",
+     "glaze",
+     "iron",
+     "ivory",
+     "oak",
+     "ochre",
+     "oldstone",
+     "patina",
+     "plaster",
+     "quarry",
+     "shadow",
+     "splash",
+     "wet",
+     "worn"
+    ],
+    "bytes": 360711144
+   }
+  }
+ },
+ "source": "0869c5b0a38578a1e763158915c263071b621f39e09b30fb11fe49bfce00711b"
+}

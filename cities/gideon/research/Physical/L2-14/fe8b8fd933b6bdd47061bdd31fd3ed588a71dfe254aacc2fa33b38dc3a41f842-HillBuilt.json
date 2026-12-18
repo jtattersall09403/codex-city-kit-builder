@@ -1,0 +1,182 @@
+{
+ "A1": {
+  "image": "CourtRake.jpg",
+  "rect": [
+   0.1,
+   0.26,
+   0.8300000000000001,
+   0.58
+  ],
+  "feature": "Coping, finial and lower roof",
+  "note": "Separate stone finial rises from the balustrade directly above the tiled roof.",
+  "missing": false,
+  "defects": [
+   "Compare the carved panel rhythm and the drip edge at the end."
+  ]
+ },
+ "B1": {
+  "image": "CourtSection.jpg",
+  "rect": [
+   0.01,
+   0.05,
+   0.9299999999999999,
+   0.5199999999999999
+  ],
+  "feature": "Retained wall and the sloping roof",
+  "note": "The separately tested continuous terrace assembly takes the roof to the retaining line and contains an upper room.",
+  "missing": false,
+  "defects": [
+   "Section drawn from the independent terrace fit. Check both real site ends after placement."
+  ]
+ },
+ "C1": {
+  "image": "OnStreet.jpg",
+  "rect": [
+   0.31,
+   0.04,
+   0.544,
+   0.45
+  ],
+  "feature": "High court over the landing",
+  "note": "The seated court pediment and colonnade rise above the paired lights and the tiled shop roofs.",
+  "missing": false,
+  "defects": [
+   "Review skyline and atmospheric separation with actual neighbours."
+  ]
+ },
+ "D1": {
+  "image": "Return.jpg",
+  "rect": [
+   0.47,
+   0.11,
+   0.51,
+   0.43000000000000005
+  ],
+  "feature": "Upper light and parade parapet",
+  "note": "Approach from the bend. The rise clears the finials.",
+  "missing": false,
+  "defects": [
+   "Canopy excluded from the architecture kit."
+  ]
+ },
+ "A2": {
+  "image": "OnAisle.jpg",
+  "rect": [
+   0.082,
+   0.15,
+   0.741,
+   0.395
+  ],
+  "feature": "Tiled upper gallery with private upper doors",
+  "note": "Each upper room has a real door to the covered deck. Posts and the braced rail meet the arcade below.",
+  "missing": false,
+  "defects": [
+   "Repeat wear along the parapet needs a wider variation pass."
+  ]
+ },
+ "B2": {
+  "image": "Above.jpg",
+  "rect": [
+   0.27,
+   0.36,
+   0.29000000000000004,
+   0.32999999999999996
+  ],
+  "feature": "Red-bordered turning platform",
+  "note": "The mitred border follows the turn without an open corner. The outer seat is longer than the inside.",
+  "missing": false,
+  "defects": [
+   "Assess the stone joints at the uphill end on foot."
+  ]
+ },
+ "C2": {
+  "image": "OnSteps.jpg",
+  "rect": [
+   0.01,
+   0.17,
+   0.8,
+   0.64
+  ],
+  "feature": "Flanking buildings and upper beacons",
+  "note": "The inhabited arcade now terminates against the shoulder and keeps the rise open to view.",
+  "missing": false,
+  "defects": [
+   "The open square leaves a long exposed cheek."
+  ]
+ },
+ "D2": {
+  "image": "OnTurn.jpg",
+  "rect": [
+   0.08,
+   0.055,
+   0.8400000000000001,
+   0.7739999999999999
+  ],
+  "feature": "Return into the arcade below a gallery",
+  "note": "The relieving arch faces the inhabited shop arcade at right angles. The first stall and column base sit behind the channel.",
+  "missing": false,
+  "defects": [
+   "The first stall repeats the detailing used at the middle."
+  ]
+ },
+ "A3": {
+  "image": "OnAisle.jpg",
+  "rect": [
+   0.067,
+   0.461,
+   0.546,
+   0.456
+  ],
+  "feature": "Fixed counter and open threshold",
+  "note": "A timber counter fits inside the opening and the next bay remains free for the door.",
+  "missing": false,
+  "defects": [
+   "Check the counter against adjacent shop uses."
+  ]
+ },
+ "B3": {
+  "image": "Sump.jpg",
+  "rect": [
+   0.08,
+   0.02,
+   0.7000000000000001,
+   0.62
+  ],
+  "feature": "Stair noses and approach lamp",
+  "note": "An alternating stone bond meets a splayed plinth and a separate threshold.",
+  "missing": false,
+  "defects": [
+   "Surface wear reads too evenly across the step edges."
+  ]
+ },
+ "C3": {
+  "image": "Court.jpg",
+  "rect": [
+   0.25,
+   0.54,
+   0.44999999999999996,
+   0.44999999999999996
+  ],
+  "feature": "Flared entrance at walking scale",
+  "note": "The lower pitch widens into a street apron. The lamp blocks are excluded from the walked drain bands.",
+  "missing": false,
+  "defects": [
+   "Check short-range material transitions under the inner lamp."
+  ]
+ },
+ "D3": {
+  "image": "Sump.jpg",
+  "rect": [
+   0.04,
+   0.41,
+   0.9199999999999999,
+   0.5800000000000001
+  ],
+  "feature": "Road gutter and side sump",
+  "note": "An iron grate receives both returns and the shoulders fall away from the cheek.",
+  "missing": false,
+  "defects": [
+   "The punched grate at the lower road has a different alignment from the curved channel in the study."
+  ]
+ }
+}

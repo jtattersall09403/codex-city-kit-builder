@@ -242,8 +242,11 @@ def hull(f,L=17.6,B=4.8,draft=.95,deck=1.39):
           stop=b==1 or (s==1 and abs(b+1/6)<1.e-6))
   for t in [-.766,-.623,-.487,.36,.55,.757]:
    p=pt(t,s,deck,-.199)
-   mooring_post(f,'drift',*p)
-   binding(f,*p[:2],p[2]+.221,.114,seat=.088)
+   # Raise the two working necks above the high covering board.
+   working=s==1 and t in ((-.623,.757) if draft==LIGHTER_DRAFT else (-.766,.55))
+   mooring_post(f,'drift',*p,height=.682 if working else .514)
+   binding(f,*p[:2],p[2]+(.438 if working else .221),.114,seat=.088)
+   if working:f.socket('bitt',*p[:2],p[2]+.538)
  for a,b in zip(steps,steps[1:]):
   f.face('oak',[pt(a,-1,-draft),pt(a,1,-draft),pt(b,1,-draft),pt(b,-1,-draft)])
   y=min(breadth(a),breadth(b))*B
@@ -270,9 +273,12 @@ def hull(f,L=17.6,B=4.8,draft=.95,deck=1.39):
    f.beam('bronze',spiral(i),spiral(i+1),.079,.076)
  f.beam('drift',(-L*.514,-.159,deck+1.911),(-L*.514,.159,deck+1.911),.599,rounds=16)
  f.slab('drift',[(L*.472,-.87),(L*.524,-.941),(L*.513,deck+.399),(L*.484,deck+.414)],0,.175)
- f.socket('mast',-1.527,0,deck)
- f.socket('cabin',3.671,0,deck)
+ f.socket('mast',-1.506 if draft==LIGHTER_DRAFT else -1.527,0,deck)
+ if draft!=LIGHTER_DRAFT:f.socket('cabin',3.671,0,deck,-pi/2)
  f.socket('boarding',0,B/2,deck)
+ # The deck frame is at the sill. The leaf's own trap marks its raised handle.
+ if draft==LIGHTER_DRAFT:f.socket('trap',1.93,0,deck+.006)
+ else:f.socket('trap',1.417,-.964,deck+.007)
 def deckhouse(f):
  # front at y=0, facing -Y. 1.5 × 2.29 m.
  B=f.box

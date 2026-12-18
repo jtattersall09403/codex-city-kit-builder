@@ -1,0 +1,11 @@
+--- a/src/landmarks.py
++++ b/src/landmarks.py
+@@ -22,7 +22,7 @@
+  landing=rear+.575
+  f.box('flags',0,rear-landing/2,(rise-.04)/2,9.99,landing,rise+.04,.008,True)
+  for i in range(6):
+-  with f.at([-4.595,-2.917,-1.239,1.239,2.917,4.595][i],0,rise):fluted_order(f,7.216-rise)
++  with f.at([-4.595,-2.917,-1.239,1.239,2.917,4.595][i],0,rise-.004):fluted_order(f,7.220-rise)
+  for z,w,h,m in [(7.34,10,.366,'freestone'),(7.565,10.2,.12,'patina'),(7.764,10.16,.309,'ivory'),(8.013,10.51,.213,'freestone')]:
+   f.box(m,0,(rear-.56)/2,z,w,rear+.56,h,.014)
+  f.slab('patina',[(-5.24,8.09),(5.24,8.09),(0,10.882)],(rear-.539)/2,rear+.539)

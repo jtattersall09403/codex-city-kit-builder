@@ -141,7 +141,7 @@ def render_statements(tree):
  import ast
  body=[s for s in tree.body if not(isinstance(s,ast.If) and not s.orelse
        and ast.unparse(s.test)=="__name__ == '__main__'")]
- unused={'bake','game','game_mask','main','publish','response','optional_profiles'}
+ unused={'bake','roughness','refreshed_fields','check_roughness','game','game_mask','main','publish','response','optional_profiles'}
  while True:
   referenced={n.id for stmt in body for n in ast.walk(stmt) if isinstance(n,ast.Name) and isinstance(n.ctx,ast.Load)}
   filtered=[s for s in body if not (isinstance(s,ast.FunctionDef) and s.name in unused-referenced

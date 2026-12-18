@@ -1,0 +1,13 @@
+--- a/src/processional.py
++++ b/src/processional.py
+@@ -17,7 +17,9 @@
+     # through the far mesh. The top bearing surface is the collision datum.
+     f.hit(0,0,-.301,4.82,.364,.602)
+     B=f.box
+-    B('oldstone',0,.005,-.647,4.81,.358,1.137)
++    # Carry the core to 11 mm below the crown. Alternating lip joints
++    # otherwise sight through the full run into the next riser.
++    B('oldstone',0,.005,-.61325,4.81,.358,1.2045)
+     # Recessed bed under the lip. Dress the exposed joint returns only.
+     for j in range(6):
+         x=(j-2.5)*.802

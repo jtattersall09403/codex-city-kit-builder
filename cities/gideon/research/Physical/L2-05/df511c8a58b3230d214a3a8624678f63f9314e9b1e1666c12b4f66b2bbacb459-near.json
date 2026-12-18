@@ -1,0 +1,113 @@
+{
+ "BackCourt3f4ab9a6539c": {
+  "near": "a24947a501f1be37f343723f9bdafe26bdac9d619c4f334605e1ffd5108fb9a9",
+  "baseline": "a24947a501f1be37f343723f9bdafe26bdac9d619c4f334605e1ffd5108fb9a9",
+  "materials": [
+   "brick",
+   "bronze",
+   "endgrain",
+   "fired",
+   "iron",
+   "oak",
+   "ochre",
+   "oldstone",
+   "patina",
+   "plaster",
+   "smoked"
+  ],
+  "triangles": 35368,
+  "sockets": true,
+  "hulls": true
+ },
+ "BackCourt48bbbb4b642b": {
+  "near": "95ace43504caa8887115a84c993258dfe0eacb80dc6d3bf51f89bac52bac2d81",
+  "baseline": "95ace43504caa8887115a84c993258dfe0eacb80dc6d3bf51f89bac52bac2d81",
+  "materials": [
+   "brick",
+   "bronze",
+   "endgrain",
+   "fired",
+   "iron",
+   "oak",
+   "ochre",
+   "oldstone",
+   "patina",
+   "plaster",
+   "smoked"
+  ],
+  "triangles": 34850,
+  "sockets": true,
+  "hulls": true
+ },
+ "BackCourt6a311f0ba767": {
+  "near": "2a538e9c7378a1c1426620833b59a4e8c0dadd8e4c9fe7c2d4240f6c569b220a",
+  "baseline": "2a538e9c7378a1c1426620833b59a4e8c0dadd8e4c9fe7c2d4240f6c569b220a",
+  "materials": [
+   "brick",
+   "bronze",
+   "endgrain",
+   "fired",
+   "iron",
+   "oak",
+   "ochre",
+   "oldstone",
+   "patina",
+   "plaster",
+   "smoked"
+  ],
+  "triangles": 35496,
+  "sockets": true,
+  "hulls": true
+ },
+ "BackCourt96ddeddcb2f1": {
+  "near": "922b8b91370d5a68f825a358a10768252a16c5abb9c83eda04cb966e2fcf0cec",
+  "baseline": "922b8b91370d5a68f825a358a10768252a16c5abb9c83eda04cb966e2fcf0cec",
+  "materials": [
+   "brick",
+   "bronze",
+   "endgrain",
+   "fired",
+   "iron",
+   "oak",
+   "ochre",
+   "oldstone",
+   "patina",
+   "plaster",
+   "smoked"
+  ],
+  "triangles": 34937,
+  "sockets": true,
+  "hulls": true
+ },
+ "Hip3x3": {
+  "near": "a747d5b10656e9250c534e211369d0bd575263c95ea287d5e7bfffb3ec155714",
+  "baseline": "a747d5b10656e9250c534e211369d0bd575263c95ea287d5e7bfffb3ec155714",
+  "materials": [
+   "cedar",
+   "endgrain",
+   "fired",
+   "oak",
+   "smoked"
+  ],
+  "triangles": 53716,
+  "sockets": true,
+  "hulls": true
+ },
+ "MarketWalk": {
+  "near": "2605b18f34c29b7ccb6dd9175a1db3e1d0d99d87c0f5899143e408a19b45da1d",
+  "baseline": "2605b18f34c29b7ccb6dd9175a1db3e1d0d99d87c0f5899143e408a19b45da1d",
+  "materials": [
+   "bronze",
+   "cedar",
+   "drift",
+   "endgrain",
+   "fired",
+   "iron",
+   "oak",
+   "smoked"
+  ],
+  "triangles": 8177,
+  "sockets": true,
+  "hulls": true
+ }
+}

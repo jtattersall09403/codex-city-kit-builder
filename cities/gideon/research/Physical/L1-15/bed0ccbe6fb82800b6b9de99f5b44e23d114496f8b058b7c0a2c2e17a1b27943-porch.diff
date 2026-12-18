@@ -1,0 +1,20 @@
+diff --git a/kits/blackwood/landmarks.py b/kits/blackwood/landmarks.py
+index b07d61d..bf57d88 100644
+--- a/kits/blackwood/landmarks.py
++++ b/kits/blackwood/landmarks.py
+@@ -15,10 +15,14 @@ def fronton(f,*,rear=2.353,rise=1.396):
+    cuts=[-w/2]+[w*((j+.38*(i%2)+f.r.uniform(-.097,.097))/8-.5) for j in range(1,8)]+[w/2]
+    for a,b in zip(cuts,cuts[1:]):
+     f.box('freestone',(a+b)/2,y,(z-.04)/2,b-a-.003,.376,z+.04,.0075)
++   # Back the open vertical joints with a continuous, recessed stair core.
++   # Share the landing stone and keep the original nosing and collision.
++   f.loft('flags',[[((w/2-.024)*a,y+.171*b,t) for a,b in
++                    ((-1,-1),(1,-1),(1,1),(-1,1))] for t in (-.023,z-.02)])
+  landing=rear+.575
+  f.box('flags',0,rear-landing/2,(rise-.04)/2,9.99,landing,rise+.04,.008,True)
+  for i in range(6):
+-  with f.at([-4.46,-2.75,-1.04,1.04,2.75,4.46][i],0,rise):fluted_order(f,7.216-rise)
++  with f.at([-4.595,-2.917,-1.239,1.239,2.917,4.595][i],0,rise):fluted_order(f,7.216-rise)
+  for z,w,h,m in [(7.34,10,.366,'freestone'),(7.565,10.2,.12,'patina'),(7.764,10.16,.309,'ivory'),(8.013,10.51,.213,'freestone')]:
+   f.box(m,0,(rear-.56)/2,z,w,rear+.56,h,.014)
+  f.slab('patina',[(-5.24,8.09),(5.24,8.09),(0,10.882)],(rear-.539)/2,rear+.539)

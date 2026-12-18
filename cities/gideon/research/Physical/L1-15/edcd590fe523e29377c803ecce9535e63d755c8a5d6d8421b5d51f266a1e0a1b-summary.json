@@ -1,0 +1,182 @@
+{
+ "inputs": {
+  "src/assembly_walk.py": "2076083ab916f793c9bc385a985fc0fc3e1c47faeb7a400256cf8f4c4c1218c5",
+  "src/compose.py": "9c01f2eb606414cf96b041650a190ea98ede4707b4d0c8636985943feddbe482",
+  "src/settlement.py": "ce35cd86efa32e2a2f66837dc9afd6f73a4df37d9ab74f78bdf270dc74f444a0",
+  "src/roomcheck.py": "45064945055c5f552d35f0ce19e1e3dee042b8d10807a99796e469b9020ef980",
+  "src/processional.py": "c095a910e31132edacb6a376308529f2c5f2aa5426278df4fb856ed1d366b10e",
+  "src/landmarks.py": "11c6c4f5b815c77ef87496a514c566135147b3024d729040cb121f9c3586a131",
+  "src/paved_field.py": "33231b5c69b7801fe081263855fa5fa47258fe5bb59d8d9bcbe04fdd41156678",
+  "src/settled_flags.py": "95b9faa01b181696e79fccfa39b0bff90c7b9db3ff4aa53c75366cc8aedaf786",
+  "src/streets.py": "e769b01910c6b7ee282bd18234ac4a183f71631c820a582d0de3764ab43a1f30",
+  "plans/court-market.json": "35af948882ddd63b1b9a413d5b146fcabcba6c880487bb5e2f6d9bcb465cb88a",
+  "materials/index.json": "b7e09224f26a3798e85d65aaec5ac18755a5d702a7080fa45d7b74ce3a0d9d16"
+ },
+ "batches": [
+  {
+   "lod": 0,
+   "stream": "visual",
+   "segments": {
+    "full": {
+     "cellUnits": 4.0,
+     "triangles": 1241965,
+     "spans": 695149,
+     "segments": 127,
+     "offComponent": [],
+     "gaps": [
+      "order-3.756:2",
+      "order-2.078:2",
+      "order2.078:2"
+     ],
+     "passed": 124
+    },
+    "tribunal": {
+     "cellUnits": 2.0,
+     "triangles": 108533,
+     "spans": 277794,
+     "segments": 26,
+     "offComponent": [],
+     "gaps": [],
+     "passed": 26
+    }
+   },
+   "landings": {
+    "count": 2145370,
+    "noHit": 0,
+    "outOfBand": 0,
+    "min": -0.186,
+    "max": 0.08908
+   },
+   "pronaos": {
+    "count": 396008,
+    "noHit": 0,
+    "outOfBand": 0,
+    "min": -0.002946,
+    "max": 0.022269
+   },
+   "rise": {
+    "count": 720335,
+    "noHit": 0,
+    "outOfBand": 0,
+    "min": -0.027734,
+    "max": 0.006945
+   }
+  },
+  {
+   "lod": 0,
+   "stream": "collision",
+   "segments": {
+    "full": {
+     "cellUnits": 4.0,
+     "triangles": 8952,
+     "spans": 644819,
+     "segments": 127,
+     "offComponent": [],
+     "gaps": [],
+     "passed": 127
+    },
+    "tribunal": {
+     "cellUnits": 2.0,
+     "triangles": 806,
+     "spans": 192427,
+     "segments": 26,
+     "offComponent": [],
+     "gaps": [],
+     "passed": 26
+    }
+   },
+   "landings": {
+    "count": 2145370,
+    "noHit": 0,
+    "outOfBand": 0,
+    "min": -0.186,
+    "max": 0.039
+   }
+  },
+  {
+   "lod": 1,
+   "stream": "visual",
+   "segments": {
+    "full": {
+     "cellUnits": 4.0,
+     "triangles": 118450,
+     "spans": 695797,
+     "segments": 127,
+     "offComponent": [],
+     "gaps": [
+      "order-3.756:2",
+      "order-2.078:2",
+      "order2.078:2"
+     ],
+     "passed": 124
+    },
+    "tribunal": {
+     "cellUnits": 2.0,
+     "triangles": 10390,
+     "spans": 291701,
+     "segments": 26,
+     "offComponent": [],
+     "gaps": [],
+     "passed": 26
+    }
+   },
+   "landings": {
+    "count": 2145370,
+    "noHit": 0,
+    "outOfBand": 0,
+    "min": -0.186,
+    "max": 0.0816
+   },
+   "pronaos": {
+    "count": 396008,
+    "noHit": 0,
+    "outOfBand": 0,
+    "min": -0.002414,
+    "max": 0.002419
+   },
+   "rise": {
+    "count": 720335,
+    "noHit": 0,
+    "outOfBand": 0,
+    "min": -0.027765,
+    "max": 0.007153
+   }
+  },
+  {
+   "lod": 1,
+   "stream": "collision",
+   "segments": {
+    "full": {
+     "cellUnits": 4.0,
+     "triangles": 8952,
+     "spans": 644819,
+     "segments": 127,
+     "offComponent": [],
+     "gaps": [],
+     "passed": 127
+    },
+    "tribunal": {
+     "cellUnits": 2.0,
+     "triangles": 806,
+     "spans": 192427,
+     "segments": 26,
+     "offComponent": [],
+     "gaps": [],
+     "passed": 26
+    }
+   },
+   "landings": {
+    "count": 2145370,
+    "noHit": 0,
+    "outOfBand": 0,
+    "min": -0.186,
+    "max": 0.039
+   }
+  }
+ ],
+ "rays": {
+  "count": 10814166,
+  "noHit": 0,
+  "outOfBand": 0
+ }
+}

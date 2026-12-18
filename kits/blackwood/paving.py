@@ -75,7 +75,8 @@ def viaduct(f):
    p=i*pi/n;q=(i+1)*pi/n
    f.slab('splash',[(2.529*cos(p),1.61*sin(p)),(2.529*cos(p),2.29),
                     (2.529*cos(q),2.29),(2.529*cos(q),1.61*sin(q))],0,6.276)
- f.box('oldstone',0,0,-.396,5.795,6.4,.729,.012)
+ # Carry the buried road bed across both worn slab edges.
+ f.box('oldstone',0,0,-.396,5.795,6.408,.729,.012)
  # Overlay the deck hit with short tangent bands on the soffit. Keep
  # their upper corners below the footway at the steep returns.
  f.hit(0,0,-.381,5.795,6.4,.758)

@@ -72,7 +72,7 @@ def hacked_arms(f):
  f.socket('hacked-arms',0,-.823,z0)
 
 
-def portal(f,ducal=False):
+def portal(f,ducal=False,*,scar=True):
  """Imperial ashlar gate and paired unmarked court returns. At the old
  bearings, in metres. Scale the profile dimensions, never an instance.
  """
@@ -158,14 +158,25 @@ def portal(f,ducal=False):
     stone(f,rng,x-.076,-.421,z+.078,.535,.481,.354,'wet',.236)
     rosette(f,rng,x+.034,-.442,z+.309,.224)
     seep(f,rng,x-.24,-.611,z+.203,rng.uniform(.72,1.56),-1)
-  hacked_arms(f)
+  if scar:hacked_arms(f)
  f.socket('passage',0,0,0)
 
 
-def register_parts(lib):
+def unmarked(f):
+ # Match weathering.variant. Only remove the charge. The geometry seed
+ # and face registration belong to the existing stone carrier.
+ if f.faces or f.raw or f.hulls or f.sockets:raise ValueError('expected empty gate stock')
+ f.key='DucalGate'
+ f.r=random.Random(f.key)
+ portal(f,True,scar=False)
+
+
+def register_parts(lib,*,alternate=True):
  import breach
  breach.register_parts(lib)
  lib['Scarp']=base
+ # The installed ruin uses the scar. Offer its unmarked cut to portable gates.
+ if alternate:lib['DucalPlain']=unmarked
  lib.update(DucalSteps=ruined_dais,DucalBase=spoiled_base,DucalGate=lambda f:portal(f,True),DucalReturn=portal)
  lib.update(StairWing=wing_wall,StairWingLeft=lambda f:wing_wall(f,-1))
 def wing_wall(f,side=1):
@@ -188,7 +199,8 @@ def flanks(A):
 def gate(A,left=1,right=2,standing=-1,buttresses=True,debris=True,armorial=None):
  """Freestanding ruined gate on grade, centred on the road facing -Y.
 
- Set armorial to "defaced" for a hacked stone escutcheon at the crown.
+ Choose "plain" or "defaced" on the same large gate. Only the latter
+ carries a hacked stone escutcheon. Smaller court returns are separate.
  Count 6.4 m curtain bays on either side of the opening, excluding the
  terminal towers. Put the surviving belfry on the left (-1) or right (+1).
  The buttresses key into the outer faces, leaving the jambs unobstructed.
@@ -200,7 +212,7 @@ def gate(A,left=1,right=2,standing=-1,buttresses=True,debris=True,armorial=None)
  if type(buttresses)!=bool or type(debris)!=bool:
   raise ValueError('buttresses and debris are switches')
  if armorial=='defaced':A('DucalGate')
- elif armorial=='plain':A('DucalReturn')
+ elif armorial=='plain':A('DucalPlain')
  elif armorial is None:A('Twyllbek',0,0,0,0,1.42,1.42,1.42)
  else:raise ValueError('omit armorial or use plain or defaced')
  for s,n in ((-1,left),(1,right)):

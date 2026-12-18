@@ -1,0 +1,877 @@
+{
+ "errors": [],
+ "timing": [
+  [
+   2.66,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures",
+    "phase": "refining",
+    "frame": "1",
+    "maps": 0,
+    "wanted": 0,
+    "webp": 1
+   }
+  ],
+  [
+   11.66,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures",
+    "phase": "refining",
+    "frame": "1",
+    "maps": 0,
+    "wanted": 0,
+    "webp": 4
+   }
+  ],
+  [
+   12.57,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 4 / 84 maps",
+    "phase": "refining",
+    "frame": "1",
+    "maps": 4,
+    "wanted": 84,
+    "webp": 8
+   }
+  ],
+  [
+   12.92,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 8 / 84 maps",
+    "phase": "refining",
+    "frame": "1",
+    "maps": 8,
+    "wanted": 84,
+    "webp": 11
+   }
+  ],
+  [
+   13.66,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 12 / 84 maps",
+    "phase": "refining",
+    "frame": "1",
+    "maps": 12,
+    "wanted": 84,
+    "webp": 14
+   }
+  ],
+  [
+   13.99,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 12 / 84 maps",
+    "phase": "refining",
+    "frame": "1",
+    "maps": 12,
+    "wanted": 84,
+    "webp": 18
+   }
+  ],
+  [
+   14.35,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 16 / 84 maps",
+    "phase": "refining",
+    "frame": "1",
+    "maps": 16,
+    "wanted": 84,
+    "webp": 21
+   }
+  ],
+  [
+   14.68,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 16 / 84 maps",
+    "phase": "refining",
+    "frame": "1",
+    "maps": 16,
+    "wanted": 84,
+    "webp": 22
+   }
+  ],
+  [
+   15.14,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 20 / 84 maps",
+    "phase": "refining",
+    "frame": "1",
+    "maps": 20,
+    "wanted": 84,
+    "webp": 22
+   }
+  ],
+  [
+   15.48,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 20 / 84 maps",
+    "phase": "refining",
+    "frame": "1",
+    "maps": 20,
+    "wanted": 84,
+    "webp": 26
+   }
+  ],
+  [
+   15.81,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 24 / 84 maps",
+    "phase": "refining",
+    "frame": "1",
+    "maps": 24,
+    "wanted": 84,
+    "webp": 29
+   }
+  ],
+  [
+   16.15,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 28 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 28,
+    "wanted": 84,
+    "webp": 31
+   }
+  ],
+  [
+   25.79,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 32 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 32,
+    "wanted": 84,
+    "webp": 35
+   }
+  ],
+  [
+   26.14,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 32 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 32,
+    "wanted": 84,
+    "webp": 37
+   }
+  ],
+  [
+   26.47,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 36 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 36,
+    "wanted": 84,
+    "webp": 39
+   }
+  ],
+  [
+   26.8,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 40 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 40,
+    "wanted": 84,
+    "webp": 43
+   }
+  ],
+  [
+   27.15,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 40 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 40,
+    "wanted": 84,
+    "webp": 45
+   }
+  ],
+  [
+   27.48,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 44 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 44,
+    "wanted": 84,
+    "webp": 46
+   }
+  ],
+  [
+   27.82,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 44 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 44,
+    "wanted": 84,
+    "webp": 47
+   }
+  ],
+  [
+   28.15,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 44 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 44,
+    "wanted": 84,
+    "webp": 48
+   }
+  ],
+  [
+   28.81,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 44 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 44,
+    "wanted": 84,
+    "webp": 49
+   }
+  ],
+  [
+   29.15,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 48 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 48,
+    "wanted": 84,
+    "webp": 52
+   }
+  ],
+  [
+   29.48,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 48 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 48,
+    "wanted": 84,
+    "webp": 54
+   }
+  ],
+  [
+   29.81,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 52 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 52,
+    "wanted": 84,
+    "webp": 56
+   }
+  ],
+  [
+   30.16,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 56 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 56,
+    "wanted": 84,
+    "webp": 59
+   }
+  ],
+  [
+   30.49,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 56 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 56,
+    "wanted": 84,
+    "webp": 62
+   }
+  ],
+  [
+   30.87,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 60 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 60,
+    "wanted": 84,
+    "webp": 64
+   }
+  ],
+  [
+   31.19,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 64 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 64,
+    "wanted": 84,
+    "webp": 67
+   }
+  ],
+  [
+   31.57,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 64 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 64,
+    "wanted": 84,
+    "webp": 68
+   }
+  ],
+  [
+   31.9,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 64 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 64,
+    "wanted": 84,
+    "webp": 69
+   }
+  ],
+  [
+   32.6,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 68 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 68,
+    "wanted": 84,
+    "webp": 70
+   }
+  ],
+  [
+   32.95,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 68 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 68,
+    "wanted": 84,
+    "webp": 71
+   }
+  ],
+  [
+   33.27,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 68 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 68,
+    "wanted": 84,
+    "webp": 72
+   }
+  ],
+  [
+   33.6,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 68 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 68,
+    "wanted": 84,
+    "webp": 73
+   }
+  ],
+  [
+   33.95,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 72 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 72,
+    "wanted": 84,
+    "webp": 75
+   }
+  ],
+  [
+   34.71,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 72 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 72,
+    "wanted": 84,
+    "webp": 76
+   }
+  ],
+  [
+   35.05,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 76 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 76,
+    "wanted": 84,
+    "webp": 80
+   }
+  ],
+  [
+   35.71,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 80 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 80,
+    "wanted": 84,
+    "webp": 81
+   }
+  ],
+  [
+   36.05,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Refining textures \u00b7 80 / 84 maps",
+    "phase": "refining",
+    "frame": "2",
+    "maps": 80,
+    "wanted": 84,
+    "webp": 83
+   }
+  ],
+  [
+   36.38,
+   "Steps",
+   {
+    "label": "1,253,992 triangles \u00b7 Textures ready \u00b7 84 / 84 maps",
+    "phase": "ready",
+    "frame": "3",
+    "maps": 84,
+    "wanted": 84,
+    "webp": 85
+   }
+  ],
+  [
+   67.16,
+   "Turn",
+   {
+    "label": "1,210,448 triangles \u00b7 Refining textures \u00b7 37 / 84 maps",
+    "phase": "geometry",
+    "frame": "4",
+    "maps": 37,
+    "wanted": 84,
+    "webp": 87
+   }
+  ],
+  [
+   72.14,
+   "Turn",
+   {
+    "label": "111,688 triangles \u00b7 Refining textures \u00b7 37 / 84 maps",
+    "phase": "refining",
+    "frame": "5",
+    "maps": 37,
+    "wanted": 84,
+    "webp": 87
+   }
+  ],
+  [
+   72.88,
+   "Turn",
+   {
+    "label": "111,688 triangles \u00b7 Refining textures \u00b7 37 / 78 maps",
+    "phase": "refining",
+    "frame": "5",
+    "maps": 37,
+    "wanted": 78,
+    "webp": 93
+   }
+  ],
+  [
+   74.12,
+   "Turn",
+   {
+    "label": "111,688 triangles \u00b7 Refining textures \u00b7 41 / 78 maps",
+    "phase": "refining",
+    "frame": "5",
+    "maps": 41,
+    "wanted": 78,
+    "webp": 96
+   }
+  ],
+  [
+   74.45,
+   "Turn",
+   {
+    "label": "111,688 triangles \u00b7 Refining textures \u00b7 45 / 78 maps",
+    "phase": "refining",
+    "frame": "5",
+    "maps": 45,
+    "wanted": 78,
+    "webp": 101
+   }
+  ],
+  [
+   74.77,
+   "Turn",
+   {
+    "label": "111,688 triangles \u00b7 Refining textures \u00b7 48 / 78 maps",
+    "phase": "refining",
+    "frame": "6",
+    "maps": 48,
+    "wanted": 78,
+    "webp": 104
+   }
+  ],
+  [
+   75.27,
+   "Turn",
+   {
+    "label": "111,688 triangles \u00b7 Refining textures \u00b7 49 / 78 maps",
+    "phase": "refining",
+    "frame": "6",
+    "maps": 49,
+    "wanted": 78,
+    "webp": 104
+   }
+  ],
+  [
+   75.81,
+   "Turn",
+   {
+    "label": "111,688 triangles \u00b7 Refining textures \u00b7 49 / 78 maps",
+    "phase": "refining",
+    "frame": "6",
+    "maps": 49,
+    "wanted": 78,
+    "webp": 105
+   }
+  ],
+  [
+   76.21,
+   "Turn",
+   {
+    "label": "111,688 triangles \u00b7 Refining textures \u00b7 49 / 78 maps",
+    "phase": "refining",
+    "frame": "6",
+    "maps": 49,
+    "wanted": 78,
+    "webp": 106
+   }
+  ],
+  [
+   76.55,
+   "Turn",
+   {
+    "label": "111,688 triangles \u00b7 Refining textures \u00b7 53 / 78 maps",
+    "phase": "refining",
+    "frame": "6",
+    "maps": 53,
+    "wanted": 78,
+    "webp": 109
+   }
+  ],
+  [
+   76.88,
+   "Turn",
+   {
+    "label": "111,688 triangles \u00b7 Refining textures \u00b7 53 / 78 maps",
+    "phase": "refining",
+    "frame": "6",
+    "maps": 53,
+    "wanted": 78,
+    "webp": 110
+   }
+  ],
+  [
+   81.58,
+   "Turn",
+   {
+    "label": "111,688 triangles \u00b7 Refining textures \u00b7 53 / 78 maps",
+    "phase": "refining",
+    "frame": "6",
+    "maps": 53,
+    "wanted": 78,
+    "webp": 112
+   }
+  ],
+  [
+   82.41,
+   "Turn",
+   {
+    "label": "111,688 triangles \u00b7 Refining textures \u00b7 57 / 78 maps",
+    "phase": "refining",
+    "frame": "6",
+    "maps": 57,
+    "wanted": 78,
+    "webp": 113
+   }
+  ],
+  [
+   82.73,
+   "Turn",
+   {
+    "label": "111,688 triangles \u00b7 Refining textures \u00b7 57 / 78 maps",
+    "phase": "refining",
+    "frame": "6",
+    "maps": 57,
+    "wanted": 78,
+    "webp": 116
+   }
+  ],
+  [
+   83.08,
+   "Turn",
+   {
+    "label": "111,688 triangles \u00b7 Refining textures \u00b7 61 / 78 maps",
+    "phase": "refining",
+    "frame": "6",
+    "maps": 61,
+    "wanted": 78,
+    "webp": 117
+   }
+  ],
+  [
+   83.42,
+   "Turn",
+   {
+    "label": "111,688 triangles \u00b7 Refining textures \u00b7 65 / 78 maps",
+    "phase": "refining",
+    "frame": "6",
+    "maps": 65,
+    "wanted": 78,
+    "webp": 123
+   }
+  ],
+  [
+   83.75,
+   "Turn",
+   {
+    "label": "111,688 triangles \u00b7 Refining textures \u00b7 73 / 78 maps",
+    "phase": "refining",
+    "frame": "6",
+    "maps": 73,
+    "wanted": 78,
+    "webp": 129
+   }
+  ],
+  [
+   84.09,
+   "Turn",
+   {
+    "label": "111,688 triangles \u00b7 Refining textures \u00b7 73 / 78 maps",
+    "phase": "refining",
+    "frame": "6",
+    "maps": 73,
+    "wanted": 78,
+    "webp": 130
+   }
+  ],
+  [
+   84.43,
+   "Turn",
+   {
+    "label": "111,688 triangles \u00b7 Refining textures \u00b7 73 / 78 maps",
+    "phase": "refining",
+    "frame": "6",
+    "maps": 73,
+    "wanted": 78,
+    "webp": 131
+   }
+  ],
+  [
+   84.82,
+   "Turn",
+   {
+    "label": "111,688 triangles \u00b7 Textures ready \u00b7 78 / 78 maps",
+    "phase": "ready",
+    "frame": "7",
+    "maps": 78,
+    "wanted": 78,
+    "webp": 132
+   }
+  ]
+ ],
+ "finished": [
+  "preview.webp",
+  "freestone.webp",
+  "oldstone.webp",
+  "bronze.webp",
+  "patina.webp",
+  "quarry.webp",
+  "ashlar.webp",
+  "basalt.webp",
+  "worn.webp",
+  "ochre.webp",
+  "splash.webp",
+  "iron.webp",
+  "fired.webp",
+  "oak.webp",
+  "ivory.webp",
+  "amber.webp",
+  "moss.webp",
+  "smoked.webp",
+  "leaf.webp",
+  "drift.webp",
+  "damp.webp",
+  "plaster.webp",
+  "cedar.webp",
+  "brick.webp",
+  "flags.webp",
+  "glaze.webp",
+  "endgrain.webp",
+  "wet.webp",
+  "shadow.webp",
+  "oldstone_r.webp",
+  "oldstone_n.webp",
+  "freestone_r.webp",
+  "freestone_n.webp",
+  "bronze_n.webp",
+  "bronze_r.webp",
+  "patina_n.webp",
+  "patina_r.webp",
+  "quarry_r.webp",
+  "quarry_n.webp",
+  "ashlar_n.webp",
+  "ashlar_r.webp",
+  "basalt_r.webp",
+  "basalt_n.webp",
+  "worn_n.webp",
+  "worn_r.webp",
+  "ochre_r.webp",
+  "ochre_n.webp",
+  "splash_n.webp",
+  "splash_r.webp",
+  "iron_n.webp",
+  "iron_r.webp",
+  "fired_n.webp",
+  "fired_r.webp",
+  "oak_n.webp",
+  "oak_r.webp",
+  "ivory_n.webp",
+  "ivory_r.webp",
+  "amber_n.webp",
+  "amber_r.webp",
+  "moss_n.webp",
+  "moss_r.webp",
+  "smoked_n.webp",
+  "smoked_r.webp",
+  "leaf_n.webp",
+  "leaf_r.webp",
+  "drift_n.webp",
+  "drift_r.webp",
+  "damp_n.webp",
+  "damp_r.webp",
+  "plaster_n.webp",
+  "plaster_r.webp",
+  "cedar_n.webp",
+  "cedar_r.webp",
+  "brick_n.webp",
+  "brick_r.webp",
+  "flags_n.webp",
+  "flags_r.webp",
+  "glaze_n.webp",
+  "glaze_r.webp",
+  "endgrain_n.webp",
+  "endgrain_r.webp",
+  "wet_r.webp",
+  "wet_n.webp",
+  "shadow_r.webp",
+  "shadow_n.webp",
+  "patina.webp",
+  "iron.webp",
+  "ashlar.webp",
+  "basalt.webp",
+  "patina.webp",
+  "flags.webp",
+  "ochre.webp",
+  "oldstone.webp",
+  "oak.webp",
+  "damp.webp",
+  "ivory.webp",
+  "wet.webp",
+  "iron.webp",
+  "bronze.webp",
+  "quarry.webp",
+  "drift.webp",
+  "amber.webp",
+  "clay.webp",
+  "plaster.webp",
+  "flags_n.webp",
+  "flags_r.webp",
+  "ashlar_n.webp",
+  "ashlar_r.webp",
+  "ochre_n.webp",
+  "ochre_r.webp",
+  "oldstone_r.webp",
+  "oldstone_n.webp",
+  "oak_n.webp",
+  "oak_r.webp",
+  "damp_r.webp",
+  "damp_n.webp",
+  "ivory_n.webp",
+  "ivory_r.webp",
+  "wet_n.webp",
+  "wet_r.webp",
+  "bronze_n.webp",
+  "bronze_r.webp",
+  "quarry_n.webp",
+  "quarry_r.webp",
+  "drift_r.webp",
+  "drift_n.webp",
+  "amber_n.webp",
+  "amber_r.webp",
+  "clay_n.webp",
+  "clay_r.webp",
+  "plaster_n.webp",
+  "plaster_r.webp"
+ ],
+ "results": [
+  {
+   "seconds": 55.56,
+   "name": "NearReady",
+   "view": "Steps",
+   "far": false,
+   "maps": 84,
+   "budget": ""
+  },
+  {
+   "seconds": 91.25,
+   "name": "FarReady",
+   "view": "Turn",
+   "far": true,
+   "maps": 78,
+   "budget": ""
+  }
+ ]
+}

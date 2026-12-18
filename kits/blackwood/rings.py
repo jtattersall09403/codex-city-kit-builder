@@ -250,7 +250,32 @@ def register(lib):
  lib['RimCellar']=cellar
  lib.update(RimRail=guard,RimGrill=vent,RimSmithBay=lambda f:stall(f,work='smith'),RimClothBay=lambda f:stall(f,work='cloth'),RimHighParty=lambda f:partition(f,high=True))
  lib.update(RimRoof=canopy,RimGateRoof=lambda f:canopy(f,5.387,3.936),RimHighRoof=lambda f:canopy(f,5.397),RimArch=lambda f:stall(f,True),RimStall=stall,RimBack=drum,RimParty=partition,RimGateParty=lambda f:partition(f,True),RimBase=base,RimBanner=pennon,RimWalk=footway,RimLanding=lambda f:footway(f,True),RimRack=rails)
-def stalls(A,start=24,uses=('shop','bench','forge','gate','draper','trough'),flues=(),ivy=(),shared=()):
+def scheduled(runs):
+ """Assign a radial partition once, including joins across sector zero.
+
+ The sector on the advancing side owns its left edge, as in an unbroken
+ run. A shared end waives that claim. If both ends waive, the builder
+ supplies the intervening wall. Both uses determine its height.
+ """
+ ends={}
+ runs=list(runs)
+ for run in runs:
+  for i,job in enumerate(run['uses']):
+   j=(run['start']+i)%36
+   if j in ends:raise ValueError('overlapping stall runs')
+   ends[j]=job,run.get('shared',())
+ for run in runs:
+  n=len(run['uses'])
+  if not n or n==36:
+   yield run
+   continue
+  left=ends.get((run['start']-1)%36,(None,()))
+  right=ends.get((run['start']+n)%36,(None,()))
+  shared=set(run.get('shared',()))
+  if right[0] and -1 not in right[1]:shared.add(1)
+  yield dict(run,shared=sorted(shared),flanks=(left[0],right[0]))
+
+def stalls(A,start=24,uses=('shop','bench','forge','gate','draper','trough'),flues=(),ivy=(),shared=(),*,flanks=(None,None)):
  from heraldry import signboard
  if len(uses)>36:raise ValueError('one circuit at most')
  for i,job in enumerate(uses):
@@ -279,7 +304,7 @@ def stalls(A,start=24,uses=('shop','bench','forge','gate','draper','trough'),flu
    if job=='trough':radial('WallFont',0,16.482,.06)
   for s in ([-1,1] if i==len(uses)-1 and len(uses)<36 else [-1]):
    if s in shared and ((s<0 and not i) or (s>0 and i==len(uses)-1)):continue
-   pair={job,uses[(i+s)%len(uses)] if 0<=i+s<len(uses) or len(uses)==36 else None}
+   pair={job,uses[(i+s)%len(uses)] if 0<=i+s<len(uses) or len(uses)==36 else flanks[int(s>0)]}
    radial('RimGateParty' if 'gate' in pair else 'RimHighParty' if pair&{'shop','trough','cellar'} else 'RimParty',s*16.4*K,16.4,.011,s*pi/36)
   if i in flues and job not in ('gate','forge'):radial('Chimney',.537,14.868,3.939)
   if i in ivy and job!='gate':A('Ivy',*around(.95,-16.64,a),3.124,a,.54,1,.842)

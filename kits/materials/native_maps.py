@@ -24,6 +24,7 @@ def check_shared_relief(fingerprints):
  return results
 
 def check(encode=False,game=False):
+ import finish
  fingerprints={}
  index=json.loads(Path('materials/index.json').read_text())
  import leaf_transfer
@@ -34,6 +35,7 @@ def check(encode=False,game=False):
  # Fail before replacing any browser map. Old receipts remain bound to
  # the last successful set, even after a failed candidate preflight.
  for name in index:
+  finish.check_roughness(name)
   for suffix in ('','_n','_r'):
    k=name+suffix
    with Image.open('materials/'+k+'.png') as im:
@@ -46,7 +48,6 @@ def check(encode=False,game=False):
  shared=check_shared_relief(fingerprints)
  rows=web(index,encode)
  if 'leafcards' in index:
-  import finish
   target=Path('atlas/response.json')
   if target.exists():
    response=json.loads(target.read_bytes())

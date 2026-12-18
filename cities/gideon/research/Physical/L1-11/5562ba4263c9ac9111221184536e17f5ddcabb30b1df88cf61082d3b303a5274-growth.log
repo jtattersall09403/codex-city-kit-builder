@@ -1,0 +1,39 @@
+test_growth (test_growth_scale.GrowthScale.test_growth) ... ok
+test_ordinary_unchanged (test_growth_scale.GrowthScale.test_ordinary_unchanged) ... ok
+test_actual_entry_sweep (test_site_export.SiteTransfer.test_actual_entry_sweep) ... ok
+test_collision_transform (test_site_export.SiteTransfer.test_collision_transform) ... ok
+test_duplicate_names (test_site_export.SiteTransfer.test_duplicate_names) ... ok
+test_move_and_rotate (test_site_export.SiteTransfer.test_move_and_rotate) ... ok
+test_owner_and_repeated_reserves (test_site_export.SiteTransfer.test_owner_and_repeated_reserves) ... ok
+test_reject_partial_builds (test_site_export.SiteTransfer.test_reject_partial_builds) ... ok
+test_room_links (test_site_export.SiteTransfer.test_room_links) ... ok
+test_keep_declared_carriers_and_rails (test_identity_transfer.IdentityTransfer.test_keep_declared_carriers_and_rails) ... ok
+test_panel_must_match_attribution_if_indexed (test_identity_transfer.IdentityTransfer.test_panel_must_match_attribution_if_indexed) ... ok
+test_proxy_site_ids (test_identity_transfer.IdentityTransfer.test_proxy_site_ids) ... ok
+test_removing_arms_keeps_the_same_gate (test_identity_transfer.IdentityTransfer.test_removing_arms_keeps_the_same_gate) ... ok
+test_geometry_scope (test_stock_batch.Batches.test_geometry_scope) ... ok
+test_protect (test_stock_batch.Batches.test_protect) ... ok
+test_registration (test_stock_batch.Batches.test_registration) ... ok
+test_shifted_exterior_and_scaled_interior (test_cell_origin.CellOrigin.test_shifted_exterior_and_scaled_interior) ... ok
+test_history (test_work_archive.Archive.test_history) ... ok
+test_reused_basename (test_work_archive.Archive.test_reused_basename) ... ok
+test_donor_requires_ordered_ownership_and_scale (test_stock_pack.PackedFamilies.test_donor_requires_ordered_ownership_and_scale) ... ok
+test_folding_rivets_and_postburial_recut (test_stock_pack.PackedFamilies.test_folding_rivets_and_postburial_recut) ... ok
+test_nested_burial_is_never_credited (test_stock_pack.PackedFamilies.test_nested_burial_is_never_credited) ... ok
+test_paver_order_room_alias_and_scale (test_stock_pack.PackedFamilies.test_paver_order_room_alias_and_scale) ... ok
+test_shared_edge_first_owner_and_collapse (test_stock_pack.PackedFamilies.test_shared_edge_first_owner_and_collapse) ... ok
+test_unknown_faces_survive (test_stock_pack.PackedFamilies.test_unknown_faces_survive) ... ok
+test_weighted_summary_resume_and_invalidation (test_stock_pack.PackedFamilies.test_weighted_summary_resume_and_invalidation) ... ok
+test_custom_registered_projection (test_stock_build.TestBuild.test_custom_registered_projection) ... ok
+test_detached_room_constructor (test_stock_build.TestBuild.test_detached_room_constructor) ... ok
+test_existing_destination_and_source_remain_intact (test_stock_build.TestBuild.test_existing_destination_and_source_remain_intact) ... ok
+test_explicit_projection_and_contact_errors (test_stock_build.TestBuild.test_explicit_projection_and_contact_errors) ... ok
+test_invalid_mesh_cannot_publish (test_stock_build.TestBuild.test_invalid_mesh_cannot_publish) ... ok
+test_nosing_requires_support_on_all_sides (test_stock_build.TestBuild.test_nosing_requires_support_on_all_sides) ... ok
+test_unknown_or_ambiguous_stock (test_stock_build.TestBuild.test_unknown_or_ambiguous_stock) ... ok
+test_unprotected_auto_keeps_original (test_stock_build.TestBuild.test_unprotected_auto_keeps_original) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 9.018s
+
+OK

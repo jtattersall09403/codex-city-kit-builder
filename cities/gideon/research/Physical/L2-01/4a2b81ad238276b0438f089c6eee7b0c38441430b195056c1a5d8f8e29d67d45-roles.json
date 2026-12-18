@@ -1,0 +1,4471 @@
+{
+ "trials": 478,
+ "reportSHA256": "f0033321b8291f6dd7eb5c7b11e4507eb1f274adf6246d623a69f6c968dfeb25",
+ "placements": 8521,
+ "keys": 458,
+ "builders": 222,
+ "singlePlacementKeys": 110,
+ "singleTrialKeys": 152,
+ "singleBuilderKeys": [
+  "Dado",
+  "DucalSteps",
+  "Gable",
+  "Pronaos",
+  "Stair",
+  "Strongbox",
+  "Thatch"
+ ],
+ "basis": "Constructor identity including known partial and direct adapters. Counts exclude trial rotations. Distinct parameter sets can have different performance and occupancy.",
+ "families": {
+  "arcades.make": {
+   "TieArch9d3a5dedf5": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "street-tie"
+    ]
+   },
+   "TieFallbc2cce3962": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "street-tie"
+    ]
+   },
+   "TieTilebc2cce3962": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "street-tie"
+    ]
+   }
+  },
+  "arena_parts.wedge": {
+   "RimLink5b50df80aa": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "arena-join"
+    ]
+   },
+   "RimLinkb2d7eaf9a2": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "arena-join"
+    ]
+   },
+   "RimLinke049784493": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "arena-join"
+    ]
+   }
+  },
+  "backing.shed": {
+   "LeanTo6c2f42551856": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "gallery"
+    ]
+   },
+   "LeanTo84f7a2867793": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "gallery"
+    ]
+   }
+  },
+  "blocks.fire": {
+   "Firebreak1": {
+    "placements": 5,
+    "trials": 1,
+    "recipes": [
+     "row"
+    ]
+   },
+   "Firebreak2": {
+    "placements": 5,
+    "trials": 1,
+    "recipes": [
+     "row"
+    ]
+   },
+   "Firebreak3": {
+    "placements": 5,
+    "trials": 1,
+    "recipes": [
+     "row"
+    ]
+   }
+  },
+  "blocks.register.<locals>.<lambda>@52/box": {
+   "Abutment": {
+    "placements": 6,
+    "trials": 3,
+    "recipes": [
+     "bridge"
+    ]
+   }
+  },
+  "blocks.register.<locals>.<lambda>@54/box": {
+   "Apron": {
+    "placements": 30,
+    "trials": 5,
+    "recipes": [
+     "council",
+     "forecourt",
+     "watchwalk"
+    ]
+   }
+  },
+  "blocks.register.<locals>.<lambda>@62/box": {
+   "Party": {
+    "placements": 46,
+    "trials": 6,
+    "recipes": [
+     "market-row",
+     "row",
+     "terrace-row"
+    ]
+   }
+  },
+  "blocks.register.<locals>.platform": {
+   "Plinth": {
+    "placements": 753,
+    "trials": 76,
+    "recipes": [
+     "arena-house",
+     "cloister",
+     "council",
+     "house",
+     "market-row",
+     "row",
+     "terrace-row"
+    ]
+   }
+  },
+  "boarding.shoe": {
+   "BoatShoe": {
+    "placements": 10,
+    "trials": 10,
+    "recipes": [
+     "landing",
+     "slip"
+    ]
+   },
+   "RaftShoe": {
+    "placements": 4,
+    "trials": 4,
+    "recipes": [
+     "landing",
+     "slip"
+    ]
+   }
+  },
+  "boats.boardstrip": {
+   "BoardStrip": {
+    "placements": 4,
+    "trials": 4,
+    "recipes": [
+     "berth"
+    ]
+   }
+  },
+  "boats.deckhouse": {
+   "Cabin": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "berth"
+    ]
+   }
+  },
+  "boats.gang": {
+   "Gangway": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "berth"
+    ]
+   }
+  },
+  "boats.hatch": {
+   "Hatch": {
+    "placements": 6,
+    "trials": 6,
+    "recipes": [
+     "berth",
+     "south-watch"
+    ]
+   }
+  },
+  "boats.hull": {
+   "Coaster": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "berth"
+    ]
+   },
+   "Lighter": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "berth"
+    ]
+   }
+  },
+  "breach.haunch": {
+   "RuinHaunch": {
+    "placements": 16,
+    "trials": 4,
+    "recipes": [
+     "ruin-gate"
+    ]
+   }
+  },
+  "breach.scree": {
+   "RuinScree": {
+    "placements": 6,
+    "trials": 3,
+    "recipes": [
+     "ruin-gate"
+    ]
+   }
+  },
+  "breach.tower": {
+   "KeepBeacon": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "ruins"
+    ]
+   },
+   "KeepBelfry": {
+    "placements": 5,
+    "trials": 5,
+    "recipes": [
+     "ruin-gate"
+    ]
+   },
+   "KeepOratory": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "ruins"
+    ]
+   },
+   "KeepRiven": {
+    "placements": 6,
+    "trials": 6,
+    "recipes": [
+     "ruins"
+    ]
+   },
+   "KeepStub": {
+    "placements": 14,
+    "trials": 11,
+    "recipes": [
+     "ruin-gate",
+     "ruins"
+    ]
+   }
+  },
+  "breach.wall": {
+   "RuinBreach": {
+    "placements": 37,
+    "trials": 5,
+    "recipes": [
+     "ruin-gate",
+     "ruins"
+    ]
+   },
+   "RuinFall": {
+    "placements": 30,
+    "trials": 11,
+    "recipes": [
+     "ruin-gate",
+     "ruins"
+    ]
+   },
+   "RuinGate": {
+    "placements": 10,
+    "trials": 5,
+    "recipes": [
+     "ruin-gate"
+    ]
+   },
+   "RuinLoophole": {
+    "placements": 13,
+    "trials": 3,
+    "recipes": [
+     "ruins"
+    ]
+   },
+   "RuinRake": {
+    "placements": 29,
+    "trials": 6,
+    "recipes": [
+     "ruins"
+    ]
+   },
+   "RuinScarp": {
+    "placements": 11,
+    "trials": 3,
+    "recipes": [
+     "ruins"
+    ]
+   },
+   "RuinTooth": {
+    "placements": 13,
+    "trials": 3,
+    "recipes": [
+     "ruins"
+    ]
+   }
+  },
+  "breach.watch": {
+   "KeepWard": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "ruins"
+    ]
+   }
+  },
+  "carving.banner": {
+   "Standard": {
+    "placements": 17,
+    "trials": 10,
+    "recipes": [
+     "gate",
+     "promenade",
+     "watchwalk"
+    ]
+   }
+  },
+  "chapel.arc": {
+   "CloisterArc": {
+    "placements": 20,
+    "trials": 3,
+    "recipes": [
+     "cloister"
+    ]
+   }
+  },
+  "chapel.pennon": {
+   "Lily": {
+    "placements": 12,
+    "trials": 3,
+    "recipes": [
+     "cloister"
+    ]
+   }
+  },
+  "chapel.roof": {
+   "Pent": {
+    "placements": 33,
+    "trials": 6,
+    "recipes": [
+     "cloister",
+     "promenade"
+    ]
+   }
+  },
+  "chapel.rose": {
+   "Petal": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "cloister"
+    ]
+   }
+  },
+  "chapel.stop": {
+   "PentEnd": {
+    "placements": 12,
+    "trials": 6,
+    "recipes": [
+     "cloister",
+     "promenade"
+    ]
+   }
+  },
+  "civic.bifora": {
+   "Paired": {
+    "placements": 22,
+    "trials": 2,
+    "recipes": [
+     "council"
+    ]
+   }
+  },
+  "civic.border": {
+   "Border": {
+    "placements": 24,
+    "trials": 2,
+    "recipes": [
+     "forecourt"
+    ]
+   }
+  },
+  "civic.civilarch": {
+   "Colonnade": {
+    "placements": 45,
+    "trials": 8,
+    "recipes": [
+     "market-row",
+     "market-walk",
+     "promenade",
+     "repeat"
+    ]
+   }
+  },
+  "civic.compass": {
+   "Compass": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "forecourt"
+    ]
+   }
+  },
+  "civic.cornice": {
+   "Cornice": {
+    "placements": 27,
+    "trials": 3,
+    "recipes": [
+     "council",
+     "watercourt"
+    ]
+   }
+  },
+  "civic.frieze": {
+   "Frieze": {
+    "placements": 4,
+    "trials": 1,
+    "recipes": [
+     "forecourt"
+    ]
+   }
+  },
+  "civic.gable": {
+   "Gable": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "council"
+    ]
+   }
+  },
+  "civic.knee": {
+   "Knee": {
+    "placements": 2,
+    "trials": 1,
+    "recipes": [
+     "council"
+    ]
+   }
+  },
+  "civic.planted": {
+   "Ivy": {
+    "placements": 134,
+    "trials": 28,
+    "recipes": [
+     "arena",
+     "arena-house",
+     "ceremonial-stair",
+     "cloister",
+     "garden",
+     "market-walk",
+     "promenade",
+     "stalls",
+     "terrace",
+     "watchwalk"
+    ]
+   }
+  },
+  "civic.repair": {
+   "Repair": {
+    "placements": 4,
+    "trials": 4,
+    "recipes": [
+     "cloister",
+     "watercourt"
+    ]
+   }
+  },
+  "civic.stair": {
+   "Stair": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "council"
+    ]
+   }
+  },
+  "compose.variants.<locals>.roof": {
+   "Hip1x2": {
+    "placements": 2,
+    "trials": 1,
+    "recipes": [
+     "cloister"
+    ]
+   },
+   "Hip1x3": {
+    "placements": 2,
+    "trials": 1,
+    "recipes": [
+     "cloister"
+    ]
+   },
+   "Hip1x5": {
+    "placements": 2,
+    "trials": 1,
+    "recipes": [
+     "cloister"
+    ]
+   },
+   "Hip5x1": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "house"
+    ]
+   },
+   "Hip5x2": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "house"
+    ]
+   },
+   "Hip6x1": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "house"
+    ]
+   },
+   "Hip6x2": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "house"
+    ]
+   },
+   "Hip6x3": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "house"
+    ]
+   }
+  },
+  "cranelift.davit": {
+   "Davit": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "quay"
+    ]
+   }
+  },
+  "curtain_band.corner": {
+   "WardBondP3839724": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "curtain-band"
+    ]
+   },
+   "WardBondP5410521": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "curtain-band"
+    ]
+   }
+  },
+  "curtain_band.return_bay": {
+   "WardReturnLF336024000002400000": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "curtain-band"
+    ]
+   },
+   "WardReturnLJ336032572172604099": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "curtain-band"
+    ]
+   },
+   "WardReturnLJ336036230012691191": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "curtain-band"
+    ]
+   },
+   "WardReturnRF336024000002400000": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "curtain-band"
+    ]
+   },
+   "WardReturnRJ336032572172604099": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "curtain-band"
+    ]
+   },
+   "WardReturnRJ336036230012691191": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "curtain-band"
+    ]
+   }
+  },
+  "drumrooms.cover": {
+   "RimLink309fd8d678bb": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "arena-house"
+    ]
+   },
+   "RimLink3fed03d0150e": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "arena-house"
+    ]
+   },
+   "RimLink66eed430e441": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "arena-house"
+    ]
+   },
+   "RimLink6a1428cf30a6": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "arena-house"
+    ]
+   },
+   "RimLink6c2502f8e5ce": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "arena-house"
+    ]
+   },
+   "RimLink7cc872b1c48c": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "arena-house"
+    ]
+   },
+   "RimLink9eaa95a8176b": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "arena-house"
+    ]
+   },
+   "RimLinkeb3094a62b51": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "arena-house"
+    ]
+   }
+  },
+  "drumrooms.drum_face": {
+   "RimLink1e73f1f9e8d6": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "arena-house"
+    ]
+   },
+   "RimLinkc0e9c462464a": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "arena-house"
+    ]
+   }
+  },
+  "drumrooms.outside": {
+   "RimLink01e90679a922": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "arena-house"
+    ]
+   },
+   "RimLink0386486ca2d2": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "arena-house"
+    ]
+   },
+   "RimLink112ccb98fc7f": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "arena-house"
+    ]
+   },
+   "RimLink359ed24ee8a8": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "arena-house"
+    ]
+   }
+  },
+  "estuary.base": {
+   "Trestle": {
+    "placements": 5,
+    "trials": 5,
+    "recipes": [
+     "lodge",
+     "shelter"
+    ]
+   }
+  },
+  "estuary.landingpad": {
+   "Turn": {
+    "placements": 14,
+    "trials": 5,
+    "recipes": [
+     "boardwalk",
+     "slip"
+    ]
+   }
+  },
+  "estuary.lodge": {
+   "Saxhleel": {
+    "placements": 4,
+    "trials": 4,
+    "recipes": [
+     "lodge"
+    ]
+   }
+  },
+  "estuary.rope": {
+   "RailCord": {
+    "placements": 39,
+    "trials": 3,
+    "recipes": [
+     "boardwalk"
+    ]
+   }
+  },
+  "estuary.terminal": {
+   "EndTie": {
+    "placements": 18,
+    "trials": 3,
+    "recipes": [
+     "boardwalk"
+    ]
+   }
+  },
+  "fittings.balcony": {
+   "GalleryBay": {
+    "placements": 6,
+    "trials": 6,
+    "recipes": [
+     "house"
+    ]
+   }
+  },
+  "fittings.bitt": {
+   "RingBitt": {
+    "placements": 4,
+    "trials": 4,
+    "recipes": [
+     "quay"
+    ]
+   }
+  },
+  "fittings.chute": {
+   "SpoutRun": {
+    "placements": 36,
+    "trials": 20,
+    "recipes": [
+     "doorway",
+     "house"
+    ]
+   }
+  },
+  "fittings.counter": {
+   "Dado": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "customs"
+    ]
+   }
+  },
+  "fittings.fender": {
+   "Fender": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "quay"
+    ]
+   }
+  },
+  "fittings.gauge": {
+   "TideStaff": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "quay"
+    ]
+   }
+  },
+  "fittings.grate": {
+   "Grate": {
+    "placements": 23,
+    "trials": 20,
+    "recipes": [
+     "cloister",
+     "house",
+     "promenade",
+     "quay",
+     "watercourt"
+    ]
+   }
+  },
+  "fittings.hood": {
+   "Shade": {
+    "placements": 7,
+    "trials": 7,
+    "recipes": [
+     "house",
+     "return"
+    ]
+   }
+  },
+  "fittings.lamp": {
+   "WallLamp": {
+    "placements": 47,
+    "trials": 22,
+    "recipes": [
+     "arena",
+     "cloister",
+     "house",
+     "market-walk",
+     "promenade",
+     "return",
+     "stalls",
+     "watercourt"
+    ]
+   }
+  },
+  "fittings.safe": {
+   "Strongbox": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "customs"
+    ]
+   }
+  },
+  "fittings.sign": {
+   "ReedSign": {
+    "placements": 83,
+    "trials": 79,
+    "recipes": [
+     "arena",
+     "house",
+     "sign",
+     "stalls"
+    ]
+   }
+  },
+  "fittings.stonebench": {
+   "StoneSeat": {
+    "placements": 14,
+    "trials": 7,
+    "recipes": [
+     "cloister",
+     "promenade",
+     "watercourt"
+    ]
+   }
+  },
+  "fittings.wallfont": {
+   "WallFont": {
+    "placements": 12,
+    "trials": 12,
+    "recipes": [
+     "arena",
+     "cloister",
+     "promenade",
+     "stalls",
+     "watercourt"
+    ]
+   }
+  },
+  "fittings.windlass": {
+   "Capstan": {
+    "placements": 4,
+    "trials": 4,
+    "recipes": [
+     "quay"
+    ]
+   }
+  },
+  "footway.shoe": {
+   "RainShoe": {
+    "placements": 5,
+    "trials": 5,
+    "recipes": [
+     "house"
+    ]
+   }
+  },
+  "footway.stoop": {
+   "Stoop": {
+    "placements": 17,
+    "trials": 11,
+    "recipes": [
+     "arena-house",
+     "curtain-band",
+     "house"
+    ]
+   }
+  },
+  "ground_fittings.grid": {
+   "CoverGrid": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "kerb"
+    ]
+   }
+  },
+  "ground_fittings.round_cover": {
+   "CoverRound": {
+    "placements": 2,
+    "trials": 1,
+    "recipes": [
+     "kerb"
+    ]
+   }
+  },
+  "ground_fittings.rub_post": {
+   "RubPost": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "kerb"
+    ]
+   }
+  },
+  "ground_fittings.rub_stone": {
+   "RubStone": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "kerb"
+    ]
+   }
+  },
+  "ground_fittings.shell": {
+   "DrainShell": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "kerb"
+    ]
+   }
+  },
+  "ground_fittings.slot": {
+   "DrainSlot": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "kerb"
+    ]
+   },
+   "QuayScupper": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "kerb"
+    ]
+   }
+  },
+  "hamlet.cover": {
+   "ReedGable": {
+    "placements": 160,
+    "trials": 34,
+    "recipes": [
+     "hut"
+    ]
+   }
+  },
+  "hamlet.end": {
+   "ReedEnd": {
+    "placements": 34,
+    "trials": 34,
+    "recipes": [
+     "hut"
+    ]
+   },
+   "ReedFront": {
+    "placements": 34,
+    "trials": 34,
+    "recipes": [
+     "hut"
+    ]
+   }
+  },
+  "hamlet.footing": {
+   "ReedFloor": {
+    "placements": 94,
+    "trials": 34,
+    "recipes": [
+     "hut"
+    ]
+   }
+  },
+  "hamlet.fork": {
+   "RidgeFork": {
+    "placements": 66,
+    "trials": 34,
+    "recipes": [
+     "hut"
+    ]
+   }
+  },
+  "hamlet.gable_infill": {
+   "ReedInfill": {
+    "placements": 68,
+    "trials": 34,
+    "recipes": [
+     "hut"
+    ]
+   }
+  },
+  "hamlet.porch": {
+   "HutPorch": {
+    "placements": 17,
+    "trials": 17,
+    "recipes": [
+     "hut"
+    ]
+   }
+  },
+  "hamlet.scarf": {
+   "ReedAbutment": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "hut"
+    ]
+   }
+  },
+  "hamlet.side": {
+   "ReedSide": {
+    "placements": 199,
+    "trials": 35,
+    "recipes": [
+     "hut",
+     "repeat"
+    ]
+   },
+   "ReedVent": {
+    "placements": 93,
+    "trials": 34,
+    "recipes": [
+     "hut"
+    ]
+   }
+  },
+  "hamlet.treads": {
+   "HutStep": {
+    "placements": 17,
+    "trials": 17,
+    "recipes": [
+     "hut"
+    ]
+   }
+  },
+  "hamlet.wing": {
+   "PorchFloor": {
+    "placements": 17,
+    "trials": 17,
+    "recipes": [
+     "hut"
+    ]
+   }
+  },
+  "heraldry.emblem": {
+   "MarkAntlers": {
+    "placements": 6,
+    "trials": 6,
+    "recipes": [
+     "sign"
+    ]
+   },
+   "MarkAnvil": {
+    "placements": 28,
+    "trials": 28,
+    "recipes": [
+     "arena",
+     "sign",
+     "stalls"
+    ]
+   },
+   "MarkBook": {
+    "placements": 6,
+    "trials": 6,
+    "recipes": [
+     "sign"
+    ]
+   },
+   "MarkCup": {
+    "placements": 12,
+    "trials": 12,
+    "recipes": [
+     "sign"
+    ]
+   },
+   "MarkDrop": {
+    "placements": 7,
+    "trials": 7,
+    "recipes": [
+     "house",
+     "sign"
+    ]
+   },
+   "MarkFletch": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "sign"
+    ]
+   },
+   "MarkHerb": {
+    "placements": 15,
+    "trials": 15,
+    "recipes": [
+     "sign"
+    ]
+   },
+   "MarkJewel": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "sign"
+    ]
+   },
+   "MarkKey": {
+    "placements": 15,
+    "trials": 15,
+    "recipes": [
+     "sign"
+    ]
+   },
+   "MarkLaurel": {
+    "placements": 15,
+    "trials": 15,
+    "recipes": [
+     "sign"
+    ]
+   },
+   "MarkLily": {
+    "placements": 18,
+    "trials": 18,
+    "recipes": [
+     "sign"
+    ]
+   },
+   "MarkOar": {
+    "placements": 12,
+    "trials": 12,
+    "recipes": [
+     "sign"
+    ]
+   },
+   "MarkRoot": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "sign"
+    ]
+   },
+   "MarkSail": {
+    "placements": 6,
+    "trials": 6,
+    "recipes": [
+     "sign"
+    ]
+   },
+   "MarkScales": {
+    "placements": 21,
+    "trials": 21,
+    "recipes": [
+     "house",
+     "sign"
+    ]
+   },
+   "MarkShears": {
+    "placements": 13,
+    "trials": 13,
+    "recipes": [
+     "arena",
+     "sign",
+     "stalls"
+    ]
+   },
+   "MarkShuttle": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "sign"
+    ]
+   },
+   "MarkSpells": {
+    "placements": 24,
+    "trials": 24,
+    "recipes": [
+     "sign"
+    ]
+   },
+   "MarkTower": {
+    "placements": 12,
+    "trials": 12,
+    "recipes": [
+     "sign"
+    ]
+   },
+   "MarkWheel": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "sign"
+    ]
+   }
+  },
+  "heraldry.hanger": {
+   "GuildBoard": {
+    "placements": 71,
+    "trials": 71,
+    "recipes": [
+     "sign",
+     "topal-factor"
+    ]
+   },
+   "Medallion": {
+    "placements": 73,
+    "trials": 73,
+    "recipes": [
+     "house",
+     "sign"
+    ]
+   }
+  },
+  "heraldry.topal_factor": {
+   "MarkTopal": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "topal-factor"
+    ]
+   }
+  },
+  "joinery.casement": {
+   "Casement": {
+    "placements": 11,
+    "trials": 8,
+    "recipes": [
+     "house",
+     "market-row"
+    ]
+   }
+  },
+  "keep_parts.base": {
+   "Scarp": {
+    "placements": 246,
+    "trials": 6,
+    "recipes": [
+     "ruins"
+    ]
+   }
+  },
+  "keep_parts.portal": {
+   "DucalGate": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "ruin-gate"
+    ]
+   },
+   "DucalPlain": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "ruin-gate"
+    ]
+   }
+  },
+  "keep_parts.ruined_dais": {
+   "DucalSteps": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "ducal-pedestal"
+    ]
+   }
+  },
+  "keep_parts.spoiled_base": {
+   "DucalBase": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "ducal-pedestal"
+    ]
+   }
+  },
+  "keep_parts.wing_wall": {
+   "StairWing": {
+    "placements": 4,
+    "trials": 1,
+    "recipes": [
+     "stair-flanks"
+    ]
+   },
+   "StairWingLeft": {
+    "placements": 4,
+    "trials": 1,
+    "recipes": [
+     "stair-flanks"
+    ]
+   }
+  },
+  "kit.garland": {
+   "Creeper": {
+    "placements": 36,
+    "trials": 9,
+    "recipes": [
+     "ruins"
+    ]
+   }
+  },
+  "landmarks.arena": {
+   "Arena": {
+    "placements": 6,
+    "trials": 6,
+    "recipes": [
+     "arena",
+     "arena-house",
+     "pit"
+    ]
+   }
+  },
+  "landmarks.brokenwall": {
+   "Ruin": {
+    "placements": 67,
+    "trials": 4,
+    "recipes": [
+     "repeat",
+     "ruins"
+    ]
+   }
+  },
+  "landmarks.canopy": {
+   "Thatch": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "shelter"
+    ]
+   }
+  },
+  "landmarks.fronton": {
+   "Pronaos": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "council"
+    ]
+   }
+  },
+  "landmarks.keep": {
+   "Keep": {
+    "placements": 12,
+    "trials": 3,
+    "recipes": [
+     "ruins"
+    ]
+   }
+  },
+  "landmarks.lancet": {
+   "Shard": {
+    "placements": 7,
+    "trials": 4,
+    "recipes": [
+     "garden"
+    ]
+   },
+   "Twyllbek": {
+    "placements": 37,
+    "trials": 17,
+    "recipes": [
+     "garden",
+     "repeat",
+     "ruin-gate",
+     "ruins"
+    ]
+   }
+  },
+  "landmarks.shrine": {
+   "Stele": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "garden"
+    ]
+   },
+   "SteleFoot": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "garden"
+    ]
+   }
+  },
+  "market_floor.edge": {
+   "MarketRill": {
+    "placements": 17,
+    "trials": 2,
+    "recipes": [
+     "market-row"
+    ]
+   }
+  },
+  "market_floor.outlet": {
+   "MarketOutfall": {
+    "placements": 6,
+    "trials": 2,
+    "recipes": [
+     "market-row"
+    ]
+   },
+   "MarketOutfallR": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "market-row"
+    ]
+   }
+  },
+  "market_walk.return_end": {
+   "MarketL": {
+    "placements": 4,
+    "trials": 4,
+    "recipes": [
+     "market-row",
+     "market-walk"
+    ]
+   },
+   "MarketR": {
+    "placements": 4,
+    "trials": 4,
+    "recipes": [
+     "market-row",
+     "market-walk"
+    ]
+   }
+  },
+  "market_walk.stall": {
+   "MarketStall": {
+    "placements": 8,
+    "trials": 4,
+    "recipes": [
+     "market-row",
+     "market-walk"
+    ]
+   }
+  },
+  "market_walk.top": {
+   "MarketWalk": {
+    "placements": 28,
+    "trials": 4,
+    "recipes": [
+     "market-row",
+     "market-walk"
+    ]
+   }
+  },
+  "marshboats.cleat": {
+   "Stake": {
+    "placements": 4,
+    "trials": 2,
+    "recipes": [
+     "slip"
+    ]
+   }
+  },
+  "marshboats.deck": {
+   "TwinDeck": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "berth"
+    ]
+   }
+  },
+  "marshboats.dugout": {
+   "Canoe": {
+    "placements": 4,
+    "trials": 4,
+    "recipes": [
+     "landing",
+     "slip"
+    ]
+   },
+   "Float": {
+    "placements": 4,
+    "trials": 2,
+    "recipes": [
+     "berth"
+    ]
+   }
+  },
+  "marshboats.raft": {
+   "TailRaft": {
+    "placements": 4,
+    "trials": 4,
+    "recipes": [
+     "landing",
+     "slip"
+    ]
+   }
+  },
+  "marshboats.reedcabin": {
+   "ReedCabin": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "berth"
+    ]
+   }
+  },
+  "marshboats.slip": {
+   "Slip": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "slip"
+    ]
+   }
+  },
+  "outpost_parts.fragments": {
+   "Rubble": {
+    "placements": 2,
+    "trials": 1,
+    "recipes": [
+     "lookout"
+    ]
+   }
+  },
+  "paving.causeway": {
+   "Causeway": {
+    "placements": 7,
+    "trials": 2,
+    "recipes": [
+     "bridge",
+     "repeat"
+    ]
+   }
+  },
+  "paving.viaduct": {
+   "Viaduct": {
+    "placements": 16,
+    "trials": 3,
+    "recipes": [
+     "bridge",
+     "repeat"
+    ]
+   }
+  },
+  "port.register_parts.<locals>.<lambda>@14/box": {
+   "ArcadeSeat": {
+    "placements": 87,
+    "trials": 13,
+    "recipes": [
+     "portico"
+    ]
+   }
+  },
+  "port.register_parts.<locals>.<lambda>@17/framed_hip": {
+   "QuayCanopy": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "portico"
+    ]
+   }
+  },
+  "port.register_parts.<locals>.rope_bed": {
+   "Ropewalk": {
+    "placements": 36,
+    "trials": 6,
+    "recipes": [
+     "boardwalk",
+     "pier-repair",
+     "repeat"
+    ]
+   }
+  },
+  "portcraft.ferry": {
+   "Ferry": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "landing"
+    ]
+   },
+   "Wherry": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "landing"
+    ]
+   }
+  },
+  "portcraft.ledge": {
+   "LowStage": {
+    "placements": 12,
+    "trials": 12,
+    "recipes": [
+     "landing"
+    ]
+   }
+  },
+  "portcraft.lightpile": {
+   "PileLight": {
+    "placements": 4,
+    "trials": 4,
+    "recipes": [
+     "landing"
+    ]
+   }
+  },
+  "portcraft.rig": {
+   "Rig": {
+    "placements": 4,
+    "trials": 4,
+    "recipes": [
+     "berth"
+    ]
+   }
+  },
+  "portcraft.topyard": {
+   "HeadSpar": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "berth"
+    ]
+   }
+  },
+  "processional.beacon": {
+   "ProcessionLamp": {
+    "placements": 24,
+    "trials": 3,
+    "recipes": [
+     "ceremonial-stair"
+    ]
+   }
+  },
+  "processional.cheek": {
+   "ProcessionCheek": {
+    "placements": 60,
+    "trials": 3,
+    "recipes": [
+     "ceremonial-stair"
+    ]
+   },
+   "ProcessionLeft": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "ceremonial-stair"
+    ]
+   },
+   "ProcessionRight": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "ceremonial-stair"
+    ]
+   }
+  },
+  "processional.hinge": {
+   "ProcessionHinge242e6e4ebd": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "ceremonial-stair"
+    ]
+   },
+   "ProcessionHinge9d014b7c9e": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "ceremonial-stair"
+    ]
+   },
+   "ProcessionHingee12326a8de": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "ceremonial-stair"
+    ]
+   }
+  },
+  "processional.relieving": {
+   "ProcessionArch": {
+    "placements": 18,
+    "trials": 3,
+    "recipes": [
+     "ceremonial-stair"
+    ]
+   }
+  },
+  "processional.runoff": {
+   "ProcessionRunoff": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "ceremonial-stair"
+    ]
+   }
+  },
+  "processional.threshold": {
+   "ProcessionSeat": {
+    "placements": 6,
+    "trials": 3,
+    "recipes": [
+     "ceremonial-stair"
+    ]
+   }
+  },
+  "processional.tread": {
+   "ProcessionBond": {
+    "placements": 81,
+    "trials": 3,
+    "recipes": [
+     "ceremonial-stair"
+    ]
+   },
+   "ProcessionTread": {
+    "placements": 84,
+    "trials": 3,
+    "recipes": [
+     "ceremonial-stair"
+    ]
+   }
+  },
+  "promenade.footing": {
+   "PorticoFoot": {
+    "placements": 16,
+    "trials": 3,
+    "recipes": [
+     "promenade"
+    ]
+   }
+  },
+  "promenade.knuckle": {
+   "MarchJoint-9066": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "inlay"
+    ]
+   },
+   "MarchJoint0": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "inlay"
+    ]
+   },
+   "MarchJoint9066": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "inlay"
+    ]
+   }
+  },
+  "promenade.pipe": {
+   "RainHead": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "promenade"
+    ]
+   }
+  },
+  "promenade.rainrail": {
+   "RainRail": {
+    "placements": 47,
+    "trials": 7,
+    "recipes": [
+     "market-row",
+     "market-walk",
+     "promenade"
+    ]
+   }
+  },
+  "promenade.shelter": {
+   "FontRoof": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "promenade"
+    ]
+   }
+  },
+  "promenade.shutter": {
+   "ShutterFold": {
+    "placements": 13,
+    "trials": 3,
+    "recipes": [
+     "promenade"
+    ]
+   }
+  },
+  "promenade.walk": {
+   "MarchRose": {
+    "placements": 6,
+    "trials": 3,
+    "recipes": [
+     "inlay"
+    ]
+   },
+   "MarchStone": {
+    "placements": 12,
+    "trials": 3,
+    "recipes": [
+     "inlay"
+    ]
+   }
+  },
+  "quaywork.sister": {
+   "PileSister": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "pier-repair"
+    ]
+   }
+  },
+  "quaywork.tie_ring": {
+   "EaveFork": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "lodge"
+    ]
+   },
+   "EaveRipple": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "lodge"
+    ]
+   },
+   "EaveSpate": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "lodge"
+    ]
+   }
+  },
+  "quaywork.warp_eye": {
+   "WarpEye": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "quay"
+    ]
+   }
+  },
+  "quaywork.wear_sill": {
+   "WearSill": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "quay"
+    ]
+   }
+  },
+  "records.bell": {
+   "SessionBell": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "records-board"
+    ]
+   }
+  },
+  "records.register.<locals>.<lambda>@7/writs,council": {
+   "WritFrame": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "records-board"
+    ]
+   }
+  },
+  "reedcourt.build": {
+   "LeanReed683e70ed72": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "outshut"
+    ]
+   },
+   "LeanReeda42762302a": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "outshut"
+    ]
+   },
+   "LeanReedb84e873ce0": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "outshut"
+    ]
+   }
+  },
+  "reedcourt.court": {
+   "ReedCourt": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "common"
+    ]
+   }
+  },
+  "reedcourt.runoff": {
+   "Runoff": {
+    "placements": 2,
+    "trials": 1,
+    "recipes": [
+     "common"
+    ]
+   }
+  },
+  "returns.archway": {
+   "PassageArch": {
+    "placements": 3,
+    "trials": 1,
+    "recipes": [
+     "return"
+    ]
+   }
+  },
+  "returns.wing.<locals>.build": {
+   "Saddle70e0ea43be0f": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "return"
+    ]
+   },
+   "Saddlea2b17b1c9c25": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "return"
+    ]
+   }
+  },
+  "rings.base": {
+   "RimBase": {
+    "placements": 155,
+    "trials": 5,
+    "recipes": [
+     "arena",
+     "arena-house"
+    ]
+   }
+  },
+  "rings.canopy": {
+   "RimGateRoof": {
+    "placements": 15,
+    "trials": 10,
+    "recipes": [
+     "arena",
+     "arena-house",
+     "stalls"
+    ]
+   },
+   "RimHighRoof": {
+    "placements": 12,
+    "trials": 5,
+    "recipes": [
+     "arena",
+     "stalls"
+    ]
+   },
+   "RimRoof": {
+    "placements": 15,
+    "trials": 5,
+    "recipes": [
+     "arena",
+     "stalls"
+    ]
+   }
+  },
+  "rings.cellar": {
+   "RimCellar": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "stalls"
+    ]
+   }
+  },
+  "rings.drum": {
+   "RimBack": {
+    "placements": 187,
+    "trials": 10,
+    "recipes": [
+     "arena",
+     "arena-house",
+     "stalls"
+    ]
+   }
+  },
+  "rings.footway": {
+   "RimLanding": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "stalls"
+    ]
+   },
+   "RimWalk": {
+    "placements": 40,
+    "trials": 10,
+    "recipes": [
+     "arena",
+     "arena-house",
+     "stalls"
+    ]
+   }
+  },
+  "rings.guard": {
+   "RimRail": {
+    "placements": 147,
+    "trials": 5,
+    "recipes": [
+     "arena",
+     "arena-house"
+    ]
+   }
+  },
+  "rings.partition": {
+   "RimGateParty": {
+    "placements": 30,
+    "trials": 10,
+    "recipes": [
+     "arena",
+     "arena-house",
+     "stalls"
+    ]
+   },
+   "RimHighParty": {
+    "placements": 20,
+    "trials": 5,
+    "recipes": [
+     "arena",
+     "stalls"
+    ]
+   },
+   "RimParty": {
+    "placements": 7,
+    "trials": 5,
+    "recipes": [
+     "arena",
+     "stalls"
+    ]
+   }
+  },
+  "rings.pennon": {
+   "RimBanner": {
+    "placements": 109,
+    "trials": 5,
+    "recipes": [
+     "arena",
+     "arena-house"
+    ]
+   }
+  },
+  "rings.rails": {
+   "RimRack": {
+    "placements": 6,
+    "trials": 5,
+    "recipes": [
+     "arena",
+     "stalls"
+    ]
+   }
+  },
+  "rings.stall": {
+   "RimArch": {
+    "placements": 15,
+    "trials": 10,
+    "recipes": [
+     "arena",
+     "arena-house",
+     "stalls"
+    ]
+   },
+   "RimClothBay": {
+    "placements": 4,
+    "trials": 4,
+    "recipes": [
+     "arena",
+     "stalls"
+    ]
+   },
+   "RimSmithBay": {
+    "placements": 4,
+    "trials": 4,
+    "recipes": [
+     "arena",
+     "stalls"
+    ]
+   },
+   "RimStall": {
+    "placements": 6,
+    "trials": 5,
+    "recipes": [
+     "arena",
+     "stalls"
+    ]
+   }
+  },
+  "rings.valance": {
+   "RimValance": {
+    "placements": 4,
+    "trials": 4,
+    "recipes": [
+     "arena",
+     "stalls"
+    ]
+   }
+  },
+  "rings.vent": {
+   "RimGrill": {
+    "placements": 46,
+    "trials": 5,
+    "recipes": [
+     "arena",
+     "arena-house"
+    ]
+   }
+  },
+  "roofing._apron": {
+   "SoakerPitch1_3078_461": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "house"
+    ]
+   },
+   "SoakerPitch1_3114_443": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "house"
+    ]
+   },
+   "SoakerPitch2_3078_461": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "house"
+    ]
+   },
+   "SoakerPitch2_3114_443": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "house"
+    ]
+   },
+   "SoakerPitch2_3134_433": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "house"
+    ]
+   },
+   "SoakerPitch3_3134_433": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "house"
+    ]
+   }
+  },
+  "roofing.dormer": {
+   "DormerPitch1": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "house"
+    ]
+   },
+   "DormerPitch2": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "house"
+    ]
+   },
+   "DormerPitch3": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "house"
+    ]
+   }
+  },
+  "roofing.hip": {
+   "Hip11x3": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "house"
+    ]
+   },
+   "Hip2x1": {
+    "placements": 5,
+    "trials": 5,
+    "recipes": [
+     "arena-house",
+     "house"
+    ]
+   },
+   "Hip2x2": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "house"
+    ]
+   },
+   "Hip2x3": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "house"
+    ]
+   },
+   "Hip2x4": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "house"
+    ]
+   },
+   "Hip3x1": {
+    "placements": 4,
+    "trials": 4,
+    "recipes": [
+     "arena-house",
+     "house"
+    ]
+   },
+   "Hip3x2": {
+    "placements": 5,
+    "trials": 5,
+    "recipes": [
+     "arena-house",
+     "house"
+    ]
+   },
+   "Hip3x3": {
+    "placements": 4,
+    "trials": 4,
+    "recipes": [
+     "council",
+     "house"
+    ]
+   },
+   "Hip4x2": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "house"
+    ]
+   },
+   "Hip4x3": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "house"
+    ]
+   },
+   "Hip5x3": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "house"
+    ]
+   },
+   "Hip7x3": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "house"
+    ]
+   },
+   "Hip8x3": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "house"
+    ]
+   }
+  },
+  "roofing.pan": {
+   "Pan1": {
+    "placements": 11,
+    "trials": 1,
+    "recipes": [
+     "row"
+    ]
+   },
+   "Pan2": {
+    "placements": 11,
+    "trials": 1,
+    "recipes": [
+     "row"
+    ]
+   },
+   "Pan3": {
+    "placements": 11,
+    "trials": 1,
+    "recipes": [
+     "row"
+    ]
+   }
+  },
+  "settled_flags.floor": {
+   "FlagBand_basalt_3900_1040_724_780_0": {
+    "placements": 2,
+    "trials": 1,
+    "recipes": [
+     "paving-field"
+    ]
+   },
+   "FlagBand_basalt_3900_1040_724_780_1": {
+    "placements": 2,
+    "trials": 1,
+    "recipes": [
+     "paving-field"
+    ]
+   },
+   "FlagBand_basalt_4100_1040_724_780_0": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "paving-field"
+    ]
+   },
+   "FlagBand_basalt_4100_1040_724_780_1": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "paving-field"
+    ]
+   },
+   "FlagBand_freestone_3900_2760_721_560_0": {
+    "placements": 2,
+    "trials": 1,
+    "recipes": [
+     "paving-field"
+    ]
+   },
+   "FlagBand_freestone_3900_2760_721_560_1": {
+    "placements": 2,
+    "trials": 1,
+    "recipes": [
+     "paving-field"
+    ]
+   },
+   "FlagBand_freestone_4100_2760_721_560_0": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "paving-field"
+    ]
+   },
+   "FlagBand_freestone_4100_2760_721_560_1": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "paving-field"
+    ]
+   },
+   "FlagBand_patina_3900_3160_818_748_0": {
+    "placements": 2,
+    "trials": 1,
+    "recipes": [
+     "paving-field"
+    ]
+   },
+   "FlagBand_patina_3900_3160_818_748_1": {
+    "placements": 2,
+    "trials": 1,
+    "recipes": [
+     "paving-field"
+    ]
+   },
+   "FlagBand_patina_4100_3160_818_748_0": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "paving-field"
+    ]
+   },
+   "FlagBand_patina_4100_3160_818_748_1": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "paving-field"
+    ]
+   }
+  },
+  "settlement.registry.<locals>.fit": {
+   "Bastion": {
+    "placements": 8,
+    "trials": 4,
+    "recipes": [
+     "gate",
+     "watchwalk"
+    ]
+   },
+   "Belvedere": {
+    "placements": 6,
+    "trials": 3,
+    "recipes": [
+     "gate"
+    ]
+   },
+   "Curtain": {
+    "placements": 37,
+    "trials": 9,
+    "recipes": [
+     "curtain-band",
+     "gate",
+     "watchwalk"
+    ]
+   },
+   "Throat": {
+    "placements": 4,
+    "trials": 4,
+    "recipes": [
+     "gate"
+    ]
+   }
+  },
+  "southwatch.apron": {
+   "WatchApron": {
+    "placements": 4,
+    "trials": 4,
+    "recipes": [
+     "south-watch"
+    ]
+   }
+  },
+  "southwatch.cache_seat": {
+   "DeltaCellar": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "south-watch"
+    ]
+   }
+  },
+  "southwatch.drum": {
+   "WatchDrum": {
+    "placements": 5,
+    "trials": 5,
+    "recipes": [
+     "lookout",
+     "south-watch"
+    ]
+   }
+  },
+  "southwatch.grade": {
+   "DeltaGrade": {
+    "placements": 8,
+    "trials": 3,
+    "recipes": [
+     "south-watch"
+    ]
+   }
+  },
+  "southwatch.jetty": {
+   "DeltaPier": {
+    "placements": 8,
+    "trials": 2,
+    "recipes": [
+     "south-watch"
+    ]
+   },
+   "DeltaTip": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "south-watch"
+    ]
+   }
+  },
+  "southwatch.seat": {
+   "DeltaSeat": {
+    "placements": 8,
+    "trials": 3,
+    "recipes": [
+     "south-watch"
+    ]
+   }
+  },
+  "streetcraft.flags": {
+   "DoorFlagsFan": {
+    "placements": 6,
+    "trials": 6,
+    "recipes": [
+     "doorway"
+    ]
+   },
+   "DoorFlagsSet": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "doorway"
+    ]
+   }
+  },
+  "streetcraft.grille": {
+   "CatchFine": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "doorway"
+    ]
+   },
+   "CatchLong": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "doorway"
+    ]
+   },
+   "CatchShort": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "doorway"
+    ]
+   }
+  },
+  "streetcraft.scraper": {
+   "BootPin": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "doorway"
+    ]
+   },
+   "BootScroll": {
+    "placements": 7,
+    "trials": 7,
+    "recipes": [
+     "doorway"
+    ]
+   }
+  },
+  "streetcraft.shoe": {
+   "Scupper": {
+    "placements": 9,
+    "trials": 9,
+    "recipes": [
+     "doorway"
+    ]
+   }
+  },
+  "streetcraft.threshold": {
+   "StoopBow": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "doorway"
+    ]
+   },
+   "StoopNarrow": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "doorway"
+    ]
+   },
+   "StoopSet": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "doorway"
+    ]
+   },
+   "StoopSplit": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "doorway"
+    ]
+   }
+  },
+  "streetcraft.waterwork": {
+   "CisternCut": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "doorway"
+    ]
+   },
+   "CisternOval": {
+    "placements": 6,
+    "trials": 6,
+    "recipes": [
+     "doorway"
+    ]
+   }
+  },
+  "streets.bay": {
+   "Grille": {
+    "placements": 26,
+    "trials": 5,
+    "recipes": [
+     "cloister",
+     "council"
+    ]
+   },
+   "ashlarentry": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "house",
+     "terrace-row"
+    ]
+   },
+   "ashlarlight": {
+    "placements": 79,
+    "trials": 5,
+    "recipes": [
+     "council",
+     "house",
+     "terrace-row"
+    ]
+   },
+   "ashlarsolid": {
+    "placements": 38,
+    "trials": 2,
+    "recipes": [
+     "house"
+    ]
+   },
+   "brickentry": {
+    "placements": 67,
+    "trials": 54,
+    "recipes": [
+     "arena-house",
+     "house",
+     "market-row",
+     "row",
+     "terrace-row"
+    ]
+   },
+   "bricklight": {
+    "placements": 360,
+    "trials": 64,
+    "recipes": [
+     "arena-house",
+     "curtain-band",
+     "house",
+     "market-row",
+     "return",
+     "row",
+     "terrace-row"
+    ]
+   },
+   "bricksolid": {
+    "placements": 124,
+    "trials": 25,
+    "recipes": [
+     "arena",
+     "arena-house",
+     "house",
+     "market-row",
+     "return",
+     "row",
+     "stalls",
+     "terrace-row"
+    ]
+   },
+   "ochreentry": {
+    "placements": 10,
+    "trials": 7,
+    "recipes": [
+     "cloister",
+     "council",
+     "house"
+    ]
+   },
+   "ochrelight": {
+    "placements": 190,
+    "trials": 36,
+    "recipes": [
+     "arena",
+     "cloister",
+     "curtain-band",
+     "house",
+     "stalls",
+     "terrace-row"
+    ]
+   },
+   "ochresolid": {
+    "placements": 29,
+    "trials": 6,
+    "recipes": [
+     "cloister",
+     "house",
+     "watercourt"
+    ]
+   },
+   "plasterentry": {
+    "placements": 24,
+    "trials": 21,
+    "recipes": [
+     "house",
+     "market-row"
+    ]
+   },
+   "plasterlight": {
+    "placements": 216,
+    "trials": 41,
+    "recipes": [
+     "arena-house",
+     "house",
+     "market-row",
+     "return",
+     "row",
+     "terrace-row"
+    ]
+   },
+   "plastersolid": {
+    "placements": 75,
+    "trials": 18,
+    "recipes": [
+     "arena-house",
+     "house",
+     "market-row",
+     "terrace-row"
+    ]
+   }
+  },
+  "streets.flue": {
+   "Chimney": {
+    "placements": 74,
+    "trials": 61,
+    "recipes": [
+     "arena-house",
+     "house",
+     "market-row",
+     "row",
+     "stalls",
+     "terrace-row"
+    ]
+   }
+  },
+  "streets.gallery_order": {
+   "QuayRespond": {
+    "placements": 37,
+    "trials": 17,
+    "recipes": [
+     "portico",
+     "watchwalk"
+    ]
+   }
+  },
+  "streets.leaf": {
+   "Leaf": {
+    "placements": 148,
+    "trials": 125,
+    "recipes": [
+     "arena-house",
+     "berth",
+     "cloister",
+     "council",
+     "curtain-band",
+     "house",
+     "hut",
+     "lodge",
+     "market-row",
+     "outshut",
+     "row",
+     "stalls",
+     "terrace-row"
+    ]
+   }
+  },
+  "streets.library.<locals>.<lambda>@217/joinery,alternate": {
+   "bricklightB": {
+    "placements": 342,
+    "trials": 62,
+    "recipes": [
+     "arena-house",
+     "house",
+     "market-row",
+     "return",
+     "row",
+     "terrace-row"
+    ]
+   },
+   "ochrelightB": {
+    "placements": 161,
+    "trials": 27,
+    "recipes": [
+     "house",
+     "terrace-row"
+    ]
+   },
+   "plasterlightB": {
+    "placements": 212,
+    "trials": 42,
+    "recipes": [
+     "arena-house",
+     "house",
+     "market-row",
+     "return",
+     "row",
+     "terrace-row"
+    ]
+   }
+  },
+  "streets.loggia": {
+   "Loggia": {
+    "placements": 250,
+    "trials": 18,
+    "recipes": [
+     "portico",
+     "repeat",
+     "watchwalk"
+    ]
+   }
+  },
+  "streets.order": {
+   "Order": {
+    "placements": 13,
+    "trials": 7,
+    "recipes": [
+     "cloister",
+     "promenade",
+     "repeat"
+    ]
+   }
+  },
+  "streets.rail": {
+   "Rail": {
+    "placements": 75,
+    "trials": 11,
+    "recipes": [
+     "forecourt",
+     "market-row",
+     "repeat",
+     "terrace",
+     "terrace-row",
+     "watchwalk"
+    ]
+   }
+  },
+  "terrace_parts.cheek": {
+   "Cheek": {
+    "placements": 100,
+    "trials": 3,
+    "recipes": [
+     "flight"
+    ]
+   }
+  },
+  "terrace_parts.guard": {
+   "UrnPier": {
+    "placements": 32,
+    "trials": 9,
+    "recipes": [
+     "flight",
+     "market-row",
+     "terrace",
+     "terrace-row"
+    ]
+   }
+  },
+  "terrace_parts.pitched": {
+   "Pitch2x1": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "house"
+    ]
+   },
+   "Pitch2x2": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "house"
+    ]
+   },
+   "Pitch3x1": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "house"
+    ]
+   },
+   "Pitch3x2": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "house"
+    ]
+   },
+   "Pitch4x2": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "house"
+    ]
+   },
+   "Pitch4x3": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "house"
+    ]
+   }
+  },
+  "terrace_parts.register.<locals>.<lambda>@102/box": {
+   "StairSeat": {
+    "placements": 6,
+    "trials": 3,
+    "recipes": [
+     "flight"
+    ]
+   }
+  },
+  "terrace_parts.retain": {
+   "Terrace": {
+    "placements": 55,
+    "trials": 7,
+    "recipes": [
+     "market-row",
+     "repeat",
+     "terrace",
+     "terrace-row"
+    ]
+   }
+  },
+  "terrace_parts.tread": {
+   "Tread": {
+    "placements": 50,
+    "trials": 3,
+    "recipes": [
+     "flight"
+    ]
+   }
+  },
+  "terraceband.Bay.build": {
+   "BackCourt5dafbac47f6f": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "market-row"
+    ]
+   },
+   "BackCourt6b6eed701b8c": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "market-row"
+    ]
+   },
+   "BackCourt8a45333b1681": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "terrace-row"
+    ]
+   },
+   "BackCourt98d4c44e36be": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "terrace-row"
+    ]
+   },
+   "BackCourta28e6b21fca5": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "market-row"
+    ]
+   },
+   "BackCourtcbdaa1896f84": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "market-row"
+    ]
+   },
+   "BackCourte7095eb16ea6": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "terrace-row"
+    ]
+   },
+   "BackCourtf31a1ae581f2": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "market-row"
+    ]
+   }
+  },
+  "thatching.hem": {
+   "ThatchHem": {
+    "placements": 4,
+    "trials": 4,
+    "recipes": [
+     "lodge"
+    ]
+   }
+  },
+  "tidal.bank": {
+   "Bank": {
+    "placements": 18,
+    "trials": 4,
+    "recipes": [
+     "quay"
+    ]
+   }
+  },
+  "tidal.landing": {
+   "Landing": {
+    "placements": 4,
+    "trials": 4,
+    "recipes": [
+     "quay"
+    ]
+   }
+  },
+  "tidal.walk": {
+   "Walk": {
+    "placements": 40,
+    "trials": 11,
+    "recipes": [
+     "berth",
+     "landing",
+     "repeat"
+    ]
+   }
+  },
+  "twyllbek.approach": {
+   "PavementStair0301bfbaebad": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "PavementStairf84746d24f7a": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   }
+  },
+  "twyllbek.blind": {
+   "BarredArch": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "precinct"
+    ]
+   }
+  },
+  "twyllbek.bower": {
+   "Lunette64a280c5c1c2": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Lunettea3f6cf132c10": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   }
+  },
+  "twyllbek.cairn": {
+   "Fulcrum0": {
+    "placements": 3,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Fulcrum1": {
+    "placements": 3,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Fulcrum2": {
+    "placements": 2,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   }
+  },
+  "twyllbek.flagging": {
+   "PavementWalk4b78f3d346e8": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "PavementWalkac09276d8a70": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   }
+  },
+  "twyllbek.ogive": {
+   "OgiveCrown": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "OgiveHalf": {
+    "placements": 2,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "OgiveScar": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "OgiveWound": {
+    "placements": 2,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   }
+  },
+  "twyllbek.pier": {
+   "Pinnacle0": {
+    "placements": 5,
+    "trials": 2,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Pinnacle1": {
+    "placements": 4,
+    "trials": 2,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Pinnacle2": {
+    "placements": 4,
+    "trials": 2,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Pinnacle3": {
+    "placements": 6,
+    "trials": 2,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Pinnacle4": {
+    "placements": 3,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Pinnacle5": {
+    "placements": 5,
+    "trials": 2,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Pinnacle6": {
+    "placements": 2,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   }
+  },
+  "twyllbek.remnant": {
+   "OldArc4": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "OldArc6": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "OldArc8": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "precinct"
+    ]
+   }
+  },
+  "twyllbek.sill": {
+   "TideSeat5612D751": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "TideSeat6418D971": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "TideSeat8270D971": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "TideSeat9580D971": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   }
+  },
+  "twyllbek.soil": {
+   "IvyPlotTipped": {
+    "placements": 5,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "IvyPlotWet": {
+    "placements": 2,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   }
+  },
+  "twyllbek.thicket": {
+   "IvyMat0": {
+    "placements": 8,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "IvyMat1": {
+    "placements": 7,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "IvyMat2": {
+    "placements": 7,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "IvyMat3": {
+    "placements": 7,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   }
+  },
+  "twyllbek.wall": {
+   "Precinct426667G1": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Precinct426667G2": {
+    "placements": 2,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Precinct426667G3": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Precinct426667G4": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Precinct426667G5": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Precinct464000G1": {
+    "placements": 2,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Precinct464000G2": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Precinct464000G3": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Precinct464000G4": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Precinct475000G1": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Precinct475000G4": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Precinct480000G1": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Precinct480000G2": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Precinct480000G3": {
+    "placements": 2,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Precinct487955G3": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Precinct490000G1": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Precinct490000G3": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Precinct500000G2": {
+    "placements": 2,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Precinct500000G3": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "Precinct548000G1": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   }
+  },
+  "twyllbek.wreath": {
+   "PavementBed361983765627": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   },
+   "PavementBed7271063e4bc3": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "precinct"
+    ]
+   }
+  },
+  "wallhomes.buttress": {
+   "WardKnee3600x3360": {
+    "placements": 16,
+    "trials": 2,
+    "recipes": [
+     "curtain-band"
+    ]
+   },
+   "WardParty3600x3360": {
+    "placements": 4,
+    "trials": 2,
+    "recipes": [
+     "curtain-band"
+    ]
+   }
+  },
+  "wallhomes.foundation": {
+   "WardShoe3600x3360": {
+    "placements": 16,
+    "trials": 2,
+    "recipes": [
+     "curtain-band"
+    ]
+   }
+  },
+  "wallhomes.gallery": {
+   "WardScreen": {
+    "placements": 8,
+    "trials": 2,
+    "recipes": [
+     "curtain-band"
+    ]
+   }
+  },
+  "wallhomes.lancets": {
+   "WardLights": {
+    "placements": 8,
+    "trials": 2,
+    "recipes": [
+     "curtain-band"
+    ]
+   }
+  },
+  "wallhomes.parapet": {
+   "WardCoping3600x3360": {
+    "placements": 20,
+    "trials": 2,
+    "recipes": [
+     "curtain-band"
+    ]
+   }
+  },
+  "wallhomes.pitch_bay": {
+   "WardOver3600x3360": {
+    "placements": 8,
+    "trials": 2,
+    "recipes": [
+     "curtain-band"
+    ]
+   },
+   "WardTiles3600x3360": {
+    "placements": 8,
+    "trials": 2,
+    "recipes": [
+     "curtain-band"
+    ]
+   }
+  },
+  "wallhomes.threshold": {
+   "WardBrickPortal": {
+    "placements": 4,
+    "trials": 2,
+    "recipes": [
+     "curtain-band"
+    ]
+   },
+   "WardOchrePortal": {
+    "placements": 4,
+    "trials": 2,
+    "recipes": [
+     "curtain-band"
+    ]
+   }
+  },
+  "watchwalk.descent": {
+   "TowerStep": {
+    "placements": 8,
+    "trials": 4,
+    "recipes": [
+     "watchwalk"
+    ]
+   }
+  },
+  "watchwalk.flight": {
+   "WatchFlight": {
+    "placements": 24,
+    "trials": 4,
+    "recipes": [
+     "watchwalk"
+    ]
+   },
+   "WatchFoot": {
+    "placements": 4,
+    "trials": 4,
+    "recipes": [
+     "watchwalk"
+    ]
+   },
+   "WatchTurn": {
+    "placements": 4,
+    "trials": 4,
+    "recipes": [
+     "watchwalk"
+    ]
+   }
+  },
+  "watchwalk.framed_hip": {
+   "ArcadeRoof10": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "portico"
+    ]
+   },
+   "ArcadeRoof11": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "portico"
+    ]
+   },
+   "ArcadeRoof12": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "portico"
+    ]
+   },
+   "ArcadeRoof2": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "portico"
+    ]
+   },
+   "ArcadeRoof3": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "portico",
+     "watchwalk"
+    ]
+   },
+   "ArcadeRoof4": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "portico"
+    ]
+   },
+   "ArcadeRoof6": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "portico"
+    ]
+   },
+   "ArcadeRoof8": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "portico",
+     "watchwalk"
+    ]
+   },
+   "ArcadeRoof9": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "portico"
+    ]
+   },
+   "WatchRoof": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "portico",
+     "watchwalk"
+    ]
+   }
+  },
+  "watchwalk.guard": {
+   "QuayReturn": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "watchwalk"
+    ]
+   }
+  },
+  "watchwalk.lower_stair": {
+   "QuayFlight": {
+    "placements": 3,
+    "trials": 3,
+    "recipes": [
+     "watchwalk"
+    ]
+   }
+  },
+  "watchwalk.register.<locals>.<lambda>@246/box": {
+   "QuayLip": {
+    "placements": 9,
+    "trials": 3,
+    "recipes": [
+     "watchwalk"
+    ]
+   }
+  },
+  "watchwalk.watchguard": {
+   "WatchGuard": {
+    "placements": 52,
+    "trials": 4,
+    "recipes": [
+     "watchwalk"
+    ]
+   }
+  },
+  "watchwalk.watchseat": {
+   "WatchWalk": {
+    "placements": 28,
+    "trials": 4,
+    "recipes": [
+     "watchwalk"
+    ]
+   }
+  },
+  "waterside.fitted.<locals>.make": {
+   "Painter_1154_345_44": {
+    "placements": 2,
+    "trials": 1,
+    "recipes": [
+     "slip"
+    ]
+   },
+   "Painter_1363_161_50": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "berth"
+    ]
+   },
+   "Painter_1885_325_50": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "berth"
+    ]
+   },
+   "Painter_2117_234_50": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "berth"
+    ]
+   },
+   "Painter_2246_347_44": {
+    "placements": 6,
+    "trials": 3,
+    "recipes": [
+     "landing"
+    ]
+   },
+   "Painter_2732_347_44": {
+    "placements": 6,
+    "trials": 3,
+    "recipes": [
+     "landing"
+    ]
+   },
+   "Painter_2819_325_50": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "berth"
+    ]
+   },
+   "Painter_3271_191_44": {
+    "placements": 6,
+    "trials": 3,
+    "recipes": [
+     "landing"
+    ]
+   },
+   "Painter_3447_793_50": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "berth"
+    ]
+   },
+   "Painter_3579_161_50": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "berth"
+    ]
+   },
+   "Painter_414_840_44": {
+    "placements": 6,
+    "trials": 3,
+    "recipes": [
+     "landing"
+    ]
+   },
+   "Painter_438_148_44": {
+    "placements": 2,
+    "trials": 1,
+    "recipes": [
+     "slip"
+    ]
+   },
+   "Painter_5016_793_50": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "berth"
+    ]
+   },
+   "Painter_5384_701_50": {
+    "placements": 2,
+    "trials": 2,
+    "recipes": [
+     "berth"
+    ]
+   },
+   "Painter_899_161_50": {
+    "placements": 1,
+    "trials": 1,
+    "recipes": [
+     "berth"
+    ]
+   }
+  }
+ },
+ "historical": {
+  "count": 307,
+  "untested": [
+   "DucalReturn",
+   "Painter"
+  ],
+  "singlePlacement": [
+   "Dado",
+   "DucalSteps",
+   "EaveRipple",
+   "EaveSpate",
+   "Gable",
+   "Lunette64a280c5c1c2",
+   "Pronaos",
+   "Stair",
+   "Strongbox",
+   "Thatch"
+  ],
+  "singleTrial": [
+   "CoverRound",
+   "Dado",
+   "DucalSteps",
+   "EaveRipple",
+   "EaveSpate",
+   "Firebreak1",
+   "Firebreak2",
+   "Firebreak3",
+   "Frieze",
+   "Fulcrum0",
+   "Fulcrum1",
+   "Fulcrum2",
+   "Gable",
+   "Hip1x2",
+   "IvyMat0",
+   "IvyMat1",
+   "IvyMat2",
+   "IvyMat3",
+   "IvyPlotTipped",
+   "IvyPlotWet",
+   "Knee",
+   "Lunette64a280c5c1c2",
+   "OgiveHalf",
+   "OgiveWound",
+   "Pan1",
+   "Pan2",
+   "Pan3",
+   "PassageArch",
+   "Pinnacle4",
+   "Pinnacle6",
+   "Pronaos",
+   "Rubble",
+   "Runoff",
+   "Stair",
+   "StairWing",
+   "StairWingLeft",
+   "Strongbox",
+   "Thatch"
+  ]
+ },
+ "installed": {
+  "Dado": 1,
+  "DucalReturn": 2,
+  "DucalSteps": 1,
+  "Gable": 2,
+  "Painter": 34,
+  "Pronaos": 1,
+  "Stair": 1,
+  "Strongbox": 1,
+  "Thatch": 0
+ },
+ "retention": {
+  "Dado": "Bearing and height datum for the treasury. Removing it leaves the chest above ground.",
+  "DucalSteps": "Supports the raised variant of the ruined pedestal. The unstepped recipe lowers the base.",
+  "Gable": "Paired pediments on the council. A hip also covers the core, but changes the end silhouette.",
+  "Pronaos": "Broad eight-tread entrance plus columned roof. A single central stair leaves both flanks and porch uncovered.",
+  "Stair": "Six central treads to the council apron. The temple flight needs a deeper bed.",
+  "Strongbox": "Interaction and approach points at the front of the customs counter. Treat its physical game reference as a separate dependency.",
+  "Thatch": "Open shelter using the shared round roof. The enclosed dwelling blocks the lateral passage."
+ },
+ "unreviewed": [],
+ "profiles": [
+  {
+   "lod": 0,
+   "stock": {
+    "Apron": {
+     "triangles": 44,
+     "materials": 1,
+     "hulls": 1,
+     "vertexSHA256": "5cda64502d3ea95456a2b22d32d454bc0c7c4c660038486952c2edca751719f4"
+    },
+    "Dado": {
+     "triangles": 74,
+     "materials": 2,
+     "hulls": 2,
+     "vertexSHA256": "9bda444992592aeee17f336f992a4861fc138f519ac69dedac7d5ec1bb4d2b23"
+    },
+    "DucalBase": {
+     "triangles": 3331,
+     "materials": 4,
+     "hulls": 6,
+     "vertexSHA256": "55af80001fb2da56335e3af64b4b790ed36c797e4da459540e52bc74862dba9b"
+    },
+    "DucalSteps": {
+     "triangles": 9318,
+     "materials": 2,
+     "hulls": 3,
+     "vertexSHA256": "253abd76fa09b0de210c2d460372618c380c5f9ccb16035f25c52a9eb8316318"
+    },
+    "Gable": {
+     "triangles": 33724,
+     "materials": 9,
+     "hulls": 0,
+     "vertexSHA256": "9766299b82df0ab5879054f705546c0d7e2fffa1ac9d23565e8461776121b923"
+    },
+    "Hip3x3": {
+     "triangles": 53716,
+     "materials": 5,
+     "hulls": 0,
+     "vertexSHA256": "1569818aff45e47400ee35814f0b1d300aa788ec1b7f2fa659f250901e919807"
+    },
+    "Plinth": {
+     "triangles": 74,
+     "materials": 2,
+     "hulls": 1,
+     "vertexSHA256": "25ead80b75b3ec788248071345637184effddac5bcad2dbf45d347e3d5302794"
+    },
+    "Pronaos": {
+     "triangles": 39291,
+     "materials": 5,
+     "hulls": 21,
+     "vertexSHA256": "daf29a2f435560fb9d463f74237f434913999496e3f3f2e993560bd11c76f418"
+    },
+    "Saxhleel": {
+     "triangles": 60820,
+     "materials": 10,
+     "hulls": 24,
+     "vertexSHA256": "c733be3751bd43a25ca32882d55e8b9214d5ec87484e8cfd067dffb816bf74d4"
+    },
+    "Stair": {
+     "triangles": 1179,
+     "materials": 2,
+     "hulls": 6,
+     "vertexSHA256": "76164792cbbe67d9d0f7b2363ca58af3045f9ca32cb02a627834f47aa88a3746"
+    },
+    "Strongbox": {
+     "triangles": 1784,
+     "materials": 4,
+     "hulls": 1,
+     "vertexSHA256": "b959056347c84e1ff141b56c58f6cd5bf6efd129307cd87b55d85cc242c46283"
+    },
+    "Thatch": {
+     "triangles": 50580,
+     "materials": 6,
+     "hulls": 12,
+     "vertexSHA256": "12b4926ffc87227cb286d9843b3beece1856f4d8667e613d04056fb6e521542c"
+    },
+    "Trestle": {
+     "triangles": 14342,
+     "materials": 3,
+     "hulls": 1,
+     "vertexSHA256": "6e3cf7803aa4ab26d5ea0534ecea2b826b29e39d0719a4401a2cd2c19ea454a1"
+    }
+   },
+   "checks": {
+    "Dado": {
+     "separation": {
+      "samples": 323,
+      "miss": 0,
+      "minMedianMaxMM": [
+       -7.655,
+       -6.943,
+       -6.132
+      ]
+     },
+     "groundGapIfDeleted": {
+      "samples": 323,
+      "miss": 0,
+      "minMedianMaxMM": [
+       530.504,
+       530.511,
+       530.523
+      ]
+     },
+     "supported": 323,
+     "opposed": 323
+    },
+    "DucalSteps": {
+     "separation": {
+      "samples": 323,
+      "miss": 2,
+      "minMedianMaxMM": [
+       -267.729,
+       -265.705,
+       -208.416
+      ]
+     },
+     "groundGapIfDeleted": {
+      "samples": 323,
+      "miss": 0,
+      "minMedianMaxMM": [
+       152.461,
+       153.577,
+       155.133
+      ]
+     },
+     "supported": 321,
+     "opposed": 321
+    },
+    "Strongbox": {
+     "snapErrorMM": 0.0,
+     "approach": [
+      0.0,
+      -1.242,
+      0.0
+     ],
+     "activate": [
+      0.0,
+      -0.259,
+      0.897
+     ],
+     "socketsLost": [
+      "activate",
+      "approach"
+     ]
+    },
+    "Thatch": {
+     "bearingFractions": {
+      "Thatch": [
+       0.9565,
+       0.9428,
+       0.9451,
+       0.9908,
+       0.9588,
+       0.9245,
+       0.9611,
+       0.9771,
+       0.9314,
+       0.9565,
+       0.9428,
+       0.9588
+      ],
+      "Saxhleel": [
+       0.9336,
+       0.9519,
+       0.9908,
+       0.9725,
+       0.9268,
+       0.9565,
+       0.9748,
+       0.9314,
+       0.9634,
+       0.9428,
+       0.9588
+      ]
+     },
+     "lateralSamples": 2047,
+     "blockedByCollision": {
+      "Thatch": 437,
+      "Saxhleel": 2047
+     }
+    },
+    "Stair": {
+     "treadMM": [
+      180.7,
+      361.26,
+      542.1,
+      720.29,
+      898.45,
+      1079.15
+     ],
+     "landing": {
+      "samples": 61,
+      "miss": 0,
+      "minMedianMaxMM": [
+       1080.0,
+       1080.0,
+       1080.0
+      ]
+     },
+     "proxyDelta": {
+      "samples": 67,
+      "miss": 0,
+      "minMedianMaxMM": [
+       -2.051,
+       0.0,
+       1.602
+      ]
+     },
+     "treadsRemainingIfDeleted": 0
+    },
+    "Pronaos": {
+     "treadMM": [
+      -141.28,
+      32.16,
+      206.7,
+      382.93,
+      557.56,
+      730.69,
+      907.12,
+      1078.0
+     ],
+     "landing": {
+      "samples": 61,
+      "miss": 0,
+      "minMedianMaxMM": [
+       1077.555,
+       1080.405,
+       1081.375
+      ]
+     },
+     "proxyDelta": {
+      "samples": 69,
+      "miss": 0,
+      "minMedianMaxMM": [
+       -1.998,
+       0.495,
+       18.055
+      ]
+     },
+     "treadsRemainingIfDeleted": 0,
+     "roofSamples": 1375,
+     "overhead": 1375,
+     "withStair": 0
+    },
+    "Gable": {
+     "coreSamples": 1849,
+     "covered": {
+      "Gable": 1849,
+      "Hip3x3": 1849
+     },
+     "frontSamples": 25953,
+     "changedIfHip": 7710
+    }
+   },
+   "alerts": []
+  },
+  {
+   "lod": 1,
+   "stock": {
+    "Apron": {
+     "triangles": 12,
+     "materials": 1,
+     "hulls": 1,
+     "vertexSHA256": "1258b10f8d991b998dedea9ab11faee1c5ab7c6735606a476fa838c348109d01"
+    },
+    "Dado": {
+     "triangles": 24,
+     "materials": 2,
+     "hulls": 2,
+     "vertexSHA256": "142bdd030fea85a0506e6a32184cffb7034c7abfd5307f3f42ba5c6086df0fcc"
+    },
+    "DucalBase": {
+     "triangles": 244,
+     "materials": 4,
+     "hulls": 6,
+     "vertexSHA256": "d1f457e070d60bc85d68753d6af737605c5f8040b9288402430da34c08406604"
+    },
+    "DucalSteps": {
+     "triangles": 36,
+     "materials": 1,
+     "hulls": 3,
+     "vertexSHA256": "b74c90ad3d865b96642aac5f14dd55321b9f965136b832942c606be5e7b7217d"
+    },
+    "Gable": {
+     "triangles": 1576,
+     "materials": 7,
+     "hulls": 0,
+     "vertexSHA256": "9a5563c8ecbc33c4073b4147803567d67c8df8197fb8fbdf2cf719297280417d"
+    },
+    "Hip3x3": {
+     "triangles": 168,
+     "materials": 3,
+     "hulls": 0,
+     "vertexSHA256": "59fe9ad0df343000125329a16850ee2d669eaf749618b4e5325b583c83d80fb0"
+    },
+    "Plinth": {
+     "triangles": 24,
+     "materials": 2,
+     "hulls": 1,
+     "vertexSHA256": "9fafae89ddbadc6bbb7f2d170fecb9d89d91f6deb5bb3db7e79140d88801ef98"
+    },
+    "Pronaos": {
+     "triangles": 2736,
+     "materials": 5,
+     "hulls": 21,
+     "vertexSHA256": "3148b838021c1351937b467b2e6de9539e17c1596144fb58838cb739b4639e07"
+    },
+    "Saxhleel": {
+     "triangles": 3912,
+     "materials": 10,
+     "hulls": 24,
+     "vertexSHA256": "e6a0b704634516a7deeac3c8cd2587088c10a510940f7aab07fee56d443b2e74"
+    },
+    "Stair": {
+     "triangles": 144,
+     "materials": 2,
+     "hulls": 6,
+     "vertexSHA256": "a091d5ebec51a513caf0ab9b295a9a8401825d0e466781e8b10ea66408353c75"
+    },
+    "Strongbox": {
+     "triangles": 492,
+     "materials": 4,
+     "hulls": 1,
+     "vertexSHA256": "be5f3946d810e3426792ea31913fc19c23101148575db570ccff3f30bc01252d"
+    },
+    "Thatch": {
+     "triangles": 2044,
+     "materials": 5,
+     "hulls": 12,
+     "vertexSHA256": "449ba24565b992a04c3a65d56bacc9b762f5250877acc55d62f5ad4a6b204af7"
+    },
+    "Trestle": {
+     "triangles": 390,
+     "materials": 2,
+     "hulls": 1,
+     "vertexSHA256": "82e81378e0e9ef32e4ff2317d1cdd0c514f6e151172e39a0bfff1125f21e3425"
+    }
+   },
+   "checks": {
+    "Dado": {
+     "separation": {
+      "samples": 323,
+      "miss": 0,
+      "minMedianMaxMM": [
+       -8.016,
+       -7.173,
+       -6.327
+      ]
+     },
+     "groundGapIfDeleted": {
+      "samples": 323,
+      "miss": 0,
+      "minMedianMaxMM": [
+       530.504,
+       530.511,
+       530.518
+      ]
+     },
+     "supported": 323,
+     "opposed": 323
+    },
+    "DucalSteps": {
+     "separation": {
+      "samples": 323,
+      "miss": 0,
+      "minMedianMaxMM": [
+       -267.584,
+       -266.499,
+       -265.633
+      ]
+     },
+     "groundGapIfDeleted": {
+      "samples": 323,
+      "miss": 0,
+      "minMedianMaxMM": [
+       152.125,
+       152.572,
+       154.373
+      ]
+     },
+     "supported": 323,
+     "opposed": 323
+    },
+    "Strongbox": {
+     "snapErrorMM": 0.0,
+     "approach": [
+      0.0,
+      -1.242,
+      0.0
+     ],
+     "activate": [
+      0.0,
+      -0.259,
+      0.897
+     ],
+     "socketsLost": [
+      "activate",
+      "approach"
+     ]
+    },
+    "Thatch": {
+     "bearingFractions": {
+      "Thatch": [
+       0.778,
+       0.7872,
+       0.778,
+       0.778,
+       0.7643,
+       0.7895,
+       0.7826,
+       0.7803,
+       0.7849,
+       0.778,
+       0.7872,
+       0.7826
+      ],
+      "Saxhleel": [
+       0.7689,
+       0.7826,
+       0.7803,
+       0.7872,
+       0.7963,
+       0.7757,
+       0.7803,
+       0.7849,
+       0.7803,
+       0.7826,
+       0.7826
+      ]
+     },
+     "lateralSamples": 2047,
+     "blockedByCollision": {
+      "Thatch": 437,
+      "Saxhleel": 2047
+     }
+    },
+    "Stair": {
+     "treadMM": [
+      179.96,
+      362.02,
+      542.01,
+      721.4,
+      897.99,
+      1079.33
+     ],
+     "landing": {
+      "samples": 61,
+      "miss": 0,
+      "minMedianMaxMM": [
+       1080.0,
+       1080.0,
+       1080.0
+      ]
+     },
+     "proxyDelta": {
+      "samples": 67,
+      "miss": 0,
+      "minMedianMaxMM": [
+       -2.507,
+       0.0,
+       1.525
+      ]
+     },
+     "treadsRemainingIfDeleted": 0
+    },
+    "Pronaos": {
+     "treadMM": [
+      -141.35,
+      33.32,
+      208.57,
+      382.07,
+      557.08,
+      729.91,
+      904.71,
+      1078.85
+     ],
+     "landing": {
+      "samples": 61,
+      "miss": 0,
+      "minMedianMaxMM": [
+       1077.544,
+       1080.141,
+       1081.184
+      ]
+     },
+     "proxyDelta": {
+      "samples": 69,
+      "miss": 0,
+      "minMedianMaxMM": [
+       -1.154,
+       0.238,
+       18.046
+      ]
+     },
+     "treadsRemainingIfDeleted": 0,
+     "roofSamples": 1375,
+     "overhead": 1375,
+     "withStair": 0
+    },
+    "Gable": {
+     "coreSamples": 1849,
+     "covered": {
+      "Gable": 1849,
+      "Hip3x3": 1849
+     },
+     "frontSamples": 25953,
+     "changedIfHip": 8007
+    }
+   },
+   "alerts": []
+  }
+ ],
+ "alerts": []
+}
