@@ -31,10 +31,10 @@ class Stations(unittest.TestCase):
         self.path=Path(tmp.name)/'court.bin'
         self.programme={'Salt court':dict(use='salt sold from the store',seats=2,tethers=1,pitches=[['salt stall',2.4,1.4]])}
 
-    def solve(self,angle=.37,hall=True,awning=None):
+    def solve(self,angle=.37,hall=True,awning=None,arch=None,tower=None):
         site,zones,walks,rect,loc=court(angle)
         plate=np.array([[-40,-40,0],[40,-40,0],[40,40,0],[-40,-40,0],[40,40,0],[-40,40,0.]])
-        parts=dict(YardA=plate,Hall=block(16,6.4,4.2),Awning=block(40,19,.1))
+        parts=dict(YardA=plate,Hall=block(16,6.4,4.2),Awning=block(40,19,.1),PassageArch=block(.1,.1,.1),Bastion=block(5,5,10))
         pieces={};offset=0;stream=[]
         for k,v in parts.items():
             data=np.zeros((len(v),8),'<f4');data[:,:3]=v
@@ -43,6 +43,8 @@ class Stations(unittest.TestCase):
         layout=[['YardA',0,0,1,0,'Plate',1,1,1]]
         if hall:layout.append(['Hall',*loc(0,1),angle,'Warehouse',1,1,1])
         if awning:layout.append(['Awning',*loc(0,2.5,awning),angle,'Warehouse',1,1,1])
+        if tower:layout.append(['Bastion',*tower,1.,0,'Curtain',1,1,1])
+        if arch:layout.append(['PassageArch',*arch[:2],6.,arch[2],'Covered way',1,1,1])
         r=gd.furnish(dict(layout=layout,pieces=pieces),self.path,site,zones,walks,lambda k:4.,self.programme)
         return r,rect,sh.geometry.shape(zones[0]['geometry']),site
 
@@ -70,6 +72,23 @@ class Stations(unittest.TestCase):
         a,*_=self.solve(.37);b,*_=self.solve(-1.9)
         self.assertEqual([(f['slot'],f['key']) for f in a['fixtures']],[(f['slot'],f['key']) for f in b['fixtures']])
         self.assertEqual(a['reserved'][0]['slot'],b['reserved'][0]['slot'])
+
+    def test_arcade_bay_stays_open(self):
+        # An arch set where the free draw put the post moves the post out of the bay, both ways through.
+        post=next(f for f in self.solve()[0]['fixtures'] if f['key']=='RingBitt')['pose']
+        r,*_=self.solve(arch=(*gd.offset(*post[:2],1.1,0,1.5),1.1))
+        moved=next(f for f in r['fixtures'] if f['key']=='RingBitt')['pose']
+        throat=gd.rectangle(*gd.offset(*post[:2],1.1,0,1.5),1.1,gd.THROAT[0],-gd.THROAT[1],gd.THROAT[1])
+        self.assertLess(throat.distance(sh.Point(post[:2])),1e-9)
+        self.assertGreaterEqual(throat.distance(sh.Point(moved[:2])),gd.FURNITURE['RingBitt']['radius']-1e-9)
+
+    def test_nothing_stands_inside_a_tower(self):
+        # The yard plate runs on under a solid tower that no survey outline excludes.
+        post=next(f for f in self.solve()[0]['fixtures'] if f['key']=='RingBitt')['pose']
+        r,*_=self.solve(tower=(post[0]+.6,post[1]-.4))
+        body=sh.box(post[0]-1.9,post[1]-2.9,post[0]+3.1,post[1]+2.1)
+        for f in r['fixtures']+r['reserved']:self.assertFalse(body.intersects(sh.Point(f['pose'][:2])),f['slot'])
+        self.assertTrue(any(k[2]=='enclosed' for k in map(tuple,r['rejected'])))
 
     def test_no_wall_no_seat(self):
         r,*_=self.solve(hall=False)

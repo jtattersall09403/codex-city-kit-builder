@@ -179,6 +179,8 @@ def plan(scene,path,site,spaces,walks,width,kit,*,seed=129,trace=trace_floor):
 # are the stock's own footprint: half width, depth in front of the wall
 # socket, and the standing room an actor needs before it.
 RADIUS=32/70
+# Half width and run-out kept empty before each arcade bay.
+THROAT=(1.3,2.2)
 FURNITURE={'StoneSeat':dict(kind='seat',half=1.09,depth=.75,back=.022,out=.239,stand=.62),
            'RingBitt':dict(kind='tether',radius=.55)}
 
@@ -186,14 +188,17 @@ def rectangle(x,y,a,half,near,far):
  # Local X follows the wall and -Y faces the open ground, as for a facade.
  return sh.Polygon([offset(x,y,a,u,d) for u,d in ((-half,near),(half,near),(half,far),(-half,far))])
 
-def reach(scene,path,origins,directions,limit):
- """Distance in metres to the first face along each world ray, or infinity past the limit."""
+def reach(scene,path,origins,directions,limit,*,facing=False):
+ """Distance in metres to the first face along each world ray, or infinity past the limit.
+
+ With facing, also whether that face was struck from behind, as from inside a solid.
+ """
  import zones
  from contextlib import nullcontext
  from embreex.rtcore_scene import EmbreeScene
  from embreex.mesh_construction import TriangleMesh
  origins=np.asarray(origins,float);directions=np.asarray(directions,float)
- best=np.full(len(origins),np.inf)
+ best=np.full(len(origins),np.inf);behind=np.zeros(len(origins),bool)
  ends=origins+directions*limit
  lo=np.minimum(origins,ends);hi=np.maximum(origins,ends)
  bykey={}
@@ -216,12 +221,13 @@ def reach(scene,path,origins,directions,limit):
     def local(v):return np.column_stack(((c*v[:,0]+s*v[:,1])/sx,(c*v[:,1]-s*v[:,0])/sy,v[:,2]/sz))
     if rtc is None:
      rtc=EmbreeScene();TriangleMesh(rtc,np.ascontiguousarray(tri,'f'))
-    h=rtc.run(local(origins[ok]-[x,y,z]).astype('f'),local(directions[ok]).astype('f'),output=1)
+    aim=local(directions[ok]).astype('f')
+    h=rtc.run(local(origins[ok]-[x,y,z]).astype('f'),aim,output=1)
     t=np.where(h['geomID']>=0,h['tfar'],np.inf)
     t[t>limit]=np.inf
-    k=np.flatnonzero(ok)
-    best[k]=np.minimum(best[k],t)
- return best
+    k=np.flatnonzero(ok);nearer=t<best[k]
+    best[k[nearer]]=t[nearer];behind[k[nearer]]=(h['Ng'][nearer]*aim[nearer]).sum(1)>0
+ return (best,behind) if facing else best
 
 def wall_slots(site,spec,step=.8,corner=1.3):
  for h in site['homes']:
@@ -255,6 +261,8 @@ def furnish(scene,path,site,spaces,walks,width,programme,*,fitted=(),stock=FURNI
  blocks+=[('fitting/'+r['slot'],sh.Point(r['pose'][:2]),r['radius']+.2) for r in fitted]
  # Low wall fittings the street survey does not reserve.
  blocks+=[(f'{g}/{k}/{i}',sh.Point(x,y),1.3) for i,(k,x,y,z,a,g,*_) in enumerate(scene['layout']) if k.startswith(('Cistern','Grille','UrnPier'))]
+ # Every bay of a covered arcade stays open for a body on both sides of its arch.
+ blocks+=[(f'{g}/arch/{i}',rectangle(x,y,a,THROAT[0],-THROAT[1],THROAT[1]),.05) for i,(k,x,y,z,a,g,*_) in enumerate(scene['layout']) if k.startswith('PassageArch')]
  index=sh.STRtree([b[1] for b in blocks])
  far=max(b[2] for b in blocks)+3
  def room(shape,own=None):
@@ -335,6 +343,12 @@ def furnish(scene,path,site,spaces,walks,width,programme,*,fitted=(),stock=FURNI
    reject[zone['name'],key,'obstructed']+=1;continue
   ready.append(dict(slot=slot,key=key,zone=zone['name'],pose=[*map(float,p),float(floor.max()),float(a)],
      margin=float(gap),delta=float(np.ptp(floor)),seated=round(shift,4),footprint=[list(map(float,c)) for c in shape.exterior.coords[:-1]]))
+ if ready:
+  # A paved bed can run on under a solid tower. The first face overhead is then seen from inside.
+  heads=[(*offset(*r['pose'][:2],r['pose'][3],0,.4 if r['key']=='StoneSeat' else 0),r['pose'][2]+.5) for r in ready]
+  _,inside=sight(scene,path,heads,[(0,0,1)]*len(heads),60.,facing=True)
+  for r in np.array(ready,object)[inside]:reject[r['zone'],r['key'],'enclosed']+=1
+  ready=[r for r,b in zip(ready,inside) if not b]
  fixtures=[];reserved=[];taken=[]
  quota={(z,k):programme[z].get(n,0) for z in programme for k,n in (('StoneSeat','seats'),('RingBitt','tethers'))}
  # Fixed stock first, each by an independent draw. Envelopes then take

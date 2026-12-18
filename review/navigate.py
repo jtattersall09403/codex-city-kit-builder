@@ -72,7 +72,8 @@ def targets():
   if k.startswith('PassageArch'):
    # Both mouths of every covered alley, so a blocked arch cannot hide behind a street detour.
    spans[g]=spans.get(g,0)+1
-   for d,side in ((-1.5,'rear'),(1.5,'front')):yield f'{g} arch {spans[g]} {side}',[x+d*math.sin(a),y-d*math.cos(a),z-.36]
+   # Half the 0.72 m arch and one body radius: the walker stands just clear of the bay and may turn along the wall behind.
+   for d,side in ((-.82,'rear'),(.82,'front')):yield f'{g} arch {spans[g]} {side}',[x+d*math.sin(a),y-d*math.cos(a),z-.36]
   if k=='KeepWard':
    from breach import ascent
    for i,position in enumerate(ascent()):

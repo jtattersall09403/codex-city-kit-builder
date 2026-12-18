@@ -34,6 +34,6 @@
  "outsideUnits": "Role, east, north, expected level, yaw in degrees, width, depth and the reason. The probe reports the surface found; it never moves an envelope.",
  "outside": [
   ["boatman", -86.6, 2.4, 2.61, 90, 1.2, 1.2, "Boat stop on the quay street at the root of the second pier."],
-  ["rootworm stop", 0.6, -91.5, 2.3, 0, 3.0, 6.0, "Red-clay halt beside the south road at the corner of the Hist garden."]
+  ["rootworm stop", 19.5, -99.5, 2.0, 90, 3.0, 5.0, "Halt on the paved bed at the centre of the Hist garden, south of the gate."]
  ]
 }
