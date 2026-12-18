@@ -6928,7 +6928,7 @@
       "title": "Check browser detail and memory",
       "area": "Explorer",
       "finding": "Cold and warm map plans agree on desktop and phone. Desktop rooms hold 22 of 54 maps one mip under the resolved width at the 448 MiB budget. Portrait phones show a hard horizon line.",
-      "next": "Settle the portrait horizon, decide the desktop room budget on real GPU memory, and repeat the probe on a hardware GPU and a phone.",
+      "next": "Accepted at the stage gate by the owner. Refresh the hosted explorer and register from the integrated build.",
       "accept": "No missing textures, unnecessary detail loss or stale previews under measured budgets.",
       "requires": [
         "L1-12"
@@ -6965,12 +6965,12 @@
       ],
       "milestone": {
         "reviewer": "Claude site review explorer",
-        "score": 88,
+        "score": 90,
         "result": "stage readiness",
         "majorOpen": false,
         "measurement": "Headless Chromium (software GL), other hosts blocked, 1440x900 desktop and Pixel 7 phone, local atlas. All five pages plus deep links: 0 console faults, 0 failed requests and 0 missing or short maps in the final runs. Cold load equals the settled warm plan for #FishBed, #room/SmithyShop/Shop and #room/Home20/Hearth over two warm rounds on both devices (0 maps lower either way). Map memory 447/448 MiB desktop and 223/224 MiB phone at the close-up and in rooms; 128 MiB at the overview. Geometry 88/192 MiB desktop, 80/80 MiB phone with 2 pieces at distant detail at #FishBed. Dirt off/1x/2x, light, orbit and view return each change the frame and each undo returns the identical frame and plan on desktop (#room/SmithyShop/Shop, #Huddle) and phone (#FishBed, #room/SmithyShop/Shop). Budget-held maps on desktop: 20 of 109 at #FishBed and 22 of 54 in the smithy (20 one mip, 2 two mips under the resolved width), 0 at #Huddle. Register 5,971 records, interior filter 343, work 59 rows, L3-17 opens by link.",
         "comparison": "Cold sessions compared with two warm revisits in one session per device; frames compared by hash before and after each control. The recorded one-mip room shortfall is not a cold/warm difference: it is the same in both and comes from the 448 MiB budget. The explorer offered a Gallery link with no still catalogue behind it; fixed in viewer_manifest.py and tested. Images show the smithy room, Giovesse huts and Fish Court close-up on desktop, two rooms and the close-up on phone, and the phone pages.",
-        "remaining": "Portrait phones show a hard horizon line where fogged water meets the darker sky. Decide whether desktop rooms deserve a larger map budget on real GPU memory figures. Repeat on a hardware GPU and a real phone; only software GL was available. One desktop warm run lost three map fetches while every request was intercepted on a loaded host; not reproduced in two reruns. Register previews are all unseen in this build, so preview staleness could only be checked as no broken images. Motion LOD measured only as unchanged pixel ratio and plan across an orbit.",
+        "remaining": "Owner decision, 18 December 2026: the portrait horizon line and software-GL-only testing are accepted, because the explorer water and sky are stand-ins for the game. No change to fog or sky. A hardware GPU and phone pass belongs to the main project.",
         "scope": "479ebe6505f7011e52b45513bf6b6a526f65a1b16e2eedf833d74adf196b0b8d",
         "inputs": {
           "atlas/texture-stream.js": "9404d727da72a7072461e0ea17d1fe4e407b345f8882da740990ff4e28ac9cc9",
