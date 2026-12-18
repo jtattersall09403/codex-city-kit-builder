@@ -10,7 +10,7 @@
   {"name":"East arena yard","start":8,"shared":[-1],"uses":["bench","gate"]}
  ],
  "seating":{"rows":5,"gates":[9,27],"stairs":[11,29],"stairWidth":1.4,"service":24},
- "screens":[[32,16.61],[2,16.45]],
+ "screens":[[32,16.61,"open"],[2,16.45,"open"]],
  "abutments":[
   {"name":"Forge lean-to","sectors":[6,7],"rear":["Smithy"],"cut":[-3.43289347,4.438742]},
   {"name":"Fighters passage","sectors":[10],"rear":["Tenement 41"],"cut":[1.6,4.8]},

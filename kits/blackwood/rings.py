@@ -261,13 +261,13 @@ def terrace(f,i,*,n=36,rows=5,inner=8.25,outer=12.88,rise=.37,first=.4775,gates=
   for step,h in ((0,first*2/3),(1,first/3)):
    r=inner-.16-.32*step;x,w,cut=span(r)
    f.box('oldstone',x,-r,(h+bottom)*.5,w,.33,h-bottom,.012,True)
-def screen(f,reach):
- """Radial brick screen from the left pilaster of a sector to another wall at this radius.
-
- It closes a slot too tight to walk where the drum nears a neighbour. A locked
- iron wicket keeps the drain in view. The far end beds 0.25 m into the neighbour.
- """
- L=reach+.25-13.6;g=.92;r=g/2;c=L/2;H=2.86;z=1.66
+def screen(f,reach,open=False):
+ # A barred wicket closes a slot too tight to walk. An open wicket is the
+ # same round-headed brick screen with a body-sized opening: 1.1 m clear,
+ # springing at 1.95 m, both iron leaves folded back flat against the face.
+ L=reach+.25-13.6;H=2.86
+ g,z=(1.1,1.95) if open else (.92,1.66)
+ r=g/2;c=L/2
  if not 1.9<=L<=4.4:raise ValueError('screen reach')
  arc=[(c+r*cos(t),z+r*sin(t)) for t in np.linspace(pi,0,9)]
  with f.at(-1.147,-13.6,0,-pi/2):
@@ -280,16 +280,31 @@ def screen(f,reach):
   f.arch('patina',c,0,z,r,.15,.4,11)
   for s in (-1,1):f.box('patina',c+s*(r+.075),0,z/2-.1,.15,.4,z+.2,.012)
   f.box('patina',L/2,0,H+.07,L,.47,.15,.02)
-  f.hit(L/2,0,1.3,L,.34,3.2)
-  for j in range(5):
-   x=(j-2)*g/5.4;f.beam('iron',(c+x,0,-.08),(c+x,0,z+sqrt(r*r-x*x)-.02),.03,.03,.003)
-  for h in (.3,z-.08):f.box('iron',c,0,h,g,.045,.06,.006)
-  f.box('iron',c+g/5.4/2,-.03,1.02,.17,.05,.24,.008)
+  if not open:
+   f.hit(L/2,0,1.3,L,.34,3.2)
+   for j in range(5):
+    x=(j-2)*g/5.4;f.beam('iron',(c+x,0,-.08),(c+x,0,z+sqrt(r*r-x*x)-.02),.03,.03,.003)
+   for h in (.3,z-.08):f.box('iron',c,0,h,g,.045,.06,.006)
+   f.box('iron',c+g/5.4/2,-.03,1.02,.17,.05,.24,.008)
+   return
+  # Two piers and the head above the opening; the way through stays clear.
+  for a,b in ((0,c-r),(c+r,L)):f.hit((a+b)/2,0,1.3,b-a,.34,3.2)
+  f.hit(c,0,(z+r+2.9)/2,g,.34,2.9-z-r)
+  # Each half leaf hangs from its jamb and lies back against the face, clear of the opening.
+  y=-.245;w=r-.02
+  for s in (-1,1):
+   x0=c+s*(r+.17);x1=x0+s*w
+   for k in range(4):
+    x=x0+s*(.03+k*(w-.06)/3);f.beam('iron',(x,y,.06),(x,y,z-.04),.03,.03,.003)
+   for h in (.3,z-.2):f.box('iron',(x0+x1)/2,y,h,w,.045,.06,.006)
 def screens(A,lib,rows,used=()):
- # Each row is the sector whose left pilaster carries the screen and the radius of the facing wall.
- for j,reach in rows:
+ # Each row is the sector whose left pilaster carries the screen, the radius of the facing wall
+ # and optionally 'open' for a wicket kept open on a public way.
+ for j,reach,*state in rows:
   if {j%36,(j-1)%36}&({9,27}|set(used)):raise ValueError('screen needs open drum wall clear of both gates')
-  key=f'RimScreen{round(reach*1000)}';lib[key]=lambda f,reach=reach:screen(f,reach)
+  if state not in ([],['open']):raise ValueError(('screen state',state))
+  open=state==['open']
+  key=f'RimScreen{round(reach*1000)}'+('Open' if open else '');lib[key]=lambda f,reach=reach,open=open:screen(f,reach,open)
   A(key,0,0,0,j*pi/18)
 def cellar(f):
  # Under the canopy a narrow unmarked stair door retains the full Leaf aperture.

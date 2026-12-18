@@ -77,6 +77,39 @@ class Screens(unittest.TestCase):
             with self.assertRaises(ValueError):rings.screens(lambda *a:0,{},bad,used={3,4})
         for reach in (15.1,18.0):
             with self.assertRaises(ValueError):rings.screen(Fabric('s',0),reach)
+    def test_open_wicket_passes_the_standard_body(self):
+        # Unseen reach and sector. The standard body is 0.914 m wide and 1.83 m tall.
+        import numpy as np
+        from fabric import Fabric
+        reach=16.9
+        closed=Fabric('c',0);rings.screen(closed,reach)
+        f=Fabric('o',0);rings.screen(f,reach,True)
+        L=reach+.25-13.6;c=L/2
+        # Collision: two piers and a head, leaving the opening clear to 1.95 m over 1.1 m.
+        self.assertEqual(len(closed.hulls),1);self.assertEqual(len(f.hulls),3)
+        def along(h):return -h[1]-13.6  # the screen runs inward along -Y from the drum face
+        spans=sorted((along(h)-h[3]/2,along(h)+h[3]/2,h[2]-h[5]/2,h[2]+h[5]/2) for h in f.hulls)
+        piers=[q for q in spans if q[2]<0]
+        self.assertEqual(len(piers),2)
+        gap=piers[1][0]-piers[0][1]
+        self.assertAlmostEqual(gap,1.1,6)
+        head=[q for q in spans if q[2]>0][0]
+        self.assertGreaterEqual(head[2],1.95+.55-1e-6)
+        # No visible face crosses the body sweep through the opening.
+        body_half=.914/2+.05
+        for m,rows in f.faces.items():
+            for q,*_ in rows:
+                q=np.asarray(q);u=-q[:,1]-13.6;x=q[:,0]+1.147
+                inside=(abs(u-c)<body_half)&(q[:,2]>.02)&(q[:,2]<1.83+.05)&(abs(x)<.4)
+                self.assertFalse(inside.all(),m)
+        # Both leaves stand open on the face, clear of the opening, in iron.
+        leaves=np.concatenate([np.asarray(q) for q,*_ in f.faces['iron']])
+        self.assertTrue((abs(-leaves[:,1]-13.6-c)>.55).all())
+        self.assertLess((leaves[:,0]+1.147).max(),-.2)
+        lib={};rows=[]
+        rings.screens(lambda *a:rows.append(a),lib,[[14,15.9,'open'],[20,17.43]],used={3,4})
+        self.assertEqual(sorted(lib),['RimScreen15900Open','RimScreen17430'])
+        with self.assertRaises(ValueError):rings.screens(lambda *a:0,{},[[14,15.9,'ajar']])
 
 def walk(f,n,rows,inner,outer,gates,cell=16/70,climb=4,step=8/70):
     """Recast-style reach on hull tops: 0.457 m climb, ledges dropped, two cells eroded from every break."""

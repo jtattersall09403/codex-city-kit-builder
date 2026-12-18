@@ -51,8 +51,7 @@ def targets():
    if not (W<p[0]<E and S<p[1]<N):continue
    yield f'{k} turn {i}',p
  for zone in json.load(open('survey/spaces.json'))['zones']:
-  # A closed yard sits behind fixed bars and is no walking goal.
-  if zone['kind'] not in ('arena','closed yard'):yield 'Ground '+zone['name'],zone['centre']
+  if zone['kind']!='arena':yield 'Ground '+zone['name'],zone['centre']
  ledger=Path('survey/ground-dressing.json')
  if ledger.exists():
   # Stand at every public seat and tether, and where each stall or cart attendant will stand.
