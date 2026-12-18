@@ -80,7 +80,7 @@ def _side_decks(p,q,cut,width):
                   [(lo+.013,rim),(hi-.013,rim),(hi-.013,0),(lo+.013,0)]])
     yield from _corner_decks(cut,line.buffer(half,cap_style='flat'),pts,p[2])
 
-def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,apron_z=None,*,aprons=(),breaks=(),flat=('Bath approach','Forge approach','Common entry'),detailed=lambda x,y:abs(x)<87 and abs(y)<73):
+def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,apron_z=None,*,aprons=(),breaks=(),flat=('Bath approach','Forge approach','Common entry'),detailed=lambda x,y:abs(x)<87 and abs(y)<73,bends=()):
  extensions=[*extensions,*(a.shape for a in aprons)]
  areas=[sh.LineString(np.array(p)[:,:2]).buffer(width(k)/2,quad_segs=4,cap_style='flat' if k in flat else 'round') for k,p in roads.items()]
  core=sh.union_all(areas)
@@ -107,6 +107,18 @@ def install(lib,put,roads,width,grade,cut,extensions=(),origin=(0,0),chunk=24,ap
     a,b=p+t[:,None]*(q-p)
     add_deck(a,b,width(k))
    for a,b,w in _side_decks(p,q,cut,width(k)):add_deck(a,b,w)
+ # A straight strip leaves an open wedge outside every bend. Bear the
+ # named routes on the bisector, clear of every cut, at the mean grade.
+ for k in bends:
+  line=np.array(roads[k],float);half=width(k)/2
+  for o,p,q in zip(line,line[1:],line[2:]):
+   u=(p-o)/np.linalg.norm((p-o)[:2]);v=(q-p)/np.linalg.norm((q-p)[:2])
+   turn=u[:2]@v[:2]
+   if turn>.9995 or turn<.2:continue
+   t=unit(u[:2]+v[:2]);reach=half*math.sqrt((1-turn)/(1+turn))
+   a=np.r_[p[:2]-t*reach,p[2]-reach*(u[:2]@t)*u[2]];b=np.r_[p[:2]+t*reach,p[2]+reach*(v[:2]@t)*v[2]]
+   if sh.LineString([a[:2],b[:2]]).buffer(half+.05,cap_style='flat').intersects(cut):continue
+   add_deck(a,b,width(k))
  # Insert break lines before triangulation. Each neighbour sees exactly
  # the same edge coordinates and elevation at the top of a fall.
  panels=[shoulder]

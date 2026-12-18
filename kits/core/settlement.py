@@ -68,7 +68,17 @@ def design(spec):
   import street_turn
   turns=street_turn.connect(spec['turns'],houses,axes,site,polys,views,stations,routes)
  plan=dict(site=site,definitions=spec.get('definitions',{}))
+ import roadway
+ roadway.laid.clear()
  rows=compose.compile_plan(plan)
+ # Every laid route brings its stations, both flanks in both directions and its landings.
+ routed={}
+ for name,report in roadway.laid.items():
+  key=name.replace('/','__')
+  for flank,points in roadway.walks(report['stations'],report['width'],report['crossings']).items():
+   routes[f'{key}__{flank}']=points;routes[f'{key}__{flank}Return']=points[::-1]
+  stations[key+'Start'],stations[key+'End']=routes[key+'__centre'][0],routes[key+'__centre'][-1]
+  routed[key]=report
  if 'finishes' in spec:
   plan['finishes']=finish_choice.validate(spec['finishes'],{r[0] for r in rows})
  for host,h in houses.items():
@@ -81,7 +91,7 @@ def design(spec):
  for name,pose in spec.get('views',{}).items():
   check(valid(name) not in views,'duplicate camera',name)
   views[name]=pose
- return rows,plan,dict(name=spec['name'],datum=z,streets=axes,houses=houses,stations=stations,paths=routes,**({'turns':turns} if turns else {})),views
+ return rows,plan,dict(name=spec['name'],datum=z,streets=axes,houses=houses,stations=stations,paths=routes,**({'turns':turns} if turns else {}),**({'routes':routed} if routed else {})),views
 
 def registry(rows):
  import base_stock, blocks, landmarks, streetcraft, fittings, hamlet, chapel, port, civic, boats, marshboats, paving

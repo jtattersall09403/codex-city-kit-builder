@@ -76,6 +76,49 @@ Place `doorway` at the unraised house's sill with pavement −0.29 to −0.24 m.
 
 For `kerb` supply `slots` as [part, station, lowest bed, highest bed]. Survey one continuous bed over `ground_fittings.KIT` radius plus 35 mm. Seat at the highest sample. Allow 15 mm relief for drains and covers, 45 mm for end guards. Separate centres by 4.4 m and identical stock by 10 m. Use `ground_dress.plan` for surveyed networks. Exclude cartways, walks, door approaches and standing positions. Keep stable choices per host and slot. In the district build, register fittings before baking and call `ground_dress.place` once after closing the near stream, before counting references. Verify the guard bypass and record actual supporting placements.
 
+## Lay a road beyond the walls
+
+Treat each outbound road as one installation from the gate apron to its destination or the edge of the survey. Draw the trace on the plan first. Sample the receiving ground along the centreline and under both carriageway edges. Let that ground decide the finished levels, where the road leaves the land, how long each pier stands and which shoulders need a wall. Keep the choice of trace, the fixed level at a gate and any declared made ground in the site data. Keep every rule that turns those into masonry in the kit.
+
+In the Gideon repository use `kits/core/roadway.py`. The `roadway` recipe takes a `line` in the node frame, `width` from 3.0 to 5.8 m, the `ground`, and optionally `start`, `end`, `water`, `spans`, `limit`, `crown` and `walls`. Give `ground` as one level or as rising `[chainage, level]` pairs measured along the trace. A Python caller passes a sampler of east and north instead. Stations `[east, north]` take their levels from the ground. Fix `start` or `end` where the road meets an apron, a street or a court. Stations `[east, north, level]` are used as surveyed and need every span declared as `{"from": chainage, "to": chainage, "kind": "arch" or "deck"}`.
+
+| Part | Stock and fit |
+| --- | --- |
+| Carriageway | `lanes.install` sections with a 1.38 m shoulder on each side raised 92 mm, coped kerbs and a 377 mm skirt. Both ends stay open. `crown` lowers each edge by up to 50 mm. |
+| Level | Mean dry ground across the carriageway within 10 m, plus 0.15 m, never below `water` plus 1.2 m. Gradient at most `limit`, default 0.08 and never above 0.125. Stations every 8 m, thinned where the grade is straight. |
+| Arch span | Viaduct at a 6.4 m pitch, stretched 0.9 to 1.1 along the road. Carriageway up to 5.3 m. Deck at least 2.5 m above water. The stock shaft reaches 7.31 m below the deck. A deeper bed receives a `RoadPier_70_19_h` footing. |
+| Slab span | Causeway at a 4 m pitch, stretched 0.9 to 1.1. Carriageway up to 5.8 m. Deck at least 1.2 m above water. Each joint stands on a `RoadPier_65_10_h` pier cut to its own bed. |
+| Seat | One Abutment 0.573 m behind each landing on the span axis. The deck level continues 2.8 m beyond it before any grade resumes. |
+| Wall | A battered wall 0.5 m thick at the top wherever a shoulder stands more than 0.8 m above the ground just beyond it. The footing of each piece lies 0.5 m below its lowest sampled toe. |
+
+With `spans` left at `auto`, every reach where the centreline ground lies less than 0.3 m above the water becomes a crossing. The recipe adds a 1.2 m seat at each end, joins reaches closer than a short span and lengthens the chord until whole stock spans fit. It chooses slabs for a crossing up to 16 m long whose banks stand no more than 4.6 m above the bed, and arches otherwise. A declared list is the complete schedule. Any other wet ground then becomes retained fill. Use that for a dyke through shallows and give the tide a sluice. Pier keys state width, thickness and height in decimetres. Their pivot is the centre of the bearing. `roadway.fitted` rebuilds one from its key in an empty process.
+
+The recipe refuses a route and places nothing when a crossing lacks 3.3 m of dry route at either end, when an intermediate station lies more than 2.5 m off the chord of a crossing, when the carriageway is wider than the span stock, when a fixed end level cannot be reached within the gradient, when the deck would stand too low over the water, when declared landings differ in level or their distance does not divide into stock spans, and when the trace crosses itself.
+
+On a site with its own terrain call the parts in this order and keep their results together.
+
+1. `roadway.settle(trace, width, ground, start=..., fill=..., spans=...)` on the ground before any roadbed is cut. It returns the stations and the crossings. Use `roadway.crossing(a, b, kind)` for a span already surveyed between two fixed landings.
+2. `roadway.channel(x, y, crossings)` for the cells that must stay open bed under the spans. Exclude them from the roadbed blend and from any envelope that lifts soil to a road.
+3. Sample the finished terrain. `roadway.spans(put, name, crossings, sample, lib=lib)` places spans, seats and piers and returns the bed, foot and height of every pier.
+4. `roadway.cut(crossings, width)` removes carriageway and both shoulders over each span. Pass it to `lanes.install` with the routes named in `bends`. A straight collision strip otherwise leaves an open wedge outside every bend.
+5. `roadway.revet(stations, width, sample, crossings)` returns the walls with their placements and a survey of side, chainage, height and footing.
+6. Refine the terrain mesh along every route at the centre, both kerbs, the shoulder edge and the wall line. A coarse landscape grid cannot hold a 0.1 m roadbed.
+
+`roadway.lay` runs steps three to five for one free-standing route and `roadway.walks` returns the centre, both flanks 0.45 m inside the kerbs and a transverse pass 1.9 m behind each landing. Sweep each of them in both directions. `settlement.design` adds those paths and both end stations for every `roadway` node in a new-site plan.
+
+~~~sh
+python tools/city.py plan --input examples/fenward-road.json
+python -B review/assembly_walk.py examples/fenward-road.json
+python -B review/road_cost.py examples/fenward-road.json
+python -m unittest tests.test_roadway tests.test_road_sections
+~~~
+
+The Fenward example lays 179.05 m at 17° with two bends, a climb from 1.25 m, four arches over an 18 m channel and two slabs on one 3.6 m pier over a creek. Expect 24 placements: 13 road sections, 4 Viaduct, 2 Causeway, 4 Abutment and 1 RoadPier. The walk covers 14 paths in 92 segments and 45,064 support columns on each of the visual and collision streams at both distances. The cost report gives 500 near and 95 distant triangles, 0.52 shapes and 2.3 collision boxes per metre for the whole route, 369 near triangles per metre of plain road and 1,104 per metre of span.
+
+Look at what the numbers cannot show. Stand below each landing and check that the seat, the first pier and both walls close the bank. Look along each parapet for a shoulder left outside it. Check every pier at the waterline and at the bed with the water hidden. Walk the dry side of each wall end. Compare the deck, the landing and the first graded section in one raking view.
+
+When the ground changes, sample it again and repeat every step. New levels move the stations, so rebuild the road sections, the terrain blend, the pier and wall surveys, the route cameras and all walking, support and headroom records. A crossing that moves also moves its seats and the open bed beneath it. Check any gate apron, court or neighbouring route that shares an end station.
+
 ## Bind services and motifs independently
 
 Reconcile local vendor, travel, civic, training and religious assignments by stable ID. Resolve multiple services at one door. Reject unknown IDs. Gideon's `sign` uses `service_id`, integrated shops use `shop.service`. Home, fence and trader-fence remain silent. Choose shield, round or bound `board`. Mount the two-sided Mark at the same pose. Preserve separate game records for services, usable equipment and actors. Reserve their occupied, approach and animation volumes.
