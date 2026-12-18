@@ -9,8 +9,9 @@ PROXIES={'StoneSeat':'seat','Strongbox':'strongbox'}
 BAYS={'RimSmithBay':'smith','RimClothBay':'cloth'}
 DOORS={'Leaf':'entry','Casement':'gallery','Hatch':'trap','WicketLeafL':'swing','WicketLeafR':'swing'}
 # Same-cell swinging leaves: no load link and no interior. The placement is the open pose,
-# its origin on the hinge line; the closed pose turns back by the full arc into the reveal.
-SWING={'WicketLeafL':dict(hand='left',arc=180),'WicketLeafR':dict(hand='right',arc=180)}
+# its origin on the hinge line; the closed pose turns by the arc into the reveal, anticlockwise
+# for the left hand and clockwise for the right.
+SWING={'WicketLeafL':dict(hand='left',arc=90),'WicketLeafR':dict(hand='right',arc=90)}
 
 def swing(piece,position,yaw):
  """Door metadata for a same-cell leaf placed open. Yaw in the reference's own convention."""

@@ -61,6 +61,7 @@ class Site:
   curtain=0;hill=0;prev=None
   for j,(k,x,y,z,a,n,sx,sy,sz) in enumerate(L):
    p=np.array([x,y]);X=unit(a);Y=unit(a+pi/2)
+   if k.startswith('CurtainTrim'):k='Curtain'
    if k in ('Terrace','Curtain'):
     half=(1.6 if k=='Terrace' else 3.2)*sx
     l=p-half*X;r=p+half*X

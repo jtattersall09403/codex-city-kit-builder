@@ -17,14 +17,14 @@ def build(lib,put):
  put=streetcraft.install(lib,put)
  geometry()
  rng=random.Random(49);pads=[];lots=[];homes=[];layout=[]
- def repeat(k,p,q,z,span,group,turn=0,depth=1,ht=1):
+ def repeat(k,p,q,z,span,group,turn=0,depth=1,ht=1,variant=None):
   a=heading(p,q)
   n=max(1,round(math.dist(p,q)/span))
   for i in range(n):
    t=(i+.5)/n
    x=p[0]+(q[0]-p[0])*t;y=p[1]+(q[1]-p[1])*t
    scale=math.dist(p,q)/(n*span)
-   put(k,x,y,z,a+turn,group,scale if not turn else depth,depth if not turn else scale,ht)
+   put(variant(x,y,a,scale) if variant else k,x,y,z,a+turn,group,scale if not turn else depth,depth if not turn else scale,ht)
  def at(x,y,a,group,z=2.6):
   def add(k,u=0,v=0,w=0,b=0,sx=1,sy=1,sz=1):put(k,*point(x,y,a,u,v),z+w,a+b,group,sx,sy,sz)
   return add
@@ -125,10 +125,16 @@ def build(lib,put):
    pad=0
    reserve(rect(x,y,6.14,6.14,a))
   offsets.append([point(x,y,a,-pad,0),point(x,y,a,pad,0)])
+ # A panel end at a joint named in curtain.json "trim" takes the inner-trimmed pilaster base.
+ joints=[tuple(t['joint']) for t in site_plan('curtain.json').get('trim',())]
+ def trimmed(x,y,a,scale):
+  ends=[s for s in (-1,1) if any(math.dist((x+s*3.2*scale*cos(a),y+s*3.2*scale*sin(a)),j)<.3 for j in joints)]
+  if len(ends)>1:raise ValueError('both ends of one panel trimmed')
+  return 'Curtain' if not ends else 'CurtainTrim'+('L' if ends[0]<0 else 'R')
  for i,o in enumerate(offsets):
   p,q=offsets[i-1][1],o[0];a=heading(p,q)
   p=point(*p,a,2.165,0);q=point(*q,a,-2.165,0)
-  repeat('Curtain',p,q,2.6,6.4,'Curtain')
+  repeat('Curtain',p,q,2.6,6.4,'Curtain',variant=trimmed)
   for j in range(int(math.dist(p,q)/6)):
    u,v=point(*p,a,rng.uniform(0,math.dist(p,q)),-1.473)
    put('Creeper',u,v,12.174,a,'Curtain',rng.uniform(.41,1.12),1,rng.uniform(.4,1.71))

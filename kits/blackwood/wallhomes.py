@@ -186,7 +186,7 @@ def resolve(axis,scene):
  a=math.atan2(u[1],u[0])
  cuts=[]
  for i,(k,x,y,z,b,tag,sx,sy,sz) in enumerate(scene):
-  if k!='Curtain':continue
+  if k!='Curtain' and not k.startswith('CurtainTrim'):continue
   v=np.array([x,y])-p;t=v@u
   if abs(v@n)<.001 and 0<t<span and cos(a-b)>.999999:
    if sy!=1 or sz!=1:raise ValueError('Curtain profile differs')

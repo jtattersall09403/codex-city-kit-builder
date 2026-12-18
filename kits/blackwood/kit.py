@@ -1,7 +1,9 @@
 from fabric import *
 
-def curtain(f,gate=False):
- # wall centre line Y=0, foot -4 m, full arch clearance
+def curtain(f,gate=False,trim=0):
+ # wall centre line Y=0, foot -4 m, full arch clearance. trim=-1 or 1 cuts the inner (+Y)
+ # pilaster base at that end back to the pier face with a stepped return, where a public
+ # way squeezes past the joint; the outer face and every other course stay as built.
  w=6.4;r=2.19 if gate else 2.34;spring=3.72 if gate else 3.26;deck=7.35
  B=f.box
  if not gate:
@@ -10,7 +12,12 @@ def curtain(f,gate=False):
  for s in (-1,1):
   B('oldstone',s*(w/2+r)/2,0,1.655,(w/2-r),2.22,11.31,hit=gate)
   for z,h,depth,width in [(-1.84,4.32,2.60,.98),(.46,.18,2.53,.92),(.63,.16,2.38,.88),(spring-.05,.21,2.46,.94),(spring+.106,.10,2.36,.88)]:
-   B('splash' if z<0 else 'freestone',s*(3.2-width/2),0,z,width-.012,depth,h,.026)
+   m='splash' if z<0 else 'freestone';x=s*(3.2-width/2)
+   if s==trim and z+h/2<1.:
+    # Flush with the pier (1.11) to within 6 cm of the course top, then set back to the collision face.
+    face=1.11;B(m,x,(face-depth/2)/2,z-.03,width-.012,face+depth/2,h-.06,.026)
+    B(m,x,(face-.06-depth/2)/2,z+h/2-.03,width-.012,face-.06+depth/2,.06,.012)
+   else:B(m,x,0,z,width-.012,depth,h,.026)
   for j in range(6 if gate else 5):
    h=(spring-.83)/(6 if gate else 5)
    B('freestone',s*(r+.209),-1.115,.71+h*(j+.5),.415,.24+f.r.random()*.06,h-.008,.014)

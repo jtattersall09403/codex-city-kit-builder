@@ -261,35 +261,39 @@ def terrace(f,i,*,n=36,rows=5,inner=8.25,outer=12.88,rise=.37,first=.4775,gates=
   for step,h in ((0,first*2/3),(1,first/3)):
    r=inner-.16-.32*step;x,w,cut=span(r)
    f.box('oldstone',x,-r,(h+bottom)*.5,w,.33,h-bottom,.012,True)
-# Open wicket: 1.4 m clear between the jambs so a 0.914 m body keeps a 0.229 m
-# navigation cell either side, springing at 1.95 m above the 1.83 m body.
-WICKET=dict(clear=1.4,spring=1.95,face=-.245)
+# Open wicket: 1.7 m clear between the jambs so a 0.914 m body keeps a connected
+# strip on the 0.229 m walking grid, springing at 1.95 m above the 1.83 m body.
+WICKET=dict(clear=1.7,spring=1.95,hinge=.245)
 
-def wicket(L):
- """Screen-local hinge (u, v) and closed leaf width for each hand of an open wicket."""
- g=WICKET['clear'];c=L/2;w=g/2
- return {'L':(c-g/2,WICKET['face'],w),'R':(c+g/2,WICKET['face'],w)}
+def wicket(L,side=-1):
+ """Screen-local hinge (u, v), open yaw and hand of each leaf. The leaves stand open at a
+ right angle on the given face (-1 or +1), away from the narrow side of the screen."""
+ g=WICKET['clear'];c=L/2;v=side*WICKET['hinge']
+ turn=0. if side<0 else pi
+ # The leaf's local -Y points away from the face; its local +X is +u when turn is 0.
+ return [('L' if side<0 else 'R',c-g/2,v,turn,g/2),('R' if side<0 else 'L',c+g/2,v,turn,g/2)]
 
-def leaf(f,hand,w,spring):
- # One iron half leaf of a double wicket gate. The origin is on the hinge line at the
- # sill, the closed leaf spans +X for the left hand and -X for the right, front along -Y.
+def leaf(f,w,spring):
+ # One iron half leaf of a double wicket gate, modelled standing open: the origin is on
+ # the hinge line at the sill and the leaf runs along local -Y. It closes by a quarter turn
+ # about the hinge, anticlockwise for the left hand and clockwise for the right.
  # Collision belongs to the leaf, so it travels with the leaf when it swings.
- s=1 if hand=='L' else -1;top=spring-.04
- f.beam('iron',(s*.02,0,.04),(s*.02,0,top),.05,.05,.004)
+ top=spring-.04
+ f.beam('iron',(0,-.02,.04),(0,-.02,top),.05,.05,.004)
  for k in range(1,5):
-  x=s*(.02+k*(w-.05)/4);f.beam('iron',(x,0,.06),(x,0,top),.03,.03,.003)
- for h in (.3,top-.16):f.box('iron',s*w/2,0,h,w,.045,.06,.006)
- for h in (.45,top-.35):f.box('iron',0,0,h,.09,.06,.05,.006)
- f.hit(s*w/2,0,top/2+.02,w,.06,top)
+  y=-(.02+k*(w-.05)/4);f.beam('iron',(0,y,.06),(0,y,top),.03,.03,.003)
+ for h in (.3,top-.16):f.box('iron',0,-w/2,h,.045,w,.06,.006)
+ for h in (.45,top-.35):f.box('iron',0,0,h,.06,.09,.05,.006)
+ f.hit(0,-w/2,top/2+.02,.06,w,top)
 
-def screen(f,reach,open=False):
+def screen(f,reach,open=False,side=-1):
  # A barred wicket closes a slot too tight to walk. An open wicket is the same
  # round-headed brick screen with a body-sized opening. Its two iron leaves are
  # separate swinging doors (screens() places them); the screen only carries their
  # hinge sockets, labelled 'swing', at the open pose.
  L=reach+.25-13.6;H=2.86
  g,z=(WICKET['clear'],WICKET['spring']) if open else (.92,1.66)
- r=g/2;c=L/2
+ r=g/2;c=L/2;ring=.06 if open else .15
  if not 1.9<=L<=4.4:raise ValueError('screen reach')
  if open and c-r<.5:raise ValueError('screen too short for an open wicket')
  arc=[(c+r*cos(t),z+r*sin(t)) for t in np.linspace(pi,0,9)]
@@ -300,7 +304,7 @@ def screen(f,reach,open=False):
    f.box('patina',(a+b)/2,0,.745,b-a,.44,.11,.012)
   f.slab('brick',[(c-r,H),*arc[:5],(c,H)],0,.34)
   f.slab('brick',[(c+r,H),(c,H),*arc[4:]],0,.34)
-  f.arch('patina',c,0,z,r,.15 if not open else .1,.4,11)
+  f.arch('patina',c,0,z,r,ring,.4,11)
   for s in (-1,1):f.box('patina',c+s*(r+.075),0,z/2-.1,.15,.4,z+.2,.012)
   f.box('patina',L/2,0,H+.07,L,.47,.15,.02)
   if not open:
@@ -313,29 +317,31 @@ def screen(f,reach,open=False):
   # Two piers and the head above the opening; the way through stays clear.
   for a,b in ((0,c-r),(c+r,L)):f.hit((a+b)/2,0,1.3,b-a,.34,3.2)
   f.hit(c,0,(z+r+2.9)/2,g,.34,2.9-z-r)
-  # Pintles on the face of each jamb, and a socket at each leaf's open pose (turned back 180 degrees).
-  for hand,(u,v,w) in wicket(L).items():
-   for h in (.45,z-.39):f.box('iron',u,v+.06,h,.05,.12,.05,.005)
-   f.socket('swing',u,v,0,pi)
+  # Pintles on the face of each jamb, and a socket at each leaf's open pose.
+  for hand,u,v,turn,w in wicket(L,side):
+   for h in (.45,z-.39):f.box('iron',u,v-side*.06,h,.05,.12,.05,.005)
+   f.socket('swing',u,v,0,turn)
 
 def screens(A,lib,rows,used=()):
  # Each row is the sector whose left pilaster carries the screen, the radius of the facing wall
- # and optionally 'open' for a wicket kept open on a public way. An open wicket adds its two
- # leaves as independent placements at the open pose, hinged on the screen's swing sockets.
+ # and optionally 'open' (leaves on the -v face) or 'open+' (on the +v face) for a wicket kept
+ # open on a public way. An open wicket adds its two leaves as independent placements at the
+ # open pose, hinged on the screen's swing sockets.
  for j,reach,*state in rows:
   if {j%36,(j-1)%36}&({9,27}|set(used)):raise ValueError('screen needs open drum wall clear of both gates')
-  if state not in ([],['open']):raise ValueError(('screen state',state))
-  open=state==['open']
-  key=f'RimScreen{round(reach*1000)}'+('Open' if open else '');lib[key]=lambda f,reach=reach,open=open:screen(f,reach,open)
+  if state not in ([],['open'],['open+']):raise ValueError(('screen state',state))
+  open=bool(state);side=1 if state==['open+'] else -1
+  key=f'RimScreen{round(reach*1000)}'+('' if not open else 'Open' if side<0 else 'OpenP')
+  lib[key]=lambda f,reach=reach,open=open,side=side:screen(f,reach,open,side)
   t=j*pi/18
   A(key,0,0,0,t)
   if not open:continue
   L=reach+.25-13.6
-  for hand,(u,v,w) in wicket(L).items():
+  for hand,u,v,turn,w in wicket(L,side):
    name='WicketLeaf'+hand
-   lib[name]=lambda f,hand=hand,w=w:leaf(f,hand,w,WICKET['spring'])
+   lib[name]=lambda f,w=w:leaf(f,w,WICKET['spring'])
    px,py=-1.147+v,-13.6-u
-   A(name,px*cos(t)-py*sin(t),px*sin(t)+py*cos(t),0,t-pi/2+pi)
+   A(name,px*cos(t)-py*sin(t),px*sin(t)+py*cos(t),0,t-pi/2+turn)
 def cellar(f):
  # Under the canopy a narrow unmarked stair door retains the full Leaf aperture.
  f.socket('load',0,.103,0)

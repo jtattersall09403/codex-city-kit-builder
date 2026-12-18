@@ -1,11 +1,12 @@
 """Shared wall, paving and street stock."""
 from kit import *
-lib={'Curtain':curtain,'Throat':lambda f:curtain(f,True),'Belvedere':lambda f:tower(f,design='delta'),'Bastion':lambda f:tower(f,False,design='delta'),'Standard':flag,'Creeper':garland}
+lib={'Curtain':curtain,'CurtainTrimL':lambda f:curtain(f,trim=-1),'CurtainTrimR':lambda f:curtain(f,trim=1),'Throat':lambda f:curtain(f,True),'Belvedere':lambda f:tower(f,design='delta'),'Bastion':lambda f:tower(f,False,design='delta'),'Standard':flag,'Creeper':garland}
 import paving
 lib.update(Causeway=paving.causeway)
 import streets
 streets.library(lib)
 def fit_defences(k,f):
+ if k.startswith('CurtainTrim'):k='Curtain'
  if k in ('Belvedere','Throat','Bastion','Curtain'):
   # Add courses through the shaft, leaving door, bases, arch and roof detail undistorted
   stretch={'Throat':3.11,'Curtain':2.18}.get(k,2.25)

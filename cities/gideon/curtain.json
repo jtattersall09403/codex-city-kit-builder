@@ -2,5 +2,6 @@
  "wall": {"piece": "Curtain", "face": 1.05, "panel": 6.4},
  "guards": {"Belvedere": [5.76, 5.76], "Bastion": [5.76, 5.76], "Throat": [9.6, 6.14]},
  "porch": 2.01,
+ "trim": [{"joint": [-46.517, -55.877], "reason": "C03 panel joint opposite the arena drum plinth in the arena back passage: the inner pilaster base stands 0.25 m inside the collision-clear strip, cut back to the pier face with a stepped return"}],
  "audit": {"prefix": "C", "depth": 12.0, "solids": [{"plan": "arena.json", "key": "centre", "radius": 13.526}]}
 }

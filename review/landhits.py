@@ -30,6 +30,7 @@ def footprint(layout,site):
     size={site['wall']['piece']:(site['wall']['panel'],2*site['wall']['face']),**{k:tuple(v) for k,v in site['guards'].items()}}
     rects=[]
     for key,x,y,z,a,group,sx,sy,sz in layout:
+        if key.startswith(site['wall']['piece']+'Trim'):key=site['wall']['piece']
         if key not in size:continue
         w,d=size[key];c,s=math.cos(a),math.sin(a)
         rects.append(sh.Polygon([(x+u*c-v*s,y+u*s+v*c) for u,v in [(-w*sx/2,-d*sy/2),(w*sx/2,-d*sy/2),(w*sx/2,d*sy/2),(-w*sx/2,d*sy/2)]]))

@@ -224,7 +224,7 @@ def shelter(lib,at,scene,homes,specs,wall,blocks=()):
  """
  half=wall['panel']/2;faces=[]
  for k,x,y,z,a,n,sx,*_ in scene:
-  if k!=wall['piece']:continue
+  if k!=wall['piece'] and not k.startswith(wall['piece']+'Trim'):continue
   p=np.array([x,y])+around(0,wall['face'],a)
   faces.append(sh.LineString([p+around(s*half*sx,0,a) for s in (-1,1)]))
  edge=sh.union_all(faces);keep=sh.union_all(list(blocks))
