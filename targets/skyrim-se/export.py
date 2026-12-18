@@ -71,6 +71,10 @@ def wedge_key(rows):
  flip=area2(rows[:,6:8].reshape(-1,3,2))<0
  if flip.all() or not flip.any():return rows
  return np.column_stack((rows,np.repeat(flip,3)))
+def weld_key(rows,member=None):
+ # A merged mesh welds only within each member, as the member's own mesh does.
+ keyed=wedge_key(rows)
+ return keyed if member is None else np.column_stack((keyed,member.astype(keyed.dtype)))
 def bake(key,scale,distant,preset="clean",*,bundle=None):
  # An isolated clean export can provide (model, read_level, folder, executable).
  # Soil variants use the prepared site and its shared local-bounds cache.
@@ -101,7 +105,6 @@ def bake(key,scale,distant,preset="clean",*,bundle=None):
   v[:,3:6]/=np.linalg.norm(v[:,3:6],axis=1,keepdims=True)
   v[:,7]=1-v[:,7]
   assert np.isfinite(v).all(),key
-  # A merged mesh welds only within each member, as the member's own mesh does.
   seams=info.get('seams',{}).get(str(distant),{}).get(m)
   member=np.repeat(np.arange(len(seams)),seams) if seams else None
   from consolidate import chunks
@@ -111,8 +114,7 @@ def bake(key,scale,distant,preset="clean",*,bundle=None):
    uv=piece[:,6:].reshape(-1,3,2)
    minuv=min(minuv,pack_uv(uv,key,atlas=m=="leafcards"))
    color=None
-   keyed=wedge_key(piece)
-   if member is not None:keyed=np.column_stack((keyed,member[start:stop].astype(keyed.dtype)))
+   keyed=weld_key(piece,None if member is None else member[start:stop])
    if preset=='clean' and m not in finish.STAINS:
     verts,index=np.unique(keyed,axis=0,return_inverse=True)
    else:

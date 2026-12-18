@@ -154,6 +154,37 @@ class Packing(unittest.TestCase):
         self.assertEqual(sorted(i for g in groups for i in g),list(range(len(quay()))))
         self.assertEqual(json.loads((self.root/'Review/pack.json').read_text())['readback']['verified'],dict(positionMaxUnits=0.))
 
+class Seams(unittest.TestCase):
+    def test_shapes_break_between_members(self):
+        # A 70,000-corner member is cut where its own mesh is cut, 60,000 corners from its start.
+        self.assertEqual(consolidate.chunks(145000,[50000,20000,70000,5000]),
+                         [(0,50000),(50000,70000),(70000,130000),(130000,145000)])
+        self.assertEqual(consolidate.chunks(130000),[(0,60000),(60000,120000),(120000,130000)])
+        with self.assertRaisesRegex(ValueError,'Seams'):consolidate.chunks(10,[4,5])
+
+    def test_members_weld_apart(self):
+        import export
+        # Two members share one corner exactly. Each keeps its own vertex and so its own tangent.
+        tri=np.array([[0,0,0,0,0,1,0,0],[1,0,0,0,0,1,1,0],[0,1,0,0,0,1,0,1]],'<f4')
+        rows=np.vstack([tri,tri+np.array([0,1,0,0,0,0,0,1],'<f4')])
+        self.assertEqual(len(np.unique(export.weld_key(rows),axis=0)),5)
+        keyed=export.weld_key(rows,np.repeat([0,1],3))
+        self.assertEqual((keyed.dtype,len(np.unique(keyed,axis=0))),(np.dtype('<f4'),6))
+
+    def test_written_seams_match_costs(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=site(Path(temp)/'site',quay(1.1))
+            policy=pack.policy(root/'plans/pack.json')
+            _,groups,_,_,result=pack.survey(root,[0,0],policy)
+            consolidate.run(Path(temp)/'out',[0,0],policy['limit'],policy['span'],groups=groups,source=root)
+            city=json.loads((Path(temp)/'out/atlas/city.json').read_text())
+            merged=[p for p in city['pieces'].values() if p.get('mergedStatic')]
+            self.assertTrue(merged)
+            for piece in merged:
+                for level in '01':
+                    self.assertEqual({m:n for m,_,n in piece[level]},{m:sum(s) for m,s in piece['seams'][level].items()})
+            self.assertEqual(consolidate.costs(city['layout'],city['pieces'])['shapes0'],result['packed']['nearShapes'])
+
 class Transfer(unittest.TestCase):
     def run_transfer(self,**env):
         with tempfile.TemporaryDirectory() as temp:

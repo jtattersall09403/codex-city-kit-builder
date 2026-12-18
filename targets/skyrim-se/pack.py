@@ -437,7 +437,9 @@ if __name__=='__main__':
   try:
    import stage as registered
    anchor=registered.anchor('gideon')[:2].tolist()
-  except Exception:
+  except Exception as error:
+   # Cells, and so groups, follow the anchor. A new site is its own origin.
+   print(f'pack: no registered anchor ({error!r}). Using 0 0',file=sys.stderr)
    anchor=[0,0]
  if args.check:
   site,groups,views,trace,result=survey('.',anchor,pol,args.cameras)
