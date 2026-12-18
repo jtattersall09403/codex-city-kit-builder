@@ -3,6 +3,7 @@ import json,math,sys,tempfile,unittest
 from itertools import product
 from pathlib import Path
 import numpy as np
+import shapely as sh
 ROOT=Path(__file__).resolve().parents[1]
 for part in ('review','kits/core','kits/blackwood','kits/materials','cities/gideon'):
     sys.path.append(str(ROOT/part))
@@ -66,6 +67,25 @@ class LandHits(unittest.TestCase):
         spec=dict(terrain='Earth',pitch=.1,domains=[dict(name='Shell',polygon=[world(*q) for q in [(3.2,-.8),(4.8,-.8),(4.8,.8),(3.2,.8)]],expect='covered')])
         r=landhits.review(scene,spec,Path('.'))['domains'][0]
         self.assertEqual((r['seen'],r['dry']),(0,256))
+    def test_long_wall_under_an_overlapping_walk_still_encloses(self):
+        # An open-ended wall run on a grid axis with the walk shell's soffit buried inside it, as a curtain panel.
+        # Rays along the run find no end face, so only the two opposite faces enclose the soil.
+        scene,world=self.scene(yaw=0.)
+        k=list(scene.keys).index('Pier')
+        mesh=scene.mesh
+        body=solid(-8,12,-.6,.6,-.5,4);body=body[np.ptp(body[:,:,0],axis=1)>.1]
+        walk=solid(-8,12,-.9,.9,3,4.5)
+        def run(i):
+            if i!=k:return mesh(i)
+            c,s=1.,0.;t=np.concatenate([body,walk]).astype(float)
+            u,v=t[:,:,0].copy(),t[:,:,1].copy()
+            t[:,:,0]=31+u*c-v*s;t[:,:,1]=-12+u*s+v*c;t[:,:,2]+=5
+            return np.ascontiguousarray(t,'f')
+        scene.mesh=run
+        spec=dict(terrain='Earth',pitch=.1,domains=[dict(name='Run',polygon=[world(*q) for q in [(3.2,-.4),(4.8,-.4),(4.8,.4),(3.2,.4)]],expect='covered')])
+        r=landhits.review(scene,spec,Path('.'))['domains'][0]
+        self.assertGreater(r['dry'],100)
+        self.assertEqual(r['seen'],0)
     def test_named_soil_and_allowed_box_do_not_fail(self):
         open_ring=[(2.2,2),(5.8,2),(5.8,3.8),(2.2,3.8)]
         r=self.run_domain(open_ring,'soil',layer='loam',grass='none')
@@ -74,4 +94,24 @@ class LandHits(unittest.TestCase):
         self.assertEqual(r['unintended'],r['dry'])
         r=self.run_domain(open_ring,allow=[dict(name='Bed',box=[0,-40,60,20],reason='planting')])
         self.assertEqual((r['unintended'],r['allowed'][0]['seen']),(0,r['dry']))
+    def test_wall_footprint_and_spans_from_site_data(self):
+        # Two turned, stretched panels and a guard from a plan file; a span cut from a road with no clearance.
+        tmp=tempfile.TemporaryDirectory();self.addCleanup(tmp.cleanup)
+        plans=Path(tmp.name)/'plans';survey=Path(tmp.name)/'survey';plans.mkdir();survey.mkdir()
+        (plans/'curtain.json').write_text(json.dumps(dict(wall=dict(piece='Run',face=.8,panel=5.),guards=dict(Post=[3,2]))))
+        (survey/'district.json').write_text(json.dumps(dict(roads=dict(way=[[0,-9,0],[0,9,0]]))))
+        (survey/'outbound.json').write_text(json.dumps(dict(crossings=dict(Arch=[dict(a=[0,-2,1],b=[0,2,1])]))))
+        a=.4;c,s=math.cos(a),math.sin(a)
+        scene=type('S',(),{})();scene.layout=[['Run',20+5.5*c*k,5.5*s*k,0,a,'w',1.1,1,1] for k in (0,1)]+[['Post',40,0,0,1.,'w',1,1,1],['Shed',50,0,0,0,'w',1,1,1]]
+        spec=dict(domains=[dict(name='Town',polygon=[[-5,-5],[-1,-5],[-1,5],[-5,5]]),
+            dict(name='Body',walls='curtain.json'),
+            dict(name='Bank',ring=['Town',0,3],outside=['Body']),
+            dict(name='Spans',spans=['Arch'],half=1),
+            dict(name='Road',roads=['way'],half=.5,outside=[['Spans',0],'Town'],clear=.25)])
+        made=landhits.shapes(spec,scene,survey,plans)
+        self.assertAlmostEqual(made['Body'].area,2*5.5*1.6+6,delta=1e-6)
+        self.assertTrue(made['Body'].contains(sh.Point(20+5.5*c-.8*s*.99,5.5*s+.8*c*.99)))
+        self.assertAlmostEqual(made['Spans'].area,8,delta=1e-6)
+        self.assertAlmostEqual(made['Road'].area,14,delta=1e-6)
+        with self.assertRaises(ValueError):landhits.shapes(spec,scene,survey)
 if __name__=='__main__':unittest.main()

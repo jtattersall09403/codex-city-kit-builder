@@ -4,12 +4,15 @@
     python landhits.py atlas plans/ground-intent.json --out Review/ground --only "Curtain body" --strict
 
 A domain is a box or boxes, a polygon, a surveyed outline, the plan of a cover prefix, a
-ring around another domain or a corridor along surveyed roads. It may name the paving skin that lies
+ring around another domain, a corridor along surveyed roads, the plan of named road spans or the
+footprint of every placed wall panel and guard, to the faces measured in the site's wall file
+(plans/curtain.json beside the intent). It may name the paving skin that lies
 over its terrain. It expects cover, named soil or
 natural ground. Terrain counts as seen when the sky ray, the ray down from
 1.8 m or one of four eye rays from 0.85 m away reaches it first, and neither
-the sample nor that eye lies inside masonry: behind the first face above it, or
-behind the first faces on three of its four sides. Clusters are listed for
+the sample nor that eye lies inside masonry: behind the first face above it,
+behind the first faces on three of its four sides, or between two back faces
+of one opposite pair. Clusters are listed for
 every domain. Only a covered domain can fail, outside its allowed boxes.
 """
 import argparse,json,math
@@ -22,7 +25,18 @@ from ground_probe import Terrain,Rays,detect
 
 EYES=np.array([[0.,0.,.05],[.85,0.,1.62],[-.85,0.,1.62],[0.,.85,1.62],[0.,-.85,1.62]])
 
-def shapes(spec,scene,survey):
+def footprint(layout,site):
+    """Plan of each placed wall panel to both measured faces and of each guard, as rotated rectangles."""
+    size={site['wall']['piece']:(site['wall']['panel'],2*site['wall']['face']),**{k:tuple(v) for k,v in site['guards'].items()}}
+    rects=[]
+    for key,x,y,z,a,group,sx,sy,sz in layout:
+        if key not in size:continue
+        w,d=size[key];c,s=math.cos(a),math.sin(a)
+        rects.append(sh.Polygon([(x+u*c-v*s,y+u*s+v*c) for u,v in [(-w*sx/2,-d*sy/2),(w*sx/2,-d*sy/2),(w*sx/2,d*sy/2),(-w*sx/2,d*sy/2)]]))
+    if not rects:raise ValueError('No wall pieces placed')
+    return sh.union_all(rects)
+
+def shapes(spec,scene,survey,plans=None):
     """Resolve the domains in file order. A ring may only name an earlier domain."""
     made={}
     for d in spec['domains']:
@@ -33,7 +47,11 @@ def shapes(spec,scene,survey):
             file,key=d['survey']
             pg=sh.Polygon(json.loads((survey/file).read_text())[key])
         elif 'cover' in d:
-            parts=[sh.union_all(sh.polygons(scene.mesh(i)[:,:,:2].astype(float))) for i in scene.box if scene.keys[i].startswith(d['cover'])]
+            # Wall faces are vertical slivers in plan. Keep faces with area and snap to a millimetre grid.
+            def plan(i):
+                tri=sh.polygons(scene.mesh(i)[:,:,:2].astype(float))
+                return sh.union_all(tri[sh.area(tri)>1e-6],grid_size=.001)
+            parts=[plan(i) for i in scene.box if scene.keys[i].startswith(d['cover'])]
             if not parts:raise ValueError(('No cover',d['name']))
             pg=sh.union_all(parts).buffer(0)
         elif 'ring' in d:
@@ -42,14 +60,25 @@ def shapes(spec,scene,survey):
         elif 'roads' in d:
             roads=json.loads((survey/'district.json').read_text())['roads']
             pg=sh.union_all([sh.LineString([p[:2] for p in roads[k]]).buffer(d['half'],cap_style='flat') for k in d['roads']])
+        elif 'spans' in d:
+            found=json.loads((survey/'outbound.json').read_text())['crossings']
+            pg=sh.union_all([sh.LineString([k['a'][:2],k['b'][:2]]).buffer(d['half'],cap_style='flat') for name in d['spans'] for k in found[name]])
+        elif 'walls' in d:
+            if plans is None:raise ValueError(('Wall footprint needs the plans folder',d['name']))
+            pg=footprint(scene.layout,json.loads((Path(plans)/d['walls']).read_text()))
         else:raise ValueError(('No geometry',d['name']))
-        for other in d.get('outside',()):pg=pg.difference(made[other].buffer(d.get('clear',0)))
+        for other in d.get('outside',()):
+            # An entry is a domain name with the shared clearance, or [name, its own clearance].
+            name,clear=(other,d.get('clear',0)) if isinstance(other,str) else other
+            pg=pg.difference(made[name].buffer(clear))
         if pg.is_empty:raise ValueError(('Empty domain',d['name']))
         made[d['name']]=pg
     return made
 
 def buried(scene,points,skip=()):
-    """True inside masonry: the first face above, or on three of four sides within 3 m, is seen from behind."""
+    """True inside masonry: the first face above, three of four sides or both faces of one opposite pair
+    within 3 m are seen from behind. A pair counts because a run of wall has no end face within reach
+    and may carry a walk shell whose soffit lies inside it."""
     aims=np.array([[0,0,1],[1,0,0],[-1,0,0],[0,1,0],[0,-1,0.]])
     back=np.zeros((len(points),len(aims)),bool)
     dist=np.full((len(points),len(aims)),np.inf)
@@ -66,7 +95,7 @@ def buried(scene,points,skip=()):
         batch.append(i);size+=sum(n//3 for _,_,n in scene.groups[scene.keys[i]]['0'])
         if size>=950000:run(batch);batch=[];size=0
     if batch:run(batch)
-    return back[:,0]|(back[:,1:].sum(1)>=3)
+    return back[:,0]|(back[:,1:].sum(1)>=3)|(back[:,1]&back[:,2])|(back[:,3]&back[:,4])
 
 def sample(scene,pg,pitch,land,under=None,water=.02,tile=40.):
     """Terrain points above water with their six visibility flags."""
@@ -146,9 +175,9 @@ def picture(path,r,pg,pitch,scale=None):
         draw.line([(0,(t-v)*scale),(w,(t-v)*scale)],fill=(170,205,170));draw.text((2,(t-v)*scale+2),str(int(v)),fill=(0,90,0))
     im.save(path)
 
-def review(scene,spec,survey,out=None,only=None):
+def review(scene,spec,survey,out=None,only=None,plans=None):
     land=[i for i in scene.box if scene.keys[i]==spec.get('terrain','Land')]
-    made=shapes(spec,scene,survey)
+    made=shapes(spec,scene,survey,plans)
     report=[]
     for d in spec['domains']:
         if only and d['name'] not in only:continue
@@ -185,7 +214,7 @@ def main():
     cli.add_argument('--only',action='append');cli.add_argument('--strict',action='store_true')
     a=cli.parse_args()
     a.out.mkdir(parents=True,exist_ok=True)
-    doc=review(Terrain(a.atlas),json.loads(a.intent.read_text()),a.survey,a.out,a.only)
+    doc=review(Terrain(a.atlas),json.loads(a.intent.read_text()),a.survey,a.out,a.only,a.intent.parent)
     (a.out/'landhits.json').write_text(json.dumps(doc,indent=1,allow_nan=False)+'\n')
     if a.strict and any(d['unintended'] for d in doc['domains']):raise SystemExit(1)
 if __name__=='__main__':main()
