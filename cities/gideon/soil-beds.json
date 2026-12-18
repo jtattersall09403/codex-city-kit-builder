@@ -27,7 +27,7 @@
     ["Cornice|Gable|Chimney|Frieze|Knee|FontRoof|Pent(End)?|RainRail|ThatchHem|ShutterFold", -100],
     ["GuildBoard|Medallion|WallLamp|Mark[A-Za-z]+|ReedSign|Standard|WritFrame|SessionBell", -100],
     ["Rim(Back|Banner|GateRoof|Grill|HighRoof|Roof|Valance)|Watch(Flight|Guard|Roof|Turn|Walk)|TowerStep|Quay(Lip|Return)", -100],
-    ["Painter|HeadSpar|Rig|RailCord|WarpEye|Lily", -100],
+    ["Painter(_\\d+_\\d+_\\d+)?|HeadSpar|Rig|RailCord|WarpEye|Lily", -100],
     ["Council(Soffit|Rose|Heron)|Tribunal(Roof|Pendant|Lamp)", -100]
   ]
 }

@@ -352,22 +352,21 @@ def launch(lib,put,at):
  register_parts(lib)
  # aft and forward bollards connect to actual outer pier piles
  moored=[]
- def ties(name,pts):
-  for p,q in pts:
-   if p[2]<q[2]:p,q=q,p
-   x,y,z=p;a=atan2(q[1]-y,q[0]-x);length=math.dist(q[:2],p[:2])
-   put('Painter',x,y,z,a,name,length/4,1,(z-q[2])/.713)
+ def ties(name,pts,diameter=.05):
+  # Round fitted leads between the catalogue bitt sockets at both ends.
+  from waterside import line
+  for p,q in pts:line(lambda k,*pose:put(k,*pose,name),p,q,diameter=diameter)
  def trader(x,y,name):
   A=at(x,y,0,name,0)
   A('Coaster');A('Cabin',3.671,0,1.39,-pi/2);A('Leaf',3.635,0,1.39,-pi/2);A('Rig',-1.527,0,1.39);A('Hatch',1.417,-.964,1.397)
   A('Gangway',0,2.213,1.02,0,1,.815)
   moored.append(dict(name=name,type='coaster',centre=[x,y,0],length=17.6,beam=4.8,draft=.95,door=[x+3.635,y,1.39,-pi/2],boarding=[x,y+2.1,1.39]))
-  ties(name,[((x+8.8*t,y+(2.4*breadth(t)-.199),1.39+rake(t)+.245),(X,-2.039,1.234)) for t,X in [(-.766,-108.487),(.55,-93.82)]])
+  ties(name,[((x+8.8*t,y+(2.4*breadth(t)-.199),1.39+rake(t)+.538),(X,-2.037,1.265)) for t,X in [(-.766,-108.487),(.55,-93.82)]])
  trader(-99.32,-6.512,'Soulrest coaster')
  x,y=-100.653,-20.943
  name='Salt lighter'
  A=at(x,y,0,name,0);A('Lighter');A('Rig',-1.506,0,.917,0,.74,.74,.74);A('Hatch',1.93,0,.923);A('BoardStrip',0,1.625,.935,0,1,.511)
- ties(name,[((x+6.445*t,y+(1.83*breadth(t)-.199),.917+rake(t)+.338),(X,-18.532,1.175)) for t,X in [(-.623,-102.822),(.757,-94.154)]])
+ ties(name,[((x+6.445*t,y+(1.83*breadth(t)-.199),.917+rake(t)+.538),(X,-18.527,1.265)) for t,X in [(-.623,-102.82),(.757,-94.154)]])
  moored.append(dict(name=name,type='lighter',centre=[x,y,0],length=12.89,beam=3.66,draft=LIGHTER_DRAFT,boarding=[x,y+1.487,.917]))
  from marshboats import install
  install(lib,put,at,moored,ties)

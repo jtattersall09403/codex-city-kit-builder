@@ -10,6 +10,8 @@ The [regional brief](https://github.com/jtattersall09403/skyrim-argonia/blob/mai
 {"site":[{"id":"Lookout","pose":[0,0,7.16,0],"recipe":"south-watch","parameters":{"start":10.62,"bays":2,"shore":true,"cache":true,"distance":23,"depth":1.58}}]}
 ~~~
 
+Set `bays` from 1 to 8 for the standing trestles. `wreck` adds the lost outer bays beyond the tip as leaning piles and one fallen stringer, with pile collision and no deck or route. Sound the channel first and keep the bed within reach of the piles. Gideon uses four standing bays and the wreck. The tip carries three planning sockets for separate objects, `stow.1` and `stow.2` outside the walked centre and `mooring` at the standing downstream pile for one small hull. Keep the water under the trestles open for swimmers.
+
 For a new site, survey the bank first. Measure the crest setback, platform above water, path to the trap and depth of cover. Use world_routes with the generated layout to recover route samples in world coordinates. Keep one named group per tower and its own start node on the navigation graph. Include the approaches on both sides of every stair and the top of the spiral. Check their collision and visible surfaces independently.
 
 ## Below
