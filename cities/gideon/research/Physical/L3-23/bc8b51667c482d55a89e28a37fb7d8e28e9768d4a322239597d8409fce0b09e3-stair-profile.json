@@ -1,0 +1,227 @@
+{
+ "stations": [
+  [
+   -7.0,
+   -42.0,
+   2.6
+  ],
+  [
+   -6.52,
+   -38.881,
+   2.6
+  ],
+  [
+   -5.249,
+   -30.618,
+   6.5
+  ],
+  [
+   -5.0,
+   -29.0,
+   6.5
+  ],
+  [
+   -4.124,
+   -27.637,
+   6.5
+  ],
+  [
+   2.087,
+   -17.975,
+   11.3
+  ],
+  [
+   4.0,
+   -15.0,
+   11.3
+  ]
+ ],
+ "lower": {
+  "length": 8.36,
+  "rise": 3.9,
+  "lines": {
+   "-1.9": {
+    "risers": 26,
+    "riseMinMM": -215,
+    "riseMaxMM": 1202,
+    "goingMinMM": 310,
+    "goingMedianMM": 335,
+    "worstTreadFallMM": 50.9,
+    "rampFraction": 0.0188,
+    "footZ": 2.621,
+    "headZ": 7.361,
+    "owners": [
+     "ProcessionBond",
+     "ProcessionHing",
+     "ProcessionLamp",
+     "ProcessionSeat",
+     "ProcessionTrea"
+    ]
+   },
+   "-0.95": {
+    "risers": 25,
+    "riseMinMM": 114,
+    "riseMaxMM": 158,
+    "goingMinMM": 330,
+    "goingMedianMM": 335,
+    "worstTreadFallMM": 43.6,
+    "rampFraction": 0.0356,
+    "footZ": 2.621,
+    "headZ": 6.527,
+    "owners": [
+     "ProcessionBond",
+     "ProcessionHing",
+     "ProcessionSeat",
+     "ProcessionTrea"
+    ]
+   },
+   "0": {
+    "risers": 25,
+    "riseMinMM": 97,
+    "riseMaxMM": 165,
+    "goingMinMM": 315,
+    "goingMedianMM": 335,
+    "worstTreadFallMM": 56.1,
+    "rampFraction": 0.0528,
+    "footZ": 2.601,
+    "headZ": 6.527,
+    "owners": [
+     "LaneW1S2",
+     "ProcessionBond",
+     "ProcessionHing",
+     "ProcessionSeat",
+     "ProcessionTrea"
+    ]
+   },
+   "0.95": {
+    "risers": 25,
+    "riseMinMM": 137,
+    "riseMaxMM": 154,
+    "goingMinMM": 330,
+    "goingMedianMM": 335,
+    "worstTreadFallMM": 22.1,
+    "rampFraction": 0.0235,
+    "footZ": 2.621,
+    "headZ": 6.527,
+    "owners": [
+     "ProcessionBond",
+     "ProcessionHing",
+     "ProcessionSeat",
+     "ProcessionTrea"
+    ]
+   },
+   "1.9": {
+    "risers": 26,
+    "riseMinMM": -1043,
+    "riseMaxMM": 1205,
+    "goingMinMM": 305,
+    "goingMedianMM": 335,
+    "worstTreadFallMM": 51.6,
+    "rampFraction": 0.0361,
+    "footZ": 2.621,
+    "headZ": 6.527,
+    "owners": [
+     "ProcessionBond",
+     "ProcessionHing",
+     "ProcessionLamp",
+     "ProcessionSeat",
+     "ProcessionTrea"
+    ]
+   }
+  }
+ },
+ "upper": {
+  "length": 11.486,
+  "rise": 4.8,
+  "lines": {
+   "-1.9": {
+    "risers": 32,
+    "riseMinMM": -1053,
+    "riseMaxMM": 1045,
+    "goingMinMM": 220,
+    "goingMedianMM": 385,
+    "worstTreadFallMM": 48.1,
+    "rampFraction": 0.0193,
+    "footZ": 7.357,
+    "headZ": 11.321,
+    "owners": [
+     "ProcessionBond",
+     "ProcessionHing",
+     "ProcessionLamp",
+     "ProcessionSeat",
+     "ProcessionTrea"
+    ]
+   },
+   "-0.95": {
+    "risers": 30,
+    "riseMinMM": 122,
+    "riseMaxMM": 157,
+    "goingMinMM": 380,
+    "goingMedianMM": 380,
+    "worstTreadFallMM": 39.5,
+    "rampFraction": 0.0402,
+    "footZ": 6.527,
+    "headZ": 11.321,
+    "owners": [
+     "ProcessionBond",
+     "ProcessionHing",
+     "ProcessionSeat",
+     "ProcessionTrea"
+    ]
+   },
+   "0": {
+    "risers": 30,
+    "riseMinMM": 101,
+    "riseMaxMM": 169,
+    "goingMinMM": 360,
+    "goingMedianMM": 365,
+    "worstTreadFallMM": 56.1,
+    "rampFraction": 0.0532,
+    "footZ": 6.527,
+    "headZ": 11.3,
+    "owners": [
+     "LaneE0S1",
+     "ProcessionBond",
+     "ProcessionHing",
+     "ProcessionSeat",
+     "ProcessionTrea"
+    ]
+   },
+   "0.95": {
+    "risers": 30,
+    "riseMinMM": 140,
+    "riseMaxMM": 157,
+    "goingMinMM": 380,
+    "goingMedianMM": 380,
+    "worstTreadFallMM": 22.4,
+    "rampFraction": 0.0213,
+    "footZ": 6.527,
+    "headZ": 11.321,
+    "owners": [
+     "ProcessionBond",
+     "ProcessionHing",
+     "ProcessionSeat",
+     "ProcessionTrea"
+    ]
+   },
+   "1.9": {
+    "risers": 32,
+    "riseMinMM": -1050,
+    "riseMaxMM": 1048,
+    "goingMinMM": 220,
+    "goingMedianMM": 385,
+    "worstTreadFallMM": 51.1,
+    "rampFraction": 0.0366,
+    "footZ": 6.527,
+    "headZ": 11.321,
+    "owners": [
+     "ProcessionBond",
+     "ProcessionHing",
+     "ProcessionLamp",
+     "ProcessionSeat",
+     "ProcessionTrea"
+    ]
+   }
+  }
+ }
+}
