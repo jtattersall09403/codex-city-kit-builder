@@ -274,6 +274,95 @@ def from_plan(A,axis,ivy=True):
         raise ValueError('Approaches must be tangent to their flights and turn under 39 degrees')
     build(variants,A,[axis[0],*axis,axis[-1]],ivy=ivy)
 
+def returns(lib,A,points,ends,section=(),margin=0.):
+    """Carry both head lanterns into the platform parapet as pedestal walls.
+
+    ends maps a hand (-1 left, 1 right, looking up) to the last two plan
+    stations of the parapet run that stops at the stair, far then near.
+    section lists the plain retaining courses below that run as material,
+    outward and inward face from the rail line, low and high Z from the
+    platform. margin paves that width beside a cheek cut into the platform.
+    """
+    p,q=np.asarray(points[4],float),np.asarray(points[5],float)
+    a=atan2(*(q-p)[1::-1])-pi/2
+    c,s=cos(a),sin(a);seats=[]
+    for sign,(far,near) in sorted(ends.items()):
+        E,F=[np.array([(v[0]-q[0])*c+(v[1]-q[1])*s,(v[1]-q[1])*c-(v[0]-q[0])*s]) for v in (near,far)]
+        e=(E-F)/np.linalg.norm(E-F)
+        if abs(e[0])<.2:raise ValueError('Parapet must cross the cheek line')
+        t=(sign*CENTRE-E[0])/e[0]
+        if t<0:raise ValueError('Parapet overruns the stair cheek')
+        X=E+t*e
+        line=[E,X,np.array([sign*CENTRE,0.])]
+        line=[v for i,v in enumerate(line) if i==0 or np.linalg.norm(v-line[i-1])>.05]
+        if len(line)<2:continue
+        if len(line)>2 and section:
+            # Report each blind bay as a retaining seat: station, level, bearing with the fall on its right, length.
+            o=np.array([e[1],-e[0]])*(-1 if e[0]<0 else 1)
+            end=E+e*max(0,(sign*(CENTRE+.1415)-E[0])/e[0])
+            mid=(E+end)/2
+            seats.append(tuple(map(float,(q[0]+mid[0]*c-mid[1]*s,q[1]+mid[0]*s+mid[1]*c,q[2],atan2(o[0]*c-o[1]*s,-(o[0]*s+o[1]*c)),np.linalg.norm(end-E)))))
+        from hashlib import sha256
+        spec=np.round([sign,margin,*np.ravel(line),*e,*[v for row in section for v in row[1:]]],6)
+        key='ProcessionReturn'+sha256(spec.astype('<f8').tobytes()+repr([row[0] for row in section]).encode()).hexdigest()[:10]
+        lib[key]=lambda f,sign=sign,line=line,e=e:pedestal(f,sign,line,e,section,margin)
+        A(key,q[0],q[1],q[2],a)
+    return seats
+
+def pedestal(f,sign,line,e,section,margin):
+    # A level die 1.047 m high replaces the raked coping where the flight
+    # passes the retaining line. Each leg is one mitred plan quad per course.
+    def ribbon(hw):
+        left=[]
+        for i,v in enumerate(line):
+            n=[np.array([-d[1],d[0]])/np.linalg.norm(d) for d in (v-line[max(i-1,0)],line[min(i+1,len(line)-1)]-v) if np.linalg.norm(d)>0]
+            m=sum(n)/np.linalg.norm(sum(n))
+            left.append(m*hw/(m@n[0]))
+        return [(v+w,v-w) for v,w in zip(line,left)]
+    def course(m,ring,low,high):
+        f.loft(m,[[(x,y,z) for x,y in ring] for z in (low,high)])
+    for m,hw,low,high in (('patina',.3,-.02,.16),('ashlar',.245,-.12,.885),('worn',.268,.585,.668),('basalt',.265,.885,.925)):
+        for (l0,r0),(l1,r1) in zip(ribbon(hw),ribbon(hw)[1:]):course(m,[r0,r1,l1,l0],low,high)
+    for (l0,r0),(l1,r1),v,w in zip(ribbon(.3),ribbon(.3)[1:],line,line[1:]):
+        length=np.linalg.norm(w-v)
+        n=1 if f.lod else max(1,round(length/.62))
+        for j in range(n):
+            u,t=(j+.004/length*(j>0))/n,(j+1-.004/length*(j<n-1))/n
+            course('freestone',[r0+(r1-r0)*u,r0+(r1-r0)*t,l0+(l1-l0)*t,l0+(l1-l0)*u],.925,1.047)
+        with f.at(*(v+w)/2,0,atan2(*(w-v)[::-1])):f.hit(0,0,.52,length,.49,1.05)
+    # Blind retaining bay from the parapet end to the outer cheek face.
+    o=np.array([e[1],-e[0]]);hand=o[1]>0
+    if hand:o=-o
+    E=line[0];cut=sign*(CENTRE+.1415)
+    def reach(offset):
+        base=E+o*offset
+        return base+e*max(0,(cut-base[0])/e[0])
+    if len(line)>2:
+        for m,front,back,low,high in section:
+            ring=[E+o*front,reach(front),reach(-back),E-o*back]
+            if hand:ring=ring[::-1]
+            course(m,ring,low,high)
+        if section:
+            span=np.linalg.norm(reach(0)-E);depth=min(row[3] for row in section)
+            with f.at(*(E+reach(0))/2,0,atan2(e[1],e[0])):f.hit(0,0,depth/2,span,.966,-depth)
+    # Flags over the excavated strip beside a cheek that enters the platform.
+    if len(line)<3 or margin<=0 or line[1][1]>-.3:return
+    edge=lambda x:E[1]+(x-E[0])*e[1]/e[0]-.1
+    n=max(2,round(margin/.46))
+    xs=sorted(sign*(CENTRE+.1+k*(margin-.1)/n) for k in range(n+1))
+    whole=[(xs[0],edge(xs[0])),(xs[-1],edge(xs[-1])),(xs[-1],.06),(xs[0],.06)]
+    course('oldstone',whole,-1.25,-.09);course('basalt',whole,-.09,-.034)
+    for j,(u,v) in enumerate(zip(xs,xs[1:])):
+        low=max(edge(u),edge(v))
+        f.hit((u+v)/2,(low+.06)/2,-.3,v-u,.06-low,.624)
+        if f.lod:
+            course('patina',[(u,edge(u)),(v,edge(v)),(v,.06),(u,.06)],-.034,.012);continue
+        stops=[None,*np.arange(low+.31+.35*(j%2),-.3,.7),.06]
+        for k,(start,end) in enumerate(zip(stops,stops[1:])):
+            m='freestone' if j in (0,len(xs)-2) else ('worn' if (j+k)%3==1 else 'patina')
+            near=[(u+.002,edge(u)),(v-.002,edge(v))] if start is None else [(u+.002,start+.002),(v-.002,start+.002)]
+            course(m,[*near,(v-.002,end-.002),(u+.002,end-.002)],-.034,.012)
+
 def build(lib,A,points,*,ivy=True):
     register(lib)
     bearings=[]

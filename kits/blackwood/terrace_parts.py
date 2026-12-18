@@ -21,10 +21,35 @@ def guard(f):
   f.box('patina',0,0,z,w,w,h,.021)
  f.turn('freestone',0,0,[(1.413,.177),(1.611,.182),(1.723,.257),(1.914,.191),(2.049,.06)],9)
  f.hit(0,0,.755,.708,.708,1.69)
-def parapet(A,points,gaps=(),ivy=True,trace=None):
+# Plain courses of one retaining bay without its arcade: material, outward
+# and inward face from the rail line, low and high Z below the walk.
+plain=(('splash',.5495,.5495,-9.432,-3.174),('oldstone',.2685,.6025,-3.589,-.029),
+       ('basalt',.667,-.041,-.4725,-.0755),('patina',.791,.553,-.18,.054))
+def blind(f):
+ # The same wall where a building already stands against the hill.
+ for m,front,back,low,high in plain:f.box(m,0,(back-front)/2,(low+high)/2,3.2,front+back,high-low,.012,m=='splash')
+ f.socket('left',-1.6,0,0);f.socket('right',1.6,0,0)
+def balustrade(f,n):
+ # The street rail at its own 399 mm baluster pitch for a short or odd run.
+ L=n*.4
+ f.box('freestone',0,0,.094,L,.41,.188,.015)
+ f.box('ivory',0,0,.966,L+.003,.382,.162,.016)
+ for i in range(n):
+  f.turn('freestone',(i-(n-1)/2)*.399,0,[(.181,.113),(.28,.106),(.487,.068),(.715,.121),(.815,.095),(.892,.105)],8)
+ f.hit(0,0,.51,L,.34,1.02)
+def parapet(A,points,gaps=(),ivy=True,trace=None,cap=False,solid=False,lib=None):
  for j,(p,q) in enumerate(zip(points,points[1:])):
   if j in gaps:continue
   x,y,z=p;v=np.subtract(q,p);d=hypot(*v[:2]);a=atan2(v[1],v[0]);n=max(1,round(d/3.2))
+  if solid:
+   # One blind bay and a rail cut to whole balusters. No arcade is squeezed to fit.
+   count=max(2,round(d/.4));key=f'Balustrade{count}'
+   lib[key]=lambda f,count=count:balustrade(f,count)
+   if trace is not None:trace.append((x+.5*v[0],y+.5*v[1],z,a,d))
+   A('TerraceBlind',x+.5*v[0],y+.5*v[1],z,a,d/3.2)
+   A(key,x+.5*v[0],y+.5*v[1],z,a,d/(count*.4))
+   A('UrnPier',x,y,z,a)
+   continue
   if abs(v[2])>.05:raise ValueError('step the retaining run before repeating')
   for i in range(n):
    u=(i+.5)/n
@@ -34,6 +59,8 @@ def parapet(A,points,gaps=(),ivy=True,trace=None):
     t=x+(u-.061)*v[0];s=y+(u-.061)*v[1]
     A('Ivy',t+.85*sin(a),s-.85*cos(a),z+.294,a,.964,1,1.617+.574*cos(i*2.79+j))
    if i%3==0:A('UrnPier',x+i/n*v[0],y+i/n*v[1],z,a)
+ # A run that stops at a stair or gate closes on its own pier.
+ if cap:A('UrnPier',*points[-1],a)
 def tread(f):
  B=f.box
  # Continuous bed below the longitudinal lime joint. The opposing
@@ -100,6 +127,6 @@ def pitched(f,n=2,d=2):
  roofing.ridge(f,L+.32,H)
 def register(lib):
  lib['StairSeat']=lambda f:f.box('wash',0,0,-.317,4.947,1.182,.634,.009,True)
- lib.update(Terrace=retain,UrnPier=guard,Tread=tread,Cheek=cheek)
+ lib.update(Terrace=retain,TerraceBlind=blind,UrnPier=guard,Tread=tread,Cheek=cheek)
  for n,d in [(2,2),(3,2),(4,2),(3,1),(2,1),(4,3)]:
   lib[f'Pitch{n}x{d}']=lambda f,n=n,d=d:pitched(f,n,d)
