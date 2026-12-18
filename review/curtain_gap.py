@@ -38,7 +38,9 @@ def bands(s,depth,prefix='C'):
 def audit(s,depth,rule):
  # A round drum is one structure. Its radial rooms have their own survey.
  drums=[sh.Point(*read(s.root/'plans'/q['plan'])[q['key']][:2]).buffer(q['radius'],64) for q in rule.get('solids',[])]
- solid=sh.union_all([*s.obstacles.values(),*drums])
+ # Occupied rim stalls and their joins to houses are structures too.
+ rim=[*getattr(s,'stalls',{}).values(),*(p for p,_ in getattr(s,'links',{}).values())]
+ solid=sh.union_all([*s.obstacles.values(),*drums,*rim])
  named=sh.union_all([*s.zones.values(),*s.roads.values()])
  walk=s.root/'survey/curtain-walk.json'
  roofs=sh.union_all([sh.Polygon(r['footprint']) for r in read(walk)]) if walk.is_file() else sh.Polygon()

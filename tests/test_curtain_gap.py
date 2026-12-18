@@ -34,6 +34,10 @@ class TestCurtainGap(unittest.TestCase):
             # The 1 m gaps between drum and wall are wider than a body; none is a slit.
             self.assertEqual(r['slits'],0)
             self.assertAlmostEqual(sh.geometry.shape(masks['W01']).area,240-drum,2)
+            # A rim stall and a join to a house count as built.
+            s.stalls={'A01':sh.box(34,0,36,2)};s.links={'A02':(sh.box(36,0,38,2),['House'])}
+            again,*_=curtain_gap.audit(s,rule['depth'],rule)
+            self.assertAlmostEqual(again['W01']['residual'],r['residual']-8,2)
     def test_site_rules(self):
         with tempfile.TemporaryDirectory() as d:
             s=self.town(d,prefix='X',radius=3.8);rule=curtain_gap.rules(s.root)
