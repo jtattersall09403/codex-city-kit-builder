@@ -170,10 +170,12 @@ def runoff(f):
    f.beam('iron',q(a),q(a+pi/12),.034,rounds=6)
   for s in [-1,1]:f.box('iron',x,s*.159,.101,.057,.022,.18,.005)
   timber(f,(x,-.183,.128),(x,.188,.124),.03,bend=.005)
-def court(f):
+def court(f,lift=.14):
  # Reclaimed broken flag paving over red gravel, edge setts laid to drain.
+ # The paving stands a low step proud of the earth. Each hut sill is then one
+ # actor step above a level landing.
  W=13.97;D=10.52
- f.box('earth',0,0,-.119,W,D,.267,.015,True)
+ f.box('earth',0,0,-.119+lift/2,W,D,.267+lift,.015,True)
  if f.lod:return
  for row in range(29):
   a=-D*.5+row*D/29;b=a+D/29
@@ -186,7 +188,7 @@ def court(f):
    mid=np.mean(pg,axis=0)
    v=f.r.random()
    m=settled_flags.single('splash' if v<.68 else 'patina' if v<.76 else 'damp')
-   f.loft(m,[[(x,y,-.035) for x,y in pg],[(x,y,z-.024) for x,y in pg],[(*((np.array([x,y])-mid)*.822+mid),z+f.r.uniform(-.009,.009)) for x,y in pg]])
+   f.loft(m,[[(x,y,lift-.035) for x,y in pg],[(x,y,lift+z-.024) for x,y in pg],[(*((np.array([x,y])-mid)*.822+mid),lift+z+f.r.uniform(-.009,.009)) for x,y in pg]])
 def yambed(f,L=3.4,W=2.0):
  """A squatter's yam bed. Origin at the middle on the grade, ridges along Y.
  The kerb is robbed castle stone laid dry. Each ridge carries staked vines."""
@@ -234,6 +236,10 @@ def yambed(f,L=3.4,W=2.0):
     if f.lod and q%2:continue
     with f.at(*p,a=phase+turns*tau*q/(n-1)+r.uniform(-.5,.5)):
      blade(f,r.choice(['leaf','leaf','moss']),r.choice([-1,1]),r.uniform(.05,.085),r.random()*tau,broad=True)
+# Local to the castle centre: x, y, yaw, width, depth, rise and bench side.
+# The first two share a party line. The second is narrowed to keep its straight
+# approach clear of the third hut's corner post.
+HUTS=((-13.117,-10.848,0,5.084,4.138,1.93,1),(-8.395,-10.797,0,4.56,3.372,1.613,0),(-3.798,-18.472,-pi/2,4.948,3.288,1.578,-1))
 def register_parts(lib):
  lib['ReedCourt']=court
  lib['Runoff']=runoff
@@ -247,20 +253,20 @@ def place(lib,at,reserve,homes,rect):
  C=at(cx,cy,0,'Giovesse common',13.2)
  C('ReedCourt',-10.91,-18.73)
  # Collect rainwater below the projecting western tower.
- C('CisternCut',-17.117,-13.504,.034)
+ C('CisternCut',-17.117,-13.504,.174)
  C('Ivy',-17.863,-13.668,3.045,0,.79,1,1.14)
  C('Creeper',-15.877,-13.672,5.982,0,.492,1,1.1)
  C('Ivy',-10.557,-11.056,7.005,0,.955,1,1.151)
  C('Ivy',-5.818,-11.046,7.367,0,.838,1,1.169)
- C('Runoff',-16.518,-16.712,.026)
- C('Runoff',-11.302,-16.712,.026,0,.677)
+ C('Runoff',-16.518,-16.712,.166)
+ C('Runoff',-11.302,-16.712,.166,0,.677)
  C('Creeper',-2.95,-21.44,4.694,0,.748,1,.914)
  # Yam beds on the open earth clear of the tower foot, kerbed with stone robbed from the fallen parapet.
  C('YamRow',-21.3,-16.9,-.1)
  C('YamBed',11.6,-13.6,-.1,pi/2)
  reserve(rect(x,y,14.17,10.67,0),13.2)
  # Two along the battered curtain and one against the west flank of the gate forework.
- for j,(u,v,a,w,d,r,s) in enumerate([(-13.067,-10.848,0,5.084,4.138,1.93,1),(-8.015,-10.797,0,5.020,3.372,1.613,0),(-3.798,-18.472,-pi/2,4.948,3.288,1.578,-1)]):
+ for j,(u,v,a,w,d,r,s) in enumerate(HUTS):
   name='Giovesse hut '+str(j+1);x,y=cx+u,cy+v
   A=at(x,y,a,name,13.2);key=house(A,w,d,r,s,False,lib)
   for sign in [-1,1]:
