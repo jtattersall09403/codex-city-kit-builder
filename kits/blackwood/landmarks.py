@@ -77,10 +77,18 @@ def arena(f):
        inset=1.09-(j-2)*.064
        f.box('oldstone',sign*inset*.5,-r,bottom*.5-.04,r*.177-inset,.79,bottom+.11,.012,True)
      f.box('oldstone',x,-r,(top+bottom)*.5,r*.177-cut,.781,top-bottom,.012,True)
-     f.box('cedar',x,-r,.503+j*.37,r*.176-cut,.717,.075,.009)
+     # One flank of each gate aisle carries the spectator stair. Half steps keep every
+     # rise under 0.19 m from the aisle to the top row. The boards stop at the stair.
+     stair=i in (10,28)
+     f.box('cedar',x+stair*.435,-r,.503+j*.37,r*.176-cut-stair*.87,.717,.075,.009)
      if side:
       v=x-side*(r*.088-.093-cut*.5)
-      f.box('patina',v,-r,.482+j*.37,.194,.796,.164,.014)
+      if not (stair and j==0):f.box('patina',v,-r,.482+j*.37,.194,.796,.164,.014)
+      if stair:
+       if j<5:f.box('oldstone',v+.522,-r-.193,top+.0925,.85,.385,.185,.012,True)
+       if not j:
+        for k,h in ((1,.17),(0,.325)):
+         f.box('oldstone',v-.253-k*.32,-r,(h+bottom)*.5,.32,.781,h-bottom,.012,True)
     f.box('patina',0,-13.28,2.79,2.41,.652,.185,.018)
    base=2.037 if i in (24,25) else 0
    f.box('oak',-1.169,-13.28,2.55+base*.5,.196,.201,5.1-base)

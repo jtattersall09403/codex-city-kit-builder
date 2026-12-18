@@ -6494,11 +6494,11 @@
     {
       "id": "L3-03",
       "level": 3,
-      "status": "paused",
+      "status": "active",
       "title": "Resolve four detached street plots",
       "area": "Tenements 15, 20, 30 and 38",
-      "finding": "Four road-spanning or party connections clear 28 adjacent window envelopes. These are not occupied wall conversions.",
-      "next": "Check their bearings in context and inspect each side for shadows and drainage. Keep the separate wall and terrace conversion schedule.",
+      "finding": "All four houses bear on a neighbour through a measured tie and stand on paving on every side. The lead shelter behind Tenement 15 now drains through a box gutter and two downpipes.",
+      "next": "Dress the open paving beside Tenement 15 with the ground review. Check the Tenement 30 ivy cards in the game profile.",
       "accept": "No unexplained free-standing ordinary house. Confirm entrances, eaves, rear walls, lintels and windows.",
       "requires": [
         "L2-02",
@@ -6507,7 +6507,9 @@
       "tested": true,
       "evidence": [
         "Checked street and arena link inventories separately.",
-        "Four road-spanning or party connections clear 28 adjacent window envelopes. These are not occupied wall conversions."
+        "Four road-spanning or party connections clear 28 adjacent window envelopes. These are not occupied wall conversions.",
+        "Tie ends enter both host walls by 175 to 250 mm. At least 93% of covered ground has 2.1 m headroom.",
+        "Two downpipe shoes discharge 0.28 to 0.30 m above the paving, clear of the Cloister plinth."
       ],
       "links": [
         {
@@ -6517,11 +6519,48 @@
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "Tenement 38",
+          "href": "L3035718a8a5cfcb.jpg"
+        },
+        {
+          "label": "Shelter gutter",
+          "href": "L3031caffa39810f.jpg"
         }
       ],
       "gates": [
         "blocks"
-      ]
+      ],
+      "milestone": {
+        "reviewer": "Claude site review streets",
+        "score": 90,
+        "result": "stage readiness",
+        "majorOpen": false,
+        "measurement": "Tenements 15, 20, 30 and 38. Each is tied to a host: Chandler's shelter (T15 to Cloister 1), Brine arcade (T38 to Dibellaseum), Lamp arch (T30 to Smithy), Seed arcade (T20 to T28). Host wall faces lie -102 to +1 mm from the nominal bearing lines and tie fabric enters the walls 175-250 mm, so no end floats. Perimeter gaps: T15 rear 2.2 m to Cloister 1, right 3.5 m to Dibellaseum, front 8.0 m; T20 right 3.3 m to the South gate, rear 2.5 m to the plaza ruins; T30 rear 2.4 m to the Smithy, left 6.1 m to the gate; T38 left 1.66-2.2 m to the Quay bastion, rear 3.2 m to the Dibellaseum. All four sides of each plot stand on paving with no bare terrain. Covered ground with at least 2.1 m headroom: Chandler 99.1%, Brine 99.3%, Seed 97.1%, Lamp arch 93.0%; the low points are springers and piers beside the walls. Nearest tie fabric to any window centre 1.12 m; diagonal rays blocked 0-26% at the 4 windows under shelters. Door routes pass in both streams with 0.12-0.16 m error. Drainage: the lead shelter fell 8.6 degrees to the Cloister wall with no outlet. It now ends in a 0.23 m lead box gutter with a downpipe beyond each side arch, 0.25 m off the wall line, shoes 0.28-0.30 m above District pavement and 0.39-0.42 m clear of other fabric. The Cloister eave oversails the low end by 0.32 m without touching. Unit tests: test_arcades 3 pass with the gutter and downpipe checks.",
+        "comparison": "Blender clay aerials of all four plots with their neighbours, clay and textured stills of the new gutter and downpipe at the Cloister corner, a textured still under the Brine arcade, and a generated study of a gate-side house tied by a lead lean-to used only to judge the drainage detail. Each house reads as a gate-side or temple-side house joined to an older neighbour rather than a free-standing block.",
+        "remaining": "Tenement 15 still has open paving on its front and left, which is ground dressing. The single hanging ivy on Tenement 30 was not re-measured for cutout stacking in the game profile. Tiled arcades shed to their own eaves without gutters. Textured stills are far-cut.",
+        "scope": "3e80052b6b0a213410965b7342ba1aa07637471abf668a6a6edae1cdaa7a9eaf",
+        "inputs": {
+          "src/arcades.py": "54ba4356f26b139986c41a7485e27a7b0fb2058940e013618e2f4b38282059d2",
+          "plans/ties.json": "ef849eafd0264255ddcaf13a4493c930c7618682632673971e6b556610e3257f",
+          "src/domestic.py": "e9c91e8c35fca671c929561cadaa5713701e828c0f973aae57b27742d518117a",
+          "src/parcels.py": "e10f436a17237e5038d7390c545c5c49a096df4a03e067b0a4dce8b781679561"
+        },
+        "evidence": {
+          "Review/Physical/L3-03/ca5b1ffaf55b9ed102086bc6e1a8d6693fa29ae9f7e3daa5d95fde8e69e81b69-detached-perimeter.json": "ca5b1ffaf55b9ed102086bc6e1a8d6693fa29ae9f7e3daa5d95fde8e69e81b69",
+          "Review/Physical/L3-03/22f56eaed8302c6c5021ff3a0d46f8f5284f48155d81822d31df58ebf4abe46e-detached-ties.json": "22f56eaed8302c6c5021ff3a0d46f8f5284f48155d81822d31df58ebf4abe46e",
+          "Review/Physical/L3-03/959cfdb9df0ff5b65052418cd5e9653a13a9ba3183a2d9a89be048ba7f5ff040-T15FL-clay.jpg": "959cfdb9df0ff5b65052418cd5e9653a13a9ba3183a2d9a89be048ba7f5ff040",
+          "Review/Physical/L3-03/2c966cca0c45a6a5267461943c77b1b7b31cda1b4805046bda933d22878b128a-T20FL-clay.jpg": "2c966cca0c45a6a5267461943c77b1b7b31cda1b4805046bda933d22878b128a",
+          "Review/Physical/L3-03/f75d1d538364ffa931619545865907e9a9700c2f70c45107960b0a57bb788a98-T30FR-clay.jpg": "f75d1d538364ffa931619545865907e9a9700c2f70c45107960b0a57bb788a98",
+          "Review/Physical/L3-03/5718a8a5cfcbb878bd7c045a4bf103ae3b98d752b95929a87f38cd0014477007-T38FR-clay.jpg": "5718a8a5cfcbb878bd7c045a4bf103ae3b98d752b95929a87f38cd0014477007",
+          "Review/Physical/L3-03/1caffa39810fcb57a787479d06b0488f53d8c9e6771b539b3f37ab081708b5a4-ChGutter-clay.jpg": "1caffa39810fcb57a787479d06b0488f53d8c9e6771b539b3f37ab081708b5a4",
+          "Review/Physical/L3-03/c36331ff9ba72b48210bf13afc395122574c6afda9e2eb13b372254b45c36671-ChGutter-tex.jpg": "c36331ff9ba72b48210bf13afc395122574c6afda9e2eb13b372254b45c36671",
+          "Review/Physical/L3-03/a5c530d67371305a06f47cf5bb0a01dec49971f3e51853fc552026be6cba5026-ChEastHigh-clay.jpg": "a5c530d67371305a06f47cf5bb0a01dec49971f3e51853fc552026be6cba5026",
+          "Review/Physical/L3-03/73f249bd0a3eb2d58b13b8a4c7d15a829e7b02edc9f3a4e4c35bb7d6132cf0e5-T38tie0-tex.jpg": "73f249bd0a3eb2d58b13b8a4c7d15a829e7b02edc9f3a4e4c35bb7d6132cf0e5"
+        }
+      },
+      "reviewReceipt": "d505039db87f0487e8b0088713542e81c67fb976fce527dcaa3072a8c8d584e7"
     },
     {
       "id": "L3-04",
@@ -6557,11 +6596,11 @@
     {
       "id": "L3-05",
       "level": 3,
-      "status": "retest",
+      "status": "active",
       "title": "Inspect the arena perimeter and west yard",
       "area": "Arena",
-      "finding": "Eight wedges serve the smithy, Tenement 41 and the shared edge of 39 and 24.",
-      "next": "Check spectator routes, side alleys, stairs to enclosed rooms and the remaining uncovered sectors.",
+      "finding": "Gates, sand, yard stalls and the cellar door join both ways and the north arc is continuous. The dead slot against the curtain is closed by two wicket screens. Seating rows have a stair but still fail the site walking test.",
+      "next": "Give the seating a stair at least 1.4 m wide without a side drop. Settle the bearing of the four Ruction Ring quarry lights with the interior before adding gratings.",
       "accept": "Every sector has a function, support, continuous paving and a clear two-way path where intended.",
       "requires": [
         "L2-04",
@@ -6570,7 +6609,9 @@
       "tested": true,
       "evidence": [
         "18 occupied sectors and eight join records on the ring.",
-        "Hold the splayed fish workroom trial for a design across the whole exposed back of the row."
+        "Hold the splayed fish workroom trial for a design across the whole exposed back of the row.",
+        "Six slot sectors are closed in both streams by two screens bedded 0.25 m into the curtain.",
+        "4 of 3,244 seating spans join the gates under the 0.457 m body radius test."
       ],
       "links": [
         {
@@ -6580,9 +6621,52 @@
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "Cellar door",
+          "href": "L3058e8a852e5756.jpg"
+        },
+        {
+          "label": "Slot screen",
+          "href": "L305a45a3e07f89f.jpg"
+        },
+        {
+          "label": "Spectator stair",
+          "href": "L305e05c6423d255.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Claude site review streets",
+        "score": 84,
+        "result": "stage readiness",
+        "majorOpen": true,
+        "measurement": "Arena, 36 sectors of 10 degrees. 18 occupied: West arena yard 24-29 (cellar door, bench, forge, gate, draper, trough), South yard 4-5, East yard 8-9, Forge lean-to 6-7, Fighters passage 10, Fishmongers back court 19-23. Recast spans in both streams: west gate, east gate, both gate throats, the sand, every yard stall and the Ruction Ring cellar door (12.1 m from the west gate) join both ways. The north arc between the gates is continuous at 96.0-97.2 m with 7.0-7.8 m clear width across sectors 12-18. The south arc is closed by design: sectors 32-35 and 0-1 were a paved slot 0.9-2.3 m wide between the drum and the curtain, entered from both ends and pinched shut at sector 34. Two brick screens with locked iron wickets now close it from the left pilasters of sectors 32 and 2 to the curtain at 16.61 m and the tower base at 16.45 m radius, bedded 0.25 m into each; those six sectors are unreachable in both streams and sectors 30-31 and 2-3 stay two-way. Gate thresholds step 115-128 mm. The cellar door carries no sign; the only signboards are the forge at sector 26 and the clothier at sector 28. Seating: no seating span was joined to the gates before. A spectator stair now runs beside each gate aisle in sectors 10 and 28: two aisle steps and five half steps, every rise 0.153-0.185 m and every tread at least 0.3 m (unit test). The site Recast test with its 0.457 m body radius still joins only 4 of 3,244 seating spans, because the 0.78 m rows and the 2.25 m aisle are narrower than the 1.14 m corridor that test needs. Unit tests: test_arena_seams 6 pass with the new screen and stair cases.",
+        "comparison": "Blender clay aerial from the west, clay and textured stills of the west yard cellar door, the west gate and both slot screens, clay stills of the new spectator stair from the sand and from the top rows, same-camera previews of the slot before, and a generated study of a west yard used only to judge stall dressing density. The yard reads as a working service row with a plain cellar door; the slot now reads as a locked fire break.",
+        "remaining": "Major: seating rows are not joined under the site walking test. A stair at least 1.4 m wide with no side drop is needed, for example one flank sector rebuilt as a radial flight or an outside stair to the top row. Open from the interior review: the four Ruction Ring quarry lights sit in the hall wall at about 11.1 m radius under the seating, with their heads 0.28 m above the arena floor, so no flush yard grating can sit over them; their bearing against the arena sectors must be settled with the interior before a barred drum vent or riser grating is placed. The forge apron handover and the rear of the south-west drum against the curtain were not re-dressed. The screen and yard stills predate the stair rebuild; that rebuild changed only the arena piece.",
+        "scope": "64991eb707a2e9c7a7d35cfc84508d808c3bdd422a8c3401f6a3881410e39a9e",
+        "inputs": {
+          "src/arena_blocks.py": "c54e48636f2cb13e486a16d2197f1e449943bc6a47018939fe0fd0395f09d607",
+          "plans/arena.json": "329da6402a0347eb25abb20de659340acdda6240ec3e48453a737847dedf2c44",
+          "src/rings.py": "bed7effc4d0b12ae5ccc2e5945189fd3c9bb643d745b5f2a69bac7600a862411",
+          "src/arena_parts.py": "202a9b9b5684c0520d46c69fab9d317b6b8240555a2c2b4f0b9eb161f8c2855e",
+          "src/landmarks.py": "319017ef5e7408a93d9225a49686fd038cc7a6a76f0cfe66c7420a84b0af569d"
+        },
+        "evidence": {
+          "Review/Physical/L3-05/b024a0ed104d062eabb15e93f48ff3e658b70ab0bb8289d291d88e05f99fba9f-arena-routes.json": "b024a0ed104d062eabb15e93f48ff3e658b70ab0bb8289d291d88e05f99fba9f",
+          "Review/Physical/L3-05/794e3350d6e69cc851ea5973988f9f2fa6f2aca025d461a37e8525fdd38b4900-arena-routes-before-screens.json": "794e3350d6e69cc851ea5973988f9f2fa6f2aca025d461a37e8525fdd38b4900",
+          "Review/Physical/L3-05/2240fe89e8da897d83efba50015e0a0332d77810560172cb1f8906020ecd7b6f-arena-stands.json": "2240fe89e8da897d83efba50015e0a0332d77810560172cb1f8906020ecd7b6f",
+          "Review/Physical/L3-05/dfb8945eff5b44152f2b4a8448432091395ff927eee180e8ed79c219a8fea443-ArAirW2-clay.jpg": "dfb8945eff5b44152f2b4a8448432091395ff927eee180e8ed79c219a8fea443",
+          "Review/Physical/L3-05/8e8a852e57565b9c46f85005dfc6352636a155bdd7e5df1fbd2ef7c827495609-ArFace24-clay.jpg": "8e8a852e57565b9c46f85005dfc6352636a155bdd7e5df1fbd2ef7c827495609",
+          "Review/Physical/L3-05/17e02622ad6a9de73633e8780f890b6d081ee94b0b81fda682af9b7299c3ccc1-ArFace24-tex.jpg": "17e02622ad6a9de73633e8780f890b6d081ee94b0b81fda682af9b7299c3ccc1",
+          "Review/Physical/L3-05/eaf36bf477e4b0200cb588b7e38beb91ff9f66cbdcc148a0e7b1e908302146f9-ArFace27-clay.jpg": "eaf36bf477e4b0200cb588b7e38beb91ff9f66cbdcc148a0e7b1e908302146f9",
+          "Review/Physical/L3-05/a45a3e07f89f4097fe0c434cf3aef2646e008d99da2d3be1fe02815067b92694-ArScreenW-clay.jpg": "a45a3e07f89f4097fe0c434cf3aef2646e008d99da2d3be1fe02815067b92694",
+          "Review/Physical/L3-05/2371041baea8354a6415ff619e0a532d05cb19a39aaf0b5637a68c16d2f47f68-ArScreenE-clay.jpg": "2371041baea8354a6415ff619e0a532d05cb19a39aaf0b5637a68c16d2f47f68",
+          "Review/Physical/L3-05/e05c6423d255c6e97737cb153a19828a86f96ba44601629e668ae78060425e23-ArStair-clay.jpg": "e05c6423d255c6e97737cb153a19828a86f96ba44601629e668ae78060425e23",
+          "Review/Physical/L3-05/1fd9e507b0754250c180ad6f9ff78f60a632303fc089ce873ae86c58cf3d4ad8-ArStairTop-clay.jpg": "1fd9e507b0754250c180ad6f9ff78f60a632303fc089ce873ae86c58cf3d4ad8"
+        }
+      },
+      "reviewReceipt": "8670f1ec978e44034cf96c21be8b3aaa2f8f4101ba5ea037531ed3da507f987f"
     },
     {
       "id": "L3-06",
@@ -6801,18 +6885,20 @@
     {
       "id": "L3-13",
       "level": 3,
-      "status": "paused",
+      "status": "active",
       "title": "Retest North walk shops",
       "area": "Twine warehouse and herb loft",
-      "finding": "Repeated windows and shades flatten the arcaded frontage.",
-      "next": "Recheck the final shade mounting and sockets. Reissue affected door numbers and render the complete bend.",
+      "finding": "The closed warehouse part was a hollow shell open to the arcade at the bend. A brick party wall now seals it. The frontage keeps its original windows, shades and folded shutters.",
+      "next": "Review the rear of both parts with the curtain band. Refresh near textured stills when the host allows.",
       "accept": "Ground and upper storeys express distinct uses. All returns and daylight records remain valid.",
       "requires": [
         "L2-02"
       ],
       "tested": true,
       "evidence": [
-        "Candidate keeps 31 daylight matches and all 101 supports."
+        "Candidate keeps 31 daylight matches and all 101 supports.",
+        "180 of 180 rays under the arcade stop on the party wall at 2.46 to 2.50 m.",
+        "78 door slot keys, 570 daylight openings and all block records are unchanged."
       ],
       "links": [
         {
@@ -6822,9 +6908,43 @@
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "Complete bend",
+          "href": "L3132dfb1d7eb128.jpg"
+        },
+        {
+          "label": "Sealed arcade end",
+          "href": "L3136f2b32b7ac6b.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Claude site review streets",
+        "score": 90,
+        "result": "stage readiness",
+        "majorOpen": false,
+        "measurement": "North walk bend, Tenement 35 to 17. Sealed bend: 180 of 180 probe rays cast west from under the North walk 2 arcade (y 46.5-51.0 m, z 3.2-6.2 m) now stop on the new brick party wall at 2.46-2.50 m; before, they passed into the hollow warehouse shell and reached Water and the Tenement 35 party wall. Party wall 0.38 m thick, cut to the splay of the front and rear walls, with collision hull. Ground storey of North walk 1 is the original row: 4 shuttered brick lights with both awnings 0.015 m off their bay centres; upper storey 6 ochre lights with 2 folded shutter pairs; North walk 2 keeps 8 passage arches, 3.01-3.13 m arcade headroom, 4 plaster lights and ivy. Placements 3,747 before, 3,749 now; the only North walk change is the roof-and-shell piece key. 78 of 78 door slot keys unchanged, blocks.json byte-identical, daylight 570 openings with 543 paired exactly as the base record. Unit tests: test_return_front 5 pass including the new sealed-bend case on two unseen skew plots.",
+        "comparison": "Same-camera clay previews before and now of the frontage and of the view under the arcade, plus Blender clay and textured stills of the complete bend from the east, the front and under the arcade. The frontage now matches the earlier build window for window; the only visible difference is the closed end of the arcade. A trial that replaced the ground lights with blind arches and barred store lights was withdrawn at the owner's request before recording.",
+        "remaining": "The rear of both parts faces the curtain at 1.2-1.9 m and belongs to the curtain band review. Textured stills are far-cut (LEVEL 1) because the near textured cut needs the whole 16 GB host. The survey task stops in its last web-geometry step on the overlay mount, so the web stream, soiling and viewer manifest were not refreshed in this lane.",
+        "scope": "4c7704ceb5c7bd1409d603ff76ce0e4276f47df3528417b3ed7fc73e02632b85",
+        "inputs": {
+          "src/returns.py": "daa953ca3c41187e711b78e5f368dae1b714e510d6f847c5b5494a223c16e340",
+          "src/cityblocks.py": "84c1f3b3d6abc66ca9aa326e30805e1d3ea2e11a28014f677da60a0179ddb341",
+          "plans/returns.json": "93488f44c9df603a221f6961da9c3a3eb2d9c47ea1a6214dfdd0cf28c1fb7a59"
+        },
+        "evidence": {
+          "Review/Physical/L3-13/c12550330781d6f87c386f859614ccfd776972440acc4d85b5908ac874856c67-north-walk-bend.json": "c12550330781d6f87c386f859614ccfd776972440acc4d85b5908ac874856c67",
+          "Review/Physical/L3-13/d9c1b6f64c5b999b6a165e26fafb66a6603ec5991e9da88e41c2e78424ab2dde-placement-diff.json": "d9c1b6f64c5b999b6a165e26fafb66a6603ec5991e9da88e41c2e78424ab2dde",
+          "Review/Physical/L3-13/d4a43b05bda83b35f01180f45787d067251b7199e09d50db2cce47ac802feb0d-daylight.log": "d4a43b05bda83b35f01180f45787d067251b7199e09d50db2cce47ac802feb0d",
+          "Review/Physical/L3-13/2dfb1d7eb1289d21b757b18b4a3707c862b792aa8c9ea84b4eb1d68ea9a56fed-NWBendE-clay.jpg": "2dfb1d7eb1289d21b757b18b4a3707c862b792aa8c9ea84b4eb1d68ea9a56fed",
+          "Review/Physical/L3-13/f4759fd48b8689bd2238c2d2b538f381354487d2916f7c787ba7569d57346e85-NW1Front-clay.jpg": "f4759fd48b8689bd2238c2d2b538f381354487d2916f7c787ba7569d57346e85",
+          "Review/Physical/L3-13/6f2b32b7ac6b7fce5977884ae2d71914a03b95f1abaa6b551a97f19460556d6d-NWUnder-clay.jpg": "6f2b32b7ac6b7fce5977884ae2d71914a03b95f1abaa6b551a97f19460556d6d",
+          "Review/Physical/L3-13/e88e9744479516728b05756b41547ac2bb37dc7ff95b518e3eb708be9b3a6534-NW1Front-tex.jpg": "e88e9744479516728b05756b41547ac2bb37dc7ff95b518e3eb708be9b3a6534",
+          "Review/Physical/L3-13/e8abbeed36da2aac2938f62f211c8f0c31f39412f1146eab60dbcdc566417dc8-NWBendE-tex.jpg": "e8abbeed36da2aac2938f62f211c8f0c31f39412f1146eab60dbcdc566417dc8"
+        }
+      },
+      "reviewReceipt": "7f30a3d2c1ca859f0cdb28906ab0fc0bca3f13fa81e30e49c53ab3017da84e85"
     },
     {
       "id": "L3-14",

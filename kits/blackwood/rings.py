@@ -202,6 +202,36 @@ def vent(f):
   f.beam('iron',(x,-13.632,1.117),(x,-13.632,2.086-.041*(j-2)**2),.052,.05,.003)
  f.box('patina',0,-13.62,1.149,1.452,.317,.162,.013)
  f.box('iron',0,-13.666,1.657,1.215,.061,.067,.007)
+def screen(f,reach):
+ """Radial brick screen from the left pilaster of a sector to another wall at this radius.
+
+ It closes a slot too tight to walk where the drum nears a neighbour. A locked
+ iron wicket keeps the drain in view. The far end beds 0.25 m into the neighbour.
+ """
+ L=reach+.25-13.6;g=.92;r=g/2;c=L/2;H=2.86;z=1.66
+ if not 1.9<=L<=4.4:raise ValueError('screen reach')
+ arc=[(c+r*cos(t),z+r*sin(t)) for t in np.linspace(pi,0,9)]
+ with f.at(-1.147,-13.6,0,-pi/2):
+  for a,b in ((0,c-r),(c+r,L)):
+   f.slab('brick',[(a,-.3),(b,-.3),(b,H),(a,H)],0,.34)
+   f.box('splash',(a+b)/2,0,.19,b-a,.42,1.02,.013)
+   f.box('patina',(a+b)/2,0,.745,b-a,.44,.11,.012)
+  f.slab('brick',[(c-r,H),*arc[:5],(c,H)],0,.34)
+  f.slab('brick',[(c+r,H),(c,H),*arc[4:]],0,.34)
+  f.arch('patina',c,0,z,r,.15,.4,11)
+  for s in (-1,1):f.box('patina',c+s*(r+.075),0,z/2-.1,.15,.4,z+.2,.012)
+  f.box('patina',L/2,0,H+.07,L,.47,.15,.02)
+  f.hit(L/2,0,1.3,L,.34,3.2)
+  for j in range(5):
+   x=(j-2)*g/5.4;f.beam('iron',(c+x,0,-.08),(c+x,0,z+sqrt(r*r-x*x)-.02),.03,.03,.003)
+  for h in (.3,z-.08):f.box('iron',c,0,h,g,.045,.06,.006)
+  f.box('iron',c+g/5.4/2,-.03,1.02,.17,.05,.24,.008)
+def screens(A,lib,rows,used=()):
+ # Each row is the sector whose left pilaster carries the screen and the radius of the facing wall.
+ for j,reach in rows:
+  if {j%36,(j-1)%36}&({9,27}|set(used)):raise ValueError('screen needs open drum wall clear of both gates')
+  key=f'RimScreen{round(reach*1000)}';lib[key]=lambda f,reach=reach:screen(f,reach)
+  A(key,0,0,0,j*pi/18)
 def cellar(f):
  # Under the canopy a narrow unmarked stair door retains the full Leaf aperture.
  f.socket('load',0,.103,0)
