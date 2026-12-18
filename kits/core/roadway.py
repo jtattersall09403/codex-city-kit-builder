@@ -308,9 +308,19 @@ def revet(line,width,ground,crossings=(),*,least=.4,embed=.5,top=.5,batter=.12,p
      hi=max(crest[m],crest[l])+.13;h=hi-base;t=top+batter*h
      v=np.r_[side*(n[m]+n[l])/2,0]
      hulls.append((*(mid+v*t/2)[:2],(hi+base)/2,a_,L+.03,t,h))
-    name='RoadWall'+sha256(np.round(np.r_[np.ravel(rings),np.ravel(cope),origin],4).astype('<f8').tobytes()).hexdigest()[:10]
-    def build(f,rings=rings,cope=cope,hulls=hulls):
+    # A run cut short by a seat, a meeting route or the end of the line still stands above its bank.
+    # Return it under the shoulder so the end is closed.
+    returns=[]
+    for m,inward,cut in ((a,1,a==i),(b,-1,b==j-1)):
+     if not cut or crest[m]-outer[m]<=least:continue
+     h=crest[m]-.04-base;t=unit(edge[m+inward]-edge[m])
+     c=np.r_[edge[m]-side*n[m]*.74+t*.25,0]-origin
+     returns.append((*c[:2],base+h/2,atan2(n[m][1],n[m][0]),1.52,.5,h))
+    name='RoadWall'+sha256(np.round(np.r_[np.ravel(rings),np.ravel(cope),np.ravel(returns),origin],4).astype('<f8').tobytes()).hexdigest()[:10]
+    def build(f,rings=rings,cope=cope,hulls=hulls,returns=returns):
      f.loft('splash',rings);f.loft('patina',cope)
+     for x,y,z,a_,L,t,h in returns:
+      with f.at(x,y,z,a_):f.box('splash',0,0,0,L,t,h,.01,True)
      for x,y,z,a_,L,t,h in hulls:
       with f.at(x,y,z,a_):f.hit(0,0,0,L,t,h)
     walls[name]=build;rows.append([name,*origin])
