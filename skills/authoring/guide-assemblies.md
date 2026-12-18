@@ -78,9 +78,9 @@ For `kerb` supply `slots` as [part, station, lowest bed, highest bed]. Survey on
 
 ## Lay a road beyond the walls
 
-Treat each outbound road as one installation from the gate apron to its destination or the edge of the survey. Draw the trace on the plan first. Sample the receiving ground along the centreline and under both carriageway edges. Let that ground decide the finished levels, where the road leaves the land, how long each pier stands and which shoulders need a wall. Keep the choice of trace, the fixed level at a gate and any declared made ground in the site data. Keep every rule that turns those into masonry in the kit.
+Treat each outbound road as one installation from the gate apron to its destination or the edge of the survey. Draw the trace on the plan first. Sample the receiving ground along the centreline and under both carriageway edges. Let that ground decide the finished levels, where the road leaves the land, how long each pier stands and which shoulders need a wall. Keep the choice of trace, the fixed level at a gate, the length of a surveyed span and any declared made ground in the site data. Begin a branch square from the kerb of the road it leaves, never on its centreline or alongside it. Run straight off a seat for at least 4 m before a bend. Keep every rule that turns those into masonry in the kit.
 
-In the Gideon repository use `kits/core/roadway.py`. The `roadway` recipe takes a `line` in the node frame, `width` from 3.0 to 5.8 m, the `ground`, and optionally `start`, `end`, `water`, `spans`, `limit`, `crown` and `walls`. Give `ground` as one level or as rising `[chainage, level]` pairs measured along the trace. A Python caller passes a sampler of east and north instead. Stations `[east, north]` take their levels from the ground. Fix `start` or `end` where the road meets an apron, a street or a court. Stations `[east, north, level]` are used as surveyed and need every span declared as `{"from": chainage, "to": chainage, "kind": "arch" or "deck"}`.
+In the Gideon repository use `kits/core/roadway.py`. The `roadway` recipe takes a `line` in the node frame, `width` from 3.0 to 5.8 m, the `ground`, and optionally `start`, `end`, `water`, `spans`, `limit`, `crown` and `walls`. Give `ground` as one level or as rising `[chainage, level]` pairs measured along the trace. A Python caller passes a sampler of east and north instead. Stations `[east, north]` take their levels from the ground. Fix `start` or `end` where the road meets an apron, a street or a court. A fixed end stays level for 2.8 m and receives its own station there. Stations `[east, north, level]` are used as surveyed and need every span declared as `{"from": chainage, "to": chainage, "kind": "arch" or "deck"}`.
 
 | Part | Stock and fit |
 | --- | --- |
@@ -88,8 +88,8 @@ In the Gideon repository use `kits/core/roadway.py`. The `roadway` recipe takes 
 | Level | Mean dry ground across the carriageway within 10 m, plus 0.15 m, never below `water` plus 1.2 m. Gradient at most `limit`, default 0.08 and never above 0.125. Stations every 8 m, thinned where the grade is straight. |
 | Arch span | Viaduct at a 6.4 m pitch, stretched 0.9 to 1.1 along the road. Carriageway up to 5.3 m. Deck at least 2.5 m above water. The stock shaft reaches 7.31 m below the deck. A deeper bed receives a `RoadPier_70_19_h` footing. |
 | Slab span | Causeway at a 4 m pitch, stretched 0.9 to 1.1. Carriageway up to 5.8 m. Deck at least 1.2 m above water. Each joint stands on a `RoadPier_65_10_h` pier cut to its own bed. |
-| Seat | One Abutment 0.573 m behind each landing on the span axis. The deck level continues 2.8 m beyond it before any grade resumes. |
-| Wall | A battered wall 0.5 m thick at the top wherever a shoulder stands more than 0.8 m above the ground just beyond it. The footing of each piece lies 0.5 m below its lowest sampled toe. |
+| Seat | One Abutment 0.573 m behind each landing on the span axis. The deck level continues 2.8 m beyond it before any grade resumes. A `RoadPost_14` terminal post 1.4 m above the deck closes each parapet, 3.1 m from the axis on arches and 3.26 m on slabs. A `RoadWing_w_h` wing wall 2.5 m long carries each shoulder from the seat down to 0.6 m below its sampled bank and returns the wall cope along its outer edge. |
+| Wall | A battered wall 0.5 m thick at the top wherever a shoulder stands more than 0.4 m above the ground just beyond it. The skirt covers only 377 mm, so a higher threshold leaves the underside of the shoulder open. The footing of each piece lies 0.5 m below its lowest sampled toe. Pass the footprints of every meeting route as `skip`. |
 
 With `spans` left at `auto`, every reach where the centreline ground lies less than 0.3 m above the water becomes a crossing. The recipe adds a 1.2 m seat at each end, joins reaches closer than a short span and lengthens the chord until whole stock spans fit. It chooses slabs for a crossing up to 16 m long whose banks stand no more than 4.6 m above the bed, and arches otherwise. A declared list is the complete schedule. Any other wet ground then becomes retained fill. Use that for a dyke through shallows and give the tide a sluice. Pier keys state width, thickness and height in decimetres. Their pivot is the centre of the bearing. `roadway.fitted` rebuilds one from its key in an empty process.
 
@@ -97,14 +97,14 @@ The recipe refuses a route and places nothing when a crossing lacks 3.3 m of dry
 
 On a site with its own terrain call the parts in this order and keep their results together.
 
-1. `roadway.settle(trace, width, ground, start=..., fill=..., spans=...)` on the ground before any roadbed is cut. It returns the stations and the crossings. Use `roadway.crossing(a, b, kind)` for a span already surveyed between two fixed landings.
+1. `roadway.settle(trace, width, ground, start=..., fill=..., spans=...)` on the ground before any roadbed is cut. It returns the stations and the crossings. Use `roadway.crossing(a, b, kind, posts=(True, True))` for a span already surveyed between two fixed landings. Omit the posts at an end where gate jambs close the parapets or another route turns across the seat.
 2. `roadway.channel(x, y, crossings)` for the cells that must stay open bed under the spans. Exclude them from the roadbed blend and from any envelope that lifts soil to a road.
-3. Sample the finished terrain. `roadway.spans(put, name, crossings, sample, lib=lib)` places spans, seats and piers and returns the bed, foot and height of every pier.
+3. Sample the finished terrain. `roadway.spans(put, name, crossings, sample, lib=lib, width=width)` places spans, seats, posts, wing walls and piers and returns the bed, foot and height of every pier.
 4. `roadway.cut(crossings, width)` removes carriageway and both shoulders over each span. Pass it to `lanes.install` with the routes named in `bends`. A straight collision strip otherwise leaves an open wedge outside every bend.
 5. `roadway.revet(stations, width, sample, crossings)` returns the walls with their placements and a survey of side, chainage, height and footing.
 6. Refine the terrain mesh along every route at the centre, both kerbs, the shoulder edge and the wall line. A coarse landscape grid cannot hold a 0.1 m roadbed.
 
-`roadway.lay` runs steps three to five for one free-standing route and `roadway.walks` returns the centre, both flanks 0.45 m inside the kerbs and a transverse pass 1.9 m behind each landing. Sweep each of them in both directions. `settlement.design` adds those paths and both end stations for every `roadway` node in a new-site plan.
+`roadway.lay` runs steps three to five for one free-standing route and `roadway.walks` returns the centre, both flanks 0.45 m inside the kerbs and a transverse pass 1.9 m behind each landing. A route with an arch keeps its flanks within 2.05 m of the centre, clear of the parapet caps. Give `reach` where a gate throat is narrower still. Sweep each of them in both directions. `settlement.design` adds those paths and both end stations for every `roadway` node in a new-site plan.
 
 ~~~sh
 python tools/city.py plan --input examples/fenward-road.json

@@ -10,7 +10,7 @@ from hashlib import sha256
 SHOULDER=1.38
 # Stock facts. Local Y is traffic. Foot is the pier base below the deck datum.
 # Post is the terminal post offset. Walk is the widest centre offset that clears the parapet caps.
-STOCK={'arch':dict(piece='Viaduct',pitch=6.4,widest=5.3,clear=2.5,foot=7.312,pier=(6.33,1.344),post=3.1,walk=2.11),
+STOCK={'arch':dict(piece='Viaduct',pitch=6.4,widest=5.3,clear=2.5,foot=7.312,pier=(6.33,1.344),post=3.1,walk=2.05),
        'deck':dict(piece='Causeway',pitch=4.,widest=5.8,clear=1.2,foot=.936,pier=(6.5,1.),post=3.256,walk=2.45)}
 SEAT=.573
 LANDING=2.8
@@ -187,12 +187,14 @@ def fitted(name):
  if name.startswith('RoadWing_'):
   # A wing wall carries one shoulder from the seat down to the bank and returns the wall cope
   # along its outer edge on local +X. The pivot is the middle of the bearing under the shoulder.
-  try:w,h=map(int,name.split('_')[1:])
+  # A third field of 0 leaves the top flush where another route crosses the seat.
+  try:w,h,*flush=map(int,name.split('_')[1:])
   except ValueError:_fail('road wing key')
-  if name!=f'RoadWing_{w}_{h}' or not (6<=w<=40 and 6<=h<=140):_fail('road wing key')
+  if name!='_'.join(map(str,('RoadWing',w,h,*flush))) or flush not in ([],[0]) or not (6<=w<=40 and 6<=h<=140):_fail('road wing key')
   def wing(f):
    f.box('splash',0,0,-h*.05,w*.1,WING,h*.1,.02,True)
    f.box('patina',0,0,-.47,w*.1+.1,WING+.1,.16,.012)
+   if flush:return
    f.box('splash',w*.05-.285,0,.072,.57,WING,.144,.01,True)
    f.box('patina',w*.05-.27,0,.219,.6,WING+.04,.15,.012)
   return wing
@@ -225,12 +227,12 @@ def spans(put,name,crossings,ground=None,*,embed=.6,lib=None,width=None):
   if ground is None:continue
   if width is not None:
    w=round((width/2+SHOULDER+.55-2.3)*10)
-   for p,s in ((a,-1),(b,1)):
+   for p,s,posted in ((a,-1,k.get('posts',(1,1))[0]),(b,1,k.get('posts',(1,1))[1])):
     for o in (-1,1):
      c=p+s*1.*u+o*(2.3+w*.05)*left
      pts=np.array([c+left*i*w*.05+u*e*s for i in (-1,0,1) for e in (-2.2,-1.25,0,1.25)])
      h=int(np.clip(math.ceil((p[2]-.05-(float(np.min(ground(pts[:,0],pts[:,1])))-embed))*10),6,140))
-     wing=f'RoadWing_{w}_{h}';put(wing,c[0],c[1],p[2]-.05,yaw+(pi if o>0 else 0),'Bridge seats',1,1,1)
+     wing=f'RoadWing_{w}_{h}'+('' if posted else '_0');put(wing,c[0],c[1],p[2]-.05,yaw+(pi if o>0 else 0),'Bridge seats',1,1,1)
      if lib is not None:lib[wing]=fitted(wing)
   w,d=spec['pier']
   for i in range(n+1):

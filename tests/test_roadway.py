@@ -183,7 +183,7 @@ class Roadway(unittest.TestCase):
             with self.assertRaises(ValueError,msg=parameters):roadway.article(compose.Group(rows,'Trial'),**parameters)
             self.assertEqual(rows,[])
             self.assertEqual(roadway.variants,before)
-        for key in ('RoadPier_70_19_2','RoadPier_70_19_05','RoadPier_x','RoadPier_900_19_20','RoadWing_3_20','RoadWing_12_x','RoadWing_12_02'):
+        for key in ('RoadPier_70_19_2','RoadPier_70_19_05','RoadPier_x','RoadPier_900_19_20','RoadWing_3_20','RoadWing_12_x','RoadWing_12_02','RoadWing_12_20_1'):
             with self.assertRaises(ValueError):roadway.fitted(key)
 
     def test_plan_and_new_site(self):

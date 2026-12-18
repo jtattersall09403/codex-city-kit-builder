@@ -247,13 +247,15 @@ def build(lib,put):
  walls={}
  for k in (*outbound,'Castle Road'):
   # Castle Road is retained from the north gate to the common. The streets inside the walls keep their own edges.
-  made,rows,walls[k]=roadway.revet(roads[k][4:] if k=='Castle Road' else roads[k],width(k),sample,found)
+  # No wall may stand in another carriageway or shoulder where two routes meet.
+  others=[sh.LineString(np.array(p)[:,:2]).buffer(width(j)/2+roadway.SHOULDER+.6,cap_style='flat') for j,p in roads.items() if j!=k]
+  made,rows,walls[k]=roadway.revet(roads[k][4:] if k=='Castle Road' else roads[k],width(k),sample,found,skip=others)
   lib.update(made)
   for key,x,y,z in rows:put(key,x,y,z,0,'Road walls')
  # One record for every installation beyond a gate, with the two roads that begin inside the walls.
  routes={k:dict(stations=roads[k],width=width(k)) for k in outbound}
- # The south gate throat is 5.43 m between its jambs, narrower than the slab beyond it.
- routes['Causeway']=dict(stations=roads['Blackwood Way'][2::-1],width=width('Blackwood Way'),reach=2.2)
+ # The south gate throat is 5.43 m between its jambs and the garden stair lands on the east margin of the far seat.
+ routes['Causeway']=dict(stations=roads['Blackwood Way'][2::-1],width=width('Blackwood Way'),reach=1.8)
  routes['Castle Road']=dict(stations=roads['Castle Road'][4:],width=width('Castle Road'))
  Path('survey/outbound.json').write_text(json.dumps(dict(routes=routes,crossings=crossings,piers=piers,walls=walls),indent=1))
  for k in ['Land','Water']:put(k,0,0,0,0,'Landscape')

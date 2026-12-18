@@ -54,7 +54,7 @@ def geometry():
  roads['Common entry']=[[*register.place(x,y,'Giovesse'),13.2] for x,y in [(92,7.397),(92,10),(92,13.8)]]
  # A garrison track leaves the east road for the South Watch. Levels follow in field().
  wx,wy=register.place(139.21875,-171.5647,'Watch')
- roads['Watch track']=[[*roads['east'][5][:2],2.6],[142.5,-52,2.6],[146,-82,2.6],[146,-100,2.6],[146+(wx-139.21875)*.5,-140+(wy+171.5647)*.5,2.6],[wx+4.8,wy+21.6,2.6],[wx+2.4,wy+9.2,2.6]]
+ roads['Watch track']=[[*roads['east'][5][:2],2.6],[147.5,-52,2.6],[146,-82,2.6],[146,-100,2.6],[146+(wx-139.21875)*.5,-140+(wy+171.5647)*.5,2.6],[wx+4.8,wy+21.6,2.6],[wx+2.4,wy+9.2,2.6]]
 crossings={}
 def outbound(ground):
  # Routes beyond the gates take their levels, spans and landings from the
@@ -71,10 +71,11 @@ def outbound(ground):
  # The south road is a dyke through the shallows with two sluices for the tide.
  sluices=[{'from':a,'to':a+12,'kind':'deck'} for a in (87,197)]
  roads['south'],crossings['South Road']=roadway.settle([p[:2] for p in roads['south']],width('south'),ground,start=2.6,dry=1.5,spans=sluices)
- # The track leaves from the kerb of the east road. A deck begun on the centreline would stand proud of the falling carriageway.
+ # The track leaves square from the kerb of the east road and turns south after 7 m.
+ # A deck begun on the centreline, or running beside the falling carriageway, would stand proud of it.
  i=line.index(fork);axis=unit(np.subtract(line[min(i+1,len(line)-1)][:2],line[max(i-1,0)][:2]))
- away=unit(np.subtract(roads['Watch track'][1][:2],fork[:2]))
- roads['Watch track'][0]=[*(np.array(fork[:2])+away*width('east')/2/abs(axis[0]*away[1]-axis[1]*away[0])).round(3).tolist(),2.6]
+ square=np.array([-axis[1],axis[0]]);square*=np.sign(square@np.subtract(roads['Watch track'][1][:2],fork[:2]))
+ roads['Watch track'][:1]=[[*(np.array(fork[:2])+square*d).round(3).tolist(),2.6] for d in (width('east')/2,width('east')/2+7)]
  roads['Watch track'],crossings['Watch Track']=roadway.settle([p[:2] for p in roads['Watch track']],width('Watch track'),ground,start=fork[2],end=7.143,dry=1.5)
 def width(k):
  return {'Blackwood Way':5.7,'North Rise':4.9,'Triumph':5.1,'east':5.2,'south':4.7,'Common entry':2.455,'Giovesse':3.7,'Bath approach':2.73,'Forge approach':3.05}.get(k,3.8)

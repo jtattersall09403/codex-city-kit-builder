@@ -7,8 +7,8 @@ catalog=catalogue()
 trials=[];used=Counter()
 def run(recipe,params):
  def make(pose):return compile_plan({'site':[dict(recipe=recipe,id='test',parameters=params,pose=pose)]})
- # Road sections are cut on the fixed site grid. Their rigid parts must still follow the pose.
- rigid=lambda rows:[p for p in rows if recipe!='roadway' or not p[0].startswith('Lane')]
+ # Road sections are cut on the fixed site grid and walls are lofted in site axes. The rigid parts must still follow the pose.
+ rigid=lambda rows:[p for p in rows if recipe!='roadway' or not p[0].startswith(('Lane','RoadWall'))]
  a=make([0,0,0,0]);assert len(a)
  # The catalogue can contain city-only placements or lack new stock.
  # Resolve from constructors after compiling the local assembly.
