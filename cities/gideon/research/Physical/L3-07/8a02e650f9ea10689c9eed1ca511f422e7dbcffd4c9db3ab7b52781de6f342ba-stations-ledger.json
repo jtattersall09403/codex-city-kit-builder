@@ -1,0 +1,208 @@
+{
+ "fixtures": {
+  "WallLamp": 10,
+  "StoneSeat": 8,
+  "RingBitt": 3
+ },
+ "reserved": 22,
+ "reservedRoles": [
+  "Barracks court: weapon rack",
+  "Castle bank: cart stand",
+  "Cloister north: handcart",
+  "Company yard: offloaded cargo",
+  "East abutment: cart stand",
+  "East abutment: cart stand",
+  "Farriers court: shoeing stand",
+  "Fish court: fish stall",
+  "Fish court: fish stall",
+  "Herbalists end: herb drying rack",
+  "Herbalists yard: drying rack",
+  "Netmakers lane: net rack",
+  "Slag passage: charcoal bay",
+  "Spice market: herb stall",
+  "Spice market: pottery stall",
+  "Spice market: relic dealer's stall",
+  "Spice passage: crate stack",
+  "Temple entry: offering seller",
+  "Toll court: inspection table",
+  "Upper gate court: eel and herb sellers",
+  "Warden court: toll table",
+  "West vomitory: food seller"
+ ],
+ "outside": [
+  {
+   "role": "boatman",
+   "bedded": true,
+   "floor": [
+    2.6071815586090086,
+    2.6172733402252195
+   ]
+  },
+  {
+   "role": "rootworm stop",
+   "bedded": true,
+   "floor": [
+    1.7574135303497314,
+    2.009206199645996
+   ]
+  }
+ ],
+ "unmet": [
+  {
+   "zone": "Bathhouse steam court",
+   "item": "StoneSeat",
+   "missing": 1,
+   "rejectedBy": {
+    "backing": 12,
+    "bedding": 5,
+    "clearance": 46
+   }
+  },
+  {
+   "zone": "Cloister south",
+   "item": "StoneSeat",
+   "missing": 1,
+   "rejectedBy": {
+    "backing": 11,
+    "clearance": 16,
+    "grade": 14
+   }
+  },
+  {
+   "zone": "East abutment",
+   "item": "RingBitt",
+   "missing": 2,
+   "rejectedBy": {
+    "backing": 2,
+    "bedding": 18,
+    "clearance": 31,
+    "enclosed": 2,
+    "grade": 15,
+    "obstructed": 6
+   }
+  },
+  {
+   "zone": "Farriers court",
+   "item": "RingBitt",
+   "missing": 1,
+   "rejectedBy": {
+    "backing": 2,
+    "clearance": 16,
+    "grade": 12,
+    "obstructed": 3
+   }
+  },
+  {
+   "zone": "Gatehouse yard",
+   "item": "RingBitt",
+   "missing": 1,
+   "rejectedBy": {
+    "backing": 3,
+    "bedding": 7,
+    "clearance": 23,
+    "grade": 5,
+    "obstructed": 3
+   }
+  },
+  {
+   "zone": "Herbalists end",
+   "item": "StoneSeat",
+   "missing": 1,
+   "rejectedBy": {
+    "backing": 5,
+    "bedding": 22,
+    "clearance": 37,
+    "grade": 28
+   }
+  },
+  {
+   "zone": "Lower east walk",
+   "item": "StoneSeat",
+   "missing": 1,
+   "rejectedBy": {
+    "bedding": 55,
+    "clearance": 28
+   }
+  },
+  {
+   "zone": "Lower east walk",
+   "item": "WallLamp",
+   "missing": 1,
+   "rejectedBy": {
+    "backing": 28,
+    "bedding": 81,
+    "clearance": 7
+   }
+  },
+  {
+   "zone": "Temple entry",
+   "item": "StoneSeat",
+   "missing": 1,
+   "rejectedBy": {
+    "backing": 8,
+    "clearance": 78,
+    "grade": 3
+   }
+  },
+  {
+   "zone": "Upper gate court",
+   "item": "StoneSeat",
+   "missing": 1,
+   "rejectedBy": {
+    "backing": 1,
+    "bedding": 35,
+    "clearance": 37,
+    "grade": 14
+   }
+  },
+  {
+   "zone": "Warden court",
+   "item": "RingBitt",
+   "missing": 1,
+   "rejectedBy": {
+    "backing": 3,
+    "bedding": 38,
+    "clearance": 47,
+    "grade": 8,
+    "obstructed": 8
+   }
+  },
+  {
+   "zone": "West vomitory",
+   "item": "StoneSeat",
+   "missing": 1,
+   "rejectedBy": {
+    "backing": 4,
+    "bedding": 48,
+    "clearance": 16,
+    "grade": 9
+   }
+  },
+  {
+   "zone": "Linen frontage",
+   "item": "cloth barrow",
+   "missing": 1,
+   "rejectedBy": {
+    "bedding": 4,
+    "clearance": 1
+   }
+  },
+  {
+   "zone": "Pilgrim court",
+   "item": "herb seller",
+   "missing": 1,
+   "rejectedBy": {
+    "grade": 1
+   }
+  },
+  {
+   "zone": "Spice market",
+   "item": "hunting produce stall",
+   "missing": 1,
+   "rejectedBy": {
+    "bedding": 18,
+    "clearance": 45
+   }
+  }
+ ]
+}

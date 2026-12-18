@@ -1,0 +1,76 @@
+{
+ "collision": {
+  "goals": 567,
+  "passable": 566,
+  "failed": {
+   "Ground Arena back passage": 0.062
+  },
+  "uneven": [],
+  "longest": [
+   [
+    414.1,
+    "east turn 1"
+   ],
+   [
+    391.4,
+    "south turn 10"
+   ],
+   [
+    390.4,
+    "Giovesse tower climb 45"
+   ],
+   [
+    386.7,
+    "Giovesse tower climb 44"
+   ],
+   [
+    385.8,
+    "Giovesse tower climb 43"
+   ]
+  ],
+  "arches": 60,
+  "stations": 33,
+  "zones": 47
+ },
+ "render": {
+  "goals": 567,
+  "passable": 566,
+  "failed": {
+   "Ground Arena back passage": 0.062
+  },
+  "uneven": [],
+  "longest": [
+   [
+    414.2,
+    "east turn 1"
+   ],
+   [
+    391.5,
+    "Giovesse tower climb 45"
+   ],
+   [
+    391.1,
+    "south turn 10"
+   ],
+   [
+    387.8,
+    "Giovesse tower climb 44"
+   ],
+   [
+    386.9,
+    "Giovesse tower climb 43"
+   ]
+  ],
+  "arches": 60,
+  "stations": 33,
+  "zones": 47
+ },
+ "headroom": {
+  "sweeps": 906,
+  "bodyHits": 0,
+  "affected": 0,
+  "overheadOnly": 0
+ },
+ "support": "routes.csv 0 collisions 0 terrain intrusions; doors.csv 0 collisions 0 terrain intrusions (support.py, same build)",
+ "archFix": "Bath gallery bay 1: throat 1.04 m behind the face, now bricksolid; previous Party contact at [-46.53,22.73] gone"
+}
