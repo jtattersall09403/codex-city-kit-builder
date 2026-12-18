@@ -137,6 +137,8 @@ def new_site(args):
         run(sys.executable,'src/settlement.py',str(args.input.resolve()),str(destination),*flags,where=stage)
         # The same packing plan and budget gate as a city review, with kit defaults or the site's own plans/pack.json.
         run(sys.executable,str(stage/'src/pack.py'),'--check','--anchor','0','0',where=destination)
+        # Door pairs, route walks, seating, curtain, open band and water checks, each when the site holds its data.
+        run(sys.executable,str(stage/'src/site_checks.py'),'.',where=destination)
 def stream_exterior():
     """Install a verified manifest last so open tabs can finish previous requests."""
     import tempfile

@@ -128,6 +128,12 @@ def distant_roofs(spec,rows,*,fired_roofs=False):
  check(os.getenv('KIT_PROFILE')=='game','firedRoofs requires KIT_PROFILE=game')
  return sorted(roofing.fired_roof_keys(rows))
 
+def outbound(data):
+ """The laid routes as survey/outbound.json, the record review/route_walk.py sweeps."""
+ routes=data.get('routes',{})
+ return dict(routes={k:dict(stations=r['stations'],width=r['width']) for k,r in routes.items()},
+             crossings={k:r['crossings'] for k,r in routes.items()},piers={},walls={})
+
 def compile_site(source,output,walk=False,reference=None,interiors=False,*,fired_roofs=False):
  raw=source.read_bytes();spec=json.loads(raw)
  rows,plan,data,views=design(spec)
@@ -167,6 +173,7 @@ def compile_site(source,output,walk=False,reference=None,interiors=False,*,fired
  data['triangles']=dict(near=cost[0],far=cost[1])
  data['placements']=len(rows)
  for key,obj in [('site',data),('plan',plan),('views',views),('input',spec)]:write(survey/(key+'.json'),obj)
+ if data.get('routes'):write(survey/'outbound.json',outbound(data))
  if 'turns' in data:
   write(survey/'blocks.json',dict(wings=[dict(name=k,**v) for k,v in data['turns'].items()]))
  review_rows=[dict(kind=kind,id=k,accepted=False) for kind,keys in [('street',data['streets']),('building',data['houses']),('turn',data.get('turns',{})),('view',views),('piece',model['pieces']),('material',model['surfaces']),('placement',[str(i) for i in range(len(rows))])] for k in keys]
