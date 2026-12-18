@@ -231,14 +231,18 @@ def field(pads,retaining=(),*,support=None):
   d,t=dist(x,y,p,q)
   z=np.where(d<2.95,np.minimum(z,p[2]+t*(q[2]-p[2])-.115),z)
  # No graded crease may stand through an outbound carriageway or its shoulders.
- for line,w in [(roads[k],width(k)) for k in ('east','south','Watch track')]:z=roadway.bed(x,y,z,line,w)
+ # The east gate apron beyond the tower faces counts as part of its outbound route.
+ ways=[(roads[k],width(k)) for k in ('east','south','Watch track')]+[(roads['Blackwood Way'][-2:],width('Blackwood Way'))]
+ # Its paved corner against the south tower reaches a metre past the shoulder for the first 3 m.
+ a,b=np.array(roads['Blackwood Way'][-2:]);ways.append(([a.tolist(),(a+(b-a)*3/math.dist(a[:2],b[:2])).tolist()],7.7))
+ for line,w in ways:z=roadway.bed(x,y,z,line,w)
  from ground import surface
  surface(z,city,md,x0,y1)
  Image.fromarray(np.uint16(np.clip((z+12)/40,0,1)*65535)).save('survey/height.png')
  np.save('survey/height.npy',z.astype('f'))
  def sample(x,y):return map_coordinates(z,[(y1-y)*2,(x-x0)*2],order=1,mode='nearest')
  sample.seats=retaining
- sample.routes=[(roads[k],width(k)) for k in ('east','south','Watch track')]
+ sample.routes=ways
  return sample
 def triangulation(sample,lod):
  # Adaptive sampling tightly follows streets and water edges.

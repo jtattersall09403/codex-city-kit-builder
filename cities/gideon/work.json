@@ -8357,21 +8357,61 @@
     {
       "id": "L2-16",
       "level": 2,
-      "status": "queued",
+      "status": "active",
       "title": "Lay outbound roads, causeways and bridges from data",
       "area": "Road and bridge kit",
-      "finding": "Outbound roads, causeway sections and bridge spans are produced inside the Gideon landform and base stock. No independent plan can place a graded road, an abutment or a span on another site.",
-      "next": "Inventory the road, causeway and bridge operators. Expose them as a kit recipe driven by a centreline, width, crown, kerb, embankment and span schedule. Rebuild a second unseen route with a bend, a grade change and a water crossing.",
+      "finding": "kits/core/roadway.py lays a graded road, seats, posts, wing walls, piers and battered walls from a centreline and its ground. The Fenward example and all Gideon outbound routes pass swept travel on both streams at both distances.",
+      "next": "Add a culvert piece for small drains, ease the kerb step where a road leaves a slab seat at a sharp angle, and confirm collision and navmesh in the game.",
       "accept": "A plan alone lays a continuous graded road with fitted verges, drains, abutments, piers, parapets and landings on two sites. Both geometry streams pass swept travel, support and headroom at each end and across every joint.",
       "requires": [
         "L1-02",
         "L1-08",
         "L2-05"
       ],
-      "tested": false,
-      "evidence": [],
-      "links": [],
-      "gates": []
+      "tested": true,
+      "evidence": [
+        "Fenward example: 46 placements, 146 segments and 47,950 columns per stream with no failure; 519 near and 101 far triangles, 0.77 shapes and 2.6 boxes per metre. Gideon: 504 outbound segments, 0 failures, 0 open shoulder edges. 26 road tests."
+      ],
+      "links": [
+        {
+          "label": "Example",
+          "href": "L21680f153afe247.jpg"
+        },
+        {
+          "label": "Gideon",
+          "href": "L2163b721c97b3ad.jpg"
+        }
+      ],
+      "gates": [],
+      "milestone": {
+        "reviewer": "Claude site review roads",
+        "score": 90,
+        "result": "stage readiness",
+        "majorOpen": false,
+        "measurement": "kits/core/roadway.py turns a centreline, width 3.0-5.8 m, a ground level, profile or sampler and an optional span schedule into Level 1 stock only: lanes road sections, Viaduct arches (6.4 m pitch), Causeway slabs (4 m pitch), Abutment seats, fitted RoadPier, RoadPost_14 terminal posts, RoadWing wing walls and lofted RoadWall battered walls. Example examples/fenward-road.json (unseen route, 179.05 m, two bends, climb from 1.25 m, 4 arches over an 18 m channel, 2 slabs on one 3.6 m pier): 46 placements (13 road sections, 4 Viaduct, 2 Causeway, 4 Abutment, 1 RoadPier, 8 posts, 8 wings, 6 walls). Swept walk 14 paths, 146 segments, 47,950 support columns per stream: visual and collision at both distances 0 failures, worst deviation 0.040 m (headroom included). Cost: 519 near and 101 distant triangles, 0.77 shapes and 2.59 collision boxes per metre over the whole route; plain road 369 near/m, spans 1,104 near/m. The same operator lays all of Gideon's outbound routes (second site): 504 segments, 215,248 columns per stream, 0 failures on both streams at both distances; 0 open shoulder edges on 8 route sides. 26 road tests pass (test_roadway 8, test_route_review 4, plus road sections, settlement and assembly walk), including refusals that place nothing, other hand/width/span count, a third frame, a new-site plan through settlement.design, ground held under a climbing turn and a flush wing reaching under a turning route. route_walk.py and road_cost.py read only site data, are tested on synthetic data and run from review.sh.",
+        "comparison": "Compared the example's real renders (textured, alone, no Gideon geometry) and Gideon's kit-laid approaches with the four road and bridge studies generated earlier (design aids only) and with the before renders of the hand-placed Gideon bridge: hand-placed seats and floating shoulder slivers are replaced by kit seats with terminal posts and wing walls; walls appear only where a shoulder stands more than 0.4 m above the sampled ground and every run end is closed. Before/after: Causeway/south junction terrain seen from the sky 0.31 -> 0 m2 after the flush wing fix; four distant-LOD walk failures -> 0.",
+        "remaining": "No small culvert or drain-grate piece: drainage is the crown, the raised wash shoulders and declared deck sluices. A 0.215 m kerb step remains where a road leaves a slab seat at a sharp angle (south road right flank on the Causeway kerb, under the 0.235 m walk limit). Lane cut ends at a square branch can show a few cm2 of skirt back face. Game-side collision and navmesh, and a second real site with its own terrain beyond the settlement test, are not yet checked.",
+        "scope": "81a9f551542a90823118c1ae0bf44f19f581a0749c463f7718aa2e8e58f970b9",
+        "inputs": {
+          "src/roadway.py": "2df26163bbe817a0a9c84b67f9dff000ced90bcc5851de6eb2dfc471646139b5",
+          "src/lanes.py": "044b593b7138aefaf841fda1db662071aa68b5bf76780eb5807059e495910ef2",
+          "src/compose.py": "aef08e6fd7f3d0db1d3ec58fee0db87a9eed71ce381f4b210db2978efddbf075",
+          "src/settlement.py": "c76c65977d03fcb551d1396d31806db5dd3d07ba034e89c62df39fdfd743d7b8",
+          "src/route_walk.py": "d07d126f72ab043ba9644068d7d4caab7843c6eba6789cb653d40bab04da7326",
+          "src/road_cost.py": "28028f4fc249c6f04f34c838ab7bb37ff5735808f6f82cc985b7b9839cfc6267",
+          "plans/fenward-road.json": "09597bab1af63329e3aab9bf8acd36a908d0518693ab81597eac08b296277d58"
+        },
+        "evidence": {
+          "Review/Physical/L2-16/3a7c669c619bfbd26342d3103c018c60ab61716f0567ea6f733a2322d0d184de-fenward-walk.json": "3a7c669c619bfbd26342d3103c018c60ab61716f0567ea6f733a2322d0d184de",
+          "Review/Physical/L2-16/8ca6db93c344dabeb228ec8ebd0b01666a250c333448bd807639629459d9258e-fenward-cost.json": "8ca6db93c344dabeb228ec8ebd0b01666a250c333448bd807639629459d9258e",
+          "Review/Physical/L2-16/938b05b0381443926fa421c7253117ea328a8b1fb0e6b8d00628bc5bf1724da5-roadkit-tests.log": "938b05b0381443926fa421c7253117ea328a8b1fb0e6b8d00628bc5bf1724da5",
+          "Review/Physical/L2-16/4c70f29a15bd4fa19c05ae5efb045c0fb4680dc9b4320ae47bd15bab4eb374fa-route-walk-8.json": "4c70f29a15bd4fa19c05ae5efb045c0fb4680dc9b4320ae47bd15bab4eb374fa",
+          "Review/Physical/L2-16/80f153afe2476b7460c84b340b03c606840d313a2fcbd492b1b350b1e689b253-fenward-example-tex.jpg": "80f153afe2476b7460c84b340b03c606840d313a2fcbd492b1b350b1e689b253",
+          "Review/Physical/L2-16/320762f074ef81f29b0e22f0e9f55757a61d12e5b8bc31a607b2adef580af843-south-junction-before-after-clay.jpg": "320762f074ef81f29b0e22f0e9f55757a61d12e5b8bc31a607b2adef580af843",
+          "Review/Physical/L2-16/3b721c97b3adee523d621216a15b3e5abf7236a1115cdf2d1ad39245c9866b62-east-bridge-return-tex.jpg": "3b721c97b3adee523d621216a15b3e5abf7236a1115cdf2d1ad39245c9866b62"
+        }
+      },
+      "reviewReceipt": "143f9ce348b1b15d0c91b7e35aa4d87269dd80efb2c897f9caee837145b5f5df"
     },
     {
       "id": "L3-25",

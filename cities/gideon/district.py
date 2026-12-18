@@ -235,6 +235,8 @@ def build(lib,put):
  # Beyond the skew head the east shoulder would oversail the retaining face by 0.75 m.
  cut=sh.union_all([cut,sh.box(3.6,-21,6,-19.25)])
  extensions=extra+[sh.box(-53.84,-14.24,-49.81,1.421),sh.box(-45.08,-7.08,-43.86,1)]
+ # Pave the corner between the east gate's south tower and the shoulder of the outbound apron.
+ extensions.append(sh.box(55.2,-43.2,56.6,-42.2))
  for h in homes:
   if h['name'].startswith(('Tenement','Cloister','General store','Company','Jail','Herbalist','Bathhouse','Smithy','Weaver','Dyer')):
    x,y,z=h['centre'];a=h['yaw'];n,d=h['bays']

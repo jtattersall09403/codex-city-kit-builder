@@ -1,0 +1,31 @@
+test_bed_and_flush_wing_at_a_turn (tests.test_roadway.Roadway.test_bed_and_flush_wing_at_a_turn) ... ok
+test_bend_bearing (tests.test_roadway.Roadway.test_bend_bearing) ... ok
+test_both_streams_carry_every_flank (tests.test_roadway.Roadway.test_both_streams_carry_every_flank) ... ok
+test_levels_and_spans_follow_ground (tests.test_roadway.Roadway.test_levels_and_spans_follow_ground) ... ok
+test_other_hand_and_deeper_bed (tests.test_roadway.Roadway.test_other_hand_and_deeper_bed) ... ok
+test_plan_and_new_site (tests.test_roadway.Roadway.test_plan_and_new_site) ... ok
+test_refusals_leave_nothing (tests.test_roadway.Roadway.test_refusals_leave_nothing) ... ok
+test_walls_stand_on_the_sampled_bank (tests.test_roadway.Roadway.test_walls_stand_on_the_sampled_bank) ... ok
+test_clipped_gradient (tests.test_road_sections.Roads.test_clipped_gradient) ... ok
+test_horizontal_landings (tests.test_road_sections.Roads.test_horizontal_landings) ... ok
+test_piers_and_drainage (tests.test_road_sections.Roads.test_piers_and_drainage) ... ok
+test_all_materials (tests.test_settlement.Construction.test_all_materials) ... ok
+test_cast_and_turned_stock (tests.test_settlement.Construction.test_cast_and_turned_stock) ... ok
+test_lip_and_bead (tests.test_settlement.SharedFabrication.test_lip_and_bead) ... ok
+test_swept_bar (tests.test_settlement.SharedFabrication.test_swept_bar) ... ok
+test_wicket (tests.test_settlement.SharedFabrication.test_wicket) ... ok
+test_independent (tests.test_settlement.Streets.test_independent) ... ok
+test_invalid (tests.test_settlement.Streets.test_invalid) ... ok
+test_matching_cells (tests.test_settlement.Streets.test_matching_cells) ... ok
+test_move_and_reverse (tests.test_settlement.Streets.test_move_and_reverse) ... ok
+test_bad_path (tests.test_assembly_walk.Walking.test_bad_path) ... ok
+test_missed_support (tests.test_assembly_walk.Walking.test_missed_support) ... ok
+test_cost_per_metre_of_the_example (tests.test_route_review.RouteReview.test_cost_per_metre_of_the_example) ... ok
+test_gap_and_step_fail (tests.test_route_review.RouteReview.test_gap_and_step_fail) ... ok
+test_shoulder_edges_need_walls (tests.test_route_review.RouteReview.test_shoulder_edges_need_walls) ... ok
+test_whole_ground_passes_both_streams (tests.test_route_review.RouteReview.test_whole_ground_passes_both_streams) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 9.441s
+
+OK

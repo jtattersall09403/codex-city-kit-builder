@@ -1,0 +1,129 @@
+{
+ "routes": {
+  "east": {
+   "length": 266.8,
+   "crossings": 2
+  },
+  "south": {
+   "length": 317.3,
+   "crossings": 2
+  },
+  "Watch track": {
+   "length": 139.5,
+   "crossings": 1
+  },
+  "Causeway": {
+   "length": 32.8,
+   "crossings": 1
+  },
+  "Castle Road": {
+   "length": 79.2,
+   "crossings": 0
+  }
+ },
+ "paths": 54,
+ "lods": [
+  {
+   "visual": {
+    "segments": 504,
+    "columns": 215248,
+    "worst": {
+     "path": "south/right/1",
+     "deviation": 0.21523867547512054,
+     "owner": "3411/Causeway/Causeway"
+    },
+    "failures": []
+   },
+   "collision": {
+    "segments": 504,
+    "columns": 215248,
+    "worst": {
+     "path": "south/right/1",
+     "deviation": 0.21299993991851807,
+     "owner": "3411/Causeway/Causeway"
+    },
+    "failures": []
+   }
+  },
+  {
+   "visual": {
+    "segments": 504,
+    "columns": 215248,
+    "worst": {
+     "path": "south/right/1",
+     "deviation": 0.2155020833015442,
+     "owner": "3411/Causeway/Causeway"
+    },
+    "failures": []
+   },
+   "collision": {
+    "segments": 504,
+    "columns": 215248,
+    "worst": {
+     "path": "Castle Road/left/6",
+     "deviation": 0.2230677604675293,
+     "owner": "3695/Landscape/Land"
+    },
+    "failures": []
+   }
+  }
+ ],
+ "edges": {
+  "east -1": {
+   "samples": 312,
+   "walled": 241,
+   "open": 0,
+   "worst": 0.275,
+   "first": []
+  },
+  "east +1": {
+   "samples": 310,
+   "walled": 127,
+   "open": 0,
+   "worst": 0.326,
+   "first": []
+  },
+  "south -1": {
+   "samples": 545,
+   "walled": 522,
+   "open": 0,
+   "worst": 0.255,
+   "first": []
+  },
+  "south +1": {
+   "samples": 546,
+   "walled": 415,
+   "open": 0,
+   "worst": 0.364,
+   "first": []
+  },
+  "Watch track -1": {
+   "samples": 237,
+   "walled": 205,
+   "open": 0,
+   "worst": 0.312,
+   "first": []
+  },
+  "Watch track +1": {
+   "samples": 237,
+   "walled": 58,
+   "open": 0,
+   "worst": 0.263,
+   "first": []
+  },
+  "Castle Road -1": {
+   "samples": 139,
+   "walled": 123,
+   "open": 0,
+   "worst": 0.269,
+   "first": []
+  },
+  "Castle Road +1": {
+   "samples": 135,
+   "walled": 102,
+   "open": 0,
+   "worst": 0.341,
+   "first": []
+  }
+ }
+}
