@@ -1,0 +1,194 @@
+[
+ {
+  "house": "Dyer",
+  "use": "cloth drying passage",
+  "frontM": 5.66,
+  "depthsM": [
+   2.1,
+   2.57
+  ],
+  "bestLine": {
+   "offset": 1.0,
+   "minHead": 4.128,
+   "floorMin": 2.509,
+   "floorMax": 2.551
+  },
+  "clearWidthM": 1.79
+ },
+ {
+  "house": "Tenement 36",
+  "use": "Linen arch west walk",
+  "frontM": 5.66,
+  "depthsM": [
+   2.64,
+   2.96
+  ],
+  "bestLine": {
+   "offset": 1.75,
+   "minHead": 4.475,
+   "floorMin": 2.432,
+   "floorMax": 2.498
+  },
+  "clearWidthM": 2.2
+ },
+ {
+  "house": "Tenement 31",
+  "use": "Scriptorium walk",
+  "frontM": 5.66,
+  "depthsM": [
+   3.0,
+   3.32
+  ],
+  "bestLine": {
+   "offset": 2.05,
+   "minHead": 4.78,
+   "floorMin": 2.483,
+   "floorMax": 2.516
+  },
+  "clearWidthM": 2.61
+ },
+ {
+  "house": "Tenement 22",
+  "use": "Scriptorium drain court",
+  "frontM": 2.46,
+  "depthsM": [
+   4.11,
+   4.69
+  ],
+  "bestLine": {
+   "offset": 2.65,
+   "minHead": 3.934,
+   "floorMin": 2.479,
+   "floorMax": 2.509
+  },
+  "clearWidthM": 2.99
+ },
+ {
+  "house": "Bathhouse",
+  "use": "bath laundry",
+  "frontM": 2.46,
+  "depthsM": [
+   5.3,
+   8.08
+  ],
+  "bestLine": {
+   "offset": 4.3,
+   "minHead": 5.159,
+   "floorMin": 2.498,
+   "floorMax": 2.514
+  },
+  "clearWidthM": 5.02
+ },
+ {
+  "house": "Tenement 19",
+  "use": "quayside service alley",
+  "frontM": 8.86,
+  "depthsM": [
+   7.28,
+   6.17
+  ],
+  "bestLine": {
+   "offset": 5.35,
+   "minHead": 5.825,
+   "floorMin": 2.49,
+   "floorMax": 2.535
+  },
+  "clearWidthM": 6.18
+ },
+ {
+  "house": "General store",
+  "use": "dry goods yard",
+  "frontM": 8.86,
+  "depthsM": [
+   6.08,
+   4.97
+  ],
+  "bestLine": {
+   "offset": 3.7,
+   "minHead": 5.315,
+   "floorMin": 2.47,
+   "floorMax": 2.526
+  },
+  "clearWidthM": 4.98
+ },
+ {
+  "house": "Tenement 29",
+  "use": "market delivery bay",
+  "frontM": 2.12,
+  "depthsM": [
+   8.13,
+   5.76
+  ],
+  "bestLine": {
+   "offset": 4.6,
+   "minHead": 5.292,
+   "floorMin": 2.534,
+   "floorMax": 2.546
+  },
+  "clearWidthM": 5.03
+ },
+ {
+  "house": "Tenement 40",
+  "use": "pilgrim shelter",
+  "frontM": 2.46,
+  "depthsM": [
+   2.4,
+   3.97
+  ],
+  "bestLine": {
+   "offset": 1.45,
+   "minHead": 3.357,
+   "floorMin": 2.487,
+   "floorMax": 2.499
+  },
+  "clearWidthM": 1.69
+ },
+ {
+  "house": "Tenement 16",
+  "use": "processional yard",
+  "frontM": 5.66,
+  "depthsM": [
+   4.44,
+   8.05
+  ],
+  "bestLine": {
+   "offset": 3.25,
+   "minHead": 4.836,
+   "floorMin": 2.483,
+   "floorMax": 2.512
+  },
+  "clearWidthM": 5.13
+ },
+ {
+  "house": "Tenement 18",
+  "use": "spice court",
+  "frontM": 5.66,
+  "depthsM": [
+   7.5,
+   6.28
+  ],
+  "bestLine": {
+   "offset": 4.9,
+   "minHead": 5.688,
+   "floorMin": 2.506,
+   "floorMax": 2.522
+  },
+  "clearWidthM": 6.33
+ },
+ {
+  "house": "Weaver",
+  "use": "weaver warp walk",
+  "frontM": 7.23,
+  "depthsM": [
+   1.96,
+   1.96
+  ],
+  "bestLine": {
+   "offset": 0.7,
+   "minHead": 3.948,
+   "floorMin": 2.502,
+   "floorMax": 2.528
+  },
+  "clearWidthM": 1.41
+ }
+]
