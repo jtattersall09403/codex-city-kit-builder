@@ -35,5 +35,7 @@ cp survey/{placements,district,walks,fleet,spaces,blocks,arena}.json ProjectDraf
 if test -f survey/groups.json; then cp survey/groups.json ProjectDraft/; fi
 mkdir -p ProjectDraft/Data
 mv Data/meshes ProjectDraft/Data/
+# pack.py --adopt stages object LOD candidates beside Data. See docs/argonia.md for the generator run.
+if test -d LOD; then mv LOD ProjectDraft/; fi
 cp -R "$root"/Data/textures ProjectDraft/Data/
 echo "Project variant in $tempdir/ProjectDraft"
