@@ -3,6 +3,7 @@ import base64
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -118,6 +119,15 @@ class PublishBundle(unittest.TestCase):
         self.assertEqual((data['rooms'], data['gallery'], data['stills'], data['paths']), (False, False, [], False))
         links = [l['href'] for l in json.loads((out/'work.json').read_text())['items'][0]['links']]
         self.assertEqual(links, ['https://host/x#MillRace', 'L901Mill.jpg'])
+        self.assertTrue((out/'L901Mill.jpg').is_file())
+        # A live record replaces the built rows. Its stills still come from the atlas.
+        live = self.root/'live.json'
+        live.write_text(json.dumps({'items': [{'status': 'active', 'links': [{'href': 'L901Mill.jpg'}, {'href': './#Weir'}]}]}))
+        shutil.rmtree(out)
+        out.mkdir()
+        bundle.register(atlas, out, {'explorer': 'https://host/x'}, False, live)
+        row = json.loads((out/'work.json').read_text())['items'][0]
+        self.assertEqual((row['status'], [l['href'] for l in row['links']]), ('active', ['L901Mill.jpg', 'https://host/x#Weir']))
         self.assertTrue((out/'L901Mill.jpg').is_file())
         # An absent optional record is skipped, not listed for upload.
         self.assertNotIn('room-reviews.json', order[0])

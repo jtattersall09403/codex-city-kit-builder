@@ -86,10 +86,11 @@ def text(src,dest):
     data=src if isinstance(src,bytes) else src.read_bytes()
     Path(str(dest)+'.txt').write_bytes(base64.b64encode(data))
 
-def register(atlas,out,links,stock):
+def register(atlas,out,links,stock,work=None):
     if stock:PAGES['register'].append('stock.html')
     served=set(PAGES['register'])|{'index.html','work.json','scrutiny.json','room-reviews.json','materials.json','available.js'}
-    work=json.loads((atlas/'work.json').read_bytes())
+    # A live work record can stand in for the built one, for example while lanes are still unmerged.
+    work=json.loads((work or atlas/'work.json').read_bytes())
     images=sorted({re.sub(r'[?#].*','',l['href']) for row in work['items'] for l in row.get('links',[])
                    if re.fullmatch(r'[\w.-]+\.(jpg|png)',l['href'])})
     images=[name for name in images if (atlas/name).is_file()]
@@ -208,6 +209,7 @@ def main():
     cli.add_argument('--explorer-url',help='Hosted explorer, linked from the register')
     cli.add_argument('--register-url',help='Hosted register, linked from the explorer')
     cli.add_argument('--maps',type=int,default=0,help='Largest map width to serve. 0 keeps the native maps')
+    cli.add_argument('--work',type=Path,help='Published work.json to serve in place of the atlas copy (register)')
     cli.add_argument('--stock',action='store_true',help='Add the Level 1 stock sheets to the register')
     cli.add_argument('--assets',type=Path,help="The artifact's saved asset list. Record addresses, skip stored files")
     cli.add_argument('--since',type=Path,help='Earlier manifest.json. Batch only new or changed files')
@@ -220,7 +222,7 @@ def main():
     links={k:v for k,v in (('explorer',args.explorer_url),('register',args.register_url)) if v}
     held=json.loads(args.assets.read_bytes())['assets'] if args.assets else []
     store,due=[],[]
-    if args.kind=='register':order=register(args.atlas,out,links,args.stock)
+    if args.kind=='register':order=register(args.atlas,out,links,args.stock,args.work)
     else:
         order,store,data=explorer(args.atlas,out,links,args.maps)
         address,due=stored(out,store,held)
