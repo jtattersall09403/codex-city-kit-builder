@@ -1,0 +1,86 @@
+{
+ "near": {
+  "clearWalkBetweenCheeks_m": 3.951,
+  "flankInnerFaceBeyondCheekInner_mm": 46.8,
+  "flankBedsIntoGateJamb_mm": 69.4,
+  "westBayJointLap_mm": 5.4,
+  "flankLength_m": 10.47,
+  "flankReachBeyondStairFoot_m": 1.779,
+  "hutPlateOffPilasterFace_mm": 10.6,
+  "hutRoofLapIntoWall_mm": 162.5,
+  "hutSpanY": [
+   -21.179,
+   -15.748
+  ],
+  "flankSpanY": [
+   -21.399,
+   -10.929
+  ],
+  "hutRidgeZ_m": 18.998,
+  "lowestWallCrestOverHut_m": 19.12,
+  "crestAboveRidge_mm": 121.9,
+  "hutMasonryMaterials": 0,
+  "hut2StepsClearOfHut3Eave_m": 0.191
+ },
+ "triangles": {
+  "near": {
+   "forework": 65561,
+   "formerWings": null
+  },
+  "far": {
+   "forework": 2412,
+   "formerWings": null
+  }
+ },
+ "far": {
+  "clearWalkBetweenCheeks_m": 3.95,
+  "flankInnerFaceBeyondCheekInner_mm": 46.7,
+  "flankBedsIntoGateJamb_mm": 66.3,
+  "westBayJointLap_mm": 3.2,
+  "flankLength_m": 10.468,
+  "flankReachBeyondStairFoot_m": 1.796,
+  "hutPlateOffPilasterFace_mm": 10.5,
+  "hutRoofLapIntoWall_mm": 133.3,
+  "hutSpanY": [
+   -21.166,
+   -15.766
+  ],
+  "flankSpanY": [
+   -21.399,
+   -10.931
+  ],
+  "hutRidgeZ_m": 18.992,
+  "lowestWallCrestOverHut_m": 19.12,
+  "crestAboveRidge_mm": 127.8,
+  "hutMasonryMaterials": 0,
+  "hut2StepsClearOfHut3Eave_m": 0.314
+ },
+ "rows": {
+  "Cheek": 54,
+  "RuinBreach": 1,
+  "RuinFall": 1,
+  "RuinRake": 1,
+  "RuinScarp": 1,
+  "RuinScree": 1,
+  "Scarp": 4,
+  "StairSeat": 2,
+  "Tread": 27,
+  "UrnPier": 4
+ },
+ "hut3": {
+  "door": [
+   117.833,
+   60.908,
+   13.74,
+   -1.571
+  ],
+  "bearing": [
+   121.202,
+   60.908,
+   13.2
+  ],
+  "kit": "LeanReed54bb41f12e"
+ },
+ "flankCornerToRoadCentre_m": 2.041,
+ "roadHalfWidth_m": 1.85
+}

@@ -6939,18 +6939,19 @@
     {
       "id": "L3-10",
       "level": 3,
-      "status": "retest",
+      "status": "active",
       "title": "Fit Giovesse and its common",
       "area": "Northeast",
-      "finding": "Keep one intact tower and varying ruin ages. The huddle needs visual checks against the castle base.",
-      "next": "Check hamlet scale, shared space, thatch bearings, entrance and return on the single road.",
+      "finding": "Three lean-tos under the castle on a court raised one low step. All three doors pass the strict door audit. Huts 1 and 2 share a party line.",
+      "next": "Check the hut sills and the single approach in game.",
       "accept": "Castle dominates the huddle. No living guards in the ruin. Continuous approach, wall contact and intentional earth at the common.",
       "requires": [
         "L2-07"
       ],
       "tested": true,
       "evidence": [
-        "Estuary view confirms the relative position of the keep."
+        "Estuary view confirms the relative position of the keep.",
+        "door_pairs --strict 78 of 78 clear; Giovesse hut exteriors within 0.384 m of the sill (limit 0.457 m)."
       ],
       "links": [
         {
@@ -6960,25 +6961,57 @@
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "The common",
+          "href": "L3100200b1deb087.jpg"
+        },
+        {
+          "label": "Common entry",
+          "href": "L310f03768786842.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Claude site review giovesse",
+        "score": 90,
+        "result": "stage readiness",
+        "majorOpen": false,
+        "measurement": "door_pairs.py --strict: 78 of 78 doors clear (57 leaves, 4 hatches, 17 casements), rc 0. Giovesse hut doors: exterior floor error -0.384, -0.377, -0.384 m (limit 0.457 m, one actor step), interior -0.132, -0.131, -0.127 m, no contacts; the former 0.52 m drop is closed by raising the reed court 0.14 m. Huts 1 and 2 overlap 0.10 m on a shared party line (no slot between them). Hut 2 narrowed from 5.02 to 4.56 m so its steps clear hut 3's eave by 0.19 m. Hut 1 bedded on the tower scarp without slivers. Hut 3 stands on its own posts 10.6 mm off the forework flank; no hut uses masonry. Two yam beds on the earth clear of the tower foot. Castle anchor unchanged at (125, 79.38); one approach from Castle Road.",
+        "comparison": "Grey and textured district renders after the rebuild from the Castle Road side, the Common entry path, across the court and along huts 1 and 2, against the before views of the predecessor's lane and the Argonia notes (seven squatters under the haunted castle, yam beds, swamp fungus on the walls). The castle wall and tower dominate the three lean-tos in every view.",
+        "remaining": "Argonia record differences kept and reported: hide tents on raised cypress platforms (we keep the approved reed lean-tos), roadside Dibella shrine and plank causeway not built (roads lane). Route-level navigate.py not re-run after the rebuild; in-game check of the hut sills.",
+        "scope": "b24042a04378cf329a509a09c17eb3406a6efb5588905433271a29f558fe55b3",
+        "inputs": {
+          "src/reedcourt.py": "fffc1756226452518440ec751b65d8a080350e3f1c31d1167f4252fbea00b0b4",
+          "src/hamlet.py": "3febb043141ea680e237f919661572a0b07faa03df200746f5fcefdf1f00aa3e",
+          "src/castle.py": "dd6edcabef6486fdbff2e18fdc260ba68f1f3076e055b77c36cadf969eb8e8f3"
+        },
+        "evidence": {
+          "Review/Physical/L3-10/d1d10bedf1a23294af01c410a29b553b9729ff9afcd1b69a9dfe68b1e0e6f48d-common-doors.json": "d1d10bedf1a23294af01c410a29b553b9729ff9afcd1b69a9dfe68b1e0e6f48d",
+          "Review/Physical/L3-10/0200b1deb08798370b2f659f515a4f0c2b03a18a3e852fd1981c2aa3dd167a9a-tex-common.jpg": "0200b1deb08798370b2f659f515a4f0c2b03a18a3e852fd1981c2aa3dd167a9a",
+          "Review/Physical/L3-10/f0376878684238a507f08f9e5080a42b19d5664380bc5ca01829597ba3279184-tex-common-entry.jpg": "f0376878684238a507f08f9e5080a42b19d5664380bc5ca01829597ba3279184",
+          "Review/Physical/L3-10/1d869b2c680827370cc4bd4093d59e536a810e95afc7ec6d7b9ca4b1fe748259-clay-huts12.jpg": "1d869b2c680827370cc4bd4093d59e536a810e95afc7ec6d7b9ca4b1fe748259"
+        }
+      },
+      "reviewReceipt": "b9b6838172d7c42f1193a2d3cb49e7cd65075c65014a881ec64d2ed7ee0fc16f"
     },
     {
       "id": "L3-11",
       "level": 3,
-      "status": "queued",
+      "status": "active",
       "title": "Walk the haunted dungeon",
       "area": "Giovesse underground",
-      "finding": "The hatch, descent, room sequence, shortcut and exit need a single continuous review.",
-      "next": "Compare the route and encounter spaces with the recorded design research and ghost or undead use.",
+      "finding": "The gaol below the court hatch is one loop of two flights with Tavia's cell and the gaoler's chest beyond the inspection hall. All targets connect both ways on both streams.",
+      "next": "Test the hatch pair, navmesh, followers and gate swings in game.",
       "accept": "Unstaffed, readable progression, navigable retreat, matched load links and all rooms visually approved.",
       "requires": [
         "L2-08",
         "L3-10"
       ],
-      "tested": false,
-      "evidence": [],
+      "tested": true,
+      "evidence": [
+        "24 of 24 gaol targets reached both ways on visible and collision meshes; hatch clear from both sides; 6 gaol wells decided."
+      ],
       "links": [
         {
           "label": "Inspect in 3D",
@@ -6987,11 +7020,38 @@
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "Gaol walk",
+          "href": "L31194fe3af05cd3.jpg"
         }
       ],
       "gates": [
         "underground"
-      ]
+      ],
+      "milestone": {
+        "reviewer": "Claude site review giovesse",
+        "score": 90,
+        "result": "stage readiness",
+        "majorOpen": false,
+        "measurement": "Hatch Giovesse/trap.1 at survey (119.91, 77.49, 17.96), separate from the tower and the huts; ladder landing 3.8 m below (door audit drop 3.759 m), both sides clear (exterior floor error -0.003 m on 3 of 4 sides, interior -0.035 m). Two 16-step flights each drop 2.88 m, outbound and return corridors continuous (worst offset 0.115 m). Recast round trips from the arrival to all 24 targets reached and connected on collision (2,508 tris) and visible (673,521 tris) streams, no direct body contact on 24 stations; hall to Tavia's cell 29.5 m from the arrival, records vault 19.1 m, old sluice 20.8 m, release stair 10.4 m. Tavia's cell is behind a rusted door (1.2 m leaf, 90 degree swing) in a brick lining wall now capped in stone; gaoler's chest reserved 1.1 x 0.62 x 0.72 m with access 0.81 m in front, CONT reservation only. Enclosure 16,384 rays per eye, 0 escaped. State abandoned, 0 staff, ghosts left as a future encounter. Daylight: 6 gaol wells decided (3 shaft, 3 disabled), 0 undecided. Clearance 16 volumes clear; occupancy 4 objects 25 stations clear.",
+        "comparison": "quest_brief.py 'Castle Giovesse' read the Argonia province table and Kotherra Mangroves notes: no quest names the place. Promises met: boss chest (the gaoler's chest in Tavia's old cell) in the gaol below the court hatch; haunted ruin with no living guards; separate hatch; route back to the hatch free with either flight usable. Real room renders read along the walk down and back: hatch ladder, descent, gatehouse, prison gallery, remand cell, cistern walk, dead sluice, return flight and Tavia's door, cell and return.",
+        "remaining": "In game: hatch teleport pair, final navmesh, follower recovery past the three gates, door and gate swings, an actor in each direction. GaolSeat view not re-rendered after the lining fix. Argonia place record to be updated by the project to put Tavia's cell under the court hatch.",
+        "scope": "f761a2eecab98dc4e9422ae5124e48be88903d921ab87cc26ce2115e609d8cb3",
+        "inputs": {
+          "src/gaol.py": "d31df88594e30638b2a63f67784298251117cba2b3c7f282b4f72f1322adff90",
+          "plans/gaol.json": "f85e31fbd4a6a2f76f2b0797054d5a121f9d272da4bdd335d5e87758e38724ea",
+          "plans/interiors.json": "12905940099f81ebfc553dc3e89f3e520d3d6df016752613b2c2b3c0b9a9f6bd",
+          "plans/occupancy-states.json": "3626452a3ddbc9f0ee9d443fefd5a28be40b3efab438547d8c019af1a11dc506",
+          "plans/daylight-decisions.json": "c5a7c131ea8bbe9d4dd9664d511caeaa5255dd609a616970969da21010489423"
+        },
+        "evidence": {
+          "Review/Physical/L3-11/f823185603c4ad663941d899581ccce2a6c11eec81b02cfe62196ab97553200e-gaol-walk.json": "f823185603c4ad663941d899581ccce2a6c11eec81b02cfe62196ab97553200e",
+          "Review/Physical/L3-11/94fe3af05cd31709a4ef70673ba20fd3ebad9579f159c354426a594ad34ed7fc-gaol-walk-sheet.jpg": "94fe3af05cd31709a4ef70673ba20fd3ebad9579f159c354426a594ad34ed7fc",
+          "Review/Physical/L3-11/2c607e254635ade9984ba1968315bf76b136019f250f9d9f27468ab002bb9227-gaol-tavia-door-cell-return.jpg": "2c607e254635ade9984ba1968315bf76b136019f250f9d9f27468ab002bb9227"
+        }
+      },
+      "reviewReceipt": "6508f1c3e2261badfb1c0059e7d47453375ceba0ddf51a6265f96b3bf04dafc1"
     },
     {
       "id": "L3-12",
@@ -8394,20 +8454,57 @@
     {
       "id": "L3-26",
       "level": 3,
-      "status": "queued",
+      "status": "active",
       "title": "Rebuild the Giovesse castle stair as original fabric",
       "area": "Castle Giovesse",
-      "finding": "One hamlet hut backs onto the side of the castle stair. The wall behind it is an extra piece added only to carry the hut. The stair otherwise has plain raking edge walls. No castle builder would have made that wall.",
-      "next": "Redesign the stair from existing Level 1 stock so the structure beside the flight reads as original castle work or its semi-ruined remains, and gives the later hut its backing. Keep the tower as built.",
+      "finding": "The gate stair climbs between two original flank walls of the forework. Hut 3 leans on the west flank as later work. The approved 01 design is reproduced exactly in the district build.",
+      "next": "Check the stair navmesh and the hut 3 back in game.",
       "accept": "The castle predates the huts in every view. Whatever a hut leans on makes sense as part of the first castle. The stair stays walkable both ways and the hut keeps a fitted, weathertight back.",
       "requires": [
         "L2-07",
         "L3-10"
       ],
-      "tested": false,
-      "evidence": [],
-      "links": [],
-      "gates": []
+      "tested": true,
+      "evidence": [
+        "96 of 96 stair rows and 10 of 10 stair pieces in the district build match the approved 01 source; coupon renders pixel-identical to 01 on five cameras."
+      ],
+      "links": [
+        {
+          "label": "Stair and hut 3",
+          "href": "L32638486f72098e.jpg"
+        },
+        {
+          "label": "From Castle Road",
+          "href": "L326011b506a2bdc.jpg"
+        }
+      ],
+      "gates": [],
+      "milestone": {
+        "reviewer": "Claude site review giovesse",
+        "score": 90,
+        "result": "stage readiness",
+        "majorOpen": false,
+        "measurement": "Approved 01 design reproduced exactly: coupon renders from current source are pixel-identical to 01 (RMSE 0) on five cameras. In the district build all 96 Giovesse stair rows, 77 castle rows and 4 hut 3 rows match the source rows within 2 mm and 0.0001 rad, and all 10 stair piece meshes (Tread, Cheek, StairSeat, UrnPier, Scarp, RuinScarp, RuinBreach, RuinRake, RuinFall, RuinScree) match vertex count and bounds. Clear walk between cheeks 3.951 m; flank walls 10.47 m long, bedded 69 mm into the gate jambs, reaching 1.78 m beyond the stair foot; hut 3 back plate 10.6 mm off the pilaster face on its own posts, roof lapped 162 mm under the wall crest, crest 122 mm above its ridge; no masonry material in any hut; flank corner 2.04 m from the Castle Road centre (half width 1.85 m).",
+        "comparison": "Before (slab wall belonging to hut 3 beside raking stair wings) against the owner-approved 01 design and the current source on the same five cameras; then the real district build in grey (up, down, hut back, east flank, road) and textured (hut back, Castle Road). The stair climbs a walled cleft between two podium-height flank walls of the first castle with the same battered scarp, pilasters and blind arches as the podium; hut 3 leans on the west flank as later fabric. No reference image beyond the approved 01 renders.",
+        "remaining": "In-game check of the stair navmesh and the hut 3 back against the flank wall; textured StairUp/StairDown not re-rendered (grey only).",
+        "scope": "e1a221bd31d7ae5d6fd4c2a993e1077c24dba046ad2d1674f0af35b65d52e2cf",
+        "inputs": {
+          "src/castle.py": "dd6edcabef6486fdbff2e18fdc260ba68f1f3076e055b77c36cadf969eb8e8f3",
+          "src/keep_parts.py": "0180edaf2809076f288193cb1f0f2f65562d4288eebbfdf5d7c83509759eb83b",
+          "src/terrace_parts.py": "d0c8f511b4bf80248d37b2517cf128f0f4cb3891da743c13999b128194c84c20",
+          "src/reedcourt.py": "fffc1756226452518440ec751b65d8a080350e3f1c31d1167f4252fbea00b0b4"
+        },
+        "evidence": {
+          "Review/Physical/L3-26/85f218543e976247249a0f8d643de0de41f9a0128750b4d1ef096a4889fa9b39-stair-survives.json": "85f218543e976247249a0f8d643de0de41f9a0128750b4d1ef096a4889fa9b39",
+          "Review/Physical/L3-26/8f16dcd62bba91d8039d5c37007f5d85fc55edff0eeb524eedc1a843ab252550-giovesse-stair-measure.json": "8f16dcd62bba91d8039d5c37007f5d85fc55edff0eeb524eedc1a843ab252550",
+          "Review/Physical/L3-26/84ea4d3be21e03e67988f1a931c02794b27ac91d186175b6e14f9109a8a64f0f-triptych-hutback.jpg": "84ea4d3be21e03e67988f1a931c02794b27ac91d186175b6e14f9109a8a64f0f",
+          "Review/Physical/L3-26/38486f72098e286d0d160a8e4d51b2f8738e6da239c733969ff51d0321cc3084-tex-stair-hutback.jpg": "38486f72098e286d0d160a8e4d51b2f8738e6da239c733969ff51d0321cc3084",
+          "Review/Physical/L3-26/011b506a2bdc131ea9fb885348e84a5e06865a760b459719d133f882e29364b8-tex-stair-road.jpg": "011b506a2bdc131ea9fb885348e84a5e06865a760b459719d133f882e29364b8",
+          "Review/Physical/L3-26/d6cd9af73438748a02bae3a7fb4bb41768ff823b2d1764cbeb1b30cc6ea6fbc6-clay-stair-up.jpg": "d6cd9af73438748a02bae3a7fb4bb41768ff823b2d1764cbeb1b30cc6ea6fbc6",
+          "Review/Physical/L3-26/b6d17b947c0959bfa3b6fcd1bbd7b9a70edb95c9ee03d140054a9dc7b518aa40-clay-stair-down.jpg": "b6d17b947c0959bfa3b6fcd1bbd7b9a70edb95c9ee03d140054a9dc7b518aa40"
+        }
+      },
+      "reviewReceipt": "e28b3b7c01015027e4445ff4326d2bd6260f7e10c04f4e35875f3ad862249fa1"
     },
     {
       "id": "L3-27",
