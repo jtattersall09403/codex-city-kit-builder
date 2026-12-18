@@ -215,6 +215,10 @@ def build(lib,put):
  import arcades
  from fabric import site_plan
  arcades.install(lib,at,homes,site_plan("ties.json"))
+ # Curtain households follow every numbered plot so no existing slot moves.
+ import curtain_homes
+ closed.extend(curtain_homes.place(lib,at,scene,homes,reserve))
+ curtain_homes.shelter(lib,at,scene,homes)
  support=curtain_support(wall,offsets)
  sample=field(pads,retaining,support=support)
  import public_space

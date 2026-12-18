@@ -203,7 +203,9 @@ class Quarters:
         if s==-self.side:
             # Rotate the bunks onto the continuous rear ledge. The former
             # side-wall berth would bar passage into the new end room.
-            self.reserves[0]['position']=[s*(w+.062),self.d-.772,H+.018,0.]
+            # The berth crosses the party line, so it stops 20 mm clear of
+            # the 0.374 m rear pier that stands there.
+            self.reserves[0]['position']=[s*(w+.062),self.d-.394-self.reserves[0]['extent'][1]/2,H+.018,0.]
             self.reserves[1]['position']=[s*(w+.062),1.069,H+.018,0.]
             self.checks['wake']=self.reserves[1]['position'][:3]
         for k,y,z in (('Store',1.239,.012),('Loft',1.031,H+.012)):

@@ -1,0 +1,7576 @@
+{
+ "baseMillimetres": 3.0,
+ "epsilonMetres": 0.0001,
+ "totals": {
+  "rooms": 66,
+  "volumes": 337,
+  "counts": {
+   "clear": 66
+  }
+ },
+ "rooms": {
+  "Shopfloor": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "2c838e6278a85b61a52eac9fbbb99ec3b9ae96db04fa73e78a851709d7d91b3c",
+   "name": "General store",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "till",
+     "position": [
+      -1.5090000000000008,
+      0.358,
+      1.061,
+      3.141592653589793
+     ],
+     "extent": [
+      0.517,
+      0.362,
+      0.499
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "bed",
+     "position": [
+      -3.186000000000001,
+      -1.963,
+      3.413,
+      0.0
+     ],
+     "extent": [
+      2.089,
+      1.061,
+      1.172
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "chest",
+     "position": [
+      -2.7210000000000005,
+      2.315,
+      3.413,
+      0.0
+     ],
+     "extent": [
+      1.248,
+      0.541,
+      1.025
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "bedAccess",
+     "position": [
+      -3.186000000000001,
+      -0.881,
+      3.413,
+      3.141592653589793
+     ],
+     "extent": [
+      0.932,
+      0.932,
+      1.9
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/4",
+     "role": "chestAccess",
+     "position": [
+      -2.2210000000000005,
+      1.549,
+      3.413,
+      0.0
+     ],
+     "extent": [
+      0.932,
+      0.932,
+      1.9
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "RiverCabin": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "6cb234de2b72e4d8ba3a56ca5e6082ff309516080cbfa12f15f2b706f47399ff",
+   "name": "Soulrest cabin",
+   "slots": [
+    {
+     "id": "reserve/0",
+     "role": "captain berth",
+     "position": [
+      -0.814,
+      2.04,
+      0.0121,
+      0.0
+     ],
+     "extent": [
+      0.66,
+      2.063,
+      0.76
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserve/1",
+     "role": "chart bench",
+     "position": [
+      0.814,
+      2.445,
+      0.003,
+      0.0
+     ],
+     "extent": [
+      0.601,
+      1.23,
+      0.835
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {
+     "reserve/0": [
+      {
+       "part": "0/RiverCabin/iron",
+       "intersections": 0,
+       "baseContacts": 154,
+       "riseMm": 2
+      }
+     ],
+     "reserve/1": [
+      {
+       "part": "0/RiverCabin/oak",
+       "intersections": 0,
+       "baseContacts": 30,
+       "riseMm": 2
+      }
+     ]
+    }
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "PlaitCabin": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "09a776aa33fdca90691cbf7cf285f9953770cdf45ff9165d3e05b355adc3f4bf",
+   "name": "Tide-Born cabin",
+   "slots": [
+    {
+     "id": "reserve/0",
+     "role": "sleeping mat",
+     "position": [
+      -0.816,
+      2.04,
+      0.0121,
+      0.0
+     ],
+     "extent": [
+      0.655,
+      2.061,
+      0.258
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserve/1",
+     "role": "dry locker",
+     "position": [
+      0.827,
+      2.358,
+      0.003,
+      0.0
+     ],
+     "extent": [
+      0.624,
+      0.984,
+      1.02
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {
+     "reserve/0": [
+      {
+       "part": "0/PlaitCabin/iron",
+       "intersections": 0,
+       "baseContacts": 179,
+       "riseMm": 3
+      }
+     ],
+     "reserve/1": [
+      {
+       "part": "0/PlaitCabin/oak",
+       "intersections": 0,
+       "baseContacts": 171,
+       "riseMm": 4
+      },
+      {
+       "part": "0/PlaitCabin/drift",
+       "intersections": 0,
+       "baseContacts": 14,
+       "riseMm": 1
+      }
+     ]
+    }
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "CoastHold": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "1963d0a2a7eadf07afe7859c5942f7720035d881edcd24ca59e9005e92ebc847",
+   "name": "Soulrest hold",
+   "slots": [
+    {
+     "id": "reserve/0",
+     "role": "cargo",
+     "position": [
+      3.652,
+      0.79,
+      0.003,
+      0.0
+     ],
+     "extent": [
+      0.952,
+      0.398,
+      0.772
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserve/1",
+     "role": "cargo",
+     "position": [
+      0.864,
+      0.786,
+      0.003,
+      0.0
+     ],
+     "extent": [
+      0.748,
+      0.417,
+      0.715
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "SaltHold": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "245fc8d54b01e8fadbab47f4c95bfecb8ca46fd77b32ab75fae2a842c80f0ddd",
+   "name": "Salt hold",
+   "slots": [
+    {
+     "id": "reserve/0",
+     "role": "salt bin",
+     "position": [
+      0.388,
+      0.68,
+      0.048,
+      0.0
+     ],
+     "extent": [
+      0.605,
+      0.362,
+      0.676
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {
+     "reserve/0": [
+      {
+       "part": "0/SaltHold/cedar",
+       "intersections": 0,
+       "baseContacts": 4,
+       "riseMm": 1
+      }
+     ]
+    }
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "RuctionHall": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "98a599685ddc63a3313a1302128ef550e234a9041ca8da06f9b723113182d13e",
+   "name": "Ruction Ring",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "challenger queue marker",
+     "position": [
+      -10.026,
+      1.158,
+      0.03,
+      -1.5707963267948966
+     ],
+     "extent": [
+      0.916,
+      0.916,
+      1.84
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "challenger second marker",
+     "position": [
+      -10.026,
+      -1.158,
+      0.03,
+      -1.5707963267948966
+     ],
+     "extent": [
+      0.916,
+      0.916,
+      1.84
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "challenger duel start marker",
+     "position": [
+      -2.025,
+      0.0,
+      -0.641,
+      -1.5707963267948966
+     ],
+     "extent": [
+      0.916,
+      0.916,
+      1.84
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "challenger spectator marker",
+     "position": [
+      -6.95764809400418,
+      -4.017,
+      0.03,
+      -1.0471975511965976
+     ],
+     "extent": [
+      0.916,
+      0.916,
+      1.84
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/4",
+     "role": "novice queue marker",
+     "position": [
+      10.026,
+      1.158,
+      0.03,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.916,
+      0.916,
+      1.84
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/5",
+     "role": "novice second marker",
+     "position": [
+      10.026,
+      -1.158,
+      0.03,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.916,
+      0.916,
+      1.84
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/6",
+     "role": "novice duel start marker",
+     "position": [
+      2.025,
+      0.0,
+      -0.641,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.916,
+      0.916,
+      1.84
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/7",
+     "role": "novice spectator marker",
+     "position": [
+      6.95764809400418,
+      -4.017,
+      0.03,
+      1.0471975511965976
+     ],
+     "extent": [
+      0.916,
+      0.916,
+      1.84
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/8",
+     "role": "yield marker",
+     "position": [
+      -3.0,
+      0.0,
+      -0.641,
+      -1.5707963267948966
+     ],
+     "extent": [
+      0.916,
+      0.916,
+      1.84
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/9",
+     "role": "Drusus Faleria marker",
+     "position": [
+      0.0,
+      10.29,
+      0.032,
+      3.141592653589793
+     ],
+     "extent": [
+      0.916,
+      0.916,
+      1.84
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/10",
+     "role": "customer marker",
+     "position": [
+      0.0,
+      8.15,
+      0.032,
+      0.0
+     ],
+     "extent": [
+      0.916,
+      0.916,
+      1.84
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/11",
+     "role": "private vendor inventory",
+     "position": [
+      -1.117,
+      10.313,
+      0.03,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.698,
+      0.647,
+      0.957
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Gaol": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "61cbbfcb837598d95292cc0dc212ad449794b7ef65c9cd2787765f66a0ee9ed1",
+   "name": "Giovesse",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "hatch return marker",
+     "position": [
+      0.0,
+      -1.074,
+      0.041,
+      0.0
+     ],
+     "extent": [
+      0.916,
+      0.916,
+      1.84
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "hatch follower marker",
+     "position": [
+      1.263,
+      -1.245,
+      0.027,
+      0.0
+     ],
+     "extent": [
+      0.916,
+      0.916,
+      1.84
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "Records vault rusted gate",
+     "position": [
+      15.167999999999996,
+      0.0,
+      -2.854,
+      -1.5707963267948966
+     ],
+     "extent": [
+      1.902,
+      0.122,
+      2.61
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "GaolRecordsvault latch marker",
+     "position": [
+      14.297999999999996,
+      0.0,
+      -2.854,
+      -1.5707963267948966
+     ],
+     "extent": [
+      0.916,
+      0.916,
+      1.84
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/4",
+     "role": "GaolRecordsvault visitor marker",
+     "position": [
+      17.888999999999996,
+      0.552,
+      -2.854,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.916,
+      0.916,
+      1.84
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/5",
+     "role": "GaolRecordsvault follower marker",
+     "position": [
+      17.888999999999996,
+      -0.782,
+      -2.854,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.916,
+      0.916,
+      1.84
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/6",
+     "role": "Remand cell rusted gate",
+     "position": [
+      15.167999999999996,
+      5.6,
+      -2.854,
+      -1.5707963267948966
+     ],
+     "extent": [
+      1.902,
+      0.122,
+      2.61
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/7",
+     "role": "GaolRemandcell latch marker",
+     "position": [
+      14.297999999999996,
+      5.6,
+      -2.854,
+      -1.5707963267948966
+     ],
+     "extent": [
+      0.916,
+      0.916,
+      1.84
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/8",
+     "role": "GaolRemandcell visitor marker",
+     "position": [
+      17.888999999999996,
+      6.151999999999999,
+      -2.854,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.916,
+      0.916,
+      1.84
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/9",
+     "role": "GaolRemandcell follower marker",
+     "position": [
+      17.888999999999996,
+      4.818,
+      -2.854,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.916,
+      0.916,
+      1.84
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/10",
+     "role": "Isolation cell rusted gate",
+     "position": [
+      15.167999999999996,
+      11.2,
+      -2.854,
+      -1.5707963267948966
+     ],
+     "extent": [
+      1.902,
+      0.122,
+      2.61
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/11",
+     "role": "GaolIsolationcell latch marker",
+     "position": [
+      14.297999999999996,
+      11.2,
+      -2.854,
+      -1.5707963267948966
+     ],
+     "extent": [
+      0.916,
+      0.916,
+      1.84
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/12",
+     "role": "GaolIsolationcell visitor marker",
+     "position": [
+      17.888999999999996,
+      11.751999999999999,
+      -2.854,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.916,
+      0.916,
+      1.84
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/13",
+     "role": "GaolIsolationcell follower marker",
+     "position": [
+      17.888999999999996,
+      10.418,
+      -2.854,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.916,
+      0.916,
+      1.84
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "HearingHall": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "a7d7f5e7b946137a5f6607775dfa71c28c9ad28b48d12958e5468350226c90c3",
+   "name": "Courthouse",
+   "slots": [
+    {
+     "id": "objects/publicSeatsA",
+     "role": "publicSeatsA",
+     "position": [
+      -1.354,
+      -4.72,
+      0.0111,
+      0.0
+     ],
+     "extent": [
+      0.544,
+      6.27,
+      1.19
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "objects/publicSeatsB",
+     "role": "publicSeatsB",
+     "position": [
+      1.354,
+      -4.72,
+      0.0121,
+      0.0
+     ],
+     "extent": [
+      0.544,
+      6.27,
+      1.19
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "objects/judgeSeat",
+     "role": "judgeSeat",
+     "position": [
+      0.0,
+      6.16,
+      0.5421,
+      0.0
+     ],
+     "extent": [
+      1.24,
+      0.93,
+      1.76
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "objects/caseContainer",
+     "role": "caseContainer",
+     "position": [
+      3.19,
+      9.07,
+      0.0011,
+      0.0
+     ],
+     "extent": [
+      1.36,
+      0.65,
+      1.18
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "objects/chambersDesk",
+     "role": "chambersDesk",
+     "position": [
+      -1.287,
+      8.527,
+      3.4051,
+      0.0
+     ],
+     "extent": [
+      0.743,
+      1.516,
+      1.31
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {
+     "objects/caseContainer": [
+      {
+       "part": "0/HearingHall/hull-0",
+       "intersections": 0,
+       "baseContacts": 2,
+       "riseMm": 3
+      }
+     ]
+    },
+    "render": {
+     "objects/publicSeatsA": [
+      {
+       "part": "0/HearingHall/basalt",
+       "intersections": 0,
+       "baseContacts": 94,
+       "riseMm": 3
+      }
+     ],
+     "objects/publicSeatsB": [
+      {
+       "part": "0/HearingHall/basalt",
+       "intersections": 0,
+       "baseContacts": 94,
+       "riseMm": 3
+      }
+     ],
+     "objects/judgeSeat": [
+      {
+       "part": "0/HearingHall/flags",
+       "intersections": 0,
+       "baseContacts": 13,
+       "riseMm": 3
+      }
+     ],
+     "objects/caseContainer": [
+      {
+       "part": "0/HearingHall/flags",
+       "intersections": 0,
+       "baseContacts": 11,
+       "riseMm": 3
+      }
+     ],
+     "objects/chambersDesk": [
+      {
+       "part": "0/HearingHall/cedar",
+       "intersections": 0,
+       "baseContacts": 59,
+       "riseMm": 3
+      }
+     ]
+    }
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Archive": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "e7c77bed531476814f455c1422bede4cc15bfe2e4411b73b0e0f46faa46da74f",
+   "name": "Records",
+   "slots": [
+    {
+     "id": "objects/copyDesk",
+     "role": "copyDesk",
+     "position": [
+      2.918,
+      -2.28,
+      0.0011,
+      0.0
+     ],
+     "extent": [
+      1.387,
+      0.586,
+      0.908
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "objects/dryingTable",
+     "role": "dryingTable",
+     "position": [
+      2.5,
+      -0.06,
+      0.0011,
+      0.0
+     ],
+     "extent": [
+      1.56,
+      0.74,
+      1.01
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "objects/archiveContainer",
+     "role": "archiveContainer",
+     "position": [
+      -1.754,
+      2.35,
+      0.0011,
+      0.0
+     ],
+     "extent": [
+      1.11,
+      0.606,
+      0.84
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {
+     "objects/copyDesk": [
+      {
+       "part": "0/Archive/hull-0",
+       "intersections": 0,
+       "baseContacts": 1,
+       "riseMm": 3
+      }
+     ],
+     "objects/dryingTable": [
+      {
+       "part": "0/Archive/hull-0",
+       "intersections": 0,
+       "baseContacts": 1,
+       "riseMm": 3
+      }
+     ],
+     "objects/archiveContainer": [
+      {
+       "part": "0/Archive/hull-0",
+       "intersections": 0,
+       "baseContacts": 1,
+       "riseMm": 3
+      }
+     ]
+    },
+    "render": {
+     "objects/copyDesk": [
+      {
+       "part": "0/Archive/flags",
+       "intersections": 0,
+       "baseContacts": 13,
+       "riseMm": 3
+      }
+     ],
+     "objects/dryingTable": [
+      {
+       "part": "0/Archive/flags",
+       "intersections": 0,
+       "baseContacts": 12,
+       "riseMm": 3
+      }
+     ],
+     "objects/archiveContainer": [
+      {
+       "part": "0/Archive/flags",
+       "intersections": 0,
+       "baseContacts": 11,
+       "riseMm": 3
+      }
+     ]
+    }
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Outshut1": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "ba4e52dbfef80af876f5041a56a05123060b46d68c508099a17832100620ab45",
+   "name": "Giovesse hut 1",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "freeBedroll",
+     "position": [
+      0.855,
+      0.496,
+      0.008,
+      0.0
+     ],
+     "extent": [
+      0.791,
+      2.046,
+      0.384
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "freeBedrollAccess",
+     "position": [
+      -0.104,
+      0.396,
+      0.008,
+      0.0
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "seat",
+     "position": [
+      -1.123,
+      -0.925,
+      0.0,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.56,
+      0.548,
+      1.021
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "seatAccess",
+     "position": [
+      -0.857,
+      -0.007,
+      0.011,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/4",
+     "role": "mealIdle",
+     "position": [
+      -0.942,
+      -0.036,
+      0.007,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.38,
+      0.348,
+      1.838
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/5",
+     "role": "mealIdleAccess",
+     "position": [
+      -0.91,
+      -0.038,
+      0.008,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {
+     "reserves/2": [
+      {
+       "part": "0/Outshut1/drift",
+       "intersections": 0,
+       "baseContacts": 17,
+       "riseMm": 3
+      }
+     ]
+    }
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Outshut2": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "b33cc471e687df915fd65c278991e8a51cd6063c58d5ccf69f97a48876a0918c",
+   "name": "Giovesse hut 2",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "keeperBedroll",
+     "position": [
+      -1.735,
+      -0.116,
+      0.008,
+      0.0
+     ],
+     "extent": [
+      0.811,
+      2.047,
+      0.354
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "keeperBedrollAccess",
+     "position": [
+      -0.763,
+      -0.266,
+      0.008,
+      0.0
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "guestBedroll",
+     "position": [
+      1.735,
+      -0.116,
+      0.008,
+      0.0
+     ],
+     "extent": [
+      0.811,
+      2.047,
+      0.354
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "guestBedrollAccess",
+     "position": [
+      0.766,
+      -0.374,
+      0.008,
+      0.0
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/4",
+     "role": "keyContainer",
+     "position": [
+      -0.364,
+      0.902,
+      0.903,
+      0.0
+     ],
+     "extent": [
+      0.604,
+      0.381,
+      0.612
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/5",
+     "role": "keyContainerAccess",
+     "position": [
+      -0.222,
+      -0.127,
+      0.008,
+      0.0
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Outshut3": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "fe1309e7635a0dcae6479b751269fd81d501c7e60b73160df8cfd01ac8f4f642",
+   "name": "Giovesse hut 3",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "sleepingMat",
+     "position": [
+      -1.669,
+      -0.14,
+      0.369,
+      0.0
+     ],
+     "extent": [
+      0.848,
+      2.095,
+      0.342
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "sleepingMatAccess",
+     "position": [
+      -0.554,
+      -0.21,
+      0.008,
+      0.0
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "produceContainer",
+     "position": [
+      0.52,
+      0.817,
+      0.682,
+      0.0
+     ],
+     "extent": [
+      1.186,
+      0.506,
+      0.559
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "produceContainerAccess",
+     "position": [
+      0.605,
+      -0.123,
+      0.008,
+      0.0
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Lodge1": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "be6f888bc93e192145092bc7eae333dc8dc6bffce8ee73c06f230e1b2925954e",
+   "name": "Reed lodge 1",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "firstMat",
+     "position": [
+      1.926,
+      0.047,
+      0.036,
+      0.0
+     ],
+     "extent": [
+      0.842,
+      2.067,
+      0.456
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "firstMatAccess",
+     "position": [
+      0.846,
+      0.006,
+      0.036,
+      0.0
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "secondMat",
+     "position": [
+      1.156,
+      2.006,
+      0.0011,
+      2.6179938779914944
+     ],
+     "extent": [
+      2.06,
+      0.832,
+      0.456
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "secondMatAccess",
+     "position": [
+      0.32,
+      1.36,
+      0.038,
+      2.6179938779914944
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/4",
+     "role": "routeMarker",
+     "position": [
+      -0.47,
+      -1.466,
+      0.035,
+      1.0821041362364843
+     ],
+     "extent": [
+      0.512,
+      0.408,
+      1.881
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/5",
+     "role": "routeMarkerAccess",
+     "position": [
+      -0.47,
+      -1.466,
+      0.035,
+      1.0821041362364843
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {
+     "reserves/2": [
+      {
+       "part": "0/Lodge1/drift",
+       "intersections": 0,
+       "baseContacts": 90,
+       "riseMm": 3
+      }
+     ]
+    }
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Lodge2": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "906dfbc9f2de503d6018f6011bbdd8e315c3e4717bfb8e7912445199220a9dfb",
+   "name": "Reed lodge 2",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "needleWork",
+     "position": [
+      -0.071,
+      -1.127,
+      0.036,
+      0.0
+     ],
+     "extent": [
+      0.684,
+      0.713,
+      1.878
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "needleWorkAccess",
+     "position": [
+      -0.071,
+      -1.127,
+      0.036,
+      0.0
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "bedroll",
+     "position": [
+      -2.003,
+      0.086,
+      0.019,
+      0.0
+     ],
+     "extent": [
+      0.831,
+      2.075,
+      0.442
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "bedrollAccess",
+     "position": [
+      -1.037,
+      0.088,
+      0.037,
+      0.0
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {
+     "reserves/2": [
+      {
+       "part": "0/Lodge2/wicker",
+       "intersections": 0,
+       "baseContacts": 2,
+       "riseMm": 1
+      }
+     ]
+    }
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Lodge3": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "5bce5a3bb42c2dc3b9ce53353055d28b2884556f04507cc5b026479706887108",
+   "name": "Reed lodge 3",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "foldingCot",
+     "position": [
+      0.04,
+      2.282,
+      0.008,
+      3.12413936106985
+     ],
+     "extent": [
+      2.06,
+      0.832,
+      0.628
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "foldingCotAccess",
+     "position": [
+      -0.774,
+      1.305,
+      0.037,
+      3.12413936106985
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "stitchIdle",
+     "position": [
+      0.481,
+      -0.596,
+      0.037,
+      0.3141592653589793
+     ],
+     "extent": [
+      0.622,
+      0.746,
+      1.882
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "stitchIdleAccess",
+     "position": [
+      0.481,
+      -0.596,
+      0.037,
+      0.3141592653589793
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Lodge4": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "301c3692eb57561572fe283aac80c127b9a48c11b20a82d8e8bd51da9915cfff",
+   "name": "Reed lodge 4",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "nightMat",
+     "position": [
+      0.467,
+      2.038,
+      0.008,
+      0.0
+     ],
+     "extent": [
+      2.043,
+      0.83,
+      0.428
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "nightMatAccess",
+     "position": [
+      0.585,
+      1.043,
+      0.037,
+      0.0
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "seat",
+     "position": [
+      1.548,
+      -0.571,
+      0.036,
+      -2.0943951023931953
+     ],
+     "extent": [
+      0.552,
+      0.567,
+      1.142
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "seatAccess",
+     "position": [
+      0.842,
+      -1.019,
+      0.036,
+      -2.0943951023931953
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/4",
+     "role": "watchMarker",
+     "position": [
+      1.626,
+      0.399,
+      0.037,
+      -1.5707963267948966
+     ],
+     "extent": [
+      0.6,
+      0.613,
+      1.878
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/5",
+     "role": "watchMarkerAccess",
+     "position": [
+      1.626,
+      0.399,
+      0.037,
+      -1.5707963267948966
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Lodge5": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "d1e52f5461571ce692ce969256aa038639bbb5e9e46cbc2768bcede0114f6e67",
+   "name": "Reed lodge 5",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "cookingPot",
+     "position": [
+      0.0,
+      0.0,
+      0.636,
+      0.0
+     ],
+     "extent": [
+      0.946,
+      0.853,
+      1.211
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "cookingPotAccess",
+     "position": [
+      0.0,
+      -1.291,
+      0.037,
+      0.0
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "northSeat",
+     "position": [
+      1.239,
+      0.612,
+      0.035,
+      -1.5707963267948966
+     ],
+     "extent": [
+      0.542,
+      0.56,
+      1.055
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "northSeatAccess",
+     "position": [
+      1.015,
+      1.628,
+      0.039,
+      -1.5707963267948966
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/4",
+     "role": "southSeat",
+     "position": [
+      1.239,
+      -0.391,
+      0.037,
+      -1.5707963267948966
+     ],
+     "extent": [
+      0.542,
+      0.56,
+      1.055
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/5",
+     "role": "southSeatAccess",
+     "position": [
+      1.211,
+      -1.481,
+      0.036,
+      -1.5707963267948966
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Lodge6": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "953094ad94157a883ef32f991f06efa93707e7d48cfe89f0b30e9fe664f7a2ce",
+   "name": "Reed lodge 6",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "splicingIdle",
+     "position": [
+      -0.505,
+      -0.273,
+      0.037,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.749,
+      0.646,
+      1.882
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "splicingIdleAccess",
+     "position": [
+      -0.505,
+      -0.273,
+      0.037,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "cordageContainer",
+     "position": [
+      0.343,
+      2.353,
+      0.754,
+      0.0
+     ],
+     "extent": [
+      0.953,
+      0.462,
+      0.777
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "cordageContainerAccess",
+     "position": [
+      0.267,
+      1.397,
+      0.036,
+      0.0
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/4",
+     "role": "sleepingMat",
+     "position": [
+      1.844,
+      0.095,
+      0.349,
+      0.0
+     ],
+     "extent": [
+      0.833,
+      2.078,
+      0.472
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/5",
+     "role": "sleepingMatAccess",
+     "position": [
+      0.746,
+      0.24,
+      0.038,
+      0.0
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Lodge7": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "091f86acb1025223aed8645d5f70379a7a11eae45ae65d0d1d4d497bce415985",
+   "name": "Reed lodge 7",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "bedroll",
+     "position": [
+      -1.743,
+      -0.235,
+      0.037,
+      0.0
+     ],
+     "extent": [
+      0.835,
+      2.046,
+      0.387
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "bedrollAccess",
+     "position": [
+      -0.658,
+      -0.093,
+      0.037,
+      0.0
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "ingredientContainer",
+     "position": [
+      1.991,
+      0.194,
+      0.638,
+      -1.5707963267948966
+     ],
+     "extent": [
+      1.117,
+      0.495,
+      0.783
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "ingredientContainerAccess",
+     "position": [
+      1.023,
+      0.205,
+      0.036,
+      -1.5707963267948966
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Lodge8": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "994f08fdc226fb0ef38d451e677bd9df24d7405ebbffe7e520f94d53e26d2993",
+   "name": "Reed lodge 8",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "shavingIdle",
+     "position": [
+      1.029,
+      0.394,
+      0.035,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.642,
+      0.646,
+      1.865
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "shavingIdleAccess",
+     "position": [
+      1.029,
+      0.394,
+      0.036,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "stool",
+     "position": [
+      0.149,
+      -1.264,
+      0.036,
+      0.0
+     ],
+     "extent": [
+      0.624,
+      0.606,
+      0.644
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "stoolAccess",
+     "position": [
+      -0.873,
+      -1.329,
+      0.037,
+      0.0
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/4",
+     "role": "sleepingMat",
+     "position": [
+      1.968,
+      -0.071,
+      0.035,
+      0.0
+     ],
+     "extent": [
+      0.822,
+      2.043,
+      0.405
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/5",
+     "role": "sleepingMatAccess",
+     "position": [
+      0.987,
+      -0.519,
+      0.036,
+      0.0
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Lodge9": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "c5bf46877497742d9cb89e69e6736f6ca6727419560c366d601d80a17dc5c21d",
+   "name": "Reed lodge 9",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "nightBerth",
+     "position": [
+      1.765,
+      0.408,
+      0.035,
+      0.0
+     ],
+     "extent": [
+      0.893,
+      2.105,
+      0.64
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "nightBerthAccess",
+     "position": [
+      0.681,
+      0.397,
+      0.037,
+      0.0
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "watchMarker",
+     "position": [
+      -1.322,
+      -0.778,
+      0.036,
+      2.0943951023931953
+     ],
+     "extent": [
+      0.717,
+      0.593,
+      1.88
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "watchMarkerAccess",
+     "position": [
+      -1.322,
+      -0.778,
+      0.036,
+      2.0943951023931953
+     ],
+     "extent": [
+      0.923,
+      0.923,
+      1.868
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home14": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "c56d402c8bf5c2e7cb7208dbfa37e5d9f63a493ede64e68985d3071c0363e17c",
+   "name": "Tenement 14",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "single bed",
+     "position": [
+      -4.707000000000001,
+      2.415,
+      0.018,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -4.707000000000001,
+      1.436,
+      0.018,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "harness idle",
+     "position": [
+      -0.53,
+      -1.7690000000000001,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.773,
+      0.731,
+      1.841
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home15": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "4582a270ed4ed993bb621461d44a53545f80f04b6ebbc25d548f05e2b3f6906e",
+   "name": "Tenement 15",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "bed",
+     "position": [
+      -1.4920000000000002,
+      -2.4160000000000004,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -1.4920000000000002,
+      -1.4370000000000003,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "candle dipping idle",
+     "position": [
+      -0.4950000000000001,
+      -1.7690000000000001,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.773,
+      0.731,
+      1.841
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home16": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "a61923e09ab97f53d1d9c72744bde2793419ce92ff0d2bd0b62cb817eded9fbb",
+   "name": "Tenement 16",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "berth",
+     "position": [
+      -1.7390000000000003,
+      -0.8160000000000001,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -0.17500000000000027,
+      -0.8160000000000001,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "scribe seat",
+     "position": [
+      -4.495000000000001,
+      -0.606,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.773,
+      0.731,
+      1.841
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "writing idle",
+     "position": [
+      -3.435000000000001,
+      -0.606,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.773,
+      0.731,
+      1.841
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home17": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "1a954af38b4659a3981d7934422419466694a67890158f4c1a41f9c2f5b0bfd4",
+   "name": "Tenement 17",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "beds",
+     "position": [
+      -3.0920000000000005,
+      -2.4160000000000004,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -3.0920000000000005,
+      -1.4370000000000003,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "storage chest",
+     "position": [
+      0.869,
+      -2.454,
+      3.419,
+      0.0
+     ],
+     "extent": [
+      0.562,
+      0.722,
+      0.972
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home18": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "60a8a260103bf5f6bf9d8c4586e9f0377f135ee38d65462cc6541d929f1249e4",
+   "name": "Tenement 18",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "berth",
+     "position": [
+      -4.692,
+      -2.4160000000000004,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -4.692,
+      -1.4370000000000003,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "buyer seat",
+     "position": [
+      -4.755000000000001,
+      -1.7690000000000001,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.773,
+      0.731,
+      1.841
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "sample container",
+     "position": [
+      5.211,
+      -2.454,
+      0.019,
+      0.0
+     ],
+     "extent": [
+      0.562,
+      0.722,
+      0.972
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home19": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "bc497fdb03db34c0569d2dc4bfc224e559171fd1ecdc1dd62c7146eff369610c",
+   "name": "Tenement 19",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "berth",
+     "position": [
+      -3.0920000000000005,
+      -2.4160000000000004,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -3.0920000000000005,
+      -1.4370000000000003,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "stool",
+     "position": [
+      -0.627,
+      -1.6290000000000002,
+      3.4099999999999997,
+      0.0
+     ],
+     "extent": [
+      0.782,
+      0.743,
+      1.87
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "needlework idle",
+     "position": [
+      1.252,
+      -1.6290000000000002,
+      3.4099999999999997,
+      0.0
+     ],
+     "extent": [
+      0.782,
+      0.743,
+      1.87
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home20": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "07d0d8330ed091af424267ea9082ca47c4d914bda7cb6d7ce88c46e842e106a2",
+   "name": "Tenement 20",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "beds",
+     "position": [
+      -0.13900000000000068,
+      -4.016000000000001,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -0.13900000000000068,
+      -3.037000000000001,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "cupboard container",
+     "position": [
+      0.869,
+      -4.054,
+      0.019,
+      0.0
+     ],
+     "extent": [
+      0.562,
+      0.722,
+      0.972
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home21": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "68a2670b47e13f0c9b4990041e875661390c5c0a5b94d54559c684cfa60c2410",
+   "name": "Tenement 21",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "berth",
+     "position": [
+      -3.0920000000000005,
+      -2.4160000000000004,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -3.0920000000000005,
+      -1.4370000000000003,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "baking station",
+     "position": [
+      -3.1550000000000007,
+      -1.7690000000000001,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.773,
+      0.731,
+      1.841
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "prep idle",
+     "position": [
+      -2.0950000000000006,
+      -1.7690000000000001,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.773,
+      0.731,
+      1.841
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home22": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "3e14a385e4f1ba190c49b5177dc61bab158171d423c17e5bc3f4f772b4688af0",
+   "name": "Tenement 22",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "bedroll",
+     "position": [
+      3.0060000000000007,
+      0.8150000000000001,
+      0.018,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      1.4420000000000006,
+      0.8150000000000001,
+      0.018,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "stitching marker",
+     "position": [
+      -1.8350000000000004,
+      -0.606,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.773,
+      0.731,
+      1.841
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home23": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "5c2de8d8e29dd60ffa57df7d1921a54a768e7211181aaa0410a01adcff7cd34b",
+   "name": "Tenement 23",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "bed",
+     "position": [
+      -3.0920000000000005,
+      -0.8160000000000001,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -1.5280000000000005,
+      -0.8160000000000001,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "dispatch container",
+     "position": [
+      4.152000000000001,
+      -0.749,
+      3.419,
+      0.0
+     ],
+     "extent": [
+      0.562,
+      0.722,
+      0.972
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home24": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "be3eb03741605e32c8974ce7cf66174554b30c7bb3a9ec380afba2cea2e1beef",
+   "name": "Tenement 24",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "bedroll",
+     "position": [
+      -1.472,
+      -0.8160000000000001,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      0.09200000000000008,
+      -0.8160000000000001,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "seat",
+     "position": [
+      -0.030000000000000027,
+      -0.637,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.773,
+      0.731,
+      1.841
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home25": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "119e0d50d31251cce13fb6c4f458e5d30a300417730ad207867d12a9de40d4a1",
+   "name": "Tenement 25",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "berth",
+     "position": [
+      -3.0920000000000005,
+      -2.4160000000000004,
+      6.818,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -3.0920000000000005,
+      -1.4370000000000003,
+      6.818,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "clerk seat",
+     "position": [
+      -0.627,
+      -1.6290000000000002,
+      3.4099999999999997,
+      0.0
+     ],
+     "extent": [
+      0.782,
+      0.743,
+      1.87
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "ledger container",
+     "position": [
+      0.869,
+      -2.454,
+      3.419,
+      0.0
+     ],
+     "extent": [
+      0.562,
+      0.722,
+      0.972
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home26": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "9914e54b478ad4c2d64afe446dc1117062d344abfd569c063d2fe0cb9ac3f463",
+   "name": "Tenement 26",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "berth",
+     "position": [
+      -3.0920000000000005,
+      -2.4160000000000004,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -3.0920000000000005,
+      -1.4370000000000003,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "grinding station",
+     "position": [
+      -3.1550000000000007,
+      -1.7690000000000001,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.773,
+      0.731,
+      1.841
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "grain container",
+     "position": [
+      3.6110000000000007,
+      -2.454,
+      0.019,
+      0.0
+     ],
+     "extent": [
+      0.562,
+      0.722,
+      0.972
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home27": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "5f05c8a34ea7c0bd884641b860f64491ba9bfa21244750c59d0b2c1e82db147a",
+   "name": "Tenement 27",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "berth",
+     "position": [
+      -3.0920000000000005,
+      -2.4160000000000004,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -3.0920000000000005,
+      -1.4370000000000003,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "stool",
+     "position": [
+      -3.1550000000000007,
+      -1.7690000000000001,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.773,
+      0.731,
+      1.841
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "splicing idle",
+     "position": [
+      -2.0950000000000006,
+      -1.7690000000000001,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.773,
+      0.731,
+      1.841
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home28": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "264def94e127101bb1f72d94794f1e86c06956cfc92a20edb0186251bbcf2fec",
+   "name": "Tenement 28",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "berth",
+     "position": [
+      -4.692,
+      -2.4160000000000004,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -4.692,
+      -1.4370000000000003,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "dining seats",
+     "position": [
+      -4.755000000000001,
+      -1.7690000000000001,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.773,
+      0.731,
+      1.841
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "meal idles",
+     "position": [
+      -3.6950000000000007,
+      -1.7690000000000001,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.773,
+      0.731,
+      1.841
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home29": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "c3fdcb620ca1b995763f077df3d54929ff1dc0f1743a5d44795a6f21bd5b57e1",
+   "name": "Tenement 29",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "bedroll",
+     "position": [
+      -1.472,
+      -0.8160000000000001,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      0.09200000000000008,
+      -0.8160000000000001,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "personal chest",
+     "position": [
+      2.552,
+      -0.749,
+      3.419,
+      0.0
+     ],
+     "extent": [
+      0.562,
+      0.722,
+      0.972
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home30": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "f589aea8fcf020cb8a08947fb46c761ddc02a2ef829d2630df213eeaed81e5f6",
+   "name": "Tenement 30",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "bed",
+     "position": [
+      1.4609999999999996,
+      -2.4160000000000004,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      1.4609999999999996,
+      -1.4370000000000003,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "oil container",
+     "position": [
+      0.869,
+      -2.454,
+      0.019,
+      0.0
+     ],
+     "extent": [
+      0.562,
+      0.722,
+      0.972
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home31": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "4240974995a1c1cbb18dfbbeadd88ec86d84b2db3645f6c253437f9d2ab677ec",
+   "name": "Tenement 31",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "berth",
+     "position": [
+      -3.0920000000000005,
+      -0.8160000000000001,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -1.5280000000000005,
+      -0.8160000000000001,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "writing seats",
+     "position": [
+      -2.8950000000000005,
+      -0.606,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.773,
+      0.731,
+      1.841
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "scribe markers",
+     "position": [
+      -1.8350000000000004,
+      -0.606,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.773,
+      0.731,
+      1.841
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home32": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "821f8d06ddfed3b82684af472c832cd7ab2cecc3c8a57785766a7df6c4535a80",
+   "name": "Tenement 32",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "bunks",
+     "position": [
+      -3.0920000000000005,
+      -2.4160000000000004,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -3.0920000000000005,
+      -1.4370000000000003,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "armour container",
+     "position": [
+      3.6110000000000007,
+      -2.454,
+      3.419,
+      0.0
+     ],
+     "extent": [
+      0.562,
+      0.722,
+      0.972
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home33": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "c4cad19efecd6b2743d74e1d85d1b79cd31660e5d7474a7401724430dee78d53",
+   "name": "Tenement 33",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "berth",
+     "position": [
+      -3.0920000000000005,
+      -2.4160000000000004,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -3.0920000000000005,
+      -1.4370000000000003,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "cargo container",
+     "position": [
+      0.869,
+      -2.454,
+      0.019,
+      0.0
+     ],
+     "extent": [
+      0.562,
+      0.722,
+      0.972
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "packing marker",
+     "position": [
+      -2.0950000000000006,
+      -1.7690000000000001,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.773,
+      0.731,
+      1.841
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home34": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "2be3e9a8aebbba9e3d4f20043e6d349851c50bc51fa7a33de39ab4f69675ffd0",
+   "name": "Tenement 34",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "berth",
+     "position": [
+      -0.13900000000000068,
+      -2.4160000000000004,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -0.13900000000000068,
+      -1.4370000000000003,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "stool",
+     "position": [
+      -3.1550000000000007,
+      -1.7690000000000001,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.773,
+      0.731,
+      1.841
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "weaving marker",
+     "position": [
+      -2.0950000000000006,
+      -1.7690000000000001,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.773,
+      0.731,
+      1.841
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home35": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "96019283c9a929c4361ed34a81f86c0a20908a6a75012e883b2e2416c7f3b744",
+   "name": "Tenement 35",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "berth",
+     "position": [
+      -1.572,
+      -2.4160000000000004,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -1.572,
+      -1.4370000000000003,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "twine container",
+     "position": [
+      2.011,
+      -2.454,
+      0.019,
+      0.0
+     ],
+     "extent": [
+      0.562,
+      0.722,
+      0.972
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "repair marker",
+     "position": [
+      -0.4950000000000001,
+      -1.7690000000000001,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.773,
+      0.731,
+      1.841
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home36": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "d78a9707e04814d5a0b672e599da71e816b8e5797100d861bb4861b2672e7b0c",
+   "name": "Tenement 36",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "berth",
+     "position": [
+      -3.0920000000000005,
+      -0.8160000000000001,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -1.5280000000000005,
+      -0.8160000000000001,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "reader seat",
+     "position": [
+      -0.627,
+      -0.7840000000000001,
+      3.4099999999999997,
+      0.0
+     ],
+     "extent": [
+      0.782,
+      0.743,
+      1.87
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "study marker",
+     "position": [
+      1.252,
+      -0.7840000000000001,
+      3.4099999999999997,
+      0.0
+     ],
+     "extent": [
+      0.782,
+      0.743,
+      1.87
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home37": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "e2eb5ad9ce827f867aea0e260070361aaf577f1001b0c5cfecbd84bd41e81542",
+   "name": "Tenement 37",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "berth",
+     "position": [
+      -3.0920000000000005,
+      -0.8160000000000001,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -1.5280000000000005,
+      -0.8160000000000001,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "stool",
+     "position": [
+      3.130000000000001,
+      -0.606,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.773,
+      0.731,
+      1.841
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "leatherworking idle",
+     "position": [
+      2.0700000000000007,
+      -0.606,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.773,
+      0.731,
+      1.841
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home38": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "16f7095d121db36bfe41aee714c81c02616ffcf6ce25bfd5b2af4a334ca78306",
+   "name": "Tenement 38",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "bed",
+     "position": [
+      -3.0920000000000005,
+      -0.8160000000000001,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -1.5280000000000005,
+      -0.8160000000000001,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "food container",
+     "position": [
+      4.152000000000001,
+      -0.749,
+      3.419,
+      0.0
+     ],
+     "extent": [
+      0.562,
+      0.722,
+      0.972
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home39": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "7e646f997c107c9653d83fdf46fb2d8187e0c462c8c4335bfb5dcff22bf38309",
+   "name": "Tenement 39",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "seat",
+     "position": [
+      -1.5550000000000002,
+      -0.606,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.773,
+      0.731,
+      1.841
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "fish container",
+     "position": [
+      -1.8590000000000002,
+      0.782,
+      0.019,
+      0.0
+     ],
+     "extent": [
+      0.562,
+      0.722,
+      0.972
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home40": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "4aa013ffafa9c0b93ca5606111e0a96c0e82a609db1a2335603c033d70c91aa9",
+   "name": "Tenement 40",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "bedroll",
+     "position": [
+      3.1140000000000008,
+      0.8150000000000001,
+      0.018,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      1.5500000000000007,
+      0.8150000000000001,
+      0.018,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "linen container",
+     "position": [
+      -3.4590000000000005,
+      0.782,
+      0.019,
+      0.0
+     ],
+     "extent": [
+      0.562,
+      0.722,
+      0.972
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Home41": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "a283ffb849dd74287f894cf82aad8354a96bb9d726d440203d4e817caa6d9a48",
+   "name": "Tenement 41",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "beds",
+     "position": [
+      -3.0920000000000005,
+      -0.8160000000000001,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -1.5280000000000005,
+      -0.8160000000000001,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "wraps chest",
+     "position": [
+      4.152000000000001,
+      -0.749,
+      3.419,
+      0.0
+     ],
+     "extent": [
+      0.562,
+      0.722,
+      0.972
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "HomeWeaver": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "2f70e06f74945bd79c18d99df5ed6ab275ce4fc9aff329822cd804c3d6427896",
+   "name": "Weaver",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "berth",
+     "position": [
+      -3.0920000000000005,
+      -0.8160000000000001,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -1.5280000000000005,
+      -0.8160000000000001,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "weaving idle",
+     "position": [
+      3.3240000000000007,
+      -0.606,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.773,
+      0.731,
+      1.841
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "stool",
+     "position": [
+      2.2640000000000007,
+      -0.606,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.773,
+      0.731,
+      1.841
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/4",
+     "role": "loom",
+     "position": [
+      3.315,
+      0.454,
+      0.021,
+      0.0
+     ],
+     "extent": [
+      1.352,
+      1.036,
+      1.835
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "HomeDyer": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "1bfeb1f6103483fe232c902606b75529d175b70ade348b0e636b722a122271d8",
+   "name": "Dyer",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "berth",
+     "position": [
+      -3.0920000000000005,
+      -0.8160000000000001,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -1.5280000000000005,
+      -0.8160000000000001,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "stirring idle",
+     "position": [
+      2.063,
+      -0.674,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.773,
+      0.731,
+      1.841
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "ingredient container",
+     "position": [
+      4.152000000000001,
+      -0.749,
+      3.419,
+      0.0
+     ],
+     "extent": [
+      0.562,
+      0.722,
+      0.972
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/4",
+     "role": "kettle",
+     "position": [
+      3.432,
+      -0.729,
+      0.339,
+      0.0
+     ],
+     "extent": [
+      0.488,
+      0.488,
+      0.481
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "HomeCompany": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "48ab153435b6391a79c62886332695e962b49b4ed489c7e6d6984eab0dced9ac",
+   "name": "Company",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "berth",
+     "position": [
+      -3.0920000000000005,
+      -2.4160000000000004,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -3.0920000000000005,
+      -1.4370000000000003,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "Company mage",
+     "position": [
+      2.615,
+      -2.351,
+      0.021,
+      0.0
+     ],
+     "extent": [
+      0.891,
+      0.879,
+      1.831
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "client",
+     "position": [
+      2.567,
+      -0.658,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.921,
+      0.92,
+      1.831
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/4",
+     "role": "spell inventory",
+     "position": [
+      4.284,
+      -2.421,
+      0.021,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.569,
+      0.658,
+      0.879
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/5",
+     "role": "vault door",
+     "position": [
+      -1.65,
+      -1.903,
+      0.049,
+      -1.5707963267948966
+     ],
+     "extent": [
+      1.472,
+      0.159,
+      2.149
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/6",
+     "role": "evidence chest",
+     "position": [
+      -3.819,
+      -1.902,
+      0.026,
+      -1.5707963267948966
+     ],
+     "extent": [
+      1.067,
+      0.639,
+      0.857
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/7",
+     "role": "guard",
+     "position": [
+      -0.673,
+      -1.573,
+      0.037,
+      0.0
+     ],
+     "extent": [
+      0.881,
+      0.881,
+      1.831
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "HomeHerbalist": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "3ce492aeaba82689a1fe8afcc85f031178bd4151380a357c4085796e4fdc0aa4",
+   "name": "Herbalist",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "single bed",
+     "position": [
+      -1.7390000000000003,
+      -2.4160000000000004,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.053,
+      0.858,
+      1.249
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -1.7390000000000003,
+      -1.4370000000000003,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.86
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "herbalist vendor",
+     "position": [
+      -1.558,
+      -0.301,
+      0.021,
+      3.141592653589793
+     ],
+     "extent": [
+      0.879,
+      0.884,
+      1.839
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "buyer",
+     "position": [
+      -1.517,
+      -2.246,
+      0.021,
+      0.0
+     ],
+     "extent": [
+      0.928,
+      0.917,
+      1.839
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/4",
+     "role": "vendor inventory container",
+     "position": [
+      -3.84,
+      -2.371,
+      0.024,
+      0.0
+     ],
+     "extent": [
+      1.07,
+      0.716,
+      0.966
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/5",
+     "role": "alchemy laboratory station",
+     "position": [
+      5.321,
+      -1.179,
+      0.03,
+      1.5707963267948966
+     ],
+     "extent": [
+      2.021,
+      1.089,
+      2.011
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/6",
+     "role": "alchemist",
+     "position": [
+      4.032,
+      -1.136,
+      0.021,
+      -1.5707963267948966
+     ],
+     "extent": [
+      0.912,
+      0.91,
+      1.836
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/7",
+     "role": "observer",
+     "position": [
+      3.124,
+      0.117,
+      0.021,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.836
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/8",
+     "role": "private container",
+     "position": [
+      0.137,
+      -2.526,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      1.078,
+      0.654,
+      0.871
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "BathInn": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "d4d8d663509126efeaf7bbda7bf40454534a30b776e0d6c40e6dc6baebcf1f24",
+   "name": "Bathhouse",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "till",
+     "position": [
+      0.42,
+      1.296,
+      1.034,
+      0.0
+     ],
+     "extent": [
+      0.651,
+      0.362,
+      0.461
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "guest-bed",
+     "position": [
+      -2.574,
+      1.589,
+      3.411,
+      1.5707963267948966
+     ],
+     "extent": [
+      2.068,
+      0.916,
+      1.142
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "host-bed",
+     "position": [
+      -4.837,
+      2.017,
+      3.411,
+      0.0
+     ],
+     "extent": [
+      2.075,
+      1.033,
+      1.092
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "changing-bench",
+     "position": [
+      -1.407,
+      -2.078,
+      0.014,
+      0.0
+     ],
+     "extent": [
+      1.637,
+      0.484,
+      0.835
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/4",
+     "role": "clothing-container",
+     "position": [
+      -0.064,
+      -2.218,
+      0.012,
+      0.0
+     ],
+     "extent": [
+      0.611,
+      0.531,
+      0.894
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/5",
+     "role": "linen-storage",
+     "position": [
+      5.604,
+      -1.417,
+      3.417,
+      0.0
+     ],
+     "extent": [
+      0.723,
+      1.286,
+      1.649
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/6",
+     "role": "cooking-pot",
+     "position": [
+      -1.342,
+      1.795,
+      0.141,
+      0.0
+     ],
+     "extent": [
+      0.654,
+      0.489,
+      0.724
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/7",
+     "role": "dining-table",
+     "position": [
+      4.618,
+      -1.374,
+      0.012,
+      0.0
+     ],
+     "extent": [
+      1.47,
+      0.662,
+      0.82
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/8",
+     "role": "chair",
+     "position": [
+      3.6240000000000006,
+      -1.374,
+      0.012,
+      0.0
+     ],
+     "extent": [
+      0.467,
+      0.522,
+      1.214
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/9",
+     "role": "chair",
+     "position": [
+      5.612,
+      -1.374,
+      0.012,
+      0.0
+     ],
+     "extent": [
+      0.467,
+      0.522,
+      1.214
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/10",
+     "role": "innkeeper-access",
+     "position": [
+      0.423,
+      2.093,
+      0.015,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.859
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/11",
+     "role": "customer-access",
+     "position": [
+      0.443,
+      0.342,
+      0.015,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.859
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/12",
+     "role": "cook-access",
+     "position": [
+      -1.344,
+      0.871,
+      0.015,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.859
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/13",
+     "role": "bather-access",
+     "position": [
+      -1.639,
+      -1.234,
+      0.015,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.859
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/14",
+     "role": "attendant-access",
+     "position": [
+      -0.396,
+      -1.279,
+      0.015,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.859
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/15",
+     "role": "guest-access",
+     "position": [
+      -1.614,
+      0.951,
+      3.415,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.859
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/16",
+     "role": "host-access",
+     "position": [
+      -4.819,
+      0.951,
+      3.415,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.859
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/17",
+     "role": "linen-access",
+     "position": [
+      4.349,
+      -1.419,
+      3.415,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.859
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "SmithyShop": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "c5722257aed7b63db2d03421d147575e06eb9ca5a706f97f0b5a7308c74bcdd2",
+   "name": "Smithy",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "Forge",
+     "position": [
+      -3.359000000000001,
+      -0.5,
+      0.139,
+      -1.5707963267948966
+     ],
+     "extent": [
+      1.807,
+      1.24,
+      1.595
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/0/access",
+     "role": "Forge access",
+     "position": [
+      -1.8090000000000006,
+      -0.5,
+      0.017,
+      0.0
+     ],
+     "extent": [
+      0.9142857142857143,
+      0.9142857142857143,
+      1.8285714285714285
+     ],
+     "kind": "actor",
+     "advisory": true,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "Wheel",
+     "position": [
+      -3.250000000000001,
+      2.1,
+      0.017,
+      3.141592653589793
+     ],
+     "extent": [
+      1.229,
+      0.86,
+      1.57
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1/access",
+     "role": "Wheel access",
+     "position": [
+      -2.081000000000001,
+      1.6380000000000001,
+      0.016,
+      0.0
+     ],
+     "extent": [
+      0.9142857142857143,
+      0.9142857142857143,
+      1.8285714285714285
+     ],
+     "kind": "actor",
+     "advisory": true,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "Armour",
+     "position": [
+      3.1180000000000008,
+      2.2390000000000003,
+      0.014,
+      3.141592653589793
+     ],
+     "extent": [
+      1.73,
+      0.777,
+      1.461
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2/access",
+     "role": "Armour access",
+     "position": [
+      3.4690000000000007,
+      1.229,
+      0.011,
+      0.0
+     ],
+     "extent": [
+      0.9142857142857143,
+      0.9142857142857143,
+      1.8285714285714285
+     ],
+     "kind": "actor",
+     "advisory": true,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "Fuel",
+     "position": [
+      0.0,
+      2.4080000000000004,
+      0.568,
+      3.141592653589793
+     ],
+     "extent": [
+      0.754,
+      0.351,
+      0.905
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3/access",
+     "role": "Fuel access",
+     "position": [
+      0.0,
+      1.5260000000000002,
+      0.016,
+      0.0
+     ],
+     "extent": [
+      0.9142857142857143,
+      0.9142857142857143,
+      1.8285714285714285
+     ],
+     "kind": "actor",
+     "advisory": true,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/4",
+     "role": "Sales",
+     "position": [
+      2.4790000000000005,
+      -1.6064999999999998,
+      1.061,
+      -1.5707963267948966
+     ],
+     "extent": [
+      0.657,
+      0.404,
+      0.327
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/4/access",
+     "role": "Sales access",
+     "position": [
+      3.338000000000001,
+      -1.4194999999999998,
+      0.015,
+      0.0
+     ],
+     "extent": [
+      0.9142857142857143,
+      0.9142857142857143,
+      1.8285714285714285
+     ],
+     "kind": "actor",
+     "advisory": true,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "CouncilSeat": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "90f1392b9619f06e4c79ee7e0c147f10ca2f127b3bf1e8cf28ccd7189a205df5",
+   "name": "Governor",
+   "slots": [
+    {
+     "id": "objects/merchantDesk",
+     "role": "merchantDesk",
+     "position": [
+      -5.41,
+      0.0,
+      0.0131,
+      0.0
+     ],
+     "extent": [
+      0.715,
+      1.71,
+      1.12
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "objects/dispatchDesk",
+     "role": "dispatchDesk",
+     "position": [
+      -15.8,
+      -7.94,
+      0.0,
+      0.0
+     ],
+     "extent": [
+      0.78,
+      1.61,
+      1.18
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "objects/copyDesk",
+     "role": "copyDesk",
+     "position": [
+      -15.92,
+      -11.45,
+      0.0,
+      0.0
+     ],
+     "extent": [
+      0.84,
+      1.83,
+      1.12
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "objects/correspondenceDesk",
+     "role": "correspondenceDesk",
+     "position": [
+      -15.75,
+      -10.61,
+      4.0811,
+      0.0
+     ],
+     "extent": [
+      0.79,
+      1.56,
+      1.32
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "objects/minutesCabinet",
+     "role": "minutesCabinet",
+     "position": [
+      -14.66,
+      3.68,
+      4.08,
+      0.0
+     ],
+     "extent": [
+      1.86,
+      0.77,
+      1.7
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "objects/visitorSeats",
+     "role": "visitorSeats",
+     "position": [
+      15.92,
+      -10.42,
+      0.0,
+      0.0
+     ],
+     "extent": [
+      0.93,
+      2.84,
+      1.62
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "objects/receivingDesk",
+     "role": "receivingDesk",
+     "position": [
+      15.91,
+      -10.36,
+      4.0811,
+      0.0
+     ],
+     "extent": [
+      0.79,
+      1.99,
+      1.14
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "objects/councilSeat1",
+     "role": "councilSeat1",
+     "position": [
+      -3.2,
+      2.69,
+      4.0941,
+      0.0
+     ],
+     "extent": [
+      1.04,
+      0.96,
+      1.48
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "objects/councilSeat2",
+     "role": "councilSeat2",
+     "position": [
+      -1.6,
+      2.69,
+      4.0931,
+      0.0
+     ],
+     "extent": [
+      1.04,
+      0.96,
+      1.48
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "objects/councilSeat3",
+     "role": "councilSeat3",
+     "position": [
+      0.0,
+      2.69,
+      4.0931,
+      0.0
+     ],
+     "extent": [
+      1.04,
+      0.96,
+      1.48
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "objects/councilSeat4",
+     "role": "councilSeat4",
+     "position": [
+      1.6,
+      2.69,
+      4.0931,
+      0.0
+     ],
+     "extent": [
+      1.04,
+      0.96,
+      1.48
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "objects/councilSeat5",
+     "role": "councilSeat5",
+     "position": [
+      3.2,
+      2.69,
+      4.0921,
+      0.0
+     ],
+     "extent": [
+      1.04,
+      0.96,
+      1.48
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {
+     "objects/dispatchDesk": [
+      {
+       "part": "0/CouncilSeat/hull-1",
+       "intersections": 0,
+       "baseContacts": 1,
+       "riseMm": 1
+      }
+     ],
+     "objects/copyDesk": [
+      {
+       "part": "0/CouncilSeat/hull-1",
+       "intersections": 0,
+       "baseContacts": 2,
+       "riseMm": 1
+      }
+     ],
+     "objects/minutesCabinet": [
+      {
+       "part": "0/CouncilSeat/hull-3",
+       "intersections": 0,
+       "baseContacts": 1,
+       "riseMm": 1
+      }
+     ],
+     "objects/visitorSeats": [
+      {
+       "part": "0/CouncilSeat/hull-2",
+       "intersections": 0,
+       "baseContacts": 1,
+       "riseMm": 1
+      }
+     ]
+    },
+    "render": {
+     "objects/merchantDesk": [
+      {
+       "part": "0/CouncilSeat/freestone",
+       "intersections": 0,
+       "baseContacts": 84,
+       "riseMm": 3
+      }
+     ],
+     "objects/dispatchDesk": [
+      {
+       "part": "0/CouncilSeat/flags",
+       "intersections": 0,
+       "baseContacts": 12,
+       "riseMm": 1
+      }
+     ],
+     "objects/copyDesk": [
+      {
+       "part": "0/CouncilSeat/flags",
+       "intersections": 0,
+       "baseContacts": 22,
+       "riseMm": 1
+      }
+     ],
+     "objects/correspondenceDesk": [
+      {
+       "part": "0/CouncilSeat/flags",
+       "intersections": 0,
+       "baseContacts": 2,
+       "riseMm": 3
+      }
+     ],
+     "objects/minutesCabinet": [
+      {
+       "part": "0/CouncilSeat/flags",
+       "intersections": 0,
+       "baseContacts": 7,
+       "riseMm": 2
+      }
+     ],
+     "objects/visitorSeats": [
+      {
+       "part": "0/CouncilSeat/flags",
+       "intersections": 0,
+       "baseContacts": 28,
+       "riseMm": 1
+      }
+     ],
+     "objects/receivingDesk": [
+      {
+       "part": "0/CouncilSeat/flags",
+       "intersections": 0,
+       "baseContacts": 6,
+       "riseMm": 3
+      }
+     ],
+     "objects/councilSeat1": [
+      {
+       "part": "0/CouncilSeat/freestone",
+       "intersections": 0,
+       "baseContacts": 64,
+       "riseMm": 2
+      }
+     ],
+     "objects/councilSeat2": [
+      {
+       "part": "0/CouncilSeat/freestone",
+       "intersections": 0,
+       "baseContacts": 97,
+       "riseMm": 3
+      }
+     ],
+     "objects/councilSeat3": [
+      {
+       "part": "0/CouncilSeat/freestone",
+       "intersections": 0,
+       "baseContacts": 174,
+       "riseMm": 3
+      }
+     ],
+     "objects/councilSeat4": [
+      {
+       "part": "0/CouncilSeat/freestone",
+       "intersections": 0,
+       "baseContacts": 98,
+       "riseMm": 2
+      }
+     ],
+     "objects/councilSeat5": [
+      {
+       "part": "0/CouncilSeat/freestone",
+       "intersections": 0,
+       "baseContacts": 109,
+       "riseMm": 3
+      }
+     ]
+    }
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Dibellaseum": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "0946d420d9a75efe979f2dccc17f9e8167393a9da49457dc01c0c287b255f7e1",
+   "name": "Dibellaseum",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "DibellaShrine",
+     "position": [
+      0.0,
+      2.622,
+      0.235,
+      0.0
+     ],
+     "extent": [
+      1.304,
+      0.774,
+      1.843
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "DibellaShrineAccess",
+     "position": [
+      0.0,
+      1.549,
+      0.226,
+      0.0
+     ],
+     "extent": [
+      0.922,
+      0.922,
+      1.862
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "tomeContainer",
+     "position": [
+      -6.594,
+      -1.882,
+      0.0,
+      1.5707963267948966
+     ],
+     "extent": [
+      1.27,
+      0.707,
+      1.344
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "tomeContainerAccess",
+     "position": [
+      -5.642,
+      -1.846,
+      0.0,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.922,
+      0.922,
+      1.862
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/4",
+     "role": "spellIdle",
+     "position": [
+      -4.091,
+      -0.052,
+      0.0,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.591,
+      0.627,
+      1.88
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/5",
+     "role": "spellIdleAccess",
+     "position": [
+      -4.091,
+      -0.052,
+      0.0,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.922,
+      0.922,
+      1.862
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/6",
+     "role": "restorationIdle",
+     "position": [
+      -4.569,
+      1.904,
+      0.0,
+      -1.5707963267948966
+     ],
+     "extent": [
+      0.736,
+      0.664,
+      1.881
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/7",
+     "role": "restorationIdleAccess",
+     "position": [
+      -4.569,
+      1.904,
+      0.0,
+      -1.5707963267948966
+     ],
+     "extent": [
+      0.922,
+      0.922,
+      1.862
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/8",
+     "role": "choirSeat1",
+     "position": [
+      -1.24,
+      3.27,
+      3.404,
+      0.0
+     ],
+     "extent": [
+      0.627,
+      0.557,
+      1.163
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/9",
+     "role": "choirSeat1Access",
+     "position": [
+      -1.24,
+      2.403,
+      3.404,
+      0.0
+     ],
+     "extent": [
+      0.922,
+      0.922,
+      1.862
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/10",
+     "role": "choirSeat2",
+     "position": [
+      0.18,
+      3.27,
+      3.405,
+      0.0
+     ],
+     "extent": [
+      0.627,
+      0.557,
+      1.163
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/11",
+     "role": "choirSeat2Access",
+     "position": [
+      0.18,
+      2.403,
+      3.405,
+      0.0
+     ],
+     "extent": [
+      0.922,
+      0.922,
+      1.862
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/12",
+     "role": "musicIdle",
+     "position": [
+      1.75,
+      2.986,
+      3.404,
+      0.0
+     ],
+     "extent": [
+      0.7,
+      0.694,
+      1.881
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/13",
+     "role": "musicIdleAccess",
+     "position": [
+      1.75,
+      2.986,
+      3.404,
+      0.0
+     ],
+     "extent": [
+      0.922,
+      0.922,
+      1.862
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/14",
+     "role": "privatePrayer",
+     "position": [
+      -5.223,
+      2.515,
+      3.404,
+      0.0
+     ],
+     "extent": [
+      0.805,
+      0.79,
+      1.91
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/15",
+     "role": "privatePrayerAccess",
+     "position": [
+      -5.223,
+      2.515,
+      3.404,
+      0.0
+     ],
+     "extent": [
+      0.922,
+      0.922,
+      1.862
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {
+     "reserves/2": [
+      {
+       "part": "0/Dibellaseum/hull-123",
+       "intersections": 0,
+       "baseContacts": 1,
+       "riseMm": 1
+      }
+     ],
+     "reserves/3": [
+      {
+       "part": "0/Dibellaseum/hull-123",
+       "intersections": 0,
+       "baseContacts": 1,
+       "riseMm": 1
+      }
+     ],
+     "reserves/4": [
+      {
+       "part": "0/Dibellaseum/hull-123",
+       "intersections": 0,
+       "baseContacts": 1,
+       "riseMm": 1
+      }
+     ],
+     "reserves/5": [
+      {
+       "part": "0/Dibellaseum/hull-123",
+       "intersections": 0,
+       "baseContacts": 1,
+       "riseMm": 1
+      }
+     ],
+     "reserves/6": [
+      {
+       "part": "0/Dibellaseum/hull-123",
+       "intersections": 0,
+       "baseContacts": 1,
+       "riseMm": 1
+      }
+     ],
+     "reserves/7": [
+      {
+       "part": "0/Dibellaseum/hull-123",
+       "intersections": 0,
+       "baseContacts": 1,
+       "riseMm": 1
+      }
+     ]
+    },
+    "render": {
+     "reserves/2": [
+      {
+       "part": "0/Dibellaseum/patina",
+       "intersections": 0,
+       "baseContacts": 9,
+       "riseMm": 2
+      },
+      {
+       "part": "0/Dibellaseum/freestone",
+       "intersections": 0,
+       "baseContacts": 54,
+       "riseMm": 2
+      }
+     ],
+     "reserves/3": [
+      {
+       "part": "0/Dibellaseum/patina",
+       "intersections": 0,
+       "baseContacts": 13,
+       "riseMm": 2
+      },
+      {
+       "part": "0/Dibellaseum/freestone",
+       "intersections": 0,
+       "baseContacts": 30,
+       "riseMm": 2
+      }
+     ],
+     "reserves/4": [
+      {
+       "part": "0/Dibellaseum/freestone",
+       "intersections": 0,
+       "baseContacts": 32,
+       "riseMm": 2
+      }
+     ],
+     "reserves/5": [
+      {
+       "part": "0/Dibellaseum/freestone",
+       "intersections": 0,
+       "baseContacts": 44,
+       "riseMm": 2
+      }
+     ],
+     "reserves/6": [
+      {
+       "part": "0/Dibellaseum/patina",
+       "intersections": 0,
+       "baseContacts": 7,
+       "riseMm": 2
+      },
+      {
+       "part": "0/Dibellaseum/freestone",
+       "intersections": 0,
+       "baseContacts": 23,
+       "riseMm": 2
+      }
+     ],
+     "reserves/7": [
+      {
+       "part": "0/Dibellaseum/patina",
+       "intersections": 0,
+       "baseContacts": 13,
+       "riseMm": 2
+      },
+      {
+       "part": "0/Dibellaseum/freestone",
+       "intersections": 0,
+       "baseContacts": 37,
+       "riseMm": 2
+      }
+     ]
+    }
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Retreat": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "33a705152e45ecbeab8200a3b6846affc293275d0776a886d95cf4dd285447a5",
+   "name": "Cloister -1",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "singleBed",
+     "position": [
+      -1.458,
+      0.481,
+      0.026,
+      0.0
+     ],
+     "extent": [
+      2.069,
+      0.876,
+      1.065
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "singleBedAccess",
+     "position": [
+      -1.332,
+      -0.458,
+      0.027,
+      0.0
+     ],
+     "extent": [
+      0.922,
+      0.922,
+      1.862
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "prayerIdle",
+     "position": [
+      0.897,
+      -0.119,
+      0.0,
+      3.141592653589793
+     ],
+     "extent": [
+      0.724,
+      0.722,
+      1.896
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "prayerIdleAccess",
+     "position": [
+      0.897,
+      -0.119,
+      0.0,
+      3.141592653589793
+     ],
+     "extent": [
+      0.922,
+      0.922,
+      1.862
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {
+     "reserves/2": [
+      {
+       "part": "0/Retreat/hull-17",
+       "intersections": 0,
+       "baseContacts": 1,
+       "riseMm": 1
+      }
+     ],
+     "reserves/3": [
+      {
+       "part": "0/Retreat/hull-17",
+       "intersections": 0,
+       "baseContacts": 2,
+       "riseMm": 1
+      }
+     ]
+    },
+    "render": {
+     "reserves/2": [
+      {
+       "part": "0/Retreat/patina",
+       "intersections": 0,
+       "baseContacts": 9,
+       "riseMm": 2
+      },
+      {
+       "part": "0/Retreat/freestone",
+       "intersections": 0,
+       "baseContacts": 29,
+       "riseMm": 2
+      }
+     ],
+     "reserves/3": [
+      {
+       "part": "0/Retreat/patina",
+       "intersections": 0,
+       "baseContacts": 9,
+       "riseMm": 2
+      },
+      {
+       "part": "0/Retreat/freestone",
+       "intersections": 0,
+       "baseContacts": 31,
+       "riseMm": 2
+      }
+     ]
+    }
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Vesting": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "5a0f2a7ad53bbf78d41c0c820ef5027d87b14b1742c8dedff7d605ff2d40f9d7",
+   "name": "Cloister 1",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "linenContainer",
+     "position": [
+      2.321,
+      -0.342,
+      0.026,
+      1.5707963267948966
+     ],
+     "extent": [
+      1.102,
+      0.663,
+      0.937
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "linenContainerAccess",
+     "position": [
+      1.27,
+      -0.364,
+      0.027,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.922,
+      0.922,
+      1.862
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "changingIdle",
+     "position": [
+      1.402,
+      0.57,
+      0.028,
+      -1.5707963267948966
+     ],
+     "extent": [
+      0.591,
+      0.504,
+      1.894
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "changingIdleAccess",
+     "position": [
+      1.402,
+      0.57,
+      0.028,
+      -1.5707963267948966
+     ],
+     "extent": [
+      0.922,
+      0.922,
+      1.862
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "Custody": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "c8bc2c1871c2157d7d8d928db7c3fcd8d52d32ab57feb5062b3dcc11bf351784",
+   "name": "Jail",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "desk wicket",
+     "position": [
+      2.419,
+      -0.765,
+      0.012,
+      0.0
+     ],
+     "extent": [
+      1.243,
+      0.088,
+      2.25
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "search gate",
+     "position": [
+      0.0,
+      -0.765,
+      0.047,
+      0.0
+     ],
+     "extent": [
+      1.795,
+      0.107,
+      2.062
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0.035
+    },
+    {
+     "id": "reserves/2",
+     "role": "staff gate",
+     "position": [
+      -1.422,
+      -2.008,
+      0.016,
+      1.5707963267948966
+     ],
+     "extent": [
+      1.261,
+      0.103,
+      2.32
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "evidence gate",
+     "position": [
+      1.8,
+      0.0,
+      3.4139999999999997,
+      1.5707963267948966
+     ],
+     "extent": [
+      1.426,
+      0.102,
+      2.165
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/4",
+     "role": "left gate",
+     "position": [
+      -1.04,
+      0.764,
+      0.048,
+      0.0
+     ],
+     "extent": [
+      1.413,
+      0.096,
+      2.027
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0.035
+    },
+    {
+     "id": "reserves/5",
+     "role": "warder bunk -1",
+     "position": [
+      0.0,
+      -2.263,
+      3.4099999999999997,
+      0.0
+     ],
+     "extent": [
+      2.06,
+      0.772,
+      1.193
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/6",
+     "role": "evidence STOL",
+     "position": [
+      3.76,
+      -1.234,
+      3.415,
+      1.5707963267948966
+     ],
+     "extent": [
+      1.11,
+      0.651,
+      0.897
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/7",
+     "role": "right gate",
+     "position": [
+      1.04,
+      0.764,
+      0.048,
+      0.0
+     ],
+     "extent": [
+      1.413,
+      0.096,
+      2.027
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0.035
+    },
+    {
+     "id": "reserves/8",
+     "role": "warder bunk 1",
+     "position": [
+      0.0,
+      2.263,
+      3.4099999999999997,
+      0.0
+     ],
+     "extent": [
+      2.06,
+      0.772,
+      1.193
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/9",
+     "role": "evidence PLCN",
+     "position": [
+      3.76,
+      1.234,
+      3.415,
+      1.5707963267948966
+     ],
+     "extent": [
+      1.11,
+      0.651,
+      0.897
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/10",
+     "role": "left prison bed",
+     "position": [
+      -1.359,
+      2.36,
+      0.014,
+      0.0
+     ],
+     "extent": [
+      1.96,
+      0.716,
+      0.724
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/11",
+     "role": "right prison bed",
+     "position": [
+      3.734,
+      1.832,
+      0.014,
+      0.0
+     ],
+     "extent": [
+      0.715,
+      1.773,
+      0.724
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/12",
+     "role": "guard",
+     "position": [
+      2.419,
+      -1.71,
+      0.0051,
+      0.0
+     ],
+     "extent": [
+      0.9142857142857143,
+      0.9142857142857143,
+      1.8285714285714285
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/13",
+     "role": "prisoner",
+     "position": [
+      -1.77,
+      1.5,
+      0.0061,
+      0.0
+     ],
+     "extent": [
+      0.9142857142857143,
+      0.9142857142857143,
+      1.8285714285714285
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/14",
+     "role": "release",
+     "position": [
+      0.0,
+      -2.185,
+      0.0061,
+      0.0
+     ],
+     "extent": [
+      0.9142857142857143,
+      0.9142857142857143,
+      1.8285714285714285
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/15",
+     "role": "sentence",
+     "position": [
+      1.315,
+      1.884,
+      0.0061,
+      0.0
+     ],
+     "extent": [
+      0.9142857142857143,
+      0.9142857142857143,
+      1.8285714285714285
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {
+     "reserves/12": [
+      {
+       "part": "0/Custody/fired",
+       "intersections": 0,
+       "baseContacts": 80,
+       "riseMm": 3
+      }
+     ],
+     "reserves/13": [
+      {
+       "part": "0/Custody/fired",
+       "intersections": 0,
+       "baseContacts": 61,
+       "riseMm": 3
+      }
+     ],
+     "reserves/14": [
+      {
+       "part": "0/Custody/fired",
+       "intersections": 0,
+       "baseContacts": 76,
+       "riseMm": 3
+      }
+     ],
+     "reserves/15": [
+      {
+       "part": "0/Custody/fired",
+       "intersections": 0,
+       "baseContacts": 59,
+       "riseMm": 3
+      }
+     ]
+    }
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "WatchCellar": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "cae3661c53d5229260ec0ca676888fca5126fc199318ca0a4ba7a4d8df6b7439",
+   "name": "South Watch",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "smugglers chest",
+     "position": [
+      -24.134999999999998,
+      0.0,
+      -0.7090000000000001,
+      1.5707963267948966
+     ],
+     "extent": [
+      1.316,
+      0.748,
+      1.783
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "lock access",
+     "position": [
+      -22.610999999999997,
+      0.0,
+      -1.0050000000000001,
+      1.5707963267948966
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.84
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "sentry marker",
+     "position": [
+      -16.799999999999997,
+      -1.442,
+      -1.0050000000000001,
+      -1.5707963267948966
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.84
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "follower marker",
+     "position": [
+      -22.035999999999998,
+      1.377,
+      -0.9880000000000001,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.84
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/4",
+     "role": "ladder return marker",
+     "position": [
+      0.0,
+      -1.134,
+      0.029,
+      0.0
+     ],
+     "extent": [
+      0.921,
+      0.921,
+      1.84
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "HomeCastleBankFactors": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "4822cb778064c226d9b85b8fb119074fb3a65301b027207fc0fa2848903b2a22",
+   "name": "Castle bank factors",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "family bed",
+     "position": [
+      -3.662,
+      2.364,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.024,
+      1.204,
+      1.226
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -3.662,
+      1.069,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.912,
+      0.912,
+      1.836
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "customs chest",
+     "position": [
+      1.743,
+      2.518,
+      0.016,
+      3.141592653589793
+     ],
+     "extent": [
+      0.792,
+      0.588,
+      0.798
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "ledger idle",
+     "position": [
+      2.503,
+      1.223,
+      0.017,
+      3.141592653589793
+     ],
+     "extent": [
+      0.894,
+      0.896,
+      1.844
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "HomeCastleBankTallyHouse": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "f27eb333819c0f03e94ea9a19d5f6700c17e1a0723b355d8557d6e1892b55177",
+   "name": "Castle bank tally house",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "paired bunks",
+     "position": [
+      3.662,
+      2.514,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.024,
+      0.904,
+      2.172
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      3.662,
+      1.069,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.912,
+      0.912,
+      1.836
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "tally chest",
+     "position": [
+      -1.743,
+      2.518,
+      0.016,
+      3.141592653589793
+     ],
+     "extent": [
+      0.792,
+      0.588,
+      0.798
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "writing idle",
+     "position": [
+      -2.503,
+      1.223,
+      0.017,
+      3.141592653589793
+     ],
+     "extent": [
+      0.894,
+      0.896,
+      1.844
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "HomeCastleGateTollHouse": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "1de63643eeb041c81f531a12a222f06f05d8361153d123bbd02181b441f0ed31",
+   "name": "Castle gate toll house",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "paired bunks",
+     "position": [
+      3.662,
+      2.514,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.024,
+      0.904,
+      2.172
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      3.662,
+      1.069,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.912,
+      0.912,
+      1.836
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "tally chest",
+     "position": [
+      -1.743,
+      2.518,
+      0.016,
+      3.141592653589793
+     ],
+     "extent": [
+      0.792,
+      0.588,
+      0.798
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "writing idle",
+     "position": [
+      -2.503,
+      1.223,
+      0.017,
+      3.141592653589793
+     ],
+     "extent": [
+      0.894,
+      0.896,
+      1.844
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "HomeUpperGateEelSeller": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "f3192ee91eecb82c383283dd4b30caac06273ad5959a0bdac432bc7346b72b35",
+   "name": "Upper gate eel seller",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "family bed",
+     "position": [
+      -3.662,
+      2.364,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.024,
+      1.204,
+      1.226
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      -3.662,
+      1.069,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.912,
+      0.912,
+      1.836
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "family chest",
+     "position": [
+      1.743,
+      2.518,
+      0.016,
+      3.141592653589793
+     ],
+     "extent": [
+      0.792,
+      0.588,
+      0.798
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "work idle",
+     "position": [
+      2.503,
+      1.223,
+      0.017,
+      3.141592653589793
+     ],
+     "extent": [
+      0.894,
+      0.896,
+      1.844
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  },
+  "HomeUpperGateHerbDryer": {
+   "root": "../scratch/curtain-stage/rooms",
+   "revision": "ae21d99327381091462b208b71836c057d13cfdf602a918318f530c6c2ea19a0",
+   "name": "Upper gate herb dryer",
+   "slots": [
+    {
+     "id": "reserves/0",
+     "role": "family bed",
+     "position": [
+      3.662,
+      2.364,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      2.024,
+      1.204,
+      1.226
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/1",
+     "role": "wake",
+     "position": [
+      3.662,
+      1.069,
+      3.4179999999999997,
+      0.0
+     ],
+     "extent": [
+      0.912,
+      0.912,
+      1.836
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/2",
+     "role": "family chest",
+     "position": [
+      -1.743,
+      2.518,
+      0.016,
+      3.141592653589793
+     ],
+     "extent": [
+      0.792,
+      0.588,
+      0.798
+     ],
+     "kind": "object",
+     "advisory": false,
+     "sillLift": 0
+    },
+    {
+     "id": "reserves/3",
+     "role": "work idle",
+     "position": [
+      -2.503,
+      1.223,
+      0.017,
+      3.141592653589793
+     ],
+     "extent": [
+      0.894,
+      0.896,
+      1.844
+     ],
+     "kind": "actor",
+     "advisory": false,
+     "sillLift": 0
+    }
+   ],
+   "pairs": [],
+   "streams": {
+    "collision": {},
+    "render": {}
+   },
+   "status": "clear",
+   "blocked": [],
+   "advisory": []
+  }
+ }
+}

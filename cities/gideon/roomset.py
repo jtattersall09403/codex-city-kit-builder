@@ -64,7 +64,7 @@ def register(lib):
  lib.update(Leaf=leaf,Hatch=hatch,Casement=casement)
  operators=['shopfloor','hold','undercroft']
  folder=ROOT/'src' if (ROOT/'src').is_dir() else ROOT.parent/'kits/blackwood'
- for op in ('gaol','tribunal','reedrooms','homestead','baths','smithy','residence','sanctuary','workshops','jail','southcellar'):
+ for op in ('gaol','tribunal','reedrooms','homestead','baths','smithy','residence','sanctuary','workshops','jail','southcellar','curtain_rooms'):
   if (folder/f'{op}.py').is_file():operators.append(op)
  bindings=[]
  for op in operators:
