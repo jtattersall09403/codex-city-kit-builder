@@ -1,6 +1,7 @@
 """Arcaded retaining wall, grade-fitted ceremonial flights, vented two-pitch roofs."""
 from fabric import *
-import backing
+import backing,json
+from pathlib import Path
 from terrace_parts import retain, guard, parapet, tread, flight, cheek, pitched, register, plain
 def place(lib,put,at,roads):
  trace=[]
@@ -30,6 +31,42 @@ def place(lib,put,at,roads):
  # The bath return stands against the hill between the north and west runs.
  # Its blind bay is the last chord, so the settled roofs keep their seats.
  parapet(A,[(-31.726,27.988,11.3),(-32.82,24,11.3)],(),ivy=False,trace=trace,solid=True,lib=lib,walk=[54])
+ chords=list(trace)
  # Excavate and mesh in front of both stair-head bays after every surveyed chord.
  trace.extend(seats)
+ # Chord strips leave the hill standing outside a convex joint: 2 m of paved
+ # mound behind Tenement 29. Fan narrow cuts round that joint, after the
+ # surveyed chords so roof seats keep their indices. The east joints stay:
+ # their wedges carry the graded flank of the lower east walk.
+ for x,y,z,a,d in chords:
+  q=np.array([x,y])+[cos(a)*d/2,sin(a)*d/2]
+  for u,v,w,b,e in chords:
+   turn=atan2(sin(b-a),cos(b-a))
+   if hypot(*(q-[u-cos(b)*e/2,v-sin(b)*e/2]))<.05 and turn>.05 and hypot(*(q-[-31.77,-13.81]))<.05:
+    n=int(np.ceil(turn/.14))
+    trace.extend((*q,z,a+turn*k/n,0.) for k in range(1,n))
  return trace
+def service(at):
+ """Fixed fittings of the working back alleys under the service roofs.
+
+ Each fit is a stock key and its distance along the house wall from the left
+ verge. A rain butt stands on the house wall beside the gutter shoe. A rack of
+ shelves, rail and hooks backs onto the retaining wall. A grated channel runs
+ 0.3 m off its foot. face is the measured wall face inside the roof seam.
+ """
+ for r in json.loads(Path('survey/backing.json').read_text()):
+  W=r['front'];d0,d1=r['depths'];b=atan2(d1-d0,W);gap=r.get('face',.55)
+  A=at(*r['origin'][:2],r['yaw'],r['house'],r['origin'][2])
+  for k,X in r.get('fit',()):
+   d=d0+(d1-d0)*X/W-gap
+   if not .9<X<W-.75:raise ValueError((r['house'],k,'beyond the roof'))
+   if k.startswith('Cistern'):
+    # It stands 0.87 m proud. Keep 1.4 m clear for a body under the eaves.
+    if d<2.4:raise ValueError((r['house'],k,'blocks the walk'))
+    A(k,X,0,-.426,pi)
+   elif k=='RimRack':
+    # It takes 1.26 m off the wall face. Leave 2 m to walk past it.
+    if d<3.2:raise ValueError((r['house'],k,'blocks the walk'))
+    A(k,X+2.72*sin(b),d-2.72*cos(b),-.755,b)
+   elif k.startswith('Catch'):A(k,X,d-.3,-.46,pi/2+b)
+   else:raise ValueError((r['house'],k,'not a service fitting'))

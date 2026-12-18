@@ -170,9 +170,10 @@ def build(lib,put):
  house('Dyer',0,0,0,m='ashlar',upper='plaster')
  extra,closed=cityblocks.fill(lib,at,homes,reserve,roads,width)
  closed.extend(arena_blocks.fill(lib,at,homes,reserve,roads,width))
- from terrace import place
+ from terrace import place,service
  retaining=place(lib,put,at,roads)
  closed.extend(backing.place(lib,at,homes,retaining,roads,width,reserve))
+ service(at)
  # Twyllbek plaza, public and ruined gardens
  for i in range(7):
   for j in range(4):

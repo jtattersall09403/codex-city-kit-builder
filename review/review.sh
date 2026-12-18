@@ -13,6 +13,7 @@ python src/waterline.py
 python src/fit_test.py
 python src/navigate.py
 if test -f plans/arena.json; then python src/seat_reach.py --strict; fi
+if test -f plans/open-yards.json; then python src/open_band.py; fi
 python src/register_review.py
 python src/sight.py
 python src/budget.py

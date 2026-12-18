@@ -54,7 +54,9 @@ class House:
    self.views['Hearth']=[[-W+2.253,-.723 if self.thin else -1.544,1.454],[-W+.374,-.166 if self.n>2 or self.thin else -1.252,1.276],17]
   if self.levels>1:
    self.views['Rise']=[[max(-W+.837,self.left-1.202),-.682 if d==1 else -.513,1.365],[self.left+1.358,self.stairy+.264,1.593],20]
-  self.views['Work']=[[W-.68,-.674 if d==1 else -.877,1.55],[-W+.802,.175,1.449],19]
+  # A one-bay plan is 2.93 m clear. Stand on its centre line, so a glazed street
+  # bay beside the eye cannot fill the frame.
+  self.views['Work']=[[W-.68,0 if d==1 else -.877,1.55],[-W+.802,.175,1.449],19]
   self.views['Entry']=[[-W+1.091,-.676 if d==1 else -1.502,1.66],[W-.788,-.475,1.446],20]
   self.programme()
   if 'occupancyFit' in spec:self.fit_occupancy(spec['occupancyFit'])

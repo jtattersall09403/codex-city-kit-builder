@@ -25,6 +25,13 @@ class TestFit(unittest.TestCase):
         for bad in [{'checks':{'foot0':[0,.4,0]}},{'places':{'absent':[0,.4,0,0]}},
                     {'places':{'scribe seat':[100,.4,0,0]}},{'checks':{'work':[0,.4,float('nan')]}}]:
             with self.assertRaises(ValueError):homestead.House('Cross',{**self.spec(),'occupancyFit':bad})
+    def test_thin_work_view(self):
+        # Unseen one-bay plan, glazed on the street beside the eye.
+        h=homestead.House('Cross',{**self.spec(),'walls':[['DWWW','S','SSWS','S']]})
+        eye,aim,_=h.views['Work']
+        self.assertEqual(eye[1],0)
+        self.assertGreater(h.W-eye[0],.6)
+        self.assertLess(abs(aim[1]),h.D-.3)
     def test_conditional(self):
         try:from room_occupancy import claims,scenario
         except ImportError:self.skipTest('Missing roomcheck dependencies')

@@ -1,0 +1,619 @@
+{
+ "reachM": 9.0,
+ "bandM2": 1508.2,
+ "housesAndWingsM2": 382.31,
+ "serviceRoofsM2": 237.61,
+ "namedRoadsM2": 248.66,
+ "openM2": 639.62,
+ "namedYards": 17,
+ "namedYardM2": 628.06,
+ "zoneMarginM2": 11.54,
+ "unnamedM2": 0.0,
+ "yards": [
+  {
+   "yard": "Bath gate rain apron",
+   "kind": "drain court",
+   "purpose": "rainwater fall from the bath return to the gate gulley",
+   "zone": "Gate of the baths",
+   "areaM2": 1.72,
+   "at": [
+    -32.97,
+    27.44
+   ]
+  },
+  {
+   "yard": "Bath gate rain apron",
+   "kind": "drain court",
+   "purpose": "rainwater fall from the bath return to the gate gulley",
+   "zone": "Gate of the baths",
+   "areaM2": 4.46,
+   "at": [
+    -33.78,
+    36.6
+   ]
+  },
+  {
+   "yard": "Bath gate rain apron",
+   "kind": "drain court",
+   "purpose": "rainwater fall from the bath return to the gate gulley",
+   "zone": "Gate of the baths",
+   "areaM2": 4.64,
+   "at": [
+    -31.34,
+    31.84
+   ]
+  },
+  {
+   "yard": "Steam court wall foot",
+   "kind": "airing yard",
+   "purpose": "boiler ventilation and laundry airing below the west wall",
+   "zone": "Bathhouse steam court",
+   "areaM2": 3.33,
+   "at": [
+    -38.93,
+    13.49
+   ]
+  },
+  {
+   "yard": "Steam court wall foot",
+   "kind": "airing yard",
+   "purpose": "boiler ventilation and laundry airing below the west wall",
+   "zone": "Bathhouse steam court",
+   "areaM2": 26.43,
+   "at": [
+    -38.18,
+    15.55
+   ]
+  },
+  {
+   "yard": "Steam court wall foot",
+   "kind": "airing yard",
+   "purpose": "boiler ventilation and laundry airing below the west wall",
+   "zone": "Bathhouse steam court",
+   "areaM2": 3.47,
+   "at": [
+    -34.34,
+    22.67
+   ]
+  },
+  {
+   "yard": "Steam court wall foot",
+   "kind": "airing yard",
+   "purpose": "boiler ventilation and laundry airing below the west wall",
+   "zone": "Bathhouse steam court",
+   "areaM2": 25.75,
+   "at": [
+    -38.7,
+    21.57
+   ]
+  },
+  {
+   "yard": "Steam court wall foot",
+   "kind": "airing yard",
+   "purpose": "boiler ventilation and laundry airing below the west wall",
+   "zone": "Bathhouse steam court",
+   "areaM2": 2.48,
+   "at": [
+    -34.38,
+    25.2
+   ]
+  },
+  {
+   "yard": "Lower arcade wall walk",
+   "kind": "service walk",
+   "purpose": "maintenance reach to the west retaining arcade",
+   "zone": "Lower arcade",
+   "areaM2": 6.11,
+   "at": [
+    -35.38,
+    -20.33
+   ]
+  },
+  {
+   "yard": "Lower arcade wall walk",
+   "kind": "service walk",
+   "purpose": "maintenance reach to the west retaining arcade",
+   "zone": "Lower arcade",
+   "areaM2": 5.31,
+   "at": [
+    -31.98,
+    -16.03
+   ]
+  },
+  {
+   "yard": "Lower arcade wall walk",
+   "kind": "service walk",
+   "purpose": "maintenance reach to the west retaining arcade",
+   "zone": "Lower arcade",
+   "areaM2": 17.93,
+   "at": [
+    -36.59,
+    -10.57
+   ]
+  },
+  {
+   "yard": "Lower arcade wall walk",
+   "kind": "service walk",
+   "purpose": "maintenance reach to the west retaining arcade",
+   "zone": "Lower arcade",
+   "areaM2": 3.95,
+   "at": [
+    -33.42,
+    -12.47
+   ]
+  },
+  {
+   "yard": "Lower arcade wall walk",
+   "kind": "service walk",
+   "purpose": "maintenance reach to the west retaining arcade",
+   "zone": "Lower arcade",
+   "areaM2": 3.9,
+   "at": [
+    -36.79,
+    4.15
+   ]
+  },
+  {
+   "yard": "Lower arcade wall walk",
+   "kind": "service walk",
+   "purpose": "maintenance reach to the west retaining arcade",
+   "zone": "Lower arcade",
+   "areaM2": 6.29,
+   "at": [
+    -35.86,
+    -5.56
+   ]
+  },
+  {
+   "yard": "Pilgrim turn margin",
+   "kind": "drain court",
+   "purpose": "runoff from the south-west corner of the hill to the arena turn",
+   "zone": "Pilgrim court",
+   "areaM2": 5.06,
+   "at": [
+    -25.27,
+    -25.58
+   ]
+  },
+  {
+   "yard": "Pilgrim turn margin",
+   "kind": "drain court",
+   "purpose": "runoff from the south-west corner of the hill to the arena turn",
+   "zone": "Pilgrim court",
+   "areaM2": 3.38,
+   "at": [
+    -32.2,
+    -22.92
+   ]
+  },
+  {
+   "yard": "Arcade alley drain walk",
+   "kind": "service walk",
+   "purpose": "retaining wall weep drainage and the west stair flank seats",
+   "zone": "Arcade alley",
+   "areaM2": 1.8,
+   "at": [
+    -23.89,
+    -21.09
+   ]
+  },
+  {
+   "yard": "Arcade alley drain walk",
+   "kind": "service walk",
+   "purpose": "retaining wall weep drainage and the west stair flank seats",
+   "zone": "Arcade alley",
+   "areaM2": 5.42,
+   "at": [
+    -32.1,
+    -21.36
+   ]
+  },
+  {
+   "yard": "Arcade alley drain walk",
+   "kind": "service walk",
+   "purpose": "retaining wall weep drainage and the west stair flank seats",
+   "zone": "Arcade alley",
+   "areaM2": 5.39,
+   "at": [
+    -28.4,
+    -18.51
+   ]
+  },
+  {
+   "yard": "Arcade alley drain walk",
+   "kind": "service walk",
+   "purpose": "retaining wall weep drainage and the west stair flank seats",
+   "zone": "Arcade alley",
+   "areaM2": 3.06,
+   "at": [
+    -33.76,
+    -21.13
+   ]
+  },
+  {
+   "yard": "Arcade alley drain walk",
+   "kind": "service walk",
+   "purpose": "retaining wall weep drainage and the west stair flank seats",
+   "zone": "Arcade alley",
+   "areaM2": 104.23,
+   "at": [
+    -11.13,
+    -23.11
+   ]
+  },
+  {
+   "yard": "Spice passage drain walk",
+   "kind": "service walk",
+   "purpose": "warehouse back service and the east stair flank font",
+   "zone": "Spice passage",
+   "areaM2": 52.33,
+   "at": [
+    8.86,
+    -22.43
+   ]
+  },
+  {
+   "yard": "Spice passage drain walk",
+   "kind": "service walk",
+   "purpose": "warehouse back service and the east stair flank font",
+   "zone": "Spice passage",
+   "areaM2": 7.15,
+   "at": [
+    18.69,
+    -21.38
+   ]
+  },
+  {
+   "yard": "Spice passage drain walk",
+   "kind": "service walk",
+   "purpose": "warehouse back service and the east stair flank font",
+   "zone": "Spice passage",
+   "areaM2": 5.5,
+   "at": [
+    20.18,
+    -22.15
+   ]
+  },
+  {
+   "yard": "Spice court back",
+   "kind": "light yard",
+   "purpose": "daylight and delivery standing behind the spice frontage",
+   "zone": "Spice market",
+   "areaM2": 6.42,
+   "at": [
+    20.21,
+    -23.74
+   ]
+  },
+  {
+   "yard": "Spice court back",
+   "kind": "light yard",
+   "purpose": "daylight and delivery standing behind the spice frontage",
+   "zone": "Spice market",
+   "areaM2": 12.66,
+   "at": [
+    23.55,
+    -22.95
+   ]
+  },
+  {
+   "yard": "East ascent wall walk",
+   "kind": "service walk",
+   "purpose": "foot of the east retaining wall beside the ascent",
+   "zone": "Lower east walk",
+   "areaM2": 10.27,
+   "at": [
+    25.1,
+    -22.94
+   ]
+  },
+  {
+   "yard": "East ascent wall walk",
+   "kind": "service walk",
+   "purpose": "foot of the east retaining wall beside the ascent",
+   "zone": "Lower east walk",
+   "areaM2": 44.44,
+   "at": [
+    29.75,
+    -20.87
+   ]
+  },
+  {
+   "yard": "East ascent wall walk",
+   "kind": "service walk",
+   "purpose": "foot of the east retaining wall beside the ascent",
+   "zone": "Lower east walk",
+   "areaM2": 35.44,
+   "at": [
+    35.05,
+    -14.53
+   ]
+  },
+  {
+   "yard": "East ascent wall walk",
+   "kind": "service walk",
+   "purpose": "foot of the east retaining wall beside the ascent",
+   "zone": "Lower east walk",
+   "areaM2": 3.52,
+   "at": [
+    36.08,
+    -7.95
+   ]
+  },
+  {
+   "yard": "Warden wall foot",
+   "kind": "drain court",
+   "purpose": "runoff from the east wall into Warden court",
+   "zone": "Warden court",
+   "areaM2": 22.04,
+   "at": [
+    37.6,
+    -4.98
+   ]
+  },
+  {
+   "yard": "Barracks wall margin",
+   "kind": "muster yard",
+   "purpose": "overflow muster ground below the east wall",
+   "zone": "Barracks court",
+   "areaM2": 8.71,
+   "at": [
+    43.85,
+    1.38
+   ]
+  },
+  {
+   "yard": "Barracks wall margin",
+   "kind": "muster yard",
+   "purpose": "overflow muster ground below the east wall",
+   "zone": "Barracks court",
+   "areaM2": 17.43,
+   "at": [
+    37.22,
+    1.84
+   ]
+  },
+  {
+   "yard": "Upper gate rain apron",
+   "kind": "drain court",
+   "purpose": "fall from the north-east return to the gate court",
+   "zone": "Upper gate court",
+   "areaM2": 3.24,
+   "at": [
+    29.34,
+    34.58
+   ]
+  },
+  {
+   "yard": "Herbalists light yard",
+   "kind": "light yard",
+   "purpose": "daylight and drying air to the herb shop backs",
+   "zone": "Herbalists end",
+   "areaM2": 2.5,
+   "at": [
+    17.99,
+    40.45
+   ]
+  },
+  {
+   "yard": "Herbalists light yard",
+   "kind": "light yard",
+   "purpose": "daylight and drying air to the herb shop backs",
+   "zone": "Herbalists end",
+   "areaM2": 16.51,
+   "at": [
+    26.86,
+    34.97
+   ]
+  },
+  {
+   "yard": "Herbalists light yard",
+   "kind": "light yard",
+   "purpose": "daylight and drying air to the herb shop backs",
+   "zone": "Herbalists end",
+   "areaM2": 5.43,
+   "at": [
+    28.96,
+    41.22
+   ]
+  },
+  {
+   "yard": "Herbalists light yard",
+   "kind": "light yard",
+   "purpose": "daylight and drying air to the herb shop backs",
+   "zone": "Herbalists end",
+   "areaM2": 11.67,
+   "at": [
+    21.62,
+    38.01
+   ]
+  },
+  {
+   "yard": "Linen drying yard",
+   "kind": "drying yard",
+   "purpose": "cloth airing between the linen houses and the north wall",
+   "zone": "Linen passage",
+   "areaM2": 3.31,
+   "at": [
+    -9.88,
+    40.19
+   ]
+  },
+  {
+   "yard": "Linen drying yard",
+   "kind": "drying yard",
+   "purpose": "cloth airing between the linen houses and the north wall",
+   "zone": "Linen passage",
+   "areaM2": 11.33,
+   "at": [
+    -1.85,
+    35.61
+   ]
+  },
+  {
+   "yard": "Linen drying yard",
+   "kind": "drying yard",
+   "purpose": "cloth airing between the linen houses and the north wall",
+   "zone": "Linen passage",
+   "areaM2": 14.7,
+   "at": [
+    -3.9,
+    40.55
+   ]
+  },
+  {
+   "yard": "Linen drying yard",
+   "kind": "drying yard",
+   "purpose": "cloth airing between the linen houses and the north wall",
+   "zone": "Linen passage",
+   "areaM2": 3.33,
+   "at": [
+    2.65,
+    40.75
+   ]
+  },
+  {
+   "yard": "Linen drying yard",
+   "kind": "drying yard",
+   "purpose": "cloth airing between the linen houses and the north wall",
+   "zone": "Linen passage",
+   "areaM2": 6.07,
+   "at": [
+    2.97,
+    36.06
+   ]
+  },
+  {
+   "yard": "Linen delivery margin",
+   "kind": "light yard",
+   "purpose": "daylight and bale standing behind the linen frontage",
+   "zone": "Linen frontage",
+   "areaM2": 3.41,
+   "at": [
+    6.24,
+    40.75
+   ]
+  },
+  {
+   "yard": "Linen delivery margin",
+   "kind": "light yard",
+   "purpose": "daylight and bale standing behind the linen frontage",
+   "zone": "Linen frontage",
+   "areaM2": 3.42,
+   "at": [
+    9.77,
+    40.62
+   ]
+  },
+  {
+   "yard": "Linen delivery margin",
+   "kind": "light yard",
+   "purpose": "daylight and bale standing behind the linen frontage",
+   "zone": "Linen frontage",
+   "areaM2": 1.95,
+   "at": [
+    11.07,
+    36.36
+   ]
+  },
+  {
+   "yard": "Linen delivery margin",
+   "kind": "light yard",
+   "purpose": "daylight and bale standing behind the linen frontage",
+   "zone": "Linen frontage",
+   "areaM2": 4.49,
+   "at": [
+    14.31,
+    40.62
+   ]
+  },
+  {
+   "yard": "Stitcher's light yard",
+   "kind": "light yard",
+   "purpose": "approved open rear yard: daylight to the book stitcher's two rear bays, with fall to the Scriptorium drain",
+   "zone": "Scriptorium passage",
+   "areaM2": 23.25,
+   "at": [
+    -28.7,
+    33.01
+   ]
+  },
+  {
+   "yard": "Scriptorium drain walk",
+   "kind": "service walk",
+   "purpose": "open reaches of the north wall drain between the service roofs",
+   "zone": "Scriptorium passage",
+   "areaM2": 6.74,
+   "at": [
+    -23.19,
+    40.08
+   ]
+  },
+  {
+   "yard": "Scriptorium drain walk",
+   "kind": "service walk",
+   "purpose": "open reaches of the north wall drain between the service roofs",
+   "zone": "Scriptorium passage",
+   "areaM2": 11.02,
+   "at": [
+    -24.89,
+    34.37
+   ]
+  },
+  {
+   "yard": "Scriptorium drain walk",
+   "kind": "service walk",
+   "purpose": "open reaches of the north wall drain between the service roofs",
+   "zone": "Scriptorium passage",
+   "areaM2": 7.84,
+   "at": [
+    -19.73,
+    35.01
+   ]
+  },
+  {
+   "yard": "Scriptorium drain walk",
+   "kind": "service walk",
+   "purpose": "open reaches of the north wall drain between the service roofs",
+   "zone": "Scriptorium passage",
+   "areaM2": 9.08,
+   "at": [
+    -14.66,
+    40.04
+   ]
+  },
+  {
+   "yard": "Scriptorium drain walk",
+   "kind": "service walk",
+   "purpose": "open reaches of the north wall drain between the service roofs",
+   "zone": "Scriptorium passage",
+   "areaM2": 2.25,
+   "at": [
+    -17.58,
+    35.05
+   ]
+  },
+  {
+   "yard": "Justice stair foot",
+   "kind": "drain court",
+   "purpose": "fall from the courthouse return to the east stair gulley",
+   "zone": "Court of justice",
+   "areaM2": 4.02,
+   "at": [
+    21.6,
+    -19.96
+   ]
+  },
+  {
+   "yard": "Justice stair foot",
+   "kind": "drain court",
+   "purpose": "fall from the courthouse return to the east stair gulley",
+   "zone": "Court of justice",
+   "areaM2": 2.48,
+   "at": [
+    23.12,
+    -19.76
+   ]
+  }
+ ]
+}
