@@ -61,6 +61,7 @@ def fill(lib,at,homes,reserve,roads,width):
  # The rear wall and coping continue across tight lanes where a full bay would block traffic.
  A=at(x,y,0,'Arena',z)
  finish(A,settlement_plan()['runs'],used)
+ rings.screens(A,lib,settlement_plan().get('screens',()),used)
  Path('survey/arena.json').write_text(json.dumps(dict(walks=settlement_plan()["walks"],joins=joins,occupied=sorted(used)),indent=1))
  return closed
 
