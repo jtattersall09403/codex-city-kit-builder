@@ -1,0 +1,100 @@
+{
+ "Soulrest cabin": {
+  "vessel": "Soulrest coaster",
+  "shell": "RiverCabin",
+  "slot": "Soulrest coaster/entry.1",
+  "door": "Leaf",
+  "hull": "Coaster",
+  "against": [
+   "Cabin"
+  ],
+  "doorPoseErrorMm": 0.0,
+  "outsideBoundsMm": 0.0,
+  "vertices": 83139,
+  "verticesWithoutSkin": 0,
+  "leastSkinMm": 48.5,
+  "proudCells": 0,
+  "proud": [],
+  "floorAboveKeelM": 2.144,
+  "arrival": [
+   -94.589,
+   -6.512,
+   1.42
+  ],
+  "arrivalDropM": -0.03
+ },
+ "Tide-Born cabin": {
+  "vessel": "Tide-Born visitor",
+  "shell": "PlaitCabin",
+  "slot": "Tide-Born visitor/entry.1",
+  "door": "Leaf",
+  "hull": "TwinDeck",
+  "against": [
+   "ReedCabin"
+  ],
+  "doorPoseErrorMm": 0.0,
+  "outsideBoundsMm": 0.0,
+  "vertices": 61845,
+  "verticesWithoutSkin": 5644,
+  "leastSkinMm": 53.1,
+  "proudCells": 0,
+  "proud": [],
+  "floorAboveKeelM": 1.054,
+  "arrival": [
+   -98.614,
+   11.59,
+   0.943
+  ],
+  "arrivalDropM": -0.03
+ },
+ "Soulrest hold": {
+  "vessel": "Soulrest coaster",
+  "shell": "CoastHold",
+  "slot": "Soulrest coaster/trap.1",
+  "door": "Hatch",
+  "hull": "Coaster",
+  "against": [
+   "Coaster",
+   "Hatch"
+  ],
+  "doorPoseErrorMm": 0.0,
+  "outsideBoundsMm": 0.0,
+  "vertices": 198600,
+  "verticesWithoutSkin": 9,
+  "leastSkinMm": 38.2,
+  "proudCells": 0,
+  "proud": [],
+  "floorAboveKeelM": 0.157,
+  "arrival": [
+   -97.903,
+   -6.402,
+   -0.68
+  ],
+  "arrivalDropM": 2.077
+ },
+ "Salt hold": {
+  "vessel": "Salt lighter",
+  "shell": "SaltHold",
+  "slot": "Salt lighter/trap.1",
+  "door": "Hatch",
+  "hull": "Lighter",
+  "against": [
+   "Lighter",
+   "Hatch"
+  ],
+  "doorPoseErrorMm": 0.0,
+  "outsideBoundsMm": 0.0,
+  "vertices": 162101,
+  "verticesWithoutSkin": 0,
+  "leastSkinMm": 12.1,
+  "proudCells": 0,
+  "proud": [],
+  "floorAboveKeelM": 0.238,
+  "arrival": [
+   -98.723,
+   -21.323,
+   -1.18
+  ],
+  "arrivalDropM": 2.103
+ }
+}

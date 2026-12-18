@@ -6861,8 +6861,8 @@
       "status": "active",
       "title": "Finish the quay and Saxhleel quarter",
       "area": "Western shore",
-      "finding": "All 34 mooring lines are fitted round leads ending on bitts, and 14 small craft have a boarding shoe. The quay walk, 17 berths and cabin links pass the installed checks.",
-      "next": "Fit the two hold linings inside the bilge turn. Read textured near views of each berth and test boarding in the game.",
+      "finding": "All 34 mooring lines are fitted round leads ending on bitts, and 14 small craft have a boarding shoe. The quay walk, 17 berths, cabin links and both hold linings pass the installed checks.",
+      "next": "Read textured near views of each berth and test boarding and the hold hatches in the game.",
       "accept": "Working stairs and berth clearances, varied sheltered spaces, convincing stilt silhouettes and unobstructed mooring.",
       "requires": [
         "L2-06",
@@ -6873,7 +6873,8 @@
       "evidence": [
         "Fleet and mooring records generated.",
         "Mooring audit fell from 36 failures to 0 on 17 vessels and 34 lines.",
-        "Vessel fit placed 4 cabin and hold doors 0.0 mm from their sockets and found hold linings up to 321 mm outside the hull at the bilge."
+        "Vessel fit placed 4 cabin and hold doors 0.0 mm from their sockets and found hold linings up to 321 mm outside the hull at the bilge.",
+        "Hold linings fitted to the built strakes: 0 of both holds' station cells outside the hull, least 38 and 12 mm inside."
       ],
       "links": [
         {
@@ -6895,6 +6896,14 @@
         {
           "label": "Harbour front, textured",
           "href": "L3099a3ab2ec7b63.jpg"
+        },
+        {
+          "label": "Hold sections before and after",
+          "href": "L309438a2431828c.jpg"
+        },
+        {
+          "label": "Lighter hold before and after",
+          "href": "L309041be2955c87.jpg"
         }
       ],
       "gates": [
@@ -6905,36 +6914,76 @@
         "score": 90,
         "result": "stage readiness",
         "majorOpen": false,
-        "measurement": "Installed mooring audit on the packed city against catalogued bitt sockets, 17 vessels and 34 lines. Before: 34 scaled legacy painters, 12 of 68 ends within 1 mm of a bitt, misses up to 384 mm, 22 lines crossing another surface, two lines 29 mm above water, no boarding shoes, 70 to 150 mm open water and steps up to 400 mm, 36 failures. After: 34 fitted round lines of 44 to 50 mm, 68 of 68 ends within 0.8 mm of a bitt, 0 crossings, lowest point 0.18 m above water, 14 boarding shoes, open water 0 to 10 mm, largest step 347 mm, 0 failures. Berth check 17 vessels with no intersection. Waterline 17 vessels and 36 hull checks, 0 failed. Navigation 468 stations passable on visible and collision meshes, 59 quay and vessel stations included. Headroom 866 sweeps with the same 9 Pronaos contacts as the base and none on the shore. Vessel fit: 4 cabin and hold doors 0.0 mm from their vessel sockets, all shells inside vessel bounds, cabins 98 and 134 mm inside the outer skin, hold arrival drops 2.077 and 2.103 m. Hold linings stand outside the outer skin at the bilge turn by up to 321 mm on the coaster in 120 of 1,936 station cells and 154 mm on the lighter in 409 of 1,529.",
-        "comparison": "Before and after stills of twelve berths show flat ribbons through bulwarks replaced by round leads from rail to bitt and a stepped shoe at each stage. Real grey renders of ten views were read at the coaster bow and stern lines, lighter deck, raft stage, reed canoe, reed raft, pilot canoe, water ferry from the water, the quay walk under the crane and the harbour front from the waterline. Two matched studies of a quay berth and a Saxhleel slip were compared for line run and boarding step only. One textured far-cut batch was read for the harbour front and berths.",
-        "remaining": "Reshape the two hold sections to the bilge turn or accept them as separate cells. Read a textured near render of each berth. Check boarding, line clearance at both water levels and cabin and hold load doors in the game.",
-        "scope": "e0f94cd53ccf7777d1306256b498bf73f33f2eab2603a2fe3ad75ddd8666fe28",
+        "measurement": "Installed mooring audit on the packed city against catalogued bitt sockets, 17 vessels and 34 lines. Before: 34 scaled legacy painters, 12 of 68 ends within 1 mm of a bitt, misses up to 384 mm, 22 lines crossing another surface, two lines 29 mm above water, no boarding shoes, 70 to 150 mm open water and steps up to 400 mm, 36 failures. After: 34 fitted round lines of 44 to 50 mm, 68 of 68 ends within 0.8 mm of a bitt, 0 crossings, lowest point 0.18 m above water, 14 boarding shoes, open water 0 to 10 mm, largest step 347 mm, 0 failures. Berth check 17 vessels with no intersection. Waterline 17 vessels and 36 hull checks, 0 failed. Navigation 468 stations passable on visible and collision meshes, 59 quay and vessel stations included. Headroom 866 sweeps with the same 9 Pronaos contacts as the base and none on the shore. Vessel fit: 4 cabin and hold doors 0.0 mm from their vessel sockets, all shells inside vessel bounds, cabins 98 and 134 mm inside the outer skin, hold arrival drops 2.077 and 2.103 m. Hold linings before: outside the outer skin at the bilge turn by up to 321 mm on the coaster in 120 of 1,936 station cells and 154 mm on the lighter in 409 of 1,529. After the lining fix, every packed lining vertex sighted from abeam against its own hull: 0 proud cells on both, least clearance 38.2 mm (coaster, 198,600 vertices) and 12.1 mm (lighter, 162,101 vertices), doors still 0.0 mm from their sockets, arrival drops unchanged at 2.077 and 2.103 m, vesselfit --strict 4 shells 0 failed. The changed shells pass roomcheck --strict (CoastHold 10 stations, SaltHold 13, least corridor 3.326 and 1.135 m) and clearance --strict. Mooring audit rerun with hulls, lines and shoes found by sockets returns the same report, 17 vessels 0 failures; berth placements and both hull meshes hash identical after the berth data moved to moorings.json.",
+        "comparison": "Before and after stills of twelve berths show flat ribbons through bulwarks replaced by round leads from rail to bitt and a stepped shoe at each stage. Real grey renders of ten views were read at the coaster bow and stern lines, lighter deck, raft stage, reed canoe, reed raft, pilot canoe, water ferry from the water, the quay walk under the crane and the harbour front from the waterline. Two matched studies of a quay berth and a Saxhleel slip were compared for line run and boarding step only. One textured far-cut batch was read for the harbour front and berths. For the hold fix, hull and lining sections were cut at the worst stations before and after, and the same Coast and Lighter room cameras were rendered before and after: the coaster frame foot and the lighter ceiling no longer cross the hull, and the interiors read unchanged.",
+        "remaining": "Read a textured near render of each berth. Check boarding, line clearance at both water levels and cabin and hold load doors in the game. The lighter's aft end frame keeps the smallest margin, 12 mm inside the packed skin at the waterline.",
+        "scope": "f1e277ccf898078ec8a22ef10687d81a1db29c146ce1e8ec571b8e13c56bb862",
         "inputs": {
-          "src/boats.py": "8b737e86d6ba95e5b26a71ae3bf32962245968c3285bdff83a39cd916c44a611",
-          "src/marshboats.py": "844a66a89a81a7a8f7755161ebed55a24b24ce763b0dfc5b746ecf6915de6706",
+          "src/boats.py": "c349ed1f89bb044dcb021ad7498031a670238e4b309513122f4c550994453b5c",
+          "src/marshboats.py": "83f7bd2d31af603d062f303ed7619835d1dbfc2c43fc5bd74d6a62cbd20e65aa",
           "src/portcraft.py": "e2d80e6b84c318b2458204f643265fc7fff9e142a2a3f52963749864d3d523b8",
           "src/waterside.py": "e39a8d51857d20ce972aa47054fa347a292e5565c45dd41f0260f6bc5ba4beef",
           "src/boarding.py": "208458925fb6df22e676496adefcdcfc24bea7eb3195729a5212664a512a97bc",
-          "src/moorings.py": "fb678c30ffc43edbc5c9280d5061dd7c25bb01acfb05cd54e4dfbaa8ca2e3236",
-          "src/vesselfit.py": "ddcc44f82d3985d7a74de58135e8697728893a53000d81baa1b0f3b83809adc5",
+          "src/moorings.py": "7d0615378fac7e9dfcf1cf1b14c92bd2612f0dd52cf1e1a097aec11021379bb8",
+          "src/vesselfit.py": "d6986e4d15c0cab744d2fcead891e6654d4bc55feb40fa5d949417964d428284",
           "src/berths.py": "2120f9fb826e257265a367e31939dc3aad9d8345addd6db19a25b4061f4d997c",
-          "plans/soil-beds.json": "ccf976df8a84a6323a106e6d0ba72cab3b53f04badc1119d242300d808fd62cb"
+          "plans/soil-beds.json": "ccf976df8a84a6323a106e6d0ba72cab3b53f04badc1119d242300d808fd62cb",
+          "src/hold.py": "bfb426d8d90657dc63734a1064330c30ca2ec9292726a2a09dd25a4f7f61c964",
+          "plans/holds.json": "5b2cb6737f019c9dee06ea9eb07a682ed2ebeb89552324b117561f451588c723",
+          "plans/moorings.json": "851be5889137b8be3ea46794e4088ee506bbae6ef72e75e8c00551fa67f5c9eb"
         },
         "evidence": {
           "Review/Physical/L3-09/188ef0fbd08351919be847ee02bc997f656d04273532e7fe18d91024718370a7-moorings.json": "188ef0fbd08351919be847ee02bc997f656d04273532e7fe18d91024718370a7",
-          "Review/Physical/L3-09/fbd55b9572d4028d0bd173d2bb127c9f759a62769231df8a632e49fadf61644e-moorings-before.json": "fbd55b9572d4028d0bd173d2bb127c9f759a62769231df8a632e49fadf61644e",
           "Review/Physical/L3-09/9a69047f722bb983842b18dcc06bde2dabdff4a07f0d00fd781f25b66b41ba5d-berths.json": "9a69047f722bb983842b18dcc06bde2dabdff4a07f0d00fd781f25b66b41ba5d",
           "Review/Physical/L3-09/64ded26329465182b52bb656a10559ca29ecc70a874e973b2ba6312c7974a20e-waterline.json": "64ded26329465182b52bb656a10559ca29ecc70a874e973b2ba6312c7974a20e",
-          "Review/Physical/L3-09/d23fea839eb45e2b84e9395cc9e33369107904931fa5f63c29927030dee34256-vesselfit.json": "d23fea839eb45e2b84e9395cc9e33369107904931fa5f63c29927030dee34256",
           "Review/Physical/L3-09/62ea4778e6d2ca2851a5855cf38e856681cf38e4d736b02928f9639d1c66e002-nav-render.json": "62ea4778e6d2ca2851a5855cf38e856681cf38e4d736b02928f9639d1c66e002",
-          "Review/Physical/L3-09/1da94c844140ed09bbfdc033711c32891cdd3b492acd840749be5ec2c004c440-headroom-after.log": "1da94c844140ed09bbfdc033711c32891cdd3b492acd840749be5ec2c004c440",
+          "Review/Physical/L3-09/d23fea839eb45e2b84e9395cc9e33369107904931fa5f63c29927030dee34256-vesselfit-before.json": "d23fea839eb45e2b84e9395cc9e33369107904931fa5f63c29927030dee34256",
+          "Review/Physical/L3-09/64c950764791eb0312b57defc55187c55511da2fcdd3669bcc869f588a79e5e6-vesselfit-after.json": "64c950764791eb0312b57defc55187c55511da2fcdd3669bcc869f588a79e5e6",
           "Review/Physical/L3-09/043f4d1c697c6a471d3b2124d082858cb4f5745ac15309a1eb695278068ad5b1-quay-berths-clay.jpg": "043f4d1c697c6a471d3b2124d082858cb4f5745ac15309a1eb695278068ad5b1",
           "Review/Physical/L3-09/9270eb131773244f8baf16bac1185f9b444b710178838bf8c1e2f9662122f145-quay-walk-water-clay.jpg": "9270eb131773244f8baf16bac1185f9b444b710178838bf8c1e2f9662122f145",
-          "Review/Physical/L3-09/b62ec8a2be5dd442d08fa55365d9a6798ab73d8927a662846a4191071abdb490-compare-quay-study-vs-real.jpg": "b62ec8a2be5dd442d08fa55365d9a6798ab73d8927a662846a4191071abdb490",
-          "Review/Physical/L3-09/9a3ab2ec7b6337f9c4c0cc3b6c56bc613f12e9ea1ff8ff453e319a1dc3f88efa-quay-textured.jpg": "9a3ab2ec7b6337f9c4c0cc3b6c56bc613f12e9ea1ff8ff453e319a1dc3f88efa"
+          "Review/Physical/L3-09/9a3ab2ec7b6337f9c4c0cc3b6c56bc613f12e9ea1ff8ff453e319a1dc3f88efa-quay-textured.jpg": "9a3ab2ec7b6337f9c4c0cc3b6c56bc613f12e9ea1ff8ff453e319a1dc3f88efa",
+          "Review/Physical/L3-09/438a2431828c13d4135c752ac5e87238af70e093375577a791c5127e3bd6e24d-hold-sections-before-after.jpg": "438a2431828c13d4135c752ac5e87238af70e093375577a791c5127e3bd6e24d",
+          "Review/Physical/L3-09/1486a71f519f6cdc267b7b4fcdbc22749a1398e3071d5c5722e75976fbad98f7-coaster-hold-before-after.jpg": "1486a71f519f6cdc267b7b4fcdbc22749a1398e3071d5c5722e75976fbad98f7",
+          "Review/Physical/L3-09/041be2955c87ef6393ce83cb29438618c01c12b0883100cc9f15b4bf1a09d5ee-lighter-hold-before-after.jpg": "041be2955c87ef6393ce83cb29438618c01c12b0883100cc9f15b4bf1a09d5ee"
         }
       },
-      "reviewReceipt": "7d627d4baa5c4214799336112bffb559c63b0a37a88dbfaded459f2a9c91fc9d"
+      "reviewReceipt": "790bf14b711c35264ea26a6165e1065cdb02dad9b6302b3c6d32e483c707111f",
+      "reviewHistory": [
+        {
+          "reviewer": "Claude site review shore",
+          "score": 90,
+          "result": "stage readiness",
+          "majorOpen": false,
+          "measurement": "Installed mooring audit on the packed city against catalogued bitt sockets, 17 vessels and 34 lines. Before: 34 scaled legacy painters, 12 of 68 ends within 1 mm of a bitt, misses up to 384 mm, 22 lines crossing another surface, two lines 29 mm above water, no boarding shoes, 70 to 150 mm open water and steps up to 400 mm, 36 failures. After: 34 fitted round lines of 44 to 50 mm, 68 of 68 ends within 0.8 mm of a bitt, 0 crossings, lowest point 0.18 m above water, 14 boarding shoes, open water 0 to 10 mm, largest step 347 mm, 0 failures. Berth check 17 vessels with no intersection. Waterline 17 vessels and 36 hull checks, 0 failed. Navigation 468 stations passable on visible and collision meshes, 59 quay and vessel stations included. Headroom 866 sweeps with the same 9 Pronaos contacts as the base and none on the shore. Vessel fit: 4 cabin and hold doors 0.0 mm from their vessel sockets, all shells inside vessel bounds, cabins 98 and 134 mm inside the outer skin, hold arrival drops 2.077 and 2.103 m. Hold linings stand outside the outer skin at the bilge turn by up to 321 mm on the coaster in 120 of 1,936 station cells and 154 mm on the lighter in 409 of 1,529.",
+          "comparison": "Before and after stills of twelve berths show flat ribbons through bulwarks replaced by round leads from rail to bitt and a stepped shoe at each stage. Real grey renders of ten views were read at the coaster bow and stern lines, lighter deck, raft stage, reed canoe, reed raft, pilot canoe, water ferry from the water, the quay walk under the crane and the harbour front from the waterline. Two matched studies of a quay berth and a Saxhleel slip were compared for line run and boarding step only. One textured far-cut batch was read for the harbour front and berths.",
+          "remaining": "Reshape the two hold sections to the bilge turn or accept them as separate cells. Read a textured near render of each berth. Check boarding, line clearance at both water levels and cabin and hold load doors in the game.",
+          "scope": "e0f94cd53ccf7777d1306256b498bf73f33f2eab2603a2fe3ad75ddd8666fe28",
+          "inputs": {
+            "src/boats.py": "8b737e86d6ba95e5b26a71ae3bf32962245968c3285bdff83a39cd916c44a611",
+            "src/marshboats.py": "844a66a89a81a7a8f7755161ebed55a24b24ce763b0dfc5b746ecf6915de6706",
+            "src/portcraft.py": "e2d80e6b84c318b2458204f643265fc7fff9e142a2a3f52963749864d3d523b8",
+            "src/waterside.py": "e39a8d51857d20ce972aa47054fa347a292e5565c45dd41f0260f6bc5ba4beef",
+            "src/boarding.py": "208458925fb6df22e676496adefcdcfc24bea7eb3195729a5212664a512a97bc",
+            "src/moorings.py": "fb678c30ffc43edbc5c9280d5061dd7c25bb01acfb05cd54e4dfbaa8ca2e3236",
+            "src/vesselfit.py": "ddcc44f82d3985d7a74de58135e8697728893a53000d81baa1b0f3b83809adc5",
+            "src/berths.py": "2120f9fb826e257265a367e31939dc3aad9d8345addd6db19a25b4061f4d997c",
+            "plans/soil-beds.json": "ccf976df8a84a6323a106e6d0ba72cab3b53f04badc1119d242300d808fd62cb"
+          },
+          "evidence": {
+            "Review/Physical/L3-09/188ef0fbd08351919be847ee02bc997f656d04273532e7fe18d91024718370a7-moorings.json": "188ef0fbd08351919be847ee02bc997f656d04273532e7fe18d91024718370a7",
+            "Review/Physical/L3-09/fbd55b9572d4028d0bd173d2bb127c9f759a62769231df8a632e49fadf61644e-moorings-before.json": "fbd55b9572d4028d0bd173d2bb127c9f759a62769231df8a632e49fadf61644e",
+            "Review/Physical/L3-09/9a69047f722bb983842b18dcc06bde2dabdff4a07f0d00fd781f25b66b41ba5d-berths.json": "9a69047f722bb983842b18dcc06bde2dabdff4a07f0d00fd781f25b66b41ba5d",
+            "Review/Physical/L3-09/64ded26329465182b52bb656a10559ca29ecc70a874e973b2ba6312c7974a20e-waterline.json": "64ded26329465182b52bb656a10559ca29ecc70a874e973b2ba6312c7974a20e",
+            "Review/Physical/L3-09/d23fea839eb45e2b84e9395cc9e33369107904931fa5f63c29927030dee34256-vesselfit.json": "d23fea839eb45e2b84e9395cc9e33369107904931fa5f63c29927030dee34256",
+            "Review/Physical/L3-09/62ea4778e6d2ca2851a5855cf38e856681cf38e4d736b02928f9639d1c66e002-nav-render.json": "62ea4778e6d2ca2851a5855cf38e856681cf38e4d736b02928f9639d1c66e002",
+            "Review/Physical/L3-09/1da94c844140ed09bbfdc033711c32891cdd3b492acd840749be5ec2c004c440-headroom-after.log": "1da94c844140ed09bbfdc033711c32891cdd3b492acd840749be5ec2c004c440",
+            "Review/Physical/L3-09/043f4d1c697c6a471d3b2124d082858cb4f5745ac15309a1eb695278068ad5b1-quay-berths-clay.jpg": "043f4d1c697c6a471d3b2124d082858cb4f5745ac15309a1eb695278068ad5b1",
+            "Review/Physical/L3-09/9270eb131773244f8baf16bac1185f9b444b710178838bf8c1e2f9662122f145-quay-walk-water-clay.jpg": "9270eb131773244f8baf16bac1185f9b444b710178838bf8c1e2f9662122f145",
+            "Review/Physical/L3-09/b62ec8a2be5dd442d08fa55365d9a6798ab73d8927a662846a4191071abdb490-compare-quay-study-vs-real.jpg": "b62ec8a2be5dd442d08fa55365d9a6798ab73d8927a662846a4191071abdb490",
+            "Review/Physical/L3-09/9a3ab2ec7b6337f9c4c0cc3b6c56bc613f12e9ea1ff8ff453e319a1dc3f88efa-quay-textured.jpg": "9a3ab2ec7b6337f9c4c0cc3b6c56bc613f12e9ea1ff8ff453e319a1dc3f88efa"
+          }
+        }
+      ]
     },
     {
       "id": "L3-10",
@@ -7044,7 +7093,7 @@
         "score": 90,
         "result": "stage readiness",
         "majorOpen": false,
-        "measurement": "Cellar bearings on 12 piers at both detail levels. Before: pier heads stopped 400 to 534 mm short of the groin on aisle sight lines and open beds were 19 to 53 mm deep. After: 0 mm and 0 mm on all 12, for 34,251 to 35,187 near and 4,172 to 4,812 far triangles in the crossing. Room check clear at 13 stations on visible and collision meshes, clearance clear. Watch proof passed: the walk lane shows 0 of 210 samples to the sentry eye, the nave 85 of 141, the lock access is reached by the walk alone in 30.8 m and by the nave alone in 23.8 m, neither is reached with both stopped, the reserved chest is seen at 6 of 6 marks from the stair foot 18.9 m away, and cover is 0.38 to 3.08 m below ground. Outside: 75 Watch stations passable on both meshes with 0.30 m largest error, landing route to the tip of a 14.56 m pier of four 3.64 m bays 2.43 m wide, two lost bays as four leaning piles with pile collision only, trap 23.0 m from the tower axis and 48.7 m from the pier root, lean 9 degrees, lantern floor at 7.22 m by a 44-riser spiral. Planning sockets: boss and lookout on the lantern floor, two stow places and one mooring on the pier tip, chest, lock access, sentry, follower and ladder return below.",
+        "measurement": "Cellar bearings on 12 piers at both detail levels. Before: pier heads stopped 400 to 534 mm short of the groin on aisle sight lines and open beds were 19 to 53 mm deep. After: 0 mm and 0 mm on all 12, for 34,251 to 35,187 near and 4,172 to 4,812 far triangles in the crossing. Room check clear at 13 stations on visible and collision meshes, clearance clear. Watch proof passed: the walk lane shows 0 of 210 samples to the sentry eye, the nave 85 of 141, the lock access is reached by the walk alone in 30.8 m and by the nave alone in 23.8 m, neither is reached with both stopped, the reserved chest is seen at 6 of 6 marks from the stair foot 18.9 m away, and cover is 0.38 to 3.08 m below ground. Outside: 75 Watch stations passable on both meshes with 0.30 m largest error, landing route to the tip of a 14.56 m pier of four 3.64 m bays 2.43 m wide, two lost bays as four leaning piles with pile collision only, trap 23.0 m from the tower axis and 48.7 m from the pier root, lean 9 degrees, lantern floor at 7.22 m by a 44-riser spiral. Planning sockets: boss and lookout on the lantern floor, two stow places and one mooring on the pier tip, chest, lock access, sentry, follower and ladder return below. WatchProof rerun after the proof room was found from its own record rather than by name: ok.",
         "comparison": "The quest brief for the place was read and each promise checked against the build. Before and after cellar stills show the skewback now carrying each pier head into the vault. Real grey renders of nine outside views and one textured far-cut batch were read from the channel, along the pier both ways, under the trestles, at the plinth weed, the door, the trap and the lantern floor. One matched study of the Watch from the channel was compared for the lost bays and weed only. Real cellar views were read at the hall, piers, side walk and cache.",
         "remaining": "The place record differs in eight measured points listed in docs/south-watch.md and will be changed to match. The lantern floor is a 2.45 m walk of about 21 square metres for the boss fight. Terrain, mangrove and water are placeholders. Test the fight, the quiet lane, lock use, follower recovery, the trap load pair and swimmers under the pier in the game.",
         "scope": "8afb2b23538e5acc59b1074ca446ace2a4b9c9fc85262dd1265630aa1ef293a3",
@@ -7052,7 +7101,7 @@
           "src/southwatch.py": "7508c370086998aec51f05f0d7d7646a7c95bec8a2bab5192379a60fdc51305e",
           "src/southcellar.py": "3b5e1501581722cb15a4a5c713c78f7d54999291f8f2ec5216a64a7c1e7cd886",
           "src/outposts.py": "495b21e3e7ecac0474e21ef282d0bc3b055c9f092b7ebb30e4ec78ff9646fcf8",
-          "src/watchproof.py": "7f573680e53960d5bb536d23c67ee7db1a267f0e44f365bb5d089e4486ab0ceb",
+          "src/watchproof.py": "148c15b8dfa8186aed6785f21e5920b53b4e0196c262d6131c98185bdb6e83fe",
           "src/bearing_stock.py": "ce5a8a8228e138fea5236a3a8c5e5bbaf407f64b26b874be09c98ec761cf7213",
           "plans/southcellar.json": "c8e0975d9eb6045a18f6de2a902993bb7c5549aa8d38043690b7f10b4f7d729a"
         },
@@ -7070,7 +7119,40 @@
           "Review/Physical/L3-12/28dba7a39d642bd81888a061a017cf126c1aff952c0af68f682b11e75a335ee3-cellar-real.jpg": "28dba7a39d642bd81888a061a017cf126c1aff952c0af68f682b11e75a335ee3"
         }
       },
-      "reviewReceipt": "ced3b7f84378dcfc7a3c08408fed74a308ab754b2a49694b93d04a85d6b5feb5"
+      "reviewReceipt": "9db3d9cf42b021520e42e23ebeeceb55bb7070eba987b6b79341e1fcf7231ed6",
+      "reviewHistory": [
+        {
+          "reviewer": "Claude site review shore",
+          "score": 90,
+          "result": "stage readiness",
+          "majorOpen": false,
+          "measurement": "Cellar bearings on 12 piers at both detail levels. Before: pier heads stopped 400 to 534 mm short of the groin on aisle sight lines and open beds were 19 to 53 mm deep. After: 0 mm and 0 mm on all 12, for 34,251 to 35,187 near and 4,172 to 4,812 far triangles in the crossing. Room check clear at 13 stations on visible and collision meshes, clearance clear. Watch proof passed: the walk lane shows 0 of 210 samples to the sentry eye, the nave 85 of 141, the lock access is reached by the walk alone in 30.8 m and by the nave alone in 23.8 m, neither is reached with both stopped, the reserved chest is seen at 6 of 6 marks from the stair foot 18.9 m away, and cover is 0.38 to 3.08 m below ground. Outside: 75 Watch stations passable on both meshes with 0.30 m largest error, landing route to the tip of a 14.56 m pier of four 3.64 m bays 2.43 m wide, two lost bays as four leaning piles with pile collision only, trap 23.0 m from the tower axis and 48.7 m from the pier root, lean 9 degrees, lantern floor at 7.22 m by a 44-riser spiral. Planning sockets: boss and lookout on the lantern floor, two stow places and one mooring on the pier tip, chest, lock access, sentry, follower and ladder return below.",
+          "comparison": "The quest brief for the place was read and each promise checked against the build. Before and after cellar stills show the skewback now carrying each pier head into the vault. Real grey renders of nine outside views and one textured far-cut batch were read from the channel, along the pier both ways, under the trestles, at the plinth weed, the door, the trap and the lantern floor. One matched study of the Watch from the channel was compared for the lost bays and weed only. Real cellar views were read at the hall, piers, side walk and cache.",
+          "remaining": "The place record differs in eight measured points listed in docs/south-watch.md and will be changed to match. The lantern floor is a 2.45 m walk of about 21 square metres for the boss fight. Terrain, mangrove and water are placeholders. Test the fight, the quiet lane, lock use, follower recovery, the trap load pair and swimmers under the pier in the game.",
+          "scope": "8afb2b23538e5acc59b1074ca446ace2a4b9c9fc85262dd1265630aa1ef293a3",
+          "inputs": {
+            "src/southwatch.py": "7508c370086998aec51f05f0d7d7646a7c95bec8a2bab5192379a60fdc51305e",
+            "src/southcellar.py": "3b5e1501581722cb15a4a5c713c78f7d54999291f8f2ec5216a64a7c1e7cd886",
+            "src/outposts.py": "495b21e3e7ecac0474e21ef282d0bc3b055c9f092b7ebb30e4ec78ff9646fcf8",
+            "src/watchproof.py": "7f573680e53960d5bb536d23c67ee7db1a267f0e44f365bb5d089e4486ab0ceb",
+            "src/bearing_stock.py": "ce5a8a8228e138fea5236a3a8c5e5bbaf407f64b26b874be09c98ec761cf7213",
+            "plans/southcellar.json": "c8e0975d9eb6045a18f6de2a902993bb7c5549aa8d38043690b7f10b4f7d729a"
+          },
+          "evidence": {
+            "Review/Physical/L3-12/e23f7271151f69a5748a036ec063b16153864ec654da6f36ffa317dc5abd9f94-WatchProof.json": "e23f7271151f69a5748a036ec063b16153864ec654da6f36ffa317dc5abd9f94",
+            "Review/Physical/L3-12/e6508be7bf66f25be10f367f4e8bc728828ea71540518ccf9fe139aec43c93ea-watch-rooms-after.log": "e6508be7bf66f25be10f367f4e8bc728828ea71540518ccf9fe139aec43c93ea",
+            "Review/Physical/L3-12/9fefffb8f27a109c6fef9a815af314e09aeae51ade2459b40d0771121eff5dd0-cellar-bearings-before.txt": "9fefffb8f27a109c6fef9a815af314e09aeae51ade2459b40d0771121eff5dd0",
+            "Review/Physical/L3-12/7fd2d903d72c10b8d4e7b2aad6e8da772e6caa63c7ecbd7cdbc6568dc37bc6aa-cellar-bearings-after.txt": "7fd2d903d72c10b8d4e7b2aad6e8da772e6caa63c7ecbd7cdbc6568dc37bc6aa",
+            "Review/Physical/L3-12/e6c43f95f987601f8a59ac883ac4fadfe2abd2ce039a3711d03498c52acf51eb-nav-collision.json": "e6c43f95f987601f8a59ac883ac4fadfe2abd2ce039a3711d03498c52acf51eb",
+            "Review/Physical/L3-12/3d8df38ca8575558c16434b3c73981b027f9b0e789ce083a698a1e73a797decd-SouthWatch.md": "3d8df38ca8575558c16434b3c73981b027f9b0e789ce083a698a1e73a797decd",
+            "Review/Physical/L3-12/0ff746dcbe7c76bdd6795fbbdc8d122b6b93aa614c813d3aec0502be42d2a1a6-watch-pier-clay.jpg": "0ff746dcbe7c76bdd6795fbbdc8d122b6b93aa614c813d3aec0502be42d2a1a6",
+            "Review/Physical/L3-12/68ef3596960cf73788ed0c4476b41f75509d6a018a64b1b7f7b77aee7920c49a-watch-door-hatch-top-clay.jpg": "68ef3596960cf73788ed0c4476b41f75509d6a018a64b1b7f7b77aee7920c49a",
+            "Review/Physical/L3-12/b139ee41fb0f06d472b219f6f4ad7b3d49800c3f6586e4c77d4d26a27d87827f-watch-textured.jpg": "b139ee41fb0f06d472b219f6f4ad7b3d49800c3f6586e4c77d4d26a27d87827f",
+            "Review/Physical/L3-12/05b84fb6ddf646896361bfabe5a39caf22e5c8fb93177834d46d9b7d5b8b002b-compare-watch-study-vs-real.jpg": "05b84fb6ddf646896361bfabe5a39caf22e5c8fb93177834d46d9b7d5b8b002b",
+            "Review/Physical/L3-12/28dba7a39d642bd81888a061a017cf126c1aff952c0af68f682b11e75a335ee3-cellar-real.jpg": "28dba7a39d642bd81888a061a017cf126c1aff952c0af68f682b11e75a335ee3"
+          }
+        }
+      ]
     },
     {
       "id": "L3-13",

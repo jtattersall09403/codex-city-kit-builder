@@ -213,15 +213,17 @@ def register_parts(lib):
 def install(lib,put,at,boats,ties):
  from portcraft import CRAFT
  register_parts(lib)
+ plan=site_plan('moorings.json')
  name='Tide-Born visitor'
- x,y=-99.41,11.59
+ berth=plan['hulls'][name]
+ x,y=berth['centre'];(Y,Z),(fore,aft)=berth['pier'],berth['piles']
  A=at(x,y,0,name,0)
  for s in [-1,1]:A('Float',0,s*1.58)
  A('TwinDeck');A('ReedCabin',-.314,0,.913,-pi/2);A('Leaf',-.413,0,.913,-pi/2)
  A('BoardStrip',-1.92,2.057,.936,0,1,.532)
- ties(name,[((x-3.68,y+2.198,1.104),(-102.612,14.473,1.265)),((x+3.68,y+2.198,1.104),(-94.112,14.473,1.265))])
+ ties(name,[((x-3.68,y+2.198,1.104),(fore,Y,Z)),((x+3.68,y+2.198,1.104),(aft,Y,Z))])
  boats.append(dict(name=name,type='visiting twin canoe',centre=[x,y,0],length=10.25,beam=4.782,draft=.337,door=[x-.413,y,.913,-pi/2],boarding=[x-1.92,y+1.87,.918]))
- for j,(kx,ky,t,k) in enumerate([(-101,35,1.178,'Canoe'),(-115,32,4.909,'TailRaft'),(-139,54,.589,'TailRaft'),(-134,11,.393,'Canoe'),(-89,30,.393,'Canoe')]):
+ for j,(kx,ky,t,k) in enumerate(plan['slips']):
   a=t+pi/2
   reach=7.236 if k=='Canoe' else 7.342
   x,y=kx+reach*cos(t),ky+reach*sin(t)
