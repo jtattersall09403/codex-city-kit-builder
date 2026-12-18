@@ -17,7 +17,7 @@ o=obj('West',sun);o.rotation_euler=mu.Vector((.58,.76,-1.12)).to_track_quat('-Z'
 atlas=Path(os.getenv('ASSEMBLY','atlas'))
 data=json.load(open(atlas/'city.json'))
 import sys;sys.path.insert(0,str(Path(__file__).resolve().parent))
-import finish,soil_render
+import finish,soil_render,near_cut
 coats=soil_render.Coats(data,clay=bool(os.getenv('CLAY')))
 mats={m:finish.material(b,m) for m in data['surfaces']}
 L=int(os.getenv('LEVEL','0'));streams={l:np.memmap(atlas/f'city{l}.bin',dtype='f',mode='r').reshape(-1,8) for l in {L,1}}
@@ -29,17 +29,7 @@ if near and not L:
  for file in (atlas.parent/'survey/views.json',os.getenv('CAMERAS')):
   if file and Path(file).exists():poses.update(json.load(open(file)))
  eyes=np.array([poses[k][j][:2] for k in os.getenv('VIEWS','').split(',') for j in (0,1)])
- local=set();boxes={}
- for k,x,y,z,a,g,sx,sy,sz in data['layout']:
-  if k in local:continue
-  far=data['pieces'][k]['1']
-  if not far:local.add(k);continue
-  if k not in boxes:
-   q=np.concatenate([streams[1][i//32:i//32+n,:2] for m,i,n in far]);boxes[k]=q.min(0),q.max(0)
-  # Distance from each lens and target to the placed footprint of the far cut.
-  c,t=math.cos(a),math.sin(a);d=eyes-(x,y);q=np.stack([d[:,0]*c+d[:,1]*t,d[:,1]*c-d[:,0]*t],1)
-  lo,hi=np.sort(np.array(boxes[k])*(sx,sy),0)
-  if np.linalg.norm(q-q.clip(lo,hi),axis=1).min()<near:local.add(k)
+ local=near_cut.near_pieces(data['layout'],data['pieces'],streams[1],eyes,near)
 meshes={}
 for k,info in data['pieces'].items():
  stream=streams[L if local is None or k in local else 1]
