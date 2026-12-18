@@ -200,9 +200,9 @@
   ]
  },
  "Giovesse/trap.1/GaolRemandcell/well/3": {
-  "decision": "disabled",
-  "light": "No daylight. The fixed ruin light of the gaol carries the bay.",
-  "basis": "The barred vent head is 4.48 m below the bailey paving at survey (138.82, 83.09), 5.4 m inside the east curtain. The court above has no grating or shaft within 4.5 m. The vent reads as a dead flue.",
+  "decision": "shaft",
+  "light": "One cool non-shadowing shaft light behind the barred vent by day, off at night. No sky is visible.",
+  "basis": "The barred vent head is 4.48 m below the bailey paving at survey (138.82, 83.09), 5.4 m inside the east curtain. The court above has no grating or shaft within 4.5 m. The leaded vent reads as a borrowed-light shaft. A court grating at the projected point is an exterior change.",
   "at": [
    18.906,
    5.6,
@@ -210,9 +210,9 @@
   ]
  },
  "Giovesse/trap.1/GaolTaviascell/well/2": {
-  "decision": "disabled",
-  "light": "No daylight. The fixed ruin light of the gaol carries the bay.",
-  "basis": "The barred vent head is 4.48 m below the bailey paving at survey (138.82, 88.69), 5.4 m inside the east curtain. The nearest court piece is a wall trace 4.28 m away and no grating stands above. The vent reads as a dead flue.",
+  "decision": "shaft",
+  "light": "One cool non-shadowing shaft light behind the barred vent by day, off at night. No sky is visible.",
+  "basis": "The barred vent head is 4.48 m below the bailey paving at survey (138.82, 88.69), 5.4 m inside the east curtain. The nearest court piece is a wall trace 4.28 m away and no grating stands above. The leaded vent reads as a borrowed-light shaft. A court grating at the projected point is an exterior change.",
   "at": [
    18.906,
    11.2,

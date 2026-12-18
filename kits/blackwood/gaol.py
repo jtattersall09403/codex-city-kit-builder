@@ -421,7 +421,7 @@ def breach(f):
  f.socket('gate',0,1.168,0)
 
 def strongroom(f):
- # The inspection arch was walled up in brick for one prisoner. A stone
+ # The inspection arch was closed by a brick lining wall on the cell side for one prisoner. A stone
  # frame keeps a 1.22 m doorway for a 1.2 m leaf. The movable iron door is a marker only.
  B=f.box
  for s in (-1,1):
@@ -430,8 +430,11 @@ def strongroom(f):
   if not f.lod:
    for j in range(9):
     for i in range(2):
-     if (i+j)%4:B('brick' if (i+2*j)%5 else 'splash',s*(1.01+.31*i+.155*(j%2)),.466,.169+j*.338,.3,.446,.33,.013)
- B('brick',0,.466,2.83,1.204,.418,.42,hit=True)
+     # Proud headers stay inside the straight ends of the lining.
+     if (i+j)%4:B('brick',s*(1.01+.31*i+.07*(j%2)),.466,.169+j*.338,.3,.446,.33,.013)
+ B('brick',0,.466,2.83,1.224,.418,.42,hit=True)
+ # A stone capping closes the lining below the vault, as a built wall and not a panel.
+ B('patina',0,.466,3.092,3.2,.47,.104,.014)
  B('freestone',0,.466,2.475,1.78,.47,.29,.016)
  B('basalt',0,.466,0,1.21,.44,.05,.006)
  # Two pins on the north jamb and the keep for the bolt on the south.
