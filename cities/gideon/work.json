@@ -6565,11 +6565,11 @@
     {
       "id": "L3-04",
       "level": 3,
-      "status": "retest",
+      "status": "active",
       "title": "Complete the hill-platform backs",
       "area": "Central hill",
-      "finding": "The eleven bay proposals only address fragments of the depth behind rows. They do not resolve a whole block.",
-      "next": "Redraw the complete band from the back of each building run to the opposing curtain or hill. Use full-depth plans, continuous roofs, fitted ends, corners and complete matched interiors. Name and author every deliberate void.",
+      "finding": "The whole band outside the hill wall is now building, paving or service roof with no bare terrain or void. Twelve service roofs cover 62.8 m, the platform edge ditch and open parapet ends are closed, and headroom shows no body contact.",
+      "next": "Extend cover where a second roof per house or a bent backing is allowed, add fixed service dressing in the passages and name the remaining open yards.",
       "accept": "Every point of each intervening band belongs to an integrated structure or an approved, purpose-designed open space. Prove no residual gaps or overlaps by polygon differences, sections, eye-height tests and roofs. Verify access, water escape, ground finish, fixed dressing and interiors for the full run.",
       "requires": [
         "L2-03",
@@ -6579,7 +6579,9 @@
       ],
       "tested": true,
       "evidence": [
-        "Surveyed 52.36 m of rear passage bearing."
+        "Surveyed 52.36 m of rear passage bearing.",
+        "Hill band 1,508 m2: 0 m2 bare terrain or void; 12 service roofs, 62.8 m, each with a standing line of at least 3.36 m height and 1.41 m width.",
+        "Headroom 871 sweeps, 0 body contacts (was 9); platform edge dips 9 chords to 0."
       ],
       "links": [
         {
@@ -6589,9 +6591,57 @@
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "Quayside service alley",
+          "href": "L304a0e4f51fcb76.jpg"
+        },
+        {
+          "label": "Spice court",
+          "href": "L304e55108aa6459.jpg"
+        },
+        {
+          "label": "Weaver walk",
+          "href": "L30468cfbcf5f781.jpg"
+        },
+        {
+          "label": "East platform edge",
+          "href": "L30481bd9647607e.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Claude site review hill",
+        "score": 86,
+        "result": "stage readiness",
+        "majorOpen": false,
+        "measurement": "Band within 9 m outside the 184.8 m hill retaining wall, first hit from above on a 0.25 m grid of the built near stream: 1,508.2 m2 in all, 503.2 m2 buildings, 612.3 m2 level paving, 214.7 m2 service roofs, 19.3 m2 retaining masonry, 157.0 m2 paved slope (the North Rise ramp and the lower east walk), 0 m2 bare terrain and 0 m2 void. Service roofs: 12 with 62.8 m of frontage (was 11 with 52.4 m); Tenement 19 now roofed over all three bays (8.86 m, joining the dry goods yard for 17.7 m of covered alley) and the Weaver has a new 7.23 m by 1.96 m covered walk. Every roof keeps a standing line: clear height 3.36-5.94 m, clear width at mid span 1.41-6.33 m against a 0.914 m body. Kit fault fixed in the shared service roof: tile rolls were drawn one run too far up the slope, reaching 12.3 m on a 6.5 m roof and coming out on the platform; rolls now end within 0.09 m of the backing line (regression test on three unseen sizes). Headroom: 871 sweeps with 0 body contacts, down from 9 (North Rise 9 and 10 against two service roofs, including the render-stream contact, and four courthouse portico routes that ran through 0.53 m column bases; those routes now climb on the intercolumniation axes with 1.148 m clear). Navigation: 468 goals passable in both streams, including Lower arcade, Arcade alley, Spice passage, Lower east walk, Linen passage and Scriptorium passage. Platform edge: 9 of 54 retaining chords had an open ditch 0.20-1.15 m wide and up to 3.4 m deep between the pavement kerb and the wall slab; 10 bays are now flagged over and 0 chords show a dip. Three open parapet ends closed on piers and the 4.1 m gap at the north-west corner closed with a blind bay, 10-baluster rail and pier. Support check: 13 routes and 54 doors with 0 collisions and 0 terrain intrusions.",
+        "comparison": "Textured eye-height renders in both directions along the quayside alley, the spice court, the Scriptorium and Linen passages, the lower arcade and the Weaver walk, plus grey views of the closed platform ends and edge walks, were read against the generated Gideon back-alley study cell by cell (10 of 12 cells matched). The study answered one question only: how lean-to roofs should meet the hill wall and how covered the alley should feel. The alleys now read as shaded, lantern-lit covered passages as the owner asked. Unmatched cells: fixed wall rail and shelf (not built) and loose crates (downstream objects). Also compared with the base headroom log and the base platform-edge probe.",
+        "remaining": "Roofs cover 62.8 m of 184.8 m of wall; the rest of the band is open named yard or building. More cover is limited by the stock: one roof per house, straight backing within 2 mm, depth 1.95-8.71 m, span up to 10 m. Candidates that failed the fit: Tenement 18 bay 0 (second roof on one house), Tenement 22 bays 1-2 and Tenement 29 bay 1 (bent chord), Tenement 40 bays 0-1 (crosses North Rise), Bathhouse bay 0 and Tenement 26 (unseated). 123.9 m2 of level paving in the band lies outside any named space. No fixed service dressing (trough, drying rail, shelf) inside the passages. The band has no interiors of its own: the roofs are open sided. The ruined flank yards beside the stair now have seats, a font and a grate but no planting. In-game light level under the roofs is unverified.",
+        "scope": "dcf686d78ac260ae89630081d23e86ff6e78d42e4b471a675bbf1ae01560ab90",
+        "inputs": {
+          "src/backing.py": "42ab71d0d42d5ca5ba5d597b7606503b94afc00ce5fdb48e522f5b514e130459",
+          "plans/backing.json": "8125aecd95aad5792b095db04e0019a9229903e2acc839a2d01b0a7df51749c8",
+          "src/terrace.py": "326f314df31761399694b12381463f094334bc2c13d3764fe54df683665a6377",
+          "src/terrace_parts.py": "d0c8f511b4bf80248d37b2517cf128f0f4cb3891da743c13999b128194c84c20",
+          "src/headroom.py": "701e62251a66912d1571cbdfa57ae8e8aaa98728d28a3df6bfa448e8a6f2fefd"
+        },
+        "evidence": {
+          "Review/Physical/L3-04/df0bc6d724ee6a094f44aac4bba67e9f42815e9937d2bbd4f6e11b2e6f3031cc-hill-band.json": "df0bc6d724ee6a094f44aac4bba67e9f42815e9937d2bbd4f6e11b2e6f3031cc",
+          "Review/Physical/L3-04/b40d1f3e8b9389f0a01c183d569be547b496c7018b783bf906e86972c3928fde-passages.json": "b40d1f3e8b9389f0a01c183d569be547b496c7018b783bf906e86972c3928fde",
+          "Review/Physical/L3-04/c96e8b253e91516cd0ff0b90ba11858c8d3c19fc35b89f44ef8f605d0175e290-platform-edge-before.json": "c96e8b253e91516cd0ff0b90ba11858c8d3c19fc35b89f44ef8f605d0175e290",
+          "Review/Physical/L3-04/0a8497377617ffcb33e0ff7617858e8bb54ccb2dd62bfe559802d83c6095114d-platform-edge-after.json": "0a8497377617ffcb33e0ff7617858e8bb54ccb2dd62bfe559802d83c6095114d",
+          "Review/Physical/L3-04/b6e67757b600c3208365627a291ba64a046b1584dc1a237ad9ba1c7d19236ac2-headroom-after.log": "b6e67757b600c3208365627a291ba64a046b1584dc1a237ad9ba1c7d19236ac2",
+          "Review/Physical/L3-04/a0e4f51fcb76e1c6099dd0a973c62e31f1df8adc966d85b8ed44e4f36d4e8fff-tex-QuayAlley.jpg": "a0e4f51fcb76e1c6099dd0a973c62e31f1df8adc966d85b8ed44e4f36d4e8fff",
+          "Review/Physical/L3-04/b2902ce99e57441f1b3079302d3aef537cbd40e095d90bdcf3b565dbca05e310-tex-QuayAlleyRev.jpg": "b2902ce99e57441f1b3079302d3aef537cbd40e095d90bdcf3b565dbca05e310",
+          "Review/Physical/L3-04/e55108aa645950363b77a5c95051b49de2de0f89fc9bb192e1f20b74b0a41c69-tex-SpiceCourt.jpg": "e55108aa645950363b77a5c95051b49de2de0f89fc9bb192e1f20b74b0a41c69",
+          "Review/Physical/L3-04/68cfbcf5f78181e30c9f50e5c8e881f2cf4cff4824585139c255b0514951fcac-tex-WeaverWalkRev.jpg": "68cfbcf5f78181e30c9f50e5c8e881f2cf4cff4824585139c255b0514951fcac",
+          "Review/Physical/L3-04/81bd9647607e7c34e739e0f2f3d5fd2be432755a0e9c892d8ada9953455793d1-clay-EastWalk.jpg": "81bd9647607e7c34e739e0f2f3d5fd2be432755a0e9c892d8ada9953455793d1",
+          "Review/Physical/L3-04/2811632b9761c7d9f03517502a82a3f3e0625bc4e81d2a5f2d51b238e49802af-clay-EndNW.jpg": "2811632b9761c7d9f03517502a82a3f3e0625bc4e81d2a5f2d51b238e49802af",
+          "Review/Physical/L3-04/8d1be0d6ccfdf5cffb4b1a97efeba9736242c02513ef64a484269c018795bc3e-compare-backalley-pair.jpg": "8d1be0d6ccfdf5cffb4b1a97efeba9736242c02513ef64a484269c018795bc3e"
+        }
+      },
+      "reviewReceipt": "78d5f09bccb580bfd4e47a7839f6a56bebdc6562cbc3c56275ae6fb6f8761ab8"
     },
     {
       "id": "L3-05",
@@ -8141,11 +8191,11 @@
     {
       "id": "L3-22",
       "level": 3,
-      "status": "paused",
+      "status": "active",
       "title": "Tie the scriptorium into the hill",
       "area": "Tenement 22",
-      "finding": "Roof now sits in three terrace pockets. A single lamp illuminates the vaulted passage. Interior stair is still under test.",
-      "next": "Fit the upper chamber and preserve street, first floor and rear door circulation. Validate both door leaves, the bindery route and window records.",
+      "finding": "The built one-room book stitcher's house, its low drain-court roof and the Scriptorium passage agree in street, rear, aerial and interior views, and the passage is walkable. The upper chamber and interior stair are not in tracked source.",
+      "next": "Decide whether the draft loft is wanted. If so, author it with its stair and rear door and recheck the four views; otherwise retire the loft wording.",
       "accept": "Street, rear, aerial and interior views agree. Scriptorium passage remains walkable. Individual rooms are partial evidence only. Verify the complete rear band and end conditions across neighbouring lots.",
       "requires": [
         "L2-13"
@@ -8153,24 +8203,64 @@
       "tested": true,
       "evidence": [
         "Roof now sits in three terrace pockets. A single lamp illuminates the vaulted passage. Interior stair is still under test.",
-        "Local stair revision passed all five stops in the independent trial. Whole-row integration and assembled comparison remain open."
+        "Local stair revision passed all five stops in the independent trial. Whole-row integration and assembled comparison remain open.",
+        "Scriptorium passage band holds 0 m2 bare terrain; body line under the four roofs has 4.13 m clear height and 1.79 m clear width at least."
       ],
       "links": [
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "Tenement 22 front",
+          "href": "L3229db3a2530dec.jpg"
+        },
+        {
+          "label": "Behind Tenement 22",
+          "href": "L3220e6f27c202d7.jpg"
+        },
+        {
+          "label": "Tenement 22 interior",
+          "href": "L322f2b8e6d819d7.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Claude site review hill",
+        "score": 84,
+        "result": "stage readiness",
+        "majorOpen": false,
+        "measurement": "Tenement 22 is built as a one-level book stitcher's house of 3 by 1 bays (9.6 m front) with one street door (slot Tenement 22/entry.1) and a matching one-room shell Home22 with hearth, fitted work board, bedroll, wake and stitching reserves. Behind bay 0 a low stock service roof (2.46 m front, 4.11-4.69 m deep, 10.8 m2) seats on the hill wall as the drain court; bays 1-2 keep their rear lights over an open paved yard. In the Scriptorium passage zone of the hill band the first hit from above is 43.4 m2 paving, 20.1 m2 building and 19.0 m2 service roof, with 0 m2 bare terrain or void. A standing body line under the four roofs from Tenement 22 to the Dyer has 4.13-4.78 m clear height and 1.79-3.83 m clear width at mid span. The navigation goal Ground Scriptorium passage is passable in both streams (228.6 m path, 0.135 m aim error). Headroom rerun for the district after this build: 871 sweeps, 0 body contacts.",
+        "comparison": "Street (two cameras), rear passage (two cameras, textured, lantern lit), aerial (grey and textured) and four interior views of Home22 were rendered from this build and read against each other: the street front shows the central door with a window each side and the interior shows the same door and openings; the rear shows a solid bay under the low roof and two lit bays, and the interior rear wall has two windows; the chimney stands over the hearth end. End conditions: the east end joins Tenement 31 under its Scriptorium walk roof and the west end meets the bath return, where the open platform corner above was closed with a blind retaining bay in this lane. References: the plan record for Tenement 22, the interiors brief (one-room plan with a blanked rear bay) and the generated Gideon back-alley study for covered service passages (arrangement only).",
+        "remaining": "The upper chamber, interior stair and rear door named in the row are not in tracked source; only a draft host decision records them. Decide whether the loft is wanted before more work; the one-room house agrees in all four views as built. The yard behind bays 1-2 stays open because one house can carry only one stock service roof and the hill chord bends behind bay 1 (0.15 m off straight). The interior Work camera sits inside a window reveal and should be moved. No fixed service dressing (trough, rail) in the passage.",
+        "scope": "4df40634e7786e61c6f3c493cf37a6eb193ab4bebc847c28a9bae80b520807cb",
+        "inputs": {
+          "src/backing.py": "42ab71d0d42d5ca5ba5d597b7606503b94afc00ce5fdb48e522f5b514e130459",
+          "plans/backing.json": "8125aecd95aad5792b095db04e0019a9229903e2acc839a2d01b0a7df51749c8",
+          "src/terrace.py": "326f314df31761399694b12381463f094334bc2c13d3764fe54df683665a6377",
+          "src/terrace_parts.py": "d0c8f511b4bf80248d37b2517cf128f0f4cb3891da743c13999b128194c84c20"
+        },
+        "evidence": {
+          "Review/Physical/L3-22/8b828f4e822b079dcb073036414566970a6d31f6e7c6ada3209dee9aa828bca9-scriptorium.json": "8b828f4e822b079dcb073036414566970a6d31f6e7c6ada3209dee9aa828bca9",
+          "Review/Physical/L3-22/9db3a2530dec1abdb2b8beea230d5b3fb34a80b44bd94075960c4c9e9abbe5da-tex-FacadeTenement22.jpg": "9db3a2530dec1abdb2b8beea230d5b3fb34a80b44bd94075960c4c9e9abbe5da",
+          "Review/Physical/L3-22/91286136712dec002a17feb44d5d43ede66c4045dbc06c8536e5e7585f634e88-tex-StreetTenement22.jpg": "91286136712dec002a17feb44d5d43ede66c4045dbc06c8536e5e7585f634e88",
+          "Review/Physical/L3-22/0e6f27c202d746a87fb842c9dddcd32fe6eb554fb11e3bab839e9946e7a282dc-tex-ScriptYard.jpg": "0e6f27c202d746a87fb842c9dddcd32fe6eb554fb11e3bab839e9946e7a282dc",
+          "Review/Physical/L3-22/d40a476cb9b43dc302b39723170982f78b39ac86f32b484ad6c31479c8a3feae-tex-ScriptBack.jpg": "d40a476cb9b43dc302b39723170982f78b39ac86f32b484ad6c31479c8a3feae",
+          "Review/Physical/L3-22/b28f1072c558d854053da8d52edf4824b7b2d88cea088e38cf4224282532ea11-tex-HillAir22.jpg": "b28f1072c558d854053da8d52edf4824b7b2d88cea088e38cf4224282532ea11",
+          "Review/Physical/L3-22/f2b8e6d819d7720804243f5f788514f39011e60adf20bef50eda9f6bea3dace3-room-Home22.jpg": "f2b8e6d819d7720804243f5f788514f39011e60adf20bef50eda9f6bea3dace3",
+          "Review/Physical/L3-22/2811632b9761c7d9f03517502a82a3f3e0625bc4e81d2a5f2d51b238e49802af-clay-EndNW.jpg": "2811632b9761c7d9f03517502a82a3f3e0625bc4e81d2a5f2d51b238e49802af"
+        }
+      },
+      "reviewReceipt": "c04f7e4ac845dd670faa4cc4c9c6a1138d60026672ba48bf3f98601358a99a5e"
     },
     {
       "id": "L3-23",
       "level": 3,
-      "status": "paused",
+      "status": "active",
       "title": "Repair the stair from the arena road",
       "area": "Triumph",
-      "finding": "Stair side spikes came from the 3.93 m sidewalk extending beyond the old 3.616 m cut and a missed turn. All 16 target rays clear after the correction.",
-      "next": "Review joined curb, gutter and supports in the assembled street. The study has an inhabited arcade and a gutter that are missing in this view.",
+      "finding": "Both stair guards now return into the platform parapet as one built pedestal with no opening. The stair is installed against the real arena approach and platform with its kerb, gutter grating, lanterns and flank yards.",
+      "next": "Confirm side passages, lantern light and pedestal collision in the game.",
       "accept": "No ramp silhouette, buried treads or blocked hand landings. Hold the original in-game arrival grades.",
       "requires": [
         "L2-14"
@@ -8179,15 +8269,64 @@
       "evidence": [
         "Surveyed flight runs of 8.36 and 11.49 m.",
         "Stair side spikes came from the 3.93 m sidewalk extending beyond the old 3.616 m cut and a missed turn. All 16 target rays clear after the correction.",
-        "The live revision clears both flights. A later trial adds drainage. Verify kerb collision beyond the pavement before adopting it."
+        "The live revision clears both flights. A later trial adds drainage. Verify kerb collision beyond the pavement before adopting it.",
+        "Stair-head guards probed continuous on both hands: minimum 0.927 m west and 1.035 m east, 0 mm opening.",
+        "Flights hold 25 and 30 risers of 101-169 mm on stair pieces only; arrival grades 2.60, 6.527 and 11.30 m held."
       ],
       "links": [
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "Stair head from the platform",
+          "href": "L3233808b3a990b6.jpg"
+        },
+        {
+          "label": "Upper flight",
+          "href": "L32324bf26448494.jpg"
+        },
+        {
+          "label": "Stair foot",
+          "href": "L323018976fc4df0.jpg"
+        },
+        {
+          "label": "Stair head plan",
+          "href": "L3237e32b32d0793.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Claude site review hill",
+        "score": 90,
+        "result": "stage readiness",
+        "majorOpen": false,
+        "measurement": "Stair head, probed at 10 mm stations on the built near stream: west guard minimum 0.927 m with 0 mm opening over 15.4 m (rail, urn pier, pedestal, lantern); east guard minimum 1.035 m with 0 mm opening over 15.7 m. Before the fix the west balustrade stopped 1.25 m short of the cheek beside a 0.45-0.73 m trench in the platform paving and the east lantern stood 1.45 m from the urn pier over an unguarded edge. Paved margin beside the west cheek now -34 mm to +12 mm from the platform. Pavement oversailing the east retaining face reduced from 0.608 m2 to 0.015 m2 (6 samples of 25 cm2). A 0.1 m by 7 m slit between the east cheek and the new blind bay was found in the third build and closed by letting the bay 0.15 m into the cheek; the horizontal probe now passes from cheek to bay with no yard hit. Flights: lower 8.36 m run for 3.9 m rise, 25 risers 114-165 mm, 335 mm going; upper 11.486 m for 4.8 m, 30 risers 101-169 mm, 380 mm going; only stair pieces own the treads on the three walking lines (no land or lane paving), sloped fraction 2-5 % (nosings). Arrival grades held: foot 2.60-2.62 m, landing 6.527 m, head 11.30-11.32 m. Flank dressing: 5 stock stone seats set 2.80-3.55 m out in blind arches whose face is at 2.56 m, 1 wall font with its back at 2.60 m against the west cheek and 1 grate 4.3-4.6 m out.",
+        "comparison": "Before and after renders from the same seven cameras (platform side, flight looking up, each hand from outside and on the platform, plan), grey first and then textured with lanterns, plus the foot, the turning landing and both flank yards. The textured platform view was compared cell by cell with one generated Gideon-style study of a stair guard returning into a parapet (11 of 12 cells matched; the unmatched cell is tree planting beyond the wall, which is placed downstream). The study was used for arrangement only; no building was restyled. Earlier references: the L2-14 flight evidence and the site plan grades. The owner viewed HeadUp, HeadWestNear, HeadTop and TurnDown and accepted the stair; the geometry is frozen.",
+        "remaining": "Confirm the side passages, lantern light and collision of the pedestal walls in the game (downstream). The nearer east flank seat stands tight against an arch pilaster base; check sitting clearance when the seat marker is authored. Tree planting and loose dressing in the flank yards are not authored here. Navigation and headroom were rerun for the hill after this build and are recorded under L3-04.",
+        "scope": "3f73fd621469fd68b812986a50360da90584e4c0f45965a853061389ad90997a",
+        "inputs": {
+          "src/processional.py": "89f238b0781e219df49a4fa98b9862b299cfc6251dfec6e0ca243d914c909208",
+          "src/terrace.py": "326f314df31761399694b12381463f094334bc2c13d3764fe54df683665a6377",
+          "src/terrace_parts.py": "d0c8f511b4bf80248d37b2517cf128f0f4cb3891da743c13999b128194c84c20",
+          "src/district.py": "862aa8b3772a1e2a533696075ee82c8887cbc6e47a38540bcda6fdf8c0da7fc2"
+        },
+        "evidence": {
+          "Review/Physical/L3-23/82a3e69c0cbd14ad7e95b1488e1ab28617f0e7fff9e142a882ef4346817a8b13-stairhead-after.json": "82a3e69c0cbd14ad7e95b1488e1ab28617f0e7fff9e142a882ef4346817a8b13",
+          "Review/Physical/L3-23/bc8b51667c482d55a89e28a37fb7d8e28e9768d4a322239597d8409fce0b09e3-stair-profile.json": "bc8b51667c482d55a89e28a37fb7d8e28e9768d4a322239597d8409fce0b09e3",
+          "Review/Physical/L3-23/3808b3a990b691b08db25306758c96e70e8a79d240ebd3f077cc5ea6c9f0c9af-tex-HeadPlatNear.jpg": "3808b3a990b691b08db25306758c96e70e8a79d240ebd3f077cc5ea6c9f0c9af",
+          "Review/Physical/L3-23/24bf26448494a9b25782471ebf6f98de6e19d2fa3e360a3f09fa93164022cc0d-tex-HeadUp.jpg": "24bf26448494a9b25782471ebf6f98de6e19d2fa3e360a3f09fa93164022cc0d",
+          "Review/Physical/L3-23/018976fc4df0952ef8d78b7e5fed6e576d34e4c822803b794b14e6e48f568ddc-tex-FootUp.jpg": "018976fc4df0952ef8d78b7e5fed6e576d34e4c822803b794b14e6e48f568ddc",
+          "Review/Physical/L3-23/a6a0f2a81614c0d6ac574918d1b3d21596d1324c95b9da535495541f14b4a788-tex-FlankE.jpg": "a6a0f2a81614c0d6ac574918d1b3d21596d1324c95b9da535495541f14b4a788",
+          "Review/Physical/L3-23/489da5a946971ddf9ac8b76e453fded84c723572ab00aa20fa2f262672806e33-tex-FlankW.jpg": "489da5a946971ddf9ac8b76e453fded84c723572ab00aa20fa2f262672806e33",
+          "Review/Physical/L3-23/7e32b32d079397aefd339f44e87594d9e36a8ca350c3e4aec0edfc47702d5523-clay-HeadTop.jpg": "7e32b32d079397aefd339f44e87594d9e36a8ca350c3e4aec0edfc47702d5523",
+          "Review/Physical/L3-23/753122d758632f4cef08e6f915db4554af9c5d59a7c66a818031dc9f08196dc4-clay-TurnDown.jpg": "753122d758632f4cef08e6f915db4554af9c5d59a7c66a818031dc9f08196dc4",
+          "Review/Physical/L3-23/6310ecbe305d5c4ab6a3762e5298584c393fb2db083eb572048b9ace2aa30aac-before-HeadPlat.jpg": "6310ecbe305d5c4ab6a3762e5298584c393fb2db083eb572048b9ace2aa30aac",
+          "Review/Physical/L3-23/252eb75f65b830e08732a4b0f778342cfb1b9abfa060318f7762d26f14290046-before-HeadTop.jpg": "252eb75f65b830e08732a4b0f778342cfb1b9abfa060318f7762d26f14290046",
+          "Review/Physical/L3-23/8650ffc177fc3cd896ac760de7da02a8bf86547cf12bc8a9399eabebfcb500ac-compare-stairhead-pair.jpg": "8650ffc177fc3cd896ac760de7da02a8bf86547cf12bc8a9399eabebfcb500ac"
+        }
+      },
+      "reviewReceipt": "6e9274069a4dc7f4ff5e3b16014f3898f84a6ce460f3a2146648df0afbd30e5f"
     },
     {
       "id": "L3-24",

@@ -1,0 +1,488 @@
+[
+ {
+  "chord": 0,
+  "centre": [
+   -32.96,
+   22.33
+  ],
+  "worst": -2.944,
+  "width": 0.25
+ },
+ {
+  "chord": 1,
+  "centre": [
+   -33.22,
+   19.0
+  ],
+  "worst": -3.169,
+  "width": 0.25
+ },
+ {
+  "chord": 2,
+  "centre": [
+   -33.5,
+   15.67
+  ],
+  "worst": -3.003,
+  "width": 0.25
+ },
+ {
+  "chord": 3,
+  "centre": [
+   -33.57,
+   12.29
+  ],
+  "worst": -3.091,
+  "width": 0.25
+ },
+ {
+  "chord": 4,
+  "centre": [
+   -33.46,
+   8.88
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 5,
+  "centre": [
+   -33.35,
+   5.46
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 6,
+  "centre": [
+   -33.24,
+   2.04
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 7,
+  "centre": [
+   -33.13,
+   -1.38
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 8,
+  "centre": [
+   -33.02,
+   -4.79
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 9,
+  "centre": [
+   -32.66,
+   -8.33
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 10,
+  "centre": [
+   -32.07,
+   -11.98
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 11,
+  "centre": [
+   -30.33,
+   -14.94
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 12,
+  "centre": [
+   -27.44,
+   -17.2
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 13,
+  "centre": [
+   -24.54,
+   -18.33
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 14,
+  "centre": [
+   -21.61,
+   -18.33
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 15,
+  "centre": [
+   -18.69,
+   -18.33
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 16,
+  "centre": [
+   -15.76,
+   -18.33
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 17,
+  "centre": [
+   -12.79,
+   -18.35
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 18,
+  "centre": [
+   -9.76,
+   -18.39
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 19,
+  "centre": [
+   -6.73,
+   -18.42
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 20,
+  "centre": [
+   -3.7,
+   -18.46
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 21,
+  "centre": [
+   6.99,
+   -18.41
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 22,
+  "centre": [
+   10.52,
+   -18.32
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 23,
+  "centre": [
+   14.04,
+   -18.23
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 24,
+  "centre": [
+   17.56,
+   -18.14
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 25,
+  "centre": [
+   20.88,
+   -18.02
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 26,
+  "centre": [
+   23.99,
+   -17.85
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 27,
+  "centre": [
+   26.83,
+   -17.26
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 28,
+  "centre": [
+   29.42,
+   -16.24
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 29,
+  "centre": [
+   31.69,
+   -14.18
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 30,
+  "centre": [
+   33.66,
+   -11.08
+  ],
+  "worst": -3.236,
+  "width": 1.15
+ },
+ {
+  "chord": 31,
+  "centre": [
+   34.73,
+   -7.9
+  ],
+  "worst": -3.405,
+  "width": 1.15
+ },
+ {
+  "chord": 32,
+  "centre": [
+   34.92,
+   -4.64
+  ],
+  "worst": -2.866,
+  "width": 0.95
+ },
+ {
+  "chord": 33,
+  "centre": [
+   35.1,
+   -1.37
+  ],
+  "worst": -3.369,
+  "width": 0.65
+ },
+ {
+  "chord": 34,
+  "centre": [
+   35.28,
+   1.89
+  ],
+  "worst": -0.205,
+  "width": 0.2
+ },
+ {
+  "chord": 35,
+  "centre": [
+   35.47,
+   5.15
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 36,
+  "centre": [
+   10.25,
+   34.83
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 37,
+  "centre": [
+   6.75,
+   34.54
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 38,
+  "centre": [
+   3.25,
+   34.25
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 39,
+  "centre": [
+   -0.25,
+   33.96
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 40,
+  "centre": [
+   -3.59,
+   33.73
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 41,
+  "centre": [
+   -6.77,
+   33.55
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 42,
+  "centre": [
+   -9.96,
+   33.38
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 43,
+  "centre": [
+   -13.14,
+   33.2
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 44,
+  "centre": [
+   -16.32,
+   33.02
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 45,
+  "centre": [
+   -19.81,
+   32.48
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 46,
+  "centre": [
+   -23.6,
+   31.59
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 47,
+  "centre": [
+   -27.05,
+   30.35
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 48,
+  "centre": [
+   -30.17,
+   28.78
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 49,
+  "centre": [
+   27.12,
+   32.77
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 50,
+  "centre": [
+   24.38,
+   34.24
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 51,
+  "centre": [
+   21.17,
+   34.97
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 52,
+  "centre": [
+   17.5,
+   34.97
+  ],
+  "worst": 0,
+  "width": 0
+ },
+ {
+  "chord": 53,
+  "centre": [
+   13.83,
+   34.97
+  ],
+  "worst": 0,
+  "width": 0
+ }
+]
