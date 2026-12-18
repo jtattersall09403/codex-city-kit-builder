@@ -1,6 +1,39 @@
 // Native 32-byte corner rows, indexed without converting UVs or normals.
 // A gzip member is an ordinary file, so Python's http.server needs no ranges.
 const MiB=1024*1024;
+// A host limited to text and image types serves each binary file as base64
+// text beside its original name. Decode in transit. Quads can span two reads.
+const digits=new Uint8Array(128);
+for(let i=0;i<64;i++)digits['ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'.charCodeAt(i)]=i;
+export function base64Stream(){
+ let carry=new Uint8Array(0);
+ return new TransformStream({
+  transform(chunk,controller){
+   let data=chunk;
+   if(carry.length){data=new Uint8Array(carry.length+chunk.length);data.set(carry);data.set(chunk,carry.length)}
+   const n=data.length&~3;
+   carry=data.slice(n);
+   if(!n)return;
+   const out=new Uint8Array(n/4*3-(data[n-1]===61)-(data[n-2]===61));
+   for(let i=0,j=0;i<n;i+=4){
+    const v=digits[data[i]&127]<<18|digits[data[i+1]&127]<<12|digits[data[i+2]&127]<<6|digits[data[i+3]&127];
+    out[j++]=v>>16;
+    if(j<out.length)out[j++]=v>>8&255;
+    if(j<out.length)out[j++]=v&255;
+   }
+   controller.enqueue(out);
+  },
+  flush(controller){if(carry.length)controller.error(new Error('Incomplete base64 text'))}
+ });
+}
+// A hosted copy can keep its largest files in separate storage under other addresses.
+export const address=path=>globalThis.available?.assets?.[path]||path;
+export async function binary(path,options){
+ const text=globalThis.available?.encoding==='base64';
+ const response=await fetch(address(text?path+'.txt':path),options);
+ if(!response.ok)throw new Error('Missing '+path);
+ return text?response.body.pipeThrough(base64Stream()):response.body;
+}
 function crc32(bytes){
  const table=new Uint32Array(256);
  for(let i=0;i<256;i++){
@@ -45,9 +78,7 @@ function unshuffle(bytes,offset,width,count){
  return data.buffer;
 }
 async function load(item,signal){
- const response=await fetch('geometry/'+item.id+'.bin',{signal});
- if(!response.ok)throw new Error('Missing geometry chunk');
- const reader=response.body.pipeThrough(new DecompressionStream('gzip')).getReader();
+ const reader=(await binary(item.path||'geometry/'+item.id+'.bin',{signal})).pipeThrough(new DecompressionStream('gzip')).getReader();
  const data=new Uint8Array(item.decoded);
  let used=0;
  while(true){
