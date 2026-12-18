@@ -4,6 +4,9 @@ b.ops.wm.read_factory_settings(use_empty=True)
 s=b.context.scene
 s.render.engine='CYCLES';s.cycles.samples=int(os.getenv('SPP','4'));s.cycles.use_denoising=False;s.cycles.max_bounces=3
 s.render.resolution_percentage=100
+# TEXTURE_LIMIT=1024 caps maps for a working look on a small host. Approvals need native maps.
+cap=os.getenv('TEXTURE_LIMIT')
+if cap:s.render.use_simplify=True;s.cycles.texture_limit_render=cap
 s.view_settings.view_transform='AgX';s.view_settings.look='AgX - Medium High Contrast';s.view_settings.exposure=.1
 s.world=b.data.worlds.new('Marsh');s.world.use_nodes=True
 bg=s.world.node_tree.nodes['Background'];bg.inputs[0].default_value=(.54,.68,.89,1);bg.inputs[1].default_value=.68
@@ -17,10 +20,30 @@ import sys;sys.path.insert(0,str(Path(__file__).resolve().parent))
 import finish,soil_render
 coats=soil_render.Coats(data,clay=bool(os.getenv('CLAY')))
 mats={m:finish.material(b,m) for m in data['surfaces']}
-L=int(os.getenv('LEVEL','0'));stream=np.memmap(atlas/f'city{L}.bin',dtype='f',mode='r').reshape(-1,8)
+L=int(os.getenv('LEVEL','0'));streams={l:np.memmap(atlas/f'city{l}.bin',dtype='f',mode='r').reshape(-1,8) for l in {L,1}}
+# NEAR=metres keeps the master cut around the requested lenses and the far cut
+# beyond. The whole district at the near level needs over 16 GB with textures.
+near=float(os.getenv('NEAR','0'));local=None
+if near and not L:
+ poses={}
+ for file in (atlas.parent/'survey/views.json',os.getenv('CAMERAS')):
+  if file and Path(file).exists():poses.update(json.load(open(file)))
+ eyes=np.array([poses[k][j][:2] for k in os.getenv('VIEWS','').split(',') for j in (0,1)])
+ local=set();boxes={}
+ for k,x,y,z,a,g,sx,sy,sz in data['layout']:
+  if k in local:continue
+  far=data['pieces'][k]['1']
+  if not far:local.add(k);continue
+  if k not in boxes:
+   q=np.concatenate([streams[1][i//32:i//32+n,:2] for m,i,n in far]);boxes[k]=q.min(0),q.max(0)
+  # Distance from each lens and target to the placed footprint of the far cut.
+  c,t=math.cos(a),math.sin(a);d=eyes-(x,y);q=np.stack([d[:,0]*c+d[:,1]*t,d[:,1]*c-d[:,0]*t],1)
+  lo,hi=np.sort(np.array(boxes[k])*(sx,sy),0)
+  if np.linalg.norm(q-q.clip(lo,hi),axis=1).min()<near:local.add(k)
 meshes={}
 for k,info in data['pieces'].items():
- groups=info[str(L)]
+ stream=streams[L if local is None or k in local else 1]
+ groups=info[str(L if local is None or k in local else 1)]
  if not groups:continue
  v=np.concatenate([stream[i//32:i//32+n] for m,i,n in groups]);p=np.arange(len(v),dtype='i')
  mesh=meshes[k]=b.data.meshes.new(k)
@@ -109,4 +132,4 @@ for k in os.getenv('VIEWS','Approach,Spandrel,Soffit').split(','):
   note.write_text(json.dumps(details,indent=1))
   # END RECEIPT
  else:
-  scrutiny.captured(k,s.render.filepath,views[k],revision,clay=bool(os.getenv("CLAY")),spp=s.cycles.samples,resolution=s.render.resolution_x,neutral=bool(os.getenv('NEUTRAL')),lod=L,raw=bool(os.getenv('RAW')),**soil_settings)
+  scrutiny.captured(k,s.render.filepath,views[k],revision,clay=bool(os.getenv("CLAY")),spp=s.cycles.samples,resolution=s.render.resolution_x,neutral=bool(os.getenv('NEUTRAL')),lod=L,raw=bool(os.getenv('RAW')),**({'near':near} if local is not None else {}),**({'textureLimit':int(cap)} if cap else {}),**soil_settings)
