@@ -1,0 +1,188 @@
+{
+ "A1": {
+  "feature": "Wall beside the forge hood",
+  "note": "Plastered wall beside the hood with the wall lantern, bracketed shelf and hook rail. The study has a high barred window here; ours is lower, beside the forge.",
+  "image": "atlas/rooms/SmithyShop/Review/LaneS/Hot.png",
+  "rect": [
+   0.72,
+   0.2,
+   0.28,
+   0.45
+  ],
+  "defects": [],
+  "measurements": {}
+ },
+ "B1": {
+  "feature": "Tie beam, king post and rafters",
+  "note": "Tie .269 by .321 m with post, raking struts and iron strap over common rafters and battens. Reads as heavy as the study.",
+  "image": "atlas/rooms/SmithyShop/Review/LaneS/Ties.png",
+  "rect": [
+   0.3,
+   0,
+   0.7,
+   0.6
+  ],
+  "defects": [
+   "No fixed hoist chain hangs from the tie as in the study."
+  ],
+  "measurements": {
+   "tie section m": [
+    0.269,
+    0.321
+   ]
+  }
+ },
+ "C1": {
+  "feature": "Roof over the fire wall",
+  "note": "Closed hipped roof with wall plate and truss. The study shows a gable window; ours has none by design, the wall is a party fire wall.",
+  "image": "atlas/rooms/SmithyShop/Review/LaneS/Arrive.png",
+  "rect": [
+   0.1,
+   0,
+   0.8,
+   0.3
+  ],
+  "defects": [],
+  "measurements": {}
+ },
+ "D1": {
+  "feature": "Counter grille and shop windows",
+  "note": "Wrought scroll grille on the sales line with leaded windows behind, where the study has shutters and shelves.",
+  "image": "atlas/rooms/SmithyShop/Review/LaneS/Shop.png",
+  "rect": [
+   0.74,
+   0.1,
+   0.26,
+   0.45
+  ],
+  "defects": [],
+  "measurements": {}
+ },
+ "A2": {
+  "feature": "Forge hood and fireback",
+  "note": "Raised brick hearth, stone piers, iron-banded hood to the flue. Space under the hood is reserved for the game forge.",
+  "image": "atlas/rooms/SmithyShop/Review/LaneS/Hot.png",
+  "rect": [
+   0.2,
+   0.08,
+   0.56,
+   0.72
+  ],
+  "defects": [
+   "Fireback brick is clean; the study is soot-black above the fire."
+  ],
+  "measurements": {
+   "forge reserve m": [
+    1.807,
+    1.24,
+    1.595
+   ]
+  }
+ },
+ "B2": {
+  "feature": "Barred fuel stores, left",
+  "note": "Each store is now a real pocket 0.35 m deep behind the bars, under a brick arch on stone piers.",
+  "image": "atlas/rooms/SmithyShop/Review/LaneS/Fuel.png",
+  "rect": [
+   0.3,
+   0.22,
+   0.5,
+   0.6
+  ],
+  "defects": [],
+  "measurements": {
+   "pocket depth m": 0.35,
+   "pocket width m": 1.166,
+   "before depth m": 0.03
+  }
+ },
+ "C2": {
+  "feature": "Arcade and panelled fire wall",
+  "note": "Three barred stores with brick string courses and pilaster strips above. The study has four stores and a blind arcade band.",
+  "image": "atlas/rooms/SmithyShop/Review/LaneS/Arrive.png",
+  "rect": [
+   0.26,
+   0.22,
+   0.48,
+   0.42
+  ],
+  "defects": [],
+  "measurements": {
+   "stores": 3
+  }
+ },
+ "D2": {
+  "feature": "Hook rail and shelf",
+  "note": "Fixed oak rail with wrought hooks at 1.72 m under a bracketed shelf at 2.05 m, beside the wall lantern. Tools and stock are separate objects.",
+  "image": "atlas/rooms/SmithyShop/Review/LaneS/Fuel.png",
+  "rect": [
+   0,
+   0.2,
+   0.34,
+   0.34
+  ],
+  "defects": [],
+  "measurements": {
+   "rail height m": 1.72,
+   "shelf height m": 2.05
+  }
+ },
+ "A3": {
+  "feature": "Hearth plinth and floor drain",
+  "note": "Basalt hearth pad with an iron drain grate. The quench trough of the study comes with the game forge object.",
+  "image": "atlas/rooms/SmithyShop/Review/LaneS/Hot.png",
+  "rect": [
+   0.2,
+   0.6,
+   0.62,
+   0.4
+  ],
+  "defects": [
+   "No built quench trough."
+  ],
+  "measurements": {}
+ },
+ "B3": {
+  "feature": "Stone flags and quarry tile",
+  "note": "Recessed quarry tile with a soldier edge around varied basalt flags.",
+  "image": "atlas/rooms/SmithyShop/Review/LaneS/Shop.png",
+  "rect": [
+   0.12,
+   0.6,
+   0.5,
+   0.4
+  ],
+  "defects": [],
+  "measurements": {}
+ },
+ "C3": {
+  "feature": "Clear working floor",
+  "note": "Open centre bay for anvil, grindstone and workbench. All five reserves and their stands test clear.",
+  "image": "atlas/rooms/SmithyShop/Review/LaneS/Arrive.png",
+  "rect": [
+   0.2,
+   0.68,
+   0.6,
+   0.32
+  ],
+  "defects": [],
+  "measurements": {
+   "aisle m": 1.246
+  }
+ },
+ "D3": {
+  "feature": "Sales counter and wicket",
+  "note": "Panelled oak counter with the wicket gap at its end. The wicket stand now clears the oversailing top by a full body.",
+  "image": "atlas/rooms/SmithyShop/Review/LaneS/Shop.png",
+  "rect": [
+   0.72,
+   0.5,
+   0.28,
+   0.48
+  ],
+  "defects": [],
+  "measurements": {
+   "counter top m": 0.692
+  }
+ }
+}

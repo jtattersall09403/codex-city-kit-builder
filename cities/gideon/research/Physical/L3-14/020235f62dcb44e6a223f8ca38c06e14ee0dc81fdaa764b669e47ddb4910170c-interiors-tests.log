@@ -1,0 +1,26 @@
+test_bench_approach (tests.test_smith_rail.SmithRail.test_bench_approach) ... ok
+test_wicket_body (tests.test_smith_rail.SmithRail.test_wicket_body) ... ok
+test_blocked_street (tests.test_door_pairs.Pairs.test_blocked_street) ... ok
+test_board_gap (tests.test_door_pairs.Pairs.test_board_gap) ... ok
+test_sides (tests.test_door_pairs.Pairs.test_sides) ... ok
+test_reviewed_instruction_stays_with_its_opening (tests.test_daylight_leads.Decisions.test_reviewed_instruction_stays_with_its_opening) ... ok
+test_detached_face_sheet_is_one_opening (tests.test_daylight_leads.QuarrySurvey.test_detached_face_sheet_is_one_opening) ... ok
+test_leads_preserve_near_and_far_window_count (tests.test_daylight_leads.QuarrySurvey.test_leads_preserve_near_and_far_window_count) ... ok
+test_preserve_distinct_neighbouring_glass (tests.test_daylight_leads.QuarrySurvey.test_preserve_distinct_neighbouring_glass) ... ok
+test_conditional (tests.test_room_states.TestFit.test_conditional) ... ok
+test_measurement (tests.test_room_states.TestFit.test_measurement) ... ok
+test_unmeasured (tests.test_room_states.TestFit.test_unmeasured) ... ok
+test_claims (tests.test_room_occupancy.TestInteriorUse.test_claims) ... ok
+test_fitted (tests.test_room_occupancy.TestInteriorUse.test_fitted) ... ok
+test_unfitted (tests.test_room_occupancy.TestInteriorUse.test_unfitted) ... ok
+test_binary_changes_reject_unchanged_labels (tests.test_daylight_index.DaylightIndex.test_binary_changes_reject_unchanged_labels) ... ok
+test_full_cli_and_stable_room_and_host_join (tests.test_daylight_index.DaylightIndex.test_full_cli_and_stable_room_and_host_join) ... ok
+test_invalid_or_duplicate_openings (tests.test_daylight_index.DaylightIndex.test_invalid_or_duplicate_openings) ... ok
+test_no_survey_and_no_glazing (tests.test_daylight_index.DaylightIndex.test_no_survey_and_no_glazing) ... ok
+test_reject_inconsistent_totals (tests.test_daylight_index.DaylightIndex.test_reject_inconsistent_totals) ... ok
+test_reject_wrong_shell_slot_and_revision (tests.test_daylight_index.DaylightIndex.test_reject_wrong_shell_slot_and_revision) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 8.086s
+
+OK

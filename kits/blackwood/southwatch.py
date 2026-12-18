@@ -143,6 +143,10 @@ def shaft(f):
                 if j%3:
                     rosette(f,f.r,.195,-4.198,.465,.347)
                     spoil(f,f.r,0,-4.281,.413,.764,.127)
+                if j%2 and j not in (1,23):
+                    # Rank weed in the wet foot of the wall, away from the entrance.
+                    sedge(f,-.214+.09*(j%5),-4.492,-.171,.682)
+                    sedge(f,.331-.07*(j%3),-4.611,-.203,.473)
         if not f.lod:
             for k in range(start,12):
                 if slot and 6<=k<9:continue
@@ -288,7 +292,7 @@ def apron(f):
 
 def register_parts(lib):
     lib.update(WatchDrum=drum,WatchApron=apron,DeltaGrade=grade,DeltaSeat=seat,
-               DeltaPier=jetty,DeltaTip=lambda f:jetty(f,True),DeltaCellar=cache_seat)
+               DeltaPier=jetty,DeltaTip=lambda f:jetty(f,True),DeltaWreck=wreck,DeltaCellar=cache_seat)
 
 
 RUN=6.30
@@ -300,7 +304,7 @@ HIDE=23.
 DEPTH=1.58
 
 
-def article(A,shore=True,cache=True,start=START,bays=2,distance=HIDE,depth=DEPTH):
+def article(A,shore=True,cache=True,start=START,bays=2,distance=HIDE,depth=DEPTH,wreck=False):
     """Seat the drum at dry ground Z. Survey landing west, cache east.
 
     Rotate the complete group to face the bank. The first stair crests
@@ -313,7 +317,7 @@ def article(A,shore=True,cache=True,start=START,bays=2,distance=HIDE,depth=DEPTH
         raise ValueError('set the crest 8 to 32 metres from the tower')
     A('WatchDrum')
     A('WatchApron')
-    if shore:bank(A,start,bays)
+    if shore:bank(A,start,bays,wreck)
     if cache:hide(A,distance,depth,start)
 
 
@@ -474,6 +478,33 @@ def jetty(f,tip=False):
     f.hit(PITCH*.5,0,-.071,PITCH+.007,2.428,.139)
     f.socket('in',0,0,0)
     f.socket('out',PITCH,0,0)
+    if tip:
+        # Reserved for separate objects. Two loads clear of the 0.914 m worn centre,
+        # and a line to the standing downstream pile for one small hull below.
+        f.socket('stow.1',1.164,-.861,0)
+        f.socket('stow.2',2.548,.842,0)
+        f.socket('mooring',PITCH-.083,1.312,.522)
+
+
+def wreck(f):
+    """The lost outer bays beyond a tip. No deck and no route. Piles only collide."""
+    # Two pairs at the old pitch, snapped or racked over by the current.
+    for x,y,skew,h in ((PITCH-.118,-1.312,.071,-.611),(PITCH-.064,1.312,-.158,.384),
+                       (2*PITCH+.212,-1.312,.196,.142),(2*PITCH-.173,1.312,.049,-.873)):
+        pile(f,x,y,skew,h)
+    # One stringer still hangs from the tip and trails into the channel.
+    f.beam('drift',(-.031,1.091,-.221),(PITCH-.412,1.176,-1.262),.221,.291,.013)
+    f.hit(PITCH*.25,1.12,-.49,PITCH*.5,.26,.62)
+    if f.lod:return
+    f.beam('drift',(PITCH-.118,-1.197,-.941),(PITCH+1.493,-1.197,-1.356),.146,.143)
+    for x,z,a in ((.371,-.186,.13),(.652,-.268,-.21),(1.268,-.449,.34)):
+        # Last boards cling to the fallen stringer at their own angles.
+        with f.at(x,.931,z,a):
+            f.box('drift',0,0,0,.243,.862+.171*sin(7*x),.118,.012)
+    for x,y in ((PITCH-.118,-1.312),(PITCH-.064,1.312),(2*PITCH+.212,-1.312),(2*PITCH-.173,1.312)):
+        for j in range(3):
+            a=j*tau/3+x
+            seep(f,f.r,x-.26+.19*cos(a),y+.2*sin(a),-.93,f.r.uniform(.31,.66),1 if sin(a)>0 else -1)
 
 
 def cache_seat(f):
@@ -499,8 +530,11 @@ def cache_seat(f):
     f.socket('approach',-.86,-1.334,0)
 
 
-def bank(A,start=START,bays=2):
-    """The top socket lies at the edge of the first descent, landing faces -X."""
+def bank(A,start=START,bays=2,wreck=False):
+    """The top socket lies at the edge of the first descent, landing faces -X.
+
+    wreck adds the ruined outer bays beyond the tip for a pier that once ran further.
+    """
     if not isinstance(start,(float,int)) or not 8<=start<=32:
         raise ValueError('set the crest 8 to 32 metres from the tower')
     if type(bays)!=int or not 1<=bays<=8:
@@ -511,6 +545,7 @@ def bank(A,start=START,bays=2):
     A('DeltaGrade',-start-RUN-LANDING,0,-DROP,pi)
     for j in range(bays):
         A('DeltaTip' if j+1==bays else 'DeltaPier',-start-2*RUN-LANDING-j*PITCH,0,-2*DROP,pi)
+    if wreck:A('DeltaWreck',-start-2*RUN-LANDING-bays*PITCH,0,-2*DROP,pi)
 
 
 def hide(A,distance=HIDE,depth=DEPTH,start=START):

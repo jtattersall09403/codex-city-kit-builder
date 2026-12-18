@@ -232,6 +232,8 @@ def build(lib,put):
  # ceremonial stair. The turning landing uses its own mitred paving.
  axis=sh.LineString([p[:2] for p in roads['Triumph'][1:6]])
  cut=sh.union_all([cut,axis.buffer(width('Triumph')/2+1.49,cap_style='flat')])
+ # Beyond the skew head the east shoulder would oversail the retaining face by 0.75 m.
+ cut=sh.union_all([cut,sh.box(3.6,-21,6,-19.25)])
  extensions=extra+[sh.box(-53.84,-14.24,-49.81,1.421),sh.box(-45.08,-7.08,-43.86,1)]
  for h in homes:
   if h['name'].startswith(('Tenement','Cloister','General store','Company','Jail','Herbalist','Bathhouse','Smithy','Weaver','Dyer')):

@@ -1,0 +1,843 @@
+{
+ "tool": "tests/browser_probe.cjs, headless Chromium, software GL (SwiftShader), other hosts blocked",
+ "atlas": "local work/Gideon/atlas",
+ "runs": {
+  "phone": [
+   {
+    "device": "phone",
+    "page": "index.html",
+    "kind": "explorer",
+    "console": [],
+    "failed": [],
+    "foreign": [],
+    "requests": 565,
+    "seconds": 44.669,
+    "triangles": 1392468,
+    "pixelRatio": 1.6,
+    "wanted": 130,
+    "missing": [],
+    "short": [],
+    "native": 1,
+    "allocatedMiB": 128,
+    "budgetMiB": 224,
+    "geometryMiB": 17,
+    "geometryBudgetMiB": 80,
+    "farOnly": 0,
+    "unavailable": [],
+    "notice": "",
+    "widths": {
+     "256": 128,
+     "4096": 1
+    },
+    "warm": {
+     "room/SmithyShop/Shop\u00b71": {
+      "wanted": 54,
+      "native": 7,
+      "allocatedMiB": 223,
+      "geometryMiB": 0,
+      "farOnly": 0,
+      "room": 2,
+      "cold": {
+       "wanted": 54,
+       "allocatedMiB": 223,
+       "warmBelowCold": [],
+       "coldBelowWarm": []
+      }
+     },
+     "FishBed\u00b71": {
+      "wanted": 109,
+      "native": 1,
+      "allocatedMiB": 223,
+      "geometryMiB": 80,
+      "farOnly": 2,
+      "room": 0,
+      "cold": {
+       "wanted": 109,
+       "allocatedMiB": 223,
+       "warmBelowCold": [],
+       "coldBelowWarm": []
+      }
+     },
+     "room/Home20/Hearth\u00b71": {
+      "wanted": 48,
+      "native": 5,
+      "allocatedMiB": 223,
+      "geometryMiB": 0,
+      "farOnly": 0,
+      "room": 3,
+      "cold": {
+       "wanted": 48,
+       "allocatedMiB": 223,
+       "warmBelowCold": [],
+       "coldBelowWarm": []
+      }
+     },
+     "room/SmithyShop/Shop\u00b72": {
+      "wanted": 54,
+      "native": 7,
+      "allocatedMiB": 223,
+      "geometryMiB": 0,
+      "farOnly": 0,
+      "room": 2,
+      "cold": {
+       "wanted": 54,
+       "allocatedMiB": 223,
+       "warmBelowCold": [],
+       "coldBelowWarm": []
+      }
+     },
+     "FishBed\u00b72": {
+      "wanted": 109,
+      "native": 1,
+      "allocatedMiB": 223,
+      "geometryMiB": 80,
+      "farOnly": 2,
+      "room": 0,
+      "cold": {
+       "wanted": 109,
+       "allocatedMiB": 223,
+       "warmBelowCold": [],
+       "coldBelowWarm": []
+      }
+     },
+     "room/Home20/Hearth\u00b72": {
+      "wanted": 48,
+      "native": 5,
+      "allocatedMiB": 223,
+      "geometryMiB": 0,
+      "farOnly": 0,
+      "room": 3,
+      "cold": {
+       "wanted": 48,
+       "allocatedMiB": 223,
+       "warmBelowCold": [],
+       "coldBelowWarm": []
+      }
+     }
+    }
+   },
+   {
+    "device": "phone",
+    "page": "index.html#Smithy",
+    "kind": "explorer",
+    "console": [],
+    "failed": [],
+    "foreign": [],
+    "requests": 566,
+    "seconds": 36.166,
+    "triangles": 1392468,
+    "pixelRatio": 1.6,
+    "wanted": 130,
+    "missing": [],
+    "short": [],
+    "native": 1,
+    "allocatedMiB": 128,
+    "budgetMiB": 224,
+    "geometryMiB": 17,
+    "geometryBudgetMiB": 80,
+    "farOnly": 0,
+    "unavailable": [],
+    "notice": "",
+    "widths": {
+     "256": 128,
+     "4096": 1
+    },
+    "warm": {
+     "room/SmithyShop/Shop\u00b71": {
+      "wanted": 54,
+      "native": 7,
+      "allocatedMiB": 223,
+      "geometryMiB": 0,
+      "farOnly": 0,
+      "room": 2,
+      "cold": null
+     },
+     "FishBed\u00b71": {
+      "wanted": 109,
+      "native": 1,
+      "allocatedMiB": 223,
+      "geometryMiB": 80,
+      "farOnly": 2,
+      "room": 0,
+      "cold": null
+     },
+     "room/Home20/Hearth\u00b71": {
+      "wanted": 48,
+      "native": 5,
+      "allocatedMiB": 223,
+      "geometryMiB": 0,
+      "farOnly": 0,
+      "room": 3,
+      "cold": null
+     },
+     "room/SmithyShop/Shop\u00b72": {
+      "wanted": 54,
+      "native": 7,
+      "allocatedMiB": 223,
+      "geometryMiB": 0,
+      "farOnly": 0,
+      "room": 2,
+      "cold": null
+     },
+     "FishBed\u00b72": {
+      "wanted": 109,
+      "native": 1,
+      "allocatedMiB": 223,
+      "geometryMiB": 80,
+      "farOnly": 2,
+      "room": 0,
+      "cold": null
+     },
+     "room/Home20/Hearth\u00b72": {
+      "wanted": 48,
+      "native": 5,
+      "allocatedMiB": 223,
+      "geometryMiB": 0,
+      "farOnly": 0,
+      "room": 3,
+      "cold": null
+     }
+    }
+   },
+   {
+    "device": "phone",
+    "page": "inspection.html",
+    "kind": "",
+    "console": [],
+    "failed": [],
+    "foreign": [],
+    "requests": 5,
+    "note": "1\u201336 of 5,971 records \u00b7 5,938 cameras",
+    "rows": 36,
+    "workRows": 59,
+    "images": 0
+   },
+   {
+    "device": "phone",
+    "page": "inspection.html?kind=interior",
+    "kind": "interior",
+    "console": [],
+    "failed": [],
+    "foreign": [],
+    "requests": 5,
+    "note": "1\u201336 of 343 records \u00b7 343 cameras",
+    "rows": 36,
+    "workRows": 59,
+    "images": 0
+   },
+   {
+    "device": "phone",
+    "page": "work.html",
+    "kind": "work",
+    "console": [],
+    "failed": [],
+    "foreign": [],
+    "requests": 2,
+    "rows": 59,
+    "counts": "59 of 59 items \u00b7 59 open \u00b7 52 tested \u00b7 0 verified",
+    "open": ""
+   },
+   {
+    "device": "phone",
+    "page": "work.html?item=L3-17",
+    "kind": "work",
+    "console": [],
+    "failed": [],
+    "foreign": [],
+    "requests": 2,
+    "rows": 59,
+    "counts": "59 of 59 items \u00b7 59 open \u00b7 52 tested \u00b7 0 verified",
+    "open": "details-L3-17"
+   },
+   {
+    "device": "phone",
+    "page": "materials.html",
+    "kind": "",
+    "console": [],
+    "failed": [],
+    "foreign": [],
+    "requests": 2,
+    "images": [
+     0,
+     0
+    ]
+   },
+   {
+    "device": "phone",
+    "page": "stills.html",
+    "kind": "",
+    "console": [
+     "error \u00b7 Failed to load resource: the server responded with a status of 404 (File not found)",
+     "error \u00b7 Failed to load resource: the server responded with a status of 404 (File not found)"
+    ],
+    "failed": [
+     "http://127.0.0.1:8117/stills/version.txt \u00b7 404",
+     "http://127.0.0.1:8117/stills/catalogue.js?v=1797603455180 \u00b7 404"
+    ],
+    "foreign": [],
+    "requests": 3,
+    "images": [
+     1,
+     1
+    ]
+   }
+  ],
+  "phone2": [
+   {
+    "device": "phone",
+    "page": "stills.html",
+    "console": [],
+    "failed": [],
+    "foreign": [],
+    "requests": 14,
+    "offered": false,
+    "linked": false
+   },
+   {
+    "device": "phone",
+    "page": "index.html#FishBed",
+    "kind": "explorer",
+    "console": [],
+    "failed": [],
+    "foreign": [],
+    "requests": 249,
+    "seconds": 45.228,
+    "triangles": 2486279,
+    "pixelRatio": 1.6,
+    "wanted": 109,
+    "missing": [],
+    "short": [],
+    "native": 1,
+    "starved": 0,
+    "allocatedMiB": 223,
+    "budgetMiB": 224,
+    "geometryMiB": 80,
+    "geometryBudgetMiB": 80,
+    "farOnly": 2,
+    "unavailable": [],
+    "notice": "",
+    "interact": {
+     "dirtChanges": true,
+     "dirtRestores": true,
+     "lightChanges": true,
+     "lightRestores": false,
+     "orbitChanges": true,
+     "viewRestores": true,
+     "planHeld": true,
+     "ratioHeld": true
+    },
+    "error": "Controls: lightRestores",
+    "widths": {
+     "256": 94,
+     "2048": 7,
+     "1024": 7
+    }
+   }
+  ],
+  "phone3": [
+   {
+    "device": "phone",
+    "page": "index.html#FishBed",
+    "kind": "explorer",
+    "console": [],
+    "failed": [],
+    "foreign": [],
+    "requests": 249,
+    "seconds": 32.591,
+    "triangles": 2486279,
+    "pixelRatio": 1.6,
+    "wanted": 109,
+    "missing": [],
+    "short": [],
+    "native": 1,
+    "starved": 0,
+    "allocatedMiB": 223,
+    "budgetMiB": 224,
+    "geometryMiB": 80,
+    "geometryBudgetMiB": 80,
+    "farOnly": 2,
+    "unavailable": [],
+    "notice": "",
+    "interact": {
+     "dirtChanges": true,
+     "dirtRestores": true,
+     "lightChanges": true,
+     "lightRestores": true,
+     "orbitChanges": true,
+     "viewRestores": true,
+     "planHeld": true,
+     "ratioHeld": true
+    },
+    "widths": {
+     "256": 94,
+     "2048": 7,
+     "1024": 7
+    }
+   },
+   {
+    "device": "phone",
+    "page": "index.html#room/SmithyShop/Shop",
+    "kind": "explorer",
+    "console": [],
+    "failed": [],
+    "foreign": [],
+    "requests": 126,
+    "seconds": 24.143,
+    "triangles": 503273,
+    "pixelRatio": 1.6,
+    "wanted": 54,
+    "missing": [],
+    "short": [],
+    "native": 7,
+    "starved": 0,
+    "allocatedMiB": 223,
+    "budgetMiB": 224,
+    "farOnly": 0,
+    "unavailable": [],
+    "notice": "",
+    "interact": {
+     "dirtChanges": true,
+     "dirtRestores": true,
+     "lightChanges": true,
+     "lightRestores": true,
+     "orbitChanges": true,
+     "viewRestores": true,
+     "planHeld": true,
+     "ratioHeld": true
+    },
+    "widths": {
+     "256": 21,
+     "2048": 7,
+     "1024": 8,
+     "512": 18
+    }
+   }
+  ],
+  "desktop2": [
+   {
+    "device": "desktop",
+    "page": "index.html",
+    "kind": "explorer",
+    "console": [
+     "error \u00b7 Failed to load resource: net::ERR_FAILED",
+     "error \u00b7 Failed to load resource: net::ERR_FAILED",
+     "error \u00b7 Failed to load resource: net::ERR_FAILED",
+     "warning \u00b7 Unable to load wet_n.webp TypeError: Failed to fetch",
+     "error \u00b7 Failed to load resource: net::ERR_FAILED",
+     "error \u00b7 Failed to load resource: net::ERR_FAILED",
+     "warning \u00b7 Unable to load silt_n.webp TypeError: Failed to fetch",
+     "error \u00b7 Failed to load resource: net::ERR_FAILED",
+     "error \u00b7 Failed to load resource: net::ERR_FAILED",
+     "warning \u00b7 Unable to load wash_n.webp TypeError: Failed to fetch",
+     "error \u00b7 Failed to load resource: net::ERR_FAILED"
+    ],
+    "failed": [
+     "http://127.0.0.1:8117/silt_n.webp \u00b7 net::ERR_FAILED",
+     "http://127.0.0.1:8117/wet_n.webp \u00b7 net::ERR_FAILED",
+     "http://127.0.0.1:8117/silt_n.webp \u00b7 net::ERR_FAILED",
+     "http://127.0.0.1:8117/wet_n.webp \u00b7 net::ERR_FAILED",
+     "http://127.0.0.1:8117/wash_n.webp \u00b7 net::ERR_FAILED",
+     "http://127.0.0.1:8117/silt_n.webp \u00b7 net::ERR_FAILED",
+     "http://127.0.0.1:8117/wash_n.webp \u00b7 net::ERR_FAILED",
+     "http://127.0.0.1:8117/wash_n.webp \u00b7 net::ERR_FAILED"
+    ],
+    "foreign": [],
+    "requests": 589,
+    "seconds": 73.518,
+    "triangles": 1390236,
+    "pixelRatio": 1,
+    "wanted": 130,
+    "missing": [],
+    "short": [],
+    "native": 1,
+    "starved": 0,
+    "allocatedMiB": 128,
+    "budgetMiB": 448,
+    "geometryMiB": 17,
+    "geometryBudgetMiB": 192,
+    "farOnly": 0,
+    "unavailable": [],
+    "notice": "",
+    "error": "FishBed round 2 \u00b7 Error: Survey did not settle \u00b7 [{\"ready\":false,\"busy\":\"Some maps unavailable\",\"textures\":[false,false,0,446],\"geometry\":[0,57,88],\"triangles\":2791364},{\"ready\":false,\"busy\":\"Some maps unavailable\",\"textures\":[false,false,0,446],\"geometry\":[0,57,88],\"triangles\":2791364},{\"ready\":false,\"busy\":\"Some maps unavailable\",\"textures\":[false,false,0,446],\"geometry\":[0,57,88],\"triangles\":2791364},{\"ready\":false,\"busy\":\"Some maps unavailable\",\"textures\":[false,false,0,446],\"geometry\":[0,57,88],\"triangles\":2791364},{\"ready\":false,\"busy\":\"Some maps unavailable\",\"textures\":[false,false,0,446],\"geometry\":[0,57,88],\"triangles\":2791364},{\"ready\":false,\"busy\":\"Some maps unavailable\",\"textures\":[false,false,0,446],\"geometry\":[0,57,88],\"triangles\":2791364}]",
+    "widths": {
+     "256": 128,
+     "4096": 1
+    },
+    "warm": {
+     "room/SmithyShop/Shop\u00b71": {
+      "wanted": 54,
+      "native": 7,
+      "allocatedMiB": 447,
+      "geometryMiB": 0,
+      "farOnly": 0,
+      "room": 2,
+      "cold": {
+       "wanted": 54,
+       "allocatedMiB": 447,
+       "warmBelowCold": [],
+       "coldBelowWarm": []
+      }
+     },
+     "FishBed\u00b71": {
+      "wanted": 109,
+      "native": 4,
+      "allocatedMiB": 447,
+      "geometryMiB": 88,
+      "farOnly": 0,
+      "room": 0,
+      "cold": null
+     },
+     "room/Home20/Hearth\u00b71": {
+      "wanted": 48,
+      "native": 8,
+      "allocatedMiB": 447,
+      "geometryMiB": 0,
+      "farOnly": 0,
+      "room": 3,
+      "cold": {
+       "wanted": 48,
+       "allocatedMiB": 447,
+       "warmBelowCold": [],
+       "coldBelowWarm": []
+      }
+     },
+     "room/SmithyShop/Shop\u00b72": {
+      "wanted": 54,
+      "native": 7,
+      "allocatedMiB": 447,
+      "geometryMiB": 0,
+      "farOnly": 0,
+      "room": 2,
+      "cold": {
+       "wanted": 54,
+       "allocatedMiB": 447,
+       "warmBelowCold": [],
+       "coldBelowWarm": []
+      }
+     }
+    }
+   }
+  ],
+  "desktop3": [
+   {
+    "device": "desktop",
+    "page": "index.html#FishBed",
+    "kind": "explorer",
+    "console": [],
+    "failed": [],
+    "foreign": [],
+    "requests": 186,
+    "seconds": 38.636,
+    "triangles": 2791364,
+    "pixelRatio": 1,
+    "wanted": 109,
+    "missing": [],
+    "short": [],
+    "native": 4,
+    "starved": 20,
+    "allocatedMiB": 447,
+    "budgetMiB": 448,
+    "geometryMiB": 88,
+    "geometryBudgetMiB": 192,
+    "farOnly": 0,
+    "unavailable": [],
+    "notice": "",
+    "widths": {
+     "256": 90,
+     "1024": 4,
+     "512": 9,
+     "4096": 3,
+     "2048": 2
+    }
+   }
+  ],
+  "desktop4": [
+   {
+    "device": "desktop",
+    "page": "index.html",
+    "kind": "explorer",
+    "console": [],
+    "failed": [],
+    "foreign": [],
+    "requests": 550,
+    "seconds": 35.136,
+    "triangles": 1390236,
+    "pixelRatio": 1,
+    "wanted": 130,
+    "missing": [],
+    "short": [],
+    "native": 1,
+    "starved": [],
+    "allocatedMiB": 128,
+    "budgetMiB": 448,
+    "geometryMiB": 17,
+    "geometryBudgetMiB": 192,
+    "farOnly": 0,
+    "unavailable": [],
+    "notice": "",
+    "widths": {
+     "256": 128,
+     "4096": 1
+    },
+    "warm": {
+     "FishBed\u00b71": {
+      "wanted": 109,
+      "native": 4,
+      "allocatedMiB": 447,
+      "geometryMiB": 88,
+      "farOnly": 0,
+      "room": 0,
+      "cold": {
+       "wanted": 109,
+       "allocatedMiB": 447,
+       "warmBelowCold": [],
+       "coldBelowWarm": []
+      }
+     },
+     "room/SmithyShop/Shop\u00b71": {
+      "wanted": 54,
+      "native": 7,
+      "allocatedMiB": 447,
+      "geometryMiB": 0,
+      "farOnly": 0,
+      "room": 2,
+      "cold": {
+       "wanted": 54,
+       "allocatedMiB": 447,
+       "warmBelowCold": [],
+       "coldBelowWarm": []
+      }
+     },
+     "room/Home20/Hearth\u00b71": {
+      "wanted": 48,
+      "native": 8,
+      "allocatedMiB": 447,
+      "geometryMiB": 0,
+      "farOnly": 0,
+      "room": 3,
+      "cold": {
+       "wanted": 48,
+       "allocatedMiB": 447,
+       "warmBelowCold": [],
+       "coldBelowWarm": []
+      }
+     },
+     "FishBed\u00b72": {
+      "wanted": 109,
+      "native": 4,
+      "allocatedMiB": 447,
+      "geometryMiB": 88,
+      "farOnly": 0,
+      "room": 0,
+      "cold": {
+       "wanted": 109,
+       "allocatedMiB": 447,
+       "warmBelowCold": [],
+       "coldBelowWarm": []
+      }
+     },
+     "room/SmithyShop/Shop\u00b72": {
+      "wanted": 54,
+      "native": 7,
+      "allocatedMiB": 447,
+      "geometryMiB": 0,
+      "farOnly": 0,
+      "room": 2,
+      "cold": {
+       "wanted": 54,
+       "allocatedMiB": 447,
+       "warmBelowCold": [],
+       "coldBelowWarm": []
+      }
+     },
+     "room/Home20/Hearth\u00b72": {
+      "wanted": 48,
+      "native": 8,
+      "allocatedMiB": 447,
+      "geometryMiB": 0,
+      "farOnly": 0,
+      "room": 3,
+      "cold": {
+       "wanted": 48,
+       "allocatedMiB": 447,
+       "warmBelowCold": [],
+       "coldBelowWarm": []
+      }
+     }
+    }
+   }
+  ],
+  "desktop5": [
+   {
+    "device": "desktop",
+    "page": "index.html#room/SmithyShop/Shop",
+    "kind": "explorer",
+    "console": [],
+    "failed": [],
+    "foreign": [],
+    "requests": 138,
+    "seconds": 15.797,
+    "triangles": 503273,
+    "pixelRatio": 1,
+    "wanted": 54,
+    "missing": [],
+    "short": [],
+    "native": 7,
+    "starved": [
+     "freestone.webp 512<1024",
+     "freestone_n.webp 256<1024",
+     "freestone_r.webp 256<1024",
+     "basalt_n.webp 1024<2048",
+     "basalt_r.webp 1024<2048",
+     "brick_r.webp 1024<2048",
+     "shadow_r.webp 256<512",
+     "bronze_n.webp 512<1024",
+     "bronze_r.webp 512<1024",
+     "oldstone.webp 1024<2048",
+     "oldstone_n.webp 1024<2048",
+     "oldstone_r.webp 1024<2048",
+     "splash.webp 2048<4096",
+     "splash_n.webp 2048<4096",
+     "splash_r.webp 2048<4096",
+     "patina.webp 1024<2048",
+     "patina_n.webp 1024<2048",
+     "patina_r.webp 1024<2048",
+     "quarry.webp 512<1024",
+     "quarry_n.webp 512<1024",
+     "quarry_r.webp 512<1024",
+     "fired_r.webp 512<1024"
+    ],
+    "allocatedMiB": 447,
+    "budgetMiB": 448,
+    "farOnly": 0,
+    "unavailable": [],
+    "notice": "",
+    "interact": {
+     "dirtChanges": true,
+     "dirtRestores": true,
+     "lightChanges": true,
+     "lightRestores": true,
+     "orbitChanges": true,
+     "viewRestores": true,
+     "planHeld": true,
+     "ratioHeld": true
+    },
+    "widths": {
+     "512": 9,
+     "256": 9,
+     "2048": 15,
+     "1024": 21
+    }
+   },
+   {
+    "device": "desktop",
+    "page": "index.html#Huddle",
+    "kind": "explorer",
+    "console": [],
+    "failed": [],
+    "foreign": [],
+    "requests": 231,
+    "seconds": 29.655,
+    "triangles": 1693490,
+    "pixelRatio": 1,
+    "wanted": 76,
+    "missing": [],
+    "short": [],
+    "native": 1,
+    "starved": [],
+    "allocatedMiB": 244,
+    "budgetMiB": 448,
+    "geometryMiB": 54,
+    "geometryBudgetMiB": 192,
+    "farOnly": 0,
+    "unavailable": [],
+    "notice": "",
+    "interact": {
+     "dirtChanges": true,
+     "dirtRestores": true,
+     "lightChanges": true,
+     "lightRestores": true,
+     "orbitChanges": true,
+     "viewRestores": true,
+     "planHeld": true,
+     "ratioHeld": true
+    },
+    "widths": {
+     "512": 28,
+     "256": 25,
+     "1024": 21,
+     "4096": 1
+    }
+   },
+   {
+    "device": "desktop",
+    "page": "inspection.html",
+    "kind": "register",
+    "console": [],
+    "failed": [],
+    "foreign": [],
+    "requests": 5,
+    "note": "1\u201336 of 5,971 records \u00b7 5,938 cameras",
+    "rows": 36,
+    "workRows": 59,
+    "images": 0,
+    "filter": ""
+   },
+   {
+    "device": "desktop",
+    "page": "inspection.html?kind=interior",
+    "kind": "register",
+    "console": [],
+    "failed": [],
+    "foreign": [],
+    "requests": 5,
+    "note": "1\u201336 of 343 records \u00b7 343 cameras",
+    "rows": 36,
+    "workRows": 59,
+    "images": 0,
+    "filter": "interior"
+   },
+   {
+    "device": "desktop",
+    "page": "work.html?item=L3-17",
+    "kind": "work",
+    "console": [],
+    "failed": [],
+    "foreign": [],
+    "requests": 2,
+    "rows": 59,
+    "counts": "59 of 59 items \u00b7 59 open \u00b7 52 tested \u00b7 0 verified",
+    "open": "details-L3-17"
+   },
+   {
+    "device": "desktop",
+    "page": "materials.html",
+    "kind": "",
+    "console": [],
+    "failed": [],
+    "foreign": [],
+    "requests": 2,
+    "images": [
+     0,
+     0
+    ]
+   },
+   {
+    "device": "desktop",
+    "page": "stills.html",
+    "console": [],
+    "failed": [],
+    "foreign": [],
+    "requests": 15,
+    "offered": false,
+    "linked": false
+   }
+  ]
+ },
+ "notes": {
+  "phone": "First full phone pass. stills.html fault is the gallery offered without a catalogue, fixed in viewer_manifest.py afterwards.",
+  "phone2": "lightRestores failed only because the pressed button kept hover and focus in the screenshot; the probe now clears them (phone3).",
+  "desktop2": "Warm FishBed round 2 lost wet_n, silt_n and wash_n (net::ERR_FAILED, 3 tries each) while every request was intercepted on a loaded host. Not reproduced in desktop3 or desktop4 after interception was limited to foreign hosts.",
+  "starved": "Maps the memory budget holds under the width the view resolves (1.35 x pixel span). Counted only in runs after stats exposed goal: desktop3, desktop4, desktop5."
+ }
+}

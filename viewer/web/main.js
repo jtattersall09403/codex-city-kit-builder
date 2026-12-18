@@ -1,4 +1,4 @@
-import {geometryManifest,createGeometryStream} from './geometry-stream.js';
+import {geometryManifest,createGeometryStream,address,binary as open} from './geometry-stream.js';
 import {createTextureStream} from './texture-stream.js';
 import {createRooms} from './room-explorer.js';
 import {createSoil} from './soil.js';
@@ -43,7 +43,7 @@ function updateStatus(){
  const links=[];
  for(const m of stats.maps.filter(m=>m.width>0).sort((a,b)=>b.width-a.width||a.file.localeCompare(b.file))){
   const a=document.createElement('a');
-  a.href=m.file;a.target='_blank';a.rel='noopener';
+  a.href=address(m.file);a.target='_blank';a.rel='noopener';
   const [name,type]=m.file.split('.')[0].split('_');
   a.textContent=name+' '+(type==='r'?'roughness':type==='n'?'normal':'colour')+' · '+m.width+' / '+m.native+' px';
   links.push(a);
@@ -139,7 +139,7 @@ dest.onchange=()=>go(dest.value);$('prev').onclick=()=>move(-1);$('next').onclic
 $('reset').onclick=()=>display==='kit'?piece(selected):go(dest.value);
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
 $('light').onclick=()=>{neutral=!neutral;rooms.update(neutral);sun.intensity=neutral?1.07:2.03;fill.intensity=neutral?2.22:1.09;scene.fog=neutral?null:new T.FogExp2(cloud,.00154);$('light').textContent=neutral?'Neutral':'Light';$('light').classList.toggle('active',neutral);schedule()};
-$('help').onclick=()=>{let t=$('key');t.hidden=!t.hidden;t.innerHTML='<small>Navigation</small><p>Drag to orbit. Right-drag or use two fingers to pan. Scroll or pinch to zoom. Double-click a surface to centre it.</p><p>Move with W A S D. Rise with E and descend with Q. Hold Shift for speed. Reset restores this view.</p><p>Light toggles neutral inspection. Kit isolates individual meshes. Rooms opens local interiors. Choose another camera below or return to the city. Studies opens the reference comparison.</p><details><summary>Surface maps</summary><p id="usage"></p><p>Loaded width / source width. Move closer for finer detail. Open a map at its original size.</p><div id="surfaces"></div></details><span id="credits">Sky · Kloofendal 48d, Poly Haven · CC0</span>';updateStatus()};
+$('help').onclick=()=>{let t=$('key');t.hidden=!t.hidden;t.innerHTML='<small>Navigation</small><p>Drag to orbit. Right-drag or use two fingers to pan. Scroll or pinch to zoom. Double-click a surface to centre it.</p><p>Move with W A S D. Rise with E and descend with Q. Hold Shift for speed. Reset restores this view.</p><p>Light toggles neutral inspection. Kit isolates individual meshes. Rooms opens local interiors. Choose another camera below or return to the city. Studies opens the reference comparison.</p><details><summary>Surface maps</summary><p id="usage"></p><p>Loaded width / source width. Move closer for finer detail. Open a map at its original size.'+(available.mapLimit?' This copy serves maps up to '+available.mapLimit+' px.':'')+'</p><div id="surfaces"></div></details><span id="credits">Sky · Kloofendal 48d, Poly Haven · CC0</span>';updateStatus()};
 function exists(k){return Boolean(model?.pieces[k]?.[0]?.length)}
 async function piece(k){
  if(!exists(k)||farOnly||!district.children.length)return;
@@ -195,9 +195,12 @@ function panel(k=''){
   };
   const select=$('part');for(const key of Object.keys(model.pieces).filter(x=>exists(x)&&!x.startsWith("Lane")).sort())select.add(new Option(key,key));select.value=selected;select.onchange=()=>piece(select.value);$('back').onclick=()=>panel();piece(selected);
  }else if(showing==='review'){
-  drawer.innerHTML='<a href="inspection.html" target="_blank">Field register ↗</a><h2>Visual comparisons</h2><select id="study" aria-label="Comparison"><option value="footway">Raised footway</option><option value="finial">Balcony corner</option><option value="cloister">Cloister</option><option value="house">Town house</option><option value="terraces">Roofscape over the quay</option><option value="wharf">Working quay</option><option value="shop">Trading lane</option><option value="twin">Twin hulls</option><option value="coaster">Soulrest coaster</option><option value="gate">South gate</option><option value="court">Governor’s court</option><option value="lodge">Reed lodge</option><option value="hamlet">Giovesse hamlet</option></select><p>Generated study on the left, Blender render on the right. Select a region for a 3× crop. Each pair records one iteration.</p><a id="large" target="_blank"><img id="pair" alt="Study beside measured assembly"></a><select id="grid" aria-label="Comparison region"></select><a id="zoom" target="_blank"><img id="region" alt="Magnified region"></a>';
-  if(!available.register)drawer.querySelector('a').remove();
-  if(!available.studies.length){drawer.innerHTML='<a href="inspection.html" target="_blank">Open the field register ↗</a>';return}
+  drawer.innerHTML='<a id="register" target="_blank">Field register ↗</a><h2>Visual comparisons</h2><select id="study" aria-label="Comparison"><option value="footway">Raised footway</option><option value="finial">Balcony corner</option><option value="cloister">Cloister</option><option value="house">Town house</option><option value="terraces">Roofscape over the quay</option><option value="wharf">Working quay</option><option value="shop">Trading lane</option><option value="twin">Twin hulls</option><option value="coaster">Soulrest coaster</option><option value="gate">South gate</option><option value="court">Governor’s court</option><option value="lodge">Reed lodge</option><option value="hamlet">Giovesse hamlet</option></select><p>Generated study on the left, Blender render on the right. Select a region for a 3× crop. Each pair records one iteration.</p><a id="large" target="_blank"><img id="pair" alt="Study beside measured assembly"></a><select id="grid" aria-label="Comparison region"></select><a id="zoom" target="_blank"><img id="region" alt="Magnified region"></a>';
+  if(!available.studies.length)drawer.innerHTML='<a id="register" target="_blank">Open the field register ↗</a>';
+  // A separately hosted survey names its register. The local atlas keeps it alongside.
+  $('register').href=available.links?.register||'inspection.html';
+  if(!available.register)$('register').remove();
+  if(!available.studies.length)return;
   for(const option of [...$('study').options])if(!available.studies.includes(option.value))option.remove();
   for(let y=0;y<3;y++)for(let x=0;x<4;x++)$('grid').add(new Option('Region '+'ABCD'[x]+(y+1),x+'_'+y));
   $('grid').value='1_1';$('grid').onchange=$('study').onchange=()=>{let prefix='studies/'+$('study').value+'/';$('pair').src=$('large').href=prefix+'pair.jpg';$('region').src=$('zoom').href=prefix+'grid/'+$('grid').value+'.jpg'};$('grid').onchange();
@@ -317,12 +320,16 @@ async function init(){
  materials.tidal=new T.MeshStandardMaterial({color:0x13292c,normalScale:new T.Vector2(.19,.14),roughness:.17,metalness:.19});
  soil.install(materials);
  textures=createTextureStream(renderer,materials,schedule,updateStatus,response);
- new RGBELoader().load('sky.hdr',t=>{t.mapping=T.EquirectangularReflectionMapping;scene.environment=scene.background=t;scene.environmentIntensity=.57;scene.backgroundIntensity=.63;scene.backgroundRotation.x=scene.environmentRotation.x=Math.PI/2;schedule()});
+ open('sky.hdr').then(body=>new Response(body).arrayBuffer()).then(file=>{
+  const sky=new RGBELoader().parse(file),t=new T.DataTexture(sky.data,sky.width,sky.height,T.RGBAFormat,sky.type);
+  Object.assign(t,{colorSpace:T.LinearSRGBColorSpace,minFilter:T.LinearFilter,magFilter:T.LinearFilter,generateMipmaps:false,flipY:true,needsUpdate:true});
+  t.mapping=T.EquirectangularReflectionMapping;scene.environment=scene.background=t;scene.environmentIntensity=.57;scene.backgroundIntensity=.63;scene.backgroundRotation.x=scene.environmentRotation.x=Math.PI/2;schedule()}).catch(error=>console.warn('Sky unavailable',error));
  loadDistrict=async()=>{
  async function binary(path){
-  const response=await fetch(path);
-  if(!response.ok)throw new Error(path);
-  return response.arrayBuffer();
+  // A host with a file size limit serves the stream as numbered parts.
+  const count=available.parts?.[path];
+  if(count)return new Blob(await Promise.all(Array.from({length:count},(_,i)=>binary(path.replace(/\.bin$/,'.'+i+'.bin'))))).arrayBuffer();
+  return new Response(await open(path)).arrayBuffer();
  }
  const [index,far]=await Promise.all([
   geometryManifest(m,cityBytes).catch(error=>{console.warn(error);return null}),

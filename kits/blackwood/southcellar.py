@@ -85,6 +85,11 @@ def pier(f,x,y,h=2.34,*,batter=0.):
             block(f,'worn' if i>0 else 'wet',0,0,.412+(i+.5)*t,.61,.63,t-.005,.017,
                   (-1 if x>0 else 1,-1 if y>0 else 1),pitch=.049,
                   batter=(spread(z0,batter,h),spread(z0+t,batter,h)))
+        # Packed core behind the open beds and a levelling pad let through
+        # the flags. Both stay inside the dressed stone and the 824 mm plinth.
+        from bearing_stock import core,pad
+        core(f,.61,.63,.381,h-.073,batter=batter,knee=.412+.6*(h-.638) if batter else None)
+        pad(f,.786,.786,-.053,.064)
         f.hit(0,0,h*.5,.714,.739,h)
         if batter:
             f.hit(0,0,.21,.824,.824,.42)
@@ -115,8 +120,15 @@ def vault(f,h=2.332,rise=1.032,*,batter=0.):
                         # Narrow stone rib at the hip, tapering into the apex.
                         f.beam('patina',(x,x,z-.026),(y,y,t-.026),.133,.152,.014)
     f.turn('patina',0,0,[(h+rise-.176,.138),(h+rise-.085,.237),(h+rise+.071,.193)],8)
+    from bearing_stock import springer
+    def soffit(x,y):
+        return h+rise*max(0.,1.-(min(abs(x),abs(y))/A)**2)**.5
     for x in (-2.394,2.394):
-        for y in (-2.172,2.172):pier(f,x,y,batter=batter)
+        for y in (-2.172,2.172):
+            pier(f,x,y,h,batter=batter)
+            # The skewback carries each head up into the groin beside its rib.
+            with f.at(x,y):
+                springer(f,.502,.522,h-.025,lambda u,v:soffit(x+u,y+v),offset=(0.,.082 if y>0 else -.082))
 
 def partition(f,r,offset=0,spring=2.148,rise=.743,h=3.519,brick=True):
     # Local +Y points into the bay. The asymmetric reveal on the sentry side

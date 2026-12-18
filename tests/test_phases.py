@@ -71,3 +71,25 @@ class Phases(unittest.TestCase):
    self.assertEqual((row()['earned'],row()['score']),(90,88))
    self.assertEqual(r['reviewHistory'][0]['score'],90)
    self.assertIn(r['id'],work.analyse(d,root)['belowTarget']['1'])
+
+
+class Waiting(unittest.TestCase):
+ def test_a_row_waits_only_for_lower_work_it_depends_on(self):
+  # An unseen plan: one late kit row, a place row that needs it and two that do not.
+  def row(i,level,requires=()):
+   return dict(id=i,level=level,status='active',title=i,area='A',finding='f',accept='a',next='n',
+               requires=list(requires),tested=False,evidence=[],links=[],gates=[])
+  doc=dict(schema=1,levels={'1':'Stock','2':'Kits','3':'Place'},
+           items=[row('L1-01',1),row('L2-01',2,['L1-01']),row('L2-09',2,['L1-01']),row('L3-01',3,['L2-09']),row('L3-02',3,['L3-01']),row('L3-03',3,['L1-01'])])
+  with TemporaryDirectory() as t:
+   out={r['id']:r for r in work.analyse(doc,Path(t))['items']}
+  self.assertFalse(out['L1-01']['deferred'])
+  self.assertTrue(all(out[k]['deferred'] for k in ('L2-01','L2-09','L3-01','L3-02','L3-03')))
+  self.assertEqual(out['L3-01']['status'],'paused')
+  # With the stock row counted as finished, only work behind the open kit row waits.
+  import unittest.mock as mock
+  with TemporaryDirectory() as t, mock.patch.object(work,'stage_review',lambda root,source,row:100 if source['id'] in ('L1-01','L2-01') else None):
+   out={r['id']:r for r in work.analyse(doc,Path(t))['items']}
+  self.assertEqual({k for k,r in out.items() if r['deferred']},{'L3-01','L3-02'})
+  self.assertEqual(out['L3-03']['status'],'active')
+  self.assertEqual(out['L2-09']['status'],'active')
