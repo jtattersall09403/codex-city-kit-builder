@@ -74,7 +74,7 @@ class Site:
   self.chunks={}
   for k in {r[0] for r in self.rows}-consolidate.LAND:
    self.chunks[k]=[[(m,*((p.min(0),p.max(0)) if n else (np.zeros(3),np.zeros(3))),n)
-                    for m,i,n in self.lib[k][str(l)] for p in [geo[l][i//32:i//32+n,:3]]] for l in (0,1)]
+                    for m,i,n in self.lib[k].get(str(l),()) for p in [geo[l][i//32:i//32+n,:3]]] for l in (0,1)]
   self.ids=[i for i,r in enumerate(self.rows) if r[0] not in consolidate.LAND and any(n for l in self.chunks[r[0]] for *_,n in l)]
   self.box=np.array([self.world(i,*self.local(self.rows[i][0])) for i in self.ids]).reshape(-1,2,3)
  def local(self,k):
@@ -91,9 +91,10 @@ class Site:
  def cell(self,xy):
   return np.floor((np.asarray(xy)*UNIT+self.anchor)/CELL).astype(int)
  def corners(self,group,level):
-  per=Counter()
+  """Corner counts of each member part by material, in the order consolidate.py writes them."""
+  per=defaultdict(list)
   for i in group:
-   for m,_,_,n in self.chunks[self.rows[i][0]][level]:per[m]+=n
+   for m,_,_,n in self.chunks[self.rows[i][0]][level]:per[m].append(n)
   return per
  def table(self,groups):
   """Boxes [lo,hi] and [near triangles, near shapes, distant triangles, distant shapes] for each meshed group."""
@@ -108,7 +109,7 @@ class Site:
     if per is None:
      per=[n for *_,n in self.chunks[self.rows[g[0]][0]][level]]
      row+=[sum(per)//3,sum(ceil(n/CORNERS) for n in per)]
-    else:row+=[sum(per.values())//3,sum(ceil(n/CORNERS) for n in per.values())]
+    else:row+=[sum(map(sum,per.values()))//3,sum(len(consolidate.chunks(sum(n),n)) for n in per.values())]
    boxes.append([b[:,0].min(0),b[:,1].max(0)]);costs.append(row);owners.append(g)
   return np.array(boxes).reshape(-1,2,3),np.array(costs,float).reshape(-1,4),owners
 

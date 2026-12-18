@@ -287,7 +287,7 @@ class Emitted:
 
 def pack_exterior(source, exterior, output, writer, namespace, origin, paths, policy=None):
     """Replace the modular exterior with verified groups. Addresses of independent stock and sockets stay."""
-    import consolidate, pack, packcheck
+    import consolidate, pack
     rules = pack.policy(source/'plans/pack.json' if policy is None else policy)
     site, groups, views, trace, result = pack.survey(source, origin[:2], rules)
     check(not result['fails'], 'Packing gate', result['fails'])
@@ -300,6 +300,8 @@ def pack_exterior(source, exterior, output, writer, namespace, origin, paths, po
                         motifs=trace['motifs'], groups=groups, source=source)
         meshes = Path(work)/'meshes'
         packed = emit(trial, None, meshes, writer, namespace, origin, paths=paths)
+        # The NIF reader comes from the downstream tools, so it is loaded only when a group exists.
+        import packcheck
         before = Emitted(dict(pieces=site.lib, layout=site.rows), exterior, output)
         after = Emitted(load(trial/'atlas/city.json'), packed, meshes)
         try:
@@ -330,8 +332,12 @@ def pack_exterior(source, exterior, output, writer, namespace, origin, paths, po
         sockets = [dict(s, owner=owner.get(s['owner'], s['owner'])) for s in exterior['sockets']]
         spans = load(trial/'atlas/city.json')['pieces']
         for model in packed['models'].values():
-            if spans[model['piece']].get('mergedStatic'):
-                model['spans'] = [[m, 0, n] for m, _, n in spans[model['piece']][str(model['lod'])]]
+            info = spans[model['piece']]
+            if info.get('mergedStatic'):
+                # One span per written shape, since a merged part breaks between members.
+                seams = info['seams'][str(model['lod'])]
+                model['spans'] = [[m, 0, b - a] for m, _, n in info[str(model['lod'])]
+                                  for a, b in consolidate.chunks(n, seams.get(m))]
         for name in exterior['models']:
             (output/(name + '.nif')).unlink()
         for name in packed['models']:

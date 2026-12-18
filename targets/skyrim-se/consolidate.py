@@ -209,6 +209,27 @@ def repeated_stock(rows,lib,origin,repeat,step,batch=2,also=(),*,separate=(),mot
  if len(groups)==len(rows):raise ValueError('No complete repeated runs')
  return list(groups.values())
 
+def chunks(n,seams=None):
+ """Corner ranges of the shapes export.py writes for one material part.
+
+ A merged part breaks only between its members (seams lists their corner
+ counts), so each member's vertices weld and take tangents exactly as in its
+ own mesh. A member over one shape is cut where its own mesh is cut."""
+ if not seams:return [(s,min(s+60000,n)) for s in range(0,n,60000)]
+ out=[];start=pos=0
+ for size in seams:
+  end=pos+size
+  if end-start>60000 and pos>start:out.append((start,pos));start=pos
+  while end-start>60000:out.append((start,start+60000));start+=60000
+  pos=end
+ if pos>start:out.append((start,pos))
+ if pos!=n:raise ValueError('Seams do not cover the part')
+ return out
+
+def shapes(info,level):
+ seams=info.get('seams',{}).get(str(level),{})
+ return sum(len(chunks(n,seams.get(m))) for m,_,n in info[str(level)])
+
 def costs(rows,lib):
  result=Counter()
  for k,*_ in rows:
@@ -217,8 +238,8 @@ def costs(rows,lib):
   result['boxes']+=len(lib[k]['hulls'])
   result['sockets']+=len(lib[k]['sockets'])
   for d in '01':
-   for m,p,n in lib[k][d]:
-    result['triangles'+d]+=n//3;result['shapes'+d]+=ceil(n/60000)
+   result['shapes'+d]+=shapes(lib[k],d)
+   for m,p,n in lib[k][d]:result['triangles'+d]+=n//3
  return result
 
 def batch_plan(rows,lib,origin,keys,limit,span,*,separate=(),motifs=None):
@@ -341,7 +362,9 @@ def run(out,origin,limit=800,span=10,*,painted_export=False,batch_stock=None,rep
      normal=base[:,3:6]/scale@R.T
      data[:,3:6]=normal/np.linalg.norm(normal,axis=1,keepdims=True)
      per[mat].append(data)
-   for mat,parts in sorted(per.items()):write(k,d,mat,np.concatenate(parts))
+   for mat,parts in sorted(per.items()):
+    write(k,d,mat,np.concatenate(parts))
+    piece.setdefault('seams',{'0':{},'1':{}})[str(d)][mat]=[len(x) for x in parts]
  # Narrow mode changes only the selected placements. Preserve all unrelated
  # library exports, even when their authored stock has no current placements.
  if repeat is not None or batch_stock is not None:

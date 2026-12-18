@@ -101,13 +101,18 @@ def bake(key,scale,distant,preset="clean",*,bundle=None):
   v[:,3:6]/=np.linalg.norm(v[:,3:6],axis=1,keepdims=True)
   v[:,7]=1-v[:,7]
   assert np.isfinite(v).all(),key
-  for start in range(0,len(v),60000):
-   piece=v[start:start+60000]
+  # A merged mesh welds only within each member, as the member's own mesh does.
+  seams=info.get('seams',{}).get(str(distant),{}).get(m)
+  member=np.repeat(np.arange(len(seams)),seams) if seams else None
+  from consolidate import chunks
+  for start,stop in chunks(len(v),seams):
+   piece=v[start:stop]
    # Per-triangle integer UV shift preserves texel phase while bounding half-float coordinates.
    uv=piece[:,6:].reshape(-1,3,2)
    minuv=min(minuv,pack_uv(uv,key,atlas=m=="leafcards"))
    color=None
    keyed=wedge_key(piece)
+   if member is not None:keyed=np.column_stack((keyed,member[start:stop].astype(keyed.dtype)))
    if preset=='clean' and m not in finish.STAINS:
     verts,index=np.unique(keyed,axis=0,return_inverse=True)
    else:
