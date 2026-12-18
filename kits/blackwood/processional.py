@@ -299,7 +299,8 @@ def returns(lib,A,points,ends,section=(),margin=0.):
         if len(line)>2 and section:
             # Report each blind bay as a retaining seat: station, level, bearing with the fall on its right, length.
             o=np.array([e[1],-e[0]])*(-1 if e[0]<0 else 1)
-            end=E+e*max(0,(sign*(CENTRE+.1415)-E[0])/e[0])
+            # Seat the cut half a metre under the cheek, or the land grid leaves soil proud of its outer face.
+            end=E+e*max(0,(sign*(CENTRE-.36)-E[0])/e[0])
             mid=(E+end)/2
             seats.append(tuple(map(float,(q[0]+mid[0]*c-mid[1]*s,q[1]+mid[0]*s+mid[1]*c,q[2],atan2(o[0]*c-o[1]*s,-(o[0]*s+o[1]*c)),np.linalg.norm(end-E)))))
         from hashlib import sha256
@@ -333,7 +334,8 @@ def pedestal(f,sign,line,e,section,margin):
     # Blind retaining bay from the parapet end to the outer cheek face.
     o=np.array([e[1],-e[0]]);hand=o[1]>0
     if hand:o=-o
-    E=line[0];cut=sign*(CENTRE+.1415)
+    # Let the bay 150 mm into the cheek. Cut flush, a 0.1 m slit opened past the cheek end.
+    E=line[0];cut=sign*(CENTRE-.0085)
     def reach(offset):
         base=E+o*offset
         return base+e*max(0,(cut-base[0])/e[0])

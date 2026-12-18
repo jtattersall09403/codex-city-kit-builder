@@ -46,6 +46,9 @@ class StairReturns(unittest.TestCase):
             top=drop(path)-head[2]
             self.assertGreater(float(top.min()),.92,sign)
             self.assertLess(float(top.max()),1.048,sign)
+            # The bay runs 0.1 m into the cheek thickness. Cut at the outer face it left a slit.
+            o=np.array([[*(corner-e*.05/abs(e@right[:2])),head[2]-9]],'f')
+            self.assertAlmostEqual(float(scene.run(o,np.array([[0,0,1.]],'f'),output=1)['tfar'][0]),4.,2,sign)
             self.assertGreater(float((top>1.04).mean()),.95,sign)
             # The blind bay leaves the parapet end with its full walk slab.
             low=drop(np.linspace(E+e*.05,E+(corner-E)*.35,60)-[0,.7])-head[2]
@@ -55,5 +58,20 @@ class StairReturns(unittest.TestCase):
         outside=head[:2]-processional.CENTRE*right[:2]-right[:2]*.9-u[:2]*1.2
         self.assertAlmostEqual(float(drop(inside[None])[0]-head[2]),.012,2)
         self.assertLess(float(drop(outside[None])[0]),head[2]-.1)
+
+class WallWalk(unittest.TestCase):
+    def test_named_bays_only(self):
+        # Three bays on a bearing no Gideon run uses. Only the middle chord is flagged.
+        import terrace_parts
+        placed=[];trace=[(0,0,0,0,1)]
+        terrace_parts.parapet(lambda k,*a:placed.append((k,*a)),[(3.,4.,7.),(3.+9.6*.6,4.+9.6*.8,7.)],(),ivy=False,trace=trace,walk=[2])
+        walks=[p for p in placed if p[0]=='TerraceWalk']
+        self.assertEqual(len(walks),1)
+        np.testing.assert_allclose(walks[0][1:4],trace[2][:3])
+        f=Fabric('TerraceWalkTrial');terrace_parts.walk(f)
+        v=np.concatenate([q[0] for m in f.faces for q in f.faces[m]])
+        # It begins under the 0.553 m wall slab and stays below the 0.1 m pavement.
+        self.assertLess(float(v[:,1].min()),.553);self.assertGreater(float(v[:,1].max()),2.)
+        self.assertAlmostEqual(float(v[:,2].max()),.085,3)
 
 if __name__=='__main__':unittest.main()
