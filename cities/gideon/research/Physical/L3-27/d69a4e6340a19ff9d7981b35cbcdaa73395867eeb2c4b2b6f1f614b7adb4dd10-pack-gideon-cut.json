@@ -1,0 +1,2961 @@
+{
+ "policy": {
+  "limit": 2000,
+  "span": 10,
+  "member": 40000,
+  "dense": 6000,
+  "total": 150000,
+  "separate": [],
+  "view": {
+   "shapes": [
+    0.05,
+    10
+   ],
+   "triangles": [
+    0.1,
+    20000
+   ],
+   "floor": 0.5
+  },
+  "lights": {
+   "socket": "light",
+   "pieces": "(Lamp|Lantern|Torch|Brazier|Light)$",
+   "radius": 512,
+   "floor": 256,
+   "limit": 4,
+   "shadows": 4,
+   "cut": [
+    2,
+    3,
+    4
+   ]
+  },
+  "lod": {
+   "levels": [
+    4,
+    8
+   ],
+   "blockTriangles": [
+    9327,
+    14263
+   ],
+   "smallUnits": 512,
+   "massing": [
+    [
+     [
+      16,
+      4
+     ],
+     [
+      12,
+      3
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      12,
+      3
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ]
+  },
+  "near": {
+   "pieceTriangles": 8000
+  },
+  "tolerance": 0.05
+ },
+ "anchor": [
+  -242503.7,
+  -450.6
+ ],
+ "modular": {
+  "references": 3732,
+  "nearTriangles": 59895492,
+  "nearShapes": 17561,
+  "distantTriangles": 1314868,
+  "distantShapes": 13214
+ },
+ "packed": {
+  "references": 2519,
+  "nearTriangles": 59895492,
+  "nearShapes": 13434,
+  "distantTriangles": 1314868,
+  "distantShapes": 9551
+ },
+ "groups": {
+  "merged": 629,
+  "members": 1842,
+  "largest": 25,
+  "sharedMeshes": 221,
+  "repeatedPlacements": 408,
+  "addedStoredTriangles": 3568806,
+  "split": {
+   "lights": 3,
+   "views": 11
+  }
+ },
+ "independent": {
+  "Ivy": 106,
+  "Creeper": 100,
+  "ochrelight": 82,
+  "Leaf": 57,
+  "WallLamp": 49,
+  "RimBack": 34,
+  "RimBanner": 22,
+  "Standard": 21,
+  "Casement": 17,
+  "Belvedere": 14,
+  "Shade": 10,
+  "Bastion": 6,
+  "Canoe": 6,
+  "Throat": 5,
+  "Lily": 4,
+  "ReedSign": 4,
+  "Hatch": 4,
+  "EaveSpate": 3,
+  "EaveRipple": 3,
+  "EaveFork": 3,
+  "Medallion": 3,
+  "GuildBoard": 3,
+  "MarkAnvil": 2,
+  "Shard": 2,
+  "Twyllbek": 2,
+  "Stele": 2,
+  "SteleFoot": 2,
+  "Float": 2,
+  "Ferry": 2,
+  "Wherry": 2,
+  "Pronaos": 1,
+  "WritFrame": 1,
+  "SessionBell": 1,
+  "Petal": 1,
+  "RimSmithBay": 1,
+  "RimClothBay": 1,
+  "RimValance": 1,
+  "MarkShears": 1,
+  "DucalGate": 1,
+  "DucalSteps": 1,
+  "DucalBase": 1,
+  "LeanReed478baa1ae1": 1,
+  "LeanReed68edff441f": 1,
+  "LeanReedb880dbc33d": 1,
+  "Coaster": 1,
+  "Lighter": 1,
+  "ReedCabin": 1,
+  "MarkCup": 1,
+  "MarkSail": 1,
+  "MarkHerb": 1,
+  "MarkScales": 1,
+  "MarkShuttle": 1,
+  "MarkDrop": 1,
+  "MarkTower": 1,
+  "YardW2N2": 1,
+  "YardW1N1": 1,
+  "YardW1N0": 1,
+  "YardE0N0": 1,
+  "YardE0N1": 1,
+  "YardW3N2": 1,
+  "YardW3N1": 1,
+  "YardE3N0": 1,
+  "YardW2N1": 1,
+  "YardW2N0": 1,
+  "YardW1N2": 1,
+  "YardW4N2": 1,
+  "YardW3N0": 1,
+  "YardE0S1": 1,
+  "YardW1S1": 1,
+  "YardW4N1": 1,
+  "YardW5S1": 1,
+  "YardW4S1": 1,
+  "YardW4N0": 1,
+  "YardE2S1": 1,
+  "YardE1N0": 1,
+  "YardE2N0": 1,
+  "YardE0N2": 1,
+  "YardE1S1": 1,
+  "YardE1S2": 1,
+  "YardW1S3": 1,
+  "YardE0S2": 1,
+  "YardE1N1": 1,
+  "YardE2N2": 1,
+  "YardE3S2": 1,
+  "YardE2S2": 1,
+  "YardE3S1": 1,
+  "YardE2N1": 1,
+  "YardW2S1": 1,
+  "YardW1S2": 1,
+  "YardW4S2": 1,
+  "YardW2S2": 1,
+  "YardE2S3": 1,
+  "YardE0S3": 1,
+  "YardW5N0": 1,
+  "YardW3S1": 1,
+  "YardE3N1": 1,
+  "YardE1N2": 1,
+  "YardW3S2": 1,
+  "YardW4S3": 1,
+  "YardE1S3": 1,
+  "YardE0S4": 1,
+  "YardW5S2": 1,
+  "YardW2S3": 1,
+  "YardW1S4": 1,
+  "YardW3S3": 1,
+  "YardE1S4": 1,
+  "YardW2S4": 1,
+  "YardW3S4": 1,
+  "YardW5N1": 1,
+  "YardW5S3": 1,
+  "LaneW3S7": 1,
+  "LaneW3S8": 1,
+  "LaneW4S9": 1,
+  "LaneW5S9": 1,
+  "LaneW5S10": 1,
+  "LaneW5S11": 1,
+  "LaneW6S11": 1,
+  "LaneW6S12": 1,
+  "LaneW7S13": 1,
+  "LaneW6S13": 1,
+  "LaneW6S14": 1,
+  "LaneW6S15": 1,
+  "LaneW7S14": 1,
+  "LaneW7S12": 1,
+  "LaneW4S8": 1,
+  "LaneW3S6": 1,
+  "LaneW2S6": 1,
+  "LaneW2S5": 1,
+  "LaneW1S4": 1,
+  "LaneE0S4": 1,
+  "LaneW1S5": 1,
+  "LaneW3S9": 1,
+  "LaneW1S3": 1,
+  "LaneW1S2": 1,
+  "LaneW2S2": 1,
+  "LaneW2S1": 1,
+  "LaneW3S1": 1,
+  "LaneW3S2": 1,
+  "LaneW4S2": 1,
+  "LaneW3N0": 1,
+  "LaneE0S2": 1,
+  "LaneE1S2": 1,
+  "LaneE1S1": 1,
+  "LaneE1N0": 1,
+  "LaneE0S1": 1,
+  "LaneW1S1": 1,
+  "LaneW2N0": 1,
+  "LaneW2N1": 1,
+  "LaneE1N1": 1,
+  "LaneE0N1": 1,
+  "LaneW1N1": 1,
+  "LaneE2S2": 1,
+  "LaneE2S1": 1,
+  "LaneE2N0": 1,
+  "LaneW4N0": 1,
+  "LaneW3N1": 1,
+  "LaneE2N1": 1,
+  "LaneE2N2": 1,
+  "LaneE3N2": 1,
+  "LaneE4N2": 1,
+  "LaneE5N2": 1,
+  "LaneE3S2": 1,
+  "LaneW4S1": 1,
+  "LaneE5N3": 1,
+  "LaneE5S2": 1,
+  "LaneE6S1": 1,
+  "LaneE6N0": 1,
+  "LaneE7N0": 1,
+  "LaneE8N0": 1,
+  "LaneE9N0": 1,
+  "LaneE9N1": 1,
+  "LaneE10N2": 1,
+  "LaneE11N3": 1,
+  "LaneE12N3": 1,
+  "LaneE11N2": 1,
+  "LaneE10N1": 1,
+  "LaneE7S1": 1,
+  "LaneE5S1": 1,
+  "LaneE4S2": 1,
+  "LaneE10N3": 1,
+  "LaneE1N2": 1,
+  "LaneE6S2": 1,
+  "LaneE3S3": 1,
+  "LaneE0S3": 1,
+  "LaneW4S10": 1,
+  "LaneW1N0": 1
+ },
+ "doors": 78,
+ "sockets": {
+  "left": 791,
+  "right": 791,
+  "light": 587,
+  "seam": 184,
+  "join": 108,
+  "wall": 98,
+  "bitt": 75,
+  "load": 74,
+  "scraper": 72,
+  "post": 70,
+  "base": 56,
+  "top": 41,
+  "through-bolt": 40,
+  "screen": 40,
+  "sill": 36,
+  "banner": 34,
+  "inlet": 28,
+  "face": 26,
+  "lowSeat": 22,
+  "highSeat": 22,
+  "pipe": 22,
+  "springer": 22,
+  "bearing": 21,
+  "ridge": 20,
+  "bittCanoe": 18,
+  "bittTailRaft": 18,
+  "bittWherry": 18,
+  "bittFerry": 18,
+  "bed": 17,
+  "pile": 12,
+  "drain": 11,
+  "back": 10,
+  "front": 10,
+  "edge": 10,
+  "path": 10,
+  "berth": 9,
+  "drum": 8,
+  "low": 8,
+  "high": 8,
+  "trap": 7,
+  "spill": 6,
+  "through": 5,
+  "passage": 5,
+  "mast": 4,
+  "counter": 3,
+  "footing": 3,
+  "object-min": 2,
+  "object-max": 2,
+  "actor-min": 2,
+  "actor-max": 2,
+  "in": 2,
+  "out": 2,
+  "approach": 2,
+  "hook": 2,
+  "crank": 2,
+  "boarding": 2,
+  "shoe": 2,
+  "hopper": 2,
+  "notice1": 1,
+  "notice2": 1,
+  "notice3": 1,
+  "notice4": 1,
+  "notice5": 1,
+  "notice6": 1,
+  "sound": 1,
+  "pull": 1,
+  "object-smith": 1,
+  "actor-smith": 1,
+  "object-cloth": 1,
+  "actor-cloth": 1,
+  "planting": 1,
+  "entry": 1,
+  "crown": 1,
+  "hacked-arms": 1,
+  "stripped": 1,
+  "boss": 1,
+  "lookout": 1,
+  "mouth": 1,
+  "cabin": 1,
+  "storage": 1,
+  "activate": 1,
+  "drip": 1,
+  "pool": 1
+ },
+ "cameras": {
+  "count": 5601,
+  "order": "[median, 95th, most] of [triangles, shapes]",
+  "modular": [
+   [
+    4458191.0,
+    29622053.0,
+    58579831.0
+   ],
+   [
+    1078.0,
+    10591.0,
+    17466.0
+   ]
+  ],
+  "unrepaired": [
+   [
+    4626015.0,
+    29985881.0,
+    58579831.0
+   ],
+   [
+    960.0,
+    7896.0,
+    13232.0
+   ]
+  ],
+  "packed": [
+   [
+    4614097.0,
+    29927571.0,
+    58579831.0
+   ],
+   [
+    960.0,
+    7968.0,
+    13340.0
+   ]
+  ],
+  "fewerShapes": 4305,
+  "moreShapes": 790,
+  "moreTriangles": 4938,
+  "worse": 0,
+  "worst": [
+   {
+    "view": "Tenement-16-BootPin-1-Block",
+    "shapes": [
+     162,
+     258
+    ],
+    "triangles": [
+     1150331,
+     1465113
+    ]
+   },
+   {
+    "view": "Cloister-1-Pent-1-Edge",
+    "shapes": [
+     273,
+     351
+    ],
+    "triangles": [
+     2029200,
+     2228741
+    ]
+   },
+   {
+    "view": "Arena-RimBanner-8-Edge",
+    "shapes": [
+     246,
+     319
+    ],
+    "triangles": [
+     2035172,
+     2191560
+    ]
+   },
+   {
+    "view": "Ground-East-vomitory-district-Front",
+    "shapes": [
+     301,
+     374
+    ],
+    "triangles": [
+     1639136,
+     1940080
+    ]
+   },
+   {
+    "view": "Tenement-39-StoopNarrow-1-Edge",
+    "shapes": [
+     93,
+     165
+    ],
+    "triangles": [
+     760066,
+     896621
+    ]
+   },
+   {
+    "view": "Tenement-41-Scupper-1-Block",
+    "shapes": [
+     162,
+     231
+    ],
+    "triangles": [
+     1008418,
+     1210534
+    ]
+   },
+   {
+    "view": "Tenement-29-Scupper-1-Block",
+    "shapes": [
+     137,
+     205
+    ],
+    "triangles": [
+     1010777,
+     1166768
+    ]
+   },
+   {
+    "view": "Tenement-39-Scupper-1-Return",
+    "shapes": [
+     181,
+     247
+    ],
+    "triangles": [
+     1290241,
+     1382686
+    ]
+   }
+  ],
+  "scope": "4:3 frustum on axis-aligned boxes, near stock in the 5x5 cells round the eye and distant stock beyond. No occlusion, fade, terrain, actors, shadows or timing."
+ },
+ "lights": {
+  "limit": 4,
+  "planningShapesOver": 227,
+  "uncutShapesOver": 31,
+  "modularShapesOver": 0,
+  "packedShapesOver": 0,
+  "most": [
+   13,
+   8,
+   0,
+   0
+  ],
+  "order": "[uniform planning radius, proposed radii before cuts, proposed radii on modular shapes with cuts, on packed shapes]",
+  "cuts": {
+   "Arena": {
+    "brick": 2,
+    "oldstone": 2,
+    "endgrain": 2,
+    "cedar": 2,
+    "patina": 2,
+    "oak": 2,
+    "bronze": 2
+   },
+   "LaneW1S2": {
+    "setts": 2,
+    "basalt": 2,
+    "wash": 2,
+    "patina": 2
+   },
+   "LaneW2N0": {
+    "basalt": 2,
+    "wash": 2,
+    "patina": 2
+   },
+   "LaneW2N1": {
+    "setts": 2,
+    "basalt": 2,
+    "wash": 2,
+    "patina": 2
+   },
+   "LaneW2S1": {
+    "setts": 2
+   },
+   "LaneW3N0": {
+    "setts": 2,
+    "basalt": 2,
+    "wash": 2,
+    "patina": 2
+   },
+   "LaneW3S1": {
+    "setts": 2,
+    "basalt": 2,
+    "wash": 2,
+    "patina": 2
+   },
+   "YardE0S2": {
+    "wash": 2
+   },
+   "YardW1S2": {
+    "patina": 4
+   },
+   "YardW3S1": {
+    "flags": 2,
+    "wash": 2
+   }
+  },
+  "cutShapes": 105,
+  "shortened": 35,
+  "atFloor": 0,
+  "shadowCasters": 62,
+  "count": 62,
+  "radiusUnits": 512,
+  "shadowCap": 4,
+  "crowded": 0
+ },
+ "objectLod": {
+  "candidates": 716,
+  "levels": [
+   {
+    "level": 4,
+    "budget": 9327,
+    "fits": true,
+    "worst": 8616,
+    "massing": [
+     [
+      16,
+      4,
+      86
+     ],
+     [
+      12,
+      3,
+      35
+     ],
+     [
+      8,
+      3,
+      90
+     ],
+     [
+      4,
+      3,
+      38
+     ]
+    ],
+    "choice": {
+     "Arena": [
+      8,
+      3
+     ],
+     "Bank": [
+      4,
+      3
+     ],
+     "BarredArch": [
+      8,
+      3
+     ],
+     "Bastion": [
+      4,
+      3
+     ],
+     "Belvedere": [
+      4,
+      3
+     ],
+     "Causeway": [
+      8,
+      3
+     ],
+     "Coaster": [
+      12,
+      3
+     ],
+     "Compass": [
+      8,
+      3
+     ],
+     "Curtain": [
+      4,
+      3
+     ],
+     "Davit": [
+      4,
+      3
+     ],
+     "DeltaGrade": [
+      8,
+      3
+     ],
+     "DeltaPier": [
+      8,
+      3
+     ],
+     "DeltaTip": [
+      8,
+      3
+     ],
+     "DucalGate": [
+      16,
+      4
+     ],
+     "DucalReturn": [
+      16,
+      4
+     ],
+     "EaveFork": [
+      4,
+      3
+     ],
+     "EaveRipple": [
+      4,
+      3
+     ],
+     "EaveSpate": [
+      4,
+      3
+     ],
+     "Ferry": [
+      4,
+      3
+     ],
+     "Firebreak2": [
+      4,
+      3
+     ],
+     "Float": [
+      4,
+      3
+     ],
+     "Gable": [
+      16,
+      4
+     ],
+     "HeadSpar": [
+      12,
+      3
+     ],
+     "Hip11x3": [
+      16,
+      4
+     ],
+     "Hip1x2": [
+      12,
+      3
+     ],
+     "Hip2x2": [
+      8,
+      3
+     ],
+     "Hip3x2": [
+      8,
+      3
+     ],
+     "Hip3x3": [
+      8,
+      3
+     ],
+     "Hip5x3": [
+      12,
+      3
+     ],
+     "Hip8x3": [
+      16,
+      4
+     ],
+     "KeepBeacon": [
+      16,
+      4
+     ],
+     "KeepOratory": [
+      16,
+      4
+     ],
+     "KeepRiven": [
+      16,
+      4
+     ],
+     "KeepStub": [
+      16,
+      4
+     ],
+     "KeepWard": [
+      16,
+      4
+     ],
+     "Landing": [
+      4,
+      3
+     ],
+     "LaneE0N1": [
+      16,
+      4
+     ],
+     "LaneE0S1": [
+      8,
+      3
+     ],
+     "LaneE0S2": [
+      8,
+      3
+     ],
+     "LaneE0S3": [
+      8,
+      3
+     ],
+     "LaneE10N1": [
+      16,
+      4
+     ],
+     "LaneE10N2": [
+      16,
+      4
+     ],
+     "LaneE10N3": [
+      16,
+      4
+     ],
+     "LaneE11N2": [
+      16,
+      4
+     ],
+     "LaneE11N3": [
+      16,
+      4
+     ],
+     "LaneE12N3": [
+      16,
+      4
+     ],
+     "LaneE1N0": [
+      16,
+      4
+     ],
+     "LaneE1N1": [
+      16,
+      4
+     ],
+     "LaneE1S1": [
+      8,
+      3
+     ],
+     "LaneE1S2": [
+      8,
+      3
+     ],
+     "LaneE2N0": [
+      16,
+      4
+     ],
+     "LaneE2N1": [
+      16,
+      4
+     ],
+     "LaneE2N2": [
+      16,
+      4
+     ],
+     "LaneE2S1": [
+      8,
+      3
+     ],
+     "LaneE2S2": [
+      8,
+      3
+     ],
+     "LaneE3N2": [
+      16,
+      4
+     ],
+     "LaneE3S2": [
+      8,
+      3
+     ],
+     "LaneE3S3": [
+      8,
+      3
+     ],
+     "LaneE4N2": [
+      16,
+      4
+     ],
+     "LaneE4S2": [
+      8,
+      3
+     ],
+     "LaneE5N2": [
+      16,
+      4
+     ],
+     "LaneE5N3": [
+      16,
+      4
+     ],
+     "LaneE5S1": [
+      8,
+      3
+     ],
+     "LaneE5S2": [
+      8,
+      3
+     ],
+     "LaneE6N0": [
+      16,
+      4
+     ],
+     "LaneE6S1": [
+      8,
+      3
+     ],
+     "LaneE7N0": [
+      16,
+      4
+     ],
+     "LaneE7S1": [
+      8,
+      3
+     ],
+     "LaneE8N0": [
+      16,
+      4
+     ],
+     "LaneE9N0": [
+      16,
+      4
+     ],
+     "LaneE9N1": [
+      16,
+      4
+     ],
+     "LaneW1N1": [
+      16,
+      4
+     ],
+     "LaneW1S1": [
+      8,
+      3
+     ],
+     "LaneW1S2": [
+      8,
+      3
+     ],
+     "LaneW1S3": [
+      8,
+      3
+     ],
+     "LaneW1S4": [
+      8,
+      3
+     ],
+     "LaneW1S5": [
+      8,
+      3
+     ],
+     "LaneW2N0": [
+      16,
+      4
+     ],
+     "LaneW2N1": [
+      16,
+      4
+     ],
+     "LaneW2S1": [
+      8,
+      3
+     ],
+     "LaneW2S2": [
+      8,
+      3
+     ],
+     "LaneW2S5": [
+      8,
+      3
+     ],
+     "LaneW2S6": [
+      8,
+      3
+     ],
+     "LaneW3N0": [
+      4,
+      3
+     ],
+     "LaneW3N1": [
+      4,
+      3
+     ],
+     "LaneW3S1": [
+      12,
+      3
+     ],
+     "LaneW3S2": [
+      12,
+      3
+     ],
+     "LaneW3S6": [
+      12,
+      3
+     ],
+     "LaneW3S7": [
+      12,
+      3
+     ],
+     "LaneW3S8": [
+      12,
+      3
+     ],
+     "LaneW3S9": [
+      12,
+      3
+     ],
+     "LaneW4N0": [
+      4,
+      3
+     ],
+     "LaneW4S1": [
+      12,
+      3
+     ],
+     "LaneW4S2": [
+      12,
+      3
+     ],
+     "LaneW4S8": [
+      12,
+      3
+     ],
+     "LaneW4S9": [
+      12,
+      3
+     ],
+     "LaneW5S10": [
+      16,
+      4
+     ],
+     "LaneW5S11": [
+      16,
+      4
+     ],
+     "LaneW5S9": [
+      12,
+      3
+     ],
+     "LaneW6S11": [
+      16,
+      4
+     ],
+     "LaneW6S12": [
+      16,
+      4
+     ],
+     "LaneW6S13": [
+      16,
+      4
+     ],
+     "LaneW6S14": [
+      16,
+      4
+     ],
+     "LaneW6S15": [
+      16,
+      4
+     ],
+     "LaneW7S12": [
+      16,
+      4
+     ],
+     "LaneW7S13": [
+      16,
+      4
+     ],
+     "LaneW7S14": [
+      16,
+      4
+     ],
+     "LeanReed478baa1ae1": [
+      16,
+      4
+     ],
+     "LeanReed68edff441f": [
+      16,
+      4
+     ],
+     "LeanReedb880dbc33d": [
+      16,
+      4
+     ],
+     "LeanTo0e8ee5bf9a86": [
+      8,
+      3
+     ],
+     "LeanTo0f92eb1c78d5": [
+      16,
+      4
+     ],
+     "LeanTo3ba292072938": [
+      16,
+      4
+     ],
+     "LeanTo3c4ef806e6f9": [
+      16,
+      4
+     ],
+     "LeanTo53028be7bc86": [
+      8,
+      3
+     ],
+     "LeanTob6eef6accc64": [
+      16,
+      4
+     ],
+     "LeanToceb8f7d6d7e7": [
+      8,
+      3
+     ],
+     "LeanToe87b276c546a": [
+      16,
+      4
+     ],
+     "LeanToea4b77229d9f": [
+      8,
+      3
+     ],
+     "LeanToeb39938f10a2": [
+      16,
+      4
+     ],
+     "Lighter": [
+      12,
+      3
+     ],
+     "LowStage": [
+      4,
+      3
+     ],
+     "OgiveCrown": [
+      8,
+      3
+     ],
+     "OgiveHalf": [
+      8,
+      3
+     ],
+     "OgiveScar": [
+      8,
+      3
+     ],
+     "OgiveWound": [
+      8,
+      3
+     ],
+     "Order": [
+      8,
+      3
+     ],
+     "Pan2": [
+      4,
+      3
+     ],
+     "PavementBed361983765627": [
+      8,
+      3
+     ],
+     "PavementStair0301bfbaebad": [
+      8,
+      3
+     ],
+     "PavementWalkac09276d8a70": [
+      8,
+      3
+     ],
+     "PileLight": [
+      4,
+      3
+     ],
+     "Pitch2x2": [
+      4,
+      3
+     ],
+     "Pitch3x1": [
+      8,
+      3
+     ],
+     "ProcessionCheek": [
+      8,
+      3
+     ],
+     "ProcessionHinge1cf7b6f5a2": [
+      8,
+      3
+     ],
+     "ProcessionLeft": [
+      8,
+      3
+     ],
+     "ProcessionRight": [
+      8,
+      3
+     ],
+     "ProcessionRunoff": [
+      8,
+      3
+     ],
+     "Pronaos": [
+      8,
+      3
+     ],
+     "QuayFlight": [
+      12,
+      3
+     ],
+     "RainHead": [
+      8,
+      3
+     ],
+     "ReedCabin": [
+      4,
+      3
+     ],
+     "ReedCourt": [
+      16,
+      4
+     ],
+     "Rig": [
+      12,
+      3
+     ],
+     "RimArch": [
+      8,
+      3
+     ],
+     "RimLink165ce27bb7": [
+      8,
+      3
+     ],
+     "RimLink1dbdb8215f": [
+      8,
+      3
+     ],
+     "RimLink93ad840e2b": [
+      8,
+      3
+     ],
+     "RimLinkf0a3538e4f": [
+      8,
+      3
+     ],
+     "RimLinkf0c498e503": [
+      12,
+      3
+     ],
+     "Ropewalk": [
+      4,
+      3
+     ],
+     "Ruin": [
+      16,
+      4
+     ],
+     "RuinBreach": [
+      16,
+      4
+     ],
+     "RuinFall": [
+      16,
+      4
+     ],
+     "RuinGate": [
+      16,
+      4
+     ],
+     "RuinHaunch": [
+      16,
+      4
+     ],
+     "RuinLoophole": [
+      16,
+      4
+     ],
+     "RuinRake": [
+      16,
+      4
+     ],
+     "RuinScarp": [
+      16,
+      4
+     ],
+     "RuinTooth": [
+      16,
+      4
+     ],
+     "Saddle12056d076850": [
+      4,
+      3
+     ],
+     "Saddle2976a5201323": [
+      16,
+      4
+     ],
+     "Saddle4aac7d7e1657": [
+      16,
+      4
+     ],
+     "Saddle519d319b6015": [
+      4,
+      3
+     ],
+     "Saddle63d3bdfc5d4a": [
+      16,
+      4
+     ],
+     "Saddle728c88c23dfc": [
+      16,
+      4
+     ],
+     "Saddle86cbe3cb00c6": [
+      4,
+      3
+     ],
+     "Saddlebbb03beefd07": [
+      8,
+      3
+     ],
+     "Saddled58f088ea168": [
+      16,
+      4
+     ],
+     "Saddledf84b8842a14": [
+      8,
+      3
+     ],
+     "Saxhleel": [
+      4,
+      3
+     ],
+     "Scarp": [
+      16,
+      4
+     ],
+     "Shard": [
+      8,
+      3
+     ],
+     "Slip": [
+      4,
+      3
+     ],
+     "Terrace": [
+      8,
+      3
+     ],
+     "ThatchHem": [
+      4,
+      3
+     ],
+     "Throat": [
+      4,
+      3
+     ],
+     "TideSeat8270D971": [
+      8,
+      3
+     ],
+     "TideSeat9580D971": [
+      8,
+      3
+     ],
+     "TieTile284c81bb80": [
+      8,
+      3
+     ],
+     "TowerStep": [
+      12,
+      3
+     ],
+     "Trestle": [
+      4,
+      3
+     ],
+     "Turn": [
+      4,
+      3
+     ],
+     "TwinDeck": [
+      4,
+      3
+     ],
+     "Twyllbek": [
+      8,
+      3
+     ],
+     "Viaduct": [
+      8,
+      3
+     ],
+     "Walk": [
+      4,
+      3
+     ],
+     "WatchApron": [
+      8,
+      3
+     ],
+     "WatchDrum": [
+      8,
+      3
+     ],
+     "WatchFlight": [
+      12,
+      3
+     ],
+     "WatchFoot": [
+      12,
+      3
+     ],
+     "WatchRoof": [
+      12,
+      3
+     ],
+     "WatchTurn": [
+      12,
+      3
+     ],
+     "WatchWalk": [
+      12,
+      3
+     ],
+     "Wherry": [
+      12,
+      3
+     ],
+     "YardE0N0": [
+      16,
+      4
+     ],
+     "YardE0N1": [
+      16,
+      4
+     ],
+     "YardE0N2": [
+      16,
+      4
+     ],
+     "YardE0S1": [
+      8,
+      3
+     ],
+     "YardE0S2": [
+      8,
+      3
+     ],
+     "YardE0S3": [
+      8,
+      3
+     ],
+     "YardE0S4": [
+      8,
+      3
+     ],
+     "YardE1N0": [
+      16,
+      4
+     ],
+     "YardE1N1": [
+      16,
+      4
+     ],
+     "YardE1N2": [
+      16,
+      4
+     ],
+     "YardE1S1": [
+      8,
+      3
+     ],
+     "YardE1S2": [
+      8,
+      3
+     ],
+     "YardE1S3": [
+      8,
+      3
+     ],
+     "YardE1S4": [
+      8,
+      3
+     ],
+     "YardE2N0": [
+      16,
+      4
+     ],
+     "YardE2N1": [
+      16,
+      4
+     ],
+     "YardE2N2": [
+      16,
+      4
+     ],
+     "YardE2S1": [
+      8,
+      3
+     ],
+     "YardE2S2": [
+      8,
+      3
+     ],
+     "YardE2S3": [
+      8,
+      3
+     ],
+     "YardE3N0": [
+      16,
+      4
+     ],
+     "YardE3N1": [
+      16,
+      4
+     ],
+     "YardE3S1": [
+      8,
+      3
+     ],
+     "YardE3S2": [
+      8,
+      3
+     ],
+     "YardW1N0": [
+      16,
+      4
+     ],
+     "YardW1N1": [
+      16,
+      4
+     ],
+     "YardW1N2": [
+      16,
+      4
+     ],
+     "YardW1S1": [
+      8,
+      3
+     ],
+     "YardW1S2": [
+      8,
+      3
+     ],
+     "YardW1S3": [
+      8,
+      3
+     ],
+     "YardW1S4": [
+      8,
+      3
+     ],
+     "YardW2N0": [
+      16,
+      4
+     ],
+     "YardW2N1": [
+      16,
+      4
+     ],
+     "YardW2N2": [
+      16,
+      4
+     ],
+     "YardW2S1": [
+      8,
+      3
+     ],
+     "YardW2S2": [
+      8,
+      3
+     ],
+     "YardW2S3": [
+      8,
+      3
+     ],
+     "YardW2S4": [
+      8,
+      3
+     ],
+     "YardW3N0": [
+      4,
+      3
+     ],
+     "YardW3N1": [
+      4,
+      3
+     ],
+     "YardW3N2": [
+      4,
+      3
+     ],
+     "YardW3S1": [
+      12,
+      3
+     ],
+     "YardW3S2": [
+      12,
+      3
+     ],
+     "YardW3S3": [
+      12,
+      3
+     ],
+     "YardW3S4": [
+      12,
+      3
+     ],
+     "YardW4N0": [
+      4,
+      3
+     ],
+     "YardW4N1": [
+      4,
+      3
+     ],
+     "YardW4S1": [
+      12,
+      3
+     ],
+     "YardW4S2": [
+      12,
+      3
+     ],
+     "YardW4S3": [
+      12,
+      3
+     ],
+     "YardW5N0": [
+      4,
+      3
+     ],
+     "YardW5S1": [
+      12,
+      3
+     ],
+     "YardW5S2": [
+      12,
+      3
+     ]
+    },
+    "blocks": {
+     "-16,-2": 239,
+     "-16,-1": 7190,
+     "-16,0": 8405,
+     "-15,-1": 8616,
+     "-15,0": 8213,
+     "-14,0": 243
+    }
+   },
+   {
+    "level": 8,
+    "budget": 14263,
+    "fits": true,
+    "worst": 11663,
+    "massing": [
+     [
+      12,
+      3,
+      9
+     ],
+     [
+      4,
+      3,
+      132
+     ],
+     [
+      2,
+      3,
+      108
+     ]
+    ],
+    "choice": {
+     "Arena": [
+      4,
+      3
+     ],
+     "Bank": [
+      2,
+      3
+     ],
+     "BarredArch": [
+      4,
+      3
+     ],
+     "Bastion": [
+      2,
+      3
+     ],
+     "Belvedere": [
+      2,
+      3
+     ],
+     "Causeway": [
+      4,
+      3
+     ],
+     "Coaster": [
+      4,
+      3
+     ],
+     "Compass": [
+      4,
+      3
+     ],
+     "Curtain": [
+      2,
+      3
+     ],
+     "Davit": [
+      2,
+      3
+     ],
+     "DeltaGrade": [
+      4,
+      3
+     ],
+     "DeltaPier": [
+      4,
+      3
+     ],
+     "DeltaTip": [
+      4,
+      3
+     ],
+     "DucalGate": [
+      2,
+      3
+     ],
+     "DucalReturn": [
+      2,
+      3
+     ],
+     "EaveFork": [
+      2,
+      3
+     ],
+     "EaveRipple": [
+      2,
+      3
+     ],
+     "EaveSpate": [
+      2,
+      3
+     ],
+     "Ferry": [
+      2,
+      3
+     ],
+     "Firebreak2": [
+      2,
+      3
+     ],
+     "Float": [
+      2,
+      3
+     ],
+     "Gable": [
+      2,
+      3
+     ],
+     "HeadSpar": [
+      4,
+      3
+     ],
+     "Hip11x3": [
+      2,
+      3
+     ],
+     "Hip1x2": [
+      4,
+      3
+     ],
+     "Hip2x2": [
+      4,
+      3
+     ],
+     "Hip3x2": [
+      2,
+      3
+     ],
+     "Hip3x3": [
+      4,
+      3
+     ],
+     "Hip5x3": [
+      4,
+      3
+     ],
+     "Hip8x3": [
+      2,
+      3
+     ],
+     "KeepBeacon": [
+      2,
+      3
+     ],
+     "KeepOratory": [
+      2,
+      3
+     ],
+     "KeepRiven": [
+      2,
+      3
+     ],
+     "KeepStub": [
+      2,
+      3
+     ],
+     "KeepWard": [
+      2,
+      3
+     ],
+     "Landing": [
+      2,
+      3
+     ],
+     "LaneE0N1": [
+      2,
+      3
+     ],
+     "LaneE0S1": [
+      4,
+      3
+     ],
+     "LaneE0S2": [
+      4,
+      3
+     ],
+     "LaneE0S3": [
+      4,
+      3
+     ],
+     "LaneE10N1": [
+      12,
+      3
+     ],
+     "LaneE10N2": [
+      12,
+      3
+     ],
+     "LaneE10N3": [
+      12,
+      3
+     ],
+     "LaneE11N2": [
+      12,
+      3
+     ],
+     "LaneE11N3": [
+      12,
+      3
+     ],
+     "LaneE12N3": [
+      12,
+      3
+     ],
+     "LaneE1N0": [
+      2,
+      3
+     ],
+     "LaneE1N1": [
+      2,
+      3
+     ],
+     "LaneE1S1": [
+      4,
+      3
+     ],
+     "LaneE1S2": [
+      4,
+      3
+     ],
+     "LaneE2N0": [
+      2,
+      3
+     ],
+     "LaneE2N1": [
+      2,
+      3
+     ],
+     "LaneE2N2": [
+      2,
+      3
+     ],
+     "LaneE2S1": [
+      4,
+      3
+     ],
+     "LaneE2S2": [
+      4,
+      3
+     ],
+     "LaneE3N2": [
+      2,
+      3
+     ],
+     "LaneE3S2": [
+      4,
+      3
+     ],
+     "LaneE3S3": [
+      4,
+      3
+     ],
+     "LaneE4N2": [
+      2,
+      3
+     ],
+     "LaneE4S2": [
+      4,
+      3
+     ],
+     "LaneE5N2": [
+      2,
+      3
+     ],
+     "LaneE5N3": [
+      2,
+      3
+     ],
+     "LaneE5S1": [
+      4,
+      3
+     ],
+     "LaneE5S2": [
+      4,
+      3
+     ],
+     "LaneE6N0": [
+      2,
+      3
+     ],
+     "LaneE6S1": [
+      4,
+      3
+     ],
+     "LaneE7N0": [
+      2,
+      3
+     ],
+     "LaneE7S1": [
+      4,
+      3
+     ],
+     "LaneE8N0": [
+      12,
+      3
+     ],
+     "LaneE9N0": [
+      12,
+      3
+     ],
+     "LaneE9N1": [
+      12,
+      3
+     ],
+     "LaneW1N1": [
+      2,
+      3
+     ],
+     "LaneW1S1": [
+      4,
+      3
+     ],
+     "LaneW1S2": [
+      4,
+      3
+     ],
+     "LaneW1S3": [
+      4,
+      3
+     ],
+     "LaneW1S4": [
+      4,
+      3
+     ],
+     "LaneW1S5": [
+      4,
+      3
+     ],
+     "LaneW2N0": [
+      2,
+      3
+     ],
+     "LaneW2N1": [
+      2,
+      3
+     ],
+     "LaneW2S1": [
+      4,
+      3
+     ],
+     "LaneW2S2": [
+      4,
+      3
+     ],
+     "LaneW2S5": [
+      4,
+      3
+     ],
+     "LaneW2S6": [
+      4,
+      3
+     ],
+     "LaneW3N0": [
+      2,
+      3
+     ],
+     "LaneW3N1": [
+      2,
+      3
+     ],
+     "LaneW3S1": [
+      4,
+      3
+     ],
+     "LaneW3S2": [
+      4,
+      3
+     ],
+     "LaneW3S6": [
+      4,
+      3
+     ],
+     "LaneW3S7": [
+      4,
+      3
+     ],
+     "LaneW3S8": [
+      4,
+      3
+     ],
+     "LaneW3S9": [
+      4,
+      3
+     ],
+     "LaneW4N0": [
+      2,
+      3
+     ],
+     "LaneW4S1": [
+      4,
+      3
+     ],
+     "LaneW4S2": [
+      4,
+      3
+     ],
+     "LaneW4S8": [
+      4,
+      3
+     ],
+     "LaneW4S9": [
+      4,
+      3
+     ],
+     "LaneW5S10": [
+      4,
+      3
+     ],
+     "LaneW5S11": [
+      4,
+      3
+     ],
+     "LaneW5S9": [
+      4,
+      3
+     ],
+     "LaneW6S11": [
+      4,
+      3
+     ],
+     "LaneW6S12": [
+      4,
+      3
+     ],
+     "LaneW6S13": [
+      4,
+      3
+     ],
+     "LaneW6S14": [
+      4,
+      3
+     ],
+     "LaneW6S15": [
+      4,
+      3
+     ],
+     "LaneW7S12": [
+      4,
+      3
+     ],
+     "LaneW7S13": [
+      4,
+      3
+     ],
+     "LaneW7S14": [
+      4,
+      3
+     ],
+     "LeanReed478baa1ae1": [
+      2,
+      3
+     ],
+     "LeanReed68edff441f": [
+      2,
+      3
+     ],
+     "LeanReedb880dbc33d": [
+      2,
+      3
+     ],
+     "LeanTo0e8ee5bf9a86": [
+      4,
+      3
+     ],
+     "LeanTo0f92eb1c78d5": [
+      2,
+      3
+     ],
+     "LeanTo3ba292072938": [
+      2,
+      3
+     ],
+     "LeanTo3c4ef806e6f9": [
+      2,
+      3
+     ],
+     "LeanTo53028be7bc86": [
+      4,
+      3
+     ],
+     "LeanTob6eef6accc64": [
+      2,
+      3
+     ],
+     "LeanToceb8f7d6d7e7": [
+      4,
+      3
+     ],
+     "LeanToe87b276c546a": [
+      2,
+      3
+     ],
+     "LeanToea4b77229d9f": [
+      4,
+      3
+     ],
+     "LeanToeb39938f10a2": [
+      2,
+      3
+     ],
+     "Lighter": [
+      4,
+      3
+     ],
+     "LowStage": [
+      2,
+      3
+     ],
+     "OgiveCrown": [
+      4,
+      3
+     ],
+     "OgiveHalf": [
+      4,
+      3
+     ],
+     "OgiveScar": [
+      4,
+      3
+     ],
+     "OgiveWound": [
+      4,
+      3
+     ],
+     "Order": [
+      4,
+      3
+     ],
+     "Pan2": [
+      2,
+      3
+     ],
+     "PavementBed361983765627": [
+      4,
+      3
+     ],
+     "PavementStair0301bfbaebad": [
+      4,
+      3
+     ],
+     "PavementWalkac09276d8a70": [
+      4,
+      3
+     ],
+     "PileLight": [
+      2,
+      3
+     ],
+     "Pitch2x2": [
+      2,
+      3
+     ],
+     "Pitch3x1": [
+      4,
+      3
+     ],
+     "ProcessionCheek": [
+      4,
+      3
+     ],
+     "ProcessionHinge1cf7b6f5a2": [
+      4,
+      3
+     ],
+     "ProcessionLeft": [
+      4,
+      3
+     ],
+     "ProcessionRight": [
+      4,
+      3
+     ],
+     "ProcessionRunoff": [
+      4,
+      3
+     ],
+     "Pronaos": [
+      4,
+      3
+     ],
+     "QuayFlight": [
+      4,
+      3
+     ],
+     "RainHead": [
+      2,
+      3
+     ],
+     "ReedCabin": [
+      2,
+      3
+     ],
+     "ReedCourt": [
+      2,
+      3
+     ],
+     "Rig": [
+      4,
+      3
+     ],
+     "RimArch": [
+      4,
+      3
+     ],
+     "RimLink165ce27bb7": [
+      4,
+      3
+     ],
+     "RimLink1dbdb8215f": [
+      4,
+      3
+     ],
+     "RimLink93ad840e2b": [
+      4,
+      3
+     ],
+     "RimLinkf0a3538e4f": [
+      4,
+      3
+     ],
+     "RimLinkf0c498e503": [
+      4,
+      3
+     ],
+     "Ropewalk": [
+      2,
+      3
+     ],
+     "Ruin": [
+      2,
+      3
+     ],
+     "RuinBreach": [
+      2,
+      3
+     ],
+     "RuinFall": [
+      2,
+      3
+     ],
+     "RuinGate": [
+      2,
+      3
+     ],
+     "RuinHaunch": [
+      2,
+      3
+     ],
+     "RuinLoophole": [
+      2,
+      3
+     ],
+     "RuinRake": [
+      2,
+      3
+     ],
+     "RuinScarp": [
+      2,
+      3
+     ],
+     "RuinTooth": [
+      2,
+      3
+     ],
+     "Saddle12056d076850": [
+      2,
+      3
+     ],
+     "Saddle2976a5201323": [
+      2,
+      3
+     ],
+     "Saddle4aac7d7e1657": [
+      2,
+      3
+     ],
+     "Saddle519d319b6015": [
+      2,
+      3
+     ],
+     "Saddle63d3bdfc5d4a": [
+      2,
+      3
+     ],
+     "Saddle728c88c23dfc": [
+      2,
+      3
+     ],
+     "Saddle86cbe3cb00c6": [
+      2,
+      3
+     ],
+     "Saddlebbb03beefd07": [
+      4,
+      3
+     ],
+     "Saddled58f088ea168": [
+      2,
+      3
+     ],
+     "Saddledf84b8842a14": [
+      4,
+      3
+     ],
+     "Saxhleel": [
+      2,
+      3
+     ],
+     "Scarp": [
+      2,
+      3
+     ],
+     "Shard": [
+      4,
+      3
+     ],
+     "Slip": [
+      2,
+      3
+     ],
+     "Terrace": [
+      2,
+      3
+     ],
+     "ThatchHem": [
+      2,
+      3
+     ],
+     "Throat": [
+      2,
+      3
+     ],
+     "TideSeat8270D971": [
+      4,
+      3
+     ],
+     "TideSeat9580D971": [
+      4,
+      3
+     ],
+     "TieTile284c81bb80": [
+      4,
+      3
+     ],
+     "TowerStep": [
+      4,
+      3
+     ],
+     "Trestle": [
+      2,
+      3
+     ],
+     "Turn": [
+      2,
+      3
+     ],
+     "TwinDeck": [
+      2,
+      3
+     ],
+     "Twyllbek": [
+      4,
+      3
+     ],
+     "Viaduct": [
+      4,
+      3
+     ],
+     "Walk": [
+      2,
+      3
+     ],
+     "WatchApron": [
+      4,
+      3
+     ],
+     "WatchDrum": [
+      4,
+      3
+     ],
+     "WatchFlight": [
+      4,
+      3
+     ],
+     "WatchFoot": [
+      4,
+      3
+     ],
+     "WatchRoof": [
+      4,
+      3
+     ],
+     "WatchTurn": [
+      4,
+      3
+     ],
+     "WatchWalk": [
+      4,
+      3
+     ],
+     "Wherry": [
+      4,
+      3
+     ],
+     "YardE0N0": [
+      2,
+      3
+     ],
+     "YardE0N1": [
+      2,
+      3
+     ],
+     "YardE0N2": [
+      2,
+      3
+     ],
+     "YardE0S1": [
+      4,
+      3
+     ],
+     "YardE0S2": [
+      4,
+      3
+     ],
+     "YardE0S3": [
+      4,
+      3
+     ],
+     "YardE0S4": [
+      4,
+      3
+     ],
+     "YardE1N0": [
+      2,
+      3
+     ],
+     "YardE1N1": [
+      2,
+      3
+     ],
+     "YardE1N2": [
+      2,
+      3
+     ],
+     "YardE1S1": [
+      4,
+      3
+     ],
+     "YardE1S2": [
+      4,
+      3
+     ],
+     "YardE1S3": [
+      4,
+      3
+     ],
+     "YardE1S4": [
+      4,
+      3
+     ],
+     "YardE2N0": [
+      2,
+      3
+     ],
+     "YardE2N1": [
+      2,
+      3
+     ],
+     "YardE2N2": [
+      2,
+      3
+     ],
+     "YardE2S1": [
+      4,
+      3
+     ],
+     "YardE2S2": [
+      4,
+      3
+     ],
+     "YardE2S3": [
+      4,
+      3
+     ],
+     "YardE3N0": [
+      2,
+      3
+     ],
+     "YardE3N1": [
+      2,
+      3
+     ],
+     "YardE3S1": [
+      4,
+      3
+     ],
+     "YardE3S2": [
+      4,
+      3
+     ],
+     "YardW1N0": [
+      2,
+      3
+     ],
+     "YardW1N1": [
+      2,
+      3
+     ],
+     "YardW1N2": [
+      2,
+      3
+     ],
+     "YardW1S1": [
+      4,
+      3
+     ],
+     "YardW1S2": [
+      4,
+      3
+     ],
+     "YardW1S3": [
+      4,
+      3
+     ],
+     "YardW1S4": [
+      4,
+      3
+     ],
+     "YardW2N0": [
+      2,
+      3
+     ],
+     "YardW2N1": [
+      2,
+      3
+     ],
+     "YardW2N2": [
+      2,
+      3
+     ],
+     "YardW2S1": [
+      4,
+      3
+     ],
+     "YardW2S2": [
+      4,
+      3
+     ],
+     "YardW2S3": [
+      4,
+      3
+     ],
+     "YardW2S4": [
+      4,
+      3
+     ],
+     "YardW3N0": [
+      2,
+      3
+     ],
+     "YardW3N1": [
+      2,
+      3
+     ],
+     "YardW3N2": [
+      2,
+      3
+     ],
+     "YardW3S1": [
+      4,
+      3
+     ],
+     "YardW3S2": [
+      4,
+      3
+     ],
+     "YardW3S3": [
+      4,
+      3
+     ],
+     "YardW3S4": [
+      4,
+      3
+     ],
+     "YardW4N0": [
+      2,
+      3
+     ],
+     "YardW4N1": [
+      2,
+      3
+     ],
+     "YardW4S1": [
+      4,
+      3
+     ],
+     "YardW4S2": [
+      4,
+      3
+     ],
+     "YardW4S3": [
+      4,
+      3
+     ],
+     "YardW5N0": [
+      2,
+      3
+     ],
+     "YardW5S1": [
+      4,
+      3
+     ],
+     "YardW5S2": [
+      4,
+      3
+     ]
+    },
+    "blocks": {
+     "-8,-1": 11663,
+     "-8,0": 10908,
+     "-7,0": 243
+    }
+   }
+  ],
+  "scope": "k-DOP massing of every static over smallUnits in the frame of its packed model, staged as <model>_lod_0.nif (LOD4) and _lod_1.nif (LOD8). Block totals by placement position."
+ },
+ "collision": {
+  "boxes": 10318,
+  "triangles": 123816,
+  "mostInOneMesh": 251,
+  "note": "Oriented boxes only. No triangle collision is written."
+ },
+ "texturePairs": {
+  "cells": 34,
+  "most": 42,
+  "perCell": [
+   {
+    "cell": [
+     -61,
+     -1
+    ],
+    "near": 41,
+    "distant": 40,
+    "distantOnly": [
+     "umber"
+    ]
+   },
+   {
+    "cell": [
+     -61,
+     0
+    ],
+    "near": 39,
+    "distant": 37,
+    "distantOnly": [
+     "umber"
+    ]
+   },
+   {
+    "cell": [
+     -60,
+     -1
+    ],
+    "near": 36,
+    "distant": 33,
+    "distantOnly": []
+   },
+   {
+    "cell": [
+     -59,
+     -1
+    ],
+    "near": 34,
+    "distant": 31,
+    "distantOnly": [
+     "umber"
+    ]
+   },
+   {
+    "cell": [
+     -60,
+     0
+    ],
+    "near": 35,
+    "distant": 32,
+    "distantOnly": []
+   },
+   {
+    "cell": [
+     -59,
+     0
+    ],
+    "near": 33,
+    "distant": 31,
+    "distantOnly": [
+     "umber"
+    ]
+   },
+   {
+    "cell": [
+     -60,
+     -2
+    ],
+    "near": 32,
+    "distant": 33,
+    "distantOnly": [
+     "umber"
+    ]
+   },
+   {
+    "cell": [
+     -59,
+     -2
+    ],
+    "near": 22,
+    "distant": 21,
+    "distantOnly": [
+     "clay",
+     "umber"
+    ]
+   },
+   {
+    "cell": [
+     -58,
+     -1
+    ],
+    "near": 21,
+    "distant": 18,
+    "distantOnly": [
+     "clay",
+     "damp",
+     "umber"
+    ]
+   },
+   {
+    "cell": [
+     -58,
+     0
+    ],
+    "near": 23,
+    "distant": 16,
+    "distantOnly": []
+   },
+   {
+    "cell": [
+     -58,
+     1
+    ],
+    "near": 22,
+    "distant": 19,
+    "distantOnly": []
+   },
+   {
+    "cell": [
+     -62,
+     0
+    ],
+    "near": 21,
+    "distant": 16,
+    "distantOnly": []
+   }
+  ]
+ },
+ "distant": {
+  "midTierLod4Blocks": {
+   "-16,-2": 7694,
+   "-16,-1": 211296,
+   "-16,0": 156565,
+   "-15,-1": 536332,
+   "-15,0": 396049,
+   "-14,0": 6932
+  },
+  "midTierMost": 536332,
+  "largeWithoutDistant": [],
+  "smallWithDistant": 222
+ },
+ "cutoutTriangles": 0,
+ "nearStock": {
+  "pieceTriangles": 8000,
+  "piecesOver": 224,
+  "placedShare": 0.8933,
+  "heaviest": [
+   {
+    "piece": "Belvedere",
+    "placements": 14,
+    "triangles": 262600,
+    "placedTriangles": 3676400
+   },
+   {
+    "piece": "ashlarlight",
+    "placements": 120,
+    "triangles": 24649,
+    "placedTriangles": 2957880
+   },
+   {
+    "piece": "ochrelightB",
+    "placements": 115,
+    "triangles": 24738,
+    "placedTriangles": 2844870
+   },
+   {
+    "piece": "plasterlightB",
+    "placements": 72,
+    "triangles": 34664,
+    "placedTriangles": 2495808
+   },
+   {
+    "piece": "Pan2",
+    "placements": 58,
+    "triangles": 37950,
+    "placedTriangles": 2201100
+   },
+   {
+    "piece": "ochrelight",
+    "placements": 82,
+    "triangles": 24683,
+    "placedTriangles": 2024006
+   },
+   {
+    "piece": "Saxhleel",
+    "placements": 9,
+    "triangles": 219114,
+    "placedTriangles": 1972026
+   },
+   {
+    "piece": "Ropewalk",
+    "placements": 62,
+    "triangles": 27819,
+    "placedTriangles": 1724778
+   },
+   {
+    "piece": "plasterlight",
+    "placements": 46,
+    "triangles": 34310,
+    "placedTriangles": 1578260
+   },
+   {
+    "piece": "Curtain",
+    "placements": 49,
+    "triangles": 29587,
+    "placedTriangles": 1449763
+   },
+   {
+    "piece": "Walk",
+    "placements": 23,
+    "triangles": 53682,
+    "placedTriangles": 1234686
+   },
+   {
+    "piece": "WallLamp",
+    "placements": 49,
+    "triangles": 25151,
+    "placedTriangles": 1232399
+   }
+  ]
+ },
+ "bounds": {
+  "groups": 629,
+  "medianGrowth": 1.7795371976186964,
+  "mostGrowth": 12.622296358946604
+ },
+ "metrics": {
+  "references": 2519,
+  "nearShapes": 13434,
+  "nearTriangles": 59895492,
+  "distantShapes": 9551,
+  "distantTriangles": 1314868,
+  "viewShapes95": 7968.0,
+  "viewTriangles95": 29927571.0,
+  "collisionBoxes": 10318,
+  "texturePairsCell": 42,
+  "lod4BlockTriangles": 8616,
+  "lod8BlockTriangles": 11663,
+  "shapesOverLightLimit": 0
+ },
+ "fails": []
+}

@@ -1,0 +1,699 @@
+{
+ "policy": {
+  "limit": 2000,
+  "span": 10,
+  "member": 40000,
+  "dense": 6000,
+  "total": 150000,
+  "separate": [],
+  "view": {
+   "shapes": [
+    0.05,
+    10
+   ],
+   "triangles": [
+    0.1,
+    20000
+   ],
+   "floor": 0.5
+  },
+  "lights": {
+   "socket": "light",
+   "pieces": "(Lamp|Lantern|Torch|Brazier|Light)$",
+   "radius": 512,
+   "floor": 256,
+   "limit": 4,
+   "shadows": 4,
+   "cut": [
+    2,
+    3,
+    4
+   ]
+  },
+  "lod": {
+   "levels": [
+    4,
+    8
+   ],
+   "blockTriangles": [
+    9327,
+    14263
+   ],
+   "smallUnits": 512,
+   "massing": [
+    [
+     [
+      16,
+      4
+     ],
+     [
+      12,
+      3
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      12,
+      3
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ]
+  },
+  "near": {
+   "pieceTriangles": 8000
+  },
+  "tolerance": 0.05
+ },
+ "anchor": [
+  -242503.7,
+  -450.6
+ ],
+ "modular": {
+  "references": 72,
+  "nearTriangles": 2205200,
+  "nearShapes": 306,
+  "distantTriangles": 53523,
+  "distantShapes": 275
+ },
+ "packed": {
+  "references": 68,
+  "nearTriangles": 2205200,
+  "nearShapes": 383,
+  "distantTriangles": 53523,
+  "distantShapes": 247
+ },
+ "groups": {
+  "merged": 4,
+  "members": 8,
+  "largest": 2,
+  "sharedMeshes": 2,
+  "repeatedPlacements": 2,
+  "addedStoredTriangles": 18868,
+  "split": {
+   "lights": 0
+  }
+ },
+ "independent": {
+  "WallLamp": 49,
+  "YardE0S2": 1,
+  "YardW1S2": 1,
+  "YardW3S1": 1,
+  "LaneW1S2": 1,
+  "LaneW2S1": 1,
+  "LaneW3S1": 1,
+  "LaneW3N0": 1,
+  "LaneW2N0": 1,
+  "LaneW2N1": 1
+ },
+ "doors": 0,
+ "sockets": {
+  "light": 62,
+  "wall": 49
+ },
+ "cameras": {
+  "count": 0,
+  "order": "[median, 95th, most] of [triangles, shapes]",
+  "modular": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0
+   ]
+  ],
+  "unrepaired": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0
+   ]
+  ],
+  "packed": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0
+   ]
+  ],
+  "fewerShapes": 0,
+  "moreShapes": 0,
+  "moreTriangles": 0,
+  "worse": 0,
+  "worst": [],
+  "scope": "4:3 frustum on axis-aligned boxes, near stock in the 5x5 cells round the eye and distant stock beyond. No occlusion, fade, terrain, actors, shadows or timing."
+ },
+ "lights": {
+  "limit": 4,
+  "planningShapesOver": 37,
+  "uncutShapesOver": 31,
+  "modularShapesOver": 0,
+  "packedShapesOver": 0,
+  "most": [
+   13,
+   8,
+   0,
+   0
+  ],
+  "order": "[uniform planning radius, proposed radii before cuts, proposed radii on modular shapes with cuts, on packed shapes]",
+  "cuts": {
+   "Arena": {
+    "brick": 2,
+    "oldstone": 2,
+    "endgrain": 2,
+    "cedar": 2,
+    "patina": 2,
+    "oak": 2,
+    "bronze": 2
+   },
+   "LaneW1S2": {
+    "setts": 2,
+    "basalt": 2,
+    "wash": 2,
+    "patina": 2
+   },
+   "LaneW2N0": {
+    "basalt": 2,
+    "wash": 2,
+    "patina": 2
+   },
+   "LaneW2N1": {
+    "setts": 2,
+    "basalt": 2,
+    "wash": 2,
+    "patina": 2
+   },
+   "LaneW2S1": {
+    "setts": 2
+   },
+   "LaneW3N0": {
+    "setts": 2,
+    "basalt": 2,
+    "wash": 2,
+    "patina": 2
+   },
+   "LaneW3S1": {
+    "setts": 2,
+    "basalt": 2,
+    "wash": 2,
+    "patina": 2
+   },
+   "YardE0S2": {
+    "wash": 2
+   },
+   "YardW1S2": {
+    "patina": 4
+   },
+   "YardW3S1": {
+    "flags": 2,
+    "wash": 2
+   }
+  },
+  "cutShapes": 105,
+  "shortened": 20,
+  "atFloor": 0,
+  "shadowCasters": 62,
+  "count": 62,
+  "radiusUnits": 512,
+  "shadowCap": 4,
+  "crowded": 0
+ },
+ "objectLod": {
+  "candidates": 15,
+  "levels": [
+   {
+    "level": 4,
+    "budget": 9327,
+    "fits": true,
+    "worst": 454,
+    "massing": [
+     [
+      16,
+      4,
+      11
+     ]
+    ],
+    "choice": {
+     "Arena": [
+      16,
+      4
+     ],
+     "LaneW1S2": [
+      16,
+      4
+     ],
+     "LaneW2N0": [
+      16,
+      4
+     ],
+     "LaneW2N1": [
+      16,
+      4
+     ],
+     "LaneW2S1": [
+      16,
+      4
+     ],
+     "LaneW3N0": [
+      16,
+      4
+     ],
+     "LaneW3S1": [
+      16,
+      4
+     ],
+     "PileLight": [
+      16,
+      4
+     ],
+     "YardE0S2": [
+      16,
+      4
+     ],
+     "YardW1S2": [
+      16,
+      4
+     ],
+     "YardW3S1": [
+      16,
+      4
+     ]
+    },
+    "blocks": {
+     "-16,-1": 454,
+     "-16,0": 142,
+     "-15,-1": 333,
+     "-15,0": 206
+    }
+   },
+   {
+    "level": 8,
+    "budget": 14263,
+    "fits": true,
+    "worst": 693,
+    "massing": [
+     [
+      12,
+      3,
+      11
+     ]
+    ],
+    "choice": {
+     "Arena": [
+      12,
+      3
+     ],
+     "LaneW1S2": [
+      12,
+      3
+     ],
+     "LaneW2N0": [
+      12,
+      3
+     ],
+     "LaneW2N1": [
+      12,
+      3
+     ],
+     "LaneW2S1": [
+      12,
+      3
+     ],
+     "LaneW3N0": [
+      12,
+      3
+     ],
+     "LaneW3S1": [
+      12,
+      3
+     ],
+     "PileLight": [
+      12,
+      3
+     ],
+     "YardE0S2": [
+      12,
+      3
+     ],
+     "YardW1S2": [
+      12,
+      3
+     ],
+     "YardW3S1": [
+      12,
+      3
+     ]
+    },
+    "blocks": {
+     "-8,-1": 693,
+     "-8,0": 300
+    }
+   }
+  ],
+  "scope": "k-DOP massing of every static over smallUnits in the frame of its packed model, staged as <model>_lod_0.nif (LOD4) and _lod_1.nif (LOD8). Block totals by placement position.",
+  "staged": {
+   "note": "Object LOD candidates. Lay LOD/meshes over Data/meshes for the LOD generator run only.",
+   "levels": [
+    {
+     "level": 4,
+     "budget": 9327,
+     "fits": true,
+     "worst": 454,
+     "massing": [
+      [
+       16,
+       4,
+       11
+      ]
+     ]
+    },
+    {
+     "level": 8,
+     "budget": 14263,
+     "fits": true,
+     "worst": 693,
+     "massing": [
+      [
+       12,
+       3,
+       11
+      ]
+     ]
+    }
+   ],
+   "smallUnits": 512,
+   "models": 11,
+   "files": 22,
+   "triangles": {
+    "4": 719,
+    "8": 641
+   }
+  }
+ },
+ "collision": {
+  "boxes": 644,
+  "triangles": 7728,
+  "mostInOneMesh": 251,
+  "note": "Oriented boxes only. No triangle collision is written."
+ },
+ "texturePairs": {
+  "cells": 9,
+  "most": 17,
+  "perCell": [
+   {
+    "cell": [
+     -60,
+     -1
+    ],
+    "near": 17,
+    "distant": 17,
+    "distantOnly": []
+   },
+   {
+    "cell": [
+     -61,
+     -1
+    ],
+    "near": 8,
+    "distant": 8,
+    "distantOnly": []
+   },
+   {
+    "cell": [
+     -61,
+     0
+    ],
+    "near": 7,
+    "distant": 7,
+    "distantOnly": []
+   },
+   {
+    "cell": [
+     -60,
+     0
+    ],
+    "near": 7,
+    "distant": 7,
+    "distantOnly": []
+   },
+   {
+    "cell": [
+     -62,
+     0
+    ],
+    "near": 7,
+    "distant": 6,
+    "distantOnly": []
+   },
+   {
+    "cell": [
+     -62,
+     -1
+    ],
+    "near": 7,
+    "distant": 6,
+    "distantOnly": []
+   },
+   {
+    "cell": [
+     -59,
+     0
+    ],
+    "near": 3,
+    "distant": 3,
+    "distantOnly": []
+   },
+   {
+    "cell": [
+     -59,
+     -1
+    ],
+    "near": 3,
+    "distant": 3,
+    "distantOnly": []
+   },
+   {
+    "cell": [
+     -60,
+     -2
+    ],
+    "near": 3,
+    "distant": 3,
+    "distantOnly": []
+   }
+  ]
+ },
+ "distant": {
+  "midTierLod4Blocks": {
+   "-16,-1": 9046,
+   "-16,0": 4501,
+   "-15,-1": 29100,
+   "-15,0": 10876
+  },
+  "midTierMost": 29100,
+  "largeWithoutDistant": [],
+  "smallWithDistant": 2
+ },
+ "cutoutTriangles": 0,
+ "nearStock": {
+  "pieceTriangles": 8000,
+  "piecesOver": 9,
+  "placedShare": 0.9782,
+  "heaviest": [
+   {
+    "piece": "WallLamp",
+    "placements": 49,
+    "triangles": 25151,
+    "placedTriangles": 1232399
+   },
+   {
+    "piece": "Arena",
+    "placements": 1,
+    "triangles": 604682,
+    "placedTriangles": 604682
+   },
+   {
+    "piece": "PileLight",
+    "placements": 5,
+    "triangles": 35208,
+    "placedTriangles": 176040
+   },
+   {
+    "piece": "LaneW2S1",
+    "placements": 1,
+    "triangles": 28691,
+    "placedTriangles": 28691
+   },
+   {
+    "piece": "LaneW3N0",
+    "placements": 1,
+    "triangles": 28676,
+    "placedTriangles": 28676
+   },
+   {
+    "piece": "LaneW2N1",
+    "placements": 1,
+    "triangles": 24510,
+    "placedTriangles": 24510
+   },
+   {
+    "piece": "LaneW1S2",
+    "placements": 1,
+    "triangles": 22484,
+    "placedTriangles": 22484
+   },
+   {
+    "piece": "LaneW2N0",
+    "placements": 1,
+    "triangles": 20238,
+    "placedTriangles": 20238
+   },
+   {
+    "piece": "LaneW3S1",
+    "placements": 1,
+    "triangles": 19377,
+    "placedTriangles": 19377
+   }
+  ]
+ },
+ "bounds": {
+  "groups": 4,
+  "medianGrowth": 2.406419244071222,
+  "mostGrowth": 2.7099342279457295
+ },
+ "metrics": {
+  "references": 68,
+  "nearShapes": 383,
+  "nearTriangles": 2205200,
+  "distantShapes": 247,
+  "distantTriangles": 53523,
+  "viewShapes95": 0,
+  "viewTriangles95": 0,
+  "collisionBoxes": 644,
+  "texturePairsCell": 17,
+  "lod4BlockTriangles": 454,
+  "lod8BlockTriangles": 693,
+  "shapesOverLightLimit": 0
+ },
+ "fails": [],
+ "readback": {
+  "verified": {
+   "socketMaxMetresOrDirection": 3.552713678800501e-15,
+   "collisionMaxUnits": 3.6841631754214177e-06,
+   "positionMaxUnits": 1.6021728583837103e-05,
+   "normalMaxComponent": 0,
+   "tangentMaxComponent": 0.007843137254902044,
+   "tangentCornersOver04": 0,
+   "bitangentMaxComponent": 0.007843137254902155,
+   "bitangentCornersOver04": 0,
+   "groupedCorners": 119016,
+   "cutTangentMaxComponent": 0.015686274509804088,
+   "cutCorners": 2358456,
+   "cutCornersOver04": 0
+  },
+  "before": {
+   "objects": 72,
+   "boxes": 644,
+   "sockets": 111,
+   "shapes0": 306,
+   "triangles0": 2205200,
+   "shapes1": 275,
+   "triangles1": 53523,
+   "referencedMiB0": 26.981782913208008,
+   "bases0": 13,
+   "referencedMiB1": 1.8346424102783203,
+   "bases1": 13
+  },
+  "after": {
+   "objects": 68,
+   "boxes": 644,
+   "sockets": 111,
+   "shapes0": 383,
+   "triangles0": 2205200,
+   "shapes1": 247,
+   "triangles1": 53523,
+   "referencedMiB0": 27.51860523223877,
+   "bases0": 14,
+   "referencedMiB1": 1.8834428787231445,
+   "bases1": 14
+  },
+  "units": "MiB of unique referenced NIFs on disk. Level 0 is near and 1 is distant source."
+ }
+}
