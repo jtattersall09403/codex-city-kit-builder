@@ -1,0 +1,752 @@
+{
+ "note": "Proposals for the downstream light records: radius in game units and whether to cast shadows. Nothing here is a game record.",
+ "limit": 4,
+ "radiusUnits": 512,
+ "shadowCap": 4,
+ "lamps": [
+  {
+   "row": 734,
+   "piece": "WallLamp",
+   "section": "Cloister -1",
+   "position": [
+    -4032.21,
+    -747.81,
+    361.55
+   ],
+   "radiusUnits": 494.9,
+   "shadow": true
+  },
+  {
+   "row": 758,
+   "piece": "WallLamp",
+   "section": "Cloister 1",
+   "position": [
+    -4032.21,
+    -232.19,
+    361.55
+   ],
+   "radiusUnits": 265.6,
+   "shadow": true
+  },
+  {
+   "row": 773,
+   "piece": "WallLamp",
+   "section": "Cloister 1",
+   "position": [
+    -3685.5,
+    -117.81,
+    358.19
+   ],
+   "radiusUnits": 256.0,
+   "shadow": true
+  },
+  {
+   "row": 1899,
+   "piece": "WallLamp",
+   "section": "Market bend",
+   "position": [
+    -3142.01,
+    -526.81,
+    392.14
+   ],
+   "radiusUnits": 256.0,
+   "shadow": true
+  },
+  {
+   "row": 1911,
+   "piece": "WallLamp",
+   "section": "Bank turn",
+   "position": [
+    4066.01,
+    701.22,
+    392.14
+   ],
+   "radiusUnits": 512.0,
+   "shadow": true
+  },
+  {
+   "row": 1918,
+   "piece": "WallLamp",
+   "section": "East bend",
+   "position": [
+    3876.43,
+    -1430.09,
+    392.14
+   ],
+   "radiusUnits": 512.0,
+   "shadow": true
+  },
+  {
+   "row": 1927,
+   "piece": "WallLamp",
+   "section": "Bath gallery",
+   "position": [
+    -3394.37,
+    1659.42,
+    392.14
+   ],
+   "radiusUnits": 256.0,
+   "shadow": true
+  },
+  {
+   "row": 1940,
+   "piece": "WallLamp",
+   "section": "Bath return",
+   "position": [
+    -2189.74,
+    2789.01,
+    392.14
+   ],
+   "radiusUnits": 462.7,
+   "shadow": true
+  },
+  {
+   "row": 1953,
+   "piece": "WallLamp",
+   "section": "Netmakers",
+   "position": [
+    -3694.0,
+    2207.73,
+    392.14
+   ],
+   "radiusUnits": 256.0,
+   "shadow": true
+  },
+  {
+   "row": 1970,
+   "piece": "WallLamp",
+   "section": "North walk 1",
+   "position": [
+    -2789.4,
+    2856.89,
+    392.14
+   ],
+   "radiusUnits": 271.8,
+   "shadow": true
+  },
+  {
+   "row": 1991,
+   "piece": "WallLamp",
+   "section": "North walk 2",
+   "position": [
+    -2075.04,
+    3152.47,
+    392.14
+   ],
+   "radiusUnits": 256.0,
+   "shadow": true
+  },
+  {
+   "row": 2018,
+   "piece": "WallLamp",
+   "section": "West arena yard",
+   "position": [
+    -4016.69,
+    -2410.5,
+    333.41
+   ],
+   "radiusUnits": 512.0,
+   "shadow": true
+  },
+  {
+   "row": 2024,
+   "piece": "WallLamp",
+   "section": "West arena yard",
+   "position": [
+    -4112.73,
+    -2583.52,
+    333.41
+   ],
+   "radiusUnits": 512.0,
+   "shadow": true
+  },
+  {
+   "row": 2037,
+   "piece": "WallLamp",
+   "section": "West arena yard",
+   "position": [
+    -4112.73,
+    -3016.48,
+    333.41
+   ],
+   "radiusUnits": 256.0,
+   "shadow": true
+  },
+  {
+   "row": 2060,
+   "piece": "WallLamp",
+   "section": "South arena yard",
+   "position": [
+    -2197.24,
+    -3510.31,
+    333.41
+   ],
+   "radiusUnits": 449.9,
+   "shadow": true
+  },
+  {
+   "row": 2067,
+   "piece": "WallLamp",
+   "section": "East arena yard",
+   "position": [
+    -1950.97,
+    -3008.77,
+    333.41
+   ],
+   "radiusUnits": 256.0,
+   "shadow": true
+  },
+  {
+   "row": 2355,
+   "piece": "ProcessionLamp",
+   "section": "Upper terraces",
+   "position": [
+    -643.9,
+    -2692.8,
+    284.83
+   ],
+   "radiusUnits": 256.0,
+   "shadow": true
+  },
+  {
+   "row": 2356,
+   "piece": "ProcessionLamp",
+   "section": "Upper terraces",
+   "position": [
+    -524.13,
+    -2119.15,
+    557.83
+   ],
+   "radiusUnits": 365.5,
+   "shadow": true
+  },
+  {
+   "row": 2364,
+   "piece": "ProcessionLamp",
+   "section": "Upper terraces",
+   "position": [
+    -268.91,
+    -2750.49,
+    284.83
+   ],
+   "radiusUnits": 275.3,
+   "shadow": true
+  },
+  {
+   "row": 2365,
+   "piece": "ProcessionLamp",
+   "section": "Upper terraces",
+   "position": [
+    -210.72,
+    -2167.37,
+    557.83
+   ],
+   "radiusUnits": 365.5,
+   "shadow": true
+  },
+  {
+   "row": 2406,
+   "piece": "ProcessionLamp",
+   "section": "Upper terraces",
+   "position": [
+    -422.05,
+    -1848.87,
+    557.83
+   ],
+   "radiusUnits": 300.9,
+   "shadow": true
+  },
+  {
+   "row": 2407,
+   "piece": "ProcessionLamp",
+   "section": "Upper terraces",
+   "position": [
+    12.74,
+    -1172.53,
+    893.83
+   ],
+   "radiusUnits": 256.0,
+   "shadow": true
+  },
+  {
+   "row": 2418,
+   "piece": "ProcessionLamp",
+   "section": "Upper terraces",
+   "position": [
+    -155.31,
+    -2020.35,
+    557.83
+   ],
+   "radiusUnits": 300.8,
+   "shadow": true
+  },
+  {
+   "row": 2419,
+   "piece": "ProcessionLamp",
+   "section": "Upper terraces",
+   "position": [
+    279.48,
+    -1344.0,
+    893.83
+   ],
+   "radiusUnits": 344.8,
+   "shadow": true
+  },
+  {
+   "row": 3201,
+   "piece": "WallLamp",
+   "section": "Bathhouse",
+   "position": [
+    -3035.19,
+    1993.87,
+    396.97
+   ],
+   "radiusUnits": 256.0,
+   "shadow": true
+  },
+  {
+   "row": 3207,
+   "piece": "WallLamp",
+   "section": "Company",
+   "position": [
+    -4424.89,
+    1167.32,
+    396.97
+   ],
+   "radiusUnits": 512.0,
+   "shadow": true
+  },
+  {
+   "row": 3212,
+   "piece": "WallLamp",
+   "section": "Jail",
+   "position": [
+    3233.74,
+    1848.33,
+    396.97
+   ],
+   "radiusUnits": 369.5,
+   "shadow": true
+  },
+  {
+   "row": 3217,
+   "piece": "WallLamp",
+   "section": "Smithy",
+   "position": [
+    -1303.23,
+    -3423.32,
+    396.97
+   ],
+   "radiusUnits": 256.0,
+   "shadow": true
+  },
+  {
+   "row": 3223,
+   "piece": "WallLamp",
+   "section": "Herbalist",
+   "position": [
+    692.3,
+    3170.44,
+    396.97
+   ],
+   "radiusUnits": 512.0,
+   "shadow": true
+  },
+  {
+   "row": 3229,
+   "piece": "WallLamp",
+   "section": "General store",
+   "position": [
+    -3229.2,
+    -68.87,
+    396.97
+   ],
+   "radiusUnits": 256.0,
+   "shadow": true
+  },
+  {
+   "row": 3238,
+   "piece": "WallLamp",
+   "section": "Tenement 14",
+   "position": [
+    3557.23,
+    -1787.4,
+    396.97
+   ],
+   "radiusUnits": 325.0,
+   "shadow": true
+  },
+  {
+   "row": 3250,
+   "piece": "WallLamp",
+   "section": "Tenement 16",
+   "position": [
+    -1463.58,
+    -2036.18,
+    396.97
+   ],
+   "radiusUnits": 260.2,
+   "shadow": true
+  },
+  {
+   "row": 3254,
+   "piece": "WallLamp",
+   "section": "Tenement 17",
+   "position": [
+    -1042.3,
+    3170.44,
+    396.97
+   ],
+   "radiusUnits": 363.5,
+   "shadow": true
+  },
+  {
+   "row": 3265,
+   "piece": "WallLamp",
+   "section": "Tenement 19",
+   "position": [
+    -3334.33,
+    594.86,
+    396.97
+   ],
+   "radiusUnits": 512.0,
+   "shadow": true
+  },
+  {
+   "row": 3272,
+   "piece": "WallLamp",
+   "section": "Tenement 20",
+   "position": [
+    -94.6,
+    -3705.17,
+    396.97
+   ],
+   "radiusUnits": 338.3,
+   "shadow": true
+  },
+  {
+   "row": 3281,
+   "piece": "WallLamp",
+   "section": "Tenement 22",
+   "position": [
+    -1701.7,
+    2834.86,
+    396.97
+   ],
+   "radiusUnits": 256.0,
+   "shadow": true
+  },
+  {
+   "row": 3288,
+   "piece": "WallLamp",
+   "section": "Tenement 23",
+   "position": [
+    4381.73,
+    -873.73,
+    396.97
+   ],
+   "radiusUnits": 512.0,
+   "shadow": true
+  },
+  {
+   "row": 3296,
+   "piece": "WallLamp",
+   "section": "Tenement 25",
+   "position": [
+    4081.56,
+    232.4,
+    396.97
+   ],
+   "radiusUnits": 280.5,
+   "shadow": true
+  },
+  {
+   "row": 3304,
+   "piece": "WallLamp",
+   "section": "Tenement 26",
+   "position": [
+    392.86,
+    -2452.43,
+    396.97
+   ],
+   "radiusUnits": 358.1,
+   "shadow": true
+  },
+  {
+   "row": 3311,
+   "piece": "WallLamp",
+   "section": "Tenement 28",
+   "position": [
+    1619.1,
+    -2704.24,
+    396.97
+   ],
+   "radiusUnits": 256.0,
+   "shadow": true
+  },
+  {
+   "row": 3313,
+   "piece": "WallLamp",
+   "section": "Tenement 29",
+   "position": [
+    -2597.1,
+    -1314.05,
+    396.97
+   ],
+   "radiusUnits": 256.0,
+   "shadow": true
+  },
+  {
+   "row": 3322,
+   "piece": "WallLamp",
+   "section": "Tenement 31",
+   "position": [
+    -1029.7,
+    2834.86,
+    396.97
+   ],
+   "radiusUnits": 320.0,
+   "shadow": true
+  },
+  {
+   "row": 3329,
+   "piece": "WallLamp",
+   "section": "Tenement 32",
+   "position": [
+    3717.14,
+    1381.52,
+    396.97
+   ],
+   "radiusUnits": 512.0,
+   "shadow": true
+  },
+  {
+   "row": 3333,
+   "piece": "WallLamp",
+   "section": "Tenement 34",
+   "position": [
+    -370.3,
+    3170.44,
+    396.97
+   ],
+   "radiusUnits": 512.0,
+   "shadow": true
+  },
+  {
+   "row": 3337,
+   "piece": "WallLamp",
+   "section": "Tenement 35",
+   "position": [
+    -2988.89,
+    2768.97,
+    396.97
+   ],
+   "radiusUnits": 256.0,
+   "shadow": true
+  },
+  {
+   "row": 3342,
+   "piece": "WallLamp",
+   "section": "Tenement 37",
+   "position": [
+    4544.3,
+    -221.69,
+    396.97
+   ],
+   "radiusUnits": 276.8,
+   "shadow": true
+  },
+  {
+   "row": 3347,
+   "piece": "WallLamp",
+   "section": "Tenement 38",
+   "position": [
+    -4984.21,
+    -1638.31,
+    396.97
+   ],
+   "radiusUnits": 353.3,
+   "shadow": true
+  },
+  {
+   "row": 3355,
+   "piece": "WallLamp",
+   "section": "Tenement 40",
+   "position": [
+    -2219.26,
+    -1554.76,
+    396.97
+   ],
+   "radiusUnits": 292.8,
+   "shadow": true
+  },
+  {
+   "row": 3356,
+   "piece": "WallLamp",
+   "section": "Tenement 41",
+   "position": [
+    -1411.68,
+    -2486.41,
+    396.97
+   ],
+   "radiusUnits": 256.0,
+   "shadow": true
+  },
+  {
+   "row": 3361,
+   "piece": "WallLamp",
+   "section": "Weaver",
+   "position": [
+    996.8,
+    2879.66,
+    396.97
+   ],
+   "radiusUnits": 512.0,
+   "shadow": true
+  },
+  {
+   "row": 3369,
+   "piece": "WallLamp",
+   "section": "Dyer",
+   "position": [
+    491.4,
+    2879.66,
+    396.97
+   ],
+   "radiusUnits": 449.8,
+   "shadow": true
+  },
+  {
+   "row": 3377,
+   "piece": "WallLamp",
+   "section": "Port",
+   "position": [
+    -5930.19,
+    -35.0,
+    363.37
+   ],
+   "radiusUnits": 512.0,
+   "shadow": true
+  },
+  {
+   "row": 3378,
+   "piece": "WallLamp",
+   "section": "Port",
+   "position": [
+    -5930.19,
+    -483.0,
+    363.37
+   ],
+   "radiusUnits": 512.0,
+   "shadow": true
+  },
+  {
+   "row": 3379,
+   "piece": "WallLamp",
+   "section": "Port",
+   "position": [
+    -5930.19,
+    -931.0,
+    363.37
+   ],
+   "radiusUnits": 496.2,
+   "shadow": true
+  },
+  {
+   "row": 3380,
+   "piece": "WallLamp",
+   "section": "Port",
+   "position": [
+    -5930.19,
+    -1155.0,
+    363.37
+   ],
+   "radiusUnits": 512.0,
+   "shadow": true
+  },
+  {
+   "row": 3524,
+   "piece": "PileLight",
+   "section": "Port",
+   "position": [
+    -7658.0,
+    1498.42,
+    187.6
+   ],
+   "radiusUnits": 512.0,
+   "shadow": true
+  },
+  {
+   "row": 3525,
+   "piece": "PileLight",
+   "section": "Port",
+   "position": [
+    -8005.27,
+    343.63,
+    187.6
+   ],
+   "radiusUnits": 512.0,
+   "shadow": true
+  },
+  {
+   "row": 3526,
+   "piece": "PileLight",
+   "section": "Port",
+   "position": [
+    -8005.27,
+    -415.45,
+    187.6
+   ],
+   "radiusUnits": 512.0,
+   "shadow": true
+  },
+  {
+   "row": 3527,
+   "piece": "PileLight",
+   "section": "Port",
+   "position": [
+    -7361.48,
+    -1029.56,
+    187.6
+   ],
+   "radiusUnits": 512.0,
+   "shadow": true
+  },
+  {
+   "row": 3528,
+   "piece": "PileLight",
+   "section": "Port",
+   "position": [
+    -7726.18,
+    -1934.73,
+    187.6
+   ],
+   "radiusUnits": 512.0,
+   "shadow": true
+  },
+  {
+   "row": 3573,
+   "piece": "WallLamp",
+   "section": "West promenade",
+   "position": [
+    -1799.91,
+    1316.56,
+    973.21
+   ],
+   "radiusUnits": 368.7,
+   "shadow": true
+  },
+  {
+   "row": 3586,
+   "piece": "WallLamp",
+   "section": "West promenade",
+   "position": [
+    -1799.91,
+    868.56,
+    973.21
+   ],
+   "radiusUnits": 256.0,
+   "shadow": true
+  }
+ ]
+}

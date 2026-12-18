@@ -1,0 +1,120 @@
+survey 61 s []
+lod 2 s {"note": "Object LOD candidates. Lay LOD/meshes over Data/meshes for the LOD generator run only.", "levels": [{"level": 4, "budget": 9327, "fits": true, "worst": 8616, "massing": [[16, 4, 86], [12, 3, 35], [8, 3, 90], [4, 3, 38]]}, {"level": 8, "budget": 14263, "fits": true, "worst": 11663, "massing": [[12, 3, 9], [4, 3, 132], [2, 3, 108]]}], "smallUnits": 512, "models": 321, "files": 642, "triangles": {"4": 17338, "8": 11228}}
+{
+ "lights": {
+  "limit": 4,
+  "planningShapesOver": 227,
+  "modularShapesOver": 31,
+  "packedShapesOver": 31,
+  "most": [
+   13,
+   8,
+   8
+  ],
+  "order": "[uniform planning radius, proposed radii on modular shapes, proposed radii on packed shapes]",
+  "shortened": 43,
+  "atFloor": 18,
+  "shadowCasters": 62,
+  "count": 62,
+  "radiusUnits": 512,
+  "shadowCap": 4,
+  "crowded": 0
+ },
+ "objectLod": {
+  "candidates": 716,
+  "scope": "k-DOP massing of every static over smallUnits in the frame of its packed model, staged as <model>_lod_0.nif (LOD4) and _lod_1.nif (LOD8). Block totals by placement position."
+ },
+ "levels": [
+  {
+   "level": 4,
+   "budget": 9327,
+   "fits": true,
+   "worst": 8616,
+   "massing": [
+    [
+     16,
+     4,
+     86
+    ],
+    [
+     12,
+     3,
+     35
+    ],
+    [
+     8,
+     3,
+     90
+    ],
+    [
+     4,
+     3,
+     38
+    ]
+   ],
+   "blocks": {
+    "-16,-2": 239,
+    "-16,-1": 7190,
+    "-16,0": 8405,
+    "-15,-1": 8616,
+    "-15,0": 8213,
+    "-14,0": 243
+   }
+  },
+  {
+   "level": 8,
+   "budget": 14263,
+   "fits": true,
+   "worst": 11663,
+   "massing": [
+    [
+     12,
+     3,
+     9
+    ],
+    [
+     4,
+     3,
+     132
+    ],
+    [
+     2,
+     3,
+     108
+    ]
+   ],
+   "blocks": {
+    "-8,-1": 11663,
+    "-8,0": 10908,
+    "-7,0": 243
+   }
+  }
+ ],
+ "metrics": {
+  "references": 2516,
+  "nearShapes": 13314,
+  "nearTriangles": 59895492,
+  "distantShapes": 9536,
+  "distantTriangles": 1314868,
+  "viewShapes95": 7868.0,
+  "viewTriangles95": 29927571.0,
+  "collisionBoxes": 10318,
+  "texturePairsCell": 42,
+  "lod4BlockTriangles": 8616,
+  "lod8BlockTriangles": 11663,
+  "shapesOverLightLimit": 31
+ },
+ "distant": {
+  "midTierMost": 536332,
+  "largeWithoutDistant": [],
+  "smallWithDistant": 222
+ },
+ "midBlocks": {
+  "-16,-2": 7694,
+  "-16,-1": 211296,
+  "-16,0": 156565,
+  "-15,-1": 536332,
+  "-15,0": 396049,
+  "-14,0": 6932
+ }
+}
