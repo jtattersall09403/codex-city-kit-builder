@@ -68,13 +68,13 @@ def patch(city,world,land,water,rule=RULE,level=0.,tolerance=.5):
     """The ground built work needs and the skirt that eases it into the world. Metres, same samples.
     land: the city height is required either way. water: the bed may be deeper than the city's but not
     shallower, so only cut counts. The skirt reaches perMetre times the difference at the nearest edge,
-    floor to cap, from every edge sample. Inside it the change is the membrane between the required
-    difference at the footprint and none at the outer line, so two works closer than their skirts ramp
-    into each other, then both creases are rounded. The mean gradient across a skirt is 1 / perMetre
+    floor to cap, from every edge sample. Inside it the ground is a weighted blend of the required height
+    and the world's, the weight a membrane from one at the footprint to none at the outer line, so two
+    works closer than their skirts ramp into each other. The mean gradient across a skirt is 1 / perMetre
     until the cap. A piece of required ground of no more than span square metres that stands on world
     water and touches required water is left as water, a crossing to span and not a dam to fill, and
     the skirt beside it may not raise the water it joins. Skirt ground narrower than spit metres between
-    waters is taken to bed metres under water, so the patched shore keeps no spit or point."""
+    waters, or between the footprint and water, is taken to bed metres under water, so the patched shore keeps no spit or point."""
     from scipy.ndimage import distance_transform_edt,gaussian_filter,binary_dilation
     from scipy.sparse import coo_matrix,identity
     from scipy.sparse.linalg import spsolve
@@ -93,34 +93,49 @@ def patch(city,world,land,water,rule=RULE,level=0.,tolerance=.5):
     for w in np.arange(rule['floor'],rule['cap']+1e-6,m):
         near=distance_transform_edt(~(rim&(reach>=w)))*m<w if (rim&(reach>=w)).any() else skirt&False
         near&=~foot;width[near]=w;skirt|=near
-    # membrane: every free skirt sample is the mean of its four neighbours, footprint, outside and pinned held
-    applied=d.copy();free=skirt.copy();disc=None;trimmed=np.zeros(foot.shape,bool)
-    def membrane():
-        n=int(free.sum())
-        if not n:return
-        index=-np.ones(foot.shape,int);index[free]=np.arange(n)
-        i,j=np.nonzero(free);rows,cols,vals=[],[],[];b=np.zeros(n);held=np.pad(np.where(free,0.,applied),1,mode='edge');ix=np.pad(index,1,constant_values=-1)
+    # Blend heights, not differences: the skirt is weight * required + (1 - weight) * world. The weight is the
+    # membrane from one at the footprint to none at the outer line. The required height is the membrane of
+    # the footprint's heights carried outward. A cliff of the world's own then fades toward the footprint
+    # and is never cut twice, as a blend of differences would cut a river along with its bank.
+    from scipy.sparse import diags
+    applied=d.copy();applied[~foot]=0.;free=skirt.copy();pinned=np.zeros(foot.shape,bool);trimmed=np.zeros(foot.shape,bool)
+    def membrane(field,reflect):
+        """Each free sample is the mean of its neighbours. Held samples keep the field's value. Beyond the skirt is none, or left out."""
+        n=int(free.sum());out=field.copy()
+        if not n:return out
+        index=-np.ones(foot.shape,int);index[free]=np.arange(n);fixed=np.pad(foot|pinned,1);held=np.pad(field,1);ix=np.pad(index,1,constant_values=-1)
+        i,j=np.nonzero(free);rows,cols,vals=[],[],[];b=np.zeros(n);weight=np.zeros(n)
         for di,dj in((1,0),(-1,0),(0,1),(0,-1)):
-            k=ix[i+1+di,j+1+dj];loose=k>=0
-            rows.append(index[i,j][loose]);cols.append(k[loose]);vals.append(np.full(loose.sum(),-.25))
-            b[index[i,j][~loose]]+=.25*held[i+1+di,j+1+dj][~loose]
-        applied[free]=spsolve((identity(n)+coo_matrix((np.concatenate(vals),(np.concatenate(rows),np.concatenate(cols))),shape=(n,n))).tocsc(),b)
-        for _ in range(2):applied[free]=gaussian_filter(applied,1.5,mode='nearest')[free]
-    applied[~foot]=0.;membrane()
+            k=ix[i+1+di,j+1+dj];loose=k>=0;hold=fixed[i+1+di,j+1+dj]
+            weight+=(loose|hold) if reflect else 1.;rows.append(index[i,j][loose]);cols.append(k[loose]);vals.append(-np.ones(loose.sum()))
+            b[hold]+=held[i+1+di,j+1+dj][hold]
+        out[free]=spsolve((diags(np.maximum(weight,1))+coo_matrix((np.concatenate(vals),(np.concatenate(rows),np.concatenate(cols))),shape=(n,n))).tocsc(),b)
+        return out
+    def blend():
+        # footprint that needs no change, such as water already deep enough, pulls nothing with it
+        weight=membrane(np.where(foot,np.clip(np.abs(applied)/.25,0,1),pinned*1.),False)
+        for _ in range(2):weight[free]=gaussian_filter(weight,1.5,mode='nearest')[free]
+        need=membrane(np.where(foot|pinned,world+applied,0.),True)
+        applied[free]=(np.clip(weight,0,1)*(need-world))[free]
+    blend()
     if spanned.any():
         # the water a spanned crossing joins stays water: no skirt fill on world water within the cap of it
         keep=skirt&(world<=level)&(applied>0)&(distance_transform_edt(~spanned)*m<rule['cap'])
         open_,_=label(((world<=level)&~land)|water,eight);keep&=np.isin(open_,np.unique(open_[spanned]))
-        applied[keep]=0.;free&=~keep
+        applied[keep]=0.;free&=~keep;pinned|=keep
     radius=rule.get('spit',0.)/2/m
     if radius>=1:
         # no spits: skirt ground narrower than the spit width with water on both sides goes under, and the
-        # membrane is laid again round it. Opening by a disc also rounds the points off the patched shore.
+        # blend is laid again round it. Opening by a disc also rounds the points off the patched shore.
         r=int(np.ceil(radius));v,u=np.mgrid[-r:r+1,-r:r+1];disc=u*u+v*v<=radius*radius
-        from scipy.ndimage import binary_opening
-        for _ in range(4):
+        from scipy.ndimage import binary_opening,binary_closing
+        for _ in range(8):
             dry=world+applied>level;thin=skirt&dry&~binary_opening(np.pad(dry,r,mode='edge'),disc)[r:-r,r:-r]
             thin&=binary_dilation(~dry,disc)   # only beside water
+            # nor a fringe: skirt ground as narrow as that between the footprint and water goes under too
+            # unless it joins two pieces of required ground, as the bank between the wall and a bridge seat does
+            joins=binary_closing(np.pad(land,4*r),disc,iterations=2)[4*r:-4*r,4*r:-4*r]
+            thin|=skirt&dry&~joins&~binary_opening(np.pad(dry&~land,r,mode='edge'),disc)[r:-r,r:-r]&binary_dilation(~dry,disc,iterations=2)
             # a nib of required ground smaller than a spit-width square left between waters goes with them
             nibs,count=label(land&dry&~binary_opening(np.pad(dry,r,mode='edge'),disc)[r:-r,r:-r],eight)
             for k in range(1,count+1):
@@ -128,9 +143,9 @@ def patch(city,world,land,water,rule=RULE,level=0.,tolerance=.5):
                 if q.sum()*a<=rule['spit']**2 and not (binary_dilation(q,eight)&land&~q).any():
                     land=land&~q;water=water|q;spanned|=q;thin|=q
             if not thin.any():break
-            applied[thin]=np.minimum(level-rule.get('bed',.5)-world[thin],applied[thin]);free&=~thin;trimmed|=thin&skirt;membrane()
+            applied[thin]=np.minimum(level-rule.get('bed',.5)-world[thin],applied[thin]);free&=~thin;pinned|=thin&~foot;trimmed|=thin&skirt;blend()
     skirt&=np.abs(applied)>.02;applied=np.where(foot|skirt,applied,0.);after=world+applied
-    gy,gx=np.gradient(applied,m);slope=np.hypot(gx,gy)
+    gy,gx=np.gradient(after,m);slope=np.hypot(gx,gy);gy,gx=np.gradient(world,m);before=np.hypot(gx,gy)
     def part(mask):
         if not mask.any():return dict(area=0.)
         q=applied[mask];w,z=world[mask],after[mask]
@@ -144,7 +159,8 @@ def patch(city,world,land,water,rule=RULE,level=0.,tolerance=.5):
         clear=skirt&(dist>2*m);q=np.percentile(slope[skirt],[50,95])
         report['skirt'].update(widthMean=round(float(width[skirt].mean()),1),widthMax=round(float(width[skirt].max()),1),
             slopeMedian=round(float(q[0]),3),slopeP95=round(float(q[1]),3),maxSlope=round(float(slope[skirt].max()),3),
-            maxSlopeClear=round(float(slope[clear].max()),3) if clear.any() else 0.,overThird=round(float((slope[skirt]>1/3).mean()),4))
+            maxSlopeClear=round(float(slope[clear].max()),3) if clear.any() else 0.,overThird=round(float((slope[skirt]>1/3).mean()),4),
+            worldSlopeP95=round(float(np.percentile(before[skirt],95)),3),worldMaxSlope=round(float(before[skirt].max()),3),worldOverThird=round(float((before[skirt]>1/3).mean()),4))
     return report,dict(land=land,water=water,skirt=skirt,applied=applied,after=after,spanned=spanned,trimmed=trimmed)
 
 def colour(d,limit=10.):

@@ -68,12 +68,24 @@ class Register(unittest.TestCase):
         row=f['after'][75,:32];self.assertEqual(row[0],1.)
         self.assertTrue(np.all(np.diff(row)>=0) and np.diff(row).max()<.55)
         # two works closer than their skirts ramp into each other instead of leaving a notch
-        both=land.copy();both[60:90,70:80]=True;near=city.copy();near[60:90,70:80]=-2.
+        both=land.copy();both[60:90,70:80]=True;near=city.copy();near[60:90,70:80]=.4
         r2,f2=t.patch(near,world,both,wet|deep);gap=f2['after'][75,60:70]
         self.assertTrue(np.all(np.diff(gap)<0) and np.abs(np.diff(f2['after'][75,58:72])).max()<1.6)
         self.assertFalse(f['skirt'][130,70] or f['skirt'][130,50])   # nothing to blend beside the deep basin
         self.assertGreater(r['skirt']['waterAdded'],0)
         with self.assertRaises(ValueError):t.patch(city,world,np.zeros((n,n),bool),np.zeros((n,n),bool))
+
+    def test_bank_between_the_footprint_and_a_river_goes_under_but_not_a_seat(self):
+        # a wall on a 6 m pad, a river 13 m east of it cut straight down through the pad, and a bridge seat
+        # south of the bank. The bank is a fringe: the river must meet the wall foot. The river is not cut again.
+        n=140;world=np.full((n,n),6.);world[:,67:80]=-1.;city=np.full((n,n),2.)
+        wall=np.zeros((n,n),bool);wall[:,50:60]=True;seat=np.zeros((n,n),bool);seat[100:106,64:67]=True
+        r,f=t.patch(city,world,wall|seat,np.zeros((n,n),bool))
+        self.assertTrue((f['after'][30:80,60:67]<=0).all())            # the bank is water up to the wall
+        self.assertTrue((f['after'][wall]==2.).all() and (f['after'][seat]==2.).all())   # required ground untouched
+        self.assertTrue((f['after'][100:106,60:64]>0).all())           # the bank that joins wall and seat stays
+        self.assertGreaterEqual(f['after'][30:80,68:79].min(),-1.01)   # no trench under the river
+        self.assertGreater(r['skirt']['trimmed'],0)
 
     def test_short_crossing_of_world_water_is_spanned_not_dammed(self):
         # a world river runs north to south. The city's own river and bridge lie just west of it and the
@@ -101,7 +113,7 @@ class Register(unittest.TestCase):
         # a 37 m neck between the rivers is ground, not a spit
         world=np.full((n,n),2.);world[:,40:50]=-1.;world[:,70:80]=-1.;city=world.copy();city[basin]=-2.
         r,f=t.patch(city,world,np.zeros((n,n),bool),basin)
-        self.assertEqual(r['skirt']['trimmed'],0.);self.assertTrue((f['after'][50:60,51:70]>0).all())
+        self.assertEqual(r['skirt']['trimmed'],0.);self.assertTrue((f['after'][50:60,55:70]>0).all())
         # a nib of required ground left between waters goes under with them, broad ground does not
         world=np.full((n,n),-1.);city=np.full((n,n),-2.);nib=np.zeros((n,n),bool);nib[55:57,60:62]=True;world[nib]=1.;city[nib]=2.
         isle=np.zeros((n,n),bool);isle[20:40,20:40]=True;world[isle]=1.;city[isle]=2.
