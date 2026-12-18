@@ -234,6 +234,21 @@
           "remaining": "Refresh changed families only. Verify actual contacts after game placement, especially mirrors, obliques and distant openings.",
           "measurement": "86,402 scaled families in the frozen game scan, 85,586 with a positive sample. Orbit and close probes now agree on cutout implementation. Post-scan window contact strips across 677,040 near-game rays fell from 4,526 openings to zero without adding triangles."
         }
+      ],
+      "replays": [
+        {
+          "scope": "e27844f2fe58cfe24ff95ddc281ba43a275a045d693925956ef202efd44b1393",
+          "reviewer": "Codex physical review 163",
+          "result": "The revised follow-up collector joined findings for all 746 misses by exact variant and family. The new collector records source, geometry, notes and release hashes. The 707-test suite covers orphan and duplicate rows, changed geometry and rejected cameras. It assigns no approval.",
+          "original": "b4ff8050bd3dd43c53cb283236c829a85705074e02245f89b1d4e007141e61e1",
+          "inputs": {
+            "src/stock_followup.py": "3e821f352581958d0f361babce368a8d8792b2f8797768b5ce08d92ab4a311fd"
+          },
+          "evidence": {
+            "Review/Physical/L1-01/9b4cd92d2fc1ed4a746a49cb506a1c32e5e1fa13192c8ee097ca88d89b1c069f-suite165.log": "9b4cd92d2fc1ed4a746a49cb506a1c32e5e1fa13192c8ee097ca88d89b1c069f",
+            "Review/Physical/L1-01/fba79651fe66d25245c373b7e8e75d24146373d00ce45cf6593f0009c84d49f4-summary.json": "fba79651fe66d25245c373b7e8e75d24146373d00ce45cf6593f0009c84d49f4"
+          }
+        }
       ]
     },
     {
@@ -2146,7 +2161,7 @@
       "title": "Check paint, UVs, mipmaps and normal detail",
       "area": "All materials",
       "finding": "Native resolution alone cannot establish detail at arm’s length.",
-      "next": "Inspect moss and glaze under motion, verify staged and installed bytes separately, then profile memory in Skyrim.",
+      "next": "Check grey end grain under motion, specular flicker on iron and moss cutoff in engine. Rebuild the final installation with current maps, bake receipts and transfer checks. Measure live residency separately.",
       "accept": "Inspect all source channels, browser copies and game mips. Repair stretched charts and verify at several distances.",
       "requires": [],
       "tested": true,
@@ -2160,7 +2175,8 @@
         "The 45-chain comparison measured 550 colour levels and 419,430,385 pixels. Relative RMS error dropped 20.8% in sRGB and 26.7% in linear light. The browser preserved native sizes on all 132 original channels.",
         "The refresh regenerated all eleven fields. Independent replay matched 33 native images, 33 browser images and 22 DDS files by hash. Every normal and roughness browser image reproduced its source pixels. Across 132 refreshed colour mip levels, refined BC1 RMS improved 13.8 percent in sRGB and 14.2 percent in linear light. Packed jamb mismatch fell from 601.5 to 0.5 native texel. The window study covered 505 placements. The 45-chain colour sweep is an earlier baseline.",
         "43 pairs rebaked in turn and measured across 526 mip levels per role. Aggregate colour error in byte values fell from 3.122 to 2.466, specular error from 3.153 to 1.016. Same 584 MiB payload.",
-        "All 11 changed material pairs rebaked against prepared native fields. Revalidated 32 unchanged pairs. The 43 required complete chains cover 526 mip levels and 586.668 MiB before overhead."
+        "All 11 changed material pairs rebaked against prepared native fields. Revalidated 32 unchanged pairs. The 43 required complete chains cover 526 mip levels and 586.668 MiB before overhead.",
+        "Rebuilt and read back 44 native pairs independently. 34 at 2048 and ten at 4096. 88 DDS files, 538 paired mip levels, 594.67 MiB mip payload including foliage. All 44 normal outputs are distinct and every base cutout decision is preserved."
       ],
       "links": [
         {
@@ -2202,16 +2218,24 @@
         {
           "label": "Comparison 9",
           "href": "L112Pennon.jpg"
+        },
+        {
+          "label": "Light",
+          "href": "L11264342b1177e5.jpg"
         }
       ],
       "gates": [
         "relief"
       ],
       "milestone": {
+        "reviewer": "Codex physical review 163",
         "score": 90,
-        "reviewer": "Codex physical review 158",
-        "result": "stage readiness",
         "scope": "9682bc4ed85ff93850c68d4eb30a42afb05764b899fba6d84ce90d056250a091",
+        "majorOpen": false,
+        "result": "stage readiness",
+        "measurement": "Rebuilt and read back 44 native pairs independently. 34 at 2048 and ten at 4096. 88 DDS files, 538 paired mip levels, 594.67 MiB mip payload including foliage. All 44 normal outputs are distinct and every base cutout decision is preserved.",
+        "comparison": "Grey end grain shows the largest angular RMS at 6.16 degrees. Grain paths still read across both raking-light samples. Iron has the highest specular RMS of 1.73 byte codes. The oak fibre direction and dark pores remain clear. The matching streets change affects aperture backing only. The isolated recipe passes verification, while the live historical site lacks those current bake receipts.",
+        "remaining": "Check grey end grain under motion, specular flicker on iron and moss cutoff in engine. Rebuild the final installation with current maps, bake receipts and transfer checks. Measure live residency separately.",
         "inputs": {
           "src/uvpack.py": "28cb918f946297356508d27199aec7b55077089e246a319e270f9c104bef8178",
           "src/normalblocks.cpp": "3bb80ce8b8aefb1fd932de6ab62970f12c59b7592f3800b502392dfcafd0f9b9",
@@ -2222,12 +2246,12 @@
           "src/base_fields.py": "defce3102c59e3e74acfcc373e3b7c3f0a7848642657f01d97a7b4116137d2f6",
           "src/material_cuts.py": "50a81227c87fb3a4d6db2eaeb4b6b326eb61973c03828f5a4a6e59c2a5de67e2",
           "src/mossbed.py": "3bfe0f02012acacaa33ed4dbb463b83a7c97a3a266bfdf04ba785c4cfa74361b",
-          "src/surface_bake.py": "af1f5bf470ed494eb2efa18d8ecad66c785555dc0dbca641ea91732e32d5f99b",
+          "src/surface_bake.py": "3125cb0b1063d2ec4d47094d16cc539a5f142f5d6bad4a32d5c35658998f9766",
           "src/dds.py": "92ea74144b7ed7fb2fd6f0311488d5d061fe0bfb82965dc09e878c79f9903fbe",
           "src/native_maps.py": "5791bb7c00848e54862bdd81f24bf484dfb3e2a54c3b9dd89a64fac510730dde",
           "src/stock_refresh.py": "d938ea198037fac0ddef10b4778b6af98ec5e868bfcdeaa8f68bda5c93064547",
           "src/quoin.py": "5636518da0984786feaffd6e0981f29b6281a58cbea1d51803fa903de5d7a7ee",
-          "src/streets.py": "6dde5d26b4803ba2a4defeab86168e644f729cac0566fb761635b4a49b110b84"
+          "src/streets.py": "e1ed641dc0fe01741cbfd1532b8304d28397a0e9b143b238efbb8df8d9f5a2a6"
         },
         "evidence": {
           "Review/Physical/L1-12/complete.json": "271c9862c9bc75318e36641da76a6dca22b74b172ab3a64152a2a4fa845fe222",
@@ -2253,14 +2277,15 @@
           "Review/Physical/L1-12/latest.json": "541c6945cfca5446d03b2cc4ad44f8b7d7b55c677a8ca846c2d0acc23e9262c3",
           "Review/Physical/L1-12/Findings.md": "0ad419ee9fc10d6b42bfd7925ee57b4ba67452fdce4e56f8851c1bd1d82944e2",
           "Review/Physical/L1-12/review.json": "e53bda2ae7d7c2c2bf854fa42e9000b7956088a6e9c74266dac13eeb13f3c4fa",
-          "Review/Physical/L1-12/residency.json": "f7f1fc7957b71247a9e4479135fda689c4ec636f818de84ef8e5765bb83dbb74"
-        },
-        "majorOpen": false,
-        "comparison": "Unrelated historical shared normal fields have been separated. On the eleven changed sources normal RMS rose from 2.730 to 2.814 degrees and colour error rose slightly. Moving highlight error fell. No leaf threshold decisions changed. This rolling audit measures the recipe without installing the textures.",
-        "remaining": "Inspect moss and glaze under motion, verify staged and installed bytes separately, then profile memory in Skyrim.",
-        "measurement": "All 11 changed material pairs rebaked against prepared native fields. Revalidated 32 unchanged pairs. The 43 required complete chains cover 526 mip levels and 586.668 MiB before overhead."
+          "Review/Physical/L1-12/residency.json": "f7f1fc7957b71247a9e4479135fda689c4ec636f818de84ef8e5765bb83dbb74",
+          "Review/Physical/L1-12/02877c5a97b98d0af173a7a152445b4be7824b8d5939403f5852d6b238fa5378-verified163.json.gz": "02877c5a97b98d0af173a7a152445b4be7824b8d5939403f5852d6b238fa5378",
+          "Review/Physical/L1-12/64342b1177e5eb72cc2f3cc58d9221a08baf467bec52f6ac73322204b554fa70-Light.jpg": "64342b1177e5eb72cc2f3cc58d9221a08baf467bec52f6ac73322204b554fa70",
+          "Review/Physical/L1-12/c52d58395b3ea136663353c2aed5e58dba9bc6503c6e5b8c5d6175075b92329f-shading.py": "c52d58395b3ea136663353c2aed5e58dba9bc6503c6e5b8c5d6175075b92329f",
+          "Review/Physical/L1-12/dd7d27275fcad4393218c548195ce18d6741512276e7aee980e79444ec4be137-independent.log": "dd7d27275fcad4393218c548195ce18d6741512276e7aee980e79444ec4be137",
+          "Review/Physical/L1-12/2820bbefa5abfe13cbb0f4883e6c4a6e92f81bf3a5dc4a9b26c9fbe78733c18f-cards.log": "2820bbefa5abfe13cbb0f4883e6c4a6e92f81bf3a5dc4a9b26c9fbe78733c18f"
+        }
       },
-      "reviewReceipt": "65e49fdc74819b9e53f431fd27dc0c17f57cd8036136a79129d3245b4bcb8c14",
+      "reviewReceipt": "9bc11a2437fe6156b299bc2c4259189341774f5745b1781c7c215f4383d32df7",
       "replays": [
         {
           "scope": "9682bc4ed85ff93850c68d4eb30a42afb05764b899fba6d84ce90d056250a091",
@@ -2338,6 +2363,59 @@
           "comparison": "Stone returns now carry the cut through the shoulder. The remaining thin bright line belongs to the host boundary. The steep moss retains projecting clusters despite increased compression error. Madder keeps the near weave and softens at 512. The two distant greenery views retain the main stems. Correct cloth relief also revealed an inappropriate textile on the hull, tracked separately from map fidelity.",
           "remaining": "Check installed maps against the new hashes, filtered growth in motion and shader response in game. Revisit steep moss tips, small weave at 512, coloured wooden strakes, remaining post charts and low light at stone joints.",
           "measurement": "The refresh regenerated all eleven fields. Independent replay matched 33 native images, 33 browser images and 22 DDS files by hash. Every normal and roughness browser image reproduced its source pixels. Across 132 refreshed colour mip levels, refined BC1 RMS improved 13.8 percent in sRGB and 14.2 percent in linear light. Packed jamb mismatch fell from 601.5 to 0.5 native texel. The window study covered 505 placements. The 45-chain colour sweep is an earlier baseline."
+        },
+        {
+          "score": 90,
+          "reviewer": "Codex physical review 158",
+          "result": "stage readiness",
+          "scope": "9682bc4ed85ff93850c68d4eb30a42afb05764b899fba6d84ce90d056250a091",
+          "inputs": {
+            "src/uvpack.py": "28cb918f946297356508d27199aec7b55077089e246a319e270f9c104bef8178",
+            "src/normalblocks.cpp": "3bb80ce8b8aefb1fd932de6ab62970f12c59b7592f3800b502392dfcafd0f9b9",
+            "src/relief_chart.py": "96a1f0303d7022287f1518b33991867946dc49c95048069677448d584769e6c9",
+            "src/votive.py": "b7de76eb0f423f64d1da0d1c21f9bb3ff25cf8095d9bc0024be703a9f184262d",
+            "src/southcellar.py": "b51cc07431fcc369cb4e28b5f2dd12fecf2eb38a43031448271b1f90a6b144e8",
+            "src/signpaint.py": "ea1edc46c8fb4ca23b53569ef986b85a252ee3357e305d7cc141780514851691",
+            "src/base_fields.py": "defce3102c59e3e74acfcc373e3b7c3f0a7848642657f01d97a7b4116137d2f6",
+            "src/material_cuts.py": "50a81227c87fb3a4d6db2eaeb4b6b326eb61973c03828f5a4a6e59c2a5de67e2",
+            "src/mossbed.py": "3bfe0f02012acacaa33ed4dbb463b83a7c97a3a266bfdf04ba785c4cfa74361b",
+            "src/surface_bake.py": "af1f5bf470ed494eb2efa18d8ecad66c785555dc0dbca641ea91732e32d5f99b",
+            "src/dds.py": "92ea74144b7ed7fb2fd6f0311488d5d061fe0bfb82965dc09e878c79f9903fbe",
+            "src/native_maps.py": "5791bb7c00848e54862bdd81f24bf484dfb3e2a54c3b9dd89a64fac510730dde",
+            "src/stock_refresh.py": "d938ea198037fac0ddef10b4778b6af98ec5e868bfcdeaa8f68bda5c93064547",
+            "src/quoin.py": "5636518da0984786feaffd6e0981f29b6281a58cbea1d51803fa903de5d7a7ee",
+            "src/streets.py": "6dde5d26b4803ba2a4defeab86168e644f729cac0566fb761635b4a49b110b84"
+          },
+          "evidence": {
+            "Review/Physical/L1-12/complete.json": "271c9862c9bc75318e36641da76a6dca22b74b172ab3a64152a2a4fa845fe222",
+            "Review/Physical/L1-12/Notes.md": "795ea2b6aa4ef4933bdbb8d8d6cdd68efcd51e09a4a87e2da7ac38ed124744da",
+            "Review/Physical/L1-12/replay2.log": "21b7a48926ce60b9a315e6f44bfff5ef99b04e9ac291ae00a2376220acde0d17",
+            "Review/Physical/L1-12/probe.log": "b6e28743db5add85c7aed0a147a14c3377cb4edafafdd7811ae20383c22434a6",
+            "Review/Physical/L1-12/MossMadder.jpg": "f69ef23ff1488c85a643f8d0c550805b915bf3785eb7d24cb90e7a4e2f29691a",
+            "Review/Physical/L1-12/Cushion.jpg": "0c793cd44d2345f8ae282128d634c299be5ec62a89bc162e4f8bdf9dcef11fb3",
+            "Review/Physical/L1-12/Full.log": "a0fc7fbed7c4525a91498a76ff0d3fa61e1ec8606fae45541a67ecb7dd7f2172",
+            "Review/Physical/L1-12/aggregate.json": "7b7731d7ed7d3f8a33f0577bec396ba69e721ee249f9503b42355fe2e589f09a",
+            "Review/Physical/L1-12/audit146.json": "85153ad4d33ae94fa5a421503e0471d46ee2b04073c046c68b9712864057289e",
+            "Review/Physical/L1-12/proof.json": "f722701fcce81e16ea5cebbb7a1711846a1ce86dcef2fbcfcb99069550be5f5c",
+            "Review/Physical/L1-12/paired.jpg": "d30446328a22ab8cc79ab671c6abdd521210c07a6d25cbb038b4cfab34cd2a8e",
+            "Review/Physical/L1-12/Jamb.jpg": "125acb35179965ebc32bd806dbcf12559118c10b2f371e6bd8a0a238122805ea",
+            "Review/Physical/L1-12/Detail.jpg": "2ab04be0ef88b7c9ec7bc6ee943c163ab2f7fd9b4e2c122d989494f2a6f8dc10",
+            "Review/Physical/L1-12/evidence.log": "baef128888aa79e2071116dfdcb9c5099994e959457a330012648ae2972216ab",
+            "Review/Physical/L1-12/final.log": "b21af41d068ccc470359e106c900109a369aa13892943a09c65708b03891d1fc",
+            "Review/Physical/L1-12/paired.json": "43753ff1b7ae2dbd66ebc2fc4314b3cd100ad58632b46d30c7c76edccd413e89",
+            "Review/Physical/L1-12/filterDistantColour.jpg": "0fee6bef527f0e3abf15fe7e3240360d0464da9f24c049755b4529984efd815d",
+            "Review/Physical/L1-12/Pennon.jpg": "939800d298d7ec448d7129e214f9ed206264d752aa53fa7ad08ce57052c68d79",
+            "Review/Physical/L1-12/finished.log": "1a883dc630da07e6490f5e7539549c93bfd8456209b936ad2a2a94f93349a1ac",
+            "Review/Physical/L1-12/digest.json": "3464e593842194f75a9ed382d171fbf784113fabe4f8dea8c2f33f7b931c4e88",
+            "Review/Physical/L1-12/latest.json": "541c6945cfca5446d03b2cc4ad44f8b7d7b55c677a8ca846c2d0acc23e9262c3",
+            "Review/Physical/L1-12/Findings.md": "0ad419ee9fc10d6b42bfd7925ee57b4ba67452fdce4e56f8851c1bd1d82944e2",
+            "Review/Physical/L1-12/review.json": "e53bda2ae7d7c2c2bf854fa42e9000b7956088a6e9c74266dac13eeb13f3c4fa",
+            "Review/Physical/L1-12/residency.json": "f7f1fc7957b71247a9e4479135fda689c4ec636f818de84ef8e5765bb83dbb74"
+          },
+          "majorOpen": false,
+          "comparison": "Unrelated historical shared normal fields have been separated. On the eleven changed sources normal RMS rose from 2.730 to 2.814 degrees and colour error rose slightly. Moving highlight error fell. No leaf threshold decisions changed. This rolling audit measures the recipe without installing the textures.",
+          "remaining": "Inspect moss and glaze under motion, verify staged and installed bytes separately, then profile memory in Skyrim.",
+          "measurement": "All 11 changed material pairs rebaked against prepared native fields. Revalidated 32 unchanged pairs. The 43 required complete chains cover 526 mip levels and 586.668 MiB before overhead."
         }
       ]
     },
@@ -3646,7 +3724,7 @@
       "title": "Complete physical evidence for all stock",
       "area": "Physical acceptance",
       "finding": "Geometry, material and visual evidence are separate. No family has final signoff.",
-      "next": "Correct the twisted arena roof support and retest both distances. Reconcile the new full inventory with placement and host findings. Small or local samples alone cannot establish visual acceptance.",
+      "next": "Verify the five retained contacts in installed views and check all host-dependent roofs under moving light. Reconcile installed visibility, collision and performance after assembly. Actual game and final visual signoff remain outstanding.",
       "accept": "Every exposed construction variant has current evidence and each exception has a documented reason.",
       "requires": [
         "L1-01",
@@ -3677,7 +3755,8 @@
         "Scan 155 measured all 1,168 game jobs and 1,758 variants. No degenerate faces. 86,385 family and variant pairs, including 76,832 with open local rays. The previous gallery sampled 172 methods. Its failed screen has a new comparison. This scan precedes the latest crane heel and roof cost changes.",
         "The orbit and close tests found front hits in 83,013 of 86,385 pairs in scan 155. The 174 method views each show their target. The images directly sample 1,056 pairs including surrounding details. Cross-checks show narrow cords hidden at triangle incentres and a need for overlap at window bases. Removing wall bedding exposed through gaps on 190 groups.",
         "Scan 158 sampled 85,586 of 86,402 scaled families from the front. All 176 paired gallery frames show their targets. Separate oblique approaches recovered local front samples for 221 lofted families and 16 of 17 miscellaneous details. The remaining davit pin lies at least 6.388 mm inside its housing. Of 67 slab groups, 23 are enclosed, 12 have front witnesses and 32 still need evidence.",
-        "The frozen 158 sweep found 85,586 front samples across 86,402 groups. Every one of the 816 initial misses now has a follow-up record. 530 local views, 158 outside views, 22 room views, 33 clear approaches, 36 enclosures, 23 directional covers, nine host-dependent backs and five unresolved contacts."
+        "The frozen 158 sweep found 85,586 front samples across 86,402 groups. Every one of the 816 initial misses now has a follow-up record. 530 local views, 158 outside views, 22 room views, 33 clear approaches, 36 enclosures, 23 directional covers, nine host-dependent backs and five unresolved contacts.",
+        "All 1,168 jobs and 1,758 variants entered the frozen physical sweep. 78,348 of 79,094 groups had a front sample. All 746 other groups have dispositions. 480 local, 155 outside, eight room, 27 connected, 36 enclosed, 26 directional covers, nine requiring backing and five open retained contacts. All 178 diagnostic pairs have at least 1,203 target pixels."
       ],
       "links": [
         {
@@ -3721,14 +3800,14 @@
         "near"
       ],
       "milestone": {
-        "reviewer": "Codex physical review 160",
-        "score": 85,
+        "reviewer": "Codex physical review 163",
+        "score": 90,
         "scope": "ced93f6f7368bae5b39c499bbb947b4a8a972f975b2c242388f88eafbb85db60",
-        "majorOpen": true,
-        "result": "more physical work",
-        "measurement": "The frozen 158 sweep found 85,586 front samples across 86,402 groups. Every one of the 816 initial misses now has a follow-up record. 530 local views, 158 outside views, 22 room views, 33 clear approaches, 36 enclosures, 23 directional covers, nine host-dependent backs and five unresolved contacts.",
-        "comparison": "Paired images cover 176 construction methods. Of 67 slab groups, 35 are enclosed, 12 have exterior witnesses and 15 have local witnesses. Keep the other five contacts. None of their diagnostic views establishes complete enclosure. Larger crops of two apparently tiny clay tips found that the arena roof backing cuts through the courses.",
-        "remaining": "Correct the twisted arena roof support and retest both distances. Reconcile the new full inventory with placement and host findings. Small or local samples alone cannot establish visual acceptance.",
+        "majorOpen": false,
+        "result": "stage readiness",
+        "measurement": "All 1,168 jobs and 1,758 variants entered the frozen physical sweep. 78,348 of 79,094 groups had a front sample. All 746 other groups have dispositions. 480 local, 155 outside, eight room, 27 connected, 36 enclosed, 26 directional covers, nine requiring backing and five open retained contacts. All 178 diagnostic pairs have at least 1,203 target pixels.",
+        "comparison": "The final stock comparison kept 1,744 exact variants and remeasured 14. The fitted hulls block the waterline sightlines at the plank ends. The shared roof spline closes the slit and all ten variants still have a front ray. The five open contacts have no detached faces and no external changes over 0.1 mm in 270,336 probes. Two show gaps when removed from internal probes. Retain them. The close camera inside the last barrel tile is diagnostic only.",
+        "remaining": "Verify the five retained contacts in installed views and check all host-dependent roofs under moving light. Reconcile installed visibility, collision and performance after assembly. Actual game and final visual signoff remain outstanding.",
         "inputs": {
           "src/stock_sight.py": "de6d078522b189e79def7e553077993f1775749473c10d464c2fca2222820fce",
           "src/stock_focus.py": "e61a6e6f854fa9e28f4e3e612a5de6a741386c56a67216a6a785b77a15838841",
@@ -3736,8 +3815,15 @@
           "src/stock_pack.py": "0a07b8a0077ff9e20832b888587fc6c3a2975a9f9bdba902821955613a902cd4",
           "src/stock_evidence.py": "37f36ba1a340ab18bb0e52eb50d2e6cdd240bab5dcba049b94a7660e6c7d9e89",
           "src/stock_triage.py": "592d70fd5df004319fd09b63e6d08d81c009a7c0366f7ab0f621529fc4f608e7",
-          "src/stock_followup.py": "2db6a4bec7449a3ee15e6e3613a6ace36561c93b3096953a36cc2deb4217e06a",
-          "src/rings.py": "218b4622a5d5e2e38c98420d026a2c751682bc2680c5e7521bd098604aa92a69"
+          "src/stock_followup.py": "3e821f352581958d0f361babce368a8d8792b2f8797768b5ce08d92ab4a311fd",
+          "src/rings.py": "54873036554dd47e828bec29c8cdc15f91f92cf9e97249ddd4ffe86ca780d7b2",
+          "src/stock_resume.py": "3df54d85f434570526feea590043a2675fc696c65c99123cd88452b4620f4244",
+          "src/stock_delta.py": "b1b2d77cfa84cca42f73f91c3e57d899d237585f9ff634e74341120f93bde551",
+          "src/stock_carry.py": "75225f8350ee2709a16aa7e3b6382455ebfe5357ce4db59b79e7d099779c5b37",
+          "src/stock_page.py": "a0fbec2eae1e8c7f821647344653ed46eb43b4e759783c79b524cf4cd4c96c66",
+          "src/stock_gallery.py": "157550864386d7821b4b719f421ab5a0b7995a537b9d7784d2fbed923a0c9637",
+          "src/arena_blocks.py": "2e7a13322c52819ac69ee7ecadbba8e2edbbcfc4597f479cc05a0985f0e598de",
+          "src/boats.py": "8cc07bb2966f047cf478d44d5a10d185edcdea5c9bd90dad2945ef6e69815f20"
         },
         "evidence": {
           "Review/Physical/L1-16/fa50871c0def5c6305c47e36293812047d84ab66ce84693e9d6755beba1327d8-triage158.json": "fa50871c0def5c6305c47e36293812047d84ab66ce84693e9d6755beba1327d8",
@@ -3746,10 +3832,68 @@
           "Review/Physical/L1-16/2a5ae2e80bdc70216070d69efe943717c548fd4f56f5b1ab2f462dd06f9be22a-Seven.json": "2a5ae2e80bdc70216070d69efe943717c548fd4f56f5b1ab2f462dd06f9be22a",
           "Review/Physical/L1-16/26deae72b8310c737070d0ad536f36ad21fba5c0f94eaff4a2bddd12f091c58e-ivory.json": "26deae72b8310c737070d0ad536f36ad21fba5c0f94eaff4a2bddd12f091c58e",
           "Review/Physical/L1-16/ecc618a7ab092106cdf136480df57c7a03eab58e8f964c396d26413cc9942594-Roof.jpg": "ecc618a7ab092106cdf136480df57c7a03eab58e8f964c396d26413cc9942594",
-          "Review/Physical/L1-16/5868ddeb69cfb489ce7cdb130a4e112a7cf9919b1c79367f4f84464dd0b3a55a-final.json": "5868ddeb69cfb489ce7cdb130a4e112a7cf9919b1c79367f4f84464dd0b3a55a"
+          "Review/Physical/L1-16/5868ddeb69cfb489ce7cdb130a4e112a7cf9919b1c79367f4f84464dd0b3a55a-final.json": "5868ddeb69cfb489ce7cdb130a4e112a7cf9919b1c79367f4f84464dd0b3a55a",
+          "Review/Physical/L1-16/fba79651fe66d25245c373b7e8e75d24146373d00ce45cf6593f0009c84d49f4-summary.json": "fba79651fe66d25245c373b7e8e75d24146373d00ce45cf6593f0009c84d49f4",
+          "Review/Physical/L1-16/2a53933e9ca2b3e78934c48b196ec621baa9880891a03430235c30e67a39c78d-targets.jsonl.gz": "2a53933e9ca2b3e78934c48b196ec621baa9880891a03430235c30e67a39c78d",
+          "Review/Physical/L1-16/2695b1961ed4a23adb6e9d923c102943c0e0c395bc3d7eaa7fc0d7ad7a2fe184-changes163.json.gz": "2695b1961ed4a23adb6e9d923c102943c0e0c395bc3d7eaa7fc0d7ad7a2fe184",
+          "Review/Physical/L1-16/fb3ea95f1bc6eb4dccc3f2436dada94c1605a957a4ff81d98f19e5c89b6ae758-followup163.json.gz": "fb3ea95f1bc6eb4dccc3f2436dada94c1605a957a4ff81d98f19e5c89b6ae758",
+          "Review/Physical/L1-16/3c83f5a7b0d1aa7c80b128706432dffeded7bb945ef92486434c9c904f6efd21-recheck.log": "3c83f5a7b0d1aa7c80b128706432dffeded7bb945ef92486434c9c904f6efd21",
+          "Review/Physical/L1-16/9b4cd92d2fc1ed4a746a49cb506a1c32e5e1fa13192c8ee097ca88d89b1c069f-suite165.log": "9b4cd92d2fc1ed4a746a49cb506a1c32e5e1fa13192c8ee097ca88d89b1c069f",
+          "Review/Physical/L1-16/aea140b35a7ec56a39326d65634c122c0af26446e294ee7b3341e5ede91985b9-splines.json": "aea140b35a7ec56a39326d65634c122c0af26446e294ee7b3341e5ede91985b9",
+          "Review/Physical/L1-16/918f2a5e381b3928aec231fd109de76f0d54b9cac0db62943ef549018fe3ee6f-endwall.json": "918f2a5e381b3928aec231fd109de76f0d54b9cac0db62943ef549018fe3ee6f",
+          "Review/Physical/L1-16/906012ca1f4567dec44bcf821d2e7174157731f2be9f0c02048786073675cb7f-fit.json": "906012ca1f4567dec44bcf821d2e7174157731f2be9f0c02048786073675cb7f",
+          "Review/Physical/L1-16/f5a1e2d6d2e70f336939d646322d3d3e1c38c1b3def6cfc48e7b2963a29d51e4-summary160.json": "f5a1e2d6d2e70f336939d646322d3d3e1c38c1b3def6cfc48e7b2963a29d51e4",
+          "Review/Physical/L1-16/03143bc940a41d2a421b7dad5c303f5bb52a2a6c64e23cb50f11d4ac390ab2bc-loft-summary.json": "03143bc940a41d2a421b7dad5c303f5bb52a2a6c64e23cb50f11d4ac390ab2bc",
+          "Review/Physical/L1-16/2278351979199c9a4492339b76fb2d9f0a8a2fcf7d805bf9bc9ccc1d146365bb-pitch-receipt.json": "2278351979199c9a4492339b76fb2d9f0a8a2fcf7d805bf9bc9ccc1d146365bb",
+          "Review/Physical/L1-16/e0a8202971ad6e84c583d31aaa2911fa4b3fc167ee8b3022b60318b336e6c739-summary.json": "e0a8202971ad6e84c583d31aaa2911fa4b3fc167ee8b3022b60318b336e6c739",
+          "Review/Physical/L1-16/a134fcd9df211ff77da0c513f1aeeedcba410a53ba4c392142ba6822e08c2443-paired.json": "a134fcd9df211ff77da0c513f1aeeedcba410a53ba4c392142ba6822e08c2443",
+          "Review/Physical/L1-16/f50f789a5ce3d653ee0644c50e5e9ff1aaad236a889a8e72cb8d4977289fc0e3-paired613.json": "f50f789a5ce3d653ee0644c50e5e9ff1aaad236a889a8e72cb8d4977289fc0e3",
+          "Review/Physical/L1-16/misc.json": "775c561ccba35647933684f1b7bbe09386886ecff38d650eec6fbeb5becb738e",
+          "Review/Physical/L1-16/d638f649fdc691d27b0bc90852d51b8009ba139a33aabc57c5e1a96a4655bdde-rows.csv": "d638f649fdc691d27b0bc90852d51b8009ba139a33aabc57c5e1a96a4655bdde",
+          "Review/Physical/L1-16/897822566f54e4444638958232dd70cff357e6d6eea4fa4e8036f16b593d4068-functions159.jsonl": "897822566f54e4444638958232dd70cff357e6d6eea4fa4e8036f16b593d4068",
+          "Review/Physical/L1-16/slabs158.jsonl": "545215fac0f67c5f5d0221117c43863f8ca2f89b756894fba03ee28712f25b09",
+          "Review/Physical/L1-16/pin159.log": "26d60cdf1ff61c6578502d9886dabe00b28b0efd7c10b9cffa3475e128ccba0d",
+          "Review/Physical/L1-16/2245dcd68a422096294070e22ae60ba28c547280e8ac11180cbdb74532d488f9-bedding160.jsonl.gz": "2245dcd68a422096294070e22ae60ba28c547280e8ac11180cbdb74532d488f9",
+          "Review/Physical/L1-16/loft159.jsonl.gz": "09fb459e78ad60ff49b61d66446f85e21d47bc55ee8e3e98cb492b7ed92fa634",
+          "Review/Physical/L1-16/9faf64ec8391bb3db2e7b5d7d554b6cb3ee3a98709661788b345889515904f5b-loft160-gutter.json": "9faf64ec8391bb3db2e7b5d7d554b6cb3ee3a98709661788b345889515904f5b",
+          "Review/Physical/L1-16/6cbcb9f8f85f607fa9fb40a34bc41469a370d3dfcb92e6c5596ef1f4c29c442f-loft160-scenes.json": "6cbcb9f8f85f607fa9fb40a34bc41469a370d3dfcb92e6c5596ef1f4c29c442f",
+          "Review/Physical/L1-16/0aefc73d3b1e10b6525c90aeb2cfa42d6eeaab0e041c1d01a20fe36f5088d99d-replay160.json.gz": "0aefc73d3b1e10b6525c90aeb2cfa42d6eeaab0e041c1d01a20fe36f5088d99d",
+          "Review/Physical/L1-16/e8ae9556036b63cfc7d6247ce07b848763e6706a00ba3fa362a79d3cfdad8b8e-result.json": "e8ae9556036b63cfc7d6247ce07b848763e6706a00ba3fa362a79d3cfdad8b8e",
+          "Review/Physical/L1-16/5d8aea34256638dac334c65a9420ed3951e78495426489f70a8b145ddc3e4bcb-slabs160.jsonl": "5d8aea34256638dac334c65a9420ed3951e78495426489f70a8b145ddc3e4bcb"
         }
       },
-      "reviewReceipt": "db674ee466a676eda7dda63a675712c1baefc6f50e157df05cc971ac23a654bf"
+      "reviewReceipt": "16dcad954baedafde7885a1e1c7175df55fd2590e9cfb21fc926cfc24e62285b",
+      "reviewHistory": [
+        {
+          "reviewer": "Codex physical review 160",
+          "score": 85,
+          "scope": "ced93f6f7368bae5b39c499bbb947b4a8a972f975b2c242388f88eafbb85db60",
+          "majorOpen": true,
+          "result": "more physical work",
+          "measurement": "The frozen 158 sweep found 85,586 front samples across 86,402 groups. Every one of the 816 initial misses now has a follow-up record. 530 local views, 158 outside views, 22 room views, 33 clear approaches, 36 enclosures, 23 directional covers, nine host-dependent backs and five unresolved contacts.",
+          "comparison": "Paired images cover 176 construction methods. Of 67 slab groups, 35 are enclosed, 12 have exterior witnesses and 15 have local witnesses. Keep the other five contacts. None of their diagnostic views establishes complete enclosure. Larger crops of two apparently tiny clay tips found that the arena roof backing cuts through the courses.",
+          "remaining": "Correct the twisted arena roof support and retest both distances. Reconcile the new full inventory with placement and host findings. Small or local samples alone cannot establish visual acceptance.",
+          "inputs": {
+            "src/stock_sight.py": "de6d078522b189e79def7e553077993f1775749473c10d464c2fca2222820fce",
+            "src/stock_focus.py": "e61a6e6f854fa9e28f4e3e612a5de6a741386c56a67216a6a785b77a15838841",
+            "src/stock_lens.py": "da786bd3a6c632319972c4e3df1a93b9867ceea6f09e93f24a5e149a7ce366f4",
+            "src/stock_pack.py": "0a07b8a0077ff9e20832b888587fc6c3a2975a9f9bdba902821955613a902cd4",
+            "src/stock_evidence.py": "37f36ba1a340ab18bb0e52eb50d2e6cdd240bab5dcba049b94a7660e6c7d9e89",
+            "src/stock_triage.py": "592d70fd5df004319fd09b63e6d08d81c009a7c0366f7ab0f621529fc4f608e7",
+            "src/stock_followup.py": "2db6a4bec7449a3ee15e6e3613a6ace36561c93b3096953a36cc2deb4217e06a",
+            "src/rings.py": "218b4622a5d5e2e38c98420d026a2c751682bc2680c5e7521bd098604aa92a69"
+          },
+          "evidence": {
+            "Review/Physical/L1-16/fa50871c0def5c6305c47e36293812047d84ab66ce84693e9d6755beba1327d8-triage158.json": "fa50871c0def5c6305c47e36293812047d84ab66ce84693e9d6755beba1327d8",
+            "Review/Physical/L1-16/296e936b8d1b0a02d4196d405553d63fbf6f4456df2a5a17d481a2029eaa96f3-followup158.json.gz": "296e936b8d1b0a02d4196d405553d63fbf6f4456df2a5a17d481a2029eaa96f3",
+            "Review/Physical/L1-16/a3d05f2b8d0b9a7eff2c7fa574ac537deeeab86b4837ca9139ed05de73681673-Seven.jpg": "a3d05f2b8d0b9a7eff2c7fa574ac537deeeab86b4837ca9139ed05de73681673",
+            "Review/Physical/L1-16/2a5ae2e80bdc70216070d69efe943717c548fd4f56f5b1ab2f462dd06f9be22a-Seven.json": "2a5ae2e80bdc70216070d69efe943717c548fd4f56f5b1ab2f462dd06f9be22a",
+            "Review/Physical/L1-16/26deae72b8310c737070d0ad536f36ad21fba5c0f94eaff4a2bddd12f091c58e-ivory.json": "26deae72b8310c737070d0ad536f36ad21fba5c0f94eaff4a2bddd12f091c58e",
+            "Review/Physical/L1-16/ecc618a7ab092106cdf136480df57c7a03eab58e8f964c396d26413cc9942594-Roof.jpg": "ecc618a7ab092106cdf136480df57c7a03eab58e8f964c396d26413cc9942594",
+            "Review/Physical/L1-16/5868ddeb69cfb489ce7cdb130a4e112a7cf9919b1c79367f4f84464dd0b3a55a-final.json": "5868ddeb69cfb489ce7cdb130a4e112a7cf9919b1c79367f4f84464dd0b3a55a"
+          }
+        }
+      ]
     },
     {
       "id": "L2-01",

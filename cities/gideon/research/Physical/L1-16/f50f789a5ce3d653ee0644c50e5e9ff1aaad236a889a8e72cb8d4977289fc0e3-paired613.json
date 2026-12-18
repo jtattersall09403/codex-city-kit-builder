@@ -1,0 +1,118 @@
+{
+ "sourceSHA256": "2a53933e9ca2b3e78934c48b196ec621baa9880891a03430235c30e67a39c78d",
+ "scriptSHA256": "7c4a6fa61b3e547092106c32a39f471daefe95dc34820cd8d37b4cac5577d602",
+ "profile": "game",
+ "method": "Each pair requires a 1:1 identical XYZ front and UV, reversed cyclic order and opposite face normal. The first pass intersects both sides. The second removes every back-facing triangle relative to each eye before intersection. Depth in metres. Repeated original 12 exterior 152 by 114 orbits and 25 by 19 local focus. Focus is inside the hull and confers no external review credit.",
+ "inputs": {
+  "fabric.py": "cfc897b14539911205c45ec2f8119cdf76705cdf574a800ec61f2f019e72f1e6",
+  "stock_sight.py": "de6d078522b189e79def7e553077993f1775749473c10d464c2fca2222820fce",
+  "stock_pack.py": "0a07b8a0077ff9e20832b888587fc6c3a2975a9f9bdba902821955613a902cd4",
+  "stock_lens.py": "da786bd3a6c632319972c4e3df1a93b9867ceea6f09e93f24a5e149a7ce366f4"
+ },
+ "rows": [
+  {
+   "piece": "Lighter",
+   "index": 613,
+   "family": "393712a9a4b28fe8767f97c8",
+   "lod": 0,
+   "method": "deck underside",
+   "zone": "exterior",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "scan": {
+    "mesh": "256cdf6548dbbda46444d7148d8dfe710ef3cc40685be047544648f590c8b849",
+    "geometry": "55fe442c07d2519471b0ecb24281e11b3ca4697b3e244cc1cfe3066e71eb0873",
+    "owners": "249bcb32c66c13c88c53599947bc8cf708daff1cc1dc6e5f06bc7d582e366a15",
+    "boatsSHA256": "8cc07bb2966f047cf478d44d5a10d185edcdea5c9bd90dad2945ef6e69815f20",
+    "matchesTarget": true,
+    "meshTriangles": 43672,
+    "faces": 96,
+    "pairs": 48,
+    "exactReverseWithUV": 48,
+    "shadingNormalDotRange": [
+     -1.0,
+     -0.9999999403953552
+    ],
+    "trianglesSHA256": "ddcf4765a4ea35b30c5ef165669a3598cd1aac4d396a609c1df2a6741569cb86",
+    "orbit": [
+     {
+      "camera": 1,
+      "eye": [
+       13.448546978415745,
+       9.83072445658453,
+       -11.109833155158325
+      ],
+      "front": 0,
+      "reverse": 1,
+      "frontCulled": 1,
+      "samePartner": 1,
+      "maxDepthDeltaMM": 0.0,
+      "hits": [
+       {
+        "pixel": [
+         46,
+         21
+        ],
+        "first": 2924,
+        "afterCull": 2927,
+        "depth": [
+         16.832746505737305,
+         16.832746505737305
+        ]
+       }
+      ]
+     },
+     {
+      "camera": 9,
+      "eye": [
+       13.448546978415745,
+       -9.835263231074892,
+       -11.109833155158327
+      ],
+      "front": 0,
+      "reverse": 2,
+      "frontCulled": 2,
+      "samePartner": 2,
+      "maxDepthDeltaMM": 0.0,
+      "hits": [
+       {
+        "pixel": [
+         105,
+         21
+        ],
+        "first": 2924,
+        "afterCull": 2927,
+        "depth": [
+         16.836429595947266,
+         16.836429595947266
+        ]
+       },
+       {
+        "pixel": [
+         116,
+         28
+        ],
+        "first": 2924,
+        "afterCull": 2927,
+        "depth": [
+         17.805774688720703,
+         17.805774688720703
+        ]
+       }
+      ]
+     }
+    ],
+    "focus": {
+     "front": 467,
+     "reverse": 8,
+     "frontCulled": 475,
+     "samePartner": 8,
+     "maxDepthDeltaMM": 0.0
+    }
+   }
+  }
+ ]
+}

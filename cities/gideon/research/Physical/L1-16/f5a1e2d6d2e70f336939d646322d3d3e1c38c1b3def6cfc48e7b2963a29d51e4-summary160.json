@@ -1,0 +1,73 @@
+{
+  "active": {
+    "reverseOnly": 51,
+    "samples": {
+      "culledFront": 13803,
+      "front": 11351,
+      "reverse": 2452,
+      "sameFace": 13803
+    },
+    "views": {
+      "prior camera": 304,
+      "projection witness": 2,
+      "retested previous piece lens": 22
+    }
+  },
+  "directional": {
+    "rotatedRechecks": 12,
+    "total": 540,
+    "worstBeforeRecheckMM2": 1.631489670860665e-11
+  },
+  "pairs": 3560,
+  "previous": {
+    "pairs": 340,
+    "replay": {
+      "direction": 20,
+      "miss": 3,
+      "reverse": 43
+    },
+    "sides": {
+      "after": {
+        "culledFront": 1538,
+        "front": 0,
+        "retained": 1538,
+        "reverse": 1538
+      },
+      "before": {
+        "culledFront": 1538,
+        "front": 764,
+        "retained": 1538,
+        "reverse": 775
+      }
+    }
+  },
+  "projection": "Every quadrilateral, both sides, axial and slopes plus or minus .25 or .65 on horizontal or vertical tangent. Eye offset .56 m for exteriors or .33 m for rooms beyond nearest target corner. Recheck numerical residues under 1e-8 mm2 with the same scene and view rotated together about [1,2,3]. Require zero remaining area on the repeated direction. Preserve original values.",
+  "reason": {
+    "no front sample": 238,
+    "open approach without front sample": 99,
+    "reverse in orbit": 11
+  },
+  "requested": 348,
+  "scope": "Isolated opaque stock only. Prior cameras 97 by 73, 54 mm. Front after culling means all negative signed camera-facing triangles discarded before nearest-hit query. Same face permits only the exact opposed counterpart of an initial back hit. Local lenses and directional coverage do not establish installed visibility, access or complete enclosure.",
+  "sources": {
+    "../bedding.jsonl": "672050d47692ff11ab211b1a2d1bd4bc13c95c59cb722780ac15de518203006e",
+    "/workspace/Gideon/src/stock_seam.py": "0bd2a4c8079d9e577bc5c5d514583f2d2ce855d416191b9d681ce6b8e485c27b",
+    "/workspace/scratch/rays159/delta160.json.gz": "f730c0bbd36c7042ddf4b063b5c5aa5c026bbe29a15ea8888329156d53a1ff2a",
+    "/workspace/scratch/rays159/replay160.json.gz": "0aefc73d3b1e10b6525c90aeb2cfa42d6eeaab0e041c1d01a20fe36f5088d99d",
+    "/workspace/scratch/results160/summary.json": "59c542b4e3d5c0f48ad0d723d269b54fdf8c406e5eb98d61f2964069a3195985",
+    "/workspace/scratch/results160/targets.jsonl.gz": "06d5717b87ea84cbcfb0887ebc375e8d7df2798113740fb859e7a2d8373005ba",
+    "/workspace/scratch/scan158/game.db": "7c69796b3456105a50cfce713d27415b94a75b29a143df87b5c717358e228206",
+    "allbeds.py": "3f3917e5c7196ea37a3f8b4948a98182e8725cfd9943a31f7d65ae289e4cc054",
+    "audit.py": "26d6fb254bfb9b3334358c707bd0160eff11186cf41bd861c6ef19466159bc8d",
+    "bedding160.jsonl.gz": "2245dcd68a422096294070e22ae60ba28c547280e8ac11180cbdb74532d488f9",
+    "exceptions160.jsonl.gz": "bab5676a2149af61443ca1eaeb8c632e8cc0ab3efe0a20185831b285be17b8df",
+    "extras.py": "cefafa0987c2f092e7b5861349bd856df0285b329b161fdc42265c894ac7e24d",
+    "finalize.py": "ef0f24c2920f87811df957ff747e56c46f69a1a405bffc916ba5e7d2e75136f3"
+  },
+  "status": {
+    "local": 328,
+    "projected": 20
+  },
+  "variants": 153,
+  "worstMM": 0.0
+}

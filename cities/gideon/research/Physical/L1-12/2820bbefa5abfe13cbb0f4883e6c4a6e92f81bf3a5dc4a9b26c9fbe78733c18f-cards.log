@@ -1,0 +1,34 @@
+test_flat_kit_uses_its_own_sources (test_leaf_install.LeafInstall.test_flat_kit_uses_its_own_sources) ... ok
+test_game_distant_geometry_is_a_separate_cost (test_leaf_install.LeafInstall.test_game_distant_geometry_is_a_separate_cost) ... ok
+test_split_source_dependencies (test_leaf_install.LeafInstall.test_split_source_dependencies) ... ok
+test_algorithm_changes_and_identical_bytes (test_surface_bake.TestSurfaceBake.test_algorithm_changes_and_identical_bytes) ... ok
+test_cache_corruption_and_unknown_inputs (test_surface_bake.TestSurfaceBake.test_cache_corruption_and_unknown_inputs) ... ok
+test_cutout (test_surface_bake.TestSurfaceBake.test_cutout) ... ok
+test_cutout_rejects_moved_texels_before_commit (test_surface_bake.TestSurfaceBake.test_cutout_rejects_moved_texels_before_commit) ... ok
+test_failed_validation_does_not_replace_outputs (test_surface_bake.TestSurfaceBake.test_failed_validation_does_not_replace_outputs) ... ok
+test_old_cutout_receipt_requires_diffuse_recheck (test_surface_bake.TestSurfaceBake.test_old_cutout_receipt_requires_diffuse_recheck) ... ok
+test_optional_and_supplied_profiles (test_surface_bake.TestSurfaceBake.test_optional_and_supplied_profiles) ... ok
+test_reuse_and_coverage_upgrade (test_surface_bake.TestSurfaceBake.test_reuse_and_coverage_upgrade) ... ok
+test_source_content_and_output_tamper (test_surface_bake.TestSurfaceBake.test_source_content_and_output_tamper) ... ok
+test_transfer_detects_same_length_tamper_and_upstream_changes (test_surface_bake.TestSurfaceBake.test_transfer_detects_same_length_tamper_and_upstream_changes) ... ok
+test_transfer_missing_or_damaged_records (test_surface_bake.TestSurfaceBake.test_transfer_missing_or_damaged_records) ... ok
+test_transfer_verified_and_read_only (test_surface_bake.TestSurfaceBake.test_transfer_verified_and_read_only) ... ok
+test_exterior_and_room_exports (test_leaf_transfer.LeafTransfer.test_exterior_and_room_exports) ... 3 refs 3 statics before LOD
+3 refs 3 statics before LOD
+ok
+test_no_implicit_activation_or_bad_metadata (test_leaf_transfer.LeafTransfer.test_no_implicit_activation_or_bad_metadata) ... ok
+test_opt_in_is_scoped (test_leaf_transfer.LeafTransfer.test_opt_in_is_scoped) ... ok
+test_solid_tile_and_mislabelled_dds (test_leaf_transfer.LeafTransfer.test_solid_tile_and_mislabelled_dds) ... ok
+test_cards_and_exceptions_restore_settings (test_stock_leafcards.FoliageStock.test_cards_and_exceptions_restore_settings) ... ok
+test_distinct_card_cuts_and_fern_composite (test_stock_leafcards.FoliageStock.test_distinct_card_cuts_and_fern_composite) ... ok
+test_flag_rejects_source (test_stock_leafcards.FoliageStock.test_flag_rejects_source) ... ok
+test_delta_excludes_changed_unselected_variants (test_stock_resume.TestResume.test_delta_excludes_changed_unselected_variants) ... ok
+test_identical_to_full_scan (test_stock_resume.TestResume.test_identical_to_full_scan) ... ok
+test_incomplete_prior_bad_cutout_and_corruption (test_stock_resume.TestResume.test_incomplete_prior_bad_cutout_and_corruption) ... ok
+test_integrity_beyond_valid_footer (test_stock_resume.TestResume.test_integrity_beyond_valid_footer) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 23.438s
+
+OK
+3 instances 2648 near tris
