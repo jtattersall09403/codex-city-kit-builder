@@ -1,0 +1,873 @@
+{
+  "gameWaterM": 0.0,
+  "pitchM": 0.005,
+  "vessels": 17,
+  "hulls": 18,
+  "failures": 0,
+  "checks": [
+    {
+      "lod": 0,
+      "name": "Soulrest coaster",
+      "key": "Coaster",
+      "pose": [
+        -99.32,
+        -6.512,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 2715316,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 1.382341,
+      "failures": []
+    },
+    {
+      "lod": 0,
+      "name": "Salt lighter",
+      "key": "Lighter",
+      "pose": [
+        -100.653,
+        -20.943,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 1508216,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.908999,
+      "failures": []
+    },
+    {
+      "lod": 0,
+      "name": "Tide-Born visitor",
+      "key": "Float",
+      "pose": [
+        -99.41,
+        10.01,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 390346,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.105719,
+      "failures": []
+    },
+    {
+      "lod": 0,
+      "name": "Tide-Born visitor",
+      "key": "Float",
+      "pose": [
+        -99.41,
+        13.17,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 390346,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.105719,
+      "failures": []
+    },
+    {
+      "lod": 0,
+      "name": "Reed mooring 1",
+      "key": "Canoe",
+      "pose": [
+        -98.2302525943325,
+        41.68492298450761,
+        0,
+        2.7487963267948965
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 192244,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.106464,
+      "failures": []
+    },
+    {
+      "lod": 0,
+      "name": "Reed mooring 2",
+      "key": "TailRaft",
+      "pose": [
+        -113.56576401562393,
+        24.799449247375534,
+        0,
+        6.479796326794896
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 157760,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.129377,
+      "failures": []
+    },
+    {
+      "lod": 0,
+      "name": "Reed mooring 3",
+      "key": "TailRaft",
+      "pose": [
+        -132.89515178248016,
+        58.078699822375356,
+        0,
+        2.1597963267948965
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 157760,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.129377,
+      "failures": []
+    },
+    {
+      "lod": 0,
+      "name": "Reed mooring 4",
+      "key": "Canoe",
+      "pose": [
+        -127.31564127747451,
+        13.771108887899814,
+        0,
+        1.9637963267948966
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 192244,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.106464,
+      "failures": []
+    },
+    {
+      "lod": 0,
+      "name": "Reed mooring 5",
+      "key": "Canoe",
+      "pose": [
+        -82.31564127747451,
+        32.771108887899814,
+        0,
+        1.9637963267948966
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 192244,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.106464,
+      "failures": []
+    },
+    {
+      "lod": 0,
+      "name": "Bank courier",
+      "key": "Ferry",
+      "pose": [
+        -100.487,
+        21.0207,
+        0,
+        0.0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 392128,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.106359,
+      "failures": []
+    },
+    {
+      "lod": 0,
+      "name": "Net ferry",
+      "key": "Canoe",
+      "pose": [
+        -111.952,
+        16.0,
+        0,
+        1.5707963267948966
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 192244,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.106464,
+      "failures": []
+    },
+    {
+      "lod": 0,
+      "name": "Reed carrier",
+      "key": "TailRaft",
+      "pose": [
+        -95.65366667,
+        4.2272,
+        0,
+        0.0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 157760,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.129377,
+      "failures": []
+    },
+    {
+      "lod": 0,
+      "name": "Dispatch boat",
+      "key": "Canoe",
+      "pose": [
+        -102.987,
+        4.122199999999999,
+        0,
+        0.0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 192244,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.106464,
+      "failures": []
+    },
+    {
+      "lod": 0,
+      "name": "Shuttle",
+      "key": "Wherry",
+      "pose": [
+        -100.65366667,
+        -12.1028,
+        0,
+        0.0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 306012,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.105934,
+      "failures": []
+    },
+    {
+      "lod": 0,
+      "name": "Marsh ferry",
+      "key": "Ferry",
+      "pose": [
+        -100.987,
+        -27.9793,
+        0,
+        0.0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 392128,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.106359,
+      "failures": []
+    },
+    {
+      "lod": 0,
+      "name": "Pilot canoe",
+      "key": "Canoe",
+      "pose": [
+        -96.487,
+        -37.6322,
+        0,
+        3.141592653589793
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 192244,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.106464,
+      "failures": []
+    },
+    {
+      "lod": 0,
+      "name": "Salt boat",
+      "key": "Wherry",
+      "pose": [
+        -113.217,
+        -33.0,
+        0,
+        1.5707963267948966
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 306012,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.105934,
+      "failures": []
+    },
+    {
+      "lod": 0,
+      "name": "River float",
+      "key": "TailRaft",
+      "pose": [
+        -108.777,
+        -40.97,
+        0,
+        3.141592653589793
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 157760,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.129377,
+      "failures": []
+    },
+    {
+      "lod": 1,
+      "name": "Soulrest coaster",
+      "key": "Coaster",
+      "pose": [
+        -99.32,
+        -6.512,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 2715316,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 1.387308,
+      "failures": []
+    },
+    {
+      "lod": 1,
+      "name": "Salt lighter",
+      "key": "Lighter",
+      "pose": [
+        -100.653,
+        -20.943,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 1508216,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.914972,
+      "failures": []
+    },
+    {
+      "lod": 1,
+      "name": "Tide-Born visitor",
+      "key": "Float",
+      "pose": [
+        -99.41,
+        10.01,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 390346,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.122857,
+      "failures": []
+    },
+    {
+      "lod": 1,
+      "name": "Tide-Born visitor",
+      "key": "Float",
+      "pose": [
+        -99.41,
+        13.17,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 390346,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.122857,
+      "failures": []
+    },
+    {
+      "lod": 1,
+      "name": "Reed mooring 1",
+      "key": "Canoe",
+      "pose": [
+        -98.2302525943325,
+        41.68492298450761,
+        0,
+        2.7487963267948965
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 192244,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.123206,
+      "failures": []
+    },
+    {
+      "lod": 1,
+      "name": "Reed mooring 2",
+      "key": "TailRaft",
+      "pose": [
+        -113.56576401562393,
+        24.799449247375534,
+        0,
+        6.479796326794896
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 157760,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.129755,
+      "failures": []
+    },
+    {
+      "lod": 1,
+      "name": "Reed mooring 3",
+      "key": "TailRaft",
+      "pose": [
+        -132.89515178248016,
+        58.078699822375356,
+        0,
+        2.1597963267948965
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 157760,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.129755,
+      "failures": []
+    },
+    {
+      "lod": 1,
+      "name": "Reed mooring 4",
+      "key": "Canoe",
+      "pose": [
+        -127.31564127747451,
+        13.771108887899814,
+        0,
+        1.9637963267948966
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 192244,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.123206,
+      "failures": []
+    },
+    {
+      "lod": 1,
+      "name": "Reed mooring 5",
+      "key": "Canoe",
+      "pose": [
+        -82.31564127747451,
+        32.771108887899814,
+        0,
+        1.9637963267948966
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 192244,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.123206,
+      "failures": []
+    },
+    {
+      "lod": 1,
+      "name": "Bank courier",
+      "key": "Ferry",
+      "pose": [
+        -100.487,
+        21.0207,
+        0,
+        0.0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 392128,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.120891,
+      "failures": []
+    },
+    {
+      "lod": 1,
+      "name": "Net ferry",
+      "key": "Canoe",
+      "pose": [
+        -111.952,
+        16.0,
+        0,
+        1.5707963267948966
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 192244,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.123206,
+      "failures": []
+    },
+    {
+      "lod": 1,
+      "name": "Reed carrier",
+      "key": "TailRaft",
+      "pose": [
+        -95.65366667,
+        4.2272,
+        0,
+        0.0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 157760,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.129755,
+      "failures": []
+    },
+    {
+      "lod": 1,
+      "name": "Dispatch boat",
+      "key": "Canoe",
+      "pose": [
+        -102.987,
+        4.122199999999999,
+        0,
+        0.0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 192244,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.123206,
+      "failures": []
+    },
+    {
+      "lod": 1,
+      "name": "Shuttle",
+      "key": "Wherry",
+      "pose": [
+        -100.65366667,
+        -12.1028,
+        0,
+        0.0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 306012,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.121566,
+      "failures": []
+    },
+    {
+      "lod": 1,
+      "name": "Marsh ferry",
+      "key": "Ferry",
+      "pose": [
+        -100.987,
+        -27.9793,
+        0,
+        0.0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 392128,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.120891,
+      "failures": []
+    },
+    {
+      "lod": 1,
+      "name": "Pilot canoe",
+      "key": "Canoe",
+      "pose": [
+        -96.487,
+        -37.6322,
+        0,
+        3.141592653589793
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 192244,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.123206,
+      "failures": []
+    },
+    {
+      "lod": 1,
+      "name": "Salt boat",
+      "key": "Wherry",
+      "pose": [
+        -113.217,
+        -33.0,
+        0,
+        1.5707963267948966
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 306012,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.121566,
+      "failures": []
+    },
+    {
+      "lod": 1,
+      "name": "River float",
+      "key": "TailRaft",
+      "pose": [
+        -108.777,
+        -40.97,
+        0,
+        3.141592653589793
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "samples": 157760,
+      "misses": 0,
+      "waterErrorM": 0.0,
+      "floodedM2": 0.0,
+      "hiddenM2": 0.0,
+      "depthM": 0.0,
+      "clearanceM": 0.129755,
+      "failures": []
+    }
+  ]
+}

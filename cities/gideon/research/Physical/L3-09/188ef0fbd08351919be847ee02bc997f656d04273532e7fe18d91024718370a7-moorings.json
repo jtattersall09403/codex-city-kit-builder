@@ -1,0 +1,734 @@
+{
+ "vessels": 17,
+ "failures": 0,
+ "failed": [],
+ "berths": {
+  "Soulrest coaster": {
+   "type": "coaster",
+   "lines": [
+    {
+     "key": "Painter_4151_793_50",
+     "runM": 4.151,
+     "fallM": 0.793,
+     "sectionMm": [
+      49.3,
+      49.8
+     ],
+     "round": 0.99,
+     "endToBittMm": [
+      0.0,
+      0.54
+     ],
+     "lowestM": 1.24,
+     "crossings": 0
+    },
+    {
+     "key": "Painter_2541_701_50",
+     "runM": 2.541,
+     "fallM": 0.701,
+     "sectionMm": [
+      50.1,
+      50.6
+     ],
+     "round": 0.991,
+     "endToBittMm": [
+      0.0,
+      0.67
+     ],
+     "lowestM": 1.243,
+     "crossings": 0
+    }
+   ]
+  },
+  "Salt lighter": {
+   "type": "lighter",
+   "lines": [
+    {
+     "key": "Painter_2236_234_50",
+     "runM": 2.236,
+     "fallM": 0.234,
+     "sectionMm": [
+      51.1,
+      50.3
+     ],
+     "round": 0.984,
+     "endToBittMm": [
+      0.0,
+      0.77
+     ],
+     "lowestM": 1.24,
+     "crossings": 0
+    },
+    {
+     "key": "Painter_1982_325_50",
+     "runM": 1.982,
+     "fallM": 0.325,
+     "sectionMm": [
+      51.5,
+      51.4
+     ],
+     "round": 0.997,
+     "endToBittMm": [
+      0.0,
+      0.57
+     ],
+     "lowestM": 1.239,
+     "crossings": 0
+    }
+   ]
+  },
+  "Tide-Born visitor": {
+   "type": "visiting twin canoe",
+   "lines": [
+    {
+     "key": "Painter_835_161_50",
+     "runM": 0.835,
+     "fallM": 0.161,
+     "sectionMm": [
+      49.7,
+      50.9
+     ],
+     "round": 0.977,
+     "endToBittMm": [
+      0.47,
+      0.29
+     ],
+     "lowestM": 1.078,
+     "crossings": 0
+    },
+    {
+     "key": "Painter_1757_161_50",
+     "runM": 1.757,
+     "fallM": 0.161,
+     "sectionMm": [
+      52.3,
+      50.7
+     ],
+     "round": 0.97,
+     "endToBittMm": [
+      0.47,
+      0.03
+     ],
+     "lowestM": 1.079,
+     "crossings": 0
+    }
+   ]
+  },
+  "Reed mooring 1": {
+   "type": "Canoe",
+   "lines": [
+    {
+     "key": "Painter_1154_345_44",
+     "runM": 1.154,
+     "fallM": 0.345,
+     "sectionMm": [
+      45.2,
+      44.2
+     ],
+     "round": 0.98,
+     "endToBittMm": [
+      0.0,
+      0.0
+     ],
+     "lowestM": 0.326,
+     "crossings": 0
+    },
+    {
+     "key": "Painter_1154_345_44",
+     "runM": 1.154,
+     "fallM": 0.345,
+     "sectionMm": [
+      45.2,
+      44.2
+     ],
+     "round": 0.98,
+     "endToBittMm": [
+      0.0,
+      0.0
+     ],
+     "lowestM": 0.326,
+     "crossings": 0
+    }
+   ],
+   "boarding": {
+    "shoe": true,
+    "samples": 146,
+    "openWaterMm": 10,
+    "largestStepMm": 328,
+    "lowestTreadM": 0.134
+   }
+  },
+  "Reed mooring 2": {
+   "type": "TailRaft",
+   "lines": [
+    {
+     "key": "Painter_438_148_44",
+     "runM": 0.438,
+     "fallM": 0.148,
+     "sectionMm": [
+      44.0,
+      43.6
+     ],
+     "round": 0.99,
+     "endToBittMm": [
+      0.0,
+      0.0
+     ],
+     "lowestM": 0.18,
+     "crossings": 0
+    },
+    {
+     "key": "Painter_438_148_44",
+     "runM": 0.438,
+     "fallM": 0.148,
+     "sectionMm": [
+      44.0,
+      43.6
+     ],
+     "round": 0.99,
+     "endToBittMm": [
+      0.0,
+      0.0
+     ],
+     "lowestM": 0.18,
+     "crossings": 0
+    }
+   ],
+   "boarding": {
+    "shoe": true,
+    "samples": 157,
+    "openWaterMm": 0,
+    "largestStepMm": 101,
+    "lowestTreadM": 0.132
+   }
+  },
+  "Reed mooring 3": {
+   "type": "TailRaft",
+   "lines": [
+    {
+     "key": "Painter_438_148_44",
+     "runM": 0.438,
+     "fallM": 0.148,
+     "sectionMm": [
+      44.0,
+      43.6
+     ],
+     "round": 0.99,
+     "endToBittMm": [
+      0.0,
+      0.0
+     ],
+     "lowestM": 0.18,
+     "crossings": 0
+    },
+    {
+     "key": "Painter_438_148_44",
+     "runM": 0.438,
+     "fallM": 0.148,
+     "sectionMm": [
+      44.0,
+      43.6
+     ],
+     "round": 0.99,
+     "endToBittMm": [
+      0.0,
+      0.0
+     ],
+     "lowestM": 0.18,
+     "crossings": 0
+    }
+   ],
+   "boarding": {
+    "shoe": true,
+    "samples": 157,
+    "openWaterMm": 0,
+    "largestStepMm": 101,
+    "lowestTreadM": 0.132
+   }
+  },
+  "Reed mooring 4": {
+   "type": "Canoe",
+   "lines": [
+    {
+     "key": "Painter_1154_345_44",
+     "runM": 1.154,
+     "fallM": 0.345,
+     "sectionMm": [
+      45.2,
+      44.2
+     ],
+     "round": 0.98,
+     "endToBittMm": [
+      0.0,
+      0.0
+     ],
+     "lowestM": 0.326,
+     "crossings": 0
+    },
+    {
+     "key": "Painter_1154_345_44",
+     "runM": 1.154,
+     "fallM": 0.345,
+     "sectionMm": [
+      45.2,
+      44.2
+     ],
+     "round": 0.98,
+     "endToBittMm": [
+      0.0,
+      0.0
+     ],
+     "lowestM": 0.326,
+     "crossings": 0
+    }
+   ],
+   "boarding": {
+    "shoe": true,
+    "samples": 146,
+    "openWaterMm": 10,
+    "largestStepMm": 328,
+    "lowestTreadM": 0.134
+   }
+  },
+  "Reed mooring 5": {
+   "type": "Canoe",
+   "lines": [
+    {
+     "key": "Painter_1154_345_44",
+     "runM": 1.154,
+     "fallM": 0.345,
+     "sectionMm": [
+      45.2,
+      44.2
+     ],
+     "round": 0.98,
+     "endToBittMm": [
+      0.0,
+      0.0
+     ],
+     "lowestM": 0.326,
+     "crossings": 0
+    },
+    {
+     "key": "Painter_1154_345_44",
+     "runM": 1.154,
+     "fallM": 0.345,
+     "sectionMm": [
+      45.2,
+      44.2
+     ],
+     "round": 0.98,
+     "endToBittMm": [
+      0.0,
+      0.0
+     ],
+     "lowestM": 0.326,
+     "crossings": 0
+    }
+   ],
+   "boarding": {
+    "shoe": true,
+    "samples": 146,
+    "openWaterMm": 10,
+    "largestStepMm": 328,
+    "lowestTreadM": 0.134
+   }
+  },
+  "Bank courier": {
+   "type": "Ferry",
+   "lines": [
+    {
+     "key": "Painter_3271_191_44",
+     "runM": 3.271,
+     "fallM": 0.191,
+     "sectionMm": [
+      44.0,
+      44.2
+     ],
+     "round": 0.995,
+     "endToBittMm": [
+      0.0,
+      0.11
+     ],
+     "lowestM": 0.817,
+     "crossings": 0
+    },
+    {
+     "key": "Painter_3271_191_44",
+     "runM": 3.271,
+     "fallM": 0.191,
+     "sectionMm": [
+      44.0,
+      44.2
+     ],
+     "round": 0.995,
+     "endToBittMm": [
+      0.0,
+      0.11
+     ],
+     "lowestM": 0.817,
+     "crossings": 0
+    }
+   ],
+   "boarding": {
+    "shoe": true,
+    "samples": 188,
+    "openWaterMm": 0,
+    "largestStepMm": 287,
+    "lowestTreadM": 0.114
+   }
+  },
+  "Net ferry": {
+   "type": "Canoe",
+   "lines": [
+    {
+     "key": "Painter_2246_347_44",
+     "runM": 2.246,
+     "fallM": 0.347,
+     "sectionMm": [
+      44.0,
+      44.9
+     ],
+     "round": 0.978,
+     "endToBittMm": [
+      0.0,
+      0.19
+     ],
+     "lowestM": 0.673,
+     "crossings": 0
+    },
+    {
+     "key": "Painter_2246_347_44",
+     "runM": 2.246,
+     "fallM": 0.347,
+     "sectionMm": [
+      44.0,
+      44.9
+     ],
+     "round": 0.978,
+     "endToBittMm": [
+      0.0,
+      0.19
+     ],
+     "lowestM": 0.673,
+     "crossings": 0
+    }
+   ],
+   "boarding": {
+    "shoe": true,
+    "samples": 149,
+    "openWaterMm": 0,
+    "largestStepMm": 332,
+    "lowestTreadM": 0.133
+   }
+  },
+  "Reed carrier": {
+   "type": "TailRaft",
+   "lines": [
+    {
+     "key": "Painter_414_840_44",
+     "runM": 0.414,
+     "fallM": 0.84,
+     "sectionMm": [
+      46.0,
+      44.0
+     ],
+     "round": 0.958,
+     "endToBittMm": [
+      0.0,
+      0.11
+     ],
+     "lowestM": 0.191,
+     "crossings": 0
+    },
+    {
+     "key": "Painter_414_840_44",
+     "runM": 0.414,
+     "fallM": 0.84,
+     "sectionMm": [
+      46.0,
+      44.0
+     ],
+     "round": 0.958,
+     "endToBittMm": [
+      0.0,
+      0.11
+     ],
+     "lowestM": 0.191,
+     "crossings": 0
+    }
+   ],
+   "boarding": {
+    "shoe": true,
+    "samples": 159,
+    "openWaterMm": 10,
+    "largestStepMm": 106,
+    "lowestTreadM": 0.132
+   }
+  },
+  "Dispatch boat": {
+   "type": "Canoe",
+   "lines": [
+    {
+     "key": "Painter_2246_347_44",
+     "runM": 2.246,
+     "fallM": 0.347,
+     "sectionMm": [
+      44.0,
+      44.9
+     ],
+     "round": 0.978,
+     "endToBittMm": [
+      0.0,
+      0.19
+     ],
+     "lowestM": 0.673,
+     "crossings": 0
+    },
+    {
+     "key": "Painter_2246_347_44",
+     "runM": 2.246,
+     "fallM": 0.347,
+     "sectionMm": [
+      44.0,
+      44.9
+     ],
+     "round": 0.978,
+     "endToBittMm": [
+      0.0,
+      0.19
+     ],
+     "lowestM": 0.673,
+     "crossings": 0
+    }
+   ],
+   "boarding": {
+    "shoe": true,
+    "samples": 149,
+    "openWaterMm": 0,
+    "largestStepMm": 332,
+    "lowestTreadM": 0.133
+   }
+  },
+  "Shuttle": {
+   "type": "Wherry",
+   "lines": [
+    {
+     "key": "Painter_2732_347_44",
+     "runM": 2.732,
+     "fallM": 0.347,
+     "sectionMm": [
+      43.4,
+      45.3
+     ],
+     "round": 0.958,
+     "endToBittMm": [
+      0.0,
+      0.4
+     ],
+     "lowestM": 0.674,
+     "crossings": 0
+    },
+    {
+     "key": "Painter_2732_347_44",
+     "runM": 2.732,
+     "fallM": 0.347,
+     "sectionMm": [
+      43.4,
+      45.3
+     ],
+     "round": 0.958,
+     "endToBittMm": [
+      0.0,
+      0.4
+     ],
+     "lowestM": 0.674,
+     "crossings": 0
+    }
+   ],
+   "boarding": {
+    "shoe": true,
+    "samples": 176,
+    "openWaterMm": 10,
+    "largestStepMm": 347,
+    "lowestTreadM": 0.108
+   }
+  },
+  "Marsh ferry": {
+   "type": "Ferry",
+   "lines": [
+    {
+     "key": "Painter_3271_191_44",
+     "runM": 3.271,
+     "fallM": 0.191,
+     "sectionMm": [
+      44.0,
+      44.2
+     ],
+     "round": 0.995,
+     "endToBittMm": [
+      0.0,
+      0.11
+     ],
+     "lowestM": 0.817,
+     "crossings": 0
+    },
+    {
+     "key": "Painter_3271_191_44",
+     "runM": 3.271,
+     "fallM": 0.191,
+     "sectionMm": [
+      44.0,
+      44.2
+     ],
+     "round": 0.995,
+     "endToBittMm": [
+      0.0,
+      0.11
+     ],
+     "lowestM": 0.817,
+     "crossings": 0
+    }
+   ],
+   "boarding": {
+    "shoe": true,
+    "samples": 188,
+    "openWaterMm": 0,
+    "largestStepMm": 287,
+    "lowestTreadM": 0.114
+   }
+  },
+  "Pilot canoe": {
+   "type": "Canoe",
+   "lines": [
+    {
+     "key": "Painter_2246_347_44",
+     "runM": 2.246,
+     "fallM": 0.347,
+     "sectionMm": [
+      44.0,
+      44.9
+     ],
+     "round": 0.978,
+     "endToBittMm": [
+      0.0,
+      0.19
+     ],
+     "lowestM": 0.673,
+     "crossings": 0
+    },
+    {
+     "key": "Painter_2246_347_44",
+     "runM": 2.246,
+     "fallM": 0.347,
+     "sectionMm": [
+      44.0,
+      44.9
+     ],
+     "round": 0.978,
+     "endToBittMm": [
+      0.0,
+      0.19
+     ],
+     "lowestM": 0.673,
+     "crossings": 0
+    }
+   ],
+   "boarding": {
+    "shoe": true,
+    "samples": 149,
+    "openWaterMm": 0,
+    "largestStepMm": 332,
+    "lowestTreadM": 0.133
+   }
+  },
+  "Salt boat": {
+   "type": "Wherry",
+   "lines": [
+    {
+     "key": "Painter_2732_347_44",
+     "runM": 2.732,
+     "fallM": 0.347,
+     "sectionMm": [
+      43.4,
+      45.3
+     ],
+     "round": 0.958,
+     "endToBittMm": [
+      0.0,
+      0.4
+     ],
+     "lowestM": 0.674,
+     "crossings": 0
+    },
+    {
+     "key": "Painter_2732_347_44",
+     "runM": 2.732,
+     "fallM": 0.347,
+     "sectionMm": [
+      43.4,
+      45.3
+     ],
+     "round": 0.958,
+     "endToBittMm": [
+      0.0,
+      0.4
+     ],
+     "lowestM": 0.674,
+     "crossings": 0
+    }
+   ],
+   "boarding": {
+    "shoe": true,
+    "samples": 176,
+    "openWaterMm": 10,
+    "largestStepMm": 347,
+    "lowestTreadM": 0.108
+   }
+  },
+  "River float": {
+   "type": "TailRaft",
+   "lines": [
+    {
+     "key": "Painter_414_840_44",
+     "runM": 0.414,
+     "fallM": 0.84,
+     "sectionMm": [
+      46.0,
+      44.0
+     ],
+     "round": 0.958,
+     "endToBittMm": [
+      0.0,
+      0.11
+     ],
+     "lowestM": 0.191,
+     "crossings": 0
+    },
+    {
+     "key": "Painter_414_840_44",
+     "runM": 0.414,
+     "fallM": 0.84,
+     "sectionMm": [
+      46.0,
+      44.0
+     ],
+     "round": 0.958,
+     "endToBittMm": [
+      0.0,
+      0.11
+     ],
+     "lowestM": 0.191,
+     "crossings": 0
+    }
+   ],
+   "boarding": {
+    "shoe": true,
+    "samples": 160,
+    "openWaterMm": 0,
+    "largestStepMm": 193,
+    "lowestTreadM": 0.132
+   }
+  }
+ }
+}
