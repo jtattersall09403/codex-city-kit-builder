@@ -53,5 +53,20 @@ class QuestBrief(unittest.TestCase):
             self.assertIsNone(brief.project(str(base / "missing")))
 
 
+    def test_another_project_layout(self):
+        # A project that keeps its tables in data/ and its notes in notes/ is read with --tables and --design.
+        old = brief.TABLES, brief.DESIGN
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                brief.TABLES, brief.DESIGN = "data", "notes"
+                base = project(Path(d))
+                brief.TABLES, brief.DESIGN = old
+                out = Path(d) / "brief.md"
+                code = brief.main(["salt-crypt", "--project", d, "--tables", "data", "--design", "notes", "--out", str(out)])
+                self.assertFalse(code)
+                self.assertIn("flooded stair", out.read_text())
+        finally:
+            brief.TABLES, brief.DESIGN = old
+
 if __name__ == "__main__":
     unittest.main()

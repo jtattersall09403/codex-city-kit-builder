@@ -11,7 +11,7 @@ python scripts/quest_brief.py "Gideon South Watch" --out Review/Briefs/SouthWatc
 python src/quest_brief.py giovesse --project ../project
 ~~~
 
-In a prepared site the script is src/quest_brief.py. It searches ./project, ../project and work/project. Pass --project for another checkout. Keep the brief with the review evidence and out of the kit.
+In a prepared site the script is src/quest_brief.py. It searches ./project, ../project and work/project. Pass --project for another checkout. It reads the skyrim-argonia layout, tables in newworld/story/data/db and design notes in story/design; pass --tables and --design for a project that keeps them elsewhere. Keep the brief with the review evidence and out of the kit.
 
 List every promise the records make: who holds the place, each fight and where it happens, each container and its lock, each named object, each entrance with its measured position, each route the quest allows such as force and stealth, wildlife, hazards, the approach and what the player is told. Turn each into a room, a route, a sight line or a reserved footprint. Report a promise the build cannot keep or that two records contradict. Never settle it silently. Where the script finds no quest, say so in the report and design from the place records. Where it finds no project, say that no records were read.
 
