@@ -8228,6 +8228,23 @@
       "evidence": [],
       "links": [],
       "gates": []
+    },
+    {
+      "id": "L3-27",
+      "level": 3,
+      "status": "queued",
+      "title": "Pack the city the Skyrim way before export",
+      "area": "Skyrim SE",
+      "finding": "Batching fixed pieces into shared meshes was only run as a trial on an old survey. The default transfer still exports modular pieces. Other engine-side economies (distant meshes, light and shadow limits per shape, occlusion and room bounds proposals, texture sharing, collision weight) are described in the guides but not applied or checked as one automatic step.",
+      "next": "Make packing and its checks a default stage of the export for every city and new site, driven by recorded policy. Run it on the integrated Gideon build and report the measured before and after.",
+      "accept": "The standard export of any city applies the packing policy and fails on a readback or budget regression without anyone asking. Gideon's packed export passes readback with doors, lamps, signs and other independent items intact, and offline shape and triangle counts at the survey cameras are reported against the modular export. Runtime frame time is measured downstream.",
+      "requires": [
+        "L2-11"
+      ],
+      "tested": false,
+      "evidence": [],
+      "links": [],
+      "gates": []
     }
   ]
 }
