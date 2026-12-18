@@ -1,0 +1,654 @@
+{
+ "Chandler's shelter": {
+  "profile": "fall",
+  "hosts": [
+   "Tenement 15",
+   "Cloister 1"
+  ],
+  "triangles": 34166,
+  "zRange": [
+   4.87,
+   6.375
+  ],
+  "bearing": [
+   {
+    "end": "Tenement 15",
+    "z": 5.35,
+    "wallBeyondNominalMM": -82
+   },
+   {
+    "end": "Tenement 15",
+    "z": 5.6,
+    "wallBeyondNominalMM": -87
+   },
+   {
+    "end": "Tenement 15",
+    "z": 5.9,
+    "wallBeyondNominalMM": -84
+   },
+   {
+    "end": "Tenement 15",
+    "z": 5.35,
+    "wallBeyondNominalMM": -78
+   },
+   {
+    "end": "Tenement 15",
+    "z": 5.6,
+    "wallBeyondNominalMM": -80
+   },
+   {
+    "end": "Tenement 15",
+    "z": 5.9,
+    "wallBeyondNominalMM": -81
+   },
+   {
+    "end": "Cloister 1",
+    "z": 5.35,
+    "wallBeyondNominalMM": 1
+   },
+   {
+    "end": "Cloister 1",
+    "z": 5.6,
+    "wallBeyondNominalMM": 1
+   },
+   {
+    "end": "Cloister 1",
+    "z": 5.9,
+    "wallBeyondNominalMM": -434
+   },
+   {
+    "end": "Cloister 1",
+    "z": 5.35,
+    "wallBeyondNominalMM": 0
+   },
+   {
+    "end": "Cloister 1",
+    "z": 5.6,
+    "wallBeyondNominalMM": -1
+   },
+   {
+    "end": "Cloister 1",
+    "z": 5.9,
+    "wallBeyondNominalMM": -429
+   }
+  ],
+  "originProjectionBeyondFaceMM": 1985,
+  "targetProjectionBeyondFaceMM": 176,
+  "headroomMin": 1.898,
+  "coveredGroundSamples": 276,
+  "underfoot": {
+   "District pavement": 274,
+   "Tenement 15": 2
+  },
+  "windows": [
+   {
+    "host": "Cloister 1",
+    "piece": "ochrelight",
+    "z": 2.66,
+    "nearestTieMetres": 1.75,
+    "blockedRays": 0,
+    "of": 100,
+    "firstHitMetres": 3.82
+   },
+   {
+    "host": "Tenement 15",
+    "piece": "ochrelight",
+    "z": 2.96,
+    "nearestTieMetres": 3.57,
+    "blockedRays": 0,
+    "of": 100,
+    "firstHitMetres": null
+   },
+   {
+    "host": "Tenement 15",
+    "piece": "ochrelightB",
+    "z": 6.36,
+    "nearestTieMetres": 4.0,
+    "blockedRays": 0,
+    "of": 100,
+    "firstHitMetres": null
+   },
+   {
+    "host": "Tenement 15",
+    "piece": "ochrelight",
+    "z": 2.96,
+    "nearestTieMetres": 1.4,
+    "blockedRays": 21,
+    "of": 100,
+    "firstHitMetres": 0.72
+   },
+   {
+    "host": "Tenement 15",
+    "piece": "ochrelightB",
+    "z": 6.36,
+    "nearestTieMetres": 2.34,
+    "blockedRays": 0,
+    "of": 100,
+    "firstHitMetres": null
+   },
+   {
+    "host": "Tenement 15",
+    "piece": "ochrelightB",
+    "z": 2.96,
+    "nearestTieMetres": 1.14,
+    "blockedRays": 26,
+    "of": 100,
+    "firstHitMetres": 0.52
+   },
+   {
+    "host": "Tenement 15",
+    "piece": "ochrelightB",
+    "z": 2.96,
+    "nearestTieMetres": 1.39,
+    "blockedRays": 0,
+    "of": 100,
+    "firstHitMetres": null
+   }
+  ],
+  "outfalls": [
+   {
+    "shoeMouth": [
+     -57.09,
+     1.45,
+     2.8
+    ],
+    "heightAbovePavingM": 0.299,
+    "landsOn": [
+     "YardW4N0",
+     "District pavement",
+     "wash"
+    ],
+    "nearestFabricAtMidPipeM": 0.388
+   },
+   {
+    "shoeMouth": [
+     -53.71,
+     1.45,
+     2.8
+    ],
+    "heightAbovePavingM": 0.28,
+    "landsOn": [
+     "YardW3N0",
+     "District pavement",
+     "wash"
+    ],
+    "nearestFabricAtMidPipeM": 0.42
+   }
+  ],
+  "lowEndUnderCloisterEave": {
+   "minClearM": 0.32,
+   "note": "Cloister 1 hip eave oversails the low 0.8 m of the lead; no intersection"
+  },
+  "fall": {
+   "highZ": 6.223,
+   "lowZ": 5.615,
+   "runM": 4.0,
+   "slopeDeg": 8.6
+  },
+  "walkable": {
+   "coveredOpenCells": 531,
+   "headroomP05M": 2.659,
+   "medianM": 3.176,
+   "shareAtLeast2p1M": 0.991
+  }
+ },
+ "Brine arcade": {
+  "profile": "tile",
+  "hosts": [
+   "Tenement 38",
+   "Dibellaseum"
+  ],
+  "triangles": 42296,
+  "zRange": [
+   4.87,
+   6.873
+  ],
+  "bearing": [
+   {
+    "end": "Tenement 38",
+    "z": 5.35,
+    "wallBeyondNominalMM": -1
+   },
+   {
+    "end": "Tenement 38",
+    "z": 5.6,
+    "wallBeyondNominalMM": -2
+   },
+   {
+    "end": "Tenement 38",
+    "z": 5.9,
+    "wallBeyondNominalMM": -1
+   },
+   {
+    "end": "Tenement 38",
+    "z": 5.35,
+    "wallBeyondNominalMM": 0
+   },
+   {
+    "end": "Tenement 38",
+    "z": 5.6,
+    "wallBeyondNominalMM": 1
+   },
+   {
+    "end": "Tenement 38",
+    "z": 5.9,
+    "wallBeyondNominalMM": 1
+   },
+   {
+    "end": "Dibellaseum",
+    "z": 5.35,
+    "wallBeyondNominalMM": 0
+   },
+   {
+    "end": "Dibellaseum",
+    "z": 5.6,
+    "wallBeyondNominalMM": -1
+   },
+   {
+    "end": "Dibellaseum",
+    "z": 5.9,
+    "wallBeyondNominalMM": -213
+   },
+   {
+    "end": "Dibellaseum",
+    "z": 5.35,
+    "wallBeyondNominalMM": -2
+   },
+   {
+    "end": "Dibellaseum",
+    "z": 5.6,
+    "wallBeyondNominalMM": -2
+   },
+   {
+    "end": "Dibellaseum",
+    "z": 5.9,
+    "wallBeyondNominalMM": -213
+   }
+  ],
+  "originProjectionBeyondFaceMM": 247,
+  "targetProjectionBeyondFaceMM": 603,
+  "headroomMin": 1.808,
+  "coveredGroundSamples": 238,
+  "underfoot": {
+   "District pavement": 222,
+   "Ground Quay backwalk": 8,
+   "Dibellaseum": 7,
+   "Tenement 38": 1
+  },
+  "windows": [
+   {
+    "host": "Dibellaseum",
+    "piece": "ochrelight",
+    "z": 2.6,
+    "nearestTieMetres": 1.55,
+    "blockedRays": 0,
+    "of": 100,
+    "firstHitMetres": null
+   },
+   {
+    "host": "Dibellaseum",
+    "piece": "ochrelightB",
+    "z": 2.6,
+    "nearestTieMetres": 1.29,
+    "blockedRays": 0,
+    "of": 100,
+    "firstHitMetres": 2.81
+   },
+   {
+    "host": "Dibellaseum",
+    "piece": "plasterlightB",
+    "z": 6.0,
+    "nearestTieMetres": 2.23,
+    "blockedRays": 0,
+    "of": 100,
+    "firstHitMetres": null
+   },
+   {
+    "host": "Dibellaseum",
+    "piece": "ochrelightB",
+    "z": 2.6,
+    "nearestTieMetres": 4.89,
+    "blockedRays": 0,
+    "of": 100,
+    "firstHitMetres": null
+   },
+   {
+    "host": "Dibellaseum",
+    "piece": "plasterlight",
+    "z": 6.0,
+    "nearestTieMetres": 5.01,
+    "blockedRays": 0,
+    "of": 100,
+    "firstHitMetres": null
+   },
+   {
+    "host": "Tenement 38",
+    "piece": "ochrelight",
+    "z": 6.36,
+    "nearestTieMetres": 4.0,
+    "blockedRays": 0,
+    "of": 100,
+    "firstHitMetres": null
+   },
+   {
+    "host": "Tenement 38",
+    "piece": "ashlarlight",
+    "z": 2.96,
+    "nearestTieMetres": 3.26,
+    "blockedRays": 0,
+    "of": 100,
+    "firstHitMetres": null
+   },
+   {
+    "host": "Tenement 38",
+    "piece": "ochrelightB",
+    "z": 6.36,
+    "nearestTieMetres": 3.34,
+    "blockedRays": 0,
+    "of": 100,
+    "firstHitMetres": null
+   },
+   {
+    "host": "Tenement 38",
+    "piece": "ochrelight",
+    "z": 6.36,
+    "nearestTieMetres": 2.32,
+    "blockedRays": 0,
+    "of": 100,
+    "firstHitMetres": null
+   },
+   {
+    "host": "Tenement 38",
+    "piece": "ashlarlight",
+    "z": 2.96,
+    "nearestTieMetres": 1.21,
+    "blockedRays": 1,
+    "of": 100,
+    "firstHitMetres": 2.49
+   },
+   {
+    "host": "Tenement 38",
+    "piece": "ochrelightB",
+    "z": 6.36,
+    "nearestTieMetres": 1.24,
+    "blockedRays": 0,
+    "of": 100,
+    "firstHitMetres": null
+   },
+   {
+    "host": "Tenement 38",
+    "piece": "ashlarlight",
+    "z": 2.96,
+    "nearestTieMetres": 1.7,
+    "blockedRays": 0,
+    "of": 100,
+    "firstHitMetres": 3.47
+   }
+  ],
+  "walkable": {
+   "coveredOpenCells": 432,
+   "headroomP05M": 2.806,
+   "medianM": 3.751,
+   "shareAtLeast2p1M": 0.993
+  }
+ },
+ "Lamp arch": {
+  "profile": "arch",
+  "hosts": [
+   "Tenement 30",
+   "Smithy"
+  ],
+  "triangles": 5443,
+  "zRange": [
+   5.0,
+   5.677
+  ],
+  "bearing": [
+   {
+    "end": "Tenement 30",
+    "z": 5.35,
+    "wallBeyondNominalMM": -88
+   },
+   {
+    "end": "Tenement 30",
+    "z": 5.6,
+    "wallBeyondNominalMM": -82
+   },
+   {
+    "end": "Tenement 30",
+    "z": 5.9,
+    "wallBeyondNominalMM": -87
+   },
+   {
+    "end": "Smithy",
+    "z": 5.35,
+    "wallBeyondNominalMM": -84
+   },
+   {
+    "end": "Smithy",
+    "z": 5.6,
+    "wallBeyondNominalMM": -82
+   },
+   {
+    "end": "Smithy",
+    "z": 5.9,
+    "wallBeyondNominalMM": -84
+   }
+  ],
+  "originProjectionBeyondFaceMM": 175,
+  "targetProjectionBeyondFaceMM": 175,
+  "headroomMin": 2.477,
+  "coveredGroundSamples": 26,
+  "underfoot": {
+   "Street surfaces": 21,
+   "District pavement": 5
+  },
+  "windows": [
+   {
+    "host": "Smithy",
+    "piece": "bricklight",
+    "z": 2.96,
+    "nearestTieMetres": 1.21,
+    "blockedRays": 11,
+    "of": 100,
+    "firstHitMetres": 0.76
+   },
+   {
+    "host": "Smithy",
+    "piece": "bricklight",
+    "z": 2.96,
+    "nearestTieMetres": 4.72,
+    "blockedRays": 0,
+    "of": 100,
+    "firstHitMetres": null
+   },
+   {
+    "host": "Tenement 30",
+    "piece": "plasterlight",
+    "z": 6.36,
+    "nearestTieMetres": 5.24,
+    "blockedRays": 0,
+    "of": 100,
+    "firstHitMetres": null
+   },
+   {
+    "host": "Tenement 30",
+    "piece": "ashlarlight",
+    "z": 2.96,
+    "nearestTieMetres": 1.4,
+    "blockedRays": 0,
+    "of": 100,
+    "firstHitMetres": null
+   },
+   {
+    "host": "Tenement 30",
+    "piece": "plasterlightB",
+    "z": 6.36,
+    "nearestTieMetres": 2.82,
+    "blockedRays": 0,
+    "of": 100,
+    "firstHitMetres": null
+   },
+   {
+    "host": "Tenement 30",
+    "piece": "ashlarlight",
+    "z": 2.96,
+    "nearestTieMetres": 1.29,
+    "blockedRays": 0,
+    "of": 100,
+    "firstHitMetres": null
+   },
+   {
+    "host": "Tenement 30",
+    "piece": "plasterlightB",
+    "z": 6.36,
+    "nearestTieMetres": 2.76,
+    "blockedRays": 0,
+    "of": 100,
+    "firstHitMetres": null
+   },
+   {
+    "host": "Tenement 30",
+    "piece": "ashlarlight",
+    "z": 2.96,
+    "nearestTieMetres": 4.46,
+    "blockedRays": 0,
+    "of": 100,
+    "firstHitMetres": null
+   }
+  ],
+  "walkable": {
+   "coveredOpenCells": 57,
+   "headroomP05M": 2.039,
+   "medianM": 2.669,
+   "shareAtLeast2p1M": 0.93
+  }
+ },
+ "Seed arcade": {
+  "profile": "tile",
+  "hosts": [
+   "Tenement 20",
+   "Tenement 28"
+  ],
+  "triangles": 171416,
+  "zRange": [
+   2.181,
+   6.875
+  ],
+  "bearing": [
+   {
+    "end": "Tenement 20",
+    "z": 5.35,
+    "wallBeyondNominalMM": -102
+   },
+   {
+    "end": "Tenement 20",
+    "z": 5.6,
+    "wallBeyondNominalMM": -98
+   },
+   {
+    "end": "Tenement 20",
+    "z": 5.9,
+    "wallBeyondNominalMM": -97
+   },
+   {
+    "end": "Tenement 20",
+    "z": 5.35,
+    "wallBeyondNominalMM": -82
+   },
+   {
+    "end": "Tenement 20",
+    "z": 5.6,
+    "wallBeyondNominalMM": -83
+   },
+   {
+    "end": "Tenement 20",
+    "z": 5.9,
+    "wallBeyondNominalMM": -84
+   },
+   {
+    "end": "Tenement 28",
+    "z": 5.35,
+    "wallBeyondNominalMM": 0
+   },
+   {
+    "end": "Tenement 28",
+    "z": 5.6,
+    "wallBeyondNominalMM": -1
+   },
+   {
+    "end": "Tenement 28",
+    "z": 5.9,
+    "wallBeyondNominalMM": 1
+   },
+   {
+    "end": "Tenement 28",
+    "z": 5.35,
+    "wallBeyondNominalMM": -1
+   },
+   {
+    "end": "Tenement 28",
+    "z": 5.6,
+    "wallBeyondNominalMM": -1
+   },
+   {
+    "end": "Tenement 28",
+    "z": 5.9,
+    "wallBeyondNominalMM": 1
+   }
+  ],
+  "originProjectionBeyondFaceMM": 3126,
+  "targetProjectionBeyondFaceMM": 791,
+  "headroomMin": 0.221,
+  "coveredGroundSamples": 836,
+  "underfoot": {
+   "District pavement": 459,
+   "Plaza": 374,
+   "Tenement 20": 3
+  },
+  "windows": [
+   {
+    "host": "Tenement 20",
+    "piece": "ochrelightB",
+    "z": 6.36,
+    "nearestTieMetres": 2.34,
+    "blockedRays": 0,
+    "of": 100,
+    "firstHitMetres": null
+   },
+   {
+    "host": "Tenement 20",
+    "piece": "ashlarlight",
+    "z": 2.96,
+    "nearestTieMetres": 1.12,
+    "blockedRays": 12,
+    "of": 100,
+    "firstHitMetres": 0.74
+   },
+   {
+    "host": "Tenement 28",
+    "piece": "ashlarlight",
+    "z": 2.96,
+    "nearestTieMetres": 1.2,
+    "blockedRays": 1,
+    "of": 100,
+    "firstHitMetres": 2.43
+   },
+   {
+    "host": "Tenement 28",
+    "piece": "plasterlightB",
+    "z": 6.36,
+    "nearestTieMetres": 1.22,
+    "blockedRays": 0,
+    "of": 100,
+    "firstHitMetres": null
+   }
+  ],
+  "walkable": {
+   "coveredOpenCells": 1521,
+   "headroomP05M": 2.713,
+   "medianM": 3.729,
+   "shareAtLeast2p1M": 0.971
+  }
+ }
+}

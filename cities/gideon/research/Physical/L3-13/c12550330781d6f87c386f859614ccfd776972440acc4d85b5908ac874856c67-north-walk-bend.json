@@ -1,0 +1,104 @@
+{
+ "rows": {
+  "North walk 1": {
+   "Saddled81180178458": 1,
+   "bricklight": 2,
+   "ochrelightB": 2,
+   "ShutterFold": 2,
+   "WallLamp": 1,
+   "bricklightB": 2,
+   "ochrelight": 4,
+   "Shade": 2,
+   "bricksolid": 4,
+   "ochresolid": 2
+  },
+  "North walk 2": {
+   "Saddle728c88c23dfc": 1,
+   "PassageArch": 8,
+   "plasterlightB": 2,
+   "WallLamp": 1,
+   "plasterlight": 2,
+   "Ivy": 1,
+   "ochrelight": 2,
+   "ochresolid": 2
+  }
+ },
+ "shades": [
+  {
+   "piece": "Shade",
+   "z": 6.185,
+   "nearestBay": "bricklightB",
+   "offsetM": 0.015
+  },
+  {
+   "piece": "Shade",
+   "z": 6.185,
+   "nearestBay": "bricklight",
+   "offsetM": 0.015
+  }
+ ],
+ "blindArches": [],
+ "seal": {
+  "rays": 180,
+  "stoppedOnPartyWall": 180,
+  "others": [],
+  "wallDistanceM": [
+   2.46,
+   2.5
+  ]
+ },
+ "groundBays": [
+  {
+   "bay": "bricklight",
+   "hit": "bricklight",
+   "material": "oak",
+   "depthBehindFaceM": 0.061
+  },
+  {
+   "bay": "bricklightB",
+   "hit": "bricklightB",
+   "material": "oak",
+   "depthBehindFaceM": 0.059
+  },
+  {
+   "bay": "bricklight",
+   "hit": "bricklight",
+   "material": "oak",
+   "depthBehindFaceM": 0.061
+  },
+  {
+   "bay": "bricklightB",
+   "hit": "bricklightB",
+   "material": "oak",
+   "depthBehindFaceM": 0.059
+  },
+  {
+   "bay": "bricksolid",
+   "hit": "Curtain",
+   "material": "oldstone",
+   "depthBehindFaceM": -1.668
+  },
+  {
+   "bay": "bricksolid",
+   "hit": "Curtain",
+   "material": "oldstone",
+   "depthBehindFaceM": -1.755
+  },
+  {
+   "bay": "bricksolid",
+   "hit": "Curtain",
+   "material": "oldstone",
+   "depthBehindFaceM": -1.842
+  },
+  {
+   "bay": "bricksolid",
+   "hit": "Curtain",
+   "material": "oldstone",
+   "depthBehindFaceM": -1.93
+  }
+ ],
+ "arcadeHeadroomM": [
+  3.012,
+  3.126
+ ]
+}
