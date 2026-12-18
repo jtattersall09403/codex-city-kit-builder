@@ -24,14 +24,15 @@ def validate(spec):
   seen.add(key)
   r=nodes[key]
   kind=r['kind']
-  if kind not in ('shaft','flight','bridge','guard','archive','gallery','hall','release','sluice','cell','vault'):
+  if kind not in ('shaft','flight','bridge','guard','archive','gallery','hall','release','sluice','cell','state','vault'):
    raise ValueError('unknown bay type')
   if kind!='flight' and r.get('lamp') not in directions:raise ValueError('need a free lamp wall')
-  if kind in ('archive','cell') and r['exits']!='W':raise ValueError('west-facing gate required')
+  if kind in ('archive','cell','state') and r['exits']!='W':raise ValueError('west-facing gate required')
   if kind=='bridge' and set(r['exits'])!=set('EW'):raise ValueError('east-west crossing required')
   if kind in ('hall','release') and 'N' in r['exits'] or kind in ('gallery','sluice') and 'W' in r['exits'] or kind in ('guard','shaft') and 'S' in r['exits']:
    raise ValueError('blocked passage')
   if 'lamp' in r and r['lamp'] in r['exits']:raise ValueError('lamp in passage')
+  if kind=='state' and r['lamp']!='N':raise ValueError('the south wall carries the strongbox seat')
   if r['kind']=='flight':
    if r['down'] not in ('E','N') or set(r['exits'])!=set('EW' if r['down']=='E' else 'SN'):
     raise ValueError('bad stair axis')
@@ -44,6 +45,7 @@ def validate(spec):
    if upper(r,side)!=upper(nodes[other],back):raise ValueError('level mismatch')
    queue.append(other)
  if len(seen)!=len(nodes):raise ValueError('inaccessible vault')
+ if sum(r['kind']=='state' for r in nodes.values())>1:raise ValueError('one state cell')
  return nodes
 
 def wallframe(f,side):
@@ -229,7 +231,7 @@ def flight(f,abandoned=False):
   if abandoned:remnant(f,0,2,1.965)
   else:lantern(f,0,1.965)
 
-def key_for(r):return 'Gaol' if r['kind']=='shaft' else 'Gaol'+r['name'].replace(' ','')
+def key_for(r):return 'Gaol' if r['kind']=='shaft' else 'Gaol'+''.join(c for c in r['name'] if c.isalnum())
 
 def transform(r):
  i,j=r['bay'];k=r['kind']
@@ -265,6 +267,22 @@ def programme(spec):
    marker(key+' visitor',X+1.089,Y+.552,z,pi/2)
    marker(key+' follower',X+1.089,Y-.782,z,pi/2)
    routes[key+' passage']=[[x-.87,Y,Z],[X+.374,Y,Z],[X+1.089,Y+.552,Z]]
+  if kind=='state':
+   # The leaf closes the walled-up arch. Its pin is on the north jamb and
+   # it opens into the cell. The strongbox stands clear on the south plinth.
+   w,t,h=options['doorExtent'];c,d,e=options['chestExtent']
+   if not (.8<=w<=1.2 and 0<t<=.2 and 1.9<=h<=2.3 and 0<c<=1.5 and 0<d<=.68 and 0<e<=1.2):raise ValueError('door seat or strongbox seat')
+   x=X-half+.466;z=Z+.026
+   role=r['name']+' rusted door'
+   reserves.append(dict(role=role,position=[x,Y,z,-pi/2],extent=[w,t,h]))
+   gates.append(dict(role=role,hinge=[x,Y+w/2,z],swingDegrees=90,
+                     open=[x+w/2,Y+w/2,z,0]))
+   reserves.append(dict(role=options.get('chest','strongbox'),position=[X+.62,Y-half+.332+d/2,Z+.149,0],extent=[c,d,e],
+                        access=[X+.62,Y-half+1.5,Z+.026]))
+   marker(key+' latch',x-.99,Y,z,-pi/2)
+   marker(key+' visitor',X+.2,Y+.75,z,pi/2)
+   marker(key+' follower',X-1.02,Y-.52,z,pi/2)
+   routes[key+' passage']=[[x-.99,Y,Z],[X-1.45,Y,Z],[X+.2,Y+.75,Z]]
   if kind in ('bridge','flight'):
    # Two paths 1.10 m apart, tested in addition to the centreline.
    for s in (-1,1):
@@ -296,8 +314,8 @@ def ruin_light(spec):
   elif k=='flight':
    put(0,0,.8,25,[.54,.649,.74],.91)
   else:
-   put(.44,-.12,-.54,17 if k in ('archive','cell') else 30,[.57,.699,.73],1.21)
-   if k=='cell':put(2.16,0,-.62,85,[.43,.76,1],1.04,sizeY=.68,direction=[-1,.03,-.44])
+   put(.44,-.12,-.54,17 if k in ('archive','cell','state') else 30,[.57,.699,.73],1.21)
+   if k in ('cell','state'):put(2.16,0,-.62,85,[.43,.76,1],1.04,sizeY=.68,direction=[-1,.03,-.44])
    if k=='bridge':put(.28,-1.87,-2.42,55,[.32,.72,.71],.52)
    if k=='sluice':put(-1.87,.26,-1.18,128,[.42,.716,.9],.49)
    if k=='release':put(-.51,1.92,-1.86,96,[.51,.78,.81],.48)
@@ -310,7 +328,7 @@ def chamber(f,r,H,abandoned=False):
  if kind=='flight':return flight(f,abandoned)
  wet=kind in ('bridge','release','sluice')
  if kind=='bridge':bridge(f)
- else:paving(f,wet or kind=='cell')
+ else:paving(f,wet or kind in ('cell','state'))
  if kind=='gallery':runnel(f)
  for side in names:
   with wallframe(f,side):
@@ -330,7 +348,7 @@ def chamber(f,r,H,abandoned=False):
     if abandoned:remnant(f,u,r['bay'][0]+5*r['bay'][1])
     else:lantern(f,u)
  # Intrusive root fans in the damp joints. Keep both stairways dry.
- if kind in ('bridge','sluice','cell','gallery','release'):
+ if kind in ('bridge','sluice','cell','gallery','release','state'):
   with wallframe(f,r['lamp']):roots(f,-1.44 if wet else 1.49)
  if kind=='shaft':ladder(f,H)
  else:vault(f)
@@ -402,6 +420,27 @@ def breach(f):
  f.box('oak',0,1.168,2.956,5.012,.221,.233,.013)
  f.socket('gate',0,1.168,0)
 
+def strongroom(f):
+ # The inspection arch was walled up in brick for one prisoner. A stone
+ # frame keeps a 1.2 m doorway. The movable iron door is a marker only.
+ B=f.box
+ for s in (-1,1):
+  B('brick',s*1.07,.466,1.52,.94,.418,3.04,hit=True)
+  for j in range(7):B('patina' if j%2 else 'freestone',s*(.695+.04*(j%2)),.466,.166+j*.333,.19+.08*(j%2),.452,.33,.012)
+  if not f.lod:
+   for j in range(9):
+    for i in range(2):
+     if (i+j)%4:B('brick' if (i+2*j)%5 else 'splash',s*(1.01+.31*i+.155*(j%2)),.466,.169+j*.338,.3,.446,.33,.013)
+ B('brick',0,.466,2.83,1.204,.418,.42,hit=True)
+ B('freestone',0,.466,2.475,1.78,.47,.29,.016)
+ B('basalt',0,.466,0,1.21,.44,.05,.006)
+ # Two pins on the north jamb and the keep for the bolt on the south.
+ for z in (.52,1.86):
+  f.turn('iron',-.57,.72,[(z-.09,.034),(z+.09,.034)],8)
+  B('iron',-.69,.705,z,.25,.05,.07,.006)
+ B('iron',.6,.7,1.08,.07,.06,.21,.006)
+ f.socket('door',0,.466,0)
+
 def dress(f,kind):
  B=f.box
  if kind=='shaft':
@@ -410,10 +449,22 @@ def dress(f,kind):
   with wallframe(f,'S'):
    for s in (-1,1):B('oak',s*1.76,.322,1.711,.189,.261,3.415,.008)
    B('oak',0,.328,3.074,3.796,.242,.236,.011)
- elif kind in ('cell','archive'):
-  with wallframe(f,'W'):breach(f)
+ elif kind in ('cell','archive','state'):
+  with wallframe(f,'W'):
+   if kind=='state':strongroom(f)
+   else:breach(f)
+  if kind=='state':
+   with wallframe(f,'S'):
+    # Raised seat for one strongbox, drained at the wall.
+    B('patina',.62,.632,.071,1.62,.78,.142,.016,True)
+    B('basalt',.62,.305,.19,1.62,.126,.38,.011)
+   with wallframe(f,'N'):
+    # A built bed place. The state prisoner had no pallet on the floor.
+    B('oldstone',-.55,.652,.215,2.21,.82,.43,.014,True)
+    B('freestone',-.55,.662,.468,2.27,.861,.085,.012,True)
+    for s in (-1,1):B('patina',-.55+s*1.02,.662,.214,.185,.872,.428,.011)
   with wallframe(f,'E'):
-   if kind=='cell':
+   if kind in ('cell','state'):
     # A barred vent, a deep sill, and fixed iron eyes let into the lime.
     B('quarry',0,.269,2.222,1.21,.081,.952)
     for s in (-1,1):
@@ -426,7 +477,7 @@ def dress(f,kind):
      B('iron',s*1.45,.28,1.371,.193,.104,.339,.015)
      f.beam('iron',(s*1.45,.313,1.39),(s*1.45,.481,1.39),.063,rounds=7)
      hoop(f,s*1.45,.451,1.288,.114,.024)
-    f.socket('pallet',1.694,2.156,.018,pi/2)
+    if kind=='cell':f.socket('pallet',1.694,2.156,.018,pi/2)
    else:
     B('plaster',0,.265,1.578,3.878,.114,2.619,.018)
     for j in range(7):B('patina',(j-3)*.622,.478,1.494,.129,.386,2.167,.011)

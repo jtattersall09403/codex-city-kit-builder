@@ -72,7 +72,7 @@
   "Dyer": ["Cloth dyeing", [["dye vats", "rinse bench"], ["folding board", "family room"]], "Seat vats in a lined ground bay. Vent steam beside the blank party end below the upper folding room.", "Check dry passage to Linen arch and the external pipe against the sill. Keep the rear service roof open below."],
   "Giovesse hut 1": ["Plank-lined guest hut", [["free bedroll", "table", "shielded hearth"]], "Use cypress floor planks inside the reed lean-to. Put a fireback on independent posts away from the woven skin.", "Reach both sides of the bedroll after ascending the 0.54 m rise. Check the hearth shield against the scarp."],
   "Giovesse hut 2": ["Keykeeper's shelter", [["key rail", "household pallets", "guide desk"]], "Use the long back plate for a dry key recess without loading the crumbling keep.", "Test key retrieval while visitors wait at the exterior bench and preserve the short sleeping aisle."],
-  "Giovesse hut 3": ["Yam growers and diggers", [["washed tools", "yam rack", "sleep platform"]], "Brace the returning side against its own stepped cheek. Keep wet tools off the sleep platform.", "Check the rotated entrance and verify guide traffic cannot spill onto the ceremonial stair."],
+  "Giovesse hut 3": ["Yam growers and diggers", [["washed tools", "yam rack", "sleep platform"]], "Stand the back plate on its own posts against the west flank wall of the gate forework. Keep wet tools off the sleep platform.", "Check the rotated entrance and verify guide traffic cannot spill onto the gate stair."],
   "Reed lodge 1": ["Landing guide", [["route table", "family mats"]], "Tie the table to paired floor beams by the entrance. Leave the roof lashings accessible.", "Enter from the first branch carrying a pole and reach the interior side of the door."],
   "Reed lodge 2": ["Net needle maker", [["cutting block", "reed bundles", "sleep mat"]], "Bear the cutting block over a trestle post and strap reed bundles along the woven wall.", "Check a long split reed against the lintel on the diagonal approach."],
   "Reed lodge 3": ["Canoe cloth repair", [["sail spread", "stitch rail", "folding cot"]], "Tie the sewing rail to two timber ribs across the widest dry strip.", "Unfold the working panel while retaining a clear exit to the ropewalk."],
@@ -111,8 +111,8 @@
  },
  "otherFields": ["host", "mode", "use", "zonesByLevel", "construction", "test"],
  "other": {
-  "Giovesse": ["Giovesse", "hatch", "Giovesse undercroft", [["hatch landing", "stair head"], ["abandoned post", "gallery", "remand cells", "isolation cells", "grille passage", "cistern walk", "release court", "dead sluice", "records"]], "Set the ladder landing 3.8 m below the hatch at 14.159 m. Two alternative 16-step flights drop 2.88 m to the lower gaol at 11.279 m. Keep the dry route clear of the cistern.", "Walk a follower around the loop in both directions. Check the return marker beneath the hatch and keep the tower room distinct."],
-  "Giovesse tower": ["Giovesse", "proposed", "Tavia's former prison", [["abandoned landing"], ["Tavia's cell", "gaoler's chest"]], "Select a surviving tower and measure the approach before cutting an entry. Preserve a skyward stair to the historic cell.", "Inspect the gaoler's chest access and verify the cell is above the bailey. No tower door is currently assigned."],
+  "Giovesse": ["Giovesse", "hatch", "Giovesse undercroft", [["hatch landing", "stair head"], ["abandoned post", "gallery", "remand cell", "Tavia's cell", "gaoler's chest", "grille passage", "cistern walk", "release court", "dead sluice", "records"]], "Set the ladder landing 3.8 m below the hatch at 14.159 m. Two alternative 16-step flights drop 2.88 m to the lower gaol at 11.279 m. Keep the dry route clear of the cistern. Wall up the inspection arch east of the hall around one 1.2 m doorway for Tavia's cell. Build the bed place and the strongbox seat in stone.", "Walk a follower around the loop in both directions. Open the rusted door from the hall, reach the gaoler's chest and retreat by either flight. Check the return marker beneath the hatch."],
+  "Giovesse tower": ["Giovesse", "proposed", "Surviving ward tower", [["abandoned landing"], ["roofless lookout"]], "Keep the tower exterior exactly as built. Tavia's cell and the gaoler's chest are in the gaol below the court hatch. The tower holds no prison and no reward.", "Check the tower still dominates the common from Castle Road. No tower door is currently assigned."],
   "Watch": ["Watch", "open", "South Watch drum", [["arch threshold", "sheltered drum", "spiral", "broken lantern", "pier"]], "Keep the tower open and the upper landing accessible. Reserve the upper lookout for the smugglers’ boss.", "Walk from the pier to the lantern, then down to the remote hatch. Leave the stair niche unlit."],
   "South Watch": ["Watch", "hatch", "South Watch cellar", [["ladder landing", "descent"], ["crossing", "post", "conduit", "inner cache"]], "The shaft lands 4.2 m below the hatch. Six steps drop another 1.02 m to the inner room below the tower.", "Test the public approach, concealed entry past the post and return to the hatch. Verify cache clearance with the chest open."],
   "Arena": ["Arena", "open", "Civic arena", [["sand floor", "spectator ring", "east and west exits"]], "Keep radial bearings and through gates above any deeper fighting hall.", "Trace both public exits at spectator load and check overhead terrain clearance above the clandestine route."],
@@ -168,7 +168,7 @@
   ["gideon", 16, "cooking-pot", "Bathhouse", "hearth", "Accessible inn hearth"],
   ["gideon", 17, "coach-stop", "East", "carters", "East gate coach routes"],
   ["gideon", 18, "trader-spells", "Company", "mage counter", "Destruction and Conjuration through Adept"],
-  ["giovesse", 0, "boss-chest", "Giovesse tower", "gaoler's chest", "Tavia's former tower cell"],
+  ["giovesse", 0, "boss-chest", "Giovesse", "gaoler's chest", "Tavia's old cell in the gaol below the court hatch"],
   ["giovesse", 1, "free-bed", "Giovesse hut 1", "free bedroll", "One accessible bed in a plank-lined hut"],
   ["giovesse", 2, "harvest-common", "Giovesse common", "yam beds", "Yams and swamp fungus on castle walls"]
  ],
@@ -206,7 +206,7 @@
    ["gate-side passenger kerb", ["coach travel marker", "carter", "cart reference"], ["carter", "traveller", "waiting passenger"], "Keep arrival and passenger staging outside turning and draft-animal paths."],
    ["Company consultation counter and locked partition", ["Company mage", "spell inventory"], ["mage", "client"], "Test access while the strongroom is locked and allow an independent clerk route."]
   ],
-  "giovesse": [["reinforced floor bay in the tower cell", ["gaoler chest container"], ["player", "follower"], "Check lid opening, activation and backwards movement clear of the stair edge."], ["dry floorboards behind the fire screen", ["free bedroll"], ["sleeper", "resident"], "Leave the wake side and access to the door open while another resident passes."], ["raised earth beds and dressed wall pockets", ["yam harvest references", "fungus harvest references"], ["gatherer"], "Check harvest reach from both ground surfaces without routing onto loose battlements."]]
+  "giovesse": [["stone strongbox seat against the south wall of Tavia's cell", ["gaoler chest container"], ["player", "follower"], "Check lid opening and activation from the north side with the rusted door swung against the north jamb and a follower inside the cell."], ["dry floorboards behind the fire screen", ["free bedroll"], ["sleeper", "resident"], "Leave the wake side and access to the door open while another resident passes."], ["raised earth beds and dressed wall pockets", ["yam harvest references", "fungus harvest references"], ["gatherer"], "Check harvest reach from both ground surfaces without routing onto loose battlements."]]
  },
  "furnishingFields": ["zone", "gameReferences", "actorPositions", "sweep"],
  "furnishings": {
@@ -228,7 +228,7 @@
   "Giovesse hut 2": ["household pallets", ["bedrolls", "locked key container"], ["keeper", "visitor"], "Keep the keys reachable without crossing a sleeping marker."],
   "Giovesse hut 3": ["yam rack", ["produce container", "sleeping mat"], ["grower"], "Check the short reach between wet tools and the mat."],
   "South Watch": ["inner cache", ["locked chest", "quest contents"], ["visitor", "sentry"], "Check the lid and access to the chest and keep the bypass available. Place quest contents as separate game references."],
-  "Giovesse": ["remand cells", ["rusted cell doors"], ["visitor", "follower"], "Keep follower recovery space beyond each gate and leave the hatch landing clear of future encounters."],
+  "Giovesse": ["Tavia's cell", ["rusted cell door", "rusted remand and records gates"], ["visitor", "follower"], "Keep follower recovery space beyond the door and each gate. Leave the hatch landing clear of future encounters."],
   "Ruction Ring": ["fighting pit", ["duel start markers", "yield marker"], ["novice", "challenger", "second"], "Check opposite arrivals and clear both retreat lanes."],
   "Soulrest coaster": ["captain's berth", ["berth furniture", "storage container"], ["captain"], "Check bed entry below the sloping cabin sides."],
   "Coaster hold": ["cargo dunnage", ["cargo containers"], ["porter", "follower"], "Test lid clearance beneath the curved frames."],

@@ -187,9 +187,58 @@ def court(f):
    v=f.r.random()
    m=settled_flags.single('splash' if v<.68 else 'patina' if v<.76 else 'damp')
    f.loft(m,[[(x,y,-.035) for x,y in pg],[(x,y,z-.024) for x,y in pg],[(*((np.array([x,y])-mid)*.822+mid),z+f.r.uniform(-.009,.009)) for x,y in pg]])
+def yambed(f,L=3.4,W=2.0):
+ """A squatter's yam bed. Origin at the middle on the grade, ridges along Y.
+ The kerb is robbed castle stone laid dry. Each ridge carries staked vines."""
+ if not (2.4<=L<=5.2 and 1.4<=W<=2.6):raise ValueError('a yam bed is one reach wide and a few strides long')
+ from fibre_stock import vine,blade
+ B=f.box;r=f.r
+ # Dry kerb in robbed ashlar and rubble, no two stones alike.
+ for side,span,fixed in ((0,L,-W/2),(0,L,W/2),(1,W-.5,-L/2),(1,W-.5,L/2)):
+  t=-span/2
+  while t<span/2-.12:
+   n=min(r.uniform(.34,.78),span/2-t)
+   if span/2-t-n<.2:n=span/2-t
+   h=r.uniform(.2,.34);d=r.uniform(.2,.3);m='patina' if r.random()<.3 else 'oldstone'
+   c=t+n/2;j=r.uniform(-.025,.025)
+   if side:B(m,c,fixed+j,h/2-.05,n-.02,d,h,.03)
+   else:B(m,fixed+j,c,h/2-.05,d,n-.02,h,.03)
+   t+=n
+ f.hit(0,0,.12,W+.3,L+.3,.34)
+ B('earth',0,0,.05,W-.2,L-.2,.2,.02)
+ rows=3 if W>=1.8 else 2;pitch=(W-.5)/rows
+ for i in range(rows):
+  x=(i-(rows-1)/2)*pitch
+  rings=[]
+  for t in np.linspace(-1,1,5 if f.lod else 15):
+   y=t*(L/2-.24);k=max(.25,1-abs(t)**6)
+   hi=.2*k*(1+.12*sin(3.1*y+i))
+   rings.append([(x+pitch*.47*cos(u)*(1+.05*sin(4*y+i)),y,.12+hi*max(0,sin(u))) for u in np.linspace(0,pi,4 if f.lod else 8)])
+  f.loft('earth',rings)
+  hills=max(2,round((L-.9)/.82))
+  for j in range(hills):
+   y=(j-(hills-1)/2)*(L-.9)/(hills-1)+r.uniform(-.06,.06)
+   top=r.uniform(1.35,1.82);lean=r.uniform(-.09,.09),r.uniform(-.09,.09)
+   foot=(x,y,.16);head=(x+lean[0],y+lean[1],top)
+   timber(f,foot,head,.024,'drift',.012)
+   if f.lod and j%2:continue
+   # One twining shoot a stake. The leaves stand on the stem nodes.
+   turns=r.uniform(2.2,3.1);phase=r.random()*tau;n=7 if f.lod else 15
+   path=[]
+   for q in range(n):
+    t=q/(n-1);a=phase+turns*tau*t;rad=.045+.02*sin(5*t)
+    path.append((x+lean[0]*t+rad*cos(a),y+lean[1]*t+rad*sin(a),.3+(top-.42)*t))
+   path=[(x+.05*cos(phase),y+.05*sin(phase),.2)]+path
+   vine(f,path,.011)
+   for q,p in enumerate(path[1:]):
+    if f.lod and q%2:continue
+    with f.at(*p,a=phase+turns*tau*q/(n-1)+r.uniform(-.5,.5)):
+     blade(f,r.choice(['leaf','leaf','moss']),r.choice([-1,1]),r.uniform(.05,.085),r.random()*tau,broad=True)
 def register_parts(lib):
  lib['ReedCourt']=court
  lib['Runoff']=runoff
+ lib['YamBed']=yambed
+ lib['YamRow']=lambda f:yambed(f,4.4,2.2)
 def place(lib,at,reserve,homes,rect):
  register_parts(lib)
  import register
@@ -205,15 +254,19 @@ def place(lib,at,reserve,homes,rect):
  C('Ivy',-5.818,-11.046,7.367,0,.838,1,1.169)
  C('Runoff',-16.518,-16.712,.026)
  C('Runoff',-11.302,-16.712,.026,0,.677)
- C('Creeper',-3.62,-20.737,4.694,0,.748,1,.914)
+ C('Creeper',-2.95,-21.44,4.694,0,.748,1,.914)
+ # Yam beds on the open earth clear of the tower foot, kerbed with stone robbed from the fallen parapet.
+ C('YamRow',-21.3,-16.9,-.1)
+ C('YamBed',11.6,-13.6,-.1,pi/2)
  reserve(rect(x,y,14.17,10.67,0),13.2)
- # Two along the battered curtain and one returning along the stair cheek.
- for j,(u,v,a,w,d,r,s) in enumerate([(-13.067,-10.848,0,5.084,4.138,1.93,1),(-8.015,-10.797,0,5.020,3.372,1.613,0),(-3.067,-18.072,-pi/2,4.948,3.288,1.578,-1)]):
+ # Two along the battered curtain and one against the west flank of the gate forework.
+ for j,(u,v,a,w,d,r,s) in enumerate([(-13.067,-10.848,0,5.084,4.138,1.93,1),(-8.015,-10.797,0,5.020,3.372,1.613,0),(-3.798,-18.472,-pi/2,4.948,3.288,1.578,-1)]):
   name='Giovesse hut '+str(j+1);x,y=cx+u,cy+v
-  A=at(x,y,a,name,13.2);key=house(A,w,d,r,s,j==2,lib)
+  A=at(x,y,a,name,13.2);key=house(A,w,d,r,s,False,lib)
   for sign in [-1,1]:
    if sign==1 and j==1:continue
-   A('Ivy',sign*(w*.5-.277),.036,3.747+r,0,.498,1,.911)
+   # The flank wall is a fifth thinner than the curtain behind the first two.
+   A('Ivy',sign*(w*.5-.277),.172 if j==2 else .036,3.747+r,0,.498,1,.911)
   c=[x+sin(a)*d/2,y-cos(a)*d/2,13.2]
   reserve(rect(*c[:2],w,d,a),13.2)
   homes.append(dict(name=name,centre=c,yaw=a,bays=[w/3.2,d/3.2],levels=1,doors=[[x+sin(a)*(d+.081),y-cos(a)*(d+.081),13.74,a]],**(dict(party=dict(run="Giovesse scarp",slot=j)) if j<2 else {}),style=['reed-lean-to'],bearing=[x,y,13.2],kit=key))
