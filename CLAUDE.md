@@ -25,6 +25,6 @@ Keep the exterior review open. Develop matched interiors where the footprint, fl
 
 Before designing any dungeon, cellar, hideout or other quest-linked interior, run python review/quest_brief.py with the place name and follow [the dungeon guide](skills/authoring/guide-dungeons.md). Meet each recorded promise or report it open.
 
-Every Skyrim SE export is packed and read back by default (src/pack.py, with policy in cities/<city>/pack.json). Run it on the final integrated build. After an accepted rebuild run python src/pack.py --check --record and store the budget. Use --modular only for editing. Read [performance](docs/performance.md) before changing export, distant models or lamps.
+Every Skyrim SE export is packed and read back by default (src/pack.py, with policy in cities/<city>/pack.json). Run it on the final integrated build. After an accepted rebuild run python src/pack.py --check --record and store the budget. Use --modular only for editing. Generate object LOD from the staged LOD folder, never from the mid-tier _lod_0 models in Data. Read [performance](docs/performance.md) before changing export, distant models or lamps.
 
 Use permanent structure and fitted joinery. Reserve equipment, container and furniture footprints, actor access and the full animation sweep for separate Skyrim objects. Leave project IDs, inventories, ownership and gameplay behaviour unset until authored downstream. The survey and prototypes remain drafts. Report outstanding visual, navigation, performance and runtime checks.
