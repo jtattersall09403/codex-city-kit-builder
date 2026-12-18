@@ -5,6 +5,7 @@ def line(f,p,q,d=.047,drop=.16,n=8,m='cord'):
  p=np.asarray(p);q=np.asarray(q);n=2 if f.lod else n
  def pt(t):return p+(q-p)*t-[0,0,drop*4*t*(1-t)]
  for i in range(n):f.beam(m,pt(i/n),pt((i+1)/n),d,rounds=5)
+from functools import lru_cache
 def rake(t):return .27*abs(t)**4+.91*max(-t,0)**12+.14*max(t,0)**4
 def breadth(t):return (1-.949*abs(t)**2.75 if t<0 else 1-.449*t**3)
 LIGHTER_DRAFT=1.53
@@ -23,6 +24,32 @@ def rise_fraction(z,draft,deck):
    if t<.72:return draft/(deck+draft)*(.642+.078*(t-.45)/.27)
  if draft==LIGHTER_DRAFT:return (z+.635)/(deck+.635)
  return (z+draft)/(deck+draft)
+def station(L,B,draft,deck,t,s,z,delta=0):
+ u=rise_fraction(z,draft,deck)
+ if draft==LIGHTER_DRAFT and z<0 and abs(t)>.78:
+  # Fade back to the raised bow and stern beyond the end of the hold.
+  original=.635/(deck+.635)*max(0.,1+z/draft)**.232
+  u+=(original-u)*min(1.,(abs(t)-.78)/.13)
+ width=(.28+.72*max(0,sin(min(1,u*1.23)*pi/2))**.72)*breadth(t)
+ return [t*L*.5*(.861+.139*min(1,u)),s*(B*.5*width+delta),z+rake(t)*max(0,u)**1.43]
+@lru_cache(None)
+def skin(L=17.6,B=4.8,draft=.95,deck=1.39):
+ """Half breadth of the built near hull at hull-local x and z.
+
+ The planking is flat between 25 stations and 11 course lines, so the bilge
+ lies inside the smooth section. Fit linings to this surface. Zero outside it.
+ """
+ g=np.array([[station(L,B,draft,deck,t,1,z) for z in np.linspace(-draft,deck,11)] for t in np.linspace(-1,1,25)])
+ # A strake quad is not flat. Take the inner of its two diagonal splits.
+ q=np.stack([g[:-1,:-1],g[:-1,1:],g[1:,1:],g[1:,:-1]],2).reshape(-1,4,3)
+ tri=np.concatenate([q[:,[0,1,2]],q[:,[0,2,3]],q[:,[0,1,3]],q[:,[1,2,3]]])
+ a=tri[:,0,[0,2]];m=np.stack([tri[:,1,[0,2]]-a,tri[:,2,[0,2]]-a],2);inv=np.linalg.inv(m)
+ def at(x,z):
+  w=np.einsum('nij,nj->ni',inv,np.array([x,z])-a);hit=(w.min(1)>=-1e-9)&(w.sum(1)<=1+1e-9)
+  if not hit.any():return 0.
+  y=tri[hit,0,1]+((tri[hit,1:,1]-tri[hit,:1,1])*w[hit]).sum(1)
+  return float(y.min())
+ return at
 def _panel(points,side,u,v):
  # Follow the exact two triangles of a plank after its flare and rake.
  # Reversing the loop on the port side also changes its diagonal.
@@ -182,14 +209,7 @@ def hull(f,L=17.6,B=4.8,draft=.95,deck=1.39):
  n=12 if f.lod else 24;steps=np.linspace(-1,1,n+1)
  courses=np.linspace(-draft,deck,5 if f.lod else 11)
  lap=.028
- def pt(t,s,z,delta=0):
-  u=rise_fraction(z,draft,deck)
-  if draft==LIGHTER_DRAFT and z<0 and abs(t)>.78:
-   # Fade back to the raised bow and stern beyond the end of the hold.
-   original=.635/(deck+.635)*max(0.,1+z/draft)**.232
-   u+=(original-u)*min(1.,(abs(t)-.78)/.13)
-  width=(.28+.72*max(0,sin(min(1,u*1.23)*pi/2))**.72)*breadth(t)
-  return [t*L*.5*(.861+.139*min(1,u)),s*(B*.5*width+delta),z+rake(t)*max(0,u)**1.43]
+ def pt(t,s,z,delta=0):return station(L,B,draft,deck,t,s,z,delta)
  # Register each wale along its developed length. Across-grain distance
  # follows the upper edge of this board through the fore and aft rake.
  line_z=(deck-.29,deck+.059)
@@ -361,12 +381,15 @@ def launch(lib,put,at):
   A('Coaster');A('Cabin',3.671,0,1.39,-pi/2);A('Leaf',3.635,0,1.39,-pi/2);A('Rig',-1.527,0,1.39);A('Hatch',1.417,-.964,1.397)
   A('Gangway',0,2.213,1.02,0,1,.815)
   moored.append(dict(name=name,type='coaster',centre=[x,y,0],length=17.6,beam=4.8,draft=.95,door=[x+3.635,y,1.39,-pi/2],boarding=[x,y+2.1,1.39]))
-  ties(name,[((x+8.8*t,y+(2.4*breadth(t)-.199),1.39+rake(t)+.538),(X,-2.037,1.265)) for t,X in [(-.766,-108.487),(.55,-93.82)]])
- trader(-99.32,-6.512,'Soulrest coaster')
- x,y=-100.653,-20.943
+  (Y,Z),piles=berths[name]['pier'],berths[name]['piles']
+  ties(name,[((x+8.8*t,y+(2.4*breadth(t)-.199),1.39+rake(t)+.538),(X,Y,Z)) for t,X in zip((-.766,.55),piles)])
+ # Berth centres, the pier line and the two pile stations of each large hull are site data.
+ berths=site_plan('moorings.json')['hulls']
+ trader(*berths['Soulrest coaster']['centre'],'Soulrest coaster')
  name='Salt lighter'
+ x,y=berths[name]['centre'];(Y,Z),piles=berths[name]['pier'],berths[name]['piles']
  A=at(x,y,0,name,0);A('Lighter');A('Rig',-1.506,0,.917,0,.74,.74,.74);A('Hatch',1.93,0,.923);A('BoardStrip',0,1.625,.935,0,1,.511)
- ties(name,[((x+6.445*t,y+(1.83*breadth(t)-.199),.917+rake(t)+.538),(X,-18.527,1.265)) for t,X in [(-.623,-102.82),(.757,-94.154)]])
+ ties(name,[((x+6.445*t,y+(1.83*breadth(t)-.199),.917+rake(t)+.538),(X,Y,Z)) for t,X in zip((-.623,.757),piles)])
  moored.append(dict(name=name,type='lighter',centre=[x,y,0],length=12.89,beam=3.66,draft=LIGHTER_DRAFT,boarding=[x,y+1.487,.917]))
  from marshboats import install
  install(lib,put,at,moored,ties)
