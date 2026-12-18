@@ -6924,18 +6924,19 @@
     {
       "id": "L3-17",
       "level": 3,
-      "status": "paused",
+      "status": "active",
       "title": "Check browser detail and memory",
       "area": "Explorer",
-      "finding": "Some cold texture plans leave room detail one mip below the warm-load plan.",
-      "next": "Test corrected map-width budgeting, motion LOD, lighting, dirt control and deep links on mobile and desktop.",
+      "finding": "Cold and warm map plans agree on desktop and phone. Desktop rooms hold 22 of 54 maps one mip under the resolved width at the 448 MiB budget. Portrait phones show a hard horizon line.",
+      "next": "Settle the portrait horizon, decide the desktop room budget on real GPU memory, and repeat the probe on a hardware GPU and a phone.",
       "accept": "No missing textures, unnecessary detail loss or stale previews under measured budgets.",
       "requires": [
         "L1-12"
       ],
       "tested": true,
       "evidence": [
-        "Browser lighting and 61 room grids tested. Candidate map budget matches 64 warm plans."
+        "Browser lighting and 61 room grids tested. Candidate map budget matches 64 warm plans.",
+        "Real-browser probe on desktop and phone: five pages, deep links, rooms, cold against warm plans, and dirt, light and orbit undo all pass. Gallery link now needs its catalogue."
       ],
       "links": [
         {
@@ -6945,11 +6946,50 @@
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "Smithy room, desktop",
+          "href": "L317dd6e5708a5b5.jpg"
+        },
+        {
+          "label": "Rooms and close-up, phone",
+          "href": "L317c03ab65e2fcf.jpg"
+        },
+        {
+          "label": "Portrait horizon",
+          "href": "L31725c749ec9ec3.jpg"
         }
       ],
       "gates": [
         "atlas"
-      ]
+      ],
+      "milestone": {
+        "reviewer": "Claude site review explorer",
+        "score": 88,
+        "result": "stage readiness",
+        "majorOpen": false,
+        "measurement": "Headless Chromium (software GL), other hosts blocked, 1440x900 desktop and Pixel 7 phone, local atlas. All five pages plus deep links: 0 console faults, 0 failed requests and 0 missing or short maps in the final runs. Cold load equals the settled warm plan for #FishBed, #room/SmithyShop/Shop and #room/Home20/Hearth over two warm rounds on both devices (0 maps lower either way). Map memory 447/448 MiB desktop and 223/224 MiB phone at the close-up and in rooms; 128 MiB at the overview. Geometry 88/192 MiB desktop, 80/80 MiB phone with 2 pieces at distant detail at #FishBed. Dirt off/1x/2x, light, orbit and view return each change the frame and each undo returns the identical frame and plan on desktop (#room/SmithyShop/Shop, #Huddle) and phone (#FishBed, #room/SmithyShop/Shop). Budget-held maps on desktop: 20 of 109 at #FishBed and 22 of 54 in the smithy (20 one mip, 2 two mips under the resolved width), 0 at #Huddle. Register 5,971 records, interior filter 343, work 59 rows, L3-17 opens by link.",
+        "comparison": "Cold sessions compared with two warm revisits in one session per device; frames compared by hash before and after each control. The recorded one-mip room shortfall is not a cold/warm difference: it is the same in both and comes from the 448 MiB budget. The explorer offered a Gallery link with no still catalogue behind it; fixed in viewer_manifest.py and tested. Images show the smithy room, Giovesse huts and Fish Court close-up on desktop, two rooms and the close-up on phone, and the phone pages.",
+        "remaining": "Portrait phones show a hard horizon line where fogged water meets the darker sky. Decide whether desktop rooms deserve a larger map budget on real GPU memory figures. Repeat on a hardware GPU and a real phone; only software GL was available. One desktop warm run lost three map fetches while every request was intercepted on a loaded host; not reproduced in two reruns. Register previews are all unseen in this build, so preview staleness could only be checked as no broken images. Motion LOD measured only as unchanged pixel ratio and plan across an orbit.",
+        "scope": "479ebe6505f7011e52b45513bf6b6a526f65a1b16e2eedf833d74adf196b0b8d",
+        "inputs": {
+          "atlas/texture-stream.js": "9404d727da72a7072461e0ea17d1fe4e407b345f8882da740990ff4e28ac9cc9",
+          "atlas/geometry-stream.js": "b8e3dab80807e391e88e8809517d6ea9e9f7c6a380ce6220e8e3a7499b7de79a",
+          "atlas/main.js": "b31bf215126c9e031730d3187e4408097a0ffc4c11fb0ee8b31be8f45384c038",
+          "atlas/room-explorer.js": "2fa8629c65eb4b08012a516c3a1a217ef80d3c6022cbb94cabe937450e1fa7bf",
+          "src/viewer_manifest.py": "d6858225aeeef7c1db55e8ed1632358c6bf01d14be39547b583eede7f78eba18"
+        },
+        "evidence": {
+          "Review/Physical/L3-17/225816ce929f2f8a983687988ad8b97b29efa2ec9f58e168ad327590c88483d1-l3-17-browser-measurements.json": "225816ce929f2f8a983687988ad8b97b29efa2ec9f58e168ad327590c88483d1",
+          "Review/Physical/L3-17/dd6e5708a5b5e77421e4f5c5d2c3658cf3876e7267552cd42de7b3c7d834d7e8-l3-17-desktop-room-smithy.jpg": "dd6e5708a5b5e77421e4f5c5d2c3658cf3876e7267552cd42de7b3c7d834d7e8",
+          "Review/Physical/L3-17/7a1ff7c4fddc76a42a3c3354663cb4c7a2a7bd26dd0a5fdf875172af556195cd-l3-17-desktop-huddle.jpg": "7a1ff7c4fddc76a42a3c3354663cb4c7a2a7bd26dd0a5fdf875172af556195cd",
+          "Review/Physical/L3-17/dd7c82519ad24c1f74c7793e8654b56316dcc0d1b04af1fae05082807aef5215-l3-17-desktop-fishbed.jpg": "dd7c82519ad24c1f74c7793e8654b56316dcc0d1b04af1fae05082807aef5215",
+          "Review/Physical/L3-17/c03ab65e2fcfad1d53d40dd98ec8aed35826d00ed997ce3a21608083d554baf7-l3-17-phone-rooms.jpg": "c03ab65e2fcfad1d53d40dd98ec8aed35826d00ed997ce3a21608083d554baf7",
+          "Review/Physical/L3-17/d2e86061b121a02abbf89ccd56e393536b5e02466fc6aa83e7cbed3c1760d91a-l3-17-phone-pages.jpg": "d2e86061b121a02abbf89ccd56e393536b5e02466fc6aa83e7cbed3c1760d91a",
+          "Review/Physical/L3-17/25c749ec9ec337d7941a9fea35f7a60d2d28ec65dbae22619b40a7d0e5ef66b6-l3-17-phone-south-horizon.jpg": "25c749ec9ec337d7941a9fea35f7a60d2d28ec65dbae22619b40a7d0e5ef66b6"
+        }
+      },
+      "reviewReceipt": "dde0fc76a600886fa23423cd15b721e7bed186283b0776620d90c1d765efa7a8"
     },
     {
       "id": "L3-18",
