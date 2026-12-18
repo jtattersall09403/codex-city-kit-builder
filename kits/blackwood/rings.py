@@ -185,15 +185,16 @@ def rails(f):
  for j in range(7):
   x=(j-3)*.28;f.beam('iron',(x,2.46,1.92),(x,2.232,1.954),.039,rounds=6)
   hoop(f,x,2.245,1.878,.078,.019,'iron',pi/2)
-def guard(f):
- # A spectator rail fixed to the second step, set back from the sand.
- for x in (-.71,.71):f.box('oak',x,-8.957,.966,.106,.137,1.167,.007)
- for x in (-.71,.71):f.box('iron',x,-8.957,1.435,.169,.161,.101,.008)
- f.box('oak',0,-8.957,1.529,1.598,.177,.153,.012)
- f.box('oak',0,-8.957,.862,1.584,.105,.129,.009)
+def guard(f,r=8.36):
+ # A spectator rail on the podium edge of the walk. One length spans the sector chord.
+ u=r/8.957
+ for x in (-.71*u,.71*u):f.box('oak',x,-r,.966,.106,.137,1.167,.007)
+ for x in (-.71*u,.71*u):f.box('iron',x,-r,1.435,.169,.161,.101,.008)
+ f.box('oak',0,-r,1.529,1.598*u,.177,.153,.012)
+ f.box('oak',0,-r,.862,1.584*u,.105,.129,.009)
  for s in [-1,1]:
-  f.beam('oak',(s*.65,-8.962,.872),(0,-8.962,1.502),.091,.083,.006)
- f.hit(0,-8.957,1.03,1.559,.161,1.113)
+  f.beam('oak',(s*.65*u,-r-.005,.872),(0,-r-.005,1.502),.091,.083,.006)
+ f.hit(0,-r,1.03,1.559*u,.161,1.113)
 def vent(f):
  f.slab('shadow',[(.529*cos(a),1.613+.421*sin(a)) for a in np.linspace(0,pi,11)]+[(-.529,1.169),(.529,1.169)],-13.568,.053)
  f.arch('patina',0,-13.568,1.602,.547,.119,.131,9,.426)
@@ -202,6 +203,64 @@ def vent(f):
   f.beam('iron',(x,-13.632,1.117),(x,-13.632,2.086-.041*(j-2)**2),.052,.05,.003)
  f.box('patina',0,-13.62,1.149,1.452,.317,.162,.013)
  f.box('iron',0,-13.666,1.657,1.215,.061,.067,.007)
+SERVICE=((9.795,10.566,.359),(10.566,11.337,.827),(11.337,12.108,1.288),(12.108,12.879,1.747))
+SEATING=dict(rows=5,gates=(9,27),stairs=None,stairWidth=1.4,service=24)
+def seating(plan=None):
+ """Seating terms of a ring from its site plan, with the kit defaults for a new city.
+
+ `rows` share the fixed bank depth. `gates` are the open sectors. `stairs` are the
+ spectator stair sectors, by default the sector two beyond each gate. `stairWidth` is
+ the least clear width a stair sector must give. `service` is the sector whose yard
+ stair runs under the outer rows, or null.
+ """
+ if plan is None:plan=site_plan('arena.json')
+ seat={**SEATING,**plan.get('seating',{})}
+ if set(seat)-set(SEATING):raise ValueError('unknown seating term')
+ gates=tuple(seat['gates']);n=seat.get('sectors',36)
+ stairs=tuple(seat['stairs']) if seat['stairs'] is not None else tuple((g+2)%n for g in gates)
+ return dict(rows=seat['rows'],gates=gates,stairs=stairs,width=seat['stairWidth'],service=(seat['service'],SERVICE) if seat['service'] is not None else None)
+def railless(n,gates,stairs):
+ """Sectors with no podium rail: each gate, both its flanks and every spectator stair."""
+ return {(g+d)%n for g in gates for d in (-1,0,1)}|{s%n for s in stairs}
+def terrace(f,i,*,n=36,rows=5,inner=8.25,outer=12.88,rise=.37,first=.4775,gates=(9,27),stairs=None,width=1.4,aisle=2.21,service=(24,SERVICE)):
+ """Seating rows of one ring sector, in the sector frame.
+
+ Row zero is the standing walk behind the podium rail. Each row is deep enough for
+ a walking body. The sector beside each gate flank is a stair of half steps, with
+ two steps down to the sand across it and the flank. Rows over the service stair
+ keep its soffit.
+ """
+ k=2*math.tan(pi/n);depth=(outer-inner)/rows
+ if depth<.9 or not .3<=rise<=.4 or rows<2:raise ValueError('rows need 0.9 m depth and a rise a walker can take')
+ side=1 if any((i-g)%n==1 for g in gates) else -1 if any((g-i)%n==1 for g in gates) else 0
+ if stairs is None:stairs=[(g+2)%n for g in gates]
+ stair=i%n in stairs
+ if stair and (side or i%n in gates or inner*k*1.0114<width):raise ValueError('a spectator stair needs a whole free sector of the asked width')
+ under=service and abs(i-service[0])<=1;sign=i-service[0] if under else 0
+ def span(r):
+  cut=max(0,aisle/2-r*k*.4858) if side else 0
+  return side*cut/2,r*k*1.0114-cut,cut
+ bottom=-.1555
+ if under and sign:
+  for m,(a,b,low) in enumerate(service[1]):
+   r=(a+b)/2;inset=1.09-m*.064
+   f.box('oldstone',sign*inset*.5,-r,low*.5-.04,r*k*1.0114-inset,.79,low+.11,.012,True)
+ for j in range(rows):
+  a=inner+j*depth;r=a+depth/2;top=first+j*rise
+  x,w,cut=span(r)
+  cuts=[a,*[q for q,_,_ in service[1] if a<q<a+depth],a+depth] if under else [a,a+depth]
+  for u,v in zip(cuts,cuts[1:]):
+   low=max([l for q,e,l in service[1] if q<(u+v)/2<=e],default=bottom) if under else bottom
+   if top-low<.2:raise ValueError('row too thin over the service stair')
+   f.box('oldstone',x,-(u+v)/2,(top+low)*.5,w,v-u+.01,top-low,.012,True)
+  if j and not stair:f.box('cedar',x,-(a+depth-.27),top+.0255,r*k*1.0058-cut,.46,.075,.009)
+  if side:f.box('patina',x-side*(r*k*.5029-.093-cut*.5),-r,top+.0045,.194,depth+.015,.164,.014)
+  if stair and j<rows-1:f.box('oldstone',0,-(a+depth*.75),top+rise/4,w,depth/2+.01,rise/2,.012,True)
+ if stair or side and any((i+side)%n==q for q in stairs):
+  # Two steps rise from the sand to the walk across the flank and the stair sector.
+  for step,h in ((0,first*2/3),(1,first/3)):
+   r=inner-.16-.32*step;x,w,cut=span(r)
+   f.box('oldstone',x,-r,(h+bottom)*.5,w,.33,h-bottom,.012,True)
 def screen(f,reach):
  """Radial brick screen from the left pilaster of a sector to another wall at this radius.
 
