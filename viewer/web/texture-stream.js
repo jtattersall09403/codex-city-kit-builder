@@ -26,8 +26,9 @@ const colors={map:[163,140,113,255],normalMap:[128,128,255,255],roughnessMap:[18
 const mib=1024*1024;
 const bytes=n=>Math.ceil(n*n*4*4/3); // RGBA8 and mip chain
 const sizeFor=p=>Math.max(256,2**Math.ceil(Math.log2(p)));
-function placeholder(slot){
- const t=new T.DataTexture(new Uint8Array(colors[slot]),1,1);
+function placeholder(slot,name){
+ const empty=name==='leafcards'&&slot==='map';
+ const t=new T.DataTexture(new Uint8Array(empty?[0,0,0,0]:colors[slot]),1,1);
  if(slot==='map')t.colorSpace=T.SRGBColorSpace;
  t.needsUpdate=true;return t;
 }
@@ -48,20 +49,31 @@ export function createTextureStream(renderer,materials,schedule,updateStatus,res
  const pixels=new Uint8Array(192*128*4);
  const entries=[],probes=[],values=Object.values(materials);
  for(const [index,[name,material]] of Object.entries(materials).entries()){
-  probes.push(new T.ShaderMaterial({vertexShader,fragmentShader,uniforms:{id:{value:index+1},ratio:{value:ratio}}}));
+  probes.push(new T.ShaderMaterial({vertexShader,fragmentShader,uniforms:{id:{value:index+1},ratio:{value:ratio}},side:material.side}));
+  if(material.userData?.stain)continue;
   for(const [slot,suffix] of [['map',''],['normalMap','_n'],['roughnessMap','_r']]){
    if(name==='tidal'&&slot!=='normalMap')continue;
    const repeat=name==='tidal'?[250,187]:name==='silt'&&slot!=='map'?[245,245]:[1,1];
    const file=(name==='tidal'?'wash':name)+suffix+'.webp';
-   material[slot]=placeholder(slot);
+   material[slot]=placeholder(slot,name);
    const hint=response[name==='tidal'?'wash':name]?.mapSizes?.[file];
    entries.push({name,material,index,slot,repeat,file,native:Number.isInteger(hint)&&hint>0?hint:0,width:0,target:0,busy:false,error:false});
   }
  }
+ // Stained cuts use a single resident copy of the substrate maps.
+ const aliases=[];
+ for(const [i,m] of values.entries()){
+  if(!m.userData?.stain)continue;
+  const carrier=materials[m.userData.stain.substrate];
+  if(!carrier)throw new Error('Missing stain substrate');
+  aliases.push([i,values.indexOf(carrier)]);
+  for(const slot of ['map','normalMap','roughnessMap'])
+   Object.defineProperty(m,slot,{get:()=>carrier[slot],configurable:true});
+ }
  let signature='',timer,active=0,lost=false,epoch=0,pending=false,finished=0,total=0,slow=false;
  function release(entry){
   entry.material[entry.slot].dispose();
-  entry.material[entry.slot]=placeholder(entry.slot);
+  entry.material[entry.slot]=placeholder(entry.slot,entry.name);
   entry.width=0;
  }
  async function load(entry){
@@ -128,6 +140,10 @@ export function createTextureStream(renderer,materials,schedule,updateStatus,res
  }
  function plan(counts,span,visible){
   lastDemand=[counts,span,visible];rebalance=false;
+  for(const [alias,base] of aliases)if(visible.has(alias)){
+   visible.add(base);
+   counts[base]=Math.max(counts[base],counts[alias]);span[base]=Math.max(span[base],span[alias]);
+  }
   const wanted=[];
   for(const e of entries){
    e.target=0;

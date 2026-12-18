@@ -1,6 +1,7 @@
 """Arcaded quay walk, stair stack and raised harbour watch. Metres."""
 from fabric import *
 from streets import gallery_order,hip
+from development import cap_profile
 from functools import partial
 
 def framed_hip(f,count):
@@ -14,13 +15,19 @@ def framed_hip(f,count):
     f.box('oak',0,0,3.93,3.2,.581,.151,.015)
  with f.at(z=lift):_truss(f,count,lift)
 
+def _nail(f,a,b,w,n):
+ if getattr(f,'profile','source')=='game':
+  from polish import stud
+  return stud(f,'iron',a,b,w,16,compact=True)
+ return f.beam('iron',a,b,w,rounds=n)
+
 def _truss(f,count,lift):
  # A transverse tie bears on each pair of heads, with struts to the hip deck.
  w=count*3.2+1.16
  ridge=w-4.637
  # Lower 31 degree tile pitch. Preserve the head of the wall plate.
  rise=1.403
- hip(f,w,4.637,.192,rise,ridge)
+ hip(f,w,4.637,.192,rise,ridge,lined=True)
  # Equal-pitch hips. The metal saddle covers all three roll terminations.
  for end in (-1,1):
   e=end*w/2;r=end*ridge/2;post=e-.58*end
@@ -31,7 +38,7 @@ def _truss(f,count,lift):
    f.box('ivory',post+end*.143,side*1.212,.036,.29,.615,.211,.014)
    if not f.lod:
     f.box('iron',e-end*.048,side*2.271,.016,.224,.273,.161,.009)
-    f.beam('iron',(e,side*2.382,.018),(e,side*2.436,.018),.074,rounds=10)
+    _nail(f,(e,side*2.382,.018),(e,side*2.436,.018),.074,10)
   f.beam('oak',(e,0,.015),(r,0,rise-.005),.166,.187,.014)
   with f.at(z=rise-1.679):
    f.turn('patina',r,0,[(1.772,.165),(1.83,.285),(1.896,.28),(2.036,.208),(2.107,.111)],14)
@@ -84,9 +91,9 @@ def _truss(f,count,lift):
      x=-w/2+.26+i*.53
      # Scarfed drops finish the common hip roof's 530 mm-spaced rafter tails.
      with f.at(x,0,0,a=-pi/2):
-      f.slab('drift',[(1.95,-.043),(2.117,-.128),(2.187,-.215),(2.337,-.215),(2.398,-.183),(2.398,-.05),(2.213,-.021)],0,.153)
+      f.slab('drift', cap_profile([(1.95,-.043),(2.117,-.128),(2.187,-.215),(2.337,-.215),(2.398,-.183),(2.398,-.05),(2.213,-.021)]),0,.153)
       f.box('oak',2.321,0,-.184,.171,.165,.094,.012)
-      f.beam('iron',(2.377,0,-.168),(2.417,0,-.168),.044,rounds=7)
+      _nail(f,(2.377,0,-.168),(2.417,0,-.168),.044,7)
 
 def watchguard(f):
  B=f.box

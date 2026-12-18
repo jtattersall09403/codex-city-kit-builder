@@ -103,3 +103,27 @@ def panels(rings):
         which=np.flatnonzero(bad)[unsafe]
         flat[which]=poly[which]
     return poly,flat
+
+
+def cap_profile(outline):
+    """Choose a common seam for two opposed triangle fans on a simple CCW cut.
+
+    The near end starts at vertex zero. The reversed cap starts at the final
+    vertex. Preserve both the outline and a valid existing seam. A deep pocket
+    without two adjacent valid pivots requires a split into several sections.
+    """
+    points=list(outline)
+    if len(points)<3 or any(not np.isfinite(p).all() or len(p)!=2 for p in points):
+        raise ValueError('Expected finite 2D profile')
+    def fan(i):
+        ring=points[i:]+points[:i]
+        x,y=ring[0]
+        return min((u-x)*(b-y)-(v-y)*(a-x)
+                   for (u,v),(a,b) in zip(ring[1:],ring[2:]))
+    if min(fan(0),fan(-1))>1e-9:
+        return points
+    scores=[fan(i) for i in range(len(points))]
+    score,index=max((min(value,scores[i-1]),i) for i,value in enumerate(scores))
+    if score<=1e-9:
+        raise ValueError('Split the section or correct its winding before capping')
+    return points[index:]+points[:index]

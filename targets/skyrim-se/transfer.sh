@@ -1,5 +1,6 @@
 set -eu
 export OPENBLAS_NUM_THREADS=1 PYTHONPATH=../scratch/pkgs:../project:${PYTHONPATH:-}
+python src/surface_bake.py --verify
 p=$(mktemp -d "$PWD"/../scratch/transfer.XXXXXX)
 mkdir "$p/Data"
 cp -r Data/textures "$p/Data/"

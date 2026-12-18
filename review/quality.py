@@ -36,8 +36,9 @@ def coverage():
  print('Two-way issues',[(k,v['twoWay']) for k,v in results.items() if any(v['twoWay'].values())])
  return results
 def areas():
+ import finish
  from PIL import Image
- density_by_material={m: Image.open('materials/'+m+'.png').width for m in city['surfaces']}
+ density_by_material={m: Image.open('materials/'+finish.substrate(m)+'.png').width for m in city['surfaces']}
  count=Counter(k for k,*_ in city['layout'])
  rows=[]
  for l in [0,1]:

@@ -61,7 +61,7 @@ def barrel(f,w,L,rows):
   f.arch('drift',0,y,2.311,w-.108,.136,.15,15,.541)
   if not f.lod:
    # Red lacquer beds follow each rib, with two riveted bronze straps.
-   f.arch('madder',0,y,2.309,w-.123,.041,.103,15,.522,False)
+   f.arch('redcedar',0,y,2.309,w-.123,.041,.103,15,.522,False)
    for t in [pi*.183,pi*.5,pi*.817]:
     X=(w-.089)*cos(t);Z=2.307+.552*sin(t)
     with f.at(X,y,Z,axes=np.array([[sin(t),0,cos(t)],[0,1,0],[-cos(t),0,sin(t)]])):
@@ -71,7 +71,7 @@ def barrel(f,w,L,rows):
   for s in (-1,1):
    x=s*(w-.053)
    f.box('oak',x,y,1.171,.119,.163,2.342,.013)
-   f.box('madder',x-s*.058,y,1.182,.032,.112,1.781,.006)
+   f.box('redcedar',x-s*.058,y,1.182,.032,.112,1.781,.006)
    for z in (.265,.443,1.971,2.173):
     f.box('bronze',x-s*.024,y,z,.129,.177,.044,.006)
    f.beam('oak',(x,y,1.935),(s*(w-.374),y,2.663),.117,.135,.012)
@@ -94,10 +94,10 @@ def barrel(f,w,L,rows):
        f.beam('bronze',(0,-.058,z+.239),(u*.189,-.058,z+.47),.019)
       for z in (.895,1.767):B('bronze',u*.426,-.097,z,.111,.067,.109,.009)
      bloom(f,0,-.075,.273,.549,.416,'bronze')
-    for j in range(4):B('madder',(j-1.5)*.213,-.009,.399,.207,.048,.317,.007)
+    for j in range(4):B('redcedar',(j-1.5)*.213,-.009,.399,.207,.048,.317,.007)
     f.socket('daylight',0,-.245,1.47)
  for y in (0,L):
-  f.slab('madder',[roof(a) for a in np.linspace(0,pi,19)],y,.15)
+  f.slab('redcedar',[roof(a) for a in np.linspace(0,pi,19)],y,.15)
   B('oak',0,y,2.315,w*2+.111,.216,.104,.011)
   for x in (-.53,0,.53):
    f.beam('bronze',(x,y-.083,2.384),(x,y+.083,2.384),.048,rounds=7)
@@ -206,14 +206,14 @@ def cabin(f,spec):
     X=x*s*w/1.337
     B('cedar',X,L-.095,1.423,.071,.068,1.5,.008)
    for z in (.819,2.05):
-    B('madder',s*.667*w/1.337,L-.089,z,.627*w/1.337,.038,.122,.002)
+    B('redcedar',s*.667*w/1.337,L-.089,z,.627*w/1.337,.038,.122,.002)
     for x in [.428,.663,.908]:
      f.beam('bronze',(s*x*w/1.337,L-.099,z),(s*x*w/1.337,L-.121,z),.051,rounds=8)
    f.beam('oak',(s*w*.91,L-.119,.117),(s*w*.52,L-.119,.704),.081,.079,.006)
    if not f.lod:
     from shopfloor import bloom
     x=s*w*.494
-    B('madder',x,L-.108,1.417,.232,.064,1.128,.007)
+    B('redcedar',x,L-.108,1.417,.232,.064,1.128,.007)
     for t in (-1,1):B('bronze',x+t*.106,L-.144,1.418,.014,.019,1.139,.002)
     for j in range(3):bloom(f,x,L-.147,.918+j*.351,.186,.304,'bronze')
     for z in (.147,.706,2.169):

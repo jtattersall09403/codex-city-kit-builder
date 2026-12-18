@@ -1,0 +1,3292 @@
+{
+ "source": "a147d00f5f206ea4c6fc8b0f1abd75931a21f18e2215e26a19e621d6e782aed5",
+ "method": "Supplement at surveyed player positions or labelled diagnostic positions and new aims. Nearest end pixel checked against opaque surrounding atlas. Source maps and simplified lighting only.",
+ "checks": [
+  {
+   "host": "Dibellaseum",
+   "key": "Hip5x3",
+   "path": "views/717-context",
+   "type": "sheet",
+   "eye": [
+    -62.5894,
+    9.480699999999999,
+    8.016
+   ],
+   "aim": [
+    -66.11042160453796,
+    1.4845967132568347,
+    9.359564987182617
+   ]
+  },
+  {
+   "host": "Dibellaseum",
+   "key": "Hip5x3",
+   "path": "views/717-context",
+   "type": "fascia",
+   "eye": [
+    -62.5894,
+    9.480699999999999,
+    8.016
+   ],
+   "aim": [
+    -66.05495662155151,
+    1.6105484802246082,
+    9.320722785949707
+   ]
+  },
+  {
+   "host": "Cloister 1",
+   "key": "Hip1x2",
+   "path": "views/771-context",
+   "type": "sheet",
+   "eye": [
+    -46.3671,
+    -2.226,
+    4.579
+   ],
+   "aim": [
+    -53.319111585235596,
+    -1.8281918356418605,
+    6.025747303009033
+   ]
+  },
+  {
+   "host": "Cloister 1",
+   "key": "Hip1x2",
+   "path": "views/771-context",
+   "type": "fascia",
+   "eye": [
+    -46.3671,
+    -2.226,
+    4.579
+   ],
+   "aim": [
+    -53.19955277404785,
+    -1.8490965256690974,
+    6.000702623367309
+   ]
+  },
+  {
+   "host": "Tenement 20",
+   "key": "Hip3x3",
+   "path": "views/1226-end",
+   "type": "sheet",
+   "eye": [
+    -1.5154000000000014,
+    -51.4656,
+    8.016
+   ],
+   "aim": [
+    -0.8821887599228724,
+    -48.770250585434525,
+    9.66295942401886
+   ]
+  },
+  {
+   "host": "Tenement 20",
+   "key": "Hip3x3",
+   "path": "views/1226-end",
+   "type": "fascia",
+   "eye": [
+    -1.5154000000000014,
+    -51.4656,
+    8.016
+   ],
+   "aim": [
+    -0.8612946378463082,
+    -48.69394493026691,
+    9.47839984035492
+   ]
+  },
+  {
+   "host": "Tenement 30",
+   "key": "Hip2x2",
+   "path": "views/1534-end",
+   "type": "sheet",
+   "eye": [
+    -8.2612,
+    -54.5486,
+    8.016
+   ],
+   "aim": [
+    -9.097885937179264,
+    -56.26746150968275,
+    9.662518468856812
+   ]
+  },
+  {
+   "host": "Tenement 30",
+   "key": "Hip2x2",
+   "path": "views/1534-end",
+   "type": "fascia",
+   "eye": [
+    -8.2612,
+    -54.5486,
+    8.016
+   ],
+   "aim": [
+    -9.16236780370336,
+    -56.39677511789164,
+    9.481985774993896
+   ]
+  }
+ ],
+ "receipts": [
+  {
+   "zone": "exterior",
+   "key": "Hip5x3",
+   "lod": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "mesh": "d4e86558ca6155c6a6067fab46f998de22c6292635917f29b9b1247a9f37d48a",
+   "geometry": "52e6f1333a5bc95c78c538d371bb794df5c4e3bc611c105ec94b244da5388ab7",
+   "owners": "6fac03e7f95155a388968b1bc13874994ebc541c8fc6fc0c05da617e88d1956e",
+   "triangles": 85891,
+   "ordinal": 717,
+   "host": "Dibellaseum",
+   "profile": "game",
+   "occluders": 50,
+   "occludersSHA": "49fbd83fc63bc1ea3fb3f57edb5719bced420057d51248715b9fb359c7620ad4",
+   "sheet": 289,
+   "inboard": 0,
+   "soffit": 0,
+   "top": 0,
+   "sheetReverse": 0,
+   "peakSheet": 27,
+   "oak": 3362,
+   "fascia": 3362,
+   "oakReverse": 0,
+   "peakOak": 271,
+   "targets": {
+    "sheet": {
+     "pixel": [
+      256,
+      192
+     ],
+     "material": "smoked",
+     "triangle": 4691,
+     "owner": "3ad830f640ff7334f77f375a",
+     "point": [
+      -66.11042160453796,
+      1.4845967132568347,
+      9.359564987182617
+     ]
+    },
+    "fascia": {
+     "pixel": [
+      256,
+      193
+     ],
+     "material": "oak",
+     "triangle": 387,
+     "owner": "5621bf44637d748cdb3b0432",
+     "point": [
+      -66.05495662155151,
+      1.6105484802246082,
+      9.320722785949707
+     ]
+    }
+   },
+   "eye": [
+    16.4807,
+    -2.4106000000000014,
+    -1.3840000000000003
+   ],
+   "aim": [
+    8.491315841674805,
+    1.0977731943130493,
+    -0.0331898108124733
+   ],
+   "sun": [
+    0.5576401948928833,
+    -0.6447715163230896,
+    -0.5227877497673035
+   ],
+   "lens": 35,
+   "width": 512,
+   "height": 384,
+   "ambientSamples": 5,
+   "materials": {
+    "smoked": [
+     "f7ab1e09aea5d68723d5ee3bacd0d3a50f8f2e6c11c9f8b11a5f41100eac2786",
+     "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+    ],
+    "fired": [
+     "f185473a9694695076d16f9be8acbd7952be8190443e0a8bb632da31fc8e4640",
+     "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+    ],
+    "oak": [
+     "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    ],
+    "endgrain": [
+     "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+     "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+    ],
+    "cedar": [
+     "1b6c8ed9339abb9bc3a667dbcfb61e1147fbe6842942c578d034b528d27f627c",
+     "31fc7574c6967c521884a79de2eace4d001ab683029379c45662c0d05620b41c"
+    ]
+   },
+   "worldEye": [
+    -62.5894,
+    9.480699999999999,
+    8.016
+   ],
+   "worldAim": [
+    -66.09777319431305,
+    1.4913158416748047,
+    9.366810189187527
+   ],
+   "camera": "gallery Tenement 15 1",
+   "cameraSource": "8e33cc44a7858e5a2a50f3e07663286f217b3ca026abadfd267b55cbe8f733d0",
+   "witness": "end bearing",
+   "covered": 20572,
+   "reverse": 0,
+   "exposed": [
+    {
+     "family": "03a711d105417524470f0c4d",
+     "operator": "barrel tile",
+     "pixels": 52,
+     "reversePixels": 0,
+     "seenTriangles": 9,
+     "peakPixels": 13,
+     "peak": [
+      "fired",
+      27949
+     ]
+    },
+    {
+     "family": "045500b2445166d58ee9dfd9",
+     "operator": "barrel tile",
+     "pixels": 61,
+     "reversePixels": 0,
+     "seenTriangles": 11,
+     "peakPixels": 15,
+     "peak": [
+      "fired",
+      26470
+     ]
+    },
+    {
+     "family": "04d85a02379937ae20ac00ad",
+     "operator": "barrel tile",
+     "pixels": 68,
+     "reversePixels": 0,
+     "seenTriangles": 12,
+     "peakPixels": 16,
+     "peak": [
+      "fired",
+      25522
+     ]
+    },
+    {
+     "family": "0b15a61e5ae43aab0031bcdc",
+     "operator": "barrel tile",
+     "pixels": 47,
+     "reversePixels": 0,
+     "seenTriangles": 11,
+     "peakPixels": 10,
+     "peak": [
+      "fired",
+      25958
+     ]
+    },
+    {
+     "family": "0b382e5692e1eb974424c5fd",
+     "operator": "barrel tile",
+     "pixels": 60,
+     "reversePixels": 0,
+     "seenTriangles": 11,
+     "peakPixels": 15,
+     "peak": [
+      "fired",
+      25878
+     ]
+    },
+    {
+     "family": "0b4906704a4ac2634647d0c5",
+     "operator": "barrel tile",
+     "pixels": 46,
+     "reversePixels": 0,
+     "seenTriangles": 11,
+     "peakPixels": 12,
+     "peak": [
+      "fired",
+      25938
+     ]
+    },
+    {
+     "family": "0e146935d72eb98b0e0a2218",
+     "operator": "barrel tile",
+     "pixels": 2,
+     "reversePixels": 0,
+     "seenTriangles": 2,
+     "peakPixels": 1,
+     "peak": [
+      "fired",
+      24980
+     ]
+    },
+    {
+     "family": "0ee9fa9e1d1d9181907bfa0f",
+     "operator": "barrel tile",
+     "pixels": 84,
+     "reversePixels": 0,
+     "seenTriangles": 11,
+     "peakPixels": 17,
+     "peak": [
+      "fired",
+      27925
+     ]
+    },
+    {
+     "family": "0f8e974a808067a8c9f6b80e",
+     "operator": "barrel tile",
+     "pixels": 25,
+     "reversePixels": 0,
+     "seenTriangles": 7,
+     "peakPixels": 7,
+     "peak": [
+      "fired",
+      27425
+     ]
+    },
+    {
+     "family": "11bd947ec4256f4920eb610e",
+     "operator": "barrel tile",
+     "pixels": 94,
+     "reversePixels": 0,
+     "seenTriangles": 23,
+     "peakPixels": 11,
+     "peak": [
+      "fired",
+      27102
+     ]
+    },
+    {
+     "family": "1279750499b5ed15e431bbdc",
+     "operator": "flat tile",
+     "pixels": 823,
+     "reversePixels": 0,
+     "seenTriangles": 48,
+     "peakPixels": 64,
+     "peak": [
+      "smoked",
+      4872
+     ]
+    },
+    {
+     "family": "159ca2597ea1db2698dd941b",
+     "operator": "barrel tile",
+     "pixels": 70,
+     "reversePixels": 0,
+     "seenTriangles": 12,
+     "peakPixels": 16,
+     "peak": [
+      "fired",
+      27173
+     ]
+    },
+    {
+     "family": "1c2f1a8170a5a649a65b5596",
+     "operator": "barrel tile",
+     "pixels": 81,
+     "reversePixels": 0,
+     "seenTriangles": 20,
+     "peakPixels": 10,
+     "peak": [
+      "fired",
+      28036
+     ]
+    },
+    {
+     "family": "1ed2c695a19a8cc5dba4209e",
+     "operator": "barrel tile",
+     "pixels": 97,
+     "reversePixels": 0,
+     "seenTriangles": 24,
+     "peakPixels": 11,
+     "peak": [
+      "fired",
+      25431
+     ]
+    },
+    {
+     "family": "1f8bee773b846b8f523cf309",
+     "operator": "barrel tile",
+     "pixels": 49,
+     "reversePixels": 0,
+     "seenTriangles": 14,
+     "peakPixels": 8,
+     "peak": [
+      "fired",
+      25262
+     ]
+    },
+    {
+     "family": "2391d366d47b2216c478553a",
+     "operator": "barrel tile",
+     "pixels": 84,
+     "reversePixels": 0,
+     "seenTriangles": 15,
+     "peakPixels": 16,
+     "peak": [
+      "fired",
+      25502
+     ]
+    },
+    {
+     "family": "2501c91445417d9ba49afbeb",
+     "operator": "barrel tile",
+     "pixels": 87,
+     "reversePixels": 0,
+     "seenTriangles": 13,
+     "peakPixels": 17,
+     "peak": [
+      "fired",
+      26130
+     ]
+    },
+    {
+     "family": "257ae842ac6431d967fadc47",
+     "operator": "barrel tile",
+     "pixels": 134,
+     "reversePixels": 0,
+     "seenTriangles": 19,
+     "peakPixels": 22,
+     "peak": [
+      "fired",
+      49731
+     ]
+    },
+    {
+     "family": "25b674e0b152fdb9e2523c45",
+     "operator": "barrel tile",
+     "pixels": 83,
+     "reversePixels": 0,
+     "seenTriangles": 12,
+     "peakPixels": 17,
+     "peak": [
+      "fired",
+      27385
+     ]
+    },
+    {
+     "family": "2708861ffe79d8bf4b21ed79",
+     "operator": "barrel tile",
+     "pixels": 67,
+     "reversePixels": 0,
+     "seenTriangles": 10,
+     "peakPixels": 17,
+     "peak": [
+      "fired",
+      27577
+     ]
+    },
+    {
+     "family": "278be6e3557ab6035f8ec5a4",
+     "operator": "barrel tile",
+     "pixels": 75,
+     "reversePixels": 0,
+     "seenTriangles": 12,
+     "peakPixels": 17,
+     "peak": [
+      "fired",
+      24890
+     ]
+    },
+    {
+     "family": "278d7c8b212782a65e1baa8c",
+     "operator": "barrel tile",
+     "pixels": 47,
+     "reversePixels": 0,
+     "seenTriangles": 13,
+     "peakPixels": 9,
+     "peak": [
+      "fired",
+      25286
+     ]
+    },
+    {
+     "family": "28099fad6aca2acbf0245cae",
+     "operator": "barrel tile",
+     "pixels": 92,
+     "reversePixels": 0,
+     "seenTriangles": 16,
+     "peakPixels": 20,
+     "peak": [
+      "fired",
+      24866
+     ]
+    },
+    {
+     "family": "2a1530ca28a7a6036427b7b6",
+     "operator": "barrel tile",
+     "pixels": 62,
+     "reversePixels": 0,
+     "seenTriangles": 9,
+     "peakPixels": 16,
+     "peak": [
+      "smoked",
+      6136
+     ]
+    },
+    {
+     "family": "2bf5cdb5f3ce035bfd74dcf5",
+     "operator": "barrel tile",
+     "pixels": 33,
+     "reversePixels": 0,
+     "seenTriangles": 10,
+     "peakPixels": 10,
+     "peak": [
+      "fired",
+      25306
+     ]
+    },
+    {
+     "family": "2c8e1a4c1b82d568e6cb1c11",
+     "operator": "barrel tile",
+     "pixels": 88,
+     "reversePixels": 0,
+     "seenTriangles": 12,
+     "peakPixels": 18,
+     "peak": [
+      "fired",
+      26937
+     ]
+    },
+    {
+     "family": "2d1b0587190869b733efd96e",
+     "operator": "barrel tile",
+     "pixels": 84,
+     "reversePixels": 0,
+     "seenTriangles": 20,
+     "peakPixels": 10,
+     "peak": [
+      "fired",
+      27878
+     ]
+    },
+    {
+     "family": "2f5bcb193a89c9174497f054",
+     "operator": "barrel tile",
+     "pixels": 64,
+     "reversePixels": 0,
+     "seenTriangles": 14,
+     "peakPixels": 13,
+     "peak": [
+      "smoked",
+      5968
+     ]
+    },
+    {
+     "family": "30b38f104e1697c0e4c3860a",
+     "operator": "barrel tile",
+     "pixels": 69,
+     "reversePixels": 0,
+     "seenTriangles": 12,
+     "peakPixels": 16,
+     "peak": [
+      "fired",
+      25858
+     ]
+    },
+    {
+     "family": "32b09e60a7b40e0a802aef02",
+     "operator": "barrel tile",
+     "pixels": 92,
+     "reversePixels": 0,
+     "seenTriangles": 24,
+     "peakPixels": 10,
+     "peak": [
+      "fired",
+      26379
+     ]
+    },
+    {
+     "family": "3365c0bda77300aa0d853e5e",
+     "operator": "barrel tile",
+     "pixels": 68,
+     "reversePixels": 0,
+     "seenTriangles": 10,
+     "peakPixels": 15,
+     "peak": [
+      "smoked",
+      6048
+     ]
+    },
+    {
+     "family": "33dd0347012e331ce4d3ade1",
+     "operator": "barrel tile",
+     "pixels": 3,
+     "reversePixels": 0,
+     "seenTriangles": 3,
+     "peakPixels": 1,
+     "peak": [
+      "fired",
+      28233
+     ]
+    },
+    {
+     "family": "3480ac4f88728f372ce46a10",
+     "operator": "hip soffit",
+     "pixels": 1,
+     "reversePixels": 0,
+     "seenTriangles": 1,
+     "peakPixels": 1,
+     "peak": [
+      "smoked",
+      13342
+     ]
+    },
+    {
+     "family": "35be7521ba2110e5ca3051df",
+     "operator": "barrel tile",
+     "pixels": 10,
+     "reversePixels": 0,
+     "seenTriangles": 6,
+     "peakPixels": 4,
+     "peak": [
+      "fired",
+      24546
+     ]
+    },
+    {
+     "family": "371e32ae32755c62060303fd",
+     "operator": "barrel tile",
+     "pixels": 51,
+     "reversePixels": 0,
+     "seenTriangles": 11,
+     "peakPixels": 13,
+     "peak": [
+      "fired",
+      26510
+     ]
+    },
+    {
+     "family": "3ad830f640ff7334f77f375a",
+     "operator": "hip soffit",
+     "pixels": 288,
+     "reversePixels": 0,
+     "seenTriangles": 22,
+     "peakPixels": 27,
+     "peak": [
+      "smoked",
+      4681
+     ]
+    },
+    {
+     "family": "3d731fec0a4e639436742ce4",
+     "operator": "barrel tile",
+     "pixels": 81,
+     "reversePixels": 0,
+     "seenTriangles": 14,
+     "peakPixels": 16,
+     "peak": [
+      "fired",
+      26426
+     ]
+    },
+    {
+     "family": "3d7932e64462880bb57759f7",
+     "operator": "barrel tile",
+     "pixels": 6,
+     "reversePixels": 0,
+     "seenTriangles": 3,
+     "peakPixels": 4,
+     "peak": [
+      "fired",
+      25322
+     ]
+    },
+    {
+     "family": "429bd7e084e211e4e9b08b6f",
+     "operator": "barrel tile",
+     "pixels": 148,
+     "reversePixels": 0,
+     "seenTriangles": 19,
+     "peakPixels": 32,
+     "peak": [
+      "fired",
+      49617
+     ]
+    },
+    {
+     "family": "4525a5b15fbe4507083d6c7e",
+     "operator": "barrel tile",
+     "pixels": 47,
+     "reversePixels": 0,
+     "seenTriangles": 11,
+     "peakPixels": 10,
+     "peak": [
+      "fired",
+      26250
+     ]
+    },
+    {
+     "family": "48259043a0be2b81d9a72a60",
+     "operator": "barrel tile",
+     "pixels": 121,
+     "reversePixels": 0,
+     "seenTriangles": 17,
+     "peakPixels": 32,
+     "peak": [
+      "fired",
+      50073
+     ]
+    },
+    {
+     "family": "48cf1835570e01050e91cdda",
+     "operator": "barrel tile",
+     "pixels": 108,
+     "reversePixels": 0,
+     "seenTriangles": 25,
+     "peakPixels": 12,
+     "peak": [
+      "fired",
+      25747
+     ]
+    },
+    {
+     "family": "4c89a23532c63f9e31c671c3",
+     "operator": "barrel tile",
+     "pixels": 107,
+     "reversePixels": 0,
+     "seenTriangles": 27,
+     "peakPixels": 10,
+     "peak": [
+      "fired",
+      24799
+     ]
+    },
+    {
+     "family": "512911d920689d87cfa6addc",
+     "operator": "barrel tile",
+     "pixels": 130,
+     "reversePixels": 0,
+     "seenTriangles": 19,
+     "peakPixels": 23,
+     "peak": [
+      "smoked",
+      10611
+     ]
+    },
+    {
+     "family": "52487ed94f650e7a69e609cd",
+     "operator": "barrel tile",
+     "pixels": 83,
+     "reversePixels": 0,
+     "seenTriangles": 13,
+     "peakPixels": 20,
+     "peak": [
+      "fired",
+      27557
+     ]
+    },
+    {
+     "family": "527b9c375c9b37e0ac355f7e",
+     "operator": "barrel tile",
+     "pixels": 5,
+     "reversePixels": 0,
+     "seenTriangles": 5,
+     "peakPixels": 1,
+     "peak": [
+      "fired",
+      26805
+     ]
+    },
+    {
+     "family": "528be208f3f3c2a9e6c93641",
+     "operator": "barrel tile",
+     "pixels": 61,
+     "reversePixels": 0,
+     "seenTriangles": 13,
+     "peakPixels": 16,
+     "peak": [
+      "fired",
+      25542
+     ]
+    },
+    {
+     "family": "53bfa47b8f7dc307d7b95e1b",
+     "operator": "barrel tile",
+     "pixels": 96,
+     "reversePixels": 0,
+     "seenTriangles": 17,
+     "peakPixels": 17,
+     "peak": [
+      "fired",
+      24510
+     ]
+    },
+    {
+     "family": "53e6f45c2b428d03f7dc57bf",
+     "operator": "barrel tile",
+     "pixels": 216,
+     "reversePixels": 0,
+     "seenTriangles": 28,
+     "peakPixels": 49,
+     "peak": [
+      "fired",
+      48706
+     ]
+    },
+    {
+     "family": "5621bf44637d748cdb3b0432",
+     "operator": "beam",
+     "pixels": 3362,
+     "reversePixels": 0,
+     "seenTriangles": 63,
+     "peakPixels": 271,
+     "peak": [
+      "oak",
+      372
+     ]
+    },
+    {
+     "family": "581d65cae2b12eb6b528036f",
+     "operator": "barrel tile",
+     "pixels": 49,
+     "reversePixels": 0,
+     "seenTriangles": 10,
+     "peakPixels": 12,
+     "peak": [
+      "fired",
+      26997
+     ]
+    },
+    {
+     "family": "5d12bfcf2c4ce06cee2aff86",
+     "operator": "barrel tile",
+     "pixels": 57,
+     "reversePixels": 0,
+     "seenTriangles": 10,
+     "peakPixels": 13,
+     "peak": [
+      "fired",
+      26490
+     ]
+    },
+    {
+     "family": "6009f0a009f73c0e08be9d03",
+     "operator": "barrel tile",
+     "pixels": 56,
+     "reversePixels": 0,
+     "seenTriangles": 12,
+     "peakPixels": 14,
+     "peak": [
+      "fired",
+      26977
+     ]
+    },
+    {
+     "family": "60319fb7a227dd092c86f9ce",
+     "operator": "barrel tile",
+     "pixels": 29,
+     "reversePixels": 0,
+     "seenTriangles": 10,
+     "peakPixels": 9,
+     "peak": [
+      "fired",
+      24966
+     ]
+    },
+    {
+     "family": "6158b3f5a5719a0201d4fb06",
+     "operator": "barrel tile",
+     "pixels": 53,
+     "reversePixels": 0,
+     "seenTriangles": 10,
+     "peakPixels": 14,
+     "peak": [
+      "fired",
+      27233
+     ]
+    },
+    {
+     "family": "64fbd7f46d103b02b3a588d6",
+     "operator": "barrel tile",
+     "pixels": 51,
+     "reversePixels": 0,
+     "seenTriangles": 11,
+     "peakPixels": 11,
+     "peak": [
+      "fired",
+      24950
+     ]
+    },
+    {
+     "family": "686b65da74e276c728d68467",
+     "operator": "barrel tile",
+     "pixels": 121,
+     "reversePixels": 0,
+     "seenTriangles": 17,
+     "peakPixels": 34,
+     "peak": [
+      "fired",
+      49959
+     ]
+    },
+    {
+     "family": "69c233039b31f5906f45976c",
+     "operator": "barrel tile",
+     "pixels": 52,
+     "reversePixels": 0,
+     "seenTriangles": 11,
+     "peakPixels": 13,
+     "peak": [
+      "fired",
+      25898
+     ]
+    },
+    {
+     "family": "6a1732853d2a273c34bd85f8",
+     "operator": "barrel tile",
+     "pixels": 75,
+     "reversePixels": 0,
+     "seenTriangles": 11,
+     "peakPixels": 16,
+     "peak": [
+      "fired",
+      27725
+     ]
+    },
+    {
+     "family": "6aed31a4de8f5a1e63b8fc3f",
+     "operator": "barrel tile",
+     "pixels": 22,
+     "reversePixels": 0,
+     "seenTriangles": 9,
+     "peakPixels": 6,
+     "peak": [
+      "fired",
+      25662
+     ]
+    },
+    {
+     "family": "6b09e26234d22b021c674b01",
+     "operator": "barrel tile",
+     "pixels": 50,
+     "reversePixels": 0,
+     "seenTriangles": 10,
+     "peakPixels": 10,
+     "peak": [
+      "fired",
+      26765
+     ]
+    },
+    {
+     "family": "6b76c5d607c21f89f219a6fb",
+     "operator": "barrel tile",
+     "pixels": 93,
+     "reversePixels": 0,
+     "seenTriangles": 24,
+     "peakPixels": 9,
+     "peak": [
+      "fired",
+      26065
+     ]
+    },
+    {
+     "family": "6bbcbab9103ccdd48336d0f0",
+     "operator": "barrel tile",
+     "pixels": 95,
+     "reversePixels": 0,
+     "seenTriangles": 15,
+     "peakPixels": 17,
+     "peak": [
+      "fired",
+      24842
+     ]
+    },
+    {
+     "family": "6c0f62bbfa0c2fbfe8fbf8c1",
+     "operator": "barrel tile",
+     "pixels": 29,
+     "reversePixels": 0,
+     "seenTriangles": 11,
+     "peakPixels": 7,
+     "peak": [
+      "fired",
+      25978
+     ]
+    },
+    {
+     "family": "6cfbec437f2ebca745e7fd90",
+     "operator": "flat tile",
+     "pixels": 1,
+     "reversePixels": 0,
+     "seenTriangles": 1,
+     "peakPixels": 1,
+     "peak": [
+      "fired",
+      30705
+     ]
+    },
+    {
+     "family": "7260a69b9594851844727865",
+     "operator": "barrel tile",
+     "pixels": 98,
+     "reversePixels": 0,
+     "seenTriangles": 24,
+     "peakPixels": 11,
+     "peak": [
+      "fired",
+      27510
+     ]
+    },
+    {
+     "family": "72d2406940c08b61721e0f1a",
+     "operator": "barrel tile",
+     "pixels": 112,
+     "reversePixels": 0,
+     "seenTriangles": 29,
+     "peakPixels": 10,
+     "peak": [
+      "fired",
+      25117
+     ]
+    },
+    {
+     "family": "73ee718d4ad69bf65338ad77",
+     "operator": "barrel tile",
+     "pixels": 69,
+     "reversePixels": 0,
+     "seenTriangles": 12,
+     "peakPixels": 15,
+     "peak": [
+      "smoked",
+      5928
+     ]
+    },
+    {
+     "family": "74f838e5f7c73b53530b6c8f",
+     "operator": "flat tile",
+     "pixels": 3,
+     "reversePixels": 0,
+     "seenTriangles": 2,
+     "peakPixels": 2,
+     "peak": [
+      "fired",
+      20862
+     ]
+    },
+    {
+     "family": "7535f3b540965b8eae0a22af",
+     "operator": "barrel tile",
+     "pixels": 39,
+     "reversePixels": 0,
+     "seenTriangles": 7,
+     "peakPixels": 14,
+     "peak": [
+      "fired",
+      27773
+     ]
+    },
+    {
+     "family": "791015ec63003c03875c8850",
+     "operator": "barrel tile",
+     "pixels": 148,
+     "reversePixels": 0,
+     "seenTriangles": 16,
+     "peakPixels": 37,
+     "peak": [
+      "fired",
+      49503
+     ]
+    },
+    {
+     "family": "7a015ef84e51f979c7ba9dea",
+     "operator": "barrel tile",
+     "pixels": 39,
+     "reversePixels": 0,
+     "seenTriangles": 11,
+     "peakPixels": 9,
+     "peak": [
+      "fired",
+      25642
+     ]
+    },
+    {
+     "family": "7bb23413a46a293d0d44cda0",
+     "operator": "barrel tile",
+     "pixels": 10,
+     "reversePixels": 0,
+     "seenTriangles": 6,
+     "peakPixels": 3,
+     "peak": [
+      "fired",
+      27017
+     ]
+    },
+    {
+     "family": "7d4eb13e076754af51c19c8b",
+     "operator": "barrel tile",
+     "pixels": 57,
+     "reversePixels": 0,
+     "seenTriangles": 11,
+     "peakPixels": 15,
+     "peak": [
+      "fired",
+      26725
+     ]
+    },
+    {
+     "family": "7d6a28ba6daf13d36bde2959",
+     "operator": "barrel tile",
+     "pixels": 47,
+     "reversePixels": 0,
+     "seenTriangles": 12,
+     "peakPixels": 9,
+     "peak": [
+      "fired",
+      25602
+     ]
+    },
+    {
+     "family": "7f545339e7379a129775e528",
+     "operator": "barrel tile",
+     "pixels": 42,
+     "reversePixels": 0,
+     "seenTriangles": 10,
+     "peakPixels": 10,
+     "peak": [
+      "fired",
+      25622
+     ]
+    },
+    {
+     "family": "7fc6624b552bcdf55dc8b110",
+     "operator": "barrel tile",
+     "pixels": 120,
+     "reversePixels": 0,
+     "seenTriangles": 14,
+     "peakPixels": 28,
+     "peak": [
+      "fired",
+      49845
+     ]
+    },
+    {
+     "family": "80364539172db9c8bcf7f3bc",
+     "operator": "barrel tile",
+     "pixels": 72,
+     "reversePixels": 0,
+     "seenTriangles": 13,
+     "peakPixels": 16,
+     "peak": [
+      "smoked",
+      6092
+     ]
+    },
+    {
+     "family": "82e72ce6932aabed2b3e38ee",
+     "operator": "barrel tile",
+     "pixels": 170,
+     "reversePixels": 0,
+     "seenTriangles": 14,
+     "peakPixels": 36,
+     "peak": [
+      "fired",
+      49161
+     ]
+    },
+    {
+     "family": "8312e11ca9d039329fe0edeb",
+     "operator": "flat tile",
+     "pixels": 4531,
+     "reversePixels": 0,
+     "seenTriangles": 283,
+     "peakPixels": 62,
+     "peak": [
+      "fired",
+      20316
+     ]
+    },
+    {
+     "family": "864c2a2d04fe61c7597f3ee5",
+     "operator": "barrel tile",
+     "pixels": 46,
+     "reversePixels": 0,
+     "seenTriangles": 24,
+     "peakPixels": 5,
+     "peak": [
+      "fired",
+      64396
+     ]
+    },
+    {
+     "family": "87272650d2d1dd3d9829d122",
+     "operator": "barrel tile",
+     "pixels": 72,
+     "reversePixels": 0,
+     "seenTriangles": 10,
+     "peakPixels": 15,
+     "peak": [
+      "fired",
+      26705
+     ]
+    },
+    {
+     "family": "8be21a80a72a2a6013d55488",
+     "operator": "barrel tile",
+     "pixels": 116,
+     "reversePixels": 0,
+     "seenTriangles": 28,
+     "peakPixels": 11,
+     "peak": [
+      "smoked",
+      5785
+     ]
+    },
+    {
+     "family": "94a5fa863bea36bec30873a2",
+     "operator": "barrel tile",
+     "pixels": 152,
+     "reversePixels": 0,
+     "seenTriangles": 14,
+     "peakPixels": 27,
+     "peak": [
+      "smoked",
+      10497
+     ]
+    },
+    {
+     "family": "9553920f2e9057839770b406",
+     "operator": "barrel tile",
+     "pixels": 41,
+     "reversePixels": 0,
+     "seenTriangles": 9,
+     "peakPixels": 11,
+     "peak": [
+      "smoked",
+      6028
+     ]
+    },
+    {
+     "family": "976241bf94c1567e39aa8c0a",
+     "operator": "barrel tile",
+     "pixels": 43,
+     "reversePixels": 0,
+     "seenTriangles": 11,
+     "peakPixels": 11,
+     "peak": [
+      "fired",
+      26785
+     ]
+    },
+    {
+     "family": "97f93673deb767b10f53cc07",
+     "operator": "barrel tile",
+     "pixels": 56,
+     "reversePixels": 0,
+     "seenTriangles": 13,
+     "peakPixels": 14,
+     "peak": [
+      "fired",
+      25246
+     ]
+    },
+    {
+     "family": "989a216887e3202efeaaba4e",
+     "operator": "barrel tile",
+     "pixels": 183,
+     "reversePixels": 0,
+     "seenTriangles": 13,
+     "peakPixels": 35,
+     "peak": [
+      "fired",
+      48932
+     ]
+    },
+    {
+     "family": "9b553a29d62b7503837daf78",
+     "operator": "barrel tile",
+     "pixels": 88,
+     "reversePixels": 0,
+     "seenTriangles": 14,
+     "peakPixels": 17,
+     "peak": [
+      "fired",
+      26681
+     ]
+    },
+    {
+     "family": "a16493abb85fe761a0840cc2",
+     "operator": "barrel tile",
+     "pixels": 74,
+     "reversePixels": 0,
+     "seenTriangles": 12,
+     "peakPixels": 16,
+     "peak": [
+      "fired",
+      26450
+     ]
+    },
+    {
+     "family": "a18a07ef42b508f8861fbe02",
+     "operator": "barrel tile",
+     "pixels": 51,
+     "reversePixels": 0,
+     "seenTriangles": 13,
+     "peakPixels": 12,
+     "peak": [
+      "fired",
+      25918
+     ]
+    },
+    {
+     "family": "a1a2db145ff76adca2409efa",
+     "operator": "barrel tile",
+     "pixels": 71,
+     "reversePixels": 0,
+     "seenTriangles": 13,
+     "peakPixels": 16,
+     "peak": [
+      "smoked",
+      5908
+     ]
+    },
+    {
+     "family": "a2d6ff3c3b24de19e51dbcee",
+     "operator": "barrel tile",
+     "pixels": 78,
+     "reversePixels": 0,
+     "seenTriangles": 13,
+     "peakPixels": 19,
+     "peak": [
+      "fired",
+      25226
+     ]
+    },
+    {
+     "family": "a3a4811a31f28df90bef0240",
+     "operator": "barrel tile",
+     "pixels": 71,
+     "reversePixels": 0,
+     "seenTriangles": 12,
+     "peakPixels": 14,
+     "peak": [
+      "smoked",
+      6072
+     ]
+    },
+    {
+     "family": "a3bd05149570586a7a537c6d",
+     "operator": "barrel tile",
+     "pixels": 65,
+     "reversePixels": 0,
+     "seenTriangles": 13,
+     "peakPixels": 12,
+     "peak": [
+      "fired",
+      24930
+     ]
+    },
+    {
+     "family": "a489b94fe17cb6819e56b499",
+     "operator": "barrel tile",
+     "pixels": 180,
+     "reversePixels": 0,
+     "seenTriangles": 13,
+     "peakPixels": 31,
+     "peak": [
+      "fired",
+      48820
+     ]
+    },
+    {
+     "family": "a55e28fd77ed010d73d94562",
+     "operator": "barrel tile",
+     "pixels": 59,
+     "reversePixels": 0,
+     "seenTriangles": 9,
+     "peakPixels": 16,
+     "peak": [
+      "fired",
+      27213
+     ]
+    },
+    {
+     "family": "a69a3712f84299336e6c0512",
+     "operator": "barrel tile",
+     "pixels": 110,
+     "reversePixels": 0,
+     "seenTriangles": 19,
+     "peakPixels": 19,
+     "peak": [
+      "fired",
+      24486
+     ]
+    },
+    {
+     "family": "a8c1fb2c42024cd223def63b",
+     "operator": "barrel tile",
+     "pixels": 62,
+     "reversePixels": 0,
+     "seenTriangles": 10,
+     "peakPixels": 15,
+     "peak": [
+      "smoked",
+      5988
+     ]
+    },
+    {
+     "family": "aaf93914bf69a6703d96ffcc",
+     "operator": "flat tile",
+     "pixels": 1306,
+     "reversePixels": 0,
+     "seenTriangles": 63,
+     "peakPixels": 75,
+     "peak": [
+      "fired",
+      20304
+     ]
+    },
+    {
+     "family": "b168dd4eb258a2e522ab9c53",
+     "operator": "barrel tile",
+     "pixels": 97,
+     "reversePixels": 0,
+     "seenTriangles": 17,
+     "peakPixels": 17,
+     "peak": [
+      "fired",
+      25178
+     ]
+    },
+    {
+     "family": "b38773c7ac3a6b9a7b4ea20f",
+     "operator": "barrel tile",
+     "pixels": 154,
+     "reversePixels": 0,
+     "seenTriangles": 15,
+     "peakPixels": 26,
+     "peak": [
+      "fired",
+      49275
+     ]
+    },
+    {
+     "family": "b43738d48ae072842ec639b6",
+     "operator": "barrel tile",
+     "pixels": 2,
+     "reversePixels": 0,
+     "seenTriangles": 2,
+     "peakPixels": 1,
+     "peak": [
+      "fired",
+      33247
+     ]
+    },
+    {
+     "family": "b6a5b50fb0cabee6fba6a526",
+     "operator": "barrel tile",
+     "pixels": 92,
+     "reversePixels": 0,
+     "seenTriangles": 15,
+     "peakPixels": 18,
+     "peak": [
+      "fired",
+      25478
+     ]
+    },
+    {
+     "family": "b8a71305c29eda48f8d93321",
+     "operator": "barrel tile",
+     "pixels": 44,
+     "reversePixels": 0,
+     "seenTriangles": 10,
+     "peakPixels": 11,
+     "peak": [
+      "fired",
+      26530
+     ]
+    },
+    {
+     "family": "b9e73e23abb8cd360663d2ff",
+     "operator": "barrel tile",
+     "pixels": 59,
+     "reversePixels": 0,
+     "seenTriangles": 9,
+     "peakPixels": 14,
+     "peak": [
+      "fired",
+      27405
+     ]
+    },
+    {
+     "family": "b9f33933371fffb4f43745b4",
+     "operator": "barrel tile",
+     "pixels": 67,
+     "reversePixels": 0,
+     "seenTriangles": 9,
+     "peakPixels": 17,
+     "peak": [
+      "smoked",
+      6160
+     ]
+    },
+    {
+     "family": "bbe33a2bd394bca2f3b0cb66",
+     "operator": "barrel tile",
+     "pixels": 90,
+     "reversePixels": 0,
+     "seenTriangles": 24,
+     "peakPixels": 10,
+     "peak": [
+      "fired",
+      26634
+     ]
+    },
+    {
+     "family": "bc5832de63625c61013ea607",
+     "operator": "barrel tile",
+     "pixels": 35,
+     "reversePixels": 0,
+     "seenTriangles": 11,
+     "peakPixels": 9,
+     "peak": [
+      "fired",
+      26274
+     ]
+    },
+    {
+     "family": "bcce8d2512f50045a78aafc7",
+     "operator": "barrel tile",
+     "pixels": 33,
+     "reversePixels": 0,
+     "seenTriangles": 7,
+     "peakPixels": 10,
+     "peak": [
+      "fired",
+      27601
+     ]
+    },
+    {
+     "family": "c59ae83b8af090dcc157459d",
+     "operator": "barrel tile",
+     "pixels": 58,
+     "reversePixels": 0,
+     "seenTriangles": 10,
+     "peakPixels": 15,
+     "peak": [
+      "fired",
+      26957
+     ]
+    },
+    {
+     "family": "c5cc375f429eeafd0de6f3a6",
+     "operator": "barrel tile",
+     "pixels": 98,
+     "reversePixels": 0,
+     "seenTriangles": 25,
+     "peakPixels": 10,
+     "peak": [
+      "fired",
+      26890
+     ]
+    },
+    {
+     "family": "c6a23379717ce6ce62a4b08a",
+     "operator": "barrel tile",
+     "pixels": 59,
+     "reversePixels": 0,
+     "seenTriangles": 13,
+     "peakPixels": 15,
+     "peak": [
+      "fired",
+      24530
+     ]
+    },
+    {
+     "family": "c78edf114b4df1782cb520b6",
+     "operator": "barrel tile",
+     "pixels": 163,
+     "reversePixels": 0,
+     "seenTriangles": 11,
+     "peakPixels": 40,
+     "peak": [
+      "smoked",
+      10382
+     ]
+    },
+    {
+     "family": "c7e78f7e4e33200e7572a3f6",
+     "operator": "barrel tile",
+     "pixels": 53,
+     "reversePixels": 0,
+     "seenTriangles": 10,
+     "peakPixels": 13,
+     "peak": [
+      "fired",
+      25562
+     ]
+    },
+    {
+     "family": "c94c3035aa426e23e03adabd",
+     "operator": "barrel tile",
+     "pixels": 88,
+     "reversePixels": 0,
+     "seenTriangles": 15,
+     "peakPixels": 16,
+     "peak": [
+      "fired",
+      25202
+     ]
+    },
+    {
+     "family": "c9f5a2bfb787e10830b992b7",
+     "operator": "barrel tile",
+     "pixels": 57,
+     "reversePixels": 0,
+     "seenTriangles": 12,
+     "peakPixels": 16,
+     "peak": [
+      "fired",
+      28101
+     ]
+    },
+    {
+     "family": "cbfb66078585d772edfe4c9d",
+     "operator": "barrel tile",
+     "pixels": 17,
+     "reversePixels": 0,
+     "seenTriangles": 14,
+     "peakPixels": 2,
+     "peak": [
+      "fired",
+      28314
+     ]
+    },
+    {
+     "family": "ceac1540db874fbc5796e034",
+     "operator": "barrel tile",
+     "pixels": 117,
+     "reversePixels": 0,
+     "seenTriangles": 19,
+     "peakPixels": 26,
+     "peak": [
+      "fired",
+      50187
+     ]
+    },
+    {
+     "family": "d2e45244c7efc1222f95bf1e",
+     "operator": "barrel tile",
+     "pixels": 79,
+     "reversePixels": 0,
+     "seenTriangles": 10,
+     "peakPixels": 17,
+     "peak": [
+      "fired",
+      27149
+     ]
+    },
+    {
+     "family": "d4a5d332e46b3587911bceec",
+     "operator": "barrel tile",
+     "pixels": 80,
+     "reversePixels": 0,
+     "seenTriangles": 15,
+     "peakPixels": 16,
+     "peak": [
+      "fired",
+      25818
+     ]
+    },
+    {
+     "family": "d5c9f1eac53a7e8103411bd6",
+     "operator": "barrel tile",
+     "pixels": 179,
+     "reversePixels": 0,
+     "seenTriangles": 12,
+     "peakPixels": 52,
+     "peak": [
+      "fired",
+      49047
+     ]
+    },
+    {
+     "family": "d6485add9e787466c9e39cca",
+     "operator": "barrel tile",
+     "pixels": 96,
+     "reversePixels": 0,
+     "seenTriangles": 24,
+     "peakPixels": 12,
+     "peak": [
+      "fired",
+      27338
+     ]
+    },
+    {
+     "family": "d84a2143058b9113a35771a4",
+     "operator": "flat tile",
+     "pixels": 265,
+     "reversePixels": 0,
+     "seenTriangles": 8,
+     "peakPixels": 77,
+     "peak": [
+      "smoked",
+      4860
+     ]
+    },
+    {
+     "family": "dd5a7a9f2fe6c4f490f0d064",
+     "operator": "barrel tile",
+     "pixels": 95,
+     "reversePixels": 0,
+     "seenTriangles": 24,
+     "peakPixels": 11,
+     "peak": [
+      "fired",
+      27682
+     ]
+    },
+    {
+     "family": "de1e06a04feed6807c5dbc0e",
+     "operator": "barrel tile",
+     "pixels": 75,
+     "reversePixels": 0,
+     "seenTriangles": 11,
+     "peakPixels": 16,
+     "peak": [
+      "fired",
+      27753
+     ]
+    },
+    {
+     "family": "df999373c8a6e3759d208216",
+     "operator": "barrel tile",
+     "pixels": 34,
+     "reversePixels": 0,
+     "seenTriangles": 13,
+     "peakPixels": 6,
+     "peak": [
+      "fired",
+      50269
+     ]
+    },
+    {
+     "family": "e012c1cddfda74a9842160f3",
+     "operator": "barrel tile",
+     "pixels": 82,
+     "reversePixels": 0,
+     "seenTriangles": 19,
+     "peakPixels": 11,
+     "peak": [
+      "fired",
+      28186
+     ]
+    },
+    {
+     "family": "e1003fea04ebed795ec2d102",
+     "operator": "barrel tile",
+     "pixels": 20,
+     "reversePixels": 0,
+     "seenTriangles": 10,
+     "peakPixels": 5,
+     "peak": [
+      "fired",
+      27257
+     ]
+    },
+    {
+     "family": "e117c4b6e0185e04178437f7",
+     "operator": "beam",
+     "pixels": 15,
+     "reversePixels": 0,
+     "seenTriangles": 6,
+     "peakPixels": 5,
+     "peak": [
+      "cedar",
+      1272
+     ]
+    },
+    {
+     "family": "e14becd717496a22ef0ce2e3",
+     "operator": "barrel tile",
+     "pixels": 46,
+     "reversePixels": 0,
+     "seenTriangles": 11,
+     "peakPixels": 10,
+     "peak": [
+      "fired",
+      25578
+     ]
+    },
+    {
+     "family": "e19212095f3af2d09da30ed2",
+     "operator": "barrel tile",
+     "pixels": 62,
+     "reversePixels": 0,
+     "seenTriangles": 15,
+     "peakPixels": 14,
+     "peak": [
+      "fired",
+      26194
+     ]
+    },
+    {
+     "family": "e2c610386309f3315be8f217",
+     "operator": "barrel tile",
+     "pixels": 67,
+     "reversePixels": 0,
+     "seenTriangles": 13,
+     "peakPixels": 17,
+     "peak": [
+      "fired",
+      26174
+     ]
+    },
+    {
+     "family": "e408458e04b9ab7abca4d071",
+     "operator": "barrel tile",
+     "pixels": 49,
+     "reversePixels": 0,
+     "seenTriangles": 9,
+     "peakPixels": 11,
+     "peak": [
+      "fired",
+      26214
+     ]
+    },
+    {
+     "family": "e9179c35a9e3ebde098f75cd",
+     "operator": "barrel tile",
+     "pixels": 78,
+     "reversePixels": 0,
+     "seenTriangles": 13,
+     "peakPixels": 16,
+     "peak": [
+      "fired",
+      26154
+     ]
+    },
+    {
+     "family": "eacb2be76473a3475b81c458",
+     "operator": "barrel tile",
+     "pixels": 70,
+     "reversePixels": 0,
+     "seenTriangles": 13,
+     "peakPixels": 17,
+     "peak": [
+      "fired",
+      25838
+     ]
+    },
+    {
+     "family": "eaeca55a7197fe13b9afda02",
+     "operator": "barrel tile",
+     "pixels": 71,
+     "reversePixels": 0,
+     "seenTriangles": 13,
+     "peakPixels": 14,
+     "peak": [
+      "fired",
+      24906
+     ]
+    },
+    {
+     "family": "ecf13911c971f8289eeae500",
+     "operator": "barrel tile",
+     "pixels": 88,
+     "reversePixels": 0,
+     "seenTriangles": 13,
+     "peakPixels": 19,
+     "peak": [
+      "fired",
+      25794
+     ]
+    },
+    {
+     "family": "ee01cfb2c97b57c5b4057600",
+     "operator": "barrel tile",
+     "pixels": 64,
+     "reversePixels": 0,
+     "seenTriangles": 12,
+     "peakPixels": 16,
+     "peak": [
+      "fired",
+      27193
+     ]
+    },
+    {
+     "family": "f1632addbf223cef72cbdfb8",
+     "operator": "barrel tile",
+     "pixels": 56,
+     "reversePixels": 0,
+     "seenTriangles": 14,
+     "peakPixels": 12,
+     "peak": [
+      "smoked",
+      5948
+     ]
+    },
+    {
+     "family": "f165092f04c3692ccd8b4212",
+     "operator": "barrel tile",
+     "pixels": 56,
+     "reversePixels": 0,
+     "seenTriangles": 11,
+     "peakPixels": 14,
+     "peak": [
+      "fired",
+      26745
+     ]
+    },
+    {
+     "family": "f2d2eaeccc357b3b1f35f71d",
+     "operator": "barrel tile",
+     "pixels": 74,
+     "reversePixels": 0,
+     "seenTriangles": 14,
+     "peakPixels": 17,
+     "peak": [
+      "smoked",
+      6116
+     ]
+    },
+    {
+     "family": "f698b05be065fc565abd8e00",
+     "operator": "barrel tile",
+     "pixels": 68,
+     "reversePixels": 0,
+     "seenTriangles": 12,
+     "peakPixels": 18,
+     "peak": [
+      "smoked",
+      6008
+     ]
+    },
+    {
+     "family": "f6a8552feadb80e67f43099c",
+     "operator": "barrel tile",
+     "pixels": 143,
+     "reversePixels": 0,
+     "seenTriangles": 13,
+     "peakPixels": 39,
+     "peak": [
+      "fired",
+      49389
+     ]
+    },
+    {
+     "family": "f8dd444e34c925cfc4b77be7",
+     "operator": "barrel tile",
+     "pixels": 2,
+     "reversePixels": 0,
+     "seenTriangles": 2,
+     "peakPixels": 1,
+     "peak": [
+      "fired",
+      24232
+     ]
+    },
+    {
+     "family": "fdde075bbb2345f89b23f5c8",
+     "operator": "barrel tile",
+     "pixels": 49,
+     "reversePixels": 0,
+     "seenTriangles": 13,
+     "peakPixels": 12,
+     "peak": [
+      "fired",
+      26234
+     ]
+    }
+   ],
+   "materialPixels": {
+    "fired": 14412,
+    "smoked": 2783,
+    "oak": 3362,
+    "cedar": 15
+   },
+   "imageSHA256": "53c13cc39df04e888d4bdca6e228c399977b0502606282f70ce296b998f4d733",
+   "note": "Opaque same-host occlusion. Foliage omitted. Packed game stock with native source colour and normals. No engine shading.",
+   "position": "surveyed player route, re-aimed",
+   "endPixels": 288,
+   "reportSHA": "4982119326c94477263d040bcb73f49ffdbee3276057aec6c2af8735ff601421"
+  },
+  {
+   "zone": "exterior",
+   "key": "Hip1x2",
+   "lod": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "mesh": "151dd6c48d856f37d8d771dc51fec1e7d76d9588ec88a0926d9659f6cce7e0d0",
+   "geometry": "a32fb4eb11f05dcf2fa43b2a2fec217ad1656294772f376c90aaa8a8f6324f11",
+   "owners": "d189444ff38b7aafac85bc581a3808c0f48432030833d24d982629b579fe2da4",
+   "triangles": 25203,
+   "ordinal": 771,
+   "host": "Cloister 1",
+   "profile": "game",
+   "occluders": 20,
+   "occludersSHA": "1fddcafe18e9d24909df4889983f8199e944638d145b7661ce8e7fceef1d90c7",
+   "sheet": 296,
+   "inboard": 0,
+   "soffit": 78,
+   "top": 0,
+   "sheetReverse": 0,
+   "peakSheet": 38,
+   "oak": 5733,
+   "fascia": 5733,
+   "oakReverse": 0,
+   "peakOak": 485,
+   "targets": {
+    "sheet": {
+     "pixel": [
+      256,
+      192
+     ],
+     "material": "smoked",
+     "triangle": 3326,
+     "owner": "4ada0c1471ced732be55c9fc",
+     "point": [
+      -53.319111585235596,
+      -1.8281918356418605,
+      6.025747303009033
+     ]
+    },
+    "fascia": {
+     "pixel": [
+      255,
+      192
+     ],
+     "material": "oak",
+     "triangle": 388,
+     "owner": "5621bf44637d748cdb3b0432",
+     "point": [
+      -53.19955277404785,
+      -1.8490965256690974,
+      6.000702623367309
+     ]
+    }
+   },
+   "eye": [
+    -1.6259999999999997,
+    -10.6329,
+    -1.4850000000000003
+   ],
+   "aim": [
+    -1.2356802225112915,
+    -3.686819076538086,
+    -0.0322788842022419
+   ],
+   "sun": [
+    0.5576401948928833,
+    -0.6447715163230896,
+    -0.5227877497673035
+   ],
+   "lens": 35,
+   "width": 512,
+   "height": 384,
+   "ambientSamples": 5,
+   "materials": {
+    "smoked": [
+     "f7ab1e09aea5d68723d5ee3bacd0d3a50f8f2e6c11c9f8b11a5f41100eac2786",
+     "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+    ],
+    "fired": [
+     "f185473a9694695076d16f9be8acbd7952be8190443e0a8bb632da31fc8e4640",
+     "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+    ],
+    "oak": [
+     "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    ],
+    "endgrain": [
+     "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+     "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+    ],
+    "cedar": [
+     "1b6c8ed9339abb9bc3a667dbcfb61e1147fbe6842942c578d034b528d27f627c",
+     "31fc7574c6967c521884a79de2eace4d001ab683029379c45662c0d05620b41c"
+    ]
+   },
+   "worldEye": [
+    -46.3671,
+    -2.226,
+    4.579
+   ],
+   "worldAim": [
+    -53.313180923461914,
+    -1.8356802225112914,
+    6.031721115797758
+   ],
+   "camera": "entrance General store",
+   "cameraSource": "8e33cc44a7858e5a2a50f3e07663286f217b3ca026abadfd267b55cbe8f733d0",
+   "witness": "end bearing",
+   "covered": 20281,
+   "reverse": 0,
+   "exposed": [
+    {
+     "family": "11d21c2f4fae8caca6f65e53",
+     "operator": "barrel tile",
+     "pixels": 127,
+     "reversePixels": 0,
+     "seenTriangles": 19,
+     "peakPixels": 17,
+     "peak": [
+      "fired",
+      13707
+     ]
+    },
+    {
+     "family": "13ef7d11257d2e14dd47f845",
+     "operator": "barrel tile",
+     "pixels": 108,
+     "reversePixels": 0,
+     "seenTriangles": 35,
+     "peakPixels": 10,
+     "peak": [
+      "fired",
+      18167
+     ]
+    },
+    {
+     "family": "148cac4096b62021b3db9808",
+     "operator": "barrel tile",
+     "pixels": 331,
+     "reversePixels": 0,
+     "seenTriangles": 30,
+     "peakPixels": 60,
+     "peak": [
+      "fired",
+      15454
+     ]
+    },
+    {
+     "family": "1c5a6ccc87a3b7ba470fb8e7",
+     "operator": "flat tile",
+     "pixels": 1664,
+     "reversePixels": 0,
+     "seenTriangles": 61,
+     "peakPixels": 86,
+     "peak": [
+      "fired",
+      12965
+     ]
+    },
+    {
+     "family": "1d9f76c482d92377a557e6f9",
+     "operator": "barrel tile",
+     "pixels": 108,
+     "reversePixels": 0,
+     "seenTriangles": 17,
+     "peakPixels": 19,
+     "peak": [
+      "fired",
+      14283
+     ]
+    },
+    {
+     "family": "1e776bacd91b2185b367a3b3",
+     "operator": "barrel tile",
+     "pixels": 299,
+     "reversePixels": 0,
+     "seenTriangles": 28,
+     "peakPixels": 52,
+     "peak": [
+      "fired",
+      15570
+     ]
+    },
+    {
+     "family": "20285966317b451b470f5bf4",
+     "operator": "flat tile",
+     "pixels": 501,
+     "reversePixels": 0,
+     "seenTriangles": 12,
+     "peakPixels": 113,
+     "peak": [
+      "smoked",
+      3395
+     ]
+    },
+    {
+     "family": "24011a9c8ecb074df6240203",
+     "operator": "barrel tile",
+     "pixels": 150,
+     "reversePixels": 0,
+     "seenTriangles": 36,
+     "peakPixels": 19,
+     "peak": [
+      "fired",
+      13368
+     ]
+    },
+    {
+     "family": "27db315b5c0f93b910b79101",
+     "operator": "barrel tile",
+     "pixels": 338,
+     "reversePixels": 0,
+     "seenTriangles": 21,
+     "peakPixels": 77,
+     "peak": [
+      "fired",
+      4863
+     ]
+    },
+    {
+     "family": "3628a01357e10cc6667fd348",
+     "operator": "barrel tile",
+     "pixels": 38,
+     "reversePixels": 0,
+     "seenTriangles": 10,
+     "peakPixels": 6,
+     "peak": [
+      "fired",
+      18113
+     ]
+    },
+    {
+     "family": "46ec0fff33d3e7a15bd4ca21",
+     "operator": "flat tile",
+     "pixels": 28,
+     "reversePixels": 0,
+     "seenTriangles": 4,
+     "peakPixels": 16,
+     "peak": [
+      "fired",
+      12889
+     ]
+    },
+    {
+     "family": "47cefd87685457f519e37c54",
+     "operator": "barrel tile",
+     "pixels": 129,
+     "reversePixels": 0,
+     "seenTriangles": 17,
+     "peakPixels": 23,
+     "peak": [
+      "fired",
+      13887
+     ]
+    },
+    {
+     "family": "4ada0c1471ced732be55c9fc",
+     "operator": "hip soffit",
+     "pixels": 286,
+     "reversePixels": 0,
+     "seenTriangles": 16,
+     "peakPixels": 38,
+     "peak": [
+      "smoked",
+      3326
+     ]
+    },
+    {
+     "family": "54043ed3e60a4c561279c6dc",
+     "operator": "barrel tile",
+     "pixels": 149,
+     "reversePixels": 0,
+     "seenTriangles": 36,
+     "peakPixels": 13,
+     "peak": [
+      "fired",
+      13632
+     ]
+    },
+    {
+     "family": "54578b021a83d4a13bb2cd08",
+     "operator": "barrel tile",
+     "pixels": 7,
+     "reversePixels": 0,
+     "seenTriangles": 7,
+     "peakPixels": 1,
+     "peak": [
+      "smoked",
+      3635
+     ]
+    },
+    {
+     "family": "5621bf44637d748cdb3b0432",
+     "operator": "beam",
+     "pixels": 5834,
+     "reversePixels": 0,
+     "seenTriangles": 108,
+     "peakPixels": 485,
+     "peak": [
+      "oak",
+      403
+     ]
+    },
+    {
+     "family": "58d490cffd5c9f5bf51d624f",
+     "operator": "barrel tile",
+     "pixels": 221,
+     "reversePixels": 0,
+     "seenTriangles": 24,
+     "peakPixels": 44,
+     "peak": [
+      "fired",
+      5093
+     ]
+    },
+    {
+     "family": "5c50f9d2cc813d7f8964bf72",
+     "operator": "barrel tile",
+     "pixels": 28,
+     "reversePixels": 0,
+     "seenTriangles": 25,
+     "peakPixels": 2,
+     "peak": [
+      "fired",
+      15983
+     ]
+    },
+    {
+     "family": "5d851645d4b59e1d07f8a66e",
+     "operator": "barrel tile",
+     "pixels": 27,
+     "reversePixels": 0,
+     "seenTriangles": 14,
+     "peakPixels": 6,
+     "peak": [
+      "fired",
+      14127
+     ]
+    },
+    {
+     "family": "5dd29141bbf6a7619aa34fa0",
+     "operator": "barrel tile",
+     "pixels": 110,
+     "reversePixels": 0,
+     "seenTriangles": 15,
+     "peakPixels": 18,
+     "peak": [
+      "fired",
+      13911
+     ]
+    },
+    {
+     "family": "5f84519bef5ae3abee5ebb02",
+     "operator": "barrel tile",
+     "pixels": 139,
+     "reversePixels": 0,
+     "seenTriangles": 29,
+     "peakPixels": 15,
+     "peak": [
+      "fired",
+      18225
+     ]
+    },
+    {
+     "family": "627f30de9cae09edd8748eb4",
+     "operator": "barrel tile",
+     "pixels": 4,
+     "reversePixels": 0,
+     "seenTriangles": 3,
+     "peakPixels": 2,
+     "peak": [
+      "fired",
+      17045
+     ]
+    },
+    {
+     "family": "664bd1483e45f6d548dbba20",
+     "operator": "barrel tile",
+     "pixels": 579,
+     "reversePixels": 0,
+     "seenTriangles": 41,
+     "peakPixels": 140,
+     "peak": [
+      "fired",
+      4405
+     ]
+    },
+    {
+     "family": "66fbea5daeab471f71544047",
+     "operator": "barrel tile",
+     "pixels": 310,
+     "reversePixels": 0,
+     "seenTriangles": 21,
+     "peakPixels": 65,
+     "peak": [
+      "fired",
+      4978
+     ]
+    },
+    {
+     "family": "6cbb56274ed4d94a7750d7da",
+     "operator": "barrel tile",
+     "pixels": 604,
+     "reversePixels": 0,
+     "seenTriangles": 66,
+     "peakPixels": 82,
+     "peak": [
+      "fired",
+      15044
+     ]
+    },
+    {
+     "family": "711de6e93b64fcfb323b7712",
+     "operator": "barrel tile",
+     "pixels": 355,
+     "reversePixels": 0,
+     "seenTriangles": 25,
+     "peakPixels": 64,
+     "peak": [
+      "fired",
+      15338
+     ]
+    },
+    {
+     "family": "732e341b6dc8b290bc19c124",
+     "operator": "barrel tile",
+     "pixels": 8,
+     "reversePixels": 0,
+     "seenTriangles": 8,
+     "peakPixels": 1,
+     "peak": [
+      "fired",
+      13129
+     ]
+    },
+    {
+     "family": "74ba882bfc9feb64e0ec81f9",
+     "operator": "barrel tile",
+     "pixels": 144,
+     "reversePixels": 0,
+     "seenTriangles": 32,
+     "peakPixels": 13,
+     "peak": [
+      "fired",
+      14374
+     ]
+    },
+    {
+     "family": "7b6f453734e2f0d9013d4ac8",
+     "operator": "barrel tile",
+     "pixels": 125,
+     "reversePixels": 0,
+     "seenTriangles": 20,
+     "peakPixels": 22,
+     "peak": [
+      "fired",
+      14063
+     ]
+    },
+    {
+     "family": "7b87185b649c5c5c18ea762b",
+     "operator": "barrel tile",
+     "pixels": 61,
+     "reversePixels": 0,
+     "seenTriangles": 16,
+     "peakPixels": 16,
+     "peak": [
+      "smoked",
+      3539
+     ]
+    },
+    {
+     "family": "7bd9b69a4659141d5bb2cb25",
+     "operator": "barrel tile",
+     "pixels": 149,
+     "reversePixels": 0,
+     "seenTriangles": 29,
+     "peakPixels": 15,
+     "peak": [
+      "fired",
+      14880
+     ]
+    },
+    {
+     "family": "7f502a545d5ac55b797a70a6",
+     "operator": "barrel tile",
+     "pixels": 64,
+     "reversePixels": 0,
+     "seenTriangles": 16,
+     "peakPixels": 16,
+     "peak": [
+      "fired",
+      14927
+     ]
+    },
+    {
+     "family": "81625989366a206f59ccf1c3",
+     "operator": "barrel tile",
+     "pixels": 110,
+     "reversePixels": 0,
+     "seenTriangles": 19,
+     "peakPixels": 19,
+     "peak": [
+      "fired",
+      14459
+     ]
+    },
+    {
+     "family": "872c129ae98ac6bf2c1836f7",
+     "operator": "barrel tile",
+     "pixels": 148,
+     "reversePixels": 0,
+     "seenTriangles": 32,
+     "peakPixels": 14,
+     "peak": [
+      "fired",
+      14198
+     ]
+    },
+    {
+     "family": "9423260c63ed49cce2594bf2",
+     "operator": "barrel tile",
+     "pixels": 125,
+     "reversePixels": 0,
+     "seenTriangles": 20,
+     "peakPixels": 22,
+     "peak": [
+      "fired",
+      13575
+     ]
+    },
+    {
+     "family": "956dfd27afcdd2bb90eeafcd",
+     "operator": "barrel tile",
+     "pixels": 129,
+     "reversePixels": 0,
+     "seenTriangles": 20,
+     "peakPixels": 21,
+     "peak": [
+      "fired",
+      14259
+     ]
+    },
+    {
+     "family": "99926475d5659884fc4eda3f",
+     "operator": "barrel tile",
+     "pixels": 33,
+     "reversePixels": 0,
+     "seenTriangles": 14,
+     "peakPixels": 7,
+     "peak": [
+      "smoked",
+      3515
+     ]
+    },
+    {
+     "family": "9beb9cf14b898abc4175bb00",
+     "operator": "barrel tile",
+     "pixels": 436,
+     "reversePixels": 0,
+     "seenTriangles": 22,
+     "peakPixels": 93,
+     "peak": [
+      "fired",
+      4519
+     ]
+    },
+    {
+     "family": "a07518dfbcd061bd5091b891",
+     "operator": "barrel tile",
+     "pixels": 151,
+     "reversePixels": 0,
+     "seenTriangles": 33,
+     "peakPixels": 15,
+     "peak": [
+      "fired",
+      14706
+     ]
+    },
+    {
+     "family": "a257cf78cad8f8490c27e9d5",
+     "operator": "barrel tile",
+     "pixels": 274,
+     "reversePixels": 0,
+     "seenTriangles": 30,
+     "peakPixels": 44,
+     "peak": [
+      "fired",
+      15686
+     ]
+    },
+    {
+     "family": "a34c227904d550c97eadf7d8",
+     "operator": "barrel tile",
+     "pixels": 22,
+     "reversePixels": 0,
+     "seenTriangles": 10,
+     "peakPixels": 7,
+     "peak": [
+      "fired",
+      14795
+     ]
+    },
+    {
+     "family": "a5b6827ab0a31d2e613d3106",
+     "operator": "hip soffit",
+     "pixels": 10,
+     "reversePixels": 0,
+     "seenTriangles": 3,
+     "peakPixels": 5,
+     "peak": [
+      "smoked",
+      3909
+     ]
+    },
+    {
+     "family": "afc68e536a1dc444381d86b0",
+     "operator": "barrel tile",
+     "pixels": 162,
+     "reversePixels": 0,
+     "seenTriangles": 32,
+     "peakPixels": 17,
+     "peak": [
+      "fired",
+      14548
+     ]
+    },
+    {
+     "family": "b4863361434c5ccfbb59395d",
+     "operator": "barrel tile",
+     "pixels": 93,
+     "reversePixels": 0,
+     "seenTriangles": 14,
+     "peakPixels": 18,
+     "peak": [
+      "fired",
+      14615
+     ]
+    },
+    {
+     "family": "bcb57a92e810d39f5ef6a728",
+     "operator": "barrel tile",
+     "pixels": 369,
+     "reversePixels": 0,
+     "seenTriangles": 20,
+     "peakPixels": 78,
+     "peak": [
+      "fired",
+      4747
+     ]
+    },
+    {
+     "family": "be47f3f2fd8faa1fcae53f20",
+     "operator": "barrel tile",
+     "pixels": 55,
+     "reversePixels": 0,
+     "seenTriangles": 17,
+     "peakPixels": 12,
+     "peak": [
+      "fired",
+      13447
+     ]
+    },
+    {
+     "family": "bffc367eb44d3afc3258fc29",
+     "operator": "barrel tile",
+     "pixels": 130,
+     "reversePixels": 0,
+     "seenTriangles": 33,
+     "peakPixels": 12,
+     "peak": [
+      "fired",
+      15011
+     ]
+    },
+    {
+     "family": "c5e32947e841c1e492befa31",
+     "operator": "flat tile",
+     "pixels": 518,
+     "reversePixels": 0,
+     "seenTriangles": 14,
+     "peakPixels": 81,
+     "peak": [
+      "smoked",
+      3419
+     ]
+    },
+    {
+     "family": "c6ec333f7282b6e3e00d3153",
+     "operator": "barrel tile",
+     "pixels": 85,
+     "reversePixels": 0,
+     "seenTriangles": 19,
+     "peakPixels": 17,
+     "peak": [
+      "fired",
+      13735
+     ]
+    },
+    {
+     "family": "c75b8234d968689de2192c3f",
+     "operator": "flat tile",
+     "pixels": 1,
+     "reversePixels": 0,
+     "seenTriangles": 1,
+     "peakPixels": 1,
+     "peak": [
+      "fired",
+      8403
+     ]
+    },
+    {
+     "family": "c8f8d224b0043b48b9cca604",
+     "operator": "barrel tile",
+     "pixels": 142,
+     "reversePixels": 0,
+     "seenTriangles": 33,
+     "peakPixels": 13,
+     "peak": [
+      "fired",
+      13826
+     ]
+    },
+    {
+     "family": "c918f1d4de4e017be073f41e",
+     "operator": "barrel tile",
+     "pixels": 128,
+     "reversePixels": 0,
+     "seenTriangles": 17,
+     "peakPixels": 23,
+     "peak": [
+      "fired",
+      14771
+     ]
+    },
+    {
+     "family": "cf02f35ae031c1b0d7b046ff",
+     "operator": "flat tile",
+     "pixels": 20,
+     "reversePixels": 0,
+     "seenTriangles": 7,
+     "peakPixels": 8,
+     "peak": [
+      "fired",
+      5
+     ]
+    },
+    {
+     "family": "d55096a8ffdf520d5774d7ca",
+     "operator": "barrel tile",
+     "pixels": 53,
+     "reversePixels": 0,
+     "seenTriangles": 14,
+     "peakPixels": 12,
+     "peak": [
+      "fired",
+      13935
+     ]
+    },
+    {
+     "family": "d9159753b9ecc8cffb5bcd7d",
+     "operator": "barrel tile",
+     "pixels": 116,
+     "reversePixels": 0,
+     "seenTriangles": 20,
+     "peakPixels": 20,
+     "peak": [
+      "fired",
+      14087
+     ]
+    },
+    {
+     "family": "dd82624f531bdae0b7e76039",
+     "operator": "barrel tile",
+     "pixels": 402,
+     "reversePixels": 0,
+     "seenTriangles": 21,
+     "peakPixels": 91,
+     "peak": [
+      "fired",
+      4632
+     ]
+    },
+    {
+     "family": "de91ffbe03fac7fe4d3dada7",
+     "operator": "barrel tile",
+     "pixels": 94,
+     "reversePixels": 0,
+     "seenTriangles": 16,
+     "peakPixels": 20,
+     "peak": [
+      "fired",
+      14107
+     ]
+    },
+    {
+     "family": "e117c4b6e0185e04178437f7",
+     "operator": "beam",
+     "pixels": 696,
+     "reversePixels": 0,
+     "seenTriangles": 62,
+     "peakPixels": 80,
+     "peak": [
+      "cedar",
+      825
+     ]
+    },
+    {
+     "family": "e145cd2166d919e4b2fa2686",
+     "operator": "barrel tile",
+     "pixels": 202,
+     "reversePixels": 0,
+     "seenTriangles": 28,
+     "peakPixels": 23,
+     "peak": [
+      "fired",
+      15801
+     ]
+    },
+    {
+     "family": "e378802e421871954453a26d",
+     "operator": "barrel tile",
+     "pixels": 399,
+     "reversePixels": 0,
+     "seenTriangles": 30,
+     "peakPixels": 68,
+     "peak": [
+      "fired",
+      15224
+     ]
+    },
+    {
+     "family": "ea4544fd86a81b6e04ba8650",
+     "operator": "barrel tile",
+     "pixels": 123,
+     "reversePixels": 0,
+     "seenTriangles": 17,
+     "peakPixels": 24,
+     "peak": [
+      "fired",
+      14591
+     ]
+    },
+    {
+     "family": "eb9203ee91d693a3adaf6f47",
+     "operator": "barrel tile",
+     "pixels": 12,
+     "reversePixels": 0,
+     "seenTriangles": 8,
+     "peakPixels": 4,
+     "peak": [
+      "smoked",
+      3491
+     ]
+    },
+    {
+     "family": "eeeb9afaaccdedc0ba6d0952",
+     "operator": "barrel tile",
+     "pixels": 151,
+     "reversePixels": 0,
+     "seenTriangles": 35,
+     "peakPixels": 15,
+     "peak": [
+      "fired",
+      14020
+     ]
+    },
+    {
+     "family": "f7df382479dce607fd87f69b",
+     "operator": "barrel tile",
+     "pixels": 129,
+     "reversePixels": 0,
+     "seenTriangles": 19,
+     "peakPixels": 23,
+     "peak": [
+      "fired",
+      14435
+     ]
+    },
+    {
+     "family": "f814892f67485d892c55f56f",
+     "operator": "barrel tile",
+     "pixels": 96,
+     "reversePixels": 0,
+     "seenTriangles": 15,
+     "peakPixels": 19,
+     "peak": [
+      "fired",
+      14303
+     ]
+    },
+    {
+     "family": "fa5ca107fc22787cfca6c779",
+     "operator": "flat tile",
+     "pixels": 8,
+     "reversePixels": 0,
+     "seenTriangles": 2,
+     "peakPixels": 5,
+     "peak": [
+      "smoked",
+      3450
+     ]
+    },
+    {
+     "family": "fee851e3ced015561447081f",
+     "operator": "flat tile",
+     "pixels": 1634,
+     "reversePixels": 0,
+     "seenTriangles": 37,
+     "peakPixels": 115,
+     "peak": [
+      "fired",
+      12937
+     ]
+    }
+   ],
+   "materialPixels": {
+    "fired": 12315,
+    "smoked": 1436,
+    "oak": 5733,
+    "endgrain": 101,
+    "cedar": 696
+   },
+   "imageSHA256": "56c027271fc133168022f760df1875254ac76897f76fb937ec330d18a574127a",
+   "note": "Opaque same-host occlusion. Foliage omitted. Packed game stock with native source colour and normals. No engine shading.",
+   "position": "surveyed player route, re-aimed",
+   "endPixels": 286,
+   "reportSHA": "08e1393c0c028f5aa4d0aab28be1e326cdf4c2b7bda7c2e508b87cd700e5aa83"
+  },
+  {
+   "zone": "exterior",
+   "key": "Hip3x3",
+   "lod": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "mesh": "be53eb522c02ce3ff08ca715d71868af5913bba4216bdae71b8543f8052e49f9",
+   "geometry": "e98551af5585ac0467469a378ec393e089158c7f02d1bf0bd0791e14cc3a6291",
+   "owners": "4989676ffd0ccb4856915fe93523059f5dc3c54f766fe5fc8cac75d074f87f7b",
+   "triangles": 61111,
+   "ordinal": 1226,
+   "host": "Tenement 20",
+   "profile": "game",
+   "occluders": 42,
+   "occludersSHA": "957f0e4ddb591d4ba730e29e2a5531f00fa38c1f7cd4bbe63abd68e1589fea7d",
+   "sheet": 2029,
+   "inboard": 0,
+   "soffit": 2029,
+   "top": 0,
+   "sheetReverse": 0,
+   "peakSheet": 693,
+   "oak": 3531,
+   "fascia": 3531,
+   "oakReverse": 0,
+   "peakOak": 1279,
+   "targets": {
+    "sheet": {
+     "pixel": [
+      60,
+      121
+     ],
+     "material": "smoked",
+     "triangle": 7375,
+     "owner": "3ad830f640ff7334f77f375a",
+     "point": [
+      -0.8821887599228724,
+      -48.770250585434525,
+      9.66295942401886
+     ]
+    },
+    "fascia": {
+     "pixel": [
+      54,
+      154
+     ],
+     "material": "oak",
+     "triangle": 716,
+     "owner": "5621bf44637d748cdb3b0432",
+     "point": [
+      -0.8612946378463082,
+      -48.69394493026691,
+      9.47839984035492
+     ]
+    }
+   },
+   "eye": [
+    -2.6630266766915374,
+    -5.739973412777247,
+    -1.7430000000000003
+   ],
+   "aim": [
+    -5.140029430389404,
+    -3.06567645072937,
+    -0.027330920100212097
+   ],
+   "sun": [
+    0.5576401948928833,
+    -0.6447715163230896,
+    -0.5227877497673035
+   ],
+   "lens": 35,
+   "width": 512,
+   "height": 384,
+   "ambientSamples": 5,
+   "materials": {
+    "smoked": [
+     "f7ab1e09aea5d68723d5ee3bacd0d3a50f8f2e6c11c9f8b11a5f41100eac2786",
+     "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+    ],
+    "oak": [
+     "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    ],
+    "endgrain": [
+     "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+     "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+    ],
+    "cedar": [
+     "1b6c8ed9339abb9bc3a667dbcfb61e1147fbe6842942c578d034b528d27f627c",
+     "31fc7574c6967c521884a79de2eace4d001ab683029379c45662c0d05620b41c"
+    ]
+   },
+   "worldEye": [
+    -1.5154000000000014,
+    -51.4656,
+    8.016
+   ],
+   "worldAim": [
+    0.7369439326742238,
+    -48.599530619822524,
+    9.731669079899788
+   ],
+   "camera": "gallery Tenement 20 1",
+   "cameraSource": "8e33cc44a7858e5a2a50f3e07663286f217b3ca026abadfd267b55cbe8f733d0",
+   "witness": "end bearing",
+   "covered": 11841,
+   "reverse": 0,
+   "exposed": [
+    {
+     "family": "3ad830f640ff7334f77f375a",
+     "operator": "hip soffit",
+     "pixels": 481,
+     "reversePixels": 0,
+     "seenTriangles": 3,
+     "peakPixels": 251,
+     "peak": [
+      "smoked",
+      7387
+     ]
+    },
+    {
+     "family": "5621bf44637d748cdb3b0432",
+     "operator": "beam",
+     "pixels": 3531,
+     "reversePixels": 0,
+     "seenTriangles": 14,
+     "peakPixels": 1279,
+     "peak": [
+      "oak",
+      24
+     ]
+    },
+    {
+     "family": "dbfc6da4630f8ec9e99205de",
+     "operator": "hip soffit",
+     "pixels": 1548,
+     "reversePixels": 0,
+     "seenTriangles": 7,
+     "peakPixels": 693,
+     "peak": [
+      "smoked",
+      28
+     ]
+    },
+    {
+     "family": "e117c4b6e0185e04178437f7",
+     "operator": "beam",
+     "pixels": 6281,
+     "reversePixels": 0,
+     "seenTriangles": 27,
+     "peakPixels": 835,
+     "peak": [
+      "cedar",
+      36
+     ]
+    }
+   ],
+   "materialPixels": {
+    "oak": 3531,
+    "smoked": 2029,
+    "cedar": 6281
+   },
+   "imageSHA256": "432efe61a72b70c4e22d895788fbbc697248bf40db702974b4915b82090fd4b1",
+   "note": "Opaque same-host occlusion. Foliage omitted. Packed game stock with native source colour and normals. No engine shading.",
+   "position": "archived player eye, re-aimed",
+   "endPixels": 481,
+   "reportSHA": "fe7fdd95e06704ca24e691d9ed92a30313393363de3fd10e4ea6f2dffc5a3d3f"
+  },
+  {
+   "zone": "exterior",
+   "key": "Hip2x2",
+   "lod": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "mesh": "b4ef8cef023f2c83ece5361c5dbd062da615bbd97e9ed54ad0229c86bfeaaed8",
+   "geometry": "0ca59c66563121fef1dbde6dc766f95d50eaf3daff2b369c3b0f8377938e4932",
+   "owners": "b2e553635a8882e6838b0bea331ef9f91d61d8f7e8458ac2fa7db652ead20357",
+   "triangles": 37241,
+   "ordinal": 1534,
+   "host": "Tenement 30",
+   "profile": "game",
+   "occluders": 28,
+   "occludersSHA": "4abbd5492d0847b1155c72ebb98b11a40e676627834bed790ec6a6212fb91d58",
+   "sheet": 1316,
+   "inboard": 0,
+   "soffit": 1312,
+   "top": 0,
+   "sheetReverse": 0,
+   "peakSheet": 597,
+   "oak": 6280,
+   "fascia": 6280,
+   "oakReverse": 0,
+   "peakOak": 1988,
+   "targets": {
+    "sheet": {
+     "pixel": [
+      109,
+      111
+     ],
+     "material": "smoked",
+     "triangle": 4746,
+     "owner": "35c0b13bec2e38e4b327e970",
+     "point": [
+      -9.097885937179264,
+      -56.26746150968275,
+      9.662518468856812
+     ]
+    },
+    "fascia": {
+     "pixel": [
+      99,
+      158
+     ],
+     "material": "oak",
+     "triangle": 535,
+     "owner": "5621bf44637d748cdb3b0432",
+     "point": [
+      -9.16236780370336,
+      -56.39677511789164,
+      9.481985774993896
+     ]
+    }
+   },
+   "eye": [
+    -2.1369785862671518,
+    -4.140035723130484,
+    -1.7430000000000003
+   ],
+   "aim": [
+    -3.4592411518096924,
+    -1.7975221872329712,
+    0.045889582484960556
+   ],
+   "sun": [
+    0.5576401948928833,
+    -0.6447715163230896,
+    -0.5227877497673035
+   ],
+   "lens": 35,
+   "width": 512,
+   "height": 384,
+   "ambientSamples": 5,
+   "materials": {
+    "smoked": [
+     "f7ab1e09aea5d68723d5ee3bacd0d3a50f8f2e6c11c9f8b11a5f41100eac2786",
+     "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+    ],
+    "oak": [
+     "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    ],
+    "endgrain": [
+     "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+     "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+    ],
+    "cedar": [
+     "1b6c8ed9339abb9bc3a667dbcfb61e1147fbe6842942c578d034b528d27f627c",
+     "31fc7574c6967c521884a79de2eace4d001ab683029379c45662c0d05620b41c"
+    ]
+   },
+   "worldEye": [
+    -8.2612,
+    -54.5486,
+    8.016
+   ],
+   "worldAim": [
+    -10.246358222990258,
+    -56.36378450516535,
+    9.804889582484961
+   ],
+   "camera": "gallery Tenement 30 1",
+   "cameraSource": "8e33cc44a7858e5a2a50f3e07663286f217b3ca026abadfd267b55cbe8f733d0",
+   "witness": "end bearing",
+   "covered": 15201,
+   "reverse": 0,
+   "exposed": [
+    {
+     "family": "35c0b13bec2e38e4b327e970",
+     "operator": "hip soffit",
+     "pixels": 1280,
+     "reversePixels": 0,
+     "seenTriangles": 10,
+     "peakPixels": 597,
+     "peak": [
+      "smoked",
+      4758
+     ]
+    },
+    {
+     "family": "5621bf44637d748cdb3b0432",
+     "operator": "beam",
+     "pixels": 6280,
+     "reversePixels": 0,
+     "seenTriangles": 10,
+     "peakPixels": 1988,
+     "peak": [
+      "oak",
+      548
+     ]
+    },
+    {
+     "family": "71a157852b6123934df849df",
+     "operator": "hip soffit",
+     "pixels": 36,
+     "reversePixels": 0,
+     "seenTriangles": 1,
+     "peakPixels": 36,
+     "peak": [
+      "smoked",
+      16
+     ]
+    },
+    {
+     "family": "e117c4b6e0185e04178437f7",
+     "operator": "beam",
+     "pixels": 7605,
+     "reversePixels": 0,
+     "seenTriangles": 24,
+     "peakPixels": 1835,
+     "peak": [
+      "cedar",
+      1314
+     ]
+    }
+   ],
+   "materialPixels": {
+    "oak": 6280,
+    "cedar": 7605,
+    "smoked": 1316
+   },
+   "imageSHA256": "15da01bda253169eef97aa44a6f0220923a880970e7a593a1f09b727ccda2027",
+   "note": "Opaque same-host occlusion. Foliage omitted. Packed game stock with native source colour and normals. No engine shading.",
+   "position": "archived player eye, re-aimed",
+   "endPixels": 1280,
+   "reportSHA": "2f23c0ff9c6983689b01ccdc5c22b118f92d0cc057955b81371258768c853fea"
+  }
+ ],
+ "imageSHA256": "b5ce9ee384e4a122843a86d0795855f94d207f23d8b2d2edb8257ddc1ba2d734"
+}

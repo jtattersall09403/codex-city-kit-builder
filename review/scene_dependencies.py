@@ -122,7 +122,8 @@ class Inputs:
     def surface(self,name,*,active=False):
         if not re.fullmatch(r'[\w-]+',name):raise ValueError('Invalid material name')
         if self.finish is None:raise FileNotFoundError(script_path(self.source,'finish.py'))
-        files=[self.file(self.materials/(name+s+'.png'),s!='_r') for s in ('','_n','_r')]
+        stem=dependencies.source_name(name,self.profiles)
+        files=[self.file(self.materials/(stem+s+'.png'),s!='_r') for s in ('','_n','_r')]
         if name=='leafcards':files.append(self.file(self.materials/'leafcards_a.png'))
         if name=='silt':files.append(self.file(self.materials/'earth.png'))
         return digest([(self.room_inputs()[1] if active else self.profiles).get(name),files])

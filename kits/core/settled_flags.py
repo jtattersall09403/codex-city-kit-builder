@@ -9,6 +9,36 @@ from math import sin, cos, hypot, isfinite, pi
 from random import Random
 
 
+_FACES = {'flags':'freestone', 'damp':'wet', 'splash':'worn', 'oldstone':'patina'}
+
+
+def single(material, *, worn=False):
+    """Choose the uninterrupted face of a single cut. Keep bond on the bed."""
+    if worn and material in _FACES:
+        return 'worn'
+    return _FACES.get(material,material)
+
+
+def fitted(f, material, cell, *dimensions, as_course=False, **settings):
+    """Cut a separate wearing stone without consuming the host layout seed.
+
+    Pass a local cell tuple. Existing unbonded materials keep their chart
+    streams. The continuous substrate and distant shell are separate calls.
+    """
+    # Long, narrow wearing stones keep their specified section. A weathered
+    # stringcourse can dip below the bed, especially near its middle.
+    settings['as_course']=as_course
+    cut=single(material)
+    if cut==material:
+        return f.box(material,*dimensions,**settings)
+    parent=f.r
+    try:
+        f.r=Random(repr((f.key,'stone',*cell)))
+        return f.box(cut,*dimensions,**settings)
+    finally:
+        f.r=parent
+
+
 def _joints(length,pitch,stagger,rng):
     count=max(1,round(length/pitch))
     step=length/count

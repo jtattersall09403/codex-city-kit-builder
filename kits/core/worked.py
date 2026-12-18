@@ -70,7 +70,16 @@ def _post_band(f,m,left,right,a,b,center,lo,hi,phase):
    uv=[(sign*(p[col]-center[col]),z) for p,z in zip(poly,(lo,lo,hi,hi))]
   f.face(m,poly,phase,uv)
 
-def _flat_stock(f,m,xyz,w,d,L,s,shift,*,broad=False):
+def _crosscut(f,points,uv,w,d,s):
+ # Fit one growth centre to a structural baulk, in section coordinates.
+ # Uniform scale only. Leave room for tool wear on the outermost mitre.
+ tile=.368
+ scale=min(1.,.349/max(w,d))
+ margin=[.024+extent*scale/(2*tile) for extent in (w,d)]
+ bias=tuple(min(1-e,max(e,u)) for u,e in zip(_cut_origin(w,d,s),margin))
+ f.face('endgrain',points,bias,[(u*scale,v*scale) for u,v in uv])
+
+def _flat_stock(f,m,xyz,w,d,L,s,shift,*,broad=False,crosscut=False):
  # One lateral polygon per face. Carry the seam layout, grain and centred
  # ends through the transition, without a second set of mouldings.
  cuts=_stock_cuts(w,d,s) if broad else [-w/2,w/2]
@@ -86,9 +95,13 @@ def _flat_stock(f,m,xyz,w,d,L,s,shift,*,broad=False):
    r,t=((u-mid,v-mid),(-e,e),(mid-v,mid-u),(-e,e))[i]
    f.face(m,[a[p],a[q],b[q],b[p]],phase,[(r,0),(t,0),(t,L),(r,L)])
   uv=[(i-mid,k) for i,k in corners]
-  f.face(end,a[::-1],cross,uv[::-1]);f.face(end,b,cross,uv)
+  if crosscut:
+   _crosscut(f,a[::-1],uv[::-1],w,d,s)
+   _crosscut(f,b,uv,w,d,s)
+  else:
+   f.face(end,a[::-1],cross,uv[::-1]);f.face(end,b,cross,uv)
 
-def distant(f,m,x,y,z,w,d,h,shift):
+def distant(f,m,x,y,z,w,d,h,shift,*,crosscut=False):
  dim=(w,d,h)
  axis=dim.index(max(dim));a,bx=(axis+1)%3,(axis+2)%3
  W,D,L=dim[a],dim[bx],dim[axis]
@@ -96,12 +109,12 @@ def distant(f,m,x,y,z,w,d,h,shift):
  def xyz(u,v,l):
   p=list(center);p[a]+=u;p[bx]+=v;p[axis]+=l-.5*L
   return p
- s=_phase(f,x,y,z,shift)
+ s=_phase(f,x,y,z,(0.,0.) if crosscut else shift)
  if tuple(shift)==(0,0):shift=(s/tau,(s*1.793)%1)
  broad=max(W,D);thin=min(W,D)
  axes=xyz if W>=D else lambda u,v,l:xyz(-v,u,l)
- if _is_board(broad,thin,L):_flat_stock(f,m,axes,broad,thin,L,s,shift,broad=True)
- else:_flat_stock(f,m,xyz,W,D,L,s,shift)
+ if not crosscut and _is_board(broad,thin,L):_flat_stock(f,m,axes,broad,thin,L,s,shift,broad=True)
+ else:_flat_stock(f,m,xyz,W,D,L,s,shift,crosscut=crosscut)
 
 def _is_board(w,t,L):
  return .145<=w<=1.18 and .035<=t<=.176 and t<.43*w and L>max(.57,1.52*w)
@@ -203,12 +216,16 @@ def _board(f,m,xyz,w,d,L,r,s,shift,*,lean=False):
     a,b=old[i:i+2];c,d1=pairs[i:i+2]
     u,v=last[i][0]-middle[j],last[i+1][0]-middle[j]
     U,V=profile[i][0]-middle[j],profile[i+1][0]-middle[j]
-    if single and i in (0,len(owners)-1):
+    # On joined boards each new phase marks a distinct plank.
+    # Its rising and falling slopes use their own longitudinal chart.
+    leading=i==0 or owners[i-1]!=j
+    trailing=i==len(owners)-1 or owners[i+1]!=j
+    if (single or (lean and len(cuts)>2)) and (leading or trailing):
      # Keep the inner shoulder in register. Develop the upper and lower
      # arrises from that datum by their own slant lengths at each end.
      def lip(t,u,v,U,V):
       w=dist(a[t],b[t]);W=dist(c[t],d1[t])
-      return (v-w,v,V-W,V) if i==0 else (u,u+w,U,U+W)
+      return (v-w,v,V-W,V) if leading else (u,u+w,U,U+W)
      p,q,P,Q=lip(0,u,v,U,V)
      u,v,U,V=lip(1,u,v,U,V)
     else:p,q,P,Q=u,v,U,V
@@ -312,11 +329,14 @@ def timber(f,m,x,y,z,w,d,h,b,shift,*,exposed=False):
  broad=max(W,D)
  axes=xyz if W>=D else lambda u,v,l:xyz(-v,u,l)
  lean=getattr(f,'profile','source')=='game'
- if _is_board(broad,thin,L):
+ if exposed!='crosscut' and _is_board(broad,thin,L):
   return _board(f,m,axes,broad,thin,L,radius,s,shift,lean=lean)
+ # An exposed beam heel is one tree, unlike a wall or infill panel.
+ crosscut=exposed=='crosscut'
+ cut_phase=_phase(f,x,y,z,(0.,0.)) if crosscut else s
  long=exposed and lean and L>=max(3.2,16*broad)
  if lean:
-  if thin<.082 or L<.396 or broad>.353:
+  if not crosscut and (thin<.082 or L<.396 or broad>.353):
    return _flat_stock(f,m,xyz,W,D,L,s,shift)
   # Substantial posts keep the clipped arris and one bowed section.
   knots=[(lip,0.),(L-lip,0.)]
@@ -354,13 +374,20 @@ def timber(f,m,x,y,z,w,d,h,b,shift,*,exposed=False):
   plane=[(p[a]-centre[a],p[bx]-centre[bx]) for p in seat]
   # Vary the position of the pith by cut, not by end.
   bias=_cut_origin(W,D,s)
-  f.face(end,seat[::order],bias,plane[::order])
+  if crosscut:
+   _crosscut(f,seat[::order],plane[::order],W,D,cut_phase)
+  else:f.face(end,seat[::order],bias,plane[::order])
   for j in range(4):
    k=2*j;u,v=seat[j-1],seat[j]
    p,q,r=ring[k-1],ring[k],ring[k+1]
    # Fan round each clipped corner into the flat contact face.
-   f.face(m,(p,q,v,u)[::order],shift)
-   f.face(m,(q,r,v)[::order],shift)
+   if crosscut:
+    for poly in ((p,q,v,u),(q,r,v)):
+     cut=poly[::order]
+     _crosscut(f,cut,[(i[a]-centre[a],i[bx]-centre[bx]) for i in cut],W,D,cut_phase)
+   else:
+    f.face(m,(p,q,v,u)[::order],shift)
+    f.face(m,(q,r,v)[::order],shift)
 
 def finial(f,m,x,y,profile,n=12,a=0,*,mortise=None):
  # Rolled lips at the end cheeks. Turn a second pass at pronounced necks,
@@ -435,7 +462,7 @@ def finial(f,m,x,y,profile,n=12,a=0,*,mortise=None):
            ((0.,0.),(q[0]-x,q[1]-y),(p[0]-x,p[1]-y)))
   previous=side
 
-def ferrule(f,x,y,z,stock,height,metal='iron'):
+def ferrule(f,x,y,z,stock,height,metal='iron',*,game_error=None):
  # Forged over a square post. The hammer-rolled outer edges return around
  # the inside of a continuous hoop. One transverse pin holds both cheeks.
  if f.lod:return
@@ -443,6 +470,8 @@ def ferrule(f,x,y,z,stock,height,metal='iron'):
  gauge=min(.058*stock,.158*height);outer=.5*stock+gauge
  corner=.118*stock;centre=outer-corner
  n=math.ceil(circle(corner,12,metal)/4)
+ if game_error is not None and getattr(f,'profile','source')=='game':
+  n=max(3,math.ceil(pi/4/math.acos(1-min(.5,game_error/corner))))
  rings=[]
  for h,t in ((-.5,.56),(-.469,.18),(-.414,0),(.414,0),(.469,.18),(.5,.56),(.5,1.36),(-.5,1.36)):
   row=[]
@@ -456,7 +485,7 @@ def ferrule(f,x,y,z,stock,height,metal='iron'):
  R=.203*height
  with f.at(x,y,z,axes=np.array([[1,0,0],[0,0,-1],[0,1,0]])):
   f.turn(metal,0,0,[(-outer-.47*R,.61*R),(-outer-.25*R,R),(-outer+.31*R,R),
-                    (outer-.31*R,R),(outer+.25*R,R),(outer+.47*R,.61*R)],8)
+                    (outer-.31*R,R),(outer+.25*R,R),(outer+.47*R,.61*R)],8,game_error=game_error)
 
 def newel(f,m,x,y,base,shoulder,stock,cap='cedar',bands=()):
  """Square stock, turned cap and blind tenon. Stock and band stations in metres."""

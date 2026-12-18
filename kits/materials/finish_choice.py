@@ -61,4 +61,5 @@ def apply_index(model,meta,options):
    if len(groups)!=len(piece[level]):raise ValueError('duplicate material group in '+key)
    piece[level]=[[m,offset,n] for m,(offset,n) in apply(key,groups,options).items()]
  used={m for p in model['pieces'].values() for level in ('0','1') for m,_,_ in p[level]}
- model['surfaces']={m:meta[m] for m in sorted(used)}
+ import finish
+ model['surfaces']=finish.surfaces(meta,sorted(used))

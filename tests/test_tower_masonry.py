@@ -57,7 +57,7 @@ class TowerMasonry(unittest.TestCase):
         f=Fabric('KeepWard',profile='game')
         breach.watch(f)
         mesh=f.pack({m:[4.] for m in f.faces})
-        # Probe through the middle of each tread's flag. The uppermost
+        # Probe through the middle of each tread’s single freestone cap. The uppermost
         # tread bears on the cap above the end of the newel.
         t=np.arange(111).repeat(16)
         a=(t//8+1)*np.pi/2
@@ -70,7 +70,7 @@ class TowerMasonry(unittest.TestCase):
             hit=scene.run(p,v,output=1)
             self.assertTrue((hit['geomID']>=0).all())
             return hit['tfar']
-        depth=first('oldstone')-first('flags')
+        depth=first('oldstone')-first('freestone')
         self.assertGreater(float(depth.min()),.002)
         self.assertLess(float(depth.max()),.020)
 

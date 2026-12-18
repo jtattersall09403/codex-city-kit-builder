@@ -1,0 +1,3862 @@
+{
+ "scope": "Near game geometry at 9 hip placements, 9 matched sheet cameras plus 4 fascia inspections. Opaque same-host coverage with a separate surrounding source-atlas sightline test. No in-game acceptance.",
+ "scan": {
+  "atlas": "e4b5193d20316238f84c93be021c4584fc04207f935c6d1388248984e12b7650",
+  "chunkTriangles": 20000,
+  "columns": [
+   "faces",
+   "features",
+   "longEdges",
+   "flatDiscs",
+   "facetCandidates",
+   "degenerateFaces",
+   "nonManifoldEdges",
+   "longest",
+   "diameter",
+   "shapeTouches",
+   "firstTriangle"
+  ],
+  "jobs": 1168,
+  "kernel": "ed90f667c06e209b640f36949136c9cc19e5e5c117df93e61f82b61bb2aef1c1",
+  "leafcards": true,
+  "profile": "game",
+  "recipe": "d3f697a33073be825f44bfbfcf269b410fb42d9cb23aebd5e622aea81a406465",
+  "schema": 2
+ },
+ "sourceSHA": {
+  "roofing.py": "03f1f0a9e97b70b5d326c87091d02b144b56458d36020bc00f58cd14863951d2",
+  "worked.py": "5c373ad81b35e8a3ed677d9efa32e1f0dd7f80f98ba6b31164611b5221e35826",
+  "fabric.py": "2bd7940792455d216bfcd0e91dd05cc1d9cd501de78435200f5b73967dba25d3",
+  "stock_lens.py": "f551dc29685c69fa4bcfa449cc3d7306301ff07a9aab43dd6546400a700b4735",
+  "stock_pack.py": "0a07b8a0077ff9e20832b888587fc6c3a2975a9f9bdba902821955613a902cd4",
+  "stock_trace.py": "2044d84f4076f1beca6cbc2b6abb5aa10621eaa03e79f5e2f98406eccf52fcfc",
+  "stock_surfaces.py": "c72e3bf93191e851b6ccfc3e9f3ae292b7b338b9341e334fb17ea84e1994f5c0",
+  "finish.py": "f8fdd93c04411378b85bf8d952a0cecf59488f6e5ae15f73a925df78b64b98e6",
+  "test_hip_bed.py": "4408a5e7d78a2ccf300cde906ffe886e156ef2ac8263014ae49cc373040ef13b",
+  "test_fascia.py": "49d2f2d71d4116bae9440108b56800725f349336f783f73239d9da99d84f00ca"
+ },
+ "historical": "8e33cc44a7858e5a2a50f3e07663286f217b3ca026abadfd267b55cbe8f733d0",
+ "layout": "980748d23ac6f73a82d4996456d45a8130d0066d6a3ca6b23147c0b1944627fa",
+ "measure": {
+  "Hip11x3": {
+   "key": "Hip11x3",
+   "minimumHalfUVArea2": 0.0001480579376220703,
+   "cost": 1546,
+   "longestEdge": 1.114373207,
+   "longestFacet": 0.1999953343181015,
+   "facetCount": 81,
+   "seams": 700,
+   "maxSeamMM": 0.0,
+   "jumpCount": 0,
+   "maxJump": 0.027976455118293345,
+   "stretch": [
+    1.0655,
+    1.0918,
+    1.1255
+   ],
+   "counts": {
+    "faces": 1546,
+    "features": 997,
+    "longEdges": 899,
+    "flatDiscs": 832,
+    "facetCandidates": 81,
+    "degenerateFaces": 0,
+    "nonManifoldEdges": 0
+   },
+   "mesh": "cca19712a360c38edad67be65528215f5b139baacb3d9c16335e887c1693662f",
+   "owners": "266751cc707bd49fcf59e70f5b2b6b8b2b7c906054661c10d363056407d8b6b7",
+   "total": 158384,
+   "placed": 1,
+   "prev": "11c34e11d8ee3fe4e543a4924c8457e11c2e9672a21f859351d187fbb848bcd3",
+   "prevTotal": 158384
+  },
+  "Hip8x3": {
+   "key": "Hip8x3",
+   "minimumHalfUVArea2": 0.00014903582632541656,
+   "cost": 1265,
+   "longestEdge": 1.093283819,
+   "longestFacet": 0.19887522734209723,
+   "facetCount": 88,
+   "seams": 560,
+   "maxSeamMM": 0.0,
+   "jumpCount": 0,
+   "maxJump": 0.027976455118293345,
+   "stretch": [
+    1.0816,
+    1.1103,
+    1.2296
+   ],
+   "counts": {
+    "faces": 1265,
+    "features": 833,
+    "longEdges": 736,
+    "flatDiscs": 672,
+    "facetCandidates": 88,
+    "degenerateFaces": 0,
+    "nonManifoldEdges": 0
+   },
+   "mesh": "378086e60c8cf3e49a0e8e5232f720828d67ca193b89fe697651a528e3e998e0",
+   "owners": "f1d26472e325a753dbd22b706d9fe0d3ef1bce73bc654f4bfc556db113b9955a",
+   "total": 121626,
+   "placed": 1,
+   "prev": "dd8ad40f6e931da25fd8dbc66a802525753783009bcace7cab27488548347b65",
+   "prevTotal": 121626
+  },
+  "Hip3x2": {
+   "key": "Hip3x2",
+   "minimumHalfUVArea2": 0.00014531612396240234,
+   "cost": 677,
+   "longestEdge": 1.090703127,
+   "longestFacet": 0.20429686417463405,
+   "facetCount": 86,
+   "seams": 266,
+   "maxSeamMM": 0.0,
+   "jumpCount": 0,
+   "maxJump": 0.019782341029446364,
+   "stretch": [
+    1.0701,
+    1.0991,
+    1.1238
+   ],
+   "counts": {
+    "faces": 677,
+    "features": 497,
+    "longEdges": 400,
+    "flatDiscs": 336,
+    "facetCandidates": 86,
+    "degenerateFaces": 0,
+    "nonManifoldEdges": 0
+   },
+   "mesh": "1fc022190553ae7d613c2512ef28a61371647083f7ecc0f07b9a0f9c3c6f2984",
+   "owners": "8f592fe4676f55c7d3be0efe482a945bd4a2d85cc23ff1594de3da8ad9076b78",
+   "total": 46739,
+   "placed": 2,
+   "prev": "a8000c802a1999d92eb2f468975dd73dc14e3f59e2cd80b9cdee87704298b11f",
+   "prevTotal": 46739
+  },
+  "Hip5x3": {
+   "key": "Hip5x3",
+   "minimumHalfUVArea2": 0.00015020370483398438,
+   "cost": 955,
+   "longestEdge": 1.105827234,
+   "longestFacet": 0.20482625260895862,
+   "facetCount": 78,
+   "seams": 406,
+   "maxSeamMM": 0.0,
+   "jumpCount": 0,
+   "maxJump": 0.019782341029446364,
+   "stretch": [
+    1.0769,
+    1.0921,
+    1.1053
+   ],
+   "counts": {
+    "faces": 955,
+    "features": 651,
+    "longEdges": 555,
+    "flatDiscs": 496,
+    "facetCandidates": 78,
+    "degenerateFaces": 0,
+    "nonManifoldEdges": 0
+   },
+   "mesh": "d4e86558ca6155c6a6067fab46f998de22c6292635917f29b9b1247a9f37d48a",
+   "owners": "6fac03e7f95155a388968b1bc13874994ebc541c8fc6fc0c05da617e88d1956e",
+   "total": 85891,
+   "placed": 1,
+   "prev": "6927ca8987e2fc9712c71559b14b511c228d7f93416a8c8c81fce2a855f19120",
+   "prevTotal": 85891
+  },
+  "Hip1x2": {
+   "key": "Hip1x2",
+   "minimumHalfUVArea2": 0.00014352798461914062,
+   "cost": 480,
+   "longestEdge": 1.044490655,
+   "longestFacet": 0.20530318094216493,
+   "facetCount": 81,
+   "seams": 168,
+   "maxSeamMM": 0.0,
+   "jumpCount": 0,
+   "maxJump": 0.019782341029446364,
+   "stretch": [
+    1.0776,
+    1.1083,
+    1.1165
+   ],
+   "counts": {
+    "faces": 480,
+    "features": 383,
+    "longEdges": 287,
+    "flatDiscs": 224,
+    "facetCandidates": 81,
+    "degenerateFaces": 0,
+    "nonManifoldEdges": 0
+   },
+   "mesh": "151dd6c48d856f37d8d771dc51fec1e7d76d9588ec88a0926d9659f6cce7e0d0",
+   "owners": "d189444ff38b7aafac85bc581a3808c0f48432030833d24d982629b579fe2da4",
+   "total": 25203,
+   "placed": 2,
+   "prev": "6d37404e5abbacbab9ab2d97118d70521fb5c66c82153d0d6cf58c5970fb8b7d",
+   "prevTotal": 25203
+  },
+  "Hip3x3": {
+   "key": "Hip3x3",
+   "minimumHalfUVArea2": 0.0001474916934967041,
+   "cost": 762,
+   "longestEdge": 1.091334921,
+   "longestFacet": 0.2015037480424755,
+   "facetCount": 90,
+   "seams": 308,
+   "maxSeamMM": 0.0,
+   "jumpCount": 0,
+   "maxJump": 0.019782341029446364,
+   "stretch": [
+    1.0907,
+    1.1158,
+    1.1373
+   ],
+   "counts": {
+    "faces": 762,
+    "features": 542,
+    "longEdges": 444,
+    "flatDiscs": 384,
+    "facetCandidates": 90,
+    "degenerateFaces": 0,
+    "nonManifoldEdges": 0
+   },
+   "mesh": "be53eb522c02ce3ff08ca715d71868af5913bba4216bdae71b8543f8052e49f9",
+   "owners": "4989676ffd0ccb4856915fe93523059f5dc3c54f766fe5fc8cac75d074f87f7b",
+   "total": 61111,
+   "placed": 1,
+   "prev": "51a1898cf3968496ee5c885adfe8d3569c8c7f31aabc41266361f37f948ff2c9",
+   "prevTotal": 61111
+  },
+  "Hip2x2": {
+   "key": "Hip2x2",
+   "minimumHalfUVArea2": 0.0001475214958190918,
+   "cost": 595,
+   "longestEdge": 1.01682752,
+   "longestFacet": 0.20018025537745554,
+   "facetCount": 88,
+   "seams": 224,
+   "maxSeamMM": 0.0,
+   "jumpCount": 0,
+   "maxJump": 0.019782341029446364,
+   "stretch": [
+    1.0819,
+    1.1177,
+    1.1384
+   ],
+   "counts": {
+    "faces": 595,
+    "features": 452,
+    "longEdges": 353,
+    "flatDiscs": 288,
+    "facetCandidates": 88,
+    "degenerateFaces": 0,
+    "nonManifoldEdges": 0
+   },
+   "mesh": "b4ef8cef023f2c83ece5361c5dbd062da615bbd97e9ed54ad0229c86bfeaaed8",
+   "owners": "b2e553635a8882e6838b0bea331ef9f91d61d8f7e8458ac2fa7db652ead20357",
+   "total": 37241,
+   "placed": 1,
+   "prev": "880bc7dbd34c13b1bc9b0cbb1f78cf6a0feacf831d607894f21fabdca2e20bae",
+   "prevTotal": 37241
+  },
+  "Belvedere": {
+   "key": "Belvedere",
+   "minimumHalfUVArea2": 0.00015047192573547363,
+   "cost": 480,
+   "longestEdge": 1.106573736,
+   "longestFacet": 0.20116822833851106,
+   "facetCount": 87,
+   "seams": 168,
+   "maxSeamMM": 0.0,
+   "jumpCount": 0,
+   "maxJump": 0.019782341029446364,
+   "stretch": [
+    1.092,
+    1.1246,
+    1.1732
+   ],
+   "counts": {
+    "faces": 480,
+    "features": 379,
+    "longEdges": 283,
+    "flatDiscs": 224,
+    "facetCandidates": 87,
+    "degenerateFaces": 0,
+    "nonManifoldEdges": 0
+   },
+   "mesh": "1b6dd583998cd195e3dc3d99033852904ee95d79670d4110885e1d74289da03f",
+   "owners": "f180466eabcfc4caeba46eac1c68ce2de1585598be2ecccb27acf6ff4727498f",
+   "total": 66669,
+   "placed": 14,
+   "prev": "c82b684f6d7d447d869fddf7d8c1e8f0d4fe3daa270dc7a5c92366eea5fe886b",
+   "prevTotal": 66669
+  },
+  "WatchRoof": {
+   "key": "WatchRoof",
+   "minimumHalfUVArea2": 0.00014670193195343018,
+   "cost": 690,
+   "longestEdge": 1.114121232,
+   "longestFacet": 0.20771240136755179,
+   "facetCount": 39,
+   "seams": 286,
+   "maxSeamMM": 0.0,
+   "jumpCount": 0,
+   "maxJump": 0.019782341029446364,
+   "stretch": [
+    1.0726,
+    1.0969,
+    1.1255
+   ],
+   "counts": {
+    "faces": 690,
+    "features": 529,
+    "longEdges": 451,
+    "flatDiscs": 400,
+    "facetCandidates": 39,
+    "degenerateFaces": 0,
+    "nonManifoldEdges": 0
+   },
+   "mesh": "247b29e318ef3be7241a8cfb34f0323f8e3ab96df2679eb67c5d0cf1a1875ae7",
+   "owners": "83b578171c0f9a7108d6c326e0434d149ea32c291739d9f116c2a0c733bde85b",
+   "total": 71455,
+   "placed": 1,
+   "prev": "80a7fa4df0ae1ebf0f2597892a656b0011ca59010659988703baa1353bf31926",
+   "prevTotal": 71455
+  }
+ },
+ "packedUV": [
+  {
+   "length": 4.24,
+   "base": {
+    "joins": 8,
+    "maxMM": 0.22216796875,
+    "p95MM": 0.22216796875
+   },
+   "trial": {
+    "joins": 32,
+    "maxMM": 0.0,
+    "p95MM": 0.0
+   }
+  },
+  {
+   "length": 6.23,
+   "base": {
+    "joins": 8,
+    "maxMM": 0.0,
+    "p95MM": 0.0
+   },
+   "trial": {
+    "joins": 48,
+    "maxMM": 0.111083984375,
+    "p95MM": 0.111083984375
+   }
+  },
+  {
+   "length": 7.44,
+   "base": {
+    "joins": 8,
+    "maxMM": 0.0,
+    "p95MM": 0.0
+   },
+   "trial": {
+    "joins": 64,
+    "maxMM": 0.22216796875,
+    "p95MM": 0.22216796875
+   }
+  },
+  {
+   "length": 10.64,
+   "base": {
+    "joins": 8,
+    "maxMM": 0.0,
+    "p95MM": 0.0
+   },
+   "trial": {
+    "joins": 88,
+    "maxMM": 0.0,
+    "p95MM": 0.0
+   }
+  },
+  {
+   "length": 17.04,
+   "base": {
+    "joins": 8,
+    "maxMM": 0.0,
+    "p95MM": 0.0
+   },
+   "trial": {
+    "joins": 144,
+    "maxMM": 0.111083984375,
+    "p95MM": 0.09442138671874936
+   }
+  },
+  {
+   "length": 26.64,
+   "base": {
+    "joins": 8,
+    "maxMM": 0.0,
+    "p95MM": 0.0
+   },
+   "trial": {
+    "joins": 232,
+    "maxMM": 0.22216796875,
+    "p95MM": 0.22216796875
+   }
+  },
+  {
+   "length": 36.24,
+   "base": {
+    "joins": 8,
+    "maxMM": 0.0,
+    "p95MM": 0.0
+   },
+   "trial": {
+    "joins": 312,
+    "maxMM": 0.22216796875,
+    "p95MM": 0.22216796875
+   }
+  }
+ ],
+ "tests": [
+  "test_original_beds (test_hip_bed.HipBed.test_original_beds) ... ok",
+  "test_watertight_returns_and_mitres (test_hip_bed.HipBed.test_watertight_returns_and_mitres) ... ok",
+  "test_fascia_profile (test_fascia.TestFascia.test_fascia_profile) ... ok",
+  "test_hip_selects_fascia (test_fascia.TestFascia.test_hip_selects_fascia) ... ok",
+  "test_same_contract (test_fascia.TestFascia.test_same_contract) ... ok"
+ ],
+ "materials": {
+  "smoked": [
+   "f7ab1e09aea5d68723d5ee3bacd0d3a50f8f2e6c11c9f8b11a5f41100eac2786",
+   "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+  ],
+  "fired": [
+   "f185473a9694695076d16f9be8acbd7952be8190443e0a8bb632da31fc8e4640",
+   "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+  ],
+  "oak": [
+   "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+   "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+  ],
+  "endgrain": [
+   "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+   "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+  ],
+  "cedar": [
+   "1b6c8ed9339abb9bc3a667dbcfb61e1147fbe6842942c578d034b528d27f627c",
+   "31fc7574c6967c521884a79de2eace4d001ab683029379c45662c0d05620b41c"
+  ]
+ },
+ "receipts": {
+  "views/279-sheet": {
+   "path": "views/279-sheet",
+   "reportSHA": "3b7cb3eda704967bcd1839939951e83df0ac723422320006876cb04f528a3ca3",
+   "zone": "exterior",
+   "key": "Hip11x3",
+   "lod": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "mesh": "cca19712a360c38edad67be65528215f5b139baacb3d9c16335e887c1693662f",
+   "geometry": "5e777b65f509d815dc7d5c68a4789b54166bd4be4fc76d5bbcc783c4428ab7f7",
+   "owners": "266751cc707bd49fcf59e70f5b2b6b8b2b7c906054661c10d363056407d8b6b7",
+   "triangles": 158384,
+   "ordinal": 279,
+   "host": "Governor",
+   "profile": "game",
+   "occluders": 292,
+   "occludersSHA": "9d5b007c9f893bdc1845b212b7bd38611c48cb6e48effd359eebf46ff249cd66",
+   "sheet": 272,
+   "inboard": 0,
+   "soffit": 272,
+   "top": 0,
+   "sheetReverse": 0,
+   "peakSheet": 88,
+   "oak": 5277,
+   "fascia": 5277,
+   "oakReverse": 0,
+   "peakOak": 351,
+   "targets": {
+    "sheet": {
+     "pixel": [
+      256,
+      192
+     ],
+     "material": "smoked",
+     "triangle": 12165,
+     "owner": "5829c9431c4f0ba57c913b31",
+     "point": [
+      -24.89385426559448,
+      23.22268778114319,
+      20.43584339141846
+     ]
+    },
+    "fascia": {
+     "pixel": [
+      255,
+      192
+     ],
+     "material": "oak",
+     "triangle": 1321,
+     "owner": "5621bf44637d748cdb3b0432",
+     "point": [
+      -24.928202276611326,
+      23.22961294679642,
+      20.355667991638185
+     ]
+    }
+   },
+   "eye": [
+    -20.7004,
+    4.427800000000001,
+    -7.619999999999999
+   ],
+   "aim": [
+    -17.905134201049805,
+    5.227882385253906,
+    -0.10604909807443619
+   ],
+   "sun": [
+    0.6289033889770508,
+    -0.7271695137023926,
+    0.2751452326774597
+   ],
+   "lens": 35,
+   "width": 512,
+   "height": 384,
+   "ambientSamples": 4,
+   "worldEye": [
+    -27.7004,
+    22.4278,
+    12.92
+   ],
+   "worldAim": [
+    -24.905134201049805,
+    23.227882385253906,
+    20.433950901925563
+   ],
+   "camera": "road North Rise",
+   "cameraSource": "8e33cc44a7858e5a2a50f3e07663286f217b3ca026abadfd267b55cbe8f733d0",
+   "witness": "alert_edge_smoked",
+   "covered": 6303,
+   "reverse": 0,
+   "materialPixels": {
+    "fired": 240,
+    "oak": 5277,
+    "smoked": 418,
+    "endgrain": 18,
+    "cedar": 350
+   },
+   "imageSHA256": "e3c0cbc16e465789905d6cfbed0b5e578771afbbca699c016ad37caf36d6a379",
+   "exposed": [
+    [
+     "04b30a4c8d414f540f3312af",
+     "barrel tile",
+     20,
+     0,
+     [
+      "fired",
+      122793
+     ]
+    ],
+    [
+     "1504a98dce8ce9e5eb4c3a79",
+     "barrel tile",
+     115,
+     0,
+     [
+      "smoked",
+      22460
+     ]
+    ],
+    [
+     "2a698660dc161f33c8af1c75",
+     "barrel tile",
+     20,
+     0,
+     [
+      "fired",
+      102180
+     ]
+    ],
+    [
+     "38f25814bd511cb04958708a",
+     "barrel tile",
+     26,
+     0,
+     [
+      "fired",
+      103941
+     ]
+    ],
+    [
+     "3ad830f640ff7334f77f375a",
+     "hip soffit",
+     85,
+     0,
+     [
+      "smoked",
+      20858
+     ]
+    ],
+    [
+     "5621bf44637d748cdb3b0432",
+     "beam",
+     5295,
+     0,
+     [
+      "oak",
+      1389
+     ]
+    ],
+    [
+     "5829c9431c4f0ba57c913b31",
+     "hip soffit",
+     187,
+     0,
+     [
+      "smoked",
+      12165
+     ]
+    ],
+    [
+     "66fbc26c5926c75e91a667dc",
+     "barrel tile",
+     21,
+     0,
+     [
+      "fired",
+      122769
+     ]
+    ],
+    [
+     "6b86600afa0c7aa770eec8af",
+     "flat tile",
+     3,
+     0,
+     [
+      "fired",
+      62141
+     ]
+    ],
+    [
+     "7375af46eb937f1db522d742",
+     "barrel tile",
+     20,
+     0,
+     [
+      "fired",
+      122677
+     ]
+    ],
+    [
+     "77ff50e533eb91f13eb1a02e",
+     "barrel tile",
+     18,
+     0,
+     [
+      "fired",
+      122723
+     ]
+    ],
+    [
+     "794c5dec181e7693f9af6fe0",
+     "barrel tile",
+     17,
+     0,
+     [
+      "fired",
+      122869
+     ]
+    ],
+    [
+     "95c17a1a5d8bf4144b502bbe",
+     "barrel tile",
+     20,
+     0,
+     [
+      "fired",
+      104511
+     ]
+    ],
+    [
+     "a06fd6822abc6fcfa7d928ef",
+     "barrel tile",
+     18,
+     0,
+     [
+      "fired",
+      102684
+     ]
+    ],
+    [
+     "a6df0a41778f4010964c7485",
+     "barrel tile",
+     21,
+     0,
+     [
+      "fired",
+      122653
+     ]
+    ],
+    [
+     "aacbebd60c3367419212c3e7",
+     "barrel tile",
+     21,
+     0,
+     [
+      "smoked",
+      21374
+     ]
+    ],
+    [
+     "b21566194e2253b8de4b696e",
+     "barrel tile",
+     19,
+     0,
+     [
+      "fired",
+      103672
+     ]
+    ],
+    [
+     "cd5524839d65ec2f1d97042e",
+     "barrel tile",
+     17,
+     0,
+     [
+      "fired",
+      103076
+     ]
+    ],
+    [
+     "d248df0b39737245b4a94774",
+     "barrel tile",
+     10,
+     0,
+     [
+      "smoked",
+      21240
+     ]
+    ],
+    [
+     "e117c4b6e0185e04178437f7",
+     "beam",
+     350,
+     0,
+     [
+      "cedar",
+      3716
+     ]
+    ]
+   ],
+   "mapKeys": [
+    "cedar",
+    "endgrain",
+    "fired",
+    "oak",
+    "smoked"
+   ]
+  },
+  "views/642-sheet": {
+   "path": "views/642-sheet",
+   "reportSHA": "30ba957c89db30c9ec1ab498039252bcaf9b652dcdb776a5efa8241a5a109761",
+   "zone": "exterior",
+   "key": "Hip8x3",
+   "lod": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "mesh": "378086e60c8cf3e49a0e8e5232f720828d67ca193b89fe697651a528e3e998e0",
+   "geometry": "30a577f05a3f0989a1b32026ab6756521425b1e787e7fe073d0eae2314c28694",
+   "owners": "f1d26472e325a753dbd22b706d9fe0d3ef1bce73bc654f4bfc556db113b9955a",
+   "triangles": 121626,
+   "ordinal": 642,
+   "host": "Courthouse",
+   "profile": "game",
+   "occluders": 72,
+   "occludersSHA": "f95ff63b066da7f9056c3964291afde53926694f1012fef2b65db6bf165e81f5",
+   "sheet": 870,
+   "inboard": 0,
+   "soffit": 867,
+   "top": 0,
+   "sheetReverse": 0,
+   "peakSheet": 71,
+   "oak": 3362,
+   "fascia": 3362,
+   "oakReverse": 0,
+   "peakOak": 234,
+   "targets": {
+    "sheet": {
+     "pixel": [
+      255,
+      192
+     ],
+     "material": "smoked",
+     "triangle": 8770,
+     "owner": "3d8b5c432e49f31fd5a9304c",
+     "point": [
+      26.14347461357117,
+      -4.268408011627198,
+      19.45603506088257
+     ]
+    },
+    "fascia": {
+     "pixel": [
+      256,
+      192
+     ],
+     "material": "oak",
+     "triangle": 646,
+     "owner": "5621bf44637d748cdb3b0432",
+     "point": [
+      26.236649071121217,
+      -4.4322912208557135,
+      19.223218841552736
+     ]
+    }
+   },
+   "eye": [
+    17.0592,
+    7.3439000000000005,
+    -6.575999999999999
+   ],
+   "aim": [
+    12.283856391906738,
+    5.159815311431884,
+    -0.05240980163216591
+   ],
+   "sun": [
+    0.6289033889770508,
+    -0.7271695137023926,
+    0.2751452326774597
+   ],
+   "lens": 35,
+   "width": 512,
+   "height": 384,
+   "ambientSamples": 4,
+   "worldEye": [
+    28.3439,
+    -9.0592,
+    12.92
+   ],
+   "worldAim": [
+    26.159815311431885,
+    -4.283856391906738,
+    19.443590198367833
+   ],
+   "camera": "road North Rise",
+   "cameraSource": "8e33cc44a7858e5a2a50f3e07663286f217b3ca026abadfd267b55cbe8f733d0",
+   "witness": "alert_edge_smoked_4pct",
+   "covered": 6383,
+   "reverse": 0,
+   "materialPixels": {
+    "fired": 387,
+    "oak": 3362,
+    "endgrain": 51,
+    "smoked": 938,
+    "cedar": 1645
+   },
+   "imageSHA256": "e0b81661caed176620ac2bbd4b5cfb49ffff10b58a770c87b45db99cbc5171fc",
+   "exposed": [
+    [
+     "061e5ea60fed425736018b47",
+     "barrel tile",
+     3,
+     0,
+     [
+      "fired",
+      53252
+     ]
+    ],
+    [
+     "14912fdf42033a901bd6ff26",
+     "barrel tile",
+     8,
+     0,
+     [
+      "smoked",
+      10267
+     ]
+    ],
+    [
+     "16de0da49ee23ffa8535f9b8",
+     "barrel tile",
+     16,
+     0,
+     [
+      "fired",
+      47530
+     ]
+    ],
+    [
+     "1dcda2599bceccbe9e59334e",
+     "barrel tile",
+     6,
+     0,
+     [
+      "smoked",
+      11523
+     ]
+    ],
+    [
+     "1e051be9bb2ea1e48903b72e",
+     "barrel tile",
+     9,
+     0,
+     [
+      "fired",
+      51978
+     ]
+    ],
+    [
+     "2752c6805527d89cf19a3ddc",
+     "barrel tile",
+     9,
+     0,
+     [
+      "fired",
+      90297
+     ]
+    ],
+    [
+     "2c19f440885a4b1c0cb12e69",
+     "barrel tile",
+     17,
+     0,
+     [
+      "smoked",
+      10413
+     ]
+    ],
+    [
+     "3ad830f640ff7334f77f375a",
+     "hip soffit",
+     1,
+     0,
+     [
+      "smoked",
+      6900
+     ]
+    ],
+    [
+     "3d8b5c432e49f31fd5a9304c",
+     "hip soffit",
+     869,
+     0,
+     [
+      "smoked",
+      8781
+     ]
+    ],
+    [
+     "3da19e2e83a4cc80aa22a681",
+     "barrel tile",
+     11,
+     0,
+     [
+      "fired",
+      51046
+     ]
+    ],
+    [
+     "4661de32a9bd5884a7df24a3",
+     "barrel tile",
+     8,
+     0,
+     [
+      "smoked",
+      11209
+     ]
+    ],
+    [
+     "46ce0066c742ab7af05c6f5f",
+     "barrel tile",
+     12,
+     0,
+     [
+      "fired",
+      90157
+     ]
+    ],
+    [
+     "5241b8394192b398f207fb3c",
+     "barrel tile",
+     8,
+     0,
+     [
+      "fired",
+      51654
+     ]
+    ],
+    [
+     "5621bf44637d748cdb3b0432",
+     "beam",
+     3413,
+     0,
+     [
+      "oak",
+      644
+     ]
+    ],
+    [
+     "64868e0af77e2d480b72050a",
+     "barrel tile",
+     187,
+     0,
+     [
+      "fired",
+      72525
+     ]
+    ],
+    [
+     "692ccd54f16d99771218779c",
+     "barrel tile",
+     1,
+     0,
+     [
+      "fired",
+      40934
+     ]
+    ],
+    [
+     "6fabe993d2e0f0504f75620a",
+     "barrel tile",
+     7,
+     0,
+     [
+      "smoked",
+      11996
+     ]
+    ],
+    [
+     "74f838e5f7c73b53530b6c8f",
+     "flat tile",
+     6,
+     0,
+     [
+      "fired",
+      33605
+     ]
+    ],
+    [
+     "95a52fdb8ae4954de5109103",
+     "barrel tile",
+     12,
+     0,
+     [
+      "fired",
+      49995
+     ]
+    ],
+    [
+     "9a4ac1c5bd59d8a2e99b2dc9",
+     "flat tile",
+     9,
+     0,
+     [
+      "fired",
+      43150
+     ]
+    ],
+    [
+     "acc6e24aa4b19353db65fb92",
+     "barrel tile",
+     6,
+     0,
+     [
+      "fired",
+      52568
+     ]
+    ],
+    [
+     "ae4c2444b40a26a9007237b5",
+     "barrel tile",
+     15,
+     0,
+     [
+      "fired",
+      48696
+     ]
+    ],
+    [
+     "b139013e89c98d2fd293d7a9",
+     "barrel tile",
+     11,
+     0,
+     [
+      "fired",
+      47879
+     ]
+    ],
+    [
+     "b22447a511090071b67de600",
+     "barrel tile",
+     6,
+     0,
+     [
+      "smoked",
+      11753
+     ]
+    ],
+    [
+     "b448784ad6f7bdf0063f3325",
+     "barrel tile",
+     9,
+     0,
+     [
+      "fired",
+      50398
+     ]
+    ],
+    [
+     "cad9c04d54b262058401c3b0",
+     "barrel tile",
+     11,
+     0,
+     [
+      "fired",
+      90251
+     ]
+    ],
+    [
+     "cf2f9537f3e3a43402044c54",
+     "barrel tile",
+     15,
+     0,
+     [
+      "fired",
+      90107
+     ]
+    ],
+    [
+     "d4c555a94011455d5012b945",
+     "barrel tile",
+     10,
+     0,
+     [
+      "fired",
+      48460
+     ]
+    ],
+    [
+     "e117c4b6e0185e04178437f7",
+     "beam",
+     1645,
+     0,
+     [
+      "cedar",
+      1724
+     ]
+    ],
+    [
+     "e4c5cb2efc06f7b69bffca92",
+     "barrel tile",
+     10,
+     0,
+     [
+      "smoked",
+      10801
+     ]
+    ],
+    [
+     "e74ce959ad36e0bc761c3228",
+     "barrel tile",
+     11,
+     0,
+     [
+      "fired",
+      49224
+     ]
+    ],
+    [
+     "e9dcfb4a07bd79db68d612f2",
+     "barrel tile",
+     16,
+     0,
+     [
+      "fired",
+      90179
+     ]
+    ],
+    [
+     "f27d9ad0e117be745c59592b",
+     "barrel tile",
+     6,
+     0,
+     [
+      "smoked",
+      11017
+     ]
+    ]
+   ],
+   "mapKeys": [
+    "cedar",
+    "endgrain",
+    "fired",
+    "oak",
+    "smoked"
+   ]
+  },
+  "views/642-Court-player": {
+   "path": "views/642-Court-player",
+   "reportSHA": "714771c1051f1ae82ebdd4e3299380a39e52adc25de23c2df00945d5304c41c1",
+   "zone": "exterior",
+   "key": "Hip8x3",
+   "lod": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "mesh": "378086e60c8cf3e49a0e8e5232f720828d67ca193b89fe697651a528e3e998e0",
+   "geometry": "30a577f05a3f0989a1b32026ab6756521425b1e787e7fe073d0eae2314c28694",
+   "owners": "f1d26472e325a753dbd22b706d9fe0d3ef1bce73bc654f4bfc556db113b9955a",
+   "triangles": 121626,
+   "ordinal": 642,
+   "host": "Courthouse",
+   "profile": "game",
+   "occluders": 72,
+   "occludersSHA": "f95ff63b066da7f9056c3964291afde53926694f1012fef2b65db6bf165e81f5",
+   "sheet": 28,
+   "inboard": 0,
+   "soffit": 28,
+   "top": 0,
+   "sheetReverse": 0,
+   "peakSheet": 19,
+   "oak": 2052,
+   "fascia": 2052,
+   "oakReverse": 0,
+   "peakOak": 613,
+   "targets": {
+    "sheet": {
+     "pixel": [
+      298,
+      216
+     ],
+     "material": "smoked",
+     "triangle": 8779,
+     "owner": "3d8b5c432e49f31fd5a9304c",
+     "point": [
+      26.224133710861206,
+      -4.245022846221925,
+      19.394169822692874
+     ]
+    },
+    "fascia": {
+     "pixel": [
+      300,
+      225
+     ],
+     "material": "oak",
+     "triangle": 646,
+     "owner": "5621bf44637d748cdb3b0432",
+     "point": [
+      26.24084625720978,
+      -4.256123853683473,
+      19.2191195640564
+     ]
+    }
+   },
+   "eye": [
+    14.751000000000001,
+    3.6049999999999995,
+    -5.179999999999998
+   ],
+   "aim": [
+    12.255764961242676,
+    5.2352046966552725,
+    -0.2719884514808655
+   ],
+   "sun": [
+    0.7913114428520203,
+    -0.4647119343280792,
+    -0.3973272740840912
+   ],
+   "lens": 35,
+   "width": 600,
+   "height": 450,
+   "ambientSamples": 12,
+   "worldEye": [
+    24.605,
+    -6.751000000000001,
+    14.316
+   ],
+   "worldAim": [
+    26.235204696655273,
+    -4.255764961242676,
+    19.224011548519133
+   ],
+   "camera": "Court-player",
+   "cameraSource": "8f3530b5a7d1b36cef216b752ee2729838fd73e72f164b7472dc6711e04d322a",
+   "witness": "Court-player",
+   "covered": 2113,
+   "reverse": 0,
+   "materialPixels": {
+    "fired": 7,
+    "oak": 2052,
+    "endgrain": 26,
+    "smoked": 28
+   },
+   "imageSHA256": "54841257cbeee668db4cfbe4ade884330947fb6ba98183cf4a958436794e9504",
+   "exposed": [
+    [
+     "3d8b5c432e49f31fd5a9304c",
+     "hip soffit",
+     28,
+     0,
+     [
+      "smoked",
+      8770
+     ]
+    ],
+    [
+     "5621bf44637d748cdb3b0432",
+     "beam",
+     2078,
+     0,
+     [
+      "oak",
+      629
+     ]
+    ],
+    [
+     "64868e0af77e2d480b72050a",
+     "barrel tile",
+     7,
+     0,
+     [
+      "fired",
+      72523
+     ]
+    ]
+   ],
+   "mapKeys": [
+    "cedar",
+    "endgrain",
+    "fired",
+    "oak",
+    "smoked"
+   ]
+  },
+  "views/642-Court-loupe": {
+   "path": "views/642-Court-loupe",
+   "reportSHA": "d1337fa9f3cab99babaa781d5640a20d4e5fed192f0a66da75d8168c0fcef803",
+   "zone": "exterior",
+   "key": "Hip8x3",
+   "lod": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "mesh": "378086e60c8cf3e49a0e8e5232f720828d67ca193b89fe697651a528e3e998e0",
+   "geometry": "30a577f05a3f0989a1b32026ab6756521425b1e787e7fe073d0eae2314c28694",
+   "owners": "f1d26472e325a753dbd22b706d9fe0d3ef1bce73bc654f4bfc556db113b9955a",
+   "triangles": 121626,
+   "ordinal": 642,
+   "host": "Courthouse",
+   "profile": "game",
+   "occluders": 72,
+   "occludersSHA": "f95ff63b066da7f9056c3964291afde53926694f1012fef2b65db6bf165e81f5",
+   "sheet": 37541,
+   "inboard": 0,
+   "soffit": 37541,
+   "top": 0,
+   "sheetReverse": 0,
+   "peakSheet": 12345,
+   "oak": 69621,
+   "fascia": 69621,
+   "oakReverse": 0,
+   "peakOak": 23518,
+   "targets": {
+    "sheet": {
+     "pixel": [
+      274,
+      207
+     ],
+     "material": "smoked",
+     "triangle": 8779,
+     "owner": "3d8b5c432e49f31fd5a9304c",
+     "point": [
+      26.23047189883232,
+      -4.175372853801727,
+      19.393945199236867
+     ]
+    },
+    "fascia": {
+     "pixel": [
+      300,
+      225
+     ],
+     "material": "oak",
+     "triangle": 646,
+     "owner": "5621bf44637d748cdb3b0432",
+     "point": [
+      26.236077298440932,
+      -4.255913212821961,
+      19.22302917836666
+     ]
+    }
+   },
+   "eye": [
+    12.749821498916626,
+    4.912424166717528,
+    -1.2437747380876538
+   ],
+   "aim": [
+    12.255764961242676,
+    5.2352046966552725,
+    -0.2719884514808655
+   ],
+   "sun": [
+    0.7913114428520203,
+    -0.4647119343280792,
+    -0.3973272740840912
+   ],
+   "lens": 42,
+   "width": 600,
+   "height": 450,
+   "ambientSamples": 12,
+   "worldEye": [
+    25.91242416671753,
+    -4.749821498916626,
+    18.252225261912344
+   ],
+   "worldAim": [
+    26.235204696655273,
+    -4.255764961242676,
+    19.224011548519133
+   ],
+   "camera": "Court-loupe",
+   "cameraSource": "d3dece2a746177bad41c5560acb4c1a63825793954b4305a0e8939631ac308db",
+   "witness": "Court-loupe",
+   "covered": 144838,
+   "reverse": 0,
+   "materialPixels": {
+    "cedar": 37676,
+    "smoked": 37541,
+    "oak": 69621
+   },
+   "imageSHA256": "c9866a830d21b146398b501f541049fa4a668bd4f6c5af764265a74bf70b9223",
+   "exposed": [
+    [
+     "3d8b5c432e49f31fd5a9304c",
+     "hip soffit",
+     37541,
+     0,
+     [
+      "smoked",
+      8770
+     ]
+    ],
+    [
+     "5621bf44637d748cdb3b0432",
+     "beam",
+     69621,
+     0,
+     [
+      "oak",
+      644
+     ]
+    ],
+    [
+     "e117c4b6e0185e04178437f7",
+     "beam",
+     37676,
+     0,
+     [
+      "cedar",
+      1724
+     ]
+    ]
+   ],
+   "mapKeys": [
+    "cedar",
+    "oak",
+    "smoked"
+   ]
+  },
+  "views/642-Court-joint": {
+   "path": "views/642-Court-joint",
+   "reportSHA": "19e8317f71688fac54d424743705f4d5bccd4fa6cedfc73cdf4003eeb36458b5",
+   "zone": "exterior",
+   "key": "Hip8x3",
+   "lod": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "mesh": "378086e60c8cf3e49a0e8e5232f720828d67ca193b89fe697651a528e3e998e0",
+   "geometry": "30a577f05a3f0989a1b32026ab6756521425b1e787e7fe073d0eae2314c28694",
+   "owners": "f1d26472e325a753dbd22b706d9fe0d3ef1bce73bc654f4bfc556db113b9955a",
+   "triangles": 121626,
+   "ordinal": 642,
+   "host": "Courthouse",
+   "profile": "game",
+   "occluders": 72,
+   "occludersSHA": "f95ff63b066da7f9056c3964291afde53926694f1012fef2b65db6bf165e81f5",
+   "sheet": 0,
+   "inboard": 0,
+   "soffit": 0,
+   "top": 0,
+   "sheetReverse": 0,
+   "peakSheet": 0,
+   "oak": 110452,
+   "fascia": 110452,
+   "oakReverse": 0,
+   "peakOak": 21757,
+   "targets": {
+    "fascia": {
+     "pixel": [
+      300,
+      225
+     ],
+     "material": "oak",
+     "triangle": 882,
+     "owner": "5621bf44637d748cdb3b0432",
+     "point": [
+      26.244018602371217,
+      10.77752268075943,
+      19.21747631072998
+     ]
+    }
+   },
+   "eye": [
+    -2.31,
+    5.800000000000001,
+    -0.5559999999999974
+   ],
+   "aim": [
+    -2.779999999999999,
+    5.239999999999998,
+    -0.2759999999999998
+   ],
+   "sun": [
+    0.9710496068000793,
+    0.2301502376794815,
+    -0.06398062407970428
+   ],
+   "lens": 34,
+   "width": 600,
+   "height": 450,
+   "ambientSamples": 12,
+   "worldEye": [
+    26.8,
+    10.31,
+    18.94
+   ],
+   "worldAim": [
+    26.24,
+    10.78,
+    19.22
+   ],
+   "camera": "Court-joint",
+   "cameraSource": "0495e1842f1354b8d4e8c23a5975d3f0917fff7362c11ab3aea9f3cd822e7c64",
+   "witness": "Court-joint",
+   "covered": 130664,
+   "reverse": 0,
+   "materialPixels": {
+    "oak": 110452,
+    "smoked": 1230,
+    "fired": 8198,
+    "cedar": 10784
+   },
+   "imageSHA256": "47d172a6836167eaf7d188720617dadc1cb98474f010adc4bc06f4d3e9b28221",
+   "exposed": [
+    [
+     "1463bbb91ed992f5070c9fef",
+     "barrel tile",
+     1556,
+     0,
+     [
+      "fired",
+      91100
+     ]
+    ],
+    [
+     "250b84f6d0e90c2d89866c14",
+     "barrel tile",
+     3114,
+     0,
+     [
+      "fired",
+      63202
+     ]
+    ],
+    [
+     "5621bf44637d748cdb3b0432",
+     "beam",
+     110452,
+     0,
+     [
+      "oak",
+      869
+     ]
+    ],
+    [
+     "86f7fafe484bc8ac69540c26",
+     "flat tile",
+     527,
+     0,
+     [
+      "fired",
+      45889
+     ]
+    ],
+    [
+     "8d552ab2073f3b03122a0c55",
+     "barrel tile",
+     3001,
+     0,
+     [
+      "fired",
+      91041
+     ]
+    ],
+    [
+     "929efb18aff96054648077cd",
+     "flat tile",
+     1230,
+     0,
+     [
+      "smoked",
+      9932
+     ]
+    ],
+    [
+     "e117c4b6e0185e04178437f7",
+     "beam",
+     10784,
+     0,
+     [
+      "cedar",
+      2401
+     ]
+    ]
+   ],
+   "mapKeys": [
+    "cedar",
+    "endgrain",
+    "fired",
+    "oak",
+    "smoked"
+   ]
+  },
+  "views/664-sheet": {
+   "path": "views/664-sheet",
+   "reportSHA": "0cc11f29e7da45e46e4f3ff69474f5f539a6628b7e178a52bab41885eaa7c8b8",
+   "zone": "exterior",
+   "key": "Hip3x2",
+   "lod": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "mesh": "1fc022190553ae7d613c2512ef28a61371647083f7ecc0f07b9a0f9c3c6f2984",
+   "geometry": "f56559a370a58d528858990012a5b132fdc0c847f4d846d254e220e1fbd73a31",
+   "owners": "8f592fe4676f55c7d3be0efe482a945bd4a2d85cc23ff1594de3da8ad9076b78",
+   "triangles": 46739,
+   "ordinal": 664,
+   "host": "Records",
+   "profile": "game",
+   "occluders": 19,
+   "occludersSHA": "85a45905fb1d44efe28c8deac559b8bc15162133782508504ce37e648eda6d28",
+   "sheet": 12690,
+   "inboard": 0,
+   "soffit": 12604,
+   "top": 0,
+   "sheetReverse": 0,
+   "peakSheet": 2656,
+   "oak": 32951,
+   "fascia": 32951,
+   "oakReverse": 0,
+   "peakOak": 8568,
+   "targets": {
+    "sheet": {
+     "pixel": [
+      256,
+      192
+     ],
+     "material": "smoked",
+     "triangle": 6057,
+     "owner": "35c0b13bec2e38e4b327e970",
+     "point": [
+      26.215106218516826,
+      28.87922316765785,
+      14.605590505599976
+     ]
+    },
+    "fascia": {
+     "pixel": [
+      251,
+      193
+     ],
+     "material": "oak",
+     "triangle": 636,
+     "owner": "5621bf44637d748cdb3b0432",
+     "point": [
+      26.232398241221905,
+      28.88062745308876,
+      14.6015767288208
+     ]
+    }
+   },
+   "eye": [
+    -5.150999999999999,
+    -3.7534999999999994,
+    -1.7800000000000011
+   ],
+   "aim": [
+    -5.216311454772949,
+    -3.4914789199829106,
+    -0.09541002660989761
+   ],
+   "sun": [
+    0.6289033889770508,
+    -0.7271695137023926,
+    0.2751452326774597
+   ],
+   "lens": 35,
+   "width": 512,
+   "height": 384,
+   "ambientSamples": 4,
+   "worldEye": [
+    26.151,
+    29.1435,
+    12.92
+   ],
+   "worldAim": [
+    26.21631145477295,
+    28.88147891998291,
+    14.604589973390103
+   ],
+   "camera": "road North Rise",
+   "cameraSource": "8e33cc44a7858e5a2a50f3e07663286f217b3ca026abadfd267b55cbe8f733d0",
+   "witness": "sheet_soffit",
+   "covered": 70586,
+   "reverse": 0,
+   "materialPixels": {
+    "oak": 32951,
+    "fired": 920,
+    "smoked": 12690,
+    "cedar": 23988,
+    "endgrain": 37
+   },
+   "imageSHA256": "5491c2a024e9237e3de95a6a090f6ca7fe62e87eeaf4ebc499254f47d151b9df",
+   "exposed": [
+    [
+     "07ea1262ffb5571edbf09c5b",
+     "barrel tile",
+     700,
+     0,
+     [
+      "fired",
+      8750
+     ]
+    ],
+    [
+     "124720cfbab7e6b0dc5c7718",
+     "barrel tile",
+     18,
+     0,
+     [
+      "fired",
+      1478
+     ]
+    ],
+    [
+     "2547f1a63487ab21a4344530",
+     "hip soffit",
+     7294,
+     0,
+     [
+      "smoked",
+      17
+     ]
+    ],
+    [
+     "35c0b13bec2e38e4b327e970",
+     "hip soffit",
+     5396,
+     0,
+     [
+      "smoked",
+      6047
+     ]
+    ],
+    [
+     "5621bf44637d748cdb3b0432",
+     "beam",
+     32988,
+     0,
+     [
+      "oak",
+      8
+     ]
+    ],
+    [
+     "cf02f35ae031c1b0d7b046ff",
+     "flat tile",
+     26,
+     0,
+     [
+      "fired",
+      26235
+     ]
+    ],
+    [
+     "dd85d8629cfd2c3900f621b3",
+     "barrel tile",
+     31,
+     0,
+     [
+      "fired",
+      1234
+     ]
+    ],
+    [
+     "e117c4b6e0185e04178437f7",
+     "beam",
+     23988,
+     0,
+     [
+      "cedar",
+      1603
+     ]
+    ],
+    [
+     "f42bd11daf61a567b71df154",
+     "barrel tile",
+     145,
+     0,
+     [
+      "fired",
+      1348
+     ]
+    ]
+   ],
+   "mapKeys": [
+    "cedar",
+    "endgrain",
+    "fired",
+    "oak",
+    "smoked"
+   ]
+  },
+  "views/717-sheet": {
+   "path": "views/717-sheet",
+   "reportSHA": "5bf63cfefc760ffd372ab767a90734aa6384c741763423065ea3f5eafb7b6380",
+   "zone": "exterior",
+   "key": "Hip5x3",
+   "lod": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "mesh": "d4e86558ca6155c6a6067fab46f998de22c6292635917f29b9b1247a9f37d48a",
+   "geometry": "52e6f1333a5bc95c78c538d371bb794df5c4e3bc611c105ec94b244da5388ab7",
+   "owners": "6fac03e7f95155a388968b1bc13874994ebc541c8fc6fc0c05da617e88d1956e",
+   "triangles": 85891,
+   "ordinal": 717,
+   "host": "Dibellaseum",
+   "profile": "game",
+   "occluders": 50,
+   "occludersSHA": "49fbd83fc63bc1ea3fb3f57edb5719bced420057d51248715b9fb359c7620ad4",
+   "sheet": 5802,
+   "inboard": 0,
+   "soffit": 5802,
+   "top": 0,
+   "sheetReverse": 0,
+   "peakSheet": 521,
+   "oak": 9337,
+   "fascia": 9337,
+   "oakReverse": 0,
+   "peakOak": 894,
+   "targets": {
+    "sheet": {
+     "pixel": [
+      256,
+      191
+     ],
+     "material": "smoked",
+     "triangle": 209,
+     "owner": "3480ac4f88728f372ce46a10",
+     "point": [
+      -59.78258547365665,
+      -7.010778667405248,
+      9.299486846923827
+     ]
+    },
+    "fascia": {
+     "pixel": [
+      256,
+      192
+     ],
+     "material": "oak",
+     "triangle": 138,
+     "owner": "5621bf44637d748cdb3b0432",
+     "point": [
+      -59.76594928085804,
+      -7.010418756864965,
+      9.130058975219725
+     ]
+    }
+   },
+   "eye": [
+    3.3187928256893285e-16,
+    -5.420000000000002,
+    -5.180000000000001
+   ],
+   "aim": [
+    -0.00567157007753817,
+    -5.222555160522461,
+    -0.10129061341285706
+   ],
+   "sun": [
+    0.6289033889770508,
+    -0.7271695137023926,
+    0.2751452326774597
+   ],
+   "lens": 35,
+   "width": 512,
+   "height": 384,
+   "ambientSamples": 4,
+   "worldEye": [
+    -59.58,
+    -7.0,
+    4.22
+   ],
+   "worldAim": [
+    -59.77744483947754,
+    -7.0056715700775385,
+    9.298709386587143
+   ],
+   "camera": "entrance Dibellaseum",
+   "cameraSource": "8e33cc44a7858e5a2a50f3e07663286f217b3ca026abadfd267b55cbe8f733d0",
+   "witness": "sheet_soffit",
+   "covered": 18781,
+   "reverse": 0,
+   "materialPixels": {
+    "cedar": 3381,
+    "smoked": 5808,
+    "oak": 9337,
+    "fired": 255
+   },
+   "imageSHA256": "3307c291b62a6b9318f7f5549610478d850ca14830080cf2f1fe7ab4eb129dbf",
+   "exposed": [
+    [
+     "0d20c824857ea9b5c5094018",
+     "barrel tile",
+     31,
+     0,
+     [
+      "fired",
+      9095
+     ]
+    ],
+    [
+     "13c72e8ca69228c42d91405d",
+     "barrel tile",
+     8,
+     0,
+     [
+      "fired",
+      9417
+     ]
+    ],
+    [
+     "240dd8a5885546476083a311",
+     "barrel tile",
+     6,
+     0,
+     [
+      "fired",
+      11923
+     ]
+    ],
+    [
+     "2aab3f0c76f54d18d812b4cb",
+     "barrel tile",
+     18,
+     0,
+     [
+      "fired",
+      9761
+     ]
+    ],
+    [
+     "33a0a92d537c4b32d303f793",
+     "barrel tile",
+     17,
+     0,
+     [
+      "fired",
+      63463
+     ]
+    ],
+    [
+     "3480ac4f88728f372ce46a10",
+     "hip soffit",
+     5802,
+     0,
+     [
+      "smoked",
+      245
+     ]
+    ],
+    [
+     "3ef74d7c264500584bfaa0f3",
+     "barrel tile",
+     3,
+     0,
+     [
+      "fired",
+      7303
+     ]
+    ],
+    [
+     "46c94e060635a4e949976a1a",
+     "barrel tile",
+     19,
+     0,
+     [
+      "fired",
+      7929
+     ]
+    ],
+    [
+     "4bc5ba4f7443e8082889bf37",
+     "barrel tile",
+     17,
+     0,
+     [
+      "fired",
+      11587
+     ]
+    ],
+    [
+     "509faa7c839bc634b27aec98",
+     "barrel tile",
+     6,
+     0,
+     [
+      "smoked",
+      2328
+     ]
+    ],
+    [
+     "5621bf44637d748cdb3b0432",
+     "beam",
+     9337,
+     0,
+     [
+      "oak",
+      108
+     ]
+    ],
+    [
+     "574e16de58754155e9451e8f",
+     "barrel tile",
+     32,
+     0,
+     [
+      "fired",
+      12277
+     ]
+    ],
+    [
+     "6bc155ace97316b29670027e",
+     "barrel tile",
+     17,
+     0,
+     [
+      "fired",
+      63627
+     ]
+    ],
+    [
+     "76d1d55bcd61f440455f40bb",
+     "barrel tile",
+     20,
+     0,
+     [
+      "fired",
+      63745
+     ]
+    ],
+    [
+     "7d16df425fdf1d52dd1980ab",
+     "barrel tile",
+     7,
+     0,
+     [
+      "fired",
+      10185
+     ]
+    ],
+    [
+     "96f9d1f68cf5bd2aa59f30a8",
+     "barrel tile",
+     16,
+     0,
+     [
+      "fired",
+      63415
+     ]
+    ],
+    [
+     "be174ee708b2ce124b2bdca9",
+     "barrel tile",
+     21,
+     0,
+     [
+      "fired",
+      63723
+     ]
+    ],
+    [
+     "e117c4b6e0185e04178437f7",
+     "beam",
+     3381,
+     0,
+     [
+      "cedar",
+      456
+     ]
+    ],
+    [
+     "e235bb2976d09785da367853",
+     "barrel tile",
+     3,
+     0,
+     [
+      "fired",
+      10599
+     ]
+    ],
+    [
+     "e7f5059c3042e782be236c5f",
+     "barrel tile",
+     20,
+     0,
+     [
+      "fired",
+      63483
+     ]
+    ]
+   ],
+   "mapKeys": [
+    "cedar",
+    "fired",
+    "oak",
+    "smoked"
+   ]
+  },
+  "views/747-sheet": {
+   "path": "views/747-sheet",
+   "reportSHA": "9a47f5aa051cffbbbc050b53248d84e744cdd31719a7d03cb430bf85ccf077ec",
+   "zone": "exterior",
+   "key": "Hip1x2",
+   "lod": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "mesh": "151dd6c48d856f37d8d771dc51fec1e7d76d9588ec88a0926d9659f6cce7e0d0",
+   "geometry": "a32fb4eb11f05dcf2fa43b2a2fec217ad1656294772f376c90aaa8a8f6324f11",
+   "owners": "d189444ff38b7aafac85bc581a3808c0f48432030833d24d982629b579fe2da4",
+   "triangles": 25203,
+   "ordinal": 747,
+   "host": "Cloister -1",
+   "profile": "game",
+   "occluders": 20,
+   "occludersSHA": "e29b806820e9e3c0ab77b55dbc10aab39dc194a770486356ef4e7d5247fcc74b",
+   "sheet": 19147,
+   "inboard": 0,
+   "soffit": 19147,
+   "top": 0,
+   "sheetReverse": 0,
+   "peakSheet": 3842,
+   "oak": 30612,
+   "fascia": 30612,
+   "oakReverse": 0,
+   "peakOak": 5737,
+   "targets": {
+    "sheet": {
+     "pixel": [
+      256,
+      192
+     ],
+     "material": "smoked",
+     "triangle": 127,
+     "owner": "a5b6827ab0a31d2e613d3106",
+     "point": [
+      -58.636860268563034,
+      -11.425406463742256,
+      5.990882119178772
+     ]
+    },
+    "fascia": {
+     "pixel": [
+      256,
+      182
+     ],
+     "material": "oak",
+     "triangle": 96,
+     "owner": "5621bf44637d748cdb3b0432",
+     "point": [
+      -58.62828222885728,
+      -11.366871498823166,
+      5.796801885604858
+     ]
+    }
+   },
+   "eye": [
+    2.2200000000000006,
+    1.6000000000000016,
+    -1.7800000000000002
+   ],
+   "aim": [
+    1.9764074087142944,
+    1.63485062122345,
+    -0.07540163397789001
+   ],
+   "sun": [
+    0.6289033889770508,
+    -0.7271695137023926,
+    0.2751452326774597
+   ],
+   "lens": 35,
+   "width": 512,
+   "height": 384,
+   "ambientSamples": 4,
+   "worldEye": [
+    -58.6,
+    -11.18,
+    4.284
+   ],
+   "worldAim": [
+    -58.63485062122345,
+    -11.423592591285706,
+    5.98859836602211
+   ],
+   "camera": "entrance Cloister -1",
+   "cameraSource": "8e33cc44a7858e5a2a50f3e07663286f217b3ca026abadfd267b55cbe8f733d0",
+   "witness": "sheet_soffit",
+   "covered": 62090,
+   "reverse": 0,
+   "materialPixels": {
+    "fired": 578,
+    "oak": 30612,
+    "smoked": 19235,
+    "cedar": 11665
+   },
+   "imageSHA256": "9e4aca8fced7420ac8992d48b0fbddc1561257da096cd46f93e88c99cfbde70c",
+   "exposed": [
+    [
+     "4fdd318905c3a6bafd898897",
+     "barrel tile",
+     60,
+     0,
+     [
+      "fired",
+      3579
+     ]
+    ],
+    [
+     "5621bf44637d748cdb3b0432",
+     "beam",
+     30612,
+     0,
+     [
+      "oak",
+      81
+     ]
+    ],
+    [
+     "8c4172752f17d2e2cb39dcf6",
+     "barrel tile",
+     40,
+     0,
+     [
+      "fired",
+      3104
+     ]
+    ],
+    [
+     "a5b6827ab0a31d2e613d3106",
+     "hip soffit",
+     19147,
+     0,
+     [
+      "smoked",
+      115
+     ]
+    ],
+    [
+     "c57649b7dcb16012476693ab",
+     "barrel tile",
+     71,
+     0,
+     [
+      "fired",
+      3270
+     ]
+    ],
+    [
+     "c688dbb117ed87c20bfaa22d",
+     "barrel tile",
+     222,
+     0,
+     [
+      "fired",
+      2914
+     ]
+    ],
+    [
+     "db77af474ac58787031d6b5c",
+     "barrel tile",
+     185,
+     0,
+     [
+      "fired",
+      17282
+     ]
+    ],
+    [
+     "e117c4b6e0185e04178437f7",
+     "beam",
+     11665,
+     0,
+     [
+      "cedar",
+      264
+     ]
+    ],
+    [
+     "ff789b80159a0de6f22db58c",
+     "barrel tile",
+     88,
+     0,
+     [
+      "smoked",
+      1125
+     ]
+    ]
+   ],
+   "mapKeys": [
+    "cedar",
+    "fired",
+    "oak",
+    "smoked"
+   ]
+  },
+  "views/771-sheet": {
+   "path": "views/771-sheet",
+   "reportSHA": "7d7f8394b9c71ddd7020aee87143f7c6f512e4500905c55980973a3db780fc92",
+   "zone": "exterior",
+   "key": "Hip1x2",
+   "lod": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "mesh": "151dd6c48d856f37d8d771dc51fec1e7d76d9588ec88a0926d9659f6cce7e0d0",
+   "geometry": "a32fb4eb11f05dcf2fa43b2a2fec217ad1656294772f376c90aaa8a8f6324f11",
+   "owners": "d189444ff38b7aafac85bc581a3808c0f48432030833d24d982629b579fe2da4",
+   "triangles": 25203,
+   "ordinal": 771,
+   "host": "Cloister 1",
+   "profile": "game",
+   "occluders": 20,
+   "occludersSHA": "1fddcafe18e9d24909df4889983f8199e944638d145b7661ce8e7fceef1d90c7",
+   "sheet": 18871,
+   "inboard": 0,
+   "soffit": 18871,
+   "top": 0,
+   "sheetReverse": 0,
+   "peakSheet": 3127,
+   "oak": 30875,
+   "fascia": 30875,
+   "oakReverse": 0,
+   "peakOak": 7915,
+   "targets": {
+    "sheet": {
+     "pixel": [
+      256,
+      192
+     ],
+     "material": "smoked",
+     "triangle": 2004,
+     "owner": "a5b6827ab0a31d2e613d3106",
+     "point": [
+      -58.55179564878345,
+      -2.5761782002449034,
+      5.987425526618957
+     ]
+    },
+    "fascia": {
+     "pixel": [
+      260,
+      184
+     ],
+     "material": "oak",
+     "triangle": 267,
+     "owner": "5621bf44637d748cdb3b0432",
+     "point": [
+      -58.549512235820295,
+      -2.629045061469078,
+      5.805136045455932
+     ]
+    }
+   },
+   "eye": [
+    -2.22,
+    1.6000000000000012,
+    -1.7800000000000002
+   ],
+   "aim": [
+    -1.9769632816314697,
+    1.5537054538726804,
+    -0.07230441272258759
+   ],
+   "sun": [
+    0.6289033889770508,
+    -0.7271695137023926,
+    0.2751452326774597
+   ],
+   "lens": 35,
+   "width": 512,
+   "height": 384,
+   "ambientSamples": 4,
+   "worldEye": [
+    -58.6,
+    -2.82,
+    4.284
+   ],
+   "worldAim": [
+    -58.55370545387268,
+    -2.5769632816314694,
+    5.9916955872774125
+   ],
+   "camera": "entrance Cloister 1",
+   "cameraSource": "8e33cc44a7858e5a2a50f3e07663286f217b3ca026abadfd267b55cbe8f733d0",
+   "witness": "sheet_soffit",
+   "covered": 62421,
+   "reverse": 0,
+   "materialPixels": {
+    "oak": 30875,
+    "fired": 683,
+    "smoked": 19179,
+    "cedar": 11684
+   },
+   "imageSHA256": "1214abea7c6a9fd22a4a0c782dfb8e52bc8c63ee910aa8c5a5190cba7df11166",
+   "exposed": [
+    [
+     "1b407aedf7e3d6c70114006f",
+     "barrel tile",
+     43,
+     0,
+     [
+      "smoked",
+      2436
+     ]
+    ],
+    [
+     "5621bf44637d748cdb3b0432",
+     "beam",
+     30875,
+     0,
+     [
+      "oak",
+      266
+     ]
+    ],
+    [
+     "5b019a40142eb6147be6fb04",
+     "barrel tile",
+     247,
+     0,
+     [
+      "fired",
+      17858
+     ]
+    ],
+    [
+     "75c639287151b973b963eae6",
+     "barrel tile",
+     192,
+     0,
+     [
+      "fired",
+      17902
+     ]
+    ],
+    [
+     "8c51fd4a1ced4a1f2aecd223",
+     "barrel tile",
+     265,
+     0,
+     [
+      "smoked",
+      4170
+     ]
+    ],
+    [
+     "a5b6827ab0a31d2e613d3106",
+     "hip soffit",
+     18871,
+     0,
+     [
+      "smoked",
+      2013
+     ]
+    ],
+    [
+     "bf35d6a2952bca47f62b6a1f",
+     "barrel tile",
+     80,
+     0,
+     [
+      "fired",
+      9080
+     ]
+    ],
+    [
+     "c12145a69c953e6f9f643933",
+     "barrel tile",
+     164,
+     0,
+     [
+      "fired",
+      17876
+     ]
+    ],
+    [
+     "e117c4b6e0185e04178437f7",
+     "beam",
+     11684,
+     0,
+     [
+      "cedar",
+      645
+     ]
+    ]
+   ],
+   "mapKeys": [
+    "cedar",
+    "fired",
+    "oak",
+    "smoked"
+   ]
+  },
+  "views/911-sheet": {
+   "path": "views/911-sheet",
+   "reportSHA": "d7f2ed2178c6382cd5c4c8a95e68d6008a932a127152bc0831bfe442a69c3800",
+   "zone": "exterior",
+   "key": "Hip3x2",
+   "lod": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "mesh": "1fc022190553ae7d613c2512ef28a61371647083f7ecc0f07b9a0f9c3c6f2984",
+   "geometry": "f56559a370a58d528858990012a5b132fdc0c847f4d846d254e220e1fbd73a31",
+   "owners": "8f592fe4676f55c7d3be0efe482a945bd4a2d85cc23ff1594de3da8ad9076b78",
+   "triangles": 46739,
+   "ordinal": 911,
+   "host": "Smithy",
+   "profile": "game",
+   "occluders": 27,
+   "occludersSHA": "2f6c678b6bbd725e4ce91242c5d818815400d484ceea3d73ea7ee72cad81611f",
+   "sheet": 19160,
+   "inboard": 0,
+   "soffit": 19160,
+   "top": 0,
+   "sheetReverse": 0,
+   "peakSheet": 4003,
+   "oak": 30580,
+   "fascia": 30580,
+   "oakReverse": 0,
+   "peakOak": 8284,
+   "targets": {
+    "sheet": {
+     "pixel": [
+      256,
+      192
+     ],
+     "material": "smoked",
+     "triangle": 136,
+     "owner": "2547f1a63487ab21a4344530",
+     "point": [
+      -19.403204742311033,
+      -47.844826908241345,
+      6.290593389511108
+     ]
+    },
+    "fascia": {
+     "pixel": [
+      253,
+      183
+     ],
+     "material": "oak",
+     "triangle": 96,
+     "owner": "5621bf44637d748cdb3b0432",
+     "point": [
+      -19.34662064652298,
+      -47.83862999078972,
+      6.092979792594909
+     ]
+    }
+   },
+   "eye": [
+    -3.519952207910005e-05,
+    -3.8199462036475036,
+    -1.7800000000000002
+   ],
+   "aim": [
+    -0.03294639661908434,
+    -3.5789864063262944,
+    -0.06827828288078308
+   ],
+   "sun": [
+    0.6289033889770508,
+    -0.7271695137023926,
+    0.2751452326774597
+   ],
+   "lens": 35,
+   "width": 512,
+   "height": 384,
+   "ambientSamples": 4,
+   "worldEye": [
+    -19.167,
+    -47.78,
+    4.579
+   ],
+   "worldAim": [
+    -19.40106236816331,
+    -47.846027105261555,
+    6.290721717119217
+   ],
+   "camera": "entrance Smithy",
+   "cameraSource": "8e33cc44a7858e5a2a50f3e07663286f217b3ca026abadfd267b55cbe8f733d0",
+   "witness": "sheet_soffit",
+   "covered": 63662,
+   "reverse": 0,
+   "materialPixels": {
+    "oak": 30580,
+    "fired": 497,
+    "smoked": 19404,
+    "cedar": 13181
+   },
+   "imageSHA256": "9697658d43f54d0710f8a696bcffd5aaed124acb1364541899c0fbd41f8ae9ba",
+   "exposed": [
+    [
+     "15f523eb8226c3905e15913e",
+     "barrel tile",
+     86,
+     0,
+     [
+      "fired",
+      5594
+     ]
+    ],
+    [
+     "1f6f739c888e33bd03080827",
+     "barrel tile",
+     62,
+     0,
+     [
+      "fired",
+      4383
+     ]
+    ],
+    [
+     "2547f1a63487ab21a4344530",
+     "hip soffit",
+     19160,
+     0,
+     [
+      "smoked",
+      148
+     ]
+    ],
+    [
+     "37d63b850f30b6e2cc7e1cb7",
+     "barrel tile",
+     215,
+     0,
+     [
+      "fired",
+      32850
+     ]
+    ],
+    [
+     "5621bf44637d748cdb3b0432",
+     "beam",
+     30580,
+     0,
+     [
+      "oak",
+      94
+     ]
+    ],
+    [
+     "d0aa7daea3b46dad85c72b12",
+     "barrel tile",
+     134,
+     0,
+     [
+      "fired",
+      5341
+     ]
+    ],
+    [
+     "e117c4b6e0185e04178437f7",
+     "beam",
+     13181,
+     0,
+     [
+      "cedar",
+      216
+     ]
+    ],
+    [
+     "eaf116cd11c187c56001427e",
+     "barrel tile",
+     120,
+     0,
+     [
+      "smoked",
+      977
+     ]
+    ],
+    [
+     "efb4071c4f7214f88c437103",
+     "barrel tile",
+     124,
+     0,
+     [
+      "smoked",
+      7926
+     ]
+    ]
+   ],
+   "mapKeys": [
+    "cedar",
+    "fired",
+    "oak",
+    "smoked"
+   ]
+  },
+  "views/911-Smithy-player": {
+   "path": "views/911-Smithy-player",
+   "reportSHA": "de89d0205534d0467397f6eba57b187b3041984f75b8acd4ff7859c63fc7bb07",
+   "zone": "exterior",
+   "key": "Hip3x2",
+   "lod": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "mesh": "1fc022190553ae7d613c2512ef28a61371647083f7ecc0f07b9a0f9c3c6f2984",
+   "geometry": "f56559a370a58d528858990012a5b132fdc0c847f4d846d254e220e1fbd73a31",
+   "owners": "8f592fe4676f55c7d3be0efe482a945bd4a2d85cc23ff1594de3da8ad9076b78",
+   "triangles": 46739,
+   "ordinal": 911,
+   "host": "Smithy",
+   "profile": "game",
+   "occluders": 27,
+   "occludersSHA": "2f6c678b6bbd725e4ce91242c5d818815400d484ceea3d73ea7ee72cad81611f",
+   "sheet": 26316,
+   "inboard": 0,
+   "soffit": 26316,
+   "top": 0,
+   "sheetReverse": 0,
+   "peakSheet": 5507,
+   "oak": 41994,
+   "fascia": 41994,
+   "oakReverse": 0,
+   "peakOak": 11374,
+   "targets": {
+    "sheet": {
+     "pixel": [
+      300,
+      225
+     ],
+     "material": "smoked",
+     "triangle": 136,
+     "owner": "2547f1a63487ab21a4344530",
+     "point": [
+      -19.402852938151767,
+      -47.84499259313654,
+      6.2903395929336545
+     ]
+    },
+    "fascia": {
+     "pixel": [
+      300,
+      214
+     ],
+     "material": "oak",
+     "triangle": 96,
+     "owner": "5621bf44637d748cdb3b0432",
+     "point": [
+      -19.347668707159375,
+      -47.82960691545206,
+      6.092811826705932
+     ]
+    }
+   },
+   "eye": [
+    -3.519952207910182e-05,
+    -3.8199462036475036,
+    -1.7800000000000002
+   ],
+   "aim": [
+    -0.03294639661908434,
+    -3.5789864063262944,
+    -0.06827828288078308
+   ],
+   "sun": [
+    0.6398375034332275,
+    -0.46073853969573975,
+    -0.6150836944580078
+   ],
+   "lens": 35,
+   "width": 600,
+   "height": 450,
+   "ambientSamples": 12,
+   "worldEye": [
+    -19.167,
+    -47.78,
+    4.579
+   ],
+   "worldAim": [
+    -19.40106236816331,
+    -47.846027105261555,
+    6.290721717119217
+   ],
+   "camera": "Smithy-player",
+   "cameraSource": "511dd7e0b1bfabca941138d9433b2a777d8efc57fe4a491024bb2705f654bcb0",
+   "witness": "Smithy-player",
+   "covered": 87403,
+   "reverse": 0,
+   "materialPixels": {
+    "oak": 41994,
+    "fired": 673,
+    "smoked": 26649,
+    "cedar": 18087
+   },
+   "imageSHA256": "9d72508892a9bdbcd6afc60485f552e0193b302f1e270c78134613e61b3d6c66",
+   "exposed": [
+    [
+     "15f523eb8226c3905e15913e",
+     "barrel tile",
+     121,
+     0,
+     [
+      "fired",
+      5593
+     ]
+    ],
+    [
+     "1f6f739c888e33bd03080827",
+     "barrel tile",
+     88,
+     0,
+     [
+      "fired",
+      4401
+     ]
+    ],
+    [
+     "2547f1a63487ab21a4344530",
+     "hip soffit",
+     26316,
+     0,
+     [
+      "smoked",
+      148
+     ]
+    ],
+    [
+     "37d63b850f30b6e2cc7e1cb7",
+     "barrel tile",
+     293,
+     0,
+     [
+      "fired",
+      4709
+     ]
+    ],
+    [
+     "5621bf44637d748cdb3b0432",
+     "beam",
+     41994,
+     0,
+     [
+      "oak",
+      94
+     ]
+    ],
+    [
+     "d0aa7daea3b46dad85c72b12",
+     "barrel tile",
+     171,
+     0,
+     [
+      "fired",
+      32872
+     ]
+    ],
+    [
+     "e117c4b6e0185e04178437f7",
+     "beam",
+     18087,
+     0,
+     [
+      "cedar",
+      216
+     ]
+    ],
+    [
+     "eaf116cd11c187c56001427e",
+     "barrel tile",
+     165,
+     0,
+     [
+      "smoked",
+      977
+     ]
+    ],
+    [
+     "efb4071c4f7214f88c437103",
+     "barrel tile",
+     168,
+     0,
+     [
+      "smoked",
+      7926
+     ]
+    ]
+   ],
+   "mapKeys": [
+    "cedar",
+    "fired",
+    "oak",
+    "smoked"
+   ]
+  },
+  "views/1226-sheet": {
+   "path": "views/1226-sheet",
+   "reportSHA": "5f713b530cc129e46270475bce4ebaed3b828a896e5073f2da856faa379d74dd",
+   "zone": "exterior",
+   "key": "Hip3x3",
+   "lod": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "mesh": "be53eb522c02ce3ff08ca715d71868af5913bba4216bdae71b8543f8052e49f9",
+   "geometry": "e98551af5585ac0467469a378ec393e089158c7f02d1bf0bd0791e14cc3a6291",
+   "owners": "4989676ffd0ccb4856915fe93523059f5dc3c54f766fe5fc8cac75d074f87f7b",
+   "triangles": 61111,
+   "ordinal": 1226,
+   "host": "Tenement 20",
+   "profile": "game",
+   "occluders": 42,
+   "occludersSHA": "957f0e4ddb591d4ba730e29e2a5531f00fa38c1f7cd4bbe63abd68e1589fea7d",
+   "sheet": 12850,
+   "inboard": 0,
+   "soffit": 12850,
+   "top": 0,
+   "sheetReverse": 0,
+   "peakSheet": 2196,
+   "oak": 35015,
+   "fascia": 35015,
+   "oakReverse": 0,
+   "peakOak": 7406,
+   "targets": {
+    "sheet": {
+     "pixel": [
+      256,
+      192
+     ],
+     "material": "smoked",
+     "triangle": 76,
+     "owner": "dbfc6da4630f8ec9e99205de",
+     "point": [
+      -0.875458372030657,
+      -51.41923196365628,
+      9.75459989643097
+     ]
+    },
+    "fascia": {
+     "pixel": [
+      256,
+      180
+     ],
+     "material": "oak",
+     "triangle": 41,
+     "owner": "5621bf44637d748cdb3b0432",
+     "point": [
+      -1.0147837336921448,
+      -51.42942909218335,
+      9.484059778213501
+     ]
+    }
+   },
+   "eye": [
+    -2.6630266766915374,
+    -5.739973412777247,
+    -1.7430000000000003
+   ],
+   "aim": [
+    -2.6103911399841295,
+    -5.102526664733888,
+    -0.00444580614566803
+   ],
+   "sun": [
+    0.6289033889770508,
+    -0.7271695137023926,
+    0.2751452326774597
+   ],
+   "lens": 35,
+   "width": 512,
+   "height": 384,
+   "ambientSamples": 4,
+   "worldEye": [
+    -1.5154000000000014,
+    -51.4656,
+    8.016
+   ],
+   "worldAim": [
+    -0.877593001519247,
+    -51.417526212917004,
+    9.754554193854332
+   ],
+   "camera": "gallery Tenement 20 1",
+   "cameraSource": "8e33cc44a7858e5a2a50f3e07663286f217b3ca026abadfd267b55cbe8f733d0",
+   "witness": "sheet_soffit",
+   "covered": 63011,
+   "reverse": 0,
+   "materialPixels": {
+    "fired": 1637,
+    "oak": 35015,
+    "cedar": 13509,
+    "smoked": 12850
+   },
+   "imageSHA256": "aa0f3ed7e49dcb6fdaa9373a5d94ac0e57d044d8d41e5e465eb3a9c1e8cd31d6",
+   "exposed": [
+    [
+     "09ade96700af930c2bc3b324",
+     "barrel tile",
+     314,
+     0,
+     [
+      "fired",
+      43666
+     ]
+    ],
+    [
+     "5621bf44637d748cdb3b0432",
+     "beam",
+     35015,
+     0,
+     [
+      "oak",
+      39
+     ]
+    ],
+    [
+     "5bc020754b74b1b63d1ef262",
+     "barrel tile",
+     292,
+     0,
+     [
+      "fired",
+      2190
+     ]
+    ],
+    [
+     "758b297591e62111b26e25fb",
+     "barrel tile",
+     364,
+     0,
+     [
+      "fired",
+      43598
+     ]
+    ],
+    [
+     "78f58f62c343b2e5b99858cd",
+     "barrel tile",
+     222,
+     0,
+     [
+      "fired",
+      43644
+     ]
+    ],
+    [
+     "abff18a6d25d3d325d8207cf",
+     "barrel tile",
+     306,
+     0,
+     [
+      "fired",
+      3014
+     ]
+    ],
+    [
+     "dbfc6da4630f8ec9e99205de",
+     "hip soffit",
+     12850,
+     0,
+     [
+      "smoked",
+      88
+     ]
+    ],
+    [
+     "e117c4b6e0185e04178437f7",
+     "beam",
+     13509,
+     0,
+     [
+      "cedar",
+      120
+     ]
+    ],
+    [
+     "ea235f72f6db69ec11bffd62",
+     "barrel tile",
+     139,
+     0,
+     [
+      "fired",
+      43714
+     ]
+    ]
+   ],
+   "mapKeys": [
+    "cedar",
+    "fired",
+    "oak",
+    "smoked"
+   ]
+  },
+  "views/1534-sheet": {
+   "path": "views/1534-sheet",
+   "reportSHA": "c9b4106fdcdca7d112db623d62ef00e61698838414a671df54c9cae71923cc0e",
+   "zone": "exterior",
+   "key": "Hip2x2",
+   "lod": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "mesh": "b4ef8cef023f2c83ece5361c5dbd062da615bbd97e9ed54ad0229c86bfeaaed8",
+   "geometry": "0ca59c66563121fef1dbde6dc766f95d50eaf3daff2b369c3b0f8377938e4932",
+   "owners": "b2e553635a8882e6838b0bea331ef9f91d61d8f7e8458ac2fa7db652ead20357",
+   "triangles": 37241,
+   "ordinal": 1534,
+   "host": "Tenement 30",
+   "profile": "game",
+   "occluders": 28,
+   "occludersSHA": "4abbd5492d0847b1155c72ebb98b11a40e676627834bed790ec6a6212fb91d58",
+   "sheet": 7308,
+   "inboard": 0,
+   "soffit": 7308,
+   "top": 0,
+   "sheetReverse": 0,
+   "peakSheet": 1875,
+   "oak": 35126,
+   "fascia": 35126,
+   "oakReverse": 0,
+   "peakOak": 8253,
+   "targets": {
+    "sheet": {
+     "pixel": [
+      256,
+      192
+     ],
+     "material": "smoked",
+     "triangle": 52,
+     "owner": "71a157852b6123934df849df",
+     "point": [
+      -8.89310410806117,
+      -54.68687011865828,
+      9.75573262310028
+     ]
+    },
+    "fascia": {
+     "pixel": [
+      256,
+      179
+     ],
+     "material": "oak",
+     "triangle": 27,
+     "owner": "5621bf44637d748cdb3b0432",
+     "point": [
+      -8.752479938391282,
+      -54.65598730296539,
+      9.484812227249146
+     ]
+    }
+   },
+   "eye": [
+    -2.1369785862671518,
+    -4.140035723130484,
+    -1.7430000000000003
+   ],
+   "aim": [
+    -2.1314918994903564,
+    -3.4961121082305913,
+    -0.005741685628890991
+   ],
+   "sun": [
+    0.6289033889770508,
+    -0.7271695137023926,
+    0.2751452326774597
+   ],
+   "lens": 35,
+   "width": 512,
+   "height": 384,
+   "ambientSamples": 4,
+   "worldEye": [
+    -8.2612,
+    -54.5486,
+    8.016
+   ],
+   "worldAim": [
+    -8.889863928563702,
+    -54.688061071559,
+    9.75325831437111
+   ],
+   "camera": "gallery Tenement 30 1",
+   "cameraSource": "8e33cc44a7858e5a2a50f3e07663286f217b3ca026abadfd267b55cbe8f733d0",
+   "witness": "sheet_soffit",
+   "covered": 54912,
+   "reverse": 0,
+   "materialPixels": {
+    "fired": 1474,
+    "smoked": 7596,
+    "oak": 35126,
+    "cedar": 10716
+   },
+   "imageSHA256": "37cac03d072effb91a107203979387dbad36bbefb991a5970c201af85c1ca0e9",
+   "exposed": [
+    [
+     "2acec8035380325d96d781a6",
+     "barrel tile",
+     215,
+     0,
+     [
+      "fired",
+      25839
+     ]
+    ],
+    [
+     "5621bf44637d748cdb3b0432",
+     "beam",
+     35126,
+     0,
+     [
+      "oak",
+      25
+     ]
+    ],
+    [
+     "71a157852b6123934df849df",
+     "hip soffit",
+     7308,
+     0,
+     [
+      "smoked",
+      52
+     ]
+    ],
+    [
+     "848980e1a3ac8f3507497909",
+     "barrel tile",
+     355,
+     0,
+     [
+      "fired",
+      25791
+     ]
+    ],
+    [
+     "964b1b552c49f3fa7fc42f59",
+     "barrel tile",
+     257,
+     0,
+     [
+      "fired",
+      25815
+     ]
+    ],
+    [
+     "a43c9f1338f14d570cf76faa",
+     "barrel tile",
+     305,
+     0,
+     [
+      "fired",
+      25747
+     ]
+    ],
+    [
+     "db590ce22cf4a1bcae0e682d",
+     "barrel tile",
+     288,
+     0,
+     [
+      "smoked",
+      418
+     ]
+    ],
+    [
+     "e117c4b6e0185e04178437f7",
+     "beam",
+     10716,
+     0,
+     [
+      "cedar",
+      72
+     ]
+    ],
+    [
+     "f725f8b51071741c13321787",
+     "barrel tile",
+     342,
+     0,
+     [
+      "fired",
+      1204
+     ]
+    ]
+   ],
+   "mapKeys": [
+    "cedar",
+    "endgrain",
+    "fired",
+    "oak",
+    "smoked"
+   ]
+  }
+ },
+ "previous": [
+  {
+   "host": "Governor",
+   "key": "Hip11x3",
+   "original_h": "08c83d8023563c6068a0dbb902fbdc91b7d4c6e448badd86ab0ae2491ffa0beb",
+   "original_h_matches": [
+    "Frieze"
+   ],
+   "baseline147": "7c698d86a9b826f239d158cb03950bde3634328b231ff51bc3f7f4b8c16dbde4",
+   "after151": "cca19712a360c38edad67be65528215f5b139baacb3d9c16335e887c1693662f"
+  },
+  {
+   "host": "Courthouse",
+   "key": "Hip8x3",
+   "original_h": "cd09f6e3b43e0784a40e551e10e49d47b01135e9c16db8bd557bffa6756b23b6",
+   "original_h_matches": [],
+   "baseline147": "ec9ae17af1cc9dfbcbdbf5d72c207b82d17aaeb47203f0d4e10f890d0a4a3073",
+   "after151": "378086e60c8cf3e49a0e8e5232f720828d67ca193b89fe697651a528e3e998e0"
+  },
+  {
+   "host": "Records",
+   "key": "Hip3x2",
+   "original_h": "7efbb0d31fe94d822647dcdecb3d4f362125cffa7739e1224a130b3b2415fc40",
+   "original_h_matches": [],
+   "baseline147": "7efbb0d31fe94d822647dcdecb3d4f362125cffa7739e1224a130b3b2415fc40",
+   "after151": "1fc022190553ae7d613c2512ef28a61371647083f7ecc0f07b9a0f9c3c6f2984"
+  },
+  {
+   "host": "Dibellaseum",
+   "key": "Hip5x3",
+   "original_h": "fc384391f96bf9f7d8005642df1eb06ea56216ae8ac73a45577e4120dcc586ee",
+   "original_h_matches": [],
+   "baseline147": "851f06954e7267500037ca31730bd493664cbd35f0e650664b05040c15fe6357",
+   "after151": "d4e86558ca6155c6a6067fab46f998de22c6292635917f29b9b1247a9f37d48a"
+  },
+  {
+   "host": "Cloister -1",
+   "key": "Hip1x2",
+   "original_h": "dda860b40940ff95c8f4a34cc3d0a37b38ef67c0fac52e300d6a32f8c90c3999",
+   "original_h_matches": [
+    "Grate"
+   ],
+   "baseline147": "35dd432760526c34818ce8e846fd98fdf1e2239715903aa7c0ee311f0e381730",
+   "after151": "151dd6c48d856f37d8d771dc51fec1e7d76d9588ec88a0926d9659f6cce7e0d0"
+  },
+  {
+   "host": "Cloister 1",
+   "key": "Hip1x2",
+   "original_h": "35dd432760526c34818ce8e846fd98fdf1e2239715903aa7c0ee311f0e381730",
+   "original_h_matches": [],
+   "baseline147": "35dd432760526c34818ce8e846fd98fdf1e2239715903aa7c0ee311f0e381730",
+   "after151": "151dd6c48d856f37d8d771dc51fec1e7d76d9588ec88a0926d9659f6cce7e0d0"
+  },
+  {
+   "host": "Smithy",
+   "key": "Hip3x2",
+   "original_h": "50ba531d6634970750ea1f054caae93208ae34fa5736957623f383b502927d68",
+   "original_h_matches": [
+    "CatchLong"
+   ],
+   "baseline147": "7efbb0d31fe94d822647dcdecb3d4f362125cffa7739e1224a130b3b2415fc40",
+   "after151": "1fc022190553ae7d613c2512ef28a61371647083f7ecc0f07b9a0f9c3c6f2984"
+  },
+  {
+   "host": "Tenement 20",
+   "key": "Hip3x3",
+   "original_h": "5eeefdc44b7b1a09468f2c1c2550d5c1cbee9129116879febd87b0b02da0d023",
+   "original_h_matches": [
+    "SoakerHip3_3129_1607"
+   ],
+   "baseline147": "3c288b97552053e148ef2d6d255d9a1b935fcc078ef028f895daa24bf7fddd35",
+   "after151": "be53eb522c02ce3ff08ca715d71868af5913bba4216bdae71b8543f8052e49f9"
+  },
+  {
+   "host": "Tenement 30",
+   "key": "Hip2x2",
+   "original_h": "1c9837e5aa1681a558a792d66eeb680dd7fe476c2dfd0daa6bc11568ab4702ea",
+   "original_h_matches": [
+    "SoakerHip2_3100_450"
+   ],
+   "baseline147": "ec73b0bac460c63734d28e8077ce57c0299c7a3c3bab469cde9f456b2d2eb8a8",
+   "after151": "b4ef8cef023f2c83ece5361c5dbd062da615bbd97e9ed54ad0229c86bfeaaed8"
+  }
+ ],
+ "exposedColumns": [
+  "family",
+  "operator",
+  "pixels",
+  "reversePixels",
+  "peak material and triangle"
+ ],
+ "sightlines": [
+  {
+   "host": "Governor",
+   "key": "Hip11x3",
+   "path": "views/279-sheet",
+   "type": "sheet",
+   "eye": [
+    -27.7004,
+    22.4278,
+    12.92
+   ],
+   "aim": [
+    -24.89385426559448,
+    23.22268778114319,
+    20.43584339141846
+   ]
+  },
+  {
+   "host": "Governor",
+   "key": "Hip11x3",
+   "path": "views/279-sheet",
+   "type": "fascia",
+   "eye": [
+    -27.7004,
+    22.4278,
+    12.92
+   ],
+   "aim": [
+    -24.928202276611326,
+    23.22961294679642,
+    20.355667991638185
+   ]
+  },
+  {
+   "host": "Courthouse",
+   "key": "Hip8x3",
+   "path": "views/642-sheet",
+   "type": "sheet",
+   "eye": [
+    28.3439,
+    -9.0592,
+    12.92
+   ],
+   "aim": [
+    26.14347461357117,
+    -4.268408011627198,
+    19.45603506088257
+   ]
+  },
+  {
+   "host": "Courthouse",
+   "key": "Hip8x3",
+   "path": "views/642-sheet",
+   "type": "fascia",
+   "eye": [
+    28.3439,
+    -9.0592,
+    12.92
+   ],
+   "aim": [
+    26.236649071121217,
+    -4.4322912208557135,
+    19.223218841552736
+   ]
+  },
+  {
+   "host": "Courthouse",
+   "key": "Hip8x3",
+   "path": "views/642-Court-player",
+   "type": "sheet",
+   "eye": [
+    24.605,
+    -6.751000000000001,
+    14.316
+   ],
+   "aim": [
+    26.224133710861206,
+    -4.245022846221925,
+    19.394169822692874
+   ]
+  },
+  {
+   "host": "Courthouse",
+   "key": "Hip8x3",
+   "path": "views/642-Court-player",
+   "type": "fascia",
+   "eye": [
+    24.605,
+    -6.751000000000001,
+    14.316
+   ],
+   "aim": [
+    26.24084625720978,
+    -4.256123853683473,
+    19.2191195640564
+   ]
+  },
+  {
+   "host": "Courthouse",
+   "key": "Hip8x3",
+   "path": "views/642-Court-loupe",
+   "type": "sheet",
+   "eye": [
+    25.91242416671753,
+    -4.749821498916626,
+    18.252225261912344
+   ],
+   "aim": [
+    26.23047189883232,
+    -4.175372853801727,
+    19.393945199236867
+   ]
+  },
+  {
+   "host": "Courthouse",
+   "key": "Hip8x3",
+   "path": "views/642-Court-loupe",
+   "type": "fascia",
+   "eye": [
+    25.91242416671753,
+    -4.749821498916626,
+    18.252225261912344
+   ],
+   "aim": [
+    26.236077298440932,
+    -4.255913212821961,
+    19.22302917836666
+   ]
+  },
+  {
+   "host": "Courthouse",
+   "key": "Hip8x3",
+   "path": "views/642-Court-joint",
+   "type": "fascia",
+   "eye": [
+    26.8,
+    10.31,
+    18.94
+   ],
+   "aim": [
+    26.244018602371217,
+    10.77752268075943,
+    19.21747631072998
+   ]
+  },
+  {
+   "host": "Records",
+   "key": "Hip3x2",
+   "path": "views/664-sheet",
+   "type": "sheet",
+   "eye": [
+    26.151,
+    29.1435,
+    12.92
+   ],
+   "aim": [
+    26.215106218516826,
+    28.87922316765785,
+    14.605590505599976
+   ]
+  },
+  {
+   "host": "Records",
+   "key": "Hip3x2",
+   "path": "views/664-sheet",
+   "type": "fascia",
+   "eye": [
+    26.151,
+    29.1435,
+    12.92
+   ],
+   "aim": [
+    26.232398241221905,
+    28.88062745308876,
+    14.6015767288208
+   ]
+  },
+  {
+   "host": "Dibellaseum",
+   "key": "Hip5x3",
+   "path": "views/717-sheet",
+   "type": "sheet",
+   "eye": [
+    -59.58,
+    -7.0,
+    4.22
+   ],
+   "aim": [
+    -59.78258547365665,
+    -7.010778667405248,
+    9.299486846923827
+   ]
+  },
+  {
+   "host": "Dibellaseum",
+   "key": "Hip5x3",
+   "path": "views/717-sheet",
+   "type": "fascia",
+   "eye": [
+    -59.58,
+    -7.0,
+    4.22
+   ],
+   "aim": [
+    -59.76594928085804,
+    -7.010418756864965,
+    9.130058975219725
+   ]
+  },
+  {
+   "host": "Cloister -1",
+   "key": "Hip1x2",
+   "path": "views/747-sheet",
+   "type": "sheet",
+   "eye": [
+    -58.6,
+    -11.18,
+    4.284
+   ],
+   "aim": [
+    -58.636860268563034,
+    -11.425406463742256,
+    5.990882119178772
+   ]
+  },
+  {
+   "host": "Cloister -1",
+   "key": "Hip1x2",
+   "path": "views/747-sheet",
+   "type": "fascia",
+   "eye": [
+    -58.6,
+    -11.18,
+    4.284
+   ],
+   "aim": [
+    -58.62828222885728,
+    -11.366871498823166,
+    5.796801885604858
+   ]
+  },
+  {
+   "host": "Cloister 1",
+   "key": "Hip1x2",
+   "path": "views/771-sheet",
+   "type": "sheet",
+   "eye": [
+    -58.6,
+    -2.82,
+    4.284
+   ],
+   "aim": [
+    -58.55179564878345,
+    -2.5761782002449034,
+    5.987425526618957
+   ]
+  },
+  {
+   "host": "Cloister 1",
+   "key": "Hip1x2",
+   "path": "views/771-sheet",
+   "type": "fascia",
+   "eye": [
+    -58.6,
+    -2.82,
+    4.284
+   ],
+   "aim": [
+    -58.549512235820295,
+    -2.629045061469078,
+    5.805136045455932
+   ]
+  },
+  {
+   "host": "Smithy",
+   "key": "Hip3x2",
+   "path": "views/911-sheet",
+   "type": "sheet",
+   "eye": [
+    -19.167,
+    -47.78,
+    4.579
+   ],
+   "aim": [
+    -19.403204742311033,
+    -47.844826908241345,
+    6.290593389511108
+   ]
+  },
+  {
+   "host": "Smithy",
+   "key": "Hip3x2",
+   "path": "views/911-sheet",
+   "type": "fascia",
+   "eye": [
+    -19.167,
+    -47.78,
+    4.579
+   ],
+   "aim": [
+    -19.34662064652298,
+    -47.83862999078972,
+    6.092979792594909
+   ]
+  },
+  {
+   "host": "Smithy",
+   "key": "Hip3x2",
+   "path": "views/911-Smithy-player",
+   "type": "sheet",
+   "eye": [
+    -19.167,
+    -47.78,
+    4.579
+   ],
+   "aim": [
+    -19.402852938151767,
+    -47.84499259313654,
+    6.2903395929336545
+   ]
+  },
+  {
+   "host": "Smithy",
+   "key": "Hip3x2",
+   "path": "views/911-Smithy-player",
+   "type": "fascia",
+   "eye": [
+    -19.167,
+    -47.78,
+    4.579
+   ],
+   "aim": [
+    -19.347668707159375,
+    -47.82960691545206,
+    6.092811826705932
+   ]
+  },
+  {
+   "host": "Tenement 20",
+   "key": "Hip3x3",
+   "path": "views/1226-sheet",
+   "type": "sheet",
+   "eye": [
+    -1.5154000000000014,
+    -51.4656,
+    8.016
+   ],
+   "aim": [
+    -0.875458372030657,
+    -51.41923196365628,
+    9.75459989643097
+   ]
+  },
+  {
+   "host": "Tenement 20",
+   "key": "Hip3x3",
+   "path": "views/1226-sheet",
+   "type": "fascia",
+   "eye": [
+    -1.5154000000000014,
+    -51.4656,
+    8.016
+   ],
+   "aim": [
+    -1.0147837336921448,
+    -51.42942909218335,
+    9.484059778213501
+   ]
+  },
+  {
+   "host": "Tenement 30",
+   "key": "Hip2x2",
+   "path": "views/1534-sheet",
+   "type": "sheet",
+   "eye": [
+    -8.2612,
+    -54.5486,
+    8.016
+   ],
+   "aim": [
+    -8.89310410806117,
+    -54.68687011865828,
+    9.75573262310028
+   ]
+  },
+  {
+   "host": "Tenement 30",
+   "key": "Hip2x2",
+   "path": "views/1534-sheet",
+   "type": "fascia",
+   "eye": [
+    -8.2612,
+    -54.5486,
+    8.016
+   ],
+   "aim": [
+    -8.752479938391282,
+    -54.65598730296539,
+    9.484812227249146
+   ]
+  }
+ ],
+ "Hip151SHA": "94067d13f5184b3e243b628acb175a065595351ff26f5f51bad6c6a985b2d8dc",
+ "Fascia151SHA": "57a0261d0190d6c9c13ec5a5cd1dce711e9ae513f30b217d5a7e99f8680a3ddb"
+}

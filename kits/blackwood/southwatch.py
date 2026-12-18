@@ -4,6 +4,7 @@ The shaft and lantern have settled bodily. The rebuilt stair treads stay
 level with gravity and follow the changing centre of the cylinder. Coords in
 metres. No functioning door iron survives and the landing has no city link.
 """
+import settled_flags
 from math import pi,tau,sin,cos,tan,ceil,atan2
 import numpy as np
 from breach import stone,rosette,spoil,seep
@@ -223,7 +224,7 @@ def stairs(f):
             wedge(f,'wet',-.5*TURN-.003,.5*TURN+.003,1.053 if i>7 else 1.259,3.42,z0,z-z0,.011)
             f.hit(2.289 if i<8 else 2.191,0,(z0+z)*.5,2.052 if i<8 else 2.263,.398,z-z0)
             if not f.lod:
-                wedge(f,'flags',-.5*TURN-.005,.5*TURN+.005,1.018 if i>7 else 1.247,3.342,z-.062,.071,.009)
+                wedge(f,settled_flags.single('flags'),-.5*TURN-.005,.5*TURN+.005,1.018 if i>7 else 1.247,3.342,z-.062,.071,.009)
             if i>=10:
                 f.box('wet',1.073,0,z+.339,.205,.239,.778,.012,True)
                 f.box('patina',1.059,0,z+.786,.267,.274,.129,.013)
@@ -233,7 +234,7 @@ def stairs(f):
         for j in range(22):
             a=(j+.5)*TURN
             with f.at(a=a):
-                wedge(f,'flags',-.5*TURN-.001,.5*TURN+.001,1.016,3.471,-.34,.349,.016)
+                wedge(f,'flags' if f.lod else settled_flags.single('flags'),-.5*TURN-.001,.5*TURN+.001,1.016,3.471,-.34,.349,.016)
                 f.hit(2.183,0,-.16,2.249,.458,.328)
         # Low kerb on the down-stair side.
         with f.at(a=22*TURN):

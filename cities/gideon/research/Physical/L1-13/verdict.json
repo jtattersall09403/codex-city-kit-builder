@@ -1,0 +1,520 @@
+{
+ "audit": "/workspace/scratch/scan153/gallery/audit.jsonl",
+ "auditSHA256": "33569c2400529a9280f92059a593fa8597accd0de101df6330a9c32729371960",
+ "summary": {
+  "inspect": 171,
+  "reframe": 1
+ },
+ "lowestOther": {
+  "key": "Home27",
+  "lod": 0,
+  "zone": "room",
+  "op": "newel",
+  "family": "73153c3ce731908ebcdd0eb9",
+  "variant": "1649",
+  "witness": [
+   "edge",
+   745.162,
+   "oak",
+   3743,
+   1,
+   [
+    1.598266,
+    0.860678,
+    3.058822
+   ],
+   [
+    1.449227,
+    0.860027,
+    3.053732
+   ]
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "geometry": "008c5fcea43deb9fc5d735fa44fc1399289e0cc36a90be2b200b8dc9655de0f9",
+  "mesh": "56037ba2fdaaea69692fe30411c157aa34f89d20a326a119ba6ee9b39ffa181c",
+  "owners": "673c4798d3d2ae07641f67656858dd4844ed8becc550c81522001fc8e2c839e5",
+  "copies": 1,
+  "pixels": 1190,
+  "image": "view0153.jpg",
+  "imageSHA256": "ab7c2cb7a837c4db097628750026fa0d4e2f60004ca034e895e0d342b45ab51f",
+  "status": "inspect"
+ },
+ "excluded": [
+  "triangulated land height field",
+  "water plane"
+ ],
+ "source": {
+  "key": "Lodge3",
+  "lod": 0,
+  "zone": "room",
+  "op": "screen panel",
+  "family": "a590965d03e9f10fbdc5be24",
+  "variant": "1695",
+  "witness": null,
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "geometry": "f56fa56416878a47c2bedc1192fedd8f6930dbb2169cfad1b76b820fa9579e4d",
+  "mesh": "fde959c78f5103a66299902485f4c919798efd70d1f56fc72c08c928b4869f58",
+  "owners": "392d60c47082dba96e3344ea14deb3e4a26cb237f8eab6691418035d14c67923",
+  "copies": 1,
+  "pixels": 0,
+  "image": "view0157.jpg",
+  "imageSHA256": "6442db25659e7a521e2aac53500a4b169f0ace069970a15f1931fb860f079b4f",
+  "status": "reframe"
+ },
+ "reason": "The warped quads used opposite diagonals. The rear skin crosses the front. The first ray meets a reverse-facing triangle from either side. All three standing positions and the stock lens confirm this.",
+ "decision": "The original mesh fails physical inspection. Culling only screen backfaces proves material visibility but does not repair the stock. Use the bound mat and rerun coverage on the new mesh.",
+ "limits": "Views show packed game geometry and native PNGs under stock_lens lighting. First row enlarged from 352 px to 432 px. No runtime or shipping texture approval.",
+ "before": {
+  "stats": [
+   {
+    "ids": [
+     110,
+     111,
+     112,
+     113
+    ],
+    "samples": 199146,
+    "frontFirst": 0,
+    "reverseFirst": 199059,
+    "gapFirstMM": [
+     -4.366427421569824,
+     -2.1849796175956726,
+     -1.2799054384231567,
+     -0.5854964256286621,
+     0.0
+    ]
+   },
+   {
+    "ids": [
+     116,
+     117,
+     118,
+     119
+    ],
+    "samples": 200415,
+    "frontFirst": 0,
+    "reverseFirst": 200359,
+    "gapFirstMM": [
+     -7.143557071685791,
+     -3.575146198272705,
+     -2.0943284034729004,
+     -0.957787036895752,
+     2.9802322387695312e-05
+    ]
+   },
+   {
+    "ids": [
+     122,
+     123,
+     124,
+     125
+    ],
+    "samples": 199025,
+    "frontFirst": 0,
+    "reverseFirst": 198940,
+    "gapFirstMM": [
+     -4.593461990356445,
+     -2.3007094860076904,
+     -1.3476014137268066,
+     -0.6164014339447021,
+     0.0
+    ]
+   }
+  ],
+  "poses": [
+   {
+    "name": "panel0f",
+    "pixels": 2,
+    "reverse": 36933,
+    "seen": 4,
+    "eye": [
+     -0.9784772396087646,
+     -0.37771502137184143,
+     2.2409420013427734
+    ],
+    "aim": [
+     -1.1999024152755737,
+     0.3128306567668915,
+     2.0935730934143066
+    ],
+    "mm": 29
+   },
+   {
+    "name": "panel1f",
+    "pixels": 0,
+    "reverse": 39999,
+    "seen": 2,
+    "eye": [
+     0.06520368158817291,
+     -0.038648128509521484,
+     2.2419049739837646
+    ],
+    "aim": [
+     -0.1534455567598343,
+     0.6527073979377747,
+     2.094188690185547
+    ],
+    "mm": 29
+   },
+   {
+    "name": "panel1r",
+    "pixels": 0,
+    "reverse": 40344,
+    "seen": 2,
+    "eye": [
+     -0.3720948100090027,
+     1.3440629243850708,
+     1.946472406387329
+    ],
+    "aim": [
+     -0.1534455567598343,
+     0.6527073979377747,
+     2.094188690185547
+    ],
+    "mm": 29
+   },
+   {
+    "name": "panel2f",
+    "pixels": 0,
+    "reverse": 39545,
+    "seen": 2,
+    "eye": [
+     1.108507513999939,
+     0.3002052903175354,
+     2.240825891494751
+    ],
+    "aim": [
+     0.889367401599884,
+     0.9917609095573425,
+     2.094783067703247
+    ],
+    "mm": 29
+   },
+   {
+    "name": "layout",
+    "pixels": 0,
+    "reverse": 6402,
+    "seen": 5,
+    "eye": [
+     -0.794,
+     -0.905,
+     1.62
+    ],
+    "aim": [
+     -0.15,
+     0.62,
+     2.04
+    ],
+    "mm": 29
+   },
+   {
+    "name": "stitch",
+    "pixels": 0,
+    "reverse": 10610,
+    "seen": 6,
+    "eye": [
+     0.481,
+     -0.596,
+     1.64
+    ],
+    "aim": [
+     -0.15,
+     0.62,
+     2.04
+    ],
+    "mm": 27
+   },
+   {
+    "name": "reverse",
+    "pixels": 0,
+    "reverse": 15852,
+    "seen": 4,
+    "eye": [
+     -0.774,
+     1.305,
+     1.64
+    ],
+    "aim": [
+     -0.15,
+     0.62,
+     2.04
+    ],
+    "mm": 23
+   }
+  ]
+ },
+ "after": {
+  "stats": [
+   {
+    "ids": [
+     110,
+     111,
+     112,
+     113
+    ],
+    "samples": 198458,
+    "frontFirst": 198458,
+    "reverseFirst": 0,
+    "gapFirstMM": [
+     9.653388977050781,
+     10.176361083984375,
+     10.317296028137207,
+     10.423601150512695,
+     10.692298889160156
+    ]
+   },
+   {
+    "ids": [
+     132,
+     133,
+     134,
+     135
+    ],
+    "samples": 199633,
+    "frontFirst": 199633,
+    "reverseFirst": 0,
+    "gapFirstMM": [
+     9.66319465637207,
+     9.838074684143066,
+     9.964645385742188,
+     10.086833953857422,
+     10.295063018798828
+    ]
+   },
+   {
+    "ids": [
+     154,
+     155,
+     156,
+     157
+    ],
+    "samples": 198181,
+    "frontFirst": 198181,
+    "reverseFirst": 0,
+    "gapFirstMM": [
+     9.168327331542969,
+     9.502917289733887,
+     9.691596031188965,
+     9.849577903747559,
+     10.054021835327148
+    ]
+   }
+  ],
+  "poses": [
+   {
+    "name": "matched",
+    "pixels": 139968,
+    "reverse": 0,
+    "seen": 2,
+    "eye": [
+     -0.14840765887078833,
+     0.44591681323893095,
+     2.2156395862036677
+    ],
+    "aim": [
+     -0.21756361549099287,
+     0.6507112582524618,
+     2.1746921936670938
+    ],
+    "mm": 43
+   },
+   {
+    "name": "panel0f",
+    "pixels": 38688,
+    "reverse": 0,
+    "seen": 2,
+    "eye": [
+     -0.9772192239761353,
+     -0.377409428358078,
+     2.2366607189178467
+    ],
+    "aim": [
+     -1.1984728574752808,
+     0.3131055533885956,
+     2.08889102935791
+    ],
+    "mm": 29
+   },
+   {
+    "name": "panel1f",
+    "pixels": 41447,
+    "reverse": 0,
+    "seen": 2,
+    "eye": [
+     0.06684602797031403,
+     -0.037867605686187744,
+     2.237722635269165
+    ],
+    "aim": [
+     -0.15188118815422058,
+     0.6533634662628174,
+     2.0895402431488037
+    ],
+    "mm": 29
+   },
+   {
+    "name": "panel1r",
+    "pixels": 41417,
+    "reverse": 0,
+    "seen": 2,
+    "eye": [
+     -0.370608389377594,
+     1.3445944786071777,
+     1.9413577318191528
+    ],
+    "aim": [
+     -0.15188118815422058,
+     0.6533634662628174,
+     2.0895402431488037
+    ],
+    "mm": 29
+   },
+   {
+    "name": "panel2f",
+    "pixels": 40951,
+    "reverse": 0,
+    "seen": 2,
+    "eye": [
+     1.110129952430725,
+     0.3004891276359558,
+     2.235910654067993
+    ],
+    "aim": [
+     0.8909263014793396,
+     0.9921138882637024,
+     2.0902912616729736
+    ],
+    "mm": 29
+   },
+   {
+    "name": "layout",
+    "pixels": 6855,
+    "reverse": 0,
+    "seen": 9,
+    "eye": [
+     -0.794,
+     -0.905,
+     1.62
+    ],
+    "aim": [
+     -0.15,
+     0.62,
+     2.04
+    ],
+    "mm": 29
+   },
+   {
+    "name": "stitch",
+    "pixels": 10946,
+    "reverse": 0,
+    "seen": 11,
+    "eye": [
+     0.481,
+     -0.596,
+     1.64
+    ],
+    "aim": [
+     -0.15,
+     0.62,
+     2.04
+    ],
+    "mm": 27
+   },
+   {
+    "name": "reverse",
+    "pixels": 16241,
+    "reverse": 0,
+    "seen": 7,
+    "eye": [
+     -0.774,
+     1.305,
+     1.64
+    ],
+    "aim": [
+     -0.15,
+     0.62,
+     2.04
+    ],
+    "mm": 23
+   }
+  ]
+ },
+ "rooms": {
+  "Lodge3": {
+   "before": {
+    "groups": 10,
+    "triangles": 70297,
+    "attach": "32745a2288c04a67a41984c05659c9b0ad017d8000ec17beeef7185d9111b50a",
+    "mesh": "fde959c78f5103a66299902485f4c919798efd70d1f56fc72c08c928b4869f58",
+    "geometry": "f56fa56416878a47c2bedc1192fedd8f6930dbb2169cfad1b76b820fa9579e4d",
+    "owners": "392d60c47082dba96e3344ea14deb3e4a26cb237f8eab6691418035d14c67923",
+    "screenFaces": 36,
+    "unpairedEdges": 0,
+    "multiEdges": 0,
+    "volume": -0.0035345539632068435
+   },
+   "after": {
+    "groups": 10,
+    "triangles": 70369,
+    "attach": "32745a2288c04a67a41984c05659c9b0ad017d8000ec17beeef7185d9111b50a",
+    "mesh": "d69d166526d857be11ccd17e00bf73d1fe0ebf6a9dc77348567e14e9fa17c4ed",
+    "geometry": "431e71a5d80eb7ae1f08df9662ba81e80c56ca2198f080747f86b60f85c49c30",
+    "owners": "380ee61bd48725ca6d982999adb53f19f93e06df130297e172c58808e94da13f",
+    "screenFaces": 108,
+    "unpairedEdges": 0,
+    "multiEdges": 0,
+    "volume": 0.018017223959703788
+   }
+  },
+  "Lodge7": {
+   "before": {
+    "groups": 10,
+    "triangles": 68467,
+    "attach": "c173b3bf4681d60749f7c066731b4711d6be5e686f938ef6ff400a4e9e8810a9",
+    "mesh": "ee24bd205ef27982edc43038f91615d2d59f8c2bc3beae01f000cee3e5476a5e",
+    "geometry": "919d5a35be77f36cb01429b83a98d37d80a3be9d90ff60d528b8d0ef92cd4b07",
+    "owners": "2018e12035b453443072f755efe0c36c4f4fdce7268e9734df952f4d1219bc05",
+    "screenFaces": 16,
+    "unpairedEdges": 0,
+    "multiEdges": 0,
+    "volume": -0.004103259589533448
+   },
+   "after": {
+    "groups": 10,
+    "triangles": 68499,
+    "attach": "c173b3bf4681d60749f7c066731b4711d6be5e686f938ef6ff400a4e9e8810a9",
+    "mesh": "abd78f60968ea337b055f668ae567d26a8a7ae4f01184c26eca33b0bad0d7406",
+    "geometry": "71bc3702c24516a5a01cfc96719f41e255d46ca89e8ca3b7d71a2f883ab8d666",
+    "owners": "5d5c281da1f5c3e1bc7354e86fb53279a3cb677f2e284252a82f01e86ec99380",
+    "screenFaces": 48,
+    "unpairedEdges": 0,
+    "multiEdges": 0,
+    "volume": 0.007876817793604532
+   }
+  }
+ },
+ "exactLens": {
+  "culled": 92928,
+  "replacement": 92928,
+  "culledWork": 10589
+ },
+ "sha256": {
+  "Recheck.jpg": "446f07ae38278bdbe2f2092e9c9d7a767ed5f13e08ae4e5ac8818b2e399e7551",
+  "Front.jpg": "01de5fbfd5c054d9195e16c9f60b3fb8e821732b2e5b38ceb587c76498f13e5b",
+  "fixed/checks.log": "67dc0f475b819c6a0ecc95a40d481ca1725af1c45207d8664b92a64e2d649784",
+  "regression.patch": "fc2bac5ff44059b585cb405e9c4325c2f4207b99ff5e3ec85c9ebe9b7d43f1fb",
+  "screen.patch": "20527d16e528a605c69ae38f170bf9f05edb2dfc3fb5b5056e9484648b725dd2",
+  "replacement.json": "2e9f9286f8bb328af4411685eee1590ce3f1dab0431a01b01a80088ac34b8d94",
+  "culled.json": "112ac70fadead59613040197d94d67396657d754892d3facc9ec9a2a0e8e3631",
+  "culledWork.json": "e35a032b42cebb0edc33cc16fed10f60cda01b621a24ce14352ba355cfd12fd4",
+  "fixed/reedrooms.py": "5ad7f1bd44dc1b28a79454c82bac6d2e32232457d3540a0a1d759b40a329ecf7"
+ }
+}

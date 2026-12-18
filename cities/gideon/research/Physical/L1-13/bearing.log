@@ -1,0 +1,18 @@
+R 4.65 drop 4.27 pins 32 cheek/shank min [0.005 0.013]
+seat depths arc p10/50/90, max outer flange overlap
+0.412 4.98 .196-r max 0.004648 flange overlap -0.003354 loc [-0.03264628  0.17510885  0.14913561]
+-4.65 6.80232 .196-r max 0.006085 flange overlap -0.004636 loc [-0.03136384 -0.16292534  0.1577344 ]
+-4.65 4.27 .196-r max 0.004804 flange overlap -0.003558 loc [-0.03244201 -0.21133146 -0.0878196 ]
+tail r max, upper dead end r max 0.23487638871486335 0.031016571004965243
+R 4.25 drop 5.11 pins 32 cheek/shank min [0.005 0.013]
+seat depths arc p10/50/90, max outer flange overlap
+0.412 4.98 .196-r max 0.004648 flange overlap -0.003354 loc [-0.03264628  0.17510885  0.14913561]
+-4.25 6.65832 .196-r max 0.004625 flange overlap -0.002906 loc [0.03309399 0.03260326 0.21299453]
+-4.25 5.11 .196-r max 0.005055 flange overlap -0.003146 loc [ 0.03285394 -0.2133007  -0.04412113]
+tail r max, upper dead end r max 0.23487638871486335 0.031525417594440164
+R 5.35 drop 3.21 pins 32 cheek/shank min [0.005 0.013]
+seat depths arc p10/50/90, max outer flange overlap
+0.412 4.98 .196-r max 0.004648 flange overlap -0.003354 loc [-0.03264628  0.17510885  0.14913561]
+-5.35 7.054320000000001 .196-r max 0.007422 flange overlap -0.00252 loc [-0.03348047 -0.22786423 -0.09624376]
+-5.35 3.21 .196-r max 0.007588 flange overlap -0.001304 loc [-0.03469633 -0.2088336  -0.08846804]
+tail r max, upper dead end r max 0.23487638871486335 0.031067925268020602

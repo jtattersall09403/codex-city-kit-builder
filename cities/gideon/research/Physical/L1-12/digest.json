@@ -1,0 +1,230 @@
+{
+ "version": {
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "pillow": "13.0.0",
+  "encoder": "92ea74144b7ed7fb2fd6f0311488d5d061fe0bfb82965dc09e878c79f9903fbe",
+  "refiner": "3bb80ce8b8aefb1fd932de6ab62970f12c59b7592f3800b502392dfcafd0f9b9",
+  "finish": "780dabe2ba5da9b3aa473687c6383a6cc5f87089be2e61f334b17096ac9b02f1"
+ },
+ "audit": "dc5ce253fffa555dcd451f8a6294dc82ca776afb0491f13fca3b6846ef3041c5",
+ "prior": {
+  "materials": 43,
+  "texels": 408245575,
+  "levels": 526,
+  "angleRMS": 4.170649688406064,
+  "maskRMS": 3.1532713902323652,
+  "rgbRMS": 3.1217698208378377,
+  "linearRMS": 0.01077433787472871,
+  "motionTexels": 3921223,
+  "differenceRMS": 0.012160991996660998,
+  "stepDifferenceRMS": 0.0043584701065929096
+ },
+ "pairedPrior": {
+  "materials": 43,
+  "texels": 408245575,
+  "levels": 526,
+  "angleRMS": 4.170649688406064,
+  "maskRMS": 3.1532713902323652,
+  "rgbRMS": 3.1217698208378377,
+  "linearRMS": 0.01077433787472871,
+  "motionTexels": 3921223,
+  "differenceRMS": 0.012160991996660998,
+  "stepDifferenceRMS": 0.0043584701065929096
+ },
+ "pairedCurrent": {
+  "materials": 43,
+  "texels": 408245575,
+  "levels": 526,
+  "angleRMS": 4.150533586422031,
+  "maskRMS": 1.0159308854927074,
+  "rgbRMS": 2.4657560997387886,
+  "linearRMS": 0.007880025735728704,
+  "motionTexels": 3921223,
+  "differenceRMS": 0.010712799092835632,
+  "stepDifferenceRMS": 0.003928479626300108
+ },
+ "pending": [],
+ "verifiedInstalled": 0,
+ "errors": {},
+ "changedMaps": 85,
+ "bytes": 612370104,
+ "receipts": {
+  "amber": "649c09d8c0d134d8dddfa26176fa538ac3dd3015c065d6543a4dfb84f07596e6",
+  "ashlar": "c9ae65bd8e1a87e8e330e7b7ddfb29c91d43378a097534b2ab94623d7b5cf772",
+  "basalt": "47be90b0ff0da9ac764c326e3604dc54388dcb66fa9c2014b7fe59f3febb1fcc",
+  "brick": "c0655935eb531bc1083b1baaf4b451adc92f5e41e19ae8c8cecb983568788e03",
+  "brocade": "e8670d17e866f1fa671bb3a37ca0452eafee680c3e3a04421c2d31251eb250fa",
+  "bronze": "530480a557cbb276724b3711d3b232a0a47a4543288b32ff74939dcf6583c21b",
+  "cedar": "5c047cbe16c79fef0b7d6d35094f6520230e25ba99369831c2a0ab5c68ae3cf2",
+  "clay": "61ded9417d962b79d01fe1393774e1928323577188784a7e619a931c1fd86c3b",
+  "cord": "bce9255ee79d2079b6914bc7f15e1c8d177a4e1e2ff4d122e38489cee8eb532f",
+  "damp": "4a5c9bf6557b137e95a3c2ae758127b7fce25bfc5872b73a0d86f59a6579a4a1",
+  "drift": "5358d31475b6162554f28cefb6059ac3b5eeeb6fc7ffa915747631812c2303dc",
+  "earth": "a7599d4df2fcd6faa067a4b8ba2278cb05124f06e07fdd0e841b5ebccd100063",
+  "endgrain": "6f185ba22ec9d954eb54f622687d2483138e6cf8dcbfbd870ae21fe251076c03",
+  "fired": "ae104d485355454f3bed3165a548310e99f89e99a3e5a46408d90233c87ed5f9",
+  "flags": "c4608733ab562f2966909daccc4b7c50505525cb2998ad34ee1442b26e309251",
+  "freestone": "8a4135abe7190799b7da2482df9ddfbb95700022c90164d45939689ea60d3f20",
+  "glaze": "0e80b95a477c1c5c8237960030c5054d4ea4546c4ee4904f2dcaaa002514450b",
+  "greycross": "f935c4505b30e5137f2535c4e2883e0b9496545c0b33ce9853d355c7e5e798f2",
+  "greyoak": "46c8a7e7fe490b4ea50dfd03629be3f0036e5475faaa12e0636426a23e33ec89",
+  "iron": "cb527a3071efd657e28aa7270e8b73e82ec703af1ca2cff16f4c91f8cde3e4c4",
+  "ivory": "8d274f5ae3e9cb98ca9a7f33193dff39008e5d869993ae3880eb0d807dd70182",
+  "leaf": "7331101548d1171079c75c011f45a42381d386237ca70989f90a95ca281ff385",
+  "lozenge": "a6d2839cffdf7748daf8e0cf95d96884dadadeb0d4895d07f9ece5b7349f89bd",
+  "madder": "a74f96ab4af75093659f33324f487abab7249d07f6970de25826eb0937305669",
+  "moss": "ea05b9914c4734e2a85889f479cc83679d74862d2d114ee96d3f942bb406d3a9",
+  "oak": "cba710d54ed20d65b6782658f65b4bf9a133fb2bdcda156feb34bac5d9d38279",
+  "ochre": "0e38204f163e33be62b0418e300ab72ea0df881c385b32c684935ece15e5a711",
+  "oldstone": "77e0dbd747f117fb620fa9b3853621bffeaa32ee4c432173c45edb5f3fc474b0",
+  "patina": "c8cefcaf20dafb167ceeb44c9e5710add80cc70e7f9a22a17fd3e8b505df5701",
+  "plaster": "e32d62b40f45a7720698c3f8876cd5f9ddf2b1cab1e23e7e4d61c4e46d600bdc",
+  "quarry": "a1dc71bb3added6841e7d6de9ba2e281e76ba9d56666f005c136316658be6c59",
+  "rush": "8cb96c4c66d9f13b1fac27e1e60e3850110d04a151e9866b0f0810a1c7003de4",
+  "setts": "8b03434bc1bd530c2d691e57042b8f9ef35a18c3afd86c0625c47f6c9970e474",
+  "shadow": "444d6741b61a677f04798976000cb0ea7f5d0c46003516fc887cd3e01aee16c7",
+  "signpaint": "0ca5a89735e0a07c1b26328dd29afa4d056644a7b4b443dd8a85c9fa6e3ce6bb",
+  "smoked": "9dd62ff1b6c128667fd610195ea293536d3ee566d1bd59468f8cc78afc8674c4",
+  "splash": "133a8446a6fd59271e54b4d5c2f55fac44de2513ff8cc6e0c0ecab08cc0b43a6",
+  "straw": "88feeabe9d1f5f911bb6c386aeb2162d576e093f2397cdc57c2f25d1d59190ca",
+  "umber": "4b1cc4c61f9526b113964eb999fe031ed48b07ec00ce18646d11e1114d16aa2c",
+  "wash": "becf986ff5ee40610fcc329312136c48791d2ce2c3eb329314ef6871d5c5a6ff",
+  "wet": "d974e200583ac35a0935ca176a3bf5e9ca10c7b130134a442ae54919dfe39938",
+  "wicker": "ff5529d79e0ca5961f67978ef3ef6d8c3f725c9d5368302d6ca720920f7b3eaf",
+  "worn": "ddcfeccf7af6f4a705cf07899adc4c95a3c1e856119e843a2538bb5aacb0cd14"
+ },
+ "unchangedFromColourBake": 43,
+ "perMaterial": {
+  "maskRMS": {
+   "improved": 43,
+   "equal": 0,
+   "higher": {},
+   "largestDrop": [
+    -5.591600392022198,
+    "amber"
+   ]
+  },
+  "angleRMS": {
+   "improved": 43,
+   "equal": 0,
+   "higher": {},
+   "largestDrop": [
+    -0.35179426286584126,
+    "quarry"
+   ]
+  },
+  "rgbRMS": {
+   "improved": 42,
+   "equal": 1,
+   "higher": {},
+   "largestDrop": [
+    -5.4429844326469174,
+    "lozenge"
+   ]
+  },
+  "linearRMS": {
+   "improved": 42,
+   "equal": 1,
+   "higher": {},
+   "largestDrop": [
+    -0.022233329900861035,
+    "lozenge"
+   ]
+  },
+  "differenceRMS": {
+   "improved": 43,
+   "equal": 0,
+   "higher": {},
+   "largestDrop": [
+    -0.006249677330676107,
+    "quarry"
+   ]
+  },
+  "stepDifferenceRMS": {
+   "improved": 43,
+   "equal": 0,
+   "higher": {},
+   "largestDrop": [
+    -0.0024083722843477135,
+    "quarry"
+   ]
+  }
+ },
+ "mips": {
+  "maskRMS": {
+   "improved": 406,
+   "equal": 116,
+   "higher": 4,
+   "worst": [
+    0.6123724,
+    "straw",
+    4
+   ]
+  },
+  "angleRMS": {
+   "improved": 382,
+   "equal": 144,
+   "higher": 0,
+   "worst": [
+    0.0,
+    "worn",
+    512
+   ]
+  },
+  "rgbRMS": {
+   "improved": 406,
+   "equal": 120,
+   "higher": 0,
+   "worst": [
+    0.0,
+    "worn",
+    4
+   ]
+  },
+  "linearRMS": {
+   "improved": 406,
+   "equal": 120,
+   "higher": 0,
+   "worst": [
+    0.0,
+    "worn",
+    4
+   ]
+  },
+  "differenceRMS": {
+   "improved": 433,
+   "equal": 89,
+   "higher": 4,
+   "worst": [
+    0.00012557450539486353,
+    "shadow",
+    32
+   ]
+  },
+  "stepDifferenceRMS": {
+   "improved": 435,
+   "equal": 89,
+   "higher": 2,
+   "worst": [
+    3.4861882938107024e-06,
+    "shadow",
+    32
+   ]
+  }
+ },
+ "realCLIAmber": {
+  "measuredSHA256": "7db4e1152f30505b68b163d3fd1e4be6ab1a20acea5d61d545f0537cc838b4b6",
+  "identicalRecordMaps": true,
+  "unchanged": true,
+  "verify": 0,
+  "restored": 0,
+  "rejects": {
+   "flip-amber.dds": 1,
+   "flip-amber_n.dds": 1
+  }
+ },
+ "initialSnapshotSHA256": "1aa0fda22c05c73c75fece824d3d0c8f5d91d1be01f24da7931de1a3d456bc82",
+ "finalAlignmentSHA256": "541c6945cfca5446d03b2cc4ad44f8b7d7b55c677a8ca846c2d0acc23e9262c3",
+ "scope": "One temporary surface_bake recipe at a time. Prior normal metrics from the same input and exported bytes. Full sRGB error compares byte codes, linear error compares unrounded light. Movement covers isolated glossy response on sampled blocks. No SSE frame rate or installation."
+}

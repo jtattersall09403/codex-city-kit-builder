@@ -3,10 +3,20 @@ fabrication family so adjoining cuts sample the same movement at a shared point.
 """
 import math,hashlib,os
 import numpy as np
+# Core-only tests can also run from the split kit tree.
+try:
+ from finish import STAINS, substrate
+except ModuleNotFoundError as error:
+ if error.name!='finish':raise
+ import sys
+ from pathlib import Path
+ sys.path.append(str(Path(__file__).resolve().parents[1]/'materials'))
+ from finish import STAINS, substrate
+WOOD=('oak','cedar','drift',*STAINS)
 from collections import defaultdict
 # Displacement amplitudes in millimetres. A material without a family fails at source.
 families={
- 'wood':('oak','cedar','drift','endgrain','shadow','signpaint','greyoak','greycross'),
+ 'wood':(*WOOD,'endgrain','shadow','signpaint','greyoak','greycross'),
  'stone':('patina','freestone','splash','basalt','ivory','oldstone','flags','damp','ashlar','brick','worn','wet','earth','wash','setts','silt'),
  'hearth':('clay','umber','ochre','plaster','fired','smoked'),
  'forged':('bronze','iron'),
@@ -59,7 +69,7 @@ def form(key,level,mesh,detail='site',*,origin=None,meta=None,seal=False,profile
  close=key.startswith(('Mark','ReedSign','GuildBoard','Medallion','WallLamp'))
  # Cap and flank meet at their pre-displacement metric stations.
  # The game profile already shares the same cuts without resampling.
- stock=set(mesh).intersection(('oak','cedar','drift'))
+ stock=set(mesh).intersection(WOOD)
  fitted=seal
  seal=not level and 'endgrain' in mesh and bool(stock)
  # Drift deck stock uses a coarser edge pitch than the oak and cedar
@@ -84,7 +94,7 @@ def form(key,level,mesh,detail='site',*,origin=None,meta=None,seal=False,profile
    # On turned timber a shallow change in facet normal is a continuous
    # face, not another arris. Price smooth and hard rails independently.
    angle=2.56
-   if (mat in ('oak','cedar','drift') or (seal and mat=='endgrain')) and pitch>.036:
+   if (mat in WOOD or (seal and mat=='endgrain')) and pitch>.036:
     pitch,span=(.107,.43) if mat=='drift' or mat=='endgrain' and stock=={'drift'} else (.052,.171)
     if mat=='endgrain' and not fitted:span=.43
     angle=28.
@@ -100,10 +110,10 @@ def form(key,level,mesh,detail='site',*,origin=None,meta=None,seal=False,profile
   unique,ids=identify(before.reshape(-1,3))
   if seal and mat=='endgrain':source[mat]=v[:,:3].copy()
   offset=warp(unique,seed,kind)
-  if not level and mat in ('oak','cedar','drift'):
+  if not level and mat in WOOD:
    from worked import plane_strokes
-   repeat=meta[mat][0] if meta else (1.93 if mat=='drift' else .91)
-   offset+=plane_strokes(v,ids.ravel(),repeat,mat)
+   repeat=meta[substrate(mat)][0] if meta else (1.93 if mat=='drift' else .91)
+   offset+=plane_strokes(v,ids.ravel(),repeat,substrate(mat))
   d=offset[ids.ravel()].reshape(pos.shape)
   if key.startswith(('Yard','Lane')):
    d*=.73
@@ -114,7 +124,7 @@ def form(key,level,mesh,detail='site',*,origin=None,meta=None,seal=False,profile
    field=warp(unique+origin,316279,kind)
    d[:,:,:2]=0
    d[:,:,2]=field[:,2][ids.ravel()].reshape(pos.shape[:2])*.791
-  elif mat in ('cedar','drift','oak','endgrain'):
+  elif mat in WOOD or mat=='endgrain':
    # Zero height is often a floorboard face. Flattening it destroys its
    # dressing. Keep the walkable datum by limiting relief around that plane.
    mask=abs(before[:,:,2])<.006
@@ -126,7 +136,7 @@ def form(key,level,mesh,detail='site',*,origin=None,meta=None,seal=False,profile
   displace(v,d,ids)
   smooth(v,52 if kind in ('wood','forged') else 44,ids)
   for guide in guides:guide(mat,before,v)
-  if seal and mat in ('oak','cedar','drift'):
+  if seal and mat in WOOD:
    from seat import capture
    source[mat]=capture(unique,ids,v)
    if support is not None:support[mat]=ids

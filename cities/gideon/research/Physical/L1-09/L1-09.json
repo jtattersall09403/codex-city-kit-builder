@@ -1,0 +1,208 @@
+{
+ "id": "L1-09",
+ "title": "Separate wet crowns from drained paving",
+ "scope": "Fixed live 4096 setts and freshly generated 2048 flags. Re-encoded the same inputs with exact retained dds.py, finish.py and normalblocks.cpp, then isolated the package integration with the newer block encoder held fixed. Compared every 16-byte BC3 block over all mip levels.",
+ "current": {
+  "src/kerbs.py": "0cf0370e920b9e219be1cd30bdb00133e056fd49408d6c43ddba5caafa24d2cf",
+  "src/cobbles.py": "fd4b5fb0ecaad37edce6bc2f5f84803585666b6e6ad7d2cff33b8dcf1251bf3c",
+  "src/finish.py": "780dabe2ba5da9b3aa473687c6383a6cc5f87089be2e61f334b17096ac9b02f1",
+  "src/dds.py": "92ea74144b7ed7fb2fd6f0311488d5d061fe0bfb82965dc09e878c79f9903fbe",
+  "src/normalblocks.cpp": "3bb80ce8b8aefb1fd932de6ab62970f12c59b7592f3800b502392dfcafd0f9b9"
+ },
+ "priorChanged": {
+  "src/finish.py": "f8fdd93c04411378b85bf8d952a0cecf59488f6e5ae15f73a925df78b64b98e6",
+  "src/dds.py": "8f27a3f4659f422cae81d1d4333a41d1a1be0f72b4f729824adeb66fe7539da6",
+  "src/normalblocks.cpp": "c0d084d4e08e2fefc24a056de39bf8611d9f5b630d646751314574c8119bb0c7"
+ },
+ "checks": {
+  "transfer.py": "bd080ee238024a335d3fedc4bb9a89b1032e75b2effba85406ed7ba9795e1756",
+  "prev09/dds.py": "8f27a3f4659f422cae81d1d4333a41d1a1be0f72b4f729824adeb66fe7539da6",
+  "prev09/finish.py": "f8fdd93c04411378b85bf8d952a0cecf59488f6e5ae15f73a925df78b64b98e6",
+  "prev09/normalblocks.cpp": "c0d084d4e08e2fefc24a056de39bf8611d9f5b630d646751314574c8119bb0c7",
+  "prev12/normalblocks.cpp": "3bb80ce8b8aefb1fd932de6ab62970f12c59b7592f3800b502392dfcafd0f9b9",
+  "motion.py": "f659f80713a1b1d31a87f1ee6050223da0e6d797d6a833a32e9008f1df8ce639",
+  "motion.json": "39424b29472cb6cb6897daf67def44dbf2f95a8e35a30973f9f91af8aaff7277"
+ },
+ "results": {
+  "movingHighlights": {
+   "setts": [
+    {
+     "level": 0,
+     "samples": 65536,
+     "mean": 0.07514327764511108,
+     "rms": 0.1602971851825714,
+     "deltaRMS": 0.04053772613406181,
+     "prior": {
+      "linearRMS": 0.0436747744679451,
+      "deltaRMS": 0.014843549579381943
+     },
+     "current": {
+      "linearRMS": 0.04356339946389198,
+      "deltaRMS": 0.014784260652959347
+     }
+    },
+    {
+     "level": 1,
+     "samples": 16384,
+     "mean": 0.06943254172801971,
+     "rms": 0.15062256157398224,
+     "deltaRMS": 0.03833586350083351,
+     "prior": {
+      "linearRMS": 0.05007793381810188,
+      "deltaRMS": 0.0171790961176157
+     },
+     "current": {
+      "linearRMS": 0.049927618354558945,
+      "deltaRMS": 0.017103129997849464
+     }
+    },
+    {
+     "level": 2,
+     "samples": 4096,
+     "mean": 0.06131066381931305,
+     "rms": 0.13709190487861633,
+     "deltaRMS": 0.035175830125808716,
+     "prior": {
+      "linearRMS": 0.04777751490473747,
+      "deltaRMS": 0.0166733730584383
+     },
+     "current": {
+      "linearRMS": 0.04752742499113083,
+      "deltaRMS": 0.01655685342848301
+     }
+    }
+   ],
+   "flags": [
+    {
+     "level": 0,
+     "samples": 65536,
+     "mean": 0.046375125646591187,
+     "rms": 0.057690005749464035,
+     "deltaRMS": 0.006942954380065203,
+     "prior": {
+      "linearRMS": 0.005244079977273941,
+      "deltaRMS": 0.0010085717076435685
+     },
+     "current": {
+      "linearRMS": 0.005135447718203068,
+      "deltaRMS": 0.0009847335750237107
+     }
+    },
+    {
+     "level": 1,
+     "samples": 16384,
+     "mean": 0.04589075967669487,
+     "rms": 0.05705524981021881,
+     "deltaRMS": 0.006872008554637432,
+     "prior": {
+      "linearRMS": 0.006058782804757357,
+      "deltaRMS": 0.001175045152194798
+     },
+     "current": {
+      "linearRMS": 0.005995868239551783,
+      "deltaRMS": 0.0011613849783316255
+     }
+    },
+    {
+     "level": 2,
+     "samples": 4096,
+     "mean": 0.04511838033795357,
+     "rms": 0.055995114147663116,
+     "deltaRMS": 0.006754078436642885,
+     "prior": {
+      "linearRMS": 0.0059270397759974,
+      "deltaRMS": 0.0011553261429071426
+     },
+     "current": {
+      "linearRMS": 0.00590225774794817,
+      "deltaRMS": 0.001150119467638433
+     }
+    }
+   ]
+  },
+  "method": "BC3 sampled on sixteen 64 square patches per material, two orthogonal directions of 25 half-vector positions, compared RMS in the normal-dependent specular term versus uncompressed unit vectors and target masks. Levels 0 to 2. Lower first-difference and signal RMS errors observed for every level tested.",
+  "materials": {
+   "setts": {
+    "size": 4096,
+    "dds": {
+     "setts.dds": {
+      "sha256": "5907ba70f98f7a032a359e6d05e8676b9ab1617120d57aeea6351844a72f6201",
+      "sameAsPrev": true,
+      "mips": 13,
+      "bytes": 11184952,
+      "sameAs143": false
+     },
+     "setts_n.dds": {
+      "sha256": "0b8efe50801f56a591ee40523ff790305ed7a5b6db2b3822527f9598b9a57a55",
+      "sameAsPrev": true,
+      "mips": 13,
+      "bytes": 22369776,
+      "sameAs143": false,
+      "earlier09": {
+       "sha256": "7b6ebc560780377be568429c2e151c4cec72c8174f0c98b0b263c5d1090886aa",
+       "blocks": 1398103,
+       "alphaChanged": 0,
+       "normalChanged": 44874
+      }
+     }
+    },
+    "webMatchesPrev": true,
+    "files": {
+     "materials/setts.png": "dbc672b717544c38db8b668b8f218de151115ff6494938d16c8833bec13c488b",
+     "materials/setts_n.png": "a1a308015926f9ebae1f5d81a82883cf43e27315d26cc1e8bb7a423d02c3254e",
+     "materials/setts_r.png": "8fb35a540eb5530e2e7d99269918b192ceff49e4b02f118c3570b16812b9121d",
+     "materials/setts_s.png": "9f711152dbf07c1abbb6bb68fb486568a454132c6854ad83f7d10a1366588056",
+     "atlas/setts.webp": "7e256d11bc2d32249f06634446425502594c75fdc9728cab2e5c3eaa2f83d914",
+     "atlas/setts_n.webp": "042f09f08f219a3a1f39ec1eeac9ca4324dc183ca58d42c6af7df8014b9ba0c0",
+     "atlas/setts_r.webp": "8fc5ac7e57be91911daee71be821478d626b2f87b368e63f0afeae1909d3490a"
+    },
+    "specMask": "7638bb2a94e5a5619c566428a61ba8ea5be283782c865035d88e87fc371c8701"
+   },
+   "flags": {
+    "size": 2048,
+    "dds": {
+     "flags.dds": {
+      "sha256": "be504710747974014491a5ba0a7f9d6fdb52310b44c71cf5dff6f1c44ad65352",
+      "sameAsPrev": true,
+      "mips": 12,
+      "bytes": 2796344,
+      "sameAs143": false
+     },
+     "flags_n.dds": {
+      "sha256": "872d2ca70bed6c65cd196879333700e38f8dc65c20ff0151cf6956731333afe2",
+      "sameAsPrev": true,
+      "mips": 12,
+      "bytes": 5592560,
+      "sameAs143": false,
+      "earlier09": {
+       "sha256": "88f73b988a4c2f40d9eebb79858c00c3153928f77f346588e029b666c84f45c5",
+       "blocks": 349527,
+       "alphaChanged": 0,
+       "normalChanged": 36864
+      }
+     }
+    },
+    "webMatchesPrev": true,
+    "files": {
+     "materials/flags.png": "d9c0ee2e50a058c760a0b655c0a35935574b108c5ea555fed522c1c05de85b2c",
+     "materials/flags_n.png": "bf438422ba7cba8931f4966d75666707da1cc2d1c3879f65bdd9883beb287d1f",
+     "materials/flags_r.png": "08d562543487602e96348d8674530ff143e045eb88dee4a960db556724a30a48",
+     "atlas/flags.webp": "5247301b94296d2be0c2a0cc60a59b1f962d500a1af8de44ba90d1d337f933f8",
+     "atlas/flags_n.webp": "9721809fa19ac3b6f022f970d475b5d3c3c4a52dac229c34fb6cd5b8016d3b91",
+     "atlas/flags_r.webp": "bc79d985b149ec5468c5f0ad053d3e67f97a7c1a6af6223a5bddea9da860bce2"
+    },
+    "matchesComplete": {
+     "materials/flags.png": true,
+     "atlas/flags.webp": true,
+     "materials/flags_n.png": true,
+     "atlas/flags_n.webp": true,
+     "materials/flags_r.png": true,
+     "atlas/flags_r.webp": true
+    },
+    "specMask": "cdcd9899c2043eaf4a821f450b7a1fd522992c38196ee706cbe0be0109bd7628"
+   }
+  },
+  "observed": "The retained L1-09 block encoder produced different tangent normal bytes. The eight specular bytes in every BC3 block matched exactly. The active roughness-to-specular LUT produced identical mask bytes. Current versus immediate previous integration matched whole DDS pairs and all browser maps with the same source and encoder. The historical replay143 files predate the latest surface and encoder changes."
+ },
+ "limits": "Mask equivalence preserves crown and joint separation for these fixed inputs. Changed normal data can change highlight shape. No new in-engine moving-light capture or assurance that deployed textures are up to date."
+}

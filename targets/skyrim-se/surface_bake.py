@@ -61,6 +61,11 @@ def _module(path):
     return m
 
 
+def _versions(encoder,finish):
+    return dict(python=sys.version.split()[0],numpy=np.__version__,pillow=PIL.__version__,
+                encoder=encoder,refiner=_digest(HERE/'normalblocks.cpp'),finish=finish)
+
+
 def _tools(audit):
     library=HERE if (HERE/'finish.py').is_file() else HERE.parents[1]/'kits/materials'
     finish=_module(library/'finish.py')
@@ -76,9 +81,7 @@ def _tools(audit):
     if not audit_path.exists():
         audit_path=HERE.parents[1]/'tools/bc3_audit.py'
     bc=_module(audit_path) if audit else None
-    versions=dict(python=sys.version.split()[0],numpy=np.__version__,pillow=PIL.__version__,
-                  encoder=dds.source_sha256,refiner=_digest(HERE/'normalblocks.cpp'),
-                  finish=finish.source_sha256)
+    versions=_versions(dds.source_sha256,finish.source_sha256)
     return dds,bc,versions
 
 
@@ -171,6 +174,74 @@ def _emit(dds,stage,key,normal):
         dds.out=original
 
 
+def _stamp(key,normal,inputs,profile,polish,versions):
+    name=key+('_n' if normal else '')+'.dds'
+    code='DXT5' if normal or key==CUTOUT else 'DXT1'
+    deps={n:v for n,v in inputs.items() if (n in (key+'_n.png',key+'_r.png'))==normal}
+    recipe={k:v for k,v in versions.items() if k!='finish'}
+    if normal:
+        recipe.update(polish=polish,normal=profile.normal,gloss=profile.gloss)
+    return name,code,deps,_hash([SCHEMA,name,code,deps,recipe])
+
+
+def _read_tools():
+    # Importing dds.py would create the destination even during a dry check.
+    library=HERE if (HERE/'finish.py').is_file() else HERE.parents[1]/'kits/materials'
+    finish=_module(library/'finish.py')
+    if hasattr(finish,'optional_profiles'):
+        for k,p in finish.optional_profiles().items():
+            finish.profiles.setdefault(k,p)
+    return finish,_versions(_digest(HERE/'dds.py'),finish.source_sha256)
+
+
+def _verify_one(key,finish,versions,directory,staged):
+    before=_cached(CACHE/(key+'.json'))
+    if not before:
+        return 'missing or damaged bake record'
+    inputs=_inputs(key)
+    if inputs!=before.get('inputs'):
+        return 'native channels changed'
+    profile=finish.profiles[key]
+    with finish.game_mask(key) as mask:
+        polish=hashlib.sha256(mask.tobytes()).hexdigest()
+    for normal in (True,False):
+        name,_,_,stamp=_stamp(key,normal,inputs,profile,polish,versions)
+        record=before['maps'][name]
+        if record['fingerprint']!=stamp:
+            return name+' recipe changed'
+        if not (directory/name).is_file() or _digest(directory/name)!=record['sha256']:
+            return name+' missing or changed'
+        if any(copy.get(name)!=record['sha256'] for copy in staged):
+            return name+' differs in staging'
+
+
+def verify(keys,*,directory=Path('Data/textures/Argonia/Gideon'),staged=()):
+    """Read-only transfer gate against the exact recipe and emitted DDS bytes.
+
+    staged contains optional filename to SHA-256 tables from publish.py.
+    A missing receipt cannot establish the age or quality of an older export.
+    """
+    names=sorted(set([keys] if isinstance(keys,str) else keys)-{'silt'})
+    if any(not re.fullmatch(r'[A-Za-z0-9_-]+',key) for key in names):
+        raise ValueError('Expected simple material stems')
+    finish,versions=_read_tools()
+    failed={}
+    for key in names:
+        try:
+            reason=_verify_one(key,finish,versions,Path(directory),staged)
+        except (KeyError,ValueError,OSError,TypeError) as err:
+            reason=str(err)
+        if reason is not None:
+            failed[key]=reason
+    if failed:
+        details='\n'.join(f'{name} ({error})' for name,error in failed.items())
+        raise ValueError(f'Game transfer blocked. {len(failed)} of {len(names)} materials have stale or unverified DDS files.\n'
+                         +details+'\nRestore missing native channels if needed. In the prepared city run\n'
+                         +'python src/surface_bake.py '+' '.join(failed)
+                         +'\nThen rerun bash src/transfer.sh to stage fresh copies.')
+    return dict(verified=len(names),dds=2*len(names))
+
+
 def _one(key,dds,bc,versions):
     cache=CACHE/(key+'.json')
     before=_cached(cache)
@@ -183,20 +254,13 @@ def _one(key,dds,bc,versions):
         if mask.mode!='L' or mask.size!=(width,width):
             raise ValueError(f'{key} requires a matching 8-bit polish mask')
         polish=hashlib.sha256(mask.tobytes()).hexdigest()
-    shared={k:v for k,v in versions.items() if k!='finish'}
-    normal_recipe=dict(shared,polish=polish,
-                       normal=profile.normal,gloss=profile.gloss)
     maps={}
     pending=[]
     # The two maps stage together. Failed validation leaves published bytes intact.
     with tempfile.TemporaryDirectory(dir=dds.out) as tmp:
         for normal in (False,True):
             cutout=not normal and key==CUTOUT
-            name=key+('_n' if normal else '')+'.dds'
-            code='DXT5' if normal or cutout else 'DXT1'
-            deps={n:v for n,v in inputs.items() if (n in (key+'_n.png',key+'_r.png'))==normal}
-            recipe=normal_recipe if normal else shared
-            stamp=_hash([SCHEMA,name,code,deps,recipe])
+            name,code,deps,stamp=_stamp(key,normal,inputs,profile,polish,versions)
             dest=dds.out/name
             previous=before.get('maps',{}).get(name,{})
             current=_digest(dest) if dest.is_file() else None
@@ -286,7 +350,20 @@ def ensure(keys, *, audit=True, profiles=None):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('keys',nargs='*',help='default uses materials/index.json')
-    parser.add_argument('--structure-only',action='store_true')
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument('--structure-only',action='store_true')
+    mode.add_argument('--verify',action='store_true',help='Gate game transfer without writing files')
     args=parser.parse_args()
     keys=args.keys or json.loads((MATS/'index.json').read_bytes())
-    print(_encode(ensure(keys,audit=not args.structure_only)).decode())
+    if args.verify:
+        if not args.keys:
+            sys.path.insert(0,str(HERE if (HERE/'leaf_transfer.py').exists() else HERE.parents[1]/'kits/materials'))
+            import leaf_transfer
+            if leaf_transfer.installed():
+                keys=sorted(set(keys)|{CUTOUT})
+        try:
+            print(_encode(verify(keys)).decode())
+        except ValueError as error:
+            raise SystemExit(str(error))
+    else:
+        print(_encode(ensure(keys,audit=not args.structure_only)).decode())

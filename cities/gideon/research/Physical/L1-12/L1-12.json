@@ -1,0 +1,318 @@
+{
+ "id": "L1-12",
+ "title": "Check paint, UVs, mipmaps and normal detail",
+ "scope": "Per-material native_maps.check re-encoding, 2K and 4K diffuse, normal, roughness and encoded DDS at all mip levels, against the exact previous Python encoder and current block compressor. Fresh flags, moss and madder from base_fields; live oak, greyoak and setts. Cutout RGBA also verified after browser decode.",
+ "current": {
+  "src/uvpack.py": "28cb918f946297356508d27199aec7b55077089e246a319e270f9c104bef8178",
+  "src/normalblocks.cpp": "3bb80ce8b8aefb1fd932de6ab62970f12c59b7592f3800b502392dfcafd0f9b9",
+  "src/relief_chart.py": "96a1f0303d7022287f1518b33991867946dc49c95048069677448d584769e6c9",
+  "src/votive.py": "b7de76eb0f423f64d1da0d1c21f9bb3ff25cf8095d9bc0024be703a9f184262d",
+  "src/southcellar.py": "b51cc07431fcc369cb4e28b5f2dd12fecf2eb38a43031448271b1f90a6b144e8",
+  "src/signpaint.py": "ea1edc46c8fb4ca23b53569ef986b85a252ee3357e305d7cc141780514851691",
+  "src/base_fields.py": "defce3102c59e3e74acfcc373e3b7c3f0a7848642657f01d97a7b4116137d2f6",
+  "src/material_cuts.py": "50a81227c87fb3a4d6db2eaeb4b6b326eb61973c03828f5a4a6e59c2a5de67e2",
+  "src/mossbed.py": "3bfe0f02012acacaa33ed4dbb463b83a7c97a3a266bfdf04ba785c4cfa74361b",
+  "src/surface_bake.py": "af1f5bf470ed494eb2efa18d8ecad66c785555dc0dbca641ea91732e32d5f99b",
+  "src/dds.py": "92ea74144b7ed7fb2fd6f0311488d5d061fe0bfb82965dc09e878c79f9903fbe",
+  "src/native_maps.py": "5791bb7c00848e54862bdd81f24bf484dfb3e2a54c3b9dd89a64fac510730dde",
+  "src/stock_refresh.py": "d938ea198037fac0ddef10b4778b6af98ec5e868bfcdeaa8f68bda5c93064547",
+  "src/quoin.py": "5636518da0984786feaffd6e0981f29b6281a58cbea1d51803fa903de5d7a7ee",
+  "src/streets.py": "7428b83225dbf7973f27e0eeae4cbbdd5dcb47846fc86786ff948b78c82fca75"
+ },
+ "priorChanged": {
+  "src/surface_bake.py": "c23337c8eec5272504f92d9602f223c66fe559bd1ef7ef599eab9d5dd8e977c1",
+  "src/dds.py": "8f27a3f4659f422cae81d1d4333a41d1a1be0f72b4f729824adeb66fe7539da6",
+  "src/native_maps.py": "1b4d850f46d4d099d6145b1ac236d28a0a075c4189d375011ceb2bdef82e363b"
+ },
+ "checks": {
+  "transfer.py": "bd080ee238024a335d3fedc4bb9a89b1032e75b2effba85406ed7ba9795e1756",
+  "prev12/native_maps.py": "1b4d850f46d4d099d6145b1ac236d28a0a075c4189d375011ceb2bdef82e363b",
+  "prev12/dds.py": "8f27a3f4659f422cae81d1d4333a41d1a1be0f72b4f729824adeb66fe7539da6",
+  "prev12/finish.py": "f8fdd93c04411378b85bf8d952a0cecf59488f6e5ae15f73a925df78b64b98e6",
+  "prev12/normalblocks.cpp": "3bb80ce8b8aefb1fd932de6ab62970f12c59b7592f3800b502392dfcafd0f9b9",
+  "transfer.json": "c1b7f398c5af0def37431b94912aef51232a8de82b0ea12f40e2565a313093de",
+  "mixed.log": "29a90f00a253d1e494188e6f8a078a12f6d78e7aa3668dbc1fba0ce190490b9d",
+  "rpack.log": "af105d2079fe37911fceafa49692c73579ebb93b529d17f5f97c95e6ab329cc4"
+ },
+ "results": {
+  "materials": {
+   "setts": {
+    "size": 4096,
+    "dds": {
+     "setts.dds": {
+      "sha256": "5907ba70f98f7a032a359e6d05e8676b9ab1617120d57aeea6351844a72f6201",
+      "sameAsPrev": true,
+      "mips": 13,
+      "bytes": 11184952,
+      "sameAs143": false
+     },
+     "setts_n.dds": {
+      "sha256": "0b8efe50801f56a591ee40523ff790305ed7a5b6db2b3822527f9598b9a57a55",
+      "sameAsPrev": true,
+      "mips": 13,
+      "bytes": 22369776,
+      "sameAs143": false,
+      "earlier09": {
+       "sha256": "7b6ebc560780377be568429c2e151c4cec72c8174f0c98b0b263c5d1090886aa",
+       "blocks": 1398103,
+       "alphaChanged": 0,
+       "normalChanged": 44874
+      }
+     }
+    },
+    "webMatchesPrev": true,
+    "files": {
+     "materials/setts.png": "dbc672b717544c38db8b668b8f218de151115ff6494938d16c8833bec13c488b",
+     "materials/setts_n.png": "a1a308015926f9ebae1f5d81a82883cf43e27315d26cc1e8bb7a423d02c3254e",
+     "materials/setts_r.png": "8fb35a540eb5530e2e7d99269918b192ceff49e4b02f118c3570b16812b9121d",
+     "materials/setts_s.png": "9f711152dbf07c1abbb6bb68fb486568a454132c6854ad83f7d10a1366588056",
+     "atlas/setts.webp": "7e256d11bc2d32249f06634446425502594c75fdc9728cab2e5c3eaa2f83d914",
+     "atlas/setts_n.webp": "042f09f08f219a3a1f39ec1eeac9ca4324dc183ca58d42c6af7df8014b9ba0c0",
+     "atlas/setts_r.webp": "8fc5ac7e57be91911daee71be821478d626b2f87b368e63f0afeae1909d3490a"
+    },
+    "specMask": "7638bb2a94e5a5619c566428a61ba8ea5be283782c865035d88e87fc371c8701"
+   },
+   "leafcards": {
+    "size": 2048,
+    "dds": {
+     "leafcards.dds": {
+      "sha256": "215d3abdd7442f87395ed5ce4b1713adb62a6ea1790d3f47842b1c403586eb2d",
+      "sameAsPrev": true,
+      "mips": 12,
+      "bytes": 5592560
+     },
+     "leafcards_n.dds": {
+      "sha256": "4db91e47e6d644512535f4634c3daed266eda7d3389b7db36dd130e2d4e7866a",
+      "sameAsPrev": true,
+      "mips": 12,
+      "bytes": 5592560
+     }
+    },
+    "masked": {
+     "format": "BC3",
+     "fourCC": "DXT5",
+     "fileBytes": 5592560,
+     "mipBytes": 5592432,
+     "levelBytes": [
+      4194304,
+      1048576,
+      262144,
+      65536,
+      16384,
+      4096,
+      1024,
+      256,
+      64,
+      16,
+      16,
+      16
+     ],
+     "levels": 12,
+     "width": 2048,
+     "alphaThreshold": 128,
+     "coveredTexels": [
+      1532018,
+      383231,
+      95751,
+      23938,
+      5994,
+      1516,
+      385,
+      99,
+      24,
+      6,
+      1,
+      0
+     ],
+     "nativeCoveredTexels": 1532018,
+     "changedAlphaTestTexels": 0
+    },
+    "files": {
+     "materials/leafcards.png": "15668f04dca7caa8dd1bb93d6e537e1c596f8169b5ca33c4dc4d97ca01d5b987",
+     "materials/leafcards_a.png": "868d411b30280be75b0fe577ff3748d9d3c5f87d3ec51d7a0f4f5a943fb44244",
+     "materials/leafcards_n.png": "4de7e151daf61e8d007be9c15c40f684bf624a1ca768de3e517de3f4cc9f9284",
+     "materials/leafcards_r.png": "646b2fd5587d874365321eba33b9960f2c8b42fe0f9ca6269a02a6da789267c7",
+     "atlas/leafcards.webp": "3712cc48e1a26a556988aa0d1e9906349eadd9fa7415380b7c3e969ba0dbee0d",
+     "atlas/leafcards_n.webp": "42268d67b7751ee32776aec374cb72b5a35eb42a646540c6b90951da1f55395e",
+     "atlas/leafcards_r.webp": "3c20b1821261e2439076b6a542679eab998d2dcba73da7a966a3d8ef98449d5d"
+    },
+    "specMask": "17d7b5ed5e62ced05b6affa910d888f78b97bfdbc0b0f583a18b81ac0d5fec28"
+   },
+   "oak": {
+    "size": 2048,
+    "dds": {
+     "oak.dds": {
+      "sha256": "4acca4b03cac6e7c8b34973555b5ade687a9cd748ea3440fcd3b02a66439d5bd",
+      "sameAsPrev": true,
+      "mips": 12,
+      "bytes": 2796344,
+      "sameAs143": false
+     },
+     "oak_n.dds": {
+      "sha256": "403ca0c5da2a26a8fde2398e415723ee8dc29310a152c99c756f0d707515fd91",
+      "sameAsPrev": true,
+      "mips": 12,
+      "bytes": 5592560,
+      "sameAs143": false
+     }
+    },
+    "webMatchesPrev": true,
+    "files": {
+     "materials/oak.png": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "materials/oak_n.png": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24",
+     "materials/oak_r.png": "1d05019d450433ebf483582a898ce9a589bda05050e265d63257f055eb5c332c",
+     "materials/oak_s.png": "e92cdfbefa671980fa1dea702453c14cc928f26d072d2e425dddf1e07a505310",
+     "atlas/oak.webp": "4f95a6273992d855ed113f172e9c6b5dec6dba645ab8f19f0506e5ce053f7ce1",
+     "atlas/oak_n.webp": "ada95ddcee723387d63af49c107544191fbba6ab22aed8a1da7350b4849611a3",
+     "atlas/oak_r.webp": "ae6978b96e7e80d6523206bc0720032399103780497b6b4df6b808d7bfb57cdd"
+    },
+    "specMask": "069b650fd3ea3aa69c0501eaf15632240c05d8395d2479db4aa11e2cd6ae3fe4"
+   },
+   "greyoak": {
+    "size": 2048,
+    "dds": {
+     "greyoak.dds": {
+      "sha256": "7ee86b0cd3c9534a3167b23e5dcfb0f646eda1db836789d69af2cbbb3495694d",
+      "sameAsPrev": true,
+      "mips": 12,
+      "bytes": 2796344,
+      "sameAs143": false
+     },
+     "greyoak_n.dds": {
+      "sha256": "5e5eaaff2e89050201d0595b07d749902fd1081c952abc21959f9d567ebb148e",
+      "sameAsPrev": true,
+      "mips": 12,
+      "bytes": 5592560,
+      "sameAs143": false
+     }
+    },
+    "webMatchesPrev": true,
+    "files": {
+     "materials/greyoak.png": "1ff0d8eac712c98742263a15898aaf9685c9df35de6de48488a9067dd5999f04",
+     "materials/greyoak_n.png": "927ba23371236a2993ebf0ae8ccadf2b4ef94a956ca897ed0ea2eedd37f74e66",
+     "materials/greyoak_r.png": "23f9d5cb2146b0ca96bbd35ecbe5a324ab91907a6f57723b3b7b1412f83f20a7",
+     "materials/greyoak_s.png": "681a5855c849166eb4c0fbe6defd36f7eeb335100132685785333d0601a9ca9c",
+     "atlas/greyoak.webp": "fd447f21f5125bf3aab4f9f36e0bd79dfef7925c32b4c7c00930d0f84a4d12d2",
+     "atlas/greyoak_n.webp": "e01a2b03e722cf7193e7f49d60a435e35e55e35e6a3ddd5fa43e3662ee96798b",
+     "atlas/greyoak_r.webp": "d83caed499d294bbcf82264a998ea558915814108a9bd7e65ff7040545278b99"
+    },
+    "specMask": "0f2b4b3a8de04247afcb40bb455238f2cd20129be5c9a7af44782b0dc1bb726a"
+   },
+   "moss": {
+    "size": 2048,
+    "dds": {
+     "moss.dds": {
+      "sha256": "eeac18f57b60b60ebc94662db249a79a7c55285fc3a36b4a1ad12c2d06aaeeba",
+      "sameAsPrev": true,
+      "mips": 12,
+      "bytes": 2796344
+     },
+     "moss_n.dds": {
+      "sha256": "b20405422dfa4698dbecfd8f0ff194c123d71a21bd23945c303ea0c4cc5a790a",
+      "sameAsPrev": true,
+      "mips": 12,
+      "bytes": 5592560
+     }
+    },
+    "webMatchesPrev": true,
+    "files": {
+     "materials/moss.png": "b28e1588eea9d50ad4e50dfeed8d6c81a5b9554f54975d2bd3828c2745cc2489",
+     "materials/moss_n.png": "813d74ee30bbd8233dadf180731c841f9e96341fe171c71c87b662af668605da",
+     "materials/moss_r.png": "2cf2a6b7f3cea7beab5eb4e0852601fa2de6fdd350ec704992d2b8a940d55ad4",
+     "atlas/moss.webp": "7174c9eb79de1176352dcff1681e4cb36d146a23cdf7b27328dd1082aaec08ef",
+     "atlas/moss_n.webp": "151842b248cd04ccb78934c4e29ed7aa9f23f217a3dfcb52b2d35e6b090dd290",
+     "atlas/moss_r.webp": "e295899cff21e2d6d8d31c91075b1d1db77ab59bd4aef295e26d2dc696518e01"
+    },
+    "matchesComplete": {
+     "materials/moss.png": true,
+     "atlas/moss.webp": true,
+     "materials/moss_n.png": true,
+     "atlas/moss_n.webp": true,
+     "materials/moss_r.png": true,
+     "atlas/moss_r.webp": true
+    },
+    "specMask": "794b25d21827bc8e644fa366583e449ea4c0dddb19747563f8364477117d29dd"
+   },
+   "flags": {
+    "size": 2048,
+    "dds": {
+     "flags.dds": {
+      "sha256": "be504710747974014491a5ba0a7f9d6fdb52310b44c71cf5dff6f1c44ad65352",
+      "sameAsPrev": true,
+      "mips": 12,
+      "bytes": 2796344,
+      "sameAs143": false
+     },
+     "flags_n.dds": {
+      "sha256": "872d2ca70bed6c65cd196879333700e38f8dc65c20ff0151cf6956731333afe2",
+      "sameAsPrev": true,
+      "mips": 12,
+      "bytes": 5592560,
+      "sameAs143": false,
+      "earlier09": {
+       "sha256": "88f73b988a4c2f40d9eebb79858c00c3153928f77f346588e029b666c84f45c5",
+       "blocks": 349527,
+       "alphaChanged": 0,
+       "normalChanged": 36864
+      }
+     }
+    },
+    "webMatchesPrev": true,
+    "files": {
+     "materials/flags.png": "d9c0ee2e50a058c760a0b655c0a35935574b108c5ea555fed522c1c05de85b2c",
+     "materials/flags_n.png": "bf438422ba7cba8931f4966d75666707da1cc2d1c3879f65bdd9883beb287d1f",
+     "materials/flags_r.png": "08d562543487602e96348d8674530ff143e045eb88dee4a960db556724a30a48",
+     "atlas/flags.webp": "5247301b94296d2be0c2a0cc60a59b1f962d500a1af8de44ba90d1d337f933f8",
+     "atlas/flags_n.webp": "9721809fa19ac3b6f022f970d475b5d3c3c4a52dac229c34fb6cd5b8016d3b91",
+     "atlas/flags_r.webp": "bc79d985b149ec5468c5f0ad053d3e67f97a7c1a6af6223a5bddea9da860bce2"
+    },
+    "matchesComplete": {
+     "materials/flags.png": true,
+     "atlas/flags.webp": true,
+     "materials/flags_n.png": true,
+     "atlas/flags_n.webp": true,
+     "materials/flags_r.png": true,
+     "atlas/flags_r.webp": true
+    },
+    "specMask": "cdcd9899c2043eaf4a821f450b7a1fd522992c38196ee706cbe0be0109bd7628"
+   },
+   "madder": {
+    "size": 2048,
+    "dds": {
+     "madder.dds": {
+      "sha256": "2af4048e3849f62d236a647b7a9d0e181791c42e1b29e4366fdb601f78bcf76a",
+      "sameAsPrev": true,
+      "mips": 12,
+      "bytes": 2796344
+     },
+     "madder_n.dds": {
+      "sha256": "c2c21b800962f4ac7f2d6c794904feac60d0c8947acd541d3d624b6ad54ca3c2",
+      "sameAsPrev": true,
+      "mips": 12,
+      "bytes": 5592560
+     }
+    },
+    "webMatchesPrev": true,
+    "files": {
+     "materials/madder.png": "23f6adb4624032740c25b7343fbad428800f710462b34de47b38268410f00611",
+     "materials/madder_n.png": "aa618fc8339b50996a36085350f691da1ca938c0a7e14194b02eb4e10397487c",
+     "materials/madder_r.png": "355fd72cc67b711a87d4e7dd87907c36f5e5fafe9280ac0740defab2208220f0",
+     "atlas/madder.webp": "139cf23bff4abbd370de56781dce29673c3e2073a2a2d96d284864670d5fc663",
+     "atlas/madder_n.webp": "f32093d77686cd71187a1895d717fef65320060fec02c9df5e48f3ea212630aa",
+     "atlas/madder_r.webp": "22909cc43ad610171b9908175bdbb18c2b7585c3789b3141562a393720d6f47b"
+    },
+    "matchesComplete": {
+     "materials/madder.png": true,
+     "atlas/madder.webp": true,
+     "materials/madder_n.png": true,
+     "atlas/madder_n.webp": true,
+     "materials/madder_r.png": true,
+     "atlas/madder_r.webp": true
+    },
+    "specMask": "b9f8da38f94ef19b0d5965880ac5f638c30739f15a148ffed7dc0b17bd1ed00c"
+   }
+  },
+  "observed": "Opaque native_maps.check outputs matched the preceding version by SHA-256. Existing DDS pairs including standalone leafcards match the preceding Python encoder. The optional mask is newly detected from atlas/city.json, with lossless alpha in the browser and zero changed native threshold decisions in BC3. Pigmented cedar reuses substrate texture storage. Logical finishes change geometry group labels and vertex colour independently of the texture encoder."
+ },
+ "limits": "Representative native checks only. Not a new 44-field inventory, global uniqueness pass, packed game lighting test or proof that current deployed site files use the refreshed fields."
+}

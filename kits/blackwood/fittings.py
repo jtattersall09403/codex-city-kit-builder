@@ -121,7 +121,7 @@ def sign(f):
   for x in (-.258,.258):links(f,x)
   shape=[(-.397,-.167),(0,-.498),(.397,-.167),(.397,.242),(.248,.388),(-.248,.388),(-.397,.242)]
   from heraldry import panel
-  panel(f,shape,'madder','bronze')
+  panel(f,shape,'redcedar','bronze')
 def hood(f):
  f.socket('wall',0,0,0)
  for s in [-1,1]:
@@ -219,7 +219,7 @@ def gauge(f):
  f.box('oak',0,-.037,-.696,.232,.244,4.421,.016)
  for j in range(21):
   z=1.426-j*.208
-  f.box('madder' if j%2 else 'ivory',0,-.169,z,.212,.036,.203)
+  f.box('fired' if j%2 else 'ivory',0,-.169,z,.212,.036,.203)
   f.box('iron',-.052,-.196,z,.104,.026,.018)
  for z in (.969,.037,-1.97):f.box('iron',0,-.095,z,.312,.268,.083,.009)
 def safe(f):

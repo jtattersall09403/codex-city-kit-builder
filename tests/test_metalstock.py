@@ -30,6 +30,36 @@ def closed(v):
     return np.linalg.det(pts[faces]).sum()/6
 
 class CastingTests(unittest.TestCase):
+    def test_leaf_seats(self):
+        import os, streets
+        from unittest.mock import patch
+        from embreex.rtcore_scene import EmbreeScene
+        from embreex.mesh_construction import TriangleMesh
+
+        def distance(v, x, front=True):
+            scene=EmbreeScene()
+            mesh=TriangleMesh(scene,np.ascontiguousarray(v[:,:3].reshape(-1,3,3)))
+            origins=np.array([(a,-1 if front else 1,1.114) for a in x],dtype='f')
+            ray=np.tile([0,1 if front else -1,0],(len(x),1)).astype('f')
+            hit=scene.run(origins,ray,output=1)
+            self.assertTrue(np.all(hit['geomID']>=0))
+            return (hit['tfar']-1)*(1 if front else -1)
+
+        # Interrogate the complete mating surfaces before buried caps disappear.
+        with patch.dict(os.environ,{'KEEP_BURIED':'1'}):
+            for profile in ('game','source'):
+                v,_,_=assembly(streets.leaf,'Leaf',profile)
+                boards=[-.18,-.113,.113,.18]
+                pivots=[-.141,.141]
+                seats=(distance(v['iron'],boards,False)-distance(v['oak'],boards),
+                       distance(v['bronze'],pivots,False)-distance(v['iron'],pivots))
+                for depth in seats:
+                    self.assertTrue(np.all((depth>.002)&(depth<.009)))
+        v,n,links=assembly(streets.leaf,'Leaf')
+        self.assertLessEqual(n,2440)
+        self.assertEqual(len(links[0]),1)
+        self.assertEqual(links,assembly(streets.leaf,'Leaf',lod=1)[2])
+
     def test_hollow(self):
         for style in ('game','source'):
             p=[(0,.123),(.012,.122),(.02,.117)]

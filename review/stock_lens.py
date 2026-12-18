@@ -5,7 +5,7 @@ Run from a prepared site. Each camera is in scaled local metres. Examples
     python src/stock_lens.py OldArc4 ../Arc --eye -1.09 -.655 1.096 --aim .423 .057 .076 --lens 33
     python src/stock_lens.py ashlarlight ../Window --width 640
 
-Opaque, isolated stock only. The camera counts both sides and reports reverse
+Isolated stock. Pass --leafcards for game cutouts. The camera counts both sides and reports reverse
 views. It does not infer placement visibility from a part alone. The comparison
 uses the source PNGs and finish response on the exact assembled triangle buffer.
 """
@@ -54,8 +54,67 @@ def sample(a,uv):
     X,Y=((cell+1)%size).T
     return ((a[y,x]*(1-u)+a[y,X]*u)*(1-v)+(a[Y,x]*(1-u)+a[Y,X]*u)*v).astype('f')
 
-def snapshot(packed,parts,root,eye,aim,lens,width,sun,ambient_samples=8):
-    if 'leafcards' in packed:raise ValueError('Use masked coverage inspection for nonopaque stock')
+def stain_digest(key):
+    import inspect
+    data=[finish.STAINS[key],inspect.getsource(finish.pigment)]
+    return hashlib.sha256(json.dumps(data,sort_keys=True).encode()).hexdigest()
+
+def _mask(root):
+    path=root/'leafcards_a.png'
+    with Image.open(path) as image:
+        if image.mode!='L' or image.size!=(2048,2048):
+            raise ValueError('Expected 2K leaf coverage')
+        coverage=np.asarray(image)[...,None]
+    for row in np.split(coverage,2):
+        for cell in np.split(row,2,axis=1):
+            if not cell.min()<128<=cell.max():
+                raise ValueError('Empty or solid leaf quadrant')
+    return coverage,hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _through(scene,origins,rays,data,d,marked,alpha,stats):
+    """Nearest accepted surface. Advance only holes, retaining original ray distances."""
+    hit=scene.run(origins,rays,output=1)
+    ids=hit['primID']
+    active=np.flatnonzero(hit["geomID"]>=0)
+    active=active[marked[ids[active]]]
+    rejects=depth=0
+    while len(active):
+        tri=ids[active]
+        uv=(data[tri,0,6:]+d[tri,0,6:]*hit['u'][active,None]
+            +d[tri,1,6:]*hit['v'][active,None])
+        active=active[sample(alpha,uv)[:,0]<127.5]
+        if not len(active):break
+        rejects+=len(active)
+        depth+=1
+        if depth>256:raise ValueError('Too many cutout layers on one ray')
+        if depth==1:
+            holes=active
+        # All lens directions are unit length. Use a few local float32 ULPs,
+        # with a 1 micron minimum step, keeping the offset out of AO distances.
+        t=hit['tfar'][active].astype('d')
+        r=rays[active]
+        p=origins[active]+t[:,None]*r
+        eps=np.maximum(1.e-6,4*np.finfo('f').eps*np.max(np.abs(p),axis=1))
+        start=np.ascontiguousarray(p+eps[:,None]*r,dtype='f')
+        nxt=scene.run(start,r,output=1)
+        for field in ('primID','geomID','u','v'):
+            hit[field][active]=nxt[field]
+        hit['tfar'][active]=nxt['tfar']+t+eps
+        active=active[nxt["geomID"]>=0]
+        active=active[marked[ids[active]]]
+    stats['rays']=stats.get('rays',0)+len(rays)
+    stats['discarded']=stats.get('discarded',0)+rejects
+    stats['maxDepth']=max(stats.get('maxDepth',0),depth)
+    for name,count in [('holes',len(holes) if depth else 0),
+                       ('throughToSurface',int((hit['geomID'][holes]>=0).sum()) if depth else 0)]:
+        stats[name]=stats.get(name,0)+count
+    return hit
+
+
+def snapshot(packed,parts,root,eye,aim,lens,width,sun,ambient_samples=8,*,masked=False):
+    cards='leafcards' in packed
+    if cards and not masked:raise ValueError('Use masked coverage inspection for nonopaque stock')
     if not 32<=width<=2048 or lens<=0 or not 1<=ambient_samples<=64:raise ValueError('Camera range')
     height=width*3//4
     names=list(packed)
@@ -69,7 +128,13 @@ def snapshot(packed,parts,root,eye,aim,lens,width,sun,ambient_samples=8):
     mesh=TriangleMesh(scene,np.ascontiguousarray(data[:,:,:3]))
     rays=camera(eye,aim,lens,width,height)
     origins=np.tile(np.array(eye,dtype='f'),(len(rays),1))
-    hits=scene.run(origins,rays,output=1)
+    if cards:
+        alpha,mask_sha=_mask(root)
+        marked=groups==names.index('leafcards')
+        probes={k:{} for k in ('primary','sun','ambient')}
+        def trace(o,r,kind):
+            return _through(scene,o,r,data,d,marked,alpha,probes[kind])
+    hits=trace(origins,rays,'primary') if cards else scene.run(origins,rays,output=1)
     keep=hits['geomID']>=0
     if not keep.any():raise ValueError('Empty framing')
     ids=hits['primID'][keep]
@@ -83,7 +148,8 @@ def snapshot(packed,parts,root,eye,aim,lens,width,sun,ambient_samples=8):
     origin=np.ascontiguousarray(p[:,:3]+normal[ids]*towards*.00016)
     sun=unit(np.asarray(sun,dtype='f'))
     if not sun.any():raise ValueError('Missing sun direction')
-    lit=scene.run(origin,np.tile(sun,(len(p),1)))<0
+    direct=np.tile(sun,(len(p),1))
+    lit=trace(origin,direct,'sun')['geomID']<0 if cards else scene.run(origin,direct)<0
     # Finite-range cosine hemisphere. Stable screen-space noise for A/B views.
     rng=np.random.default_rng(109)
     angle=rng.uniform(0,2*np.pi,len(p)).astype('f')
@@ -91,7 +157,8 @@ def snapshot(packed,parts,root,eye,aim,lens,width,sun,ambient_samples=8):
     for j in range(ambient_samples):
         u=(j+.5)/ambient_samples
         ray=N*np.sqrt(1-u)+(T*np.cos(angle)[:,None]+B*np.sin(angle)[:,None])*np.sqrt(u)
-        step=scene.run(origin,np.ascontiguousarray(ray,dtype='f'),output=1)
+        ray=np.ascontiguousarray(ray,dtype='f')
+        step=trace(origin,ray,'ambient') if cards else scene.run(origin,ray,output=1)
         ambient+=np.where(step['geomID']<0,1,np.clip(step['tfar']/.48,0,1))
         angle+=2.399963
     ao=.25+.75*ambient[:,None]/ambient_samples
@@ -100,13 +167,19 @@ def snapshot(packed,parts,root,eye,aim,lens,width,sun,ambient_samples=8):
     materials={}
     for g in np.unique(groups[ids]):
         key=names[g]
-        base,ts,hashes=maps(root,key)
+        base,ts,hashes=maps(root,finish.substrate(key))
         materials[key]=hashes
         which=groups[ids]==g
         uv=p[which,6:8]
         colour[which]=(sample(base,uv)/255)**2.2
+        if key in finish.STAINS:
+            uv3=data[ids[which],:,6:8].reshape(-1,2)
+            rgb=finish.pigment(key,uv3).reshape(-1,3,3)
+            u,v=hits['u'][keep][which],hits['v'][keep][which]
+            colour[which]*=np.einsum('ij,ijk->ik',np.stack([1-u-v,u,v],1),rgb)
         slope=sample(ts,uv)/127.5-1
-        slope[:,:2]*=finish.profiles[key].normal
+        response='leaf' if key=='leafcards' else finish.substrate(key)
+        slope[:,:2]*=finish.profiles[response].normal
         mapped[which]=unit(T[which]*slope[:,0:1]+B[which]*slope[:,1:2]+N[which]*slope[:,2:3])
     def shade(norm,albedo):
         sky=(.5+.5*norm[:,2:3])*[.19,.25,.34]+[.165,.15,.136]
@@ -118,6 +191,8 @@ def snapshot(packed,parts,root,eye,aim,lens,width,sun,ambient_samples=8):
     counts=np.bincount(ids,minlength=len(data))
     triangles=np.flatnonzero(counts)
     back=np.bincount(owners[ids[reverse]],minlength=len(parts))
+    if cards:
+        cardback=np.bincount(owners[ids[reverse&marked[ids]]],minlength=len(parts))
     exposed=[]
     for f in np.unique(owners[triangles]):
         selected=triangles[owners[triangles]==f]
@@ -129,10 +204,16 @@ def snapshot(packed,parts,root,eye,aim,lens,width,sun,ambient_samples=8):
                         peak=[names[groups[peak]],int(peak-first[groups[peak]])],
                         largestDiscMM=round(float(diam[large])*1000,2),
                         largest=[names[groups[large]],int(large-first[groups[large]])]))
+        if cards:
+            exposed[-1].update(maskedReversePixels=int(cardback[f]),opaqueReversePixels=int(back[f]-cardback[f]))
     report=dict(eye=list(map(float,eye)),aim=list(map(float,aim)),sun=sun.tolist(),lens=lens,width=width,
                 height=height,ambientSamples=ambient_samples,covered=int(len(ids)),reverse=int(reverse.sum()),
-                materials=materials,exposed=sorted(exposed,key=lambda r:-r['pixels']),
+                materials=materials,pigments={k:stain_digest(k) for k in materials if k in finish.STAINS},exposed=sorted(exposed,key=lambda r:-r['pixels']),
                 note='Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only.')
+    if cards:
+        report.update(maskedPixels=int(marked[ids].sum()),maskedReverse=int(cardback.sum()),
+                      opaqueReverse=int(reverse.sum()-cardback.sum()),alphaSHA256=mask_sha,
+                      cutout=probes,note='Isolated two-sided source geometry. Native repeat bilinear alpha >= 0.5 on primary, sun and ambient rays. Reverse includes masked backs. Disc size measures the full supporting triangle. No alpha mipmaps or game compression.')
     return Image.fromarray(result),report
 
 def run(args):
@@ -140,14 +221,18 @@ def run(args):
     lib=stock_inventory.registry(site,site,args.zone)
     meta=json.loads(Path('materials/index.json').read_bytes())
     finishes=json.loads(Path('plans/finishes.json').read_bytes())
-    fab,digest,total=stock_pack.replay(lib[args.key],args.zone,args.key,args.lod,args.profile,meta,finishes)
+    import leaf_transfer
+    if args.leafcards and args.profile!='game':raise ValueError('Cutout stock requires game profile')
+    with leaf_transfer.bindings(args.leafcards):
+        if args.leafcards:meta['leafcards']=[1.]
+        fab,digest,total=stock_pack.replay(lib[args.key],args.zone,args.key,args.lod,args.profile,meta,finishes)
     packed,variant=stock_pack.scale_mesh(fab.packed,args.scale)
     v=np.concatenate([v[:,:3] for v,ids in packed.values()])
     lo,hi=v.min(0),v.max(0)
     aim=args.aim if args.aim is not None else .5*(lo+hi)
     eye=args.eye if args.eye is not None else aim+unit(np.array([.34,-1.,.22]))*np.linalg.norm(hi-lo)*(.64+args.lens/26)
-    frame,report=snapshot(packed,fab.parts,site/'materials',eye,aim,args.lens,args.width,args.sun,args.samples)
-    report.update(profile=args.profile,zone=args.zone,lod=args.lod,key=args.key,scale=args.scale,mesh=digest,geometry=variant,triangles=total)
+    frame,report=snapshot(packed,fab.parts,site/'materials',eye,aim,args.lens,args.width,args.sun,args.samples,masked=args.leafcards)
+    report.update(profile=args.profile,zone=args.zone,lod=args.lod,key=args.key,scale=args.scale,mesh=digest,owners=stock_pack.owner_digest(fab),geometry=variant,triangles=total)
     args.out.mkdir(exist_ok=False,parents=True)
     path=args.out/'view.jpg'
     frame.save(path,quality=95,subsampling=0)
@@ -169,4 +254,5 @@ if __name__=='__main__':
     cli.add_argument('--lod',type=int,choices=(0,1),default=0)
     cli.add_argument('--width',type=int,default=640)
     cli.add_argument('--samples',type=int,default=8)
+    cli.add_argument('--leafcards',action='store_true',help='Use prepared game leafcards and native coverage')
     run(cli.parse_args())

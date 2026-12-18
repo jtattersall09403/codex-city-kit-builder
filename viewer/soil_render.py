@@ -95,6 +95,17 @@ class Coats:
         return colors,slots
 
     def attach(self,key,mesh,rows,groups,make_material):
+        import finish
+        if any(m in finish.STAINS for m,_,_ in groups):
+            colors=np.ones((len(rows),4),dtype=np.float32)
+            start=0
+            for m,_,n in groups:
+                if m in finish.STAINS:
+                    colors[start:start+n,:3]=finish.pigment(m,rows[start:start+n,6:8])
+                start+=n
+            attr=mesh.color_attributes.new(name='Pigment',type='FLOAT_COLOR',domain='CORNER')
+            attr.data.foreach_set('color',colors.ravel())
+            del colors
         presets = self.by_piece.get(key,{'clean'})
         pristine = 'clean' in presets
         if pristine:

@@ -1,3 +1,4 @@
+import settled_flags
 from fabric import *
 
 def causeway(f):
@@ -48,4 +49,4 @@ def viaduct(f):
  f.box('oldstone',0,0,-.42,5.795,6.4,.681,.012,True)
  for i in range(8):
   for j in range(11):
-   f.box('basalt' if i%5 else 'damp',(j-5)*.486,(i-3.5)*.8,-.063,.478,.795,.123,.009)
+   f.box('basalt' if i%5 else ('damp' if f.lod else settled_flags.single('damp')),(j-5)*.486,(i-3.5)*.8,-.063,.478,.795,.123,.009)

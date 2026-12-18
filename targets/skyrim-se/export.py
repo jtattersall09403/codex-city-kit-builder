@@ -1,6 +1,6 @@
 """Build portable SSE meshes into a fresh output folder.
 
-Default mode writes the full clean construction kit with the v1 protocol.
+Clean, bare stock uses protocol v1. Stained parts use v3 for the whole file.
 SOILING=1 writes only requested placement variants. Use --estimate first
 for a metadata-only forecast or --estimate-indexed to measure vertex sharing.
 Neither estimate writes meshes. Set SOIL_PLAN to select a recipe.
@@ -47,8 +47,12 @@ def soil_strength():
  return soiling.strength()
 
 def vertex_rgb(key,material,rows,preset):
+ if preset=='clean':
+  if material not in finish.STAINS:return np.full((len(rows),3),255,'u1')
+  return np.rint(finish.pigment(material,rows[:,6:8])*255.).astype('u1')
  soiling=soil_recipe()
  rgb=soiling.rgb(material,rows[:,:3],rows[:,3:6],local_bounds(key),preset,soil_strength(),key=key)
+ if material in finish.STAINS:rgb=rgb*finish.pigment(material,rows[:,6:8])
  if (rgb.shape!=(len(rows),3) or not np.isfinite(rgb).all()
      or np.any(rgb<0) or np.any(rgb>1)):
   raise ValueError(('Invalid linear vertex colour',key,material,preset))
@@ -98,7 +102,7 @@ def bake(key,scale,distant,preset="clean"):
    minuv=min(minuv,pack_uv(uv,key,atlas=m=="leafcards"))
    color=None
    keyed=wedge_key(piece)
-   if preset=='clean':
+   if preset=='clean' and m not in finish.STAINS:
     verts,index=np.unique(keyed,axis=0,return_inverse=True)
    else:
     # Sample in unscaled local metres, preserving the v1 index order.
@@ -111,9 +115,14 @@ def bake(key,scale,distant,preset="clean"):
  if not parts:return
  data=io.BytesIO()
  def num(v):data.write(struct.pack('<I',v))
+ mixed=any(m in finish.STAINS for m,_,_,_ in parts)
  num(len(parts))
  for m,v,t,color in parts:
-  surface_header(data,m);num(len(v));num(len(t)//3)
+  surface_header(data,m)
+  if mixed:
+   tex=finish.substrate(m).encode('ascii')
+   num(len(tex));data.write(tex);num(int(color is not None))
+  num(len(v));num(len(t)//3)
   for a in [v[:,:3],v[:,6:],v[:,3:6]]:data.write(a.tobytes())
   if color is not None:data.write(color.tobytes())
   data.write(t.tobytes())
@@ -121,13 +130,13 @@ def bake(key,scale,distant,preset="clean"):
  target=slug(key,scale,preset)+('_lod_0' if distant else '')
  out.mkdir(parents=True,exist_ok=True)
  path=out/(target+'.nif')
- subprocess.run([str(writer),str(path),"--finish-v1" if preset=="clean" else "--finish-v2"],check=True,input=data.getvalue())
+ subprocess.run([str(writer),str(path),"--finish-v3" if mixed else "--finish-v1" if preset=="clean" else "--finish-v2"],check=True,input=data.getvalue())
  raw=path.read_bytes();n=Nif(raw);c=collision(raw);b=bounds(raw)
  assert n.bsver==100 and n.types[0]=='BSFadeNode' and n.types.count('BSTriShape')==len(parts)
  assert len(c.tris)==12*len(boxes),(key,len(c.tris),len(boxes),c.skipped)
  for mat,_,_,_ in parts:
   for ext in ['.dds','_n.dds']:
-   assert ('textures\\Argonia\\Gideon\\'+mat+ext).encode() in raw
+   assert ('textures\\Argonia\\Gideon\\'+finish.substrate(mat)+ext).encode() in raw
  pts=np.concatenate(points)
  assert np.allclose(b['lo'],pts.min(0),atol=.075) and np.allclose(b['hi'],pts.max(0),atol=.075)
  return [target,len(parts),sum(len(v) for _,v,_,_ in parts),sum(len(t)//3 for _,_,t,_ in parts),len(c.tris),minuv,len(raw)]
@@ -183,16 +192,18 @@ def estimate(variants,indexed=False):
  # an estimate based on the existing clean export, including shape names.
  @lru_cache(None)
  def geometry(key):
-  info=model_data()['pieces'][key];total=vertices=0
+  info=model_data()['pieces'][key];total=vertices=stained=0
   for level,ratio in enumerate((1.20,2.30)):
    parts=info[str(level)]
    if not parts:continue
    total+=258
    if not level and info['hulls']:total+=452+136*len(info['hulls'])
    for m,offset,n in parts:
+    previous=vertices
     total+=362*((n+59999)//60000)+2*n
     if not indexed:
      vertices+=n*ratio/3
+     if m in finish.STAINS:stained+=vertices-previous
      continue
     rows=source(level)[offset//32:offset//32+n]
     for first in range(0,n,60000):
@@ -202,10 +213,11 @@ def estimate(variants,indexed=False):
      g[g==0]=0
      keyed=wedge_key(g)
      vertices+=len(np.unique(keyed.view('V'+str(keyed.shape[1]*keyed.itemsize))))
-  return total,vertices
+    if m in finish.STAINS:stained+=vertices-previous
+  return total,vertices,stained
  def size(key,painted):
-  fixed,vertices=geometry(key)
-  return fixed+vertices*(32 if painted else 28)
+  fixed,vertices,stained=geometry(key)
+  return fixed+vertices*28+4*(vertices if painted else stained)
  unique={slug(k,s):k for k,s,p in variants.values()}
  clean=sum(size(k,False) for k in unique.values())
  total=sum(size(k,p!='clean') for k,s,p in variants.values())
@@ -215,6 +227,10 @@ def estimate(variants,indexed=False):
              estimatedOverheadPercent=round((total/clean-1)*100,2) if clean else 0.)
 
 def run(*,estimate_only=False,indexed=False):
+ import leaf_transfer
+ with leaf_transfer.bindings(leaf_transfer.enabled(model_data())):
+  return _run(estimate_only=estimate_only,indexed=indexed)
+def _run(*,estimate_only=False,indexed=False):
  soiled=os.environ.get('SOILING','0')=='1'
  variants,refs=plan(soiled)
  if estimate_only or indexed or soiled:print(json.dumps(estimate(variants,indexed)),flush=True)
@@ -223,11 +239,20 @@ def run(*,estimate_only=False,indexed=False):
  with open('Review/readback.csv','w') as stream:
   strength=soil_strength() if soiled else 1.
   report=strength!=1
-  w=csv.writer(stream);w.writerow(['mesh','shapes','vertices','tris','collisionTris','minHalfUVArea2','bytes']+(['soilStrength'] if report else []))
+  cards='leafcards' in model_data()['surfaces']
+  if cards:
+   from packcheck import decode
+   decode.cache_clear()
+  w=csv.writer(stream);w.writerow(['mesh','shapes','vertices','tris','collisionTris','minHalfUVArea2','bytes']+(['soilStrength'] if report else [])+(['cutoutTris'] if cards else []))
   for k,s,preset in variants.values():
    for l in [0,1]:
     r=bake(k,s,l,preset)
-    if r:w.writerow(r+([0. if preset=='clean' else strength] if report else []))
+    if not r:continue
+    n=sum(v//3 for m,i,v in model_data()['pieces'][k][str(l)] if m=='leafcards')
+    if n:
+     verts=decode(out/(r[0]+'.nif'))[0]['leafcards']
+     if len(verts)!=3*n:raise ValueError((k,l,'mask count changed'))
+    w.writerow(r+([0. if preset=='clean' else strength] if report else [])+([n] if cards else []))
    stream.flush()
  Path('survey/placements.json').write_text(json.dumps(refs,separators=(',',':')))
  print(len(refs),'refs',len(variants),'statics before LOD')

@@ -30,7 +30,7 @@ HERE = Path(__file__).resolve().parent
 if HERE.name == 'review' and (HERE.parent/'kits/core').is_dir():
     sys.path.insert(0, str(HERE.parent/'kits/core'))
 import relief
-from dependencies import finish_inputs
+from dependencies import finish_inputs,source_name
 from scene_dependencies import digest, file_hash, script_path
 
 VIEWS = ('grey', 'finished', 'grazing', 'underside')
@@ -75,9 +75,12 @@ def stock_surface(materials, name, common, profiles):
         raise ValueError('Invalid material name')
     files = {}
     missing = []
-    names = [name, name+'_n', name+'_r']
+    stem = source_name(name,profiles)
+    names = [stem, stem+'_n', stem+'_r']
     if name == 'silt':
         names.append('earth')
+    if name=='leafcards':
+        names.append('leafcards_a')
     for stem in names:
         path = materials/(stem+'.png')
         if not path.is_file():

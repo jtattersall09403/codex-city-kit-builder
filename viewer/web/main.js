@@ -235,6 +235,19 @@ function geometry(k,arr,level=0,source=model){
  const data=new T.InterleavedBuffer(arr.vertices||new Float32Array(arr,groups[0][1],len*8),8);
  if(arr.index)g.setIndex(new T.BufferAttribute(arr.index,1));
  for(const [name,size,offset] of [['position',3,0],['normal',3,3],['uv',2,6]])g.setAttribute(name,new T.InterleavedBufferAttribute(data,size,offset));
+ // Only coloured surfaces read this attribute, including indexed room geometry.
+ for(const [mat] of groups){
+  const tint=materials[mat]?.userData.stain;
+  if(!tint)continue;
+  const rgb=new Uint8Array(3*data.count);
+  for(let i=0;i<data.count;i++){
+   const u=data.array[i*8+6]*2*Math.PI,v=data.array[i*8+7]*2*Math.PI;
+   const wear=(.5-.41*Math.cos(u)-.09*Math.cos(3*u+v))**2;
+   for(let j=0;j<3;j++)rgb[3*i+j]=Math.round(tint.deep[j]+(tint.worn[j]-tint.deep[j])*wear);
+  }
+  g.setAttribute('color',new T.BufferAttribute(rgb,3,true));
+  break;
+ }
  let i=0;for(const [mat,offset,n] of groups){g.addGroup(i,n,Object.keys(materials).indexOf(k==='Water'?'tidal':mat));i+=n}
  return g
 }
@@ -286,13 +299,19 @@ async function init(){
  $('progress').textContent='Setting the light';
  const response=await fetch('response.json').then(r=>r.json());
  for(const name of new Set([...Object.keys(m.surfaces),...Object.keys(response)])){
-  const p=response[name];
+  const tint=m.surfaces[name]?.[3];
+  const p=response[tint?.substrate||name];
   materials[name]=new T.MeshPhysicalMaterial({
-   normalScale:new T.Vector2(p.normal,p.normal),
+   vertexColors:!!tint?.substrate,normalScale:new T.Vector2(p.normal,p.normal),
    // The dark wrought iron atlas includes oxidised scale. Retain a diffuse
    // response in shaded webs and collars under the browser's single sky.
    roughness:1,metalness:name==='iron' ? p.metal*.6 : p.metal,specularIntensity:2*p.specular
   });
+  if(tint?.substrate)materials[name].userData.stain=tint;
+ }
+ if(materials.leafcards){
+  materials.leafcards.side=T.DoubleSide;
+  materials.leafcards.alphaTest=.5;
  }
  materials.amber.emissive.setHex(0xff9949);materials.amber.emissiveIntensity=.94;
  materials.tidal=new T.MeshStandardMaterial({color:0x13292c,normalScale:new T.Vector2(.19,.14),roughness:.17,metalness:.19});

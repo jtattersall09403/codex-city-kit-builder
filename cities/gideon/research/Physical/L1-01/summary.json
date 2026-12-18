@@ -1,0 +1,512 @@
+{
+ "meshEvidence": {
+  "L1-13 different mesh": 20,
+  "L1-13 named mesh": 4,
+  "L1-13 unavailable": 1,
+  "L1-14 other piece": 5,
+  "L1-14 different mesh": 4
+ },
+ "siteWorkSHA": "226e1b42cf63d440f89e06c1de6742c7dec7f8e8a961b4985f63fb0a8bf659df",
+ "scope": "Unresolved stock checklist. No automatic approvals or exceptions. Related review IDs are suggested reading, not transferable coverage.",
+ "witnessColumns": [
+  "family",
+  "operator",
+  "millimetres",
+  "material",
+  "triangle",
+  "side",
+  "aim",
+  "eye"
+ ],
+ "recipe": {
+  "atlas": "e4b5193d20316238f84c93be021c4584fc04207f935c6d1388248984e12b7650",
+  "chunkTriangles": 20000,
+  "columns": [
+   "faces",
+   "features",
+   "longEdges",
+   "flatDiscs",
+   "facetCandidates",
+   "degenerateFaces",
+   "nonManifoldEdges",
+   "longest",
+   "diameter",
+   "shapeTouches",
+   "firstTriangle"
+  ],
+  "jobs": 1168,
+  "kernel": "ed90f667c06e209b640f36949136c9cc19e5e5c117df93e61f82b61bb2aef1c1",
+  "leafcards": true,
+  "profile": "game",
+  "recipe": "d3f697a33073be825f44bfbfcf269b410fb42d9cb23aebd5e622aea81a406465",
+  "schema": 2
+ },
+ "disposition": "3638e8ecd618b23846cdbbd0e4f2e7bb55c470c83168feb2aa1c33bb17c29af9",
+ "coverage": {
+  "jobs": 1168,
+  "exterior0": 3740,
+  "variants": 1758,
+  "exterior1": 3740,
+  "room0": 627,
+  "room1": 627
+ },
+ "methods": 174,
+ "relatedMethods": 103,
+ "checks": {
+  "exterior0_wholeGeometrySameScopes": 2,
+  "repeatVariants": 1301,
+  "reachableVariants": 1666,
+  "maskedVariants": 191,
+  "collapsedVariants": 0,
+  "exterior1_wholeGeometrySameScopes": 414,
+  "room0_wholeGeometrySameScopes": 0,
+  "room1_wholeGeometrySameScopes": 7,
+  "queue_reachable|repeat": 1260,
+  "queue_reachable": 307,
+  "queue_reachable|masked|repeat": 41,
+  "queue_reachable|masked": 58,
+  "queue_masked": 92
+ },
+ "totals": {
+  "familyVariantPairs": 86485,
+  "pairsWithLensPixels": 0,
+  "pairsWithReachable": 76924,
+  "pairsWithoutMethodHint": 48199,
+  "noSurvivingTriangles": 546
+ },
+ "uniqueFamilies": {
+  "repeat from installed viewpoints": 46516,
+  "inspect surface and highlight": 52013,
+  "verify alpha coverage": 215
+ },
+ "material": {
+  "summary": {
+   "details": 8580,
+   "observedViews": 0,
+   "missingViews": 34320,
+   "measuredBindings": 9060,
+   "bindings": 9060,
+   "unmeasuredBindings": 0
+  },
+  "status": {
+   "finish changed": 1,
+   "geometry changed": 3
+  },
+  "register": "98172dbd7f619259d224745531ebecae3dc6e879c883cab115a7a0c30e6bcf4e",
+  "log": "059a9479734c553113509f4cba41af3e6440a31b11152ba3ccc8686ce7b88733"
+ },
+ "lens": [
+  {
+   "file": "/workspace/Gideon/Review/Physical/L1-01/view.json",
+   "image": "6d938323596c957e1b369ebb28181ac270c1f981d554852c92bc02838b8da359",
+   "status": "unmatched",
+   "groups": 20
+  }
+ ],
+ "reviews": {
+  "L1-01": {
+   "title": "Trace exposed defects to shared constructors",
+   "state": "absent",
+   "receipt": null,
+   "scanDifferent": [],
+   "scanUnchecked": [],
+   "replay": null,
+   "evidence": [],
+   "replayEvidence": [],
+   "remaining": "Reconcile both sweeps and investigate exposed risks on the largest floors, hipped roofs and returns. Keep masked and placement evidence separate."
+  },
+  "L1-02": {
+   "title": "Finish projecting stone, returns and lintels",
+   "state": "current",
+   "receipt": "0fb9be9b21b2acb206c4c00eaf725ddf552538349f5ce29064540050cad3caf1",
+   "scanDifferent": [],
+   "scanUnchecked": [],
+   "replay": null,
+   "evidence": [
+    "Review/Physical/L1-02/Leak.jpg",
+    "Review/Physical/L1-02/Steps.jpg",
+    "Review/Physical/L1-02/ashlarlight-Player.png",
+    "Review/Physical/L1-02/ashlarlight-Return.png",
+    "Review/Physical/L1-02/camera.log",
+    "Review/Physical/L1-02/exact.log",
+    "Review/Physical/L1-02/explain.log",
+    "Review/Physical/L1-02/export.log",
+    "Review/Physical/L1-02/ledge.jpg",
+    "Review/Physical/L1-02/nose.json",
+    "Review/Physical/L1-02/packed_check.json",
+    "Review/Physical/L1-02/pad.jpg",
+    "Review/Physical/L1-02/pads.log",
+    "Review/Physical/L1-02/proof.log",
+    "Review/Physical/L1-02/review.jpg",
+    "Review/Physical/L1-02/test.log",
+    "Review/Physical/L1-02/uvsite.log"
+   ],
+   "replayEvidence": [],
+   "remaining": "Recheck under wet light, inspect the rolled jamb and arch transitions for highlight breaks. Confirm the bed, back and cheeks at every protected stair placement."
+  },
+  "L1-03": {
+   "title": "Break up pins and peened studs",
+   "state": "replayed",
+   "receipt": "109f489c657a104110d07fad3a1fe0c073be500903375dd7a6dc26c60fe284e7",
+   "scanDifferent": [],
+   "scanUnchecked": [],
+   "replay": "6f233a6d99b375c094c940f1c035dfbdfbcb67670255eb87b632a3a03e7256d0",
+   "evidence": [
+    "Review/Physical/L1-03/Curve0MarkCup.jpg",
+    "Review/Physical/L1-03/Curve1MarkSail.jpg",
+    "Review/Physical/L1-03/FineMarkSail.jpg",
+    "Review/Physical/L1-03/HammerIron.jpg",
+    "Review/Physical/L1-03/NativeVine.jpg",
+    "Review/Physical/L1-03/SmallGrey.jpg",
+    "Review/Physical/L1-03/cast139.jpg",
+    "Review/Physical/L1-03/check2.log",
+    "Review/Physical/L1-03/chord.log",
+    "Review/Physical/L1-03/complete.log",
+    "Review/Physical/L1-03/cov16.log",
+    "Review/Physical/L1-03/fam.log",
+    "Review/Physical/L1-03/final2.log",
+    "Review/Physical/L1-03/joinproof.log",
+    "Review/Physical/L1-03/nifs.log",
+    "Review/Physical/L1-03/rolled.log",
+    "Review/Physical/L1-03/rose138.jpg",
+    "Review/Physical/L1-03/shop.json",
+    "Review/Physical/L1-03/tests2.log",
+    "Review/Physical/L1-03/third.jsonl",
+    "Review/Physical/L1-03/wire142.jpg"
+   ],
+   "replayEvidence": [
+    "Review/Physical/L1-03/L1-03.json"
+   ],
+   "remaining": "Recheck the small taper silhouette under a moving specular light and compare the precise shadow on adjoining planks in the target renderer. Retest shop brackets where drains meet the bearing."
+  },
+  "L1-04": {
+   "title": "Check continuous timber knees",
+   "state": "changed",
+   "receipt": "5745078805b950512f8f15840dee6e5ba1733d365cce26c3b4c51fafdc3a8dd4",
+   "scanDifferent": [
+    "src/worked.py"
+   ],
+   "scanUnchecked": [],
+   "replay": null,
+   "evidence": [
+    "Review/Physical/L1-04/check142new.json",
+    "Review/Physical/L1-04/check142old.json",
+    "Review/Physical/L1-04/guarded.log",
+    "Review/Physical/L1-04/hoist138.jpg",
+    "Review/Physical/L1-04/knee138.jpg",
+    "Review/Physical/L1-04/knees.log"
+   ],
+   "replayEvidence": [],
+   "remaining": "Observe the final switch during motion and inspect the underside under warm lamplight."
+  },
+  "L1-05": {
+   "title": "Work broad board edges and end grain",
+   "state": "changed",
+   "receipt": "fd8ca76bee6ee730c9a2d2a40904586ea2be404cfbb191c01ffa49ab639816f8",
+   "scanDifferent": [
+    "src/worked.py"
+   ],
+   "scanUnchecked": [],
+   "replay": null,
+   "evidence": [
+    "Review/Physical/L1-05/bearing.log",
+    "Review/Physical/L1-05/check142new.json",
+    "Review/Physical/L1-05/check142old.json",
+    "Review/Physical/L1-05/glint139.jpg",
+    "Review/Physical/L1-05/guarded.log",
+    "Review/Physical/L1-05/plate139.jpg",
+    "Review/Physical/L1-05/spec.log",
+    "Review/Physical/L1-05/worktop139.jpg"
+   ],
+   "replayEvidence": [],
+   "remaining": "Assess final highlight strength beside warm lamps and on rain-darkened rails. Recheck compressed end grain during motion."
+  },
+  "L1-06": {
+   "title": "Calibrate warm and grey wood",
+   "state": "changed",
+   "receipt": "79c886bdcf23d1064cd283c78108027c74b063e5fd72e971cb49cf4b82928495",
+   "scanDifferent": [
+    "src/worked.py",
+    "src/finish.py"
+   ],
+   "scanUnchecked": [],
+   "replay": null,
+   "evidence": [
+    "Review/Physical/L1-06/check142new.json",
+    "Review/Physical/L1-06/check142old.json",
+    "Review/Physical/L1-06/correlation.json",
+    "Review/Physical/L1-06/finish.json",
+    "Review/Physical/L1-06/silver139.jpg",
+    "Review/Physical/L1-06/stream138.jpg"
+   ],
+   "replayEvidence": [],
+   "remaining": "Compare final wet quay exposure and shop counter glare in the target renderer. Revisit any more silvered members at site stage."
+  },
+  "L1-07": {
+   "title": "Bed iron fittings in graded stone",
+   "state": "current",
+   "receipt": "d847d5c986e41c3152bb6ee62ad70eab8d784b1610613d29734d431b5d77446d",
+   "scanDifferent": [],
+   "scanUnchecked": [],
+   "replay": null,
+   "evidence": [
+    "Review/Physical/L1-07/bed138.jpg",
+    "Review/Physical/L1-07/check142new.json",
+    "Review/Physical/L1-07/check142old.json",
+    "Review/Physical/L1-07/rounds138.jpg",
+    "Review/Physical/L1-07/seats.log",
+    "Review/Physical/L1-07/world.json"
+   ],
+   "replayEvidence": [],
+   "remaining": "Check contact against the assembled replacement paving and water flow at steep turns."
+  },
+  "L1-08": {
+   "title": "Vary kerb and channel stone",
+   "state": "current",
+   "receipt": "4e821c1ce57af2ec1528b637be658d1b9c9ffe827511a5856578c266090687af",
+   "scanDifferent": [],
+   "scanUnchecked": [],
+   "replay": null,
+   "evidence": [
+    "Review/Physical/L1-08/FinalReturn.jpg",
+    "Review/Physical/L1-08/slope.log",
+    "Review/Physical/L1-08/world.json"
+   ],
+   "replayEvidence": [],
+   "remaining": "At assembly review examine the 58 shared misses and 288 height discrepancies over 160 mm at overlapping routes. Final clearance needs the full walking mesh."
+  },
+  "L1-09": {
+   "title": "Separate wet crowns from drained paving",
+   "state": "replayed",
+   "receipt": "020fc126d8b00cd22fc01d5219ae8032232809744253c41cc546bba0a0edf162",
+   "scanDifferent": [],
+   "scanUnchecked": [],
+   "replay": "5e3f6810706e48e6d6c3da41c41f97dac3ddb255d23c5cc39ff3eeffb62473a5",
+   "evidence": [
+    "Review/Physical/L1-09/aggregate.json",
+    "Review/Physical/L1-09/check142new.json",
+    "Review/Physical/L1-09/check142old.json",
+    "Review/Physical/L1-09/crown.jpg",
+    "Review/Physical/L1-09/film.json",
+    "Review/Physical/L1-09/flags.png",
+    "Review/Physical/L1-09/setts.png",
+    "Review/Physical/L1-09/wet_phase.log",
+    "Review/Physical/L1-09/wet_probe.log"
+   ],
+   "replayEvidence": [
+    "Review/Physical/L1-09/focus.log"
+   ],
+   "remaining": "Inspect wet highlights and water escape on installed grades in game."
+  },
+  "L1-10": {
+   "title": "Fit individual fired tiles and flags",
+   "state": "replayed",
+   "receipt": "370660e332fc58cb4a5af8d3d4a7d56ebee053354d6d8172b2c4fd18ad3fa339",
+   "scanDifferent": [],
+   "scanUnchecked": [],
+   "replay": "0f3ac90cc37b8fe6191674e612648c5f703ab09d465d8af5dfe245212cd9f621",
+   "evidence": [
+    "Review/Physical/L1-10/Shadow.png",
+    "Review/Physical/L1-10/WestDispatch.jpg",
+    "Review/Physical/L1-10/check142new.json",
+    "Review/Physical/L1-10/check142old.json",
+    "Review/Physical/L1-10/datum.log",
+    "Review/Physical/L1-10/export.json",
+    "Review/Physical/L1-10/fired139.jpg",
+    "Review/Physical/L1-10/form139.jpg",
+    "Review/Physical/L1-10/heads.log",
+    "Review/Physical/L1-10/heights.log",
+    "Review/Physical/L1-10/pattern.log",
+    "Review/Physical/L1-10/pavers.log",
+    "Review/Physical/L1-10/shadow.log",
+    "Review/Physical/L1-10/supported.log",
+    "Review/Physical/L1-10/test.log",
+    "Review/Physical/L1-10/tiles139.jpg"
+   ],
+   "replayEvidence": [
+    "Review/Physical/L1-10/L1-10.json"
+   ],
+   "remaining": "Check the new phases under wet light. Inspect short returns by the steps and posts, retain supported edge coverage and check contact with adjoining surfaces on the entire floor."
+  },
+  "L1-11": {
+   "title": "Separate dirt from wear and moisture",
+   "state": "replayed",
+   "receipt": "89960be5f13f0f41f4f4d609b8de48fe93d367641a09af8fee247e16e2f1c71a",
+   "scanDifferent": [],
+   "scanUnchecked": [],
+   "replay": "7d74e7d45ba8b955b29f3f77496119b900b34e5c6921cd7c203d5eea300cac28",
+   "evidence": [
+    "Review/Physical/L1-11/check142seams.json",
+    "Review/Physical/L1-11/check142variants142.json",
+    "Review/Physical/L1-11/parity.json",
+    "Review/Physical/L1-11/seams.json",
+    "Review/Physical/L1-11/soil138.jpg",
+    "Review/Physical/L1-11/variants.json"
+   ],
+   "replayEvidence": [
+    "Review/Physical/L1-11/replay143variants142.json"
+   ],
+   "remaining": "Review unusual seams at local wet grade changes. Validate shader response in the target installation."
+  },
+  "L1-12": {
+   "title": "Check paint, UVs, mipmaps and normal detail",
+   "state": "current",
+   "receipt": "ad7c6f20a888ffca80b551e6df67293f3bf9b7a5bc2ed148d946e79d4d6799e0",
+   "scanDifferent": [],
+   "scanUnchecked": [],
+   "replay": null,
+   "evidence": [
+    "Review/Physical/L1-12/Cushion.jpg",
+    "Review/Physical/L1-12/Detail.jpg",
+    "Review/Physical/L1-12/Full.log",
+    "Review/Physical/L1-12/Jamb.jpg",
+    "Review/Physical/L1-12/MossMadder.jpg",
+    "Review/Physical/L1-12/Notes.md",
+    "Review/Physical/L1-12/Pennon.jpg",
+    "Review/Physical/L1-12/aggregate.json",
+    "Review/Physical/L1-12/audit146.json",
+    "Review/Physical/L1-12/complete.json",
+    "Review/Physical/L1-12/evidence.log",
+    "Review/Physical/L1-12/filterDistantColour.jpg",
+    "Review/Physical/L1-12/final.log",
+    "Review/Physical/L1-12/finished.log",
+    "Review/Physical/L1-12/paired.jpg",
+    "Review/Physical/L1-12/paired.json",
+    "Review/Physical/L1-12/probe.log",
+    "Review/Physical/L1-12/proof.json",
+    "Review/Physical/L1-12/replay2.log"
+   ],
+   "replayEvidence": [],
+   "remaining": "Check installed maps against the new hashes, filtered growth in motion and shader response in game. Revisit steep moss tips, small weave at 512, coloured wooden strakes, remaining post charts and low light at stone joints."
+  },
+  "L1-13": {
+   "title": "Inspect thatch, cordage, cloth and climbing growth",
+   "state": "current",
+   "receipt": "1063216bb4502b368db11674e663fbc5747a1af1530c62166f7f9f7054867aff",
+   "scanDifferent": [],
+   "scanUnchecked": [],
+   "replay": null,
+   "evidence": [
+    "Review/Physical/L1-13/L1-13.json",
+    "Review/Physical/L1-13/Notch-game0.jpg",
+    "Review/Physical/L1-13/Pennon.jpg",
+    "Review/Physical/L1-13/Roll-Scallop-source0.jpg",
+    "Review/Physical/L1-13/SmoothedCloseColour.jpg",
+    "Review/Physical/L1-13/combined.json",
+    "Review/Physical/L1-13/connected.json",
+    "Review/Physical/L1-13/field.log",
+    "Review/Physical/L1-13/filterDistantGrey.jpg",
+    "Review/Physical/L1-13/filterStemColour.jpg",
+    "Review/Physical/L1-13/final-roll.log",
+    "Review/Physical/L1-13/final2.log",
+    "Review/Physical/L1-13/finished.log",
+    "Review/Physical/L1-13/inspections.json",
+    "Review/Physical/L1-13/olive-native.log",
+    "Review/Physical/L1-13/paired.json",
+    "Review/Physical/L1-13/pileup.jpg",
+    "Review/Physical/L1-13/preview.jpg",
+    "Review/Physical/L1-13/proof.log",
+    "Review/Physical/L1-13/recheck.log",
+    "Review/Physical/L1-13/result.log",
+    "Review/Physical/L1-13/shared.log",
+    "Review/Physical/L1-13/suite.log",
+    "Review/Physical/L1-13/summary.log",
+    "Review/Physical/L1-13/trial.json"
+   ],
+   "replayEvidence": [],
+   "remaining": "Retest stitched edges in animated camera moves, measured alpha draw cost on the target and the installed pennon against its neighbour. Check cross-material joins on the reduced fabric at glancing angles."
+  },
+  "L1-14": {
+   "title": "Inspect glass, light fittings and hard fired stock",
+   "state": "current",
+   "receipt": "44861d98257c871ae74914ebd8669e993ec24f3a41c4dfa4b3187dfa7ae56182",
+   "scanDifferent": [],
+   "scanUnchecked": [],
+   "replay": null,
+   "evidence": [
+    "Review/Physical/L1-14/CourtFascia.jpg",
+    "Review/Physical/L1-14/Glass.jpg",
+    "Review/Physical/L1-14/HipBed.jpg",
+    "Review/Physical/L1-14/Rim.jpg",
+    "Review/Physical/L1-14/Saddle.jpg",
+    "Review/Physical/L1-14/ceramics.jpg",
+    "Review/Physical/L1-14/comparison.log",
+    "Review/Physical/L1-14/cost.json",
+    "Review/Physical/L1-14/cost.log",
+    "Review/Physical/L1-14/daylight.log",
+    "Review/Physical/L1-14/evidence.json",
+    "Review/Physical/L1-14/fine-game.log",
+    "Review/Physical/L1-14/fine.log",
+    "Review/Physical/L1-14/glass_light.log",
+    "Review/Physical/L1-14/glasscheck.log",
+    "Review/Physical/L1-14/lamp150.json",
+    "Review/Physical/L1-14/optical.log",
+    "Review/Physical/L1-14/packed.log"
+   ],
+   "replayEvidence": [],
+   "remaining": "Check edge and flat-disc warnings at the eaves in motion, far roof switches and the reflector under installed lighting. Recount visible lamps, windows and roof costs street by street."
+  },
+  "L1-15": {
+   "title": "Erode weathered and broken stone",
+   "state": "replayed",
+   "receipt": "11646c3757d1c2909f8dc55f2f6b9208cfd5efc115272c486b4f1b4381657e83",
+   "scanDifferent": [],
+   "scanUnchecked": [],
+   "replay": "d0349fdf23d73a78f4e7e201378ea0a7d9633f3bae1c47e1da675b07cd752f08",
+   "evidence": [
+    "Review/Physical/L1-15/Gardens.jpg",
+    "Review/Physical/L1-15/Grey.jpg",
+    "Review/Physical/L1-15/Stone.jpg",
+    "Review/Physical/L1-15/final.log",
+    "Review/Physical/L1-15/latest.log",
+    "Review/Physical/L1-15/ruin142.jpg",
+    "Review/Physical/L1-15/softstats.log",
+    "Review/Physical/L1-15/v2.log",
+    "Review/Physical/L1-15/vault139.jpg",
+    "Review/Physical/L1-15/verified3.log"
+   ],
+   "replayEvidence": [
+    "Review/Physical/L1-15/arches.json"
+   ],
+   "remaining": "Reinspect changed stone finishes under wet light, revisit the buried end in the garden and apply the cellar bearing recipe to complete room assemblies during Level 2."
+  },
+  "L1-16": {
+   "title": "Complete physical evidence for all stock",
+   "state": "absent",
+   "receipt": null,
+   "scanDifferent": [],
+   "scanUnchecked": [],
+   "replay": null,
+   "evidence": [],
+   "replayEvidence": [],
+   "remaining": "Check new flag course trials through the actual room cameras and revisit repeated contact edges. Measure deck spike and binding savings after refining the head silhouette."
+  },
+  "L1-17": {
+   "title": "Recover timber detail in the explorer",
+   "state": "replayed",
+   "receipt": "fa10bb31c6d798d3e4c0b576b5f2b20923e372ee190b8670bdb020b71ac22901",
+   "scanDifferent": [],
+   "scanUnchecked": [
+    "atlas/greyoak.webp",
+    "atlas/greyoak_n.webp",
+    "atlas/greyoak_r.webp",
+    "atlas/main.js",
+    "atlas/oak.webp",
+    "atlas/oak_n.webp",
+    "atlas/oak_r.webp",
+    "atlas/room-explorer.js",
+    "atlas/texture-stream.js"
+   ],
+   "replay": "95d46be39c29a81291c5baa4511a6e6186b803c1976e283952613bfe4c003e0b",
+   "evidence": [
+    "Review/Physical/L1-17/ref-closer.json",
+    "Review/Physical/L1-17/stream138.jpg"
+   ],
+   "replayEvidence": [
+    "Review/Physical/L1-17/timber-check.log",
+    "Review/Physical/L1-17/timber.json"
+   ],
+   "remaining": "Repeat under oblique views and sustained camera movement, checking residency and the transition to the next mip."
+  }
+ }
+}

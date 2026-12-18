@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 from functools import lru_cache
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import finish
 import argparse, csv, json, struct, subprocess, sys
 import numpy as np
 from tools.navmesh.nif import Nif, collision, _Reader
@@ -88,9 +89,10 @@ def decode(path):
   offset=n.offsets[tex]+4
   for suffix in ['.dds','_n.dds']:
    length=n.u32(offset);offset+=4
-   assert raw[offset:offset+length]==('textures\\Argonia\\Gideon\\'+mat+suffix).encode()
+   assert raw[offset:offset+length]==('textures\\Argonia\\Gideon\\'+finish.substrate(mat)+suffix).encode()
    offset+=length
   v=np.frombuffer(raw,dtype,nv,o+116)
+  if mat in finish.STAINS and not painted:raise ValueError((mat,'missing pigment'))
   if painted:assert np.all(v['rgba'][:,3]==255)
   index=np.frombuffer(raw,'<u2',nt*3,o+116+nv*dtype.itemsize)
   assert np.isfinite(v['bx']).all() and np.isfinite(v['uv']).all()

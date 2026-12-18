@@ -1,956 +1,876 @@
 {
- "authority": "Measurement only. No change of score, acceptance, tested status or scope.",
- "changedInputs": {
-  "src/fittings.py": "356b1ac4facf835ced86650a960f6a4ef3b3c3ec595862d9f5107de6af8e83fe"
- },
- "context": {
-  "context": "Same fixture operator, key and detail. SHA-256 over packed little-endian float32 xyz, normals and UV plus separate hull and socket JSON. The scoped fixture keeps the earlier peening change which is already covered by the earlier cordage replay. All unchanged rows below are literal byte matches across isolated builds.",
-  "currentFixtureDigest": "69bb3cb8aa143380ec3cd4a6784dc8676524f9f2ecdfa0b377999923f0f78baf",
-  "exclusion": "No equivalence claim for the generic worked-timber sign placement. In the Madderbank test the board and shuttle intentionally move 2.5 mm together. This comparison concerns manufactured metalwork only.",
-  "finalManifest": "64a01fc0c8dfbab5eb598ed53cb09d0bca8526a2fc3263b39fa0be88f9687fb6",
-  "previousFixtureDigest": "12f6fc289903c7ae5c05178aa77b3fc465bfc1771fa90f8a68bc7f0e8c74d580",
-  "sampledPlacementDigest": {
-   "fixtures": 544,
-   "sha": "d305fb0e101f45415a46f729b4dfad5e833da7622cf08aac7153c6a2da7b635d"
+ "affected": {
+  "TideStaff:game:0": {
+   "iron": {
+    "dropped": 94,
+    "noCeramicOrStain": [
+     1042,
+     "2047455da283dcbdf080e52804b4256678fbaa189d743d29ae37374d9e8a4d8b"
+    ],
+    "packed": [
+     948,
+     "67c04d4b363d51496dde725b6d52bfde00edef96ef67b2e20e8d0ad48ad1e674"
+    ],
+    "raw": [
+     1056,
+     "335ae996274f1ca979040067176b63060e5d1e0f317d880a2844e55daafca3fa"
+    ],
+    "ray": {
+     "clearAt0p1mm": 0,
+     "minCoverMM": 0.28229,
+     "shots": 351936
+    }
+   }
   },
-  "scopeProbe": "d190124aa94e163d04084afa8ff042cec1621dfd7efcb180840cdb24f9f80a0e"
+  "TideStaff:source:0": {
+   "iron": {
+    "dropped": 94,
+    "noCeramicOrStain": [
+     1174,
+     "404d57918533e03662bf8eb28a95348946c2cba010352978fe619235745aef8d"
+    ],
+    "packed": [
+     1080,
+     "b56d42c21d3fb8beeb1186afc415e472d9ba31e4d5babd6f86390a77f6a5794e"
+    ],
+    "raw": [
+     1212,
+     "e9dd23e652b9352df2759ee508eae411349f24d6288fea7ffd476fd4e01396d0"
+    ],
+    "ray": {
+     "clearAt0p1mm": 0,
+     "minCoverMM": 0.27084,
+     "shots": 351936
+    }
+   },
+   "oak": {
+    "dropped": 46,
+    "noCeramicOrStain": [
+     2036,
+     "8b907718ceabd536dbe0dae52f8aa0958504c537fa301a994710a594f16b364b"
+    ],
+    "packed": [
+     1990,
+     "bf91a14e4688047b11a7b434ce240bb5b3e59ed36e318d22f6f608cc90af681d"
+    ],
+    "raw": [
+     2044,
+     "3fb156c85a6b1d3fd1353cf5cdfb9e29a49b06992c17fc42eb55649a2e7705c9"
+    ],
+    "ray": {
+     "clearAt0p1mm": 0,
+     "minCoverMM": 1.18542,
+     "shots": 172224
+    }
+   }
+  },
+  "WritFrame:game:0": {
+   "bronze": {
+    "dropped": 27,
+    "noCeramicOrStain": [
+     1366,
+     "0b0572c1f3eb85a978cda49ea93d1487db0d849221d88f3a16386e68d338bbbe"
+    ],
+    "packed": [
+     1339,
+     "1811026dc8ada18820ea159dcfb54f3fd00c795dcb6de9ca5f4220f185560593"
+    ],
+    "raw": [
+     1384,
+     "3e694d9a629081f35fc7a7add2611d781359cc7ceebf3f8c72953038e0353767"
+    ],
+    "ray": {
+     "clearAt0p1mm": 0,
+     "minCoverMM": 0.66376,
+     "shots": 101088
+    }
+   },
+   "endgrain": {
+    "dropped": 17,
+    "noCeramicOrStain": [
+     116,
+     "a7a27f90e715014ab9e87f0dc56595b34ca831a81cc381c1757a6977e5d4c237"
+    ],
+    "packed": [
+     99,
+     "096bb5816f0407f2949653dc7abf1018e83be41f6ada8681c087e78d69840f69"
+    ],
+    "raw": [
+     138,
+     "1d26bd152803782fd4c3a676bf7cd0b19d26e47eba1be98042c2430cafbc745b"
+    ],
+    "ray": {
+     "clearAt0p1mm": 0,
+     "minCoverMM": 0.81921,
+     "shots": 63648
+    }
+   }
+  },
+  "WritFrame:source:0": {
+   "bronze": {
+    "dropped": 31,
+    "noCeramicOrStain": [
+     1386,
+     "dc5013c968d47b274062fb307d87a527bfe61a044a3780cf8bce5a043f4a85f9"
+    ],
+    "packed": [
+     1355,
+     "ec8ba36500d85de12e14425b5a7df9627ad52c0cadf3a11866724c1f9aca69e9"
+    ],
+    "raw": [
+     1416,
+     "94b05e0d8762737f226e906c72181ec612f6cd629b65abaff7a7a46e1e2050c1"
+    ],
+    "ray": {
+     "clearAt0p1mm": 0,
+     "minCoverMM": 0.66471,
+     "shots": 116064
+    }
+   },
+   "endgrain": {
+    "dropped": 34,
+    "noCeramicOrStain": [
+     244,
+     "ae335918b3806e6dc28764f8adb048d61dc0108fd6427fb5a050e26611f3858e"
+    ],
+    "packed": [
+     210,
+     "b6d24c723ae0d2952bbcb5e69f547c9c42a02e534ab7739a9e0e714dcd9445f3"
+    ],
+    "raw": [
+     369,
+     "31325afc1f94b8d444442d06375a25fad7662653c2205c7de648986dd06a6cc0"
+    ],
+    "ray": {
+     "clearAt0p1mm": 0,
+     "minCoverMM": 0.82779,
+     "shots": 127296
+    }
+   }
+  }
+ },
+ "authority": "Measurement only. Does not change status or accept an appearance. Scan151 placement atlas is a prior source snapshot. Fresh stock is isolated in both profiles.",
+ "bearingMethod": "Cast from opposite sides along Y across the pre-cull substrate. Positive values give engagement, ordered minimum, fifth, median, 95th and maximum in mm. Sampled iron indices on 10 coloured plates, plates to timber, seal to turned oak including exposed end grain, three bronze clinches into the roundel and four heads into pins. The latter two exist only near. Plate back depths are at the four bolts and 15 signfit stations. Null offsets are outside the tapered wings. Recheck signfit on the retained installed source atlas. Compare sampled backs to those host offsets only, without claiming a rebuilt game placement.",
+ "beforeSHA": "687d81980f7bf4555d8bb1c41dd0a81e9dfec822975db6889b9879cdf5104aec",
+ "bell": {
+  "SessionBell:game:0": "6abd641affcf131a1eaa6a476a4763a4c2f5683cec610b990a9c4cd81a43a8ca",
+  "SessionBell:game:1": "4acd1d4d85495b68e38281650c3e3b8aceeb469c4d2b9e69dbc0a76d42c1e6e4",
+  "SessionBell:source:0": "5fe4a92ad1af6627a1fb1c39f62ee38f7710b559de013f37e3c3add577967935",
+  "SessionBell:source:1": "4acd1d4d85495b68e38281650c3e3b8aceeb469c4d2b9e69dbc0a76d42c1e6e4"
+ },
+ "burialMethod": "Disable only fired and stained surfaces as occluders in the merged meshes. The prior packed hashes return exactly for iron, bronze, end grain and oak. Cast 96 directions to 39 sample points per discarded triangle against the merged packed shape from nine metres. No probe finds a path clearer than 0.1 mm. Finite-sample coverage.",
+ "changedCarrierCuts": {
+  "ReedSign:game:0": {
+   "madder": [
+    [
+     1868,
+     "0cfd6df065cd826bff0815464cedfafb35128aac861b9793201b9aefb7f51846"
+    ],
+    null
+   ],
+   "redcedar": [
+    null,
+    [
+     1868,
+     "73648f1a2df8785915ea4fad0aa4ebc009d0cd250429ecf107d005a6832c05ae"
+    ]
+   ]
+  },
+  "ReedSign:game:1": {
+   "madder": [
+    [
+     38,
+     "e26e6841f22c3998ef7684cea7a02e2254369d5881ef617dfe9df9c9624600d5"
+    ],
+    null
+   ],
+   "redcedar": [
+    null,
+    [
+     38,
+     "e43525a63d713cddf00118556728133ba4117f6360fc89d05a7d02d773719585"
+    ]
+   ]
+  },
+  "ReedSign:source:0": {
+   "madder": [
+    [
+     5628,
+     "ffa99e8c5033e54c0040acd990f6b3b387ad1cd928d229dfc4ee754d079da36d"
+    ],
+    null
+   ],
+   "redcedar": [
+    null,
+    [
+     5628,
+     "bf99a33c80e2e2e9a93823deb9c986522ad003c203a09eb84dad65a1824cc84f"
+    ]
+   ]
+  },
+  "ReedSign:source:1": {
+   "madder": [
+    [
+     38,
+     "e26e6841f22c3998ef7684cea7a02e2254369d5881ef617dfe9df9c9624600d5"
+    ],
+    null
+   ],
+   "redcedar": [
+    null,
+    [
+     38,
+     "e43525a63d713cddf00118556728133ba4117f6360fc89d05a7d02d773719585"
+    ]
+   ]
+  },
+  "TideStaff:game:0": {
+   "fired": [
+    null,
+    [
+     332,
+     "fa016c025276daeed9f647a619233522d3121f7156add475e04952a2c6462773"
+    ]
+   ],
+   "iron": [
+    [
+     1042,
+     "2047455da283dcbdf080e52804b4256678fbaa189d743d29ae37374d9e8a4d8b"
+    ],
+    [
+     948,
+     "67c04d4b363d51496dde725b6d52bfde00edef96ef67b2e20e8d0ad48ad1e674"
+    ]
+   ],
+   "madder": [
+    [
+     310,
+     "30ecec108562d7afedc74a1936932a0666d2ff0c0b0867baed9db6e303092b05"
+    ],
+    null
+   ]
+  },
+  "TideStaff:game:1": {
+   "fired": [
+    null,
+    [
+     120,
+     "565d08dbd21ece05f42783f6f081e7a53ea65999ee0004c4f94a0099a8b072cd"
+    ]
+   ],
+   "madder": [
+    [
+     120,
+     "76acb0e8b386b2f178cbf6ae5f1511b2bf657e1a94d7eb5bed1b7e1f5b1b8bb5"
+    ],
+    null
+   ]
+  },
+  "TideStaff:source:0": {
+   "fired": [
+    null,
+    [
+     326,
+     "d1055bd347af22c4ab2b2eaf26a42714b674695977f3473b585235762d4161eb"
+    ]
+   ],
+   "iron": [
+    [
+     1174,
+     "404d57918533e03662bf8eb28a95348946c2cba010352978fe619235745aef8d"
+    ],
+    [
+     1080,
+     "b56d42c21d3fb8beeb1186afc415e472d9ba31e4d5babd6f86390a77f6a5794e"
+    ]
+   ],
+   "madder": [
+    [
+     312,
+     "eae5060c25dc5c000ed23aee5a88a72fe8891ce3a18eee7a28d39fee0742c52e"
+    ],
+    null
+   ],
+   "oak": [
+    [
+     2036,
+     "8b907718ceabd536dbe0dae52f8aa0958504c537fa301a994710a594f16b364b"
+    ],
+    [
+     1990,
+     "bf91a14e4688047b11a7b434ce240bb5b3e59ed36e318d22f6f608cc90af681d"
+    ]
+   ]
+  },
+  "TideStaff:source:1": {
+   "fired": [
+    null,
+    [
+     120,
+     "565d08dbd21ece05f42783f6f081e7a53ea65999ee0004c4f94a0099a8b072cd"
+    ]
+   ],
+   "madder": [
+    [
+     120,
+     "76acb0e8b386b2f178cbf6ae5f1511b2bf657e1a94d7eb5bed1b7e1f5b1b8bb5"
+    ],
+    null
+   ]
+  },
+  "WritFrame:game:0": {
+   "bronze": [
+    [
+     1366,
+     "0b0572c1f3eb85a978cda49ea93d1487db0d849221d88f3a16386e68d338bbbe"
+    ],
+    [
+     1339,
+     "1811026dc8ada18820ea159dcfb54f3fd00c795dcb6de9ca5f4220f185560593"
+    ]
+   ],
+   "endgrain": [
+    [
+     116,
+     "a7a27f90e715014ab9e87f0dc56595b34ca831a81cc381c1757a6977e5d4c237"
+    ],
+    [
+     99,
+     "096bb5816f0407f2949653dc7abf1018e83be41f6ada8681c087e78d69840f69"
+    ]
+   ],
+   "fired": [
+    null,
+    [
+     972,
+     "300b0d85e55f3d61395c7708bcf43ca33df984fcae7aa78c793b4dad0a2e2bc1"
+    ]
+   ],
+   "madder": [
+    [
+     972,
+     "cddf14a25bf64f0b06187fbc139a8120790b579c56cd3545da91f0c4df2d5420"
+    ],
+    null
+   ]
+  },
+  "WritFrame:game:1": {
+   "fired": [
+    null,
+    [
+     212,
+     "85e02d3f29309b6145aee64f861b3c15cd47400ed59bdd75b55370ec5db2712e"
+    ]
+   ],
+   "madder": [
+    [
+     212,
+     "0451b304516927a0924e477770bf1a6171b84d1b32ece749d24af06ddcc4b5d8"
+    ],
+    null
+   ]
+  },
+  "WritFrame:source:0": {
+   "bronze": [
+    [
+     1386,
+     "dc5013c968d47b274062fb307d87a527bfe61a044a3780cf8bce5a043f4a85f9"
+    ],
+    [
+     1355,
+     "ec8ba36500d85de12e14425b5a7df9627ad52c0cadf3a11866724c1f9aca69e9"
+    ]
+   ],
+   "endgrain": [
+    [
+     244,
+     "ae335918b3806e6dc28764f8adb048d61dc0108fd6427fb5a050e26611f3858e"
+    ],
+    [
+     210,
+     "b6d24c723ae0d2952bbcb5e69f547c9c42a02e534ab7739a9e0e714dcd9445f3"
+    ]
+   ],
+   "fired": [
+    null,
+    [
+     972,
+     "d153df4b9ff85b569dc6f9d25678265eeaacdd6bd84011c0870791a09f473742"
+    ]
+   ],
+   "madder": [
+    [
+     972,
+     "8fbd1a86030790dc88faea77842cfd511bfa8dad4a1a49a6cfcf53d3ccc992e4"
+    ],
+    null
+   ]
+  },
+  "WritFrame:source:1": {
+   "fired": [
+    null,
+    [
+     212,
+     "85e02d3f29309b6145aee64f861b3c15cd47400ed59bdd75b55370ec5db2712e"
+    ]
+   ],
+   "madder": [
+    [
+     212,
+     "0451b304516927a0924e477770bf1a6171b84d1b32ece749d24af06ddcc4b5d8"
+    ],
+    null
+   ]
+  }
+ },
+ "changedInputs": {
+  "src/fittings.py": "40527bbce93e4d7f7fb9bd5ec56132accb50b9675527b33157d34fedad5227f6",
+  "src/records.py": "63a799dc9fe066bc4d28675da806ee6d9106ff9f84e47460f3cd07b8ab6c7635"
+ },
+ "contacts": {
+  "game0": {
+   "clinchToSeal": {
+    "hit": 867,
+    "n": 867,
+    "percentilesMM": [
+     5.4634,
+     5.5207,
+     6.4928,
+     6.6024,
+     6.6239
+    ],
+    "separated": 0,
+    "sha": "b91642fef5392386c19b04f1812e394baad0ec46321730dcadb0b01ae7c3c15c"
+   },
+   "headToStud": {
+    "hit": 676,
+    "n": 676,
+    "percentilesMM": [
+     1.8913,
+     1.945,
+     1.9997,
+     2.0439,
+     2.1066
+    ],
+    "separated": 0,
+    "sha": "eaf3b2edffab63c5b28daba0831c464b0fc48218ee70d77766b8540f8a9690ca"
+   },
+   "markerToPlate": {
+    "hit": 4620,
+    "n": 4620,
+    "percentilesMM": [
+     1.634,
+     1.8352,
+     3.7806,
+     6.0969,
+     6.8923
+    ],
+    "separated": 0,
+    "sha": "f6fc9e6fb742d46cfd0ce0458f773ddc9141c616b48906cac21f7747a569626d"
+   },
+   "plateBackMM": [
+    7.1638,
+    6.7636,
+    7.6766,
+    7.5882,
+    null,
+    6.386,
+    6.5781,
+    8.1333,
+    null,
+    6.9944,
+    7.0587,
+    7.118,
+    7.4576,
+    7.8286,
+    null,
+    6.8149,
+    7.1874,
+    7.9356,
+    8.0825
+   ],
+   "plateToTimber": {
+    "hit": 33550,
+    "n": 33550,
+    "percentilesMM": [
+     3.3214,
+     5.4869,
+     8.5423,
+     11.6165,
+     13.3869
+    ],
+    "separated": 0,
+    "sha": "c0de67a19a9586ecd7b48518408f493e687ac3679552b28ca357288c275cf089"
+   },
+   "sealToTimber": {
+    "hit": 16640,
+    "n": 16640,
+    "percentilesMM": [
+     1.8883,
+     3.0359,
+     4.438,
+     5.991,
+     7.8239
+    ],
+    "separated": 0,
+    "sha": "92ff323d028a1a490d7042df3ad280b5836d2d0d2f8e62e8a5fbdfd0a5aa55b7"
+   }
+  },
+  "game1": {
+   "markerToPlate": {
+    "hit": 4620,
+    "n": 4620,
+    "percentilesMM": [
+     1.7706,
+     1.9666,
+     3.7011,
+     6.0384,
+     6.8248
+    ],
+    "separated": 0,
+    "sha": "404b6797fdd3a5dc132ca066667578de75fbea2c2f0e1fddce702a4b959f825d"
+   },
+   "plateBackMM": [
+    7.0952,
+    6.8156,
+    7.7586,
+    7.6626,
+    null,
+    6.5722,
+    7.1735,
+    7.9308,
+    null,
+    6.9944,
+    7.0587,
+    7.118,
+    7.4576,
+    7.8286,
+    6.8737,
+    6.9065,
+    7.3342,
+    7.904,
+    8.1347
+   ],
+   "plateToTimber": {
+    "hit": 33550,
+    "n": 33550,
+    "percentilesMM": [
+     3.7913,
+     5.5776,
+     7.2723,
+     9.9778,
+     12.1177
+    ],
+    "separated": 0,
+    "sha": "60012a6a0a738e8038141132b19c98f2927d2d9c07148c5087b7b8ecc0208570"
+   },
+   "sealToTimber": {
+    "hit": 16640,
+    "n": 16640,
+    "percentilesMM": [
+     2.7648,
+     3.9395,
+     5.9657,
+     6.8613,
+     7.8269
+    ],
+    "separated": 0,
+    "sha": "747587a2af7b6262161f95faf4a25f02304c0e39e1adf0d65ec83c3f01afb444"
+   }
+  },
+  "source0": {
+   "clinchToSeal": {
+    "hit": 867,
+    "n": 867,
+    "percentilesMM": [
+     5.4634,
+     5.5153,
+     6.5037,
+     6.6055,
+     6.6258
+    ],
+    "separated": 0,
+    "sha": "7d25b9afad498415319a495a8345ee90b079c787de128c3a4ed0a0415a37f12f"
+   },
+   "headToStud": {
+    "hit": 676,
+    "n": 676,
+    "percentilesMM": [
+     1.8992,
+     1.9457,
+     1.9991,
+     2.0406,
+     2.0992
+    ],
+    "separated": 0,
+    "sha": "623628817cfba4924dc23d1bc3fd4fc8e588d207218c6010f412ef2192a322fd"
+   },
+   "markerToPlate": {
+    "hit": 4620,
+    "n": 4620,
+    "percentilesMM": [
+     1.634,
+     1.8352,
+     3.7806,
+     6.0969,
+     6.8923
+    ],
+    "separated": 0,
+    "sha": "f6fc9e6fb742d46cfd0ce0458f773ddc9141c616b48906cac21f7747a569626d"
+   },
+   "plateBackMM": [
+    6.375,
+    6.569,
+    8.1439,
+    8.0831,
+    null,
+    6.1245,
+    6.6575,
+    8.1907,
+    null,
+    6.6417,
+    6.3101,
+    7.1084,
+    7.9276,
+    8.0296,
+    null,
+    6.7027,
+    7.4674,
+    7.8993,
+    8.086
+   ],
+   "plateToTimber": {
+    "hit": 33550,
+    "n": 33550,
+    "percentilesMM": [
+     3.3779,
+     5.9305,
+     8.4704,
+     11.7102,
+     15.3642
+    ],
+    "separated": 0,
+    "sha": "033f1a1f3bb09142db9230a7ddcc890d9bc5eb1751b3d0aea376864ecf5dae2f"
+   },
+   "sealToTimber": {
+    "hit": 16640,
+    "n": 16640,
+    "percentilesMM": [
+     2.0936,
+     3.2397,
+     4.4169,
+     6.1,
+     7.8265
+    ],
+    "separated": 0,
+    "sha": "45d9ec53731c71751b744e797eaa7700eddce9609afbde70878777fa085a8c04"
+   }
+  },
+  "source1": {
+   "markerToPlate": {
+    "hit": 4620,
+    "n": 4620,
+    "percentilesMM": [
+     1.7706,
+     1.9666,
+     3.7011,
+     6.0384,
+     6.8248
+    ],
+    "separated": 0,
+    "sha": "404b6797fdd3a5dc132ca066667578de75fbea2c2f0e1fddce702a4b959f825d"
+   },
+   "plateBackMM": [
+    7.0952,
+    6.8156,
+    7.7586,
+    7.6626,
+    null,
+    6.5722,
+    7.1735,
+    7.9308,
+    null,
+    6.9944,
+    7.0587,
+    7.118,
+    7.4576,
+    7.8286,
+    6.8737,
+    6.9065,
+    7.3342,
+    7.904,
+    8.1347
+   ],
+   "plateToTimber": {
+    "hit": 33550,
+    "n": 33550,
+    "percentilesMM": [
+     3.7913,
+     5.5776,
+     7.2723,
+     9.9778,
+     12.1177
+    ],
+    "separated": 0,
+    "sha": "60012a6a0a738e8038141132b19c98f2927d2d9c07148c5087b7b8ecc0208570"
+   },
+   "sealToTimber": {
+    "hit": 16640,
+    "n": 16640,
+    "percentilesMM": [
+     2.7648,
+     3.9395,
+     5.9657,
+     6.8613,
+     7.8269
+    ],
+    "separated": 0,
+    "sha": "747587a2af7b6262161f95faf4a25f02304c0e39e1adf0d65ec83c3f01afb444"
+   }
+  }
  },
  "currentInputs": {
-  "src/fittings.py": "356b1ac4facf835ced86650a960f6a4ef3b3c3ec595862d9f5107de6af8e83fe",
+  "src/fittings.py": "40527bbce93e4d7f7fb9bd5ec56132accb50b9675527b33157d34fedad5227f6",
   "src/heraldry.py": "0b3d7087501c1f6b828e9c711fd1cfbd1e2cd5b1e133554dc7437c057d964e98",
   "src/metalstock.py": "6fe2b2004ed314d00e8b2e8dbde6d7abc5f22b152bec1d9e798bd80afecdc7b8",
   "src/polish.py": "c86b2fe7c48d4ab4c3f5d39d93448ba90f40afdedf7833155f0acc4f79e56ee3",
   "src/quaywork.py": "1148485a8ae762e794e348fd3b33fa92dba92f2aaaa23fecd4458bffd0fd1d19",
-  "src/records.py": "21a53ed6a608e1e6c833dd234536fd547768c6a9a1cd43fbfcc40cf00284d51f",
+  "src/records.py": "63a799dc9fe066bc4d28675da806ee6d9106ff9f84e47460f3cd07b8ab6c7635",
   "src/shopfloor.py": "1bb33e7547f35add5b400f833940f0afe15a443a6dadf98f7bd8fae29f179110"
  },
  "family": "L1-03",
- "matchingOutputs": {
-  "GuildBoard:game:0": {
-   "fit": "d38dd0f20053dcdfbe25294ee249bc7e5ba4046264f9668af0db95d29abb7080",
-   "groups": {
-    "bronze": [
-     2916,
-     "ca5df933a08cb7f83ab445038e1eaeb0449265c2c4fb5950ef27c67b487ec872"
-    ],
-    "cedar": [
-     178,
-     "0b806a3c5b7ee5470b8392c19609647480b8cfd1b7c9c9a3934cae30f92b2d79"
-    ],
-    "iron": [
-     6899,
-     "ed814aaa29d4a744d59d4eb1a2e02aeb36d8d92b33ace3a4f266af8d94091e8f"
-    ],
-    "oak": [
-     2332,
-     "d20494a388930b34ba948c9e3cd2ba4112f0791db8f712211e6c7ecb45f398c7"
-    ]
-   }
-  },
-  "GuildBoard:game:1": {
-   "fit": "d38dd0f20053dcdfbe25294ee249bc7e5ba4046264f9668af0db95d29abb7080",
-   "groups": {
-    "bronze": [
-     272,
-     "9f8829983aac4de9e8dc4be455b7a43399cc137aed33cbb4b7e632317933d43f"
-    ],
-    "cedar": [
-     46,
-     "0076a6cb77fbc172608245af6605c25586ff5b782b9730c44d60e382b163f1c0"
-    ],
-    "iron": [
-     628,
-     "c63634e22c52b5e498b7155879d0b1680250674747b1689e5c65e571570ce8c4"
-    ],
-    "oak": [
-     42,
-     "5edeaf08a11499c09471bb6436b3395b3a57a78f184f3f94fec1385a30963d10"
-    ]
-   }
-  },
-  "GuildBoard:source:0": {
-   "fit": "d38dd0f20053dcdfbe25294ee249bc7e5ba4046264f9668af0db95d29abb7080",
-   "groups": {
-    "bronze": [
-     5278,
-     "a010f890e0932cac601c0cf9a339c597c60b778430f15f3923dbd7fe89a3b084"
-    ],
-    "cedar": [
-     1320,
-     "b9a4a89d1410fa2f282dc16e5d98af96c1add7868d685c8c1ceed2740ffbafac"
-    ],
-    "iron": [
-     16218,
-     "513e65a7c44f92582a19448daf6890b0bf77ab82d62e7cda6bd05a9cb775313a"
-    ],
-    "oak": [
-     6469,
-     "1edab8b191ec407583e8fa515e8994a4e7d83c3c9c80370281831b07b5dcf423"
-    ]
-   }
-  },
-  "GuildBoard:source:1": {
-   "fit": "d38dd0f20053dcdfbe25294ee249bc7e5ba4046264f9668af0db95d29abb7080",
-   "groups": {
-    "bronze": [
-     272,
-     "9f8829983aac4de9e8dc4be455b7a43399cc137aed33cbb4b7e632317933d43f"
-    ],
-    "cedar": [
-     46,
-     "0076a6cb77fbc172608245af6605c25586ff5b782b9730c44d60e382b163f1c0"
-    ],
-    "iron": [
-     628,
-     "c63634e22c52b5e498b7155879d0b1680250674747b1689e5c65e571570ce8c4"
-    ],
-    "oak": [
-     42,
-     "5edeaf08a11499c09471bb6436b3395b3a57a78f184f3f94fec1385a30963d10"
-    ]
-   }
-  },
-  "MarkAntlers:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     3946,
-     "37f8139730a19003c6bf80ae9c27851ac0e03e72ff13c3480d7bc222af97eac2"
-    ]
-   }
-  },
-  "MarkAntlers:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     166,
-     "8ce58435ad769d03384cc58813d1a3c13275fb7f849815c75528a0f706d9f717"
-    ]
-   }
-  },
-  "MarkAnvil:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     3610,
-     "0f47250b293424dd98b5d70ead9b8d510dd57665a85b6a132e9b72d49ad244d6"
-    ]
-   }
-  },
-  "MarkAnvil:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     130,
-     "70d2110e910a8fba1484a5c9e03d625c685d05183718ac20054176d1c0e8710c"
-    ]
-   }
-  },
-  "MarkAnvil:source:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     4988,
-     "a002b58c218faeab149810af52374f0e27c6313fef9e1b4dc64876b596fd1ca3"
-    ]
-   }
-  },
-  "MarkAnvil:source:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     130,
-     "70d2110e910a8fba1484a5c9e03d625c685d05183718ac20054176d1c0e8710c"
-    ]
-   }
-  },
-  "MarkBook:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     5022,
-     "ec033568bdde47663064de6138a44f87c71c11b3d5191ea8ac92ae1e16a5704e"
-    ]
-   }
-  },
-  "MarkBook:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     180,
-     "eb13f611867264392790d16493ab9897647f0a99c93588625eb095117e3ffcbb"
-    ]
-   }
-  },
-  "MarkCup:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     3814,
-     "5438ed4c37cbd86a052e7aec159cc4f824dbb29d7de35187b94da7544da8c78c"
-    ]
-   }
-  },
-  "MarkCup:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     150,
-     "7222509714aac7f9add002371e65e19555cd24f4e53922743f36a97807979f53"
-    ]
-   }
-  },
-  "MarkCup:source:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     5004,
-     "af991f5ccb02c8daf41dc55b62ba7c3425b6ffeae0f2d7cc22ffd17044eb5ee5"
-    ]
-   }
-  },
-  "MarkCup:source:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     150,
-     "7222509714aac7f9add002371e65e19555cd24f4e53922743f36a97807979f53"
-    ]
-   }
-  },
-  "MarkDrop:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     2968,
-     "bf33866239d918de409bdf40e91df8e89cd2aa6bdff89a890ddc7eb1bb3ecf45"
-    ]
-   }
-  },
-  "MarkDrop:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     126,
-     "696ff40dd1d1bf40d7731d6b7df5a206e2b996fca9d8ec9dd94adac42b8e1b85"
-    ]
-   }
-  },
-  "MarkFletch:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     4182,
-     "a99279c7834054024ea33ecc732daeb53723b58d9a99cc391979caba81478340"
-    ]
-   }
-  },
-  "MarkFletch:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     148,
-     "247b7a6251f8009493ccc33fa0451e4a2547346cc6a158951d1232bb0d73bf16"
-    ]
-   }
-  },
-  "MarkHerb:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     3848,
-     "e967f0b239fb8ed145d7bf2cbe2421996b75bc70cf8a94f93b31e6b28ff7e922"
-    ]
-   }
-  },
-  "MarkHerb:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     132,
-     "49981ddfb45521019da21297c487e4d92a07ea85716f9f075a161f4f68de7ca9"
-    ]
-   }
-  },
-  "MarkJewel:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     4188,
-     "f7181b6158939b239f0c41884437faaccd08babcd3d10649cb41e4ca67387aba"
-    ]
-   }
-  },
-  "MarkJewel:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     162,
-     "a6fb6f7e2c9b5147e8e7702c1e3c7a407ee2e74db5d160fa45d344202eae2256"
-    ]
-   }
-  },
-  "MarkKey:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     3862,
-     "ec0c7547133861adc549f30832a83493eff0b0878dc30da4ba02720f6830a66c"
-    ]
-   }
-  },
-  "MarkKey:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     160,
-     "eb50845e2dc1dca4721329901b49ce40b8d8ed7d6cc5bfc126da2273d23d6bc3"
-    ]
-   }
-  },
-  "MarkLaurel:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     5962,
-     "fa5ed2b93a1d31be5043062c697c0b37bf31882535e66e7c779117a39ca1b19d"
-    ]
-   }
-  },
-  "MarkLaurel:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     248,
-     "060287f481d9bbee069d3f3b08b87cb02d1547f2b0b2c7ed5855c559fd3052ec"
-    ]
-   }
-  },
-  "MarkLily:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     4394,
-     "5134d8d2753fc1fb76e990949e53b6601ec5a749c0cf2c021c3d1f3184e0052b"
-    ]
-   }
-  },
-  "MarkLily:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     160,
-     "4d05857a5900f5085b9f1415cc3b3799747d2110f5f27048704cd82676475c17"
-    ]
-   }
-  },
-  "MarkOar:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     3238,
-     "6abbcaf9f77be0be086621fb0f5e466e876868efe9467070a3b47f4850262879"
-    ]
-   }
-  },
-  "MarkOar:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     126,
-     "f20c51dba0322560073dd508bd689595121f934f29b8dce4910446f97cb656ff"
-    ]
-   }
-  },
-  "MarkRoot:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     3880,
-     "bd5433d305cd8c16bd321c427f78eb9e9b088caabe1b8d86b82430c097667397"
-    ]
-   }
-  },
-  "MarkRoot:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     156,
-     "5b88146fc33103f7f60aa2e77477bdae13618037684480792a1d324d84da9f8a"
-    ]
-   }
-  },
-  "MarkSail:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     3098,
-     "a261824940e0caaf4a660b9eb993c5f31943224ff451dee54ea6a7ca6a9fb15a"
-    ]
-   }
-  },
-  "MarkSail:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     114,
-     "3b6c358852ccee674440b2df45179f50ebdb33af4d188c6da0437f9840e32c3e"
-    ]
-   }
-  },
-  "MarkSail:source:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     4430,
-     "42257958bb734770b1850ddfae2a377badc27f326606dfbebe6298f4e4eda3e3"
-    ]
-   }
-  },
-  "MarkSail:source:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     114,
-     "3b6c358852ccee674440b2df45179f50ebdb33af4d188c6da0437f9840e32c3e"
-    ]
-   }
-  },
-  "MarkScales:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     5148,
-     "c71745f4e3380257db07fdfdf913edf80388c61591c65001b51f2e1604832ac1"
-    ]
-   }
-  },
-  "MarkScales:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     212,
-     "768981389524c7bf37d2a01fccfe21764cc3c448f9fadc49acc5ee78c01a5732"
-    ]
-   }
-  },
-  "MarkShears:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     3894,
-     "865ea956e2b2e33dff82ffb49367b87bf1adbb127e9cfacfd759d5a880ff0bd5"
-    ]
-   }
-  },
-  "MarkShears:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     174,
-     "2220e3e3d09d45c2eb52429848855e395accc47385a10e9e5509b9c422d1ecc3"
-    ]
-   }
-  },
-  "MarkShuttle:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     3606,
-     "eb5af78bfe2843c3e9d0fede5bf19811cfa2055de52510b13ccafd9cbea809ae"
-    ]
-   }
-  },
-  "MarkShuttle:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     136,
-     "d149efdeb026977b0dd41966484e79e9675e52359f57955bea3eb20be1f57bee"
-    ]
-   }
-  },
-  "MarkShuttle:source:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     4796,
-     "4f00b9caf794088fbadcc68e6cf108d8aab22896285f990a42790db3b1465b21"
-    ]
-   }
-  },
-  "MarkShuttle:source:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     136,
-     "d149efdeb026977b0dd41966484e79e9675e52359f57955bea3eb20be1f57bee"
-    ]
-   }
-  },
-  "MarkSpells:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     4258,
-     "37767718178aaf175a587b44d2633bfc219e36625bf949279260d62816bbd444"
-    ]
-   }
-  },
-  "MarkSpells:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     168,
-     "2a672f27c1c354cff874726a8cc69c30dc021ba43a52e5654a9864df4bda84ec"
-    ]
-   }
-  },
-  "MarkTopal:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "signpaint": [
-     4240,
-     "0895e9ed9ceaf2ac78681688a20488b3050ac5676afed51fcdf205df82999f24"
-    ]
-   }
-  },
-  "MarkTopal:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "signpaint": [
-     80,
-     "05b69604e501f0925e7cafce080ed774c3d519cc70997131ae853d01139d8b09"
-    ]
-   }
-  },
-  "MarkTower:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     3278,
-     "8ca37b4aee149e1a230d6acc0b1efaad2247f4238fd1c6d24ca37b41a9f50cce"
-    ]
-   }
-  },
-  "MarkTower:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     138,
-     "d601ac00dfa0ed0789957439fc0fc7f47ed75cb56e69bce330a37fd91f8149af"
-    ]
-   }
-  },
-  "MarkWheel:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     5286,
-     "b19a55597135a3b1dd5c8bf9f96595ea513a4067a41a5b5455aca2429da60e29"
-    ]
-   }
-  },
-  "MarkWheel:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     224,
-     "31cac443dcd0065b3d4e67dcc4852e604c46b02346a63daab4e6ed3c4c7cb84e"
-    ]
-   }
-  },
-  "Medallion:game:0": {
-   "fit": "d38dd0f20053dcdfbe25294ee249bc7e5ba4046264f9668af0db95d29abb7080",
-   "groups": {
-    "basalt": [
-     2112,
-     "b9171f3e07ae8abc0875515663ec2b84aa06ba52908a744f195b7c5cc25a439d"
-    ],
-    "bronze": [
-     5644,
-     "f3da607dc730a948d30d59526b2d3379b7fdb1607dfd7ac5daebf77f1494ce97"
-    ],
-    "cedar": [
-     160,
-     "088e48898cb53bccfbf96af63529f46d6b02454b8954197d649d83bae069db0e"
-    ],
-    "iron": [
-     2623,
-     "2a739e557c96412dc1dc27cb9a83c914eb3bdf90a5b95b07abe0893e3a43c92c"
-    ],
-    "ivory": [
-     2304,
-     "6508d480e4a83bfdd76e8e9229b11e8389874999a1457abc270aa4dff76df2ad"
-    ]
-   }
-  },
-  "Medallion:game:1": {
-   "fit": "d38dd0f20053dcdfbe25294ee249bc7e5ba4046264f9668af0db95d29abb7080",
-   "groups": {
-    "basalt": [
-     36,
-     "a114b46e2b3ec7f34e07e7627e61ed2a0f87839629be9d8cc0fa13cd2da3f046"
-    ],
-    "bronze": [
-     456,
-     "8fa66e9355db725e42b4e73fade205dceb54248aaf0bc916fae01d3a92d6d9da"
-    ],
-    "cedar": [
-     40,
-     "67d1d64fe4aaee6d35042a01c2b9d373c5491f9630aa32548a3f08e66e938ba2"
-    ],
-    "iron": [
-     204,
-     "08122f324da8fc26bf72521182b4d4118635b2ac2cf87927d358092f024b4f2e"
-    ]
-   }
-  },
-  "Medallion:source:0": {
-   "fit": "d38dd0f20053dcdfbe25294ee249bc7e5ba4046264f9668af0db95d29abb7080",
-   "groups": {
-    "basalt": [
-     6208,
-     "2c5d5aa65d30134c4e600cec06184939dc0ff509ad8456f97688f4b539a6c662"
-    ],
-    "bronze": [
-     12930,
-     "87db6584685181f57d5e2b77dcc56da221ad431eb20c668cb2f1fd288fbcff03"
-    ],
-    "cedar": [
-     1000,
-     "71696d7e4fb85f0a2001c5f1315aa633c1ecc46cce879ee2a795beb913235bb6"
-    ],
-    "iron": [
-     5085,
-     "7a412132af9d54759b027497586f2a28be9e3d4b094da6bef61e6b4e429d1e09"
-    ],
-    "ivory": [
-     3072,
-     "af5178c5bf56aca3b4417d9f745bc191728bb053d51b340856e8810200a08042"
-    ]
-   }
-  },
-  "Medallion:source:1": {
-   "fit": "d38dd0f20053dcdfbe25294ee249bc7e5ba4046264f9668af0db95d29abb7080",
-   "groups": {
-    "basalt": [
-     36,
-     "a114b46e2b3ec7f34e07e7627e61ed2a0f87839629be9d8cc0fa13cd2da3f046"
-    ],
-    "bronze": [
-     456,
-     "8fa66e9355db725e42b4e73fade205dceb54248aaf0bc916fae01d3a92d6d9da"
-    ],
-    "cedar": [
-     40,
-     "67d1d64fe4aaee6d35042a01c2b9d373c5491f9630aa32548a3f08e66e938ba2"
-    ],
-    "iron": [
-     204,
-     "08122f324da8fc26bf72521182b4d4118635b2ac2cf87927d358092f024b4f2e"
-    ]
-   }
-  },
+ "gameKeysMatchingScan151": 80,
+ "leastCoverMM": 0.27084,
+ "method": "Rebuild from scan151 and the merged sources in separate interpreters. Packed groups carry triangle count and SHA-256 over little-endian float32 position, normal and UV rows in original order. Fits combine collision boxes and local sockets. Non-placed controls compare the constructors themselves. All selected fits and random states match. No new game installation or lighting test.",
+ "notes": "All 78 archived iron and bronze groups on 70 reference cuts match, including the 21 emblems. Four ReedSign faces switch from cloth to stained cedar. Walk and Ropewalk previously changed adjacent timber. Gauges and warrant seals have newly fired beds. All affected metal is identical before hidden face removal. The additional removed triangles lie within the fired stock. SessionBell is unchanged.",
+ "originalMetalControls": "e9983e5d41122e7e0e6a41939c074c4104432622996d3d8d0494a3e552cc4c0f",
+ "priorSource": {
+  "src/fittings.py": "356b1ac4facf835ced86650a960f6a4ef3b3c3ec595862d9f5107de6af8e83fe",
+  "src/records.py": "21a53ed6a608e1e6c833dd234536fd547768c6a9a1cd43fbfcc40cf00284d51f"
+ },
+ "probes": {
+  "contact.py": "37d3d8ec3a3651e44eb51364ce4d20a765b5779031ac5adbf506586a7436b4eb",
+  "fixture.py": "471d275f3f0eb964e06f8974e7cb1915616b4ccaefda1a922f4abf15f947b6d5",
+  "nowCuts.json": "1ebf6b5c5703e72abe13689f58a92ca70b94f8d52854a9ca13a26960b675a05e",
+  "oldCuts.json": "7f801694a3204259058b4c6eba8cf273dd3bd1331c9e77e524de6aa8065f0705",
+  "retained.py": "d25646e7da7837b416aa0baf6dc548c973f97ff5a22ea6e58f0c19386300aef7",
+  "sign151.json": "6294771509758817133da7c8e4a50c457da94edc20c54b469085ce3e075f1cfa"
+ },
+ "rays": 1284192,
+ "referenceDifferences": {
   "ReedSign:game:0": {
-   "fit": "d38dd0f20053dcdfbe25294ee249bc7e5ba4046264f9668af0db95d29abb7080",
-   "groups": {
-    "bronze": [
-     2295,
-     "bff20d7f32b06e3b02f7c91a16c3c4a20c09ecfaf2ae2cefd4187152643c8e1d"
-    ],
-    "cedar": [
-     156,
-     "d52e9f8459da4449a6f4bca0efb91e1b1aa5c57209789cda53e1a97934fe61a1"
-    ],
-    "iron": [
-     4962,
-     "b9a84c62bf859801a0c0463e4b2f3f53fc1e8979effa457bc9e3915b1da13355"
-    ],
-    "madder": [
+   "madder": [
+    [
      1868,
      "0cfd6df065cd826bff0815464cedfafb35128aac861b9793201b9aefb7f51846"
+    ],
+    null
+   ],
+   "redcedar": [
+    null,
+    [
+     1868,
+     "73648f1a2df8785915ea4fad0aa4ebc009d0cd250429ecf107d005a6832c05ae"
     ]
-   }
+   ]
   },
   "ReedSign:game:1": {
-   "fit": "d38dd0f20053dcdfbe25294ee249bc7e5ba4046264f9668af0db95d29abb7080",
-   "groups": {
-    "bronze": [
-     272,
-     "595336c3ec0b5db92df32ca06de2f6ee3f080e544e5a6b7cc733910d36de382e"
-    ],
-    "cedar": [
-     42,
-     "bfeffd5305c9086c4d0f20249fb2b59456870e176dcf822b1162f74fa5b94f99"
-    ],
-    "iron": [
-     396,
-     "df636adbcba315e04d98eb98b7d4d0dca92f5f63b04f2f7f138794c7d8792ed8"
-    ],
-    "madder": [
+   "madder": [
+    [
      38,
      "e26e6841f22c3998ef7684cea7a02e2254369d5881ef617dfe9df9c9624600d5"
+    ],
+    null
+   ],
+   "redcedar": [
+    null,
+    [
+     38,
+     "e43525a63d713cddf00118556728133ba4117f6360fc89d05a7d02d773719585"
     ]
-   }
+   ]
   },
   "ReedSign:source:0": {
-   "fit": "d38dd0f20053dcdfbe25294ee249bc7e5ba4046264f9668af0db95d29abb7080",
-   "groups": {
-    "bronze": [
-     5704,
-     "fd1998cbc1cf10a25c6db596d1879ea65aa5cafd1c2c103390b1b3ce6ed45504"
-    ],
-    "cedar": [
-     1024,
-     "8a2e01ef0885de2848ee4c22201097b9ebb8886001997d6dc09f4b8c4d354d60"
-    ],
-    "iron": [
-     11010,
-     "e0680a8fc62a1214e5c086283297d6db1fdcb8292da626f266ecca79c648b1d8"
-    ],
-    "madder": [
+   "madder": [
+    [
      5628,
      "ffa99e8c5033e54c0040acd990f6b3b387ad1cd928d229dfc4ee754d079da36d"
+    ],
+    null
+   ],
+   "redcedar": [
+    null,
+    [
+     5628,
+     "bf99a33c80e2e2e9a93823deb9c986522ad003c203a09eb84dad65a1824cc84f"
     ]
-   }
+   ]
   },
   "ReedSign:source:1": {
-   "fit": "d38dd0f20053dcdfbe25294ee249bc7e5ba4046264f9668af0db95d29abb7080",
-   "groups": {
-    "bronze": [
-     272,
-     "595336c3ec0b5db92df32ca06de2f6ee3f080e544e5a6b7cc733910d36de382e"
-    ],
-    "cedar": [
-     42,
-     "bfeffd5305c9086c4d0f20249fb2b59456870e176dcf822b1162f74fa5b94f99"
-    ],
-    "iron": [
-     396,
-     "df636adbcba315e04d98eb98b7d4d0dca92f5f63b04f2f7f138794c7d8792ed8"
-    ],
-    "madder": [
+   "madder": [
+    [
      38,
      "e26e6841f22c3998ef7684cea7a02e2254369d5881ef617dfe9df9c9624600d5"
+    ],
+    null
+   ],
+   "redcedar": [
+    null,
+    [
+     38,
+     "e43525a63d713cddf00118556728133ba4117f6360fc89d05a7d02d773719585"
     ]
-   }
+   ]
   },
   "Ropewalk:game:0": {
-   "fit": "fa9d08af10cfd6556ce2b5e1dea7cd9c772664a69443bf9bd468306e79cc3ec7",
-   "groups": {
-    "cord": [
-     4608,
-     "b9d71c9fdbfd01c1cdd2f80006c43cdb8aceddf0fe18a0a0393ccd72c20f6781"
-    ],
-    "drift": [
+   "drift": [
+    [
      750,
      "33c60510d880a536804fa6ed8975f081104cf28c0076f5201c5a742c46395218"
     ],
-    "endgrain": [
-     181,
-     "62387fe62e55ee19281f0b016d4eed0acae0274a71e81322eb0eb644d9858d81"
-    ],
-    "iron": [
-     1792,
-     "ca3e12f025bbb7015bb0914bb49133aa43be5e357ef93358259cf8ebb592f587"
-    ],
-    "moss": [
-     468,
-     "cb116491979993f9a4f9add421a8273ca6c79393d9fb9a6151561ac7f8736a07"
-    ],
-    "oak": [
-     12,
-     "6a5956a1cda570233069142c1ed9c487d80fc3714a921c73293901fab8162173"
-    ],
-    "shadow": [
-     337,
-     "046c38832e714c7cb5a491ac58de847367b693cc002f18c5dec67fde14b74519"
+    [
+     750,
+     "a443786c12889b3aaf799b191e37ecd6432c8753c4a762501ab80b5e5e9028e9"
     ]
-   }
-  },
-  "Ropewalk:game:1": {
-   "fit": "fa9d08af10cfd6556ce2b5e1dea7cd9c772664a69443bf9bd468306e79cc3ec7",
-   "groups": {
-    "drift": [
-     140,
-     "88d405cce1cd25276ba3eb81b70f309baa0cbf8cf034bbe522d4a7aadae96aa0"
-    ],
-    "endgrain": [
-     28,
-     "87e79ecff7cccc4152bb31aaa695683dd94fe676fd09ac80dd660f64166338fd"
-    ]
-   }
-  },
-  "Shade:game:0": {
-   "fit": "66125f59262c8a21f404c2acb46c822aa91f6d0db0bbac2d364fdb0b25413f85",
-   "groups": {
-    "cedar": [
-     18,
-     "454a818591c8edc3e801f322f4d71e357a0a74ff853a31af6210d8d94e655daa"
-    ],
-    "endgrain": [
-     36,
-     "17e9ad85a8f735204cd200282b119bd049881e59ee9ce0392d37ab912b312a4b"
-    ],
-    "iron": [
-     1622,
-     "a48de9812301dadce0f6fc3dd237a13513bd1171c05f5b94c4e8e21e15ee4664"
-    ],
-    "madder": [
-     1196,
-     "46990f2711fd4550e359c469d63343031fc46201e2b0b9579c7c733d46eef1a7"
-    ],
-    "oak": [
-     18,
-     "fce65e373fa52bf0ba1577ebae07131845a3c0c9a49a08eb076be6c219e818c0"
-    ],
-    "straw": [
-     960,
-     "35808f456cdcfdae8c7ce279af822df9a65e1ef1db7987820536a9431a737f83"
-    ]
-   }
-  },
-  "Shade:game:1": {
-   "fit": "66125f59262c8a21f404c2acb46c822aa91f6d0db0bbac2d364fdb0b25413f85",
-   "groups": {
-    "cedar": [
-     16,
-     "7a4eb776613d606e9902cb3344dea5f0bafe6cdd4f69e63b1130e3972137a420"
-    ],
-    "iron": [
-     200,
-     "488baaf3c4d8e2e9c731dc844be8e3fc8b3b0782fee4f8a4cc609f08b04fdde8"
-    ],
-    "madder": [
-     696,
-     "61e09ae281aef72017a3ab79aaf79e1a645144a1fe43bf02e3faa89865715e99"
-    ],
-    "oak": [
-     16,
-     "c880dfa79b1d2114a3356399ad450493c6749d832014adaf5e0c5c0bd493261b"
-    ],
-    "straw": [
-     560,
-     "c5caa4bfc89e6096ab05101c0d14daab943785a0b77c40c7daaeaa7de919225a"
-    ]
-   }
-  },
-  "Shade:source:0": {
-   "fit": "66125f59262c8a21f404c2acb46c822aa91f6d0db0bbac2d364fdb0b25413f85",
-   "groups": {
-    "cedar": [
-     2240,
-     "6fe0dcbc9521455ba57d533bc535bae1eb8b49a0b042d31c258a5969a8112b43"
-    ],
-    "endgrain": [
-     128,
-     "79063545e847824501480e3377e56de0d0e371b6a97591acdd4d87b93020c957"
-    ],
-    "iron": [
-     2934,
-     "6dd59b394e5029ec92063adde43eed20f56b19954ebc2a36b3f3d88fe5e8d536"
-    ],
-    "madder": [
-     4700,
-     "a62c98e3db382261f9a97282983d933838afe61de5938d2df3218fe22894d0ab"
-    ],
-    "oak": [
-     2496,
-     "016dc7d01280345bc1ec4785e1ce941861be44201d829088d5794f78072137e5"
-    ],
-    "straw": [
-     3840,
-     "05b8098cef60e24451b84294ed813b6df341cec0d94d07be4abdc03fa0a1c71d"
-    ]
-   }
-  },
-  "Shade:source:1": {
-   "fit": "66125f59262c8a21f404c2acb46c822aa91f6d0db0bbac2d364fdb0b25413f85",
-   "groups": {
-    "cedar": [
-     16,
-     "7a4eb776613d606e9902cb3344dea5f0bafe6cdd4f69e63b1130e3972137a420"
-    ],
-    "iron": [
-     200,
-     "488baaf3c4d8e2e9c731dc844be8e3fc8b3b0782fee4f8a4cc609f08b04fdde8"
-    ],
-    "madder": [
-     696,
-     "61e09ae281aef72017a3ab79aaf79e1a645144a1fe43bf02e3faa89865715e99"
-    ],
-    "oak": [
-     16,
-     "c880dfa79b1d2114a3356399ad450493c6749d832014adaf5e0c5c0bd493261b"
-    ],
-    "straw": [
-     560,
-     "c5caa4bfc89e6096ab05101c0d14daab943785a0b77c40c7daaeaa7de919225a"
-    ]
-   }
+   ]
   },
   "Walk:game:0": {
-   "fit": "f85f515fe124970f952d3e1f31b517ebf4a293684e212ccd38669e822f2fccd5",
-   "groups": {
-    "basalt": [
-     1290,
-     "4935f0fe6bdfe153591b9f46a1587a45a3c15f24f03e590107829a64a2a976cb"
-    ],
-    "cord": [
-     2704,
-     "54fa1a46d00775ac6534eccc31fcc72666453366a5f2fdee09423b8aeb933d81"
-    ],
-    "drift": [
+   "drift": [
+    [
      1476,
      "69ba140dd3b290528addd992b5c58a7104d51138cb4b8dbff675c9e9c4c31995"
     ],
-    "endgrain": [
+    [
+     1476,
+     "14c1b087617ef72e65e3a8d356059e46fabb73a6501590dd273ee486d4f2a643"
+    ]
+   ],
+   "endgrain": [
+    [
      218,
      "5e0c8415115f2b55c4ec7a6ebe099b5a1f9d96faae1df9d462bc0e450d05c460"
     ],
-    "iron": [
-     7756,
-     "8143d1046cfeccf880a99d84f7b498789bb25c579d3ff2fd1c380abfb0730958"
-    ],
-    "oak": [
+    [
+     218,
+     "98ad976f648986daa4b0792534601595e08dc358db54c3466efa1ea885f2b499"
+    ]
+   ],
+   "oak": [
+    [
      198,
      "7ad0d6c1e544d8ebe75f46517b630a26bbcafe8e1d6b5b54f46ab2ff1d4c28be"
     ],
-    "patina": [
-     1880,
-     "a5cac491b8f4e57a7e7ebc7dcec7da7a00e6b4a318947619f18e84e9951ef987"
-    ],
-    "shadow": [
-     6,
-     "6078afc00b5d61a83449f882768c23f027862eb4960a761b8f0ce2be284e5489"
-    ],
-    "wet": [
-     492,
-     "2d734582879c1695690c6d69515c09e62ae336e381f0e17f073e4f7fa6072184"
-    ],
-    "worn": [
-     740,
-     "eaeee0a3d0641aab753e0a20f0d275b01e5183fbc43ed7c37f0803ff1b2aaa2e"
+    [
+     198,
+     "9faa34382e24a8b3cbdcbea7b58ef7c0e99c0a579c866993540126a23b556b67"
     ]
-   }
-  },
-  "Walk:game:1": {
-   "fit": "f85f515fe124970f952d3e1f31b517ebf4a293684e212ccd38669e822f2fccd5",
-   "groups": {
-    "drift": [
-     190,
-     "bec6a6a40fec05914f70ba753d97c8687808859a8f01bcabd45d1c54fc86b79b"
-    ],
-    "endgrain": [
-     28,
-     "3b4533d69732dac54784b872f388bca1838a993e5ea01c6aa7d8023a71cdb824"
-    ]
-   }
+   ]
   }
  },
- "method": "Use the reviewed fittings.py and kit.py in a separate fixture registry. Rebuild the same marked boards, signs, spikes and awning fixtures under the current input hashes. All 21 distinct Mark keys and three holders have both game cuts. Four named emblems and all holders also have source cuts.",
- "priorReplaysRetained": [],
+ "registryPlacementSample": {
+  "fixtures": 207,
+  "sha": "bdac38385c48b9c0a4192bbc6815e46fee6b206628cefcaf956eec2be815aff3"
+ },
  "reviewReceipt": "109f489c657a104110d07fad3a1fe0c073be500903375dd7a6dc26c60fe284e7",
  "reviewedInputs": {
   "src/fittings.py": "a65d960138a013382543baa15d836c2de181a6ea1d3f26477d529c48562029e0",
@@ -961,6 +881,33 @@
   "src/records.py": "21a53ed6a608e1e6c833dd234536fd547768c6a9a1cd43fbfcc40cf00284d51f",
   "src/shopfloor.py": "1bb33e7547f35add5b400f833940f0afe15a443a6dadf98f7bd8fae29f179110"
  },
+ "scanRecipe": "d3f697a33073be825f44bfbfcf269b410fb42d9cb23aebd5e622aea81a406465",
  "scope": "69151d2612ec8e92ca05dea47fdda4295f19a477fa42a1acc2e26096158652ce",
- "snapshotManifest": "d94a96cefa475325c4e5a1ffefd57b7c9330cf39bcd1c37bcb7d070b2920439c"
+ "signfit151": {
+  "passed": 20,
+  "reedSignMargin": {
+   "game0": {
+    "instances": 4,
+    "minOverlapMM": 5.2826,
+    "samples": 64
+   },
+   "game1": {
+    "instances": 4,
+    "minOverlapMM": 5.8272,
+    "samples": 68
+   },
+   "source0": {
+    "instances": 4,
+    "minOverlapMM": 5.088,
+    "samples": 64
+   },
+   "source1": {
+    "instances": 4,
+    "minOverlapMM": 5.8272,
+    "samples": 68
+   }
+  },
+  "samples": 380,
+  "worstAbsOffsetMM": 3.545
+ }
 }

@@ -1,0 +1,184 @@
+{
+ "mesh": "b021be2cb514988656990f7b095b4dafe87b7758b4fe9d2b249ec9f6f68c114e",
+ "operator": "barrel tile",
+ "context": "30m opaque source atlas window",
+ "eyes": [
+  {
+   "name": "court Public writs",
+   "world": [
+    17.395,
+    -6.751,
+    14.316
+   ],
+   "samples": 5200,
+   "roof": 18,
+   "barrels": 0,
+   "first": {
+    "beam": 18
+   }
+  },
+  {
+   "name": "court Public writs",
+   "world": [
+    17.395,
+    -5.807,
+    14.316
+   ],
+   "samples": 5200,
+   "roof": 12,
+   "barrels": 0,
+   "first": {
+    "beam": 12
+   }
+  },
+  {
+   "name": "court Session bell",
+   "world": [
+    19.105,
+    -6.751,
+    14.316
+   ],
+   "samples": 5200,
+   "roof": 0,
+   "barrels": 0,
+   "first": {}
+  },
+  {
+   "name": "court Session bell",
+   "world": [
+    19.105,
+    -5.807,
+    14.316
+   ],
+   "samples": 5200,
+   "roof": 0,
+   "barrels": 0,
+   "first": {}
+  },
+  {
+   "name": "court Court entry",
+   "world": [
+    21.0,
+    -6.751,
+    14.316
+   ],
+   "samples": 5200,
+   "roof": 0,
+   "barrels": 0,
+   "first": {}
+  },
+  {
+   "name": "court Court entry",
+   "world": [
+    21.0,
+    -5.807,
+    14.316
+   ],
+   "samples": 5200,
+   "roof": 0,
+   "barrels": 0,
+   "first": {}
+  },
+  {
+   "name": "court East bay",
+   "world": [
+    22.895,
+    -6.751,
+    14.316
+   ],
+   "samples": 5200,
+   "roof": 0,
+   "barrels": 0,
+   "first": {}
+  },
+  {
+   "name": "court East bay",
+   "world": [
+    22.895,
+    -5.807,
+    14.316
+   ],
+   "samples": 5200,
+   "roof": 0,
+   "barrels": 0,
+   "first": {}
+  },
+  {
+   "name": "court East return",
+   "world": [
+    24.605,
+    -6.751,
+    14.316
+   ],
+   "samples": 5200,
+   "roof": 17,
+   "barrels": 0,
+   "first": {
+    "beam": 15,
+    "hip soffit": 2
+   }
+  },
+  {
+   "name": "court East return",
+   "world": [
+    24.605,
+    -5.807,
+    14.316
+   ],
+   "samples": 5200,
+   "roof": 11,
+   "barrels": 0,
+   "first": {
+    "beam": 11
+   }
+  },
+  {
+   "name": "court Behind portico",
+   "world": [
+    18.5967,
+    -5.807,
+    14.316
+   ],
+   "samples": 5200,
+   "roof": 0,
+   "barrels": 0,
+   "first": {}
+  },
+  {
+   "name": "court Behind portico",
+   "world": [
+    19.7983,
+    -5.807,
+    14.316
+   ],
+   "samples": 5200,
+   "roof": 0,
+   "barrels": 0,
+   "first": {}
+  },
+  {
+   "name": "court Behind portico",
+   "world": [
+    22.2017,
+    -5.807,
+    14.316
+   ],
+   "samples": 5200,
+   "roof": 0,
+   "barrels": 0,
+   "first": {}
+  },
+  {
+   "name": "court Behind portico",
+   "world": [
+    23.4033,
+    -5.807,
+    14.316
+   ],
+   "samples": 5200,
+   "roof": 0,
+   "barrels": 0,
+   "first": {}
+  }
+ ]
+}

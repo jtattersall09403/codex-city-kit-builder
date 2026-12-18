@@ -8,15 +8,23 @@ RISE=3.4
 def leaf(f):
  B=f.box
  B('oak',0,.045,1.14,1.48,.084,2.28,0,True)
- if f.lod:return
+ if f.lod:
+  if f.profile=='game':
+   # Keep the dark iron silhouette attached to the slab beyond the plank switch.
+   for side in (-1,1):
+    for z in (.32,1.81):
+     B('iron',side*.415,-.031,z,.613,.082,.083)
+    B('iron',side*.141,-.0285,1.075,.127,.077,.259)
+  return
  for i in range(10):
   B('oak',(i-4.5)*.146,-.006,1.15,.142,.052,2.24,.005)
  for s in [-1,1]:
   for z in [.32,1.81]:
    B('iron',s*.415,-.051,z,.613,.042,.083,.007)
    for j in range(4):stud(f,'bronze',(s*(.20+.147*j),-.07,z),(s*(.20+.147*j),-.088,z),.031,rounds=6)
-  B('iron',s*.141,-.052,1.075,.127,.03,.259,.009)
-  f.beam('bronze',(s*.141,-.072,1.114),(s*.141,-.152,1.114),.043,rounds=7)
+  # Embed the back of the escutcheon in both boards and seat the pivot in its face.
+  B('iron',s*.141,-.047,1.075,.127,.040,.259,.009)
+  f.beam('bronze',(s*.141,-.062,1.114),(s*.141,-.152,1.114),.043,rounds=7)
   loop(f,'bronze',s*.141,-.143,1.053,.061,.0083,s*1.782)
 def bay(f,m,kind='light',bars=False,*,glass_shift=(0.,0.)):
  B=f.box

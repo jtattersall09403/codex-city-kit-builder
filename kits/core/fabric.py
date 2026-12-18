@@ -4,8 +4,15 @@ from math import sin,cos,pi,hypot,atan2,sqrt,ceil,tau
 from contextlib import contextmanager
 from pathlib import Path
 import numpy as np
+from relief import WOOD, STAINS, substrate
 from collections import defaultdict
 from functools import lru_cache
+
+def turn_sides(profile,error):
+ """Even angular spacing with a bounded sagitta. Preserve every axial cut."""
+ if not 0<error<=.003:raise ValueError('Expected a radial error in metres')
+ radius=max(r for _,r in profile)
+ return max(10,ceil(pi/math.acos(1-min(.5,error/max(radius,1.e-6)))))
 
 def unit(v):
  return v/np.linalg.norm(v)
@@ -34,7 +41,8 @@ class Fabric:
   p=np.asarray(p,dtype=float)
   if len(p)<3:return
   self.faces[m].append((p@self.R.T+self.org,p if uv is None else np.column_stack((uv,np.zeros(len(p)))),shift))
- def box(self,m,x,y,z,w,d,h,b=0,hit=False,*,drip=False,exposed=False,max_recess=None,lining=None):
+ def box(self,m,x,y,z,w,d,h,b=0,hit=False,*,drip=False,exposed=False,max_recess=None,lining=None,as_course=True):
+  if exposed=='crosscut' and m not in WOOD:raise ValueError('A timber crosscut needs solid wood')
   if exposed=='both' and m not in ('ashlar','splash'):
    raise ValueError('Two-sided courses need masonry')
   if min(w,d,h)<1e-5:return
@@ -51,13 +59,16 @@ class Fabric:
    scale=3.6 if m in ('plaster','ochre') else 3.2 if m=='brick' else 4 if m in ('oldstone','splash') else 2
    if m in ('fired','smoked','worn','wet'):shift=((a[0]*.634+a[1]*.371+a[2]*1.34)%1,(a[0]*.347-a[1]*.118+a[2]*.838)%1)
    else:shift=(((self.org@self.R[:,0])+.359*self.org[1])/scale%1,self.org[2]/scale%1)
-  if self.lod and m in ('oak','cedar','drift') and max(w,d,h)>.143:
+  if m in STAINS:
+   # Avoid advancing the host's random stream when adding a stain.
+   shift=((x*.381+y*.77+z*.137)%1,(y*.403+z*.891+x*.62)%1)
+  if self.lod and m in WOOD and max(w,d,h)>.143:
    from worked import distant
-   return distant(self,m,x,y,z,w,d,h,shift)
-  if not self.lod and m in ('freestone','ivory','patina','basalt'):
+   return distant(self,m,x,y,z,w,d,h,shift,crosscut=exposed=='crosscut')
+  if as_course and not self.lod and m in ('freestone','ivory','patina','basalt'):
    from dressed_stock import course
    if course(self,m,x,y,z,w,d,h,b,shift,drip=drip,exposed=exposed):return
-  if not self.lod and m in ('cedar','oak','drift') :
+  if not self.lod and m in WOOD :
    from worked import timber
    if m=='drift':shift=(abs((x*.317+y*.284+z*.13)%1),abs((x*.738+y*.97+z*.543)%1))
    if lining is not None and self.profile=='game':
@@ -90,7 +101,7 @@ class Fabric:
     p,q,r=[(*B[j%8],z0-b*s) for j in range(i*2,i*2+3)]
     self.face(m,[p,q,a][::s],shift);self.face(m,[q,r,a2,a][::s],shift)
  def loft(self,m,rings,shift=(0,0),cap=True,*,wrap=None):
-  if m in ('oak','drift','cedar') and (not self.lod or len(rings)>3 and len(rings[0])==4):
+  if m in WOOD and (not self.lod or len(rings)>3 and len(rings[0])==4):
    from worked import loft_grain
    if loft_grain(self,m,rings,shift,cap):return
   if cap:
@@ -106,7 +117,7 @@ class Fabric:
    return
   for l,h in zip(rings,rings[1:]):
    for i in range(len(l)):self.face(m,[l[i-1],l[i],h[i],h[i-1]],shift)
- def turn(self,m,x,y,profile,n=12,a=0):
+ def turn(self,m,x,y,profile,n=12,a=0,*,game_error=None):
   if self.lod:n=max(5,n//2)
   else:
    from polish import circle, turned
@@ -119,8 +130,11 @@ class Fabric:
     if stock is not None:
      from polish import peened_spike
      return peened_spike(self,x,y,stock,n,a)
-   n=circle(max(r for _,r in profile),n,m)
-   if m in ('oak','cedar','drift'):
+   if self.profile=='game' and game_error is not None:
+    if m not in ('iron','bronze'):raise ValueError('Expected forged stock')
+    n=turn_sides(profile,game_error)
+   else:n=circle(max(r for _,r in profile),n,m)
+   if m in WOOD:
     from worked import finial
     return finial(self,m,x,y,profile,n,a)
    return turned(self,m,x,y,profile,n,a)
@@ -152,7 +166,7 @@ class Fabric:
         and not key and d<=.1):
    from polish import iron_arch
    return iron_arch(self,m,x,y,z,r,t,d,rise)
-  elif m in ('oak','cedar','drift'):
+  elif m in WOOD:
    from worked import arc
    return arc(self,m,x,y,z,r,t,d,n,rise,key)
   for i in range(n):
@@ -188,7 +202,7 @@ class Fabric:
     a[abs(l[:,2])>.94]=[0,1,0]
     U=np.cross(a,l);U/=np.linalg.norm(U,axis=1)[:,None]
     V=np.cross(l,U)
-    uv=q@np.stack([U,V],axis=2)/meta[mat][0]+sh[:,None,:]
+    uv=q@np.stack([U,V],axis=2)/meta[substrate(mat)][0]+sh[:,None,:]
     if self.key.startswith("Lane") and mat in ("wash","setts"):uv=q[:,:,:2]/meta[mat][0]
     if mat in ("brocade","signpaint","leafcards"):uv=q[:,:,:2]
     block=np.concatenate((p,np.repeat(N[:,None,:],3,axis=1),uv),2).reshape(-1,8)

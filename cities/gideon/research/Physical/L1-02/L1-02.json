@@ -1,0 +1,130 @@
+{
+ "family": "L1-02",
+ "scope": "36a16ee57e6e9055c001ed89a2c250701f4592d055cb32f8ede83f60d1c20f3d",
+ "reviewReceipt": "0fb9be9b21b2acb206c4c00eaf725ddf552538349f5ce29064540050cad3caf1",
+ "reviewedInputs": {
+  "src/dressed_stock.py": "33f03aeb93651de5d36a1ded45ff9ef1c411c0bfd556486d12857aa2561e4aca",
+  "src/nosing.py": "879d77b7a0732e6e13b4c1b322f1cc33570335b29e66aa7d892936d57926d9f3",
+  "src/check_nosing.py": "7a18df22637b28f9eef4fd2ac02779f1d691b1f2f1c02a95b2e69af0b232d7af",
+  "src/trim_bake.py": "b81072919bdbeb5c8b79d3e8d1e32054caf0f725b2ffd2c5c2237943c66a2831"
+ },
+ "currentInputs": {
+  "src/dressed_stock.py": "33f03aeb93651de5d36a1ded45ff9ef1c411c0bfd556486d12857aa2561e4aca",
+  "src/nosing.py": "85a677331b41d030db15b5cc3bd7008f0694f13ac4cd83d9b1b9e340367800fc",
+  "src/check_nosing.py": "7a18df22637b28f9eef4fd2ac02779f1d691b1f2f1c02a95b2e69af0b232d7af",
+  "src/trim_bake.py": "b81072919bdbeb5c8b79d3e8d1e32054caf0f725b2ffd2c5c2237943c66a2831"
+ },
+ "verifiedEvidence": 17,
+ "probeSHA256": "16d7528c97eefe3dac2d187b79b4ed2c0ea61598530eb17bfbd91ecb312602e3",
+ "tests": {
+  "suite": "86bf592060b1df9a1c68a99bd895ee042dca4c4f9e5a4f4cf049e62b28113f48",
+  "passed": 5
+ },
+ "authority": "Geometry and selector evidence only. No installed flight or existing decision was changed or regraded.",
+ "method": "Compare the reviewed scan151 default against current default and stock recipe. SHA-256 covers all packed little-endian float32 position, normal and UV rows. Test the separate closed support in both levels.",
+ "projectionHelpersIdentical": true,
+ "rows": [
+  {
+   "key": "ProcessionTread",
+   "lod": 0,
+   "defaultSHA256": "5c2c77e8579b6d360ef84b0e4e0699ecdb0c1cd28165c5078165fe5b1dda590e",
+   "default": {
+    "triangles": 256,
+    "boundary": 48,
+    "minNormalDot": 0.7296935675950016,
+    "minAreaMM2": 38.75792910137373
+   },
+   "bedded": {
+    "triangles": 374,
+    "boundary": 0,
+    "minNormalDot": 0.7313162471474148,
+    "minAreaMM2": 39.0243715049346,
+    "euler": 2,
+    "signedVolumeM3": 2.135929342154596,
+    "oldstoneSHA256": "c564b31417b8876d6a98016dfe8d4758257bc027f945d24a94cbb9e456165bef",
+    "steptileSHA256": "b009f11a35060ae0bcf3d3387d469e2e2651df64d379843c65e346a4fd404c07",
+    "maxLiftMM": 1.3347976207733154
+   }
+  },
+  {
+   "key": "ProcessionTread",
+   "lod": 1,
+   "defaultSHA256": "239bab917d14caeb38041f6532e6638793f73a8dc55d88765194c83ca60da90a",
+   "default": {
+    "triangles": 16,
+    "boundary": 12,
+    "minNormalDot": 0.9361027479171753,
+    "minAreaMM2": 39847.499154657125
+   },
+   "bedded": {
+    "triangles": 42,
+    "boundary": 0,
+    "minNormalDot": 0.9361027479171753,
+    "minAreaMM2": 3019.499956101179,
+    "euler": 2,
+    "signedVolumeM3": 2.142245009361559,
+    "oldstoneSHA256": "a12119fcc77219adc318ef2627ecd1ba956c5a8019e7a48d901c01403630ce6a",
+    "steptileSHA256": "239bab917d14caeb38041f6532e6638793f73a8dc55d88765194c83ca60da90a",
+    "maxLiftMM": 0.0
+   }
+  },
+  {
+   "key": "ProcessionBond",
+   "lod": 0,
+   "defaultSHA256": "71a38ca32eccda1253cf06d2e5ec18b0dcb5e2e7d35ef2bd244c0dbfbd5faf8c",
+   "default": {
+    "triangles": 320,
+    "boundary": 56,
+    "minNormalDot": 0.711445401345213,
+    "minAreaMM2": 38.858189620241326
+   },
+   "bedded": {
+    "triangles": 462,
+    "boundary": 0,
+    "minNormalDot": 0.7302094049294381,
+    "minAreaMM2": 39.0655542010858,
+    "euler": 2,
+    "signedVolumeM3": 2.134926083685895,
+    "oldstoneSHA256": "1ef81038f46c4f89abc4af895f441b02726e61a67db803b90ca000aa22c1c452",
+    "steptileSHA256": "b6204fc9ada8464795d40de7c24fd9d233ebd4b7b0d8e99818a1ce1afae3d57d",
+    "maxLiftMM": 2.035912036895752
+   }
+  },
+  {
+   "key": "ProcessionBond",
+   "lod": 1,
+   "defaultSHA256": "c9f7c9880f5a412774340ceb368fd8385a411a0a431f07fec937de59c3bf974e",
+   "default": {
+    "triangles": 16,
+    "boundary": 12,
+    "minNormalDot": 0.9361027479171753,
+    "minAreaMM2": 39847.499154657125
+   },
+   "bedded": {
+    "triangles": 42,
+    "boundary": 0,
+    "minNormalDot": 0.9361027479171753,
+    "minAreaMM2": 3019.499956101179,
+    "euler": 2,
+    "signedVolumeM3": 2.142245009361559,
+    "oldstoneSHA256": "a12119fcc77219adc318ef2627ecd1ba956c5a8019e7a48d901c01403630ce6a",
+    "steptileSHA256": "c9f7c9880f5a412774340ceb368fd8385a411a0a431f07fec937de59c3bf974e",
+    "maxLiftMM": 0.0
+   }
+  }
+ ],
+ "gate": {
+  "automaticFallback": 30,
+  "explicitBlocked": 30,
+  "completeDeclarations": 4,
+  "invalidBeddedArgumentsRejected": 6,
+  "contacts": [
+   "left-cheek",
+   "right-cheek",
+   "bed",
+   "back"
+  ],
+  "selectorSHA256": "da315028ec55bbfa2f3b6fec787aa477c312fae9976ed7f81008bb26c01c1201",
+  "limits": "Automatic and forced standard recipes emit the open strip only with declarations. bedded() is an explicit low-level constructor, with no placement checks. Validate the hinge, side cheeks, seats, bed and heights on every installation."
+ }
+}

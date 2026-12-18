@@ -350,7 +350,8 @@ def paving(f,W,D,m):
       B('clay' if a*b!=1 else 'umber',x+a*p*.249,y+b*p/3,-.009,p*.5-.007,p/3-.006,.042,.006)
    else:
     tile=m if v>.267 else ('umber' if m=='clay' else 'basalt' if m=='damp' else 'flags')
-    B(tile,x,y,f.r.uniform(-.013,-.007),p-.007,p-.007,.044,.007)
+    z=f.r.uniform(-.013,-.007)
+    settled_flags.fitted(f,tile,(i,j),x,y,z,p-.007,p-.007,.044,.007)
 
 def hearth(f,run,cross,levels,bread):
  # Wall-frame +Y faces into the room. Cross is measured towards local -X.

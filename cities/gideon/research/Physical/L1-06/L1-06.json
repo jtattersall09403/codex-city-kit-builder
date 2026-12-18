@@ -1,198 +1,183 @@
 {
- "authority": "Measurement only. No change of score, acceptance, tested status or scope.",
- "changedInputs": {
-  "src/finish.py": "f8fdd93c04411378b85bf8d952a0cecf59488f6e5ae15f73a925df78b64b98e6",
-  "src/worked.py": "17d914c87b15a1e752fed7730cbc45ed84cd84e6d99cb8063bff6f2a3692028e"
+ "authority": "Measurements only. No acceptance, score or gameplay claim. These are selected physical probes.",
+ "changedTimberMetrics": {
+  "Davit": {
+   "drift": {
+    "after": [
+     174,
+     "0a9fdb6fcc7f803414c44260fc8cc787e0205d3ce5efb8735ff3f819e5dd39b5"
+    ],
+    "before": [
+     174,
+     "d3b3e30185a178e7338372334fdbc6e7a1087c22c0ef7364fff23b5f581699c8"
+    ],
+    "newMetrics": {
+     "folds": 0,
+     "minNormalDot": 0.8428122074063504,
+     "outOfScale": 0,
+     "over2": 0,
+     "uvAnisotropyMax": 1.1360919400424683
+    },
+    "normal": [
+     233,
+     28.202292324770276
+    ],
+    "oldMetrics": {
+     "folds": 0,
+     "minNormalDot": 0.849263486075356,
+     "outOfScale": 4,
+     "over2": 0,
+     "uvAnisotropyMax": 1.7392833141789186
+    },
+    "position": [
+     96,
+     0.365066542723211
+    ],
+    "uv": [
+     40,
+     9.13431603461504
+    ]
+   },
+   "endgrain": {
+    "after": [
+     62,
+     "1573d3f6dbcbb03683857b6da6719a87ac3134a62ac69f5910a4bd292a2bb5d9"
+    ],
+    "before": [
+     62,
+     "f9477e63a6c5853f0f503d23e4076a29525b0599f63b675f1bce3da77f31a453"
+    ],
+    "newMetrics": {
+     "folds": 0,
+     "minNormalDot": 0.993909258516837,
+     "outOfScale": 0,
+     "over2": 0,
+     "uvAnisotropyMax": 1.390477427653595
+    },
+    "normal": [
+     72,
+     0.13796493209736058
+    ],
+    "oldMetrics": {
+     "folds": 0,
+     "minNormalDot": 0.9941598625878499,
+     "outOfScale": 0,
+     "over2": 0,
+     "uvAnisotropyMax": 1.3577657554321567
+    },
+    "position": [
+     24,
+     0.365066542723211
+    ],
+    "uv": [
+     0,
+     0.0
+    ]
+   },
+   "oak": {
+    "after": [
+     310,
+     "ff8016b4458a0698c81939dc84040ef79b507d2cf97defef547a212eca6acff5"
+    ],
+    "before": [
+     310,
+     "2cb4935bdd4fcb0f87c198601846f03819703a46e27c873eaf31084cc625a2a1"
+    ],
+    "newMetrics": {
+     "folds": 0,
+     "minNormalDot": 0.7992194615303113,
+     "outOfScale": 14,
+     "over2": 0,
+     "uvAnisotropyMax": 1.7116826131495388
+    },
+    "normal": [
+     341,
+     28.532443784200844
+    ],
+    "oldMetrics": {
+     "folds": 0,
+     "minNormalDot": 0.8315041101541958,
+     "outOfScale": 19,
+     "over2": 1,
+     "uvAnisotropyMax": 2.309536274466839
+    },
+    "position": [
+     112,
+     0.3964184784939344
+    ],
+    "uv": [
+     48,
+     13.585007190704346
+    ]
+   }
+  },
+  "PileSister": {
+   "oak": {
+    "after": [
+     100,
+     "bb1b1f3564e829902048ae3b875f3bb64c4ead34ea7e6d356818edebedfb761c"
+    ],
+    "before": [
+     100,
+     "a468d8901b53f1289dc735d048e6a64e1b5b47f43ad41e09cf9a63cc7c33f4b5"
+    ],
+    "newMetrics": {
+     "folds": 0,
+     "minNormalDot": 0.8329998681831652,
+     "outOfScale": 0,
+     "over2": 0,
+     "uvAnisotropyMax": 1.151783240147277
+    },
+    "normal": [
+     271,
+     35.486537295515966
+    ],
+    "oldMetrics": {
+     "folds": 0,
+     "minNormalDot": 0.8336864535923347,
+     "outOfScale": 6,
+     "over2": 3,
+     "uvAnisotropyMax": 2.9432473582251237
+    },
+    "position": [
+     96,
+     0.5234362015697499
+    ],
+    "uv": [
+     32,
+     15.527620911598206
+    ]
+   }
+  }
  },
- "context": {
-  "archivedSHA256": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
-  "cases": 56,
-  "currentSHA256": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
-  "finishControls": 8,
-  "olderInputsSHA256": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
-  "probeSHA256": "c9a853e5475a6035a7f2cba416cf8cc606bfd3702eb2d52d20d9af3acb23ef59"
+ "companionProbeSHA256": {
+  "bearing151.py": "4983093d131835d2825d4041aab497b3bb93503c313085c476458d9fd18eec29",
+  "check.py": "387110a510f4a2354c281c76075005e49b899e4f139889261b1f2aa8ff3a76cc",
+  "diagnostics.py": "e5e5a8094d870a3cdb1e1df0b572621d668f28f2269110db4448ee7eb82464be",
+  "equiv.py": "c9a853e5475a6035a7f2cba416cf8cc606bfd3702eb2d52d20d9af3acb23ef59",
+  "fixture.py": "d190124aa94e163d04084afa8ff042cec1621dfd7efcb180840cdb24f9f80a0e",
+  "incidental.py": "e845774b707d5e0586c0e6b5e671a5b5590249f32b43fb5a75408953d4c96d25",
+  "light151.py": "47b3744562d185ada08570a3c66bef19ed4cc61685263a7879b9daef639ddbd5",
+  "outlines.py": "49dcf31a45ff3d53900e2cd7248a7a955c00e1918dec40d6f34d47cd11c95c12",
+  "package151.py": "d273e90f467b173cb97b85ed865be2727ecd058e1406b379958d6b8160b15731",
+  "paired.py": "7932f1b847cffc564e79cf6a01404fc6149fd8b4b46da172e7a8f6ecab50ebb9",
+  "probe.py": "e9ac5d6cf95a21acb3c2bb548c2d13aeb9a9c8ff9a7055b2e5f4c17feb5aa710"
  },
  "currentInputs": {
   "plans/finishes.json": "c32ed11dfd0673a96d41d0a3946c23bc3e1482540b32f6d59a7c359a29fbe26c",
   "src/finish.py": "f8fdd93c04411378b85bf8d952a0cecf59488f6e5ae15f73a925df78b64b98e6",
   "src/finish_choice.py": "d2ffb0a013f6df66d0b1149414ab5c7bfccddd3de62de10fa893cd0f7d4d00b9",
   "src/grey_oak.py": "ca0b997e335870a4bd39510e4c5d9b9f28e7aaaff48c2999827673257211d317",
-  "src/worked.py": "17d914c87b15a1e752fed7730cbc45ed84cd84e6d99cb8063bff6f2a3692028e"
+  "src/worked.py": "5c373ad81b35e8a3ed677d9efa32e1f0dd7f80f98ba6b31164611b5221e35826"
+ },
+ "directChange": {
+  "src/worked.py": [
+   "17d914c87b15a1e752fed7730cbc45ed84cd84e6d99cb8063bff6f2a3692028e",
+   "5c373ad81b35e8a3ed677d9efa32e1f0dd7f80f98ba6b31164611b5221e35826"
+  ]
  },
  "family": "L1-06",
- "matchingOutputs": {
-  "Counter:game:0": {
-   "fit": "b13f4843d372ef95be912c77afeffeae9568735e7c58567495ed099dc309da21",
-   "groups": {
-    "endgrain": [
-     72,
-     "81b8bf55cc9ea59b4947f2cac1d004a8366b34727949ce5c138ac3ba28d0e879"
-    ],
-    "oak": [
-     608,
-     "9daa9f1f809d33f6e6e40466e08c2b584f34092df0043d1a8b9cd5510e1203ea"
-    ]
-   }
-  },
-  "Counter:game:1": {
-   "fit": "b13f4843d372ef95be912c77afeffeae9568735e7c58567495ed099dc309da21",
-   "groups": {
-    "endgrain": [
-     20,
-     "541fe6674be23de45692106006239f3a7f13dffd5c333f7113400f82884a7358"
-    ],
-    "oak": [
-     24,
-     "e8ba25c9ee51e9997605fd183527a8f679e9667883bd878b4536909eeaa65cc3"
-    ]
-   }
-  },
-  "Counter:source:0": {
-   "fit": "b13f4843d372ef95be912c77afeffeae9568735e7c58567495ed099dc309da21",
-   "groups": {
-    "endgrain": [
-     104,
-     "fd1a9342acaaa7fc0e246b381bc0647ebd1176eb1530766dfea7b9a1157074fc"
-    ],
-    "oak": [
-     4990,
-     "a058695145649548b2c8e07fe45517a479dfc4b28c22430a5d510c3ed868cd29"
-    ]
-   }
-  },
-  "Counter:source:1": {
-   "fit": "b13f4843d372ef95be912c77afeffeae9568735e7c58567495ed099dc309da21",
-   "groups": {
-    "endgrain": [
-     20,
-     "541fe6674be23de45692106006239f3a7f13dffd5c333f7113400f82884a7358"
-    ],
-    "oak": [
-     24,
-     "e8ba25c9ee51e9997605fd183527a8f679e9667883bd878b4536909eeaa65cc3"
-    ]
-   }
-  },
-  "Deck:game:0": {
-   "fit": "783bf7fefafc322623c67d3602db400504b8f4b9690493ecd768a5958fbdff8d",
-   "groups": {
-    "cedar": [
-     209,
-     "77bc505548cb841e2ed88837eaba9e9ac13c7634b868096c90baf1d684bdcd2f"
-    ],
-    "endgrain": [
-     152,
-     "85e37dd2ffa07ecf11a62f0f87f1f85aeb16ba6251e6431296e1a25cba1748a7"
-    ],
-    "oak": [
-     346,
-     "d4e93359f856009eb156a93fb5116ef1d70cada9580412eea9ac3bab233b0005"
-    ]
-   }
-  },
-  "Deck:game:1": {
-   "fit": "783bf7fefafc322623c67d3602db400504b8f4b9690493ecd768a5958fbdff8d",
-   "groups": {
-    "cedar": [
-     64,
-     "6931974475c4c664e3ac77f588a4ff6de7f90a25dcd4c96b1ce89c81f85911f9"
-    ],
-    "endgrain": [
-     56,
-     "d16504c81175bee12c228e0ee812f074b6beaee9f3e017351028ca4e6d88de62"
-    ],
-    "oak": [
-     60,
-     "499e728565e087cb2760f6bf20ec60fb44378d133f8a1ef0ce32c1d0c152b3e6"
-    ]
-   }
-  },
-  "Deck:source:0": {
-   "fit": "783bf7fefafc322623c67d3602db400504b8f4b9690493ecd768a5958fbdff8d",
-   "groups": {
-    "cedar": [
-     7299,
-     "925e0f60928d4cb522158311c3df012e0b0488b62be4d8cde3fdc177cf86b201"
-    ],
-    "endgrain": [
-     368,
-     "462b45a60148da0c95815bfe6db93e9d162ff61f6196fbed4bdb8366ba70b35a"
-    ],
-    "oak": [
-     6219,
-     "97a32ce0e409d411784bff1ed48176a16f78446f1239f9891d194a27e56e6f5d"
-    ]
-   }
-  },
-  "Deck:source:1": {
-   "fit": "783bf7fefafc322623c67d3602db400504b8f4b9690493ecd768a5958fbdff8d",
-   "groups": {
-    "cedar": [
-     64,
-     "6931974475c4c664e3ac77f588a4ff6de7f90a25dcd4c96b1ce89c81f85911f9"
-    ],
-    "endgrain": [
-     56,
-     "d16504c81175bee12c228e0ee812f074b6beaee9f3e017351028ca4e6d88de62"
-    ],
-    "oak": [
-     60,
-     "499e728565e087cb2760f6bf20ec60fb44378d133f8a1ef0ce32c1d0c152b3e6"
-    ]
-   }
-  },
-  "Post:game:0": {
-   "fit": "9886a9fcafcdee2a63a35e63d2f293889d51cf548c256ecb06a077004be2cdc8",
-   "groups": {
-    "endgrain": [
-     4,
-     "9f7463980f68caae022140ac9a0519d1fead3f901fc4ea5d4c7b691943ab9fb4"
-    ],
-    "oak": [
-     56,
-     "7c90bd14c679a199577714899ae47bf285297db7e4d84fc2104412eb4ed98ae3"
-    ]
-   }
-  },
-  "Post:game:1": {
-   "fit": "9886a9fcafcdee2a63a35e63d2f293889d51cf548c256ecb06a077004be2cdc8",
-   "groups": {
-    "endgrain": [
-     4,
-     "c45b297f4cda92ff25fea391820abdf87c708a8394c67dc0748ec60b24096a80"
-    ],
-    "oak": [
-     8,
-     "ec375b0537f4562ff9ad818402d82ff3b70638afe7a9cdf10ecd116f24abdaac"
-    ]
-   }
-  },
-  "Post:source:0": {
-   "fit": "9886a9fcafcdee2a63a35e63d2f293889d51cf548c256ecb06a077004be2cdc8",
-   "groups": {
-    "endgrain": [
-     28,
-     "b5eb73467af3358bcb1a0f6a662b2cecb03435a00678bd1768b2315fe0aa7a30"
-    ],
-    "oak": [
-     1234,
-     "da0f366531db67cc33a4db14882521411ab1c87f8249c496935bf42fd6020fca"
-    ]
-   }
-  },
-  "Post:source:1": {
-   "fit": "9886a9fcafcdee2a63a35e63d2f293889d51cf548c256ecb06a077004be2cdc8",
-   "groups": {
-    "endgrain": [
-     4,
-     "c45b297f4cda92ff25fea391820abdf87c708a8394c67dc0748ec60b24096a80"
-    ],
-    "oak": [
-     8,
-     "ec375b0537f4562ff9ad818402d82ff3b70638afe7a9cdf10ecd116f24abdaac"
-    ]
-   }
-  },
+ "finish": {
   "cedar": [
    [
     0.88,
@@ -276,24 +261,993 @@
     0
    ],
    "069b650fd3ea3aa69c0501eaf15632240c05d8395d2479db4aa11e2cd6ae3fe4"
+  ],
+  "setts": [
+   [
+    0.79,
+    0.083,
+    1.09,
+    0.48,
+    46,
+    0.81,
+    33,
+    225,
+    0
+   ],
+   "7638bb2a94e5a5619c566428a61ba8ea5be283782c865035d88e87fc371c8701"
+  ],
+  "wash": [
+   [
+    0.79,
+    0.16,
+    1.09,
+    0.48,
+    34,
+    0.72,
+    33,
+    214,
+    0
+   ],
+   "f11e0de381ae45ad75bf2fe6a14b07bd3d70f1d98282625c7d69029ba5d5d37c"
   ]
  },
- "method": "Repeated the reviewed check142 fixture in separate Python processes on the frozen source and with the reviewed worked.py, fabric.py, finish.py, kit.py and fittings.py restored. Full packed material buffers and serialized hull/socket hashes match on every cut in all three reports. The eight specular mask and response controls also match. The long exposed roof timber branch is outside this check. The original twelve-file finish replay still binds the current finish.py. No DDS regeneration in this trial.",
- "priorReplaysRetained": [
-  {
-   "evidence": {
-    "Review/Physical/L1-06/replay143post.json": "d31b065a524b7cf5965f506699d850576325d5d4f446588e6f763993c75f430c",
-    "Review/Physical/L1-06/replay143pre.json": "d31b065a524b7cf5965f506699d850576325d5d4f446588e6f763993c75f430c"
+ "fixture": {
+  "Davit:game:0": {
+   "changed": {
+    "drift": [
+     [
+      174,
+      "d3b3e30185a178e7338372334fdbc6e7a1087c22c0ef7364fff23b5f581699c8"
+     ],
+     [
+      174,
+      "0a9fdb6fcc7f803414c44260fc8cc787e0205d3ce5efb8735ff3f819e5dd39b5"
+     ]
+    ],
+    "endgrain": [
+     [
+      62,
+      "f9477e63a6c5853f0f503d23e4076a29525b0599f63b675f1bce3da77f31a453"
+     ],
+     [
+      62,
+      "1573d3f6dbcbb03683857b6da6719a87ac3134a62ac69f5910a4bd292a2bb5d9"
+     ]
+    ],
+    "greyoak": [
+     [
+      310,
+      "2cb4935bdd4fcb0f87c198601846f03819703a46e27c873eaf31084cc625a2a1"
+     ],
+     [
+      310,
+      "ff8016b4458a0698c81939dc84040ef79b507d2cf97defef547a212eca6acff5"
+     ]
+    ]
    },
-   "inputs": {
-    "src/finish.py": "f8fdd93c04411378b85bf8d952a0cecf59488f6e5ae15f73a925df78b64b98e6"
+   "fit": "c8fceb51bd588752d51c0447276a3495ff195231a339df8b3c386c198ef3dc41",
+   "identical": {
+    "bronze": [
+     12146,
+     "1ab6f342477e49e667f85943a2ede016166e96ceb511a73bb0b06a81969524bd"
+    ],
+    "cord": [
+     41614,
+     "fd0a89e23d6683434e3106ac3d1630be3e81e2480edf9075151ecb01c8d359fd"
+    ],
+    "freestone": [
+     1809,
+     "7d10c9b1d998f4319e79b8a479629c50e9ad474a7a72c7e4821d0672d6fe6bb6"
+    ],
+    "iron": [
+     23713,
+     "6e7d20ed4923de0c32811ef7209bc77467430e9a12259994a79bab2815144338"
+    ],
+    "moss": [
+     6202,
+     "2127477a86bedc997c8ccdfd0a8b4d4f211a7a3f948ded233bf33e8f73dfef61"
+    ],
+    "oldstone": [
+     16,
+     "9088899dd4d2f40653493f7453abedd0e985892c2b1a2a171b8c59b96a001fdd"
+    ],
+    "patina": [
+     755,
+     "85e27f3e629903f4dc869742efe2cf2262b542d982ad31b933a1a206b7580b1c"
+    ],
+    "smoked": [
+     382,
+     "8e6f719dba8b8c7d6602ac6c77f8b20995998a980eefbcc8be5d23ce915453c0"
+    ],
+    "splash": [
+     5363,
+     "b1b578120cdef26ea47c2ae10d5df955138277139bf60617d8e338b20171a4d0"
+    ]
+   }
+  },
+  "Davit:game:1": {
+   "changed": {},
+   "fit": "c8fceb51bd588752d51c0447276a3495ff195231a339df8b3c386c198ef3dc41",
+   "identical": {
+    "bronze": [
+     716,
+     "0154a33df249a409dce1776e081bfaf489c54653389e8e28dfddf998cfa8a3c8"
+    ],
+    "cord": [
+     292,
+     "e7f143af7758ca79aeb2f4e018002ca2b95adb2d8db9513b8e9544d9c0f7f9bd"
+    ],
+    "drift": [
+     104,
+     "ac23d6125e928078ed4f4d421ef5bcff4588bd677351bab64e2535f0e3ce687a"
+    ],
+    "endgrain": [
+     28,
+     "6c191e76658e55b83840f39747da6e477d010237bb505c30a8ebfba934f96323"
+    ],
+    "freestone": [
+     12,
+     "29aa884deb94e2005cd4d46f8620d23a9fe706a762975dd8364c1da0c6f21f24"
+    ],
+    "greyoak": [
+     136,
+     "78c6a5a5fe306cfe795721f049a2269f3b3ef276e25ee940ad7f2e693da9874f"
+    ],
+    "iron": [
+     2374,
+     "300fcc4d9217de1efa9f93fafa9a631fdbd494bc0576056cda0bac24571987a7"
+    ],
+    "oldstone": [
+     12,
+     "f5d38e6a8f127a2d0fc38bd81a65458d3ac6bb38402bb5d6ec04809b91a1637a"
+    ],
+    "patina": [
+     24,
+     "68341a86cec0e056ae43b817af4ae9ed7046332418233f72b889765298ff02ad"
+    ],
+    "splash": [
+     12,
+     "79a2f017e606eae917073bcc98b7cab71cf81dc7b0fc14b2350efbb8159f1e05"
+    ]
+   }
+  },
+  "Davit:source:0": {
+   "changed": {},
+   "fit": "c8fceb51bd588752d51c0447276a3495ff195231a339df8b3c386c198ef3dc41",
+   "identical": {
+    "bronze": [
+     12274,
+     "60eb9220761769585ceaa9ff5db28a595b6d6c0bd32ff4e8d2293fb335ce240f"
+    ],
+    "cord": [
+     45125,
+     "2ec6284592f3dde4b3ccc685ee2fc8a96c8750b0d6515078c42244f5036da47a"
+    ],
+    "drift": [
+     3694,
+     "bea85c348460d4b223b3639d7698f4b7e3f6511921d8c6e3de7f31f8cb3cb88c"
+    ],
+    "endgrain": [
+     117,
+     "974752349426d9bbfafd173a27a88d16bf0611f51ec47063703f57c5bf411063"
+    ],
+    "freestone": [
+     3399,
+     "ad041238f56785f9c9fe126ac4be4cf6370a10e17c033ceabfe121134693742e"
+    ],
+    "greyoak": [
+     4316,
+     "da60202397ae6c2b2b0e2548a58ce2574d9b426d54ab84a053b713137b4b72e0"
+    ],
+    "iron": [
+     31050,
+     "09196795c7f6e817cd33925223ac23c2a1b7a92d8c382a8013326cb1f10838b1"
+    ],
+    "moss": [
+     6202,
+     "85d110a6a4b11b6012847030077a9bad54a91dce368b06817803c55bd8744e1e"
+    ],
+    "oldstone": [
+     48,
+     "0d980a5881d9371b09ca1523c46474ceaaab7c278145a3eea04e4dbac20ade92"
+    ],
+    "patina": [
+     973,
+     "56e148bf0ff1a9e3e1ab1d25b1a37d766fc2fe504e2c59db7386b44050365154"
+    ],
+    "smoked": [
+     374,
+     "d69ceac7991b8dcbb1360e9fa8f793c11f49accdf8d89bfae6561c063d4191c9"
+    ],
+    "splash": [
+     5548,
+     "95319eb16e7f09ad80a3406d1d79ab98b9af920556e4070e3383455c75f1bd7e"
+    ]
+   }
+  },
+  "Davit:source:1": {
+   "changed": {},
+   "fit": "c8fceb51bd588752d51c0447276a3495ff195231a339df8b3c386c198ef3dc41",
+   "identical": {
+    "bronze": [
+     716,
+     "0154a33df249a409dce1776e081bfaf489c54653389e8e28dfddf998cfa8a3c8"
+    ],
+    "cord": [
+     292,
+     "e7f143af7758ca79aeb2f4e018002ca2b95adb2d8db9513b8e9544d9c0f7f9bd"
+    ],
+    "drift": [
+     104,
+     "ac23d6125e928078ed4f4d421ef5bcff4588bd677351bab64e2535f0e3ce687a"
+    ],
+    "endgrain": [
+     28,
+     "6c191e76658e55b83840f39747da6e477d010237bb505c30a8ebfba934f96323"
+    ],
+    "freestone": [
+     12,
+     "29aa884deb94e2005cd4d46f8620d23a9fe706a762975dd8364c1da0c6f21f24"
+    ],
+    "greyoak": [
+     136,
+     "78c6a5a5fe306cfe795721f049a2269f3b3ef276e25ee940ad7f2e693da9874f"
+    ],
+    "iron": [
+     2374,
+     "300fcc4d9217de1efa9f93fafa9a631fdbd494bc0576056cda0bac24571987a7"
+    ],
+    "oldstone": [
+     12,
+     "f5d38e6a8f127a2d0fc38bd81a65458d3ac6bb38402bb5d6ec04809b91a1637a"
+    ],
+    "patina": [
+     24,
+     "68341a86cec0e056ae43b817af4ae9ed7046332418233f72b889765298ff02ad"
+    ],
+    "splash": [
+     12,
+     "79a2f017e606eae917073bcc98b7cab71cf81dc7b0fc14b2350efbb8159f1e05"
+    ]
+   }
+  },
+  "PileSister:game:0": {
+   "changed": {
+    "greyoak": [
+     [
+      100,
+      "a468d8901b53f1289dc735d048e6a64e1b5b47f43ad41e09cf9a63cc7c33f4b5"
+     ],
+     [
+      100,
+      "bb1b1f3564e829902048ae3b875f3bb64c4ead34ea7e6d356818edebedfb761c"
+     ]
+    ]
    },
-   "original": "79c886bdcf23d1064cd283c78108027c74b063e5fd72e971cb49cf4b82928495",
-   "result": "All twelve complete diffuse and normal DDS files for the two oak finishes, their end grain, setts and flags reproduced the preceding build byte for byte after the leaf mask change.",
-   "reviewer": "Codex physical review 143",
-   "scope": "af68d647253f0ffc9099cb5fa9b61ae2c57b45cd7f24a41163034b5648be0d46"
+   "fit": "d640b994d4600f0ee5e1d017279b2159d4594f097cea1621b294e5eba079ff76",
+   "identical": {
+    "bronze": [
+     678,
+     "560b9e83066942ed534fe50ed79c5d516cfde73e2aadbb5683303ca156cc980b"
+    ],
+    "cord": [
+     2645,
+     "56cccc7f12033158bbc6b310782893e6901876e684b867b63a90a2cb0c07d683"
+    ],
+    "greycross": [
+     6,
+     "14c7fd4ea1d3532b03dc84ecc707a15716b694156a197c2607e9719233419f8e"
+    ],
+    "iron": [
+     204,
+     "295136b8127da68ec624ec39ce14dde7e2df6130d55c516d72c7c5f32bfafa89"
+    ]
+   }
+  },
+  "PileSister:game:1": {
+   "changed": {},
+   "fit": "d640b994d4600f0ee5e1d017279b2159d4594f097cea1621b294e5eba079ff76",
+   "identical": {
+    "greycross": [
+     8,
+     "115638b28aeaea86bc84ebe5fe745c86a25c8f1d45b0402e74e9dbe487e98479"
+    ],
+    "greyoak": [
+     16,
+     "3c3e6a462bfbe67586a71ae96067f648f6e84fe54b7b3bbe759011c7e8078740"
+    ],
+    "iron": [
+     84,
+     "a994ac45789335bd2747b6877f410a89fefe0b35af11dbad77faa653cce94fe4"
+    ]
+   }
+  },
+  "PileSister:source:0": {
+   "changed": {},
+   "fit": "d640b994d4600f0ee5e1d017279b2159d4594f097cea1621b294e5eba079ff76",
+   "identical": {
+    "bronze": [
+     1440,
+     "0823502dda620d9171bd2b02bde4808cd04d930618fb7e86c2359de07c5f2fa9"
+    ],
+    "cord": [
+     2655,
+     "6fee60f2bfa6b1d772fb706d047d390a350d234f0d66da2ec8011cc3be4dded3"
+    ],
+    "greycross": [
+     34,
+     "f7102b1a233882111cb4146a298862af2f86bccd69c3f8a44dc24fcef9fc7b89"
+    ],
+    "greyoak": [
+     1531,
+     "5f3f74be271cdb5c0f42146f7c062e3766212ba9a8772a5409ebb0103796fa1d"
+    ],
+    "iron": [
+     876,
+     "46116db8be84ecc0ea324652ab3ad3b8dfa3228d8bcfbab542645a44524f05db"
+    ]
+   }
+  },
+  "PileSister:source:1": {
+   "changed": {},
+   "fit": "d640b994d4600f0ee5e1d017279b2159d4594f097cea1621b294e5eba079ff76",
+   "identical": {
+    "greycross": [
+     8,
+     "115638b28aeaea86bc84ebe5fe745c86a25c8f1d45b0402e74e9dbe487e98479"
+    ],
+    "greyoak": [
+     16,
+     "3c3e6a462bfbe67586a71ae96067f648f6e84fe54b7b3bbe759011c7e8078740"
+    ],
+    "iron": [
+     84,
+     "a994ac45789335bd2747b6877f410a89fefe0b35af11dbad77faa653cce94fe4"
+    ]
+   }
   }
- ],
+ },
+ "fixtureSHA256": {
+  "cordsame.json": "03a2613cc05b092515920e3bde41ca985d618b0958376cd2893c1a5cbf75f272",
+  "gameSeat.npz": "4eda80e8a43709ae84af3fe9ac3550a02fa481ce55e2ee10a8015a19ca48dd99",
+  "logs/after142.json": "eb53027ab1bc7ad600f3fe1bdcf1e661afe2d37c033937cef729f8adbc6f8fa4",
+  "logs/afterControl.json": "f564bba92f7c294b5c6d5b1b7a348e8cc0537e38c35355a568b479f47da94fff",
+  "logs/afterCuts.json": "92170431d9ced85350370f9edc7a85a03094399f7f16b1efdfac6d2b7977a0a3",
+  "logs/incidental.json": "997e606bc563acc9d19fab4f38dd26af89da3960a577f5cf4a42fc1cc9b235c1",
+  "logs/latest142.json": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
+  "logs/latestControl.json": "96e435e2c8495b27ca91a87d2ec01e08ada28fc8cd0928c8141a6957ef486e81",
+  "logs/latestCuts.json": "69bb3cb8aa143380ec3cd4a6784dc8676524f9f2ecdfa0b377999923f0f78baf",
+  "logs/light.json": "652a54096829e74f5a5c552fe0388c8c26dfff0f0ff81864d09663fc400dfcb9",
+  "logs/outline.json": "1b4dc95c3492d96642d84557b68a7cedc5aaae4b6ce44838419ddf35f35a439e",
+  "logs/quantified.json": "833bdbd8dfc8fcb6e93dcb1790d753f1ce311651bf7294caa2faa55b1ba8c7ae",
+  "logs/seat.json": "4fdf37cda91f93079d1e576cacea23679e8b5c65471e979c3e5714abdad802c6",
+  "sourceSeat.npz": "ac2cb44a904786a1bbb7abdc2ce4796e67e2d4c87bdfa00cfc89fff622f18cb1",
+  "work-snapshot.json": "226e1b42cf63d440f89e06c1de6742c7dec7f8e8a961b4985f63fb0a8bf659df"
+ },
+ "frames": {
+  "logs/Davitfar.png": "20aff3bad8ef36fef4293dd41822f64718bb36af51a9919d1a3d196258534982",
+  "logs/Davitnew.png": "12d0f1a2e9eb6b1a183da64281d2b74abb8f5f98047ba64fb19c602491f63ded",
+  "logs/Davitold.png": "b3953e77539cecb7528f75c7d95920c5c99fbd1ecfe743619558ec06780d6023",
+  "logs/PileSisterfar.png": "7e33310ab24df6eaa5a224540bcbc4c023916f8c09d0e0e931f6ca0a3d98a841",
+  "logs/PileSisternew.png": "8b99686a590fb74286b7f42f21bfea98c76b52b5f2e236d674af9c04b294afca",
+  "logs/PileSisterold.png": "31fbb4c770502119a068ff8fe1f17d6ee5cb89b37b97fb241bc8c779bbc10179"
+ },
+ "light": {
+  "DavitDiff": {
+   "MAE": 0.15700032552083334,
+   "changedPx": 41762,
+   "peak": 76
+  },
+  "Davitfar": {
+   "measurements": {
+    "drift": {
+     "colorFactor": [
+      0.6373000144958496,
+      0.6589999794960022,
+      0.6351000070571899
+     ],
+     "effectiveTexelsM": 1060.251953125,
+     "expectedTexelsM": 1061.1398963730571,
+     "halfErrorTexelsP95": 0.74658203125,
+     "preset": "quay",
+     "repeat": 1.93,
+     "tris": 104,
+     "uvFlips": 0
+    },
+    "endgrain": {
+     "colorFactor": [
+      0.63919997215271,
+      0.6455000042915344,
+      0.6079000234603882
+     ],
+     "effectiveTexelsM": 5560.8955078125,
+     "expectedTexelsM": 5565.217391304348,
+     "halfErrorTexelsP95": 0.389892578125,
+     "preset": "quay",
+     "repeat": 0.368,
+     "tris": 28,
+     "uvFlips": 0
+    },
+    "greyoak": {
+     "colorFactor": [
+      0.656000018119812,
+      0.6765999794006348,
+      0.6539999842643738
+     ],
+     "effectiveTexelsM": 2250.7197265625,
+     "expectedTexelsM": 2250.5494505494503,
+     "halfErrorTexelsP95": 0.236328125,
+     "preset": "quay",
+     "repeat": 0.91,
+     "tris": 136,
+     "uvFlips": 0
+    }
+   },
+   "probe": {
+    "drift": {
+     "alpha": 0.1244969293475151,
+     "alpha95": 0.14945034682750702,
+     "hue": [
+      90.5,
+      72.48999786376953,
+      56.45000076293945
+     ],
+     "mip": 1.5099889059089964,
+     "samples": 165312,
+     "soilHue": [
+      72.87999725341797,
+      58.939998626708984,
+      44.540000915527344
+     ],
+     "specular95": 0.002064587243588885,
+     "surface": [
+      67.41,
+      54.41,
+      40.94
+     ]
+    },
+    "endgrain": {
+     "alpha": 0.09237108379602432,
+     "alpha95": 0.09888965636491776,
+     "hue": [
+      106.11000061035156,
+      71.45999908447266,
+      44.41999816894531
+     ],
+     "mip": 5.082656947196835,
+     "samples": 163,
+     "soilHue": [
+      89.20999908447266,
+      59.70000076293945,
+      35.38999938964844
+     ],
+     "specular95": 3.866953477264338e-05,
+     "surface": [
+      88.76,
+      59.41,
+      35.19
+     ]
+    },
+    "greyoak": {
+     "alpha": 0.13847185671329498,
+     "alpha95": 0.16852493584156036,
+     "hue": [
+      69.4800033569336,
+      61.66999816894531,
+      54.06999969482422
+     ],
+     "mip": 2.5783179695086904,
+     "samples": 89661,
+     "soilHue": [
+      57.33000183105469,
+      51.369998931884766,
+      44.08000183105469
+     ],
+     "specular95": 0.001265512002425969,
+     "surface": [
+      56.12,
+      50.27,
+      43.11
+     ]
+    }
+   }
+  },
+  "Davitnew": {
+   "measurements": {
+    "drift": {
+     "colorFactor": [
+      0.6413000226020813,
+      0.6626999974250793,
+      0.6391000151634216
+     ],
+     "effectiveTexelsM": 1061.4163818359375,
+     "expectedTexelsM": 1061.1398963730571,
+     "halfErrorTexelsP95": 0.45068359375,
+     "preset": "quay",
+     "repeat": 1.93,
+     "tris": 174,
+     "uvFlips": 0
+    },
+    "endgrain": {
+     "colorFactor": [
+      0.6251000165939331,
+      0.6316999793052673,
+      0.5927000045776367
+     ],
+     "effectiveTexelsM": 5579.9052734375,
+     "expectedTexelsM": 5565.217391304348,
+     "halfErrorTexelsP95": 0.4166259765625,
+     "preset": "quay",
+     "repeat": 0.368,
+     "tris": 62,
+     "uvFlips": 0
+    },
+    "greyoak": {
+     "colorFactor": [
+      0.661899983882904,
+      0.6820999979972839,
+      0.6597999930381775
+     ],
+     "effectiveTexelsM": 2262.18994140625,
+     "expectedTexelsM": 2250.5494505494503,
+     "halfErrorTexelsP95": 0.246337890625,
+     "preset": "quay",
+     "repeat": 0.91,
+     "tris": 310,
+     "uvFlips": 0
+    }
+   },
+   "probe": {
+    "drift": {
+     "alpha": 0.12637856602668762,
+     "alpha95": 0.15596427023410797,
+     "hue": [
+      99.87000274658203,
+      81.23999786376953,
+      64.98999786376953
+     ],
+     "mip": 1.5348953183308789,
+     "samples": 142792,
+     "soilHue": [
+      80.80999755859375,
+      66.36000061035156,
+      51.650001525878906
+     ],
+     "specular95": 0.0025445073099892765,
+     "surface": [
+      75.24,
+      61.65,
+      47.79
+     ]
+    },
+    "endgrain": {
+     "alpha": 0.09622451663017273,
+     "alpha95": 0.10300049185752869,
+     "hue": [
+      100.2300033569336,
+      67.19999694824219,
+      41.18000030517578
+     ],
+     "mip": 3.8052100017712207,
+     "samples": 930,
+     "soilHue": [
+      76.86000061035156,
+      50.880001068115234,
+      28.639999389648438
+     ],
+     "specular95": 0.0008314963909957288,
+     "surface": [
+      68.8,
+      45.13,
+      24.86
+     ]
+    },
+    "greyoak": {
+     "alpha": 0.14012491703033447,
+     "alpha95": 0.16955816745758057,
+     "hue": [
+      69.51000213623047,
+      61.459999084472656,
+      53.630001068115234
+     ],
+     "mip": 2.576123635486538,
+     "samples": 88171,
+     "soilHue": [
+      57.790000915527344,
+      51.58000183105469,
+      44.06999969482422
+     ],
+     "specular95": 0.004509327095220746,
+     "surface": [
+      57.33,
+      51.17,
+      43.72
+     ]
+    }
+   }
+  },
+  "Davitold": {
+   "measurements": {
+    "drift": {
+     "colorFactor": [
+      0.640999972820282,
+      0.6624000072479248,
+      0.6388000249862671
+     ],
+     "effectiveTexelsM": 1060.9915771484375,
+     "expectedTexelsM": 1061.1398963730571,
+     "halfErrorTexelsP95": 0.45068359375,
+     "preset": "quay",
+     "repeat": 1.93,
+     "tris": 174,
+     "uvFlips": 0
+    },
+    "endgrain": {
+     "colorFactor": [
+      0.6251000165939331,
+      0.6316999793052673,
+      0.5927000045776367
+     ],
+     "effectiveTexelsM": 5579.30908203125,
+     "expectedTexelsM": 5565.217391304348,
+     "halfErrorTexelsP95": 0.4166259765625,
+     "preset": "quay",
+     "repeat": 0.368,
+     "tris": 62,
+     "uvFlips": 0
+    },
+    "greyoak": {
+     "colorFactor": [
+      0.661899983882904,
+      0.6820999979972839,
+      0.6599000096321106
+     ],
+     "effectiveTexelsM": 2261.815673828125,
+     "expectedTexelsM": 2250.5494505494503,
+     "halfErrorTexelsP95": 0.2463744580745697,
+     "preset": "quay",
+     "repeat": 0.91,
+     "tris": 310,
+     "uvFlips": 0
+    }
+   },
+   "probe": {
+    "drift": {
+     "alpha": 0.12643255293369293,
+     "alpha95": 0.15599922835826874,
+     "hue": [
+      99.88999938964844,
+      81.26000213623047,
+      65.01000213623047
+     ],
+     "mip": 1.5316558163723588,
+     "samples": 142800,
+     "soilHue": [
+      80.81999969482422,
+      66.37000274658203,
+      51.65999984741211
+     ],
+     "specular95": 0.0025116773566744893,
+     "surface": [
+      75.24,
+      61.66,
+      47.81
+     ]
+    },
+    "endgrain": {
+     "alpha": 0.0962243303656578,
+     "alpha95": 0.10300049185752869,
+     "hue": [
+      100.2300033569336,
+      67.19999694824219,
+      41.18000030517578
+     ],
+     "mip": 3.805133378103062,
+     "samples": 930,
+     "soilHue": [
+      76.86000061035156,
+      50.880001068115234,
+      28.639999389648438
+     ],
+     "specular95": 0.0008316126907375037,
+     "surface": [
+      68.8,
+      45.13,
+      24.86
+     ]
+    },
+    "greyoak": {
+     "alpha": 0.1400846689939499,
+     "alpha95": 0.1695353239774704,
+     "hue": [
+      69.51000213623047,
+      61.459999084472656,
+      53.630001068115234
+     ],
+     "mip": 2.577449406282862,
+     "samples": 88167,
+     "soilHue": [
+      57.83000183105469,
+      51.630001068115234,
+      44.11000061035156
+     ],
+     "specular95": 0.0045075161545362966,
+     "surface": [
+      57.19,
+      51.05,
+      43.61
+     ]
+    }
+   }
+  },
+  "PileSisterDiff": {
+   "MAE": 0.7123388671875,
+   "changedPx": 69333,
+   "peak": 59
+  },
+  "PileSisterfar": {
+   "measurements": {
+    "greycross": {
+     "colorFactor": [
+      0.6825000047683716,
+      0.6841999888420105,
+      0.6274999976158142
+     ],
+     "effectiveTexelsM": 5560.63818359375,
+     "expectedTexelsM": 5565.217391304348,
+     "halfErrorTexelsP95": 0.4580078125,
+     "preset": "marsh",
+     "repeat": 0.368,
+     "tris": 8,
+     "uvFlips": 0
+    },
+    "greyoak": {
+     "colorFactor": [
+      0.6995000243186951,
+      0.7148000001907349,
+      0.6744999885559082
+     ],
+     "effectiveTexelsM": 2249.103759765625,
+     "expectedTexelsM": 2250.5494505494503,
+     "halfErrorTexelsP95": 0.498046875,
+     "preset": "marsh",
+     "repeat": 0.91,
+     "tris": 16,
+     "uvFlips": 0
+    }
+   },
+   "probe": {
+    "greycross": {
+     "alpha": 0.0991472527384758,
+     "alpha95": 0.11210286617279053,
+     "hue": [
+      61.209999084472656,
+      54.0099983215332,
+      46.939998626708984
+     ],
+     "mip": 2.2985832908307016,
+     "samples": 34994,
+     "soilHue": [
+      48.0,
+      42.13999938964844,
+      34.06999969482422
+     ],
+     "specular95": 0.0012709712911789918,
+     "surface": [
+      55.99,
+      49.38,
+      40.26
+     ]
+    },
+    "greyoak": {
+     "alpha": 0.1551882028579712,
+     "alpha95": 0.19066573679447174,
+     "hue": [
+      70.44000244140625,
+      61.869998931884766,
+      53.70000076293945
+     ],
+     "mip": 0.954762848508367,
+     "samples": 99579,
+     "soilHue": [
+      58.18000030517578,
+      51.5099983215332,
+      42.91999816894531
+     ],
+     "specular95": 0.0004939982516452652,
+     "surface": [
+      56.25,
+      49.75,
+      41.39
+     ]
+    }
+   }
+  },
+  "PileSisternew": {
+   "measurements": {
+    "greycross": {
+     "colorFactor": [
+      0.6646999716758728,
+      0.6664999723434448,
+      0.6067000031471252
+     ],
+     "effectiveTexelsM": 5580.939453125,
+     "expectedTexelsM": 5565.217391304348,
+     "halfErrorTexelsP95": 0.238037109375,
+     "preset": "marsh",
+     "repeat": 0.368,
+     "tris": 6,
+     "uvFlips": 0
+    },
+    "greyoak": {
+     "colorFactor": [
+      0.7078999876976013,
+      0.7226999998092651,
+      0.6834999918937683
+     ],
+     "effectiveTexelsM": 2254.019775390625,
+     "expectedTexelsM": 2250.5494505494503,
+     "halfErrorTexelsP95": 0.46484375,
+     "preset": "marsh",
+     "repeat": 0.91,
+     "tris": 100,
+     "uvFlips": 0
+    }
+   },
+   "probe": {
+    "greycross": {
+     "alpha": 0.09871114790439606,
+     "alpha95": 0.11149953305721283,
+     "hue": [
+      61.529998779296875,
+      54.36000061035156,
+      47.290000915527344
+     ],
+     "mip": 2.303980765292767,
+     "samples": 25494,
+     "soilHue": [
+      48.099998474121094,
+      42.290000915527344,
+      34.13999938964844
+     ],
+     "specular95": 0.0012560389435969646,
+     "surface": [
+      56.07,
+      49.51,
+      40.31
+     ]
+    },
+    "greyoak": {
+     "alpha": 0.154878169298172,
+     "alpha95": 0.1900145262479782,
+     "hue": [
+      70.54000091552734,
+      61.95000076293945,
+      53.709999084472656
+     ],
+     "mip": 0.9670039560905339,
+     "samples": 96689,
+     "soilHue": [
+      58.52000045776367,
+      51.79999923706055,
+      43.189998626708984
+     ],
+     "specular95": 0.0014829492515560604,
+     "surface": [
+      57.29,
+      50.69,
+      42.24
+     ]
+    }
+   }
+  },
+  "PileSisterold": {
+   "measurements": {
+    "greycross": {
+     "colorFactor": [
+      0.6646999716758728,
+      0.6664999723434448,
+      0.6067000031471252
+     ],
+     "effectiveTexelsM": 5580.939453125,
+     "expectedTexelsM": 5565.217391304348,
+     "halfErrorTexelsP95": 0.238037109375,
+     "preset": "marsh",
+     "repeat": 0.368,
+     "tris": 6,
+     "uvFlips": 0
+    },
+    "greyoak": {
+     "colorFactor": [
+      0.7078999876976013,
+      0.7226999998092651,
+      0.6834999918937683
+     ],
+     "effectiveTexelsM": 2255.040771484375,
+     "expectedTexelsM": 2250.5494505494503,
+     "halfErrorTexelsP95": 0.46484375,
+     "preset": "marsh",
+     "repeat": 0.91,
+     "tris": 100,
+     "uvFlips": 0
+    }
+   },
+   "probe": {
+    "greycross": {
+     "alpha": 0.09871114790439606,
+     "alpha95": 0.11149953305721283,
+     "hue": [
+      61.529998779296875,
+      54.36000061035156,
+      47.290000915527344
+     ],
+     "mip": 2.303980765292767,
+     "samples": 25494,
+     "soilHue": [
+      48.099998474121094,
+      42.290000915527344,
+      34.13999938964844
+     ],
+     "specular95": 0.0012560389435969646,
+     "surface": [
+      56.07,
+      49.51,
+      40.31
+     ]
+    },
+    "greyoak": {
+     "alpha": 0.15471282601356506,
+     "alpha95": 0.18971511721611023,
+     "hue": [
+      70.55000305175781,
+      61.93000030517578,
+      53.68000030517578
+     ],
+     "mip": 0.9826123001275797,
+     "samples": 96686,
+     "soilHue": [
+      58.16999816894531,
+      51.38999938964844,
+      42.79999923706055
+     ],
+     "specular95": 0.00394141140624652,
+     "surface": [
+      59.82,
+      52.89,
+      44.12
+     ]
+    }
+   }
+  },
+  "cap": {
+   "correlation": [
+    0.8330747895914403,
+    0.8330747895914403
+   ],
+   "count": 10927,
+   "maxDiff": 0
+  },
+  "dds": {
+   "drift": "2d4600b06198540d8c81529cf36686bc0da1caf66141a786a26157b4d32e0a2d",
+   "drift_n": "1beba4cc8c898a5b4533f66ae5647d76289d496fa31aef6500b5a6a4c1c703cd",
+   "endgrain": "31763157b1fa3e98252f1e1d2d3097b12706ba5c77b6fc4cc1cc18c819cbda3d",
+   "endgrain_n": "fe70f9ade7979d75f5e1544ef6ec9c07e1e302975c4867a01fe670717a67e948",
+   "greycross": "4d9e23bd150afc391d9d9ad8c3c9a38878c5c7ea43bc279ea1c0c5ec62df17a1",
+   "greycross_n": "35350cd55880ca82cceac8133a23f403bf6b5d835dad1a8c75d1af0ccc6d48f5",
+   "greyoak": "9acbd346aa224fe99351f66ca196cb4c8f02c0189f021a9f6d641d5b1f5ec0c3",
+   "greyoak_n": "ae24d6e4cb355c268914c3e98179f1606bbc2e7258b842b5dd3e425503aa0857"
+  },
+  "side": {
+   "correlation": [
+    0.8637643021966435,
+    0.8688909014444499
+   ],
+   "count": 9204,
+   "maxDiff": 4
+  }
+ },
+ "method": "Compare the earlier replay and the same probes with only the timber profile changed. Each pair records triangle count and SHA-256 over packed float32 xyz, normals and UV. Matching groups list one value for both samples. The fit digest covers hulls and sockets on each side. Material aliases are applied on registry builds.",
+ "notes": "All eight finish controls match. PileSister and Davit change in near game only. Metrics label oak before aliasing to greyoak. The near/far cap and side tests reuse the 640 square crop and current DDS mip chains with a directional light, half UVs and rounded vertex dirt. Correlations are prior and revised. Colour differences use 8-bit channels. These are renderer diagnostics.",
  "reviewReceipt": "79c886bdcf23d1064cd283c78108027c74b063e5fd72e971cb49cf4b82928495",
  "reviewedInputs": {
   "plans/finishes.json": "c32ed11dfd0673a96d41d0a3946c23bc3e1482540b32f6d59a7c359a29fbe26c",
@@ -302,6 +1256,11 @@
   "src/grey_oak.py": "ca0b997e335870a4bd39510e4c5d9b9f28e7aaaff48c2999827673257211d317",
   "src/worked.py": "70334363c901f02154a6468a70b9af960f636a5476636ba79ebb305c09ab0767"
  },
+ "sampledRegistryPositions": {
+  "fixtures": 544,
+  "sha": "d305fb0e101f45415a46f729b4dfad5e833da7622cf08aac7153c6a2da7b635d"
+ },
  "scope": "af68d647253f0ffc9099cb5fa9b61ae2c57b45cd7f24a41163034b5648be0d46",
- "snapshotManifest": "d94a96cefa475325c4e5a1ffefd57b7c9330cf39bcd1c37bcb7d070b2920439c"
+ "snapshotSHA256": "a380a3398a08962b8f4df3353d7769103dc278f07d6c6225cb8c263914acde6e",
+ "units": "Position in mm, normal rotation in degrees, UV shift in material mm. Each gives changed vertex rows and maximum. Shape uses the singular values of triangle Jacobians following half-precision UV packing. Count stretch above 2 and principal scales below 0.65 or above 1/0.65 times repeat. Folds count nonpositive vertex to geometric normal agreement."
 }

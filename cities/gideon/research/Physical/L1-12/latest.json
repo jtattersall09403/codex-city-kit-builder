@@ -1,0 +1,2718 @@
+{
+ "version": {
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "pillow": "13.0.0",
+  "encoder": "92ea74144b7ed7fb2fd6f0311488d5d061fe0bfb82965dc09e878c79f9903fbe",
+  "refiner": "3bb80ce8b8aefb1fd932de6ab62970f12c59b7592f3800b502392dfcafd0f9b9",
+  "finish": "780dabe2ba5da9b3aa473687c6383a6cc5f87089be2e61f334b17096ac9b02f1"
+ },
+ "audit": "dc5ce253fffa555dcd451f8a6294dc82ca776afb0491f13fca3b6846ef3041c5",
+ "rows": {
+  "amber": {
+   "width": 2048,
+   "installedHashes": {
+    "amber.dds": "8922cd28e7c4e53ecdfc02cd8da8f67d0bf26baf568870ea15a31969b2d0576b",
+    "amber_n.dds": "23f1aa950a9e68d2f66ba0ecbc6f8a902e7c323d9967457fb3f98d3d0e53e5f6"
+   },
+   "native": {
+    "amber.png": "26bff42dc14fad990a95e1bfda4f186993fb79f380acb9978b89b6a31b3823af",
+    "amber_n.png": "8529213ab07d3907d308afb83b47a9827e65eecea2d6719c91cbc628d933edb9",
+    "amber_r.png": "07b75f6ccf70ae74caf162bbc815a94e52304a963801740f4fbbd60511e3ff6b"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "amber.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "amber_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 1.33636866364118,
+    "maskRMS": 7.04385939177078,
+    "rgbRMS": 3.434584949073907,
+    "linearRMS": 0.0215869775113834,
+    "motionTexels": 87381,
+    "differenceRMS": 0.011027469256189554,
+    "stepDifferenceRMS": 0.003981120040383851
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 1.0259007358821608,
+    "maskRMS": 1.452258999748581,
+    "rgbRMS": 2.431517275854035,
+    "linearRMS": 0.014157383104451004,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0070348027824181794,
+    "stepDifferenceRMS": 0.0027813581608340746
+   },
+   "newHashes": {
+    "amber.dds": "32a537b65a2ab6c407a917624f5578cfc78221c7aada85e5c038d55d9130a7cd",
+    "amber_n.dds": "49e23c4d09f40245530040bb8338606f5dcceabef5365cf389283627b90eb0dc"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "9ba3965a36bbeca8798b570bfb55783512f3a272c5e2b7b02ab85ade0eda1389",
+   "changed": [
+    "amber.dds",
+    "amber_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "ashlar": {
+   "width": 2048,
+   "installedHashes": {
+    "ashlar.dds": "edba6f3bd971185003217d1ad5bd7739461599714f7947f6e881219d028d5b9e",
+    "ashlar_n.dds": "0328dbcfb67ce5d8993c679bda4aa467802e90bd3edad9b68aa6d2a40349a9c0"
+   },
+   "native": {
+    "ashlar.png": "97457668471184ee9a11db55d6a982499dfdd46cc7c0d32536d2cf2f54903f6b",
+    "ashlar_n.png": "c47a6273f53d4d792ef2b73aa04d9c18fc5982ab63937ce458cfb16fc85e2ed8",
+    "ashlar_r.png": "752e2db3f20d6ec89e617cbaebf51a34cbea897204db5a3e7b50f3aaa73c3eaf"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "ashlar.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "ashlar_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 3.961041948043935,
+    "maskRMS": 2.594408993628907,
+    "rgbRMS": 2.7466938512863446,
+    "linearRMS": 0.009412350278864749,
+    "motionTexels": 87381,
+    "differenceRMS": 0.003012103757205046,
+    "stepDifferenceRMS": 0.00040411996653999944
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 3.9219399148976057,
+    "maskRMS": 0.715767683227191,
+    "rgbRMS": 2.4716298907626437,
+    "linearRMS": 0.00852414760354362,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0022564586426444926,
+    "stepDifferenceRMS": 0.00035346859292407313
+   },
+   "newHashes": {
+    "ashlar.dds": "c3e1e16c627cf824e1252c536c4edc3a479c752b9ac92ce31ff31b9acdb804f9",
+    "ashlar_n.dds": "1aa4ef8542de3192744886df46784d5851ecc3086e9f322afc3d8e92a1b41253"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "d6c4e230db4c09c7831963d0f9f77b135286db5ffae090eebeb78071941f6295",
+   "changed": [
+    "ashlar.dds",
+    "ashlar_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "basalt": {
+   "width": 2048,
+   "installedHashes": {
+    "basalt.dds": "d8128c5663a71c0a3abea0938705802b47f7d9adc185b6f1eaa0768f2aceb53e",
+    "basalt_n.dds": "3dead50788a721b730ae645a9bff957fa1cf96e6e8ce525e40d8c7344017a22c"
+   },
+   "native": {
+    "basalt.png": "a5e2dcde5f24b090127a3e6658f45aa9757c682948c9a0b6ae7358a95368b660",
+    "basalt_n.png": "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13",
+    "basalt_r.png": "1595e0c5c3b1ec834a4a8ab769e32922d42d0618ddde96ab143163922198ff26"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "basalt.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "basalt_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 3.1101125749649587,
+    "maskRMS": 4.426193719489555,
+    "rgbRMS": 2.2691945618962346,
+    "linearRMS": 0.004613291423044816,
+    "motionTexels": 87381,
+    "differenceRMS": 0.006405019049857716,
+    "stepDifferenceRMS": 0.0012919979241443219
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 3.084504807857704,
+    "maskRMS": 1.0194423249685876,
+    "rgbRMS": 2.1847505835025776,
+    "linearRMS": 0.00446528286692328,
+    "motionTexels": 87381,
+    "differenceRMS": 0.005254921421262862,
+    "stepDifferenceRMS": 0.0011731473618823865
+   },
+   "newHashes": {
+    "basalt.dds": "6669b6ae088c7d05a00791fff48a99f676b19ca99fa3f41f00fb69c44b7d3628",
+    "basalt_n.dds": "0f62011c58720c8d5a0fd62ba157abd7906adfeffc49c6437975c1141e585431"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "6a1d7c7e29173629b0eae850879132e52f6ee791fcf506dd3c9b9108e3e9b4a3",
+   "changed": [
+    "basalt.dds",
+    "basalt_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "brick": {
+   "width": 4096,
+   "installedHashes": {
+    "brick.dds": "72c684186a6b6614ef79f9237421d29efd6105d4dace15f191f760356a0df93b",
+    "brick_n.dds": "24daeaf464a860a289fdcf0c3e95088593c69a363504a196fc4c487c45ea408e"
+   },
+   "native": {
+    "brick.png": "47f6656d95eb991c69161c3394f5f00afe336f858efadd6aac07721b6ace24a6",
+    "brick_n.png": "fa8620a4290589117e9339f7fb47b1afc8f577a589331b2db95efe5d84da44e6",
+    "brick_r.png": "2752013f54b70d5075ec3086e24829202c22b55802f0c2335e6432d7c416285f"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "brick.dds": [
+     "BC1",
+     11184824,
+     13
+    ],
+    "brick_n.dds": [
+     "BC3",
+     22369648,
+     13
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 22369621,
+    "levels": 13,
+    "angleRMS": 6.194329066419593,
+    "maskRMS": 1.2643947279579535,
+    "rgbRMS": 3.4606730766469163,
+    "linearRMS": 0.010163008694841009,
+    "motionTexels": 103765,
+    "differenceRMS": 0.002348786384398151,
+    "stepDifferenceRMS": 0.00027288670190637397
+   },
+   "currentScores": {
+    "texels": 22369621,
+    "levels": 13,
+    "angleRMS": 6.179260458967179,
+    "maskRMS": 0.6355867572369599,
+    "rgbRMS": 2.510030262870353,
+    "linearRMS": 0.006890405318350932,
+    "motionTexels": 103765,
+    "differenceRMS": 0.0018875253688312623,
+    "stepDifferenceRMS": 0.0002526008055063684
+   },
+   "newHashes": {
+    "brick.dds": "28d590443bbe04ff182b68e1cecada88ef0ad316c7741748b223bb90d417b0fb",
+    "brick_n.dds": "ce33320d8199005876d7f83207cfcaae54257db5b9fb7d9e89792c62e75e7854"
+   },
+   "mipBytes": 33554472,
+   "recordSHA256": "87d1fe9a3526bf8530e1b83a77f38ca27a374caba07a50937d5def360e45f43c",
+   "changed": [
+    "brick.dds",
+    "brick_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "brocade": {
+   "width": 2048,
+   "installedHashes": {
+    "brocade.dds": "1c1fcdee5ac1bb2c024bf97386edb3a2956fcc30b84aa5f99d187fa07a5825ef",
+    "brocade_n.dds": "98b2c7d6439a5f596a357f9cdfb79666b0e5586422ae75055dc41d81adce2748"
+   },
+   "native": {
+    "brocade.png": "d9478fd82f862fcadce21007296520f999e69800de51498e7a4cb75f331439b8",
+    "brocade_n.png": "a332c739aac061717f8e123923fefc4b7ea22c98eb25dd61e1479609fc2f4a87",
+    "brocade_r.png": "5a96594162c8c3910b38ce830f2b7787c14be527df2b3085a9b3305a44941d99"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "brocade.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "brocade_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 3.706792461688913,
+    "maskRMS": 3.0621601574304336,
+    "rgbRMS": 4.632577722662075,
+    "linearRMS": 0.019802777464707343,
+    "motionTexels": 87381,
+    "differenceRMS": 0.00268190720343979,
+    "stepDifferenceRMS": 0.0003497160332948397
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 3.7060319716955186,
+    "maskRMS": 0.7437358740028756,
+    "rgbRMS": 3.337333879531664,
+    "linearRMS": 0.013668086687780918,
+    "motionTexels": 87381,
+    "differenceRMS": 0.00212223908454388,
+    "stepDifferenceRMS": 0.00032121574451348387
+   },
+   "newHashes": {
+    "brocade.dds": "8209b24039ee2452ef8680f1f26fe799e3157dcf76a9f955fc564ea5dff386b0",
+    "brocade_n.dds": "58d032f572ca0fb1db2cc7db1d5bf609e2c5dc400027948d4de0cd3c4c8a84d7"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "7ae276fba2136c25e4aadc1b0422007b14854a4fe41ab25d35a5e3954acb719d",
+   "changed": [
+    "brocade.dds",
+    "brocade_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "bronze": {
+   "width": 2048,
+   "installedHashes": {
+    "bronze.dds": "45232ccb599996a2e5065b0d9834169bdd615c239e8f4e2be66b46b5628d3bbe",
+    "bronze_n.dds": "fa2a8a6ab2845e80c453b0d630f6ae22b7b0b692879b6bc014a9638ac746b460"
+   },
+   "native": {
+    "bronze.png": "939e6aded9e9d46796b1636b1fd1c95617e10c5df557cce5a124b7d582d27e0c",
+    "bronze_n.png": "68e7942d4db6686496ff7d8b49827d960e0886ba7ebd552feec8e5bc1888d580",
+    "bronze_r.png": "df98e80e7b6bc0a9be186b7ad8db9306acc6316073ea917a4540ba7a7372628e"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "bronze.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "bronze_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 2.126208478523424,
+    "maskRMS": 4.077026042510124,
+    "rgbRMS": 4.115057276059022,
+    "linearRMS": 0.012372304970642203,
+    "motionTexels": 87381,
+    "differenceRMS": 0.025768235761795263,
+    "stepDifferenceRMS": 0.011175198733543385
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 1.9947985669564412,
+    "maskRMS": 1.5131598300611706,
+    "rgbRMS": 2.6256094621706754,
+    "linearRMS": 0.007322095702751068,
+    "motionTexels": 87381,
+    "differenceRMS": 0.022113482818761868,
+    "stepDifferenceRMS": 0.009810609437093294
+   },
+   "newHashes": {
+    "bronze.dds": "382488a348e6e56a25d5d52098c83803a78ac519a8dc29ed4b2c63d91f77b45f",
+    "bronze_n.dds": "c7293aa75ab980157d06219751b1a82f825584bf7ffb72803870642609e2ee19"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "2163f7c1b73194016ad9601bf0baa1f715b1e4bdbfe20c7060466c1ee9e5acfa",
+   "changed": [
+    "bronze.dds",
+    "bronze_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "cedar": {
+   "width": 2048,
+   "installedHashes": {
+    "cedar.dds": "7e58d7cf3bbe32f389212c635fbf9a0be559325c8616529ed18a5ce6c9427dc8",
+    "cedar_n.dds": "b1e56786c08292d197f207612d440c09373ada23e6b890ee73d1cbb74acadf12"
+   },
+   "native": {
+    "cedar.png": "1b6c8ed9339abb9bc3a667dbcfb61e1147fbe6842942c578d034b528d27f627c",
+    "cedar_n.png": "31fc7574c6967c521884a79de2eace4d001ab683029379c45662c0d05620b41c",
+    "cedar_r.png": "9ab99537c7500dccfe118c655fc7ac74998cdfaf81af914345fc7d94e2af4ccf"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "cedar.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "cedar_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 3.2039757636075286,
+    "maskRMS": 1.6207853026626333,
+    "rgbRMS": 4.5542356665526915,
+    "linearRMS": 0.014196213394994576,
+    "motionTexels": 87381,
+    "differenceRMS": 0.003219424111005687,
+    "stepDifferenceRMS": 0.0005248525676616618
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 3.2032853414781077,
+    "maskRMS": 0.6662590335784823,
+    "rgbRMS": 3.5396795221625212,
+    "linearRMS": 0.01066275415599487,
+    "motionTexels": 87381,
+    "differenceRMS": 0.002784103775927,
+    "stepDifferenceRMS": 0.000493794734400113
+   },
+   "newHashes": {
+    "cedar.dds": "a524a7b44ccc1091807f19337b7278827db54eaa031371ad34fec330fb438017",
+    "cedar_n.dds": "748bffdc70137e8db62f4494ca31acee0150b3b585910feca9511b07bc21620f"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "baece16422d0f5aff2907b5aec1717518ac085eb622761f825b829a20717d37d",
+   "changed": [
+    "cedar.dds",
+    "cedar_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "clay": {
+   "width": 4096,
+   "installedHashes": {
+    "clay.dds": "c2a71753a417ba619d145df72c86acbf1780711aed8ea2a7785335df8e5ae8c6",
+    "clay_n.dds": "de4291e312ade851878380e8bccb0ef52b82cf6d94a10957f76c1c71335494d6"
+   },
+   "native": {
+    "clay.png": "173679deac95078ded778aff9b0e3247607c86d77d17f4a0c4e21f32b4a5526f",
+    "clay_n.png": "ef23f70976f98fbf25f2bb21bd28602eabcd1894537260e8acffee06c429a8a4",
+    "clay_r.png": "cd0363d087d0309638bd815e0f777bf74658ec4e0c5fac38fdad1e3b5f354dae"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "clay.dds": [
+     "BC1",
+     11184824,
+     13
+    ],
+    "clay_n.dds": [
+     "BC3",
+     22369648,
+     13
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 22369621,
+    "levels": 13,
+    "angleRMS": 2.7622369655610557,
+    "maskRMS": 2.2977994048249495,
+    "rgbRMS": 2.681973694881832,
+    "linearRMS": 0.008951527832922393,
+    "motionTexels": 103765,
+    "differenceRMS": 0.006517721994521334,
+    "stepDifferenceRMS": 0.0011504361496060263
+   },
+   "currentScores": {
+    "texels": 22369621,
+    "levels": 13,
+    "angleRMS": 2.760741368359024,
+    "maskRMS": 0.9330947666570285,
+    "rgbRMS": 2.322904655743017,
+    "linearRMS": 0.0072553255239130995,
+    "motionTexels": 103765,
+    "differenceRMS": 0.005800848044254067,
+    "stepDifferenceRMS": 0.001098480238430632
+   },
+   "newHashes": {
+    "clay.dds": "105ba5d97e47eeec927f93c1ae0144ce04b7db72ad28b344e6deabaf53da72f6",
+    "clay_n.dds": "3f59043b65158b7dfc89480627f5d495131a84d247b7e1cf01a6901adf34f570"
+   },
+   "mipBytes": 33554472,
+   "recordSHA256": "8e2010aedc86ab476d4f83550ff3ce49d2f0c86aef8991d2c9ac52e58b042b07",
+   "changed": [
+    "clay.dds",
+    "clay_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "cord": {
+   "width": 2048,
+   "installedHashes": {
+    "cord.dds": "4646c857b91c6ad85248e665a07b81327b58c74e0467ab37b00ec379090dba6f",
+    "cord_n.dds": "6d64659f9ec1c3c07d38658f3a2741b5f92ffe600bb0854d0d24e08744b369e5"
+   },
+   "native": {
+    "cord.png": "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+    "cord_n.png": "6b3d538e3277958a0a0c2d79162b1db6d9035c4d8e68807db4a2a92fdd4feb7c",
+    "cord_r.png": "4d54eed42953264b4ff819d81f5f2a36fe8aa8b8fa73b6b21e5a248fafadbeba"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "cord.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "cord_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 6.296659405196127,
+    "maskRMS": 2.784679996168694,
+    "rgbRMS": 2.8078555423200626,
+    "linearRMS": 0.00957442339793984,
+    "motionTexels": 87381,
+    "differenceRMS": 0.003775756455401972,
+    "stepDifferenceRMS": 0.00046641843829880146
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 6.296657369468106,
+    "maskRMS": 0.7519091049356009,
+    "rgbRMS": 2.2713489070133006,
+    "linearRMS": 0.007555928629990314,
+    "motionTexels": 87381,
+    "differenceRMS": 0.003463775383511132,
+    "stepDifferenceRMS": 0.0004541970121716285
+   },
+   "newHashes": {
+    "cord.dds": "d3377f1f019aa70b1a815ef74c51e3f5f91e6807ed36387c60690f59b98456fa",
+    "cord_n.dds": "9ff3b28c5af5265e6810548f24d50f2f4f058803ef087fd856d3d0bdbe296b5c"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "f25c2e1ad31f8908dbd12b53959f9257ab8272aec388616c37f8f70f0204a8e4",
+   "changed": [
+    "cord.dds",
+    "cord_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "damp": {
+   "width": 4096,
+   "installedHashes": {
+    "damp.dds": "78dc425388259ba094b371daa788cdbb6d87e0bf5c6c475ee1b3074d66c44e28",
+    "damp_n.dds": "f7afb037a7aba324dd80c6a688b381e2d01b19d51c92c5488a045e5dad6ad483"
+   },
+   "native": {
+    "damp.png": "ff93667e0c721535e79d7df99a17e68c058d7bb617790e371aa0b53e157ffb76",
+    "damp_n.png": "0f59d06fd4de441c4a5f4e23884e1dc984bafa5527946b89642fa24914f3d2e6",
+    "damp_r.png": "0ca2e0431babfe080b38e4e41fd8dc612bac115fa152fed74404af2921337d56"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "damp.dds": [
+     "BC1",
+     11184824,
+     13
+    ],
+    "damp_n.dds": [
+     "BC3",
+     22369648,
+     13
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 22369621,
+    "levels": 13,
+    "angleRMS": 4.656430962003705,
+    "maskRMS": 3.321417196836615,
+    "rgbRMS": 2.0836534294246936,
+    "linearRMS": 0.0042365213073332865,
+    "motionTexels": 103765,
+    "differenceRMS": 0.014346455138639094,
+    "stepDifferenceRMS": 0.0034974254104507647
+   },
+   "currentScores": {
+    "texels": 22369621,
+    "levels": 13,
+    "angleRMS": 4.6520913800982715,
+    "maskRMS": 1.2360794657335696,
+    "rgbRMS": 1.9873235001461536,
+    "linearRMS": 0.00406156939664387,
+    "motionTexels": 103765,
+    "differenceRMS": 0.01295439379849151,
+    "stepDifferenceRMS": 0.003352292871347848
+   },
+   "newHashes": {
+    "damp.dds": "52d3fa321b971c6fa1a187bd0c1ca16c7ebe031aeef1184f4839d4e1f6592667",
+    "damp_n.dds": "aa7ebd44714babcef53fd5aef14ade68f7200e9f00b239abe99f5ae7c9b703a5"
+   },
+   "mipBytes": 33554472,
+   "recordSHA256": "17f667c0b7d2202c2ab12561926c59f45f499db2623db156ad1d87a79443cc24",
+   "changed": [
+    "damp.dds",
+    "damp_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "drift": {
+   "width": 2048,
+   "installedHashes": {
+    "drift.dds": "2d4600b06198540d8c81529cf36686bc0da1caf66141a786a26157b4d32e0a2d",
+    "drift_n.dds": "1beba4cc8c898a5b4533f66ae5647d76289d496fa31aef6500b5a6a4c1c703cd"
+   },
+   "native": {
+    "drift.png": "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+    "drift_n.png": "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b",
+    "drift_r.png": "0c7f90fbc05ae98b567a8b07f73dc0bd3d07e4864103b77b7b797a2b1a5179b5"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "drift.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "drift_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 3.339860688189955,
+    "maskRMS": 1.5653560530220996,
+    "rgbRMS": 3.7086050373220742,
+    "linearRMS": 0.008150137423602629,
+    "motionTexels": 87381,
+    "differenceRMS": 0.001980319114221613,
+    "stepDifferenceRMS": 0.00023162531233579916
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 3.339249851210808,
+    "maskRMS": 0.6459829804015668,
+    "rgbRMS": 3.010414356247689,
+    "linearRMS": 0.0066099905761092545,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0015381199290723684,
+    "stepDifferenceRMS": 0.00021189921557759282
+   },
+   "newHashes": {
+    "drift.dds": "d36f584f7a90a773d9e95e33e2694b7adaf5fc68a32072445d18761bb2a94380",
+    "drift_n.dds": "37fc06428d0a6663621021a7fa23271e6d552886188d9ad71de2a2f8fd091b83"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "bfc7b589d6f180d72211ee86ae7e9cda343f1112964e850a6c392513dedab20c",
+   "changed": [
+    "drift.dds",
+    "drift_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "earth": {
+   "width": 2048,
+   "installedHashes": {
+    "earth.dds": "a990e48b42888b08e6b359bb0e33067d8d633a8a1c90b1f66464838ef4ad1db2",
+    "earth_n.dds": "179edf90ef9a3ad76047ad14600c4b0571c563e3e985d8e438a42ca86905d808"
+   },
+   "native": {
+    "earth.png": "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+    "earth_n.png": "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13",
+    "earth_r.png": "05ee1becd3f2b9bc7352076274a080bbc40d5388f55008c70bec53ca926a93ee"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "earth.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "earth_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 2.9058505999248485,
+    "maskRMS": 2.014094456986526,
+    "rgbRMS": 2.4463426167254627,
+    "linearRMS": 0.005510568122578713,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0011656650560473753,
+    "stepDifferenceRMS": 0.00010508902785158334
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 2.863581772610402,
+    "maskRMS": 0.6293784842927226,
+    "rgbRMS": 2.293985447017234,
+    "linearRMS": 0.005167954201283131,
+    "motionTexels": 87381,
+    "differenceRMS": 0.000697924667953206,
+    "stepDifferenceRMS": 8.449363604467085e-05
+   },
+   "newHashes": {
+    "earth.dds": "a69cc1e6043ab4248ab80d2484d8d0393be06489a666cd2647004945c7bb6cac",
+    "earth_n.dds": "1274021f34227d1761d7b68449bcc27a277df3d8a29884f9666a8a943f5e961c"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "d387ccca6a01549c520459c354df41b1bcaeb15c1fb9e9ac48df6e1458d0ebe2",
+   "changed": [
+    "earth.dds",
+    "earth_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "endgrain": {
+   "width": 2048,
+   "installedHashes": {
+    "endgrain.dds": "31763157b1fa3e98252f1e1d2d3097b12706ba5c77b6fc4cc1cc18c819cbda3d",
+    "endgrain_n.dds": "fe70f9ade7979d75f5e1544ef6ec9c07e1e302975c4867a01fe670717a67e948"
+   },
+   "native": {
+    "endgrain.png": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+    "endgrain_n.png": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc",
+    "endgrain_r.png": "d4b48d8f62ea7fbbf1e459f8de48beadd59133e07a66fd175b295f99ebc34b67"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "endgrain.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "endgrain_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 6.103998861430033,
+    "maskRMS": 1.110751782166416,
+    "rgbRMS": 3.5078466987641,
+    "linearRMS": 0.007976118493350143,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0017319256658158198,
+    "stepDifferenceRMS": 0.0002242292132173721
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 6.103711678328646,
+    "maskRMS": 0.5955336395587801,
+    "rgbRMS": 2.724664759179507,
+    "linearRMS": 0.00598576890616447,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0016252271789127509,
+    "stepDifferenceRMS": 0.00022028848428733093
+   },
+   "newHashes": {
+    "endgrain.dds": "de1cbd5e20b9a74ed35d0c9499c8bf26e44724208ceb6451e6bda2ce2cf51954",
+    "endgrain_n.dds": "158b593b37edd7ddf08667534a35bcbc81e55a1a69d88109cc806e5b4471f9b1"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "70e05f3b3035b9bdd390681c35c9e360871227c093267a64ee98cab4f141ec9d",
+   "changed": [
+    "endgrain.dds",
+    "endgrain_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "fired": {
+   "width": 2048,
+   "installedHashes": {
+    "fired.dds": "94c94f5a8283d580d42a0ed1a5ef78f7e87c49cd9285644a216d5aec1c24b588",
+    "fired_n.dds": "096c3d2c75d5cbbd6fcad4cfcf7941fbe58af70de8a0b607db9798cac20048ae"
+   },
+   "native": {
+    "fired.png": "f185473a9694695076d16f9be8acbd7952be8190443e0a8bb632da31fc8e4640",
+    "fired_n.png": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20",
+    "fired_r.png": "f5201472d1bcb91fe6cd282f90ae6c1d03066e1dd44caf51cedb412f2a74eba0"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "fired.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "fired_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 3.6653968317275587,
+    "maskRMS": 2.2477445136536724,
+    "rgbRMS": 2.4389303479311466,
+    "linearRMS": 0.007509133887148255,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0034184573986246304,
+    "stepDifferenceRMS": 0.0005900553845837891
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 3.6617785167127543,
+    "maskRMS": 0.9184096238916876,
+    "rgbRMS": 2.1321376745460827,
+    "linearRMS": 0.0062962915844985866,
+    "motionTexels": 87381,
+    "differenceRMS": 0.002958949619888201,
+    "stepDifferenceRMS": 0.0005546990745988308
+   },
+   "newHashes": {
+    "fired.dds": "ad66546407391747b94ac1a35e251c2b27125d062ae6e955390fe9cc35f83633",
+    "fired_n.dds": "0583192450c514a211b4fd30411719b5f7cff3ef9c86b101788297e861ffe8ef"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "e92dce4d887238d2cce6390304394f105838d4a1b4483b68f6d11ee79b30bc78",
+   "changed": [
+    "fired.dds",
+    "fired_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "flags": {
+   "width": 2048,
+   "installedHashes": {
+    "flags.dds": "d968bf5f4dd3af9ceb1515e54b6870add2867586f033c64965daa1716ce2dc92",
+    "flags_n.dds": "fe9e915029d03f9a114d9b0004dede122446de98e61defec9adfeb2071728494"
+   },
+   "native": {
+    "flags.png": "d3f6044e58061de5b547c2d7047cb9d3e145251eb800f777e38c6dc7eed1e004",
+    "flags_n.png": "8d0690037a672fbb477c247c2903528f2f2997560526f4bf05b58a96b72f03fa",
+    "flags_r.png": "87cea8ae94ff20bf270d18506bb7b39233f6569fef0cb073b6c587736cafd3b1"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "flags.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "flags_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 4.473059687647984,
+    "maskRMS": 4.129883644695882,
+    "rgbRMS": 2.8483052827555078,
+    "linearRMS": 0.00998666635346008,
+    "motionTexels": 87381,
+    "differenceRMS": 0.006797480385990847,
+    "stepDifferenceRMS": 0.0011724450789327187
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 4.445369702976696,
+    "maskRMS": 0.9756154560710413,
+    "rgbRMS": 2.5042093277569597,
+    "linearRMS": 0.008792428522224446,
+    "motionTexels": 87381,
+    "differenceRMS": 0.005489159086252719,
+    "stepDifferenceRMS": 0.0010590925019710305
+   },
+   "newHashes": {
+    "flags.dds": "750ae698921b13efc60cbb7af54b746c484fab206dabd86db25d3d0b59ae0f24",
+    "flags_n.dds": "b8a29ad81c4b6b289ff220e416855fb3472c6d7271a82b5699a6bb72e305df2b"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "bc53886ea2f1a1cb9de6601549e0b4726d58164e67938a1fcc3f037fe547a481",
+   "changed": [
+    "flags.dds",
+    "flags_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "freestone": {
+   "width": 2048,
+   "installedHashes": {
+    "freestone.dds": "86791e3a88d8fa492a8e2bee9502cd6c318a81b92382e472cf54761171636f9b",
+    "freestone_n.dds": "99ef124367bb42eef3519b5cd0a6b2c3173a58a7e3c4a593578cdaa42b51e0d7"
+   },
+   "native": {
+    "freestone.png": "aabdfcd3c49f20340be56330ada6bcf9c4860b11ae9c3834328f6b55bff082f5",
+    "freestone_n.png": "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13",
+    "freestone_r.png": "731efcaccf90e63b18a861d6c6ab5c6f9e35b9d7d6aff4aab0c8d4a5f9a09d5d"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "freestone.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "freestone_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 2.969887147165089,
+    "maskRMS": 3.0624553742075973,
+    "rgbRMS": 2.7060724993416927,
+    "linearRMS": 0.011361857657394338,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0031921005983636163,
+    "stepDifferenceRMS": 0.00049341327396792
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 2.9314672023296953,
+    "maskRMS": 0.7901263089409228,
+    "rgbRMS": 2.3929401821452867,
+    "linearRMS": 0.010002635196992843,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0024161807542655337,
+    "stepDifferenceRMS": 0.0004308146328160701
+   },
+   "newHashes": {
+    "freestone.dds": "944af8c142b865ce70f8249ed5f8f0cff431d1b6df5417fbe8a08f41936f8f35",
+    "freestone_n.dds": "4fe06c2ce2e6122a95e15aec735f98e4b3311d7ef488c54a97452b2906812053"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "a7c16adfdf9c3cd9d375cb3784b71220422296771cc976979edb8d44de9c71d7",
+   "changed": [
+    "freestone.dds",
+    "freestone_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "glaze": {
+   "width": 2048,
+   "installedHashes": {
+    "glaze.dds": "afa39be4c7f3cc87dcb9c07555eeef8bf37172cde87bdce4f90700b6fefd77eb",
+    "glaze_n.dds": "d1a66dd593c2970c99460a2caac57d80f1e58e6d0ad363326da0a8e4e0786307"
+   },
+   "native": {
+    "glaze.png": "dab9ec424e1987beae2d02b14ec182625feba9893e2eacd53850ec972785677e",
+    "glaze_n.png": "8529213ab07d3907d308afb83b47a9827e65eecea2d6719c91cbc628d933edb9",
+    "glaze_r.png": "b5a21f7308e54f2d74caeec4b637becc6f489b5902a1da23dfbe3f2b77038315"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "glaze.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "glaze_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 1.3208182251432896,
+    "maskRMS": 6.962595891025092,
+    "rgbRMS": 2.09496190296032,
+    "linearRMS": 0.004443151341564477,
+    "motionTexels": 87381,
+    "differenceRMS": 0.016206575833728875,
+    "stepDifferenceRMS": 0.007942951184640947
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 0.9799421993144469,
+    "maskRMS": 1.437103997110647,
+    "rgbRMS": 1.995300134924042,
+    "linearRMS": 0.004265811422098311,
+    "motionTexels": 87381,
+    "differenceRMS": 0.011241340965068803,
+    "stepDifferenceRMS": 0.005724057453815186
+   },
+   "newHashes": {
+    "glaze.dds": "c708ede361976a92fb4dad7ba720acfd502ca18047d925bbb996fd06b9e4d8f4",
+    "glaze_n.dds": "7a8c7f7a6cfe5ff4432bf6ac380f7b60736546d1a078071513b4020ac8f1ad7a"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "c538cfe524d23f83e795915b16fa0f4a4eabf582f7190cd64c2a664075ae330c",
+   "changed": [
+    "glaze.dds",
+    "glaze_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "greycross": {
+   "width": 2048,
+   "installedHashes": {
+    "greycross.dds": "4d9e23bd150afc391d9d9ad8c3c9a38878c5c7ea43bc279ea1c0c5ec62df17a1",
+    "greycross_n.dds": "35350cd55880ca82cceac8133a23f403bf6b5d835dad1a8c75d1af0ccc6d48f5"
+   },
+   "native": {
+    "greycross.png": "154c7a8b76ba4c5d31b7c89547e29fdca4dba7b12c784565a033835304e52a0b",
+    "greycross_n.png": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc",
+    "greycross_r.png": "c74c06dfb18a8f896e8d38a3b880559e5cbdb21b8e7effb8c670878c03680355"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "greycross.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "greycross_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 6.103998861430033,
+    "maskRMS": 1.1192134227096409,
+    "rgbRMS": 2.773200341313519,
+    "linearRMS": 0.0037843107926115323,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0017345308651666798,
+    "stepDifferenceRMS": 0.0002242696146189076
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 6.103711678328646,
+    "maskRMS": 0.5971284032383035,
+    "rgbRMS": 2.372215101706938,
+    "linearRMS": 0.003272742558024102,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0016251774336930977,
+    "stepDifferenceRMS": 0.00022030046131038335
+   },
+   "newHashes": {
+    "greycross.dds": "f5496870b109e5bea0f77038d34a0761753be724ee0eddaa2885870102ef2c8c",
+    "greycross_n.dds": "3ad022a3af8685c95351ea5fde751d04ea533772e5b66fe9ca14163f56e71c87"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "f7b78c7b46ea31b0486443a267c1f72872b7a505d12c3346a9d6f36e5b5db30f",
+   "changed": [
+    "greycross.dds",
+    "greycross_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "greyoak": {
+   "width": 2048,
+   "installedHashes": {
+    "greyoak.dds": "9acbd346aa224fe99351f66ca196cb4c8f02c0189f021a9f6d641d5b1f5ec0c3",
+    "greyoak_n.dds": "ae24d6e4cb355c268914c3e98179f1606bbc2e7258b842b5dd3e425503aa0857"
+   },
+   "native": {
+    "greyoak.png": "1ff0d8eac712c98742263a15898aaf9685c9df35de6de48488a9067dd5999f04",
+    "greyoak_n.png": "927ba23371236a2993ebf0ae8ccadf2b4ef94a956ca897ed0ea2eedd37f74e66",
+    "greyoak_r.png": "23f9d5cb2146b0ca96bbd35ecbe5a324ab91907a6f57723b3b7b1412f83f20a7"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "greyoak.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "greyoak_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 3.3837845212784803,
+    "maskRMS": 1.7590643720249652,
+    "rgbRMS": 2.6501971003219134,
+    "linearRMS": 0.004097290968086686,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0027076192445048366,
+    "stepDifferenceRMS": 0.0003756980331690884
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 3.383248662529069,
+    "maskRMS": 0.6901691061413764,
+    "rgbRMS": 2.272625823026453,
+    "linearRMS": 0.003586346143989797,
+    "motionTexels": 87381,
+    "differenceRMS": 0.002196361159778439,
+    "stepDifferenceRMS": 0.00034601476994704076
+   },
+   "newHashes": {
+    "greyoak.dds": "7ee86b0cd3c9534a3167b23e5dcfb0f646eda1db836789d69af2cbbb3495694d",
+    "greyoak_n.dds": "5e5eaaff2e89050201d0595b07d749902fd1081c952abc21959f9d567ebb148e"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "302055b2f3e2807d832f5e71e20fc14ad27553869ce5495eec47e5377aee4991",
+   "changed": [
+    "greyoak.dds",
+    "greyoak_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "iron": {
+   "width": 2048,
+   "installedHashes": {
+    "iron.dds": "a19183dc7196d0971edbe9a7b0c90888fae67e91422d0720ea5b0a58a3fc80f2",
+    "iron_n.dds": "c71a19fe5443b4860186666fce436da5cc72ab8eb7eee129ac4acc20b5322da0"
+   },
+   "native": {
+    "iron.png": "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+    "iron_n.png": "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf",
+    "iron_r.png": "411ffc3c339e0c1ea75bb283b1c498f89658d0397a8b88489eb69ab92588f05a"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "iron.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "iron_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 2.807546122883678,
+    "maskRMS": 4.682574649338255,
+    "rgbRMS": 2.572765717308961,
+    "linearRMS": 0.0032249685159164514,
+    "motionTexels": 87381,
+    "differenceRMS": 0.01893348324817451,
+    "stepDifferenceRMS": 0.0061047036100784985
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 2.7795949052542346,
+    "maskRMS": 1.7415411185933865,
+    "rgbRMS": 2.2299980959447336,
+    "linearRMS": 0.002813908642188763,
+    "motionTexels": 87381,
+    "differenceRMS": 0.017406268038010125,
+    "stepDifferenceRMS": 0.005825615730833905
+   },
+   "newHashes": {
+    "iron.dds": "280bfc668cdd93108876ed52619de177a64c068f773b74b564aebf965db883ac",
+    "iron_n.dds": "d8ef61a25738b87f378af9ef5c24c821f29a68d47bac5bd4bb929e6e29236937"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "a69843750b667cdd623cad08c4a4d35f506d815e0303e9d829d1839d4e84967e",
+   "changed": [
+    "iron.dds",
+    "iron_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "ivory": {
+   "width": 2048,
+   "installedHashes": {
+    "ivory.dds": "f9c1661224585c7503f853896b97842ab923c42be95f21f9a3fee426eec2b3e8",
+    "ivory_n.dds": "d942e26cfb7f1125e68384fa820edaef4a374a31b6bd31e4b429f47be498814f"
+   },
+   "native": {
+    "ivory.png": "12acf187712b78c1bdc042bb9e220fa87b580ee80cf472c4646145fe4da4f8f9",
+    "ivory_n.png": "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13",
+    "ivory_r.png": "3872d6ec92b55be46d779b44076549e3c9ba8dc79b096a661e5253692b31def8"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "ivory.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "ivory_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 2.969887147165089,
+    "maskRMS": 3.064950452752617,
+    "rgbRMS": 3.318816514565828,
+    "linearRMS": 0.020714572581076975,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0031947241393942742,
+    "stepDifferenceRMS": 0.0004935445443561954
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 2.9314672023296953,
+    "maskRMS": 0.792026144636968,
+    "rgbRMS": 2.677003123912586,
+    "linearRMS": 0.016375860299561458,
+    "motionTexels": 87381,
+    "differenceRMS": 0.002416556168119316,
+    "stepDifferenceRMS": 0.0004307112523736607
+   },
+   "newHashes": {
+    "ivory.dds": "987bb69da33ca21d6ffea8441e37c4533fa5895c0516a1b46a0deae23dc47380",
+    "ivory_n.dds": "e6d3db24258331022fb811cdad5ac3b5f74047c8ecac3b44e9f5085f2da9ba4c"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "96ee749e80e726867f94adc03b438faf8df75675271b63e970ee9e0d098dcfe8",
+   "changed": [
+    "ivory.dds",
+    "ivory_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "leaf": {
+   "width": 2048,
+   "installedHashes": {
+    "leaf.dds": "05706790896bffb69e167b910230596e454ee671c03de839c67a435c44e5b62f",
+    "leaf_n.dds": "151586e14811f0713409ec687ee1f6cb7e1fa30f8daf5f74e94f08dee292f9f6"
+   },
+   "native": {
+    "leaf.png": "447a62305788b2a20d6da4ef467d21c038fa02a14b84cfdeb5d1186d714c4da5",
+    "leaf_n.png": "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13",
+    "leaf_r.png": "fc355e3bdce983501353860cc906a947a171867a9b92083e8941259a2569aa22"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "leaf.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "leaf_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 2.473550932278733,
+    "maskRMS": 6.157373587885813,
+    "rgbRMS": 2.6500852969557416,
+    "linearRMS": 0.003623896049017014,
+    "motionTexels": 87381,
+    "differenceRMS": 0.007973947545095178,
+    "stepDifferenceRMS": 0.0016797229694610002
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 2.3923488942104005,
+    "maskRMS": 1.314205325572883,
+    "rgbRMS": 2.440881864556932,
+    "linearRMS": 0.0032893076134787556,
+    "motionTexels": 87381,
+    "differenceRMS": 0.005725222364991888,
+    "stepDifferenceRMS": 0.0013824353493163523
+   },
+   "newHashes": {
+    "leaf.dds": "3189e98256653fbe0aa48a6efe707c46a22d769f322f4f0b1276122afd7c9533",
+    "leaf_n.dds": "93dd90700fcf502261adbcc453f39ac909d0be0d36f1ea7bec1807556567715b"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "588c096b1c55d9cf0c1f668dde59772c3169e84676aa112885c21783a55f3372",
+   "changed": [
+    "leaf.dds",
+    "leaf_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "lozenge": {
+   "width": 2048,
+   "installedHashes": {
+    "lozenge.dds": "34c016c6597180ffdba113c26cac12b332ad375109d2bd0439ccb8df71da4b5c",
+    "lozenge_n.dds": "bac56a4c4ccea5c8251689d534ba8e0c07d83f88b8ae2af2c73da61f96084132"
+   },
+   "native": {
+    "lozenge.png": "93c03e6ee1de53cb3e6f2916c2b0e4bd10169609f1cedfebb31adb13425643e6",
+    "lozenge_n.png": "d68d843b87f290fb40d7bbc28873603d89497c520c885f80d6301d5c36ebd366",
+    "lozenge_r.png": "b5797636f309eafc95c4a09c9891e9da19521c4bc628f0e82fd32b98c2fc37c4"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "lozenge.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "lozenge_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 3.2136435723386345,
+    "maskRMS": 3.179351538505053,
+    "rgbRMS": 9.453045516381625,
+    "linearRMS": 0.03853119084958215,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0043875613208533455,
+    "stepDifferenceRMS": 0.0006168530406779832
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 3.2102250480633923,
+    "maskRMS": 0.7797048689932191,
+    "rgbRMS": 4.0100610837347075,
+    "linearRMS": 0.016297860948721113,
+    "motionTexels": 87381,
+    "differenceRMS": 0.003634426764476786,
+    "stepDifferenceRMS": 0.0005762001035096835
+   },
+   "newHashes": {
+    "lozenge.dds": "75447afed94b29aac3688a2d4377bdf6a49718f6b6e4efed2625067122960796",
+    "lozenge_n.dds": "0a668c0876e96077756850c9770a3cbf2a883b319ce6758f94de0bda85642dcc"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "b6b25f6823b520cd774679d2e756a505afbc78e12dd9e0be6fbb809db79f3d13",
+   "changed": [
+    "lozenge.dds",
+    "lozenge_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "madder": {
+   "width": 2048,
+   "installedHashes": {
+    "madder.dds": "7f117e73ce17406ed94642acbce6dce2872eca7e44444e79ac7c48bb9ea70c40",
+    "madder_n.dds": "2c0b323768398ff49e664defa8d1149cf78a29b695560d444af8cff0cd6dc5c4"
+   },
+   "native": {
+    "madder.png": "5c5583b4cafb1b5ebd3c829e5f4832dbebd0eba074556719b57fe24686d87c46",
+    "madder_n.png": "8529213ab07d3907d308afb83b47a9827e65eecea2d6719c91cbc628d933edb9",
+    "madder_r.png": "9c1b18bcffe10e546d5ef602e6177c3431d3f208782bcb489bc06b16b6b5443e"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "madder.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "madder_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 1.7236567276139523,
+    "maskRMS": 3.0467634561176524,
+    "rgbRMS": 2.5638680478298275,
+    "linearRMS": 0.005214690738894017,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0020318847501980377,
+    "stepDifferenceRMS": 0.00022187776945683838
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 1.540335922984637,
+    "maskRMS": 0.7658914220392681,
+    "rgbRMS": 2.3462119142867515,
+    "linearRMS": 0.004571576170777445,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0010577526485196194,
+    "stepDifferenceRMS": 0.00014650006451756882
+   },
+   "newHashes": {
+    "madder.dds": "136a3951173c8bd5f7b1e264c227c24bea9da562d8abe2a25b5adcef98d199df",
+    "madder_n.dds": "574b3babfca82d2f6ed7c3c449b14310856d0997f1b2254d662df1d4d3aaa4a9"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "03f5dc46c6011f011a8e0eca89ee05adf3d844491afe2b4fa690b2c45170bdb6",
+   "changed": [
+    "madder.dds",
+    "madder_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "moss": {
+   "width": 2048,
+   "installedHashes": {
+    "moss.dds": "2faca9b1656158459ae3ca50b0252cf132f098fcd8fa911c2593c61aa6a7bf30",
+    "moss_n.dds": "c8816ba44183632cc7bd78c84bae2d684c844b4abd709ea97098931a1f978949"
+   },
+   "native": {
+    "moss.png": "d50c80c5215454e06d5b7a62da670e63b7794315ab4b0c315d7ca0d3ead9e205",
+    "moss_n.png": "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13",
+    "moss_r.png": "7aeff167e510f0a8f532b14f2a447255f449c455ad9d77071b54407a90759acf"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "moss.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "moss_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 2.9058505999248485,
+    "maskRMS": 1.6234441341848356,
+    "rgbRMS": 3.0972139790120083,
+    "linearRMS": 0.005764234533658317,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0011495374626177381,
+    "stepDifferenceRMS": 0.00010376943063754075
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 2.863581772610402,
+    "maskRMS": 0.5827105540367923,
+    "rgbRMS": 2.6206874602789987,
+    "linearRMS": 0.004680214520649387,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0006955684075889231,
+    "stepDifferenceRMS": 8.33965763757854e-05
+   },
+   "newHashes": {
+    "moss.dds": "1e9e6e626fa9e8e139e195b5b93d6e3ea0706f3cda49e77ad5b8d7f89f33d899",
+    "moss_n.dds": "17498e2d7f9249d4cb6b48ee609a6418f0f729a5f71fface690d20dcbf105d5d"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "11a040eda65f64313ff541ea994c504fb94fc5181e920ed3236ed681af9b4e2b",
+   "changed": [
+    "moss.dds",
+    "moss_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "oak": {
+   "width": 2048,
+   "installedHashes": {
+    "oak.dds": "41c4e882149d81ba46e8e67999e0ff38ba580deeda2657c6ae27ad5ae7e91a90",
+    "oak_n.dds": "ed6263fa74e8b44ce55d2822a46d20af8256f8a9d76b5dd92cb8ff19b2e12e69"
+   },
+   "native": {
+    "oak.png": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+    "oak_n.png": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24",
+    "oak_r.png": "1d05019d450433ebf483582a898ce9a589bda05050e265d63257f055eb5c332c"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "oak.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "oak_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 3.3137226584097648,
+    "maskRMS": 1.6678876255918402,
+    "rgbRMS": 3.5075489557145443,
+    "linearRMS": 0.008096170051651941,
+    "motionTexels": 87381,
+    "differenceRMS": 0.002634932942359487,
+    "stepDifferenceRMS": 0.0003685177269290312
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 3.3131882774040258,
+    "maskRMS": 0.6748425287116538,
+    "rgbRMS": 2.7516904920500753,
+    "linearRMS": 0.0061913539575542565,
+    "motionTexels": 87381,
+    "differenceRMS": 0.002161159103815049,
+    "stepDifferenceRMS": 0.0003410500554410099
+   },
+   "newHashes": {
+    "oak.dds": "4acca4b03cac6e7c8b34973555b5ade687a9cd748ea3440fcd3b02a66439d5bd",
+    "oak_n.dds": "403ca0c5da2a26a8fde2398e415723ee8dc29310a152c99c756f0d707515fd91"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "c318d5a26a5ba6f5b6ea2841973abc6b06a76c9b6cc3b80110fcd72cd5687b07",
+   "changed": [
+    "oak.dds",
+    "oak_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "ochre": {
+   "width": 4096,
+   "installedHashes": {
+    "ochre.dds": "e59aa6b69b40e551147099bcef8cc0ce211e56bb78fa6548b9410dfd93319947",
+    "ochre_n.dds": "fc58ef3b009299f0a8b70524a1a0d03eb42d2909952b61475a7590b5e2124d81"
+   },
+   "native": {
+    "ochre.png": "ae4f1ca292578d5eb7a855b5a77ed76577a676ffd6aaa79ed34442b52ebde4b2",
+    "ochre_n.png": "b8c6aa399a2df6ea3f07b690c05e09daa5ccab774c20f469995d1fa8e640ea6c",
+    "ochre_r.png": "5d49af6906bd5b683fb2fbac209308a376afe9aee7822aac6537eb129384de22"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "ochre.dds": [
+     "BC1",
+     11184824,
+     13
+    ],
+    "ochre_n.dds": [
+     "BC3",
+     22369648,
+     13
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 22369621,
+    "levels": 13,
+    "angleRMS": 4.126397308523991,
+    "maskRMS": 1.3688702181854993,
+    "rgbRMS": 2.9737081053848105,
+    "linearRMS": 0.012100725393791993,
+    "motionTexels": 103765,
+    "differenceRMS": 0.002570067027558541,
+    "stepDifferenceRMS": 0.00032792922732549146
+   },
+   "currentScores": {
+    "texels": 22369621,
+    "levels": 13,
+    "angleRMS": 4.093446105104707,
+    "maskRMS": 0.6581331466451251,
+    "rgbRMS": 2.388454201839406,
+    "linearRMS": 0.00929757935894479,
+    "motionTexels": 103765,
+    "differenceRMS": 0.0020339709355954687,
+    "stepDifferenceRMS": 0.0002956665383732201
+   },
+   "newHashes": {
+    "ochre.dds": "33d1a9deacec88e4dda3f099c5f80b671baf8bc413a09fb2a05b27172a88f084",
+    "ochre_n.dds": "c34d5d3077b4c609daff8f0024abc9678f4ea66d696a59c9fe94ff192aba167a"
+   },
+   "mipBytes": 33554472,
+   "recordSHA256": "311412c529f25ac7f12c74e2535dff6b603c7cec04358b6dcdb011aec25650ca",
+   "changed": [
+    "ochre.dds",
+    "ochre_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "oldstone": {
+   "width": 4096,
+   "installedHashes": {
+    "oldstone.dds": "7071b93a85727fcdb7873b02ba1f62b9225157e542ee0ab962afb7e9189ec2a2",
+    "oldstone_n.dds": "13755c6aaa928fda7ede78f662679a99061ee30d49bdfb8896b048b36166818a"
+   },
+   "native": {
+    "oldstone.png": "e98146c70a0d7ec811c69e07e8b19f1f056da4411fe39962bad215fb5a9126d3",
+    "oldstone_n.png": "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69",
+    "oldstone_r.png": "6a5ab0ed3ae55396ff386ae1ccb444e05f428caf358d339dfae82f253cbd448d"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "oldstone.dds": [
+     "BC1",
+     11184824,
+     13
+    ],
+    "oldstone_n.dds": [
+     "BC3",
+     22369648,
+     13
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 22369621,
+    "levels": 13,
+    "angleRMS": 3.9155954371832995,
+    "maskRMS": 1.4361242401598975,
+    "rgbRMS": 2.3448153315677813,
+    "linearRMS": 0.008437238800556975,
+    "motionTexels": 103765,
+    "differenceRMS": 0.0031957185434151295,
+    "stepDifferenceRMS": 0.00043891912082263745
+   },
+   "currentScores": {
+    "texels": 22369621,
+    "levels": 13,
+    "angleRMS": 3.897989138480579,
+    "maskRMS": 0.6743315916178124,
+    "rgbRMS": 2.131623252865733,
+    "linearRMS": 0.007693080638629358,
+    "motionTexels": 103765,
+    "differenceRMS": 0.0025537319365788874,
+    "stepDifferenceRMS": 0.00040045164149545974
+   },
+   "newHashes": {
+    "oldstone.dds": "ef5c7fde277642c4ae1cfc033b37cea1c44c2042ccd91ea45f6b8a5f62799a71",
+    "oldstone_n.dds": "cd1ad38324ac4b7d753c3544aaeb2f88f4cbaa9f75314b4ce3ef50e39d45cc94"
+   },
+   "mipBytes": 33554472,
+   "recordSHA256": "36193be4aa5bb078571067f0122a1284ecf577db3c761902052ec2d75ec537db",
+   "changed": [
+    "oldstone.dds",
+    "oldstone_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "patina": {
+   "width": 2048,
+   "installedHashes": {
+    "patina.dds": "524f6d407096a7aee7150db0691c07b8d36d6e24200c131f9a876f7821200bfc",
+    "patina_n.dds": "bd042944ae6d193656d0c8b09d5aa8837f385253f15db3224cca510a9250ffa1"
+   },
+   "native": {
+    "patina.png": "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+    "patina_n.png": "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5",
+    "patina_r.png": "f9ff650a4a90cf8a981aa0bae1a6bda281b19b0d8b768a0d1fdd276810d23ff6"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "patina.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "patina_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 3.1152786313285246,
+    "maskRMS": 5.438566216659468,
+    "rgbRMS": 2.770614365703191,
+    "linearRMS": 0.009116603874903297,
+    "motionTexels": 87381,
+    "differenceRMS": 0.006738771962501968,
+    "stepDifferenceRMS": 0.0011711531151622652
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 3.1055351110083627,
+    "maskRMS": 1.1928930903436323,
+    "rgbRMS": 2.3695885421481324,
+    "linearRMS": 0.007668564947265835,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0053961407673408695,
+    "stepDifferenceRMS": 0.001063295974166972
+   },
+   "newHashes": {
+    "patina.dds": "ea58be95841db07e8c4e7660b178f11ebe924955b3b820756fb016d5f7e2bd50",
+    "patina_n.dds": "1e46ffdf3e0b73da9b11b1e3e7960d946ec400cc655444f8ed59ea759f7e6350"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "fbd4bbf19a1a381be32ff8e494129ecf23743f34e7d93ec79e91afe9fd97c5d0",
+   "changed": [
+    "patina.dds",
+    "patina_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "plaster": {
+   "width": 4096,
+   "installedHashes": {
+    "plaster.dds": "99e22a086f115fe312b8c837e58b1f15d8cfd2d39e5b60b5976018e6ad9b62c6",
+    "plaster_n.dds": "0e0e651427c29e5c6e55024ed24986ee18000a94a27c00c00871ffdd5d0a3660"
+   },
+   "native": {
+    "plaster.png": "373bd531d4f82e8b4ee49a982a5d5e2a962ffc000edddbaad040419b557fcc98",
+    "plaster_n.png": "ddfabe64a3e1995d8902f6928eba806e5468cc20273036c1360ef6efa6a7cf53",
+    "plaster_r.png": "3197245e738f38ad835e3f6e11899e79dea902c9de5c3d82409494a1bd0a2e3d"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "plaster.dds": [
+     "BC1",
+     11184824,
+     13
+    ],
+    "plaster_n.dds": [
+     "BC3",
+     22369648,
+     13
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 22369621,
+    "levels": 13,
+    "angleRMS": 3.3974386779202215,
+    "maskRMS": 1.400379996501726,
+    "rgbRMS": 3.139349587974616,
+    "linearRMS": 0.016833915150162273,
+    "motionTexels": 103765,
+    "differenceRMS": 0.0024278296643301892,
+    "stepDifferenceRMS": 0.0003094249659892664
+   },
+   "currentScores": {
+    "texels": 22369621,
+    "levels": 13,
+    "angleRMS": 3.355118084117188,
+    "maskRMS": 0.6655826343817476,
+    "rgbRMS": 2.5665531046384173,
+    "linearRMS": 0.013450070520287141,
+    "motionTexels": 103765,
+    "differenceRMS": 0.0018730456713207037,
+    "stepDifferenceRMS": 0.0002751650298876282
+   },
+   "newHashes": {
+    "plaster.dds": "5460d0d3f0753871227d81379c73de5b48efbf782078fd989f7a31b2300ce67c",
+    "plaster_n.dds": "8194f0f7327e48d295cc228e21f68102b8be109b5fd7a8fb412a2e7288b6cf6c"
+   },
+   "mipBytes": 33554472,
+   "recordSHA256": "6f80f17bac6f722efbbd262ac8822a081056a688ea6c38569b3670be1eb6a989",
+   "changed": [
+    "plaster.dds",
+    "plaster_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "quarry": {
+   "width": 2048,
+   "installedHashes": {
+    "quarry.dds": "30e02abc04cba9a297e08d85f405f13c4205a63ac1421149d0bff3eb4280a8ef",
+    "quarry_n.dds": "a25103554cbbccd5f0ad2178563b9ec36bf7995e63039087ac5b5a524cb2e9f6"
+   },
+   "native": {
+    "quarry.png": "558d600ff118be6b446291a99da5e9f8ca065e9081b095b28fa7047cdafc46b6",
+    "quarry_n.png": "c965ea53eb18199f94ae68b3e2687ad871a2f83633dcd80794add9d08c2bea7b",
+    "quarry_r.png": "554fb48d7f4b6a7a68c160ce1ae139bec67e2359849151edd8fc163adb9135d1"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "quarry.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "quarry_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 1.7685610002715026,
+    "maskRMS": 4.838493753694753,
+    "rgbRMS": 2.3081829438489616,
+    "linearRMS": 0.005541393955032495,
+    "motionTexels": 87381,
+    "differenceRMS": 0.021897315098399144,
+    "stepDifferenceRMS": 0.010116927189864105
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 1.4167667374056614,
+    "maskRMS": 1.1994271385446424,
+    "rgbRMS": 2.109951949893041,
+    "linearRMS": 0.005201839207158185,
+    "motionTexels": 87381,
+    "differenceRMS": 0.015647637767723037,
+    "stepDifferenceRMS": 0.007708554905516391
+   },
+   "newHashes": {
+    "quarry.dds": "bb60c6a91b7b49e6f9556bea756117f7e651729621ec4fc48b367d2afb4b3476",
+    "quarry_n.dds": "151d5dc0749b41c0227312dcce65d34afdc624b5e39b7f4c7bf11b127de8f925"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "a1db41b9fdb17b2584dd3b2cfb4b8811e8f9e1900a0a9222860395b69d4c3909",
+   "changed": [
+    "quarry.dds",
+    "quarry_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "rush": {
+   "width": 2048,
+   "installedHashes": {
+    "rush.dds": "72e4043f2b58f4c0ae2972d7fa7334b6782eaa8f338b7ec67a9d346f422ec9da",
+    "rush_n.dds": "c1862430c85b4b2874688f3d3c4a30a374fdab52f4055eb7c59fde89068c8c16"
+   },
+   "native": {
+    "rush.png": "886f798230a5ffae7705f1b3c07d4cbed46b635544db2029825a521808d36b0a",
+    "rush_n.png": "d6e22d71707df5d7edcda91b58a4aeeeda30e84d5655c08137324290432f8be8",
+    "rush_r.png": "f73fa693103c2506735c8190792fc53c0bb389682909ccbdb5fdbe0abf7cc015"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "rush.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "rush_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 3.8123091467136523,
+    "maskRMS": 2.2988236076833397,
+    "rgbRMS": 2.994122688302147,
+    "linearRMS": 0.00835809783789867,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0023944147926778935,
+    "stepDifferenceRMS": 0.0002793720018087908
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 3.81229393375408,
+    "maskRMS": 0.6176340530380785,
+    "rgbRMS": 2.4655131968441544,
+    "linearRMS": 0.0067991943997826,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0019047867130231098,
+    "stepDifferenceRMS": 0.0002593624291287626
+   },
+   "newHashes": {
+    "rush.dds": "092c196eb59c9c9db1f1ccd9a4515d04fa7d30d7ca50116f837363e9e6fb142f",
+    "rush_n.dds": "9879ba75be9fdc4f13048d2577dce2757467550947f8afea713e5667e3c7fbd2"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "76374d05bd5eb0e2d5dba4d814ca959a7faafb030ef21f1e1c4f1f1d29aa6707",
+   "changed": [
+    "rush.dds",
+    "rush_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "setts": {
+   "width": 4096,
+   "installedHashes": {
+    "setts.dds": "0025ec4b2eafa67d68d1a975195e82aa021503e4ae3a8f04f0a87bb6ac116b85",
+    "setts_n.dds": "ffff3214cc18560952794d47c08f1f3209e12f08ab61bde2c3e32b84e2845004"
+   },
+   "native": {
+    "setts.png": "dbc672b717544c38db8b668b8f218de151115ff6494938d16c8833bec13c488b",
+    "setts_n.png": "a1a308015926f9ebae1f5d81a82883cf43e27315d26cc1e8bb7a423d02c3254e",
+    "setts_r.png": "8fb35a540eb5530e2e7d99269918b192ceff49e4b02f118c3570b16812b9121d"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "setts.dds": [
+     "BC1",
+     11184824,
+     13
+    ],
+    "setts_n.dds": [
+     "BC3",
+     22369648,
+     13
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 22369621,
+    "levels": 13,
+    "angleRMS": 6.800833160784048,
+    "maskRMS": 5.122595773720209,
+    "rgbRMS": 2.640240339248647,
+    "linearRMS": 0.004781958029017646,
+    "motionTexels": 103765,
+    "differenceRMS": 0.04010984506589789,
+    "stepDifferenceRMS": 0.01427188574545477
+   },
+   "currentScores": {
+    "texels": 22369621,
+    "levels": 13,
+    "angleRMS": 6.794985490994608,
+    "maskRMS": 1.737282034967604,
+    "rgbRMS": 2.320979755761409,
+    "linearRMS": 0.004302808196462,
+    "motionTexels": 103765,
+    "differenceRMS": 0.037542474733168116,
+    "stepDifferenceRMS": 0.013838683366365784
+   },
+   "newHashes": {
+    "setts.dds": "5907ba70f98f7a032a359e6d05e8676b9ab1617120d57aeea6351844a72f6201",
+    "setts_n.dds": "0b8efe50801f56a591ee40523ff790305ed7a5b6db2b3822527f9598b9a57a55"
+   },
+   "mipBytes": 33554472,
+   "recordSHA256": "34636a3d1e7a8da8cfc2441ab6df8148e4f65e7d5db711a50100a902a5532d57",
+   "changed": [
+    "setts.dds",
+    "setts_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "shadow": {
+   "width": 2048,
+   "installedHashes": {
+    "shadow.dds": "8c460ad07c22e01003253cd62aa74cd4a72d76008aae8e0b2692c31939385a1e",
+    "shadow_n.dds": "552ab8652f486db8a99e0433c6c74ed70c5ee0f4e58e2b24ac2567b4b52709e5"
+   },
+   "native": {
+    "shadow.png": "b7659152f7ba65f5e9bc1ddc62d8c7e760f376bfd61427da7960af649ab94fda",
+    "shadow_n.png": "8529213ab07d3907d308afb83b47a9827e65eecea2d6719c91cbc628d933edb9",
+    "shadow_r.png": "48a472cf2208e84aa1772453ca83139af85145ba10ced25a871c16d05ef192ed"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "shadow.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "shadow_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 1.5567477931239395,
+    "maskRMS": 1.385477578324393,
+    "rgbRMS": 2.7438689239642944,
+    "linearRMS": 0.0015734665966893003,
+    "motionTexels": 87381,
+    "differenceRMS": 0.00043758646733764846,
+    "stepDifferenceRMS": 2.8128554842997758e-05
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 1.349962147969663,
+    "maskRMS": 0.5357195977867445,
+    "rgbRMS": 2.7438689239642944,
+    "linearRMS": 0.0015734665966893003,
+    "motionTexels": 87381,
+    "differenceRMS": 0.000241708212013004,
+    "stepDifferenceRMS": 1.80986026993216e-05
+   },
+   "newHashes": {
+    "shadow.dds": "8c460ad07c22e01003253cd62aa74cd4a72d76008aae8e0b2692c31939385a1e",
+    "shadow_n.dds": "3497835e0977b8b80b1bb721cfb30ad01eac09632d2d072ef85158300f62a039"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "ee7f13b4917f54eb2c3eb45b518620009d2b8fc0953127e79291995550253e1a",
+   "changed": [
+    "shadow_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "signpaint": {
+   "width": 2048,
+   "installedHashes": {
+    "signpaint.dds": "7df41688d0386b741570bf5997aa50d25a843a5c06efa9649978299b0112016c",
+    "signpaint_n.dds": "5aa00e06d0e0da721c3cacaa39869167525b2d2838b400b365bfd14028d9edbe"
+   },
+   "native": {
+    "signpaint.png": "8a855ac77733af81f33ba0c2171f2b3789b44e7d7e58d3dd72af037168740b8a",
+    "signpaint_n.png": "f9aefae54682e6eb31bc3d48589b2e1850eaa6753cff010ff92e24824490d111",
+    "signpaint_r.png": "a72a97ef93c2628a213a2844915ec80e104bec6a597bf512ce5ab68e3c63a2c8"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "signpaint.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "signpaint_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 2.106550090517076,
+    "maskRMS": 1.3646220220509315,
+    "rgbRMS": 5.360707452348227,
+    "linearRMS": 0.02092665588049103,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0019358342688787214,
+    "stepDifferenceRMS": 0.0002653850923591674
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 2.084166174024962,
+    "maskRMS": 0.5975197999172476,
+    "rgbRMS": 3.677343707556583,
+    "linearRMS": 0.014540635347834042,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0014882270570848264,
+    "stepDifferenceRMS": 0.00023358046209893125
+   },
+   "newHashes": {
+    "signpaint.dds": "a2a42d00fe3167b3a723aad8f102f4ee032787277060a0d0f921f568f5210ca0",
+    "signpaint_n.dds": "d1f95d9168884784844ad046940a74515c5ee7ce56bb4fa67197863f4b609ce7"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "77108df4c5f16bf4c67d55b77aa33c10a218877867faf8b5eb15300625659c8a",
+   "changed": [
+    "signpaint.dds",
+    "signpaint_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "smoked": {
+   "width": 2048,
+   "installedHashes": {
+    "smoked.dds": "61ebcbd807da39a1e9bf1a93a97605f2da1e9834159ec720cf3ef3e36a2bceeb",
+    "smoked_n.dds": "172b5685c93eadac425ef799dfe0b83f3bf7abef31ed177482ff186d192aae4e"
+   },
+   "native": {
+    "smoked.png": "f7ab1e09aea5d68723d5ee3bacd0d3a50f8f2e6c11c9f8b11a5f41100eac2786",
+    "smoked_n.png": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20",
+    "smoked_r.png": "e501de3d2a46e720eeda40fdb8dd3094135645e7fe37fcb175e46027876742b2"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "smoked.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "smoked_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 3.6653968317275587,
+    "maskRMS": 2.2433102663424687,
+    "rgbRMS": 2.1848939600295094,
+    "linearRMS": 0.004297058768799806,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0034188488688958766,
+    "stepDifferenceRMS": 0.0005898704344896546
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 3.6617785167127543,
+    "maskRMS": 0.9173774158243335,
+    "rgbRMS": 2.04366751770632,
+    "linearRMS": 0.0039683603087325705,
+    "motionTexels": 87381,
+    "differenceRMS": 0.002957412155562246,
+    "stepDifferenceRMS": 0.0005544151230371864
+   },
+   "newHashes": {
+    "smoked.dds": "94d17719c1e18829385604ac4a1439def354bce9ef1ac1fbb7936f0ddee73855",
+    "smoked_n.dds": "1a30d03471c7ba0e086bb96905a661ac9d8a7b54ee070013a05daba4454adeeb"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "c0b1ef535f4be41877681d4323d915cdaa7070d4a8d59c533c6c5d216d8bd2d1",
+   "changed": [
+    "smoked.dds",
+    "smoked_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "splash": {
+   "width": 4096,
+   "installedHashes": {
+    "splash.dds": "8a95b41a067fce97e2f4677b98bff00ea78cff6356dc515d8851cf3381960a7c",
+    "splash_n.dds": "0cdeeb88fd50f8845b13080b40eb274ecaa5b8c62d0b6a55d3d7779b7aae1ce1"
+   },
+   "native": {
+    "splash.png": "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+    "splash_n.png": "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69",
+    "splash_r.png": "0fdea7cd857c5d2dd172b891b1e47541c3e023f854ea315a3c3f40709f3a02cf"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "splash.dds": [
+     "BC1",
+     11184824,
+     13
+    ],
+    "splash_n.dds": [
+     "BC3",
+     22369648,
+     13
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 22369621,
+    "levels": 13,
+    "angleRMS": 3.8929199727758705,
+    "maskRMS": 2.990891618121757,
+    "rgbRMS": 2.088333248404174,
+    "linearRMS": 0.0033028732104209294,
+    "motionTexels": 103765,
+    "differenceRMS": 0.013086343038688643,
+    "stepDifferenceRMS": 0.003197064281258317
+   },
+   "currentScores": {
+    "texels": 22369621,
+    "levels": 13,
+    "angleRMS": 3.8751145625769228,
+    "maskRMS": 1.1289273354219085,
+    "rgbRMS": 2.0014699511229286,
+    "linearRMS": 0.003177604437534583,
+    "motionTexels": 103765,
+    "differenceRMS": 0.0114634993146218,
+    "stepDifferenceRMS": 0.00300315266666002
+   },
+   "newHashes": {
+    "splash.dds": "6076302c3225637dca31a81ab32cf55afc11522f59034bef73682db1f9b55f46",
+    "splash_n.dds": "19d465c951af519009a2be072db121fcd76c2507a09fe22b96d0499e6d5fd3e0"
+   },
+   "mipBytes": 33554472,
+   "recordSHA256": "c849ecfd822201dda163af644818f42a2b4a8634cd78b4c2af4d4fe83609f71c",
+   "changed": [
+    "splash.dds",
+    "splash_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "straw": {
+   "width": 2048,
+   "installedHashes": {
+    "straw.dds": "fe64480f03d9368eedd910cfa5c4836a7701f0946fa1ec628933bb834254a2b9",
+    "straw_n.dds": "133d34385a1c1a2c8a950f6c12ed1a0f58782d43dd141002971a79d4b4b9a6ff"
+   },
+   "native": {
+    "straw.png": "4086ecfc5b5567ef9af7f5bcfb8251791d83b66361d488a0287eb96ed895426b",
+    "straw_n.png": "5a0f02142a14bd3de98b8b27cf594312f420ce0fff11574d41bc2f6627d0df49",
+    "straw_r.png": "3f1f45c76209b84693f8e478286b89cf6e9b831323b46e73d1cb0a18e9172962"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "straw.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "straw_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 3.694786075704101,
+    "maskRMS": 2.9074555836321334,
+    "rgbRMS": 3.924273417883372,
+    "linearRMS": 0.01850481618925031,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0024930304437422515,
+    "stepDifferenceRMS": 0.0002861870651688432
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 3.6946591376631797,
+    "maskRMS": 0.7660017606834459,
+    "rgbRMS": 3.176050604883135,
+    "linearRMS": 0.014496633907973186,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0018564688305974207,
+    "stepDifferenceRMS": 0.00025901285513074186
+   },
+   "newHashes": {
+    "straw.dds": "b27eb15705fb811eed9422c380d90155d6dd1f981b2fb4afdf935e1c455128b9",
+    "straw_n.dds": "3f9937b904b575d9da2dffeaf164842b1e851a2cce6da0875724e87df459262f"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "06f204a5f881a997352ba1b45e4dc5447aaccf688e4b03a5e6a12711afd8883e",
+   "changed": [
+    "straw.dds",
+    "straw_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "umber": {
+   "width": 4096,
+   "installedHashes": {
+    "umber.dds": "a97e891a26be968adcb7744bf8d1aae59a2a54feb241ced5842e217ae47093e9",
+    "umber_n.dds": "2d0c23a5f5776e700e866005be680f6b0c07a88c1d2b5e06fda040bd59c289dd"
+   },
+   "native": {
+    "umber.png": "6ee377fa272d6bd8b0bc162d7ce1f41992a14fafe001a676616e9bc9513a2a3b",
+    "umber_n.png": "f80cb7ede933182aa400315faea40777609699f5cc21bf2aed259ed573b9225f",
+    "umber_r.png": "73805ca7d7176b139e8e06c6f65a8154aa8628d6b6f3ca52d89765ec822114b6"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "umber.dds": [
+     "BC1",
+     11184824,
+     13
+    ],
+    "umber_n.dds": [
+     "BC3",
+     22369648,
+     13
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 22369621,
+    "levels": 13,
+    "angleRMS": 2.7506278161364164,
+    "maskRMS": 2.317245907890184,
+    "rgbRMS": 2.3359143165295784,
+    "linearRMS": 0.004819675768847009,
+    "motionTexels": 103765,
+    "differenceRMS": 0.006551809666718203,
+    "stepDifferenceRMS": 0.0011556365874351312
+   },
+   "currentScores": {
+    "texels": 22369621,
+    "levels": 13,
+    "angleRMS": 2.7490939967390906,
+    "maskRMS": 0.9424400094574032,
+    "rgbRMS": 2.2110586095764746,
+    "linearRMS": 0.004461381715979895,
+    "motionTexels": 103765,
+    "differenceRMS": 0.005821781186698468,
+    "stepDifferenceRMS": 0.0011030052339883111
+   },
+   "newHashes": {
+    "umber.dds": "783056e71059b34d77376d6a62cea29772aa906dc70da3b8ec04afb9bc0eb27d",
+    "umber_n.dds": "1108fc17bed3d40abddb5a9cc72e690c4a164edf2bb7eccce1108e91ccab52a2"
+   },
+   "mipBytes": 33554472,
+   "recordSHA256": "02e89db2df136c249c42aec2b60ddc5a1b73d4b9bce41df02ebf178502f60063",
+   "changed": [
+    "umber.dds",
+    "umber_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "wash": {
+   "width": 4096,
+   "installedHashes": {
+    "wash.dds": "d68e506cafb225c958fbde1300229336135bf7f73524795b5f6881d743953fe0",
+    "wash_n.dds": "f0ee4d2e3dbf33c9874245b7b76b387caffc688f648ca846030cc14006f1790c"
+   },
+   "native": {
+    "wash.png": "3e5c1c9e8e9e8a9b80a8ff688e4a77453d66dacf223fef74cf5ce8c665734c94",
+    "wash_n.png": "69db7bc77f39abf0582bf1960524c22025c9333680f65b75d3c2a12417268dcc",
+    "wash_r.png": "7a7d4c64c9b5be17842235ccbb54c530008571e490cf15a36b7a20cb23980b69"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "wash.dds": [
+     "BC1",
+     11184824,
+     13
+    ],
+    "wash_n.dds": [
+     "BC3",
+     22369648,
+     13
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 22369621,
+    "levels": 13,
+    "angleRMS": 5.730254588212095,
+    "maskRMS": 3.687854870457335,
+    "rgbRMS": 2.7129749846891653,
+    "linearRMS": 0.006175198673658529,
+    "motionTexels": 103765,
+    "differenceRMS": 0.027482720103705886,
+    "stepDifferenceRMS": 0.008528690610785305
+   },
+   "currentScores": {
+    "texels": 22369621,
+    "levels": 13,
+    "angleRMS": 5.7201505912325254,
+    "maskRMS": 1.3142262283353947,
+    "rgbRMS": 2.36634559137876,
+    "linearRMS": 0.0054579046985564015,
+    "motionTexels": 103765,
+    "differenceRMS": 0.025014361070442585,
+    "stepDifferenceRMS": 0.008113178072108337
+   },
+   "newHashes": {
+    "wash.dds": "a60ecd64827281f4712d064c4a8c45e9ae477db75b864aa97728fdff8589bdba",
+    "wash_n.dds": "2cff0c01364d838e3d7d9c1d71d42724bd02304b776194b986d1ac77c856709f"
+   },
+   "mipBytes": 33554472,
+   "recordSHA256": "efbf4db05fb2cb9a092e7f0f3622577835c69c2bd1a8059417276342828e19ad",
+   "changed": [
+    "wash.dds",
+    "wash_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "wet": {
+   "width": 2048,
+   "installedHashes": {
+    "wet.dds": "4a252dcac356cd72b651fbf026305a956d3d778360627dbc599a25991b06242a",
+    "wet_n.dds": "8c5e4357c3dc80c27feb5246e01d483f03e99c9c317892cb8551e92129bd28de"
+   },
+   "native": {
+    "wet.png": "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+    "wet_n.png": "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588",
+    "wet_r.png": "a46b0164b25964bab3cc3b1e24d2c8b1a20b2f641cd311e863981ec7f7ed92ed"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "wet.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "wet_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 2.734931111495725,
+    "maskRMS": 3.2790084767431718,
+    "rgbRMS": 3.2708332992006555,
+    "linearRMS": 0.006793305842215759,
+    "motionTexels": 87381,
+    "differenceRMS": 0.029489607027854865,
+    "stepDifferenceRMS": 0.011562545797838483
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 2.684967930116321,
+    "maskRMS": 1.2407378513386738,
+    "rgbRMS": 2.586415856704231,
+    "linearRMS": 0.005191406254590669,
+    "motionTexels": 87381,
+    "differenceRMS": 0.02697163027980995,
+    "stepDifferenceRMS": 0.010744927785271826
+   },
+   "newHashes": {
+    "wet.dds": "679245f92629fdf9db04a33bfda0b13fdcd556b9ccaf19ee6006ebb235b02bb7",
+    "wet_n.dds": "d3c99fb004021d389c42dc689a9d23d769208c4962a62777d564fc24a1aaca12"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "c72b430e8711bffb26b1bb369507eeb776d880228bacdb9ed93f067fa26f52c3",
+   "changed": [
+    "wet.dds",
+    "wet_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "wicker": {
+   "width": 2048,
+   "installedHashes": {
+    "wicker.dds": "4c251a607e89b77deb102f033312c182c955fd74d995b45de93a2c255840c5de",
+    "wicker_n.dds": "f119fff8671c3f26b197635eadd4492f96af7011e09d3988f255f147d9f8f963"
+   },
+   "native": {
+    "wicker.png": "738180d41c11fe04205d2227e0296e85a9e7818d2596ca6b1b468cc852286a68",
+    "wicker_n.png": "87e40220359a007ec8ef11fa98ad015012ece48efab9fee4245eba48fc8e7f3b",
+    "wicker_r.png": "6cfcbe16af201829a4d6d2ed76123e940e9a6dba6465403e349bfcb32ec4fca9"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "wicker.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "wicker_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 5.152492719652277,
+    "maskRMS": 3.74588970934235,
+    "rgbRMS": 4.30630925463241,
+    "linearRMS": 0.014857385570322812,
+    "motionTexels": 87381,
+    "differenceRMS": 0.005750965815861839,
+    "stepDifferenceRMS": 0.0008148939777482465
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 5.152469980227992,
+    "maskRMS": 0.9240459543432044,
+    "rgbRMS": 3.206866849377015,
+    "linearRMS": 0.010480288307676382,
+    "motionTexels": 87381,
+    "differenceRMS": 0.005108560237683673,
+    "stepDifferenceRMS": 0.0007830022769337543
+   },
+   "newHashes": {
+    "wicker.dds": "141f183c86888c50bf2c951fbdaf97a1742a0c44467f3ca37bfbccacd883dd37",
+    "wicker_n.dds": "85ccc5aeee7178d4a33224a3d5fc5ff66bd060bab4223e6eb69c0b3fd446e218"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "373ab19d6e0b562a7ae6c4ad2498351155721f9e5948ef51d4c6582aadfb9904",
+   "changed": [
+    "wicker.dds",
+    "wicker_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  },
+  "worn": {
+   "width": 2048,
+   "installedHashes": {
+    "worn.dds": "6da31cb18b0fbc807528ad18c9bcd0a9e9d9f9bfc8462609af5552b950ac776c",
+    "worn_n.dds": "7479e41e571d61dc50c4073c4cb098b50f419fc577877ba365b606e1c306ca11"
+   },
+   "native": {
+    "worn.png": "e6b6880a04d29360489b4aaadbaff52048ff57a705ae8bb089180f8c3caa045a",
+    "worn_n.png": "db045f9b2d42b69b1cb5c61bc027886e6169daaca4e73fb184084dfbba7fdce4",
+    "worn_r.png": "4aea49f8ad99497f29d6c3095b4db83a02e393133caba27b0f47847e74a5f685"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {
+    "worn.dds": [
+     "BC1",
+     2796216,
+     12
+    ],
+    "worn_n.dds": [
+     "BC3",
+     5592432,
+     12
+    ]
+   },
+   "reference": "rounded",
+   "priorNormalMeasured": true,
+   "priorColourMeasured": true,
+   "installedScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 4.520534706010885,
+    "maskRMS": 3.90564787730634,
+    "rgbRMS": 3.133048182500137,
+    "linearRMS": 0.007644032671965517,
+    "motionTexels": 87381,
+    "differenceRMS": 0.010511571962771043,
+    "stepDifferenceRMS": 0.0023893839215069607
+   },
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 4.518422507735307,
+    "maskRMS": 1.4472876334549303,
+    "rgbRMS": 2.4999532367357933,
+    "linearRMS": 0.005959652228507472,
+    "motionTexels": 87381,
+    "differenceRMS": 0.009512311958972725,
+    "stepDifferenceRMS": 0.0022944430023564984
+   },
+   "newHashes": {
+    "worn.dds": "e695504df9613ce80f46674ad551f5ad6a219f8f66fd6c912119f9469740b960",
+    "worn_n.dds": "e7a9f11514a1e09d3e83bc5d67e45aad5cd2797365840637ac9a2d3f0f00de66"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "e31d2dc2cfc98c610d6ccc46acb753a4f85fd4c9681b6593bf284ef89a0adb89",
+   "changed": [
+    "worn.dds",
+    "worn_n.dds"
+   ],
+   "matchesPriorColourBake": true
+  }
+ },
+ "errors": {},
+ "verifiedInstalled": 0,
+ "prior": {
+  "materials": 43,
+  "texels": 408245575,
+  "levels": 526,
+  "angleRMS": 4.170649688406064,
+  "maskRMS": 3.1532713902323652,
+  "rgbRMS": 3.1217698208378377,
+  "linearRMS": 0.01077433787472871,
+  "motionTexels": 3921223,
+  "differenceRMS": 0.012160991996660998,
+  "stepDifferenceRMS": 0.0043584701065929096
+ },
+ "pairedPrior": {
+  "materials": 43,
+  "texels": 408245575,
+  "levels": 526,
+  "angleRMS": 4.170649688406064,
+  "maskRMS": 3.1532713902323652,
+  "rgbRMS": 3.1217698208378377,
+  "linearRMS": 0.01077433787472871,
+  "motionTexels": 3921223,
+  "differenceRMS": 0.012160991996660998,
+  "stepDifferenceRMS": 0.0043584701065929096
+ },
+ "pairedCurrent": {
+  "materials": 43,
+  "texels": 408245575,
+  "levels": 526,
+  "angleRMS": 4.150533586422031,
+  "maskRMS": 1.0159308854927074,
+  "rgbRMS": 2.4657560997387886,
+  "linearRMS": 0.007880025735728704,
+  "motionTexels": 3921223,
+  "differenceRMS": 0.010712799092835632,
+  "stepDifferenceRMS": 0.003928479626300108
+ },
+ "pending": [],
+ "note": "RMS over all mip texels in degrees for normals, byte codes for specular and diffuse, unit linear colour, native motion sample weights for highlights and steps. Rolling records refer to temporary verified pairs, never to installed game assets."
+}

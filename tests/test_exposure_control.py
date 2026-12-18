@@ -25,8 +25,8 @@ class Deposits(unittest.TestCase):
   return soiling.rgb(material,xyz,norm,(xyz.min(0),xyz.max(0)),locale,strength,key=key)
 
  def test_full_coverage(self):
-  self.assertEqual(set(soiling.MATERIALS),set(finish.profiles))
-  for m in finish.profiles:
+  self.assertEqual(set(soiling.MATERIALS),set(finish.profiles) | set(finish.STAINS))
+  for m in soiling.MATERIALS:
    a=self.sample(m)
    self.assertTrue(np.isfinite(a).all())
    self.assertGreater(a.min(),0)

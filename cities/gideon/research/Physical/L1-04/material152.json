@@ -1,0 +1,2141 @@
+{
+ "addedMaterialGroups": 12,
+ "method": "Compare game packing before timber edits, after the multi-board slope patch, and after the single-stone map patch. Near hull, socket and deterministic RNG digest and far meshes are unchanged in the latter comparison. Inspect the exact sorted triangles for independent floor cuts by capturing the room RNG state at the paving call, including source controls for flags, patina, damp and clay. No game runtime or frame-rate inference.",
+ "rows": {
+  "Home14": {
+   "afterSlope": "e30b016b94ea0397f859691ec1b17d4e1d11204de33ee693e8ce54fc73805abb",
+   "batches": [
+    13,
+    13
+   ],
+   "beforeSlope": "027508f1d3bf88ad397dad78f0efe645706ee76d2260572c13dae5d8706e5792",
+   "changed": {},
+   "faces": 60909,
+   "far": "f9de311877c4857879f428865ceee5b42b22dcc8c047c54e37c9f6c15e649fbe",
+   "fit": "803983f07ba622bf3c4b3f5a61a0f2059d19eccfba5e4c46e5076d04208f62a7",
+   "floor": {
+    "game": [
+     {
+      "faces": 18264,
+      "fit": "6c4d7c9ec420a2df1da4df187489412b4452dcb387525bb1cdf7292a477322b7",
+      "normals": "6aa0a300d55c90ee0dcd9478464f895c5d99c4b4b36048221170e317de12a0ac",
+      "packSeconds": 0.0821,
+      "packed": {
+       "fired": [
+        13598,
+        "f3c3bdf0905c20aca81211dab7bd1be0bdfbe827f2a8f4d3ca280b2ef3307499"
+       ],
+       "flags": [
+        44,
+        "5d3e1446980a80929bcc17b1e10a1fcdc1487efb7910ce05f044c37720738d0e"
+       ],
+       "smoked": [
+        4622,
+        "707c329f2e19393931930df47da40a03084d1b1ac9b0b476624c4e4e1f2737b6"
+       ]
+      },
+      "position": "875e65c72e7d0d12fcc70bcb58da14d9f33d213ac84c91d1b324873d912e1265"
+     },
+     {
+      "faces": 18264,
+      "fit": "6c4d7c9ec420a2df1da4df187489412b4452dcb387525bb1cdf7292a477322b7",
+      "normals": "6aa0a300d55c90ee0dcd9478464f895c5d99c4b4b36048221170e317de12a0ac",
+      "packSeconds": 0.1919,
+      "packed": {
+       "fired": [
+        13598,
+        "f3c3bdf0905c20aca81211dab7bd1be0bdfbe827f2a8f4d3ca280b2ef3307499"
+       ],
+       "flags": [
+        44,
+        "5d3e1446980a80929bcc17b1e10a1fcdc1487efb7910ce05f044c37720738d0e"
+       ],
+       "smoked": [
+        4622,
+        "707c329f2e19393931930df47da40a03084d1b1ac9b0b476624c4e4e1f2737b6"
+       ]
+      },
+      "position": "875e65c72e7d0d12fcc70bcb58da14d9f33d213ac84c91d1b324873d912e1265"
+     }
+    ],
+    "source": [
+     {
+      "faces": 19520,
+      "fit": "6c4d7c9ec420a2df1da4df187489412b4452dcb387525bb1cdf7292a477322b7",
+      "normals": "18d3a0ce85285541c9c15d74c83d37bfa91d1044fa0c2d2d02e870ca5c7aaf33",
+      "packSeconds": 0.1179,
+      "packed": {
+       "fired": [
+        13607,
+        "35b9bdec50a0b61080fdbeb2b92bc223a2559b088163e1220f92779adc77cc3f"
+       ],
+       "flags": [
+        1292,
+        "bc6461b27985ed5b2f5b907039c2b4d274fb050ef48a05154d3d432aeedb21a6"
+       ],
+       "smoked": [
+        4621,
+        "8d02500708c2404927c84e1370517cc07939f809c0009fd7562ac68243821097"
+       ]
+      },
+      "position": "2f3e0de1c095c40bd617db1864d756cb48242feaa337228a69e8f69bcb8852f0"
+     },
+     {
+      "faces": 19520,
+      "fit": "6c4d7c9ec420a2df1da4df187489412b4452dcb387525bb1cdf7292a477322b7",
+      "normals": "18d3a0ce85285541c9c15d74c83d37bfa91d1044fa0c2d2d02e870ca5c7aaf33",
+      "packSeconds": 0.1117,
+      "packed": {
+       "fired": [
+        13607,
+        "35b9bdec50a0b61080fdbeb2b92bc223a2559b088163e1220f92779adc77cc3f"
+       ],
+       "flags": [
+        1292,
+        "bc6461b27985ed5b2f5b907039c2b4d274fb050ef48a05154d3d432aeedb21a6"
+       ],
+       "smoked": [
+        4621,
+        "8d02500708c2404927c84e1370517cc07939f809c0009fd7562ac68243821097"
+       ]
+      },
+      "position": "2f3e0de1c095c40bd617db1864d756cb48242feaa337228a69e8f69bcb8852f0"
+     }
+    ]
+   },
+   "mapped": "e30b016b94ea0397f859691ec1b17d4e1d11204de33ee693e8ce54fc73805abb"
+  },
+  "Home15": {
+   "afterSlope": "a22be9993c782712790fec89b7775ec67798f14103075868010907fbc778f8d9",
+   "batches": [
+    12,
+    13
+   ],
+   "beforeSlope": "e64a20581fc9ec263e50ccd4caf6db20fb00371cd30897d96bd6bae5f987bf3d",
+   "changed": {
+    "flags": [
+     [
+      4232,
+      "56f2e749604ee9608051eb54fe1b2b4184fc15834eb6bb9c6b1a98a7ee7eda62"
+     ],
+     [
+      44,
+      "2c899d39c11eac0221332cef8994e8ecc1073cdc6b42150b227b5285ea326ff5"
+     ]
+    ],
+    "freestone": [
+     null,
+     [
+      4188,
+      "c1470ca8ece6d7bff4f746222705ae7c843e95fc0a148ce211b5d88337eb8975"
+     ]
+    ]
+   },
+   "faces": 57669,
+   "far": "925992b6772a41d8c538361abb446880184e346cb5e7fcc8d6f47bdb053e5311",
+   "fit": "d1c7e6c56aaae1f8ce97970958f86fe51862621ac1af9f0fe088e79364b3827a",
+   "floor": {
+    "game": [
+     {
+      "faces": 4967,
+      "fit": "0db0123056e8d14236686e112fe254e0a56a8944c27d52aa488d737f89b64047",
+      "normals": "ff3d6655b451bf871874d0b802607c7bb30b8d5b3dedc71a169f8e43b48f36b5",
+      "packSeconds": 0.0225,
+      "packed": {
+       "fired": [
+        480,
+        "fbcf36065bb3f27a8d1bddb06c6a9c3bb0f8b6c1e02f5cf5259480a3ec8ce6ad"
+       ],
+       "flags": [
+        4247,
+        "9537d9f3387a3f8c2807f7becfeb8313c70fb2d5084238e1ff5387814727c556"
+       ],
+       "smoked": [
+        240,
+        "0d86bd94f39e0127126a0c1785089655d14d4918b0ed59ed265a6899532c9021"
+       ]
+      },
+      "position": "0dd634495f8bb47fbcbc5d6b0c0ff384b2b9a330082264310c02c98247c34ecf"
+     },
+     {
+      "faces": 4967,
+      "fit": "0db0123056e8d14236686e112fe254e0a56a8944c27d52aa488d737f89b64047",
+      "normals": "ff3d6655b451bf871874d0b802607c7bb30b8d5b3dedc71a169f8e43b48f36b5",
+      "packSeconds": 0.0231,
+      "packed": {
+       "fired": [
+        480,
+        "fbcf36065bb3f27a8d1bddb06c6a9c3bb0f8b6c1e02f5cf5259480a3ec8ce6ad"
+       ],
+       "flags": [
+        44,
+        "2c899d39c11eac0221332cef8994e8ecc1073cdc6b42150b227b5285ea326ff5"
+       ],
+       "freestone": [
+        4203,
+        "e32086e022b973d2208905f15fcef35c341684fdca85a7c017ea28c644eb76bb"
+       ],
+       "smoked": [
+        240,
+        "0d86bd94f39e0127126a0c1785089655d14d4918b0ed59ed265a6899532c9021"
+       ]
+      },
+      "position": "0dd634495f8bb47fbcbc5d6b0c0ff384b2b9a330082264310c02c98247c34ecf"
+     }
+    ]
+   },
+   "mapped": "e7c3a2312943835c11bf8b8295cc5d9adbd87a9efbf6b7985e297211cdfa3be4"
+  },
+  "Home16": {
+   "afterSlope": "573436f4ea5da770f73816360dc6f8878df9b1bc62e45c3f79f99426852f6a0c",
+   "batches": [
+    13,
+    14
+   ],
+   "beforeSlope": "573436f4ea5da770f73816360dc6f8878df9b1bc62e45c3f79f99426852f6a0c",
+   "changed": {
+    "flags": [
+     [
+      1320,
+      "ea997bda69f4e6393435559aadc5392cf0626d24f264cb8ce180c94ffd0da812"
+     ],
+     [
+      44,
+      "c3301f41de4b9ed8c6a52567b978cf53fcd41333a26edcb4b68093d19e55ad65"
+     ]
+    ],
+    "freestone": [
+     null,
+     [
+      1276,
+      "4fa0e68cb53f3d437ba437da34a8af897c75ced97f002ff9b67d5631d3289688"
+     ]
+    ]
+   },
+   "faces": 72642,
+   "far": "91d4f2ecd6b62589fc5e708ed366a47d1e02926710411a046186071d11ff9ed3",
+   "fit": "c0d982fc536efa00ccd88b016b6be5f14ed6a13fec60f547f86e2871e4911885",
+   "floor": {
+    "game": [
+     {
+      "faces": 5720,
+      "fit": "f4c4e4ee87f15ed57b8cc503f91823795185185eabc63a25f43f1630c1e5a7f7",
+      "normals": "d9e10afcf9b81b84127ed55d5f43ca6b39890ad10686f92a955e344f445b8a6f",
+      "packSeconds": 0.0247,
+      "packed": {
+       "fired": [
+        1084,
+        "87062a647305a460ecc496f34533508759a01270fb3b112157583a4004931a83"
+       ],
+       "flags": [
+        914,
+        "384c3ba987a919a918ab6e5daa04d2fd3acf4a1596fdb8d07bee59284bcebe1d"
+       ],
+       "patina": [
+        3182,
+        "54d074c5ab3501da61be61040ef87c36b84362bacec5ffc7dc6ee97418657fa4"
+       ],
+       "smoked": [
+        540,
+        "8bb62db034ee7ec018891f0cb82b31cfe8965cbf88d0b5f3be88befa3c4d31ca"
+       ]
+      },
+      "position": "e76309ab620c24558d18463c27e53472c7fceff750ffc75325491533932ce764"
+     },
+     {
+      "faces": 5720,
+      "fit": "f4c4e4ee87f15ed57b8cc503f91823795185185eabc63a25f43f1630c1e5a7f7",
+      "normals": "d9e10afcf9b81b84127ed55d5f43ca6b39890ad10686f92a955e344f445b8a6f",
+      "packSeconds": 0.0244,
+      "packed": {
+       "fired": [
+        1084,
+        "87062a647305a460ecc496f34533508759a01270fb3b112157583a4004931a83"
+       ],
+       "flags": [
+        44,
+        "c3301f41de4b9ed8c6a52567b978cf53fcd41333a26edcb4b68093d19e55ad65"
+       ],
+       "freestone": [
+        870,
+        "0c4bda4d5e4854f0e87fa94ac8933eefb5d1dd47c6ae9512f9ef873e87fe00be"
+       ],
+       "patina": [
+        3182,
+        "54d074c5ab3501da61be61040ef87c36b84362bacec5ffc7dc6ee97418657fa4"
+       ],
+       "smoked": [
+        540,
+        "8bb62db034ee7ec018891f0cb82b31cfe8965cbf88d0b5f3be88befa3c4d31ca"
+       ]
+      },
+      "position": "e76309ab620c24558d18463c27e53472c7fceff750ffc75325491533932ce764"
+     }
+    ],
+    "source": [
+     {
+      "faces": 9230,
+      "fit": "f4c4e4ee87f15ed57b8cc503f91823795185185eabc63a25f43f1630c1e5a7f7",
+      "normals": "e1597379d82ff67cd1a3693c01dc2afb132454309163e5e6c9dd9f4e579a3f6e",
+      "packSeconds": 0.0404,
+      "packed": {
+       "fired": [
+        1080,
+        "dfa2062d11c22689b63035447cd489947ae48fd9ebd75f0ff815e677daba61c4"
+       ],
+       "flags": [
+        2310,
+        "370daa548bfdbbf57741a1155b0b1343c9d079d9f9a5feb4fa6c3ca5810bf4ce"
+       ],
+       "patina": [
+        5300,
+        "712dca36920e5c0c32fbb785c6ea0dcbe2ce3fcc215fd42991f50ed5e6ac3d75"
+       ],
+       "smoked": [
+        540,
+        "2f407d2737981083f6594dfa19ff4f948fa4b55f71f1f1c5458cc1906e671ca8"
+       ]
+      },
+      "position": "ecfac86887fc9c1a16259e08ca33a34d3db368d8aace83ea91ee23f7974f93eb"
+     },
+     {
+      "faces": 9230,
+      "fit": "f4c4e4ee87f15ed57b8cc503f91823795185185eabc63a25f43f1630c1e5a7f7",
+      "normals": "e1597379d82ff67cd1a3693c01dc2afb132454309163e5e6c9dd9f4e579a3f6e",
+      "packSeconds": 0.0411,
+      "packed": {
+       "fired": [
+        1080,
+        "dfa2062d11c22689b63035447cd489947ae48fd9ebd75f0ff815e677daba61c4"
+       ],
+       "flags": [
+        860,
+        "67a27687270a48694a969ba76cd3e9a4614a56ad44e0256e37d2499fd8edee68"
+       ],
+       "freestone": [
+        1450,
+        "f796af2456754d0f2e9fcb29712f90114e437d2aa3c98d184986a2c116e83ac0"
+       ],
+       "patina": [
+        5300,
+        "712dca36920e5c0c32fbb785c6ea0dcbe2ce3fcc215fd42991f50ed5e6ac3d75"
+       ],
+       "smoked": [
+        540,
+        "2f407d2737981083f6594dfa19ff4f948fa4b55f71f1f1c5458cc1906e671ca8"
+       ]
+      },
+      "position": "ecfac86887fc9c1a16259e08ca33a34d3db368d8aace83ea91ee23f7974f93eb"
+     }
+    ]
+   },
+   "mapped": "b904dc14defd9c46d269a35edf2d934820ba6aa6f43ff2214590251570715f03"
+  },
+  "Home18": {
+   "afterSlope": "574f132200e10a87c9ea32494b2f6ac00251651284616d229a2959bdbd38a211",
+   "batches": [
+    14,
+    15
+   ],
+   "beforeSlope": "4941f05d5aad1ba77d2b0dc0517403f2be32829cfa89d4ffed47e37e121b950f",
+   "changed": {
+    "flags": [
+     [
+      2046,
+      "d5460c8cbdb017a669b41789c475ba98aea25c9f647714f451f4efa5c9e7ad1d"
+     ],
+     [
+      44,
+      "52fa75abf0e2c65bd92dd27e5a3fd7f4897fdf2399c34ec2690488942a08bf82"
+     ]
+    ],
+    "freestone": [
+     null,
+     [
+      2002,
+      "87bd86065baa04d4aee818a552378c925bdab1a325c93fe76589a8936c67646a"
+     ]
+    ]
+   },
+   "faces": 83582,
+   "far": "af844ce078560231328dd87270e6d67c94e44966e360f6f956a9093799ae8485",
+   "fit": "0b4e3779d2d4b07c232fe003a8253e8e8c105884171d46e2e96929f2c7c4962c",
+   "floor": {
+    "game": [
+     {
+      "faces": 9889,
+      "fit": "436987a6060ec306356d40f21c0018535318c047cd3df8c329576c2c8ff123a8",
+      "normals": "e5b86e709b1ed9ec42c0d0db4cd937a5218fce4b5022c19ade872cb9e8169b27",
+      "packSeconds": 0.0449,
+      "packed": {
+       "fired": [
+        962,
+        "97400521006b1bdfaa428bfc8e451045c371085a3ede08de59532f7ce61a2458"
+       ],
+       "flags": [
+        2054,
+        "86b561cd3848d7915210c0163cf39059a3ecfa31e8eabb34dd1695c9f8b32f50"
+       ],
+       "patina": [
+        6393,
+        "51e0e218092ffca2e2caf9dc716eff89dd6c0cdd760d5d126f3ba036ec0a57fa"
+       ],
+       "smoked": [
+        480,
+        "0f71183dcfc167892b88bdbf8658a6b07bd4036019e8e7d4f48fe71511d58abc"
+       ]
+      },
+      "position": "f851bc25417a99a916ffdd91e1074ce07bd9eef402d52bfaf9fc85a035315a38"
+     },
+     {
+      "faces": 9889,
+      "fit": "436987a6060ec306356d40f21c0018535318c047cd3df8c329576c2c8ff123a8",
+      "normals": "e5b86e709b1ed9ec42c0d0db4cd937a5218fce4b5022c19ade872cb9e8169b27",
+      "packSeconds": 0.0454,
+      "packed": {
+       "fired": [
+        962,
+        "97400521006b1bdfaa428bfc8e451045c371085a3ede08de59532f7ce61a2458"
+       ],
+       "flags": [
+        44,
+        "52fa75abf0e2c65bd92dd27e5a3fd7f4897fdf2399c34ec2690488942a08bf82"
+       ],
+       "freestone": [
+        2010,
+        "f274583dc88d012593f446081ab0d0d6b044345c5e3a1fa884a47e4458a6ded1"
+       ],
+       "patina": [
+        6393,
+        "51e0e218092ffca2e2caf9dc716eff89dd6c0cdd760d5d126f3ba036ec0a57fa"
+       ],
+       "smoked": [
+        480,
+        "0f71183dcfc167892b88bdbf8658a6b07bd4036019e8e7d4f48fe71511d58abc"
+       ]
+      },
+      "position": "f851bc25417a99a916ffdd91e1074ce07bd9eef402d52bfaf9fc85a035315a38"
+     }
+    ]
+   },
+   "mapped": "1ce3f5d49ddfbdfab9e95f011901f2e20c6de509160c0921e10dbd5219b75d61"
+  },
+  "Home19": {
+   "afterSlope": "80b07fa6e53566a1a26e16adf73242d671fae377eef4085e2d86a980a3eab933",
+   "batches": [
+    14,
+    14
+   ],
+   "beforeSlope": "80b07fa6e53566a1a26e16adf73242d671fae377eef4085e2d86a980a3eab933",
+   "changed": {
+    "damp": [
+     [
+      4742,
+      "d9303fab560e0db85c95fba41891aab4e51753388f598b810d259e2964e0a80e"
+     ],
+     null
+    ],
+    "wet": [
+     null,
+     [
+      4742,
+      "75e6201c015c801e8359722649432492d1a5941c6c070e39da0750086abd9c38"
+     ]
+    ]
+   },
+   "faces": 63795,
+   "far": "bfe0f650e873da5120bb586b490e8ed2243c5d15cf77b3a1a52dbed53b960e5d",
+   "fit": "e095cc9189a30da7abed847d5f59aed13ad423ab914e45894693ba39c3bb8919",
+   "floor": {
+    "game": [
+     {
+      "faces": 8336,
+      "fit": "95c97262f6a9ac80dfe558b44240c4a2fd50d9850a5245b7347b1ae963a5623a",
+      "normals": "84ceaae048e9df856f5b3b9208944c7ef51f72ba92c2b1f76898408c9160630f",
+      "packSeconds": 0.0348,
+      "packed": {
+       "basalt": [
+        1380,
+        "9765b0068e72a3fa6cbb54a7a4584faa90bea2013f48c7a63c4e658c30ada9b9"
+       ],
+       "damp": [
+        4752,
+        "5248c22dc85463e0abf4b6d97c0ae324befd80ec0e2978f2343b429d5c1bf6ac"
+       ],
+       "fired": [
+        1440,
+        "23502083c6026a35f97a08d4f4ee39723b1249c23c0069458605ba4b2e6e037c"
+       ],
+       "flags": [
+        44,
+        "308ad2fbb2e479f78ed4af3500c35441d2f112c1235259f7dc8a6fe5eaeff2bf"
+       ],
+       "smoked": [
+        720,
+        "e7c313b7e198d66590faf605a90a1756f2be348f95094456d12b20615c0583f5"
+       ]
+      },
+      "position": "9780c9bd305bfab15b5cac7482c5d7201bc2478e060c39ebf0c49dada8b986a7"
+     },
+     {
+      "faces": 8336,
+      "fit": "95c97262f6a9ac80dfe558b44240c4a2fd50d9850a5245b7347b1ae963a5623a",
+      "normals": "84ceaae048e9df856f5b3b9208944c7ef51f72ba92c2b1f76898408c9160630f",
+      "packSeconds": 0.0358,
+      "packed": {
+       "basalt": [
+        1380,
+        "9765b0068e72a3fa6cbb54a7a4584faa90bea2013f48c7a63c4e658c30ada9b9"
+       ],
+       "fired": [
+        1440,
+        "23502083c6026a35f97a08d4f4ee39723b1249c23c0069458605ba4b2e6e037c"
+       ],
+       "flags": [
+        44,
+        "308ad2fbb2e479f78ed4af3500c35441d2f112c1235259f7dc8a6fe5eaeff2bf"
+       ],
+       "smoked": [
+        720,
+        "e7c313b7e198d66590faf605a90a1756f2be348f95094456d12b20615c0583f5"
+       ],
+       "wet": [
+        4752,
+        "3a85b31f0eeddf58cff5e9ab2a629573dc97df87e6fb79d4f0f640677f02d0b1"
+       ]
+      },
+      "position": "9780c9bd305bfab15b5cac7482c5d7201bc2478e060c39ebf0c49dada8b986a7"
+     }
+    ],
+    "source": [
+     {
+      "faces": 13399,
+      "fit": "95c97262f6a9ac80dfe558b44240c4a2fd50d9850a5245b7347b1ae963a5623a",
+      "normals": "fc5dec7150900a4a1d3f130bc2ef9a599c7bdfc8e719f6eb3489bdfe270c3ea1",
+      "packSeconds": 0.0605,
+      "packed": {
+       "basalt": [
+        2300,
+        "01d60053ecbe0f4c1574998fcf33eb1d8ca223e343d5187aec8b94fc669656d5"
+       ],
+       "damp": [
+        7903,
+        "1cbfb6b7dd8663d7a84db0fa4a146dbf9f55ce1fb8c017f61515ad59b11a8e7f"
+       ],
+       "fired": [
+        1440,
+        "04b157dbe8ece66ec2264fe5d6497d55cdebdc294a710aa6a0d50d0ffe0f5d3c"
+       ],
+       "flags": [
+        1036,
+        "18c80c9cce40f8dfd862b9b0529c1000ed81d0fe173b1151555c206a7bc731e3"
+       ],
+       "smoked": [
+        720,
+        "194e84c679a88f9c876c1f33f0178dfb235697c250717e12ed8805532b07bd8d"
+       ]
+      },
+      "position": "23c1a82c21a37c77e4540e8fe5068b4e5f5990ace40b22f76f84804fb3172964"
+     },
+     {
+      "faces": 13399,
+      "fit": "95c97262f6a9ac80dfe558b44240c4a2fd50d9850a5245b7347b1ae963a5623a",
+      "normals": "fc5dec7150900a4a1d3f130bc2ef9a599c7bdfc8e719f6eb3489bdfe270c3ea1",
+      "packSeconds": 0.0606,
+      "packed": {
+       "basalt": [
+        2300,
+        "01d60053ecbe0f4c1574998fcf33eb1d8ca223e343d5187aec8b94fc669656d5"
+       ],
+       "fired": [
+        1440,
+        "04b157dbe8ece66ec2264fe5d6497d55cdebdc294a710aa6a0d50d0ffe0f5d3c"
+       ],
+       "flags": [
+        1036,
+        "18c80c9cce40f8dfd862b9b0529c1000ed81d0fe173b1151555c206a7bc731e3"
+       ],
+       "smoked": [
+        720,
+        "194e84c679a88f9c876c1f33f0178dfb235697c250717e12ed8805532b07bd8d"
+       ],
+       "wet": [
+        7903,
+        "1cf627b9e04d9c083686762c0bc2cabe0b9d3a6e664655c719e5db1fb76def39"
+       ]
+      },
+      "position": "23c1a82c21a37c77e4540e8fe5068b4e5f5990ace40b22f76f84804fb3172964"
+     }
+    ]
+   },
+   "mapped": "b9c7f565e22dde8b32e82c72f859cd0f8802238290c1b0c63f159346962fb11d"
+  },
+  "Home20": {
+   "afterSlope": "fc934402af93269bd46cfb63334dcbd5de94f1d9659866911ac35c841b5e8fbd",
+   "batches": [
+    14,
+    15
+   ],
+   "beforeSlope": "11028d0ed65a76f54e96e0d2e4f4f57bbfd42daf9e1d544612368913e207d491",
+   "changed": {
+    "flags": [
+     [
+      9103,
+      "f36abdde29e57d3fa59b4d0bfa59052cf5ddef222bcb8aae0b209ef7692dccab"
+     ],
+     [
+      44,
+      "eb4c846808ed476251b5324a6ac238977976992fe0fb55381377c45f3e3d41c9"
+     ]
+    ],
+    "freestone": [
+     null,
+     [
+      9059,
+      "72af1818a3c647e0091dc3a4d76edc34af82a8c5205ce05a261a1e48b1cba744"
+     ]
+    ]
+   },
+   "faces": 85820,
+   "far": "a2e2fa8c072d87493e2fd0e4f52b41dc607e7b5f305b512216b2060bc628acc2",
+   "fit": "b1ade3870c9e421aef0dded9af2de1cc302aca095525fe33fab2e5edc05575a9",
+   "floor": {
+    "game": [
+     {
+      "faces": 13071,
+      "fit": "785b33debbd6f694fa9a8b51f60f258bfeba178be0f0512deeb7422f50a7da65",
+      "normals": "26f1f561a0064c4aa32ce91f074a4a9adb23580ca57f1e994cdfb913475ba3e3",
+      "packSeconds": 4.3574,
+      "packed": {
+       "fired": [
+        2640,
+        "7064dcb5eeeb48bb0f2faef16c8e63f990f1d65a6fe6e85090369fe12644be32"
+       ],
+       "flags": [
+        9109,
+        "5923e9daa21c9ef20b11f0df13b2cd0bad1f63de807180cebddc6c316805fb31"
+       ],
+       "smoked": [
+        1322,
+        "255cd85587b1bbc353c0db2548a008168abb3ee16911e09c692570c9477d4889"
+       ]
+      },
+      "position": "8cb079423f0a7e83a3a549dc5390c1dd75632b0b1e080834e7deb0a6df10a08c"
+     },
+     {
+      "faces": 13071,
+      "fit": "785b33debbd6f694fa9a8b51f60f258bfeba178be0f0512deeb7422f50a7da65",
+      "normals": "26f1f561a0064c4aa32ce91f074a4a9adb23580ca57f1e994cdfb913475ba3e3",
+      "packSeconds": 0.0586,
+      "packed": {
+       "fired": [
+        2640,
+        "7064dcb5eeeb48bb0f2faef16c8e63f990f1d65a6fe6e85090369fe12644be32"
+       ],
+       "flags": [
+        44,
+        "eb4c846808ed476251b5324a6ac238977976992fe0fb55381377c45f3e3d41c9"
+       ],
+       "freestone": [
+        9065,
+        "37107fa0bf7501cac3663a11f17ac7af31d8d56508c7a2979f8d67d2a705b034"
+       ],
+       "smoked": [
+        1322,
+        "255cd85587b1bbc353c0db2548a008168abb3ee16911e09c692570c9477d4889"
+       ]
+      },
+      "position": "8cb079423f0a7e83a3a549dc5390c1dd75632b0b1e080834e7deb0a6df10a08c"
+     }
+    ],
+    "source": [
+     {
+      "faces": 20406,
+      "fit": "785b33debbd6f694fa9a8b51f60f258bfeba178be0f0512deeb7422f50a7da65",
+      "normals": "de098981da81d89e1ebcc99910fcda52306dcb0612d77f18a4a13e77464c6c1c",
+      "packSeconds": 0.1058,
+      "packed": {
+       "fired": [
+        2640,
+        "6c22f76b5d694670455d69dc95d2bf02d6374a64aec1bc1c8391742da9f2e88a"
+       ],
+       "flags": [
+        16446,
+        "3b06ef763fb42fbb6d869e5e1d46ffd53cb31fe1c52f3f88b2ee8e6ffd3749b0"
+       ],
+       "smoked": [
+        1320,
+        "2410f782fd52d05528c875f987e957156961ed3f0783838efe71743275cbb650"
+       ]
+      },
+      "position": "37817e5987d1d63896ea43a87e209ac3364ecbcb3e0a00ad49ef08e9ce302063"
+     },
+     {
+      "faces": 20406,
+      "fit": "785b33debbd6f694fa9a8b51f60f258bfeba178be0f0512deeb7422f50a7da65",
+      "normals": "de098981da81d89e1ebcc99910fcda52306dcb0612d77f18a4a13e77464c6c1c",
+      "packSeconds": 0.1466,
+      "packed": {
+       "fired": [
+        2640,
+        "6c22f76b5d694670455d69dc95d2bf02d6374a64aec1bc1c8391742da9f2e88a"
+       ],
+       "flags": [
+        1340,
+        "e546043c9664edfddb35f79c113628d03edf3439ea4df8ebf66ab9a68e588b68"
+       ],
+       "freestone": [
+        15106,
+        "8fabda5739d9fbe50f1848f906340b19c218f27635fde3cca66ee1163d489d8c"
+       ],
+       "smoked": [
+        1320,
+        "2410f782fd52d05528c875f987e957156961ed3f0783838efe71743275cbb650"
+       ]
+      },
+      "position": "37817e5987d1d63896ea43a87e209ac3364ecbcb3e0a00ad49ef08e9ce302063"
+     }
+    ]
+   },
+   "mapped": "3411f8fc60412d9b95e0553bc55a3b120056750ef1700b8f53f77a089d6dec23"
+  },
+  "Home23": {
+   "afterSlope": "1997d7d9685c63a1c573c40e77650679be8779b8ee7a73d8d1b42644305e2f54",
+   "batches": [
+    14,
+    15
+   ],
+   "beforeSlope": "1997d7d9685c63a1c573c40e77650679be8779b8ee7a73d8d1b42644305e2f54",
+   "changed": {
+    "flags": [
+     [
+      4522,
+      "ee2673afb23b32887c5a126a529deaaa6fa38ef122f7050191d282a048580696"
+     ],
+     [
+      44,
+      "7e84b3afb1a3431946ed437ceea3d72c663b291a5c4da49a803bfae4b15190af"
+     ]
+    ],
+    "freestone": [
+     null,
+     [
+      4478,
+      "7087e47fd08048836a823912354575f898c04038c5cbe56e9b0c749e93755de2"
+     ]
+    ]
+   },
+   "faces": 61319,
+   "far": "81e0f37f5298afc831b243b934824616a6375a729fb5ac415df64b2944b3061f",
+   "fit": "2fa6aa361043287a6a3784dbb6b7745d1c7f7105c7aba2f2b0a52b031d10f950",
+   "floor": {
+    "game": [
+     {
+      "faces": 4192,
+      "fit": "01daced0d54db9dc344d45117f96f38a92a4ac23d1afef7d75562f8acf32f1a1",
+      "normals": "455e6a3603b7b1ae605ad82a86dc86a98e88d8413f176af66b335399c4281e69",
+      "packSeconds": 0.02,
+      "packed": {
+       "fired": [
+        722,
+        "89c98139e9520f998d6555773bb7902870100703b4611ec5821b3bb160e12af7"
+       ],
+       "flags": [
+        3107,
+        "028fcd271aeb2f70dab939feb61cbb07cfc40638a5e14940aba0211d365560df"
+       ],
+       "smoked": [
+        363,
+        "3f9cea743a08ff0c632cd41f0164ff345cda4362ad5a5932e1ad180fdffdcf67"
+       ]
+      },
+      "position": "aaaea61f61b8230ac0f0066cfb1a41f55b6e78cfa1be3b831210ac619bcf134d"
+     },
+     {
+      "faces": 4192,
+      "fit": "01daced0d54db9dc344d45117f96f38a92a4ac23d1afef7d75562f8acf32f1a1",
+      "normals": "455e6a3603b7b1ae605ad82a86dc86a98e88d8413f176af66b335399c4281e69",
+      "packSeconds": 0.0264,
+      "packed": {
+       "fired": [
+        722,
+        "89c98139e9520f998d6555773bb7902870100703b4611ec5821b3bb160e12af7"
+       ],
+       "flags": [
+        44,
+        "7e84b3afb1a3431946ed437ceea3d72c663b291a5c4da49a803bfae4b15190af"
+       ],
+       "freestone": [
+        3063,
+        "78b91efd5f9f771e702369a41e018c2a7b96ff2a21279ff9d41746890788726a"
+       ],
+       "smoked": [
+        363,
+        "3f9cea743a08ff0c632cd41f0164ff345cda4362ad5a5932e1ad180fdffdcf67"
+       ]
+      },
+      "position": "aaaea61f61b8230ac0f0066cfb1a41f55b6e78cfa1be3b831210ac619bcf134d"
+     }
+    ]
+   },
+   "mapped": "96b88ee1bd4b36428475f3d96f2f7706cdd33b863613e51ffbac8b751067817e"
+  },
+  "Home24": {
+   "afterSlope": "65b1dfe3abd913059033ac4dfd55ff00204aca91d38994e31efafb7652f7f5e1",
+   "batches": [
+    15,
+    15
+   ],
+   "beforeSlope": "e98cba92713ab0af9f822eec614d5eaf71d07357d1eeb2f31fc100c623047b9e",
+   "changed": {
+    "damp": [
+     [
+      2288,
+      "6461fc50e53f4b1d9c8ccd9ac624260ac5aee9d9dd1eb7ee736fe613b5fa359a"
+     ],
+     null
+    ],
+    "wet": [
+     null,
+     [
+      2288,
+      "c66c21d3fd77ef1650fc766712b410531b97ac4f1e0ff60bc0edc985befb863a"
+     ]
+    ]
+   },
+   "faces": 41993,
+   "far": "6e832d989a7a094b68a5f4f1d80b658ba38fc6bb5b19f3b39c74446107254eb0",
+   "fit": "8f7996dd8e0f4d69e79180e448e29684d577426afbfff45e7910591e921fcaf3",
+   "floor": {
+    "game": [
+     {
+      "faces": 2809,
+      "fit": "b674a54228c21e158cb4c1590d45afd6bbc6cc23e1a9a64845f896264709dde8",
+      "normals": "322883568e7739f7ef36152024bbc746c787cd9159444e8541f5f0a318fd48b9",
+      "packSeconds": 0.0227,
+      "packed": {
+       "basalt": [
+        480,
+        "a6847490098aaa562dd5fc845e151b4be78e94a92deb504229d3ee0a4aeea4f7"
+       ],
+       "damp": [
+        1565,
+        "00b6caf04627cca2ebd8f96144fcdf9e2460eafe234f7d7c88a46e6eb9104254"
+       ],
+       "fired": [
+        480,
+        "50d91e847717d1be6b9b112d67d4823fb668ce93a8fd538e3290f79eaefe5ddb"
+       ],
+       "flags": [
+        44,
+        "f6871bab009923dbd7ede93bd0fc4887d194fdedf4c291fa8ff16e9be6066b1f"
+       ],
+       "smoked": [
+        240,
+        "9bee6fb3a0a292cb89a3b1333c0cdb88f28954ae04372c2db342eb8922e019f7"
+       ]
+      },
+      "position": "3ee0de0afd5a35ae1c0f9612f6ddaa2ee7a0993056fd933780751466af4cedb2"
+     },
+     {
+      "faces": 2809,
+      "fit": "b674a54228c21e158cb4c1590d45afd6bbc6cc23e1a9a64845f896264709dde8",
+      "normals": "322883568e7739f7ef36152024bbc746c787cd9159444e8541f5f0a318fd48b9",
+      "packSeconds": 0.0147,
+      "packed": {
+       "basalt": [
+        480,
+        "a6847490098aaa562dd5fc845e151b4be78e94a92deb504229d3ee0a4aeea4f7"
+       ],
+       "fired": [
+        480,
+        "50d91e847717d1be6b9b112d67d4823fb668ce93a8fd538e3290f79eaefe5ddb"
+       ],
+       "flags": [
+        44,
+        "f6871bab009923dbd7ede93bd0fc4887d194fdedf4c291fa8ff16e9be6066b1f"
+       ],
+       "smoked": [
+        240,
+        "9bee6fb3a0a292cb89a3b1333c0cdb88f28954ae04372c2db342eb8922e019f7"
+       ],
+       "wet": [
+        1565,
+        "529e00e06c45c42988fdb7fc9d30c24a0d9e604a3cf22173568acda030e1b078"
+       ]
+      },
+      "position": "3ee0de0afd5a35ae1c0f9612f6ddaa2ee7a0993056fd933780751466af4cedb2"
+     }
+    ]
+   },
+   "mapped": "07e37c2e48f977df19fbc58bc5b80953b832026d47b721ba2aafbbbb3b4ed8e8"
+  },
+  "Home25": {
+   "afterSlope": "0dc348efe9367e645e83d643ecc08babbb2ed08058cb9d89fd834ed2a9b73ecb",
+   "batches": [
+    14,
+    15
+   ],
+   "beforeSlope": "365101364492c42935ea2dd5f926483553532bb79b5b027ee313c0272815b13c",
+   "changed": {
+    "flags": [
+     [
+      1483,
+      "332165bde24302760193b0c2c02a915014db73a9d325a301b5fd076ca1f625fc"
+     ],
+     [
+      44,
+      "a9403e7d53555eeee58cd2ee328a6f446a79f9cc2dbbc268aaf5ef9bc73edb6a"
+     ]
+    ],
+    "freestone": [
+     null,
+     [
+      1439,
+      "75e1b5208adabfe0d29387f1ff43bd53049154a8c31115ffa7defe051569585b"
+     ]
+    ]
+   },
+   "faces": 107360,
+   "far": "5ef354edd82cfcf114dee896a5d8f8d58cf93ece5b1c08b94d55f7ebff29af72",
+   "fit": "aed9cddbf1c7e4c0708be66321f158ff48162e4bdb0adc1965063b75f0a610bb",
+   "floor": {
+    "game": [
+     {
+      "faces": 7879,
+      "fit": "0c76cc4190d3a034ac1f64ae0c80a195f890cd4a5b5c77875f755bdcc8eddd51",
+      "normals": "32c9778bbc9a216c84b18e64a6fe6b272ed572af1df2240851bf992629d0cd85",
+      "packSeconds": 0.032,
+      "packed": {
+       "fired": [
+        1080,
+        "41310b178a40c473c631746e58e077f45c8acbdcabdbf123cca71df2961ac4a2"
+       ],
+       "flags": [
+        1484,
+        "e0bc02c6596a2a32e6de9d9469f47eae46eda15ccbf6607e1f53916aae70bf0f"
+       ],
+       "patina": [
+        4775,
+        "5d87724f88e15c440743c2ec3b5c5d182ec1aab6652a1b78fe08cef4863f5f31"
+       ],
+       "smoked": [
+        540,
+        "c55af665d2951381c6528a80df6d6baf7973e4424ef09bbe710a5285f6511d5d"
+       ]
+      },
+      "position": "4f2edb8289437a883c463bf07ece41b07920eef30f0915786e355b95014c2c3f"
+     },
+     {
+      "faces": 7879,
+      "fit": "0c76cc4190d3a034ac1f64ae0c80a195f890cd4a5b5c77875f755bdcc8eddd51",
+      "normals": "32c9778bbc9a216c84b18e64a6fe6b272ed572af1df2240851bf992629d0cd85",
+      "packSeconds": 0.0327,
+      "packed": {
+       "fired": [
+        1080,
+        "41310b178a40c473c631746e58e077f45c8acbdcabdbf123cca71df2961ac4a2"
+       ],
+       "flags": [
+        44,
+        "a9403e7d53555eeee58cd2ee328a6f446a79f9cc2dbbc268aaf5ef9bc73edb6a"
+       ],
+       "freestone": [
+        1440,
+        "212840221273f465986d5e206f8de93c706d5491e7a4bfca77034ba4143bef72"
+       ],
+       "patina": [
+        4775,
+        "5d87724f88e15c440743c2ec3b5c5d182ec1aab6652a1b78fe08cef4863f5f31"
+       ],
+       "smoked": [
+        540,
+        "c55af665d2951381c6528a80df6d6baf7973e4424ef09bbe710a5285f6511d5d"
+       ]
+      },
+      "position": "4f2edb8289437a883c463bf07ece41b07920eef30f0915786e355b95014c2c3f"
+     }
+    ]
+   },
+   "mapped": "a9da2fd0b711b459ee6c53034bf8d1a026a13eb314240032c3cb72e8640c7d49"
+  },
+  "Home27": {
+   "afterSlope": "1d8a8f4d04473d207d74bee5c8fd79f9329806bd61fafa51fc8f99f9d4b0d9bb",
+   "batches": [
+    13,
+    14
+   ],
+   "beforeSlope": "5d2fe6c7db85f4f938e8d2ca2575dfae886ba062f6b231c29867b0232fe0318d",
+   "changed": {
+    "flags": [
+     [
+      6311,
+      "eefc85cb1891d97a9224f1cb2a82e5e39a6f8a90763589fd45c1ba214ce78c7d"
+     ],
+     [
+      44,
+      "0c24c0563b9b76e7d8788be04ef580dfe4e29312e0a3882b8b9232de36bd3d76"
+     ]
+    ],
+    "freestone": [
+     null,
+     [
+      6267,
+      "3764508284c37f336a642f278838aa87faca3bf8c5ef356bf1d59849b6be53bf"
+     ]
+    ]
+   },
+   "faces": 81537,
+   "far": "ab3722578f4550ff47f54bd76a895e2b0cfa7863f51dd7bcab10f51168d8b68a",
+   "fit": "a932b689164033512da449bfd13544b80c4093e517e340983a20961d570b0949",
+   "floor": {
+    "game": [
+     {
+      "faces": 7772,
+      "fit": "c121a2fb4a135388ad68a5f0362c39e3d77e1d812c88b6ebacac7b5ea9794f26",
+      "normals": "394e0c1c7c66ca1010cd0130a2461dc10a6cdc0f4f27cc6f0fe68812b714d5a9",
+      "packSeconds": 0.0326,
+      "packed": {
+       "fired": [
+        968,
+        "c3cc239f426f93898214e72025d515258d4091e404da623c26fb7eec9adbcb16"
+       ],
+       "flags": [
+        6319,
+        "0e90e1f0fc3e6f40bea9060b673ad7f90f4ea4bc2a80ded537f8f19e250664da"
+       ],
+       "smoked": [
+        485,
+        "ed21c156949d7ed8344960b218f8faa5813d302fcb5870a64c26b96c576cdcc8"
+       ]
+      },
+      "position": "4f5d3f14a7ca9bf3088ec3b1f1246f49bb445a9943cd9c6bc97d765c4a98435d"
+     },
+     {
+      "faces": 7772,
+      "fit": "c121a2fb4a135388ad68a5f0362c39e3d77e1d812c88b6ebacac7b5ea9794f26",
+      "normals": "394e0c1c7c66ca1010cd0130a2461dc10a6cdc0f4f27cc6f0fe68812b714d5a9",
+      "packSeconds": 0.0335,
+      "packed": {
+       "fired": [
+        968,
+        "c3cc239f426f93898214e72025d515258d4091e404da623c26fb7eec9adbcb16"
+       ],
+       "flags": [
+        44,
+        "0c24c0563b9b76e7d8788be04ef580dfe4e29312e0a3882b8b9232de36bd3d76"
+       ],
+       "freestone": [
+        6275,
+        "e9f9eae58fe9aa0a0f726ecca8a1d2ad66e8605cc5567a0d6441bf437c3d937b"
+       ],
+       "smoked": [
+        485,
+        "ed21c156949d7ed8344960b218f8faa5813d302fcb5870a64c26b96c576cdcc8"
+       ]
+      },
+      "position": "4f5d3f14a7ca9bf3088ec3b1f1246f49bb445a9943cd9c6bc97d765c4a98435d"
+     }
+    ]
+   },
+   "mapped": "56037ba2fdaaea69692fe30411c157aa34f89d20a326a119ba6ee9b39ffa181c"
+  },
+  "Home28": {
+   "afterSlope": "1e7d15b37dcc0c04b039ab62757e4c4d411a32ff24ffbc7fe6b07179e9297d89",
+   "batches": [
+    14,
+    15
+   ],
+   "beforeSlope": "09a53008203483fdb0019484686e5f71d04a7d9761f98b8b0a1711b721b9af9f",
+   "changed": {
+    "flags": [
+     [
+      1756,
+      "0d6d26365fc79556aabdadb30d3be9934d05d144b0c47b03d859e65c900d6a51"
+     ],
+     [
+      44,
+      "06ab793d687d3319b64446f9a60c0d4bee27f732e08d4a81742a59e9bf1c1e2a"
+     ]
+    ],
+    "freestone": [
+     null,
+     [
+      1712,
+      "071000ca2ac07aa15d4d601674b9ff71d2a720622b6c115a0694be5d66f2c068"
+     ]
+    ]
+   },
+   "faces": 84152,
+   "far": "a5177a060785bbf7b3d32de5b5008ec91a1f5ed6f0840276f6fa57a19c7c6694",
+   "fit": "aa520a574bbc7bbe8c145229fc0b1f73af45584a9c9d70cc6eec57aa0efc1055",
+   "floor": {
+    "game": [
+     {
+      "faces": 10801,
+      "fit": "9c36a8f4cd064e9aab707d1f6a02fd1cd731912eaa5fb935e6b102505a41f204",
+      "normals": "d0df7b98bd4eb860cfc79c875f46d7baae8c7fbd4b9c53d80f7d03bbcae36192",
+      "packSeconds": 0.0454,
+      "packed": {
+       "fired": [
+        1680,
+        "0d8403804d3fb50749b2d9e88daca84f6c93316758a0f0b3590fe117a25ab42f"
+       ],
+       "flags": [
+        1757,
+        "bdaf9c51eb34cd1cdbca25c7fdad12b4af9359362824b64da4deaebbdc4ca00a"
+       ],
+       "patina": [
+        6524,
+        "44f105b0520422a5083b9f81342b662a14dde987ec0c708ebc3dc76c4035c2cb"
+       ],
+       "smoked": [
+        840,
+        "848e22bc28936714bcebd38ad4bf5f0de2b6a6800e659ea0e33dceb1765f406a"
+       ]
+      },
+      "position": "1f8c921291833ecafd0364a22e97fc7093feb9fe5afe99a1a1e3f5baf64194f5"
+     },
+     {
+      "faces": 10801,
+      "fit": "9c36a8f4cd064e9aab707d1f6a02fd1cd731912eaa5fb935e6b102505a41f204",
+      "normals": "d0df7b98bd4eb860cfc79c875f46d7baae8c7fbd4b9c53d80f7d03bbcae36192",
+      "packSeconds": 0.0456,
+      "packed": {
+       "fired": [
+        1680,
+        "0d8403804d3fb50749b2d9e88daca84f6c93316758a0f0b3590fe117a25ab42f"
+       ],
+       "flags": [
+        44,
+        "06ab793d687d3319b64446f9a60c0d4bee27f732e08d4a81742a59e9bf1c1e2a"
+       ],
+       "freestone": [
+        1713,
+        "1bc1c4ef1df555e669fd677b3a5e8a1b753e5afb7936750626c993a1784acdc7"
+       ],
+       "patina": [
+        6524,
+        "44f105b0520422a5083b9f81342b662a14dde987ec0c708ebc3dc76c4035c2cb"
+       ],
+       "smoked": [
+        840,
+        "848e22bc28936714bcebd38ad4bf5f0de2b6a6800e659ea0e33dceb1765f406a"
+       ]
+      },
+      "position": "1f8c921291833ecafd0364a22e97fc7093feb9fe5afe99a1a1e3f5baf64194f5"
+     }
+    ]
+   },
+   "mapped": "d0e202d8d8e0a1fecb21a9977ff39ab4e9d9245e499a79157b5171fdf439280f"
+  },
+  "Home30": {
+   "afterSlope": "d4933673b20de275db9a3ac1d910de60b372601f12293003ba7a60ab1cddb5b0",
+   "batches": [
+    15,
+    16
+   ],
+   "beforeSlope": "d12f855b521437a4949d4f564b0d24c4d20ee69dfdec4239bab899d7faae36ce",
+   "changed": {
+    "flags": [
+     [
+      4083,
+      "d37191f58dcb99e08690523f6c88967d373a0a95ff0b640a56d4c01dd260265e"
+     ],
+     [
+      44,
+      "05d468f77451f516a81cd5b0968163cf783602bc99028934f9b743078c95296a"
+     ]
+    ],
+    "freestone": [
+     null,
+     [
+      4039,
+      "2694631a818d1d2e9db5aa50bf841e958f9fcef0e4913b0a313a8b1ffe713bbb"
+     ]
+    ]
+   },
+   "faces": 57163,
+   "far": "103dbeba0dcafebbaf9393876c9f5b8b4758b6c5be6faa957b3a8fc791c9daf4",
+   "fit": "26e7d8175f88de793f1bcf04685bb65c07783e33b83c8171bc01fe9e47d323aa",
+   "floor": {
+    "game": [
+     {
+      "faces": 5714,
+      "fit": "7fcb6e6df50db7f2d42630f347e24287e7a0d753d7dbbc0e09fded8e0bc173ac",
+      "normals": "b817d26331bd1cd321a9b601845b210b1bd154cf4fd991d91bd442fdad09e868",
+      "packSeconds": 0.0265,
+      "packed": {
+       "fired": [
+        1080,
+        "83f49f4c008c9b497fd8ed881e91f60073177bfd8db0bc88a021a77d85cf04e7"
+       ],
+       "flags": [
+        4094,
+        "9f64d818df8081241b10b55c8e6e2d41196d7cc9e2e1e860d9edeb89f5aceef0"
+       ],
+       "smoked": [
+        540,
+        "99e75cad388c31c1953d72611a65b2b7909ed06a0c4b035a52b38dbbb3f6cdce"
+       ]
+      },
+      "position": "b06f525ec1b46289347c309e2fddcae38485e0cf3e325137bcc2ed1169db2971"
+     },
+     {
+      "faces": 5714,
+      "fit": "7fcb6e6df50db7f2d42630f347e24287e7a0d753d7dbbc0e09fded8e0bc173ac",
+      "normals": "b817d26331bd1cd321a9b601845b210b1bd154cf4fd991d91bd442fdad09e868",
+      "packSeconds": 0.0796,
+      "packed": {
+       "fired": [
+        1080,
+        "83f49f4c008c9b497fd8ed881e91f60073177bfd8db0bc88a021a77d85cf04e7"
+       ],
+       "flags": [
+        44,
+        "05d468f77451f516a81cd5b0968163cf783602bc99028934f9b743078c95296a"
+       ],
+       "freestone": [
+        4050,
+        "91fcd83f5716456949e3b859a9e4e6d53f6e5210b2cf0572c48b80d7555638a3"
+       ],
+       "smoked": [
+        540,
+        "99e75cad388c31c1953d72611a65b2b7909ed06a0c4b035a52b38dbbb3f6cdce"
+       ]
+      },
+      "position": "b06f525ec1b46289347c309e2fddcae38485e0cf3e325137bcc2ed1169db2971"
+     }
+    ]
+   },
+   "mapped": "5238b3c83365c897288d7461c6bb5739f5afdf65d410cb6c6a51aefc5665e360"
+  },
+  "Home31": {
+   "afterSlope": "ebb7abe2a1e39b4148b365459bba256f0b08bc23a9d066bd6395ecc3c18676eb",
+   "batches": [
+    14,
+    15
+   ],
+   "beforeSlope": "ebb7abe2a1e39b4148b365459bba256f0b08bc23a9d066bd6395ecc3c18676eb",
+   "changed": {
+    "flags": [
+     [
+      1232,
+      "18e5ef5b39af1d69b8a2ccb1e280be5cdf32d287f0a585fbd0ec408f0ad3b7e7"
+     ],
+     [
+      44,
+      "719befeb27afa13430397739b7fdaab1f9c73473d2c03624364253673e580b8e"
+     ]
+    ],
+    "freestone": [
+     null,
+     [
+      1188,
+      "8a9ab2d70208418cca2955208e72de74a7bad6e5ae6f2ea47d45f280b07e73d0"
+     ]
+    ]
+   },
+   "faces": 58070,
+   "far": "85c4ca8439b177610b8b4c060cdca3bbc55d71da400aa3a163ddadad47fb7814",
+   "fit": "951bfd34cb9f6b8dfa7fb9262e7bca8d9ff6c826b1ada8682de9413f86211db4",
+   "floor": {
+    "game": [
+     {
+      "faces": 3892,
+      "fit": "cfe0181470ca3040740e0ad8fe89fe4c04e3328f0db3610bdcdd985cf35b8e05",
+      "normals": "de4a248ef87f16fdfc73f62bcc447176d2582aa78f5a78f412d87226272530aa",
+      "packSeconds": 0.0217,
+      "packed": {
+       "fired": [
+        480,
+        "84299e760259a322ec6803258c10755df4b355df036b658f6dfe92d4ebf78d92"
+       ],
+       "flags": [
+        857,
+        "a72f046680c63e362ca6cee3aa0ffdf676138958e57291942888de09b786aa34"
+       ],
+       "patina": [
+        2315,
+        "e4d1a02d4a1e1bcdac5c14c0133d457a070dca763ba0c11e4f2f578bc1cf2dcf"
+       ],
+       "smoked": [
+        240,
+        "074a766aa0688be7f642497099b21042898596d9d372e36195f300832cc32f1e"
+       ]
+      },
+      "position": "d98390fba40ddbf312726c8ae72dc81b94361e4468552dd81be3660c988227c1"
+     },
+     {
+      "faces": 3892,
+      "fit": "cfe0181470ca3040740e0ad8fe89fe4c04e3328f0db3610bdcdd985cf35b8e05",
+      "normals": "de4a248ef87f16fdfc73f62bcc447176d2582aa78f5a78f412d87226272530aa",
+      "packSeconds": 0.0181,
+      "packed": {
+       "fired": [
+        480,
+        "84299e760259a322ec6803258c10755df4b355df036b658f6dfe92d4ebf78d92"
+       ],
+       "flags": [
+        44,
+        "719befeb27afa13430397739b7fdaab1f9c73473d2c03624364253673e580b8e"
+       ],
+       "freestone": [
+        813,
+        "ea6c5a70a3809b457133d3b84583236f5b801a1694a47b018d93aced96a9e269"
+       ],
+       "patina": [
+        2315,
+        "e4d1a02d4a1e1bcdac5c14c0133d457a070dca763ba0c11e4f2f578bc1cf2dcf"
+       ],
+       "smoked": [
+        240,
+        "074a766aa0688be7f642497099b21042898596d9d372e36195f300832cc32f1e"
+       ]
+      },
+      "position": "d98390fba40ddbf312726c8ae72dc81b94361e4468552dd81be3660c988227c1"
+     }
+    ]
+   },
+   "mapped": "db4f5f41717e92a3a45f97d72fc9a33dcfad5fe3c4988a32ec44d648f5aae8f2"
+  },
+  "Home32": {
+   "afterSlope": "6b72403bc0266a0ead4234f9b88e5f937cb1e43652de314181e769e2f966ec8a",
+   "batches": [
+    12,
+    13
+   ],
+   "beforeSlope": "de9481375fbed6189616e40b0393a1dacec68aa3868cbb164bae3d86b52b4342",
+   "changed": {
+    "flags": [
+     [
+      6284,
+      "17550cdb5287967d3a7e99e32f50dbd4a7462ce46dabb152b3d2887657202398"
+     ],
+     [
+      44,
+      "ab88d56d898878b8a8ffe7b9d5de5a28bb945aa6ae7ee32e9b0ace677498e6b6"
+     ]
+    ],
+    "freestone": [
+     null,
+     [
+      6240,
+      "97df4fc14e5de07b5a3aca2a6d97492c64a4f63160fb17df91678c2c2744a455"
+     ]
+    ]
+   },
+   "faces": 64783,
+   "far": "2872f9b33b0e2f21cbc9cadff7942e68b8c0b954c19455147fc806a39e8c85d0",
+   "fit": "4cef040587c3a8a0d9278833bf69a4d2a9f823bb684a6ce74aa2b5c46ead80aa",
+   "floor": {
+    "game": [
+     {
+      "faces": 7732,
+      "fit": "ad5518cd47fa876170d8edfa3c03f8a2da6f3a713a6f3843512654a0eee15665",
+      "normals": "ed4d2780463e755d8fbda93e31af6ccd3f9239c787152040c5dbac96478a9930",
+      "packSeconds": 0.0603,
+      "packed": {
+       "fired": [
+        960,
+        "71501ecb68c714197e015e3e1d6bb75f15e41771600c5a562e141a40fd0dfd59"
+       ],
+       "flags": [
+        6292,
+        "e2569466cd617cad584806ba577771bb1c9751bbf0db833227e9127303b2a4a1"
+       ],
+       "smoked": [
+        480,
+        "c637862ae3af60a5f30abbe68fc66287d849797f2e58c46732abd1fc40d6759f"
+       ]
+      },
+      "position": "b59f572c4859e22e19c0de37f89254102d582041006ce59c3e8ae3b0d9a79d7f"
+     },
+     {
+      "faces": 7732,
+      "fit": "ad5518cd47fa876170d8edfa3c03f8a2da6f3a713a6f3843512654a0eee15665",
+      "normals": "ed4d2780463e755d8fbda93e31af6ccd3f9239c787152040c5dbac96478a9930",
+      "packSeconds": 0.0328,
+      "packed": {
+       "fired": [
+        960,
+        "71501ecb68c714197e015e3e1d6bb75f15e41771600c5a562e141a40fd0dfd59"
+       ],
+       "flags": [
+        44,
+        "ab88d56d898878b8a8ffe7b9d5de5a28bb945aa6ae7ee32e9b0ace677498e6b6"
+       ],
+       "freestone": [
+        6248,
+        "debbe5dca1c175f54f073ac731e1a7d49030bee6ab612810590aecdcc2f7416a"
+       ],
+       "smoked": [
+        480,
+        "c637862ae3af60a5f30abbe68fc66287d849797f2e58c46732abd1fc40d6759f"
+       ]
+      },
+      "position": "b59f572c4859e22e19c0de37f89254102d582041006ce59c3e8ae3b0d9a79d7f"
+     }
+    ]
+   },
+   "mapped": "e968cd8f0dc32bec236b26f9d9f9782089e40b27664add1460fcbcc5e566a270"
+  },
+  "Home34": {
+   "afterSlope": "39627e38d1e300ea1536a7d0a5b4c94013d4584daa86344f7bc38159aa0e6cab",
+   "batches": [
+    16,
+    16
+   ],
+   "beforeSlope": "39627e38d1e300ea1536a7d0a5b4c94013d4584daa86344f7bc38159aa0e6cab",
+   "changed": {
+    "damp": [
+     [
+      4755,
+      "0a416a52d673f5ba26c3f75538b6869eff41d8453fee57619bb55b81d05a60ee"
+     ],
+     null
+    ],
+    "wet": [
+     null,
+     [
+      4755,
+      "04a14448f6ea2539516e86d9c13f49caccb52df426a809f99de7de6768862328"
+     ]
+    ]
+   },
+   "faces": 62520,
+   "far": "459b8ebfba2889f25a71dcb4fc9740bd5ed03ee059ce7d73821c9fcb203f3eab",
+   "fit": "837c1230b5ef474bd56d223ddff58608caf748ae700afa660c909d935a0b5dc2",
+   "floor": {
+    "game": [
+     {
+      "faces": 7874,
+      "fit": "ca66286a7a20a885369cbcf2387a7b11a2c51337ca8f278da53887d9aeb7ffc5",
+      "normals": "dbc4f08017a56ec7966d342091bf5a7fa6105609d1327508dadc5924f00bc1c4",
+      "packSeconds": 0.0329,
+      "packed": {
+       "basalt": [
+        1440,
+        "a08aad194a0ffa110db5b150737673a0369ec9bf381b86246e7a80952a8a2c55"
+       ],
+       "damp": [
+        4770,
+        "188845fc97259255b53623dcff4e90b632bfef66ab565b021f871a03f2850278"
+       ],
+       "fired": [
+        1080,
+        "4f28e9f95c00fa7618cbc76622a543083629bb9a12ae7b3b1dadfdca0f2e9d15"
+       ],
+       "flags": [
+        44,
+        "d2c11a90824b5558b4fe50ddf5ca65185dda32c9318ab3df718623217063c846"
+       ],
+       "smoked": [
+        540,
+        "1a7992a76275c0219257ef997b121866541dc15673b0bd463e12ce3034bf741a"
+       ]
+      },
+      "position": "237fa572f46c6adad580685139ee0c4ed47702365e7b83897f7d7e0ae21f7aae"
+     },
+     {
+      "faces": 7874,
+      "fit": "ca66286a7a20a885369cbcf2387a7b11a2c51337ca8f278da53887d9aeb7ffc5",
+      "normals": "dbc4f08017a56ec7966d342091bf5a7fa6105609d1327508dadc5924f00bc1c4",
+      "packSeconds": 0.0509,
+      "packed": {
+       "basalt": [
+        1440,
+        "a08aad194a0ffa110db5b150737673a0369ec9bf381b86246e7a80952a8a2c55"
+       ],
+       "fired": [
+        1080,
+        "4f28e9f95c00fa7618cbc76622a543083629bb9a12ae7b3b1dadfdca0f2e9d15"
+       ],
+       "flags": [
+        44,
+        "d2c11a90824b5558b4fe50ddf5ca65185dda32c9318ab3df718623217063c846"
+       ],
+       "smoked": [
+        540,
+        "1a7992a76275c0219257ef997b121866541dc15673b0bd463e12ce3034bf741a"
+       ],
+       "wet": [
+        4770,
+        "516f4219afb396eb5101141e1796813846b70d326ea55374c2a79c25aa9136fe"
+       ]
+      },
+      "position": "237fa572f46c6adad580685139ee0c4ed47702365e7b83897f7d7e0ae21f7aae"
+     }
+    ]
+   },
+   "mapped": "5016ac0ea7ce67ae958aa121b1f3249925c01c143cfb6d880c98f969dc1d88f6"
+  },
+  "Home35": {
+   "afterSlope": "35de48273c0be393184e5019a51fea463fad69365998737cf8646ffe662ebe7b",
+   "batches": [
+    15,
+    15
+   ],
+   "beforeSlope": "cc9d0bf59d2139e16a5a01fa92e1762129f26ba96ad980d26b43d023ce9e5215",
+   "changed": {
+    "flags": [
+     [
+      4037,
+      "eec68bb7309d428fe9df93758f05ca9c11158e7a1f95d63e456c6e71fd33c480"
+     ],
+     [
+      56,
+      "4026888f35ad2a9d9b8a3ea14b816359c2ca9beb6e8a489d29b10b3622c5bdcf"
+     ]
+    ],
+    "freestone": [
+     [
+      10288,
+      "0b67adf5fa500d7848f3760986f2f18942e146386f464095005ea18e10fb3b4a"
+     ],
+     [
+      14269,
+      "be297f24802e73b8fcc210b7089bcfb9298684a212f97abf2949b6d2f5b225b6"
+     ]
+    ]
+   },
+   "faces": 103898,
+   "far": "2738f90dc3e65a7b9f3a1d665e7dd39882eb843467384c67e9757caee3158de9",
+   "fit": "f197d3b84c5ff12d362f5b603c77b3942d81187fe9ea5c48fe443d9140a951c3",
+   "floor": {
+    "game": [
+     {
+      "faces": 5864,
+      "fit": "e8210d8e7d78405915addbe4521de4855f644478e3c1651ee8c32167b2996f9c",
+      "normals": "09bcfb54e0e7b941d9c7b5161f800bc679ab10ee485f7a3a52f91324adfecfd4",
+      "packSeconds": 0.0554,
+      "packed": {
+       "fired": [
+        1200,
+        "c92f5bffd5d7f881bd5173e4c29509946698a716e076af2b829332cbbd9c4b7a"
+       ],
+       "flags": [
+        4064,
+        "fe51c27661bb5f8d4cc2645ae11e98e4ecc5b6c7e8116c1bb3f15ae907234fda"
+       ],
+       "smoked": [
+        600,
+        "736b2439a8b32dc49ea644faa98c17bec58cc94306b49ead9c49b516004e7437"
+       ]
+      },
+      "position": "a1ac0829ec26d5c90c3629b39db86e78985f70f1c50f76e8639df56184011514"
+     },
+     {
+      "faces": 5864,
+      "fit": "e8210d8e7d78405915addbe4521de4855f644478e3c1651ee8c32167b2996f9c",
+      "normals": "09bcfb54e0e7b941d9c7b5161f800bc679ab10ee485f7a3a52f91324adfecfd4",
+      "packSeconds": 0.0291,
+      "packed": {
+       "fired": [
+        1200,
+        "c92f5bffd5d7f881bd5173e4c29509946698a716e076af2b829332cbbd9c4b7a"
+       ],
+       "flags": [
+        44,
+        "c63c705c12566e9c84e9ab7ac079d6934031d5b5501f94b15b6c5e1f3874bb5a"
+       ],
+       "freestone": [
+        4020,
+        "996b69c8297fa16862b9b38b8c35bd1de961fdb78c4c479cb4f642119c81945b"
+       ],
+       "smoked": [
+        600,
+        "736b2439a8b32dc49ea644faa98c17bec58cc94306b49ead9c49b516004e7437"
+       ]
+      },
+      "position": "a1ac0829ec26d5c90c3629b39db86e78985f70f1c50f76e8639df56184011514"
+     }
+    ]
+   },
+   "mapped": "d5fb22979916d3dc4fc4541cccadd2f14100ade12a08e5f19d5f741cbe614214"
+  },
+  "Home38": {
+   "afterSlope": "db49a265ae6ff0e219becdde5d94b219b8fd98e92337cc6a51b6256c98c7094a",
+   "batches": [
+    15,
+    15
+   ],
+   "beforeSlope": "db49a265ae6ff0e219becdde5d94b219b8fd98e92337cc6a51b6256c98c7094a",
+   "changed": {
+    "damp": [
+     [
+      3467,
+      "c827d2a71f00864d45710aafac2912b0d38e11697fa34c3cfb13f58b9c35360f"
+     ],
+     null
+    ],
+    "wet": [
+     null,
+     [
+      3467,
+      "ff3c7c571a93f64657a906b5aca26a01ca0843ddfe8fb7634d4724ac7bca0c9b"
+     ]
+    ]
+   },
+   "faces": 60337,
+   "far": "fe9a78534843ab422dd5d7822cfe2b859aaefc583184f8f03b690d61e734b3af",
+   "fit": "5d6074c5ba34769e627c380ee5b7fdcc107922982c488123125bc5c401ca82bc",
+   "floor": {
+    "game": [
+     {
+      "faces": 4034,
+      "fit": "b1bbb19c0d43f0edca7cd66026683d1681a4a69075878bc48197d61d79ff5b87",
+      "normals": "c87339040a9b3b6a384c584a30099b7c1f2eaa1d54cd9983235af6947c1414c6",
+      "packSeconds": 0.0199,
+      "packed": {
+       "basalt": [
+        720,
+        "7e83a9ee9368e448c6e09df410e6b06b1ab471f7b66e8a31d442e97310cb8c8c"
+       ],
+       "damp": [
+        2370,
+        "6e43f1f3dbb3414f95576adf76c091c094a8b4b936cb513490396268b2814377"
+       ],
+       "fired": [
+        600,
+        "8c4416fc77eab3d1fd239ca71093775e0973c778d1daf7814d8a0c25febd9f32"
+       ],
+       "flags": [
+        44,
+        "f22eac49fde80123af719847c71e06924d6c272b24a58c3f50a65a5e01cf3b18"
+       ],
+       "smoked": [
+        300,
+        "b33d349c9ffcffca0ca6ed36ae44c8100171a591cb93a29da22f5d36870b6a53"
+       ]
+      },
+      "position": "cc0b59a9ee892cc31876bb4cad1cd6e7dcdfddea8b9850f669aba6393ea1b787"
+     },
+     {
+      "faces": 4034,
+      "fit": "b1bbb19c0d43f0edca7cd66026683d1681a4a69075878bc48197d61d79ff5b87",
+      "normals": "c87339040a9b3b6a384c584a30099b7c1f2eaa1d54cd9983235af6947c1414c6",
+      "packSeconds": 0.0388,
+      "packed": {
+       "basalt": [
+        720,
+        "7e83a9ee9368e448c6e09df410e6b06b1ab471f7b66e8a31d442e97310cb8c8c"
+       ],
+       "fired": [
+        600,
+        "8c4416fc77eab3d1fd239ca71093775e0973c778d1daf7814d8a0c25febd9f32"
+       ],
+       "flags": [
+        44,
+        "f22eac49fde80123af719847c71e06924d6c272b24a58c3f50a65a5e01cf3b18"
+       ],
+       "smoked": [
+        300,
+        "b33d349c9ffcffca0ca6ed36ae44c8100171a591cb93a29da22f5d36870b6a53"
+       ],
+       "wet": [
+        2370,
+        "4ec52a4842fe07ccdd4cf00f2f4b24d3043e654e5c08d20a2309176ec6b81e76"
+       ]
+      },
+      "position": "cc0b59a9ee892cc31876bb4cad1cd6e7dcdfddea8b9850f669aba6393ea1b787"
+     }
+    ]
+   },
+   "mapped": "2ca2dd081c647516f89dfb97975ec4b090afd6120e3bd6d14a998c6ec6729b08"
+  },
+  "Home39": {
+   "afterSlope": "9ec2d27e400dd05ce9a9f12ff1e1a463cc4f66eac4406edba37f1c8be877d079",
+   "batches": [
+    14,
+    14
+   ],
+   "beforeSlope": "9ec2d27e400dd05ce9a9f12ff1e1a463cc4f66eac4406edba37f1c8be877d079",
+   "changed": {
+    "damp": [
+     [
+      2067,
+      "82f4c496ed32cb0b06546b03b1ccfaf665d4b079bdb812f5d7f0aed6554d5ff9"
+     ],
+     null
+    ],
+    "wet": [
+     null,
+     [
+      2067,
+      "9f367d563fddd6decf03d2d09c83e025a1c3236e89c7d7eacd98ae9d2957a15b"
+     ]
+    ]
+   },
+   "faces": 13955,
+   "far": "ffc4fe0ef84df7d58624e2f7eb6a8f8ba642f49770a0ace4879dfc9d2d02b18b",
+   "fit": "1fa794f917eee90f01030aa976b02a4a018d80125ca78366f94c663c5ecc13a5",
+   "floor": {
+    "game": [
+     {
+      "faces": 2669,
+      "fit": "5c36f47f42f2646f73bb3039c95c2857fa21098ec418831b321835061cd3d98c",
+      "normals": "a230e5e6f6e0294b293dbeae1d7795082b7f6fa98067ca8636c9d811f61be17e",
+      "packSeconds": 0.0372,
+      "packed": {
+       "basalt": [
+        663,
+        "909a4eaa270857a22467cf9d9aae9475c4cd062300793521f7d9f90c467a3938"
+       ],
+       "damp": [
+        1422,
+        "4be76d6704867c3a5c98d7b2b53b29f016683b413889b0fe961366b1472c30b9"
+       ],
+       "fired": [
+        360,
+        "d337405ae36bce71c077f0e0914a8228510234b0aee1fa8bbb83f8e43827d205"
+       ],
+       "flags": [
+        44,
+        "1ddb0f33a7c23929a21201a11a24646b9270cdf34b859278e23273200d6a46ef"
+       ],
+       "smoked": [
+        180,
+        "8f861f653d6696bbfce908ea5547ce9c6dbe3ff7605729a2660720a7c9e8ff7f"
+       ]
+      },
+      "position": "0a007a8b899e67bd4c6e4bdb7dcfa2f8d0944d548e2aede42f9063d83ce2972f"
+     },
+     {
+      "faces": 2669,
+      "fit": "5c36f47f42f2646f73bb3039c95c2857fa21098ec418831b321835061cd3d98c",
+      "normals": "a230e5e6f6e0294b293dbeae1d7795082b7f6fa98067ca8636c9d811f61be17e",
+      "packSeconds": 0.0174,
+      "packed": {
+       "basalt": [
+        663,
+        "909a4eaa270857a22467cf9d9aae9475c4cd062300793521f7d9f90c467a3938"
+       ],
+       "fired": [
+        360,
+        "d337405ae36bce71c077f0e0914a8228510234b0aee1fa8bbb83f8e43827d205"
+       ],
+       "flags": [
+        44,
+        "1ddb0f33a7c23929a21201a11a24646b9270cdf34b859278e23273200d6a46ef"
+       ],
+       "smoked": [
+        180,
+        "8f861f653d6696bbfce908ea5547ce9c6dbe3ff7605729a2660720a7c9e8ff7f"
+       ],
+       "wet": [
+        1422,
+        "bd8f61c5e4a7b60e541427d02e903799255b898f7c25ede975ad3c10c7e19fd0"
+       ]
+      },
+      "position": "0a007a8b899e67bd4c6e4bdb7dcfa2f8d0944d548e2aede42f9063d83ce2972f"
+     }
+    ]
+   },
+   "mapped": "852b1870eb5f0e274265ca864b77454fe93bbd1a678fdfedf1eca393c6609991"
+  },
+  "Home40": {
+   "afterSlope": "7c379e0731271653219d9961b736b2d1b9a7ca0e13126e59142840846bac22f7",
+   "batches": [
+    14,
+    14
+   ],
+   "beforeSlope": "7c379e0731271653219d9961b736b2d1b9a7ca0e13126e59142840846bac22f7",
+   "changed": {
+    "damp": [
+     [
+      2475,
+      "88be114b1ee0d6207e64c7a361529ecc0eed891e496beef6a37c012bb3bd62c9"
+     ],
+     null
+    ],
+    "wet": [
+     null,
+     [
+      2475,
+      "4b1d403c4c8595e6b5c18209de7e0663a659d9671ae525ca51adedf5fac1d7a9"
+     ]
+    ]
+   },
+   "faces": 18404,
+   "far": "03ed33abaaaa74d2a934af5efc28e22b8440269b3cb132e6e2aa4cc2a0c50d2b",
+   "fit": "310f4ef51335ac2fe19756206bd6bbeeb74f3b9735c759e257bba5c161ed834d",
+   "floor": {
+    "game": [
+     {
+      "faces": 4034,
+      "fit": "5101563478ff765eedba61c2f005428e4994ffe8f1d801152f1c0343c68b1949",
+      "normals": "65f623e3f0064ba25f4f7d4108c77ed5048e0ab12ce2757d531f5aefb138a255",
+      "packSeconds": 0.046,
+      "packed": {
+       "basalt": [
+        600,
+        "158201b3b6c14831ca949f13ba9ffcbac56f7db025bbd176887211848285dfb9"
+       ],
+       "damp": [
+        2490,
+        "cb36ca036b285e3a3977b70c769da89e91367aee894245ad6468c571e4bdd718"
+       ],
+       "fired": [
+        600,
+        "16caba3eaca1e76293a078ca0cb19c86ae1884d32a0f41807255c131964f6906"
+       ],
+       "flags": [
+        44,
+        "55308aa5dca369f2fa6f6986279fe84b2800759f25d12792a3dda5357fe7f820"
+       ],
+       "smoked": [
+        300,
+        "5c481805aa9631693e8b94b6c5817f8a0d73e869b6495e59ca6e7a5c78c1b89d"
+       ]
+      },
+      "position": "764b71a3be9119a8580f0c2dd59172897ded6cd34f828c0686cf7ad7a301ad63"
+     },
+     {
+      "faces": 4034,
+      "fit": "5101563478ff765eedba61c2f005428e4994ffe8f1d801152f1c0343c68b1949",
+      "normals": "65f623e3f0064ba25f4f7d4108c77ed5048e0ab12ce2757d531f5aefb138a255",
+      "packSeconds": 0.0246,
+      "packed": {
+       "basalt": [
+        600,
+        "158201b3b6c14831ca949f13ba9ffcbac56f7db025bbd176887211848285dfb9"
+       ],
+       "fired": [
+        600,
+        "16caba3eaca1e76293a078ca0cb19c86ae1884d32a0f41807255c131964f6906"
+       ],
+       "flags": [
+        44,
+        "55308aa5dca369f2fa6f6986279fe84b2800759f25d12792a3dda5357fe7f820"
+       ],
+       "smoked": [
+        300,
+        "5c481805aa9631693e8b94b6c5817f8a0d73e869b6495e59ca6e7a5c78c1b89d"
+       ],
+       "wet": [
+        2490,
+        "233a285d1fa319898314a1d38e421863d9bb5e1301193064cd444e1fa5ce366e"
+       ]
+      },
+      "position": "764b71a3be9119a8580f0c2dd59172897ded6cd34f828c0686cf7ad7a301ad63"
+     }
+    ]
+   },
+   "mapped": "b01b5acbc6792b0a2da6353306deee4ec5a42d6ec4bb2a8f13300cf8ac929cb6"
+  },
+  "Home41": {
+   "afterSlope": "5cdde57b85c390b3aa93b2aa158c5c8446a72b9795e46a943d937f9fc565ede7",
+   "batches": [
+    14,
+    15
+   ],
+   "beforeSlope": "5cdde57b85c390b3aa93b2aa158c5c8446a72b9795e46a943d937f9fc565ede7",
+   "changed": {
+    "flags": [
+     [
+      1142,
+      "7da2868940378939ea726b59769e3c6947655c5e4a8c88d9c74b086b9d3c3a56"
+     ],
+     [
+      44,
+      "dad9a18e591c394cda3f9eb67c1ca69e0ac4c877860dcbb97764fb75353f7f3d"
+     ]
+    ],
+    "freestone": [
+     null,
+     [
+      1098,
+      "b9f654e6e3340592db324b751a939935e00f9a40350615d3fcce420335ad6af5"
+     ]
+    ]
+   },
+   "faces": 62190,
+   "far": "7ef08fb72cf7cef3567d5423975c4e5af49a0d1b59658bae0d78cf8c0645e783",
+   "fit": "75bf4d0751a39832b54acdcf690ca227d084aa89ce6ec8fc88690423e8d856f4",
+   "floor": {
+    "game": [
+     {
+      "faces": 4944,
+      "fit": "73d6462c7e3bee20a5f6c2f09658b0ec794d5f983f3f472db18a8841fe3e4b80",
+      "normals": "809fdceb8383e10d11d2feb0e5e3c526adfbdce2c317469f30d53e39e1c5f1d8",
+      "packSeconds": 0.0296,
+      "packed": {
+       "fired": [
+        1323,
+        "25d96ecf776ab846125c76831d60199049f114fdb88a78abfc17421091303230"
+       ],
+       "flags": [
+        794,
+        "4ec70be552ebba9a4d5e8788c74f038e109a599181a9c8f22a7006dbbeaeab31"
+       ],
+       "patina": [
+        2167,
+        "5667646424f4b80a11d58a4f75c17597aefdc40911056090322ec77052a4e45f"
+       ],
+       "smoked": [
+        660,
+        "b2df9c5d70d2c9ab4c21e6dd21f3b2cd856f382987f02ac565cad9c4c00c8835"
+       ]
+      },
+      "position": "684da90e9f012590c48e15208b30671320580d8113e525663dae480b18c098b7"
+     },
+     {
+      "faces": 4944,
+      "fit": "73d6462c7e3bee20a5f6c2f09658b0ec794d5f983f3f472db18a8841fe3e4b80",
+      "normals": "809fdceb8383e10d11d2feb0e5e3c526adfbdce2c317469f30d53e39e1c5f1d8",
+      "packSeconds": 0.0329,
+      "packed": {
+       "fired": [
+        1323,
+        "25d96ecf776ab846125c76831d60199049f114fdb88a78abfc17421091303230"
+       ],
+       "flags": [
+        44,
+        "dad9a18e591c394cda3f9eb67c1ca69e0ac4c877860dcbb97764fb75353f7f3d"
+       ],
+       "freestone": [
+        750,
+        "65e3a57516cf28123c8b856f1118c2dc349a45f117ed17b7e00c27171f3c0911"
+       ],
+       "patina": [
+        2167,
+        "5667646424f4b80a11d58a4f75c17597aefdc40911056090322ec77052a4e45f"
+       ],
+       "smoked": [
+        660,
+        "b2df9c5d70d2c9ab4c21e6dd21f3b2cd856f382987f02ac565cad9c4c00c8835"
+       ]
+      },
+      "position": "684da90e9f012590c48e15208b30671320580d8113e525663dae480b18c098b7"
+     }
+    ]
+   },
+   "mapped": "91c20cd1a440896676ebb629a5dcec65652c27e9c4b8e3b3042344bf4bd6c36e"
+  },
+  "HomeCompany": {
+   "afterSlope": "e97bc1efb02dc792b5b2703c261eaeb98a514c089e03f5e155ca48d1260f5990",
+   "batches": [
+    18,
+    18
+   ],
+   "beforeSlope": "fca8381537a70ff12e97868303f7cbf3e5efe39489dcf3b835efc0c80b673695",
+   "changed": {
+    "flags": [
+     [
+      1537,
+      "25bd2db59e2099f82cd64250fbc5997cf6e670f661eb17e486824b367ead2a93"
+     ],
+     [
+      56,
+      "0847b5579000e3445d5b1b5dd69aff3dbe22ea68822baa4db195531b1a6f2148"
+     ]
+    ],
+    "freestone": [
+     [
+      2651,
+      "c10ac23a1cf67c6b8e65cf8dca280dee55de4fdfeedd7778010ea25b43e7d29a"
+     ],
+     [
+      4132,
+      "e4d8f72937646d5dad3ea9914e634ace84b34b48a2766c0bc1b67312d55e05e6"
+     ]
+    ]
+   },
+   "faces": 99073,
+   "far": "c6d45d727ab0c0e9873b4c6253506fafec915652c5dd909d43aaa668512144c2",
+   "fit": "31680af07d9fde3bd7f3baed55988a8eba3e8e9ab096b1427007992bd89e451e",
+   "floor": {
+    "game": [
+     {
+      "faces": 6718,
+      "fit": "36012b1982f65ea5815334bbb6745a8344d17df4da6e123f24f38e27b0fe159a",
+      "normals": "ea63be4e03931fe4f1e98b696524566e6e82d569b1e3a1c10cb5beb56893d131",
+      "packSeconds": 0.0305,
+      "packed": {
+       "fired": [
+        120,
+        "daeaad4a5eb55ea235d8f4c5d6d5ed022f4715fe9f66e974b3996b8e3f8f134d"
+       ],
+       "flags": [
+        1553,
+        "8aa9cf4dc44b46a61e18e78f9ba8edd43a8a049523aca7cd041e9c079a3305be"
+       ],
+       "patina": [
+        4985,
+        "de0bcae8155ba7321821870186c422ee605522f4b7c04bcfe491d6e0fa2c3270"
+       ],
+       "smoked": [
+        60,
+        "568abdb14123b172fa8e77828812832b0fc739bf63ea6687ebbad2233f21a27a"
+       ]
+      },
+      "position": "c4c8f590e1fda706239ac6379ff88e5d9c07039425f3e09e24467118433d56dc"
+     },
+     {
+      "faces": 6718,
+      "fit": "36012b1982f65ea5815334bbb6745a8344d17df4da6e123f24f38e27b0fe159a",
+      "normals": "ea63be4e03931fe4f1e98b696524566e6e82d569b1e3a1c10cb5beb56893d131",
+      "packSeconds": 0.051,
+      "packed": {
+       "fired": [
+        120,
+        "daeaad4a5eb55ea235d8f4c5d6d5ed022f4715fe9f66e974b3996b8e3f8f134d"
+       ],
+       "flags": [
+        44,
+        "b29ef805d40d822138d361f917c91c99aa9407aab45e54efa72487399fef9bfd"
+       ],
+       "freestone": [
+        1509,
+        "52eda54008b722ea0202c335733d241bc329498c77ac6c101ee84fadcc48360e"
+       ],
+       "patina": [
+        4985,
+        "de0bcae8155ba7321821870186c422ee605522f4b7c04bcfe491d6e0fa2c3270"
+       ],
+       "smoked": [
+        60,
+        "568abdb14123b172fa8e77828812832b0fc739bf63ea6687ebbad2233f21a27a"
+       ]
+      },
+      "position": "c4c8f590e1fda706239ac6379ff88e5d9c07039425f3e09e24467118433d56dc"
+     }
+    ]
+   },
+   "mapped": "35cd1dd2893ab8cd54e030bcefd6aa1be0ee72b3785141b1ea86681b63cd4c72"
+  },
+  "HomeDyer": {
+   "afterSlope": "a4705e46ecf5ad6ec21ca84586b940124fc474e2aeb750a6bb0b62b03ca8a8cf",
+   "batches": [
+    17,
+    17
+   ],
+   "beforeSlope": "a4705e46ecf5ad6ec21ca84586b940124fc474e2aeb750a6bb0b62b03ca8a8cf",
+   "changed": {
+    "damp": [
+     [
+      3515,
+      "83d23d614840420b41c52122a8ac206caf0add416a2c688719b18945b6ffb1e5"
+     ],
+     null
+    ],
+    "wet": [
+     null,
+     [
+      3515,
+      "d68e887cb5536db92fd786a55e8e25a22d5a70f8274f9fc691c94721b4795cc3"
+     ]
+    ]
+   },
+   "faces": 68358,
+   "far": "e12a3773b68e17a843f269590eecd1f325ccaa5cb9f88038f681476122119a16",
+   "fit": "c9898b0b7049071964223f7e9a9947ded6824c5c6ba7f52f49367f1feb1c6e33",
+   "floor": {
+    "game": [
+     {
+      "faces": 4343,
+      "fit": "f76b7308ef1504737c4c99083701bde23cefc150c7cccd5c100fd375b1a1574b",
+      "normals": "65489c9354445355e9b657b7318169249d107637a9e84af9b7bfc749098f12f5",
+      "packSeconds": 0.0198,
+      "packed": {
+       "basalt": [
+        632,
+        "1e31354949131c30c72c29417e13e1d04400537ce076e3c7754846851117c48a"
+       ],
+       "damp": [
+        2407,
+        "6942a5f112a2ace80750d81e4dc4842a90b510e1a2a2f02463a1ec508fb0091d"
+       ],
+       "fired": [
+        840,
+        "ab37946f9d25fc2f2c338cca0f289315080b66951e5346a0963fe2d89e8e9aed"
+       ],
+       "flags": [
+        44,
+        "cb37302f15a61852ccb2732a98878f26f99a7d7d12a7ea74fb0c3d88207f6231"
+       ],
+       "smoked": [
+        420,
+        "af63e7ee10549526b37b0cb012647d3f16700459aa5cf49cf77f7abbddedd083"
+       ]
+      },
+      "position": "893dfca8e17d4e1cbe9229c3bb5b9dbf89b4b9ec541ee58bfd81f09542ae5989"
+     },
+     {
+      "faces": 4343,
+      "fit": "f76b7308ef1504737c4c99083701bde23cefc150c7cccd5c100fd375b1a1574b",
+      "normals": "65489c9354445355e9b657b7318169249d107637a9e84af9b7bfc749098f12f5",
+      "packSeconds": 0.0204,
+      "packed": {
+       "basalt": [
+        632,
+        "1e31354949131c30c72c29417e13e1d04400537ce076e3c7754846851117c48a"
+       ],
+       "fired": [
+        840,
+        "ab37946f9d25fc2f2c338cca0f289315080b66951e5346a0963fe2d89e8e9aed"
+       ],
+       "flags": [
+        44,
+        "cb37302f15a61852ccb2732a98878f26f99a7d7d12a7ea74fb0c3d88207f6231"
+       ],
+       "smoked": [
+        420,
+        "af63e7ee10549526b37b0cb012647d3f16700459aa5cf49cf77f7abbddedd083"
+       ],
+       "wet": [
+        2407,
+        "80baca316192230011aa2d36c8d9b7b15f0f82e4c6c72527d94ac58ee02b3955"
+       ]
+      },
+      "position": "893dfca8e17d4e1cbe9229c3bb5b9dbf89b4b9ec541ee58bfd81f09542ae5989"
+     }
+    ]
+   },
+   "mapped": "c83ad82b07f77ce2fee9437a64dd0e4aff994904046711f03548eac6e823aac0"
+  }
+ },
+ "sha256": {
+  "MaterialProof.jpg": "772e9a5647e1b844abcb3c61113568325820962026d1b3a967b64c3d62cf589d",
+  "bedding.py": "fb2a5094bf558057875d18b1c06abdc3992071de0be4e758529816e0b043e5d2",
+  "compare.py": "c6299c1e1d86cfbf3444a84106ad5d97474239edcc4f6a3510b8dcd74662b37f",
+  "exact.py": "ccdbf1a4ac13d476a7f80df418de0aa683ba19f4620110295cde9bfa909791c2",
+  "fixed/materials/index.json": "b7e09224f26a3798e85d65aaec5ac18755a5d702a7080fa45d7b74ce3a0d9d16",
+  "fixed/plans/homestead.json": "b9e164d54fdfdee704a0cf85c9010244117fa1270dca5ab9c7ab0a2bbfa5c9f5",
+  "fixed/src/fabric.py": "17b6abd04c77081faee4365d08716281082e2f606f4a052b3986b5b72fee5c45",
+  "fixed/src/relief.py": "d6c39a290242bdc9646f47b43f3aef6517d7e1ece6556f5042c2b904cb76daaa",
+  "mapped.diff": "33e868c123b466cd3af8be4fa7c658bc8e6824060b434e791449b144b6574483",
+  "mapped/Home19Entry.jpg": "a3454139b4d633cbb3585a3ae5f4ff452df19e44849459de12b2afdf70801499",
+  "mapped/Home19close.json": "866d9ca1b1ccef1ab35e0e7518945630f1e885c13e0dcb27de706a58bd07f2e6",
+  "mapped/Home20Floor.jpg": "b2ad9d3a0785698f7dd258392ddcda66cec2f5a37a9a279b0855d5102557c24b",
+  "mapped/Home20Joint.jpg": "4095a34420043e7d4ce0e4bc437b2270af5024daed0ef8a79ff498f271a7e751",
+  "mapped/Home20close.json": "6cb9fc2c46446b963307a933a51083b9ca2961827a2a4671687d301c61600b14",
+  "mapped/compare.json": "0fe4df578913d4d505d2503a06fb40f5f28f27f76491aca7c93d808398bf0ca2",
+  "mapped/exact.json": "418491a204e678c568b3c965cc098b1f258ded2364cfb42aeb0ca8f6ba4d9b55",
+  "mapped/src/homestead.py": "94825b4f38b0594cdf79ee29645115a5b53ec6f12144a5ba98325ced99d0ab82",
+  "mapped/src/pavers.py": "04b314aebf7973ae17bc4f24fcb9c8ffdb9bad1e2969bbe8a2787ef260f3a2af",
+  "mapped/src/stock_trace.py": "b83cbbf0c8133df44ca74a6578c532336c006f6a9903537c49076f9db982f929",
+  "mapped/src/worked.py": "e4727b67aa69327d1f70237ed28aa5595a8ec6ec7d24bf4875a7d3609c6efcec",
+  "placement152.json": "70e0b49531d8680d40fc2528f6b2ffa2e794890e17d0df7e6b4dd1744757d472",
+  "prior/compare.json": "d8a245e831d238636963c065f3205e6a137968e6176b498a025d65ab8f7d7a16",
+  "prior/src/homestead.py": "210d373133c8d976f8b8a0963e1046869af0589b4e455214ac0196dccbe1770f",
+  "prior/src/pavers.py": "04b314aebf7973ae17bc4f24fcb9c8ffdb9bad1e2969bbe8a2787ef260f3a2af",
+  "prior/src/stock_trace.py": "b83cbbf0c8133df44ca74a6578c532336c006f6a9903537c49076f9db982f929",
+  "prior/src/worked.py": "5c373ad81b35e8a3ed677d9efa32e1f0dd7f80f98ba6b31164611b5221e35826",
+  "proof.py": "f113ed7576e8962039f443048f394002d920c558be3537951860c9dad446245d",
+  "run.py": "c40a8bb47e0c4c40dace7002f821191a210db7a5155d067baa4b41d6ac52e02f",
+  "setup.py": "1698482038e2116348ef9f026b2deecae0dc6e6433d8c54cb56d0823d7e231e3",
+  "slopes/Home19Entry.jpg": "42cf669c7ac8a99c49ebc7469557708edaa714058ba1f290304ac8b50f265228",
+  "slopes/Home19close.json": "fd5c1b7983870fe8c2c5e4dbe1b752d282728df9425153dc874ab0f90ab26007",
+  "slopes/Home20Floor.jpg": "75a43e2d06a6710504d056b80a962ca44c3e35a37be2a82f3b9ccab35d30eaf4",
+  "slopes/Home20Joint.jpg": "a1bd3aa1b75033f177ab399095a84452f5f19cf0d3b667421cd3f45883701f71",
+  "slopes/Home20close.json": "f565af7c39ff7077c53d5d9e6bc6440b0e1f5685625fe6e3521541ec7593807b",
+  "slopes/compare.json": "b5169f217eca4405d54bf5fe8b13f5f1ffd552b3d94f13f74947976ac3bc910f",
+  "slopes/src/homestead.py": "210d373133c8d976f8b8a0963e1046869af0589b4e455214ac0196dccbe1770f",
+  "slopes/src/pavers.py": "04b314aebf7973ae17bc4f24fcb9c8ffdb9bad1e2969bbe8a2787ef260f3a2af",
+  "slopes/src/stock_trace.py": "b83cbbf0c8133df44ca74a6578c532336c006f6a9903537c49076f9db982f929",
+  "slopes/src/worked.py": "e4727b67aa69327d1f70237ed28aa5595a8ec6ec7d24bf4875a7d3609c6efcec"
+ },
+ "triangles": 1469529
+}

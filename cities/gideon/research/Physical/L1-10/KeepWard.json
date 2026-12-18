@@ -1,0 +1,714 @@
+{
+ "key": "KeepWard",
+ "scope": "Game and source near. Forced game far at same camera for the distance control. Native local material maps, isolated geometry, diffuse direct and ambient light. No in-engine lighting test.",
+ "cases": {
+  "prior": {
+   "faces": 28811,
+   "xyz": "214e0bfe03ca6e54083d6667f20355396c6620320c5a333a393a1c2c51e0b234",
+   "normals": "7207af30541f4bb0564fd89216d82002c65514578e58e1bb25138705675a63cc",
+   "fit": "5bd57843d16e53cfcb5c7328843377b3c4598f946f6817b05d50f7da7bd834e6",
+   "sockets": [
+    [
+     "entry",
+     1.858,
+     -3.588,
+     0.012,
+     0.0
+    ],
+    [
+     "crown",
+     -1.89,
+     1.89,
+     17.92,
+     1.5707963267948966
+    ]
+   ],
+   "hulls": "1408a92ae0c4b8bb8fb538677113a0f3bb73ec55bc3af1d47d8273c4bddfed12",
+   "numHulls": 163,
+   "digest": "a30fe5208824eb51db50c81ba807fabff545a0e2e95d976291eecf017430b0dd"
+  },
+  "single": {
+   "faces": 28811,
+   "xyz": "214e0bfe03ca6e54083d6667f20355396c6620320c5a333a393a1c2c51e0b234",
+   "normals": "7207af30541f4bb0564fd89216d82002c65514578e58e1bb25138705675a63cc",
+   "fit": "5bd57843d16e53cfcb5c7328843377b3c4598f946f6817b05d50f7da7bd834e6",
+   "sockets": [
+    [
+     "entry",
+     1.858,
+     -3.588,
+     0.012,
+     0.0
+    ],
+    [
+     "crown",
+     -1.89,
+     1.89,
+     17.92,
+     1.5707963267948966
+    ]
+   ],
+   "hulls": "1408a92ae0c4b8bb8fb538677113a0f3bb73ec55bc3af1d47d8273c4bddfed12",
+   "numHulls": 163,
+   "digest": "aaf94163ed1159790503eda7a633a9e563fe7b375b341ef452f3c4004d667ec4"
+  },
+  "current": {
+   "faces": 30651,
+   "xyz": "3f5b98f8fc77fdb722073eaee3132408613a30e264e566347f5442df2c9fe247",
+   "normals": "5ba194bcb0de9f44d4595cdb635347643d53db3d2e67e3e011f60a79ecafd86d",
+   "fit": "5bd57843d16e53cfcb5c7328843377b3c4598f946f6817b05d50f7da7bd834e6",
+   "sockets": [
+    [
+     "entry",
+     1.858,
+     -3.588,
+     0.012,
+     0.0
+    ],
+    [
+     "crown",
+     -1.89,
+     1.89,
+     17.92,
+     1.5707963267948966
+    ]
+   ],
+   "hulls": "1408a92ae0c4b8bb8fb538677113a0f3bb73ec55bc3af1d47d8273c4bddfed12",
+   "numHulls": 163,
+   "digest": "ad366742be4beecb620516bad348b1d377a758a06c891580228e7a28e17efa73"
+  },
+  "plain": {
+   "faces": 28811,
+   "xyz": "214e0bfe03ca6e54083d6667f20355396c6620320c5a333a393a1c2c51e0b234",
+   "normals": "7207af30541f4bb0564fd89216d82002c65514578e58e1bb25138705675a63cc",
+   "fit": "5bd57843d16e53cfcb5c7328843377b3c4598f946f6817b05d50f7da7bd834e6",
+   "sockets": [
+    [
+     "entry",
+     1.858,
+     -3.588,
+     0.012,
+     0.0
+    ],
+    [
+     "crown",
+     -1.89,
+     1.89,
+     17.92,
+     1.5707963267948966
+    ]
+   ],
+   "hulls": "1408a92ae0c4b8bb8fb538677113a0f3bb73ec55bc3af1d47d8273c4bddfed12",
+   "numHulls": 163,
+   "digest": "ad366742be4beecb620516bad348b1d377a758a06c891580228e7a28e17efa73"
+  },
+  "lower": {
+   "faces": 31061,
+   "xyz": "de162d5536aa857ad0b2bc33a9f8bd02849e9c4507992ee6a21051c95c8dbda3",
+   "normals": "88feba1e85d10f991341aba6dcf8fdb7d978c4e9a6799cc16bb4f4f55f7e3e26",
+   "fit": "5bd57843d16e53cfcb5c7328843377b3c4598f946f6817b05d50f7da7bd834e6",
+   "sockets": [
+    [
+     "entry",
+     1.858,
+     -3.588,
+     0.012,
+     0.0
+    ],
+    [
+     "crown",
+     -1.89,
+     1.89,
+     17.92,
+     1.5707963267948966
+    ]
+   ],
+   "hulls": "1408a92ae0c4b8bb8fb538677113a0f3bb73ec55bc3af1d47d8273c4bddfed12",
+   "numHulls": 163,
+   "digest": "95bbb807f5ebbdd6b21575d4634167f2cd27e387615e46172117361b4713bc39"
+  },
+  "down": {
+   "faces": 28843,
+   "xyz": "f1d93b8edeb2b2e7e60de600b0d620278dba90f78ea2eecd3ca07d6f8b143e51",
+   "normals": "30b4922c11b476b1dd141e45af548b4578562bf1c2156c5c9acbe0cc58caca17",
+   "fit": "5bd57843d16e53cfcb5c7328843377b3c4598f946f6817b05d50f7da7bd834e6",
+   "sockets": [
+    [
+     "entry",
+     1.858,
+     -3.588,
+     0.012,
+     0.0
+    ],
+    [
+     "crown",
+     -1.89,
+     1.89,
+     17.92,
+     1.5707963267948966
+    ]
+   ],
+   "hulls": "1408a92ae0c4b8bb8fb538677113a0f3bb73ec55bc3af1d47d8273c4bddfed12",
+   "numHulls": 163,
+   "digest": "95bbb807f5ebbdd6b21575d4634167f2cd27e387615e46172117361b4713bc39"
+  }
+ },
+ "final": {
+  "0": {
+   "faces": 28843,
+   "xyz": "f1d93b8edeb2b2e7e60de600b0d620278dba90f78ea2eecd3ca07d6f8b143e51",
+   "normals": "30b4922c11b476b1dd141e45af548b4578562bf1c2156c5c9acbe0cc58caca17",
+   "fit": "5bd57843d16e53cfcb5c7328843377b3c4598f946f6817b05d50f7da7bd834e6",
+   "groups": {
+    "oldstone": [
+     7780,
+     "3f3940246418c069d1453d1aa25a6f32036328f6859191e866b684cbda7a5af3"
+    ],
+    "flags": [
+     434,
+     "839c5a9db18e7eca23ad6c1504e47ef735a53923f0a235893f602f3de67b635a"
+    ],
+    "worn": [
+     3730,
+     "f655db2d34308ba2a647d0c8debec3b0f73e48fd88f49dc2b7322262a8f55898"
+    ],
+    "freestone": [
+     4547,
+     "c1a184441665294a2c58f47392049585e8f70dc79f1ff57f8f42ad533404b042"
+    ],
+    "splash": [
+     444,
+     "8720f5e73034d0e1d9377ff5fb0cb9bdff357ac4febfdc798180685695f5cf98"
+    ],
+    "patina": [
+     9721,
+     "be0d1f83727d93b4a21c2782db2817c49b8a3f7be0a2a77eda044cd0be27bd87"
+    ],
+    "moss": [
+     2187,
+     "844658e1408060f637c92adb668cfba62f45184e866f3465190f9f4c78e88650"
+    ]
+   },
+   "sockets": [
+    [
+     "entry",
+     1.858,
+     -3.588,
+     0.012,
+     0.0
+    ],
+    [
+     "crown",
+     -1.89,
+     1.89,
+     17.92,
+     1.5707963267948966
+    ]
+   ],
+   "hulls": "1408a92ae0c4b8bb8fb538677113a0f3bb73ec55bc3af1d47d8273c4bddfed12",
+   "numHulls": 163,
+   "againstSingle": {
+    "faces": false,
+    "xyz": false,
+    "normals": false,
+    "fit": true,
+    "groups": false
+   },
+   "digest": "2649c582961c897d7269f6ce107a068fe7738da2e13b314db80058f0b8adc24b",
+   "mesh": "492df885cd213ed933bc8ab06d5f6389558088c61aa8e0d32d1183dd979f6e0d",
+   "owners": "81dcca2a1aaafa5fccc85bc6866e650b9406331e7c5ceea539cb890365f01665"
+  },
+  "1": {
+   "faces": 4752,
+   "xyz": "18aaba8ad03e08ba3fafaef9896ab9d3d34202897282f2224162dd37c6a37765",
+   "normals": "c1a0468c638b1d984d7ad8ff8b6392f5b91693b8ee58a142ac49398e2fc4a0c6",
+   "fit": "3b93e438b448747b6716b9cbf40e285a2c7739a64fe68122c2e01b1ba4eee2d0",
+   "groups": {
+    "oldstone": [
+     1908,
+     "e832e3cea21d2fe98930ad66ae47b1f0eb14c812bea92ef844c28dad19b49bb1"
+    ],
+    "flags": [
+     240,
+     "492d4a98f45cc7225b8d5f00a90df52421cf87d1176002fc0a802863ab0f3981"
+    ],
+    "patina": [
+     2484,
+     "9e9112a22cd0cdb56e8a9e0e615adcea71de57a5b81dbc397de400f83a04e449"
+    ],
+    "freestone": [
+     24,
+     "4495554bad21d138facbb83ba40e7c9952957bfa5f68a21381cca8f227b1b5cd"
+    ],
+    "splash": [
+     96,
+     "a266e18054ea7a8ecfafe0e827086ccd70700f6a30eb267c6764484319e268e3"
+    ]
+   },
+   "sockets": [
+    [
+     "entry",
+     1.858,
+     -3.588,
+     0.012,
+     0.0
+    ],
+    [
+     "crown",
+     -1.89,
+     1.89,
+     17.92,
+     1.5707963267948966
+    ]
+   ],
+   "hulls": "94f4c7f283d55ef20a319209079fdff532792b7908b296eb4eafb76d16c9d9e5",
+   "numHulls": 51,
+   "againstSingle": {
+    "faces": true,
+    "xyz": true,
+    "normals": true,
+    "fit": true,
+    "groups": true
+   },
+   "digest": "2649c582961c897d7269f6ce107a068fe7738da2e13b314db80058f0b8adc24b",
+   "mesh": "1b5b2b3810b694c1d9b5b76629b8e5228caddfff19554c8cfffe558c4b0bb76c",
+   "owners": "7c91796e1ce8024cd649fd85469862f1c290b7a9532b40f5b67d7820eac0f0cf"
+  }
+ },
+ "method": "Scans 153 and home152 single use their breach constructor, common active Fabric, native sheets and camera. Geometry hashes sort packed triangle bytes over XYZ or XYZ+normal. Fit additionally binds random state, sockets and collision. KEEP_BURIED=1 only for paired top, underside and support measurements. Beam of 16 vertical samples on every one of 14 flights times 8 caps. 48 by 32 sample grids across local X plus or minus .096 m, Y plus or minus .766 m give 172032 further probes per version. A separate seam test uses exposed geometry.",
+ "game": {
+  "material": "freestone",
+  "treads": 112,
+  "probes": {
+   "rays": 1792,
+   "seatDepth": {
+    "minMedianMaxMM": [
+     66.96487,
+     69.00496,
+     70.99221
+    ],
+    "nonPositive": 0
+   },
+   "topClearance": {
+    "minMedianMaxMM": [
+     9.84574,
+     10.97262,
+     12.34315
+    ],
+    "nonPositive": 0
+   },
+   "heightAboveCollision": {
+    "minMedianMaxMM": [
+     -2.33713,
+     1.16336,
+     5.1047
+    ],
+    "nonPositive": 389
+   },
+   "body": {
+    "minMedianMaxMM": [
+     78.04031,
+     79.98911,
+     82.23097
+    ],
+    "nonPositive": 0
+   }
+  },
+  "first111": {
+   "minMedianMaxMM": [
+    66.96487,
+    69.01079,
+    70.99221
+   ],
+   "nonPositive": 0
+  },
+  "last111": {
+   "minMedianMaxMM": [
+    66.96487,
+    69.01079,
+    70.99221
+   ],
+   "nonPositive": 0
+  },
+  "dense": {
+   "rays": 172032,
+   "seatDepth": {
+    "minMedianMaxMM": [
+     66.96487,
+     69.00662,
+     70.99221
+    ],
+    "nonPositive": 0
+   },
+   "topClearance": {
+    "minMedianMaxMM": [
+     9.84574,
+     10.97969,
+     12.34315
+    ],
+    "nonPositive": 0
+   },
+   "heightAboveCollision": {
+    "minMedianMaxMM": [
+     -2.33782,
+     1.17355,
+     5.1047
+    ],
+    "nonPositive": 34821
+   },
+   "body": {
+    "minMedianMaxMM": [
+     77.95646,
+     79.98129,
+     82.23097
+    ],
+    "nonPositive": 0
+   }
+  },
+  "sha": "7e1bc71e7b928fa83aa5498703c7eedae6ca4801ad2a1d5cd1cb1875abef69e9"
+ },
+ "source": {
+  "material": "freestone",
+  "treads": 112,
+  "probes": {
+   "rays": 1792,
+   "seatDepth": {
+    "minMedianMaxMM": [
+     66.96897,
+     69.01282,
+     70.92681
+    ],
+    "nonPositive": 0
+   },
+   "topClearance": {
+    "minMedianMaxMM": [
+     9.91819,
+     10.95684,
+     12.3237
+    ],
+    "nonPositive": 0
+   },
+   "heightAboveCollision": {
+    "minMedianMaxMM": [
+     -1.93334,
+     1.01283,
+     4.61133
+    ],
+    "nonPositive": 309
+   },
+   "body": {
+    "minMedianMaxMM": [
+     78.33238,
+     79.97686,
+     81.9095
+    ],
+    "nonPositive": 0
+   }
+  },
+  "first111": {
+   "minMedianMaxMM": [
+    66.96897,
+    69.01259,
+    70.92681
+   ],
+   "nonPositive": 0
+  },
+  "last111": {
+   "minMedianMaxMM": [
+    66.96897,
+    69.01767,
+    70.92681
+   ],
+   "nonPositive": 0
+  },
+  "dense": {
+   "rays": 172032,
+   "seatDepth": {
+    "minMedianMaxMM": [
+     66.90554,
+     69.00775,
+     70.93506
+    ],
+    "nonPositive": 0
+   },
+   "topClearance": {
+    "minMedianMaxMM": [
+     9.71158,
+     10.9628,
+     12.57207
+    ],
+    "nonPositive": 0
+   },
+   "heightAboveCollision": {
+    "minMedianMaxMM": [
+     -2.50395,
+     1.00236,
+     4.61133
+    ],
+    "nonPositive": 29246
+   },
+   "body": {
+    "minMedianMaxMM": [
+     78.10567,
+     79.96826,
+     82.39995
+    ],
+    "nonPositive": 0
+   }
+  },
+  "sha": "5d7c4e782e8c864f74904601c07e83c038797acc627359912dcff1ca49e09ee8"
+ },
+ "beforeGame": {
+  "rays": 172032,
+  "seatDepth": {
+   "minMedianMaxMM": [
+    72.16,
+    78.21998,
+    82.06081
+   ],
+   "nonPositive": 0
+  },
+  "topClearance": {
+   "minMedianMaxMM": [
+    -7.1603,
+    0.07803,
+    4.6028
+   ],
+   "nonPositive": 82222
+  },
+  "heightAboveCollision": {
+   "minMedianMaxMM": [
+    -6.16456,
+    0.08868,
+    4.77285
+   ],
+   "nonPositive": 81836
+  },
+  "body": {
+   "minMedianMaxMM": [
+    72.42506,
+    77.98406,
+    81.80923
+   ],
+   "nonPositive": 0
+  }
+ },
+ "beforeSource": {
+  "rays": 172032,
+  "seatDepth": {
+   "minMedianMaxMM": [
+    72.57996,
+    78.56163,
+    83.51918
+   ],
+   "nonPositive": 0
+  },
+  "topClearance": {
+   "minMedianMaxMM": [
+    -6.93731,
+    0.43861,
+    5.23937
+   ],
+   "nonPositive": 64526
+  },
+  "heightAboveCollision": {
+   "minMedianMaxMM": [
+    -7.09719,
+    0.44547,
+    5.00027
+   ],
+   "nonPositive": 66868
+  },
+  "body": {
+   "minMedianMaxMM": [
+    73.06455,
+    79.069,
+    82.38352
+   ],
+   "nonPositive": 0
+  }
+ },
+ "seam": {
+  "band": {
+   "crown": 159358,
+   "patina": 116,
+   "patinaHeightMM": [
+    -8.679620742797864,
+    -8.338562965393079,
+    -7.859222412109387
+   ],
+   "patinaOffsetMM": [
+    3.578867435455324,
+    4.324193716049196,
+    5.444671630859377
+   ],
+   "patinaTreadNormals": 115
+  },
+  "sweep": {
+   "rays": 254800,
+   "samplePitchMM": 0.5,
+   "widthOver6mmMM": [
+    0.0,
+    2.5,
+    5.0,
+    9.0
+   ],
+   "maxDepthMM": 14.482364058494568,
+   "deepVoidRays": 0
+  }
+ },
+ "roomParity": {
+  "checks": {
+   "Home20": {
+    "0": {
+     "mesh": "855cfc4f3d1e1fe98db4e1236683fec99adcf5871fa62989638d11b7c11b742c",
+     "retained": "855cfc4f3d1e1fe98db4e1236683fec99adcf5871fa62989638d11b7c11b742c",
+     "fit": "b1ade3870c9e421aef0dded9af2de1cc302aca095525fe33fab2e5edc05575a9",
+     "fitMatched": true,
+     "changed": []
+    },
+    "1": {
+     "mesh": "f2101c1783a2c68a292a84c9219abcf4e8463dab2fd83d814f5b16a84e0ae359",
+     "retained": "f2101c1783a2c68a292a84c9219abcf4e8463dab2fd83d814f5b16a84e0ae359",
+     "fit": "3424c610cef4867dc8e6eb82e0250f852dafc14afd82d2d1fe206e1fecf0b070",
+     "fitMatched": true,
+     "changed": []
+    }
+   },
+   "Home19": {
+    "0": {
+     "mesh": "20be0d5ab80883bad4ee3fdbc61c353419248a8afc347351b65bc2ee5a7cae7f",
+     "retained": "20be0d5ab80883bad4ee3fdbc61c353419248a8afc347351b65bc2ee5a7cae7f",
+     "fit": "e095cc9189a30da7abed847d5f59aed13ad423ab914e45894693ba39c3bb8919",
+     "fitMatched": true,
+     "changed": []
+    },
+    "1": {
+     "mesh": "093cdec2d77f61b5a42db55e61e48709bda5832be88dd4b24b4563b71746c464",
+     "retained": "093cdec2d77f61b5a42db55e61e48709bda5832be88dd4b24b4563b71746c464",
+     "fit": "46036a6665cd3f038882fd8ac6efb5a7e83ef49c5709158a0c4ad85c379b5c00",
+     "fitMatched": true,
+     "changed": []
+    }
+   },
+   "Home14": {
+    "0": {
+     "mesh": "bc997be16749947cb5b3dd5f7aef00f436a9ae7953f6fde21c61f72a9d9b4318",
+     "retained": "bc997be16749947cb5b3dd5f7aef00f436a9ae7953f6fde21c61f72a9d9b4318",
+     "fit": "803983f07ba622bf3c4b3f5a61a0f2059d19eccfba5e4c46e5076d04208f62a7",
+     "fitMatched": true,
+     "changed": []
+    },
+    "1": {
+     "mesh": "2e5733627b1cccd4906228359c855ce8256eb6b4d6bd90dea280d2a9a7ab40f9",
+     "retained": "2e5733627b1cccd4906228359c855ce8256eb6b4d6bd90dea280d2a9a7ab40f9",
+     "fit": "ffa4e0d322a67285c0ef8774dba12be38930c2faa1596135286b5470f69d5ca3",
+     "fitMatched": true,
+     "changed": []
+    }
+   },
+   "Vesting": {
+    "0": {
+     "mesh": "a4802a437cb707b60f62d204b112169c9d8d194a0d9de34f36c60a3ec1dc49e2",
+     "retained": "a4802a437cb707b60f62d204b112169c9d8d194a0d9de34f36c60a3ec1dc49e2",
+     "fit": "10359c6fc0b0ec7ae6e8ff63ab281b7a51accc9a1bbd34d38af8d5b8ed090bbc",
+     "fitMatched": true,
+     "changed": []
+    },
+    "1": {
+     "mesh": "0b0f99dc85c2b03cbd8209d14d8b7125e695a9c5fff29a5473b53a0068a1a02d",
+     "retained": "0b0f99dc85c2b03cbd8209d14d8b7125e695a9c5fff29a5473b53a0068a1a02d",
+     "fit": "5d667f1c6f925aef9c0ff3db2ecbfad554e74e161f5f6165e292392bc271d815",
+     "fitMatched": true,
+     "changed": []
+    }
+   },
+   "Retreat": {
+    "0": {
+     "mesh": "2884085d45837a1a33a4bad4c38038eae545b8f051b85f6238aebd3b60c27cf4",
+     "retained": "2884085d45837a1a33a4bad4c38038eae545b8f051b85f6238aebd3b60c27cf4",
+     "fit": "99ab6b6878bbab40fc2f63ad651ec6a7fc0af54d99b8e0e9c5ae7ecb9f2bb0a4",
+     "fitMatched": true,
+     "changed": []
+    },
+    "1": {
+     "mesh": "8af521f074a7299701f431f0a4f07defd8f892083e8e4c201ac32ab81efaba22",
+     "retained": "8af521f074a7299701f431f0a4f07defd8f892083e8e4c201ac32ab81efaba22",
+     "fit": "99ab6b6878bbab40fc2f63ad651ec6a7fc0af54d99b8e0e9c5ae7ecb9f2bb0a4",
+     "fitMatched": true,
+     "changed": []
+    }
+   },
+   "Dibellaseum": {
+    "0": {
+     "mesh": "87a7436bdb578d49a28918339399603e1058c4ff0a39c5d87a572dd015368e20",
+     "retained": "87a7436bdb578d49a28918339399603e1058c4ff0a39c5d87a572dd015368e20",
+     "fit": "cccee30383fa4b9d584febe41a746b57f9ac26e83fc3a9a94fe5f8b98b4cc918",
+     "fitMatched": true,
+     "changed": []
+    },
+    "1": {
+     "mesh": "5cd73cc81ec39e378fb147711eb41f1e2f161bb966477460d90734fdd1eb5f54",
+     "retained": "5cd73cc81ec39e378fb147711eb41f1e2f161bb966477460d90734fdd1eb5f54",
+     "fit": "145b338b37d51135dfdddb4cc29ddce2464d36164ab29b155d29599f1933bc22",
+     "fitMatched": true,
+     "changed": []
+    }
+   }
+  },
+  "selectors": {
+   "Home20": 302,
+   "Home19": 204,
+   "Home14": 493,
+   "Vesting": 34,
+   "Retreat": 34,
+   "Dibellaseum": 246
+  }
+ },
+ "charts": {
+  "prior": {
+   "pixels": 163801,
+   "patinaOnCrown": 5451,
+   "crownLuma": 102.27279999999999,
+   "riserLuma": 132.1622,
+   "separation": -29.889400000000023
+  },
+  "single": {
+   "pixels": 163801,
+   "patinaOnCrown": 5451,
+   "crownLuma": 76.2688,
+   "riserLuma": 132.1622,
+   "separation": -55.893400000000014
+  },
+  "current": {
+   "pixels": 161343,
+   "patinaOnCrown": 74803,
+   "crownLuma": 101.2556,
+   "riserLuma": 132.1622,
+   "separation": -30.90660000000001
+  },
+  "proposed": {
+   "pixels": 159358,
+   "patinaOnCrown": 116,
+   "crownLuma": 119.1874,
+   "riserLuma": 131.3748,
+   "separation": -12.187399999999997
+  },
+  "switch": {
+   "pixels": 242329,
+   "patinaOnCrown": 242329
+  }
+ },
+ "files": {
+  "EntryPlate.jpg": "fa82b7f0decdecf2cfeb09004865d79be77ab4f0c958c98087daeacec5dd1b24",
+  "ClosePlate.jpg": "2a43f59c9ee6bd100aaec0e72f042341c05c499018d3b709f5958c08b5ec4743",
+  "RakePlate.jpg": "c38599619142602ab8fd3295e22075b6f9a20d48022b3003592f1cfc07bfa6f1",
+  "switchRake.jpg": "590d15ef32851401ca85f132e68840182e420642014e051fde8f403f7a3e776e",
+  "ward.patch": "015d48e4f985dc60c9a558ee0337a1b00aaa7a0ea568c83fac543a6c7e1b83e3",
+  "seats.json": "2b5013ce40dd2524f0f46ed97671007979167ad2e6a31cb799ffde3e4b739dd2",
+  "roomcheck.json": "caefbe206f919ce803634385d3f78a6eec43e008de86679552a113cef9c5dd62",
+  "lip.json": "ff3c44e47e04fd4ae4baab4f0e35a27c26089e519529f544a9faa1fea9351aa9",
+  "final.json": "b073cf365c241d637f81368b77937c56c2d7dc2bc30545c7ecd2ce2feee94126",
+  "proposed/tests.log": "09a49a1848597aefde49b4682ff72517657da44cfc211890602b2fdf7d9d37e0"
+ }
+}

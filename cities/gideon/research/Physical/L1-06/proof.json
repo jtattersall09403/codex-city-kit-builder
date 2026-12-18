@@ -1,0 +1,347 @@
+{
+ "beforeSHA256": "a380a3398a08962b8f4df3353d7769103dc278f07d6c6225cb8c263914acde6e",
+ "evidenceSHA256": {
+  "Witness.jpg": "a7ac98a723707eb24ca9db42d31c3b5bceb9bfbcc6d7341ab1323cf864afefd6",
+  "bearing151.py": "c71f04637acfd7e555226987255b307307e8c908a68cf40c7fa5c61117b58d92",
+  "boats.py": "79bb975d3b68b9179f0bae33ae9a19a7911d6c90904d0664ccb2cc7a7adf602c",
+  "diagnostics.py": "dc38efa05e809c2610e34cfec19e687b3c8bfe5a5c60f3247f8c22ac70cd9881",
+  "digest.py": "e8f310144c9da6585ba9b2ac4c080febc685e774eea730b7c4cf697bcc922d8f",
+  "equiv.py": "e5b440a4b50eebde6510ba52e1f1b6a0e217e55e0f308db60df1a52028ca6b33",
+  "fixture.py": "3ddf615c446abcdd5964fa36a53600d58afded93e27764e0e818dfefed369a48",
+  "incidental.py": "e845774b707d5e0586c0e6b5e671a5b5590249f32b43fb5a75408953d4c96d25",
+  "logs/SmithyShopGrey.jpg": "0cbf8501501450aec997e2f2eb5c50d280197979be202d2d4143e922224c345f",
+  "logs/SmithyShopLow.jpg": "7a8a365a00ff56acabb753e51d459b73a50ecb0b799226d15c95da9a5e54ac4d",
+  "logs/SmithyShopRake.jpg": "d53f1f88484073f5ee50f4f2fac897555605bd894d907838c7ed7374a2f7e004",
+  "logs/after142.json": "d7f86b63955e944f777f481e43e3caa7a3ac354c22fd9e759f72ffcb6aad9bc2",
+  "logs/afterControl.json": "aa5e7d1efab297885ff99f012e7319079aa2f8bf3806f274cac51a98072f91d2",
+  "logs/afterCuts.json": "3af61e2d5e19edb3e25330eb9338dd72e7f6d7fe7db188fee92ed3fe0703d5d6",
+  "logs/afterresidual.json": "6759f92745efd3f768d77f038fc1dac29e9f0dd053534a9e0ca8c9ffe71b66f4",
+  "logs/latest142.json": "eb53027ab1bc7ad600f3fe1bdcf1e661afe2d37c033937cef729f8adbc6f8fa4",
+  "logs/latestControl.json": "f564bba92f7c294b5c6d5b1b7a348e8cc0537e38c35355a568b479f47da94fff",
+  "logs/latestCuts.json": "92170431d9ced85350370f9edc7a85a03094399f7f16b1efdfac6d2b7977a0a3",
+  "logs/live142.json": "9caacf834b41af1e8b9ede5901a140e410e71283a41f78674eff7587628e9c4a",
+  "logs/liveControl.json": "aa5e7d1efab297885ff99f012e7319079aa2f8bf3806f274cac51a98072f91d2",
+  "logs/liveCuts.json": "bb3ffa42f58617056ae44e501f154c25fe4f11375d27afe5731b0b6fb5d82704",
+  "logs/liveresidual.json": "bf97a9fa98f2abbe7e638789d5b877b47e6237661ea2f83160b5cc31bb0851cd",
+  "logs/outline.json": "062c1a748a6c3ed6cf791d89d1b685fd8af3a2beb72e8600aa3c45d3e31ad363",
+  "logs/quantified.json": "7bd6bdc6fb3c81274dcf5e2b2a3e601a84887cfbd9c557f432baf81fa6a3111b",
+  "logs/seat.json": "83b6d2e023cf27616da0a1f3c10c09ccc3732a4820509c61b6759b32d2e7da45",
+  "logs/thwarts.json": "a34c1f8c90a2246fdab2a0521ae363a812fd671ebce6dc4f7c51f46b96d34dc5",
+  "outlines.py": "2a98754180dc22c6861227e26341fbbb9dc0a311a0664dd9fd5f59a42854ccaf",
+  "paired.py": "7932f1b847cffc564e79cf6a01404fc6149fd8b4b46da172e7a8f6ecab50ebb9",
+  "probe.py": "e9ac5d6cf95a21acb3c2bb548c2d13aeb9a9c8ff9a7055b2e5f4c17feb5aa710",
+  "residual.py": "cf71cc41313d98623b86e996d06593e89e0a793548d132fe6dff073ca9eb61a4",
+  "run.sh": "7e76ade4f9e5d1bcbab57dccdf0ce329c82d7e9fac1aa8882d1005d5f3711b0c",
+  "verify.py": "74ef26c0c784316f90ec3667e2a7f45935fc67d8cf98972ce6b4d7751b90ba1d"
+ },
+ "family": {
+  "L1-04": {
+   "changes": {},
+   "currentInputs": {
+    "src/carpenter.py": "b8fdea9a7f12a6dd0bca0e5d546c2dcb72466fd52d63e7e9cc1e01fdf3b7f4a4",
+    "src/homestead.py": "210d373133c8d976f8b8a0963e1046869af0589b4e455214ac0196dccbe1770f",
+    "src/relief.py": "d6c39a290242bdc9646f47b43f3aef6517d7e1ece6556f5042c2b904cb76daaa",
+    "src/seat.py": "32686e28e18258a35c1eedf34de9a413d976fd92cddf9fca6faf347e6b3ab3ac",
+    "src/worked.py": "e4727b67aa69327d1f70237ed28aa5595a8ec6ec7d24bf4875a7d3609c6efcec"
+   },
+   "fixtureSHA256": {
+    "current": "16074e896396173d158638a38411823dcf8466fc92be6fda0f07159c367c6d93",
+    "isolated": "16074e896396173d158638a38411823dcf8466fc92be6fda0f07159c367c6d93",
+    "replay151": "16074e896396173d158638a38411823dcf8466fc92be6fda0f07159c367c6d93"
+   },
+   "fixtures": 3,
+   "materials": 14,
+   "priorSHA256": "2d363f813e748188982dd6d977ba06649c738c392fda1a76cbd3506301bb9969",
+   "triangles": [
+    9269,
+    9269
+   ]
+  },
+  "L1-05": {
+   "changes": {
+    "Counter:game:0": {
+     "endgrain": [
+      [
+       72,
+       "81b8bf55cc9ea59b4947f2cac1d004a8366b34727949ce5c138ac3ba28d0e879"
+      ],
+      [
+       72,
+       "5ffeb7fa3fdc957f67922d25239f835186a145548daceb3e2abc714e3da92c56"
+      ]
+     ],
+     "oak": [
+      [
+       608,
+       "9daa9f1f809d33f6e6e40466e08c2b584f34092df0043d1a8b9cd5510e1203ea"
+      ],
+      [
+       608,
+       "39b23d9e67bea977940e79fb9d28c00b8abcdd7c0c15f13713b4d13a948c22f1"
+      ]
+     ]
+    },
+    "gameSeat": {
+     "cedar": [
+      {
+       "archived": [
+        128,
+        "3a05da87964b5b9253aa3a65547a3866e1cc937ad23fc33c2f8dee48d4bb5ff0"
+       ],
+       "live": [
+        128,
+        "3a05da87964b5b9253aa3a65547a3866e1cc937ad23fc33c2f8dee48d4bb5ff0"
+       ]
+      },
+      {
+       "archived": [
+        128,
+        "3a05da87964b5b9253aa3a65547a3866e1cc937ad23fc33c2f8dee48d4bb5ff0"
+       ],
+       "live": [
+        128,
+        "f5e3531026d6af9dca48b9540deaf239bc0ca907b8ed296efb8ce3fd6581f07d"
+       ]
+      }
+     ],
+     "oak": [
+      {
+       "archived": [
+        199,
+        "fe421da5977b8b7c6c6e10d5843a458dc519a18ab2fbd6de28e7313893fcbe1e"
+       ],
+       "live": [
+        199,
+        "38b15c6611d7911363f12a0466d6bd18343a0577342c8a34bdcd3ef098d001a5"
+       ]
+      },
+      {
+       "archived": [
+        199,
+        "fe421da5977b8b7c6c6e10d5843a458dc519a18ab2fbd6de28e7313893fcbe1e"
+       ],
+       "live": [
+        199,
+        "d96791275db0388f59ecbdde83ef92b55d9ed87ca1c0dc65e734e69b3688736c"
+       ]
+      }
+     ]
+    }
+   },
+   "currentInputs": {
+    "src/carpenter.py": "b8fdea9a7f12a6dd0bca0e5d546c2dcb72466fd52d63e7e9cc1e01fdf3b7f4a4",
+    "src/relief.py": "d6c39a290242bdc9646f47b43f3aef6517d7e1ece6556f5042c2b904cb76daaa",
+    "src/seat.py": "32686e28e18258a35c1eedf34de9a413d976fd92cddf9fca6faf347e6b3ab3ac",
+    "src/worked.py": "e4727b67aa69327d1f70237ed28aa5595a8ec6ec7d24bf4875a7d3609c6efcec"
+   },
+   "fixtureSHA256": {
+    "current": "d6f13f7f6842237ed4a84acdfc266ac17703f908cb4c0c46e4b2cdc688e3507d",
+    "isolated": "d6f13f7f6842237ed4a84acdfc266ac17703f908cb4c0c46e4b2cdc688e3507d",
+    "replay151": "6f255ab167bc7cdc8b0cab9f167cddcc24afeb00937bc1a027a58d885dca767a"
+   },
+   "fixtures": 4,
+   "materials": 12,
+   "priorSHA256": "26e34333e23aff61da1710606a99409812bae411b676134bfff242c3345c2158",
+   "triangles": [
+    2136,
+    2136
+   ]
+  },
+  "L1-06": {
+   "changes": {},
+   "currentInputs": {
+    "plans/finishes.json": "c32ed11dfd0673a96d41d0a3946c23bc3e1482540b32f6d59a7c359a29fbe26c",
+    "src/finish.py": "780dabe2ba5da9b3aa473687c6383a6cc5f87089be2e61f334b17096ac9b02f1",
+    "src/finish_choice.py": "e4e72ecf682b69be2567d484a89d799e82bebc6cb4303842d3056f0f038c9cd2",
+    "src/grey_oak.py": "ca0b997e335870a4bd39510e4c5d9b9f28e7aaaff48c2999827673257211d317",
+    "src/worked.py": "e4727b67aa69327d1f70237ed28aa5595a8ec6ec7d24bf4875a7d3609c6efcec"
+   },
+   "finish": [
+    "cedar",
+    "drift",
+    "endgrain",
+    "greycross",
+    "greyoak",
+    "oak",
+    "setts",
+    "wash"
+   ],
+   "fixtureSHA256": {
+    "current": "08ec371e26865f43d4b1a93f7f09037f3fb760ec2f58141005f7b4ad00d4a998",
+    "isolated": "08ec371e26865f43d4b1a93f7f09037f3fb760ec2f58141005f7b4ad00d4a998",
+    "replay151": "08ec371e26865f43d4b1a93f7f09037f3fb760ec2f58141005f7b4ad00d4a998"
+   },
+   "fixtures": 2,
+   "installedDDS": {
+    "drift": "2d4600b06198540d8c81529cf36686bc0da1caf66141a786a26157b4d32e0a2d",
+    "drift_n": "1beba4cc8c898a5b4533f66ae5647d76289d496fa31aef6500b5a6a4c1c703cd",
+    "endgrain": "31763157b1fa3e98252f1e1d2d3097b12706ba5c77b6fc4cc1cc18c819cbda3d",
+    "endgrain_n": "fe70f9ade7979d75f5e1544ef6ec9c07e1e302975c4867a01fe670717a67e948",
+    "greycross": "4d9e23bd150afc391d9d9ad8c3c9a38878c5c7ea43bc279ea1c0c5ec62df17a1",
+    "greycross_n": "35350cd55880ca82cceac8133a23f403bf6b5d835dad1a8c75d1af0ccc6d48f5",
+    "greyoak": "9acbd346aa224fe99351f66ca196cb4c8f02c0189f021a9f6d641d5b1f5ec0c3",
+    "greyoak_n": "ae24d6e4cb355c268914c3e98179f1606bbc2e7258b842b5dd3e425503aa0857"
+   },
+   "materials": 17,
+   "priorSHA256": "f3e664c76447e2551a549cdd96791dd8ee0ef39e4248fa5bff70fea207e46dd3",
+   "triangles": [
+    96179,
+    96179
+   ]
+  },
+  "L1-13": {
+   "changes": {
+    "Coaster:game:0": {
+     "drift": [
+      [
+       2606,
+       "ad04155b84988d19a89175bf33657839e7e7c38ee976b778b984276e8ec80db2"
+      ],
+      [
+       2605,
+       "79e0e8fea3d6e5b5dc730714a5536dd5b2c0a227f8a2187ecdd99a6b61982cee"
+      ]
+     ],
+     "madder": [
+      [
+       192,
+       "a1f91bc3bc33d2f082d976fad63647ccfd60b81dc83f284c63de186e871ff108"
+      ],
+      null
+     ],
+     "redcedar": [
+      null,
+      [
+       192,
+       "401b6a7377d006a51f5ee0b852db6070adce6f40d41e34c3b4f96b5abf14a676"
+      ]
+     ]
+    },
+    "Ferry:game:0": {
+     "drift": [
+      [
+       2202,
+       "a4fa55191693b518549704f5b107aed6145b191ce4ef34bfb1b66fabf16aad5b"
+      ],
+      [
+       2202,
+       "08e26e94cd16cb368e3c2951c8f69430d2868e96030da12c883ab5ae31926eed"
+      ]
+     ],
+     "endgrain": [
+      [
+       1074,
+       "83d028405b0a131eb7efa8863f3d04910835433e7d1ab6bc7c789e6194915065"
+      ],
+      [
+       1074,
+       "cf6c469fb2f09f9b1a0bce976fe56b3691f9d0d3f29a2236a3a071049bd41792"
+      ]
+     ]
+    },
+    "Lighter:game:0": {
+     "drift": [
+      [
+       2612,
+       "d32b86c4ad4706bd05ae237cd26b3a8a0ca7f5d21cf3a925ca6512c3df65179d"
+      ],
+      [
+       2611,
+       "2e5c8a1e3da7f8d0eb77ed3c7fb0432741f8ee0b73b1080fb47ae1bf59515faa"
+      ]
+     ],
+     "madder": [
+      [
+       192,
+       "2eeb93c3f7b7feaf1f9ec67b3e268d6bb9d9e9fa4698d1f4680c7975ab5a927c"
+      ],
+      null
+     ],
+     "redcedar": [
+      null,
+      [
+       192,
+       "f45018d61165790320e5b3be76227980a9ca5d1dced0826b1f333d03809dd9b6"
+      ]
+     ]
+    },
+    "Wherry:game:0": {
+     "drift": [
+      [
+       2229,
+       "abd9cfd1466d97c8b3e0edbce581eaa0ebda9c6efa6e6b417c4b4adceab342a6"
+      ],
+      [
+       2229,
+       "a23802cd309a14534a3f213bc07329fede4ea5be1bc60d8d75c53d5fcd6ba354"
+      ]
+     ],
+     "endgrain": [
+      [
+       952,
+       "e8815a1dc0dfa877c41b3686d1733a6f2b063cdbfdca6fe61af41cb3553f61e6"
+      ],
+      [
+       952,
+       "ed275e8aa499952baa2e9b34252e72f71a01b9dbf880a4eea8356a02d9882d26"
+      ]
+     ]
+    }
+   },
+   "cord": {
+    "n": 25,
+    "sha256": "96ab465b569a3691cc4fda76867a2cc91fd0f4c127f027be36d24faa3efe076a",
+    "triangles": 339742
+   },
+   "currentInputs": {
+    "src/bedcap.py": "37e4ade1af928a65f59bec7a11756ccc923b46fb0194228364b216fd1d54c6b8",
+    "src/carving.py": "a1346661f3597f7d60b70a7b857fde9eafc1d28c8f321e99830b406157f4bc90",
+    "src/dds.py": "433c58bdfa41baafbe9eed7e784ea00858b4640b8727579d6a28ea1326a9c2ff",
+    "src/estuary.py": "8562c66efb8f067560ea72d8ae3d736eb705c1561b67e93fb258a5d4ff7768e4",
+    "src/fibre_stock.py": "ccbc7ae5f764278ad464c831778ad9c20a78ed87625183dc2f3787995a26544c",
+    "src/fittings.py": "40527bbce93e4d7f7fb9bd5ec56132accb50b9675527b33157d34fedad5227f6",
+    "src/kit.py": "7305c2e33b5c4e840e0e2055afe7c65646960301cdce7d705e64ed361646ebb1",
+    "src/leafcards.py": "f3ccaaf94d0d6744f0539a1c70dd0b4b923bf4a87c1f3130652c6b142a9dd890",
+    "src/leafsheet.py": "a2e4fbd017def92004dbca3e0beaa169dcfbe8c2d43b382abeb1ced4bc0ec525",
+    "src/mossbed.py": "3bfe0f02012acacaa33ed4dbb463b83a7c97a3a266bfdf04ba785c4cfa74361b",
+    "src/polish.py": "c86b2fe7c48d4ab4c3f5d39d93448ba90f40afdedf7833155f0acc4f79e56ee3",
+    "src/portcraft.py": "7054737b1fc3a650d62830a6866529a4e32ba3a17e147d6926222b862dd02c8d",
+    "src/thatching.py": "1da18de34a312fb987f20c9121b2f35fb34c60576c8550b5d4c70e68ca8691a6",
+    "src/twyllbek.py": "3a79a6a08305d5352b78909caff84d87b706f50058d80b6d95d14e299fc59df4"
+   },
+   "fixtureSHA256": {
+    "current": "b403a50c267f7282dd9fbf6339427d4de1933fb4d103f5ff4189499e6623770a",
+    "isolated": "14d25ffd89ee685a38bbae1851f13544f8bd9c40226540440cb68bcd858f559b",
+    "replay151": "a2c100bd21e1eed2adbf4b710025db48675c88b6aecc41fcf3a4c5e58c282274"
+   },
+   "fixtures": 39,
+   "leafcards": {
+    "n": 8,
+    "sha256": "f3a7b08e3f87f9dac39be01e1bfd98d116d2956f3897e6b35cc29c11203b311a",
+    "triangles": 3788
+   },
+   "materials": 214,
+   "priorSHA256": "e439ebb6d5d6ee50cd4daba9c53f9bf50c4f75a3544cfd3f3e2dceb85e086e71",
+   "triangles": [
+    790679,
+    790677
+   ]
+  }
+ },
+ "live": {
+  "src/boats.py": "0c2a7d6c5f7a5c48b3033d0a30032d42e7d890e20a4015078eb7c2e57e0e20b5",
+  "src/dds.py": "433c58bdfa41baafbe9eed7e784ea00858b4640b8727579d6a28ea1326a9c2ff",
+  "src/fabric.py": "17b6abd04c77081faee4365d08716281082e2f606f4a052b3986b5b72fee5c45",
+  "src/finish.py": "780dabe2ba5da9b3aa473687c6383a6cc5f87089be2e61f334b17096ac9b02f1",
+  "src/fittings.py": "40527bbce93e4d7f7fb9bd5ec56132accb50b9675527b33157d34fedad5227f6",
+  "src/relief.py": "d6c39a290242bdc9646f47b43f3aef6517d7e1ece6556f5042c2b904cb76daaa",
+  "src/solids.py": "845479cc3fe0bbdca094f01fe5aa91317986b90fb3d4a26f1eb731c5ef495d83",
+  "src/worked.py": "e4727b67aa69327d1f70237ed28aa5595a8ec6ec7d24bf4875a7d3609c6efcec"
+ },
+ "method": "Selected game near controls. Canonical sorted compact JSON digest over material names, float32 position, normal and UV buffer SHA-256 and triangle counts, plus fit hashes where present. Compared replay151 final against slopes alone and then current shared code. Independent of TES runtime and grades. No source or far replay.",
+ "patchSHA256": "9a71eecb25e5253b4f5de0f14d00f293b83aa73179f14c0b56c25940dd2b6686",
+ "positions": {
+  "fixtures": 544,
+  "sha": "d305fb0e101f45415a46f729b4dfad5e833da7622cf08aac7153c6a2da7b635d"
+ }
+}

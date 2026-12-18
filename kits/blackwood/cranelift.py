@@ -5,24 +5,32 @@ from fabric import *
 from polish import circle
 from worked import _band,_perimeter,ferrule
 
+def compact(f):
+ return not f.lod and getattr(f,'profile','source')=='game'
+
 def axle(f,m,y,z,profile):
  with f.at(0,y,z,axes=np.array([[0.,0,1],[1.,0,0],[0.,1,0]])):
-  f.turn(m,0,0,profile,16)
+  f.turn(m,0,0,profile,16,game_error=.0024 if m in ('iron','bronze') else None)
 
 def shaft(f,m,x,u,y,z,r):
  axle(f,m,y,z,[(min(x,u),r),(max(x,u),r)])
 
 def wheel_band(f,x,y,z,inset,r,d):
- n=12 if f.lod else circle(r,24,'iron')
+ n=12 if f.lod else 32 if compact(f) else circle(r,24,'iron')
  e=min(.006,(r-inset)*.15)
  rows=[]
  for b,h in [(-d,r-e),(-d+e,r),(d-e,r),(d,r-e),(d,inset),(-d,inset),(-d,r-e)]:
   rows.append([(x+b,y+h*cos(t),z+h*sin(t)) for t in np.arange(n)*tau/n])
  f.loft('iron',rows,cap=False)
 
-def lead(f,path,diameter,material='cord',caps=False):
+def lead(f,path,diameter,material='cord',caps=False,*,running=False,closed=False,phase=0.):
+ if running:
+  from fibre_stock import running_line
+  n=8;caps=not closed
+  return running_line(f,path,.5*diameter,closed=closed,phase=phase)
  # Continuous section along the rope, including both sheave arcs.
  n=6 if f.lod else circle(.5*diameter,10,material)
+ if compact(f) and material=='iron':n=10
  angles=np.arange(n)*tau/n
  rings=[];path=np.asarray(path)
  ref=[0,0,1] if np.ptp(path[:,2])<1e-6 else [1,0,0]
@@ -30,6 +38,9 @@ def lead(f,path,diameter,material='cord',caps=False):
   t=unit(path[min(i+1,len(path)-1)]-path[max(i-1,0)])
   u=unit(np.cross(ref,t));v=np.cross(t,u)
   rings.append([p+.5*diameter*(cos(a)*u+sin(a)*v) for a in angles])
+ if compact(f) and material=='iron':
+  from polish import rolled_normals
+  rolled_normals(f,material,rings)
  edge=_perimeter(rings[0]);lo=0.
  for a,b in zip(rings,rings[1:]):
   hi=lo+math.dist(a[0],b[0])
@@ -70,27 +81,35 @@ def plinth(f):
       lip=h*(sin(pi*t)**.52)*r.uniform(.46,1.19)
       points.append([(a,y+.011,z-.008),(a,y-.004,z-.003),
                      (a,y-.006,z+.005+lip*.62),(a,y+.006,z+.011+lip)])
+     if compact(f):points=[points[i] for i in (0,3,8,12,15)]
      f.loft('splash',[p[::-1] for p in points])
      if z<.12:
       for q in range(8):
        a=x+r.uniform(-w,w)*.74
        v=r.uniform(.012,.036)
-       b('moss',a,y-.005,v,r.uniform(.006,.026),.009,r.uniform(.009,.031),.003)
+       width=r.uniform(.006,.026);height=r.uniform(.009,.031)
+       if compact(f):
+        # Preserve the two material-offset draws of each source tuft.
+        r.random();r.random()
+        if q%3:continue
+        f.slab('moss',[(a-width*.5,v-height*.5),(a+width*.5,v-height*.3),
+                      (a+width*.26,v+height*.5),(a-width*.34,v+height*.23)],y-.005,.009)
+       else:b('moss',a,y-.005,v,width,.009,height,.003)
    for x in (-.366,.359):
     b('iron',x,-.78,.923,.127,.224,.078,.012)
-    f.turn('bronze',x,-.781,[(.973,.045),(1.01,.039)],8)
+    f.turn('bronze',x,-.781,[(.973,.045),(1.01,.039)],8,game_error=.0019)
     for z,d,y in ((.704,.067,-.897),(.78,.11,-.928)):
      for offset in (-.019,.021):
       thin=r.uniform(.003,.009);u=x+offset
       f.slab('smoked',[(u-thin,z+.027),(u+thin,z+.015),(u+.013,z+d),(u-.016,z+d)],y,.008)
 
-def hoist(f):
+def hoist(f,*,joined=False):
  plinth(f);y=.341;z=1.597
  shaft(f,'oak',-.516,.516,y,z,.264)
  shaft(f,'iron',-.888,.953,y,z,.071)
  if f.lod:
   shaft(f,'cord',-.394,.394,y,z,.322)
- else:
+ elif not joined:
   # Twelve full wraps. The active end comes off the upper inboard tangent.
   count=12*circle(.312,24,'cord')
   lead(f,[(-.372+.744*t,y+.294*cos(12*tau*t),z+.294*sin(12*tau*t)) for t in np.arange(count+1)/count],.062)
@@ -105,7 +124,7 @@ def hoist(f):
    f.box('drift',s*.607,0,1.003,.219,1.464,.094,.011)
    for v in (-.626,.617):
     f.box('iron',s*.607,v,1.041,.254,.163,.088,.008)
-    f.turn('bronze',s*.607,v,[(1.063,.046),(1.111,.039)],8)
+    f.turn('bronze',s*.607,v,[(1.063,.046),(1.111,.039)],8,game_error=.0019)
   shaft(f,'iron',x-s*.082,x+s*.091,y,z,.135)
   shaft(f,'bronze',s*.684,s*.727,y,z,.117)
   shaft(f,'iron',s*.756,s*.816,y,z,.09)
@@ -129,7 +148,11 @@ def hoist(f):
  axle(f,'oak',y,2.003,[(.83,.046),(.95,.061),(1.103,.051),(1.18,.074),(1.2,.064)])
  shaft(f,'bronze',1.191,1.221,y,2.003,.036)
 
-def pin(f,y,z,r,span):
+def pin(f,y,z,r,span,*,cheek=None):
+ # The 31 mm bronze retainer overlaps the through shaft by 13 mm.
+ # Seat its back 5 mm into the actual outer plate, never leave an
+ # exposed stretch of plain shank between retainer and shoulder.
+ if compact(f) and cheek is not None:span=cheek+.008
  shaft(f,'iron',-span,span,y,z,r)
  if not f.lod:
   for s in (-1,1):shaft(f,'bronze',s*(span-.013),s*(span+.018),y,z,r*.832)
@@ -149,15 +172,15 @@ def block(f,y,z,drop=False):
    f.box('iron',x,y,z,.083,.476,.445,.021)
   shaft(f,'bronze',x,x+s*(.071 if drop else .056),y,z,.145)
   shaft(f,'iron',s*.075,x,y,z,.096)
- pin(f,y,z,.104,.239 if drop else .301)
- if drop:pin(f,y,z-.314,.069,.232)
+ pin(f,y,z,.104,.239 if drop else .301,cheek=.2145 if drop else .269)
+ if drop:pin(f,y,z-.314,.069,.232,cheek=.2145)
  else:
   for j in (-1,1):
    for s in (-1,1):
     for t in (-1,1):
      shaft(f,'bronze',s*.231,s*.276,y+.161*j,z+.145*t,.031)
 
-def sheave(f,reach=4.65,drop=4.27):
+def sheave(f,reach=4.65,drop=4.27,*,joined=False):
  # One continuous line from the drum, around two fixed sheaves and the
  # travelling block, returning to its dead end under the outboard arm.
  if not 4.25<=reach<=5.35 or not 3.21<=drop<=5.11:raise ValueError('outside the lifting frame')
@@ -165,29 +188,41 @@ def sheave(f,reach=4.65,drop=4.27):
  for Y,Z in ((heel,h),(-reach,H)):block(f,Y,Z)
  block(f,-reach,drop,True)
  def arc(y,z,a,b):
-  for t in np.linspace(a,b,7 if f.lod else 25):
+  for t in np.linspace(a,b,7 if f.lod else ceil((b-a)/.2)+1 if joined else 25):
    yield (0,y+.223*cos(t),z+.223*sin(t))
- lead(f,[(.372,.635,1.597),*arc(heel,h,0,pi/2-u),*arc(-reach,H,pi/2-u,pi),*arc(-reach,drop,pi,2*pi),(0,-reach+.223,H-.702)],.062)
+ path=[(.372,.635,1.597),*arc(heel,h,0,pi/2-u),*arc(-reach,H,pi/2-u,pi),*arc(-reach,drop,pi,2*pi),(0,-reach+.223,H-.702)]
+ if joined:
+  # Twelve full turns, continuous and uncapped where the rope departs.
+  # Reuse the final tangent as the first station of the loaded run.
+  count=12*22
+  drum=[(-.372+.744*t,.341+.294*cos(12*tau*t),1.597+.294*sin(12*tau*t)) for t in np.arange(count)/count]
+  # The buried tail emerges tangentially from the barrel. Fair the
+  # fleet angle into the 72 mm throat of the heel sheave.
+  tail=[(-.374,.541,1.521),(-.373,.587,1.538),(-.372,.619,1.562)]
+  path[1:1]=[(.025,.635,h-.376),(.004,.635,h-.16)]
+  lead(f,tail+drum+path,.062,running=True)
+ else:lead(f,path,.062)
  for s in [-1,1]:
   # Strap from each side across the heel and outboard end of the timber.
   for y,z,dy in [(heel,h,-.581),(-reach,H,.678)]:
    f.beam('iron',(s*.208,y,z),(s*.208,y+dy,z-.435-dy*slope),.084,.248,.009)
-   if s<0:pin(f,y+dy,z-.435-dy*slope,.069,.264)
+   if s<0:pin(f,y+dy,z-.435-dy*slope,.069,.264,cheek=.25)
   f.beam('iron',(s*.084,-reach+.223,H-.711),(s*.084,-reach+.531,H-.548),.045,.073,.004)
- pin(f,-reach+.223,H-.702,.049,.129)
+ pin(f,-reach+.223,H-.702,.049,.129,cheek=.1065)
  if not f.lod:
   for v in (0,.052,.104):f.turn('cord',0,-reach+.223,[(H-.905+v,.047),(H-.857+v,.046)],7)
  # Swivel shank and return curl in the side view. A bronze keeper on the pin.
- f.turn('iron',0,-reach,[(drop-.568,.071),(drop-.545,.097),(drop-.482,.099),(drop-.441,.053),(drop-.308,.052)],10)
- f.turn('bronze',0,-reach,[(drop-.461,.071),(drop-.428,.074)],8)
+ f.turn('iron',0,-reach,[(drop-.568,.071),(drop-.545,.097),(drop-.482,.099),(drop-.441,.053),(drop-.308,.052)],10,game_error=.002)
+ f.turn('bronze',0,-reach,[(drop-.461,.071),(drop-.428,.074)],8,game_error=.002)
  pts=[(0,-reach,drop-.508)]
- for a in np.linspace(.16,1.666*pi,19 if f.lod else 52):
+ for a in np.linspace(.16,1.666*pi,19 if f.lod else 25 if compact(f) else 52):
   pts.append((0,-reach-.178*sin(a),drop-.697+.176*cos(a)))
  lead(f,pts,.082,'iron',True)
 
 def davit(f,reach=4.65,drop=4.27):
- hoist(f)
- sheave(f,reach,drop)
+ joined=compact(f)
+ hoist(f,joined=joined)
+ sheave(f,reach,drop,joined=joined)
  beam=f.beam
  # The drum sits clear of the post. Two cheek braces and through bolts
  # carry its opposite load back down to the plinth.
@@ -197,26 +232,27 @@ def davit(f,reach=4.65,drop=4.27):
   f.box('iron',.197*s,-.423,2.235,.098,.301,.284,.013)
  def arm(y):return 4.545+.36*(.412-y)
  end=-reach+.398
- beam('drift',(0,.401,arm(.401)),(0,end,arm(end)),.35,.424,.027)
+ beam('drift',(0,.401,arm(.401)),(0,end,arm(end)),.35,.424,.027,exposed='crosscut')
  v=-reach+1.061
  beam('drift',(0,-.462,1.81),(0,v,arm(v)-.076),.311,.357,.023)
  for z in [1.136,1.892,2.249,4.729,4.966]:
-  ferrule(f,0,-.423,z,.436,.153)
-  pin(f,-.423,z,.056,.264)
+  ferrule(f,0,-.423,z,.436,.153,game_error=.0024)
+  pin(f,-.423,z,.056,.264,cheek=.218+.158*.153)
  for y in (v,-reach+.615,-1.092,.126):
   q=atan2(-.36,1);c,t=cos(q),sin(q)
   # The wrap is turned about the length of the arm, not around vertical.
   with f.at(0,y,arm(y),axes=np.array([[1.,0,0],[0,t,c],[0,-c,t]])):
    f.box('iron',0,0,0,.392,.466,.184,.009)
-  pin(f,y,arm(y),.049,.246)
+  pin(f,y,arm(y),.049,.246,cheek=.196)
  # Close, square seizings around the upright foot of the diagonal.
  if not f.lod:
   for k in range(6):
    pts=[];z=2.402+k*.049
    for j in range(4):
     a=j*pi/2
-    for t in np.linspace(a,a+pi/2,6):
+    for t in np.linspace(a,a+pi/2,4 if joined else 6):
      pts.append((.17*cos(a)-.17*sin(a)+.065*cos(t),-.423+.17*sin(a)+.17*cos(a)+.065*sin(t),z))
-   lead(f,[pts[-1],*pts,pts[0]],.049)
+   if joined:lead(f,[*pts,pts[0]],.049,running=True,closed=True,phase=.049*k)
+   else:lead(f,[pts[-1],*pts,pts[0]],.049)
  f.socket('hook',0,-reach,drop-.855)
  f.socket('crank',1.162,.341,2.003)

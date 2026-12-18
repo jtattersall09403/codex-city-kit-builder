@@ -1,28 +1,173 @@
 {
- "authority": "Measurement only. No change of score, acceptance, tested status or scope.",
- "changedInputs": {
-  "src/worked.py": "17d914c87b15a1e752fed7730cbc45ed84cd84e6d99cb8063bff6f2a3692028e"
+ "authority": "Measurements only. No acceptance, score or gameplay claim. These are selected physical probes.",
+ "changedTimberMetrics": {
+  "GalleryBay": {
+   "drift": {
+    "after": [
+     616,
+     "aeac5025906ce4c3e893caba198cbbd3bdae2d588028a80459272451e2bf3776"
+    ],
+    "before": [
+     616,
+     "df61242eca55c0a3a938b11a5ff1fa7564f3232dbaa3d36e81f830bf1307027d"
+    ],
+    "newMetrics": {
+     "folds": 0,
+     "minNormalDot": 0.7474585296492937,
+     "outOfScale": 0,
+     "over2": 0,
+     "uvAnisotropyMax": 1.2783917693741726
+    },
+    "normal": [
+     1512,
+     37.40767071216949
+    ],
+    "oldMetrics": {
+     "folds": 0,
+     "minNormalDot": 0.7799178232869614,
+     "outOfScale": 27,
+     "over2": 5,
+     "uvAnisotropyMax": 2.884885006511391
+    },
+    "position": [
+     528,
+     0.2928784466062412
+    ],
+    "uv": [
+     176,
+     10.69277212023735
+    ]
+   },
+   "oak": {
+    "after": [
+     3892,
+     "1a18fe882e66d63a5a24a5002b43a22c5a17830c4ce7e04b0094473c148a4517"
+    ],
+    "before": [
+     3892,
+     "50a24ad23dc8663230f6379464d02b8935a566c641403e24860c6eeae40c92c1"
+    ],
+    "newMetrics": {
+     "folds": 0,
+     "minNormalDot": 0.7334962803111259,
+     "outOfScale": 291,
+     "over2": 82,
+     "uvAnisotropyMax": 4.417404445665788
+    },
+    "normal": [
+     1079,
+     36.71715841926655
+    ],
+    "oldMetrics": {
+     "folds": 0,
+     "minNormalDot": 0.7334962803111259,
+     "outOfScale": 310,
+     "over2": 88,
+     "uvAnisotropyMax": 4.417404445665788
+    },
+    "position": [
+     376,
+     0.5457116525178269
+    ],
+    "uv": [
+     128,
+     16.634501218795776
+    ]
+   }
+  },
+  "Haunch": {},
+  "Home21": {
+   "oak": {
+    "after": [
+     129,
+     "e99e3561f3752d01458be49cc5de3aa162fd1b44213bf058c0e3cb8fad5e4bdb"
+    ],
+    "before": [
+     129,
+     "d350e724c544d1502b227a3ec68e2c7ff3a4e69a9ed168336dcd831739b856b5"
+    ],
+    "newMetrics": {
+     "folds": 0,
+     "minNormalDot": 0.8793139220989641,
+     "outOfScale": 48,
+     "over2": 41,
+     "uvAnisotropyMax": 25.54803905372411
+    },
+    "normal": [
+     142,
+     26.404712034324334
+    ],
+    "oldMetrics": {
+     "folds": 0,
+     "minNormalDot": 0.8793139220989641,
+     "outOfScale": 49,
+     "over2": 41,
+     "uvAnisotropyMax": 25.54803905372411
+    },
+    "position": [
+     36,
+     0.1288554424986184
+    ],
+    "uv": [
+     16,
+     3.9738017320632935
+    ]
+   }
+  }
  },
- "context": {
-  "archivedSHA256": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
-  "cases": 56,
-  "currentSHA256": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
-  "finishControls": 8,
-  "olderInputsSHA256": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
-  "probeSHA256": "c9a853e5475a6035a7f2cba416cf8cc606bfd3702eb2d52d20d9af3acb23ef59"
+ "companionProbeSHA256": {
+  "bearing151.py": "4983093d131835d2825d4041aab497b3bb93503c313085c476458d9fd18eec29",
+  "check.py": "387110a510f4a2354c281c76075005e49b899e4f139889261b1f2aa8ff3a76cc",
+  "diagnostics.py": "e5e5a8094d870a3cdb1e1df0b572621d668f28f2269110db4448ee7eb82464be",
+  "equiv.py": "c9a853e5475a6035a7f2cba416cf8cc606bfd3702eb2d52d20d9af3acb23ef59",
+  "fixture.py": "d190124aa94e163d04084afa8ff042cec1621dfd7efcb180840cdb24f9f80a0e",
+  "incidental.py": "e845774b707d5e0586c0e6b5e671a5b5590249f32b43fb5a75408953d4c96d25",
+  "light151.py": "47b3744562d185ada08570a3c66bef19ed4cc61685263a7879b9daef639ddbd5",
+  "outlines.py": "49dcf31a45ff3d53900e2cd7248a7a955c00e1918dec40d6f34d47cd11c95c12",
+  "package151.py": "d273e90f467b173cb97b85ed865be2727ecd058e1406b379958d6b8160b15731",
+  "paired.py": "7932f1b847cffc564e79cf6a01404fc6149fd8b4b46da172e7a8f6ecab50ebb9",
+  "probe.py": "e9ac5d6cf95a21acb3c2bb548c2d13aeb9a9c8ff9a7055b2e5f4c17feb5aa710"
  },
  "currentInputs": {
   "src/carpenter.py": "b8fdea9a7f12a6dd0bca0e5d546c2dcb72466fd52d63e7e9cc1e01fdf3b7f4a4",
   "src/homestead.py": "210d373133c8d976f8b8a0963e1046869af0589b4e455214ac0196dccbe1770f",
   "src/relief.py": "a0ba5fb444ba2384fe0ecdbbff90f8f31c247ff95ca0c350920ca97595ab0241",
   "src/seat.py": "32686e28e18258a35c1eedf34de9a413d976fd92cddf9fca6faf347e6b3ab3ac",
-  "src/worked.py": "17d914c87b15a1e752fed7730cbc45ed84cd84e6d99cb8063bff6f2a3692028e"
+  "src/worked.py": "5c373ad81b35e8a3ed677d9efa32e1f0dd7f80f98ba6b31164611b5221e35826"
+ },
+ "directChange": {
+  "src/worked.py": [
+   "17d914c87b15a1e752fed7730cbc45ed84cd84e6d99cb8063bff6f2a3692028e",
+   "5c373ad81b35e8a3ed677d9efa32e1f0dd7f80f98ba6b31164611b5221e35826"
+  ]
  },
  "family": "L1-04",
- "matchingOutputs": {
+ "fixture": {
   "GalleryBay:game:0": {
+   "changed": {
+    "drift": [
+     [
+      616,
+      "df61242eca55c0a3a938b11a5ff1fa7564f3232dbaa3d36e81f830bf1307027d"
+     ],
+     [
+      616,
+      "aeac5025906ce4c3e893caba198cbbd3bdae2d588028a80459272451e2bf3776"
+     ]
+    ],
+    "oak": [
+     [
+      3892,
+      "50a24ad23dc8663230f6379464d02b8935a566c641403e24860c6eeae40c92c1"
+     ],
+     [
+      3892,
+      "1a18fe882e66d63a5a24a5002b43a22c5a17830c4ce7e04b0094473c148a4517"
+     ]
+    ]
+   },
    "fit": "8a298a2c5179f792d7b3b6505b53727562a17dcf13d44ed8d8043a8c9750e84e",
-   "groups": {
+   "identical": {
     "bronze": [
      240,
      "a957e68e7c28e901e99556e682dd26125a60bda1be5181874700296d329efec2"
@@ -31,10 +176,6 @@
      1773,
      "981072cebf393c3f3cc18d9da4618606ce9f97f81b819d5263a096de60346f35"
     ],
-    "drift": [
-     616,
-     "df61242eca55c0a3a938b11a5ff1fa7564f3232dbaa3d36e81f830bf1307027d"
-    ],
     "endgrain": [
      589,
      "9338de4d70babf9b98012aaa54712cdf410ae2d2482f5791dae7e5bcd8f18c1b"
@@ -42,16 +183,13 @@
     "iron": [
      1120,
      "6a9c29516e2d67cb6d20293efc4cc2ca245cb0ebb2a75e6d8954e15283f509f2"
-    ],
-    "oak": [
-     3892,
-     "50a24ad23dc8663230f6379464d02b8935a566c641403e24860c6eeae40c92c1"
     ]
    }
   },
   "GalleryBay:game:1": {
+   "changed": {},
    "fit": "8a298a2c5179f792d7b3b6505b53727562a17dcf13d44ed8d8043a8c9750e84e",
-   "groups": {
+   "identical": {
     "bronze": [
      64,
      "aac6d316f90febaf4cf63a705e687f66255e18181fe25af02ad6b90543fa0713"
@@ -71,8 +209,9 @@
    }
   },
   "GalleryBay:source:0": {
+   "changed": {},
    "fit": "8a298a2c5179f792d7b3b6505b53727562a17dcf13d44ed8d8043a8c9750e84e",
-   "groups": {
+   "identical": {
     "bronze": [
      240,
      "55b0612032f336d69bdb945cd2bfabaefb618fde330c27074d62f7cbc9a75545"
@@ -100,8 +239,9 @@
    }
   },
   "GalleryBay:source:1": {
+   "changed": {},
    "fit": "8a298a2c5179f792d7b3b6505b53727562a17dcf13d44ed8d8043a8c9750e84e",
-   "groups": {
+   "identical": {
     "bronze": [
      64,
      "aac6d316f90febaf4cf63a705e687f66255e18181fe25af02ad6b90543fa0713"
@@ -121,8 +261,9 @@
    }
   },
   "Haunch:game:0": {
+   "changed": {},
    "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
-   "groups": {
+   "identical": {
     "cedar": [
      182,
      "a4cee13e9d22a1471f43cac2dd8f5b659d0081d4fd50ef58f66c5a8313e24d55"
@@ -138,8 +279,9 @@
    }
   },
   "Haunch:game:1": {
+   "changed": {},
    "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
-   "groups": {
+   "identical": {
     "oak": [
      52,
      "09420420294fc9e988494a489a7815b95a9386dd30e6cc49a85184c6b5f141a0"
@@ -147,8 +289,9 @@
    }
   },
   "Haunch:source:0": {
+   "changed": {},
    "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
-   "groups": {
+   "identical": {
     "cedar": [
      1119,
      "89e4aba9b9f3de61bb2d4f5b141bac6296e65caae5200f1578c7c317707b3106"
@@ -164,8 +307,9 @@
    }
   },
   "Haunch:source:1": {
+   "changed": {},
    "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
-   "groups": {
+   "identical": {
     "oak": [
      52,
      "09420420294fc9e988494a489a7815b95a9386dd30e6cc49a85184c6b5f141a0"
@@ -173,8 +317,20 @@
    }
   },
   "Home21:game:0": {
+   "changed": {
+    "oak": [
+     [
+      129,
+      "d350e724c544d1502b227a3ec68e2c7ff3a4e69a9ed168336dcd831739b856b5"
+     ],
+     [
+      129,
+      "e99e3561f3752d01458be49cc5de3aa162fd1b44213bf058c0e3cb8fad5e4bdb"
+     ]
+    ]
+   },
    "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
-   "groups": {
+   "identical": {
     "cedar": [
      8,
      "a2554b9869e2000a41f01f33ef1a4e73244f06d5a8070cd77e432d6a9f390742"
@@ -187,10 +343,6 @@
      384,
      "1d83609baa08ea1adea6a9b8b542e668b3cef3cdfb4cdedaea12caa683319855"
     ],
-    "oak": [
-     129,
-     "d350e724c544d1502b227a3ec68e2c7ff3a4e69a9ed168336dcd831739b856b5"
-    ],
     "patina": [
      160,
      "b9281d3d039dc97697743ebf1ad84881154e68eea9c9f698d0a9615e4126219e"
@@ -198,8 +350,9 @@
    }
   },
   "Home21:game:1": {
+   "changed": {},
    "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
-   "groups": {
+   "identical": {
     "cedar": [
      8,
      "acdc7f264bf5b09c7e743569943bd837a10a3445d2854eff2ca4da1cb388e007"
@@ -219,8 +372,9 @@
    }
   },
   "Home21:source:0": {
+   "changed": {},
    "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
-   "groups": {
+   "identical": {
     "cedar": [
      168,
      "9eb6cfd845907c1cdd4b259e7274c1dad483857fe43bfc05571e4bfa98bafff5"
@@ -244,8 +398,9 @@
    }
   },
   "Home21:source:1": {
+   "changed": {},
    "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
-   "groups": {
+   "identical": {
     "cedar": [
      8,
      "acdc7f264bf5b09c7e743569943bd837a10a3445d2854eff2ca4da1cb388e007"
@@ -265,8 +420,148 @@
    }
   }
  },
- "method": "Repeated the reviewed check142 fixture in separate Python processes on the frozen source and with the reviewed worked.py, fabric.py, finish.py, kit.py and fittings.py restored. Full packed material buffers and serialized hull/socket hashes match on every cut in all three reports. The eight specular mask and response controls also match. The long exposed roof timber branch is outside this check.",
- "priorReplaysRetained": [],
+ "fixtureSHA256": {
+  "cordsame.json": "03a2613cc05b092515920e3bde41ca985d618b0958376cd2893c1a5cbf75f272",
+  "gameSeat.npz": "4eda80e8a43709ae84af3fe9ac3550a02fa481ce55e2ee10a8015a19ca48dd99",
+  "logs/after142.json": "eb53027ab1bc7ad600f3fe1bdcf1e661afe2d37c033937cef729f8adbc6f8fa4",
+  "logs/afterControl.json": "f564bba92f7c294b5c6d5b1b7a348e8cc0537e38c35355a568b479f47da94fff",
+  "logs/afterCuts.json": "92170431d9ced85350370f9edc7a85a03094399f7f16b1efdfac6d2b7977a0a3",
+  "logs/incidental.json": "997e606bc563acc9d19fab4f38dd26af89da3960a577f5cf4a42fc1cc9b235c1",
+  "logs/latest142.json": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
+  "logs/latestControl.json": "96e435e2c8495b27ca91a87d2ec01e08ada28fc8cd0928c8141a6957ef486e81",
+  "logs/latestCuts.json": "69bb3cb8aa143380ec3cd4a6784dc8676524f9f2ecdfa0b377999923f0f78baf",
+  "logs/light.json": "652a54096829e74f5a5c552fe0388c8c26dfff0f0ff81864d09663fc400dfcb9",
+  "logs/outline.json": "1b4dc95c3492d96642d84557b68a7cedc5aaae4b6ce44838419ddf35f35a439e",
+  "logs/quantified.json": "833bdbd8dfc8fcb6e93dcb1790d753f1ce311651bf7294caa2faa55b1ba8c7ae",
+  "logs/seat.json": "4fdf37cda91f93079d1e576cacea23679e8b5c65471e979c3e5714abdad802c6",
+  "sourceSeat.npz": "ac2cb44a904786a1bbb7abdc2ce4796e67e2d4c87bdfa00cfc89fff622f18cb1",
+  "work-snapshot.json": "226e1b42cf63d440f89e06c1de6742c7dec7f8e8a961b4985f63fb0a8bf659df"
+ },
+ "frames": {
+  "logs/GalleryBayRake.png": "134ed901dce4dd80fd0d742afa638b357aa7104614f994495defdb2bae57847b",
+  "logs/Home21In.png": "acd3ec2b442182ce9f9ab2ad2b19055f5081da7eb2a899851181288c131c5562",
+  "logs/Home21Out.png": "73b97707da37748bdd00b9412df224a8c3ff5ce88c4cb94717b1aa3a25091183"
+ },
+ "method": "Compare the earlier replay and the same probes with only the timber profile changed. Each pair records triangle count and SHA-256 over packed float32 xyz, normals and UV. Matching groups list one value for both samples. The fit digest covers hulls and sockets on each side. Material aliases are applied on registry builds.",
+ "notes": "Haunch matches. GalleryBay and the Home21 knee change at game near only. No flipped vertex normals introduced. The Home21 silhouette moves by at most one pixel in either close view and its distant comparison at seven times distance preserves both IoU values.",
+ "outline": {
+  "GalleryBay": {
+   "Rake": {
+    "after7x": {
+     "IoU": 0.91266,
+     "P99px": 1.2940916292849127,
+     "changedBoundaryPixels": 216,
+     "maxPx": 2.8284271247461903,
+     "pixelMAE": 0.0985595238095238
+    },
+    "afterFar": {
+     "IoU": 0.91654,
+     "P99px": 8.54400374531753,
+     "changedBoundaryPixels": 9968,
+     "maxPx": 23.0,
+     "pixelMAE": 3.7980625
+    },
+    "before7x": {
+     "IoU": 0.91266,
+     "P99px": 1.2940916292849127,
+     "changedBoundaryPixels": 216,
+     "maxPx": 2.8284271247461903,
+     "pixelMAE": 0.09855059523809524
+    },
+    "beforeAfter": {
+     "IoU": 1.0,
+     "P99px": 0.0,
+     "changedBoundaryPixels": 0,
+     "maxPx": 0.0,
+     "pixelMAE": 0.08505357142857142
+    },
+    "beforeFar": {
+     "IoU": 0.91654,
+     "P99px": 8.54400374531753,
+     "changedBoundaryPixels": 9968,
+     "maxPx": 23.0,
+     "pixelMAE": 3.8130208333333333
+    }
+   }
+  },
+  "Home21": {
+   "In": {
+    "after7x": {
+     "IoU": 0.98714,
+     "P99px": 0.0,
+     "changedBoundaryPixels": 14,
+     "maxPx": 1.0,
+     "pixelMAE": 0.061413690476190476
+    },
+    "afterFar": {
+     "IoU": 0.98012,
+     "P99px": 1.0,
+     "changedBoundaryPixels": 1098,
+     "maxPx": 2.8284271247461903,
+     "pixelMAE": 3.337235119047619
+    },
+    "before7x": {
+     "IoU": 0.98714,
+     "P99px": 0.0,
+     "changedBoundaryPixels": 14,
+     "maxPx": 1.0,
+     "pixelMAE": 0.06135714285714286
+    },
+    "beforeAfter": {
+     "IoU": 0.99994,
+     "P99px": 0.0,
+     "changedBoundaryPixels": 3,
+     "maxPx": 1.0,
+     "pixelMAE": 0.007571428571428572
+    },
+    "beforeFar": {
+     "IoU": 0.98007,
+     "P99px": 1.0,
+     "changedBoundaryPixels": 1101,
+     "maxPx": 2.8284271247461903,
+     "pixelMAE": 3.3335089285714288
+    }
+   },
+   "Out": {
+    "after7x": {
+     "IoU": 0.99224,
+     "P99px": 0.0,
+     "changedBoundaryPixels": 8,
+     "maxPx": 1.0,
+     "pixelMAE": 0.018151785714285714
+    },
+    "afterFar": {
+     "IoU": 0.9793,
+     "P99px": 1.0,
+     "changedBoundaryPixels": 1061,
+     "maxPx": 3.0,
+     "pixelMAE": 1.1366041666666666
+    },
+    "before7x": {
+     "IoU": 0.99224,
+     "P99px": 0.0,
+     "changedBoundaryPixels": 8,
+     "maxPx": 1.0,
+     "pixelMAE": 0.01817261904761905
+    },
+    "beforeAfter": {
+     "IoU": 0.9999,
+     "P99px": 0.0,
+     "changedBoundaryPixels": 5,
+     "maxPx": 1.0,
+     "pixelMAE": 0.005217261904761905
+    },
+    "beforeFar": {
+     "IoU": 0.9792,
+     "P99px": 1.0,
+     "changedBoundaryPixels": 1066,
+     "maxPx": 3.0,
+     "pixelMAE": 1.1415416666666667
+    }
+   }
+  }
+ },
+ "outlineMethod": "Fixed 800 by 420 first-hit perspective frames. Left is prior near, middle revised near, right revised distant at the same lens. Figures marked 7x repeat the comparison from seven times the eye distance. Lighting is a grey directional diagnostic.",
  "reviewReceipt": "5745078805b950512f8f15840dee6e5ba1733d365cce26c3b4c51fafdc3a8dd4",
  "reviewedInputs": {
   "src/carpenter.py": "b8fdea9a7f12a6dd0bca0e5d546c2dcb72466fd52d63e7e9cc1e01fdf3b7f4a4",
@@ -275,6 +570,11 @@
   "src/seat.py": "32686e28e18258a35c1eedf34de9a413d976fd92cddf9fca6faf347e6b3ab3ac",
   "src/worked.py": "70334363c901f02154a6468a70b9af960f636a5476636ba79ebb305c09ab0767"
  },
+ "sampledRegistryPositions": {
+  "fixtures": 544,
+  "sha": "d305fb0e101f45415a46f729b4dfad5e833da7622cf08aac7153c6a2da7b635d"
+ },
  "scope": "250303b108634fe6e1d192abfedd64445ffdefa0e3cb61311813ec89681aba64",
- "snapshotManifest": "d94a96cefa475325c4e5a1ffefd57b7c9330cf39bcd1c37bcb7d070b2920439c"
+ "snapshotSHA256": "a380a3398a08962b8f4df3353d7769103dc278f07d6c6225cb8c263914acde6e",
+ "units": "Position in mm, normal rotation in degrees, UV shift in material mm. Each gives changed vertex rows and maximum. Shape uses the singular values of triangle Jacobians following half-precision UV packing. Count stretch above 2 and principal scales below 0.65 or above 1/0.65 times repeat. Folds count nonpositive vertex to geometric normal agreement."
 }

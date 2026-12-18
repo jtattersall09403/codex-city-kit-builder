@@ -1,0 +1,188 @@
+{
+ "method": "Near game stock. Eight overhead directions per piece plus matching local and context cameras. Direct triangles after reduction. Cross sections at 1701 stations along 2.78 m runs. Seam depth over 22 mm transects every 0.125 mm at 171 stations. Crosscut probe over WatchRoof rafter on x=1.6 m samples 325 by 241 positions. Cedar V direction after SSE half packing against the eave on exposed front-facing members with run above 0.47 m. Sky and ambient in CPU diagnostic lens. No engine lighting or acceptance implied.",
+ "measure": {
+  "WatchRoof": {
+   "checked": 291,
+   "angles": [
+    0.1387715295371674,
+    0.2641255039652997,
+    0.5557299776693349
+   ],
+   "scale": [
+    0.9074330856817437,
+    0.9100662104041354,
+    0.9126861324557769
+   ],
+   "before": "9421bff099bfa07ee0ccab2a8e85f908760f03b3887bfce499def7e3938763f3",
+   "after": "45192abc9d40d4d0aaf1f16627f5153781f1d90a0fce9b79f27d831a39e20995",
+   "beforeTris": 71455,
+   "afterTris": 72842,
+   "delta": 1387,
+   "owner": "40b2857cedf3e03952a7c4421ecf9714a3d11e1daecb8edbf3292eaab0c4438a",
+   "materialDelta": {
+    "oak": -11,
+    "cedar": 1398,
+    "drift": 0
+   },
+   "silhouette": {
+    "originalHits": 96921,
+    "added": 0,
+    "lost": 0,
+    "changedDepthOverOneMM": 21
+   },
+   "uvArea": 0.004933774471282959,
+   "UVstretch": [
+    1.1201845623269637,
+    1.195140656774876,
+    1.386508636400508
+   ],
+   "lodIdentical": true,
+   "socketsHullsRandomIdentical": true
+  },
+  "Belvedere": {
+   "checked": 99,
+   "angles": [
+    0.12709526161732773,
+    0.4406494612299797,
+    0.596835555334552
+   ],
+   "scale": [
+    0.9063376497240188,
+    0.9103341742390239,
+    0.9119790057705476
+   ],
+   "before": "1b6dd583998cd195e3dc3d99033852904ee95d79670d4110885e1d74289da03f",
+   "after": "06f72c9456cd1520c116de0851f4d59e8485a0f9b826aae4fdfca01554376e80",
+   "beforeTris": 66669,
+   "afterTris": 67713,
+   "delta": 1044,
+   "owner": "660517ff9482f332c3b9ef1242d58057a3b1f38e4331b63f3f16e9344d532842",
+   "materialDelta": {
+    "cedar": 708,
+    "endgrain": 336
+   },
+   "silhouette": {
+    "originalHits": 128692,
+    "added": 0,
+    "lost": 0,
+    "changedDepthOverOneMM": 0
+   },
+   "uvArea": 0.0005297660827636719,
+   "UVstretch": [
+    1.1331961844422902,
+    1.1878035305485402,
+    1.2927328371550404
+   ],
+   "lodIdentical": true,
+   "socketsHullsRandomIdentical": true
+  }
+ },
+ "baseline": "scan153/game.db",
+ "closedControls": {
+  "Hip11x3": {
+   "mesh": "cca19712a360c38edad67be65528215f5b139baacb3d9c16335e887c1693662f",
+   "faces": 158384,
+   "owners": "266751cc707bd49fcf59e70f5b2b6b8b2b7c906054661c10d363056407d8b6b7",
+   "uses": 1
+  },
+  "Hip1x2": {
+   "mesh": "151dd6c48d856f37d8d771dc51fec1e7d76d9588ec88a0926d9659f6cce7e0d0",
+   "faces": 25203,
+   "owners": "d189444ff38b7aafac85bc581a3808c0f48432030833d24d982629b579fe2da4",
+   "uses": 2
+  },
+  "Hip2x2": {
+   "mesh": "b4ef8cef023f2c83ece5361c5dbd062da615bbd97e9ed54ad0229c86bfeaaed8",
+   "faces": 37241,
+   "owners": "b2e553635a8882e6838b0bea331ef9f91d61d8f7e8458ac2fa7db652ead20357",
+   "uses": 1
+  },
+  "Hip3x2": {
+   "mesh": "1fc022190553ae7d613c2512ef28a61371647083f7ecc0f07b9a0f9c3c6f2984",
+   "faces": 46739,
+   "owners": "8f592fe4676f55c7d3be0efe482a945bd4a2d85cc23ff1594de3da8ad9076b78",
+   "uses": 2
+  },
+  "Hip3x3": {
+   "mesh": "be53eb522c02ce3ff08ca715d71868af5913bba4216bdae71b8543f8052e49f9",
+   "faces": 61111,
+   "owners": "4989676ffd0ccb4856915fe93523059f5dc3c54f766fe5fc8cac75d074f87f7b",
+   "uses": 1
+  },
+  "Hip5x3": {
+   "mesh": "d4e86558ca6155c6a6067fab46f998de22c6292635917f29b9b1247a9f37d48a",
+   "faces": 85891,
+   "owners": "6fac03e7f95155a388968b1bc13874994ebc541c8fc6fc0c05da617e88d1956e",
+   "uses": 1
+  },
+  "Hip8x3": {
+   "mesh": "378086e60c8cf3e49a0e8e5232f720828d67ca193b89fe697651a528e3e998e0",
+   "faces": 121626,
+   "owners": "f1d26472e325a753dbd22b706d9fe0d3ef1bce73bc654f4bfc556db113b9955a",
+   "uses": 1
+  }
+ },
+ "files": {
+  "sparse/WatchRoof/grain.json": "32045c785dd571d6770a05320b239af9c0a6f1ee8164f140ef599b909ef7f3d5",
+  "sparse/Belvedere/grain.json": "7edd13f082697d6cc0b9a407edfc2956843ca54dc41fcd3d16b0180b6d5fbedb",
+  "sparse/Proof.jpg": "ca2598cef0ac740bc5070f160ea1dda5bc5492d9e7a745c11b07361a0f1b2fb8",
+  "sparse/regression.log": "9975bd1732110d5a83eff7029291c3476412b3059c2f92d2862aa0299c59ecb2",
+  "sparse/loftboards.py": "ad4b875767e631b94633be2d9c67574d1946f0b22d0af8a8a1cd47df268cb458",
+  "sparse/watchwalk.py": "77d6650301ca95253a49c39af2e2f885664901beaa52158a0b2d26999d6af324",
+  "sparse/test_loftboards.py": "a5070cb4af28e1baff25cbcefc53be3b8172fca9970ef202f0a1fb6fcd30b338",
+  "tail.patch": "f30f799ebdedc5b88235cc39cef2fc7034d4924a5c8e8941723641c1ea5cd50f",
+  "sparse.test.patch": "141d46fbcb359732df158769e0254e9cd36176eaadb09868ca496004cf352d54",
+  "sparse_probe.py": "bc983fc704c14d262c1699a232b69f4bd4c5236fdac50752a35c79ef8e89ef12",
+  "finalsparse.py": "cc700c5f4237d6ed46e519b1fb5c729a233e1f0c2e95a4e5cbfab9725185d627",
+  "trial/stock_surfaces.py": "7a9ff76cc0e0b296da4d0e89ae2d66616ebd7324c00bd1ba354c40b75f93ca5d",
+  "trial/roofing.py": "4580665189659d387de5f85d899cd8c8f90e50791d76ac65951d20d5d56654a5",
+  "trial/kit.py": "a2eb282afaf4759a8c3eb238b426bd669f1828c5402befa9a15569340064ba31"
+ },
+ "cameras": {
+  "WatchRoof-sparse-outer": {
+   "camera": "watchwalk Harbour stair",
+   "sheetBefore": 0,
+   "sheetAfter": 0,
+   "allReverseBefore": 120,
+   "allReverseAfter": 0,
+   "before": "f5e1dd69145aeddec0b1321c5afe59822483f343d3e1e5c0ff8cd83d46886d59",
+   "after": "cf70ca84b08fb8db2bb653e41516886d76ae510a12a9ca2158396074e146fca4"
+  },
+  "WatchRoof-sparse-inboard": {
+   "camera": "watchwalk Water watch",
+   "sheetBefore": 163380,
+   "sheetAfter": 1001,
+   "allReverseBefore": 0,
+   "allReverseAfter": 0,
+   "before": "b0d5e3a2f19f90e65b99fec370b9a9b501b1322c21e7986af0b96329f382853c",
+   "after": "2e5a365cab7b62eea00a215af86b9fddff3f60466d4abcaf9d2e1162a904976b"
+  },
+  "Belvedere-sparse-inboard-inspection": {
+   "camera": "local inspection",
+   "sheetBefore": 248832,
+   "sheetAfter": 1884,
+   "allReverseBefore": 0,
+   "allReverseAfter": 0,
+   "before": "4b03d6f5c5026bd2ad5e771c1b3747595d2fb77c56de2cbd71736a0ca0971300",
+   "after": "e11a1b5da9975afc928f1f1417dd73cb2b3706e692da0ad7789a251f5decd423"
+  },
+  "Belvedere-sparse-inboard": {
+   "camera": "road Blackwood Way",
+   "sheetBefore": 3306,
+   "sheetAfter": 52,
+   "allReverseBefore": 1,
+   "allReverseAfter": 1,
+   "before": "be87d80f50b191cdaac2356def617a55ec15dca5978da32aa44c2c8e4464bebe",
+   "after": "75871197ed81d40caf5cc672340ae72ea0f23cb325f02a536f97c4d7aaa9898d"
+  },
+  "Belvedere-sparse-outer": {
+   "camera": "road Blackwood Way",
+   "sheetBefore": 167,
+   "sheetAfter": 0,
+   "allReverseBefore": 0,
+   "allReverseAfter": 0,
+   "before": "148ef4883c4ea1dd200a29ccc428068fa851fcea169dea3f1e2d1972dca1d6b4",
+   "after": "58c0ecf3e9b0b1745d2628ba2ec8fec04073177791712fbfc5f8d75ccde62662"
+  }
+ }
+}

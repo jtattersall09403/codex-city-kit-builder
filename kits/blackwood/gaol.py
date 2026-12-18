@@ -506,13 +506,15 @@ def veil(f,u,w,y,b,t,m,seed):
   if i%3: f.box(m,x,y,a-.049,.054,.025,.056,.007)
 def runnel(f):
  B=f.box
+ from settled_flags import single
+ edge='splash' if f.lod else single('splash')
  for side in (-1,1):
   x=side*1.54
   for i in range(-4,5):
    y=.59*i
    B('basalt',x,y,.013,.408,.595,.048,.006)
    B('glaze',x,y,.039,.299,.588,.009)
-   for j in (-1,1):B('splash',x+j*.199,y,.039,.106,.585,.106,.009)
+   for j in (-1,1):B(edge,x+j*.199,y,.039,.106,.585,.106,.009)
    if side==1 and abs(i)<=2:
     B('shadow',x,y,.042,.302,.581,.012)
     for j in range(7):B('iron',x,y+(j-3)*.084,.063,.336,.036,.041,.005)
@@ -521,12 +523,12 @@ def runnel(f):
   for i in (-1,1):
    with f.at(1.28*i,.334):
     B('shadow',0,.026,.203,.452,.048,.412)
-    with f.at(a=pi):f.arch('splash',0,-.071,.285,.226,.114,.156,11,.196)
-    for j in (-1,1):B('splash',j*.284,.08,.141,.114,.167,.29,.012)
+    with f.at(a=pi):f.arch(edge,0,-.071,.285,.226,.114,.156,11,.196)
+    for j in (-1,1):B(edge,j*.284,.08,.141,.114,.167,.29,.012)
     for j in range(-2,3):B('iron',j*.08,.071,.187,.025,.041,.434-.019*abs(j),.004)
     B('basalt',0,.485,.027,.39,.833,.05,.006)
     B('glaze',0,.482,.055,.321,.81,.012)
-    for j in (-1,1):B('splash',j*.19,.481,.049,.071,.823,.11,.008)
+    for j in (-1,1):B(edge,j*.19,.481,.049,.071,.823,.11,.008)
 def bricked(f):
  B=f.box
  B('shadow',0,.31,1.534,2.37,.095,2.51)

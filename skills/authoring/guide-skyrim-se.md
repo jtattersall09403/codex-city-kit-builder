@@ -43,7 +43,7 @@ Read `stock.json`, including projection decisions, transfer evidence, native dep
 
 Register a `stock_build.Projection` with its master keys, chart bake, finish metadata, replacement geometry for both levels and required contacts. Keep hulls and sockets from the master. Bake colour, tangent normals and roughness from the same registered surface. Check failed rays, reversed hits, chart padding and isolated misses at lips. Trace past the cut to the intended receiver. Restrict edge filling to a measured filtering margin. Check the rear, underside, grazing outline and stair descent through the distance switch.
 
-Only run `python src/stock_build.py ../Flight ProcessionBond --protected-stair ProcessionBond` after verifying continuous cheek, bed and back coverage at every use. This declares the supports to the compiler. Automatic selection keeps full stock without that declaration. Split mixed installations into distinct keys. Use `--no-projection` for a matched control. A registry audit of an ordinary stair does not measure a projected replacement.
+Inspect each flight from below, the hinge, open end and landing. Use `python src/stock_build.py ../Flight ProcessionBond --protected-stair ProcessionBond` only after verifying continuous cheek, bed and back coverage at every placement. This declares supports to the compiler. It does not measure them. Automatic selection retains full stock without a declaration. Split mixed installations into separate keys. Compare against `--no-projection`. A closed trial such as nosing.bedded still requires a measured placement test. Check positive lift, ray misses, headroom, wall overlap, tread collision, grain and contact through the switch.
 
 ## Bake and read every layer
 
@@ -64,12 +64,28 @@ python src/stock_pack.py ../source.db --profile source
 python src/stock_pack.py ../game.db --profile game --leafcards
 python src/stock_pack.py ../game.db --summary --out ../game.json
 python src/stock_risk.py ../risks.db --leafcards
-python src/stock_disposition.py ../risks.db --pack ../game.db --details ../queue.jsonl.gz > ../access.json
+python src/stock_disposition.py ../risks.db --pack ../game.db --details ../queue.jsonl.gz > ../disposition.json
+python src/stock_evidence.py --site . --scan .. --out ../baseline --detail --maps materials
+python src/stock_gallery.py ../baseline ../views --maps materials --leafcards
+python src/stock_evidence.py --site . --scan .. --out ../checked --detail --gallery ../views --maps materials
+python src/stock_groups.py ../checked --pack ../game.db > ../groups.json
+python src/stock_page.py ../views ../checked atlas/stock
 ~~~
+
+Freeze the source, review scripts, plans, survey and material register before starting. Work on a separate copy during a scan. Keep database names as shown. Use the same native map directory throughout, including cutout opacity. Inspect methods.csv, variants.csv and families.csv.gz. Distinguish surviving operations, repeated placements and distinct geometry. A family can contain many cuts. Match each image with its geometry, assignment order, scale, maps and pigment. Keep the individual originals beside the labelled sheets.
+
+Inspect stock.html from the served atlas. Review small features at the original framing and a closer lens on the same ray. Count front-facing target pixels and inspect the reverse separately. Trace alpha on camera, sky and direct-light rays. Check for visible support through transparent areas and accidental rear faces. For an unreachable witness review the largest remaining face on the same owner and check actual neighbours. Keep missed, masked, buried and exceptional families in the queue. Only a reviewer can determine whether a method and its placements pass.
 
 Check job coverage, missing keys, unmatched installed meshes and unassigned triangles before ranking. Preserve owner identity through relief, burial, scale and material splits. Rank placed cost by repetitions and compare unique geometry bytes separately. Verify any hidden face against its actual neighbours. A 150 mm clearance probe at the midpoint can miss an exposed end. Test several points along long edges and both incident faces. Keep distant coverage and masked surfaces separate.
 
-After export, run these from the repository root with the same absolute project path on `PYTHONPATH`. Substitute the actual registered origin in game units for the example local origin and supply real camera names.
+From the repository root, verify every native pair and mip under the current encoder. Use a separate report directory for each build. Continuous mode can stage and discard one pair at a time. Check decoded colour, normal angle, specular error, alpha coverage and highlight movement. Inspect worse outliers individually. A rolling survey cannot prove that the installation contains those bytes.
+
+~~~sh
+python tools/surface_survey.py work/Gideon work/report --continuous
+python tools/survey_check.py work/Gideon --reports work/report --require-current
+~~~
+
+After transfer repeat the check with `--require-installed`. From the repository root run the following with the same absolute project path on `PYTHONPATH`. Substitute the registered origin in game units and supply real camera names.
 
 ~~~sh
 python tools/sse_budget.py work/Gideon --anchor 0 0 --radius 2 --aspect 1.7777777778 --out work/budget
@@ -86,7 +102,9 @@ Read the saved SSE `BSFadeNode`, each `BSTriShape`, bounds, material paths and c
 
 For each simultaneous lighting state add `--lights scenario.json` to readback using a JSON array of point lights. Each entry needs a unique `id`, `pos` as three survey coordinates and effective `radius`, all distances in game units. Include neighbouring lights reaching into the scene. An omitted scenario leaves exposure unmeasured. Investigate more than four lights touching a shape. Vertex witnesses and oriented boxes bracket possible intersections. Check overlap at actor positions separately. Argonia observed up to six lights and four shadow casters at one spot across 63 interiors in `tools/places/interiors.py` lines 667–710. Use these as placement guidance. Verify shadow selection in motion. Inspect room bounds and portals from both sides. Window emission, light spill and time switching need separate game records and tests.
 
-Keep a separate build per profile. Fabric defaults to source unless explicitly selected. For a game trial export KIT_PROFILE=game before building any district, rooms or project variant. Record the profile in the receipt. Verify it by comparing emitted buffers. Setting this variable after baking cannot change an installed mesh. The standalone stock compiler enables masked leaves, and can select protected projections. The ordinary district transfer uses its own atlas and exporter. Treat each optional recipe as unintegrated until the exact shape, texture, alpha flags, holder and collision checks agree through the final transfer. Keep the opaque foliage comparison available.
+Give each build its own directory. Fabric defaults to source. For masked district and indoor stock set `export KIT_PROFILE=game KIT_LEAFCARDS=1` before construction. The standalone compiler enables cards by default. Keep an opaque comparison. Let leaf_transfer.py prepare the optional atlas and scoped registrations. Run finish.py, native_maps.py and the soil and atlas steps on the same build, then dds.py and native_maps.py --game. Run `python src/surface_bake.py --verify` before transfer. A valid DDS header can hide an outdated specular mask. Regenerate only the listed materials with the same bake tool. Verify that staged DDS checksums match both the survey and shifted project immediately before publication. Keep the separate alpha field and web cutout intact. Do not add leafcards to the permanent opaque index. Check the actual holder, collision, mip hashes, shader flags and decoded alpha on survey, shifted and soiled exports.
+
+Check the stream revision against the reader and writer. The stained path uses v3 linear corner RGB with the substrate texture paths. Verify redcedar on cedar with no additional resident texture pair. Verify soil multiplication and unchanged clean wood. Record the selected profile, hashes and effective options at emission. A protected standalone projection still needs its own assembly and transfer checks.
 
 For Gideon, follow `docs/argonia.md` through `python tools/city.py transfer`. The transfer produces a draft for integration. Verify the registered references, near collision and navmesh. Check each required `_lod_0.nif` candidate for alignment, coverage and absence of collision. Generate world LOD downstream. Test near and distant transitions, door loads, reloads, shadow flicker and traversal in Skyrim SE. Record hardware, save, shader stack, weather and camera path. Compare CPU and GPU frame times, high-percentile stalls and memory under travel, combat, foliage and actor load. Offline counts establish risk. Claim performance only from the tested runtime.
 

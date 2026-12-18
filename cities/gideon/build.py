@@ -41,9 +41,12 @@ def fit_defences(k,f):
    if k=="Throat":hull[0]*=1.228;hull[3]*=1.228
    hull[2],hull[5]=(lo+hi)/2,hi-lo
 def bake():
+ import leaf_transfer
+ with leaf_transfer.construction(json.loads(Path('materials/index.json').read_bytes())) as meta:
+  return _bake(meta)
+def _bake(meta):
  missing={r[0] for r in scene}-set(lib)
  if missing:raise ValueError('undefined parts '+str(missing))
- meta=json.load(open('materials/index.json'))
  if 'Land' not in lib:meta.pop('silt',None)
  options=Path('plans/finishes.json')
  finishes=json.loads(options.read_bytes()) if options.exists() and 'Land' in lib else {}
@@ -81,9 +84,14 @@ def bake():
  Path("survey/burial.json").write_text(json.dumps(reduction,indent=1))
  with open('inventory.csv','w') as w:
   t=csv.writer(w);t.writerow(['key','near','materials','proxies','count','far']);t.writerows(rows)
+ import finish
+ # Include logical carrier finishes for the district and linked rooms.
+ meta.update(finish.surfaces(meta,[m for m in finish.STAINS if finish.substrate(m) in meta]))
  (root/'city.json').write_text(json.dumps(dict(pieces=index,layout=scene,surfaces=meta),separators=(',',':')))
  print(len(scene),'instances',sum(r[1]*r[4] for r in rows),'near tris')
 if __name__=='__main__':
+ import os,leaf_transfer
+ if leaf_transfer.requested() and os.getenv('PROJECT_SITE')!='1':leaf_transfer.prepare()
  if 'row' in sys.argv:
   test()
   for x in [-3.2,0,3.2]:

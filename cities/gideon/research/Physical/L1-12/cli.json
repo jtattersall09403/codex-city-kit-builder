@@ -1,0 +1,89 @@
+{
+ "inputs": {
+  "dds.py": "92ea74144b7ed7fb2fd6f0311488d5d061fe0bfb82965dc09e878c79f9903fbe",
+  "normalblocks.cpp": "3bb80ce8b8aefb1fd932de6ab62970f12c59b7592f3800b502392dfcafd0f9b9",
+  "surface_bake.py": "af1f5bf470ed494eb2efa18d8ecad66c785555dc0dbca641ea91732e32d5f99b",
+  "finish.py": "780dabe2ba5da9b3aa473687c6383a6cc5f87089be2e61f334b17096ac9b02f1",
+  "bc3_audit.py": "dc5ce253fffa555dcd451f8a6294dc82ca776afb0491f13fca3b6846ef3041c5"
+ },
+ "bake": {
+  "exit": 0,
+  "stdout": "",
+  "stderr": "amber 2796344\namber_n 5592560\n"
+ },
+ "verify": {
+  "exit": 0,
+  "stdout": "{\"dds\":2,\"verified\":1}\n",
+  "stderr": ""
+ },
+ "map": {
+  "amber.dds": {
+   "alpha": "none",
+   "fileBytes": 2796344,
+   "fingerprint": "aea14cf47f0a510f6a6c1799f875ed7cbc206ef5f898a250e4a9c887e74315c5",
+   "format": "BC1",
+   "fourCC": "DXT1",
+   "levelBytes": [
+    2097152,
+    524288,
+    131072,
+    32768,
+    8192,
+    2048,
+    512,
+    128,
+    32,
+    8,
+    8,
+    8
+   ],
+   "levels": 12,
+   "mipBytes": 2796216,
+   "rgb": "sRGB diffuse",
+   "sha256": "32a537b65a2ab6c407a917624f5578cfc78221c7aada85e5c038d55d9130a7cd",
+   "width": 2048
+  },
+  "amber_n.dds": {
+   "alpha": "linear specular mask",
+   "fileBytes": 5592560,
+   "fingerprint": "0b29831e50c3b39dbb5431a604308152a45d6bb677105de3c3cdac3f50554713",
+   "format": "BC3",
+   "fourCC": "DXT5",
+   "levelBytes": [
+    4194304,
+    1048576,
+    262144,
+    65536,
+    16384,
+    4096,
+    1024,
+    256,
+    64,
+    16,
+    16,
+    16
+   ],
+   "levels": 12,
+   "mipBytes": 5592432,
+   "rgb": "linear tangent normal, green inverted",
+   "sha256": "49e23c4d09f40245530040bb8338606f5dcceabef5365cf389283627b90eb0dc",
+   "width": 2048
+  }
+ },
+ "unchangedOnRepeat": true,
+ "flip-amber.dds": {
+  "exit": 1,
+  "stdout": "",
+  "stderr": "Game transfer blocked. 1 of 1 materials have stale or unverified DDS files.\namber (amber.dds missing or changed)\nRestore missing native channels if needed. In the prepared city run\npython src/surface_bake.py amber\nThen rerun bash src/transfer.sh to stage fresh copies.\n"
+ },
+ "flip-amber_n.dds": {
+  "exit": 1,
+  "stdout": "",
+  "stderr": "Game transfer blocked. 1 of 1 materials have stale or unverified DDS files.\namber (amber_n.dds missing or changed)\nRestore missing native channels if needed. In the prepared city run\npython src/surface_bake.py amber\nThen rerun bash src/transfer.sh to stage fresh copies.\n"
+ },
+ "restored": {
+  "exit": 0,
+  "stdout": "{\"dds\":2,\"verified\":1}\n",
+  "stderr": ""
+ }
+}

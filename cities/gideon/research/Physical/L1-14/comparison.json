@@ -1,0 +1,443 @@
+{
+ "cost": {
+  "WatchRoof": [
+   {
+    "info": {
+     "mesh": "45192abc9d40d4d0aaf1f16627f5153781f1d90a0fce9b79f27d831a39e20995",
+     "key": "WatchRoof",
+     "ordinal": 2908,
+     "geometry": "e0b4b211b215a5d6d7bfb49b9b11f30e65f83e409866c49120a0abe36df17ea9",
+     "profile": "game",
+     "lod": 0,
+     "zone": "exterior",
+     "host": "Port",
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "triangles": 72842,
+     "owners": "40b2857cedf3e03952a7c4421ecf9714a3d11e1daecb8edbf3292eaab0c4438a"
+    },
+    "tiers": {
+     "starter": 19212,
+     "field": 12141,
+     "crest": 7858
+    },
+    "operators": {
+     "barrel tile": 39211,
+     "round bar": 8320,
+     "timber": 5399,
+     "turn": 5221,
+     "beam": 4261,
+     "flat tile": 3920,
+     "slab": 1408,
+     "hip ceiling": 1398,
+     "stone course": 1280,
+     "box": 1232,
+     "hip soffit": 872,
+     "bloom": 320
+    },
+    "report": "914e9e7a764dc44f04c2f3e17fa86b64e2197e2fa27f550400c3f4294760bb05"
+   },
+   {
+    "info": {
+     "mesh": "1bba1a80cf6bfafe76f5d554b5bd14aaef1af67841b214d87478520ad50e3cb1",
+     "key": "WatchRoof",
+     "ordinal": 2908,
+     "geometry": "e1e95584164a624982ca3814e941e24a98c329d3dea70fc2808c3a390f22a0b3",
+     "profile": "game",
+     "lod": 0,
+     "zone": "exterior",
+     "host": "Port",
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "triangles": 64176,
+     "owners": "31ce9c0184a1346cd7e39b2f71bcadd3f4976b9b280f0236a1112611aee652de"
+    },
+    "tiers": {
+     "starter": 16768,
+     "field": 10801,
+     "crest": 5856
+    },
+    "operators": {
+     "barrel tile": 33425,
+     "struck stud": 5440,
+     "timber": 5399,
+     "turn": 5221,
+     "beam": 4261,
+     "flat tile": 3920,
+     "slab": 1408,
+     "hip ceiling": 1398,
+     "stone course": 1280,
+     "box": 1232,
+     "hip soffit": 872,
+     "bloom": 320
+    },
+    "report": "87d8d4c2edbd150cb89f56541a497f97419a9e936a86a4f73625f61ed7a6dea0"
+   }
+  ],
+  "Belvedere": [
+   {
+    "info": {
+     "mesh": "06f72c9456cd1520c116de0851f4d59e8485a0f9b826aae4fdfca01554376e80",
+     "key": "Belvedere",
+     "ordinal": 15,
+     "geometry": "dfdacf9518348bd9806e3a1b3dd37a70fe8460421a1bc6a559de21ac742f85d2",
+     "profile": "game",
+     "lod": 0,
+     "zone": "exterior",
+     "host": "South",
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "triangles": 67713,
+     "owners": "660517ff9482f332c3b9ef1242d58057a3b1f38e4331b63f3f16e9344d532842"
+    },
+    "tiers": {
+     "starter": 11003,
+     "field": 7383,
+     "crest": 6116
+    },
+    "operators": {
+     "barrel tile": 24502,
+     "arch": 12563,
+     "turn": 8325,
+     "box": 7890,
+     "carved stroke": 5850,
+     "flat tile": 2440,
+     "beam": 1812,
+     "stone course": 1719,
+     "hip ceiling": 1044,
+     "round bar": 924,
+     "hip soffit": 596,
+     "timber": 48
+    },
+    "report": "e0a67e64a346a9a9b0f6346cc29a45357ddce843c72d46891b24bdb08574e009"
+   },
+   {
+    "info": {
+     "mesh": "7f0de7fb7f3a0ec5e8d32be0e1b1adda5729d1426854328326fc29bd1c08a850",
+     "key": "Belvedere",
+     "ordinal": 15,
+     "geometry": "c8f8d167d62600aa990017cfec2f380935061d1001a56f867754041c04d230fd",
+     "profile": "game",
+     "lod": 0,
+     "zone": "exterior",
+     "host": "South",
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "triangles": 63972,
+     "owners": "c8e8ad8ad529536e80880693b62ce37b466981809547f38f6c9503e094b726c8"
+    },
+    "tiers": {
+     "starter": 9599,
+     "field": 6584,
+     "crest": 4578
+    },
+    "operators": {
+     "barrel tile": 20761,
+     "arch": 12563,
+     "turn": 8325,
+     "box": 7890,
+     "carved stroke": 5850,
+     "flat tile": 2440,
+     "beam": 1812,
+     "stone course": 1719,
+     "hip ceiling": 1044,
+     "round bar": 924,
+     "hip soffit": 596,
+     "timber": 48
+    },
+    "report": "798a50361a69369ac1fb55d069b30c99c24a940200008f4b42c21f5024322e34"
+   }
+  ],
+  "Hip8x3": [
+   {
+    "info": {
+     "mesh": "378086e60c8cf3e49a0e8e5232f720828d67ca193b89fe697651a528e3e998e0",
+     "key": "Hip8x3",
+     "ordinal": 642,
+     "geometry": "30a577f05a3f0989a1b32026ab6756521425b1e787e7fe073d0eae2314c28694",
+     "profile": "game",
+     "lod": 0,
+     "zone": "exterior",
+     "host": "Courthouse",
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "triangles": 121626,
+     "owners": "f1d26472e325a753dbd22b706d9fe0d3ef1bce73bc654f4bfc556db113b9955a"
+    },
+    "tiers": {
+     "starter": 32814,
+     "field": 53364,
+     "crest": 15059
+    },
+    "operators": {
+     "barrel tile": 101237,
+     "flat tile": 13208,
+     "beam": 5465,
+     "hip soffit": 1716
+    },
+    "report": "cf03861ca7ee8bb00e3fece5ca79b0f5c28a4056fc674dd991d82c06f4e2984f"
+   },
+   {
+    "info": {
+     "mesh": "b021be2cb514988656990f7b095b4dafe87b7758b4fe9d2b249ec9f6f68c114e",
+     "key": "Hip8x3",
+     "ordinal": 642,
+     "geometry": "e3477589ef196c12827ee8d83cf8537444903e459ba7b8f6a02cabd052e6ea75",
+     "profile": "game",
+     "lod": 0,
+     "zone": "exterior",
+     "host": "Courthouse",
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "triangles": 107832,
+     "owners": "f7702c5bf424d71ae116716558d73e43739d5bd75d2fed4b39961935c732143a"
+    },
+    "tiers": {
+     "starter": 28613,
+     "field": 47893,
+     "crest": 10937
+    },
+    "operators": {
+     "barrel tile": 87443,
+     "flat tile": 13208,
+     "beam": 5465,
+     "hip soffit": 1716
+    },
+    "report": "5817f403315c2a6246e682ca28ef6829c6ff12be9547dfc54c4250147fb681e9"
+   }
+  ]
+ },
+ "frames": {
+  "WatchRoof-eave": {
+   "eye": [
+    0.244,
+    -2.957,
+    0.553
+   ],
+   "aim": [
+    0.09,
+    -2.371,
+    0.691
+   ],
+   "lens": 38,
+   "sha": [
+    "74de924b3564a4f2693bc2b6da7b3c81bcee61cc4591e69c92c9472b18ca058d",
+    "cf0e70f3f40b77ebdd35a94b26bf61d18e049c564bee60eadc604ecec9675e9f"
+   ],
+   "reverse": [
+    37,
+    0
+   ],
+   "covered": [
+    196640,
+    196640
+   ],
+   "meanRgbAD": [
+    0.7582182302826243,
+    1.3310248954188348
+   ]
+  },
+  "WatchRoof-pin": {
+   "eye": [
+    0.283,
+    -2.652,
+    0.402
+   ],
+   "aim": [
+    0.161,
+    -2.396,
+    0.371
+   ],
+   "lens": 48,
+   "sha": [
+    "c94261223f2cfa8b72e627212469343773cebd3d093a1d8d9f417c3ea5f31398",
+    "2019f6cecafd0792d0f321d473dc7cf1e3fc97a0d047befc6b7ba1c88fb4dc6d"
+   ],
+   "reverse": [
+    0,
+    0
+   ],
+   "covered": [
+    186129,
+    186129
+   ],
+   "meanRgbAD": [
+    0.7840143862871135,
+    0.8605467554331191
+   ]
+  },
+  "WatchRoof-hip": {
+   "eye": [
+    9.1,
+    -2.99,
+    1.039
+   ],
+   "aim": [
+    8.535,
+    -2.32,
+    0.849
+   ],
+   "lens": 42,
+   "sha": [
+    "d83c5273c93fe20b65695f73a00661b038fb19847ecac514f2b3d6b09853756b",
+    "7f49c76298fd35f65bf6e786233ba0453b935a887b34056127b2bd761ee907aa"
+   ],
+   "reverse": [
+    5,
+    0
+   ],
+   "covered": [
+    205703,
+    205701
+   ],
+   "meanRgbAD": [
+    1.8398345832057954,
+    2.1334398275686155
+   ]
+  },
+  "WatchRoof-run": {
+   "eye": [
+    1.449,
+    -2.825,
+    1.959
+   ],
+   "aim": [
+    0.434,
+    -1.862,
+    1.112
+   ],
+   "lens": 39,
+   "sha": [
+    "e4ac7f3c0e3ae77379c9a518e74cd63fc68303258d1179dd45e187734f559305",
+    "92b608dc076a37b9f050a72da9987598cc93076392722b120c856c2d286926e6"
+   ],
+   "reverse": [
+    2,
+    0
+   ],
+   "covered": [
+    206204,
+    206203
+   ],
+   "meanRgbAD": [
+    0.4537276170798898,
+    0.5652867054382206
+   ]
+  },
+  "Belvedere-eave": {
+   "eye": [
+    0.36,
+    -3.829,
+    16.79
+   ],
+   "aim": [
+    0.1,
+    -3.181,
+    16.93
+   ],
+   "lens": 41,
+   "sha": [
+    "6cf88a70ab869eedf887718d04ae08c4ebe17703a072b7cfe664481569bd1cbc",
+    "62453925b4b1437ed7266c5c2ad3a2b09a3ace0fa7a3c7eb316fdaac6ccd0be6"
+   ],
+   "reverse": [
+    7,
+    0
+   ],
+   "covered": [
+    208307,
+    208307
+   ],
+   "meanRgbAD": [
+    0.6258752295684114,
+    0.7763270329558208
+   ]
+  },
+  "Belvedere-hip": {
+   "eye": [
+    3.964,
+    -3.985,
+    17.282
+   ],
+   "aim": [
+    3.085,
+    -3.088,
+    16.98
+   ],
+   "lens": 43,
+   "sha": [
+    "71186efa681588a6b78f089220c4ae66aea254acfe680645b76903105aa1235f",
+    "03ee8dd1bf51944da82ea373e055a02a6f7b7bb8a9e56367d3321feb1de26078"
+   ],
+   "reverse": [
+    2,
+    0
+   ],
+   "covered": [
+    209088,
+    209088
+   ],
+   "meanRgbAD": [
+    0.5402812850729517,
+    0.7758232578308336
+   ]
+  },
+  "Hip8x3-court": {
+   "eye": [
+    5.339999999999999,
+    -14.663,
+    -1.3789999999999978
+   ],
+   "aim": [
+    6.83215856552124,
+    -5.263583660125732,
+    0.1085766851902008
+   ],
+   "lens": 41,
+   "sha": [
+    "28871f024b1f0c5ee4061928288fbe167c5dd7c1927af5130589108adb3b847d",
+    "4d81706ebe96b4b8a5abef04a4472b9b3ab4c33cb0c5265d3182506978dd8665"
+   ],
+   "reverse": [
+    4,
+    0
+   ],
+   "covered": [
+    69012,
+    69010
+   ],
+   "meanRgbAD": [
+    0.8981936942729767,
+    1.1128432034465021
+   ]
+  }
+ },
+ "sources": {
+  "Close.jpg": "4f92e4b0c0d828937c12f918fe48b19385390121ebe0627ff31ddfae6a5f19a5",
+  "Court.jpg": "7a22cde6bd7e1e0fe24dcab744a0a40537dc22fa559eab4b0fd5dfa2cf6613c2",
+  "fine/roofing.py": "c529c0447d402fc7e523af5d9e092eb70369b6ecdc6d4c5d7dc481de750119b3",
+  "fine/watchwalk.py": "50b3aed3bbd2c5db20ed4df4a064cf788333c78eea6164a09db355a4da126563",
+  "roof.patch": "45454410b6b9cdf0ff986d1ac86524f9d858da34e6798d96184bd31089c0e1a9",
+  "pin.patch": "8af456d4514016797c8c15abbf08f59699e72c740c55002cb9df72964d1ed668",
+  "fine-uv.log": "32d137a527ddf5c8c509e5e3ce03721a41d177f1539e4964ced7712227c76ea8",
+  "probe.log": "0d57734e5fff3eb9e2de51115cc70ef91ff20cc50d04db23c037c64b92666ca0"
+ }
+}

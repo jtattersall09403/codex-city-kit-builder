@@ -83,7 +83,7 @@ def wet_room(f,p):
    for j in range(n):
     x=l+(r-l)*(j+.5)/n
     B('patina',x,edge+t*.076,.031,(r-l)/n-.004,.194,.101,.012)
-    if not f.lod:B('ivory' if j%3 else 'damp',x,edge+t*.083,.08,.121 if j%3 else .207,.026,.018,.004)
+    if not f.lod:B('ivory' if j%3 else settled_flags.single('damp'),x,edge+t*.083,.08,.121 if j%3 else .207,.026,.018,.004)
    B('glaze',(l+r)/2,edge-t*.002,-.143,r-l,.027,.057,.004)
   B('damp',l-.061,y,-.338,.137,D+.035,.764,hit=True)
   for j in range(7):B('patina',l-.079,u+(j+.5)*D/7,.025,.196,D/7-.008,.11,.012)
@@ -168,7 +168,7 @@ def screen(f,x):
    for d in [.796,1.534]:B('oak',s*d,0,1.532,.117,.182,3.07,.008)
    for z in [.126,.814,2.312,2.956]:B('oak',u,0,z,.76,.184,.128,.009)
    f.beam('cedar',(s*.815,-.03,.857),(s*1.515,-.03,2.223),.11,.161,.008)
-   B('madder',u,-.101,.464,.607,.072,.481,.009)
+   B('redcedar',u,-.101,.464,.607,.072,.481,.009)
    for i in range(3):bloom(f,u+(i-1)*.182,-.143,.272,.151,.354,'bronze')
   B('oak',0,0,2.31,1.716,.211,.208,.012,True)
   B('plaster',0,0,2.765,1.58,.143,.72,hit=True)
@@ -240,7 +240,7 @@ def dry(f,p):
  for a in [-1.948,-1.338,-.728]:
   with f.at(a,-2.589,0,pi):
    B('oak',0,.056,.597,.619,.164,1.196,.006)
-   B('madder',0,-.045,.726,.531,.061,.798,.005)
+   B('redcedar',0,-.045,.726,.531,.061,.798,.005)
    for s in [-1,1]:B('oak',s*.291,-.063,.729,.053,.078,.863,.006)
    B('cedar',0,-.077,1.137,.644,.182,.092,.013)
    for s in [-1,1]:
@@ -323,7 +323,7 @@ def enrich(f,p):
     B('ivory',0,0,1.264,.269,.268,2.171,.014)
     for z,d,h in [(.323,.354,.123),(.401,.309,.052),(2.118,.315,.104),(2.239,.369,.131),(2.334,.396,.063)]:
      B('patina',0,0,z,d,d,h,.009)
-    B('madder',0,-s*.133,1.255,.171,.041,1.557,.009)
+    B('fired',0,-s*.133,1.255,.171,.041,1.557,.009)
     if not f.lod:
      with f.at(0,-s*.14,.532,pi if s<0 else 0):
       for j in range(6):bloom(f,0,-.026,.226*j,.139,.205,'ivory')
@@ -361,7 +361,7 @@ def enrich(f,p):
  x=(b-3.606)/2
  B('ivory',x,0,.009,.545,5.076,.022)
  for s in [-1,1]:
-  B('madder',x+s*.279,0,.011,.043,5.076,.024)
+  B('fired',x+s*.279,0,.011,.043,5.076,.024)
   B('patina',x+s*.317,0,.013,.033,5.076,.026)
  if f.lod:return
  for j in range(-5,6):
@@ -381,10 +381,10 @@ def tesserae(f,p):
  for s in [-1,1]:
   for i in range(13):
    for j in range(3):
-    B('damp' if (i+3*j)%4 else 'patina',m+(i-6)*.229,s*2.668,.149+j*.232,.224,.053,.225,.004)
+    B(settled_flags.single('damp') if (i+3*j)%4 else 'patina',m+(i-6)*.229,s*2.668,.149+j*.232,.224,.053,.225,.004)
   for i in range(9):
    for j in range(4):
-    B('patina' if (i-j)%5 else 'damp',a+.088,s*(.5+i*.23),.154+j*.244,.069,.226,.239,.004)
+    B('patina' if (i-j)%5 else settled_flags.single('damp'),a+.088,s*(.5+i*.23),.154+j*.244,.069,.226,.239,.004)
   for j in range(37):
    y=(j-18)*.135
    for k in (0,1):

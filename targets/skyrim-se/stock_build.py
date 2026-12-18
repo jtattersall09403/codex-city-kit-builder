@@ -125,7 +125,7 @@ def _part(fn,key,lod,master,meta,zone,finishes):
 
 
 def _atlas(root,keys,lib,meta,zone,finishes,source=None,chosen=None,decisions=None):
-    import stock_inventory as stock
+    import stock_inventory as stock,finish
     master=source is None
     root.mkdir(parents=True)
     pieces={}
@@ -148,7 +148,7 @@ def _atlas(root,keys,lib,meta,zone,finishes,source=None,chosen=None,decisions=No
                     a=np.ascontiguousarray(v,dtype='<f4')
                     if a.ndim!=2 or a.shape[1]!=8 or not len(a) or len(a)%3 or not np.isfinite(a).all():
                         raise ValueError((key,name,level,'invalid triangle buffer'))
-                    if not re.fullmatch(r'[A-Za-z0-9_-]+',name) or name not in meta:
+                    if not re.fullmatch(r'[A-Za-z0-9_-]+',name) or finish.substrate(name) not in meta:
                         raise ValueError((key,name,'missing material metadata'))
                     used.add(name)
                     groups.append([name,stream.tell(),len(a)])
@@ -164,7 +164,7 @@ def _atlas(root,keys,lib,meta,zone,finishes,source=None,chosen=None,decisions=No
     if master:
         (root/'city1.bin').touch(exist_ok=False)
     model=dict(pieces=pieces,layout=[[k,0,0,0,0,'Stock',1,1,1] for k in keys],
-               surfaces={m:meta[m] for m in sorted(used)})
+               surfaces=finish.surfaces(meta,sorted(used)))
     _write(root/'city.json',model)
     return model,summary
 
@@ -320,14 +320,15 @@ def _run(site,keys,registry,zone,writer,leafcards,selected):
     if 'silt' in used:
         raise ValueError('Terrain tint has no standalone Skyrim mesh texture')
     links=[]
-    for m in used:
+    textures_used=sorted({finish.substrate(m) for m in used})
+    for m in textures_used:
         if m in profiles:
             continue
         for suffix in ('.png','_n.png','_r.png'):
             target=mats/(m+suffix)
             target.symlink_to((site/target).resolve(strict=True))
             links.append(target)
-    textures=surface_bake.ensure(used,profiles=profiles)
+    textures=surface_bake.ensure(textures_used,profiles=profiles)
     for link in links:
         link.unlink()
     (mats/'index.json').unlink()

@@ -128,7 +128,7 @@ def tower(f,roof=True,*,design=None):
      B('oldstone',x,-2.4,11.94,.76,.74,1.1,.018)
      B('freestone',x,-2.4,12.52,.87,.89,.143,.021)
  if roof:
-  hip(f,6.30,6.30,14.69,2.46,.13,'umber')
+  hip(f,6.30,6.30,14.69,2.46,.13,'umber',lined=True)
   # Weather the termination over all four half-round caps. A seated
   # copper cover carries a pinned clay bud, with a drip lip over the seam.
   with f.at(z=17.15):

@@ -46,3 +46,63 @@ class StockLens(unittest.TestCase):
         uv=np.array([[.25,.75],[1.25,-.25],[.75,.25],[0,0]])
         values=lens.sample(tex,uv)
         np.testing.assert_allclose(values,[tex[0,0],tex[0,0],tex[1,1],tex.mean(axis=(0,1))])
+
+    def test_masked_ray_depth_and_threshold(self):
+        # Two holes 0.1 mm apart, followed by a different card and then iron.
+        alpha=np.array([[[127],[128]]],dtype='u1')
+        def plane(y,x):
+            a=np.float32([[-1,y,-1,0,-1,0,x,.5],[1,y,-1,0,-1,0,x,.5],[0,y,1,0,-1,0,x,.5]])
+            return a
+        for last,expected in ((.75,2),(.25,3)):
+            data=np.array([plane(0,.25),plane(.0001,.25),plane(.08,last),plane(.16,0)])
+            marked=np.array([True,True,True,False])
+            scene=lens.EmbreeScene()
+            mesh=lens.TriangleMesh(scene,np.ascontiguousarray(data[:,:,:3]))
+            stats={}
+            hit=lens._through(scene,np.float32([[0,-.1,0],[2,-.1,0]]),np.float32([[0,1,0]]*2),
+                              data,data[:,1:]-data[:,:1],marked,alpha,stats)
+            self.assertEqual(hit['primID'][0],expected)
+            self.assertAlmostEqual(hit['tfar'][0],.18 if expected==2 else .26,places=6)
+            self.assertLess(hit['geomID'][1],0)
+            self.assertEqual(stats,dict(rays=2,holes=1,throughToSurface=1,maxDepth=expected,discarded=expected))
+
+    def test_masked_visibility_and_lighting(self):
+        with tempfile.TemporaryDirectory() as td:
+            folder=Path(td)
+            for m in ['iron','leafcards']:
+                Image.new('RGB',(16,16),(145,103,73)).save(folder/(m+'.png'))
+                Image.new('RGB',(16,16),(128,128,255)).save(folder/(m+'_n.png'))
+            p=np.float32([[-2,0,-2,0,-1,0,.30,.26],[2,0,-2,0,-1,0,.40,.26],[0,0,2,0,-1,0,.35,.44]])
+            q=p.copy()
+            q[:,1]+=.13
+            card={'leafcards':(p,np.int32([0]))}
+            iron={'iron':(q,np.int32([1]))}
+            parts=[dict(id=k,operator='test') for k in ['card','wall']]
+            def snap(objects,sign=-1):
+                return lens.snapshot(objects,parts,folder,[0,sign*1.8,0],[0,0,0],42,80,[0,sign,.2],3,masked=True)
+            def change(alpha):
+                Image.fromarray(alpha).save(folder/'leafcards_a.png')
+            coverage=np.zeros((2048,2048),'u1')
+            change(coverage)
+            with self.assertRaisesRegex(ValueError,'solid leaf'):snap(card)
+            coverage[:,::1024]=255
+            change(coverage)
+            reference,opaque=snap(iron)
+            result,hidden=snap({**card,**iron})
+            # Exactly the same wall illumination through the clear cutout.
+            np.testing.assert_array_equal(reference,result)
+            self.assertEqual(hidden['covered'],opaque['covered'])
+            self.assertEqual(hidden['maskedPixels'],0)
+            self.assertEqual(hidden['exposed'][0]['family'],'wall')
+            for name,counts in hidden['cutout'].items():
+                self.assertGreater(counts['discarded'],0,name)
+                self.assertEqual(counts['throughToSurface'],hidden['covered'] if name=='primary' else 0)
+            coverage[:,1:730]=255
+            change(coverage)
+            for sign in (-1,1):
+                _,visible=snap(card,sign)
+                self.assertGreater(visible['covered'],100)
+                self.assertEqual(visible['covered'],visible['maskedPixels'])
+                self.assertEqual(visible['maskedReverse'],visible['covered'] if sign>0 else 0)
+                self.assertEqual(visible['opaqueReverse'],0)
+                self.assertEqual(visible['exposed'][0]['maskedReversePixels'],visible['maskedReverse'])

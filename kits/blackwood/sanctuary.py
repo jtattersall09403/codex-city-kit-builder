@@ -2,6 +2,7 @@
 Local metres, ground level at the sill. Each occupied cell has one real Leaf.
 The open approach, the covered walks and their arcade columns stay outside.
 """
+import settled_flags
 from functools import partial
 from math import pi,tau,sin,cos,radians,ceil
 import numpy as np
@@ -103,7 +104,9 @@ def envelope(f,h):
   for j in range(count):
    x=(j+.5-count/2)*2*W/count
    y=(i+.5-ny*2)*.8
-   B('flags' if (i+5*j)%9 else 'patina',x,y,-.021,2*W/count-.007,.795,.045,.005)
+   tile='flags' if (i+5*j)%9 else 'patina'
+   if f.lod:B(tile,x,y,-.021,2*W/count-.007,.795,.045,.005)
+   else:settled_flags.fitted(f,tile,(i,j),x,y,-.021,2*W/count-.007,.795,.045,.005)
  H=n*Z
  joists=[(j+.5-nx*3)*2*W/(nx*6) for j in range(nx*6)]
  B('oak',0,0,H-.063,2*W+.041,2*D+.041,.159,lining=joists[2::5])

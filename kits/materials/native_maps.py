@@ -24,9 +24,13 @@ def check_shared_relief(fingerprints):
  return results
 
 def check(encode=False,game=False):
- rows={}
  fingerprints={}
  index=json.loads(Path('materials/index.json').read_text())
+ import leaf_transfer
+ if leaf_transfer.installed():index['leafcards']=[1.]
+ if 'leafcards' in index:
+  if game:leaf_transfer.validate_dds(Path('Data/textures/Argonia/Gideon'))
+  else:leaf_transfer.mask()
  # Fail before replacing any browser map. Old receipts remain bound to
  # the last successful set, even after a failed candidate preflight.
  for name in index:
@@ -40,21 +44,42 @@ def check(encode=False,game=False):
      with Image.open(gamefile) as decoded:
       if decoded.size!=im.size:raise ValueError((gamefile,im.size))
  shared=check_shared_relief(fingerprints)
+ rows=web(index,encode)
+ if 'leafcards' in index:
+  import finish
+  target=Path('atlas/response.json')
+  if target.exists():
+   response=json.loads(target.read_bytes())
+   with leaf_transfer.bindings(True):response['leafcards']=finish.response('leafcards')
+   target.write_text(json.dumps(response,indent=1))
+ Path('Review/normal-sources.json').write_text(json.dumps(dict(normalSHA256=fingerprints,shared=shared),indent=1))
+ print(len(rows),'source and web texture pairs verified')
+ Path('Review/native-maps.json').write_text(json.dumps(rows,indent=1))
+
+def web(index,encode):
+ rows={}
  for name,(scale,*_) in index.items():
   for suffix in ('','_n','_r'):
    k=name+suffix
    target=Path('atlas')/(k+'.webp')
    with Image.open('materials/'+k+'.png') as im:
+    cutout=k=='leafcards'
+    if cutout:
+     import leaf_transfer
+     alpha=leaf_transfer.mask()
+     if im.size!=alpha.size:raise ValueError('Leaf alpha dimensions')
+     im=im.convert('RGBA')
+     im.putalpha(alpha)
     if encode:
      with tempfile.NamedTemporaryFile(dir='atlas',delete=False) as tmp:
-      im.save(tmp,format='WEBP',**(dict(lossless=True,method=1) if suffix else dict(quality=97,method=2)))
+      im.save(tmp,format='WEBP',**(dict(lossless=True,exact=True,method=1) if suffix or cutout else dict(quality=97,method=2)))
      os.chmod(tmp.name,0o644);os.replace(tmp.name,target)
     with Image.open(target) as preview:
      if preview.size!=im.size:raise ValueError((target,im.size))
+     if cutout and ('A' not in preview.getbands() or preview.getchannel('A').tobytes()!=alpha.tobytes()):
+      raise ValueError('Browser leaf opacity changed')
     rows[k]=dict(size=im.width,pixelsPerMetre=round(im.width/(scale if name!='silt' or not suffix else 600/245),2))
- Path('Review/normal-sources.json').write_text(json.dumps(dict(normalSHA256=fingerprints,shared=shared),indent=1))
- print(len(rows),'source and web texture pairs verified')
- Path('Review/native-maps.json').write_text(json.dumps(rows,indent=1))
+ return rows
 if __name__=='__main__':
  ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--encode',action='store_true');ap.add_argument('--game',action='store_true')
  check(**vars(ap.parse_args()))

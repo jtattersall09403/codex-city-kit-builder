@@ -1,0 +1,535 @@
+{
+ "schema": 1,
+ "writer": "5e510a9acd167569dfdce301f3447dff3b86ec0752219cb5057d59fb64b969b4",
+ "sources": {
+  "/workspace/scratch/scan151/src/reedcourt.py": "66d72e108b238411c833b7079bc61ad1a2d23b79619bc8a7c564bef1ea098266",
+  "/workspace/scratch/scan151/src/thatching.py": "1da18de34a312fb987f20c9121b2f35fb34c60576c8550b5d4c70e68ca8691a6",
+  "/workspace/Gideon/src/thatching.py": "3f681afaa5741615fac916dbaa40d9215b44c8054b7543c0cd838341a0f11664",
+  "/workspace/Gideon/src/reedcourt.py": "2ab9fe33be0739127909ccd0a2f19772c535a41925b07d8454d375ab31eeb5c6",
+  "/workspace/Gideon/src/stock_surfaces.py": "f4c1a8b7ad7876cf1b35259dbcd7cf8a806ed4ec99ddd39d695f1a46bd6824d8",
+  "/workspace/Gideon/src/export.py": "8c6c734f63a73c342109d8a5cb75082a23cec58a17826ba2cd8a86a35188c563",
+  "/workspace/scratch/rear151/Lean/Results.jpg": "84079f24424ae4da4ad9b551e2054e98101f9ed8585409dfb3ff4cb68ece4be0",
+  "/workspace/scratch/rear151/Porch/Porch.jpg": "2063e9be9cb9ff477e12fb41a7f660c220ef900dd0a013bee8b5738ba1958c1f"
+ },
+ "rooms": [
+  {
+   "dimensions": [
+    5.084,
+    4.138,
+    1.93,
+    1,
+    false
+   ],
+   "originalFar": {
+    "key": "LeanReed478baa1ae1",
+    "nif": "035815baa7fb07cfc5655751d81ea9acb61f992feec6c93c1a2b3df6a69c4004",
+    "size": 159607,
+    "triangles": 2532,
+    "vertices": 5071,
+    "groups": {
+     "rush": 84,
+     "drift": 2024,
+     "cord": 96,
+     "wicker": 132,
+     "patina": 156,
+     "endgrain": 40
+    },
+    "shapes": 6,
+    "collisionTriangles": 0,
+    "minimumHalfArea": 0.0006493702530860901,
+    "attachments": "2fb634f8dbd7b4d966d1b8677d8660ec2b9428a72e136032ad492f856b8ddec3",
+    "triangleBuffer": "7f7ad1da14eb09fab117ac75ea80dcd76cfcc007a8ac865b3c0643af3936bf16"
+   },
+   "roofFar": {
+    "key": "LeanReed478baa1ae1",
+    "nif": "ea4c4426b320371db8b6100abe4f5fd7fe86db7bfc5da7ac622dbfbea0fadce7",
+    "size": 164411,
+    "triangles": 2628,
+    "vertices": 5222,
+    "groups": {
+     "rush": 180,
+     "drift": 2024,
+     "cord": 96,
+     "wicker": 132,
+     "patina": 156,
+     "endgrain": 40
+    },
+    "shapes": 6,
+    "collisionTriangles": 0,
+    "minimumHalfArea": 0.0006493702530860901,
+    "attachments": "2fb634f8dbd7b4d966d1b8677d8660ec2b9428a72e136032ad492f856b8ddec3",
+    "triangleBuffer": "2ed5699ec78578a2dc84fac3d16412ef450be8c9ca962d453b04a54b8efba944"
+   },
+   "integratedFar": {
+    "key": "LeanReed478baa1ae1",
+    "nif": "781011a910b534003c754159f28670d196fde714647cdc7f6c9592dfa7218030",
+    "size": 169462,
+    "triangles": 2700,
+    "vertices": 5374,
+    "groups": {
+     "rush": 180,
+     "drift": 2076,
+     "cord": 96,
+     "wicker": 132,
+     "madder": 20,
+     "patina": 156,
+     "endgrain": 40
+    },
+    "shapes": 7,
+    "collisionTriangles": 0,
+    "minimumHalfArea": 0.0006493702530860901,
+    "attachments": "2fb634f8dbd7b4d966d1b8677d8660ec2b9428a72e136032ad492f856b8ddec3",
+    "triangleBuffer": "a6461d970249417c72404ad103fa398416a9901f3c411a33e15b8081fdd0da54"
+   },
+   "originalNear": {
+    "key": "LeanReed478baa1ae1",
+    "nif": "a5fba525992de6e6ed8640fc8d12d997acec7d560120ac883e66e9004d71ef3f",
+    "size": 1825490,
+    "triangles": 47484,
+    "vertices": 54768,
+    "groups": {
+     "rush": 5146,
+     "endgrain": 1097,
+     "drift": 11920,
+     "cord": 27631,
+     "straw": 394,
+     "wicker": 342,
+     "madder": 129,
+     "patina": 825
+    },
+    "shapes": 9,
+    "collisionTriangles": 276,
+    "minimumHalfArea": 3.768131136894226e-06,
+    "attachments": "2fb634f8dbd7b4d966d1b8677d8660ec2b9428a72e136032ad492f856b8ddec3",
+    "triangleBuffer": "54f6c3a25b62b5c92549c601d3e29d1db20900e001b98863cdc6018b25c1d5a7"
+   },
+   "integratedNear": {
+    "key": "LeanReed478baa1ae1",
+    "nif": "a5fba525992de6e6ed8640fc8d12d997acec7d560120ac883e66e9004d71ef3f",
+    "size": 1825490,
+    "triangles": 47484,
+    "vertices": 54768,
+    "groups": {
+     "rush": 5146,
+     "endgrain": 1097,
+     "drift": 11920,
+     "cord": 27631,
+     "straw": 394,
+     "wicker": 342,
+     "madder": 129,
+     "patina": 825
+    },
+    "shapes": 9,
+    "collisionTriangles": 276,
+    "minimumHalfArea": 3.768131136894226e-06,
+    "attachments": "2fb634f8dbd7b4d966d1b8677d8660ec2b9428a72e136032ad492f856b8ddec3",
+    "triangleBuffer": "54f6c3a25b62b5c92549c601d3e29d1db20900e001b98863cdc6018b25c1d5a7"
+   }
+  },
+  {
+   "dimensions": [
+    5.02,
+    3.372,
+    1.613,
+    0,
+    false
+   ],
+   "originalFar": {
+    "key": "LeanReed68edff441f",
+    "nif": "8e2baff4a9a02db559cfd9424a78e2b5b5718b9a5a68788adf3c4b583e2e9e08",
+    "size": 146807,
+    "triangles": 2340,
+    "vertices": 4655,
+    "groups": {
+     "rush": 80,
+     "drift": 1864,
+     "cord": 96,
+     "wicker": 120,
+     "patina": 156,
+     "endgrain": 24
+    },
+    "shapes": 6,
+    "collisionTriangles": 0,
+    "minimumHalfArea": 0.0006765034049749374,
+    "attachments": "c3be67c2bf0224bcb3a37ceff8c3167e203986832c78b1cb006dbee6a3d27ffa",
+    "triangleBuffer": "00478dad0d62dcf309940d82cdb249527776d75bbe7c4d509deff1c49312b3f8"
+   },
+   "roofFar": {
+    "key": "LeanReed68edff441f",
+    "nif": "298281041ef01c81aef8a68098c67194146051513ea13f9dee310c567c758570",
+    "size": 151475,
+    "triangles": 2432,
+    "vertices": 4802,
+    "groups": {
+     "rush": 172,
+     "drift": 1864,
+     "cord": 96,
+     "wicker": 120,
+     "patina": 156,
+     "endgrain": 24
+    },
+    "shapes": 6,
+    "collisionTriangles": 0,
+    "minimumHalfArea": 0.0006765034049749374,
+    "attachments": "c3be67c2bf0224bcb3a37ceff8c3167e203986832c78b1cb006dbee6a3d27ffa",
+    "triangleBuffer": "e39ff71e14453686dd93a9f96f125052a49daa558af6f147ff1ec14411a10397"
+   },
+   "integratedFar": {
+    "key": "LeanReed68edff441f",
+    "nif": "590761bcc607e196ce26012248fb503db1f4d99565ee91e487d3426a80222e5d",
+    "size": 155534,
+    "triangles": 2488,
+    "vertices": 4922,
+    "groups": {
+     "rush": 172,
+     "drift": 1900,
+     "cord": 96,
+     "wicker": 120,
+     "madder": 20,
+     "patina": 156,
+     "endgrain": 24
+    },
+    "shapes": 7,
+    "collisionTriangles": 0,
+    "minimumHalfArea": 0.0006765034049749374,
+    "attachments": "c3be67c2bf0224bcb3a37ceff8c3167e203986832c78b1cb006dbee6a3d27ffa",
+    "triangleBuffer": "3faba03325f9b6badab295988c6eca9fc0ed5aaf47a82c2ba1ef7448f280d18c"
+   },
+   "originalNear": {
+    "key": "LeanReed68edff441f",
+    "nif": "e5f747b424ac71da9d9a199b2d156f7e2863939ad0fb4c7de82321c0a1374a2d",
+    "size": 1654760,
+    "triangles": 42427,
+    "vertices": 49759,
+    "groups": {
+     "rush": 4623,
+     "endgrain": 934,
+     "drift": 10770,
+     "cord": 24417,
+     "straw": 422,
+     "wicker": 305,
+     "madder": 128,
+     "patina": 828
+    },
+    "shapes": 9,
+    "collisionTriangles": 264,
+    "minimumHalfArea": 3.5762786865234375e-06,
+    "attachments": "c3be67c2bf0224bcb3a37ceff8c3167e203986832c78b1cb006dbee6a3d27ffa",
+    "triangleBuffer": "efd88242079e11f88118d892b0f734c75903765cfc1e885abda7f22c37eceb83"
+   },
+   "integratedNear": {
+    "key": "LeanReed68edff441f",
+    "nif": "e5f747b424ac71da9d9a199b2d156f7e2863939ad0fb4c7de82321c0a1374a2d",
+    "size": 1654760,
+    "triangles": 42427,
+    "vertices": 49759,
+    "groups": {
+     "rush": 4623,
+     "endgrain": 934,
+     "drift": 10770,
+     "cord": 24417,
+     "straw": 422,
+     "wicker": 305,
+     "madder": 128,
+     "patina": 828
+    },
+    "shapes": 9,
+    "collisionTriangles": 264,
+    "minimumHalfArea": 3.5762786865234375e-06,
+    "attachments": "c3be67c2bf0224bcb3a37ceff8c3167e203986832c78b1cb006dbee6a3d27ffa",
+    "triangleBuffer": "efd88242079e11f88118d892b0f734c75903765cfc1e885abda7f22c37eceb83"
+   }
+  },
+  {
+   "dimensions": [
+    4.948,
+    3.288,
+    1.578,
+    -1,
+    true
+   ],
+   "originalFar": {
+    "key": "LeanReedb880dbc33d",
+    "nif": "962b76dc2d0f655c344cae81d97d6bcfceab2beb12e18c48948af46b2b72646a",
+    "size": 166339,
+    "triangles": 2636,
+    "vertices": 5263,
+    "groups": {
+     "rush": 80,
+     "drift": 2024,
+     "cord": 96,
+     "wicker": 132,
+     "patina": 204,
+     "oldstone": 48,
+     "splash": 12,
+     "endgrain": 40
+    },
+    "shapes": 8,
+    "collisionTriangles": 0,
+    "minimumHalfArea": 0.0006439574062824249,
+    "attachments": "1f5263a5f1cf03ebd7cf3933c99d032855b60f5a01bc3d6058769a75ba96fdd3",
+    "triangleBuffer": "d1d2a0392c0fb76c8248564f517da07b5ffa5b7c975cf6e0e3bb5c0f618b5821"
+   },
+   "roofFar": {
+    "key": "LeanReedb880dbc33d",
+    "nif": "ea0fd8e8261f40d67a355341f27c2738d9c5caacf1e534129ccfe7eb976e57c5",
+    "size": 170699,
+    "triangles": 2728,
+    "vertices": 5399,
+    "groups": {
+     "rush": 172,
+     "drift": 2024,
+     "cord": 96,
+     "wicker": 132,
+     "patina": 204,
+     "oldstone": 48,
+     "splash": 12,
+     "endgrain": 40
+    },
+    "shapes": 8,
+    "collisionTriangles": 0,
+    "minimumHalfArea": 0.0006439574062824249,
+    "attachments": "1f5263a5f1cf03ebd7cf3933c99d032855b60f5a01bc3d6058769a75ba96fdd3",
+    "triangleBuffer": "3a492b917bc7e7c653e20b8d513cb7803d8442e2bc5db69546df710a390d6d7e"
+   },
+   "integratedFar": {
+    "key": "LeanReedb880dbc33d",
+    "nif": "7cc597e6cf4a448a2bc6edd062893a756ec2c46226fec204698d56bc832cc61b",
+    "size": 175750,
+    "triangles": 2800,
+    "vertices": 5551,
+    "groups": {
+     "rush": 172,
+     "drift": 2076,
+     "cord": 96,
+     "wicker": 132,
+     "madder": 20,
+     "patina": 204,
+     "oldstone": 48,
+     "splash": 12,
+     "endgrain": 40
+    },
+    "shapes": 9,
+    "collisionTriangles": 0,
+    "minimumHalfArea": 0.0006439574062824249,
+    "attachments": "1f5263a5f1cf03ebd7cf3933c99d032855b60f5a01bc3d6058769a75ba96fdd3",
+    "triangleBuffer": "046746caec3df4134f819559ad13fa88a8134b0fd184fedc516d7f6d5487b904"
+   },
+   "originalNear": {
+    "key": "LeanReedb880dbc33d",
+    "nif": "84bc4d9c0e8323563f543b6ce5a57315d6a8c08e154c29718aa9a469810f8784",
+    "size": 1717077,
+    "triangles": 43973,
+    "vertices": 51598,
+    "groups": {
+     "rush": 4475,
+     "endgrain": 1006,
+     "drift": 11199,
+     "cord": 25270,
+     "straw": 385,
+     "wicker": 342,
+     "madder": 136,
+     "patina": 1049,
+     "oldstone": 69,
+     "splash": 42
+    },
+    "shapes": 11,
+    "collisionTriangles": 336,
+    "minimumHalfArea": 3.598630428314209e-06,
+    "attachments": "1f5263a5f1cf03ebd7cf3933c99d032855b60f5a01bc3d6058769a75ba96fdd3",
+    "triangleBuffer": "a53a68d2ff70618de3bbe41958240005268405c1faebdcd4b8d1c89b5e2f3ade"
+   },
+   "integratedNear": {
+    "key": "LeanReedb880dbc33d",
+    "nif": "84bc4d9c0e8323563f543b6ce5a57315d6a8c08e154c29718aa9a469810f8784",
+    "size": 1717077,
+    "triangles": 43973,
+    "vertices": 51598,
+    "groups": {
+     "rush": 4475,
+     "endgrain": 1006,
+     "drift": 11199,
+     "cord": 25270,
+     "straw": 385,
+     "wicker": 342,
+     "madder": 136,
+     "patina": 1049,
+     "oldstone": 69,
+     "splash": 42
+    },
+    "shapes": 11,
+    "collisionTriangles": 336,
+    "minimumHalfArea": 3.598630428314209e-06,
+    "attachments": "1f5263a5f1cf03ebd7cf3933c99d032855b60f5a01bc3d6058769a75ba96fdd3",
+    "triangleBuffer": "a53a68d2ff70618de3bbe41958240005268405c1faebdcd4b8d1c89b5e2f3ade"
+   }
+  }
+ ],
+ "limits": [
+  "Private isolated unit-scale SSE writer readback, no game runtime or plugin.",
+  "The outshut placement is static. Door, court, steps and other nearby assets are not counted as its NIF.",
+  "Screen and trim comparisons are diagnostics under identical direct and ambient lighting with the separate Leaf door in place."
+ ],
+ "totals": {
+  "originalFar": {
+   "triangles": 7508,
+   "shapes": 20,
+   "collisionTriangles": 0,
+   "size": 472753
+  },
+  "roofFar": {
+   "triangles": 7788,
+   "shapes": 20,
+   "collisionTriangles": 0,
+   "size": 486585
+  },
+  "integratedFar": {
+   "triangles": 7988,
+   "shapes": 23,
+   "collisionTriangles": 0,
+   "size": 500746
+  },
+  "originalNear": {
+   "triangles": 133884,
+   "shapes": 29,
+   "collisionTriangles": 876,
+   "size": 5197327
+  },
+  "integratedNear": {
+   "triangles": 133884,
+   "shapes": 29,
+   "collisionTriangles": 876,
+   "size": 5197327
+  }
+ },
+ "metrics": {
+  "upper-left screen": {
+   "rect": [
+    34,
+    167,
+    123,
+    212
+   ],
+   "meanY": [
+    52.44,
+    60.93,
+    53.31
+   ]
+  },
+  "lower-left screen": {
+   "rect": [
+    32,
+    266,
+    114,
+    305
+   ],
+   "meanY": [
+    68.16,
+    81.87,
+    70.25
+   ]
+  },
+  "counter screen": {
+   "rect": [
+    323,
+    286,
+    402,
+    331
+   ],
+   "meanY": [
+    59.43,
+    64.53,
+    57.15
+   ]
+  },
+  "upper-right screen": {
+   "rect": [
+    308,
+    171,
+    400,
+    218
+   ],
+   "meanY": [
+    52.46,
+    58.28,
+    52.63
+   ]
+  },
+  "door": {
+   "rect": [
+    164,
+    145,
+    264,
+    298
+   ],
+   "meanY": [
+    51.68,
+    53.16,
+    53.16
+   ]
+  },
+  "court house": {
+   "rect": [
+    80,
+    465,
+    335,
+    612
+   ],
+   "meanY": [
+    51.91,
+    58.27,
+    54.45
+   ]
+  },
+  "road house": {
+   "rect": [
+    96,
+    855,
+    309,
+    956
+   ],
+   "meanY": [
+    53.85,
+    59.82,
+    54.63
+   ]
+  },
+  "near": 6178,
+  "before": 2037,
+  "trial": 7000,
+  "notes": "RGB display luma Y prime means over pixel rectangles in 416x1026 columns. Order near, roof-only far, integrated far. Red counts are approximate JPEG colour thresholds."
+ },
+ "visibility": {
+  "before": {
+   "largestCoursePixels": {
+    "Court": 2827,
+    "Outshut door": 8526,
+    "Well": 6330,
+    "Turn": 6277,
+    "Giovesse road": 436,
+    "South road": 671,
+    "Castle stair": 1682,
+    "Castle crest": 2097,
+    "Castle road": 20,
+    "Giovesse panorama": 128
+   },
+   "nearMismatch": 31046
+  },
+  "final": {
+   "largestCoursePixels": {
+    "Court": 1038,
+    "Outshut door": 2445,
+    "Well": 1119,
+    "Turn": 1276,
+    "Giovesse road": 185,
+    "South road": 279,
+    "Castle stair": 1158,
+    "Castle crest": 1434,
+    "Castle road": 19,
+    "Giovesse panorama": 69
+   },
+   "nearMismatch": 23505
+  },
+  "notes": "640x480, ten matched diagnostic poses including a high panorama. Background is the corresponding site LOD. This metric compares initial far and roof-only far, counting disagreement on the three house silhouettes before independent porch trim."
+ }
+}

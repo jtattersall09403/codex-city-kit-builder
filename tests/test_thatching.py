@@ -138,6 +138,89 @@ class ReedRoofs(unittest.TestCase):
             z = .95*vertical(pieces, aisle, .65, 1)-.54
             self.above('gable aisle', aisle, z, 2.10)
 
+    def test_distant_outshut_roll(self):
+        import thatching
+        for width,depth,rise in ((5.084,4.138,1.93),(5.020,3.372,1.613),
+                                  (4.948,3.288,1.578),(4.36,3.28,1.13),(8.2,7.2,4.392)):
+            f=Fabric('Outshut',1,profile='game')
+            span=width+.254
+            front=-depth-1.018
+            thatching.lean(f,span,front,lambda u,y:3.392+rise*(1+y/depth))
+            self.assertFalse(f.hulls or f.sockets)
+            self.assertEqual(set(f.faces),{'rush'})
+            roof=f.pack(SCALES)['rush'].reshape(-1,3,8)
+            # Include the complete underlay, head laps and turned edge.
+            self.assertLessEqual(len(roof),136 if width<=5.1 else 292)
+            roll=roof[roof[:,:,1].max(1)<front-.012]
+            self.assertGreater(len(roll),20)
+            self.assertLess(np.ptp(roll[:,:,0],axis=1).max(),.32)
+            self.assertGreater(np.ptp(roll[:,:,1]),.082)
+            self.assertTrue(np.all(roll[:,:,4]<0))
+            uv=roof[:,:,6:].astype('f2').astype('f')
+            d=uv[:,1:]-uv[:,:1]
+            self.assertTrue(np.all(abs(np.linalg.det(d))>1.e-7))
+
+    def test_distant_outshut_frontage(self):
+        # Keep the coloured screen on both sides of the actual doorway.
+        # Cast beyond the rails toward all twenty motifs, at the installed pitches.
+        for args, limit in (((5.084, 4.138, 1.93, 1, False), 2700),
+                            ((5.020, 3.372, 1.613, 0, False), 2488),
+                            ((4.948, 3.288, 1.578, -1, True), 2800)):
+            lib = {}
+            key = reedcourt.house(lambda *row: None, *args, registry=lib)
+            f = Fabric(key, 1, profile='game')
+            lib[key](f)
+            packed = f.pack(SCALES)
+            self.assertLessEqual(sum(len(v)//3 for v in packed.values()), limit)
+            cloth = packed['madder'].reshape(-1, 3, 8)
+            self.assertEqual(len(cloth), 20)
+            self.assertTrue(np.all(cloth[:, :, 4] < -.99))
+            origins = cloth[:, :, :3].mean(axis=1)
+            self.assertEqual(int((origins[:, 0] < 0).sum()), 10)
+            origins[:, 1] = -args[1]-.169
+            scene = EmbreeScene()
+            meshes = [TriangleMesh(scene, np.ascontiguousarray(v[:, :3].reshape(-1, 3, 3)))
+                      for v in packed.values()]
+            rays = np.tile([0, 1, 0], (20, 1)).astype('f')
+            hits = scene.run(origins, rays, output=1)
+            self.assertTrue(np.all(hits['geomID'] == list(packed).index('madder')))
+            # Probe each batten from behind any foreground door post.
+            x = .923+(args[0]/2-.976)*np.arange(9)/8+.027/2
+            stakes = np.tile([0, -args[1]-.132, 1.739], (18, 1)).astype('f')
+            stakes[:, 0] = np.r_[-x, x]
+            hits = scene.run(stakes, rays[:18], output=1)
+            self.assertTrue(np.all(hits['geomID'] == list(packed).index('drift')))
+            np.testing.assert_allclose(hits['tfar'], .018, atol=.004)
+
+    def test_screen_mats(self):
+        import reedrooms
+        for kind, w, d, z in (('stitch', 3.294, .78, .772),
+                              ('cloth', 1.695, .354, 1.124),
+                              ('dry', 2.218, .722, .622)):
+            f = Fabric('Rack', 0, profile='game')
+            reedrooms.mount(f, kind, w, d, z, {})
+            packed = f.pack(SCALES)
+            faces = np.concatenate([packed[m] for m in ('wicker', 'straw')])
+            tri = np.ascontiguousarray(faces[:, :3].reshape(-1, 3, 3))
+            n = round(w/.572)
+            self.assertLessEqual(len(tri), 12*n)
+            normal = np.cross(tri[:, 1]-tri[:, 0], tri[:, 2]-tri[:, 0])
+            scene = EmbreeScene()
+            mesh = TriangleMesh(scene, tri)
+            # Cast through all screen centres from both sides. Opposite
+            # diagonals used to cross, hiding each skin behind a backface.
+            starts = np.array([(w*((i+.5)/n-.5), 0, z+h) for i in range(n)
+                               for h in (1.16, 1.33, 1.49)], dtype='f')
+            thickness = 2.
+            for side in (-1, 1):
+                starts[:, 1] = side
+                rays = np.tile([0, -side, 0], (len(starts), 1)).astype('f')
+                hits = scene.run(starts, rays, output=1)
+                self.assertTrue(np.all(hits['geomID'] >= 0))
+                self.assertTrue(np.all(normal[hits['primID'], 1]*side > 0))
+                thickness = thickness-hits['tfar']
+            self.assertTrue(np.all((thickness > .004) & (thickness < .016)))
+
     def test_outshut_weather_layer(self):
         # Three installed roof pitches and the extremes allowed by reedcourt.house.
         for width, depth, rise in ((5.084, 4.138, 1.93), (5.020, 3.372, 1.613),

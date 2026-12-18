@@ -1,0 +1,10 @@
+test_original_beds (test_hip_bed.HipBed.test_original_beds) ... ok
+test_watertight_returns_and_mitres (test_hip_bed.HipBed.test_watertight_returns_and_mitres) ... ok
+test_fascia_profile (test_fascia.TestFascia.test_fascia_profile) ... ok
+test_hip_selects_fascia (test_fascia.TestFascia.test_hip_selects_fascia) ... ok
+test_same_contract (test_fascia.TestFascia.test_same_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 7.243s
+
+OK

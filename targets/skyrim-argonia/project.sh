@@ -4,9 +4,14 @@ root=$PWD
 export PROJECT_SITE=1 ARGONIA=${ARGONIA:-$root/../project}
 export PYTHONPATH="$root/../scratch/pkgs:$ARGONIA:$root/src:${PYTHONPATH:-}" OPENBLAS_NUM_THREADS=1
 tempdir=$(mktemp -d "$root/../scratch/project.XXXXXX")
-mkdir -p "$tempdir"/{atlas,materials,survey,Review}
+mkdir -p "$tempdir"/{atlas,survey,Review}
+# Project registration reuses the exact surveyed recipes and native sources.
+KIT_LEAFCARDS=$(python src/leaf_transfer.py --project)
+export KIT_LEAFCARDS
+if [[ "$KIT_LEAFCARDS" == 1 ]]; then export KIT_PROFILE=game; fi
+ln -s "$root/materials" "$tempdir/materials"
+ln -s "$root/plans" "$tempdir/plans"
 cp survey/plan.json "$tempdir"/survey
-cp materials/earth_n.png materials/index.json "$tempdir"/materials
 cd "$tempdir"
 python "$root"/src/build.py
 python "$root"/src/quality.py

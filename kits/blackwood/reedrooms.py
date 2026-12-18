@@ -359,8 +359,9 @@ def mount(f,kind,w,d,z,h):
     a=w*(j/n-.5)+.094;b=w*((j+1)/n-.5)-.084
     Z=lower+.073
     corners=[(a,bottom,Z),(b,bottom,Z+.034),(b+.011,depth,upper-.087),(a-.007,depth,upper-.063)]
-    f.face('wicker' if j%2==0 else 'straw',corners)
-    f.face('wicker',corners[::-1])
+    from fibre_stock import bound_panel
+    for face,skin in enumerate(bound_panel(corners)):
+     f.face('straw' if face==0 and j%2 else 'wicker',skin)
     for x in (a,b):stick(f,(x,bottom,Z),(x,depth,upper-.069),.032,'cord')
     if not f.lod:
       for u in np.linspace(0,1,6):

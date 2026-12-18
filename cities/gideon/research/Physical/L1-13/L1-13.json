@@ -1,1632 +1,586 @@
 {
- "authority": "Measurement only. No change of score, acceptance, tested status or scope.",
- "changedInputs": {
+ "id": "L1-13",
+ "title": "Inspect thatch, cordage, cloth and climbing growth",
+ "scope": "Game and source geometry on representative growth and fibre stock, real mixed NIF exports and explicit masked transfer through district and room assembly. Compared exact packed triangle streams, material labels, sockets and hulls.",
+ "current": {
   "src/fibre_stock.py": "ccbc7ae5f764278ad464c831778ad9c20a78ed87625183dc2f3787995a26544c",
-  "src/fittings.py": "356b1ac4facf835ced86650a960f6a4ef3b3c3ec595862d9f5107de6af8e83fe",
-  "src/kit.py": "7305c2e33b5c4e840e0e2055afe7c65646960301cdce7d705e64ed361646ebb1",
+  "src/thatching.py": "3f681afaa5741615fac916dbaa40d9215b44c8054b7543c0cd838341a0f11664",
+  "src/kit.py": "a2eb282afaf4759a8c3eb238b426bd669f1828c5402befa9a15569340064ba31",
+  "src/estuary.py": "8562c66efb8f067560ea72d8ae3d736eb705c1561b67e93fb258a5d4ff7768e4",
+  "src/portcraft.py": "7054737b1fc3a650d62830a6866529a4e32ba3a17e147d6926222b862dd02c8d",
+  "src/leafsheet.py": "a2e4fbd017def92004dbca3e0beaa169dcfbe8c2d43b382abeb1ced4bc0ec525",
+  "src/leafcards.py": "f3ccaaf94d0d6744f0539a1c70dd0b4b923bf4a87c1f3130652c6b142a9dd890",
+  "src/dds.py": "92ea74144b7ed7fb2fd6f0311488d5d061fe0bfb82965dc09e878c79f9903fbe",
+  "src/mossbed.py": "3bfe0f02012acacaa33ed4dbb463b83a7c97a3a266bfdf04ba785c4cfa74361b",
+  "src/bedcap.py": "37e4ade1af928a65f59bec7a11756ccc923b46fb0194228364b216fd1d54c6b8",
+  "src/fittings.py": "40527bbce93e4d7f7fb9bd5ec56132accb50b9675527b33157d34fedad5227f6",
+  "src/twyllbek.py": "3a79a6a08305d5352b78909caff84d87b706f50058d80b6d95d14e299fc59df4",
+  "src/carving.py": "a1346661f3597f7d60b70a7b857fde9eafc1d28c8f321e99830b406157f4bc90",
   "src/polish.py": "c86b2fe7c48d4ab4c3f5d39d93448ba90f40afdedf7833155f0acc4f79e56ee3"
  },
- "context": {
-  "changedPennon": {
-   "RimBanner:game:0": {
-    "bronze": [
-     [
-      664,
-      "e0015323ee12faaa8d883a1c7063e472fc9fada0f2b4a6a712228019db26b47f"
-     ],
-     [
-      700,
-      "f70706ffb8730dd0b156d454ee233f814415286e506f8fba9bffd61955a99c21"
-     ]
-    ],
-    "madder": [
-     [
-      96,
-      "49ec6af54c9c37c321478da970c5873db47a530e33d7d3de6e1a2f1faedd2ee2"
-     ],
-     [
-      400,
-      "7cec8cf991192d27ad3f60e7714ffc9ed94bf1314fe2354a5074b917013b76bb"
-     ]
-    ]
-   },
-   "RimBanner:game:1": {
-    "bronze": [
-     [
-      80,
-      "63580c9b985afd31f20f87e1d455e52a69e8a401df9f93a5f55d95193c697c4a"
-     ],
-     [
-      116,
-      "74105ba2acdd66a809113f69656abd85d9e31ba2d58bd5748d5bfec5423664c5"
-     ]
-    ],
-    "madder": [
-     [
-      96,
-      "49ec6af54c9c37c321478da970c5873db47a530e33d7d3de6e1a2f1faedd2ee2"
-     ],
-     [
-      268,
-      "436d491bf2e6268f372fe8ddae7edf45948eace8bc18ae5141686ca21d03e145"
-     ]
-    ]
-   },
-   "RimBanner:source:0": {
-    "bronze": [
-     [
-      1346,
-      "ed010c6665d222d5625529da8076af8943ce24037e4f88c672e7e02a31f4ead8"
-     ],
-     [
-      1356,
-      "389ef2db21ae31fe4520f9d87f3c0dc9c4095b950984a95ec2805762aef75fef"
-     ]
-    ],
-    "madder": [
-     [
-      200,
-      "03269d64d6aebb336a9d30ec18de45456ede93e3f8ae13cb8c44d3c0a35b30bb"
-     ],
-     [
-      412,
-      "f509f5be07b84e257caa86b1a0746a58a384a74ddd40fee48ff3b680e31feb58"
-     ]
-    ]
-   },
-   "RimBanner:source:1": {
-    "bronze": [
-     [
-      80,
-      "63580c9b985afd31f20f87e1d455e52a69e8a401df9f93a5f55d95193c697c4a"
-     ],
-     [
-      116,
-      "74105ba2acdd66a809113f69656abd85d9e31ba2d58bd5748d5bfec5423664c5"
-     ]
-    ],
-    "madder": [
-     [
-      96,
-      "49ec6af54c9c37c321478da970c5873db47a530e33d7d3de6e1a2f1faedd2ee2"
-     ],
-     [
-      268,
-      "436d491bf2e6268f372fe8ddae7edf45948eace8bc18ae5141686ca21d03e145"
-     ]
-    ]
-   }
-  },
-  "context": "Same fixture operator, key and detail. SHA-256 over packed little-endian float32 xyz, normals and UV plus separate hull and socket JSON. The scoped fixture keeps the earlier peening change which is already covered by the earlier cordage replay. All unchanged rows below are literal byte matches across isolated builds.",
-  "controlProbe": "e5e5a8094d870a3cdb1e1df0b572621d668f28f2269110db4448ee7eb82464be",
-  "cordageKeys": 25,
-  "currentFixtureDigest": "69bb3cb8aa143380ec3cd4a6784dc8676524f9f2ecdfa0b377999923f0f78baf",
-  "exclusion": "RimBanner bronze and madder are changed in both profiles at both distances. Review separately. Curtain masonry, newly occupied screens and timber sign placement are also outside the equivalence scope.",
-  "finalManifest": "64a01fc0c8dfbab5eb598ed53cb09d0bca8526a2fc3263b39fa0be88f9687fb6",
-  "leafcardCuts": 16,
-  "previousBindingLedger": "03a2613cc05b092515920e3bde41ca985d618b0958376cd2893c1a5cbf75f272",
-  "previousFixtureDigest": "12f6fc289903c7ae5c05178aa77b3fc465bfc1771fa90f8a68bc7f0e8c74d580",
-  "scope": "Partial measurement for new review only",
-  "scopeProbe": "d190124aa94e163d04084afa8ff042cec1621dfd7efcb180840cdb24f9f80a0e"
- },
- "currentInputs": {
-  "src/bedcap.py": "37e4ade1af928a65f59bec7a11756ccc923b46fb0194228364b216fd1d54c6b8",
-  "src/carving.py": "a1346661f3597f7d60b70a7b857fde9eafc1d28c8f321e99830b406157f4bc90",
-  "src/dds.py": "8f27a3f4659f422cae81d1d4333a41d1a1be0f72b4f729824adeb66fe7539da6",
-  "src/estuary.py": "8562c66efb8f067560ea72d8ae3d736eb705c1561b67e93fb258a5d4ff7768e4",
-  "src/fibre_stock.py": "ccbc7ae5f764278ad464c831778ad9c20a78ed87625183dc2f3787995a26544c",
-  "src/fittings.py": "356b1ac4facf835ced86650a960f6a4ef3b3c3ec595862d9f5107de6af8e83fe",
+ "priorChanged": {
+  "src/thatching.py": "1da18de34a312fb987f20c9121b2f35fb34c60576c8550b5d4c70e68ca8691a6",
   "src/kit.py": "7305c2e33b5c4e840e0e2055afe7c65646960301cdce7d705e64ed361646ebb1",
-  "src/leafcards.py": "f3ccaaf94d0d6744f0539a1c70dd0b4b923bf4a87c1f3130652c6b142a9dd890",
-  "src/leafsheet.py": "a2e4fbd017def92004dbca3e0beaa169dcfbe8c2d43b382abeb1ced4bc0ec525",
-  "src/mossbed.py": "3bfe0f02012acacaa33ed4dbb463b83a7c97a3a266bfdf04ba785c4cfa74361b",
-  "src/polish.py": "c86b2fe7c48d4ab4c3f5d39d93448ba90f40afdedf7833155f0acc4f79e56ee3",
-  "src/portcraft.py": "7054737b1fc3a650d62830a6866529a4e32ba3a17e147d6926222b862dd02c8d",
-  "src/thatching.py": "1da18de34a312fb987f20c9121b2f35fb34c60576c8550b5d4c70e68ca8691a6",
-  "src/twyllbek.py": "3a79a6a08305d5352b78909caff84d87b706f50058d80b6d95d14e299fc59df4"
- },
- "family": "L1-13",
- "matchingOutputs": {
-  "Canoe:game:0": {
-   "fit": "8968f5950d23efe4e8a3b43eb88f2ba2db0bf1f53a090e6a70650ef7d5b58043",
-   "groups": {
-    "cedar": [
-     576,
-     "ce31ea03368114b2125e64c7713a1975e43e75441edc53a776ce317d56a32f65"
-    ],
-    "cord": [
-     3072,
-     "3413985c1520d2f1c571aebba40a2b556f457243b4ea110961b9f616617776ce"
-    ],
-    "drift": [
-     1268,
-     "71d520ff6827d291e695f6ba2d3c85baf52ca99984a449c7daa6ff4707d14229"
-    ],
-    "endgrain": [
-     680,
-     "3f4ab7bcaddbd55b6c724d991107ce60f0bf43bf541d9ed9817d1b91d150c1ab"
-    ],
-    "lozenge": [
-     219,
-     "35a48ea23ebbcf756c4da6cedb38bbee0e230b406e266073a55ee70c0da1e9cd"
-    ],
-    "oak": [
-     180,
-     "2d0352a0bc7f490b9e936ce39789fb3c2d61d87c9501bb5b4a9c35b81cca3262"
-    ]
-   }
-  },
-  "Capstan:game:0": {
-   "fit": "39dbe68f09246b39fdb65f7ea1305243aeb6ad116a9b4b62c6fbb6c67b9bd78e",
-   "groups": {
-    "bronze": [
-     2520,
-     "d6784ab19ac6dbcec88ad9fa9c09d9b1024c5ba72a02ecae696a9baca54a7a4d"
-    ],
-    "cord": [
-     6336,
-     "29d75f07e6666c481b82397669dac2cc64931dca86ca3b97f2286b16a6a468cd"
-    ],
-    "endgrain": [
-     40,
-     "1404af26a141d787682f10c896175ff47d7675373cab60d1404bd923d1a7d999"
-    ],
-    "iron": [
-     1982,
-     "92d8eb0339c1a59fa8d0a84e5a22cc530b6a9e35993b7681f0323f499c8f340b"
-    ],
-    "oak": [
-     348,
-     "5b4fb0f79621a572f4c93ba869c6fc4c3ec271fba94d4aca1461e8a8ee3dabe5"
-    ],
-    "patina": [
-     216,
-     "380a635da1dd7964c78c0129e6ce30df9621d5485d804f6976ba3858d6bf6f6d"
-    ]
-   }
-  },
-  "Coaster:game:0": {
-   "fit": "1825cddf9bfceb68d3d1ad0cb76b343c842589484d88fbc8d74753401ccf64b8",
-   "groups": {
-    "bronze": [
-     18420,
-     "674c5742b61bce824548cd6fa633779b96598821f0b8940210a7f9e27db3f11b"
-    ],
-    "cedar": [
-     3670,
-     "fce8d75e765e108b17806f1b8b6e51ee7536baf66d8ac6605b9fa7aea48319a2"
-    ],
-    "cord": [
-     18314,
-     "0c5c13856cf6a1a686b52e7a6c94d77c87b7c95e07ce9d5c1ddf0b755478a26e"
-    ],
-    "drift": [
-     2606,
-     "ad04155b84988d19a89175bf33657839e7e7c38ee976b778b984276e8ec80db2"
-    ],
-    "endgrain": [
-     944,
-     "8c38fc4566dae63e8ab40ffc5d6401a10b218f64ff7a677d74a569cdad1491a0"
-    ],
-    "iron": [
-     55296,
-     "544f8a58ce445de94ac0e6e89c1d7fffed65e3745541af88f0615475e572109d"
-    ],
-    "madder": [
-     192,
-     "a1f91bc3bc33d2f082d976fad63647ccfd60b81dc83f284c63de186e871ff108"
-    ],
-    "oak": [
-     3211,
-     "f11c5535e7c0a1395ac94df0e06061711c292cca742b075290f78887704119c5"
-    ]
-   }
-  },
-  "Creeper:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "leafcards": [
-     184,
-     "b7cf29988f4cf858e3d34ecbad4e8805c9996dc0559439a08594d5175d6a39d9"
-    ],
-    "moss": [
-     524,
-     "900fbac266c4288fbc33931573b034a0aa81c84d62a9636d3fa7db7a291ab4b6"
-    ]
-   }
-  },
-  "Creeper:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "leafcards": [
-     166,
-     "e7eedebdeea7a61759707e50ed5fd2ae825fbe45677bc588e124c662b0e33c25"
-    ]
-   }
-  },
-  "Creeper:source:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "leaf": [
-     3840,
-     "0e31a458564b86b2071a5f5f961c6741e7a68c2982bde899e4ac6b2c92f0a698"
-    ],
-    "moss": [
-     3470,
-     "7603bc985b6cd0ca2c2f06832ed61c9d78185c2f0603e6346c0ae9d996b21911"
-    ]
-   }
-  },
-  "Creeper:source:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {}
-  },
-  "EndTie:game:0": {
-   "fit": "8c280bdf93dcaa83bdd2d9d628042ddef9b6449fcafb820e44efb62b9dcd2332",
-   "groups": {
-    "cord": [
-     4480,
-     "b3157aab5b720ec0910de9b58f6a7eef3f12b2cdb708a18eaed5ed9b8c79878e"
-    ],
-    "drift": [
-     144,
-     "c95c466deb336325b65843fd303c081b8ef268c7c4883a79ace02ab674176b32"
-    ],
-    "endgrain": [
-     72,
-     "0b50c615bf81fa31393698f742988965fac862a3909b5b0e246eabfa31869a1c"
-    ]
-   }
-  },
-  "Fender:game:0": {
-   "fit": "c2eae0c5f53620b3b819023b5eb1c01de7c15598f682bd6166450136ae2af6db",
-   "groups": {
-    "bronze": [
-     588,
-     "a5408a459dfd95be39590d8374a959769bebe37dbc4ef35df49ce83a18960eb9"
-    ],
-    "cord": [
-     3456,
-     "f63554df9c883d6181fa5d08fef0c4c9b352f888cd5fa37583ecbd47d06a671f"
-    ],
-    "drift": [
-     112,
-     "188c933abe67e9ebab4f24a710c7979f462dc054474cb61d20b9003614979e54"
-    ],
-    "endgrain": [
-     8,
-     "ab49337cbab73eeea409596734d055397458199450a9ff30e44fbfe03bfc8944"
-    ],
-    "iron": [
-     252,
-     "5c22ba6753720f61187e8af06076409e1dc72eb9af0c77fc92f077a0903c0162"
-    ]
-   }
-  },
-  "Ferry:game:0": {
-   "fit": "dc51ecc54501f3e6332dd3480a1d260aad3a7132ffaf610df2d0c063a037f3a3",
-   "groups": {
-    "cedar": [
-     688,
-     "fcec1b1adf32a099c29dafeb4a9b8436f0bdd42740a1b3d0620dded0def00277"
-    ],
-    "cord": [
-     13427,
-     "4fd30d11e16527e5c96292d06dabab1521adb6429541198a31ac4630174965d7"
-    ],
-    "drift": [
-     2202,
-     "a7ad2537faeb32312cf1b1892e009651f0e767618ffed015bf4462bc8e5d5c32"
-    ],
-    "endgrain": [
-     1074,
-     "83d028405b0a131eb7efa8863f3d04910835433e7d1ab6bc7c789e6194915065"
-    ],
-    "lozenge": [
-     215,
-     "3d0048d0d02b134ff490a58b48a006d9334f1259e76d986241c289389b5bc779"
-    ],
-    "oak": [
-     835,
-     "3eaa002e11b6edd90a5f455f4d778375c73cc32a6c501bdbdd4f289e1706a7bf"
-    ],
-    "rush": [
-     1658,
-     "1e52f85d4e6a00684c99132e09d73cdacc4424656d0b38d5870948353529e747"
-    ]
-   }
-  },
-  "Float:game:0": {
-   "fit": "aa1f13007d651d8390d5f8c966a85a9658a4aa1c125dc88084627a96d761d062",
-   "groups": {
-    "cedar": [
-     576,
-     "00db549a45d6c3d12f74a6f44b92d2c27eeb62b9a045812bec775496f6681f41"
-    ],
-    "cord": [
-     3072,
-     "aecc5ee485fb908c70894fbaa71c3af86efe7878031c647c0990afea68edf5a4"
-    ],
-    "drift": [
-     1308,
-     "9fe0cc40ebfb8f6c2164dd94a23a918ab8736833534d16ff2c53226231a2e30c"
-    ],
-    "endgrain": [
-     688,
-     "ecec82af873ad20c644e6682c18f8a171526f28f55d1eebdf3d3dd7867dd321e"
-    ],
-    "lozenge": [
-     216,
-     "b7f9ca5d63defb8a938738a70e6d2363461500db4f6474ca6154816d82b1a9ad"
-    ],
-    "oak": [
-     180,
-     "819031969e9596d4ec4c55c6718910f6188df241680ced1da5dd07eb24dc7bd3"
-    ]
-   }
-  },
-  "HeadSpar:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "bronze": [
-     2056,
-     "fa0cfa5364814607388fd0e1eb622b659d1dc6d120d40dc03b2cf3d326c160ae"
-    ],
-    "cord": [
-     6241,
-     "5f1546008dedfc92ad26ef5bc20d87c286cb0b0ead193c0b82004c5087b91188"
-    ],
-    "drift": [
-     96,
-     "cd95c41da923c6fb9214409350ee7a063075c61a38e02f14b749c794f18bef0f"
-    ],
-    "endgrain": [
-     47,
-     "23f78d34a7dac74956497768e0e7f455576710eb961bd514a0e30b177bbac58f"
-    ],
-    "iron": [
-     220,
-     "f86d58ecc9eedfe0d297f011fcccf9af76ca061eb91bef36637c258fb1566300"
-    ],
-    "plaster": [
-     2118,
-     "467d9bc4677cd362261dc99cce92e55f5910e069fc4de7dd67733a19ae7ad5de"
-    ]
-   }
-  },
-  "Ivy:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "leafcards": [
-     244,
-     "5f638dd84a91f23cf634457ce9d76b878699f2e706630efc548b9345d77847ad"
-    ],
-    "moss": [
-     726,
-     "567c6e665dcf7d429e4ebdde65be1be3b1c8f8dafe52d1bd5adbf0b56d6b19cf"
-    ]
-   }
-  },
-  "Ivy:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "leafcards": [
-     218,
-     "8f6bcecaab0e93e999c1bdda59fa6984ed04ffbd18be1b63296914b9fdfcead0"
-    ]
-   }
-  },
-  "Ivy:source:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "leaf": [
-     2840,
-     "c42eb45031d685ff6ddea0eb750f89f77667bc1e41fa4b3ab932a3664a50eb17"
-    ],
-    "moss": [
-     7868,
-     "828964dd8ea60cbcc30d9ce3315ba8ed29e48c326a7ef1330ea8e6a3f45fb863"
-    ]
-   }
-  },
-  "Ivy:source:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {}
-  },
-  "IvyMat0:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "ivory": [
-     528,
-     "0e1f9af69fd8fcaa872ccb01e52060249f3604a11f18b9d8d10bf394cb1ef92d"
-    ],
-    "leafcards": [
-     616,
-     "f22774d3d2a9d67c355527fc1d9919c31542780ec6e0653bd7be094e42f61742"
-    ],
-    "patina": [
-     192,
-     "21c8fe81e61183ef320eadbae480e0f68b2bd66f17d6c11e223adeb9b1846118"
-    ]
-   }
-  },
-  "IvyMat0:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "leafcards": [
-     140,
-     "38f9b4f9115cd127b9469e187f6e4cb5f5c702b5cbb0a08a5a1f58c1a6dca0de"
-    ]
-   }
-  },
-  "IvyMat1:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "ivory": [
-     660,
-     "a0b0049ffdaa7f9415aa315d7cd09501b3569acc780cc26571a44376f397ad3b"
-    ],
-    "leafcards": [
-     616,
-     "6efb5522bfe7b6cc0560a9ee5651fd815ea411279dc8cf821aefedf6caf7f575"
-    ],
-    "patina": [
-     240,
-     "c0939cebb6d56eabc5417ec932254ed5f14fd9512c8f8b2329afac40f1ceefbb"
-    ]
-   }
-  },
-  "IvyMat1:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "leafcards": [
-     140,
-     "41d9766996cf0723fd42d12627238fdf44f5e60b5fb3894e6d37263708a10fd6"
-    ]
-   }
-  },
-  "IvyMat2:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "ivory": [
-     528,
-     "c1248ad8cbca591d1e20e8fad457cf6cabc988dd9159d09a6747bdf429a23b74"
-    ],
-    "leafcards": [
-     616,
-     "e4875da596e8ae61fe3d353ae57532eb5757ae52c44c6160a6da6b768549190f"
-    ],
-    "patina": [
-     192,
-     "a47d6aa56018d448fc1226cb5932dfb02e9f184d82fbf0cf250068cc8442256b"
-    ]
-   }
-  },
-  "IvyMat2:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "leafcards": [
-     140,
-     "d73f4f9e9748c52c3114897717915362eb1f371af7b24aca2d87b88f1463ffde"
-    ]
-   }
-  },
-  "IvyMat3:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "ivory": [
-     638,
-     "90e3503c0b62d166d6731677590fddd77fbf194f1cbe46985164524cffb48174"
-    ],
-    "leafcards": [
-     616,
-     "1ac8b0a5ef626ce52d823d3eebf690744101ab28f6f946250cc17ef080dc55a6"
-    ],
-    "patina": [
-     232,
-     "3bdf691486a3b326d7f2496065a9f10ae4008e8124ba760f58bd3314f48d75bc"
-    ]
-   }
-  },
-  "IvyMat3:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "leafcards": [
-     140,
-     "9490399667a252e830ebe9e49f46b09bd31e68c784d61df6fa2023b98ca982d8"
-    ]
-   }
-  },
-  "IvyPlotTipped:game:0": {
-   "fit": "014a399959d523fdc6f4eb55c7b23de926cd39d14b70c633450a3bbebbf7052f",
-   "groups": {
-    "ivory": [
-     979,
-     "62bb6cfcc72bc37397b122ee9592faad23cc3cd495ed41ed99dfd37facdae7cc"
-    ],
-    "leafcards": [
-     360,
-     "c2025484a7b88a4d3d528abbaef24fe64e69173a1b9ad850b8b34f8ac82d9a28"
-    ],
-    "moss": [
-     428,
-     "525a753e3a897e390b4473ce0121767d8117be11eba8ef962db485a60d5ddf45"
-    ],
-    "patina": [
-     158,
-     "d84986d1647b14324f8deef68de2a277129ce519b2230ff0599ef2f19054cc9b"
-    ],
-    "worn": [
-     390,
-     "500661431a7b52260e83dab31eebedc23387d6c8790a001fb15580d7e4998fbc"
-    ]
-   }
-  },
-  "IvyPlotTipped:game:1": {
-   "fit": "014a399959d523fdc6f4eb55c7b23de926cd39d14b70c633450a3bbebbf7052f",
-   "groups": {
-    "ivory": [
-     180,
-     "671a057b749c055f4a9f7bc96179cd5454519f1e7bb883f01a1889b10d0a3186"
-    ],
-    "leafcards": [
-     60,
-     "d37a4e4dd45f99cbd151b3b0d52fbb8d4af8dc4aeeac3dfec2f3e51d2a721431"
-    ],
-    "moss": [
-     188,
-     "89136e0bb35454fdb8dffe52e722cbfad1a34cfaee36302390464eea41ac869d"
-    ],
-    "patina": [
-     36,
-     "b0cd8db07ddfc1eae9315b06e01da6fd98bab15f6ea3c2034c4a23e0e5ac99db"
-    ],
-    "worn": [
-     120,
-     "fe31ee34a4002e74d6a67c1f878a87d461d3ac17682e15158192cf48b9bd4b32"
-    ]
-   }
-  },
-  "IvyPlotWet:game:0": {
-   "fit": "a99e9b7902385e89976a18f9405599337aaf7ab290882f90d163592aa2ac797e",
-   "groups": {
-    "ivory": [
-     1276,
-     "d4a495572a54579405919be39210bd3345162c59a6a93cf52003a3a7a87214a8"
-    ],
-    "leafcards": [
-     536,
-     "c46f5d6ab3baf82fab5eda2d2aefa799e44c6fb297ad4c27f8ee544a60345586"
-    ],
-    "moss": [
-     428,
-     "7b54a5d68212d20f5b89034ad2eaea99e37cf0adc2fa2d481b03315455e73ad9"
-    ],
-    "patina": [
-     205,
-     "3cbbadd630d718f0d51bb8c609526f1a3aa24c6b79c2768ef633444f69d14b71"
-    ],
-    "worn": [
-     590,
-     "0d1163b2c72391fee33076f6bcad3faee11fac37184194f484f7d6ceb10b20bb"
-    ]
-   }
-  },
-  "IvyPlotWet:game:1": {
-   "fit": "a99e9b7902385e89976a18f9405599337aaf7ab290882f90d163592aa2ac797e",
-   "groups": {
-    "ivory": [
-     228,
-     "02d44c6af56d9cea5e38a436d80c265fabe3efc041da4e51bc3dde3feef07a41"
-    ],
-    "leafcards": [
-     100,
-     "f238c9e7bb03e6f58b017f3104ce92b07b32dac187f69e810e7383129b9dc0e3"
-    ],
-    "moss": [
-     188,
-     "2bf768c9b19b32ca46b4f511f349de6669fa416337ff8b7b2ae45bcf73b34b58"
-    ],
-    "patina": [
-     48,
-     "c8f9c6155e09380f2568f852f69e6f6be689c39764ba0276546b38ff4fd8c086"
-    ],
-    "worn": [
-     180,
-     "3a7619f4ddc04989e468bce1ac394a764405ee070e225e94249dc15583fa8fcd"
-    ]
-   }
-  },
-  "LeanReed478baa1ae1:game:0": {
-   "fit": "332ad9afcaf97b2a44d0758ce428a2eedbcdc440361f273f341f754b3e00e4e2",
-   "groups": {
-    "cord": [
-     27631,
-     "756fbcc779016c76dcfde87dfc61a807d0b934710aa79c2f7fa6ff33402a80cb"
-    ],
-    "drift": [
-     11920,
-     "d3529a036b2307bfb533bd4dcb9453672dd97a000d9f466d1c649730460d9f94"
-    ],
-    "endgrain": [
-     1097,
-     "284160107c3f957a638a1b09a5ede66e18ac191c87adddf54ac4f068627110d2"
-    ],
-    "madder": [
-     129,
-     "bb66cf5c02da66037eecf90cd792a6238b09a7c30a0372aa1d19e8606c1af174"
-    ],
-    "patina": [
-     825,
-     "7dcfe62193e082ac3aa79544c25b660c61e80509df2dca2e174448dea2e1f5cf"
-    ],
-    "rush": [
-     5146,
-     "3ee678b84ed00d3f7c5ddaf17b0c9f74395a7221d5cad2c7eed272caa3b172be"
-    ],
-    "straw": [
-     394,
-     "4cf6cf5a4e984ab944607655615f9b184d29677ad7486d75e15d18a9e260b46a"
-    ],
-    "wicker": [
-     342,
-     "24658856985ad8bca7564286f811371848d2aa7c613a118f2019d0969b03f5a2"
-    ]
-   }
-  },
-  "LeanReed68edff441f:game:0": {
-   "fit": "c042e9da06972bae76cbd95a52c7b8f92c549d16e3ed24c84fd1a48dfe37f67f",
-   "groups": {
-    "cord": [
-     24417,
-     "385bff4402108a32f369bd2ff2d7a5c20120b68b02a7c2ffc245ee6a7284a994"
-    ],
-    "drift": [
-     10770,
-     "044b899d6eb30aebf1fe17ec691cb9f17c30d349453eb8532c68d98bddff5add"
-    ],
-    "endgrain": [
-     934,
-     "50bcad72a63c878ad2d1cad6cf11c3ed5ff93f9781a26c65aac33f58929a04f4"
-    ],
-    "madder": [
-     128,
-     "ddff73c188027d6eed2db20871ca47d63f9d84c0a19a6146c44981f80121ced6"
-    ],
-    "patina": [
-     828,
-     "1e9b5da2c2135c7eb9ffe5fb0e8b019b91c45d0e4e6b4f950f5d623e2b41739b"
-    ],
-    "rush": [
-     4623,
-     "71ba405b4f3dc1a8773ddf9ae3623db638578a8e7b85992bb23a6753f7dbbb80"
-    ],
-    "straw": [
-     422,
-     "22ca4ffa8444fa09683837a8e12bd6bb04c39bf89bbf9e0319e03796954e6ee5"
-    ],
-    "wicker": [
-     305,
-     "a91d8a29440ff2b1a41923316428bbb9314e7cb03b37608a0c780fc7d61a8dea"
-    ]
-   }
-  },
-  "LeanReedb880dbc33d:game:0": {
-   "fit": "263491263f1223c7ba0bf3f20899d7ea037d6d2f818b86401368197738ff16be",
-   "groups": {
-    "cord": [
-     25270,
-     "f31529d18af61545704230937f87a0b710f1544900383f1fc73fc83e2d701b0c"
-    ],
-    "drift": [
-     11199,
-     "2a7bfb88a0e7003d8194953d39cf89afcf9f428994081bcde397e9df0acee867"
-    ],
-    "endgrain": [
-     1006,
-     "b2adb7d2fb0acd6b9f3114da64b25ef9109a649d011adaba658a67ee4c8b8a27"
-    ],
-    "madder": [
-     136,
-     "1aef7267388ed40d25ecd1e1a658e6a4ed15ba8c106479311ea08501875b5ade"
-    ],
-    "oldstone": [
-     69,
-     "fe0a4a2791691a43f9564eb81c38ed3009ab898b19ac0f54e6f76256623ff860"
-    ],
-    "patina": [
-     1049,
-     "56f03aefd7c1c8bb20fc3cb737a34723eab2a0301a4af192d60cb60dc2e9800a"
-    ],
-    "rush": [
-     4475,
-     "ab3e8b7cfba61377bb9b61dc2e1e40ec11697da7201bfd3a7133988e05d6df31"
-    ],
-    "splash": [
-     42,
-     "623448435f1ee0c77b3501b0d9ba2eaa78488b0c7756e7fb2e13f6cee154dcaa"
-    ],
-    "straw": [
-     385,
-     "5ca98ef379c767873142dd47a1b20654e880fab9b344818d28b2ec85495db834"
-    ],
-    "wicker": [
-     342,
-     "1158c2722cc840811ca7399178b8f1498e172547c73572048060bcd31b84c54c"
-    ]
-   }
-  },
-  "Lighter:game:0": {
-   "fit": "da819578dad7844864a79dcbd732bde66342980afb7f7b688fdc6b2b836125fd",
-   "groups": {
-    "bronze": [
-     18255,
-     "5e8afed2698917f3b1ff983229bfd3f788e8fa6c792d9f28da0a3bcfd81de231"
-    ],
-    "cedar": [
-     3612,
-     "f4581a86167ec1158056dac4db0c1b32998aa879b3ae51c5e052fc815abaca7a"
-    ],
-    "cord": [
-     18369,
-     "8cfad01ac526c4035ebea30334297820ee086b26faba32a76759a4599a5167e8"
-    ],
-    "drift": [
-     2612,
-     "d32b86c4ad4706bd05ae237cd26b3a8a0ca7f5d21cf3a925ca6512c3df65179d"
-    ],
-    "endgrain": [
-     938,
-     "2f4fcbf96b26bec61ca9e8f87c6c0d9d6bdd6b46f5c3ccde92550a5fea71ff99"
-    ],
-    "iron": [
-     55126,
-     "7e904e4b1c6eb7809b99e8bd481cc3789cf90c1d5f688252bea8893387e20857"
-    ],
-    "madder": [
-     192,
-     "2eeb93c3f7b7feaf1f9ec67b3e268d6bb9d9e9fa4698d1f4680c7975ab5a927c"
-    ],
-    "oak": [
-     3304,
-     "b91cfbdb497c5d25ca53c855538950312b1f3ee32653675fd611673937185d32"
-    ]
-   }
-  },
-  "LowStage:game:0": {
-   "fit": "65d94d052d9090279cc22322c26415e772112ec3eb4b5bab338755fd16b65e01",
-   "groups": {
-    "cord": [
-     4096,
-     "ece068e2cf9d4226f926599c321e5a63880ecc766ae06be80d646cdc17d7e2b2"
-    ],
-    "drift": [
-     560,
-     "6babf4c45b518eae1ee2e65c0caf424f42a8ed3f2e9676bd42df465c406bb3b6"
-    ],
-    "endgrain": [
-     176,
-     "45545d0e87e03437ff7ec966ad4599a899dfe2a6718aa7ed662e419fe5ef3c60"
-    ],
-    "iron": [
-     800,
-     "7fe7b1125de2378811f62bef0a75bc1795696a47ebc762543c53d16002341471"
-    ],
-    "oak": [
-     166,
-     "3c4b7e29540578d2839134a80a0de683391d265b11adad82e1e17bc38eb76a7c"
-    ]
-   }
-  },
-  "PileLight:game:0": {
-   "fit": "88b7844eee9e0df61001026675e2def10a32186538413c18d3736b2b13e5e871",
-   "groups": {
-    "amber": [
-     24,
-     "e3d1db097c08b6d601e63bdba18aa61c3da7d851daf80f5bcba2838304a50ef6"
-    ],
-    "bronze": [
-     788,
-     "ca4da0845a40f05ca11cfbf7f91d85089f3afd5f5bf53784b546466f044ae0d0"
-    ],
-    "cord": [
-     7907,
-     "af943ab4743c7784a532a8de1cc8b45ee31ac9a6223820830bae93ae85789f8c"
-    ],
-    "drift": [
-     291,
-     "5eaf29f4acc9b31b70c557d68c614242c1bbf09b075c983d8c637039b7b8984e"
-    ],
-    "endgrain": [
-     96,
-     "17a8295511f0b51da9cf85120406e26c89e2eb5062e7aef181842ef4f58050c3"
-    ],
-    "iron": [
-     857,
-     "174f310cca4125115c9fc8bce62babe430a1d58cab07208546bfeec2669db37b"
-    ],
-    "oak": [
-     186,
-     "48b9794f39e0d0a3602d324c7b8eaa51ed26fa0a484c9daf56829da156c899d2"
-    ]
-   }
-  },
-  "PlaitCabin:game:0": {
-   "fit": "2665ba47f492dd5912a7afe9939223e52d53f0cfefef87a0bf0539caf0af841c",
-   "groups": {
-    "amber": [
-     24,
-     "e9a7b4792e86c4919841d8b74cb81d9b5fccbb184a696e82adb2a36f9dbac0b2"
-    ],
-    "bronze": [
-     3329,
-     "f9f4c3ec0726c31a4c7a4f21939d9c1862284958d8ea154279f3dd8042a94d6e"
-    ],
-    "cord": [
-     41604,
-     "7e56aecf2dead496e4874579d7ed92efc71544382aaf3d642824c9aa7d178d0b"
-    ],
-    "drift": [
-     1928,
-     "ecae01a99a06dd7daadbcd94513d216c273a223555726bfae7f6ecdc7c7b82d8"
-    ],
-    "endgrain": [
-     666,
-     "cbd90f5f7da5f1c3c04741e4c16d36bee90090fed0d71b147393c4d8c0f5168e"
-    ],
-    "glaze": [
-     75,
-     "ff38dc5b15731803c002620354714ad9af6cd393d1654612f48eca85e012e066"
-    ],
-    "iron": [
-     9373,
-     "59d9beb5a2958ab8fc84a8f761cf5eaf2ff8313336ebd9ba29ac83c66f347476"
-    ],
-    "lozenge": [
-     196,
-     "79e2fbb08ebfdde97d9715d272c5ef8d0aa282ccb83eb6b6f6a31718a4d98e90"
-    ],
-    "oak": [
-     661,
-     "4e5a699453c0e79484ec0bfaf10aef78d6e3ea8d059b632febbb477d2ded7d1e"
-    ],
-    "wicker": [
-     260,
-     "3d4e5eca277c4d83f1160c41d2a12db241d893135c6964f1b08c002dfb76254a"
-    ]
-   }
-  },
-  "ReedCabin:game:0": {
-   "fit": "9b9e1b1a27947a19ff9217db910d52a3e9498347ffb57ad7e007ffb4557b4051",
-   "groups": {
-    "cord": [
-     50005,
-     "c88c9990cea3a9387785203caa14bfcd5067e36eb5de6c150c38e22709d2ffdd"
-    ],
-    "drift": [
-     1208,
-     "1a16ad15e988b7f7e6ba51c81000617f280760bf2c17786173c51cf7ab4e3e8e"
-    ],
-    "endgrain": [
-     913,
-     "d8dcdd0ac2aaa365ed9a8042a110f21f920fbc2570979825b003d07955f9ef37"
-    ],
-    "lozenge": [
-     118,
-     "b075173fb0e93b36cf478aae9ce7dab41e4c427d7ee2cf2d105003a2634f87be"
-    ],
-    "oak": [
-     800,
-     "b41ccc29461ec833c0374a9dba020d9ed91791982ecdebe287657fb3b342eb69"
-    ],
-    "quarry": [
-     108,
-     "eaaa95deb9fe5f9c8a22587ecc4225f9a54bfb743ef0f9e474fcba606e17ba9e"
-    ],
-    "rush": [
-     36968,
-     "38cdcbb2549b7b763f5193f7471210865be37cf7be19105d62a04505456b7746"
-    ],
-    "straw": [
-     2816,
-     "86c98f8568645f7fc1328e8d709a52c334f22062efacc2768f8db0a7955ed508"
-    ],
-    "wicker": [
-     129,
-     "296e10a10f705504317308de367335f03b61331d7aa13a7c3be91782d9c88943"
-    ]
-   }
-  },
-  "Rig:game:0": {
-   "fit": "8bfcdee05fbf28b44b8d7fe4e6768f320158062a7ed1e0fa3ea36f39fb439afa",
-   "groups": {
-    "bronze": [
-     12032,
-     "1bef309d505d8915a024513b9f4198a252378fd8681d03789af834cf7ad7b075"
-    ],
-    "cord": [
-     22075,
-     "a45a5da5ff17ead364249065e5600023fd2e29d0209909e62b39ea0a1b8bcd85"
-    ],
-    "drift": [
-     932,
-     "cc15ebf4229c3963714bb60770e066d2a16a7d7b4453e7037d485e47d48cee33"
-    ],
-    "endgrain": [
-     508,
-     "d497f1fa242b883f5d22e494280021795f438112932a539b3423e386551271e0"
-    ],
-    "iron": [
-     344,
-     "3f4dfcd5ae1ea26b7e11a4d850372e0fa2fe059c6b4e8d25247f5ddba0d47694"
-    ],
-    "oak": [
-     266,
-     "48f6eb4d8ade98575136e7f9484b8cfde7a53cbea26a4461993542f814ed13bb"
-    ],
-    "plaster": [
-     3042,
-     "db84686ad3192641a01fb3233fa3394eeb1e18f2ae8fe17a8b744a74f6e16903"
-    ]
-   }
-  },
-  "RimValance:game:0": {
-   "groups": {
-    "bronze": [
-     384,
-     "b34a4005e94b1b733998be773aa1788cf1b895e1ecc385d5543fa28529114be7"
-    ],
-    "endgrain": [
-     14,
-     "62a28da6ef3c1ed2abff91fe707cebb9100046faa4b6b05b98de3ba27fe63bfb"
-    ],
-    "iron": [
-     594,
-     "5a8e41b013b1a4a9ef6ca9aa1af845f7361e052ccca1d353fd57dca04ab167d6"
-    ],
-    "madder": [
-     720,
-     "647867aba9972c06030b7de568b41d5689fc2c2e2317a8bd305837395730542e"
-    ],
-    "oak": [
-     14,
-     "947c7970899361b4ae24272da5b2c82dab92c372b91918f0acd080c3edb44c03"
-    ],
-    "straw": [
-     792,
-     "85b42080a0be52ec966a5ab52853a56a0300c6313a1dc435c383f0e4da8f8d5c"
-    ]
-   }
-  },
-  "RimValance:game:1": {
-   "groups": {
-    "bronze": [
-     32,
-     "6d9da365f012db636f8800aa915be894082b9d57b6e3abf31a8306272ecff58d"
-    ],
-    "iron": [
-     64,
-     "3629e252ddb175006699b828824af06ec081633b80b86a2d3c0f3e1307c98344"
-    ],
-    "madder": [
-     96,
-     "42bb8b587ef124c8bd88091acc04eb2651fb46cbce9ff6550a7be920b69365e1"
-    ],
-    "oak": [
-     16,
-     "597be3868c697ff7734977e8a57a74c0144f5aa885e8a59260c3447eaed7e5f9"
-    ],
-    "straw": [
-     72,
-     "16e75ab772983179a8650c07c0ee82362e2d7cef58dd300f94f41dedb95cae11"
-    ]
-   }
-  },
-  "RimValance:source:0": {
-   "groups": {
-    "bronze": [
-     384,
-     "8c457cd42ffeff7114bfccc42e3528219ec231d5b847a8f6fe677fe15c3e6dc9"
-    ],
-    "endgrain": [
-     48,
-     "5a257197fb9ccb5aa17d46de282129f5b1e24515348a849cdf08c7dfe18fb962"
-    ],
-    "iron": [
-     756,
-     "025e085845a5c05424acc44af08ef4eb7a39cf7ef2efc84974c7e95eea587376"
-    ],
-    "madder": [
-     720,
-     "5a1957901007fa0f395eb8600611f05ec8dbb60c3e46fc9d768f636015734a82"
-    ],
-    "oak": [
-     1328,
-     "4d68bfa914ab3da3ca930b5e56513289b94f64603495af3ba1ea0ddef1352527"
-    ],
-    "straw": [
-     792,
-     "e1c6b1da9b57aab59f31bd17616ef8048b2e8bb9594bd9130f54dbc5c0b4260d"
-    ]
-   }
-  },
-  "RimValance:source:1": {
-   "groups": {
-    "bronze": [
-     32,
-     "6d9da365f012db636f8800aa915be894082b9d57b6e3abf31a8306272ecff58d"
-    ],
-    "iron": [
-     64,
-     "3629e252ddb175006699b828824af06ec081633b80b86a2d3c0f3e1307c98344"
-    ],
-    "madder": [
-     96,
-     "42bb8b587ef124c8bd88091acc04eb2651fb46cbce9ff6550a7be920b69365e1"
-    ],
-    "oak": [
-     16,
-     "597be3868c697ff7734977e8a57a74c0144f5aa885e8a59260c3447eaed7e5f9"
-    ],
-    "straw": [
-     72,
-     "16e75ab772983179a8650c07c0ee82362e2d7cef58dd300f94f41dedb95cae11"
-    ]
-   }
-  },
-  "Ropewalk:game:0": {
-   "fit": "fa9d08af10cfd6556ce2b5e1dea7cd9c772664a69443bf9bd468306e79cc3ec7",
-   "groups": {
-    "cord": [
-     4608,
-     "b9d71c9fdbfd01c1cdd2f80006c43cdb8aceddf0fe18a0a0393ccd72c20f6781"
-    ],
-    "drift": [
-     750,
-     "33c60510d880a536804fa6ed8975f081104cf28c0076f5201c5a742c46395218"
-    ],
-    "endgrain": [
-     181,
-     "62387fe62e55ee19281f0b016d4eed0acae0274a71e81322eb0eb644d9858d81"
-    ],
-    "iron": [
-     1792,
-     "ca3e12f025bbb7015bb0914bb49133aa43be5e357ef93358259cf8ebb592f587"
-    ],
-    "moss": [
-     468,
-     "cb116491979993f9a4f9add421a8273ca6c79393d9fb9a6151561ac7f8736a07"
-    ],
-    "oak": [
-     12,
-     "6a5956a1cda570233069142c1ed9c487d80fc3714a921c73293901fab8162173"
-    ],
-    "shadow": [
-     337,
-     "046c38832e714c7cb5a491ac58de847367b693cc002f18c5dec67fde14b74519"
-    ]
-   }
-  },
-  "Ropewalk:game:1": {
-   "fit": "fa9d08af10cfd6556ce2b5e1dea7cd9c772664a69443bf9bd468306e79cc3ec7",
-   "groups": {
-    "drift": [
-     140,
-     "88d405cce1cd25276ba3eb81b70f309baa0cbf8cf034bbe522d4a7aadae96aa0"
-    ],
-    "endgrain": [
-     28,
-     "87e79ecff7cccc4152bb31aaa695683dd94fe676fd09ac80dd660f64166338fd"
-    ]
-   }
-  },
-  "SessionBell:game:0": {
-   "fit": "6f76d8b95e61712379636049d95d264e4178c040b98af323b6ec60b7c6ae5cba",
-   "groups": {
-    "bronze": [
-     1414,
-     "334d12a09c3c090c2fe800914a94e6c79f54c2dca340781135f26bc403b0a266"
-    ],
-    "cedar": [
-     8,
-     "9a80fa0c51e6693386219e67721fa5b47bcea839c3470040008cf569372c1df9"
-    ],
-    "cord": [
-     1080,
-     "1a77467eb9a3322c40a7d37be406515a61dbf64b52107da859039b9b89314480"
-    ],
-    "endgrain": [
-     8,
-     "26aed5f1dde85919574797aeacb30453b1645d26173bf884d6777f7f5f47a7f5"
-    ],
-    "iron": [
-     650,
-     "7ee924ba03d0f8c7bff271342580807e1619df7d0ab42ae4c505355b25fee6ab"
-    ],
-    "oak": [
-     48,
-     "8b3cc7a734a799b06fe33b5cdaf115b4bb849d5ead64180ea2b7c25a4648a623"
-    ]
-   }
-  },
-  "Shade:game:0": {
-   "fit": "66125f59262c8a21f404c2acb46c822aa91f6d0db0bbac2d364fdb0b25413f85",
-   "groups": {
-    "cedar": [
-     18,
-     "454a818591c8edc3e801f322f4d71e357a0a74ff853a31af6210d8d94e655daa"
-    ],
-    "endgrain": [
-     36,
-     "17e9ad85a8f735204cd200282b119bd049881e59ee9ce0392d37ab912b312a4b"
-    ],
-    "iron": [
-     1622,
-     "a48de9812301dadce0f6fc3dd237a13513bd1171c05f5b94c4e8e21e15ee4664"
-    ],
-    "madder": [
-     1196,
-     "46990f2711fd4550e359c469d63343031fc46201e2b0b9579c7c733d46eef1a7"
-    ],
-    "oak": [
-     18,
-     "fce65e373fa52bf0ba1577ebae07131845a3c0c9a49a08eb076be6c219e818c0"
-    ],
-    "straw": [
-     960,
-     "35808f456cdcfdae8c7ce279af822df9a65e1ef1db7987820536a9431a737f83"
-    ]
-   }
-  },
-  "Shade:game:1": {
-   "fit": "66125f59262c8a21f404c2acb46c822aa91f6d0db0bbac2d364fdb0b25413f85",
-   "groups": {
-    "cedar": [
-     16,
-     "7a4eb776613d606e9902cb3344dea5f0bafe6cdd4f69e63b1130e3972137a420"
-    ],
-    "iron": [
-     200,
-     "488baaf3c4d8e2e9c731dc844be8e3fc8b3b0782fee4f8a4cc609f08b04fdde8"
-    ],
-    "madder": [
-     696,
-     "61e09ae281aef72017a3ab79aaf79e1a645144a1fe43bf02e3faa89865715e99"
-    ],
-    "oak": [
-     16,
-     "c880dfa79b1d2114a3356399ad450493c6749d832014adaf5e0c5c0bd493261b"
-    ],
-    "straw": [
-     560,
-     "c5caa4bfc89e6096ab05101c0d14daab943785a0b77c40c7daaeaa7de919225a"
-    ]
-   }
-  },
-  "Shade:source:0": {
-   "fit": "66125f59262c8a21f404c2acb46c822aa91f6d0db0bbac2d364fdb0b25413f85",
-   "groups": {
-    "cedar": [
-     2240,
-     "6fe0dcbc9521455ba57d533bc535bae1eb8b49a0b042d31c258a5969a8112b43"
-    ],
-    "endgrain": [
-     128,
-     "79063545e847824501480e3377e56de0d0e371b6a97591acdd4d87b93020c957"
-    ],
-    "iron": [
-     2934,
-     "6dd59b394e5029ec92063adde43eed20f56b19954ebc2a36b3f3d88fe5e8d536"
-    ],
-    "madder": [
-     4700,
-     "a62c98e3db382261f9a97282983d933838afe61de5938d2df3218fe22894d0ab"
-    ],
-    "oak": [
-     2496,
-     "016dc7d01280345bc1ec4785e1ce941861be44201d829088d5794f78072137e5"
-    ],
-    "straw": [
-     3840,
-     "05b8098cef60e24451b84294ed813b6df341cec0d94d07be4abdc03fa0a1c71d"
-    ]
-   }
-  },
-  "Shade:source:1": {
-   "fit": "66125f59262c8a21f404c2acb46c822aa91f6d0db0bbac2d364fdb0b25413f85",
-   "groups": {
-    "cedar": [
-     16,
-     "7a4eb776613d606e9902cb3344dea5f0bafe6cdd4f69e63b1130e3972137a420"
-    ],
-    "iron": [
-     200,
-     "488baaf3c4d8e2e9c731dc844be8e3fc8b3b0782fee4f8a4cc609f08b04fdde8"
-    ],
-    "madder": [
-     696,
-     "61e09ae281aef72017a3ab79aaf79e1a645144a1fe43bf02e3faa89865715e99"
-    ],
-    "oak": [
-     16,
-     "c880dfa79b1d2114a3356399ad450493c6749d832014adaf5e0c5c0bd493261b"
-    ],
-    "straw": [
-     560,
-     "c5caa4bfc89e6096ab05101c0d14daab943785a0b77c40c7daaeaa7de919225a"
-    ]
-   }
-  },
-  "Slip:game:0": {
-   "fit": "d172712d926b3cb80b6ad11102bf52505000b8bcad9a1dbc89facc36962848d5",
-   "groups": {
-    "cord": [
-     11855,
-     "cf9c823338100a5ec183145c90b0b640a39c3643b1e3a65369dc422ad1f2a76a"
-    ],
-    "drift": [
-     1166,
-     "b283135440efaf1d9ca1c8b4869296b6ac16e1b2134b13bcdcb19d8db45e5e57"
-    ],
-    "endgrain": [
-     393,
-     "bc7315cd76cd287e819815edb01a78f13c4c804cef36d2621590b1582d1fd6a7"
-    ],
-    "iron": [
-     34,
-     "f3596e1bc646451b4d5ff3396261f95a4c15a6a69d803d1ab918f421c644c19d"
-    ],
-    "oak": [
-     96,
-     "39135e4815c1be19cd310f79382c1e11a0f957dc910dcdbe73f96d1406dbd8db"
-    ]
-   }
-  },
-  "Stake:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "cord": [
-     2048,
-     "f19d66da9db746b330e2857e3cc6d46cb15e38153ad5e2b0c7a68d08da549fc9"
-    ],
-    "drift": [
-     68,
-     "acfebde3ed15db0ca2fe9408a9a2e587a207c00ba799e61277d194072cd81a81"
-    ],
-    "endgrain": [
-     34,
-     "98c0f606a3e9cd0fa47a4b0829bfb78cd164842879bb7f2a6cf79040ced2b253"
-    ]
-   }
-  },
-  "Standard:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "brocade": [
-     4588,
-     "18b20ac1897f56bf245ea4cb92a7beb3d0af5ee17d7faf360f5d1fb86d1bf0dc"
-    ],
-    "bronze": [
-     578,
-     "aed1aebe893dee4fcef772b2ace61f4b01410eec1ff95e779eaba083b505db84"
-    ],
-    "iron": [
-     388,
-     "cfc3400a1572a977b5720c7e9f690a837bf503751f004b95621dfcb1e72514b7"
-    ]
-   }
-  },
-  "Standard:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "brocade": [
-     360,
-     "845d303ad8981a04bae27d1d67f7e8137eafe3b86341eba1857234b15a54b70e"
-    ],
-    "bronze": [
-     48,
-     "a0cccdfb56f0a2d06e6f0f3dcc574ddea6cc7d434b0e0d995e469de47cd0462b"
-    ],
-    "iron": [
-     108,
-     "51e1f86ab1ec2fbe14617db813ca7a18096345df636e1e01829962a8ecba0638"
-    ]
-   }
-  },
-  "Standard:source:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "brocade": [
-     7366,
-     "63c991a0afcb447f22895a41328c284f50af4499cef88b50ab8fa3a4ed335141"
-    ],
-    "bronze": [
-     1778,
-     "8b45c13314ac871c86c32afc975330158b33d356a389280a6963e164a84d5144"
-    ],
-    "iron": [
-     596,
-     "e25b68e0f2915f7e093f607f3c70fc817712ca989108723d3c012cadf36acf50"
-    ]
-   }
-  },
-  "Standard:source:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "brocade": [
-     360,
-     "845d303ad8981a04bae27d1d67f7e8137eafe3b86341eba1857234b15a54b70e"
-    ],
-    "bronze": [
-     48,
-     "a0cccdfb56f0a2d06e6f0f3dcc574ddea6cc7d434b0e0d995e469de47cd0462b"
-    ],
-    "iron": [
-     108,
-     "51e1f86ab1ec2fbe14617db813ca7a18096345df636e1e01829962a8ecba0638"
-    ]
-   }
-  },
-  "Thatch:game:0": {
-   "fit": "c28dc60006272957c355c2430a93929dc841f30d32cb05ccd82e579f2c14cd3a",
-   "groups": {
-    "cord": [
-     20347,
-     "35ce437307e317e3a75b813aea44e2587f03d3da27a4afcdeb465fa98385d661"
-    ],
-    "drift": [
-     7244,
-     "66da19f3984cf63dc064409ee40472b6163d02d480b8b17324be45e4482a3d8e"
-    ],
-    "endgrain": [
-     720,
-     "0f5da5d127657fcf3a953e5b1d54902286a618cbe2c13fe5923a110d97825b77"
-    ],
-    "rush": [
-     20874,
-     "7dcecf49641360622fe2acebc1308564634905d0c7216eaa64128d70ed5f0277"
-    ],
-    "shadow": [
-     72,
-     "a3286600a25ad08a72de7578b2ab6ffa7924f56ff91072fe6b448dd468833598"
-    ],
-    "straw": [
-     1323,
-     "1997652aa6ed78505e920004be06b07774b8f5b80b8c27447d973c3192d9bfe0"
-    ]
-   }
-  },
-  "Thatch:game:1": {
-   "fit": "c28dc60006272957c355c2430a93929dc841f30d32cb05ccd82e579f2c14cd3a",
-   "groups": {
-    "cord": [
-     144,
-     "a939b9b3a1a48693ba92539d314e46e0872d8ce396e614cd3238b0be2ecb3b7c"
-    ],
-    "drift": [
-     576,
-     "483e3c4dc657283b2cf44d1ade87a41aa6f75064fe0ec7b82b16b9c0f1b322ba"
-    ],
-    "rush": [
-     1230,
-     "e61b92c7389314511d516b2b6e5c21ec1eee2ca99045aa6c370d3f6140b7986b"
-    ],
-    "shadow": [
-     24,
-     "b8468374bb1e36f33ba9495de32d020c43f4941e447061762343e1605042b118"
-    ],
-    "straw": [
-     70,
-     "acfb9391db82c01d5209d6f2233fcce4bbc7557a212c5ea972066fc94003818a"
-    ]
-   }
-  },
-  "ThatchHem:game:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "moss": [
-     10398,
-     "735cf29d2ab48318791b52583e48b58fc9c1fc129394ccadc2db47dc71a50b30"
-    ],
-    "rush": [
-     4844,
-     "304907aba24ebb6a7e7678795ee4c615bef5f4f2c1f574436f3183f1664c935e"
-    ],
-    "straw": [
-     504,
-     "d94f76e283cc971d79ba4c1a711eccd5003b7a614196d4e6690288a6e5e37081"
-    ]
-   }
-  },
-  "ThatchHem:game:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "rush": [
-     384,
-     "72e5fdcf62930f10439e58611efe832df60d2cc326127c8633ad0cb9878ae146"
-    ]
-   }
-  },
-  "ThatchHem:source:0": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "moss": [
-     14826,
-     "de248c56925b0fdf6bf84f3668de3cb86f915521f1037fa7e24b0d3be11284af"
-    ],
-    "rush": [
-     11038,
-     "0f7f11b35d1befe6e4d9bf178281117e21dd6b6f752c3491fcedd8afd0a4ce1e"
-    ],
-    "straw": [
-     1128,
-     "3d0de863ea4347b13df77e89b58ae963dca817af991758c18c129b0f71d2b812"
-    ]
-   }
-  },
-  "ThatchHem:source:1": {
-   "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
-   "groups": {
-    "rush": [
-     384,
-     "72e5fdcf62930f10439e58611efe832df60d2cc326127c8633ad0cb9878ae146"
-    ]
-   }
-  },
-  "Trestle:game:0": {
-   "fit": "1b460d65851cffd15187afd0862a273ea3ef745729739c8309a1330482265ac3",
-   "groups": {
-    "cord": [
-     12160,
-     "4ab95e5f80ba849d0391c16f6d5cfbfe8fdfbc193cb43dd2db1e9975c7d57afe"
-    ],
-    "drift": [
-     1763,
-     "5fb0d95d180cbb932bd1c0f06af3af57e1b24efa07ae75af35bf6994af51de42"
-    ],
-    "endgrain": [
-     419,
-     "0dc486018d29761e8c4955706197832a9f85ff7af15286cf68592acfabd97d6e"
-    ]
-   }
-  },
-  "TwinDeck:game:0": {
-   "fit": "94d4cad90bdf41833ddf7f99eaf0e14906fddf13651f8035acff3989135273b8",
-   "groups": {
-    "cord": [
-     18552,
-     "3224f28b3428c07e81015845c1dc46c46d6cd0ed8a3f3c5b62439ef017ebf338"
-    ],
-    "drift": [
-     1200,
-     "7d7b8d125116d00079c4caf7a517d27951b2a43693924092438a3e29f35b0a28"
-    ],
-    "endgrain": [
-     661,
-     "2427b002dd52d6664c324dd14b68beb58602c11ffa36c232b868690366e6c654"
-    ]
-   }
-  },
-  "Walk:game:0": {
-   "fit": "f85f515fe124970f952d3e1f31b517ebf4a293684e212ccd38669e822f2fccd5",
-   "groups": {
-    "basalt": [
-     1290,
-     "4935f0fe6bdfe153591b9f46a1587a45a3c15f24f03e590107829a64a2a976cb"
-    ],
-    "cord": [
-     2704,
-     "54fa1a46d00775ac6534eccc31fcc72666453366a5f2fdee09423b8aeb933d81"
-    ],
-    "drift": [
-     1476,
-     "69ba140dd3b290528addd992b5c58a7104d51138cb4b8dbff675c9e9c4c31995"
-    ],
-    "endgrain": [
-     218,
-     "5e0c8415115f2b55c4ec7a6ebe099b5a1f9d96faae1df9d462bc0e450d05c460"
-    ],
-    "iron": [
-     7756,
-     "8143d1046cfeccf880a99d84f7b498789bb25c579d3ff2fd1c380abfb0730958"
-    ],
-    "oak": [
-     198,
-     "7ad0d6c1e544d8ebe75f46517b630a26bbcafe8e1d6b5b54f46ab2ff1d4c28be"
-    ],
-    "patina": [
-     1880,
-     "a5cac491b8f4e57a7e7ebc7dcec7da7a00e6b4a318947619f18e84e9951ef987"
-    ],
-    "shadow": [
-     6,
-     "6078afc00b5d61a83449f882768c23f027862eb4960a761b8f0ce2be284e5489"
-    ],
-    "wet": [
-     492,
-     "2d734582879c1695690c6d69515c09e62ae336e381f0e17f073e4f7fa6072184"
-    ],
-    "worn": [
-     740,
-     "eaeee0a3d0641aab753e0a20f0d275b01e5183fbc43ed7c37f0803ff1b2aaa2e"
-    ]
-   }
-  },
-  "Walk:game:1": {
-   "fit": "f85f515fe124970f952d3e1f31b517ebf4a293684e212ccd38669e822f2fccd5",
-   "groups": {
-    "drift": [
-     190,
-     "bec6a6a40fec05914f70ba753d97c8687808859a8f01bcabd45d1c54fc86b79b"
-    ],
-    "endgrain": [
-     28,
-     "3b4533d69732dac54784b872f388bca1838a993e5ea01c6aa7d8023a71cdb824"
-    ]
-   }
-  },
-  "Wherry:game:0": {
-   "fit": "3ea945d1ee536307b25349cfd0a3a86b6add65512186fc333c8c7a4f7de45299",
-   "groups": {
-    "cedar": [
-     688,
-     "b0c6a24f7679463df032ddbab9dfcca3d7e68fafe1343e0de557ca606dff27d4"
-    ],
-    "cord": [
-     6962,
-     "3ecf9afd7cb915dceacb26adfcaea832bdd71379d45e79f9f03ce6bfa4acea99"
-    ],
-    "drift": [
-     2229,
-     "627bf5c823f551e748cdce62088928398e746384694cd0ec580a51b9693ba61f"
-    ],
-    "endgrain": [
-     952,
-     "e8815a1dc0dfa877c41b3686d1733a6f2b063cdbfdca6fe61af41cb3553f61e6"
-    ],
-    "lozenge": [
-     214,
-     "3a93f09c7159e7a9009809ec0290b17bbe570ea3afa4851d1c7241df1909f5f6"
-    ],
-    "oak": [
-     282,
-     "498eb722f8d9a7f5eba1ebb18fb9d282297577498ca46a3fed021a541a5a1449"
-    ]
-   }
-  }
- },
- "method": "Retain the reviewed 25 cordage SHA pairs and compare reviewed kit.py with the current leafcard and growth outputs. The added woven_drop function changes the separate pennon control. All four RimValance cuts, ivy and creeper cuts, Standard, Shade, thatch and binding samples listed below match their earlier runs.",
- "priorReplaysRetained": [
-  {
-   "evidence": {
-    "Review/Physical/L1-13/cordsame.json": "03a2613cc05b092515920e3bde41ca985d618b0958376cd2893c1a5cbf75f272"
-   },
-   "inputs": {
-    "src/polish.py": "c86b2fe7c48d4ab4c3f5d39d93448ba90f40afdedf7833155f0acc4f79e56ee3"
-   },
-   "original": "07a7b5044d080fc1ee3b86057cdf10b081f8af2e97d63874049f036ac375de90",
-   "result": "The peened iron change in the shared turn code leaves the packed binding material byte-identical on all 25 near rope-bearing keys tested. All four unchanged canopy proofs and the growth cuts retain their own receipts.",
-   "reviewer": "Codex physical verification 148",
-   "scope": "f8e197c5768d5a0618233267f1f492747a39f972c1001ade57bc0d48d07f941c"
-  }
- ],
- "reviewReceipt": "07a7b5044d080fc1ee3b86057cdf10b081f8af2e97d63874049f036ac375de90",
- "reviewedInputs": {
-  "src/bedcap.py": "37e4ade1af928a65f59bec7a11756ccc923b46fb0194228364b216fd1d54c6b8",
-  "src/carving.py": "a1346661f3597f7d60b70a7b857fde9eafc1d28c8f321e99830b406157f4bc90",
   "src/dds.py": "8f27a3f4659f422cae81d1d4333a41d1a1be0f72b4f729824adeb66fe7539da6",
-  "src/estuary.py": "8562c66efb8f067560ea72d8ae3d736eb705c1561b67e93fb258a5d4ff7768e4",
-  "src/fibre_stock.py": "b92d3a3948891a65599c1af3617fbe7a3f7ef10e512be1392dbde51ff4868c6f",
-  "src/fittings.py": "a65d960138a013382543baa15d836c2de181a6ea1d3f26477d529c48562029e0",
-  "src/kit.py": "617b13bd216a227165037e497d0e756b101de701a34365061a0102e0ed4ad91a",
-  "src/leafcards.py": "f3ccaaf94d0d6744f0539a1c70dd0b4b923bf4a87c1f3130652c6b142a9dd890",
-  "src/leafsheet.py": "a2e4fbd017def92004dbca3e0beaa169dcfbe8c2d43b382abeb1ced4bc0ec525",
-  "src/mossbed.py": "3bfe0f02012acacaa33ed4dbb463b83a7c97a3a266bfdf04ba785c4cfa74361b",
-  "src/polish.py": "9674821dd6c5663ca12fdf8613449f08432f9e95216dece9591fa81a2da8ff5f",
-  "src/portcraft.py": "7054737b1fc3a650d62830a6866529a4e32ba3a17e147d6926222b862dd02c8d",
-  "src/thatching.py": "1da18de34a312fb987f20c9121b2f35fb34c60576c8550b5d4c70e68ca8691a6",
-  "src/twyllbek.py": "3a79a6a08305d5352b78909caff84d87b706f50058d80b6d95d14e299fc59df4"
+  "src/fittings.py": "356b1ac4facf835ced86650a960f6a4ef3b3c3ec595862d9f5107de6af8e83fe"
  },
- "scope": "f8e197c5768d5a0618233267f1f492747a39f972c1001ade57bc0d48d07f941c",
- "snapshotManifest": "d94a96cefa475325c4e5a1ffefd57b7c9330cf39bcd1c37bcb7d070b2920439c"
+ "checks": {
+  "logs/currentCuts.json": "0d6305ed2f0a51b34605e1c52b46bdbb4d1df2606b8b47e94c3a1e1dc4e6898a",
+  "logs/priorCuts.json": "7519d3c72a5725a053a78834a8dcfeb91813afa200b9faaf670a9a2a4de3d28b",
+  "fixture/fixture.py": "8938d439e40044e8db84d397e70fd7112224bc6661cc1776910522d2ddda1e9f",
+  "fixture/old.py": "e906f15754cbe79ec15318f002de249b22c9bd1f44103cc11274bba3b10f3f4a",
+  "suite.py": "e8eaca8e9a0589dc7ec8f68f2f953440ec348033ccfd620693761ec8890f12c2",
+  "suite.log": "269300f7a5d1c72d74801dd37bc1f7c592f932512fc6f3f7c94c2f3af9e4d9a9",
+  "trial.py": "82a0b0ad817494ab2a8a1440ba0f53832a0b9865143771c4ffeb82d79e0e2824",
+  "integrated.py": "8e2dd0961d2104099eaf86ccc71a5bd3dae326999ce56e2a3acd2ecc52a8c84b",
+  "mixed.log": "29a90f00a253d1e494188e6f8a078a12f6d78e7aa3668dbc1fba0ce190490b9d",
+  "rpack.py": "a7e448e1ca67488f95aafd3598614c1e9cd38212790c6fc110209905d97671e0",
+  "rpack.sh": "00ae1c8112337bed1d9c3d990fdf4d6ae82665f9deeffbbb95ab5d1da340b4cc",
+  "rpack.log": "af105d2079fe37911fceafa49692c73579ebb93b529d17f5f97c95e6ab329cc4",
+  "roofs.py": "02263c9d812154ba567305c04d5f64c629e3578a4618b534d96ff544ec49fced",
+  "roofs.json": "c13a4fa49ae622c64037cd21465f7540622ec1d03b7bb0b579d477c77a55709a"
+ },
+ "results": {
+  "geometry": {
+   "matched": {
+    "Ivy:game:0": "08ab33e3e913f25f281d99dcd4d26bdf4e4e4967433bda48cd6db6be73672604",
+    "Creeper:game:0": "714ec40c20a871b176731d2b89dc88ca4b570070afa06f9da0a8b5910a226990",
+    "Standard:game:0": "c0bf9510e8f882b1827d3a7aef12aaa9c497f2933b94a89d0ee0d0c5041bdbb2",
+    "Shade:game:0": "877a7abff2fce7e99bbd660d5e29e0a34527096ed66b2b9cccf570dab69ce268",
+    "ThatchHem:game:0": "df742117fba294a31efcb68d150f75674732804a5f195d422cab10ec5ba38c53",
+    "PileSister:game:0": "8d511ea11371f07843cdda44aa901ab1f85e22c8a364cb4d604ca88aa5210823",
+    "Davit:game:0": "24b8e33fc8d3e0cfdffc6e7792bb6d506b109096c281da6a10f9ba710eb2760d",
+    "GuildBoard:game:0": "c25297c289e0a1cc69ae33174ae405e144f10594968c124f480b26547890da79",
+    "Medallion:game:0": "0da67ab8c1ea3d9f48fbe5018cefca382c4870783036c99fdf467f12af1be17f",
+    "MarkShuttle:game:0": "1efb5abf92d8ae00ab1bf80493f7987a46411052da5425a708341e9642df4d48",
+    "MarkSail:game:0": "2d649a1ee7cb1456c7f939ab22000c6d6786390e7d53b17ddac0195d66a3e1c3",
+    "MarkCup:game:0": "459c7b130236a24e400ee946bd822fd516aff3cd7b762c16b6bcabfd2839140b",
+    "MarkAnvil:game:0": "de9a977e7248a5f9abb47adbdd92de8c623abd65efd3b4fe700e5456fd961bf4",
+    "Ivy:game:1": "47972dda42656505130a4b8da979efe00501e39d0328c862d80ff898e0cf703e",
+    "Creeper:game:1": "308250bc8d72aab9d7f2dccc0b19529cf58d754f2bf3bf3aca8950e029d85b1e",
+    "Standard:game:1": "c74729fb9c9295782cefb54e5cdd20ef5e1c3195b631440c4470e536d9b8291d",
+    "Shade:game:1": "f73002fd19b42e9b6b4d481eaa7325fb2c62720ab4919e40615a0b874bb0fd3a",
+    "ThatchHem:game:1": "1dd0b28d862885bf44195b32109cf5d356ce541b306099cb955d5a54e3bc8c05",
+    "PileSister:game:1": "04ee8e8253f93784e94852c554a3f76009a6e7ecd547ff2d619f13d82943b16e",
+    "Davit:game:1": "96ad9a26eb134ff10cdbe2e28c52def89ef02fae8d114c2e388ade73345b20c1",
+    "GuildBoard:game:1": "c9ba4b489b3e091e8f0daed3e2f482064d73ac41d4f3459980c26d1a34132286",
+    "Medallion:game:1": "9ddb10b0ec6c7e07d4494645185558bfe3501cb6e5ef1300f1933cbae95d30e1",
+    "MarkShuttle:game:1": "ed7aa3cf98f312801e099dd983a51c749b2d060429aa8fea5d042af87d83f2d6",
+    "MarkSail:game:1": "5587f62131548fba1aa54e1c366fbd572adc465d96798335cbfcb8a2a980c709",
+    "MarkCup:game:1": "ffc0a8cad846969affbee09db8f5f79dbf9e89fe7035f1bad23dc3c1bfbb868a",
+    "MarkAnvil:game:1": "bfb1ce22f883155367f9b002fbe8bad8b411a3495c593ec3d76518bcdc0db961",
+    "Ivy:source:0": "2d222077de3d2e5121bde3f84eec4f8f40a2e0f4c77ad3ab4ac5b5ae469c168e",
+    "Creeper:source:0": "ba350c67a720d9753be3eac9801439bfb8893ceb3e69d20977448efccefcaf94",
+    "Standard:source:0": "ecb2986451a5504838a3f8b4a4f6524556f31c858e1fa2eef6442a0a8becdd22",
+    "Shade:source:0": "c6f42584386c64378163fac68315a0c6436aa0fe80d21ef534f21404b83013e9",
+    "ThatchHem:source:0": "ef580e118693e782c589bd0666274a0ace45cca9cdbb5ae5dd4141dc97a335bc",
+    "PileSister:source:0": "ce6b590fac6158e70c44abf79df373e00d959636853222c5521c701955e81f3e",
+    "Davit:source:0": "1a2c17c11e47c9d037cbf6326929692645e3cc561a96d58351c1c5f778a4a123",
+    "GuildBoard:source:0": "85fa4ff92d6cae72761552bfdfb7b903b30e469086690395f447d099a46bdd8a",
+    "Medallion:source:0": "13db9d066e6ff727edb065d3f523191f75d57d4c409730f3dfbe9253f8f94b4f",
+    "MarkShuttle:source:0": "bef8845e804d37815b8831e652a403ca9bca067697fd8c3f40b0a33fe0367636",
+    "MarkSail:source:0": "7e9ad3ee15c53f17b449824c30bc522596e0cbe68c4cf5fbb25a82eea7abbd6b",
+    "MarkCup:source:0": "761570cc080c67e4bbcb319303d51eb583c9e406a84a75000597763b57bae2d0",
+    "MarkAnvil:source:0": "5e5324d72628ad2b959f761399362018c705c4fc9fa19f274b6e2744c4cb26eb",
+    "Ivy:source:1": "987e48cf8254839a62db81bbb22699eff17c026e78509a2830ba1c615c589027",
+    "Creeper:source:1": "987e48cf8254839a62db81bbb22699eff17c026e78509a2830ba1c615c589027",
+    "Standard:source:1": "c74729fb9c9295782cefb54e5cdd20ef5e1c3195b631440c4470e536d9b8291d",
+    "Shade:source:1": "f73002fd19b42e9b6b4d481eaa7325fb2c62720ab4919e40615a0b874bb0fd3a",
+    "ThatchHem:source:1": "1dd0b28d862885bf44195b32109cf5d356ce541b306099cb955d5a54e3bc8c05",
+    "PileSister:source:1": "04ee8e8253f93784e94852c554a3f76009a6e7ecd547ff2d619f13d82943b16e",
+    "Davit:source:1": "96ad9a26eb134ff10cdbe2e28c52def89ef02fae8d114c2e388ade73345b20c1",
+    "GuildBoard:source:1": "c9ba4b489b3e091e8f0daed3e2f482064d73ac41d4f3459980c26d1a34132286",
+    "Medallion:source:1": "9ddb10b0ec6c7e07d4494645185558bfe3501cb6e5ef1300f1933cbae95d30e1",
+    "MarkShuttle:source:1": "ed7aa3cf98f312801e099dd983a51c749b2d060429aa8fea5d042af87d83f2d6",
+    "MarkSail:source:1": "5587f62131548fba1aa54e1c366fbd572adc465d96798335cbfcb8a2a980c709",
+    "MarkCup:source:1": "ffc0a8cad846969affbee09db8f5f79dbf9e89fe7035f1bad23dc3c1bfbb868a",
+    "MarkAnvil:source:1": "bfb1ce22f883155367f9b002fbe8bad8b411a3495c593ec3d76518bcdc0db961",
+    "IvyMat0:game:0": "1cbfec626fd04a35dc385a76cda1c688ef56982d526202f4ed6c182ecac4a07f",
+    "IvyMat1:game:0": "35f8cbb2876d93f573b36d8e4f33c017803135ad6b93ff00c2666562ef0dc2ec",
+    "IvyMat2:game:0": "376d71af5311e73a7f5682b692ae8d3823d6e2748f46574c16d7e65772a08af5",
+    "IvyMat3:game:0": "294c86e8c82205cbc894b256ac051626c2ef8d92670d9e6ceef3f5503bbe22ae",
+    "IvyPlotWet:game:0": "36aca5612552fbe91e60ca99626128a38e5867d977604ca40d5071b8e1b8f0bf",
+    "IvyPlotTipped:game:0": "53a741241f3583e75221c7fb8eb5eb50f8aca9e15d59032f85edb5f6abe0a562",
+    "QuayCanopy:game:0": "3277c45ec66ac64a0def805bb2d1908fa50e63b076af77c0d3ec9bc97294a346",
+    "Thatch:game:0": "48202eba1c3a0c3bf61fefbe761c28fcad23353c5abb06ae5fa03d351b58430f",
+    "Ropewalk:game:0": "6aa41993d43dc4d1377aeca097eca3ee86e76ce94058bc7210bcc7fe08b85c3c",
+    "IvyMat0:game:1": "d8e5f12e96c08086553b28585b110bc748b701327beebebe667f02182b254f9b",
+    "IvyMat1:game:1": "e7d2fc57aebcbea7d8281d34fb06b8679d400404b86fbc568f1c197d5849e4c9",
+    "IvyMat2:game:1": "0e2e51a07d9e47e0fbb47dbf07423ff098aecfd95c0708f98e0f8241a61e4a20",
+    "IvyMat3:game:1": "661a5be3fbf47e313247214fc0dca3d200157c353d9bc3b65db5ce89781d4dc1",
+    "IvyPlotWet:game:1": "9d010ca62e56d5f1fa29c891d606636b5d0f277021c0f85537ee4e75cb793e66",
+    "IvyPlotTipped:game:1": "bdca4a2a6508b619dba3605aa4acb2c5bd8a7defbcf87f484a20bced06c61848",
+    "QuayCanopy:game:1": "7c60550ab932a80bb6da4784ef4607062b41527598694fb58d356d5ffe6d12f0",
+    "Thatch:game:1": "351889dbc3b9f031f6c5cc55cfc74ca65457c603bb6056775541b90f039dd5cb",
+    "Ropewalk:game:1": "99a192dc1cf0994f5cf476c110b01cafddaae1e0cf0f9cbd05ebc426b31f52b1"
+   },
+   "changed": {
+    "ReedSign:game:0": {
+     "before": {
+      "madder": [
+       1868,
+       "0cfd6df065cd826bff0815464cedfafb35128aac861b9793201b9aefb7f51846"
+      ]
+     },
+     "after": {
+      "redcedar": [
+       1868,
+       "73648f1a2df8785915ea4fad0aa4ebc009d0cd250429ecf107d005a6832c05ae"
+      ]
+     },
+     "sameGroups": [
+      "iron",
+      "bronze",
+      "cedar"
+     ],
+     "fit": "d38dd0f20053dcdfbe25294ee249bc7e5ba4046264f9668af0db95d29abb7080"
+    },
+    "TideStaff:game:0": {
+     "before": {
+      "iron": [
+       1042,
+       "2047455da283dcbdf080e52804b4256678fbaa189d743d29ae37374d9e8a4d8b"
+      ],
+      "madder": [
+       310,
+       "30ecec108562d7afedc74a1936932a0666d2ff0c0b0867baed9db6e303092b05"
+      ]
+     },
+     "after": {
+      "iron": [
+       948,
+       "67c04d4b363d51496dde725b6d52bfde00edef96ef67b2e20e8d0ad48ad1e674"
+      ],
+      "fired": [
+       332,
+       "fa016c025276daeed9f647a619233522d3121f7156add475e04952a2c6462773"
+      ]
+     },
+     "sameGroups": [
+      "oak",
+      "endgrain",
+      "ivory"
+     ],
+     "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726"
+    },
+    "ReedSign:game:1": {
+     "before": {
+      "madder": [
+       38,
+       "e26e6841f22c3998ef7684cea7a02e2254369d5881ef617dfe9df9c9624600d5"
+      ]
+     },
+     "after": {
+      "redcedar": [
+       38,
+       "e43525a63d713cddf00118556728133ba4117f6360fc89d05a7d02d773719585"
+      ]
+     },
+     "sameGroups": [
+      "iron",
+      "bronze",
+      "cedar"
+     ],
+     "fit": "d38dd0f20053dcdfbe25294ee249bc7e5ba4046264f9668af0db95d29abb7080"
+    },
+    "TideStaff:game:1": {
+     "before": {
+      "madder": [
+       120,
+       "76acb0e8b386b2f178cbf6ae5f1511b2bf657e1a94d7eb5bed1b7e1f5b1b8bb5"
+      ]
+     },
+     "after": {
+      "fired": [
+       120,
+       "565d08dbd21ece05f42783f6f081e7a53ea65999ee0004c4f94a0099a8b072cd"
+      ]
+     },
+     "sameGroups": [
+      "oak",
+      "endgrain",
+      "ivory",
+      "iron"
+     ],
+     "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726"
+    },
+    "ReedSign:source:0": {
+     "before": {
+      "madder": [
+       5628,
+       "ffa99e8c5033e54c0040acd990f6b3b387ad1cd928d229dfc4ee754d079da36d"
+      ]
+     },
+     "after": {
+      "redcedar": [
+       5628,
+       "bf99a33c80e2e2e9a93823deb9c986522ad003c203a09eb84dad65a1824cc84f"
+      ]
+     },
+     "sameGroups": [
+      "iron",
+      "bronze",
+      "cedar"
+     ],
+     "fit": "d38dd0f20053dcdfbe25294ee249bc7e5ba4046264f9668af0db95d29abb7080"
+    },
+    "TideStaff:source:0": {
+     "before": {
+      "oak": [
+       2036,
+       "8b907718ceabd536dbe0dae52f8aa0958504c537fa301a994710a594f16b364b"
+      ],
+      "iron": [
+       1174,
+       "404d57918533e03662bf8eb28a95348946c2cba010352978fe619235745aef8d"
+      ],
+      "madder": [
+       312,
+       "eae5060c25dc5c000ed23aee5a88a72fe8891ce3a18eee7a28d39fee0742c52e"
+      ]
+     },
+     "after": {
+      "oak": [
+       1990,
+       "bf91a14e4688047b11a7b434ce240bb5b3e59ed36e318d22f6f608cc90af681d"
+      ],
+      "iron": [
+       1080,
+       "b56d42c21d3fb8beeb1186afc415e472d9ba31e4d5babd6f86390a77f6a5794e"
+      ],
+      "fired": [
+       326,
+       "d1055bd347af22c4ab2b2eaf26a42714b674695977f3473b585235762d4161eb"
+      ]
+     },
+     "sameGroups": [
+      "endgrain",
+      "ivory"
+     ],
+     "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726"
+    },
+    "ReedSign:source:1": {
+     "before": {
+      "madder": [
+       38,
+       "e26e6841f22c3998ef7684cea7a02e2254369d5881ef617dfe9df9c9624600d5"
+      ]
+     },
+     "after": {
+      "redcedar": [
+       38,
+       "e43525a63d713cddf00118556728133ba4117f6360fc89d05a7d02d773719585"
+      ]
+     },
+     "sameGroups": [
+      "iron",
+      "bronze",
+      "cedar"
+     ],
+     "fit": "d38dd0f20053dcdfbe25294ee249bc7e5ba4046264f9668af0db95d29abb7080"
+    },
+    "TideStaff:source:1": {
+     "before": {
+      "madder": [
+       120,
+       "76acb0e8b386b2f178cbf6ae5f1511b2bf657e1a94d7eb5bed1b7e1f5b1b8bb5"
+      ]
+     },
+     "after": {
+      "fired": [
+       120,
+       "565d08dbd21ece05f42783f6f081e7a53ea65999ee0004c4f94a0099a8b072cd"
+      ]
+     },
+     "sameGroups": [
+      "oak",
+      "endgrain",
+      "ivory",
+      "iron"
+     ],
+     "fit": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726"
+    }
+   },
+   "allFit": true,
+   "baseline": "SHA-256 over sorted compact JSON of material triangle counts, float32 byte hashes and fixture socket/collision checksum. Compared with replay151 afterCuts for unchanged carriers. Directly re-packed TideStaff, ReedSign and QuayCanopy from preintegration modules under current stock rules to isolate the finish change from earlier timber work."
+  },
+  "parallelRoofControls": {
+   "LeanReed478baa1ae1:0": {
+    "fitMatch": true,
+    "same": "ca90b00b7121b8d2d348a6166f5e80c60600614ee2089dec4d92714d194f07ff",
+    "groups": [
+     "rush",
+     "endgrain",
+     "drift",
+     "cord",
+     "straw",
+     "wicker",
+     "madder",
+     "patina"
+    ],
+    "prior": {},
+    "current": {}
+   },
+   "LeanReed478baa1ae1:1": {
+    "fitMatch": true,
+    "same": "814e3839ffda46cc5a9ce50762950c42ec4f20e94b9a0ab56015e05df0f59218",
+    "groups": [
+     "drift",
+     "cord",
+     "wicker",
+     "madder",
+     "patina",
+     "endgrain"
+    ],
+    "prior": {
+     "rush": [
+      84,
+      "812f4fb4328036c9be9633d3e6ae0e227cd35688fcbca3fbec8722bb1c169127"
+     ]
+    },
+    "current": {
+     "rush": [
+      180,
+      "bdb1aaeff31e6ae744cad9f471ce95830a5b4317e906c29bc6208bd4d60f91c4"
+     ]
+    }
+   },
+   "LeanReed68edff441f:0": {
+    "fitMatch": true,
+    "same": "9fe6db93a000eeb23cbe5ac4df8af1900d8b702a1889e0b4fd79d43bbe0ec90c",
+    "groups": [
+     "rush",
+     "endgrain",
+     "drift",
+     "cord",
+     "straw",
+     "wicker",
+     "madder",
+     "patina"
+    ],
+    "prior": {},
+    "current": {}
+   },
+   "LeanReed68edff441f:1": {
+    "fitMatch": true,
+    "same": "b95bbea8c9cd471c01fb658368ad0fc716d0c3f148571991725250d77493e655",
+    "groups": [
+     "drift",
+     "cord",
+     "wicker",
+     "madder",
+     "patina",
+     "endgrain"
+    ],
+    "prior": {
+     "rush": [
+      80,
+      "e5dd8167f3a9d358bba69a1f0f01fff12fe600b6adc86c6253c0a0ba855ff88f"
+     ]
+    },
+    "current": {
+     "rush": [
+      172,
+      "a4b745f947a719090a98b2eff6a49badd53fb656e838df7d17a3e5be53ace8a1"
+     ]
+    }
+   },
+   "LeanReedb880dbc33d:0": {
+    "fitMatch": true,
+    "same": "76362b94e375fe3b733ac7e2dfa55753578a4b16627f8a631c3a5be0ea7343e3",
+    "groups": [
+     "rush",
+     "endgrain",
+     "drift",
+     "cord",
+     "straw",
+     "wicker",
+     "madder",
+     "patina",
+     "oldstone",
+     "splash"
+    ],
+    "prior": {},
+    "current": {}
+   },
+   "LeanReedb880dbc33d:1": {
+    "fitMatch": true,
+    "same": "5097a83150f06bd9380eaf11d83d853d91935cf819537c1f6b9d19ab12a56803",
+    "groups": [
+     "drift",
+     "cord",
+     "wicker",
+     "madder",
+     "patina",
+     "oldstone",
+     "splash",
+     "endgrain"
+    ],
+    "prior": {
+     "rush": [
+      80,
+      "e9f6b9a8a7de6aa4ac2958b1cae5254a317e8d5c20b16b93d685c70b860635dc"
+     ]
+    },
+    "current": {
+     "rush": [
+      172,
+      "a519ebbd4e155a062d4db7d4440d3be76c279501b22c9eee41674c31d94eb035"
+     ]
+    }
+   },
+   "Creeper:0": {
+    "fitMatch": true,
+    "same": "6c952483157800c2f2b043c96824eb8368964309a0c7121423dd7563c5346bd9",
+    "groups": [
+     "leafcards",
+     "moss"
+    ],
+    "prior": {},
+    "current": {}
+   },
+   "Creeper:1": {
+    "fitMatch": true,
+    "same": "c7f6025d8a54ea97788f6fd8f56faebf76252f4cbfd9ff58a013e33c4a935ae4",
+    "groups": [
+     "leafcards"
+    ],
+    "prior": {},
+    "current": {}
+   },
+   "Belvedere:0": {
+    "fitMatch": true,
+    "same": "35d258b8e0b3ee8a7514e997771183b32800472e49cfe8661ab22cdcd38376fb",
+    "groups": [
+     "splash",
+     "freestone",
+     "oldstone",
+     "ivory",
+     "patina",
+     "brick",
+     "shadow",
+     "oak",
+     "smoked",
+     "fired",
+     "bronze"
+    ],
+    "prior": {
+     "endgrain": [
+      104,
+      "2b7f9c354702b544c979d3a0afcd0feefdc6d3bb140797d27df89f212e2aa324"
+     ],
+     "cedar": [
+      1068,
+      "a994481feeffb675255c416560cadb42a313143219fce436a62fe0e60f3946f3"
+     ]
+    },
+    "current": {
+     "cedar": [
+      1532,
+      "8151191ccee8c160247482ee79516c4d7a5dc8466e6e63ff2405a4c8fcc90ccd"
+     ],
+     "endgrain": [
+      440,
+      "3b2076795c52f2b6b736fb1b0c69dc775efe5b62e73b32e9318b080c1b545393"
+     ]
+    }
+   },
+   "Belvedere:1": {
+    "fitMatch": true,
+    "same": "9059d48ba50f947e621bc56d5c3c72b56d6f02f39a70c9d6c1db56d523722f74",
+    "groups": [
+     "splash",
+     "freestone",
+     "oldstone",
+     "ivory",
+     "patina",
+     "shadow",
+     "oak",
+     "umber",
+     "endgrain",
+     "clay",
+     "bronze",
+     "smoked"
+    ],
+    "prior": {},
+    "current": {}
+   }
+  },
+  "roofScope": "Separate game near and far replays of the exact changed thatching and kit recipes against replay151. All three LeanReed variants matched near detail and fit. At distance only rush changed from 84 to 180, 80 to 172 and 80 to 172 triangles. Belvedere near gained 464 cedar and 336 endgrain triangles for lining, far stream and fit unchanged. Creeper both LODs matched under the revised kit.",
+  "masked": {
+   "size": 2048,
+   "dds": {
+    "leafcards.dds": {
+     "sha256": "215d3abdd7442f87395ed5ce4b1713adb62a6ea1790d3f47842b1c403586eb2d",
+     "sameAsPrev": true,
+     "mips": 12,
+     "bytes": 5592560
+    },
+    "leafcards_n.dds": {
+     "sha256": "4db91e47e6d644512535f4634c3daed266eda7d3389b7db36dd130e2d4e7866a",
+     "sameAsPrev": true,
+     "mips": 12,
+     "bytes": 5592560
+    }
+   },
+   "masked": {
+    "format": "BC3",
+    "fourCC": "DXT5",
+    "fileBytes": 5592560,
+    "mipBytes": 5592432,
+    "levelBytes": [
+     4194304,
+     1048576,
+     262144,
+     65536,
+     16384,
+     4096,
+     1024,
+     256,
+     64,
+     16,
+     16,
+     16
+    ],
+    "levels": 12,
+    "width": 2048,
+    "alphaThreshold": 128,
+    "coveredTexels": [
+     1532018,
+     383231,
+     95751,
+     23938,
+     5994,
+     1516,
+     385,
+     99,
+     24,
+     6,
+     1,
+     0
+    ],
+    "nativeCoveredTexels": 1532018,
+    "changedAlphaTestTexels": 0
+   },
+   "files": {
+    "materials/leafcards.png": "15668f04dca7caa8dd1bb93d6e537e1c596f8169b5ca33c4dc4d97ca01d5b987",
+    "materials/leafcards_a.png": "868d411b30280be75b0fe577ff3748d9d3c5f87d3ec51d7a0f4f5a943fb44244",
+    "materials/leafcards_n.png": "4de7e151daf61e8d007be9c15c40f684bf624a1ca768de3e517de3f4cc9f9284",
+    "materials/leafcards_r.png": "646b2fd5587d874365321eba33b9960f2c8b42fe0f9ca6269a02a6da789267c7",
+    "atlas/leafcards.webp": "3712cc48e1a26a556988aa0d1e9906349eadd9fa7415380b7c3e969ba0dbee0d",
+    "atlas/leafcards_n.webp": "42268d67b7751ee32776aec374cb72b5a35eb42a646540c6b90951da1f55395e",
+    "atlas/leafcards_r.webp": "3c20b1821261e2439076b6a542679eab998d2dcba73da7a966a3d8ef98449d5d"
+   },
+   "specMask": "17d7b5ed5e62ced05b6affa910d888f78b97bfdbc0b0f583a18b81ac0d5fec28"
+  },
+  "nifs": {
+   "ARGGidCreeper_lod_0.nif": "d9cd56025febc17ea8fbc8ef8bd3369daf9d28655d3c246eed8319dfcbc12aeb",
+   "ARGGidIvy_lod_0.nif": "0cfef3cbe0eeb22c4a9687f79eeda9240378e51617221cff84a6ef87f5ca53ee",
+   "ARGGidIvy.nif": "3f8f9ae7cbaf02b37ed9ef6eedb9966070efa02ae913195151c301ebfa5e8133",
+   "ARGGidCreeper.nif": "f7f779f86ec85198b4636d102c85aa5e1e0108df2e67b35288211823d7874a97"
+  },
+  "observed": "70 controls matched exactly. Eight changed streams belong to ReedSign and TideStaff in both profiles and LODs. Madder remains cloth. The sign panel now uses cedar maps with vertex pigment and the tide marks use fired material. Adjacent groups and all fixture fits match. QuayCanopy near timber differed from replay151 but matched the immediate preintegration control, with cord unchanged.",
+  "deployment": "Default district and room builds retain opaque vegetation. KIT_PROFILE=game KIT_LEAFCARDS=1 opts into masks. Existing masked standalone geometry matched the opted-in replay. Minimal standalone, exterior and room exports shared NIF bytes at matching transforms. Survey, project and soiled trials each validated 11 NIFs, 8 DDS and 1,896 cutout triangles. Repo seven tests passed. The earlier CardsNew NIF was stale, so this replay only uses its retained cutout PNG inputs and fresh NIF controls."
+ },
+ "limits": "Representative stock and small transfer fixtures. No complete city rebuild, runtime silhouette, actual layer sorting, game lighting or revised contact shots."
 }

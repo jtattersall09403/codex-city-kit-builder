@@ -322,7 +322,7 @@ def hem(f):
 
 
 
-def _straight(f,pt,width,head,foot,rows,rng):
+def _straight(f,pt,width,head,foot,rows,rng,*,outshut=False):
     """Dress a bay of pitched or lean-to roofing, supported on existing poles."""
     count=round(width/.255)
     pitch=width/count
@@ -330,6 +330,31 @@ def _straight(f,pt,width,head,foot,rows,rng):
     for j in range(rows):
         edge=j==0
         v=foot-step*j
+        if f.lod and outshut:
+            # Distant sheaves break across the pole bays. Keep a deeper cut
+            # at the eave where the near roof folds round the rain stop.
+            n=max(2,round(width/(.281 if edge else 2.35)))
+            phase=(rng.random(),rng.random())
+            lap=.045 if j+1<rows else 0.
+            stations=[]
+            for i in range(n+1):
+                u=(i/n-.5)*width
+                reach=(.143 if edge else .085)+rng.uniform(-.036,.042)
+                crest=(.173 if edge else .143)+rng.uniform(-.024,.021)
+                cut=rng.uniform(-.183,-.039) if edge else -.04
+                toe=pt(u,v+reach+(rng.uniform(-.105,.019) if edge else -.018),cut)
+                nose=pt(u,v+reach,crest)
+                headlap=pt(u,v-step-lap,.021)
+                drift=rng.uniform(-.047,.047)
+                # Slight grain splay within each combed section. Join the UV
+                # run over the edge and follow the folded heel back under.
+                stations.append(((toe,nose,headlap),((u+drift*.5,cut-crest),(u,0),
+                                                   (u+drift,(step+reach+lap)*1.1))))
+            for (left,L),(right,R) in zip(stations,stations[1:]):
+                for i in (1,0):
+                    f.face('rush',[left[i],right[i],right[i+1],left[i+1]],phase,
+                           [L[i],R[i],R[i+1],L[i+1]])
+            continue
         if f.lod:
             outline=[pt(-width/2,v+.097,.123),pt(width/2,v+.097,.123),
                      pt(width/2,v-step,.026),pt(-width/2,v-step,.026)]
@@ -394,7 +419,7 @@ def lean(f,width,front,lift):
     corners=[(-width/2,-front),(width/2,-front),(width/2,-.233),(-width/2,-.233)]
     # The original laths form the only underlay at the head and eave.
     f.loft('rush',[[pt(u,v,z) for u,v in corners] for z in (-.169,0.)])
-    _straight(f,pt,width,-.214,-front,round(abs(front)/.763),Random(f.key+'/shed'))
+    _straight(f,pt,width,-.214,-front,round(abs(front)/.763),Random(f.key+'/shed'),outshut=True)
 
 
 def post_binding(f,x,y,z,r,n):

@@ -17,8 +17,11 @@ int main(int argc,char** argv){
  if(argc!=3)return 1;
  // v2 adds three linear bytes per vertex immediately before the index buffer.
  // v1 retains the original packed layout and shader flags.
+ // Version 3 permits vertex colour on individual shapes and a shared
+ // texture set with a distinct finish name in the geometry inventory.
+ const bool mixed=string(argv[2])=="--finish-v3";
  const bool painted=string(argv[2])=="--finish-v2";
- if(!painted&&string(argv[2])!="--finish-v1")return 1;
+ if(!painted&&!mixed&&string(argv[2])!="--finish-v1")return 1;
  vector<vector<uint8_t>> rgb;
  vector<pair<float,float>> finishes;
  vector<bool> cutouts;
@@ -34,17 +37,24 @@ int main(int argc,char** argv){
   auto response=readArray<float>(cin,2);
   if(!(response[0]>=1 && response[0]<=128 && response[1]>=0 && response[1]<=1))return 11;
   finishes.emplace_back(response[0],response[1]);
+  string surface=mat;
+  bool color=painted;
+  if(mixed){
+   auto texture=readArray<char>(cin,num(cin));
+   surface.assign(texture.begin(),texture.end());
+   color=num(cin)!=0;
+  }
   unsigned nv=num(cin),nt=num(cin);
   if(!nv||nv>65535||nt>65535)return 3;
   auto pos=readArray<Vector3>(cin,nv);
   auto uv=readArray<Vector2>(cin,nv);
   auto normal=readArray<Vector3>(cin,nv);
-  if(painted)rgb.push_back(readArray<uint8_t>(cin,3*nv));
+  rgb.emplace_back(color?readArray<uint8_t>(cin,3*nv):vector<uint8_t>());
   auto faces=readArray<Triangle>(cin,nt);
   auto* s=f.CreateShapeFromData(mat+to_string(g),&pos,&faces,&uv,&normal);
   if(!s)return 4;
   f.CalcTangentsForShape(s);
-  string path="textures\\Argonia\\Gideon\\"+mat;
+  string path="textures\\Argonia\\Gideon\\"+surface;
   auto diffuse=path+".dds",normalPath=path+"_n.dds"; f.SetTextureSlot(s,diffuse,0);
   f.SetTextureSlot(s,normalPath,1);
   auto* shader=dynamic_cast<BSLightingShaderProperty*>(f.GetShader(s));
@@ -61,7 +71,7 @@ int main(int argc,char** argv){
    clip->threshold=127;
    f.AssignAlphaProperty(s,move(clip));
   }
-  if(painted){
+  if(color){
    vector<Color4> colors;
    colors.reserve(nv);
    const auto& bytes=rgb.back();
@@ -114,9 +124,10 @@ int main(int argc,char** argv){
   bool mask=cutouts.at(idx-1);
   if(response->IsDoubleSided()!=mask || (alpha!=nullptr)!=mask
      || (alpha && (alpha->flags!=4844 || alpha->threshold!=127)))return 17;
-  if(s->HasVertexColors()!=painted||response->HasVertexColors()!=painted||
+  bool color=!rgb.at(idx-1).empty();
+  if(s->HasVertexColors()!=color||response->HasVertexColors()!=color||
      response->HasVertexAlpha())return 13;
-  if(painted){
+  if(color){
    const auto& bytes=rgb.at(idx-1);
    auto* mesh=dynamic_cast<BSTriShape*>(s);
    if(!mesh||mesh->vertData.size()*3!=bytes.size())return 14;

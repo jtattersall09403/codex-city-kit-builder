@@ -62,7 +62,7 @@ def shapes(raw):
     kids = children(0)
     if sorted(kids) != [i for i,t in enumerate(n.types) if t in n.GEOMETRY]:
         raise ValueError('Expected one flat set of render shapes')
-    for i in kids:
+    for ordinal,i in enumerate(kids):
         o = n.offsets[i]
         if n.types[i] != 'BSTriShape' or n.u32(o+4) or children(i):
             raise ValueError('Unsupported SE geometry')
@@ -93,7 +93,12 @@ def shapes(raw):
         sphere = np.array(n.f(o+72,4))
         if ids.max()>=nv or not np.isfinite(points).all() or not np.isfinite(sphere).all() or sphere[3]<0:
             raise ValueError('Invalid indices or coordinates')
-        yield dict(index=i,painted=stride==32,mat=Path(paths[0]).stem,paths=paths[:2],tris=nt,
+        # The SSE writer labels each shape with its logical finish and
+        # sequence number. Stains may share the substrate's texture pair.
+        label=n.strings[n.i32(o)] if 0<=n.i32(o)<len(n.strings) else ''
+        suffix=str(ordinal)
+        material=label[:-len(suffix)] if label.endswith(suffix) and label!=suffix else Path(paths[0]).stem
+        yield dict(index=i,painted=stride==32,mat=material,paths=paths[:2],tris=nt,
                    vertices=nv,geometryBytes=size,lo=points.min(0),hi=points.max(0),
                    sphere=sphere,verticesLocal=points,indices=ids,
                    points=points[np.flatnonzero(np.bincount(ids))] if nv>np.bincount(ids).astype(bool).sum() else points)

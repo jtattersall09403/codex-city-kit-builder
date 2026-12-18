@@ -1,0 +1,120 @@
+{
+ "id": "L1-17",
+ "title": "Recover timber detail in the explorer",
+ "scope": "800 by 450 Chromium SwiftShader WebGL2. Retained SmithyShop and PileSister cameras with 256 square centre crops. Local request interception only, instrumented live app source and retained scripts on identical atlas. Desktop and compact plan replay uses recorded demands.",
+ "current": {
+  "atlas/texture-stream.js": "fd86c5ad6b06261f077a391ae117dfbb890f1b3b73b6368d71d4b9be7ec32932",
+  "atlas/main.js": "f0c21561a7eebb585b89293b032640afd18098ff1dc68dfc7e1dd54c1ef1c93b",
+  "atlas/room-explorer.js": "2fa8629c65eb4b08012a516c3a1a217ef80d3c6022cbb94cabe937450e1fa7bf",
+  "atlas/oak.webp": "4f95a6273992d855ed113f172e9c6b5dec6dba645ab8f19f0506e5ce053f7ce1",
+  "atlas/oak_n.webp": "ada95ddcee723387d63af49c107544191fbba6ab22aed8a1da7350b4849611a3",
+  "atlas/oak_r.webp": "ae6978b96e7e80d6523206bc0720032399103780497b6b4df6b808d7bfb57cdd",
+  "atlas/greyoak.webp": "fd447f21f5125bf3aab4f9f36e0bd79dfef7925c32b4c7c00930d0f84a4d12d2",
+  "atlas/greyoak_n.webp": "e01a2b03e722cf7193e7f49d60a435e35e55e35e6a3ddd5fa43e3662ee96798b",
+  "atlas/greyoak_r.webp": "d83caed499d294bbcf82264a998ea558915814108a9bd7e65ff7040545278b99"
+ },
+ "priorChanged": {
+  "atlas/texture-stream.js": "ab4c4ef8915ec2ad504d7f5ada7708031b25d49ed71bdb93c21634306f868cbe",
+  "atlas/main.js": "0a47ea9f5c0106044e2267333a106475e6cd64d6d715e2d91b3fcd55333cb809"
+ },
+ "checks": {
+  "web/closer.cjs": "e8d15067ef0635fdd5c1b7377734df424a4dfaacf75944b3c580c509b424f619",
+  "web/check.py": "5c6e54776dde37d065a351f917d88ce3bbddde23e15429caa554ca1f5906b52a",
+  "web/plans.cjs": "b772c4798b52777c19082f88a80bf62c42a63da54b18f7044fb2798ca546a0fe",
+  "web/plans.exact.log": "5ad5fe6a7b0780d6fcd046f58d4bbbf74a716656b8b956de9ede199f378b0037",
+  "web/current-closer.json": "d95f3592127014bc72fa2deecbf4d54f0ebd5fcf42f2c6407a785f5fd8b36ad9",
+  "web/before-closer.json": "bafea0d84ce553f4047bc3a9643327ba17ae2cda31c8e289423a9bc24abc9881"
+ },
+ "results": {
+  "views": {
+   "Shop": {
+    "beforeSHA256": "ca347b3133038a87168ea61a45937991f9c7545534859b22b647e62ced0e45e7",
+    "currentSHA256": "f3caf74e550796fd926906a575cff399ef14814f48d38e51ebb0e6236a472c36",
+    "mapsSHA256": "3492cea2abefda368de67a59a4f8f0bd4c367b1806eb9db5bba1a2187e4e6030",
+    "uploads": 54,
+    "channels": {
+     "oak.webp": 512,
+     "oak_n.webp": 512,
+     "oak_r.webp": 512
+    },
+    "mib": 180,
+    "warmOps": 0,
+    "changedPixels": 59602,
+    "meanRGB8": 0.9621225992838541,
+    "p99RGB8": 4.0
+   },
+   "Oak": {
+    "beforeSHA256": "964e7fb2e48d33c98b44631f10ee456611d27dfe2d6ad4273ba4add3a724729c",
+    "currentSHA256": "f4d3ecef1962bda1139e313c52f1ae1af1b386ed43ce5f805bb38f15a7c005bb",
+    "mapsSHA256": "7089231cda607a9518a68e437934df368b05b1464d3223274647a3276a0bcc80",
+    "uploads": 41,
+    "channels": {
+     "oak.webp": 2048,
+     "oak_n.webp": 2048,
+     "oak_r.webp": 2048
+    },
+    "mib": 447,
+    "warmOps": 0,
+    "changedPixels": 166,
+    "meanRGB8": 0.004892985026041667,
+    "p99RGB8": 0.0
+   },
+   "Grey": {
+    "beforeSHA256": "de0656075b675f23293ec1106287863c8b68a61182fe0a8a31034e8b77945a03",
+    "currentSHA256": "0978952ccf711c300760e270f82ca2d750a2ad80f103610faedef983c7ec91f8",
+    "mapsSHA256": "c889956e50836a317da6057905a4d8532b03f91d33473710c2bc748c2a07a155",
+    "uploads": 13,
+    "channels": {
+     "greyoak.webp": 2048,
+     "greyoak_n.webp": 2048,
+     "greyoak_r.webp": 2048
+    },
+    "mib": 161,
+    "warmOps": 0,
+    "changedPixels": 9012,
+    "meanRGB8": 0.07303873697916667,
+    "p99RGB8": 1.0
+   },
+   "GreyMiddle": {
+    "beforeSHA256": "59f19c841735005486c3082c397031edcf4c67652f7ddfeb969de60a3cffc0ee",
+    "currentSHA256": "0a6ad0e5dd6bdfb304dbe281eb8b36537c12286d96624835ac056319b3a37cc0",
+    "mapsSHA256": "57246ddd048bf7cc90b258dc8bba371609c4c7690ace671674f661dfaacd5774",
+    "uploads": 9,
+    "channels": {
+     "greyoak.webp": 1024,
+     "greyoak_n.webp": 1024,
+     "greyoak_r.webp": 1024
+    },
+    "mib": 53,
+    "warmOps": 0,
+    "changedPixels": 24045,
+    "meanRGB8": 0.332000732421875,
+    "p99RGB8": 3.0
+   }
+  },
+  "planner": [
+   {
+    "compact": false,
+    "poses": 32,
+    "channels": 1587,
+    "changes": 0,
+    "extra": 0,
+    "m0": 447,
+    "mx": 447,
+    "delta": 0
+   },
+   {
+    "compact": true,
+    "poses": 32,
+    "channels": 1587,
+    "changes": 0,
+    "extra": 0,
+    "m0": 223,
+    "mx": 223,
+    "delta": 0
+   }
+  ],
+  "observed": "All four historical high-resize crops equal paint138/ref by SHA-256. All four current crops equal preintegration medium-resize ceramics139/webpaint/recheck. No new colour change on these crops from aliases or leafcards. One valid upload, mip chain and zero GL errors per changed map. Every warm repeat produced zero transfer or upload operations."
+ },
+ "limits": "Existing city and room atlas with ordinary finishes only. No redcedar or masked cards present in those shots. Software WebGL measures demand, storage and visual regression, not real-device frame time or SSE rendering."
+}

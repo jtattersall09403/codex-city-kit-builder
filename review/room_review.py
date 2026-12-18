@@ -55,7 +55,7 @@ def look(directory,room,clay,raw,renderer=None,*,force=None):
         key.append(common)
         city=load(directory/'atlas/city.json')
         for name in sorted(city['surfaces']):
-            key.append((name,profiles.get(name),surface(name)))
+            key.append((name,profiles.get(name),surface(dependencies.source_name(name,profiles))))
         # Legacy captures lack selected groups. Limit their fallback to this
         # room and its used stock, preserving the previous clean signature.
         if force is None:force=os.getenv('SOIL_FORCE','').strip()

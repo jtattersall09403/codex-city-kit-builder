@@ -1,0 +1,121 @@
+{
+ "id": "L1-11",
+ "title": "Separate dirt from wear and moisture",
+ "scope": "Exact retained shader and readback fixtures plus new logical finishes. Browser soil.js transform feedback through Mesa ES3.2 compared with CPU values. Paired bed boundaries on lanes and yards, seams and saturating sources.",
+ "current": {
+  "src/soiling.py": "2319769d66a2f7891ab8f2bcd7c3dae540fa310ebb03f69c3aafde922cbbd440",
+  "src/soil_sources.py": "a1518a5f314b15c1b827e97b5c2814259178632587132dad1f1e3268cc0e10a1",
+  "src/soil_beds.py": "4e0594b5224f9bbf9134be48551c263bf298e75fa866ce065d49602b4b62d8b9",
+  "src/soil_render.py": "092ecc16e022c77ede7359ee0045d8520ae3c2d577318503d4abeeb1dfde326f",
+  "src/export.py": "8c6c734f63a73c342109d8a5cb75082a23cec58a17826ba2cd8a86a35188c563",
+  "plans/soil.json": "8c3190db0e07a893ea168e8fddd157bd9edd0d8c2784a18a14735c7401973c78",
+  "plans/soil-sources.json": "7ce690729aac2b615b35a9fa00276335c30115574db0c8b151629cfe98281178",
+  "plans/soil-beds.json": "356328ebefe71cbb7606160921b331094b77f720e56069cb05b64d3b867b59fc",
+  "plans/soil-fields.json": "26e30449ec7380e846e68a8270d41dc3e6d79f53fa99989d23cc5dbe882ac309"
+ },
+ "priorChanged": {
+  "src/soiling.py": "3f0fb3b24ac6ade3c4b49ea3b64d1510016d1b81beaf132546bfcb61d46d7f2c",
+  "src/soil_render.py": "534151490d840aa3eebd64e655393a05e77c4a97588944678de6d430accb05c6",
+  "src/export.py": "c801dd551207a3687ac5e6ca71e3616e26ec8bfc8d135ca973a4d66379a20df7"
+ },
+ "checks": {
+  "variants.py": "0fde72b1b90183bd61292ba296900a402bb0cebfe99860a031c88a2401be9e7c",
+  "parity.py": "e39a578e7e42d7c36a2e690d2b4f4ef00d067bf15e2389926545bfe57c35a59a",
+  "plates.py": "a675dfd38d4b111e099240317f54e3f0dd6cfd7b5338e90526f445011f69fa7f",
+  "gles.py": "3debcc1199e5223db8428d5acb410e3e93312f5ab8e5b835c1be67e9d3b424ce",
+  "seams.py": "86c0139426332d8741fe5d06ddade96b5c347a742dfa1922eec6cdedb3c0d3d0",
+  "aliases.py": "7efb6e59e71467ab8594225a3b4ef3875c17efb561842916255f004b92c89b8c",
+  "parity_queries.py": "f4729d010d826a230cb60060a55d583b9253e0c52f47bc51e37007b9a8927e7e",
+  "variants.json": "60c252969862b6b06a867f5de4b199f62e62c449a02a69ccf6e4d85593d69819",
+  "parity.json": "5070c81f83bf4c68be5467426b9d45bcb3804054f09f65526c2318644ddb2119",
+  "seams.json": "2ef37c664b8caa360af2b01816f378055340b7ef7dab52251fb81a4f78c9a13e",
+  "aliases.json": "31f22e5eca31907e6f47aa61066b924790a228d6ffc280a7b314e190242c6a20"
+ },
+ "results": {
+  "sameAsRetained": {
+   "variants": "60c252969862b6b06a867f5de4b199f62e62c449a02a69ccf6e4d85593d69819",
+   "seams": "2ef37c664b8caa360af2b01816f378055340b7ef7dab52251fb81a4f78c9a13e",
+   "parity": "5070c81f83bf4c68be5467426b9d45bcb3804054f09f65526c2318644ddb2119"
+  },
+  "seams": {
+   "neighbourPairs": 195,
+   "pairedSamples": 93990,
+   "maxSharedDifference": {
+    "Lane": 0.0,
+    "Yard": 0.0
+   },
+   "duplicateSaturatedPaving": true,
+   "duplicatePlume": true
+  },
+  "parity": {
+   "checked": 44,
+   "concentrations": [
+    0,
+    1,
+    2
+   ],
+   "overlapCentres": 56,
+   "marks": 82,
+   "maxLinearErrorByTest": {
+    "generic": 2.384185791015625e-07,
+    "plume": 0.00013655424118041992,
+    "uniform": 5.960464477539062e-07,
+    "bank": 1.1920928955078125e-07,
+    "overlap": 2.5212764739990234e-05
+   }
+  },
+  "aliasVersusBase": {
+   "redcedar": {
+    "street": {
+     "linearMax": 5.960464477539062e-07,
+     "matchedCorners": 6480,
+     "coats": [
+      0.0,
+      4.76837158203125e-07,
+      5.960464477539062e-07,
+      5.364418029785156e-07,
+      5.960464477539062e-07
+     ]
+    },
+    "soot": {
+     "linearMax": 0.00014188885688781738,
+     "matchedCorners": 6480,
+     "coats": [
+      0.0,
+      0.00010919570922851562,
+      0.0001398921012878418,
+      0.00014188885688781738,
+      0.00013697147369384766
+     ]
+    }
+   },
+   "leafcards": {
+    "street": {
+     "linearMax": 5.960464477539062e-07,
+     "matchedCorners": 6480,
+     "coats": [
+      0.0,
+      3.5762786865234375e-07,
+      3.5762786865234375e-07,
+      5.960464477539062e-07,
+      5.960464477539062e-07
+     ]
+    },
+    "soot": {
+     "linearMax": 0.00013962388038635254,
+     "matchedCorners": 6480,
+     "coats": [
+      0.0,
+      8.034706115722656e-05,
+      0.00011610984802246094,
+      0.00013709068298339844,
+      0.00013962388038635254
+     ]
+    }
+   }
+  },
+  "aliasControls": "Published soil responses match cedar for redcedar, leaf for leafcards. Both CPU and shader match the corresponding substrate exactly on swatch and forge soot at strengths 0, .5, 1, 1.75, 2. Seeded pigment is independent.",
+  "variantTests": "WallLamp near and far, 14 NIF files including historical default and current default, explicit 1, 0.5, 1.75, 2, 0. Mesh hashes and readback CSV match retained set at each strength. RGB bytes checked after decode, disabled soil omits its colour stream."
+ },
+ "limits": "Vertex and shader inputs scoped to named controls. No repeat Blender still, full placement scan or running game test."
+}

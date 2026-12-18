@@ -15,7 +15,7 @@ def _unit(v):
     return v/n
 
 
-def strand(f,path,radius,*,mat='cord',ends=1.,sides=9,lay=0):
+def strand(f,path,radius,*,mat='cord',ends=1.,sides=9,lay=0,running=False,closed=False,phase=0.):
     """Taper a continuous shoot or lay a hawser along measured stations.
     A transported cross-section keeps the rectangular seam off bend joints.
     lay is axial travel per full turn of one of three yarns, in metres.
@@ -27,9 +27,25 @@ def strand(f,path,radius,*,mat='cord',ends=1.,sides=9,lay=0):
     distance=np.r_[0,np.cumsum(spans)]
     tangents=np.diff(path,axis=0)/spans[:,None]
     up=np.array([0.,0.,1.] if abs(tangents[0,2])<.9 else [1.,0.,0.])
+    # A running line uses a metric axial chart. The cord map has seven
+    # yarns across .471 m and fifteen along it. Align the repeating seam
+    # to a whole number of yarns, preserving the centreline distance.
+    if closed and (not running or np.ptp(path[:,2])>1.e-9 or not np.array_equal(path[0],path[-1])):
+        raise ValueError('closed seizing must be a complete horizontal loop')
+    if running:
+        if lay or mat!='cord' or sides<8:raise ValueError('running line needs cord stock')
+        yarns=max(1,round(tau*radius*7/.471))
+        # Resolve the slow three-start bundle in shape. Finer yarns
+        # belong to the normal map at this station spacing.
+        period=4*.471
+        if closed:period=distance[-1]/max(1,round(distance[-1]/.942))
     rings=[]
     for i,(p,h) in enumerate(zip(path,distance)):
         t=_unit(tangents[max(0,i-1)]+tangents[min(i,len(tangents)-1)])
+        if closed and i==0:t=_unit(tangents[-1]+tangents[0])
+        if closed and i==len(path)-1:
+            rings.append(rings[0])
+            break
         up=_unit(up-t*(up@t))
         across=np.cross(t,up)
         r=radius*(1+(ends-1)*h/distance[-1])
@@ -39,18 +55,42 @@ def strand(f,path,radius,*,mat='cord',ends=1.,sides=9,lay=0):
             # Rotation is divided between the grid and radius so the cord
             # furrows continue through ring joins without a twisting UV cut.
             d=.923+.078*cos(3*a+3*tau*h/lay) if lay else 1.
+            if running:
+                d=1+.027*cos(3*a-3*tau*(h+phase)/period)
+                if closed and k in (0,sides//2):d=1.
             row.append(p+(up*cos(a)+across*sin(a))*r*d)
         rings.append(row)
     circumference=3*.471/7 if lay else tau*radius
+    if running:circumference=yarns*.471/7
     freq=3*.471/(15*lay) if lay else 1.
+    if closed:freq=max(1,round(distance[-1]/.471))*.471/distance[-1]
+    if running and sides<10:
+        from polish import rolled_normals
+        rolled_normals(f,mat,rings)
     for j,(a,b) in enumerate(zip(rings,rings[1:])):
-        u0,u1=distance[j:j+2]*freq
+        u0,u1=distance[j:j+2]*freq+phase
         for k in range(sides):
             w0,w1=(k-1)*circumference/sides,k*circumference/sides
             f.face(mat,[a[k-1],a[k],b[k],b[k-1]],
                    uv=[(w0,u0),(w1,u0),(w1,u1),(w0,u1)])
+    if closed:return
     f.face(mat,rings[0][::-1])
     f.face(mat,rings[-1])
+
+
+def running_line(f,path,radius,*,closed=False,phase=0.):
+    """A continuous loaded rope. Preserve tangent contacts and refine only
+    long spans at about four samples per bundle crest. Keep the drum
+    turns, bearings and load drop authored by the caller.
+    """
+    points=[path[0]]
+    for p,q in zip(path,path[1:]):
+        a=np.asarray(p)
+        span=np.subtract(q,a)
+        n=ceil(np.linalg.norm(span)/(.088 if closed else .158))
+        points.extend(a+span*(j/n) for j in range(1,n))
+        points.append(q)
+    strand(f,points,radius,sides=8,running=True,closed=closed,phase=phase)
 
 
 def hawser(f,point,radius):
@@ -61,7 +101,7 @@ def hawser(f,point,radius):
         # Continuous silhouette and seam. The existing tangent map carries
         # the smaller strands at game distance, without internal sleeves.
         count=ceil(span/.159)
-        return strand(f,[point(i/count) for i in range(count+1)],radius,sides=10)
+        return strand(f,[point(i/count) for i in range(count+1)],radius,sides=10,running=True)
     count=ceil(12*span/lay)
     strand(f,[point(i/count) for i in range(count+1)],radius,lay=lay,sides=9)
 
@@ -322,3 +362,24 @@ def woven_drop(f,point,half_count,top,*,bands,steps,depth=.0028):
             patches.append((m,row,[(x,z-top) for x,y,z in row]))
     for m,p,uv in faced_cloth(f,patches,depth):
         f.face(m,p,uv=uv)
+
+
+def bound_panel(corners, thickness=.01, axis=(0,1,0)):
+    """Yield a front, corresponding back and bound edges for a warped mat.
+
+    Supply a perimeter facing the viewer. The axis points into the mat.
+    Both skins share the same diagonal even when the corners are not coplanar.
+    """
+    p=np.asarray(corners,dtype=float)
+    direction=np.asarray(axis,dtype=float)
+    if (p.shape!=(4,3) or direction.shape!=(3,) or not np.isfinite(p).all()
+        or not np.isfinite(direction).all() or not 0<thickness<np.inf):
+        raise ValueError('Expected a finite four-corner panel of positive thickness')
+    n=_unit(direction)
+    if np.any(np.cross(p[1:3]-p[0],p[2:]-p[0])@n>=-1.e-9):
+        raise ValueError('Panel turned away from front or crossed edge')
+    a,b=p-n*(thickness*.5),p+n*(thickness*.5)
+    yield a
+    yield b[[0,3,2,1]]
+    for i in range(4):
+        yield [b[i-1],b[i],a[i],a[i-1]]

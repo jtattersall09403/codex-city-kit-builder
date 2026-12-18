@@ -16,11 +16,11 @@ import sys
 
 import numpy as np
 from fabric import Fabric
+from relief import WOOD
 import stock_surfaces
 from dressed_stock import eligible
 
 ROOM_ALIASES = {'clay':'fired', 'umber':'smoked'}
-WOOD = {'oak','cedar','drift'}
 
 
 def mm(value):
@@ -305,7 +305,7 @@ def operation(method, a, lod, site, environment):
     length = None
     if method == 'box':
         w,d,h = dims = a['w'],a['d'],a['h']
-        if eligible(m,w,d,h):
+        if a.get('as_course',True) and eligible(m,w,d,h):
             op = 'drip cap' if a['drip'] else 'stone course'
             if a['drip']:
                 joint,exposure = 'weather lip','rain edge'
@@ -333,6 +333,9 @@ def operation(method, a, lod, site, environment):
     elif method == 'turn':
         rows = a['profile']
         p = dict(stations=[[mm(z-rows[0][0]),mm(r)] for z,r in rows],sides=int(a['n']))
+        if not lod and a.get('game_error') is not None and a['self'].profile=='game':
+            from fabric import turn_sides
+            p.update(sides=turn_sides(rows,a['game_error']),radialError=mm(a['game_error']))
         if site=='homestead.stair' and m=='iron':
             op,joint,exposure = 'tread pin','tread to stair','foot contact'
     elif method == 'loft':
@@ -361,6 +364,7 @@ def operation(method, a, lod, site, environment):
             p['sides'] = max(5,p['sides']//2)
         if method=='arch':
             p['segments'] = 7
+    if method in ('beam','box') and a.get('exposed')=='crosscut':p['crosscut']=True
     return (op,p,joint,exposure,length)
 
 

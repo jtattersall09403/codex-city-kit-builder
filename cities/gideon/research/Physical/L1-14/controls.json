@@ -1,0 +1,44 @@
+{
+ "Hip11x3": {
+  "mesh": "cca19712a360c38edad67be65528215f5b139baacb3d9c16335e887c1693662f",
+  "faces": 158384,
+  "owners": "266751cc707bd49fcf59e70f5b2b6b8b2b7c906054661c10d363056407d8b6b7",
+  "uses": 1
+ },
+ "Hip1x2": {
+  "mesh": "151dd6c48d856f37d8d771dc51fec1e7d76d9588ec88a0926d9659f6cce7e0d0",
+  "faces": 25203,
+  "owners": "d189444ff38b7aafac85bc581a3808c0f48432030833d24d982629b579fe2da4",
+  "uses": 2
+ },
+ "Hip2x2": {
+  "mesh": "b4ef8cef023f2c83ece5361c5dbd062da615bbd97e9ed54ad0229c86bfeaaed8",
+  "faces": 37241,
+  "owners": "b2e553635a8882e6838b0bea331ef9f91d61d8f7e8458ac2fa7db652ead20357",
+  "uses": 1
+ },
+ "Hip3x2": {
+  "mesh": "1fc022190553ae7d613c2512ef28a61371647083f7ecc0f07b9a0f9c3c6f2984",
+  "faces": 46739,
+  "owners": "8f592fe4676f55c7d3be0efe482a945bd4a2d85cc23ff1594de3da8ad9076b78",
+  "uses": 2
+ },
+ "Hip3x3": {
+  "mesh": "be53eb522c02ce3ff08ca715d71868af5913bba4216bdae71b8543f8052e49f9",
+  "faces": 61111,
+  "owners": "4989676ffd0ccb4856915fe93523059f5dc3c54f766fe5fc8cac75d074f87f7b",
+  "uses": 1
+ },
+ "Hip5x3": {
+  "mesh": "d4e86558ca6155c6a6067fab46f998de22c6292635917f29b9b1247a9f37d48a",
+  "faces": 85891,
+  "owners": "6fac03e7f95155a388968b1bc13874994ebc541c8fc6fc0c05da617e88d1956e",
+  "uses": 1
+ },
+ "Hip8x3": {
+  "mesh": "378086e60c8cf3e49a0e8e5232f720828d67ca193b89fe697651a528e3e998e0",
+  "faces": 121626,
+  "owners": "f1d26472e325a753dbd22b706d9fe0d3ef1bce73bc654f4bfc556db113b9955a",
+  "uses": 1
+ }
+}

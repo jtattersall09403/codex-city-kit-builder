@@ -1,6 +1,7 @@
 """Civic interiors. Local +Y enters the room. The hearing hall uses the short
 side of the surveyed row, so its room axis differs from the long frontage.
 """
+import settled_flags
 from fabric import *
 from functools import partial
 from fittings import lantern,plume
@@ -136,7 +137,7 @@ def rosette(f):
  f.turn('basalt',0,0,[(-.027,1.44),(.009,1.44)],48)
  for i in range(32):
   a=tau*i/32
-  for r,R,m in [(.037,.286,'ochre'),(.301,.356,'ivory'),(.369,1.214,'damp'),(1.221,1.322,'basalt' if i%2 else 'ochre'),(1.33,1.405,'ivory')]:
+  for r,R,m in [(.037,.286,'ochre'),(.301,.356,'ivory'),(.369,1.214,'damp' if f.lod else settled_flags.single('damp',worn=True)),(1.221,1.322,'basalt' if i%2 else 'ochre'),(1.33,1.405,'ivory')]:
    f.face(m,[(d*cos(t),d*sin(t),.016) for d,t in [(r,a+.003),(R,a+.003),(R,a+tau/32-.003),(r,a+tau/32-.003)]])
   if i%2:continue
   for s in (-1,1):

@@ -15,6 +15,57 @@ from math import pi, cos, sin, hypot
 import numpy as np
 
 
+def _lap(f,mat,phase,mouth,lip,bore,head,heel,u,v,a,b,chip,crest,eased,closed):
+    """Keep every exposed outer arris. Fewer stations down the covered
+    bore and in the uphill lap. Pair unlike arcs without T junctions.
+    """
+    n=len(mouth)-1
+    full=list(range(n+1))
+    # Crest legs remain straight. Recessed heads keep the angular cuts
+    # of the leg springers as well as both feet.
+    shadow=([0,*range(1,n,2),n] if crest else list(range(0,n+1,2)))
+    back=shadow if crest else list(range(0,n+1,3))
+    inner=shadow
+    if not closed:
+        back=full
+        inner=sorted(set([*shadow,n]))
+    if chip>0:
+        pos=chip+int(crest)
+        inner=sorted(set([*inner,pos]))
+    front=inner if eased else full
+    if eased:
+        # Keep the lit starter bore at the full eighteen cuts
+        # while the narrow bevel uses the coarser shadow stations.
+        inner=full
+    def stitch(p,q,A,B,s,t,flip=False):
+        i=j=0
+        while i<len(A)-1 or j<len(B)-1:
+            x=A[i];y=B[j]
+            dx=x+A[i+1] if i+1<len(A) else 3*n
+            dy=y+B[j+1] if j+1<len(B) else 3*n
+            pts=[p[x]];uv=[s[x]]
+            if dx<=dy:
+                i+=1;pts.append(p[A[i]]);uv.append(s[A[i]])
+            if dx>=dy:
+                j+=1;pts.append(q[B[j]]);uv.append(t[B[j]])
+            pts.append(q[y]);uv.append(t[y])
+            if flip:pts.reverse();uv.reverse()
+            f.face(mat,pts,phase,uv)
+    outer=[(u[j],x[1]-a) for j,x in enumerate(mouth)]
+    headuv=[(x,b-a) for x in u]
+    stitch(mouth,head,full,back,outer,headuv,True)
+    def radial(points):return [(x,z)for x,y,z in points]
+    if eased:
+        stitch(mouth,lip,full,front,radial(mouth),radial(lip))
+    stitch(lip,bore,front,inner,radial(lip),radial(bore))
+    if not closed:return
+    stitch(bore,heel,inner,back,[(x,bore[j][1]-a)for j,x in enumerate(v)],[(x,b-a)for x in v])
+    stitch(head,heel,back,back,[(x,z)for x,y,z in head],[(x,z)for x,y,z in heel],True)
+    for j in (0,n):
+        end=[mouth[j]]+([lip[j]] if eased else [])+[bore[j],heel[j],head[j]]
+        f.face(mat,end if j==0 else end[::-1],phase)
+
+
 def _roll(f,x,a,b,base,r,mat,*,starter=False,crest=False,divisions=None,tail_radius=None,stream=None,terminal=False):
     """A splayed barrel section, fired with a swept lip. The visible mouths
     and crests are solid shells. Only a field course with both ends in lap
@@ -62,6 +113,10 @@ def _roll(f,x,a,b,base,r,mat,*,starter=False,crest=False,divisions=None,tail_rad
         if fan:y=min(b-.009,y+.0034*sin(4*t+phase[0]*21)+.0016*cos(9*t+phase[1]*9))
         R=r-.33*cut+bite
         inside=r-thick+.81*bite
+        if not closed and tail_radius is None and divisions is None:
+            # Carry the hidden return into the preceding roll, even at
+            # the midpoint of the long upper chords after displacement.
+            inside=max(.35*r,r-.029)
         # The overlying cover receives the tail. Narrow barrels retain a
         # clear bore down to their final station.
         tail=end-min(thick*.79,end*.56)
@@ -81,6 +136,10 @@ def _roll(f,x,a,b,base,r,mat,*,starter=False,crest=False,divisions=None,tail_rad
         return np.r_[0,np.cumsum(np.linalg.norm(np.diff(np.asarray(row)[:,[0,2]],axis=0),axis=1))]
     u=span(mouth)
     v=span(bore)
+    # Use the established rolled starter at an exposed ridge end.
+    pan=not closed and tail_radius is None and divisions is None
+    if game and (fan or crest and not starter or pan) and not terminal:
+        return _lap(f,mat,phase,mouth,lip,bore,head,heel,u,v,a,b,chip,crest,eased,closed)
     for j in range(n):
         k=j+1
         A,B=mouth[j],mouth[k]
@@ -329,7 +388,7 @@ def seam(f,p,q):
         _crest(f,length)
 
 
-def hip(f,w,d,z,h,ridge,m='clay'):
+def hip(f,w,d,z,h,ridge,m='clay',*,lined=False):
     """Four adjoining faces. kit.hip argument order and framing dimensions."""
     if min(w,d,h)<=0 or not 0<=ridge<w or m not in ('clay','umber'):
         raise ValueError('A hipped tile roof needs a ridge shorter than its long side')
@@ -342,6 +401,9 @@ def hip(f,w,d,z,h,ridge,m='clay'):
             L=hypot(run,h)
             with f.at(0,-depth/2,0,axes=np.array([[1,0,0],[0,run/L,-h/L],[0,h/L,run/L]])):
                 sheet(f,width,L,top=end,bed=0.,thickness=.142,m=m)
+                if lined and not f.lod:
+                    from loftboards import lining
+                    lining(f,width,L,end,h,.142,j)
             f.beam('oak',(-width/2,-depth/2,-.17),(width/2,-depth/2,-.17),.22,.18,.016,exposed=True)
             seam(f,(-width/2,-depth/2,.062),(-end/2,-inset,h+.062))
             if not f.lod:

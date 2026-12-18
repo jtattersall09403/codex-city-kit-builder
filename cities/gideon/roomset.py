@@ -75,6 +75,10 @@ def lights(op,city):
  return lights
 
 def bake(directory,lib,layout,meta,*,interior=True):
+ import leaf_transfer
+ with leaf_transfer.construction(meta) as materials:
+  return _bake(directory,lib,layout,materials,interior=interior)
+def _bake(directory,lib,layout,meta,*,interior=True):
  atlas=directory/'atlas';atlas.mkdir(parents=True)
  pieces={};used=set();counts=[];reduction={}
  for level in (0,1):
@@ -95,7 +99,8 @@ def bake(directory,lib,layout,meta,*,interior=True):
     if f.reduction:reduction[key]=f.reduction
     if not (level and key in ('Ivy','Creeper')):check(parts,key,'missing geometry at level',level)
   counts.append(sum(n//3 for k,*_ in layout for m,i,n in pieces[k][str(level)]))
- model=dict(pieces=pieces,layout=layout,surfaces={m:meta[m] for m in sorted(used)})
+ import finish
+ model=dict(pieces=pieces,layout=layout,surfaces=finish.surfaces(meta,sorted(used)))
  write(directory/'burial.json',reduction)
  write(atlas/'city.json',model)
  return model,counts
@@ -156,7 +161,9 @@ def enclosure(directory,record,city):
  src=np.memmap(directory/'atlas/city0.bin',mode='r',dtype='<f4').reshape(-1,8)
  scene=EmbreeScene();keep=[]
  for k,x,y,z,a,g,*scale in city['layout']:
-  groups=city['pieces'][k]['0']
+  # Transparent foliage must never seal an otherwise open room.
+  groups=[g for g in city['pieces'][k]['0'] if g[0]!='leafcards']
+  if not groups:continue
   v=np.concatenate([src[i//32:i//32+n,:3] for m,i,n in groups])@(np.diag(scale)@frame(a).T)+[x,y,z]
   keep.append(TriangleMesh(scene,np.ascontiguousarray(v.reshape(-1,3,3),dtype='f')))
  n=16384;i=np.arange(n);z=1-(i+.5)*2/n
@@ -218,6 +225,9 @@ def run(output,game=None,only=None):
   check(not game.exists(),'use a fresh SSE output',game)
  check(not output.exists(),'use a fresh room output',output)
  source=read('atlas/city.json');meta=read('materials/index.json')
+ import leaf_transfer
+ if leaf_transfer.requested() and not leaf_transfer.enabled(source):
+  raise ValueError('Build the exterior with KIT_PROFILE=game KIT_LEAFCARDS=1 before opting rooms into the shared sheet')
  schedule=Path('survey/interiors.json')
  slots={slot:name for name,slot in read(schedule)['loadDestinations'].items()} if schedule.is_file() else {}
  lib={}

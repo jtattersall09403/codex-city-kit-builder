@@ -1,0 +1,800 @@
+{
+ "authority": "Measurement only. Does not change status or accept an appearance. Scan151 placement atlas is a prior source snapshot. Fresh stock is isolated in both profiles.",
+ "bath": {
+  "after": {
+   "0": {
+    "floor": {
+     "missing": 0,
+     "nonPositive": 327,
+     "qMM": [
+      -0.0,
+      18.0951,
+      22.8995,
+      27.1293,
+      30.8134
+     ],
+     "rays": 388930,
+     "sha": "87bc0fe0805178ce77aa9b2a85804c1592bd02c035f86db7367a3d05c0b6caf7"
+    },
+    "shaft": {
+     "missing": 0,
+     "nonPositive": 0,
+     "qMM": [
+      17.7431,
+      17.873,
+      20.6989,
+      22.6982,
+      23.5956
+     ],
+     "rays": 67140,
+     "sha": "abbb15f2e1c37c070cea74009222ccbc274ca5f7e15fedae7cdfd271194324ab"
+    }
+   },
+   "1": {
+    "floor": {
+     "missing": 0,
+     "nonPositive": 177,
+     "qMM": [
+      -0.0,
+      18.1847,
+      23.1691,
+      24.8152,
+      26.4519
+     ],
+     "rays": 388930,
+     "sha": "dd5c7dd238fe4f510189bcc1bc5b15f1de25d09c55a8b843685a0f5d2b0187e9"
+    },
+    "shaft": {
+     "missing": 0,
+     "nonPositive": 0,
+     "qMM": [
+      17.097,
+      17.5493,
+      20.9846,
+      22.6934,
+      23.6976
+     ],
+     "rays": 67140,
+     "sha": "1a724208d1b9942f285638b99836bc1fdd09391d4970490b74bf4edadff146a4"
+    }
+   }
+  },
+  "before": {
+   "0": {
+    "floor": {
+     "missing": 0,
+     "nonPositive": 1550,
+     "qMM": [
+      -0.0,
+      18.0471,
+      23.1167,
+      27.1293,
+      30.8134
+     ],
+     "rays": 388930,
+     "sha": "d03eb70abbf5680d16eda0d3ddd48dd8f408d631204bf483971ce3b13dde2f66"
+    },
+    "shaft": {
+     "missing": 0,
+     "nonPositive": 0,
+     "qMM": [
+      17.8876,
+      18.5418,
+      20.5228,
+      23.6261,
+      25.1005
+     ],
+     "rays": 67140,
+     "sha": "e66da329e8b6bf8067c1da3a4f4fa840755cd6a14697a0fd10f03922fff9bb42"
+    }
+   },
+   "1": {
+    "floor": {
+     "missing": 0,
+     "nonPositive": 1041,
+     "qMM": [
+      -0.0,
+      18.1562,
+      23.1675,
+      24.8152,
+      26.4519
+     ],
+     "rays": 388930,
+     "sha": "33cf1f85149494bd73b9d6e9edc69eed0fe7dcd3f2288ece3edd0ff7d4724422"
+    },
+    "shaft": {
+     "missing": 0,
+     "nonPositive": 0,
+     "qMM": [
+      17.9434,
+      18.3396,
+      20.478,
+      23.7021,
+      24.8396
+     ],
+     "rays": 67140,
+     "sha": "09a4a4d583a412844a82fea9b7cc88c77d67a544444d49ef51c01b2bf525691a"
+    }
+   }
+  }
+ },
+ "changedInputs": {
+  "src/fittings.py": "40527bbce93e4d7f7fb9bd5ec56132accb50b9675527b33157d34fedad5227f6"
+ },
+ "currentInputs": {
+  "src/fired_stock.py": "2361c5b36952f25da68938e4e61fdad4c871a9636adeabfecb3ed2476ba71a70",
+  "src/fittings.py": "40527bbce93e4d7f7fb9bd5ec56132accb50b9675527b33157d34fedad5227f6",
+  "src/game_light.py": "94526ded93192c35b40d953a67f8c71f3b3d37bf2c3eb3951d0149edb9bd3a35",
+  "src/light_stock.py": "adbbc3fdf427c6488e91513446b99d666dcfb3f8fbf0a8a648a71369cde035bf",
+  "src/quarries.py": "13c83de7f87ea0c478deac62dcdd7151f8e7338972a479347febc6753bf3393e",
+  "src/returns.py": "584fb2551be03bce3e9a7deb7963e2b79c19ebfd8f78992a59e986cd8f105149",
+  "src/roofing.py": "03f1f0a9e97b70b5d326c87091d02b144b56458d36020bc00f58cd14863951d2"
+ },
+ "family": "L1-14",
+ "firedChanges": {
+  "BathInn:game:0": {
+   "endgrain": [
+    [
+     3973,
+     "656e88ae56644da023861b133fbfc34e73c09c0295974f1f263f5df909dd7252"
+    ],
+    [
+     3973,
+     "6e4368a7343b918fde9f89d93869633e66d22657318742a5518bc887b7c7dc2c"
+    ]
+   ],
+   "fired": [
+    [
+     226,
+     "e400c09f15cd93ebad8c9ac22bb0dbf199412ac34ac577c5972296ee1699524a"
+    ],
+    [
+     422,
+     "fbae195b04dff7105583476db6b0385c2fa25cc06812a1325973578202099f96"
+    ]
+   ],
+   "ivory": [
+    [
+     8894,
+     "935fef4b5e221afb17d7a0f1f3878601fbb044e113c9d53583c69a98758084fe"
+    ],
+    [
+     8887,
+     "c684c4d5a5f0911b6ad299a23205b5b87771df280b94120b05bcbf4d7f74e313"
+    ]
+   ],
+   "madder": [
+    [
+     409,
+     "a22b01560448fc05231c61cda53d42c8f96e96515d94bf4ebb4816c1f865b681"
+    ],
+    null
+   ],
+   "oak": [
+    [
+     27774,
+     "452240d3db270c0f3744d5fc360c87a3919324556b6eaee8173e8a615c32e619"
+    ],
+    [
+     27774,
+     "b10f14268bf81df2604e4abb139a51a64bad0e65ea133690574456e35cb08219"
+    ]
+   ],
+   "redcedar": [
+    null,
+    [
+     62,
+     "e04f6152be8b131f67c042e5348043b573ddefbc94baa71a2c902188da88ab6d"
+    ]
+   ]
+  },
+  "BathInn:game:1": {
+   "fired": [
+    null,
+    [
+     72,
+     "539599534230beb683ef910485d769579c22fe09ca1f209c68e70e50638d3f70"
+    ]
+   ],
+   "madder": [
+    [
+     156,
+     "e9db9d6bc0108f59ee48aefb98c50cc21b1b92faec1644ee0e4f5959a6395180"
+    ],
+    null
+   ],
+   "redcedar": [
+    null,
+    [
+     84,
+     "27bb3698a12420a4b658294710588b4f62c6b880ed0b4af1daabd8b2017db619"
+    ]
+   ]
+  },
+  "TideStaff:game:0": {
+   "fired": [
+    null,
+    [
+     332,
+     "fa016c025276daeed9f647a619233522d3121f7156add475e04952a2c6462773"
+    ]
+   ],
+   "iron": [
+    [
+     1042,
+     "2047455da283dcbdf080e52804b4256678fbaa189d743d29ae37374d9e8a4d8b"
+    ],
+    [
+     948,
+     "67c04d4b363d51496dde725b6d52bfde00edef96ef67b2e20e8d0ad48ad1e674"
+    ]
+   ],
+   "madder": [
+    [
+     310,
+     "30ecec108562d7afedc74a1936932a0666d2ff0c0b0867baed9db6e303092b05"
+    ],
+    null
+   ]
+  },
+  "TideStaff:game:1": {
+   "fired": [
+    null,
+    [
+     120,
+     "565d08dbd21ece05f42783f6f081e7a53ea65999ee0004c4f94a0099a8b072cd"
+    ]
+   ],
+   "madder": [
+    [
+     120,
+     "76acb0e8b386b2f178cbf6ae5f1511b2bf657e1a94d7eb5bed1b7e1f5b1b8bb5"
+    ],
+    null
+   ]
+  },
+  "TideStaff:source:0": {
+   "fired": [
+    null,
+    [
+     326,
+     "d1055bd347af22c4ab2b2eaf26a42714b674695977f3473b585235762d4161eb"
+    ]
+   ],
+   "iron": [
+    [
+     1174,
+     "404d57918533e03662bf8eb28a95348946c2cba010352978fe619235745aef8d"
+    ],
+    [
+     1080,
+     "b56d42c21d3fb8beeb1186afc415e472d9ba31e4d5babd6f86390a77f6a5794e"
+    ]
+   ],
+   "madder": [
+    [
+     312,
+     "eae5060c25dc5c000ed23aee5a88a72fe8891ce3a18eee7a28d39fee0742c52e"
+    ],
+    null
+   ],
+   "oak": [
+    [
+     2036,
+     "8b907718ceabd536dbe0dae52f8aa0958504c537fa301a994710a594f16b364b"
+    ],
+    [
+     1990,
+     "bf91a14e4688047b11a7b434ce240bb5b3e59ed36e318d22f6f608cc90af681d"
+    ]
+   ]
+  },
+  "TideStaff:source:1": {
+   "fired": [
+    null,
+    [
+     120,
+     "565d08dbd21ece05f42783f6f081e7a53ea65999ee0004c4f94a0099a8b072cd"
+    ]
+   ],
+   "madder": [
+    [
+     120,
+     "76acb0e8b386b2f178cbf6ae5f1511b2bf657e1a94d7eb5bed1b7e1f5b1b8bb5"
+    ],
+    null
+   ]
+  },
+  "WritFrame:game:0": {
+   "bronze": [
+    [
+     1366,
+     "0b0572c1f3eb85a978cda49ea93d1487db0d849221d88f3a16386e68d338bbbe"
+    ],
+    [
+     1339,
+     "1811026dc8ada18820ea159dcfb54f3fd00c795dcb6de9ca5f4220f185560593"
+    ]
+   ],
+   "endgrain": [
+    [
+     116,
+     "a7a27f90e715014ab9e87f0dc56595b34ca831a81cc381c1757a6977e5d4c237"
+    ],
+    [
+     99,
+     "096bb5816f0407f2949653dc7abf1018e83be41f6ada8681c087e78d69840f69"
+    ]
+   ],
+   "fired": [
+    null,
+    [
+     972,
+     "300b0d85e55f3d61395c7708bcf43ca33df984fcae7aa78c793b4dad0a2e2bc1"
+    ]
+   ],
+   "madder": [
+    [
+     972,
+     "cddf14a25bf64f0b06187fbc139a8120790b579c56cd3545da91f0c4df2d5420"
+    ],
+    null
+   ]
+  },
+  "WritFrame:game:1": {
+   "fired": [
+    null,
+    [
+     212,
+     "85e02d3f29309b6145aee64f861b3c15cd47400ed59bdd75b55370ec5db2712e"
+    ]
+   ],
+   "madder": [
+    [
+     212,
+     "0451b304516927a0924e477770bf1a6171b84d1b32ece749d24af06ddcc4b5d8"
+    ],
+    null
+   ]
+  },
+  "WritFrame:source:0": {
+   "bronze": [
+    [
+     1386,
+     "dc5013c968d47b274062fb307d87a527bfe61a044a3780cf8bce5a043f4a85f9"
+    ],
+    [
+     1355,
+     "ec8ba36500d85de12e14425b5a7df9627ad52c0cadf3a11866724c1f9aca69e9"
+    ]
+   ],
+   "endgrain": [
+    [
+     244,
+     "ae335918b3806e6dc28764f8adb048d61dc0108fd6427fb5a050e26611f3858e"
+    ],
+    [
+     210,
+     "b6d24c723ae0d2952bbcb5e69f547c9c42a02e534ab7739a9e0e714dcd9445f3"
+    ]
+   ],
+   "fired": [
+    null,
+    [
+     972,
+     "d153df4b9ff85b569dc6f9d25678265eeaacdd6bd84011c0870791a09f473742"
+    ]
+   ],
+   "madder": [
+    [
+     972,
+     "8fbd1a86030790dc88faea77842cfd511bfa8dad4a1a49a6cfcf53d3ccc992e4"
+    ],
+    null
+   ]
+  },
+  "WritFrame:source:1": {
+   "fired": [
+    null,
+    [
+     212,
+     "85e02d3f29309b6145aee64f861b3c15cd47400ed59bdd75b55370ec5db2712e"
+    ]
+   ],
+   "madder": [
+    [
+     212,
+     "0451b304516927a0924e477770bf1a6171b84d1b32ece749d24af06ddcc4b5d8"
+    ],
+    null
+   ]
+  }
+ },
+ "gameKeysMatchingScan151": 80,
+ "lampMatches": {
+  "ProcessionLamp:game:0": "44544a6a22080913f1c88ca4d571c979a3cd0a1db4b8a8e015171c4db11f1ac9",
+  "ProcessionLamp:game:1": "65a704c5b76c24a9f0ab4be25d2164bad3de022acfe6f258aadfa8e6249ab2c2",
+  "ProcessionLamp:source:0": "cbf5a3b747d5952198b569bc0ac24466b277603f93edb538c536fce7311a50cb",
+  "ProcessionLamp:source:1": "8fa43422fbafea24b9db7bec18b738a185350e3e0b5752fd112851f9fd0bebbf",
+  "WallLamp:game:0": "a2a68cd5c0bb5f5461ce61a791ca576c48516d3a33ce729783a4a3ca4c8acee6",
+  "WallLamp:game:1": "0ec9c3f6314633e18d0c0ea187d3b64ecd8866503863b6f12f7cf864a8cbe1c2",
+  "WallLamp:source:0": "887228943f6f2fc332ae77a59ea017fd6a135c070e9580dcd46e1df69e4b52e7",
+  "WallLamp:source:1": "7b15eba03ed5808e71e3ca12d0012d3cc75406890b358d7652b39fe5a0f6e38a"
+ },
+ "method": "Rebuild from scan151 and the merged sources in separate interpreters. Packed groups carry triangle count and SHA-256 over little-endian float32 position, normal and UV rows in original order. Fits combine collision boxes and local sockets. Non-placed controls compare the constructors themselves. All selected fits and random states match. No new game installation or lighting test.",
+ "methodDetails": "The wet-room shaft check compares opposite Y faces of the ivory columns and their fired inserts under the relief, clear of the outer rim. The XZ grid has 3 mm spacing horizontally and 4 mm vertically. Floor samples step down from 55 mm on 1 by 3 mm spacing across both raised edges. Non-positive includes contact with the floor datum between tiles. The ceramic and iron bearing test is the same paired pre-cull ray test as L1-03. Minimum, fifth, median, 95th and maximum in mm.",
+ "newBearings": {
+  "game0": {
+   "clinchToSeal": {
+    "hit": 867,
+    "n": 867,
+    "percentilesMM": [
+     5.4634,
+     5.5207,
+     6.4928,
+     6.6024,
+     6.6239
+    ],
+    "separated": 0,
+    "sha": "b91642fef5392386c19b04f1812e394baad0ec46321730dcadb0b01ae7c3c15c"
+   },
+   "markerToPlate": {
+    "hit": 4620,
+    "n": 4620,
+    "percentilesMM": [
+     1.634,
+     1.8352,
+     3.7806,
+     6.0969,
+     6.8923
+    ],
+    "separated": 0,
+    "sha": "f6fc9e6fb742d46cfd0ce0458f773ddc9141c616b48906cac21f7747a569626d"
+   },
+   "plateToTimber": {
+    "hit": 33550,
+    "n": 33550,
+    "percentilesMM": [
+     3.3214,
+     5.4869,
+     8.5423,
+     11.6165,
+     13.3869
+    ],
+    "separated": 0,
+    "sha": "c0de67a19a9586ecd7b48518408f493e687ac3679552b28ca357288c275cf089"
+   },
+   "sealToTimber": {
+    "hit": 16640,
+    "n": 16640,
+    "percentilesMM": [
+     1.8883,
+     3.0359,
+     4.438,
+     5.991,
+     7.8239
+    ],
+    "separated": 0,
+    "sha": "92ff323d028a1a490d7042df3ad280b5836d2d0d2f8e62e8a5fbdfd0a5aa55b7"
+   }
+  },
+  "game1": {
+   "markerToPlate": {
+    "hit": 4620,
+    "n": 4620,
+    "percentilesMM": [
+     1.7706,
+     1.9666,
+     3.7011,
+     6.0384,
+     6.8248
+    ],
+    "separated": 0,
+    "sha": "404b6797fdd3a5dc132ca066667578de75fbea2c2f0e1fddce702a4b959f825d"
+   },
+   "plateToTimber": {
+    "hit": 33550,
+    "n": 33550,
+    "percentilesMM": [
+     3.7913,
+     5.5776,
+     7.2723,
+     9.9778,
+     12.1177
+    ],
+    "separated": 0,
+    "sha": "60012a6a0a738e8038141132b19c98f2927d2d9c07148c5087b7b8ecc0208570"
+   },
+   "sealToTimber": {
+    "hit": 16640,
+    "n": 16640,
+    "percentilesMM": [
+     2.7648,
+     3.9395,
+     5.9657,
+     6.8613,
+     7.8269
+    ],
+    "separated": 0,
+    "sha": "747587a2af7b6262161f95faf4a25f02304c0e39e1adf0d65ec83c3f01afb444"
+   }
+  },
+  "source0": {
+   "clinchToSeal": {
+    "hit": 867,
+    "n": 867,
+    "percentilesMM": [
+     5.4634,
+     5.5153,
+     6.5037,
+     6.6055,
+     6.6258
+    ],
+    "separated": 0,
+    "sha": "7d25b9afad498415319a495a8345ee90b079c787de128c3a4ed0a0415a37f12f"
+   },
+   "markerToPlate": {
+    "hit": 4620,
+    "n": 4620,
+    "percentilesMM": [
+     1.634,
+     1.8352,
+     3.7806,
+     6.0969,
+     6.8923
+    ],
+    "separated": 0,
+    "sha": "f6fc9e6fb742d46cfd0ce0458f773ddc9141c616b48906cac21f7747a569626d"
+   },
+   "plateToTimber": {
+    "hit": 33550,
+    "n": 33550,
+    "percentilesMM": [
+     3.3779,
+     5.9305,
+     8.4704,
+     11.7102,
+     15.3642
+    ],
+    "separated": 0,
+    "sha": "033f1a1f3bb09142db9230a7ddcc890d9bc5eb1751b3d0aea376864ecf5dae2f"
+   },
+   "sealToTimber": {
+    "hit": 16640,
+    "n": 16640,
+    "percentilesMM": [
+     2.0936,
+     3.2397,
+     4.4169,
+     6.1,
+     7.8265
+    ],
+    "separated": 0,
+    "sha": "45d9ec53731c71751b744e797eaa7700eddce9609afbde70878777fa085a8c04"
+   }
+  },
+  "source1": {
+   "markerToPlate": {
+    "hit": 4620,
+    "n": 4620,
+    "percentilesMM": [
+     1.7706,
+     1.9666,
+     3.7011,
+     6.0384,
+     6.8248
+    ],
+    "separated": 0,
+    "sha": "404b6797fdd3a5dc132ca066667578de75fbea2c2f0e1fddce702a4b959f825d"
+   },
+   "plateToTimber": {
+    "hit": 33550,
+    "n": 33550,
+    "percentilesMM": [
+     3.7913,
+     5.5776,
+     7.2723,
+     9.9778,
+     12.1177
+    ],
+    "separated": 0,
+    "sha": "60012a6a0a738e8038141132b19c98f2927d2d9c07148c5087b7b8ecc0208570"
+   },
+   "sealToTimber": {
+    "hit": 16640,
+    "n": 16640,
+    "percentilesMM": [
+     2.7648,
+     3.9395,
+     5.9657,
+     6.8613,
+     7.8269
+    ],
+    "separated": 0,
+    "sha": "747587a2af7b6262161f95faf4a25f02304c0e39e1adf0d65ec83c3f01afb444"
+   }
+  }
+ },
+ "notes": "All four archived WallLamp material inventories reproduce. Both lamp types have unchanged packed meshes in both profiles and details. Eight full roof and fascia cuts match. WatchRoof retains every ceramic group and the same assignment to individual construction parts. Separate timber changes preclude a full-image equivalence claim. Changes to fittings replace woven cloth on the gauge plates and sign shield. The fired gauge plates, seal and wet-room trim are new surfaces. Earlier lamp and roof evidence cannot verify them or their installed illumination.",
+ "priorLampSHA": "893358f261ec78e0c4f3b6c6fcc9797d9c511d936e1b6ee3c9e2dd7f2477a2d4",
+ "priorRoofSHA": "a147d00f5f206ea4c6fc8b0f1abd75931a21f18e2215e26a19e621d6e782aed5",
+ "priorSource": {
+  "src/fittings.py": "356b1ac4facf835ced86650a960f6a4ef3b3c3ec595862d9f5107de6af8e83fe"
+ },
+ "probes": {
+  "bath.py": "fc36cee44dc451e6450efa130f2ca01f0a7a0c418acd530e1c257aa32795f2df",
+  "contact.py": "37d3d8ec3a3651e44eb51364ce4d20a765b5779031ac5adbf506586a7436b4eb",
+  "fixture.py": "471d275f3f0eb964e06f8974e7cb1915616b4ccaefda1a922f4abf15f947b6d5",
+  "nowCuts.json": "1ebf6b5c5703e72abe13689f58a92ca70b94f8d52854a9ca13a26960b675a05e",
+  "nowWatch.json": "5c109d298d08918181711bdd124c584d1b30a8213aec59a1507ebf4892652e80",
+  "oldCuts.json": "7f801694a3204259058b4c6eba8cf273dd3bd1331c9e77e524de6aa8065f0705",
+  "oldWatch.json": "e145883469ab146f9f24697182cdd31c3a2b4a5465257485d24c37737a33408f",
+  "roof.py": "ede42a3598729bf670420ca569482b7f00f7a8f7529ca35ecf42553004e15adc",
+  "roofs.json": "8b267a6ccb15350d948f8d2330e5df19bce1f84a435cd7c18b9059279167e04d",
+  "watch.py": "9d1e4d5f703b3fff2c658f7754c225db569ee8a92be85471ae2c0a6423e9f241"
+ },
+ "registryPlacementSample": {
+  "fixtures": 207,
+  "sha": "bdac38385c48b9c0a4192bbc6815e46fee6b206628cefcaf956eec2be815aff3"
+ },
+ "reviewReceipt": "925f6f6a71d35b7b65a652e8f340ec45726e989153f937951bf7ffa5a159d4bc",
+ "reviewedInputs": {
+  "src/fired_stock.py": "2361c5b36952f25da68938e4e61fdad4c871a9636adeabfecb3ed2476ba71a70",
+  "src/fittings.py": "356b1ac4facf835ced86650a960f6a4ef3b3c3ec595862d9f5107de6af8e83fe",
+  "src/game_light.py": "94526ded93192c35b40d953a67f8c71f3b3d37bf2c3eb3951d0149edb9bd3a35",
+  "src/light_stock.py": "adbbc3fdf427c6488e91513446b99d666dcfb3f8fbf0a8a648a71369cde035bf",
+  "src/quarries.py": "13c83de7f87ea0c478deac62dcdd7151f8e7338972a479347febc6753bf3393e",
+  "src/returns.py": "584fb2551be03bce3e9a7deb7963e2b79c19ebfd8f78992a59e986cd8f105149",
+  "src/roofing.py": "03f1f0a9e97b70b5d326c87091d02b144b56458d36020bc00f58cd14863951d2"
+ },
+ "roofControls": {
+  "Belvedere": {
+   "mesh": "1b6dd583998cd195e3dc3d99033852904ee95d79670d4110885e1d74289da03f",
+   "owners": "f180466eabcfc4caeba46eac1c68ce2de1585598be2ecccb27acf6ff4727498f",
+   "placed": 14,
+   "same": true,
+   "tris": 66669
+  },
+  "Hip11x3": {
+   "mesh": "cca19712a360c38edad67be65528215f5b139baacb3d9c16335e887c1693662f",
+   "owners": "266751cc707bd49fcf59e70f5b2b6b8b2b7c906054661c10d363056407d8b6b7",
+   "placed": 1,
+   "same": true,
+   "tris": 158384
+  },
+  "Hip1x2": {
+   "mesh": "151dd6c48d856f37d8d771dc51fec1e7d76d9588ec88a0926d9659f6cce7e0d0",
+   "owners": "d189444ff38b7aafac85bc581a3808c0f48432030833d24d982629b579fe2da4",
+   "placed": 2,
+   "same": true,
+   "tris": 25203
+  },
+  "Hip2x2": {
+   "mesh": "b4ef8cef023f2c83ece5361c5dbd062da615bbd97e9ed54ad0229c86bfeaaed8",
+   "owners": "b2e553635a8882e6838b0bea331ef9f91d61d8f7e8458ac2fa7db652ead20357",
+   "placed": 1,
+   "same": true,
+   "tris": 37241
+  },
+  "Hip3x2": {
+   "mesh": "1fc022190553ae7d613c2512ef28a61371647083f7ecc0f07b9a0f9c3c6f2984",
+   "owners": "8f592fe4676f55c7d3be0efe482a945bd4a2d85cc23ff1594de3da8ad9076b78",
+   "placed": 2,
+   "same": true,
+   "tris": 46739
+  },
+  "Hip3x3": {
+   "mesh": "be53eb522c02ce3ff08ca715d71868af5913bba4216bdae71b8543f8052e49f9",
+   "owners": "4989676ffd0ccb4856915fe93523059f5dc3c54f766fe5fc8cac75d074f87f7b",
+   "placed": 1,
+   "same": true,
+   "tris": 61111
+  },
+  "Hip5x3": {
+   "mesh": "d4e86558ca6155c6a6067fab46f998de22c6292635917f29b9b1247a9f37d48a",
+   "owners": "6fac03e7f95155a388968b1bc13874994ebc541c8fc6fc0c05da617e88d1956e",
+   "placed": 1,
+   "same": true,
+   "tris": 85891
+  },
+  "Hip8x3": {
+   "mesh": "378086e60c8cf3e49a0e8e5232f720828d67ca193b89fe697651a528e3e998e0",
+   "owners": "f1d26472e325a753dbd22b706d9fe0d3ef1bce73bc654f4bfc556db113b9955a",
+   "placed": 1,
+   "same": true,
+   "tris": 121626
+  },
+  "WatchRoof": {
+   "mesh": "9421bff099bfa07ee0ccab2a8e85f908760f03b3887bfce499def7e3938763f3",
+   "owners": "83b578171c0f9a7108d6c326e0434d149ea32c291739d9f116c2a0c733bde85b",
+   "placed": 1,
+   "same": false,
+   "tris": 71455
+  }
+ },
+ "scanRecipe": "d3f697a33073be825f44bfbfcf269b410fb42d9cb23aebd5e622aea81a406465",
+ "scope": "b46d21efdfd83f64f4fa683894feea5c9a413a12258b6c13aa291653c63f6831",
+ "watchChanges": {
+  "endgrain": [
+   {
+    "full": "82afc6bbb04849efe06ebf8e6fee005ec487ea56e888188d4c1f230e2483114b",
+    "metrics": {
+     "anisotropy": [
+      1.0226,
+      1.1105,
+      1.214,
+      1.3574
+     ],
+     "area": 0.0027060210704803467
+    },
+    "normals": "2dc0b2071d0cd003ddd7da7f88c684317fcfc46355a8fe9fd7d37533234cf8e4",
+    "total": 751,
+    "uv": "e929fc806cb3b98211f3018049b794f2303039eacbc63ea114e097a5eba86945",
+    "xyz": "e64cf8b39622fe4c459d7f040e449682f8c6eb647ea040709267eb1a20cf2c7c"
+   },
+   {
+    "full": "7429fbc9e90795e8bf6179120486a88f0b1d2b1594bc265dfbc13a95e8fd1bf3",
+    "metrics": {
+     "anisotropy": [
+      1.0226,
+      1.114,
+      1.2186,
+      1.3722
+     ],
+     "area": 0.0027060210704803467
+    },
+    "normals": "ce01811f575501d43b024a37f3f79c02dd440d28cb446c654d4818ce47a11d71",
+    "total": 751,
+    "uv": "e929fc806cb3b98211f3018049b794f2303039eacbc63ea114e097a5eba86945",
+    "xyz": "d408a5518f5dd7e5b482cfb8bcfcc354e304f2dfe6675957e7f0cbc999e08a7f"
+   }
+  ],
+  "oak": [
+   {
+    "full": "31c9ce405c5550add471196549a87c6c9c4ecd0a74a1c2b10e45b04376de25b1",
+    "metrics": {
+     "anisotropy": [
+      1.038,
+      2.0649,
+      2.2722,
+      2.9217
+     ],
+     "area": 2.16066837310791e-05
+    },
+    "normals": "af9f243f8dd9b8755d639505c88e10dd53d0f2e138cf60c7a464e13f9c69a49a",
+    "total": 6128,
+    "uv": "40047841b9bdebe2a595fae64996f0f67191c946b4fa7ee4625ec7b217c926fc",
+    "xyz": "8d80ba02cd29573123bc6fcb7e2993766c8a8aab31c8415d734099a23bba0fe1"
+   },
+   {
+    "full": "b24a8eeb5d6341024bcab622ed25fb61a00c83f09d4687d6429a8ac1d46b80d9",
+    "metrics": {
+     "anisotropy": [
+      1.0328,
+      1.1753,
+      2.1904,
+      2.8618
+     ],
+     "area": 2.5063753128051758e-05
+    },
+    "normals": "40d6b5f8533740a78910a39fae09d417bb6f8e68f4ee4620e4e269c41bbc83ba",
+    "total": 6128,
+    "uv": "8d3be2bc0daa0adaa822ebc35f2ede9b26cbf64f106fa924190c4e1681cb2474",
+    "xyz": "18dfa6718e866e7fabe6739d11a0487e9f508fff06d1cff1b9a9d45a43797ddd"
+   }
+  ]
+ },
+ "watchUnchanged": {
+  "ashlar": "312653b6938901691f6ac8699581bd9241592fe3473d7f858cbff2f28eb6fede",
+  "brick": "7bfd9dea269d27320745f99f90c77e61dfa618f2aaae689ae3915b1965ab0368",
+  "bronze": "ceca825e4709987c7e614fae98b62cb5625fe70dff85bfc03fdfc679c931a120",
+  "cedar": "ea49d03c8462ec16432aee4aa22519d2bbf4017023eebaf144ac22089ebb9da7",
+  "drift": "b72de013e6131d1393dde952473a9169a0ebd5d5f7168227982b4013d7a8f92a",
+  "fired": "c919fbe4a5f84c4e10dcaf67caadc8c6fadb987ba83c5ea1043ba6c7c0acf4b3",
+  "freestone": "b6f504cabbce78bf43eb401f854adb86861737da84057ba8298b5acab4a2c70d",
+  "iron": "5368a36d7e50511f897b2c217e4e5f8113dca80fcec20cb8323acccecac054da",
+  "ivory": "d70995d52007f11dc0ea6a35c8b68ebb76d5bc47421df3431d8a4b72311b56a4",
+  "patina": "827daf9e944f6ed7d3751e90d2a9135c9e373b6ce995f30b6aac1a2f346fa6d7",
+  "smoked": "14b482a24132f26462b4d4b6a049ead9094833439c105d176b27a4f351e78856"
+ }
+}

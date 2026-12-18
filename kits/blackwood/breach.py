@@ -3,6 +3,7 @@
 Use a common scarp grid of 6.4 m. A height trace is the surviving wall, not
 an extra crenellation band. Partial arches grow out of the surviving jamb.
 """
+import settled_flags
 from math import pi, sin, cos, ceil
 from functools import partial
 from random import Random
@@ -36,6 +37,8 @@ def stone(f, rng, x, y, z, w, d, h, mat='patina', bite=.18):
     if f.lod:
         f.box(mat, x, y, z+h*.43, w, d, h)
         return
+    # Bond cuts belong on the wall below this split fragment.
+    if mat in ('oldstone','splash'):mat=settled_flags.single(mat)
     c = min(w,d)
     cut = [c*rng.uniform(.083,.282) for _ in range(4)]
     a,b,c,e = cut
@@ -361,8 +364,10 @@ def watch(f):
             for k in range(8):
                 x=run*((k+.5)/8-.5)
                 h=z+rise*(k+1)
-                f.box('patina',x,-1.893,h-.204,.271,1.689,.408,0,True)
-                f.box('flags',x-.009,-1.889,h-.039,.273,1.687,.08,.009)
+                # Recess the riser 10 mm below the walking datum. Keep full collision.
+                f.hit(x,-1.893,h-.204,.271,1.689,.408)
+                f.box('patina',x,-1.893,h-.209,.271,1.689,.398)
+                settled_flags.fitted(f,'flags',(i,k),x-.009,-1.889,h-.039,.273,1.687,.08,.009)
     f.box('flags',-.842,-.001,top-.141,3.804,2.127,.281,.014,True)
     f.box('flags',-.865,-1.907,top-.141,3.75,1.708,.281,.014,True)
     f.box('flags',1.871,-2.141,top-.126,1.743,1.187,.252,.014,True)

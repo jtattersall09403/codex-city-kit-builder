@@ -82,7 +82,7 @@ def bake(src,source_maps,dest):
     tb.save(out,dest,'steptile')
     return charts
 
-def tread(phase,far=False):
+def tread(phase,far=False,*,bearing=False):
     out=[]
     joints=.805*(np.arange(-3,3)+.5) if phase else .805*np.arange(-2,3)
     cols={}
@@ -105,7 +105,9 @@ def tread(phase,far=False):
             else:
                 t=x*2.79+phase
                 q[:-1,0]+=.0013*np.sin(t)+.0009*np.sin(7.27*t)
-                q[3:,1]+=.0015*np.sin(4.41*t)+.00088*np.cos(8.6*t)
+                # Keep the load-bearing crest on datum under grazing views.
+                rise=.0015*np.sin(4.41*t)+.00088*np.cos(8.6*t)
+                q[3:,1]+=max(0.,rise) if bearing else rise
                 if min(abs(x-joints))<1e-6:
                     q[3:7,0]+=.0052
                     q[5:,1]-=.0056
@@ -132,6 +134,65 @@ def tread(phase,far=False):
                 for a in range(len(left)-1):
                     out.extend([left[a],right[a],right[a+1],left[a],right[a+1],left[a+1]])
     return np.array(out,'f')
+
+def _edges(faces):
+    from collections import Counter
+    return Counter((tuple(a),tuple(b)) for f in faces.reshape(-1,3,3) for a,b in zip(f,f[[1,2,0]]))
+
+def bedded(phase,far=False,scale=4.):
+    """Closed variant for a separately verified ground-bearing assembly.
+
+    Both alternating profiles retain the game web below the projected finish.
+    The new faces use the original oldstone scale in metres. Still require
+    the cheeks, seats, hinge and pose tests of the complete installation.
+    """
+    from collections import Counter
+    if phase not in (0,1) or not np.isfinite(scale) or scale<=0:
+        raise ValueError('Expected a registered tread and positive stone scale')
+    strip=tread(phase,far,bearing=True)
+    points=strip[:,:3]
+    # Extract seams after welding positions, ignoring UV and normal splits.
+    sides=_edges(points)
+    border=sides-Counter({(j,i):v for (i,j),v in sides.items()})
+    xs=np.unique(points[:,0])
+    lim=max(xs)
+    bedding=[]
+    for a,b in border:
+        if a[0]==b[0]:
+            if abs(a[0])!=lim:raise ValueError('open chart seam')
+            centre=[a[0],0.,-.075]
+            bedding.append([b,a,centre])
+    foot=[]
+    for x in xs:
+        col=points[points[:,0]==x]
+        front=col[np.argmin(col[:,2])]
+        rearset=col[col[:,1]>.18]
+        rear=rearset[np.argmin(rearset[:,2])]
+        # Keep the original oldstone depth. Recess the lower return,
+        # slightly inside the upper arrises and between the cheeks.
+        toe=[x,-.174,-1.2155]
+        heel=[x,.183,-1.2155]
+        foot.append([front,toe,heel,rear])
+        if abs(x)==lim:
+            for u,v in zip(foot[-1],foot[-1][1:]):
+                bedding.append([u,v,[x,0.,-.075]][::-1 if x<0 else 1])
+    for l,r in zip(foot,foot[1:]):
+        for a,b,c,d in zip(l,l[1:],r,r[1:]):
+            bedding.extend([[a,b,c],[c,b,d]])
+    f=np.asarray(bedding,'f')
+    directed=_edges(np.vstack([points,f.reshape(-1,3)]))
+    if any(v!=1 or directed[j,i]!=1 for (i,j),v in directed.items()):
+        raise ValueError('open or nonmanifold step')
+    normal=np.cross(f[:,1]-f[:,0],f[:,2]-f[:,0])
+    normal/=np.linalg.norm(normal,axis=1)[:,None]
+    if not np.isfinite(normal).all():raise ValueError('collapsed support triangle')
+    axis=abs(normal).argmax(axis=1)
+    if np.any(normal[axis==0,0]*f[axis==0,0,0]<=0):raise ValueError('folded ear')
+    uv=np.empty_like(f[:,:,:2])
+    for idx,cols in enumerate([[1,2],[0,2],[0,1]]):
+        uv[axis==idx]=f[axis==idx][:,:,cols]/scale
+    body=np.concatenate([f,np.broadcast_to(normal[:,None,:],f.shape),uv],axis=2)
+    return {'steptile':strip,'oldstone':body.reshape(-1,8)}
 
 def compile_trial(site,output):
     """Derive a staging atlas and SSE meshes for every scale in a built site.

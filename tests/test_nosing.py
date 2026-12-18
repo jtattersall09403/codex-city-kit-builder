@@ -82,3 +82,28 @@ class Tread(unittest.TestCase):
             np.testing.assert_allclose(a[-1,1:],b[0,1:])
             np.testing.assert_allclose(a[-1,0],-b[0,0])
             np.testing.assert_allclose(f[-1],g[0])
+
+    def test_bedded_support(self):
+        from collections import Counter
+        for phase in (0,1):
+            for lod in (0,1):
+                base=nosing.tread(phase,lod)
+                parts=nosing.bedded(phase,lod)
+                self.assertEqual(set(parts),{'steptile','oldstone'})
+                np.testing.assert_array_equal(base[:,3:],parts['steptile'][:,3:])
+                self.assertGreaterEqual((parts['steptile'][:,2]-base[:,2]).min(),0)
+                for name,rows in parts.items():
+                    self.assertGreater(uvpack.pack_uv(rows[:,6:].reshape(-1,3,2).copy(),
+                                                     name,atlas=name=='steptile'),0)
+                triangles=np.vstack(list(parts.values())).reshape(-1,3,8)
+                self.assertLessEqual(len(triangles),42 if lod else (374,462)[phase])
+                self.assertAlmostEqual(float(triangles[:,:,2].min()),-1.2155,places=6)
+                e=triangles[:,1:,:3]-triangles[:,:1,:3]
+                normal=np.cross(e[:,0],e[:,1])
+                self.assertTrue(((normal[:,None]*triangles[:,:,3:6]).sum(-1)>0).all())
+                edges=Counter((tuple(a),tuple(b)) for tri in triangles[:,:,:3]
+                              for a,b in zip(tri,tri[[1,2,0]]))
+                self.assertTrue(all(count==edges[b,a]==1 for (a,b),count in edges.items()))
+        for phase,scale in ((2,4),(0,0),(1,float('inf'))):
+            with self.assertRaises(ValueError):
+                nosing.bedded(phase,scale=scale)

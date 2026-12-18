@@ -1,6 +1,7 @@
 """A pitched Saxhleel outshut. Back plate is the pivot, +Y into stone.
 All dimensional decisions in metres, including the three independent treads.
 """
+import settled_flags
 from fabric import *
 from estuary import binding
 import hashlib
@@ -41,6 +42,10 @@ def thatch(f,W,D,H,slope):
  lean(f,right-left,front,lift)
  for y,h,m,r in [(.114,.308,'drift',.147),(.218,.434,'rush',.138),(.344,.537,'drift',.114)]:
   timber(f,pt(left,y,h),pt(right,y,h),r,m,.012)
+def _batten(f,x,y,z,w,h,lean):
+ # Outward strip over a continuous screen, on the same rails as the poles.
+ u=x+lean
+ f.face('drift',[(x-w/2,y,z),(x+w/2,y,z),(u+w/2,y,z+h),(u-w/2,y,z+h)])
 def lintel(f,w,side):
  B=f.box
  for j in range(3):
@@ -48,14 +53,22 @@ def lintel(f,w,side):
   B('wicker',x*side,0,1.756,(w-.846)/3+.009,.173,2.619,0,True)
  for z in [.576,1.372,2.394,2.894]:
   timber(f,(side*.835,-.09,z),(side*w,-.09,z+.028),.064)
- if f.lod:return
  for i in range(9):
   x=side*(.923+(w-.976)*i/8)
-  f.beam('drift',(x,-.095,.584),(x+.027*side,-.091,2.894),.043,rounds=5)
+  if f.lod:
+   _batten(f,x,-.114,.584,.043,2.31,.027*side)
+  else:
+   f.beam('drift',(x,-.095,.584),(x+.027*side,-.091,2.894),.043,rounds=5)
  for row,z in enumerate([1.38,2.416]):
   for i in range(5):
    x=.874+i*(w-.864)/5;b=x+(w-.864)/5
-   f.slab('madder',[(x*side,z),((x+b)/2*side,z+.299),(b*side,z)][::-side],-.12,.013)
+   wedge=[(x*side,z),((x+b)/2*side,z+.299),(b*side,z)][::-side]
+   if f.lod:
+    # A single face at the front of the dyed cloth. Keep the lower
+    # edge tied into its rail and the tip clear of the screen battens.
+    f.face('madder',[(u,-.1265,h) for u,h in wedge])
+   else:
+    f.slab('madder',wedge,-.12,.013)
 def counter(f,x,y,s):
  for u in [-.724,.724]:
   timber(f,(x+u,y,.086),(x+u,y,1.231),.093)
@@ -64,8 +77,10 @@ def counter(f,x,y,s):
  for j in range(4):
   f.box('drift',x,y-.181+.163*j,1.236+f.r.uniform(-.01,.009),1.716,.163,.109,.013)
  f.box('wicker',x,y+.072,.614,1.455,.142,1.087,.011,True)
- if not f.lod:
-  for j in range(8):
+ for j in range(8):
+  if f.lod:
+   _batten(f,x-.687+j*.191,y-.035,.177,.057,.93,.018)
+  else:
    f.beam('drift',(x-.687+j*.191,y-.007,.177),(x-.669+j*.191,y-.008,1.107),.057,rounds=5)
 def build(f,W,D,rise,bench,cheek):
  w=W/2;H=3.392+rise;slope=rise/D
@@ -167,7 +182,7 @@ def court(f):
    pg=[(l+.016,a+ch),(l+ch,a+.017),(r-ch,a+.022),(r-.018,a+ch),(r-.023,b-ch),(r-ch,b-.031),(l+ch,b-.018),(l+.019,b-ch)]
    mid=np.mean(pg,axis=0)
    v=f.r.random()
-   m='splash' if v<.68 else 'patina' if v<.76 else 'damp'
+   m=settled_flags.single('splash' if v<.68 else 'patina' if v<.76 else 'damp')
    f.loft(m,[[(x,y,-.035) for x,y in pg],[(x,y,z-.024) for x,y in pg],[(*((np.array([x,y])-mid)*.822+mid),z+f.r.uniform(-.009,.009)) for x,y in pg]])
 def register_parts(lib):
  lib['ReedCourt']=court

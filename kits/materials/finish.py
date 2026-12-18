@@ -48,11 +48,34 @@ assign('glaze quarry',.46,.18,.54,.51,66,.81,77,211)
 assign('amber',.53,.29,.57,.45,40,.72,42,179)
 assign('shadow',.99,.89,.86,.12,4,.13,4,26)
 
+# Logical finishes borrow texture storage. A linear vertex multiplier
+# carries colour through the game and both previews. The carrier keeps
+# its own name in the stock ledger and inherits the substrate response.
+STAINS={'redcedar':{'substrate':'cedar','deep':[162,28,35],'worn':[224,78,68]}}
+def substrate(m):
+ return STAINS[m]['substrate'] if m in STAINS else m
+
+def surfaces(meta,names):
+ return {m:list(meta[substrate(m)])+[STAINS[m]] if m in STAINS else meta[m]
+         for m in names}
+
+def pigment(m,uv):
+ import numpy as np
+ spec=STAINS[m]
+ # Scrub across springwood. Slow variation through the cut, sharper
+ # reinforcement along a grain line. Integer UV repeats preserve colour.
+ u,v=np.asarray(uv,float).T*(2*np.pi)
+ wear=(.5-.41*np.cos(u)-.09*np.cos(3*u+v))**2
+ rgb=np.asarray(spec['deep'])+(np.subtract(spec['worn'],spec['deep']))*wear[:,None]
+ return np.rint(rgb).astype('f')/255.
+
 def material(b,m,root='materials',*,soiled=False):
  """Create the same measured material in room, district or asset lighting."""
  root=Path(root).resolve()
- p=profiles[m]
- mat=b.data.materials.new(m);mat.use_nodes=True
+ name=m
+ m=substrate(m)
+ p=profiles['leaf' if m=='leafcards' else m]
+ mat=b.data.materials.new(name);mat.use_nodes=True
  nt=mat.node_tree;n=nt.nodes;bs=n['Principled BSDF']
  bs.inputs['Roughness'].default_value=.5*(p.rough+p.smooth)
  bs.inputs['Metallic'].default_value=p.metal
@@ -75,6 +98,11 @@ def material(b,m,root='materials',*,soiled=False):
   nt.links.new(rough.outputs[0],bs.inputs['Roughness'])
  else:rough=None
  result=diffuse.outputs[0]
+ if name in STAINS:
+  attr=n.new('ShaderNodeVertexColor');attr.layer_name='Pigment'
+  mix=n.new('ShaderNodeMixRGB');mix.blend_type='MULTIPLY';mix.inputs[0].default_value=1
+  nt.links.new(result,mix.inputs[1]);nt.links.new(attr.outputs['Color'],mix.inputs[2])
+  result=mix.outputs[0]
  if m=='silt':
   uv=n.new('ShaderNodeTexCoord');mul=n.new('ShaderNodeVectorMath');mul.operation='SCALE';mul.inputs[3].default_value=245
   nt.links.new(uv.outputs['UV'],mul.inputs[0])
@@ -98,7 +126,7 @@ def material(b,m,root='materials',*,soiled=False):
  return mat
 
 def game(key):
- p=profiles[key]
+ p=profiles[substrate(key)]
  return (p.gloss,p.strength)
 
 def game_mask(key):

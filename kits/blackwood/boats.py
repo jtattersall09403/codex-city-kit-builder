@@ -34,6 +34,12 @@ def hull(f,L=17.6,B=4.8,draft=.95,deck=1.39):
    u+=(original-u)*min(1.,(abs(t)-.78)/.13)
   width=(.28+.72*max(0,sin(min(1,u*1.23)*pi/2))**.72)*breadth(t)
   return [t*L*.5*(.861+.139*min(1,u)),s*(B*.5*width+delta),z+rake(t)*max(0,u)**1.43]
+ # Register each wale along its developed length. Across-grain distance
+ # follows the upper edge of this board through the fore and aft rake.
+ line_z=(deck-.29,deck+.059)
+ axis=np.array([pt(t,1,sum(line_z)/2) for t in steps])
+ advance=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(axis,axis=0),axis=1))]
+ lengths=dict(zip(steps,advance))
  for s in [-1,1]:
   # wet garboard strokes up through pitch-dark topsides
   for a,b in zip(steps,steps[1:]):
@@ -50,9 +56,14 @@ def hull(f,L=17.6,B=4.8,draft=.95,deck=1.39):
    for z,w,m in [(deck-.344,.097,'oak')]+([] if (s==1 and a>=-.17 and b<=.17) else [(deck+.103,.121,'cedar')]):
     f.beam(m,pt(a,s,z,.04),pt(b,s,z,.04),w,w,.007)
    if not (s==1 and a>=-.17 and b<=.17):
-    for z,y,m in [(deck-.29,deck+.059,'madder'),(deck+.07,deck+.267,'drift')]:
-     f.face(m,[pt(a,s,z,.048),pt(a,s,y,.048),pt(b,s,y,.048),pt(b,s,z,.048)][::s])
-     f.face(m,[pt(a,s,z,-.036),pt(a,s,y,-.036),pt(b,s,y,-.036),pt(b,s,z,-.036)][::-s])
+    for z,y,m in [(deck-.29,deck+.059,'redcedar'),(deck+.07,deck+.267,'drift')]:
+     for offset,sign in ((.048,s),(-.036,-s)):
+      stations=[(a,z),(a,y),(b,y),(b,z)][::sign]
+      vertices=[pt(j,s,h,offset) for j,h in stations]
+      uv=None
+      if m=='redcedar':
+       uv=[(math.dist(pt(j,s,z,offset),p),lengths[j]+s*.173+offset) for (j,h),p in zip(stations,vertices)]
+      f.face(m,vertices,uv=uv)
     f.beam('cedar',pt(a,s,deck+.275),pt(b,s,deck+.275),.117,.124,.008)
    if f.lod:continue
    if int(round((a+1)*12))%3==0:
@@ -85,7 +96,7 @@ def hull(f,L=17.6,B=4.8,draft=.95,deck=1.39):
  f.beam('oak',(-L*.454,0,-draft*.88),(-L*.514,0,deck+1.966),.274,.326,.018)
  # scrolled stem, rubbed gilt backing and strakes
  for s in [-1,1]:
-  f.slab('madder',[(-L*.504,deck+1.964),(-L*.463,deck+.456),(-L*.416,deck+.224)],s*.103,.131)
+  f.slab('redcedar',[(-L*.504,deck+1.964),(-L*.463,deck+.456),(-L*.416,deck+.224)],s*.103,.131)
   for i in range(20):
    def spiral(i):
     a=i*.456
@@ -102,10 +113,10 @@ def deckhouse(f):
  for s in (-1,1):
   B('drift',s*1.146,0,1.108,.787,.178,2.381,.014,True)
   B('oak',s*.841,-.101,1.163,.188,.213,2.335,.012)
-  B('madder',s*1.212,-.119,1.181,.469,.077,1.889,.017)
+  B('redcedar',s*1.212,-.119,1.181,.469,.077,1.889,.017)
   for h in [.479,1.553]:
    f.slab('bronze',[(s*1.213+.137*cos(a),h+.297*sin(a)) for a in np.linspace(0,tau,13)[:-1]],-.176,.052)
-   f.slab('madder',[(s*1.213+.109*cos(a),h+.239*sin(a)) for a in np.linspace(0,tau,13)[:-1]],-.208,.016)
+   f.slab('redcedar',[(s*1.213+.109*cos(a),h+.239*sin(a)) for a in np.linspace(0,tau,13)[:-1]],-.208,.016)
    B('bronze',1.213*s,-.212,h,.037,.022,.255,.004)
   for j in range(3):
    y=.64+j*1.19
@@ -121,7 +132,7 @@ def deckhouse(f):
  B('drift',0,3.567,1.073,3.06,.168,2.565,.01,True)
  B('cedar',0,0,2.368,3.107,.247,.156,.009,True)
  for y in [-.021,3.569]:
-  f.slab('madder',[(1.563*cos(a),2.381+.715*sin(a)) for a in np.linspace(0,pi,15)],y,.196)
+  f.slab('redcedar',[(1.563*cos(a),2.381+.715*sin(a)) for a in np.linspace(0,pi,15)],y,.196)
   f.arch('cedar',0,y,2.351,1.53,.135,.368,21,.725)
  for i in range(18):
   a,b=i*pi/18,(i+1)*pi/18

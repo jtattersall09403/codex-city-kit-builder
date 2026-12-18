@@ -1,0 +1,1843 @@
+{
+ "sha256": {
+  "single/src/baths.py": "01092e7ee8b7880cc7d33d2c43ce303efdd3a1562ae0d6a20d652a676c694b78",
+  "single/src/sanctuary.py": "50941f8013772b9b6d7b54375fc1f6365fa2489d8ada3b0b69469a29ae11b4f5",
+  "single/src/southwatch.py": "bf94650830545160c5e4e31e3182be1dedce6babc0093b47765bc083068d171c",
+  "single/src/reedcourt.py": "bad704dc4932f9f98caff2ada2fee5f358ad4e67288b9e0a16ace4204dbe3813",
+  "single/src/tribunal.py": "4b2a2aff30f8a1abf1f5f154f18b91f10d7aa984c4cf342b7728d571d15835d2",
+  "single/src/breach.py": "aaf94163ed1159790503eda7a633a9e563fe7b375b341ef452f3c4004d667ec4",
+  "single/src/paving.py": "3dd10b9778c37cfd1d02d3f2b75df536197f6652df1fba21c599aac00e89989f",
+  "fixed/src/baths.py": "62cfd4730d9756e486775a3beb9639656362fe29f503fdc891742feeb0fcd1c0",
+  "fixed/src/sanctuary.py": "591fc1c3669dde6037a5bda2255fc265c4dd4580247c07aa22d7346c9ff48846",
+  "fixed/src/southwatch.py": "174a2052a2a4783a2704e4e546d51acacb355289b55f1da6cac6ffa9c8036ef8",
+  "fixed/src/reedcourt.py": "66d72e108b238411c833b7079bc61ad1a2d23b79619bc8a7c564bef1ea098266",
+  "fixed/src/tribunal.py": "0a391398023afb87fb94208f98cdd5349c37700a7b9a9cae37242a7013814140",
+  "fixed/src/breach.py": "a30fe5208824eb51db50c81ba807fabff545a0e2e95d976291eecf017430b0dd",
+  "fixed/src/paving.py": "e0d20874331a00d9bcaa1c2c1ade7686b17ab5cf1ff9eb4ecf9a990b01666a3b"
+ },
+ "items": {
+  "Vesting": {
+   "same": {
+    "fit": true,
+    "xyz": true,
+    "normals": true,
+    "faces": true
+   },
+   "lod1": {
+    "faces": 6836,
+    "xyz": "76182d696902eb5d36618ec9935f9fe35fac838274513a15592ed41b425a2f5d",
+    "normals": "09a8ffe40703c161b227b076d18b99ded18cb5a193efd41ecf57004c6ec6f55c",
+    "fit": "5d667f1c6f925aef9c0ff3db2ecbfad554e74e161f5f6165e292392bc271d815",
+    "groups": {
+     "ochre": [
+      200,
+      "ab17c7365da099290b77da3c47aaad76f46ac6bb9aa6655267c116e03adea373"
+     ],
+     "oak": [
+      2004,
+      "62b72681285f12ba04ba8c97d14daf18213695fa152e6ad4f778ddaad445053c"
+     ],
+     "endgrain": [
+      912,
+      "fa5525a3add4b9b7f4d443a657c7ffb3d8d84bcb796f06f7ece4248295b0c5e1"
+     ],
+     "cedar": [
+      368,
+      "972a29bf75ea791af1f5eed6ca54f4897b385cbd8899711a82befa8c39d464bd"
+     ],
+     "patina": [
+      456,
+      "94d312ae157ac7a7e080e9ee38660705559814c7d27ede6bc6a4b8a0ce16f2dc"
+     ],
+     "freestone": [
+      216,
+      "14f8cfab5f7ad63579293ffac10e1375f686e389d284b723b3863c4459f572c5"
+     ],
+     "shadow": [
+      24,
+      "ff9071dc54a1973d48c995a818c0fd70cb518435b449cc7ab14b00e83e9eb86e"
+     ],
+     "quarry": [
+      24,
+      "7ecf1c0721f49995e0b5640edb89dec094cf5530798c68407ea38dc3f64abf5d"
+     ],
+     "bronze": [
+      1220,
+      "ff5aa14e1dd6662bfe85e43b32efa774141f744e1aa7d535a6488bbdef3bb3d3"
+     ],
+     "iron": [
+      532,
+      "cb088749ebb1c3a9cb5f92fea88cbb43f82828752b6d15b4a9096f5f9fad52d2"
+     ],
+     "basalt": [
+      12,
+      "58346a1f2a0a57698608808f5620c3993de7300d1fd7f94ebc5af731eefef5e0"
+     ],
+     "flags": [
+      360,
+      "595b474bb0d445dabbbe4b19f667870b73551097e2ec7a865004de925ae64f1e"
+     ],
+     "ivory": [
+      424,
+      "258f035ec50d7681862490fc40a5749f1aa361861ff1c730808c589a56f53873"
+     ],
+     "amber": [
+      12,
+      "1c9b8934b3d54ab7e4af20393aa9709687efd94bd0e201a15486e5f0ef8d1e1b"
+     ],
+     "brick": [
+      24,
+      "9f727a2a371c54f56f2515e9f7e07309e573f7b615fe5473ac93a591e6fd1bf2"
+     ],
+     "madder": [
+      48,
+      "abcfa0a4490f10f38688d3f536b74205f1619fce605d042e98f1b890914d79cc"
+     ]
+    }
+   },
+   "old": {
+    "faces": 26894,
+    "xyz": "9217c41870cbc1e8283dbe76cb85e13a48bf95cc06572ca950750cd777629fde",
+    "normals": "7f6da71061c219e4652ea499f298e2af5939ee7087055a1bd512315961e49e81",
+    "fit": "10359c6fc0b0ec7ae6e8ff63ab281b7a51accc9a1bbd34d38af8d5b8ed090bbc",
+    "groups": {
+     "ochre": [
+      456,
+      "432d1c5776bf4ff4044e8ccc6c447d50da15090daec9f1093c111ee964c3c82a"
+     ],
+     "oak": [
+      8793,
+      "750ca60f1bed2a380d694169b38a510a21fee494c34078c189132d57ec1f2363"
+     ],
+     "endgrain": [
+      2103,
+      "61f639f00648413514031c0569fe4ec0aba62bf5d1e4e9b637d154ea510b1c32"
+     ],
+     "cedar": [
+      755,
+      "79e772f1ce5d5f2ac89eab94dd6768fae009c11e395abb1be529444db7313936"
+     ],
+     "patina": [
+      2293,
+      "3089dcf92b4315e6bda36e071cbd983fa5ef0f2ffa7ae13add67077ad8b73f68"
+     ],
+     "freestone": [
+      498,
+      "14309d24ac5b2a5df7e3cea5c55b54d504670c6d38e42f8cf025063c36f77f37"
+     ],
+     "shadow": [
+      57,
+      "82ef3a9f6133a0fa6ad9ee5e9cebe9405db7ec409b3c4b5a70d090dc79041498"
+     ],
+     "quarry": [
+      64,
+      "0946a8ed36d1ad4cb256c47439dd90d785e310a9d5f36e3d5a676d8ebfb351b5"
+     ],
+     "iron": [
+      3191,
+      "9a482e373499d6e1484cdc79a2bcf13ef33cf2f82fd8eafef1c5f0e49cfa1ccc"
+     ],
+     "bronze": [
+      6017,
+      "a36feb8d0bd39626c9665a45c68ef2b50e42411cd9aef7c4b8345a922d7af0a0"
+     ],
+     "basalt": [
+      44,
+      "bef544ea986305f41be327ba0b49a14a3eb8d3883e5fb7701454ebad6efb0edf"
+     ],
+     "flags": [
+      900,
+      "d8ed0da039852bbc2f8bc51f5c1efe42082122685a78438c576d241dac82a9be"
+     ],
+     "ivory": [
+      1459,
+      "9e7aecba1b9aa8f8f4856bcc7a40223cf1647a4d5ac7cd28d5186bdfd6dec23a"
+     ],
+     "amber": [
+      24,
+      "5584f5236425ac4320b983df15465f87b5c5f5a8998b13b278474a07e950585c"
+     ],
+     "brick": [
+      88,
+      "806c2b6b8f96786b8b7db7f57742704935547864a4b7467928f2714da45832dd"
+     ],
+     "madder": [
+      152,
+      "552cd23e2b307f3acb2cd85ea43c6697699b8a5698615e4c7907d15ec0919a2c"
+     ]
+    }
+   },
+   "new": {
+    "faces": 26894,
+    "xyz": "9217c41870cbc1e8283dbe76cb85e13a48bf95cc06572ca950750cd777629fde",
+    "normals": "7f6da71061c219e4652ea499f298e2af5939ee7087055a1bd512315961e49e81",
+    "fit": "10359c6fc0b0ec7ae6e8ff63ab281b7a51accc9a1bbd34d38af8d5b8ed090bbc",
+    "groups": {
+     "ochre": [
+      456,
+      "432d1c5776bf4ff4044e8ccc6c447d50da15090daec9f1093c111ee964c3c82a"
+     ],
+     "oak": [
+      8793,
+      "750ca60f1bed2a380d694169b38a510a21fee494c34078c189132d57ec1f2363"
+     ],
+     "endgrain": [
+      2103,
+      "61f639f00648413514031c0569fe4ec0aba62bf5d1e4e9b637d154ea510b1c32"
+     ],
+     "cedar": [
+      755,
+      "79e772f1ce5d5f2ac89eab94dd6768fae009c11e395abb1be529444db7313936"
+     ],
+     "patina": [
+      2293,
+      "3089dcf92b4315e6bda36e071cbd983fa5ef0f2ffa7ae13add67077ad8b73f68"
+     ],
+     "freestone": [
+      1398,
+      "4c315ba65607cbe60535a9be4ede483623f3ecf281667d35ddea1c61f9f37932"
+     ],
+     "shadow": [
+      57,
+      "82ef3a9f6133a0fa6ad9ee5e9cebe9405db7ec409b3c4b5a70d090dc79041498"
+     ],
+     "quarry": [
+      64,
+      "0946a8ed36d1ad4cb256c47439dd90d785e310a9d5f36e3d5a676d8ebfb351b5"
+     ],
+     "iron": [
+      3191,
+      "9a482e373499d6e1484cdc79a2bcf13ef33cf2f82fd8eafef1c5f0e49cfa1ccc"
+     ],
+     "bronze": [
+      6017,
+      "a36feb8d0bd39626c9665a45c68ef2b50e42411cd9aef7c4b8345a922d7af0a0"
+     ],
+     "basalt": [
+      44,
+      "bef544ea986305f41be327ba0b49a14a3eb8d3883e5fb7701454ebad6efb0edf"
+     ],
+     "ivory": [
+      1459,
+      "9e7aecba1b9aa8f8f4856bcc7a40223cf1647a4d5ac7cd28d5186bdfd6dec23a"
+     ],
+     "amber": [
+      24,
+      "5584f5236425ac4320b983df15465f87b5c5f5a8998b13b278474a07e950585c"
+     ],
+     "brick": [
+      88,
+      "806c2b6b8f96786b8b7db7f57742704935547864a4b7467928f2714da45832dd"
+     ],
+     "madder": [
+      152,
+      "552cd23e2b307f3acb2cd85ea43c6697699b8a5698615e4c7907d15ec0919a2c"
+     ]
+    }
+   },
+   "diff": {
+    "freestone": [
+     [
+      498,
+      "14309d24ac5b2a5df7e3cea5c55b54d504670c6d38e42f8cf025063c36f77f37"
+     ],
+     [
+      1398,
+      "4c315ba65607cbe60535a9be4ede483623f3ecf281667d35ddea1c61f9f37932"
+     ]
+    ],
+    "flags": [
+     [
+      900,
+      "d8ed0da039852bbc2f8bc51f5c1efe42082122685a78438c576d241dac82a9be"
+     ],
+     null
+    ]
+   }
+  },
+  "Retreat": {
+   "same": {
+    "fit": true,
+    "xyz": true,
+    "normals": true,
+    "faces": true
+   },
+   "lod1": {
+    "faces": 6088,
+    "xyz": "0ec22da431179ac334e0d5de63eafe998abd19d175b44df0eded88f0d33183d7",
+    "normals": "5eb2de996d039fe6b7a7d08d0d5f985b2f798dc5efe47babe4582474b16e8fe4",
+    "fit": "99ab6b6878bbab40fc2f63ad651ec6a7fc0af54d99b8e0e9c5ae7ecb9f2bb0a4",
+    "groups": {
+     "ochre": [
+      188,
+      "54e98610c1350c699069d90ba9e4137bd650cde39c9d5cfed2f8a9071107bcbe"
+     ],
+     "oak": [
+      1704,
+      "0e7511f6835764073b3b1354820dc3ff5b3e854b161913766c93bbdb563f3dc2"
+     ],
+     "endgrain": [
+      840,
+      "641d95ef6830d701c063e7bf99cf63d7d9e116445dff10166dc424fd6b1a5931"
+     ],
+     "cedar": [
+      312,
+      "26178a30ceb170817c2107e77b382c314f0674c7606b78eef8133e96ff94610a"
+     ],
+     "quarry": [
+      24,
+      "2a55c7e7c1987a26145fdf20535e6b7b4586748bd80f6e16f138645e9dfccaad"
+     ],
+     "patina": [
+      120,
+      "edf4ed9c27afe848f26678ad644b0cf16c9e4aa460077c99dd86b549e8a0c9be"
+     ],
+     "freestone": [
+      72,
+      "2f53245fcd803c5b8898efedc7b4bf270058d4dba811ccc8d31f61949e48a096"
+     ],
+     "shadow": [
+      24,
+      "7ee38bc132eddfa222572849f34f144dc69a2090edf9da615dca38ea41a60454"
+     ],
+     "bronze": [
+      1564,
+      "80ebfc75e324c345146385b5df0c4a802450ed54006ab6b31586ced13e7ea5d4"
+     ],
+     "iron": [
+      564,
+      "3d923415164ada6e351a967df81b47f0bcb4fef3bda26cd6856e8641b0fbce49"
+     ],
+     "basalt": [
+      12,
+      "88d2f065afc17b4bc44b183d5245b2c68a94aace9d96f473e14b34dcd8d89b8d"
+     ],
+     "flags": [
+      360,
+      "cae712b49ed469ef2834df74470b138ca29c52dadc8153b987f28ca265f2763b"
+     ],
+     "ivory": [
+      172,
+      "a3d96b14e73f5c1049a85bcf19ae5ff5349f9ce4189c4583260574465b758569"
+     ],
+     "amber": [
+      12,
+      "e83d6ab11843334f58b9cc6e84987d10f402f77a09bb78913251137c66ec7f81"
+     ],
+     "brick": [
+      24,
+      "3e9d064c38f61e273af9641f3878b9369e073024317c782331345c0e41b6c35c"
+     ],
+     "madder": [
+      96,
+      "4b08bfa170e82e42cde4e92fd9f64d12dc0c76c2f883d4a17c88c47020557f4f"
+     ]
+    }
+   },
+   "old": {
+    "faces": 26470,
+    "xyz": "341e1e5709e0f640fdc10a90cd9b1d5ab7a9564b6e33c1762a9c6f606cc9e0fb",
+    "normals": "d25b27bdf404adc5040de10ac8d0362eef13f4779c6b65f1f99cbac002c7bdbb",
+    "fit": "99ab6b6878bbab40fc2f63ad651ec6a7fc0af54d99b8e0e9c5ae7ecb9f2bb0a4",
+    "groups": {
+     "ochre": [
+      425,
+      "8bc13f16cf3e0cc873c39dfe690666b7a3d449955a858def4843c7ad56cefb49"
+     ],
+     "oak": [
+      7807,
+      "020af4767ae3771f500ba82f5f0df374301b653225cd5a4b0001543afa9f3bff"
+     ],
+     "endgrain": [
+      1967,
+      "33377ed1782837763a4d763cc4a832963d96e0b4a217e959312eecd407f91983"
+     ],
+     "cedar": [
+      381,
+      "f299216f8d3437b6064a2db795a10ff7e110559936c793b0c191a7e074077b86"
+     ],
+     "quarry": [
+      57,
+      "0688bc1931fcf117c455e278c1dae36d5bd2c82a38cdf93c3164965ad2c75ca8"
+     ],
+     "patina": [
+      1401,
+      "d2356a0b8c46ebfe3298fa82f0094881f6cfc48dcc7bd5f003446d6afc2ba10a"
+     ],
+     "freestone": [
+      208,
+      "9926971f93104845e49daa74bd6540818382b5ea02e39c51d1cab56169762c1c"
+     ],
+     "iron": [
+      3858,
+      "5c4e5b318320e54853de1cf4a9b3dedcda73ac0b1b39c3d9b8c8110f67d3dba3"
+     ],
+     "shadow": [
+      54,
+      "e921983fc931e56ac0d4ead66a09bb397f248f69660afb8a19c875f3f00a525f"
+     ],
+     "bronze": [
+      8394,
+      "bfd5195d65803ad6f77a7350e47a799ecd28c8dcd5c2cc1db825cc814594e5fb"
+     ],
+     "basalt": [
+      44,
+      "c26eabd0e73d2770d2d3008259f76bee69a56e4ae66a2f8a367d43860d9bd69d"
+     ],
+     "flags": [
+      900,
+      "501846fb74af582ca7d1d457cad24e90d07e70a2a47f8fa257fb16cbc33c5795"
+     ],
+     "ivory": [
+      558,
+      "03d445eee498131483441e099bb711bc4df1ddc210b4b435404a44ce8fbd8cd8"
+     ],
+     "amber": [
+      24,
+      "aa72feaaa04a377aac9632b9a82801662711ea609c695fe4fff26cfedbce5377"
+     ],
+     "brick": [
+      88,
+      "57af6b9c471c6f56e60e5ff2ee9c18bdeeada1eb523a1734808e3233ec78ea9b"
+     ],
+     "madder": [
+      304,
+      "6796424f3361a3bf760086937c762d0bdb079165eb5d4ba1f6828a685dcf927e"
+     ]
+    }
+   },
+   "new": {
+    "faces": 26470,
+    "xyz": "341e1e5709e0f640fdc10a90cd9b1d5ab7a9564b6e33c1762a9c6f606cc9e0fb",
+    "normals": "d25b27bdf404adc5040de10ac8d0362eef13f4779c6b65f1f99cbac002c7bdbb",
+    "fit": "99ab6b6878bbab40fc2f63ad651ec6a7fc0af54d99b8e0e9c5ae7ecb9f2bb0a4",
+    "groups": {
+     "ochre": [
+      425,
+      "8bc13f16cf3e0cc873c39dfe690666b7a3d449955a858def4843c7ad56cefb49"
+     ],
+     "oak": [
+      7807,
+      "020af4767ae3771f500ba82f5f0df374301b653225cd5a4b0001543afa9f3bff"
+     ],
+     "endgrain": [
+      1967,
+      "33377ed1782837763a4d763cc4a832963d96e0b4a217e959312eecd407f91983"
+     ],
+     "cedar": [
+      381,
+      "f299216f8d3437b6064a2db795a10ff7e110559936c793b0c191a7e074077b86"
+     ],
+     "quarry": [
+      57,
+      "0688bc1931fcf117c455e278c1dae36d5bd2c82a38cdf93c3164965ad2c75ca8"
+     ],
+     "patina": [
+      1401,
+      "d2356a0b8c46ebfe3298fa82f0094881f6cfc48dcc7bd5f003446d6afc2ba10a"
+     ],
+     "freestone": [
+      1108,
+      "519dfdbc5617ccc70d05e0a08ad4e42d1a0d382e84e25e10ebe9f173a3f2d44f"
+     ],
+     "iron": [
+      3858,
+      "5c4e5b318320e54853de1cf4a9b3dedcda73ac0b1b39c3d9b8c8110f67d3dba3"
+     ],
+     "shadow": [
+      54,
+      "e921983fc931e56ac0d4ead66a09bb397f248f69660afb8a19c875f3f00a525f"
+     ],
+     "bronze": [
+      8394,
+      "bfd5195d65803ad6f77a7350e47a799ecd28c8dcd5c2cc1db825cc814594e5fb"
+     ],
+     "basalt": [
+      44,
+      "c26eabd0e73d2770d2d3008259f76bee69a56e4ae66a2f8a367d43860d9bd69d"
+     ],
+     "ivory": [
+      558,
+      "03d445eee498131483441e099bb711bc4df1ddc210b4b435404a44ce8fbd8cd8"
+     ],
+     "amber": [
+      24,
+      "aa72feaaa04a377aac9632b9a82801662711ea609c695fe4fff26cfedbce5377"
+     ],
+     "brick": [
+      88,
+      "57af6b9c471c6f56e60e5ff2ee9c18bdeeada1eb523a1734808e3233ec78ea9b"
+     ],
+     "madder": [
+      304,
+      "6796424f3361a3bf760086937c762d0bdb079165eb5d4ba1f6828a685dcf927e"
+     ]
+    }
+   },
+   "diff": {
+    "freestone": [
+     [
+      208,
+      "9926971f93104845e49daa74bd6540818382b5ea02e39c51d1cab56169762c1c"
+     ],
+     [
+      1108,
+      "519dfdbc5617ccc70d05e0a08ad4e42d1a0d382e84e25e10ebe9f173a3f2d44f"
+     ]
+    ],
+    "flags": [
+     [
+      900,
+      "501846fb74af582ca7d1d457cad24e90d07e70a2a47f8fa257fb16cbc33c5795"
+     ],
+     null
+    ]
+   }
+  },
+  "Viaduct": {
+   "same": {
+    "fit": true,
+    "xyz": true,
+    "normals": true,
+    "faces": true
+   },
+   "lod1": {
+    "faces": 1824,
+    "xyz": "6d1e8bfc5aa0f4d0ad5d591fc151b3e1c69f967f81c840eae7463c548070adf1",
+    "normals": "1ec2f1478185b700a9f086ef6a43157cc12ab4ff1bf8785c6a43163f0b8e9ab0",
+    "fit": "eb4c72c5e1ef215b2a799984c86ea7bf2fb39be378445ebb76c0d36dfa0b9793",
+    "groups": {
+     "patina": [
+      240,
+      "0dcccd1066ed985cae96bc80029844663ab00cc36788982dd709133504cbb735"
+     ],
+     "splash": [
+      396,
+      "9d86dd048865a07832240d156ad49fddaf009253c1e61b955a2f9a619317137a"
+     ],
+     "oldstone": [
+      60,
+      "753d80f46af5d0d991c28892c4d0743cb2219f5b1d6c5c8f3026128c9b03b955"
+     ],
+     "freestone": [
+      72,
+      "6038d9f6582ef01a053da63494de23939f1f061d3e68a8435cd4ec0db9900a57"
+     ],
+     "damp": [
+      264,
+      "a031a1acbe836a4506e11c202003691bb5991234f4f338074e0fcddac417a9a3"
+     ],
+     "basalt": [
+      792,
+      "8a5cd5bbc5dbc0d173e0814661330b34d385ee9842d6301bcc05d50ceecfff3b"
+     ]
+    }
+   },
+   "old": {
+    "faces": 5866,
+    "xyz": "db83bef13aba904d17a5bb7ac252db3bad990551639505c5632521ed909e0a4e",
+    "normals": "015cde55085a6a424b5171e6d6cae19fea679e1c4b83febf9030047a416679bd",
+    "fit": "b0032c84d466f1cc4a2643c39c7a1e33fc3ed6937a63cd8d6e8c6ada67e0d3fe",
+    "groups": {
+     "patina": [
+      2166,
+      "411b7b305e211abffb2cc835fe1f7541dc5d2b7fa6bfdc2efc985c0a4fd34181"
+     ],
+     "splash": [
+      424,
+      "2c44689a3c95f92b75d110a8db23417557c494dada10648b3648b49ab3a9242a"
+     ],
+     "oldstone": [
+      160,
+      "a24011676bce049ba83583c432f8037d24cd09e3aac19d2e5c54cbee264e09fd"
+     ],
+     "freestone": [
+      521,
+      "fb47f1daeefd721cb1cc89ee4e098e6355b0067a3c9c94fd35b3fe06520346fa"
+     ],
+     "damp": [
+      663,
+      "867237be8a25f14ff42518c25dec3a3abf67d3fe580d8c9e883a6ca267361932"
+     ],
+     "basalt": [
+      1932,
+      "7bc221d638f339aa58b2b8ce979c7e2d4195d1582c015c8a2889eb2ca1b246f0"
+     ]
+    }
+   },
+   "new": {
+    "faces": 5866,
+    "xyz": "db83bef13aba904d17a5bb7ac252db3bad990551639505c5632521ed909e0a4e",
+    "normals": "015cde55085a6a424b5171e6d6cae19fea679e1c4b83febf9030047a416679bd",
+    "fit": "b0032c84d466f1cc4a2643c39c7a1e33fc3ed6937a63cd8d6e8c6ada67e0d3fe",
+    "groups": {
+     "patina": [
+      2166,
+      "411b7b305e211abffb2cc835fe1f7541dc5d2b7fa6bfdc2efc985c0a4fd34181"
+     ],
+     "splash": [
+      424,
+      "2c44689a3c95f92b75d110a8db23417557c494dada10648b3648b49ab3a9242a"
+     ],
+     "oldstone": [
+      160,
+      "a24011676bce049ba83583c432f8037d24cd09e3aac19d2e5c54cbee264e09fd"
+     ],
+     "freestone": [
+      521,
+      "fb47f1daeefd721cb1cc89ee4e098e6355b0067a3c9c94fd35b3fe06520346fa"
+     ],
+     "wet": [
+      663,
+      "8f7d832172e16d2fae4c95d65cfc8bd82862a30d46a538f2b21ae562c3e6c596"
+     ],
+     "basalt": [
+      1932,
+      "7bc221d638f339aa58b2b8ce979c7e2d4195d1582c015c8a2889eb2ca1b246f0"
+     ]
+    }
+   },
+   "diff": {
+    "wet": [
+     null,
+     [
+      663,
+      "8f7d832172e16d2fae4c95d65cfc8bd82862a30d46a538f2b21ae562c3e6c596"
+     ]
+    ],
+    "damp": [
+     [
+      663,
+      "867237be8a25f14ff42518c25dec3a3abf67d3fe580d8c9e883a6ca267361932"
+     ],
+     null
+    ]
+   }
+  },
+  "ReedCourt": {
+   "same": {
+    "fit": true,
+    "xyz": true,
+    "normals": true,
+    "faces": true
+   },
+   "lod1": {
+    "faces": 12,
+    "xyz": "eab7a5407f138eed199a299475306e1ea5427467f7f061d3bf1f147ab70ba104",
+    "normals": "1287698717ea970349e791d6e7c7ab83ed83a05edf92871423f0e7c6be45fe69",
+    "fit": "5b28dd8549fffdee921ba1dc57f5bf232dcb99d081d82406d2805ffc1bb50de9",
+    "groups": {
+     "earth": [
+      12,
+      "71dd0a3ccaa56ba9b90f2b5646c8c2b797607a360c544d2576047c8fa594ee32"
+     ]
+    }
+   },
+   "old": {
+    "faces": 25261,
+    "xyz": "ab323465e8ea6378c9b7fe1fc4c1be578ccc655dc2db3867e7c0ea21a104c22a",
+    "normals": "9f1e6a19e1d5e648e803bf6d533be57d509603aaa98b88c9626079cffd11c16c",
+    "fit": "91e24b066dd2a4263ba035a0169d56249a9f7442b90ca4e86624f30747417194",
+    "groups": {
+     "earth": [
+      44,
+      "81871e6c83d49a5279a0c3bc35984e8f1e7e4f950b1f00d3269fa02cf5c3cf1b"
+     ],
+     "patina": [
+      2022,
+      "68ceff8905e2e4cb06795aa65607294cf7de259594c8b5278311fdf28d85a13a"
+     ],
+     "splash": [
+      17277,
+      "f822394b54e051c377bc8b76fa2cc3430e9f6a31aa467bd86ff7abec7e21f264"
+     ],
+     "damp": [
+      5918,
+      "a1fa199196b5d3fe68659af8ca5f7176b1785795badb0de9a34a8ef9adc6c88c"
+     ]
+    }
+   },
+   "new": {
+    "faces": 25261,
+    "xyz": "ab323465e8ea6378c9b7fe1fc4c1be578ccc655dc2db3867e7c0ea21a104c22a",
+    "normals": "9f1e6a19e1d5e648e803bf6d533be57d509603aaa98b88c9626079cffd11c16c",
+    "fit": "91e24b066dd2a4263ba035a0169d56249a9f7442b90ca4e86624f30747417194",
+    "groups": {
+     "earth": [
+      44,
+      "81871e6c83d49a5279a0c3bc35984e8f1e7e4f950b1f00d3269fa02cf5c3cf1b"
+     ],
+     "patina": [
+      2022,
+      "68ceff8905e2e4cb06795aa65607294cf7de259594c8b5278311fdf28d85a13a"
+     ],
+     "worn": [
+      17277,
+      "f3579d13d9d4d20f589a98d96c1a6b67e4b4bb41e654b1937a8893dabe86ec90"
+     ],
+     "wet": [
+      5918,
+      "c28b7877e0c97b41dcaed6306ecd0d79fc297b875418ae4aa6469f503d2476df"
+     ]
+    }
+   },
+   "diff": {
+    "wet": [
+     null,
+     [
+      5918,
+      "c28b7877e0c97b41dcaed6306ecd0d79fc297b875418ae4aa6469f503d2476df"
+     ]
+    ],
+    "damp": [
+     [
+      5918,
+      "a1fa199196b5d3fe68659af8ca5f7176b1785795badb0de9a34a8ef9adc6c88c"
+     ],
+     null
+    ],
+    "worn": [
+     null,
+     [
+      17277,
+      "f3579d13d9d4d20f589a98d96c1a6b67e4b4bb41e654b1937a8893dabe86ec90"
+     ]
+    ],
+    "splash": [
+     [
+      17277,
+      "f822394b54e051c377bc8b76fa2cc3430e9f6a31aa467bd86ff7abec7e21f264"
+     ],
+     null
+    ]
+   }
+  },
+  "BathInn": {
+   "same": {
+    "fit": true,
+    "xyz": true,
+    "normals": true,
+    "faces": true
+   },
+   "lod1": {
+    "faces": 16528,
+    "xyz": "f9dce67cf834bdf1b54f93e71e40271ebd698ce33b4c16cb6a97f1b266f23473",
+    "normals": "d2f68a12dfbfbb3ab031700d3d39cf1ac20867e9dd0c9e5e44202ab64ae4ac29",
+    "fit": "98a180f3ebbd8ace241b835d4781f6acf3ca9a10a997fb253ee85b708cd9420a",
+    "groups": {
+     "flags": [
+      24,
+      "d84fbd89046d779b2aec78c5053b66ead63db2d07c0a6dfce2065b71df9fd16a"
+     ],
+     "oldstone": [
+      96,
+      "0704bafbdf8d024d7132e1049d3c15f2ed1f4aacc7b228cf5bd4876be71f2c3e"
+     ],
+     "oak": [
+      3780,
+      "5f443b7c38677add5946b80a09561347160384fb5df118b982023209ad21ddf8"
+     ],
+     "endgrain": [
+      2632,
+      "8af0ac1e194f910b7b69ab2a057228a1b831418a2f63f05d9572b847e5a0f195"
+     ],
+     "cedar": [
+      1784,
+      "23f9442a1c040c737a366a6971d01b002a4f111b76d8c04a36f4395ab380d07c"
+     ],
+     "brick": [
+      360,
+      "7fabf66c12f96cc9e350cfdc3b23fab7a45027f5fb22efab5d82726b5addec98"
+     ],
+     "ivory": [
+      806,
+      "13a1fdab03f22e9b6432c638f8cb472d02342e06d1e6c6d8b76bcf816588b494"
+     ],
+     "quarry": [
+      144,
+      "cf87ba8361765caad9a8e94191a24e9e3a4cdc9cab28d2903d37c772382d25a7"
+     ],
+     "patina": [
+      1764,
+      "3e6b0be34796311ed503f93e242cbb3e395aa47957bd32349300019453f69098"
+     ],
+     "freestone": [
+      802,
+      "cadf6af568549e49fb2d91ebd7d477bbadd0a463e79693e0d6d5d17a85b5f8d9"
+     ],
+     "shadow": [
+      304,
+      "62613eb79524d1006279580fa331b7578b9651e4d447b1d4d9e5c708b0641e06"
+     ],
+     "plaster": [
+      680,
+      "f06e847cd8a66757eb8848c50b93bc22f57e63e59e9f650ad606e130b71a4874"
+     ],
+     "redcedar": [
+      84,
+      "27bb3698a12420a4b658294710588b4f62c6b880ed0b4af1daabd8b2017db619"
+     ],
+     "iron": [
+      1100,
+      "0cf7127988579a24ad484fd09616d80c19a88face8bbfa42ad55408aa6736376"
+     ],
+     "basalt": [
+      48,
+      "72f815487aee9d8b4b47a5453f2f2424d6bcaf3ba6b5ea57304c643019f835e2"
+     ],
+     "bronze": [
+      1340,
+      "82d8c107fab293889e98162f2dd4613c1631312052b3b5adb7b82400233b65cb"
+     ],
+     "amber": [
+      36,
+      "76f23b936f6d65827eb7222e0d9afb9e6479cdc9469d265148189595e5fa2f19"
+     ],
+     "splash": [
+      96,
+      "c4fdccd20338c1d8e1d8466c81d060de777c74dafd2e128636810caf021e5871"
+     ],
+     "damp": [
+      192,
+      "77073c533bff67186f839ee6dc4e1ed3106d0a2f27dc254367fd2acc30c1a4bf"
+     ],
+     "wash": [
+      60,
+      "af9de2be913937819a324f55bb5a3e00058f5cced06843428001733252f2511e"
+     ],
+     "glaze": [
+      324,
+      "45007ec6d9e6dfdff5aba08f58e58b2ee9db189ffe7becf03b63dd33b4688088"
+     ],
+     "fired": [
+      72,
+      "539599534230beb683ef910485d769579c22fe09ca1f209c68e70e50638d3f70"
+     ]
+    }
+   },
+   "old": {
+    "faces": 135801,
+    "xyz": "1d8303ad7f23a976d216d9c5a856578c5d6a2cde7b9eb15778d203030be95164",
+    "normals": "71210b80dea42e961cdd500cc526758483404dfb6fcf46661bd97f35059782a2",
+    "fit": "f942f4cb4ee744071b0213580cad240289c5527ff9444b06b0bbf3a0e482c24a",
+    "groups": {
+     "flags": [
+      74,
+      "b711f10b0f2af3d3729864ad7318e4dd3e3b48e42b68076c863ade3a3d1fccdc"
+     ],
+     "freestone": [
+      9994,
+      "225da38a4eaf3f1ebc87ff449ab4eba1e4fc4f26459d67911000205c80575ed1"
+     ],
+     "oldstone": [
+      314,
+      "202c6900077d12b3f6928e93bb5ed2695f1e5ac3f1a2b83942a0bb23a74c521c"
+     ],
+     "oak": [
+      27774,
+      "b10f14268bf81df2604e4abb139a51a64bad0e65ea133690574456e35cb08219"
+     ],
+     "endgrain": [
+      3973,
+      "6e4368a7343b918fde9f89d93869633e66d22657318742a5518bc887b7c7dc2c"
+     ],
+     "cedar": [
+      8315,
+      "e8e74a3c61eb2cb5ec1f3ade58c49cad12cdee2af648bcd362604db5528ae0aa"
+     ],
+     "iron": [
+      19334,
+      "4c5846824fbdb3ce4d646b3fcd71de2b7a0113d56a6735966166ebbf812caf9b"
+     ],
+     "brick": [
+      1064,
+      "b77f27054b010cbfa61a40db890be3d7be815220656dc8ee55cc99d375ab2029"
+     ],
+     "ivory": [
+      8887,
+      "c684c4d5a5f0911b6ad299a23205b5b87771df280b94120b05bcbf4d7f74e313"
+     ],
+     "quarry": [
+      338,
+      "a68288e297849aef3be75450c62b854ef3159a07c79d5d2c44be3929734cea38"
+     ],
+     "patina": [
+      13054,
+      "7395fbe7a43a7cefb713bdbf59bf6dbd38c3d4361094cf13f3ea9a52da32a869"
+     ],
+     "shadow": [
+      1060,
+      "30082cdf1224bcff9697d24458c1c596b7b4fa020d47f4080aa4e59b281a3e32"
+     ],
+     "plaster": [
+      1670,
+      "0fdf8c2aa9807f3995c51548472a440d8a47b2c49918a9690bbb2270807f0428"
+     ],
+     "redcedar": [
+      62,
+      "e04f6152be8b131f67c042e5348043b573ddefbc94baa71a2c902188da88ab6d"
+     ],
+     "bronze": [
+      24545,
+      "18f42a08cc65f480286f93a456197f6caaf862e1bd48694a341325cccec87cdb"
+     ],
+     "basalt": [
+      183,
+      "01b66e7cf3b08c02a0a2dbf0fb0fbb1caae900b534b4a03cedbcf82091667d18"
+     ],
+     "ochre": [
+      550,
+      "007ef607d7cb6232b707eca67c8d47848c888e258670f123f9ce1d460bf27988"
+     ],
+     "amber": [
+      72,
+      "062e384d46beaaa53bdb4eeb7111a59ac699848e39d02073e364f65512e1501f"
+     ],
+     "splash": [
+      296,
+      "4cd76934aa989748f6f8c76bf616668491526012ff68b847dbaa2c1975c706be"
+     ],
+     "damp": [
+      2953,
+      "b037688232355a0dedb9bd35ce46a75231a6811869182bf7a3b9359f2f0384a6"
+     ],
+     "wash": [
+      180,
+      "91ae4b29cdf61aca4fc779dde60c658ff8deb94d3461251abc664ccaf75502d8"
+     ],
+     "glaze": [
+      6994,
+      "48d9f1fac88c7fe086f6be1a0edc4ff2bd53b098fc1be1b493c8c580968efccf"
+     ],
+     "fired": [
+      422,
+      "fbae195b04dff7105583476db6b0385c2fa25cc06812a1325973578202099f96"
+     ],
+     "smoked": [
+      3693,
+      "12283a6db5acf02710893deefd23df9a38c25c8f738671d8dc65fd60923c1f46"
+     ]
+    }
+   },
+   "new": {
+    "faces": 135801,
+    "xyz": "1d8303ad7f23a976d216d9c5a856578c5d6a2cde7b9eb15778d203030be95164",
+    "normals": "71210b80dea42e961cdd500cc526758483404dfb6fcf46661bd97f35059782a2",
+    "fit": "f942f4cb4ee744071b0213580cad240289c5527ff9444b06b0bbf3a0e482c24a",
+    "groups": {
+     "flags": [
+      74,
+      "b711f10b0f2af3d3729864ad7318e4dd3e3b48e42b68076c863ade3a3d1fccdc"
+     ],
+     "freestone": [
+      9994,
+      "225da38a4eaf3f1ebc87ff449ab4eba1e4fc4f26459d67911000205c80575ed1"
+     ],
+     "oldstone": [
+      314,
+      "202c6900077d12b3f6928e93bb5ed2695f1e5ac3f1a2b83942a0bb23a74c521c"
+     ],
+     "oak": [
+      27774,
+      "b10f14268bf81df2604e4abb139a51a64bad0e65ea133690574456e35cb08219"
+     ],
+     "endgrain": [
+      3973,
+      "6e4368a7343b918fde9f89d93869633e66d22657318742a5518bc887b7c7dc2c"
+     ],
+     "cedar": [
+      8315,
+      "e8e74a3c61eb2cb5ec1f3ade58c49cad12cdee2af648bcd362604db5528ae0aa"
+     ],
+     "iron": [
+      19334,
+      "4c5846824fbdb3ce4d646b3fcd71de2b7a0113d56a6735966166ebbf812caf9b"
+     ],
+     "brick": [
+      1064,
+      "b77f27054b010cbfa61a40db890be3d7be815220656dc8ee55cc99d375ab2029"
+     ],
+     "ivory": [
+      8887,
+      "c684c4d5a5f0911b6ad299a23205b5b87771df280b94120b05bcbf4d7f74e313"
+     ],
+     "quarry": [
+      338,
+      "a68288e297849aef3be75450c62b854ef3159a07c79d5d2c44be3929734cea38"
+     ],
+     "patina": [
+      13054,
+      "7395fbe7a43a7cefb713bdbf59bf6dbd38c3d4361094cf13f3ea9a52da32a869"
+     ],
+     "shadow": [
+      1060,
+      "30082cdf1224bcff9697d24458c1c596b7b4fa020d47f4080aa4e59b281a3e32"
+     ],
+     "plaster": [
+      1670,
+      "0fdf8c2aa9807f3995c51548472a440d8a47b2c49918a9690bbb2270807f0428"
+     ],
+     "redcedar": [
+      62,
+      "e04f6152be8b131f67c042e5348043b573ddefbc94baa71a2c902188da88ab6d"
+     ],
+     "bronze": [
+      24545,
+      "18f42a08cc65f480286f93a456197f6caaf862e1bd48694a341325cccec87cdb"
+     ],
+     "basalt": [
+      183,
+      "01b66e7cf3b08c02a0a2dbf0fb0fbb1caae900b534b4a03cedbcf82091667d18"
+     ],
+     "ochre": [
+      550,
+      "007ef607d7cb6232b707eca67c8d47848c888e258670f123f9ce1d460bf27988"
+     ],
+     "amber": [
+      72,
+      "062e384d46beaaa53bdb4eeb7111a59ac699848e39d02073e364f65512e1501f"
+     ],
+     "splash": [
+      296,
+      "4cd76934aa989748f6f8c76bf616668491526012ff68b847dbaa2c1975c706be"
+     ],
+     "damp": [
+      541,
+      "3a9a4993e9b7ba91dc8a23b38bbdcfc2074e1845388912f848bcdd64a23824ab"
+     ],
+     "wash": [
+      180,
+      "91ae4b29cdf61aca4fc779dde60c658ff8deb94d3461251abc664ccaf75502d8"
+     ],
+     "wet": [
+      2412,
+      "64824be8a07322f44b5fcd3c51e76db79c46e09215966abdd5141fd12006b9ad"
+     ],
+     "glaze": [
+      6994,
+      "48d9f1fac88c7fe086f6be1a0edc4ff2bd53b098fc1be1b493c8c580968efccf"
+     ],
+     "fired": [
+      422,
+      "fbae195b04dff7105583476db6b0385c2fa25cc06812a1325973578202099f96"
+     ],
+     "smoked": [
+      3693,
+      "12283a6db5acf02710893deefd23df9a38c25c8f738671d8dc65fd60923c1f46"
+     ]
+    }
+   },
+   "diff": {
+    "wet": [
+     null,
+     [
+      2412,
+      "64824be8a07322f44b5fcd3c51e76db79c46e09215966abdd5141fd12006b9ad"
+     ]
+    ],
+    "damp": [
+     [
+      2953,
+      "b037688232355a0dedb9bd35ce46a75231a6811869182bf7a3b9359f2f0384a6"
+     ],
+     [
+      541,
+      "3a9a4993e9b7ba91dc8a23b38bbdcfc2074e1845388912f848bcdd64a23824ab"
+     ]
+    ]
+   }
+  },
+  "HearingHall": {
+   "same": {
+    "fit": true,
+    "xyz": true,
+    "normals": true,
+    "faces": true
+   },
+   "lod1": {
+    "faces": 5092,
+    "xyz": "3f023c4f7dd73f4698f0f19f42875d5e452ad1bf7748bda933229a6a811c4a10",
+    "normals": "444343657a2ee5bc0c354d7bca433c2b15737ec5bf86c031c46eb664231e28f0",
+    "fit": "51241af24345af815176894bc9467cf9ae5ec914736517238300cbc899fb8c24",
+    "groups": {
+     "flags": [
+      24,
+      "3ac858a0abf2ee856efd52ce66e726aac977b5cc719ff6619c59feaa8d0135eb"
+     ],
+     "ashlar": [
+      264,
+      "7dc34327bf15901c37532e147ff666f280941dfd19867154be09ebfe92a43298"
+     ],
+     "oak": [
+      2172,
+      "a58f3d2d6db2bfb6fcb2d4cd71ad848efad8ef39cf3646ff2798aabe7474984c"
+     ],
+     "cedar": [
+      256,
+      "d5c3d0fa7233b565c4b6d210c91558bb6ec2869739979d15e8e3cb872b660299"
+     ],
+     "endgrain": [
+      520,
+      "1e396c3456416186f89dbdb52a061a3b60831908072d6b46ce648b24be805d39"
+     ],
+     "bronze": [
+      304,
+      "0d80eed0eeffd50c02da4121cab5ce8785dbf6cf71c28f0a0a8557f7c40f7963"
+     ],
+     "oldstone": [
+      12,
+      "5857b80103c7cadf4d4db9c5e73ec314e294446b2ddc68477f80734234b38921"
+     ],
+     "patina": [
+      336,
+      "0c9455cc2e5d06c4fc246068baff53a57195bb610ca277bbce4d79cddc473a10"
+     ],
+     "ivory": [
+      488,
+      "83e17fc6b96292bd3276a8aedf5f841084b908f4d88e6b26151414b1d47fffe5"
+     ],
+     "iron": [
+      48,
+      "095dcf870d35c58fe2ac3d899c8f1cc48b9edc1af7d79c41cbeefce256eeb7d8"
+     ],
+     "brocade": [
+      224,
+      "325c708c130bdfbe9f89bfbe5816258b3fb66fe29ab8715edde5a3b4e0c1a336"
+     ],
+     "plaster": [
+      24,
+      "808e6c6646db81eee7401f73b088f5bcfeb95e2f7cd233939f5a408fb1d93f65"
+     ],
+     "freestone": [
+      36,
+      "ffe4e8472d2ac7905543b480b39359fe44994814b047a96dbb6c8b7f4c0486d9"
+     ],
+     "basalt": [
+      200,
+      "91e0210305598491c813c3537e51c9c9b123822428ea97d305f79861279dfbc6"
+     ],
+     "ochre": [
+      120,
+      "579cedda2f5af2c49ec57e58f32eb62b63ae2abe9efe46ad7c0c8bf0308ac254"
+     ],
+     "damp": [
+      64,
+      "0ab9e857db4ac764f98a0e453c41cbc2c2a65a8750a163db92294d663d5b7aa2"
+     ]
+    }
+   },
+   "old": {
+    "faces": 23188,
+    "xyz": "e00db2f52066fc00cc7a30c3a917da2fb57cfeb57876b4fab4d8aec1fd452ddf",
+    "normals": "f85146076a4e5f540945ed42a239a2c0f4d77b02d48efad8c9ccf9e8f3142211",
+    "fit": "51241af24345af815176894bc9467cf9ae5ec914736517238300cbc899fb8c24",
+    "groups": {
+     "flags": [
+      884,
+      "b9a9f7922be8a1f345c0b8a0811507d83d388505c3ff0e347e344df0f9042e11"
+     ],
+     "ashlar": [
+      4671,
+      "a60f604d4f5f7d2a2e8d558638b0bbacd3fa1b47f04d62ed65276f1f0e4fc49b"
+     ],
+     "oak": [
+      8094,
+      "9e373ea1d29c4ae850e2b102637ddfb7eb7b97c76025c38903c014c1ed1df148"
+     ],
+     "cedar": [
+      889,
+      "46954c57db22b88af4ab28ce87182ff39e8a106771efc01c89552d9847ba6ca7"
+     ],
+     "endgrain": [
+      737,
+      "c1a95225fb3c18959f653685d245026478b20966fdd7c16f81c0259243d1d8f5"
+     ],
+     "bronze": [
+      2701,
+      "6c868bc4a7a4baac79f299cceaeda63e62c123c1db7baa0a695594854c4da863"
+     ],
+     "oldstone": [
+      38,
+      "9ae0532f2ddbfca2fd66799647e427814fb255a43eda22f94993604364633e06"
+     ],
+     "patina": [
+      2224,
+      "b615f97cef45e7f8742b9d865902d8cd839cef3ec113181d3a29f40da9ffed6e"
+     ],
+     "ivory": [
+      952,
+      "d781767e49a098dab1fba18047b4893dd8c7d25e642857bb9573c36f602bd495"
+     ],
+     "iron": [
+      92,
+      "607aab3a8f7609abce3919a76760aeac7d15a1d75b3dd8f6029b8cc7d80ca88e"
+     ],
+     "brocade": [
+      1152,
+      "2211b1fe30a309b2b86874f0548d5d3cc6c5f23bca97f7dfd02cc55d737c6c7f"
+     ],
+     "plaster": [
+      46,
+      "e4036d86f51e9c99697a61483cc8bdd8fdf6087167341ea3dd88a7a8ee3adafa"
+     ],
+     "freestone": [
+      160,
+      "df5b943a41399048692b65b4c475817f1001512dfd1c6a183af3f18bc4147948"
+     ],
+     "basalt": [
+      328,
+      "42055e20ddf80de2416f2121ea3b1f8a209b79b111ae528bb886a7ccdf6d7a25"
+     ],
+     "ochre": [
+      156,
+      "7e717d93f3a79167dbb85369a56d0f5db0354ab32560a1e202f465813c607354"
+     ],
+     "damp": [
+      64,
+      "0ab9e857db4ac764f98a0e453c41cbc2c2a65a8750a163db92294d663d5b7aa2"
+     ]
+    }
+   },
+   "new": {
+    "faces": 23188,
+    "xyz": "e00db2f52066fc00cc7a30c3a917da2fb57cfeb57876b4fab4d8aec1fd452ddf",
+    "normals": "f85146076a4e5f540945ed42a239a2c0f4d77b02d48efad8c9ccf9e8f3142211",
+    "fit": "51241af24345af815176894bc9467cf9ae5ec914736517238300cbc899fb8c24",
+    "groups": {
+     "flags": [
+      884,
+      "b9a9f7922be8a1f345c0b8a0811507d83d388505c3ff0e347e344df0f9042e11"
+     ],
+     "ashlar": [
+      4671,
+      "a60f604d4f5f7d2a2e8d558638b0bbacd3fa1b47f04d62ed65276f1f0e4fc49b"
+     ],
+     "oak": [
+      8094,
+      "9e373ea1d29c4ae850e2b102637ddfb7eb7b97c76025c38903c014c1ed1df148"
+     ],
+     "cedar": [
+      889,
+      "46954c57db22b88af4ab28ce87182ff39e8a106771efc01c89552d9847ba6ca7"
+     ],
+     "endgrain": [
+      737,
+      "c1a95225fb3c18959f653685d245026478b20966fdd7c16f81c0259243d1d8f5"
+     ],
+     "bronze": [
+      2701,
+      "6c868bc4a7a4baac79f299cceaeda63e62c123c1db7baa0a695594854c4da863"
+     ],
+     "oldstone": [
+      38,
+      "9ae0532f2ddbfca2fd66799647e427814fb255a43eda22f94993604364633e06"
+     ],
+     "patina": [
+      2224,
+      "b615f97cef45e7f8742b9d865902d8cd839cef3ec113181d3a29f40da9ffed6e"
+     ],
+     "ivory": [
+      952,
+      "d781767e49a098dab1fba18047b4893dd8c7d25e642857bb9573c36f602bd495"
+     ],
+     "iron": [
+      92,
+      "607aab3a8f7609abce3919a76760aeac7d15a1d75b3dd8f6029b8cc7d80ca88e"
+     ],
+     "brocade": [
+      1152,
+      "2211b1fe30a309b2b86874f0548d5d3cc6c5f23bca97f7dfd02cc55d737c6c7f"
+     ],
+     "plaster": [
+      46,
+      "e4036d86f51e9c99697a61483cc8bdd8fdf6087167341ea3dd88a7a8ee3adafa"
+     ],
+     "freestone": [
+      160,
+      "df5b943a41399048692b65b4c475817f1001512dfd1c6a183af3f18bc4147948"
+     ],
+     "basalt": [
+      328,
+      "42055e20ddf80de2416f2121ea3b1f8a209b79b111ae528bb886a7ccdf6d7a25"
+     ],
+     "ochre": [
+      156,
+      "7e717d93f3a79167dbb85369a56d0f5db0354ab32560a1e202f465813c607354"
+     ],
+     "worn": [
+      64,
+      "98f1cba453eff2e85c99d74db6915a0e266655712a79a30197fa59ab4df4f517"
+     ]
+    }
+   },
+   "diff": {
+    "damp": [
+     [
+      64,
+      "0ab9e857db4ac764f98a0e453c41cbc2c2a65a8750a163db92294d663d5b7aa2"
+     ],
+     null
+    ],
+    "worn": [
+     null,
+     [
+      64,
+      "98f1cba453eff2e85c99d74db6915a0e266655712a79a30197fa59ab4df4f517"
+     ]
+    ]
+   }
+  },
+  "WatchDrum": {
+   "same": {
+    "fit": true,
+    "xyz": true,
+    "normals": true,
+    "faces": true
+   },
+   "lod1": {
+    "faces": 5912,
+    "xyz": "e5f38cc8ab2f4184e6cfc9c53928bfa01af2d50c99bec6bc8be4f48049bd1498",
+    "normals": "cff6150cdad59361d8b5532a62791cbc3f823e9e9b8624c7c970d15901fecaed",
+    "fit": "12340aaf55138eb93f9ef5ea9f10100670d6369337c74dae5579b664a4c8b735",
+    "groups": {
+     "oldstone": [
+      408,
+      "d0e298810495732c256c1ea2455e3e8f7e41b7e3a74fff76092401127f03c34e"
+     ],
+     "wet": [
+      2436,
+      "a049eae4df31f7b4abec27b3e459c2a090cbc91b862f7345b081f712a5e421b8"
+     ],
+     "patina": [
+      1812,
+      "cc491ba2eaba6bcd7179bf556f1ab8d62de259a75fed3ecf147bcf0b536daf95"
+     ],
+     "worn": [
+      912,
+      "8ca0e9334bc7add8e6b190c9611cbfa5ac8fd5d226b55b8d89b41764eebc8115"
+     ],
+     "flags": [
+      344,
+      "a83076c0ee688f7f4732dd64667881f2a373baff4588abe7acf397961854dbb7"
+     ]
+    }
+   },
+   "old": {
+    "faces": 40969,
+    "xyz": "c10c42d7b163a103d213a180ec1e624e701abe48a7d6712b2ea1ee35a8fcef9b",
+    "normals": "e74c742c238a75862ccd4dd2c07e78177b6d7ea8e5650f89e0b37660a363b657",
+    "fit": "d4e4899cfb7acd0f75bfb781b07d9dda12230b81a426ecaa5778f8278867f989",
+    "groups": {
+     "worn": [
+      10127,
+      "5255b044e198de6d30e2e7a7900bcda441ab6f95d0dce8ea13637d2367fe0172"
+     ],
+     "wet": [
+      10666,
+      "91975df8a5764fd2155b68e708b7991ad5eeabe0e83f013cc0169676388e0901"
+     ],
+     "patina": [
+      7784,
+      "a9ea6504c1b8fcef0b9730715b9a0297b9668e02a733efd43b8807f25d50d41f"
+     ],
+     "moss": [
+      7506,
+      "13527fb33cd0d5a5ae3a3c6d649ba09ded24ba13d6a7d8809b1d90b7d812f5f4"
+     ],
+     "splash": [
+      655,
+      "a0d5520d622ded81949961427508894ded21077de135f0453fe840f335cee667"
+     ],
+     "flags": [
+      4231,
+      "9d8fbf131ffd4c44628873fd7723c234ed8bda6bac866e51674c86791d6e44cf"
+     ]
+    }
+   },
+   "new": {
+    "faces": 40969,
+    "xyz": "c10c42d7b163a103d213a180ec1e624e701abe48a7d6712b2ea1ee35a8fcef9b",
+    "normals": "e74c742c238a75862ccd4dd2c07e78177b6d7ea8e5650f89e0b37660a363b657",
+    "fit": "d4e4899cfb7acd0f75bfb781b07d9dda12230b81a426ecaa5778f8278867f989",
+    "groups": {
+     "worn": [
+      10127,
+      "5255b044e198de6d30e2e7a7900bcda441ab6f95d0dce8ea13637d2367fe0172"
+     ],
+     "wet": [
+      10666,
+      "91975df8a5764fd2155b68e708b7991ad5eeabe0e83f013cc0169676388e0901"
+     ],
+     "patina": [
+      7784,
+      "a9ea6504c1b8fcef0b9730715b9a0297b9668e02a733efd43b8807f25d50d41f"
+     ],
+     "moss": [
+      7506,
+      "13527fb33cd0d5a5ae3a3c6d649ba09ded24ba13d6a7d8809b1d90b7d812f5f4"
+     ],
+     "splash": [
+      655,
+      "a0d5520d622ded81949961427508894ded21077de135f0453fe840f335cee667"
+     ],
+     "flags": [
+      2647,
+      "91dc66aadc76d5d433f24a14f5baf9edf345698a9153e11aa15010eec92925a2"
+     ],
+     "freestone": [
+      1584,
+      "0fec517566768ac60a4756ec97e81465a3a930b4f4ced7f59111bcf3c48740a4"
+     ]
+    }
+   },
+   "diff": {
+    "freestone": [
+     null,
+     [
+      1584,
+      "0fec517566768ac60a4756ec97e81465a3a930b4f4ced7f59111bcf3c48740a4"
+     ]
+    ],
+    "flags": [
+     [
+      4231,
+      "9d8fbf131ffd4c44628873fd7723c234ed8bda6bac866e51674c86791d6e44cf"
+     ],
+     [
+      2647,
+      "91dc66aadc76d5d433f24a14f5baf9edf345698a9153e11aa15010eec92925a2"
+     ]
+    ]
+   }
+  },
+  "KeepWard": {
+   "same": {
+    "fit": true,
+    "xyz": true,
+    "normals": true,
+    "faces": true
+   },
+   "lod1": {
+    "faces": 4752,
+    "xyz": "18aaba8ad03e08ba3fafaef9896ab9d3d34202897282f2224162dd37c6a37765",
+    "normals": "c1a0468c638b1d984d7ad8ff8b6392f5b91693b8ee58a142ac49398e2fc4a0c6",
+    "fit": "3b93e438b448747b6716b9cbf40e285a2c7739a64fe68122c2e01b1ba4eee2d0",
+    "groups": {
+     "oldstone": [
+      1908,
+      "e832e3cea21d2fe98930ad66ae47b1f0eb14c812bea92ef844c28dad19b49bb1"
+     ],
+     "flags": [
+      240,
+      "492d4a98f45cc7225b8d5f00a90df52421cf87d1176002fc0a802863ab0f3981"
+     ],
+     "patina": [
+      2484,
+      "9e9112a22cd0cdb56e8a9e0e615adcea71de57a5b81dbc397de400f83a04e449"
+     ],
+     "freestone": [
+      24,
+      "4495554bad21d138facbb83ba40e7c9952957bfa5f68a21381cca8f227b1b5cd"
+     ],
+     "splash": [
+      96,
+      "a266e18054ea7a8ecfafe0e827086ccd70700f6a30eb267c6764484319e268e3"
+     ]
+    }
+   },
+   "old": {
+    "faces": 28811,
+    "xyz": "214e0bfe03ca6e54083d6667f20355396c6620320c5a333a393a1c2c51e0b234",
+    "normals": "7207af30541f4bb0564fd89216d82002c65514578e58e1bb25138705675a63cc",
+    "fit": "5bd57843d16e53cfcb5c7328843377b3c4598f946f6817b05d50f7da7bd834e6",
+    "groups": {
+     "oldstone": [
+      8053,
+      "472a14fb74e24758a1266dd80d04649081af094cf0f9d95a2210980cf3a9c213"
+     ],
+     "flags": [
+      2241,
+      "b2c28a5dfa45416d813b77d6368765c3be72614d1457f9f986012394a6619cb2"
+     ],
+     "worn": [
+      3014,
+      "a1848561e2f729fe0ebcb4b830e265c85f096ff35897fed14b0e70ddad20c7eb"
+     ],
+     "freestone": [
+      2486,
+      "81b03d4e07879e05d9a5eddcaf2dd3a384897f9c2ec253dddc78b91f40ad8c48"
+     ],
+     "splash": [
+      1160,
+      "bfd1bf027a6d1db9cc767c02779b2a0ca25148ee08537a54cd1e544c1baff5f1"
+     ],
+     "patina": [
+      9670,
+      "0d9d762c1895940bfc12abcdd9ecca66845d6fe2cf398a09bf352ed8d57b71f1"
+     ],
+     "moss": [
+      2187,
+      "844658e1408060f637c92adb668cfba62f45184e866f3465190f9f4c78e88650"
+     ]
+    }
+   },
+   "new": {
+    "faces": 28811,
+    "xyz": "214e0bfe03ca6e54083d6667f20355396c6620320c5a333a393a1c2c51e0b234",
+    "normals": "7207af30541f4bb0564fd89216d82002c65514578e58e1bb25138705675a63cc",
+    "fit": "5bd57843d16e53cfcb5c7328843377b3c4598f946f6817b05d50f7da7bd834e6",
+    "groups": {
+     "oldstone": [
+      8053,
+      "472a14fb74e24758a1266dd80d04649081af094cf0f9d95a2210980cf3a9c213"
+     ],
+     "flags": [
+      410,
+      "3e74e3fa423157f62208a7893417da623be08a09c68bac1874f8ca37d22455b1"
+     ],
+     "worn": [
+      4845,
+      "f3ca5233d5c08c988c08b8a893cd910fca55e351ad215d4ad147f04779fe79c5"
+     ],
+     "freestone": [
+      2486,
+      "81b03d4e07879e05d9a5eddcaf2dd3a384897f9c2ec253dddc78b91f40ad8c48"
+     ],
+     "splash": [
+      1160,
+      "bfd1bf027a6d1db9cc767c02779b2a0ca25148ee08537a54cd1e544c1baff5f1"
+     ],
+     "patina": [
+      9670,
+      "0d9d762c1895940bfc12abcdd9ecca66845d6fe2cf398a09bf352ed8d57b71f1"
+     ],
+     "moss": [
+      2187,
+      "844658e1408060f637c92adb668cfba62f45184e866f3465190f9f4c78e88650"
+     ]
+    }
+   },
+   "diff": {
+    "flags": [
+     [
+      2241,
+      "b2c28a5dfa45416d813b77d6368765c3be72614d1457f9f986012394a6619cb2"
+     ],
+     [
+      410,
+      "3e74e3fa423157f62208a7893417da623be08a09c68bac1874f8ca37d22455b1"
+     ]
+    ],
+    "worn": [
+     [
+      3014,
+      "a1848561e2f729fe0ebcb4b830e265c85f096ff35897fed14b0e70ddad20c7eb"
+     ],
+     [
+      4845,
+      "f3ca5233d5c08c988c08b8a893cd910fca55e351ad215d4ad147f04779fe79c5"
+     ]
+    ]
+   }
+  },
+  "Dibellaseum": {
+   "same": {
+    "fit": true,
+    "xyz": true,
+    "normals": true,
+    "faces": true
+   },
+   "lod1": {
+    "faces": 53572,
+    "xyz": "898711d45b813e886e00b2fc35008c438bc80dfe160aa2102ae37a754e1329b7",
+    "normals": "7f39173f0b52da68c867e79a1e9e96cb2b922828d867b1117d402feaa63ce4f9",
+    "fit": "145b338b37d51135dfdddb4cc29ddce2464d36164ab29b155d29599f1933bc22",
+    "groups": {
+     "ochre": [
+      972,
+      "ddc4c215b7d749227ed4524866bb69a15e1a37fa9556b354d729125255d0d6c3"
+     ],
+     "oak": [
+      14228,
+      "0d88ce385936a45e09a64accc1f9935f75c11b6274094837368e658d39f6ca7b"
+     ],
+     "endgrain": [
+      6104,
+      "5f1e51d07649dd1716daad610efa7bf3383e2fdc516cf1388328a35a821e6bc1"
+     ],
+     "cedar": [
+      6180,
+      "cc940e2e5c54c7836d5fb18c496154bda2ea81bcc33731125cb2eadc22f2d51e"
+     ],
+     "quarry": [
+      264,
+      "95d891fc74d8835c74fa6a747c72765a5bf71a7ae425a7ecbf8290071d76aa96"
+     ],
+     "patina": [
+      2732,
+      "771580b010add94b883a9ebc60f9cf56b6626379ae295be780e13bbd37ab05e1"
+     ],
+     "freestone": [
+      1032,
+      "5be535d384ee8ddf3d06fd75706559970f3b9dd19443235de7453219d95a039d"
+     ],
+     "iron": [
+      5588,
+      "99987574d4acae489ee85e0d0af76178c5265f156a3f77564200cba534cfaff5"
+     ],
+     "shadow": [
+      24,
+      "6e986bc36e3892b998d4a881b727bdfc3445090cee2d46962c991bf2c9861fc2"
+     ],
+     "plaster": [
+      748,
+      "d9286b5bae4f37aa3d161f05c37d5feb5b09a595d175597ddd382206ac80aae0"
+     ],
+     "basalt": [
+      200,
+      "4e24dae0488dbfaf178b4336f2dd77987f0a13c3c2780760f52599d2f20f6d1c"
+     ],
+     "flags": [
+      2628,
+      "f4df1e00bc38b3800d86577b8a1a75a3276337ab605a2109aa75540c944ef586"
+     ],
+     "ivory": [
+      5044,
+      "9fc2ab7e4a91e9f76bfce4e6ef61780f8e8fd7da2af341cb1b7af4d15d5a7b8a"
+     ],
+     "ashlar": [
+      1200,
+      "ba40dad8f4748c2f1e1e05dafd3292e69e92789161aac66c40a76e0569001ac5"
+     ],
+     "splash": [
+      48,
+      "da0689906ad4564a8c385f44973d57088244739776692f0a90fa1a895d3812c2"
+     ],
+     "bronze": [
+      6108,
+      "4f4361b7645a16c00811d39a7147bc381626432c2ee56410b4b5455f28179ab8"
+     ],
+     "madder": [
+      144,
+      "4b9e42f8986f7f6fc8e1b58d9e243f47694717d6aa62674ea4673fca08b33a13"
+     ],
+     "amber": [
+      96,
+      "54cf5dde0b1630c13112e2deb8fca8ca0ab095bb1bffde25456f1dd77a0c7382"
+     ],
+     "oldstone": [
+      48,
+      "2d7538d982f17c2daecccb65d86a41903c9734860d0dfb0f8a26e31d58ea413c"
+     ],
+     "brick": [
+      88,
+      "fe0e651a4194ccd5739764e6b52c2dbfe7d29a7cfb12ef1f4ab2243e464f8bb5"
+     ],
+     "smoked": [
+      96,
+      "fad91045764ca4326d0d6e8566a4237ac120583e8bdd9b5d250b1c43cfb2ede5"
+     ]
+    }
+   },
+   "old": {
+    "faces": 211614,
+    "xyz": "70739f71e51da8baa4d2d92d8824735b06f1c6f574e583eafad89dd25997ad08",
+    "normals": "0aa8e46a9f91f523cb8853d397a1f0ebe8a968f5877eed4010ce1e3800ae21e1",
+    "fit": "cccee30383fa4b9d584febe41a746b57f9ac26e83fc3a9a94fe5f8b98b4cc918",
+    "groups": {
+     "ochre": [
+      2312,
+      "411bdbcd85c8b54ff4af5d60426becde642bdbca726fedc4984025ed7ecf9602"
+     ],
+     "oak": [
+      59954,
+      "442b5e3b8c58f214787c392913e72ee28eb604d6e0940cbf4838a3acb0c7a301"
+     ],
+     "endgrain": [
+      12255,
+      "b321f01ccb23b9a8448cb2e70a7677c2ce93cf6c273c41ed3185adb291919c7d"
+     ],
+     "cedar": [
+      18977,
+      "318c02f0633cee3e65df909ff2c23e87dfd3bdcd8c01531520fee8db38392a8c"
+     ],
+     "quarry": [
+      632,
+      "2149fcd0203186d8bf7a0eeeb6437c38be93867f28e196c64bffe9b9df0837e4"
+     ],
+     "patina": [
+      23352,
+      "cbcd4e0daf286218f5a5417b9d6896dbaf8a87ce43a7ddb98b6ab22bf40d34e7"
+     ],
+     "freestone": [
+      3850,
+      "bddb0f108ef07c4ad85a3bdd1c4953eccedf4a66ac6db75cecefdf92fbd5219d"
+     ],
+     "iron": [
+      34338,
+      "12c24fe5fba43f9054058d4fd7568fd393b144a4ac02247c390aace8c56d26aa"
+     ],
+     "shadow": [
+      54,
+      "8ab872501dbb7b7f787ae46b5af687c1c88fc66050773789115f600293fb5297"
+     ],
+     "plaster": [
+      1586,
+      "a072afd1ea71087b282df19b4a74c86579f6258c542b4a0a19c35102a77b9b10"
+     ],
+     "basalt": [
+      384,
+      "8ae35c8b5eb2bf0f1bc96fd8705f2feabea2edd1bac5fac6889c75a826ef5def"
+     ],
+     "flags": [
+      6119,
+      "91acf72d4134bbfc972fd410c2fe6b1dc7cb7aec63df40f0100084d80a20ffc1"
+     ],
+     "ivory": [
+      13903,
+      "71500e7be7606b72c3bb8566c292b08ff242db7cd64a8e61cd3f88e136804ed0"
+     ],
+     "ashlar": [
+      1292,
+      "7809e07b31c3f6686b41af6f3eb559df6d3926345884428ff87fe2cadaad15ac"
+     ],
+     "splash": [
+      167,
+      "497c134849dcab07c7a615d1712a7b7b4dbfbbeb9d92098fe305ab3cee8c6ca1"
+     ],
+     "bronze": [
+      29666,
+      "050896a620901d4d7bfdaea355fd2013bfc549c7ec3ee51e5cbbdcdd14fbe6d9"
+     ],
+     "madder": [
+      456,
+      "4e91ebc536587eaba71237a16ae3ba911efe61637668896bb6a9b7b21df6025c"
+     ],
+     "amber": [
+      192,
+      "a5db768d6ec69fe072648bba75a68cd2657d961e1a7339e7ca76699ef767c8d8"
+     ],
+     "oldstone": [
+      146,
+      "1c3135520e212503d5f6543508e07a2c21d06d25aa00dbbef367013b2c125415"
+     ],
+     "brick": [
+      172,
+      "350564c01d131a2256899a4ce1571b33c8de0ed600c6190cabce56efa7c62ed3"
+     ],
+     "smoked": [
+      1807,
+      "1ac6df033649adee8fa376286de97b2e77359d1efc313b160821db89aa7013d1"
+     ]
+    }
+   },
+   "new": {
+    "faces": 211614,
+    "xyz": "70739f71e51da8baa4d2d92d8824735b06f1c6f574e583eafad89dd25997ad08",
+    "normals": "0aa8e46a9f91f523cb8853d397a1f0ebe8a968f5877eed4010ce1e3800ae21e1",
+    "fit": "cccee30383fa4b9d584febe41a746b57f9ac26e83fc3a9a94fe5f8b98b4cc918",
+    "groups": {
+     "ochre": [
+      2312,
+      "411bdbcd85c8b54ff4af5d60426becde642bdbca726fedc4984025ed7ecf9602"
+     ],
+     "oak": [
+      59954,
+      "442b5e3b8c58f214787c392913e72ee28eb604d6e0940cbf4838a3acb0c7a301"
+     ],
+     "endgrain": [
+      12255,
+      "b321f01ccb23b9a8448cb2e70a7677c2ce93cf6c273c41ed3185adb291919c7d"
+     ],
+     "cedar": [
+      18977,
+      "318c02f0633cee3e65df909ff2c23e87dfd3bdcd8c01531520fee8db38392a8c"
+     ],
+     "quarry": [
+      632,
+      "2149fcd0203186d8bf7a0eeeb6437c38be93867f28e196c64bffe9b9df0837e4"
+     ],
+     "patina": [
+      23352,
+      "cbcd4e0daf286218f5a5417b9d6896dbaf8a87ce43a7ddb98b6ab22bf40d34e7"
+     ],
+     "freestone": [
+      9969,
+      "b2aedd753278bbb4e266428c077ea080a6c237bd45ba0d4d41e1f63e1f590e4f"
+     ],
+     "iron": [
+      34338,
+      "12c24fe5fba43f9054058d4fd7568fd393b144a4ac02247c390aace8c56d26aa"
+     ],
+     "shadow": [
+      54,
+      "8ab872501dbb7b7f787ae46b5af687c1c88fc66050773789115f600293fb5297"
+     ],
+     "plaster": [
+      1586,
+      "a072afd1ea71087b282df19b4a74c86579f6258c542b4a0a19c35102a77b9b10"
+     ],
+     "basalt": [
+      384,
+      "8ae35c8b5eb2bf0f1bc96fd8705f2feabea2edd1bac5fac6889c75a826ef5def"
+     ],
+     "ivory": [
+      13903,
+      "71500e7be7606b72c3bb8566c292b08ff242db7cd64a8e61cd3f88e136804ed0"
+     ],
+     "ashlar": [
+      1292,
+      "7809e07b31c3f6686b41af6f3eb559df6d3926345884428ff87fe2cadaad15ac"
+     ],
+     "splash": [
+      167,
+      "497c134849dcab07c7a615d1712a7b7b4dbfbbeb9d92098fe305ab3cee8c6ca1"
+     ],
+     "bronze": [
+      29666,
+      "050896a620901d4d7bfdaea355fd2013bfc549c7ec3ee51e5cbbdcdd14fbe6d9"
+     ],
+     "madder": [
+      456,
+      "4e91ebc536587eaba71237a16ae3ba911efe61637668896bb6a9b7b21df6025c"
+     ],
+     "amber": [
+      192,
+      "a5db768d6ec69fe072648bba75a68cd2657d961e1a7339e7ca76699ef767c8d8"
+     ],
+     "oldstone": [
+      146,
+      "1c3135520e212503d5f6543508e07a2c21d06d25aa00dbbef367013b2c125415"
+     ],
+     "brick": [
+      172,
+      "350564c01d131a2256899a4ce1571b33c8de0ed600c6190cabce56efa7c62ed3"
+     ],
+     "smoked": [
+      1807,
+      "1ac6df033649adee8fa376286de97b2e77359d1efc313b160821db89aa7013d1"
+     ]
+    }
+   },
+   "diff": {
+    "freestone": [
+     [
+      3850,
+      "bddb0f108ef07c4ad85a3bdd1c4953eccedf4a66ac6db75cecefdf92fbd5219d"
+     ],
+     [
+      9969,
+      "b2aedd753278bbb4e266428c077ea080a6c237bd45ba0d4d41e1f63e1f590e4f"
+     ]
+    ],
+    "flags": [
+     [
+      6119,
+      "91acf72d4134bbfc972fd410c2fe6b1dc7cb7aec63df40f0100084d80a20ffc1"
+     ],
+     null
+    ]
+   }
+  }
+ }
+}

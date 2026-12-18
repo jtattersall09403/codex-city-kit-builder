@@ -77,6 +77,53 @@ class TestSurfaceBake(unittest.TestCase):
         payload=fixture(value,'DXT5' if normal or cutout else 'DXT1',cutout and not self.lost)
         (self.dds.out/name).write_bytes(payload[:-1] if normal and self.fail else payload)
 
+    def transfer(self,keys=('oak','leafcards','silt'),**kw):
+        with patch.object(bake,'_read_tools',return_value=(self.dds.finish,self.version)):
+            return bake.verify(keys,directory=self.dds.out,**kw)
+
+    def test_transfer_verified_and_read_only(self):
+        grid=bake.ensure(['oak','leafcards'])
+        self.calls.clear()
+        def snapshot():
+            return {p:(p.stat().st_mtime_ns,p.read_bytes()) for p in Path('.').rglob('*') if p.is_file()}
+        before=snapshot()
+        hashes={k:m['sha256'] for item in grid['materials'].values() for k,m in item['maps'].items()}
+        self.assertEqual(self.transfer(staged=(hashes,hashes)),{'verified':2,'dds':4})
+        with self.assertRaisesRegex(ValueError,'leafcards_n.dds differs in staging'):
+            self.transfer(staged=(hashes,dict(hashes,**{'leafcards_n.dds':'wrong'})))
+        self.assertEqual(snapshot(),before)
+        self.assertFalse(self.calls)
+
+    def test_transfer_missing_or_damaged_records(self):
+        self.assertFalse(bake.CACHE.exists())
+        with self.assertRaisesRegex(ValueError,'2 of 2') as error:self.transfer()
+        self.assertIn('python src/surface_bake.py leafcards oak',str(error.exception))
+        self.assertFalse(bake.CACHE.exists())
+        bake.ensure('oak')
+        (bake.CACHE/'oak.json').write_text('bad')
+        with self.assertRaisesRegex(ValueError,'missing or damaged'):self.transfer('oak')
+        with self.assertRaises(ValueError):self.transfer('../oak')
+
+    def test_transfer_detects_same_length_tamper_and_upstream_changes(self):
+        bake.ensure(['oak','leafcards'])
+        for target in ('oak_n.dds','oak.dds'):
+            p=self.dds.out/target
+            raw=p.read_bytes()
+            p.write_bytes(raw[:-1]+bytes([raw[-1]^1]))
+            with self.assertRaisesRegex(ValueError,target+' missing or changed'):self.transfer()
+            p.write_bytes(raw)
+        self.version['refiner']='changed'
+        with self.assertRaisesRegex(ValueError,'2 of 2'):self.transfer()
+        self.version['refiner']='cpp1'
+        Image.new('L',(8,8),99).save('materials/oak_r.png')
+        with self.assertRaisesRegex(ValueError,'oak .native channels changed'):self.transfer()
+        Image.new('L',(8,8),123).save('materials/oak_r.png')
+        self.dds.finish.profiles['oak']=self.dds.finish.profiles['oak']._replace(gloss=25)
+        with self.assertRaisesRegex(ValueError,'oak_n.dds recipe changed'):self.transfer()
+        Image.new('L',(8,8),0).save('materials/leafcards_a.png')
+        with self.assertRaisesRegex(ValueError,'2 of 2'):self.transfer()
+
+
     def test_reuse_and_coverage_upgrade(self):
         first=bake.ensure(['oak','silt','oak'],audit=False)
         self.assertIn('silt',first['skipped'])

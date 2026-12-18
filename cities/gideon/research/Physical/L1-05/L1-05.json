@@ -1,27 +1,358 @@
 {
- "authority": "Measurement only. No change of score, acceptance, tested status or scope.",
- "changedInputs": {
-  "src/worked.py": "17d914c87b15a1e752fed7730cbc45ed84cd84e6d99cb8063bff6f2a3692028e"
+ "authority": "Measurements only. No acceptance, score or gameplay claim. These are selected physical probes.",
+ "changedTimberMetrics": {
+  "Deck": {
+   "cedar": {
+    "after": [
+     209,
+     "0b479769618e1cd5911de5b4465e282603cbe7c5d46991081b1c1f444a50e590"
+    ],
+    "before": [
+     209,
+     "77bc505548cb841e2ed88837eaba9e9ac13c7634b868096c90baf1d684bdcd2f"
+    ],
+    "newMetrics": {
+     "folds": 0,
+     "minNormalDot": 0.728986833110028,
+     "outOfScale": 0,
+     "over2": 0,
+     "uvAnisotropyMax": 1.2164898783642029
+    },
+    "normal": [
+     624,
+     34.76225453883974
+    ],
+    "oldMetrics": {
+     "folds": 0,
+     "minNormalDot": 0.8080627187556237,
+     "outOfScale": 10,
+     "over2": 0,
+     "uvAnisotropyMax": 1.75835288016004
+    },
+    "position": [
+     300,
+     0.22589631942567395
+    ],
+    "uv": [
+     108,
+     4.249677695333958
+    ]
+   },
+   "endgrain": {
+    "after": [
+     152,
+     "8cf42f9851ef7d4d431c1bad8a22fe379d7146c638c355c949ead46dccb033c6"
+    ],
+    "before": [
+     152,
+     "85e37dd2ffa07ecf11a62f0f87f1f85aeb16ba6251e6431296e1a25cba1748a7"
+    ],
+    "newMetrics": {
+     "folds": 0,
+     "minNormalDot": 0.995129865000768,
+     "outOfScale": 0,
+     "over2": 0,
+     "uvAnisotropyMax": 1.320567399523158
+    },
+    "normal": [
+     288,
+     0.05085992731833261
+    ],
+    "oldMetrics": {
+     "folds": 0,
+     "minNormalDot": 0.9951566926072237,
+     "outOfScale": 0,
+     "over2": 0,
+     "uvAnisotropyMax": 1.2990147572365869
+    },
+    "position": [
+     96,
+     0.22589631942567395
+    ],
+    "uv": [
+     0,
+     0.0
+    ]
+   },
+   "oak": {
+    "after": [
+     346,
+     "b8f0e66b70d4f7e5bd15db5f533e450b90700b65ba5ab6ae7bca3e7b1f9eae02"
+    ],
+    "before": [
+     346,
+     "d4e93359f856009eb156a93fb5116ef1d70cada9580412eea9ac3bab233b0005"
+    ],
+    "newMetrics": {
+     "folds": 0,
+     "minNormalDot": 0.8200641929349463,
+     "outOfScale": 0,
+     "over2": 0,
+     "uvAnisotropyMax": 1.175355182495363
+    },
+    "normal": [
+     821,
+     29.64373706845732
+    ],
+    "oldMetrics": {
+     "folds": 0,
+     "minNormalDot": 0.8200641929349463,
+     "outOfScale": 19,
+     "over2": 8,
+     "uvAnisotropyMax": 2.8339472211331294
+    },
+    "position": [
+     285,
+     0.3087381149538676
+    ],
+    "uv": [
+     94,
+     14.675073027610779
+    ]
+   }
+  },
+  "Home21": {
+   "oak": {
+    "after": [
+     129,
+     "e99e3561f3752d01458be49cc5de3aa162fd1b44213bf058c0e3cb8fad5e4bdb"
+    ],
+    "before": [
+     129,
+     "d350e724c544d1502b227a3ec68e2c7ff3a4e69a9ed168336dcd831739b856b5"
+    ],
+    "newMetrics": {
+     "folds": 0,
+     "minNormalDot": 0.8793139220989641,
+     "outOfScale": 48,
+     "over2": 41,
+     "uvAnisotropyMax": 25.54803905372411
+    },
+    "normal": [
+     142,
+     26.404712034324334
+    ],
+    "oldMetrics": {
+     "folds": 0,
+     "minNormalDot": 0.8793139220989641,
+     "outOfScale": 49,
+     "over2": 41,
+     "uvAnisotropyMax": 25.54803905372411
+    },
+    "position": [
+     36,
+     0.1288554424986184
+    ],
+    "uv": [
+     16,
+     3.9738017320632935
+    ]
+   }
+  },
+  "Post": {
+   "oak": {
+    "after": [
+     56,
+     "b0c4bc2c395d421e8df50d495755c8a8efd18521f4c03b04c559de6c3c298b2c"
+    ],
+    "before": [
+     56,
+     "7c90bd14c679a199577714899ae47bf285297db7e4d84fc2104412eb4ed98ae3"
+    ],
+    "newMetrics": {
+     "folds": 0,
+     "minNormalDot": 0.8289318744496819,
+     "outOfScale": 0,
+     "over2": 0,
+     "uvAnisotropyMax": 1.2393368274960144
+    },
+    "normal": [
+     139,
+     28.668453361110878
+    ],
+    "oldMetrics": {
+     "folds": 0,
+     "minNormalDot": 0.8457384426907253,
+     "outOfScale": 3,
+     "over2": 1,
+     "uvAnisotropyMax": 2.343917545834382
+    },
+    "position": [
+     48,
+     0.05505635658299947
+    ],
+    "uv": [
+     16,
+     7.439209818840027
+    ]
+   }
+  }
  },
- "context": {
-  "archivedSHA256": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
-  "cases": 56,
-  "currentSHA256": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
-  "finishControls": 8,
-  "olderInputsSHA256": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
-  "probeSHA256": "c9a853e5475a6035a7f2cba416cf8cc606bfd3702eb2d52d20d9af3acb23ef59"
+ "companionProbeSHA256": {
+  "bearing151.py": "4983093d131835d2825d4041aab497b3bb93503c313085c476458d9fd18eec29",
+  "check.py": "387110a510f4a2354c281c76075005e49b899e4f139889261b1f2aa8ff3a76cc",
+  "diagnostics.py": "e5e5a8094d870a3cdb1e1df0b572621d668f28f2269110db4448ee7eb82464be",
+  "equiv.py": "c9a853e5475a6035a7f2cba416cf8cc606bfd3702eb2d52d20d9af3acb23ef59",
+  "fixture.py": "d190124aa94e163d04084afa8ff042cec1621dfd7efcb180840cdb24f9f80a0e",
+  "incidental.py": "e845774b707d5e0586c0e6b5e671a5b5590249f32b43fb5a75408953d4c96d25",
+  "light151.py": "47b3744562d185ada08570a3c66bef19ed4cc61685263a7879b9daef639ddbd5",
+  "outlines.py": "49dcf31a45ff3d53900e2cd7248a7a955c00e1918dec40d6f34d47cd11c95c12",
+  "package151.py": "d273e90f467b173cb97b85ed865be2727ecd058e1406b379958d6b8160b15731",
+  "paired.py": "7932f1b847cffc564e79cf6a01404fc6149fd8b4b46da172e7a8f6ecab50ebb9",
+  "probe.py": "e9ac5d6cf95a21acb3c2bb548c2d13aeb9a9c8ff9a7055b2e5f4c17feb5aa710"
+ },
+ "croppedInput": {
+  "gameSeat": [
+   {
+    "cedar": {
+     "archived": [
+      128,
+      "3a05da87964b5b9253aa3a65547a3866e1cc937ad23fc33c2f8dee48d4bb5ff0"
+     ],
+     "live": [
+      128,
+      "3a05da87964b5b9253aa3a65547a3866e1cc937ad23fc33c2f8dee48d4bb5ff0"
+     ]
+    },
+    "freestone": {
+     "archived": [
+      80,
+      "1b2994e3719d494cf6ef53fb3cb0c860ac399a813908932714fed44ad91c53d0"
+     ],
+     "live": [
+      80,
+      "1b2994e3719d494cf6ef53fb3cb0c860ac399a813908932714fed44ad91c53d0"
+     ]
+    },
+    "oak": {
+     "archived": [
+      199,
+      "fe421da5977b8b7c6c6e10d5843a458dc519a18ab2fbd6de28e7313893fcbe1e"
+     ],
+     "live": [
+      199,
+      "fe421da5977b8b7c6c6e10d5843a458dc519a18ab2fbd6de28e7313893fcbe1e"
+     ]
+    }
+   },
+   {
+    "cedar": {
+     "archived": [
+      128,
+      "3a05da87964b5b9253aa3a65547a3866e1cc937ad23fc33c2f8dee48d4bb5ff0"
+     ],
+     "live": [
+      128,
+      "3a05da87964b5b9253aa3a65547a3866e1cc937ad23fc33c2f8dee48d4bb5ff0"
+     ]
+    },
+    "freestone": {
+     "archived": [
+      80,
+      "1b2994e3719d494cf6ef53fb3cb0c860ac399a813908932714fed44ad91c53d0"
+     ],
+     "live": [
+      80,
+      "1b2994e3719d494cf6ef53fb3cb0c860ac399a813908932714fed44ad91c53d0"
+     ]
+    },
+    "oak": {
+     "archived": [
+      199,
+      "fe421da5977b8b7c6c6e10d5843a458dc519a18ab2fbd6de28e7313893fcbe1e"
+     ],
+     "live": [
+      199,
+      "38b15c6611d7911363f12a0466d6bd18343a0577342c8a34bdcd3ef098d001a5"
+     ]
+    }
+   }
+  ],
+  "sourceSeat": [
+   {
+    "cedar": {
+     "archived": [
+      298,
+      "b59967cc5ac0521b8137505dad4f5e2f1b3b85b8e13a3ee2f7d93fe6a860bf20"
+     ],
+     "live": [
+      298,
+      "b59967cc5ac0521b8137505dad4f5e2f1b3b85b8e13a3ee2f7d93fe6a860bf20"
+     ]
+    },
+    "freestone": {
+     "archived": [
+      736,
+      "f76743ba103545347ac2b702ff0d6e576cb5849df8f51d149fd4c0688fc39480"
+     ],
+     "live": [
+      736,
+      "f76743ba103545347ac2b702ff0d6e576cb5849df8f51d149fd4c0688fc39480"
+     ]
+    },
+    "oak": {
+     "archived": [
+      673,
+      "995b7356eccff3642bd1a0953d6a140d83fe9857ebae7b043172bf5444c704b3"
+     ],
+     "live": [
+      673,
+      "995b7356eccff3642bd1a0953d6a140d83fe9857ebae7b043172bf5444c704b3"
+     ]
+    }
+   },
+   {
+    "cedar": {
+     "archived": [
+      298,
+      "b59967cc5ac0521b8137505dad4f5e2f1b3b85b8e13a3ee2f7d93fe6a860bf20"
+     ],
+     "live": [
+      298,
+      "b59967cc5ac0521b8137505dad4f5e2f1b3b85b8e13a3ee2f7d93fe6a860bf20"
+     ]
+    },
+    "freestone": {
+     "archived": [
+      736,
+      "f76743ba103545347ac2b702ff0d6e576cb5849df8f51d149fd4c0688fc39480"
+     ],
+     "live": [
+      736,
+      "f76743ba103545347ac2b702ff0d6e576cb5849df8f51d149fd4c0688fc39480"
+     ]
+    },
+    "oak": {
+     "archived": [
+      673,
+      "995b7356eccff3642bd1a0953d6a140d83fe9857ebae7b043172bf5444c704b3"
+     ],
+     "live": [
+      673,
+      "995b7356eccff3642bd1a0953d6a140d83fe9857ebae7b043172bf5444c704b3"
+     ]
+    }
+   }
+  ]
  },
  "currentInputs": {
   "src/carpenter.py": "b8fdea9a7f12a6dd0bca0e5d546c2dcb72466fd52d63e7e9cc1e01fdf3b7f4a4",
   "src/relief.py": "a0ba5fb444ba2384fe0ecdbbff90f8f31c247ff95ca0c350920ca97595ab0241",
   "src/seat.py": "32686e28e18258a35c1eedf34de9a413d976fd92cddf9fca6faf347e6b3ab3ac",
-  "src/worked.py": "17d914c87b15a1e752fed7730cbc45ed84cd84e6d99cb8063bff6f2a3692028e"
+  "src/worked.py": "5c373ad81b35e8a3ed677d9efa32e1f0dd7f80f98ba6b31164611b5221e35826"
+ },
+ "directChange": {
+  "src/worked.py": [
+   "17d914c87b15a1e752fed7730cbc45ed84cd84e6d99cb8063bff6f2a3692028e",
+   "5c373ad81b35e8a3ed677d9efa32e1f0dd7f80f98ba6b31164611b5221e35826"
+  ]
  },
  "family": "L1-05",
- "matchingOutputs": {
+ "fixture": {
   "Counter:game:0": {
+   "changed": {},
    "fit": "b13f4843d372ef95be912c77afeffeae9568735e7c58567495ed099dc309da21",
-   "groups": {
+   "identical": {
     "endgrain": [
      72,
      "81b8bf55cc9ea59b4947f2cac1d004a8366b34727949ce5c138ac3ba28d0e879"
@@ -33,8 +364,9 @@
    }
   },
   "Counter:game:1": {
+   "changed": {},
    "fit": "b13f4843d372ef95be912c77afeffeae9568735e7c58567495ed099dc309da21",
-   "groups": {
+   "identical": {
     "endgrain": [
      20,
      "541fe6674be23de45692106006239f3a7f13dffd5c333f7113400f82884a7358"
@@ -46,8 +378,9 @@
    }
   },
   "Counter:source:0": {
+   "changed": {},
    "fit": "b13f4843d372ef95be912c77afeffeae9568735e7c58567495ed099dc309da21",
-   "groups": {
+   "identical": {
     "endgrain": [
      104,
      "fd1a9342acaaa7fc0e246b381bc0647ebd1176eb1530766dfea7b9a1157074fc"
@@ -59,8 +392,9 @@
    }
   },
   "Counter:source:1": {
+   "changed": {},
    "fit": "b13f4843d372ef95be912c77afeffeae9568735e7c58567495ed099dc309da21",
-   "groups": {
+   "identical": {
     "endgrain": [
      20,
      "541fe6674be23de45692106006239f3a7f13dffd5c333f7113400f82884a7358"
@@ -72,25 +406,45 @@
    }
   },
   "Deck:game:0": {
-   "fit": "783bf7fefafc322623c67d3602db400504b8f4b9690493ecd768a5958fbdff8d",
-   "groups": {
+   "changed": {
     "cedar": [
-     209,
-     "77bc505548cb841e2ed88837eaba9e9ac13c7634b868096c90baf1d684bdcd2f"
+     [
+      209,
+      "77bc505548cb841e2ed88837eaba9e9ac13c7634b868096c90baf1d684bdcd2f"
+     ],
+     [
+      209,
+      "0b479769618e1cd5911de5b4465e282603cbe7c5d46991081b1c1f444a50e590"
+     ]
     ],
     "endgrain": [
-     152,
-     "85e37dd2ffa07ecf11a62f0f87f1f85aeb16ba6251e6431296e1a25cba1748a7"
+     [
+      152,
+      "85e37dd2ffa07ecf11a62f0f87f1f85aeb16ba6251e6431296e1a25cba1748a7"
+     ],
+     [
+      152,
+      "8cf42f9851ef7d4d431c1bad8a22fe379d7146c638c355c949ead46dccb033c6"
+     ]
     ],
     "oak": [
-     346,
-     "d4e93359f856009eb156a93fb5116ef1d70cada9580412eea9ac3bab233b0005"
+     [
+      346,
+      "d4e93359f856009eb156a93fb5116ef1d70cada9580412eea9ac3bab233b0005"
+     ],
+     [
+      346,
+      "b8f0e66b70d4f7e5bd15db5f533e450b90700b65ba5ab6ae7bca3e7b1f9eae02"
+     ]
     ]
-   }
+   },
+   "fit": "783bf7fefafc322623c67d3602db400504b8f4b9690493ecd768a5958fbdff8d",
+   "identical": {}
   },
   "Deck:game:1": {
+   "changed": {},
    "fit": "783bf7fefafc322623c67d3602db400504b8f4b9690493ecd768a5958fbdff8d",
-   "groups": {
+   "identical": {
     "cedar": [
      64,
      "6931974475c4c664e3ac77f588a4ff6de7f90a25dcd4c96b1ce89c81f85911f9"
@@ -106,8 +460,9 @@
    }
   },
   "Deck:source:0": {
+   "changed": {},
    "fit": "783bf7fefafc322623c67d3602db400504b8f4b9690493ecd768a5958fbdff8d",
-   "groups": {
+   "identical": {
     "cedar": [
      7299,
      "925e0f60928d4cb522158311c3df012e0b0488b62be4d8cde3fdc177cf86b201"
@@ -123,8 +478,9 @@
    }
   },
   "Deck:source:1": {
+   "changed": {},
    "fit": "783bf7fefafc322623c67d3602db400504b8f4b9690493ecd768a5958fbdff8d",
-   "groups": {
+   "identical": {
     "cedar": [
      64,
      "6931974475c4c664e3ac77f588a4ff6de7f90a25dcd4c96b1ce89c81f85911f9"
@@ -140,8 +496,20 @@
    }
   },
   "Home21:game:0": {
+   "changed": {
+    "oak": [
+     [
+      129,
+      "d350e724c544d1502b227a3ec68e2c7ff3a4e69a9ed168336dcd831739b856b5"
+     ],
+     [
+      129,
+      "e99e3561f3752d01458be49cc5de3aa162fd1b44213bf058c0e3cb8fad5e4bdb"
+     ]
+    ]
+   },
    "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
-   "groups": {
+   "identical": {
     "cedar": [
      8,
      "a2554b9869e2000a41f01f33ef1a4e73244f06d5a8070cd77e432d6a9f390742"
@@ -154,10 +522,6 @@
      384,
      "1d83609baa08ea1adea6a9b8b542e668b3cef3cdfb4cdedaea12caa683319855"
     ],
-    "oak": [
-     129,
-     "d350e724c544d1502b227a3ec68e2c7ff3a4e69a9ed168336dcd831739b856b5"
-    ],
     "patina": [
      160,
      "b9281d3d039dc97697743ebf1ad84881154e68eea9c9f698d0a9615e4126219e"
@@ -165,8 +529,9 @@
    }
   },
   "Home21:game:1": {
+   "changed": {},
    "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
-   "groups": {
+   "identical": {
     "cedar": [
      8,
      "acdc7f264bf5b09c7e743569943bd837a10a3445d2854eff2ca4da1cb388e007"
@@ -186,8 +551,9 @@
    }
   },
   "Home21:source:0": {
+   "changed": {},
    "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
-   "groups": {
+   "identical": {
     "cedar": [
      168,
      "9eb6cfd845907c1cdd4b259e7274c1dad483857fe43bfc05571e4bfa98bafff5"
@@ -211,8 +577,9 @@
    }
   },
   "Home21:source:1": {
+   "changed": {},
    "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
-   "groups": {
+   "identical": {
     "cedar": [
      8,
      "acdc7f264bf5b09c7e743569943bd837a10a3445d2854eff2ca4da1cb388e007"
@@ -232,21 +599,30 @@
    }
   },
   "Post:game:0": {
+   "changed": {
+    "oak": [
+     [
+      56,
+      "7c90bd14c679a199577714899ae47bf285297db7e4d84fc2104412eb4ed98ae3"
+     ],
+     [
+      56,
+      "b0c4bc2c395d421e8df50d495755c8a8efd18521f4c03b04c559de6c3c298b2c"
+     ]
+    ]
+   },
    "fit": "9886a9fcafcdee2a63a35e63d2f293889d51cf548c256ecb06a077004be2cdc8",
-   "groups": {
+   "identical": {
     "endgrain": [
      4,
      "9f7463980f68caae022140ac9a0519d1fead3f901fc4ea5d4c7b691943ab9fb4"
-    ],
-    "oak": [
-     56,
-     "7c90bd14c679a199577714899ae47bf285297db7e4d84fc2104412eb4ed98ae3"
     ]
    }
   },
   "Post:game:1": {
+   "changed": {},
    "fit": "9886a9fcafcdee2a63a35e63d2f293889d51cf548c256ecb06a077004be2cdc8",
-   "groups": {
+   "identical": {
     "endgrain": [
      4,
      "c45b297f4cda92ff25fea391820abdf87c708a8394c67dc0748ec60b24096a80"
@@ -258,8 +634,9 @@
    }
   },
   "Post:source:0": {
+   "changed": {},
    "fit": "9886a9fcafcdee2a63a35e63d2f293889d51cf548c256ecb06a077004be2cdc8",
-   "groups": {
+   "identical": {
     "endgrain": [
      28,
      "b5eb73467af3358bcb1a0f6a662b2cecb03435a00678bd1768b2315fe0aa7a30"
@@ -271,8 +648,9 @@
    }
   },
   "Post:source:1": {
+   "changed": {},
    "fit": "9886a9fcafcdee2a63a35e63d2f293889d51cf548c256ecb06a077004be2cdc8",
-   "groups": {
+   "identical": {
     "endgrain": [
      4,
      "c45b297f4cda92ff25fea391820abdf87c708a8394c67dc0748ec60b24096a80"
@@ -284,8 +662,104 @@
    }
   }
  },
- "method": "Repeated the reviewed check142 fixture in separate Python processes on the frozen source and with the reviewed worked.py, fabric.py, finish.py, kit.py and fittings.py restored. Full packed material buffers and serialized hull/socket hashes match on every cut in all three reports. The eight specular mask and response controls also match. The long exposed roof timber branch is outside this check.",
- "priorReplaysRetained": [],
+ "fixtureSHA256": {
+  "cordsame.json": "03a2613cc05b092515920e3bde41ca985d618b0958376cd2893c1a5cbf75f272",
+  "gameSeat.npz": "4eda80e8a43709ae84af3fe9ac3550a02fa481ce55e2ee10a8015a19ca48dd99",
+  "logs/after142.json": "eb53027ab1bc7ad600f3fe1bdcf1e661afe2d37c033937cef729f8adbc6f8fa4",
+  "logs/afterControl.json": "f564bba92f7c294b5c6d5b1b7a348e8cc0537e38c35355a568b479f47da94fff",
+  "logs/afterCuts.json": "92170431d9ced85350370f9edc7a85a03094399f7f16b1efdfac6d2b7977a0a3",
+  "logs/incidental.json": "997e606bc563acc9d19fab4f38dd26af89da3960a577f5cf4a42fc1cc9b235c1",
+  "logs/latest142.json": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
+  "logs/latestControl.json": "96e435e2c8495b27ca91a87d2ec01e08ada28fc8cd0928c8141a6957ef486e81",
+  "logs/latestCuts.json": "69bb3cb8aa143380ec3cd4a6784dc8676524f9f2ecdfa0b377999923f0f78baf",
+  "logs/light.json": "652a54096829e74f5a5c552fe0388c8c26dfff0f0ff81864d09663fc400dfcb9",
+  "logs/outline.json": "1b4dc95c3492d96642d84557b68a7cedc5aaae4b6ce44838419ddf35f35a439e",
+  "logs/quantified.json": "833bdbd8dfc8fcb6e93dcb1790d753f1ce311651bf7294caa2faa55b1ba8c7ae",
+  "logs/seat.json": "4fdf37cda91f93079d1e576cacea23679e8b5c65471e979c3e5714abdad802c6",
+  "sourceSeat.npz": "ac2cb44a904786a1bbb7abdc2ce4796e67e2d4c87bdfa00cfc89fff622f18cb1",
+  "work-snapshot.json": "226e1b42cf63d440f89e06c1de6742c7dec7f8e8a961b4985f63fb0a8bf659df"
+ },
+ "frames": {
+  "logs/SmithyShopGrey.png": "28c27afff4a21730fbc801d640a931c7cba3985858c05eb801485a8e15e16f0f",
+  "logs/SmithyShopLow.png": "dfe8083b974ebd547855ecfd0d39ebd950802d2a23fea2e3b86b251024053ac5",
+  "logs/SmithyShopRake.png": "f45af9f2a2b9c7149338e2919a71443963a135e1f256b5ffe9b6b30976d274c8"
+ },
+ "method": "Compare the earlier replay and the same probes with only the timber profile changed. Each pair records triangle count and SHA-256 over packed float32 xyz, normals and UV. Matching groups list one value for both samples. The fit digest covers hulls and sockets on each side. Material aliases are applied on registry builds.",
+ "notes": "Counter matches. Deck, Home21, Post and one cropped oak support group change. The original one millimetre bearing grids reproduce every signed depth sample. Reported mm values give min, 1st, 5th, median, 95th, 99th and max. Grey images use the full fitted shop.",
+ "outline": {
+  "SmithyShop": {
+   "Grey": {
+    "afterFar": {
+     "IoU": 0.99337,
+     "P99px": 0.0,
+     "changedBoundaryPixels": 2056,
+     "maxPx": 15.0,
+     "pixelMAE": 9.593967261904762
+    },
+    "beforeAfter": {
+     "IoU": 1.0,
+     "P99px": 0.0,
+     "changedBoundaryPixels": 0,
+     "maxPx": 0.0,
+     "pixelMAE": 0.21825
+    },
+    "beforeFar": {
+     "IoU": 0.99337,
+     "P99px": 0.0,
+     "changedBoundaryPixels": 2056,
+     "maxPx": 15.0,
+     "pixelMAE": 9.622550595238096
+    }
+   },
+   "Low": {
+    "afterFar": {
+     "IoU": 0.98571,
+     "P99px": 0.0,
+     "changedBoundaryPixels": 4115,
+     "maxPx": 55.44366510251645,
+     "pixelMAE": 8.352434523809524
+    },
+    "beforeAfter": {
+     "IoU": 1.0,
+     "P99px": 0.0,
+     "changedBoundaryPixels": 0,
+     "maxPx": 0.0,
+     "pixelMAE": 0.07358035714285714
+    },
+    "beforeFar": {
+     "IoU": 0.98571,
+     "P99px": 0.0,
+     "changedBoundaryPixels": 4115,
+     "maxPx": 55.44366510251645,
+     "pixelMAE": 8.366830357142858
+    }
+   },
+   "Rake": {
+    "afterFar": {
+     "IoU": 0.99337,
+     "P99px": 0.0,
+     "changedBoundaryPixels": 2056,
+     "maxPx": 15.0,
+     "pixelMAE": 8.342053571428572
+    },
+    "beforeAfter": {
+     "IoU": 1.0,
+     "P99px": 0.0,
+     "changedBoundaryPixels": 0,
+     "maxPx": 0.0,
+     "pixelMAE": 0.04295535714285714
+    },
+    "beforeFar": {
+     "IoU": 0.99337,
+     "P99px": 0.0,
+     "changedBoundaryPixels": 2056,
+     "maxPx": 15.0,
+     "pixelMAE": 8.343026785714287
+    }
+   }
+  }
+ },
+ "outlineMethod": "Fixed 800 by 420 first-hit perspective frames. Left is prior near, middle revised near, right revised distant at the same lens. Figures marked 7x repeat the comparison from seven times the eye distance. Lighting is a grey directional diagnostic.",
  "reviewReceipt": "fd8ca76bee6ee730c9a2d2a40904586ea2be404cfbb191c01ffa49ab639816f8",
  "reviewedInputs": {
   "src/carpenter.py": "b8fdea9a7f12a6dd0bca0e5d546c2dcb72466fd52d63e7e9cc1e01fdf3b7f4a4",
@@ -293,6 +767,155 @@
   "src/seat.py": "32686e28e18258a35c1eedf34de9a413d976fd92cddf9fca6faf347e6b3ab3ac",
   "src/worked.py": "70334363c901f02154a6468a70b9af960f636a5476636ba79ebb305c09ab0767"
  },
+ "sampledRegistryPositions": {
+  "fixtures": 544,
+  "sha": "d305fb0e101f45415a46f729b4dfad5e833da7622cf08aac7153c6a2da7b635d"
+ },
  "scope": "baa6520db8a837464481dc8bb51bab88e3ec6b737fa524a7aa08cde7099fa9e2",
- "snapshotManifest": "d94a96cefa475325c4e5a1ffefd57b7c9330cf39bcd1c37bcb7d070b2920439c"
+ "snapshotSHA256": "a380a3398a08962b8f4df3353d7769103dc278f07d6c6225cb8c263914acde6e",
+ "support": {
+  "after": {
+   "front gap": {
+    "deltaSHA256": "aa86be8bb4f750aea7bc18fe3b3964933d4aa6afd552b9dfa242ff9e7e76668a",
+    "mm": [
+     19.614578247070312,
+     19.72392288208008,
+     19.88529176712036,
+     20.69741439819336,
+     21.574438095092773,
+     21.6719322013855,
+     21.73757553100586
+    ],
+    "negative": 0,
+    "samples": 1558,
+    "valid": 1558
+   },
+   "seat": {
+    "deltaSHA256": "3dfd01438e97b9dad0256992e554996659aba101d0d404af1b7178a9c03b25e6",
+    "mm": [
+     2.250552177429199,
+     4.11401629447937,
+     7.491475343704224,
+     9.431242942810059,
+     11.089054012298584,
+     11.266760997772217,
+     11.577010154724121
+    ],
+    "negative": 0,
+    "samples": 52312,
+    "valid": 52312
+   },
+   "setbackMM": {
+    "0.939": -2.220446049250313e-13,
+    "1.044": -1.000000000000112,
+    "1.049": 1.9999999999997797,
+    "1.051": 3.9999999999997815
+   },
+   "to stone": {
+    "deltaSHA256": "4b93cb3182a2b5a39937061996817dff1121831e1da6f31011330c70e1c3c3c1",
+    "mm": [
+     54.155887603759766,
+     55.61274337768555,
+     56.16831970214844,
+     57.64234161376953,
+     58.60954666137695,
+     58.869300842285156,
+     59.38666915893555
+    ],
+    "negative": 0,
+    "samples": 43761,
+    "valid": 43761
+   }
+  },
+  "before": {
+   "front gap": {
+    "deltaSHA256": "aa86be8bb4f750aea7bc18fe3b3964933d4aa6afd552b9dfa242ff9e7e76668a",
+    "mm": [
+     19.614578247070312,
+     19.72392288208008,
+     19.88529176712036,
+     20.69741439819336,
+     21.574438095092773,
+     21.6719322013855,
+     21.73757553100586
+    ],
+    "negative": 0,
+    "samples": 1558,
+    "valid": 1558
+   },
+   "seat": {
+    "deltaSHA256": "3dfd01438e97b9dad0256992e554996659aba101d0d404af1b7178a9c03b25e6",
+    "mm": [
+     2.250552177429199,
+     4.11401629447937,
+     7.491475343704224,
+     9.431242942810059,
+     11.089054012298584,
+     11.266760997772217,
+     11.577010154724121
+    ],
+    "negative": 0,
+    "samples": 52312,
+    "valid": 52312
+   },
+   "setbackMM": {
+    "0.939": -2.220446049250313e-13,
+    "1.044": -1.000000000000112,
+    "1.049": 1.9999999999997797,
+    "1.051": 3.9999999999997815
+   },
+   "to stone": {
+    "deltaSHA256": "4b93cb3182a2b5a39937061996817dff1121831e1da6f31011330c70e1c3c3c1",
+    "mm": [
+     54.155887603759766,
+     55.61274337768555,
+     56.16831970214844,
+     57.64234161376953,
+     58.60954666137695,
+     58.869300842285156,
+     59.38666915893555
+    ],
+    "negative": 0,
+    "samples": 43761,
+    "valid": 43761
+   }
+  },
+  "profile": {
+   "after": [
+    199,
+    "38b15c6611d7911363f12a0466d6bd18343a0577342c8a34bdcd3ef098d001a5"
+   ],
+   "before": [
+    199,
+    "fe421da5977b8b7c6c6e10d5843a458dc519a18ab2fbd6de28e7313893fcbe1e"
+   ],
+   "newMetrics": {
+    "folds": 0,
+    "minNormalDot": 0.8510877590691762,
+    "outOfScale": 46,
+    "over2": 27,
+    "uvAnisotropyMax": 2.598931961980149
+   },
+   "normal": [
+    57,
+    21.447651801301884
+   ],
+   "oldMetrics": {
+    "folds": 0,
+    "minNormalDot": 0.8510877590691762,
+    "outOfScale": 49,
+    "over2": 29,
+    "uvAnisotropyMax": 2.598931961980149
+   },
+   "position": [
+    12,
+    0.12091953953664124
+   ],
+   "uv": [
+    8,
+    12.457190155982971
+   ]
+  }
+ },
+ "units": "Position in mm, normal rotation in degrees, UV shift in material mm. Each gives changed vertex rows and maximum. Shape uses the singular values of triangle Jacobians following half-precision UV packing. Count stretch above 2 and principal scales below 0.65 or above 1/0.65 times repeat. Folds count nonpositive vertex to geometric normal agreement."
 }

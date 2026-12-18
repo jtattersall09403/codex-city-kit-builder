@@ -279,6 +279,8 @@ def emit(key,normal,spec=None):
  for i,x in enumerate(levels):assert len(x)==max(1,(im.width>>i)//4)**2*(16 if normal or cutout else 8)
  print(name,path.stat().st_size,flush=True)
 if __name__=='__main__':
- for key in json.load(open('materials/index.json')):
-  if key!='silt':
-   for normal in [False,True]:emit(key,normal)
+ import leaf_transfer,surface_bake
+ keys=set(json.loads(Path('materials/index.json').read_bytes()))
+ if leaf_transfer.installed():
+  keys.add('leafcards')
+ surface_bake.ensure(keys)
