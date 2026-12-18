@@ -5,10 +5,16 @@ from scipy.spatial import cKDTree
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components,breadth_first_order
 from fabric import frame,site_plan
+def read(path,default):
+ # A site without this survey part (no boardwalks, no fleet, no open spaces) walks without it.
+ return json.loads(Path(path).read_text()) if Path(path).is_file() else default
+def site_goals():
+ try:return site_plan('route-goals.json')
+ except FileNotFoundError:return {}
 # Site walking goals that the layout cannot supply.
-fixed=site_plan('route-goals.json');W,E,S,N=fixed['bounds']
-site=json.load(open('survey/district.json'));city=json.load(open('atlas/city.json'))
-stream=np.memmap('atlas/city0.bin',dtype='<f4',mode='r').reshape(-1,8)
+fixed=site_goals();W,E,S,N=fixed.get('bounds',[-math.inf,math.inf,-math.inf,math.inf])
+site=read('survey/district.json',{'homes':[],'roads':{}});city=read('atlas/city.json',{'layout':[],'pieces':{}})
+stream=np.memmap('atlas/city0.bin',dtype='<f4',mode='r').reshape(-1,8) if Path('atlas/city0.bin').is_file() else np.zeros((0,8),'<f4')
 import os
 exe=Path(os.environ.get('KIT_BINARY_CACHE',Path(__file__).resolve().parents[2]/'scratch'))/'reach'
 from itertools import product
@@ -43,14 +49,15 @@ def targets():
   from watchwalk import routes as harbour_paths
   for name,points in harbour_paths().items():
    for j,p in enumerate(points):yield f'{name} station {j+1}',p
- yield 'South gate',[-3,-65,2.6]
+ # The goals that anchor each walking group come first.
+ for k,p in fixed.get('entry',[]):yield k,p
  for h in site['homes']:
   for j,(x,y,z,a) in enumerate(h['doors']):yield h['name']+(f' entrance {j+1}' if j else ''),[x+.97*math.sin(a),y-.97*math.cos(a),z]
- for k,line in {**site['roads'],**json.load(open('survey/walks.json'))}.items():
+ for k,line in {**site['roads'],**read('survey/walks.json',{})}.items():
   for i,p in enumerate(line):
    if not (W<p[0]<E and S<p[1]<N):continue
    yield f'{k} turn {i}',p
- for zone in json.load(open('survey/spaces.json'))['zones']:
+ for zone in read('survey/spaces.json',{'zones':[]})['zones']:
   if zone['kind']!='arena':yield 'Ground '+zone['name'],zone['centre']
  ledger=Path('survey/ground-dressing.json')
  if ledger.exists():
@@ -62,11 +69,12 @@ def targets():
    x,y,z,a=r['pose'];d=1.37 if r['key']=='StoneSeat' else 1.
    yield 'Station '+r['slot'],[x+d*math.sin(a),y-d*math.cos(a),z]
   for r in stations.get('reserved',[]):yield 'Station '+r['slot'],r['actor']
- for k,p in fixed['goals']:yield k,p
- piers=fixed['piers'];x0,z0=piers['goalTip']
- for i,(y,L) in enumerate(piers['rows']):
-  for x,z,k in [*piers['goals'],(x0-L,z0,'tip')]:yield f'Pier {i+1} {k}',[x,y,z]
- for b in json.load(open('survey/fleet.json')):
+ for k,p in fixed.get('goals',[]):yield k,p
+ if 'piers' in fixed:
+  piers=fixed['piers'];x0,z0=piers['goalTip']
+  for i,(y,L) in enumerate(piers['rows']):
+   for x,z,k in [*piers['goals'],(x0-L,z0,'tip')]:yield f'Pier {i+1} {k}',[x,y,z]
+ for b in read('survey/fleet.json',[]):
   if 'landing' in b:yield b['name']+' slip',b['landing']
   if 'boarding' in b:yield b['name']+' boarding',b['boarding']
   if 'door' in b:
@@ -84,10 +92,20 @@ def targets():
    for i,position in enumerate(ascent()):
     yield f'{g} tower climb {i+1}',(frame(a)@(np.array(position)*[u,v,w])+[x,y,z]).tolist()
   if k=='Strongbox':yield g+' deposit',[x+1.242*math.sin(a),y-1.242*math.cos(a),z-.534]
-  if k=='Hatch' and g=='Giovesse':yield g+' hatch',[x,y-1.334,z]
   if k=='WatchDrum':yield 'Watch ground',(frame(a)@[0,-6*v,0]+[x,y,z]).tolist();yield 'Watch interior court',[x,y,z]
-  if k in ('Stele','DucalSteps') and g=='Giovesse':yield 'Giovesse court',[x,y-3.2,z]
-  if k in ('SessionBell','WritFrame') and g=='Courthouse':yield 'Court '+k,[x,y-1.007,z]
+  for rule in pieces(k,g):
+   if 'goal' in rule:yield rule['goal'].format(group=g,key=k),[x+rule['at'][0],y+rule['at'][1],z+rule['at'][2]]
+def pieces(key,group):
+ """Site rules for a placed piece of one named group: a goal offset in world axes and an optional walking line."""
+ return [r for r in fixed.get('pieces',[]) if key in r['keys'] and group==r['group']]
+def groups():
+ """Walking groups: each starts at a goal and owns the goals its prefix or list names. The last open group takes the rest.
+ A group with graph "all" may cross the activity ring, so it is walked on the whole graph."""
+ return fixed.get('anchors') or {'City':{'at':next(iter(dict(targets())))}}
+def member(name,spec,specs):
+ owned=lambda s:name.startswith(tuple(s.get('prefix',[])) or ('\0',)) or name in s.get('goals',[])
+ if spec.get('prefix') or spec.get('goals'):return owned(spec)
+ return not any(owned(s) for s in specs.values())
 def run(vis):
  rows=grid(vis);n=len(rows);assert n>0
  v=rows[:,1:4].astype('f')
@@ -95,7 +113,8 @@ def run(vis):
  to=np.zeros(rows[-1,0]+1,'i');to[rows[:,0]]=np.arange(n)
  neighbours=rows[:,4:];p,q=np.where(neighbours>=0)
  # The sand is an activity space. Validate its own access, never use it to route through town.
- sx,sy,sr=fixed['sand'];ring=(v[:,0]-sx)**2+(v[:,1]-sy)**2<=sr**2
+ if 'sand' in fixed:sx,sy,sr=fixed['sand'];ring=(v[:,0]-sx)**2+(v[:,1]-sy)**2<=sr**2
+ else:ring=np.zeros(len(v),bool)
  valid=~(ring[p]|ring[to[neighbours[p,q]]])
  adj=csr_matrix((np.ones(len(p),'b'),(p,to[neighbours[p,q]])),shape=(n,n))
  public=csr_matrix((np.ones(valid.sum(),'b'),(p[valid],to[neighbours[p[valid],q[valid]]])),shape=(n,n))
@@ -104,17 +123,18 @@ def run(vis):
  assert len(set(keys))==len(keys)
  tree=cKDTree(v);dist,idx=tree.query(points)
  components,cl=connected_components(public,directed=True,connection='strong')
- anchors={'Watch':int(idx[keys.index('Watch ground')]),'City':int(idx[keys.index('South gate')]),'Arena':int(idx[keys.index('South gate')])}
+ specs=groups()
+ anchors={group:int(idx[keys.index(spec['at'])]) for group,spec in specs.items() if spec['at'] in keys}
  routes={}
  for group,root in anchors.items():
-  if group=='Arena':_,cl=connected_components(adj,directed=True,connection='strong')
-  graph=adj if group=='Arena' else public
+  whole=specs[group].get('graph')=='all'
+  if whole:_,cl=connected_components(adj,directed=True,connection='strong')
+  graph=adj if whole else public
   order,pre=breadth_first_order(graph,root,directed=True)
   # The transpose gives each goal's own way back to the anchor.
   _,home=breadth_first_order(graph.T.tocsr(),root,directed=True)
   for name,d,i,aim in zip(keys,dist,idx,points):
-   if (group=='Watch')!=name.startswith('Watch'):continue
-   if (group=='Arena')!=(name=='Arena floor'):continue
+   if not member(name,specs[group],specs):continue
    ok=bool(cl[i]==cl[root] and d<=.54)
    path=[]
    if ok:

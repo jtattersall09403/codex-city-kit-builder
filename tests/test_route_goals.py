@@ -48,8 +48,44 @@ class Goals(unittest.TestCase):
         # The moved quay, pier, court and bounds values stay out of the scripts.
         for name in ('headroom','navigate'):
             values={n.value for n in ast.walk(ast.parse((ROOT/'review'/(name+'.py')).read_text())) if isinstance(n,ast.Constant)}
-            for v in (85.38,91.987,17.395,10.75,308,338,8.05,'Public writs','Twyllbek','coaster'):
+            for v in (85.38,91.987,17.395,10.75,308,338,8.05,'Public writs','Twyllbek','coaster','Giovesse','Courthouse','South gate',1.334,1.007):
                 self.assertNotIn(v,values,(name,v))
+
+    def test_groups_match_the_fixed_rule(self):
+        # Gideon's anchors reproduce the former literal rule: Watch* to the watch, the arena floor to the arena, the rest to the city.
+        import navigate
+        doc=json.loads((ROOT/'cities/gideon/route-goals.json').read_text());navigate.fixed=doc
+        specs=navigate.groups()
+        self.assertEqual(list(specs),['Watch','City','Arena'])
+        for name in ('Watch ground','Watch interior court','Watch track station 2','Arena floor','South gate','Twyllbek','Giovesse court','Pier 1 tip'):
+            want='Watch' if name.startswith('Watch') else 'Arena' if name=='Arena floor' else 'City'
+            self.assertEqual([g for g,spec in specs.items() if navigate.member(name,spec,specs)],[want],name)
+
+    def test_site_piece_rules(self):
+        # A hatch of a named group gets a goal and a walking line; the same piece elsewhere is a vessel hatch.
+        import navigate,headroom
+        doc={'pieces':[{'keys':['Hatch'],'group':'Mill','goal':'{group} hatch','at':[0,-1,0],'line':'hatch','walk':[[0,-1,0],[0,-2,0]]}]}
+        navigate.fixed=doc;headroom.goals=lambda:doc
+        layout=[['Hatch',10.,5.,2.,0.,'Mill',1,1,1],['Hatch',0.,0.,1.,0.,'Barge',1,1,1]]
+        navigate.city={'layout':layout,'pieces':{}}
+        goals=dict(navigate.targets())
+        self.assertEqual(goals['Mill hatch'],[10.,4.,2.])
+        self.assertNotIn('Barge hatch',goals)
+        rows=[r for r in headroom.route_segments({'homes':[],'roads':{}},{'layout':layout}) if r[0]=='hatch']
+        self.assertEqual([(r[1],list(r[4]),list(r[5])) for r in rows],[('Mill',[10.,4.,2.],[10.,3.,2.])])
+
+    def test_bare_site(self):
+        # A city with no route goals, boardwalks, arena, fleet or open spaces still sweeps its roads and doors.
+        import navigate,headroom
+        for name in ('survey/walks.json','survey/arena.json','survey/fleet.json','survey/spaces.json'):Path(name).unlink()
+        headroom.goals=lambda:{};navigate.fixed={}
+        site={'homes':[{'name':'Inn','doors':[[0,0,1,0]]}],'roads':{'High':[[0,-10,1],[0,-3,1]]}}
+        rows=list(headroom.route_segments(site,{'layout':[]}))
+        self.assertEqual({r[0] for r in rows},{'entrance','road'})
+        navigate.site=site;navigate.city={'layout':[],'pieces':{}}
+        goals=dict(navigate.targets())
+        self.assertIn('Inn',goals);self.assertIn('High turn 0',goals)
+        self.assertEqual(navigate.groups(),{'City':{'at':'Inn'}})
 
 if __name__=='__main__':
     unittest.main()

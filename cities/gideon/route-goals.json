@@ -1,5 +1,5 @@
 {
- "units": "Metres in Gideon project coordinates. Fixed walking lines and goals that the route checks cannot derive from the layout; review/headroom.py and review/navigate.py read them.",
+ "units": "Metres in Gideon project coordinates. Fixed walking lines and goals that the route checks cannot derive from the layout; review/headroom.py and review/navigate.py read them. Every block is optional. entry: goals listed first. anchors: walking groups, each from the goal at, owning the goals its prefix or goals name; the group without either takes the rest; graph all may cross the sand. pieces: per placed piece of a named group, a goal offset at (world axes) and an optional walking line.",
  "court": {"host": "Courthouse", "climbs": [[17.395, 17.244, "Public writs"], [19.105, 18.922, "Session bell"], [21.0, 21.0, "Court entry"], [22.895, 23.078, "East bay"], [24.605, 24.756, "East return"]],
   "steps": [[-10.75, 11.3], [-10.494, 11.3], [-7.695, 12.696], [-6.35, 12.696]], "station": [-5.807, 12.696], "behind": [[17.395, -5.807, 12.696], [24.605, -5.807, 12.696]]},
  "quay": [[-85, 22, 2.61], [-85, -36, 2.61]],
@@ -7,6 +7,11 @@
   "goals": [[-85.4, 2.61, "street"], [-92.76, 1.02, "landing"]], "goalTip": [-91, 1.02]},
  "boarding": {"coaster": -0.51, "lighter": -17, "visiting twin canoe": 16},
  "goals": [["Arena floor", [-43, -40, 2.6]], ["Twyllbek", [18, -49, 2.6]], ["Garden", [22, -99, 1.74]], ["North quay", [-85.2, 21, 2.61]], ["South quay", [-85.2, -36, 2.61]]],
+ "entry": [["South gate", [-3, -65, 2.6]]],
+ "anchors": {"Watch": {"at": "Watch ground", "prefix": ["Watch"]}, "City": {"at": "South gate"}, "Arena": {"at": "South gate", "goals": ["Arena floor"], "graph": "all"}},
+ "pieces": [{"keys": ["Hatch"], "group": "Giovesse", "goal": "{group} hatch", "at": [0, -1.334, 0], "line": "hatch", "walk": [[0, -1.334, 0], [0, -2.25, 0]]},
+  {"keys": ["Stele", "DucalSteps"], "group": "Giovesse", "goal": "{group} court", "at": [0, -3.2, 0]},
+  {"keys": ["SessionBell", "WritFrame"], "group": "Courthouse", "goal": "Court {key}", "at": [0, -1.007, 0]}],
  "bounds": [-308, 287, -338, 256],
  "sand": [-43, -40, 8.05]
 }

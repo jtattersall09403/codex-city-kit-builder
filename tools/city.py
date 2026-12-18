@@ -1,4 +1,7 @@
-"""Run from any working directory. Work products live outside the authored source tree."""
+"""Run from any working directory. Work products live outside the authored source tree.
+
+Every task builds one site folder (default cities/gideon) into one work folder (default work/Gideon).
+A second city passes --site cities/NAME [--out work/NAME]: its folder supplies the site modules and data."""
 import argparse, hashlib, json, os, shutil, subprocess, sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -8,10 +11,26 @@ CACHE=WORK/'scratch'
 SITE=ROOT/'cities/gideon'
 FOLDERS=['kits/core','kits/blackwood','kits/materials','targets/skyrim-se','targets/skyrim-argonia',
          'cities/gideon','review','viewer','skills/authoring']
+def configure(site=None,out=None):
+    """Point every task at one site folder and its work folder. No arguments keeps Gideon."""
+    global SITE,OUT
+    if site is not None:
+        site=Path(site)
+        if not site.is_absolute():site=(ROOT/site) if (ROOT/site).is_dir() else ROOT/'cities'/site
+        site=site.resolve()
+        if not (site/'plan.json').is_file():raise SystemExit(f'{site} has no plan.json: not a site folder')
+        if ROOT not in site.parents:raise SystemExit(f'{site} must be a tracked folder of this repository')
+        FOLDERS[FOLDERS.index(SITE.relative_to(ROOT).as_posix())]=site.relative_to(ROOT).as_posix()
+        SITE=site
+        if out is None:out=WORK/site.name.capitalize()
+    if out is not None:OUT=Path(out).resolve()
+    return SITE,OUT
 def run(*args,where=None,**extra):
     if where is None:where=OUT
     env=dict(os.environ,OPENBLAS_NUM_THREADS='1',**extra)
     env.pop('PROJECT_SITE',None)
+    # fabric.site_plan falls back to this folder in a source checkout.
+    env['CITY_SITE']=str(SITE)
     print('+',*args,flush=True)
     subprocess.run(args,cwd=where,check=True,env=env)
 def work_images(archive):
@@ -41,8 +60,9 @@ def prepare():
         files[name]='tools/'+name
         shutil.copyfile(ROOT/files[name],OUT/'src'/name)
     (OUT/'sources.json').write_text(json.dumps(files,indent=2))
-    for src,dest in [('examples','plans'),('cities/gideon/research','Review'),('viewer/web','atlas')]:
-        shutil.copytree(ROOT/src,OUT/dest,dirs_exist_ok=True)
+    for src,dest in [(ROOT/'examples','plans'),(SITE/'research','Review'),(ROOT/'viewer/web','atlas')]:
+        # A new site may have no research archive yet.
+        if src.is_dir():shutil.copytree(src,OUT/dest,dirs_exist_ok=True)
     # Expose just the linked public images. The archive also holds local measurement logs.
     for alias,file in work_images(OUT/'Review/Physical').items():
         shutil.copyfile(file,OUT/'atlas'/alias)
@@ -192,6 +212,8 @@ def run_task(args):
         run('bash','src/transfer.sh',PACK='0' if args.modular else '1')
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--site',type=Path,help='site folder, a name under cities/ or a path (default cities/gideon)')
+    cli.add_argument('--out',type=Path,help='work folder (default work/<Site>, work/Gideon for Gideon)')
     cli.add_argument('task',choices=['prepare','plan','new-site','assets','maps','build','survey','interiors','review','transfer'])
     cli.add_argument('--input',type=Path)
     cli.add_argument('--output',type=Path)
@@ -206,4 +228,5 @@ if __name__=='__main__':
     args=cli.parse_args()
     if args.fired_roofs and args.task!='new-site':cli.error('--fired-roofs requires new-site')
     if args.modular and args.task!='transfer':cli.error('--modular requires transfer')
+    configure(args.site,args.out)
     run_task(args)
