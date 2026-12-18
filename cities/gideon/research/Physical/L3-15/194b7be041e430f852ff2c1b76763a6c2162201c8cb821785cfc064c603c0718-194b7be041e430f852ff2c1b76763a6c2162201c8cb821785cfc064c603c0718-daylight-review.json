@@ -1,0 +1,372 @@
+{
+ "totals": {
+  "rooms": 61,
+  "openings": 570,
+  "states": {
+   "paired": 545,
+   "check-exterior": 4,
+   "review-well": 6,
+   "review-screen": 15
+  },
+  "decided": {
+   "shaft": 4,
+   "disabled": 3,
+   "diffuse": 12
+  },
+  "undecided": 6
+ },
+ "note": "PlaitCabin: two former ambiguous records were one pane behind a detached face sheet and now pair. Six Gaol wells stay undecided for the Giovesse lane, which is changing that gaol.",
+ "unpaired": [
+  {
+   "room": "RuctionHall",
+   "id": "West arena yard/entry.1/RuctionHall/daylight/2/5452,-9443,2391",
+   "state": "check-exterior",
+   "position": [
+    5.452,
+    -9.443141,
+    2.391
+   ],
+   "decision": {
+    "decision": "shaft",
+    "light": "One cool non-shadowing shaft light per barred quarry light by day, off at night. No sky is visible.",
+    "basis": "The head is 2.3 m below West arena yard paving and the yard has no grating above it. The barred recess reads as a borrowed-light shaft. A yard grating at the projected point is an exterior change."
+   }
+  },
+  {
+   "room": "RuctionHall",
+   "id": "West arena yard/entry.1/RuctionHall/daylight/5/9443,5452,2391",
+   "state": "check-exterior",
+   "position": [
+    9.443141,
+    5.452,
+    2.391
+   ],
+   "decision": {
+    "decision": "shaft",
+    "light": "One cool non-shadowing shaft light per barred quarry light by day, off at night. No sky is visible.",
+    "basis": "The head is 2.3 m below West arena yard paving and the yard has no grating above it. The barred recess reads as a borrowed-light shaft. A yard grating at the projected point is an exterior change."
+   }
+  },
+  {
+   "room": "RuctionHall",
+   "id": "West arena yard/entry.1/RuctionHall/daylight/9/-5452,9443,2391",
+   "state": "check-exterior",
+   "position": [
+    -5.452,
+    9.443141,
+    2.391
+   ],
+   "decision": {
+    "decision": "shaft",
+    "light": "One cool non-shadowing shaft light per barred quarry light by day, off at night. No sky is visible.",
+    "basis": "The head is 2.3 m below West arena yard paving and the yard has no grating above it. The barred recess reads as a borrowed-light shaft. A yard grating at the projected point is an exterior change."
+   }
+  },
+  {
+   "room": "RuctionHall",
+   "id": "West arena yard/entry.1/RuctionHall/daylight/11/-9443,-5452,2391",
+   "state": "check-exterior",
+   "position": [
+    -9.443141,
+    -5.452,
+    2.391
+   ],
+   "decision": {
+    "decision": "shaft",
+    "light": "One cool non-shadowing shaft light per barred quarry light by day, off at night. No sky is visible.",
+    "basis": "The head is 2.3 m below West arena yard paving and the yard has no grating above it. The barred recess reads as a borrowed-light shaft. A yard grating at the projected point is an exterior change."
+   }
+  },
+  {
+   "room": "Gaol",
+   "id": "Giovesse/trap.1/Gaol/well/5/0,-262,3097",
+   "state": "review-well",
+   "position": [
+    0.0,
+    -0.262,
+    3.097
+   ],
+   "decision": null
+  },
+  {
+   "room": "Gaol",
+   "id": "Giovesse/trap.1/GaolRemandcell/well/3/18906,5600,-635",
+   "state": "review-well",
+   "position": [
+    18.906,
+    5.6,
+    -0.635
+   ],
+   "decision": null
+  },
+  {
+   "room": "Gaol",
+   "id": "Giovesse/trap.1/GaolIsolationcell/well/2/18906,11200,-635",
+   "state": "review-well",
+   "position": [
+    18.906,
+    11.2,
+    -0.635
+   ],
+   "decision": null
+  },
+  {
+   "room": "Gaol",
+   "id": "Giovesse/trap.1/GaolCisternwalk/well/0/5910,9324,-2451",
+   "state": "review-well",
+   "position": [
+    5.91,
+    9.324,
+    -2.451
+   ],
+   "decision": null
+  },
+  {
+   "room": "Gaol",
+   "id": "Giovesse/trap.1/GaolReleasecourt/well/3/450,13252,-2042",
+   "state": "review-well",
+   "position": [
+    0.45,
+    13.252,
+    -2.042
+   ],
+   "decision": null
+  },
+  {
+   "room": "Gaol",
+   "id": "Giovesse/trap.1/GaolOldsluice/well/2/-7498,11200,-1129",
+   "state": "review-well",
+   "position": [
+    -7.498,
+    11.2,
+    -1.129
+   ],
+   "decision": null
+  },
+  {
+   "room": "Outshut1",
+   "id": "Giovesse hut 1/entry.1/Outshut1/reed-screen/0/-2116,0,3216",
+   "state": "review-screen",
+   "position": [
+    -2.116197,
+    -5e-06,
+    3.216007
+   ],
+   "decision": {
+    "decision": "disabled",
+    "light": "No daylight. The hearth carries the room.",
+    "basis": "Measured outward on the exterior: the west screen meets the Giovesse scarp at 0.04 m and the east screen meets the wall of hut 2 at 0.08 m."
+   }
+  },
+  {
+   "room": "Outshut1",
+   "id": "Giovesse hut 1/entry.1/Outshut1/reed-screen/1/2116,0,3216",
+   "state": "review-screen",
+   "position": [
+    2.115973,
+    8e-06,
+    3.215982
+   ],
+   "decision": {
+    "decision": "disabled",
+    "light": "No daylight. The hearth carries the room.",
+    "basis": "Measured outward on the exterior: the west screen meets the Giovesse scarp at 0.04 m and the east screen meets the wall of hut 2 at 0.08 m."
+   }
+  },
+  {
+   "room": "Outshut2",
+   "id": "Giovesse hut 2/entry.1/Outshut2/reed-screen/0/-2084,0,3057",
+   "state": "review-screen",
+   "position": [
+    -2.083786,
+    7e-05,
+    3.057185
+   ],
+   "decision": {
+    "decision": "disabled",
+    "light": "No daylight. The hearth carries the room.",
+    "basis": "Measured outward on the exterior: the west screen meets the wall of hut 1 at 0.08 m."
+   }
+  },
+  {
+   "room": "Outshut2",
+   "id": "Giovesse hut 2/entry.1/Outshut2/reed-screen/1/2084,0,3058",
+   "state": "review-screen",
+   "position": [
+    2.084147,
+    1.3e-05,
+    3.057579
+   ],
+   "decision": {
+    "decision": "diffuse",
+    "light": "One dim cool fill behind the wicker by day only.",
+    "basis": "Measured outward on the exterior: 2.9 m of open air to the stair wing through a wicker panel with no glass."
+   }
+  },
+  {
+   "room": "Outshut3",
+   "id": "Giovesse hut 3/entry.1/Outshut3/reed-screen/0/-2048,0,3040",
+   "state": "review-screen",
+   "position": [
+    -2.048052,
+    -0.000139,
+    3.040024
+   ],
+   "decision": {
+    "decision": "diffuse",
+    "light": "One dim cool fill behind the wicker by day only.",
+    "basis": "Measured outward on the exterior: at least 5.3 m of open air through a wicker panel with no glass."
+   }
+  },
+  {
+   "room": "Outshut3",
+   "id": "Giovesse hut 3/entry.1/Outshut3/reed-screen/1/2048,0,3040",
+   "state": "review-screen",
+   "position": [
+    2.047987,
+    0.000145,
+    3.039988
+   ],
+   "decision": {
+    "decision": "diffuse",
+    "light": "One dim cool fill behind the wicker by day only.",
+    "basis": "Measured outward on the exterior: at least 5.3 m of open air through a wicker panel with no glass."
+   }
+  },
+  {
+   "room": "Lodge1",
+   "id": "Saxhleel/entry.1/Lodge1/roof-screen/0/0,0,5813",
+   "state": "review-screen",
+   "position": [
+    0.000273,
+    1.7e-05,
+    5.812509
+   ],
+   "decision": {
+    "decision": "diffuse",
+    "light": "One dim cool fill below the crown by day only. No sky, sun or glass.",
+    "basis": "The exterior crown carries its rush and straw cap over the same opening, so light arrives only through thatch."
+   }
+  },
+  {
+   "room": "Lodge2",
+   "id": "Saxhleel/entry.2/Lodge2/roof-screen/0/0,0,5813",
+   "state": "review-screen",
+   "position": [
+    5.3e-05,
+    -2.7e-05,
+    5.812534
+   ],
+   "decision": {
+    "decision": "diffuse",
+    "light": "One dim cool fill below the crown by day only. No sky, sun or glass.",
+    "basis": "The exterior crown carries its rush and straw cap over the same opening, so light arrives only through thatch."
+   }
+  },
+  {
+   "room": "Lodge3",
+   "id": "Saxhleel/entry.3/Lodge3/roof-screen/0/0,0,5813",
+   "state": "review-screen",
+   "position": [
+    0.00021,
+    -0.000115,
+    5.812538
+   ],
+   "decision": {
+    "decision": "diffuse",
+    "light": "One dim cool fill below the crown by day only. No sky, sun or glass.",
+    "basis": "The exterior crown carries its rush and straw cap over the same opening, so light arrives only through thatch."
+   }
+  },
+  {
+   "room": "Lodge4",
+   "id": "Saxhleel/entry.4/Lodge4/roof-screen/0/0,0,5813",
+   "state": "review-screen",
+   "position": [
+    0.000288,
+    -0.000109,
+    5.812522
+   ],
+   "decision": {
+    "decision": "diffuse",
+    "light": "One dim cool fill below the crown by day only. No sky, sun or glass.",
+    "basis": "The exterior crown carries its rush and straw cap over the same opening, so light arrives only through thatch."
+   }
+  },
+  {
+   "room": "Lodge5",
+   "id": "Saxhleel/entry.5/Lodge5/roof-screen/0/0,0,5813",
+   "state": "review-screen",
+   "position": [
+    0.000125,
+    -9.7e-05,
+    5.812521
+   ],
+   "decision": {
+    "decision": "diffuse",
+    "light": "One dim cool fill below the crown by day only. No sky, sun or glass.",
+    "basis": "The exterior crown carries its rush and straw cap over the same opening, so light arrives only through thatch."
+   }
+  },
+  {
+   "room": "Lodge6",
+   "id": "Saxhleel/entry.6/Lodge6/roof-screen/0/0,0,5813",
+   "state": "review-screen",
+   "position": [
+    0.000107,
+    -0.000196,
+    5.812506
+   ],
+   "decision": {
+    "decision": "diffuse",
+    "light": "One dim cool fill below the crown by day only. No sky, sun or glass.",
+    "basis": "The exterior crown carries its rush and straw cap over the same opening, so light arrives only through thatch."
+   }
+  },
+  {
+   "room": "Lodge7",
+   "id": "Saxhleel/entry.7/Lodge7/roof-screen/0/0,0,5812",
+   "state": "review-screen",
+   "position": [
+    -8.9e-05,
+    8e-05,
+    5.812468
+   ],
+   "decision": {
+    "decision": "diffuse",
+    "light": "One dim cool fill below the crown by day only. No sky, sun or glass.",
+    "basis": "The exterior crown carries its rush and straw cap over the same opening, so light arrives only through thatch."
+   }
+  },
+  {
+   "room": "Lodge8",
+   "id": "Saxhleel/entry.8/Lodge8/roof-screen/0/0,0,5812",
+   "state": "review-screen",
+   "position": [
+    0.000204,
+    -7.7e-05,
+    5.812443
+   ],
+   "decision": {
+    "decision": "diffuse",
+    "light": "One dim cool fill below the crown by day only. No sky, sun or glass.",
+    "basis": "The exterior crown carries its rush and straw cap over the same opening, so light arrives only through thatch."
+   }
+  },
+  {
+   "room": "Lodge9",
+   "id": "Saxhleel/entry.9/Lodge9/roof-screen/0/0,0,5813",
+   "state": "review-screen",
+   "position": [
+    0.000322,
+    0.000192,
+    5.812519
+   ],
+   "decision": {
+    "decision": "diffuse",
+    "light": "One dim cool fill below the crown by day only. No sky, sun or glass.",
+    "basis": "The exterior crown carries its rush and straw cap over the same opening, so light arrives only through thatch."
+   }
+  }
+ ]
+}

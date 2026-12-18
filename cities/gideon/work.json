@@ -7286,7 +7286,8 @@
       "tested": true,
       "evidence": [
         "545 paired openings of 570. 61 rooms and 17 galleries checked for stale ordinals.",
-        "545 of 570 openings paired, 19 decided, 6 gaol wells open. 75 of 78 doors clear from both sides. 20 homes carry their tested fits."
+        "545 of 570 openings paired, 19 decided, 6 gaol wells open. 75 of 78 doors clear from both sides. 20 homes carry their tested fits.",
+        "78 of 78 doors clear under the strict audit after the Giovesse hut and gaol repairs. 25 of 25 unpaired openings decided."
       ],
       "links": [
         {
@@ -7314,36 +7315,68 @@
         "interiors"
       ],
       "milestone": {
-        "reviewer": "Claude site review interiors",
-        "score": 88,
+        "reviewer": "Claude site review integration",
+        "score": 90,
         "result": "stage readiness",
         "majorOpen": false,
-        "measurement": "61 shells rebuilt and installed. roomcheck --strict 61 of 61 clear. Clearance 61 rooms, 317 volumes clear. Occupancy with the reviewed states: 54 shells clear as built and 7 clear in their reviewed state (gates open, vault door open, seat stands, duel origin, cabin scale); before, 27 needed review, 20 of them homes now carrying their tested fits. New door audit of 78 doors (57 leaves, 4 hatches, 17 gallery casements), swept from 2.25 m outside to the leaf and from the arrival back to it: 75 clear; arrival 0.75 to 1.13 m inside each leaf, facing in, within 0.12 m of the sill. Three Giovesse hut doors fail the street side only: the ground drops 0.52 m within 1.4 m of the sill. Daylight: 570 openings, 545 paired (2 former ambiguous cabin records were one pane behind a face sheet), 19 of the other 25 decided with a measured basis (4 Ruction shafts, 12 diffuse screens, 3 disabled), 6 gaol wells undecided. Ruction Ring: 29 risers of 0.18 m down 5.22 m, west and east ring routes both clear.",
+        "measurement": "61 shells rebuilt and installed. roomcheck --strict 61 of 61 clear. Clearance 61 rooms, 317 volumes clear. Occupancy with the reviewed states: 54 shells clear as built and 7 clear in their reviewed state (gates open, vault door open, seat stands, duel origin, cabin scale); before, 27 needed review, 20 of them homes now carrying their tested fits. Door audit rerun on the Giovesse lane build after the hut and gaol repairs: door_pairs --strict passes with 78 of 78 doors clear from both sides (57 leaves, 4 hatches, 17 gallery casements); it was 75 of 78. The three Giovesse hut doors now have an outside floor error of 0.377 to 0.384 m against the 0.457 m limit after the reed court was raised 0.14 m, and the Giovesse hatch is clear on both sides. All 25 unpaired openings are decided, including the six gaol wells (3 shaft, 3 disabled); none is left undecided. The outshut screens are closed on a shared party line and the scarp sliver is bedded.",
         "comparison": "About 75 real room views read frame by frame on this build: full camera sets for smithy, bath inn, Company house and the Ruction Ring, and arrival and return pairs for a sample of each room type (row houses, reed lodge, Giovesse hut, store, temple, council hall, courthouse, jail). Every sampled arrival faces into the room and every return view shows the door. The Ruction descent shows the pit over the landing rail before the ring, the fixer sits behind a barred screen with no sign. Quest records were read and each promise listed as met or open. By instruction the remaining shells rest on the measured audits, not on renders.",
-        "remaining": "About 270 of 343 registered camera stations have no fresh render. Three Giovesse hut sills and six gaol wells belong to the Giovesse lane. Outshut 1 east and Outshut 2 west screens face each other 0.08 m apart and Outshut 1 west meets the scarp at 0.04 m. The four Ruction quarry lights have no grating in West arena yard. Game lights, load-door pairs, final navmesh, leaf and gate swings and follower recovery are unchecked.",
+        "remaining": "About 270 of 343 registered camera stations have no fresh render. The four Ruction quarry lights have no grating in West arena yard; their bearing differs by about one sector between the hall plan and the daylight projection. Game lights, load-door pairs, final navmesh, leaf and gate swings and follower recovery are unchecked and belong to the downstream project.",
         "scope": "69281e52946af7d06a88bb739c259672c66c825319112133924217fecb5187fb",
         "inputs": {
           "src/door_pairs.py": "8e7e92db54bdba8a57c92fdd90de624da232b75cc33324d651c7dede28b6d358",
           "src/daylight.py": "823d43b23fab716ce4e2d0bf849ceda13803c57d1dab526fd069fb0c4408a3f9",
-          "plans/daylight-decisions.json": "cdc7b9256a7a04e9fd7ac892eb4f2c23b950851148172f360b706cde6d685a0e",
-          "plans/occupancy-states.json": "79ba80507e29914e3ab1c9f7a38510c5f0d253d5a6befcd7d1a7c7b716dc6891",
+          "plans/daylight-decisions.json": "c5a7c131ea8bbe9d4dd9664d511caeaa5255dd609a616970969da21010489423",
+          "plans/occupancy-states.json": "3626452a3ddbc9f0ee9d443fefd5a28be40b3efab438547d8c019af1a11dc506",
           "plans/homestead.json": "14dadcb75138ba9b4917cd3cd55af72e6b92ef2892ea951f17d4a542434b94e6",
-          "plans/interiors.json": "a285fddce2ded63a56f1bb5d601e8913df13baeca0d6edc794e1b5aef3e30a8b",
+          "plans/interiors.json": "12905940099f81ebfc553dc3e89f3e520d3d6df016752613b2c2b3c0b9a9f6bd",
           "src/roomset.py": "c505b8493024131609875813f37102a723b380ded4a193c63ed095a6464221f3"
         },
         "evidence": {
-          "Review/Physical/L3-15/46fe921231f2db580999d605c929c96520fbbd2b272835e6f6e81328348e81dc-door-pairs.json": "46fe921231f2db580999d605c929c96520fbbd2b272835e6f6e81328348e81dc",
-          "Review/Physical/L3-15/194b7be041e430f852ff2c1b76763a6c2162201c8cb821785cfc064c603c0718-daylight-review.json": "194b7be041e430f852ff2c1b76763a6c2162201c8cb821785cfc064c603c0718",
-          "Review/Physical/L3-15/aacd843a6bca2dac2c4552b08a2725e9ec696d8f99a811266ec96d249848b9c7-occupancy.json": "aacd843a6bca2dac2c4552b08a2725e9ec696d8f99a811266ec96d249848b9c7",
-          "Review/Physical/L3-15/698f6234ff49e60b1586f4bc47c488676f9668d5862163258e6d0f4590d63e48-roomcheck-installed.json": "698f6234ff49e60b1586f4bc47c488676f9668d5862163258e6d0f4590d63e48",
-          "Review/Physical/L3-15/5145c525b96d1d8c3e6543ed8b27fc2b51d62a6ce41f72ce8d86962e6997718a-clearance.json": "5145c525b96d1d8c3e6543ed8b27fc2b51d62a6ce41f72ce8d86962e6997718a",
-          "Review/Physical/L3-15/471c57fb8e3a5a81de7aad131b4bc8ff4e734255c2207a39e359d8f4bcf521be-ruction-promises.md": "471c57fb8e3a5a81de7aad131b4bc8ff4e734255c2207a39e359d8f4bcf521be",
-          "Review/Physical/L3-15/cbf109bd0be1b797e485b4356739548ff36b7d978e96444c92dfceabd4bc228e-RuctionViews.jpg": "cbf109bd0be1b797e485b4356739548ff36b7d978e96444c92dfceabd4bc228e",
-          "Review/Physical/L3-15/11607863352815583518c072eac2b0ec6b73b193cf8268f7cfad8a11ddca5192-RoomPairs.jpg": "11607863352815583518c072eac2b0ec6b73b193cf8268f7cfad8a11ddca5192",
-          "Review/Physical/L3-15/030f0a2a95fe0e9b7cfeb64a183b5f3aa044bb77cb4e858da05184aa1424bc12-CivicArrivals.jpg": "030f0a2a95fe0e9b7cfeb64a183b5f3aa044bb77cb4e858da05184aa1424bc12"
+          "Review/Physical/L3-15/32ece4b204a31726ea0f7325be21c7e04bb8808acaaac0d4bd62cdfd237ddc04-door-pairs.json": "32ece4b204a31726ea0f7325be21c7e04bb8808acaaac0d4bd62cdfd237ddc04",
+          "Review/Physical/L3-15/698f6234ff49e60b1586f4bc47c488676f9668d5862163258e6d0f4590d63e48-698f6234ff49e60b1586f4bc47c488676f9668d5862163258e6d0f4590d63e48-roomcheck-installed.json": "698f6234ff49e60b1586f4bc47c488676f9668d5862163258e6d0f4590d63e48",
+          "Review/Physical/L3-15/194b7be041e430f852ff2c1b76763a6c2162201c8cb821785cfc064c603c0718-194b7be041e430f852ff2c1b76763a6c2162201c8cb821785cfc064c603c0718-daylight-review.json": "194b7be041e430f852ff2c1b76763a6c2162201c8cb821785cfc064c603c0718",
+          "Review/Physical/L3-15/471c57fb8e3a5a81de7aad131b4bc8ff4e734255c2207a39e359d8f4bcf521be-471c57fb8e3a5a81de7aad131b4bc8ff4e734255c2207a39e359d8f4bcf521be-ruction-promises.md": "471c57fb8e3a5a81de7aad131b4bc8ff4e734255c2207a39e359d8f4bcf521be",
+          "Review/Physical/L3-15/cbf109bd0be1b797e485b4356739548ff36b7d978e96444c92dfceabd4bc228e-cbf109bd0be1b797e485b4356739548ff36b7d978e96444c92dfceabd4bc228e-RuctionViews.jpg": "cbf109bd0be1b797e485b4356739548ff36b7d978e96444c92dfceabd4bc228e",
+          "Review/Physical/L3-15/5145c525b96d1d8c3e6543ed8b27fc2b51d62a6ce41f72ce8d86962e6997718a-5145c525b96d1d8c3e6543ed8b27fc2b51d62a6ce41f72ce8d86962e6997718a-clearance.json": "5145c525b96d1d8c3e6543ed8b27fc2b51d62a6ce41f72ce8d86962e6997718a",
+          "Review/Physical/L3-15/030f0a2a95fe0e9b7cfeb64a183b5f3aa044bb77cb4e858da05184aa1424bc12-030f0a2a95fe0e9b7cfeb64a183b5f3aa044bb77cb4e858da05184aa1424bc12-CivicArrivals.jpg": "030f0a2a95fe0e9b7cfeb64a183b5f3aa044bb77cb4e858da05184aa1424bc12",
+          "Review/Physical/L3-15/11607863352815583518c072eac2b0ec6b73b193cf8268f7cfad8a11ddca5192-11607863352815583518c072eac2b0ec6b73b193cf8268f7cfad8a11ddca5192-RoomPairs.jpg": "11607863352815583518c072eac2b0ec6b73b193cf8268f7cfad8a11ddca5192",
+          "Review/Physical/L3-15/aacd843a6bca2dac2c4552b08a2725e9ec696d8f99a811266ec96d249848b9c7-aacd843a6bca2dac2c4552b08a2725e9ec696d8f99a811266ec96d249848b9c7-occupancy.json": "aacd843a6bca2dac2c4552b08a2725e9ec696d8f99a811266ec96d249848b9c7"
         }
       },
-      "reviewReceipt": "90ea5e47e82639498a1503809e050dd311e0b5597f45ffd95a8d53a5e6df26f6"
+      "reviewReceipt": "159560d182952df0e9e44fce73106f2effb6902a2ee36a8f483d33e211c56985",
+      "reviewHistory": [
+        {
+          "reviewer": "Claude site review interiors",
+          "score": 88,
+          "result": "stage readiness",
+          "majorOpen": false,
+          "measurement": "61 shells rebuilt and installed. roomcheck --strict 61 of 61 clear. Clearance 61 rooms, 317 volumes clear. Occupancy with the reviewed states: 54 shells clear as built and 7 clear in their reviewed state (gates open, vault door open, seat stands, duel origin, cabin scale); before, 27 needed review, 20 of them homes now carrying their tested fits. New door audit of 78 doors (57 leaves, 4 hatches, 17 gallery casements), swept from 2.25 m outside to the leaf and from the arrival back to it: 75 clear; arrival 0.75 to 1.13 m inside each leaf, facing in, within 0.12 m of the sill. Three Giovesse hut doors fail the street side only: the ground drops 0.52 m within 1.4 m of the sill. Daylight: 570 openings, 545 paired (2 former ambiguous cabin records were one pane behind a face sheet), 19 of the other 25 decided with a measured basis (4 Ruction shafts, 12 diffuse screens, 3 disabled), 6 gaol wells undecided. Ruction Ring: 29 risers of 0.18 m down 5.22 m, west and east ring routes both clear.",
+          "comparison": "About 75 real room views read frame by frame on this build: full camera sets for smithy, bath inn, Company house and the Ruction Ring, and arrival and return pairs for a sample of each room type (row houses, reed lodge, Giovesse hut, store, temple, council hall, courthouse, jail). Every sampled arrival faces into the room and every return view shows the door. The Ruction descent shows the pit over the landing rail before the ring, the fixer sits behind a barred screen with no sign. Quest records were read and each promise listed as met or open. By instruction the remaining shells rest on the measured audits, not on renders.",
+          "remaining": "About 270 of 343 registered camera stations have no fresh render. Three Giovesse hut sills and six gaol wells belong to the Giovesse lane. Outshut 1 east and Outshut 2 west screens face each other 0.08 m apart and Outshut 1 west meets the scarp at 0.04 m. The four Ruction quarry lights have no grating in West arena yard. Game lights, load-door pairs, final navmesh, leaf and gate swings and follower recovery are unchecked.",
+          "scope": "69281e52946af7d06a88bb739c259672c66c825319112133924217fecb5187fb",
+          "inputs": {
+            "src/door_pairs.py": "8e7e92db54bdba8a57c92fdd90de624da232b75cc33324d651c7dede28b6d358",
+            "src/daylight.py": "823d43b23fab716ce4e2d0bf849ceda13803c57d1dab526fd069fb0c4408a3f9",
+            "plans/daylight-decisions.json": "cdc7b9256a7a04e9fd7ac892eb4f2c23b950851148172f360b706cde6d685a0e",
+            "plans/occupancy-states.json": "79ba80507e29914e3ab1c9f7a38510c5f0d253d5a6befcd7d1a7c7b716dc6891",
+            "plans/homestead.json": "14dadcb75138ba9b4917cd3cd55af72e6b92ef2892ea951f17d4a542434b94e6",
+            "plans/interiors.json": "a285fddce2ded63a56f1bb5d601e8913df13baeca0d6edc794e1b5aef3e30a8b",
+            "src/roomset.py": "c505b8493024131609875813f37102a723b380ded4a193c63ed095a6464221f3"
+          },
+          "evidence": {
+            "Review/Physical/L3-15/46fe921231f2db580999d605c929c96520fbbd2b272835e6f6e81328348e81dc-door-pairs.json": "46fe921231f2db580999d605c929c96520fbbd2b272835e6f6e81328348e81dc",
+            "Review/Physical/L3-15/194b7be041e430f852ff2c1b76763a6c2162201c8cb821785cfc064c603c0718-daylight-review.json": "194b7be041e430f852ff2c1b76763a6c2162201c8cb821785cfc064c603c0718",
+            "Review/Physical/L3-15/aacd843a6bca2dac2c4552b08a2725e9ec696d8f99a811266ec96d249848b9c7-occupancy.json": "aacd843a6bca2dac2c4552b08a2725e9ec696d8f99a811266ec96d249848b9c7",
+            "Review/Physical/L3-15/698f6234ff49e60b1586f4bc47c488676f9668d5862163258e6d0f4590d63e48-roomcheck-installed.json": "698f6234ff49e60b1586f4bc47c488676f9668d5862163258e6d0f4590d63e48",
+            "Review/Physical/L3-15/5145c525b96d1d8c3e6543ed8b27fc2b51d62a6ce41f72ce8d86962e6997718a-clearance.json": "5145c525b96d1d8c3e6543ed8b27fc2b51d62a6ce41f72ce8d86962e6997718a",
+            "Review/Physical/L3-15/471c57fb8e3a5a81de7aad131b4bc8ff4e734255c2207a39e359d8f4bcf521be-ruction-promises.md": "471c57fb8e3a5a81de7aad131b4bc8ff4e734255c2207a39e359d8f4bcf521be",
+            "Review/Physical/L3-15/cbf109bd0be1b797e485b4356739548ff36b7d978e96444c92dfceabd4bc228e-RuctionViews.jpg": "cbf109bd0be1b797e485b4356739548ff36b7d978e96444c92dfceabd4bc228e",
+            "Review/Physical/L3-15/11607863352815583518c072eac2b0ec6b73b193cf8268f7cfad8a11ddca5192-RoomPairs.jpg": "11607863352815583518c072eac2b0ec6b73b193cf8268f7cfad8a11ddca5192",
+            "Review/Physical/L3-15/030f0a2a95fe0e9b7cfeb64a183b5f3aa044bb77cb4e858da05184aa1424bc12-CivicArrivals.jpg": "030f0a2a95fe0e9b7cfeb64a183b5f3aa044bb77cb4e858da05184aa1424bc12"
+          }
+        }
+      ]
     },
     {
       "id": "L3-16",
