@@ -4,7 +4,9 @@ import numpy as np,struct,subprocess,json,math,sys,tempfile
 from scipy.spatial import cKDTree
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components,breadth_first_order
-from fabric import frame
+from fabric import frame,site_plan
+# Site walking goals that the layout cannot supply.
+fixed=site_plan('route-goals.json');W,E,S,N=fixed['bounds']
 site=json.load(open('survey/district.json'));city=json.load(open('atlas/city.json'))
 stream=np.memmap('atlas/city0.bin',dtype='<f4',mode='r').reshape(-1,8)
 import os
@@ -46,7 +48,7 @@ def targets():
   for j,(x,y,z,a) in enumerate(h['doors']):yield h['name']+(f' entrance {j+1}' if j else ''),[x+.97*math.sin(a),y-.97*math.cos(a),z]
  for k,line in {**site['roads'],**json.load(open('survey/walks.json'))}.items():
   for i,p in enumerate(line):
-   if not (-308<p[0]<287 and -338<p[1]<256):continue
+   if not (W<p[0]<E and S<p[1]<N):continue
    yield f'{k} turn {i}',p
  for zone in json.load(open('survey/spaces.json'))['zones']:
   if zone['kind']!='arena':yield 'Ground '+zone['name'],zone['centre']
@@ -58,9 +60,10 @@ def targets():
    x,y,z,a=r['pose'];d=1.37 if r['key']=='StoneSeat' else 1.
    yield 'Station '+r['slot'],[x+d*math.sin(a),y-d*math.cos(a),z]
   for r in stations.get('reserved',[]):yield 'Station '+r['slot'],r['actor']
- for k,p in [('Arena floor',[-43,-40,2.6]),('Twyllbek',[18,-49,2.6]),('Garden',[22,-99,1.74]),('North quay',[-85.2,21,2.61]),('South quay',[-85.2,-36,2.61])]:yield k,p
- for i,(y,L) in enumerate([(16,17),(-.51,22),(-17,13),(-33,18)]):
-  for x,z,k in [(-85.4,2.61,'street'),(-92.76,1.02,'landing'),(-91-L,1.02,'tip')]:yield f'Pier {i+1} {k}',[x,y,z]
+ for k,p in fixed['goals']:yield k,p
+ piers=fixed['piers'];x0,z0=piers['goalTip']
+ for i,(y,L) in enumerate(piers['rows']):
+  for x,z,k in [*piers['goals'],(x0-L,z0,'tip')]:yield f'Pier {i+1} {k}',[x,y,z]
  for b in json.load(open('survey/fleet.json')):
   if 'landing' in b:yield b['name']+' slip',b['landing']
   if 'boarding' in b:yield b['name']+' boarding',b['boarding']
@@ -90,7 +93,7 @@ def run(vis):
  to=np.zeros(rows[-1,0]+1,'i');to[rows[:,0]]=np.arange(n)
  neighbours=rows[:,4:];p,q=np.where(neighbours>=0)
  # The sand is an activity space. Validate its own access, never use it to route through town.
- ring=(v[:,0]+43)**2+(v[:,1]+40)**2<=8.05**2
+ sx,sy,sr=fixed['sand'];ring=(v[:,0]-sx)**2+(v[:,1]-sy)**2<=sr**2
  valid=~(ring[p]|ring[to[neighbours[p,q]]])
  adj=csr_matrix((np.ones(len(p),'b'),(p,to[neighbours[p,q]])),shape=(n,n))
  public=csr_matrix((np.ones(valid.sum(),'b'),(p[valid],to[neighbours[p[valid],q[valid]]])),shape=(n,n))

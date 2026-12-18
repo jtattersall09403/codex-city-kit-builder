@@ -1,6 +1,6 @@
 {
  "units": "Metres. Each zone lists its daily use, the fixed seats and tether posts to find on probed paving, and empty pitches as [role, width, depth] kept for separate stalls, carts and attendants.",
- "source": "Argonia place notes for gideon: market of hunting produce, herbs and red-clay pottery, carts leaving from the east gate, river goods at the quay, squatters selling eels and herbs at the gate.",
+ "source": "Argonia place notes for gideon: market of hunting produce, herbs and red-clay pottery, carts leaving from the east gate, river goods at the quay, squatters selling eels and herbs at the gate. Main quest 6, The Glass Eye: a relic dealer's stall in the market (actor, stock and ownership authored downstream).",
  "zones": {
   "Gate of the baths":     {"use": "bathers arrive and wait out the rain", "seats": 1},
   "Bathhouse steam court": {"use": "bathers cool off beside the steam vents", "seats": 2},
@@ -21,7 +21,7 @@
   "East abutment":         {"use": "carters load for the Blackwood Road at the east gate", "tethers": 2, "pitches": [["cart stand", 2.2, 4.6], ["cart stand", 2.2, 3.6]]},
   "Pilgrim court":         {"use": "pilgrims turn toward the arena and temple", "pitches": [["herb seller", 1.6, 1.0]]},
   "Spice passage":         {"use": "warehouse service", "pitches": [["crate stack", 2.0, 1.4]]},
-  "Spice market":          {"use": "market of herbs, red-clay pottery and hunting produce", "pitches": [["herb stall", 2.0, 1.0], ["pottery stall", 2.0, 1.0], ["hunting produce stall", 2.0, 1.0]]},
+  "Spice market":          {"use": "market of herbs, red-clay pottery and hunting produce; the main quest's relic dealer keeps a stall here", "pitches": [["relic dealer's stall", 2.0, 1.0], ["herb stall", 1.2, 0.8], ["pottery stall", 1.2, 0.8], ["hunting produce stall", 1.2, 0.8]]},
   "Lower east walk":       {"use": "rest on the climb to the hill", "seats": 1},
   "Warden court":          {"use": "wardens inspect and toll the east traffic", "seats": 1, "tethers": 1, "pitches": [["toll table", 1.8, 1.0]]},
   "Castle bank":           {"use": "trade arrivals from the castle road", "tethers": 1, "pitches": [["cart stand", 2.2, 4.6]]},

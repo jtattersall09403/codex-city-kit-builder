@@ -11,6 +11,10 @@ RADIUS,STEP,HEIGHT=32/70,32/70,128/70
 SIDE=.52
 
 def load(path):return json.loads(Path(path).read_text())
+def goals():
+ # Site walking lines that the layout cannot supply.
+ from fabric import site_plan
+ return site_plan('route-goals.json')
 def route_segments(site,city):
  def lines(kind,name,points,lanes=False):
   prev={}
@@ -27,12 +31,14 @@ def route_segments(site,city):
     yield kind,name,str(j),off,a,b
  def door(kind,name,x,y,z,a):
   yield from lines(kind,name,[[x+d*math.sin(a),y-d*math.cos(a),z] for d in (.62,2.25)])
- if any(r[0]=='WritFrame' and r[5]=='Courthouse' for r in city['layout']):
+ fixed=goals()
+ court=fixed['court']
+ if any(r[0]=='WritFrame' and r[5]==court['host'] for r in city['layout']):
   # Climb on the axis of each intercolumniation, 1.148 m between column
   # hulls, and turn to the wall station only behind the colonnade.
-  for x,c,name in [(17.395,17.244,'Public writs'),(19.105,18.922,'Session bell'),(21.,21.,'Court entry'),(22.895,23.078,'East bay'),(24.605,24.756,'East return')]:
-   yield from lines('court',name,[[c,-10.75,11.3],[c,-10.494,11.3],[c,-7.695,12.696],[c,-6.35,12.696],[x,-5.807,12.696]])
-  yield from lines('court','Behind portico',[[17.395,-5.807,12.696],[24.605,-5.807,12.696]])
+  for x,c,name in court['climbs']:
+   yield from lines('court',name,[*[[c,*p] for p in court['steps']],[x,*court['station']]])
+  yield from lines('court','Behind portico',court['behind'])
  for home in site['homes']:
   for j,d in enumerate(home['doors']):
    yield from door('entrance',home['name']+(f' {j+1}' if j else ''),*d)
@@ -52,16 +58,17 @@ def route_segments(site,city):
   if not k.startswith('PassageArch'):continue
   spans[g]+=1
   yield from lines('arch',f'{g} {spans[g]}',[[x+d*math.sin(a),y-d*math.cos(a),z-.36] for d in (-.82,.82)])
- yield from lines('quay','Quay',[[-85,22,2.61],[-85,-36,2.61]],True)
- for j,(y,L) in enumerate([(16,17),(-.51,22),(-17,13),(-33,18)],1):
-  points=[[-85.38,y,2.61],[-88.307,y,2.61],[-91.987,y,1.015],[-91.987-L+.61,y,1.02]]
+ yield from lines('quay','Quay',fixed['quay'],True)
+ piers=fixed['piers'];end=piers['walk'][-1][0];(tip,tz),(back,half,hz)=piers['tip'],piers['head']
+ for j,(y,L) in enumerate(piers['rows'],1):
+  points=[[x,y,z] for x,z in piers['walk']]+[[end-L+tip,y,tz]]
   yield from lines('pier',str(j),points,True)
-  if j!=3:yield from lines('pier',str(j)+' head',[[-91.987-L+1.21,y+t,1.02] for t in [-4.53,4.53]],True)
+  if j not in piers['headless']:yield from lines('pier',str(j)+' head',[[end-L+back,y+t,hz] for t in [-half,half]],True)
  fleet=load('survey/fleet.json')
  for b in fleet:
   if 'door' in b:yield from door('cabin',b['name'],*b['door'])
   if 'boarding' in b:
-   x,y,z=b['boarding'];y1={'coaster':-.51,'lighter':-17,'visiting twin canoe':16}[b['type']]
+   x,y,z=b['boarding'];y1=fixed['boarding'][b['type']]
    yield from lines('boarding',b['name'],[[x,y1,1.02],[x,y,z]])
    if 'door' in b:
     X,Y,Z,A=b['door']
