@@ -204,6 +204,21 @@ class Roadway(unittest.TestCase):
         self.assertEqual(len(flush),2)
         for r in flush:self.assertLess(r[2]-roadway.WING/2,-1.)
 
+    def test_short_hollow_is_filled_not_followed(self):
+        # A diagonal road over two dry rises with a hollow about 8 m across and 1.2 m deep between them.
+        line=[[0,0],[30,30]]
+        def ground(x,y):
+            s=(np.asarray(x)+np.asarray(y))/math.sqrt(2)
+            return 3+.02*s-1.2*np.exp(-((s-21)/4)**2)
+        stations,found=roadway.settle(line,4.,ground,step=2.)
+        z=np.asarray(stations)[:,2]
+        self.assertEqual(found,[])
+        # The profile never falls on a rising site.
+        self.assertTrue((np.diff(z)>=-1e-6).all())
+        # Without the fill the profile would follow the hollow.
+        stations,_=roadway.settle(line,4.,ground,step=2.,pond=0.)
+        self.assertLess(np.diff(np.asarray(stations)[:,2]).min(),-.05)
+
     def test_plan_and_new_site(self):
         spec=json.loads((ROOT/'examples/fenward-road.json').read_text())
         rows=compose.compile_plan(spec)

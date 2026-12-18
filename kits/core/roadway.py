@@ -43,7 +43,7 @@ def _span(length,kind):
  pitch=STOCK[kind]['pitch'];n=max(1,round(length/pitch))
  if length/(n*pitch)>1.1:n+=1
  return n,max(length,.9*n*pitch)
-def settle(line,width,ground,*,start=None,end=None,water=0.,lift=.15,dry=1.2,limit=.08,step=8.,freeboard=.3,spans='auto',seat=1.2,bend=2.5,fill=()):
+def settle(line,width,ground,*,start=None,end=None,water=0.,lift=.15,dry=1.2,limit=.08,step=8.,freeboard=.3,spans='auto',seat=1.2,bend=2.5,fill=(),pond=16.):
  """Give a plan trace its levels and crossings from the ground it meets.
 
  Returns the stations with levels and the crossings. Each crossing is a
@@ -51,7 +51,8 @@ def settle(line,width,ground,*,start=None,end=None,water=0.,lift=.15,dry=1.2,lim
  and a longitudinal stretch for the stock span. With spans='auto' every
  wet reach of the centreline is spanned except the chainage pairs in
  fill. A list of spans is the whole schedule and all other wet ground
- becomes fill at least dry metres above the water.
+ becomes fill at least dry metres above the water. No dip shorter than
+ pond metres is left to hold water on the carriageway.
  """
  p=_line(np.asarray(line,float)[:,:2],2)
  if not 3<=width<=5.8 or not 0<limit<=.125 or step<2 or lift<0 or dry<.3:_fail('road width, gradient or sampling outside the stock range')
@@ -127,6 +128,9 @@ def settle(line,width,ground,*,start=None,end=None,water=0.,lift=.15,dry=1.2,lim
  z=target.copy()
  for _ in range(4):
   z=np.max(z[None,:]-limit*np.abs(s[:,None]-s[None,:]),axis=1)
+  # A short dip between higher stations would pond on the carriageway. Fill it to the lower rim.
+  near=np.abs(s[:,None]-s[None,:])<=max(pond,step)
+  for i in range(1,len(s)-1 if pond>0 else 1):z[i]=max(z[i],min(z[:i][near[i,:i]].max(),z[i+1:][near[i,i+1:]].max()))
   for fixed,at in ((start,0.),(end,total)):
    if fixed is not None:
     reach=np.maximum(0,np.abs(s-at)-LANDING)*limit
