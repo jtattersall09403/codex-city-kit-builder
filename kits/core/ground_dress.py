@@ -181,6 +181,8 @@ def plan(scene,path,site,spaces,walks,width,kit,*,seed=129,trace=trace_floor):
 RADIUS=32/70
 # Half width and run-out kept empty before each arcade bay.
 THROAT=(1.3,2.2)
+# Furthest wall face behind a tether post.
+TETHER=2.
 FURNITURE={'StoneSeat':dict(kind='seat',half=1.09,depth=.75,back=.022,out=.239,stand=.62),
            'RingBitt':dict(kind='tether',radius=.55)}
 
@@ -243,12 +245,14 @@ def wall_slots(site,spec,step=.8,corner=1.3):
 
 def edge_slots(area,name,inset=.95,step=1.6):
  for n,poly in enumerate(sh.get_parts(area)):
-  loop=sh.orient_polygons(poly,exterior_cw=True).exterior
-  for j in range(int(loop.length/step)):
-   l,c,r=[loop.interpolate((j*step+dt)%loop.length) for dt in (-.48,0,.48)]
-   if l.distance(r)<.925:continue
-   a=math.atan2(r.y-l.y,r.x-l.x)
-   yield f"post/{name}/{n}/{j}",offset(c.x,c.y,a,0,inset),a
+  poly=sh.orient_polygons(poly,exterior_cw=True)
+  # The space lies to the right of travel on the outline and on the ring round every enclosed building.
+  for h,loop in enumerate([poly.exterior,*poly.interiors]):
+   for j in range(int(loop.length/step)):
+    l,c,r=[loop.interpolate((j*step+dt)%loop.length) for dt in (-.48,0,.48)]
+    if l.distance(r)<.925:continue
+    a=math.atan2(r.y-l.y,r.x-l.x)
+    yield f"post/{name}/{n}{'.%d'%h if h else ''}/{j}",offset(c.x,c.y,a,0,inset),a
 
 def furnish(scene,path,site,spaces,walks,width,programme,*,fitted=(),stock=FURNITURE,seed=129,trace=trace_floor,sight=reach):
  """Seat, tether and reserve each programmed space on probed paving.
@@ -300,7 +304,9 @@ def furnish(scene,path,site,spaces,walks,width,programme,*,fitted=(),stock=FURNI
      reject[zone['name'],'RingBitt','clearance']+=1;continue
     ring=[(p[0]+spec['radius']*f*math.cos(t),p[1]+spec['radius']*f*math.sin(t),level) for f in (0,.5,1) for t in np.linspace(0,math.tau,9)[:-1]]
     spokes=[((*p,level+.5),(math.cos(t),math.sin(t),0),.9) for t in np.linspace(0,math.tau,9)[:-1]]
-    propose(slot,'RingBitt',zone,p,a,shape,ring,spokes,gap)
+    # A survey edge may be only a line between two spaces. Two rays look for the wall a post is set beside.
+    behind=[((*p,level+h),(-math.sin(a),math.cos(a),0),TETHER) for h in (.5,1.2)]
+    propose(slot,'RingBitt',zone,p,a,shape,ring,spokes+behind,gap)
   for k,(role,w,d) in enumerate(want.get('pitches',())):
    inner=area.buffer(-(min(w,d)/2+.15))
    if inner.is_empty:continue
@@ -339,6 +345,10 @@ def furnish(scene,path,site,spaces,walks,width,programme,*,fitted=(),stock=FURNI
    shift=float(wall.min())-stock[key]['back']
    p=offset(*p,a,0,-shift)
    shape=rectangle(*p,a,stock[key]['half'],0,stock[key]['depth']+stock[key]['stand'])
+  if key=='RingBitt':
+   if not (span[8:]<=limit[8:]).all():
+    reject[zone['name'],key,'backing']+=1;continue
+   span,limit=span[:8],limit[:8]
   if (span<=limit).any():
    reject[zone['name'],key,'obstructed']+=1;continue
   ready.append(dict(slot=slot,key=key,zone=zone['name'],pose=[*map(float,p),float(floor.max()),float(a)],

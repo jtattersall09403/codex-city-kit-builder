@@ -62,6 +62,8 @@ class Stations(unittest.TestCase):
             self.assertTrue(area.covers(sh.Polygon(f['footprint'])))
         self.assertGreaterEqual(sh.Polygon(seats[0]['footprint']).distance(sh.Polygon(seats[1]['footprint'])),6)
         self.assertGreaterEqual(area.boundary.distance(sh.Point(posts[0]['pose'][:2])),gd.FURNITURE['RingBitt']['radius'])
+        # The post is set beside the store, never out along a survey line across open paving.
+        self.assertLessEqual(sh.Point(posts[0]['pose'][:2]).distance(rect),gd.TETHER)
         pitch=r['reserved'][0]
         self.assertEqual((pitch['role'],pitch['size'],pitch['status']),('salt stall',[2.4,1.4],'reserved'))
         self.assertTrue(area.covers(sh.Polygon(pitch['footprint'])))
