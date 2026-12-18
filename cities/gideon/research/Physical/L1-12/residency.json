@@ -1,0 +1,1007 @@
+{
+ "actual": {
+  "cards": {
+   "dds": {
+    "absent": [
+     "moss.dds",
+     "moss_n.dds"
+    ],
+    "duplicates": [],
+    "files": 2,
+    "hashesSHA": "fb869fbf9a27ab62b4c7eabe824ddbcbe767249959cd9e1c9cbd8edb09308bdc",
+    "historicalReceipt": 0,
+    "mismatchesReceipt": [],
+    "mismatchesSurvey153": [],
+    "payloadMiB": 10.667,
+    "sizesDifferentFromSurvey153": [],
+    "unreferenced": []
+   },
+   "far": {
+    "MiB": 10.667,
+    "mipBytes": 11184864,
+    "omittedModels": 0,
+    "packedOnly": [],
+    "pairs": 1,
+    "placedShapes": 2
+   },
+   "near": {
+    "MiB": 18.667,
+    "mipBytes": 19573512,
+    "omittedModels": 0,
+    "packedOnly": [],
+    "pairs": 2,
+    "placedShapes": 4
+   },
+   "nifs": 4,
+   "union": {
+    "MiB": 18.667,
+    "mipBytes": 19573512,
+    "pairs": 2,
+    "unused": [
+     "amber",
+     "ashlar",
+     "basalt",
+     "brick",
+     "brocade",
+     "bronze",
+     "cedar",
+     "clay",
+     "cord",
+     "damp",
+     "drift",
+     "earth",
+     "endgrain",
+     "fired",
+     "flags",
+     "freestone",
+     "glaze",
+     "greycross",
+     "greyoak",
+     "iron",
+     "ivory",
+     "leaf",
+     "lozenge",
+     "madder",
+     "oak",
+     "ochre",
+     "oldstone",
+     "patina",
+     "plaster",
+     "quarry",
+     "rush",
+     "setts",
+     "shadow",
+     "signpaint",
+     "smoked",
+     "splash",
+     "straw",
+     "umber",
+     "wash",
+     "wet",
+     "wicker",
+     "worn"
+    ]
+   }
+  },
+  "project": {
+   "dds": {
+    "absent": [],
+    "duplicates": [],
+    "files": 72,
+    "hashesSHA": "ec63ea1cc999552c92f4a9d3908feadd4904e3b816bbc1ec0f5b7468e9783a5e",
+    "historicalReceipt": 72,
+    "mismatchesReceipt": [],
+    "mismatchesSurvey153": [
+     "amber_n.dds",
+     "ashlar_n.dds",
+     "basalt_n.dds",
+     "brick.dds",
+     "brick_n.dds",
+     "brocade_n.dds",
+     "bronze.dds",
+     "bronze_n.dds",
+     "cedar.dds",
+     "cedar_n.dds",
+     "clay.dds",
+     "clay_n.dds",
+     "cord_n.dds",
+     "damp.dds",
+     "damp_n.dds",
+     "drift.dds",
+     "drift_n.dds",
+     "earth_n.dds",
+     "endgrain.dds",
+     "endgrain_n.dds",
+     "flags_n.dds",
+     "freestone_n.dds",
+     "glaze_n.dds",
+     "iron.dds",
+     "iron_n.dds",
+     "ivory_n.dds",
+     "leaf_n.dds",
+     "lozenge_n.dds",
+     "madder_n.dds",
+     "moss_n.dds",
+     "oak.dds",
+     "oak_n.dds",
+     "ochre.dds",
+     "ochre_n.dds",
+     "oldstone.dds",
+     "oldstone_n.dds",
+     "patina_n.dds",
+     "plaster.dds",
+     "plaster_n.dds",
+     "quarry_n.dds",
+     "rush_n.dds",
+     "setts.dds",
+     "setts_n.dds",
+     "shadow_n.dds",
+     "splash.dds",
+     "splash_n.dds",
+     "straw_n.dds",
+     "umber.dds",
+     "umber_n.dds",
+     "wash.dds",
+     "wash_n.dds",
+     "wicker_n.dds"
+    ],
+    "payloadMiB": 288.001,
+    "sizesDifferentFromSurvey153": [
+     "brick",
+     "clay",
+     "damp",
+     "ochre",
+     "oldstone",
+     "plaster",
+     "setts",
+     "splash",
+     "umber",
+     "wash"
+    ],
+    "unreferenced": []
+   },
+   "far": {
+    "MiB": 272.001,
+    "mipBytes": 285214032,
+    "omittedModels": 8,
+    "packedOnly": [],
+    "pairs": 34,
+    "placedShapes": 10815
+   },
+   "near": {
+    "MiB": 288.001,
+    "mipBytes": 301991328,
+    "omittedModels": 0,
+    "packedOnly": [],
+    "pairs": 36,
+    "placedShapes": 14281
+   },
+   "nifs": 1188,
+   "union": {
+    "MiB": 288.001,
+    "mipBytes": 301991328,
+    "pairs": 36,
+    "unused": [
+     "fired",
+     "greycross",
+     "greyoak",
+     "leafcards",
+     "signpaint",
+     "smoked",
+     "wet",
+     "worn"
+    ]
+   }
+  },
+  "rooms": {
+   "far": {
+    "MiB": 448.001,
+    "mipBytes": 469763448,
+    "omittedModels": 0,
+    "packedOnly": [],
+    "pairs": 35,
+    "placedShapes": 2830
+   },
+   "near": {
+    "MiB": 456.001,
+    "mipBytes": 478152096,
+    "omittedModels": 0,
+    "packedOnly": [],
+    "pairs": 36,
+    "placedShapes": 5357
+   },
+   "nifs": 374,
+   "union": {
+    "MiB": 456.001,
+    "mipBytes": 478152096,
+    "pairs": 36,
+    "unused": [
+     "clay",
+     "greycross",
+     "greyoak",
+     "leaf",
+     "leafcards",
+     "setts",
+     "signpaint",
+     "umber"
+    ]
+   }
+  },
+  "survey": {
+   "dds": {
+    "absent": [],
+    "duplicates": [],
+    "files": 86,
+    "hashesSHA": "b92bb353fbf81e04a43d5e2f3308d08dcfcc2212c46692aa66482d2ea3bcfeef",
+    "historicalReceipt": 72,
+    "mismatchesReceipt": [
+     "amber_n.dds",
+     "ashlar_n.dds",
+     "basalt_n.dds",
+     "brick.dds",
+     "brick_n.dds",
+     "brocade_n.dds",
+     "bronze.dds",
+     "bronze_n.dds",
+     "cedar.dds",
+     "cedar_n.dds",
+     "clay.dds",
+     "clay_n.dds",
+     "cord_n.dds",
+     "damp.dds",
+     "damp_n.dds",
+     "drift.dds",
+     "drift_n.dds",
+     "earth_n.dds",
+     "endgrain.dds",
+     "endgrain_n.dds",
+     "flags_n.dds",
+     "freestone_n.dds",
+     "glaze_n.dds",
+     "iron.dds",
+     "iron_n.dds",
+     "ivory_n.dds",
+     "leaf_n.dds",
+     "lozenge_n.dds",
+     "madder_n.dds",
+     "moss_n.dds",
+     "oak.dds",
+     "oak_n.dds",
+     "ochre.dds",
+     "ochre_n.dds",
+     "oldstone.dds",
+     "oldstone_n.dds",
+     "patina_n.dds",
+     "plaster.dds",
+     "plaster_n.dds",
+     "quarry_n.dds",
+     "rush_n.dds",
+     "setts.dds",
+     "setts_n.dds",
+     "shadow_n.dds",
+     "splash.dds",
+     "splash_n.dds",
+     "straw_n.dds",
+     "umber.dds",
+     "umber_n.dds",
+     "wash.dds",
+     "wash_n.dds",
+     "wicker_n.dds"
+    ],
+    "mismatchesSurvey153": [],
+    "payloadMiB": 584.002,
+    "sizesDifferentFromSurvey153": [],
+    "unreferenced": [
+     "fired.dds",
+     "fired_n.dds",
+     "greycross.dds",
+     "greycross_n.dds",
+     "greyoak.dds",
+     "greyoak_n.dds",
+     "signpaint.dds",
+     "signpaint_n.dds",
+     "smoked.dds",
+     "smoked_n.dds",
+     "wet.dds",
+     "wet_n.dds",
+     "worn.dds",
+     "worn_n.dds"
+    ]
+   },
+   "far": {
+    "MiB": 512.001,
+    "mipBytes": 536872272,
+    "omittedModels": 8,
+    "packedOnly": [],
+    "pairs": 34,
+    "placedShapes": 10815
+   },
+   "near": {
+    "MiB": 528.001,
+    "mipBytes": 553649568,
+    "omittedModels": 0,
+    "packedOnly": [],
+    "pairs": 36,
+    "placedShapes": 14281
+   },
+   "nifs": 1188,
+   "union": {
+    "MiB": 528.001,
+    "mipBytes": 553649568,
+    "pairs": 36,
+    "unused": [
+     "fired",
+     "greycross",
+     "greyoak",
+     "leafcards",
+     "signpaint",
+     "smoked",
+     "wet",
+     "worn"
+    ]
+   }
+  },
+  "surveyAndRooms": {
+   "far": {
+    "MiB": 552.001,
+    "mipBytes": 578815512,
+    "omittedModels": 8,
+    "packedOnly": [],
+    "pairs": 39,
+    "placedShapes": 13645,
+    "shapeUses": {
+     "amber": 93,
+     "ashlar": 265,
+     "basalt": 425,
+     "brick": 336,
+     "brocade": 21,
+     "bronze": 359,
+     "cedar": 261,
+     "clay": 283,
+     "cord": 87,
+     "damp": 275,
+     "drift": 231,
+     "earth": 7,
+     "endgrain": 14,
+     "fired": 34,
+     "flags": 369,
+     "freestone": 1420,
+     "glaze": 24,
+     "iron": 541,
+     "ivory": 940,
+     "lozenge": 29,
+     "madder": 64,
+     "moss": 2,
+     "oak": 1385,
+     "ochre": 762,
+     "oldstone": 1062,
+     "patina": 1920,
+     "plaster": 204,
+     "quarry": 762,
+     "rush": 34,
+     "setts": 106,
+     "shadow": 166,
+     "smoked": 45,
+     "splash": 907,
+     "straw": 14,
+     "umber": 18,
+     "wash": 142,
+     "wet": 5,
+     "wicker": 28,
+     "worn": 5
+    }
+   },
+   "near": {
+    "MiB": 560.002,
+    "mipBytes": 587204160,
+    "omittedModels": 0,
+    "packedOnly": [],
+    "pairs": 40,
+    "placedShapes": 19638,
+    "shapeUses": {
+     "amber": 104,
+     "ashlar": 265,
+     "basalt": 436,
+     "brick": 356,
+     "brocade": 21,
+     "bronze": 1076,
+     "cedar": 692,
+     "clay": 312,
+     "cord": 275,
+     "damp": 278,
+     "drift": 429,
+     "earth": 8,
+     "endgrain": 1546,
+     "fired": 38,
+     "flags": 370,
+     "freestone": 1637,
+     "glaze": 24,
+     "iron": 1277,
+     "ivory": 946,
+     "leaf": 204,
+     "lozenge": 29,
+     "madder": 67,
+     "moss": 307,
+     "oak": 2409,
+     "ochre": 763,
+     "oldstone": 1064,
+     "patina": 1994,
+     "plaster": 211,
+     "quarry": 762,
+     "rush": 44,
+     "setts": 106,
+     "shadow": 266,
+     "smoked": 48,
+     "splash": 909,
+     "straw": 27,
+     "umber": 148,
+     "wash": 142,
+     "wet": 5,
+     "wicker": 28,
+     "worn": 15
+    }
+   },
+   "nifs": 1562,
+   "union": {
+    "MiB": 560.002,
+    "mipBytes": 587204160,
+    "pairs": 40,
+    "unused": [
+     "greycross",
+     "greyoak",
+     "leafcards",
+     "signpaint"
+    ]
+   }
+  },
+  "withCards": {
+   "far": {
+    "MiB": 562.668,
+    "mipBytes": 590000376,
+    "omittedModels": 8,
+    "packedOnly": [],
+    "pairs": 40,
+    "placedShapes": 13647
+   },
+   "near": {
+    "MiB": 570.668,
+    "mipBytes": 598389024,
+    "omittedModels": 0,
+    "packedOnly": [],
+    "pairs": 41,
+    "placedShapes": 19642
+   },
+   "nifs": 1566,
+   "union": {
+    "MiB": 570.668,
+    "mipBytes": 598389024,
+    "pairs": 41,
+    "unused": [
+     "greycross",
+     "greyoak",
+     "signpaint"
+    ]
+   }
+  }
+ },
+ "actualSHA": "687dc35ef5823a6f046b65133ac6be505e708509b0312eae4bba4e795f143d56",
+ "cardReplay": "b0270e366f14f8672b3baea74f057b8c5377ba727583bc64f7ecd53d6e5f716d",
+ "native": {
+  "historical": {
+   "approvedShared": [
+    [
+     "endgrain",
+     "greycross"
+    ],
+    [
+     "fired",
+     "smoked"
+    ],
+    [
+     "oldstone",
+     "splash"
+    ]
+   ],
+   "changedSinceSurvey153": [],
+   "hashesSHA": "3e10568febc7d92db0d8943d0ed7ab381aab2321099b3b19ac468db145aee61c",
+   "nativeCount": 132,
+   "sizeDifferences": {},
+   "unrelatedShared": [
+    [
+     "amber",
+     "glaze",
+     "madder",
+     "shadow"
+    ],
+    [
+     "basalt",
+     "earth",
+     "freestone",
+     "ivory",
+     "leaf",
+     "moss",
+     "silt"
+    ]
+   ]
+  },
+  "scan155": {
+   "approvedShared": [
+    [
+     "earth",
+     "silt"
+    ],
+    [
+     "endgrain",
+     "greycross"
+    ],
+    [
+     "fired",
+     "smoked"
+    ],
+    [
+     "oldstone",
+     "splash"
+    ]
+   ],
+   "changedSinceSurvey153": [
+    "amber.png",
+    "amber_n.png",
+    "ashlar.png",
+    "ashlar_n.png",
+    "basalt.png",
+    "basalt_n.png",
+    "flags.png",
+    "flags_n.png",
+    "freestone.png",
+    "freestone_n.png",
+    "glaze.png",
+    "glaze_n.png",
+    "ivory.png",
+    "ivory_n.png",
+    "leaf.png",
+    "leaf_n.png",
+    "madder.png",
+    "madder_n.png",
+    "moss.png",
+    "moss_n.png",
+    "shadow.png",
+    "shadow_n.png"
+   ],
+   "hashesSHA": "1ba5365cb4d0306198f1c75ec96dfd5feeba26437d7b541e132eb9d254774897",
+   "nativeCount": 136,
+   "sizeDifferences": {},
+   "unrelatedShared": []
+  }
+ },
+ "note": "Unique path union with all mip levels and no headers. No engine telemetry. Actual NIFs keyed by survey placements. Card trial uses both stock keys once. Scan155 records first surviving material per retained family as witness and all declared family materials as a conservative envelope. Stained cedar resolves to cedar. Terrain, water and proxy records excluded. Changed native files require fresh DDS verification.",
+ "pairBytes": {
+  "amber": 8388648,
+  "ashlar": 8388648,
+  "basalt": 8388648,
+  "brick": 33554472,
+  "brocade": 8388648,
+  "bronze": 8388648,
+  "cedar": 8388648,
+  "clay": 33554472,
+  "cord": 8388648,
+  "damp": 33554472,
+  "drift": 8388648,
+  "earth": 8388648,
+  "endgrain": 8388648,
+  "fired": 8388648,
+  "flags": 8388648,
+  "freestone": 8388648,
+  "glaze": 8388648,
+  "greycross": 8388648,
+  "greyoak": 8388648,
+  "iron": 8388648,
+  "ivory": 8388648,
+  "leaf": 8388648,
+  "leafcards": 11184864,
+  "lozenge": 8388648,
+  "madder": 8388648,
+  "moss": 8388648,
+  "oak": 8388648,
+  "ochre": 33554472,
+  "oldstone": 33554472,
+  "patina": 8388648,
+  "plaster": 33554472,
+  "quarry": 8388648,
+  "rush": 8388648,
+  "setts": 33554472,
+  "shadow": 8388648,
+  "signpaint": 8388648,
+  "smoked": 8388648,
+  "splash": 33554472,
+  "straw": 8388648,
+  "umber": 33554472,
+  "wash": 33554472,
+  "wet": 8388648,
+  "wicker": 8388648,
+  "worn": 8388648
+ },
+ "roomMiB": {
+  "count": 61,
+  "largest": [
+   [
+    272.001,
+    "HearingHall"
+   ],
+   [
+    272.001,
+    "RuctionHall"
+   ],
+   [
+    288.001,
+    "Dibellaseum"
+   ],
+   [
+    360.001,
+    "BathInn"
+   ]
+  ],
+  "median": [
+   192.001,
+   "Home18"
+  ],
+  "min": [
+   64.0,
+   "CoastHold"
+  ]
+ },
+ "scan155": {
+  "all": {
+   "absent": [
+    "signpaint"
+   ],
+   "candidate": {
+    "MiB": 586.668,
+    "mipBytes": 615166320,
+    "pairs": 43
+   },
+   "possibleOnly": [],
+   "witnessed": {
+    "MiB": 586.668,
+    "mipBytes": 615166320,
+    "pairs": 43
+   }
+  },
+  "examples": {
+   "exterior0/leaf": {
+    "n": 7,
+    "sample": [
+     "BarredArch",
+     "Lunette64a280c5c1c2",
+     "PavementBed361983765627",
+     "PavementStair0301bfbaebad",
+     "PavementWalkac09276d8a70",
+     "Pinnacle1",
+     "Pinnacle4"
+    ]
+   },
+   "exterior0/leafcards": {
+    "n": 9,
+    "sample": [
+     "BarredArch",
+     "Creeper",
+     "Ivy",
+     "IvyMat0",
+     "IvyMat1",
+     "IvyMat2",
+     "IvyMat3",
+     "IvyPlotTipped"
+    ]
+   },
+   "exterior0/moss": {
+    "n": 20,
+    "sample": [
+     "Creeper",
+     "Davit",
+     "DeltaCellar",
+     "DeltaGrade",
+     "DeltaPier",
+     "DeltaTip",
+     "DucalGate",
+     "DucalReturn"
+    ]
+   },
+   "exterior0/redcedar": {
+    "n": 3,
+    "sample": [
+     "Cabin",
+     "Coaster",
+     "Lighter"
+    ]
+   },
+   "exterior1/leafcards": {
+    "n": 9,
+    "sample": [
+     "BarredArch",
+     "Creeper",
+     "Ivy",
+     "IvyMat0",
+     "IvyMat1",
+     "IvyMat2",
+     "IvyMat3",
+     "IvyPlotTipped"
+    ]
+   },
+   "exterior1/moss": {
+    "n": 19,
+    "sample": [
+     "BarredArch",
+     "IvyPlotTipped",
+     "IvyPlotWet",
+     "OgiveCrown",
+     "OgiveHalf",
+     "OgiveScar",
+     "OgiveWound",
+     "Precinct426667G2"
+    ]
+   },
+   "exterior1/redcedar": {
+    "n": 3,
+    "sample": [
+     "Cabin",
+     "Coaster",
+     "Lighter"
+    ]
+   },
+   "room0/moss": {
+    "n": 9,
+    "sample": [
+     "GaolCisternwalk",
+     "GaolInspectionhall",
+     "GaolIsolationcell",
+     "GaolOldsluice",
+     "GaolPrisongallery",
+     "GaolReleasecourt",
+     "GaolRemandcell",
+     "HomeCompany"
+    ]
+   },
+   "room0/redcedar": {
+    "n": 2,
+    "sample": [
+     "BathInn",
+     "RiverCabin"
+    ]
+   },
+   "room1/moss": {
+    "n": 2,
+    "sample": [
+     "HomeCompany",
+     "HomeHerbalist"
+    ]
+   },
+   "room1/redcedar": {
+    "n": 2,
+    "sample": [
+     "BathInn",
+     "RiverCabin"
+    ]
+   }
+  },
+  "exterior": {
+   "absent": [
+    "signpaint"
+   ],
+   "candidate": {
+    "MiB": 586.668,
+    "mipBytes": 615166320,
+    "pairs": 43
+   },
+   "possibleOnly": [],
+   "witnessed": {
+    "MiB": 586.668,
+    "mipBytes": 615166320,
+    "pairs": 43
+   }
+  },
+  "exterior0": {
+   "absent": [
+    "signpaint"
+   ],
+   "candidate": {
+    "MiB": 586.668,
+    "mipBytes": 615166320,
+    "pairs": 43
+   },
+   "possibleOnly": [],
+   "witnessed": {
+    "MiB": 586.668,
+    "mipBytes": 615166320,
+    "pairs": 43
+   }
+  },
+  "exterior1": {
+   "absent": [
+    "leaf",
+    "signpaint"
+   ],
+   "candidate": {
+    "MiB": 578.668,
+    "mipBytes": 606777672,
+    "pairs": 42
+   },
+   "possibleOnly": [],
+   "witnessed": {
+    "MiB": 578.668,
+    "mipBytes": 606777672,
+    "pairs": 42
+   }
+  },
+  "extraProof": {
+   "exterior0/amber": {
+    "chunks": 3,
+    "faces": 4765,
+    "family": "883cba4e5f7b9873d83118ec",
+    "key": "FontRoof",
+    "materials": [
+     "amber",
+     "bronze",
+     "iron"
+    ]
+   },
+   "exterior0/greycross": {
+    "chunks": 2,
+    "faces": 3633,
+    "family": "f3af23a5209aa9c65cbd76e3",
+    "key": "PileSister",
+    "materials": [
+     "greycross",
+     "greyoak"
+    ]
+   },
+   "exterior0/straw": {
+    "chunks": 2,
+    "faces": 2518,
+    "family": "5b4cfae6fa8ea2649f11e5b5",
+    "key": "RimValance",
+    "materials": [
+     "madder",
+     "straw"
+    ]
+   },
+   "exterior1/amber": {
+    "chunks": 3,
+    "faces": 784,
+    "family": "dd7e5cea815a1aa20d6dff4f",
+    "key": "FontRoof",
+    "materials": [
+     "amber",
+     "bronze",
+     "iron"
+    ]
+   },
+   "exterior1/greycross": {
+    "chunks": 2,
+    "faces": 108,
+    "family": "5e6c6ed95b53da8c420bc64f",
+    "key": "PileSister",
+    "materials": [
+     "greycross",
+     "greyoak"
+    ]
+   },
+   "exterior1/straw": {
+    "chunks": 2,
+    "faces": 1488,
+    "family": "1b839753100292c122f3f9f1",
+    "key": "Shade",
+    "materials": [
+     "madder",
+     "straw"
+    ]
+   },
+   "room0/amber": {
+    "chunks": 3,
+    "faces": 7511,
+    "family": "883cba4e5f7b9873d83118ec",
+    "key": "TribunalPendant",
+    "materials": [
+     "amber",
+     "bronze",
+     "iron"
+    ]
+   },
+   "room1/amber": {
+    "chunks": 3,
+    "faces": 16528,
+    "family": "dd7e5cea815a1aa20d6dff4f",
+    "key": "BathInn",
+    "materials": [
+     "amber",
+     "bronze",
+     "iron"
+    ]
+   },
+   "room1/straw": {
+    "chunks": 2,
+    "faces": 6432,
+    "family": "601bd7a47a98414eabfcaa47",
+    "key": "Lodge1",
+    "materials": [
+     "madder",
+     "straw"
+    ]
+   }
+  },
+  "jobs": 1168,
+  "room0": {
+   "absent": [
+    "clay",
+    "greycross",
+    "greyoak",
+    "leaf",
+    "leafcards",
+    "setts",
+    "signpaint",
+    "umber"
+   ],
+   "candidate": {
+    "MiB": 456.001,
+    "mipBytes": 478152096,
+    "pairs": 36
+   },
+   "possibleOnly": [],
+   "witnessed": {
+    "MiB": 456.001,
+    "mipBytes": 478152096,
+    "pairs": 36
+   }
+  },
+  "room1": {
+   "absent": [
+    "clay",
+    "greycross",
+    "greyoak",
+    "leaf",
+    "leafcards",
+    "setts",
+    "signpaint",
+    "umber"
+   ],
+   "candidate": {
+    "MiB": 456.001,
+    "mipBytes": 478152096,
+    "pairs": 36
+   },
+   "possibleOnly": [],
+   "witnessed": {
+    "MiB": 456.001,
+    "mipBytes": 478152096,
+    "pairs": 36
+   }
+  },
+  "rooms": {
+   "absent": [
+    "clay",
+    "greycross",
+    "greyoak",
+    "leaf",
+    "leafcards",
+    "setts",
+    "signpaint",
+    "umber"
+   ],
+   "candidate": {
+    "MiB": 456.001,
+    "mipBytes": 478152096,
+    "pairs": 36
+   },
+   "possibleOnly": [],
+   "witnessed": {
+    "MiB": 456.001,
+    "mipBytes": 478152096,
+    "pairs": 36
+   }
+  },
+  "rule": "For jobs at most 20000 total faces, family chunk count equals number of active materials. Matching the declared count proves all declared members survive.",
+  "signpaintAtlasCopies": {
+   "MarkTopal": 0
+  },
+  "stampSHA": "a51619045596b1c8f83dd08a9a24ef820e5ed15b000e6d5e3e4d3274905c95c0"
+ },
+ "survey153": "541c6945cfca5446d03b2cc4ad44f8b7d7b55c677a8ca846c2d0acc23e9262c3"
+}

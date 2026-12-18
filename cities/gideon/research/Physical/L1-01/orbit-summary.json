@@ -1,0 +1,910 @@
+{
+ "schema": 1,
+ "scope": "One row per surviving family and scaled variant. Isolated projections and matched lens samples are independent. No review credit. Counts at 64 and 256 require that many front pixels in one camera.",
+ "priority": "Reverse only means no front hits across the orbit. Sort by largest opaque reverse area in one view, then total reverse at that view and copies. Two-sided leaf backs may be intentional.",
+ "rerun": "Use the named packed source and native maps in site materials, with a fresh destination. Verify geometry and owner hashes after rendering.",
+ "inputs": {
+  "summary.json": "b325b2df8acaba2b0094721ecaa258bafc6e7392a446bcc057ddffd8b9924c76",
+  "variants.csv": "a58736180edf8a2e9cdde3915ba99d0843457294169201fdf4e6d788204016cc",
+  "families.csv.gz": "d2a67b1f7fd3b81ba21c1fce7fa0eb4fbdf8668cb25a7f2828191f486d836d99",
+  "game.db": "8264b8956d80e6d9ca809372690023e00422604cd54d2149c289f7193c8810d4",
+  "sightSHA256": "311bef2f399f630e7ffbf57764688e773cd11438f1e583ca5de31909fea000d5"
+ },
+ "profile": "game",
+ "selectedAll": true,
+ "variants": 1758,
+ "allPackVariants": 1758,
+ "poses": 12,
+ "width": 152,
+ "height": 114,
+ "totals": {
+  "pairs": 86385,
+  "front": 61277,
+  "front64": 18679,
+  "front256": 9474,
+  "reverse": 10180,
+  "both": 10145,
+  "reverseOnly": 35,
+  "opaqueReverseOnly": 35,
+  "maskedReverseOnly": 0,
+  "masked": 7225,
+  "noHit": 25073,
+  "lensSample": 1056,
+  "lensWithoutOrbitFront": 191,
+  "orbitFrontWithoutLens": 60412,
+  "reachable": 76832
+ },
+ "byLOD": {
+  "0": {
+   "pairs": 67081,
+   "front": 45562,
+   "front64": 10367,
+   "front256": 5111,
+   "reverse": 6028,
+   "both": 5997,
+   "reverseOnly": 31,
+   "opaqueReverseOnly": 31,
+   "maskedReverseOnly": 0,
+   "masked": 3614,
+   "noHit": 21488,
+   "lensSample": 1030,
+   "lensWithoutOrbitFront": 191,
+   "orbitFrontWithoutLens": 44723,
+   "reachable": 61353
+  },
+  "1": {
+   "pairs": 19304,
+   "front": 15715,
+   "front64": 8312,
+   "front256": 4363,
+   "reverse": 4152,
+   "both": 4148,
+   "reverseOnly": 4,
+   "opaqueReverseOnly": 4,
+   "maskedReverseOnly": 0,
+   "masked": 3611,
+   "noHit": 3585,
+   "lensSample": 26,
+   "lensWithoutOrbitFront": 0,
+   "orbitFrontWithoutLens": 15689,
+   "reachable": 15479
+  }
+ },
+ "methodRows": 278,
+ "assetRows": 1168,
+ "methods": [
+  {
+   "method": "loft",
+   "lod": 0,
+   "pairs": 22107,
+   "front": 7346,
+   "front64": 1350,
+   "front256": 692,
+   "reverse": 52,
+   "both": 41,
+   "reverseOnly": 11,
+   "opaqueReverseOnly": 11,
+   "maskedReverseOnly": 0,
+   "masked": 0,
+   "noHit": 14750,
+   "lensSample": 112,
+   "lensWithoutOrbitFront": 50,
+   "orbitFrontWithoutLens": 7284,
+   "reachable": 20851
+  },
+  {
+   "method": "rooted tuft",
+   "lod": 0,
+   "pairs": 176,
+   "front": 112,
+   "front64": 3,
+   "front256": 0,
+   "reverse": 24,
+   "both": 16,
+   "reverseOnly": 8,
+   "opaqueReverseOnly": 8,
+   "maskedReverseOnly": 0,
+   "masked": 0,
+   "noHit": 56,
+   "lensSample": 1,
+   "lensWithoutOrbitFront": 0,
+   "orbitFrontWithoutLens": 111,
+   "reachable": 176
+  },
+  {
+   "method": "barrel tile",
+   "lod": 0,
+   "pairs": 18493,
+   "front": 17931,
+   "front64": 174,
+   "front256": 13,
+   "reverse": 1400,
+   "both": 1394,
+   "reverseOnly": 6,
+   "opaqueReverseOnly": 6,
+   "maskedReverseOnly": 0,
+   "masked": 0,
+   "noHit": 556,
+   "lensSample": 92,
+   "lensWithoutOrbitFront": 0,
+   "orbitFrontWithoutLens": 17839,
+   "reachable": 18481
+  },
+  {
+   "method": "loft",
+   "lod": 1,
+   "pairs": 2688,
+   "front": 1727,
+   "front64": 665,
+   "front256": 278,
+   "reverse": 39,
+   "both": 35,
+   "reverseOnly": 4,
+   "opaqueReverseOnly": 4,
+   "maskedReverseOnly": 0,
+   "masked": 0,
+   "noHit": 957,
+   "lensSample": 5,
+   "lensWithoutOrbitFront": 0,
+   "orbitFrontWithoutLens": 1722,
+   "reachable": 2683
+  },
+  {
+   "method": "bedding",
+   "lod": 0,
+   "pairs": 179,
+   "front": 2,
+   "front64": 0,
+   "front256": 0,
+   "reverse": 1,
+   "both": 0,
+   "reverseOnly": 1,
+   "opaqueReverseOnly": 1,
+   "maskedReverseOnly": 0,
+   "masked": 0,
+   "noHit": 176,
+   "lensSample": 1,
+   "lensWithoutOrbitFront": 0,
+   "orbitFrontWithoutLens": 1,
+   "reachable": 58
+  },
+  {
+   "method": "inlaid rhombus",
+   "lod": 0,
+   "pairs": 42,
+   "front": 1,
+   "front64": 0,
+   "front256": 0,
+   "reverse": 1,
+   "both": 0,
+   "reverseOnly": 1,
+   "opaqueReverseOnly": 1,
+   "maskedReverseOnly": 0,
+   "masked": 0,
+   "noHit": 40,
+   "lensSample": 2,
+   "lensWithoutOrbitFront": 2,
+   "orbitFrontWithoutLens": 1,
+   "reachable": 42
+  },
+  {
+   "method": "eave splint",
+   "lod": 0,
+   "pairs": 512,
+   "front": 472,
+   "front64": 0,
+   "front256": 0,
+   "reverse": 30,
+   "both": 29,
+   "reverseOnly": 1,
+   "opaqueReverseOnly": 1,
+   "maskedReverseOnly": 0,
+   "masked": 0,
+   "noHit": 39,
+   "lensSample": 36,
+   "lensWithoutOrbitFront": 3,
+   "orbitFrontWithoutLens": 439,
+   "reachable": 512
+  },
+  {
+   "method": "scribed pan course",
+   "lod": 0,
+   "pairs": 80,
+   "front": 68,
+   "front64": 17,
+   "front256": 10,
+   "reverse": 6,
+   "both": 5,
+   "reverseOnly": 1,
+   "opaqueReverseOnly": 1,
+   "maskedReverseOnly": 0,
+   "masked": 0,
+   "noHit": 11,
+   "lensSample": 1,
+   "lensWithoutOrbitFront": 0,
+   "orbitFrontWithoutLens": 67,
+   "reachable": 75
+  }
+ ],
+ "assets": [
+  {
+   "zone": "exterior",
+   "piece": "PavementWalkac09276d8a70",
+   "lod": 0,
+   "variants": 1,
+   "copies": 1,
+   "pairs": 782,
+   "front": 666,
+   "front64": 1,
+   "front256": 1,
+   "reverse": 177,
+   "both": 169,
+   "reverseOnly": 8,
+   "opaqueReverseOnly": 8,
+   "maskedReverseOnly": 0,
+   "masked": 0,
+   "noHit": 108,
+   "lensSample": 10,
+   "lensWithoutOrbitFront": 2,
+   "orbitFrontWithoutLens": 658,
+   "reachable": 782
+  },
+  {
+   "zone": "room",
+   "piece": "Outshut2",
+   "lod": 0,
+   "variants": 1,
+   "copies": 1,
+   "pairs": 563,
+   "front": 71,
+   "front64": 10,
+   "front256": 10,
+   "reverse": 9,
+   "both": 4,
+   "reverseOnly": 5,
+   "opaqueReverseOnly": 5,
+   "maskedReverseOnly": 0,
+   "masked": 0,
+   "noHit": 487,
+   "lensSample": 5,
+   "lensWithoutOrbitFront": 4,
+   "orbitFrontWithoutLens": 70,
+   "reachable": 466
+  },
+  {
+   "zone": "room",
+   "piece": "Outshut3",
+   "lod": 0,
+   "variants": 1,
+   "copies": 1,
+   "pairs": 614,
+   "front": 69,
+   "front64": 10,
+   "front256": 10,
+   "reverse": 6,
+   "both": 3,
+   "reverseOnly": 3,
+   "opaqueReverseOnly": 3,
+   "maskedReverseOnly": 0,
+   "masked": 0,
+   "noHit": 542,
+   "lensSample": 0,
+   "lensWithoutOrbitFront": 0,
+   "orbitFrontWithoutLens": 69,
+   "reachable": 507
+  },
+  {
+   "zone": "room",
+   "piece": "Outshut1",
+   "lod": 0,
+   "variants": 1,
+   "copies": 1,
+   "pairs": 572,
+   "front": 66,
+   "front64": 10,
+   "front256": 10,
+   "reverse": 4,
+   "both": 1,
+   "reverseOnly": 3,
+   "opaqueReverseOnly": 3,
+   "maskedReverseOnly": 0,
+   "masked": 0,
+   "noHit": 503,
+   "lensSample": 0,
+   "lensWithoutOrbitFront": 0,
+   "orbitFrontWithoutLens": 66,
+   "reachable": 454
+  },
+  {
+   "zone": "exterior",
+   "piece": "LeanTob6eef6accc64",
+   "lod": 0,
+   "variants": 1,
+   "copies": 1,
+   "pairs": 385,
+   "front": 368,
+   "front64": 10,
+   "front256": 2,
+   "reverse": 166,
+   "both": 164,
+   "reverseOnly": 2,
+   "opaqueReverseOnly": 2,
+   "maskedReverseOnly": 0,
+   "masked": 0,
+   "noHit": 15,
+   "lensSample": 6,
+   "lensWithoutOrbitFront": 0,
+   "orbitFrontWithoutLens": 362,
+   "reachable": 378
+  },
+  {
+   "zone": "exterior",
+   "piece": "LeanReed478baa1ae1",
+   "lod": 0,
+   "variants": 1,
+   "copies": 1,
+   "pairs": 331,
+   "front": 298,
+   "front64": 44,
+   "front256": 14,
+   "reverse": 16,
+   "both": 15,
+   "reverseOnly": 1,
+   "opaqueReverseOnly": 1,
+   "maskedReverseOnly": 0,
+   "masked": 0,
+   "noHit": 32,
+   "lensSample": 0,
+   "lensWithoutOrbitFront": 0,
+   "orbitFrontWithoutLens": 298,
+   "reachable": 330
+  },
+  {
+   "zone": "exterior",
+   "piece": "LeanTo0e8ee5bf9a86",
+   "lod": 0,
+   "variants": 1,
+   "copies": 1,
+   "pairs": 409,
+   "front": 379,
+   "front64": 11,
+   "front256": 2,
+   "reverse": 177,
+   "both": 176,
+   "reverseOnly": 1,
+   "opaqueReverseOnly": 1,
+   "maskedReverseOnly": 0,
+   "masked": 0,
+   "noHit": 29,
+   "lensSample": 0,
+   "lensWithoutOrbitFront": 0,
+   "orbitFrontWithoutLens": 379,
+   "reachable": 401
+  },
+  {
+   "zone": "exterior",
+   "piece": "LeanTo53028be7bc86",
+   "lod": 0,
+   "variants": 1,
+   "copies": 1,
+   "pairs": 375,
+   "front": 357,
+   "front64": 9,
+   "front256": 2,
+   "reverse": 154,
+   "both": 153,
+   "reverseOnly": 1,
+   "opaqueReverseOnly": 1,
+   "maskedReverseOnly": 0,
+   "masked": 0,
+   "noHit": 17,
+   "lensSample": 0,
+   "lensWithoutOrbitFront": 0,
+   "orbitFrontWithoutLens": 357,
+   "reachable": 369
+  }
+ ],
+ "reverseOnly": [
+  {
+   "variantIndex": 322,
+   "zone": "exterior",
+   "piece": "GuildBoard",
+   "lod": 1,
+   "copies": 3,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "family": "666b218d2d5a1a81dccc1327",
+   "method": "loft",
+   "materials": [
+    "iron"
+   ],
+   "joint": "unspecified",
+   "exposure": "exterior",
+   "profile": {
+    "cap": false,
+    "contour": "36c1c7a4b6ba6d7361318d10",
+    "points": 52,
+    "rings": 13,
+    "size": [
+     252.0,
+     26.0,
+     252.0
+    ]
+   },
+   "faces": 192,
+   "lensPixels": 0,
+   "warnings": {
+    "repeat": 96,
+    "reachable": 0,
+    "masked": 0,
+    "collapsed": 0
+   },
+   "peakFront": 0,
+   "frontCamera": null,
+   "state": "reverseOnly",
+   "cameraID": [
+    322,
+    0
+   ],
+   "eye": [
+    1.5986856729002328,
+    -0.5869560837745667,
+    -0.05416294829751722
+   ],
+   "aim": [
+    -0.00047019869089126587,
+    -0.5869560837745667,
+    -0.48475202918052673
+   ],
+   "lensMM": 36,
+   "width": 152,
+   "height": 114,
+   "frontAtCamera": 0,
+   "reverseAtCamera": 252,
+   "opaqueReverse": 252,
+   "maskedReverse": 0,
+   "geometry": "656d14c9bab5e4856f01dcfb28b4a9791ac170ac633fe558fd5d914a8f51151c",
+   "owners": "f80c18e6beb98fa35eee8cf2247902a4533ee21fceb38b17c1e83c3df8a30bb0",
+   "rerun": "python -B src/stock_lens.py GuildBoard Review/Sight-322-00 --profile game --zone exterior --lod 1 --scale 1.0 1.0 1.0 --eye 1.5986856729002328 -0.5869560837745667 -0.05416294829751722 --aim -0.00047019869089126587 -0.5869560837745667 -0.48475202918052673 --lens 36 --width 152 --leafcards"
+  },
+  {
+   "variantIndex": 652,
+   "zone": "exterior",
+   "piece": "Medallion",
+   "lod": 1,
+   "copies": 3,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "family": "fc261ebf380e6f1a7a13adca",
+   "method": "loft",
+   "materials": [
+    "bronze"
+   ],
+   "joint": "unspecified",
+   "exposure": "exterior",
+   "profile": {
+    "cap": false,
+    "contour": "36c1c7a4b6ba6d7361318d10",
+    "points": 52,
+    "rings": 13,
+    "size": [
+     252.0,
+     26.0,
+     252.0
+    ]
+   },
+   "faces": 192,
+   "lensPixels": 0,
+   "warnings": {
+    "repeat": 96,
+    "reachable": 0,
+    "masked": 0,
+    "collapsed": 0
+   },
+   "peakFront": 0,
+   "frontCamera": null,
+   "state": "reverseOnly",
+   "cameraID": [
+    652,
+    0
+   ],
+   "eye": [
+    1.609158223418895,
+    -0.5870355311781168,
+    -0.054429135531610384
+   ],
+   "aim": [
+    -0.00013481080532073975,
+    -0.5870355311781168,
+    -0.48774775117635727
+   ],
+   "lensMM": 36,
+   "width": 152,
+   "height": 114,
+   "frontAtCamera": 0,
+   "reverseAtCamera": 244,
+   "opaqueReverse": 244,
+   "maskedReverse": 0,
+   "geometry": "b610f0f4825a4a729ca9168bd26c7c6254b4a20d1db914ed7b84984160c15d73",
+   "owners": "31b8074c067f212d61c40478a74a7a92f47bf915069dd857d766c4bbb7d703ab",
+   "rerun": "python -B src/stock_lens.py Medallion Review/Sight-652-00 --profile game --zone exterior --lod 1 --scale 1.0 1.0 1.0 --eye 1.609158223418895 -0.5870355311781168 -0.054429135531610384 --aim -0.00013481080532073975 -0.5870355311781168 -0.48774775117635727 --lens 36 --width 152 --leafcards"
+  },
+  {
+   "variantIndex": 960,
+   "zone": "exterior",
+   "piece": "ReedSign",
+   "lod": 1,
+   "copies": 4,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "family": "666b218d2d5a1a81dccc1327",
+   "method": "loft",
+   "materials": [
+    "iron"
+   ],
+   "joint": "unspecified",
+   "exposure": "exterior",
+   "profile": {
+    "cap": false,
+    "contour": "36c1c7a4b6ba6d7361318d10",
+    "points": 52,
+    "rings": 13,
+    "size": [
+     252.0,
+     26.0,
+     252.0
+    ]
+   },
+   "faces": 192,
+   "lensPixels": 0,
+   "warnings": {
+    "repeat": 96,
+    "reachable": 0,
+    "masked": 0,
+    "collapsed": 0
+   },
+   "peakFront": 0,
+   "frontCamera": null,
+   "state": "reverseOnly",
+   "cameraID": [
+    960,
+    0
+   ],
+   "eye": [
+    1.7265913829152104,
+    -0.5872905016876757,
+    -0.06155486336156607
+   ],
+   "aim": [
+    -0.0004229024052619934,
+    -0.5872905016876757,
+    -0.5265711303800344
+   ],
+   "lensMM": 36,
+   "width": 152,
+   "height": 114,
+   "frontAtCamera": 0,
+   "reverseAtCamera": 228,
+   "opaqueReverse": 228,
+   "maskedReverse": 0,
+   "geometry": "8d3f8ea4408d9aea693a3f19518678c4a8b21e9fc65c0ee055c3ebde839dd22e",
+   "owners": "c7306df7f8e1b5f677baffee00495ed44ca372e870bcd8d9c1436d4f0ca1dbb7",
+   "rerun": "python -B src/stock_lens.py ReedSign Review/Sight-960-00 --profile game --zone exterior --lod 1 --scale 1.0 1.0 1.0 --eye 1.7265913829152104 -0.5872905016876757 -0.06155486336156607 --aim -0.0004229024052619934 -0.5872905016876757 -0.5265711303800344 --lens 36 --width 152 --leafcards"
+  },
+  {
+   "variantIndex": 273,
+   "zone": "exterior",
+   "piece": "DucalBase",
+   "lod": 0,
+   "copies": 1,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "family": "fb5d1dec5306385435a17ba9",
+   "method": "loft",
+   "materials": [
+    "basalt"
+   ],
+   "joint": "unspecified",
+   "exposure": "exterior",
+   "profile": {
+    "cap": false,
+    "contour": "a3eb80b58d826c0dde1ab9b8",
+    "points": 18,
+    "rings": 3,
+    "size": [
+     147.0,
+     152.0,
+     129.0
+    ]
+   },
+   "faces": 48,
+   "lensPixels": 0,
+   "warnings": {
+    "repeat": 0,
+    "reachable": 70,
+    "masked": 0,
+    "collapsed": 0
+   },
+   "peakFront": 0,
+   "frontCamera": null,
+   "state": "reverseOnly",
+   "cameraID": [
+    273,
+    10
+   ],
+   "eye": [
+    0.0004265904426574707,
+    -0.0003698766231536865,
+    3.1055916278514855
+   ],
+   "aim": [
+    0.0004265904426574707,
+    -0.0003698766231536865,
+    0.47761258482933044
+   ],
+   "lensMM": 36,
+   "width": 152,
+   "height": 114,
+   "frontAtCamera": 0,
+   "reverseAtCamera": 158,
+   "opaqueReverse": 158,
+   "maskedReverse": 0,
+   "geometry": "05e2b3916708776a696c23a5ccd63f9c746fd2c21f6d4149b9890f24ab98a833",
+   "owners": "86bc9dc32348e4739d9b30a79ec8dab724fc82d10d679df9c541fe13e9c0ea31",
+   "rerun": "python -B src/stock_lens.py DucalBase Review/Sight-273-10 --profile game --zone exterior --lod 0 --scale 1.0 1.0 1.0 --eye 0.0004265904426574707 -0.0003698766231536865 3.1055916278514855 --aim 0.0004265904426574707 -0.0003698766231536865 0.47761258482933044 --lens 36 --width 152 --leafcards"
+  },
+  {
+   "variantIndex": 274,
+   "zone": "exterior",
+   "piece": "DucalBase",
+   "lod": 1,
+   "copies": 1,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "family": "26578ca3d1269cbd72777673",
+   "method": "loft",
+   "materials": [
+    "basalt"
+   ],
+   "joint": "unspecified",
+   "exposure": "exterior",
+   "profile": {
+    "cap": false,
+    "contour": "a3eb80b58d826c0dde1ab9b8",
+    "points": 18,
+    "rings": 3,
+    "size": [
+     147.0,
+     152.0,
+     129.0
+    ]
+   },
+   "faces": 48,
+   "lensPixels": 0,
+   "warnings": {
+    "repeat": 0,
+    "reachable": 70,
+    "masked": 0,
+    "collapsed": 0
+   },
+   "peakFront": 0,
+   "frontCamera": null,
+   "state": "reverseOnly",
+   "cameraID": [
+    274,
+    10
+   ],
+   "eye": [
+    0.0014984309673309326,
+    -0.00019210577011108398,
+    3.1024912953975985
+   ],
+   "aim": [
+    0.0014984309673309326,
+    -0.00019210577011108398,
+    0.47803038358688354
+   ],
+   "lensMM": 36,
+   "width": 152,
+   "height": 114,
+   "frontAtCamera": 0,
+   "reverseAtCamera": 157,
+   "opaqueReverse": 157,
+   "maskedReverse": 0,
+   "geometry": "b51b4e149359f00ef51ad0b7bcd557422c9d5922ddf0f576239d8b92e8ac323d",
+   "owners": "713e1535634c3459aed2238f1eab5834e099066da05edf227c4afddd4eb37a43",
+   "rerun": "python -B src/stock_lens.py DucalBase Review/Sight-274-10 --profile game --zone exterior --lod 1 --scale 1.0 1.0 1.0 --eye 0.0014984309673309326 -0.00019210577011108398 3.1024912953975985 --aim 0.0014984309673309326 -0.00019210577011108398 0.47803038358688354 --lens 36 --width 152 --leafcards"
+  },
+  {
+   "variantIndex": 421,
+   "zone": "exterior",
+   "piece": "KeepWard",
+   "lod": 0,
+   "copies": 1,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "family": "06d04bc6d07970c99f3e93d4",
+   "method": "trailing shoot",
+   "materials": [
+    "moss"
+   ],
+   "joint": "wet joint",
+   "exposure": "growth",
+   "profile": {
+    "depth": 822.0
+   },
+   "faces": 78,
+   "lensPixels": 0,
+   "warnings": {
+    "repeat": 90,
+    "reachable": 43,
+    "masked": 0,
+    "collapsed": 0
+   },
+   "peakFront": 0,
+   "frontCamera": null,
+   "state": "reverseOnly",
+   "cameraID": [
+    421,
+    7
+   ],
+   "eye": [
+    -10.228895083041278,
+    -31.50729055745621,
+    0.8436481240858313
+   ],
+   "aim": [
+    0.0002605915069580078,
+    -0.025186538696289062,
+    9.7567657828331
+   ],
+   "lensMM": 36,
+   "width": 152,
+   "height": 114,
+   "frontAtCamera": 0,
+   "reverseAtCamera": 2,
+   "opaqueReverse": 2,
+   "maskedReverse": 0,
+   "geometry": "1085417e863fa78066457fc9dbb2adec64e3bee541b4810c538973bb8a12cd27",
+   "owners": "81dcca2a1aaafa5fccc85bc6866e650b9406331e7c5ceea539cb890365f01665",
+   "rerun": "python -B src/stock_lens.py KeepWard Review/Sight-421-07 --profile game --zone exterior --lod 0 --scale 1.0 1.0 1.0 --eye -10.228895083041278 -31.50729055745621 0.8436481240858313 --aim 0.0002605915069580078 -0.025186538696289062 9.7567657828331 --lens 36 --width 152 --leafcards"
+  },
+  {
+   "variantIndex": 1311,
+   "zone": "exterior",
+   "piece": "WritFrame",
+   "lod": 0,
+   "copies": 1,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "family": "5a942726f19e0c6b5090ee39",
+   "method": "writ fragment",
+   "materials": [
+    "plaster"
+   ],
+   "joint": "clinched corner",
+   "exposure": "notice board",
+   "profile": {
+    "scale": 0.76
+   },
+   "faces": 38,
+   "lensPixels": 0,
+   "warnings": {
+    "repeat": 5,
+    "reachable": 14,
+    "masked": 0,
+    "collapsed": 0
+   },
+   "peakFront": 0,
+   "frontCamera": null,
+   "state": "reverseOnly",
+   "cameraID": [
+    1311,
+    8
+   ],
+   "eye": [
+    0.80549378916944,
+    -2.610369494631634,
+    2.3193834963904028
+   ],
+   "aim": [
+    0.0022017359733581543,
+    -0.13809076696634293,
+    1.6194394528865814
+   ],
+   "lensMM": 36,
+   "width": 152,
+   "height": 114,
+   "frontAtCamera": 0,
+   "reverseAtCamera": 2,
+   "opaqueReverse": 2,
+   "maskedReverse": 0,
+   "geometry": "53754424d35045cd733bf1513133abc1d754e89a001e81907ef71f55e21a9269",
+   "owners": "dae12f2e60c12eed426fb4cda757db96cabaca2b78101e1942f2675e0447af45",
+   "rerun": "python -B src/stock_lens.py WritFrame Review/Sight-1311-08 --profile game --zone exterior --lod 0 --scale 1.0 1.0 1.0 --eye 0.80549378916944 -2.610369494631634 2.3193834963904028 --aim 0.0022017359733581543 -0.13809076696634293 1.6194394528865814 --lens 36 --width 152 --leafcards"
+  },
+  {
+   "variantIndex": 1431,
+   "zone": "exterior",
+   "piece": "brickentry",
+   "lod": 0,
+   "copies": 10,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "family": "7a757959e5067b4cdb9294fb",
+   "method": "bedding",
+   "materials": [
+    "brick"
+   ],
+   "joint": "behind jamb",
+   "exposure": "recess",
+   "profile": {
+    "base": 0.0,
+    "clear": 1500.0,
+    "head": 2290.0,
+    "height": 3400.0,
+    "seat": 92.0
+   },
+   "faces": 4,
+   "lensPixels": 0,
+   "warnings": {
+    "repeat": 4,
+    "reachable": 4,
+    "masked": 0,
+    "collapsed": 0
+   },
+   "peakFront": 0,
+   "frontCamera": null,
+   "state": "reverseOnly",
+   "cameraID": [
+    1431,
+    2
+   ],
+   "eye": [
+    1.439796288331038,
+    4.422405708744396,
+    4.999937351394863
+   ],
+   "aim": [
+    0.0003104209899902344,
+    -0.00787624716758728,
+    1.683285804465413
+   ],
+   "lensMM": 36,
+   "width": 152,
+   "height": 114,
+   "frontAtCamera": 0,
+   "reverseAtCamera": 1,
+   "opaqueReverse": 1,
+   "maskedReverse": 0,
+   "geometry": "7b154ac02192cd26aebeac25dcd9d0ecff8d47a992ff0cb66be2577b9be2497f",
+   "owners": "3745ccdf9602ffb11db0d1e507b08ac048d46c7a599752aa432b112306357a4c",
+   "rerun": "python -B src/stock_lens.py brickentry Review/Sight-1431-02 --profile game --zone exterior --lod 0 --scale 1.0 1.0 1.0 --eye 1.439796288331038 4.422405708744396 4.999937351394863 --aim 0.0003104209899902344 -0.00787624716758728 1.683285804465413 --lens 36 --width 152 --leafcards"
+  }
+ ],
+ "reverseWithoutFrontInOneView": 9343
+}

@@ -1,0 +1,394 @@
+{
+ "version": {
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "pillow": "13.0.0",
+  "encoder": "92ea74144b7ed7fb2fd6f0311488d5d061fe0bfb82965dc09e878c79f9903fbe",
+  "refiner": "3bb80ce8b8aefb1fd932de6ab62970f12c59b7592f3800b502392dfcafd0f9b9",
+  "finish": "780dabe2ba5da9b3aa473687c6383a6cc5f87089be2e61f334b17096ac9b02f1"
+ },
+ "audit": "dc5ce253fffa555dcd451f8a6294dc82ca776afb0491f13fca3b6846ef3041c5",
+ "rows": {
+  "amber": {
+   "width": 2048,
+   "installedHashes": {},
+   "native": {
+    "amber.png": "7125e19cac889d637674dd9af9a95d6b1877755800d8c9319d11ae3c3da1ac60",
+    "amber_n.png": "b6f56a05de92d3f845f2198203f13e791c7d4d70b829198e30e676ca3e6579df",
+    "amber_r.png": "07b75f6ccf70ae74caf162bbc815a94e52304a963801740f4fbbd60511e3ff6b"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {},
+   "reference": "rounded",
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 0.5487459212645065,
+    "maskRMS": 1.4445723408035611,
+    "rgbRMS": 2.3523091564004996,
+    "linearRMS": 0.014225453502336392,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0047693907623472375,
+    "stepDifferenceRMS": 0.0018654678701311813
+   },
+   "newHashes": {
+    "amber.dds": "effa19cc3381ac4eb1d1f009ea25a6ed5b41bef7a198738d0250f0a652447baf",
+    "amber_n.dds": "a925b906cc99f9f441c0277649bd8ee0ddefa376ba787c38777b77bccd10bc37"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "f4245b421ee8c40924bb2f4dc8f5ef1bde6bce989c9e656b039fe6fb073b7c4a",
+   "changed": [
+    "amber.dds",
+    "amber_n.dds"
+   ]
+  },
+  "ashlar": {
+   "width": 2048,
+   "installedHashes": {},
+   "native": {
+    "ashlar.png": "851fa5c6ad61724b6dab4349ecc4e0245b28f1a87edabe4740ce1341740c668d",
+    "ashlar_n.png": "36451fe007f43947a744eaa55b2b4d96058e506c435d1950656a79379ac18d4a",
+    "ashlar_r.png": "752e2db3f20d6ec89e617cbaebf51a34cbea897204db5a3e7b50f3aaa73c3eaf"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {},
+   "reference": "rounded",
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 3.878933480252188,
+    "maskRMS": 0.7153871017084886,
+    "rgbRMS": 2.4688886301183257,
+    "linearRMS": 0.008515326250284944,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0022597450159400245,
+    "stepDifferenceRMS": 0.0003537184609667624
+   },
+   "newHashes": {
+    "ashlar.dds": "2880bc9518f2976dddb3e2f7c388d85e4bc7e386bbb0ed0c35c9c06a4c0961c1",
+    "ashlar_n.dds": "ef7883b4f60f49460b9d6b892d5a25c992bf670af3ffbd08b644f2774b1fbea6"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "d0a9bbd5b0f51389f884d8914e5dfc87c64a819a9e5574bae434cdf4412e4971",
+   "changed": [
+    "ashlar.dds",
+    "ashlar_n.dds"
+   ]
+  },
+  "basalt": {
+   "width": 2048,
+   "installedHashes": {},
+   "native": {
+    "basalt.png": "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+    "basalt_n.png": "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260",
+    "basalt_r.png": "1595e0c5c3b1ec834a4a8ab769e32922d42d0618ddde96ab143163922198ff26"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {},
+   "reference": "rounded",
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 2.7657410766663615,
+    "maskRMS": 0.9973828210701972,
+    "rgbRMS": 2.1200730552590197,
+    "linearRMS": 0.004409766590121445,
+    "motionTexels": 87381,
+    "differenceRMS": 0.005376126171579731,
+    "stepDifferenceRMS": 0.0012070855939508834
+   },
+   "newHashes": {
+    "basalt.dds": "eafe56138c1af943c50ca3c51649dc459b7b229e5699ce6a48b6aa52d7f51900",
+    "basalt_n.dds": "412f8747d9caa895b0df70a2102a79521d6d2f10242890e4a848339123455a18"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "a004fe556011e9ace887a0ef8dc940bd5370b8b98212d4371d9a11fa1c541186",
+   "changed": [
+    "basalt.dds",
+    "basalt_n.dds"
+   ]
+  },
+  "flags": {
+   "width": 2048,
+   "installedHashes": {},
+   "native": {
+    "flags.png": "d9c0ee2e50a058c760a0b655c0a35935574b108c5ea555fed522c1c05de85b2c",
+    "flags_n.png": "bf438422ba7cba8931f4966d75666707da1cc2d1c3879f65bdd9883beb287d1f",
+    "flags_r.png": "87cea8ae94ff20bf270d18506bb7b39233f6569fef0cb073b6c587736cafd3b1"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {},
+   "reference": "rounded",
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 4.38988235888785,
+    "maskRMS": 0.9745418229234949,
+    "rgbRMS": 2.4971622482737237,
+    "linearRMS": 0.008775031806949052,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0054949841601933435,
+    "stepDifferenceRMS": 0.0010581678071867257
+   },
+   "newHashes": {
+    "flags.dds": "be504710747974014491a5ba0a7f9d6fdb52310b44c71cf5dff6f1c44ad65352",
+    "flags_n.dds": "e1256b37a0669d2718171c186d3b5f78968a9677b7b715280e5766134b79217d"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "4a12d8e72619cea7b2d40942d08aeb278210dab841aa3c78fea801ba2801052f",
+   "changed": [
+    "flags.dds",
+    "flags_n.dds"
+   ]
+  },
+  "freestone": {
+   "width": 2048,
+   "installedHashes": {},
+   "native": {
+    "freestone.png": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+    "freestone_n.png": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4",
+    "freestone_r.png": "731efcaccf90e63b18a861d6c6ab5c6f9e35b9d7d6aff4aab0c8d4a5f9a09d5d"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {},
+   "reference": "rounded",
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 2.3726002781010394,
+    "maskRMS": 0.7823284435364971,
+    "rgbRMS": 2.318781882536642,
+    "linearRMS": 0.009929448165344986,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0022234625362448027,
+    "stepDifferenceRMS": 0.0003980308110020677
+   },
+   "newHashes": {
+    "freestone.dds": "e065e84c4bba2278dda13afea037f628956687f4acda07ddfcd9d42947681821",
+    "freestone_n.dds": "98db8c0e00f6dac34711d1e4cbeb224e42575a3324174d5d52d7c153f3c60d34"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "6175d71db4bc0ee1197fa835f0611ac1b66933ff365d0cea596f58daadfda2d5",
+   "changed": [
+    "freestone.dds",
+    "freestone_n.dds"
+   ]
+  },
+  "glaze": {
+   "width": 2048,
+   "installedHashes": {},
+   "native": {
+    "glaze.png": "ea6665933d6f23babe5328f330ff4f72b6a7f2209b2ab98bf3e31b91369032f0",
+    "glaze_n.png": "994ba607dd4adb80d654ec13c8cff5f2ac21a979d441506e45a5832a46118a1a",
+    "glaze_r.png": "b5a21f7308e54f2d74caeec4b637becc6f489b5902a1da23dfbe3f2b77038315"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {},
+   "reference": "rounded",
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 0.5478465256112556,
+    "maskRMS": 1.4186750236309993,
+    "rgbRMS": 1.849318459017754,
+    "linearRMS": 0.0037701882062227193,
+    "motionTexels": 87381,
+    "differenceRMS": 0.008112293520639415,
+    "stepDifferenceRMS": 0.004188722566366165
+   },
+   "newHashes": {
+    "glaze.dds": "8529bac6eb2271da6c7ec1e013ee1c47e60e39c8e9991572a63a4a156b92834b",
+    "glaze_n.dds": "286b721a213a12d1d76d6cbf4a0bee5bf605265a67a747e4a47d327d8df61e24"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "db836cf7feda4d778a9cc0b49944b0e51f9882cc0a8b53b35cb1c2aa33ca103c",
+   "changed": [
+    "glaze.dds",
+    "glaze_n.dds"
+   ]
+  },
+  "ivory": {
+   "width": 2048,
+   "installedHashes": {},
+   "native": {
+    "ivory.png": "64630510213d24fded16b497a71b702ce500c988a72f3f52f4045de3b9e704ec",
+    "ivory_n.png": "ab418ea061233a939d56d1873f08a0aed75a59105359253c4c500acbde9f6b7d",
+    "ivory_r.png": "3872d6ec92b55be46d779b44076549e3c9ba8dc79b096a661e5253692b31def8"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {},
+   "reference": "rounded",
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 2.018774251733034,
+    "maskRMS": 0.7842706423552094,
+    "rgbRMS": 2.550410064101915,
+    "linearRMS": 0.015733471320177585,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0018926285320017692,
+    "stepDifferenceRMS": 0.0003359303159131291
+   },
+   "newHashes": {
+    "ivory.dds": "54b92f035468b3d1a6f8cc7f926d476bed3edd8da9439de2d43325437c77873a",
+    "ivory_n.dds": "10c1dc7a91e4f6d435fc228bfc84f69b32bd16aaf0f305b521b5fe1c89e7bd22"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "4b6699695e2ac98adb4fc639bbe13248179349ed6b2d296433ebb83834162ded",
+   "changed": [
+    "ivory.dds",
+    "ivory_n.dds"
+   ]
+  },
+  "leaf": {
+   "width": 2048,
+   "installedHashes": {},
+   "native": {
+    "leaf.png": "2774caf8b71881915b52d81d7da380231ae2f8a84ca6227cd56f74152e1a6e6a",
+    "leaf_n.png": "a6615949b7a682d043ffc921e0dc18c170bb6c910cd1a905862b10a43c0dba52",
+    "leaf_r.png": "fc355e3bdce983501353860cc906a947a171867a9b92083e8941259a2569aa22"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {},
+   "reference": "rounded",
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 0.7472948941253821,
+    "maskRMS": 1.3023510154937943,
+    "rgbRMS": 2.330273237862868,
+    "linearRMS": 0.003173269523864444,
+    "motionTexels": 87381,
+    "differenceRMS": 0.002581505561332511,
+    "stepDifferenceRMS": 0.0005807005318843781
+   },
+   "newHashes": {
+    "leaf.dds": "007f771fd1cf4ac80351705d8e67346a35c7ceb409d20bba8fec5ea8924d6891",
+    "leaf_n.dds": "4e5505fbe886d8ee1b86336b6708acc20677d283dbbb1b5f782fba3d122645b5"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "4c0eeb0141f38c6bab82cc9dcd0eea9d92ace302b1e535b5f3c5ae72b87d70bb",
+   "changed": [
+    "leaf.dds",
+    "leaf_n.dds"
+   ]
+  },
+  "madder": {
+   "width": 2048,
+   "installedHashes": {},
+   "native": {
+    "madder.png": "23f6adb4624032740c25b7343fbad428800f710462b34de47b38268410f00611",
+    "madder_n.png": "aa618fc8339b50996a36085350f691da1ca938c0a7e14194b02eb4e10397487c",
+    "madder_r.png": "9c1b18bcffe10e546d5ef602e6177c3431d3f208782bcb489bc06b16b6b5443e"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {},
+   "reference": "rounded",
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 2.3495925487753873,
+    "maskRMS": 0.7645024005713454,
+    "rgbRMS": 2.2433707678200174,
+    "linearRMS": 0.00471241148303168,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0014380490875641645,
+    "stepDifferenceRMS": 0.0002133882184805785
+   },
+   "newHashes": {
+    "madder.dds": "2af4048e3849f62d236a647b7a9d0e181791c42e1b29e4366fdb601f78bcf76a",
+    "madder_n.dds": "4ba1c3d9b75a80cfa26b2cd8f9e90d86fe0020ba193d777d7b79b9869d0265e3"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "23a63136ccf8fc454adb9b9d89055a4902108482b3f75ae405295d04e478f74f",
+   "changed": [
+    "madder.dds",
+    "madder_n.dds"
+   ]
+  },
+  "moss": {
+   "width": 2048,
+   "installedHashes": {},
+   "native": {
+    "moss.png": "b28e1588eea9d50ad4e50dfeed8d6c81a5b9554f54975d2bd3828c2745cc2489",
+    "moss_n.png": "813d74ee30bbd8233dadf180731c841f9e96341fe171c71c87b662af668605da",
+    "moss_r.png": "7aeff167e510f0a8f532b14f2a447255f449c455ad9d77071b54407a90759acf"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {},
+   "reference": "rounded",
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 5.288488107789813,
+    "maskRMS": 0.5803957195270882,
+    "rgbRMS": 3.4553041524504797,
+    "linearRMS": 0.007551091569782528,
+    "motionTexels": 87381,
+    "differenceRMS": 0.0012222455031317267,
+    "stepDifferenceRMS": 0.0001621669042820297
+   },
+   "newHashes": {
+    "moss.dds": "eeac18f57b60b60ebc94662db249a79a7c55285fc3a36b4a1ad12c2d06aaeeba",
+    "moss_n.dds": "35181a40688d1dfa409d59282ef4b28ce3293a88c403d9eb1817015364dcb41c"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "001f6c0983f45b389fed6329944f7c8f5d8a409af8b535ee411f0ffea9b73058",
+   "changed": [
+    "moss.dds",
+    "moss_n.dds"
+   ]
+  },
+  "shadow": {
+   "width": 2048,
+   "installedHashes": {},
+   "native": {
+    "shadow.png": "b3a5b16997a41221c370dc6c82cc47b43af65c89b10dfa12e703ef8787902620",
+    "shadow_n.png": "7f2429a314342a6cc3da8d4e9eab16ad03e1700f6dfabc57261104e5a9c1aa10",
+    "shadow_r.png": "48a472cf2208e84aa1772453ca83139af85145ba10ced25a871c16d05ef192ed"
+   },
+   "installedRecordSHA256": null,
+   "installedGate": "missing or damaged bake record",
+   "structure": {},
+   "reference": "rounded",
+   "currentScores": {
+    "texels": 5592405,
+    "levels": 12,
+    "angleRMS": 0.8884895547467999,
+    "maskRMS": 0.5355818996902977,
+    "rgbRMS": 3.184557015580726,
+    "linearRMS": 0.0017970606517763994,
+    "motionTexels": 87381,
+    "differenceRMS": 0.00023243325229249377,
+    "stepDifferenceRMS": 1.5691754645946243e-05
+   },
+   "newHashes": {
+    "shadow.dds": "4869eefaeda2733c9d770168f3acd63f0c53470bdc4a4ae14602c7a2cc7814d3",
+    "shadow_n.dds": "d12a7783901b9bb12176882c4f312267482db7c79cad9a8b64aa37d4d174e18e"
+   },
+   "mipBytes": 8388648,
+   "recordSHA256": "2ddeb79a77e05348c1d9c6fcdfd098d4eb7d3c9b6c333bfae9190d7026944d3d",
+   "changed": [
+    "shadow.dds",
+    "shadow_n.dds"
+   ]
+  }
+ },
+ "errors": {},
+ "verifiedInstalled": 0,
+ "prior": {},
+ "pairedPrior": {},
+ "pairedCurrent": {},
+ "pending": [],
+ "note": "RMS over all mip texels in degrees for normals, byte codes for specular and diffuse, unit linear colour, native motion sample weights for highlights and steps. Rolling records refer to temporary verified pairs, never to installed game assets."
+}

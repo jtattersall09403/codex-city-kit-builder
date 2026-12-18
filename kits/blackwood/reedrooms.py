@@ -14,15 +14,15 @@ APOTHEM=3.209
 VENTS=(2,4,7,10)
 PITCH=pi/6
 
-def stick(f,a,b,d,mat='drift'):
+def stick(f,a,b,d,mat='drift',*,caps=False):
  if mat=='cord' and d<.039:
-  # Small diameter seams are snapped triangular strands. Their ends sit
-  # inside tied poles, so they require no internal closing plates.
+  # A captive binding terminates inside its pole. Free weft ends
+  # need one triangle at each cut to close the triangular strand.
   ax=np.array(b)-a;ax=ax/hypot(*ax)
   u=np.cross(ax,[0,0,1] if abs(ax[2])<.95 else [0,1,0]);u=u/np.linalg.norm(u)
   v=np.cross(ax,u)
   ring=[d*.577*(u*cos(t)+v*sin(t)) for t in (0,tau/3,2*tau/3)]
-  f.loft('cord',[[q+pt for q in ring] for pt in (a,b)],cap=False)
+  f.loft('cord',[[q+pt for q in ring] for pt in (a,b)],cap=caps)
  else:f.beam(mat,a,b,d,rounds=5 if f.lod or d<.05 else 9)
 def lash(f,x,y,z,r,turns=3,axis=2):
  # Alternately opposed crossed turns cinch the twin horizontal wraps.
@@ -45,13 +45,13 @@ def rhomb(f,x,y,z,w,h,ink='straw',fill='madder'):
  for j,(pct,mat) in enumerate(((1,ink),(.861,fill),(.473,ink),(.322,fill))):
   a=w*pct/2;b=h*pct/2;t=y+.004*j
   f.face(mat,[(x-a,t,z),(x,t,z+b),(x+a,t,z),(x,t,z-b)])
-def border(f,L,z,h,trim):
+def border(f,L,z,h,trim,*,free_ends=False):
  f.box('madder' if trim!='straw' else 'umber',0,.021,z,L,.022,h)
  for s in (-1,1):
   v=z+s*h*.5
   stick(f,(-L/2,.051,v),(L/2,.051,v),.074)
   if not f.lod:
-   stick(f,(-L/2,.063,v+.044*s),(L/2,.063,v+.044*s),.032,'cord')
+   stick(f,(-L/2,.063,v+.044*s),(L/2,.063,v+.044*s),.032,'cord',caps=free_ends)
  if f.lod:return
  n=max(2,round(L/.522))
  for i in range(n):
@@ -68,7 +68,15 @@ def banner(f,x,y,top,w,h,trim):
    p.append([(X,y,top),(X,y+.057+.017*cos(u*9),top-h+.738*w*abs(u))])
   a,b=p
   q=[a[0],b[0],b[1],a[1]]
-  f.face('madder' if trim!='straw' else 'lozenge',q);f.face('straw',q[::-1])
+  # A separate backing follows the same panel diagonal. Close the hem
+  # and edges instead of crossing two reverse-wound nonplanar quads.
+  f.face('madder' if trim!='straw' else 'lozenge',q)
+  back=[(X,Y-.004,Z) for X,Y,Z in q]
+  f.face('straw',[back[0],back[3],back[2],back[1]])
+  for i in (0,1,2,3):
+   if (i==1 and j<n-1) or (i==3 and j):continue
+   k=(i+1)%4
+   f.face('straw',[q[k],q[i],back[i],back[k]])
   if f.lod:continue
   X,Y,Z=a[1]
   length=f.r.uniform(.086,.234)
@@ -76,12 +84,12 @@ def banner(f,x,y,top,w,h,trim):
   if j%2==0:
    f.turn('straw',X,Y,[(Z-length-.101,.036),(Z-length,.015),(Z-length+.028,.022)],6)
  for i in range(2):rhomb(f,x,y+.087,top-h*(.241+.383*i),w*.892,h*.356,'cord','madder')
-def panel(f,L,H,trim,vent=False,rise=0,stone=False):
+def panel(f,L,H,trim,vent=False,rise=0,stone=False,*,free_ends=False):
  # Woven panel normal points into +Y. The inner skin sits at Y=0.
  half=L*.5+.027
  f.slab('wicker',[(-half,-.12),(half,-.12),(half,H+rise),(-half,H)],-.073,.146)
  f.hit(0,-.034,min(H,H+rise)*.5,L,.232,min(H,H+rise))
- border(f,L,.493,.532,trim)
+ border(f,L,.493,.532,trim,free_ends=free_ends)
  for z in (.115,2.047):
   stick(f,(-half,.041,z),(half,.044,z+.009),.107)
  n=max(3,round(L/.322))
@@ -103,7 +111,7 @@ def panel(f,L,H,trim,vent=False,rise=0,stone=False):
  if not f.lod:
   for j in range(19):
    z=.869+j*.061
-   stick(f,(-half,.017,z),(half,.021,z+f.r.uniform(-.022,.022)),f.r.uniform(.022,.037),'cord')
+   stick(f,(-half,.017,z),(half,.021,z+f.r.uniform(-.022,.022)),f.r.uniform(.022,.037),'cord',caps=free_ends)
   for i in range(1,n):
    x=L*(i/n-.5)
    for j in (0,1):
@@ -164,7 +172,7 @@ def outshut(f,h):
   timber(f,(-half+.309,.173,rear-.769),(-.009,.162,.071),.083)
  for s in (-1,1):
   with f.at(s*(half-.092),0,0,s*pi/2):
-   panel(f,d,(front if s==1 else rear)+.045,trim,rise=s*r)
+   panel(f,d,(front if s==1 else rear)+.045,trim,rise=s*r,free_ends=True)
    for j in (0,1):
     x=s*(.5-j)*(d-.568)
     H=front+r*(.5+s*x/d)

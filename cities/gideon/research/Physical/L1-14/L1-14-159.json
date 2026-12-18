@@ -1,0 +1,354 @@
+{
+ "amberChangedSource": {
+  "amber.png": "7125e19cac889d637674dd9af9a95d6b1877755800d8c9319d11ae3c3da1ac60",
+  "amber_n.png": "b6f56a05de92d3f845f2198203f13e791c7d4d70b829198e30e676ca3e6579df",
+  "amber_r.png": "07b75f6ccf70ae74caf162bbc815a94e52304a963801740f4fbbd60511e3ff6b"
+ },
+ "currentChangedInputs": {
+  "src/fittings.py": "e67cf67464e1e2acf10e7f288b64f0e81e7e51c7b238da48cb0e9fd80af37596"
+ },
+ "directFixtures": {
+  "WallLamp:game:0": {
+   "fit": "6205f216a921a2d9699f3ea040f5695811c9ff4ef7dc9f0b341c00cd65a989f1",
+   "groups": {
+    "amber": [
+     24,
+     "e59a1e6f4a1a1a5cead2b38609cb07fbd241844f162d10237a4a74f7bb18ba15"
+    ],
+    "bronze": [
+     852,
+     "79cbe27ab14d19a1103fee52c867a02be217942e0622a41eddb99e7857e98b7b"
+    ],
+    "iron": [
+     1114,
+     "87cfa19df670d9258642f5b2a96ce958bb6b542253909bca9f00d500cfbac392"
+    ]
+   },
+   "hulls": 0,
+   "seed": "b42c12a81243bc10e9c656f790c0a0d78d500d7ccb1210407e0c3fbdb36cb722",
+   "sockets": 2
+  },
+  "WallLamp:game:1": {
+   "fit": "6205f216a921a2d9699f3ea040f5695811c9ff4ef7dc9f0b341c00cd65a989f1",
+   "groups": {
+    "amber": [
+     12,
+     "6cb4412c08d3d0847e64fac39d59ef5b9045b12bcfcab8eb1ec3ff2fc226181a"
+    ],
+    "bronze": [
+     100,
+     "b66b4f146aa14ce232e4cc25909d5966b4eeb772c3cb6cd5b8418d67d0588572"
+    ],
+    "iron": [
+     232,
+     "26be2d46296054934a2d343a1b4e4f159f0cab196a21c8473b474e6ec5499cf3"
+    ]
+   },
+   "hulls": 0,
+   "seed": "b42c12a81243bc10e9c656f790c0a0d78d500d7ccb1210407e0c3fbdb36cb722",
+   "sockets": 2
+  },
+  "WallLamp:source:0": {
+   "fit": "6205f216a921a2d9699f3ea040f5695811c9ff4ef7dc9f0b341c00cd65a989f1",
+   "groups": {
+    "amber": [
+     2480,
+     "1e30145271ea337c0e77a8ca389a94efd3d1efa7156f00450822e87e4c2370fa"
+    ],
+    "bronze": [
+     7803,
+     "b343ecf6cc4a41ae0abb930b820a38ddc1ea4b074d6102ffec1c954ef1204a43"
+    ],
+    "iron": [
+     14868,
+     "0d713a0d62b0fc83be58cb8910ba697afea1a99b0c9b5ce65a23daabc4792327"
+    ]
+   },
+   "hulls": 0,
+   "seed": "b42c12a81243bc10e9c656f790c0a0d78d500d7ccb1210407e0c3fbdb36cb722",
+   "sockets": 2
+  },
+  "WallLamp:source:1": {
+   "fit": "6205f216a921a2d9699f3ea040f5695811c9ff4ef7dc9f0b341c00cd65a989f1",
+   "groups": {
+    "amber": [
+     12,
+     "ea7b0bec90763ca3ad473755b3e561ffd99bfd82a00716e774625dce52650627"
+    ],
+    "bronze": [
+     96,
+     "b0a53c9037eebeb59b6d16d8481768b55613842721bd587835bd6cee2ae7ac3a"
+    ],
+    "iron": [
+     332,
+     "1a5db39c87cac0621bb28c986efe4fc97a423f4971af30c1563bfddb3a4113d0"
+    ]
+   },
+   "hulls": 0,
+   "seed": "b42c12a81243bc10e9c656f790c0a0d78d500d7ccb1210407e0c3fbdb36cb722",
+   "sockets": 2
+  }
+ },
+ "key": "L1-14",
+ "lamp146": "373b4ed928aa491cb4f88caf809e21867e8bcf30872b32f3cc3dab54bb4366dd",
+ "lamp150": "893358f261ec78e0c4f3b6c6fcc9797d9c511d936e1b6ee3c9e2dd7f2477a2d4",
+ "lampsMatching": 12,
+ "matchingPacked": {
+  "WallLamp:game:0": {
+   "placed": 49,
+   "sha": "a2a68cd5c0bb5f5461ce61a791ca576c48516d3a33ce729783a4a3ca4c8acee6",
+   "triangles": 1990
+  },
+  "WallLamp:game:1": {
+   "placed": 49,
+   "sha": "0ec9c3f6314633e18d0c0ea187d3b64ecd8866503863b6f12f7cf864a8cbe1c2",
+   "triangles": 344
+  }
+ },
+ "note": "Identical focused replays from scan158/src and Gideon/src on source and game near and far. Fixture groups contain triangle counts and SHA256 of all float32 positions, normals and UVs. Fit and seed digests compare like-for-like invocations. No frame approval or Skyrim runtime measurements.",
+ "originalScope": "b46d21efdfd83f64f4fa683894feea5c9a413a12258b6c13aa291653c63f6831",
+ "roofCheck": [
+  {
+   "current": "fee713009e61a973832ee12fa168e06381d11f63058305c4fb33d86ed1f6b55f",
+   "currentFaces": 140698,
+   "evidence": "roof152",
+   "key": "Hip11x3",
+   "matchGeometry": false,
+   "matchMesh": false,
+   "matchOwners": false,
+   "reference": "cca19712a360c38edad67be65528215f5b139baacb3d9c16335e887c1693662f",
+   "referenceFaces": 158384
+  },
+  {
+   "current": "b021be2cb514988656990f7b095b4dafe87b7758b4fe9d2b249ec9f6f68c114e",
+   "currentFaces": 107832,
+   "evidence": "roof152",
+   "key": "Hip8x3",
+   "matchGeometry": false,
+   "matchMesh": false,
+   "matchOwners": false,
+   "reference": "378086e60c8cf3e49a0e8e5232f720828d67ca193b89fe697651a528e3e998e0",
+   "referenceFaces": 121626
+  },
+  {
+   "current": "b021be2cb514988656990f7b095b4dafe87b7758b4fe9d2b249ec9f6f68c114e",
+   "currentFaces": 107832,
+   "evidence": "roof152",
+   "key": "Hip8x3",
+   "matchGeometry": false,
+   "matchMesh": false,
+   "matchOwners": false,
+   "reference": "378086e60c8cf3e49a0e8e5232f720828d67ca193b89fe697651a528e3e998e0",
+   "referenceFaces": 121626
+  },
+  {
+   "current": "b021be2cb514988656990f7b095b4dafe87b7758b4fe9d2b249ec9f6f68c114e",
+   "currentFaces": 107832,
+   "evidence": "roof152",
+   "key": "Hip8x3",
+   "matchGeometry": false,
+   "matchMesh": false,
+   "matchOwners": false,
+   "reference": "378086e60c8cf3e49a0e8e5232f720828d67ca193b89fe697651a528e3e998e0",
+   "referenceFaces": 121626
+  },
+  {
+   "current": "b021be2cb514988656990f7b095b4dafe87b7758b4fe9d2b249ec9f6f68c114e",
+   "currentFaces": 107832,
+   "evidence": "roof152",
+   "key": "Hip8x3",
+   "matchGeometry": false,
+   "matchMesh": false,
+   "matchOwners": false,
+   "reference": "378086e60c8cf3e49a0e8e5232f720828d67ca193b89fe697651a528e3e998e0",
+   "referenceFaces": 121626
+  },
+  {
+   "current": "5dd873a4de031f9f0366bb1cb4aad6e6d4cc44e0c88bc78855fa772bf13eafe5",
+   "currentFaces": 41112,
+   "evidence": "roof152",
+   "key": "Hip3x2",
+   "matchGeometry": false,
+   "matchMesh": false,
+   "matchOwners": false,
+   "reference": "1fc022190553ae7d613c2512ef28a61371647083f7ecc0f07b9a0f9c3c6f2984",
+   "referenceFaces": 46739
+  },
+  {
+   "current": "f6aaba84660867d9c82ec67da2f15d1e3cfac96a60d582e0943837ecd10f8d8d",
+   "currentFaces": 75871,
+   "evidence": "roof152",
+   "key": "Hip5x3",
+   "matchGeometry": false,
+   "matchMesh": false,
+   "matchOwners": false,
+   "reference": "d4e86558ca6155c6a6067fab46f998de22c6292635917f29b9b1247a9f37d48a",
+   "referenceFaces": 85891
+  },
+  {
+   "current": "f1f127e00b09e32df4560f7cf79c6da2005a1d4e1cc3f88e2cecc95143364972",
+   "currentFaces": 22241,
+   "evidence": "roof152",
+   "key": "Hip1x2",
+   "matchGeometry": false,
+   "matchMesh": false,
+   "matchOwners": false,
+   "reference": "151dd6c48d856f37d8d771dc51fec1e7d76d9588ec88a0926d9659f6cce7e0d0",
+   "referenceFaces": 25203
+  },
+  {
+   "current": "f1f127e00b09e32df4560f7cf79c6da2005a1d4e1cc3f88e2cecc95143364972",
+   "currentFaces": 22241,
+   "evidence": "roof152",
+   "key": "Hip1x2",
+   "matchGeometry": false,
+   "matchMesh": false,
+   "matchOwners": false,
+   "reference": "151dd6c48d856f37d8d771dc51fec1e7d76d9588ec88a0926d9659f6cce7e0d0",
+   "referenceFaces": 25203
+  },
+  {
+   "current": "5dd873a4de031f9f0366bb1cb4aad6e6d4cc44e0c88bc78855fa772bf13eafe5",
+   "currentFaces": 41112,
+   "evidence": "roof152",
+   "key": "Hip3x2",
+   "matchGeometry": false,
+   "matchMesh": false,
+   "matchOwners": false,
+   "reference": "1fc022190553ae7d613c2512ef28a61371647083f7ecc0f07b9a0f9c3c6f2984",
+   "referenceFaces": 46739
+  },
+  {
+   "current": "5dd873a4de031f9f0366bb1cb4aad6e6d4cc44e0c88bc78855fa772bf13eafe5",
+   "currentFaces": 41112,
+   "evidence": "roof152",
+   "key": "Hip3x2",
+   "matchGeometry": false,
+   "matchMesh": false,
+   "matchOwners": false,
+   "reference": "1fc022190553ae7d613c2512ef28a61371647083f7ecc0f07b9a0f9c3c6f2984",
+   "referenceFaces": 46739
+  },
+  {
+   "current": "e358ae3e0940c3813c388587e74a700c9f375d393eec82ffe01fecf2dce5e2fb",
+   "currentFaces": 53716,
+   "evidence": "roof152",
+   "key": "Hip3x3",
+   "matchGeometry": false,
+   "matchMesh": false,
+   "matchOwners": false,
+   "reference": "be53eb522c02ce3ff08ca715d71868af5913bba4216bdae71b8543f8052e49f9",
+   "referenceFaces": 61111
+  },
+  {
+   "current": "76e93e726cb3ddd293c69fccaac3629bdaab87e22b9674b7185979c5ab9f25c2",
+   "currentFaces": 32684,
+   "evidence": "roof152",
+   "key": "Hip2x2",
+   "matchGeometry": false,
+   "matchMesh": false,
+   "matchOwners": false,
+   "reference": "b4ef8cef023f2c83ece5361c5dbd062da615bbd97e9ed54ad0229c86bfeaaed8",
+   "referenceFaces": 37241
+  },
+  {
+   "current": "f6aaba84660867d9c82ec67da2f15d1e3cfac96a60d582e0943837ecd10f8d8d",
+   "currentFaces": 75871,
+   "evidence": "ends152",
+   "key": "Hip5x3",
+   "matchGeometry": false,
+   "matchMesh": false,
+   "matchOwners": false,
+   "reference": "d4e86558ca6155c6a6067fab46f998de22c6292635917f29b9b1247a9f37d48a",
+   "referenceFaces": 85891
+  },
+  {
+   "current": "f1f127e00b09e32df4560f7cf79c6da2005a1d4e1cc3f88e2cecc95143364972",
+   "currentFaces": 22241,
+   "evidence": "ends152",
+   "key": "Hip1x2",
+   "matchGeometry": false,
+   "matchMesh": false,
+   "matchOwners": false,
+   "reference": "151dd6c48d856f37d8d771dc51fec1e7d76d9588ec88a0926d9659f6cce7e0d0",
+   "referenceFaces": 25203
+  },
+  {
+   "current": "e358ae3e0940c3813c388587e74a700c9f375d393eec82ffe01fecf2dce5e2fb",
+   "currentFaces": 53716,
+   "evidence": "ends152",
+   "key": "Hip3x3",
+   "matchGeometry": false,
+   "matchMesh": false,
+   "matchOwners": false,
+   "reference": "be53eb522c02ce3ff08ca715d71868af5913bba4216bdae71b8543f8052e49f9",
+   "referenceFaces": 61111
+  },
+  {
+   "current": "76e93e726cb3ddd293c69fccaac3629bdaab87e22b9674b7185979c5ab9f25c2",
+   "currentFaces": 32684,
+   "evidence": "ends152",
+   "key": "Hip2x2",
+   "matchGeometry": false,
+   "matchMesh": false,
+   "matchOwners": false,
+   "reference": "b4ef8cef023f2c83ece5361c5dbd062da615bbd97e9ed54ad0229c86bfeaaed8",
+   "referenceFaces": 37241
+  },
+  {
+   "current": "1bba1a80cf6bfafe76f5d554b5bd14aaef1af67841b214d87478520ad50e3cb1",
+   "currentFaces": 64176,
+   "evidence": "comparison",
+   "key": "WatchRoof",
+   "matchGeometry": true,
+   "matchMesh": true,
+   "matchOwners": true,
+   "reference": "1bba1a80cf6bfafe76f5d554b5bd14aaef1af67841b214d87478520ad50e3cb1",
+   "referenceFaces": 64176
+  },
+  {
+   "current": "bee24fa42aee217f440f83d06aaf3197f4a6153aeccfee9c31865487781b1dee",
+   "currentFaces": 63792,
+   "evidence": "comparison",
+   "key": "Belvedere",
+   "matchGeometry": false,
+   "matchMesh": false,
+   "matchOwners": false,
+   "reference": "7f0de7fb7f3a0ec5e8d32be0e1b1adda5729d1426854328326fc29bd1c08a850",
+   "referenceFaces": 63972
+  },
+  {
+   "current": "b021be2cb514988656990f7b095b4dafe87b7758b4fe9d2b249ec9f6f68c114e",
+   "currentFaces": 107832,
+   "evidence": "comparison",
+   "key": "Hip8x3",
+   "matchGeometry": true,
+   "matchMesh": true,
+   "matchOwners": true,
+   "reference": "b021be2cb514988656990f7b095b4dafe87b7758b4fe9d2b249ec9f6f68c114e",
+   "referenceFaces": 107832
+  }
+ ],
+ "roofNote": "The 17 historical roof152/ends152 records are marked unavailable by stock_evidence when scaled geometry or owners differ. Newer comparison final records checked separately. Unmatched roofs require fresh visual evidence.",
+ "scan158": "7c69796b3456105a50cfce713d27415b94a75b29a143df87b5c717358e228206",
+ "sourceDependencies": {
+  "src/fired_stock.py": "2361c5b36952f25da68938e4e61fdad4c871a9636adeabfecb3ed2476ba71a70",
+  "src/fittings.py": "e67cf67464e1e2acf10e7f288b64f0e81e7e51c7b238da48cb0e9fd80af37596",
+  "src/game_light.py": "94526ded93192c35b40d953a67f8c71f3b3d37bf2c3eb3951d0149edb9bd3a35",
+  "src/light_stock.py": "adbbc3fdf427c6488e91513446b99d666dcfb3f8fbf0a8a648a71369cde035bf",
+  "src/quarries.py": "13c83de7f87ea0c478deac62dcdd7151f8e7338972a479347febc6753bf3393e",
+  "src/returns.py": "584fb2551be03bce3e9a7deb7963e2b79c19ebfd8f78992a59e986cd8f105149",
+  "src/roofing.py": "c529c0447d402fc7e523af5d9e092eb70369b6ecdc6d4c5d7dc481de750119b3"
+ },
+ "sourceFiles": {
+  "check.py": "d3c0a1944435284ef156f7cd914b322ce8476f2cef7e2b1c9ae092cd2f6c5fcb",
+  "focused.json": "41e252b9d09543aa53faaf1ac93e5250ba9e69eeb2fc5eb9725b99cfac91e16c",
+  "focused.py": "99d1bce56749bb8d8f5ef8c1cf13cdd7044c008a574cadd7e562f79f9d1c2b9e",
+  "latest.json": "9ca779981fb89d2c7a9ca3ac5425b5976b1978a44e29852b052597ef531e1a91",
+  "owners.json": "20dd2ba63827aedd609df586a1857dcba20af383e8a52a62863531dc5c8dafcb",
+  "owners.py": "f5ab884a2816e5f86d0bd3935a0bdc65bca783603550ac8511316f9fe2268a81",
+  "reports.py": "863b2655248dccfca62f160c34419e63f1d006df1cd13f08b4eac7e17ba19a83",
+  "scan158.json": "9ca779981fb89d2c7a9ca3ac5425b5976b1978a44e29852b052597ef531e1a91"
+ },
+ "summary": "WallLamp all 12 groups match both archived replays. Lamp fit and seed agree between scan158 and current focused builds. Roof receipts and native amber are distinct checks."
+}

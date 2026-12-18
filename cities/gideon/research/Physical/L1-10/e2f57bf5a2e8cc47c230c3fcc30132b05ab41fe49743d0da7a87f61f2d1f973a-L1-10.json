@@ -1,0 +1,344 @@
+{
+ "authority": "Measurement only. No change of score, acceptance, tested status or scope.",
+ "changedInputs": {
+  "src/fabric.py": "2bd7940792455d216bfcd0e91dd05cc1d9cd501de78435200f5b73967dba25d3",
+  "src/tribunal.py": "0a391398023afb87fb94208f98cdd5349c37700a7b9a9cae37242a7013814140"
+ },
+ "context": {
+  "changedOutsideFloor": {
+   "ashlar": [
+    [
+     608,
+     "8b14787dea63049e39cc0086bf8fe62e1e5eb5238f4b480835265a1772529141"
+    ],
+    [
+     4671,
+     "a60f604d4f5f7d2a2e8d558638b0bbacd3fa1b47f04d62ed65276f1f0e4fc49b"
+    ]
+   ],
+   "oak": [
+    [
+     6887,
+     "5f675913a5b2487c589cee48d29114594b4f56d860dc3ea8ef5b1000a7bf52da"
+    ],
+    [
+     8095,
+     "5b36ea38a67540eddb83e4d412683ca8eddd9e042fc6704fdfb1f9cc639e8f79"
+    ]
+   ],
+   "patina": [
+    [
+     2083,
+     "ed817e5dca550be97bcda520b316517c622e1b80b55c5419ea022bb9585f9862"
+    ],
+    [
+     2224,
+     "b615f97cef45e7f8742b9d865902d8cd839cef3ec113181d3a29f40da9ffed6e"
+    ]
+   ]
+  },
+  "context": "Same fixture operator, key and detail. SHA-256 over packed little-endian float32 xyz, normals and UV plus separate hull and socket JSON. The scoped fixture keeps the earlier peening change which is already covered by the earlier cordage replay. All unchanged rows below are literal byte matches across isolated builds.",
+  "currentControls": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
+  "currentFixtureDigest": "69bb3cb8aa143380ec3cd4a6784dc8676524f9f2ecdfa0b377999923f0f78baf",
+  "exclusion": "The HearingHall near game screen introduces genuine differences in ashlar, oak and patina. This excludes the screen and whole-room images. The flags group and hull/socket records match independently.",
+  "finalManifest": "64a01fc0c8dfbab5eb598ed53cb09d0bca8526a2fc3263b39fa0be88f9687fb6",
+  "previousFixtureDigest": "12f6fc289903c7ae5c05178aa77b3fc465bfc1771fa90f8a68bc7f0e8c74d580",
+  "reviewedFixtureControls": {
+   "archivedSHA256": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
+   "cases": 56,
+   "currentSHA256": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
+   "finishControls": 8,
+   "olderInputsSHA256": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
+   "probeSHA256": "c9a853e5475a6035a7f2cba416cf8cc606bfd3702eb2d52d20d9af3acb23ef59"
+  },
+  "scopeProbe": "d190124aa94e163d04084afa8ff042cec1621dfd7efcb180840cdb24f9f80a0e"
+ },
+ "currentInputs": {
+  "src/base_fields.py": "defce3102c59e3e74acfcc373e3b7c3f0a7848642657f01d97a7b4116137d2f6",
+  "src/fabric.py": "2bd7940792455d216bfcd0e91dd05cc1d9cd501de78435200f5b73967dba25d3",
+  "src/flag_beds.py": "1586a207731f21c059b22af55ed1cb2814973462ed1b0edd1dee5545997f932c",
+  "src/pavers.py": "04b314aebf7973ae17bc4f24fcb9c8ffdb9bad1e2969bbe8a2787ef260f3a2af",
+  "src/residence.py": "83228a1eb359d9d392d5dbe673ba853e4e808432081fa3abec571304070e299b",
+  "src/smithy.py": "a8fab114718eb3048a2ea22eb0067664e41dbb211bb39974e13a55000640a5f0",
+  "src/tribunal.py": "0a391398023afb87fb94208f98cdd5349c37700a7b9a9cae37242a7013814140"
+ },
+ "family": "L1-10",
+ "matchingOutputs": {
+  "Archive:game:0": {
+   "fit": "5441b9f454760d24c3c04c4df6309acaf16e4a11427a26402009700195a841d5",
+   "groups": {
+    "ashlar": [
+     128,
+     "4fe0700e37305ff0e090da750319d2b94f5efa0fdc3c0e1f80f87889f38d82d6"
+    ],
+    "basalt": [
+     164,
+     "888195689b74b0db37a2deff9e8c67d61771a1b45686892a791f0679404a001d"
+    ],
+    "bronze": [
+     6991,
+     "ee98a8dabab709aa60fe35e6093900dc5de0fe3fa35f998b0374f2e36aae46d0"
+    ],
+    "cedar": [
+     4124,
+     "c3c52574e97aca29aa45ac58532b9c29b688ede2631310aa285e70b6fe2a5469"
+    ],
+    "endgrain": [
+     1638,
+     "71f67c147e68fe8c5853c5a24f73daf99caa5f1b17342c8160956deb2fbf2364"
+    ],
+    "flags": [
+     240,
+     "5c09bcc26fb2fca13728bd64199199d75505596edddc81a12862545dcf32001e"
+    ],
+    "oak": [
+     4668,
+     "6f192fca49219534f9b9e511e91c2c37336d07a72a29d91aeafb631f18430e07"
+    ],
+    "ochre": [
+     54,
+     "09fa820fcea1ab51d9f1486f3f79241fe54f5a87fb317501542aca1bbf5cad61"
+    ],
+    "patina": [
+     395,
+     "f9efec647410dc753fff6c7149c72830d9eb2ccccab1fc49bc93a9e7e3d67edb"
+    ],
+    "shadow": [
+     126,
+     "9a2569c6bf53a64f430c2533962842a9874afb17e331f76b7f6a37a16c2f4656"
+    ]
+   }
+  },
+  "Archive:game:1": {
+   "fit": "5441b9f454760d24c3c04c4df6309acaf16e4a11427a26402009700195a841d5",
+   "groups": {
+    "ashlar": [
+     48,
+     "c62357ace80c1783b3b635e5056ad207d9eae343ead6b35b492f8a98b2063487"
+    ],
+    "basalt": [
+     48,
+     "b1c8a23130e4c962406635d7c02b3564a274f32f23ae964437a3aba68dc14fe6"
+    ],
+    "bronze": [
+     2136,
+     "d6a8aef60ec42dbb49fa17624c113754554480b9f232b72925abb0fbbdce2d2e"
+    ],
+    "cedar": [
+     640,
+     "11da43f83a4b36ddfa6af0dcd8e7e0eb12ab947464c1be711da277cbababe77f"
+    ],
+    "endgrain": [
+     948,
+     "72c8aa83f9960653df1b3f3b46c459886c93d48fae6842e1e9a4c5712704fd6a"
+    ],
+    "flags": [
+     12,
+     "c952ed5c697d2276f99320fa2e5bd3af780866991fb686122aed52640e43bfae"
+    ],
+    "oak": [
+     1124,
+     "d1dc2b51a36ba09868022f3bd7c6a74781149499a6e1201b64f9e69f5a363b15"
+    ],
+    "ochre": [
+     24,
+     "99056101f9fed2b6baab6cb89c795a8bd92c4668e5e99623b91e493b73bf9d82"
+    ],
+    "patina": [
+     72,
+     "126149133c531419357f24d54fd5b8faf76af6598b5329e5514725fd6197fe72"
+    ],
+    "shadow": [
+     84,
+     "8a189bf0e84205cb64c7318fa3bc1c5022ef7920a6bc67c6d857bd64c1af5214"
+    ]
+   }
+  },
+  "CouncilSeat:game:0": {
+   "fit": "7becc77252bec9977d97c28553b8feda0674c429ac31fbf46c238a4576a3936e",
+   "groups": {
+    "flags": [
+     4541,
+     "93313ad0481dae9a23e59ba9e590b2af18f798712a5c6245f373c13e8ff69f06"
+    ],
+    "freestone": [
+     1609,
+     "9b44ad04326c53c44ec8e3aed10bca31b99491aac8b76cfd7f9f63020c571f76"
+    ],
+    "patina": [
+     98,
+     "85ceda77d16c6566e1e995d90ed4824f6a0a03443bbaeab37e1127db1bd0b895"
+    ]
+   }
+  },
+  "CouncilSeat:game:1": {
+   "fit": "7becc77252bec9977d97c28553b8feda0674c429ac31fbf46c238a4576a3936e",
+   "groups": {
+    "flags": [
+     180,
+     "ed83a54b440019f9e13ec71b2c6a1e8ef5423217642382381243d395d82269b7"
+    ],
+    "freestone": [
+     216,
+     "8b04a49d0d3a44e7a7dbac12e51a4a79354a80f487b995e0c3d3ddfd1105e7d5"
+    ],
+    "patina": [
+     24,
+     "a1b746ef14b7bba6df6065e40a379909f3e7f8fadb3f06c464f4f88048803b16"
+    ]
+   }
+  },
+  "Floor:game:0": {
+   "fit": "7545b026f8943963b0cd3b5e84b9de6a93601af90e397f5958ce751eadd6581b",
+   "groups": {
+    "basalt": [
+     745,
+     "e757766dcc783702b29ed2a2238190e8a22f3759a6cf6725195c4ea547f763f2"
+    ],
+    "fired": [
+     1426,
+     "478509f9e7dcc280f841e7d1f2fe588ec1aabe9f7cdd9b4bbd11687c1bf9bb86"
+    ],
+    "smoked": [
+     10286,
+     "4d1a2a3fe74b08d8fef7135e23bfb6c03e3ace8ec78a43ea9de42d4143b35aff"
+    ],
+    "worn": [
+     3367,
+     "11638662c0e595b9d9ed963317ca84846e78e3aab79376d83c11dcdd2894d6c1"
+    ]
+   }
+  },
+  "Floor:game:1": {
+   "fit": "7545b026f8943963b0cd3b5e84b9de6a93601af90e397f5958ce751eadd6581b",
+   "groups": {
+    "basalt": [
+     12,
+     "b883c5f883a69fd2a258197e342a9ee6d042ad7d16fcb70d0738b37506ca255b"
+    ]
+   }
+  },
+  "Floor:source:0": {
+   "fit": "7545b026f8943963b0cd3b5e84b9de6a93601af90e397f5958ce751eadd6581b",
+   "groups": {
+    "basalt": [
+     4590,
+     "09b61f9bd1f47df97e1f26285349a10e4c70487659c9367988c99e7b65873d56"
+    ],
+    "fired": [
+     6838,
+     "7c1270425a27d1580fe19d42cd244bf7c63c1edf7450c002046dd76916111b08"
+    ],
+    "smoked": [
+     43521,
+     "2f68d12901dac02265b68a3ddc241a9f188497525f6bda205997b60520e02c49"
+    ],
+    "worn": [
+     18048,
+     "79bd1909e1effab11867cf0f0a05c89ce7b41fd4c9888a63b2d3fe2901b25c50"
+    ]
+   }
+  },
+  "Floor:source:1": {
+   "fit": "7545b026f8943963b0cd3b5e84b9de6a93601af90e397f5958ce751eadd6581b",
+   "groups": {
+    "basalt": [
+     12,
+     "b883c5f883a69fd2a258197e342a9ee6d042ad7d16fcb70d0738b37506ca255b"
+    ]
+   }
+  },
+  "HearingHall:game:0": {
+   "fit": "d92ad9e67416bfd735642426193af88dc5f1e47de6a36320c7a42db21708a94b",
+   "groups": {
+    "flags": [
+     884,
+     "b9a9f7922be8a1f345c0b8a0811507d83d388505c3ff0e347e344df0f9042e11"
+    ]
+   }
+  },
+  "HearingHall:game:1": {
+   "fit": "d92ad9e67416bfd735642426193af88dc5f1e47de6a36320c7a42db21708a94b",
+   "groups": {
+    "ashlar": [
+     264,
+     "7dc34327bf15901c37532e147ff666f280941dfd19867154be09ebfe92a43298"
+    ],
+    "basalt": [
+     200,
+     "91e0210305598491c813c3537e51c9c9b123822428ea97d305f79861279dfbc6"
+    ],
+    "brocade": [
+     224,
+     "325c708c130bdfbe9f89bfbe5816258b3fb66fe29ab8715edde5a3b4e0c1a336"
+    ],
+    "bronze": [
+     304,
+     "0d80eed0eeffd50c02da4121cab5ce8785dbf6cf71c28f0a0a8557f7c40f7963"
+    ],
+    "cedar": [
+     256,
+     "d5c3d0fa7233b565c4b6d210c91558bb6ec2869739979d15e8e3cb872b660299"
+    ],
+    "damp": [
+     64,
+     "0ab9e857db4ac764f98a0e453c41cbc2c2a65a8750a163db92294d663d5b7aa2"
+    ],
+    "endgrain": [
+     520,
+     "1e396c3456416186f89dbdb52a061a3b60831908072d6b46ce648b24be805d39"
+    ],
+    "flags": [
+     24,
+     "3ac858a0abf2ee856efd52ce66e726aac977b5cc719ff6619c59feaa8d0135eb"
+    ],
+    "freestone": [
+     36,
+     "ffe4e8472d2ac7905543b480b39359fe44994814b047a96dbb6c8b7f4c0486d9"
+    ],
+    "iron": [
+     48,
+     "095dcf870d35c58fe2ac3d899c8f1cc48b9edc1af7d79c41cbeefce256eeb7d8"
+    ],
+    "ivory": [
+     488,
+     "83e17fc6b96292bd3276a8aedf5f841084b908f4d88e6b26151414b1d47fffe5"
+    ],
+    "oak": [
+     2172,
+     "a58f3d2d6db2bfb6fcb2d4cd71ad848efad8ef39cf3646ff2798aabe7474984c"
+    ],
+    "ochre": [
+     120,
+     "579cedda2f5af2c49ec57e58f32eb62b63ae2abe9efe46ad7c0c8bf0308ac254"
+    ],
+    "oldstone": [
+     12,
+     "5857b80103c7cadf4d4db9c5e73ec314e294446b2ddc68477f80734234b38921"
+    ],
+    "patina": [
+     336,
+     "0c9455cc2e5d06c4fc246068baff53a57195bb610ca277bbce4d79cddc473a10"
+    ],
+    "plaster": [
+     24,
+     "808e6c6646db81eee7401f73b088f5bcfeb95e2f7cd233939f5a408fb1d93f65"
+    ]
+   }
+  }
+ },
+ "method": "Compare packed flags in CouncilSeat, HearingHall and Archive from the installed operators with the original tribunal.py and fabric.py versus their current bytes. Compare the four packed smithy cuts and the entire historic 56-cut fixture. Identical per-material buffers and unchanged contact metadata for the floor scope only.",
+ "priorReplaysRetained": [],
+ "reviewReceipt": "370660e332fc58cb4a5af8d3d4a7d56ebee053354d6d8172b2c4fd18ad3fa339",
+ "reviewedInputs": {
+  "src/base_fields.py": "defce3102c59e3e74acfcc373e3b7c3f0a7848642657f01d97a7b4116137d2f6",
+  "src/fabric.py": "96a99b9c03196eccfdee32e372f4712b820ecd77b597720b1fa77a8ed2af0ed9",
+  "src/flag_beds.py": "1586a207731f21c059b22af55ed1cb2814973462ed1b0edd1dee5545997f932c",
+  "src/pavers.py": "04b314aebf7973ae17bc4f24fcb9c8ffdb9bad1e2969bbe8a2787ef260f3a2af",
+  "src/residence.py": "83228a1eb359d9d392d5dbe673ba853e4e808432081fa3abec571304070e299b",
+  "src/smithy.py": "a8fab114718eb3048a2ea22eb0067664e41dbb211bb39974e13a55000640a5f0",
+  "src/tribunal.py": "563b93f20a5cd6803f08a07df8d7bc2311df6d4cef55a42593c5eafde4fe63fb"
+ },
+ "scope": "7cd06d2fe8b151c0d7803a1407ae260fe20fe4633d0ba6bbff6cabd31e9e9253",
+ "snapshotManifest": "d94a96cefa475325c4e5a1ffefd57b7c9330cf39bcd1c37bcb7d070b2920439c"
+}

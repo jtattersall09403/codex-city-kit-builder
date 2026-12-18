@@ -54,7 +54,7 @@ class StockLens(unittest.TestCase):
             a=np.float32([[-1,y,-1,0,-1,0,x,.5],[1,y,-1,0,-1,0,x,.5],[0,y,1,0,-1,0,x,.5]])
             return a
         for last,expected in ((.75,2),(.25,3)):
-            data=np.array([plane(0,.25),plane(.0001,.25),plane(.08,last),plane(.16,0)])
+            data=np.array([plane(0,.25),plane(.0001,.25),plane(.000100888,last),plane(.16,0)])
             marked=np.array([True,True,True,False])
             scene=lens.EmbreeScene()
             mesh=lens.TriangleMesh(scene,np.ascontiguousarray(data[:,:,:3]))
@@ -62,7 +62,7 @@ class StockLens(unittest.TestCase):
             hit=lens._through(scene,np.float32([[0,-.1,0],[2,-.1,0]]),np.float32([[0,1,0]]*2),
                               data,data[:,1:]-data[:,:1],marked,alpha,stats)
             self.assertEqual(hit['primID'][0],expected)
-            self.assertAlmostEqual(hit['tfar'][0],.18 if expected==2 else .26,places=6)
+            self.assertAlmostEqual(hit['tfar'][0],.100100888 if expected==2 else .26,places=6)
             self.assertLess(hit['geomID'][1],0)
             self.assertEqual(stats,dict(rays=2,holes=1,throughToSurface=1,maxDepth=expected,discarded=expected))
 
@@ -106,3 +106,25 @@ class StockLens(unittest.TestCase):
                 self.assertEqual(visible['maskedReverse'],visible['covered'] if sign>0 else 0)
                 self.assertEqual(visible['opaqueReverse'],0)
                 self.assertEqual(visible['exposed'][0]['maskedReversePixels'],visible['maskedReverse'])
+
+class Restart(unittest.TestCase):
+    def test_retry_only_self_intersection(self):
+        # The first ray returns to a rejected face. The second has a valid
+        # surface immediately behind it. Never advance this second ray twice.
+        class Scene:
+            calls=[]
+            def run(self,start,r,output):
+                self.calls.append(start.copy())
+                result=[[0,0],[0,1],[1]][len(self.calls)-1]
+                n=len(result)
+                return dict(primID=np.array(result),geomID=np.zeros(n,dtype=int),
+                            u=np.full(n,.2),v=np.full(n,.4),tfar=np.full(n,.0000001,dtype='f'))
+        a=np.zeros((2,3,8),dtype='f')
+        stats={}
+        scene=Scene()
+        hit=lens._through(scene,np.zeros((2,3),dtype='f'),np.float32([[0,0,1]]*2),a,
+             a[:,1:]-a[:,:1],np.array([True,False]),np.zeros((8,8,1),dtype='u1'),stats)
+        self.assertEqual([len(s)for s in scene.calls],[2,2,1])
+        self.assertEqual(stats['discarded'],2)
+        self.assertEqual(hit['primID'].tolist(),[1,1])
+        self.assertGreater(hit['tfar'][0],hit['tfar'][1])

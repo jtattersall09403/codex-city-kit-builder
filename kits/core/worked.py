@@ -389,7 +389,7 @@ def timber(f,m,x,y,z,w,d,h,b,shift,*,exposed=False):
     f.face(m,(p,q,v,u)[::order],shift)
     f.face(m,(q,r,v)[::order],shift)
 
-def finial(f,m,x,y,profile,n=12,a=0,*,mortise=None):
+def finial(f,m,x,y,profile,n=12,a=0,*,mortise=None,crown=0.):
  # Rolled lips at the end cheeks. Turn a second pass at pronounced necks,
  # retaining straight landings for rings, foot blocks and hanging fittings.
  profile=list(profile)
@@ -410,7 +410,7 @@ def finial(f,m,x,y,profile,n=12,a=0,*,mortise=None):
    else:section.append(p)
   else:section.append(p)
  from polish import cut_profile
- if getattr(f,'profile','source')=='game':
+ if f.lod or getattr(f,'profile','source')=='game':
   # A small dowel needs its diameter and seating rings. Preserve the
   # authored stops of a turned shaft and drop submillimetre fillet runs.
   outer=max(r for z,r in profile)
@@ -437,7 +437,12 @@ def finial(f,m,x,y,profile,n=12,a=0,*,mortise=None):
    side.append((x+radius*cos(ang),y+radius*sin(ang),z))
   if previous is not None:
    along=v+dist(strips[j-1],strips[j])
-   _band(f,m,previous,side,edge,v,along,shift);v=along
+   if crown and j==len(strips)-1:
+    for i,p in enumerate(side):
+     rim=(previous[i-1],previous[i],p,side[i-1])
+     f.face('endgrain',rim,(.5,.5),[(u-x,w-y) for u,w,_ in rim])
+   else:_band(f,m,previous,side,edge,v,along,shift)
+   v=along
   if j in (0,len(strips)-1) and r>0:
    if not j and mortise:
     # Bored from below. Leave an annular shoulder and close the blind end.
@@ -456,11 +461,27 @@ def finial(f,m,x,y,profile,n=12,a=0,*,mortise=None):
    cap=side if j else side[::-1]
    # A fan with the axis as centre avoids grazing slivers at the rim, even
    # when a turned end has a small eccentricity or a high station count.
+   cap_z=z+crown if j else z
    for k,p in enumerate(cap):
     q=cap[k-1]
-    f.face('endgrain' if r<.184 else m,((x,y,z),q,p),(.5,.5),
+    f.face('endgrain' if r<.184 else m,((x,y,cap_z),q,p),(.5,.5),
            ((0.,0.),(q[0]-x,q[1]-y),(p[0]-x,p[1]-y)))
   previous=side
+
+def mooring_post(f,m,x,y,z,shaft=.106,head=.134,height=.514,embed=.047):
+ """Splayed stop above a clear neck. Weather the cut to drain to the rim.
+ The supplied height is the crown, the deck stays at z."""
+ from polish import circle
+ from relief import WOOD
+ if m not in WOOD or not (0<shaft<.955*head and head<.177 and height>head and embed>0):
+  raise ValueError('invalid turned mooring post')
+ h=z+height
+ shape=[(z-embed,shaft),(h-.77*head,.935*shaft),(h-.588*head,.996*shaft),
+        (h-.429*head,.955*head),(h-.249*head,head),(h-.143*head,.975*head),
+        (h-.071*head,.868*head)]
+ if f.lod:return finial(f,m,x,y,[shape[0],shape[1],shape[4],shape[6]],6,crown=.071*head)
+ finial(f,m,x,y,shape,circle(head,8,m),crown=.071*head)
+
 
 def ferrule(f,x,y,z,stock,height,metal='iron',*,game_error=None):
  # Forged over a square post. The hammer-rolled outer edges return around

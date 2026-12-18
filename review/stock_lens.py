@@ -78,6 +78,9 @@ def _through(scene,origins,rays,data,d,marked,alpha,stats):
     ids=hit['primID']
     active=np.flatnonzero(hit["geomID"]>=0)
     active=active[marked[ids[active]]]
+    # The eye may be many metres from a sub-micron second layer. Store
+    # absolute travel in double precision while Embree solves local hits.
+    hit['tfar']=hit['tfar'].astype('d')
     rejects=depth=0
     while len(active):
         tri=ids[active]
@@ -90,14 +93,26 @@ def _through(scene,origins,rays,data,d,marked,alpha,stats):
         if depth>256:raise ValueError('Too many cutout layers on one ray')
         if depth==1:
             holes=active
-        # All lens directions are unit length. Use a few local float32 ULPs,
-        # with a 1 micron minimum step, keeping the offset out of AO distances.
+        # All lens directions are unit length. Use two local float32 ULPs,
+        # with a 0.1 micron minimum step, keeping the offset out of AO distances.
         t=hit['tfar'][active].astype('d')
         r=rays[active]
         p=origins[active]+t[:,None]*r
-        eps=np.maximum(1.e-6,4*np.finfo('f').eps*np.max(np.abs(p),axis=1))
+        eps=np.maximum(1.e-7,2*np.finfo('f').eps*np.max(np.abs(p),axis=1))
         start=np.ascontiguousarray(p+eps[:,None]*r,dtype='f')
         nxt=scene.run(start,r,output=1)
+        # At grazing incidence a rounded restart can land on the rejected
+        # triangle. Retry only those self intersections, without widening
+        # the skip distance on any distinct, closely spaced surfaces.
+        for _ in range(18):
+            same=np.flatnonzero((nxt['geomID']>=0)&(nxt['primID']==ids[active]))
+            if not len(same):break
+            eps[same]*=2
+            q=np.ascontiguousarray(p[same]+eps[same,None]*r[same],dtype='f')
+            retry=scene.run(q,r[same],output=1)
+            for field in ('primID','geomID','u','v','tfar'):
+                nxt[field][same]=retry[field]
+        else:raise ValueError('Stuck on rejected cutout triangle')
         for field in ('primID','geomID','u','v'):
             hit[field][active]=nxt[field]
         hit['tfar'][active]=nxt['tfar']+t+eps

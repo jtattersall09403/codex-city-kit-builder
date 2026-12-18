@@ -1,0 +1,19 @@
+Coaster 0 {'oak': 3212, 'drift': 4505, 'iron': 17280, 'endgrain': 1433, 'cedar': 3676, 'redcedar': 192, 'bronze': 8410, 'cord': 5264}
+chosen 1068 Counter({np.str_('drift'): 1068}) faces Counter({np.int32(7094): 844, np.int32(7004): 224})
+normal [[-7.95121596e-04 -9.26473916e-01  3.76358449e-01]
+ [-5.74848440e-04 -9.26473916e-01  3.76358449e-01]
+ [-5.74848440e-04 -8.68424475e-01  4.95820940e-01]] position [[1.1254822  0.53598201 1.39150429]
+ [1.38042808 0.80250651 1.3931818 ]
+ [2.03704405 0.80331737 1.39563143]] sun dot [0.94640595 0.97598732 0.97598732]
+7094 844 triangles [[0.        0.8033177 1.3927963]
+ [2.9333334 0.8       1.3891095]
+ [2.9333334 0.8033177 1.3972766]]
+7004 224 triangles [[0.         0.5369794  1.3913591 ]
+ [2.9333334  0.53333336 1.3896772 ]
+ [2.9283333  0.5369794  1.3960551 ]]
+region miss 0
+Coaster 1 {'oak': 488, 'drift': 744, 'endgrain': 604, 'cedar': 384, 'redcedar': 104, 'bronze': 480}
+side0 grip 6062 materials Counter({np.str_('drift'): 3895, np.str_('endgrain'): 1213, np.str_('cord'): 954}) backface 1 allback 1
+side1 grip 5634 materials Counter({np.str_('drift'): 4047, np.str_('endgrain'): 1548, np.str_('cedar'): 39}) backface 0 allback 1
+sky0 grip 9284 materials Counter({np.str_('endgrain'): 5025, np.str_('cord'): 2403, np.str_('drift'): 1775, np.str_('cedar'): 81}) backface 0 allback 0
+sky1 grip 7728 materials Counter({np.str_('endgrain'): 4589, np.str_('drift'): 2957, np.str_('cedar'): 182}) backface 0 allback 0

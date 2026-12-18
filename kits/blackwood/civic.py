@@ -148,6 +148,16 @@ def border(f):
   f.box('basalt',0,y,-.017,3.199,.115,.061,.008)
  for x in [-1.541,1.541]:
   f.box('basalt',x,0,-.017,.114,2.965,.061,.008)
+ if not f.lod:
+  from settled_flags import inset,tessera
+  with f.at(z=-.0045):
+   inset(f,2.778,2.778)
+   for i in range(16):
+    for s in (-1,1):
+     k=(i*7+i//4+s)%12
+     tessera(f,'ochre',s*1.433,(i-7.5)*.176,.17,.083,.0165,.011,k,a=pi/2)
+     tessera(f,'ochre',(i-7.5)*.176,s*1.433,.17,.083,.0165,.011,11-k)
+  return
  for i in range(16):
   for s in [-1,1]:
    f.box('ochre',s*1.433,(i-7.5)*.176,.001,.083,.17,.022)

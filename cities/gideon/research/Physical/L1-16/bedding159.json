@@ -1,0 +1,122 @@
+{
+  "all": {
+    "endAlertRows": 20,
+    "front": 334,
+    "paths": 8826808,
+    "reasons": {
+      "closes through joint": 190,
+      "narrow residual exposure": 28,
+      "occluded on both axial projections": 20,
+      "visible in backed joint": 116
+    },
+    "rows": 354,
+    "sides": 3584,
+    "triangles": 7168
+  },
+  "byZoneLod": {
+    "exterior-0": {
+      "endAlertRows": 14,
+      "front": 40,
+      "paths": 622744,
+      "reasons": {
+        "closes through joint": 4,
+        "narrow residual exposure": 8,
+        "visible in backed joint": 28
+      },
+      "rows": 40,
+      "sides": 152,
+      "triangles": 304
+    },
+    "exterior-1": {
+      "endAlertRows": 6,
+      "front": 34,
+      "paths": 638816,
+      "reasons": {
+        "closes through joint": 8,
+        "occluded on both axial projections": 8,
+        "visible in backed joint": 26
+      },
+      "rows": 42,
+      "sides": 160,
+      "triangles": 320
+    },
+    "room-0": {
+      "endAlertRows": 0,
+      "front": 136,
+      "paths": 3842132,
+      "reasons": {
+        "closes through joint": 91,
+        "narrow residual exposure": 15,
+        "visible in backed joint": 30
+      },
+      "rows": 136,
+      "sides": 1636,
+      "triangles": 3272
+    },
+    "room-1": {
+      "endAlertRows": 0,
+      "front": 124,
+      "paths": 3723116,
+      "reasons": {
+        "closes through joint": 87,
+        "narrow residual exposure": 5,
+        "occluded on both axial projections": 12,
+        "visible in backed joint": 32
+      },
+      "rows": 136,
+      "sides": 1636,
+      "triangles": 3272
+    }
+  },
+  "endWarnings": [
+    "1501/0f74d7c349042568956eadc5",
+    "1502/0f74d7c349042568956eadc5",
+    "1503/0f74d7c349042568956eadc5",
+    "1504/0f74d7c349042568956eadc5",
+    "1506/0f74d7c349042568956eadc5",
+    "1507/0f74d7c349042568956eadc5",
+    "1508/0f74d7c349042568956eadc5",
+    "1509/0f74d7c349042568956eadc5",
+    "1519/0f74d7c349042568956eadc5",
+    "1520/0f74d7c349042568956eadc5",
+    "1521/0f74d7c349042568956eadc5",
+    "1522/0f74d7c349042568956eadc5",
+    "1523/0f74d7c349042568956eadc5",
+    "1524/0f74d7c349042568956eadc5",
+    "1525/282ebebb66fea5bbae2c8557",
+    "1526/282ebebb66fea5bbae2c8557",
+    "1527/282ebebb66fea5bbae2c8557",
+    "1528/282ebebb66fea5bbae2c8557",
+    "1529/282ebebb66fea5bbae2c8557",
+    "1530/282ebebb66fea5bbae2c8557"
+  ],
+  "hashes": {
+    "/workspace/scratch/paint138/bed155/endproof.json": "d383dd9c6fc3f9c76c513473047bd576ef013f0d2bd3b2e756609609a0691463",
+    "/workspace/scratch/paint138/bed155/synced-trial.json": "b21d9d176b94515086526c81a05884711e9641163c9bd7f768a827cb0b8fc3c3",
+    "/workspace/scratch/scan158/captured/variants.csv": "33edc4fbaa63137102baa85fa417a96c69507d1bb112aa71004ab8a35b81a2a7",
+    "/workspace/scratch/scan158/game.db": "7c69796b3456105a50cfce713d27415b94a75b29a143df87b5c717358e228206",
+    "/workspace/scratch/scan158/triage/summary.json": "fa50871c0def5c6305c47e36293812047d84ab66ce84693e9d6755beba1327d8",
+    "/workspace/scratch/scan158/triage/targets.jsonl.gz": "41cb9fa7455ed7682553289c1452b39da8d0e795878f976764dc4d82f179e239",
+    "bedding.jsonl": "672050d47692ff11ab211b1a2d1bd4bc13c95c59cb722780ac15de518203006e",
+    "conceal.py": "c9b80a2a7d8fc363fe75caa3432ba4103d209d81f4e8182f30c53863611ad64a",
+    "record.py": "493bf2b51805ce5da62d7248cca23b6dfbde2da027e73d53ecf22db44a3d8417",
+    "verify.py": "e98bbc003f7913f119439cdb74ed6d4c1033a3383c2d55eccfe6a6c2e94773c8"
+  },
+  "inputLabels": {
+    "no front sample": 242,
+    "open approach without front sample": 111,
+    "reverse in orbit": 1
+  },
+  "maxProjectedRadius": [
+    1.7828893898800604,
+    "1541/7a757959e5067b4cdb9294fb"
+  ],
+  "maxSampleRun": [
+    4.0,
+    "1665/6721ca68fb331d0172d2cf07"
+  ],
+  "reverseOnlyInput": [
+    "1431/7a757959e5067b4cdb9294fb"
+  ],
+  "variants": 158
+}

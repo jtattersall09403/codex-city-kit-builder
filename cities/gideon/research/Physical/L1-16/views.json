@@ -1,0 +1,640 @@
+[
+ {
+  "name": "Dibellaseum_1594_a58d48",
+  "index": 1594,
+  "family": "a58d485d15a56289255dd1c2",
+  "eye": [
+   5.057,
+   0.555,
+   2.9800000000000004
+  ],
+  "aim": [
+   5.057,
+   1.503,
+   2.79
+  ],
+  "lens": 34,
+  "category": "stair",
+  "width": 316,
+  "height": 237,
+  "front": 430,
+  "reverse": 0,
+  "tests": 3
+ },
+ {
+  "name": "Dibellaseum_1594_802e5a",
+  "index": 1594,
+  "family": "802e5abbf29b9d17f3961d68",
+  "eye": [
+   -1.54,
+   0.68,
+   1.62
+  ],
+  "aim": [
+   -1.54,
+   1.751,
+   3.026
+  ],
+  "lens": 58,
+  "category": "shrine",
+  "width": 316,
+  "height": 237,
+  "front": 3452,
+  "reverse": 0,
+  "tests": 4
+ },
+ {
+  "name": "Dibellaseum_1594_6713a0",
+  "index": 1594,
+  "family": "6713a0ebfde1f3054315b505",
+  "eye": [
+   5.79,
+   3.98,
+   1.62
+  ],
+  "aim": [
+   5.79,
+   4.03,
+   3.27
+  ],
+  "lens": 29,
+  "category": "soffit",
+  "width": 316,
+  "height": 237,
+  "front": 20182,
+  "reverse": 0,
+  "tests": 4
+ },
+ {
+  "name": "Dibellaseum_1593_115ffd",
+  "index": 1593,
+  "family": "115ffd3cc1ad258a998473cd",
+  "eye": [
+   3.557,
+   0.555,
+   1.9600000000000002
+  ],
+  "aim": [
+   3.557,
+   1.503,
+   1.77
+  ],
+  "lens": 34,
+  "category": "stair",
+  "width": 316,
+  "height": 237,
+  "front": 1289,
+  "reverse": 0,
+  "tests": 3
+ },
+ {
+  "name": "RuctionHall_1721_99199f",
+  "index": 1721,
+  "family": "99199f222907c20f878ac852",
+  "eye": [
+   7.698965839643661,
+   4.4449999999999985,
+   1.62
+  ],
+  "aim": [
+   9.699484522385713,
+   5.599999999999997,
+   2.358
+  ],
+  "lens": 31,
+  "category": "gallery",
+  "width": 316,
+  "height": 237,
+  "front": 3025,
+  "reverse": 0,
+  "tests": 4
+ },
+ {
+  "name": "RuctionHall_1722_dc57c8",
+  "index": 1722,
+  "family": "dc57c8654784d79743950382",
+  "eye": [
+   4.444999999999999,
+   -7.698965839643661,
+   1.62
+  ],
+  "aim": [
+   5.599999999999999,
+   -9.699484522385713,
+   4.105
+  ],
+  "lens": 34,
+  "category": "gallery",
+  "width": 316,
+  "height": 237,
+  "front": 5056,
+  "reverse": 0,
+  "tests": 3
+ },
+ {
+  "name": "RuctionHall_1722_f8c3a7",
+  "index": 1722,
+  "family": "f8c3a792b925b4d62242676b",
+  "eye": [
+   0.14,
+   -7.44,
+   1.59
+  ],
+  "aim": [
+   -8.09167654299226,
+   8.28001207250047,
+   3.7081510961011865
+  ],
+  "lens": 36,
+  "category": "room",
+  "width": 316,
+  "height": 237,
+  "front": 140,
+  "reverse": 0,
+  "tests": 3
+ },
+ {
+  "name": "RuctionHall_1722_ae94cc",
+  "index": 1722,
+  "family": "ae94ccbdb1a805e63e5d9db4",
+  "eye": [
+   0.0,
+   8.15,
+   1.6520000000000001
+  ],
+  "aim": [
+   -0.25984501057252807,
+   9.00599469992772,
+   0.13570588787671795
+  ],
+  "lens": 36,
+  "category": "room",
+  "width": 316,
+  "height": 237,
+  "front": 16215,
+  "reverse": 0,
+  "tests": 2
+ },
+ {
+  "name": "SmithyShop_1728_68641f",
+  "index": 1728,
+  "family": "68641f076c9f61d06633fe0f",
+  "eye": [
+   0.08,
+   -0.786,
+   1.615
+  ],
+  "aim": [
+   2.3639144657915483,
+   -1.805194204490904,
+   0.8543729305862979
+  ],
+  "lens": 36,
+  "category": "room",
+  "width": 316,
+  "height": 237,
+  "front": 1141,
+  "reverse": 0,
+  "tests": 2
+ },
+ {
+  "name": "HomeWeaver_1686_c6a8c9",
+  "index": 1686,
+  "family": "c6a8c9d36c49f2e41d20a4cb",
+  "eye": [
+   -0.17055000000000006,
+   -0.61385,
+   5.02
+  ],
+  "aim": [
+   -0.17055000000000006,
+   -0.82385,
+   3.39
+  ],
+  "lens": 32,
+  "category": "floor",
+  "width": 316,
+  "height": 237,
+  "front": 68572,
+  "reverse": 0,
+  "tests": 4
+ },
+ {
+  "name": "HomeDyer_1682_c6a8c9",
+  "index": 1682,
+  "family": "c6a8c9d36c49f2e41d20a4cb",
+  "eye": [
+   -0.17020000000000043,
+   -0.6132500000000001,
+   5.02
+  ],
+  "aim": [
+   -0.17020000000000043,
+   -0.82325,
+   3.39
+  ],
+  "lens": 32,
+  "category": "floor",
+  "width": 316,
+  "height": 237,
+  "front": 68123,
+  "reverse": 0,
+  "tests": 4
+ },
+ {
+  "name": "Home41_1678_c6a8c9",
+  "index": 1678,
+  "family": "c6a8c9d36c49f2e41d20a4cb",
+  "eye": [
+   -0.16960000000000006,
+   -0.6142500000000001,
+   5.02
+  ],
+  "aim": [
+   -0.16960000000000006,
+   -0.82425,
+   3.39
+  ],
+  "lens": 32,
+  "category": "floor",
+  "width": 316,
+  "height": 237,
+  "front": 68127,
+  "reverse": 0,
+  "tests": 4
+ },
+ {
+  "name": "Home37_1670_c6a8c9",
+  "index": 1670,
+  "family": "c6a8c9d36c49f2e41d20a4cb",
+  "eye": [
+   -0.16910000000000033,
+   -0.6145,
+   5.02
+  ],
+  "aim": [
+   -0.16910000000000033,
+   -0.8245,
+   3.39
+  ],
+  "lens": 32,
+  "category": "floor",
+  "width": 316,
+  "height": 237,
+  "front": 68256,
+  "reverse": 0,
+  "tests": 4
+ },
+ {
+  "name": "Home24_1644_c6a8c9",
+  "index": 1644,
+  "family": "c6a8c9d36c49f2e41d20a4cb",
+  "eye": [
+   1.13005,
+   -0.6134000000000001,
+   5.02
+  ],
+  "aim": [
+   1.13005,
+   -0.8234,
+   3.39
+  ],
+  "lens": 32,
+  "category": "floor",
+  "width": 316,
+  "height": 237,
+  "front": 68354,
+  "reverse": 0,
+  "tests": 4
+ },
+ {
+  "name": "Home36_1668_c6a8c9",
+  "index": 1668,
+  "family": "c6a8c9d36c49f2e41d20a4cb",
+  "eye": [
+   -0.17010000000000022,
+   -0.6128500000000001,
+   5.02
+  ],
+  "aim": [
+   -0.17010000000000022,
+   -0.8228500000000001,
+   3.39
+  ],
+  "lens": 32,
+  "category": "floor",
+  "width": 316,
+  "height": 237,
+  "front": 68509,
+  "reverse": 0,
+  "tests": 4
+ },
+ {
+  "name": "Home38_1672_c6a8c9",
+  "index": 1672,
+  "family": "c6a8c9d36c49f2e41d20a4cb",
+  "eye": [
+   -0.1693500000000002,
+   -0.6140500000000001,
+   5.02
+  ],
+  "aim": [
+   -0.1693500000000002,
+   -0.8240500000000001,
+   3.39
+  ],
+  "lens": 32,
+  "category": "floor",
+  "width": 316,
+  "height": 237,
+  "front": 68315,
+  "reverse": 0,
+  "tests": 4
+ },
+ {
+  "name": "Home29_1654_c6a8c9",
+  "index": 1654,
+  "family": "c6a8c9d36c49f2e41d20a4cb",
+  "eye": [
+   1.12935,
+   -0.61475,
+   5.02
+  ],
+  "aim": [
+   1.12935,
+   -0.82475,
+   3.39
+  ],
+  "lens": 32,
+  "category": "floor",
+  "width": 316,
+  "height": 237,
+  "front": 68235,
+  "reverse": 0,
+  "tests": 4
+ },
+ {
+  "name": "Home23_1642_c6a8c9",
+  "index": 1642,
+  "family": "c6a8c9d36c49f2e41d20a4cb",
+  "eye": [
+   -0.16980000000000003,
+   -0.6122000000000001,
+   5.02
+  ],
+  "aim": [
+   -0.16980000000000003,
+   -0.8222,
+   3.39
+  ],
+  "lens": 32,
+  "category": "floor",
+  "width": 316,
+  "height": 237,
+  "front": 68387,
+  "reverse": 0,
+  "tests": 4
+ },
+ {
+  "name": "Shopfloor_1726_487aaf",
+  "index": 1726,
+  "family": "487aaf9ce14cc2a280d379cf",
+  "eye": [
+   -2.22,
+   -1.989,
+   5.017
+  ],
+  "aim": [
+   -1.206,
+   -2.032,
+   5.014
+  ],
+  "lens": 30,
+  "category": "partition",
+  "width": 316,
+  "height": 237,
+  "front": 0,
+  "reverse": 0,
+  "tests": 4
+ },
+ {
+  "name": "Shopfloor_1725_d09780",
+  "index": 1725,
+  "family": "d09780967d96be0870374a3e",
+  "eye": [
+   -2.22,
+   -1.989,
+   5.017
+  ],
+  "aim": [
+   -1.206,
+   -2.032,
+   5.014
+  ],
+  "lens": 30,
+  "category": "partition",
+  "width": 316,
+  "height": 237,
+  "front": 0,
+  "reverse": 0,
+  "tests": 4
+ },
+ {
+  "name": "Shopfloor_1725_58dada",
+  "index": 1725,
+  "family": "58dada543e48c84147e40089",
+  "eye": [
+   1.249,
+   2.235,
+   1.641
+  ],
+  "aim": [
+   1.249,
+   2.737,
+   3.269
+  ],
+  "lens": 34,
+  "category": "soffit",
+  "width": 316,
+  "height": 237,
+  "front": 221,
+  "reverse": 0,
+  "tests": 2
+ },
+ {
+  "name": "RiverCabin_1720_bb6333",
+  "index": 1720,
+  "family": "bb6333551851f859a52fc422",
+  "eye": [
+   0,
+   1.316,
+   1.626
+  ],
+  "aim": [
+   0,
+   0.024,
+   2.314
+  ],
+  "lens": 42,
+  "category": "header",
+  "width": 316,
+  "height": 237,
+  "front": 0,
+  "reverse": 0,
+  "tests": 3
+ },
+ {
+  "name": "Slip_1138_d53414",
+  "index": 1138,
+  "family": "d5341479bee6827ba9929beb",
+  "eye": [
+   0.017,
+   1.041,
+   1.62
+  ],
+  "aim": [
+   1.151,
+   3.381,
+   -0.395
+  ],
+  "lens": 33,
+  "category": "slip",
+  "width": 316,
+  "height": 237,
+  "front": 0,
+  "reverse": 0,
+  "tests": 3
+ },
+ {
+  "name": "Home14_1623_7970c9",
+  "index": 1623,
+  "family": "7970c9e950afd18c733074e7",
+  "eye": [
+   7.394190718341353,
+   -1.1990252809701811,
+   1.619
+  ],
+  "aim": [
+   7.885671538377489,
+   -2.069913679983859,
+   1.73
+  ],
+  "lens": 34,
+  "category": "pane",
+  "width": 316,
+  "height": 237,
+  "front": 5918,
+  "reverse": 0,
+  "tests": 10
+ },
+ {
+  "name": "Home17_1629_7970c9",
+  "index": 1629,
+  "family": "7970c9e950afd18c733074e7",
+  "eye": [
+   -3.1999999999999997,
+   1.9460000000000006,
+   5.019
+  ],
+  "aim": [
+   -3.1999999999999997,
+   2.9460000000000006,
+   5.13
+  ],
+  "lens": 34,
+  "category": "pane",
+  "width": 316,
+  "height": 237,
+  "front": 5609,
+  "reverse": 0,
+  "tests": 14
+ },
+ {
+  "name": "Home39_1673_7970c9",
+  "index": 1673,
+  "family": "7970c9e950afd18c733074e7",
+  "eye": [
+   -1.6,
+   -0.3460000000000001,
+   1.619
+  ],
+  "aim": [
+   -1.6,
+   -1.346,
+   1.73
+  ],
+  "lens": 34,
+  "category": "pane",
+  "width": 316,
+  "height": 237,
+  "front": 5545,
+  "reverse": 0,
+  "tests": 2
+ },
+ {
+  "name": "HomeCompany_1679_7970c9",
+  "index": 1679,
+  "family": "7970c9e950afd18c733074e7",
+  "eye": [
+   0.0,
+   -1.9460000000000002,
+   5.019
+  ],
+  "aim": [
+   0.0,
+   -2.946,
+   5.13
+  ],
+  "lens": 34,
+  "category": "pane",
+  "width": 316,
+  "height": 237,
+  "front": 5587,
+  "reverse": 0,
+  "tests": 12
+ },
+ {
+  "name": "Home29_1653_7970c9",
+  "index": 1653,
+  "family": "7970c9e950afd18c733074e7",
+  "eye": [
+   1.6,
+   -0.3460000000000001,
+   5.019
+  ],
+  "aim": [
+   1.6,
+   -1.346,
+   5.13
+  ],
+  "lens": 34,
+  "category": "pane",
+  "width": 316,
+  "height": 237,
+  "front": 5538,
+  "reverse": 0,
+  "tests": 6
+ },
+ {
+  "name": "Home24_1643_7970c9",
+  "index": 1643,
+  "family": "7970c9e950afd18c733074e7",
+  "eye": [
+   1.9460000000000002,
+   -1.1915813355703746e-16,
+   5.019
+  ],
+  "aim": [
+   2.946,
+   -1.8039047351440513e-16,
+   5.13
+  ],
+  "lens": 34,
+  "category": "pane",
+  "width": 316,
+  "height": 237,
+  "front": 5584,
+  "reverse": 0,
+  "tests": 6
+ }
+]

@@ -37,7 +37,7 @@ def bay(f,m,kind='light',bars=False,*,glass_shift=(0.,0.)):
   if b:B(m,0,.19,b/2,w,.38,b,hit=True,exposed=m=='ashlar')
   top=b+h
   B(m,0,.19,(3.4+top)/2,w,.38,3.4-top,hit=True,exposed=m=='ashlar')
-  f.bedding(m,.174,w,top,b)
+  f.bedding(m,.174,w,top,b,flush_ends=timber)
   if door:
    f.socket('load',0,.103,0)
    B('freestone',0,-.036,.002,1.86,.72,.07,.013)

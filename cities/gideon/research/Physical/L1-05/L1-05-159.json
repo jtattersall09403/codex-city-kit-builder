@@ -1,0 +1,94 @@
+{
+ "id": "L1-05",
+ "scope": "baa6520db8a837464481dc8bb51bab88e3ec6b737fa524a7aa08cde7099fa9e2",
+ "original": "be1f05438fa24e17d482c37c43a4c5f8783e4dbe1de14de9bf95f18e5ed2e49a",
+ "inputs": {
+  "src/worked.py": "c5dfc9780977d9064f90e13376f878591e6fbfd9e7cfe9468c80c5ac954f91ef",
+  "src/relief.py": "516c0b78a66e09ca14feb326087459c29618d43776453ff8a8a088f5fb073db1"
+ },
+ "baseline": "scan158",
+ "baselineInputs": {
+  "src/worked.py": "528452d4ca93bc0b566df240aa081be883c615311e40b7286085c9ac9b73230a",
+  "src/seat.py": "32686e28e18258a35c1eedf34de9a413d976fd92cddf9fca6faf347e6b3ab3ac",
+  "src/relief.py": "d6c39a290242bdc9646f47b43f3aef6517d7e1ece6556f5042c2b904cb76daaa",
+  "src/carpenter.py": "bd88e3af27da2b62951333719e9b570faf91bbab83c123025b13d4eb290dada2"
+ },
+ "method": "Rebuilt in the two source trees. Compared float32 position, normal and UV bytes by material, triangle counts and the hull/socket hash. Row hashes use sorted compact JSON of groups and fit. No new engine or appearance review.",
+ "profiles": [
+  "source",
+  "game"
+ ],
+ "lods": [
+  0,
+  1
+ ],
+ "identical": 28,
+ "changed": 0,
+ "comparison": {
+  "GalleryBay": "45a44388c9b1e8004b432d8227eefd2592c0ec6ee4f07867167d809962a92ee6",
+  "Haunch": "51071b83b7ffc5a6dc9c803c8564d4a149ceb3345f327fba0faef9f4cca6f069",
+  "Floor": "ef09a3cf2976202d08afe902c55fd1c60d186be739f5ac9313a9a965f3f5bbad",
+  "Home21": "9a586b17bc389ef1ec33c52ba58daee703b0afaa04116fc229e3ffb41d64e039",
+  "Counter": "1608f1753bbe975801aefa5d0a2736d9a22a6b4d9373898affe48b365a6ff463",
+  "Deck": "37b84435a563d39d5d6b23dfa05e3f2a8023f0d7a9977731daf098fbd9ded8ff",
+  "Post": "b391d51a265d1cd7f5989be30ae95961e3276a1370468174cff3564ce83224b1"
+ },
+ "methodSHA256": "d0bd0ddbf69b2ba6f4594862cdacc604aa4e827b9c71d09694c97305d8310244",
+ "gallery": {
+  "mesh": "450a73863d19ba07833fb74c47cc33c46e87b8c696937f554ff5df962325245a",
+  "hullsAndSockets": "8a298a2c5179f792d7b3b6505b53727562a17dcf13d44ed8d8043a8c9750e84e",
+  "faces": 8230,
+  "groups": 6,
+  "owners": "d56048cb715f2287fa049fb6734d8377abb42ec282171564ee89d06063db53de",
+  "seams": {
+   "splits": 16,
+   "edges": 384,
+   "top": 0,
+   "topEdges": 142,
+   "metresSplit": 11.060108184814453,
+   "maxMM": 451.01605224609375,
+   "meanTopMM": 0.0
+  }
+ },
+ "smithyClips": {
+  "oak": [
+   199,
+   "d96791275db0388f59ecbdde83ef92b55d9ed87ca1c0dc65e734e69b3688736c"
+  ],
+  "cedar": [
+   128,
+   "f5e3531026d6af9dca48b9540deaf239bc0ca907b8ed296efb8ce3fd6581f07d"
+  ],
+  "freestone": [
+   80,
+   "1b2994e3719d494cf6ef53fb3cb0c860ac399a813908932714fed44ad91c53d0"
+  ]
+ },
+ "deltaMM": {
+  "seat": {
+   "samples": 52312,
+   "negative": 0,
+   "min": 2.3084282875061035,
+   "max": 11.577010154724121,
+   "sha256": "0586f8cf507e1966ebd5524ace9a45fd921f8009cf2874c6726e8b3aee508d18"
+  },
+  "front gap": {
+   "samples": 1558,
+   "negative": 0,
+   "min": 19.614578247070312,
+   "max": 21.73757553100586,
+   "sha256": "aa86be8bb4f750aea7bc18fe3b3964933d4aa6afd552b9dfa242ff9e7e76668a"
+  },
+  "to stone": {
+   "samples": 43761,
+   "negative": 0,
+   "min": 54.14396667480469,
+   "max": 59.38666915893555,
+   "sha256": "7e1884b3af9e9dcc22132c05d6509addadf446da26b9a2968193411c9f10cc9d"
+  }
+ },
+ "cutLogSHA256": "adbe150ea927a3695c66a36771f1247a3e0af1301800154a54314a7da1c124ea",
+ "cutCases": 16,
+ "witnessSHA256": "7cbbf276b6797591929b8500277eceae98326ff08131fb0382df8852fa5b3549",
+ "reason": "Ship posts alone select the crowned finial. The new wall bedding correction is opt-in. Counter, rail and tilted timber cuts match the reviewed output. The shared Deck control is a shop-floor board. No comparison is asserted for the redesigned hulls or installed route."
+}

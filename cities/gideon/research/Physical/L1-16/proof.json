@@ -1,0 +1,332 @@
+{
+ "views": [
+  {
+   "key": "Loggia",
+   "lod": 0,
+   "targets": [
+    "2c1ead763a87e3b6f93a1e7a",
+    "34c318c190e4191127d4eff2",
+    "3c66e0aa4961c1ce770dcd82",
+    "6f0d33a3dd3ea5fe39804afa",
+    "774e9099a9e177f5d220b509",
+    "91a5d3163e20042a14b7378f",
+    "c6a11722a2a4447d25b846e3"
+   ],
+   "covered": 23260,
+   "front": 31,
+   "reverse": 0,
+   "blocked": 2299,
+   "masking": [
+    [
+     "arch",
+     1799
+    ],
+    [
+     "slab",
+     256
+    ],
+    [
+     "box",
+     187
+    ]
+   ],
+   "geometry": "d088d560ff57bc2cb84c7a4d36bd2752b799bf070b78aadc10927425dff1de96",
+   "owners": "39ef48a89a9180e16c8d62cdcf01e9f014eadc4c4cdecb013086a85ccaf9dbd6",
+   "eye": [
+    1.56,
+    -5.4,
+    2.13
+   ],
+   "aim": [
+    1.6,
+    0.0,
+    2.9
+   ],
+   "lens": 51,
+   "materials": {
+    "patina": [
+     "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+     "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+    ],
+    "freestone": [
+     "aabdfcd3c49f20340be56330ada6bcf9c4860b11ae9c3834328f6b55bff082f5",
+     "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+    ],
+    "ivory": [
+     "12acf187712b78c1bdc042bb9e220fa87b580ee80cf472c4646145fe4da4f8f9",
+     "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+    ],
+    "brick": [
+     "47f6656d95eb991c69161c3394f5f00afe336f858efadd6aac07721b6ace24a6",
+     "fa8620a4290589117e9339f7fb47b1afc8f577a589331b2db95efe5d84da44e6"
+    ]
+   },
+   "sun": [
+    -0.5230898261070251,
+    -0.44559502601623535,
+    0.7265136241912842
+   ]
+  },
+  {
+   "key": "Loggia",
+   "lod": 1,
+   "targets": [
+    "0b253417469593a6d7e87158"
+   ],
+   "covered": 51313,
+   "front": 0,
+   "reverse": 0,
+   "blocked": 9108,
+   "masking": [
+    [
+     "box",
+     3990
+    ],
+    [
+     "slab",
+     3624
+    ],
+    [
+     "arch",
+     1494
+    ]
+   ],
+   "geometry": "18e50c67d4a7fdba8d6cc4567c07bb7ff0574df2c9ccc7ff41e9e1eaf7f1cf75",
+   "owners": "a82b2273b41ba6a059e60e56461002a5014d3985723f0a31c85027a1135a81d2",
+   "eye": [
+    0.88,
+    -1.49,
+    2.86
+   ],
+   "aim": [
+    0.08,
+    0.0,
+    3.21
+   ],
+   "lens": 44,
+   "materials": {
+    "freestone": [
+     "aabdfcd3c49f20340be56330ada6bcf9c4860b11ae9c3834328f6b55bff082f5",
+     "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+    ],
+    "brick": [
+     "47f6656d95eb991c69161c3394f5f00afe336f858efadd6aac07721b6ace24a6",
+     "fa8620a4290589117e9339f7fb47b1afc8f577a589331b2db95efe5d84da44e6"
+    ]
+   },
+   "sun": [
+    -0.5230898261070251,
+    -0.44559502601623535,
+    0.7265136241912842
+   ]
+  },
+  {
+   "key": "Knee",
+   "lod": 0,
+   "targets": [
+    "97397cb6e92b7a1af5e26a73",
+    "a08f86692a11ed245781410a",
+    "c14ae4df33da427ddbbf7047",
+    "d5f511cc23dd2b81f92d8392",
+    "f260bb04455558128775ec8e"
+   ],
+   "covered": 28558,
+   "front": 0,
+   "reverse": 0,
+   "blocked": 8103,
+   "masking": [
+    [
+     "box",
+     3881
+    ],
+    [
+     "stone course",
+     2019
+    ],
+    [
+     "beam",
+     1195
+    ]
+   ],
+   "geometry": "f2e4813e680fa87147b2c19d92519c776fc06ef6aa712267e7ca3a923326b263",
+   "owners": "fa5dc44cd685988e9a289c3ea9cfb91121693113939794763c1bfe332a174da8",
+   "eye": [
+    2.8,
+    -1.91,
+    -1.17
+   ],
+   "aim": [
+    0.0,
+    -0.78,
+    -0.84
+   ],
+   "lens": 43,
+   "materials": {
+    "patina": [
+     "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+     "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+    ],
+    "freestone": [
+     "aabdfcd3c49f20340be56330ada6bcf9c4860b11ae9c3834328f6b55bff082f5",
+     "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+    ]
+   },
+   "sun": [
+    -0.5230898261070251,
+    -0.44559502601623535,
+    0.7265136241912842
+   ]
+  },
+  {
+   "key": "GaolCisternwalk",
+   "lod": 0,
+   "targets": [
+    "43914e617a6e0ee10f84861c"
+   ],
+   "covered": 76800,
+   "front": 5040,
+   "reverse": 0,
+   "blocked": 0,
+   "masking": [],
+   "geometry": "47d76de2d7af3e80ca785bf56111a35195d310394f6997e44b14be2354357f17",
+   "owners": "32dc27a4c29c4ab6df21098c434c4a5eaaa839479ce511143b56cafd584fb0fa",
+   "eye": [
+    -1.5630297660827637,
+    -1.4503555297851562,
+    1.9228975772857666
+   ],
+   "aim": [
+    -1.5847767823934553,
+    -2.530136579275131,
+    1.9227748519182204
+   ],
+   "lens": 54,
+   "materials": {
+    "splash": [
+     "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "plaster": [
+     "373bd531d4f82e8b4ee49a982a5d5e2a962ffc000edddbaad040419b557fcc98",
+     "ddfabe64a3e1995d8902f6928eba806e5468cc20273036c1360ef6efa6a7cf53"
+    ]
+   },
+   "sun": [
+    -0.5230898261070251,
+    -0.44559502601623535,
+    0.7265136241912842
+   ]
+  },
+  {
+   "key": "Custody",
+   "lod": 0,
+   "targets": [
+    "8d89879fdf0ce5ae577abc1f"
+   ],
+   "covered": 76800,
+   "front": 4191,
+   "reverse": 0,
+   "blocked": 9533,
+   "masking": [
+    [
+     "timber",
+     6941
+    ],
+    [
+     "arch",
+     2592
+    ]
+   ],
+   "geometry": "465ee8eff635d9f33a39d144e246f9a7aa6f04d3b4b21a3b555ffeb8ee6e1a8b",
+   "owners": "239292ca5007be2316b0a2cf68a7c28079f7449a03142cb9167396c99c722118",
+   "eye": [
+    -0.894525408744812,
+    0.41685500741004944,
+    2.8988564014434814
+   ],
+   "aim": [
+    -0.8908877259492873,
+    -0.6631388166546821,
+    2.8991881716251373
+   ],
+   "lens": 54,
+   "materials": {
+    "oldstone": [
+     "e98146c70a0d7ec811c69e07e8b19f1f056da4411fe39962bad215fb5a9126d3",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "oak": [
+     "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    ],
+    "patina": [
+     "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+     "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+    ]
+   },
+   "sun": [
+    -0.5230898261070251,
+    -0.44559502601623535,
+    0.7265136241912842
+   ]
+  },
+  {
+   "key": "Dibellaseum",
+   "lod": 1,
+   "targets": [
+    "0edfd37f0640b4c82c6990aa"
+   ],
+   "covered": 76800,
+   "front": 12520,
+   "reverse": 0,
+   "blocked": 3102,
+   "masking": [
+    [
+     "stone course",
+     3102
+    ]
+   ],
+   "geometry": "6c42920d1e6a48a019c8fd30edb30b7a8e82ebc4189312493e9cd55149863a49",
+   "owners": "c4afb0f285ea26b4789499353af4eda3e7bd97f3e526125a5c00bad7233f8417",
+   "eye": [
+    -1.975066065788269,
+    -1.1975685358047485,
+    2.87660551071167
+   ],
+   "aim": [
+    -3.0547041098276777,
+    -1.1698362429936726,
+    2.873036781946818
+   ],
+   "lens": 54,
+   "materials": {
+    "patina": [
+     "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+     "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+    ],
+    "plaster": [
+     "373bd531d4f82e8b4ee49a982a5d5e2a962ffc000edddbaad040419b557fcc98",
+     "ddfabe64a3e1995d8902f6928eba806e5468cc20273036c1360ef6efa6a7cf53"
+    ],
+    "ivory": [
+     "12acf187712b78c1bdc042bb9e220fa87b580ee80cf472c4646145fe4da4f8f9",
+     "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+    ],
+    "ashlar": [
+     "97457668471184ee9a11db55d6a982499dfdd46cc7c0d32536d2cf2f54903f6b",
+     "c47a6273f53d4d792ef2b73aa04d9c18fc5982ab63937ce458cfb16fc85e2ed8"
+    ],
+    "bronze": [
+     "939e6aded9e9d46796b1636b1fd1c95617e10c5df557cce5a124b7d582d27e0c",
+     "68e7942d4db6686496ff7d8b49827d960e0886ba7ebd552feec8e5bc1888d580"
+    ]
+   },
+   "sun": [
+    -0.5230898261070251,
+    -0.44559502601623535,
+    0.7265136241912842
+   ]
+  }
+ ],
+ "imageSHA": "5a0fa640858e77a1fb39979492c4a20fbedce330a443209e6b139435bc810d13"
+}

@@ -1,0 +1,186 @@
+[
+  {
+    "profile": "game",
+    "lod": 1,
+    "source": "scan155",
+    "before": {
+      "digest": "596af10f24abe69ec2b31c5a28a806c309caa1ee29e9d324cd27a0793b60e78e",
+      "faces": 8016,
+      "owners": "94a2dd4a8395ed35bf3b783599b8a7c6b92cb454200f8b841b2e4a56be73f80a",
+      "hulls": 476,
+      "unclassified": 0,
+      "shells": 0
+    },
+    "after": {
+      "digest": "219e6eca77bbcaa248919cbb4e15afb975e36ed62b44db3cd763eeb0ce3b5dc5",
+      "faces": 7636,
+      "owners": "b4b6bff4eb7776749639c6328cbd2eaca242b420d47d0fb94e874fcc7281d54b",
+      "hulls": 476,
+      "unclassified": 0,
+      "shells": 37
+    },
+    "removed": 644,
+    "added": 264
+  },
+  {
+    "profile": "game",
+    "lod": 0,
+    "source": "scan155",
+    "before": {
+      "digest": "32bc4c2a080fef7f005b8488f2cc6424fd4eeef6cbe8b8a78c1956477d8d21e7",
+      "faces": 193621,
+      "owners": "f791fbafb6b80437b610b64e5d58eee95d924606efa84238a4af2a28c36b0899",
+      "hulls": 476,
+      "unclassified": 0,
+      "shells": 0
+    },
+    "after": {
+      "digest": "1dfb1ec5e652deaf15a72f1c98eb0178fc87e16cdd30281ac8867ddfd627cdb8",
+      "faces": 193057,
+      "owners": "84fa64db42e7598aeb77c5a3b49d1ba813024e988f453d8aaecf7c95b1e52bfd",
+      "hulls": 476,
+      "unclassified": 0,
+      "shells": 37
+    },
+    "removed": 644,
+    "added": 264
+  },
+  {
+    "profile": "source",
+    "lod": 1,
+    "source": "scan155",
+    "before": {
+      "digest": "596af10f24abe69ec2b31c5a28a806c309caa1ee29e9d324cd27a0793b60e78e",
+      "faces": 8016,
+      "owners": "94a2dd4a8395ed35bf3b783599b8a7c6b92cb454200f8b841b2e4a56be73f80a",
+      "hulls": 476,
+      "unclassified": 0,
+      "shells": 0
+    },
+    "after": {
+      "digest": "219e6eca77bbcaa248919cbb4e15afb975e36ed62b44db3cd763eeb0ce3b5dc5",
+      "faces": 7636,
+      "owners": "b4b6bff4eb7776749639c6328cbd2eaca242b420d47d0fb94e874fcc7281d54b",
+      "hulls": 476,
+      "unclassified": 0,
+      "shells": 37
+    },
+    "removed": 644,
+    "added": 264
+  },
+  {
+    "profile": "source",
+    "lod": 0,
+    "source": "scan155",
+    "before": {
+      "digest": "21276ba46bc985626c1789b78c6d40a5b2ad710b99eaa9d951f6efcbf83c99a1",
+      "faces": 285890,
+      "owners": "3ce2e8987cb4e86a8899f21211126b1abe7e49c4a1400c7fcf2057dab9faefaf",
+      "hulls": 476,
+      "unclassified": 0,
+      "shells": 0
+    },
+    "after": {
+      "digest": "b45909ca81e5585a11cd97f92a61c0a652e83587657bf66b64fbe44c9bc6d86c",
+      "faces": 282286,
+      "owners": "4bfc300cfee4dbb7f1a9f4a2355c33bfee7549e8926d954a7555a000ccf138cf",
+      "hulls": 476,
+      "unclassified": 0,
+      "shells": 37
+    },
+    "removed": 1865,
+    "added": 825
+  },
+  {
+    "profile": "game",
+    "lod": 1,
+    "source": "current",
+    "before": {
+      "digest": "596af10f24abe69ec2b31c5a28a806c309caa1ee29e9d324cd27a0793b60e78e",
+      "faces": 8016,
+      "owners": "94a2dd4a8395ed35bf3b783599b8a7c6b92cb454200f8b841b2e4a56be73f80a",
+      "hulls": 476,
+      "unclassified": 0,
+      "shells": 0
+    },
+    "after": {
+      "digest": "219e6eca77bbcaa248919cbb4e15afb975e36ed62b44db3cd763eeb0ce3b5dc5",
+      "faces": 7636,
+      "owners": "b4b6bff4eb7776749639c6328cbd2eaca242b420d47d0fb94e874fcc7281d54b",
+      "hulls": 476,
+      "unclassified": 0,
+      "shells": 37
+    },
+    "removed": 644,
+    "added": 264
+  },
+  {
+    "profile": "game",
+    "lod": 0,
+    "source": "current",
+    "before": {
+      "digest": "8b0acaf2b3afca29d399b6aa8e7b63f5b152d66b12af801d7a3ef621f50e39d9",
+      "faces": 194539,
+      "owners": "1dfc929e4b68f94ac078a2eb02dd4fddb0ae29572d66ee1b8e19b5baffa6bc0c",
+      "hulls": 476,
+      "unclassified": 0,
+      "shells": 0
+    },
+    "after": {
+      "digest": "b6ad1fbaf142a5e834c89de62de10f1e7bccd87200d17124fa540ebd86852676",
+      "faces": 193971,
+      "owners": "8870024153ef311fb5e1d39de8a2e7f4db8590ccd20af32feee94abea9236a15",
+      "hulls": 476,
+      "unclassified": 0,
+      "shells": 37
+    },
+    "removed": 644,
+    "added": 264
+  },
+  {
+    "profile": "source",
+    "lod": 1,
+    "source": "current",
+    "before": {
+      "digest": "596af10f24abe69ec2b31c5a28a806c309caa1ee29e9d324cd27a0793b60e78e",
+      "faces": 8016,
+      "owners": "94a2dd4a8395ed35bf3b783599b8a7c6b92cb454200f8b841b2e4a56be73f80a",
+      "hulls": 476,
+      "unclassified": 0,
+      "shells": 0
+    },
+    "after": {
+      "digest": "219e6eca77bbcaa248919cbb4e15afb975e36ed62b44db3cd763eeb0ce3b5dc5",
+      "faces": 7636,
+      "owners": "b4b6bff4eb7776749639c6328cbd2eaca242b420d47d0fb94e874fcc7281d54b",
+      "hulls": 476,
+      "unclassified": 0,
+      "shells": 37
+    },
+    "removed": 644,
+    "added": 264
+  },
+  {
+    "profile": "source",
+    "lod": 0,
+    "source": "current",
+    "before": {
+      "digest": "75763948f597e8774724d446052913c394bf7395dcb4dcf6a2b5a8ab7aab5769",
+      "faces": 286807,
+      "owners": "c3b89d6d2aaee60c2dde1573fa5d3856a52e7222e977874d07295b76a0fa7507",
+      "hulls": 476,
+      "unclassified": 0,
+      "shells": 0
+    },
+    "after": {
+      "digest": "97f08142a1e51d084ceeaf7240de5e740aae32c5a7d231d21c61272e251c1cce",
+      "faces": 283198,
+      "owners": "64d932a62fea88c6591ff67d2a4fd1ef8733d9900e7f711d0ef3e6b1964503b6",
+      "hulls": 476,
+      "unclassified": 0,
+      "shells": 37
+    },
+    "removed": 1865,
+    "added": 825
+  }
+]

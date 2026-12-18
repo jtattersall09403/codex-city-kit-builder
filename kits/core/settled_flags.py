@@ -52,7 +52,32 @@ def _joints(length,pitch,stagger,rng):
     yield length/2
 
 
-def _stone(f,rng,mat,width,depth,lift,project=None):
+def _guide(f,mat,crown):
+    # The shallow lip otherwise rounds highlights all the way across a flag.
+    # Only cap triangles have three crown vertices. Use their displaced planes,
+    # with a remnant of the shoulder highlight on its outer edge.
+    import numpy as np
+    if not hasattr(f,'inset_crowns'):
+        targets=f.inset_crowns={}
+        def apply(material,before,v):
+            if material not in targets:return
+            from tooling import identify,smooth
+            pts=np.concatenate(targets[material]).astype('f')
+            _,ids=identify(np.vstack((pts,before.reshape(-1,3))).astype('f'))
+            mask=np.isin(ids[len(pts):],ids[:len(pts)]).reshape(-1,3).all(axis=1)
+            mask=np.repeat(mask,3)
+            cap=v[mask]
+            p=cap[:,:3].reshape(-1,3,3)
+            n=np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0])
+            cap[:,3:6]=np.repeat(n/np.maximum(np.linalg.norm(n,axis=1,keepdims=True),1e-12),3,axis=0)
+            smooth(cap,44)
+            n=.94*cap[:,3:6]+.06*v[mask,3:6]
+            v[mask,3:6]=n/np.linalg.norm(n,axis=1,keepdims=True)
+        vars(f).setdefault('normal_guides',[]).append(apply)
+    f.inset_crowns.setdefault(mat,[]).append(f.org+np.asarray(crown)@f.R.T)
+
+
+def _stone(f,rng,mat,width,depth,lift,project=None,*,thin=False):
     a,b=width/2,depth/2
     tilt=rng.uniform(-.003,.003),rng.uniform(-.003,.003)
     settle=rng.uniform(-.0037,.0023)
@@ -60,6 +85,7 @@ def _stone(f,rng,mat,width,depth,lift,project=None):
     shift=rng.random(),rng.random()
     wear=rng.uniform(.001,.006)
     def point(x,y,z):
+        if thin:z*=.54
         return (*project(x,y),z) if project else (x,y,z)
     def surface(x,y):
         return (lift(x,y)+settle+tilt[0]*x/a+tilt[1]*y/b+
@@ -91,6 +117,7 @@ def _stone(f,rng,mat,width,depth,lift,project=None):
     # grain down the skirt by measured run rather than projecting it flat.
     x,y=a*rng.uniform(-.14,.14),b*rng.uniform(-.14,.14)
     centre=point(x,y,surface(x,y)-wear)
+    if thin and f.profile=='game':_guide(f,mat,[centre,*[p[2] for p in stations]])
     run=0.
     for i,p in enumerate(stations):
         q=stations[i-1]
@@ -104,10 +131,12 @@ def _stone(f,rng,mat,width,depth,lift,project=None):
 
 
 def _validate(width,depth,thickness,pitch,stone):
-    if (len(pitch)!=2 or not all(map(isfinite,(width,depth,thickness,*pitch))) or
-            min(width,depth)<.23 or min(pitch)<.52 or thickness<.072):
+    if thickness is not None and (not isfinite(thickness) or thickness<.072):
+        raise ValueError('invalid bed thickness')
+    if (len(pitch)!=2 or not all(map(isfinite,(width,depth,*pitch))) or
+            min(width,depth)<.23 or min(pitch)<.52):
         raise ValueError('invalid pavement dimensions')
-    if stone not in ('freestone','worn','basalt','ivory','wet'):
+    if stone not in ('freestone','worn','basalt','ivory','wet','patina'):
         raise ValueError('use single-stone grain for set flags')
 
 
@@ -119,9 +148,27 @@ def floor(f,width,depth,thickness,*,pitch=(.899,.682),stone='worn',
     if f.lod:
         f.box('flags',0,0,-thickness/2,width,depth,thickness)
         return
-    rng=Random(str(f.key)+'/'+str(seed))
     recess=.017
     f.box('flags',0,0,-(thickness+recess)/2,width,depth,thickness-recess,.009)
+    _rows(f,width,depth,pitch,stone,seed,camber)
+
+
+def inset(f,width,depth,*,pitch=(.94,.94),stone='patina',seed='inset',rise=.009):
+    """Lay a thin inset on an existing closed bed at local Z=0.
+
+    The host supplies at least 20 mm of continuous bed and owns collision.
+    An embedded skirt leaves room for a shallow inlaid border above.
+    """
+    _validate(width,depth,None,pitch,stone)
+    if not .008<=rise<=.011:
+        raise ValueError('invalid inset rise')
+    if not f.lod:
+        with f.at(z=rise):
+            _rows(f,width,depth,pitch,stone,seed,None,thin=True)
+
+
+def _rows(f,width,depth,pitch,stone,seed,camber,*,thin=False):
+    rng=Random(str(f.key)+'/'+str(seed))
     rows=list(_joints(depth,pitch[1],False,rng))
     for j,(south,north) in enumerate(zip(rows,rows[1:])):
         joints=list(_joints(width,pitch[0],j%2,rng))
@@ -132,7 +179,7 @@ def floor(f,width,depth,thickness,*,pitch=(.899,.682),stone='worn',
                 if not isfinite(z) or not 0<=z<=.018:raise ValueError('excessive paving camber')
                 return z
             with f.at(x,y):
-                _stone(f,rng,stone,right-left,north-south,lift)
+                _stone(f,rng,stone,right-left,north-south,lift,thin=thin)
 
 
 def splayed(f,polygon,thickness,*,pitch=(.899,.682),stone='worn',
@@ -174,3 +221,20 @@ def splayed(f,polygon,thickness,*,pitch=(.899,.682),stone='worn',
                 t=.5+(y+v)/depth
                 return between(between(p,q,t),between(a,b,t),.5+(x+u)/width)
             _stone(f,rng,stone,right-left,north-south,lambda u,v:rise,project)
+
+
+def tessera(f,material,x,y,length,width,height,bed,cut,*,a=0.):
+    """One pressed tile with a worn shoulder. Positive bed is embed depth."""
+    if min(length,width)<.04 or min(height,bed)<.008:
+        raise ValueError('invalid inset tile dimensions')
+    A,B=length/2,width/2
+    edge=.0042+.0005*(cut%3)
+    lost=(cut%4)
+    corners=[(-1,-1),(1,-1),(1,1),(-1,1)]
+    toe=[(u*A,v*B,-bed) for u,v in corners]
+    knee=[(u*A,v*B,height-edge-.001*(i==lost)) for i,(u,v) in enumerate(corners)]
+    top=[(u*(A-edge-.003*(i==lost)),v*(B-edge-.002*(i==lost)),height-.0013*(i==lost))
+         for i,(u,v) in enumerate(corners)]
+    with f.at(x,y,0,a):
+        if f.profile=='game':_guide(f,material,top)
+        f.loft(material,[toe,knee,top],((x*1.72+y*.39)%1,(y*1.51+x*.37)%1),wrap=False)

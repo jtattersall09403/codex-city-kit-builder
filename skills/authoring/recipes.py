@@ -3,9 +3,9 @@ from pathlib import Path
 import tempfile
 
 SOURCE = Path(__file__).resolve().parent
-PREPARED = SOURCE.name == "src"
-ROOT = SOURCE.parent if PREPARED else SOURCE.parents[1]
-SCRIPTS = SOURCE if PREPARED else ROOT / "review"
+PREPARED = SOURCE.name == "src" or (SOURCE.name == "authoring" and (SOURCE.parents[1] / "src" / "recipes.py").is_file())
+ROOT = SOURCE.parent if SOURCE.name == "src" else SOURCE.parents[1]
+SCRIPTS = ROOT / ("src" if PREPARED else "review")
 EXAMPLES = ROOT / ("plans" if PREPARED else "examples")
 OUTPUT = ROOT if PREPARED else ROOT / "work"
 GUIDES = ("evidence", "construction", "skyrim-se", "assemblies",
@@ -24,7 +24,7 @@ def package(name):
     files = {"SKILL.md": (header + chapter(main)).encode()}
     for key in GUIDES:
         files[f"references/{key}.md"] = chapter(key).encode()
-    for key in ("study_prompt.py", "grid-pairs.sh", "correspondence.py"):
+    for key in ("study_prompt.py", "grid-pairs.sh", "correspondence.py", "custom_stock.py"):
         files["scripts/" + key] = (SCRIPTS / key).read_bytes()
     if main == "build":
         files["references/trades.json"] = (EXAMPLES / "trades.json").read_bytes()

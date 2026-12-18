@@ -1,0 +1,198 @@
+{
+ "original": [
+  {
+   "mode": "original",
+   "lod": 0,
+   "geometry": "05e2b3916708776a696c23a5ccd63f9c746fd2c21f6d4149b9890f24ab98a833",
+   "mesh": "ec77bc13781ad9aa636e8076930c4947be2f67d7246b22ce1a7918de0a7028b4",
+   "owners": "86bc9dc32348e4739d9b30a79ec8dab724fc82d10d679df9c541fe13e9c0ea31",
+   "groups": 4,
+   "triangles": 3389,
+   "family": "fb5d1dec5306385435a17ba9",
+   "attachments": "ee3affe823679f1589032098e99ed07c3e42136b34fa73a9d88e4966897574b9",
+   "profile": {
+    "points": 18,
+    "size": [
+     147.0,
+     152.0,
+     129.0
+    ],
+    "contour": "a3eb80b58d826c0dde1ab9b8",
+    "rings": 3,
+    "cap": false
+   },
+   "loftFaces": 48,
+   "floorFaces": 8,
+   "loftInward": 0,
+   "floorUp": 0,
+   "minimumPocketFacingMM": -65.59308091719582,
+   "floorMinZ": -0.9999364614486694,
+   "loftHits": [
+    0,
+    158
+   ],
+   "wholeFrame": [
+    8221,
+    236
+   ],
+   "allFaces": {
+    "8": [
+     "spoiled plinth face",
+     8149,
+     78
+    ],
+    "10": [
+     "loft",
+     0,
+     158
+    ]
+   }
+  },
+  {
+   "mode": "original",
+   "lod": 1,
+   "geometry": "b51b4e149359f00ef51ad0b7bcd557422c9d5922ddf0f576239d8b92e8ac323d",
+   "mesh": "9958a45df7f21532fd58c0278614dd7a445b5d11bdbbf344cd2c69e291ae0b72",
+   "owners": "713e1535634c3459aed2238f1eab5834e099066da05edf227c4afddd4eb37a43",
+   "groups": 4,
+   "triangles": 244,
+   "family": "26578ca3d1269cbd72777673",
+   "attachments": "ee3affe823679f1589032098e99ed07c3e42136b34fa73a9d88e4966897574b9",
+   "profile": {
+    "points": 18,
+    "size": [
+     147.0,
+     152.0,
+     129.0
+    ],
+    "contour": "a3eb80b58d826c0dde1ab9b8",
+    "rings": 3,
+    "cap": false
+   },
+   "loftFaces": 48,
+   "floorFaces": 8,
+   "loftInward": 0,
+   "floorUp": 0,
+   "minimumPocketFacingMM": -65.59308091719582,
+   "floorMinZ": -0.9999364614486694,
+   "loftHits": [
+    0,
+    157
+   ],
+   "wholeFrame": [
+    8233,
+    237
+   ],
+   "allFaces": {
+    "2": [
+     "loft",
+     0,
+     157
+    ],
+    "4": [
+     "spoiled plinth face",
+     8186,
+     80
+    ]
+   }
+  }
+ ],
+ "castle": [
+  {
+   "mode": "castle",
+   "lod": 0,
+   "geometry": "901faba6ac86614f33bba10a370ee70969803e1b5f0b3452f80c7ff3432fa907",
+   "mesh": "85a8ac6605cfd5264de09d4f08a8d39081c95d67678ed431ab9664dc85d278fb",
+   "owners": "3df66cc67c7a96033778d0ec68f3a454a0952e4197ddbdf6bc2ca9e25f36e3e6",
+   "groups": 4,
+   "triangles": 3331,
+   "family": "917df4e87bcc91166adb3f20",
+   "attachments": "ee3affe823679f1589032098e99ed07c3e42136b34fa73a9d88e4966897574b9",
+   "profile": {
+    "points": 18,
+    "size": [
+     147.0,
+     152.0,
+     129.0
+    ],
+    "contour": "b02f6b781769d0763f6faddc",
+    "rings": 3,
+    "cap": false
+   },
+   "loftFaces": 48,
+   "floorFaces": 8,
+   "loftInward": 48,
+   "floorUp": 8,
+   "minimumPocketFacingMM": 48.15180886508925,
+   "floorMinZ": 0.9988489747047424,
+   "loftHits": [
+    158,
+    0
+   ],
+   "wholeFrame": [
+    8457,
+    0
+   ],
+   "allFaces": {
+    "8": [
+     "loft",
+     158,
+     0
+    ],
+    "9": [
+     "spoiled plinth face",
+     8227,
+     0
+    ]
+   }
+  },
+  {
+   "mode": "castle",
+   "lod": 1,
+   "geometry": "4004131f11882ab4285e29d1c33fd07c23fb278e17c7405420e8205226e21c0b",
+   "mesh": "2752c6421002c9b62652fc8d864bc3a25bc9c7af215e9a3eca115e45c3d70947",
+   "owners": "ad8ea5057ec8b1a8ca7967e148fe270dc63404df7fc98538cfc33646c5ed54dd",
+   "groups": 4,
+   "triangles": 244,
+   "family": "53bd723b6319223eb4efec1b",
+   "attachments": "ee3affe823679f1589032098e99ed07c3e42136b34fa73a9d88e4966897574b9",
+   "profile": {
+    "points": 18,
+    "size": [
+     147.0,
+     152.0,
+     129.0
+    ],
+    "contour": "b02f6b781769d0763f6faddc",
+    "rings": 3,
+    "cap": false
+   },
+   "loftFaces": 48,
+   "floorFaces": 8,
+   "loftInward": 48,
+   "floorUp": 8,
+   "minimumPocketFacingMM": 48.15180886508925,
+   "floorMinZ": 0.9988489747047424,
+   "loftHits": [
+    158,
+    0
+   ],
+   "wholeFrame": [
+    8470,
+    0
+   ],
+   "allFaces": {
+    "3": [
+     "loft",
+     158,
+     0
+    ],
+    "4": [
+     "spoiled plinth face",
+     8265,
+     0
+    ]
+   }
+  }
+ ]
+}

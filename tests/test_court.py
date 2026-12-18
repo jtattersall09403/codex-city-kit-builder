@@ -39,6 +39,25 @@ class Records(unittest.TestCase):
         records.bell(g)
         self.assertEqual({s[0] for s in g.sockets},{'sound','pull'})
 
+    def test_lead_pockets_face_into_recess(self):
+        for lod in (0,1):
+            f=Fabric('DucalBase',lod,profile='game')
+            castle.spoiled_base(f)
+            v=f.pack({m:[1.] for m in f.faces})['basalt']
+            t=v.reshape(-1,3,8)[:,:,:3]
+            sockets=t[t[:,:,2].min(1)>1.07]
+            normal=np.cross(sockets[:,1]-sockets[:,0],sockets[:,2]-sockets[:,0])
+            normal/=np.linalg.norm(normal,axis=1,keepdims=True)
+            # The ring narrows as it descends. Its inner wall faces the
+            # pocket axis, and the blind floor faces the open sky.
+            sides=sockets[:,:,2].max(1)>1.11
+            self.assertTrue(sides.any() and (~sides).any())
+            self.assertTrue(np.all(normal[~sides,2]>.98))
+            centres=sockets[sides,:,:2].mean(1)
+            axes=np.sign(centres[:,:1])*np.array([.267,.021])
+            self.assertEqual(set(np.sign(centres[:,0])),{-1,1})
+            self.assertTrue(np.all(((axes-centres)*normal[sides,:2]).sum(1)>.03))
+
     def test_layers(self):
         f=Fabric('DucalBase')
         castle.spoiled_base(f)

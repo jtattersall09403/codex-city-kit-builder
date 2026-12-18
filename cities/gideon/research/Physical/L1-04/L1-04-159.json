@@ -1,0 +1,563 @@
+{
+ "currentChangedInputs": {
+  "src/carpenter.py": "bd88e3af27da2b62951333719e9b570faf91bbab83c123025b13d4eb290dada2",
+  "src/homestead.py": "179c91415c4e5d8e10b4d415a7e869da061db3742312a7eb03660a5c8d014558",
+  "src/relief.py": "516c0b78a66e09ca14feb326087459c29618d43776453ff8a8a088f5fb073db1",
+  "src/worked.py": "7c7fa45a6bb739b2159f0339833b4839ca005e3818969d4a4a341bef809a87b0"
+ },
+ "directFixtures": {
+  "GalleryBay:game:0": {
+   "fit": "8a298a2c5179f792d7b3b6505b53727562a17dcf13d44ed8d8043a8c9750e84e",
+   "groups": {
+    "bronze": [
+     240,
+     "a957e68e7c28e901e99556e682dd26125a60bda1be5181874700296d329efec2"
+    ],
+    "cedar": [
+     1773,
+     "981072cebf393c3f3cc18d9da4618606ce9f97f81b819d5263a096de60346f35"
+    ],
+    "drift": [
+     616,
+     "aeac5025906ce4c3e893caba198cbbd3bdae2d588028a80459272451e2bf3776"
+    ],
+    "endgrain": [
+     589,
+     "9338de4d70babf9b98012aaa54712cdf410ae2d2482f5791dae7e5bcd8f18c1b"
+    ],
+    "iron": [
+     1120,
+     "6a9c29516e2d67cb6d20293efc4cc2ca245cb0ebb2a75e6d8954e15283f509f2"
+    ],
+    "oak": [
+     3892,
+     "6777ac268504253f22e92ec2d923ee01c4c461d41d868fc5c27d8927a6b01db4"
+    ]
+   },
+   "hulls": 4,
+   "seed": "d4be0cbe03cdbdaaf0499d959b11801faaccccc07895dfa0e5c816c61253a5ad",
+   "sockets": 6
+  },
+  "GalleryBay:game:1": {
+   "fit": "8a298a2c5179f792d7b3b6505b53727562a17dcf13d44ed8d8043a8c9750e84e",
+   "groups": {
+    "bronze": [
+     64,
+     "aac6d316f90febaf4cf63a705e687f66255e18181fe25af02ad6b90543fa0713"
+    ],
+    "drift": [
+     88,
+     "5828a0c0698a667cc2db83ac386121083970d4aa14937a355c8842aaba1803d3"
+    ],
+    "endgrain": [
+     200,
+     "e9dee59f40517d56775f3980e66e843c0aded45928973c759609a7ab01cd26b6"
+    ],
+    "oak": [
+     408,
+     "b3fd73046768768abc6da65680bcd70a62de9a444c2a2a090576e3b814edfed1"
+    ]
+   },
+   "hulls": 4,
+   "seed": "291b12d1ed6a042b5380c32826e3c10b482305386879b8b62fa65323b4797272",
+   "sockets": 6
+  },
+  "GalleryBay:source:0": {
+   "fit": "8a298a2c5179f792d7b3b6505b53727562a17dcf13d44ed8d8043a8c9750e84e",
+   "groups": {
+    "bronze": [
+     240,
+     "55b0612032f336d69bdb945cd2bfabaefb618fde330c27074d62f7cbc9a75545"
+    ],
+    "cedar": [
+     11935,
+     "17598d6c4be8fe517b8d8e82f81d98382a3b940633405f3a88f8e76c91fecf0c"
+    ],
+    "drift": [
+     6274,
+     "ed73328af73b6ce8c134253c08d3af1ea4a7b299193107449e49d1b14cc56d99"
+    ],
+    "endgrain": [
+     3064,
+     "5fad8a4908df7867790ffdea63fc83d8ebca4cc6e9650a70e846cee50aa035f4"
+    ],
+    "iron": [
+     1088,
+     "92b72290838899508de321cd475efd7a6c76f133cde65ca69f149829e04fd181"
+    ],
+    "oak": [
+     31034,
+     "b1677a28e1267b9f6116581887d7c2165467790f28b94bc3eee0b6b8d10ffdc8"
+    ]
+   },
+   "hulls": 4,
+   "seed": "d4be0cbe03cdbdaaf0499d959b11801faaccccc07895dfa0e5c816c61253a5ad",
+   "sockets": 6
+  },
+  "GalleryBay:source:1": {
+   "fit": "8a298a2c5179f792d7b3b6505b53727562a17dcf13d44ed8d8043a8c9750e84e",
+   "groups": {
+    "bronze": [
+     64,
+     "aac6d316f90febaf4cf63a705e687f66255e18181fe25af02ad6b90543fa0713"
+    ],
+    "drift": [
+     88,
+     "5828a0c0698a667cc2db83ac386121083970d4aa14937a355c8842aaba1803d3"
+    ],
+    "endgrain": [
+     200,
+     "e9dee59f40517d56775f3980e66e843c0aded45928973c759609a7ab01cd26b6"
+    ],
+    "oak": [
+     408,
+     "b3fd73046768768abc6da65680bcd70a62de9a444c2a2a090576e3b814edfed1"
+    ]
+   },
+   "hulls": 4,
+   "seed": "291b12d1ed6a042b5380c32826e3c10b482305386879b8b62fa65323b4797272",
+   "sockets": 6
+  },
+  "Haunch:game:0": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "cedar": [
+     182,
+     "a4cee13e9d22a1471f43cac2dd8f5b659d0081d4fd50ef58f66c5a8313e24d55"
+    ],
+    "endgrain": [
+     40,
+     "431a50bad0050c4884facd56e9c7ee6303d4cb4be9aba16b22d41b410fc8804a"
+    ],
+    "oak": [
+     128,
+     "c95db36bb073d76b7d4cd037cfeaeda6fb39744391ddfb2c6637b5be37294d04"
+    ]
+   },
+   "hulls": 0,
+   "seed": "a4d3633ddd4f27b07955e29010a38a8f48000dd77ef67ef0708d76d12c493ba0",
+   "sockets": 0
+  },
+  "Haunch:game:1": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "oak": [
+     52,
+     "09420420294fc9e988494a489a7815b95a9386dd30e6cc49a85184c6b5f141a0"
+    ]
+   },
+   "hulls": 0,
+   "seed": "7708e4355833a2fba98f4f7c8f569a2dc8af2d415e0e41a8e305e83aff035a07",
+   "sockets": 0
+  },
+  "Haunch:source:0": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "cedar": [
+     1119,
+     "89e4aba9b9f3de61bb2d4f5b141bac6296e65caae5200f1578c7c317707b3106"
+    ],
+    "endgrain": [
+     104,
+     "66a74f716b645499360bd51900cfe0e90cc6637c50f13621da7c3a3f90aff4a4"
+    ],
+    "oak": [
+     1306,
+     "9c9e513dfa09c3f76f599a4573c9bd19bc5e988d24b2a072b7c586daa38bbf4c"
+    ]
+   },
+   "hulls": 0,
+   "seed": "a4d3633ddd4f27b07955e29010a38a8f48000dd77ef67ef0708d76d12c493ba0",
+   "sockets": 0
+  },
+  "Haunch:source:1": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "oak": [
+     52,
+     "09420420294fc9e988494a489a7815b95a9386dd30e6cc49a85184c6b5f141a0"
+    ]
+   },
+   "hulls": 0,
+   "seed": "7708e4355833a2fba98f4f7c8f569a2dc8af2d415e0e41a8e305e83aff035a07",
+   "sockets": 0
+  },
+  "Home21:game:0": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "cedar": [
+     8,
+     "a2554b9869e2000a41f01f33ef1a4e73244f06d5a8070cd77e432d6a9f390742"
+    ],
+    "endgrain": [
+     8,
+     "a6c38f46c99a9ff583ec15cebf5159ca55bd59286796d4aaa939be6cc29eb00c"
+    ],
+    "iron": [
+     384,
+     "1d83609baa08ea1adea6a9b8b542e668b3cef3cdfb4cdedaea12caa683319855"
+    ],
+    "oak": [
+     129,
+     "e99e3561f3752d01458be49cc5de3aa162fd1b44213bf058c0e3cb8fad5e4bdb"
+    ],
+    "patina": [
+     160,
+     "b9281d3d039dc97697743ebf1ad84881154e68eea9c9f698d0a9615e4126219e"
+    ]
+   },
+   "hulls": 0,
+   "seed": "845d313f1803528a3dfc0ee47034f86aac8a1e20465b10933309224f2a07602d",
+   "sockets": 0
+  },
+  "Home21:game:1": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "cedar": [
+     8,
+     "acdc7f264bf5b09c7e743569943bd837a10a3445d2854eff2ca4da1cb388e007"
+    ],
+    "endgrain": [
+     12,
+     "e46e9787681bc44db7cbb24b3e5bde5084f24ef70c8acd014ccc1032e8d0e987"
+    ],
+    "iron": [
+     32,
+     "9990224cb9b41826c6e2d26b5c68fc43b4ae687ad27d10591dc40a3d4bd7289e"
+    ],
+    "oak": [
+     124,
+     "b98caa6d6f2dbcac3824155d74c26d8ed2d576512ad0a42c22d8745a0dac0457"
+    ]
+   },
+   "hulls": 0,
+   "seed": "845d313f1803528a3dfc0ee47034f86aac8a1e20465b10933309224f2a07602d",
+   "sockets": 0
+  },
+  "Home21:source:0": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "cedar": [
+     168,
+     "9eb6cfd845907c1cdd4b259e7274c1dad483857fe43bfc05571e4bfa98bafff5"
+    ],
+    "endgrain": [
+     40,
+     "1fe9a0407ee6921fe49b3ee92b448aa78d83b9d8c77c002cc9d8afd317843875"
+    ],
+    "iron": [
+     560,
+     "c268ffe50cf98d6c969977cfade7b4a0eb7df9d343dcdd1c18682a6294692c4a"
+    ],
+    "oak": [
+     636,
+     "add2d3bbaeab418751054c54a6839b01755ede055847d76e23015e022c82a772"
+    ],
+    "patina": [
+     160,
+     "1210e14638a9edef2562c45b15ac6e355899f670caddfb18f1ccfa7eb6b6f0e1"
+    ]
+   },
+   "hulls": 0,
+   "seed": "845d313f1803528a3dfc0ee47034f86aac8a1e20465b10933309224f2a07602d",
+   "sockets": 0
+  },
+  "Home21:source:1": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "cedar": [
+     8,
+     "acdc7f264bf5b09c7e743569943bd837a10a3445d2854eff2ca4da1cb388e007"
+    ],
+    "endgrain": [
+     12,
+     "e46e9787681bc44db7cbb24b3e5bde5084f24ef70c8acd014ccc1032e8d0e987"
+    ],
+    "iron": [
+     32,
+     "9990224cb9b41826c6e2d26b5c68fc43b4ae687ad27d10591dc40a3d4bd7289e"
+    ],
+    "oak": [
+     124,
+     "b98caa6d6f2dbcac3824155d74c26d8ed2d576512ad0a42c22d8745a0dac0457"
+    ]
+   },
+   "hulls": 0,
+   "seed": "845d313f1803528a3dfc0ee47034f86aac8a1e20465b10933309224f2a07602d",
+   "sockets": 0
+  }
+ },
+ "gallery": {
+  "GalleryBay:game:0": {
+   "oak": {
+    "angleMaxDegrees": 33.48592338531546,
+    "angleRMSDegrees": 3.0359161123505163,
+    "normalCorners": 1152,
+    "shiftCorners": 1152,
+    "shiftMaxMM": 3.197832506790582,
+    "shiftRMSMM": 0.3645483563479027
+   },
+   "operation": {
+    "beam": [
+     1005,
+     0
+    ],
+    "gallery knee": [
+     533,
+     0
+    ],
+    "gallery newel": [
+     2744,
+     0
+    ],
+    "gallery rail": [
+     384,
+     384
+    ],
+    "pierced web": [
+     1900,
+     0
+    ],
+    "round bar": [
+     432,
+     0
+    ],
+    "timber": [
+     112,
+     0
+    ],
+    "turn": [
+     1120,
+     0
+    ]
+   },
+   "railCornersChanged": 1152
+  },
+  "GalleryBay:game:1": {
+   "oak": {
+    "angleMaxDegrees": 0.0,
+    "angleRMSDegrees": 0.0,
+    "normalCorners": 0,
+    "shiftCorners": 0,
+    "shiftMaxMM": 0.0,
+    "shiftRMSMM": 0.0
+   },
+   "operation": {
+    "beam": [
+     204,
+     0
+    ],
+    "gallery knee": [
+     104,
+     0
+    ],
+    "gallery newel": [
+     204,
+     0
+    ],
+    "round bar": [
+     64,
+     0
+    ],
+    "timber": [
+     184,
+     0
+    ]
+   },
+   "railCornersChanged": 0
+  },
+  "GalleryBay:source:0": {
+   "oak": {
+    "angleMaxDegrees": 98.11545001798548,
+    "angleRMSDegrees": 4.89358916918593,
+    "normalCorners": 24618,
+    "shiftCorners": 24618,
+    "shiftMaxMM": 5.243592681155536,
+    "shiftRMSMM": 0.6178387040915918
+   },
+   "operation": {
+    "beam": [
+     11885,
+     0
+    ],
+    "gallery knee": [
+     3700,
+     0
+    ],
+    "gallery newel": [
+     9688,
+     0
+    ],
+    "gallery rail": [
+     8206,
+     8206
+    ],
+    "pierced web": [
+     5712,
+     0
+    ],
+    "round bar": [
+     12212,
+     0
+    ],
+    "timber": [
+     1144,
+     0
+    ],
+    "turn": [
+     1088,
+     0
+    ]
+   },
+   "railCornersChanged": 24618
+  },
+  "GalleryBay:source:1": {
+   "oak": {
+    "angleMaxDegrees": 0.0,
+    "angleRMSDegrees": 0.0,
+    "normalCorners": 0,
+    "shiftCorners": 0,
+    "shiftMaxMM": 0.0,
+    "shiftRMSMM": 0.0
+   },
+   "operation": {
+    "beam": [
+     204,
+     0
+    ],
+    "gallery knee": [
+     104,
+     0
+    ],
+    "gallery newel": [
+     204,
+     0
+    ],
+    "round bar": [
+     64,
+     0
+    ],
+    "timber": [
+     184,
+     0
+    ]
+   },
+   "railCornersChanged": 0
+  }
+ },
+ "key": "L1-04",
+ "matchingPacked": {
+  "GalleryBay:game:0": {
+   "placed": 14,
+   "sha": "450a73863d19ba07833fb74c47cc33c46e87b8c696937f554ff5df962325245a",
+   "triangles": 8230
+  },
+  "GalleryBay:game:1": {
+   "placed": 14,
+   "sha": "91d1e84715c337affb470d103e421ea81bfd3c26b24285552b92e4c18a84a43d",
+   "triangles": 760
+  }
+ },
+ "note": "Identical focused replays from scan158/src and Gideon/src on source and game near and far. Fixture groups contain triangle counts and SHA256 of all float32 positions, normals and UVs. Fit and seed digests compare like-for-like invocations. No frame approval or Skyrim runtime measurements.",
+ "oldCarpenter": "b8fdea9a7f12a6dd0bca0e5d546c2dcb72466fd52d63e7e9cc1e01fdf3b7f4a4",
+ "operationUnits": "Triangles then changed triangles tracked by packed owner. Shift in mm. Angles in degrees.",
+ "originalScope": "250303b108634fe6e1d192abfedd64445ffdefa0e3cb61311813ec89681aba64",
+ "replay151": {
+  "changedGroups": {
+   "GalleryBay:game:0": {
+    "oak": [
+     3892,
+     3892
+    ]
+   },
+   "GalleryBay:source:0": {
+    "oak": [
+     31034,
+     31034
+    ]
+   }
+  },
+  "file": "2d363f813e748188982dd6d977ba06649c738c392fda1a76cbd3506301bb9969",
+  "identicalBuffers": 44,
+  "sameFit": 12
+ },
+ "scan158": "7c69796b3456105a50cfce713d27415b94a75b29a143df87b5c717358e228206",
+ "sourceDependencies": {
+  "src/carpenter.py": "bd88e3af27da2b62951333719e9b570faf91bbab83c123025b13d4eb290dada2",
+  "src/homestead.py": "179c91415c4e5d8e10b4d415a7e869da061db3742312a7eb03660a5c8d014558",
+  "src/relief.py": "516c0b78a66e09ca14feb326087459c29618d43776453ff8a8a088f5fb073db1",
+  "src/seat.py": "32686e28e18258a35c1eedf34de9a413d976fd92cddf9fca6faf347e6b3ab3ac",
+  "src/worked.py": "7c7fa45a6bb739b2159f0339833b4839ca005e3818969d4a4a341bef809a87b0"
+ },
+ "sourceFiles": {
+  "check.py": "d3c0a1944435284ef156f7cd914b322ce8476f2cef7e2b1c9ae092cd2f6c5fcb",
+  "focused.json": "41e252b9d09543aa53faaf1ac93e5250ba9e69eeb2fc5eb9725b99cfac91e16c",
+  "focused.py": "99d1bce56749bb8d8f5ef8c1cf13cdd7044c008a574cadd7e562f79f9d1c2b9e",
+  "latest.json": "9ca779981fb89d2c7a9ca3ac5425b5976b1978a44e29852b052597ef531e1a91",
+  "owners.json": "20dd2ba63827aedd609df586a1857dcba20af383e8a52a62863531dc5c8dafcb",
+  "owners.py": "f5ab884a2816e5f86d0bd3935a0bdc65bca783603550ac8511316f9fe2268a81",
+  "reports.py": "863b2655248dccfca62f160c34419e63f1d006df1cd13f08b4eac7e17ba19a83",
+  "scan158.json": "9ca779981fb89d2c7a9ca3ac5425b5976b1978a44e29852b052597ef531e1a91"
+ },
+ "stock": {
+  "changedMetrics": [],
+  "hash155": "8264b8956d80e6d9ca809372690023e00422604cd54d2149c289f7193c8810d4",
+  "scan155": {
+   "gallery knee/0": {
+    "degenerate": 0,
+    "groups": 1,
+    "placed": 28,
+    "trianglesPerVariant": 533
+   },
+   "gallery knee/1": {
+    "degenerate": 0,
+    "groups": 1,
+    "placed": 28,
+    "trianglesPerVariant": 104
+   },
+   "quadrant knee/0": {
+    "degenerate": 0,
+    "groups": 32,
+    "placed": 181,
+    "trianglesPerVariant": 115424
+   },
+   "quadrant knee/1": {
+    "degenerate": 0,
+    "groups": 32,
+    "placed": 181,
+    "trianglesPerVariant": 31856
+   }
+  },
+  "scan158": {
+   "gallery knee/0": {
+    "degenerate": 0,
+    "groups": 1,
+    "placed": 28,
+    "trianglesPerVariant": 533
+   },
+   "gallery knee/1": {
+    "degenerate": 0,
+    "groups": 1,
+    "placed": 28,
+    "trianglesPerVariant": 104
+   },
+   "quadrant knee/0": {
+    "degenerate": 0,
+    "groups": 32,
+    "placed": 181,
+    "trianglesPerVariant": 115424
+   },
+   "quadrant knee/1": {
+    "degenerate": 0,
+    "groups": 32,
+    "placed": 181,
+    "trianglesPerVariant": 31856
+   }
+  }
+ },
+ "summary": "All Home21 quadrant and Haunch knee groups and GalleryBay knee submeshes match. Near GalleryBay rail UV change also moves grain and normals. Both distant models are unchanged. Home21 denotes its isolated knee fixture, not whole room.",
+ "verification153": {
+  "fixtureDigest": "16074e896396173d158638a38411823dcf8466fc92be6fda0f07159c367c6d93",
+  "proof": "dfab675775f712393e5a4ca8a5b8c292c4017383b0f1e044b6b3589a491f576e"
+ }
+}

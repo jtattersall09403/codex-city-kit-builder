@@ -1,0 +1,91 @@
+{
+ "caveat": "Near contact only at the 85 selected locations. Local fit tests use both levels. Soil, runtime, silhouette beyond the targeted joint and all other untested rays remain outside scope.",
+ "change": "Use flush_ends for plaster bays. Seat recessed backing to floor and ceiling, preserve opening offsets. Project out vertical movement only on the exterior end edges before shading and displacement folding checks.",
+ "controls": {
+  "candidateRefs": 198,
+  "input": 85,
+  "keys": 40,
+  "neighborHit": {
+   "ashlarentry": 9,
+   "ashlarsolid": 10,
+   "ochreentry": 3
+  },
+  "note": "All game-profile packs for candidates intersecting a survey atlas bound +100 mm across each deepest near witness. One 1.12 m segment each, two-sided opaque triangles, excludes terrain, cutout, furniture and water. Does not prove unrestricted game visibility.",
+  "openAfter": 0,
+  "openBefore": 63,
+  "stamp": "8264b8956d80e6d9ca809372690023e00422604cd54d2149c289f7193c8810d4"
+ },
+ "data": {
+  "endlock.diff": "72dcc3ebf9265cb97b2ce73e6b7a52b73736b2544d0b97751f2ddb8a6c98b54c",
+  "gameContacts.json": "9e99f8b249ecea9f10f099b4897c6ad7b4bbf3cff7f696ccd93b53a4805a19e1",
+  "game_contacts.py": "3639b3e49f08d17bd257b2fe2934d2e6ea97921b4b431b68f3c9a4a763a5d150",
+  "master.json": "622e4ae5995af49da732d8bed4445be32294146f97408ba369f45af82a642dd9",
+  "master.py": "e1aa9d2be271ee8cbb47418c401bf8fbceca46a8014a839f23cfceaa1cb2828f",
+  "synced-tests.log": "dd7f5c52fcd0750403b90aef2fecb4bf5d1c1608e56e0ce5e846e3a9a78e9e69",
+  "synced-trial.json": "b21d9d176b94515086526c81a05884711e9641163c9bd7f768a827cb0b8fc3c3",
+  "test_bed_ends.py": "cf9794de4df77ba16a2c4d755ad539fbbfa783c003220f96ca4fee67c2cdad24",
+  "trial.json": "b21d9d176b94515086526c81a05884711e9641163c9bd7f768a827cb0b8fc3c3",
+  "trial.py": "5251e8fdca7d4e0a4c6d0c25a3e1b5fd45a2e885a014a24e602c2311d0321b5a"
+ },
+ "game": {
+  "checks": [
+   "Original scaled digests match scan155",
+   "No changed rows outside bedding",
+   "Hulls, sockets and counts unchanged",
+   "Integrated game replay identical to isolated patch"
+  ],
+  "tested": {
+   "after": {
+    "back": 0,
+    "front": 0,
+    "rays": 677040,
+    "through": 0
+   },
+   "before": {
+    "back": 4526,
+    "front": 4526,
+    "rays": 677040,
+    "through": 4526
+   }
+  },
+  "variants": 32
+ },
+ "master": {
+  "plasterentry": {
+   "after": {
+    "open": 0,
+    "rays": 7800,
+    "triangles": 171686
+   },
+   "before": {
+    "open": 0,
+    "rays": 7800,
+    "triangles": 171682
+   }
+  },
+  "plasterlight": {
+   "after": {
+    "open": 0,
+    "rays": 15600,
+    "triangles": 207580
+   },
+   "before": {
+    "open": 123,
+    "rays": 15600,
+    "triangles": 207580
+   }
+  },
+  "plasterlightB": {
+   "after": {
+    "open": 0,
+    "rays": 15600,
+    "triangles": 207246
+   },
+   "before": {
+    "open": 141,
+    "rays": 15600,
+    "triangles": 207246
+   }
+  }
+ }
+}

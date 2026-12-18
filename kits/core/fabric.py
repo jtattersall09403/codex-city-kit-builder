@@ -139,21 +139,41 @@ class Fabric:
     return finial(self,m,x,y,profile,n,a)
    return turned(self,m,x,y,profile,n,a)
   self.loft(m,[[(x+r*cos(i*tau/n+a),y+r*sin(i*tau/n+a),z) for i in range(n)] for z,r in profile])
- def beam(self,m,a,b,w,d=None,bevel=0,hit=False,rounds=0,*,exposed=False):
+ @staticmethod
+ def _beam_frame(a,b):
   p=np.array(a);v=np.array(b)-p;h=np.linalg.norm(v)
   if h<.0001:return
   z=v/h;x=unit(np.cross([0,1,0] if abs(z[1])<.95 else [1,0,0],z))
-  with self.at(*p,axes=np.stack([x,np.cross(z,x),z],1)):
+  return p,h,np.stack([x,np.cross(z,x),z],1)
+ def hit_beam(self,a,b,w,d=None):
+  """Box collision on the same axes as beam(), with no surface or RNG draws."""
+  basis=self._beam_frame(a,b)
+  if basis is None or min(w,d or w)<1e-5:return
+  p,h,axes=basis
+  with self.at(*p,axes=axes):
+   self.hit(0,0,h/2,w,d or w,h)
+ def beam(self,m,a,b,w,d=None,bevel=0,hit=False,rounds=0,*,exposed=False):
+  basis=self._beam_frame(a,b)
+  if basis is None:return
+  p,h,axes=basis
+  with self.at(*p,axes=axes):
    if rounds:self.turn(m,0,0,[(0,w/2),(h,w/2)],rounds)
    else:self.box(m,0,0,h/2,w,d or w,h,bevel,hit,exposed=exposed)
- def bedding(self,m,y,clear,head,base=0,height=3.4,seat=.092):
+ def bedding(self,m,y,clear,head,base=0,height=3.4,seat=.092,*,flush_ends=False):
   # A recessed continuous bed behind the seam between the returned jambs
   # and the infill. Keep collision, stop, reveal and clear opening intact.
   if min(clear,seat,head-base,height-head)<=0 or base<0:raise ValueError('invalid wall opening')
   for a,b in ((head,height),(0,base)):
    if b-a<.016:continue
    w=clear/2+seat
-   q=[(-w,y,a+.003),(w,y,a+.003),(w,y,b-.003),(-w,y,b-.003)]
+   lo,hi=a+.003,b-.003
+   if flush_ends:
+    # Close only the outside course joints. Keep the reveal clear.
+    lo=0. if a==0 else lo
+    hi=height if b==height else hi
+    end=self.org+self.R@[0,y,lo if a==0 else hi]
+    vars(self).setdefault('_bed_ends',[]).append((m,end,self.R.copy(),w))
+   q=[(-w,y,lo),(w,y,lo),(w,y,hi),(-w,y,hi)]
    self.face(m,q)
    self.face(m,q[::-1])
  def slab(self,m,outline,y,d):
@@ -210,7 +230,7 @@ class Fabric:
     else:parts.append(block)
    if parts:out[mat]=np.concatenate(parts).astype('<f4')
   from relief import form
-  form(self.key,self.lod,out,detail,meta=meta,origin=getattr(self,'surface_origin',None),seal=seal,profile=self.profile,guides=getattr(self,"normal_guides",()))
+  form(self.key,self.lod,out,detail,meta=meta,origin=getattr(self,'surface_origin',None),seal=seal,profile=self.profile,guides=getattr(self,"normal_guides",()),bed_ends=getattr(self,"_bed_ends",()))
   if tiles:
    from pavers import finish_tiles
    finish_tiles(self,tiles,meta)

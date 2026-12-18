@@ -1,0 +1,866 @@
+{
+ "before": {
+  "faces": 2292,
+  "groups": {
+   "patina": 44,
+   "basalt": 285,
+   "ochre": 1963
+  },
+  "hulls": [
+   [
+    0.0,
+    0.0,
+    -0.13,
+    3.2,
+    3.2,
+    0.251,
+    1.0,
+    -0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "sockets": [],
+  "raySamples": 625681,
+  "rangeMM": [
+   -4.597097396850586,
+   14.54801082611084
+  ],
+  "underBedMM": 2776.0,
+  "centreArea": 7.683984,
+  "stoneCoverage": 0.0,
+  "reverseRays": 0,
+  "bedTopMM": [
+   -4.60447371006012,
+   -4.173904657363892
+  ],
+  "supportNormals": [
+   0.5615172684192657,
+   21.99544315338135,
+   29.60613250732422
+  ],
+  "walk": {
+   "eye": [
+    -0.16,
+    -0.6,
+    1.56
+   ],
+   "aim": [
+    0.78,
+    -0.46,
+    0.0
+   ],
+   "sun": [
+    0.4165862202644348,
+    -0.8498358726501465,
+    0.32285431027412415
+   ],
+   "lens": 29,
+   "width": 512,
+   "height": 384,
+   "ambientSamples": 6,
+   "covered": 163913,
+   "reverse": 0,
+   "materials": {
+    "patina": [
+     "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+     "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+    ],
+    "basalt": [
+     "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+     "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+    ],
+    "ochre": [
+     "ae4f1ca292578d5eb7a855b5a77ed76577a676ffd6aaa79ed34442b52ebde4b2",
+     "b8c6aa399a2df6ea3f07b690c05e09daa5ccab774c20f469995d1fa8e640ea6c"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "4576e9d57285f9e6a6c661d7",
+     "operator": "box",
+     "pixels": 140742,
+     "reversePixels": 0,
+     "seenTriangles": 2,
+     "peakPixels": 129431,
+     "peak": [
+      "patina",
+      16
+     ],
+     "largestDiscMM": 1861.27,
+     "largest": [
+      "patina",
+      17
+     ]
+    },
+    {
+     "family": "7c7805aef97efd188b52e3e8",
+     "operator": "stone course",
+     "pixels": 7380,
+     "reversePixels": 0,
+     "seenTriangles": 23,
+     "peakPixels": 998,
+     "peak": [
+      "basalt",
+      265
+     ],
+     "largestDiscMM": 88.52,
+     "largest": [
+      "basalt",
+      263
+     ]
+    },
+    {
+     "family": "fa726cd7cdb259b019abcb8e",
+     "operator": "box",
+     "pixels": 5931,
+     "reversePixels": 0,
+     "seenTriangles": 208,
+     "peakPixels": 174,
+     "peak": [
+      "ochre",
+      62
+     ],
+     "largestDiscMM": 58.76,
+     "largest": [
+      "ochre",
+      914
+     ]
+    },
+    {
+     "family": "b272e3a6b0233e0aff541e45",
+     "operator": "box",
+     "pixels": 5705,
+     "reversePixels": 0,
+     "seenTriangles": 140,
+     "peakPixels": 466,
+     "peak": [
+      "ochre",
+      994
+     ],
+     "largestDiscMM": 58.34,
+     "largest": [
+      "ochre",
+      1630
+     ]
+    },
+    {
+     "family": "5e6b31a43f826b6875b1ee33",
+     "operator": "stone course",
+     "pixels": 4155,
+     "reversePixels": 0,
+     "seenTriangles": 8,
+     "peakPixels": 2928,
+     "peak": [
+      "basalt",
+      97
+     ],
+     "largestDiscMM": 94.31,
+     "largest": [
+      "basalt",
+      97
+     ]
+    }
+   ],
+   "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only."
+  },
+  "close": {
+   "eye": [
+    -0.25,
+    -1.255,
+    0.325
+   ],
+   "aim": [
+    0.095,
+    -1.42,
+    0.0
+   ],
+   "sun": [
+    0.4165862202644348,
+    -0.8498358726501465,
+    0.32285431027412415
+   ],
+   "lens": 38,
+   "width": 512,
+   "height": 384,
+   "ambientSamples": 6,
+   "covered": 165674,
+   "reverse": 0,
+   "materials": {
+    "patina": [
+     "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+     "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+    ],
+    "basalt": [
+     "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+     "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+    ],
+    "ochre": [
+     "ae4f1ca292578d5eb7a855b5a77ed76577a676ffd6aaa79ed34442b52ebde4b2",
+     "b8c6aa399a2df6ea3f07b690c05e09daa5ccab774c20f469995d1fa8e640ea6c"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "4576e9d57285f9e6a6c661d7",
+     "operator": "box",
+     "pixels": 84651,
+     "reversePixels": 0,
+     "seenTriangles": 1,
+     "peakPixels": 84651,
+     "peak": [
+      "patina",
+      16
+     ],
+     "largestDiscMM": 1860.15,
+     "largest": [
+      "patina",
+      16
+     ]
+    },
+    {
+     "family": "b272e3a6b0233e0aff541e45",
+     "operator": "box",
+     "pixels": 41237,
+     "reversePixels": 0,
+     "seenTriangles": 80,
+     "peakPixels": 8742,
+     "peak": [
+      "ochre",
+      782
+     ],
+     "largestDiscMM": 57.9,
+     "largest": [
+      "ochre",
+      888
+     ]
+    },
+    {
+     "family": "5e6b31a43f826b6875b1ee33",
+     "operator": "stone course",
+     "pixels": 39786,
+     "reversePixels": 0,
+     "seenTriangles": 10,
+     "peakPixels": 18785,
+     "peak": [
+      "basalt",
+      97
+     ],
+     "largestDiscMM": 94.31,
+     "largest": [
+      "basalt",
+      97
+     ]
+    }
+   ],
+   "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only."
+  }
+ },
+ "after": {
+  "faces": 2227,
+  "groups": {
+   "patina": 790,
+   "basalt": 285,
+   "ochre": 1152
+  },
+  "hulls": [
+   [
+    0.0,
+    0.0,
+    -0.13,
+    3.2,
+    3.2,
+    0.251,
+    1.0,
+    -0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "sockets": [],
+  "raySamples": 625681,
+  "rangeMM": [
+   -4.597097396850586,
+   14.54801082611084
+  ],
+  "underBedMM": 48.0,
+  "centreArea": 7.683984,
+  "stoneCoverage": 0.9670025341021012,
+  "reverseRays": 0,
+  "bedTopMM": [
+   -4.60447371006012,
+   -4.173904657363892
+  ],
+  "supportNormals": [
+   1.0022963285446167,
+   14.644676876068067,
+   29.60613250732422
+  ],
+  "patinaSeatMM": [
+   10.975689888000488,
+   13.260133743286133,
+   14.93006420135498
+  ],
+  "ochreSeatMM": [
+   8.84315299987793,
+   11.006921291351318,
+   13.255918502807617
+  ],
+  "crownNormalDegrees": [
+   0.8086665272712708,
+   1.868650197982788,
+   3.0653514862060547,
+   5.551496505737305
+  ],
+  "inlayNormalDegrees": [
+   0.9693461656570435,
+   1.8310935497283936,
+   2.580505847930908,
+   2.798133373260498
+  ],
+  "walk": {
+   "eye": [
+    -0.16,
+    -0.6,
+    1.56
+   ],
+   "aim": [
+    0.78,
+    -0.46,
+    0.0
+   ],
+   "sun": [
+    0.4165862202644348,
+    -0.8498358726501465,
+    0.32285431027412415
+   ],
+   "lens": 29,
+   "width": 512,
+   "height": 384,
+   "ambientSamples": 6,
+   "covered": 163913,
+   "reverse": 0,
+   "materials": {
+    "patina": [
+     "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+     "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+    ],
+    "basalt": [
+     "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+     "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+    ],
+    "ochre": [
+     "ae4f1ca292578d5eb7a855b5a77ed76577a676ffd6aaa79ed34442b52ebde4b2",
+     "b8c6aa399a2df6ea3f07b690c05e09daa5ccab774c20f469995d1fa8e640ea6c"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "8f736ec6a86e413c546cbfd9",
+     "operator": "settled flag",
+     "pixels": 62477,
+     "reversePixels": 0,
+     "seenTriangles": 131,
+     "peakPixels": 8852,
+     "peak": [
+      "patina",
+      729
+     ],
+     "largestDiscMM": 292.13,
+     "largest": [
+      "patina",
+      721
+     ]
+    },
+    {
+     "family": "08940fe50fee7be3524d35e0",
+     "operator": "settled flag",
+     "pixels": 62258,
+     "reversePixels": 0,
+     "seenTriangles": 88,
+     "peakPixels": 9001,
+     "peak": [
+      "patina",
+      648
+     ],
+     "largestDiscMM": 316.88,
+     "largest": [
+      "patina",
+      645
+     ]
+    },
+    {
+     "family": "d418476952385fd2f2ab08d2",
+     "operator": "settled flag",
+     "pixels": 10424,
+     "reversePixels": 0,
+     "seenTriangles": 50,
+     "peakPixels": 3261,
+     "peak": [
+      "patina",
+      773
+     ],
+     "largestDiscMM": 277.68,
+     "largest": [
+      "patina",
+      762
+     ]
+    },
+    {
+     "family": "7c7805aef97efd188b52e3e8",
+     "operator": "stone course",
+     "pixels": 7393,
+     "reversePixels": 0,
+     "seenTriangles": 24,
+     "peakPixels": 998,
+     "peak": [
+      "basalt",
+      265
+     ],
+     "largestDiscMM": 88.52,
+     "largest": [
+      "basalt",
+      263
+     ]
+    },
+    {
+     "family": "4576e9d57285f9e6a6c661d7",
+     "operator": "box",
+     "pixels": 5550,
+     "reversePixels": 0,
+     "seenTriangles": 2,
+     "peakPixels": 4604,
+     "peak": [
+      "patina",
+      16
+     ],
+     "largestDiscMM": 1861.27,
+     "largest": [
+      "patina",
+      17
+     ]
+    },
+    {
+     "family": "5e6b31a43f826b6875b1ee33",
+     "operator": "stone course",
+     "pixels": 4155,
+     "reversePixels": 0,
+     "seenTriangles": 8,
+     "peakPixels": 2928,
+     "peak": [
+      "basalt",
+      97
+     ],
+     "largestDiscMM": 94.31,
+     "largest": [
+      "basalt",
+      97
+     ]
+    },
+    {
+     "family": "d0a615b0166f62d808272485",
+     "operator": "loft",
+     "pixels": 1673,
+     "reversePixels": 0,
+     "seenTriangles": 27,
+     "peakPixels": 451,
+     "peak": [
+      "ochre",
+      667
+     ],
+     "largestDiscMM": 57.57,
+     "largest": [
+      "ochre",
+      1026
+     ]
+    },
+    {
+     "family": "4ff5a523afd142056e4f7657",
+     "operator": "loft",
+     "pixels": 1542,
+     "reversePixels": 0,
+     "seenTriangles": 26,
+     "peakPixels": 402,
+     "peak": [
+      "ochre",
+      739
+     ],
+     "largestDiscMM": 58.97,
+     "largest": [
+      "ochre",
+      1098
+     ]
+    },
+    {
+     "family": "4fcec5b98281e1d0ed63d88e",
+     "operator": "loft",
+     "pixels": 1286,
+     "reversePixels": 0,
+     "seenTriangles": 38,
+     "peakPixels": 178,
+     "peak": [
+      "ochre",
+      37
+     ],
+     "largestDiscMM": 58.21,
+     "largest": [
+      "ochre",
+      37
+     ]
+    },
+    {
+     "family": "3d62db5d6257fbfab3a03171",
+     "operator": "loft",
+     "pixels": 1261,
+     "reversePixels": 0,
+     "seenTriangles": 38,
+     "peakPixels": 158,
+     "peak": [
+      "ochre",
+      108
+     ],
+     "largestDiscMM": 57.21,
+     "largest": [
+      "ochre",
+      108
+     ]
+    },
+    {
+     "family": "3ed14f09648202895a973165",
+     "operator": "loft",
+     "pixels": 885,
+     "reversePixels": 0,
+     "seenTriangles": 29,
+     "peakPixels": 166,
+     "peak": [
+      "ochre",
+      325
+     ],
+     "largestDiscMM": 59.0,
+     "largest": [
+      "ochre",
+      325
+     ]
+    },
+    {
+     "family": "874c9dc5bda42f5702b4d91f",
+     "operator": "loft",
+     "pixels": 883,
+     "reversePixels": 0,
+     "seenTriangles": 22,
+     "peakPixels": 168,
+     "peak": [
+      "ochre",
+      181
+     ],
+     "largestDiscMM": 58.92,
+     "largest": [
+      "ochre",
+      540
+     ]
+    },
+    {
+     "family": "55cd19744fd62c8327042e06",
+     "operator": "loft",
+     "pixels": 881,
+     "reversePixels": 0,
+     "seenTriangles": 14,
+     "peakPixels": 337,
+     "peak": [
+      "ochre",
+      811
+     ],
+     "largestDiscMM": 56.6,
+     "largest": [
+      "ochre",
+      811
+     ]
+    },
+    {
+     "family": "4e09806d1e6e300e290665b8",
+     "operator": "loft",
+     "pixels": 854,
+     "reversePixels": 0,
+     "seenTriangles": 21,
+     "peakPixels": 244,
+     "peak": [
+      "ochre",
+      955
+     ],
+     "largestDiscMM": 57.17,
+     "largest": [
+      "ochre",
+      595
+     ]
+    },
+    {
+     "family": "799d103178ab205d9cfdaf16",
+     "operator": "loft",
+     "pixels": 792,
+     "reversePixels": 0,
+     "seenTriangles": 22,
+     "peakPixels": 148,
+     "peak": [
+      "ochre",
+      612
+     ],
+     "largestDiscMM": 57.63,
+     "largest": [
+      "ochre",
+      612
+     ]
+    },
+    {
+     "family": "67057aed5bcc8311ad191296",
+     "operator": "loft",
+     "pixels": 767,
+     "reversePixels": 0,
+     "seenTriangles": 14,
+     "peakPixels": 304,
+     "peak": [
+      "ochre",
+      883
+     ],
+     "largestDiscMM": 57.69,
+     "largest": [
+      "ochre",
+      883
+     ]
+    },
+    {
+     "family": "b0635ee70111bf50946720d6",
+     "operator": "loft",
+     "pixels": 448,
+     "reversePixels": 0,
+     "seenTriangles": 11,
+     "peakPixels": 163,
+     "peak": [
+      "ochre",
+      252
+     ],
+     "largestDiscMM": 57.25,
+     "largest": [
+      "ochre",
+      252
+     ]
+    },
+    {
+     "family": "7ef68c0498c67f5e04e60330",
+     "operator": "loft",
+     "pixels": 384,
+     "reversePixels": 0,
+     "seenTriangles": 12,
+     "peakPixels": 133,
+     "peak": [
+      "ochre",
+      900
+     ],
+     "largestDiscMM": 57.03,
+     "largest": [
+      "ochre",
+      900
+     ]
+    }
+   ],
+   "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only."
+  },
+  "close": {
+   "eye": [
+    -0.25,
+    -1.255,
+    0.325
+   ],
+   "aim": [
+    0.095,
+    -1.42,
+    0.0
+   ],
+   "sun": [
+    0.4165862202644348,
+    -0.8498358726501465,
+    0.32285431027412415
+   ],
+   "lens": 38,
+   "width": 512,
+   "height": 384,
+   "ambientSamples": 6,
+   "covered": 165674,
+   "reverse": 0,
+   "materials": {
+    "patina": [
+     "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+     "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+    ],
+    "basalt": [
+     "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+     "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+    ],
+    "ochre": [
+     "ae4f1ca292578d5eb7a855b5a77ed76577a676ffd6aaa79ed34442b52ebde4b2",
+     "b8c6aa399a2df6ea3f07b690c05e09daa5ccab774c20f469995d1fa8e640ea6c"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "08940fe50fee7be3524d35e0",
+     "operator": "settled flag",
+     "pixels": 80567,
+     "reversePixels": 0,
+     "seenTriangles": 22,
+     "peakPixels": 50486,
+     "peak": [
+      "patina",
+      645
+     ],
+     "largestDiscMM": 316.88,
+     "largest": [
+      "patina",
+      645
+     ]
+    },
+    {
+     "family": "5e6b31a43f826b6875b1ee33",
+     "operator": "stone course",
+     "pixels": 39775,
+     "reversePixels": 0,
+     "seenTriangles": 10,
+     "peakPixels": 18785,
+     "peak": [
+      "basalt",
+      97
+     ],
+     "largestDiscMM": 94.31,
+     "largest": [
+      "basalt",
+      97
+     ]
+    },
+    {
+     "family": "b0635ee70111bf50946720d6",
+     "operator": "loft",
+     "pixels": 17830,
+     "reversePixels": 0,
+     "seenTriangles": 10,
+     "peakPixels": 8646,
+     "peak": [
+      "ochre",
+      522
+     ],
+     "largestDiscMM": 57.62,
+     "largest": [
+      "ochre",
+      523
+     ]
+    },
+    {
+     "family": "4e09806d1e6e300e290665b8",
+     "operator": "loft",
+     "pixels": 12485,
+     "reversePixels": 0,
+     "seenTriangles": 13,
+     "peakPixels": 5068,
+     "peak": [
+      "ochre",
+      595
+     ],
+     "largestDiscMM": 57.17,
+     "largest": [
+      "ochre",
+      595
+     ]
+    },
+    {
+     "family": "d0a615b0166f62d808272485",
+     "operator": "loft",
+     "pixels": 6428,
+     "reversePixels": 0,
+     "seenTriangles": 12,
+     "peakPixels": 2577,
+     "peak": [
+      "ochre",
+      667
+     ],
+     "largestDiscMM": 56.82,
+     "largest": [
+      "ochre",
+      666
+     ]
+    },
+    {
+     "family": "4576e9d57285f9e6a6c661d7",
+     "operator": "box",
+     "pixels": 4014,
+     "reversePixels": 0,
+     "seenTriangles": 1,
+     "peakPixels": 4014,
+     "peak": [
+      "patina",
+      16
+     ],
+     "largestDiscMM": 1860.15,
+     "largest": [
+      "patina",
+      16
+     ]
+    },
+    {
+     "family": "4ff5a523afd142056e4f7657",
+     "operator": "loft",
+     "pixels": 3675,
+     "reversePixels": 0,
+     "seenTriangles": 12,
+     "peakPixels": 1466,
+     "peak": [
+      "ochre",
+      739
+     ],
+     "largestDiscMM": 57.24,
+     "largest": [
+      "ochre",
+      738
+     ]
+    },
+    {
+     "family": "55cd19744fd62c8327042e06",
+     "operator": "loft",
+     "pixels": 900,
+     "reversePixels": 0,
+     "seenTriangles": 11,
+     "peakPixels": 480,
+     "peak": [
+      "ochre",
+      811
+     ],
+     "largestDiscMM": 56.6,
+     "largest": [
+      "ochre",
+      811
+     ]
+    }
+   ],
+   "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only."
+  }
+ },
+ "unchanged": [
+  "Border LOD 1 packed groups",
+  "basalt",
+  "hulls",
+  "sockets",
+  "host rng",
+  "external floor LOD 0 and 1"
+ ]
+}

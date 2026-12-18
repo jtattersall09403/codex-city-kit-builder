@@ -28,7 +28,15 @@ On land, src/hamlet.py provides register_parts and assemble. Start with count 2,
 
 Use src/boats.py, src/marshboats.py, src/portcraft.py and src/hold.py as examples. Separate keel or raft, stem, frames, planks or carved shell, rubbing strake, benches fixed to structure, working deck, cabin, hatch, mast step, rig, tied sail, fender and mooring points. Provide families by construction and use. Vary station count, length, beam, draft, deadrise, sheer, freeboard, covered length and access side. Preserve material thickness and working openings. The trading hull example starts at length 17.6, beam 4.8, draft 0.95 and deck datum 1.39 m. A small dugout requires a genuinely different section. Do not scale one craft down through human dimensions.
 
-Measure line attachment and slack, fender contact, pile, shore and vessel clearance, depth beneath keel and access across both moving ends of the gangway. Load only genuinely enclosed spaces. Match a large vessel’s hatch to a real descent and maintain headroom along the shaped interior. Keep usable containers independent. Store berth, craft, cabin, shore route, mooring, water, entrance and boarding poses in the place survey.
+Build the wale, bulwarks, deck and posts from the same hull stations. Cap board ends at the break. Fit the shared oak and driftwood edge after displacement with fibre_stock.bind_selvage. Check both edges of the wave trim along each panel and across crest bevels. Probe each peened fastener at the centre and shoulders. Preserve a raised lip with seated backing.
+
+Run deck grain fore and aft. In boats.deck_planks, give each station a rising longitudinal coordinate, positive half breadth and deck elevation. Set an even plank count to suit the hull. Clip the outside boards to the sheer, stagger butts over bearings and give adjoining bevels the same seam vertices. Register the grain using length travelled over the rise. Restrict displacement at mitres to protect narrow triangles. Keep the continuous lining underneath. At distance retain the sheer, end grain and readable post shoulders with fewer cuts.
+
+Verify the signed area of every packed face in plan. Compare the total with the clipped hull footprint. Trace unmatched edges against the actual perimeter and test repeated butt joints for gaps, inversions and breaks in grain. Recheck the reduced mesh separately. When a seam shines, reverse the sun at a fixed camera and identify the first physical triangle behind each bright sample. A moving glint on a seated bevel is desirable. A sky hit through the deck is a failed joint.
+
+Form a mooring post with worked.mooring_post. Set the embedment, neck, head, crown and worn end grain for the intended load. Seat the turns of fibre_stock.seizing under the shoulder. Measure actual timber penetration at every wrap after shaping. Verify the end turn, lay and silhouette. Measure line attachment and slack, fender contact, pile, shore and vessel clearance, keel depth and access at both ends of the gangway.
+
+Load only enclosed spaces. Match a large vessel’s hatch to a real descent and maintain headroom along the shaped interior. Keep usable containers independent. Store berth, craft, cabin, shore route, mooring, water, entrance and boarding poses in the place survey.
 
 ~~~sh
 python src/berths.py

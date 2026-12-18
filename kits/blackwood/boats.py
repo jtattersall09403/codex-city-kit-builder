@@ -23,8 +23,134 @@ def rise_fraction(z,draft,deck):
    if t<.72:return draft/(deck+draft)*(.642+.078*(t-.45)/.27)
  if draft==LIGHTER_DRAFT:return (z+.635)/(deck+.635)
  return (z+draft)/(deck+draft)
+def _panel(points,side,u,v):
+ # Follow the exact two triangles of a plank after its flare and rake.
+ # Reversing the loop on the port side also changes its diagonal.
+ a,b,c,d=np.asarray(points)
+ if side==1:
+  if u<v:p,q,r,w,t=a,b,c,v-u,u
+  else:p,q,r,w,t=a,c,d,v,u-v
+ elif u+v>1:p,q,r,w,t=d,c,b,u+v-1,1-u
+ else:p,q,r,w,t=d,b,a,v,1-u-v
+ return (1-w-t)*p+w*q+t*r,unit(np.cross(q-p,r-p))
+
+def _wave(f,points,side):
+ # One rolled bar with a continuous outer crown. The inner web bites
+ # the skin along the entire wave. Return both ends into their stops.
+ rings=[]
+ for j in range(13):
+  t=j/12
+  p,_=_panel(points,side,t,(.162+.092*sin(t*tau))/.349)
+  section=((-12,-14.5),(15,-14.5),(19,-10.5),(19,10.5),(15,14.5),(-12,14.5))
+  rings.append([(p[0],p[1]+side*w*.001,p[2]+h*.001) for w,h in section[::side]])
+ f.loft('bronze',rings)
+
+def deck_planks(f,rail,count=18):
+ """Fore-and-aft boards clipped at the sheer. Set the staggered butts
+ over beams. Return both bevels into the same caulking seam, including
+ the mitres at butt ends. The oak lining underneath stays continuous."""
+ X,Y,Z=np.asarray(rail).T
+ if (count<4 or count%2 or np.min(np.diff(X))<=.03 or min(Y)<=0):raise ValueError('bad deck sections')
+ advance=np.r_[0.,np.cumsum(np.hypot(np.diff(X),np.diff(Z)))]
+ if f.lod:
+  for i in range(4):
+   for k,(a,b) in enumerate(zip(X,X[1:])):
+    p=[(X[t],Y[t]*(j/2-1),Z[t]) for t,j in ((k,i),(k+1,i),(k+1,i+1),(k,i+1))]
+    f.face('drift',p,(.193*i,.271*i),[(-y,np.interp(x,X,advance)) for x,y,h in p])
+  return
+ # Register the sheer and grain together. Sideways planing can invert thin
+ # bevels at seam intersections. Keep vertical relief within the plank.
+ origin,axes=f.org,f.R
+ def dress(m,before,rows):
+  if m!='drift':return
+  local=(before-origin)@axes
+  x,y,z=local.transpose(2,0,1)
+  top=(x>=X[0]-.0001)&(x<=X[-1]+.0001)&(abs(y)<=np.interp(x,X,Y)+.0001)
+  top&=abs(z-np.interp(x,X,Z))<.013
+  # Only the laid planks follow U across -Y over the entire triangle.
+  # The cabin furniture and fore and aft timbers have independent axes.
+  uv=rows.reshape(-1,3,8)[:,:,6]
+  du=np.diff(uv,axis=1);dy=np.diff(y,axis=1)
+  same=(du*dy).sum(axis=1)<0
+  same&=abs(du[:,0]*dy[:,1]-du[:,1]*dy[:,0])<.000001
+  use=top.all(axis=1)&same
+  if not use.any():return
+  mesh=rows.reshape(-1,3,8)
+  pieces=mesh[use]
+  up=axes[:,2]
+  shift=(pieces[:,:,:3]-before[use])@up
+  pieces[:,:,:3]=before[use]+up*(.002*np.tanh(shift/.002))[:,:,None]
+  a,b,c=pieces[:,:,:3].transpose(1,0,2)
+  N=np.cross(b-a,c-a)
+  pieces[:,:,3:6]=(N/np.linalg.norm(N,axis=1)[:,None])[:,None,:]
+  from tooling import smooth
+  smooth(pieces.reshape(-1,8),34)
+  mesh[use]=pieces
+ vars(f).setdefault('normal_guides',[]).append(dress)
+ # Keep all stations at the outermost planks. Allow longer inner spans
+ # only where the straight line misses the laid sheer by under 4 mm.
+ stops=[0]
+ n=len(X)-1
+ while stops[-1]<n:
+  i=stops[-1]
+  j=i+1
+  while j<n:
+   u=np.arange(i+1,j+1)
+   if max(abs(Z[u]-np.interp(X[u],X[[i,j+1]],Z[[i,j+1]])))>.004:break
+   j+=1
+  stops.append(j)
+ w=2*max(Y)/count
+ for i in range(count):
+  lo=(i-count*.5)*w
+  hi=(i+1-count*.5)*w
+  bevel=.0036+.00042*sin(7.13*i)
+  # Preserve the submitted outer boundary at every hull station.
+  edge=max(abs(lo),abs(hi))
+  ids=sorted(set(stops+[k for k in range(1,n) if min(Y[k-1:k+2])<edge]))
+  board=0
+  def butt(k):return k in stops and stops.index(k)%5==(i*3)%5 and 2<=k<=n-2
+  for a,b in zip(ids,ids[1:]):
+   if max(Y[a],Y[b])<=min(abs(lo),abs(hi)):continue
+   shift=((.147*i+.309*board)%1,(.304*i+.226*board)%1)
+   height=.00083*sin(4.167*i+1.88*board)
+   def clip(loop):
+    for sign in (-1,1):
+     new=[]
+     def remaining(p):return Y[a]+(p[0]-X[a])*(Y[b]-Y[a])/(X[b]-X[a])-sign*p[1]
+     for k,p in enumerate(loop):
+      q=loop[k-1];A=remaining(q);B=remaining(p)
+      if A*B<0:new.append(tuple(u+(v-u)*(A/(A-B)) for u,v in zip(q,p)))
+      if B>=0:new.append(p)
+     loop=new
+    return loop
+   def station(k,s):
+    x=X[k];z=Z[k]
+    t=.005*s if butt(k) else 0
+    return (x,lo,z-.007),(x+t,lo+bevel,z+height),(x+t,hi-bevel,z+height),(x,hi,z-.007)
+   A=station(a,1);B=station(b,-1)
+   # The outer board follows the full waterline pattern. Split the
+   # adjoining inner seam at those same points, without subdividing
+   # the face of the inner plank.
+   def extra(y):
+    return [(X[k],y,Z[k]-.007) for k in range(a+1,b) if min(Y[k-1:k+2])<abs(y)+w]
+   faces=[[A[1],A[0],*extra(lo),B[0],B[1]],
+          [A[1],B[1],B[2],A[2]],
+          [A[2],B[2],B[3],*extra(hi)[::-1],A[3]]]
+   if butt(a):faces.append(A)
+   if butt(b):faces.append(B[::-1]);board+=1
+   for face in faces:
+    loop=clip(face)
+    if len(loop)>2:f.face('drift',loop,shift,[(-y,np.interp(x,X,advance)) for x,y,z in loop])
+
+
 def hull(f,L=17.6,B=4.8,draft=.95,deck=1.39):
+ # Register the lip and the skin after independent planing passes.
+ if getattr(f,'profile','source')=='game':
+  from fibre_stock import bind_selvage
+  bind_selvage(f,'oak','drift',seam_angle=52)
  # Each station meets all plank courses, raised wale, deck and bulwark.
+ from polish import stud
+ from worked import mooring_post
  n=12 if f.lod else 24;steps=np.linspace(-1,1,n+1)
  def pt(t,s,z,delta=0):
   u=rise_fraction(z,draft,deck)
@@ -43,52 +169,56 @@ def hull(f,L=17.6,B=4.8,draft=.95,deck=1.39):
  for s in [-1,1]:
   # wet garboard strokes up through pitch-dark topsides
   for a,b in zip(steps,steps[1:]):
+   opening=s==1 and a>=-.17 and b<=.17
+   backing=[pt(j,s,h,.048) for j,h in ((a,deck-.29),(a,deck+.059),(b,deck+.059),(b,deck-.29))]
    low=-draft
    for j,z in enumerate(np.linspace(-draft,deck,5 if f.lod else 11)[1:]):
     p,q,r,t=pt(a,s,low),pt(a,s,z,.028),pt(b,s,z,.028),pt(b,s,low)
     uv=[(v[2]/1.93,(v[0]+abs(v[1])*.166)/1.93) for v in [p,q,r,t][::s]]
     f.face('drift' if j%4 else 'oak',[p,q,r,t][::s],uv=uv)
     if not f.lod and j>3:
-     pos=np.array(q)*.82+np.array(r)*.18
-     f.beam('iron',pos,pos+[0,.037*s,0],.032,rounds=5)
+     # Two upper rows through the bulwark, the rest through the flat
+     # of their own strake. Avoid the open lip between courses.
+     if j>=8 and not opening:
+      pos,normal=_panel(backing,s,.18,.854 if j==9 else .125)
+     else:pos,normal=_panel((p,q,r,t),s,.18,.19 if j==8 else .67)
+     stud(f,'iron',pos-.017*normal,pos+.012*normal,.032,rounds=10,compact=True)
     f.face('oak',[q,pt(a,s,z),pt(b,s,z),r][::s])
     low=z
-   for z,w,m in [(deck-.344,.097,'oak')]+([] if (s==1 and a>=-.17 and b<=.17) else [(deck+.103,.121,'cedar')]):
+   for z,w,m in [(deck-.344,.097,'oak')]+([] if opening else [(deck+.103,.121,'cedar')]):
     f.beam(m,pt(a,s,z,.04),pt(b,s,z,.04),w,w,.007)
-   if not (s==1 and a>=-.17 and b<=.17):
+   if not opening:
     for z,y,m in [(deck-.29,deck+.059,'redcedar'),(deck+.07,deck+.267,'drift')]:
      for offset,sign in ((.048,s),(-.036,-s)):
       stations=[(a,z),(a,y),(b,y),(b,z)][::sign]
       vertices=[pt(j,s,h,offset) for j,h in stations]
-      uv=None
-      if m=='redcedar':
-       uv=[(math.dist(pt(j,s,z,offset),p),lengths[j]+s*.173+offset) for (j,h),p in zip(stations,vertices)]
+      uv=[(math.dist(pt(j,s,z,offset),p),lengths[j]+s*.173+offset) for (j,h),p in zip(stations,vertices)]
       f.face(m,vertices,uv=uv)
     f.beam('cedar',pt(a,s,deck+.275),pt(b,s,deck+.275),.117,.124,.008)
+    # Close the cut faces at both stems and both sides of the boarding
+    # break. Keep the post on its own plank, clear of the passage.
+    for j,into in ((a,1),(b,-1)):
+     if abs(j)==1 or s==1 and abs(j-into/6)<1.e-6:
+      delta=into*.012
+      def post(z):
+       x,y,h=pt(j,s,z,.006)
+       return (x+delta,y,h)
+      f.beam('drift',post(deck-.310),post(deck+.251),.071,.108,.006,exposed='crosscut')
    if f.lod:continue
    if int(round((a+1)*12))%3==0:
-    f.beam('bronze',pt(a,s,deck-.508,.073),pt(a,s,deck+.093,.079),.073,.055,.006)
-   if not(s==1 and a>=-.17 and b<=.17):
-    for j in range(9):
-     def scroll(h):return pt(a+(b-a)*h/9,s,deck-.128+.092*sin(h*tau/9),.068)
-     f.beam('bronze',scroll(j),scroll(j+1),.029)
+    f.beam('bronze',pt(a,s,deck-.508,.065),pt(a,s,deck+.093,.065),.073,.055,.006)
+   if not opening:_wave(f,backing,s)
   for t in [-.766,-.623,-.487,.36,.55,.757]:
    p=pt(t,s,deck,-.199)
-   f.turn('drift',p[0],p[1],[(p[2]-.047,.106),(p[2]+.488,.099),(p[2]+.514,.134)],8)
-   binding(f,*p[:2],p[2]+.221,.114)
+   mooring_post(f,'drift',*p)
+   binding(f,*p[:2],p[2]+.221,.114,seat=.088)
  for a,b in zip(steps,steps[1:]):
   f.face('oak',[pt(a,-1,-draft),pt(a,1,-draft),pt(b,1,-draft),pt(b,-1,-draft)])
   y=min(breadth(a),breadth(b))*B
   x=(a+b)*L/4
   f.hit(x,0,(deck-draft)*.5+rake((a+b)/2),L/n+.006,y,deck+draft-.024)
-  # longitudinal deck planks and pegged edges
-  count=4 if f.lod else 18
-  def deckp(t,j,k):
-   q=pt(t,1,deck)
-   return (q[0],q[1]*(2*j/count-1)+k,q[2])
-  for j in range(count):
-   f.face('drift',[deckp(a,j,.002),deckp(b,j,.002),deckp(b,j+1,-.002),deckp(a,j+1,-.002)],(0,j*.271))
   f.face('oak',[(p[0],p[1],p[2]-.028) for p in [pt(a,-1,deck),pt(b,-1,deck),pt(b,1,deck),pt(a,1,deck)]])
+ deck_planks(f,[pt(t,1,deck) for t in steps])
  for t in [-1,1]:
   for z,w in zip(np.linspace(-draft,deck,11),np.linspace(-draft,deck,11)[1:]):
    f.face('drift',[pt(t,-1,z),pt(t,1,z),pt(t,1,w),pt(t,-1,w)][::t])

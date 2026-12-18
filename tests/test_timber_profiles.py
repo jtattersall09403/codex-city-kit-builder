@@ -66,6 +66,32 @@ class TestTimberProfiles(unittest.TestCase):
                 with self.subTest(width=width,axis=axis):
                     self.assertEqual(self.stock(width,.062,'cedar',axis,.774+axis,L),40)
 
+    def test_gallery_grain_follows_the_shoulder(self):
+        from carpenter import stock
+        # A low fillet, two travelling shoulders, and a crowned grip.
+        side=[(.055,.956),(.067,.972),(.052,.995),(.076,1.009),
+              (.081,1.036),(.052,1.068),(.029,1.073)]
+        profile=side+[(-y,z) for y,z in reversed(side)]
+        for style in ('source','game'):
+            f=Fabric('GalleryBay',profile=style)
+            stock(f,'oak',1.594,profile)
+            a=f.pack({'oak':[.91]})['oak']
+            uv=a[:,6:].copy().reshape(-1,3,2)
+            uv[:,:,1]=1-uv[:,:,1]
+            self.assertGreater(pack_uv(uv,'Rail'),0)
+            # A single opening for the wrap belongs below the guard.
+            locations={}
+            for p,t in zip(a[:,:3],uv.astype('f2').reshape(-1,2)):
+                locations.setdefault(tuple(p),[]).append(t)
+            def jump(samples):
+                delta=np.asarray(samples,dtype='d')-samples[0]
+                # Ignore whole repeats introduced by the SSE encoder.
+                return np.max(np.abs(delta-np.rint(delta)))>.001
+            cuts=np.array([p for p,v in locations.items() if jump(v)])
+            self.assertGreaterEqual(len(cuts),3)
+            self.assertTrue(np.all(cuts[:,1]<-.046))
+            self.assertTrue(np.all(cuts[:,2]<.966))
+
     def test_thin_exposed_joist(self):
         L=16.
         count=self.stock(.155,.12,'oak',1,1.28,L,exposed=True)

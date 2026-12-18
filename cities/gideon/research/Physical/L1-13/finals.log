@@ -1,0 +1,22 @@
+PavementWalkac09276d8a70 5e0995eb6f16b32b27bd81773dd4bfac621befff26cdf0a892549873f52e0fbe 194539 False
+(155, 2, 2, 3)
+point distance mm [0.11084749 1.94154144 3.54948027 4.48836419]
+atlas samples 2790 misses 0 tips embedded 2311 both end edges grounded 155 end edges above air 0 both wholly in air 0
+best [32.3364296  34.40516815 36.99830246 39.03021812 58.84771404 71.12359619] worst [-85.23072052 -83.08560944 -77.03619385 -69.65427017 -53.50287781
+ -48.85782242]
+atlas 155 of 155 families have at least 5 mm of substrate contact
+game samples 2790 misses 0 tips embedded 2307 both end edges grounded 155 end edges above air 0 both wholly in air 0
+best [32.3364296  34.56167126 37.03657532 39.17571259 58.75978279 71.12358856] worst [-85.23072052 -83.08560944 -77.03619385 -69.53090668 -53.40964928
+  23.82035637]
+game 155 of 155 families have at least 5 mm of substrate contact
+0 492524 0
+[]
+102fcd7c547fd8438bbde7fd rooted tuft 1 [7.032e+00 4.790e-01 2.000e-03] [7.165 0.781 0.052] [[7.156 0.625 0.014]]
+166aa28376280e6d3aeef2c8 rooted tuft 1 [-6.995e+00 -6.820e-01  3.000e-03] [-6.554 -0.529  0.052] [[-6.792 -0.546  0.013]]
+1bc079bf8faf73aa3ca0b2e7 rooted tuft 1 [ 1.594 -7.003 -0.018] [ 1.746 -6.673  0.032] [[ 1.649 -6.811  0.022]]
+1be5c4369f84ed4a23eb8df3 rooted tuft 1 [  1.121 -13.333  -0.021] [  1.609 -13.178   0.032] [[ 1.2630e+00 -1.3297e+01 -5.0000e-03]]
+34aea4e5bdbc8f35e51db9ea rooted tuft 1 [ 1.6240e+00 -1.4599e+01 -1.1000e-02] [  1.719 -14.3     0.037] [[ 1.649e+00 -1.452e+01  1.400e-02]]
+4bd74f93ca061a42c709275d rooted tuft 1 [-5.189e+00  3.796e+00  5.000e-03] [-4.766  3.95   0.057] [[-4.959  3.928  0.005]]
+91295f0318abd90aeaffbb05 rooted tuft 1 [-5.73e-01  9.36e+00  2.00e-03] [-0.457  9.765  0.054] [[-5.54e-01  9.71e+00  6.00e-03]]
+bb5fed093e37d0b7c9e6fb3a rooted tuft 1 [ 1.1031e+01  5.2670e+00 -8.0000e-03] [11.575  5.435  0.042] [[11.291  5.308  0.029]]
+['rooted tuft', 'rooted tuft', 'rooted tuft', 'rooted tuft', 'rooted tuft', 'rooted tuft', 'rooted tuft', 'rooted tuft']

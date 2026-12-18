@@ -1,0 +1,194 @@
+{
+ "game0": {
+  "triangles": [
+   13544,
+   5059
+  ],
+  "groups": [
+   5,
+   4
+  ],
+  "equality": {
+   "drift": false,
+   "endgrain": false,
+   "oak": true,
+   "cord": false
+  },
+  "metadata": "4992c3a8b54c12b26ddf29b652e127fab0a0a7b55c314f11a493ca9ddf7f5310",
+  "before": "9838fa4c111206c79ca7615b6c9ccc0773494b7a94aa80c08268ff8dc3e89ca1",
+  "after": "1299ef7ad7beddbbbbcc85e0321e101306c3e30f464e1d728ae3ee0518da647c",
+  "cameraCount": 54,
+  "totalHits": 139,
+  "peak": 67,
+  "hits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   4,
+   0,
+   4,
+   0,
+   67,
+   0,
+   34,
+   0,
+   5,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   16,
+   0,
+   7,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "game1": {
+  "triangles": [
+   656,
+   632
+  ],
+  "groups": [
+   4,
+   3
+  ],
+  "equality": {
+   "drift": false,
+   "endgrain": false,
+   "oak": true
+  },
+  "metadata": "4992c3a8b54c12b26ddf29b652e127fab0a0a7b55c314f11a493ca9ddf7f5310",
+  "before": "d56380065396087a6288534051ec95af27f727480716633d0c37c1fb59cdf727",
+  "after": "a453a07b85479b953bd63d3b51260804768f1fa7173df946be3ff54b9d09c09d",
+  "cameraCount": 54,
+  "totalHits": 42,
+  "peak": 20,
+  "hits": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   3,
+   0,
+   0,
+   0,
+   20,
+   0,
+   6,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   6,
+   0,
+   5,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "source0": {
+  "triangles": [
+   53618,
+   53922
+  ],
+  "groups": [
+   5,
+   4
+  ],
+  "equality": {
+   "drift": false,
+   "endgrain": false,
+   "oak": false,
+   "cord": false
+  },
+  "metadata": "4992c3a8b54c12b26ddf29b652e127fab0a0a7b55c314f11a493ca9ddf7f5310",
+  "before": "4e0cdab1ec985c3eddac24ccbc34d6164fb64019e9f183c7ce42de572f42d85a",
+  "after": "fc20bf0ab9d9040642778fd6891e302fb96e4ef25cbd5b7c48a356ab6fd45555"
+ },
+ "source1": {
+  "triangles": [
+   656,
+   632
+  ],
+  "groups": [
+   4,
+   3
+  ],
+  "equality": {
+   "drift": false,
+   "endgrain": false,
+   "oak": true
+  },
+  "metadata": "4992c3a8b54c12b26ddf29b652e127fab0a0a7b55c314f11a493ca9ddf7f5310",
+  "before": "d56380065396087a6288534051ec95af27f727480716633d0c37c1fb59cdf727",
+  "after": "a453a07b85479b953bd63d3b51260804768f1fa7173df946be3ff54b9d09c09d"
+ }
+}

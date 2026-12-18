@@ -62,7 +62,7 @@ def density(key,kind,detail):
  # authoring master for a full hand-distance trial at uniform sampling.
  return .034,dict(wood=.144,stone=.209,hearth=.177,forged=.096,
                   fibre=.142,glass=.175)[kind]
-def form(key,level,mesh,detail='site',*,origin=None,meta=None,seal=False,profile='source',guides=()):
+def form(key,level,mesh,detail='site',*,origin=None,meta=None,seal=False,profile='source',guides=(),bed_ends=()):
  if key in ('Land','Water','Datum'):return
  from tooling import profiles,identify,smooth,displace
  import os
@@ -133,6 +133,14 @@ def form(key,level,mesh,detail='site',*,origin=None,meta=None,seal=False,profile
   if key in ('Leaf','Casement','Strongbox','Hatch'):d*=.53
   if key in ('GalleryBay','Knee'):d*=1.29
   if close and kind=='forged':d*=2.18
+  # Retain relief across the thickness while seating the entire recessed
+  # end edge on the adjacent course, including any new source samples.
+  for material,end,axes,half in bed_ends:
+   if material!=mat:continue
+   local=(before-end)@axes
+   on_edge=(abs(local[:,:,0])<=half+1e-5)&(abs(local[:,:,1])<1e-5)&(abs(local[:,:,2])<1e-5)
+   up=axes[:,2]
+   d[on_edge]-=(d[on_edge]@up)[:,None]*up
   displace(v,d,ids)
   smooth(v,52 if kind in ('wood','forged') else 44,ids)
   for guide in guides:guide(mat,before,v)

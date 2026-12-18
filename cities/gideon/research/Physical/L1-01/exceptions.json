@@ -1,0 +1,68 @@
+[
+  {
+    "key": "WritFrame",
+    "id": 17,
+    "family": "5a942726f19e0c6b5090ee39",
+    "geometry": "53754424d35045cd733bf1513133abc1d754e89a001e81907ef71f55e21a9269",
+    "mesh": "cd6fef7b8c9dc3647a88f0acf52b2528becc2b39903998d581905eb880e22098",
+    "owners": "dae12f2e60c12eed426fb4cda757db96cabaca2b78101e1942f2675e0447af45",
+    "faces": 38,
+    "exactOpposed": 38,
+    "coverage": [
+      {
+        "width": 152,
+        "front": 0,
+        "reverse": 2,
+        "alsoFront": 2,
+        "farthestMM": 0.00019211353929904362
+      },
+      {
+        "width": 456,
+        "front": 8,
+        "reverse": 16,
+        "alsoFront": 16,
+        "farthestMM": 0.00033067891180849074
+      },
+      {
+        "width": 760,
+        "front": 14,
+        "reverse": 45,
+        "alsoFront": 45,
+        "farthestMM": 0.0004023540380870827
+      }
+    ]
+  },
+  {
+    "key": "brickentry",
+    "id": 11,
+    "family": "7a757959e5067b4cdb9294fb",
+    "geometry": "7b154ac02192cd26aebeac25dcd9d0ecff8d47a992ff0cb66be2577b9be2497f",
+    "mesh": "3547c741eb3f6ef567b8647648076cfa14faa9c2194eeccef1c111d4f877f481",
+    "owners": "3745ccdf9602ffb11db0d1e507b08ac048d46c7a599752aa432b112306357a4c",
+    "faces": 4,
+    "exactOpposed": 0,
+    "coverage": [
+      {
+        "width": 152,
+        "front": 0,
+        "reverse": 1,
+        "alsoFront": 1,
+        "farthestMM": 0.003103594512054997
+      },
+      {
+        "width": 456,
+        "front": 0,
+        "reverse": 1,
+        "alsoFront": 1,
+        "farthestMM": 0.003103594512054997
+      },
+      {
+        "width": 760,
+        "front": 0,
+        "reverse": 2,
+        "alsoFront": 2,
+        "farthestMM": 0.003322129423111164
+      }
+    ]
+  }
+]

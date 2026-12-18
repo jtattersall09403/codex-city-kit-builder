@@ -141,6 +141,11 @@ PANELS={
 
 def panel(site,a,m,points,lod,key,mm,shape):
     """Return a role and the cut within this invocation. Unknown calls stay open."""
+    if site=='twyllbek.flag_shell':
+        loops=a['loops']
+        p=dict(depth=mm(a['top']-a['base']),rings=[len(r) for r in loops],
+               plan=shape([xy for r in loops for xy in r]))
+        return 'scribed flag','continuous perimeter','walk',p,()
     if site in PANELS:
         op,joint,exposure,dimensions,partition=PANELS[site]
         p={k:mm(a[k]) for k in dimensions.split()}
@@ -189,24 +194,20 @@ def panel(site,a,m,points,lod,key,mm,shape):
         if m=='bronze':
             return 'spout fan blade','raised rib','bath',{},(a['u'],a['v'],a['j'])
         return 'drain quatrefoil','inlay','bath',{},a['j']
+    if site=='boats.deck_planks':
+        p=dict(planks=4 if lod else a['count'],beam=mm(2*max(a['Y'])),length=mm(a['X'][-1]-a['X'][0]))
+        return 'deck plank','laid seam' if lod else 'bevelled seam','hull',p,a['i']
     if site=='boats.hull':
         p={k:mm(a[k]) for k in ('L','B','draft','deck')}
-        # Closures span both port and starboard. The garboard base
-        # precedes the first deckp definition in this generator.
-        if m=='oak' and points[0][1]*points[1][1]<0 and all(v[2]<0 for v in points):
-            return 'garboard floor','keel closure','hull',p,()
-        if 'deckp' not in a:
-            if any(v is a['q'] for v in points):
-                p['courses']=4 if lod else 10
-                return 'side strake','returned lip','hull',p,(a['s'],a['j'])
-            return 'bulwark band','parallel skins','hull',p,(a['s'],m)
-        if m=='oak':
+        if m=='oak' and points[0][1]*points[2][1]<0:
+            if all(v[2]<0 for v in points):return 'garboard floor','keel closure','hull',p,()
             return 'deck underside','returned lining','hull',p,()
         if m=='drift' and isinstance(a['t'],int):
             return 'stem closure','end grain','hull',p,a['t']
-        if m!='drift':return None
-        p['planks']=a['count']
-        return 'deck plank','edge gap','hull',p,a['j']
+        if any(v is a['q'] for v in points):
+            p['courses']=4 if lod else 10
+            return 'side strake','returned lip','hull',p,(a['s'],a['j'])
+        return 'bulwark band','parallel skins','hull',p,(a['s'],m)
     return None
 
 

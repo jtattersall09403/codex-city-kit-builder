@@ -1,0 +1,3 @@
+# Preserve byte checksums of review attachments, including RFC 4180 CSV records.
+cities/*/research/Physical/** -text
+cities/*/research/Physical/**/*.csv whitespace=cr-at-eol

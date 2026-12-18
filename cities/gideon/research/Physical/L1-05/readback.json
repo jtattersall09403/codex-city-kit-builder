@@ -1,0 +1,79 @@
+{
+  "writer": "5e510a9acd167569dfdce301f3447dff3b86ec0752219cb5057d59fb64b969b4",
+  "originalNear": {
+    "key": "GalleryBay",
+    "nif": "9e4419c69a3f62b654aab9922dd680b54437048d5b29ffe0156a33caf07a6f2b",
+    "size": 459268,
+    "triangles": 8230,
+    "vertices": 14517,
+    "groups": {
+      "oak": 3892,
+      "endgrain": 589,
+      "cedar": 1773,
+      "bronze": 240,
+      "drift": 616,
+      "iron": 1120
+    },
+    "shapes": 6,
+    "collisionTriangles": 48,
+    "minimumHalfArea": 8.13603401184082e-06,
+    "attachments": "1eb914238b44c9dc0b563568a5e2a6b77cb4a6d9ba6a52674461e4802fac2481",
+    "triangleBuffer": "1e1f7a502f687f184c2f2056cd4f7def055131498666f5ce64b3b93c86daed1d"
+  },
+  "originalFar": {
+    "key": "GalleryBay",
+    "nif": "3e46853a9fef676a34f2d2fae14d1f92f3f29e48269f16f52768f959a7d0f2d0",
+    "size": 55068,
+    "triangles": 760,
+    "vertices": 1743,
+    "groups": {
+      "oak": 408,
+      "endgrain": 200,
+      "bronze": 64,
+      "drift": 88
+    },
+    "shapes": 4,
+    "collisionTriangles": 0,
+    "minimumHalfArea": 0.0008561611175537109,
+    "attachments": "1eb914238b44c9dc0b563568a5e2a6b77cb4a6d9ba6a52674461e4802fac2481",
+    "triangleBuffer": "953e2a96e5668328af6fabeed01826a3a0530a79d4b53e34be9382cdaeed06aa"
+  },
+  "seatedNear": {
+    "key": "GalleryBay",
+    "nif": "a93bb222230978af3b9f9f51569622aa95f5a08872dbd332b586de929832bd10",
+    "size": 453164,
+    "triangles": 8230,
+    "vertices": 14299,
+    "groups": {
+      "oak": 3892,
+      "endgrain": 589,
+      "cedar": 1773,
+      "bronze": 240,
+      "drift": 616,
+      "iron": 1120
+    },
+    "shapes": 6,
+    "collisionTriangles": 48,
+    "minimumHalfArea": 8.13603401184082e-06,
+    "attachments": "1eb914238b44c9dc0b563568a5e2a6b77cb4a6d9ba6a52674461e4802fac2481",
+    "triangleBuffer": "476cef4693cb0fae584499bd995ccd3079173f87e1b7f3fc0348b0d7fba0bae8"
+  },
+  "seatedFar": {
+    "key": "GalleryBay",
+    "nif": "3e46853a9fef676a34f2d2fae14d1f92f3f29e48269f16f52768f959a7d0f2d0",
+    "size": 55068,
+    "triangles": 760,
+    "vertices": 1743,
+    "groups": {
+      "oak": 408,
+      "endgrain": 200,
+      "bronze": 64,
+      "drift": 88
+    },
+    "shapes": 4,
+    "collisionTriangles": 0,
+    "minimumHalfArea": 0.0008561611175537109,
+    "attachments": "1eb914238b44c9dc0b563568a5e2a6b77cb4a6d9ba6a52674461e4802fac2481",
+    "triangleBuffer": "953e2a96e5668328af6fabeed01826a3a0530a79d4b53e34be9382cdaeed06aa"
+  }
+}

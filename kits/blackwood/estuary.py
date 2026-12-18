@@ -1,7 +1,10 @@
 """Socketed Saxhleel reed, wicker and pile construction. Datum is the walking surface."""
 from fabric import *
-def binding(f,x,y,z,r,n=3):
+def binding(f,x,y,z,r,n=3,*,seat=None):
  if f.lod:return
+ if seat is not None and getattr(f,'profile','source')=='game':
+  from fibre_stock import seizing
+  return seizing(f,x,y,z,seat,r,n)
  for i in range(n):
   v=z+.043*i
   f.turn('cord',x,y,[(v,r),(v+.012,r+.011),(v+.035,r+.009),(v+.046,r)],9)

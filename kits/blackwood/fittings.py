@@ -53,9 +53,10 @@ def links(f,x,material='iron'):
  if f.lod:
   # A shared sweep has no doubled end caps at segment joins.
   with f.at(x,0,.4695):
+   # The ring advances in XZ. Its section winds towards +Y to face outward.
    band=[]
    for t in np.arange(13)*tau/12:
-    band.append([((.113+.013*cos(a))*cos(t),-.013*sin(a),(.113+.013*cos(a))*sin(t)) for a in np.arange(4)*tau/4])
+    band.append([((.113+.013*cos(a))*cos(t),.013*sin(a),(.113+.013*cos(a))*sin(t)) for a in np.arange(4)*tau/4])
    f.loft(material,band,cap=False)
   return
  hoop(f,x,0,(low+high)*.5,r,.022,material)

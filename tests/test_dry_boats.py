@@ -27,6 +27,40 @@ def heights(mesh, xy, axis=2, direction=-1):
 
 
 class Hull(unittest.TestCase):
+    def test_slip_handrail_core(self):
+        # The collision core and timber have the same axial end planes.
+        # Export only the timber surface in both profiles.
+        for lod in (0, 1):
+            source, game = [Fabric('Slip', lod, profile=p) for p in ('source', 'game')]
+            for f in (source, game):
+                marshboats.slip(f)
+                self.assertNotIn('iron', set(f.faces))
+                self.assertIn('drift', set(f.faces))
+            self.assertEqual(game.hulls, source.hulls)
+            self.assertEqual(game.sockets, source.sockets)
+            bars = [h for h in game.hulls if h[3:5] == [.088, .088]]
+            self.assertEqual(len(bars), 2)
+            for side, h in zip((-1, 1), bars):
+                axis = np.array(h[6:]).reshape(3, 3)[:, 2]
+                a, b = np.asarray(h[:3])+np.outer([-.5, .5], axis)*h[5]
+                np.testing.assert_allclose(a, [side*1.151, 1.568, .693])
+                np.testing.assert_allclose(b, [side*1.151, 5.218, -1.471])
+
+    def test_collision_beam_matches_timber_axes(self):
+        for profile in ('source', 'game'):
+            for lod in (0, 1):
+                cut, core = [Fabric('Trial', lod, profile=profile) for _ in range(2)]
+                state = core.r.getstate()
+                with cut.at(3, -2, 1, .71), core.at(3, -2, 1, .71):
+                    for b in [(1, -3, 2), (0, 0, 1), (0, -2, .01), (0, 0, 0)]:
+                        cut.beam('oak', (0, 0, 0), b, .088, .06, hit=True)
+                        core.hit_beam((0, 0, 0), b, .088, .06)
+                self.assertEqual(len(core.hulls), 3)
+                self.assertEqual(cut.hulls, core.hulls)
+                self.assertEqual(state, core.r.getstate())
+                self.assertFalse(set(core.faces))
+                self.assertFalse(core.sockets)
+
     def test_dry_well_at_both_levels(self):
         lib={}
         marshboats.register_parts(lib)

@@ -139,7 +139,7 @@ def brace(f,d,w,H):
    f.slab('basalt',[(0,.684),(.181,.91),(0,1.139),(-.181,.91)],0,.084)
    f.slab('bronze',[(0,.758),(.092,.91),(0,1.071),(-.092,.91)],-.039,.028)
 
-def seam(f,x,y,z,along,spread,rng):
+def seam(f,x,y,z,along,spread,rng,*,seat=0):
  # Rooted islands, not a flat strip. Each tuft has a buried edge, frayed
  # shoulders and an uneven ridge over a real mortar joint.
  if f.lod:return
@@ -150,9 +150,15 @@ def seam(f,x,y,z,along,spread,rng):
   r=max(.08,sin(pi*q)**.51)*rng.uniform(.37,1.14)*spread
   u=x+(q-.5)*along;v=y+rng.uniform(-.012,.012)
   h=rng.uniform(.004,.017)
-  line=[(u,v-r,-.034+z),(u,v-r*.61,z+.002),(u,v,z+h),(u,v+r*.48,z+.004),(u,v+r*.897,z-.034)]
+  # Bury both terminal roots in the flag shoulders, beneath the open joint.
+  heel=max(r,seat) if i in (0,n) else r
+  line=[(u,v-heel,-.034+z),(u,v-r*.61,z+.002),(u,v,z+h),(u,v+r*.48,z+.004),(u,v+heel*.897,z-.034)]
   if prev:
    for k in range(4):f.face('moss' if k==1 and i%3 else 'leaf',[prev[k],line[k],line[k+1],prev[k+1]])
+  if i in (0,n):
+   # Fan the narrow ends from a shoulder so the root edge stays unbroken.
+   cap=line[1:]+line[:1]
+   f.face('leaf',cap if i==0 else [cap[0],*cap[:0:-1]])
   prev=line
 
 def lancet(f,x,y,z,w,h,thick,mat):
@@ -403,6 +409,23 @@ def wreath(f,r,w,count):
     wedge(f,'ivory',a*i+.001,a*(i+1)-.001,radius,.068,.093,.069)
 
 
+def flag_shell(f,material,part,top,base=-.127):
+ """One closed stone per clipped outline, with no walls on cap diagonals."""
+ import shapely as sh
+ oriented=sh.orient_polygons(part)
+ loops=[list(r.coords)[:-1] for r in (oriented.exterior,*oriented.interiors)]
+ for triangle in sh.get_parts(sh.constrained_delaunay_triangles(part)):
+  pts=list(sh.orient_polygons(triangle).exterior.coords)[:-1]
+  f.face(material,[(u,v,base) for u,v in reversed(pts)])
+  f.face(material,[(u,v,top) for u,v in pts])
+  # Retain each original bearing box at the same height and in the same order.
+  a,b,c,d=triangle.bounds
+  f.hit((a+c)/2,(b+d)/2,top-.095,c-a,d-b,.19)
+ for loop in loops:
+  for i,(x,y) in enumerate(loop):
+   u,v=loop[i-1]
+   f.face(material,[(u,v,base),(x,y,base),(x,y,top),(u,v,top)])
+
 def flagging(f,paths,x,y,r,steps):
  import shapely as sh
  from footway import flag
@@ -427,18 +450,25 @@ def flagging(f,paths,x,y,r,steps):
      flag(f,material,1.078,.736,track=weather.uniform(.39,.99),depth=.167)
      f.hit(0,0,-.114,1.078,.736,.228)
      if weather.random()<.58:
-      seam(f,weather.uniform(-.26,.26),-.366,-.003,weather.uniform(.27,.64),weather.uniform(.043,.102),weather)
+      # Keep both tips on this stone, inside the chipped corner allowance.
+      offset,run_length=weather.uniform(-.26,.26),weather.uniform(.27,.64)
+      limit=1.078/2-.026-run_length/2
+      seam(f,max(-limit,min(limit,offset)),-.366,-.003,run_length,weather.uniform(.043,.102),weather,seat=.034)
      if weather.random()<.42:
-      with f.at(.537,weather.uniform(-.13,.13),-.005,pi/2):
-       seam(f,0,0,0,weather.uniform(.25,.448),weather.uniform(.038,.091),weather)
+      offset,run_length=weather.uniform(-.13,.13),weather.uniform(.25,.448)
+      limit=.736/2-.026-run_length/2
+      with f.at(.537,max(-limit,min(limit,offset)),-.005,pi/2):
+       seam(f,0,0,0,run_length,weather.uniform(.038,.091),weather,seat=.034)
     continue
    for part in sh.get_parts(unit&run):
     if part.area<.01:continue
-    for P in sh.get_parts(sh.constrained_delaunay_triangles(part)) if not part.equals(part.convex_hull) else [part]:
-     pts=list(sh.orient_polygons(P).exterior.coords)[:-1]
-     f.loft(material,[[(u,v,z) for u,v in pts] for z in (-.127,hi)])
-     a,b,c,d=P.bounds
-     f.hit((a+c)/2,(b+d)/2,hi-.095,c-a,d-b,.19)
+    if not part.equals(part.convex_hull):
+     flag_shell(f,material,part,hi)
+     continue
+    pts=list(sh.orient_polygons(part).exterior.coords)[:-1]
+    f.loft(material,[[(u,v,z) for u,v in pts] for z in (-.127,hi)])
+    a,b,c,d=part.bounds
+    f.hit((a+c)/2,(b+d)/2,hi-.095,c-a,d-b,.19)
 
 def approach(f,h,length,w,seat=None):
  # Extend an offset heel under the blind corner of an earlier road.

@@ -288,6 +288,9 @@ def spoiled_base(f):
  f.loft('patina',[ring(outline,1.04,.975),ring(outline,1.075,1.012),ring(outline,1.193,1.015),ring(outline,1.218)],cap=False)
  f.face('patina',ring(outline,1.04,.975)[::-1])
  for hole in holes:
+  # A descending loft needs a counterclockwise rim to face into the
+  # recess. Use the same winding for its upward-facing floor.
+  hole=list(sh.orient_polygons(sh.Polygon(hole)).exterior.coords)[:-1]
   f.loft('basalt',[ring(hole,1.218),ring(hole,1.197,.818),ring(hole,1.089,.69)],cap=False)
   f.face('basalt',ring(hole,1.089,.69))
  f.beam('iron',(-.266,-.026,1.074),(-.249,-.032,1.187),.051,.043,.005)

@@ -1,0 +1,1106 @@
+{
+  "game0m_before": [
+    {
+      "side": -1,
+      "rail": 0,
+      "end": 0,
+      "postXY": [
+        -1.151,
+        1.64
+      ],
+      "count": 13,
+      "outsideXY": 0,
+      "above": 11,
+      "verticalRangeMM": [
+        -1372.273,
+        57.732
+      ],
+      "minRadialMM": 0.14
+    },
+    {
+      "side": -1,
+      "rail": 0,
+      "end": 1,
+      "postXY": [
+        -1.151,
+        5.146
+      ],
+      "count": 13,
+      "outsideXY": 0,
+      "above": 6,
+      "verticalRangeMM": [
+        -744.098,
+        124.801
+      ],
+      "minRadialMM": 0.179
+    },
+    {
+      "side": -1,
+      "rail": 1,
+      "end": 0,
+      "postXY": [
+        -1.151,
+        5.146
+      ],
+      "count": 13,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        4.621,
+        121.611
+      ],
+      "minRadialMM": 43.307
+    },
+    {
+      "side": -1,
+      "rail": 1,
+      "end": 1,
+      "postXY": [
+        -1.151,
+        6.235
+      ],
+      "count": 13,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        4.479,
+        121.707
+      ],
+      "minRadialMM": 47.755
+    },
+    {
+      "side": 1,
+      "rail": 0,
+      "end": 0,
+      "postXY": [
+        1.151,
+        1.64
+      ],
+      "count": 13,
+      "outsideXY": 0,
+      "above": 10,
+      "verticalRangeMM": [
+        -1036.448,
+        58.04
+      ],
+      "minRadialMM": 0.487
+    },
+    {
+      "side": 1,
+      "rail": 0,
+      "end": 1,
+      "postXY": [
+        1.151,
+        5.146
+      ],
+      "count": 13,
+      "outsideXY": 0,
+      "above": 6,
+      "verticalRangeMM": [
+        -567.164,
+        124.812
+      ],
+      "minRadialMM": 1.076
+    },
+    {
+      "side": 1,
+      "rail": 1,
+      "end": 0,
+      "postXY": [
+        1.151,
+        5.146
+      ],
+      "count": 13,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        4.65,
+        120.972
+      ],
+      "minRadialMM": 42.229
+    },
+    {
+      "side": 1,
+      "rail": 1,
+      "end": 1,
+      "postXY": [
+        1.151,
+        6.235
+      ],
+      "count": 13,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        4.494,
+        119.71
+      ],
+      "minRadialMM": 47.055
+    }
+  ],
+  "game0m_final": [
+    {
+      "side": -1,
+      "rail": 0,
+      "end": 0,
+      "postXY": [
+        -1.151,
+        1.568
+      ],
+      "count": 13,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        66.985,
+        174.843
+      ],
+      "minRadialMM": 40.387
+    },
+    {
+      "side": -1,
+      "rail": 0,
+      "end": 1,
+      "postXY": [
+        -1.151,
+        5.218
+      ],
+      "count": 13,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        137.209,
+        244.76
+      ],
+      "minRadialMM": 42.829
+    },
+    {
+      "side": -1,
+      "rail": 1,
+      "end": 0,
+      "postXY": [
+        -1.151,
+        5.218
+      ],
+      "count": 13,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        125.178,
+        241.492
+      ],
+      "minRadialMM": 48.886
+    },
+    {
+      "side": -1,
+      "rail": 1,
+      "end": 1,
+      "postXY": [
+        -1.151,
+        6.235
+      ],
+      "count": 13,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        126.257,
+        241.64
+      ],
+      "minRadialMM": 49.798
+    },
+    {
+      "side": 1,
+      "rail": 0,
+      "end": 0,
+      "postXY": [
+        1.151,
+        1.568
+      ],
+      "count": 13,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        69.264,
+        180.079
+      ],
+      "minRadialMM": 45.061
+    },
+    {
+      "side": 1,
+      "rail": 0,
+      "end": 1,
+      "postXY": [
+        1.151,
+        5.218
+      ],
+      "count": 13,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        134.029,
+        245.672
+      ],
+      "minRadialMM": 41.633
+    },
+    {
+      "side": 1,
+      "rail": 1,
+      "end": 0,
+      "postXY": [
+        1.151,
+        5.218
+      ],
+      "count": 13,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        124.435,
+        242.167
+      ],
+      "minRadialMM": 47.65
+    },
+    {
+      "side": 1,
+      "rail": 1,
+      "end": 1,
+      "postXY": [
+        1.151,
+        6.235
+      ],
+      "count": 13,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        124.015,
+        238.22
+      ],
+      "minRadialMM": 48.801
+    }
+  ],
+  "game1m_before": [
+    {
+      "side": -1,
+      "rail": 0,
+      "end": 0,
+      "postXY": [
+        -1.151,
+        1.64
+      ],
+      "count": 5,
+      "outsideXY": 1,
+      "above": 4,
+      "verticalRangeMM": [
+        -7850.027,
+        -0.329
+      ],
+      "minRadialMM": 20.334
+    },
+    {
+      "side": -1,
+      "rail": 0,
+      "end": 1,
+      "postXY": [
+        -1.151,
+        5.146
+      ],
+      "count": 5,
+      "outsideXY": 1,
+      "above": 1,
+      "verticalRangeMM": [
+        -6190.795,
+        127.768
+      ],
+      "minRadialMM": 19.556
+    },
+    {
+      "side": -1,
+      "rail": 1,
+      "end": 0,
+      "postXY": [
+        -1.151,
+        5.146
+      ],
+      "count": 5,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        3.821,
+        122.368
+      ],
+      "minRadialMM": 22.097
+    },
+    {
+      "side": -1,
+      "rail": 1,
+      "end": 1,
+      "postXY": [
+        -1.151,
+        6.235
+      ],
+      "count": 5,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        4.426,
+        122.761
+      ],
+      "minRadialMM": 27.35
+    },
+    {
+      "side": 1,
+      "rail": 0,
+      "end": 0,
+      "postXY": [
+        1.151,
+        1.64
+      ],
+      "count": 5,
+      "outsideXY": 1,
+      "above": 3,
+      "verticalRangeMM": [
+        -7651.071,
+        0.481
+      ],
+      "minRadialMM": 20.307
+    },
+    {
+      "side": 1,
+      "rail": 0,
+      "end": 1,
+      "postXY": [
+        1.151,
+        5.146
+      ],
+      "count": 5,
+      "outsideXY": 1,
+      "above": 1,
+      "verticalRangeMM": [
+        -6531.88,
+        128.375
+      ],
+      "minRadialMM": 18.632
+    },
+    {
+      "side": 1,
+      "rail": 1,
+      "end": 0,
+      "postXY": [
+        1.151,
+        5.146
+      ],
+      "count": 5,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        3.56,
+        122.716
+      ],
+      "minRadialMM": 21.447
+    },
+    {
+      "side": 1,
+      "rail": 1,
+      "end": 1,
+      "postXY": [
+        1.151,
+        6.235
+      ],
+      "count": 5,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        3.545,
+        120.493
+      ],
+      "minRadialMM": 27.14
+    }
+  ],
+  "game1m_final": [
+    {
+      "side": -1,
+      "rail": 0,
+      "end": 0,
+      "postXY": [
+        -1.151,
+        1.568
+      ],
+      "count": 5,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        63.116,
+        172.729
+      ],
+      "minRadialMM": 21.749
+    },
+    {
+      "side": -1,
+      "rail": 0,
+      "end": 1,
+      "postXY": [
+        -1.151,
+        5.218
+      ],
+      "count": 5,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        140.134,
+        248.563
+      ],
+      "minRadialMM": 23.563
+    },
+    {
+      "side": -1,
+      "rail": 1,
+      "end": 0,
+      "postXY": [
+        -1.151,
+        5.218
+      ],
+      "count": 5,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        124.499,
+        242.862
+      ],
+      "minRadialMM": 28.268
+    },
+    {
+      "side": -1,
+      "rail": 1,
+      "end": 1,
+      "postXY": [
+        -1.151,
+        6.235
+      ],
+      "count": 5,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        124.872,
+        243.208
+      ],
+      "minRadialMM": 28.33
+    },
+    {
+      "side": 1,
+      "rail": 0,
+      "end": 0,
+      "postXY": [
+        1.151,
+        1.568
+      ],
+      "count": 5,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        65.586,
+        177.44
+      ],
+      "minRadialMM": 21.676
+    },
+    {
+      "side": 1,
+      "rail": 0,
+      "end": 1,
+      "postXY": [
+        1.151,
+        5.218
+      ],
+      "count": 5,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        136.605,
+        250.226
+      ],
+      "minRadialMM": 24.766
+    },
+    {
+      "side": 1,
+      "rail": 1,
+      "end": 0,
+      "postXY": [
+        1.151,
+        5.218
+      ],
+      "count": 5,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        124.0,
+        243.335
+      ],
+      "minRadialMM": 27.974
+    },
+    {
+      "side": 1,
+      "rail": 1,
+      "end": 1,
+      "postXY": [
+        1.151,
+        6.235
+      ],
+      "count": 5,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        122.078,
+        239.931
+      ],
+      "minRadialMM": 28.352
+    }
+  ],
+  "source0m_before": [
+    {
+      "side": -1,
+      "rail": 0,
+      "end": 0,
+      "postXY": [
+        -1.151,
+        1.64
+      ],
+      "count": 57,
+      "outsideXY": 0,
+      "above": 33,
+      "verticalRangeMM": [
+        -210.234,
+        57.219
+      ],
+      "minRadialMM": 0.151
+    },
+    {
+      "side": -1,
+      "rail": 0,
+      "end": 1,
+      "postXY": [
+        -1.151,
+        5.146
+      ],
+      "count": 58,
+      "outsideXY": 0,
+      "above": 2,
+      "verticalRangeMM": [
+        -364.623,
+        124.921
+      ],
+      "minRadialMM": 0.552
+    },
+    {
+      "side": -1,
+      "rail": 1,
+      "end": 0,
+      "postXY": [
+        -1.151,
+        5.146
+      ],
+      "count": 55,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        4.198,
+        122.362
+      ],
+      "minRadialMM": 45.259
+    },
+    {
+      "side": -1,
+      "rail": 1,
+      "end": 1,
+      "postXY": [
+        -1.151,
+        6.235
+      ],
+      "count": 56,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        4.289,
+        122.738
+      ],
+      "minRadialMM": 48.643
+    },
+    {
+      "side": 1,
+      "rail": 0,
+      "end": 0,
+      "postXY": [
+        1.151,
+        1.64
+      ],
+      "count": 57,
+      "outsideXY": 0,
+      "above": 30,
+      "verticalRangeMM": [
+        -153.093,
+        58.671
+      ],
+      "minRadialMM": 0.399
+    },
+    {
+      "side": 1,
+      "rail": 0,
+      "end": 1,
+      "postXY": [
+        1.151,
+        5.146
+      ],
+      "count": 58,
+      "outsideXY": 0,
+      "above": 3,
+      "verticalRangeMM": [
+        -159.243,
+        123.906
+      ],
+      "minRadialMM": 0.958
+    },
+    {
+      "side": 1,
+      "rail": 1,
+      "end": 0,
+      "postXY": [
+        1.151,
+        5.146
+      ],
+      "count": 57,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        4.451,
+        120.957
+      ],
+      "minRadialMM": 42.733
+    },
+    {
+      "side": 1,
+      "rail": 1,
+      "end": 1,
+      "postXY": [
+        1.151,
+        6.235
+      ],
+      "count": 56,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        4.326,
+        119.585
+      ],
+      "minRadialMM": 48.087
+    }
+  ],
+  "source0m_final": [
+    {
+      "side": -1,
+      "rail": 0,
+      "end": 0,
+      "postXY": [
+        -1.151,
+        1.568
+      ],
+      "count": 57,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        65.844,
+        174.799
+      ],
+      "minRadialMM": 43.67
+    },
+    {
+      "side": -1,
+      "rail": 0,
+      "end": 1,
+      "postXY": [
+        -1.151,
+        5.218
+      ],
+      "count": 58,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        137.239,
+        245.741
+      ],
+      "minRadialMM": 42.593
+    },
+    {
+      "side": -1,
+      "rail": 1,
+      "end": 0,
+      "postXY": [
+        -1.151,
+        5.218
+      ],
+      "count": 55,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        125.468,
+        243.032
+      ],
+      "minRadialMM": 48.683
+    },
+    {
+      "side": -1,
+      "rail": 1,
+      "end": 1,
+      "postXY": [
+        -1.151,
+        6.235
+      ],
+      "count": 56,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        125.269,
+        242.365
+      ],
+      "minRadialMM": 48.945
+    },
+    {
+      "side": 1,
+      "rail": 0,
+      "end": 0,
+      "postXY": [
+        1.151,
+        1.568
+      ],
+      "count": 57,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        68.585,
+        180.347
+      ],
+      "minRadialMM": 44.777
+    },
+    {
+      "side": 1,
+      "rail": 0,
+      "end": 1,
+      "postXY": [
+        1.151,
+        5.218
+      ],
+      "count": 58,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        133.4,
+        244.9
+      ],
+      "minRadialMM": 44.672
+    },
+    {
+      "side": 1,
+      "rail": 1,
+      "end": 0,
+      "postXY": [
+        1.151,
+        5.218
+      ],
+      "count": 57,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        123.797,
+        242.048
+      ],
+      "minRadialMM": 48.881
+    },
+    {
+      "side": 1,
+      "rail": 1,
+      "end": 1,
+      "postXY": [
+        1.151,
+        6.235
+      ],
+      "count": 55,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        123.141,
+        238.65
+      ],
+      "minRadialMM": 48.753
+    }
+  ],
+  "source1m_before": [
+    {
+      "side": -1,
+      "rail": 0,
+      "end": 0,
+      "postXY": [
+        -1.151,
+        1.64
+      ],
+      "count": 5,
+      "outsideXY": 1,
+      "above": 4,
+      "verticalRangeMM": [
+        -7850.027,
+        -0.329
+      ],
+      "minRadialMM": 20.334
+    },
+    {
+      "side": -1,
+      "rail": 0,
+      "end": 1,
+      "postXY": [
+        -1.151,
+        5.146
+      ],
+      "count": 5,
+      "outsideXY": 1,
+      "above": 1,
+      "verticalRangeMM": [
+        -6190.795,
+        127.768
+      ],
+      "minRadialMM": 19.556
+    },
+    {
+      "side": -1,
+      "rail": 1,
+      "end": 0,
+      "postXY": [
+        -1.151,
+        5.146
+      ],
+      "count": 5,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        3.821,
+        122.368
+      ],
+      "minRadialMM": 22.097
+    },
+    {
+      "side": -1,
+      "rail": 1,
+      "end": 1,
+      "postXY": [
+        -1.151,
+        6.235
+      ],
+      "count": 5,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        4.426,
+        122.761
+      ],
+      "minRadialMM": 27.35
+    },
+    {
+      "side": 1,
+      "rail": 0,
+      "end": 0,
+      "postXY": [
+        1.151,
+        1.64
+      ],
+      "count": 5,
+      "outsideXY": 1,
+      "above": 3,
+      "verticalRangeMM": [
+        -7651.071,
+        0.481
+      ],
+      "minRadialMM": 20.307
+    },
+    {
+      "side": 1,
+      "rail": 0,
+      "end": 1,
+      "postXY": [
+        1.151,
+        5.146
+      ],
+      "count": 5,
+      "outsideXY": 1,
+      "above": 1,
+      "verticalRangeMM": [
+        -6531.88,
+        128.375
+      ],
+      "minRadialMM": 18.632
+    },
+    {
+      "side": 1,
+      "rail": 1,
+      "end": 0,
+      "postXY": [
+        1.151,
+        5.146
+      ],
+      "count": 5,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        3.56,
+        122.716
+      ],
+      "minRadialMM": 21.447
+    },
+    {
+      "side": 1,
+      "rail": 1,
+      "end": 1,
+      "postXY": [
+        1.151,
+        6.235
+      ],
+      "count": 5,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        3.545,
+        120.493
+      ],
+      "minRadialMM": 27.14
+    }
+  ],
+  "source1m_final": [
+    {
+      "side": -1,
+      "rail": 0,
+      "end": 0,
+      "postXY": [
+        -1.151,
+        1.568
+      ],
+      "count": 5,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        63.116,
+        172.729
+      ],
+      "minRadialMM": 21.749
+    },
+    {
+      "side": -1,
+      "rail": 0,
+      "end": 1,
+      "postXY": [
+        -1.151,
+        5.218
+      ],
+      "count": 5,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        140.134,
+        248.563
+      ],
+      "minRadialMM": 23.563
+    },
+    {
+      "side": -1,
+      "rail": 1,
+      "end": 0,
+      "postXY": [
+        -1.151,
+        5.218
+      ],
+      "count": 5,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        124.499,
+        242.862
+      ],
+      "minRadialMM": 28.268
+    },
+    {
+      "side": -1,
+      "rail": 1,
+      "end": 1,
+      "postXY": [
+        -1.151,
+        6.235
+      ],
+      "count": 5,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        124.872,
+        243.208
+      ],
+      "minRadialMM": 28.33
+    },
+    {
+      "side": 1,
+      "rail": 0,
+      "end": 0,
+      "postXY": [
+        1.151,
+        1.568
+      ],
+      "count": 5,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        65.586,
+        177.44
+      ],
+      "minRadialMM": 21.676
+    },
+    {
+      "side": 1,
+      "rail": 0,
+      "end": 1,
+      "postXY": [
+        1.151,
+        5.218
+      ],
+      "count": 5,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        136.605,
+        250.226
+      ],
+      "minRadialMM": 24.766
+    },
+    {
+      "side": 1,
+      "rail": 1,
+      "end": 0,
+      "postXY": [
+        1.151,
+        5.218
+      ],
+      "count": 5,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        124.0,
+        243.335
+      ],
+      "minRadialMM": 27.974
+    },
+    {
+      "side": 1,
+      "rail": 1,
+      "end": 1,
+      "postXY": [
+        1.151,
+        6.235
+      ],
+      "count": 5,
+      "outsideXY": 0,
+      "above": 0,
+      "verticalRangeMM": [
+        122.078,
+        239.931
+      ],
+      "minRadialMM": 28.352
+    }
+  ]
+}

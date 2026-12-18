@@ -1,0 +1,732 @@
+{
+ "allDeclaredGreyKeys": [
+  "Davit",
+  "PileSister"
+ ],
+ "currentChangedInputs": {
+  "plans/finishes.json": "2c8ec6c0f126115dca5792bc84d9081e82a1081a6ad4116a088d62253592edea",
+  "src/finish.py": "780dabe2ba5da9b3aa473687c6383a6cc5f87089be2e61f334b17096ac9b02f1",
+  "src/finish_choice.py": "e4e72ecf682b69be2567d484a89d799e82bebc6cb4303842d3056f0f038c9cd2",
+  "src/worked.py": "7c7fa45a6bb739b2159f0339833b4839ca005e3818969d4a4a341bef809a87b0"
+ },
+ "directFixtures": {
+  "Davit:game:0": {
+   "fit": "c8fceb51bd588752d51c0447276a3495ff195231a339df8b3c386c198ef3dc41",
+   "groups": {
+    "bronze": [
+     4705,
+     "0030ec6b4b4c101cf8d5a757d578a485d5b76668549f273f82353aebbce872f3"
+    ],
+    "cord": [
+     8974,
+     "902fc493566cf518dc652ee52666a25ac3904958c7e1af1157c453a65c03d2c4"
+    ],
+    "drift": [
+     194,
+     "70d2260a08bedfa682f924b33c9e6db3a416cc03cc13eb11452b2b7a83f64301"
+    ],
+    "freestone": [
+     1809,
+     "7d10c9b1d998f4319e79b8a479629c50e9ad474a7a72c7e4821d0672d6fe6bb6"
+    ],
+    "greycross": [
+     90,
+     "9b7f22de535cf242b967c5ebc5b182d33f766b4e5b099c74c59d5fa42f3fa5ca"
+    ],
+    "greyoak": [
+     310,
+     "ff8016b4458a0698c81939dc84040ef79b507d2cf97defef547a212eca6acff5"
+    ],
+    "iron": [
+     10464,
+     "27e8c5027dc41c622205773c383b81f0a23815e6cc7ba0b89b6c64743cd4462f"
+    ],
+    "moss": [
+     743,
+     "ae8d959ec84b9b1525b659e13eb9e9ac121504260240696778ff90a19cc9810a"
+    ],
+    "oldstone": [
+     16,
+     "9088899dd4d2f40653493f7453abedd0e985892c2b1a2a171b8c59b96a001fdd"
+    ],
+    "patina": [
+     755,
+     "85e27f3e629903f4dc869742efe2cf2262b542d982ad31b933a1a206b7580b1c"
+    ],
+    "smoked": [
+     382,
+     "8e6f719dba8b8c7d6602ac6c77f8b20995998a980eefbcc8be5d23ce915453c0"
+    ],
+    "splash": [
+     1651,
+     "fe7c191de0ce21958d7fde309e6d1d41ea2d789b616f5bb10b566b5b9f8227ff"
+    ]
+   },
+   "hulls": 6,
+   "seed": "0a333eae7f737898c5f239f6480ba9219cf4dd7affa61df2e3610fa52e91e335",
+   "sockets": 2
+  },
+  "Davit:game:1": {
+   "fit": "c8fceb51bd588752d51c0447276a3495ff195231a339df8b3c386c198ef3dc41",
+   "groups": {
+    "bronze": [
+     716,
+     "0154a33df249a409dce1776e081bfaf489c54653389e8e28dfddf998cfa8a3c8"
+    ],
+    "cord": [
+     292,
+     "e7f143af7758ca79aeb2f4e018002ca2b95adb2d8db9513b8e9544d9c0f7f9bd"
+    ],
+    "drift": [
+     100,
+     "e19e9e2d4875aa173041641b36dfb5b827f587473a114fd3ffcafee746417fd3"
+    ],
+    "freestone": [
+     12,
+     "29aa884deb94e2005cd4d46f8620d23a9fe706a762975dd8364c1da0c6f21f24"
+    ],
+    "greycross": [
+     32,
+     "300207015e7a017488fe496ac75bd167cf50f6757102172a7202422c2d3b7995"
+    ],
+    "greyoak": [
+     136,
+     "78c6a5a5fe306cfe795721f049a2269f3b3ef276e25ee940ad7f2e693da9874f"
+    ],
+    "iron": [
+     2374,
+     "300fcc4d9217de1efa9f93fafa9a631fdbd494bc0576056cda0bac24571987a7"
+    ],
+    "oldstone": [
+     12,
+     "f5d38e6a8f127a2d0fc38bd81a65458d3ac6bb38402bb5d6ec04809b91a1637a"
+    ],
+    "patina": [
+     24,
+     "68341a86cec0e056ae43b817af4ae9ed7046332418233f72b889765298ff02ad"
+    ],
+    "splash": [
+     12,
+     "79a2f017e606eae917073bcc98b7cab71cf81dc7b0fc14b2350efbb8159f1e05"
+    ]
+   },
+   "hulls": 6,
+   "seed": "ec953a5ee7b8f23facb9b1d870e1ee8f769e0a81165b43830fdddc96667dde60",
+   "sockets": 2
+  },
+  "Davit:source:0": {
+   "fit": "c8fceb51bd588752d51c0447276a3495ff195231a339df8b3c386c198ef3dc41",
+   "groups": {
+    "bronze": [
+     12274,
+     "60eb9220761769585ceaa9ff5db28a595b6d6c0bd32ff4e8d2293fb335ce240f"
+    ],
+    "cord": [
+     45125,
+     "2ec6284592f3dde4b3ccc685ee2fc8a96c8750b0d6515078c42244f5036da47a"
+    ],
+    "drift": [
+     3654,
+     "1464f29c7249f0c13c0196db758c73c5b4e4c2dcaf27c234d803b0d88ec897f7"
+    ],
+    "freestone": [
+     3399,
+     "ad041238f56785f9c9fe126ac4be4cf6370a10e17c033ceabfe121134693742e"
+    ],
+    "greycross": [
+     349,
+     "08f97b464f65f26cbd094d43ad64295b64a6c62dcfe9c4cb58f9e046ac396654"
+    ],
+    "greyoak": [
+     4316,
+     "da60202397ae6c2b2b0e2548a58ce2574d9b426d54ab84a053b713137b4b72e0"
+    ],
+    "iron": [
+     32214,
+     "1fa4d5f117f000935147e0b0c8a0dbe5ffcf762a6ad7e33fb762bdd8bb52012a"
+    ],
+    "moss": [
+     6202,
+     "85d110a6a4b11b6012847030077a9bad54a91dce368b06817803c55bd8744e1e"
+    ],
+    "oldstone": [
+     48,
+     "0d980a5881d9371b09ca1523c46474ceaaab7c278145a3eea04e4dbac20ade92"
+    ],
+    "patina": [
+     973,
+     "56e148bf0ff1a9e3e1ab1d25b1a37d766fc2fe504e2c59db7386b44050365154"
+    ],
+    "smoked": [
+     374,
+     "d69ceac7991b8dcbb1360e9fa8f793c11f49accdf8d89bfae6561c063d4191c9"
+    ],
+    "splash": [
+     5548,
+     "95319eb16e7f09ad80a3406d1d79ab98b9af920556e4070e3383455c75f1bd7e"
+    ]
+   },
+   "hulls": 6,
+   "seed": "0a333eae7f737898c5f239f6480ba9219cf4dd7affa61df2e3610fa52e91e335",
+   "sockets": 2
+  },
+  "Davit:source:1": {
+   "fit": "c8fceb51bd588752d51c0447276a3495ff195231a339df8b3c386c198ef3dc41",
+   "groups": {
+    "bronze": [
+     716,
+     "0154a33df249a409dce1776e081bfaf489c54653389e8e28dfddf998cfa8a3c8"
+    ],
+    "cord": [
+     292,
+     "e7f143af7758ca79aeb2f4e018002ca2b95adb2d8db9513b8e9544d9c0f7f9bd"
+    ],
+    "drift": [
+     100,
+     "e19e9e2d4875aa173041641b36dfb5b827f587473a114fd3ffcafee746417fd3"
+    ],
+    "freestone": [
+     12,
+     "29aa884deb94e2005cd4d46f8620d23a9fe706a762975dd8364c1da0c6f21f24"
+    ],
+    "greycross": [
+     32,
+     "300207015e7a017488fe496ac75bd167cf50f6757102172a7202422c2d3b7995"
+    ],
+    "greyoak": [
+     136,
+     "78c6a5a5fe306cfe795721f049a2269f3b3ef276e25ee940ad7f2e693da9874f"
+    ],
+    "iron": [
+     2374,
+     "300fcc4d9217de1efa9f93fafa9a631fdbd494bc0576056cda0bac24571987a7"
+    ],
+    "oldstone": [
+     12,
+     "f5d38e6a8f127a2d0fc38bd81a65458d3ac6bb38402bb5d6ec04809b91a1637a"
+    ],
+    "patina": [
+     24,
+     "68341a86cec0e056ae43b817af4ae9ed7046332418233f72b889765298ff02ad"
+    ],
+    "splash": [
+     12,
+     "79a2f017e606eae917073bcc98b7cab71cf81dc7b0fc14b2350efbb8159f1e05"
+    ]
+   },
+   "hulls": 6,
+   "seed": "ec953a5ee7b8f23facb9b1d870e1ee8f769e0a81165b43830fdddc96667dde60",
+   "sockets": 2
+  },
+  "PileSister:game:0": {
+   "fit": "d640b994d4600f0ee5e1d017279b2159d4594f097cea1621b294e5eba079ff76",
+   "groups": {
+    "bronze": [
+     678,
+     "560b9e83066942ed534fe50ed79c5d516cfde73e2aadbb5683303ca156cc980b"
+    ],
+    "cord": [
+     2645,
+     "56cccc7f12033158bbc6b310782893e6901876e684b867b63a90a2cb0c07d683"
+    ],
+    "greycross": [
+     6,
+     "14c7fd4ea1d3532b03dc84ecc707a15716b694156a197c2607e9719233419f8e"
+    ],
+    "greyoak": [
+     100,
+     "bb1b1f3564e829902048ae3b875f3bb64c4ead34ea7e6d356818edebedfb761c"
+    ],
+    "iron": [
+     204,
+     "295136b8127da68ec624ec39ce14dde7e2df6130d55c516d72c7c5f32bfafa89"
+    ]
+   },
+   "hulls": 0,
+   "seed": "4ff5ef5280d941448081443d5b15c2872c56f5a37084c9e59ed15da9815c8dfe",
+   "sockets": 1
+  },
+  "PileSister:game:1": {
+   "fit": "d640b994d4600f0ee5e1d017279b2159d4594f097cea1621b294e5eba079ff76",
+   "groups": {
+    "greycross": [
+     8,
+     "115638b28aeaea86bc84ebe5fe745c86a25c8f1d45b0402e74e9dbe487e98479"
+    ],
+    "greyoak": [
+     16,
+     "3c3e6a462bfbe67586a71ae96067f648f6e84fe54b7b3bbe759011c7e8078740"
+    ],
+    "iron": [
+     84,
+     "a994ac45789335bd2747b6877f410a89fefe0b35af11dbad77faa653cce94fe4"
+    ]
+   },
+   "hulls": 0,
+   "seed": "4ff5ef5280d941448081443d5b15c2872c56f5a37084c9e59ed15da9815c8dfe",
+   "sockets": 1
+  },
+  "PileSister:source:0": {
+   "fit": "d640b994d4600f0ee5e1d017279b2159d4594f097cea1621b294e5eba079ff76",
+   "groups": {
+    "bronze": [
+     1440,
+     "0823502dda620d9171bd2b02bde4808cd04d930618fb7e86c2359de07c5f2fa9"
+    ],
+    "cord": [
+     2655,
+     "6fee60f2bfa6b1d772fb706d047d390a350d234f0d66da2ec8011cc3be4dded3"
+    ],
+    "greycross": [
+     34,
+     "f7102b1a233882111cb4146a298862af2f86bccd69c3f8a44dc24fcef9fc7b89"
+    ],
+    "greyoak": [
+     1531,
+     "5f3f74be271cdb5c0f42146f7c062e3766212ba9a8772a5409ebb0103796fa1d"
+    ],
+    "iron": [
+     876,
+     "46116db8be84ecc0ea324652ab3ad3b8dfa3228d8bcfbab542645a44524f05db"
+    ]
+   },
+   "hulls": 0,
+   "seed": "4ff5ef5280d941448081443d5b15c2872c56f5a37084c9e59ed15da9815c8dfe",
+   "sockets": 1
+  },
+  "PileSister:source:1": {
+   "fit": "d640b994d4600f0ee5e1d017279b2159d4594f097cea1621b294e5eba079ff76",
+   "groups": {
+    "greycross": [
+     8,
+     "115638b28aeaea86bc84ebe5fe745c86a25c8f1d45b0402e74e9dbe487e98479"
+    ],
+    "greyoak": [
+     16,
+     "3c3e6a462bfbe67586a71ae96067f648f6e84fe54b7b3bbe759011c7e8078740"
+    ],
+    "iron": [
+     84,
+     "a994ac45789335bd2747b6877f410a89fefe0b35af11dbad77faa653cce94fe4"
+    ]
+   },
+   "hulls": 0,
+   "seed": "4ff5ef5280d941448081443d5b15c2872c56f5a37084c9e59ed15da9815c8dfe",
+   "sockets": 1
+  }
+ },
+ "finish": {
+  "Davit:game:0": {
+   "current": {
+    "drift": 194,
+    "greycross": 90,
+    "greyoak": 310
+   },
+   "default": {
+    "drift": 194,
+    "endgrain": 90,
+    "oak": 310
+   },
+   "previousFinishOnly": {
+    "drift": 194,
+    "endgrain": 90,
+    "greyoak": 310
+   },
+   "sameBuffers": true
+  },
+  "Davit:game:1": {
+   "current": {
+    "drift": 100,
+    "greycross": 32,
+    "greyoak": 136
+   },
+   "default": {
+    "drift": 100,
+    "endgrain": 32,
+    "oak": 136
+   },
+   "previousFinishOnly": {
+    "drift": 100,
+    "endgrain": 32,
+    "greyoak": 136
+   },
+   "sameBuffers": true
+  },
+  "Davit:source:0": {
+   "current": {
+    "drift": 3654,
+    "greycross": 349,
+    "greyoak": 4316
+   },
+   "default": {
+    "drift": 3654,
+    "endgrain": 349,
+    "oak": 4316
+   },
+   "previousFinishOnly": {
+    "drift": 3654,
+    "endgrain": 349,
+    "greyoak": 4316
+   },
+   "sameBuffers": true
+  },
+  "Davit:source:1": {
+   "current": {
+    "drift": 100,
+    "greycross": 32,
+    "greyoak": 136
+   },
+   "default": {
+    "drift": 100,
+    "endgrain": 32,
+    "oak": 136
+   },
+   "previousFinishOnly": {
+    "drift": 100,
+    "endgrain": 32,
+    "greyoak": 136
+   },
+   "sameBuffers": true
+  },
+  "PileSister:game:0": {
+   "current": {
+    "greycross": 6,
+    "greyoak": 100
+   },
+   "default": {
+    "endgrain": 6,
+    "oak": 100
+   },
+   "previousFinishOnly": {
+    "greycross": 6,
+    "greyoak": 100
+   },
+   "sameBuffers": true
+  },
+  "PileSister:game:1": {
+   "current": {
+    "greycross": 8,
+    "greyoak": 16
+   },
+   "default": {
+    "endgrain": 8,
+    "oak": 16
+   },
+   "previousFinishOnly": {
+    "greycross": 8,
+    "greyoak": 16
+   },
+   "sameBuffers": true
+  },
+  "PileSister:source:0": {
+   "current": {
+    "greycross": 34,
+    "greyoak": 1531
+   },
+   "default": {
+    "endgrain": 34,
+    "oak": 1531
+   },
+   "previousFinishOnly": {
+    "greycross": 34,
+    "greyoak": 1531
+   },
+   "sameBuffers": true
+  },
+  "PileSister:source:1": {
+   "current": {
+    "greycross": 8,
+    "greyoak": 16
+   },
+   "default": {
+    "endgrain": 8,
+    "oak": 16
+   },
+   "previousFinishOnly": {
+    "greycross": 8,
+    "greyoak": 16
+   },
+   "sameBuffers": true
+  }
+ },
+ "key": "L1-06",
+ "matchesPriorResponse": {
+  "cedar": true,
+  "drift": true,
+  "endgrain": true,
+  "greycross": true,
+  "greyoak": true,
+  "oak": true,
+  "setts": true,
+  "wash": true
+ },
+ "matchingPacked": {
+  "Davit:game:0": {
+   "placed": 2,
+   "sha": "6ad674dc9a488467e38c1201bc997d3ca59ced3765af6692283508e61b0d2e04",
+   "triangles": 30093
+  },
+  "Davit:game:1": {
+   "placed": 2,
+   "sha": "7e7838e846898f6ed114be87eee9e08b11c01a76236b73739ae468bca3b45973",
+   "triangles": 3710
+  },
+  "PileSister:game:0": {
+   "placed": 12,
+   "sha": "559fd3c733b722ccb42b36d1038b075a94ed908eeb172f12b91ec68efe208ed9",
+   "triangles": 3633
+  },
+  "PileSister:game:1": {
+   "placed": 12,
+   "sha": "38388fe623eeec22e400205af51a3ddaf71aba2cb95d24710a17dae362bd4d75",
+   "triangles": 108
+  }
+ },
+ "metricNote": "Rolling BC1/BC3 survey153 against unchanged native inputs, not installed. Angle RMS in degrees, diffuse and mask RMS in byte codes. Motion error on two sampled highlight tracks.",
+ "note": "Identical focused replays from scan158/src and Gideon/src on source and game near and far. Fixture groups contain triangle counts and SHA256 of all float32 positions, normals and UVs. Fit and seed digests compare like-for-like invocations. No frame approval or Skyrim runtime measurements.",
+ "originalScope": "af68d647253f0ffc9099cb5fa9b61ae2c57b45cd7f24a41163034b5648be0d46",
+ "plan": {
+  "weatheredOak": [],
+  "weatheredOakWithEnds": [
+   "PileSister",
+   "Davit"
+  ]
+ },
+ "proposedSourceRecords": {
+  "drift": {
+   "maps": {
+    "drift.dds": "d36f584f7a90a773d9e95e33e2694b7adaf5fc68a32072445d18761bb2a94380",
+    "drift_n.dds": "37fc06428d0a6663621021a7fa23271e6d552886188d9ad71de2a2f8fd091b83"
+   },
+   "mipWeightedErrors": {
+    "angleRMS": 3.339249851210808,
+    "differenceRMS": 0.0015381199290723684,
+    "levels": 12,
+    "linearRMS": 0.0066099905761092545,
+    "maskRMS": 0.6459829804015668,
+    "motionTexels": 87381,
+    "rgbRMS": 3.010414356247689,
+    "stepDifferenceRMS": 0.00021189921557759282,
+    "texels": 5592405
+   },
+   "native": {
+    "drift.png": "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+    "drift_n.png": "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b",
+    "drift_r.png": "0c7f90fbc05ae98b567a8b07f73dc0bd3d07e4864103b77b7b797a2b1a5179b5"
+   },
+   "record": "bfc7b589d6f180d72211ee86ae7e9cda343f1112964e850a6c392513dedab20c"
+  },
+  "endgrain": {
+   "maps": {
+    "endgrain.dds": "de1cbd5e20b9a74ed35d0c9499c8bf26e44724208ceb6451e6bda2ce2cf51954",
+    "endgrain_n.dds": "158b593b37edd7ddf08667534a35bcbc81e55a1a69d88109cc806e5b4471f9b1"
+   },
+   "mipWeightedErrors": {
+    "angleRMS": 6.103711678328646,
+    "differenceRMS": 0.0016252271789127509,
+    "levels": 12,
+    "linearRMS": 0.00598576890616447,
+    "maskRMS": 0.5955336395587801,
+    "motionTexels": 87381,
+    "rgbRMS": 2.724664759179507,
+    "stepDifferenceRMS": 0.00022028848428733093,
+    "texels": 5592405
+   },
+   "native": {
+    "endgrain.png": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+    "endgrain_n.png": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc",
+    "endgrain_r.png": "d4b48d8f62ea7fbbf1e459f8de48beadd59133e07a66fd175b295f99ebc34b67"
+   },
+   "record": "70e05f3b3035b9bdd390681c35c9e360871227c093267a64ee98cab4f141ec9d"
+  },
+  "greycross": {
+   "maps": {
+    "greycross.dds": "f5496870b109e5bea0f77038d34a0761753be724ee0eddaa2885870102ef2c8c",
+    "greycross_n.dds": "3ad022a3af8685c95351ea5fde751d04ea533772e5b66fe9ca14163f56e71c87"
+   },
+   "mipWeightedErrors": {
+    "angleRMS": 6.103711678328646,
+    "differenceRMS": 0.0016251774336930977,
+    "levels": 12,
+    "linearRMS": 0.003272742558024102,
+    "maskRMS": 0.5971284032383035,
+    "motionTexels": 87381,
+    "rgbRMS": 2.372215101706938,
+    "stepDifferenceRMS": 0.00022030046131038335,
+    "texels": 5592405
+   },
+   "native": {
+    "greycross.png": "154c7a8b76ba4c5d31b7c89547e29fdca4dba7b12c784565a033835304e52a0b",
+    "greycross_n.png": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc",
+    "greycross_r.png": "c74c06dfb18a8f896e8d38a3b880559e5cbdb21b8e7effb8c670878c03680355"
+   },
+   "record": "f7b78c7b46ea31b0486443a267c1f72872b7a505d12c3346a9d6f36e5b5db30f"
+  },
+  "greyoak": {
+   "maps": {
+    "greyoak.dds": "7ee86b0cd3c9534a3167b23e5dcfb0f646eda1db836789d69af2cbbb3495694d",
+    "greyoak_n.dds": "5e5eaaff2e89050201d0595b07d749902fd1081c952abc21959f9d567ebb148e"
+   },
+   "mipWeightedErrors": {
+    "angleRMS": 3.383248662529069,
+    "differenceRMS": 0.002196361159778439,
+    "levels": 12,
+    "linearRMS": 0.003586346143989797,
+    "maskRMS": 0.6901691061413764,
+    "motionTexels": 87381,
+    "rgbRMS": 2.272625823026453,
+    "stepDifferenceRMS": 0.00034601476994704076,
+    "texels": 5592405
+   },
+   "native": {
+    "greyoak.png": "1ff0d8eac712c98742263a15898aaf9685c9df35de6de48488a9067dd5999f04",
+    "greyoak_n.png": "927ba23371236a2993ebf0ae8ccadf2b4ef94a956ca897ed0ea2eedd37f74e66",
+    "greyoak_r.png": "23f9d5cb2146b0ca96bbd35ecbe5a324ab91907a6f57723b3b7b1412f83f20a7"
+   },
+   "record": "302055b2f3e2807d832f5e71e20fc14ad27553869ce5495eec47e5377aee4991"
+  },
+  "oak": {
+   "maps": {
+    "oak.dds": "4acca4b03cac6e7c8b34973555b5ade687a9cd748ea3440fcd3b02a66439d5bd",
+    "oak_n.dds": "403ca0c5da2a26a8fde2398e415723ee8dc29310a152c99c756f0d707515fd91"
+   },
+   "mipWeightedErrors": {
+    "angleRMS": 3.3131882774040258,
+    "differenceRMS": 0.002161159103815049,
+    "levels": 12,
+    "linearRMS": 0.0061913539575542565,
+    "maskRMS": 0.6748425287116538,
+    "motionTexels": 87381,
+    "rgbRMS": 2.7516904920500753,
+    "stepDifferenceRMS": 0.0003410500554410099,
+    "texels": 5592405
+   },
+   "native": {
+    "oak.png": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+    "oak_n.png": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24",
+    "oak_r.png": "1d05019d450433ebf483582a898ce9a589bda05050e265d63257f055eb5c332c"
+   },
+   "record": "c318d5a26a5ba6f5b6ea2841973abc6b06a76c9b6cc3b80110fcd72cd5687b07"
+  }
+ },
+ "replay151": {
+  "changedGroups": {
+   "Davit:game:0": {
+    "bronze": [
+     12146,
+     4705
+    ],
+    "cord": [
+     41614,
+     8974
+    ],
+    "drift": [
+     174,
+     194
+    ],
+    "endgrain": [
+     62,
+     null
+    ],
+    "greycross": [
+     null,
+     90
+    ],
+    "iron": [
+     23713,
+     10464
+    ],
+    "moss": [
+     6202,
+     743
+    ],
+    "splash": [
+     5363,
+     1651
+    ]
+   },
+   "Davit:game:1": {
+    "drift": [
+     104,
+     100
+    ],
+    "endgrain": [
+     28,
+     null
+    ],
+    "greycross": [
+     null,
+     32
+    ]
+   },
+   "Davit:source:0": {
+    "drift": [
+     3694,
+     3654
+    ],
+    "endgrain": [
+     117,
+     null
+    ],
+    "greycross": [
+     null,
+     349
+    ],
+    "iron": [
+     31050,
+     32214
+    ]
+   },
+   "Davit:source:1": {
+    "drift": [
+     104,
+     100
+    ],
+    "endgrain": [
+     28,
+     null
+    ],
+    "greycross": [
+     null,
+     32
+    ]
+   }
+  },
+  "file": "f3e664c76447e2551a549cdd96791dd8ee0ef39e4248fa5bff70fea207e46dd3",
+  "identicalBuffers": 46,
+  "sameFit": 8
+ },
+ "scan158": "7c69796b3456105a50cfce713d27415b94a75b29a143df87b5c717358e228206",
+ "sourceDependencies": {
+  "plans/finishes.json": "2c8ec6c0f126115dca5792bc84d9081e82a1081a6ad4116a088d62253592edea",
+  "src/finish.py": "780dabe2ba5da9b3aa473687c6383a6cc5f87089be2e61f334b17096ac9b02f1",
+  "src/finish_choice.py": "e4e72ecf682b69be2567d484a89d799e82bebc6cb4303842d3056f0f038c9cd2",
+  "src/grey_oak.py": "ca0b997e335870a4bd39510e4c5d9b9f28e7aaaff48c2999827673257211d317",
+  "src/worked.py": "7c7fa45a6bb739b2159f0339833b4839ca005e3818969d4a4a341bef809a87b0"
+ },
+ "sourceFiles": {
+  "check.py": "d3c0a1944435284ef156f7cd914b322ce8476f2cef7e2b1c9ae092cd2f6c5fcb",
+  "focused.json": "41e252b9d09543aa53faaf1ac93e5250ba9e69eeb2fc5eb9725b99cfac91e16c",
+  "focused.py": "99d1bce56749bb8d8f5ef8c1cf13cdd7044c008a574cadd7e562f79f9d1c2b9e",
+  "latest.json": "9ca779981fb89d2c7a9ca3ac5425b5976b1978a44e29852b052597ef531e1a91",
+  "owners.json": "20dd2ba63827aedd609df586a1857dcba20af383e8a52a62863531dc5c8dafcb",
+  "owners.py": "f5ab884a2816e5f86d0bd3935a0bdc65bca783603550ac8511316f9fe2268a81",
+  "reports.py": "863b2655248dccfca62f160c34419e63f1d006df1cd13f08b4eac7e17ba19a83",
+  "scan158.json": "9ca779981fb89d2c7a9ca3ac5425b5976b1978a44e29852b052597ef531e1a91"
+ },
+ "summary": "Both weathered keys reuse raw buffers after remapping. Davit now selects grey end cuts throughout as well as the sides. PileSister matched replay151. Davit separately changes geometry and is not a mesh-equivalence claim.",
+ "unchangedArchivedDDS": {
+  "drift": "2d4600b06198540d8c81529cf36686bc0da1caf66141a786a26157b4d32e0a2d",
+  "drift_n": "1beba4cc8c898a5b4533f66ae5647d76289d496fa31aef6500b5a6a4c1c703cd",
+  "endgrain": "31763157b1fa3e98252f1e1d2d3097b12706ba5c77b6fc4cc1cc18c819cbda3d",
+  "endgrain_n": "fe70f9ade7979d75f5e1544ef6ec9c07e1e302975c4867a01fe670717a67e948",
+  "greycross": "4d9e23bd150afc391d9d9ad8c3c9a38878c5c7ea43bc279ea1c0c5ec62df17a1",
+  "greycross_n": "35350cd55880ca82cceac8133a23f403bf6b5d835dad1a8c75d1af0ccc6d48f5",
+  "greyoak": "9acbd346aa224fe99351f66ca196cb4c8f02c0189f021a9f6d641d5b1f5ec0c3",
+  "greyoak_n": "ae24d6e4cb355c268914c3e98179f1606bbc2e7258b842b5dd3e425503aa0857"
+ },
+ "verification153": {
+  "fixtureDigest": "08ec371e26865f43d4b1a93f7f09037f3fb760ec2f58141005f7b4ad00d4a998",
+  "proof": "dfab675775f712393e5a4ca8a5b8c292c4017383b0f1e044b6b3589a491f576e"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "game0": {
+  "isolated": {
+   "mesh": "f86f4a456f949f857582183d9a56d25ee053ea35a8a912348aee18d0dad57758",
+   "owner": "38677458f49a86bb7c65c5c93a5fa95e665d1db2665096b958170afd79f80819",
+   "triangles": 3825
+  },
+  "raw": "872f9cd9dc093108cf2f4cbcd5b0abc9918bb79f36efbf205a9b31d303fcaa2a",
+  "assembled": {
+   "mesh": "bee24fa42aee217f440f83d06aaf3197f4a6153aeccfee9c31865487781b1dee",
+   "owner": "b91dc6c876d3e6e428e1105cfc3c2a929dc8b8829ad08edf35d4e0bee277e73d",
+   "triangles": 63792
+  }
+ },
+ "source0": {
+  "isolated": {
+   "mesh": "cc3650d5e2c3fe1c67dc9b6ca4b41e7cd872bfedf3b77836d21f1cf97a4ef52e",
+   "owner": "db802f15b57437602a67d3c0146cdd64ead29a4e92c9de9a844aff7a5c527af4",
+   "triangles": 5575
+  },
+  "raw": "2a27280c006794ce4e8249c6f58f34f1df11dcddd43d34e608dd7c6d33c055a4"
+ },
+ "game1": {
+  "isolated": {
+   "mesh": "3e60b7b64856e093bb396c18ca2d6cb4d13c06c706799a03e7723facd6d3f3ed",
+   "owner": "c80339aa21c9c3711b55303655472e52b94344a634aac8c964ceacc2443486fb",
+   "triangles": 226
+  },
+  "raw": "5964e43dc6858dae478d755edf919b9ec7b0d207c97b8123697967b25d04b49a",
+  "assembled": {
+   "mesh": "97cbc8213a3d85af6de128ccc22b864bf550f754d44baa95861af0defd58e9df",
+   "owner": "c3d8258c0d8205456a163f4d82146c951d2310376499130c7a87a3342477e18f",
+   "triangles": 7174
+  }
+ },
+ "source1": {
+  "isolated": {
+   "mesh": "3e60b7b64856e093bb396c18ca2d6cb4d13c06c706799a03e7723facd6d3f3ed",
+   "owner": "c80339aa21c9c3711b55303655472e52b94344a634aac8c964ceacc2443486fb",
+   "triangles": 226
+  },
+  "raw": "5964e43dc6858dae478d755edf919b9ec7b0d207c97b8123697967b25d04b49a",
+  "assembled": {
+   "mesh": "97cbc8213a3d85af6de128ccc22b864bf550f754d44baa95861af0defd58e9df",
+   "owner": "c3d8258c0d8205456a163f4d82146c951d2310376499130c7a87a3342477e18f",
+   "triangles": 7174
+  }
+ }
+}

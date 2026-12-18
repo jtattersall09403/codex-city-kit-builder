@@ -114,12 +114,16 @@ def stock(f,m,L,section):
   step=.038 if z>1.072 else .122 if z>1.052 or z>.99 and abs(y)>.079 or z==.308 else .38
   nx=2 if getattr(f,"profile","source")=="game" else max(3,math.ceil(L/step))
   return [path(j/nx)[i] for j in range(nx+1)]
- # Across the rail, the next section point supplies the returning edge of each strip.
+ # Develop the moulding by distance around its section. Every long
+ # edge shares one grain coordinate except the return below the rail.
+ run=0.
  for i in range(len(section)):
   width=math.dist(section[i-1],section[i])
-  dy,dz=np.subtract(section[i],section[i-1])
-  zipstrip(f,m,trace(i),trace(i-1),(u,v),lambda p:((dy*p[1]+dz*p[2])/width,p[0]))
-  u+=width/.91
+  a,b=trace(i),trace(i-1)
+  chart={p:(run+width,p[0]) for p in a}
+  chart.update((p,(run,p[0])) for p in b)
+  zipstrip(f,m,a,b,(u,v),chart.__getitem__)
+  run+=width
  # The two ends are embedded in the posts.
 def rail(f,w):
  L=w-.182

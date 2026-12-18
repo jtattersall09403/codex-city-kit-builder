@@ -1,0 +1,136 @@
+{
+ "total": 221,
+ "previous": {
+  "absent": 1,
+  "changed": 62,
+  "match": 158
+ },
+ "state": {
+  "connected": 33,
+  "extra": 1,
+  "eye": 12,
+  "frame": 7,
+  "local": 168
+ },
+ "rays": 2349844,
+ "target": 108410,
+ "access": 51,
+ "lensCenter": 221,
+ "lensFront": 221,
+ "groups": {
+  "cord": {
+   "connected": 6,
+   "eye": 4,
+   "frame": 7,
+   "local": 46
+  },
+  "drift": {
+   "connected": 1
+  },
+  "earth": {
+   "local": 2
+  },
+  "fired": {
+   "eye": 7,
+   "local": 12
+  },
+  "ivory": {
+   "local": 1
+  },
+  "shadow": {
+   "connected": 26,
+   "extra": 1,
+   "eye": 1,
+   "local": 107
+  }
+ },
+ "pieces": {
+  "CoastHold": {
+   "connected": 24,
+   "extra": 1,
+   "eye": 1,
+   "local": 74
+  },
+  "Custody": {
+   "eye": 7,
+   "local": 12
+  },
+  "LeanReedb880dbc33d": {
+   "local": 1
+  },
+  "Lodge1": {
+   "connected": 1,
+   "eye": 1,
+   "frame": 2,
+   "local": 3
+  },
+  "Lodge2": {
+   "connected": 2,
+   "local": 1
+  },
+  "Lodge3": {
+   "local": 3
+  },
+  "Lodge4": {
+   "local": 1
+  },
+  "Lodge5": {
+   "local": 1
+  },
+  "Lodge6": {
+   "local": 2
+  },
+  "Lodge7": {
+   "eye": 1,
+   "local": 2
+  },
+  "Lodge8": {
+   "frame": 1,
+   "local": 2
+  },
+  "Lodge9": {
+   "local": 1
+  },
+  "Outshut1": {
+   "eye": 1,
+   "frame": 3,
+   "local": 7
+  },
+  "Outshut2": {
+   "connected": 2,
+   "eye": 1,
+   "local": 11
+  },
+  "Outshut3": {
+   "connected": 1,
+   "frame": 1,
+   "local": 11
+  },
+  "PavementWalkac09276d8a70": {
+   "local": 1
+  },
+  "RuctionHall": {
+   "local": 2
+  },
+  "SaltHold": {
+   "connected": 3,
+   "local": 33
+  }
+ },
+ "hashes": {
+  "census.py": "29799c183c8811f2386bf5d1b83fe4817e0ada9208acfed61d6350e51b5bcded",
+  "extend.py": "a0ff10ab1faba95391fd84f3308b5ddadb0247bd97b00af9c0198b69cb7c4751",
+  "game.db": "7c69796b3456105a50cfce713d27415b94a75b29a143df87b5c717358e228206",
+  "inspect_loft.py": "e33fd9109f521f2da6d15d9fa1e23d71a9dd791684c9fdc0591c00666e55ae48",
+  "lofts.jsonl.gz": "82f7f898f2175520d070e01d1fa7a87213bae3f12d66a463465c7bbe95f53c1c",
+  "outside-wide.jsonl.gz": "d7fdf13ce1053fa0712d78a2e7a5a00a959ad04eb079996e59208b82646b027b",
+  "outside.json": "3f2e411ccdb937bd6c1b6b7d28785d8d12a3a70a08285102ce7efbc92320caaf",
+  "outside.jsonl.gz": "4b9a132ea486fd1135127f1ab56eeeca30c9ff253162c290e8abd62c8814d806",
+  "rooms-wide.jsonl.gz": "d573a75a0e3c7f64496659fab7a060a5ea4584157c6032d5d9cb6da8a1b962d5",
+  "rooms.jsonl.gz": "2194be222cfdf7846782c38f7d3914f3c1b517ce70692c47df4a403ae0ef27f6",
+  "targets.jsonl.gz": "41cb9fa7455ed7682553289c1452b39da8d0e795878f976764dc4d82f179e239",
+  "loft159.csv": "dcc1fc4370ccfae6283b57366c2b45611902a804dc8a23708c970614f167631a",
+  "loft159.jsonl.gz": "09fb459e78ad60ff49b61d66446f85e21d47bc55ee8e3e98cb492b7ed92fa634",
+  "summarize.py": "c65698c4026118d254be94c7dacaea037d0392cd54e7a02267d0fb6a98e28432"
+ }
+}

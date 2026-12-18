@@ -19,6 +19,17 @@ do
 done
 ~~~
 
+## Prove a new construction method in isolation
+
+At the checkout root, after installing the pinned dependencies, run the bundled example on a fresh output directory. The repository copy of [custom_stock.py](../scripts/custom_stock.py) lives under review. The example needs a C++17 compiler. It builds its own freestone maps in temporary storage. It requires no town, pre-existing textures or game installation.
+
+~~~sh
+python review/custom_stock.py --src . --bake --out work/ClothSill
+python review/custom_stock.py --src . --bake --out work/ClothSill --verify
+~~~
+
+Open proof.jpg and proof.json. Compare the near and distant silhouettes, bed, sloping face, flared ends and drip. Read the three section measurements, collision and bearing socket in unscaled metres. The cameras use the placed scale. Change the section in a separate project constructor and update the contact tests from the new functional dimensions. Try different widths, installed scales, material responses and exposure. The example verifies packed arrays and the export interface. It writes no game mesh. Use the compiler below to prove an actual NIF. Full site scans require adding the new keys to the registry used by stock_inventory and to the place data.
+
 ## Compile a representative set
 
 These commands use a prepared Gideon working copy. From the repository root, `python tools/city.py prepare` stages the sources and records their owners in `work/Gideon/sources.json`. Edit the original sources listed there. Preparation copies over staged edits. Generate native materials with `python tools/city.py maps` if needed. A new kit supplies its own registry, scales, finish definitions and resource namespace. Check the fixed texture root in `targets/skyrim-se/writer.cpp` before adapting the exporter. For a custom registry use `stock_build.generate(site, keys, output, registry=constructors)` with a mapping from key to Fabric constructor.
@@ -57,24 +68,42 @@ Decode every level through 1×1. Use colour_audit.py for the independent linear-
 
 ## Audit repeated and projected cost
 
-On a frozen prepared site with both geometry streams and room atlases, run these from the site directory.
+Use a fresh, built copy of the prepared site as the scan directory. It needs the source modules, plans, material index and native maps, both exterior geometry streams, all assembled room atlases, the placement survey and plans/work.json. A blank checkout or a standalone piece cannot supply these. Enable cards only with the complete native atlas and opacity. Run from that copy. Use the same output names throughout and a new directory for each run. Do not overwrite an older survey.
 
 ~~~sh
-python src/stock_pack.py ../source.db --profile source
-python src/stock_pack.py ../game.db --profile game --leafcards
-python src/stock_pack.py ../game.db --summary --out ../game.json
-python src/stock_risk.py ../risks.db --leafcards
-python src/stock_disposition.py ../risks.db --pack ../game.db --details ../queue.jsonl.gz > ../disposition.json
-python src/stock_evidence.py --site . --scan .. --out ../baseline --detail --maps materials
-python src/stock_gallery.py ../baseline ../views --maps materials --leafcards
-python src/stock_evidence.py --site . --scan .. --out ../checked --detail --gallery ../views --maps materials
-python src/stock_groups.py ../checked --pack ../game.db > ../groups.json
-python src/stock_page.py ../views ../checked atlas/stock
+python src/leaf_transfer.py
+python src/grain.py
+python src/grain.py --far
+python src/grain.py --rooms atlas/rooms --rooms-only --output Review/rooms.csv
+python src/grain.py --far --rooms atlas/rooms --rooms-only --output Review/rooms-far.csv
+python src/material_review.py --grain Review/grain.csv --grain Review/grain-far.csv --grain Review/rooms.csv --grain Review/rooms-far.csv --output Review/material-review
+python src/stock_pack.py source.db --profile source
+python src/stock_pack.py game.db --profile game --leafcards
+python src/stock_pack.py game.db --summary --out game.json
+python src/stock_risk.py risks.db --leafcards
+python src/stock_disposition.py risks.db --pack game.db --details queue.jsonl.gz > disposition.json
+python src/stock_evidence.py --site . --scan . --out baseline --detail --maps materials
+python src/stock_gallery.py baseline views --maps materials --leafcards
+python src/stock_evidence.py --site . --scan . --out checked --detail --gallery views --maps materials
+python src/stock_groups.py checked --pack game.db > groups.json
+python src/stock_sight.py game.db orbit.jsonl.gz --maps materials --poses 12 --width 152
+python src/stock_focus.py game.db focus.jsonl.gz --maps materials
+python src/stock_sight_report.py orbit.jsonl.gz checked --pack game.db > orbit-summary.json
+python src/stock_triage.py . triage
+python src/stock_page.py views checked atlas/stock --triage triage/summary.json
 ~~~
 
-Freeze the source, review scripts, plans, survey and material register before starting. Work on a separate copy during a scan. Keep database names as shown. Use the same native map directory throughout, including cutout opacity. Inspect methods.csv, variants.csv and families.csv.gz. Distinguish surviving operations, repeated placements and distinct geometry. A family can contain many cuts. Match each image with its geometry, assignment order, scale, maps and pigment. Keep the individual originals beside the labelled sheets.
+For a different culture, register the local pieces and assemblies first. In the new work plan give Level 1 rows an `operators` array of exact method names. Once one such list exists, only explicit assignments guide the evidence reader. Use methods.csv to identify missing assignments. An empty list gives no hint. The Gideon proof links are optional. Treat absent evidence.jsonl as zero visual observations. Use material_review.py with --record, --view, --image and --note for actual inspections, then regenerate the register for the next run.
 
-Inspect stock.html from the served atlas. Review small features at the original framing and a closer lens on the same ray. Count front-facing target pixels and inspect the reverse separately. Trace alpha on camera, sky and direct-light rays. Check for visible support through transparent areas and accidental rear faces. For an unreachable witness review the largest remaining face on the same owner and check actual neighbours. Keep missed, masked, buried and exceptional families in the queue. Only a reviewer can determine whether a method and its placements pass.
+Freeze source, review scripts, plans, survey, material register and map directory before scanning. Use a separate working copy during a scan. Inspect methods.csv, variants.csv and families.csv.gz. Distinguish surviving operations, repeated placements and distinct geometry. A family can contain many cuts. Match each image to geometry, assignment order, scale, maps and pigment. Keep individual originals beside the labelled sheets.
+
+Open stock.html in the served atlas. Read the grey relief and colour image at original size. Sort by unseen variants and inspect the orbit summary, then use triage/targets.jsonl.gz to recover the local eye, aim and triangle. The orbit fits each scaled assembly in twelve views. Local checks start 210 mm out, using a 54 mm lens. On narrow blades and cords a triangle’s incentre can be behind a support. Retry the centroid, three corner and three edge approaches before calling the cut blocked. An odd frame size puts a real pixel on axis. Compare only reports with matching pack, ownership, opacity and lens implementation when judging changes.
+
+If the normal view misses, sweep oblique approaches by method. For example, run `python src/stock_angles.py game.db triage/targets.jsonl.gz slab-angles.json --method slab --maps materials --directions 144`. Keep summary.json beside the targets. Use a fresh output file. Add --include-reverse to cover groups seen only from behind in the orbit. Check the exact aimed triangle from 210 mm and again from outside the entire piece. Look at the resulting camera in context. An eye inside a wall can see a sealed joint. An exterior camera can miss a room’s interior.
+
+Separate an isolated ray, a visible pixel, a readable detail and a visual approval in the register. Check real room eyes, street and ground, grazing approaches and views from below. Probe camera, sky and direct light through cutout opacity. Accumulate travel in double precision. When the same transparent triangle repeats at a grazing angle, increase the restart offset only for the repeated hit. Test a second leaf close behind the first.
+
+Count opaque reverse hits separately from two-sided cards. For a paired surface verify that the intended front covers the same rays when backfaces are culled. For a turned section follow the ray back to its entry point. Check radial normals and open ends. Repeat a disputed grazing hit at higher precision against the actual packed vertices. Log the first blocker, clearance, evidence and scope of every exception. Retain unresolved cases.
 
 Check job coverage, missing keys, unmatched installed meshes and unassigned triangles before ranking. Preserve owner identity through relief, burial, scale and material splits. Rank placed cost by repetitions and compare unique geometry bytes separately. Verify any hidden face against its actual neighbours. A 150 mm clearance probe at the midpoint can miss an exposed end. Test several points along long edges and both incident faces. Keep distant coverage and masked surfaces separate.
 

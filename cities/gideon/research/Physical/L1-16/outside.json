@@ -1,0 +1,758 @@
+[
+ {
+  "key": "GuildBoard",
+  "lod": 1,
+  "mat": "iron",
+  "family": "666b218d2d5a1a81dccc1327",
+  "geometry": "656d14c9bab5e4856f01dcfb28b4a9791ac170ac633fe558fd5d914a8f51151c",
+  "mesh": "03aa9b1e846f160ec94c90d7c7ded935171ad005280b1aab0a343c7436602710",
+  "owner": "f80c18e6beb98fa35eee8cf2247902a4533ee21fceb38b17c1e83c3df8a30bb0",
+  "checks": {
+   "normal0.002": {
+    "front": 1317,
+    "reverse": 0,
+    "same": 1317,
+    "blockers": [
+     [
+      "loft",
+      19
+     ],
+     [
+      "sign substrate",
+      6
+     ],
+     [
+      "turned casting",
+      2
+     ]
+    ]
+   },
+   "normal0.035": {
+    "front": 0,
+    "reverse": 1234,
+    "same": 0,
+    "blockers": [
+     [
+      "loft",
+      49
+     ],
+     [
+      "sign substrate",
+      45
+     ],
+     [
+      "turned casting",
+      16
+     ]
+    ]
+   },
+   "normal0.21": {
+    "front": 0,
+    "reverse": 964,
+    "same": 0,
+    "blockers": [
+     [
+      "sign substrate",
+      167
+     ],
+     [
+      "loft",
+      137
+     ],
+     [
+      "turned casting",
+      45
+     ],
+     [
+      "box",
+      31
+     ]
+    ]
+   },
+   "above1.5": {
+    "front": 0,
+    "reverse": 0,
+    "same": 0,
+    "blockers": [
+     [
+      "loft",
+      1046
+     ],
+     [
+      "turned casting",
+      298
+     ]
+    ]
+   },
+   "below1.5": {
+    "front": 0,
+    "reverse": 218,
+    "same": 0,
+    "blockers": [
+     [
+      "sign substrate",
+      1126
+     ]
+    ]
+   }
+  },
+  "callers": {
+   "fittings.links:59": 2
+  }
+ },
+ {
+  "key": "LeanReed478baa1ae1",
+  "lod": 0,
+  "mat": "cord",
+  "family": "012a635af8e185796a60f9d8",
+  "geometry": "90cf0bb1a186e560c85f9d620cb9b8e6c410d38d571a15cf8496d161a2d94149",
+  "mesh": "bfc7f2e8163c22018b3367839146048febf0b9c879e0e96125c5d4c75e18e2e2",
+  "owner": "48debdea74f534ff62dac1ee29b8d3c5dc00a1079670c7da9ddf5baa6671c39e",
+  "checks": {
+   "normal0.002": {
+    "front": 806,
+    "reverse": 0,
+    "same": 806,
+    "blockers": [
+     [
+      "box",
+      24
+     ],
+     [
+      "turn",
+      2
+     ],
+     [
+      "round bar",
+      1
+     ]
+    ]
+   },
+   "normal0.035": {
+    "front": 522,
+    "reverse": 0,
+    "same": 522,
+    "blockers": [
+     [
+      "box",
+      216
+     ],
+     [
+      "turn",
+      55
+     ],
+     [
+      "round bar",
+      34
+     ],
+     [
+      "loft",
+      6
+     ]
+    ]
+   },
+   "normal0.21": {
+    "front": 32,
+    "reverse": 0,
+    "same": 32,
+    "blockers": [
+     [
+      "box",
+      460
+     ],
+     [
+      "loft",
+      240
+     ],
+     [
+      "round bar",
+      66
+     ],
+     [
+      "turn",
+      25
+     ]
+    ]
+   },
+   "above1.5": {
+    "front": 0,
+    "reverse": 0,
+    "same": 0,
+    "blockers": [
+     [
+      "loft",
+      811
+     ],
+     [
+      "slab",
+      19
+     ],
+     [
+      "round bar",
+      2
+     ],
+     [
+      "box",
+      1
+     ]
+    ]
+   },
+   "below1.5": {
+    "front": 0,
+    "reverse": 0,
+    "same": 0,
+    "blockers": [
+     [
+      "loft",
+      664
+     ],
+     [
+      "turn",
+      154
+     ],
+     [
+      "box",
+      15
+     ]
+    ]
+   }
+  },
+  "callers": {
+   "reedcourt.timber:17": 1
+  }
+ },
+ {
+  "key": "LeanReedb880dbc33d",
+  "lod": 0,
+  "mat": "cord",
+  "family": "c06a58038a6b4880d244f302",
+  "geometry": "4860118aaf5cf419cf5b40c94e5e00c17b45a3d0c384f141f425a49968d8c267",
+  "mesh": "fda73f91939995f589dac81318afa369a06265dd7b7e3b592e4b4e19f71a59b2",
+  "owner": "ac7f10117e457d10a2527e8fff62b6a9d077b8cc7d1418f5e4cbdbc05b0ca7ef",
+  "checks": {
+   "normal0.002": {
+    "front": 289,
+    "reverse": 0,
+    "same": 289,
+    "blockers": [
+     [
+      "loft",
+      20
+     ],
+     [
+      "box",
+      10
+     ],
+     [
+      "round bar",
+      3
+     ]
+    ]
+   },
+   "normal0.035": {
+    "front": 157,
+    "reverse": 0,
+    "same": 157,
+    "blockers": [
+     [
+      "loft",
+      112
+     ],
+     [
+      "box",
+      30
+     ],
+     [
+      "round bar",
+      23
+     ]
+    ]
+   },
+   "normal0.21": {
+    "front": 0,
+    "reverse": 0,
+    "same": 0,
+    "blockers": [
+     [
+      "timber",
+      196
+     ],
+     [
+      "box",
+      92
+     ],
+     [
+      "loft",
+      34
+     ]
+    ]
+   },
+   "above1.5": {
+    "front": 0,
+    "reverse": 0,
+    "same": 0,
+    "blockers": [
+     [
+      "loft",
+      317
+     ],
+     [
+      "round bar",
+      5
+     ]
+    ]
+   },
+   "below1.5": {
+    "front": 0,
+    "reverse": 0,
+    "same": 0,
+    "blockers": [
+     [
+      "loft",
+      221
+     ],
+     [
+      "box",
+      101
+     ]
+    ]
+   }
+  },
+  "callers": {
+   "reedcourt.timber:17": 1
+  }
+ },
+ {
+  "key": "Medallion",
+  "lod": 1,
+  "mat": "bronze",
+  "family": "fc261ebf380e6f1a7a13adca",
+  "geometry": "b610f0f4825a4a729ca9168bd26c7c6254b4a20d1db914ed7b84984160c15d73",
+  "mesh": "669fbf83413439ae093845e7ef72c1518bb498bc5db60985d103cf9f029806b8",
+  "owner": "31b8074c067f212d61c40478a74a7a92f47bf915069dd857d766c4bbb7d703ab",
+  "checks": {
+   "normal0.002": {
+    "front": 1321,
+    "reverse": 0,
+    "same": 1321,
+    "blockers": [
+     [
+      "loft",
+      12
+     ],
+     [
+      "sign substrate",
+      11
+     ]
+    ]
+   },
+   "normal0.035": {
+    "front": 0,
+    "reverse": 1199,
+    "same": 0,
+    "blockers": [
+     [
+      "sign substrate",
+      93
+     ],
+     [
+      "loft",
+      52
+     ]
+    ]
+   },
+   "normal0.21": {
+    "front": 0,
+    "reverse": 939,
+    "same": 0,
+    "blockers": [
+     [
+      "sign substrate",
+      257
+     ],
+     [
+      "loft",
+      148
+     ]
+    ]
+   },
+   "above1.5": {
+    "front": 0,
+    "reverse": 0,
+    "same": 0,
+    "blockers": [
+     [
+      "loft",
+      1344
+     ]
+    ]
+   },
+   "below1.5": {
+    "front": 0,
+    "reverse": 0,
+    "same": 0,
+    "blockers": [
+     [
+      "sign substrate",
+      1344
+     ]
+    ]
+   }
+  },
+  "callers": {
+   "fittings.links:59": 2
+  }
+ },
+ {
+  "key": "PavementWalkac09276d8a70",
+  "lod": 0,
+  "mat": "patina",
+  "family": "b5c295fe70691988263f7a25",
+  "geometry": "322d488e71e1d6efd2f558a1d28fc6a8f9ba42713fd143b5bb2a416cdcf508bc",
+  "mesh": "32bc4c2a080fef7f005b8488f2cc6424fd4eeef6cbe8b8a78c1956477d8d21e7",
+  "owner": "f791fbafb6b80437b610b64e5d58eee95d924606efa84238a4af2a28c36b0899",
+  "checks": {
+   "normal0.002": {
+    "front": 36,
+    "reverse": 6,
+    "same": 36,
+    "blockers": [
+     [
+      "loft",
+      14
+     ]
+    ]
+   },
+   "normal0.035": {
+    "front": 28,
+    "reverse": 0,
+    "same": 28,
+    "blockers": [
+     [
+      "loft",
+      19
+     ],
+     [
+      "worn flag",
+      9
+     ]
+    ]
+   },
+   "normal0.21": {
+    "front": 14,
+    "reverse": 0,
+    "same": 14,
+    "blockers": [
+     [
+      "loft",
+      19
+     ],
+     [
+      "stone course",
+      11
+     ],
+     [
+      "worn flag",
+      9
+     ],
+     [
+      "box",
+      3
+     ]
+    ]
+   },
+   "above1.5": {
+    "front": 36,
+    "reverse": 6,
+    "same": 7,
+    "blockers": [
+     [
+      "loft",
+      14
+     ]
+    ]
+   },
+   "below1.5": {
+    "front": 36,
+    "reverse": 0,
+    "same": 12,
+    "blockers": [
+     [
+      "stone course",
+      14
+     ],
+     [
+      "loft",
+      6
+     ]
+    ]
+   }
+  },
+  "callers": {
+   "twyllbek.flagging:439": 1
+  }
+ },
+ {
+  "key": "PavementWalkac09276d8a70",
+  "lod": 0,
+  "mat": "ivory",
+  "family": "ca3e5290e7afe72de102da57",
+  "geometry": "322d488e71e1d6efd2f558a1d28fc6a8f9ba42713fd143b5bb2a416cdcf508bc",
+  "mesh": "32bc4c2a080fef7f005b8488f2cc6424fd4eeef6cbe8b8a78c1956477d8d21e7",
+  "owner": "f791fbafb6b80437b610b64e5d58eee95d924606efa84238a4af2a28c36b0899",
+  "checks": {
+   "normal0.002": {
+    "front": 127,
+    "reverse": 0,
+    "same": 127,
+    "blockers": [
+     [
+      "loft",
+      13
+     ]
+    ]
+   },
+   "normal0.035": {
+    "front": 0,
+    "reverse": 0,
+    "same": 0,
+    "blockers": [
+     [
+      "loft",
+      129
+     ],
+     [
+      "fractured crown faces",
+      11
+     ]
+    ]
+   },
+   "normal0.21": {
+    "front": 0,
+    "reverse": 0,
+    "same": 0,
+    "blockers": [
+     [
+      "loft",
+      126
+     ],
+     [
+      "fractured crown faces",
+      12
+     ],
+     [
+      "box",
+      2
+     ]
+    ]
+   },
+   "above1.5": {
+    "front": 0,
+    "reverse": 0,
+    "same": 0,
+    "blockers": [
+     [
+      "fractured crown faces",
+      102
+     ],
+     [
+      "loft",
+      20
+     ],
+     [
+      "box",
+      18
+     ]
+    ]
+   },
+   "below1.5": {
+    "front": 0,
+    "reverse": 0,
+    "same": 0,
+    "blockers": [
+     [
+      "fractured crown faces",
+      122
+     ],
+     [
+      "box",
+      18
+     ]
+    ]
+   }
+  },
+  "callers": {
+   "twyllbek.crownstone:24": 2
+  }
+ },
+ {
+  "key": "PavementWalkac09276d8a70",
+  "lod": 1,
+  "mat": "patina",
+  "family": "3efbc7f98feff5fce16900a8",
+  "geometry": "1a9f384c6fc3de3c25934eca5643c3a14c221a23792dfac76ef184af4224d94e",
+  "mesh": "596af10f24abe69ec2b31c5a28a806c309caa1ee29e9d324cd27a0793b60e78e",
+  "owner": "94a2dd4a8395ed35bf3b783599b8a7c6b92cb454200f8b841b2e4a56be73f80a",
+  "checks": {
+   "normal0.002": {
+    "front": 36,
+    "reverse": 6,
+    "same": 36,
+    "blockers": [
+     [
+      "loft",
+      14
+     ]
+    ]
+   },
+   "normal0.035": {
+    "front": 28,
+    "reverse": 0,
+    "same": 28,
+    "blockers": [
+     [
+      "loft",
+      19
+     ],
+     [
+      "worn flag",
+      9
+     ]
+    ]
+   },
+   "normal0.21": {
+    "front": 14,
+    "reverse": 0,
+    "same": 14,
+    "blockers": [
+     [
+      "loft",
+      19
+     ],
+     [
+      "stone course",
+      11
+     ],
+     [
+      "worn flag",
+      9
+     ],
+     [
+      "box",
+      3
+     ]
+    ]
+   },
+   "above1.5": {
+    "front": 36,
+    "reverse": 6,
+    "same": 7,
+    "blockers": [
+     [
+      "loft",
+      14
+     ]
+    ]
+   },
+   "below1.5": {
+    "front": 36,
+    "reverse": 0,
+    "same": 12,
+    "blockers": [
+     [
+      "stone course",
+      14
+     ],
+     [
+      "loft",
+      6
+     ]
+    ]
+   }
+  },
+  "callers": {
+   "twyllbek.flagging:439": 1
+  }
+ },
+ {
+  "key": "ReedSign",
+  "lod": 1,
+  "mat": "iron",
+  "family": "666b218d2d5a1a81dccc1327",
+  "geometry": "8d3f8ea4408d9aea693a3f19518678c4a8b21e9fc65c0ee055c3ebde839dd22e",
+  "mesh": "66d7cc0a8c64a1323a4351db81f7ce56992726fa5fa4c60692ba4371a9c7d102",
+  "owner": "c7306df7f8e1b5f677baffee00495ed44ca372e870bcd8d9c1436d4f0ca1dbb7",
+  "checks": {
+   "normal0.002": {
+    "front": 1330,
+    "reverse": 0,
+    "same": 1330,
+    "blockers": [
+     [
+      "loft",
+      11
+     ],
+     [
+      "sign substrate",
+      3
+     ]
+    ]
+   },
+   "normal0.035": {
+    "front": 0,
+    "reverse": 1217,
+    "same": 0,
+    "blockers": [
+     [
+      "sign substrate",
+      75
+     ],
+     [
+      "loft",
+      52
+     ]
+    ]
+   },
+   "normal0.21": {
+    "front": 0,
+    "reverse": 946,
+    "same": 0,
+    "blockers": [
+     [
+      "sign substrate",
+      249
+     ],
+     [
+      "loft",
+      149
+     ]
+    ]
+   },
+   "above1.5": {
+    "front": 0,
+    "reverse": 0,
+    "same": 0,
+    "blockers": [
+     [
+      "loft",
+      1344
+     ]
+    ]
+   },
+   "below1.5": {
+    "front": 0,
+    "reverse": 0,
+    "same": 0,
+    "blockers": [
+     [
+      "sign substrate",
+      1344
+     ]
+    ]
+   }
+  },
+  "callers": {
+   "fittings.links:59": 2
+  }
+ }
+]

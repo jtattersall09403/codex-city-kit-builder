@@ -214,12 +214,15 @@ def slip(f):
  for s in [-1,1]:
   x=s*1.151
   f.beam('drift',(x,1.32,-.157),(x,5.228,-2.46),.201,.264,.009)
-  f.beam('iron',(x,1.568,.693),(x,5.218,-1.471),.088,.088,hit=True)
-  for y,z in [(1.64,-.12),(3.396,-1.161),(5.146,-2.211),(6.235,-2.211)]:
-   f.turn('drift',x,y,[(-8.15,.14),(z+.813,.112)],8)
-   binding(f,x,y,z+.568,.128,3)
-  f.beam('drift',(x,1.568,.693),(x,5.218,-1.471),.119,.128,.009)
-  f.beam('drift',(x,5.114,-1.461),(x,6.24,-1.461),.118,.125,.01)
+  # The collision core has no exposed iron. Stop the two rails inside
+  # the post heads and keep the binding below the inclined shoulder.
+  a=(x,1.568,.693);b=(x,5.218,-1.471)
+  f.hit_beam(a,b,.088)
+  for y,z in [(a[1],-.12),(3.396,-1.161),(b[1],-2.211),(6.235,-2.211)]:
+   f.turn('drift',x,y,[(-8.15,.14),(z+.933,.112)],8)
+   binding(f,x,y,z+.485,.113,3,seat=.104)
+  f.beam('drift',a,b,.119,.128,.009)
+  f.beam('drift',(x,b[1],-1.461),(x,6.24,-1.461),.118,.125,.01)
   f.beam('drift',(x,5.046,-2.4),(x,6.379,-2.4),.154,.154,.008)
  for i in range(6):plank(f,5.169+i*.239,2.388,.239,-2.16)
  f.hit(0,5.762,-2.241,2.388,1.488,.162)

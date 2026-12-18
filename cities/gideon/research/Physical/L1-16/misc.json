@@ -1,0 +1,708 @@
+{
+ "packSHA256": "7c69796b3456105a50cfce713d27415b94a75b29a143df87b5c717358e228206",
+ "targetSHA256": "41cb9fa7455ed7682553289c1452b39da8d0e795878f976764dc4d82f179e239",
+ "alphaSHA256": "868d411b30280be75b0fe577ff3748d9d3c5f87d3ec51d7a0f4f5a943fb44244",
+ "directions": 144,
+ "scope": "97 by 73 pixels at 54 mm, 210 mm local distance. Outside checks the same triangle from beyond the isolated assembly. Unresolved means no proof. No placement, collision or visual approval.",
+ "rows": [
+  {
+   "index": 35,
+   "geometry": "ceed49f5dd4700f6d6868a6c9f6d81adfdc1aa4fbbb51750a66e00a3a2ca406a",
+   "owners": "6379ec386b5f4c909ffe783924c450b7b36f7f31072a85b8a81519b1bca9d666",
+   "piece": "Bastion",
+   "zone": "exterior",
+   "lod": 0,
+   "family": "92b133e44580a32eb6c11a4d",
+   "method": "box",
+   "faces": 16,
+   "probes": 7042,
+   "blockers": [
+    [
+     "bb03d64af9a5720809908ad6",
+     1434
+    ],
+    [
+     "a23fafc88540026f7560ca5d",
+     798
+    ],
+    [
+     "16287a0986fdc0e1a54aa445",
+     775
+    ]
+   ],
+   "camera": {
+    "eye": [
+     -0.599151070251076,
+     -2.380135216450169,
+     1.7471792642275492
+    ],
+    "aim": [
+     -0.45826514959335324,
+     -2.4849121093749997,
+     1.8623875975608826
+    ],
+    "triangle": 12510,
+    "frontPixels": 179,
+    "outside": false,
+    "outerDistanceM": 22.58791160583496
+   }
+  },
+  {
+   "index": 37,
+   "geometry": "bbb0aee2f26c5d089023281bf6d27202cc9265962c2adc121dc0534bcd14b779",
+   "owners": "b91dc6c876d3e6e428e1105cfc3c2a929dc8b8829ad08edf35d4e0bee277e73d",
+   "piece": "Belvedere",
+   "zone": "exterior",
+   "lod": 0,
+   "family": "0d7080e9635071280d1318c4",
+   "method": "box",
+   "faces": 16,
+   "probes": 7049,
+   "blockers": [
+    [
+     "bb03d64af9a5720809908ad6",
+     1438
+    ],
+    [
+     "0d1fcbbbb60e0d79afd936e4",
+     835
+    ],
+    [
+     "1485efa2e2b020cdc5619ee9",
+     825
+    ]
+   ],
+   "camera": {
+    "eye": [
+     -0.6207618956617518,
+     -2.435815678793704,
+     2.355484639803569
+    ],
+    "aim": [
+     -0.4548232078552246,
+     -2.4795565843582152,
+     2.234442973136902
+    ],
+    "triangle": 17229,
+    "frontPixels": 172,
+    "outside": false,
+    "outerDistanceM": 27.406536102294922
+   }
+  },
+  {
+   "index": 244,
+   "geometry": "533329713a59da4cfc0c1a8c1d96bbcc7ec40a9a72fff6887ea42b901ab78d5c",
+   "owners": "f713146a29f69a84ba5503dbb005b6a1c8917b3ae96dbd73801428110b7b2cea",
+   "piece": "Davit",
+   "zone": "exterior",
+   "lod": 1,
+   "family": "bd3c96f27a0593802680c6a9",
+   "method": "turn",
+   "faces": 112,
+   "probes": 50078,
+   "blockers": [
+    [
+     "9afbd74448bf93128550decb",
+     12404
+    ],
+    [
+     "14b8acd7d332c721d06bad5c",
+     11926
+    ],
+    [
+     "21271bc0253fc72abb3e1e5c",
+     10125
+    ]
+   ],
+   "camera": null
+  },
+  {
+   "index": 601,
+   "geometry": "2d2cdae2461947728420e370e5f8835d5bbf3c28e5ca38bfed05565ded03f889",
+   "owners": "c88e0ad9ec9fff18d4f0f8d49fd0577af9ea8dbd50b99628f89a5208de258c0a",
+   "piece": "LeanTo7e99a7b6e98e",
+   "zone": "exterior",
+   "lod": 0,
+   "family": "16593b0372ede50974e233f8",
+   "method": "round bar",
+   "faces": 125,
+   "probes": 55608,
+   "blockers": [
+    [
+     "d4f8cbb8464a44bf3b493972",
+     17193
+    ],
+    [
+     "355b80539e14004487005fbf",
+     10813
+    ],
+    [
+     "12fab729d8e0cc5aa6e82f5a",
+     10122
+    ]
+   ],
+   "camera": {
+    "eye": [
+     1.0076987909740578,
+     2.4710820433980722,
+     3.9435071722666426
+    ],
+    "aim": [
+     1.2176837325096133,
+     2.4731308460235595,
+     3.944965505599976
+    ],
+    "triangle": 6741,
+    "frontPixels": 128,
+    "outside": false,
+    "outerDistanceM": 11.520326614379883
+   }
+  },
+  {
+   "index": 611,
+   "geometry": "51de4819a491442804ea070fb031c8e8747843246952cfa3df04eeec42ae81a6",
+   "owners": "381001d5132b6102cb382baa58cf2a775b97dc82407c5ea733e6c8674ceaadd2",
+   "piece": "LeanToeb39938f10a2",
+   "zone": "exterior",
+   "lod": 0,
+   "family": "d655d2953f528930813d0034",
+   "method": "round bar",
+   "faces": 10,
+   "probes": 4480,
+   "blockers": [
+    [
+     "240813772e1894f59387927d",
+     929
+    ],
+    [
+     "6f617a06d1eba94105970fce",
+     771
+    ],
+    [
+     "dd49a8a6f3605f3b90b02370",
+     467
+    ]
+   ],
+   "camera": {
+    "eye": [
+     1.6490778416602816,
+     0.7769303165409782,
+     3.7288573551177975
+    ],
+    "aim": [
+     1.6416817078522095,
+     0.5741156339645386,
+     3.6748990217844644
+    ],
+    "triangle": 5543,
+    "frontPixels": 319,
+    "outside": false,
+    "outerDistanceM": 19.20644760131836
+   }
+  },
+  {
+   "index": 1593,
+   "geometry": "fb4300bb4cf65d4749d451bea1f8ff617fec7f65bcb263bc8dddde9d7961792e",
+   "owners": "606286fdba450fc09f73a0f485330b38dba9412ac4a5e25e289f992288512a7e",
+   "piece": "Dibellaseum",
+   "zone": "room",
+   "lod": 0,
+   "family": "115ffd3cc1ad258a998473cd",
+   "method": "timber",
+   "faces": 10,
+   "probes": 4459,
+   "blockers": [
+    [
+     "ec3e8f1917f110d23f0c0fae",
+     1221
+    ],
+    [
+     "7a0be048c615202197adc932",
+     1021
+    ],
+    [
+     "5a79bc03d3db32f0134317c5",
+     741
+    ]
+   ],
+   "camera": {
+    "eye": [
+     3.1218921656597507,
+     1.6331603497393499,
+     1.323840837109213
+    ],
+    "aim": [
+     3.1635834693908693,
+     1.556577605009079,
+     1.5148825037758797
+    ],
+    "triangle": 44217,
+    "frontPixels": 4354,
+    "outside": false,
+    "outerDistanceM": 21.118871688842773
+   }
+  },
+  {
+   "index": 1594,
+   "geometry": "6c42920d1e6a48a019c8fd30edb30b7a8e82ebc4189312493e9cd55149863a49",
+   "owners": "c4afb0f285ea26b4789499353af4eda3e7bd97f3e526125a5c00bad7233f8417",
+   "piece": "Dibellaseum",
+   "zone": "room",
+   "lod": 1,
+   "family": "a58d485d15a56289255dd1c2",
+   "method": "timber",
+   "faces": 12,
+   "probes": 5334,
+   "blockers": [
+    [
+     "1c964c73b6f3160f8803e39f",
+     1279
+    ],
+    [
+     "962062903bd0bc1a6440323d",
+     1018
+    ],
+    [
+     "edff30a981c91d4a0521b212",
+     766
+    ]
+   ],
+   "camera": {
+    "eye": [
+     3.1217026824940097,
+     1.6331410557158361,
+     1.3238765274275404
+    ],
+    "aim": [
+     3.1633939862251284,
+     1.5565583109855652,
+     1.5149181940942071
+    ],
+    "triangle": 8210,
+    "frontPixels": 4280,
+    "outside": false,
+    "outerDistanceM": 21.116586685180664
+   }
+  },
+  {
+   "index": 1609,
+   "geometry": "55d2a54496a40f22029acb83156109fb7a8996b751b2df6bc858e60353c9f5ff",
+   "owners": "c14f5412daa0f9483b324decfc56e58f83aa6eb27c1dae6f107e30bd59cb5069",
+   "piece": "GaolPrisongallery",
+   "zone": "room",
+   "lod": 0,
+   "family": "4c0aa1353bd3ff1676f83b7c",
+   "method": "box",
+   "faces": 16,
+   "probes": 7182,
+   "blockers": [
+    [
+     "0e30d5ac5feb1cc5eb8ee464",
+     3462
+    ],
+    [
+     "c4ce4b5b8d895f993ef51241",
+     1284
+    ],
+    [
+     "a7e18d8ae5705d3209c58dfe",
+     1171
+    ]
+   ],
+   "camera": {
+    "eye": [
+     -1.8091300174404001,
+     -2.4992408103509134,
+     0.5781888846556346
+    ],
+    "aim": [
+     -1.609367299079895,
+     -2.524136853218079,
+     0.5183972179889679
+    ],
+    "triangle": 15369,
+    "frontPixels": 97,
+    "outside": false,
+    "outerDistanceM": 10.435769081115723
+   }
+  },
+  {
+   "index": 1681,
+   "geometry": "884a85b7589a88cb9a22d47472678fc035dc658b74e7e7d72df5d05474c80718",
+   "owners": "1978d788ba53b5319e19c27fde6625bf748ca58279145d8182e4a5676edbfbbb",
+   "piece": "HomeDyer",
+   "zone": "room",
+   "lod": 0,
+   "family": "397685ddeac99d8e06df6b2a",
+   "method": "bloom",
+   "faces": 1953,
+   "probes": 867069,
+   "blockers": [
+    [
+     "83f6b79bb5cd179f7be8bebe",
+     247532
+    ],
+    [
+     "3205c552ecc29b2826fad209",
+     142843
+    ],
+    [
+     "229b043136e35e922d07cff4",
+     99400
+    ]
+   ],
+   "camera": {
+    "eye": [
+     2.5694493590898415,
+     1.2802799771103421,
+     4.097262334823609
+    ],
+    "aim": [
+     2.6885958909988403,
+     1.4142247915267945,
+     4.206637334823609
+    ],
+    "triangle": 5118,
+    "frontPixels": 509,
+    "outside": true,
+    "outerDistanceM": 15.731818199157715
+   }
+  },
+  {
+   "index": 1710,
+   "geometry": "49d6b50079fa3cee42b00c0e78e3b1a593ccc4a1590d8143ec18005e400ff97e",
+   "owners": "db6070c31bcf9e5aa923beec34c5d06eb08e5bf6607277dd5cac3402b66d3480",
+   "piece": "Outshut1",
+   "zone": "room",
+   "lod": 1,
+   "family": "c5cd64589a9c03a9976a1ad7",
+   "method": "box",
+   "faces": 12,
+   "probes": 5355,
+   "blockers": [
+    [
+     "e352cbc02ea00908aed9d574",
+     2078
+    ],
+    [
+     "99204a7498a16f366a14688f",
+     883
+    ],
+    [
+     "c709d227106fd6b2c5542e64",
+     690
+    ]
+   ],
+   "camera": {
+    "eye": [
+     -0.9567515605929826,
+     -1.9455493678178521,
+     2.6518812354405723
+    ],
+    "aim": [
+     -0.8196381092071534,
+     -1.951219439506531,
+     2.4929229021072388
+    ],
+    "triangle": 1829,
+    "frontPixels": 898,
+    "outside": false,
+    "outerDistanceM": 9.653961181640625
+   }
+  },
+  {
+   "index": 1712,
+   "geometry": "9067e614b6c97268757fe2fa9b8644a521c98b4776ea3700f0253632b6a6f83b",
+   "owners": "f51479fbbd000d5f8a44a045ad9f30f2ba84e72a3932846a2adbab8ba1527b1e",
+   "piece": "Outshut2",
+   "zone": "room",
+   "lod": 1,
+   "family": "c5cd64589a9c03a9976a1ad7",
+   "method": "box",
+   "faces": 12,
+   "probes": 5341,
+   "blockers": [
+    [
+     "53fc66b18eea77985f399733",
+     2020
+    ],
+    [
+     "99204a7498a16f366a14688f",
+     930
+    ],
+    [
+     "c709d227106fd6b2c5542e64",
+     782
+    ]
+   ],
+   "camera": {
+    "eye": [
+     -0.8314409875799416,
+     -1.6733620673511986,
+     2.564655508995056
+    ],
+    "aim": [
+     -0.6539735615253449,
+     -1.5892569422721865,
+     2.490280508995056
+    ],
+    "triangle": 1875,
+    "frontPixels": 5032,
+    "outside": false,
+    "outerDistanceM": 9.043869018554688
+   }
+  },
+  {
+   "index": 1714,
+   "geometry": "337affe0c351ea0e19bba68716114e7dd5b5c4b224cc298420456b2b344f03c4",
+   "owners": "b8a2850a3e2753ad53edca1427f081e0edd32ebfc7328bd31ab9e823fcd7a264",
+   "piece": "Outshut3",
+   "zone": "room",
+   "lod": 1,
+   "family": "c5cd64589a9c03a9976a1ad7",
+   "method": "box",
+   "faces": 12,
+   "probes": 5348,
+   "blockers": [
+    [
+     "4b5dea52c6ce2ec128c9daeb",
+     2042
+    ],
+    [
+     "99204a7498a16f366a14688f",
+     867
+    ],
+    [
+     "c709d227106fd6b2c5542e64",
+     753
+    ]
+   ],
+   "camera": {
+    "eye": [
+     0.9106972306478388,
+     -1.5076126339510072,
+     2.656213296254476
+    ],
+    "aim": [
+     0.8177192568778991,
+     -1.5415680408477785,
+     2.471004962921143
+    ],
+    "triangle": 2592,
+    "frontPixels": 855,
+    "outside": false,
+    "outerDistanceM": 8.933467864990234
+   }
+  },
+  {
+   "index": 1720,
+   "geometry": "6f3176c9ce691387089826b15b21605f420346b569d319ca5b242e28a0ad4b10",
+   "owners": "dd4eaa31e002be1e795ff2659392d28c16dafe4278710f7074d99051876c9a4b",
+   "piece": "RiverCabin",
+   "zone": "room",
+   "lod": 1,
+   "family": "bb6333551851f859a52fc422",
+   "method": "timber",
+   "faces": 12,
+   "probes": 5362,
+   "blockers": [
+    [
+     "78cc95aa560783b98ccea36e",
+     3600
+    ],
+    [
+     "c63ec0e36c139b93b266424a",
+     584
+    ],
+    [
+     "3b8b2eb3606137f13d88c74f",
+     399
+    ]
+   ],
+   "camera": {
+    "eye": [
+     -0.06287400079620634,
+     0.09065109641033389,
+     2.274027783870697
+    ],
+    "aim": [
+     0.13901288509368898,
+     0.048327407054603096,
+     2.313402783870697
+    ],
+    "triangle": 119,
+    "frontPixels": 3622,
+    "outside": false,
+    "outerDistanceM": 6.848076820373535
+   }
+  },
+  {
+   "index": 1725,
+   "geometry": "366b23a13fd44f13b09a611181d33494d4ec75cbfdfb0fe7c0dfb27fbb68df96",
+   "owners": "e9cd8bad86afaf253ac7b5e24a8f482565092c7f0c3b2c59ea3c3c651171ca2b",
+   "piece": "Shopfloor",
+   "zone": "room",
+   "lod": 0,
+   "family": "d09780967d96be0870374a3e",
+   "method": "beam",
+   "faces": 30,
+   "probes": 13419,
+   "blockers": [
+    [
+     "63e1462222519ffe49b382ff",
+     7428
+    ],
+    [
+     "610f62203622694ca3217e28",
+     3698
+    ],
+    [
+     "771b49641d37c3444b7e5047",
+     1957
+    ]
+   ],
+   "camera": {
+    "eye": [
+     -1.2308741384273747,
+     1.415148448405657,
+     4.244570053418477
+    ],
+    "aim": [
+     -1.2129859924316406,
+     1.4321892082691192,
+     4.453111720085144
+    ],
+    "triangle": 29739,
+    "frontPixels": 1450,
+    "outside": false,
+    "outerDistanceM": 14.75318717956543
+   }
+  },
+  {
+   "index": 1727,
+   "geometry": "263385606dfd5e2b5d1d8118b6a06d4297fce6b5c888b223306c1563aeffaa2f",
+   "owners": "6193107a3fefc491fb49224a15d1c02cb17fa1c1d420b65fc817c6616e4d9380",
+   "piece": "SmithyShop",
+   "zone": "room",
+   "lod": 0,
+   "family": "d3bc46dbd2c7188b93d0f685",
+   "method": "box",
+   "faces": 16,
+   "probes": 7161,
+   "blockers": [
+    [
+     "d14a3e747d6fdcbf1f4ecb6e",
+     4751
+    ],
+    [
+     "1b49623001a2f0b9bb5cb311",
+     2075
+    ],
+    [
+     "8e465d5b273b3502392e3736",
+     178
+    ]
+   ],
+   "camera": {
+    "eye": [
+     -3.487505874044219,
+     -0.04456848050853282,
+     3.272741158803304
+    ],
+    "aim": [
+     -3.457570028305054,
+     0.14041364043951035,
+     3.367532825469971
+    ],
+    "triangle": 46834,
+    "frontPixels": 2889,
+    "outside": false,
+    "outerDistanceM": 14.340538024902344
+   }
+  },
+  {
+   "index": 1728,
+   "geometry": "acd8fb0fd6f9ca5ec416ae9c10b34737e2ef9e1245b9053d1212880505ce2caf",
+   "owners": "99529b4f5d57c28c68aea582e0006eb0d9b866292e750db34d0ce511837983e8",
+   "piece": "SmithyShop",
+   "zone": "room",
+   "lod": 1,
+   "family": "8c2b624c5a18b7a8b0b1f4d4",
+   "method": "box",
+   "faces": 12,
+   "probes": 5348,
+   "blockers": [
+    [
+     "19d1aec393d0a1d8d301b317",
+     3064
+    ],
+    [
+     "f1d744daf20aba5f9226f63b",
+     1092
+    ],
+    [
+     "7d1bb6719b876bb1da30770d",
+     528
+    ]
+   ],
+   "camera": {
+    "eye": [
+     -3.1831578821008595,
+     -0.04497399176856545,
+     3.2492226918538414
+    ],
+    "aim": [
+     -3.1532220363616945,
+     0.14000812917947772,
+     3.344014358520508
+    ],
+    "triangle": 4888,
+    "frontPixels": 5675,
+    "outside": false,
+    "outerDistanceM": 14.363605499267578
+   }
+  },
+  {
+   "index": 1757,
+   "geometry": "633afcf96a46512c5391a949a70159f47f33b26300158c39c48ab4e04ca360d5",
+   "owners": "c33839207dde9de7ded4b5eb29c2962c6dceaef3a7a3aa3058560ab8d935a5ae",
+   "piece": "WatchToll",
+   "zone": "room",
+   "lod": 0,
+   "family": "a491ccfac89f1a8a7f733600",
+   "method": "box",
+   "faces": 5,
+   "probes": 2233,
+   "blockers": [
+    [
+     "7b716de5ebe2cede75569b79",
+     1943
+    ],
+    [
+     "aebf6a3e7787dab5920e37d1",
+     183
+    ],
+    [
+     "3a8e19442c3241a6bd2103a5",
+     106
+    ]
+   ],
+   "camera": {
+    "eye": [
+     -2.8051019901278944,
+     -0.623590444478008,
+     1.9648174460728964
+    ],
+    "aim": [
+     -2.6679885387420654,
+     -0.629260516166687,
+     1.8058591127395631
+    ],
+    "triangle": 18116,
+    "frontPixels": 150,
+    "outside": false,
+    "outerDistanceM": 12.178743362426758
+   }
+  }
+ ]
+}

@@ -1,0 +1,794 @@
+[
+ {
+  "key": "GuildBoard",
+  "lod": 0,
+  "profile": "game",
+  "triangles": 12325,
+  "before": "60edc8b953251e35898099c3eb33abcaafe1f63df79ed374c8442f67a2211f03",
+  "after": "60edc8b953251e35898099c3eb33abcaafe1f63df79ed374c8442f67a2211f03",
+  "oldOwner": "b06246f2d79aad0ce8e1690aafcf5cefa00c1dd1949800539f360bb681ef8a79",
+  "newOwner": "b06246f2d79aad0ce8e1690aafcf5cefa00c1dd1949800539f360bb681ef8a79",
+  "sockets": 7,
+  "hulls": 0
+ },
+ {
+  "key": "GuildBoard",
+  "lod": 1,
+  "profile": "game",
+  "triangles": 988,
+  "before": "03aa9b1e846f160ec94c90d7c7ded935171ad005280b1aab0a343c7436602710",
+  "after": "97e7eb4c82120ea3664faa5410105dc05bbbc1a023c98f032089774ad410b641",
+  "oldOwner": "f80c18e6beb98fa35eee8cf2247902a4533ee21fceb38b17c1e83c3df8a30bb0",
+  "newOwner": "f7a33d792bf89ca8ef9dc0339dd34716525e60018cb419be96850d90b8e902db",
+  "sockets": 7,
+  "hulls": 0,
+  "targetFaces": 192,
+  "oldVolume": -0.00045651360954385546,
+  "newVolume": 0.0004566778317320489,
+  "vertices": 96,
+  "beforeViews": [
+   [
+    0,
+    0,
+    252
+   ],
+   [
+    1,
+    0,
+    54
+   ],
+   [
+    2,
+    0,
+    51
+   ],
+   [
+    3,
+    0,
+    65
+   ],
+   [
+    4,
+    0,
+    117
+   ],
+   [
+    5,
+    0,
+    88
+   ],
+   [
+    6,
+    0,
+    139
+   ],
+   [
+    7,
+    0,
+    74
+   ],
+   [
+    8,
+    0,
+    102
+   ],
+   [
+    9,
+    0,
+    62
+   ]
+  ],
+  "afterViews": [
+   [
+    0,
+    252,
+    0
+   ],
+   [
+    1,
+    54,
+    0
+   ],
+   [
+    2,
+    51,
+    0
+   ],
+   [
+    3,
+    65,
+    0
+   ],
+   [
+    4,
+    117,
+    0
+   ],
+   [
+    5,
+    88,
+    0
+   ],
+   [
+    6,
+    139,
+    0
+   ],
+   [
+    7,
+    74,
+    0
+   ],
+   [
+    8,
+    102,
+    0
+   ],
+   [
+    9,
+    62,
+    0
+   ]
+  ]
+ },
+ {
+  "key": "Medallion",
+  "lod": 0,
+  "profile": "game",
+  "triangles": 12843,
+  "before": "b218ab20f7ac498f8b9ab16de77d4d3ed84723b01b57076220f63901c1683502",
+  "after": "b218ab20f7ac498f8b9ab16de77d4d3ed84723b01b57076220f63901c1683502",
+  "oldOwner": "73cab22afc5447503458df5bae5242dad41757c2e66d1ae4290d49560456ce65",
+  "newOwner": "73cab22afc5447503458df5bae5242dad41757c2e66d1ae4290d49560456ce65",
+  "sockets": 7,
+  "hulls": 0
+ },
+ {
+  "key": "Medallion",
+  "lod": 1,
+  "profile": "game",
+  "triangles": 736,
+  "before": "669fbf83413439ae093845e7ef72c1518bb498bc5db60985d103cf9f029806b8",
+  "after": "f1de98da24eb3db1184cb0229444593a35bc3167dccdcf9f0379821e0d046f6f",
+  "oldOwner": "31b8074c067f212d61c40478a74a7a92f47bf915069dd857d766c4bbb7d703ab",
+  "newOwner": "f9db7c89778d04b805db3417b59ee12a0256228fe44d9ec9d2b8fee2ef74810c",
+  "sockets": 7,
+  "hulls": 0,
+  "targetFaces": 192,
+  "oldVolume": -0.0004601055911467511,
+  "newVolume": 0.000459925555480414,
+  "vertices": 96,
+  "beforeViews": [
+   [
+    0,
+    0,
+    244
+   ],
+   [
+    1,
+    0,
+    53
+   ],
+   [
+    2,
+    0,
+    65
+   ],
+   [
+    3,
+    0,
+    52
+   ],
+   [
+    4,
+    0,
+    107
+   ],
+   [
+    5,
+    0,
+    85
+   ],
+   [
+    6,
+    0,
+    132
+   ],
+   [
+    7,
+    0,
+    61
+   ],
+   [
+    8,
+    0,
+    99
+   ],
+   [
+    9,
+    0,
+    59
+   ]
+  ],
+  "afterViews": [
+   [
+    0,
+    244,
+    0
+   ],
+   [
+    1,
+    53,
+    0
+   ],
+   [
+    2,
+    65,
+    0
+   ],
+   [
+    3,
+    52,
+    0
+   ],
+   [
+    4,
+    107,
+    0
+   ],
+   [
+    5,
+    85,
+    0
+   ],
+   [
+    6,
+    132,
+    0
+   ],
+   [
+    7,
+    61,
+    0
+   ],
+   [
+    8,
+    99,
+    0
+   ],
+   [
+    9,
+    59,
+    0
+   ]
+  ]
+ },
+ {
+  "key": "ReedSign",
+  "lod": 0,
+  "profile": "game",
+  "triangles": 9281,
+  "before": "15c815623ebee298d85480fd7a368ee4f113650446d483500ff8fe9bfe730a79",
+  "after": "15c815623ebee298d85480fd7a368ee4f113650446d483500ff8fe9bfe730a79",
+  "oldOwner": "ab15131d45c1c5224362ac1fb0eb3e3c42d5a90c10edea52c66423a3669edf8b",
+  "newOwner": "ab15131d45c1c5224362ac1fb0eb3e3c42d5a90c10edea52c66423a3669edf8b",
+  "sockets": 7,
+  "hulls": 0
+ },
+ {
+  "key": "ReedSign",
+  "lod": 1,
+  "profile": "game",
+  "triangles": 748,
+  "before": "66d7cc0a8c64a1323a4351db81f7ce56992726fa5fa4c60692ba4371a9c7d102",
+  "after": "eb01456601d5491c750bc30b8a917ded670e391ab3f5b6e16832d1da17871b58",
+  "oldOwner": "c7306df7f8e1b5f677baffee00495ed44ca372e870bcd8d9c1436d4f0ca1dbb7",
+  "newOwner": "721386a37557ad353c086262b2cec5a616f9a20f4594752ebf3c4df92645f324",
+  "sockets": 7,
+  "hulls": 0,
+  "targetFaces": 192,
+  "oldVolume": -0.00045783225233971355,
+  "newVolume": 0.0004576652079540604,
+  "vertices": 96,
+  "beforeViews": [
+   [
+    0,
+    0,
+    228
+   ],
+   [
+    1,
+    0,
+    56
+   ],
+   [
+    2,
+    0,
+    58
+   ],
+   [
+    3,
+    0,
+    53
+   ],
+   [
+    4,
+    0,
+    105
+   ],
+   [
+    5,
+    0,
+    86
+   ],
+   [
+    6,
+    0,
+    127
+   ],
+   [
+    7,
+    0,
+    64
+   ],
+   [
+    8,
+    0,
+    85
+   ],
+   [
+    9,
+    0,
+    58
+   ]
+  ],
+  "afterViews": [
+   [
+    0,
+    228,
+    0
+   ],
+   [
+    1,
+    57,
+    0
+   ],
+   [
+    2,
+    58,
+    0
+   ],
+   [
+    3,
+    53,
+    0
+   ],
+   [
+    4,
+    105,
+    0
+   ],
+   [
+    5,
+    87,
+    0
+   ],
+   [
+    6,
+    127,
+    0
+   ],
+   [
+    7,
+    64,
+    0
+   ],
+   [
+    8,
+    85,
+    0
+   ],
+   [
+    9,
+    58,
+    0
+   ]
+  ]
+ },
+ {
+  "key": "GuildBoard",
+  "lod": 0,
+  "profile": "source",
+  "triangles": 29285,
+  "before": "6094ae00e16e01e1a059d2b3abf72296efedf7c4647749c1f6ec9096d02dce5a",
+  "after": "6094ae00e16e01e1a059d2b3abf72296efedf7c4647749c1f6ec9096d02dce5a",
+  "oldOwner": "e316997fa76e5dad9961e96ce2ff9aa8338e5f822d80eddcef1eb59ef4e11010",
+  "newOwner": "e316997fa76e5dad9961e96ce2ff9aa8338e5f822d80eddcef1eb59ef4e11010",
+  "sockets": 7,
+  "hulls": 0
+ },
+ {
+  "key": "GuildBoard",
+  "lod": 1,
+  "profile": "source",
+  "triangles": 988,
+  "before": "03aa9b1e846f160ec94c90d7c7ded935171ad005280b1aab0a343c7436602710",
+  "after": "97e7eb4c82120ea3664faa5410105dc05bbbc1a023c98f032089774ad410b641",
+  "oldOwner": "f80c18e6beb98fa35eee8cf2247902a4533ee21fceb38b17c1e83c3df8a30bb0",
+  "newOwner": "f7a33d792bf89ca8ef9dc0339dd34716525e60018cb419be96850d90b8e902db",
+  "sockets": 7,
+  "hulls": 0,
+  "targetFaces": 192,
+  "oldVolume": -0.00045651360954385546,
+  "newVolume": 0.0004566778317320489,
+  "vertices": 96,
+  "beforeViews": [
+   [
+    0,
+    0,
+    252
+   ],
+   [
+    1,
+    0,
+    54
+   ],
+   [
+    2,
+    0,
+    51
+   ],
+   [
+    3,
+    0,
+    65
+   ],
+   [
+    4,
+    0,
+    117
+   ],
+   [
+    5,
+    0,
+    88
+   ],
+   [
+    6,
+    0,
+    139
+   ],
+   [
+    7,
+    0,
+    74
+   ],
+   [
+    8,
+    0,
+    102
+   ],
+   [
+    9,
+    0,
+    62
+   ]
+  ],
+  "afterViews": [
+   [
+    0,
+    252,
+    0
+   ],
+   [
+    1,
+    54,
+    0
+   ],
+   [
+    2,
+    51,
+    0
+   ],
+   [
+    3,
+    65,
+    0
+   ],
+   [
+    4,
+    117,
+    0
+   ],
+   [
+    5,
+    88,
+    0
+   ],
+   [
+    6,
+    139,
+    0
+   ],
+   [
+    7,
+    74,
+    0
+   ],
+   [
+    8,
+    102,
+    0
+   ],
+   [
+    9,
+    62,
+    0
+   ]
+  ]
+ },
+ {
+  "key": "Medallion",
+  "lod": 0,
+  "profile": "source",
+  "triangles": 28295,
+  "before": "a0a25d6f3c21c9be6f4e56108b851a1c9795e4b059211c7bcb86d2fccfb7a769",
+  "after": "a0a25d6f3c21c9be6f4e56108b851a1c9795e4b059211c7bcb86d2fccfb7a769",
+  "oldOwner": "376fe32af4866361ad0f30be2512a285a84c74c76a5d08194acb1161374a0135",
+  "newOwner": "376fe32af4866361ad0f30be2512a285a84c74c76a5d08194acb1161374a0135",
+  "sockets": 7,
+  "hulls": 0
+ },
+ {
+  "key": "Medallion",
+  "lod": 1,
+  "profile": "source",
+  "triangles": 736,
+  "before": "669fbf83413439ae093845e7ef72c1518bb498bc5db60985d103cf9f029806b8",
+  "after": "f1de98da24eb3db1184cb0229444593a35bc3167dccdcf9f0379821e0d046f6f",
+  "oldOwner": "31b8074c067f212d61c40478a74a7a92f47bf915069dd857d766c4bbb7d703ab",
+  "newOwner": "f9db7c89778d04b805db3417b59ee12a0256228fe44d9ec9d2b8fee2ef74810c",
+  "sockets": 7,
+  "hulls": 0,
+  "targetFaces": 192,
+  "oldVolume": -0.0004601055911467511,
+  "newVolume": 0.000459925555480414,
+  "vertices": 96,
+  "beforeViews": [
+   [
+    0,
+    0,
+    244
+   ],
+   [
+    1,
+    0,
+    53
+   ],
+   [
+    2,
+    0,
+    65
+   ],
+   [
+    3,
+    0,
+    52
+   ],
+   [
+    4,
+    0,
+    107
+   ],
+   [
+    5,
+    0,
+    85
+   ],
+   [
+    6,
+    0,
+    132
+   ],
+   [
+    7,
+    0,
+    61
+   ],
+   [
+    8,
+    0,
+    99
+   ],
+   [
+    9,
+    0,
+    59
+   ]
+  ],
+  "afterViews": [
+   [
+    0,
+    244,
+    0
+   ],
+   [
+    1,
+    53,
+    0
+   ],
+   [
+    2,
+    65,
+    0
+   ],
+   [
+    3,
+    52,
+    0
+   ],
+   [
+    4,
+    107,
+    0
+   ],
+   [
+    5,
+    85,
+    0
+   ],
+   [
+    6,
+    132,
+    0
+   ],
+   [
+    7,
+    61,
+    0
+   ],
+   [
+    8,
+    99,
+    0
+   ],
+   [
+    9,
+    59,
+    0
+   ]
+  ]
+ },
+ {
+  "key": "ReedSign",
+  "lod": 0,
+  "profile": "source",
+  "triangles": 23366,
+  "before": "d33f23c5dbcdb66d2bcad9a4ee1cae2d80eff113b2b4bd280b9c15fa6231237f",
+  "after": "d33f23c5dbcdb66d2bcad9a4ee1cae2d80eff113b2b4bd280b9c15fa6231237f",
+  "oldOwner": "867c92de378b726537d688a08d703ae41058752c0917a08339d2821d5b96958c",
+  "newOwner": "867c92de378b726537d688a08d703ae41058752c0917a08339d2821d5b96958c",
+  "sockets": 7,
+  "hulls": 0
+ },
+ {
+  "key": "ReedSign",
+  "lod": 1,
+  "profile": "source",
+  "triangles": 748,
+  "before": "66d7cc0a8c64a1323a4351db81f7ce56992726fa5fa4c60692ba4371a9c7d102",
+  "after": "eb01456601d5491c750bc30b8a917ded670e391ab3f5b6e16832d1da17871b58",
+  "oldOwner": "c7306df7f8e1b5f677baffee00495ed44ca372e870bcd8d9c1436d4f0ca1dbb7",
+  "newOwner": "721386a37557ad353c086262b2cec5a616f9a20f4594752ebf3c4df92645f324",
+  "sockets": 7,
+  "hulls": 0,
+  "targetFaces": 192,
+  "oldVolume": -0.00045783225233971355,
+  "newVolume": 0.0004576652079540604,
+  "vertices": 96,
+  "beforeViews": [
+   [
+    0,
+    0,
+    228
+   ],
+   [
+    1,
+    0,
+    56
+   ],
+   [
+    2,
+    0,
+    58
+   ],
+   [
+    3,
+    0,
+    53
+   ],
+   [
+    4,
+    0,
+    105
+   ],
+   [
+    5,
+    0,
+    86
+   ],
+   [
+    6,
+    0,
+    127
+   ],
+   [
+    7,
+    0,
+    64
+   ],
+   [
+    8,
+    0,
+    85
+   ],
+   [
+    9,
+    0,
+    58
+   ]
+  ],
+  "afterViews": [
+   [
+    0,
+    228,
+    0
+   ],
+   [
+    1,
+    57,
+    0
+   ],
+   [
+    2,
+    58,
+    0
+   ],
+   [
+    3,
+    53,
+    0
+   ],
+   [
+    4,
+    105,
+    0
+   ],
+   [
+    5,
+    87,
+    0
+   ],
+   [
+    6,
+    127,
+    0
+   ],
+   [
+    7,
+    64,
+    0
+   ],
+   [
+    8,
+    85,
+    0
+   ],
+   [
+    9,
+    58,
+    0
+   ]
+  ]
+ }
+]

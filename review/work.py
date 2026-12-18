@@ -35,6 +35,42 @@ def receipt(record):
     """Freeze the actual reviewed revision. Rechecks are separate from attainment."""
     return hashlib.sha256(json.dumps(record,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 
+def attach(root,row,file):
+    """Keep every observation reproducible even if a later run reuses a basename."""
+    root=Path(root).resolve()
+    name=row['id']
+    need(re.fullmatch(r'L[123]-[0-9]{2,}',name),'Invalid work ID')
+    src=Path(file)
+    need(re.fullmatch(r'[A-Za-z0-9_-][A-Za-z0-9._-]*',src.name),'Unsafe observation name')
+    data=src.read_bytes()
+    digest=hashlib.sha256(data).hexdigest()
+    dest=root/'Review'/'Physical'/name/(digest+'-'+src.name)
+    need(dest.resolve().is_relative_to(root) and not dest.is_symlink(),'Invalid evidence path')
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    with NamedTemporaryFile(dir=dest.parent,delete=False) as stream:
+        stream.write(data)
+    try:
+        try:os.link(stream.name,dest)
+        except FileExistsError:need(dest.read_bytes()==data,'Damaged evidence file')
+    finally:
+        Path(stream.name).unlink()
+    return str(dest.relative_to(root))
+
+def check_archive(root,doc):
+    """Audit historical evidence independently of current source revisions."""
+    root=Path(root).resolve()
+    checked=set()
+    for row in doc['items']:
+        for rec in [row.get('milestone',{}),row.get('proof',{}),*row.get('replays',[]),*row.get('reviewHistory',[])]:
+            for rel,digest in rec.get('evidence',{}).items():
+                if (rel,digest) in checked:continue
+                p=(root/rel).resolve()
+                need(p.is_relative_to(root) and p.is_file(),'Missing evidence '+rel)
+                with p.open('rb') as stream:
+                    need(hashlib.file_digest(stream,'sha256').hexdigest()==digest,'Changed evidence '+rel)
+                checked.add((rel,digest))
+    return len(checked)
+
 def record(root,source,review):
     """Record a human or agent's explicit review. Never invoke on a rebuild."""
     from copy import deepcopy
@@ -177,7 +213,12 @@ if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--item');cli.add_argument('--publish',action='store_true')
     cli.add_argument('--level',type=int,choices=(1,2,3))
+    cli.add_argument('--audit-archive',action='store_true')
     args=cli.parse_args()
+    if args.audit_archive:
+        count=check_archive(Path.cwd(),json.loads(Path('plans/work.json').read_bytes()))
+        print(count,'evidence files verified')
+        raise SystemExit
     doc=publish(Path.cwd(),write=args.publish)
     if args.item:
         src=json.loads(Path('plans/work.json').read_bytes())

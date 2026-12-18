@@ -1,0 +1,14 @@
+Coaster 0 {'oak': 3212, 'drift': 4505, 'iron': 17280, 'endgrain': 1433, 'cedar': 3676, 'redcedar': 192, 'bronze': 8410, 'cord': 5264}
+0 back 34435 5612 drift incidence 0.43891293 uv 1.8394972e-05 0.9879465 [[3.06175 2.1488  1.34923]
+ [3.07777 2.11094 1.80974]
+ [3.06845 2.14793 1.80935]]
+64-bit exact [(6518, 'drift', np.float64(52.8272312), np.float64(-0.1073314), np.float64(0.8454154), np.float64(0.0476862)), (2801, 'oak', np.float64(53.0231155), np.float64(-0.5079712), np.float64(0.3185556), np.float64(0.0250379)), (30165, 'redcedar', np.float64(54.6752798), np.float64(-0.2456858), np.float64(0.0729007), np.float64(0.8175561))]
+-1e-07 (6518, 'drift', np.float64(52.8272312), np.float64(-0.1073314), np.float64(0.8454136), np.float64(0.0476879))
+1e-07 (5609, 'drift', np.float64(50.0205583), np.float64(-0.0002879), np.float64(0.0049699), np.float64(0.988057))
+Coaster 1 {'oak': 488, 'drift': 744, 'endgrain': 604, 'cedar': 384, 'redcedar': 104, 'bronze': 480}
+1 back 60789 2118 cedar incidence 0.14068049 uv 0.084165245 0.9158284 [[1.46795 2.33096 1.60675]
+ [1.47007 2.456   1.60796]
+ [2.93525 2.42262 1.61094]]
+64-bit exact [(2121, 'cedar', np.float64(49.8364667), np.float64(-0.1707087), np.float64(3e-07), np.float64(0.9158642)), (2118, 'cedar', np.float64(49.836467), np.float64(0.0257845), np.float64(0.0841332), np.float64(0.9158646)), (853, 'drift', np.float64(49.8514673), np.float64(-0.280888), np.float64(0.7276246), np.float64(0.187884))]
+-1e-07 (2121, 'cedar', np.float64(49.8364666), np.float64(-0.1707087), np.float64(6e-07), np.float64(0.9158606))
+1e-07 (2121, 'cedar', np.float64(49.8364669), np.float64(-0.1707087), np.float64(1e-07), np.float64(0.9158679))

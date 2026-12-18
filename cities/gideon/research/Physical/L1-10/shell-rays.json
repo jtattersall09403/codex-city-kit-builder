@@ -1,0 +1,457 @@
+[
+ {
+  "profile": "game",
+  "lod": 0,
+  "before": "8b0acaf2b3afca29d399b6aa8e7b63f5b152d66b12af801d7a3ef621f50e39d9",
+  "after": "b6ad1fbaf142a5e834c89de62de10f1e7bccd87200d17124fa540ebd86852676",
+  "changes": {
+   "basalt": 143,
+   "patina": 224,
+   "freestone": 32,
+   "worn": 124,
+   "leaf": 44,
+   "moss": 1
+  },
+  "beforeReduction": {
+   "shells": 373,
+   "shellFaces": 13264,
+   "candidates": 2957,
+   "separated": 2114,
+   "buried": 1419,
+   "faces": 195958,
+   "margin": 0.00025,
+   "perMaterial": {
+    "basalt": 278,
+    "patina": 20,
+    "ivory": 838,
+    "freestone": 0,
+    "worn": 0,
+    "leaf": 279,
+    "moss": 4
+   }
+  },
+  "afterReduction": {
+   "shells": 410,
+   "shellFaces": 13940,
+   "candidates": 3214,
+   "separated": 2320,
+   "buried": 1607,
+   "faces": 195578,
+   "margin": 0.00025,
+   "perMaterial": {
+    "basalt": 421,
+    "patina": 20,
+    "ivory": 838,
+    "freestone": 0,
+    "worn": 0,
+    "leaf": 323,
+    "moss": 5
+   }
+  },
+  "totals": {
+   "rays": 1183744,
+   "contacts": 178808,
+   "changedCoverage": 0,
+   "changedMaterials": 0,
+   "overQuarterMM": 0,
+   "maxDepthMM": 0.041961669921875
+  },
+  "probes": [
+   {
+    "rays": 262144,
+    "contacts": 82334,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 0.0,
+    "overQuarterMM": 0
+   },
+   {
+    "rays": 76800,
+    "contacts": 5299,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 0.0,
+    "overQuarterMM": 0
+   },
+   {
+    "rays": 76800,
+    "contacts": 7885,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 0.0,
+    "overQuarterMM": 0
+   },
+   {
+    "rays": 76800,
+    "contacts": 9263,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 0.0,
+    "overQuarterMM": 0
+   },
+   {
+    "rays": 76800,
+    "contacts": 4776,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 0.0,
+    "overQuarterMM": 0
+   },
+   {
+    "rays": 76800,
+    "contacts": 5647,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 0.0,
+    "overQuarterMM": 0
+   },
+   {
+    "rays": 76800,
+    "contacts": 10661,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 0.0,
+    "overQuarterMM": 0
+   },
+   {
+    "rays": 76800,
+    "contacts": 7118,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 0.0,
+    "overQuarterMM": 0
+   },
+   {
+    "rays": 76800,
+    "contacts": 3804,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 0.0,
+    "overQuarterMM": 0
+   },
+   {
+    "rays": 76800,
+    "contacts": 3965,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 0.041961669921875,
+    "overQuarterMM": 0
+   },
+   {
+    "rays": 76800,
+    "contacts": 7620,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 0.0,
+    "overQuarterMM": 0
+   },
+   {
+    "rays": 76800,
+    "contacts": 15207,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 0.0,
+    "overQuarterMM": 0
+   },
+   {
+    "rays": 76800,
+    "contacts": 15229,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 0.0,
+    "overQuarterMM": 0
+   }
+  ]
+ },
+ {
+  "profile": "game",
+  "lod": 1,
+  "before": "596af10f24abe69ec2b31c5a28a806c309caa1ee29e9d324cd27a0793b60e78e",
+  "after": "219e6eca77bbcaa248919cbb4e15afb975e36ed62b44db3cd763eeb0ce3b5dc5",
+  "changes": {
+   "patina": 224,
+   "freestone": 32,
+   "worn": 124
+  },
+  "beforeReduction": {},
+  "afterReduction": {},
+  "totals": {
+   "rays": 1183744,
+   "contacts": 179512,
+   "changedCoverage": 0,
+   "changedMaterials": 0,
+   "overQuarterMM": 0,
+   "maxDepthMM": 0.0
+  },
+  "probes": [
+   {
+    "rays": 262144,
+    "contacts": 82425,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 0.0,
+    "overQuarterMM": 0
+   },
+   {
+    "rays": 76800,
+    "contacts": 5361,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 0.0,
+    "overQuarterMM": 0
+   },
+   {
+    "rays": 76800,
+    "contacts": 7974,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 0.0,
+    "overQuarterMM": 0
+   },
+   {
+    "rays": 76800,
+    "contacts": 9326,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 0.0,
+    "overQuarterMM": 0
+   },
+   {
+    "rays": 76800,
+    "contacts": 4849,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 0.0,
+    "overQuarterMM": 0
+   },
+   {
+    "rays": 76800,
+    "contacts": 5687,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 0.0,
+    "overQuarterMM": 0
+   },
+   {
+    "rays": 76800,
+    "contacts": 10793,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 0.0,
+    "overQuarterMM": 0
+   },
+   {
+    "rays": 76800,
+    "contacts": 7191,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 0.0,
+    "overQuarterMM": 0
+   },
+   {
+    "rays": 76800,
+    "contacts": 3834,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 0.0,
+    "overQuarterMM": 0
+   },
+   {
+    "rays": 76800,
+    "contacts": 4018,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 0.0,
+    "overQuarterMM": 0
+   },
+   {
+    "rays": 76800,
+    "contacts": 7685,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 0.0,
+    "overQuarterMM": 0
+   },
+   {
+    "rays": 76800,
+    "contacts": 15163,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 0.0,
+    "overQuarterMM": 0
+   },
+   {
+    "rays": 76800,
+    "contacts": 15206,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 0.0,
+    "overQuarterMM": 0
+   }
+  ]
+ },
+ {
+  "profile": "source",
+  "lod": 0,
+  "before": "75763948f597e8774724d446052913c394bf7395dcb4dcf6a2b5a8ab7aab5769",
+  "after": "97f08142a1e51d084ceeaf7240de5e740aae32c5a7d231d21c61272e251c1cce",
+  "changes": {
+   "basalt": 2522,
+   "patina": 628,
+   "freestone": 84,
+   "worn": 328,
+   "leaf": 46,
+   "moss": 1
+  },
+  "beforeReduction": {
+   "shells": 373,
+   "shellFaces": 131444,
+   "candidates": 49200,
+   "separated": 39533,
+   "buried": 30067,
+   "faces": 316874,
+   "margin": 0.00025,
+   "perMaterial": {
+    "basalt": 28931,
+    "patina": 16,
+    "ivory": 836,
+    "freestone": 0,
+    "worn": 0,
+    "leaf": 281,
+    "moss": 3
+   }
+  },
+  "afterReduction": {
+   "shells": 410,
+   "shellFaces": 132700,
+   "candidates": 53416,
+   "separated": 42636,
+   "buried": 32636,
+   "faces": 315834,
+   "margin": 0.00025,
+   "perMaterial": {
+    "basalt": 31453,
+    "patina": 16,
+    "ivory": 836,
+    "freestone": 0,
+    "worn": 0,
+    "leaf": 327,
+    "moss": 4
+   }
+  },
+  "totals": {
+   "rays": 1183744,
+   "contacts": 178896,
+   "changedCoverage": 0,
+   "changedMaterials": 1,
+   "overQuarterMM": 5034,
+   "maxDepthMM": 11.95526123046875
+  },
+  "probes": [
+   {
+    "rays": 262144,
+    "contacts": 82439,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 3.6661624908447266,
+    "overQuarterMM": 2193
+   },
+   {
+    "rays": 76800,
+    "contacts": 5304,
+    "changedCoverage": 0,
+    "changedMaterials": 1,
+    "maxDepthMM": 11.6424560546875,
+    "overQuarterMM": 174
+   },
+   {
+    "rays": 76800,
+    "contacts": 7880,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 4.016876220703125,
+    "overQuarterMM": 266
+   },
+   {
+    "rays": 76800,
+    "contacts": 9260,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 5.260467529296875,
+    "overQuarterMM": 303
+   },
+   {
+    "rays": 76800,
+    "contacts": 4774,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 9.6435546875,
+    "overQuarterMM": 155
+   },
+   {
+    "rays": 76800,
+    "contacts": 5649,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 11.95526123046875,
+    "overQuarterMM": 166
+   },
+   {
+    "rays": 76800,
+    "contacts": 10663,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 5.2947998046875,
+    "overQuarterMM": 298
+   },
+   {
+    "rays": 76800,
+    "contacts": 7118,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 4.99725341796875,
+    "overQuarterMM": 190
+   },
+   {
+    "rays": 76800,
+    "contacts": 3804,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 9.98687744140625,
+    "overQuarterMM": 99
+   },
+   {
+    "rays": 76800,
+    "contacts": 3965,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 9.937286376953125,
+    "overQuarterMM": 114
+   },
+   {
+    "rays": 76800,
+    "contacts": 7617,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 4.436492919921875,
+    "overQuarterMM": 228
+   },
+   {
+    "rays": 76800,
+    "contacts": 15204,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 3.082275390625,
+    "overQuarterMM": 401
+   },
+   {
+    "rays": 76800,
+    "contacts": 15219,
+    "changedCoverage": 0,
+    "changedMaterials": 0,
+    "maxDepthMM": 2.994537353515625,
+    "overQuarterMM": 447
+   }
+  ]
+ }
+]

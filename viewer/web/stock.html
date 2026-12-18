@@ -4,24 +4,45 @@
 <style>
 :root{color-scheme:dark;--ink:#edebde;--faint:#a4afa9;--rule:#374341;--accent:#edca89}
 *{box-sizing:border-box}body{margin:0 auto;max-width:1680px;padding:0 4vw 6rem;background:#111817;color:var(--ink);font:15px/1.5 system-ui}header{padding:1.4rem 0;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}h1,h2{font:normal 2.8rem Georgia,serif;margin:1.3rem 0 .4rem}h2{font-size:1.4rem;margin:.5rem 0}p{max-width:70ch;color:var(--faint)}small,.tag,header{color:var(--accent);letter-spacing:.1em;font-size:.76rem;text-transform:uppercase}aside{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:1.6rem 0}input,select{font:inherit;max-width:100%;background:#202926;border:1px solid #43514b;color:inherit;border-radius:4px;padding:.6rem}input{width:20rem}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr));gap:1.8rem 1.4rem}article{max-width:960px;border-top:1px solid var(--rule);padding-top:1rem}img{width:100%;height:auto;display:block;background:#242929;margin:.9rem 0 .65rem}summary{cursor:pointer;color:#c2ccc8}details{font-size:.86rem;margin:.3rem 0 0;overflow-wrap:anywhere}#tally{margin-left:auto;font-variant-numeric:tabular-nums}.muted{color:var(--faint)}code{font-size:.82rem;color:#c0cfc7}article:target{border-color:#ffdc85}b{font-weight:500;color:var(--ink)}@media(max-width:700px){h1{font-size:2rem}aside>*{flex:auto}body{padding:0 15px 4rem}}
+
+#coverage{margin:1.1rem 0 1.8rem;padding:1rem 1.25rem;border-left:3px solid #e5bd76;background:#182421}
+#coverage p{max-width:89ch;font-size:14px;margin:.8rem 0 0;color:#bcc7bd}
+#coverage div{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:12px}
+#coverage strong{display:block;font-size:23px;color:#edca89;font-variant-numeric:tabular-nums}
+.sample{padding:.25rem 0;font-size:13px;color:#bdd1c6;font-variant-numeric:tabular-nums}
 </style></head><body>
 <header><a href="work.html?item=L1-16">‹ Physical review</a><span>Gideon &nbsp; / &nbsp; construction studies</span><a href="materials.html">Material register ↗</a></header>
 <h1>Grey form &amp; surface finish</h1>
 <p id="context">Loading paired views…</p>
 <p>Each pair shows isolated game geometry at one camera. The left half shows grey relief and the right half uses native surface maps. The camera can be inside a joint. Open the image to inspect the full capture.</p>
+<section id="coverage" hidden></section>
 <aside><input id="q" type="search" placeholder="Find a piece, method or material" aria-label="Search"><select id="zone" aria-label="Setting"><option value="">Both settings</option><option value="exterior">Exterior</option><option value="room">Interior</option></select>
 <select id="mode" aria-label="Focus"><option value="">All views</option><option value="low">Low coverage</option><option value="mask">Leaf cards</option><option value="reverse">Reverse faces</option><option value="far">Distant</option></select>
-<select id="order" aria-label="Order"><option value="name">By method</option><option value="count">Most placements</option><option value="pixels">Fewest target pixels</option></select><span id="tally" aria-live="polite"></span></aside>
+<select id="order" aria-label="Order"><option value="name">By method</option><option value="count">Most placements</option><option value="gaps">Most variants unseen</option><option value="pixels">Fewest target pixels</option></select><span id="tally" aria-live="polite"></span></aside>
 <main></main>
 <script>
 const el=id=>document.getElementById(id)
 const rows=document.querySelector("main")
-let data=[]
+let data=[],audit
+const num=n=>n.toLocaleString('en-GB')
+function coverage(c){
+ if(!c)return
+ const panel=el('coverage')
+ const row=item('div','')
+ for(const [k,label] of [['groups','Variant pairs'],['front','Front sampled'],['noFront','No front sample'],['reverseOrbitOnly','Back only in orbit'],['rendered','Seen in renders']]){
+  const a=item('span',label)
+  a.prepend(item('strong',num(c.totals[k])))
+  row.append(a)
+ }
+ panel.append(row,item('p','Counts cover the complete frozen scan. Each pair matches a construction family with one scaled near or distant piece. The probes include isolated orbit views and close approaches that can enter a joint. A single front pixel counts. The orbit can miss surfaces that appear in close views. Approval requires separate visual review.'))
+ if(!c.sameLensImplementation)panel.append(item('p','Close views used a revised ray offset through foliage. Compare masked surfaces again with the same lens before accepting them.'))
+ panel.hidden=false
+}
 function item(type,txt,cls){const elem=document.createElement(type);elem.textContent=txt;if(cls)elem.className=cls;return elem}
 function render(){
  const q=el('q').value.toLowerCase().trim(),m=el('mode').value,z=el('zone').value,o=el('order').value
  const selected=data.filter(x=>(!z||z===x.zone)&&[x.key,x.op,x.family,...x.maps].join(' ').toLowerCase().includes(q)&&(!m||({low:x.pixels<128,mask:x.alpha,reverse:x.reverse>0,far:x.lod})[m]))
- selected.sort((a,b)=>o==='count'?b.copies-a.copies:o==='pixels'?a.pixels-b.pixels:a.op.localeCompare(b.op))
+ selected.sort((a,b)=>o==='gaps'?(audit?.method[b.op]?.noFront||0)-(audit?.method[a.op]?.noFront||0):o==='count'?b.copies-a.copies:o==='pixels'?a.pixels-b.pixels:a.op.localeCompare(b.op))
  el('tally').textContent=selected.length+' of '+data.length+' views'
  rows.replaceChildren()
  for(const x of selected){
@@ -30,6 +51,8 @@ function render(){
   const a=item('a','');a.href='stock/'+x.image
   const img=new Image();img.width=x.width*2;img.height=x.height;img.alt=x.key+' · '+x.op;img.loading='lazy';img.src=a.href;a.append(img)
   card.append(a,item('span',x.pixels.toLocaleString()+' front pixels   ·   '+x.copies+' placement'+(x.copies===1?'':'s')+'   ·   '+x.maps.join(', '),'muted'))
+  const c=audit?.method[x.op]
+  if(c)card.append(item('div',num(c.front)+' of '+num(c.groups)+' variants sampled across this method  ·  '+num(c.noFront)+' unseen','sample'))
   const d=item('details','')
   d.append(item('summary','Camera and coverage'),item('p',x.lens+' mm lens   ·   '+x.distance+' m from target   ·   '+x.reverse+' opaque reverse pixels   ·   '+x.maskBack+' leaf backs'),item('code','Family '+x.family+'   /   Geometry '+x.geometry))
   card.append(d);rows.append(card)
@@ -38,6 +61,8 @@ function render(){
 for(const id of ['q','zone','mode','order'])el(id).addEventListener('input',render)
 fetch('stock/index.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
  data=d.records
+ audit=d.coverage
+ coverage(audit)
  el('context').textContent='Frozen trial '+d.snapshot.slice(0,9)+' covers '+d.methods+' construction methods in this sample. The views are for inspection. They do not establish approval, installed visibility or Skyrim performance.'
  render()
 }).catch(()=>el('context').textContent='This build has no published gallery. See the physical review for the current evidence.')

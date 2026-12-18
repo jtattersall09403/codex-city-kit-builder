@@ -1,0 +1,75 @@
+{
+  "writer": "5e510a9acd167569dfdce301f3447dff3b86ec0752219cb5057d59fb64b969b4",
+  "originalNear": {
+    "key": "Slip",
+    "nif": "4290c603165c7d6160bd81a914b650f0305ca97fc15723072837b6b1c8b6d289",
+    "size": 418138,
+    "triangles": 13544,
+    "vertices": 11869,
+    "groups": {
+      "drift": 1166,
+      "endgrain": 393,
+      "oak": 96,
+      "iron": 34,
+      "cord": 11855
+    },
+    "shapes": 5,
+    "collisionTriangles": 180,
+    "minimumHalfArea": 3.3834949135780334e-06,
+    "attachments": "e6ba6c1a46055e3dcd82dcb3bda1aa0abeaa4b045e31ab8841b24f70925c23c9",
+    "triangleBuffer": "f364999e2083f49b79830cc14f76b4bd9ddbbccdb85cee1fcf1032c38a9f7695"
+  },
+  "originalFar": {
+    "key": "Slip",
+    "nif": "50d1d43b62a49953a98a31cbad4e32599306872c850d2110ce8a2c657ba90d22",
+    "size": 53738,
+    "triangles": 656,
+    "vertices": 1718,
+    "groups": {
+      "drift": 408,
+      "endgrain": 128,
+      "oak": 96,
+      "iron": 24
+    },
+    "shapes": 4,
+    "collisionTriangles": 0,
+    "minimumHalfArea": 0.0007830262184143066,
+    "attachments": "e6ba6c1a46055e3dcd82dcb3bda1aa0abeaa4b045e31ab8841b24f70925c23c9",
+    "triangleBuffer": "0a4bcb17c3fd6c72a69cba76bb0a802b335d4dfd29ba578db8f981798264ade8"
+  },
+  "seatedNear": {
+    "key": "Slip",
+    "nif": "ebd6d07c7b4253971a4ad321fc0b34fd3548181f057b04389ab5aadfd0466713",
+    "size": 218359,
+    "triangles": 5059,
+    "vertices": 6565,
+    "groups": {
+      "drift": 1151,
+      "endgrain": 398,
+      "oak": 96,
+      "cord": 3414
+    },
+    "shapes": 4,
+    "collisionTriangles": 180,
+    "minimumHalfArea": 1.7717480659484863e-05,
+    "attachments": "e6ba6c1a46055e3dcd82dcb3bda1aa0abeaa4b045e31ab8841b24f70925c23c9",
+    "triangleBuffer": "2f1a2401a2803069def58054c32c9f3003d8f0d831599b00c548811c9ab39974"
+  },
+  "seatedFar": {
+    "key": "Slip",
+    "nif": "8ed6decc3f9b47f14e5a74d65867a4e4265c9d1597d1a6c519d3a8776cbb541e",
+    "size": 51333,
+    "triangles": 632,
+    "vertices": 1650,
+    "groups": {
+      "drift": 408,
+      "endgrain": 128,
+      "oak": 96
+    },
+    "shapes": 3,
+    "collisionTriangles": 0,
+    "minimumHalfArea": 0.0007830262184143066,
+    "attachments": "e6ba6c1a46055e3dcd82dcb3bda1aa0abeaa4b045e31ab8841b24f70925c23c9",
+    "triangleBuffer": "e1b3fb35d23fbe56b9094418c524eab59e1b09457cd359b14f444ae5908ab3a0"
+  }
+}

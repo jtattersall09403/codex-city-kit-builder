@@ -1,0 +1,37 @@
+{
+  "sources": {
+    "/workspace/scratch/scan158/game.db": "7c69796b3456105a50cfce713d27415b94a75b29a143df87b5c717358e228206",
+    "/workspace/scratch/scan158/triage/targets.jsonl.gz": "41cb9fa7455ed7682553289c1452b39da8d0e795878f976764dc4d82f179e239"
+  },
+  "scope": "Every zero orbit, focus and render row in selected methods. Near game profile. 23 replayed keys plus the Terrace context. Each subject passed mesh, owner, family, scale and geometry digest checks against game.db.",
+  "id": "Decimal variantIndex, colon, 24 hexadecimal family characters. Same IDs in rows.csv and JSONL files. Triangle is zero-based within all scaled render triangles of the given carrier in packed material order.",
+  "counts": {
+    "barrel tile": {
+      "exterior front": 135,
+      "exterior front / under five pixels": 4,
+      "complete normal cover / no exterior sample": 1
+    },
+    "flat tile": {
+      "exterior front": 4
+    },
+    "pitched fragment": {
+      "exterior front": 2,
+      "complete normal cover / no exterior sample": 2
+    },
+    "scribed pan course": {
+      "isolated front and reverse / backed by Terrace": 9
+    }
+  },
+  "measurements": "In frames.jsonl, front and reverse sample seven points per triangle over 256 directions per hemisphere. An escaping ray must hit the same triangle on return from outside the model. Dense tests use 28 points and 1,024 directions per hemisphere, including boundary diagnostics. Reported dense frame evidence requires an interior sample. Shots are [metres, front pixels, reverse pixels] at 205 \u00d7 153, 54 mm. CSV stores the best front camera at 0.45 or 0.85 m. Counts record target family hits only. Objects and cameras are local to the scaled piece. These inspection views do not certify player access.",
+  "contact": "The nine scribed courses are exposed from behind in isolation. The matched Terrace spans in walls.json use the registered layouts and verified game geometry. All sampled paths closed with these spans. Pair crops use a 432 mm lens at 3.6 m along the saved reverse pose axes. The retaining wall is required for that interpretation. Keep exposed rear ends under review if this stock is reused free-standing.",
+  "hidden": "normal.jsonl contains every projected blocker for three unsighted targets. For each triangle, intersect candidate surfaces with the 1 micrometre to 35 metre slab on each normal. Project these clipped polygons onto the triangle, intersect and union. The residual aperture is below 1e-6 mm\u00b2 on each side. shadow.jsonl uses the same method over 0.21 m for the nine backed pans and selected controls. Overlapping blocker coverage percentages must not be summed. Oblique rays are sampled only. Retain these pieces. This is neither blanket invisibility nor a safe-cull certificate.",
+  "data": {
+    "rows.csv": "d638f649fdc691d27b0bc90852d51b8009ba139a33aabc57c5e1a96a4655bdde",
+    "frames.jsonl": "882015b27026ff69351737e628700f054e994bccf3b89f12aebfcbb6b7e8b546",
+    "walls.json": "c19d5c7f3c6d5bfa5d17d09c215272eeb2437c6cbe69d5e59ed49d966c5c792c",
+    "normal.jsonl": "53a15468f63539e69c0560ead38ca9841aed05bbfce9c3b1dceed7cacdc6f62e",
+    "shadow.jsonl": "60fef5cf2ee887cc89a0f5d4dca728fec955aed83ac6d55c18546cf027c68b9e",
+    "paired.json": "0f4ed7efeb2fae37d6d0bde3e78db8058311513a9a77c222a7d5f0f262990ccc",
+    "Return.jpg": "f720fa7c8329a6dc254e9d2179e51a8e5d63a25180dbe04ef698cc821f5e4596"
+  }
+}

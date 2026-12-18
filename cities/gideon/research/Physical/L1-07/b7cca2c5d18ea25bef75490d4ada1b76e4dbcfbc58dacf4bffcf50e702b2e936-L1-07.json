@@ -1,0 +1,783 @@
+{
+ "authority": "Measurement only. Does not change status or accept an appearance. Scan151 placement atlas is a prior source snapshot. Fresh stock is isolated in both profiles.",
+ "changedInputs": {
+  "src/relief.py": "d6c39a290242bdc9646f47b43f3aef6517d7e1ece6556f5042c2b904cb76daaa"
+ },
+ "controls": {
+  "CoverGrid:game:0": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "basalt": [
+     224,
+     "ab2fe520a0cc0bd48f7bc78fbf56b7cbf6b572dac2534252dfc670b202f8fa04"
+    ],
+    "bronze": [
+     376,
+     "3501e033797865b48aaf410bd931a6d955472f75dbe560f490863cb95777dba0"
+    ],
+    "damp": [
+     106,
+     "d84aab3d2d843fd97877a9f2300133d3a0c68179742d3d21b0a9d725a57dece9"
+    ],
+    "earth": [
+     106,
+     "83e5f902917d46df3055850ba7ff04f7dd3ef7753bb70482130773028425287f"
+    ],
+    "iron": [
+     496,
+     "c0050fe25b753c103e53b06f194a8b022377899c09203e820a42ddd232611028"
+    ],
+    "patina": [
+     60,
+     "b58d3ae76bcde105253d6ce47cadac07f426846e27364cd4eb97c171fb597e17"
+    ],
+    "shadow": [
+     36,
+     "1fe8f59a879055687086cc31219e3c5feb5f75d4a2177828b997f81b97f95311"
+    ],
+    "worn": [
+     140,
+     "42795286c5df73561b86c5c829f68b2bcbb20da9046e88a5458381f64cfd3696"
+    ]
+   }
+  },
+  "CoverGrid:game:1": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "bronze": [
+     48,
+     "7e61f9955a5cb2b053fd9a20e31ab4e2dab915238700ddf8e157017fbe051ac6"
+    ],
+    "earth": [
+     24,
+     "393196601417c948ee82cc2ea779c06aed859595d38e8f03090f204879f5e425"
+    ],
+    "iron": [
+     168,
+     "9db9124d15de0e15a5479e242db2f2a4d5c439fd2ff4d02e65fb6b76cedd5e10"
+    ],
+    "patina": [
+     48,
+     "4b2fd51b2a98a501eda761a1e51c6d2a69f87d86f77beedcb26884f996230e85"
+    ],
+    "shadow": [
+     12,
+     "6d9c46f9b3eecf624cb4544962958a1a9f61759b9270cfdd0a9b893eeec5547f"
+    ]
+   }
+  },
+  "CoverGrid:source:0": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "basalt": [
+     760,
+     "2912439612886e31a2d0706a3cfcb1f839faf27ef23bd6b38e20b83d71c23df0"
+    ],
+    "bronze": [
+     504,
+     "89ab9ae9378b1da5fdc1b66424899deb0588a347d06e71fa72dd326aa7a78a46"
+    ],
+    "damp": [
+     184,
+     "a273df5d8605fb0ccce555379534ba740bc581696098165371db94e7e7635f99"
+    ],
+    "earth": [
+     184,
+     "1f3b2e0f82c0f5ce3401c78a737e4df3ffc822303f3cd27a9fba7b7e56a91858"
+    ],
+    "iron": [
+     944,
+     "781abd1e330cc0d294913f723db7702c5fc66be509c53fd62e63c96723017f43"
+    ],
+    "patina": [
+     276,
+     "27ca0c9f9a72e50ce0d2e064e76726e841c0b75ff3b4bf68a0183f12fb43c99f"
+    ],
+    "shadow": [
+     64,
+     "d902afb7da242652a4ba87167c90786bc4ede996a8e05c5f6b2d940903610e3a"
+    ],
+    "worn": [
+     252,
+     "64b21b5ea0da690ce269c8c2a400f211fda2d09782fc2196c9a5089ea6ea73c8"
+    ]
+   }
+  },
+  "CoverGrid:source:1": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "bronze": [
+     48,
+     "7e61f9955a5cb2b053fd9a20e31ab4e2dab915238700ddf8e157017fbe051ac6"
+    ],
+    "earth": [
+     24,
+     "393196601417c948ee82cc2ea779c06aed859595d38e8f03090f204879f5e425"
+    ],
+    "iron": [
+     168,
+     "9db9124d15de0e15a5479e242db2f2a4d5c439fd2ff4d02e65fb6b76cedd5e10"
+    ],
+    "patina": [
+     48,
+     "4b2fd51b2a98a501eda761a1e51c6d2a69f87d86f77beedcb26884f996230e85"
+    ],
+    "shadow": [
+     12,
+     "6d9c46f9b3eecf624cb4544962958a1a9f61759b9270cfdd0a9b893eeec5547f"
+    ]
+   }
+  },
+  "CoverRound:game:0": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "basalt": [
+     242,
+     "e2bf71074667898e744031fe897bb1b3b609a38c98dddbfb59bac3e751e7e462"
+    ],
+    "bronze": [
+     556,
+     "ba1233edab25284536a45fd8356c58dcd877f88f66caaeb5bfd49efdf1e4cfbe"
+    ],
+    "damp": [
+     114,
+     "7564cd2f6308c28667e2feadfc8f06811e639e704907c5c9b37991da392b7c1e"
+    ],
+    "earth": [
+     114,
+     "fac6007ba9b4d04a1ba815c575463e312b8d04b14f16f71f568bc220877fcba4"
+    ],
+    "iron": [
+     1382,
+     "51a49ee7f0f723f94836165ce6085a06635c4f3c39609276033cbb4286da18c3"
+    ],
+    "patina": [
+     66,
+     "b51c559567d408cd18863a5ed4c029ecd17c864fa35e77910ddf7faf75262c65"
+    ],
+    "shadow": [
+     109,
+     "18008bcfe6cddcf4acb0df586141406e89f3035b0ca0a8602368308c42db5efe"
+    ],
+    "worn": [
+     148,
+     "4b4d2555850119f6dfdcaa60691e9a308093dc58b948ffb801019169a7127604"
+    ]
+   }
+  },
+  "CoverRound:game:1": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "bronze": [
+     56,
+     "52ea52cc298e3b5d4ab59e1939be21d106f9695d5bf91136f219fbe209d9425a"
+    ],
+    "earth": [
+     32,
+     "c30367b8544f93acc232e4047e2d1e767aaaab4cd2b3acdbaafd0a85682b3b5b"
+    ],
+    "iron": [
+     228,
+     "157e820a3fd2de1df7da6f3bcb2edd041edb29069783d852fd1d96502201e852"
+    ],
+    "patina": [
+     64,
+     "110f83d5714c99fcb4024ffc093eb585b50d124e93ef375fb042383cedddc102"
+    ],
+    "shadow": [
+     68,
+     "6e2a3e1ed8e1c1e609c8489f331c57809b6fb49b112fe9ed34ab2848602dce8e"
+    ]
+   }
+  },
+  "CoverRound:source:0": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "basalt": [
+     828,
+     "944508c2d9acb5075cba748d0a41ee37a71ac6923ba476113a1bd2f7a57067b5"
+    ],
+    "bronze": [
+     700,
+     "21cfdb0d84c72dfa89d009aea84dd38d565b8972e753b41eb4f278a26e40d005"
+    ],
+    "damp": [
+     200,
+     "40b96f57299ce45c6537c239f7e253bcb7ddfc4450aed6df446ed5af79dffb1e"
+    ],
+    "earth": [
+     200,
+     "1c671fa91fa488aaddaa6b40f0f7465679b1418bb9f873df3a4db27f4d40a193"
+    ],
+    "iron": [
+     2100,
+     "1300adf84a2f82fc402c5fa31b4644d241d4cd53ad0cfc936d575a6af1a54d96"
+    ],
+    "patina": [
+     300,
+     "e739fa109f0f04401e9203bd2df4069c2bd2e818bbf2b652ebe37f65a03f071d"
+    ],
+    "shadow": [
+     113,
+     "97cbb1690bf804280d8888c0912a27e213e456c8ac06fcbf2ef9f83ac559e08e"
+    ],
+    "worn": [
+     272,
+     "b59b1b66c7070e617f8c3610ad6a9d3e11b000452c89eb50ef34fc6b61192da5"
+    ]
+   }
+  },
+  "CoverRound:source:1": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "bronze": [
+     56,
+     "52ea52cc298e3b5d4ab59e1939be21d106f9695d5bf91136f219fbe209d9425a"
+    ],
+    "earth": [
+     32,
+     "c30367b8544f93acc232e4047e2d1e767aaaab4cd2b3acdbaafd0a85682b3b5b"
+    ],
+    "iron": [
+     228,
+     "157e820a3fd2de1df7da6f3bcb2edd041edb29069783d852fd1d96502201e852"
+    ],
+    "patina": [
+     64,
+     "110f83d5714c99fcb4024ffc093eb585b50d124e93ef375fb042383cedddc102"
+    ],
+    "shadow": [
+     68,
+     "6e2a3e1ed8e1c1e609c8489f331c57809b6fb49b112fe9ed34ab2848602dce8e"
+    ]
+   }
+  },
+  "DrainShell:game:0": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "basalt": [
+     242,
+     "5c9264dcb9bc9de72dd9973c6f8fbff066022fbde2c90ac0c9987ef0083642e8"
+    ],
+    "bronze": [
+     196,
+     "f0f1fe10ee4767350485b13204a2e54f6d8485ac35872d82fc53ae7c0eb37a2a"
+    ],
+    "damp": [
+     114,
+     "5ac002bf3004d5ce84a95022d8763b6ae8b00de397d846e2f58b7e7526661bc9"
+    ],
+    "earth": [
+     114,
+     "88064c70b292269eab61e24238add944027c0e3b2654b31e08f91d49dce7f404"
+    ],
+    "iron": [
+     1030,
+     "d9379f5598cf85a2e3a0a925afc5626cd8893acfd416b51c309d84c7de50044e"
+    ],
+    "patina": [
+     64,
+     "023d4d99f0d595ea794030b4fcb603c7572ec7391301f46a2da6d84e2d185084"
+    ],
+    "shadow": [
+     40,
+     "6307bc766b6477ab84b5b3c549ecd5bb34d968467c7378ca9081ec91d7a92568"
+    ],
+    "worn": [
+     150,
+     "9d4d1c6658c494c325400c7fca70442ad6c1bb38aaf38c7c03660bbe17de8296"
+    ]
+   }
+  },
+  "DrainShell:game:1": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "bronze": [
+     24,
+     "ef9a6266dcb4f87bad8f2fe6ac0dc4c366f32080340b3d8d7bcf1ea69d039d56"
+    ],
+    "earth": [
+     32,
+     "7f5b8a58fc26e7b2a952331293085cc6943c2c5a771b3c5b81e40646e174b364"
+    ],
+    "iron": [
+     260,
+     "7b2d268f45348ea453b7fd4212048e7fd5826d0db90500b799d36fd62e835db8"
+    ],
+    "patina": [
+     64,
+     "b160b27aab41cdb7389cdd862ab569ae50b1754f057e549a482442051fb9aeab"
+    ],
+    "shadow": [
+     44,
+     "09ba5a4840bb092100a725d62bdfc8b6323b5ac6c9bafb609b3a52cd1e50576d"
+    ]
+   }
+  },
+  "DrainShell:source:0": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "basalt": [
+     828,
+     "289ca66e406ff4adcb2e16949f6b9fa11291ff45f57c151971a0c65f8f802e80"
+    ],
+    "bronze": [
+     196,
+     "8868260e20da66f926da01748c608d6bc850f7bf5c60a170336ff79d2ee5aa0f"
+    ],
+    "damp": [
+     200,
+     "4726b4a9b4d109b63cbbb51334acdbcf350c3cd22b5ea52d36bc088ff2bd2f0d"
+    ],
+    "earth": [
+     200,
+     "ab078772a84e8de9650e279fdd525a9fa43733eb482565c0bdda1610fc974e8a"
+    ],
+    "iron": [
+     1726,
+     "9f526bc2afb479c31e5d17c53cf34325b5c75e206422a0972a8ec4160a00e9e3"
+    ],
+    "patina": [
+     300,
+     "e886fe84c96d400c33ecf01aed7c900168e00509e0b4f338ebc25996415d1ddd"
+    ],
+    "shadow": [
+     43,
+     "35054e808de2be62e142bfb914f2d46fcd8ecc823edb2ae29946d8570cf93694"
+    ],
+    "worn": [
+     272,
+     "51a8ed0d79a5320f8b928ba8eb3c6b3008823c004660f0e76990f8a795faceff"
+    ]
+   }
+  },
+  "DrainShell:source:1": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "bronze": [
+     24,
+     "ef9a6266dcb4f87bad8f2fe6ac0dc4c366f32080340b3d8d7bcf1ea69d039d56"
+    ],
+    "earth": [
+     32,
+     "7f5b8a58fc26e7b2a952331293085cc6943c2c5a771b3c5b81e40646e174b364"
+    ],
+    "iron": [
+     260,
+     "7b2d268f45348ea453b7fd4212048e7fd5826d0db90500b799d36fd62e835db8"
+    ],
+    "patina": [
+     64,
+     "b160b27aab41cdb7389cdd862ab569ae50b1754f057e549a482442051fb9aeab"
+    ],
+    "shadow": [
+     44,
+     "09ba5a4840bb092100a725d62bdfc8b6323b5ac6c9bafb609b3a52cd1e50576d"
+    ]
+   }
+  },
+  "DrainSlot:game:0": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "basalt": [
+     252,
+     "fab5f3421ae0e9eb6c6cdd268415f5e543e0f0592c6b772bc6e0b84ec921e151"
+    ],
+    "bronze": [
+     216,
+     "5580d32dc52527aca9b07c5e26f4e5890f8b57f41ffa684eeaf99576619cb372"
+    ],
+    "damp": [
+     118,
+     "5b8d91d8dd0ff4afafc95f16057c91f746af774373c003ec7f45c80434fd57d1"
+    ],
+    "earth": [
+     118,
+     "445aa0692a826520eb19a397c5afdec21e26a69ab3147132c4a043dbc87526c7"
+    ],
+    "iron": [
+     642,
+     "4afd7ebdfc29f04bafba30e54281bbc385943f1d2e8ce215f9afe8c101333129"
+    ],
+    "patina": [
+     66,
+     "050e19d7742aed4074611e160a18a5e0a0d8981b9b064cd05338b2a17e4bb0d9"
+    ],
+    "shadow": [
+     34,
+     "19e56b52d5d644d6a405a3e8584b25a6a2ef6dcc802dab192f8cc92e5e801bc5"
+    ],
+    "worn": [
+     154,
+     "467bc663398fed048543f397c42084bfd6d0867f9e0ed4136b829e8b61aef52f"
+    ]
+   }
+  },
+  "DrainSlot:game:1": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "earth": [
+     24,
+     "a459c747c3c22ef8ea812bc901d51d35a3c827480dceaafd2ae58c3bf99c023f"
+    ],
+    "iron": [
+     192,
+     "a6d7cf4689296fe2c1a6830e37baa30ac9dac0f6b35f2fbfb4b7c5f58f46eac4"
+    ],
+    "patina": [
+     48,
+     "c8e5cb0b91cbadef69c2ea9febfe380c2ff37077533a724b8230099205d9b7e1"
+    ],
+    "shadow": [
+     12,
+     "c740bf15d0bed990874d4332bbbbd16310f5ef0963e6993fa03bb617f93ccf43"
+    ]
+   }
+  },
+  "DrainSlot:source:0": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "basalt": [
+     788,
+     "c73a56c5feb8faacedef090d66ac8ae82b74b6a727eac0d321cfa7c9dcfbe58c"
+    ],
+    "bronze": [
+     216,
+     "c764a0d2f14e9eb660680d35d57c8d9adc0fbafda17fa909d1217ae53f2d5783"
+    ],
+    "damp": [
+     192,
+     "258a425ce60ca03d2df651eac1e7c495c1815dde98a1236dfdd3f6aad542cf6b"
+    ],
+    "earth": [
+     192,
+     "2b6b276df85dfc676efe4f1c42549b070273c031aea871be634268a158f9941b"
+    ],
+    "iron": [
+     994,
+     "49131926ffbf2f86932169884fdb2da8c0639edd4d68c6f92a5ee7d062beae93"
+    ],
+    "patina": [
+     270,
+     "339f9f36434877db10776d240db145daba7540aa8ecca6b5609dc167db6aebec"
+    ],
+    "shadow": [
+     58,
+     "b588bded442aa9a6f8dbeb6d0eaf53f573cf7453f1b81e245c5ebed235637ddd"
+    ],
+    "worn": [
+     261,
+     "fa3bfff3900c0364927bf298342e11f160a248bdb1036ccaef398d27873c7479"
+    ]
+   }
+  },
+  "DrainSlot:source:1": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "earth": [
+     24,
+     "a459c747c3c22ef8ea812bc901d51d35a3c827480dceaafd2ae58c3bf99c023f"
+    ],
+    "iron": [
+     192,
+     "a6d7cf4689296fe2c1a6830e37baa30ac9dac0f6b35f2fbfb4b7c5f58f46eac4"
+    ],
+    "patina": [
+     48,
+     "c8e5cb0b91cbadef69c2ea9febfe380c2ff37077533a724b8230099205d9b7e1"
+    ],
+    "shadow": [
+     12,
+     "c740bf15d0bed990874d4332bbbbd16310f5ef0963e6993fa03bb617f93ccf43"
+    ]
+   }
+  },
+  "QuayScupper:game:0": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "basalt": [
+     325,
+     "2cf3b49622c5e82aca72737e110b085e98c78fbd173dbfffa6ff2d9664f3679a"
+    ],
+    "bronze": [
+     216,
+     "4401e6ed5ab11325e51c947b1f361a4f23baed6fd8b41cb61fc5c43d9b42f933"
+    ],
+    "damp": [
+     118,
+     "cc093ff2e8e73e8a1d5ac6b6bb853b8c27f5aa41fff251039f4cbda8188d8a95"
+    ],
+    "earth": [
+     118,
+     "bad4753611a199554cfd63e894ce5ab573817ecfe3493c90c0885fdf53e39504"
+    ],
+    "iron": [
+     1100,
+     "ab49537f363198c6271c3cf25b76ffeaeccfbc1086093b3247662dfe47a45d3a"
+    ],
+    "shadow": [
+     36,
+     "fd2938090f61c683bad85c372197bf5d667e5d6f95bc931a90049b316c4b563a"
+    ],
+    "worn": [
+     145,
+     "7c52bd8e8c669305f88177b14f50bfbba25fe657f8dcfd92994284b84b639521"
+    ]
+   }
+  },
+  "QuayScupper:game:1": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "basalt": [
+     48,
+     "2839ee6cff429bd4ea3ceb451e475c32f81a714da10cae9e38fe80d32c6eb9bd"
+    ],
+    "earth": [
+     24,
+     "824d37eac3a25bddc44cd973af51c822a5682afc97d5064973793504b64be113"
+    ],
+    "iron": [
+     276,
+     "a49d19d1e1d38c3b5e131ac36f45bdb04ddf8852e3c7ee2b8e635093c269266d"
+    ],
+    "shadow": [
+     12,
+     "752ef02744561edf716fcf8c81926a9bf3dd73a050b94bcf2a3887dfde17aa87"
+    ]
+   }
+  },
+  "QuayScupper:source:0": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "basalt": [
+     1186,
+     "589a7b668e6ae023f1819a06a08fedee36b4bd6d33a6ce73c0b6423493098336"
+    ],
+    "bronze": [
+     216,
+     "35a864848fb966ba4fb822ce08221a0859f4ab3ff32a895b5da08f675e255435"
+    ],
+    "damp": [
+     212,
+     "3187f7f69f0da3a00922fb4059430ab22d4a03fab0520aa2e499a167bf04a7ce"
+    ],
+    "earth": [
+     212,
+     "9ce35f76e0818bad708d9aa330cae761bf25a2d45ff9c05b6021bbea0f0a4ba9"
+    ],
+    "iron": [
+     1320,
+     "a4d03f6cff6848666c03530797fa9a8ad95179c9a84397491d53310958caffb7"
+    ],
+    "shadow": [
+     71,
+     "c693850d976b87a5c62ea0c48c498879f95797109a337f23a5d8e828d544b9b5"
+    ],
+    "worn": [
+     275,
+     "2496debef30032744e8579874793a402780c6cdaa90f65fa78f13b4fe1506fd0"
+    ]
+   }
+  },
+  "QuayScupper:source:1": {
+   "fit": "a683096011db3975a1e401e33b0047d1f2677a11efe85ef12806f016ae039795",
+   "groups": {
+    "basalt": [
+     48,
+     "2839ee6cff429bd4ea3ceb451e475c32f81a714da10cae9e38fe80d32c6eb9bd"
+    ],
+    "earth": [
+     24,
+     "824d37eac3a25bddc44cd973af51c822a5682afc97d5064973793504b64be113"
+    ],
+    "iron": [
+     276,
+     "a49d19d1e1d38c3b5e131ac36f45bdb04ddf8852e3c7ee2b8e635093c269266d"
+    ],
+    "shadow": [
+     12,
+     "752ef02744561edf716fcf8c81926a9bf3dd73a050b94bcf2a3887dfde17aa87"
+    ]
+   }
+  },
+  "RubPost:game:0": {
+   "fit": "38c36f6c3f0e6c451aec1385137b71459cbf802ad62408e2e05d52d22183a725",
+   "groups": {
+    "basalt": [
+     1130,
+     "ec893f74f685e753f856097ed0644efd6d5208d7fa9d6f1a570bdcc985a4a40a"
+    ],
+    "iron": [
+     1404,
+     "00aeebf0a08adfc80defe06dab74e874725046391043c357cec47eb1d91e371b"
+    ]
+   }
+  },
+  "RubPost:game:1": {
+   "fit": "38c36f6c3f0e6c451aec1385137b71459cbf802ad62408e2e05d52d22183a725",
+   "groups": {
+    "basalt": [
+     172,
+     "b3daf77bd9b75cd165755ddce63d138198fd6405f57d6041c289c884545dff50"
+    ],
+    "iron": [
+     44,
+     "89c77e5dbaa02ccca3e30ccb912f066e08362c4a01c3cd380cc181a646e29748"
+    ]
+   }
+  },
+  "RubPost:source:0": {
+   "fit": "38c36f6c3f0e6c451aec1385137b71459cbf802ad62408e2e05d52d22183a725",
+   "groups": {
+    "basalt": [
+     2852,
+     "ec8c342a4e2e1851bd8437bae74a8bb84d1e1af2ccec083c6e33e18158bbcea3"
+    ],
+    "iron": [
+     1393,
+     "b80846722a69755726447e5d7e7ccf9169dc521149311d404bc571aadbabf94a"
+    ]
+   }
+  },
+  "RubPost:source:1": {
+   "fit": "38c36f6c3f0e6c451aec1385137b71459cbf802ad62408e2e05d52d22183a725",
+   "groups": {
+    "basalt": [
+     172,
+     "b3daf77bd9b75cd165755ddce63d138198fd6405f57d6041c289c884545dff50"
+    ],
+    "iron": [
+     44,
+     "89c77e5dbaa02ccca3e30ccb912f066e08362c4a01c3cd380cc181a646e29748"
+    ]
+   }
+  },
+  "RubStone:game:0": {
+   "fit": "08e9d58248d39b64a52881a4c075596f0a3368f795373dfc160a1be72e72ce0d",
+   "groups": {
+    "basalt": [
+     44,
+     "2c7f29722c183debe34848a9a0444ed510d77f51bee6ffbabb9e9c3ebc184103"
+    ],
+    "freestone": [
+     484,
+     "0d8180838ef091273cfb98438994d689460001364b2099989c207f4f3a9f9f4d"
+    ],
+    "iron": [
+     140,
+     "cc158692df25f0575ac94732b4172dd77dd0afe66dbd355bee25af7c9b7e1c0b"
+    ]
+   }
+  },
+  "RubStone:game:1": {
+   "fit": "08e9d58248d39b64a52881a4c075596f0a3368f795373dfc160a1be72e72ce0d",
+   "groups": {
+    "basalt": [
+     12,
+     "1005d4b094b6fcfc377e538bf9b58016b98755cc64da7a6300a04a7561846e31"
+    ],
+    "freestone": [
+     92,
+     "3d81374a3da734da3a2b03f7ea461bd8de5bb5174cf722d59bde0d3c701e9586"
+    ]
+   }
+  },
+  "RubStone:source:0": {
+   "fit": "08e9d58248d39b64a52881a4c075596f0a3368f795373dfc160a1be72e72ce0d",
+   "groups": {
+    "basalt": [
+     44,
+     "744b8036489b0cc794cc16f7b4e118ec59d94b528a30e5c2dabe3e89c3c266c4"
+    ],
+    "freestone": [
+     482,
+     "5124761017b3717b9eac8f2edf7ad57d0034a7f445ca7fe517ab80fe8b4c5be8"
+    ],
+    "iron": [
+     140,
+     "073ac19888b86083cf3a51bc054b9fb9718445aa0c9968de48763bb2cd910a33"
+    ]
+   }
+  },
+  "RubStone:source:1": {
+   "fit": "08e9d58248d39b64a52881a4c075596f0a3368f795373dfc160a1be72e72ce0d",
+   "groups": {
+    "basalt": [
+     12,
+     "1005d4b094b6fcfc377e538bf9b58016b98755cc64da7a6300a04a7561846e31"
+    ],
+    "freestone": [
+     92,
+     "3d81374a3da734da3a2b03f7ea461bd8de5bb5174cf722d59bde0d3c701e9586"
+    ]
+   }
+  }
+ },
+ "currentInputs": {
+  "src/ground_dress.py": "08089c6b80c4a9bcdc032e8d334cbdac3da1b82c1c94ab412ac1f7aed30d7855",
+  "src/ground_fittings.py": "b598633a5fdd2c0f9f62471150b88430be95f7a2ca69e814dcc1f4e48712d872",
+  "src/kerbs.py": "0cf0370e920b9e219be1cd30bdb00133e056fd49408d6c43ddba5caafa24d2cf",
+  "src/relief.py": "d6c39a290242bdc9646f47b43f3aef6517d7e1ece6556f5042c2b904cb76daaa"
+ },
+ "family": "L1-07",
+ "fixtureHash": "d146f86d1ab3991b1f86f66f57c5687ad867e63d92c9b2d2db0f7c95a16959a8",
+ "gameKeysMatchingScan151": 80,
+ "method": "Rebuild from scan151 and the merged sources in separate interpreters. Packed groups carry triangle count and SHA-256 over little-endian float32 position, normal and UV rows in original order. Fits combine collision boxes and local sockets. Non-placed controls compare the constructors themselves. All selected fits and random states match. No new game installation or lighting test.",
+ "notes": "All 28 packed fitting cuts reproduce the archived groups and fits. The relief change only admits stained wood to the timber family. Repeating the drain and inspection-cover seat run returns the complete archived log byte-for-byte.",
+ "priorSource": {
+  "src/relief.py": "a0ba5fb444ba2384fe0ecdbbff90f8f31c247ff95ca0c350920ca97595ab0241"
+ },
+ "probes": {
+  "fit.py": "d0d228dd11894f555d564efd9dcb5ec690bfc809bbc89f8eb903a65170f09cef",
+  "nowEq.json": "1a63e395169a37adc621ec0a6bbd21b43d0a394877e14143174eb67b114da75b",
+  "oldEq.json": "eb53027ab1bc7ad600f3fe1bdcf1e661afe2d37c033937cef729f8adbc6f8fa4",
+  "seam.py": "503ecfb2738643f4ff9c8fc275440f147bf17cb4644b4be88e0b7ac68aa39c0e",
+  "seatTrial.log": "f61ec59ef75a6388eb805c3dcf0902c0ed541f75b7d0711c70f4dfaad3f7ac3f",
+  "trial.py": "c6df3571df72821856d71ad91dde225663d42d87ec77080d4131c69197ef9c1a"
+ },
+ "registryPlacementSample": {
+  "fixtures": 207,
+  "sha": "bdac38385c48b9c0a4192bbc6815e46fee6b206628cefcaf956eec2be815aff3"
+ },
+ "reviewReceipt": "d847d5c986e41c3152bb6ee62ad70eab8d784b1610613d29734d431b5d77446d",
+ "reviewedInputs": {
+  "src/ground_dress.py": "08089c6b80c4a9bcdc032e8d334cbdac3da1b82c1c94ab412ac1f7aed30d7855",
+  "src/ground_fittings.py": "b598633a5fdd2c0f9f62471150b88430be95f7a2ca69e814dcc1f4e48712d872",
+  "src/kerbs.py": "0cf0370e920b9e219be1cd30bdb00133e056fd49408d6c43ddba5caafa24d2cf",
+  "src/relief.py": "a0ba5fb444ba2384fe0ecdbbff90f8f31c247ff95ca0c350920ca97595ab0241"
+ },
+ "scanRecipe": "d3f697a33073be825f44bfbfcf269b410fb42d9cb23aebd5e622aea81a406465",
+ "scope": "2cdc90c9c1b488a2571cf875055b91fc74197d94ff2f3bcc7c85a0b1c8fe0424",
+ "seats": {
+  "allowanceMM": 40,
+  "belowDatum": 0,
+  "leastSkirtCoverMM": 4.87,
+  "measurements": [
+   "DrainShell source 0 3765 0 0 0.23 37 -5.401 33.128",
+   "CoverRound source 0 4713 0 0 0.35 28 -7.363 32.404",
+   "QuayScupper source 0 3492 0 0 0.22 3 -6.502 32.683",
+   "DrainSlot source 0 2971 0 0 0.21 23 -7.111 32.527",
+   "CoverGrid source 0 3168 0 0 0.25 23 -4.87 33.341",
+   "114 100278",
+   "DrainShell game 0 1950 0 0 0.23 37 -5.792 33.128",
+   "CoverRound game 0 2731 0 0 0.29 28 -7.731 32.404",
+   "QuayScupper game 0 2058 0 0 0.22 3 -6.502 32.683",
+   "DrainSlot game 0 1600 0 0 0.21 23 -7.111 32.527",
+   "CoverGrid game 0 1544 0 0 0.23 23 -5.094 33.341",
+   "114 58122",
+   "DrainShell game 1 424 0 0 5.1 37 -5.391 28.327",
+   "CoverRound game 1 448 0 0 4.11 28 -7.882 30.81",
+   "QuayScupper game 1 360 0 0 5.61 3 -6.52 31.766",
+   "DrainSlot game 1 276 0 0 5.58 23 -8.433 27.188",
+   "CoverGrid game 1 300 0 0 5.38 23 -5.631 28.145",
+   "114 14652"
+  ],
+  "method": "Each of five drain and cover types gets 1,440 radial stations with 61 samples in a 30 mm perimeter band. Project current fitting skirts and all vertices onto the archived support geometry at the 114 surveyed poses. Repeat near source, near game and far game. No guard stones included in this seat sweep.",
+  "missing": 0,
+  "placementPlan": "4973dbaeb44d16ed5addfe6ea6d36180ed198c6ac3443e207765f5099407ce53",
+  "raysAcrossSeams": 1317600,
+  "sha256": "f61ec59ef75a6388eb805c3dcf0902c0ed541f75b7d0711c70f4dfaad3f7ac3f",
+  "skirtSamples": 173052,
+  "worstLipMM": 33.341
+ }
+}

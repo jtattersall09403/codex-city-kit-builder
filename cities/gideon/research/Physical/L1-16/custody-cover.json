@@ -1,0 +1,442 @@
+[
+ {
+  "key": "Custody",
+  "lod": 0,
+  "geometry": "465ee8eff635d9f33a39d144e246f9a7aa6f04d3b4b21a3b555ffeb8ee6e1a8b",
+  "summary": {
+   "n": 41,
+   "front": 1,
+   "reverse": 0,
+   "mainCover": {
+    "cedar": 7,
+    "patina": 14,
+    "oak": 20
+   },
+   "noRays": 0
+  },
+  "checks": [
+   {
+    "uid": "13c337946109a0f7a9e2dfc8",
+    "n": 126,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "cedar": 126
+    },
+    "empty": 0
+   },
+   {
+    "uid": "15abc3088f73d57d9aaa6bc5",
+    "n": 112,
+    "sameFront": 13,
+    "sameBack": 0,
+    "other": {
+     "cedar": 55,
+     "iron": 3,
+     "patina": 39,
+     "endgrain": 1,
+     "oldstone": 1
+    },
+    "empty": 0
+   },
+   {
+    "uid": "1f1102c31babc418596658bf",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "patina": 39,
+     "oldstone": 17
+    },
+    "empty": 0
+   },
+   {
+    "uid": "2193535bccabc7c70e86dd4d",
+    "n": 77,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "patina": 77
+    },
+    "empty": 0
+   },
+   {
+    "uid": "301eb9d492c1c6b6d21f4578",
+    "n": 126,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "cedar": 126
+    },
+    "empty": 0
+   },
+   {
+    "uid": "31e45fc1b32f22abf522ff9c",
+    "n": 126,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "cedar": 126
+    },
+    "empty": 0
+   },
+   {
+    "uid": "3be23d73179070799196ceb7",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "oak": 56
+    },
+    "empty": 0
+   },
+   {
+    "uid": "3e0595f7281e0def2061a7e8",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "oak": 56
+    },
+    "empty": 0
+   },
+   {
+    "uid": "3e575c73c9acd8f5c922bf3f",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "patina": 43,
+     "oldstone": 13
+    },
+    "empty": 0
+   },
+   {
+    "uid": "423f38cd005916cc711f3fe5",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "oak": 56
+    },
+    "empty": 0
+   },
+   {
+    "uid": "46a505d7e0bcc46d9aa17464",
+    "n": 126,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "cedar": 126
+    },
+    "empty": 0
+   },
+   {
+    "uid": "4966c22c95bb4999989c7d93",
+    "n": 98,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "patina": 97,
+     "oldstone": 1
+    },
+    "empty": 0
+   },
+   {
+    "uid": "49895b9d74402a67839ad00c",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "oak": 56
+    },
+    "empty": 0
+   },
+   {
+    "uid": "4e4079540c108b1a55b72c71",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "oak": 56
+    },
+    "empty": 0
+   },
+   {
+    "uid": "51fd1fabef2e77590bef66c8",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "patina": 56
+    },
+    "empty": 0
+   },
+   {
+    "uid": "53426250bb1554843e648299",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "oak": 56
+    },
+    "empty": 0
+   },
+   {
+    "uid": "56b7ed7e0f23b6a2ab439af1",
+    "n": 91,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "patina": 81,
+     "oldstone": 10
+    },
+    "empty": 0
+   },
+   {
+    "uid": "62a1f2d7dd98c79b58d8a40d",
+    "n": 77,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "patina": 71,
+     "oldstone": 6
+    },
+    "empty": 0
+   },
+   {
+    "uid": "75e62eae8d3aed075510ca8e",
+    "n": 91,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "patina": 75,
+     "oldstone": 16
+    },
+    "empty": 0
+   },
+   {
+    "uid": "76f47bfbe6bd832e646602db",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "oak": 56
+    },
+    "empty": 0
+   },
+   {
+    "uid": "784b31c493c9d7cd6c9c1622",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "oak": 56
+    },
+    "empty": 0
+   },
+   {
+    "uid": "79c761336ddf35a91fbdd24f",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "oak": 56
+    },
+    "empty": 0
+   },
+   {
+    "uid": "8862a9b9aeec18ec4a046b13",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "oak": 56
+    },
+    "empty": 0
+   },
+   {
+    "uid": "88ba506f2aafe8bff31ffa23",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "oak": 56
+    },
+    "empty": 0
+   },
+   {
+    "uid": "9f3fb9e89c1b9be50342eb10",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "oak": 56
+    },
+    "empty": 0
+   },
+   {
+    "uid": "a65646f68748e8636c9716b6",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "patina": 53,
+     "oldstone": 3
+    },
+    "empty": 0
+   },
+   {
+    "uid": "aa090e3c95e2dbb8761ab87c",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "patina": 56
+    },
+    "empty": 0
+   },
+   {
+    "uid": "ab7f80cf32b63aeac9bbc07e",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "patina": 53,
+     "oldstone": 3
+    },
+    "empty": 0
+   },
+   {
+    "uid": "acf40ef70aa540abaf851a7c",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "oak": 56
+    },
+    "empty": 0
+   },
+   {
+    "uid": "af278158eb905741a1231460",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "oak": 56
+    },
+    "empty": 0
+   },
+   {
+    "uid": "b4bc229a7ac6f1a38979fbd6",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "oak": 56
+    },
+    "empty": 0
+   },
+   {
+    "uid": "bf9e2d9832c0840565149736",
+    "n": 126,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "cedar": 126
+    },
+    "empty": 0
+   },
+   {
+    "uid": "ca1643a83f69f48258e8dac0",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "oak": 56
+    },
+    "empty": 0
+   },
+   {
+    "uid": "d4273aa29b267829eeea1c0b",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "oak": 56
+    },
+    "empty": 0
+   },
+   {
+    "uid": "d64d68abdf0a64f1eff44477",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "patina": 56
+    },
+    "empty": 0
+   },
+   {
+    "uid": "d85067e01091b5bb1c42551b",
+    "n": 77,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "patina": 77
+    },
+    "empty": 0
+   },
+   {
+    "uid": "e31828ffaa26b45a5754f899",
+    "n": 126,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "cedar": 126
+    },
+    "empty": 0
+   },
+   {
+    "uid": "ea848ee5bcfaab6be5c10b6c",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "oak": 56
+    },
+    "empty": 0
+   },
+   {
+    "uid": "eb986eb520a30f9f21265435",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "oak": 56
+    },
+    "empty": 0
+   },
+   {
+    "uid": "edeed954b7bf2dec501839b9",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "oak": 56
+    },
+    "empty": 0
+   },
+   {
+    "uid": "f627ac708e5bda8b1cd3bf57",
+    "n": 56,
+    "sameFront": 0,
+    "sameBack": 0,
+    "other": {
+     "patina": 56
+    },
+    "empty": 0
+   }
+  ]
+ }
+]

@@ -51,6 +51,22 @@ def rows(file,values):
                 writer.writeheader()
             writer.writerow(v)
 
+def method_hints(doc):
+    """Optional local method lists supersede the Gideon reading suggestions."""
+    rows=[v for v in doc['items'] if v['level']==1]
+    chosen=defaultdict(list)
+    if any('operators' in r for r in rows):
+        for row in rows:
+            names=row.get('operators',[])
+            require(isinstance(names,list) and all(isinstance(name,str) and name.strip() for name in names),
+                    ('bad operator list',row['id']))
+            for op in dict.fromkeys(names):chosen[op].append(row['id'])
+    else:
+        known={v['id'] for v in rows}
+        for op,ids in HINTS.items():
+            chosen[op]=[key for key in ids if key in known]
+    return chosen
+
 def receipts(site,scan):
     # Use the site's own exact review and adjusted-input replay policy.
     sys.path.insert(0,str(site/'src'))
@@ -162,7 +178,7 @@ def associations(site,variants,reviews):
     doc={a['id']:a for a in load(site/'plans/work.json')['items']}
     for rid,file,piece,field in [('L1-13','combined.json','piece','after'),('L1-14','roof152.json','key','mesh'),('L1-14','ends152.json','key','mesh')]:
         relative='Review/Physical/'+rid+'/'+file
-        if relative not in reviews[rid]['evidence']:continue
+        if rid not in reviews or relative not in reviews[rid]['evidence']:continue
         path=site/relative
         if not path.is_file():continue
         valid=digest(path)==doc[rid]['milestone']['evidence'][relative]
@@ -209,6 +225,7 @@ def priorities(variants):
 def run(args,fh):
     scan=args.scan.resolve();site=args.site.resolve();out=args.out
     frozen=digest(site/'plans/work.json')
+    routes=method_hints(load(site/'plans/work.json'))
     logs,bindings,material=receipts(site,scan)
     lenses_by,views=lenses(site,args.lens,args.maps,args.gallery)
     base=db(scan/'game.db');risk=db(scan/'risks.db')
@@ -254,7 +271,7 @@ def run(args,fh):
                     totals['noSurvivingTriangles']+=1
                     continue
                 groups+=1
-                hints='|'.join(HINTS[op])
+                hints='|'.join(routes[op])
                 flags=Counter();best=None
                 for w in measures.get(i,()):
                     _,code,flag,num,mm,mat,triangle,side,aim,eye=w
@@ -303,7 +320,7 @@ def run(args,fh):
     inventory=[]
     for op,c in sorted(methods.items(),key=lambda q:-q[1]['nearReachablePlacements']):
         top=latest.get(op)
-        inventory.append(dict(operator=op,relatedReviews='|'.join(HINTS[op]),**{k:c[k] for k in fields},
+        inventory.append(dict(operator=op,relatedReviews='|'.join(routes[op]),**{k:c[k] for k in fields},
             peakVariant=top[2] if top else '',peakKey=top[3] if top else '',peakFamily=top[4] if top else '',peakWitness=witness(top[0]) if top else ''))
     for a in variants:
         for k in TYPES[:4]:a.setdefault(k,'')

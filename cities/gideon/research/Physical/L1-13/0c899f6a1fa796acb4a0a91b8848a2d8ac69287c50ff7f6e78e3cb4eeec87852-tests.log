@@ -1,0 +1,10 @@
+test_bilinear_wrapping (test_stock_lens.StockLens.test_bilinear_wrapping) ... ok
+test_camera (test_stock_lens.StockLens.test_camera) ... ok
+test_coverage_and_occluded_family (test_stock_lens.StockLens.test_coverage_and_occluded_family) ... ok
+test_masked_ray_depth_and_threshold (test_stock_lens.StockLens.test_masked_ray_depth_and_threshold) ... ok
+test_masked_visibility_and_lighting (test_stock_lens.StockLens.test_masked_visibility_and_lighting) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.301s
+
+OK

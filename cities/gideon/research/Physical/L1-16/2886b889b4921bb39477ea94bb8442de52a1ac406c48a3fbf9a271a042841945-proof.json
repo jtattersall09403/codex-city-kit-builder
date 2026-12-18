@@ -1,0 +1,264 @@
+{
+ "stockFiles": {
+  "game.db": "7c69796b3456105a50cfce713d27415b94a75b29a143df87b5c717358e228206",
+  "orbit.jsonl.gz": "b7a709235750aba8e6e81510dc42bb65c3c3a649dafb7566c67d5443c66dc33c",
+  "triage/targets.jsonl.gz": "41cb9fa7455ed7682553289c1452b39da8d0e795878f976764dc4d82f179e239",
+  "src/reedrooms.py": "175c1da5f6ebc8638aec1f0b8c7b08ca8bff1471c0375247146e598750ccc3f8",
+  "src/records.py": "63a799dc9fe066bc4d28675da806ee6d9106ff9f84e47460f3cd07b8ab6c7635",
+  "src/breach.py": "2649c582961c897d7269f6ce107a068fe7738da2e13b314db80058f0b8adc24b",
+  "src/roofing.py": "c529c0447d402fc7e523af5d9e092eb70369b6ecdc6d4c5d7dc481de750119b3",
+  "src/backing.py": "07a44a6ea981f6541b96dc75c9d475051a3042c0647e98387d850695529020f8",
+  "src/thatching.py": "3f681afaa5741615fac916dbaa40d9215b44c8054b7543c0cd838341a0f11664",
+  "src/twyllbek.py": "9d194a4121b9217047e3a5636eb2cd3bf54acceda57cbebf69aba2f3e1436129"
+ },
+ "files": {
+  "run.py": "d8aadfe81b3d9abf8f1337bf38de666008792e8edf6154a6f0b77aa57a03fcf7",
+  "evidence.jsonl": "92cfa770fa05842bb6c507b46dffb6de57617c3b01ae1ce6ec2142a658eca19a",
+  "winding.py": "658e69f9067746ae6541f0525aea0f4fff4f1e05b237d0940c52f116b91e8c1e",
+  "winding.json": "3edd7f3a4e631e43d074936fc54f55561ddf390cf4be0e086f0f788cf481e792",
+  "trial.py": "fe245f7856787436a63d1ffe8cc891d087371a54618d7a8a7b7d73c17b80dd63",
+  "trial.json": "1e631d8471ddf2bed29cb99f1aac87d01216d0ae1a6d19b9d6376121d551aece",
+  "trial19.json": "1b9d58c4a2893ad5afdbf77a4c2b1f7d7fa2be5e4788e3e3fbac507c7c30ff77",
+  "test_reed_ends.py": "1288fa0babc2c65fd76e7cb5cd9aae3a1cc453057e009dd77a794d41f9167f32",
+  "tests.log": "d741f6c9c37ac0fe467f3ce9da4cfb05bf1bb0a99a11fac16ff136ed0e816d13",
+  "cord.diff": "334d54c1718b92d3246758caa6942a7e8be8a329e46d21056472bc5d446f5c5c",
+  "reedrooms.py": "f114cfd18c80cc7392dbb8a63f247e6d085592259ad0fa72b784472fd83734c2",
+  "summarize.py": "96467e4749f8a40f39e7470e58bb8ea5f67369384ee1efe9f4c16fe3d324e2d5"
+ },
+ "groups": 30,
+ "pieces": 14,
+ "hits": 42,
+ "operators": {
+  "loft": {
+   "groups": 10,
+   "pixels": 13,
+   "pieces": [
+    "Outshut1",
+    "Outshut2",
+    "Outshut3"
+   ],
+   "frontFound": 13,
+   "sameFamily": 0,
+   "maxDepthChangeMM": 119.57558965259452,
+   "minNormalZ": -0.8733097314834595,
+   "note": "reedrooms.stick triangular open weft. All 60 side triangles point out. All 13 reverse rays enter an uncapped end first. Tested a capped variant.",
+   "minimumOutwardDistanceMM": 5.991923610519143
+  },
+  "writ fragment": {
+   "groups": 1,
+   "pixels": 4,
+   "pieces": [
+    "WritFrame"
+   ],
+   "frontFound": 4,
+   "sameFamily": 4,
+   "maxDepthChangeMM": 1.3322676295501878e-12,
+   "minNormalZ": -0.3105563819408417,
+   "note": "records.writs explicitly authors both orientations. 19 exact reverse pairs. All four nearest reverse pixels have coplanar fronts."
+  },
+  "bedding": {
+   "groups": 1,
+   "pixels": 1,
+   "pieces": [
+    "brickentry"
+   ],
+   "frontFound": 1,
+   "sameFamily": 1,
+   "maxDepthChangeMM": 0.003220664843262,
+   "minNormalZ": 0.0017192441737279296,
+   "note": "fabric.bedding authors both orientations. Same family front on the same ray."
+  },
+  "inlaid rhombus": {
+   "groups": 1,
+   "pixels": 1,
+   "pieces": [
+    "Outshut1"
+   ],
+   "frontFound": 1,
+   "sameFamily": 0,
+   "maxDepthChangeMM": 18.68316919479973,
+   "minNormalZ": -0.0036404975689947605,
+   "note": "reedrooms.rhomb positive local Y faces room. All 124 packed triangles point toward room interior in XY. One glancing exterior ray sees its reverse before the wall."
+  },
+  "rooted tuft": {
+   "groups": 8,
+   "pixels": 8,
+   "pieces": [
+    "PavementWalkac09276d8a70"
+   ],
+   "frontFound": 0,
+   "sameFamily": 0,
+   "maxDepthChangeMM": null,
+   "minNormalZ": 0.003335815155878663,
+   "note": "twyllbek.seam shoulders rise from an open root. Back rays intersect upward or outward normals. Isolated underside exposure remains untested in placement."
+  },
+  "barrel tile": {
+   "groups": 6,
+   "pixels": 9,
+   "pieces": [
+    "LeanTo0e8ee5bf9a86",
+    "LeanTo53028be7bc86",
+    "LeanTob6eef6accc64",
+    "LeanToceb8f7d6d7e7",
+    "LeanToea4b77229d9f"
+   ],
+   "frontFound": 5,
+   "sameFamily": 0,
+   "maxDepthChangeMM": 235.23139635686974,
+   "minNormalZ": 0.2803022861480713,
+   "note": "roofing._roll field laps, no crest or starter. All nine affected normals have positive Z. Interiors exposed from back at the level of isolated stock. Four rays have no opaque front."
+  },
+  "scribed pan course": {
+   "groups": 1,
+   "pixels": 1,
+   "pieces": [
+    "LeanTo0f92eb1c78d5"
+   ],
+   "frontFound": 1,
+   "sameFamily": 0,
+   "maxDepthChangeMM": 358.8927593698976,
+   "minNormalZ": 0.015845434740185738,
+   "note": "backing.tilefield returned drip faces outward along negative Y. The nearest culled front sits deeper in the cut."
+  },
+  "eave splint": {
+   "groups": 1,
+   "pixels": 1,
+   "pieces": [
+    "LeanReed478baa1ae1"
+   ],
+   "frontFound": 1,
+   "sameFamily": 0,
+   "maxDepthChangeMM": 32.54996552443146,
+   "minNormalZ": 0.9903458952903748,
+   "note": "thatching._straight folded open strip with a positive Z struck normal. An underlying reed sheaf sits behind the back hit."
+  },
+  "trailing shoot": {
+   "groups": 1,
+   "pixels": 4,
+   "pieces": [
+    "KeepWard"
+   ],
+   "frontFound": 4,
+   "sameFamily": 4,
+   "maxDepthChangeMM": 58.39693305747318,
+   "minNormalZ": -0.2813665270805359,
+   "note": "breach.seep emits reverse-wound warped quads with alternate diagonals. All four rays have a front on the same shoot, displaced in depth. Not an exact front pair."
+  }
+ },
+ "method": "Replay frozen 152 by 114 orbit pixels against matching stock pack, owner, geometry and cutout digests. Intersect each recorded ray against all triangles at double precision. Test the closest opaque front after backface culling. No marked cutout occurs among affected models. Winding consistency on exactly two-owner edges uses exact float positions. Open boundaries or multiple triangles on the same edge do not certify a closed solid. Interior and exterior are isolated from surrounding gameplay placements.",
+ "firstTrial": {
+  "gameNear": {
+   "Outshut1:game:0": {
+    "triangles": [
+     33269,
+     33345
+    ],
+    "control": "c790dbd4a4a162db34a28cf3eccb27331e5ef44572b29d6a2839a9d90732635a",
+    "trial": "be48a7877eb59be4e2ce0ba524ebbe7357d31cc610927719d4b26fdff12efc42"
+   },
+   "Outshut2:game:0": {
+    "triangles": [
+     30379,
+     30455
+    ],
+    "control": "20af90fe2af9ea9a0b71ef68d6c4980ac52aac72df66f669c66ed883fd92ccaf",
+    "trial": "8f2e8b1604c0865822bee7a831cecdc792c6f25af41595a61e4209d1faf8a412"
+   },
+   "Outshut3:game:0": {
+    "triangles": [
+     33070,
+     33146
+    ],
+    "control": "50a8a831aa72d6605f16495645fc14618597ede754e999178976384a141ed7c7",
+    "trial": "73c2824974b946d8fbe5e2d701c2847114a02446e870e6bb44dc92a4d76f6fc8"
+   }
+  },
+  "longCordOrbitBack": [
+   21,
+   2
+  ],
+  "flaggedPixelsWithFrontAtCap": 13,
+  "positionsMissing": 0,
+  "farIdentical": 6
+ },
+ "withBorders": {
+  "gameNear": {
+   "Outshut1:game:0": {
+    "triangles": [
+     33269,
+     33353
+    ],
+    "control": "c790dbd4a4a162db34a28cf3eccb27331e5ef44572b29d6a2839a9d90732635a",
+    "trial": "e8bca34f48df230000da1eddc7a84f3da5ced00248f931c3e837e09e211f2ae3"
+   },
+   "Outshut2:game:0": {
+    "triangles": [
+     30379,
+     30463
+    ],
+    "control": "20af90fe2af9ea9a0b71ef68d6c4980ac52aac72df66f669c66ed883fd92ccaf",
+    "trial": "f4cd088acd144abc5a2702d10203e9c4d638ceb979738a3f02f2245fbe8347ef"
+   },
+   "Outshut3:game:0": {
+    "triangles": [
+     33070,
+     33154
+    ],
+    "control": "50a8a831aa72d6605f16495645fc14618597ede754e999178976384a141ed7c7",
+    "trial": "119f16691bd09f5eff5a99490ee0617e24f1609a472c2d68f77dcad3170a1cd8"
+   }
+  },
+  "longCordOrbitBack": [
+   21,
+   0
+  ],
+  "flaggedPixelsWithFrontAtCap": 13,
+  "positionsMissing": 0,
+  "farIdentical": 6
+ },
+ "sourceNear": {
+  "Outshut1:source:0": {
+   "old": "2d13a4e377c48426eaf1bf4a08907021eae5caa21d0a9dd9e028dc84bf482fb9",
+   "new": "9a17a6e596a6445eb840ccad872172bc3437550c429f69be81f2bcbc2bd72396",
+   "triangles": [
+    175493,
+    175577
+   ],
+   "hulls": 14,
+   "sockets": 10,
+   "capped": [
+    0,
+    4620
+   ]
+  },
+  "Outshut2:source:0": {
+   "old": "b3e51d278e0e3255f04f4f492075993452bba4f9d88091985babc0ac58b11376",
+   "new": "d79e1873ff6dcb6099ac832b87e19d1486fe144cad513e676c47266196a94e6d",
+   "triangles": [
+    160839,
+    160923
+   ],
+   "hulls": 13,
+   "sockets": 8,
+   "capped": [
+    0,
+    3864
+   ]
+  },
+  "Outshut3:source:0": {
+   "old": "c715c0c31b72fb28835998441fbe90e5bdaece4938ae190e16a8e3aed450facb",
+   "new": "e74b3e1a00f56e2677ad5452e5f8a71b601fa5583a7373074bb0becb61348be6",
+   "triangles": [
+    170306,
+    170390
+   ],
+   "hulls": 18,
+   "sockets": 6,
+   "capped": [
+    0,
+    3840
+   ]
+  }
+ },
+ "fit": "Three rooms, both near and distant profiles. Seeds, sockets, hulls and noncord group bytes identical in all cases. Game runtime untested. Count includes all 12 orbit poses per room and all long triangular cords over 3 metres, not only families in the reverse-only set."
+}

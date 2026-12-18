@@ -5,7 +5,7 @@ from hashlib import sha256
 import json
 import re
 
-def index(gallery,checked,out):
+def index(gallery,checked,out,triage=None):
     summary=json.loads((gallery/'summary.json').read_bytes())
     evidence=json.loads((checked/'summary.json').read_bytes())
     if summary['recipe']!=evidence['recipe']:raise ValueError('Different surveys')
@@ -31,6 +31,12 @@ def index(gallery,checked,out):
         records.append(x)
     if not records:raise ValueError('No matched images')
     result=dict(records=records,snapshot=summary['recipe']['recipe'],methods=len({x['op'] for x in records}))
+    if triage:
+        t=json.loads(triage.read_bytes())
+        for name in ('summary.json','variants.csv','families.csv.gz'):
+            if t['inputs'][name]!=sha256((checked/name).read_bytes()).hexdigest():
+                raise ValueError('Different projection inputs '+name)
+        result['coverage']={k:t[k] for k in ('method','lod','totals','sameLensImplementation')}
     with (out/'index.tmp').open('w') as file:json.dump(result,file,separators=(',',':'))
     (out/'index.tmp').replace(out/'index.json')
     print(len(records),'paired images')
@@ -38,5 +44,6 @@ def index(gallery,checked,out):
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     for key in ['gallery','checked','out']:cli.add_argument(key,type=Path)
+    cli.add_argument('--triage',type=Path)
     args=cli.parse_args()
-    index(args.gallery,args.checked,args.out)
+    index(args.gallery,args.checked,args.out,args.triage)

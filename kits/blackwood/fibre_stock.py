@@ -106,6 +106,37 @@ def hawser(f,point,radius):
     strand(f,[point(i/count) for i in range(count+1)],radius,lay=lay,sides=9)
 
 
+def seizing(f,x,y,z,seat,r,n):
+    """One skin over adjoining turns on a round pile. The two ends finish
+    inside solid stock. Keep the circumferential yarns in register.
+    """
+    if not 0<seat<r or n<1:raise ValueError('invalid seizing')
+    sides=max(14,ceil(pi/np.arccos(1-min(.5,.00155/(r+.011)))))
+    profile=[(z,seat)]
+    for i in range(n):
+        v=z+.043*i
+        profile.extend(((v+.003,r),(v+.015,r+.011),(v+.034,r+.009)))
+    top=z+.043*n+.003
+    profile.extend(((top-.003,r),(top,seat)))
+    angles=np.arange(sides)*tau/sides
+    phase=7*x+11*y+13*z
+    rings=[]
+    for h,R in profile:
+        rings.append([(x+R*cos(a),y+R*sin(a),h+.00085*sin(2*a+phase)) for a in angles])
+    stride=round(tau*(r+.006)*15/.471)*.471/15
+    u=0.
+    for j,(a,b) in enumerate(zip(rings,rings[1:])):
+        v=u+np.linalg.norm(np.subtract(profile[j+1],profile[j]))
+        for k in range(sides):
+            low,hi=stride*(k-1)/sides,stride*k/sides
+            f.face('cord',(a[k-1],a[k],b[k],b[k-1]),(.142,phase%1.),
+                   [(u,-low),(u,-hi),(v,-hi),(v,-low)])
+        u=v
+    for row,h,order in ((rings[0],z,-1),(rings[-1],top,1)):
+        for k in range(sides):
+            f.face('cord',[(x,y,h),row[k-1],row[k]][::order])
+
+
 def blade(f,m,side,size,phase,*,broad):
     """Closed leaf. Progress from petiole to tip along a curved midrib.
     The two lobes fold back on the axis, with a smaller rib below.
@@ -321,7 +352,7 @@ def faced_cloth(f,patches,depth=.0028):
         yield mat,[b,a,back[a],back[b]],chart
 
 
-def bind_selvage(f,first,second):
+def bind_selvage(f,first,second,*,seam_angle=None):
     """Sewn colours share cut stations across different material fields.
     The far mesh retains the submitted edge points without resampling.
     """
@@ -333,10 +364,25 @@ def bind_selvage(f,first,second):
                 target[tuple(point)]=value.copy()
         if mat!=second:return
         from tooling import smooth
-        for point,value in zip(before.reshape(-1,3),v[:,:3]):
+        affected=[]
+        for index,(point,value) in enumerate(zip(before.reshape(-1,3),v[:,:3])):
             hit=target.get(tuple(point))
-            if hit is not None:value[:]=hit
-        smooth(v,44)
+            if hit is not None:
+                value[:]=hit
+                if seam_angle is not None:affected.append(index//3)
+        if seam_angle is None:return smooth(v,44)
+        if not affected:return
+        # A hard wood seam shares locations, not a smoothing group.
+        # Preserve independent dressing on the rest of the plank.
+        ids=np.unique(affected)
+        triangles=v.reshape(-1,3,8)
+        rows=triangles[ids]
+        pos=rows[:,:,:3].astype(float)
+        normal=np.cross(pos[:,1]-pos[:,0],pos[:,2]-pos[:,0])
+        normal/=np.maximum(np.linalg.norm(normal,axis=1,keepdims=True),1.e-14)
+        rows[:,:,3:6]=normal[:,None,:]
+        smooth(rows.reshape(-1,8),seam_angle)
+        triangles[ids]=rows
     if hasattr(f,'faces'):vars(f).setdefault('normal_guides',[]).append(stitch)
 
 

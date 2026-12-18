@@ -175,6 +175,10 @@ RULES = {
         'lifting lead','continuous run','sheave',
         lambda a: (dict(diameter=mm(a['diameter']),sides=int(a['n']),caps=bool(a['caps'])),
                    mm(sum(math.dist(p,q) for p,q in zip(a['path'],a['path'][1:]))))),
+    'boats._wave': (
+        'rolled bulwark trim','bed on strake','hull',
+        lambda a: (dict(section=[31,29],stations=len(a['rings'])),
+                   mm(sum(math.dist(p[0],q[0]) for p,q in zip(a['rings'],a['rings'][1:]))))),
     'portcraft.cord': (
         'rigging line','eye to eye','harbour',
         lambda a: (dict(diameter=mm(a['d']),sag=mm(a['sag']),sides=int(a['count'])),
@@ -233,6 +237,9 @@ RULES = {
         lambda a: (dict(wall=bool(a['wall']),eye=mm(a['eye'])),None)),
     'light_stock.four_light': (
         'beacon','plinth','street',lambda a: (dict(panes=4),None)),
+    'fibre_stock.seizing': (
+        'compression wrap','round core','cordage',
+        lambda a: (dict(radius=mm(a['r']),seat=mm(a['seat']),turns=int(a['n']),sides=int(a['sides'])),None)),
     'fibre_stock.strand': (
         'laid fibre','bound end','cordage',
         lambda a: (dict(radius=mm(a['radius']),sides=int(a['sides'])),None)),
@@ -261,6 +268,9 @@ RULES = {
     'homestead.knee': (
         'quadrant knee','post to binding joist','room',
         lambda a: (dict(section='continuous sweep',ornament=bool(a['rank']>0)), None)),
+    'worked.mooring_post': (
+        'mooring post','flared stop','quay',
+        lambda a: (dict(shaft=mm(a['shaft']),head=mm(a['head']),height=mm(a['height']),embed=mm(a['embed'])),None)),
     'worked.newel': (
         'newel','blind tenon and cross pin','guard',
         lambda a: (dict(stock=mm(a['stock']),bands=len(a['bands']),cap=a['cap']),
@@ -349,6 +359,7 @@ def operation(method, a, lod, site, environment):
         p = dict(shape(a['outline']),depth=mm(a['d']))
     elif method == 'bedding':
         p = {k:mm(a[k]) for k in ('clear','head','base','height','seat')}
+        if a.get('flush_ends'):p['flushEnds']=True
         joint,exposure = 'behind jamb','recess'
     elif method == 'arch':
         p = dict(radius=mm(a['r']),thickness=mm(a['t']),depth=mm(a['d']),
