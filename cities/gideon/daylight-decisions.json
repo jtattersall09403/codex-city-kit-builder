@@ -1,8 +1,8 @@
 {
  "West arena yard/entry.1/RuctionHall/daylight/2": {
-  "decision": "shaft",
-  "light": "One cool non-shadowing shaft light per barred quarry light by day, off at night. No sky is visible.",
-  "basis": "The head is 2.3 m below West arena yard paving and the yard has no grating above it. The barred recess reads as a borrowed-light shaft. A yard grating at the projected point is an exterior change.",
+  "decision": "disabled",
+  "light": "No daylight source. The barred quarry light is a blind recess lit by the hall lanterns; the glass stays unlit by day and night.",
+  "basis": "Measured from the door pose, the light is 8.94 m from the arena centre at arena sector 27.9 (sector 27 about the hall centre, which lies 2.66 m from the arena centre along the door axis, undercroft.json bearing.offset). Its head is 2.3 m below the seating surface, under the flank stair sector beside the West gate (sector 28), not under West arena yard. No grating or shaft reaches the exterior there, so no daylight is admitted. A future outlet is a riser grating in that sector with a shaft to the recess.",
   "at": [
    5.452,
    -9.443,
@@ -10,9 +10,9 @@
   ]
  },
  "West arena yard/entry.1/RuctionHall/daylight/5": {
-  "decision": "shaft",
-  "light": "One cool non-shadowing shaft light per barred quarry light by day, off at night. No sky is visible.",
-  "basis": "The head is 2.3 m below West arena yard paving and the yard has no grating above it. The barred recess reads as a borrowed-light shaft. A yard grating at the projected point is an exterior change.",
+  "decision": "disabled",
+  "light": "No daylight source. The barred quarry light is a blind recess lit by the hall lanterns; the glass stays unlit by day and night.",
+  "basis": "Measured from the door pose, the light is 12.68 m from the arena centre at arena sector 1.1 (sector 0 about the hall centre, which lies 2.66 m from the arena centre along the door axis, undercroft.json bearing.offset). Its head is 2.3 m below the seating surface, under the top seating rows of sector 1, not under West arena yard. No grating or shaft reaches the exterior there, so no daylight is admitted. A future outlet is a riser grating in that sector with a shaft to the recess.",
   "at": [
    9.443,
    5.452,
@@ -20,9 +20,9 @@
   ]
  },
  "West arena yard/entry.1/RuctionHall/daylight/9": {
-  "decision": "shaft",
-  "light": "One cool non-shadowing shaft light per barred quarry light by day, off at night. No sky is visible.",
-  "basis": "The head is 2.3 m below West arena yard paving and the yard has no grating above it. The barred recess reads as a borrowed-light shaft. A yard grating at the projected point is an exterior change.",
+  "decision": "disabled",
+  "light": "No daylight source. The barred quarry light is a blind recess lit by the hall lanterns; the glass stays unlit by day and night.",
+  "basis": "Measured from the door pose, the light is 13.51 m from the arena centre at arena sector 8.4 (sector 9 about the hall centre, which lies 2.66 m from the arena centre along the door axis, undercroft.json bearing.offset). Its head is 2.3 m below the seating surface, under the flank stair sector beside the East gate (sector 8), inside the drum, not under West arena yard. No grating or shaft reaches the exterior there, so no daylight is admitted. A future outlet is a riser grating in that sector with a shaft to the recess.",
   "at": [
    -5.452,
    9.443,
@@ -30,9 +30,9 @@
   ]
  },
  "West arena yard/entry.1/RuctionHall/daylight/11": {
-  "decision": "shaft",
-  "light": "One cool non-shadowing shaft light per barred quarry light by day, off at night. No sky is visible.",
-  "basis": "The head is 2.3 m below West arena yard paving and the yard has no grating above it. The barred recess reads as a borrowed-light shaft. A yard grating at the projected point is an exterior change.",
+  "decision": "disabled",
+  "light": "No daylight source. The barred quarry light is a blind recess lit by the hall lanterns; the glass stays unlit by day and night.",
+  "basis": "Measured from the door pose, the light is 10.08 m from the arena centre at arena sector 16.7 (sector 18 about the hall centre, which lies 2.66 m from the arena centre along the door axis, undercroft.json bearing.offset). Its head is 2.3 m below the seating surface, under the second seating row of sector 17, not under West arena yard. No grating or shaft reaches the exterior there, so no daylight is admitted. A future outlet is a riser grating in that sector with a shaft to the recess.",
   "at": [
    -9.443,
    -5.452,
