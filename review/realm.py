@@ -70,7 +70,7 @@ def audit(city,spaces,ledger,programme,routes,reservations,views,path='atlas/cit
             if not fixed.get('drain') and not fixed.get('cover'):missing.append('no drain or cover')
             if not fixed.get('light'):missing.append('no fixed light')
             if len(fixed)<3:missing.append(f'{len(fixed)} kinds of fixed stock')
-            if not all(b['passable'] for b in both):missing.append('route')
+            if not all(b['passable'] for b in both) and zone['kind']!='closed yard':missing.append('route')
             if not {'Cross','Foot'}&set(seen):missing.append('no ground view')
         rows.append(dict(name=name,kind=zone['kind'],area=round(zone['area'],1),use=want.get('use',zone['purpose']),
             underfoot=floor,fixed=dict(sorted(stock.items())),stock=dict(kinds.most_common()),envelopes=envelopes,
