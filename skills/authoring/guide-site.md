@@ -16,6 +16,14 @@ Measure the residual polygon area and widest gap at each level. Resolve all of i
 python src/host_audit.py . --decisions plans/host-decisions.json --out ../scratch/house-sections
 ~~~
 
+Then difference the whole band behind each straight curtain run. Every point must lie in a structure or a named space. The tool lists unassigned area, its widest circle and any slit against the wall that a standing body cannot enter. Probe the saved masks on the packed scene as well.
+
+~~~sh
+python src/curtain_gap.py . --wallhomes survey/wallhomes.json --out ../scratch/curtain-gap
+~~~
+
+Occupy an empty run with curtain households from plans/wallhomes.json. Give each run its axis on the wall centre line, a trim at both towers and one gallery bay for each house. The installer refuses a roof or porch within 0.06 m of a tower or gate and appends the houses after every numbered plot, so no existing door slot moves. A new slot needs the full interior build.
+
 Compare opportunities.json, households.csv and the assignment footprints to the installed meshes. Planning coverage and actual closure are separate counts. Test a previously unseen corner with a sloping abutment, a constrained passage and a changed neighbour. Inspect rear rooms, cut sections, the wall walk above and oblique roof views. Check light and air for any room that lost an opening.
 
 ## Finish all the intervening ground

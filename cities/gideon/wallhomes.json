@@ -1,0 +1,13 @@
+[
+ {"id":"C09","axis":[[76, 1], [70, 25]],"pitch":3.6,"depth":3.36,"level":2.75,"trim":[1.55, 1.35],"homes":[
+  {"name":"Castle bank factors","occupation":"factor","use":"residence","door":0,"gallery":1,"face":"brick","lamp":true},
+  {"name":"Castle bank tally house","occupation":"clerk","use":"residence","door":1,"gallery":0,"face":"ochre","ivy":true}
+ ]},
+ {"id":"C10","axis":[[68.71267, 26.20748], [54.40429, 39.62826]],"pitch":3.6,"depth":3.36,"level":2.75,"trim":[0.85, 1.5],"homes":[
+  {"name":"Castle gate toll house","occupation":"clerk","use":"residence","door":1,"gallery":0,"face":"brick","lamp":true}
+ ]},
+ {"id":"C11","axis":[[41.16467, 51.56727], [19.71837, 56.597]],"pitch":3.6,"depth":3.36,"level":2.75,"trim":[1.05, 1.8],"homes":[
+  {"name":"Upper gate eel seller","occupation":"household","use":"residence","door":0,"gallery":1,"face":"ochre","ivy":true},
+  {"name":"Upper gate herb dryer","occupation":"household","use":"residence","door":1,"gallery":0,"face":"brick","lamp":true}
+ ]}
+]
