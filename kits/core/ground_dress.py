@@ -175,6 +175,212 @@ def plan(scene,path,site,spaces,walks,width,kit,*,seed=129,trace=trace_floor):
   accepted.append(row)
  return dict(seed=seed,excluded=[b[0] for b in blocks],rejected=dict(reject),placements=accepted)
 
+# Permanent public furniture and the planning envelopes beside it. Sizes
+# are the stock's own footprint: half width, depth in front of the wall
+# socket, and the standing room an actor needs before it.
+RADIUS=32/70
+FURNITURE={'StoneSeat':dict(kind='seat',half=1.09,depth=.75,back=.022,out=.239,stand=.62),
+           'RingBitt':dict(kind='tether',radius=.55)}
+
+def rectangle(x,y,a,half,near,far):
+ # Local X follows the wall and -Y faces the open ground, as for a facade.
+ return sh.Polygon([offset(x,y,a,u,d) for u,d in ((-half,near),(half,near),(half,far),(-half,far))])
+
+def reach(scene,path,origins,directions,limit):
+ """Distance in metres to the first face along each world ray, or infinity past the limit."""
+ import zones
+ from contextlib import nullcontext
+ from embreex.rtcore_scene import EmbreeScene
+ from embreex.mesh_construction import TriangleMesh
+ origins=np.asarray(origins,float);directions=np.asarray(directions,float)
+ best=np.full(len(origins),np.inf)
+ ends=origins+directions*limit
+ lo=np.minimum(origins,ends);hi=np.maximum(origins,ends)
+ bykey={}
+ for i,row in enumerate(scene['layout']):bykey.setdefault(row[0],[]).append(i)
+ with (nullcontext(path) if callable(path) else Path(path).open('rb')) as src:
+  for key,ids in bykey.items():
+   near=[i for i in ids if ((lo[:,:2]<=np.array(scene['layout'][i][1:3])+60)&(hi[:,:2]>=np.array(scene['layout'][i][1:3])-60)).all(1).any()]
+   if not near or key in ('Land','Water'):continue
+   tri=src(key) if callable(src) else zones.positions(src,scene['pieces'][key])
+   if not len(tri):continue
+   a0=tri.reshape(-1,3).min(0);a1=tri.reshape(-1,3).max(0)
+   mid=(a0+a1)*.5;rtc=None
+   for i in near:
+    _,x,y,z,a,_,sx,sy,sz=scene['layout'][i]
+    c,s=math.cos(a),math.sin(a)
+    centre=np.array([x+mid[0]*sx*c-mid[1]*sy*s,y+mid[0]*sx*s+mid[1]*sy*c])
+    radius=np.linalg.norm((a1[:2]-a0[:2])*[sx,sy])*.5+.001
+    ok=((lo[:,:2]<=centre+radius)&(hi[:,:2]>=centre-radius)).all(1)&(lo[:,2]<=z+a1[2]*sz)&(hi[:,2]>=z+a0[2]*sz)
+    if not ok.any():continue
+    def local(v):return np.column_stack(((c*v[:,0]+s*v[:,1])/sx,(c*v[:,1]-s*v[:,0])/sy,v[:,2]/sz))
+    if rtc is None:
+     rtc=EmbreeScene();TriangleMesh(rtc,np.ascontiguousarray(tri,'f'))
+    h=rtc.run(local(origins[ok]-[x,y,z]).astype('f'),local(directions[ok]).astype('f'),output=1)
+    t=np.where(h['geomID']>=0,h['tfar'],np.inf)
+    t[t>limit]=np.inf
+    k=np.flatnonzero(ok)
+    best[k]=np.minimum(best[k],t)
+ return best
+
+def wall_slots(site,spec,step=.8,corner=1.3):
+ for h in site['homes']:
+  if 'bays' not in h:continue
+  w,d=np.array(h['bays'])*3.2
+  x,y,z=h['centre']
+  for side in range(4):
+   a=h['yaw']+side*math.pi/2
+   length,depth=(w,d) if side%2==0 else (d,w)
+   for j in range(max(0,int((length-2*corner-2*spec['half'])/step)+1)):
+    u=-length/2+corner+spec['half']+j*step
+    yield f"seat/{h['name']}/{side}/{j}",'house/'+h['name'],offset(x,y,a,u,depth*.5+spec['out']),a
+
+def edge_slots(area,name,inset=.95,step=1.6):
+ for n,poly in enumerate(sh.get_parts(area)):
+  loop=sh.orient_polygons(poly,exterior_cw=True).exterior
+  for j in range(int(loop.length/step)):
+   l,c,r=[loop.interpolate((j*step+dt)%loop.length) for dt in (-.48,0,.48)]
+   if l.distance(r)<.925:continue
+   a=math.atan2(r.y-l.y,r.x-l.x)
+   yield f"post/{name}/{n}/{j}",offset(c.x,c.y,a,0,inset),a
+
+def furnish(scene,path,site,spaces,walks,width,programme,*,fitted=(),stock=FURNITURE,seed=129,trace=trace_floor,sight=reach):
+ """Seat, tether and reserve each programmed space on probed paving.
+
+ A fixture is permanent stock. An envelope is an empty rectangle kept for
+ a separate stall, cart or attendant. Unmet items are returned, never forced.
+ """
+ spaces=sorted((v for v in spaces if v['name'] in programme),key=lambda v:v['name'])
+ blocks=list(exclusions(site,spaces,scene['layout'],walks,width))
+ blocks+=[('fitting/'+r['slot'],sh.Point(r['pose'][:2]),r['radius']+.2) for r in fitted]
+ # Low wall fittings the street survey does not reserve.
+ blocks+=[(f'{g}/{k}/{i}',sh.Point(x,y),1.3) for i,(k,x,y,z,a,g,*_) in enumerate(scene['layout']) if k.startswith(('Cistern','Grille','UrnPier'))]
+ index=sh.STRtree([b[1] for b in blocks])
+ far=max(b[2] for b in blocks)+3
+ def room(shape,own=None):
+  near=index.query(shape,predicate='dwithin',distance=far)
+  return min((blocks[i][1].distance(shape)-blocks[i][2] for i in near if blocks[i][0]!=own),default=far)
+ def grid(x,y,z,a,half,near,to,nu=5,nd=3):
+  return [(*offset(x,y,a,u,d),z) for u in np.linspace(-half,half,nu) for d in np.linspace(near,to,nd)]
+ found=[];points=[];rays=[];reject=Counter()
+ def propose(slot,key,zone,p,a,shape,floor,beams,gap):
+  found.append((slot,key,zone,p,a,shape,len(points),len(points)+len(floor),len(rays),len(rays)+len(beams),gap))
+  points.extend(floor);rays.extend(beams)
+ for zone in spaces:
+  area=sh.geometry.shape(zone['geometry']).buffer(0)
+  want=programme[zone['name']];level=zone['centre'][2]
+  if want.get('seats'):
+   spec=stock['StoneSeat'];depth=spec['depth']+spec['stand']
+   # House walls first, then any edge of the space: a curtain, rim or terrace face found by the rays.
+   edges=[('seat/'+slot[5:],None,p,a) for slot,p,a in edge_slots(area,zone['name'],inset=.3,step=.8)]
+   for slot,own,p,a in [*wall_slots(site,spec),*edges]:
+    shape=rectangle(*p,a,spec['half'],0,depth)
+    if not area.buffer(.01).covers(shape):continue
+    gap=room(shape,own)
+    if gap<0:
+     reject[zone['name'],'StoneSeat','clearance']+=1;continue
+    # Six rays find the wall behind. Nine more sweep the standing room.
+    back=[((*offset(*p,a,u,.3),level+h),(-math.sin(a),math.cos(a),0),.9) for u in (-.7,0,.7) for h in (.25,.95)]
+    front=[((*offset(*p,a,u,.04),level+h),(math.sin(a),-math.cos(a),0),depth+RADIUS) for u in (-.9,0,.9) for h in (.75,1.2,1.7)]
+    propose(slot,'StoneSeat',zone,p,a,shape,grid(*p,level,a,spec['half'],.08,depth),back+front,gap)
+  if want.get('tethers'):
+   spec=stock['RingBitt']
+   for slot,p,a in edge_slots(area,zone['name']):
+    shape=sh.Point(p).buffer(spec['radius'])
+    gap=min(room(shape),area.boundary.distance(sh.Point(p))-spec['radius'])
+    if gap<0:
+     reject[zone['name'],'RingBitt','clearance']+=1;continue
+    ring=[(p[0]+spec['radius']*f*math.cos(t),p[1]+spec['radius']*f*math.sin(t),level) for f in (0,.5,1) for t in np.linspace(0,math.tau,9)[:-1]]
+    spokes=[((*p,level+.5),(math.cos(t),math.sin(t),0),.9) for t in np.linspace(0,math.tau,9)[:-1]]
+    propose(slot,'RingBitt',zone,p,a,shape,ring,spokes,gap)
+  for k,(role,w,d) in enumerate(want.get('pitches',())):
+   inner=area.buffer(-(min(w,d)/2+.15))
+   if inner.is_empty:continue
+   l,b,r,t=inner.bounds
+   for i,x in enumerate(np.arange(l,r,.7)):
+    for j,y in enumerate(np.arange(b,t,.7)):
+     c=sh.Point(x,y)
+     if not inner.covers(c):continue
+     q=area.boundary.interpolate(area.boundary.project(c))
+     # Back to the nearest edge. The attendant stands on the open side.
+     a=math.atan2(c.y-q.y,c.x-q.x)+math.pi/2
+     shape=rectangle(x,y,a,w/2,-d/2,d/2+.62+RADIUS)
+     if not area.covers(shape):continue
+     gap=room(shape)
+     if gap<0:
+      reject[zone['name'],role,'clearance']+=1;continue
+     posts=[((*offset(x,y,a,u,v),level+1.),(0,0,1),1.4) for u in (-w/2,w/2) for v in (-d/2,d/2)]
+     propose(f"pitch/{zone['name']}/{k}/{i}.{j}",role,zone,(x,y),a,shape,grid(x,y,level,a,w/2,-d/2,d/2+.62),posts,gap)
+ z=np.empty(0);hit=np.empty(0)
+ if points:z,_=trace(scene,path,np.array(points))
+ if rays:hit=sight(scene,path,[r[0] for r in rays],[r[1] for r in rays],max(r[2] for r in rays))
+ ready=[]
+ for slot,key,zone,p,a,shape,start,end,first,last,gap in found:
+  floor=z[start:end];span=hit[first:last];limit=np.array([r[2] for r in rays[first:last]])
+  if not np.isfinite(floor).all():
+   reject[zone['name'],key,'bedding']+=1;continue
+  # Fixed stock needs a level bed. A stall or cart tolerates a 6% fall.
+  if np.ptp(floor)>(.045 if key in stock else .06*math.dist(*shape.exterior.coords[:3:2])):
+   reject[zone['name'],key,'grade']+=1;continue
+  shift=0.
+  if key=='StoneSeat':
+   wall,span,limit=span[:6]-.3,span[6:],limit[6:]
+   # Standing masonry within 0.6 m of the socket and flat to 40 mm.
+   if not np.isfinite(wall).all() or wall.min()<-.05 or wall.max()>.6 or np.ptp(wall)>.04:
+    reject[zone['name'],key,'backing']+=1;continue
+   shift=float(wall.min())-stock[key]['back']
+   p=offset(*p,a,0,-shift)
+   shape=rectangle(*p,a,stock[key]['half'],0,stock[key]['depth']+stock[key]['stand'])
+  if (span<=limit).any():
+   reject[zone['name'],key,'obstructed']+=1;continue
+  ready.append(dict(slot=slot,key=key,zone=zone['name'],pose=[*map(float,p),float(floor.max()),float(a)],
+     margin=float(gap),delta=float(np.ptp(floor)),seated=round(shift,4),footprint=[list(map(float,c)) for c in shape.exterior.coords[:-1]]))
+ fixtures=[];reserved=[];taken=[]
+ quota={(z,k):programme[z].get(n,0) for z in programme for k,n in (('StoneSeat','seats'),('RingBitt','tethers'))}
+ # Fixed stock first, each by an independent draw. Envelopes then take
+ # the roomiest remaining station, so a stall never straddles a bench.
+ for r in sorted((r for r in ready if r['key'] in stock),key=lambda r:number(seed,r['slot'],'priority')):
+  shape=sh.Polygon(r['footprint'])
+  if not quota[r['zone'],r['key']] or any(shape.distance(q)<(6 if k==r['key'] else 1.2) for k,q in taken):continue
+  quota[r['zone'],r['key']]-=1;taken.append((r['key'],shape));fixtures.append(r)
+ for zone,want in sorted(programme.items()):
+  for k,(role,w,d) in enumerate(want.get('pitches',())):
+   options=[r for r in ready if r['slot'].startswith(f'pitch/{zone}/{k}/') and all(sh.Polygon(r['footprint']).distance(q)>=.6 for _,q in taken)]
+   if not options:continue
+   r=max(options,key=lambda r:(round(min(r['margin'],1.5),1),number(seed,r['slot'],'priority')))
+   x,y,_,a=r['pose']
+   r.update(slot=f'pitch/{zone}/{k}',role=role,size=[w,d],actor=[*offset(x,y,a,0,d/2+.62),r['pose'][2]],status='reserved')
+   del r['key'],r['seated'];taken.append((role,sh.Polygon(r['footprint'])));reserved.append(r)
+ unmet=[[z,k,n] for (z,k),n in sorted(quota.items()) if n]
+ unmet+=[[z,role,1] for z,v in sorted(programme.items()) for k,(role,*_) in enumerate(v.get('pitches',())) if not any(r['slot']==f'pitch/{z}/{k}' for r in reserved)]
+ return dict(fixtures=fixtures,reserved=reserved,unmet=unmet,candidates=len(found),rejected=[[*k,n] for k,n in sorted(reject.items())])
+
+def reserve(scene,path,items,*,level=2.6):
+ """Authored envelopes outside the surveyed spaces, each on whatever surface the probe finds."""
+ import zones
+ rows=[];points=[]
+ for role,x,y,z,turn,w,d,note in items:
+  a=math.radians(turn)
+  shape=rectangle(x,y,a,w/2,-d/2,d/2+.62)
+  points+=[(*offset(x,y,a,u,v),z) for u in np.linspace(-w/2,w/2,5) for v in np.linspace(-d/2,d/2+.62,5)]
+  rows.append(dict(slot='outside/'+role,role=role,size=[w,d],pose=[x,y,z,a],actor=[*offset(x,y,a,0,d/2+.62),z],
+     footprint=[list(map(float,c)) for c in shape.exterior.coords[:-1]],note=note,status='reserved'))
+ if not rows:return rows
+ points=np.array(points,float)
+ top=np.full(len(points),-np.inf);ids=np.full(len(points),-1,int)
+ for i,hits,heights,_ in zones.trace(scene,path,points):
+  take=heights>top[hits]
+  top[hits[take]]=heights[take];ids[hits[take]]=i
+ for j,r in enumerate(rows):
+  cut=slice(j*25,j*25+25)
+  found=np.isfinite(top[cut])
+  r['support']=sorted({scene['layout'][i][0] for i in ids[cut][found]})
+  r['floor']=[float(top[cut][found].min()),float(top[cut][found].max())] if found.any() else None
+  # Report an unsupported or tilted station. The author moves it, the probe never does.
+  r['bedded']=bool(found.all() and np.ptp(top[cut])<=.06*math.hypot(r['size'][0],r['size'][1]+.62))
+  if r['bedded']:r['pose'][2]=r['actor'][2]=r['floor'][1]
+ return rows
+
 def place(scene,index,path,*,directory='survey',seed=129):
  """Append once to a district layout after its near stream is closed."""
  from ground_fittings import KIT
@@ -190,5 +396,14 @@ def place(scene,index,path,*,directory='survey',seed=129):
  for r in ledger['placements']:
   r['placement']=len(scene)
   scene.append([r['key'],*r['pose'],'Ground '+r['zone'],1,1,1])
+ plan_file=Path(__file__).parents[1]/'plans/stations.json'
+ if plan_file.exists():
+  doc=json.loads(plan_file.read_text());programme=doc['zones']
+  ledger['stations']=furnish(dict(layout=scene,pieces=index),path,read('district'),read('spaces')['zones'],walks,width,programme,fitted=ledger['placements'],seed=seed)
+  ledger['stations']['outside']=reserve(dict(layout=scene,pieces=index),path,doc.get('outside',[]))
+  # A separate section keeps the drain ledger's own audit unchanged.
+  for r in ledger['stations']['fixtures']:
+   r['placement']=len(scene)
+   scene.append([r['key'],*r['pose'],'Public '+r['zone'],1,1,1])
  (root/'ground-dressing.json').write_text(json.dumps(ledger,indent=1))
  return ledger

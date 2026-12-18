@@ -90,7 +90,7 @@ def install(lib,put,sample,wall,mesh,homes,roads,width,rect,closed=()):
  cx,cy=register.place(104,34,'Giovesse')
  shared=sh.box(cx-17.895,cy-23.99,cx-3.925,cy-13.47).difference(roofs)
  items.append(dict(name='Giovesse common',kind='court',centre=[cx-11.4,cy-19.54,13.232],material='earth',purpose='collect runoff, share water and work at the built-in tables',area=shared.area,geometry=sh.geometry.mapping(shared),keys=['ReedCourt','Runoff'],dressing='scarp catchment, log drains and wicker worktables',ground='red grit and reclaimed stones over a continuous foundation'))
- Path('survey/spaces.json').write_text(json.dumps(dict(inside=polygon.area,uncoveredPlanArea=missing.area,patches=len(cells),triangles=len(p),zones=items),indent=1))
+ Path('survey/spaces.json').write_text(json.dumps(dict(inside=polygon.area,boundary=[list(c) for c in polygon.exterior.coords[:-1]],uncoveredPlanArea=missing.area,patches=len(cells),triangles=len(p),zones=items),indent=1))
 
 def finalise(scene,rect,sample,roads,width):
  # Resolve after every street, pavement and late promenade is in place.

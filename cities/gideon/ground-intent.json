@@ -1,0 +1,32 @@
+{
+ "units": "Survey metres. Domains resolve in order. A ring is [base domain, inner offset, outer offset]. A road corridor uses survey/district.json with one half width.",
+ "terrain": "Land",
+ "pitch": 0.1,
+ "domains": [
+  {"name": "Walled city", "survey": ["spaces.json", "boundary"], "under": "Yard", "pitch": 0.05, "expect": "covered", "owner": "ground",
+   "note": "District pavement 47 mm over the graded terrain. The arena sand is the Arena mesh, not terrain."},
+  {"name": "Curtain body and gate throats", "ring": ["Walled city", 0, 2.1], "expect": "covered", "owner": "curtain",
+   "note": "Wall body, tower feet and the five gate passages."},
+  {"name": "Bank below the curtain", "ring": ["Walled city", 2.1, 6], "expect": "natural", "owner": "curtain",
+   "layer": "wet red clay and marsh mud", "grass": "marsh grass to the wall foot, none on the gate aprons",
+   "note": "Open ground outside the wall face. Gate aprons and the quay cross it."},
+  {"name": "Quay street", "box": [-96, -40, -81.6, 24], "expect": "covered", "owner": "shore",
+   "note": "Quay deck and pier heads west of the water gates.",
+   "allow": [{"name": "Quay gate drain", "box": [-83.8, -28, -83.2, -26.2], "reason": "Tidal sump seen through the bars of the gate grate."},
+             {"name": "Water gate drain", "box": [-83.8, 11.3, -83.1, 12.6], "reason": "Tidal sump seen through the bars of the gate grate."}]},
+  {"name": "Twyllbek garden", "box": [4, -115, 37, -85], "expect": "soil", "owner": "roads",
+   "layer": "dark garden loam over red clay", "grass": "none on the white-stone paths, low planting in the beds",
+   "note": "Hist garden in the Ayleid enclosure south of the gate. Paths, kerbs and stumps are stone; the beds are soil."},
+  {"name": "South road", "roads": ["south"], "half": 2.2, "outside": ["Walled city", "Twyllbek garden"], "clear": 2.1, "expect": "covered", "owner": "roads"},
+  {"name": "East road", "roads": ["east"], "half": 2.4, "outside": ["Walled city"], "clear": 2.1, "expect": "covered", "owner": "roads"},
+  {"name": "Castle road and Giovesse stair", "roads": ["Castle Road", "Giovesse"], "half": 1.7, "outside": ["Walled city"], "clear": 2.1, "expect": "covered", "owner": "roads"},
+  {"name": "Giovesse common and huts", "boxes": [[107.1, 55.3, 121.2, 66], [109.4, 64.4, 114.5, 68.5], [114.5, 65.2, 119.5, 68.5], [118.6, 58.8, 121.9, 63.7]], "expect": "covered", "owner": "giovesse",
+   "note": "Reed court on a continuous foundation of red grit and reclaimed stones."},
+  {"name": "Giovesse ward", "box": [105.8, 69.4, 144.2, 95.8], "expect": "soil", "owner": "giovesse",
+   "layer": "trodden grey earth with root-split rubble", "grass": "rank grass and weed between the wall stumps",
+   "note": "The ruined castle keeps no paving in its ward. Thresholds, stair and tower floors are stone."},
+  {"name": "South Watch bank", "box": [130, -179, 148, -163], "expect": "natural", "owner": "shore",
+   "layer": "tidal mud", "grass": "green weed around the tower base",
+   "note": "The watch tower leans on an unpaved mud bank."}
+ ]
+}

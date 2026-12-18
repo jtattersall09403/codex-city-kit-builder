@@ -44,6 +44,12 @@ def route_segments(site,city):
  if any(k=='WatchFoot' for k,*_ in city['layout']):
   from watchwalk import routes as harbour_paths
   for name,points in harbour_paths().items():yield from lines('watchwalk',name,points)
+ # Each covered alley is walked through its own arch, mouth to mouth.
+ spans=Counter()
+ for k,x,y,z,a,g,*_ in city['layout']:
+  if not k.startswith('PassageArch'):continue
+  spans[g]+=1
+  yield from lines('arch',f'{g} {spans[g]}',[[x+d*math.sin(a),y-d*math.cos(a),z-.36] for d in (-1.5,1.5)])
  yield from lines('quay','Quay',[[-85,22,2.61],[-85,-36,2.61]],True)
  for j,(y,L) in enumerate([(16,17),(-.51,22),(-17,13),(-33,18)],1):
   points=[[-85.38,y,2.61],[-88.307,y,2.61],[-91.987,y,1.015],[-91.987-L+.61,y,1.02]]

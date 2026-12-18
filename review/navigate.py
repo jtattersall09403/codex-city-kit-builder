@@ -50,6 +50,14 @@ def targets():
    yield f'{k} turn {i}',p
  for zone in json.load(open('survey/spaces.json'))['zones']:
   if zone['kind']!='arena':yield 'Ground '+zone['name'],zone['centre']
+ ledger=Path('survey/ground-dressing.json')
+ if ledger.exists():
+  # Stand at every public seat and tether, and where each stall or cart attendant will stand.
+  stations=json.loads(ledger.read_text()).get('stations',{})
+  for r in stations.get('fixtures',[]):
+   x,y,z,a=r['pose'];d=1.37 if r['key']=='StoneSeat' else 1.
+   yield 'Station '+r['slot'],[x+d*math.sin(a),y-d*math.cos(a),z]
+  for r in stations.get('reserved',[]):yield 'Station '+r['slot'],r['actor']
  for k,p in [('Arena floor',[-43,-40,2.6]),('Twyllbek',[18,-49,2.6]),('Garden',[22,-99,1.74]),('North quay',[-85.2,21,2.61]),('South quay',[-85.2,-36,2.61])]:yield k,p
  for i,(y,L) in enumerate([(16,17),(-.51,22),(-17,13),(-33,18)]):
   for x,z,k in [(-85.4,2.61,'street'),(-92.76,1.02,'landing'),(-91-L,1.02,'tip')]:yield f'Pier {i+1} {k}',[x,y,z]
@@ -59,7 +67,12 @@ def targets():
   if 'door' in b:
    x,y,z,a=b['door']
    yield b['name']+' cabin',[x+1.01*math.sin(a),y-1.01*math.cos(a),z]
+ spans={}
  for k,x,y,z,a,g,u,v,w in city['layout']:
+  if k.startswith('PassageArch'):
+   # Both mouths of every covered alley, so a blocked arch cannot hide behind a street detour.
+   spans[g]=spans.get(g,0)+1
+   for d,side in ((-1.5,'rear'),(1.5,'front')):yield f'{g} arch {spans[g]} {side}',[x+d*math.sin(a),y-d*math.cos(a),z-.36]
   if k=='KeepWard':
    from breach import ascent
    for i,position in enumerate(ascent()):
@@ -89,7 +102,10 @@ def run(vis):
  routes={}
  for group,root in anchors.items():
   if group=='Arena':_,cl=connected_components(adj,directed=True,connection='strong')
-  order,pre=breadth_first_order(adj if group=='Arena' else public,root,directed=True)
+  graph=adj if group=='Arena' else public
+  order,pre=breadth_first_order(graph,root,directed=True)
+  # The transpose gives each goal's own way back to the anchor.
+  _,home=breadth_first_order(graph.T.tocsr(),root,directed=True)
   for name,d,i,aim in zip(keys,dist,idx,points):
    if (group=='Watch')!=name.startswith('Watch'):continue
    if (group=='Arena')!=(name=='Arena floor'):continue
@@ -99,11 +115,18 @@ def run(vis):
     while i!=root:path.append(i);i=pre[i]
     path.append(root)
    length=np.linalg.norm(np.diff(v[path],axis=0),axis=1).sum() if path else 0.
-   routes[name]=dict(group=group,passable=ok,error=round(float(d),3),aim=aim,distance=round(float(length),1),path=v[path[::-5]].round(2).astype(float).round(2).tolist())
+   back=[]
+   if ok:
+    i=path[0]
+    while i!=root:back.append(i);i=home[i]
+    back.append(root)
+   returning=np.linalg.norm(np.diff(v[back],axis=0),axis=1).sum() if back else 0.
+   routes[name]=dict(group=group,passable=ok,error=round(float(d),3),aim=aim,distance=round(float(length),1),returnDistance=round(float(returning),1),path=v[path[::-5]].round(2).astype(float).round(2).tolist())
  tag='render' if vis else 'collision'
  import direct
  direct.run(site,tag,tree,v,public)
- print(tag,n,'dry spans',components,'islands',len(routes),'goals',[(k,r['error']) for k,r in routes.items() if not r['passable']],flush=True)
+ uneven=[(k,r['distance'],r['returnDistance']) for k,r in routes.items() if abs(r['distance']-r['returnDistance'])>max(3.,.05*r['distance'])]
+ print(tag,n,'dry spans',components,'islands',len(routes),'goals',[(k,r['error']) for k,r in routes.items() if not r['passable']],'uneven returns',uneven,flush=True)
  Path('Review/nav-'+tag+'.json').write_text(json.dumps(routes,separators=(',',':')))
 if __name__=='__main__':
  for vis in [False,True]:run(vis)
