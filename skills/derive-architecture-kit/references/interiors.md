@@ -56,13 +56,7 @@ In Skyrim separate pane glow, light spill and time control. Resolve actual `LIGH
 
 ## Design a dungeon that players can read backwards
 
-Draw the descent from exterior datum to lowest footing including shaft length, landings, vault thickness, water level and neighbouring foundations. Measure cover against terrain, foundations and adjacent cellars. Provide drainage above or below the water table. Show the next flight before commitment. Reveal a later destination early. Give side chambers a purpose and make the short return recognisable from either side.
-
-Use the Creation Kit [first](https://ck.uesp.net/wiki/Bethesda_Tutorial_Layout_Part_1) and [second layout tutorials](https://ck.uesp.net/wiki/Bethesda_Tutorial_Layout_Part_2) for pivots and reversible seams. Compare prison approaches at [Fort Hraggstad](https://en.uesp.net/wiki/Skyrim:Fort_Hraggstad) and [Fort Kastav](https://en.uesp.net/wiki/Skyrim:Fort_Kastav). Study water, barriers and side views in [Abandoned Prison](https://en.uesp.net/wiki/Skyrim:Abandoned_Prison). Test an alternate circuit using [nonlinear dungeon design](https://thealexandrian.net/wordpress/13085/roleplaying-games/jaquaying-the-dungeon). Place bends for [room portals](https://ck.uesp.net/wiki/Bethesda_Tutorial_Optimization) and preserve [navmesh](https://ck.uesp.net/wiki/Bethesda_Tutorial_Navmesh) across landings.
-
-At **Castle Giovesse**, seven residents live below the keep. Ghosts and restless dead haunt the ruin. See `story/design/world/regions/kotherra-mangroves.md` lines 113–125. In Gideon’s interpretation, scavenged lamp arms and cool vent light mark an abandoned prison. Leave encounters unassigned and the hatch escape clear. Place Tavia’s former cell behind its rusted door and the gaoler’s chest reservation in the walled bay east of the inspection hall, where both routes meet. Keep the ward tower as an exterior only. In the lower gaol the ladder covers the full 3.8 m shaft to the court hatch. Two flights each descend sixteen 180 mm rises. Walk past the former post toward remand and return via the cistern. Test each route with the other blocked.
-
-Pass the same `plans/gaol.json` specification to `gaol.register(lib, spec)` and `gaol.rooms(spec)`. Use unique 5.6 m bays, shaft at (0,0), reciprocal exits at matching levels and free walls for brackets. This kit takes east or north descents, east–west bridges, west-facing cells and archives and one walled `state` cell with a door seat and a strongbox seat.
+Plan every dungeon, cellar, hideout and quest-linked interior with [the dungeon guide](dungeons.md): run the quest brief first, then plan the play, fix it to the exterior and prove it. This chapter still governs its rooms, joinery, light and reservations.
 
 ## Prove and hand off
 

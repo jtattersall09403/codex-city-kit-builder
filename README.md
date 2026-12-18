@@ -19,6 +19,9 @@ Build modular settlements from concept art, maps and a measured architectural pr
 | Assemble houses, streets, huts or moored boats | [Build with Gideon](skills/build-with-gideon/SKILL.md) and [example plans](examples) |
 | See what is being built | [Gideon site](cities/gideon/README.md) |
 | Locate an operator, test or target | [Source map](docs/layout.md) |
+| Build a second full city | `python tools/city.py --site cities/<name> prepare` and [a second city](docs/layout.md#a-second-city) |
+| Run several agents on one city | [Parallel lanes](tools/lanes/README.md) and the delivery guide |
+| Measure the ground patch for the mod | [Terrain delta](docs/terrain-delta.md) |
 | Adapt to another game or mod | [Porting](docs/porting.md) |
 | Stage for skyrim-argonia | [Integration guide](docs/argonia.md) |
 

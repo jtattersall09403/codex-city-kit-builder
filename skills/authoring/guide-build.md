@@ -16,7 +16,7 @@ python tools/city.py prepare
 python tools/inspect_city.py Smithy
 ~~~
 
-The prepared site is work/Gideon. It contains generated copies of the authored source. Use sources.json to find the owning files in the repository. Edit the originals and prepare again. Preserve evidence, original plans and generated survey IDs before replacing a build. Commands beginning with tools/ run from the checkout root. Commands beginning with src/ run inside a prepared site.
+The prepared site is work/Gideon. It contains generated copies of the authored source. Use sources.json to find the owning files in the repository. Edit the originals and prepare again. Preserve evidence, original plans and generated survey IDs before replacing a build. Commands beginning with tools/ run from the checkout root. Commands beginning with src/ run inside a prepared site. Every city task takes `--site cities/<name>` and `--out work/<Name>` for another city; the defaults are Gideon. A site folder supplies plan.json, views.json and its site modules (the build, district, land, survey camera and almanac scripts Gideon has) plus optional data files, each of which switches on its checks. A single-street or terrace layout needs no site folder: use `tools/city.py new-site`.
 
 **Work at three levels.** Read [delivery and the register](references/delivery.md) first. In a prepared city run `python src/work.py --publish`. Check the recorded phase and the revision of each required family. An empty plan needs its own register. Where parallel work is authorised, split independent families, fixtures or districts inside the active stage and refill those assignments as they finish. Share labelled stills and measured findings at regular intervals.
 
