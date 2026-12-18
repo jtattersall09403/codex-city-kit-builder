@@ -35,6 +35,8 @@ def audit(s,depth=12.):
  # The arena drum is one structure. Its radial rooms are surveyed by the arena lane.
  solid=sh.union_all([*s.obstacles.values(),sh.Point(*s.centre).buffer(13.526,64)])
  named=sh.union_all([*s.zones.values(),*s.roads.values()])
+ walk=s.root/'survey/curtain-walk.json'
+ roofs=sh.union_all([sh.Polygon(r['footprint']) for r in read(walk)]) if walk.is_file() else sh.Polygon()
  rows={};masks={}
  for k,band,face in bands(s,depth):
   free=band.difference(solid)
@@ -45,7 +47,8 @@ def audit(s,depth=12.):
   hosts=sorted(n for n,p in s.plots.items() if p.distance(face)<.06)
   zones=sorted(n for n,p in s.zones.items() if p.intersection(band).area>.5)
   rows[k]=dict(length=rnd(face.length),band=rnd(band.area),built=rnd(band.intersection(solid).area),
-   named=rnd(free.intersection(named).area),residual=rnd(sum(p.area for p in residual)),
+   named=rnd(free.intersection(named).area),
+   roofed=rnd(free.intersection(roofs).area),residual=rnd(sum(p.area for p in residual)),
    residualWidest=rnd(max([widest(p) for p in residual],default=0)),
    residualAt=[[rnd(v) for v in p.representative_point().coords[0]]+[rnd(p.area)] for p in residual],
    slits=rnd(sum(p.area for p in slit)),slitAt=[[rnd(v) for v in p.representative_point().coords[0]]+[rnd(p.area)] for p in slit],
@@ -62,13 +65,16 @@ def draw(s,rows,masks,solid,named,out,K=9):
   for p in parts(g,0):
    d.polygon(xy(p),fill=c)
    for hole in p.interiors:d.polygon([((x-l)*K,(t-y)*K) for x,y in hole.coords],fill='#f5f2ec')
- band=sh.union_all([sh.shape(m) for m in masks.values()])
+ band=sh.union_all([sh.geometry.shape(m) for m in masks.values()])
  fill(band.intersection(named),'#cfe3d6')
  fill(band.difference(named),'#e0452f')
+ walk=s.root/'survey/curtain-walk.json'
+ if walk.is_file():
+  for r in read(walk):d.polygon(xy(sh.Polygon(r['footprint'])),fill='#8a6f4d')
  fill(solid,'#56666e')
  for k,r_ in rows.items():
   for x,y,a in r_['slitAt']:d.ellipse(((x-l)*K-6,(t-y)*K-6,(x-l)*K+6,(t-y)*K+6),outline='#e0452f',width=2)
-  c=sh.shape(masks[k]).centroid;d.text(((c.x-l)*K,(t-c.y)*K),k,fill='#14262e')
+  c=sh.geometry.shape(masks[k]).centroid;d.text(((c.x-l)*K,(t-c.y)*K),k,fill='#14262e')
  im.save(out/'bands.png')
 def main():
  ap=argparse.ArgumentParser(description=__doc__)
@@ -79,10 +85,10 @@ def main():
  site=Site(a.site,a.wallhomes)
  rows,masks,solid,named=audit(site,a.depth)
  draw(site,rows,masks,solid,named,a.out)
- total={k:rnd(sum(r[k] for r in rows.values())) for k in ('band','built','named','residual','slits')}
+ total={k:rnd(sum(r[k] for r in rows.values())) for k in ('band','built','named','roofed','residual','slits')}
  save(a.out/'bands.json',dict(depth=a.depth,bodyRadius=rnd(R),total=total,runs=rows))
  for k,m in masks.items():save(a.out/f'{k}.geojson',m)
- for k,r in rows.items():print(k,*[f'{n} {r[n]}' for n in ('band','built','named','residual','residualWidest','slits')],'|',','.join(r['builtAgainst']) or '-')
+ for k,r in rows.items():print(k,*[f'{n} {r[n]}' for n in ('band','built','named','roofed','residual','residualWidest','slits')],'|',','.join(r['builtAgainst']) or '-')
  print('total',total)
  if a.strict and (total['residual']>.05 or total['slits']>.05):raise SystemExit('Unassigned curtain band')
 if __name__=='__main__':main()
