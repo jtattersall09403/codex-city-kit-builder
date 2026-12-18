@@ -1,0 +1,201 @@
+{
+ "seating": {
+  "rows": 5,
+  "gates": [
+   9,
+   27
+  ],
+  "stairs": [
+   11,
+   29
+  ],
+  "depth": 0.926
+ },
+ "streams": {
+  "render": [
+   {
+    "gate": 9,
+    "row": 0,
+    "spans": 121,
+    "joined": 121,
+    "sectors": 34,
+    "of": 34,
+    "reached": true
+   },
+   {
+    "gate": 9,
+    "row": 1,
+    "spans": 952,
+    "joined": 952,
+    "sectors": 34,
+    "of": 34,
+    "reached": true
+   },
+   {
+    "gate": 9,
+    "row": 2,
+    "spans": 1060,
+    "joined": 1060,
+    "sectors": 34,
+    "of": 34,
+    "reached": true
+   },
+   {
+    "gate": 9,
+    "row": 3,
+    "spans": 1160,
+    "joined": 1160,
+    "sectors": 34,
+    "of": 34,
+    "reached": true
+   },
+   {
+    "gate": 9,
+    "row": 4,
+    "spans": 488,
+    "joined": 488,
+    "sectors": 34,
+    "of": 34,
+    "reached": true
+   },
+   {
+    "gate": 27,
+    "row": 0,
+    "spans": 121,
+    "joined": 121,
+    "sectors": 34,
+    "of": 34,
+    "reached": true
+   },
+   {
+    "gate": 27,
+    "row": 1,
+    "spans": 952,
+    "joined": 952,
+    "sectors": 34,
+    "of": 34,
+    "reached": true
+   },
+   {
+    "gate": 27,
+    "row": 2,
+    "spans": 1060,
+    "joined": 1060,
+    "sectors": 34,
+    "of": 34,
+    "reached": true
+   },
+   {
+    "gate": 27,
+    "row": 3,
+    "spans": 1160,
+    "joined": 1160,
+    "sectors": 34,
+    "of": 34,
+    "reached": true
+   },
+   {
+    "gate": 27,
+    "row": 4,
+    "spans": 488,
+    "joined": 488,
+    "sectors": 34,
+    "of": 34,
+    "reached": true
+   }
+  ],
+  "collision": [
+   {
+    "gate": 9,
+    "row": 0,
+    "spans": 132,
+    "joined": 132,
+    "sectors": 34,
+    "of": 34,
+    "reached": true
+   },
+   {
+    "gate": 9,
+    "row": 1,
+    "spans": 952,
+    "joined": 952,
+    "sectors": 34,
+    "of": 34,
+    "reached": true
+   },
+   {
+    "gate": 9,
+    "row": 2,
+    "spans": 1060,
+    "joined": 1060,
+    "sectors": 34,
+    "of": 34,
+    "reached": true
+   },
+   {
+    "gate": 9,
+    "row": 3,
+    "spans": 1160,
+    "joined": 1160,
+    "sectors": 34,
+    "of": 34,
+    "reached": true
+   },
+   {
+    "gate": 9,
+    "row": 4,
+    "spans": 556,
+    "joined": 556,
+    "sectors": 34,
+    "of": 34,
+    "reached": true
+   },
+   {
+    "gate": 27,
+    "row": 0,
+    "spans": 132,
+    "joined": 132,
+    "sectors": 34,
+    "of": 34,
+    "reached": true
+   },
+   {
+    "gate": 27,
+    "row": 1,
+    "spans": 952,
+    "joined": 952,
+    "sectors": 34,
+    "of": 34,
+    "reached": true
+   },
+   {
+    "gate": 27,
+    "row": 2,
+    "spans": 1060,
+    "joined": 1060,
+    "sectors": 34,
+    "of": 34,
+    "reached": true
+   },
+   {
+    "gate": 27,
+    "row": 3,
+    "spans": 1160,
+    "joined": 1160,
+    "sectors": 34,
+    "of": 34,
+    "reached": true
+   },
+   {
+    "gate": 27,
+    "row": 4,
+    "spans": 556,
+    "joined": 556,
+    "sectors": 34,
+    "of": 34,
+    "reached": true
+   }
+  ]
+ },
+ "unreached": []
+}

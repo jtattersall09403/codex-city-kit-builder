@@ -255,8 +255,10 @@ def install(lib,put,scene):
   def point(u,v,w):
    X,Y=around(u,v,a);return [x+X,y+Y,w]
   def A(k,u=0,v=0,w=0,b=0,sx=1,sy=1,sz=1):put(k,*point(u,v,w),a+b,name,sx,sy,sz)
-  L,B,draft,reach=landing(A,key,shoe=False,legacy=True)
+  L,B,draft,reach=landing(A,key)
   route=[point(0,t,z) for t,z in ((-1.35,1.02),(-.026,1.02),(.832,.468),(1.48,.468))]
   walks[name+' stage']=route
   fleet.append(dict(name=name,type=key,centre=point(0,reach,0),yaw=a,length=L,beam=B,draft=draft,stage=route[-1]))
  record.write_text(json.dumps(fleet,indent=1));track.write_text(json.dumps(walks,indent=1))
+ from waterside import fitted
+ lib.update({k:fitted(k) for k,*_ in scene if k.startswith('Painter_')})

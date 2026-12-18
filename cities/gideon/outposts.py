@@ -9,7 +9,9 @@ from outpost_parts import fragments, register_parts
 def rebuild(lib,house,at,put):
  register_parts(lib)
  A=at(*register.place(139.21875,-171.5647,'Watch'),0,'Watch',7.16)
- southwatch.article(A)
+ # The place record has a rotted pier running out into the channel. Four
+ # bays stand and the outer two are lost to the current.
+ southwatch.article(A,bays=4,wreck=True)
  B=at(*register.place(104,34,'Giovesse'),0,'Giovesse',18.0)
  for x,y,a in ((-7.2,-8.774,.116),(12.722,-8.885,-.089),(6.728,8.99,3.39),(-8.175,8.119,1.525)):
   B('RuinScree',x,y,-.099,a)

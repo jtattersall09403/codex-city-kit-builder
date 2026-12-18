@@ -9,3 +9,9 @@ The exterior inventory includes residences, public buildings, fortifications, Tw
 Separate interiors are being built for enclosed spaces with load doors or hatches. See the [survey](../../docs/survey.md) for the function, fixed structure, object reservations and validation still required. The programme includes matching unfurnished rooms, multi-storey buildings, cabins and a researched multi-room dungeon under the Giovesse hatch. [Research index](research/underground.md).
 
 Run the [root commands](../../README.md). Do not install the survey output directly.
+
+## Study style
+
+Lead every generated study with this paragraph through `study_prompt.py --place`. Change the wording only with the place record.
+
+> Gideon, an Imperial provincial town in the mangrove lowland of Black Marsh, Tamriel: Nibenese and Colovian Imperial building of fired red-brown brick with stone dressings, round arches, pilasters, low-pitched clay pan-tile roofs and dark oak framing, behind a grey Imperial stone curtain with paired towers; two centuries of damp, moss, root growth and patched repair; wet red clay and brick paving underfoot; broken Ayleid white-stone stumps reused in places; Lukiul Argonian townsfolk beside Nibenese-descended families; Saxhleel reed, mud-plaster and stilt building with woven screens and boardwalks only at the water district; humid subtropical swamp light with mangrove, cypress and palm, never northern European half-timbered streets, Gothic spires, snow or Nordic carving.

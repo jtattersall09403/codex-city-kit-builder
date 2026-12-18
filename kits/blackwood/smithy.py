@@ -88,6 +88,36 @@ def hood(f,fx,fy):
     stud(f,'bronze',(a,b+.015,z),(a,b-.021,z),.036,rounds=8,compact=True)
  for x in (-1.015,-.87,-.725):hoop(f,x,-1.127,2.116,.054,.013)
  f.socket('flue',fx,fy,3.78)
+def hook_rail(f,x0,x1,y,z=1.72):
+ # Fixed oak rail with wrought hooks at reach height, under a bracketed shelf.
+ # Hung tools and stock stay separate objects.
+ B=f.box;n=max(2,int((x1-x0-.2)/.21))
+ B('oak',(x0+x1)/2,y-.02,z,x1-x0,.04,.11,.008)
+ for j in range(n+1):
+  x=x0+.1+j*(x1-x0-.2)/n
+  B('iron',x,y-.065,z-.012,.018,.05,.018,.003);B('iron',x,y-.094,z+.016,.018,.018,.074,.003)
+ B('oak',(x0+x1)/2,y-.115,z+.33,x1-x0,.23,.042,.008)
+ for x in (x0+.16,x1-.16):
+  B('iron',x,y-.015,z+.2,.03,.03,.24,.004);f.beam('iron',(x,y-.03,z+.09),(x,y-.2,z+.3),.028,.028,.004)
+POCKET=1.166
+def firewall(f,W,D,n):
+ # A 150 mm fire skin with a thicker inner leaf. Each barred store is a real
+ # pocket through that leaf. Its stepped head stays inside the arch ring.
+ # Brick strings and pilaster strips panel the leaf above the arcade.
+ B=f.box;top=2.21;y=D-.275;t=.25;face=D-.4
+ B('plaster',0,D-.075,1.7,2*W,.15,3.4,hit=True)
+ for z,h in [(.2725,.545),((3.4+top)/2,3.4-top)]:B('plaster',0,y,z,2*W,t,h,hit=True)
+ edges=[-W]+[1.338*(i-.5*n)+.669+s*POCKET/2 for i in range(n) for s in (-1,1)]+[W]
+ for a,b in zip(edges[::2],edges[1::2]):
+  B('plaster',(a+b)/2,y,(.545+top)/2,b-a,t,top-.545,hit=True)
+ for z,h,d in [(2.56,.09,.05),(3.2,.2,.08)]:B('brick',0,face-d/2,z,2*W-.02,d,h,.008)
+ for i in range(n+1):B('brick',1.338*(i-.5*n),face-.03,2.855,.21,.06,.5,.008)
+ for i in range(n):
+  x=1.338*(i-.5*n)+.669
+  for s in (-1,1):
+   for u,v,head in [(.27,.45,2.15),(.45,POCKET/2,2.04)]:B('plaster',x+s*(u+v)/2,y,(head+top)/2,v-u,t,top-head)
+  B('smoked',x,D-.162,(.545+top)/2,POCKET,.024,top-.545,.004)
+  B('shadow',x,y,.553,POCKET,t,.016,.003)
 def wall_niches(f,n):
  B=f.box
  B('splash',0,.099,.259,1.338*n+.334,.535,.525,.015,True)
@@ -99,7 +129,6 @@ def wall_niches(f,n):
   if i==n:break
   a=x+.669
   B('patina',a,.043,.504,1.333,.754,.112,.01)
-  B('brick',a,.261,1.122,1.166,.154,1.153,.008)
   f.arch('smoked',a,.113,1.853,.543,.129,.519,13,.317)
   B('patina',a,-.179,2.227,.159,.135,.247,.022)
   if not f.lod:
@@ -124,10 +153,11 @@ def rosette(f,x,y,z,r):
     p=[leaf(a0,j),leaf(a1,j),leaf(a1,j+1),leaf(a0,j+1)]
     f.face('bronze',p,uv=[(u,v) for u,depth,v in p])
  stud(f,'bronze',(x,y+.009,z),(x,y-.032,z),r*.33,rounds=9)
+TOP=.692
 def shop(f):
  # Local -Y faces customer. Positive X points to the entrance.
  B=f.box
- for z,d,h,m in [(.109,.517,.217,'splash'),(.552,.46,.702,'oak'),(.897,.552,.091,'cedar'),(.992,.692,.123,'oak')]:
+ for z,d,h,m in [(.109,.517,.217,'splash'),(.552,.46,.702,'oak'),(.897,.552,.091,'cedar'),(.992,TOP,.123,'oak')]:
   B(m,0,0,z,2.796,d,h,.013)
  f.hit(0,0,.523,2.808,.62,1.052)
  for x in [-1.365,1.365]:
@@ -223,7 +253,12 @@ def build(f,h):
  W,D,x=dimensions(h);y=2.7-D;B=f.box
  floor(f,W,D,x,h['share'])
  for a,b,t,m in windows(h):
+  if t==pi:continue
   with f.at(a,b,0,t):bay(f,m,'plaster')
+ firewall(f,W,D,h['niches'])
+ for s in (-1,1):
+  a,b=sorted((s*(h['niches']*.669+.85),s*(W-.55)))
+  if b-a>.9:hook_rail(f,a,b,D-.4)
  # Continuous weather stop behind the separate 1.48 m door in a 1.50 m opening.
  with f.at(x,-D,0):
   for s in (-1,1):B('oak',s*.742,.204,1.138,.075,.094,2.33,.006)
@@ -247,7 +282,8 @@ def build(f,h):
  for k,(p,e,a) in places(h).items():
   f.socket('station-'+k,*a);f.socket('reserve-'+k,*p)
  f.socket('station-Customer',W-3.379,rail,.016)
- f.socket('station-Wicket',W-1.517,rail+.069,.016)
+ # Stand a full body clear of the oversailing counter top, not its narrower hull.
+ f.socket('station-Wicket',W-2.321+TOP/2+.467,rail+.069,.016)
 
 def lights(h):
  W,D,x=dimensions(h)

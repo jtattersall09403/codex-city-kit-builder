@@ -28,8 +28,10 @@ def route_segments(site,city):
  def door(kind,name,x,y,z,a):
   yield from lines(kind,name,[[x+d*math.sin(a),y-d*math.cos(a),z] for d in (.62,2.25)])
  if any(r[0]=='WritFrame' and r[5]=='Courthouse' for r in city['layout']):
-  for x,name in [(17.395,'Public writs'),(19.105,'Session bell'),(21.,'Court entry'),(22.895,'East bay'),(24.605,'East return')]:
-   yield from lines('court',name,[[x,-10.75,11.3],[x,-10.494,11.3],[x,-7.695,12.696],[x,-5.807,12.696]])
+  # Climb on the axis of each intercolumniation, 1.148 m between column
+  # hulls, and turn to the wall station only behind the colonnade.
+  for x,c,name in [(17.395,17.244,'Public writs'),(19.105,18.922,'Session bell'),(21.,21.,'Court entry'),(22.895,23.078,'East bay'),(24.605,24.756,'East return')]:
+   yield from lines('court',name,[[c,-10.75,11.3],[c,-10.494,11.3],[c,-7.695,12.696],[c,-6.35,12.696],[x,-5.807,12.696]])
   yield from lines('court','Behind portico',[[17.395,-5.807,12.696],[24.605,-5.807,12.696]])
  for home in site['homes']:
   for j,d in enumerate(home['doors']):

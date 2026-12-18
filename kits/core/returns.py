@@ -99,7 +99,24 @@ def saddle(f,r,levels,openway):
     right=(j+1)*span/cuts+(.018 if j+1<cuts else 0.)
     _roll(f,0,left,right,0,.131,'fired',starter=j==0,crest=True,terminal=j==cuts-1)
  for t in [0,1]:f.socket('ridge',*mix(L,R,t))
-def wing(A,ends,levels=2,passage=False,upper='plaster',registry=None,*,face=None,shades=None,folds=(),ivy=(),turn=None):
+def partywall(f,u,v,front,back,levels):
+ # Close a hollow store where it meets an open passage at a bend. The wall stands inside
+ # the closed part and is cut to the splay of its front and rear walls.
+ L=length(v-u);x=unit(v-u);y=np.array([-x[1],x[0]])
+ s=1 if (front-u)@y>0 else -1
+ du,dv=[np.array([w@x,(w@y)*s]) for w in (front-u,back-v)]
+ if min(du[1],dv[1])<.36:raise ValueError('party wall needs a square enough bend')
+ H=3.4*levels
+ def course(m,y0,y1,z0,z1):
+  ring=[(y0*du[0]/du[1],y0),(L+y0*dv[0]/dv[1],y0),(L+y1*dv[0]/dv[1],y1),(y1*du[0]/du[1],y1)][::s]
+  f.loft(m,[[(a,b*s,z) for a,b in ring] for z in (z0,z1)])
+ with f.at(*u,0,atan2(x[1],x[0])):
+  course('brick',0,.38,-.36,H)
+  course('splash',-.04,.38,-.18,.44)
+  course('patina',-.02,.38,.44,.54)
+  course('freestone',-.025,.38,2.945,3.115)
+  f.hit(L/2+.19*(du[0]/du[1]+dv[0]/dv[1])/2,s*.19,H/2-.18,L,.38,H+.36)
+def wing(A,ends,levels=2,passage=False,upper='plaster',registry=None,*,face=None,shades=None,folds=(),ivy=(),seal=(False,False),turn=None):
  r=np.array(ends,float)
  if r.shape!=(4,2) or not np.isfinite(r).all() or levels not in (1,2,3):raise ValueError('four section points and storey count')
  p,q,a,b=r
@@ -107,11 +124,15 @@ def wing(A,ends,levels=2,passage=False,upper='plaster',registry=None,*,face=None
  for u,w in zip(v,np.roll(v,-1,axis=0)):
   if u[0]*w[1]-u[1]*w[0]<.36:raise ValueError('nonconvex return or insufficient bearing')
  if min(map(length,v))<1.64:raise ValueError('narrow end')
- stamp=r.round(6).tobytes()+bytes([levels,int(passage)])
+ seal=tuple(map(bool,seal))
+ if len(seal)!=2 or (passage and any(seal)):raise ValueError('Only a closed wing takes a party wall')
+ stamp=r.round(6).tobytes()+bytes([levels,int(passage)])+(bytes(seal) if any(seal) else b'')
  if turn:stamp+=json.dumps(turn,sort_keys=True).encode()
  key='Saddle'+hashlib.sha256(stamp).hexdigest()[:12]
  def build(f):
   saddle(f,r,levels,passage)
+  if seal[0]:partywall(f,p,q,a,b,levels)
+  if seal[1]:partywall(f,a,b,p,q,levels)
   if turn:
    from street_turn import support
    support(f,np.asarray(turn['apron']),-.461,-.253)

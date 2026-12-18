@@ -1,0 +1,67 @@
+{
+ "placementsBefore": 3747,
+ "placementsNow": 3749,
+ "changes": [
+  {
+   "op": "replace",
+   "beforeOrdinals": [
+    1966,
+    1967
+   ],
+   "nowOrdinals": [
+    1966,
+    1967
+   ],
+   "before": [
+    [
+     "Saddle63d3bdfc5d4a",
+     -40.524044857786514,
+     41.57472408011787,
+     2.959,
+     0,
+     "North walk 1"
+    ]
+   ],
+   "now": [
+    [
+     "Saddled81180178458",
+     -40.524044857786514,
+     41.57472408011787,
+     2.959,
+     0,
+     "North walk 1"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "beforeOrdinals": [
+    2188,
+    2188
+   ],
+   "nowOrdinals": [
+    2188,
+    2190
+   ],
+   "before": [],
+   "now": [
+    [
+     "RimScreen16610",
+     -43.0,
+     -40.0,
+     2.6,
+     5.585053606381854,
+     "Arena"
+    ],
+    [
+     "RimScreen16450",
+     -43.0,
+     -40.0,
+     2.6,
+     0.3490658503988659,
+     "Arena"
+    ]
+   ]
+  }
+ ]
+}

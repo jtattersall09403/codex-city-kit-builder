@@ -232,7 +232,7 @@ function expand(id){
   target.append(details(byID.get(id)))
   button.setAttribute('aria-expanded','true')
  }
- history.replaceState(null,'',query())
+ try{history.replaceState(null,'',query())}catch{}
  button.focus({preventScroll:true})
  if(open&&target.getBoundingClientRect().bottom>innerHeight)target.scrollIntoView({block:'start'})
  else button.scrollIntoView({block:'nearest'})
@@ -267,7 +267,7 @@ function render(){
 function filter(){
  selected=''
  render()
- history.replaceState(null,'',query())
+ try{history.replaceState(null,'',query())}catch{}
 }
 function restore(){
  const params=new URLSearchParams(location.search)

@@ -51,38 +51,23 @@ def fronton(f,*,rear=2.353,rise=1.396):
      for k in range(4):f.face('ivory',[l[k],h[k],h[k+1],l[k+1]])
 
 def arena(f):
- n=36
+ import rings
+ n=36;seat=rings.seating();well=seat['service'][0] if seat['service'] else None
  for i in range(n):
   a=tau*i/n
   with f.at(a=a):
-   if i not in (9,27):
-    # The west service stair passes under the outer four rows. Carry its width
+   if i not in seat['gates']:
+    # The service stair passes under the outer rows. Carry its width
     # across adjoining radial chords. Preserve the remaining flank bearings.
-    under=i in (23,24,25)
-    sign=i-24
+    under=well is not None and abs(i-well)<=1
+    sign=i-well if under else 0
     if under:
      f.box('brick',0,-13.28,2.368,2.36,.54,.664,hit=True)
      if sign:f.box('brick',sign*.148,-13.28,1.021,2.064,.54,2.05,hit=True)
     else:f.box('brick',0,-13.28,1.35,2.36,.54,2.7,hit=True)
-    for j in range(6):
-     r=8.64+j*.771
-     # The aisle has a constant clear width even where the bleachers converge.
-     side=1 if i in (10,28) else -1 if i in (8,26) else 0
-     cut=max(0,1.105-r*.085) if side else 0
-     x=side*cut/2
-     top=.4775+j*.37;bottom=-.1555
-     if under and j>=2:
-      bottom=(.359,.827,1.288,1.747)[j-2]
-      if sign:
-       inset=1.09-(j-2)*.064
-       f.box('oldstone',sign*inset*.5,-r,bottom*.5-.04,r*.177-inset,.79,bottom+.11,.012,True)
-     f.box('oldstone',x,-r,(top+bottom)*.5,r*.177-cut,.781,top-bottom,.012,True)
-     f.box('cedar',x,-r,.503+j*.37,r*.176-cut,.717,.075,.009)
-     if side:
-      v=x-side*(r*.088-.093-cut*.5)
-      f.box('patina',v,-r,.482+j*.37,.194,.796,.164,.014)
+    rings.terrace(f,i,n=n,**seat)
     f.box('patina',0,-13.28,2.79,2.41,.652,.185,.018)
-   base=2.037 if i in (24,25) else 0
+   base=2.037 if well is not None and i in (well,well+1) else 0
    f.box('oak',-1.169,-13.28,2.55+base*.5,.196,.201,5.1-base)
    f.box('bronze',-1.169,-13.28,4.988,.228,.25,.143)
    f.beam('oak',(-1.172,-13.279,4.92),(1.172,-13.279,4.92),.117)

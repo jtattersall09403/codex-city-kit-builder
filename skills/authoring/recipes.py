@@ -9,7 +9,7 @@ SCRIPTS = ROOT / ("src" if PREPARED else "review")
 EXAMPLES = ROOT / ("plans" if PREPARED else "examples")
 OUTPUT = ROOT if PREPARED else ROOT / "work"
 GUIDES = ("evidence", "construction", "skyrim-se", "assemblies",
-          "interiors", "water", "site", "delivery")
+          "interiors", "dungeons", "water", "site", "delivery")
 SKILLS = {
     "derive-architecture-kit": ("derive", "Derive reusable modular architecture for a new culture from artwork, a map or a written brief. Use for physical stock, flexible kit design, settlement planning and Skyrim SE validation."),
     "build-with-gideon": ("build", "Assemble and review buildings, interiors, streets, waterways and settlements with the Gideon kit. Use for measured layouts, functional fit, placement data and Skyrim SE handoff."),
@@ -24,7 +24,7 @@ def package(name):
     files = {"SKILL.md": (header + chapter(main)).encode()}
     for key in GUIDES:
         files[f"references/{key}.md"] = chapter(key).encode()
-    for key in ("study_prompt.py", "grid-pairs.sh", "correspondence.py", "custom_stock.py"):
+    for key in ("study_prompt.py", "grid-pairs.sh", "correspondence.py", "custom_stock.py", "quest_brief.py"):
         files["scripts/" + key] = (SCRIPTS / key).read_bytes()
     if main == "build":
         files["references/trades.json"] = (EXAMPLES / "trades.json").read_bytes()

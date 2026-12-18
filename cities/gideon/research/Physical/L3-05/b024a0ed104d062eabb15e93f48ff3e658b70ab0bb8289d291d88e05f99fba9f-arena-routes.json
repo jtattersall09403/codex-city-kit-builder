@@ -1,0 +1,1086 @@
+{
+ "render": {
+  "West gate outside": {
+   "snap": 0.16,
+   "out": 0.0,
+   "back": 0.0,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "East gate outside": {
+   "snap": 0.174,
+   "out": 36.7,
+   "back": 36.7,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "West gate throat": {
+   "snap": 0.118,
+   "out": 3.9,
+   "back": 3.9,
+   "twoWay": true,
+   "z": 2.629
+  },
+  "East gate throat": {
+   "snap": 0.064,
+   "out": 33.0,
+   "back": 33.0,
+   "twoWay": true,
+   "z": 2.629
+  },
+  "Arena floor": {
+   "snap": 0.09,
+   "out": 18.4,
+   "back": 18.4,
+   "twoWay": true,
+   "z": 2.629
+  },
+  "Ruction door": {
+   "snap": 0.155,
+   "out": 12.1,
+   "back": 12.1,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "West bleacher top": {
+   "snap": 0.478,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 5.029
+  },
+  "East bleacher top": {
+   "snap": 0.432,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 5.029
+  },
+  "Sector 0 wall": {
+   "snap": 0.125,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "Sector 1 wall": {
+   "snap": 0.139,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "Sector 2 wall": {
+   "snap": 0.1,
+   "out": 78.7,
+   "back": 78.7,
+   "twoWay": true,
+   "z": 2.514
+  },
+  "Sector 3 wall": {
+   "snap": 0.133,
+   "out": 77.6,
+   "back": 77.6,
+   "twoWay": true,
+   "z": 2.514
+  },
+  "Sector 4 shop": {
+   "snap": 0.157,
+   "out": 72.0,
+   "back": 72.0,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "Sector 5 bench": {
+   "snap": 0.183,
+   "out": 72.2,
+   "back": 72.2,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "Sector 6 link": {
+   "snap": 0.112,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "Sector 7 link": {
+   "snap": 0.13,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "Sector 8 bench": {
+   "snap": 0.409,
+   "out": 38.8,
+   "back": 38.8,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "Sector 9 gate": {
+   "snap": 0.16,
+   "out": 36.5,
+   "back": 36.5,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "Sector 10 link": {
+   "snap": 0.109,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "Sector 11 wall": {
+   "snap": 0.13,
+   "out": 67.9,
+   "back": 67.9,
+   "twoWay": true,
+   "z": 2.514
+  },
+  "Sector 12 wall": {
+   "snap": 0.112,
+   "out": 64.7,
+   "back": 64.7,
+   "twoWay": true,
+   "z": 2.514
+  },
+  "Sector 13 wall": {
+   "snap": 0.077,
+   "out": 61.0,
+   "back": 61.0,
+   "twoWay": true,
+   "z": 2.629
+  },
+  "Sector 14 wall": {
+   "snap": 0.104,
+   "out": 57.3,
+   "back": 57.3,
+   "twoWay": true,
+   "z": 2.629
+  },
+  "Sector 15 wall": {
+   "snap": 0.175,
+   "out": 53.9,
+   "back": 53.9,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "Sector 16 wall": {
+   "snap": 0.152,
+   "out": 50.4,
+   "back": 50.4,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "Sector 17 wall": {
+   "snap": 0.113,
+   "out": 47.3,
+   "back": 47.3,
+   "twoWay": true,
+   "z": 2.629
+  },
+  "Sector 18 wall": {
+   "snap": 0.095,
+   "out": 44.5,
+   "back": 44.5,
+   "twoWay": true,
+   "z": 2.629
+  },
+  "Sector 19 link": {
+   "snap": 0.532,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "Sector 20 link": {
+   "snap": 0.138,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "Sector 21 link": {
+   "snap": 0.15,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "Sector 22 link": {
+   "snap": 0.113,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "Sector 23 link": {
+   "snap": 0.133,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "Sector 24 cellar": {
+   "snap": 0.179,
+   "out": 11.9,
+   "back": 11.9,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "Sector 25 bench": {
+   "snap": 0.159,
+   "out": 7.8,
+   "back": 7.8,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "Sector 26 forge": {
+   "snap": 0.179,
+   "out": 3.9,
+   "back": 3.9,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "Sector 27 gate": {
+   "snap": 0.144,
+   "out": 0.5,
+   "back": 0.5,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "Sector 28 draper": {
+   "snap": 0.179,
+   "out": 3.9,
+   "back": 3.9,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "Sector 29 trough": {
+   "snap": 0.826,
+   "out": 7.5,
+   "back": 7.5,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "Sector 30 wall": {
+   "snap": 0.088,
+   "out": 14.5,
+   "back": 14.5,
+   "twoWay": true,
+   "z": 2.514
+  },
+  "Sector 31 wall": {
+   "snap": 0.133,
+   "out": 16.5,
+   "back": 16.5,
+   "twoWay": true,
+   "z": 2.514
+  },
+  "Sector 32 wall": {
+   "snap": 0.113,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "Sector 33 wall": {
+   "snap": 0.15,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "Sector 34 wall": {
+   "snap": 0.571,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "Sector 35 wall": {
+   "snap": 0.277,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "north arc": {
+   "westToEast": 97.2,
+   "eastToWest": 97.2
+  },
+  "south arc": {
+   "westToEast": null,
+   "eastToWest": null
+  },
+  "ringWidthBySector": {
+   "0": {
+    "metres": 0.0,
+    "radii": null
+   },
+   "1": {
+    "metres": 0.0,
+    "radii": null
+   },
+   "2": {
+    "metres": 2.3,
+    "radii": [
+     14.2,
+     16.4
+    ]
+   },
+   "3": {
+    "metres": 7.2,
+    "radii": [
+     14.4,
+     21.5
+    ]
+   },
+   "4": {
+    "metres": 4.6,
+    "radii": [
+     17.5,
+     22.0
+    ]
+   },
+   "5": {
+    "metres": 4.8,
+    "radii": [
+     17.3,
+     22.0
+    ]
+   },
+   "6": {
+    "metres": 0.0,
+    "radii": null
+   },
+   "7": {
+    "metres": 0.0,
+    "radii": null
+   },
+   "8": {
+    "metres": 0.0,
+    "radii": null
+   },
+   "9": {
+    "metres": 4.4,
+    "radii": [
+     16.1,
+     20.4
+    ]
+   },
+   "10": {
+    "metres": 0.0,
+    "radii": null
+   },
+   "11": {
+    "metres": 2.3,
+    "radii": [
+     14.4,
+     16.6
+    ]
+   },
+   "12": {
+    "metres": 7.7,
+    "radii": [
+     14.4,
+     22.0
+    ]
+   },
+   "13": {
+    "metres": 7.3,
+    "radii": [
+     14.3,
+     21.5
+    ]
+   },
+   "14": {
+    "metres": 7.2,
+    "radii": [
+     14.3,
+     21.4
+    ]
+   },
+   "15": {
+    "metres": 7.0,
+    "radii": [
+     14.4,
+     21.3
+    ]
+   },
+   "16": {
+    "metres": 7.7,
+    "radii": [
+     14.2,
+     21.8
+    ]
+   },
+   "17": {
+    "metres": 7.8,
+    "radii": [
+     14.3,
+     22.0
+    ]
+   },
+   "18": {
+    "metres": 7.8,
+    "radii": [
+     14.3,
+     22.0
+    ]
+   },
+   "19": {
+    "metres": 3.4,
+    "radii": [
+     18.7,
+     22.0
+    ]
+   },
+   "20": {
+    "metres": 1.5,
+    "radii": [
+     20.6,
+     22.0
+    ]
+   },
+   "21": {
+    "metres": 1.6,
+    "radii": [
+     20.5,
+     22.0
+    ]
+   },
+   "22": {
+    "metres": 1.1,
+    "radii": [
+     21.0,
+     22.0
+    ]
+   },
+   "23": {
+    "metres": 0.0,
+    "radii": null
+   },
+   "24": {
+    "metres": 5.0,
+    "radii": [
+     17.1,
+     22.0
+    ]
+   },
+   "25": {
+    "metres": 4.6,
+    "radii": [
+     17.5,
+     22.0
+    ]
+   },
+   "26": {
+    "metres": 5.4,
+    "radii": [
+     16.7,
+     22.0
+    ]
+   },
+   "27": {
+    "metres": 5.6,
+    "radii": [
+     16.5,
+     22.0
+    ]
+   },
+   "28": {
+    "metres": 5.4,
+    "radii": [
+     16.7,
+     22.0
+    ]
+   },
+   "29": {
+    "metres": 3.3,
+    "radii": [
+     18.7,
+     21.9
+    ]
+   },
+   "30": {
+    "metres": 4.2,
+    "radii": [
+     14.5,
+     18.6
+    ]
+   },
+   "31": {
+    "metres": 2.3,
+    "radii": [
+     14.4,
+     16.6
+    ]
+   },
+   "32": {
+    "metres": 0.0,
+    "radii": null
+   },
+   "33": {
+    "metres": 0.0,
+    "radii": null
+   },
+   "34": {
+    "metres": 0.0,
+    "radii": null
+   },
+   "35": {
+    "metres": 0.0,
+    "radii": null
+   }
+  }
+ },
+ "collision": {
+  "West gate outside": {
+   "snap": 0.16,
+   "out": 0.0,
+   "back": 0.0,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "East gate outside": {
+   "snap": 0.174,
+   "out": 36.6,
+   "back": 36.6,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "West gate throat": {
+   "snap": 0.118,
+   "out": 3.9,
+   "back": 3.9,
+   "twoWay": true,
+   "z": 2.629
+  },
+  "East gate throat": {
+   "snap": 0.064,
+   "out": 32.9,
+   "back": 32.9,
+   "twoWay": true,
+   "z": 2.629
+  },
+  "Arena floor": {
+   "snap": 0.09,
+   "out": 18.3,
+   "back": 18.3,
+   "twoWay": true,
+   "z": 2.629
+  },
+  "Ruction door": {
+   "snap": 0.155,
+   "out": 12.1,
+   "back": 12.1,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "West bleacher top": {
+   "snap": 0.478,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 5.029
+  },
+  "East bleacher top": {
+   "snap": 0.432,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 5.029
+  },
+  "Sector 0 wall": {
+   "snap": 0.125,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "Sector 1 wall": {
+   "snap": 0.139,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "Sector 2 wall": {
+   "snap": 0.1,
+   "out": 78.8,
+   "back": 78.8,
+   "twoWay": true,
+   "z": 2.514
+  },
+  "Sector 3 wall": {
+   "snap": 0.133,
+   "out": 77.7,
+   "back": 77.7,
+   "twoWay": true,
+   "z": 2.514
+  },
+  "Sector 4 shop": {
+   "snap": 0.157,
+   "out": 71.5,
+   "back": 71.5,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "Sector 5 bench": {
+   "snap": 0.183,
+   "out": 71.7,
+   "back": 71.7,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "Sector 6 link": {
+   "snap": 0.112,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "Sector 7 link": {
+   "snap": 0.13,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "Sector 8 bench": {
+   "snap": 0.228,
+   "out": 38.9,
+   "back": 38.9,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "Sector 9 gate": {
+   "snap": 0.16,
+   "out": 36.4,
+   "back": 36.4,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "Sector 10 link": {
+   "snap": 0.109,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "Sector 11 wall": {
+   "snap": 0.13,
+   "out": 67.5,
+   "back": 67.5,
+   "twoWay": true,
+   "z": 2.514
+  },
+  "Sector 12 wall": {
+   "snap": 0.112,
+   "out": 64.3,
+   "back": 64.3,
+   "twoWay": true,
+   "z": 2.514
+  },
+  "Sector 13 wall": {
+   "snap": 0.111,
+   "out": 60.6,
+   "back": 60.6,
+   "twoWay": true,
+   "z": 2.514
+  },
+  "Sector 14 wall": {
+   "snap": 0.132,
+   "out": 57.0,
+   "back": 57.0,
+   "twoWay": true,
+   "z": 2.514
+  },
+  "Sector 15 wall": {
+   "snap": 0.175,
+   "out": 53.4,
+   "back": 53.4,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "Sector 16 wall": {
+   "snap": 0.1,
+   "out": 50.1,
+   "back": 50.1,
+   "twoWay": true,
+   "z": 2.514
+  },
+  "Sector 17 wall": {
+   "snap": 0.139,
+   "out": 46.9,
+   "back": 46.9,
+   "twoWay": true,
+   "z": 2.514
+  },
+  "Sector 18 wall": {
+   "snap": 0.125,
+   "out": 44.2,
+   "back": 44.2,
+   "twoWay": true,
+   "z": 2.514
+  },
+  "Sector 19 link": {
+   "snap": 0.529,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "Sector 20 link": {
+   "snap": 0.138,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "Sector 21 link": {
+   "snap": 0.15,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "Sector 22 link": {
+   "snap": 0.113,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "Sector 23 link": {
+   "snap": 0.133,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "Sector 24 cellar": {
+   "snap": 0.179,
+   "out": 11.9,
+   "back": 11.9,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "Sector 25 bench": {
+   "snap": 0.159,
+   "out": 7.8,
+   "back": 7.8,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "Sector 26 forge": {
+   "snap": 0.179,
+   "out": 3.9,
+   "back": 3.9,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "Sector 27 gate": {
+   "snap": 0.144,
+   "out": 0.5,
+   "back": 0.5,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "Sector 28 draper": {
+   "snap": 0.179,
+   "out": 3.9,
+   "back": 3.9,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "Sector 29 trough": {
+   "snap": 0.709,
+   "out": 7.3,
+   "back": 7.3,
+   "twoWay": true,
+   "z": 2.743
+  },
+  "Sector 30 wall": {
+   "snap": 0.088,
+   "out": 14.0,
+   "back": 14.0,
+   "twoWay": true,
+   "z": 2.514
+  },
+  "Sector 31 wall": {
+   "snap": 0.133,
+   "out": 16.6,
+   "back": 16.6,
+   "twoWay": true,
+   "z": 2.514
+  },
+  "Sector 32 wall": {
+   "snap": 0.113,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "Sector 33 wall": {
+   "snap": 0.15,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "Sector 34 wall": {
+   "snap": 0.271,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "Sector 35 wall": {
+   "snap": 0.186,
+   "out": null,
+   "back": null,
+   "twoWay": false,
+   "z": 2.514
+  },
+  "north arc": {
+   "westToEast": 96.0,
+   "eastToWest": 96.0
+  },
+  "south arc": {
+   "westToEast": null,
+   "eastToWest": null
+  },
+  "ringWidthBySector": {
+   "0": {
+    "metres": 0.0,
+    "radii": null
+   },
+   "1": {
+    "metres": 0.0,
+    "radii": null
+   },
+   "2": {
+    "metres": 2.5,
+    "radii": [
+     14.2,
+     16.6
+    ]
+   },
+   "3": {
+    "metres": 7.2,
+    "radii": [
+     14.4,
+     21.5
+    ]
+   },
+   "4": {
+    "metres": 5.0,
+    "radii": [
+     17.1,
+     22.0
+    ]
+   },
+   "5": {
+    "metres": 4.9,
+    "radii": [
+     17.2,
+     22.0
+    ]
+   },
+   "6": {
+    "metres": 0.0,
+    "radii": null
+   },
+   "7": {
+    "metres": 0.0,
+    "radii": null
+   },
+   "8": {
+    "metres": 0.7,
+    "radii": [
+     17.2,
+     17.8
+    ]
+   },
+   "9": {
+    "metres": 7.2,
+    "radii": [
+     13.7,
+     20.8
+    ]
+   },
+   "10": {
+    "metres": 0.0,
+    "radii": null
+   },
+   "11": {
+    "metres": 2.3,
+    "radii": [
+     14.4,
+     16.6
+    ]
+   },
+   "12": {
+    "metres": 7.8,
+    "radii": [
+     14.3,
+     22.0
+    ]
+   },
+   "13": {
+    "metres": 7.3,
+    "radii": [
+     14.3,
+     21.5
+    ]
+   },
+   "14": {
+    "metres": 7.4,
+    "radii": [
+     14.3,
+     21.6
+    ]
+   },
+   "15": {
+    "metres": 7.2,
+    "radii": [
+     14.4,
+     21.5
+    ]
+   },
+   "16": {
+    "metres": 7.9,
+    "radii": [
+     14.2,
+     22.0
+    ]
+   },
+   "17": {
+    "metres": 7.8,
+    "radii": [
+     14.3,
+     22.0
+    ]
+   },
+   "18": {
+    "metres": 7.8,
+    "radii": [
+     14.3,
+     22.0
+    ]
+   },
+   "19": {
+    "metres": 4.6,
+    "radii": [
+     17.5,
+     22.0
+    ]
+   },
+   "20": {
+    "metres": 1.8,
+    "radii": [
+     20.3,
+     22.0
+    ]
+   },
+   "21": {
+    "metres": 1.9,
+    "radii": [
+     20.2,
+     22.0
+    ]
+   },
+   "22": {
+    "metres": 1.4,
+    "radii": [
+     20.7,
+     22.0
+    ]
+   },
+   "23": {
+    "metres": 0.2,
+    "radii": [
+     21.9,
+     22.0
+    ]
+   },
+   "24": {
+    "metres": 5.2,
+    "radii": [
+     16.9,
+     22.0
+    ]
+   },
+   "25": {
+    "metres": 5.1,
+    "radii": [
+     17.0,
+     22.0
+    ]
+   },
+   "26": {
+    "metres": 8.0,
+    "radii": [
+     14.1,
+     22.0
+    ]
+   },
+   "27": {
+    "metres": 8.4,
+    "radii": [
+     13.7,
+     22.0
+    ]
+   },
+   "28": {
+    "metres": 8.0,
+    "radii": [
+     14.1,
+     22.0
+    ]
+   },
+   "29": {
+    "metres": 3.5,
+    "radii": [
+     18.5,
+     21.9
+    ]
+   },
+   "30": {
+    "metres": 4.4,
+    "radii": [
+     14.4,
+     18.7
+    ]
+   },
+   "31": {
+    "metres": 2.4,
+    "radii": [
+     14.3,
+     16.6
+    ]
+   },
+   "32": {
+    "metres": 0.0,
+    "radii": null
+   },
+   "33": {
+    "metres": 0.0,
+    "radii": null
+   },
+   "34": {
+    "metres": 0.0,
+    "radii": null
+   },
+   "35": {
+    "metres": 0.0,
+    "radii": null
+   }
+  }
+ }
+}
