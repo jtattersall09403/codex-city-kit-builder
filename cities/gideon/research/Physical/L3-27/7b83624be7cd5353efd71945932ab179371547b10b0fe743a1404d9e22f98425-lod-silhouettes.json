@@ -1,0 +1,80 @@
+{
+ "SkylineSouth": {
+  "columnsWithBuilding": [
+   870,
+   868
+  ],
+  "columnsBoth": 867,
+  "rooflineMedianPx": 3.0,
+  "roofline90Px": 19.0,
+  "rooflineWithin5Px": 0.7024221453287197,
+  "maskIoU": 0.7079082920917079,
+  "height": 720
+ },
+ "FarWatch": {
+  "columnsWithBuilding": [
+   283,
+   327
+  ],
+  "columnsBoth": 255,
+  "rooflineMedianPx": 2.0,
+  "roofline90Px": 10.0,
+  "rooflineWithin5Px": 0.8666666666666667,
+  "maskIoU": 0.4647449191206968,
+  "height": 720
+ },
+ "South": {
+  "columnsWithBuilding": [
+   960,
+   960
+  ],
+  "columnsBoth": 960,
+  "rooflineMedianPx": 4.0,
+  "roofline90Px": 24.0,
+  "rooflineWithin5Px": 0.5729166666666666,
+  "maskIoU": 0.6826237563942482,
+  "height": 720
+ },
+ "method": "Clay LEVEL=1 renders, 960x720, 12 spp. Built pixels differ from a terrain-only render by >18/255 after a 5 px median; roofline = topmost built pixel per column. Left: mid tier (Gideon atlas distant level); right: LOD4 massing atlas (objectlod.atlas, modular rows, per-kind options).",
+ "cameras": {
+  "SkylineSouth": [
+   [
+    -55,
+    -300,
+    22
+   ],
+   [
+    5,
+    -20,
+    22
+   ],
+   40
+  ],
+  "FarWatch": [
+   [
+    470,
+    -60,
+    55
+   ],
+   [
+    130,
+    -45,
+    14
+   ],
+   30
+  ],
+  "South": [
+   [
+    -71,
+    -274,
+    96
+   ],
+   [
+    1,
+    -12,
+    9
+   ],
+   48
+  ]
+ }
+}

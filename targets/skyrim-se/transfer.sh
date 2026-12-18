@@ -13,6 +13,8 @@ if test "${PACK:-1}" != 0; then
  python src/pack.py "$p/packed" --anchor $anchor --meshes "$p/Data/meshes/Argonia/Gideon"
  rm -r "$p/Data/meshes"
  mv "$p/packed/Data/meshes" "$p/Data/meshes"
+ # Object LOD candidates sit beside Data. They are for the LOD generator run, never for Data itself.
+ if test -d "$p/packed/LOD"; then mv "$p/packed/LOD" "$p/LOD"; fi
  source="$p/packed"
 fi
 bash src/project.sh > "$p/project.log" || { tail -20 "$p/project.log"; exit 1; }

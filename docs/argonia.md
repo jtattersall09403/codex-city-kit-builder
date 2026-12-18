@@ -28,14 +28,15 @@ Follow the single northern road from the gate across the saddle to the hamlet, t
 
 | File | Use |
 | --- | --- |
-| Data | Matched mesh and texture subtree, including near and distant NIF candidates |
+| Data | Matched mesh and texture subtree: near NIFs and the distant mid tier (`_lod_0`), which serves the explorer and review renders, not the LOD generator |
+| LOD | Object LOD candidates: `meshes/Argonia/Gideon/<mesh>_lod_0.nif` (LOD4) and `_lod_1.nif` (LOD8) for every model over 512 units, and `lod.json` |
 | bases.json | Proposed base records, bounds and signatures |
 | refs/cy*.jsonl | Placed references partitioned by cell row |
 | interactions.json | Independent DOOR slots for entries, gallery doors and hatches |
 | reservations.json | Proposed FURN and CONT object and actor poses, bounds and cells in game units. The embedded survey retains the original data in metres. |
 | LAND.npz | Optional height suggestion in project units, row zero north. Blend using the weight array. Do not replace existing terrain wholesale. See the [measured terrain difference](terrain-delta.md). |
 | ground-intent.json and ground-check.json | Symbolic LTEX selection and paint arithmetic, before game resolution |
-| Review | Project-coordinate local collision, navigation and asset evidence |
+| Review | Project-coordinate local collision, navigation and asset evidence. `lamps.json` proposes a radius and shadow flag for every lamp |
 
 ## Resolve doors and reserved objects
 
@@ -51,6 +52,16 @@ The physical exterior export stages STAT and DOOR candidates. `StoneSeat` and `S
 Develop interiors alongside exterior review once their host's dimensions and entry are stable. Compare `survey/interiors.json`, the [trial shell](../README.md#check-an-interior-against-its-entrance) and the registered exterior pose. Room coordinates belong to a separate local cell. An optional `roomset.py --export` draft still requires linking and validation downstream. Recheck every connection when a host changes.
 
 At `West arena yard/entry.1`, keep the underground Ruction Ring separate from the public arena and the Giovesse dungeon. The west door opens onto a street-level landing. Test the full 29-riser descent, overhead seating clearance, both gallery routes and the climb back out. The gallery and fighting floor lie below the exterior water datum. Verify the interior water and lighting settings in game. Keep the private fixer off public signs.
+
+## Build object LOD and lights
+
+The game draws only generated LOD blocks beyond the loaded cells. Build them from `ProjectDraft/LOD`, never from the mid tier in `Data`.
+
+1. Read `ProjectDraft/LOD/lod.json`. Each model lists its members, references and triangles per level. The staged worst blocks are within Skyrim's 90th percentile budget (9,327 triangles a LOD4 block, 14,263 a LOD8 block, from the project's `docs/design/lod.md`).
+2. For the generator run only, lay `LOD/meshes` over the mod's `meshes`. It replaces the mid-tier `_lod_0.nif` of every listed model and adds `_lod_1.nif`. Hide every other `*_lod_0.nif` under `meshes\Argonia\Gideon` from the generator, so statics under 512 units get no object LOD.
+3. Add the listed models to the project's own-LOD list (`tools/newworld/world/lod_models.json`), so its LOD plan neither derives a second model nor adds a `Full` rule for them. DynDOLOD finds `_lod_0` and `_lod_1` by name. If a mesh rule is used instead, give LOD4 `Level0`, LOD8 `Level1`, `FarLOD`, and None beyond LOD8.
+4. Run the project's `world-lod` skill. Its atlas step packs the substrate textures the LOD models name. Every face has UVs inside 0..1, so nothing needs tiling. Check `lodplan coverage` for every listed model and walk out of the loaded cells along the northern road and the south approach.
+5. Treat `Review/lamps.json` as proposals for the light records: `radiusUnits` and `shadow` per lamp, keyed by piece, section and survey-frame position. Use the proposed radius for the light record unless a game test shows that a larger one still keeps nearby shapes within four lights. The 31 large ground shapes still over the limit are listed in [performance](performance.md#lamps).
 
 ## Resolve ground paint
 

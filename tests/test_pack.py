@@ -154,6 +154,134 @@ class Packing(unittest.TestCase):
         self.assertEqual(sorted(i for g in groups for i in g),list(range(len(quay()))))
         self.assertEqual(json.loads((self.root/'Review/pack.json').read_text())['readback']['verified'],dict(positionMaxUnits=0.))
 
+def town():
+    # Two halls, a tower and a shrunken hall on a kerbed street the city never builds.
+    rows=[['Hall',20,10,0,.2,'Town',1,1,1],['Hall',34,12,0,1.1,'Town',1,1,1],['Tower',45,30,0,0,'Town',1,1,1],
+          ['Hall',30,30,0,0,'Town',.3,.3,.3],['Hall',70,10,0,0,'Town',1,1.5,1]]
+    rows+=[['Kerb',float(10+2.1*i),2,0,0,'Town',1,1,1] for i in range(8)]
+    return rows
+
+def big(folder,rows):
+    folder=site(folder,rows)
+    city=json.loads((folder/'atlas/city.json').read_text())
+    data=[bytearray((folder/f'atlas/city{l}.bin').read_bytes()) for l in (0,1)]
+    for name,size in {'Hall':[12,8,9],'Tower':[5,5,20]}.items():
+        city['pieces'][name]={'hulls':[[0,0,0,*size,1,0,0,0,1,0,0,0,1]],'sockets':[]}
+        for level in (0,1):
+            corners=box(size);corners[:,2]+=size[2]/2
+            city['pieces'][name][str(level)]=[['plaster',len(data[level]),18],['brick',len(data[level])+18*32,18]]
+            data[level]+=corners.tobytes()
+    (folder/'atlas/city.json').write_text(json.dumps(city))
+    for level in (0,1):(folder/f'atlas/city{level}.bin').write_bytes(bytes(data[level]))
+    return folder
+
+class ObjectLod(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
+        self.root=big(Path(self.temp.name)/'town',town())
+
+    def survey(self,**changes):
+        policy=pack.policy(self.root/'plans/pack.json')
+        for key,value in changes.items():policy[key].update(value)
+        return pack.survey(self.root,[0,0],policy)
+
+    def test_massing_keeps_bounds_and_drops_the_base(self):
+        import objectlod
+        corners=box([12,8,9]).astype(float)
+        mass=objectlod.massing({'plaster':corners},12)
+        points=np.concatenate([v[:,:3] for v in mass.values()])
+        np.testing.assert_allclose(points.min(0),[-6,-4,-4.5],atol=1e-3)
+        np.testing.assert_allclose(points.max(0),[6,4,4.5],atol=1e-3)
+        self.assertEqual(objectlod.count(mass),10)
+        uv=np.concatenate([v[:,6:8] for v in mass.values()])
+        self.assertTrue((uv>=-1e-6).all() and (uv<=1+1e-6).all())
+
+    def test_large_stock_is_massed_within_budget_by_default(self):
+        _,_,_,_,result=self.survey()
+        lod=result['objectLod']
+        # Four rows reach 512 units. The kerbs and the hall at 0.3 do not.
+        self.assertEqual(lod['candidates'],4)
+        self.assertEqual([l['level'] for l in lod['levels']],[4,8])
+        self.assertTrue(all(l['fits'] for l in lod['levels']))
+        self.assertEqual(result['metrics']['lod4BlockTriangles'],lod['levels'][0]['worst'])
+        self.assertEqual(result['metrics']['lod8BlockTriangles'],lod['levels'][1]['worst'])
+        self.assertEqual(result['fails'],[])
+        self.assertEqual(self.survey()[4]['objectLod'],lod)
+
+    def test_site_override_and_budget_failure(self):
+        (self.root/'plans').mkdir()
+        (self.root/'plans/pack.json').write_text(json.dumps(dict(lod=dict(smallUnits=100))))
+        self.assertEqual(self.survey()[4]['objectLod']['candidates'],13)
+        fails=self.survey(lod=dict(blockTriangles=[20,30],massing=[[[0,0]],[[0,0]]]))[4]['fails']
+        self.assertTrue(any('LOD4 block' in f for f in fails),fails)
+        result=self.survey()[4]
+        fails=self.survey(budget=dict(lod4BlockTriangles=result['metrics']['lod4BlockTriangles']//2))[4]['fails']
+        self.assertTrue(any('lod4BlockTriangles' in f for f in fails),fails)
+
+    @unittest.skipUnless(os.environ.get('NIF_WRITER'),'needs the nifly writer')
+    def test_staged_models_read_back(self):
+        import objectlod
+        site,groups,_,_,result=self.survey()
+        packed=json.loads((self.root/'atlas/city.json').read_text())
+        packed['layout']=[site.rows[g[0]] for g in groups]
+        self.assertTrue(all(len(g)==1 for g in groups if site.rows[g[0]][0] in ('Hall','Tower')))
+        lod=objectlod.stage(site.stock,site.rows,groups,packed,result['objectLod']['levels'],512,
+                            Path(self.temp.name)/'LOD',Path(os.environ['NIF_WRITER']))
+        # The halls at 1 share one model. The stretched hall bakes its own.
+        self.assertEqual((lod['models'],lod['files']),(3,6))
+        for entry in lod['meshes']:
+            for level in entry['levels']:
+                back=objectlod.read(Path(self.temp.name)/'LOD'/level['file'])
+                self.assertTrue(0<=back['uv'][0] and back['uv'][1]<=1)
+
+    @unittest.skipUnless(os.environ.get('NIF_WRITER'),'needs the nifly writer')
+    def test_merged_model_is_massed_in_its_own_frame(self):
+        import objectlod
+        site=pack.Site(self.root,[0,0])
+        rows=site.rows
+        # The two full-size halls at different yaws share one packed model in the first hall's frame.
+        groups=[[0,1]]+[[i] for i in range(2,len(rows))]
+        packed=json.loads((self.root/'atlas/city.json').read_text())
+        centre=np.mean([rows[0][1:4],rows[1][1:4]],axis=0).tolist()
+        packed['pieces']['FixedHalls']={'0':[],'1':[],'hulls':[],'sockets':[],'mergedStatic':True}
+        packed['layout']=[['FixedHalls',*centre,rows[0][4],'Town',1,1,1]]+[rows[g[0]] for g in groups[1:]]
+        levels,use=objectlod.blocks(site.stock,rows,site.anchor,pack.DEFAULT['lod'],groups)
+        self.assertEqual(len(use),4)
+        lod=objectlod.stage(site.stock,rows,groups,packed,levels,512,Path(self.temp.name)/'LOD',Path(os.environ['NIF_WRITER']))
+        self.assertEqual(lod['models'],3)
+        merged=next(e for e in lod['meshes'] if e['mesh']=='ARGGidFixedHalls')
+        self.assertEqual((merged['members'],merged['kept']),(2,2))
+        # What the blocks counted is what was written: every model here has one placement.
+        self.assertEqual(sum(levels[0]['blocks'].values()),lod['triangles']['4'])
+
+class Lamps(unittest.TestCase):
+    def test_radius_proposals_relieve_crowded_shapes(self):
+        temp=tempfile.TemporaryDirectory();self.addCleanup(temp.cleanup)
+        rows=[['Kerb',float(10+2.1*i),2,0,0,'Quay',1,1,1] for i in range(6)]
+        rows+=[['WallLamp',float(10+.9*i),3.5,.5,0,'Quay',1,1,1] for i in range(8)]
+        root=site(Path(temp.name)/'lamps',rows,{'WallLamp':[['light',0,0,0,0]]})
+        policy=pack.policy(root/'plans/pack.json')
+        policy['lights'].update(radius=6*70,floor=1.6*70,limit=3,shadows=2)
+        _,_,_,_,result=pack.survey(root,[0,0],policy)
+        lights=result['lights']
+        self.assertGreater(lights['planningShapesOver'],0)
+        self.assertLess(lights['modularShapesOver'],lights['planningShapesOver'])
+        self.assertLessEqual(lights['packedShapesOver'],lights['modularShapesOver'])
+        radius=np.array([p['radiusUnits'] for p in lights['proposals']])
+        self.assertEqual(len(radius),8)
+        self.assertTrue(((radius>=1.6*70-.1)&(radius<=6*70)).all())
+        self.assertGreater(lights['shortened'],0)
+        points=np.array([p['position'] for p in lights['proposals']])
+        cast=np.array([p['shadow'] for p in lights['proposals']])
+        reached=(np.linalg.norm(points[:,None]-points[None],axis=2)<=radius[None,:])&cast[None,:]
+        self.assertLessEqual(reached.sum(1).max(),2)
+        self.assertTrue(cast.any())
+        self.assertEqual(result['lights'],pack.survey(root,[0,0],policy)[4]['lights'])
+        pack.save(result,[],dict(before=np.zeros((0,2)),after=np.zeros((0,2))),root/'Review')
+        saved=json.loads((root/'Review/lamps.json').read_text())
+        self.assertEqual(saved['lamps'],lights['proposals'])
+        self.assertNotIn('proposals',json.loads((root/'Review/pack.json').read_text())['lights'])
+
 class Seams(unittest.TestCase):
     def test_shapes_break_between_members(self):
         # A 70,000-corner member is cut where its own mesh is cut, 60,000 corners from its start.

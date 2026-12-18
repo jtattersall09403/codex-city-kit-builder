@@ -8734,8 +8734,8 @@
       "status": "active",
       "title": "Pack the city the Skyrim way before export",
       "area": "Skyrim SE",
-      "finding": "Packing and its checks are now a default stage. city.py review runs pack.py --check (plan, economies, camera and budget gate); new-site runs the same check; city.py transfer and site_export.py write the packed export and read it back against the modular meshes, failing on any difference. Policy is kit defaults plus cities/gideon/pack.json. On the lane build: 3,732 -> 2,559 references, 17,561 -> 13,485 near shapes, 95th camera shapes 10,591 -> 8,010, triangles, collision and sockets unchanged, no camera worse.",
-      "next": "Integrator: after the merged rebuild run city.py review, record the budget with pack.py --check --record into cities/gideon/pack.json, then city.py transfer. Downstream: measure frame time, generate object LOD (LOD4 block density is high) and author lights, occlusion and room bounds.",
+      "finding": "Packing and its checks are now a default stage. city.py review runs pack.py --check (plan, economies, camera and budget gate); new-site runs the same check; city.py transfer and site_export.py write the packed export and read it back against the modular meshes, failing on any difference. Policy is kit defaults plus cities/gideon/pack.json. On the lane build: 3,732 -> 2,559 references, 17,561 -> 13,485 near shapes, 95th camera shapes 10,591 -> 8,010, triangles, collision and sockets unchanged, no camera worse. Object LOD is now planned, gated and staged the Skyrim way: k-DOP massing of every static over 512 units as <mesh>_lod_0/_lod_1.nif under LOD/, worst LOD4 block 8,616 of 9,327 (was 536,332 from the mid tier), LOD8 11,663 of 14,263; lamps carry radius and shadow proposals in Review/lamps.json, shapes over 4 lamps 227 -> 31.",
+      "next": "Integrator: merged rebuild, city.py review, pack.py --check --record, city.py transfer. Downstream: DynDOLOD run from ProjectDraft/LOD with the mid tier hidden, light records from lamps.json, frame time. Open: cut the 31 lamp-crowded ground shapes; LOD NIF writing in site_export.py.",
       "accept": "The standard export of any city applies the packing policy and fails on a readback or budget regression without anyone asking. Gideon's packed export passes readback with doors, lamps, signs and other independent items intact, and offline shape and triangle counts at the survey cameras are reported against the modular export. Runtime frame time is measured downstream.",
       "requires": [
         "L2-11"
@@ -8743,7 +8743,9 @@
       "tested": true,
       "evidence": [
         "Gideon lane build packed and read back: 46.1 M grouped corners within 0.00018 units, UV identical, normals within 0.0093; 5,601 cameras, none worse than modular.",
-        "Saffron Hook new-site export packed by kit defaults: 146 -> 112 references, readback within 0.00006 units."
+        "Saffron Hook new-site export packed by kit defaults: 146 -> 112 references, readback within 0.00006 units.",
+        "Object LOD: worst LOD4 block 8,616/9,327 and LOD8 11,663/14,263; 321 models read back; skyline roofline median 3 px against the mid tier.",
+        "Lamps: shapes over 4 lights 227 -> 31 with per-lamp radius proposals; none added by packing."
       ],
       "links": [
         {
@@ -8753,25 +8755,35 @@
         {
           "label": "Modular, packed and difference",
           "href": "L327f1c7e18a0ea3.jpg"
+        },
+        {
+          "label": "Skyline: mid tier vs object LOD massing",
+          "href": "L3274c452cfe0a4d.jpg"
+        },
+        {
+          "label": "Giovesse and South Watch: mid tier vs massing",
+          "href": "L32798f8e2d03743.jpg"
         }
       ],
       "gates": [],
       "milestone": {
         "reviewer": "Claude site review perf",
-        "score": 90,
+        "score": 88,
         "result": "stage readiness",
         "majorOpen": false,
-        "measurement": "Default packing stage on the lane build (anchor -242503.7 -450.6, 5,601 cameras), policy limit 2000 / span 10 / caps 40,000-6,000-150,000 chosen from 9 measured trials. Read back from written NIFs: references 3,732 -> 2,559; near shapes 17,561 -> 13,485; distant shapes 13,214 -> 9,709; near NIF 585.3 -> 661.7 MiB; distant 25.2 -> 30.9 MiB; placed triangles 59,895,492 near and 1,314,868 distant unchanged; collision boxes 10,318 and sockets 3,545 unchanged. Cameras: median shapes 1,078 -> 942, 95th 10,591 -> 8,010; median triangles 4.46 M -> 4.61 M, 95th 29.62 M -> 29.94 M; 4,666 views fewer shapes, 408 more, 0 past the rule (24 groups split: 10 for views, 14 for lamps). Readback of 46,119,195 grouped corners: position <= 0.00018 units, collision <= 0.00006 units, UV identical, normal <= 0.0093, tangent <= 0.060 on 10 apex corners of Pinnacle3 (all others <= 0.04), sockets 3e-14. Review gate pack.py --check: 20 s, 1.3 GB; full stage 210 s, 1.6 GB. Other economies: 227 shapes within 512 units of more than 4 lamps, unchanged by packing (most 13); up to 42 texture pairs in one cell; densest LOD4 block 536,332 distant triangles against Skyrim's 9,327 90th percentile; 224 near kinds over 8,000 triangles hold 89% of placed near triangles. New-site Saffron Hook with kit defaults: 146 -> 112 references, 725 -> 591 near shapes, readback position <= 0.00006 units.",
-        "comparison": "Packed against modular export of the same atlas at every registered camera and corner by corner in the decoded NIFs; policies compared with each other (800/10 old caps up to 2000/10 wide caps). Clay renders of the modular and packed atlas at Street and StreetTenement25 (NEAR 45 m): 99.4% and 98.4% of pixels identical, blurred max difference 6/255 and 3/255; the residue sits where the renderer's NEAR cut switches a merged group's detail level, not in the export. Earlier trial on an older survey (docs/performance.md history) saved more shapes at 800 because the old caps then excluded little; on today's heavy stock the old caps excluded most walls and roofs. Reference for 'the Skyrim way': downstream research at 2ad3c04e (skyrim-tooling.md 70, 168-169, 203; interiors.md 49-56; buildings.md 108, 232, 275-277; design/lod.md 29-36).",
-        "remaining": "Run on the integrated build after all lanes merge: city.py review (pack gate), then pack.py --check --record into cities/gideon/pack.json, then city.py transfer. Not run here: the full city.py transfer (project.sh stops at headroom --strict on the base build), so project.sh registration packing and publish.py's packed branch are covered only by stub tests. Game-side: frame time, memory, shadow selection, object LOD generation, occlusion and room bounds are downstream. The LOD4 block density (57x Skyrim's 90th percentile) and 227 lamp-crowded shapes are open findings for the distant-mesh and lighting owners.",
-        "scope": "97de80adb875a48a4bbb0d473f4fe8d292f91e0a668663b69d3714b06691676b",
+        "measurement": "Default packing stage on the lane build (anchor -242503.7 -450.6, 5,601 cameras), policy limit 2000 / span 10 / caps 40,000-6,000-150,000 chosen from 9 measured trials. Read back from written NIFs: references 3,732 -> 2,559; near shapes 17,561 -> 13,485; distant shapes 13,214 -> 9,709; near NIF 585.3 -> 661.7 MiB; distant 25.2 -> 30.9 MiB; placed triangles 59,895,492 near and 1,314,868 distant unchanged; collision boxes 10,318 and sockets 3,545 unchanged. Cameras: median shapes 1,078 -> 942, 95th 10,591 -> 8,010; median triangles 4.46 M -> 4.61 M, 95th 29.62 M -> 29.94 M; 4,666 views fewer shapes, 408 more, 0 past the rule (24 groups split: 10 for views, 14 for lamps). Readback of 46,119,195 grouped corners: position <= 0.00018 units, collision <= 0.00006 units, UV identical, normal <= 0.0093, tangent <= 0.060 on 10 apex corners of Pinnacle3 (all others <= 0.04), sockets 3e-14. Review gate pack.py --check: 20 s, 1.3 GB; full stage 210 s, 1.6 GB. Other economies: 227 shapes within 512 units of more than 4 lamps, unchanged by packing (most 13); up to 42 texture pairs in one cell; densest LOD4 block 536,332 distant triangles against Skyrim's 9,327 90th percentile; 224 near kinds over 8,000 triangles hold 89% of placed near triangles. New-site Saffron Hook with kit defaults: 146 -> 112 references, 725 -> 591 near shapes, readback position <= 0.00006 units. Follow-up on the integrated branch (pack.py --check 61 s, 1.5 GB; references 3,732 -> 2,516, 95th camera shapes 10,591 -> 7,868, 0 worse): OBJECT LOD - 716 placements in 249 kinds reach 512 units and get k-DOP massing (concavity split up to depth 3-4), per-block option choice; worst LOD4 block 8,616 of 9,327 (mid tier 536,332), worst LOD8 block 11,663 of 14,263; 222 small kinds excluded. Staging trial wrote and read back 321 models (40 merged), 642 NIFs, 4.5 MiB, BSFadeNode/BSTriShape/BSLightingShaderProperty/BSShaderTextureSet only, flags 0x80400300/0x8001, no collision, UV 0..1, bounds inside source, heaviest LOD4 model 277 triangles. LAMPS - per-lamp radius proposals (floor 256 units) and shadow flags: shapes over 4 lamps 227 (uniform 512, most 13) -> 31 modular and 31 packed (most 8); 43 lamps shortened, 18 at the floor; lamps reached by >4 lamps 26 -> 0.",
+        "comparison": "Packed against modular export of the same atlas at every registered camera and corner by corner in the decoded NIFs; policies compared with each other (800/10 old caps up to 2000/10 wide caps). Clay renders of the modular and packed atlas at Street and StreetTenement25 (NEAR 45 m): 99.4% and 98.4% of pixels identical, blurred max difference 6/255 and 3/255; the residue sits where the renderer's NEAR cut switches a merged group's detail level, not in the export. Earlier trial on an older survey (docs/performance.md history) saved more shapes at 800 because the old caps then excluded little; on today's heavy stock the old caps excluded most walls and roofs. Reference for 'the Skyrim way': downstream research at 2ad3c04e (skyrim-tooling.md 70, 168-169, 203; interiors.md 49-56; buildings.md 108, 232, 275-277; design/lod.md 29-36). Object LOD silhouettes: same-camera clay pairs of the mid tier and the LOD4 massing measured against a terrain-only render: SkylineSouth (290 m, eye 22 m) roofline median 3 px, 90th 19 px, 70% of columns within 5 px, built-area IoU 0.71; South aerial (285 m) median 4 px, 90th 24 px, IoU 0.68; FarWatch (Giovesse and South Watch from 340 m) median 2 px, 90th 10 px, 87% within 5 px. Arcades, gates, crenels and ruin gaps fill in. A first convex-only massing filled curved lanes into plateaus and was replaced by the concavity split.",
+        "remaining": "Not run here: the full city.py transfer and the DynDOLOD/LODGen run (downstream, steps in docs/argonia.md and docs/performance.md); site_export.py plans and gates object LOD for new sites but does not yet write LOD NIFs (pack.stage does, used by transfer and project.sh). 31 large ground shapes (20 lane-surface, 4 yard pavement, 7 Arena drum) stay over 4 lamps because the lamps stand on them at the 256-unit floor; the fix is to cut those pieces at export (+~3 shapes each), left open. Shadow flags are a proximity proxy. Mid-tier _lod_0 in Data must be hidden from the generator downstream. Integrator: record the budget (now includes lod4/lod8BlockTriangles and shapesOverLightLimit with proposals) with pack.py --check --record after the merged rebuild. Game-side frame time, shadows, LOD transition remain downstream.",
+        "scope": "a4e9ef846262d7b2fb4da63263c87ba4c555b3ad02a82ae633c8b7e001733241",
         "inputs": {
-          "src/pack.py": "842966dc124859bbaf168b41f29ee953826be5909811470f04c47fa7267e8702",
+          "src/pack.py": "c59e0a90b953528356a156c4d12904e8b172378a45608e17c11dafafd69ee0ef",
           "src/consolidate.py": "e6e058b26e37e37acf3d13e29e22dceefdd54914050d95d6219d7d52af774825",
           "src/packcheck.py": "e410fee1edad7ea1fa805fc1b4d23ca2cbcded696160d26daa70274d14352b4d",
           "src/export.py": "6d91bab4a0c5220346342a6c4441a221f3d720ea5e9b6e10dd701f04251aa76e",
           "src/transfer.sh": "abd48c680f3ff12acd06fd8417c65753bfc65d28730adaa7f98ff9f60ef7d37d",
-          "plans/pack.json": "f62112c1e83e222063e0d5d6d423fe33fb14efcf8f51ae1758fa7ea0abf87b1f"
+          "plans/pack.json": "f62112c1e83e222063e0d5d6d423fe33fb14efcf8f51ae1758fa7ea0abf87b1f",
+          "src/objectlod.py": "bff3b09caa11e6da1901e716c3b9858256f630004bff9ca628dc706fad679a9a",
+          "src/writer.cpp": "c9d06a757de172024947aa78030a827980ba178f43392202b1e21c3e4e24908c"
         },
         "evidence": {
           "Review/Physical/L3-27/67629d537ff981b613eba300aee5b0fd42c2cb9eb76f0a7d20360fe60e33992e-pack-gideon.json": "67629d537ff981b613eba300aee5b0fd42c2cb9eb76f0a7d20360fe60e33992e",
@@ -8784,10 +8796,50 @@
           "Review/Physical/L3-27/61516930c8ea221019a10cc8479bf059f3725533885dbe7f89a201b1d560c8e0-L3-27-camera-deltas.jpg": "61516930c8ea221019a10cc8479bf059f3725533885dbe7f89a201b1d560c8e0",
           "Review/Physical/L3-27/f1c7e18a0ea3264c38171ef001f222821b3b698112d17e3c8907202b4c7703b1-L3-27-Street-modular-packed-diffx8.jpg": "f1c7e18a0ea3264c38171ef001f222821b3b698112d17e3c8907202b4c7703b1",
           "Review/Physical/L3-27/530f0bfd0432fb0ab1cbcc53a4abc50cdac83887b685e824ea301fde5c575fa0-L3-27-StreetTenement25-modular-packed-diffx8.jpg": "530f0bfd0432fb0ab1cbcc53a4abc50cdac83887b685e824ea301fde5c575fa0",
-          "Review/Physical/L3-27/65bd101ac4cedbe65a607c1444c18af17e7b12446da1e6187c65ab15748be446-L3-27-Street-packed-clay.jpg": "65bd101ac4cedbe65a607c1444c18af17e7b12446da1e6187c65ab15748be446"
+          "Review/Physical/L3-27/65bd101ac4cedbe65a607c1444c18af17e7b12446da1e6187c65ab15748be446-L3-27-Street-packed-clay.jpg": "65bd101ac4cedbe65a607c1444c18af17e7b12446da1e6187c65ab15748be446",
+          "Review/Physical/L3-27/29cdddc9c9d1ff738ab3dc2a6b05c02ec301f8beec4cd962d98cfa58f802c2e0-pack-gideon-lod.json": "29cdddc9c9d1ff738ab3dc2a6b05c02ec301f8beec4cd962d98cfa58f802c2e0",
+          "Review/Physical/L3-27/65e211b252d36fef28a89d3136709979a0aa2bd995ce24dfe2d7a1c7d5d29ffe-lamps-gideon.json": "65e211b252d36fef28a89d3136709979a0aa2bd995ce24dfe2d7a1c7d5d29ffe",
+          "Review/Physical/L3-27/449a56fa2e37eb65d0ff2bed800de7dca5f84b40450969d6c6531f8f8685c605-lodstage-trial.txt": "449a56fa2e37eb65d0ff2bed800de7dca5f84b40450969d6c6531f8f8685c605",
+          "Review/Physical/L3-27/7b83624be7cd5353efd71945932ab179371547b10b0fe743a1404d9e22f98425-lod-silhouettes.json": "7b83624be7cd5353efd71945932ab179371547b10b0fe743a1404d9e22f98425",
+          "Review/Physical/L3-27/4c452cfe0a4d8447c6058912cf554bf48c55301949f3cedbfb8aeb6f32040f5a-L3-27-LOD-SkylineSouth-mid-vs-massing.jpg": "4c452cfe0a4d8447c6058912cf554bf48c55301949f3cedbfb8aeb6f32040f5a",
+          "Review/Physical/L3-27/6d9344c0080048a65247d94c9bf0837028b198edd9765d3da142a13295dd2cf4-L3-27-LOD-South-mid-vs-massing.jpg": "6d9344c0080048a65247d94c9bf0837028b198edd9765d3da142a13295dd2cf4",
+          "Review/Physical/L3-27/98f8e2d0374353d15738ce1617678941d057ceb4616dbef2bf72fb90d5dd2285-L3-27-LOD-FarWatch-mid-vs-massing.jpg": "98f8e2d0374353d15738ce1617678941d057ceb4616dbef2bf72fb90d5dd2285"
         }
       },
-      "reviewReceipt": "359a765f8c6a520fb8619e8d2b4b0793d2f9b61f241553e361c5b3583766dc0a"
+      "reviewReceipt": "f2b03a70e5b739589b0329c95c7aed87e24db110cdc6196738f073ec16a9dbf9",
+      "reviewHistory": [
+        {
+          "reviewer": "Claude site review perf",
+          "score": 90,
+          "result": "stage readiness",
+          "majorOpen": false,
+          "measurement": "Default packing stage on the lane build (anchor -242503.7 -450.6, 5,601 cameras), policy limit 2000 / span 10 / caps 40,000-6,000-150,000 chosen from 9 measured trials. Read back from written NIFs: references 3,732 -> 2,559; near shapes 17,561 -> 13,485; distant shapes 13,214 -> 9,709; near NIF 585.3 -> 661.7 MiB; distant 25.2 -> 30.9 MiB; placed triangles 59,895,492 near and 1,314,868 distant unchanged; collision boxes 10,318 and sockets 3,545 unchanged. Cameras: median shapes 1,078 -> 942, 95th 10,591 -> 8,010; median triangles 4.46 M -> 4.61 M, 95th 29.62 M -> 29.94 M; 4,666 views fewer shapes, 408 more, 0 past the rule (24 groups split: 10 for views, 14 for lamps). Readback of 46,119,195 grouped corners: position <= 0.00018 units, collision <= 0.00006 units, UV identical, normal <= 0.0093, tangent <= 0.060 on 10 apex corners of Pinnacle3 (all others <= 0.04), sockets 3e-14. Review gate pack.py --check: 20 s, 1.3 GB; full stage 210 s, 1.6 GB. Other economies: 227 shapes within 512 units of more than 4 lamps, unchanged by packing (most 13); up to 42 texture pairs in one cell; densest LOD4 block 536,332 distant triangles against Skyrim's 9,327 90th percentile; 224 near kinds over 8,000 triangles hold 89% of placed near triangles. New-site Saffron Hook with kit defaults: 146 -> 112 references, 725 -> 591 near shapes, readback position <= 0.00006 units.",
+          "comparison": "Packed against modular export of the same atlas at every registered camera and corner by corner in the decoded NIFs; policies compared with each other (800/10 old caps up to 2000/10 wide caps). Clay renders of the modular and packed atlas at Street and StreetTenement25 (NEAR 45 m): 99.4% and 98.4% of pixels identical, blurred max difference 6/255 and 3/255; the residue sits where the renderer's NEAR cut switches a merged group's detail level, not in the export. Earlier trial on an older survey (docs/performance.md history) saved more shapes at 800 because the old caps then excluded little; on today's heavy stock the old caps excluded most walls and roofs. Reference for 'the Skyrim way': downstream research at 2ad3c04e (skyrim-tooling.md 70, 168-169, 203; interiors.md 49-56; buildings.md 108, 232, 275-277; design/lod.md 29-36).",
+          "remaining": "Run on the integrated build after all lanes merge: city.py review (pack gate), then pack.py --check --record into cities/gideon/pack.json, then city.py transfer. Not run here: the full city.py transfer (project.sh stops at headroom --strict on the base build), so project.sh registration packing and publish.py's packed branch are covered only by stub tests. Game-side: frame time, memory, shadow selection, object LOD generation, occlusion and room bounds are downstream. The LOD4 block density (57x Skyrim's 90th percentile) and 227 lamp-crowded shapes are open findings for the distant-mesh and lighting owners.",
+          "scope": "97de80adb875a48a4bbb0d473f4fe8d292f91e0a668663b69d3714b06691676b",
+          "inputs": {
+            "src/pack.py": "842966dc124859bbaf168b41f29ee953826be5909811470f04c47fa7267e8702",
+            "src/consolidate.py": "e6e058b26e37e37acf3d13e29e22dceefdd54914050d95d6219d7d52af774825",
+            "src/packcheck.py": "e410fee1edad7ea1fa805fc1b4d23ca2cbcded696160d26daa70274d14352b4d",
+            "src/export.py": "6d91bab4a0c5220346342a6c4441a221f3d720ea5e9b6e10dd701f04251aa76e",
+            "src/transfer.sh": "abd48c680f3ff12acd06fd8417c65753bfc65d28730adaa7f98ff9f60ef7d37d",
+            "plans/pack.json": "f62112c1e83e222063e0d5d6d423fe33fb14efcf8f51ae1758fa7ea0abf87b1f"
+          },
+          "evidence": {
+            "Review/Physical/L3-27/67629d537ff981b613eba300aee5b0fd42c2cb9eb76f0a7d20360fe60e33992e-pack-gideon.json": "67629d537ff981b613eba300aee5b0fd42c2cb9eb76f0a7d20360fe60e33992e",
+            "Review/Physical/L3-27/d0f654b71c46a218394bf5aec3f4c774aaef2c52332f7d369c3fd4328d882125-packcheck-gideon.json": "d0f654b71c46a218394bf5aec3f4c774aaef2c52332f7d369c3fd4328d882125",
+            "Review/Physical/L3-27/65d39aa18e935749eb9f55ab4df9963baadbdcb5baf4db2b1cbad116f76d4d56-explore2.json": "65d39aa18e935749eb9f55ab4df9963baadbdcb5baf4db2b1cbad116f76d4d56",
+            "Review/Physical/L3-27/628f6f5a6a68da0728ede49bf90b9709bdb495254277166fdeee88ccb86051ee-explore3.json": "628f6f5a6a68da0728ede49bf90b9709bdb495254277166fdeee88ccb86051ee",
+            "Review/Physical/L3-27/c828c4ab27f6b61de4639ef27fcd94842a950f00b5b52f973e5e50c81742c620-render-diff.json": "c828c4ab27f6b61de4639ef27fcd94842a950f00b5b52f973e5e50c81742c620",
+            "Review/Physical/L3-27/18f06641db45b108125e1b7bccbf09959f43845c909011e3c2d9ee0a275b3ea0-pack-newsite-hook.json": "18f06641db45b108125e1b7bccbf09959f43845c909011e3c2d9ee0a275b3ea0",
+            "Review/Physical/L3-27/66c98ba9be39d775939cece4084bc95f390b8937149c164fd90fb3ff21639b1d-L3-27-policy-trials.jpg": "66c98ba9be39d775939cece4084bc95f390b8937149c164fd90fb3ff21639b1d",
+            "Review/Physical/L3-27/61516930c8ea221019a10cc8479bf059f3725533885dbe7f89a201b1d560c8e0-L3-27-camera-deltas.jpg": "61516930c8ea221019a10cc8479bf059f3725533885dbe7f89a201b1d560c8e0",
+            "Review/Physical/L3-27/f1c7e18a0ea3264c38171ef001f222821b3b698112d17e3c8907202b4c7703b1-L3-27-Street-modular-packed-diffx8.jpg": "f1c7e18a0ea3264c38171ef001f222821b3b698112d17e3c8907202b4c7703b1",
+            "Review/Physical/L3-27/530f0bfd0432fb0ab1cbcc53a4abc50cdac83887b685e824ea301fde5c575fa0-L3-27-StreetTenement25-modular-packed-diffx8.jpg": "530f0bfd0432fb0ab1cbcc53a4abc50cdac83887b685e824ea301fde5c575fa0",
+            "Review/Physical/L3-27/65bd101ac4cedbe65a607c1444c18af17e7b12446da1e6187c65ab15748be446-L3-27-Street-packed-clay.jpg": "65bd101ac4cedbe65a607c1444c18af17e7b12446da1e6187c65ab15748be446"
+          }
+        }
+      ]
     }
   ]
 }
