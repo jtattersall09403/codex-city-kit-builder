@@ -32,7 +32,7 @@ Follow the single northern road from the gate across the saddle to the hamlet, t
 | LOD | Object LOD candidates: `meshes/Argonia/Gideon/<mesh>_lod_0.nif` (LOD4) and `_lod_1.nif` (LOD8) for every model over 512 units, and `lod.json` |
 | bases.json | Proposed base records, bounds and signatures |
 | refs/cy*.jsonl | Placed references partitioned by cell row |
-| interactions.json | Independent DOOR slots for entries, gallery doors and hatches |
+| interactions.json | Independent DOOR slots for entries, gallery doors, hatches and same-cell swing leaves |
 | reservations.json | Proposed FURN and CONT object and actor poses, bounds and cells in game units. The embedded survey retains the original data in metres. |
 | LAND.npz | Optional height suggestion in project units, row zero north. Blend using the weight array. Do not replace existing terrain wholesale. See the [measured terrain difference](terrain-delta.md). |
 | ground-intent.json and ground-check.json | Symbolic LTEX selection and paint arithmetic, before game resolution |
@@ -45,7 +45,7 @@ The physical exterior export stages STAT and DOOR candidates. `StoneSeat` and `S
 1. Match each slot and role to the same survey revision. Reconcile changes to numbering within a section before reusing assignments. The generated names, reference keys and `ArgoniaOwn.esp` labels are provisional. Allocate real IDs through the downstream pipeline.
 2. Choose the actual Skyrim object. Compare its transformed collision, pivot and use markers with `objectCorners`, `actorCorners`, `position`, `actor` and both yaws. The staged world coordinates already include the origin, scale and yaw conversion. A standing envelope of 32 game units in radius and 128 in height is only an initial movement check. Test approach, the complete animation, exit and passing traffic, including a follower.
 3. Keep the actual object independent of the architecture. Bind ownership, locks, persistence, sounds and activation in game. For storage, deliberately assign `project_ref_id`, `space_id`, inventory and any `stock_container` relationship. Preserve [service and sign policy](services.md).
-4. Pair each load door or hatch with its approved interior destination. Check facing, thresholds, safe arrival and return in both cells. Gallery doors have their own exterior access role. Rebuild navmesh and distant assets after placement and terrain integration.
+4. Pair each load door or hatch with its approved interior destination. Check facing, thresholds, safe arrival and return in both cells. Gallery doors have their own exterior access role. A `swing` row is a same-cell, non-load leaf (the two arena back passage wicket gates): it carries its hinge, hand, swing arc and the open pose as default; author its door record, open/close animation and navmesh door link downstream, and keep it open in the draft navigation. Rebuild navmesh and distant assets after placement and terrain integration.
 
 ### Match a room
 

@@ -59,7 +59,9 @@ def draft(city,refs,clean,section_origin,cell_units,read_bounds,*,namespace='gid
    slots[stub]=slots.get(stub,0)+1
    slot=stub+'.'+str(slots[stub])
    identity=reservations.identity(slot,namespace)
-   interactive.append(dict(slot=slot,id=identity,sig=ref['type'],base=key,pos=p,cell=cell,project_ref_id=None,space_id=None))
+   # A same-cell swinging leaf carries its hinge, hand, arc and open default for the downstream door record.
+   extra=reservations.swing(source[0],p,a) if source[0] in reservations.SWING else {}
+   interactive.append(dict(slot=slot,id=identity,sig=ref['type'],base=key,pos=p,cell=cell,project_ref_id=None,space_id=None,role=role,**extra))
   if identity in seen:raise ValueError('duplicate '+str(ref))
   seen.add(identity)
   row=dict(id=identity,base='ArgoniaOwn.esp:'+key,model=model,cell=cell,x=p[0],y=p[1],z=p[2],pos=p,rx=0,ry=0,rz=a,rot=rot,scale=ref['scale'],section=place)

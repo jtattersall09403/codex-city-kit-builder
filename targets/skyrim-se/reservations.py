@@ -7,7 +7,17 @@ import numpy as np
 
 PROXIES={'StoneSeat':'seat','Strongbox':'strongbox'}
 BAYS={'RimSmithBay':'smith','RimClothBay':'cloth'}
-DOORS={'Leaf':'entry','Casement':'gallery','Hatch':'trap'}
+DOORS={'Leaf':'entry','Casement':'gallery','Hatch':'trap','WicketLeafL':'swing','WicketLeafR':'swing'}
+# Same-cell swinging leaves: no load link and no interior. The placement is the open pose,
+# its origin on the hinge line; the closed pose turns back by the full arc into the reveal.
+SWING={'WicketLeafL':dict(hand='left',arc=180),'WicketLeafR':dict(hand='right',arc=180)}
+
+def swing(piece,position,yaw):
+ """Door metadata for a same-cell leaf placed open. Yaw in the reference's own convention."""
+ rule=SWING[piece];turn=math.radians(rule['arc'])
+ closed=math.remainder(yaw+(turn if rule['hand']=='left' else -turn),math.tau)
+ return dict(load=False,sameCell=True,hand=rule['hand'],hinge=list(position),swingDegrees=rule['arc'],
+  openYaw=yaw,closedYaw=closed,default='open',authoring='door record, open/close animation and navmesh door link downstream')
 NO_MESH={'Land','Water',*PROXIES}
 # The same actor envelope as the exterior route sweep. Animation fit is pending.
 RADIUS=32/70

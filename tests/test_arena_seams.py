@@ -81,34 +81,53 @@ class Screens(unittest.TestCase):
         # Unseen reach and sector. The standard body is 0.914 m wide and 1.83 m tall.
         import numpy as np
         from fabric import Fabric
-        reach=16.9
-        closed=Fabric('c',0);rings.screen(closed,reach)
-        f=Fabric('o',0);rings.screen(f,reach,True)
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'targets/skyrim-se'))
+        import reservations
+        reach,sector=16.9,14
         L=reach+.25-13.6;c=L/2
-        # Collision: two piers and a head, leaving the opening clear to 1.95 m over 1.1 m.
-        self.assertEqual(len(closed.hulls),1);self.assertEqual(len(f.hulls),3)
-        def along(h):return -h[1]-13.6  # the screen runs inward along -Y from the drum face
-        spans=sorted((along(h)-h[3]/2,along(h)+h[3]/2,h[2]-h[5]/2,h[2]+h[5]/2) for h in f.hulls)
-        piers=[q for q in spans if q[2]<0]
-        self.assertEqual(len(piers),2)
-        gap=piers[1][0]-piers[0][1]
-        self.assertAlmostEqual(gap,1.1,6)
-        head=[q for q in spans if q[2]>0][0]
-        self.assertGreaterEqual(head[2],1.95+.55-1e-6)
-        # No visible face crosses the body sweep through the opening.
-        body_half=.914/2+.05
+        f=Fabric('o',0);rings.screen(f,reach,True)
+        def local(q):
+            q=np.asarray(q,float);return -q[:,1]-13.6,q[:,0]+1.147,q[:,2]  # along the screen, across it, up
+        # Collision: two piers and a head; 1.4 m clear to the 1.95 m springing.
+        boxes=sorted((-h[1]-13.6-h[3]/2,-h[1]-13.6+h[3]/2,h[2]-h[5]/2) for h in f.hulls)
+        self.assertEqual(len(boxes),3)
+        piers=[q for q in boxes if q[2]<0];head=[q for q in boxes if q[2]>0][0]
+        self.assertAlmostEqual(piers[1][0]-piers[0][1],1.4,6)
+        self.assertGreaterEqual(head[2],1.95+.7-1e-6)
+        # Nothing of the screen enters the body sweep through the opening.
         for m,rows in f.faces.items():
             for q,*_ in rows:
-                q=np.asarray(q);u=-q[:,1]-13.6;x=q[:,0]+1.147
-                inside=(abs(u-c)<body_half)&(q[:,2]>.02)&(q[:,2]<1.83+.05)&(abs(x)<.4)
-                self.assertFalse(inside.all(),m)
-        # Both leaves stand open on the face, clear of the opening, in iron.
-        leaves=np.concatenate([np.asarray(q) for q,*_ in f.faces['iron']])
-        self.assertTrue((abs(-leaves[:,1]-13.6-c)>.55).all())
-        self.assertLess((leaves[:,0]+1.147).max(),-.2)
+                u,x,z=local(q)
+                self.assertFalse(((abs(u-c)<.457+.05)&(z>.02)&(z<1.88)&(abs(x)<.45)).all(),m)
+        # The leaves are not in the screen mesh: only short pintles are iron there.
+        iron=np.concatenate([np.asarray(q) for q,*_ in f.faces['iron']])
+        self.assertLess(np.ptp(iron[:,2]),1.6)
+        sockets=[k for k in f.sockets if k[0]=='swing']
+        self.assertEqual(len(sockets),2)
+        # Placement: the screen and two independent swinging leaves on its sockets.
         lib={};rows=[]
-        rings.screens(lambda *a:rows.append(a),lib,[[14,15.9,'open'],[20,17.43]],used={3,4})
-        self.assertEqual(sorted(lib),['RimScreen15900Open','RimScreen17430'])
+        rings.screens(lambda *a:rows.append(a),lib,[[sector,reach,'open']],used={3,4})
+        self.assertEqual([r[0] for r in rows],['RimScreen16900Open','WicketLeafL','WicketLeafR'])
+        t=sector*math.pi/18
+        for (key,u,v,w,yaw),(name,sx,sy,sz,sa) in zip(rows[1:],sockets):
+            self.assertEqual(reservations.DOORS[key],'swing')
+            self.assertAlmostEqual(u,sx*math.cos(t)-sy*math.sin(t),6)
+            self.assertAlmostEqual(v,sx*math.sin(t)+sy*math.cos(t),6)
+            self.assertAlmostEqual(math.remainder(yaw-(sa+t),math.tau),0,6)
+            g=Fabric(key,0);lib[key](g)
+            self.assertEqual(len(g.hulls),1)  # its collision travels with it
+            pts=np.concatenate([np.asarray(q) for rows_ in g.faces.values() for q,*_ in rows_])
+            hand=1 if key.endswith('L') else -1
+            # Closed: from the jamb to the centre line inside the reveal, below the springing.
+            self.assertTrue((hand*pts[:,0]>=-.05).all() and (hand*pts[:,0]<=.705).all())
+            self.assertLess(pts[:,2].max(),1.95)
+            # Open (turned back by pi): over the pier face, clear of the opening.
+            ju=c-.7 if hand==1 else c+.7
+            opened=ju-pts[:,0]  # turned back by pi about the hinge
+            self.assertTrue((abs(opened-c)>=.7-.05).all())  # only the hinge knuckle reaches the jamb line
+            meta=reservations.swing(key,[0,0,0],yaw)
+            self.assertEqual((meta['load'],meta['default'],meta['swingDegrees']),(False,'open',180))
+            self.assertAlmostEqual(abs(math.remainder(meta['closedYaw']-yaw,math.tau)),math.pi,6)
         with self.assertRaises(ValueError):rings.screens(lambda *a:0,{},[[14,15.9,'ajar']])
 
 def walk(f,n,rows,inner,outer,gates,cell=16/70,climb=4,step=8/70):

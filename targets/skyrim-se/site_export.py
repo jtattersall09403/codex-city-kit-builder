@@ -195,6 +195,9 @@ def check_frames(group, record=None):
         if ref['type'] != 'DOOR':
             continue
         tag = 'gallery' if record and ref['piece'] == 'Casement' else 'load'
+        # A same-cell swinging leaf hangs on its own 'swing' socket, never on a load frame.
+        if ref['piece'] in reservations.SWING:
+            tag = 'swing'
         # Hatches can use a trap sill or an ordinary load frame. Hold interiors
         # also mark their return as exit. A handle on the leaf cannot host a door.
         tags = {tag}

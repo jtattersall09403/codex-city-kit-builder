@@ -274,12 +274,13 @@ def make():
    put('socket',key,j,role,*world([X,Y,Z]),math.atan2(direction[0],-direction[1]))
   if k.startswith('Mark'):put('sign',key,owner,k)
   if k=='Throat' and g!='Giovesse':suggest(owner,'guard survey','gate centre, keep passage clear',[x,y,z,a])
-  if k in ('Leaf','Casement','Hatch'):
-   role={'Leaf':'entry','Casement':'gallery','Hatch':'trap'}[k]
+  if k in ('Leaf','Casement','Hatch','WicketLeafL','WicketLeafR'):
+   # A swing leaf is a same-cell door with no interior.
+   role={'Leaf':'entry','Casement':'gallery','Hatch':'trap','WicketLeafL':'swing','WicketLeafR':'swing'}[k]
    stub=g+'/'+role;slots[stub]+=1;slot=stub+'.'+str(slots[stub])
    sig='DOOR'
    put('interaction',slot,'gideon/'+ident(slot),key,sig,role,owner,None,None,None,'unallocated')
-   if sig=='DOOR' and k!='Casement':
+   if sig=='DOOR' and k not in ('Casement','WicketLeafL','WicketLeafR'):
     mode='dungeon' if g=='Giovesse' else 'undercroft' if g in ('West arena yard','Watch') else 'ship' if owner.startswith('vessel/') else 'building'
     put('interior','reservation/'+slot,owner,slot,mode,None,'reserved connection only')
  if Path('Review/services.json').exists():
