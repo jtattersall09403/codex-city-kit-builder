@@ -9,6 +9,7 @@ python src/headroom.py --strict
 python src/signfit.py
 python src/berths.py
 python src/moorings.py --strict
+if test -f atlas/rooms/index.json; then python src/vesselfit.py --strict; fi
 python src/waterline.py
 python src/fit_test.py
 python src/navigate.py

@@ -160,7 +160,10 @@ def run_task(args):
             run(sys.executable,'src/roomset.py',str(stage))
             run(sys.executable,'src/roomcheck.py',str(stage),'--out','Review/roomcheck','--strict')
             run(sys.executable,'src/clearance.py',str(stage),'--strict','--base-mm','3','--out','Review/clearance.json')
-            run(sys.executable,'src/watchproof.py',str(stage),'--terrain','atlas','--out','Review/WatchProof.json')
+            # A sight proof belongs only to a shell whose record gives a quiet and a direct route.
+            if any('stealth' in json.loads(r.read_text()).get('routes',{}) for r in stage.glob('*/room.json')):
+                run(sys.executable,'src/watchproof.py',str(stage),'--terrain','atlas','--out','Review/WatchProof.json')
+            run(sys.executable,'src/vesselfit.py','--rooms',str(stage),'--strict')
             previous=None
             if folder.exists():
                 run(sys.executable,'src/room_review.py')
