@@ -63,7 +63,7 @@ def cover(x,y,boxes,pad=0.):
     for ax,ay,bx,by in boxes:out|=(x>=ax-pad)&(x<=bx+pad)&(y>=ay-pad)&(y<=by+pad)
     return out
 
-RULE=dict(perMetre=6.,floor=8.,cap=60.)
+RULE=dict(perMetre=6.,floor=8.,cap=60.,span=500.)
 def patch(city,world,land,water,rule=RULE,level=0.,tolerance=.5):
     """The ground built work needs and the skirt that eases it into the world. Metres, same samples.
     land: the city height is required either way. water: the bed may be deeper than the city's but not
@@ -71,13 +71,21 @@ def patch(city,world,land,water,rule=RULE,level=0.,tolerance=.5):
     floor to cap, from every edge sample. Inside it the change is the membrane between the required
     difference at the footprint and none at the outer line, so two works closer than their skirts ramp
     into each other, then both creases are rounded. The mean gradient across a skirt is 1 / perMetre
-    until the cap."""
+    until the cap. A piece of required ground of no more than span square metres that stands on world
+    water and touches required water is left as water, a crossing to span and not a dam to fill, and
+    the skirt beside it may not raise the water it joins."""
     from scipy.ndimage import distance_transform_edt,gaussian_filter,binary_dilation
     from scipy.sparse import coo_matrix,identity
     from scipy.sparse.linalg import spsolve
     land=np.asarray(land,bool);water=np.asarray(water,bool)&~land;foot=land|water
     if not foot.any():raise ValueError('Empty footprint')
     m=STEP/UNITS;a=m*m
+    from scipy.ndimage import label
+    eight=np.ones((3,3),bool);pieces,count=label(land&(world<=level),eight);beside=binary_dilation(water,eight);spanned=np.zeros(foot.shape,bool)
+    for k in range(1,count+1):
+        q=pieces==k
+        if q.sum()*a<=rule.get('span',0.) and (q&beside).any():spanned|=q
+    land=land&~spanned;water=water|spanned
     d=np.where(land,city-world,np.where(water,np.minimum(city-world,0.),0.))
     rim=foot&binary_dilation(~foot);reach=np.clip(rule['perMetre']*np.abs(gaussian_filter(np.where(foot,d,0.),1.)/np.maximum(gaussian_filter(foot*1.,1.),1e-6)),rule['floor'],rule['cap'])
     dist=distance_transform_edt(~foot)*m;skirt=np.zeros(foot.shape,bool);width=np.zeros(foot.shape)
@@ -96,6 +104,11 @@ def patch(city,world,land,water,rule=RULE,level=0.,tolerance=.5):
         applied[skirt]=h
         for _ in range(2):
             soft=gaussian_filter(applied,1.5,mode='nearest');applied=np.where(skirt,soft,applied)
+    if spanned.any():
+        # the water a spanned crossing joins stays water: no skirt fill on world water within the cap of it
+        keep=skirt&(world<=level)&(applied>0)&(distance_transform_edt(~spanned)*m<rule['cap'])
+        open_,_=label(((world<=level)&~land)|water,eight);keep&=np.isin(open_,np.unique(open_[spanned]))
+        applied[keep]=0.
     skirt&=np.abs(applied)>.02;applied=np.where(foot|skirt,applied,0.);after=world+applied
     gy,gx=np.gradient(applied,m);slope=np.hypot(gx,gy)
     def part(mask):
@@ -105,12 +118,13 @@ def patch(city,world,land,water,rule=RULE,level=0.,tolerance=.5):
             p95=round(float(np.percentile(np.abs(q),95)),2),max=round(float(np.abs(q).max()),2),fill=round(float(q[q>0].sum()*a),0),cut=round(float(-q[q<0].sum()*a),0),
             waterAdded=round(float(((w>level)&(z<=level)).sum()*a),0),waterRemoved=round(float(((w<=level)&(z>level)).sum()*a),0))
     report=dict(rule=dict(rule,meanSlope=round(1/rule['perMetre'],3)),land=part(land),water=part(water),skirt=part(skirt))
+    report['water']['spanned']=round(float(spanned.sum()*a),0)
     if skirt.any():
         clear=skirt&(dist>2*m);q=np.percentile(slope[skirt],[50,95])
         report['skirt'].update(widthMean=round(float(width[skirt].mean()),1),widthMax=round(float(width[skirt].max()),1),
             slopeMedian=round(float(q[0]),3),slopeP95=round(float(q[1]),3),maxSlope=round(float(slope[skirt].max()),3),
             maxSlopeClear=round(float(slope[clear].max()),3) if clear.any() else 0.,overThird=round(float((slope[skirt]>1/3).mean()),4))
-    return report,dict(land=land,water=water,skirt=skirt,applied=applied,after=after)
+    return report,dict(land=land,water=water,skirt=skirt,applied=applied,after=after,spanned=spanned)
 
 def colour(d,limit=10.):
     """Blue where the world must be cut, red where it must be filled, pale within half a metre."""

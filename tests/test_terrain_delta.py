@@ -75,4 +75,19 @@ class Register(unittest.TestCase):
         self.assertGreater(r['skirt']['waterAdded'],0)
         with self.assertRaises(ValueError):t.patch(city,world,np.zeros((n,n),bool),np.zeros((n,n),bool))
 
+    def test_short_crossing_of_world_water_is_spanned_not_dammed(self):
+        # a world river runs north to south. The city's own river and bridge lie just west of it and the
+        # way leaves the bridge across the world river: that piece of the way must stay water.
+        n=120;m=128/70;world=np.full((n,n),2.);world[:,60:68]=-1.;city=np.full((n,n),2.);city[:,48:60]=-2.
+        way=np.zeros((n,n),bool);way[56:62,20:100]=True
+        r,f=t.patch(city,world,way&(city>0),way&(city<=0))
+        self.assertAlmostEqual(r['water']['spanned'],6*8*m*m,delta=1)
+        self.assertFalse(f['land'][58,60:68].any());self.assertTrue(f['water'][58,60:68].all())
+        self.assertTrue((f['after'][40:80,60:68]<=0).all())            # no dam, no raised shard beside the crossing
+        self.assertTrue((f['after'][58,48:68]<=0).all() and f['after'][58,70]==2.)
+        # a broad stretch of required ground on world water is still filled
+        wide=world.copy();wide[:,60:110]=-1.
+        r,f=t.patch(city,wide,way&(city>0),way&(city<=0))
+        self.assertEqual(r['water']['spanned'],0.);self.assertTrue((f['after'][58,60:100]>0).all())
+
 if __name__=='__main__':unittest.main()
