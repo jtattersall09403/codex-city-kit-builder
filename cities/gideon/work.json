@@ -7745,6 +7745,61 @@
         }
       ],
       "gates": []
+    },
+    {
+      "id": "L2-16",
+      "level": 2,
+      "status": "queued",
+      "title": "Lay outbound roads, causeways and bridges from data",
+      "area": "Road and bridge kit",
+      "finding": "Outbound roads, causeway sections and bridge spans are produced inside the Gideon landform and base stock. No independent plan can place a graded road, an abutment or a span on another site.",
+      "next": "Inventory the road, causeway and bridge operators. Expose them as a kit recipe driven by a centreline, width, crown, kerb, embankment and span schedule. Rebuild a second unseen route with a bend, a grade change and a water crossing.",
+      "accept": "A plan alone lays a continuous graded road with fitted verges, drains, abutments, piers, parapets and landings on two sites. Both geometry streams pass swept travel, support and headroom at each end and across every joint.",
+      "requires": [
+        "L1-02",
+        "L1-08",
+        "L2-05"
+      ],
+      "tested": false,
+      "evidence": [],
+      "links": [],
+      "gates": []
+    },
+    {
+      "id": "L3-25",
+      "level": 3,
+      "status": "queued",
+      "title": "Finish the roads and bridges beyond the gates",
+      "area": "Approaches",
+      "finding": "The causeway, the east bridge, Castle Road and the South Watch approach leave the walls as placeholder ribbons on an approximate landform.",
+      "next": "Walk each outbound road and bridge both ways from gate to destination. Review verges, embankments, abutments, parapets, water contact and the join to each gate apron.",
+      "accept": "Every road and bridge outside the walls is a reviewed installation with continuous travel, supported edges, drained surfaces and a credible meeting with terrain and water. Exactly one northern approach reaches Giovesse.",
+      "requires": [
+        "L2-16",
+        "L3-24"
+      ],
+      "tested": false,
+      "evidence": [],
+      "links": [],
+      "gates": []
+    },
+    {
+      "id": "L3-26",
+      "level": 3,
+      "status": "queued",
+      "title": "Rebuild the Giovesse castle stair as original fabric",
+      "area": "Castle Giovesse",
+      "finding": "One hamlet hut backs onto the side of the castle stair. The wall behind it is an extra piece added only to carry the hut. The stair otherwise has plain raking edge walls. No castle builder would have made that wall.",
+      "next": "Redesign the stair from existing Level 1 stock so the structure beside the flight reads as original castle work or its semi-ruined remains, and gives the later hut its backing. Keep the tower as built.",
+      "accept": "The castle predates the huts in every view. Whatever a hut leans on makes sense as part of the first castle. The stair stays walkable both ways and the hut keeps a fitted, weathertight back.",
+      "requires": [
+        "L2-07",
+        "L3-10"
+      ],
+      "tested": false,
+      "evidence": [],
+      "links": [],
+      "gates": []
     }
   ]
 }
