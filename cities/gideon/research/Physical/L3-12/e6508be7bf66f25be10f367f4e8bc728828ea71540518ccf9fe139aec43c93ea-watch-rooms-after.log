@@ -1,0 +1,7 @@
+132:WatchCellar clear 3.127 13 stations {'collision': [], 'render': []}
+196:WatchCellar clear 5 
+200:+ /home/user/codex-city-kit-builder/.venv/bin/python src/watchproof.py atlas/rooms-shore --terrain atlas --out Review/WatchProof.json
+201:collision {'samples': 210, 'visible': 0, 'first': None, 'last': None} {'samples': 141, 'visible': 85, 'first': [-11.347828125, 0.18, -1.0050000000000001], 'last': [-21.75875, 0.18, -1.0050000000000001]} [] {'walk only': {'reached': True, 'length': 30.824}, 'nave only': {'reached': True, 'length': 23.78}, 'neither': {'reached': False, 'length': None}} {'marks': 6, 'seen': 6, 'distance': 18.88088623449651}
+202:render {'samples': 210, 'visible': 0, 'first': None, 'last': None} {'samples': 141, 'visible': 84, 'first': [-11.347828125, 0.18, -1.0050000000000001], 'last': [-21.636999999999997, 0.18, -1.0050000000000001]} [] {'walk only': {'reached': True, 'length': 31.068}, 'nave only': {'reached': True, 'length': 23.972}, 'neither': {'reached': False, 'length': None}} {'marks': 6, 'seen': 6, 'distance': 18.88088623449651}
+203:+ echo watchproof 0
+204:watchproof 0

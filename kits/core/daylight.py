@@ -79,6 +79,10 @@ def plates(shapes):
                 if np.sort(high-low)[1]<.084:continue
                 if m=='quarry' and lead_strip(xyz):continue
                 panes.append(dict(material=m,center=vector((low+high)/2),extent=vector(high-low)))
+        # An unwelded face sheet lying on a larger pane is the same opening.
+        def within(a,b):
+            return all(abs(u-v)<=(q-p)/2+.003 for u,v,p,q in zip(a['center'],b['center'],a['extent'],b['extent']))
+        panes=[a for a in panes if not any(b is not a and np.prod(b['extent'])>np.prod(a['extent']) and within(a,b) for b in panes)]
         if panes:result[key]=sorted(panes,key=lambda r:r['center'])
     return result
 
@@ -171,7 +175,23 @@ def record(room,atlas,outside,shared=()):
                 openings=entries,cellPolicy='inspect-openings' if entries else 'fixtures-only',
                 previewLights=len(room.get('lights',[])))
 
-def generate(atlas,rooms):
+def decide(result,decisions):
+    """Attach reviewed light instructions to unpaired openings. Geometry states stay as surveyed.
+
+    A key is the opening id without its millimetre tail. `at` repeats the reviewed
+    local position, so an opening that moved more than 25 mm needs a fresh review.
+    """
+    rows={p['id'].rsplit('/',1)[0]:p for room in result.values() for p in room['openings']}
+    for key,note in decisions.items():
+        if (key not in rows or rows[key]['state']=='paired' or set(note)!={'decision','light','basis','at'}
+                or note['decision'] not in ('disabled','diffuse','fixture','shaft') or not all(isinstance(note[k],str) and note[k] for k in ('light','basis'))
+                or math.dist(note['at'],rows[key]['position'])>.025):
+            raise ValueError(('stale or invalid daylight decision',key))
+        rows[key]['decision']={k:note[k] for k in ('decision','light','basis')}
+    open_=[k for k,p in rows.items() if p['state']!='paired' and 'decision' not in p]
+    return dict(decided=dict(Counter(p['decision']['decision'] for p in rows.values() if 'decision' in p)),undecided=len(open_))
+
+def generate(atlas,rooms,decisions=None):
     city,shapes=glass(atlas,exterior=True);local=plates(shapes)
     outside=list(placed(city,local))
     shared=wings(atlas)
@@ -182,6 +202,7 @@ def generate(atlas,rooms):
         if shell in result:raise ValueError('duplicate destination '+shell)
         result[shell]=record(job,rooms/shell/'atlas',outside,shared)
     stats=Counter(p['state'] for room in result.values() for p in room['openings'])
+    review=decide(result,decisions) if decisions is not None else {}
     return dict(schema=1,exteriorSignature=exterior_signature(atlas),pieces=local,
                 instructions=[
                  'Coordinates use metres in local interior space, localSU uses 70 Skyrim units per metre. Apply the cell placement once.',
@@ -189,7 +210,7 @@ def generate(atlas,rooms):
                  'Paired means geometrically aligned. Check reveals, party walls, weather, obstructions and light overlap in game before enabling. Hold all other states for manual resolution.',
                  'Window glass needs its own tested emittance material and a separate fixture-linked LIGH. Use a cell template and a deliberate day/night controller. Never copy renderer watts or place a lamp per pane automatically.',
                  'Keep roof vents diffuse and verify well connections before adding any shaft. No sky source in sealed holds. See docs/daylight-skyrim.md.'],
-                totals=dict(rooms=len(result),openings=sum(stats.values()),states=dict(stats)),rooms=result)
+                totals=dict(rooms=len(result),openings=sum(stats.values()),states=dict(stats),**review),rooms=result)
 
 def save(path,payload):
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -202,5 +223,7 @@ if __name__=='__main__':
     cli.add_argument('--atlas',type=Path,default=Path('atlas'))
     cli.add_argument('--rooms',type=Path,default=Path('atlas/rooms'))
     cli.add_argument('--output',type=Path,default=Path('survey/daylight.json'))
-    args=cli.parse_args();report=generate(args.atlas,args.rooms)
+    cli.add_argument('--decisions',type=Path,default=Path('plans/daylight-decisions.json'),help='reviewed instructions keyed by opening id')
+    args=cli.parse_args()
+    report=generate(args.atlas,args.rooms,read(args.decisions) if args.decisions.is_file() else None)
     save(args.output,report);print(report['totals'])

@@ -8,9 +8,11 @@ python src/support.py
 python src/headroom.py --strict
 python src/signfit.py
 python src/berths.py
+python src/moorings.py --strict
 python src/waterline.py
 python src/fit_test.py
 python src/navigate.py
+if test -f plans/arena.json; then python src/seat_reach.py --strict; fi
 if test -f plans/curtain.json; then python src/curtain_gap.py . --out Review/curtain-gap; fi
 python src/register_review.py
 python src/sight.py

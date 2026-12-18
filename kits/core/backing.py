@@ -89,8 +89,10 @@ def tilefield(f,W,end,H,pitch):
      dy=v-start
      span=hypot(dy,rise)
      axis=np.array([[1,0,0],[0,dy/span,-rise/span],[0,rise/span,dy/span]])
-     with f.at(x,start,h,axes=axis):
-      run=(i-1)*.443
+     run=(i-1)*.443
+     # The roll is cut between two developed stations. Bring its frame
+     # back by the same run or every course creeps up through the wall.
+     with f.at(x,start,h,axes=axis),f.at(0,-run,0):
       lap=.04 if i<m else 0.
       _roll(f,0,run,run+span+lap,0,r0,mat,starter=i==1,tail_radius=r,
             stream=random.Random(f'{x:.4f}/{start:.4f}/{r0:.5f}'))

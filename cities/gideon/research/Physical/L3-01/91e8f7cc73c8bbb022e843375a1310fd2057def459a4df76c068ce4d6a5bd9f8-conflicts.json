@@ -1,0 +1,258 @@
+{
+ "method": "guide-evidence, Recover one physical place. The compass painting is not held, so the authorities are the calibrated 600 m map (plan.json, 0.469 by 0.477 m a pixel), the decisions recorded in land.py and docs/argonia.md, the Argonia place notes at 2ad3c04e, three generated studies used as design aids only, and the build 133 high view. UESP images in research/studies.txt could not be fetched: the host answers 403 with a browser challenge. The studies are plainer than the model. The model keeps its denser detail and dressing: a study never argues for simplifying it. Further study prompts ask for dense architectural detail, joinery, wear and fixed street dressing.",
+ "conflicts": [
+  {
+   "id": "castle-position",
+   "sources": "Map pin Giovesse at (103.59, 34.31) m. Owner decision and docs/argonia.md: shift (+21, +45.38) m.",
+   "observation": "Castle pieces centre on (124.87, 81.65) m, 1.97 m from the shifted pin and 51.9 m from the map pin.",
+   "authority": "Owner decision over the map",
+   "decision": "Keep the shifted castle. The map pin stays in plan.json.",
+   "reason": "The authored approach, saddle and hamlet belong to the shifted site.",
+   "uncertainty": "The centroid is of all castle pieces, not a surveyed corner.",
+   "falsify": "Cameras North and Giovesse. A second road or a castle off the saddle would break it."
+  },
+  {
+   "id": "north-trace",
+   "sources": "Map northern trace from the north gate to the map pin.",
+   "observation": "No built road lies on it: mean 17.96 m, 95th 33.87 m, max 34.23 m from the nearest built centre line.",
+   "authority": "Owner decision: exactly one approach",
+   "decision": "Use the trace only as the gate departure. Castle Road and Giovesse are one way, 205.6 m.",
+   "reason": "One northern approach along Castle Road.",
+   "uncertainty": "None in the survey.",
+   "falsify": "macro.approaches on a 60 m circle: one rim crossing at (68.06, 62.35), one joined group."
+  },
+  {
+   "id": "east-gate",
+   "sources": "Map wall vertex 5 at (55, -48). land.py sets (55, -38).",
+   "observation": "East gate host is 10.0 m north of the map vertex. Every generator reads the moved vertex through land.wall.",
+   "authority": "Circulation over the map vertex",
+   "decision": "Keep (55, -38). Study tools take the built gate for the ring (macro.solved).",
+   "reason": "The gate has to sit on the axis of Blackwood Way and the east bridge.",
+   "uncertainty": "No painting to test the gate against its towers.",
+   "falsify": "Camera East: bridge, gate and street in one line."
+  },
+  {
+   "id": "west-shore",
+   "sources": "Map land polygons draw ground west of the quay. README: separate Saxhleel water district from the painting.",
+   "observation": "12,901 m2 of painted land is built as water, 8,878 m2 of painted water is built dry. Shore mean 4.38 m, 95th 23.65 m, max 72.23 m from the painted edge. 93.96 % of the square agrees.",
+   "authority": "Painting over the map for the west shore",
+   "decision": "Keep the tidal flat, the two mud ridges and nine lodges on stilts.",
+   "reason": "The lodges, moorings and quay channel need water.",
+   "uncertainty": "The painting is not held, so the extent of the flat is as built.",
+   "falsify": "Cameras West and Port: lodges over water, open channel beside the quay."
+  },
+  {
+   "id": "project-pins",
+   "sources": "Argonia place table: Giovesse 119.08 m east, 35.40 m north of Gideon. South Watch 159.45 m east, 193.68 m south.",
+   "observation": "Survey has Giovesse at (125.00, 79.38) and South Watch at (139.22, -171.56): 44.4 m and 30.0 m from the project pins.",
+   "authority": "Survey for Giovesse. Project pin for South Watch at transfer.",
+   "decision": "Giovesse keeps zero applied correction. South Watch is re-registered by the project variant.",
+   "reason": "docs/argonia.md. Moving the castle would break its one approach.",
+   "uncertainty": "The project rows are read_sure false for Gideon and the watch.",
+   "falsify": "registration.json after transfer: built_world against project."
+  },
+  {
+   "id": "town-extent",
+   "sources": "Place table: footprint radius 300 m, open-city source. Map and walls: ring 156 by 122 m.",
+   "observation": "Curtain ring 449.5 m long. 49 lower-town roofs, 5 on the hill.",
+   "authority": "Map and walls over the written programme (cities/gideon/README.md)",
+   "decision": "Keep the walled town. Castle 148 m and watch 221 m from the origin stay outside.",
+   "reason": "The wider extent does not override the supplied map.",
+   "uncertainty": "The downstream flat pad is sized for 300 m.",
+   "falsify": "Plan camera."
+  },
+  {
+   "id": "dry-road",
+   "sources": "Place note overview: most buildings stand along Blackwood Way.",
+   "observation": "Inside the walls 31.5 % and 27.0 % of the strips 2 to 10 m beside Blackwood Way are built. Quayside has 62.9 % and 56.5 %, North Rise 51.3 % and 46.5 %. The last 12 m before the east gate has 16.7 % and 0 %.",
+   "authority": "Place note, canon explicit",
+   "decision": "Open. Not changed here: the rows belong to the street lane.",
+   "reason": "A plan change moves plots with matched rooms.",
+   "uncertainty": "Boxes are axis-aligned piece bounds, so shares are slightly high.",
+   "falsify": "macro.frontage on road/route-blackwood-way."
+  },
+  {
+   "id": "roof-bands",
+   "sources": "Build 133 high view: regular roof bands.",
+   "observation": "24 of 49 lower-town ridges stand at 13.0 m within 0.3 m, 10 at 11.8 m and 7 at 9.6 m. Longest run of equal neighbours is 5. 55.1 % have a nearest neighbour of the same height. Half the roofline lies within 1 m of its median.",
+   "authority": "Finding of this row",
+   "decision": "Open for aerial, wall-walk and castle views only. Storeys are set per row in streets.json and per wing in returns.json, each with a matched room.",
+   "reason": "A storey change needs the interior refitted both ways.",
+   "uncertainty": "Ridge is the top of the roof piece bounds.",
+   "falsify": "macro.bands lowerTown modalShare under 0.35 and longestRun under 4."
+  },
+  {
+   "id": "curtain-over-town",
+   "sources": "Ground-level skylines from 330 m on all four sides.",
+   "observation": "Parapet top 13.79 m. 46 of 49 lower-town ridges are below it. Above it: 14 lanterns all at 22.79 m, 6 bastions at 17.44 m, 5 gate throats at 16.87 m, the hill roofs at 24.1 to 25.1 m and the castle at 38.0 m.",
+   "authority": "Measured, then accepted by the owner",
+   "decision": "Accepted as built. The 13.79 m wall hiding the lower town from the ground is the intended reading. Wall and roof heights stay.",
+   "reason": "Owner review of the ground skylines: this is fine.",
+   "uncertainty": "Studies show roofs over the wall. They are not evidence for the wall height.",
+   "falsify": "Cameras SkyS, SkyW, SkyN, SkyE."
+  },
+  {
+   "id": "stair-occupation",
+   "sources": "Build 133 high view: thin occupation by the central stair.",
+   "observation": "Beside the Triumph stair 9.6 % of the left strip and 30.6 % of the right is built. The 12.4 m flight has 2.2 % on its left.",
+   "authority": "Finding of this row",
+   "decision": "Open for the hill lane (L3-04, L3-23).",
+   "reason": "The terrace edge and stair are being rebuilt there.",
+   "uncertainty": "Left is west of the climb.",
+   "falsify": "macro.frontage on road/route-triumph."
+  },
+  {
+   "id": "spare-wall-edge",
+   "sources": "Build 133 high view: spare wall edges.",
+   "observation": "27.0 % of the 449.5 m band 1.5 to 9.5 m inside the curtain is built. Six lengths are under 5 %: 0, 1, 5, 7, 8 and 9. The north-west lengths 10 to 12 hold 61 to 92 %.",
+   "authority": "Finding of this row",
+   "decision": "Open for the curtain lane (L3-02, L3-21) and the arena (L3-05).",
+   "reason": "Rear bands are designed there.",
+   "uncertainty": "Curtain-hosted bays are not counted as buildings.",
+   "falsify": "macro.main wallEdge."
+  },
+  {
+   "id": "watch-road",
+   "sources": "docs/south-watch.md: swimming or approaching by boat is intentional.",
+   "observation": "No road enters a 25 m circle at the watch.",
+   "authority": "Brief",
+   "decision": "Keep no road.",
+   "reason": "Smugglers' landing.",
+   "uncertainty": "The downstream road table should be checked for a trace to the ruin.",
+   "falsify": "macro.approaches on the watch."
+  }
+ ],
+ "cameras": {
+  "South": [
+   [
+    -71,
+    -274,
+    96
+   ],
+   [
+    1,
+    -12,
+    9
+   ],
+   48
+  ],
+  "West": [
+   [
+    -305,
+    -35,
+    94
+   ],
+   [
+    -27,
+    4,
+    5
+   ],
+   44
+  ],
+  "North": [
+   [
+    229,
+    118,
+    112
+   ],
+   [
+    18,
+    4,
+    6
+   ],
+   43
+  ],
+  "East": [
+   [
+    210,
+    -183,
+    110
+   ],
+   [
+    0,
+    -14,
+    6
+   ],
+   46
+  ],
+  "Port": [
+   [
+    -155,
+    -33,
+    20
+   ],
+   [
+    -86,
+    -5,
+    6
+   ],
+   43
+  ],
+  "PortWide": [
+   [
+    -330,
+    -150,
+    70
+   ],
+   [
+    -70,
+    0,
+    6
+   ],
+   30
+  ],
+  "SkyS": [
+   [
+    -10,
+    -330,
+    9
+   ],
+   [
+    0,
+    -10,
+    14
+   ],
+   40
+  ],
+  "SkyW": [
+   [
+    -330,
+    0,
+    6
+   ],
+   [
+    -20,
+    0,
+    14
+   ],
+   40
+  ],
+  "SkyN": [
+   [
+    60,
+    330,
+    14
+   ],
+   [
+    10,
+    0,
+    14
+   ],
+   40
+  ],
+  "SkyE": [
+   [
+    330,
+    -40,
+    14
+   ],
+   [
+    0,
+    -10,
+    14
+   ],
+   40
+  ]
+ },
+ "render": "LEVEL=1 textured, RAW, 1280 by 960, 12 samples, pass MacroCompassA"
+}

@@ -58,7 +58,7 @@ Use docs/compose-preview.md for one courtyard and docs/streaming-build.md for a 
 
 Serve the atlas over HTTP. Compare the approach, returns and upper floors at both distances. Confirm textures and geometry have finished loading and inspect the requested map sizes. Compare paving tone, lane ownership and roof rhythm from the same camera at a forced distance change. For sign and frontage trials use [the complete trade fixture](references/trades.json). Take service IDs from the active project. Keep signs, emblem designs, holders and banner records independent.
 
-Use [water and vessels](references/water.md) to fit water gates, the quay, decks, trestles, huts and moored craft. Use [functional interiors](references/interiors.md) for the places enclosed by load doors. Once a footprint is fixed, match the shell, apertures, circulation, activity space and local history in its own cell. Leave movable furnishings and gameplay objects to Skyrim. Provide fixed counters, built-in structures and clearly identified reservations.
+For any dungeon, cellar, hideout or quest-linked interior, first follow [dungeons and quest places](references/dungeons.md): run scripts/quest_brief.py on the place and design to its records. Use [water and vessels](references/water.md) to fit water gates, the quay, decks, trestles, huts and moored craft. Use [functional interiors](references/interiors.md) for the places enclosed by load doors. Once a footprint is fixed, match the shell, apertures, circulation, activity space and local history in its own cell. Leave movable furnishings and gameplay objects to Skyrim. Provide fixed counters, built-in structures and clearly identified reservations.
 
 ## Apply the Gideon brief only to Gideon
 

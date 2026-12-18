@@ -1,0 +1,192 @@
+{
+ "West arena yard/entry.1/RuctionHall/daylight/2": {
+  "decision": "shaft",
+  "light": "One cool non-shadowing shaft light per barred quarry light by day, off at night. No sky is visible.",
+  "basis": "The head is 2.3 m below West arena yard paving and the yard has no grating above it. The barred recess reads as a borrowed-light shaft. A yard grating at the projected point is an exterior change.",
+  "at": [
+   5.452,
+   -9.443,
+   2.391
+  ]
+ },
+ "West arena yard/entry.1/RuctionHall/daylight/5": {
+  "decision": "shaft",
+  "light": "One cool non-shadowing shaft light per barred quarry light by day, off at night. No sky is visible.",
+  "basis": "The head is 2.3 m below West arena yard paving and the yard has no grating above it. The barred recess reads as a borrowed-light shaft. A yard grating at the projected point is an exterior change.",
+  "at": [
+   9.443,
+   5.452,
+   2.391
+  ]
+ },
+ "West arena yard/entry.1/RuctionHall/daylight/9": {
+  "decision": "shaft",
+  "light": "One cool non-shadowing shaft light per barred quarry light by day, off at night. No sky is visible.",
+  "basis": "The head is 2.3 m below West arena yard paving and the yard has no grating above it. The barred recess reads as a borrowed-light shaft. A yard grating at the projected point is an exterior change.",
+  "at": [
+   -5.452,
+   9.443,
+   2.391
+  ]
+ },
+ "West arena yard/entry.1/RuctionHall/daylight/11": {
+  "decision": "shaft",
+  "light": "One cool non-shadowing shaft light per barred quarry light by day, off at night. No sky is visible.",
+  "basis": "The head is 2.3 m below West arena yard paving and the yard has no grating above it. The barred recess reads as a borrowed-light shaft. A yard grating at the projected point is an exterior change.",
+  "at": [
+   -9.443,
+   -5.452,
+   2.391
+  ]
+ },
+ "Giovesse hut 1/entry.1/Outshut1/reed-screen/0": {
+  "decision": "disabled",
+  "light": "No daylight. The hearth carries the room.",
+  "basis": "Measured outward on the exterior: the west screen meets the Giovesse scarp at 0.04 m and the east screen meets the wall of hut 2 at 0.08 m.",
+  "at": [
+   -2.116,
+   -0.0,
+   3.216
+  ]
+ },
+ "Giovesse hut 1/entry.1/Outshut1/reed-screen/1": {
+  "decision": "disabled",
+  "light": "No daylight. The hearth carries the room.",
+  "basis": "Measured outward on the exterior: the west screen meets the Giovesse scarp at 0.04 m and the east screen meets the wall of hut 2 at 0.08 m.",
+  "at": [
+   2.116,
+   0.0,
+   3.216
+  ]
+ },
+ "Giovesse hut 2/entry.1/Outshut2/reed-screen/0": {
+  "decision": "disabled",
+  "light": "No daylight. The hearth carries the room.",
+  "basis": "Measured outward on the exterior: the west screen meets the wall of hut 1 at 0.08 m.",
+  "at": [
+   -2.084,
+   0.0,
+   3.057
+  ]
+ },
+ "Giovesse hut 2/entry.1/Outshut2/reed-screen/1": {
+  "decision": "diffuse",
+  "light": "One dim cool fill behind the wicker by day only.",
+  "basis": "Measured outward on the exterior: 2.9 m of open air to the stair wing through a wicker panel with no glass.",
+  "at": [
+   2.084,
+   0.0,
+   3.058
+  ]
+ },
+ "Giovesse hut 3/entry.1/Outshut3/reed-screen/0": {
+  "decision": "diffuse",
+  "light": "One dim cool fill behind the wicker by day only.",
+  "basis": "Measured outward on the exterior: at least 5.3 m of open air through a wicker panel with no glass.",
+  "at": [
+   -2.048,
+   -0.0,
+   3.04
+  ]
+ },
+ "Giovesse hut 3/entry.1/Outshut3/reed-screen/1": {
+  "decision": "diffuse",
+  "light": "One dim cool fill behind the wicker by day only.",
+  "basis": "Measured outward on the exterior: at least 5.3 m of open air through a wicker panel with no glass.",
+  "at": [
+   2.048,
+   0.0,
+   3.04
+  ]
+ },
+ "Saxhleel/entry.1/Lodge1/roof-screen/0": {
+  "decision": "diffuse",
+  "light": "One dim cool fill below the crown by day only. No sky, sun or glass.",
+  "basis": "The exterior crown carries its rush and straw cap over the same opening, so light arrives only through thatch.",
+  "at": [
+   0.0,
+   0.0,
+   5.813
+  ]
+ },
+ "Saxhleel/entry.2/Lodge2/roof-screen/0": {
+  "decision": "diffuse",
+  "light": "One dim cool fill below the crown by day only. No sky, sun or glass.",
+  "basis": "The exterior crown carries its rush and straw cap over the same opening, so light arrives only through thatch.",
+  "at": [
+   0.0,
+   -0.0,
+   5.813
+  ]
+ },
+ "Saxhleel/entry.3/Lodge3/roof-screen/0": {
+  "decision": "diffuse",
+  "light": "One dim cool fill below the crown by day only. No sky, sun or glass.",
+  "basis": "The exterior crown carries its rush and straw cap over the same opening, so light arrives only through thatch.",
+  "at": [
+   0.0,
+   -0.0,
+   5.813
+  ]
+ },
+ "Saxhleel/entry.4/Lodge4/roof-screen/0": {
+  "decision": "diffuse",
+  "light": "One dim cool fill below the crown by day only. No sky, sun or glass.",
+  "basis": "The exterior crown carries its rush and straw cap over the same opening, so light arrives only through thatch.",
+  "at": [
+   0.0,
+   -0.0,
+   5.813
+  ]
+ },
+ "Saxhleel/entry.5/Lodge5/roof-screen/0": {
+  "decision": "diffuse",
+  "light": "One dim cool fill below the crown by day only. No sky, sun or glass.",
+  "basis": "The exterior crown carries its rush and straw cap over the same opening, so light arrives only through thatch.",
+  "at": [
+   0.0,
+   -0.0,
+   5.813
+  ]
+ },
+ "Saxhleel/entry.6/Lodge6/roof-screen/0": {
+  "decision": "diffuse",
+  "light": "One dim cool fill below the crown by day only. No sky, sun or glass.",
+  "basis": "The exterior crown carries its rush and straw cap over the same opening, so light arrives only through thatch.",
+  "at": [
+   0.0,
+   -0.0,
+   5.813
+  ]
+ },
+ "Saxhleel/entry.7/Lodge7/roof-screen/0": {
+  "decision": "diffuse",
+  "light": "One dim cool fill below the crown by day only. No sky, sun or glass.",
+  "basis": "The exterior crown carries its rush and straw cap over the same opening, so light arrives only through thatch.",
+  "at": [
+   -0.0,
+   0.0,
+   5.812
+  ]
+ },
+ "Saxhleel/entry.8/Lodge8/roof-screen/0": {
+  "decision": "diffuse",
+  "light": "One dim cool fill below the crown by day only. No sky, sun or glass.",
+  "basis": "The exterior crown carries its rush and straw cap over the same opening, so light arrives only through thatch.",
+  "at": [
+   0.0,
+   -0.0,
+   5.812
+  ]
+ },
+ "Saxhleel/entry.9/Lodge9/roof-screen/0": {
+  "decision": "diffuse",
+  "light": "One dim cool fill below the crown by day only. No sky, sun or glass.",
+  "basis": "The exterior crown carries its rush and straw cap over the same opening, so light arrives only through thatch.",
+  "at": [
+   0.0,
+   0.0,
+   5.813
+  ]
+ }
+}

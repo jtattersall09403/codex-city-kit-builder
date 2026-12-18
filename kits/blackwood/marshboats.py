@@ -219,7 +219,7 @@ def install(lib,put,at,boats,ties):
  for s in [-1,1]:A('Float',0,s*1.58)
  A('TwinDeck');A('ReedCabin',-.314,0,.913,-pi/2);A('Leaf',-.413,0,.913,-pi/2)
  A('BoardStrip',-1.92,2.057,.936,0,1,.532)
- ties(name,[((x-3.68,y+2.198,1.104),(-102.612,14.469,1.304)),((x+3.68,y+2.198,1.104),(-94.112,14.469,1.304))])
+ ties(name,[((x-3.68,y+2.198,1.104),(-102.612,14.473,1.265)),((x+3.68,y+2.198,1.104),(-94.112,14.473,1.265))])
  boats.append(dict(name=name,type='visiting twin canoe',centre=[x,y,0],length=10.25,beam=4.782,draft=.337,door=[x-.413,y,.913,-pi/2],boarding=[x-1.92,y+1.87,.918]))
  for j,(kx,ky,t,k) in enumerate([(-101,35,1.178,'Canoe'),(-115,32,4.909,'TailRaft'),(-139,54,.589,'TailRaft'),(-134,11,.393,'Canoe'),(-89,30,.393,'Canoe')]):
   a=t+pi/2
@@ -229,14 +229,18 @@ def install(lib,put,at,boats,ties):
   put('Slip',kx,ky,2.622,t-pi/2,name)
   A=at(x,y,a,name,0);A(k)
   canoe=k=='Canoe'
+  # Same shoe, stakes and stem leads as the tested waterside.reedberth.
+  import boarding
+  boarding.fit(A,k,reach-6.483,.462,pi)
+  offset,_,height=stem_tie(6.32)
   anchors=[]
   for s in [-1,1]:
-   u=s*(3.129 if canoe else 1.41)
-   v=1.154 if canoe else .919
+   u=s*(.496*6.32+offset if canoe else 1.407)
+   v=1.154
    A('Stake',u,v)
-   U,V=around(u,0 if canoe else .77,a);X,Y=around(u,v,a)
-   anchors.append(((x+U,y+V,.502 if canoe else .211),(x+X,y+Y,.349)))
-  ties(name,anchors)
+   U,V=around(u,0 if canoe else .716,a);X,Y=around(u,v,a)
+   anchors.append(((x+U,y+V,height if canoe else .201),(x+X,y+Y,.349)))
+  ties(name,anchors,.044)
   boats.append(dict(name=name,type=k,landing=[kx+5.78*cos(t),ky+5.78*sin(t),.462],centre=[x,y,0],yaw=a,length=CRAFT[k][0],beam=CRAFT[k][1],draft=CRAFT[k][2]))
 def slip(f):
  # from a 2.622 m boardwalk. Upper end overlaps the knot, lower end seats just above the water.

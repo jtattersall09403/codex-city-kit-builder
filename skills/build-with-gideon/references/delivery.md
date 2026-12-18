@@ -17,7 +17,7 @@ Run `python src/work.py --publish` and read phase, belowTarget and achievements 
 | 3 | The actual place, each installation, route, open space, room, atmosphere and historical assignment |
 | 4 | Finish outstanding work across all levels and verify the complete delivery |
 
-Stay in the earliest phase with any item below 90%. Park downstream findings until their phase. Where parallel work is authorised, give each worker a distinct scope, evidence destination and integration point within the active phase. Revisit an earlier level when a regression affects its result.
+Bring each level to 90% in order. A row waits only for unfinished lower-level work that it requires, so an unrelated new row holds nothing back. The owner may accept a named remaining limit and set a row to 90. Record that decision and the limit in the milestone. Where parallel work is authorised, give each worker a distinct scope, evidence destination and integration point within the active phase. Revisit an earlier level when a regression affects its result.
 
 Inspect the exact measurements and matched images before assigning a score. At 90% every representative near and distant variation must show the intended character, with no major defect in scope. Name the remaining polish and checks. Never average away a weak family. Keep unreviewed work ungraded.
 

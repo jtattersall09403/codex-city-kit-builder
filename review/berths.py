@@ -21,7 +21,7 @@ for b in fleet:
  u,v=np.mgrid[-W/2:W/2:complex(0,ceil(W/.079)),-D/2:D/2:complex(0,ceil(D/.079))]
  X=x+u*cos(a)-v*sin(a);Y=y+u*sin(a)+v*cos(a)
  depth=-map_coordinates(bed,[(y1-Y)*2,(X-x0)*2],order=1,mode='nearest')
- moorings=[i for i in city['layout'] if i[0]=='Painter' and i[5]==b['name']]
+ moorings=[i for i in city['layout'] if i[0].startswith('Painter') and i[5]==b['name']]
  conflicts=[other['name'] for other in fleet if other['name']!=b['name'] and poly.intersects(rect(*other['centre'][:2],other['length'],other['beam'],other.get('yaw',0)))]
  r=dict(minDepth=round(float(depth.min()),3),underKeel=round(float(depth.min()-b['draft']),3),samples=int(depth.size),access=m[1],separation=round(float(p.distance(q)),3),intersect=round(float(poly.intersection(m[0]).area),3),pierPoint=[q.x,q.y,m[4]],hullPoint=[p.x,p.y],moorings=len(moorings),otherHulls=conflicts)
  report[b['name']]=r

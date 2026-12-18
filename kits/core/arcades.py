@@ -71,6 +71,23 @@ def stone(f,p,q,base,crest,thick,w):
     f.slab('brick',[(x1,h1),(x2,h2),(x2,crest+.04),(x1,crest+.04)],0,w-.061)
   f.box('freestone',L*.5,0,crest+.034,L+.122,w+.049,.113,.013,True,drip=True)
 
+GUTTER=.23;PIPE=.25
+def gutter(f,u,v,z):
+ # Lead box gutter against the lower host. A downpipe beyond each side arch stands
+ # clear of the host plinth and turns out at a shoe, so nothing ponds against the
+ # wall or drips onto the covered way.
+ row=np.asarray(v,float);across=row[1]-row[0];reach=.34/np.linalg.norm(across)
+ away=unit(np.array([-across[1],across[0]]))
+ if away@(np.asarray(u,float).mean(0)-row.mean(0))<0:away=-away
+ def G(y,back,h):return np.r_[lerp(row[0],row[1],y)+away*back,z+h]
+ for back,h,w,d in ((GUTTER/2,-.166,GUTTER,.03),(.015,-.03,.03,.3),(GUTTER-.015,-.1,.03,.16)):
+  f.beam('patina',G(-reach,back,h),G(1+reach,back,h),w,d,.004)
+ for y in (-reach,1+reach):
+  f.beam('patina',G(y,GUTTER/2,-.17),G(y,PIPE,-.34),.09,rounds=8)
+  f.beam('patina',G(y,PIPE,-.3),G(y,PIPE,.44-z),.09,rounds=8)
+  f.beam('patina',G(y,PIPE,.5-z),G(y,PIPE+.2,.2-z),.09,rounds=8)
+  for h in (.9-z,-.62):f.box('iron',*G(y,PIPE-.05,h),.13,.2,.035,.004)
+  f.socket('outfall',*G(y,PIPE+.2,.2-z))
 def make(f,seq,profile):
  from roofing import cover_between
  if profile=='arch':
@@ -103,6 +120,8 @@ def make(f,seq,profile):
     row=lerp(u,v,t)
     return np.r_[lerp(row[0],row[1],lerp(l,r,y)),Z(t)+(0 if fall else .684*y)]
    t0=-.019 if j==0 else 0;t1=1.019 if j==len(seq)-2 else 1
+   # A falling sheet stops at its box gutter. Only the lead upstand reaches the lower wall.
+   if fall:t1=1-GUTTER/max(np.linalg.norm(v[i]-u[i]) for i in range(2))
    n=round(max(np.linalg.norm(v[i]-u[i]) for i in range(2))/.345)
    nz=1 if f.lod else n
    for k in range(nz):
@@ -125,7 +144,8 @@ def make(f,seq,profile):
    if not fall and l<r:f.beam('clay' if f.lod else 'fired',P(t0,1),P(t1,1),.218,rounds=12)
    if j==0 or j==len(seq)-2:
     for t in ([0] if j==0 else [])+([1] if j==len(seq)-2 else []):
-     f.beam('patina',P(t,0),P(t,1),.204,.24,.007)
+     if fall and t:gutter(f,u,v,Z(1))
+     else:f.beam('patina',P(t,0),P(t,1),.204,.24,.007)
      f.socket('bearing',*P(t,0))
   # Continuous high proxy across the canopy, split to fit the opposing skew.
   for k in range(8):
