@@ -6848,11 +6848,11 @@
     {
       "id": "L3-06",
       "level": 3,
-      "status": "paused",
+      "status": "active",
       "title": "Eliminate unintended exposed terrain",
       "area": "Ground coverage",
-      "finding": "The plan is completely covered but direct 3D sampling found small terrain hits.",
-      "next": "Repeat the ground probes on the integrated build. Test angled gate towers and aprons outside the original wall polygon. Confirm ground textures and grass settings in game.",
+      "finding": "Walled city ground is fully covered (6.13 M samples at 5 cm, 0 terrain seen). Unintended terrain remains in other lanes' domains: curtain ring 190.1 m2, East road 111.5 m2, Giovesse common 3.0 m2.",
+      "next": "Curtain, roads and Giovesse lanes close or classify their domains; rerun landhits.py; then verify ground textures and grass in game.",
       "accept": "Zero unintended Land hits on packed geometry and in game. Verify surface texture, grass suppression and intentional exceptions.",
       "requires": [
         "L2-05",
@@ -6862,7 +6862,8 @@
       "evidence": [
         "Plan coverage 15,243.5 square metres. On a 5 cm grid, 72 top-down terrain hits and 94 at actor height need classification.",
         "Independent section warps produced gaps up to 4.97 mm. Shared coordinates cleared all 6,097,348 trial probes and the previous 358 suspect points.",
-        "The actual 20-centre perimeter adds skewed returns. The first survey finds about 19.72 square metres in 14 areas without underlying yard coverage. Verify alternate street surfaces separately."
+        "The actual 20-centre perimeter adds skewed returns. The first survey finds about 19.72 square metres in 14 areas without underlying yard coverage. Verify alternate street surfaces separately.",
+        "Merged build: walled city 6,134,850 samples at 5 cm with no terrain seen; curtain ring 190.1 m2, East road 111.5 m2, Giovesse common 3.0 m2 still seen; curtain band residual 0.0 m2."
       ],
       "links": [
         {
@@ -6872,18 +6873,45 @@
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "East gate underfoot",
+          "href": "L306ee207c96230b.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Claude site review ground",
+        "score": 85,
+        "result": "stage readiness",
+        "majorOpen": true,
+        "measurement": "landhits.py on the merged build (exterior bake 21:21, integration branch at the hill/curtain/streets/shore/interiors merges): Walled city 6,134,850 samples at 5 cm, 0 Land seen from sky, actor or eye height, 0 unintended. Other domains at 10 cm: Curtain body and gate throats 190.1 m2 seen (19,010 samples; largest clusters lie 0.95-2.05 m outside the inner wall line along the north, east and west faces, z 0.2-2.3 m, plus two at (62.6,34.3) and (66.4,-32.3) under yard and bastion at z 2.4-3.6 m); East road 111.5 m2 (11,152); Giovesse common and huts 3.0 m2 (303); South road 0.44 m2 (44); Quay street 0.07 m2 (7, outside the two allowed gate drains). Natural and soil domains (bank below curtain, Twyllbek garden, Giovesse ward, South Watch bank) classified intended with layer and grass notes. Curtain band audit: 3,820.96 m2 band, residual 0.0 m2 after naming the arena back passage.",
+        "comparison": "Base build (Review/ground-base, same probe) against the merged rebuild: walled city stays at 0 unintended; curtain domain fell from 378.65 to 190.1 m2 and Giovesse common from 11.86 to 3.03 m2 after the curtain and Giovesse lanes' work; East road unchanged at 111.5 m2. Grey renders of the East gate throat and Fish court underfoot show continuous setts, kerbs and gutters with no bare ground.",
+        "remaining": "Curtain lane: classify or close the 190.1 m2 seen in the 2.1 m curtain ring; most clusters sit beyond the measured 1.05 m outer face and may be intended bank that the fixed ring width misassigns, but the two yard/bastion clusters at z 2.4-3.6 m look like real gaps. Roads lane: 111.5 m2 bare terrain on the East road corridor. Giovesse lane: 3.0 m2 in the common and huts. In game: ground textures, grass suppression on paving and the gate aprons, and the intended exceptions.",
+        "scope": "3b02934f61b875aca9a626908a73541cf8bd244f9108fda47bdaa160dffd23a2",
+        "inputs": {
+          "src/landhits.py": "c19854d5ea3175daa3b54943d2633ec8a747673a0ae2252ea95616e3e2400496",
+          "plans/ground-intent.json": "5dbe4befcf99d98a9e9da13bf64049ff1d93891c2966d8d9cf6ce5c22cb423eb",
+          "plans/spaces.json": "862b4bd7e54c31f6e1bc8d54d2b0f29cc3c85f9297606553e59fa7ea84e08ae9",
+          "src/public_space.py": "da4c969a915dcacac04fdedcff4d4f871ba5ef43bc810a4ef7bcb1634db021a8"
+        },
+        "evidence": {
+          "Review/Physical/L3-06/22d8ed9de0675d1297ac5c470b074a240be8a6570daebbeee24b623563e4a2df-landhits-domains.json": "22d8ed9de0675d1297ac5c470b074a240be8a6570daebbeee24b623563e4a2df",
+          "Review/Physical/L3-06/05b273b7fd2e4773f05ce9f99be0775aca01556b54f6820274280bcd32f24cd7-bands.json": "05b273b7fd2e4773f05ce9f99be0775aca01556b54f6820274280bcd32f24cd7",
+          "Review/Physical/L3-06/ee207c96230b69c64b8179ecd6ac052610092d42f53cfc67b0dcab8a0c1ac878-east-gate-underfoot-clay.jpg": "ee207c96230b69c64b8179ecd6ac052610092d42f53cfc67b0dcab8a0c1ac878",
+          "Review/Physical/L3-06/a82e5ca12d978d396b800a8d271ec9c3b911e83c04a5fdea7b830fb3d21849ec-fish-court-underfoot-clay.jpg": "a82e5ca12d978d396b800a8d271ec9c3b911e83c04a5fdea7b830fb3d21849ec"
+        }
+      },
+      "reviewReceipt": "b3600a631c52adb95aba6f2500b6f83a4ee82685a6dabbdc161e92982f9cb44d"
     },
     {
       "id": "L3-07",
       "level": 3,
-      "status": "paused",
+      "status": "active",
       "title": "Dress and inspect each named outdoor space",
       "area": "Public realm",
-      "finding": "The open-space inventory covers 47 named zones. Paving alone is insufficient.",
-      "next": "Audit each street, alley, stair, yard, landing and frontage. Locate missing permanent fixtures and record interactive placeholders.",
+      "finding": "48 spaces audited; 21 probed fixtures, 22 reserved pitches (relic dealer in the Spice market) and 10 new wall lamps. The Justice stair foot ramp meets its yard on an earth wedge.",
+      "next": "Add a cheek wall to raised street surfaces in lanes.py and grade the yard to its foot; resolve or re-programme the 16 unmet items; check lamps at night in game.",
       "accept": "Each zone has a credible use, routes, varied fixtures and reviewed views, including edges and underfoot.",
       "requires": [
         "L2-05",
@@ -6893,7 +6921,8 @@
       "tested": true,
       "evidence": [
         "125 static ground fittings. Visibility checks on the revised drains remain open.",
-        "Check Tenement 30 hanging vines for stacked cutouts. At a grazing angle, transparent overlap peaks at 21 layers after trimming. A test stagger of 1.2 m along the wall reduces it to 14. Check the backing and fit before adopting."
+        "Check Tenement 30 hanging vines for stacked cutouts. At a grazing angle, transparent overlap peaks at 21 layers after trimming. A test stagger of 1.2 m along the wall reduces it to 14. Check the backing and fit before adopting.",
+        "Ten wall lamps probed onto flat masonry in unlit spaces; relic dealer's stall reserved in the Spice market; 16 programme items unmet with recorded causes."
       ],
       "links": [
         {
@@ -6903,20 +6932,48 @@
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "New wall lamps",
+          "href": "L307225a3e836fb1.jpg"
         }
       ],
       "gates": [
         "dressing"
-      ]
+      ],
+      "milestone": {
+        "reviewer": "Claude site review ground",
+        "score": 85,
+        "result": "stage readiness",
+        "majorOpen": true,
+        "measurement": "48 named spaces (arena back passage added for the curtain audit). Station programme in plans/stations.json for 29 spaces: 21 probed fixtures in the layout (8 StoneSeat, 3 RingBitt, 10 new WallLamp on flat masonry at 3.05 m), 22 reserved pitches plus boatman and rootworm stop, both bedded. Spice market: relic dealer's stall 2.0 x 1.0 m (main quest 6, The Glass Eye) at (24.97,-25.14), herb and pottery stalls 1.2 x 0.8 m; the market court has room for three pitches clear of the Blackwood Way cartway, North Rise road and five entrance fans. 16 programme items unmet, each with rejection counts (clearance, bedding, grade, backing, obstruction, enclosure) in stations-ledger.json; none forced. realm.py: fixed light now present in 38 of 47 non-arena spaces (was 28); zones still unlit are the terrace (Court of justice, Governor garden walk, Court record walk, Upper mews: hill lane), Twyllbek forecourt and South curtain walk, Giovesse common, Lower east walk (lamp unmet: 28 backing, 81 bedding) and the new back passage.",
+        "comparison": "Before: 20 spaces had no fixed light and the market held one stall. After: ten lamps, each seen in a grey render on its wall (contact sheet), the market holds the relic dealer plus two stalls. Underfoot and edge views of 47 zones from the previous pass (GCross/GFoot) plus 10 fresh grey views on this build. The two GPT Image studies (Spice market, East gate yard) informed fixture choice only. Hill lane's Justice stair foot view reproduced: the lower east walk ramp still meets the yard on a smooth wedge.",
+        "remaining": "Justice stair foot (Lower east walk): LaneE1S1/S2 street surfaces from kits/core/lanes.py ramp 2.5 to 3.98 m while the District pavement yard YardE1S2 drapes up the graded terrain 2.49 to 3.84 m to meet the lane edge; needs a cheek wall on the lane edge where it stands over 0.3 m above the yard and the yard graded flat to its foot (ground lane, not done this session). 16 unmet seats, tethers, pitches and one lamp listed with causes. Hunting produce stall has no fourth pitch in the market court. Textured night view of the new lamps; lamp light sources are authored downstream.",
+        "scope": "ed156caa872d57469a1c6a62b14b8398ff122bc8db27b19af2469d074c73f39b",
+        "inputs": {
+          "src/ground_dress.py": "f1a3735eb779ebf8ffc08b7d8c01d8f84edcea1d97e0a7fdcc65f7f2ac0cf4d4",
+          "plans/stations.json": "ae3d998afc2dcd285b29b50c5731485b8b31ae1daa8a8fdf3c1b8eaafe5db8b7",
+          "plans/spaces.json": "862b4bd7e54c31f6e1bc8d54d2b0f29cc3c85f9297606553e59fa7ea84e08ae9",
+          "src/realm.py": "5e18c3820708f39a7218e5def928a9eeb3db3ed324053ccff9827d9ed89d8716"
+        },
+        "evidence": {
+          "Review/Physical/L3-07/8a02e650f9ea10689c9eed1ca511f422e7dbcffd4c9db3ab7b52781de6f342ba-stations-ledger.json": "8a02e650f9ea10689c9eed1ca511f422e7dbcffd4c9db3ab7b52781de6f342ba",
+          "Review/Physical/L3-07/9f08322f385120446d93ce3d4e71e69189b02720f508e31f4ab0707611645cdc-realm-zones.md": "9f08322f385120446d93ce3d4e71e69189b02720f508e31f4ab0707611645cdc",
+          "Review/Physical/L3-07/225a3e836fb1255a551c296c663f291e8204433ad71fd3811951414ddc79bb43-lamps-ten-zones-clay.jpg": "225a3e836fb1255a551c296c663f291e8204433ad71fd3811951414ddc79bb43",
+          "Review/Physical/L3-07/1b3ec5f8a3462ccf42f692eb5b08f7755457213dade4e91808bedbaa6062c69d-spice-market-eye-clay.jpg": "1b3ec5f8a3462ccf42f692eb5b08f7755457213dade4e91808bedbaa6062c69d",
+          "Review/Physical/L3-07/b5bd954adae74a4abafe6bc3167153550f9736be8f2f158c4cb97aafa11cb01a-justice-foot-wedge-open-clay.jpg": "b5bd954adae74a4abafe6bc3167153550f9736be8f2f158c4cb97aafa11cb01a"
+        }
+      },
+      "reviewReceipt": "2bbd656011787dadd5041dd860b6f688a3f9164a08dd61157ad8fff853e7fb1f"
     },
     {
       "id": "L3-08",
       "level": 3,
-      "status": "retest",
+      "status": "active",
       "title": "Travel the whole district in both directions",
       "area": "Routes",
-      "finding": "Clearance samples passed. Detailed reverse journeys and NPC pathfinding remain.",
-      "next": "Travel roads, bridges, covered alleys, gates, stairs and gangways in both directions, including the castle road and watch approach.",
+      "finding": "566 of 567 goals pass both streams with even returns; 906 body sweeps clean. The new arena back passage is unreachable.",
+      "next": "Open or close the arena back passage, then test NPC pathfinding, waits and follower paths in game.",
       "accept": "No collision, overhead or route failures on render, collision and integrated game navigation.",
       "requires": [
         "L2-05",
@@ -6925,7 +6982,8 @@
       ],
       "tested": true,
       "evidence": [
-        "Build 133 passed 866 sweeps and 468 destinations on both streams."
+        "Build 133 passed 866 sweeps and 468 destinations on both streams.",
+        "Merged build: 566/567 goals both streams, 0 uneven returns, 906 sweeps with 0 contacts; Bath gallery blind bay built solid at its generator."
       ],
       "links": [
         {
@@ -6935,11 +6993,38 @@
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "Bath gallery bay 1",
+          "href": "L3085d51f2c6aaa0.jpg"
         }
       ],
       "gates": [
         "routes"
-      ]
+      ],
+      "milestone": {
+        "reviewer": "Claude site review ground",
+        "score": 88,
+        "result": "stage readiness",
+        "majorOpen": true,
+        "measurement": "Merged build, both streams: 567 goals (47 zones, 60 arch mouths, 33 stations, doors, turns, piers, fleet, Giovesse climb), 566 passable on collision and render streams, 0 uneven returns (out vs back within 3 m or 5%); collision 3,865,304 dry spans, render 3,914,538. headroom.py 906 body sweeps, 0 contacts, 0 overhead advisories (North Rise 9/10 and Pronaos cleared by the hill lane). support.py routes 13 and doors 59: 0 collisions, 0 terrain intrusions. Bath gallery bay 1 fixed at the owner: the Bathhouse end wall stood 1.04 m behind its arch (next shallowest bay 2.76 m); returns.wing now builds a bay solid below 1.66 m clear depth. Fixed goals moved to plans/route-goals.json with identical output (560 targets, 902 segments compared byte for byte).",
+        "comparison": "Previous lane run: 560 goals, 897 sweeps, red Bath gallery arch 1 rear (0.54 m, Party collision) and 10 hill contacts. Now 906 sweeps clean. Grey renders from Grille passage and inside the gallery show bay 1 closed and bays 2-4 open with no blind pocket; the arena back passage view shows its barred tower end.",
+        "remaining": "Ground Arena back passage is an isolated walkable island (119 cells, x -46.1 to -39.9) with no connection toward the West vomitory and 1.74 m short of the tower end; curtain and streets lanes to open the west end or record it as a closed service yard. Rooms relink in this lane checkout fails on the merged door schedule (five new wall-home doors and Giovesse hut 1); the integrator must rerun interiors. NPC pathfinding, gate and ferry waits, and follower paths in game.",
+        "scope": "2d90a4346b887b47d429cb1c642c3f77e0dd5f5cd2ecb247d74407412e8bab38",
+        "inputs": {
+          "src/navigate.py": "e3d4355fff57069ff63dfcb4f7f5d9fa14917de39cdeab56b19133a5b1c82635",
+          "src/headroom.py": "c8ded73a24311f6a59b38e3e8eb3ea27affbb43c0218d507c0fc8422050eb721",
+          "plans/route-goals.json": "079388628a15ed728503317aa5dd4141e2c642da992cd63bf41780d2891263da",
+          "src/returns.py": "9f17f1c6ccb4e5d2a39277ae7210156ad596e171d2818f45761139232cdd4e3a"
+        },
+        "evidence": {
+          "Review/Physical/L3-08/e543bd7bc409e297a8d0841d263a41bce8d22300bee513d85164239cbbecd60e-routes-summary.json": "e543bd7bc409e297a8d0841d263a41bce8d22300bee513d85164239cbbecd60e",
+          "Review/Physical/L3-08/5d51f2c6aaa03d96a8e8257c9ac273a6e32d43cfd568a5d11461ac0f5409f32d-bath-gallery-bay1-solid-clay.jpg": "5d51f2c6aaa03d96a8e8257c9ac273a6e32d43cfd568a5d11461ac0f5409f32d",
+          "Review/Physical/L3-08/f1b8401c53666ebded15ab0b8f6d4379182cb96d5d95dff86d61759a60468f59-bath-gallery-inside-clay.jpg": "f1b8401c53666ebded15ab0b8f6d4379182cb96d5d95dff86d61759a60468f59",
+          "Review/Physical/L3-08/1c8c7ce573b5469cccce5fadb1bd3d199cf5fda1aa26555b751f44849fdf8bda-arena-back-passage-clay.jpg": "1c8c7ce573b5469cccce5fadb1bd3d199cf5fda1aa26555b751f44849fdf8bda"
+        }
+      },
+      "reviewReceipt": "f311e49f58d7515cb8da84121c13299118d2de188eb51c381c513b95a1b7bcec"
     },
     {
       "id": "L3-09",

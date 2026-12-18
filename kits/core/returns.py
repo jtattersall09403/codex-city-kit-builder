@@ -116,6 +116,11 @@ def partywall(f,u,v,front,back,levels):
   course('patina',-.02,.38,.44,.54)
   course('freestone',-.025,.38,2.945,3.115)
   f.hit(L/2+.19*(du[0]/du[1]+dv[0]/dv[1])/2,s*.19,H/2-.18,L,.38,H+.36)
+def throat(poly,mid,angle):
+ # Clear depth behind a frontage bay. A skewed end wall can stand closer than a party wall
+ # plus one body behind the face, so that bay is built solid rather than as a blind arch.
+ import shapely as sh
+ return sh.LineString([mid,mid+40*np.array([-sin(angle),cos(angle)])]).intersection(sh.Polygon(poly)).length
 def wing(A,ends,levels=2,passage=False,upper='plaster',registry=None,*,face=None,shades=None,folds=(),ivy=(),seal=(False,False),turn=None):
  r=np.array(ends,float)
  if r.shape!=(4,2) or not np.isfinite(r).all() or levels not in (1,2,3):raise ValueError('four section points and storey count')
@@ -160,7 +165,8 @@ def wing(A,ends,levels=2,passage=False,upper='plaster',registry=None,*,face=None
    for lv in range(levels):
     wall=(face if face and not side else upper) if lv else 'brick'
     opening='solid' if (side and (j%2 or not lv)) or spacing<2.22 else 'light'
-    k='PassageArch' if passage and not lv else select(wall+opening,j,lv,side)
+    if passage and not lv:k='PassageArch' if throat(poly,mid,angle)>=1.66 else 'bricksolid'
+    else:k=select(wall+opening,j,lv,side)
     A(k,*mid,lv*3.4,angle,spacing/3.2)
    if not side:
     sx=spacing/3.2;inward=np.array([-sin(angle),cos(angle)])

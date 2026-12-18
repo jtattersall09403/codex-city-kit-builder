@@ -47,7 +47,7 @@
     ["^Ground (Slag|Farriers)", "soot"],
     ["^Ground (Gate of the baths|Bathhouse|Grille|Linen|Jail lane|Arcade alley)", "canal"],
     ["^Ground (Governor|Palace|Court of justice|Court record|Temple|Cloister)", "civic"],
-    ["^Ground (East vomitory|West vomitory)", "ring"],
+    ["^Ground (East vomitory|West vomitory|Arena back passage)", "ring"],
     ["^Ground Twyllbek", "twyllbek"],
     ["^(Street surfaces$|District pavement$|Ground )", "paving"]
   ],

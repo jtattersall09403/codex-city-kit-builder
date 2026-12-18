@@ -74,6 +74,22 @@ class Frontage(unittest.TestCase):
             self.assertTrue(all(inside.buffer(.045).covers(sh.Point(*c[:2])) for q in new for c in q))
         with self.assertRaises(ValueError):assemble(passage=True,seal=(True,False))
 
+    def test_skewed_end_closes_blind_bay(self):
+        # The far end wall leans back across the last frontage bay, leaving under 1.66 m behind it.
+        import shapely as sh
+        from returns import throat
+        for a in (.4,-2.6):
+            ends=np.array([(0,0),(0,4.8),(9.6,0),(4.4,4.8)])@frame(a)[:2,:2].T
+            rows=[]
+            wing(lambda k,*v:rows.append((k,*v)),ends,1,True,'plaster',registry={})
+            ground=[(r[0],np.array(r[1:3])) for r in rows if r[0] in ('PassageArch','bricksolid')]
+            self.assertEqual([k for k,_ in ground],['PassageArch','PassageArch','bricksolid','PassageArch'])
+            poly=sh.Polygon(ends[[0,2,3,1]])
+            for k,(x,y) in ground[:3]:
+                depth=throat(ends[[0,2,3,1]],np.array([x,y]),a)
+                self.assertEqual(k=='PassageArch',depth>=1.66,(k,depth))
+                self.assertTrue(poly.buffer(.01).covers(sh.Point(x,y)))
+
     def test_actual_connections(self):
         lib={}
         streets.library(lib)
