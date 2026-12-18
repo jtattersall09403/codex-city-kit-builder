@@ -6344,11 +6344,11 @@
     {
       "id": "L3-01",
       "level": 3,
-      "status": "paused",
+      "status": "active",
       "title": "Reconcile layout and distant silhouettes",
       "area": "Whole district",
-      "finding": "The oblique view shows regular roof bands, thin occupation by the central stair and spare wall edges.",
-      "next": "Compare all four compass views against the painting and 600 m map. Include a wider port view and a roof-height study.",
+      "finding": "Map, extents, hierarchy and the one castle road hold in all compass views. 24 of 49 lower-town ridges stand at 13.0 m and 46 are below the 13.79 m parapet, accepted by the owner. The Triumph stair has 9.6 % built on its west side. Six curtain lengths have under 5 % building behind them.",
+      "next": "Vary storeys on named row plots and wings with their rooms. Build beside the stair and behind curtain lengths 0, 1, 5, 7, 8 and 9. Replay src/macro.py and the compass cameras after the lanes merge. Compare with the painting if supplied.",
       "accept": "Fix contradictory views in one plan. Confirm heights, skyline, place extents and exactly one approach to Giovesse.",
       "requires": [
         "L2-02",
@@ -6357,7 +6357,9 @@
       ],
       "tested": true,
       "evidence": [
-        "Build 133 high views from the estuary and hillside."
+        "Build 133 high views from the estuary and hillside.",
+        "Build 87a59f1c compass, port and ground skyline renders with a twelve-row conflict table.",
+        "Ridge bands, frontage shares and curtain occupation measured by src/macro.py."
       ],
       "links": [
         {
@@ -6371,11 +6373,92 @@
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "From the south",
+          "href": "L3011fe2c6edb4ab.jpg"
+        },
+        {
+          "label": "Ground skylines",
+          "href": "L301077740675ab8.jpg"
+        },
+        {
+          "label": "Ridge heights",
+          "href": "L30120ab234b19ec.jpg"
         }
       ],
       "gates": [
         "map",
         "macro"
+      ],
+      "milestone": {
+        "reviewer": "Claude site review macro",
+        "score": 85,
+        "result": "stage review below the gate",
+        "majorOpen": false,
+        "measurement": "Anchors on the 600 m map: origin, South Watch and four of five gates at 0.00 m, east gate 10.0 m north of its map vertex by a recorded decision, castle pieces 1.97 m from the shifted pin. Road traces: east 0.95 m mean and 6.13 m max, south 0.36 and 8.26 m, the unused northern trace 17.96 and 34.23 m. Shore: 93.96 % of the square agrees with the painted land, 12,901 m2 of painted land is tidal flat. One approach to Giovesse: one crossing of a 60 m circle at (68.06, 62.35) on a 205.6 m way. Heights above water: parapet 13.79 m, 14 lanterns all 22.79 m, hill roofs 24.1 to 25.1 m, castle 38.0 m. 24 of 49 lower-town ridges are 13.0 m within 0.3 m, longest equal run 5, 46 of 49 are below the parapet. Built share 2 to 10 m beside the Triumph stair 9.6 % left and 30.6 % right against 62.9 % and 56.5 % on Quayside. 27.0 % of the 449.5 m band inside the curtain is built and six lengths are under 5 %. 11 unit tests on unseen arrangements.",
+        "comparison": "The compass painting and the UESP pages are not available (403). References were plan.json, land.py decisions, the Argonia place notes at 2ad3c04e, the build 133 high view and three generated studies kept apart as design aids. Thirteen LEVEL=1 textured renders of the current build were read: South, West, North, East, Port, a wider port view, four ground skylines from 330 m, Giovesse and Watch. Twelve conflicts are tabled with a decision and a falsifying camera: eight are settled in one plan with no contradictory geometry found, four stay open. The south study was matched cell by cell A1 to D3. Map, extents, the hierarchy castle over hill over towers and the single castle road hold in every view. From the ground only the wall, equal lanterns, mansion and courthouse show, which the owner accepts as intended. The studies are plainer than the model and are not a reason to simplify it. No geometry was changed, so the three findings of the row stand as measured.",
+        "remaining": "Break the 13.0 m band: storeys are set per row in streets.json and per wing in returns.json with matched rooms, so the street lane must raise or lower named plots and refit rooms. Build beside the Triumph stair, west side first. Occupy or justify curtain lengths 0, 1, 5, 7, 8 and 9. Raise built share on Blackwood Way inside the walls from 31.5 and 27.0 % to match the place note. Tone the Twyllbek ring. Replay this study after the lanes merge and compare with the painting if it is supplied. Refresh the high view from the saved pose.",
+        "scope": "cbae6b3f2ec8172780dae508d31df88f5aaeb079d20d0b5cd83786e658ee30cf",
+        "inputs": {
+          "src/macro.py": "1edf814841c4b8f234d7981ad88806ca0e6d79ab38d717b9ea2a38baf3278584",
+          "survey/plan.json": "3a1f1683ba43d442799b5a0c1d3992b18d86a54f8f197b050d1caf0f39ef06be",
+          "src/land.py": "4d1315dea3ff3bca378e388a383a4da4e466ce844bc978324c386b8a860efcc4",
+          "src/district.py": "1661f0627de50598fa3535c3a9a9e8c8d7315d25f5f0a307dcd701b234f736bf",
+          "src/cityblocks.py": "53a48441c9664f6eeacdf7aaadfb003f2b00e8a6aeb4410db2fd3bc498c23b97",
+          "plans/streets.json": "d183a41e188965336856777a3f2edb49a75912da4819f9de653b3f9e39813f26",
+          "plans/returns.json": "93488f44c9df603a221f6961da9c3a3eb2d9c47ea1a6214dfdd0cf28c1fb7a59"
+        },
+        "evidence": {
+          "Review/Physical/L3-01/21c41e1bc5d71a507427f8624fe2fe7be3840a3d45a19b174ccd71311a17ab74-macro.json": "21c41e1bc5d71a507427f8624fe2fe7be3840a3d45a19b174ccd71311a17ab74",
+          "Review/Physical/L3-01/91e8f7cc73c8bbb022e843375a1310fd2057def459a4df76c068ce4d6a5bd9f8-conflicts.json": "91e8f7cc73c8bbb022e843375a1310fd2057def459a4df76c068ce4d6a5bd9f8",
+          "Review/Physical/L3-01/1fe2c6edb4ab95f266808cec4afbbe4451ed0208bdda18359ef65f36a4d0525a-CompassSouth.jpg": "1fe2c6edb4ab95f266808cec4afbbe4451ed0208bdda18359ef65f36a4d0525a",
+          "Review/Physical/L3-01/6f8233fb7f6a4c4f66ec255e350d15048044fd5f3d49abb90fe36d1c740344bf-CompassWest.jpg": "6f8233fb7f6a4c4f66ec255e350d15048044fd5f3d49abb90fe36d1c740344bf",
+          "Review/Physical/L3-01/6af24322bf58a4332c08b1f8b824df1fbf0669f7ef751d29b29c4772c6f90a25-CompassNorth.jpg": "6af24322bf58a4332c08b1f8b824df1fbf0669f7ef751d29b29c4772c6f90a25",
+          "Review/Physical/L3-01/4007db76ced41581f87ab710297d160404da4df6b8e4da3a939159d08c581969-CompassEast.jpg": "4007db76ced41581f87ab710297d160404da4df6b8e4da3a939159d08c581969",
+          "Review/Physical/L3-01/c272f8712b6a1cb4e5f3487122a88d5ba7dd96ad68745cebea8c10ab7173e138-Port.jpg": "c272f8712b6a1cb4e5f3487122a88d5ba7dd96ad68745cebea8c10ab7173e138",
+          "Review/Physical/L3-01/96152ee3696ab9b02c3ae2f4c1e20956cb8049e8872e5484f72b113ce818d8dc-PortWide.jpg": "96152ee3696ab9b02c3ae2f4c1e20956cb8049e8872e5484f72b113ce818d8dc",
+          "Review/Physical/L3-01/077740675ab86cce45dc43c53909e7349da8f6b2dc22863cda71350b33ee0fd8-SkylineFour.jpg": "077740675ab86cce45dc43c53909e7349da8f6b2dc22863cda71350b33ee0fd8",
+          "Review/Physical/L3-01/20ab234b19ecdf124957ea932664713a518fac213597a3561fabbda65d5b059b-RidgePlan.jpg": "20ab234b19ecdf124957ea932664713a518fac213597a3561fabbda65d5b059b",
+          "Review/Physical/L3-01/0d7c8d9445ee055572cfb7b3aa4547bb0aed92ad4875fce080fecfd893bf60b9-Roofline.jpg": "0d7c8d9445ee055572cfb7b3aa4547bb0aed92ad4875fce080fecfd893bf60b9",
+          "Review/Physical/L3-01/52ebc6f3dfc0048aa475c7846fb87cd2cd99b7387480a5064b23e1b3d9169782-StudyContact.jpg": "52ebc6f3dfc0048aa475c7846fb87cd2cd99b7387480a5064b23e1b3d9169782"
+        }
+      },
+      "reviewReceipt": "19fcbc9233ba18bfbcb340b98807b6a3549280ac69373049abc342e425c90825",
+      "reviewHistory": [
+        {
+          "reviewer": "Claude site review macro",
+          "score": 85,
+          "result": "stage review below the gate",
+          "majorOpen": false,
+          "measurement": "Anchors on the 600 m map: origin, South Watch and four of five gates at 0.00 m, east gate 10.0 m north of its map vertex by a recorded decision, castle pieces 1.97 m from the shifted pin. Road traces: east 0.95 m mean and 6.13 m max, south 0.36 and 8.26 m, the unused northern trace 17.96 and 34.23 m. Shore: 93.96 % of the square agrees with the painted land, 12,901 m2 of painted land is tidal flat. One approach to Giovesse: one crossing of a 60 m circle at (68.06, 62.35) on a 205.6 m way. Heights above water: parapet 13.79 m, 14 lanterns all 22.79 m, hill roofs 24.1 to 25.1 m, castle 38.0 m. 24 of 49 lower-town ridges are 13.0 m within 0.3 m, longest equal run 5, 46 of 49 are below the parapet. Built share 2 to 10 m beside the Triumph stair 9.6 % left and 30.6 % right against 62.9 % and 56.5 % on Quayside. 27.0 % of the 449.5 m band inside the curtain is built and six lengths are under 5 %. 11 unit tests on unseen arrangements.",
+          "comparison": "The compass painting and the UESP pages are not available (403). References were plan.json, land.py decisions, the Argonia place notes at 2ad3c04e, the build 133 high view and three generated studies kept apart as design aids. Thirteen LEVEL=1 textured renders of the current build were read: South, West, North, East, Port, a wider port view, four ground skylines from 330 m, Giovesse and Watch. Twelve conflicts are tabled with a decision and a falsifying camera: eight are settled in one plan with no contradictory geometry found, four stay open. The south study was matched cell by cell A1 to D3. Map, extents, the hierarchy castle over hill over towers and the single castle road hold in every view. From the ground only the wall, equal lanterns, mansion and courthouse show. No geometry was changed, so the three findings of the row stand as measured.",
+          "remaining": "Break the 13.0 m band: storeys are set per row in streets.json and per wing in returns.json with matched rooms, so the street lane must raise or lower named plots and refit rooms. Build beside the Triumph stair, west side first. Occupy or justify curtain lengths 0, 1, 5, 7, 8 and 9. Raise built share on Blackwood Way inside the walls from 31.5 and 27.0 % to match the place note. Vary the 14 lantern heights or caps. Tone the Twyllbek ring. Replay this study after the lanes merge and compare with the painting if it is supplied. Refresh the high view from the saved pose.",
+          "scope": "dde3829a63fc7536ed132d72af2e03379ca67e6bf5cf82ca05ae115a1a13f28a",
+          "inputs": {
+            "src/macro.py": "1edf814841c4b8f234d7981ad88806ca0e6d79ab38d717b9ea2a38baf3278584",
+            "survey/plan.json": "3a1f1683ba43d442799b5a0c1d3992b18d86a54f8f197b050d1caf0f39ef06be",
+            "src/land.py": "4d1315dea3ff3bca378e388a383a4da4e466ce844bc978324c386b8a860efcc4",
+            "src/district.py": "1661f0627de50598fa3535c3a9a9e8c8d7315d25f5f0a307dcd701b234f736bf",
+            "src/cityblocks.py": "53a48441c9664f6eeacdf7aaadfb003f2b00e8a6aeb4410db2fd3bc498c23b97",
+            "plans/streets.json": "d183a41e188965336856777a3f2edb49a75912da4819f9de653b3f9e39813f26",
+            "plans/returns.json": "93488f44c9df603a221f6961da9c3a3eb2d9c47ea1a6214dfdd0cf28c1fb7a59"
+          },
+          "evidence": {
+            "Review/Physical/L3-01/21c41e1bc5d71a507427f8624fe2fe7be3840a3d45a19b174ccd71311a17ab74-macro.json": "21c41e1bc5d71a507427f8624fe2fe7be3840a3d45a19b174ccd71311a17ab74",
+            "Review/Physical/L3-01/603dbc8814fd35cd8c7aa341e24695f0e4028c34221516b82ce4702d705d6336-conflicts.json": "603dbc8814fd35cd8c7aa341e24695f0e4028c34221516b82ce4702d705d6336",
+            "Review/Physical/L3-01/1fe2c6edb4ab95f266808cec4afbbe4451ed0208bdda18359ef65f36a4d0525a-CompassSouth.jpg": "1fe2c6edb4ab95f266808cec4afbbe4451ed0208bdda18359ef65f36a4d0525a",
+            "Review/Physical/L3-01/6f8233fb7f6a4c4f66ec255e350d15048044fd5f3d49abb90fe36d1c740344bf-CompassWest.jpg": "6f8233fb7f6a4c4f66ec255e350d15048044fd5f3d49abb90fe36d1c740344bf",
+            "Review/Physical/L3-01/6af24322bf58a4332c08b1f8b824df1fbf0669f7ef751d29b29c4772c6f90a25-CompassNorth.jpg": "6af24322bf58a4332c08b1f8b824df1fbf0669f7ef751d29b29c4772c6f90a25",
+            "Review/Physical/L3-01/4007db76ced41581f87ab710297d160404da4df6b8e4da3a939159d08c581969-CompassEast.jpg": "4007db76ced41581f87ab710297d160404da4df6b8e4da3a939159d08c581969",
+            "Review/Physical/L3-01/c272f8712b6a1cb4e5f3487122a88d5ba7dd96ad68745cebea8c10ab7173e138-Port.jpg": "c272f8712b6a1cb4e5f3487122a88d5ba7dd96ad68745cebea8c10ab7173e138",
+            "Review/Physical/L3-01/96152ee3696ab9b02c3ae2f4c1e20956cb8049e8872e5484f72b113ce818d8dc-PortWide.jpg": "96152ee3696ab9b02c3ae2f4c1e20956cb8049e8872e5484f72b113ce818d8dc",
+            "Review/Physical/L3-01/077740675ab86cce45dc43c53909e7349da8f6b2dc22863cda71350b33ee0fd8-SkylineFour.jpg": "077740675ab86cce45dc43c53909e7349da8f6b2dc22863cda71350b33ee0fd8",
+            "Review/Physical/L3-01/20ab234b19ecdf124957ea932664713a518fac213597a3561fabbda65d5b059b-RidgePlan.jpg": "20ab234b19ecdf124957ea932664713a518fac213597a3561fabbda65d5b059b",
+            "Review/Physical/L3-01/0d7c8d9445ee055572cfb7b3aa4547bb0aed92ad4875fce080fecfd893bf60b9-Roofline.jpg": "0d7c8d9445ee055572cfb7b3aa4547bb0aed92ad4875fce080fecfd893bf60b9",
+            "Review/Physical/L3-01/52ebc6f3dfc0048aa475c7846fb87cd2cd99b7387480a5064b23e1b3d9169782-StudyContact.jpg": "52ebc6f3dfc0048aa475c7846fb87cd2cd99b7387480a5064b23e1b3d9169782"
+          }
+        }
       ]
     },
     {
