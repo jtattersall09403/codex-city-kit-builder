@@ -43,7 +43,7 @@ Inspect one of every distinct detail in grey, colour and raking light. Test mult
 
 ### Level 2 · Flexible modular kits
 
-Read [assemblies](references/assemblies.md), [interiors](references/interiors.md) and, for a waterfront, [water and vessels](references/water.md). Define the dimensional grammar, pivots, faces, sockets, bearing and clearance envelopes, attachment choices, lengths and termination rules. Generate variants through parameters. Keep site coordinates and unique scenes outside kit constructors.
+For any dungeon, cellar, hideout or quest-linked interior, first follow [dungeons and quest places](references/dungeons.md): run scripts/quest_brief.py on the place and design to its records. Read [assemblies](references/assemblies.md), [interiors](references/interiors.md) and, for a waterfront, [water and vessels](references/water.md). Define the dimensional grammar, pivots, faces, sockets, bearing and clearance envelopes, attachment choices, lengths and termination rules. Generate variants through parameters. Keep site coordinates and unique scenes outside kit constructors.
 
 Prove a small home, a long run, a corner, a multi-storey workplace and a constrained host junction appropriate to the new tradition. Include alternative elevations, mixed-era joins, occupied backs, working interiors and functional routes. For every specialised domain supply at least two meaningfully different examples. Remove or merge a part if doing so preserves all required fits, silhouette, variation, interaction and performance. Measure the result.
 

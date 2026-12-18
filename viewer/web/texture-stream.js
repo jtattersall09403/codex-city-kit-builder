@@ -88,7 +88,8 @@ export function createTextureStream(renderer,materials,schedule,updateStatus,res
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),45000);
   let blob;
   try{
-   const response=await fetch(assetBase+entry.file,{signal:controller.signal,cache:entry.retry?'reload':'default'});
+   const path=assetBase+entry.file;
+   const response=await fetch(globalThis.available?.assets?.[path]||path,{signal:controller.signal,cache:entry.retry?'reload':'default'});
    if(!response.ok)throw new Error('Texture unavailable '+entry.file);
    blob=await response.blob();
   }finally{clearTimeout(timeout)}
@@ -231,7 +232,7 @@ export function createTextureStream(renderer,materials,schedule,updateStatus,res
   schedule();
  });
  function stats(){
-  const maps=entries.filter(e=>e.target||e.width).map(({file,width,target,native,error})=>({file,width,target,native,error}));
+  const maps=entries.filter(e=>e.target||e.width).map(({file,width,target,goal,native,error})=>({file,width,target,goal,native,error}));
   const wanted=maps.filter(m=>m.target).length,failed=maps.filter(m=>m.error&&m.target).length;
   const loaded=maps.filter(m=>m.target&&!m.error&&m.width===Math.min(m.native,m.target,renderer.capabilities.maxTextureSize)&&m.width>0).length;
   const ready=!pending&&!active&&!lost&&!!lastDemand&&loaded===wanted&&!failed;

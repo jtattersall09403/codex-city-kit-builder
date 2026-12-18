@@ -200,8 +200,11 @@ def analyse(doc,root,gates=()):
     items=[visit(k) for k in by]
     missing={str(i):[r['id'] for r in items if r['level']==i and (r['score'] or 0)<90] for i in range(1,4)}
     phase=next((i for i in range(1,4) if missing[str(i)]),4)
+    low=set()
     for row in items:
-        row['deferred']=row['level']!=phase and phase!=4
+        # A row waits only for unfinished lower-level work it depends on. Unrelated new rows hold nothing back.
+        if any((rows[k]['score'] or 0)<90 and rows[k]['level']<row['level'] or k in low for k in row['requires']):low.add(row['id'])
+        row['deferred']=row['id'] in low
         if row['deferred'] and row['status']=='active':row['status']='paused'
         if not row['deferred'] and row['status']=='paused':row['status']='queued'
     totals={level:dict(Counter(i['status'] for i in items if str(i['level'])==level)) for level in doc['levels']}

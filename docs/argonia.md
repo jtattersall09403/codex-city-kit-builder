@@ -33,7 +33,7 @@ Follow the single northern road from the gate across the saddle to the hamlet, t
 | refs/cy*.jsonl | Placed references partitioned by cell row |
 | interactions.json | Independent DOOR slots for entries, gallery doors and hatches |
 | reservations.json | Proposed FURN and CONT object and actor poses, bounds and cells in game units. The embedded survey retains the original data in metres. |
-| LAND.npz | Optional height suggestion in project units, row zero north. Blend using the weight array. Do not replace existing terrain wholesale. |
+| LAND.npz | Optional height suggestion in project units, row zero north. Blend using the weight array. Do not replace existing terrain wholesale. See the [measured terrain difference](terrain-delta.md). |
 | ground-intent.json and ground-check.json | Symbolic LTEX selection and paint arithmetic, before game resolution |
 | Review | Project-coordinate local collision, navigation and asset evidence |
 

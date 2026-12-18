@@ -23,4 +23,6 @@ Always regenerate both skills as whole clean recipes. Edit the authoring sources
 
 Keep the exterior review open. Develop matched interiors where the footprint, floor levels and entrance have stabilised. Resolve each exterior slot against the interior return and arrival. Recheck both directions, including the full way down to any below-grade space, whenever a host changes. The Ruction Ring under the public arena has its own door in West arena yard. Keep its hidden fixer off public signage. The underground rooms at Giovesse have a separate hatch. Check cabin and hold geometry against the matching vessel.
 
+Before designing any dungeon, cellar, hideout or other quest-linked interior, run python review/quest_brief.py with the place name and follow [the dungeon guide](skills/authoring/guide-dungeons.md). Meet each recorded promise or report it open.
+
 Use permanent structure and fitted joinery. Reserve equipment, container and furniture footprints, actor access and the full animation sweep for separate Skyrim objects. Leave project IDs, inventories, ownership and gameplay behaviour unset until authored downstream. The survey and prototypes remain drafts. Report outstanding visual, navigation, performance and runtime checks.

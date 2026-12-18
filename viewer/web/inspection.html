@@ -19,6 +19,10 @@ small{display:block}p,figcaption,#note,.fine,.meta{color:var(--sub);font-size:14
 #summary{display:grid;grid-template-columns:repeat(7,1fr);border-block:1px solid var(--line);padding:15px 0;gap:16px;margin-bottom:11px}
 strong{display:block;font-size:32px;margin-bottom:4px}#summary p{font-size:13px}
 #rooms:not([hidden]){display:flex;gap:8px 18px;align-items:baseline;flex-wrap:wrap;margin:12px 0;padding:11px 0;border-block:1px solid var(--line);font-size:14px}#rooms span{color:var(--sub)}.notes img{width:100%;height:128px;object-fit:contain;background:var(--deep);margin:6px 0}.notes a{display:block}.notes p{font-size:13px}.notes div,.columns>*{min-width:0}.planned{color:var(--sub)}
+#work{margin:14px 0 4px}#work details{border-top:1px solid var(--line)}#work summary{font-size:15px;padding:9px 0}#work summary b{color:var(--ink);font-weight:550}
+#work ol{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:0 22px}
+#work li{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+#work li span:last-child{color:var(--sub);white-space:nowrap}#work .met{color:#95d9ac}
 #help{margin:6px 0 20px}summary,button,select{cursor:pointer}summary{color:var(--gold);font-size:14px;padding:6px 0}
 #help p{margin-top:8px}
 form{display:grid;grid-template-columns:minmax(195px,2fr) 1fr 1fr minmax(210px,1.15fr) auto;gap:12px;align-items:end}
@@ -76,6 +80,7 @@ article,.detail details{border-top:1px solid var(--line);padding-top:12px;margin
 <main>
 <h1>Field register</h1>
 <a href="work.html">Work by level ↗</a> · <a href="materials.html">Inspect materials and geometry ↗</a>
+<section id="work" aria-label="Work by level" hidden></section>
 <div id="summary" aria-label="Survey totals"></div>
 <p id="scope" role="status">Loading camera records…</p>
 <div id="rooms" hidden></div>
@@ -232,7 +237,7 @@ function sync(){
  const values={view,subject,open,page:page>1?page:null};
  for(const id of filters)if($(id).value)values[id]=$(id).value;
  if(values.sort==='completion')delete values.sort;
- window.history.replaceState(null,'',url(values));
+ try{window.history.replaceState(null,'',url(values))}catch{};
 }
 function image(path,alt,thumb=false){
  if(!/^previews\/[a-f0-9]{64}\.jpg$/.test(path))return null;
@@ -297,6 +302,7 @@ function textureSource(s){
  return s?.clay?'Clay':s?.textureLimit?'Capped preview · '+s.textureLimit+' px':s?.textureLimit===0?'Native source':'';
 }
 function galleryLink(key){
+ if(!window.available?.gallery)return '';
  const a=node('a','Full camera frame');
  a.href='stills.html#view='+encodeURIComponent(key);
  return a;
@@ -352,7 +358,7 @@ function inspect(row,r){
   for(const [k,v] of Object.entries(r.item.programme))cell.append(node('p',title(k)+' · '+pretty(v)));
   row.after(tr);return;
  }
- if(r.item.shell){
+ if(r.item.shell&&window.available?.rooms){
   const a=node('a','Explore room in 3D');a.href='./#room/'+encodeURIComponent(r.item.shell)+'/'+encodeURIComponent(r.camera);
   links.append(a);
  }
@@ -425,6 +431,32 @@ function draw(){
 }
 function change(){page=1;open=null;draw()}
 function turn(step){page+=step;open=null;draw();document.querySelector('.reveal')?.focus();$('note').scrollIntoView()}
+// The work register rates each task. Show its rows beside the camera evidence.
+async function workByLevel(){
+ const res=await fetch('work.json',{cache:'no-store'});
+ if(!res.ok)return;
+ const data=await res.json(),target=90;
+ if(data.schema!==1||!Array.isArray(data.items))return;
+ const levels=Object.entries(data.levels).map(([num,name])=>{
+  const items=data.items.filter(v=>String(v.level)===num);
+  return {num,name,items,met:items.filter(v=>(v.score??0)>=target).length};
+ });
+ const open=levels.reduce((a,b)=>b.items.length-b.met>a.items.length-a.met?b:a);
+ for(const {num,name,items,met} of levels){
+  const d=node('details'),line=node('summary'),list=node('ol');
+  d.open=open.num===num&&met<items.length;
+  line.append(node('b','Level '+num+' · '+name),' · '+met+' of '+items.length+' at '+target+'% · '+items.filter(v=>v.status==='active').length+' active');
+  for(const v of items.sort((a,b)=>names.compare(a.id,b.id))){
+   const row=node('li'),a=node('a',v.id);
+   a.href='work.html?item='+encodeURIComponent(v.id);
+   row.append(a,node('span',v.title+' · '+v.area),node('span',(v.score==null?'—':v.score+'%')+' · '+title(v.status),v.score>=target?'met':''));
+   list.append(row);
+  }
+  d.append(line,list);$('work').append(d);
+ }
+ $('work').hidden=false;
+}
+workByLevel().catch(error=>console.warn(error));
 async function start(){
  const res=await fetch('scrutiny.json',{cache:'no-store'});
  if(!res.ok)throw new Error('Register '+res.status);

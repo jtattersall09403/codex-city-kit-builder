@@ -6344,11 +6344,11 @@
     {
       "id": "L3-01",
       "level": 3,
-      "status": "paused",
+      "status": "active",
       "title": "Reconcile layout and distant silhouettes",
       "area": "Whole district",
-      "finding": "The oblique view shows regular roof bands, thin occupation by the central stair and spare wall edges.",
-      "next": "Compare all four compass views against the painting and 600 m map. Include a wider port view and a roof-height study.",
+      "finding": "Map, extents, hierarchy and the one castle road hold in all compass views. 24 of 49 lower-town ridges stand at 13.0 m and 46 are below the 13.79 m parapet, accepted by the owner. The Triumph stair has 9.6 % built on its west side. Six curtain lengths have under 5 % building behind them.",
+      "next": "Vary storeys on named row plots and wings with their rooms. Build beside the stair and behind curtain lengths 0, 1, 5, 7, 8 and 9. Replay src/macro.py and the compass cameras after the lanes merge. Compare with the painting if supplied.",
       "accept": "Fix contradictory views in one plan. Confirm heights, skyline, place extents and exactly one approach to Giovesse.",
       "requires": [
         "L2-02",
@@ -6357,7 +6357,9 @@
       ],
       "tested": true,
       "evidence": [
-        "Build 133 high views from the estuary and hillside."
+        "Build 133 high views from the estuary and hillside.",
+        "Build 87a59f1c compass, port and ground skyline renders with a twelve-row conflict table.",
+        "Ridge bands, frontage shares and curtain occupation measured by src/macro.py."
       ],
       "links": [
         {
@@ -6371,11 +6373,92 @@
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "From the south",
+          "href": "L3011fe2c6edb4ab.jpg"
+        },
+        {
+          "label": "Ground skylines",
+          "href": "L301077740675ab8.jpg"
+        },
+        {
+          "label": "Ridge heights",
+          "href": "L30120ab234b19ec.jpg"
         }
       ],
       "gates": [
         "map",
         "macro"
+      ],
+      "milestone": {
+        "reviewer": "Claude site review macro",
+        "score": 85,
+        "result": "stage review below the gate",
+        "majorOpen": false,
+        "measurement": "Anchors on the 600 m map: origin, South Watch and four of five gates at 0.00 m, east gate 10.0 m north of its map vertex by a recorded decision, castle pieces 1.97 m from the shifted pin. Road traces: east 0.95 m mean and 6.13 m max, south 0.36 and 8.26 m, the unused northern trace 17.96 and 34.23 m. Shore: 93.96 % of the square agrees with the painted land, 12,901 m2 of painted land is tidal flat. One approach to Giovesse: one crossing of a 60 m circle at (68.06, 62.35) on a 205.6 m way. Heights above water: parapet 13.79 m, 14 lanterns all 22.79 m, hill roofs 24.1 to 25.1 m, castle 38.0 m. 24 of 49 lower-town ridges are 13.0 m within 0.3 m, longest equal run 5, 46 of 49 are below the parapet. Built share 2 to 10 m beside the Triumph stair 9.6 % left and 30.6 % right against 62.9 % and 56.5 % on Quayside. 27.0 % of the 449.5 m band inside the curtain is built and six lengths are under 5 %. 11 unit tests on unseen arrangements.",
+        "comparison": "The compass painting and the UESP pages are not available (403). References were plan.json, land.py decisions, the Argonia place notes at 2ad3c04e, the build 133 high view and three generated studies kept apart as design aids. Thirteen LEVEL=1 textured renders of the current build were read: South, West, North, East, Port, a wider port view, four ground skylines from 330 m, Giovesse and Watch. Twelve conflicts are tabled with a decision and a falsifying camera: eight are settled in one plan with no contradictory geometry found, four stay open. The south study was matched cell by cell A1 to D3. Map, extents, the hierarchy castle over hill over towers and the single castle road hold in every view. From the ground only the wall, equal lanterns, mansion and courthouse show, which the owner accepts as intended. The studies are plainer than the model and are not a reason to simplify it. No geometry was changed, so the three findings of the row stand as measured.",
+        "remaining": "Break the 13.0 m band: storeys are set per row in streets.json and per wing in returns.json with matched rooms, so the street lane must raise or lower named plots and refit rooms. Build beside the Triumph stair, west side first. Occupy or justify curtain lengths 0, 1, 5, 7, 8 and 9. Raise built share on Blackwood Way inside the walls from 31.5 and 27.0 % to match the place note. Tone the Twyllbek ring. Replay this study after the lanes merge and compare with the painting if it is supplied. Refresh the high view from the saved pose.",
+        "scope": "cbae6b3f2ec8172780dae508d31df88f5aaeb079d20d0b5cd83786e658ee30cf",
+        "inputs": {
+          "src/macro.py": "1edf814841c4b8f234d7981ad88806ca0e6d79ab38d717b9ea2a38baf3278584",
+          "survey/plan.json": "3a1f1683ba43d442799b5a0c1d3992b18d86a54f8f197b050d1caf0f39ef06be",
+          "src/land.py": "4d1315dea3ff3bca378e388a383a4da4e466ce844bc978324c386b8a860efcc4",
+          "src/district.py": "1661f0627de50598fa3535c3a9a9e8c8d7315d25f5f0a307dcd701b234f736bf",
+          "src/cityblocks.py": "53a48441c9664f6eeacdf7aaadfb003f2b00e8a6aeb4410db2fd3bc498c23b97",
+          "plans/streets.json": "d183a41e188965336856777a3f2edb49a75912da4819f9de653b3f9e39813f26",
+          "plans/returns.json": "93488f44c9df603a221f6961da9c3a3eb2d9c47ea1a6214dfdd0cf28c1fb7a59"
+        },
+        "evidence": {
+          "Review/Physical/L3-01/21c41e1bc5d71a507427f8624fe2fe7be3840a3d45a19b174ccd71311a17ab74-macro.json": "21c41e1bc5d71a507427f8624fe2fe7be3840a3d45a19b174ccd71311a17ab74",
+          "Review/Physical/L3-01/91e8f7cc73c8bbb022e843375a1310fd2057def459a4df76c068ce4d6a5bd9f8-conflicts.json": "91e8f7cc73c8bbb022e843375a1310fd2057def459a4df76c068ce4d6a5bd9f8",
+          "Review/Physical/L3-01/1fe2c6edb4ab95f266808cec4afbbe4451ed0208bdda18359ef65f36a4d0525a-CompassSouth.jpg": "1fe2c6edb4ab95f266808cec4afbbe4451ed0208bdda18359ef65f36a4d0525a",
+          "Review/Physical/L3-01/6f8233fb7f6a4c4f66ec255e350d15048044fd5f3d49abb90fe36d1c740344bf-CompassWest.jpg": "6f8233fb7f6a4c4f66ec255e350d15048044fd5f3d49abb90fe36d1c740344bf",
+          "Review/Physical/L3-01/6af24322bf58a4332c08b1f8b824df1fbf0669f7ef751d29b29c4772c6f90a25-CompassNorth.jpg": "6af24322bf58a4332c08b1f8b824df1fbf0669f7ef751d29b29c4772c6f90a25",
+          "Review/Physical/L3-01/4007db76ced41581f87ab710297d160404da4df6b8e4da3a939159d08c581969-CompassEast.jpg": "4007db76ced41581f87ab710297d160404da4df6b8e4da3a939159d08c581969",
+          "Review/Physical/L3-01/c272f8712b6a1cb4e5f3487122a88d5ba7dd96ad68745cebea8c10ab7173e138-Port.jpg": "c272f8712b6a1cb4e5f3487122a88d5ba7dd96ad68745cebea8c10ab7173e138",
+          "Review/Physical/L3-01/96152ee3696ab9b02c3ae2f4c1e20956cb8049e8872e5484f72b113ce818d8dc-PortWide.jpg": "96152ee3696ab9b02c3ae2f4c1e20956cb8049e8872e5484f72b113ce818d8dc",
+          "Review/Physical/L3-01/077740675ab86cce45dc43c53909e7349da8f6b2dc22863cda71350b33ee0fd8-SkylineFour.jpg": "077740675ab86cce45dc43c53909e7349da8f6b2dc22863cda71350b33ee0fd8",
+          "Review/Physical/L3-01/20ab234b19ecdf124957ea932664713a518fac213597a3561fabbda65d5b059b-RidgePlan.jpg": "20ab234b19ecdf124957ea932664713a518fac213597a3561fabbda65d5b059b",
+          "Review/Physical/L3-01/0d7c8d9445ee055572cfb7b3aa4547bb0aed92ad4875fce080fecfd893bf60b9-Roofline.jpg": "0d7c8d9445ee055572cfb7b3aa4547bb0aed92ad4875fce080fecfd893bf60b9",
+          "Review/Physical/L3-01/52ebc6f3dfc0048aa475c7846fb87cd2cd99b7387480a5064b23e1b3d9169782-StudyContact.jpg": "52ebc6f3dfc0048aa475c7846fb87cd2cd99b7387480a5064b23e1b3d9169782"
+        }
+      },
+      "reviewReceipt": "19fcbc9233ba18bfbcb340b98807b6a3549280ac69373049abc342e425c90825",
+      "reviewHistory": [
+        {
+          "reviewer": "Claude site review macro",
+          "score": 85,
+          "result": "stage review below the gate",
+          "majorOpen": false,
+          "measurement": "Anchors on the 600 m map: origin, South Watch and four of five gates at 0.00 m, east gate 10.0 m north of its map vertex by a recorded decision, castle pieces 1.97 m from the shifted pin. Road traces: east 0.95 m mean and 6.13 m max, south 0.36 and 8.26 m, the unused northern trace 17.96 and 34.23 m. Shore: 93.96 % of the square agrees with the painted land, 12,901 m2 of painted land is tidal flat. One approach to Giovesse: one crossing of a 60 m circle at (68.06, 62.35) on a 205.6 m way. Heights above water: parapet 13.79 m, 14 lanterns all 22.79 m, hill roofs 24.1 to 25.1 m, castle 38.0 m. 24 of 49 lower-town ridges are 13.0 m within 0.3 m, longest equal run 5, 46 of 49 are below the parapet. Built share 2 to 10 m beside the Triumph stair 9.6 % left and 30.6 % right against 62.9 % and 56.5 % on Quayside. 27.0 % of the 449.5 m band inside the curtain is built and six lengths are under 5 %. 11 unit tests on unseen arrangements.",
+          "comparison": "The compass painting and the UESP pages are not available (403). References were plan.json, land.py decisions, the Argonia place notes at 2ad3c04e, the build 133 high view and three generated studies kept apart as design aids. Thirteen LEVEL=1 textured renders of the current build were read: South, West, North, East, Port, a wider port view, four ground skylines from 330 m, Giovesse and Watch. Twelve conflicts are tabled with a decision and a falsifying camera: eight are settled in one plan with no contradictory geometry found, four stay open. The south study was matched cell by cell A1 to D3. Map, extents, the hierarchy castle over hill over towers and the single castle road hold in every view. From the ground only the wall, equal lanterns, mansion and courthouse show. No geometry was changed, so the three findings of the row stand as measured.",
+          "remaining": "Break the 13.0 m band: storeys are set per row in streets.json and per wing in returns.json with matched rooms, so the street lane must raise or lower named plots and refit rooms. Build beside the Triumph stair, west side first. Occupy or justify curtain lengths 0, 1, 5, 7, 8 and 9. Raise built share on Blackwood Way inside the walls from 31.5 and 27.0 % to match the place note. Vary the 14 lantern heights or caps. Tone the Twyllbek ring. Replay this study after the lanes merge and compare with the painting if it is supplied. Refresh the high view from the saved pose.",
+          "scope": "dde3829a63fc7536ed132d72af2e03379ca67e6bf5cf82ca05ae115a1a13f28a",
+          "inputs": {
+            "src/macro.py": "1edf814841c4b8f234d7981ad88806ca0e6d79ab38d717b9ea2a38baf3278584",
+            "survey/plan.json": "3a1f1683ba43d442799b5a0c1d3992b18d86a54f8f197b050d1caf0f39ef06be",
+            "src/land.py": "4d1315dea3ff3bca378e388a383a4da4e466ce844bc978324c386b8a860efcc4",
+            "src/district.py": "1661f0627de50598fa3535c3a9a9e8c8d7315d25f5f0a307dcd701b234f736bf",
+            "src/cityblocks.py": "53a48441c9664f6eeacdf7aaadfb003f2b00e8a6aeb4410db2fd3bc498c23b97",
+            "plans/streets.json": "d183a41e188965336856777a3f2edb49a75912da4819f9de653b3f9e39813f26",
+            "plans/returns.json": "93488f44c9df603a221f6961da9c3a3eb2d9c47ea1a6214dfdd0cf28c1fb7a59"
+          },
+          "evidence": {
+            "Review/Physical/L3-01/21c41e1bc5d71a507427f8624fe2fe7be3840a3d45a19b174ccd71311a17ab74-macro.json": "21c41e1bc5d71a507427f8624fe2fe7be3840a3d45a19b174ccd71311a17ab74",
+            "Review/Physical/L3-01/603dbc8814fd35cd8c7aa341e24695f0e4028c34221516b82ce4702d705d6336-conflicts.json": "603dbc8814fd35cd8c7aa341e24695f0e4028c34221516b82ce4702d705d6336",
+            "Review/Physical/L3-01/1fe2c6edb4ab95f266808cec4afbbe4451ed0208bdda18359ef65f36a4d0525a-CompassSouth.jpg": "1fe2c6edb4ab95f266808cec4afbbe4451ed0208bdda18359ef65f36a4d0525a",
+            "Review/Physical/L3-01/6f8233fb7f6a4c4f66ec255e350d15048044fd5f3d49abb90fe36d1c740344bf-CompassWest.jpg": "6f8233fb7f6a4c4f66ec255e350d15048044fd5f3d49abb90fe36d1c740344bf",
+            "Review/Physical/L3-01/6af24322bf58a4332c08b1f8b824df1fbf0669f7ef751d29b29c4772c6f90a25-CompassNorth.jpg": "6af24322bf58a4332c08b1f8b824df1fbf0669f7ef751d29b29c4772c6f90a25",
+            "Review/Physical/L3-01/4007db76ced41581f87ab710297d160404da4df6b8e4da3a939159d08c581969-CompassEast.jpg": "4007db76ced41581f87ab710297d160404da4df6b8e4da3a939159d08c581969",
+            "Review/Physical/L3-01/c272f8712b6a1cb4e5f3487122a88d5ba7dd96ad68745cebea8c10ab7173e138-Port.jpg": "c272f8712b6a1cb4e5f3487122a88d5ba7dd96ad68745cebea8c10ab7173e138",
+            "Review/Physical/L3-01/96152ee3696ab9b02c3ae2f4c1e20956cb8049e8872e5484f72b113ce818d8dc-PortWide.jpg": "96152ee3696ab9b02c3ae2f4c1e20956cb8049e8872e5484f72b113ce818d8dc",
+            "Review/Physical/L3-01/077740675ab86cce45dc43c53909e7349da8f6b2dc22863cda71350b33ee0fd8-SkylineFour.jpg": "077740675ab86cce45dc43c53909e7349da8f6b2dc22863cda71350b33ee0fd8",
+            "Review/Physical/L3-01/20ab234b19ecdf124957ea932664713a518fac213597a3561fabbda65d5b059b-RidgePlan.jpg": "20ab234b19ecdf124957ea932664713a518fac213597a3561fabbda65d5b059b",
+            "Review/Physical/L3-01/0d7c8d9445ee055572cfb7b3aa4547bb0aed92ad4875fce080fecfd893bf60b9-Roofline.jpg": "0d7c8d9445ee055572cfb7b3aa4547bb0aed92ad4875fce080fecfd893bf60b9",
+            "Review/Physical/L3-01/52ebc6f3dfc0048aa475c7846fb87cd2cd99b7387480a5064b23e1b3d9169782-StudyContact.jpg": "52ebc6f3dfc0048aa475c7846fb87cd2cd99b7387480a5064b23e1b3d9169782"
+          }
+        }
       ]
     },
     {
@@ -6746,11 +6829,11 @@
     {
       "id": "L3-14",
       "level": 3,
-      "status": "paused",
+      "status": "active",
       "title": "Retest smithy, baths and company rooms",
       "area": "Current interior comparisons",
-      "finding": "The full smithy study exposes a light truss, bright wall, shallow barred bays and repeated flags.",
-      "next": "Compare all 12 tiles to fresh crops. Review grab heights, alcoves and clear floor for real equipment.",
+      "finding": "The smithy wicket stand and shallow barred stores are fixed at the kit. All 12 study tiles match fresh crops. Baths and Company house show no major defect.",
+      "next": "Check forge, grindstone, workbench and cooking pot against real game bounds. Add soot to the fireback if the game forge does not cover it.",
       "accept": "New and retained shots with matching geometry and lights pass every feature and clearance check.",
       "requires": [
         "L2-08",
@@ -6759,7 +6842,8 @@
       ],
       "tested": true,
       "evidence": [
-        "SmithyShop133 covers all twelve tiles. Further work remains."
+        "SmithyShop133 covers all twelve tiles. Further work remains.",
+        "Smithy strict route check clear after the wicket stand moved a full body off the counter top. Three barred stores are now 0.35 m pockets. 12 of 12 study tiles matched on the installed room."
       ],
       "links": [
         {
@@ -6769,18 +6853,59 @@
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "Smithy, six views",
+          "href": "L31468c35b5017b2.jpg"
+        },
+        {
+          "label": "Barred stores before and after",
+          "href": "L31464b65f90713e.jpg"
+        },
+        {
+          "label": "Bath inn",
+          "href": "L314e00a4812f35e.jpg"
         }
       ],
-      "gates": []
+      "gates": [],
+      "milestone": {
+        "reviewer": "Claude site review interiors",
+        "score": 90,
+        "result": "stage readiness",
+        "majorOpen": false,
+        "measurement": "roomcheck --strict: 61 of 61 shells clear on visible and collision meshes (base: SmithyShop failed body/Wicket by 0.26 mm at 0.92 m height). The wicket stand now sits 0.467 m beyond the edge of the 0.692 m counter top. Barred fuel stores: 3 pockets 1.166 m wide and 0.35 m deep through a 0.25 m inner leaf on a 0.15 m fire skin (before: bars 0.03 m in front of a slab). Smithy 500,008 visible and 9,172 collision triangles, enclosure 0 of 16,384 rays escaped per eye. Clearance 61 rooms, 317 reserved volumes clear at 3 mm base. Occupancy: smithy 5 reserved objects and 8 stations clear with both hands; bath inn 10 objects and 25 stations clear; Company house clear with the vault door open (closed, only the locked strongroom is unreachable). Hook rail at 1.72 m and shelf at 2.05 m clear the 1.57 m wheel and 1.46 m armour reserves.",
+        "comparison": "A fresh study of the smithy (arrangement and dressing only) was split into 12 tiles and each matched to a crop of six new 800 px renders of the installed room; all 12 have a matching feature. Before and after renders show the barred stores change from flat bars to dark recesses. The tie truss (0.269 by 0.321 m tie, post, struts, strap) reads as heavy as the study and was left alone. Bath inn (8 views) and Company house (11 views before, 3 after the fit) were read frame by frame: vaulted bath, pool beds, spouts, counter, cook hearth, guest stair and gallery; hall, counter, stair, strongroom with barred lunette. No major defect.",
+        "remaining": "No fixed hoist chain on the tie. Forge fireback is clean brick, no soot. The quench trough and bellows come with the game forge object. Plaster reads bright in the preview exposure; soot soiling is assigned but faint. Bath pool beds wait for game mud and steam. Company strongroom reserves one chest where the quest records say chests. Preview renders are 576 to 800 px at 10 to 16 samples. In-game light, forge and furniture markers unchecked.",
+        "scope": "0def35dc6cc9cecd8ee04b953785788a45504a16dce8cba78dfee5a6fab3fe7b",
+        "inputs": {
+          "src/smithy.py": "5806d6a74893ac77e773c4b48cf24ae0d28bf2ae94e8c3de8d7cafd2e4dff106",
+          "plans/smithy.json": "e1f97d59a2a6e0525644a3eb343580162c87b2dde5799e7ac69d801783c688c5",
+          "plans/baths.json": "b76fb143559710ef8a0ffdbb3303d313f060472341452be88a535b88c0ba173b",
+          "plans/homestead.json": "14dadcb75138ba9b4917cd3cd55af72e6b92ef2892ea951f17d4a542434b94e6",
+          "src/roomcheck.py": "45064945055c5f552d35f0ce19e1e3dee042b8d10807a99796e469b9020ef980"
+        },
+        "evidence": {
+          "Review/Physical/L3-14/698f6234ff49e60b1586f4bc47c488676f9668d5862163258e6d0f4590d63e48-roomcheck-installed.json": "698f6234ff49e60b1586f4bc47c488676f9668d5862163258e6d0f4590d63e48",
+          "Review/Physical/L3-14/28e4a7ffd406ae97bf51c978155f277771d03a10a20cb5f5f5f79c147fa0dc9d-smithy-tiles.json": "28e4a7ffd406ae97bf51c978155f277771d03a10a20cb5f5f5f79c147fa0dc9d",
+          "Review/Physical/L3-14/aacd843a6bca2dac2c4552b08a2725e9ec696d8f99a811266ec96d249848b9c7-occupancy.json": "aacd843a6bca2dac2c4552b08a2725e9ec696d8f99a811266ec96d249848b9c7",
+          "Review/Physical/L3-14/020235f62dcb44e6a223f8ca38c06e14ee0dc81fdaa764b669e47ddb4910170c-interiors-tests.log": "020235f62dcb44e6a223f8ca38c06e14ee0dc81fdaa764b669e47ddb4910170c",
+          "Review/Physical/L3-14/68c35b5017b2ecab4fbc72b13a3422e4ac0488c22212fb7bc79b5b14b492b9dc-SmithyViews.jpg": "68c35b5017b2ecab4fbc72b13a3422e4ac0488c22212fb7bc79b5b14b492b9dc",
+          "Review/Physical/L3-14/64b65f90713e250aabfe1ec008a7e0c4813af75aa4754c48473b0e3caedd8824-SmithyStores.jpg": "64b65f90713e250aabfe1ec008a7e0c4813af75aa4754c48473b0e3caedd8824",
+          "Review/Physical/L3-14/83674f92e8ac0cbb260f932c0e2ed27bc6be495f92602125808a171de3ee9811-SmithyCrops.jpg": "83674f92e8ac0cbb260f932c0e2ed27bc6be495f92602125808a171de3ee9811",
+          "Review/Physical/L3-14/e00a4812f35e805ac40cee169fa4b3161984b93730db8a1a0f99d999c96d327a-BathViews.jpg": "e00a4812f35e805ac40cee169fa4b3161984b93730db8a1a0f99d999c96d327a",
+          "Review/Physical/L3-14/11607863352815583518c072eac2b0ec6b73b193cf8268f7cfad8a11ddca5192-RoomPairs.jpg": "11607863352815583518c072eac2b0ec6b73b193cf8268f7cfad8a11ddca5192"
+        }
+      },
+      "reviewReceipt": "7f1316fcdc72f7c1efbec363999075e9607d04281dbfab2ed6da047f9ed1931e"
     },
     {
       "id": "L3-15",
       "level": 3,
-      "status": "paused",
+      "status": "active",
       "title": "Complete enclosed interiors and daylight",
       "area": "All 61 shells",
-      "finding": "There are 25 opening records needing review beyond the paired windows.",
-      "next": "Check four exterior matches, six wells and fifteen screens. Revisit all functional rooms, cabins and return markers.",
+      "finding": "All 61 shells pass route, clearance and occupancy checks. 75 of 78 doors pass from both sides. 19 of 25 unpaired openings carry a measured light decision.",
+      "next": "Settle the three Giovesse hut sills and six gaol wells with the Giovesse work. Render the remaining camera stations when the machine is free.",
       "accept": "All 343 interior camera stations reviewed with current evidence, appropriate fixed fittings and game-light instructions.",
       "requires": [
         "L2-08",
@@ -6790,7 +6915,8 @@
       ],
       "tested": true,
       "evidence": [
-        "545 paired openings of 570. 61 rooms and 17 galleries checked for stale ordinals."
+        "545 paired openings of 570. 61 rooms and 17 galleries checked for stale ordinals.",
+        "545 of 570 openings paired, 19 decided, 6 gaol wells open. 75 of 78 doors clear from both sides. 20 homes carry their tested fits."
       ],
       "links": [
         {
@@ -6800,11 +6926,54 @@
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "Ruction Ring descent",
+          "href": "L315cbf109bd0be1.jpg"
+        },
+        {
+          "label": "Arrival and return sample",
+          "href": "L315116078633528.jpg"
+        },
+        {
+          "label": "Civic arrivals",
+          "href": "L315030f0a2a95fe.jpg"
         }
       ],
       "gates": [
         "interiors"
-      ]
+      ],
+      "milestone": {
+        "reviewer": "Claude site review interiors",
+        "score": 88,
+        "result": "stage readiness",
+        "majorOpen": false,
+        "measurement": "61 shells rebuilt and installed. roomcheck --strict 61 of 61 clear. Clearance 61 rooms, 317 volumes clear. Occupancy with the reviewed states: 54 shells clear as built and 7 clear in their reviewed state (gates open, vault door open, seat stands, duel origin, cabin scale); before, 27 needed review, 20 of them homes now carrying their tested fits. New door audit of 78 doors (57 leaves, 4 hatches, 17 gallery casements), swept from 2.25 m outside to the leaf and from the arrival back to it: 75 clear; arrival 0.75 to 1.13 m inside each leaf, facing in, within 0.12 m of the sill. Three Giovesse hut doors fail the street side only: the ground drops 0.52 m within 1.4 m of the sill. Daylight: 570 openings, 545 paired (2 former ambiguous cabin records were one pane behind a face sheet), 19 of the other 25 decided with a measured basis (4 Ruction shafts, 12 diffuse screens, 3 disabled), 6 gaol wells undecided. Ruction Ring: 29 risers of 0.18 m down 5.22 m, west and east ring routes both clear.",
+        "comparison": "About 75 real room views read frame by frame on this build: full camera sets for smithy, bath inn, Company house and the Ruction Ring, and arrival and return pairs for a sample of each room type (row houses, reed lodge, Giovesse hut, store, temple, council hall, courthouse, jail). Every sampled arrival faces into the room and every return view shows the door. The Ruction descent shows the pit over the landing rail before the ring, the fixer sits behind a barred screen with no sign. Quest records were read and each promise listed as met or open. By instruction the remaining shells rest on the measured audits, not on renders.",
+        "remaining": "About 270 of 343 registered camera stations have no fresh render. Three Giovesse hut sills and six gaol wells belong to the Giovesse lane. Outshut 1 east and Outshut 2 west screens face each other 0.08 m apart and Outshut 1 west meets the scarp at 0.04 m. The four Ruction quarry lights have no grating in West arena yard. Game lights, load-door pairs, final navmesh, leaf and gate swings and follower recovery are unchecked.",
+        "scope": "69281e52946af7d06a88bb739c259672c66c825319112133924217fecb5187fb",
+        "inputs": {
+          "src/door_pairs.py": "8e7e92db54bdba8a57c92fdd90de624da232b75cc33324d651c7dede28b6d358",
+          "src/daylight.py": "823d43b23fab716ce4e2d0bf849ceda13803c57d1dab526fd069fb0c4408a3f9",
+          "plans/daylight-decisions.json": "cdc7b9256a7a04e9fd7ac892eb4f2c23b950851148172f360b706cde6d685a0e",
+          "plans/occupancy-states.json": "79ba80507e29914e3ab1c9f7a38510c5f0d253d5a6befcd7d1a7c7b716dc6891",
+          "plans/homestead.json": "14dadcb75138ba9b4917cd3cd55af72e6b92ef2892ea951f17d4a542434b94e6",
+          "plans/interiors.json": "a285fddce2ded63a56f1bb5d601e8913df13baeca0d6edc794e1b5aef3e30a8b",
+          "src/roomset.py": "c505b8493024131609875813f37102a723b380ded4a193c63ed095a6464221f3"
+        },
+        "evidence": {
+          "Review/Physical/L3-15/46fe921231f2db580999d605c929c96520fbbd2b272835e6f6e81328348e81dc-door-pairs.json": "46fe921231f2db580999d605c929c96520fbbd2b272835e6f6e81328348e81dc",
+          "Review/Physical/L3-15/194b7be041e430f852ff2c1b76763a6c2162201c8cb821785cfc064c603c0718-daylight-review.json": "194b7be041e430f852ff2c1b76763a6c2162201c8cb821785cfc064c603c0718",
+          "Review/Physical/L3-15/aacd843a6bca2dac2c4552b08a2725e9ec696d8f99a811266ec96d249848b9c7-occupancy.json": "aacd843a6bca2dac2c4552b08a2725e9ec696d8f99a811266ec96d249848b9c7",
+          "Review/Physical/L3-15/698f6234ff49e60b1586f4bc47c488676f9668d5862163258e6d0f4590d63e48-roomcheck-installed.json": "698f6234ff49e60b1586f4bc47c488676f9668d5862163258e6d0f4590d63e48",
+          "Review/Physical/L3-15/5145c525b96d1d8c3e6543ed8b27fc2b51d62a6ce41f72ce8d86962e6997718a-clearance.json": "5145c525b96d1d8c3e6543ed8b27fc2b51d62a6ce41f72ce8d86962e6997718a",
+          "Review/Physical/L3-15/471c57fb8e3a5a81de7aad131b4bc8ff4e734255c2207a39e359d8f4bcf521be-ruction-promises.md": "471c57fb8e3a5a81de7aad131b4bc8ff4e734255c2207a39e359d8f4bcf521be",
+          "Review/Physical/L3-15/cbf109bd0be1b797e485b4356739548ff36b7d978e96444c92dfceabd4bc228e-RuctionViews.jpg": "cbf109bd0be1b797e485b4356739548ff36b7d978e96444c92dfceabd4bc228e",
+          "Review/Physical/L3-15/11607863352815583518c072eac2b0ec6b73b193cf8268f7cfad8a11ddca5192-RoomPairs.jpg": "11607863352815583518c072eac2b0ec6b73b193cf8268f7cfad8a11ddca5192",
+          "Review/Physical/L3-15/030f0a2a95fe0e9b7cfeb64a183b5f3aa044bb77cb4e858da05184aa1424bc12-CivicArrivals.jpg": "030f0a2a95fe0e9b7cfeb64a183b5f3aa044bb77cb4e858da05184aa1424bc12"
+        }
+      },
+      "reviewReceipt": "90ea5e47e82639498a1503809e050dd311e0b5597f45ffd95a8d53a5e6df26f6"
     },
     {
       "id": "L3-16",
@@ -6841,18 +7010,19 @@
     {
       "id": "L3-17",
       "level": 3,
-      "status": "paused",
+      "status": "active",
       "title": "Check browser detail and memory",
       "area": "Explorer",
-      "finding": "Some cold texture plans leave room detail one mip below the warm-load plan.",
-      "next": "Test corrected map-width budgeting, motion LOD, lighting, dirt control and deep links on mobile and desktop.",
+      "finding": "Cold and warm map plans agree on desktop and phone. Desktop rooms hold 22 of 54 maps one mip under the resolved width at the 448 MiB budget. Portrait phones show a hard horizon line.",
+      "next": "Accepted at the stage gate by the owner. Refresh the hosted explorer and register from the integrated build.",
       "accept": "No missing textures, unnecessary detail loss or stale previews under measured budgets.",
       "requires": [
         "L1-12"
       ],
       "tested": true,
       "evidence": [
-        "Browser lighting and 61 room grids tested. Candidate map budget matches 64 warm plans."
+        "Browser lighting and 61 room grids tested. Candidate map budget matches 64 warm plans.",
+        "Real-browser probe on desktop and phone: five pages, deep links, rooms, cold against warm plans, and dirt, light and orbit undo all pass. Gallery link now needs its catalogue."
       ],
       "links": [
         {
@@ -6862,11 +7032,50 @@
         {
           "label": "Field register",
           "href": "inspection.html"
+        },
+        {
+          "label": "Smithy room, desktop",
+          "href": "L317dd6e5708a5b5.jpg"
+        },
+        {
+          "label": "Rooms and close-up, phone",
+          "href": "L317c03ab65e2fcf.jpg"
+        },
+        {
+          "label": "Portrait horizon",
+          "href": "L31725c749ec9ec3.jpg"
         }
       ],
       "gates": [
         "atlas"
-      ]
+      ],
+      "milestone": {
+        "reviewer": "Claude site review explorer",
+        "score": 90,
+        "result": "stage readiness",
+        "majorOpen": false,
+        "measurement": "Headless Chromium (software GL), other hosts blocked, 1440x900 desktop and Pixel 7 phone, local atlas. All five pages plus deep links: 0 console faults, 0 failed requests and 0 missing or short maps in the final runs. Cold load equals the settled warm plan for #FishBed, #room/SmithyShop/Shop and #room/Home20/Hearth over two warm rounds on both devices (0 maps lower either way). Map memory 447/448 MiB desktop and 223/224 MiB phone at the close-up and in rooms; 128 MiB at the overview. Geometry 88/192 MiB desktop, 80/80 MiB phone with 2 pieces at distant detail at #FishBed. Dirt off/1x/2x, light, orbit and view return each change the frame and each undo returns the identical frame and plan on desktop (#room/SmithyShop/Shop, #Huddle) and phone (#FishBed, #room/SmithyShop/Shop). Budget-held maps on desktop: 20 of 109 at #FishBed and 22 of 54 in the smithy (20 one mip, 2 two mips under the resolved width), 0 at #Huddle. Register 5,971 records, interior filter 343, work 59 rows, L3-17 opens by link.",
+        "comparison": "Cold sessions compared with two warm revisits in one session per device; frames compared by hash before and after each control. The recorded one-mip room shortfall is not a cold/warm difference: it is the same in both and comes from the 448 MiB budget. The explorer offered a Gallery link with no still catalogue behind it; fixed in viewer_manifest.py and tested. Images show the smithy room, Giovesse huts and Fish Court close-up on desktop, two rooms and the close-up on phone, and the phone pages.",
+        "remaining": "Owner decision, 18 December 2026: the portrait horizon line and software-GL-only testing are accepted, because the explorer water and sky are stand-ins for the game. No change to fog or sky. A hardware GPU and phone pass belongs to the main project.",
+        "scope": "479ebe6505f7011e52b45513bf6b6a526f65a1b16e2eedf833d74adf196b0b8d",
+        "inputs": {
+          "atlas/texture-stream.js": "9404d727da72a7072461e0ea17d1fe4e407b345f8882da740990ff4e28ac9cc9",
+          "atlas/geometry-stream.js": "b8e3dab80807e391e88e8809517d6ea9e9f7c6a380ce6220e8e3a7499b7de79a",
+          "atlas/main.js": "b31bf215126c9e031730d3187e4408097a0ffc4c11fb0ee8b31be8f45384c038",
+          "atlas/room-explorer.js": "2fa8629c65eb4b08012a516c3a1a217ef80d3c6022cbb94cabe937450e1fa7bf",
+          "src/viewer_manifest.py": "d6858225aeeef7c1db55e8ed1632358c6bf01d14be39547b583eede7f78eba18"
+        },
+        "evidence": {
+          "Review/Physical/L3-17/225816ce929f2f8a983687988ad8b97b29efa2ec9f58e168ad327590c88483d1-l3-17-browser-measurements.json": "225816ce929f2f8a983687988ad8b97b29efa2ec9f58e168ad327590c88483d1",
+          "Review/Physical/L3-17/dd6e5708a5b5e77421e4f5c5d2c3658cf3876e7267552cd42de7b3c7d834d7e8-l3-17-desktop-room-smithy.jpg": "dd6e5708a5b5e77421e4f5c5d2c3658cf3876e7267552cd42de7b3c7d834d7e8",
+          "Review/Physical/L3-17/7a1ff7c4fddc76a42a3c3354663cb4c7a2a7bd26dd0a5fdf875172af556195cd-l3-17-desktop-huddle.jpg": "7a1ff7c4fddc76a42a3c3354663cb4c7a2a7bd26dd0a5fdf875172af556195cd",
+          "Review/Physical/L3-17/dd7c82519ad24c1f74c7793e8654b56316dcc0d1b04af1fae05082807aef5215-l3-17-desktop-fishbed.jpg": "dd7c82519ad24c1f74c7793e8654b56316dcc0d1b04af1fae05082807aef5215",
+          "Review/Physical/L3-17/c03ab65e2fcfad1d53d40dd98ec8aed35826d00ed997ce3a21608083d554baf7-l3-17-phone-rooms.jpg": "c03ab65e2fcfad1d53d40dd98ec8aed35826d00ed997ce3a21608083d554baf7",
+          "Review/Physical/L3-17/d2e86061b121a02abbf89ccd56e393536b5e02466fc6aa83e7cbed3c1760d91a-l3-17-phone-pages.jpg": "d2e86061b121a02abbf89ccd56e393536b5e02466fc6aa83e7cbed3c1760d91a",
+          "Review/Physical/L3-17/25c749ec9ec337d7941a9fea35f7a60d2d28ec65dbae22619b40a7d0e5ef66b6-l3-17-phone-south-horizon.jpg": "25c749ec9ec337d7941a9fea35f7a60d2d28ec65dbae22619b40a7d0e5ef66b6"
+        }
+      },
+      "reviewReceipt": "dde0fc76a600886fa23423cd15b721e7bed186283b0776620d90c1d765efa7a8"
     },
     {
       "id": "L3-18",
