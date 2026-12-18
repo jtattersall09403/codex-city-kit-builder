@@ -1,6 +1,13 @@
 """A raised bailey on an older battered podium. Independent fabric at the reed eaves."""
 from fabric import *
-from keep_parts import base, hacked_arms, portal, register_parts, wing_wall, flanks, gate, spoiled_base, stripped, ruined_dais
+from keep_parts import base, hacked_arms, portal, register_parts, wing_wall, flanks as wings, forework, gate, spoiled_base, stripped, ruined_dais
+def flanks(A):
+ # The gate stair climbs in a cleft of the podium. Both flank walls are first
+ # work at podium height, with stepped broken tops and tall pier stumps at
+ # the stair foot. The later lean-to backs onto the west flank. The east
+ # parapet went down the mound.
+ forework(A,9.6,4.8,('RuinScarp','RuinBreach'),('RuinRake','RuinFall'))
+ A('RuinScree',4.62,2.31,-.099,-pi/2)
 def build(A,lib):
  register_parts(lib,alternate=False)
  # South-west, south-east, north-west and north-east lost different

@@ -1,6 +1,6 @@
 # Giovesse research index
 
-The exterior phase reserves the hatch. Fix the descent to the surveyed hatch and recheck it whenever the exterior changes. Retain the tower and its gaol history from the Kotherra dossier. The underground rooms are a new interpretation. Keep the tower cell and an underground route legible as different places. Inspect the return approach from below before fixing a teleport marker.
+The exterior phase reserves the hatch. Fix the descent to the surveyed hatch and recheck it whenever the exterior changes. Retain the tower as built and the gaol history from the Kotherra dossier. The underground rooms are a new interpretation. Tavia's cell and the gaoler's chest are in the gaol, east of the inspection hall. The tower is an exterior only. Inspect the return approach from below before fixing a teleport marker.
 
 ## Sources and design implications
 
