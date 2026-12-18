@@ -1,4 +1,8 @@
-"""Export a game-profile new-site build and optional independent rooms into a fresh folder."""
+"""Export a game-profile new-site build and optional independent rooms into a fresh folder.
+
+The exterior is packed by pack.py's policy and read back against the modular
+meshes before anything is kept. --modular keeps one mesh per piece for editing.
+"""
 import argparse
 from collections import Counter
 from hashlib import sha256
@@ -57,7 +61,8 @@ def atlas_data(directory, expected):
                 digest.update(chunk)
         hashes[path.name] = local.hexdigest()
     revision = digest.hexdigest()
-    check((hashes if isinstance(expected, dict) else revision) == expected, 'Stale atlas', directory)
+    # A packed copy is written and read in one call, so it has no recorded digest.
+    check(expected is None or (hashes if isinstance(expected, dict) else revision) == expected, 'Stale atlas', directory)
     city = load(paths[0])
     for name in city['pieces']:
         key(name)
@@ -268,6 +273,73 @@ def emit(directory, expected, output, writer, namespace, origin, shell=None, *, 
                 reservations=props, textures=sorted(textures), entryClearance=clearance)
 
 
+class Emitted:
+    """One emitted cell in the shape packcheck.verify compares."""
+    def __init__(self, city, group, root):
+        self.lib, self.rows, self.root, self.csv = city['pieces'], city['layout'], root, {}
+        self.refs = {r['ordinal']: {k: r[k] for k in ('mesh', 'type', 'slot', 'position', 'yaw', 'scale', 'section')}
+                     for r in group['refs']}
+
+    def sockets(self, i):
+        import packcheck
+        return packcheck.Site.sockets(self, i)
+
+
+def pack_exterior(source, exterior, output, writer, namespace, origin, paths, policy=None):
+    """Replace the modular exterior with verified groups. Addresses of independent stock and sockets stay."""
+    import consolidate, pack, packcheck
+    rules = pack.policy(source/'plans/pack.json' if policy is None else policy)
+    site, groups, views, trace, result = pack.survey(source, origin[:2], rules)
+    check(not result['fails'], 'Packing gate', result['fails'])
+    summary = {k: result[k] for k in ('policy', 'modular', 'packed', 'groups', 'cameras', 'lights', 'metrics')}
+    if not any(len(g) > 1 for g in groups):
+        return dict(exterior, packing=dict(summary, readback=None))
+    with TemporaryDirectory(dir=output.parent) as work:
+        trial = Path(work)/'site'
+        consolidate.run(trial, origin[:2], rules['limit'], rules['span'], separate=rules['separate'],
+                        motifs=trace['motifs'], groups=groups, source=source)
+        meshes = Path(work)/'meshes'
+        packed = emit(trial, None, meshes, writer, namespace, origin, paths=paths)
+        before = Emitted(dict(pieces=site.lib, layout=site.rows), exterior, output)
+        after = Emitted(load(trial/'atlas/city.json'), packed, meshes)
+        try:
+            verified = packcheck.verify(before, after, groups, list(origin[:2]))
+        except AssertionError as error:
+            raise ValueError('Packed exterior differs from the modular meshes', *error.args) from error
+        old = {r['ordinal']: r for r in exterior['refs']}
+        refs = []
+        owner = {}
+        for ref in packed['refs']:
+            group = groups[ref['ordinal']]
+            if len(group) == 1:
+                kept = old[group[0]]
+                check(packed['models'][ref['mesh']]['sha256'] == exterior['models'][kept['mesh']]['sha256'],
+                      'Independent mesh changed', kept['address'])
+                refs.append(kept)
+                continue
+            members = [old[i] for i in group]
+            ref.update(members=[m['address'] for m in members], ordinal=group[0])
+            for m in members:
+                owner[m['id']] = ref['id']
+            refs.append(ref)
+        # verify() has compared every merged socket pose. Unmerged rows are identical.
+        check(Counter(s['label'] for s in exterior['sockets']) == Counter(s['label'] for s in packed['sockets']),
+              'Socket lost')
+        check([{**r, 'placement': 0} for r in exterior['reservations']] ==
+              [{**r, 'placement': 0} for r in packed['reservations']], 'Reservation changed')
+        sockets = [dict(s, owner=owner.get(s['owner'], s['owner'])) for s in exterior['sockets']]
+        spans = load(trial/'atlas/city.json')['pieces']
+        for model in packed['models'].values():
+            if spans[model['piece']].get('mergedStatic'):
+                model['spans'] = [[m, 0, n] for m, _, n in spans[model['piece']][str(model['lod'])]]
+        for name in exterior['models']:
+            (output/(name + '.nif')).unlink()
+        for name in packed['models']:
+            (meshes/(name + '.nif')).rename(output/(name + '.nif'))
+    return dict(packed, refs=refs, sockets=sockets, reservations=exterior['reservations'],
+                revision=exterior['revision'], packing=dict(summary, readback=verified))
+
+
 def links_for(exterior, interior, record, house):
     outside = {ref['ordinal']: ref for ref in exterior['refs']}
     inside = {ref['ordinal']: ref for ref in interior['refs']}
@@ -299,7 +371,7 @@ def links_for(exterior, interior, record, house):
     return links
 
 
-def build(source, root, writer, namespace, origin):
+def build(source, root, writer, namespace, origin, *, modular=False, policy=None):
     check(__debug__, 'Python optimization disables NIF checks')
     reservations.identity('', namespace)
     check(len(origin) == 3 and np.isfinite(origin).all(), 'Invalid origin')
@@ -323,6 +395,9 @@ def build(source, root, writer, namespace, origin):
     exterior = emit(source, site['geometrySHA256'], output, writer, namespace, origin,
                     paths=door_routes(site), fabrication=site['fabrication'])
     check_frames(exterior)
+    if not modular:
+        exterior = pack_exterior(source, exterior, output, writer, namespace, origin, door_routes(site), policy)
+        check_frames(exterior)
     entries = {r['address']: r for r in exterior['refs'] if r['slot'] == 'entry'}
     check(len(entries) == len(site['houses']), 'Wrong exterior loading door count')
     for host, house in site['houses'].items():
@@ -369,7 +444,7 @@ def build(source, root, writer, namespace, origin):
                 status='Geometry trial. DDS, game records, teleport, navmesh and animation checks pending.')
 
 
-def transfer(source, destination, writer, namespace, origin):
+def transfer(source, destination, writer, namespace, origin, *, modular=False, policy=None):
     source = Path(source).resolve()
     destination = Path(destination).absolute()
     if destination.exists() or destination.is_symlink():
@@ -378,7 +453,7 @@ def transfer(source, destination, writer, namespace, origin):
     destination.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=destination.parent) as work:
         root = Path(work)/'bundle'
-        report = build(source, root, Path(writer).resolve(), namespace, origin)
+        report = build(source, root, Path(writer).resolve(), namespace, origin, modular=modular, policy=policy)
         (root/'transfer.json').write_text(json.dumps(report, indent=1, allow_nan=False) + '\n')
         root.rename(destination)
     return report
@@ -391,9 +466,12 @@ if __name__ == '__main__':
     parser.add_argument('--namespace', required=True)
     parser.add_argument('--writer', type=Path, default=os.getenv('NIF_WRITER'))
     parser.add_argument('--origin', nargs=3, type=float, default=[0, 0, 0], help='Exterior XYZ in game units')
+    parser.add_argument('--modular', action='store_true', help='Keep one mesh per piece for editing. Skip packing')
+    parser.add_argument('--policy', type=Path, help='Packing policy file. Defaults to plans/pack.json in the site, then the kit')
     args = parser.parse_args()
     if not args.writer:
         parser.error('Set --writer or NIF_WRITER')
-    result = transfer(args.source, args.output, args.writer, args.namespace, args.origin)
+    result = transfer(args.source, args.output, args.writer, args.namespace, args.origin,
+                      modular=args.modular, policy=args.policy)
     print(len(result['cells']), 'cell groups,', len(result['links']), 'door pairs,',
           sum(len(c['models']) for c in result['cells']), 'NIFs')

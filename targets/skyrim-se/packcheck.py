@@ -1,4 +1,8 @@
-"""Compare two actual SSE exports. Run at the original city root after consolidate.py --export."""
+"""Compare two actual SSE exports. Run at the original city root after consolidate.py --export.
+
+pack.py runs this for every transfer. --meshes names the modular mesh folder
+when export.py wrote it outside Data, as the transfer staging does.
+"""
 from collections import Counter, defaultdict
 from functools import lru_cache
 from pathlib import Path
@@ -13,13 +17,13 @@ def load(path):
  return json.loads(path.read_text())
 
 class Site:
- def __init__(self,path):
+ def __init__(self,path,root=None):
   self.path=path
   src=load(path/'atlas/city.json')
   self.lib=src['pieces'];self.rows=src['layout']
   refs=load(path/'survey/placements.json')
   self.refs={i:r for i,r in zip((j for j,t in enumerate(self.rows) if t[0] not in LAND),refs,strict=True)}
-  self.root=path/'Data/meshes/Argonia/Gideon'
+  self.root=Path(root) if root else path/'Data/meshes/Argonia/Gideon'
   with (path/'Review/readback.csv').open() as f:self.csv={r['mesh']:r for r in csv.DictReader(f)}
   for i,r in self.refs.items():
    k,x,y,z,a,g,*s=self.rows[i]
@@ -189,8 +193,8 @@ def compare(a,b,cameras,origin):
              moreTriangles=sum(r[-2]>0 for r in rows),
              scope='Conservative 4:3 frustum, 5x5 cells touching bounds and all distant source geometry. Excludes occlusion, fade, batching, actors, terrain, shadows, shader passes and engine timing.')
 
-def run(out,cameras):
- a=Site(Path('.'));b=Site(out)
+def run(out,cameras,root=None):
+ a=Site(Path('.'),root);b=Site(out)
  settings=load(out/'Review/packing.json')
  before,after=a.report(),b.report()
  for key in ('boxes','sockets','triangles0','triangles1'):assert before[key]==after[key]
@@ -203,12 +207,14 @@ def run(out,cameras):
  if cameras is not None:result['frustum']=compare(a,b,cameras,anchor)
  (out/'Review/packcheck.json').write_text(json.dumps(result,indent=2))
  print(json.dumps(result,indent=2))
+ return result
 
 if __name__=='__main__':
  cli=argparse.ArgumentParser(description=__doc__)
  cli.add_argument('output',type=Path)
  cli.add_argument('--camera-dir',type=Path,help='directory with views.json and optional checks.json (defaults to packed survey)')
  cli.add_argument('--no-views',action='store_true',help='verify SSE output only')
+ cli.add_argument('--meshes',type=Path,help='modular mesh folder, when not Data/meshes/Argonia/Gideon')
  args=cli.parse_args()
  if not __debug__:raise RuntimeError('verification requires Python assertions')
- run(args.output,None if args.no_views else args.camera_dir or args.output/'survey')
+ run(args.output,None if args.no_views else args.camera_dir or args.output/'survey',args.meshes)

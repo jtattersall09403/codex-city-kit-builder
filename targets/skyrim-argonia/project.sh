@@ -21,11 +21,18 @@ python "$root"/src/berths.py
 python "$root"/src/waterline.py
 python "$root"/src/navigate.py
 python "$root"/src/export.py
+if [[ "${PACK:-1}" != 0 ]]; then
+  # Cells follow the project anchor, so this registration is packed and read back on its own.
+  anchor=$(python -c "import stage;print(*stage.anchor('gideon')[:2])")
+  python "$root"/src/pack.py packed --anchor $anchor --cameras "$root/survey" --adopt
+  rm -r packed
+fi
 python "$root"/src/stage.py ProjectDraft
 cp -R Review ProjectDraft/
 # stage.py writes reservations.json in world units with the original survey markers embedded.
 test -f ProjectDraft/reservations.json
 cp survey/{placements,district,walks,fleet,spaces,blocks,arena}.json ProjectDraft/
+if test -f survey/groups.json; then cp survey/groups.json ProjectDraft/; fi
 mkdir -p ProjectDraft/Data
 mv Data/meshes ProjectDraft/Data/
 cp -R "$root"/Data/textures ProjectDraft/Data/

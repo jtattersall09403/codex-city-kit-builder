@@ -15,6 +15,7 @@ python src/navigate.py
 python src/register_review.py
 python src/sight.py
 python src/budget.py
+python src/pack.py --check
 python src/scrutiny.py
 python src/grain.py
 python src/grain.py --far

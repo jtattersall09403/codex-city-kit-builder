@@ -1,0 +1,196 @@
+"""Automatic packing stage on a small quay the city never builds. No SDK, project or city needed."""
+from itertools import product
+from pathlib import Path
+import json,os,subprocess,sys,tempfile,types,unittest
+from unittest.mock import patch
+import numpy as np
+
+ROOT=Path(__file__).resolve().parents[1]
+for folder in ('kits/materials','review','targets/skyrim-se'):
+    sys.path.append(str(ROOT/folder))
+import consolidate,pack
+
+def box(size):
+    # Twelve triangles with eight floats a corner, as the atlas stores them.
+    c=np.array(list(product((-.5,.5),repeat=3)))*size
+    faces=[(0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)]
+    tri=[c[i] for a,b,d,e in faces for i in (a,b,d,a,d,e)]
+    return np.hstack([tri,np.tile([0,0,1,0,0],(36,1))]).astype('<f4')
+
+def site(folder,rows,sockets=None):
+    stock={'Bollard':('basalt',[.4,.4,1]),'Kerb':('stone',[2,.3,.3]),'Plank':('oak',[2,.3,.1]),
+           'Leaf':('oak',[1,.1,2]),'WallLamp':('iron',[.2,.2,.4])}
+    pieces={};data=[b'',b'']
+    for name,(material,size) in stock.items():
+        pieces[name]={'hulls':[[0,0,0,*size,1,0,0,0,1,0,0,0,1]],'sockets':(sockets or {}).get(name,[])}
+        for level in (0,1):
+            pieces[name][str(level)]=[[material,len(data[level]),36]]
+            data[level]+=box(size).tobytes()
+    for part in ('atlas','survey','Review'):(folder/part).mkdir(parents=True)
+    (folder/'atlas/city.json').write_text(json.dumps(dict(pieces=pieces,layout=rows,surfaces={})))
+    for level in (0,1):(folder/f'atlas/city{level}.bin').write_bytes(data[level])
+    return folder
+
+def quay(angle=.3):
+    # A skewed run of kerbs and planks that crosses a cell edge, with a door and a lamp on it.
+    c,s=np.cos(angle),np.sin(angle)
+    rows=[[k,float(54+i*c*2.1),float(3+i*s*2.1),0,angle,'Quay',1,1,1] for i in range(6) for k in ('Kerb','Plank')]
+    rows+=[['Leaf',55,3.4,0,angle,'Quay',1,1,1],['WallLamp',55.5,3.6,2,angle,'Quay',1,1,1],
+           ['Bollard',56,2,0,0,'Quay',1,1,1],['Bollard',57,2,0,0,'Quay',1,1,1]]
+    return rows
+
+class Packing(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory()
+        self.root=site(Path(self.temp.name)/'site',quay(),{'WallLamp':[['light',0,-.3,0,0]]})
+        self.addCleanup(self.temp.cleanup)
+
+    def survey(self,**changes):
+        policy=pack.policy(self.root/'plans/pack.json')
+        policy.update(changes)
+        return pack.survey(self.root,[0,0],policy)
+
+    def test_default_policy_and_overrides(self):
+        self.assertEqual(pack.policy(self.root/'plans/pack.json'),pack.DEFAULT)
+        (self.root/'plans').mkdir()
+        (self.root/'plans/pack.json').write_text(json.dumps(dict(span=4,view=dict(shapes=[0,0]))))
+        policy=pack.policy(self.root/'plans/pack.json')
+        self.assertEqual((policy['span'],policy['limit'],policy['view']),
+                         (4,pack.DEFAULT['limit'],dict(pack.DEFAULT['view'],shapes=[0,0])))
+        (self.root/'plans/pack.json').write_text('{"spam": 1}')
+        with self.assertRaisesRegex(ValueError,'Unknown'):pack.policy(self.root/'plans/pack.json')
+
+    def test_grouping_is_deterministic_and_safe(self):
+        _,groups,views,_,result=self.survey()
+        self.assertEqual(groups,self.survey()[1])
+        merged=[g for g in groups if len(g)>1]
+        self.assertTrue(merged and not result['fails'],result['fails'])
+        rows=quay()
+        self.assertEqual(sorted(i for g in groups for i in g),list(range(len(rows))))
+        for g in merged:
+            self.assertFalse({rows[i][0] for i in g}&{'Leaf','WallLamp'})
+            # 4096 units is 58.51 m, so the run crosses the edge between its second and third pair.
+            self.assertEqual(len({consolidate.cell(rows[i],[0,0]) for i in g}),1)
+        self.assertGreater(len({consolidate.cell(r,[0,0]) for r in rows}),1)
+        self.assertLess(result['packed']['nearShapes'],result['modular']['nearShapes'])
+        self.assertEqual(result['packed']['nearTriangles'],result['modular']['nearTriangles'])
+        self.assertEqual(len(views),2)
+        kept=self.survey(separate=['Kerb'])[1]
+        self.assertFalse(any(rows[i][0]=='Kerb' for g in kept if len(g)>1 for i in g))
+
+    def test_worse_camera_splits_the_group(self):
+        # Two bollards share one mesh. A camera that sees only the first would draw the pair.
+        (self.root/'survey/views.json').write_text(json.dumps({'One':[[56,0,.5],[56,2,.5],200]}))
+        loose=self.survey(view=dict(shapes=[9,99],triangles=[9,10**9],floor=0))
+        self.assertIn([14,15],loose[1])
+        self.assertGreater(loose[4]['cameras']['packed'][0][0],loose[4]['cameras']['modular'][0][0])
+        strict=self.survey(view=dict(shapes=[0,0],triangles=[0,0],floor=0))
+        self.assertNotIn([14,15],strict[1])
+        self.assertEqual((strict[4]['groups']['split']['views'],strict[4]['cameras']['worse'],strict[4]['fails']),(1,0,[]))
+
+    def test_lamps_split_a_crowded_merge(self):
+        rows=quay()+[['WallLamp',55.6+.1*i,2.3,.5,0,'Quay',1,1,1] for i in range(5)]
+        root=site(Path(self.temp.name)/'lit',rows,{'WallLamp':[['light',0,-.3,0,0]]})
+        policy=pack.policy(root/'plans/pack.json')
+        # Reach the first bollard only. Its neighbour stays dark until the two share a shape.
+        policy['lights'].update(radius=.75*70,limit=4)
+        _,groups,_,_,result=pack.survey(root,[0,0],policy)
+        self.assertNotIn([14,15],groups)
+        self.assertEqual(result['groups']['split']['lights'],1)
+        self.assertEqual((result['lights']['count'],result['lights']['modularShapesOver'],result['lights']['packedShapesOver']),(6,6,6))
+        self.assertEqual(result['fails'],[])
+
+    def test_budget_regression_fails(self):
+        result=self.survey()[4]
+        record=dict(nearShapes=result['metrics']['nearShapes'],references=result['metrics']['references']-2)
+        self.assertEqual(self.survey(budget=dict(nearShapes=record['nearShapes']))[4]['fails'],[])
+        fails=self.survey(budget=record)[4]['fails']
+        self.assertEqual(len(fails),1)
+        self.assertIn('budget references',fails[0])
+
+    def stage(self,check):
+        calls=[]
+        def exporter(folder):calls.append(folder)
+        fake=types.SimpleNamespace(run=check)
+        old=os.getcwd();os.chdir(self.root)
+        self.addCleanup(os.chdir,old)
+        (self.root/'survey/placements.json').write_text('[]')
+        (self.root/'survey/reservations.json').write_text('[]')
+        (self.root/'Review/readback.csv').write_text('mesh\n')
+        (self.root/'Data/meshes/Argonia/Gideon').mkdir(parents=True,exist_ok=True)
+        out=Path(tempfile.mkdtemp(dir=self.temp.name))/'packed'
+        def export(folder):
+            exporter(folder)
+            for name in ('survey/placements.json','survey/reservations.json','Review/readback.csv','Review/packcheck.json'):
+                (folder/name).write_text('packed')
+            (folder/'Data/meshes/Argonia/Gideon').mkdir(parents=True)
+        with patch.dict(sys.modules,packcheck=fake):
+            return pack.stage(out,[0,0],pack.policy(),adopt=True,exporter=export),calls
+
+    def test_readback_failure_stops_before_adoption(self):
+        def differs(out,cameras,root=None):raise AssertionError(('positionMaxUnits',3.5,0,[0,2]))
+        before=(self.root/'atlas/city.json').read_bytes()
+        with self.assertRaisesRegex(SystemExit,'PACK FAILED: readback differs'):self.stage(differs)
+        self.assertEqual((self.root/'atlas/city.json').read_bytes(),before)
+        self.assertEqual((self.root/'survey/placements.json').read_text(),'[]')
+        self.assertFalse((self.root/'modular').exists())
+        def lost(out,cameras,root=None):
+            return dict(before=dict(boxes=17,sockets=1,triangles0=1,triangles1=1),after=dict(boxes=16,sockets=1,triangles0=1,triangles1=1),verified={},units='')
+        with self.assertRaisesRegex(SystemExit,'PACK FAILED: boxes changed'):self.stage(lost)
+        self.assertFalse((self.root/'modular').exists())
+
+    def test_verified_pack_is_adopted(self):
+        def same(out,cameras,root=None):
+            counts=dict(boxes=17,sockets=1,triangles0=1,triangles1=1)
+            return dict(before=counts,after=counts,verified=dict(positionMaxUnits=0.),units='')
+        result,calls=self.stage(same)
+        self.assertEqual(len(calls),1)
+        city=json.loads((self.root/'atlas/city.json').read_text())
+        self.assertTrue(any(p.get('mergedStatic') for p in city['pieces'].values()))
+        self.assertEqual(len(city['layout']),result['packed']['references'])
+        self.assertEqual((self.root/'survey/placements.json').read_text(),'packed')
+        self.assertEqual((self.root/'modular/survey/placements.json').read_text(),'[]')
+        groups=json.loads((self.root/'survey/groups.json').read_text())
+        self.assertEqual(sorted(i for g in groups for i in g),list(range(len(quay()))))
+        self.assertEqual(json.loads((self.root/'Review/pack.json').read_text())['readback']['verified'],dict(positionMaxUnits=0.))
+
+class Transfer(unittest.TestCase):
+    def run_transfer(self,**env):
+        with tempfile.TemporaryDirectory() as temp:
+            work=Path(temp)/'city';tools=Path(temp)/'bin'
+            for folder in (work/'Data/textures',work/'src',tools,Path(temp)/'scratch'):folder.mkdir(parents=True)
+            log=Path(temp)/'log'
+            # Stand-in interpreter: record each call and leave the folders the next step moves.
+            (tools/'python').write_text('#!/bin/bash\necho "$@" >> "$LOG"\n'
+                'case "$1" in -c) echo 7 9;; src/pack.py) mkdir -p "$2/Data/meshes";; src/export.py) mkdir -p "$MESH_OUT";; esac\n')
+            (tools/'python').chmod(0o755)
+            (work/'src/project.sh').write_text('echo "Project variant in /nowhere"; echo "project PACK=${PACK:-1}" >> "$LOG"\n')
+            subprocess.run(['bash',str(ROOT/'targets/skyrim-se/transfer.sh')],cwd=work,check=True,capture_output=True,
+                           env=dict(os.environ,PATH=f'{tools}:{os.environ["PATH"]}',LOG=str(log),**env))
+            return log.read_text().splitlines()
+
+    def test_packs_by_default_and_opts_out(self):
+        lines=self.run_transfer()
+        stage=[l for l in lines if l.startswith('src/pack.py')]
+        self.assertEqual(len(stage),1)
+        self.assertRegex(stage[0],r'/packed --anchor 7 9 --meshes \S+/Data/meshes/Argonia/Gideon$')
+        self.assertLess(lines.index(stage[0]),lines.index('project PACK=1'))
+        self.assertRegex(lines[-1],r'^src/publish.py \S+/Data /nowhere --source \S+/packed$')
+        lines=self.run_transfer(PACK='0')
+        self.assertFalse([l for l in lines if 'pack.py' in l])
+        self.assertIn('project PACK=0',lines)
+        self.assertRegex(lines[-1],r'--source \.$')
+
+    def test_city_flag(self):
+        command=[sys.executable,str(ROOT/'tools/city.py')]
+        self.assertIn('--modular',subprocess.run(command+['--help'],capture_output=True,text=True).stdout)
+        refused=subprocess.run(command+['prepare','--modular'],capture_output=True,text=True)
+        self.assertEqual(refused.returncode,2)
+        self.assertIn('--modular requires transfer',refused.stderr)
+        source=(ROOT/'tools/city.py').read_text()
+        self.assertIn("PACK='0' if args.modular else '1'",source)
+        self.assertIn("'src/pack.py'),'--check'",source)
+        self.assertIn('python src/pack.py --check',(ROOT/'review/review.sh').read_text())
+
+if __name__=='__main__':
+    unittest.main()
