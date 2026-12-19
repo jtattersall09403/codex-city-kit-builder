@@ -37,9 +37,10 @@ Every [city.py](../tools/city.py) task takes `--site cities/<name>` and `--out w
 | macro.json | macro.py: pins, gates, traces, ridges, skylines, frontage, approaches (report) |
 | register-views.json | extra cameras per review subject in register_review.py |
 | occupancy-states.json | room_occupancy.py --states in the interiors task |
+| pack.json | pack.py --check in review and the packed transfer: policy keys that differ from the kit defaults and the recorded budget a later review must not exceed |
 | terrain-delta.json | tools/terrain_delta.py regions and required patch, on demand with a downstream heightmap ([terrain delta](terrain-delta.md)) |
 
-A site without a folder of its own, one or more streets from a settlement plan, uses `city.py new-site`. It runs [site_checks.py](../review/site_checks.py) after the pack check: door pairs, route walks and the water, arena, curtain and open-band checks when the new folder holds their data, with every skip recorded in Review/checks.json.
+A site without a folder of its own, one or more streets from a settlement plan, uses `city.py new-site`. It runs [site_checks.py](../review/site_checks.py) after the pack check. Each check runs only when the new folder supplies its data: door pairs need rooms/index.json (written with --interiors), route walks need survey/outbound.json, seat reach plans/arena.json, the curtain gap plans/curtain.json, the open band plans/open-yards.json, moorings survey/fleet.json and vesselfit the fleet and rooms/index.json together. Every skip is recorded in Review/checks.json with the missing file.
 
 ## On-demand tools and notes
 
