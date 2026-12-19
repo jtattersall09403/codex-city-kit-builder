@@ -495,12 +495,16 @@ def report(result):
   print(f"pack: object LOD{level['level']} worst block {level['worst']} of {level['budget']} triangles, [planes, depth, kinds] {level['massing']}")
  for line in result['fails']:print('PACK FAILED:',line,file=sys.stderr)
 
+def mesh_folder(namespace):
+ """Packed meshes live under the mod's folder for the site namespace (gideon -> Data/meshes/Argonia/Gideon)."""
+ return Path('Data/meshes/Argonia',namespace.capitalize())
+
 EVIDENCE=('nav-collision.json','nav-render.json','direct-collision.json','direct-render.json','support.json','texels.csv')
 
-def stage(out,anchor,pol,*,namespace='gideon',meshes='Data/meshes/Argonia/Gideon',adopt=False,cameras=None,exporter=None):
+def stage(out,anchor,pol,*,namespace='gideon',meshes=None,adopt=False,cameras=None,exporter=None):
  """Write, export and read back the packed site. Any difference raises before anything is replaced."""
  import packcheck
- out=Path(out).resolve();meshes=Path(meshes)
+ out=Path(out).resolve();packed=mesh_folder(namespace);meshes=Path(meshes or packed)
  site,groups,views,trace,result=survey('.',anchor,pol,cameras)
  save(result,views,trace,Path('Review'))
  report(result)
@@ -510,7 +514,7 @@ def stage(out,anchor,pol,*,namespace='gideon',meshes='Data/meshes/Argonia/Gideon
   def exporter(folder):
    # The export runs inside the new folder, so relative reader paths must be resolved here.
    paths=os.pathsep.join(str(Path(p).resolve()) for p in os.environ.get('PYTHONPATH','').split(os.pathsep) if p)
-   env={**os.environ,'MESH_OUT':'Data/meshes/Argonia/Gideon','PYTHONPATH':paths}
+   env={**os.environ,'MESH_OUT':str(packed),'PYTHONPATH':paths}
    subprocess.run([sys.executable,str(Path(__file__).with_name('export.py').resolve()),'--namespace',namespace],cwd=folder,env=env,check=True)
  exporter(out)
  try:
@@ -544,7 +548,7 @@ def stage(out,anchor,pol,*,namespace='gideon',meshes='Data/meshes/Argonia/Gideon
    Path(name).rename(old/name);(out/name).rename(name)
   for name in ('survey/groups.json','Review/packcheck.json','Review/packing.json','Review/pack-views.csv'):
    shutil.copyfile(out/name,name)
-  meshes.rename(old/'meshes');(out/'Data/meshes/Argonia/Gideon').rename(meshes)
+  meshes.rename(old/'meshes');(out/packed).rename(meshes)
   if (out/'LOD').is_dir():
    if Path('LOD').exists():shutil.rmtree('LOD')
    (out/'LOD').rename('LOD')
@@ -559,7 +563,7 @@ if __name__=='__main__':
  cli.add_argument('--policy',type=Path,help='alternate policy file')
  cli.add_argument('--cameras',type=Path,help='directory with views.json and optional checks.json')
  cli.add_argument('--namespace',default='gideon')
- cli.add_argument('--meshes',type=Path,default=Path(os.environ.get('MESH_OUT','Data/meshes/Argonia/Gideon')),help='modular mesh folder written by export.py')
+ cli.add_argument('--meshes',type=Path,default=Path(os.environ['MESH_OUT']) if 'MESH_OUT' in os.environ else None,help='modular mesh folder written by export.py (default Data/meshes/Argonia/<Namespace>)')
  cli.add_argument('--adopt',action='store_true',help='replace this staging root with the verified pack')
  cli.add_argument('--record',action='store_true',help='print the budget block for the city policy file')
  args=cli.parse_args()

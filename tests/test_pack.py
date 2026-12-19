@@ -127,6 +127,10 @@ class Packing(unittest.TestCase):
         with patch.dict(sys.modules,packcheck=fake):
             return pack.stage(out,[0,0],pack.policy(),adopt=True,exporter=export),calls
 
+    def test_mesh_folder_follows_namespace(self):
+        self.assertEqual(pack.mesh_folder('gideon'),Path('Data/meshes/Argonia/Gideon'))
+        self.assertEqual(pack.mesh_folder('fenward'),Path('Data/meshes/Argonia/Fenward'))
+
     def test_readback_failure_stops_before_adoption(self):
         def differs(out,cameras,root=None):raise AssertionError(('positionMaxUnits',3.5,0,[0,2]))
         before=(self.root/'atlas/city.json').read_bytes()
