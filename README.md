@@ -1,6 +1,6 @@
 # City Kit Builder
 Read [the three levels of responsibility](AGENTS.md) before starting work. Keep physical materials, kit assembly and individual places independently reusable.
-Track [work by level](cities/gideon/work.json) and [understand the verification rules](docs/register.md#work-by-level). See the [build 133 high view](viewer/web/Estuary.jpg).
+Track [work by level](cities/gideon/work.json) and [understand the verification rules](docs/register.md#work-by-level). See a [high view of the estuary from an earlier build](viewer/web/Estuary.jpg).
 Consult [finishes and dirt controls](docs/finishes.md) for the oak options, material and locale presets, game export, and seam checks.
 Start with [the portable site kit](docs/site-kit.md). [Inspect a composed street](docs/compose-preview.md), [measure rendered and collision costs](docs/compose-costs.md) and [test visibility between rooms](docs/cell-planning.md).
 Use [the transfer matrix](docs/refit-transfer.md) to check every fitted variant. [Build a second exterior](docs/streaming-build.md) for camera and memory comparisons.
@@ -23,7 +23,7 @@ Build modular settlements from concept art, maps and a measured architectural pr
 | Run several agents on one city | [Parallel lanes](tools/lanes/README.md) and the delivery guide |
 | Measure the ground patch for the mod | [Terrain delta](docs/terrain-delta.md) |
 | Adapt to another game or mod | [Porting](docs/porting.md) |
-| Stage for skyrim-argonia | [Integration guide](docs/argonia.md) |
+| Stage for skyrim-argonia | [Integration guide](docs/argonia.md) and [hand-over record](docs/handover.md) |
 
 ## Look around before building
 
@@ -75,7 +75,7 @@ Open the local server on port 8000 in a browser and select StreetEdge. Drag to o
 * **assets** fetches pinned Three.js modules and a CC0 sky, verifies all five hashes and stores them under work. See [dependencies](docs/dependencies.md).
 * **build** generates 2K maps, the two mesh levels, site placements, height field, catalogue, assembly checks and complete skill packages. **survey** repeats the geometry steps with existing maps. Use **maps** to regenerate all materials separately.
 * **review** builds the pinned Recast helper, rebuilds the survey, checks the whole site, generates inspection cameras and updates the viewer. It writes a fresh index to `work/Gideon/survey/index`. Read the reports. This command can succeed while defects remain.
-* **transfer** is optional and specific to the current Skyrim and Argonia targets. See [the staging procedure](docs/argonia.md) first.
+* **transfer** is optional and specific to the current Skyrim and Argonia targets. See [the staging procedure](docs/argonia.md) first. It packs the city and reads the packed export back against the modular one by default, and stages object LOD candidates when a NIF writer is present. `transfer --modular` keeps one mesh per piece for editing and skips packing.
 
 ## Check an interior against its entrance
 
