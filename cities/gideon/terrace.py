@@ -2,7 +2,7 @@
 from fabric import *
 import backing,json
 from pathlib import Path
-from terrace_parts import retain, guard, parapet, tread, flight, cheek, pitched, register, plain
+from terrace_parts import retain, guard, parapet, tread, flight, cheek, pitched, register, plain, fan
 def place(lib,put,at,roads):
  trace=[]
  register(lib)
@@ -38,14 +38,7 @@ def place(lib,put,at,roads):
  # mound behind Tenement 29 and the wedges at the Justice stair foot. Fan narrow
  # cuts round those joints, after the surveyed chords so roof seats keep their
  # indices. The lower North Rise flank beside the east joints stands on its own cheek wall.
- joints=[(-31.77,-13.81),(25.54,-17.764),(30.71,-15.73),(34.642,-9.531)]
- for x,y,z,a,d in chords:
-  q=np.array([x,y])+[cos(a)*d/2,sin(a)*d/2]
-  for u,v,w,b,e in chords:
-   turn=atan2(sin(b-a),cos(b-a))
-   if hypot(*(q-[u-cos(b)*e/2,v-sin(b)*e/2]))<.05 and turn>.05 and min(hypot(*(q-j)) for j in joints)<.05:
-    n=int(np.ceil(turn/.14))
-    trace.extend((*q,z,a+turn*k/n,0.) for k in range(1,n))
+ trace.extend(fan(chords,[(-31.77,-13.81),(25.54,-17.764),(30.71,-15.73),(34.642,-9.531)]))
  return trace
 def service(at):
  """Fixed fittings of the working back alleys under the service roofs.

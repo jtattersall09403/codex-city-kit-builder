@@ -67,6 +67,20 @@ def parapet(A,points,gaps=(),ivy=True,trace=None,cap=False,solid=False,lib=None,
    if i%3==0:A('UrnPier',x+i/n*v[0],y+i/n*v[1],z,a)
  # A run that stops at a stair or gate closes on its own pier.
  if cap:A('UrnPier',*points[-1],a)
+def fan(chords,joints,step=.14,tol=.05):
+ """Narrow cuts round each named convex joint of a retaining trace.
+ A chord strip leaves the bank standing outside a convex turn. Each cut is a zero-length chord
+ on the joint, turned in steps of at most step radians from the first chord's bearing toward the next.
+ Chords are (x, y, z, bearing, length); a joint is an (x, y) where one chord ends and the next starts."""
+ cuts=[]
+ for x,y,z,a,d in chords:
+  q=np.array([x,y])+[cos(a)*d/2,sin(a)*d/2]
+  for u,v,w,b,e in chords:
+   turn=atan2(sin(b-a),cos(b-a))
+   if hypot(*(q-[u-cos(b)*e/2,v-sin(b)*e/2]))<tol and turn>tol and min(hypot(*(q-j)) for j in joints)<tol:
+    n=int(np.ceil(turn/step))
+    cuts.extend((*q,z,a+turn*k/n,0.) for k in range(1,n))
+ return cuts
 def tread(f):
  B=f.box
  # Continuous bed below the longitudinal lime joint. The opposing
