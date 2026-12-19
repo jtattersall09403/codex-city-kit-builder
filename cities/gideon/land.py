@@ -93,6 +93,15 @@ def grade(x,y):
    d,t=dist(x,y,p,q);d-=width(k)*.5
    nearest=np.where(d<mind,p[2]+(q[2]-p[2])*t,nearest);mind=np.minimum(mind,d)
  return mind,nearest
+def transplant(z,x,y,centre,shift,*,origin,step=.5,radius=45.,feather=10.):
+ """Carry the surveyed relief with a site the project registration moves by shift metres.
+ Its walks follow the surveyed contour, so within radius of the moved centre the field is read
+ from the surveyed place and feathered into the receiving ground. No shift leaves z untouched."""
+ if not any(shift):return z
+ w=np.clip((radius+feather-np.hypot(x-centre[0],y-centre[1]))/feather,0,1);m=w>0
+ src=map_coordinates(z,[(origin[1]-y[m]+shift[1])/step,(x[m]-shift[0]-origin[0])/step],order=1,mode='nearest')
+ out=z.copy();out[m]+=w[m]*(src-z[m])
+ return out
 def curtain_support(stations,offsets,*,inset=1.04):
  # Each gate has two flanking towers on the road axis. The straight curtain
  # joins their shoulders. Keep the centre mask and add only the inside of
@@ -138,6 +147,8 @@ def field(pads,retaining=(),*,support=None):
  shoreline=np.minimum(shoreline,np.where((x<-33)&(x>-113)&(y<-43)&(y>-80),-y-72+np.sin(x*.16)*2+detail*.69,999))
  z=np.clip(shoreline*.42,-3.6,2.02)+.28*detail+.58*noise(13)+.038*noise(.82)
  z+=np.clip((x-105)/17,0,4)*np.clip(shoreline*.24,0,1)
+ # The project registration moves the South Watch; its bank travels with it.
+ z=transplant(z,x,y,register.place(139.21875,-171.5647,'Watch'),register.offset('Watch'),origin=(x0,y1))
  # Extra gate returns support paving only. Preserve the shore, tidal
  # channels and hill mask. Road beds and existing surveyed pads still win.
  floor=city>-.6
