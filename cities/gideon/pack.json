@@ -1,8 +1,22 @@
 {
- "note": "Packing policy for Gideon. Measured on the lane build of 2026-12-18. See docs/performance.md. Re-record budget with pack.py --check --record after the merged rebuild.",
+ "note": "Packing policy for Gideon. Budget recorded with pack.py --check --record on the integrated closing build of 2026-12-19 (4074 placements, open drum wickets, trimmed C03 panels). See docs/performance.md.",
  "limit": 2000,
  "span": 10,
  "member": 40000,
  "dense": 6000,
- "total": 150000
+ "total": 150000,
+ "budget": {
+  "references": 2768,
+  "nearShapes": 14632,
+  "nearTriangles": 63535713,
+  "distantShapes": 10619,
+  "distantTriangles": 1438266,
+  "viewShapes95": 8674.249999999996,
+  "viewTriangles95": 30701637.749999996,
+  "collisionBoxes": 11927,
+  "texturePairsCell": 42,
+  "lod4BlockTriangles": 9013,
+  "lod8BlockTriangles": 11959,
+  "shapesOverLightLimit": 1
+ }
 }
