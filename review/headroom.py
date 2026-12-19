@@ -11,10 +11,14 @@ RADIUS,STEP,HEIGHT=32/70,32/70,128/70
 SIDE=.52
 
 def load(path):return json.loads(Path(path).read_text())
+def optional(path,default):
+ # A site without boardwalks, an arena or a fleet sweeps without them.
+ return load(path) if Path(path).is_file() else default
 def goals():
- # Site walking lines that the layout cannot supply.
+ # Site walking lines that the layout cannot supply. Every block is optional.
  from fabric import site_plan
- return site_plan('route-goals.json')
+ try:return site_plan('route-goals.json')
+ except FileNotFoundError:return {}
 def route_segments(site,city):
  def lines(kind,name,points,lanes=False):
   prev={}
@@ -32,8 +36,8 @@ def route_segments(site,city):
  def door(kind,name,x,y,z,a):
   yield from lines(kind,name,[[x+d*math.sin(a),y-d*math.cos(a),z] for d in (.62,2.25)])
  fixed=goals()
- court=fixed['court']
- if any(r[0]=='WritFrame' and r[5]==court['host'] for r in city['layout']):
+ court=fixed.get('court')
+ if court and any(r[0]=='WritFrame' and r[5]==court['host'] for r in city['layout']):
   # Climb on the axis of each intercolumniation, 1.148 m between column
   # hulls, and turn to the wall station only behind the colonnade.
   for x,c,name in court['climbs']:
@@ -45,7 +49,7 @@ def route_segments(site,city):
   for j,(x,y,z,a) in enumerate(home.get('galleries',[])):
    points=[[x+t*math.cos(a)+.94*math.sin(a),y+t*math.sin(a)-.94*math.cos(a),z+.037] for t in [-.537,.537]]
    yield from lines('gallery',home['name']+' '+str(j+1),points)
- for kind,routes in [('road',site['roads']),('walk',load('survey/walks.json')),('arena',load('survey/arena.json')['walks'])]:
+ for kind,routes in [('road',site['roads']),('walk',optional('survey/walks.json',{})),('arena',optional('survey/arena.json',{}).get('walks',{}))]:
   for name,points in routes.items():yield from lines(kind,name,points,True)
  from southwatch import world_routes
  for name,points in world_routes(city['layout']):yield from lines('south watch',name,points)
@@ -58,13 +62,14 @@ def route_segments(site,city):
   if not k.startswith('PassageArch'):continue
   spans[g]+=1
   yield from lines('arch',f'{g} {spans[g]}',[[x+d*math.sin(a),y-d*math.cos(a),z-.36] for d in (-.82,.82)])
- yield from lines('quay','Quay',fixed['quay'],True)
- piers=fixed['piers'];end=piers['walk'][-1][0];(tip,tz),(back,half,hz)=piers['tip'],piers['head']
+ if 'quay' in fixed:yield from lines('quay','Quay',fixed['quay'],True)
+ piers=fixed.get('piers',{'rows':[]})
  for j,(y,L) in enumerate(piers['rows'],1):
+  end=piers['walk'][-1][0];(tip,tz),(back,half,hz)=piers['tip'],piers['head']
   points=[[x,y,z] for x,z in piers['walk']]+[[end-L+tip,y,tz]]
   yield from lines('pier',str(j),points,True)
   if j not in piers['headless']:yield from lines('pier',str(j)+' head',[[end-L+back,y+t,hz] for t in [-half,half]],True)
- fleet=load('survey/fleet.json')
+ fleet=optional('survey/fleet.json',[])
  for b in fleet:
   if 'door' in b:yield from door('cabin',b['name'],*b['door'])
   if 'boarding' in b:
@@ -75,7 +80,8 @@ def route_segments(site,city):
     yield from lines('deck',b['name'],[b['boarding'],[X+1.01*math.sin(A),Y-1.01*math.cos(A),Z]])
  for k,x,y,z,a,g,*_ in city['layout']:
   if k=='WatchDrum':yield from lines('gate',g,[[x+6*math.sin(a),y-6*math.cos(a),z],[x,y,z]],True)
-  if k=='Hatch' and g!='Giovesse':
+  rules=[r for r in fixed.get('pieces',[]) if k in r['keys'] and g==r['group']]
+  if k=='Hatch' and not rules:
    for b in fleet:
     if g==b['name'] and 'boarding' in b:
      # The hoop fastener in boats.hatch is 0.86 m toward the bow.
@@ -83,7 +89,8 @@ def route_segments(site,city):
   if k=='Slip':
    yield from lines('slip',g,[[x-u*math.sin(a),y+u*math.cos(a),z-h] for u,h in [(0,0),(1.41,0),(5.1,2.16),(6.13,2.16)]])
   if k=='Strongbox':yield from lines('deposit',g,[[x+d*math.sin(a),y-d*math.cos(a),z-.534] for d in [1.242,1.74]])
-  if k=='Hatch' and g=='Giovesse':yield from lines('hatch',g,[[x,y+d,z] for d in [-1.334,-2.25]])
+  for r in rules:
+   if 'walk' in r:yield from lines(r['line'],g,[[x+u,y+v,z+w] for u,v,w in r['walk']])
 
 def frame(a):
  c,s=math.cos(a),math.sin(a)

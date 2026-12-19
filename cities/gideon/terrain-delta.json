@@ -1,0 +1,34 @@
+{
+ "units": "Metres in Gideon project coordinates. Settings for tools/terrain_delta.py. A term holds where every key it names holds: wall (inside the curtain), outside, above / atMost (city height), curtain (band half width on the ring), rect [west, south, east, north], disc with radius (a named site or [x, y]), roads with half (index routes), hosts (labels, prefix, kinds, pad). Report regions are listed in order. Required land and water are each the union of their terms; land counts where the city is dry, water where it is wet.",
+ "sites": {"castle": {"placements": "Giovesse"}, "watch": {"host": "Watch"}},
+ "labels": [["Gideon", [0, 0]], ["Giovesse", "castle"], ["South Watch", "watch"]],
+ "moved": {"site": "watch", "radius": 40, "name": "South Watch at the project pin, 40 m"},
+ "regions": [
+  {"name": "Whole 600 m survey"},
+  {"name": "Inside the curtain", "wall": true},
+  {"name": "Civic hill terrace", "wall": true, "above": 9},
+  {"name": "Lower town inside the curtain", "wall": true, "atMost": 9},
+  {"name": "Curtain band, 12 m either side", "curtain": 12},
+  {"name": "Quay and Saxhleel water, west", "rect": [-180, -52, -80, 77]},
+  {"name": "Giovesse mound and hamlet, 80 m", "disc": "castle", "radius": 80},
+  {"name": "South Watch, 40 m", "disc": "watch", "radius": 40},
+  {"name": "Roads beyond the gates, 6 m either side", "roads": ["road/route-east", "road/route-south", "road/route-castle-road", "road/route-giovesse", "road/route-watch-track"], "half": 6, "outside": true},
+  {"name": "Twyllbek gardens", "disc": [19.3, -99.0], "radius": 22}
+ ],
+ "required": {
+  "land": [
+   {"curtain": 3},
+   {"wall": true},
+   {"hosts": {"prefix": ["Giovesse"], "pad": 6}},
+   {"disc": "castle", "radius": 100, "above": 6},
+   {"hosts": {"labels": ["Watch"], "pad": 6}},
+   {"disc": "watch", "radius": 45, "above": 2},
+   {"hosts": {"labels": ["Gardens", "Causeway", "East Bridge", "Bridge seats", "Bridge piers", "Road walls", "East Road", "Watch Track", "South Road"], "pad": 3}},
+   {"roads": ["road/route-east", "road/route-south", "road/route-castle-road", "road/route-giovesse", "road/route-common-entry", "road/route-watch-track"], "half": 5}
+  ],
+  "water": [
+   {"hosts": {"kinds": ["vessel", "boardwalk"], "prefix": ["Reed lodge"], "labels": ["Port", "Saxhleel", "Quay", "Water", "Port customs"], "pad": 4}},
+   {"rect": [-118, -45, -79, 33]}
+  ]
+ }
+}

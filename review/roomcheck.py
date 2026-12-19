@@ -1,4 +1,4 @@
-"""Check separate room atlases using Recast and direct geometry. Run from Gideon.
+"""Check separate room atlases using Recast and direct geometry. Run from a prepared site.
 
 python src/roomcheck.py atlas/rooms --out Review/roomcheck --strict
 Use --only SHELL ... to inspect a subset. Reuse the same review directory.

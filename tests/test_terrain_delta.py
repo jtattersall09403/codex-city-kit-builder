@@ -1,6 +1,6 @@
 """Registration and difference of a city landform against a downstream heightmap."""
 from pathlib import Path
-import sys,unittest
+import json,sys,unittest
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
 import terrain_delta as t
@@ -120,5 +120,43 @@ class Register(unittest.TestCase):
         wet=np.zeros((n,n),bool);wet[50:62,50:70]=True
         r,f=t.patch(city,world,nib|isle,wet&~nib)
         self.assertTrue((f['after'][55:57,60:62]<=0).all() and (f['after'][isle]==2.).all())
+
+class SiteTerms(unittest.TestCase):
+    """Report regions and required ground come from a site file, tested on an unseen layout."""
+    def setUp(self):
+        self.y,self.x=np.mgrid[20:-20.5:-.5,-20:20.5:.5][0],np.mgrid[20:-20.5:-.5,-20:20.5:.5][1]
+        self.city=np.where(self.x<10,3.,-1.)
+        self.ring=[[-8,-8],[8,-8],[8,8],[-8,8]]
+        self.wall=t.inside(self.x,self.y,self.ring)
+        self.routes={'road/route-ford':[(0,-8),(0,-20)]}
+        boxes={'Mill':[(12,0,14,2)],'Barge':[(15,-5,17,-4)]}
+        self.hosts=lambda q:[b for k in q.get('labels',[]) for b in boxes.get(k,[])]
+        self.args=(self.x,self.y,self.city,self.wall,self.ring,self.routes,{'mill':(13,1)},self.hosts)
+
+    def test_terms_are_conjunctions(self):
+        m=t.area({'wall':True,'above':2},*self.args)
+        self.assertEqual(m.sum(),self.wall.sum())
+        self.assertFalse(t.area({'wall':True,'atMost':2},*self.args).any())
+        beyond=t.area({'roads':['road/route-ford'],'half':1,'outside':True},*self.args)
+        self.assertTrue(beyond.any() and not (beyond&self.wall).any() and (abs(self.x[beyond])<=1).all())
+        self.assertTrue(t.area({'disc':'mill','radius':1},*self.args)[np.hypot(self.x-13,self.y-1)<=1].all())
+        r=t.area({'rect':[-1,-1,1,1]},*self.args)
+        self.assertEqual(r.sum(),9)
+
+    def test_required_union_and_missing_routes(self):
+        spec={'regions':[{'name':'Ford','roads':['road/route-ford','road/route-gone'],'half':2}],
+              'required':{'land':[{'wall':True},{'hosts':{'labels':['Mill'],'pad':1}}],'water':[{'hosts':{'labels':['Barge']}}]}}
+        built=t.any_of(spec['required']['land'],*self.args)
+        self.assertTrue(built[self.wall].all() and built[(self.x==13)&(self.y==1)].all())
+        afloat=t.any_of(spec['required']['water'],*self.args)
+        self.assertTrue(afloat[(self.x==16)&(self.y==-4.5)].all() and not (afloat&built).any())
+        self.assertEqual(t.missing(spec,self.routes),['road/route-gone'])
+
+    def test_gideon_file_names_the_roads_lane_work(self):
+        spec=json.loads((Path(__file__).resolve().parents[1]/'cities/gideon/terrain-delta.json').read_text())
+        labels={l for term in spec['required']['land'] for l in term.get('hosts',{}).get('labels',[])}
+        self.assertLessEqual({'Bridge piers','Road walls','East Road','Watch Track','South Road','East Bridge','Bridge seats','Causeway'},labels)
+        ways={r for term in spec['required']['land'] for r in term.get('roads',[])}
+        self.assertIn('road/route-watch-track',ways)
 
 if __name__=='__main__':unittest.main()

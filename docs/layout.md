@@ -13,9 +13,40 @@
 | [targets/skyrim-argonia](../targets/skyrim-argonia) | Site anchors, records and terrain draft |
 | [skills](../skills) | Two complete recipes, each with its comparison tool, plus authoring sources |
 | [tools](../tools) | Entry points for repeatable builds and packaging |
+| [tools/lanes](../tools/lanes) | Parallel-lane tooling: memory gate, copy-on-write lane view, row recorder, takeover note |
 
 The compiler uses local metres, east X, north Y and height Z. A front looks toward negative Y. A plan pose has four values, east, north, elevation and counterclockwise yaw in degrees. The internal representation uses radians. Placement rows contain piece ID, three coordinates, yaw, assembly ID and three positive scale factors. Keep moveable parts at unit scale.
 
 The working copy is assembled by [city.py](../tools/city.py). Its sources.json maps each generated src filename back to a tracked module. Each filename must be unique. Existing evidence in work/Gideon/Review is retained. Use a separate clean checkout to test removal or renaming of operators. A new survey must carry independent review evidence.
 
 The catalogue at work/Gideon/survey/catalogue.json gives sockets, bounds, materials, proxies and both triangle counts. The city manifest references two packed streams of little-endian 32-bit floats, one vertex per eight values (position XYZ, normal XYZ, UV). Material groups specify a byte offset and vertex count. Do not read the third field as triangles. Each three vertices form one triangle. Use the resulting geometry for an independent exporter.
+
+## A second city
+
+Every [city.py](../tools/city.py) task takes `--site cities/<name>` and `--out work/<Name>`; without them it builds cities/gideon into work/Gideon. A site folder holds plan.json, views.json, the site modules the tasks call (Gideon's build.py, district.py, land.py, surveycams.py, craftcams.py, almanac.py and their helpers) and data files. Copy a Gideon module only to replace its local geography; keep reusable logic in the kits. The review and interiors tasks run each check whose data the site holds and print a skip naming the missing file otherwise:
+
+| Site data | Checks it switches on |
+| --- | --- |
+| route-goals.json | Fixed walking lines and goals for headroom.py and navigate.py. Every block is optional. |
+| survey/fleet.json, written by the site build | berths.py, moorings.py --strict, vesselfit.py --strict, waterline.py, the boats criterion of goal.py |
+| outbound roads (survey/outbound.json) and roadway plans | route_walk.py, road_cost.py |
+| arena.json | seat_reach.py --strict |
+| curtain.json | curtain_gap.py |
+| open-yards.json | open_band.py |
+| ground-intent.json | landhits.py (report) |
+| macro.json | macro.py: pins, gates, traces, ridges, skylines, frontage, approaches (report) |
+| register-views.json | extra cameras per review subject in register_review.py |
+| occupancy-states.json | room_occupancy.py --states in the interiors task |
+| terrain-delta.json | tools/terrain_delta.py regions and required patch, on demand with a downstream heightmap ([terrain delta](terrain-delta.md)) |
+
+A site without a folder of its own, one or more streets from a settlement plan, uses `city.py new-site`. It runs [site_checks.py](../review/site_checks.py) after the pack check: door pairs, route walks and the water, arena, curtain and open-band checks when the new folder holds their data, with every skip recorded in Review/checks.json.
+
+## On-demand tools and notes
+
+| Tool or note | Use |
+| --- | --- |
+| [terrain_delta.py](../tools/terrain_delta.py) | Compare the landform with a downstream heightmap window and solve the smallest blended patch. See [terrain delta](terrain-delta.md). |
+| [host_audit.py](../review/host_audit.py) | Research screen of house-section opportunities before a site change ([site guide](../skills/authoring/guide-site.md)). |
+| [quest_brief.py](../review/quest_brief.py) | Read the quest and place records before any dungeon or quest-linked interior ([dungeons](../skills/authoring/guide-dungeons.md)). |
+| [publish_bundle.py](../tools/publish_bundle.py) | Hosted copies of the field register and the 3D explorer ([delivery](../skills/authoring/guide-delivery.md)). |
+| [cellar bearings](cellar-bearings.md) | Measured bearing stock for the South Watch cellar piers and vault springers (`kits/core/bearing_stock.py`). |

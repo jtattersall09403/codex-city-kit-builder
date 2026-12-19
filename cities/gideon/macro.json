@@ -1,0 +1,19 @@
+{
+ "units": "Metres in Gideon project coordinates. Settings for review/macro.py: which map pins are checked against what was built, the walled town and its hill, the silhouette window and the remote sites whose approaches are counted. Built positions are [x, y], {\"host\": label} or {\"placements\": label} for the mean placement centre.",
+ "anchors": [
+  {"name": "Gideon origin", "pin": "Gideon", "built": [0, 0]},
+  {"name": "Giovesse design pin", "pin": "Giovesse", "built": {"placements": "Giovesse"}},
+  {"name": "Giovesse shifted pin", "pin": "Giovesse", "shift": [21.0, 45.38], "built": {"placements": "Giovesse"}},
+  {"name": "South Watch pin", "pin": "SouthWatch", "built": {"host": "Watch"}}
+ ],
+ "town": {"centre": [0, 0], "radius": 90, "exclude": ["Reed", "Giovesse"]},
+ "hill": 8,
+ "ground": 2.6,
+ "curtain": "Curtain",
+ "silhouette": {"bounds": [-95, 90, -75, 70], "maxWidth": 60, "exclude": ["Landscape", "Street surfaces", "District pavement"]},
+ "approaches": [
+  {"key": "giovesse", "site": {"placements": "Giovesse"}, "radius": 60.0},
+  {"key": "watch", "site": {"host": "Watch"}, "radius": 25.0}
+ ],
+ "sheet": {"span": [-100, -80, 95, 75]}
+}

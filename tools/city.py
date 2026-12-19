@@ -1,4 +1,7 @@
-"""Run from any working directory. Work products live outside the authored source tree."""
+"""Run from any working directory. Work products live outside the authored source tree.
+
+Every task builds one site folder (default cities/gideon) into one work folder (default work/Gideon).
+A second city passes --site cities/NAME [--out work/NAME]: its folder supplies the site modules and data."""
 import argparse, hashlib, json, os, shutil, subprocess, sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -8,10 +11,26 @@ CACHE=WORK/'scratch'
 SITE=ROOT/'cities/gideon'
 FOLDERS=['kits/core','kits/blackwood','kits/materials','targets/skyrim-se','targets/skyrim-argonia',
          'cities/gideon','review','viewer','skills/authoring']
+def configure(site=None,out=None):
+    """Point every task at one site folder and its work folder. No arguments keeps Gideon."""
+    global SITE,OUT
+    if site is not None:
+        site=Path(site)
+        if not site.is_absolute():site=(ROOT/site) if (ROOT/site).is_dir() else ROOT/'cities'/site
+        site=site.resolve()
+        if not (site/'plan.json').is_file():raise SystemExit(f'{site} has no plan.json: not a site folder')
+        if ROOT not in site.parents:raise SystemExit(f'{site} must be a tracked folder of this repository')
+        FOLDERS[FOLDERS.index(SITE.relative_to(ROOT).as_posix())]=site.relative_to(ROOT).as_posix()
+        SITE=site
+        if out is None:out=WORK/site.name.capitalize()
+    if out is not None:OUT=Path(out).resolve()
+    return SITE,OUT
 def run(*args,where=None,**extra):
     if where is None:where=OUT
     env=dict(os.environ,OPENBLAS_NUM_THREADS='1',**extra)
     env.pop('PROJECT_SITE',None)
+    # fabric.site_plan falls back to this folder in a source checkout.
+    env['CITY_SITE']=str(SITE)
     print('+',*args,flush=True)
     subprocess.run(args,cwd=where,check=True,env=env)
 def work_images(archive):
@@ -41,8 +60,9 @@ def prepare():
         files[name]='tools/'+name
         shutil.copyfile(ROOT/files[name],OUT/'src'/name)
     (OUT/'sources.json').write_text(json.dumps(files,indent=2))
-    for src,dest in [('examples','plans'),('cities/gideon/research','Review'),('viewer/web','atlas')]:
-        shutil.copytree(ROOT/src,OUT/dest,dirs_exist_ok=True)
+    for src,dest in [(ROOT/'examples','plans'),(SITE/'research','Review'),(ROOT/'viewer/web','atlas')]:
+        # A new site may have no research archive yet.
+        if src.is_dir():shutil.copytree(src,OUT/dest,dirs_exist_ok=True)
     # Expose just the linked public images. The archive also holds local measurement logs.
     for alias,file in work_images(OUT/'Review/Physical').items():
         shutil.copyfile(file,OUT/'atlas'/alias)
@@ -117,6 +137,8 @@ def new_site(args):
         run(sys.executable,'src/settlement.py',str(args.input.resolve()),str(destination),*flags,where=stage)
         # The same packing plan and budget gate as a city review, with kit defaults or the site's own plans/pack.json.
         run(sys.executable,str(stage/'src/pack.py'),'--check','--anchor','0','0',where=destination)
+        # Door pairs, route walks, seating, curtain, open band and water checks, each when the site holds its data.
+        run(sys.executable,str(stage/'src/site_checks.py'),'.',where=destination)
 def stream_exterior():
     """Install a verified manifest last so open tabs can finish previous requests."""
     import tempfile
@@ -162,6 +184,13 @@ def run_task(args):
             run(sys.executable,'src/roomset.py',str(stage))
             run(sys.executable,'src/roomcheck.py',str(stage),'--out','Review/roomcheck','--strict')
             run(sys.executable,'src/clearance.py',str(stage),'--strict','--base-mm','3','--out','Review/clearance.json')
+            # Every load door, hatch and gallery casement walked from the street and from the room.
+            run(sys.executable,'src/door_pairs.py',str(stage),'--out','Review/door-pairs.json','--strict')
+            states=OUT/'plans/occupancy-states.json'
+            if states.is_file():
+                # Report only: the extra gate, seat and actor conditions each named shell records.
+                run(sys.executable,'src/room_occupancy.py',str(stage),'--only',*json.loads(states.read_text()),
+                    '--states',str(states),'--output','Review/occupancy-states.json')
             # A sight proof belongs only to a shell whose record gives a quiet and a direct route.
             if any('stealth' in json.loads(r.read_text()).get('routes',{}) for r in stage.glob('*/room.json')):
                 run(sys.executable,'src/watchproof.py',str(stage),'--terrain','atlas','--out','Review/WatchProof.json')
@@ -192,6 +221,8 @@ def run_task(args):
         run('bash','src/transfer.sh',PACK='0' if args.modular else '1')
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--site',type=Path,help='site folder, a name under cities/ or a path (default cities/gideon)')
+    cli.add_argument('--out',type=Path,help='work folder (default work/<Site>, work/Gideon for Gideon)')
     cli.add_argument('task',choices=['prepare','plan','new-site','assets','maps','build','survey','interiors','review','transfer'])
     cli.add_argument('--input',type=Path)
     cli.add_argument('--output',type=Path)
@@ -206,4 +237,5 @@ if __name__=='__main__':
     args=cli.parse_args()
     if args.fired_roofs and args.task!='new-site':cli.error('--fired-roofs requires new-site')
     if args.modular and args.task!='transfer':cli.error('--modular requires transfer')
+    configure(args.site,args.out)
     run_task(args)

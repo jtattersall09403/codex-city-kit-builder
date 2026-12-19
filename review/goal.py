@@ -62,6 +62,10 @@ def check():
   audit=json.loads(water.read_text()) if water.is_file() else {}
   if audit.get('failures')!=0 or not audit.get('checks') or audit.get('vessels')!=len(fleet):pending['boats']=criteria['boats']
   if not fleet or any(r['otherHulls'] or r['moorings']!=2 or r['underKeel']<=0 or r['intersect']>0 for r in fleet.values()):pending['boats']=criteria['boats']
+  # Installed lines on catalogue bitts and the boarding gaps, measured on the packed scene.
+  lines=base/'Review/moorings.json'
+  tied=json.loads(lines.read_text()) if lines.is_file() else {}
+  if tied.get('failures')!=0 or tied.get('vessels')!=len(fleet):pending['boats']=criteria['boats']
  for name,test,criterion in [('sight',lambda d:any(r['concerns'] for r in d.values()),'placements'),('refit',lambda d:d['untried'] or not d['trials'],'reuse')]:
   p=root/'Review'/(name+'.json')
   if not p.is_file() or not (d:=json.loads(p.read_text())) or test(d):pending[criterion]=criteria[criterion]

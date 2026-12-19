@@ -1,4 +1,4 @@
-"""Check every load door, hatch and gallery casement from both sides. Run from Gideon.
+"""Check every load door, hatch and gallery casement from both sides. Run from a prepared site.
 
 python src/door_pairs.py atlas/rooms --out Review/door-pairs.json --strict
 The street side sweeps an actor from 2.25 m outside to the leaf on the visible

@@ -120,7 +120,11 @@ def main(argv=None):
     p.add_argument("place", help="place id, name or part of a name")
     p.add_argument("--project", help="project checkout; defaults to ./project, ../project or the current checkout")
     p.add_argument("--out", type=Path, help="write the brief here as well as printing it")
+    p.add_argument("--tables", default=TABLES, help="folder of the place and quest .jsonl tables inside the project (default %(default)s)")
+    p.add_argument("--design", default=DESIGN, help="folder of the design documents inside the project (default %(default)s)")
     a = p.parse_args(argv)
+    # Another project keeps its records elsewhere. The defaults are skyrim-argonia's layout.
+    globals().update(TABLES=a.tables, DESIGN=a.design)
     root = project(a.project)
     if not root:
         print("No project checkout found. State that no quest records were read and design from the site documents.", file=sys.stderr)

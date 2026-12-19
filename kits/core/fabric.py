@@ -281,5 +281,6 @@ def site_plan(name):
  """Resolve a prepared working copy or importable source checkout."""
  root=Path(__file__).resolve().parents[1]
  path=root/'plans'/name
- if not path.is_file():path=root.parent/'cities/gideon'/name
+ # A source checkout reads the site folder tools/city.py names, Gideon by default.
+ if not path.is_file():path=Path(os.environ.get('CITY_SITE',root.parent/'cities/gideon'))/name
  return json.loads(path.read_text())

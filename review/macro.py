@@ -169,17 +169,35 @@ def sheet(roofs,boxes,wall,path,scale=6,span=(-100,-80,95,75)):
   d.rectangle([12,12+i*20,40,30+i*20],fill=tint(v));d.text((46,15+i*20),f'{v:.0f} m ridge above own ground',fill=(40,36,32))
  im.save(path,quality=90)
 
-def main(out='Review/macro.json'):
+SPEC=dict(anchors=[],town=dict(centre=[0.,0.],radius=90.,exclude=[]),hill=8.,ground=2.6,curtain='Curtain',
+ silhouette=dict(bounds=[-95,90,-75,70],maxWidth=60.,exclude=['Landscape','Street surfaces','District pavement']),
+ approaches=[],sheet=dict(span=[-100,-80,95,75]))
+def spec(path='plans/macro.json'):
+ """The site's report settings over the defaults. Every block is optional; a missing file uses the defaults."""
+ from pathlib import Path
+ out=json.loads(json.dumps(SPEC))
+ if Path(path).is_file():out.update(json.loads(Path(path).read_text()))
+ return out
+
+def where(db,ref,host):
+ """A built position from the site file: [x,y], {"host": label} or {"placements": label} (the mean placement centre)."""
+ if isinstance(ref,list):return tuple(ref)
+ if 'host' in ref:return host[ref['host']][:2]
+ return [r for r in db.execute("select avg((lo_x+hi_x)/2),avg((lo_y+hi_y)/2) from placement p join host h on h.id=p.host where h.label=?",(ref['placements'],))][0]
+
+def main(out='Review/macro.json',settings='plans/macro.json'):
  import gzip,sqlite3
- plan=json.load(open('survey/plan.json'));db=sqlite3.connect(':memory:')
+ plan=json.load(open('survey/plan.json'));db=sqlite3.connect(':memory:');s=spec(settings)
  db.deserialize(gzip.decompress(open('survey/index/city.sqlite.gz','rb').read()))
  host={l:(x,y,z,k) for l,x,y,z,k in db.execute('select label,x,y,z,kind from host')}
  # 1. pins, gates, roads and shore against the map
- shift=(21.,45.38)
  pins={k:loc(plan,v) for k,v in plan['pins'].items()}
- expected={'Gideon origin':pins['Gideon'],'Giovesse design pin':pins['Giovesse'],'Giovesse shifted pin':(pins['Giovesse'][0]+shift[0],pins['Giovesse'][1]+shift[1]),'South Watch pin':pins['SouthWatch']}
- castle=[r for r in db.execute("select avg((lo_x+hi_x)/2),avg((lo_y+hi_y)/2) from placement p join host h on h.id=p.host where h.label='Giovesse'")][0]
- built={'Gideon origin':(0,0),'Giovesse design pin':castle,'Giovesse shifted pin':castle,'South Watch pin':host['Watch'][:2]}
+ expected={};built={}
+ for a in s['anchors']:
+  # A shifted pin is the design pin moved by the agreed offset, as Giovesse's (+21, +45.38).
+  p=pins[a['pin']];d=a.get('shift')
+  expected[a['name']]=(p[0]+d[0],p[1]+d[1]) if d else p
+  built[a['name']]=where(db,a['built'],host)
  for i,name in plan['gates'].items():
   expected[name+' gate']=plan['wall'][int(i)];built[name+' gate']=host[name][:2]
  report=dict(build=db.execute("select v from meta where k='build'").fetchone()[0],anchors=residuals(expected,built))
@@ -187,27 +205,30 @@ def main(out='Review/macro.json'):
  for r,ax,ay,bx,by in db.execute('select route,ax,ay,bx,by from segment order by route,step'):
   routes.setdefault(r,[]).append((ax,ay));routes[r].append((bx,by))
  pts=np.array([p for l in routes.values() for a,b in zip(l[::2],l[1::2]) for p in np.linspace(a,b,max(2,int(hypot(b[0]-a[0],b[1]-a[1])*2)))])
- report['traces']={k:trace([loc(plan,p) for p in v],pts) for k,v in plan['external'].items()}
- report['traces'].update({k:trace(v,pts) for k,v in plan['roads'].items()})
+ report['traces']={k:trace([loc(plan,p) for p in v],pts) for k,v in plan.get('external',{}).items()}
+ report['traces'].update({k:trace(v,pts) for k,v in plan.get('roads',{}).items()})
  height=np.load('survey/height.npy');x0,y1=loc(plan,[0,0])
- report['shore']=shore([[loc(plan,p) for p in poly] for poly in plan['land']],height,x0,y1)
+ report['shore']=shore([[loc(plan,p) for p in poly] for poly in plan['land']],height,x0,y1) if plan.get('land') else {}
  # 2. ridges
  skip="p.piece not like 'Chimney%' and p.piece not like 'Creeper%' and p.piece not like '%Banner%' and p.piece not like '%Flag%'"
  roofs=[r for r in db.execute(f"select h.label,h.x,h.y,h.z,max(p.hi_z),h.kind,h.levels from placement p join host h on h.id=p.host where h.kind in('building','wing') and {skip} group by h.id")]
- inside=lambda r:hypot(r[1],r[2])<90 and not r[0].startswith(('Reed','Giovesse'))
- hill=lambda r:r[3]>8
+ town=s['town'];(tx,ty),reach,away=town['centre'],town['radius'],tuple(town['exclude'])
+ inside=lambda r:hypot(r[1]-tx,r[2]-ty)<reach and not (away and r[0].startswith(away))
+ hill=lambda r:r[3]>s['hill']
  report['ridges']=dict(lowerTown=bands([r[:5] for r in roofs if inside(r) and not hill(r)]),hill=bands([r[:5] for r in roofs if inside(r) and hill(r)]),
   all=[dict(name=r[0],kind=r[5],levels=r[6],at=[round(r[1],1),round(r[2],1)],base=round(r[3],2),ridge=round(r[4],2)) for r in sorted(roofs)])
  # the curtain against the roofs behind it: a ridge below the parapet never reaches a ground-level skyline
- gates=tuple(plan['gates'].values())+('Curtain',)
+ gates=tuple(plan['gates'].values())+(s['curtain'],)
  rim=[r for r in db.execute(f"select p.piece,count(*),max(hi_z) from placement p join host h on h.id=p.host where h.label in({','.join('?'*len(gates))}) and {skip} and p.piece not like 'Ivy%' and p.piece not like 'Standard%' group by p.piece",gates)]
- wall=lambda k:k=='Curtain' or k.startswith('CurtainTrim') # a trimmed panel is the same wall
+ wall=lambda k:k==s['curtain'] or k.startswith(s['curtain']+'Trim') # a trimmed panel is the same wall
  parapet=max(z for k,n,z in rim if wall(k));low=[r[4] for r in roofs if inside(r) and not hill(r)]
- report['curtain']=dict(parapet=round(parapet,2),ground=2.6,above={k:dict(count=n,top=round(z,2)) for k,n,z in rim if z>parapet and not wall(k)},
+ report['curtain']=dict(parapet=round(parapet,2),ground=s['ground'],above={k:dict(count=n,top=round(z,2)) for k,n,z in rim if z>parapet and not wall(k)},
   ridgesBelowParapet=sum(z<=parapet for z in low),lowerTownRidges=len(low))
  # 3. silhouettes of the walled town from the four compass sides
- boxes=[r for r in db.execute(f"select lo_x,lo_y,hi_x,hi_y,hi_z from placement p join host h on h.id=p.host where h.kind in('building','wing','assembly') and h.label not in('Landscape','Street surfaces','District pavement') and {skip} and hi_x>-95 and lo_x<90 and hi_y>-75 and lo_y<70 and hi_x-lo_x<60")]
- homes=[r for r in db.execute(f"select lo_x,lo_y,hi_x,hi_y,hi_z from placement p join host h on h.id=p.host where h.kind in('building','wing') and {skip} and hi_x>-95 and lo_x<90 and hi_y>-75 and lo_y<70")]
+ sil=s['silhouette'];(bx0,bx1,by0,by1),wide,bare=sil['bounds'],sil['maxWidth'],tuple(sil['exclude'])
+ within="hi_x>? and lo_x<? and hi_y>? and lo_y<?";window=(bx0,bx1,by0,by1)
+ boxes=[r for r in db.execute(f"select lo_x,lo_y,hi_x,hi_y,hi_z from placement p join host h on h.id=p.host where h.kind in('building','wing','assembly') and h.label not in({','.join('?'*len(bare))}) and {skip} and {within} and hi_x-lo_x<?",(*bare,*window,wide))]
+ homes=[r for r in db.execute(f"select lo_x,lo_y,hi_x,hi_y,hi_z from placement p join host h on h.id=p.host where h.kind in('building','wing') and {skip} and {within}",window)]
  # an orthographic silhouette is the same from opposite sides, so two axes cover the four compass views
  views={'North and south views (west to east)':0,'East and west views (north to south)':270}
  report['skyline']={k:skyline(boxes,a) for k,a in views.items()}
@@ -221,16 +242,15 @@ def main(out='Review/macro.json'):
  # the ring runs counter-clockwise, so the town is on the left of each curtain length
  wall=solved(plan,host);ring=wall+wall[:1]
  report['wallEdge']=[dict(index=i,start=a,end=b,length=round(hypot(b[0]-a[0],b[1]-a[1]),1),built=frontage(foot,[a,b],1.5,9.5)['left']) for i,(a,b) in enumerate(zip(ring,ring[1:]))]
- # 5. the way into Giovesse
+ # 5. the ways into each remote site
  roads={k:v for k,v in routes.items() if k.startswith('road/')}
- report['giovesse']=approaches(roads,castle,60.)
- report['watch']=approaches(roads,host['Watch'][:2],25.)
- sheet(report['ridges']['all'],[r for r in db.execute(f"select h.label,lo_x,lo_y,hi_x,hi_y from placement p join host h on h.id=p.host where h.kind in('building','wing') and {skip}")],wall,'Review/macro-ridges.jpg')
+ for a in s['approaches']:report[a['key']]=approaches(roads,where(db,a['site'],host),a['radius'])
+ sheet(report['ridges']['all'],[r for r in db.execute(f"select h.label,lo_x,lo_y,hi_x,hi_y from placement p join host h on h.id=p.host where h.kind in('building','wing') and {skip}")],wall,'Review/macro-ridges.jpg',span=tuple(s['sheet']['span']))
  open(out,'w').write(json.dumps(report,indent=1))
  return report
 
 if __name__=='__main__':
  r=main(*sys.argv[1:2])
  for row in r['anchors']:print(row)
- for k in ('traces','shore','curtain','skyline','roofline','frontage','wallEdge','giovesse','watch'):print(k,json.dumps(r[k]))
+ for k in ('traces','shore','curtain','skyline','roofline','frontage','wallEdge',*(a['key'] for a in spec()['approaches'])):print(k,json.dumps(r[k]))
  print({k:v for k,v in r['ridges'].items() if k!='all'})

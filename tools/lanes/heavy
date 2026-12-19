@@ -1,0 +1,33 @@
+#!/bin/bash
+# Shared memory gate for parallel lanes on one host. First come, first served.
+#   heavy <GB> <command...>
+# Declare the job's peak memory in GB. Typical costs measured on Gideon (16 GB host): textured NEAR render 11,
+# full-district CLAY render 9, CLAY+NEAR render 5-7, LEVEL=1 textured render 5, room render 3,
+# survey/build/interiors/review rebuild 4, other heavy python 2.
+# HEAVY_SLOTS names the shared slot folder (default /home/user/lanes/.slots). Its file `budget` holds the
+# booking budget in GB (default 16) and may be changed while jobs wait.
+# Replace this file only by rename. A running shell reads its script incrementally.
+gb=$1; shift
+dir=${HEAVY_SLOTS:-/home/user/lanes/.slots}; mkdir -p $dir; me=$dir/job.$$; seq=$dir/seq.$$
+trap 'rm -f $me $seq' EXIT
+turn() {
+  local ahead=0 f pid s mine n
+  if [ ! -e $seq ]; then
+    # Take a place in line at once. The slot file reserves the memory, so later arrivals cannot overtake.
+    n=$(( $(cat $dir/counter 2>/dev/null || echo 0) + 1 )); echo $n > $dir/counter; echo $n > $seq; echo $gb > $me
+  fi
+  mine=$(cat $seq)
+  for f in $dir/job.*; do [ -e "$f" ] || continue; pid=${f##*.}; [ "$pid" = "$$" ] && continue
+    if ! kill -0 $pid 2>/dev/null; then rm -f $f $dir/seq.$pid; continue; fi
+    s=$(cat $dir/seq.$pid 2>/dev/null || echo 0)
+    [ "$s" -lt "$mine" ] && ahead=$((ahead+$(cat $f)))
+  done
+  # Declared sizes are peaks that jobs hold only briefly, so the budget over-books the host and
+  # a second test on memory really free keeps the kernel from killing anything.
+  BUDGET=$(cat $dir/budget 2>/dev/null || echo 16)
+  free=$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo)
+  [ $ahead -eq 0 ] || { [ $((ahead+gb)) -le $BUDGET ] && [ $free -ge $((gb+3)) ]; }
+}
+# The lock lives only inside the subshell, so the gated command can never inherit it.
+until ( flock 8; turn ) 8>$dir/gate; do sleep 3; done
+"$@" 8>&- 9>&-

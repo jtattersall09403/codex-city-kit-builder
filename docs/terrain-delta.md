@@ -1,19 +1,28 @@
 # Measure the terrain patch Gideon will need
 
-The city's own landform is a placeholder drawn from a 600 metre map. The downstream world has its own generated ground. This page says where that ground lives, what could and could not be read from the checkout, and how far the two are apart. Nothing in the city was changed for it. The figures below are an **estimate from a local trial**, not the pinned heightmap.
+The city's own landform is a placeholder drawn from a 600 metre map. The downstream world has its own generated ground. This page says where that ground lives, what to supply, how far the two are apart and what the smallest patch is. Nothing in the city was changed for it. The figures below are an **estimate from a local trial**, not the pinned heightmap, and they predate the roads lane (see [Rerun after the roads lane](#rerun-after-the-roads-lane)).
+
+The tool is generic. `tools/terrain_delta.py` takes its report regions, its named sites and the ground and water the built work requires from the site's `terrain-delta.json` (Gideon: [cities/gideon/terrain-delta.json](../cities/gideon/terrain-delta.json), copied to `work/Gideon/plans` by `prepare`). A new city writes its own file in the same terms and passes `--site work/<City>`.
 
 ## Where the real ground is
 
 skyrim-argonia builds one heightmap for the province with `python3 -m tools.newworld.terrain`. The standing build is `20261111T100156Z`: 6849 by 5761 float32 samples in game units, one every 128 units, north-up, water at 0, north-west corner at world (-442368, 360448). `newworld/sources/ground_base.json` pins it by SHA-256 `11e61844…`. It is written to `out/newworld/terrain/heightmap.npy` and copied to the project's private bucket. Neither is in a clone: `out/` is untracked and there are no LFS objects. The bucket read was refused to the review session. `newworld/sources/ground_patches.jsonl` is empty, so no local patch touches Gideon yet. The relief layer that adds hills over the base was still being built and is not included.
 
-The owner can settle the exact answer with one small file. Rows 2670 to 3015 and columns 1383 to 1727 of the standing heightmap cover the survey square with eight samples of margin.
+## What the owner supplies
+
+One small file settles the exact answer: a window of the real heightmap, cut in the downstream checkout where `out/newworld/terrain/heightmap.npy` exists. Rows 2670 to 3015 and columns 1383 to 1727 of the standing build `20261111T100156Z` cover the survey square with eight samples of margin. Run this in the skyrim-argonia checkout and copy `gideon-window.npy` to this repository's root:
 
 ~~~sh
 python3 -c "import numpy as np;np.save('gideon-window.npy',np.load('out/newworld/terrain/heightmap.npy',mmap_mode='r')[2670:3016,1383:1728])"
+~~~
+
+Also report the build id of that heightmap and Gideon's and South Watch's current rows in the place table. If the build is not `20261111T100156Z`, or the anchor below has changed, recompute the window: column = (anchor x + 70 × east − origin west) / 128 and row = (origin north − anchor y − 70 × north) / 128 for the survey corners east, north = (−310.8, 258.3) and (289.2, −341.7), the corners of `plan.json`, then widen by eight samples each side. Then, after `python tools/city.py survey` has written `work/Gideon/survey`:
+
+~~~sh
 python tools/terrain_delta.py gideon-window.npy --origin -265344 18688 --anchor -242503.7 -450.6 --watch 159.45 -193.68
 ~~~
 
-The origin of a window is the full origin moved by 128 units a column east and a row south. The anchor is Gideon's row in the place table. `--watch` is the project pin of South Watch in metres from Gideon. The tool registers with the staging transform, world = anchor + 70 × (east, north), and samples on the world's own LAND points. It writes `terrain-delta.json`, `terrain-delta.jpg` and `terrain-water.jpg` to work/Gideon/Review.
+The origin of a window is the full origin moved by 128 units a column east and a row south. The anchor is Gideon's row in the place table. `--watch` is the project pin of South Watch in metres from Gideon (the site file's `moved` entry names the site and its 40 m disc). `--site` defaults to work/Gideon, `--out` to its Review folder and `--spec` to its `plans/terrain-delta.json`. The tool registers with the staging transform, world = anchor + 70 × (east, north), and samples on the world's own LAND points. It writes `terrain-delta.json`, `terrain-delta.jpg`, `terrain-water.jpg` and `terrain-required.jpg`. A route the site file names that the survey index does not hold is listed under `missingRoutes` and printed; it is never silently dropped. The tool is on demand: no city task runs it, because the heightmap lives downstream.
 
 ## What the trial is
 
@@ -62,7 +71,7 @@ The whole-square row overstates the work. Outside the built places the city's gr
 
 The owner's question is narrower than the square: only the ground the built work stands on, eased into the world. The tool reports it as `required` and draws `terrain-required.jpg`. These figures are still from the locally regenerated trial terrain and not the pinned heightmap. Rerun them on the real one.
 
-The footprint is the curtain and everything inside it, the Giovesse boxes with the mound above 6 metres and its hamlet, the watch and its bank, the gardens, causeway and bridge seats, and the five outbound ways with 5 metres either side. Where the city is dry the world must take the city's height. Where the city is wet (quay, moorings, lodges, boardwalks and the wall foot) the world only has to be at least as deep, so those samples count cut and never fill.
+The footprint is the curtain and everything inside it, the Giovesse boxes with the mound above 6 metres and its hamlet, the watch and its bank, the gardens, causeway, bridges, bridge seats and piers, the road walls, the East Road bridge, the Watch Track and the South Road with its sluices, and the six outbound ways (east, south, Castle Road, Giovesse, the common entry and the Watch Track) with 5 metres either side. The table below was measured before the roads lane added the bridge piers, road walls, East Road, Watch Track and South Road groups and the Watch Track way. Where the city is dry the world must take the city's height. Where the city is wet (quay, moorings, lodges, boardwalks and the wall foot) the world only has to be at least as deep, so those samples count cut and never fill.
 
 | Part | Area m² | Changed over 0.5 m | Mean m | 95 % m | Max m | Fill m³ | Cut m³ | Water added m² | Water removed m² |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -72,7 +81,7 @@ The footprint is the curtain and everything inside it, the Giovesse boxes with t
 
 Together that is 103,600 m², under three tenths of the square. Of the 9,606 m² that must be water, 7,854 m² already is and 1,752 m² of world land has to be dredged.
 
-**Span, do not dam.** A piece of required ground of 500 m² or less that stands on world water and touches required water stays water, and the skirt may not raise the water it joins. Two pieces qualify, 435 m² together, with a 10 m² nib of the old east abutment: the way off the east bridge, where the world's river runs 25 metres east of the city's and filling it left a shard of land north of the bridge, and a channel under the south way at the edge of the square. Both need a longer span or a culvert downstream. Along the east way the water now runs unbroken for 46.5 metres, from x 77 to x 122, against 28.4 metres of bridge today. Extend the east bridge by about 20 metres on its east end, following the way's turn to the north-east, to a deck of about 49 metres between seats. Beyond the new east seat the way runs along the widened river's shore for about 60 metres and a few samples of its verge stand at the water's edge, so give it a revetment or move the seat a little further.
+**Span, do not dam.** A piece of required ground of 500 m² or less that stands on world water and touches required water stays water, and the skirt may not raise the water it joins. Two pieces qualify, 435 m² together, with a 10 m² nib of the old east abutment: the way off the east bridge, where the world's river runs 25 metres east of the city's and filling it left a shard of land north of the bridge, and a channel under the south way at the edge of the square. Both needed a longer span or a culvert downstream. Along the east way the water ran unbroken for 46.5 metres, from x 77 to x 122, against 28.4 metres of bridge. The roads lane has since done both: the East Bridge is eight arches, 51.2 metres between seats from (75.2, −44.4) to (126.21, −40.0) (`plan.json` `spans["East Bridge"]`, `extend` 23.3 and a `reach` of two rings, which `land.py` accepts as one ring or a list); the East Road crosses on a six-arch bridge; the South Road has sluices; and road walls revet each outbound shoulder that stands above its bank. Rerun the tool to see what span or revetment the real heightmap still asks for.
 
 **No spits, no fringe.** Skirt ground narrower than 16 metres with water on both sides, or between the footprint and water, is taken to half a metre under water and the blend is laid again round it. A nib of required ground smaller than a 16 metre square left alone between waters goes with it. Opening the patched shore by an 8 metre disc is what finds them, so it also rounds the points off. Required ground is never trimmed, and a bank that joins two pieces of required ground, as between the wall and the west bridge seat, is kept. On the trial this drowns 2,304 m² in 64 places. The largest are the bank on the west side of the river north of the east bridge with the islet south of it (about 660 m² together, so the river now meets the wall foot in one concave shore), 341 m² and 197 m² of shore by the South Watch, 187 m² on the east way, and 150 m² at the north wall foot. The rest are under 110 m² each.
 
@@ -84,10 +93,14 @@ Measured on the trial, the skirt averages 42 metres wide. The patched ground in 
 
 About 128,000 m³ of the skirt's cut, five sixths, is the world's Giovesse rise above 6 metres, and 56,600 m³ of the ground cut lies in the same north-east quarter. The rise sits 44 metres from the city's castle and inside the skirts of the castle, Castle Road and the north-east wall. Move the downstream pin onto the city's castle and most of that cut and of the ground cut goes away.
 
+## Rerun after the roads lane
+
+Every figure on this page is from the trial terrain and the survey before the roads lane. The site file now includes the new groups and the Watch Track. Rerun the command in [What the owner supplies](#what-the-owner-supplies) on the real window and replace the tables with its `terrain-delta.json` (`regions`) and `required`. Keep the patch rules: the smallest required ground for the built things, a smooth height-blend skirt and no sharp edges, spits or fringes.
+
 ## Check the tool
 
 ~~~sh
 python -m unittest tests.test_terrain_delta tests.test_macro
 ~~~
 
-The tests place a known plane, a moved anchor, mixed cut, fill and water, skewed regions, and a terrace and two basins with their skirt, a way that crosses a world river beside the city's own, a ridge, a neck and a nib between waters, and a bank between a wall and a river with a bridge seat beside it. Rerun the comparison whenever the survey landform, the anchor or the downstream base changes.
+The tests place a known plane, site-file terms on an unseen layout (conjunctions, unions, missing routes, and that the Gideon file names the roads lane's groups), a moved anchor, mixed cut, fill and water, skewed regions, and a terrace and two basins with their skirt, a way that crosses a world river beside the city's own, a ridge, a neck and a nib between waters, and a bank between a wall and a river with a bridge seat beside it. Rerun the comparison whenever the survey landform, the anchor or the downstream base changes.

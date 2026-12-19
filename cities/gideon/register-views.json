@@ -1,0 +1,66 @@
+{
+ "units": "Site cameras in survey/views.json that also inspect a review subject, by subject label. review/register_review.py adds them to the subject's views.",
+ "views": {
+  "Giovesse hut 1": [
+   "Hut1",
+   "Porch1"
+  ],
+  "Giovesse hut 2": [
+   "Hut2",
+   "Porch2"
+  ],
+  "Giovesse hut 3": [
+   "Hut3",
+   "Porch3"
+  ],
+  "Governor": [
+   "Court",
+   "Gallery",
+   "Mosaic",
+   "Arcade",
+   "Reverse"
+  ],
+  "Soulrest coaster district": [
+   "Coaster",
+   "Board",
+   "Bow",
+   "Cabin"
+  ],
+  "Reed lodge 1": [
+   "Lodge1",
+   "Reed1"
+  ],
+  "Reed lodge 2": [
+   "Lodge2",
+   "Reed2"
+  ],
+  "Reed lodge 3": [
+   "Lodge3",
+   "Reed3"
+  ],
+  "Reed lodge 4": [
+   "Lodge4",
+   "Reed4"
+  ],
+  "Reed lodge 5": [
+   "Lodge5",
+   "Reed5"
+  ],
+  "Reed lodge 6": [
+   "Lodge6",
+   "Reed6"
+  ],
+  "Reed lodge 7": [
+   "Lodge7",
+   "Reed7"
+  ],
+  "Reed lodge 8": [
+   "Lodge8",
+   "Reed8"
+  ],
+  "Reed lodge 9": [
+   "Lodge9",
+   "Reed9"
+  ]
+ }
+}
