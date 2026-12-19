@@ -1,22 +1,22 @@
 {
- "note": "Packing policy for Gideon. Budget recorded with pack.py --check --record on the integrated closing build of 2026-12-19 (4074 placements, open drum wickets, trimmed C03 panels). See docs/performance.md.",
+ "note": "Packing policy for Gideon. Budget recorded with pack.py --check --record on the final integrated build of 2026-12-19 (4051 placements, held curtain foot, hut side packing). See docs/performance.md.",
  "limit": 2000,
  "span": 10,
  "member": 40000,
  "dense": 6000,
  "total": 150000,
  "budget": {
-  "references": 2768,
-  "nearShapes": 14632,
-  "nearTriangles": 63535713,
-  "distantShapes": 10619,
-  "distantTriangles": 1438266,
-  "viewShapes95": 8674.249999999996,
-  "viewTriangles95": 30701637.749999996,
-  "collisionBoxes": 11927,
+  "references": 2770,
+  "nearShapes": 14631,
+  "nearTriangles": 63553560,
+  "distantShapes": 10617,
+  "distantTriangles": 1442423,
+  "viewShapes95": 8682.549999999988,
+  "viewTriangles95": 30702655.15,
+  "collisionBoxes": 11930,
   "texturePairsCell": 42,
-  "lod4BlockTriangles": 9013,
-  "lod8BlockTriangles": 11959,
+  "lod4BlockTriangles": 9061,
+  "lod8BlockTriangles": 12003,
   "shapesOverLightLimit": 1
  }
 }
