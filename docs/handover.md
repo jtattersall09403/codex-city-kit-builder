@@ -7,6 +7,7 @@ This page records the draft of Gideon that is ready to stage, how to rebuild it 
 * Check out branch `claude/peaceful-feynman-lbjgmr` of this repository at the commit that adds this page or later.
 * The downstream checkout used for the final build was skyrim-argonia `2ad3c04e3df151a10e1c1ea2810cd213eb90c88c`. The survey was researched against `178468086b13c6e84183ccf4e208deb22f32463d`. Inspect anchor changes in place records since then.
 * The draft was built, packed and transferred at `a56e80b`. Later commits generalise the kit (arena, roads, swing doors, hut layout, new-site records, site namespace) without changing Gideon: placements, piece bakes, pack groups and interaction rows were compared with that commit and are identical. The commit after `b1a0e13` changes Gideon on purpose: the build seats a stock `DrainSlot` under each gutter shoe that discharges onto paving (`kits/core/outfalls.drain`, bedded on the paving under the shoe), which adds two drains under the fall tie at Chandler's shelter. The local `work/Gideon` draft predates that commit and does not hold the drains; the Argonia agent rebuilds from source anyway. A side rebuild at that commit (`work/GideonNext`: survey, review and pack check, with the maps and interior shells carried over from `work/Gideon`) gave the survey-frame counts below; its layout equals the draft's with the two drains appended. The project variant was not transferred in the side folder, so its counts marked derived are reasoned from the same change. A rebuild at the branch head should give the counts below.
+* On the machine that made this record, the two-drain build was transferred into a side folder, `work/GideonNext`, on 19 December 2026: packing read back, 615 of 615 survey goals and 620 of 620 project goals on both streams. The counts below are measured from that transfer. Its interiors were carried over from `work/Gideon`, not rebuilt. The older `work/Gideon` draft was left in place.
 
 ## Prerequisites
 
@@ -34,8 +35,8 @@ After an accepted rebuild, copy the printed budget into `cities/gideon/pack.json
 
 | Check | Survey frame | Project variant |
 | --- | ---: | ---: |
-| Placements after packing | 2,771 (4,053 modular) | 2,778 (derived) |
-| NIF files | 1,793 (derived) | 1,801 (derived) |
+| Placements after packing | 2,771 (4,053 modular) | 2,778 |
+| NIF files | 1,794 | 1,802 |
 | DDS textures | 86 | 86 |
 | Navigation goals passed, both streams | 615 of 615, 219 journeys | 620, 224 journeys |
 | Door slots in `interactions.json` | | 87 |
