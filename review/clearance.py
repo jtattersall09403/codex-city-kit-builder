@@ -1,4 +1,4 @@
-"""Inspect reserved volumes in one or more baked room sets. Run from Gideon.
+"""Inspect reserved volumes in one or more baked room sets. Run from the work folder (work/Gideon or work/<Site>).
 
     python src/clearance.py atlas/rooms --out Review/clearance.json
     python src/clearance.py atlas/rooms --only Custody BathInn --strict

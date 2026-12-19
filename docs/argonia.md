@@ -1,5 +1,7 @@
 # Staging Gideon for skyrim-argonia
 
+The [hand-over record](handover.md) gives the exact revision, commands, expected counts and open defects of the current draft.
+
 These instructions prepare an **unaccepted draft** outside the mod. Use the [queryable survey](survey.md) to identify hosts, intended services and outstanding decisions before staging. A mod maintainer must still merge records, validate in the Creation Kit and test in Skyrim SE. No ESP is emitted.
 
 ## Inputs
@@ -29,7 +31,11 @@ Follow the single northern road from the gate across the saddle to the hamlet, t
 | File | Use |
 | --- | --- |
 | Data | Matched mesh and texture subtree: near NIFs and the distant mid tier (`_lod_0`), which serves the explorer and review renders, not the LOD generator |
-| LOD | Object LOD candidates: `meshes/Argonia/Gideon/<mesh>_lod_0.nif` (LOD4) and `_lod_1.nif` (LOD8) for every model over 512 units, and `lod.json` |
+| LOD | Object LOD candidates: `meshes/Argonia/Gideon/<mesh>_lod_0.nif` (LOD4) and `_lod_1.nif` (LOD8) for every model over 512 units, and `lod.json`. Present only when the transfer found a NIF writer (`NIF_WRITER`, else the compiled nifly writer); otherwise `Review/pack.json` records the skip |
+| registration.json | The staging transform per site: Gideon anchor, `built_world`, `project`, `correction_m` and `applied_m` for Giovesse and South Watch |
+| integration.json | Draft status, counts of references, reservations and bases, units, water level and cell size |
+| placements.json | The packed placement rows in project metres, the source of `refs` |
+| district.json, walks.json, spaces.json, blocks.json, arena.json, groups.json, fleet.json | Survey data of the registered variant: roads and hosts, walking lines, named open spaces, house blocks, the arena, packed groups and the moored fleet. A site without one of these omits it |
 | bases.json | Proposed base records, bounds and signatures |
 | refs/cy*.jsonl | Placed references partitioned by cell row |
 | interactions.json | Independent DOOR slots for entries, gallery doors, hatches and same-cell swing leaves |
