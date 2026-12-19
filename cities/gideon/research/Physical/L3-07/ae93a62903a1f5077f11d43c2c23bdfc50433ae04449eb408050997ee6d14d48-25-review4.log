@@ -1,0 +1,411 @@
++ /home/user/codex-city-kit-builder/.venv/bin/python src/work.py --publish
+Current phase 3 Remaining by level {'1': [], '2': [], '3': ['L3-01', 'L3-06', 'L3-07', 'L3-08', 'L3-16', 'L3-18', 'L3-19', 'L3-20']}
+{'1': {'active': 12, 'retest': 5}, '2': {'active': 16}, '3': {'active': 23, 'retest': 1, 'queued': 2, 'blocked': 1}}
+L1-01 active Trace exposed defects to shared constructors
+L1-02 active Finish projecting stone, returns and lintels
+L1-03 active Break up pins and peened studs
+L1-04 retest Check continuous timber knees
+L1-05 active Work broad board edges and end grain
+L1-06 retest Calibrate warm and grey wood
+L1-07 active Bed iron fittings in graded stone
+L1-08 retest Vary kerb and channel stone
+L1-09 retest Separate wet crowns from drained paving
+L1-10 active Fit individual fired tiles and flags
+L1-11 retest Separate dirt from wear and moisture
+L1-12 active Check paint, UVs, mipmaps and normal detail
+L1-13 active Inspect thatch, cordage, cloth and climbing growth
+L1-14 active Inspect glass, light fittings and hard fired stock
+L1-15 active Erode weathered and broken stone
+L1-16 active Complete physical evidence for all stock
+L2-01 active Prove the minimum reusable stock set
+L2-02 active Join crooked streets around corners
+L2-03 active Fit house backs to hills and curtains
+L2-04 active Join the arena and its undercroft
+L2-05 active Connect public spaces, stairs and bridges
+L2-06 active Assemble working quays and moored hulls
+L2-07 active Vary huts, platforms and ruin sockets
+L2-08 active Match enclosed functional interiors
+L2-09 active Make services and history swappable
+L2-10 active Rebuild a second settlement from clean inputs
+L2-11 active Budget and export the kit
+L3-01 active Reconcile layout and distant silhouettes
+L3-02 active Close or justify each outer wall gap
+L3-03 active Resolve four detached street plots
+L3-04 active Complete the hill-platform backs
+L3-05 active Inspect the arena perimeter and west yard
+L3-06 active Eliminate unintended exposed terrain
+L3-07 active Dress and inspect each named outdoor space
+L3-08 active Travel the whole district in both directions
+L3-09 active Finish the quay and Saxhleel quarter
+L3-10 active Fit Giovesse and its common
+L3-11 active Walk the haunted dungeon
+L3-12 active Review the South Watch and cellar
+L3-13 active Retest North walk shops
+L3-14 active Retest smithy, baths and company rooms
+L3-15 active Complete enclosed interiors and daylight
+L3-16 retest Publish place data and integration anchors
+L3-17 active Check browser detail and memory
+L3-18 queued Finish placement and view reviews
+L3-19 blocked Verify in the actual game
+L3-20 queued Final review and reusable release
+L1-17 active Recover timber detail in the explorer
+L2-12 active Build occupied curtain bays
+L2-13 active Occupy the terrace below the coping
+L2-14 active Rebuild the ceremonial stair
+L2-15 active Keep small craft dry
+L3-21 active Fit occupied homes in the Castle bank wall
+L3-22 active Tie the scriptorium into the hill
+L3-23 active Repair the stair from the arena road
+L3-24 active Resolve skewed gate returns
+L2-16 active Lay outbound roads, causeways and bridges from data
+L3-25 active Finish the roads and bridges beyond the gates
+L3-26 active Rebuild the Giovesse castle stair as original fabric
+L3-27 active Pack the city the Skyrim way before export
++ bash src/recast.sh
++ bash src/review.sh
+Street components [[9, 12, 17, 27, 34, 35], [10, 14, 25, 32, 33], [11], [15], [18, 26], [20], [21, 28], [23, 37], [24, 39], [30], [38], [41], [8, 13, 16, 19, 22, 29, 31, 36, 40, 43, 44]]
+Covered passages 12 bearing m 62.792
+Curtain walk roofs 6 cover m2 184.88
+Buildings 61
+4074 instances 63782726 near tris
+{'rooms': 66, 'galleries': 17, 'changedLinks': 0, 'changedFiles': 0, 'written': 0}
+{"buildings": 61, "wings": 10, "vessels": 17, "briefs": 114, "modes": {"load": 59, "link": 12, "hatch": 4, "proposed": 2, "open": 32, "undercroft": 1, "cabin": 2, "candidate": 1, "shell": 1}, "interactions": {"entry": 62, "gallery": 17, "trap": 4}, "functions": {"gideon": 19, "giovesse": 3}, "loadDestinations": 66, "prototypes": 66, "classifications": {"enclosed load destination": 66, "unassigned volume": 14, "exterior": 34}}
+routes.csv 14 collisions 0 terrain intrusions 0
+doors.csv 59 collisions 0 terrain intrusions 0
+{'mapPins': {'Gideon': (0.0, 0.0), 'Giovesse': (103.59375, 34.31294678316124), 'SouthWatch': (139.21875, -171.5647339158062)}, 'anchors': {'Gideon': (0, 0), 'Giovesse': (125.0, 79.38), 'SouthWatch': (139.21875, -171.5647)}, 'levels': {'0': {'tris': 63782726, 'submissions': 18058, 'libraryBytes': 1747888992}, '1': {'tris': 1578864, 'submissions': 14450, 'libraryBytes': 52554048}}, 'buildings': 61, 'proxies': 12003, 'agent': [0.45714285714285713, 1.8285714285714285], 'placements': 4074}
+Envelope conflicts [('Giovesse hut 2', 'Giovesse hut 1', 'incorrect party joint', 0.0, 0.33209999999998235), ('Castle bank tally house', 'Castle bank factors', 0.0, 0.0), ('Upper gate herb dryer', 'Upper gate eel seller', 0.0, 0.0)]
+Two-way issues []
+collapsed []
+routes.csv 14 collisions 0 terrain intrusions 0
+doors.csv 59 collisions 0 terrain intrusions 0
+{'mapPins': {'Gideon': (0.0, 0.0), 'Giovesse': (103.59375, 34.31294678316124), 'SouthWatch': (139.21875, -171.5647339158062)}, 'anchors': {'Gideon': (0, 0), 'Giovesse': (125.0, 79.38), 'SouthWatch': (139.21875, -171.5647)}, 'levels': {'0': {'tris': 63782726, 'submissions': 18058, 'libraryBytes': 1747888992}, '1': {'tris': 1578864, 'submissions': 14450, 'libraryBytes': 52554048}}, 'buildings': 61, 'proxies': 12003, 'agent': [0.45714285714285713, 1.8285714285714285], 'placements': 4074}
+1076 sweeps, 0 body contacts by segment, 0 overhead advisories
+near 10 fittings []
+far 10 fittings []
+Soulrest coaster 1.994 1.935 0.0 [-95.7  -2.2 -95.7  -4.1] 2 []
+Salt lighter 1.787 0.446 0.0 [-94.2 -18.7 -94.2 -19.1] 2 []
+Tide-Born visitor 3.316 0.352 0.0 [-94.3  14.3 -94.3  14. ] 2 []
+Reed mooring 1 3.801 0.075 0.0 [-97.4  40.6 -97.4  40.6] 2 []
+Reed mooring 2 2.598 0.076 0.0 [-114.9   25.4 -114.9   25.3] 2 []
+Reed mooring 3 2.885 0.076 0.0 [-134.3   58.6 -134.2   58.6] 2 []
+Reed mooring 4 3.832 0.075 0.0 [-128.4   14.6 -128.4   14.6] 2 []
+Reed mooring 5 2.213 0.075 0.0 [-82.5  31.4 -82.5  31.4] 2 []
+Bank courier 2.263 0.141 0.0 [-99.2  19.8 -99.2  20. ] 2 []
+Net ferry 3.065 0.141 0.0 [-111.2   17.3 -111.3   17.3] 2 []
+Reed carrier 3.843 0.141 0.0 [-94.3   3.3 -94.3   3.5] 2 []
+Dispatch boat 4.391 0.141 0.0 [-101.7    3.3 -101.7    3.5] 2 []
+Shuttle 3.202 0.141 0.0 [-99.3 -13.2 -99.3 -13. ] 2 []
+Marsh ferry 3.886 0.141 0.0 [-99.7 -29.2 -99.7 -29. ] 2 []
+Pilot canoe 3.66 0.141 0.0 [-97.8 -36.8 -97.8 -37. ] 2 []
+Salt boat 3.243 0.141 0.0 [-112.2  -31.7 -112.3  -31.7] 2 []
+River float 3.109 0.141 0.0 [-110.1  -40.1 -110.1  -40.2] 2 []
+Soulrest coaster Painter_4151_793_50 4.151 0.793 [np.float64(49.3), np.float64(49.8)] [0.0, 0.54] 1.24 0
+Soulrest coaster Painter_2541_701_50 2.541 0.701 [np.float64(50.1), np.float64(50.6)] [0.0, 0.67] 1.243 0
+Salt lighter Painter_2236_234_50 2.236 0.234 [np.float64(51.1), np.float64(50.3)] [0.0, 0.77] 1.24 0
+Salt lighter Painter_1982_325_50 1.982 0.325 [np.float64(51.5), np.float64(51.4)] [0.0, 0.57] 1.239 0
+Tide-Born visitor Painter_835_161_50 0.835 0.161 [np.float64(49.7), np.float64(50.9)] [0.47, 0.29] 1.078 0
+Tide-Born visitor Painter_1757_161_50 1.757 0.161 [np.float64(52.3), np.float64(50.7)] [0.47, 0.03] 1.079 0
+Reed mooring 1 Painter_1154_345_44 1.154 0.345 [np.float64(45.2), np.float64(44.2)] [0.0, 0.0] 0.326 0
+Reed mooring 1 Painter_1154_345_44 1.154 0.345 [np.float64(45.2), np.float64(44.2)] [0.0, 0.0] 0.326 0
+Reed mooring 1 {'shoe': True, 'samples': 146, 'openWaterMm': 10, 'largestStepMm': 328, 'lowestTreadM': 0.134}
+Reed mooring 2 Painter_438_148_44 0.438 0.148 [np.float64(44.0), np.float64(43.6)] [0.0, 0.0] 0.18 0
+Reed mooring 2 Painter_438_148_44 0.438 0.148 [np.float64(44.0), np.float64(43.6)] [0.0, 0.0] 0.18 0
+Reed mooring 2 {'shoe': True, 'samples': 157, 'openWaterMm': 0, 'largestStepMm': 101, 'lowestTreadM': 0.132}
+Reed mooring 3 Painter_438_148_44 0.438 0.148 [np.float64(44.0), np.float64(43.6)] [0.0, 0.0] 0.18 0
+Reed mooring 3 Painter_438_148_44 0.438 0.148 [np.float64(44.0), np.float64(43.6)] [0.0, 0.0] 0.18 0
+Reed mooring 3 {'shoe': True, 'samples': 157, 'openWaterMm': 0, 'largestStepMm': 101, 'lowestTreadM': 0.132}
+Reed mooring 4 Painter_1154_345_44 1.154 0.345 [np.float64(45.2), np.float64(44.2)] [0.0, 0.0] 0.326 0
+Reed mooring 4 Painter_1154_345_44 1.154 0.345 [np.float64(45.2), np.float64(44.2)] [0.0, 0.0] 0.326 0
+Reed mooring 4 {'shoe': True, 'samples': 146, 'openWaterMm': 10, 'largestStepMm': 328, 'lowestTreadM': 0.134}
+Reed mooring 5 Painter_1154_345_44 1.154 0.345 [np.float64(45.2), np.float64(44.2)] [0.0, 0.0] 0.326 0
+Reed mooring 5 Painter_1154_345_44 1.154 0.345 [np.float64(45.2), np.float64(44.2)] [0.0, 0.0] 0.326 0
+Reed mooring 5 {'shoe': True, 'samples': 146, 'openWaterMm': 10, 'largestStepMm': 328, 'lowestTreadM': 0.134}
+Bank courier Painter_3271_191_44 3.271 0.191 [np.float64(44.0), np.float64(44.2)] [0.0, 0.11] 0.817 0
+Bank courier Painter_3271_191_44 3.271 0.191 [np.float64(44.0), np.float64(44.2)] [0.0, 0.11] 0.817 0
+Bank courier {'shoe': True, 'samples': 188, 'openWaterMm': 0, 'largestStepMm': 287, 'lowestTreadM': 0.114}
+Net ferry Painter_2246_347_44 2.246 0.347 [np.float64(44.0), np.float64(44.9)] [0.0, 0.19] 0.673 0
+Net ferry Painter_2246_347_44 2.246 0.347 [np.float64(44.0), np.float64(44.9)] [0.0, 0.19] 0.673 0
+Net ferry {'shoe': True, 'samples': 149, 'openWaterMm': 0, 'largestStepMm': 332, 'lowestTreadM': 0.133}
+Reed carrier Painter_414_840_44 0.414 0.84 [np.float64(46.0), np.float64(44.0)] [0.0, 0.11] 0.191 0
+Reed carrier Painter_414_840_44 0.414 0.84 [np.float64(46.0), np.float64(44.0)] [0.0, 0.11] 0.191 0
+Reed carrier {'shoe': True, 'samples': 159, 'openWaterMm': 10, 'largestStepMm': 106, 'lowestTreadM': 0.132}
+Dispatch boat Painter_2246_347_44 2.246 0.347 [np.float64(44.0), np.float64(44.9)] [0.0, 0.19] 0.673 0
+Dispatch boat Painter_2246_347_44 2.246 0.347 [np.float64(44.0), np.float64(44.9)] [0.0, 0.19] 0.673 0
+Dispatch boat {'shoe': True, 'samples': 149, 'openWaterMm': 0, 'largestStepMm': 332, 'lowestTreadM': 0.133}
+Shuttle Painter_2732_347_44 2.732 0.347 [np.float64(43.4), np.float64(45.3)] [0.0, 0.4] 0.674 0
+Shuttle Painter_2732_347_44 2.732 0.347 [np.float64(43.4), np.float64(45.3)] [0.0, 0.4] 0.674 0
+Shuttle {'shoe': True, 'samples': 176, 'openWaterMm': 10, 'largestStepMm': 347, 'lowestTreadM': 0.108}
+Marsh ferry Painter_3271_191_44 3.271 0.191 [np.float64(44.0), np.float64(44.2)] [0.0, 0.11] 0.817 0
+Marsh ferry Painter_3271_191_44 3.271 0.191 [np.float64(44.0), np.float64(44.2)] [0.0, 0.11] 0.817 0
+Marsh ferry {'shoe': True, 'samples': 188, 'openWaterMm': 0, 'largestStepMm': 287, 'lowestTreadM': 0.114}
+Pilot canoe Painter_2246_347_44 2.246 0.347 [np.float64(44.0), np.float64(44.9)] [0.0, 0.19] 0.673 0
+Pilot canoe Painter_2246_347_44 2.246 0.347 [np.float64(44.0), np.float64(44.9)] [0.0, 0.19] 0.673 0
+Pilot canoe {'shoe': True, 'samples': 149, 'openWaterMm': 0, 'largestStepMm': 332, 'lowestTreadM': 0.133}
+Salt boat Painter_2732_347_44 2.732 0.347 [np.float64(43.4), np.float64(45.3)] [0.0, 0.4] 0.674 0
+Salt boat Painter_2732_347_44 2.732 0.347 [np.float64(43.4), np.float64(45.3)] [0.0, 0.4] 0.674 0
+Salt boat {'shoe': True, 'samples': 176, 'openWaterMm': 10, 'largestStepMm': 347, 'lowestTreadM': 0.108}
+River float Painter_414_840_44 0.414 0.84 [np.float64(46.0), np.float64(44.0)] [0.0, 0.11] 0.191 0
+River float Painter_414_840_44 0.414 0.84 [np.float64(46.0), np.float64(44.0)] [0.0, 0.11] 0.191 0
+River float {'shoe': True, 'samples': 160, 'openWaterMm': 0, 'largestStepMm': 193, 'lowestTreadM': 0.132}
+17 vessels 0 failures
+Soulrest cabin {'vessel': 'Soulrest coaster', 'shell': 'RiverCabin', 'slot': 'Soulrest coaster/entry.1', 'door': 'Leaf', 'hull': 'Coaster', 'against': ['Cabin'], 'doorPoseErrorMm': 0.0, 'outsideBoundsMm': 0.0, 'vertices': 83139, 'verticesWithoutSkin': 0, 'leastSkinMm': 48.5, 'proudCells': 0, 'proud': [], 'floorAboveKeelM': 2.144, 'arrival': [-94.589, -6.512, 1.42], 'arrivalDropM': -0.03}
+Tide-Born cabin {'vessel': 'Tide-Born visitor', 'shell': 'PlaitCabin', 'slot': 'Tide-Born visitor/entry.1', 'door': 'Leaf', 'hull': 'TwinDeck', 'against': ['ReedCabin'], 'doorPoseErrorMm': 0.0, 'outsideBoundsMm': 0.0, 'vertices': 61845, 'verticesWithoutSkin': 5644, 'leastSkinMm': 53.1, 'proudCells': 0, 'proud': [], 'floorAboveKeelM': 1.054, 'arrival': [-98.614, 11.59, 0.943], 'arrivalDropM': -0.03}
+Soulrest hold {'vessel': 'Soulrest coaster', 'shell': 'CoastHold', 'slot': 'Soulrest coaster/trap.1', 'door': 'Hatch', 'hull': 'Coaster', 'against': ['Coaster', 'Hatch'], 'doorPoseErrorMm': 0.0, 'outsideBoundsMm': 0.0, 'vertices': 198600, 'verticesWithoutSkin': 9, 'leastSkinMm': 38.2, 'proudCells': 0, 'proud': [], 'floorAboveKeelM': 0.157, 'arrival': [-97.903, -6.402, -0.68], 'arrivalDropM': 2.077}
+Salt hold {'vessel': 'Salt lighter', 'shell': 'SaltHold', 'slot': 'Salt lighter/trap.1', 'door': 'Hatch', 'hull': 'Lighter', 'against': ['Lighter', 'Hatch'], 'doorPoseErrorMm': 0.0, 'outsideBoundsMm': 0.0, 'vertices': 162101, 'verticesWithoutSkin': 0, 'leastSkinMm': 12.1, 'proudCells': 0, 'proud': [], 'floorAboveKeelM': 0.238, 'arrival': [-98.723, -21.323, -1.18], 'arrivalDropM': 2.103}
+4 shells 0 failed []
+17 vessels, 36 hull checks, 0 failed
+480 1920 325 out of 384 209
+collision 219 local segments []
+collision 3803321 dry spans 4145 islands 615 goals [] uneven returns []
+render 219 local segments []
+render 3850579 dry spans 4300 islands 615 goals [] uneven returns []
+0 visual 474 segments 216108 columns worst {'path': 'south/right/1', 'deviation': 0.21523870527744293, 'owner': '3533/Causeway/Causeway'} 0 failures
+0 collision 474 segments 216108 columns worst {'path': 'south/right/1', 'deviation': 0.21299993991851807, 'owner': '3533/Causeway/Causeway'} 0 failures
+1 visual 474 segments 216108 columns worst {'path': 'south/right/1', 'deviation': 0.21550212800502777, 'owner': '3533/Causeway/Causeway'} 0 failures
+1 collision 474 segments 216108 columns worst {'path': 'Castle Road/left/6', 'deviation': 0.2230677604675293, 'owner': '3820/Landscape/Land'} 0 failures
+edge east -1 {'samples': 312, 'walled': 241, 'open': 0, 'worst': 0.275, 'first': []}
+edge east +1 {'samples': 310, 'walled': 127, 'open': 0, 'worst': 0.326, 'first': []}
+edge south -1 {'samples': 545, 'walled': 522, 'open': 0, 'worst': 0.253, 'first': []}
+edge south +1 {'samples': 546, 'walled': 420, 'open': 0, 'worst': 0.366, 'first': []}
+edge Watch track -1 {'samples': 237, 'walled': 205, 'open': 0, 'worst': 0.309, 'first': []}
+edge Watch track +1 {'samples': 237, 'walled': 92, 'open': 0, 'worst': 0.3, 'first': []}
+edge Castle Road -1 {'samples': 139, 'walled': 123, 'open': 0, 'worst': 0.269, 'first': []}
+edge Castle Road +1 {'samples': 135, 'walled': 102, 'open': 0, 'worst': 0.341, 'first': []}
+render gate 9 row 0 121 of 121 spans 34 of 34 sectors
+render gate 9 row 1 952 of 952 spans 34 of 34 sectors
+render gate 9 row 2 1060 of 1060 spans 34 of 34 sectors
+render gate 9 row 3 1160 of 1160 spans 34 of 34 sectors
+render gate 9 row 4 488 of 488 spans 34 of 34 sectors
+render gate 27 row 0 121 of 121 spans 34 of 34 sectors
+render gate 27 row 1 952 of 952 spans 34 of 34 sectors
+render gate 27 row 2 1060 of 1060 spans 34 of 34 sectors
+render gate 27 row 3 1160 of 1160 spans 34 of 34 sectors
+render gate 27 row 4 488 of 488 spans 34 of 34 sectors
+collision gate 9 row 0 132 of 132 spans 34 of 34 sectors
+collision gate 9 row 1 952 of 952 spans 34 of 34 sectors
+collision gate 9 row 2 1060 of 1060 spans 34 of 34 sectors
+collision gate 9 row 3 1160 of 1160 spans 34 of 34 sectors
+collision gate 9 row 4 556 of 556 spans 34 of 34 sectors
+collision gate 27 row 0 132 of 132 spans 34 of 34 sectors
+collision gate 27 row 1 952 of 952 spans 34 of 34 sectors
+collision gate 27 row 2 1060 of 1060 spans 34 of 34 sectors
+collision gate 27 row 3 1160 of 1160 spans 34 of 34 sectors
+collision gate 27 row 4 556 of 556 spans 34 of 34 sectors
+C01 band 217.56 built 48.016 named 169.544 roofed 0.0 residual 0.0 residualWidest 0.0 slits 0.0 | -
+C02 band 166.859 built 2.728 named 164.132 roofed 0.0 residual 0.0 residualWidest 0.0 slits 0.065 | -
+C03 band 331.477 built 216.547 named 114.93 roofed 0.0 residual 0.0 residualWidest 0.0 slits 0.132 | -
+C04 band 290.181 built 88.666 named 201.515 roofed 0.0 residual 0.0 residualWidest 0.0 slits 0.083 | -
+C05 band 249.819 built 60.779 named 189.04 roofed 0.0 residual 0.0 residualWidest 0.0 slits 0.125 | -
+C06 band 281.644 built 59.91 named 221.734 roofed 0.0 residual 0.0 residualWidest 0.0 slits 0.057 | -
+C07 band 126.29 built 12.297 named 113.993 roofed 4.834 residual 0.0 residualWidest 0.0 slits 0.0 | -
+C08 band 287.451 built 65.274 named 222.177 roofed 93.358 residual 0.0 residualWidest 0.0 slits 0.153 | -
+C09 band 244.904 built 62.651 named 182.252 roofed 0.0 residual 0.0 residualWidest 0.0 slits 0.06 | Castle bank factors,Castle bank tally house
+C10 band 225.81 built 59.026 named 166.785 roofed 0.0 residual 0.0 residualWidest 0.0 slits 0.081 | Castle gate toll house
+C11 band 254.738 built 64.829 named 189.909 roofed 0.0 residual 0.0 residualWidest 0.0 slits 0.0 | Upper gate eel seller,Upper gate herb dryer
+C12 band 392.04 built 198.106 named 193.934 roofed 91.52 residual 0.0 residualWidest 0.0 slits 0.112 | -
+C13 band 320.62 built 161.492 named 159.128 roofed 0.0 residual 0.0 residualWidest 0.0 slits 0.12 | -
+C14 band 246.114 built 134.586 named 111.527 roofed 0.0 residual 0.0 residualWidest 0.0 slits 0.136 | -
+C15 band 185.456 built 77.504 named 107.952 roofed 0.0 residual 0.0 residualWidest 0.0 slits 0.0 | -
+total {'band': 3820.963, 'built': 1312.411, 'named': 2508.552, 'roofed': 189.712, 'residual': 0.0, 'slits': 1.124}
+{'reachM': 9.0, 'bandM2': 1508.2, 'housesAndWingsM2': 382.31, 'serviceRoofsM2': 237.61, 'namedRoadsM2': 248.66, 'openM2': 639.62, 'namedYards': 17, 'namedYardM2': 628.06, 'zoneMarginM2': 11.54, 'unnamedM2': 0.0}
+1681 review subjects 6338 camera stations 4074 placements indexed
+Sightlines changed, flagged, total [4521, 14, 6338]
+Retained 674 part signatures and 6338 camera signatures
+Archived geometry and lighting dependencies 674 6332
+{'whole': [63587612, 18913, 1443258, 14448], 'order': 'near triangles / source shapes / distant triangles / distant shapes', 'anchor': [0, 0], 'placements': 4072, 'views': 6344, 'ddsFiles': 0, 'ddsPayloadMiB': 0.0, 'percentiles': [50, 95, 100], 'combinedTriangles': [3919123.0, 29648203.99999997, 62147420.0], 'sourceShapes': [1032.5, 11367.55, 18799.0], 'scope': '4:3 frustum conservative AABBs, 5x5 cells touching bounds, all distant source shapes assumed present. No occlusion, fade, batching, other actors, terrain, shadow or shader passes. DDS on disk may predate export.'}
+pack: references 4046 -> 2768, near shapes 18809 -> 14632, distant shapes 14344 -> 10619, 676 groups, split {'lights': 2, 'views': 25}
+pack: 6344 cameras, median shapes 1029.5 -> 902.5, 95th 11378.6 -> 8674.25, 95th triangles 3.0338e+07 -> 3.07016e+07, worse 0
+pack: shapes over 4 lamps 242 at a uniform 512 units (most 13), 1 modular and 1 packed with proposed radii (most 5), 41 lamps shortened, 75 shadow casters
+pack: object LOD4 worst block 9013 of 9327 triangles, [planes, depth, kinds] [[16, 4, 38], [8, 3, 132], [6, 3, 129], [4, 3, 38]]
+pack: object LOD8 worst block 11959 of 14263 triangles, [planes, depth, kinds] [[12, 3, 17], [2, 3, 320]]
+{'subjects': 1681, 'approved': 0, 'views': 6338, 'states': {'unseen': 6338}, 'inspections': 0, 'coverage': 4074, 'revision': '3f6fa605311ab0cb427ddfa49968fe7fa4e645cdbfc4bb30a50e0b6ef3a84c68', 'rendered': 0, 'reviewed': 0, 'renders': 0, 'retained': 0, 'fullGrids': 0, 'fullChecks': 0, 'sightMeasured': 6338, 'costMeasured': 6338}
+Review/grain.csv 4283 rows 1 atlases 30.962 seconds
+Placed model features {'faces': 63535713, 'features': 34719692, 'longEdges': 18434381, 'straightTriples': 7506, 'uniformTriples': 66230, 'flatDiscs': 7617771, 'facetCandidates': 9833821, 'straightRuns': 30721, 'largeJoinedRegions': 1008299, 'largeAreaFraction': 0.9644989382746283}
+Review/grain-far.csv 3354 rows 1 atlases 0.94 seconds
+Placed model features {'faces': 1438266, 'features': 1299655, 'longEdges': 1187099, 'straightTriples': 992, 'uniformTriples': 11117, 'flatDiscs': 1172476, 'facetCandidates': 82605, 'straightRuns': 371, 'largeJoinedRegions': 48057, 'largeAreaFraction': 0.9998269477331012}
+Review/rooms.csv 1666 rows 66 atlases 67.885 seconds
+Placed model features {'faces': 39647880, 'features': 20611707, 'longEdges': 13592562, 'straightTriples': 1980, 'uniformTriples': 42568, 'flatDiscs': 3977850, 'facetCandidates': 6298992, 'straightRuns': 18799, 'largeJoinedRegions': 644301, 'largeAreaFraction': 0.9285788194796654}
+Review/rooms-far.csv 1332 rows 66 atlases 2.887 seconds
+Placed model features {'faces': 859148, 'features': 803000, 'longEdges': 698479, 'straightTriples': 108, 'uniformTriples': 7737, 'flatDiscs': 609260, 'facetCandidates': 27454, 'straightRuns': 49, 'largeJoinedRegions': 27163, 'largeAreaFraction': 0.9995720451035408}
+Level 1 physical register, 10089 distinct material details
+10635 of 10635 piece bindings have matching grain measurements.
+0 documented views. 40356 views still need evidence.
+Measurements include concealed geometry and intentional cuts. They grant no visual or assembly approval.
+94 empty mesh variants are listed separately.
+Near · Geometric profiles for distinct placed model variants
+  31 mm — 217 of 1,332,536 samples below 0.05 mm sag, mean 4.231 mm
+  82 mm — 3,414 of 2,158,526 samples below 0.05 mm sag, mean 6.509 mm
+  221 mm — 5,283 of 3,926,791 samples below 0.05 mm sag, mean 7.063 mm
+  690 mm — 2,135 of 1,931,884 samples below 0.05 mm sag, mean 13.08 mm
+Far · Geometric profiles for distinct placed model variants
+  31 mm — 2 of 33 samples below 0.05 mm sag, mean 0.273 mm
+  82 mm — 7 of 1,424 samples below 0.05 mm sag, mean 2.106 mm
+  221 mm — 5 of 6,588 samples below 0.05 mm sag, mean 10.15 mm
+  690 mm — 20 of 6,677 samples below 0.05 mm sag, mean 38.73 mm
+Far · Collapsed triangles
+  6  LaneW5S10 / basalt  cc7442835fd33b9e
+Far · Candidate shading breaks
+  1437  Dibellaseum / bronze  455f22024717b751
+  1079  Dibellaseum / ivory  8080bc74e7655b82
+  1068  Pronaos / ivory  2168bbdebb85b8c2
+  761  Belvedere / patina  f13fb125b9b8d002
+  645  RuctionHall / iron  f723c1b5fb811841
+  528  OgiveCrown / ivory  9559d1f9322e2fce
+  522  OgiveWound / ivory  77eb33b93256aa3b
+  510  OgiveHalf / ivory  a651b2be1bdaa234
+Far · Largest planar patch in square metres
+  287.9  RuctionHall / damp  eddc8680a65ed95c
+  217.25  Hip11x3 / clay  41b60834f4c1b8e3
+  168.99  CouncilSeat / flags  4db81cfdb92bc8fa
+  134.27  RuctionHall / splash  1d8904f1da319595
+  119.38  HearingHall / flags  f310e3112d4739e0
+  118.72  HearingHall / ashlar  f48c70556e2dfb6d
+  92.177  Home20 / flags  6892bb60a92bbc9b
+  91.832  Hip8x3 / clay  3794e17e96077ce0
+Far · Longest straight feature in metres
+  36.241  Hip11x3 / clay  41b60834f4c1b8e3
+  36.24  Hip11x3 / oak  c495edf260b0ec95
+  35.201  CouncilSeat / flags  4db81cfdb92bc8fa
+  26.643  Hip8x3 / oak  8608cd83b4e60a21
+  26.642  Hip8x3 / clay  3794e17e96077ce0
+  25.418  HearingHall / flags  f310e3112d4739e0
+  25.324  HearingHall / ashlar  f48c70556e2dfb6d
+  17.162  WatchRoof / clay  8293d1d92e4a0ca9
+Near · Collapsed triangles
+  6  LaneW5S10 / basalt  9151dfefc70daca9
+Near · Candidate shading breaks
+  1.5962e+05  Dibellaseum / oak  d4d26b95c63bd258
+  1.053e+05  Home35 / oak  4d6e4b1604704fea
+  1.015e+05  Home25 / oak  7b7f9ae47b517a38
+  84538  Home27 / oak  5de771237a19b349
+  77654  Home17 / oak  9e95d18d1504ae93
+  74171  Home20 / oak  6724bbd568987c1f
+  73981  Home28 / oak  327ce383080896cc
+  71259  HomeHerbalist / oak  364c45d35340d9d2
+Near · Largest planar patch in square metres
+  287.88  RuctionHall / damp  76c5a84d9cb723f5
+  91.925  Home20 / flags  feab8f9d55c53d47
+  81.694  HomeHerbalist / flags  4eb63f4553dc22b3
+  81.685  Home18 / flags  8744c0cdf9c26bb6
+  81.684  Home14 / flags  60b77f27b05619b4
+  81.684  Home28 / flags  38398f8848239a2c
+  73.711  CouncilSeat / flags  a3e4d9ce69ad7b6e
+  61.256  Home33 / flags  db9e803dab8a37e0
+Near · Longest straight feature in metres
+  3.619  Order / ivory  a3904a010163a2c8
+  3.5095  YardE1N1 / patina  d6f8c288e0f1f794
+  3.4609  YardW2N0 / patina  2aec834f29732a8e
+  3.0793  YardW1N1 / patina  90ea3fb23a4c2a57
+  2.8904  YardW2S1 / patina  93affd3146a621e9
+  2.8447  YardE1S1 / patina  4be1c4f6ea6bc1c0
+  2.5867  YardW2N1 / patina  f42aa8cdd4212d26
+  1.9502  YardE0N1 / patina  c1308e021437da88
+10,089 physical details in 3,157,468 bytes
+Current phase 3 Remaining by level {'1': [], '2': [], '3': ['L3-01', 'L3-06', 'L3-07', 'L3-08', 'L3-16', 'L3-18', 'L3-19', 'L3-20']}
+{'1': {'active': 12, 'retest': 5}, '2': {'active': 16}, '3': {'active': 23, 'retest': 1, 'queued': 2, 'blocked': 1}}
+L1-01 active Trace exposed defects to shared constructors
+L1-02 active Finish projecting stone, returns and lintels
+L1-03 active Break up pins and peened studs
+L1-04 retest Check continuous timber knees
+L1-05 active Work broad board edges and end grain
+L1-06 retest Calibrate warm and grey wood
+L1-07 active Bed iron fittings in graded stone
+L1-08 retest Vary kerb and channel stone
+L1-09 retest Separate wet crowns from drained paving
+L1-10 active Fit individual fired tiles and flags
+L1-11 retest Separate dirt from wear and moisture
+L1-12 active Check paint, UVs, mipmaps and normal detail
+L1-13 active Inspect thatch, cordage, cloth and climbing growth
+L1-14 active Inspect glass, light fittings and hard fired stock
+L1-15 active Erode weathered and broken stone
+L1-16 active Complete physical evidence for all stock
+L2-01 active Prove the minimum reusable stock set
+L2-02 active Join crooked streets around corners
+L2-03 active Fit house backs to hills and curtains
+L2-04 active Join the arena and its undercroft
+L2-05 active Connect public spaces, stairs and bridges
+L2-06 active Assemble working quays and moored hulls
+L2-07 active Vary huts, platforms and ruin sockets
+L2-08 active Match enclosed functional interiors
+L2-09 active Make services and history swappable
+L2-10 active Rebuild a second settlement from clean inputs
+L2-11 active Budget and export the kit
+L3-01 active Reconcile layout and distant silhouettes
+L3-02 active Close or justify each outer wall gap
+L3-03 active Resolve four detached street plots
+L3-04 active Complete the hill-platform backs
+L3-05 active Inspect the arena perimeter and west yard
+L3-06 active Eliminate unintended exposed terrain
+L3-07 active Dress and inspect each named outdoor space
+L3-08 active Travel the whole district in both directions
+L3-09 active Finish the quay and Saxhleel quarter
+L3-10 active Fit Giovesse and its common
+L3-11 active Walk the haunted dungeon
+L3-12 active Review the South Watch and cellar
+L3-13 active Retest North walk shops
+L3-14 active Retest smithy, baths and company rooms
+L3-15 active Complete enclosed interiors and daylight
+L3-16 retest Publish place data and integration anchors
+L3-17 active Check browser detail and memory
+L3-18 queued Finish placement and view reviews
+L3-19 blocked Verify in the actual game
+L3-20 queued Final review and reusable release
+L1-17 active Recover timber detail in the explorer
+L2-12 active Build occupied curtain bays
+L2-13 active Occupy the terrace below the coping
+L2-14 active Rebuild the ceremonial stair
+L2-15 active Keep small craft dry
+L3-21 active Fit occupied homes in the Castle bank wall
+L3-22 active Tie the scriptorium into the hill
+L3-23 active Repair the stair from the arena road
+L3-24 active Resolve skewed gate returns
+L2-16 active Lay outbound roads, causeways and bridges from data
+L3-25 active Finish the roads and bridges beyond the gates
+L3-26 active Rebuild the Giovesse castle stair as original fabric
+L3-27 active Pack the city the Skyrim way before export
+{'rest': 4, 'craft': 12, 'trade': 11, 'travel': 3, 'blessing': 5, 'train': 3} 11 trade IDs, 18 trainer disciplines, 19 Gideon records, 10 fitted signs
+{'rooms': 66, 'openings': 613, 'states': {'paired': 570, 'check-exterior': 4, 'review-well': 6, 'review-screen': 15, 'ambiguous': 18}, 'decided': {'disabled': 10, 'shaft': 3, 'diffuse': 12}, 'undecided': 18}
+{"buildings": 61, "wings": 10, "vessels": 17, "briefs": 114, "modes": {"load": 59, "link": 12, "hatch": 4, "proposed": 2, "open": 32, "undercroft": 1, "cabin": 2, "candidate": 1, "shell": 1}, "interactions": {"entry": 62, "gallery": 17, "trap": 4}, "functions": {"gideon": 19, "giovesse": 3}, "loadDestinations": 66, "prototypes": 66, "classifications": {"enclosed load destination": 66, "unassigned volume": 14, "exterior": 34}}
+{'meta': 8, 'host': 229, 'joinery': 63, 'piece': 674, 'placement': 4074, 'socket': 3859, 'reservation': 28, 'interaction': 87, 'service': 19, 'sign': 10, 'segment': 182, 'destination': 1230, 'corridor': 438, 'paving': 936, 'candidate': 337, 'subject': 1681, 'membership': 5555, 'inspection': 6371, 'cost': 6344, 'interior': 66, 'room': 0, 'passage': 0, 'marker': 0, 'ground_fitting': 125, 'ground_support': 133, 'interior_brief': 114, 'interior_access': 83, 'interior_function': 22, 'interior_trial': 66, 'interior_furnishing': 66, 'interior_allowance': 22, 'interior_review': 114, 'daylight_room': 66, 'daylight_opening': 613, 'daylight_piece': 41, 'motif': 14, 'motif_placement': 124, 'motif_room': 19, 'motif_attachment': 1, 'banner': 125, 'sign_fit': 20} 2156532
+derive-architecture-kit 15 files
+build-with-gideon 16 files
+{
+  "derive-architecture-kit": {
+    "words": 25327,
+    "files": 15,
+    "indexWords": 1759,
+    "sha256": "8679f76b713fff3768d6bff835affdf1248f86ebd835032825316239add455e0",
+    "archiveSha256": "5cfa38eada2c6feaed3b777cab8e15a0f42bd43a6b386f99a4f5e367476fa3a9"
+  },
+  "build-with-gideon": {
+    "words": 25208,
+    "files": 16,
+    "indexWords": 1640,
+    "sha256": "6da7e8a013b50d09d35d82c1557a0670219f8e77bf449cf15d673cc20122563c",
+    "archiveSha256": "67c39a9703eca77d18e060e4b4f3a11074946ef67a7e1ca50e1446532a8d60fe"
+  }
+}
+
++ /home/user/codex-city-kit-builder/.venv/bin/python src/web_geometry.py atlas --output /home/user/codex-city-kit-builder/work/scratch/tmpiswkg3yc/geometry
+{
+  "pieces": 674,
+  "files": 674,
+  "originalBytes": 1747888992,
+  "compressedBytes": 429711537,
+  "nearSHA256": "2f3f406cf7af37a48ed014e776e574ae1e1cd5a7eda8f6ddc5371644ecd16f59",
+  "verified": false
+}
++ /home/user/codex-city-kit-builder/.venv/bin/python src/web_geometry.py atlas --output /home/user/codex-city-kit-builder/work/scratch/tmpiswkg3yc/geometry --verify
+{
+  "pieces": 674,
+  "files": 674,
+  "originalBytes": 1747888992,
+  "compressedBytes": 429711537,
+  "nearSHA256": "2f3f406cf7af37a48ed014e776e574ae1e1cd5a7eda8f6ddc5371644ecd16f59",
+  "verified": true
+}
+
+real	15m38.589s
+user	15m49.536s
+sys	0m37.755s
+EXIT 0

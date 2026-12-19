@@ -1,0 +1,4148 @@
+{
+ "source": {
+  "layout": "480147491fe4292f4ffc90304b118dc475fd0e6676c8b7b1e2caa06591a5df34",
+  "near": "2f3f406cf7af37a48ed014e776e574ae1e1cd5a7eda8f6ddc5371644ecd16f59"
+ },
+ "rays": "Sky down, 1.8 m down and four eye rays 0.85 m away at 1.62 m. Front faces only. A sample or eye under a back face is inside masonry.",
+ "limits": "Geometry only. Landscape textures, grass and collision are separate game checks.",
+ "domains": [
+  {
+   "name": "Walled city",
+   "expect": "covered",
+   "owner": "ground",
+   "pitch": 0.05,
+   "planArea": 15292.14,
+   "samples": 6116864,
+   "terrainMissing": 0,
+   "underwater": 24,
+   "dry": 6116840,
+   "underSkin": 6116840,
+   "sky": 0,
+   "actor": 0,
+   "eye": 0,
+   "seen": 0,
+   "seenArea": 0.0,
+   "unintended": 0,
+   "layer": null,
+   "grass": null,
+   "note": "District pavement 47 mm over the graded terrain. The arena sand is the Arena mesh, not terrain.",
+   "allowed": [],
+   "clusters": []
+  },
+  {
+   "name": "Curtain body and gate throats",
+   "expect": "covered",
+   "owner": "curtain",
+   "pitch": 0.1,
+   "planArea": 945.72,
+   "samples": 94894,
+   "terrainMissing": 0,
+   "underwater": 17838,
+   "dry": 77056,
+   "underSkin": 0,
+   "sky": 37,
+   "actor": 3271,
+   "eye": 298,
+   "seen": 3606,
+   "seenArea": 36.06,
+   "unintended": 3606,
+   "layer": null,
+   "grass": null,
+   "note": "Every placed curtain panel to its measured outer face and every tower and gate passage to its guard size (plans/curtain.json).",
+   "allowed": [],
+   "clusters": [
+    {
+     "area": 1.82,
+     "centre": [
+      46.09,
+      51.18
+     ],
+     "bounds": [
+      42.98,
+      49.52,
+      47.38,
+      55.12
+     ],
+     "z": [
+      1.644,
+      2.121
+     ],
+     "sky": 24,
+     "actor": 182,
+     "eye": 126,
+     "above": {
+      "Belvedere": 143,
+      "Throat": 14,
+      "Creeper": 1
+     }
+    },
+    {
+     "area": 1.8,
+     "centre": [
+      53.44,
+      43.83
+     ],
+     "bounds": [
+      51.58,
+      39.82,
+      57.18,
+      45.32
+     ],
+     "z": [
+      1.548,
+      2.573
+     ],
+     "sky": 13,
+     "actor": 172,
+     "eye": 136,
+     "above": {
+      "Belvedere": 152,
+      "Throat": 11,
+      "Ivy": 4
+     }
+    },
+    {
+     "area": 1.69,
+     "centre": [
+      48.71,
+      -48.03
+     ],
+     "bounds": [
+      46.78,
+      -49.28,
+      50.38,
+      -46.78
+     ],
+     "z": [
+      2.935,
+      3.599
+     ],
+     "sky": 0,
+     "actor": 169,
+     "eye": 143,
+     "above": {
+      "Curtain": 141,
+      "Belvedere": 28
+     }
+    },
+    {
+     "area": 1.43,
+     "centre": [
+      17.21,
+      -62.9
+     ],
+     "bounds": [
+      15.88,
+      -63.38,
+      19.08,
+      -62.68
+     ],
+     "z": [
+      0.369,
+      1.065
+     ],
+     "sky": 0,
+     "actor": 129,
+     "eye": 110,
+     "above": {
+      "Curtain": 143
+     }
+    },
+    {
+     "area": 1.3,
+     "centre": [
+      -48.67,
+      50.54
+     ],
+     "bounds": [
+      -49.62,
+      49.92,
+      -47.52,
+      51.02
+     ],
+     "z": [
+      0.475,
+      1.843
+     ],
+     "sky": 0,
+     "actor": 130,
+     "eye": 97,
+     "above": {
+      "Bastion": 130
+     }
+    },
+    {
+     "area": 1.2,
+     "centre": [
+      24.1,
+      56.11
+     ],
+     "bounds": [
+      22.28,
+      55.52,
+      26.08,
+      56.62
+     ],
+     "z": [
+      2.091,
+      2.288
+     ],
+     "sky": 0,
+     "actor": 107,
+     "eye": 38,
+     "above": {
+      "Curtain": 120
+     }
+    },
+    {
+     "area": 1.15,
+     "centre": [
+      23.72,
+      -61.66
+     ],
+     "bounds": [
+      22.58,
+      -62.08,
+      24.98,
+      -61.38
+     ],
+     "z": [
+      0.022,
+      1.365
+     ],
+     "sky": 0,
+     "actor": 107,
+     "eye": 108,
+     "above": {
+      "Curtain": 115
+     }
+    },
+    {
+     "area": 0.95,
+     "centre": [
+      73.71,
+      -21.2
+     ],
+     "bounds": [
+      73.48,
+      -22.68,
+      73.98,
+      -19.88
+     ],
+     "z": [
+      3.369,
+      3.727
+     ],
+     "sky": 0,
+     "actor": 86,
+     "eye": 95,
+     "above": {
+      "Curtain": 95
+     }
+    },
+    {
+     "area": 0.94,
+     "centre": [
+      -16.6,
+      -64.91
+     ],
+     "bounds": [
+      -17.72,
+      -65.28,
+      -15.32,
+      -64.28
+     ],
+     "z": [
+      2.949,
+      3.881
+     ],
+     "sky": 0,
+     "actor": 94,
+     "eye": 86,
+     "above": {
+      "Curtain": 94
+     }
+    },
+    {
+     "area": 0.86,
+     "centre": [
+      75.2,
+      6.5
+     ],
+     "bounds": [
+      74.88,
+      5.22,
+      75.68,
+      8.12
+     ],
+     "z": [
+      1.9,
+      2.261
+     ],
+     "sky": 0,
+     "actor": 70,
+     "eye": 28,
+     "above": {
+      "Curtain": 86
+     }
+    },
+    {
+     "area": 0.73,
+     "centre": [
+      62.12,
+      33.09
+     ],
+     "bounds": [
+      61.18,
+      32.22,
+      63.08,
+      34.02
+     ],
+     "z": [
+      2.521,
+      2.651
+     ],
+     "sky": 0,
+     "actor": 73,
+     "eye": 0,
+     "above": {
+      "Curtain": 73
+     }
+    },
+    {
+     "area": 0.7,
+     "centre": [
+      -6.54,
+      -66.73
+     ],
+     "bounds": [
+      -7.32,
+      -66.88,
+      -5.52,
+      -66.48
+     ],
+     "z": [
+      0.03,
+      1.406
+     ],
+     "sky": 0,
+     "actor": 45,
+     "eye": 69,
+     "above": {
+      "Throat": 47,
+      "Belvedere": 23
+     }
+    },
+    {
+     "area": 0.63,
+     "centre": [
+      31.02,
+      54.47
+     ],
+     "bounds": [
+      29.98,
+      54.02,
+      31.98,
+      54.82
+     ],
+     "z": [
+      2.363,
+      2.454
+     ],
+     "sky": 0,
+     "actor": 61,
+     "eye": 11,
+     "above": {
+      "Curtain": 63
+     }
+    },
+    {
+     "area": 0.63,
+     "centre": [
+      37.85,
+      52.88
+     ],
+     "bounds": [
+      36.88,
+      52.52,
+      38.78,
+      53.22
+     ],
+     "z": [
+      2.351,
+      2.415
+     ],
+     "sky": 0,
+     "actor": 59,
+     "eye": 36,
+     "above": {
+      "Curtain": 63
+     }
+    },
+    {
+     "area": 0.57,
+     "centre": [
+      0.51,
+      -66.36
+     ],
+     "bounds": [
+      -0.52,
+      -66.88,
+      1.48,
+      -65.88
+     ],
+     "z": [
+      0.027,
+      1.287
+     ],
+     "sky": 0,
+     "actor": 21,
+     "eye": 57,
+     "above": {
+      "Throat": 30,
+      "Causeway": 13,
+      "Belvedere": 12,
+      "Creeper": 2
+     }
+    },
+    {
+     "area": 0.48,
+     "centre": [
+      -81.35,
+      6.19
+     ],
+     "bounds": [
+      -81.52,
+      5.62,
+      -81.12,
+      7.02
+     ],
+     "z": [
+      0.114,
+      1.41
+     ],
+     "sky": 0,
+     "actor": 37,
+     "eye": 32,
+     "above": {
+      "Throat": 48
+     }
+    },
+    {
+     "area": 0.45,
+     "centre": [
+      -25.8,
+      -62.78
+     ],
+     "bounds": [
+      -26.52,
+      -63.08,
+      -25.22,
+      -62.58
+     ],
+     "z": [
+      2.937,
+      3.126
+     ],
+     "sky": 0,
+     "actor": 45,
+     "eye": 45,
+     "above": {
+      "Curtain": 45
+     }
+    },
+    {
+     "area": 0.42,
+     "centre": [
+      -80.9,
+      3.72
+     ],
+     "bounds": [
+      -81.12,
+      3.22,
+      -80.72,
+      4.32
+     ],
+     "z": [
+      0.043,
+      1.308
+     ],
+     "sky": 0,
+     "actor": 42,
+     "eye": 28,
+     "above": {
+      "Bastion": 38,
+      "TowerStep": 4
+     }
+    },
+    {
+     "area": 0.4,
+     "centre": [
+      53.92,
+      42.59
+     ],
+     "bounds": [
+      52.38,
+      41.02,
+      55.78,
+      43.52
+     ],
+     "z": [
+      1.531,
+      2.376
+     ],
+     "sky": 0,
+     "actor": 40,
+     "eye": 2,
+     "above": {
+      "Belvedere": 40
+     }
+    },
+    {
+     "area": 0.4,
+     "centre": [
+      75.05,
+      -11.76
+     ],
+     "bounds": [
+      74.88,
+      -12.28,
+      75.28,
+      -11.18
+     ],
+     "z": [
+      2.941,
+      3.377
+     ],
+     "sky": 0,
+     "actor": 40,
+     "eye": 39,
+     "above": {
+      "Curtain": 40
+     }
+    },
+    {
+     "area": 0.35,
+     "centre": [
+      -81.38,
+      13.57
+     ],
+     "bounds": [
+      -81.52,
+      12.92,
+      -81.12,
+      14.12
+     ],
+     "z": [
+      0.057,
+      1.349
+     ],
+     "sky": 0,
+     "actor": 23,
+     "eye": 26,
+     "above": {
+      "Throat": 35
+     }
+    },
+    {
+     "area": 0.35,
+     "centre": [
+      -71.02,
+      30.4
+     ],
+     "bounds": [
+      -71.42,
+      30.12,
+      -70.72,
+      30.82
+     ],
+     "z": [
+      0.036,
+      0.934
+     ],
+     "sky": 0,
+     "actor": 35,
+     "eye": 13,
+     "above": {
+      "Curtain": 35
+     }
+    },
+    {
+     "area": 0.3,
+     "centre": [
+      39.38,
+      52.53
+     ],
+     "bounds": [
+      38.98,
+      52.32,
+      39.78,
+      52.72
+     ],
+     "z": [
+      2.27,
+      2.352
+     ],
+     "sky": 0,
+     "actor": 26,
+     "eye": 13,
+     "above": {
+      "Curtain": 23,
+      "Belvedere": 7
+     }
+    },
+    {
+     "area": 0.3,
+     "centre": [
+      54.83,
+      -42.57
+     ],
+     "bounds": [
+      54.38,
+      -42.88,
+      55.18,
+      -42.28
+     ],
+     "z": [
+      2.5,
+      2.5
+     ],
+     "sky": 0,
+     "actor": 30,
+     "eye": 27,
+     "above": {
+      "Belvedere": 30
+     }
+    },
+    {
+     "area": 0.29,
+     "centre": [
+      71.61,
+      20.78
+     ],
+     "bounds": [
+      71.38,
+      20.32,
+      71.78,
+      21.12
+     ],
+     "z": [
+      2.083,
+      2.309
+     ],
+     "sky": 0,
+     "actor": 24,
+     "eye": 17,
+     "above": {
+      "Curtain": 29
+     }
+    },
+    {
+     "area": 0.28,
+     "centre": [
+      -80.83,
+      -18.8
+     ],
+     "bounds": [
+      -80.92,
+      -19.28,
+      -80.72,
+      -18.28
+     ],
+     "z": [
+      0.136,
+      0.973
+     ],
+     "sky": 0,
+     "actor": 28,
+     "eye": 8,
+     "above": {
+      "TowerStep": 28
+     }
+    },
+    {
+     "area": 0.24,
+     "centre": [
+      32.53,
+      54.12
+     ],
+     "bounds": [
+      32.18,
+      53.92,
+      32.88,
+      54.32
+     ],
+     "z": [
+      2.46,
+      2.527
+     ],
+     "sky": 0,
+     "actor": 24,
+     "eye": 1,
+     "above": {
+      "Curtain": 24
+     }
+    },
+    {
+     "area": 0.23,
+     "centre": [
+      -81.4,
+      -30.3
+     ],
+     "bounds": [
+      -81.52,
+      -30.68,
+      -81.32,
+      -29.88
+     ],
+     "z": [
+      0.036,
+      1.121
+     ],
+     "sky": 0,
+     "actor": 15,
+     "eye": 23,
+     "above": {
+      "Throat": 23
+     }
+    },
+    {
+     "area": 0.22,
+     "centre": [
+      -81.39,
+      -23.65
+     ],
+     "bounds": [
+      -81.52,
+      -24.08,
+      -81.32,
+      -23.18
+     ],
+     "z": [
+      0.126,
+      1.407
+     ],
+     "sky": 0,
+     "actor": 12,
+     "eye": 22,
+     "above": {
+      "Throat": 22
+     }
+    },
+    {
+     "area": 0.22,
+     "centre": [
+      -51.41,
+      50.97
+     ],
+     "bounds": [
+      -52.32,
+      50.52,
+      -50.52,
+      51.42
+     ],
+     "z": [
+      0.021,
+      0.181
+     ],
+     "sky": 0,
+     "actor": 22,
+     "eye": 16,
+     "above": {
+      "Bastion": 22
+     }
+    },
+    {
+     "area": 0.22,
+     "centre": [
+      35.17,
+      52.28
+     ],
+     "bounds": [
+      34.68,
+      52.22,
+      35.88,
+      52.42
+     ],
+     "z": [
+      2.457,
+      2.468
+     ],
+     "sky": 0,
+     "actor": 22,
+     "eye": 1,
+     "above": {
+      "Curtain": 22
+     }
+    },
+    {
+     "area": 0.21,
+     "centre": [
+      -17.35,
+      58.32
+     ],
+     "bounds": [
+      -17.72,
+      57.52,
+      -17.12,
+      58.92
+     ],
+     "z": [
+      0.175,
+      1.783
+     ],
+     "sky": 0,
+     "actor": 21,
+     "eye": 3,
+     "above": {
+      "Belvedere": 21
+     }
+    },
+    {
+     "area": 0.2,
+     "centre": [
+      30.13,
+      53.48
+     ],
+     "bounds": [
+      29.68,
+      53.42,
+      30.78,
+      53.62
+     ],
+     "z": [
+      2.447,
+      2.456
+     ],
+     "sky": 0,
+     "actor": 20,
+     "eye": 0,
+     "above": {
+      "Curtain": 20
+     }
+    },
+    {
+     "area": 0.19,
+     "centre": [
+      41.68,
+      54.02
+     ],
+     "bounds": [
+      40.78,
+      53.12,
+      42.58,
+      54.92
+     ],
+     "z": [
+      1.619,
+      1.849
+     ],
+     "sky": 0,
+     "actor": 19,
+     "eye": 19,
+     "above": {
+      "Belvedere": 19
+     }
+    },
+    {
+     "area": 0.19,
+     "centre": [
+      44.76,
+      52.12
+     ],
+     "bounds": [
+      43.88,
+      51.22,
+      45.58,
+      53.02
+     ],
+     "z": [
+      1.531,
+      1.603
+     ],
+     "sky": 0,
+     "actor": 19,
+     "eye": 1,
+     "above": {
+      "Belvedere": 19
+     }
+    },
+    {
+     "area": 0.19,
+     "centre": [
+      57.55,
+      37.43
+     ],
+     "bounds": [
+      57.28,
+      37.22,
+      57.88,
+      37.82
+     ],
+     "z": [
+      2.48,
+      2.573
+     ],
+     "sky": 0,
+     "actor": 19,
+     "eye": 0,
+     "above": {
+      "Curtain": 19
+     }
+    },
+    {
+     "area": 0.18,
+     "centre": [
+      44.51,
+      50.1
+     ],
+     "bounds": [
+      43.88,
+      49.42,
+      45.08,
+      50.82
+     ],
+     "z": [
+      1.27,
+      1.37
+     ],
+     "sky": 0,
+     "actor": 18,
+     "eye": 0,
+     "above": {
+      "Belvedere": 18
+     }
+    },
+    {
+     "area": 0.17,
+     "centre": [
+      71.34,
+      21.82
+     ],
+     "bounds": [
+      71.18,
+      21.62,
+      71.48,
+      22.02
+     ],
+     "z": [
+      2.223,
+      2.304
+     ],
+     "sky": 0,
+     "actor": 15,
+     "eye": 6,
+     "above": {
+      "Curtain": 14,
+      "Belvedere": 3
+     }
+    },
+    {
+     "area": 0.16,
+     "centre": [
+      10.33,
+      -63.88
+     ],
+     "bounds": [
+      9.58,
+      -63.88,
+      11.08,
+      -63.88
+     ],
+     "z": [
+      1.457,
+      1.781
+     ],
+     "sky": 0,
+     "actor": 16,
+     "eye": 0,
+     "above": {
+      "Curtain": 16
+     }
+    },
+    {
+     "area": 0.14,
+     "centre": [
+      -67.32,
+      34.87
+     ],
+     "bounds": [
+      -67.92,
+      34.42,
+      -66.82,
+      35.22
+     ],
+     "z": [
+      0.568,
+      2.293
+     ],
+     "sky": 0,
+     "actor": 14,
+     "eye": 1,
+     "above": {
+      "Belvedere": 14
+     }
+    }
+   ]
+  },
+  {
+   "name": "Bank below the curtain",
+   "expect": "natural",
+   "owner": "curtain",
+   "pitch": 0.1,
+   "planArea": 1892.14,
+   "samples": 189321,
+   "terrainMissing": 0,
+   "underwater": 87541,
+   "dry": 101780,
+   "underSkin": 0,
+   "sky": 84433,
+   "actor": 8868,
+   "eye": 363,
+   "seen": 93664,
+   "seenArea": 936.64,
+   "unintended": 0,
+   "layer": "wet red clay and marsh mud",
+   "grass": "marsh grass to the wall foot, none on the gate aprons",
+   "note": "Open ground outside the wall face. Gate aprons and the quay cross it.",
+   "allowed": [],
+   "clusters": [
+    {
+     "area": 227.9,
+     "centre": [
+      16.61,
+      58.81
+     ],
+     "bounds": [
+      -16.35,
+      50.96,
+      48.75,
+      62.96
+     ],
+     "z": [
+      0.02,
+      2.902
+     ],
+     "sky": 20662,
+     "actor": 22708,
+     "eye": 22788,
+     "above": {
+      "Curtain": 1254,
+      "Belvedere": 804,
+      "Creeper": 70
+     }
+    },
+    {
+     "area": 207.99,
+     "centre": [
+      31.53,
+      -59.62
+     ],
+     "bounds": [
+      5.35,
+      -69.64,
+      58.05,
+      -43.04
+     ],
+     "z": [
+      0.02,
+      3.611
+     ],
+     "sky": 18797,
+     "actor": 20719,
+     "eye": 20790,
+     "above": {
+      "Curtain": 1016,
+      "Belvedere": 946,
+      "Creeper": 40
+     }
+    },
+    {
+     "area": 176.14,
+     "centre": [
+      67.62,
+      29.86
+     ],
+     "bounds": [
+      53.05,
+      3.96,
+      78.05,
+      47.36
+     ],
+     "z": [
+      0.02,
+      3.183
+     ],
+     "sky": 15878,
+     "actor": 17551,
+     "eye": 17614,
+     "above": {
+      "Curtain": 886,
+      "Belvedere": 787,
+      "Creeper": 62,
+      "Ivy": 1
+     }
+    },
+    {
+     "area": 174.17,
+     "centre": [
+      73.31,
+      -22.83
+     ],
+     "bounds": [
+      59.55,
+      -35.94,
+      80.35,
+      -1.84
+     ],
+     "z": [
+      0.021,
+      3.791
+     ],
+     "sky": 16142,
+     "actor": 17341,
+     "eye": 17412,
+     "above": {
+      "Curtain": 891,
+      "Bastion": 164,
+      "Belvedere": 157,
+      "Creeper": 62
+     }
+    },
+    {
+     "area": 87.84,
+     "centre": [
+      -23.05,
+      -65.82
+     ],
+     "bounds": [
+      -33.55,
+      -70.34,
+      -10.65,
+      -61.34
+     ],
+     "z": [
+      0.033,
+      3.941
+     ],
+     "sky": 7993,
+     "actor": 8772,
+     "eye": 8783,
+     "above": {
+      "Curtain": 566,
+      "Belvedere": 195,
+      "Creeper": 30
+     }
+    },
+    {
+     "area": 37.93,
+     "centre": [
+      -59.53,
+      43.03
+     ],
+     "bounds": [
+      -67.55,
+      35.76,
+      -51.95,
+      50.06
+     ],
+     "z": [
+      0.02,
+      1.558
+     ],
+     "sky": 3238,
+     "actor": 3768,
+     "eye": 3793,
+     "above": {
+      "Curtain": 448,
+      "Bastion": 41,
+      "Belvedere": 40,
+      "Creeper": 23
+     }
+    },
+    {
+     "area": 11.25,
+     "centre": [
+      -77.19,
+      -41.58
+     ],
+     "bounds": [
+      -79.45,
+      -42.84,
+      -74.05,
+      -38.74
+     ],
+     "z": [
+      0.029,
+      1.27
+     ],
+     "sky": 976,
+     "actor": 1124,
+     "eye": 1125,
+     "above": {
+      "Curtain": 122,
+      "Creeper": 27
+     }
+    },
+    {
+     "area": 10.15,
+     "centre": [
+      -42.26,
+      52.56
+     ],
+     "bounds": [
+      -47.05,
+      50.86,
+      -34.75,
+      54.26
+     ],
+     "z": [
+      0.022,
+      1.286
+     ],
+     "sky": 688,
+     "actor": 1010,
+     "eye": 1014,
+     "above": {
+      "Curtain": 294,
+      "Creeper": 26,
+      "Bastion": 7
+     }
+    },
+    {
+     "area": 0.53,
+     "centre": [
+      -31.3,
+      55.02
+     ],
+     "bounds": [
+      -32.45,
+      54.66,
+      -30.05,
+      55.26
+     ],
+     "z": [
+      0.023,
+      0.779
+     ],
+     "sky": 1,
+     "actor": 53,
+     "eye": 53,
+     "above": {
+      "Curtain": 52
+     }
+    },
+    {
+     "area": 0.39,
+     "centre": [
+      -77.43,
+      22.73
+     ],
+     "bounds": [
+      -77.85,
+      22.06,
+      -76.85,
+      23.36
+     ],
+     "z": [
+      0.02,
+      0.175
+     ],
+     "sky": 1,
+     "actor": 39,
+     "eye": 39,
+     "above": {
+      "Curtain": 38
+     }
+    },
+    {
+     "area": 0.38,
+     "centre": [
+      -50.77,
+      51.44
+     ],
+     "bounds": [
+      -51.65,
+      50.96,
+      -49.95,
+      51.76
+     ],
+     "z": [
+      0.022,
+      0.148
+     ],
+     "sky": 15,
+     "actor": 38,
+     "eye": 38,
+     "above": {
+      "Bastion": 23
+     }
+    },
+    {
+     "area": 0.38,
+     "centre": [
+      79.63,
+      10.68
+     ],
+     "bounds": [
+      79.45,
+      9.86,
+      79.95,
+      11.46
+     ],
+     "z": [
+      0.021,
+      0.22
+     ],
+     "sky": 38,
+     "actor": 38,
+     "eye": 38,
+     "above": {}
+    },
+    {
+     "area": 0.34,
+     "centre": [
+      -83.57,
+      -27.0
+     ],
+     "bounds": [
+      -83.75,
+      -27.54,
+      -83.45,
+      -26.34
+     ],
+     "z": [
+      0.418,
+      0.873
+     ],
+     "sky": 0,
+     "actor": 15,
+     "eye": 34,
+     "above": {
+      "Grate": 33,
+      "Bank": 1
+     }
+    },
+    {
+     "area": 0.33,
+     "centre": [
+      -71.15,
+      31.02
+     ],
+     "bounds": [
+      -71.35,
+      30.36,
+      -70.85,
+      31.66
+     ],
+     "z": [
+      0.029,
+      0.493
+     ],
+     "sky": 2,
+     "actor": 33,
+     "eye": 32,
+     "above": {
+      "Curtain": 23,
+      "Belvedere": 8
+     }
+    },
+    {
+     "area": 0.26,
+     "centre": [
+      -83.37,
+      11.86
+     ],
+     "bounds": [
+      -83.55,
+      11.46,
+      -83.25,
+      12.36
+     ],
+     "z": [
+      0.074,
+      0.586
+     ],
+     "sky": 0,
+     "actor": 26,
+     "eye": 15,
+     "above": {
+      "Grate": 26
+     }
+    },
+    {
+     "area": 0.19,
+     "centre": [
+      -26.43,
+      56.25
+     ],
+     "bounds": [
+      -26.75,
+      56.06,
+      -25.95,
+      56.36
+     ],
+     "z": [
+      0.036,
+      0.591
+     ],
+     "sky": 0,
+     "actor": 19,
+     "eye": 17,
+     "above": {
+      "Curtain": 19
+     }
+    },
+    {
+     "area": 0.15,
+     "centre": [
+      -73.75,
+      27.46
+     ],
+     "bounds": [
+      -74.05,
+      27.06,
+      -73.45,
+      27.86
+     ],
+     "z": [
+      0.023,
+      0.075
+     ],
+     "sky": 0,
+     "actor": 15,
+     "eye": 15,
+     "above": {
+      "Curtain": 15
+     }
+    },
+    {
+     "area": 0.12,
+     "centre": [
+      -32.96,
+      54.47
+     ],
+     "bounds": [
+      -33.25,
+      54.36,
+      -32.65,
+      54.56
+     ],
+     "z": [
+      0.023,
+      0.403
+     ],
+     "sky": 0,
+     "actor": 12,
+     "eye": 11,
+     "above": {
+      "Curtain": 12
+     }
+    },
+    {
+     "area": 0.1,
+     "centre": [
+      -34.05,
+      54.39
+     ],
+     "bounds": [
+      -34.45,
+      54.26,
+      -33.65,
+      54.46
+     ],
+     "z": [
+      0.033,
+      0.246
+     ],
+     "sky": 0,
+     "actor": 10,
+     "eye": 10,
+     "above": {
+      "Curtain": 10
+     }
+    },
+    {
+     "area": 0.02,
+     "centre": [
+      79.45,
+      11.81
+     ],
+     "bounds": [
+      79.45,
+      11.76,
+      79.45,
+      11.86
+     ],
+     "z": [
+      0.02,
+      0.024
+     ],
+     "sky": 2,
+     "actor": 2,
+     "eye": 2,
+     "above": {}
+    },
+    {
+     "area": 0.01,
+     "centre": [
+      -83.95,
+      -27.44
+     ],
+     "bounds": [
+      -83.95,
+      -27.44,
+      -83.95,
+      -27.44
+     ],
+     "z": [
+      0.122,
+      0.122
+     ],
+     "sky": 0,
+     "actor": 1,
+     "eye": 1,
+     "above": {
+      "Bank": 1
+     }
+    },
+    {
+     "area": 0.01,
+     "centre": [
+      -83.65,
+      -27.84
+     ],
+     "bounds": [
+      -83.65,
+      -27.84,
+      -83.65,
+      -27.84
+     ],
+     "z": [
+      0.47,
+      0.47
+     ],
+     "sky": 0,
+     "actor": 1,
+     "eye": 1,
+     "above": {
+      "Grate": 1
+     }
+    },
+    {
+     "area": 0.01,
+     "centre": [
+      -81.05,
+      -4.54
+     ],
+     "bounds": [
+      -81.05,
+      -4.54,
+      -81.05,
+      -4.54
+     ],
+     "z": [
+      0.026,
+      0.026
+     ],
+     "sky": 0,
+     "actor": 1,
+     "eye": 0,
+     "above": {
+      "WatchRoof": 1
+     }
+    },
+    {
+     "area": 0.01,
+     "centre": [
+      -81.05,
+      -4.34
+     ],
+     "bounds": [
+      -81.05,
+      -4.34,
+      -81.05,
+      -4.34
+     ],
+     "z": [
+      0.024,
+      0.024
+     ],
+     "sky": 0,
+     "actor": 1,
+     "eye": 0,
+     "above": {
+      "WatchRoof": 1
+     }
+    },
+    {
+     "area": 0.01,
+     "centre": [
+      -81.05,
+      -0.64
+     ],
+     "bounds": [
+      -81.05,
+      -0.64,
+      -81.05,
+      -0.64
+     ],
+     "z": [
+      0.077,
+      0.077
+     ],
+     "sky": 0,
+     "actor": 1,
+     "eye": 0,
+     "above": {
+      "WatchRoof": 1
+     }
+    },
+    {
+     "area": 0.01,
+     "centre": [
+      -70.65,
+      31.36
+     ],
+     "bounds": [
+      -70.65,
+      31.36,
+      -70.65,
+      31.36
+     ],
+     "z": [
+      0.704,
+      0.704
+     ],
+     "sky": 0,
+     "actor": 1,
+     "eye": 0,
+     "above": {
+      "Belvedere": 1
+     }
+    },
+    {
+     "area": 0.01,
+     "centre": [
+      -51.85,
+      50.86
+     ],
+     "bounds": [
+      -51.85,
+      50.86,
+      -51.85,
+      50.86
+     ],
+     "z": [
+      0.037,
+      0.037
+     ],
+     "sky": 0,
+     "actor": 1,
+     "eye": 1,
+     "above": {
+      "Bastion": 1
+     }
+    },
+    {
+     "area": 0.01,
+     "centre": [
+      27.25,
+      55.96
+     ],
+     "bounds": [
+      27.25,
+      55.96,
+      27.25,
+      55.96
+     ],
+     "z": [
+      1.979,
+      1.979
+     ],
+     "sky": 0,
+     "actor": 1,
+     "eye": 0,
+     "above": {
+      "Curtain": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "Quay street",
+   "expect": "covered",
+   "owner": "shore",
+   "pitch": 0.1,
+   "planArea": 921.6,
+   "samples": 92160,
+   "terrainMissing": 0,
+   "underwater": 89526,
+   "dry": 2634,
+   "underSkin": 0,
+   "sky": 0,
+   "actor": 41,
+   "eye": 29,
+   "seen": 70,
+   "seenArea": 0.7,
+   "unintended": 0,
+   "layer": null,
+   "grass": null,
+   "note": "Quay deck and pier heads west of the water gates.",
+   "allowed": [
+    {
+     "name": "Quay gate drain",
+     "box": [
+      -83.8,
+      -29.0,
+      -82.9,
+      -24.9
+     ],
+     "reason": "Tidal sump seen through the bars of the gate grate, across the full apron width (probe 2026-12-18: Land 0.66-0.79 m under the Apron slab at x -83.05).",
+     "seen": 40,
+     "area": 0.4
+    },
+    {
+     "name": "Water gate drain",
+     "box": [
+      -83.8,
+      7.9,
+      -82.9,
+      12.7
+     ],
+     "reason": "Tidal sump seen through the bars of the gate grate, across the full apron width (probe 2026-12-18: Land 0.66-0.79 m under the Apron slab at x -83.05).",
+     "seen": 30,
+     "area": 0.3
+    }
+   ],
+   "clusters": []
+  },
+  {
+   "name": "Twyllbek garden",
+   "expect": "soil",
+   "owner": "roads",
+   "pitch": 0.1,
+   "planArea": 990.0,
+   "samples": 99000,
+   "terrainMissing": 0,
+   "underwater": 0,
+   "dry": 99000,
+   "underSkin": 0,
+   "sky": 37257,
+   "actor": 521,
+   "eye": 2830,
+   "seen": 40608,
+   "seenArea": 406.08,
+   "unintended": 0,
+   "layer": "dark garden loam over red clay",
+   "grass": "none on the white-stone paths, low planting in the beds",
+   "note": "Hist garden in the Ayleid enclosure south of the gate. Paths, kerbs and stumps are stone; the beds are soil.",
+   "allowed": [],
+   "clusters": [
+    {
+     "area": 183.92,
+     "centre": [
+      20.74,
+      -102.18
+     ],
+     "bounds": [
+      4.05,
+      -114.95,
+      36.95,
+      -85.05
+     ],
+     "z": [
+      1.61,
+      1.977
+     ],
+     "sky": 17775,
+     "actor": 17813,
+     "eye": 18390,
+     "above": {
+      "Precinct480000G3": 70,
+      "Precinct464000G1": 67,
+      "IvyMat1": 59,
+      "Precinct464000G2": 51
+     }
+    },
+    {
+     "area": 57.9,
+     "centre": [
+      13.54,
+      -106.07
+     ],
+     "bounds": [
+      6.45,
+      -111.95,
+      19.75,
+      -100.35
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 5120,
+     "actor": 5317,
+     "eye": 5775,
+     "above": {
+      "IvyMat1": 137,
+      "OgiveHalf": 127,
+      "IvyMat2": 113,
+      "IvyMat3": 89
+     }
+    },
+    {
+     "area": 44.13,
+     "centre": [
+      21.27,
+      -89.79
+     ],
+     "bounds": [
+      13.45,
+      -94.55,
+      31.95,
+      -87.45
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 4066,
+     "actor": 4168,
+     "eye": 4411,
+     "above": {
+      "OgiveWound": 116,
+      "Precinct464000G1": 34,
+      "Precinct464000G2": 33,
+      "IvyMat2": 32
+     }
+    },
+    {
+     "area": 20.15,
+     "centre": [
+      25.72,
+      -103.65
+     ],
+     "bounds": [
+      22.65,
+      -108.05,
+      29.45,
+      -100.55
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 1848,
+     "actor": 1902,
+     "eye": 2013,
+     "above": {
+      "OgiveCrown": 60,
+      "IvyMat0": 46,
+      "IvyPlotTipped": 27,
+      "IvyMat1": 26
+     }
+    },
+    {
+     "area": 18.64,
+     "centre": [
+      33.51,
+      -100.36
+     ],
+     "bounds": [
+      32.35,
+      -107.85,
+      34.35,
+      -93.15
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 1618,
+     "actor": 1628,
+     "eye": 1860,
+     "above": {
+      "IvyMat2": 52,
+      "IvyMat1": 49,
+      "Precinct426667G5": 43,
+      "Precinct426667G3": 37
+     }
+    },
+    {
+     "area": 14.0,
+     "centre": [
+      31.91,
+      -110.74
+     ],
+     "bounds": [
+      26.85,
+      -112.15,
+      34.35,
+      -107.65
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 1184,
+     "actor": 1184,
+     "eye": 1396,
+     "above": {
+      "IvyMat3": 76,
+      "Precinct490000G3": 51,
+      "Precinct426667G2": 29,
+      "IvyMat2": 24
+     }
+    },
+    {
+     "area": 13.76,
+     "centre": [
+      31.46,
+      -90.37
+     ],
+     "bounds": [
+      24.75,
+      -93.65,
+      34.35,
+      -87.45
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 1041,
+     "actor": 1082,
+     "eye": 1368,
+     "above": {
+      "BarredArch": 163,
+      "IvyMat0": 43,
+      "IvyMat3": 35,
+      "IvyMat2": 28
+     }
+    },
+    {
+     "area": 9.78,
+     "centre": [
+      26.72,
+      -96.19
+     ],
+     "bounds": [
+      23.95,
+      -97.65,
+      30.05,
+      -94.15
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 870,
+     "actor": 897,
+     "eye": 973,
+     "above": {
+      "IvyMat2": 45,
+      "OgiveHalf": 30,
+      "IvyPlotTipped": 19,
+      "IvyMat3": 9
+     }
+    },
+    {
+     "area": 8.88,
+     "centre": [
+      10.75,
+      -110.77
+     ],
+     "bounds": [
+      8.05,
+      -112.15,
+      14.55,
+      -109.45
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 795,
+     "actor": 795,
+     "eye": 878,
+     "above": {
+      "Precinct475000G4": 35,
+      "Precinct487955G3": 31,
+      "IvyMat0": 15,
+      "IvyPlotWet": 12
+     }
+    },
+    {
+     "area": 6.16,
+     "centre": [
+      13.09,
+      -96.23
+     ],
+     "bounds": [
+      11.85,
+      -97.55,
+      14.65,
+      -93.85
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 606,
+     "actor": 606,
+     "eye": 614,
+     "above": {
+      "IvyPlotTipped": 10
+     }
+    },
+    {
+     "area": 4.24,
+     "centre": [
+      16.63,
+      -111.47
+     ],
+     "bounds": [
+      14.25,
+      -112.15,
+      18.35,
+      -110.35
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 351,
+     "actor": 351,
+     "eye": 423,
+     "above": {
+      "Precinct475000G1": 29,
+      "IvyMat3": 21,
+      "IvyMat0": 16,
+      "IvyPlotWet": 7
+     }
+    },
+    {
+     "area": 3.4,
+     "centre": [
+      10.65,
+      -93.32
+     ],
+     "bounds": [
+      10.05,
+      -95.35,
+      11.65,
+      -91.35
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 316,
+     "actor": 316,
+     "eye": 338,
+     "above": {
+      "IvyMat3": 19,
+      "IvyPlotTipped": 5
+     }
+    },
+    {
+     "area": 2.98,
+     "centre": [
+      6.84,
+      -102.66
+     ],
+     "bounds": [
+      6.45,
+      -104.75,
+      7.25,
+      -100.15
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 243,
+     "actor": 243,
+     "eye": 297,
+     "above": {
+      "Precinct480000G1": 31,
+      "IvyMat2": 19,
+      "IvyMat3": 5
+     }
+    },
+    {
+     "area": 2.76,
+     "centre": [
+      6.93,
+      -98.09
+     ],
+     "bounds": [
+      6.45,
+      -99.75,
+      7.55,
+      -96.55
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 211,
+     "actor": 211,
+     "eye": 276,
+     "above": {
+      "Precinct480000G3": 41,
+      "IvyMat1": 14,
+      "IvyMat2": 10
+     }
+    },
+    {
+     "area": 2.6,
+     "centre": [
+      6.95,
+      -90.88
+     ],
+     "bounds": [
+      6.45,
+      -92.85,
+      7.55,
+      -89.15
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 222,
+     "actor": 222,
+     "eye": 260,
+     "above": {
+      "Precinct480000G2": 21,
+      "IvyMat0": 17
+     }
+    },
+    {
+     "area": 1.49,
+     "centre": [
+      12.79,
+      -87.98
+     ],
+     "bounds": [
+      11.95,
+      -88.75,
+      13.65,
+      -87.45
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 127,
+     "actor": 127,
+     "eye": 149,
+     "above": {
+      "Precinct464000G1": 10,
+      "IvyMat3": 8,
+      "IvyMat0": 4
+     }
+    },
+    {
+     "area": 1.04,
+     "centre": [
+      28.9,
+      -101.02
+     ],
+     "bounds": [
+      27.95,
+      -101.35,
+      29.75,
+      -100.75
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 81,
+     "actor": 92,
+     "eye": 104,
+     "above": {
+      "OgiveHalf": 12,
+      "IvyMat1": 11
+     }
+    },
+    {
+     "area": 0.93,
+     "centre": [
+      10.89,
+      -113.23
+     ],
+     "bounds": [
+      9.85,
+      -113.45,
+      12.05,
+      -113.05
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 69,
+     "actor": 72,
+     "eye": 93,
+     "above": {
+      "Precinct475000G4": 23,
+      "OldArc6": 1
+     }
+    },
+    {
+     "area": 0.92,
+     "centre": [
+      10.41,
+      -96.81
+     ],
+     "bounds": [
+      9.95,
+      -97.55,
+      10.95,
+      -95.85
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 54,
+     "actor": 77,
+     "eye": 91,
+     "above": {
+      "OgiveScar": 25,
+      "IvyMat3": 12,
+      "IvyPlotTipped": 1
+     }
+    },
+    {
+     "area": 0.67,
+     "centre": [
+      6.68,
+      -93.72
+     ],
+     "bounds": [
+      6.45,
+      -94.85,
+      7.05,
+      -93.05
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 48,
+     "actor": 48,
+     "eye": 67,
+     "above": {
+      "Precinct480000G2": 11,
+      "IvyMat0": 5,
+      "IvyMat1": 3
+     }
+    },
+    {
+     "area": 0.59,
+     "centre": [
+      34.06,
+      -92.44
+     ],
+     "bounds": [
+      33.55,
+      -92.95,
+      34.35,
+      -91.95
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 36,
+     "actor": 36,
+     "eye": 55,
+     "above": {
+      "IvyMat3": 13,
+      "Precinct426667G4": 10
+     }
+    },
+    {
+     "area": 0.49,
+     "centre": [
+      6.69,
+      -95.86
+     ],
+     "bounds": [
+      6.45,
+      -96.35,
+      7.05,
+      -95.35
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 27,
+     "actor": 27,
+     "eye": 49,
+     "above": {
+      "IvyMat1": 14,
+      "Precinct480000G3": 8
+     }
+    },
+    {
+     "area": 0.37,
+     "centre": [
+      29.64,
+      -103.71
+     ],
+     "bounds": [
+      29.25,
+      -104.05,
+      29.85,
+      -103.25
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 34,
+     "actor": 34,
+     "eye": 37,
+     "above": {
+      "IvyPlotTipped": 3
+     }
+    },
+    {
+     "area": 0.28,
+     "centre": [
+      19.15,
+      -93.58
+     ],
+     "bounds": [
+      18.15,
+      -93.65,
+      20.25,
+      -93.05
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 27,
+     "actor": 27,
+     "eye": 28,
+     "above": {
+      "PavementWalkac09276d8a70": 1
+     }
+    },
+    {
+     "area": 0.22,
+     "centre": [
+      22.7,
+      -112.25
+     ],
+     "bounds": [
+      21.65,
+      -112.25,
+      23.75,
+      -112.25
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 22,
+     "actor": 22,
+     "eye": 22,
+     "above": {}
+    },
+    {
+     "area": 0.21,
+     "centre": [
+      29.45,
+      -100.35
+     ],
+     "bounds": [
+      28.45,
+      -100.35,
+      30.45,
+      -100.35
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 18,
+     "actor": 18,
+     "eye": 21,
+     "above": {
+      "PavementWalkac09276d8a70": 3
+     }
+    },
+    {
+     "area": 0.21,
+     "centre": [
+      34.1,
+      -103.39
+     ],
+     "bounds": [
+      33.95,
+      -103.85,
+      34.35,
+      -103.05
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 9,
+     "actor": 9,
+     "eye": 20,
+     "above": {
+      "IvyMat1": 9,
+      "Precinct426667G3": 3
+     }
+    },
+    {
+     "area": 0.2,
+     "centre": [
+      8.7,
+      -93.65
+     ],
+     "bounds": [
+      7.75,
+      -93.65,
+      9.65,
+      -93.65
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 20,
+     "actor": 20,
+     "eye": 20,
+     "above": {}
+    },
+    {
+     "area": 0.2,
+     "centre": [
+      28.39,
+      -93.6
+     ],
+     "bounds": [
+      27.55,
+      -93.65,
+      29.05,
+      -93.25
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 20,
+     "actor": 20,
+     "eye": 20,
+     "above": {}
+    },
+    {
+     "area": 0.17,
+     "centre": [
+      25.25,
+      -100.35
+     ],
+     "bounds": [
+      24.45,
+      -100.35,
+      26.05,
+      -100.35
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 17,
+     "actor": 17,
+     "eye": 17,
+     "above": {}
+    },
+    {
+     "area": 0.16,
+     "centre": [
+      31.7,
+      -100.35
+     ],
+     "bounds": [
+      30.95,
+      -100.35,
+      32.45,
+      -100.35
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 16,
+     "actor": 16,
+     "eye": 16,
+     "above": {}
+    },
+    {
+     "area": 0.15,
+     "centre": [
+      33.94,
+      -108.34
+     ],
+     "bounds": [
+      33.75,
+      -108.55,
+      34.05,
+      -108.15
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 8,
+     "actor": 8,
+     "eye": 15,
+     "above": {
+      "IvyMat0": 7
+     }
+    },
+    {
+     "area": 0.14,
+     "centre": [
+      7.36,
+      -95.93
+     ],
+     "bounds": [
+      7.25,
+      -96.25,
+      7.45,
+      -95.45
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 6,
+     "actor": 6,
+     "eye": 13,
+     "above": {
+      "IvyMat1": 8
+     }
+    },
+    {
+     "area": 0.13,
+     "centre": [
+      23.97,
+      -93.87
+     ],
+     "bounds": [
+      23.85,
+      -94.35,
+      24.35,
+      -93.65
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 12,
+     "actor": 12,
+     "eye": 13,
+     "above": {
+      "PavementWalkac09276d8a70": 1
+     }
+    },
+    {
+     "area": 0.13,
+     "centre": [
+      27.65,
+      -100.35
+     ],
+     "bounds": [
+      27.05,
+      -100.35,
+      28.25,
+      -100.35
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 5,
+     "actor": 13,
+     "eye": 12,
+     "above": {
+      "OgiveHalf": 8
+     }
+    },
+    {
+     "area": 0.12,
+     "centre": [
+      8.2,
+      -100.35
+     ],
+     "bounds": [
+      7.65,
+      -100.35,
+      8.75,
+      -100.35
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 11,
+     "actor": 11,
+     "eye": 12,
+     "above": {
+      "IvyMat2": 1
+     }
+    },
+    {
+     "area": 0.12,
+     "centre": [
+      19.79,
+      -112.69
+     ],
+     "bounds": [
+      19.75,
+      -112.95,
+      19.85,
+      -112.35
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 11,
+     "actor": 11,
+     "eye": 12,
+     "above": {
+      "PavementWalkac09276d8a70": 1
+     }
+    },
+    {
+     "area": 0.11,
+     "centre": [
+      20.55,
+      -112.25
+     ],
+     "bounds": [
+      20.05,
+      -112.25,
+      21.05,
+      -112.25
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 11,
+     "actor": 11,
+     "eye": 11,
+     "above": {}
+    },
+    {
+     "area": 0.09,
+     "centre": [
+      25.45,
+      -93.65
+     ],
+     "bounds": [
+      25.05,
+      -93.65,
+      25.85,
+      -93.65
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 9,
+     "actor": 9,
+     "eye": 9,
+     "above": {}
+    },
+    {
+     "area": 0.09,
+     "centre": [
+      29.85,
+      -93.65
+     ],
+     "bounds": [
+      29.45,
+      -93.65,
+      30.25,
+      -93.65
+     ],
+     "z": [
+      1.667,
+      1.667
+     ],
+     "sky": 9,
+     "actor": 9,
+     "eye": 9,
+     "above": {}
+    }
+   ]
+  },
+  {
+   "name": "Banks under road spans",
+   "expect": "natural",
+   "owner": "roads",
+   "pitch": 0.1,
+   "planArea": 1147.48,
+   "samples": 114732,
+   "terrainMissing": 0,
+   "underwater": 100313,
+   "dry": 14419,
+   "underSkin": 0,
+   "sky": 2874,
+   "actor": 1064,
+   "eye": 509,
+   "seen": 4447,
+   "seenArea": 44.47,
+   "unintended": 0,
+   "layer": "river bank mud and silt",
+   "grass": "none under the arches",
+   "note": "Ground below an arch or deck is bank or bed, seen only from below the span. The carriageway above is measured by its road.",
+   "allowed": [],
+   "clusters": [
+    {
+     "area": 8.5,
+     "centre": [
+      235.59,
+      35.65
+     ],
+     "bounds": [
+      232.1,
+      32.05,
+      239.5,
+      39.85
+     ],
+     "z": [
+      0.027,
+      4.855
+     ],
+     "sky": 420,
+     "actor": 759,
+     "eye": 847,
+     "above": {
+      "Viaduct": 417,
+      "RoadWing_22_41": 7,
+      "RoadWing_22_44": 6
+     }
+    },
+    {
+     "area": 7.72,
+     "centre": [
+      207.68,
+      9.95
+     ],
+     "bounds": [
+      203.9,
+      6.05,
+      210.9,
+      13.55
+     ],
+     "z": [
+      0.023,
+      5.34
+     ],
+     "sky": 369,
+     "actor": 683,
+     "eye": 772,
+     "above": {
+      "Viaduct": 397,
+      "RoadWing_22_53": 6
+     }
+    },
+    {
+     "area": 6.9,
+     "centre": [
+      145.83,
+      -115.15
+     ],
+     "bounds": [
+      141.5,
+      -115.85,
+      150.4,
+      -114.05
+     ],
+     "z": [
+      0.034,
+      4.246
+     ],
+     "sky": 396,
+     "actor": 596,
+     "eye": 690,
+     "above": {
+      "Viaduct": 286,
+      "RoadWing_15_29": 8
+     }
+    },
+    {
+     "area": 6.57,
+     "centre": [
+      145.94,
+      -124.42
+     ],
+     "bounds": [
+      141.5,
+      -125.45,
+      150.4,
+      -123.85
+     ],
+     "z": [
+      0.028,
+      4.438
+     ],
+     "sky": 338,
+     "actor": 548,
+     "eye": 657,
+     "above": {
+      "Viaduct": 315,
+      "RoadWing_15_29": 3,
+      "RoadWing_15_17": 1
+     }
+    },
+    {
+     "area": 2.11,
+     "centre": [
+      75.94,
+      -40.57
+     ],
+     "bounds": [
+      75.1,
+      -41.45,
+      76.8,
+      -39.85
+     ],
+     "z": [
+      0.045,
+      2.372
+     ],
+     "sky": 198,
+     "actor": 199,
+     "eye": 211,
+     "above": {
+      "Viaduct": 11,
+      "RoadWing_22_25": 2
+     }
+    },
+    {
+     "area": 1.84,
+     "centre": [
+      125.62,
+      -43.86
+     ],
+     "bounds": [
+      124.9,
+      -44.55,
+      126.3,
+      -43.05
+     ],
+     "z": [
+      0.047,
+      2.413
+     ],
+     "sky": 175,
+     "actor": 175,
+     "eye": 184,
+     "above": {
+      "Viaduct": 7,
+      "RoadWing_22_16": 2
+     }
+    },
+    {
+     "area": 1.75,
+     "centre": [
+      76.43,
+      -48.1
+     ],
+     "bounds": [
+      75.8,
+      -48.85,
+      77.1,
+      -47.15
+     ],
+     "z": [
+      0.03,
+      2.473
+     ],
+     "sky": 166,
+     "actor": 166,
+     "eye": 175,
+     "above": {
+      "Viaduct": 9
+     }
+    },
+    {
+     "area": 1.74,
+     "centre": [
+      125.0,
+      -36.31
+     ],
+     "bounds": [
+      124.4,
+      -37.25,
+      125.6,
+      -35.55
+     ],
+     "z": [
+      0.022,
+      2.426
+     ],
+     "sky": 163,
+     "actor": 163,
+     "eye": 174,
+     "above": {
+      "Viaduct": 9,
+      "RoadWing_22_21": 2
+     }
+    },
+    {
+     "area": 1.6,
+     "centre": [
+      -109.6,
+      -239.43
+     ],
+     "bounds": [
+      -110.6,
+      -240.25,
+      -108.6,
+      -238.65
+     ],
+     "z": [
+      0.029,
+      0.986
+     ],
+     "sky": 145,
+     "actor": 145,
+     "eye": 160,
+     "above": {
+      "Causeway": 9,
+      "RoadWing_20_19": 6
+     }
+    },
+    {
+     "area": 1.08,
+     "centre": [
+      -57.42,
+      -158.45
+     ],
+     "bounds": [
+      -58.0,
+      -159.15,
+      -56.8,
+      -157.25
+     ],
+     "z": [
+      0.02,
+      1.387
+     ],
+     "sky": 99,
+     "actor": 99,
+     "eye": 108,
+     "above": {
+      "Causeway": 7,
+      "RoadWing_20_22": 2
+     }
+    },
+    {
+     "area": 1.07,
+     "centre": [
+      -116.49,
+      -247.33
+     ],
+     "bounds": [
+      -117.1,
+      -248.15,
+      -115.9,
+      -246.45
+     ],
+     "z": [
+      0.021,
+      1.416
+     ],
+     "sky": 99,
+     "actor": 99,
+     "eye": 107,
+     "above": {
+      "RoadWing_20_15": 5,
+      "Causeway": 3
+     }
+    },
+    {
+     "area": 1.0,
+     "centre": [
+      -56.75,
+      -147.82
+     ],
+     "bounds": [
+      -57.5,
+      -148.25,
+      -56.2,
+      -147.25
+     ],
+     "z": [
+      0.037,
+      1.295
+     ],
+     "sky": 93,
+     "actor": 93,
+     "eye": 100,
+     "above": {
+      "Causeway": 4,
+      "RoadWing_20_23": 3
+     }
+    },
+    {
+     "area": 0.95,
+     "centre": [
+      -115.29,
+      -234.32
+     ],
+     "bounds": [
+      -115.7,
+      -235.05,
+      -114.7,
+      -233.65
+     ],
+     "z": [
+      0.031,
+      0.653
+     ],
+     "sky": 84,
+     "actor": 84,
+     "eye": 95,
+     "above": {
+      "Causeway": 7,
+      "RoadWing_20_25": 4
+     }
+    },
+    {
+     "area": 0.77,
+     "centre": [
+      -65.0,
+      -158.16
+     ],
+     "bounds": [
+      -65.7,
+      -158.65,
+      -64.3,
+      -157.55
+     ],
+     "z": [
+      0.024,
+      0.784
+     ],
+     "sky": 58,
+     "actor": 58,
+     "eye": 77,
+     "above": {
+      "RoadWing_20_25": 11,
+      "Causeway": 8
+     }
+    },
+    {
+     "area": 0.73,
+     "centre": [
+      -122.43,
+      -242.3
+     ],
+     "bounds": [
+      -123.1,
+      -242.75,
+      -121.7,
+      -241.85
+     ],
+     "z": [
+      0.025,
+      0.992
+     ],
+     "sky": 64,
+     "actor": 64,
+     "eye": 73,
+     "above": {
+      "RoadWing_20_28": 6,
+      "Causeway": 3
+     }
+    },
+    {
+     "area": 0.13,
+     "centre": [
+      -64.05,
+      -147.15
+     ],
+     "bounds": [
+      -64.4,
+      -147.35,
+      -63.8,
+      -147.05
+     ],
+     "z": [
+      0.044,
+      0.469
+     ],
+     "sky": 7,
+     "actor": 7,
+     "eye": 13,
+     "above": {
+      "Causeway": 4,
+      "RoadWing_20_36": 2
+     }
+    },
+    {
+     "area": 0.01,
+     "centre": [
+      -115.3,
+      -233.45
+     ],
+     "bounds": [
+      -115.3,
+      -233.45,
+      -115.3,
+      -233.45
+     ],
+     "z": [
+      0.055,
+      0.055
+     ],
+     "sky": 0,
+     "actor": 0,
+     "eye": 1,
+     "above": {
+      "RoadWing_20_25": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "South road",
+   "expect": "covered",
+   "owner": "roads",
+   "pitch": 0.1,
+   "planArea": 1290.39,
+   "samples": 129039,
+   "terrainMissing": 0,
+   "underwater": 53,
+   "dry": 128986,
+   "underSkin": 0,
+   "sky": 0,
+   "actor": 0,
+   "eye": 2,
+   "seen": 2,
+   "seenArea": 0.02,
+   "unintended": 2,
+   "layer": null,
+   "grass": null,
+   "note": null,
+   "allowed": [],
+   "clusters": [
+    {
+     "area": 0.01,
+     "centre": [
+      -2.69,
+      -84.26
+     ],
+     "bounds": [
+      -2.69,
+      -84.26,
+      -2.69,
+      -84.26
+     ],
+     "z": [
+      0.031,
+      0.031
+     ],
+     "sky": 0,
+     "actor": 0,
+     "eye": 1,
+     "above": {
+      "Causeway": 1
+     }
+    },
+    {
+     "area": 0.01,
+     "centre": [
+      -2.39,
+      -84.16
+     ],
+     "bounds": [
+      -2.39,
+      -84.16,
+      -2.39,
+      -84.16
+     ],
+     "z": [
+      0.026,
+      0.026
+     ],
+     "sky": 0,
+     "actor": 0,
+     "eye": 1,
+     "above": {
+      "Causeway": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "East road",
+   "expect": "covered",
+   "owner": "roads",
+   "pitch": 0.1,
+   "planArea": 838.64,
+   "samples": 83866,
+   "terrainMissing": 0,
+   "underwater": 0,
+   "dry": 83866,
+   "underSkin": 0,
+   "sky": 0,
+   "actor": 0,
+   "eye": 0,
+   "seen": 0,
+   "seenArea": 0.0,
+   "unintended": 0,
+   "layer": null,
+   "grass": null,
+   "note": null,
+   "allowed": [],
+   "clusters": []
+  },
+  {
+   "name": "Castle road and Giovesse stair",
+   "expect": "covered",
+   "owner": "roads",
+   "pitch": 0.1,
+   "planArea": 348.22,
+   "samples": 34809,
+   "terrainMissing": 0,
+   "underwater": 0,
+   "dry": 34809,
+   "underSkin": 0,
+   "sky": 0,
+   "actor": 0,
+   "eye": 0,
+   "seen": 0,
+   "seenArea": 0.0,
+   "unintended": 0,
+   "layer": null,
+   "grass": null,
+   "note": null,
+   "allowed": [],
+   "clusters": []
+  },
+  {
+   "name": "Giovesse common and huts",
+   "expect": "covered",
+   "owner": "giovesse",
+   "pitch": 0.1,
+   "planArea": 175.51,
+   "samples": 17562,
+   "terrainMissing": 0,
+   "underwater": 0,
+   "dry": 17562,
+   "underSkin": 0,
+   "sky": 0,
+   "actor": 0,
+   "eye": 24,
+   "seen": 24,
+   "seenArea": 0.24,
+   "unintended": 24,
+   "layer": null,
+   "grass": null,
+   "note": "Reed court on a continuous foundation of red grit and reclaimed stones. The court box is the ReedCourt slab (13.97 by 10.52 m about Giovesse (-10.91, -18.73)); hut boxes stop at each hut side wall (hut 2 ends at x 118.9); the open earth beside them belongs to the ward. The strip behind hut 3 is packed (HutPacking).",
+   "allowed": [],
+   "clusters": [
+    {
+     "area": 0.23,
+     "centre": [
+      118.85,
+      67.05
+     ],
+     "bounds": [
+      118.85,
+      65.95,
+      118.85,
+      68.15
+     ],
+     "z": [
+      13.076,
+      13.076
+     ],
+     "sky": 0,
+     "actor": 0,
+     "eye": 23,
+     "above": {
+      "LeanReed983088b85a": 22,
+      "Ivy": 1
+     }
+    },
+    {
+     "area": 0.01,
+     "centre": [
+      121.25,
+      63.65
+     ],
+     "bounds": [
+      121.25,
+      63.65,
+      121.25,
+      63.65
+     ],
+     "z": [
+      13.076,
+      13.076
+     ],
+     "sky": 0,
+     "actor": 0,
+     "eye": 1,
+     "above": {
+      "RuinScarp": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "Giovesse ward",
+   "expect": "soil",
+   "owner": "giovesse",
+   "pitch": 0.1,
+   "planArea": 1013.76,
+   "samples": 101376,
+   "terrainMissing": 0,
+   "underwater": 0,
+   "dry": 101376,
+   "underSkin": 0,
+   "sky": 70343,
+   "actor": 2762,
+   "eye": 724,
+   "seen": 73829,
+   "seenArea": 738.29,
+   "unintended": 0,
+   "layer": "trodden grey earth with root-split rubble",
+   "grass": "rank grass and weed between the wall stumps",
+   "note": "The ruined castle keeps no paving in its ward. Thresholds, stair and tower floors are stone.",
+   "allowed": [],
+   "clusters": [
+    {
+     "area": 675.72,
+     "centre": [
+      124.99,
+      81.9
+     ],
+     "bounds": [
+      106.35,
+      69.95,
+      143.65,
+      95.25
+     ],
+     "z": [
+      17.578,
+      17.862
+     ],
+     "sky": 64804,
+     "actor": 67038,
+     "eye": 66676,
+     "above": {
+      "RuinLoophole": 563,
+      "DucalReturn": 403,
+      "RuinScarp": 368,
+      "RuinTooth": 294
+     }
+    },
+    {
+     "area": 22.05,
+     "centre": [
+      119.55,
+      92.35
+     ],
+     "bounds": [
+      117.25,
+      90.05,
+      121.85,
+      94.65
+     ],
+     "z": [
+      17.862,
+      17.862
+     ],
+     "sky": 2007,
+     "actor": 2184,
+     "eye": 2205,
+     "above": {
+      "KeepOratory": 198
+     }
+    },
+    {
+     "area": 22.05,
+     "centre": [
+      130.45,
+      92.35
+     ],
+     "bounds": [
+      128.15,
+      90.05,
+      132.75,
+      94.65
+     ],
+     "z": [
+      17.862,
+      17.862
+     ],
+     "sky": 2014,
+     "actor": 2185,
+     "eye": 2205,
+     "above": {
+      "KeepStub": 191
+     }
+    },
+    {
+     "area": 5.76,
+     "centre": [
+      143.01,
+      94.6
+     ],
+     "bounds": [
+      141.85,
+      93.35,
+      144.15,
+      95.75
+     ],
+     "z": [
+      16.391,
+      17.862
+     ],
+     "sky": 497,
+     "actor": 525,
+     "eye": 576,
+     "above": {
+      "KeepBeacon": 79
+     }
+    },
+    {
+     "area": 5.7,
+     "centre": [
+      106.97,
+      70.59
+     ],
+     "bounds": [
+      105.85,
+      69.45,
+      108.15,
+      72.55
+     ],
+     "z": [
+      14.727,
+      17.862
+     ],
+     "sky": 483,
+     "actor": 535,
+     "eye": 570,
+     "above": {
+      "KeepRiven": 87
+     }
+    },
+    {
+     "area": 5.63,
+     "centre": [
+      143.01,
+      70.57
+     ],
+     "bounds": [
+      141.85,
+      69.45,
+      144.15,
+      71.85
+     ],
+     "z": [
+      15.844,
+      17.862
+     ],
+     "sky": 483,
+     "actor": 525,
+     "eye": 563,
+     "above": {
+      "KeepStub": 80
+     }
+    },
+    {
+     "area": 0.56,
+     "centre": [
+      105.89,
+      94.27
+     ],
+     "bounds": [
+      105.85,
+      92.55,
+      105.95,
+      95.75
+     ],
+     "z": [
+      15.309,
+      16.001
+     ],
+     "sky": 0,
+     "actor": 33,
+     "eye": 56,
+     "above": {
+      "KeepWard": 56
+     }
+    },
+    {
+     "area": 0.13,
+     "centre": [
+      131.6,
+      84.54
+     ],
+     "bounds": [
+      131.35,
+      84.35,
+      131.75,
+      84.65
+     ],
+     "z": [
+      17.862,
+      17.862
+     ],
+     "sky": 9,
+     "actor": 13,
+     "eye": 10,
+     "above": {
+      "Ruin": 4
+     }
+    },
+    {
+     "area": 0.11,
+     "centre": [
+      116.2,
+      87.67
+     ],
+     "bounds": [
+      115.95,
+      87.55,
+      116.35,
+      87.75
+     ],
+     "z": [
+      17.862,
+      17.862
+     ],
+     "sky": 9,
+     "actor": 11,
+     "eye": 7,
+     "above": {
+      "RuinScarp": 2
+     }
+    },
+    {
+     "area": 0.11,
+     "centre": [
+      119.0,
+      84.5
+     ],
+     "bounds": [
+      118.75,
+      84.35,
+      119.25,
+      84.55
+     ],
+     "z": [
+      17.862,
+      17.862
+     ],
+     "sky": 11,
+     "actor": 11,
+     "eye": 11,
+     "above": {}
+    },
+    {
+     "area": 0.09,
+     "centre": [
+      121.27,
+      84.24
+     ],
+     "bounds": [
+      121.15,
+      84.05,
+      121.35,
+      84.35
+     ],
+     "z": [
+      17.862,
+      17.862
+     ],
+     "sky": 8,
+     "actor": 9,
+     "eye": 6,
+     "above": {
+      "Ruin": 1
+     }
+    },
+    {
+     "area": 0.07,
+     "centre": [
+      116.24,
+      88.42
+     ],
+     "bounds": [
+      116.15,
+      88.35,
+      116.35,
+      88.55
+     ],
+     "z": [
+      17.862,
+      17.862
+     ],
+     "sky": 4,
+     "actor": 7,
+     "eye": 5,
+     "above": {
+      "RuinScarp": 3
+     }
+    },
+    {
+     "area": 0.04,
+     "centre": [
+      115.77,
+      89.47
+     ],
+     "bounds": [
+      115.75,
+      89.35,
+      115.85,
+      89.55
+     ],
+     "z": [
+      17.862,
+      17.862
+     ],
+     "sky": 0,
+     "actor": 4,
+     "eye": 4,
+     "above": {
+      "RuinScarp": 4
+     }
+    },
+    {
+     "area": 0.03,
+     "centre": [
+      106.75,
+      95.55
+     ],
+     "bounds": [
+      106.75,
+      95.45,
+      106.75,
+      95.65
+     ],
+     "z": [
+      17.862,
+      17.862
+     ],
+     "sky": 0,
+     "actor": 3,
+     "eye": 0,
+     "above": {
+      "KeepWard": 3
+     }
+    },
+    {
+     "area": 0.03,
+     "centre": [
+      131.45,
+      88.85
+     ],
+     "bounds": [
+      131.35,
+      88.85,
+      131.55,
+      88.85
+     ],
+     "z": [
+      17.862,
+      17.862
+     ],
+     "sky": 0,
+     "actor": 2,
+     "eye": 3,
+     "above": {
+      "KeepStub": 3
+     }
+    },
+    {
+     "area": 0.03,
+     "centre": [
+      132.85,
+      89.45
+     ],
+     "bounds": [
+      132.85,
+      89.35,
+      132.85,
+      89.55
+     ],
+     "z": [
+      17.862,
+      17.862
+     ],
+     "sky": 0,
+     "actor": 3,
+     "eye": 0,
+     "above": {
+      "KeepStub": 3
+     }
+    },
+    {
+     "area": 0.03,
+     "centre": [
+      136.45,
+      70.15
+     ],
+     "bounds": [
+      136.35,
+      70.15,
+      136.55,
+      70.15
+     ],
+     "z": [
+      17.862,
+      17.862
+     ],
+     "sky": 3,
+     "actor": 3,
+     "eye": 3,
+     "above": {}
+    },
+    {
+     "area": 0.02,
+     "centre": [
+      132.3,
+      88.15
+     ],
+     "bounds": [
+      132.25,
+      88.15,
+      132.35,
+      88.15
+     ],
+     "z": [
+      17.862,
+      17.862
+     ],
+     "sky": 2,
+     "actor": 2,
+     "eye": 2,
+     "above": {}
+    },
+    {
+     "area": 0.02,
+     "centre": [
+      136.8,
+      71.05
+     ],
+     "bounds": [
+      136.75,
+      71.05,
+      136.85,
+      71.05
+     ],
+     "z": [
+      17.862,
+      17.862
+     ],
+     "sky": 2,
+     "actor": 2,
+     "eye": 2,
+     "above": {}
+    },
+    {
+     "area": 0.01,
+     "centre": [
+      116.05,
+      86.15
+     ],
+     "bounds": [
+      116.05,
+      86.15,
+      116.05,
+      86.15
+     ],
+     "z": [
+      17.862,
+      17.862
+     ],
+     "sky": 1,
+     "actor": 1,
+     "eye": 0,
+     "above": {}
+    },
+    {
+     "area": 0.01,
+     "centre": [
+      116.15,
+      87.15
+     ],
+     "bounds": [
+      116.15,
+      87.15,
+      116.15,
+      87.15
+     ],
+     "z": [
+      17.862,
+      17.862
+     ],
+     "sky": 1,
+     "actor": 1,
+     "eye": 1,
+     "above": {}
+    },
+    {
+     "area": 0.01,
+     "centre": [
+      116.25,
+      70.75
+     ],
+     "bounds": [
+      116.25,
+      70.75,
+      116.25,
+      70.75
+     ],
+     "z": [
+      17.862,
+      17.862
+     ],
+     "sky": 1,
+     "actor": 1,
+     "eye": 0,
+     "above": {}
+    },
+    {
+     "area": 0.01,
+     "centre": [
+      116.35,
+      86.05
+     ],
+     "bounds": [
+      116.35,
+      86.05,
+      116.35,
+      86.05
+     ],
+     "z": [
+      17.862,
+      17.862
+     ],
+     "sky": 0,
+     "actor": 0,
+     "eye": 1,
+     "above": {
+      "RuinScree": 1
+     }
+    },
+    {
+     "area": 0.01,
+     "centre": [
+      116.75,
+      95.05
+     ],
+     "bounds": [
+      116.75,
+      95.05,
+      116.75,
+      95.05
+     ],
+     "z": [
+      17.862,
+      17.862
+     ],
+     "sky": 0,
+     "actor": 1,
+     "eye": 0,
+     "above": {
+      "KeepOratory": 1
+     }
+    },
+    {
+     "area": 0.01,
+     "centre": [
+      117.25,
+      70.95
+     ],
+     "bounds": [
+      117.25,
+      70.95,
+      117.25,
+      70.95
+     ],
+     "z": [
+      17.862,
+      17.862
+     ],
+     "sky": 1,
+     "actor": 1,
+     "eye": 0,
+     "above": {}
+    },
+    {
+     "area": 0.01,
+     "centre": [
+      119.35,
+      85.35
+     ],
+     "bounds": [
+      119.35,
+      85.35,
+      119.35,
+      85.35
+     ],
+     "z": [
+      17.862,
+      17.862
+     ],
+     "sky": 0,
+     "actor": 1,
+     "eye": 1,
+     "above": {
+      "Ruin": 1
+     }
+    },
+    {
+     "area": 0.01,
+     "centre": [
+      129.65,
+      84.05
+     ],
+     "bounds": [
+      129.65,
+      84.05,
+      129.65,
+      84.05
+     ],
+     "z": [
+      17.862,
+      17.862
+     ],
+     "sky": 0,
+     "actor": 1,
+     "eye": 1,
+     "above": {
+      "DucalReturn": 1
+     }
+    },
+    {
+     "area": 0.01,
+     "centre": [
+      132.75,
+      88.15
+     ],
+     "bounds": [
+      132.75,
+      88.15,
+      132.75,
+      88.15
+     ],
+     "z": [
+      17.862,
+      17.862
+     ],
+     "sky": 1,
+     "actor": 1,
+     "eye": 1,
+     "above": {}
+    },
+    {
+     "area": 0.01,
+     "centre": [
+      133.25,
+      88.45
+     ],
+     "bounds": [
+      133.25,
+      88.45,
+      133.25,
+      88.45
+     ],
+     "z": [
+      17.862,
+      17.862
+     ],
+     "sky": 1,
+     "actor": 1,
+     "eye": 1,
+     "above": {}
+    },
+    {
+     "area": 0.01,
+     "centre": [
+      136.25,
+      70.95
+     ],
+     "bounds": [
+      136.25,
+      70.95,
+      136.25,
+      70.95
+     ],
+     "z": [
+      17.862,
+      17.862
+     ],
+     "sky": 1,
+     "actor": 1,
+     "eye": 1,
+     "above": {}
+    }
+   ]
+  },
+  {
+   "name": "South Watch bank",
+   "expect": "natural",
+   "owner": "shore",
+   "pitch": 0.1,
+   "planArea": 288.0,
+   "samples": 28800,
+   "terrainMissing": 0,
+   "underwater": 0,
+   "dry": 28800,
+   "underSkin": 0,
+   "sky": 18352,
+   "actor": 839,
+   "eye": 286,
+   "seen": 19477,
+   "seenArea": 194.77,
+   "unintended": 0,
+   "layer": "tidal mud",
+   "grass": "green weed around the tower base",
+   "note": "The watch tower leans on an unpaved mud bank.",
+   "allowed": [],
+   "clusters": [
+    {
+     "area": 193.79,
+     "centre": [
+      138.83,
+      -170.68
+     ],
+     "bounds": [
+      130.05,
+      -178.95,
+      147.95,
+      -163.05
+     ],
+     "z": [
+      6.91,
+      7.035
+     ],
+     "sky": 18257,
+     "actor": 19096,
+     "eye": 19376,
+     "above": {
+      "WatchDrum": 1091,
+      "WatchApron": 28,
+      "DeltaSeat": 2,
+      "RoadWall4706a58834": 1
+     }
+    },
+    {
+     "area": 0.49,
+     "centre": [
+      137.27,
+      -176.58
+     ],
+     "bounds": [
+      136.85,
+      -177.05,
+      137.55,
+      -175.95
+     ],
+     "z": [
+      7.017,
+      7.017
+     ],
+     "sky": 47,
+     "actor": 47,
+     "eye": 49,
+     "above": {
+      "WatchApron": 2
+     }
+    },
+    {
+     "area": 0.46,
+     "centre": [
+      141.23,
+      -176.4
+     ],
+     "bounds": [
+      140.85,
+      -176.95,
+      141.75,
+      -175.85
+     ],
+     "z": [
+      7.017,
+      7.017
+     ],
+     "sky": 46,
+     "actor": 46,
+     "eye": 46,
+     "above": {}
+    },
+    {
+     "area": 0.02,
+     "centre": [
+      137.4,
+      -177.75
+     ],
+     "bounds": [
+      137.35,
+      -177.75,
+      137.45,
+      -177.75
+     ],
+     "z": [
+      7.017,
+      7.017
+     ],
+     "sky": 2,
+     "actor": 2,
+     "eye": 2,
+     "above": {}
+    },
+    {
+     "area": 0.01,
+     "centre": [
+      141.35,
+      -174.45
+     ],
+     "bounds": [
+      141.35,
+      -174.45,
+      141.35,
+      -174.45
+     ],
+     "z": [
+      7.017,
+      7.017
+     ],
+     "sky": 0,
+     "actor": 0,
+     "eye": 1,
+     "above": {
+      "WatchDrum": 1
+     }
+    }
+   ]
+  }
+ ]
+}

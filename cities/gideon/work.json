@@ -6348,7 +6348,7 @@
       "title": "Reconcile layout and distant silhouettes",
       "area": "Whole district",
       "finding": "Map, extents, hierarchy and the one castle road hold in all compass views. 24 of 49 lower-town ridges stand at 13.0 m and 46 are below the 13.79 m parapet, accepted by the owner. The Triumph stair has 9.6 % built on its west side. Six curtain lengths have under 5 % building behind them.",
-      "next": "Vary storeys on named row plots and wings with their rooms. Build beside the stair and behind curtain lengths 0, 1, 5, 7, 8 and 9. Replay src/macro.py and the compass cameras after the lanes merge. Compare with the painting if supplied.",
+      "next": "Build beside the Triumph stair and behind curtain lengths 0, 1 and 5. Compare with the painting if supplied.",
       "accept": "Fix contradictory views in one plan. Confirm heights, skyline, place extents and exactly one approach to Giovesse.",
       "requires": [
         "L2-02",
@@ -6359,7 +6359,8 @@
       "evidence": [
         "Build 133 high views from the estuary and hillside.",
         "Build 87a59f1c compass, port and ground skyline renders with a twelve-row conflict table.",
-        "Ridge bands, frontage shares and curtain occupation measured by src/macro.py."
+        "Ridge bands, frontage shares and curtain occupation measured by src/macro.py.",
+        "Closing build macro replay and five LEVEL=1 compass renders: one Giovesse approach, hierarchy holds."
       ],
       "links": [
         {
@@ -6385,6 +6386,10 @@
         {
           "label": "Ridge heights",
           "href": "L30120ab234b19ec.jpg"
+        },
+        {
+          "label": "Compass South, closing build",
+          "href": "L3011b329f8eef3e.jpg"
         }
       ],
       "gates": [
@@ -6392,39 +6397,30 @@
         "macro"
       ],
       "milestone": {
-        "reviewer": "Claude site review macro",
+        "reviewer": "Claude site review close",
         "score": 85,
         "result": "stage review below the gate",
         "majorOpen": false,
-        "measurement": "Anchors on the 600 m map: origin, South Watch and four of five gates at 0.00 m, east gate 10.0 m north of its map vertex by a recorded decision, castle pieces 1.97 m from the shifted pin. Road traces: east 0.95 m mean and 6.13 m max, south 0.36 and 8.26 m, the unused northern trace 17.96 and 34.23 m. Shore: 93.96 % of the square agrees with the painted land, 12,901 m2 of painted land is tidal flat. One approach to Giovesse: one crossing of a 60 m circle at (68.06, 62.35) on a 205.6 m way. Heights above water: parapet 13.79 m, 14 lanterns all 22.79 m, hill roofs 24.1 to 25.1 m, castle 38.0 m. 24 of 49 lower-town ridges are 13.0 m within 0.3 m, longest equal run 5, 46 of 49 are below the parapet. Built share 2 to 10 m beside the Triumph stair 9.6 % left and 30.6 % right against 62.9 % and 56.5 % on Quayside. 27.0 % of the 449.5 m band inside the curtain is built and six lengths are under 5 %. 11 unit tests on unseen arrangements.",
-        "comparison": "The compass painting and the UESP pages are not available (403). References were plan.json, land.py decisions, the Argonia place notes at 2ad3c04e, the build 133 high view and three generated studies kept apart as design aids. Thirteen LEVEL=1 textured renders of the current build were read: South, West, North, East, Port, a wider port view, four ground skylines from 330 m, Giovesse and Watch. Twelve conflicts are tabled with a decision and a falsifying camera: eight are settled in one plan with no contradictory geometry found, four stay open. The south study was matched cell by cell A1 to D3. Map, extents, the hierarchy castle over hill over towers and the single castle road hold in every view. From the ground only the wall, equal lanterns, mansion and courthouse show, which the owner accepts as intended. The studies are plainer than the model and are not a reason to simplify it. No geometry was changed, so the three findings of the row stand as measured.",
-        "remaining": "Break the 13.0 m band: storeys are set per row in streets.json and per wing in returns.json with matched rooms, so the street lane must raise or lower named plots and refit rooms. Build beside the Triumph stair, west side first. Occupy or justify curtain lengths 0, 1, 5, 7, 8 and 9. Raise built share on Blackwood Way inside the walls from 31.5 and 27.0 % to match the place note. Tone the Twyllbek ring. Replay this study after the lanes merge and compare with the painting if it is supplied. Refresh the high view from the saved pose.",
+        "measurement": "macro.py replayed on the closing build: origin, South Watch and four of five gates at 0.00 m, east gate 10.0 m by recorded decision, Giovesse 1.97 m from the shifted pin. Traces east 1.66 m mean / 7.79 m max, south 0.36 / 8.26 m. Shore agreement 93.41 %. One approach to Giovesse (one crossing at (68.06,62.35) by road/route-castle-road) and one to South Watch. Parapet 13.79 m; above it only Bastion 17.44, Belvedere 22.79 and Throat 16.87 (trimmed curtain panels now count as curtain). Lower town 54 ridges, modal 13.0 m share 0.444, longest run 5; 51 of 54 below the parapet, accepted by the owner. Wall edges 0, 1 and 5 under 5 % built; Triumph frontage 7.4 % left, 28.0 % right.",
+        "comparison": "Five LEVEL=1 textured compass renders of the closing build (South, West, North, East, Giovesse) read against the ACCEPT text: extents, hierarchy castle over hill over towers, the single Castle Road into Giovesse and the 13.8 m wall all hold; no contradictory view found. Storeys and the roof band were not changed, per the owner's acceptance.",
+        "remaining": "Build beside the Triumph stair west side and behind the near-empty curtain lengths; compare with the painting if supplied.",
         "scope": "cbae6b3f2ec8172780dae508d31df88f5aaeb079d20d0b5cd83786e658ee30cf",
         "inputs": {
-          "src/macro.py": "1edf814841c4b8f234d7981ad88806ca0e6d79ab38d717b9ea2a38baf3278584",
-          "survey/plan.json": "3a1f1683ba43d442799b5a0c1d3992b18d86a54f8f197b050d1caf0f39ef06be",
-          "src/land.py": "4d1315dea3ff3bca378e388a383a4da4e466ce844bc978324c386b8a860efcc4",
-          "src/district.py": "1661f0627de50598fa3535c3a9a9e8c8d7315d25f5f0a307dcd701b234f736bf",
-          "src/cityblocks.py": "53a48441c9664f6eeacdf7aaadfb003f2b00e8a6aeb4410db2fd3bc498c23b97",
-          "plans/streets.json": "d183a41e188965336856777a3f2edb49a75912da4819f9de653b3f9e39813f26",
-          "plans/returns.json": "93488f44c9df603a221f6961da9c3a3eb2d9c47ea1a6214dfdd0cf28c1fb7a59"
+          "src/macro.py": "063c597e595f2adec218b48b87c66d82cae96516e8bca53fa6f12bbac4cb6835",
+          "plans/curtain.json": "57af90bec84d164b0fadcaf3cf801058d21b8c74adca6b68002eb775ae18b315",
+          "plans/spaces.json": "84753a3bf69c979c12e3ddaa6e322319ca9cac4e4f425ca5bdda67dd93021742"
         },
         "evidence": {
-          "Review/Physical/L3-01/21c41e1bc5d71a507427f8624fe2fe7be3840a3d45a19b174ccd71311a17ab74-macro.json": "21c41e1bc5d71a507427f8624fe2fe7be3840a3d45a19b174ccd71311a17ab74",
-          "Review/Physical/L3-01/91e8f7cc73c8bbb022e843375a1310fd2057def459a4df76c068ce4d6a5bd9f8-conflicts.json": "91e8f7cc73c8bbb022e843375a1310fd2057def459a4df76c068ce4d6a5bd9f8",
-          "Review/Physical/L3-01/1fe2c6edb4ab95f266808cec4afbbe4451ed0208bdda18359ef65f36a4d0525a-CompassSouth.jpg": "1fe2c6edb4ab95f266808cec4afbbe4451ed0208bdda18359ef65f36a4d0525a",
-          "Review/Physical/L3-01/6f8233fb7f6a4c4f66ec255e350d15048044fd5f3d49abb90fe36d1c740344bf-CompassWest.jpg": "6f8233fb7f6a4c4f66ec255e350d15048044fd5f3d49abb90fe36d1c740344bf",
-          "Review/Physical/L3-01/6af24322bf58a4332c08b1f8b824df1fbf0669f7ef751d29b29c4772c6f90a25-CompassNorth.jpg": "6af24322bf58a4332c08b1f8b824df1fbf0669f7ef751d29b29c4772c6f90a25",
-          "Review/Physical/L3-01/4007db76ced41581f87ab710297d160404da4df6b8e4da3a939159d08c581969-CompassEast.jpg": "4007db76ced41581f87ab710297d160404da4df6b8e4da3a939159d08c581969",
-          "Review/Physical/L3-01/c272f8712b6a1cb4e5f3487122a88d5ba7dd96ad68745cebea8c10ab7173e138-Port.jpg": "c272f8712b6a1cb4e5f3487122a88d5ba7dd96ad68745cebea8c10ab7173e138",
-          "Review/Physical/L3-01/96152ee3696ab9b02c3ae2f4c1e20956cb8049e8872e5484f72b113ce818d8dc-PortWide.jpg": "96152ee3696ab9b02c3ae2f4c1e20956cb8049e8872e5484f72b113ce818d8dc",
-          "Review/Physical/L3-01/077740675ab86cce45dc43c53909e7349da8f6b2dc22863cda71350b33ee0fd8-SkylineFour.jpg": "077740675ab86cce45dc43c53909e7349da8f6b2dc22863cda71350b33ee0fd8",
-          "Review/Physical/L3-01/20ab234b19ecdf124957ea932664713a518fac213597a3561fabbda65d5b059b-RidgePlan.jpg": "20ab234b19ecdf124957ea932664713a518fac213597a3561fabbda65d5b059b",
-          "Review/Physical/L3-01/0d7c8d9445ee055572cfb7b3aa4547bb0aed92ad4875fce080fecfd893bf60b9-Roofline.jpg": "0d7c8d9445ee055572cfb7b3aa4547bb0aed92ad4875fce080fecfd893bf60b9",
-          "Review/Physical/L3-01/52ebc6f3dfc0048aa475c7846fb87cd2cd99b7387480a5064b23e1b3d9169782-StudyContact.jpg": "52ebc6f3dfc0048aa475c7846fb87cd2cd99b7387480a5064b23e1b3d9169782"
+          "Review/Physical/L3-01/e30e3d80335d1156198e54df5b64315d587c879694fda1619dab5eb53d7d9516-macro.json": "e30e3d80335d1156198e54df5b64315d587c879694fda1619dab5eb53d7d9516",
+          "Review/Physical/L3-01/3b91b5649ead62af55294bb11faa86f7d5db37d05125684f80d1d6f27ea2a9cd-28-macro.log": "3b91b5649ead62af55294bb11faa86f7d5db37d05125684f80d1d6f27ea2a9cd",
+          "Review/Physical/L3-01/1b329f8eef3e0daaaff2974490723d102d1b2791569e65d219ea2ee0ffddd84b-l301-compass-south-level1.jpg": "1b329f8eef3e0daaaff2974490723d102d1b2791569e65d219ea2ee0ffddd84b",
+          "Review/Physical/L3-01/88426bbd53d1ffebec739356b2a3825c8a94381ee0588d5b0380683b1b119cad-l301-compass-north-level1.jpg": "88426bbd53d1ffebec739356b2a3825c8a94381ee0588d5b0380683b1b119cad",
+          "Review/Physical/L3-01/16fef10704be98277984423521383336d732f9edb7d69d84e7fe39404fb72e9b-l301-compass-east-level1.jpg": "16fef10704be98277984423521383336d732f9edb7d69d84e7fe39404fb72e9b",
+          "Review/Physical/L3-01/d89bd4229128f38ebdc5fa5a88c3c29b53e86dfd5d15c66bd1266ee7e86698d8-l301-compass-west-level1.jpg": "d89bd4229128f38ebdc5fa5a88c3c29b53e86dfd5d15c66bd1266ee7e86698d8",
+          "Review/Physical/L3-01/86df1fdf9f24576851eb263be11e4dbbe346d5538d704b73bf7a1f6d87db0481-l301-compass-giovesse-level1.jpg": "86df1fdf9f24576851eb263be11e4dbbe346d5538d704b73bf7a1f6d87db0481"
         }
       },
-      "reviewReceipt": "19fcbc9233ba18bfbcb340b98807b6a3549280ac69373049abc342e425c90825",
+      "reviewReceipt": "39e464777302bc3ade77bdb45a136522a1b5ae01c6cebfb9a0c13baebc27ea77",
       "reviewHistory": [
         {
           "reviewer": "Claude site review macro",
@@ -6447,6 +6443,39 @@
           "evidence": {
             "Review/Physical/L3-01/21c41e1bc5d71a507427f8624fe2fe7be3840a3d45a19b174ccd71311a17ab74-macro.json": "21c41e1bc5d71a507427f8624fe2fe7be3840a3d45a19b174ccd71311a17ab74",
             "Review/Physical/L3-01/603dbc8814fd35cd8c7aa341e24695f0e4028c34221516b82ce4702d705d6336-conflicts.json": "603dbc8814fd35cd8c7aa341e24695f0e4028c34221516b82ce4702d705d6336",
+            "Review/Physical/L3-01/1fe2c6edb4ab95f266808cec4afbbe4451ed0208bdda18359ef65f36a4d0525a-CompassSouth.jpg": "1fe2c6edb4ab95f266808cec4afbbe4451ed0208bdda18359ef65f36a4d0525a",
+            "Review/Physical/L3-01/6f8233fb7f6a4c4f66ec255e350d15048044fd5f3d49abb90fe36d1c740344bf-CompassWest.jpg": "6f8233fb7f6a4c4f66ec255e350d15048044fd5f3d49abb90fe36d1c740344bf",
+            "Review/Physical/L3-01/6af24322bf58a4332c08b1f8b824df1fbf0669f7ef751d29b29c4772c6f90a25-CompassNorth.jpg": "6af24322bf58a4332c08b1f8b824df1fbf0669f7ef751d29b29c4772c6f90a25",
+            "Review/Physical/L3-01/4007db76ced41581f87ab710297d160404da4df6b8e4da3a939159d08c581969-CompassEast.jpg": "4007db76ced41581f87ab710297d160404da4df6b8e4da3a939159d08c581969",
+            "Review/Physical/L3-01/c272f8712b6a1cb4e5f3487122a88d5ba7dd96ad68745cebea8c10ab7173e138-Port.jpg": "c272f8712b6a1cb4e5f3487122a88d5ba7dd96ad68745cebea8c10ab7173e138",
+            "Review/Physical/L3-01/96152ee3696ab9b02c3ae2f4c1e20956cb8049e8872e5484f72b113ce818d8dc-PortWide.jpg": "96152ee3696ab9b02c3ae2f4c1e20956cb8049e8872e5484f72b113ce818d8dc",
+            "Review/Physical/L3-01/077740675ab86cce45dc43c53909e7349da8f6b2dc22863cda71350b33ee0fd8-SkylineFour.jpg": "077740675ab86cce45dc43c53909e7349da8f6b2dc22863cda71350b33ee0fd8",
+            "Review/Physical/L3-01/20ab234b19ecdf124957ea932664713a518fac213597a3561fabbda65d5b059b-RidgePlan.jpg": "20ab234b19ecdf124957ea932664713a518fac213597a3561fabbda65d5b059b",
+            "Review/Physical/L3-01/0d7c8d9445ee055572cfb7b3aa4547bb0aed92ad4875fce080fecfd893bf60b9-Roofline.jpg": "0d7c8d9445ee055572cfb7b3aa4547bb0aed92ad4875fce080fecfd893bf60b9",
+            "Review/Physical/L3-01/52ebc6f3dfc0048aa475c7846fb87cd2cd99b7387480a5064b23e1b3d9169782-StudyContact.jpg": "52ebc6f3dfc0048aa475c7846fb87cd2cd99b7387480a5064b23e1b3d9169782"
+          }
+        },
+        {
+          "reviewer": "Claude site review macro",
+          "score": 85,
+          "result": "stage review below the gate",
+          "majorOpen": false,
+          "measurement": "Anchors on the 600 m map: origin, South Watch and four of five gates at 0.00 m, east gate 10.0 m north of its map vertex by a recorded decision, castle pieces 1.97 m from the shifted pin. Road traces: east 0.95 m mean and 6.13 m max, south 0.36 and 8.26 m, the unused northern trace 17.96 and 34.23 m. Shore: 93.96 % of the square agrees with the painted land, 12,901 m2 of painted land is tidal flat. One approach to Giovesse: one crossing of a 60 m circle at (68.06, 62.35) on a 205.6 m way. Heights above water: parapet 13.79 m, 14 lanterns all 22.79 m, hill roofs 24.1 to 25.1 m, castle 38.0 m. 24 of 49 lower-town ridges are 13.0 m within 0.3 m, longest equal run 5, 46 of 49 are below the parapet. Built share 2 to 10 m beside the Triumph stair 9.6 % left and 30.6 % right against 62.9 % and 56.5 % on Quayside. 27.0 % of the 449.5 m band inside the curtain is built and six lengths are under 5 %. 11 unit tests on unseen arrangements.",
+          "comparison": "The compass painting and the UESP pages are not available (403). References were plan.json, land.py decisions, the Argonia place notes at 2ad3c04e, the build 133 high view and three generated studies kept apart as design aids. Thirteen LEVEL=1 textured renders of the current build were read: South, West, North, East, Port, a wider port view, four ground skylines from 330 m, Giovesse and Watch. Twelve conflicts are tabled with a decision and a falsifying camera: eight are settled in one plan with no contradictory geometry found, four stay open. The south study was matched cell by cell A1 to D3. Map, extents, the hierarchy castle over hill over towers and the single castle road hold in every view. From the ground only the wall, equal lanterns, mansion and courthouse show, which the owner accepts as intended. The studies are plainer than the model and are not a reason to simplify it. No geometry was changed, so the three findings of the row stand as measured.",
+          "remaining": "Break the 13.0 m band: storeys are set per row in streets.json and per wing in returns.json with matched rooms, so the street lane must raise or lower named plots and refit rooms. Build beside the Triumph stair, west side first. Occupy or justify curtain lengths 0, 1, 5, 7, 8 and 9. Raise built share on Blackwood Way inside the walls from 31.5 and 27.0 % to match the place note. Tone the Twyllbek ring. Replay this study after the lanes merge and compare with the painting if it is supplied. Refresh the high view from the saved pose.",
+          "scope": "cbae6b3f2ec8172780dae508d31df88f5aaeb079d20d0b5cd83786e658ee30cf",
+          "inputs": {
+            "src/macro.py": "1edf814841c4b8f234d7981ad88806ca0e6d79ab38d717b9ea2a38baf3278584",
+            "survey/plan.json": "3a1f1683ba43d442799b5a0c1d3992b18d86a54f8f197b050d1caf0f39ef06be",
+            "src/land.py": "4d1315dea3ff3bca378e388a383a4da4e466ce844bc978324c386b8a860efcc4",
+            "src/district.py": "1661f0627de50598fa3535c3a9a9e8c8d7315d25f5f0a307dcd701b234f736bf",
+            "src/cityblocks.py": "53a48441c9664f6eeacdf7aaadfb003f2b00e8a6aeb4410db2fd3bc498c23b97",
+            "plans/streets.json": "d183a41e188965336856777a3f2edb49a75912da4819f9de653b3f9e39813f26",
+            "plans/returns.json": "93488f44c9df603a221f6961da9c3a3eb2d9c47ea1a6214dfdd0cf28c1fb7a59"
+          },
+          "evidence": {
+            "Review/Physical/L3-01/21c41e1bc5d71a507427f8624fe2fe7be3840a3d45a19b174ccd71311a17ab74-macro.json": "21c41e1bc5d71a507427f8624fe2fe7be3840a3d45a19b174ccd71311a17ab74",
+            "Review/Physical/L3-01/91e8f7cc73c8bbb022e843375a1310fd2057def459a4df76c068ce4d6a5bd9f8-conflicts.json": "91e8f7cc73c8bbb022e843375a1310fd2057def459a4df76c068ce4d6a5bd9f8",
             "Review/Physical/L3-01/1fe2c6edb4ab95f266808cec4afbbe4451ed0208bdda18359ef65f36a4d0525a-CompassSouth.jpg": "1fe2c6edb4ab95f266808cec4afbbe4451ed0208bdda18359ef65f36a4d0525a",
             "Review/Physical/L3-01/6f8233fb7f6a4c4f66ec255e350d15048044fd5f3d49abb90fe36d1c740344bf-CompassWest.jpg": "6f8233fb7f6a4c4f66ec255e350d15048044fd5f3d49abb90fe36d1c740344bf",
             "Review/Physical/L3-01/6af24322bf58a4332c08b1f8b824df1fbf0669f7ef751d29b29c4772c6f90a25-CompassNorth.jpg": "6af24322bf58a4332c08b1f8b824df1fbf0669f7ef751d29b29c4772c6f90a25",
@@ -6851,8 +6880,8 @@
       "status": "active",
       "title": "Eliminate unintended exposed terrain",
       "area": "Ground coverage",
-      "finding": "Walled city ground is fully covered (6.13 M samples at 5 cm, 0 terrain seen). Unintended terrain remains in other lanes' domains: curtain ring 190.1 m2, East road 111.5 m2, Giovesse common 3.0 m2.",
-      "next": "Curtain, roads and Giovesse lanes close or classify their domains; rerun landhits.py; then verify ground textures and grass in game.",
+      "finding": "Walled city, East road and Castle road show 0 terrain; curtain body 36.06 m2 in named clusters, South road 0.02 m2, Giovesse common 0.24 m2.",
+      "next": "Close the Belvedere and (48.71,-48.03) curtain clusters and hut 2's eave strip; verify ground textures and grass in game.",
       "accept": "Zero unintended Land hits on packed geometry and in game. Verify surface texture, grass suppression and intentional exceptions.",
       "requires": [
         "L2-05",
@@ -6863,7 +6892,8 @@
         "Plan coverage 15,243.5 square metres. On a 5 cm grid, 72 top-down terrain hits and 94 at actor height need classification.",
         "Independent section warps produced gaps up to 4.97 mm. Shared coordinates cleared all 6,097,348 trial probes and the previous 358 suspect points.",
         "The actual 20-centre perimeter adds skewed returns. The first survey finds about 19.72 square metres in 14 areas without underlying yard coverage. Verify alternate street surfaces separately.",
-        "Merged build: walled city 6,134,850 samples at 5 cm with no terrain seen; curtain ring 190.1 m2, East road 111.5 m2, Giovesse common 3.0 m2 still seen; curtain band residual 0.0 m2."
+        "Merged build: walled city 6,134,850 samples at 5 cm with no terrain seen; curtain ring 190.1 m2, East road 111.5 m2, Giovesse common 3.0 m2 still seen; curtain band residual 0.0 m2.",
+        "Closing build landhits: walled city 0 seen, curtain body 36.06 m2, Giovesse common 0.24 m2, roads <=0.02 m2."
       ],
       "links": [
         {
@@ -6877,32 +6907,62 @@
         {
           "label": "East gate underfoot",
           "href": "L306ee207c96230b.jpg"
+        },
+        {
+          "label": "Giovesse court, closing build",
+          "href": "L30686df1fdf9f24.jpg"
         }
       ],
       "gates": [],
       "milestone": {
-        "reviewer": "Claude site review ground",
-        "score": 85,
-        "result": "stage readiness",
-        "majorOpen": true,
-        "measurement": "landhits.py on the merged build (exterior bake 21:21, integration branch at the hill/curtain/streets/shore/interiors merges): Walled city 6,134,850 samples at 5 cm, 0 Land seen from sky, actor or eye height, 0 unintended. Other domains at 10 cm: Curtain body and gate throats 190.1 m2 seen (19,010 samples; largest clusters lie 0.95-2.05 m outside the inner wall line along the north, east and west faces, z 0.2-2.3 m, plus two at (62.6,34.3) and (66.4,-32.3) under yard and bastion at z 2.4-3.6 m); East road 111.5 m2 (11,152); Giovesse common and huts 3.0 m2 (303); South road 0.44 m2 (44); Quay street 0.07 m2 (7, outside the two allowed gate drains). Natural and soil domains (bank below curtain, Twyllbek garden, Giovesse ward, South Watch bank) classified intended with layer and grass notes. Curtain band audit: 3,820.96 m2 band, residual 0.0 m2 after naming the arena back passage.",
-        "comparison": "Base build (Review/ground-base, same probe) against the merged rebuild: walled city stays at 0 unintended; curtain domain fell from 378.65 to 190.1 m2 and Giovesse common from 11.86 to 3.03 m2 after the curtain and Giovesse lanes' work; East road unchanged at 111.5 m2. Grey renders of the East gate throat and Fish court underfoot show continuous setts, kerbs and gutters with no bare ground.",
-        "remaining": "Curtain lane: classify or close the 190.1 m2 seen in the 2.1 m curtain ring; most clusters sit beyond the measured 1.05 m outer face and may be intended bank that the fixed ring width misassigns, but the two yard/bastion clusters at z 2.4-3.6 m look like real gaps. Roads lane: 111.5 m2 bare terrain on the East road corridor. Giovesse lane: 3.0 m2 in the common and huts. In game: ground textures, grass suppression on paving and the gate aprons, and the intended exceptions.",
-        "scope": "3b02934f61b875aca9a626908a73541cf8bd244f9108fda47bdaa160dffd23a2",
+        "reviewer": "Claude site review close",
+        "score": 87,
+        "result": "stage review below the gate",
+        "majorOpen": false,
+        "measurement": "landhits.py on the integrated closing build (survey 5, 4074 placements), wall domain now measured from every placed curtain panel to its faces (plans/curtain.json) instead of a guessed 2.1 m ring. Walled city 6,116,864 samples at 5 cm, 0 terrain seen. Curtain body and gate throats 36.06 m2 seen of 945.72 m2 (largest clusters 1.82 m2 under Belvedere (46.09,51.18), 1.80 m2 (53.44,43.83), then (48.71,-48.03), (17.21,-62.9), Bastion (-48.67,50.54), rest <=1.2 m2). Bank below the curtain, Banks under road spans and South Watch bank natural. Quay 0 unintended (0.7 m2 allowed). South road 0.02 m2 (2 samples under the Causeway at (-2.5,-84.2)), East road 0, Castle road 0, Giovesse common 0.24 m2 (was 3.03) under hut 2's east eave at (118.85,67.05), Giovesse ward and Twyllbek soil. Yard paving outside the east gate removed: (64.96,-32.51) is now bare Land.",
+        "comparison": "Before/after landhits maps for the curtain measure and the Giovesse common; HutPacking closes the slot behind hut 3. The curtain-clipped town floor and the bank ring were checked against the LEVEL=1 compass renders of the closing build, where the wall foot meets bank and water without visible paving outside the curtain. 2 unit tests on unseen arrangements (wall footprint and spans from site data; a long wall under an overlapping walk still encloses).",
+        "remaining": "Close the curtain body clusters under the Belvedere towers and at (48.71,-48.03), where terrain at 3.3 m stands above the 2.94 m plinth top; the 0.24 m2 under hut 2's eave; verify ground textures and grass in game.",
+        "scope": "a22ee05d10b34fcdfb7881c4e4f0acc2f56f93d1c67406f2af3696c69717ff3a",
         "inputs": {
-          "src/landhits.py": "c19854d5ea3175daa3b54943d2633ec8a747673a0ae2252ea95616e3e2400496",
-          "plans/ground-intent.json": "5dbe4befcf99d98a9e9da13bf64049ff1d93891c2966d8d9cf6ce5c22cb423eb",
-          "plans/spaces.json": "862b4bd7e54c31f6e1bc8d54d2b0f29cc3c85f9297606553e59fa7ea84e08ae9",
-          "src/public_space.py": "da4c969a915dcacac04fdedcff4d4f871ba5ef43bc810a4ef7bcb1634db021a8"
+          "src/landhits.py": "23d52ccbd8d7b6658113418fdd7bb1a47bdc8eb12bdb5ad748b1aa0d54fd4dc0",
+          "plans/ground-intent.json": "923d25e002b90a604f06f50b647b8aada9d6bedc6b57e35d925f54da8619902b",
+          "plans/curtain.json": "57af90bec84d164b0fadcaf3cf801058d21b8c74adca6b68002eb775ae18b315",
+          "src/land.py": "d7407c89dc1e71fd56344b718a610b30d9198aa1b8b0968278a983adcb6d1337",
+          "src/reedcourt.py": "499af1cfa298775155d098f61124519fdab7783c3ee6137ff8ebb206f0c42f03"
         },
         "evidence": {
-          "Review/Physical/L3-06/22d8ed9de0675d1297ac5c470b074a240be8a6570daebbeee24b623563e4a2df-landhits-domains.json": "22d8ed9de0675d1297ac5c470b074a240be8a6570daebbeee24b623563e4a2df",
-          "Review/Physical/L3-06/05b273b7fd2e4773f05ce9f99be0775aca01556b54f6820274280bcd32f24cd7-bands.json": "05b273b7fd2e4773f05ce9f99be0775aca01556b54f6820274280bcd32f24cd7",
-          "Review/Physical/L3-06/ee207c96230b69c64b8179ecd6ac052610092d42f53cfc67b0dcab8a0c1ac878-east-gate-underfoot-clay.jpg": "ee207c96230b69c64b8179ecd6ac052610092d42f53cfc67b0dcab8a0c1ac878",
-          "Review/Physical/L3-06/a82e5ca12d978d396b800a8d271ec9c3b911e83c04a5fdea7b830fb3d21849ec-fish-court-underfoot-clay.jpg": "a82e5ca12d978d396b800a8d271ec9c3b911e83c04a5fdea7b830fb3d21849ec"
+          "Review/Physical/L3-06/af224a66ec3f6a1d235c2b89e07579dd08218eed390c5f11fe43f6e9ae9cdbac-landhits.json": "af224a66ec3f6a1d235c2b89e07579dd08218eed390c5f11fe43f6e9ae9cdbac",
+          "Review/Physical/L3-06/b5bb828deef958222ccc4063ed8b85f345942fd8fbbf0419db1591c833fe7c75-29-landhits-final.log": "b5bb828deef958222ccc4063ed8b85f345942fd8fbbf0419db1591c833fe7c75",
+          "Review/Physical/L3-06/d08facdb513f2ec117ba4437dc36f0d874aee938b0de59e6c705fa0c0fc33bd1-c-curtain-measure-after-walls.jpg": "d08facdb513f2ec117ba4437dc36f0d874aee938b0de59e6c705fa0c0fc33bd1",
+          "Review/Physical/L3-06/b004aa341dde1ddd6fc70d476752832ebf0bd5437b8897eb87b694938bb5298c-c-giovesse-common-after.jpg": "b004aa341dde1ddd6fc70d476752832ebf0bd5437b8897eb87b694938bb5298c",
+          "Review/Physical/L3-06/86df1fdf9f24576851eb263be11e4dbbe346d5538d704b73bf7a1f6d87db0481-l301-compass-giovesse-level1.jpg": "86df1fdf9f24576851eb263be11e4dbbe346d5538d704b73bf7a1f6d87db0481"
         }
       },
-      "reviewReceipt": "b3600a631c52adb95aba6f2500b6f83a4ee82685a6dabbdc161e92982f9cb44d"
+      "reviewReceipt": "8537754c8559b5327af9262a91ad151a3fe59727b5c992753548b423ffefb981",
+      "reviewHistory": [
+        {
+          "reviewer": "Claude site review ground",
+          "score": 85,
+          "result": "stage readiness",
+          "majorOpen": true,
+          "measurement": "landhits.py on the merged build (exterior bake 21:21, integration branch at the hill/curtain/streets/shore/interiors merges): Walled city 6,134,850 samples at 5 cm, 0 Land seen from sky, actor or eye height, 0 unintended. Other domains at 10 cm: Curtain body and gate throats 190.1 m2 seen (19,010 samples; largest clusters lie 0.95-2.05 m outside the inner wall line along the north, east and west faces, z 0.2-2.3 m, plus two at (62.6,34.3) and (66.4,-32.3) under yard and bastion at z 2.4-3.6 m); East road 111.5 m2 (11,152); Giovesse common and huts 3.0 m2 (303); South road 0.44 m2 (44); Quay street 0.07 m2 (7, outside the two allowed gate drains). Natural and soil domains (bank below curtain, Twyllbek garden, Giovesse ward, South Watch bank) classified intended with layer and grass notes. Curtain band audit: 3,820.96 m2 band, residual 0.0 m2 after naming the arena back passage.",
+          "comparison": "Base build (Review/ground-base, same probe) against the merged rebuild: walled city stays at 0 unintended; curtain domain fell from 378.65 to 190.1 m2 and Giovesse common from 11.86 to 3.03 m2 after the curtain and Giovesse lanes' work; East road unchanged at 111.5 m2. Grey renders of the East gate throat and Fish court underfoot show continuous setts, kerbs and gutters with no bare ground.",
+          "remaining": "Curtain lane: classify or close the 190.1 m2 seen in the 2.1 m curtain ring; most clusters sit beyond the measured 1.05 m outer face and may be intended bank that the fixed ring width misassigns, but the two yard/bastion clusters at z 2.4-3.6 m look like real gaps. Roads lane: 111.5 m2 bare terrain on the East road corridor. Giovesse lane: 3.0 m2 in the common and huts. In game: ground textures, grass suppression on paving and the gate aprons, and the intended exceptions.",
+          "scope": "3b02934f61b875aca9a626908a73541cf8bd244f9108fda47bdaa160dffd23a2",
+          "inputs": {
+            "src/landhits.py": "c19854d5ea3175daa3b54943d2633ec8a747673a0ae2252ea95616e3e2400496",
+            "plans/ground-intent.json": "5dbe4befcf99d98a9e9da13bf64049ff1d93891c2966d8d9cf6ce5c22cb423eb",
+            "plans/spaces.json": "862b4bd7e54c31f6e1bc8d54d2b0f29cc3c85f9297606553e59fa7ea84e08ae9",
+            "src/public_space.py": "da4c969a915dcacac04fdedcff4d4f871ba5ef43bc810a4ef7bcb1634db021a8"
+          },
+          "evidence": {
+            "Review/Physical/L3-06/22d8ed9de0675d1297ac5c470b074a240be8a6570daebbeee24b623563e4a2df-landhits-domains.json": "22d8ed9de0675d1297ac5c470b074a240be8a6570daebbeee24b623563e4a2df",
+            "Review/Physical/L3-06/05b273b7fd2e4773f05ce9f99be0775aca01556b54f6820274280bcd32f24cd7-bands.json": "05b273b7fd2e4773f05ce9f99be0775aca01556b54f6820274280bcd32f24cd7",
+            "Review/Physical/L3-06/ee207c96230b69c64b8179ecd6ac052610092d42f53cfc67b0dcab8a0c1ac878-east-gate-underfoot-clay.jpg": "ee207c96230b69c64b8179ecd6ac052610092d42f53cfc67b0dcab8a0c1ac878",
+            "Review/Physical/L3-06/a82e5ca12d978d396b800a8d271ec9c3b911e83c04a5fdea7b830fb3d21849ec-fish-court-underfoot-clay.jpg": "a82e5ca12d978d396b800a8d271ec9c3b911e83c04a5fdea7b830fb3d21849ec"
+          }
+        }
+      ]
     },
     {
       "id": "L3-07",
@@ -6910,8 +6970,8 @@
       "status": "active",
       "title": "Dress and inspect each named outdoor space",
       "area": "Public realm",
-      "finding": "48 spaces audited; 21 probed fixtures, 22 reserved pitches (relic dealer in the Spice market) and 10 new wall lamps. The Justice stair foot ramp meets its yard on an earth wedge.",
-      "next": "Add a cheek wall to raised street surfaces in lanes.py and grade the yard to its foot; resolve or re-programme the 16 unmet items; check lamps at night in game.",
+      "finding": "The Justice stair foot now has a cheek wall and a level court; the wedge and spikes are gone.",
+      "next": "Recheck the relic dealer pitch and the 16 unmet dressing items; check lamps at night in game.",
       "accept": "Each zone has a credible use, routes, varied fixtures and reviewed views, including edges and underfoot.",
       "requires": [
         "L2-05",
@@ -6922,7 +6982,8 @@
       "evidence": [
         "125 static ground fittings. Visibility checks on the revised drains remain open.",
         "Check Tenement 30 hanging vines for stacked cutouts. At a grazing angle, transparent overlap peaks at 21 layers after trimming. A test stagger of 1.2 m along the wall reduces it to 14. Check the backing and fit before adopting.",
-        "Ten wall lamps probed onto flat masonry in unlit spaces; relic dealer's stall reserved in the Spice market; 16 programme items unmet with recorded causes."
+        "Ten wall lamps probed onto flat masonry in unlit spaces; relic dealer's stall reserved in the Spice market; 16 programme items unmet with recorded causes.",
+        "Closing build: Justice stair foot cheek wall and fan cuts, before/after CLAY."
       ],
       "links": [
         {
@@ -6936,35 +6997,63 @@
         {
           "label": "New wall lamps",
           "href": "L307225a3e836fb1.jpg"
+        },
+        {
+          "label": "Justice stair foot, cheek wall",
+          "href": "L30727f9c5d6e411.jpg"
         }
       ],
       "gates": [
         "dressing"
       ],
       "milestone": {
-        "reviewer": "Claude site review ground",
-        "score": 85,
-        "result": "stage readiness",
-        "majorOpen": true,
-        "measurement": "48 named spaces (arena back passage added for the curtain audit). Station programme in plans/stations.json for 29 spaces: 21 probed fixtures in the layout (8 StoneSeat, 3 RingBitt, 10 new WallLamp on flat masonry at 3.05 m), 22 reserved pitches plus boatman and rootworm stop, both bedded. Spice market: relic dealer's stall 2.0 x 1.0 m (main quest 6, The Glass Eye) at (24.97,-25.14), herb and pottery stalls 1.2 x 0.8 m; the market court has room for three pitches clear of the Blackwood Way cartway, North Rise road and five entrance fans. 16 programme items unmet, each with rejection counts (clearance, bedding, grade, backing, obstruction, enclosure) in stations-ledger.json; none forced. realm.py: fixed light now present in 38 of 47 non-arena spaces (was 28); zones still unlit are the terrace (Court of justice, Governor garden walk, Court record walk, Upper mews: hill lane), Twyllbek forecourt and South curtain walk, Giovesse common, Lower east walk (lamp unmet: 28 backing, 81 bedding) and the new back passage.",
-        "comparison": "Before: 20 spaces had no fixed light and the market held one stall. After: ten lamps, each seen in a grey render on its wall (contact sheet), the market holds the relic dealer plus two stalls. Underfoot and edge views of 47 zones from the previous pass (GCross/GFoot) plus 10 fresh grey views on this build. The two GPT Image studies (Spice market, East gate yard) informed fixture choice only. Hill lane's Justice stair foot view reproduced: the lower east walk ramp still meets the yard on a smooth wedge.",
-        "remaining": "Justice stair foot (Lower east walk): LaneE1S1/S2 street surfaces from kits/core/lanes.py ramp 2.5 to 3.98 m while the District pavement yard YardE1S2 drapes up the graded terrain 2.49 to 3.84 m to meet the lane edge; needs a cheek wall on the lane edge where it stands over 0.3 m above the yard and the yard graded flat to its foot (ground lane, not done this session). 16 unmet seats, tethers, pitches and one lamp listed with causes. Hunting produce stall has no fourth pitch in the market court. Textured night view of the new lamps; lamp light sources are authored downstream.",
-        "scope": "ed156caa872d57469a1c6a62b14b8398ff122bc8db27b19af2469d074c73f39b",
+        "reviewer": "Claude site review close",
+        "score": 86,
+        "result": "stage review below the gate",
+        "majorOpen": false,
+        "measurement": "Justice stair foot: the lower North Rise shoulder now stands on a cheek wall (land.cheek, RoadWall rows revetted by district.py) and the court is graded level to its foot; fan cuts at the four convex retaining joints (terrace.py) remove the earth wedge and pyramid spikes. Closing review: 48 spaces, headroom 0 body hits on 61 buildings, curtain band 3820.96 m2 with 0.0 m2 residual.",
+        "comparison": "Before/after CLAY renders from the same cameras at the stair foot and the trench: the before shows the shoulder on a smooth earth wedge; mid-fix shows spikes from the convex joints; after shows a cheek wall and level paving. Regression test test_curtain_support covers the curtain-clipped floor on unseen turned-gate and crossed-curtain cases.",
+        "remaining": "Relic dealer pitch in the Spice market and the 16 unmet dressing items were not rechecked in this pass; check lamps at night in game.",
+        "scope": "f2408b736821166fe5339ae1e62e939b524c7e297d99ef4b6874b9cbe962494a",
         "inputs": {
-          "src/ground_dress.py": "f1a3735eb779ebf8ffc08b7d8c01d8f84edcea1d97e0a7fdcc65f7f2ac0cf4d4",
-          "plans/stations.json": "ae3d998afc2dcd285b29b50c5731485b8b31ae1daa8a8fdf3c1b8eaafe5db8b7",
-          "plans/spaces.json": "862b4bd7e54c31f6e1bc8d54d2b0f29cc3c85f9297606553e59fa7ea84e08ae9",
-          "src/realm.py": "5e18c3820708f39a7218e5def928a9eeb3db3ed324053ccff9827d9ed89d8716"
+          "src/land.py": "d7407c89dc1e71fd56344b718a610b30d9198aa1b8b0968278a983adcb6d1337",
+          "src/terrace.py": "fae81f8c943cf4720f768447ba43190fe33331b7b55f0a2c1727967f0571cb7f",
+          "src/district.py": "06f0a9a4a0be2e3ea9079534e653b048adb9c976174a984f258eeccd5ef36315",
+          "plans/spaces.json": "84753a3bf69c979c12e3ddaa6e322319ca9cac4e4f425ca5bdda67dd93021742"
         },
         "evidence": {
-          "Review/Physical/L3-07/8a02e650f9ea10689c9eed1ca511f422e7dbcffd4c9db3ab7b52781de6f342ba-stations-ledger.json": "8a02e650f9ea10689c9eed1ca511f422e7dbcffd4c9db3ab7b52781de6f342ba",
-          "Review/Physical/L3-07/9f08322f385120446d93ce3d4e71e69189b02720f508e31f4ab0707611645cdc-realm-zones.md": "9f08322f385120446d93ce3d4e71e69189b02720f508e31f4ab0707611645cdc",
-          "Review/Physical/L3-07/225a3e836fb1255a551c296c663f291e8204433ad71fd3811951414ddc79bb43-lamps-ten-zones-clay.jpg": "225a3e836fb1255a551c296c663f291e8204433ad71fd3811951414ddc79bb43",
-          "Review/Physical/L3-07/1b3ec5f8a3462ccf42f692eb5b08f7755457213dade4e91808bedbaa6062c69d-spice-market-eye-clay.jpg": "1b3ec5f8a3462ccf42f692eb5b08f7755457213dade4e91808bedbaa6062c69d",
-          "Review/Physical/L3-07/b5bd954adae74a4abafe6bc3167153550f9736be8f2f158c4cb97aafa11cb01a-justice-foot-wedge-open-clay.jpg": "b5bd954adae74a4abafe6bc3167153550f9736be8f2f158c4cb97aafa11cb01a"
+          "Review/Physical/L3-07/ae93a62903a1f5077f11d43c2c23bdfc50433ae04449eb408050997ee6d14d48-25-review4.log": "ae93a62903a1f5077f11d43c2c23bdfc50433ae04449eb408050997ee6d14d48",
+          "Review/Physical/L3-07/c03f0fcc479706844a3c8686507ea54fa43ac95e865c6464972a37b472df81ac-a-justice-foot-before-clay.jpg": "c03f0fcc479706844a3c8686507ea54fa43ac95e865c6464972a37b472df81ac",
+          "Review/Physical/L3-07/27f9c5d6e411587f914609151232b4a4fb0d5e90844f8836b3f07031dd47681e-a-justice-foot-after-clay.jpg": "27f9c5d6e411587f914609151232b4a4fb0d5e90844f8836b3f07031dd47681e",
+          "Review/Physical/L3-07/a72b22285fa8a0fb245b3dc21c61a11d398f305511d315826f69dec94d4024d4-a-justice-trench-after-clay.jpg": "a72b22285fa8a0fb245b3dc21c61a11d398f305511d315826f69dec94d4024d4"
         }
       },
-      "reviewReceipt": "2bbd656011787dadd5041dd860b6f688a3f9164a08dd61157ad8fff853e7fb1f"
+      "reviewReceipt": "b1933749cbe668c6dd354cc69d819bfb082b8aeef951a3d513049c1abe785dd0",
+      "reviewHistory": [
+        {
+          "reviewer": "Claude site review ground",
+          "score": 85,
+          "result": "stage readiness",
+          "majorOpen": true,
+          "measurement": "48 named spaces (arena back passage added for the curtain audit). Station programme in plans/stations.json for 29 spaces: 21 probed fixtures in the layout (8 StoneSeat, 3 RingBitt, 10 new WallLamp on flat masonry at 3.05 m), 22 reserved pitches plus boatman and rootworm stop, both bedded. Spice market: relic dealer's stall 2.0 x 1.0 m (main quest 6, The Glass Eye) at (24.97,-25.14), herb and pottery stalls 1.2 x 0.8 m; the market court has room for three pitches clear of the Blackwood Way cartway, North Rise road and five entrance fans. 16 programme items unmet, each with rejection counts (clearance, bedding, grade, backing, obstruction, enclosure) in stations-ledger.json; none forced. realm.py: fixed light now present in 38 of 47 non-arena spaces (was 28); zones still unlit are the terrace (Court of justice, Governor garden walk, Court record walk, Upper mews: hill lane), Twyllbek forecourt and South curtain walk, Giovesse common, Lower east walk (lamp unmet: 28 backing, 81 bedding) and the new back passage.",
+          "comparison": "Before: 20 spaces had no fixed light and the market held one stall. After: ten lamps, each seen in a grey render on its wall (contact sheet), the market holds the relic dealer plus two stalls. Underfoot and edge views of 47 zones from the previous pass (GCross/GFoot) plus 10 fresh grey views on this build. The two GPT Image studies (Spice market, East gate yard) informed fixture choice only. Hill lane's Justice stair foot view reproduced: the lower east walk ramp still meets the yard on a smooth wedge.",
+          "remaining": "Justice stair foot (Lower east walk): LaneE1S1/S2 street surfaces from kits/core/lanes.py ramp 2.5 to 3.98 m while the District pavement yard YardE1S2 drapes up the graded terrain 2.49 to 3.84 m to meet the lane edge; needs a cheek wall on the lane edge where it stands over 0.3 m above the yard and the yard graded flat to its foot (ground lane, not done this session). 16 unmet seats, tethers, pitches and one lamp listed with causes. Hunting produce stall has no fourth pitch in the market court. Textured night view of the new lamps; lamp light sources are authored downstream.",
+          "scope": "ed156caa872d57469a1c6a62b14b8398ff122bc8db27b19af2469d074c73f39b",
+          "inputs": {
+            "src/ground_dress.py": "f1a3735eb779ebf8ffc08b7d8c01d8f84edcea1d97e0a7fdcc65f7f2ac0cf4d4",
+            "plans/stations.json": "ae3d998afc2dcd285b29b50c5731485b8b31ae1daa8a8fdf3c1b8eaafe5db8b7",
+            "plans/spaces.json": "862b4bd7e54c31f6e1bc8d54d2b0f29cc3c85f9297606553e59fa7ea84e08ae9",
+            "src/realm.py": "5e18c3820708f39a7218e5def928a9eeb3db3ed324053ccff9827d9ed89d8716"
+          },
+          "evidence": {
+            "Review/Physical/L3-07/8a02e650f9ea10689c9eed1ca511f422e7dbcffd4c9db3ab7b52781de6f342ba-stations-ledger.json": "8a02e650f9ea10689c9eed1ca511f422e7dbcffd4c9db3ab7b52781de6f342ba",
+            "Review/Physical/L3-07/9f08322f385120446d93ce3d4e71e69189b02720f508e31f4ab0707611645cdc-realm-zones.md": "9f08322f385120446d93ce3d4e71e69189b02720f508e31f4ab0707611645cdc",
+            "Review/Physical/L3-07/225a3e836fb1255a551c296c663f291e8204433ad71fd3811951414ddc79bb43-lamps-ten-zones-clay.jpg": "225a3e836fb1255a551c296c663f291e8204433ad71fd3811951414ddc79bb43",
+            "Review/Physical/L3-07/1b3ec5f8a3462ccf42f692eb5b08f7755457213dade4e91808bedbaa6062c69d-spice-market-eye-clay.jpg": "1b3ec5f8a3462ccf42f692eb5b08f7755457213dade4e91808bedbaa6062c69d",
+            "Review/Physical/L3-07/b5bd954adae74a4abafe6bc3167153550f9736be8f2f158c4cb97aafa11cb01a-justice-foot-wedge-open-clay.jpg": "b5bd954adae74a4abafe6bc3167153550f9736be8f2f158c4cb97aafa11cb01a"
+          }
+        }
+      ]
     },
     {
       "id": "L3-08",
@@ -6972,8 +7061,8 @@
       "status": "active",
       "title": "Travel the whole district in both directions",
       "area": "Routes",
-      "finding": "566 of 567 goals pass both streams with even returns; 906 body sweeps clean. The new arena back passage is unreachable.",
-      "next": "Open or close the arena back passage, then test NPC pathfinding, waits and follower paths in game.",
+      "finding": "615 of 615 goals pass both streams; the arena back passage is reached through the east wicket. The west slot is 1.35-1.45 m clear for 8 m.",
+      "next": "Hand-finish the navmesh through the west slot downstream; test NPC pathfinding, waits, follower paths and the wicket leaves in game.",
       "accept": "No collision, overhead or route failures on render, collision and integrated game navigation.",
       "requires": [
         "L2-05",
@@ -6983,7 +7072,8 @@
       "tested": true,
       "evidence": [
         "Build 133 passed 866 sweeps and 468 destinations on both streams.",
-        "Merged build: 566/567 goals both streams, 0 uneven returns, 906 sweeps with 0 contacts; Bath gallery blind bay built solid at its generator."
+        "Merged build: 566/567 goals both streams, 0 uneven returns, 906 sweeps with 0 contacts; Bath gallery blind bay built solid at its generator.",
+        "Closing build: back passage reached via the 1.7 m east wicket on both streams; west slot 1.35-1.45 m left for the hand-finished navmesh."
       ],
       "links": [
         {
@@ -6997,34 +7087,72 @@
         {
           "label": "Bath gallery bay 1",
           "href": "L3085d51f2c6aaa0.jpg"
+        },
+        {
+          "label": "East wicket, open 1.7 m",
+          "href": "L308fe36fe165a9c.jpg"
+        },
+        {
+          "label": "West slot behind the drum",
+          "href": "L308aa3a71d8c9bc.jpg"
         }
       ],
       "gates": [
         "routes"
       ],
       "milestone": {
-        "reviewer": "Claude site review ground",
+        "reviewer": "Claude site review close",
         "score": 88,
-        "result": "stage readiness",
-        "majorOpen": true,
-        "measurement": "Merged build, both streams: 567 goals (47 zones, 60 arch mouths, 33 stations, doors, turns, piers, fleet, Giovesse climb), 566 passable on collision and render streams, 0 uneven returns (out vs back within 3 m or 5%); collision 3,865,304 dry spans, render 3,914,538. headroom.py 906 body sweeps, 0 contacts, 0 overhead advisories (North Rise 9/10 and Pronaos cleared by the hill lane). support.py routes 13 and doors 59: 0 collisions, 0 terrain intrusions. Bath gallery bay 1 fixed at the owner: the Bathhouse end wall stood 1.04 m behind its arch (next shallowest bay 2.76 m); returns.wing now builds a bay solid below 1.66 m clear depth. Fixed goals moved to plans/route-goals.json with identical output (560 targets, 902 segments compared byte for byte).",
-        "comparison": "Previous lane run: 560 goals, 897 sweeps, red Bath gallery arch 1 rear (0.54 m, Party collision) and 10 hill contacts. Now 906 sweeps clean. Grey renders from Grille passage and inside the gallery show bay 1 closed and bays 2-4 open with no blind pocket; the arena back passage view shows its barred tower end.",
-        "remaining": "Ground Arena back passage is an isolated walkable island (119 cells, x -46.1 to -39.9) with no connection toward the West vomitory and 1.74 m short of the tower end; curtain and streets lanes to open the west end or record it as a closed service yard. Rooms relink in this lane checkout fails on the merged door schedule (five new wall-home doors and Giovesse hut 1); the integrator must rerun interiors. NPC pathfinding, gate and ferry waits, and follower paths in game.",
-        "scope": "2d90a4346b887b47d429cb1c642c3f77e0dd5f5cd2ecb247d74407412e8bab38",
+        "result": "stage review below the gate",
+        "majorOpen": false,
+        "measurement": "navigate.py on the closing build: 615 of 615 goals passable on collision (3,803,321 dry spans) and render (3,850,579), no uneven returns; 'Ground Arena back passage' reached from town on both streams through the east wicket (51.6 m collision, 51.4 m render, error 0.062 m). Both drum screens now have open wickets 1.7 m clear, springing 1.95 m, leaves standing open at a right angle as independent same-cell swing DOOR refs (4 rows, role swing). Edge walk 0 open samples on all routes; vessel and pier treads 0 failures. The C03 curtain plinth on panels 76/77 is trimmed back to the 1.05 m collision face so the visible stone matches the walked strip.",
+        "comparison": "Before/after CLAY at both wickets (barred 0.92 m wicket -> 1.7 m open) and a view and plan of the west slot. The west slot between drum base and curtain C03 is physically clear at 1.35-1.45 m for 8 m, below the 1.6 m the walking test needs; left for the downstream hand-finished navmesh. Unit tests: open wicket passes the standard 0.914 x 1.83 m body on both sides with leaves clear of the sweep and closed poses in the reveal; curtain trim on an unseen panel.",
+        "remaining": "West slot: physically clear at 1.35-1.45 m for 8 m, below the 1.6 m the walking test needs; left for the downstream hand-finished navmesh. Test NPC pathfinding, waits, follower paths and the wicket leaves' open and close animation in game.",
+        "scope": "7d6f1a80539e0d4346ed81b33012949b527b67bbe854cb27c48c79c88bfa086c",
         "inputs": {
           "src/navigate.py": "e3d4355fff57069ff63dfcb4f7f5d9fa14917de39cdeab56b19133a5b1c82635",
-          "src/headroom.py": "c8ded73a24311f6a59b38e3e8eb3ea27affbb43c0218d507c0fc8422050eb721",
-          "plans/route-goals.json": "079388628a15ed728503317aa5dd4141e2c642da992cd63bf41780d2891263da",
-          "src/returns.py": "9f17f1c6ccb4e5d2a39277ae7210156ad596e171d2818f45761139232cdd4e3a"
+          "plans/spaces.json": "84753a3bf69c979c12e3ddaa6e322319ca9cac4e4f425ca5bdda67dd93021742",
+          "plans/arena.json": "f6f55e49da9220854c4b16af870fce74c85494b4ad72ec3056d049f392fc091c",
+          "src/rings.py": "2f346b2341fe51fc6fc58b1e1f176538b019101d0e9650c425a68c6ac55c4289",
+          "src/kit.py": "5bff31b6c8cb399c0a09a4631fe9947155914ff0990bce6313f100c4a37d195b",
+          "plans/curtain.json": "57af90bec84d164b0fadcaf3cf801058d21b8c74adca6b68002eb775ae18b315",
+          "src/reservations.py": "9e37975c7a530ca576569e4a1d44a0bce68fa250477518d8e9d1200c7d34bfd6"
         },
         "evidence": {
-          "Review/Physical/L3-08/e543bd7bc409e297a8d0841d263a41bce8d22300bee513d85164239cbbecd60e-routes-summary.json": "e543bd7bc409e297a8d0841d263a41bce8d22300bee513d85164239cbbecd60e",
-          "Review/Physical/L3-08/5d51f2c6aaa03d96a8e8257c9ac273a6e32d43cfd568a5d11461ac0f5409f32d-bath-gallery-bay1-solid-clay.jpg": "5d51f2c6aaa03d96a8e8257c9ac273a6e32d43cfd568a5d11461ac0f5409f32d",
-          "Review/Physical/L3-08/f1b8401c53666ebded15ab0b8f6d4379182cb96d5d95dff86d61759a60468f59-bath-gallery-inside-clay.jpg": "f1b8401c53666ebded15ab0b8f6d4379182cb96d5d95dff86d61759a60468f59",
-          "Review/Physical/L3-08/1c8c7ce573b5469cccce5fadb1bd3d199cf5fda1aa26555b751f44849fdf8bda-arena-back-passage-clay.jpg": "1c8c7ce573b5469cccce5fadb1bd3d199cf5fda1aa26555b751f44849fdf8bda"
+          "Review/Physical/L3-08/86c12323d962e8583d6ae6229ce909ace33f683ce802bed34337c5391568ea93-nav-collision.json": "86c12323d962e8583d6ae6229ce909ace33f683ce802bed34337c5391568ea93",
+          "Review/Physical/L3-08/24b50437ddf38824ace69b2bc60f0372a528b4f3d60cb8aab6d1a7e29a077453-nav-render.json": "24b50437ddf38824ace69b2bc60f0372a528b4f3d60cb8aab6d1a7e29a077453",
+          "Review/Physical/L3-08/cf123f42efee63d12d0ed84f9a3b53670e2ddff8b67e7e42e44a071fb8865dce-20-navigate.log": "cf123f42efee63d12d0ed84f9a3b53670e2ddff8b67e7e42e44a071fb8865dce",
+          "Review/Physical/L3-08/fe36fe165a9c3334a78666bf9bf21a0e0f60a2454e7756d5a443bc7486680ef9-b-east-wicket-final-clay.jpg": "fe36fe165a9c3334a78666bf9bf21a0e0f60a2454e7756d5a443bc7486680ef9",
+          "Review/Physical/L3-08/8260e91920dcef0134eb9e8a96951e99c8be92c316a5912642a1946f8456b1f4-b-west-wicket-final-clay.jpg": "8260e91920dcef0134eb9e8a96951e99c8be92c316a5912642a1946f8456b1f4",
+          "Review/Physical/L3-08/aa3a71d8c9bc7f03697d8a951ae61b827030cd63c7280a49e6afb29702cda74f-b-west-slot-final-clay.jpg": "aa3a71d8c9bc7f03697d8a951ae61b827030cd63c7280a49e6afb29702cda74f",
+          "Review/Physical/L3-08/b9b268d909b95aee0936f9e1e5ddef705102c3347e29f8923578db636af1ea2a-b-west-slot-plan-final-clay.jpg": "b9b268d909b95aee0936f9e1e5ddef705102c3347e29f8923578db636af1ea2a"
         }
       },
-      "reviewReceipt": "f311e49f58d7515cb8da84121c13299118d2de188eb51c381c513b95a1b7bcec"
+      "reviewReceipt": "bc5f95750778ffb0d9f3b8a49eb2fa351e4747b63ae9bdb5e1770108689fa549",
+      "reviewHistory": [
+        {
+          "reviewer": "Claude site review ground",
+          "score": 88,
+          "result": "stage readiness",
+          "majorOpen": true,
+          "measurement": "Merged build, both streams: 567 goals (47 zones, 60 arch mouths, 33 stations, doors, turns, piers, fleet, Giovesse climb), 566 passable on collision and render streams, 0 uneven returns (out vs back within 3 m or 5%); collision 3,865,304 dry spans, render 3,914,538. headroom.py 906 body sweeps, 0 contacts, 0 overhead advisories (North Rise 9/10 and Pronaos cleared by the hill lane). support.py routes 13 and doors 59: 0 collisions, 0 terrain intrusions. Bath gallery bay 1 fixed at the owner: the Bathhouse end wall stood 1.04 m behind its arch (next shallowest bay 2.76 m); returns.wing now builds a bay solid below 1.66 m clear depth. Fixed goals moved to plans/route-goals.json with identical output (560 targets, 902 segments compared byte for byte).",
+          "comparison": "Previous lane run: 560 goals, 897 sweeps, red Bath gallery arch 1 rear (0.54 m, Party collision) and 10 hill contacts. Now 906 sweeps clean. Grey renders from Grille passage and inside the gallery show bay 1 closed and bays 2-4 open with no blind pocket; the arena back passage view shows its barred tower end.",
+          "remaining": "Ground Arena back passage is an isolated walkable island (119 cells, x -46.1 to -39.9) with no connection toward the West vomitory and 1.74 m short of the tower end; curtain and streets lanes to open the west end or record it as a closed service yard. Rooms relink in this lane checkout fails on the merged door schedule (five new wall-home doors and Giovesse hut 1); the integrator must rerun interiors. NPC pathfinding, gate and ferry waits, and follower paths in game.",
+          "scope": "2d90a4346b887b47d429cb1c642c3f77e0dd5f5cd2ecb247d74407412e8bab38",
+          "inputs": {
+            "src/navigate.py": "e3d4355fff57069ff63dfcb4f7f5d9fa14917de39cdeab56b19133a5b1c82635",
+            "src/headroom.py": "c8ded73a24311f6a59b38e3e8eb3ea27affbb43c0218d507c0fc8422050eb721",
+            "plans/route-goals.json": "079388628a15ed728503317aa5dd4141e2c642da992cd63bf41780d2891263da",
+            "src/returns.py": "9f17f1c6ccb4e5d2a39277ae7210156ad596e171d2818f45761139232cdd4e3a"
+          },
+          "evidence": {
+            "Review/Physical/L3-08/e543bd7bc409e297a8d0841d263a41bce8d22300bee513d85164239cbbecd60e-routes-summary.json": "e543bd7bc409e297a8d0841d263a41bce8d22300bee513d85164239cbbecd60e",
+            "Review/Physical/L3-08/5d51f2c6aaa03d96a8e8257c9ac273a6e32d43cfd568a5d11461ac0f5409f32d-bath-gallery-bay1-solid-clay.jpg": "5d51f2c6aaa03d96a8e8257c9ac273a6e32d43cfd568a5d11461ac0f5409f32d",
+            "Review/Physical/L3-08/f1b8401c53666ebded15ab0b8f6d4379182cb96d5d95dff86d61759a60468f59-bath-gallery-inside-clay.jpg": "f1b8401c53666ebded15ab0b8f6d4379182cb96d5d95dff86d61759a60468f59",
+            "Review/Physical/L3-08/1c8c7ce573b5469cccce5fadb1bd3d199cf5fda1aa26555b751f44849fdf8bda-arena-back-passage-clay.jpg": "1c8c7ce573b5469cccce5fadb1bd3d199cf5fda1aa26555b751f44849fdf8bda"
+          }
+        }
+      ]
     },
     {
       "id": "L3-09",
@@ -7634,11 +7762,11 @@
     {
       "id": "L3-16",
       "level": 3,
-      "status": "retest",
+      "status": "active",
       "title": "Publish place data and integration anchors",
       "area": "Survey",
-      "finding": "Preserve linked geometry, room use, cultural history, signs and banner locations for future scene planning.",
-      "next": "Check agent queries after final layout and export. Resolve any interactive and service exceptions.",
+      "finding": "Agent queries on the closing index return no exceptions: all interactions hosted, all destinations walkable, all corridors continuous.",
+      "next": "Allocate IDs, inventories and ownership downstream; run the interior trials.",
       "accept": "All hosts, roles, containers, services, openings and transfer anchors resolve. Existing local trade signs and banners retained.",
       "requires": [
         "L2-09",
@@ -7646,7 +7774,8 @@
       ],
       "tested": true,
       "evidence": [
-        "85 banner records previously traced to their hosts."
+        "85 banner records previously traced to their hosts.",
+        "Closing index: 87 interactions incl. 4 swing leaves, 1230 walkable destinations, 438 continuous corridors."
       ],
       "links": [
         {
@@ -7661,7 +7790,28 @@
       "gates": [
         "survey",
         "services"
-      ]
+      ],
+      "milestone": {
+        "reviewer": "Claude site review close",
+        "score": 90,
+        "result": "stage readiness",
+        "majorOpen": false,
+        "measurement": "Queries on the closing index (work/Gideon/survey/index): 229 hosts, 4074 placements, 87 interactions (entry 62, gallery 17, trap 4, swing 4), 0 with null host, 0 orphaned from placements. 1230 destinations (615 per stream) all walkable, including Ground Arena back passage. 438 corridors (219 per stream) all continuous; the North Rise / 10 discontinuity of the old index is gone. 19 services, 15 without a public host by policy (14 'no separate advertisement', 1 'hidden' fence kept off signage). 66 interiors 'reserved connection only'. Exception resolved: the 4 new same-cell swing leaves had no interior brief and stopped the almanac; interiors.index now leaves role 'swing' out of the interior slot map.",
+        "comparison": "Old index (12:56, stale) against the closing index regenerated by review: corridors 1 discontinuous -> 0, destinations 936 -> 1230 all walkable, interactions 78 -> 87 with the swing rows mapped to assembly/arena.",
+        "remaining": "Allocate project IDs, inventories and ownership downstream; run the 66 interior trials.",
+        "scope": "6e9b8b46a8fa889ba12c77cb211e40bfda74618f5833e1304fcde4e9a2dff4a8",
+        "inputs": {
+          "src/almanac.py": "72defee49f193554383e24ae5b58400494218d0f53313bbb921a4b1c5273bf2c",
+          "src/interiors.py": "c7a60d6751d8c88f3c5c5858e2dc16fb104489397292b4a4d32b31dcb8a61348",
+          "src/reservations.py": "9e37975c7a530ca576569e4a1d44a0bce68fa250477518d8e9d1200c7d34bfd6"
+        },
+        "evidence": {
+          "Review/Physical/L3-16/3ad09bdb225e37f49ea199513db41970449a3c7fcaa9ecfe5107211508864bf9-summary.json": "3ad09bdb225e37f49ea199513db41970449a3c7fcaa9ecfe5107211508864bf9",
+          "Review/Physical/L3-16/6633788a8d6c30bb2d632ca97c3d6044e62611ae419e774caa17621d7171cf2c-24-almanac.log": "6633788a8d6c30bb2d632ca97c3d6044e62611ae419e774caa17621d7171cf2c",
+          "Review/Physical/L3-16/fe36fe165a9c3334a78666bf9bf21a0e0f60a2454e7756d5a443bc7486680ef9-b-east-wicket-final-clay.jpg": "fe36fe165a9c3334a78666bf9bf21a0e0f60a2454e7756d5a443bc7486680ef9"
+        }
+      },
+      "reviewReceipt": "aa853a5ea11060d87ab7371aee0d3be162203443e2a728e45907210d8e6379c2"
     },
     {
       "id": "L3-17",
@@ -7736,11 +7886,11 @@
     {
       "id": "L3-18",
       "level": 3,
-      "status": "queued",
+      "status": "active",
       "title": "Finish placement and view reviews",
       "area": "Exterior inspections",
-      "finding": "Recorded captures and measured geometry do not constitute visual approval.",
-      "next": "Clear each register row against the real assembly and compatible view dependencies.",
+      "finding": "0 of 1681 live subjects have current visual approval; all 6338 views are unseen after the closing rebuild.",
+      "next": "Budget the approval pass (about 6338 views) and clear the register on current renders.",
       "accept": "All 1,519 exterior subjects have matching approvals on their current required views.",
       "requires": [
         "L3-01",
@@ -7757,7 +7907,7 @@
         "L3-13",
         "L3-16"
       ],
-      "tested": false,
+      "tested": true,
       "evidence": [
         "The buried end of the fallen garden arch overlaps a sitting stone. Verify depth, clearance, contact and local shading in the full assembled view."
       ],
@@ -7773,7 +7923,26 @@
       ],
       "gates": [
         "placements"
-      ]
+      ],
+      "milestone": {
+        "reviewer": "Claude site review close",
+        "score": 10,
+        "result": "coverage report, no approval pass",
+        "majorOpen": true,
+        "measurement": "Live ledger after the closing review: 1681 subjects, 6338 camera stations, 0 approved, 0 inspections, all 6338 views 'unseen' (sightlines changed 4521, flagged 14). Bundled index: 1519 subjects, 0 approved, 5595 views of which 5428 unseen, 107 unverified, 60 stale; 118 inspections, 95 reviewed, 167 rendered. Current valid evidence therefore covers 0 of the 1519 bundled subjects (0 of 1681 live). The older inspection ledger is not in this checkout.",
+        "comparison": "No mass render was run by instruction. Cost of a full approval pass: about 6338 views; clay at about 4 s per view after a 1.5 min load is about 7 h of render, textured native at the 11 GB gate about 30 s per view is about 53 h, plus a 12-check inspection of every view.",
+        "remaining": "Render and inspect every view against the real assembly; approve subjects only on current evidence.",
+        "scope": "c360d5c2d2efc7688c98e31481bb6d66cc8b686ecd3096442376eb828ecb031f",
+        "inputs": {
+          "src/scrutiny.py": "a49c755c2bf83c599af2cfae3d33ebcdf58c54059c1e8da3d435e51be47e877a"
+        },
+        "evidence": {
+          "Review/Physical/L3-18/44c5d65f9a059e679810a75563a99d18ab6ac71d7cbbb7b38b93880780564e36-scrutiny.json": "44c5d65f9a059e679810a75563a99d18ab6ac71d7cbbb7b38b93880780564e36",
+          "Review/Physical/L3-18/ae93a62903a1f5077f11d43c2c23bdfc50433ae04449eb408050997ee6d14d48-25-review4.log": "ae93a62903a1f5077f11d43c2c23bdfc50433ae04449eb408050997ee6d14d48",
+          "Review/Physical/L3-18/1b329f8eef3e0daaaff2974490723d102d1b2791569e65d219ea2ee0ffddd84b-l301-compass-south-level1.jpg": "1b329f8eef3e0daaaff2974490723d102d1b2791569e65d219ea2ee0ffddd84b"
+        }
+      },
+      "reviewReceipt": "b990aa23ca3a89f498d72c690d6645e30746e4f1b4d4836246b3cd1cbe999e1b"
     },
     {
       "id": "L3-19",
