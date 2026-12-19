@@ -1,6 +1,8 @@
 """Occupied returns between a straight party line and a faceted drum.
 The two ends are independent. Floor, pane, weathering and access all use
 the same cut, in metres at the host centre. Increase floors by H, never scale.
+The ring (sector count, gates, half chord K and drum shift d) is rings.yard() of
+the arena plan, Gideon's 36 sectors by default.
 """
 from fabric import *
 from functools import partial
@@ -16,7 +18,8 @@ def tag(*fields):
  return 'RimLink'+sha256(json.dumps(fields,sort_keys=True).encode()).hexdigest()[:12]
 
 class Cut:
- def __init__(self,name,spec,seq,bounds,centre,ends):
+ def __init__(self,name,spec,seq,bounds,centre,ends,ring=None):
+  ring=ring or rings.YARD;r=13.31+ring['d']
   self.name=name;self.use=spec['use'];self.levels=spec['levels']
   self.start=1 if self.use=='wrap' else 0
   self.open=self.use in ('forge','wrap')
@@ -32,7 +35,7 @@ class Cut:
   pts=[]
   for i,j in enumerate(seq):
    for s in ([-1,1] if i==0 else [1]):
-    p=np.array(centre[:2])+around(s*13.31*rings.K,-13.31,j*pi/18)
+    p=np.array(centre[:2])+around(s*r*ring['K'],-r,j*pi/(ring['n']/2))
     pts.append((p-[x,y])@frame(a)[:2,:2])
   self.back=np.array(pts)
   self.cells=[np.array([u,v,q,p])for u,v,p,q in zip(self.front,self.front[1:],self.back,self.back[1:])]
@@ -72,21 +75,21 @@ class Cut:
   return dict(host=self.name,use=self.use,area=self.plan.area,outline=list(self.plan.exterior.coords)[:-1],levels=self.levels,
               groundArea=self.foot().plan.area,groundOutline=list(self.foot().plan.exterior.coords)[:-1],first=self.start,lowPass=self.foot().portal,passX=self.portal,upperLight=self.window,sectors=self.sectors,pose=self.pose)
 
-def cuts(fit,centre):
- start=0;result=[]
+def cuts(fit,centre,y=None):
+ y=y or rings.YARD;start=0;result=[]
  if len(fit['rooms'])!=len(fit['rear']):raise ValueError('one schedule per bearing')
  for i,(name,row) in enumerate(zip(fit['rear'],fit['rooms'])):
   n=row['count'];left=i==0;right=i==len(fit['rooms'])-1;W=row['bays'][0]*1.6
   limits=[fit['cut'][0] if left else -W,fit['cut'][1] if right else W]
   seq=fit['sectors'][start:start+n];start+=n
-  if len(seq)!=n or n<1 or any(j in (9,27)for j in seq):raise ValueError('keep gates open')
-  result.append(Cut(name,row,seq,limits,centre,(left,right)))
+  if len(seq)!=n or n<1 or any(j in y['gates'] for j in seq):raise ValueError('keep gates open')
+  result.append(Cut(name,row,seq,limits,centre,(left,right),y))
  if start!=len(fit['sectors']):raise ValueError('unassigned drum chord')
  return result
 @lru_cache(None)
 def schedule():
- a=site_plan('arena.json')
- return {b.name:b for r in a['abutments']if r.get('rooms')for b in cuts(r,a['centre'])}
+ a=site_plan('arena.json');y=rings.yard(a)
+ return {b.name:b for r in a['abutments']if r.get('rooms')for b in cuts(r,a['centre'],y)}
 def replaces(name,side,index,level):
  c=schedule().get(name)
  return c is not None and side==2 and index==0 and level>=c.start and c.use!='forge'
@@ -129,9 +132,10 @@ def floor(f,c,upper=False,openair=False):
 def sight(f,w):
  import homestead
  homestead.bay(f,'W','ochre',w,rank=1)
-def drum_face(f,lit):
+def drum_face(f,lit,w=26.62*rings.K):
  # Facing the ring. Lift the sill above the header that carries the awnings.
- B=f.box;w=26.62*rings.K
+ # w is the drum chord at the bearing, 2(13.31+d)K of the yard ring.
+ B=f.box
  B('brick',0,.061,3.42,w+.032,.399,1.541,.008,True)
  B('patina',0,-.077,4.086,w+.079,.332,.121,.012)
  if lit:
@@ -296,16 +300,20 @@ def cover(f,xy,joined):
  rings.tiles(f,(p,q,a,b))
  if joined:joint_spline(f,q,b)
 
-def assemble(lib,at,fit,hosts,centre,front,supplied):
+def assemble(lib,at,fit,hosts,centre,front,supplied,ring=None):
  # Ordinary stock remains independently available via arena_blocks.link.
  # Only rooms under this explicit schedule consume the matched fronts.
+ # ring is the yard ring, rings.yard(plan); Gideon's by default.
  import arena_parts as arena_blocks
+ ring=ring or rings.YARD;n=ring['n']
+ gideon=n==36 and ring['K']==rings.K and not ring['d']
+ width=26.62*rings.K if gideon else 2*(13.31+ring['d'])*ring['K']
  x,y,z=centre;origin=np.array(centre[:2]);result=[]
  A=at(x,y,0,fit['name'],z)
- for c,h in zip(cuts(fit,centre),hosts):
+ for c,h in zip(cuts(fit,centre,ring),hosts):
   if not np.allclose(c.pose,[*h['centre'],h['yaw']],atol=1.e-6,rtol=0)or list(h['bays'])!=list([round(c.w/1.6),round(c.d/1.6)]) or c.levels!=h['levels']:raise ValueError('house and arena plan diverged '+c.name)
   U,V,Z,angle=c.pose;start,end=np.array([np.array([U,V])+around(t,c.d,angle) for t in (c.l,c.r)])-origin
-  links=arena_blocks.link(lambda *args:None,c.sectors[0],len(c.sectors),[start,end],{})
+  links=arena_blocks.link(lambda *args:None,c.sectors[0],len(c.sectors),[start,end],{},ring)
   lib[c.key]=partial(outside,c=c);A(c.key,U-x,V-y,c.delta,angle)
   for i,(j,k,pg) in enumerate(links):
    p,a,b,q=np.array(pg.exterior.coords)[:4]
@@ -313,9 +321,9 @@ def assemble(lib,at,fit,hosts,centre,front,supplied):
    lib[key]=partial(cover,xy=np.array([p,q,a,b])-p,joined=joined)
    A(key,*p,c.high)
    if c.levels==2:
-    lit=i==c.window;face=tag('light',lit)
-    lib[face]=partial(drum_face,lit=lit)
-    at(x,y,0,c.name,z)(face,*((p+q)/2),0,j*pi/18+pi)
+    lit=i==c.window;face=tag('light',lit) if gideon else tag('light',lit,width)
+    lib[face]=partial(drum_face,lit=lit) if gideon else partial(drum_face,lit=lit,w=width)
+    at(x,y,0,c.name,z)(face,*((p+q)/2),0,j*pi/(n/2)+pi)
     supplied.add(j)
    proof=sh.Polygon(c.cells[i]@frame(angle)[:2,:2].T+[U-x,V-y])
    if proof.symmetric_difference(pg).area>.000001:raise ValueError('inner and outer cuts disagree')
@@ -440,9 +448,10 @@ def attach(h):
   h.views['Drum'+str(i)]=[[u,v,level+1.61],[x,c.d,level+1.45],21]
  return h
 
-def article(A,*,start=2,count=2,depth=4.03,skew=0,use='smoke',bays=(2,1),levels=2,light=True):
+def article(A,*,start=2,count=2,depth=4.03,skew=0,use='smoke',bays=(2,1),levels=2,light=True,seating=None):
  """Place one full arena plus one house with an occupied back range.
- The arc starts south and advances ten degrees per sector. Depth is
+ The arc starts south and advances one sector per step (ten degrees on the
+ site's ring, or on `seating` terms as in arena.json when given). Depth is
  measured to the midpoint of the straight rear sill in plan. Skew in
  degrees rotates the house about that point. A single occupied chord
  attaches at the rightmost house bay. Both arena exits remain open.
@@ -450,20 +459,23 @@ def article(A,*,start=2,count=2,depth=4.03,skew=0,use='smoke',bays=(2,1),levels=
  from compose import house
  from returns import variants
  import arena_parts as arena_blocks
- if (type(start)!=int or type(count)!=int or not 0<=start<36 or
-     not 1<=count<=4 or start+count>36 or not 2.75<=depth<=6 or not -20<=skew<=20):raise ValueError('check arc and rear bearing')
+ ring=rings.yard(None if seating is None else dict(seating=seating));N=ring['n'];r=13.31+ring['d']
+ if (type(start)!=int or type(count)!=int or not 0<=start<N or
+     not 1<=count<=4 or start+count>N or not 2.75<=depth<=6 or not -20<=skew<=20):raise ValueError('check arc and rear bearing')
  if (len(bays)!=2 or not 1<=bays[0]<=4 or not 1<=bays[1]<=3 or
      (use in ('forge','ice') and levels!=1) or (use in ('wrap','smoke')and levels!=2)):raise ValueError('check rear programme')
- j=start+(count-1)*.5;normal=j*pi/18;angle=normal+math.radians(skew)
+ j=start+(count-1)*.5;normal=j*pi/(N/2);angle=normal+math.radians(skew)
  W,D=np.array(bays)*1.6;l=max(-W,W-3.2*count)
- x,y=np.subtract(around(0,-13.31-depth,normal),around((l+W)*.5,D,angle))
+ x,y=np.subtract(around(0,-r-depth,normal),around((l+W)*.5,D,angle))
  pose=[x,y,.359,angle]
  spec=dict(pose=pose,use=use,bays=bays,levels=levels,count=count,window=0 if levels==2 and light else None)
  fit=dict(name='Rear',rear=['Host'],rooms=[spec],cut=[l,W],sectors=list(range(start,start+count)))
- c=cuts(fit,[0,0,0])[0]
+ c=cuts(fit,[0,0,0],ring)[0]
  pg=sh.Polygon([np.add([x,y],around(u,v,angle))for u,v in [(-W,-D),(W,-D),(W,D),(-W,D)]])
  body=sh.Polygon([np.add([x,y],around(u,v,angle))for u,v in c.plan.exterior.coords])
- if pg.distance(sh.Point(0,0))<14 or any(street.intersection(pg.union(body)).area>1e-7 for street in (sh.box(-27,-1.56,-12,1.56),sh.box(12,-1.56,27,1.56))):
+ # Each gate's approach: 3.12 m wide, from 12 to 27 m out on Gideon's ring, moved out with the drum.
+ streets=[sh.Polygon([around(u,-v-ring['d'],g*pi/(N/2)) for u,v in [(-1.56,12),(1.56,12),(1.56,27),(-1.56,27)]]) for g in ring['gates']]
+ if pg.distance(sh.Point(0,0))<r+.69 or any(street.intersection(pg.union(body)).area>1e-7 for street in streets):
   raise ValueError('keep gate approaches open')
  def frame_at(X,Y,a,g,z):
   def put(k,u=0,v=0,h=0,b=0,*scale):
@@ -478,9 +490,9 @@ def article(A,*,start=2,count=2,depth=4.03,skew=0,use='smoke',bays=(2,1),levels=
   place(k,u,v,h,b,*scale)
  house(host,bays=bays,levels=levels,blank=[2],raised=True)
  A('Arena')
- runs=[dict(start=i,uses=['gate'])for i in (9,27)]
- for run in runs:rings.stalls(A,**run)
+ runs=[dict(start=i,uses=['gate'])for i in ring['gates']]
+ for run in runs:rings.stalls(A,**run,y=ring)
  supplied=set()
- assemble(variants,frame_at,fit,[dict(centre=pose[:3],yaw=angle,bays=bays,levels=levels)],(0,0,0),[],supplied)
- arena_blocks.finish(A,runs,{9,27,*c.sectors},supplied)
+ assemble(variants,frame_at,fit,[dict(centre=pose[:3],yaw=angle,bays=bays,levels=levels)],(0,0,0),[],supplied,ring)
+ arena_blocks.finish(A,runs,{*ring['gates'],*c.sectors},supplied,y=ring)
  return c

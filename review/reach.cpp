@@ -5,9 +5,17 @@
 #include <cstdio>
 #include <cassert>
 #include <numeric>
-int main(){
+#include <cstdlib>
+// Grid box in Recast axes (east, height, south): six numbers bmin then bmax, given as
+// arguments or in REACH_BOUNDS. Without either, Gideon's box. navigate.py passes the same box.
+int main(int argc,char**argv){
  rcContext ctx(false); rcHeightfield hf;
  float bmin[]={-312.f,-12.f,-260.f},bmax[]={294.f,46.f,347.f};
+ const char*env=getenv("REACH_BOUNDS");
+ if(argc==7)for(int i=0;i<6;i++)(i<3?bmin[i]:bmax[i-3])=strtof(argv[i+1],nullptr);
+ else if(argc!=1)return 1;
+ else if(env&&*env){char*p=(char*)env;for(int i=0;i<6;i++){char*e;(i<3?bmin[i]:bmax[i-3])=strtof(p,&e);if(e==p)return 1;p=e;while(*p==','||*p==' ')p++;}}
+ for(int i=0;i<3;i++)if(!(bmin[i]<bmax[i]))return 1;
  const float cs=16.f/70, ch=8.f/70;
  int w,h;rcCalcGridSize(bmin,bmax,cs,&w,&h);
  if(!rcCreateHeightfield(&ctx,hf,w,h,bmin,bmax,cs,ch))return 2;

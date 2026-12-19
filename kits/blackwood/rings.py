@@ -74,19 +74,21 @@ def canopy(f,peak=4.94,eave=3.51,K=K,d=0.):
  f.beam('clay' if f.lod else 'fired',p+[0,0,.083],a+[0,0,.095],.18,rounds=9)
  f.socket('back',0,p[1],peak)
  f.socket('front',0,a[1],eave)
-def stall(f,throat=False,work=None):
+def stall(f,throat=False,work=None,e=0.):
+ # e moves both posts and everything bearing on them out by the ring's extra half chord
+ # (spread(y,16.424)); spans grow by 2e. The work reserve and the counter stay centred.
  for s in (-1,1):
-  x=1.342*s
+  x=(1.342+e)*s
   f.box('oldstone',x,.0,.427,.369,.418,1.171,.026,True)
   f.box('patina',x,-.011,1.008,.398,.461,.187,.019)
   f.box('oak',x,0,2.139,.285,.291,2.212,.011,True)
   for z in (1.151,2.151,2.938):
    f.box('iron',x,-.013,z,.313,.305,.095,.006)
    f.beam('bronze',(x,-.15,z),(x,-.183,z),.053,rounds=6)
-  f.beam('oak',(x,-.022,2.197),(.697*s,-.022,3.088),.156,.189,.013)
+  f.beam('oak',(x,-.022,2.197),((.697+e)*s,-.022,3.088),.156,.189,.013)
   f.beam('oak',(x,.055,2.417),(x,-.585,3.154),.134,.149,.008)
   f.box('oak',x,0,3.064,.387,.493,.156,.007)
- f.box('oak',0,0,3.221,2.977,.347,.266,.016)
+ f.box('oak',0,0,3.221,2.977+2*e,.347,.266,.016)
  if work:
   # Blank work bay. A single external station may occupy this rectangle. Keep the
   # front clear for its animation and approach. These are reference sockets only.
@@ -96,32 +98,32 @@ def stall(f,throat=False,work=None):
    f.socket(name,x,y,2.99 if name=='object-max' else 2.121 if name=='actor-max' else 0)
   return
  if throat:
-  f.arch('oak',0,-.032,2.144,1.188,.159,.237,13,.873)
+  f.arch('oak',0,-.032,2.144,1.188+e,.159,.237,13,.873)
   with f.at(0,1.061,2.806):lantern(f)
-  f.beam('oak',(-1.318,1.061,4.028),(1.318,1.061,4.028),.168,.191,.009)
+  f.beam('oak',(-1.318-e,1.061,4.028),(1.318+e,1.061,4.028),.168,.191,.009)
   f.beam('iron',(0,1.061,3.217),(0,1.061,4.094),.044)
  else:
-  f.box('oldstone',0,.216,.343,2.419,.564,.836,.018,True)
+  f.box('oldstone',0,.216,.343,2.419+2*e,.564,.836,.018,True)
   for j in range(9):
    f.box('cedar',.258*(j-4),-.07,.438,.256,.114,.745,.014)
   for y in (-.138,.165,.468):
-   f.box('oak',0,y,.882,2.578,.304,.154,.018)
+   f.box('oak',0,y,.882,2.578+2*e,.304,.154,.018)
   for x in (-.869,.869):f.beam('oak',(x,.011,.441),(x,-.299,.803),.102,.092,.01)
   for s in [-1,1]:
    f.box('iron',s*.906,-.146,.482,.065,.053,.787,.006)
    for z in [.163,.752]:f.beam('bronze',(s*.906,-.164,z),(s*.906,-.19,z),.046,rounds=6)
  if throat:
-  f.box('oak',0,.08,3.493,2.848,.169,.328,.009)
+  f.box('oak',0,.08,3.493,2.848+2*e,.169,.328,.009)
   for x in [-.95,0,.95]:f.box('oak',x,0,3.475,.225,.293,.53,.013)
-  f.box('oak',0,0,3.736,2.917,.358,.212,.008)
-  for x in np.linspace(-1.21,1.21,9):
+  f.box('oak',0,0,3.736,2.917+2*e,.358,.212,.008)
+  for x in np.linspace(-1.21-e,1.21+e,9):
    f.beam('iron',(x,-.068,3.465),(x,-.18,3.465),.089,rounds=8)
    f.beam('bronze',(x,-.181,3.465),(x,-.22,3.465),.046,rounds=7)
   # Tie the two terminating buttresses over the high throat.
-  f.box('brick',0,3.162,5.294,2.415,.434,1.492,.014)
-  f.box('patina',0,3.115,6.064,2.49,.696,.196,.021)
-  f.box('oak',0,3.169,4.533,2.526,.519,.307,.015)
-  f.hit(0,3.145,5.202,2.39,.453,1.626)
+  f.box('brick',0,3.162,5.294,2.415+2*e,.434,1.492,.014)
+  f.box('patina',0,3.115,6.064,2.49+2*e,.696,.196,.021)
+  f.box('oak',0,3.169,4.533,2.526+2*e,.519,.307,.015)
+  f.hit(0,3.145,5.202,2.39+2*e,.453,1.626)
   f.socket('passage',0,0,0)
  else:f.socket('counter',0,-.27,.969)
 def drum(f,u=1.,d=0.):
@@ -246,6 +248,24 @@ def yard(plan=None):
  s=plan if plan is not None and 'n' in plan else seating(plan)
  return dict(n=s['n'],gates=tuple(s['gates']),stairs=tuple(s['stairs']),inner=s['inner'],K=math.tan(pi/s['n']),d=s['wall']-13.28)
 YARD=dict(n=36,gates=(9,27),stairs=(11,29),inner=8.25,K=K,d=0.)
+def spread(y,r):
+ """How much wider the yard ring's half chord is than Gideon's at Gideon radius r (0 on Gideon's ring)."""
+ return (r+y['d'])*y['K']-r*K
+# Least spread a fixed front takes at its radius. Stall posts (1.342 m out, 0.369 m square) keep
+# their inner faces clear of the 1.021 m half width of a work bay's actor reserve. Cellar piers
+# (outer edge 1.4425 m) stay inside the outer face of the 0.246 m party wall.
+STALL_FIT=(16.424,1.021-(1.342-.1845))
+CELLAR_FIT=(16.4,1.097+.3455-.123-16.4*K)
+def fit(y,job):
+ """Lateral fit e of a yard front on ring y: spread at the front's radius. A sector too narrow for it
+ raises an error naming the smallest ring that takes it."""
+ r,least=CELLAR_FIT if job=='cellar' else STALL_FIT
+ e=spread(y,r)
+ if e<least-1e-9:
+  need=r*K+least;n=y['n'];wall=13.28+y['d']
+  raise ValueError(f'a yard {job} front needs a half chord of {need:.3f} m at {r+y["d"]:.3f} m from the ring centre and this ring gives {(r+y["d"])*y["K"]:.3f} m: '
+                   f'with {n} sectors the drum wall must stand at least {13.28+need/y["K"]-r:.2f} m out, or a wall at {wall:.2f} m takes at most {math.floor(pi/math.atan(need/(r+y["d"])))} sectors')
+ return e
 def chord(y,r):
  """Chord of the yard ring at Gideon radius r, as a fraction of Gideon's."""
  return ((r+y['d'])*y['K'])/(r*K)
@@ -373,17 +393,20 @@ def screens(A,lib,rows,used=(),y=None):
    lib[name]=lambda f,w=w:leaf(f,w,WICKET['spring'])
    px,py=-1.147*u+v,-13.6-d-s
    A(name,px*cos(t)-py*sin(t),px*sin(t)+py*cos(t),0,t-pi/2+turn)
-def cellar(f):
+def cellar(f,e=0.):
  # Under the canopy a narrow unmarked stair door retains the full Leaf aperture.
+ # A wider sector (e=spread(y,16.4)>0) moves the side piers out with the party walls. The piers
+ # already frame the aperture, so a narrower one (down to CELLAR_FIT) sinks them into the walls.
+ e=max(e,0.)
  f.socket('load',0,.103,0)
  for s in (-1,1):
-  f.box('ochre',1.097*s,.191,1.681,.691,.384,3.502,.011,True)
-  f.box('splash',1.094*s,.104,.194,.684,.563,.633,.013)
+  f.box('ochre',(1.097+e)*s,.191,1.681,.691,.384,3.502,.011,True)
+  f.box('splash',(1.094+e)*s,.104,.194,.684,.563,.633,.013)
   for j in range(5):
-   f.box('patina',s*.882,.113,.228+j*.452,.269,.58,.448,.012)
-  f.box('oak',s*1.32,-.023,1.962,.133,.19,2.96,.012)
-  f.box('patina',s*.896,.094,2.241,.382,.627,.145,.016)
- f.box('ochre',0,.182,2.871,1.531,.364,1.159,.011,True)
+   f.box('patina',s*(.882+e),.113,.228+j*.452,.269,.58,.448,.012)
+  f.box('oak',s*(1.32+e),-.023,1.962,.133,.19,2.96,.012)
+  f.box('patina',s*(.896+e),.094,2.241,.382,.627,.145,.016)
+ f.box('ochre',0,.182,2.871,1.531+2*e,.364,1.159,.011,True)
  f.box('oak',0,-.053,2.36,1.711,.192,.141,.011)
  f.box('oak',0,-.053,3.265,2.863,.241,.209,.011)
  f.arch('patina',0,-.043,2.346,.76,.219,.327,13,.515)
@@ -421,6 +444,9 @@ def register(lib,y=None):
  if y is not None:
   register(lib)
   K_,d,n=y['K'],y['d'],y['n'];u=chord(y,13.28)
+  # Stall and cellar fronts fit the sector when baked, or name the smallest ring that takes them.
+  lib.update(RimSmithBay=lambda f:stall(f,work='smith',e=fit(y,'forge')),RimClothBay=lambda f:stall(f,work='cloth',e=fit(y,'draper')),
+             RimArch=lambda f:stall(f,True,e=fit(y,'gate')),RimStall=lambda f:stall(f,e=fit(y,'bench')),RimCellar=lambda f:cellar(f,fit(y,'cellar')))
   lib.update(RimRail=lambda f:guard(f,y['inner']+.11,n),RimGrill=outward(vent,d),RimBanner=outward(pennon,d),
              RimRoof=lambda f:canopy(f,K=K_,d=d),RimGateRoof=lambda f:canopy(f,5.387,3.936,K_,d),RimHighRoof=lambda f:canopy(f,5.397,K=K_,d=d),
              RimBack=lambda f:drum(f,u,d),RimBase=lambda f:base(f,u,d),RimWalk=lambda f:footway(f,False,K_,d),RimLanding=lambda f:footway(f,True,K_,d))
@@ -461,6 +487,7 @@ def stalls(A,start=24,uses=('shop','bench','forge','gate','draper','trough'),flu
  for i,job in enumerate(uses):
   j=(start+i)%n;a=tau*j/n
   if job not in ('gate','shop','bench','blind','forge','draper','trough','cellar') or ((j in y['gates'])!=(job=='gate')):raise ValueError('preserve both arena gates')
+  if job in ('gate','bench','forge','draper','cellar'):fit(y,job)
   A('RimGateRoof' if job=='gate' else 'RimHighRoof' if job in ('shop','trough','cellar') else 'RimRoof',0,0,0,a)
   A('RimLanding' if job=='cellar' else 'RimWalk',0,0,0,a)
   if job!='gate':A('RimBack',0,0,0,a)
@@ -472,7 +499,8 @@ def stalls(A,start=24,uses=('shop','bench','forge','gate','draper','trough'),flu
    if job=='draper':radial('RimValance',0,16.424,.024)
    if job in ('forge','draper','bench'):
     s=1 if job=='draper' else -1
-    radial('WallLamp',s*1.274,15.417 if job=='bench' else 16.051,2.623,-s*pi/2)
+    r=15.417 if job=='bench' else 16.051
+    radial('WallLamp',s*(1.274+spread(y,r)),r,2.623,-s*pi/2)
    if job in ('forge','draper'):
     x,v=around(-1.110 if job=='forge' else 1.110,-17.030-d,a)
     signboard(A,'forge' if job=='forge' else 'clothier',x,v,3.384,a)

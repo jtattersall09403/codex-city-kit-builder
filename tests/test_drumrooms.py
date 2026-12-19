@@ -74,4 +74,25 @@ class ArenaHomes(unittest.TestCase):
         for sector in (9,27):
             with self.assertRaises(ValueError):dr.article(lambda *args:None,start=sector)
 
+    def test_unseen_ring(self):
+        # Forty sectors, gates at 10 and 30, the drum wall 0.62 m further out: rooms follow the ring's own chords.
+        seat=dict(sectors=40,gates=[10,30],wall=13.9)
+        y=dr.rings.yard(dict(seating=seat));n,d=y['n'],y['d']
+        for kw in (dict(start=3,count=2),dict(start=15,count=3,use='ice',levels=1,bays=(3,2))):
+            rows=[];c=dr.article(lambda *a:rows.append(a),seating=seat,**kw)
+            back=c.back@frame(c.pose[3])[:2,:2].T+c.pose[:2]
+            for (u,v),j in zip(back[1:],c.sectors):
+                self.assertAlmostEqual(math.hypot(u,v),(13.31+d)/math.cos(math.pi/n),9)
+                self.assertAlmostEqual(math.atan2(u,-v)%math.tau,(j+.5)*math.tau/n,9)
+            keys=[r[0] for r in rows]
+            self.assertEqual(keys.count('RimArch'),2)
+            self.assertEqual(keys.count('RimBack'),n-2-(len(c.sectors) if c.levels==2 else 0))
+            # The lit and blank drum faces span the ring's own chord at the bearing.
+            light={dr.tag('light',lit,2*(13.31+d)*y['K']) for lit in (True,False)}
+            faces=[r[4] for r in rows if r[0] in light]
+            self.assertEqual(len(faces),len(c.sectors) if c.levels==2 else 0)
+            for a in faces:self.assertAlmostEqual(math.remainder(a*n/math.tau,1),0,9)
+        for gate in (10,30):
+            with self.assertRaises(ValueError):dr.article(lambda *a:None,start=gate,seating=seat)
+
 if __name__=='__main__':unittest.main()

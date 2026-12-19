@@ -85,6 +85,30 @@ class ArenaSpec(unittest.TestCase):
             f=Fabric(k,0);lib[k](f);city['pieces'][k]=dict(sockets=f.sockets)
         self.assertEqual(sorted(reservations.swings(city).values(),key=str),[dict(hand='left',arc=90),dict(hand='right',arc=90)])
 
+    def test_stalls_fit_a_narrower_sector(self):
+        # Forty sectors with the wall 0.62 m out: the stall posts close in with the party walls by the
+        # ring's spread, the work reserve stays; 48 sectors on Gideon's wall is too tight and says why.
+        y=rings.yard(dict(seating=dict(sectors=40,gates=[10,30],wall=13.9)))
+        lib={};rings.register(lib,y);base={};rings.register(base)
+        def extent(build):
+            f=Fabric('Stall',1);build(f)
+            return abs(np.concatenate([np.asarray(q) for v in f.faces.values() for q,*_ in v])[:,0]).max(),f.sockets
+        e=rings.spread(y,16.424);self.assertLess(e,0)
+        for k in ('RimStall','RimArch','RimSmithBay','RimClothBay'):
+            (a,s),(b,t)=extent(base[k]),extent(lib[k])
+            self.assertAlmostEqual(b,a+e,9);self.assertEqual(s,t)
+        self.assertEqual(extent(lib['RimCellar']),extent(base['RimCellar']))
+        rows=[];rings.stalls(lambda *a:rows.append(a),start=2,uses=['cellar','bench','forge','draper'],y=y)
+        lamps=[r for r in rows if r[0]=='WallLamp']
+        for k,x,yy,*_ in lamps:
+            r=math.hypot(x,yy);self.assertTrue(any(abs(r-math.hypot(1.274+rings.spread(y,q),q+y['d']))<1e-9 for q in (15.417,16.051)))
+        tight=rings.yard(dict(seating=dict(sectors=48,gates=[12,36])))
+        for job in ('bench','gate','cellar'):
+            with self.assertRaisesRegex(ValueError,'at most 39 sectors'):rings.stalls(lambda *a:None,start=12 if job=='gate' else 2,uses=[job],y=tight)
+        rings.fit(rings.yard(dict(seating=dict(sectors=39,gates=[9,29]))),'cellar')
+        with self.assertRaisesRegex(ValueError,'least 16.70 m out'):rings.fit(tight,'forge')
+        rings.fit(rings.yard(dict(seating=dict(sectors=48,gates=[12,36],wall=16.71))),'forge')
+
 class SwingFrame(unittest.TestCase):
     def city(self,strike,open_yaw,a=.7,at=(12.,-3.,1.5)):
         # A new frame with one hinge and a strike jamb, turned and moved; its leaf hangs on the hinge, open.
@@ -107,5 +131,18 @@ class SwingFrame(unittest.TestCase):
         self.assertEqual(reservations.swings(city),{})
         city=self.city(1.2,0.);city['pieces']['PosternFrame']['sockets'].pop()
         with self.assertRaises(ValueError):reservations.swings(city)
+
+    def test_transfer_slots_follow_the_layout(self):
+        # refit_transfer checks each registered reference against door_roles(city): a new leaf the
+        # piece-name table does not know is registered as a door, exactly as the layout hangs it.
+        import site_export
+        city=self.city(1.2,0.)
+        _,refs,_=site_export.placement_data(city,'Trial0',np.zeros(3))
+        roles=reservations.door_roles(city)
+        self.assertEqual([(r['piece'],r['slot'],r['type']) for r in refs],
+                         [(k,roles.get(k),'DOOR' if roles.get(k) else 'STAT') for k,*_ in city['layout']])
+        self.assertIsNone(reservations.DOORS.get('Postern'))
+        source=(ROOT/'tools/refit_transfer.py').read_text()
+        self.assertNotIn('reservations.DOORS',source)
 
 if __name__=='__main__':unittest.main()

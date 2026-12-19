@@ -149,8 +149,12 @@ def compile_stream():
         by_stem[ref['mesh']].append(ref)
         by_key[variants[ref['mesh']][0]].add(ref['mesh'])
 
+    # Door roles of this layout. Sockets are not baked yet, so a frame-hung leaf outside the
+    # piece-name table is only ranked here; verify_placements reads each trial's roles with sockets.
+    doors = reservations.door_roles(dict(layout=rows, pieces={}))
+
     def weight(k):
-        risk = k in reservations.DOORS or k in reservations.NO_MESH
+        risk = k in doors or k in reservations.NO_MESH
         return (not risk, -len(by_key[k]), -len(where[k]), k)
     keys = sorted(lib, key=weight)
     manifest = dict(refit=sha(source.read_bytes()), kit=initial,
@@ -232,6 +236,7 @@ def verify_placements(items, lib, rows, base):
                 current = compile_trial(t, [*shift, yaw]) if yaw else source_rows
                 try:
                     city = {'pieces': pieces, 'layout': current}
+                    roles = reservations.door_roles(city)
                     variants, refs, sockets = site_export.placement_data(city, section, np.asarray(origin))
                     props = [reservations.world(m, np.array(origin), 70, 4096)
                         for m in reservations.generate(city, namespace=section, atlas=tmp / 'atlas')]
@@ -261,7 +266,7 @@ def verify_placements(items, lib, rows, base):
                         assert ref['cell'] == [math.floor(q / 4096) for q in ref['position'][:2]]
                         cell = tuple(ref['cell'])
                         cells[cell] += 1
-                        want = reservations.DOORS.get(k)
+                        want = roles.get(k)
                         assert ref['slot'] == want and ref['type'] == ('DOOR' if want else 'STAT')
                         target = ref['mesh']
                         factor = ref['scale']

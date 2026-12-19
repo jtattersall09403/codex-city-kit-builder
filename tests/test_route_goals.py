@@ -87,5 +87,23 @@ class Goals(unittest.TestCase):
         self.assertIn('Inn',goals);self.assertIn('High turn 0',goals)
         self.assertEqual(navigate.groups(),{'City':{'at':'Inn'}})
 
+    def test_grid_box_follows_the_site(self):
+        # Gideon's box while the survey lies in it; a town 900 m east and 700 m north gets its own box,
+        # and metres() puts reach.cpp's cells back at the same survey points.
+        import navigate,numpy as np
+        old=navigate.site;self.addCleanup(setattr,navigate,'site',old)
+        navigate.site={'homes':[{'centre':[100,50,3]}],'roads':{'High':[[0,-300,2],[280,80,9]]}}
+        self.assertEqual(navigate.bounds(),navigate.GIDEON)
+        navigate.site={'homes':[{'centre':[895,705,4]}],'roads':{'High':[[880,670,2],[910,700,6]]}}
+        box=navigate.bounds()
+        self.assertEqual(box,(840.,-12.,-745.,950.,34.,-630.))
+        cs=16/70;x,y,z=897.3,688.1,3.2
+        cell=np.array([[0,int((x-box[0])//cs),int((-y-box[2])//cs),int((z-box[1])/(8/70)),-1,-1,-1,-1]],'i')
+        v=navigate.metres(cell)
+        self.assertLess(abs(v[0,0]-x),cs);self.assertLess(abs(v[0,1]-y),cs);self.assertLess(abs(v[0,2]-z),8/70)
+        os.environ['REACH_BOUNDS']='0,-5,-20,30,20,10'
+        try:self.assertEqual(navigate.bounds(),(0.,-5.,-20.,30.,20.,10.))
+        finally:del os.environ['REACH_BOUNDS']
+
 if __name__=='__main__':
     unittest.main()

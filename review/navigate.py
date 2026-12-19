@@ -1,6 +1,6 @@
 """Test continuous dry travel through the whole 600 m site on Recast compact spans."""
 from pathlib import Path
-import numpy as np,struct,subprocess,json,math,sys,tempfile
+import numpy as np,struct,subprocess,json,math,sys,tempfile,os
 from scipy.spatial import cKDTree
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components,breadth_first_order
@@ -15,7 +15,6 @@ def site_goals():
 fixed=site_goals();W,E,S,N=fixed.get('bounds',[-math.inf,math.inf,-math.inf,math.inf])
 site=read('survey/district.json',{'homes':[],'roads':{}});city=read('atlas/city.json',{'layout':[],'pieces':{}})
 stream=np.memmap('atlas/city0.bin',dtype='<f4',mode='r').reshape(-1,8) if Path('atlas/city0.bin').is_file() else np.zeros((0,8),'<f4')
-import os
 exe=Path(os.environ.get('KIT_BINARY_CACHE',Path(__file__).resolve().parents[2]/'scratch'))/'reach'
 from itertools import product
 cube=np.array(list(product([-.5,.5],repeat=3)))
@@ -29,15 +28,33 @@ def mesh(k,vis):
   for a,b,c,d in [(0,2,6,4),(1,5,7,3),(2,3,7,6),(0,4,5,1),(0,1,3,2),(4,6,7,5)]:
    parts.extend(p[[a,b,c,c,d,a]])
  return np.array(parts).reshape(-1,3)
-def metres(rows):
- """Span centres of grid() rows in survey metres: reach.cpp's 16/70 m cells and 8/70 m layers from its fixed bmin."""
+# Recast grid box, bmin then bmax in Recast axes (east, height, south), as reach.cpp takes it.
+GIDEON=(-312.,-12.,-260.,294.,46.,347.)
+def bounds():
+ """The grid box reach.cpp and metres() share. REACH_BOUNDS (six numbers) when set; otherwise Gideon's
+ box while every surveyed home and road point lies inside it, else that survey extent with a 40 m
+ margin across and 14 m below to 28 m above, out to whole metres."""
+ given=os.environ.get('REACH_BOUNDS','').replace(',',' ').split()
+ if given:
+  box=tuple(float(np.float32(v)) for v in given)  # reach.cpp reads single precision
+  if len(box)!=6 or not all(a<b for a,b in zip(box[:3],box[3:])):raise ValueError('REACH_BOUNDS takes bmin then bmax, east height south')
+  return box
+ p=[h['centre'][:3] for h in site['homes']]+[q[:3] for line in site['roads'].values() for q in line]
+ if not p:return GIDEON
+ p=np.array(p,float);x,y,z=p[:,0],p[:,1],p[:,2]
+ lo=np.array([x.min(),z.min(),-y.max()]);hi=np.array([x.max(),z.max(),-y.min()])
+ if (lo>=GIDEON[:3]).all() and (hi<=GIDEON[3:]).all():return GIDEON
+ return (*np.floor(lo-[40,14,40]).tolist(),*np.ceil(hi+[40,28,40]).tolist())
+def metres(rows,box=None):
+ """Span centres of grid() rows in survey metres: reach.cpp's 16/70 m cells and 8/70 m layers from bmin of the grid box."""
+ b=box or bounds()
  v=rows[:,1:4].astype('f')
- v*=np.array([16,-16,8])/70;v+=np.array([-312+8/70,260-8/70,-12])
+ v*=np.array([16,-16,8])/70;v+=np.array([b[0]+8/70,-b[2]-8/70,b[1]])
  return v
 def grid(vis):
  lib={k:mesh(k,vis) for k in city['pieces']}
  with tempfile.TemporaryFile() as out:
-  proc=subprocess.Popen([exe],stdin=subprocess.PIPE,stdout=out)
+  proc=subprocess.Popen([exe,*map(str,bounds())],stdin=subprocess.PIPE,stdout=out)
   for k,x,y,z,a,g,u,v,w in city['layout']:
    if k=='Water' or not lib[k].size:continue
    p=(lib[k]*[u,v,w])@frame(a).T+[x,y,z]
