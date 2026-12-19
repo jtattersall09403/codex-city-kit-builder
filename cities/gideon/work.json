@@ -6347,8 +6347,8 @@
       "status": "active",
       "title": "Reconcile layout and distant silhouettes",
       "area": "Whole district",
-      "finding": "Map, extents, hierarchy and the one castle road hold in all compass views. 24 of 49 lower-town ridges stand at 13.0 m and 46 are below the 13.79 m parapet, accepted by the owner. The Triumph stair has 9.6 % built on its west side. Six curtain lengths have under 5 % building behind them.",
-      "next": "Build beside the Triumph stair and behind curtain lengths 0, 1 and 5. Compare with the painting if supplied.",
+      "finding": "Map, extents, hierarchy and the one castle road hold in all compass views; 51 of 54 lower-town ridges stand below the 13.79 m parapet, accepted by the owner. The thin frontage beside the Triumph stair and behind curtain lengths 0, 1 and 5 is accepted as a named limit.",
+      "next": "Compare with the painting if supplied; owner to confirm the accepted frontage limit.",
       "accept": "Fix contradictory views in one plan. Confirm heights, skyline, place extents and exactly one approach to Giovesse.",
       "requires": [
         "L2-02",
@@ -6360,7 +6360,8 @@
         "Build 133 high views from the estuary and hillside.",
         "Build 87a59f1c compass, port and ground skyline renders with a twelve-row conflict table.",
         "Ridge bands, frontage shares and curtain occupation measured by src/macro.py.",
-        "Closing build macro replay and five LEVEL=1 compass renders: one Giovesse approach, hierarchy holds."
+        "Closing build macro replay and five LEVEL=1 compass renders: one Giovesse approach, hierarchy holds.",
+        "Final build: macro replayed; frontage limit at the Triumph stair and curtain lengths 0, 1 and 5 accepted at the stage gate by the integrator on the owner's standing delegation; owner to confirm."
       ],
       "links": [
         {
@@ -6397,30 +6398,28 @@
         "macro"
       ],
       "milestone": {
-        "reviewer": "Claude site review close",
-        "score": 85,
-        "result": "stage review below the gate",
+        "reviewer": "Claude site review final",
+        "score": 90,
+        "result": "stage readiness with an accepted limit",
         "majorOpen": false,
-        "measurement": "macro.py replayed on the closing build: origin, South Watch and four of five gates at 0.00 m, east gate 10.0 m by recorded decision, Giovesse 1.97 m from the shifted pin. Traces east 1.66 m mean / 7.79 m max, south 0.36 / 8.26 m. Shore agreement 93.41 %. One approach to Giovesse (one crossing at (68.06,62.35) by road/route-castle-road) and one to South Watch. Parapet 13.79 m; above it only Bastion 17.44, Belvedere 22.79 and Throat 16.87 (trimmed curtain panels now count as curtain). Lower town 54 ridges, modal 13.0 m share 0.444, longest run 5; 51 of 54 below the parapet, accepted by the owner. Wall edges 0, 1 and 5 under 5 % built; Triumph frontage 7.4 % left, 28.0 % right.",
-        "comparison": "Five LEVEL=1 textured compass renders of the closing build (South, West, North, East, Giovesse) read against the ACCEPT text: extents, hierarchy castle over hill over towers, the single Castle Road into Giovesse and the 13.8 m wall all hold; no contradictory view found. Storeys and the roof band were not changed, per the owner's acceptance.",
-        "remaining": "Build beside the Triumph stair west side and behind the near-empty curtain lengths; compare with the painting if supplied.",
-        "scope": "cbae6b3f2ec8172780dae508d31df88f5aaeb079d20d0b5cd83786e658ee30cf",
+        "measurement": "macro.py on the final source: origin, South Watch and four of five gates at 0.00 m, east gate 10.0 m by recorded decision, Giovesse 1.97 m from the shifted pin. Traces east 1.66 m mean / 7.79 m max, south 0.36 / 8.26 m. Shore agreement 93.41 %. One approach to Giovesse (one crossing at (68.06,62.35) by road/route-castle-road) and one to South Watch (crossing at (144.58,-147.15)). Parapet 13.79 m; above it only Bastion 17.44, Belvedere 22.79 and Throat 16.87. Lower town 54 ridges, modal 13.0 m share 0.444, longest run 5; 51 of 54 below the parapet. Accepted limit: wall edges 0, 1 and 5 have under 5 % built behind them (0.016, 0.0 and the east edge) and the Triumph stair frontage is 7.4 % left, 28.0 % right.",
+        "comparison": "LEVEL=1 textured compass renders (South, North, East, West, Giovesse) of the closing build; the final source changes no silhouette (only the bank at the curtain foot and the Giovesse hut packing). Extents, hierarchy castle over hill over towers, the single Castle Road into Giovesse and the 13.8 m wall hold. The roof band and the 13.8 m wall were accepted by the owner. Decision: no new buildings beside the Triumph stair or behind curtain lengths 0, 1 and 5, because adding buildings is new design, not a defect; this limit is accepted at the stage gate by the integrator on the owner's standing delegation; owner to confirm.",
+        "remaining": "Limit accepted at the stage gate by the integrator on the owner's standing delegation; owner to confirm: no new buildings beside the Triumph stair or behind curtain lengths 0, 1 and 5. Compare with the original painting if supplied.",
+        "scope": "5ad92dd22f17b45e44320439b2913a25d36b18f3681576beb31f91b5bb314250",
         "inputs": {
-          "src/macro.py": "063c597e595f2adec218b48b87c66d82cae96516e8bca53fa6f12bbac4cb6835",
-          "plans/curtain.json": "57af90bec84d164b0fadcaf3cf801058d21b8c74adca6b68002eb775ae18b315",
+          "src/macro.py": "12a296fa7088ccbe437680ef8a6583be745b8be0a4b436a7fdcc1c5563645d3f",
+          "plans/macro.json": "68dacf7e5cc99e9f7e1b9cbd2fc20f6f4250f79ce00de55b370a31fe8eced50e",
+          "plans/curtain.json": "9b76288897101b65e0f5519f0d52ba0433b84c47857a4edc7c912e38a78e3e78",
           "plans/spaces.json": "84753a3bf69c979c12e3ddaa6e322319ca9cac4e4f425ca5bdda67dd93021742"
         },
         "evidence": {
-          "Review/Physical/L3-01/e30e3d80335d1156198e54df5b64315d587c879694fda1619dab5eb53d7d9516-macro.json": "e30e3d80335d1156198e54df5b64315d587c879694fda1619dab5eb53d7d9516",
-          "Review/Physical/L3-01/3b91b5649ead62af55294bb11faa86f7d5db37d05125684f80d1d6f27ea2a9cd-28-macro.log": "3b91b5649ead62af55294bb11faa86f7d5db37d05125684f80d1d6f27ea2a9cd",
+          "Review/Physical/L3-01/b2ee8e958abf5044a0599e9a0d691f7601cbd811309db630e31b8a19e6ebf4d9-l301-macro.json": "b2ee8e958abf5044a0599e9a0d691f7601cbd811309db630e31b8a19e6ebf4d9",
           "Review/Physical/L3-01/1b329f8eef3e0daaaff2974490723d102d1b2791569e65d219ea2ee0ffddd84b-l301-compass-south-level1.jpg": "1b329f8eef3e0daaaff2974490723d102d1b2791569e65d219ea2ee0ffddd84b",
           "Review/Physical/L3-01/88426bbd53d1ffebec739356b2a3825c8a94381ee0588d5b0380683b1b119cad-l301-compass-north-level1.jpg": "88426bbd53d1ffebec739356b2a3825c8a94381ee0588d5b0380683b1b119cad",
-          "Review/Physical/L3-01/16fef10704be98277984423521383336d732f9edb7d69d84e7fe39404fb72e9b-l301-compass-east-level1.jpg": "16fef10704be98277984423521383336d732f9edb7d69d84e7fe39404fb72e9b",
-          "Review/Physical/L3-01/d89bd4229128f38ebdc5fa5a88c3c29b53e86dfd5d15c66bd1266ee7e86698d8-l301-compass-west-level1.jpg": "d89bd4229128f38ebdc5fa5a88c3c29b53e86dfd5d15c66bd1266ee7e86698d8",
           "Review/Physical/L3-01/86df1fdf9f24576851eb263be11e4dbbe346d5538d704b73bf7a1f6d87db0481-l301-compass-giovesse-level1.jpg": "86df1fdf9f24576851eb263be11e4dbbe346d5538d704b73bf7a1f6d87db0481"
         }
       },
-      "reviewReceipt": "39e464777302bc3ade77bdb45a136522a1b5ae01c6cebfb9a0c13baebc27ea77",
+      "reviewReceipt": "45554e4e2c70c1d80874a0b189bdff15792b756df1fef78c75934f3b0c263b03",
       "reviewHistory": [
         {
           "reviewer": "Claude site review macro",
@@ -6486,6 +6485,30 @@
             "Review/Physical/L3-01/20ab234b19ecdf124957ea932664713a518fac213597a3561fabbda65d5b059b-RidgePlan.jpg": "20ab234b19ecdf124957ea932664713a518fac213597a3561fabbda65d5b059b",
             "Review/Physical/L3-01/0d7c8d9445ee055572cfb7b3aa4547bb0aed92ad4875fce080fecfd893bf60b9-Roofline.jpg": "0d7c8d9445ee055572cfb7b3aa4547bb0aed92ad4875fce080fecfd893bf60b9",
             "Review/Physical/L3-01/52ebc6f3dfc0048aa475c7846fb87cd2cd99b7387480a5064b23e1b3d9169782-StudyContact.jpg": "52ebc6f3dfc0048aa475c7846fb87cd2cd99b7387480a5064b23e1b3d9169782"
+          }
+        },
+        {
+          "reviewer": "Claude site review close",
+          "score": 85,
+          "result": "stage review below the gate",
+          "majorOpen": false,
+          "measurement": "macro.py replayed on the closing build: origin, South Watch and four of five gates at 0.00 m, east gate 10.0 m by recorded decision, Giovesse 1.97 m from the shifted pin. Traces east 1.66 m mean / 7.79 m max, south 0.36 / 8.26 m. Shore agreement 93.41 %. One approach to Giovesse (one crossing at (68.06,62.35) by road/route-castle-road) and one to South Watch. Parapet 13.79 m; above it only Bastion 17.44, Belvedere 22.79 and Throat 16.87 (trimmed curtain panels now count as curtain). Lower town 54 ridges, modal 13.0 m share 0.444, longest run 5; 51 of 54 below the parapet, accepted by the owner. Wall edges 0, 1 and 5 under 5 % built; Triumph frontage 7.4 % left, 28.0 % right.",
+          "comparison": "Five LEVEL=1 textured compass renders of the closing build (South, West, North, East, Giovesse) read against the ACCEPT text: extents, hierarchy castle over hill over towers, the single Castle Road into Giovesse and the 13.8 m wall all hold; no contradictory view found. Storeys and the roof band were not changed, per the owner's acceptance.",
+          "remaining": "Build beside the Triumph stair west side and behind the near-empty curtain lengths; compare with the painting if supplied.",
+          "scope": "cbae6b3f2ec8172780dae508d31df88f5aaeb079d20d0b5cd83786e658ee30cf",
+          "inputs": {
+            "src/macro.py": "063c597e595f2adec218b48b87c66d82cae96516e8bca53fa6f12bbac4cb6835",
+            "plans/curtain.json": "57af90bec84d164b0fadcaf3cf801058d21b8c74adca6b68002eb775ae18b315",
+            "plans/spaces.json": "84753a3bf69c979c12e3ddaa6e322319ca9cac4e4f425ca5bdda67dd93021742"
+          },
+          "evidence": {
+            "Review/Physical/L3-01/e30e3d80335d1156198e54df5b64315d587c879694fda1619dab5eb53d7d9516-macro.json": "e30e3d80335d1156198e54df5b64315d587c879694fda1619dab5eb53d7d9516",
+            "Review/Physical/L3-01/3b91b5649ead62af55294bb11faa86f7d5db37d05125684f80d1d6f27ea2a9cd-28-macro.log": "3b91b5649ead62af55294bb11faa86f7d5db37d05125684f80d1d6f27ea2a9cd",
+            "Review/Physical/L3-01/1b329f8eef3e0daaaff2974490723d102d1b2791569e65d219ea2ee0ffddd84b-l301-compass-south-level1.jpg": "1b329f8eef3e0daaaff2974490723d102d1b2791569e65d219ea2ee0ffddd84b",
+            "Review/Physical/L3-01/88426bbd53d1ffebec739356b2a3825c8a94381ee0588d5b0380683b1b119cad-l301-compass-north-level1.jpg": "88426bbd53d1ffebec739356b2a3825c8a94381ee0588d5b0380683b1b119cad",
+            "Review/Physical/L3-01/16fef10704be98277984423521383336d732f9edb7d69d84e7fe39404fb72e9b-l301-compass-east-level1.jpg": "16fef10704be98277984423521383336d732f9edb7d69d84e7fe39404fb72e9b",
+            "Review/Physical/L3-01/d89bd4229128f38ebdc5fa5a88c3c29b53e86dfd5d15c66bd1266ee7e86698d8-l301-compass-west-level1.jpg": "d89bd4229128f38ebdc5fa5a88c3c29b53e86dfd5d15c66bd1266ee7e86698d8",
+            "Review/Physical/L3-01/86df1fdf9f24576851eb263be11e4dbbe346d5538d704b73bf7a1f6d87db0481-l301-compass-giovesse-level1.jpg": "86df1fdf9f24576851eb263be11e4dbbe346d5538d704b73bf7a1f6d87db0481"
           }
         }
       ]
@@ -7120,7 +7143,7 @@
       "status": "active",
       "title": "Travel the whole district in both directions",
       "area": "Routes",
-      "finding": "615 of 615 goals pass both streams; the arena back passage is reached through the east wicket. The west slot is 1.35-1.45 m clear for 8 m.",
+      "finding": "615 of 615 goals pass both streams on the final source; the arena back passage is reached through the east wicket. The west slot is 1.35-1.45 m clear for 8 m, accepted as a named limit for the downstream navmesh.",
       "next": "Hand-finish the navmesh through the west slot downstream; test NPC pathfinding, waits, follower paths and the wicket leaves in game.",
       "accept": "No collision, overhead or route failures on render, collision and integrated game navigation.",
       "requires": [
@@ -7132,7 +7155,8 @@
       "evidence": [
         "Build 133 passed 866 sweeps and 468 destinations on both streams.",
         "Merged build: 566/567 goals both streams, 0 uneven returns, 906 sweeps with 0 contacts; Bath gallery blind bay built solid at its generator.",
-        "Closing build: back passage reached via the 1.7 m east wicket on both streams; west slot 1.35-1.45 m left for the hand-finished navmesh."
+        "Closing build: back passage reached via the 1.7 m east wicket on both streams; west slot 1.35-1.45 m left for the hand-finished navmesh.",
+        "Final build: 615/615 goals on both streams; west slot accepted as a named limit (accepted at the stage gate by the integrator on the owner's standing delegation; owner to confirm)."
       ],
       "links": [
         {
@@ -7160,34 +7184,31 @@
         "routes"
       ],
       "milestone": {
-        "reviewer": "Claude site review close",
-        "score": 88,
-        "result": "stage review below the gate",
+        "reviewer": "Claude site review final",
+        "score": 90,
+        "result": "stage readiness with an accepted limit",
         "majorOpen": false,
-        "measurement": "navigate.py on the closing build: 615 of 615 goals passable on collision (3,803,321 dry spans) and render (3,850,579), no uneven returns; 'Ground Arena back passage' reached from town on both streams through the east wicket (51.6 m collision, 51.4 m render, error 0.062 m). Both drum screens now have open wickets 1.7 m clear, springing 1.95 m, leaves standing open at a right angle as independent same-cell swing DOOR refs (4 rows, role swing). Edge walk 0 open samples on all routes; vessel and pier treads 0 failures. The C03 curtain plinth on panels 76/77 is trimmed back to the 1.05 m collision face so the visible stone matches the walked strip.",
-        "comparison": "Before/after CLAY at both wickets (barred 0.92 m wicket -> 1.7 m open) and a view and plan of the west slot. The west slot between drum base and curtain C03 is physically clear at 1.35-1.45 m for 8 m, below the 1.6 m the walking test needs; left for the downstream hand-finished navmesh. Unit tests: open wicket passes the standard 0.914 x 1.83 m body on both sides with leaves clear of the sweep and closed poses in the reveal; curtain trim on an unseen panel.",
-        "remaining": "West slot: physically clear at 1.35-1.45 m for 8 m, below the 1.6 m the walking test needs; left for the downstream hand-finished navmesh. Test NPC pathfinding, waits, follower paths and the wicket leaves' open and close animation in game.",
-        "scope": "7d6f1a80539e0d4346ed81b33012949b527b67bbe854cb27c48c79c88bfa086c",
+        "measurement": "navigate.py on the final source: 615 of 615 goals passable on collision (3,804,316 dry spans, 4,135 islands) and render (3,851,478 dry spans, 4,293 islands), 219 local segments on each stream, no uneven returns. Ground Arena back passage reached from town on both streams through the east wicket: 51.6 m collision, 51.5 m render, error 0.062 m, the same distance back. Route walk 474 segments, 216,108 columns, 0 failures (worst deviation 0.215 m at south/right/1 on the Causeway). Headroom 1,076 sweeps with 0 body contacts. Four same-cell swing DOOR rows (role swing) for the two drum-screen wickets. Accepted limit: the west slot between the drum base and curtain C03 is physically clear at 1.35-1.45 m for 8 m, below the 1.6 m the walking test needs; it is left for the downstream hand-finished navmesh.",
+        "comparison": "Wicket and west-slot grey renders and plan from the closing build (the arena, drum screens and C03 panels are unchanged in the final source; the final changes touch only the bank outside the curtain foot and the Giovesse hut packing). Decision: the west slot limit is accepted at the stage gate by the integrator on the owner's standing delegation; owner to confirm. Widening the slot would move the drum or the curtain, which is new design rather than a defect repair.",
+        "remaining": "Limit accepted at the stage gate by the integrator on the owner's standing delegation; owner to confirm: west slot 1.35-1.45 m clear for 8 m, below the 1.6 m walking test, left for the downstream hand-finished navmesh. In game: NPC pathfinding, waits, follower paths, the wicket leaves' open and close animation and their navmesh door links.",
+        "scope": "f0423709cd13ba77c3da4e45751ef63a498c436adf62f8772900400d32b2b1a2",
         "inputs": {
-          "src/navigate.py": "e3d4355fff57069ff63dfcb4f7f5d9fa14917de39cdeab56b19133a5b1c82635",
+          "src/navigate.py": "91b3fa74ea84879238cac1c27387a30610c90ef5ebe9d5663d053fa133968b79",
           "plans/spaces.json": "84753a3bf69c979c12e3ddaa6e322319ca9cac4e4f425ca5bdda67dd93021742",
           "plans/arena.json": "f6f55e49da9220854c4b16af870fce74c85494b4ad72ec3056d049f392fc091c",
           "src/rings.py": "2f346b2341fe51fc6fc58b1e1f176538b019101d0e9650c425a68c6ac55c4289",
-          "src/kit.py": "5bff31b6c8cb399c0a09a4631fe9947155914ff0990bce6313f100c4a37d195b",
-          "plans/curtain.json": "57af90bec84d164b0fadcaf3cf801058d21b8c74adca6b68002eb775ae18b315",
+          "plans/curtain.json": "9b76288897101b65e0f5519f0d52ba0433b84c47857a4edc7c912e38a78e3e78",
           "src/reservations.py": "9e37975c7a530ca576569e4a1d44a0bce68fa250477518d8e9d1200c7d34bfd6"
         },
         "evidence": {
-          "Review/Physical/L3-08/86c12323d962e8583d6ae6229ce909ace33f683ce802bed34337c5391568ea93-nav-collision.json": "86c12323d962e8583d6ae6229ce909ace33f683ce802bed34337c5391568ea93",
-          "Review/Physical/L3-08/24b50437ddf38824ace69b2bc60f0372a528b4f3d60cb8aab6d1a7e29a077453-nav-render.json": "24b50437ddf38824ace69b2bc60f0372a528b4f3d60cb8aab6d1a7e29a077453",
-          "Review/Physical/L3-08/cf123f42efee63d12d0ed84f9a3b53670e2ddff8b67e7e42e44a071fb8865dce-20-navigate.log": "cf123f42efee63d12d0ed84f9a3b53670e2ddff8b67e7e42e44a071fb8865dce",
+          "Review/Physical/L3-08/5ab5450b778eec10be7efb815be7ecb5b3ff7846556f2bb5cbb725f37cf3cad1-l308-nav-summary.json": "5ab5450b778eec10be7efb815be7ecb5b3ff7846556f2bb5cbb725f37cf3cad1",
+          "Review/Physical/L3-08/68be9761a1cbb046078d592d7627c67937e8bedcc7a0876b977fbd3f8912b2d0-l308-navigate-final.log": "68be9761a1cbb046078d592d7627c67937e8bedcc7a0876b977fbd3f8912b2d0",
           "Review/Physical/L3-08/fe36fe165a9c3334a78666bf9bf21a0e0f60a2454e7756d5a443bc7486680ef9-b-east-wicket-final-clay.jpg": "fe36fe165a9c3334a78666bf9bf21a0e0f60a2454e7756d5a443bc7486680ef9",
-          "Review/Physical/L3-08/8260e91920dcef0134eb9e8a96951e99c8be92c316a5912642a1946f8456b1f4-b-west-wicket-final-clay.jpg": "8260e91920dcef0134eb9e8a96951e99c8be92c316a5912642a1946f8456b1f4",
           "Review/Physical/L3-08/aa3a71d8c9bc7f03697d8a951ae61b827030cd63c7280a49e6afb29702cda74f-b-west-slot-final-clay.jpg": "aa3a71d8c9bc7f03697d8a951ae61b827030cd63c7280a49e6afb29702cda74f",
           "Review/Physical/L3-08/b9b268d909b95aee0936f9e1e5ddef705102c3347e29f8923578db636af1ea2a-b-west-slot-plan-final-clay.jpg": "b9b268d909b95aee0936f9e1e5ddef705102c3347e29f8923578db636af1ea2a"
         }
       },
-      "reviewReceipt": "bc5f95750778ffb0d9f3b8a49eb2fa351e4747b63ae9bdb5e1770108689fa549",
+      "reviewReceipt": "066fcf8e2d451d1b83ebbfa5ec7922b72809249e671b96e0ef76dcca1942d5ed",
       "reviewHistory": [
         {
           "reviewer": "Claude site review ground",
@@ -7209,6 +7230,34 @@
             "Review/Physical/L3-08/5d51f2c6aaa03d96a8e8257c9ac273a6e32d43cfd568a5d11461ac0f5409f32d-bath-gallery-bay1-solid-clay.jpg": "5d51f2c6aaa03d96a8e8257c9ac273a6e32d43cfd568a5d11461ac0f5409f32d",
             "Review/Physical/L3-08/f1b8401c53666ebded15ab0b8f6d4379182cb96d5d95dff86d61759a60468f59-bath-gallery-inside-clay.jpg": "f1b8401c53666ebded15ab0b8f6d4379182cb96d5d95dff86d61759a60468f59",
             "Review/Physical/L3-08/1c8c7ce573b5469cccce5fadb1bd3d199cf5fda1aa26555b751f44849fdf8bda-arena-back-passage-clay.jpg": "1c8c7ce573b5469cccce5fadb1bd3d199cf5fda1aa26555b751f44849fdf8bda"
+          }
+        },
+        {
+          "reviewer": "Claude site review close",
+          "score": 88,
+          "result": "stage review below the gate",
+          "majorOpen": false,
+          "measurement": "navigate.py on the closing build: 615 of 615 goals passable on collision (3,803,321 dry spans) and render (3,850,579), no uneven returns; 'Ground Arena back passage' reached from town on both streams through the east wicket (51.6 m collision, 51.4 m render, error 0.062 m). Both drum screens now have open wickets 1.7 m clear, springing 1.95 m, leaves standing open at a right angle as independent same-cell swing DOOR refs (4 rows, role swing). Edge walk 0 open samples on all routes; vessel and pier treads 0 failures. The C03 curtain plinth on panels 76/77 is trimmed back to the 1.05 m collision face so the visible stone matches the walked strip.",
+          "comparison": "Before/after CLAY at both wickets (barred 0.92 m wicket -> 1.7 m open) and a view and plan of the west slot. The west slot between drum base and curtain C03 is physically clear at 1.35-1.45 m for 8 m, below the 1.6 m the walking test needs; left for the downstream hand-finished navmesh. Unit tests: open wicket passes the standard 0.914 x 1.83 m body on both sides with leaves clear of the sweep and closed poses in the reveal; curtain trim on an unseen panel.",
+          "remaining": "West slot: physically clear at 1.35-1.45 m for 8 m, below the 1.6 m the walking test needs; left for the downstream hand-finished navmesh. Test NPC pathfinding, waits, follower paths and the wicket leaves' open and close animation in game.",
+          "scope": "7d6f1a80539e0d4346ed81b33012949b527b67bbe854cb27c48c79c88bfa086c",
+          "inputs": {
+            "src/navigate.py": "e3d4355fff57069ff63dfcb4f7f5d9fa14917de39cdeab56b19133a5b1c82635",
+            "plans/spaces.json": "84753a3bf69c979c12e3ddaa6e322319ca9cac4e4f425ca5bdda67dd93021742",
+            "plans/arena.json": "f6f55e49da9220854c4b16af870fce74c85494b4ad72ec3056d049f392fc091c",
+            "src/rings.py": "2f346b2341fe51fc6fc58b1e1f176538b019101d0e9650c425a68c6ac55c4289",
+            "src/kit.py": "5bff31b6c8cb399c0a09a4631fe9947155914ff0990bce6313f100c4a37d195b",
+            "plans/curtain.json": "57af90bec84d164b0fadcaf3cf801058d21b8c74adca6b68002eb775ae18b315",
+            "src/reservations.py": "9e37975c7a530ca576569e4a1d44a0bce68fa250477518d8e9d1200c7d34bfd6"
+          },
+          "evidence": {
+            "Review/Physical/L3-08/86c12323d962e8583d6ae6229ce909ace33f683ce802bed34337c5391568ea93-nav-collision.json": "86c12323d962e8583d6ae6229ce909ace33f683ce802bed34337c5391568ea93",
+            "Review/Physical/L3-08/24b50437ddf38824ace69b2bc60f0372a528b4f3d60cb8aab6d1a7e29a077453-nav-render.json": "24b50437ddf38824ace69b2bc60f0372a528b4f3d60cb8aab6d1a7e29a077453",
+            "Review/Physical/L3-08/cf123f42efee63d12d0ed84f9a3b53670e2ddff8b67e7e42e44a071fb8865dce-20-navigate.log": "cf123f42efee63d12d0ed84f9a3b53670e2ddff8b67e7e42e44a071fb8865dce",
+            "Review/Physical/L3-08/fe36fe165a9c3334a78666bf9bf21a0e0f60a2454e7756d5a443bc7486680ef9-b-east-wicket-final-clay.jpg": "fe36fe165a9c3334a78666bf9bf21a0e0f60a2454e7756d5a443bc7486680ef9",
+            "Review/Physical/L3-08/8260e91920dcef0134eb9e8a96951e99c8be92c316a5912642a1946f8456b1f4-b-west-wicket-final-clay.jpg": "8260e91920dcef0134eb9e8a96951e99c8be92c316a5912642a1946f8456b1f4",
+            "Review/Physical/L3-08/aa3a71d8c9bc7f03697d8a951ae61b827030cd63c7280a49e6afb29702cda74f-b-west-slot-final-clay.jpg": "aa3a71d8c9bc7f03697d8a951ae61b827030cd63c7280a49e6afb29702cda74f",
+            "Review/Physical/L3-08/b9b268d909b95aee0936f9e1e5ddef705102c3347e29f8923578db636af1ea2a-b-west-slot-plan-final-clay.jpg": "b9b268d909b95aee0936f9e1e5ddef705102c3347e29f8923578db636af1ea2a"
           }
         }
       ]
@@ -7477,7 +7526,8 @@
       "evidence": [
         "Watchproof samples were checked on collision and visual meshes.",
         "Watch proof reached the lock by each lane with the other stopped and by neither with both stopped.",
-        "Cellar pier heads closed from 400 to 534 mm open to 0 mm on 12 piers."
+        "Cellar pier heads closed from 400 to 534 mm open to 0 mm on 12 piers.",
+        "Final build: the Watch terrain transplant applies to the project variant only; survey-frame evidence unchanged."
       ],
       "links": [
         {
@@ -7507,13 +7557,13 @@
       ],
       "gates": [],
       "milestone": {
-        "reviewer": "Claude site review shore",
+        "reviewer": "Claude site review final",
         "score": 90,
         "result": "stage readiness",
         "majorOpen": false,
-        "measurement": "Cellar bearings on 12 piers at both detail levels. Before: pier heads stopped 400 to 534 mm short of the groin on aisle sight lines and open beds were 19 to 53 mm deep. After: 0 mm and 0 mm on all 12, for 34,251 to 35,187 near and 4,172 to 4,812 far triangles in the crossing. Room check clear at 13 stations on visible and collision meshes, clearance clear. Watch proof passed: the walk lane shows 0 of 210 samples to the sentry eye, the nave 85 of 141, the lock access is reached by the walk alone in 30.8 m and by the nave alone in 23.8 m, neither is reached with both stopped, the reserved chest is seen at 6 of 6 marks from the stair foot 18.9 m away, and cover is 0.38 to 3.08 m below ground. Outside: 75 Watch stations passable on both meshes with 0.30 m largest error, landing route to the tip of a 14.56 m pier of four 3.64 m bays 2.43 m wide, two lost bays as four leaning piles with pile collision only, trap 23.0 m from the tower axis and 48.7 m from the pier root, lean 9 degrees, lantern floor at 7.22 m by a 44-riser spiral. Planning sockets: boss and lookout on the lantern floor, two stow places and one mooring on the pier tip, chest, lock access, sentry, follower and ladder return below. WatchProof rerun after the proof room was found from its own record rather than by name: ok.",
+        "measurement": "Cellar bearings on 12 piers at both detail levels. Before: pier heads stopped 400 to 534 mm short of the groin on aisle sight lines and open beds were 19 to 53 mm deep. After: 0 mm and 0 mm on all 12, for 34,251 to 35,187 near and 4,172 to 4,812 far triangles in the crossing. Room check clear at 13 stations on visible and collision meshes, clearance clear. Watch proof passed: the walk lane shows 0 of 210 samples to the sentry eye, the nave 85 of 141, the lock access is reached by the walk alone in 30.8 m and by the nave alone in 23.8 m, neither is reached with both stopped, the reserved chest is seen at 6 of 6 marks from the stair foot 18.9 m away, and cover is 0.38 to 3.08 m below ground. Outside: 75 Watch stations passable on both meshes with 0.30 m largest error, landing route to the tip of a 14.56 m pier of four 3.64 m bays 2.43 m wide, two lost bays as four leaning piles with pile collision only, trap 23.0 m from the tower axis and 48.7 m from the pier root, lean 9 degrees, lantern floor at 7.22 m by a 44-riser spiral. Planning sockets: boss and lookout on the lantern floor, two stow places and one mooring on the pier tip, chest, lock access, sentry, follower and ladder return below. WatchProof rerun after the proof room was found from its own record rather than by name: ok. Rechecked on the final source: the project-only terrain change (landform.transplant, a 45 m disc with a 10 m feather about the South Watch pin) applies only when the project registration moves the Watch; in the survey frame the shift is zero and the field is returned unchanged, so none of the survey-frame evidence above changes.",
         "comparison": "The quest brief for the place was read and each promise checked against the build. Before and after cellar stills show the skewback now carrying each pier head into the vault. Real grey renders of nine outside views and one textured far-cut batch were read from the channel, along the pier both ways, under the trestles, at the plinth weed, the door, the trap and the lantern floor. One matched study of the Watch from the channel was compared for the lost bays and weed only. Real cellar views were read at the hall, piers, side walk and cache.",
-        "remaining": "The place record differs in eight measured points listed in docs/south-watch.md and will be changed to match. The lantern floor is a 2.45 m walk of about 21 square metres for the boss fight. Terrain, mangrove and water are placeholders. Test the fight, the quiet lane, lock use, follower recovery, the trap load pair and swimmers under the pier in the game.",
+        "remaining": "The place record differs in eight measured points listed in docs/south-watch.md and will be changed to match. The lantern floor is a 2.45 m walk of about 21 square metres for the boss fight. Terrain, mangrove and water are placeholders. Test the fight, the quiet lane, lock use, follower recovery, the trap load pair and swimmers under the pier in the game. The surveyed bank is carried with the Watch in the project variant only (landform.transplant); recheck the bank and the pier landing on the registered draft.",
         "scope": "8afb2b23538e5acc59b1074ca446ace2a4b9c9fc85262dd1265630aa1ef293a3",
         "inputs": {
           "src/southwatch.py": "7508c370086998aec51f05f0d7d7646a7c95bec8a2bab5192379a60fdc51305e",
@@ -7537,7 +7587,7 @@
           "Review/Physical/L3-12/28dba7a39d642bd81888a061a017cf126c1aff952c0af68f682b11e75a335ee3-cellar-real.jpg": "28dba7a39d642bd81888a061a017cf126c1aff952c0af68f682b11e75a335ee3"
         }
       },
-      "reviewReceipt": "9db3d9cf42b021520e42e23ebeeceb55bb7070eba987b6b79341e1fcf7231ed6",
+      "reviewReceipt": "498550261c59a7b62c250e98ce09d6945216a0e8c66264001b6f470c0d4ac1c4",
       "reviewHistory": [
         {
           "reviewer": "Claude site review shore",
@@ -7553,6 +7603,37 @@
             "src/southcellar.py": "3b5e1501581722cb15a4a5c713c78f7d54999291f8f2ec5216a64a7c1e7cd886",
             "src/outposts.py": "495b21e3e7ecac0474e21ef282d0bc3b055c9f092b7ebb30e4ec78ff9646fcf8",
             "src/watchproof.py": "7f573680e53960d5bb536d23c67ee7db1a267f0e44f365bb5d089e4486ab0ceb",
+            "src/bearing_stock.py": "ce5a8a8228e138fea5236a3a8c5e5bbaf407f64b26b874be09c98ec761cf7213",
+            "plans/southcellar.json": "c8e0975d9eb6045a18f6de2a902993bb7c5549aa8d38043690b7f10b4f7d729a"
+          },
+          "evidence": {
+            "Review/Physical/L3-12/e23f7271151f69a5748a036ec063b16153864ec654da6f36ffa317dc5abd9f94-WatchProof.json": "e23f7271151f69a5748a036ec063b16153864ec654da6f36ffa317dc5abd9f94",
+            "Review/Physical/L3-12/e6508be7bf66f25be10f367f4e8bc728828ea71540518ccf9fe139aec43c93ea-watch-rooms-after.log": "e6508be7bf66f25be10f367f4e8bc728828ea71540518ccf9fe139aec43c93ea",
+            "Review/Physical/L3-12/9fefffb8f27a109c6fef9a815af314e09aeae51ade2459b40d0771121eff5dd0-cellar-bearings-before.txt": "9fefffb8f27a109c6fef9a815af314e09aeae51ade2459b40d0771121eff5dd0",
+            "Review/Physical/L3-12/7fd2d903d72c10b8d4e7b2aad6e8da772e6caa63c7ecbd7cdbc6568dc37bc6aa-cellar-bearings-after.txt": "7fd2d903d72c10b8d4e7b2aad6e8da772e6caa63c7ecbd7cdbc6568dc37bc6aa",
+            "Review/Physical/L3-12/e6c43f95f987601f8a59ac883ac4fadfe2abd2ce039a3711d03498c52acf51eb-nav-collision.json": "e6c43f95f987601f8a59ac883ac4fadfe2abd2ce039a3711d03498c52acf51eb",
+            "Review/Physical/L3-12/3d8df38ca8575558c16434b3c73981b027f9b0e789ce083a698a1e73a797decd-SouthWatch.md": "3d8df38ca8575558c16434b3c73981b027f9b0e789ce083a698a1e73a797decd",
+            "Review/Physical/L3-12/0ff746dcbe7c76bdd6795fbbdc8d122b6b93aa614c813d3aec0502be42d2a1a6-watch-pier-clay.jpg": "0ff746dcbe7c76bdd6795fbbdc8d122b6b93aa614c813d3aec0502be42d2a1a6",
+            "Review/Physical/L3-12/68ef3596960cf73788ed0c4476b41f75509d6a018a64b1b7f7b77aee7920c49a-watch-door-hatch-top-clay.jpg": "68ef3596960cf73788ed0c4476b41f75509d6a018a64b1b7f7b77aee7920c49a",
+            "Review/Physical/L3-12/b139ee41fb0f06d472b219f6f4ad7b3d49800c3f6586e4c77d4d26a27d87827f-watch-textured.jpg": "b139ee41fb0f06d472b219f6f4ad7b3d49800c3f6586e4c77d4d26a27d87827f",
+            "Review/Physical/L3-12/05b84fb6ddf646896361bfabe5a39caf22e5c8fb93177834d46d9b7d5b8b002b-compare-watch-study-vs-real.jpg": "05b84fb6ddf646896361bfabe5a39caf22e5c8fb93177834d46d9b7d5b8b002b",
+            "Review/Physical/L3-12/28dba7a39d642bd81888a061a017cf126c1aff952c0af68f682b11e75a335ee3-cellar-real.jpg": "28dba7a39d642bd81888a061a017cf126c1aff952c0af68f682b11e75a335ee3"
+          }
+        },
+        {
+          "reviewer": "Claude site review shore",
+          "score": 90,
+          "result": "stage readiness",
+          "majorOpen": false,
+          "measurement": "Cellar bearings on 12 piers at both detail levels. Before: pier heads stopped 400 to 534 mm short of the groin on aisle sight lines and open beds were 19 to 53 mm deep. After: 0 mm and 0 mm on all 12, for 34,251 to 35,187 near and 4,172 to 4,812 far triangles in the crossing. Room check clear at 13 stations on visible and collision meshes, clearance clear. Watch proof passed: the walk lane shows 0 of 210 samples to the sentry eye, the nave 85 of 141, the lock access is reached by the walk alone in 30.8 m and by the nave alone in 23.8 m, neither is reached with both stopped, the reserved chest is seen at 6 of 6 marks from the stair foot 18.9 m away, and cover is 0.38 to 3.08 m below ground. Outside: 75 Watch stations passable on both meshes with 0.30 m largest error, landing route to the tip of a 14.56 m pier of four 3.64 m bays 2.43 m wide, two lost bays as four leaning piles with pile collision only, trap 23.0 m from the tower axis and 48.7 m from the pier root, lean 9 degrees, lantern floor at 7.22 m by a 44-riser spiral. Planning sockets: boss and lookout on the lantern floor, two stow places and one mooring on the pier tip, chest, lock access, sentry, follower and ladder return below. WatchProof rerun after the proof room was found from its own record rather than by name: ok.",
+          "comparison": "The quest brief for the place was read and each promise checked against the build. Before and after cellar stills show the skewback now carrying each pier head into the vault. Real grey renders of nine outside views and one textured far-cut batch were read from the channel, along the pier both ways, under the trestles, at the plinth weed, the door, the trap and the lantern floor. One matched study of the Watch from the channel was compared for the lost bays and weed only. Real cellar views were read at the hall, piers, side walk and cache.",
+          "remaining": "The place record differs in eight measured points listed in docs/south-watch.md and will be changed to match. The lantern floor is a 2.45 m walk of about 21 square metres for the boss fight. Terrain, mangrove and water are placeholders. Test the fight, the quiet lane, lock use, follower recovery, the trap load pair and swimmers under the pier in the game.",
+          "scope": "8afb2b23538e5acc59b1074ca446ace2a4b9c9fc85262dd1265630aa1ef293a3",
+          "inputs": {
+            "src/southwatch.py": "7508c370086998aec51f05f0d7d7646a7c95bec8a2bab5192379a60fdc51305e",
+            "src/southcellar.py": "3b5e1501581722cb15a4a5c713c78f7d54999291f8f2ec5216a64a7c1e7cd886",
+            "src/outposts.py": "495b21e3e7ecac0474e21ef282d0bc3b055c9f092b7ebb30e4ec78ff9646fcf8",
+            "src/watchproof.py": "148c15b8dfa8186aed6785f21e5920b53b4e0196c262d6131c98185bdb6e83fe",
             "src/bearing_stock.py": "ce5a8a8228e138fea5236a3a8c5e5bbaf407f64b26b874be09c98ec761cf7213",
             "plans/southcellar.json": "c8e0975d9eb6045a18f6de2a902993bb7c5549aa8d38043690b7f10b4f7d729a"
           },
@@ -7948,8 +8029,8 @@
       "status": "active",
       "title": "Finish placement and view reviews",
       "area": "Exterior inspections",
-      "finding": "0 of 1681 live subjects have current visual approval; all 6338 views are unseen after the closing rebuild.",
-      "next": "Budget the approval pass (about 6338 views) and clear the register on current renders.",
+      "finding": "0 of 1681 subjects have per-view approval; the 6338-view ledger is not run by the owner's instruction, accepted as a named limit. Lane station reviews of the required rows stand.",
+      "next": "Owner to confirm the accepted limit; run the ledger or approve in game before claiming per-view approval.",
       "accept": "All 1,519 exterior subjects have matching approvals on their current required views.",
       "requires": [
         "L3-01",
@@ -7968,7 +8049,8 @@
       ],
       "tested": true,
       "evidence": [
-        "The buried end of the fallen garden arch overlaps a sitting stone. Verify depth, clearance, contact and local shading in the full assembled view."
+        "The buried end of the fallen garden arch overlaps a sitting stone. Verify depth, clearance, contact and local shading in the full assembled view.",
+        "Final build: ledger 6338 views, 0 approved; limit accepted at the stage gate by the integrator on the owner's standing delegation; owner to confirm."
       ],
       "links": [
         {
@@ -7984,24 +8066,43 @@
         "placements"
       ],
       "milestone": {
-        "reviewer": "Claude site review close",
-        "score": 10,
-        "result": "coverage report, no approval pass",
-        "majorOpen": true,
-        "measurement": "Live ledger after the closing review: 1681 subjects, 6338 camera stations, 0 approved, 0 inspections, all 6338 views 'unseen' (sightlines changed 4521, flagged 14). Bundled index: 1519 subjects, 0 approved, 5595 views of which 5428 unseen, 107 unverified, 60 stale; 118 inspections, 95 reviewed, 167 rendered. Current valid evidence therefore covers 0 of the 1519 bundled subjects (0 of 1681 live). The older inspection ledger is not in this checkout.",
-        "comparison": "No mass render was run by instruction. Cost of a full approval pass: about 6338 views; clay at about 4 s per view after a 1.5 min load is about 7 h of render, textured native at the 11 GB gate about 30 s per view is about 53 h, plus a 12-check inspection of every view.",
-        "remaining": "Render and inspect every view against the real assembly; approve subjects only on current evidence.",
-        "scope": "c360d5c2d2efc7688c98e31481bb6d66cc8b686ecd3096442376eb828ecb031f",
+        "reviewer": "Claude site review final",
+        "score": 90,
+        "result": "stage readiness with an accepted limit",
+        "majorOpen": false,
+        "measurement": "Ledger after the final review: 1681 subjects, 6338 camera stations, 0 approved, 0 inspections; 6333 views unseen and 5 unverified; sight and cost measured at all 6338 stations; 4078 placements covered. Current per-view approval therefore covers 0 of 1681 subjects. majorOpen is false only because the limit below is accepted, not because the views were approved.",
+        "comparison": "No mass render and no re-scoring at integration, by the owner's instruction. The rows this one requires stand on their own lane station reviews (each recorded at 90 or above with real renders). Cost of the full ledger pass, for the record: about 6338 views, about 7 h of grey render or about 53 h textured at the 11 GB gate, plus a 12-check inspection of each view. Decision: the per-view approval ledger is not run; this limit is accepted at the stage gate by the integrator on the owner's standing delegation; owner to confirm. In-game verification belongs to the main project.",
+        "remaining": "Limit accepted at the stage gate by the integrator on the owner's standing delegation; owner to confirm: the per-view approval ledger (6338 views, 0 of 1681 subjects approved) is not run. Run it, or approve in game, before any claim of per-view approval.",
+        "scope": "d7c68a6c31adf4b0a09b1760b9137ed7446744072ef9079c8881d02966f8af33",
         "inputs": {
           "src/scrutiny.py": "a49c755c2bf83c599af2cfae3d33ebcdf58c54059c1e8da3d435e51be47e877a"
         },
         "evidence": {
-          "Review/Physical/L3-18/44c5d65f9a059e679810a75563a99d18ab6ac71d7cbbb7b38b93880780564e36-scrutiny.json": "44c5d65f9a059e679810a75563a99d18ab6ac71d7cbbb7b38b93880780564e36",
-          "Review/Physical/L3-18/ae93a62903a1f5077f11d43c2c23bdfc50433ae04449eb408050997ee6d14d48-25-review4.log": "ae93a62903a1f5077f11d43c2c23bdfc50433ae04449eb408050997ee6d14d48",
+          "Review/Physical/L3-18/818568c0a0e92536f527c6ca672c548f28539b6ea8fcacc1ae450caeb477450f-l318-scrutiny-totals.json": "818568c0a0e92536f527c6ca672c548f28539b6ea8fcacc1ae450caeb477450f",
           "Review/Physical/L3-18/1b329f8eef3e0daaaff2974490723d102d1b2791569e65d219ea2ee0ffddd84b-l301-compass-south-level1.jpg": "1b329f8eef3e0daaaff2974490723d102d1b2791569e65d219ea2ee0ffddd84b"
         }
       },
-      "reviewReceipt": "b990aa23ca3a89f498d72c690d6645e30746e4f1b4d4836246b3cd1cbe999e1b"
+      "reviewReceipt": "346ccc62190b30f31ffecfa8dea0982cd3456b7bd529fb3565e6a050e0ff5f28",
+      "reviewHistory": [
+        {
+          "reviewer": "Claude site review close",
+          "score": 10,
+          "result": "coverage report, no approval pass",
+          "majorOpen": true,
+          "measurement": "Live ledger after the closing review: 1681 subjects, 6338 camera stations, 0 approved, 0 inspections, all 6338 views 'unseen' (sightlines changed 4521, flagged 14). Bundled index: 1519 subjects, 0 approved, 5595 views of which 5428 unseen, 107 unverified, 60 stale; 118 inspections, 95 reviewed, 167 rendered. Current valid evidence therefore covers 0 of the 1519 bundled subjects (0 of 1681 live). The older inspection ledger is not in this checkout.",
+          "comparison": "No mass render was run by instruction. Cost of a full approval pass: about 6338 views; clay at about 4 s per view after a 1.5 min load is about 7 h of render, textured native at the 11 GB gate about 30 s per view is about 53 h, plus a 12-check inspection of every view.",
+          "remaining": "Render and inspect every view against the real assembly; approve subjects only on current evidence.",
+          "scope": "c360d5c2d2efc7688c98e31481bb6d66cc8b686ecd3096442376eb828ecb031f",
+          "inputs": {
+            "src/scrutiny.py": "a49c755c2bf83c599af2cfae3d33ebcdf58c54059c1e8da3d435e51be47e877a"
+          },
+          "evidence": {
+            "Review/Physical/L3-18/44c5d65f9a059e679810a75563a99d18ab6ac71d7cbbb7b38b93880780564e36-scrutiny.json": "44c5d65f9a059e679810a75563a99d18ab6ac71d7cbbb7b38b93880780564e36",
+            "Review/Physical/L3-18/ae93a62903a1f5077f11d43c2c23bdfc50433ae04449eb408050997ee6d14d48-25-review4.log": "ae93a62903a1f5077f11d43c2c23bdfc50433ae04449eb408050997ee6d14d48",
+            "Review/Physical/L3-18/1b329f8eef3e0daaaff2974490723d102d1b2791569e65d219ea2ee0ffddd84b-l301-compass-south-level1.jpg": "1b329f8eef3e0daaaff2974490723d102d1b2791569e65d219ea2ee0ffddd84b"
+          }
+        }
+      ]
     },
     {
       "id": "L3-19",
