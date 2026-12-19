@@ -9,14 +9,17 @@ This page records the draft of Gideon that is ready to stage, how to rebuild it 
 
 ## Prerequisites
 
-Linux x86-64 with Python 3.12 in `.venv`, Blender 4.3, ImageMagick 6, Git and g++ with C++17. Put the skyrim-argonia checkout or a link to it at `work/project`. The packing and readback steps need the NIF reader packages in `work/scratch/pkgs`. Object LOD candidates need a NIF writer (`NIF_WRITER`, else the compiled nifly writer). The final build ran on 4 cores and 16 GB of memory.
+Linux x86-64 with Python 3.12 in `.venv`, Blender 4.3, ImageMagick 6, Git and g++ with C++17. Put the skyrim-argonia checkout or a link to it at `work/project`. The project checkout supplies the NIF reader that packing and readback use. Object LOD candidates need a NIF writer (`NIF_WRITER`, else the compiled nifly writer). The final build ran on 4 cores and 16 GB of memory.
 
 ## Commands
 
-Run from the repository root with the virtual environment first on `PATH`. Times are from the final build. Memory is the summed resident size of all Python and Blender processes, sampled every 5 seconds where it was measured.
+The staged draft lives under `work`, which is never committed. A fresh checkout rebuilds it with the rows below in order; `survey` repeats the geometry steps once the maps exist. Run from the repository root with the virtual environment first on `PATH`. Times are from the final build. Memory is the summed resident size of all Python and Blender processes, sampled every 5 seconds where it was measured.
 
 | Step | Command | Time | Peak memory |
 | --- | --- | ---: | ---: |
+| Environment | `python3.12 -m venv .venv && . .venv/bin/activate && python -m pip install -r requirements.txt` | minutes | |
+| Viewer assets | `python tools/city.py assets` | 1 min | |
+| First build | `python tools/city.py build` (2K maps, both mesh levels, placements) | allow an hour | not measured |
 | Survey | `python tools/city.py survey` | 7 min | not measured |
 | Review | `python tools/city.py review` | 19 min | 2.6 GB |
 | Interiors | `python tools/city.py interiors` | 12 min | 4.7 GB |
