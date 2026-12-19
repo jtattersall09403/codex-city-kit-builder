@@ -22,15 +22,17 @@ import numpy as np
 import shapely as sh
 from scipy.ndimage import label,find_objects
 from ground_probe import Terrain,Rays,detect
+from curtain_panel import is_panel
 
 EYES=np.array([[0.,0.,.05],[.85,0.,1.62],[-.85,0.,1.62],[0.,.85,1.62],[0.,-.85,1.62]])
 
 def footprint(layout,site):
-    """Plan of each placed wall panel to both measured faces and of each guard, as rotated rectangles."""
-    size={site['wall']['piece']:(site['wall']['panel'],2*site['wall']['face']),**{k:tuple(v) for k,v in site['guards'].items()}}
+    """Plan of each placed wall panel to both measured faces and of each guard, as rotated rectangles.
+    A guard is a keep-out plan with clearance; where the wall file gives a piece's measured base, that is used."""
+    size={site['wall']['piece']:(site['wall']['panel'],2*site['wall']['face']),**{k:tuple(v) for k,v in {**site['guards'],**site.get('bases',{})}.items()}}
     rects=[]
     for key,x,y,z,a,group,sx,sy,sz in layout:
-        if key.startswith(site['wall']['piece']+'Trim'):key=site['wall']['piece']
+        if is_panel(key,site['wall']['piece']):key=site['wall']['piece']
         if key not in size:continue
         w,d=size[key];c,s=math.cos(a),math.sin(a)
         rects.append(sh.Polygon([(x+u*c-v*s,y+u*s+v*c) for u,v in [(-w*sx/2,-d*sy/2),(w*sx/2,-d*sy/2),(w*sx/2,d*sy/2),(-w*sx/2,d*sy/2)]]))

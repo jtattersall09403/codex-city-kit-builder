@@ -248,6 +248,7 @@ def register_parts(lib):
  lib['ReedCourt']=court
  lib['Runoff']=runoff
  lib['HutPacking']=packing
+ lib['HutSidePacking']=lambda f:packing(f,.6,2.9)
  lib['YamBed']=yambed
  lib['YamRow']=lambda f:yambed(f,4.4,2.2)
 def place(lib,at,reserve,homes,rect):
@@ -265,9 +266,15 @@ def place(lib,at,reserve,homes,rect):
  C('Ivy',-5.818,-11.046,7.367,0,.838,1,1.169)
  C('Runoff',-16.518,-16.712,.166)
  C('Runoff',-11.302,-16.712,.166,0,.677)
- # Close the strip behind the third hut, against the gate forework.
- C('HutPacking',-3.4,-18.472)
+ # Close the strip behind the third hut, against the gate forework: 1.2 m of packing
+ # tucked 0.202 m under its back wall, square to the hut and 0.2 m past each side.
+ u,v,a=HUTS[2][:3];d=.6-.202
+ C('HutPacking',round(u-d*sin(a),3),round(v+d*cos(a),3),0,a+pi/2)
  C('Creeper',-2.95,-21.44,4.694,0,.748,1,.914)
+ # The two huts along the curtain run 2.6 m past the court's north edge onto ground 0.12 m lower.
+ # Pack under each outer side wall, 0.2 m under its sole, from the court edge to the back wall.
+ edge=-18.73+10.52/2
+ for (u,v,a,w,*_),side in ((HUTS[0],-1),(HUTS[1],1)):C('HutSidePacking',round(u+side*(w/2+.1),3),round((edge+v)/2,3))
  # Yam beds on the open earth clear of the tower foot, kerbed with stone robbed from the fallen parapet.
  C('YamRow',-21.3,-16.9,-.1)
  C('YamBed',11.6,-13.6,-.1,pi/2)

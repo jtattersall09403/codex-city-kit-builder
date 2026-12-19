@@ -114,4 +114,7 @@ class LandHits(unittest.TestCase):
         self.assertAlmostEqual(made['Spans'].area,8,delta=1e-6)
         self.assertAlmostEqual(made['Road'].area,14,delta=1e-6)
         with self.assertRaises(ValueError):landhits.shapes(spec,scene,survey)
+        # A measured base replaces the guard's keep-out size in the wall body.
+        (plans/'curtain.json').write_text(json.dumps(dict(wall=dict(piece='Run',face=.8,panel=5.),guards=dict(Post=[3,2]),bases=dict(Post=[2.5,1.5]))))
+        self.assertAlmostEqual(landhits.shapes(spec,scene,survey,plans)['Body'].area,2*5.5*1.6+3.75,delta=1e-6)
 if __name__=='__main__':unittest.main()
