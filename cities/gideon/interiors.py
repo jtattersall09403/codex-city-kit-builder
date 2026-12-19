@@ -214,7 +214,7 @@ def index(db):
   db.execute('CREATE TABLE '+definition)
  hosts=dict(db.execute('SELECT label,id FROM host'))
  subjects=dict(db.execute("SELECT name,id FROM subject WHERE kind IN ('building','assembly','vessel')"))
- slots={s:(host,ordinal) for s,host,ordinal in db.execute('SELECT i.slot,i.host,p.ordinal FROM interaction i JOIN placement p ON p.id=i.placement WHERE i.signature=\'DOOR\'')}
+ slots={s:(host,ordinal) for s,host,ordinal in db.execute('SELECT i.slot,i.host,p.ordinal FROM interaction i JOIN placement p ON p.id=i.placement WHERE i.signature=\'DOOR\' AND i.role!=\'swing\'')}  # same-cell swing leaves lead nowhere
  def dump(v):return json.dumps(v,separators=(',',':'),allow_nan=False)
  for name,b in data['briefs'].items():
   host=hosts[b['host']]
