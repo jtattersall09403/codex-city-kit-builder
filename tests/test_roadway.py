@@ -255,4 +255,38 @@ class Roadway(unittest.TestCase):
         self.assertIn('Dyke',data['routes'])
         self.assertEqual(len([k for k in data['paths'] if k.startswith('Dyke__')]),2*(3+2))
         np.testing.assert_allclose(data['stations']['DykeStart'],[32.36,0,2.],atol=1e-3)
+
+    def test_survey_and_install_two_routes(self):
+        # Unseen: a north-running trunk over a creek and a branch leaving its kerb westward over a bank.
+        def ground(x,y):
+            x=np.asarray(x,float);y=np.asarray(y,float)
+            return np.where(((y>40)&(y<52)&(x>-20))|(y<-2),-1.,np.where(x<-14,.6,2.4+.01*y))
+        def branch(done):
+            trunk=done['Trunk']['stations'];fork=min(trunk,key=lambda p:abs(p[1]-90))
+            return dict(line=[[fork[0]-2.2,fork[1]],[-50,95],[-80,95]],width=3.8,start=fork[2])
+        done=roadway.survey({'Gate span':dict(span=([0,-20,2.6],[0,-8,2.6],'deck',(False,True))),
+                             'Trunk':dict(line=[[0,0],[0,130]],width=4.4,start=2.6),'Branch':branch},ground)
+        self.assertEqual(list(done),['Gate span','Trunk','Branch'])
+        self.assertIsNone(done['Gate span']['stations'])
+        self.assertEqual(len(done['Trunk']['crossings']),1)
+        self.assertAlmostEqual(done['Branch']['stations'][0][2],min(done['Trunk']['stations'],key=lambda p:abs(p[1]-90))[2])
+        crossings={k:r['crossings'] for k,r in done.items()}
+        network={'Trunk':done['Trunk']['stations'],'Branch':done['Branch']['stations'],'Gate':[[0,-20,2.6],[0,-8,2.6]]}
+        width=lambda k:{'Trunk':4.4,'Branch':3.8}.get(k,4.4)
+        rows=[];lib={}
+        works=roadway.install(lib,lambda *a:rows.append(a),crossings,ground,width=width,network=network,
+                              retain={'Trunk':{},'Branch':{}},later=True)
+        # Spans are placed at once; the walls wait for retain.
+        self.assertFalse(any(r[0].startswith('RoadWall') for r in rows))
+        self.assertEqual(sum(r[0]=='Abutment' for r in rows),4)
+        works['retain']()
+        walls=[r for r in rows if r[0].startswith('RoadWall')]
+        self.assertTrue(walls);self.assertTrue(all(r[0] in lib for r in walls))
+        self.assertTrue(works['walls']['Branch'])
+        # The same steps run by hand give the same walls, and none stands in the trunk carriageway.
+        made,expect,_=roadway.revet(network['Branch'],3.8,ground,[k for g in crossings.values() for k in g],
+                                    skip=[sh.LineString(np.array(network[j])[:,:2]).buffer(width(j)/2+roadway.SHOULDER+.6,cap_style='flat') for j in ('Trunk','Gate')])
+        self.assertEqual([tuple(r) for r in expect],[r[:4] for r in walls if r[0] in made])
+        self.assertEqual(set(works['walks']['Trunk']),{'centre','left','right','landing1a','landing1b'})
+        self.assertTrue(works['cut'].covers(sh.Point(0,46)))
 if __name__=='__main__':unittest.main()

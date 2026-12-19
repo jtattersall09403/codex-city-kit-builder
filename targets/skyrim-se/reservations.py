@@ -7,15 +7,52 @@ import numpy as np
 
 PROXIES={'StoneSeat':'seat','Strongbox':'strongbox'}
 BAYS={'RimSmithBay':'smith','RimClothBay':'cloth'}
-DOORS={'Leaf':'entry','Casement':'gallery','Hatch':'trap','WicketLeafL':'swing','WicketLeafR':'swing'}
-# Same-cell swinging leaves: no load link and no interior. The placement is the open pose,
-# its origin on the hinge line; the closed pose turns by the arc into the reveal, anticlockwise
-# for the left hand and clockwise for the right.
-SWING={'WicketLeafL':dict(hand='left',arc=90),'WicketLeafR':dict(hand='right',arc=90)}
+DOORS={'Leaf':'entry','Casement':'gallery','Hatch':'trap'}
+# Same-cell swinging leaves: no load link and no interior. A leaf is one when it is placed on
+# another piece's 'swing' socket; swings() reads hand and arc from that frame. Callers that
+# know only a piece name see the leaves the bundled kit hangs this way.
+DOORS.update(dict.fromkeys(('WicketLeafL','WicketLeafR'),'swing'))
 
-def swing(piece,position,yaw):
- """Door metadata for a same-cell leaf placed open. Yaw in the reference's own convention."""
- rule=SWING[piece];turn=math.radians(rule['arc'])
+def swings(city,*,tol=1e-3):
+ """Swing door terms of each leaf hung on a frame, by layout index.
+
+ A frame piece marks each hinge with a 'swing' socket at the leaf's open pose, its leaf
+ running along local -Y. The leaf closes across the opening towards the frame's other
+ 'swing' (or 'strike') sockets: anticlockwise for the left hand, clockwise for the right,
+ through the angle between the open leaf and that target, in whole degrees.
+ """
+ layout=city['layout'];pieces=city.get('pieces',{})  # a layout without pieces hangs no leaf
+ frames={k for k,p in pieces.items() if any(q[0]=='swing' for q in p.get('sockets',()))}
+ if not frames:return {}
+ near={}
+ for i,(k,x,y,*_) in enumerate(layout):near.setdefault((round(x,2),round(y,2)),[]).append(i)
+ out={}
+ for i,(k,x,y,z,a,section,u,v,w) in enumerate(layout):
+  if k not in frames:continue
+  c,s=math.cos(a),math.sin(a);basis=np.array([[c*u,-s*v,0],[s*u,c*v,0],[0,0,w]])
+  marks=[(label,basis@q[:3]+[x,y,z],a+q[3]) for label,*q in pieces[k]['sockets'] if label in ('swing','strike')]
+  for label,h,yaw in marks:
+   if label!='swing':continue
+   hung=[j for dx in (-.01,0,.01) for dy in (-.01,0,.01) for j in near.get((round(h[0]+dx,2),round(h[1]+dy,2)),())
+         if j!=i and layout[j][5]==section and math.dist(layout[j][1:4],h)<tol
+         and abs(math.remainder(layout[j][4]-yaw,math.tau))<1e-4 and layout[j][0] not in frames]
+   others=[q for _,q,_ in marks if math.dist(q,h)>tol]
+   if not others:raise ValueError(('swing socket with no opening to close across',k,i))
+   t=np.mean(others,axis=0)[:2]-h[:2];d=(math.sin(yaw),-math.cos(yaw))
+   cross=d[0]*t[1]-d[1]*t[0]
+   rule=dict(hand='left' if cross>0 else 'right',arc=round(math.degrees(math.atan2(abs(cross),d[0]*t[0]+d[1]*t[1]))))
+   for j in dict.fromkeys(hung):
+    if j in out:raise ValueError(('leaf on two swing sockets',layout[j][0],j))
+    out[j]=rule
+ return out
+
+def door_roles(city):
+ """DOORS with every piece the city hangs on a 'swing' socket."""
+ return {**DOORS,**{city['layout'][j][0]:'swing' for j in swings(city)}}
+
+def swing(rule,position,yaw):
+ """Door metadata for a same-cell leaf placed open, from its swings() terms. Yaw in the reference's own convention."""
+ turn=math.radians(rule['arc'])
  closed=math.remainder(yaw+(turn if rule['hand']=='left' else -turn),math.tau)
  return dict(load=False,sameCell=True,hand=rule['hand'],hinge=list(position),swingDegrees=rule['arc'],
   openYaw=yaw,closedYaw=closed,default='open',authoring='door record, open/close animation and navmesh door link downstream')

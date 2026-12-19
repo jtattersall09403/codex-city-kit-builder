@@ -361,6 +361,59 @@ def walks(line,width,crossings=(),reach=None):
    m=np.array(k[end])+sign*1.9*u;r=min(reach,1.9)
    out[f'landing{j+1}{end}']=[(m-v*r).tolist(),(m+v*r).tolist()]
  return out
+def survey(routes,ground):
+ """Terrain phase for a road network: step one for every route, in the given order.
+
+ routes is {name: spec}. A spec with `span` [a, b, kind, posts] is one surveyed
+ crossing between two fixed landings. Any other spec gives a `line` of [east, north, ...]
+ stations, its `width` and any settle keyword (start, end, fill, spans, dry, ...).
+ A spec may be a function of the routes already settled, for a branch that leaves
+ a settled trunk. Returns {name: dict(stations, crossings)}; a declared span has no
+ stations. Cut the roadbeds with channel and bed, then sample the finished ground for install.
+ """
+ done={}
+ for name,spec in routes.items():
+  spec=dict(spec(done) if callable(spec) else spec)
+  if 'span' in spec:
+   a,b,*rest=spec['span'];done[name]=dict(stations=None,crossings=[crossing(a,b,*rest)])
+   continue
+  line=spec.pop('line');width=spec.pop('width')
+  stations,found=settle([p[:2] for p in line],width,spec.pop('ground',ground),**spec)
+  done[name]=dict(stations=stations,crossings=found)
+ return done
+def on(line,crossings,tol=.05):
+ """The crossings whose two landings lie on this route."""
+ path=sh.LineString(np.asarray(line,float)[:,:2])
+ return [k for k in crossings if all(path.distance(sh.Point(k[e][:2]))<tol for e in 'ab')]
+def install(lib,put,crossings,ground,*,width,span_width=None,network=None,retain=(),group='Road walls',later=False):
+ """Placement phase on the sampled finished ground, steps three to five plus the walks.
+
+ crossings is {group name: [crossing, ...]}; span_width(name) gives the carriageway each
+ group carries (default width). retain is {route: options} in placement order. Options
+ give `stations` (default network[route]), `crossings` (default every span), `skip`
+ footprints and any revet keyword. Each wall keeps clear of every other carriageway in
+ network, {name: stations} with width(name). Returns dict(piers, cut, walls, walks) where
+ cut is the collision cut for lanes.install. With later=True no wall is placed until
+ works['retain']() runs, so a site can place other work between spans and walls.
+ """
+ span_width=span_width or width;network=network if network is not None else {}
+ piers={name:spans(put,name,group_,ground,lib=lib,width=span_width(name)) for name,group_ in crossings.items()}
+ hole=sh.union_all([cut(group_,span_width(name)) for name,group_ in crossings.items()])
+ found=[k for group_ in crossings.values() for k in group_]
+ works=dict(piers=piers,cut=hole,walls={},walks={})
+ def walls():
+  for name,options in dict(retain).items():
+   options=dict(options);line=options.pop('stations',None)
+   line=network[name] if line is None else line;w=width(name)
+   others=[sh.LineString(np.array(p)[:,:2]).buffer(width(j)/2+SHOULDER+.6,cap_style='flat') for j,p in network.items() if j!=name]
+   reach=options.pop('reach',None)
+   made,rows,works['walls'][name]=revet(line,w,ground,options.pop('crossings',found),skip=[*options.pop('skip',()),*others],**options)
+   lib.update(made)
+   for key_,x,y,z in rows:put(key_,x,y,z,0,group)
+   works['walks'][name]=walks(line,w,on(line,found),reach)
+  return works
+ works['retain']=walls
+ return works if later else walls()
 def lay(lib,put,name,line,width,*,crossings=(),ground=None,crown=0.,walls=True,open_ends=(True,True),cut_extra=None,tag=None):
  """One complete route. Road sections, spans, seats, piers and walls share the same stations."""
  p=_line(line)

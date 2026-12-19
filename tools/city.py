@@ -25,6 +25,17 @@ def configure(site=None,out=None):
         if out is None:out=WORK/site.name.capitalize()
     if out is not None:OUT=Path(out).resolve()
     return SITE,OUT
+def namespace(site=None):
+    """The site's transfer namespace: plan.json "namespace", else the site folder name, lower case.
+
+    It names the downstream place whose anchor the transfer uses, the reservation IDs and the mesh
+    folder Data/meshes/Argonia/<Namespace>. cities/gideon gives gideon."""
+    import re
+    site=Path(site or SITE)
+    plan=json.loads((site/'plan.json').read_text())
+    name=str(plan.get('namespace',site.name) if isinstance(plan,dict) else site.name).lower()
+    if not re.fullmatch('[a-z][a-z0-9-]*',name):raise SystemExit(f'{site}: namespace {name!r} must be letters, digits and hyphens')
+    return name
 def run(*args,where=None,**extra):
     if where is None:where=OUT
     env=dict(os.environ,OPENBLAS_NUM_THREADS='1',**extra)
@@ -225,7 +236,8 @@ def run_task(args):
         checkout('nifly','https://github.com/ousnius/nifly.git','108d7d6168aae5dbbc4bd7169b70fbdc8fa5f515')
         run('bash','src/compile.sh')
         run(sys.executable,'src/dds.py')
-        run('bash','src/transfer.sh',PACK='0' if args.modular else '1')
+        # --site cities/NAME stages under NAME: the anchor, reservation IDs and mesh folder follow it.
+        run('bash','src/transfer.sh',PACK='0' if args.modular else '1',SITE_NAMESPACE=namespace())
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--site',type=Path,help='site folder, a name under cities/ or a path (default cities/gideon)')

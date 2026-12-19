@@ -40,19 +40,20 @@ def wedge(f,xy,l,r):
  if l:endwall(f,p,a,h,g)
  if r:endwall(f,b,q,g,h)
  if not r:joint_spline(f,(*q,h),(*b,g))
-def link(A,start,count,rear,registry=None):
+def link(A,start,count,rear,registry=None,y=None):
  """Fit a roof run from the specified sectors to two successive points on a party face."""
+ y=y or rings.YARD;n=y['n'];r=13.31+y['d']
  if registry is None:
   from returns import variants as registry
  pts=np.array(rear,float)
- if pts.shape!=(2,2) or not np.isfinite(pts).all() or not (type(start)==type(count)==int and 1<=count<=8 and 0<=start<36):
+ if pts.shape!=(2,2) or not np.isfinite(pts).all() or not (type(start)==type(count)==int and 1<=count<=8 and 0<=start<n):
   raise ValueError('two rear anchors and one to eight sectors required')
  if not 1.56<=math.dist(*pts)/count<=4.5:raise ValueError('check width at the rear wall')
  pieces=[]
  for i in range(count):
-  j=(start+i)%36
-  if j in (9,27):raise ValueError('leave the arena gates clear')
-  p,q=[np.array(around(s*13.31*rings.K,-13.31,j*pi/18)) for s in (-1,1)]
+  j=(start+i)%n
+  if j in y['gates']:raise ValueError('leave the arena gates clear')
+  p,q=[np.array(around(s*r*y['K'],-r,j*pi/(n/2))) for s in (-1,1)]
   a,b=[pts[0]+(pts[1]-pts[0])*t/count for t in (i,i+1)]
   P=sh.Polygon([p,a,b,q])
   if not (P.is_valid and P.exterior.is_ccw and P.equals(P.convex_hull)) or not all(1.6<=math.dist(*v)<=8.55 for v in [(p,a),(q,b)]):
@@ -63,33 +64,41 @@ def link(A,start,count,rear,registry=None):
   A(key,*p)
   pieces.append((j,key,P))
  return pieces
-def court(A,runs=None,links=()):
- """Full circuit including its paired gate routes and any fitted rear returns."""
- if runs is None:runs=[dict(start=9,uses=['gate']),dict(start=24,uses=['shop','bench','forge','gate','draper','trough'])]
- runs=list(rings.scheduled(runs))
+def court(A,runs=None,links=(),y=None):
+ """Full circuit including its paired gate routes and any fitted rear returns.
+
+ `y` is the yard ring of rings.yard(plan), Gideon's by default. With no runs each gate gets its own bay."""
+ if runs is None:
+  runs=[dict(start=g,uses=['gate']) for g in y['gates']] if y else [dict(start=9,uses=['gate']),dict(start=24,uses=['shop','bench','forge','gate','draper','trough'])]
+ n=(y or rings.YARD)['n']
+ runs=list(rings.scheduled(runs,n))
  used=set()
  A('Arena')
  for run in runs:
-  rings.stalls(A,**run)
+  rings.stalls(A,**run,y=y)
   for i in range(len(run['uses'])):
-   j=(run['start']+i)%36
+   j=(run['start']+i)%n
    used.add(j)
- if not used.issuperset({9,27}):raise ValueError('provide both gate bays')
+ if not used.issuperset((y or rings.YARD)['gates']):raise ValueError('provide both gate bays')
  for fit in links:
-  for j,key,pg in link(A,**fit):
+  for j,key,pg in link(A,**fit,y=y):
    if j in used:raise ValueError('overlapping abutment')
    used.add(j)
- finish(A,runs,used)
-def finish(A,runs,used,supplied=()):
- seat=rings.seating();open_rail=rings.railless(36,seat['gates'],seat['stairs'])
- for j in range(36):
-  if j in (9,27) or j in supplied:continue
-  if not any((j-v['start'])%36<len(v['uses']) for v in runs):A('RimBack',0,0,0,j*pi/18)
+ finish(A,runs,used,y=y)
+def finish(A,runs,used,supplied=(),y=None):
+ if y is None:
+  seat=rings.seating();y=dict(rings.YARD,gates=seat['gates'],stairs=seat['stairs'])
+ n,gates,d=y['n'],y['gates'],y['d'];open_rail=rings.railless(n,gates,y['stairs'])
+ for j in range(n):
+  t=j*pi/(n/2)
+  if j in gates or j in supplied:continue
+  if not any((j-v['start'])%n<len(v['uses']) for v in runs):A('RimBack',0,0,0,t)
   if j not in used:
-   A('RimBase',0,0,0,j*pi/18)
-   if j%3==0:A('RimGrill',0,0,0,j*pi/18)
-   if j%5==2:A('Ivy',*around(.837,-13.616,j*pi/18),6.11,j*pi/18,.618,1,1.327)
+   A('RimBase',0,0,0,t)
+   if j%3==0:A('RimGrill',0,0,0,t)
+   if j%5==2:A('Ivy',*around(.837,-13.616-d,t),6.11,t,.618,1,1.327)
   # No rail crosses the aisle flanks or the spectator stair beside each gate.
-  if j not in open_rail:A('RimRail',0,0,0,j*pi/18)
-  if j%3==0:A('RimBanner',*around(0,-26.585,j*pi/18),-.039,j*pi/18+pi)
-  if j%3==1:A('RimBanner',0,0,0,j*pi/18)
+  if j not in open_rail:A('RimRail',0,0,0,t)
+  # Inward pennons hang from the drum's inner face, turned about the ring centre.
+  if j%3==0:A('RimBanner',*around(0,-26.585-2*d,t),-.039,t+pi)
+  if j%3==1:A('RimBanner',0,0,0,t)

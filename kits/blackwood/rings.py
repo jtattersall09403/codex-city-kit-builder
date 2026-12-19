@@ -65,9 +65,10 @@ def tiles(f,corners):
   f.beam('oak',P(s,0,-.237),P(s,1.024,-.248),.127,.169,.011)
   if not f.lod:f.beam('bronze',P(s,1.021,-.248),P(s,1.037,-.248),.041,rounds=6)
  for t in (.08,.967):f.beam('oak',P(0,t,-.192),P(1,t,-.192),.182,.223,.012)
-def canopy(f,peak=4.94,eave=3.51):
+def canopy(f,peak=4.94,eave=3.51,K=K,d=0.):
+ # K is the half chord per metre of radius and d the drum's radial shift from Gideon's ring.
  line=lambda r,h,s:np.array([s*K*r,-r,h])
- p,q,a,b=[line(r,h,s) for r,h in [(13.324,peak),(17.03,eave)] for s in (-1,1)]
+ p,q,a,b=[line(r,h,s) for r,h in [(13.324+d,peak),(17.03+d,eave)] for s in (-1,1)]
  tiles(f,[p,q,a,b])
  f.beam('patina',p+[0,0,.075],q+[0,0,.075],.17,.283,.016)
  f.beam('clay' if f.lod else 'fired',p+[0,0,.083],a+[0,0,.095],.18,rounds=9)
@@ -123,22 +124,29 @@ def stall(f,throat=False,work=None):
   f.hit(0,3.145,5.202,2.39,.453,1.626)
   f.socket('passage',0,0,0)
  else:f.socket('counter',0,-.27,.969)
-def drum(f):
- f.box('ochre',0,-13.294,4.431,2.34,.464,3.356,.01,True)
- f.box('brick',-1.147,-13.347,4.304,.396,.695,3.912,.014)
+def drum(f,u=1.,d=0.):
+ # u scales the chord dressing and d moves it out with the drum wall.
+ f.box('ochre',0,-13.294-d,4.431,2.34*u,.464,3.356,.01,True)
+ f.box('brick',-1.147*u,-13.347-d,4.304,.396,.695,3.912,.014)
  for z in [3.24,5.35,6.146]:
-  f.box('patina',-1.151,-13.347,z,.484,.748,.136,.016)
- f.box('patina',-1.151,-13.347,6.273,.524,.792,.188,.023)
+  f.box('patina',-1.151*u,-13.347-d,z,.484,.748,.136,.016)
+ f.box('patina',-1.151*u,-13.347-d,6.273,.524,.792,.188,.023)
  for i in range(3):
-  with f.at((i-1)*.792,-13.28,6.157+f.r.uniform(0,.017)):stone(f,'patina',.788,.661,.187)
- f.socket('banner',0,-13.624,6.005)
-def base(f):
- f.box('splash',0,-13.493,.282,2.374,.345,1.124,.016,True)
- f.box('patina',0,-13.531,.843,2.398,.329,.167,.009)
- f.box('brick',-1.167,-13.466,1.676,.361,.471,2.585,.016)
- f.box('patina',-1.168,-13.469,.233,.47,.542,.847,.015)
- f.arch('patina',0,-13.521,1.618,.864,.157,.216,13,.733)
- for s in (-1,1):f.box('patina',s*.909,-13.517,1.248,.153,.211,.813,.012)
+  with f.at((i-1)*.792*u,-13.28-d,6.157+f.r.uniform(0,.017)):stone(f,'patina',.788*u,.661,.187)
+ f.socket('banner',0,-13.624-d,6.005)
+def base(f,u=1.,d=0.):
+ f.box('splash',0,-13.493-d,.282,2.374*u,.345,1.124,.016,True)
+ f.box('patina',0,-13.531-d,.843,2.398*u,.329,.167,.009)
+ f.box('brick',-1.167*u,-13.466-d,1.676,.361,.471,2.585,.016)
+ f.box('patina',-1.168*u,-13.469-d,.233,.47,.542,.847,.015)
+ f.arch('patina',0,-13.521-d,1.618,.864,.157,.216,13,.733)
+ for s in (-1,1):f.box('patina',s*.909,-13.517-d,1.248,.153,.211,.813,.012)
+def outward(build,d):
+ # The same piece moved out with the drum wall; Gideon's ring takes it unmoved.
+ if not d:return build
+ def moved(f):
+  with f.at(0,-d,0):build(f)
+ return moved
 def pennon(f):
  f.beam('bronze',(-.53,-13.624,6.005),(.53,-13.624,6.005),.051,rounds=8)
  for s in (-1,1):
@@ -160,21 +168,21 @@ def partition(f,gate=False,high=False):
  f.box('patina',0,-.073,.369,.353,.364,1.131,.018)
  f.box('ochre',0,-.077,(h+.935)/2,.295,.245,h-.935,.009)
  f.box('patina',0,-.079,.928,.392,.378,.15,.018)
-def footway(f,cellar=False):
- f.socket('edge',0,-19.281,.062)
- for r,R,z,m in [(13.44,16.31,.021,'flags'),(16.29,19.221,.053,'damp')]:
-  if cellar and r<16:r=16.135
+def footway(f,cellar=False,K=K,dr=0.):
+ f.socket('edge',0,-19.281-dr,.062)
+ for r,R,z,m in [(13.44+dr,16.31+dr,.021,'flags'),(16.29+dr,19.221+dr,.053,'damp')]:
+  if cellar and r<16+dr:r=16.135+dr
   f.loft(m,[[(s*K*t,-t,h) for s,t in [(-1,R),(1,R),(1,r),(-1,r)]] for h in [-.391,z]])
   f.hit(0,-(r+R)/2,z-.143,2*K*(r+.51),R-r,.286)
  for j in range(5):
   x=(j-2)*.672
-  with f.at(x,-19.158,.077+f.r.uniform(-.008,.011)):
+  with f.at(x,-19.158-dr,.077+f.r.uniform(-.008,.011)):
    stone(f,'patina',.667,.287,.374)
  # Barred drain mouth under the curb, dished basalt runoff below the worn lip.
- f.box('iron',0,-19.303,-.054,.31,.047,.194,.012)
- for i in range(4):f.box('patina',(i-1.5)*.071,-19.339,-.068,.022,.054,.17,.006)
+ f.box('iron',0,-19.303-dr,-.054,.31,.047,.194,.012)
+ for i in range(4):f.box('patina',(i-1.5)*.071,-19.339-dr,-.068,.022,.054,.17,.006)
  for a,b in zip([(.0,-.074),(.05,-.082),(.201,-.094)],[(.05,-.082),(.201,-.094),(.319,-.065)]):
-  f.face('basalt',[(s*K*(19.28+d),-19.28-d,z) for s,(d,z) in [(-1,b),(1,b),(1,a),(-1,a)]])
+  f.face('basalt',[(s*K*(19.28+dr+d),-(19.28+dr)-d,z) for s,(d,z) in [(-1,b),(1,b),(1,a),(-1,a)]])
 def rails(f):
  f.box('oak',0,2.444,1.89,2.257,.15,.185,.009)
  for x in (-.812,.812):
@@ -185,9 +193,9 @@ def rails(f):
  for j in range(7):
   x=(j-3)*.28;f.beam('iron',(x,2.46,1.92),(x,2.232,1.954),.039,rounds=6)
   hoop(f,x,2.245,1.878,.078,.019,'iron',pi/2)
-def guard(f,r=8.36):
+def guard(f,r=8.36,n=36):
  # A spectator rail on the podium edge of the walk. One length spans the sector chord.
- u=r/8.957
+ u=r/8.957*(math.tan(pi/n)/math.tan(pi/36))
  for x in (-.71*u,.71*u):f.box('oak',x,-r,.966,.106,.137,1.167,.007)
  for x in (-.71*u,.71*u):f.box('iron',x,-r,1.435,.169,.161,.101,.008)
  f.box('oak',0,-r,1.529,1.598*u,.177,.153,.012)
@@ -204,21 +212,43 @@ def vent(f):
  f.box('patina',0,-13.62,1.149,1.452,.317,.162,.013)
  f.box('iron',0,-13.666,1.657,1.215,.061,.067,.007)
 SERVICE=((9.795,10.566,.359),(10.566,11.337,.827),(11.337,12.108,1.288),(12.108,12.879,1.747))
-SEATING=dict(rows=5,gates=(9,27),stairs=None,stairWidth=1.4,service=24)
+SEATING=dict(sectors=36,rows=5,gates=(9,27),stairs=None,hand=1,stairWidth=1.4,service=24,serviceSteps=SERVICE,
+             inner=8.25,outer=12.88,tread=None,rise=.37,first=.4775,aisle=2.21,wall=13.28)
 def seating(plan=None):
- """Seating terms of a ring from its site plan, with the kit defaults for a new city.
+ """Seating terms of a ring from its site plan, with the kit defaults (the Gideon ring) for the rest.
 
- `rows` share the fixed bank depth. `gates` are the open sectors. `stairs` are the
- spectator stair sectors, by default the sector two beyond each gate. `stairWidth` is
- the least clear width a stair sector must give. `service` is the sector whose yard
- stair runs under the outer rows, or null.
+ `sectors` divide the ring. `rows` share the bank between the podium radius `inner` and
+ `outer`; give `tread` instead of `outer` to set the row depth. `rise` is the step between
+ rows and `first` the height of the walk behind the rail. `gates` are the open sectors.
+ `stairs` are the spectator stair sectors, by default the sector two beyond each gate on
+ the `hand` side (+1 or -1). `stairWidth` is the least clear width a stair sector must give
+ and `aisle` the clear width kept at each gate flank. `service` is the sector whose yard
+ stair runs under the outer rows, or null, with its flights in `serviceSteps`. `wall` is
+ the radius of the drum wall behind the top row.
  """
  if plan is None:plan=site_plan('arena.json')
- seat={**SEATING,**plan.get('seating',{})}
+ given=plan.get('seating',{})
+ seat={**SEATING,**given}
  if set(seat)-set(SEATING):raise ValueError('unknown seating term')
- gates=tuple(seat['gates']);n=seat.get('sectors',36)
- stairs=tuple(seat['stairs']) if seat['stairs'] is not None else tuple((g+2)%n for g in gates)
- return dict(rows=seat['rows'],gates=gates,stairs=stairs,width=seat['stairWidth'],service=(seat['service'],SERVICE) if seat['service'] is not None else None)
+ if 'outer' in given and given.get('tread') is not None:raise ValueError('give outer or tread, not both')
+ n=seat['sectors'];rows=seat['rows'];inner=seat['inner']
+ outer=inner+rows*seat['tread'] if seat['tread'] is not None else seat['outer']
+ gates=tuple(seat['gates'])
+ if seat['hand'] not in (-1,1) or not n>len(gates)>0 or any(not 0<=g<n for g in gates):raise ValueError('gates and hand')
+ if not inner<outer<seat['wall']:raise ValueError('the bank lies between the podium and the drum wall')
+ stairs=tuple(seat['stairs']) if seat['stairs'] is not None else tuple((g+2*seat['hand'])%n for g in gates)
+ service=(seat['service'],tuple(map(tuple,seat['serviceSteps']))) if seat['service'] is not None else None
+ return dict(n=n,rows=rows,inner=inner,outer=outer,rise=seat['rise'],first=seat['first'],gates=gates,stairs=stairs,
+             width=seat['stairWidth'],aisle=seat['aisle'],service=service,wall=seat['wall'])
+def yard(plan=None):
+ """The yard ring of an arena from its seating terms: sector count, gates, spectator stairs, podium,
+ the half chord K per metre of radius and the drum's radial shift d from Gideon's 13.28 m wall."""
+ s=plan if plan is not None and 'n' in plan else seating(plan)
+ return dict(n=s['n'],gates=tuple(s['gates']),stairs=tuple(s['stairs']),inner=s['inner'],K=math.tan(pi/s['n']),d=s['wall']-13.28)
+YARD=dict(n=36,gates=(9,27),stairs=(11,29),inner=8.25,K=K,d=0.)
+def chord(y,r):
+ """Chord of the yard ring at Gideon radius r, as a fraction of Gideon's."""
+ return ((r+y['d'])*y['K'])/(r*K)
 def railless(n,gates,stairs):
  """Sectors with no podium rail: each gate, both its flanks and every spectator stair."""
  return {(g+d)%n for g in gates for d in (-1,0,1)}|{s%n for s in stairs}
@@ -286,18 +316,18 @@ def leaf(f,w,spring):
  for h in (.45,top-.35):f.box('iron',0,0,h,.06,.09,.05,.006)
  f.hit(0,-w/2,top/2+.02,.06,w,top)
 
-def screen(f,reach,open=False,side=-1):
+def screen(f,reach,open=False,side=-1,u=1.,d=0.):
  # A barred wicket closes a slot too tight to walk. An open wicket is the same
  # round-headed brick screen with a body-sized opening. Its two iron leaves are
  # separate swinging doors (screens() places them); the screen only carries their
  # hinge sockets, labelled 'swing', at the open pose.
- L=reach+.25-13.6;H=2.86
+ L=reach+.25-(13.6+d);H=2.86
  g,z=(WICKET['clear'],WICKET['spring']) if open else (.92,1.66)
  r=g/2;c=L/2;ring=.06 if open else .15
  if not 1.9<=L<=4.4:raise ValueError('screen reach')
  if open and c-r<.5:raise ValueError('screen too short for an open wicket')
  arc=[(c+r*cos(t),z+r*sin(t)) for t in np.linspace(pi,0,9)]
- with f.at(-1.147,-13.6,0,-pi/2):
+ with f.at(-1.147*u,-13.6-d,0,-pi/2):
   for a,b in ((0,c-r),(c+r,L)):
    f.slab('brick',[(a,-.3),(b,-.3),(b,H),(a,H)],0,.34)
    f.box('splash',(a+b)/2,0,.19,b-a,.42,1.02,.013)
@@ -322,25 +352,26 @@ def screen(f,reach,open=False,side=-1):
    for h in (.45,z-.39):f.box('iron',u,v-side*.06,h,.05,.12,.05,.005)
    f.socket('swing',u,v,0,turn)
 
-def screens(A,lib,rows,used=()):
+def screens(A,lib,rows,used=(),y=None):
  # Each row is the sector whose left pilaster carries the screen, the radius of the facing wall
  # and optionally 'open' (leaves on the -v face) or 'open+' (on the +v face) for a wicket kept
  # open on a public way. An open wicket adds its two leaves as independent placements at the
  # open pose, hinged on the screen's swing sockets.
+ y=y or YARD;n=y['n'];d=y['d'];u=chord(y,13.28)
  for j,reach,*state in rows:
-  if {j%36,(j-1)%36}&({9,27}|set(used)):raise ValueError('screen needs open drum wall clear of both gates')
+  if {j%n,(j-1)%n}&(set(y['gates'])|set(used)):raise ValueError('screen needs open drum wall clear of both gates')
   if state not in ([],['open'],['open+']):raise ValueError(('screen state',state))
   open=bool(state);side=1 if state==['open+'] else -1
   key=f'RimScreen{round(reach*1000)}'+('' if not open else 'Open' if side<0 else 'OpenP')
-  lib[key]=lambda f,reach=reach,open=open,side=side:screen(f,reach,open,side)
-  t=j*pi/18
+  lib[key]=lambda f,reach=reach,open=open,side=side:screen(f,reach,open,side,u,d)
+  t=j*pi/(n/2)
   A(key,0,0,0,t)
   if not open:continue
-  L=reach+.25-13.6
-  for hand,u,v,turn,w in wicket(L,side):
+  L=reach+.25-(13.6+d)
+  for hand,s,v,turn,w in wicket(L,side):
    name='WicketLeaf'+hand
    lib[name]=lambda f,w=w:leaf(f,w,WICKET['spring'])
-   px,py=-1.147+v,-13.6-u
+   px,py=-1.147*u+v,-13.6-d-s
    A(name,px*cos(t)-py*sin(t),px*sin(t)+py*cos(t),0,t-pi/2+turn)
 def cellar(f):
  # Under the canopy a narrow unmarked stair door retains the full Leaf aperture.
@@ -385,12 +416,20 @@ def valance(f):
     mat='straw' if (c==.857 or j%2) else 'madder'
     f.sheet(mat,q,uv=[(u*.23,v*.548)for u,v in [(a,c),(a,d),(b,d),(b,c)]])
 
-def register(lib):
+def register(lib,y=None):
+ """Yard ring stock. Gideon's ring by default; yard(plan) fits the chord and drum pieces to another arena."""
+ if y is not None:
+  register(lib)
+  K_,d,n=y['K'],y['d'],y['n'];u=chord(y,13.28)
+  lib.update(RimRail=lambda f:guard(f,y['inner']+.11,n),RimGrill=outward(vent,d),RimBanner=outward(pennon,d),
+             RimRoof=lambda f:canopy(f,K=K_,d=d),RimGateRoof=lambda f:canopy(f,5.387,3.936,K_,d),RimHighRoof=lambda f:canopy(f,5.397,K=K_,d=d),
+             RimBack=lambda f:drum(f,u,d),RimBase=lambda f:base(f,u,d),RimWalk=lambda f:footway(f,False,K_,d),RimLanding=lambda f:footway(f,True,K_,d))
+  return
  lib['RimValance']=valance
  lib['RimCellar']=cellar
  lib.update(RimRail=guard,RimGrill=vent,RimSmithBay=lambda f:stall(f,work='smith'),RimClothBay=lambda f:stall(f,work='cloth'),RimHighParty=lambda f:partition(f,high=True))
  lib.update(RimRoof=canopy,RimGateRoof=lambda f:canopy(f,5.387,3.936),RimHighRoof=lambda f:canopy(f,5.397),RimArch=lambda f:stall(f,True),RimStall=stall,RimBack=drum,RimParty=partition,RimGateParty=lambda f:partition(f,True),RimBase=base,RimBanner=pennon,RimWalk=footway,RimLanding=lambda f:footway(f,True),RimRack=rails)
-def scheduled(runs):
+def scheduled(runs,n=36):
  """Assign a radial partition once, including joins across sector zero.
 
  The sector on the advancing side owns its left edge, as in an unbroken
@@ -401,31 +440,32 @@ def scheduled(runs):
  runs=list(runs)
  for run in runs:
   for i,job in enumerate(run['uses']):
-   j=(run['start']+i)%36
+   j=(run['start']+i)%n
    if j in ends:raise ValueError('overlapping stall runs')
    ends[j]=job,run.get('shared',())
  for run in runs:
-  n=len(run['uses'])
-  if not n or n==36:
+  m=len(run['uses'])
+  if not m or m==n:
    yield run
    continue
-  left=ends.get((run['start']-1)%36,(None,()))
-  right=ends.get((run['start']+n)%36,(None,()))
+  left=ends.get((run['start']-1)%n,(None,()))
+  right=ends.get((run['start']+m)%n,(None,()))
   shared=set(run.get('shared',()))
   if right[0] and -1 not in right[1]:shared.add(1)
   yield dict(run,shared=sorted(shared),flanks=(left[0],right[0]))
 
-def stalls(A,start=24,uses=('shop','bench','forge','gate','draper','trough'),flues=(),ivy=(),shared=(),*,flanks=(None,None)):
+def stalls(A,start=24,uses=('shop','bench','forge','gate','draper','trough'),flues=(),ivy=(),shared=(),*,flanks=(None,None),y=None):
  from heraldry import signboard
- if len(uses)>36:raise ValueError('one circuit at most')
+ y=y or YARD;n=y['n'];K=y['K'];d=y['d']
+ if len(uses)>n:raise ValueError('one circuit at most')
  for i,job in enumerate(uses):
-  j=(start+i)%36;a=tau*j/36
-  if job not in ('gate','shop','bench','blind','forge','draper','trough','cellar') or ((j in (9,27))!=(job=='gate')):raise ValueError('preserve both arena gates')
+  j=(start+i)%n;a=tau*j/n
+  if job not in ('gate','shop','bench','blind','forge','draper','trough','cellar') or ((j in y['gates'])!=(job=='gate')):raise ValueError('preserve both arena gates')
   A('RimGateRoof' if job=='gate' else 'RimHighRoof' if job in ('shop','trough','cellar') else 'RimRoof',0,0,0,a)
   A('RimLanding' if job=='cellar' else 'RimWalk',0,0,0,a)
   if job!='gate':A('RimBack',0,0,0,a)
   def radial(k,u,r,h,yaw=0,scale=1):
-   A(k,*around(u,-r,a),h,a+yaw,scale)
+   A(k,*around(u,-(r+d),a),h,a+yaw,scale)
   if job in ('gate','bench','forge','draper'):
    radial({'gate':'RimArch','bench':'RimStall','forge':'RimSmithBay','draper':'RimClothBay'}[job],0,16.424,.024)
    if job=='bench':radial('RimRack',0,16.424,.024)
@@ -434,17 +474,17 @@ def stalls(A,start=24,uses=('shop','bench','forge','gate','draper','trough'),flu
     s=1 if job=='draper' else -1
     radial('WallLamp',s*1.274,15.417 if job=='bench' else 16.051,2.623,-s*pi/2)
    if job in ('forge','draper'):
-    x,y=around(-1.110 if job=='forge' else 1.110,-17.030,a)
-    signboard(A,'forge' if job=='forge' else 'clothier',x,y,3.384,a)
+    x,v=around(-1.110 if job=='forge' else 1.110,-17.030-d,a)
+    signboard(A,'forge' if job=='forge' else 'clothier',x,v,3.384,a)
   elif job=='cellar':
    radial('RimCellar',0,16.4,.016)
    radial('Leaf',0,16.297,.016)
   else:
-   radial('ochrelight' if job=='shop' else 'bricksolid',0,16.4,.016,0,2*16.4*K/3.2)
+   radial('ochrelight' if job=='shop' else 'bricksolid',0,16.4,.016,0,2*(16.4+d)*K/3.2)
    if job=='trough':radial('WallFont',0,16.482,.06)
-  for s in ([-1,1] if i==len(uses)-1 and len(uses)<36 else [-1]):
+  for s in ([-1,1] if i==len(uses)-1 and len(uses)<n else [-1]):
    if s in shared and ((s<0 and not i) or (s>0 and i==len(uses)-1)):continue
-   pair={job,uses[(i+s)%len(uses)] if 0<=i+s<len(uses) or len(uses)==36 else flanks[int(s>0)]}
-   radial('RimGateParty' if 'gate' in pair else 'RimHighParty' if pair&{'shop','trough','cellar'} else 'RimParty',s*16.4*K,16.4,.011,s*pi/36)
+   pair={job,uses[(i+s)%len(uses)] if 0<=i+s<len(uses) or len(uses)==n else flanks[int(s>0)]}
+   radial('RimGateParty' if 'gate' in pair else 'RimHighParty' if pair&{'shop','trough','cellar'} else 'RimParty',s*(16.4+d)*K,16.4,.011,s*pi/n)
   if i in flues and job not in ('gate','forge'):radial('Chimney',.537,14.868,3.939)
-  if i in ivy and job!='gate':A('Ivy',*around(.95,-16.64,a),3.124,a,.54,1,.842)
+  if i in ivy and job!='gate':A('Ivy',*around(.95,-16.64-d,a),3.124,a,.54,1,.842)

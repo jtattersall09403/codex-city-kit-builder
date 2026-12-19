@@ -65,9 +65,10 @@ def validate_assets(R,files,txt):
    dds[p.name]=hashlib.sha256(data).hexdigest()
  return nif,dds,cards
 
-def validate(source,site,game):
+def validate(source,site,game,namespace='gideon'):
  R=source/'Review'
- files=game/'meshes/Argonia/Gideon'
+ # Meshes live under the site namespace (pack.mesh_folder). Textures are the shared Argonia/Gideon library.
+ files=game/'meshes/Argonia'/namespace.capitalize()
  txt=game/'textures/Argonia/Gideon'
  counts={}
  for mode in ('collision','render'):
@@ -85,9 +86,10 @@ def validate(source,site,game):
  reserved=validate_slots(planned,refs,nif)
  if site:
   city=json.loads((source/'atlas/city.json').read_text())
-  assert reservations.generate(city,atlas=source/'atlas')==planned,'stale reservation list'
+  assert reservations.generate(city,namespace=namespace,atlas=source/'atlas')==planned,'stale reservation list'
   assert sum(k not in reservations.NO_MESH for k,*_ in city['layout'])==len(refs)
-  assert sum(k in reservations.DOORS for k,*_ in city['layout'])==sum(r['type']=='DOOR' for r in refs)
+  doors=reservations.door_roles(city)
+  assert sum(k in doors for k,*_ in city['layout'])==sum(r['type']=='DOOR' for r in refs)
  result=dict(reservations=dict(Counter(row['role'] for row in planned)),nifs=len(nif),dds=len(dds),placements=len(refs),journeys=counts,textureHashes=dds)
  if cards:result['cutoutTriangles']=cards
  if site=='':
@@ -101,7 +103,7 @@ def validate(source,site,game):
   assert not any(reservations.excluded(k) or base['sig'] not in ('STAT','DOOR') for k,base in bases.items())
   assert all(r['base'].split(':')[-1] in bases for r in records)
   assert len(inter)==sum(r['type']=='DOOR' for r in refs)
-  origin=json.loads((source/'registration.json').read_text())['Gideon']['project']
+  origin=json.loads((source/'registration.json').read_text())[namespace.capitalize()]['project']
   for entry in planned:
    assert entry==reservations.world(entry['survey'],origin,70,4096),entry
   for r in inter:
@@ -111,14 +113,15 @@ def validate(source,site,game):
  print(source,counts,len(refs),len(nif),len(dds))
  return result
 if __name__=='__main__':
- import argparse,shutil
+ import argparse,shutil,os
  from tempfile import mkdtemp
  cli=argparse.ArgumentParser(description=__doc__)
  cli.add_argument('data',type=Path);cli.add_argument('project',type=Path)
  cli.add_argument('--source',type=Path,default=Path('.'),help='packed survey site written by pack.py. Defaults to the modular survey')
+ cli.add_argument('--namespace',default=os.environ.get('SITE_NAMESPACE','gideon'),help='site namespace (default SITE_NAMESPACE, set by transfer.sh, else gideon): meshes under meshes/Argonia/<Namespace>, the registration entry <Namespace>')
  args=cli.parse_args()
  a,b,packed=args.data,args.project,args.source
- main=validate(packed,'survey',a);proj=validate(b,'',b/'Data')
+ main=validate(packed,'survey',a,args.namespace);proj=validate(b,'',b/'Data',args.namespace)
  grouped=packed.resolve()!=Path('.').resolve()
  if (b/'groups.json').is_file()!=grouped:raise ValueError('Survey and project must both be packed or both modular')
  import surface_bake

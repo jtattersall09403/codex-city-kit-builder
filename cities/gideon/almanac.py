@@ -4,7 +4,7 @@ from collections import Counter
 from pathlib import Path
 import numpy as np
 from scrutiny import build_hash
-from reservations import DOORS
+from reservations import door_roles
 def load(path):return json.loads(Path(path+'.json').read_text())
 def dump(o):return json.dumps(o,separators=(',',':'),allow_nan=False)
 def ident(key):return hashlib.sha256(key.encode()).hexdigest()[:16]
@@ -258,6 +258,7 @@ def make():
   if not parts:parts=[[0.,0.,0.]]
   boxes[k]=(np.min(parts,axis=0),np.max(parts,axis=0))
  positions=[];seq=Counter();slots=Counter()
+ doors=door_roles(city)  # a leaf hung on a frame's swing socket is a door too
  for i,(k,x,y,z,a,g,u,v,w) in enumerate(city['layout']):
   if g not in ids:host(g,'assembly',[x,y,z],{'datum':'first instance'})
   owner=ids[g]
@@ -275,9 +276,9 @@ def make():
    put('socket',key,j,role,*world([X,Y,Z]),math.atan2(direction[0],-direction[1]))
   if k.startswith('Mark'):put('sign',key,owner,k)
   if k=='Throat' and g!='Giovesse':suggest(owner,'guard survey','gate centre, keep passage clear',[x,y,z,a])
-  if k in DOORS:
+  if k in doors:
    # A swing leaf is a same-cell door with no interior. The export reads the same table.
-   role=DOORS[k]
+   role=doors[k]
    stub=g+'/'+role;slots[stub]+=1;slot=stub+'.'+str(slots[stub])
    sig='DOOR'
    put('interaction',slot,'gideon/'+ident(slot),key,sig,role,owner,None,None,None,'unallocated')

@@ -87,6 +87,7 @@ def gutter(f,u,v,z):
   f.beam('patina',G(y,PIPE,-.3),G(y,PIPE,.44-z),.09,rounds=8)
   f.beam('patina',G(y,PIPE,.5-z),G(y,PIPE+.2,.2-z),.09,rounds=8)
   for h in (.9-z,-.62):f.box('iron',*G(y,PIPE-.05,h),.13,.2,.035,.004)
+  # The shoe mouth: outfalls.drain seats a drain under it, review/outfall_check.py audits a built site.
   f.socket('outfall',*G(y,PIPE+.2,.2-z))
 def make(f,seq,profile):
  from roofing import cover_between

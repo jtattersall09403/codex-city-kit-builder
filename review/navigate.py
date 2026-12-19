@@ -29,6 +29,11 @@ def mesh(k,vis):
   for a,b,c,d in [(0,2,6,4),(1,5,7,3),(2,3,7,6),(0,4,5,1),(0,1,3,2),(4,6,7,5)]:
    parts.extend(p[[a,b,c,c,d,a]])
  return np.array(parts).reshape(-1,3)
+def metres(rows):
+ """Span centres of grid() rows in survey metres: reach.cpp's 16/70 m cells and 8/70 m layers from its fixed bmin."""
+ v=rows[:,1:4].astype('f')
+ v*=np.array([16,-16,8])/70;v+=np.array([-312+8/70,260-8/70,-12])
+ return v
 def grid(vis):
  lib={k:mesh(k,vis) for k in city['pieces']}
  with tempfile.TemporaryFile() as out:
@@ -108,8 +113,7 @@ def member(name,spec,specs):
  return not any(owned(s) for s in specs.values())
 def run(vis):
  rows=grid(vis);n=len(rows);assert n>0
- v=rows[:,1:4].astype('f')
- v*=np.array([16,-16,8])/70;v+=np.array([-312+8/70,260-8/70,-12])
+ v=metres(rows)
  to=np.zeros(rows[-1,0]+1,'i');to[rows[:,0]]=np.arange(n)
  neighbours=rows[:,4:];p,q=np.where(neighbours>=0)
  # The sand is an activity space. Validate its own access, never use it to route through town.

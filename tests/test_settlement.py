@@ -139,3 +139,60 @@ class SharedFabrication(unittest.TestCase):
                     if np.min(p[:,0])>.45:self.assertGreaterEqual(np.min(p[:,2]),1.469)
         with self.assertRaises(ValueError):
             wicket(Fabric('Short'),half=.56,opening=1.,top=2.,bottom=1.)
+
+class SiteRecords(unittest.TestCase):
+    """new-site writes the survey and plan records the generic site checks read, only for subjects it has."""
+    def wharf(self):
+        # Unseen arrangement: a turned street, a lighter berth, a canoe slip, a landing wherry and a ring.
+        return dict(name='Wharfside',datum=1.6,streets=[dict(id='Quay',axis=[[0,0],[26,-6]],width=4.8,
+            runs=[dict(id='Front',side=1,depth=2,plots=[dict(name='Chandler',width=3,levels=2),dict(name='Net',width=2,levels=2)])])],
+            site=[dict(id='Berth1',recipe='berth',pose=[13,-24,0,0],parameters=dict(craft='lighter')),
+                  dict(id='Reeds',recipe='slip',pose=[-14,-26,0,90],parameters=dict(craft='Canoe')),
+                  dict(id='Ferry',recipe='landing',pose=[40,-20,0,-30],parameters=dict(craft='Wherry')),
+                  dict(id='Ring',recipe='arena',pose=[13,48,1.6,0],parameters=dict(runs=[dict(start=9,uses=['gate']),dict(start=27,uses=['gate'])]))],
+            plans={'open-yards':dict(band=dict(widths='x.y'),yards=[])})
+
+    def test_records(self):
+        spec=self.wharf()
+        rows,_,data,_=settlement.design(spec)
+        out=settlement.records(spec,rows,data)
+        self.assertEqual(set(out),{'survey/district.json','survey/fleet.json','plans/arena.json','plans/open-yards.json'})
+        homes={h['name']:h for h in out['survey/district.json']['homes']}
+        self.assertEqual(set(homes),set(data['houses']))
+        for k,h in homes.items():
+            self.assertEqual(h['doors'],[data['houses'][k]['leaf']])
+            self.assertAlmostEqual(h['yaw'],math.radians(data['houses'][k]['yawDegrees']))
+        self.assertEqual(out['survey/district.json']['roads']['Quay'],data['streets']['Quay']['axis'])
+        boats={b['name']:b for b in out['survey/fleet.json']}
+        self.assertEqual(set(boats),{'Berth1','Reeds','Ferry'})
+        self.assertEqual((boats['Berth1']['type'],boats['Berth1']['draft']),('lighter',1.53))
+        # The canoe lands 5.78 m in from its slip head on the hull's local +Y, at the shoe tread.
+        np.testing.assert_allclose(boats['Reeds']['landing'],[-14-(7.236-5.78),-26,.462],atol=1e-9)
+        # The wherry is boarded from the last stage tread, 1.48 m out from the stage origin.
+        a=math.radians(-30)
+        np.testing.assert_allclose(boats['Ferry']['stage'],[40-1.48*math.sin(a),-20+1.48*math.cos(a),.468],atol=1e-9)
+        ring=out['plans/arena.json']
+        self.assertEqual((ring['centre'],ring['source']),([13,48,1.6],'Ring'))
+        self.assertEqual(ring['runs'],spec['site'][3]['parameters']['runs'])
+
+    def test_street_only_site_has_no_water_or_ring(self):
+        rows,_,data,_=settlement.design(plan())
+        self.assertEqual(set(settlement.records(plan(),rows,data)),{'survey/district.json'})
+
+    def test_vessel_subject(self):
+        import tempfile
+        sys.path.insert(0,str(root/'review'))
+        import site_checks
+        with tempfile.TemporaryDirectory() as tmp:
+            site=Path(tmp)
+            for name,obj in [('atlas/city.json',{}),('survey/catalogue.json',{}),('survey/fleet.json',[dict(name='Berth1')]),
+                             ('rooms/index.json',dict(Inn=dict(exterior='Copper/Inn')))]:
+                (site/name).parent.mkdir(exist_ok=True);(site/name).write_text(json.dumps(obj))
+            rows={n:(argv,missing) for n,argv,missing in site_checks.plan(site)}
+            self.assertTrue(rows['moorings'][0])
+            self.assertIsNone(rows['vesselfit'][0])
+            self.assertEqual(rows['vesselfit'][1],[site_checks.SUBJECTS['vesselfit'][0]])
+            (site/'rooms/index.json').write_text(json.dumps(dict(Hold=dict(exterior='Berth1'))))
+            self.assertTrue(dict((n,a) for n,a,_ in site_checks.plan(site))['vesselfit'])
+
+if __name__=='__main__':unittest.main()

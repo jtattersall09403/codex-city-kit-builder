@@ -2,6 +2,9 @@
 set -euo pipefail
 root=$PWD
 export PROJECT_SITE=1 ARGONIA=${ARGONIA:-$root/../project}
+# transfer.sh passes the site namespace (tools/city.py --site). Gideon by default.
+export SITE_NAMESPACE=${SITE_NAMESPACE:-gideon}
+lower=${SITE_NAMESPACE,,}
 export PYTHONPATH="$root/../scratch/pkgs:$ARGONIA:$root/src:${PYTHONPATH:-}" OPENBLAS_NUM_THREADS=1
 tempdir=$(mktemp -d "$root/../scratch/project.XXXXXX")
 mkdir -p "$tempdir"/{atlas,survey,Review}
@@ -25,10 +28,10 @@ when survey/fleet.json python "$root"/src/berths.py
 when survey/fleet.json python "$root"/src/moorings.py --strict
 when survey/fleet.json python "$root"/src/waterline.py
 python "$root"/src/navigate.py
-python "$root"/src/export.py
+MESH_OUT=Data/meshes/Argonia/${lower^} python "$root"/src/export.py --namespace "$SITE_NAMESPACE"
 if [[ "${PACK:-1}" != 0 ]]; then
   # Cells follow the project anchor, so this registration is packed and read back on its own.
-  anchor=$(python -c "import stage;print(*stage.anchor('gideon')[:2])")
+  anchor=$(python -c "import sys,stage;print(*stage.anchor(sys.argv[1])[:2])" "$SITE_NAMESPACE")
   python "$root"/src/pack.py packed --anchor $anchor --cameras "$root/survey" --adopt
   rm -r packed
 fi

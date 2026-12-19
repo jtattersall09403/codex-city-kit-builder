@@ -4,7 +4,7 @@ All dimensional decisions in metres, including the three independent treads.
 import settled_flags
 from fabric import *
 from estuary import binding
-import hashlib
+import hashlib,math
 variants={}
 def timber(f,a,b,r,kind='drift',bend=.034):
  # Tapered pole with a dressed landing at each end and an eccentric natural crook.
@@ -240,10 +240,23 @@ def yambed(f,L=3.4,W=2.0):
     if f.lod and q%2:continue
     with f.at(*p,a=phase+turns*tau*q/(n-1)+r.uniform(-.5,.5)):
      blade(f,r.choice(['leaf','leaf','moss']),r.choice([-1,1]),r.uniform(.05,.085),r.random()*tau,broad=True)
-# Local to the castle centre: x, y, yaw, width, depth, rise and bench side.
-# The first two share a party line. The second is narrowed to keep its straight
-# approach clear of the third hut's corner post.
-HUTS=((-13.117,-10.848,0,5.084,4.138,1.93,1),(-8.395,-10.797,0,4.56,3.372,1.613,0),(-3.798,-18.472,-pi/2,4.948,3.288,1.578,-1))
+HUT_TERMS={'name','x','y','yawDegrees','width','depth','rise','bench','ivy','ivyInset','sidePacking','backPacking','party'}
+def huts(plan=None):
+ """The hut layout of a site: its reedcourt.json `huts`, or a given list of the same records.
+
+ Each record gives a name, x and y local to the court host, yawDegrees, width, depth, rise and
+ bench side, and optionally the flank sides that carry ivy (ivy, ivyInset), a side to pack
+ under (sidePacking, -1 or 1), backPacking for the strip behind it and a party run record.
+ Gideon's three Giovesse huts live in cities/gideon/reedcourt.json."""
+ if plan is None:plan=site_plan('reedcourt.json')['huts']
+ out=[]
+ for h in plan:
+  if set(h)-HUT_TERMS-{'yaw'}:raise ValueError('unknown hut term',set(h)-HUT_TERMS-{'yaw'})
+  if h.get('sidePacking',1) not in (-1,1) or h['bench'] not in (-1,0,1) or not set(h.get('ivy',())).issubset({-1,1}):
+   raise ValueError('hut sides are -1 or 1',h['name'])
+  # A square hut keeps an exact integer zero, as the survey records have always printed it.
+  out.append(dict(h,yaw=math.radians(h["yawDegrees"]) if h["yawDegrees"] else h["yawDegrees"]))
+ return out
 def register_parts(lib):
  lib['ReedCourt']=court
  lib['Runoff']=runoff
@@ -251,7 +264,9 @@ def register_parts(lib):
  lib['HutSidePacking']=lambda f:packing(f,.6,2.9)
  lib['YamBed']=yambed
  lib['YamRow']=lambda f:yambed(f,4.4,2.2)
-def place(lib,at,reserve,homes,rect):
+def place(lib,at,reserve,homes,rect,layout=None):
+ """The Giovesse common with its huts. layout defaults to the site's huts (see huts)."""
+ layout=huts(layout)
  register_parts(lib)
  import register
  cx,cy=register.place(104,34,'Giovesse')
@@ -266,27 +281,31 @@ def place(lib,at,reserve,homes,rect):
  C('Ivy',-5.818,-11.046,7.367,0,.838,1,1.169)
  C('Runoff',-16.518,-16.712,.166)
  C('Runoff',-11.302,-16.712,.166,0,.677)
- # Close the strip behind the third hut, against the gate forework: 1.2 m of packing
+ # Close the strip behind a hut against the gate forework: 1.2 m of packing
  # tucked 0.202 m under its back wall, square to the hut and 0.2 m past each side.
- u,v,a=HUTS[2][:3];d=.6-.202
- C('HutPacking',round(u-d*sin(a),3),round(v+d*cos(a),3),0,a+pi/2)
+ for h in layout:
+  if not h.get('backPacking'):continue
+  u,v,a=h['x'],h['y'],h['yaw'];d=.6-.202
+  C('HutPacking',round(u-d*sin(a),3),round(v+d*cos(a),3),0,a+pi/2)
  C('Creeper',-2.95,-21.44,4.694,0,.748,1,.914)
- # The two huts along the curtain run 2.6 m past the court's north edge onto ground 0.12 m lower.
+ # Huts along the curtain run 2.6 m past the court's north edge onto ground 0.12 m lower.
  # Pack under each outer side wall, 0.2 m under its sole, from the court edge to the back wall.
  edge=-18.73+10.52/2
- for (u,v,a,w,*_),side in ((HUTS[0],-1),(HUTS[1],1)):C('HutSidePacking',round(u+side*(w/2+.1),3),round((edge+v)/2,3))
+ for h in layout:
+  side=h.get('sidePacking')
+  if side:C('HutSidePacking',round(h['x']+side*(h['width']/2+.1),3),round((edge+h['y'])/2,3))
  # Yam beds on the open earth clear of the tower foot, kerbed with stone robbed from the fallen parapet.
  C('YamRow',-21.3,-16.9,-.1)
  C('YamBed',11.6,-13.6,-.1,pi/2)
  reserve(rect(x,y,14.17,10.67,0),13.2)
  # Two along the battered curtain and one against the west flank of the gate forework.
- for j,(u,v,a,w,d,r,s) in enumerate(HUTS):
-  name='Giovesse hut '+str(j+1);x,y=cx+u,cy+v
+ for h in layout:
+  u,v,a,w,d,r,s=(h[k] for k in ('x','y','yaw','width','depth','rise','bench'))
+  name=h['name'];x,y=cx+u,cy+v
   A=at(x,y,a,name,13.2);key=house(A,w,d,r,s,False,lib)
-  for sign in [-1,1]:
-   if sign==1 and j==1:continue
-   # The flank wall is a fifth thinner than the curtain behind the first two.
-   A('Ivy',sign*(w*.5-.277),.172 if j==2 else .036,3.747+r,0,.498,1,.911)
+  for sign in h.get('ivy',()):
+   # A flank wall is a fifth thinner than the curtain behind it, hence its own inset.
+   A('Ivy',sign*(w*.5-.277),h['ivyInset'],3.747+r,0,.498,1,.911)
   c=[x+sin(a)*d/2,y-cos(a)*d/2,13.2]
   reserve(rect(*c[:2],w,d,a),13.2)
-  homes.append(dict(name=name,centre=c,yaw=a,bays=[w/3.2,d/3.2],levels=1,doors=[[x+sin(a)*(d+.081),y-cos(a)*(d+.081),13.74,a]],**(dict(party=dict(run="Giovesse scarp",slot=j)) if j<2 else {}),style=['reed-lean-to'],bearing=[x,y,13.2],kit=key))
+  homes.append(dict(name=name,centre=c,yaw=a,bays=[w/3.2,d/3.2],levels=1,doors=[[x+sin(a)*(d+.081),y-cos(a)*(d+.081),13.74,a]],**(dict(party=h['party']) if 'party' in h else {}),style=['reed-lean-to'],bearing=[x,y,13.2],kit=key))

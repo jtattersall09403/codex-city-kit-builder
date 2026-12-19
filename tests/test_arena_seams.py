@@ -105,10 +105,17 @@ class Screens(unittest.TestCase):
             lib={};rows=[]
             rings.screens(lambda *a:rows.append(a),lib,[[sector,reach,state]],used={3,4})
             self.assertEqual(len(rows),3)
+            # The swing terms come from the screen's sockets, not from the leaf names.
+            city=dict(layout=[[k,u,v,0.,a,'Ring',1,1,1] for k,u,v,_,a in rows],
+                      pieces={k:dict(sockets=[]) for k,*_ in rows[1:]})
+            city['pieces'][rows[0][0]]=dict(sockets=sockets)
+            hung=reservations.swings(city)
+            self.assertEqual(sorted(hung),[1,2])
+            self.assertEqual({rows[j][0]:hung[j]['hand'] for j in hung},{'WicketLeafL':'left','WicketLeafR':'right'})
+            self.assertEqual(reservations.door_roles(city)['WicketLeafL'],'swing')
             t=sector*math.pi/18
             ca,sa_=math.cos(t),math.sin(t)
-            for (key,u,v,w,yaw),(name,sx,sy,sz,sa) in zip(rows[1:],sockets):
-                self.assertEqual(reservations.DOORS[key],'swing')
+            for j,((key,u,v,w,yaw),(name,sx,sy,sz,sa)) in enumerate(zip(rows[1:],sockets),1):
                 self.assertAlmostEqual(u,sx*ca-sy*sa_,6);self.assertAlmostEqual(v,sx*sa_+sy*ca,6)
                 self.assertAlmostEqual(math.remainder(yaw-(sa+t),math.tau),0,6)
                 g=Fabric(key,0);lib[key](g)
@@ -125,7 +132,7 @@ class Screens(unittest.TestCase):
                 self.assertTrue((side*lx>=.17).all())
                 self.assertTrue((abs(lu-c)>=.85-.05).all())
                 # Closed: a quarter turn brings the leaf from its jamb to the centre line in the reveal.
-                meta=reservations.swing(key,[0,0,0],yaw)
+                meta=reservations.swing(hung[j],[0,0,0],yaw)
                 self.assertEqual((meta['load'],meta['default'],meta['swingDegrees']),(False,'open',90))
                 lu2,lx2=screen_local(pts[:,:2],meta['closedYaw'])
                 self.assertTrue((abs(lu2-c)<=.85+.05).all())
@@ -231,12 +238,17 @@ class Seating(unittest.TestCase):
 class SeatData(unittest.TestCase):
     def test_plan_terms(self):
         # The site plan carries the Gideon terms; a bare plan takes the kit defaults.
-        self.assertEqual(rings.seating(),dict(rows=5,gates=(9,27),stairs=(11,29),width=1.4,service=(24,rings.SERVICE)))
+        self.assertEqual(rings.seating(),dict(n=36,rows=5,inner=8.25,outer=12.88,rise=.37,first=.4775,gates=(9,27),stairs=(11,29),
+                                              width=1.4,aisle=2.21,service=(24,rings.SERVICE),wall=13.28))
         self.assertEqual(rings.seating({}),rings.seating())
         seat=rings.seating(dict(seating=dict(rows=4,gates=[3,20],stairs=[6,23,30],service=None)))
         self.assertEqual((seat['rows'],seat['stairs'],seat['service']),(4,(6,23,30),None))
         self.assertEqual(rings.railless(36,seat['gates'],seat['stairs']),{2,3,4,19,20,21,6,23,30})
         with self.assertRaises(ValueError):rings.seating(dict(seating=dict(tiers=3)))
+        self.assertEqual(rings.seating(dict(seating=dict(hand=-1,rows=4,tread=1.)))['stairs'],(7,25))
+        self.assertEqual(rings.seating(dict(seating=dict(rows=4,tread=1.)))['outer'],12.25)
+        for bad in (dict(outer=12,tread=1),dict(hand=0),dict(wall=12),dict(gates=[36])):
+            with self.assertRaises(ValueError):rings.seating(dict(seating=bad))
     def test_stairs_from_data(self):
         import numpy as np
         from fabric import Fabric

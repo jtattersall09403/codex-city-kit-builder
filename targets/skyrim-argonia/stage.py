@@ -33,15 +33,16 @@ def draft(city,refs,clean,section_origin,cell_units,read_bounds,*,namespace='gid
  interactive=[];slots={}
  bases={};records={};seen=set()
  from consolidate import require_local_frame
- rows=(r for r in city['layout'] if r[0] not in reservations.NO_MESH)
- for ref,legacy,source in zip(refs,clean,rows,strict=True):
+ hung=reservations.swings(city);roles=reservations.door_roles(city)
+ rows=((r,hung.get(i)) for i,r in enumerate(city['layout']) if r[0] not in reservations.NO_MESH)
+ for ref,legacy,(source,rule) in zip(refs,clean,rows,strict=True):
   identity_mesh=logical_mesh(ref,legacy)
-  role=reservations.DOORS.get(source[0])
+  role=roles.get(source[0])
   if ref.get('slot')!=role or ref['type']!=('DOOR' if role else 'STAT') or ref['section']!=source[5]:
    raise ValueError('Gameplay role differs from source placement '+source[0])
   if identity_mesh!=ref['mesh']:
    require_local_frame(source[0],city['pieces'][source[0]])
-  key=ref['mesh'];model='Argonia\\Gideon\\'+key+'.nif'
+  key=ref['mesh'];model='Argonia\\'+namespace.capitalize()+'\\'+key+'.nif'
   if reservations.excluded(key) or ref['type'] not in ('STAT','DOOR'):
    raise ValueError('Unallocated interactive object in physical export '+key)
   if key not in bases:
@@ -59,8 +60,8 @@ def draft(city,refs,clean,section_origin,cell_units,read_bounds,*,namespace='gid
    slots[stub]=slots.get(stub,0)+1
    slot=stub+'.'+str(slots[stub])
    identity=reservations.identity(slot,namespace)
-   # A same-cell swinging leaf carries its hinge, hand, arc and open default for the downstream door record.
-   extra=reservations.swing(source[0],p,a) if source[0] in reservations.SWING else {}
+   # A leaf hung on a frame's swing socket carries its hinge, hand, arc and open default for the downstream door record.
+   extra=reservations.swing(rule,p,a) if rule else {}
    interactive.append(dict(slot=slot,id=identity,sig=ref['type'],base=key,pos=p,cell=cell,project_ref_id=None,space_id=None,role=role,**extra))
   if identity in seen:raise ValueError('duplicate '+str(ref))
   seen.add(identity)
@@ -68,18 +69,27 @@ def draft(city,refs,clean,section_origin,cell_units,read_bounds,*,namespace='gid
   records.setdefault(cell[1],[]).append(row)
  return bases,records,interactive
 
-def make(directory):
+def make(directory,namespace=None):
+ """Draft records for the site namespace: SITE_NAMESPACE, set by transfer.sh from tools/city.py --site, else gideon."""
+ namespace=namespace or os.getenv('SITE_NAMESPACE','gideon')
+ title=namespace.capitalize()
  import reservations
  from scipy.ndimage import map_coordinates
  from tools.newworld.world import units as U
  from tools.navmesh.nif_bounds import bounds
- from land import plan,loc,x0,y1
+ if namespace=='gideon':from land import plan,loc,x0,y1
  _,water=site_data()
  directory.mkdir(parents=True,exist_ok=False)
  root=directory/'refs';root.mkdir()
- pos=anchor('gideon')
+ pos=anchor(namespace)
  offsets={};ledger={}
- for name,site,point in [('Gideon','gideon',(0,0)),('Giovesse','giovesse',(104,34)),('SouthWatch','imperial-ruin-m25-m85',(139.21875,-171.5647))]:
+ if namespace=='gideon':
+  places=[('Gideon','gideon',(0,0)),('Giovesse','giovesse',(104,34)),('SouthWatch','imperial-ruin-m25-m85',(139.21875,-171.5647))]
+ else:
+  # Another city is one place at its own project anchor, built about its own origin.
+  plan={'pins':{title:None}};loc=lambda pin:None
+  places=[(title,namespace,(0,0))]
+ for name,site,point in places:
   if site=='Giovesse':
    import register
    point=register.place(*point,'Giovesse')
@@ -93,11 +103,11 @@ def make(directory):
  (directory/'registration.json').write_text(json.dumps(ledger,indent=2))
  def section_origin(place):
   site='Giovesse' if place.startswith('Giovesse') else 'SouthWatch' if place.startswith('Watch') else 'Gideon'
-  if os.getenv("PROJECT_SITE"):site="Gideon"
+  if os.getenv("PROJECT_SITE") or namespace!='gideon':site=title
   return pos+offsets[site]*U.UNITS_PER_METRE
  pending=json.loads(Path('survey/reservations.json').read_text())
  city=json.loads(Path('atlas/city.json').read_bytes())
- if pending!=reservations.generate(city):
+ if pending!=reservations.generate(city,namespace=namespace):
   raise ValueError('Re-export reservations against the current city before staging')
  planned=[reservations.world(row,section_origin(row['section']),U.UNITS_PER_METRE,U.CELL_UNITS) for row in pending]
  (directory/'reservations.json').write_text(json.dumps(planned,indent=1,allow_nan=False))
@@ -105,15 +115,16 @@ def make(directory):
  refs=json.loads(Path('survey/placements.json').read_bytes())
  _,clean=plan_meshes(False,model=city)
  def read_bounds(key):
-  path=Path('Data/meshes/Argonia/Gideon')/(key+'.nif')
+  path=Path('Data/meshes/Argonia',title)/(key+'.nif')
   return bounds(path.read_bytes())
- bases,records,interactive=draft(city,refs,clean,section_origin,U.CELL_UNITS,read_bounds)
+ bases,records,interactive=draft(city,refs,clean,section_origin,U.CELL_UNITS,read_bounds,namespace=namespace)
  for cy,items in records.items():
   (root/f'cy{cy:+04d}.jsonl').write_text(''.join(json.dumps(r,separators=(',',':'))+'\n' for r in sorted(items,key=lambda q:(q['cell'],q['id']))))
  (directory/'interactions.json').write_text(json.dumps(interactive,indent=1))
  (directory/'bases.json').write_text(json.dumps(bases,indent=1))
  if os.getenv('PROJECT_SITE'):
   from paint_ground import intent
+  from land import x0,y1
   intent(directory,pos)
   # project sample spacing, shared cell edges, row 0 north, 8 unit VHGT steps
   start=np.floor((pos[:2]+[70*x0,70*(y1-600)])/4096).astype(int)

@@ -1,0 +1,60 @@
+{
+ "note": "Reed lean-to huts of the Giovesse common, read by kits/blackwood/reedcourt.place. x and y are local to the castle centre, yawDegrees counterclockwise. bench is the bench side (-1, 0 or 1). The first two share a party line along the curtain. The second is narrowed to keep its straight approach clear of the third hut corner post. sidePacking packs under that outer side wall from the court edge to the back wall; backPacking closes the strip behind a hut. ivy lists the flank sides that carry ivy and ivyInset its offset from the front; party records the shared run and slot.",
+ "huts": [
+  {
+   "name": "Giovesse hut 1",
+   "x": -13.117,
+   "y": -10.848,
+   "yawDegrees": 0,
+   "width": 5.084,
+   "depth": 4.138,
+   "rise": 1.93,
+   "bench": 1,
+   "ivy": [
+    -1,
+    1
+   ],
+   "ivyInset": 0.036,
+   "sidePacking": -1,
+   "party": {
+    "run": "Giovesse scarp",
+    "slot": 0
+   }
+  },
+  {
+   "name": "Giovesse hut 2",
+   "x": -8.395,
+   "y": -10.797,
+   "yawDegrees": 0,
+   "width": 4.56,
+   "depth": 3.372,
+   "rise": 1.613,
+   "bench": 0,
+   "ivy": [
+    -1
+   ],
+   "ivyInset": 0.036,
+   "sidePacking": 1,
+   "party": {
+    "run": "Giovesse scarp",
+    "slot": 1
+   }
+  },
+  {
+   "name": "Giovesse hut 3",
+   "x": -3.798,
+   "y": -18.472,
+   "yawDegrees": -90,
+   "width": 4.948,
+   "depth": 3.288,
+   "rise": 1.578,
+   "bench": -1,
+   "ivy": [
+    -1,
+    1
+   ],
+   "ivyInset": 0.172,
+   "backPacking": true
+  }
+ ]
+}

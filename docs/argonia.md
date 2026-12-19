@@ -16,6 +16,8 @@ python tools/city.py transfer
 
 The transfer runs local NIF generation and then an independent site build at the project coordinates. Route, readback and ground failures should block publication. The authoring survey and registered variant may differ in terrain, roads, anchors and placed geometry. Do not translate their records a second time. Do not combine their meshes. Check work/Gideon/Review/transfer.json before using output. If validation fails, repair the underlying source and rebuild. Earlier draft directories may remain present.
 
+`python tools/city.py --site cities/NAME transfer` stages another city under its namespace: the site's plan.json `namespace`, else the folder name (Gideon gives gideon). transfer.sh, project.sh, pack.py, stage.py and publish.py take it as `SITE_NAMESPACE` or `--namespace` for the downstream place anchor, reservation IDs, the mesh folder Data/meshes/Argonia/<Namespace> and the registration entry. Textures stay in the shared Argonia/Gideon library. The downstream place database must hold that place id before a transfer.
+
 ## Read the registered variant
 
 Use **work/Gideon/ProjectDraft**. Read registration.json and integration.json. Compare world X and Y, water, the Gideon anchor and the two satellite anchors with the place database. The project uses 70 units per metre, 4096 units per exterior cell, and 128-unit LAND samples.

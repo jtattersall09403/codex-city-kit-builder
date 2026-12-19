@@ -134,10 +134,75 @@ def outbound(data):
  return dict(routes={k:dict(stations=r['stations'],width=r['width']) for k,r in routes.items()},
              crossings={k:r['crossings'] for k,r in routes.items()},piers={},walls={})
 
+# Moored hulls a site plan can place through the berth, slip and landing recipes, as the Gideon fleet records them.
+HULLS={'Coaster':('coaster',17.6,4.8,.95),'Lighter':('lighter',12.89,3.66,1.53),'TwinDeck':('visiting twin canoe',10.25,4.782,.337)}
+
+def fleet(rows):
+ """survey/fleet.json for every moored hull in the rows, in the shape boats.launch and portcraft.install write."""
+ from portcraft import CRAFT
+ groups={}
+ for r in rows:groups.setdefault(r[5],[]).append(r)
+ out=[]
+ for name,own in groups.items():
+  keys={r[0]:r for r in own}
+  hull=next((r for r in own if r[0] in HULLS or r[0] in CRAFT),None)
+  if hull is None:continue
+  k,x,y,z,a=hull[:5]
+  if k in HULLS:
+   kind,L,B,draft=HULLS[k];boat=dict(name=name,type=kind,centre=[x,y,z],length=L,beam=B,draft=draft)
+   if 'Leaf' in keys:boat['door']=keys['Leaf'][1:5]
+  else:
+   L,B,draft=CRAFT[k];boat=dict(name=name,type=k,centre=[x,y,z],yaw=a,length=L,beam=B,draft=draft)
+   if 'LowStage' in keys:
+    # portcraft.landing: the stage origin is the group origin, its last tread 1.48 m out at 0.468 m.
+    s=keys['LowStage'];boat['stage']=[s[1]-1.48*math.sin(s[4]),s[2]+1.48*math.cos(s[4]),s[3]-1.02+.468]
+   elif 'Slip' in keys:
+    # waterside.reedberth: the slip head lies on the hull's local +Y, the landing 5.78 m back from it.
+    s=keys['Slip'];reach=math.dist(s[1:3],(x,y));t=(reach-5.78)/reach
+    boat['landing']=[x+(s[1]-x)*t,y+(s[2]-y)*t,z+.462]
+   else:continue
+  out.append(boat)
+ return out
+
+def arena(spec,rows):
+ """plans/arena.json for the one ring a site plan places, with its centre and authored runs."""
+ rings=[r for r in rows if r[0]=='Arena']
+ if len(rings)!=1:return None
+ name=rings[0][5];node=None
+ def walk(items,prefix=''):
+  nonlocal node
+  for item in items:
+   path=(prefix+'/'+item['id']).strip('/')
+   if path==name:node=item
+   if 'use' in item:walk(spec.get('definitions',{}).get(item['use'],[]),path)
+   walk(item.get('children',[]),path)
+ walk(spec.get('site',[]))
+ params=(node or {}).get('parameters',{})
+ return dict(centre=rings[0][1:4],walks={},**{k:params[k] for k in ('runs','seating') if k in params},source=name)
+
+def records(spec,rows,data):
+ """The site-data files a compiled site holds, by path in the site folder, in the Gideon survey shape.
+
+ survey/district.json carries every address and street; survey/fleet.json and plans/arena.json
+ appear only when the plan places a moored hull or a ring. A plan's own `plans` entries are
+ written verbatim as plans/NAME.json, the way a city folder's JSON reaches its work folder."""
+ homes=[dict(name=k,centre=h['centre'],yaw=math.radians(h['yawDegrees']),bays=h['bays'],levels=h['levels'],doors=[h['leaf']])
+        for k,h in data['houses'].items()]
+ roads={k:s['axis'] for k,s in data['streets'].items()}
+ roads.update({k:r['stations'] for k,r in data.get('routes',{}).items()})
+ out={'survey/district.json':dict(homes=homes,roads=roads,pads=[])}
+ boats=fleet(rows)
+ if boats:out['survey/fleet.json']=boats
+ for name,obj in spec.get('plans',{}).items():out[f'plans/{valid(name)}.json']=obj
+ ring=arena(spec,rows)
+ if ring and 'plans/arena.json' not in out:out['plans/arena.json']=ring
+ return out
+
 def compile_site(source,output,walk=False,reference=None,interiors=False,*,fired_roofs=False):
  raw=source.read_bytes();spec=json.loads(raw)
  rows,plan,data,views=design(spec)
  lib=registry(rows);pavement(lib,rows,data)
+ import outfalls;outfalls.drain(lib,rows) # a drain under every gutter shoe that lacks one
  selected=distant_roofs(spec,rows,fired_roofs=fired_roofs)
  if selected:
   import roofing
@@ -176,6 +241,11 @@ def compile_site(source,output,walk=False,reference=None,interiors=False,*,fired
  if data.get('routes'):write(survey/'outbound.json',outbound(data))
  if 'turns' in data:
   write(survey/'blocks.json',dict(wings=[dict(name=k,**v) for k,v in data['turns'].items()]))
+ # The generic checks of review/site_checks.py read these, as they read the Gideon survey.
+ for name,obj in records(spec,rows,data).items():
+  (output/name).parent.mkdir(exist_ok=True);write(output/name,obj)
+ import contextlib
+ with contextlib.chdir(output):compose.catalogue()
  review_rows=[dict(kind=kind,id=k,accepted=False) for kind,keys in [('street',data['streets']),('building',data['houses']),('turn',data.get('turns',{})),('view',views),('piece',model['pieces']),('material',model['surfaces']),('placement',[str(i) for i in range(len(rows))])] for k in keys]
  write(review/'pending.json',review_rows)
  print(len(data['houses']),'addresses,',len(rows),'placements,',len(views),'views, near/far triangles',cost,flush=True)

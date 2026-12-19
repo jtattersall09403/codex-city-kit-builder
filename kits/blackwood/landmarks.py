@@ -50,30 +50,54 @@ def fronton(f,*,rear=2.353,rise=1.396):
     for l,h in zip(rows,rows[1:]):
      for k in range(4):f.face('ivory',[l[k],h[k],h[k+1],l[k+1]])
 
-def arena(f):
+def arena(f,seat=None):
+ """The seating ring and drum wall of an arena, from rings.seating() terms (the site's arena.json by default).
+
+ Radial dressing is offset from the Gideon ring (podium 8.25 m, drum 13.28 m) and chord
+ dressing scaled to the sector, so the Gideon terms reproduce it exactly.
+ """
  import rings
- n=36;seat=rings.seating();well=seat['service'][0] if seat['service'] else None
+ if seat is None:seat=rings.seating()
+ n=seat['n'];wall=seat['wall'];gates=seat['gates']
+ terms={k:v for k,v in seat.items() if k!='wall'}
+ well=seat['service'][0] if seat['service'] else None
+ u=(wall*math.tan(pi/n))/(13.28*math.tan(pi/36))
+ di=seat['inner']-8.25;dw=wall-13.28
  for i in range(n):
   a=tau*i/n
   with f.at(a=a):
-   if i not in seat['gates']:
+   if i not in gates:
     # The service stair passes under the outer rows. Carry its width
     # across adjoining radial chords. Preserve the remaining flank bearings.
     under=well is not None and abs(i-well)<=1
     sign=i-well if under else 0
     if under:
-     f.box('brick',0,-13.28,2.368,2.36,.54,.664,hit=True)
-     if sign:f.box('brick',sign*.148,-13.28,1.021,2.064,.54,2.05,hit=True)
-    else:f.box('brick',0,-13.28,1.35,2.36,.54,2.7,hit=True)
-    rings.terrace(f,i,n=n,**seat)
-    f.box('patina',0,-13.28,2.79,2.41,.652,.185,.018)
+     f.box('brick',0,-wall,2.368,2.36*u,.54,.664,hit=True)
+     if sign:f.box('brick',sign*.148*u,-wall,1.021,2.064*u,.54,2.05,hit=True)
+    else:f.box('brick',0,-wall,1.35,2.36*u,.54,2.7,hit=True)
+    rings.terrace(f,i,**terms)
+    f.box('patina',0,-wall,2.79,2.41*u,.652,.185,.018)
    base=2.037 if well is not None and i in (well,well+1) else 0
-   f.box('oak',-1.169,-13.28,2.55+base*.5,.196,.201,5.1-base)
-   f.box('bronze',-1.169,-13.28,4.988,.228,.25,.143)
-   f.beam('oak',(-1.172,-13.279,4.92),(1.172,-13.279,4.92),.117)
- f.turn('earth',0,0,[(-.141,8.567),(.02,8.567)],48)
- f.hit(0,0,-.17,17.5,17.5,.382)
- for s in (-1,1):f.hit(11.075*s,0,-.17,5.86,2.398,.382)
+   f.box('oak',-1.169*u,-wall,2.55+base*.5,.196,.201,5.1-base)
+   f.box('bronze',-1.169*u,-wall,4.988,.228,.25,.143)
+   f.beam('oak',(-1.172*u,-13.279-dw,4.92),(1.172*u,-13.279-dw,4.92),.117)
+ f.turn('earth',0,0,[(-.141,8.567+di),(.02,8.567+di)],48)
+ f.hit(0,0,-.17,17.5+2*di,17.5+2*di,.382)
+ # The sand runs out through each gate between the podium and the drum.
+ r=11.075+(di+dw)/2;depth=5.86+dw-di
+ for g in reversed(gates):
+  if 4*g%n:
+   with f.at(a=tau*g/n):f.hit(0,-r,-.17,2.398,depth,.382)
+   continue
+  # A gate on an axis keeps a world-aligned box.
+  s,c=((0,1),(1,0),(0,-1),(-1,0))[4*g//n%4]
+  f.hit(r*s if s else 0,-r*c if c else 0,-.17,*((depth,2.398) if s else (2.398,depth)),.382)
+
+def arena_piece(plan):
+ """An Arena builder for another site's arena.json (its 'seating' block)."""
+ import rings
+ seat=rings.seating(plan)
+ return lambda f:arena(f,seat)
 
 def lancet(f,broken=False):
  # Twin centres form the ogive. Each wedge follows a radius from the opposite jamb.

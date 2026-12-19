@@ -6,6 +6,7 @@ This page records the draft of Gideon that is ready to stage, how to rebuild it 
 
 * Check out branch `claude/peaceful-feynman-lbjgmr` of this repository at the commit that adds this page or later.
 * The downstream checkout used for the final build was skyrim-argonia `2ad3c04e3df151a10e1c1ea2810cd213eb90c88c`. The survey was researched against `178468086b13c6e84183ccf4e208deb22f32463d`. Inspect anchor changes in place records since then.
+* The draft was built, packed and transferred at `a56e80b`. Later commits generalise the kit (arena, roads, swing doors, hut layout, new-site records, site namespace) without changing Gideon: placements, piece bakes, pack groups and interaction rows were compared with that commit and are identical. A rebuild at the branch head should give the counts below.
 
 ## Prerequisites
 
@@ -62,6 +63,7 @@ Everything staged is in `work/Gideon/ProjectDraft`: `Data`, `LOD`, `registration
 * L3-18 inspection: closed by the owner's recorded instruction. 0 of 1,681 subjects have per-view approval and none is claimed; lane station reviews stand and in-game verification belongs to skyrim-argonia.
 * The owner accepted the L3-08, L3-18 and L3-01 decisions as recorded on 19 December 2026.
 * L3-01 layout: decided. Every clause of its acceptance holds on the final build. Building beside the Triumph stair and behind curtain lengths 0, 1 and 5 is optional enrichment beyond the stage bar.
+* Gutters: the two downpipe shoes of the fall tie at Chandler's shelter, at (−57.09, 1.45) and (−53.71, 1.45), discharge onto yard paving 7.8 m and 5.8 m from the nearest drain. Found by the new outfall check after the build was frozen. Geometry unchanged.
 * Daylight: 18 of 613 interior openings undecided.
 * Ruction Ring: the bearing of the four quarry lights differs by about one sector between hall plan and daylight projection. No grating is placed.
 * Giovesse huts 1 and 2 overlap 0.10 m on a shared party line. Their side slots are packed. Check the ground under hut 2's east eave in game.

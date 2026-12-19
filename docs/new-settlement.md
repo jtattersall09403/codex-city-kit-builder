@@ -28,6 +28,7 @@ Add top-level site nodes with piece, recipe or use and optional definitions from
 
 * The local atlas stores both triangle streams, oriented collision, sockets, material references and grouped placements. The site survey contains the resolved plans, footprint polygons, roles, entrance normals, load slots, approach points, street axes and cameras.
 * Review/collision.json and Review/render.json contain per-station paths, error, clearance and floor evidence. Investigate missing ground at every chunk edge, including exact world zero. A watertight collision proxy can hide a visible gap.
+* The survey also holds district.json and catalogue.json in the Gideon shape. A plan that moors a hull with a `berth`, `slip` or `landing` node gets survey/fleet.json, and one `arena` node gets plans/arena.json, so the mooring and seat-reach checks run on it. Put any other site plan a check reads (for example `open-yards`) under a top-level `plans` object; each entry is written as plans/NAME.json. Review/checks.json lists every generic check as passed, failed or skipped with the missing subject.
 * Review/pending.json enumerates required work. No entry is automatically accepted by a successful build. Use the full [authoring recipe](../skills/derive-architecture-kit/SKILL.md) for grey and colour, full study grids, functional and engine checks.
 * [Stage the independent viewer](standalone.md) after building shared maps and assets. The example ends at the ends of the street, so views beyond it include open sky.
 

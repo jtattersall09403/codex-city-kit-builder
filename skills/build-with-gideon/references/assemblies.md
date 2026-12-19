@@ -56,6 +56,8 @@ Give a freestanding building a reason for its separation, a finished back, a wor
 | `outshut` | Fit a rear ledger facing −Y. Width 4.36–8.2 m, depth 3.28–7.2 m, rise 1.13 m to 0.61 times depth. Select `bench` −1, 0 or 1 and a returning `cheek`. |
 | `lodge` | Choose Fork, Ripple or Spate trim. Keep a clear doorway wedge and check headroom below individual thatch tails. |
 
+A row of outshuts round a reed common is site data, not kit code: list each hut's name, local x and y, yawDegrees, width, depth, rise, bench and optional ivy sides, side or back packing and party run in the site's reedcourt.json, as Gideon's Giovesse huts are. `reedcourt.place` reads it through `reedcourt.huts` or takes another list as `layout`, and derives the packing positions from it.
+
 ## Carry the street to every threshold
 
 Assign every surface a boundary, purpose, finish, grade and owner. Draw a continuous section from threshold through footway, gutter, carriageway and approach. Give water a real outlet and preserve access around permanent ground fittings. For a terrace row set datum to finished rear paving minus sill elevation, between −0.55 and −0.03 m. A street at −0.024 m and sill at +0.011 m needs −0.035 m. Keep the room datum fixed.
@@ -103,6 +105,8 @@ On a site with its own terrain call the parts in this order and keep their resul
 4. `roadway.cut(crossings, width)` removes carriageway and both shoulders over each span. Pass it to `lanes.install` with the routes named in `bends`. A straight collision strip otherwise leaves an open wedge outside every bend.
 5. `roadway.revet(stations, width, sample, crossings)` returns the walls with their placements and a survey of side, chainage, height and footing.
 6. Refine the terrain mesh along every route at the centre, both kerbs, the shoulder edge and the wall line. A coarse landscape grid cannot hold a 0.1 m roadbed.
+
+For a network of routes use the two phase wrappers. `roadway.survey(routes, ground)` runs step one for each named route in order: a spec with `span` is a declared crossing, any other gives `line`, `width` and settle keywords, and a spec may be a function of the routes already settled for a branch that leaves a settled trunk. After steps two and the sampling, `roadway.install(lib, put, crossings, sample, width=..., network=roads, retain={route: options})` runs steps three to five and the walks and returns the piers, the cut for `lanes.install`, the wall surveys and the walks. Keep local exceptions in the options, such as a retained part of a route as `stations` or extra `skip` footprints, and pass `later=True` to place the walls with `works['retain']()` after the streets.
 
 `roadway.lay` runs steps three to five for one free-standing route and `roadway.walks` returns the centre, both flanks 0.45 m inside the kerbs and a transverse pass 1.9 m behind each landing. A route with an arch keeps its flanks within 2.05 m of the centre, clear of the parapet caps. Give `reach` where a gate throat is narrower still. Sweep each of them in both directions. `settlement.design` adds those paths and both end stations for every `roadway` node in a new-site plan. On a built site write each route's stations, width, throat `reach` and the crossings to `survey/outbound.json`. The site review then runs `route_walk.py`, which sweeps every route both ways on the visual and collision streams at both distances with terrain as collision, and `road_cost.py` for every plan with a `roadway` node.
 

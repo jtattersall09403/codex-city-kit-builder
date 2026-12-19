@@ -63,21 +63,28 @@ def outbound(ground):
  import roadway
  crossings.clear()
  way=roads['Blackwood Way']
- # The gate jambs close the near parapets and the south road turns across the far seat.
- crossings['Causeway']=[roadway.crossing(way[1],way[0],'deck',posts=(False,False))]
- crossings['East Bridge']=[roadway.crossing(roads['east'][-1],roads['east'][-2])]
- line,found=roadway.settle([p[:2] for p in roads['east'][-2::-1]],width('east'),ground,start=2.6,dry=1.5,fill=[(0,16)])
- fork=min(line,key=lambda p:math.dist(p[:2],roads['Watch track'][0][:2]))
- roads['east'][:-1]=line[::-1];crossings['East Road']=found
- # The south road is a dyke through the shallows with two sluices for the tide.
- sluices=[{'from':a,'to':a+12,'kind':'deck'} for a in (87,197)]
- roads['south'],crossings['South Road']=roadway.settle([p[:2] for p in roads['south']],width('south'),ground,start=2.6,dry=1.5,spans=sluices)
- # The track leaves square from the kerb of the east road and turns south after 7 m.
- # A deck begun on the centreline, or running beside the falling carriageway, would stand proud of it.
- i=line.index(fork);axis=unit(np.subtract(line[min(i+1,len(line)-1)][:2],line[max(i-1,0)][:2]))
- square=np.array([-axis[1],axis[0]]);square*=np.sign(square@np.subtract(roads['Watch track'][1][:2],fork[:2]))
- roads['Watch track'][:1]=[[*(np.array(fork[:2])+square*d).round(3).tolist(),2.6] for d in (width('east')/2,width('east')/2+7)]
- roads['Watch track'],crossings['Watch Track']=roadway.settle([p[:2] for p in roads['Watch track']],width('Watch track'),ground,start=fork[2],end=7.143,dry=1.5)
+ def watch(done):
+  # The track leaves square from the kerb of the east road and turns south after 7 m.
+  # A deck begun on the centreline, or running beside the falling carriageway, would stand proud of it.
+  line=done['East Road']['stations'];fork=min(line,key=lambda p:math.dist(p[:2],roads['Watch track'][0][:2]))
+  i=line.index(fork);axis=unit(np.subtract(line[min(i+1,len(line)-1)][:2],line[max(i-1,0)][:2]))
+  square=np.array([-axis[1],axis[0]]);square*=np.sign(square@np.subtract(roads['Watch track'][1][:2],fork[:2]))
+  head=[[*(np.array(fork[:2])+square*d).round(3).tolist(),2.6] for d in (width('east')/2,width('east')/2+7)]
+  return dict(line=head+roads['Watch track'][1:],width=width('Watch track'),start=fork[2],end=7.143,dry=1.5)
+ routes={
+  # The gate jambs close the near parapets and the south road turns across the far seat.
+  'Causeway':dict(span=(way[1],way[0],'deck',(False,False))),
+  'East Bridge':dict(span=(roads['east'][-1],roads['east'][-2])),
+  # The east road settles outward from its bridge seat; the fill holds the first 16 m.
+  'East Road':dict(line=roads['east'][-2::-1],width=width('east'),start=2.6,dry=1.5,fill=[(0,16)]),
+  # The south road is a dyke through the shallows with two sluices for the tide.
+  'South Road':dict(line=roads['south'],width=width('south'),start=2.6,dry=1.5,spans=[{'from':a,'to':a+12,'kind':'deck'} for a in (87,197)]),
+  'Watch Track':watch}
+ done=roadway.survey(routes,ground)
+ for name,route in done.items():crossings[name]=route['crossings']
+ roads['east'][:-1]=done['East Road']['stations'][::-1]
+ roads['south']=done['South Road']['stations']
+ roads['Watch track']=done['Watch Track']['stations']
 def cheek():
  # The run of North Rise whose west shoulder is retained above the level yard.
  return roads['North Rise'][:3]

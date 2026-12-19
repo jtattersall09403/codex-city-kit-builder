@@ -228,15 +228,21 @@ def build(lib,put):
  # Spans, seats and piers over every crossing the outbound survey found, on the sampled bed.
  import roadway
  outbound=('east','south','Watch track')
- found=[k for group in crossings.values() for k in group]
  span_width=lambda name:width({'Causeway':'Blackwood Way','Watch Track':'Watch track','South Road':'south'}.get(name,'east'))
- piers={name:roadway.spans(put,name,group,sample,lib=lib,width=span_width(name)) for name,group in crossings.items()}
+ # The lower North Rise shoulder stands on a cheek wall above the level court and hill walk, west side only.
+ # Castle Road is retained from the north gate to the common. The streets inside the walls keep their own edges.
+ # No wall may stand in another carriageway or shoulder where two routes meet.
+ retain={'North Rise':dict(stations=cheek(),crossings=(),least=.3,skip=[sh.LineString(np.array(cheek())[:,:2]).buffer(-12,single_sided=True)]),
+         **{k:{} for k in outbound},'Castle Road':dict(stations=roads['Castle Road'][4:])}
+ # The walls wait for the streets, which take the span cut.
+ works=roadway.install(lib,put,crossings,sample,width=width,span_width=span_width,network=roads,retain=retain,later=True)
+ piers=works['piers']
  import public_space
  public_space.install(lib,put,sample,support,triangulation,homes,roads,width,rect,closed)
  lib['Land']=lambda f:terrain(f,sample)
  lib['Water']=lambda f:f.face('glaze',[(-2500,-2500,0),(2500,-2500,0),(2500,2500,0),(-2500,2500,0)])
  import lanes
- cut=sh.union_all([roadway.cut(group,span_width(name)) for name,group in crossings.items()])
+ cut=works['cut']
  cx,cy=register.place(104,34,'Giovesse')
  cut=sh.union_all([cut,sh.box(cx-17.894,cy-13.47-10.52,cx-3.925,cy-13.47)])
  start,end=roads['Giovesse'][-3:-1]
@@ -260,21 +266,9 @@ def build(lib,put):
  # factor's house. The yard beyond falls back to the surveyed lower setts.
  toll=lanes.Apron((-80.12,14.97,2.7192),(-68.12,14.97,2.7192),2.6,.265,1.97)
  lanes.install(lib,put,roads,width,grade,cut,extensions,apron_z=2.6,aprons=[toll],bends=outbound)
- # The lower North Rise shoulder stands on a cheek wall above the level court and hill walk, west side only.
- line=cheek();east=sh.LineString(np.array(line)[:,:2]).buffer(-12,single_sided=True)
- others=[sh.LineString(np.array(p)[:,:2]).buffer(width(j)/2+roadway.SHOULDER+.6,cap_style='flat') for j,p in roads.items() if j!='North Rise']
- made,rows,cheeks=roadway.revet(line,width('North Rise'),sample,skip=[east,*others],least=.3)
- lib.update(made)
- for key,x,y,z in rows:put(key,x,y,z,0,'Road walls')
- # Retain each outbound shoulder that stands above its sampled bank.
- walls={}
- for k in (*outbound,'Castle Road'):
-  # Castle Road is retained from the north gate to the common. The streets inside the walls keep their own edges.
-  # No wall may stand in another carriageway or shoulder where two routes meet.
-  others=[sh.LineString(np.array(p)[:,:2]).buffer(width(j)/2+roadway.SHOULDER+.6,cap_style='flat') for j,p in roads.items() if j!=k]
-  made,rows,walls[k]=roadway.revet(roads[k][4:] if k=='Castle Road' else roads[k],width(k),sample,found,skip=others)
-  lib.update(made)
-  for key,x,y,z in rows:put(key,x,y,z,0,'Road walls')
+ # The cheek wall first, then each outbound shoulder that stands above its sampled bank.
+ works['retain']()
+ walls={k:works['walls'][k] for k in (*outbound,'Castle Road')}
  # One record for every installation beyond a gate, with the two roads that begin inside the walls.
  routes={k:dict(stations=roads[k],width=width(k)) for k in outbound}
  # The south gate throat is 5.43 m between its jambs and the garden stair lands on the east margin of the far seat.

@@ -157,8 +157,9 @@ def view_cost(site,boxes,costs,views,keep=None):
 def door_views(site):
  """Without registered cameras, stand 6 m in front of each door at eye height and look both ways."""
  views={}
+ doors=reservations.door_roles(dict(layout=site.rows,pieces=site.lib))
  for i,(k,x,y,z,a,g,*_) in enumerate(site.rows):
-  if k not in reservations.DOORS:continue
+  if k not in doors:continue
   eye=[x+6*sin(a),y-6*cos(a),z+1.7]
   views[f'{g}/{k}.{i}/in']=[eye,[x,y,z+1.2],28]
   views[f'{g}/{k}.{i}/out']=[eye,[x+12*sin(a),y-12*cos(a),z+1.7],28]
@@ -378,6 +379,7 @@ def measure(site,groups,pol,views,trace):
  rows,lib=site.rows,site.lib
  single=[[i] for i in range(len(rows))]
  keep=consolidate.protected(lib,separate=pol['separate'],motifs=trace.get('motifs'))
+ doors=reservations.door_roles(dict(layout=rows,pieces=lib))
  def totals(part):
   _,c,owners=site.table(part,cut=part is groups)
   return dict(references=len(owners),nearTriangles=int(c[:,0].sum()),nearShapes=int(c[:,1].sum()),
@@ -409,7 +411,7 @@ def measure(site,groups,pol,views,trace):
   groups=dict(merged=sum(len(g)>1 for g in groups),members=sum(len(g) for g in groups if len(g)>1),largest=max(map(len,groups),default=1),
               sharedMeshes=len(variants),repeatedPlacements=sum(variants.values())-len(variants),addedStoredTriangles=int(stored),split=trace['split']),
   independent=dict(Counter(r[0] for r in rows if r[0] in keep and r[0] not in consolidate.LAND).most_common()),
-  doors=sum(r[0] in reservations.DOORS for r in rows),
+  doors=sum(r[0] in doors for r in rows),
   sockets=dict(Counter(s[0] for r in rows for s in lib[r[0]].get('sockets',())).most_common()),
   cameras=dict(count=len(names),order='[median, 95th, most] of [triangles, shapes]',
    modular=spread(trace['before']),unrepaired=spread(trace['first']),packed=spread(trace['after']),
@@ -441,11 +443,12 @@ def gates(result,pol,site,groups,motifs=None):
  """Every reason this build must not ship packed, as text."""
  rows,lib=site.rows,site.lib
  keep=consolidate.protected(lib,separate=pol['separate'],motifs=motifs)
+ doors=reservations.door_roles(dict(layout=rows,pieces=lib))
  fails=[]
  if sorted(i for g in groups for i in g)!=list(range(len(rows))):fails.append('groups do not hold every placement once')
  for g in groups:
   if len(g)<2:continue
-  if any(rows[i][0] in keep or rows[i][0] in reservations.DOORS for i in g):fails.append(f'independent stock merged at row {g[0]}')
+  if any(rows[i][0] in keep or rows[i][0] in doors for i in g):fails.append(f'independent stock merged at row {g[0]}')
   if len({(rows[i][5],*consolidate.cell(rows[i],list(site.anchor))) for i in g})>1:fails.append(f'group at row {g[0]} crosses a cell or section')
  if result['cameras']['worse']:fails.append(f"{result['cameras']['worse']} cameras are worse than modular")
  if result['lights']['packedShapesOver']>result['lights']['modularShapesOver']:fails.append('packing put more shapes over the light limit')
@@ -559,10 +562,10 @@ if __name__=='__main__':
  cli=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
  cli.add_argument('output',nargs='?',type=Path)
  cli.add_argument('--check',action='store_true',help='plan, count and gate without writing meshes')
- cli.add_argument('--anchor',type=float,nargs=2,help='world x y of the site in game units. Defaults to the downstream Gideon anchor when ../project exists, else 0 0')
+ cli.add_argument('--anchor',type=float,nargs=2,help='world x y of the site in game units. Defaults to the downstream anchor of --namespace when ../project exists, else 0 0')
  cli.add_argument('--policy',type=Path,help='alternate policy file')
  cli.add_argument('--cameras',type=Path,help='directory with views.json and optional checks.json')
- cli.add_argument('--namespace',default='gideon')
+ cli.add_argument('--namespace',default=os.environ.get('SITE_NAMESPACE','gideon'),help='site namespace (default SITE_NAMESPACE, set by transfer.sh, else gideon): the downstream place id for the default anchor, reservation IDs and the mesh folder Data/meshes/Argonia/<Namespace>')
  cli.add_argument('--meshes',type=Path,default=Path(os.environ['MESH_OUT']) if 'MESH_OUT' in os.environ else None,help='modular mesh folder written by export.py (default Data/meshes/Argonia/<Namespace>)')
  cli.add_argument('--adopt',action='store_true',help='replace this staging root with the verified pack')
  cli.add_argument('--record',action='store_true',help='print the budget block for the city policy file')
@@ -574,7 +577,7 @@ if __name__=='__main__':
  if anchor is None:
   try:
    import stage as registered
-   anchor=registered.anchor('gideon')[:2].tolist()
+   anchor=registered.anchor(args.namespace)[:2].tolist()
   except Exception as error:
    # Cells, and so groups, follow the anchor. A new site is its own origin.
    print(f'pack: no registered anchor ({error!r}). Using 0 0',file=sys.stderr)

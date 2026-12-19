@@ -87,6 +87,9 @@ def assemble(rows,lib,origin,limit,span,*,separate=(),motifs=None,member=7000,de
  total caps a group.
  """
  keep=protected(lib,separate=separate,motifs=motifs)
+ # Every door stays its own reference, a swing leaf found on its frame's socket included.
+ from reservations import door_roles
+ doors=door_roles(dict(layout=rows,pieces=lib))
  bins=defaultdict(list)
  groups={i:[i] for i in range(len(rows))}
  def stats(g):
@@ -98,7 +101,7 @@ def assemble(rows,lib,origin,limit,span,*,separate=(),motifs=None,member=7000,de
  for i,row in enumerate(rows):
   k,g=row[0],row[5]
   # Separate registration offsets can shift Watch. Keep it individually staged.
-  if k in keep or g.startswith('Watch'):continue
+  if k in keep or k in doors or g.startswith('Watch'):continue
   t,_,n=stats([i])
   if t>member or t>dense*n:continue
   bins[g,cell(row,origin)].append(i)

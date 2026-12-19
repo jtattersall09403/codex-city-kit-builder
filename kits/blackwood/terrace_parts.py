@@ -42,8 +42,16 @@ def balustrade(f,n):
  for i in range(n):
   f.turn('freestone',(i-(n-1)/2)*.399,0,[(.181,.113),(.28,.106),(.487,.068),(.715,.121),(.815,.095),(.892,.105)],8)
  f.hit(0,0,.51,L,.34,1.02)
+def walked(walk,s):
+ """Whether a bay centred s metres along its run lies in a flagged stretch: walk is True or [(from, to), ...]."""
+ return walk is True or bool(walk) and any(a<=s<=b for a,b in walk)
 def parapet(A,points,gaps=(),ivy=True,trace=None,cap=False,solid=False,lib=None,walk=()):
+ """walk lays the flagged wall walk behind the rail where the pavement stops short: True for the
+ whole run or (from, to) stretches in metres along it from its first point. A bay is flagged
+ when its centre lies in a stretch, so the flag follows the plan, not the order of the trace."""
+ run=0.
  for j,(p,q) in enumerate(zip(points,points[1:])):
+  start=run;run+=hypot(*np.subtract(q,p)[:2])
   if j in gaps:continue
   x,y,z=p;v=np.subtract(q,p);d=hypot(*v[:2]);a=atan2(v[1],v[0]);n=max(1,round(d/3.2))
   if solid:
@@ -52,7 +60,7 @@ def parapet(A,points,gaps=(),ivy=True,trace=None,cap=False,solid=False,lib=None,
    lib[key]=lambda f,count=count:balustrade(f,count)
    if trace is not None:trace.append((x+.5*v[0],y+.5*v[1],z,a,d))
    A('TerraceBlind',x+.5*v[0],y+.5*v[1],z,a,d/3.2)
-   if trace is not None and len(trace)-1 in walk:A('TerraceWalk',x+.5*v[0],y+.5*v[1],z,a,d/3.2)
+   if walked(walk,start+.5*d):A('TerraceWalk',x+.5*v[0],y+.5*v[1],z,a,d/3.2)
    A(key,x+.5*v[0],y+.5*v[1],z,a,d/(count*.4))
    A('UrnPier',x,y,z,a)
    continue
@@ -60,7 +68,7 @@ def parapet(A,points,gaps=(),ivy=True,trace=None,cap=False,solid=False,lib=None,
   for i in range(n):
    u=(i+.5)/n
    if trace is not None:trace.append((x+u*v[0],y+u*v[1],z,a,d/n))
-   for k in ('Terrace','Rail')+('TerraceWalk',)*(trace is not None and len(trace)-1 in walk):A(k,x+u*v[0],y+u*v[1],z,a,d/n/3.2)
+   for k in ('Terrace','Rail')+('TerraceWalk',)*walked(walk,start+u*d):A(k,x+u*v[0],y+u*v[1],z,a,d/n/3.2)
    if ivy and (i+2*j)%4!=2 and not (trace is not None and backing.occupied(len(trace)-1)):
     t=x+(u-.061)*v[0];s=y+(u-.061)*v[1]
     A('Ivy',t+.85*sin(a),s-.85*cos(a),z+.294,a,.964,1,1.617+.574*cos(i*2.79+j))

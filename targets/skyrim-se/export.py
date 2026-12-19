@@ -175,6 +175,7 @@ def plan(soiled=False,*,model=None,precise_growth=False):
   folder=Path('atlas').resolve().parent
   if (folder/'room.json').is_file():room=json.loads((folder/'room.json').read_bytes())['shell']
  variants={};refs=[];names={}
+ doors=reservations.door_roles(model)  # leaves hung on a frame's swing socket included
  def add(key,scale,preset):
   name=slug(key,scale,preset)
   identity=(key,tuple(scale),preset)
@@ -199,7 +200,7 @@ def plan(soiled=False,*,model=None,precise_growth=False):
    s=np.array([1,1,stretch])
   preset=soiling.resolve(section,key,room) if painted else 'clean'
   name=add(key,s,preset)
-  refs.append(dict(mesh=name,type='DOOR' if key in reservations.DOORS else 'STAT',slot=reservations.DOORS.get(key),position=[x*70,y*70,z*70],yaw=-a,scale=factor,section=section))
+  refs.append(dict(mesh=name,type='DOOR' if key in doors else 'STAT',slot=doors.get(key),position=[x*70,y*70,z*70],yaw=-a,scale=factor,section=section))
  if not soiled:
   for key in model['pieces']:
    if key not in reservations.NO_MESH:add(key,np.ones(3),'clean')

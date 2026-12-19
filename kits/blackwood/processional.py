@@ -261,6 +261,9 @@ def register(lib):
                ProcessionArch=relieving,ProcessionSeat=threshold,ProcessionRunoff=runoff)
 
 variants={}
+# The seven-station layout build takes: the lower flight's foot and head, the turning
+# landing, then the upper flight's foot and head, between an approach and an exit station.
+LOWER,BEND,UPPER=slice(1,3),3,slice(4,6)
 def from_plan(A,axis,ivy=True):
     """Foot, lower flight end, bend, upper flight start, head, in local XYZ."""
     axis=np.asarray(axis,float)
@@ -274,16 +277,18 @@ def from_plan(A,axis,ivy=True):
         raise ValueError('Approaches must be tangent to their flights and turn under 39 degrees')
     build(variants,A,[axis[0],*axis,axis[-1]],ivy=ivy)
 
-def returns(lib,A,points,ends,section=(),margin=0.):
+def returns(lib,A,head,ends,section=(),margin=0.):
     """Carry both head lanterns into the platform parapet as pedestal walls.
 
+    head is the upper flight as two plan stations, its foot then its head
+    (points[UPPER] of a build layout).
     ends maps a hand (-1 left, 1 right, looking up) to the last two plan
     stations of the parapet run that stops at the stair, far then near.
     section lists the plain retaining courses below that run as material,
     outward and inward face from the rail line, low and high Z from the
     platform. margin paves that width beside a cheek cut into the platform.
     """
-    p,q=np.asarray(points[4],float),np.asarray(points[5],float)
+    p,q=(np.asarray(v,float) for v in head)
     a=atan2(*(q-p)[1::-1])-pi/2
     c,s=cos(a),sin(a);seats=[]
     for sign,(far,near) in sorted(ends.items()):
@@ -366,11 +371,12 @@ def pedestal(f,sign,line,e,section,margin):
             course(m,[*near,(v-.002,end-.002),(u+.002,end-.002)],-.034,.012)
 
 def build(lib,A,points,*,ivy=True):
+    """points is the seven-station layout: approach, LOWER flight, BEND, UPPER flight, exit."""
     register(lib)
     bearings=[]
-    bottom=points[1][2]
-    for tier,i in enumerate((1,4)):
-        p,q=map(np.asarray,points[i:i+2])
+    bottom=points[LOWER][0][2]
+    for tier,flight in enumerate((LOWER,UPPER)):
+        p,q=map(np.asarray,points[flight])
         dx,dy,H=q-p
         L=hypot(dx,dy);a=atan2(dy,dx)-pi/2
         bearings.append(a)
@@ -406,11 +412,11 @@ def build(lib,A,points,*,ivy=True):
         if not tier:at('ProcessionRunoff',0,0,0)
         at('ProcessionSeat',0,L+.545 if tier else -.545,(H if tier else 0)+.022,0,.916 if tier else 1.061)
     a,b=bearings
-    l,r=[np.linalg.norm(np.subtract(points[j],points[3])[:2]) for j in (2,4)]
+    l,r=[np.linalg.norm(np.subtract(v,points[BEND])[:2]) for v in (points[LOWER][1],points[UPPER][0])]
     from hashlib import sha256
     turn=atan2(sin(a-b),cos(a-b))
-    height=points[3][2]-bottom
+    height=points[BEND][2]-bottom
     key='ProcessionHinge'+sha256(np.round([turn,l,r,height],7).astype('<f8').tobytes()).hexdigest()[:10]
     lib[key]=lambda f:hinge(f,turn/2,l,r,height)
-    x,y,z=points[3]
+    x,y,z=points[BEND]
     A(key,x,y,z+.027,a-turn/2)

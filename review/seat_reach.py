@@ -21,7 +21,7 @@ def survey(vis,plan,seat):
  from scipy.sparse import csr_matrix
  from scipy.sparse.csgraph import connected_components
  g=navigate.grid(vis);m=len(g);cx,cy,cz=plan['centre']
- v=g[:,1:4].astype('f');v*=np.array([16,-16,8])/70;v+=np.array([-312+8/70,260-8/70,-12])
+ v=navigate.metres(g)
  to=np.zeros(g[-1,0]+1,'i');to[g[:,0]]=np.arange(m);nb=g[:,4:];p,q=np.where(nb>=0);t=to[nb[p,q]]
  near=np.hypot(v[:,0]-cx,v[:,1]-cy)<seat['outer']*3;keep=near[p]&near[t]
  _,cl=connected_components(csr_matrix((np.ones(keep.sum()),(p[keep],t[keep])),shape=(m,m)),directed=True,connection='strong')
@@ -34,7 +34,7 @@ def main():
  ap=argparse.ArgumentParser();ap.add_argument('--strict',action='store_true');ap.add_argument('--out',default='Review/seat-reach.json');o=ap.parse_args()
  import rings
  plan=json.load(open('plans/arena.json'));s=rings.seating(plan)
- seat=dict(n=36,rows=s['rows'],inner=8.25,outer=12.88,gates=s['gates'])
+ seat=dict(n=s['n'],rows=s['rows'],inner=s['inner'],outer=s['outer'],gates=s['gates'])
  report={k:survey(vis,plan,seat) for k,vis in (('render',True),('collision',False))}
  bad=[(k,x['gate'],x['row']) for k,rowsets in report.items() for x in rowsets if not x['reached']]
  for k,rowsets in report.items():

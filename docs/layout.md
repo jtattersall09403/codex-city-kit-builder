@@ -23,7 +23,7 @@ The catalogue at work/Gideon/survey/catalogue.json gives sockets, bounds, materi
 
 ## A second city
 
-Every [city.py](../tools/city.py) task takes `--site cities/<name>` and `--out work/<Name>`; without them it builds cities/gideon into work/Gideon. A site folder holds plan.json, views.json, the site modules the tasks call (Gideon's build.py, district.py, land.py, surveycams.py, craftcams.py, almanac.py and their helpers) and data files. Copy a Gideon module only to replace its local geography; keep reusable logic in the kits. The review and interiors tasks run each check whose data the site holds and print a skip naming the missing file otherwise:
+Every [city.py](../tools/city.py) task takes `--site cities/<name>` and `--out work/<Name>`; without them it builds cities/gideon into work/Gideon. A site folder holds plan.json, views.json, the site modules the tasks call (Gideon's build.py, district.py, land.py, surveycams.py, craftcams.py, almanac.py and their helpers) and data files. Copy a Gideon module only to replace its local geography; keep reusable logic in the kits. Kit modules read their surveyed layouts through `fabric.site_plan(NAME)`, from the work folder's plans/ or the site folder: moorings.json for the berths, arena.json for the ring and reedcourt.json for the huts of the reed common (`reedcourt.huts`, which `reedcourt.place` takes as `layout`). The review and interiors tasks run each check whose data the site holds and print a skip naming the missing file otherwise:
 
 | Site data | Checks it switches on |
 | --- | --- |
@@ -34,13 +34,14 @@ Every [city.py](../tools/city.py) task takes `--site cities/<name>` and `--out w
 | curtain.json | curtain_gap.py |
 | open-yards.json | open_band.py |
 | ground-intent.json | landhits.py (report) |
+| any gutter with an `outfall` socket | outfall_check.py (report): each shoe lands on a drain, a channel or open ground. `outfalls.drain` places the missing drains for a new site. |
 | macro.json | macro.py: pins, gates, traces, ridges, skylines, frontage, approaches (report) |
 | register-views.json | extra cameras per review subject in register_review.py |
 | occupancy-states.json | room_occupancy.py --states in the interiors task |
 | pack.json | pack.py --check in review and the packed transfer: policy keys that differ from the kit defaults and the recorded budget a later review must not exceed |
 | terrain-delta.json | tools/terrain_delta.py regions and required patch, on demand with a downstream heightmap ([terrain delta](terrain-delta.md)) |
 
-A site without a folder of its own, one or more streets from a settlement plan, uses `city.py new-site`. It runs [site_checks.py](../review/site_checks.py) after the pack check. Each check runs only when the new folder supplies its data: door pairs need rooms/index.json (written with --interiors), route walks need survey/outbound.json, seat reach plans/arena.json, the curtain gap plans/curtain.json, the open band plans/open-yards.json, moorings survey/fleet.json and vesselfit the fleet and rooms/index.json together. Every skip is recorded in Review/checks.json with the missing file.
+A site without a folder of its own, one or more streets from a settlement plan, uses `city.py new-site`. It writes the records the generic checks read in the Gideon survey shape: survey/district.json (every address and street), survey/catalogue.json (pieces and sockets), survey/fleet.json for each hull a `berth`, `slip` or `landing` node moors, plans/arena.json for the one ring an `arena` node places, and plans/NAME.json for each entry of the plan's own `plans` object (see `records` in [settlement.py](../kits/core/settlement.py)). It then runs [site_checks.py](../review/site_checks.py) after the pack check. Each check runs only when the new folder holds its subject and every file it reads: door pairs need rooms/index.json (written with --interiors), route walks survey/outbound.json, seat reach plans/arena.json, moorings survey/fleet.json, vesselfit a room in rooms/index.json whose exterior is a vessel of the fleet. The curtain gap and open band measure a walled city's survey (plans/curtain.json or plans/open-yards.json with blocks, backing, spaces and interiors), so a street site skips them. Every skip is recorded in Review/checks.json with the missing subject first.
 
 ## On-demand tools and notes
 

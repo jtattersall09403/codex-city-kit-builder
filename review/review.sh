@@ -24,6 +24,7 @@ when plans/open-yards.json python src/open_band.py
 # Report only: terrain a visitor sees in each named ground domain, and each open space against its programme.
 when plans/ground-intent.json python src/landhits.py atlas plans/ground-intent.json --out Review/ground
 when survey/spaces.json python src/realm.py
+python src/outfall_check.py --out Review/outfalls.json
 python src/register_review.py
 python src/sight.py
 python src/budget.py
