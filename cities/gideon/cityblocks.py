@@ -34,9 +34,7 @@ def fill(lib,at,homes,reserve,roads,width):
    if not isinstance(profile,dict) or set(profile)-{'passage','face','shades','folds','ivy'}:raise ValueError((tag,'bad frontage'))
    opened=profile.get('passage',through)
    if type(opened) is not bool:raise ValueError((tag,'bad passage'))
-   # A closed part is hollow. Wall it off wherever the next part of the same wing is an open passage.
-   beside=[parts[k].get('passage',through) if 0<=k<len(parts) else False for k in (part-1,part+1)]
-   seal=tuple(not opened and other for other in beside)
+   seal=returns.seals([k.get('passage',through) if isinstance(k,dict) else False for k in parts],part)
    A=at(*p,0,tag,z)
    returns.wing(A,np.array([p,q,a,b])-p,h,opened,'ochre' if i in (25,35) else 'plaster',
                 registry=lib,face=profile.get('face'),shades=profile.get('shades'),folds=profile.get('folds',()),ivy=profile.get('ivy',()),seal=seal)

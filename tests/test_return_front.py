@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 for path in ('kits/core','kits/blackwood'):
     sys.path.append(str(ROOT/path))
 from fabric import Fabric,frame
-from returns import wing
+from returns import wing,seals
 import streets, civic, promenade, fittings
 
 def assemble(angle=0., passage=False, levels=2, **kwargs):
@@ -19,6 +19,11 @@ def assemble(angle=0., passage=False, levels=2, **kwargs):
     return rows
 
 class Frontage(unittest.TestCase):
+    def test_closed_part_seals_toward_open_neighbours(self):
+        # Four parts of an unseen wing: open, closed, closed, open.
+        flags=[True,False,False,True]
+        self.assertEqual([seals(flags,i) for i in range(4)],[(False,False),(True,False),(False,True),(False,False)])
+        self.assertEqual(seals([False],0),(False,False))
     def test_shop(self):
         for a in (-1.23,0.,2.47):
             before=assemble(a)

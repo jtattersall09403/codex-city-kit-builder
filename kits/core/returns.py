@@ -121,6 +121,11 @@ def throat(poly,mid,angle):
  # plus one body behind the face, so that bay is built solid rather than as a blind arch.
  import shapely as sh
  return sh.LineString([mid,mid+40*np.array([-sin(angle),cos(angle)])]).intersection(sh.Polygon(poly)).length
+def seals(passages,part):
+ """Seal flags (left, right) for one part of a wing from the passage flag of every part.
+ A closed part is hollow, so wall it off wherever the next part of the same wing is an open passage."""
+ beside=[passages[k] if 0<=k<len(passages) else False for k in (part-1,part+1)]
+ return tuple(not passages[part] and other for other in beside)
 def wing(A,ends,levels=2,passage=False,upper='plaster',registry=None,*,face=None,shades=None,folds=(),ivy=(),seal=(False,False),turn=None):
  r=np.array(ends,float)
  if r.shape!=(4,2) or not np.isfinite(r).all() or levels not in (1,2,3):raise ValueError('four section points and storey count')
