@@ -4,6 +4,7 @@ from collections import Counter
 from pathlib import Path
 import numpy as np
 from scrutiny import build_hash
+import reservations
 def load(path):return json.loads(Path(path+'.json').read_text())
 def dump(o):return json.dumps(o,separators=(',',':'),allow_nan=False)
 def ident(key):return hashlib.sha256(key.encode()).hexdigest()[:16]
@@ -274,13 +275,13 @@ def make():
    put('socket',key,j,role,*world([X,Y,Z]),math.atan2(direction[0],-direction[1]))
   if k.startswith('Mark'):put('sign',key,owner,k)
   if k=='Throat' and g!='Giovesse':suggest(owner,'guard survey','gate centre, keep passage clear',[x,y,z,a])
-  if k in ('Leaf','Casement','Hatch','WicketLeafL','WicketLeafR'):
-   # A swing leaf is a same-cell door with no interior.
-   role={'Leaf':'entry','Casement':'gallery','Hatch':'trap','WicketLeafL':'swing','WicketLeafR':'swing'}[k]
+  if k in reservations.DOORS:
+   # A swing leaf is a same-cell door with no interior. The export reads the same table.
+   role=reservations.DOORS[k]
    stub=g+'/'+role;slots[stub]+=1;slot=stub+'.'+str(slots[stub])
    sig='DOOR'
    put('interaction',slot,'gideon/'+ident(slot),key,sig,role,owner,None,None,None,'unallocated')
-   if sig=='DOOR' and k not in ('Casement','WicketLeafL','WicketLeafR'):
+   if sig=='DOOR' and role not in ('gallery','swing'):
     mode='dungeon' if g=='Giovesse' else 'undercroft' if g in ('West arena yard','Watch') else 'ship' if owner.startswith('vessel/') else 'building'
     put('interior','reservation/'+slot,owner,slot,mode,None,'reserved connection only')
  if Path('Review/services.json').exists():
