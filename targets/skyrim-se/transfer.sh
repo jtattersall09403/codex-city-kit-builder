@@ -9,7 +9,7 @@ source=.
 if test "${PACK:-1}" != 0; then
  # Pack by the recorded policy, export again and read both exports back.
  # A failed gate stops here, before the long project build. PACK=0 keeps the modular export.
- anchor=$(python -c "import stage;print(*stage.anchor('gideon')[:2])")
+ anchor=$(python -c "import sys;sys.path.insert(0,'src');import stage;print(*stage.anchor('gideon')[:2])")
  python src/pack.py "$p/packed" --anchor $anchor --meshes "$p/Data/meshes/Argonia/Gideon"
  rm -r "$p/Data/meshes"
  mv "$p/packed/Data/meshes" "$p/Data/meshes"
