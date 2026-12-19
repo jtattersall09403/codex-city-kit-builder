@@ -63,7 +63,16 @@ def _bake(meta,web=None):
  if 'Land' in lib and 'DrainSlot' in lib:
   import ground_dress
   from collections import Counter
-  ground_dress.place(scene,index,root/'city0.bin' if web is None else web.positions)
+  path=root/'city0.bin' if web is None else web.positions
+  ground_dress.place(scene,index,path)
+  # A stock drain under each gutter shoe that still discharges onto paving, bedded on that paving.
+  import outfalls,zones
+  def paving(x,y,z):
+   top=np.full(len(x),np.nan)
+   for i,hits,heights,_ in zones.trace(dict(layout=scene,pieces=index),path,np.column_stack((x,y,z))):
+    if scene[i][0].startswith(('Yard','Lane')) or scene[i][0]=='Apron':top[hits]=np.fmax(top[hits],heights)
+   return top
+  outfalls.drain(lib,scene,paving,group='')
   counts=Counter(r[0] for r in scene)
   for row in rows:row[4]=counts[row[0]]
  Path("survey/burial.json").write_text(json.dumps(reduction,indent=1))

@@ -6,7 +6,7 @@ This page records the draft of Gideon that is ready to stage, how to rebuild it 
 
 * Check out branch `claude/peaceful-feynman-lbjgmr` of this repository at the commit that adds this page or later.
 * The downstream checkout used for the final build was skyrim-argonia `2ad3c04e3df151a10e1c1ea2810cd213eb90c88c`. The survey was researched against `178468086b13c6e84183ccf4e208deb22f32463d`. Inspect anchor changes in place records since then.
-* The draft was built, packed and transferred at `a56e80b`. Later commits generalise the kit (arena, roads, swing doors, hut layout, new-site records, site namespace) without changing Gideon: placements, piece bakes, pack groups and interaction rows were compared with that commit and are identical. A rebuild at the branch head should give the counts below.
+* The draft was built, packed and transferred at `a56e80b`. Later commits generalise the kit (arena, roads, swing doors, hut layout, new-site records, site namespace) without changing Gideon: placements, piece bakes, pack groups and interaction rows were compared with that commit and are identical. The commit after `b1a0e13` changes Gideon on purpose: the build seats a stock `DrainSlot` under each gutter shoe that discharges onto paving (`kits/core/outfalls.drain`, bedded on the paving under the shoe), which adds two drains under the fall tie at Chandler's shelter. The local `work/Gideon` draft predates that commit and does not hold the drains; the Argonia agent rebuilds from source anyway. A side rebuild at that commit (`work/GideonNext`: survey, review and pack check, with the maps and interior shells carried over from `work/Gideon`) gave the survey-frame counts below; its layout equals the draft's with the two drains appended. The project variant was not transferred in the side folder, so its counts marked derived are reasoned from the same change. A rebuild at the branch head should give the counts below.
 
 ## Prerequisites
 
@@ -28,20 +28,20 @@ The staged draft lives under `work`, which is never committed. A fresh checkout 
 | Transfer | `python tools/city.py transfer` | 14 min | not measured |
 | Terrain delta | `python tools/terrain_delta.py HEIGHTMAP.npy --origin WEST NORTH --anchor -242503.7 -450.6 --watch 159.45 -193.68` | seconds | not measured |
 
-After an accepted rebuild, copy the printed budget into `cities/gideon/pack.json`. Run `python -m unittest discover -s tests` before staging; 1,035 tests pass with 9 skipped.
+After an accepted rebuild, copy the printed budget into `cities/gideon/pack.json`. Run `python -m unittest discover -s tests` before staging; 1,059 tests pass with 9 skipped.
 
 ## Expected counts
 
 | Check | Survey frame | Project variant |
 | --- | ---: | ---: |
-| Placements after packing | 2,770 (4,051 modular) | 2,777 |
-| NIF files | 1,792 | 1,800 |
+| Placements after packing | 2,771 (4,053 modular) | 2,778 (derived) |
+| NIF files | 1,793 (derived) | 1,801 (derived) |
 | DDS textures | 86 | 86 |
 | Navigation goals passed, both streams | 615 of 615, 219 journeys | 620, 224 journeys |
 | Door slots in `interactions.json` | | 87 |
 | Object LOD models, files | 401, 802 | 400, 800 |
 
-Packing gives 14,631 near and 10,617 distant shapes, 679 groups, an LOD4 worst block of 9,061 of 9,327 triangles and an LOD8 worst block of 12,003 of 14,263. The readback differs from the modular export by at most 0.00018 units in position, 0.000086 in collision, 0.0093 in normals and 0.060 in tangents. Interiors: 83 of 83 door pairs clear, 4 vessel shells with no failure, 17 vessels with no mooring failure, 1,095 headroom sweeps with no contact.
+Packing gives 14,639 near and 10,621 distant shapes, 680 groups (the two drains form one new merged group with its own mesh, hence one more NIF), an LOD4 worst block of 9,061 of 9,327 triangles and an LOD8 worst block of 12,003 of 14,263. The readback differs from the modular export by at most 0.00018 units in position, 0.000086 in collision, 0.0093 in normals and 0.060 in tangents. Interiors: 83 of 83 door pairs clear, 4 vessel shells with no failure, 17 vessels with no mooring failure, 1,095 headroom sweeps with no contact.
 
 ## Output locations
 
@@ -63,7 +63,6 @@ Everything staged is in `work/Gideon/ProjectDraft`: `Data`, `LOD`, `registration
 * L3-18 inspection: closed by the owner's recorded instruction. 0 of 1,681 subjects have per-view approval and none is claimed; lane station reviews stand and in-game verification belongs to skyrim-argonia.
 * The owner accepted the L3-08, L3-18 and L3-01 decisions as recorded on 19 December 2026.
 * L3-01 layout: decided. Every clause of its acceptance holds on the final build. Building beside the Triumph stair and behind curtain lengths 0, 1 and 5 is optional enrichment beyond the stage bar.
-* Gutters: the two downpipe shoes of the fall tie at Chandler's shelter, at (−57.09, 1.45) and (−53.71, 1.45), discharge onto yard paving 7.8 m and 5.8 m from the nearest drain. Found by the new outfall check after the build was frozen. Geometry unchanged.
 * Daylight: 18 of 613 interior openings undecided.
 * Ruction Ring: the bearing of the four quarry lights differs by about one sector between hall plan and daylight projection. No grating is placed.
 * Giovesse huts 1 and 2 overlap 0.10 m on a shared party line. Their side slots are packed. Check the ground under hut 2's east eave in game.

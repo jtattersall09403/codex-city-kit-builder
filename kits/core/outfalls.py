@@ -38,8 +38,9 @@ def local(lib,rows,emitters=EMITTERS):
 def drain(lib,rows,ground=None,*,piece='DrainSlot',merge=.8,reach=1.5,group='Outfalls',emitters=EMITTERS):
     """Seat one stock drain under each outfall of the placed rows and append it to rows.
 
-    The drain stands at the outfall in plan, on ground(x, y) when a sampler is given or else on
-    the datum of the host placement. An outfall with a drain already within reach, or one this
+    The drain stands at the outfall in plan, on ground(x, y, z) when a sampler is given, z being
+    the shoe mouth to search below, or else on the datum of the host placement, which is also
+    used where the sampler finds no surface (nan). An outfall with a drain already within reach, or one this
     call placed within merge, takes no other. Returns the new rows.
     """
     if piece not in lib:
@@ -50,7 +51,8 @@ def drain(lib,rows,ground=None,*,piece='DrainSlot',merge=.8,reach=1.5,group='Out
     for o in sockets(rows,local(lib,rows,emitters)):
         x,y,_=o['position']
         if any(math.dist((x,y),q)<reach for q in have) or any(math.dist((x,y),q[1:3])<merge for q in new):continue
-        z=float(np.ravel(ground(np.array([x]),np.array([y])))[0]) if ground is not None else o['datum']
+        z=float(np.ravel(ground(np.array([x]),np.array([y]),np.array([o['position'][2]])))[0]) if ground is not None else math.nan
+        if not math.isfinite(z):z=o['datum']
         new.append([piece,x,y,z,o['yaw'],group or o['host'],1,1,1])
     rows.extend(new)
     return new

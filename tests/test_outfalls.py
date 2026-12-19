@@ -36,6 +36,17 @@ class Outfalls(unittest.TestCase):
         verdicts=[r['verdict'] for r in outfalls.audit(self.found,self.rows)]
         self.assertEqual(verdicts,['drain','drain'])
 
+    def test_drain_on_sampled_ground(self):
+        # The sampler searches below each shoe mouth; where it finds nothing the drain keeps the datum.
+        seen=[]
+        def ground(x,y,z):
+            seen.append(float(z[0]));return np.array([3.9 if x[0]<self.found[1]['position'][0]+.1 else np.nan])
+        rows=self.rows[:1]
+        new=outfalls.drain(self.lib,rows,ground)
+        self.assertEqual(len(new),2)
+        np.testing.assert_allclose(seen,[o['position'][2] for o in self.found])
+        self.assertEqual(sorted(r[3] for r in new),sorted([3.9 if o['position'][0]<self.found[1]['position'][0]+.1 else 4.1 for o in self.found]))
+
     def test_audit_open_ground_and_paving(self):
         x0=self.found[1]['position'][0]
         top=lambda x,y,z:'Land' if abs(x-x0)<1e-6 else 'Paving'
