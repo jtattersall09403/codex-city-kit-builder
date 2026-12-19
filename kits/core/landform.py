@@ -30,3 +30,10 @@ def curtain_support(stations,offsets,*,inset=1.04):
  support=plan_area.intersection(ring).union(ring.buffer(-inset,join_style='mitre'))
  if support.geom_type!='Polygon' or support.interiors:raise ValueError('broken curtain')
  return list(support.exterior.coords)[:-1]
+def hold_foot(z,beyond,*,top,face,rise=.6,reach=6.,keep=None):
+ """Hold the ground below a plinth top along a wall foot so no bank rides up the ledge.
+ beyond is metres outside the wall axis. Within face of the axis the ground stays at or below top;
+ beyond it the limit climbs at rise per metre to reach. keep marks ground left alone (roads, bridges)."""
+ hold=(beyond>0)&(beyond<reach)
+ if keep is not None:hold&=~keep
+ return np.where(hold,np.minimum(z,top+np.maximum(beyond-face,0)*rise),z)

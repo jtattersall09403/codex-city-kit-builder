@@ -28,4 +28,20 @@ class TestCurtainSupport(unittest.TestCase):
         with self.assertRaises(ValueError):
             support([(0,0),(10,0),(0,10),(10,10)],[[(0,0),(0,0)],[(10,0),(10,0)],[(0,10),(0,10)],[(10,10),(10,10)]])
 
+class TestHoldFoot(unittest.TestCase):
+    def test_bank_held_below_plinth_and_road_kept(self):
+        # An unseen wall along y=0 with the town to the south; a bank rising north to 4 m and a road at x 5..7.
+        import numpy as np
+        y,x=np.mgrid[-4:10:57j,0:12:49j]
+        z=np.clip(2+.4*y,0,4.)
+        road=(x>=5)&(x<=7)
+        out=landform.hold_foot(z,y,top=3.,face=1.2,rise=.5,reach=8.,keep=road)
+        foot=(y>0)&(y<=1.2)&~road
+        self.assertTrue(np.all(out[foot]<=3.+1e-9))
+        self.assertTrue(np.all(out[(y>1.2)&(y<8)&~road]<=3.+.5*(y[(y>1.2)&(y<8)&~road]-1.2)+1e-9))
+        self.assertTrue(np.array_equal(out[road],z[road]))
+        self.assertTrue(np.array_equal(out[y<=0],z[y<=0]))
+        self.assertTrue(np.array_equal(out[y>=8],z[y>=8]))
+        self.assertTrue(np.all(out<=z))
+
 if __name__=='__main__':unittest.main()

@@ -4,7 +4,7 @@ import register
 from scipy.ndimage import gaussian_filter,distance_transform_edt,map_coordinates
 import shapely as sh
 from PIL import Image,ImageDraw
-from landform import transplant,curtain_support
+from landform import transplant,curtain_support,hold_foot
 plan=json.load(open('survey/plan.json'))
 def loc(p):return ((p[0]-663)*600/1280,(542-p[1])*600/1259)
 x0,y1=loc([0,0]);x1,y0=loc(plan['pixels'])
@@ -239,7 +239,7 @@ def field(pads,retaining=(),*,support=None,foot=None):
  # axis. Natural bank above that rode up the ledge to the wall face. Hold it 0.15 m below the plinth
  # top to 1.45 m out and let it climb back at 0.6 beyond. Roads keep their own beds.
  if foot is not None:
-  z=np.where((beyond>0)&(beyond<6)&(md>2)&~bridge,np.minimum(z,2.79+np.maximum(beyond-1.45,0)*.6),z)
+  z=hold_foot(z,beyond,top=2.79,face=1.45,keep=(md<=2)|bridge)
  # No graded crease may stand through an outbound carriageway or its shoulders.
  # The east gate apron beyond the tower faces counts as part of its outbound route.
  ways=[(roads[k],width(k)) for k in ('east','south','Watch track')]+[(roads['Blackwood Way'][-2:],width('Blackwood Way'))]
