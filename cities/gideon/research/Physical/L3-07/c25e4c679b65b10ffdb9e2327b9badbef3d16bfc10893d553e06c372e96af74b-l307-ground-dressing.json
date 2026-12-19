@@ -1,0 +1,6574 @@
+{
+ "seed": 129,
+ "excluded": [
+  "road/Blackwood Way",
+  "road/North Rise",
+  "road/Castle Road",
+  "road/Quayside",
+  "road/Pilgrim Lane",
+  "road/Toll Lane",
+  "road/Triumph",
+  "road/east",
+  "road/south",
+  "road/Giovesse",
+  "road/Bath approach",
+  "road/Forge approach",
+  "road/Common entry",
+  "road/Watch track",
+  "walk/Backwater 1",
+  "walk/Backwater 2",
+  "walk/Backwater 3",
+  "walk/Lodge 1",
+  "walk/Lodge 2",
+  "walk/Lodge 3",
+  "walk/Lodge 4",
+  "walk/Lodge 5",
+  "walk/Lodge 6",
+  "walk/Lodge 7",
+  "walk/Lodge 8",
+  "walk/Lodge 9",
+  "walk/Bank courier stage",
+  "walk/Net ferry stage",
+  "walk/Reed carrier stage",
+  "walk/Dispatch boat stage",
+  "walk/Shuttle stage",
+  "walk/Marsh ferry stage",
+  "walk/Pilot canoe stage",
+  "walk/Salt boat stage",
+  "walk/River float stage",
+  "walk/arena/West walk",
+  "walk/arena/East walk",
+  "arrival/Arcade alley",
+  "arrival/Arena back passage",
+  "arrival/Barracks court",
+  "arrival/Bathhouse steam court",
+  "arrival/Castle bank",
+  "arrival/Cloister north",
+  "arrival/Cloister south",
+  "arrival/Company lane",
+  "arrival/Company yard",
+  "arrival/Court of justice",
+  "arrival/Court record walk",
+  "arrival/East abutment",
+  "arrival/East curtain walk",
+  "arrival/East vomitory",
+  "arrival/Farriers court",
+  "arrival/Fish court",
+  "arrival/Gate of the baths",
+  "arrival/Gatehouse yard",
+  "arrival/Giovesse common",
+  "arrival/Governor garden walk",
+  "arrival/Grille passage",
+  "arrival/Herbalists end",
+  "arrival/Herbalists yard",
+  "arrival/Jail lane",
+  "arrival/Linen frontage",
+  "arrival/Linen passage",
+  "arrival/Lower arcade",
+  "arrival/Lower east walk",
+  "arrival/Netmakers lane",
+  "arrival/North curtain walk",
+  "arrival/Palace return",
+  "arrival/Pilgrim court",
+  "arrival/Quay backwalk",
+  "arrival/Scriptorium passage",
+  "arrival/Slag passage",
+  "arrival/South curtain walk",
+  "arrival/South prospect",
+  "arrival/Spice market",
+  "arrival/Spice passage",
+  "arrival/Temple entry",
+  "arrival/Toll court",
+  "arrival/Triumphal stair",
+  "arrival/Twyllbek forecourt",
+  "arrival/Upper gate court",
+  "arrival/Upper mews",
+  "arrival/Warden court",
+  "arrival/West vomitory",
+  "house/Governor",
+  "entrance/Governor/0",
+  "house/Governor wing -1",
+  "house/Governor wing 1",
+  "house/Courthouse",
+  "entrance/Courthouse/0",
+  "house/Records",
+  "entrance/Records/0",
+  "house/Dibellaseum",
+  "entrance/Dibellaseum/0",
+  "house/Cloister -1",
+  "entrance/Cloister -1/0",
+  "house/Cloister 1",
+  "entrance/Cloister 1/0",
+  "house/Bathhouse",
+  "entrance/Bathhouse/0",
+  "house/Company",
+  "entrance/Company/0",
+  "house/Jail",
+  "entrance/Jail/0",
+  "house/Smithy",
+  "entrance/Smithy/0",
+  "house/Herbalist",
+  "entrance/Herbalist/0",
+  "house/General store",
+  "entrance/General store/0",
+  "house/Tenement 14",
+  "entrance/Tenement 14/0",
+  "house/Tenement 15",
+  "entrance/Tenement 15/0",
+  "house/Tenement 16",
+  "entrance/Tenement 16/0",
+  "house/Tenement 17",
+  "entrance/Tenement 17/0",
+  "house/Tenement 18",
+  "entrance/Tenement 18/0",
+  "house/Tenement 19",
+  "entrance/Tenement 19/0",
+  "house/Tenement 20",
+  "entrance/Tenement 20/0",
+  "house/Tenement 21",
+  "entrance/Tenement 21/0",
+  "house/Tenement 22",
+  "entrance/Tenement 22/0",
+  "house/Tenement 23",
+  "entrance/Tenement 23/0",
+  "house/Tenement 24",
+  "entrance/Tenement 24/0",
+  "house/Tenement 25",
+  "entrance/Tenement 25/0",
+  "house/Tenement 26",
+  "entrance/Tenement 26/0",
+  "house/Tenement 27",
+  "entrance/Tenement 27/0",
+  "house/Tenement 28",
+  "entrance/Tenement 28/0",
+  "house/Tenement 29",
+  "entrance/Tenement 29/0",
+  "house/Tenement 30",
+  "entrance/Tenement 30/0",
+  "house/Tenement 31",
+  "entrance/Tenement 31/0",
+  "house/Tenement 32",
+  "entrance/Tenement 32/0",
+  "house/Tenement 33",
+  "entrance/Tenement 33/0",
+  "house/Tenement 34",
+  "entrance/Tenement 34/0",
+  "house/Tenement 35",
+  "entrance/Tenement 35/0",
+  "house/Tenement 36",
+  "entrance/Tenement 36/0",
+  "house/Tenement 37",
+  "entrance/Tenement 37/0",
+  "house/Tenement 38",
+  "entrance/Tenement 38/0",
+  "house/Tenement 39",
+  "entrance/Tenement 39/0",
+  "house/Tenement 40",
+  "entrance/Tenement 40/0",
+  "house/Tenement 41",
+  "entrance/Tenement 41/0",
+  "house/Weaver",
+  "entrance/Weaver/0",
+  "house/Dyer",
+  "entrance/Dyer/0",
+  "house/Giovesse hut 1",
+  "entrance/Giovesse hut 1/0",
+  "house/Giovesse hut 2",
+  "entrance/Giovesse hut 2/0",
+  "house/Giovesse hut 3",
+  "entrance/Giovesse hut 3/0",
+  "entrance/Reed lodge 1/0",
+  "entrance/Reed lodge 2/0",
+  "entrance/Reed lodge 3/0",
+  "entrance/Reed lodge 4/0",
+  "entrance/Reed lodge 5/0",
+  "entrance/Reed lodge 6/0",
+  "entrance/Reed lodge 7/0",
+  "entrance/Reed lodge 8/0",
+  "entrance/Reed lodge 9/0",
+  "house/Castle bank factors",
+  "entrance/Castle bank factors/0",
+  "house/Castle bank tally house",
+  "entrance/Castle bank tally house/0",
+  "house/Castle gate toll house",
+  "entrance/Castle gate toll house/0",
+  "house/Upper gate eel seller",
+  "entrance/Upper gate eel seller/0",
+  "house/Upper gate herb dryer",
+  "entrance/Upper gate herb dryer/0",
+  "Quay/Throat/0",
+  "South/Throat/13",
+  "East/Throat/24",
+  "North/Throat/38",
+  "Water/Throat/54",
+  "Governor/Leaf/208",
+  "Courthouse/Leaf/616",
+  "Courthouse/Pronaos/643",
+  "Courthouse/WritFrame/644",
+  "Courthouse/SessionBell/645",
+  "Records/Leaf/654",
+  "Dibellaseum/Leaf/688",
+  "Cloister -1/Leaf/733",
+  "Cloister -1/StoneSeat/741",
+  "Cloister -1/WallFont/748",
+  "Cloister -1/Grate/749",
+  "Cloister 1/Leaf/757",
+  "Cloister 1/StoneSeat/765",
+  "Cloister 1/StoneSeat/774",
+  "Bathhouse/Leaf/790",
+  "Company/Leaf/830",
+  "Jail/Leaf/868",
+  "Smithy/Leaf/899",
+  "Herbalist/Leaf/928",
+  "General store/Leaf/961",
+  "Tenement 14/Leaf/995",
+  "Tenement 15/Leaf/1021",
+  "Tenement 16/Leaf/1052",
+  "Tenement 17/Leaf/1087",
+  "Tenement 18/Leaf/1127",
+  "Tenement 19/Leaf/1160",
+  "Tenement 20/Leaf/1202",
+  "Tenement 21/Leaf/1238",
+  "Tenement 22/Leaf/1269",
+  "Tenement 23/Leaf/1288",
+  "Tenement 24/Leaf/1312",
+  "Tenement 25/Leaf/1340",
+  "Tenement 26/Leaf/1382",
+  "Tenement 27/Leaf/1418",
+  "Tenement 28/Leaf/1461",
+  "Tenement 29/Leaf/1492",
+  "Tenement 30/Leaf/1518",
+  "Tenement 31/Leaf/1543",
+  "Tenement 32/Leaf/1574",
+  "Tenement 33/Leaf/1610",
+  "Tenement 34/Leaf/1650",
+  "Tenement 35/Leaf/1678",
+  "Tenement 36/Leaf/1706",
+  "Tenement 37/Leaf/1734",
+  "Tenement 38/Leaf/1763",
+  "Tenement 39/Leaf/1784",
+  "Tenement 40/Leaf/1801",
+  "Tenement 41/Leaf/1820",
+  "Weaver/Leaf/1844",
+  "Dyer/Leaf/1872",
+  "West arena yard/Leaf/2011",
+  "West arena yard/WallFont/2045",
+  "Upper terraces/StoneSeat/2443",
+  "Upper terraces/StoneSeat/2444",
+  "Upper terraces/StoneSeat/2445",
+  "Upper terraces/StoneSeat/2446",
+  "Upper terraces/StoneSeat/2447",
+  "Upper terraces/WallFont/2448",
+  "Upper terraces/Grate/2449",
+  "Dyer/CatchLong/2480",
+  "Tenement 36/CatchLong/2481",
+  "Tenement 19/CatchLong/2489",
+  "Weaver/CatchLong/2499",
+  "Weaver/CatchLong/2500",
+  "Watch/Hatch/2831",
+  "Giovesse/Hatch/2843",
+  "Giovesse hut 1/Leaf/2859",
+  "Giovesse hut 2/Leaf/2863",
+  "Giovesse hut 3/Leaf/2866",
+  "Port/Grate/2876",
+  "Port/Grate/2884",
+  "Port/Grate/2895",
+  "Port/Grate/2906",
+  "Saxhleel/Leaf/3104",
+  "Saxhleel/Leaf/3110",
+  "Saxhleel/Leaf/3116",
+  "Saxhleel/Leaf/3124",
+  "Saxhleel/Leaf/3132",
+  "Saxhleel/Leaf/3140",
+  "Saxhleel/Leaf/3146",
+  "Saxhleel/Leaf/3152",
+  "Saxhleel/Leaf/3158",
+  "Soulrest coaster/Leaf/3165",
+  "Soulrest coaster/Hatch/3167",
+  "Salt lighter/Hatch/3173",
+  "Tide-Born visitor/Leaf/3181",
+  "Jail/Scupper/3264",
+  "Jail/CatchLong/3265",
+  "Smithy/Scupper/3270",
+  "Smithy/CatchLong/3271",
+  "General store/Scupper/3284",
+  "General store/CatchFine/3285",
+  "Tenement 14/Scupper/3289",
+  "Tenement 14/CatchFine/3290",
+  "Tenement 15/Scupper/3294",
+  "Tenement 15/CatchFine/3295",
+  "Tenement 15/StoneSeat/3298",
+  "Tenement 16/StoneSeat/3302",
+  "Tenement 17/Scupper/3306",
+  "Tenement 17/CatchLong/3307",
+  "Tenement 18/Scupper/3312",
+  "Tenement 18/CatchFine/3313",
+  "Tenement 19/Scupper/3317",
+  "Tenement 19/CatchLong/3318",
+  "Tenement 20/StoneSeat/3324",
+  "Tenement 21/Scupper/3327",
+  "Tenement 21/CatchLong/3328",
+  "Tenement 21/StoneSeat/3329",
+  "Tenement 22/Scupper/3332",
+  "Tenement 22/CatchShort/3333",
+  "Tenement 23/Scupper/3341",
+  "Tenement 23/CatchLong/3342",
+  "Tenement 23/StoneSeat/3343",
+  "Tenement 25/Scupper/3349",
+  "Tenement 25/CatchFine/3350",
+  "Tenement 26/Scupper/3356",
+  "Tenement 26/CatchFine/3357",
+  "Tenement 28/StoneSeat/3361",
+  "Tenement 29/Scupper/3365",
+  "Tenement 29/CatchLong/3366",
+  "Tenement 31/Scupper/3374",
+  "Tenement 31/CatchFine/3375",
+  "Tenement 32/StoneSeat/3379",
+  "Tenement 35/Scupper/3389",
+  "Tenement 35/CatchLong/3390",
+  "Tenement 37/Scupper/3394",
+  "Tenement 37/CatchLong/3395",
+  "Tenement 38/Scupper/3399",
+  "Tenement 38/CatchShort/3400",
+  "Tenement 39/Scupper/3402",
+  "Tenement 39/CatchFine/3403",
+  "Tenement 41/Scupper/3408",
+  "Tenement 41/CatchShort/3409",
+  "Weaver/Scupper/3416",
+  "Weaver/CatchShort/3417",
+  "Dyer/Scupper/3424",
+  "Dyer/CatchShort/3425",
+  "Port customs/Strongbox/3431",
+  "Castle bank factors/Leaf/3440",
+  "Castle bank tally house/Leaf/3455",
+  "Castle gate toll house/Leaf/3476",
+  "Upper gate eel seller/Leaf/3489",
+  "Upper gate herb dryer/Leaf/3504",
+  "West promenade/Grate/3878",
+  "West promenade/StoneSeat/3888",
+  "West promenade/StoneSeat/3900",
+  "West promenade/WallFont/3902",
+  "West promenade/Grate/3904",
+  "West promenade/Grate/3910"
+ ],
+ "rejected": {
+  "clearance": 346,
+  "passing strip": 24,
+  "bedding": 338,
+  "spacing": 190
+ },
+ "placements": [
+  {
+   "slot": "wall/Tenement 27/1/0",
+   "key": "DrainShell",
+   "zone": "Company lane",
+   "context": "wall",
+   "pose": [
+    -54.83634563327204,
+    33.73125951342694,
+    2.5115408029556274,
+    2.6354471705114375
+   ],
+   "radius": 0.322,
+   "delta": 0.0068895816802978516,
+   "margin": 0.4107789501541742,
+   "support": [
+    3676
+   ],
+   "placement": 3931
+  },
+  {
+   "slot": "kerb/Castle Road/3/-1/2",
+   "key": "CoverRound",
+   "zone": "Jail lane",
+   "context": "kerb",
+   "pose": [
+    50.64629582633497,
+    29.510651515822598,
+    2.709645628929138,
+    5.532256244781646
+   ],
+   "radius": 0.33,
+   "delta": 0.011507987976074219,
+   "margin": 0.35256357998391163,
+   "support": [
+    3728
+   ],
+   "placement": 3932
+  },
+  {
+   "slot": "kerb/Blackwood Way/1/1/2",
+   "key": "CoverRound",
+   "zone": "Gatehouse yard",
+   "context": "kerb",
+   "pose": [
+    -8.463739316901856,
+    -54.23626043025461,
+    2.7111191749572754,
+    1.7359450042095235
+   ],
+   "radius": 0.33,
+   "delta": 0.011157512664794922,
+   "margin": 0.20292401264172855,
+   "support": [
+    3734
+   ],
+   "placement": 3933
+  },
+  {
+   "slot": "edge/East curtain walk/0/7",
+   "key": "CoverRound",
+   "zone": "East curtain walk",
+   "context": "edge",
+   "pose": [
+    67.50881012463189,
+    -13.470198305661315,
+    2.4998301914661107,
+    1.3264502315156912
+   ],
+   "radius": 0.33,
+   "delta": 0.011659383773803711,
+   "margin": 0.18785850718848973,
+   "support": [
+    3673
+   ],
+   "placement": 3934
+  },
+  {
+   "slot": "wall/Tenement 22/2/2",
+   "key": "CoverRound",
+   "zone": "Scriptorium passage",
+   "context": "wall",
+   "pose": [
+    -24.04706481379944,
+    35.21208089000279,
+    2.4843453493118286,
+    6.283185307179586
+   ],
+   "radius": 0.33,
+   "delta": 0.0102463960647583,
+   "margin": 0.467919109997211,
+   "support": [
+    3668
+   ],
+   "placement": 3935
+  },
+  {
+   "slot": "edge/Fish court/1/3",
+   "key": "DrainSlot",
+   "zone": "Fish court",
+   "context": "edge",
+   "pose": [
+    -62.62825098419245,
+    -26.44536261831768,
+    2.7130606566902036,
+    0.4009869080518165
+   ],
+   "radius": 0.402,
+   "delta": 0.014371514320373535,
+   "margin": 0.45315974035102946,
+   "support": [
+    3709
+   ],
+   "placement": 3936
+  },
+  {
+   "slot": "wall/Tenement 35/2/0",
+   "key": "CoverRound",
+   "zone": "Company lane",
+   "context": "wall",
+   "pose": [
+    -44.53958117682391,
+    47.90292425278867,
+    2.49935427570343,
+    3.543018381548489
+   ],
+   "radius": 0.33,
+   "delta": 0.011278152465820312,
+   "margin": 0.38413400998918923,
+   "support": [
+    3670
+   ],
+   "placement": 3937
+  },
+  {
+   "slot": "kerb/North Rise/13/-1/0",
+   "key": "DrainShell",
+   "zone": "Barracks court",
+   "context": "kerb",
+   "pose": [
+    34.27794951165374,
+    4.785286893782304,
+    11.410985064506532,
+    4.662430584662747
+   ],
+   "radius": 0.322,
+   "delta": 0.01237332820892334,
+   "margin": 0.4276443853948997,
+   "support": [
+    3715
+   ],
+   "placement": 3938
+  },
+  {
+   "slot": "kerb/Quayside/7/1/4",
+   "key": "CoverRound",
+   "zone": "Linen frontage",
+   "context": "kerb",
+   "pose": [
+    11.272822338989949,
+    45.61943210423898,
+    2.7096076011657715,
+    0.0
+   ],
+   "radius": 0.33,
+   "delta": 0.012374043464660645,
+   "margin": 0.07056789576101541,
+   "support": [
+    3721
+   ],
+   "placement": 3939
+  },
+  {
+   "slot": "kerb/North Rise/9/-1/2",
+   "key": "DrainShell",
+   "zone": "Lower arcade",
+   "context": "kerb",
+   "pose": [
+    -32.24076257069667,
+    -4.869990420018978,
+    11.410950374603273,
+    1.6316348599773665
+   ],
+   "radius": 0.322,
+   "delta": 0.0124131441116333,
+   "margin": 0.42898229690289036,
+   "support": [
+    3707
+   ],
+   "placement": 3940
+  },
+  {
+   "slot": "kerb/North Rise/8/-1/2",
+   "key": "CoverRound",
+   "zone": "Bathhouse steam court",
+   "context": "kerb",
+   "pose": [
+    -31.8137372095688,
+    18.116055400633474,
+    11.411011052131654,
+    1.4918907261031533
+   ],
+   "radius": 0.33,
+   "delta": 0.012172222137451172,
+   "margin": 0.42570595220115215,
+   "support": [
+    3718
+   ],
+   "placement": 3941
+  },
+  {
+   "slot": "wall/Tenement 30/3/0",
+   "key": "DrainShell",
+   "zone": "Gatehouse yard",
+   "context": "wall",
+   "pose": [
+    -13.48993072084745,
+    -57.80859969223091,
+    2.4960716094970703,
+    6.510007863306896
+   ],
+   "radius": 0.322,
+   "delta": 0.014465928077697754,
+   "margin": 0.3356256056354586,
+   "support": [
+    3636
+   ],
+   "placement": 3942
+  },
+  {
+   "slot": "wall/Tenement 33/2/3",
+   "key": "CoverRound",
+   "zone": "Warden court",
+   "context": "wall",
+   "pose": [
+    50.07364458299978,
+    -8.546813423829162,
+    2.5050721492767334,
+    4.71238898038469
+   ],
+   "radius": 0.33,
+   "delta": 0.002169966697692871,
+   "margin": 0.2163554170002152,
+   "support": [
+    3653
+   ],
+   "placement": 3943
+  },
+  {
+   "slot": "kerb/Quayside/2/-1/0",
+   "key": "CoverGrid",
+   "zone": "Temple entry",
+   "context": "kerb",
+   "pose": [
+    -45.43907236266791,
+    -14.851262268167371,
+    2.7114540338516235,
+    4.764972041995631
+   ],
+   "radius": 0.356,
+   "delta": 0.012953877449035645,
+   "margin": 0.37932314614218354,
+   "support": [
+    3707
+   ],
+   "placement": 3944
+  },
+  {
+   "slot": "wall/Tenement 32/2/3",
+   "key": "RubPost",
+   "zone": "Barracks court",
+   "context": "corner",
+   "pose": [
+    49.41010841966261,
+    12.229902589673157,
+    2.5010480012893677,
+    5.515240436302081
+   ],
+   "radius": 0.215,
+   "delta": 0.0053642988204956055,
+   "margin": 0.06100000000000194,
+   "support": [
+    3654
+   ],
+   "placement": 3945
+  },
+  {
+   "slot": "wall/Tenement 14/2/0",
+   "key": "DrainShell",
+   "zone": "Warden court",
+   "context": "wall",
+   "pose": [
+    47.924772515369064,
+    -16.431681938782184,
+    2.502218755722046,
+    3.9280825684886054
+   ],
+   "radius": 0.322,
+   "delta": 0.002480745315551758,
+   "margin": 0.46718933838685006,
+   "support": [
+    3653
+   ],
+   "placement": 3946
+  },
+  {
+   "slot": "kerb/Blackwood Way/3/-1/3",
+   "key": "DrainShell",
+   "zone": "South prospect",
+   "context": "kerb",
+   "pose": [
+    6.504510845269451,
+    -41.818524173130335,
+    2.7108441591262817,
+    3.4276440953071114
+   ],
+   "radius": 0.322,
+   "delta": 0.01274263858795166,
+   "margin": 0.2672281951481642,
+   "support": [
+    3712
+   ],
+   "placement": 3947
+  },
+  {
+   "slot": "wall/Tenement 28/2/4",
+   "key": "CoverRound",
+   "zone": "South curtain walk",
+   "context": "wall",
+   "pose": [
+    28.496118354867047,
+    -47.12107449630649,
+    2.5650000896453857,
+    6.283185307179586
+   ],
+   "radius": 0.33,
+   "delta": 2.384185791015625e-07,
+   "margin": 0.4710744963064849,
+   "support": [
+    2525
+   ],
+   "placement": 3948
+  },
+  {
+   "slot": "wall/Herbalist/2/4",
+   "key": "DrainShell",
+   "zone": "Herbalists yard",
+   "context": "wall",
+   "pose": [
+    1.5224720066286213,
+    53.77368993368501,
+    2.5006491270065307,
+    3.141592653589793
+   ],
+   "radius": 0.322,
+   "delta": 0.009754180908203125,
+   "margin": 0.4716899336850099,
+   "support": [
+    3655
+   ],
+   "placement": 3949
+  },
+  {
+   "slot": "wall/Tenement 18/2/1",
+   "key": "CoverGrid",
+   "zone": "Spice passage",
+   "context": "wall",
+   "pose": [
+    18.06749633904125,
+    -23.328139345430902,
+    2.5391772117614746,
+    3.378957431861022
+   ],
+   "radius": 0.356,
+   "delta": 0.009842514991760254,
+   "margin": 0.4056172066452478,
+   "support": [
+    3630
+   ],
+   "placement": 3950
+  },
+  {
+   "slot": "kerb/Blackwood Way/4/-1/2",
+   "key": "CoverRound",
+   "zone": "Spice market",
+   "context": "kerb",
+   "pose": [
+    20.334223011525047,
+    -38.39626248880705,
+    2.707795023918152,
+    3.360261599463735
+   ],
+   "radius": 0.33,
+   "delta": 0.011325716972351074,
+   "margin": 0.030776988474950473,
+   "support": [
+    3712
+   ],
+   "placement": 3951
+  },
+  {
+   "slot": "kerb/Blackwood Way/5/1/2",
+   "key": "DrainSlot",
+   "zone": "Lower east walk",
+   "context": "kerb",
+   "pose": [
+    36.96835672807825,
+    -31.08914713126152,
+    2.712656259536743,
+    -0.19739555984988075
+   ],
+   "radius": 0.402,
+   "delta": 0.014955520629882812,
+   "margin": 0.34558485722474797,
+   "support": [
+    3713
+   ],
+   "placement": 3952
+  },
+  {
+   "slot": "kerb/North Rise/6/1/9",
+   "key": "DrainShell",
+   "zone": "Upper mews",
+   "context": "kerb",
+   "pose": [
+    -13.70069560879181,
+    26.889115503570345,
+    11.409949254989625,
+    -3.087591153213825
+   ],
+   "radius": 0.322,
+   "delta": 0.012225747108459473,
+   "margin": 0.3694799667241079,
+   "support": [
+    3722
+   ],
+   "placement": 3953
+  },
+  {
+   "slot": "edge/Lower arcade/1/3",
+   "key": "DrainShell",
+   "zone": "Lower arcade",
+   "context": "edge",
+   "pose": [
+    -32.29505026723058,
+    -15.784527849943888,
+    2.526708955192028,
+    2.574360646691633
+   ],
+   "radius": 0.322,
+   "delta": 0.012547612190246582,
+   "margin": 0.2921825998978499,
+   "support": [
+    3646
+   ],
+   "placement": 3954
+  },
+  {
+   "slot": "kerb/Quayside/9/1/2",
+   "key": "DrainShell",
+   "zone": "Upper gate court",
+   "context": "kerb",
+   "pose": [
+    38.59155702217286,
+    42.11685307794414,
+    2.7083182334899902,
+    0.16514867741462683
+   ],
+   "radius": 0.322,
+   "delta": 0.011740326881408691,
+   "margin": 0.3913955875723121,
+   "support": [
+    3720
+   ],
+   "placement": 3955
+  },
+  {
+   "slot": "wall/General store/0/2",
+   "key": "DrainShell",
+   "zone": "Temple entry",
+   "context": "wall",
+   "pose": [
+    -45.52672590374398,
+    -3.7602687951127596,
+    2.7059455242156982,
+    -1.413716694115407
+   ],
+   "radius": 0.322,
+   "delta": 0.0060683488845825195,
+   "margin": 0.07985700099085524,
+   "support": [
+    3707
+   ],
+   "placement": 3956
+  },
+  {
+   "slot": "kerb/Forge approach/1/1/0",
+   "key": "CoverGrid",
+   "zone": "Farriers court",
+   "context": "kerb",
+   "pose": [
+    -14.401724469417232,
+    -42.12621637347735,
+    2.7111476659774776,
+    0.33319892906088683
+   ],
+   "radius": 0.356,
+   "delta": 0.013280868530273438,
+   "margin": 0.3855903180772038,
+   "support": [
+    3705
+   ],
+   "placement": 3957
+  },
+  {
+   "slot": "wall/Tenement 17/3/0",
+   "key": "RubStone",
+   "zone": "North curtain walk",
+   "context": "corner",
+   "pose": [
+    -19.056,
+    51.32272285522191,
+    2.505121621131897,
+    4.71238898038469
+   ],
+   "radius": 0.237,
+   "delta": 0.0018311738967895508,
+   "margin": 0.03900000000000092,
+   "support": [
+    3669,
+    3674
+   ],
+   "placement": 3958
+  },
+  {
+   "slot": "edge/South curtain walk/0/0",
+   "key": "CoverGrid",
+   "zone": "South curtain walk",
+   "context": "edge",
+   "pose": [
+    19.4122892104926,
+    -47.18648954560986,
+    2.565000013351441,
+    0.0
+   ],
+   "radius": 0.356,
+   "delta": 1.1920928955078125e-07,
+   "margin": 0.5104895456098532,
+   "support": [
+    2513
+   ],
+   "placement": 3959
+  },
+  {
+   "slot": "kerb/Quayside/5/-1/3",
+   "key": "DrainSlot",
+   "zone": "Gate of the baths",
+   "context": "kerb",
+   "pose": [
+    -36.30796638013822,
+    36.064228118068336,
+    2.705475687980652,
+    3.583966876566538
+   ],
+   "radius": 0.402,
+   "delta": 0.00847470760345459,
+   "margin": 0.3270273823318026,
+   "support": [
+    3719
+   ],
+   "placement": 3960
+  },
+  {
+   "slot": "wall/Tenement 35/3/0",
+   "key": "CoverGrid",
+   "zone": "Company lane",
+   "context": "wall",
+   "pose": [
+    -48.97289264872175,
+    42.966752910872756,
+    2.505136999130249,
+    5.113814708343385
+   ],
+   "radius": 0.356,
+   "delta": 0.0026825666427612305,
+   "margin": 0.19729640170635598,
+   "support": [
+    3670
+   ],
+   "placement": 3961
+  },
+  {
+   "slot": "wall/Dyer/1/0",
+   "key": "DrainShell",
+   "zone": "Linen passage",
+   "context": "wall",
+   "pose": [
+    0.1685894796487437,
+    39.127163848997576,
+    2.499979528427124,
+    4.71238898038469
+   ],
+   "radius": 0.322,
+   "delta": 0.00833582878112793,
+   "margin": 0.0002769855002389132,
+   "support": [
+    3655
+   ],
+   "placement": 3962
+  },
+  {
+   "slot": "wall/Tenement 21/2/1",
+   "key": "DrainShell",
+   "zone": "South curtain walk",
+   "context": "wall",
+   "pose": [
+    33.40798787335236,
+    -47.00637602957898,
+    2.4996233310699463,
+    6.283185307179586
+   ],
+   "radius": 0.322,
+   "delta": 0.007666587829589844,
+   "margin": 0.2653400886326398,
+   "support": [
+    3647
+   ],
+   "placement": 3963
+  },
+  {
+   "slot": "kerb/Quayside/4/1/2",
+   "key": "CoverGrid",
+   "zone": "Company lane",
+   "context": "kerb",
+   "pose": [
+    -53.416386942140804,
+    28.20834439575117,
+    2.7028497457504272,
+    1.2490457723982544
+   ],
+   "radius": 0.356,
+   "delta": 0.007318854331970215,
+   "margin": 0.06825813474014236,
+   "support": [
+    3727
+   ],
+   "placement": 3964
+  },
+  {
+   "slot": "wall/Bathhouse/0/4",
+   "key": "QuayScupper",
+   "zone": "Grille passage",
+   "context": "wall",
+   "pose": [
+    -46.834826510431895,
+    25.711824872468878,
+    2.7197476949691772,
+    3.7873644768276953
+   ],
+   "radius": 0.428,
+   "delta": 0.00306546688079834,
+   "margin": 0.1678130226153134,
+   "support": [
+    3719
+   ],
+   "placement": 3965
+  },
+  {
+   "slot": "kerb/North Rise/8/-1/0",
+   "key": "DrainSlot",
+   "zone": "Bathhouse steam court",
+   "context": "kerb",
+   "pose": [
+    -31.250805405318427,
+    25.09813683863754,
+    11.411158871650699,
+    1.4918907261031533
+   ],
+   "radius": 0.402,
+   "delta": 0.013704299926757812,
+   "margin": 0.34287949443993226,
+   "support": [
+    3719
+   ],
+   "placement": 3966
+  },
+  {
+   "slot": "edge/Toll court/1/0",
+   "key": "DrainShell",
+   "zone": "Toll court",
+   "context": "edge",
+   "pose": [
+    -62.36768641178182,
+    17.296189019578257,
+    2.716165959834957,
+    0.5410520681182389
+   ],
+   "radius": 0.322,
+   "delta": 0.009018301963806152,
+   "margin": 0.30954817837468973,
+   "support": [
+    3711
+   ],
+   "placement": 3967
+  },
+  {
+   "slot": "kerb/Quayside/1/1/2",
+   "key": "CoverGrid",
+   "zone": "Cloister south",
+   "context": "kerb",
+   "pose": [
+    -58.06861523519532,
+    -18.551028824771656,
+    2.7102330923080444,
+    0.4124104415973873
+   ],
+   "radius": 0.356,
+   "delta": 0.013042211532592773,
+   "margin": 0.3237041843047749,
+   "support": [
+    3708
+   ],
+   "placement": 3968
+  },
+  {
+   "slot": "edge/Quay backwalk/0/8",
+   "key": "DrainShell",
+   "zone": "Quay backwalk",
+   "context": "edge",
+   "pose": [
+    -70.74314960323441,
+    -7.766878302315391,
+    2.5055091313556628,
+    -1.5707963267948966
+   ],
+   "radius": 0.322,
+   "delta": 0.004238247871398926,
+   "margin": 0.3411496032344171,
+   "support": [
+    3640
+   ],
+   "placement": 3969
+  },
+  {
+   "slot": "kerb/North Rise/6/1/3",
+   "key": "DrainShell",
+   "zone": "Court record walk",
+   "context": "kerb",
+   "pose": [
+    10.389558504501718,
+    28.10196071284231,
+    11.410361480712892,
+    -3.087591153213825
+   ],
+   "radius": 0.322,
+   "delta": 0.010377287864685059,
+   "margin": 0.45868043573588935,
+   "support": [
+    3721
+   ],
+   "placement": 3970
+  },
+  {
+   "slot": "kerb/North Rise/10/1/6",
+   "key": "CoverRound",
+   "zone": "Governor garden walk",
+   "context": "kerb",
+   "pose": [
+    -4.256176757583853,
+    -11.705518212691146,
+    11.410108160972596,
+    -0.009258994662123106
+   ],
+   "radius": 0.33,
+   "delta": 0.011699676513671875,
+   "margin": 0.4028977677427482,
+   "support": [
+    3717
+   ],
+   "placement": 3971
+  },
+  {
+   "slot": "wall/Weaver/3/0",
+   "key": "CoverGrid",
+   "zone": "Herbalists end",
+   "context": "wall",
+   "pose": [
+    21.139085285637027,
+    39.144514482217524,
+    2.709107789039612,
+    7.853981633974483
+   ],
+   "radius": 0.356,
+   "delta": 0.012101888656616211,
+   "margin": 0.2730852856370225,
+   "support": [
+    3721
+   ],
+   "placement": 3972
+  },
+  {
+   "slot": "kerb/Castle Road/0/-1/2",
+   "key": "DrainSlot",
+   "zone": "East abutment",
+   "context": "kerb",
+   "pose": [
+    51.219080535634745,
+    -32.044710025923386,
+    2.7123533487319946,
+    3.8899707011133113
+   ],
+   "radius": 0.402,
+   "delta": 0.013371706008911133,
+   "margin": 0.35727163576275744,
+   "support": [
+    3723
+   ],
+   "placement": 3973
+  },
+  {
+   "slot": "edge/Warden court/0/0",
+   "key": "CoverGrid",
+   "zone": "Warden court",
+   "context": "edge",
+   "pose": [
+    61.60911690735126,
+    -16.19380901878858,
+    2.7085636998046527,
+    1.3258176636680334
+   ],
+   "radius": 0.356,
+   "delta": 0.010843873023986816,
+   "margin": 0.4316875412830855,
+   "support": [
+    3724
+   ],
+   "placement": 3974
+  },
+  {
+   "slot": "kerb/Castle Road/3/-1/4",
+   "key": "DrainShell",
+   "zone": "Jail lane",
+   "context": "kerb",
+   "pose": [
+    45.776327094659905,
+    34.05661653695484,
+    2.7114819288253784,
+    5.532256244781646
+   ],
+   "radius": 0.322,
+   "delta": 0.012534260749816895,
+   "margin": 0.36104671362594987,
+   "support": [
+    3720
+   ],
+   "placement": 3975
+  },
+  {
+   "slot": "wall/Dibellaseum/1/0",
+   "key": "RubStone",
+   "zone": "Cloister north",
+   "context": "corner",
+   "pose": [
+    -61.26673372492811,
+    1.556,
+    2.5057289600372314,
+    3.141592653589793
+   ],
+   "radius": 0.237,
+   "delta": 0.00270998477935791,
+   "margin": 0.039000000000000146,
+   "support": [
+    3637
+   ],
+   "placement": 3976
+  },
+  {
+   "slot": "edge/Arcade alley/0/0",
+   "key": "DrainSlot",
+   "zone": "Arcade alley",
+   "context": "edge",
+   "pose": [
+    -21.337926255516088,
+    -22.57050216173724,
+    2.497561578671633,
+    2.5743606466916367
+   ],
+   "radius": 0.402,
+   "delta": 0.007765054702758789,
+   "margin": 0.37620835392713026,
+   "support": [
+    3657
+   ],
+   "placement": 3977
+  },
+  {
+   "slot": "wall/Tenement 20/3/1",
+   "key": "CoverRound",
+   "zone": "South prospect",
+   "context": "wall",
+   "pose": [
+    5.030414411036816,
+    -47.26421105067743,
+    2.502161654472351,
+    9.582394817167174
+   ],
+   "radius": 0.33,
+   "delta": 0.008665919303894043,
+   "margin": 0.3748717717408664,
+   "support": [
+    3664
+   ],
+   "placement": 3978
+  },
+  {
+   "slot": "kerb/North Rise/8/1/3",
+   "key": "DrainShell",
+   "zone": "Palace return",
+   "context": "kerb",
+   "pose": [
+    -25.61312895042473,
+    14.754694283861097,
+    11.410841655731202,
+    -1.6497019274866398
+   ],
+   "radius": 0.322,
+   "delta": 0.012156486511230469,
+   "margin": 0.39856461458387726,
+   "support": [
+    3718
+   ],
+   "placement": 3979
+  },
+  {
+   "slot": "wall/Tenement 25/2/3",
+   "key": "RubStone",
+   "zone": "Barracks court",
+   "context": "corner",
+   "pose": [
+    50.344,
+    0.49973515101887744,
+    2.502303632736206,
+    4.71238898038469
+   ],
+   "radius": 0.237,
+   "delta": 0.002579331398010254,
+   "margin": 0.03899999999999737,
+   "support": [
+    3654
+   ],
+   "placement": 3980
+  },
+  {
+   "slot": "kerb/Quayside/3/-1/1",
+   "key": "QuayScupper",
+   "zone": "Grille passage",
+   "context": "kerb",
+   "pose": [
+    -48.54494386641326,
+    9.392776201481407,
+    2.703268408775329,
+    5.015273848759661
+   ],
+   "radius": 0.428,
+   "delta": 0.009169220924377441,
+   "margin": 0.19092951839028915,
+   "support": [
+    3711,
+    3718
+   ],
+   "placement": 3981
+  },
+  {
+   "slot": "wall/Tenement 20/1/0",
+   "key": "RubPost",
+   "zone": "South prospect",
+   "context": "corner",
+   "pose": [
+    1.6476436575486755,
+    -59.08255797371288,
+    2.522646101951599,
+    6.440802163577382
+   ],
+   "radius": 0.215,
+   "delta": 0.006720542907714844,
+   "margin": 0.061000000000001386,
+   "support": [
+    3662
+   ],
+   "placement": 3982
+  },
+  {
+   "slot": "wall/Smithy/1/0",
+   "key": "RubStone",
+   "zone": "East vomitory",
+   "context": "corner",
+   "pose": [
+    -22.122334433086554,
+    -42.78572020885086,
+    2.5021884765625,
+    3.2807963267948965
+   ],
+   "radius": 0.237,
+   "delta": 0.004144906997680664,
+   "margin": 0.00441014586356181,
+   "support": [
+    3644
+   ],
+   "placement": 3983
+  },
+  {
+   "slot": "wall/Upper gate eel seller/0/2",
+   "key": "CoverRound",
+   "zone": "Herbalists end",
+   "context": "wall",
+   "pose": [
+    28.471496075215356,
+    49.07203310504011,
+    2.5050504446029667,
+    -0.23036338470972906
+   ],
+   "radius": 0.33,
+   "delta": 0.0013289451599121094,
+   "margin": 0.3075706449696647,
+   "support": [
+    3632
+   ],
+   "placement": 3984
+  },
+  {
+   "slot": "kerb/North Rise/8/-1/5",
+   "key": "DrainShell",
+   "zone": "Palace return",
+   "context": "kerb",
+   "pose": [
+    -32.733747819780014,
+    6.566457138249859,
+    11.410392594337464,
+    1.4918907261031533
+   ],
+   "radius": 0.322,
+   "delta": 0.010065913200378418,
+   "margin": 0.3884527063875596,
+   "support": [
+    3718
+   ],
+   "placement": 3985
+  },
+  {
+   "slot": "wall/Tenement 19/3/1",
+   "key": "DrainShell",
+   "zone": "Grille passage",
+   "context": "wall",
+   "pose": [
+    -45.959877567959985,
+    13.522250956436368,
+    2.5085141983032226,
+    3.2986722862692828
+   ],
+   "radius": 0.322,
+   "delta": 0.004951000213623047,
+   "margin": 0.41224699386757013,
+   "support": [
+    3642
+   ],
+   "placement": 3986
+  },
+  {
+   "slot": "wall/Castle bank tally house/0/1",
+   "key": "DrainShell",
+   "zone": "Castle bank",
+   "context": "wall",
+   "pose": [
+    68.76850940125982,
+    8.211416847661127,
+    2.50546624660492,
+    -1.3258176636680323
+   ],
+   "radius": 0.322,
+   "delta": 0.0019997358322143555,
+   "margin": 0.2136791856369693,
+   "support": [
+    3665
+   ],
+   "placement": 3987
+  },
+  {
+   "slot": "wall/Dibellaseum/3/0",
+   "key": "DrainSlot",
+   "zone": "Quay backwalk",
+   "context": "wall",
+   "pose": [
+    -68.16404159835716,
+    -15.976142922581047,
+    2.497217059135437,
+    6.283185307179586
+   ],
+   "radius": 0.402,
+   "delta": 0.010994911193847656,
+   "margin": 0.29414292258104724,
+   "support": [
+    3640
+   ],
+   "placement": 3988
+  },
+  {
+   "slot": "kerb/Toll Lane/1/1/3",
+   "key": "CoverRound",
+   "zone": "Toll court",
+   "context": "kerb",
+   "pose": [
+    -57.00175029959936,
+    19.157980682341105,
+    2.7096216678619385,
+    0.5880026035475675
+   ],
+   "radius": 0.33,
+   "delta": 0.012247204780578613,
+   "margin": 0.3635696477863577,
+   "support": [
+    3711
+   ],
+   "placement": 3989
+  },
+  {
+   "slot": "wall/Company/0/0",
+   "key": "CoverGrid",
+   "zone": "Netmakers lane",
+   "context": "wall",
+   "pose": [
+    -67.02790359699962,
+    14.495152671060005,
+    2.714901837348938,
+    0.5410520681182421
+   ],
+   "radius": 0.356,
+   "delta": 0.007854580879211426,
+   "margin": 0.2763156566652547,
+   "support": [
+    3711
+   ],
+   "placement": 3990
+  },
+  {
+   "slot": "kerb/North Rise/13/1/4",
+   "key": "DrainSlot",
+   "zone": "Court record walk",
+   "context": "kerb",
+   "pose": [
+    28.621381953116416,
+    21.25364710582428,
+    11.411589694023133,
+    1.5208379310729538
+   ],
+   "radius": 0.402,
+   "delta": 0.014476180076599121,
+   "margin": 0.35025635767777863,
+   "support": [
+    3715
+   ],
+   "placement": 3991
+  },
+  {
+   "slot": "kerb/Quayside/6/1/0",
+   "key": "DrainShell",
+   "zone": "North curtain walk",
+   "context": "kerb",
+   "pose": [
+    -26.919160672278462,
+    44.84517751512642,
+    2.7077877521514893,
+    0.04164257909858842
+   ],
+   "radius": 0.322,
+   "delta": 0.01029050350189209,
+   "margin": 0.45745393479776664,
+   "support": [
+    3719
+   ],
+   "placement": 3992
+  },
+  {
+   "slot": "kerb/Quayside/6/1/4",
+   "key": "DrainShell",
+   "zone": "Herbalists yard",
+   "context": "kerb",
+   "pose": [
+    -11.076335412414698,
+    45.43464070429228,
+    2.709689617156982,
+    0.04164257909858842
+   ],
+   "radius": 0.322,
+   "delta": 0.01119852066040039,
+   "margin": 0.023598555633805418,
+   "support": [
+    3722
+   ],
+   "placement": 3993
+  },
+  {
+   "slot": "wall/Herbalist/2/1",
+   "key": "DrainSlot",
+   "zone": "Herbalists yard",
+   "context": "wall",
+   "pose": [
+    9.86117060118021,
+    53.53022220259085,
+    2.501457127571106,
+    3.141592653589793
+   ],
+   "radius": 0.402,
+   "delta": 0.013280272483825684,
+   "margin": 0.14822220259084617,
+   "support": [
+    3655
+   ],
+   "placement": 3994
+  },
+  {
+   "slot": "edge/Warden court/0/3",
+   "key": "CoverGrid",
+   "zone": "Warden court",
+   "context": "edge",
+   "pose": [
+    61.173861989020786,
+    -28.804390308436922,
+    2.406306400381435,
+    2.9829373914033908
+   ],
+   "radius": 0.356,
+   "delta": 0.011087536811828613,
+   "margin": 0.4023370667265638,
+   "support": [
+    3672
+   ],
+   "placement": 3995
+  },
+  {
+   "slot": "wall/Tenement 37/2/3",
+   "key": "RubStone",
+   "zone": "East curtain walk",
+   "context": "corner",
+   "pose": [
+    70.1769789200067,
+    -1.7690197938658923,
+    2.501502784729004,
+    7.609635538695277
+   ],
+   "radius": 0.237,
+   "delta": 0.01790297031402588,
+   "margin": 0.03899999999999826,
+   "support": [
+    3673
+   ],
+   "placement": 3996
+  },
+  {
+   "slot": "kerb/North Rise/8/-1/4",
+   "key": "DrainSlot",
+   "zone": "Bathhouse steam court",
+   "context": "kerb",
+   "pose": [
+    -32.31254799400347,
+    11.615837572472403,
+    11.412597966194154,
+    1.4918907261031533
+   ],
+   "radius": 0.402,
+   "delta": 0.014642834663391113,
+   "margin": 0.03489582644713285,
+   "support": [
+    3718
+   ],
+   "placement": 3997
+  },
+  {
+   "slot": "kerb/Quayside/2/1/3",
+   "key": "DrainSlot",
+   "zone": "Temple entry",
+   "context": "kerb",
+   "pose": [
+    -51.37129170022463,
+    -3.817100754091979,
+    2.7008291482925415,
+    1.6233793884058383
+   ],
+   "radius": 0.402,
+   "delta": 0.005975961685180664,
+   "margin": 0.3367541981851405,
+   "support": [
+    3708
+   ],
+   "placement": 3998
+  },
+  {
+   "slot": "edge/Arcade alley/0/5",
+   "key": "DrainShell",
+   "zone": "Arcade alley",
+   "context": "edge",
+   "pose": [
+    -9.37499187152205,
+    -26.741460883519117,
+    2.5080974148914206,
+    -2.7652405552496586
+   ],
+   "radius": 0.322,
+   "delta": 0.007990241050720215,
+   "margin": 0.6209788713826878,
+   "support": [
+    3633
+   ],
+   "placement": 3999
+  },
+  {
+   "slot": "kerb/North Rise/11/1/2",
+   "key": "DrainShell",
+   "zone": "Court of justice",
+   "context": "kerb",
+   "pose": [
+    13.554412398610884,
+    -11.518242437373832,
+    11.409461569786073,
+    0.024994793618920146
+   ],
+   "radius": 0.322,
+   "delta": 0.010389089584350586,
+   "margin": 0.4348843220559375,
+   "support": [
+    3716
+   ],
+   "placement": 4000
+  },
+  {
+   "slot": "kerb/North Rise/6/1/6",
+   "key": "CoverGrid",
+   "zone": "Upper mews",
+   "context": "kerb",
+   "pose": [
+    -2.568883821096579,
+    27.45772483934156,
+    11.410862398147584,
+    -3.087591153213825
+   ],
+   "radius": 0.356,
+   "delta": 0.013046979904174805,
+   "margin": 0.36854192139158004,
+   "support": [
+    3722
+   ],
+   "placement": 4001
+  },
+  {
+   "slot": "kerb/Castle Road/2/1/2",
+   "key": "DrainSlot",
+   "zone": "Castle bank",
+   "context": "kerb",
+   "pose": [
+    57.12298605671216,
+    10.616777486016245,
+    2.7128970623016357,
+    1.8766751981997487
+   ],
+   "radius": 0.402,
+   "delta": 0.013963460922241211,
+   "margin": 0.37130525956018023,
+   "support": [
+    3725
+   ],
+   "placement": 4002
+  },
+  {
+   "slot": "edge/Governor garden walk/0/8",
+   "key": "DrainShell",
+   "zone": "Governor garden walk",
+   "context": "edge",
+   "pose": [
+    -0.09631497040505632,
+    5.354895280568541,
+    11.299999998304793,
+    -1.5707963267948966
+   ],
+   "radius": 0.322,
+   "delta": 0.0,
+   "margin": 0.49431497040505634,
+   "support": [
+    535
+   ],
+   "placement": 4003
+  },
+  {
+   "slot": "kerb/Toll Lane/0/-1/3",
+   "key": "DrainShell",
+   "zone": "Netmakers lane",
+   "context": "kerb",
+   "pose": [
+    -68.38793237621427,
+    7.3421082836094484,
+    2.7094565629959106,
+    3.141592653589793
+   ],
+   "radius": 0.322,
+   "delta": 0.011730670928955078,
+   "margin": 0.4008917163905512,
+   "support": [
+    3711
+   ],
+   "placement": 4004
+  },
+  {
+   "slot": "edge/Herbalists end/1/0",
+   "key": "DrainShell",
+   "zone": "Herbalists end",
+   "context": "edge",
+   "pose": [
+    28.41812421021021,
+    35.5150753399838,
+    2.713745591570289,
+    -0.4232998913338447
+   ],
+   "radius": 0.322,
+   "delta": 0.00964045524597168,
+   "margin": 0.322195385242245,
+   "support": [
+    3720
+   ],
+   "placement": 4005
+  },
+  {
+   "slot": "kerb/Pilgrim Lane/0/-1/4",
+   "key": "CoverGrid",
+   "zone": "East vomitory",
+   "context": "kerb",
+   "pose": [
+    -33.59275953027925,
+    -28.02624968108431,
+    2.7131506204605103,
+    2.6387494426619322
+   ],
+   "radius": 0.356,
+   "delta": 0.013903021812438965,
+   "margin": 0.42725606877224676,
+   "support": [
+    3706
+   ],
+   "placement": 4006
+  },
+  {
+   "slot": "kerb/Castle Road/0/-1/4",
+   "key": "CoverRound",
+   "zone": "Warden court",
+   "context": "kerb",
+   "pose": [
+    57.13948722653673,
+    -26.485909544890365,
+    2.7092405557632446,
+    3.8899707011133113
+   ],
+   "radius": 0.33,
+   "delta": 0.01147449016571045,
+   "margin": 0.38436606353826264,
+   "support": [
+    3723
+   ],
+   "placement": 4007
+  },
+  {
+   "slot": "kerb/Castle Road/2/1/0",
+   "key": "CoverRound",
+   "zone": "Castle bank",
+   "context": "kerb",
+   "pose": [
+    60.060131434848266,
+    1.464123775545283,
+    2.7107096910476685,
+    1.8766751981997487
+   ],
+   "radius": 0.33,
+   "delta": 0.0114518404006958,
+   "margin": 0.3986454740793939,
+   "support": [
+    3725
+   ],
+   "placement": 4008
+  },
+  {
+   "slot": "edge/East curtain walk/0/1",
+   "key": "DrainShell",
+   "zone": "East curtain walk",
+   "context": "edge",
+   "pose": [
+    64.00966436466162,
+    -6.243120018383053,
+    2.7079084566562353,
+    1.3258176636680379
+   ],
+   "radius": 0.322,
+   "delta": 0.010059118270874023,
+   "margin": 0.4476365127335027,
+   "support": [
+    3724
+   ],
+   "placement": 4009
+  },
+  {
+   "slot": "kerb/Quayside/3/1/1",
+   "key": "CoverRound",
+   "zone": "Cloister north",
+   "context": "kerb",
+   "pose": [
+    -53.12323354737033,
+    6.277403665252929,
+    2.709201693534851,
+    1.873681195169868
+   ],
+   "radius": 0.33,
+   "delta": 0.011274933815002441,
+   "margin": 0.31321940716441554,
+   "support": [
+    3711
+   ],
+   "placement": 4010
+  },
+  {
+   "slot": "kerb/Quayside/5/1/4",
+   "key": "DrainShell",
+   "zone": "Gate of the baths",
+   "context": "kerb",
+   "pose": [
+    -36.7748635549932,
+    41.70887798949667,
+    2.7066057920455933,
+    0.4423742229767449
+   ],
+   "radius": 0.322,
+   "delta": 0.00965571403503418,
+   "margin": 0.380128598736185,
+   "support": [
+    3719
+   ],
+   "placement": 4011
+  },
+  {
+   "slot": "wall/Castle bank factors/0/1",
+   "key": "DrainSlot",
+   "zone": "Castle bank",
+   "context": "wall",
+   "pose": [
+    66.92759284489809,
+    15.195600465029665,
+    2.504260325431824,
+    -1.3258176636680323
+   ],
+   "radius": 0.402,
+   "delta": 0.0007854700088500977,
+   "margin": 0.15017961069812524,
+   "support": [
+    3665
+   ],
+   "placement": 4012
+  },
+  {
+   "slot": "wall/Castle gate toll house/0/0",
+   "key": "DrainSlot",
+   "zone": "Jail lane",
+   "context": "wall",
+   "pose": [
+    55.734974005715024,
+    30.872979015108438,
+    2.504897737503052,
+    -0.7533994646812947
+   ],
+   "radius": 0.402,
+   "delta": 0.0025773048400878906,
+   "margin": 0.3834664406778837,
+   "support": [
+    3649
+   ],
+   "placement": 4013
+  },
+  {
+   "slot": "edge/Castle bank/0/1",
+   "key": "CoverGrid",
+   "zone": "Castle bank",
+   "context": "edge",
+   "pose": [
+    65.79665271932836,
+    24.490934809561065,
+    2.502475437835295,
+    0.8173968621136053
+   ],
+   "radius": 0.356,
+   "delta": 0.007775306701660156,
+   "margin": 0.5564781415267904,
+   "support": [
+    3648
+   ],
+   "placement": 4014
+  },
+  {
+   "slot": "kerb/North Rise/12/1/4",
+   "key": "CoverGrid",
+   "zone": "Court of justice",
+   "context": "kerb",
+   "pose": [
+    27.672254140300335,
+    3.371514216872995,
+    11.409861516952516,
+    1.4091749716118835
+   ],
+   "radius": 0.356,
+   "delta": 0.012448310852050781,
+   "margin": 0.34224251331137046,
+   "support": [
+    3715
+   ],
+   "placement": 4015
+  },
+  {
+   "slot": "wall/Tenement 31/2/2",
+   "key": "DrainSlot",
+   "zone": "Scriptorium passage",
+   "context": "wall",
+   "pose": [
+    -14.707300468350542,
+    35.446451044413905,
+    2.4996909227371216,
+    6.283185307179586
+   ],
+   "radius": 0.402,
+   "delta": 0.011487126350402832,
+   "margin": 0.16154895558609395,
+   "support": [
+    3675
+   ],
+   "placement": 4016
+  },
+  {
+   "slot": "kerb/North Rise/12/-1/1",
+   "key": "CoverRound",
+   "zone": "Court of justice",
+   "context": "kerb",
+   "pose": [
+    32.184800576709364,
+    -8.97177772298998,
+    11.410312247276307,
+    4.550767625201677
+   ],
+   "radius": 0.33,
+   "delta": 0.01143503189086914,
+   "margin": 0.3611566738010181,
+   "support": [
+    3714
+   ],
+   "placement": 4017
+  },
+  {
+   "slot": "kerb/Quayside/7/1/6",
+   "key": "DrainSlot",
+   "zone": "Herbalists end",
+   "context": "kerb",
+   "pose": [
+    16.933956742655212,
+    45.70266043763511,
+    2.7111740112304688,
+    0.0
+   ],
+   "radius": 0.402,
+   "delta": 0.014755845069885254,
+   "margin": 0.3656604376351098,
+   "support": [
+    3721
+   ],
+   "placement": 4018
+  },
+  {
+   "slot": "kerb/Quayside/3/-1/3",
+   "key": "DrainSlot",
+   "zone": "Grille passage",
+   "context": "kerb",
+   "pose": [
+    -50.773114821698485,
+    16.67789694257212,
+    2.7102859020233154,
+    5.015273848759661
+   ],
+   "radius": 0.402,
+   "delta": 0.013556361198425293,
+   "margin": 0.011552323397302278,
+   "support": [
+    3711
+   ],
+   "placement": 4019
+  },
+  {
+   "slot": "wall/Tenement 26/2/3",
+   "key": "RubStone",
+   "zone": "Spice passage",
+   "context": "corner",
+   "pose": [
+    1.2143832121508815,
+    -27.904962733418014,
+    2.505211862564087,
+    3.378957431861022
+   ],
+   "radius": 0.237,
+   "delta": 0.010499238967895508,
+   "margin": 0.0390000000000027,
+   "support": [
+    3630
+   ],
+   "placement": 4020
+  },
+  {
+   "slot": "kerb/North Rise/7/1/1",
+   "key": "CoverGrid",
+   "zone": "Scriptorium passage",
+   "context": "kerb",
+   "pose": [
+    -19.63967250184134,
+    25.388003763280782,
+    11.411403608322145,
+    -2.876652939643494
+   ],
+   "radius": 0.356,
+   "delta": 0.012951135635375977,
+   "margin": 0.3951725115190572,
+   "support": [
+    3722
+   ],
+   "placement": 4021
+  },
+  {
+   "slot": "wall/Tenement 16/0/1",
+   "key": "CoverRound",
+   "zone": "Pilgrim court",
+   "context": "wall",
+   "pose": [
+    -23.473129950920665,
+    -27.551207876845062,
+    2.7095131006240845,
+    -0.5672320068981571
+   ],
+   "radius": 0.33,
+   "delta": 0.009266018867492676,
+   "margin": 0.479720349587725,
+   "support": [
+    3705
+   ],
+   "placement": 4022
+  },
+  {
+   "slot": "wall/Tenement 20/2/0",
+   "key": "DrainSlot",
+   "zone": "Twyllbek forecourt",
+   "context": "wall",
+   "pose": [
+    10.87843236798151,
+    -56.10131255611703,
+    2.5650000896453857,
+    8.011598490372279
+   ],
+   "radius": 0.402,
+   "delta": 2.384185791015625e-07,
+   "margin": 0.29058210186934286,
+   "support": [
+    2504
+   ],
+   "placement": 4023
+  },
+  {
+   "slot": "wall/Tenement 20/1/2",
+   "key": "CoverRound",
+   "zone": "South prospect",
+   "context": "wall",
+   "pose": [
+    6.898266174115123,
+    -58.534375055004574,
+    2.5000077810287475,
+    6.440802163577382
+   ],
+   "radius": 0.33,
+   "delta": 0.004875063896179199,
+   "margin": 0.22877650684010287,
+   "support": [
+    3662
+   ],
+   "placement": 4024
+  },
+  {
+   "slot": "wall/Tenement 26/2/0",
+   "key": "DrainShell",
+   "zone": "Spice passage",
+   "context": "wall",
+   "pose": [
+    8.339836202451279,
+    -25.68628211294902,
+    2.5295305576324463,
+    3.378957431861022
+   ],
+   "radius": 0.322,
+   "delta": 0.011034965515136719,
+   "margin": 0.43497696288287024,
+   "support": [
+    3630
+   ],
+   "placement": 4025
+  },
+  {
+   "slot": "kerb/Blackwood Way/3/-1/1",
+   "key": "DrainSlot",
+   "zone": "South prospect",
+   "context": "kerb",
+   "pose": [
+    -0.39948826058551945,
+    -43.85988733333686,
+    2.7119967937469482,
+    3.4276440953071114
+   ],
+   "radius": 0.402,
+   "delta": 0.012671470642089844,
+   "margin": 0.35975387838642015,
+   "support": [
+    3705,
+    3712
+   ],
+   "placement": 4026
+  },
+  {
+   "slot": "kerb/Blackwood Way/5/1/3",
+   "key": "CoverGrid",
+   "zone": "East abutment",
+   "context": "kerb",
+   "pose": [
+    41.99476982072513,
+    -32.13998247618585,
+    2.7109392881393433,
+    -0.19739555984988075
+   ],
+   "radius": 0.356,
+   "delta": 0.014145374298095703,
+   "margin": 0.3469167339968213,
+   "support": [
+    3713
+   ],
+   "placement": 4027
+  },
+  {
+   "slot": "wall/Tenement 29/3/0",
+   "key": "DrainSlot",
+   "zone": "Lower arcade",
+   "context": "wall",
+   "pose": [
+    -39.36979078425715,
+    -13.61314230665499,
+    2.5046061601638794,
+    4.145156973486532
+   ],
+   "radius": 0.402,
+   "delta": 0.003109574317932129,
+   "margin": 0.3929885212458434,
+   "support": [
+    3656
+   ],
+   "placement": 4028
+  },
+  {
+   "slot": "wall/Tenement 34/2/3",
+   "key": "CoverRound",
+   "zone": "Herbalists yard",
+   "context": "wall",
+   "pose": [
+    -8.024252610628343,
+    53.667549815499875,
+    2.5034746255874634,
+    3.141592653589793
+   ],
+   "radius": 0.33,
+   "delta": 0.007873058319091797,
+   "margin": 0.3575498154998721,
+   "support": [
+    3674
+   ],
+   "placement": 4029
+  },
+  {
+   "slot": "wall/Tenement 41/1/0",
+   "key": "RubPost",
+   "zone": "East vomitory",
+   "context": "corner",
+   "pose": [
+    -26.72876772441287,
+    -33.56354359243393,
+    2.532425078392029,
+    4.124796326794897
+   ],
+   "radius": 0.215,
+   "delta": 0.006534099578857422,
+   "margin": 0.06100000000000072,
+   "support": [
+    3657
+   ],
+   "placement": 4030
+  },
+  {
+   "slot": "wall/Dyer/2/1",
+   "key": "CoverRound",
+   "zone": "Linen passage",
+   "context": "wall",
+   "pose": [
+    4.880695835410691,
+    36.0048888141139,
+    2.53344908618927,
+    6.283185307179586
+   ],
+   "radius": 0.33,
+   "delta": 0.008825302124023438,
+   "margin": 0.3151111858861022,
+   "support": [
+    3628
+   ],
+   "placement": 4031
+  },
+  {
+   "slot": "wall/Tenement 21/3/1",
+   "key": "RubPost",
+   "zone": "East abutment",
+   "context": "corner",
+   "pose": [
+    40.096000000000004,
+    -41.174475348139104,
+    2.520909818649292,
+    7.853981633974483
+   ],
+   "radius": 0.215,
+   "delta": 0.006703972816467285,
+   "margin": 0.06099999999999739,
+   "support": [
+    3679
+   ],
+   "placement": 4032
+  },
+  {
+   "slot": "edge/Palace return/0/3",
+   "key": "CoverRound",
+   "zone": "Palace return",
+   "context": "edge",
+   "pose": [
+    -10.269700007402795,
+    7.382011221551109,
+    11.300000149357919,
+    -2.418613300188302
+   ],
+   "radius": 0.33,
+   "delta": 2.384185791015625e-07,
+   "margin": 0.7615074726003017,
+   "support": [
+    507
+   ],
+   "placement": 4033
+  },
+  {
+   "slot": "kerb/North Rise/4/-1/0",
+   "key": "CoverRound",
+   "zone": "Jail lane",
+   "context": "kerb",
+   "pose": [
+    38.46617718148213,
+    21.057589566414226,
+    11.41186673641205,
+    5.092895357497055
+   ],
+   "radius": 0.33,
+   "delta": 0.013170003890991211,
+   "margin": 0.4246529475060419,
+   "support": [
+    3715
+   ],
+   "placement": 4034
+  },
+  {
+   "slot": "kerb/Quayside/1/1/0",
+   "key": "CoverRound",
+   "zone": "Cloister south",
+   "context": "kerb",
+   "pose": [
+    -64.29411704700398,
+    -21.218322823799546,
+    2.7103854417800903,
+    0.4124104415973873
+   ],
+   "radius": 0.33,
+   "delta": 0.012327194213867188,
+   "margin": 0.401341600151503,
+   "support": [
+    3708
+   ],
+   "placement": 4035
+  },
+  {
+   "slot": "wall/Tenement 28/0/1",
+   "key": "CoverGrid",
+   "zone": "Spice market",
+   "context": "wall",
+   "pose": [
+    25.675562263297948,
+    -38.58734434820583,
+    2.7143014993667602,
+    3.141592653589793
+   ],
+   "radius": 0.356,
+   "delta": 0.008586764335632324,
+   "margin": 0.41665565179416875,
+   "support": [
+    3713
+   ],
+   "placement": 4036
+  },
+  {
+   "slot": "kerb/Forge approach/1/-1/0",
+   "key": "DrainSlot",
+   "zone": "Farriers court",
+   "context": "kerb",
+   "pose": [
+    -12.177553623890006,
+    -46.17186446505904,
+    2.7110755443573,
+    3.47479158265068
+   ],
+   "radius": 0.402,
+   "delta": 0.014153480529785156,
+   "margin": 0.2870052420276934,
+   "support": [
+    3705
+   ],
+   "placement": 4037
+  },
+  {
+   "slot": "wall/Tenement 16/0/4",
+   "key": "CoverGrid",
+   "zone": "Pilgrim court",
+   "context": "wall",
+   "pose": [
+    -16.904473150403586,
+    -31.613641456298193,
+    2.710565957069397,
+    -0.5672320068981571
+   ],
+   "radius": 0.356,
+   "delta": 0.0077702999114990234,
+   "margin": 0.17045796511783795,
+   "support": [
+    3705
+   ],
+   "placement": 4038
+  },
+  {
+   "slot": "edge/Herbalists end/0/1",
+   "key": "CoverGrid",
+   "zone": "Herbalists end",
+   "context": "edge",
+   "pose": [
+    18.619069049752035,
+    55.6089551646505,
+    2.4909294819130015,
+    -0.35144479400354856
+   ],
+   "radius": 0.356,
+   "delta": 0.013432741165161133,
+   "margin": 0.7019016517188044,
+   "support": [
+    3632,
+    3655
+   ],
+   "placement": 4039
+  },
+  {
+   "slot": "kerb/Blackwood Way/4/-1/1",
+   "key": "DrainSlot",
+   "zone": "Spice market",
+   "context": "kerb",
+   "pose": [
+    15.203275366579293,
+    -39.49306917898081,
+    2.710142970085144,
+    3.360261599463735
+   ],
+   "radius": 0.402,
+   "delta": 0.014284729957580566,
+   "margin": 0.2754507800930739,
+   "support": [
+    3712
+   ],
+   "placement": 4040
+  },
+  {
+   "slot": "kerb/Quayside/0/-1/2",
+   "key": "QuayScupper",
+   "zone": "Fish court",
+   "context": "kerb",
+   "pose": [
+    -69.12088271637127,
+    -27.64207017675565,
+    2.710996150970459,
+    3.326940603585488
+   ],
+   "radius": 0.428,
+   "delta": 0.014878153800964355,
+   "margin": 0.2729695056322202,
+   "support": [
+    3709
+   ],
+   "placement": 4041
+  },
+  {
+   "slot": "wall/General store/2/2",
+   "key": "CoverGrid",
+   "zone": "Lower arcade",
+   "context": "wall",
+   "pose": [
+    -37.78060918725542,
+    -0.05403938691767185,
+    2.508153232574463,
+    1.7278759594743862
+   ],
+   "radius": 0.356,
+   "delta": 0.003543376922607422,
+   "margin": 0.34949352476951623,
+   "support": [
+    3642,
+    3646,
+    3656,
+    3667
+   ],
+   "placement": 4042
+  },
+  {
+   "slot": "kerb/North Rise/9/1/3",
+   "key": "CoverRound",
+   "zone": "Lower arcade",
+   "context": "kerb",
+   "pose": [
+    -25.601838649404094,
+    -7.315008769803556,
+    11.40960581302643,
+    -1.5099577936124267
+   ],
+   "radius": 0.33,
+   "delta": 0.01096343994140625,
+   "margin": 0.42699941491684057,
+   "support": [
+    3707
+   ],
+   "placement": 4043
+  },
+  {
+   "slot": "wall/Tenement 27/2/3",
+   "key": "RubPost",
+   "zone": "Company yard",
+   "context": "corner",
+   "pose": [
+    -64.0526536919081,
+    27.67153530129879,
+    2.504046591758728,
+    4.206243497306334
+   ],
+   "radius": 0.215,
+   "delta": 0.00653386116027832,
+   "margin": 0.0609999999999985,
+   "support": [
+    3639
+   ],
+   "placement": 4044
+  },
+  {
+   "slot": "wall/General store/1/0",
+   "key": "RubPost",
+   "zone": "Lower arcade",
+   "context": "corner",
+   "pose": [
+    -42.232391106721074,
+    -6.993875355102126,
+    2.5084140625,
+    0.15707963267948966
+   ],
+   "radius": 0.215,
+   "delta": 0.005623579025268555,
+   "margin": 0.0609999999999995,
+   "support": [
+    3656
+   ],
+   "placement": 4045
+  },
+  {
+   "slot": "edge/Governor garden walk/0/4",
+   "key": "CoverGrid",
+   "zone": "Governor garden walk",
+   "context": "edge",
+   "pose": [
+    -14.45616033568606,
+    0.872914271988396,
+    11.300000117514083,
+    0.722979353401491
+   ],
+   "radius": 0.356,
+   "delta": 2.384185791015625e-07,
+   "margin": 0.5934070884253594,
+   "support": [
+    500
+   ],
+   "placement": 4046
+  },
+  {
+   "slot": "edge/Governor garden walk/0/10",
+   "key": "CoverGrid",
+   "zone": "Governor garden walk",
+   "context": "edge",
+   "pose": [
+    3.494460167878788,
+    -5.287219214058881,
+    11.300000117514083,
+    -1.5707963267948966
+   ],
+   "radius": 0.356,
+   "delta": 1.1920928955078125e-07,
+   "margin": 0.6145398321212121,
+   "support": [
+    549
+   ],
+   "placement": 4047
+  },
+  {
+   "slot": "edge/Barracks court/1/3",
+   "key": "CoverRound",
+   "zone": "Barracks court",
+   "context": "edge",
+   "pose": [
+    50.06161939486844,
+    5.498675950964856,
+    2.4948978283938104,
+    -1.5707963267948966
+   ],
+   "radius": 0.33,
+   "delta": 0.01152336597442627,
+   "margin": 0.22838060513156166,
+   "support": [
+    3654
+   ],
+   "placement": 4048
+  },
+  {
+   "slot": "kerb/Blackwood Way/2/-1/0",
+   "key": "DrainShell",
+   "zone": "South prospect",
+   "context": "kerb",
+   "pose": [
+    -2.046471924374583,
+    -49.30814639243514,
+    2.7093868255615234,
+    4.892242480177168
+   ],
+   "radius": 0.322,
+   "delta": 0.012435197830200195,
+   "margin": 0.0700965619584355,
+   "support": [
+    3734
+   ],
+   "placement": 4049
+  },
+  {
+   "slot": "edge/Arena back passage/0/1",
+   "key": "DrainShell",
+   "zone": "Arena back passage",
+   "context": "edge",
+   "pose": [
+    -44.90161381405739,
+    -53.99961350001997,
+    2.5046397506325,
+    -0.14726215563702127
+   ],
+   "radius": 0.322,
+   "delta": 0.001973390579223633,
+   "margin": 0.3862544068237873,
+   "support": [
+    3658
+   ],
+   "placement": 4050
+  },
+  {
+   "slot": "kerb/North Rise/5/1/1",
+   "key": "DrainShell",
+   "zone": "Court record walk",
+   "context": "kerb",
+   "pose": [
+    27.2149335473005,
+    25.51222987926553,
+    11.409898710250856,
+    2.642245931909663
+   ],
+   "radius": 0.322,
+   "delta": 0.011437535285949707,
+   "margin": 0.3914026265965672,
+   "support": [
+    3720
+   ],
+   "placement": 4051
+  },
+  {
+   "slot": "kerb/Castle Road/1/-1/0",
+   "key": "DrainSlot",
+   "zone": "Warden court",
+   "context": "kerb",
+   "pose": [
+    59.86154825606384,
+    -22.397765408871134,
+    2.710474610328674,
+    4.4674103172578254
+   ],
+   "radius": 0.402,
+   "delta": 0.013669848442077637,
+   "margin": 0.29304623644634675,
+   "support": [
+    3724
+   ],
+   "placement": 4052
+  },
+  {
+   "slot": "edge/Spice passage/0/3",
+   "key": "CoverRound",
+   "zone": "Spice passage",
+   "context": "edge",
+   "pose": [
+    5.065008483435948,
+    -19.678179662207494,
+    2.5147524347202155,
+    0.9994588469612685
+   ],
+   "radius": 0.33,
+   "delta": 0.008567452430725098,
+   "margin": 0.5106233782268677,
+   "support": [
+    3630
+   ],
+   "placement": 4053
+  },
+  {
+   "slot": "wall/Smithy/2/3",
+   "key": "DrainSlot",
+   "zone": "Slag passage",
+   "context": "wall",
+   "pose": [
+    -26.455817290665237,
+    -52.40379976154177,
+    2.502994092941284,
+    4.851592653589793
+   ],
+   "radius": 0.402,
+   "delta": 0.003958344459533691,
+   "margin": 0.15793811552078973,
+   "support": [
+    3644
+   ],
+   "placement": 4054
+  },
+  {
+   "slot": "kerb/Castle Road/2/-1/3",
+   "key": "CoverRound",
+   "zone": "Castle bank",
+   "context": "kerb",
+   "pose": [
+    61.40890816320381,
+    14.912928013672154,
+    2.709525465965271,
+    5.018267851789542
+   ],
+   "radius": 0.33,
+   "delta": 0.010751485824584961,
+   "margin": 0.4073814505621708,
+   "support": [
+    3725
+   ],
+   "placement": 4055
+  },
+  {
+   "slot": "wall/Bathhouse/2/2",
+   "key": "DrainShell",
+   "zone": "Bathhouse steam court",
+   "context": "wall",
+   "pose": [
+    -37.805645020198455,
+    22.20483533915514,
+    2.5179977741241455,
+    6.928957130417489
+   ],
+   "radius": 0.322,
+   "delta": 0.008579730987548828,
+   "margin": 0.34731619784660717,
+   "support": [
+    3668,
+    3676
+   ],
+   "placement": 4056
+  }
+ ],
+ "stations": {
+  "fixtures": [
+   {
+    "slot": "lamp/Linen passage/0/11",
+    "key": "WallLamp",
+    "zone": "Linen passage",
+    "pose": [
+     -2.346631256339016,
+     36.25959471225739,
+     5.550548636595777,
+     0.0
+    ],
+    "margin": 8.5,
+    "delta": 0.0,
+    "seated": 0.2696,
+    "footprint": [
+     [
+      -2.6966312563390162,
+      36.25959471225739
+     ],
+     [
+      -1.996631256339016,
+      36.25959471225739
+     ],
+     [
+      -1.996631256339016,
+      35.25959471225739
+     ],
+     [
+      -2.6966312563390162,
+      35.25959471225739
+     ]
+    ],
+    "placement": 4057
+   },
+   {
+    "slot": "lamp/Bathhouse steam court/1/17",
+    "key": "WallLamp",
+    "zone": "Bathhouse steam court",
+    "pose": [
+     -42.209193147968094,
+     13.047945645567589,
+     5.544785504819779,
+     -2.984513020910304
+    ],
+    "margin": 8.5,
+    "delta": 0.0,
+    "seated": 0.2646,
+    "footprint": [
+     [
+      -41.8635022287598,
+      13.10269770833167
+     ],
+     [
+      -42.55488406717639,
+      12.993193582803508
+     ],
+     [
+      -42.711318532216616,
+      13.980881923398647
+     ],
+     [
+      -42.01993669380003,
+      14.090386048926808
+     ]
+    ],
+    "placement": 4058
+   },
+   {
+    "slot": "seat/Lower arcade/1/74",
+    "key": "StoneSeat",
+    "zone": "Lower arcade",
+    "pose": [
+     -39.54010188871692,
+     4.898869604820715,
+     2.5195504373545035,
+     1.7278759594743829
+    ],
+    "margin": 0.054999999999989,
+    "delta": 0.028067350387573242,
+    "seated": 0.2775,
+    "footprint": [
+     [
+      -39.36958832182307,
+      3.822289313572014
+     ],
+     [
+      -39.710615455610764,
+      5.975449896069415
+     ],
+     [
+      -38.357482428995425,
+      6.189765113174527
+     ],
+     [
+      -38.016455295207734,
+      4.036604530677126
+     ]
+    ],
+    "placement": 4059
+   },
+   {
+    "slot": "seat/Gate of the baths/1/41",
+    "key": "StoneSeat",
+    "zone": "Gate of the baths",
+    "pose": [
+     -36.37228605732403,
+     32.848305158959256,
+     2.7195668302991707,
+     -2.308820739898632
+    ],
+    "margin": 0.20569423104326007,
+    "delta": 0.003918886184692383,
+    "seated": 0.2764,
+    "footprint": [
+     [
+      -35.6389038774958,
+      33.65468632088604
+     ],
+     [
+      -37.105668237152265,
+      32.04192399703247
+     ],
+     [
+      -38.11919318379419,
+      32.96369792947713
+     ],
+     [
+      -36.65242882413772,
+      34.5764602533307
+     ]
+    ],
+    "placement": 4060
+   },
+   {
+    "slot": "lamp/Company yard/1/48",
+    "key": "WallLamp",
+    "zone": "Company yard",
+    "pose": [
+     -71.7913705690475,
+     26.249753332989023,
+     5.412756181103887,
+     0.9191069659079891
+    ],
+    "margin": 8.5,
+    "delta": 0.0,
+    "seated": 0.2601,
+    "footprint": [
+     [
+      -72.00365621406847,
+      25.971482233307377
+     ],
+     [
+      -71.57908492402653,
+      26.52802443267067
+     ],
+     [
+      -70.78402463922183,
+      25.92149401832506
+     ],
+     [
+      -71.20859592926377,
+      25.364951818961767
+     ]
+    ],
+    "placement": 4061
+   },
+   {
+    "slot": "seat/West vomitory/0/78",
+    "key": "StoneSeat",
+    "zone": "West vomitory",
+    "pose": [
+     -56.432454948636824,
+     -46.453074364605634,
+     2.5049615321722487,
+     0.4363323129985798
+    ],
+    "margin": 0.28850569565514816,
+    "delta": 0.020794391632080078,
+    "seated": 0.1283,
+    "footprint": [
+     [
+      -57.420330436506774,
+      -46.913728269903
+     ],
+     [
+      -55.444579460766874,
+      -45.99242045930827
+     ],
+     [
+      -54.86559244218212,
+      -47.23406212754848
+     ],
+     [
+      -56.84134341792202,
+      -48.15536993814321
+     ]
+    ],
+    "placement": 4062
+   },
+   {
+    "slot": "lamp/Tenement 21/3/3",
+    "key": "WallLamp",
+    "zone": "East abutment",
+    "pose": [
+     39.572511417865755,
+     -41.99,
+     5.558913067086907,
+     7.853981633974483
+    ],
+    "margin": 8.5,
+    "delta": 0.0,
+    "seated": 0.2675,
+    "footprint": [
+     [
+      39.572511417865755,
+      -42.34
+     ],
+     [
+      39.572511417865755,
+      -41.64
+     ],
+     [
+      40.572511417865755,
+      -41.64
+     ],
+     [
+      40.572511417865755,
+      -42.34
+     ]
+    ],
+    "placement": 4063
+   },
+   {
+    "slot": "lamp/Fish court/1/26",
+    "key": "WallLamp",
+    "zone": "Fish court",
+    "pose": [
+     -58.7219612401339,
+     -27.65009153122162,
+     5.561056343221271,
+     -1.117010721276371
+    ],
+    "margin": 8.5,
+    "delta": 0.0,
+    "seated": 0.2663,
+    "footprint": [
+     [
+      -58.87539114151008,
+      -27.33551361501691
+     ],
+     [
+      -58.56853133875772,
+      -27.964669447426328
+     ],
+     [
+      -59.46732538505689,
+      -28.403040594215405
+     ],
+     [
+      -59.774185187809245,
+      -27.773884761805988
+     ]
+    ],
+    "placement": 4064
+   },
+   {
+    "slot": "post/Castle bank/0.1/8",
+    "key": "RingBitt",
+    "zone": "Castle bank",
+    "pose": [
+     65.89161219358397,
+     19.333705072353496,
+     2.5048171851192307,
+     -1.3258176636680397
+    ],
+    "margin": 0.3670209822612436,
+    "delta": 0.0070765018463134766,
+    "seated": 0.0,
+    "footprint": [
+     [
+      66.44161219358396,
+      19.333705072353496
+     ],
+     [
+      66.43896379325368,
+      19.27979564517224
+     ],
+     [
+      66.43104409780574,
+      19.226405395244626
+     ],
+     [
+      66.41792937823668,
+      19.17404849986354
+     ],
+     [
+      66.39974593646518,
+      19.123229184552695
+     ],
+     [
+      66.37666888897556,
+      19.074436867099198
+     ],
+     [
+      66.34892048035037,
+      19.028141444192716
+     ],
+     [
+      66.31676794293347,
+      18.98478876606349
+     ],
+     [
+      66.28052092323657,
+      18.944796342700894
+     ],
+     [
+      66.24052849987397,
+      18.90854932300399
+     ],
+     [
+      66.19717582174475,
+      18.876396785587097
+     ],
+     [
+      66.15088039883827,
+      18.8486483769619
+     ],
+     [
+      66.10208808138476,
+      18.82557132947229
+     ],
+     [
+      66.05126876607392,
+      18.80738788770078
+     ],
+     [
+      65.99891187069284,
+      18.79427316813172
+     ],
+     [
+      65.94552162076522,
+      18.78635347268379
+     ],
+     [
+      65.89161219358397,
+      18.783705072353495
+     ],
+     [
+      65.83770276640271,
+      18.78635347268379
+     ],
+     [
+      65.7843125164751,
+      18.79427316813172
+     ],
+     [
+      65.73195562109402,
+      18.80738788770078
+     ],
+     [
+      65.68113630578317,
+      18.82557132947229
+     ],
+     [
+      65.63234398832967,
+      18.8486483769619
+     ],
+     [
+      65.58604856542318,
+      18.876396785587097
+     ],
+     [
+      65.54269588729396,
+      18.90854932300399
+     ],
+     [
+      65.50270346393137,
+      18.944796342700894
+     ],
+     [
+      65.46645644423447,
+      18.98478876606349
+     ],
+     [
+      65.43430390681756,
+      19.028141444192716
+     ],
+     [
+      65.40655549819238,
+      19.074436867099198
+     ],
+     [
+      65.38347845070275,
+      19.123229184552695
+     ],
+     [
+      65.36529500893126,
+      19.17404849986354
+     ],
+     [
+      65.3521802893622,
+      19.226405395244626
+     ],
+     [
+      65.34426059391426,
+      19.279795645172236
+     ],
+     [
+      65.34161219358397,
+      19.333705072353496
+     ],
+     [
+      65.34426059391426,
+      19.387614499534752
+     ],
+     [
+      65.3521802893622,
+      19.441004749462365
+     ],
+     [
+      65.36529500893126,
+      19.49336164484345
+     ],
+     [
+      65.38347845070275,
+      19.544180960154296
+     ],
+     [
+      65.40655549819238,
+      19.592973277607793
+     ],
+     [
+      65.43430390681756,
+      19.639268700514275
+     ],
+     [
+      65.46645644423447,
+      19.6826213786435
+     ],
+     [
+      65.50270346393137,
+      19.722613802006098
+     ],
+     [
+      65.54269588729396,
+      19.758860821703
+     ],
+     [
+      65.58604856542318,
+      19.791013359119894
+     ],
+     [
+      65.63234398832967,
+      19.81876176774509
+     ],
+     [
+      65.68113630578317,
+      19.841838815234702
+     ],
+     [
+      65.73195562109402,
+      19.86002225700621
+     ],
+     [
+      65.7843125164751,
+      19.87313697657527
+     ],
+     [
+      65.83770276640271,
+      19.881056672023202
+     ],
+     [
+      65.89161219358397,
+      19.883705072353496
+     ],
+     [
+      65.94552162076522,
+      19.881056672023202
+     ],
+     [
+      65.99891187069284,
+      19.87313697657527
+     ],
+     [
+      66.05126876607392,
+      19.86002225700621
+     ],
+     [
+      66.10208808138476,
+      19.841838815234702
+     ],
+     [
+      66.15088039883827,
+      19.81876176774509
+     ],
+     [
+      66.19717582174475,
+      19.791013359119894
+     ],
+     [
+      66.24052849987397,
+      19.758860821703003
+     ],
+     [
+      66.28052092323657,
+      19.722613802006098
+     ],
+     [
+      66.31676794293347,
+      19.6826213786435
+     ],
+     [
+      66.34892048035037,
+      19.639268700514275
+     ],
+     [
+      66.37666888897556,
+      19.592973277607793
+     ],
+     [
+      66.39974593646518,
+      19.544180960154296
+     ],
+     [
+      66.41792937823668,
+      19.49336164484345
+     ],
+     [
+      66.43104409780574,
+      19.441004749462365
+     ],
+     [
+      66.43896379325368,
+      19.387614499534752
+     ]
+    ],
+    "placement": 4065
+   },
+   {
+    "slot": "lamp/Upper gate court/1.1/3",
+    "key": "WallLamp",
+    "zone": "Upper gate court",
+    "pose": [
+     38.22701044503432,
+     48.53379504697317,
+     5.552171431894198,
+     1.340432942085169
+    ],
+    "margin": 8.5,
+    "delta": 0.0,
+    "seated": 0.2674,
+    "footprint": [
+     [
+      38.14709448164983,
+      48.193040826461775
+     ],
+     [
+      38.3069264084188,
+      48.87454926748456
+     ],
+     [
+      39.28050989559422,
+      48.646217943528875
+     ],
+     [
+      39.12067796882525,
+      47.96470950250609
+     ]
+    ],
+    "placement": 4066
+   },
+   {
+    "slot": "seat/Bathhouse steam court/1/33",
+    "key": "StoneSeat",
+    "zone": "Bathhouse steam court",
+    "pose": [
+     -40.051347553577244,
+     21.672571518817573,
+     2.51574690866652,
+     0.6457718232379025
+    ],
+    "margin": 0.054999999999997384,
+    "delta": 0.016163110733032227,
+    "seated": 0.2771,
+    "footprint": [
+     [
+      -40.92186025952879,
+      21.01659314358184
+     ],
+     [
+      -39.1808348476257,
+      22.328549894053307
+     ],
+     [
+      -38.35634826590739,
+      21.234419245288517
+     ],
+     [
+      -40.09737367781049,
+      19.92246249481705
+     ]
+    ],
+    "placement": 4067
+   },
+   {
+    "slot": "lamp/Gatehouse yard/1/26",
+    "key": "WallLamp",
+    "zone": "Gatehouse yard",
+    "pose": [
+     -9.947382320243022,
+     -56.06172103819614,
+     5.572850793020729,
+     0.2268225561273125
+    ],
+    "margin": 8.5,
+    "delta": 0.0,
+    "seated": 0.2679,
+    "footprint": [
+     [
+      -10.288417372795303,
+      -56.140429950846894
+     ],
+     [
+      -9.606347267690742,
+      -55.983012125545386
+     ],
+     [
+      -9.381464660117166,
+      -56.95739798998047
+     ],
+     [
+      -10.063534765221727,
+      -57.11481581528198
+     ]
+    ],
+    "placement": 4068
+   },
+   {
+    "slot": "lamp/Netmakers lane/0/49",
+    "key": "WallLamp",
+    "zone": "Netmakers lane",
+    "pose": [
+     -78.85964317798614,
+     14.160493908518452,
+     5.763261482961452,
+     1.5707963267948966
+    ],
+    "margin": 8.5,
+    "delta": 0.0,
+    "seated": 0.1996,
+    "footprint": [
+     [
+      -78.85964317798614,
+      13.810493908518453
+     ],
+     [
+      -78.85964317798614,
+      14.510493908518452
+     ],
+     [
+      -77.85964317798614,
+      14.510493908518452
+     ],
+     [
+      -77.85964317798614,
+      13.810493908518453
+     ]
+    ],
+    "placement": 4069
+   },
+   {
+    "slot": "lamp/East abutment/1/72",
+    "key": "WallLamp",
+    "zone": "East abutment",
+    "pose": [
+     41.29108090891197,
+     -50.61789779743282,
+     5.400534346803399,
+     -2.5596283797310804
+    ],
+    "margin": 8.5,
+    "delta": 0.0,
+    "seated": 0.2583,
+    "footprint": [
+     [
+      41.583465507650025,
+      -50.425514725358404
+     ],
+     [
+      40.99869631017392,
+      -50.81028086950723
+     ],
+     [
+      40.449030389961315,
+      -49.974896301684225
+     ],
+     [
+      41.03379958743742,
+      -49.5901301575354
+     ]
+    ],
+    "placement": 4070
+   },
+   {
+    "slot": "seat/Quay backwalk/0/79",
+    "key": "StoneSeat",
+    "zone": "Quay backwalk",
+    "pose": [
+     -70.7070559749145,
+     -19.007643647364514,
+     2.5013270310596423,
+     -2.956592653589794
+    ],
+    "margin": 0.05499999999999727,
+    "delta": 0.02651536464691162,
+    "seated": 0.2775,
+    "footprint": [
+     [
+      -69.63565546172754,
+      -18.80714192581895
+     ],
+     [
+      -71.77845648810145,
+      -19.208145368910078
+     ],
+     [
+      -72.03046323903487,
+      -17.861522705546662
+     ],
+     [
+      -69.88766221266096,
+      -17.460519262455534
+     ]
+    ],
+    "placement": 4071
+   },
+   {
+    "slot": "seat/Warden court/2/25",
+    "key": "StoneSeat",
+    "zone": "Warden court",
+    "pose": [
+     50.674824197033765,
+     -11.031086622455174,
+     2.5026704216827045,
+     -1.7464743683188801
+    ],
+    "margin": 0.063725264669379,
+    "delta": 0.028899550437927246,
+    "seated": 0.2777,
+    "footprint": [
+     [
+      50.86532980050738,
+      -9.957863619046677
+     ],
+     [
+      50.48431859356015,
+      -12.10430962586367
+     ],
+     [
+      49.13540527734947,
+      -11.864866803149123
+     ],
+     [
+      49.516416484296705,
+      -9.71842079633213
+     ]
+    ],
+    "placement": 4072
+   },
+   {
+    "slot": "post/Upper gate court/1.1/2",
+    "key": "RingBitt",
+    "zone": "Upper gate court",
+    "pose": [
+     39.30285899404161,
+     49.103186458938936,
+     2.5021943200777916,
+     1.3404329420851673
+    ],
+    "margin": 0.3999999999999996,
+    "delta": 0.01759159564971924,
+    "seated": 0.0,
+    "footprint": [
+     [
+      39.852858994041604,
+      49.103186458938936
+     ],
+     [
+      39.85021059371132,
+      49.049277031757676
+     ],
+     [
+      39.842290898263386,
+      48.995886781830066
+     ],
+     [
+      39.82917617869432,
+      48.94352988644898
+     ],
+     [
+      39.81099273692281,
+      48.89271057113814
+     ],
+     [
+      39.787915689433206,
+      48.843918253684635
+     ],
+     [
+      39.760167280808005,
+      48.79762283077815
+     ],
+     [
+      39.728014743391114,
+      48.75427015264893
+     ],
+     [
+      39.691767723694205,
+      48.71427772928634
+     ],
+     [
+      39.651775300331614,
+      48.67803070958943
+     ],
+     [
+      39.60842262220239,
+      48.64587817217254
+     ],
+     [
+      39.56212719929591,
+      48.61812976354734
+     ],
+     [
+      39.513334881842404,
+      48.59505271605773
+     ],
+     [
+      39.462515566531565,
+      48.576869274286224
+     ],
+     [
+      39.41015867115048,
+      48.56375455471716
+     ],
+     [
+      39.35676842122287,
+      48.555834859269225
+     ],
+     [
+      39.30285899404161,
+      48.55318645893894
+     ],
+     [
+      39.24894956686035,
+      48.555834859269225
+     ],
+     [
+      39.19555931693274,
+      48.56375455471716
+     ],
+     [
+      39.14320242155165,
+      48.576869274286224
+     ],
+     [
+      39.09238310624081,
+      48.59505271605773
+     ],
+     [
+      39.043590788787306,
+      48.61812976354734
+     ],
+     [
+      38.997295365880824,
+      48.64587817217254
+     ],
+     [
+      38.9539426877516,
+      48.67803070958943
+     ],
+     [
+      38.91395026438901,
+      48.71427772928634
+     ],
+     [
+      38.8777032446921,
+      48.75427015264893
+     ],
+     [
+      38.84555070727521,
+      48.79762283077815
+     ],
+     [
+      38.81780229865001,
+      48.843918253684635
+     ],
+     [
+      38.7947252511604,
+      48.89271057113814
+     ],
+     [
+      38.776541809388895,
+      48.94352988644898
+     ],
+     [
+      38.76342708981983,
+      48.995886781830066
+     ],
+     [
+      38.7555073943719,
+      49.049277031757676
+     ],
+     [
+      38.75285899404161,
+      49.103186458938936
+     ],
+     [
+      38.7555073943719,
+      49.157095886120196
+     ],
+     [
+      38.76342708981983,
+      49.210486136047805
+     ],
+     [
+      38.776541809388895,
+      49.26284303142889
+     ],
+     [
+      38.7947252511604,
+      49.31366234673973
+     ],
+     [
+      38.81780229865001,
+      49.36245466419324
+     ],
+     [
+      38.84555070727521,
+      49.40875008709972
+     ],
+     [
+      38.8777032446921,
+      49.45210276522894
+     ],
+     [
+      38.91395026438901,
+      49.492095188591534
+     ],
+     [
+      38.9539426877516,
+      49.52834220828844
+     ],
+     [
+      38.997295365880824,
+      49.560494745705334
+     ],
+     [
+      39.043590788787306,
+      49.588243154330534
+     ],
+     [
+      39.09238310624081,
+      49.61132020182014
+     ],
+     [
+      39.14320242155165,
+      49.62950364359165
+     ],
+     [
+      39.19555931693274,
+      49.642618363160715
+     ],
+     [
+      39.24894956686035,
+      49.650538058608646
+     ],
+     [
+      39.30285899404161,
+      49.65318645893893
+     ],
+     [
+      39.35676842122287,
+      49.650538058608646
+     ],
+     [
+      39.41015867115048,
+      49.642618363160715
+     ],
+     [
+      39.462515566531565,
+      49.62950364359165
+     ],
+     [
+      39.513334881842404,
+      49.61132020182014
+     ],
+     [
+      39.56212719929591,
+      49.588243154330534
+     ],
+     [
+      39.60842262220239,
+      49.560494745705334
+     ],
+     [
+      39.651775300331614,
+      49.52834220828844
+     ],
+     [
+      39.691767723694205,
+      49.492095188591534
+     ],
+     [
+      39.728014743391114,
+      49.45210276522894
+     ],
+     [
+      39.760167280808005,
+      49.40875008709972
+     ],
+     [
+      39.787915689433206,
+      49.36245466419324
+     ],
+     [
+      39.81099273692281,
+      49.31366234673973
+     ],
+     [
+      39.82917617869432,
+      49.26284303142889
+     ],
+     [
+      39.842290898263386,
+      49.210486136047805
+     ],
+     [
+      39.85021059371132,
+      49.157095886120196
+     ]
+    ],
+    "placement": 4073
+   },
+   {
+    "slot": "post/Company yard/1/25",
+    "key": "RingBitt",
+    "zone": "Company yard",
+    "pose": [
+     -70.05427751303554,
+     27.03109198497177,
+     2.3776143077442073,
+     0.9979371134503245
+    ],
+    "margin": 0.3978105828030696,
+    "delta": 0.03883039951324463,
+    "seated": 0.0,
+    "footprint": [
+     [
+      -69.50427751303555,
+      27.03109198497177
+     ],
+     [
+      -69.50692591336583,
+      26.977182557790513
+     ],
+     [
+      -69.51484560881377,
+      26.9237923078629
+     ],
+     [
+      -69.52796032838283,
+      26.871435412481816
+     ],
+     [
+      -69.54614377015433,
+      26.82061609717097
+     ],
+     [
+      -69.56922081764395,
+      26.771823779717472
+     ],
+     [
+      -69.59696922626914,
+      26.72552835681099
+     ],
+     [
+      -69.62912176368604,
+      26.682175678681766
+     ],
+     [
+      -69.66536878338295,
+      26.642183255319168
+     ],
+     [
+      -69.70536120674554,
+      26.605936235622263
+     ],
+     [
+      -69.74871388487476,
+      26.57378369820537
+     ],
+     [
+      -69.79500930778124,
+      26.546035289580175
+     ],
+     [
+      -69.84380162523475,
+      26.522958242090564
+     ],
+     [
+      -69.8946209405456,
+      26.504774800319055
+     ],
+     [
+      -69.94697783592667,
+      26.491660080749995
+     ],
+     [
+      -70.00036808585429,
+      26.483740385302063
+     ],
+     [
+      -70.05427751303554,
+      26.48109198497177
+     ],
+     [
+      -70.1081869402168,
+      26.483740385302063
+     ],
+     [
+      -70.16157719014441,
+      26.491660080749995
+     ],
+     [
+      -70.2139340855255,
+      26.504774800319055
+     ],
+     [
+      -70.26475340083634,
+      26.522958242090564
+     ],
+     [
+      -70.31354571828984,
+      26.546035289580175
+     ],
+     [
+      -70.35984114119633,
+      26.57378369820537
+     ],
+     [
+      -70.40319381932555,
+      26.605936235622263
+     ],
+     [
+      -70.44318624268814,
+      26.642183255319168
+     ],
+     [
+      -70.47943326238504,
+      26.682175678681766
+     ],
+     [
+      -70.51158579980195,
+      26.72552835681099
+     ],
+     [
+      -70.53933420842714,
+      26.771823779717472
+     ],
+     [
+      -70.56241125591676,
+      26.82061609717097
+     ],
+     [
+      -70.58059469768826,
+      26.871435412481816
+     ],
+     [
+      -70.59370941725732,
+      26.9237923078629
+     ],
+     [
+      -70.60162911270525,
+      26.97718255779051
+     ],
+     [
+      -70.60427751303554,
+      27.03109198497177
+     ],
+     [
+      -70.60162911270525,
+      27.085001412153026
+     ],
+     [
+      -70.59370941725732,
+      27.13839166208064
+     ],
+     [
+      -70.58059469768826,
+      27.190748557461724
+     ],
+     [
+      -70.56241125591676,
+      27.24156787277257
+     ],
+     [
+      -70.53933420842714,
+      27.290360190226068
+     ],
+     [
+      -70.51158579980195,
+      27.33665561313255
+     ],
+     [
+      -70.47943326238504,
+      27.380008291261774
+     ],
+     [
+      -70.44318624268814,
+      27.420000714624372
+     ],
+     [
+      -70.40319381932555,
+      27.456247734321273
+     ],
+     [
+      -70.35984114119633,
+      27.48840027173817
+     ],
+     [
+      -70.31354571828984,
+      27.516148680363365
+     ],
+     [
+      -70.26475340083634,
+      27.539225727852976
+     ],
+     [
+      -70.2139340855255,
+      27.557409169624485
+     ],
+     [
+      -70.16157719014441,
+      27.570523889193545
+     ],
+     [
+      -70.1081869402168,
+      27.578443584641477
+     ],
+     [
+      -70.05427751303554,
+      27.58109198497177
+     ],
+     [
+      -70.00036808585429,
+      27.578443584641477
+     ],
+     [
+      -69.94697783592667,
+      27.570523889193545
+     ],
+     [
+      -69.8946209405456,
+      27.557409169624485
+     ],
+     [
+      -69.84380162523475,
+      27.539225727852976
+     ],
+     [
+      -69.79500930778124,
+      27.516148680363365
+     ],
+     [
+      -69.74871388487476,
+      27.48840027173817
+     ],
+     [
+      -69.70536120674554,
+      27.456247734321277
+     ],
+     [
+      -69.66536878338295,
+      27.420000714624372
+     ],
+     [
+      -69.62912176368604,
+      27.380008291261774
+     ],
+     [
+      -69.59696922626914,
+      27.33665561313255
+     ],
+     [
+      -69.56922081764395,
+      27.290360190226068
+     ],
+     [
+      -69.54614377015433,
+      27.24156787277257
+     ],
+     [
+      -69.52796032838283,
+      27.190748557461724
+     ],
+     [
+      -69.51484560881377,
+      27.13839166208064
+     ],
+     [
+      -69.50692591336583,
+      27.085001412153026
+     ]
+    ],
+    "placement": 4074
+   },
+   {
+    "slot": "lamp/Herbalists end/0/31",
+    "key": "WallLamp",
+    "zone": "Herbalists end",
+    "pose": [
+     20.276892942945626,
+     52.76703610670799,
+     5.55328802817002,
+     -1.8011597115046258
+    ],
+    "margin": 8.5,
+    "delta": 0.0,
+    "seated": 0.2683,
+    "footprint": [
+     [
+      20.356808906330116,
+      53.107790327219384
+     ],
+     [
+      20.196976979561136,
+      52.4262818861966
+     ],
+     [
+      19.223393492385718,
+      52.654613210152284
+     ],
+     [
+      19.383225419154698,
+      53.33612165117507
+     ]
+    ],
+    "placement": 4075
+   },
+   {
+    "slot": "seat/East vomitory/1/35",
+    "key": "StoneSeat",
+    "zone": "East vomitory",
+    "pose": [
+     -28.66351738350213,
+     -35.99156548091655,
+     2.512891487121582,
+     -2.8300847089630046
+    ],
+    "margin": 0.06495757640489991,
+    "delta": 0.010744214057922363,
+    "seated": 0.2147,
+    "footprint": [
+     [
+      -27.625976384908085,
+      -35.65748663358186
+     ],
+     [
+      -29.70105838209617,
+      -36.32564432825124
+     ],
+     [
+      -30.12095564892968,
+      -35.02157903644037
+     ],
+     [
+      -28.045873651741594,
+      -34.353421341770996
+     ]
+    ],
+    "placement": 4076
+   },
+   {
+    "slot": "post/East abutment/1/36",
+    "key": "RingBitt",
+    "zone": "East abutment",
+    "pose": [
+     40.79180566445993,
+     -49.859097189692804,
+     2.3876247675263604,
+     -2.5596283797310804
+    ],
+    "margin": 0.3999999999999928,
+    "delta": 0.042765140533447266,
+    "seated": 0.0,
+    "footprint": [
+     [
+      41.341805664459926,
+      -49.859097189692804
+     ],
+     [
+      41.33915726412964,
+      -49.913006616874064
+     ],
+     [
+      41.33123756868171,
+      -49.966396866801674
+     ],
+     [
+      41.31812284911264,
+      -50.01875376218276
+     ],
+     [
+      41.299939407341135,
+      -50.0695730774936
+     ],
+     [
+      41.27686235985153,
+      -50.118365394947105
+     ],
+     [
+      41.24911395122633,
+      -50.16466081785359
+     ],
+     [
+      41.216961413809436,
+      -50.20801349598281
+     ],
+     [
+      41.18071439411253,
+      -50.2480059193454
+     ],
+     [
+      41.14072197074994,
+      -50.28425293904231
+     ],
+     [
+      41.09736929262071,
+      -50.3164054764592
+     ],
+     [
+      41.05107386971423,
+      -50.3441538850844
+     ],
+     [
+      41.002281552260726,
+      -50.36723093257401
+     ],
+     [
+      40.95146223694989,
+      -50.385414374345515
+     ],
+     [
+      40.8991053415688,
+      -50.39852909391458
+     ],
+     [
+      40.84571509164119,
+      -50.406448789362514
+     ],
+     [
+      40.79180566445993,
+      -50.4090971896928
+     ],
+     [
+      40.73789623727867,
+      -50.406448789362514
+     ],
+     [
+      40.68450598735106,
+      -50.39852909391458
+     ],
+     [
+      40.63214909196997,
+      -50.385414374345515
+     ],
+     [
+      40.58132977665913,
+      -50.36723093257401
+     ],
+     [
+      40.53253745920563,
+      -50.3441538850844
+     ],
+     [
+      40.486242036299146,
+      -50.3164054764592
+     ],
+     [
+      40.44288935816992,
+      -50.28425293904231
+     ],
+     [
+      40.40289693480733,
+      -50.2480059193454
+     ],
+     [
+      40.36664991511042,
+      -50.20801349598281
+     ],
+     [
+      40.33449737769353,
+      -50.16466081785359
+     ],
+     [
+      40.30674896906833,
+      -50.118365394947105
+     ],
+     [
+      40.28367192157872,
+      -50.0695730774936
+     ],
+     [
+      40.26548847980722,
+      -50.01875376218276
+     ],
+     [
+      40.25237376023815,
+      -49.966396866801674
+     ],
+     [
+      40.24445406479022,
+      -49.913006616874064
+     ],
+     [
+      40.24180566445993,
+      -49.859097189692804
+     ],
+     [
+      40.24445406479022,
+      -49.805187762511544
+     ],
+     [
+      40.25237376023815,
+      -49.751797512583934
+     ],
+     [
+      40.26548847980722,
+      -49.699440617202846
+     ],
+     [
+      40.28367192157872,
+      -49.64862130189201
+     ],
+     [
+      40.30674896906833,
+      -49.5998289844385
+     ],
+     [
+      40.33449737769353,
+      -49.55353356153202
+     ],
+     [
+      40.36664991511042,
+      -49.510180883402796
+     ],
+     [
+      40.40289693480733,
+      -49.470188460040205
+     ],
+     [
+      40.44288935816992,
+      -49.4339414403433
+     ],
+     [
+      40.486242036299146,
+      -49.401788902926405
+     ],
+     [
+      40.53253745920563,
+      -49.374040494301205
+     ],
+     [
+      40.58132977665913,
+      -49.3509634468116
+     ],
+     [
+      40.63214909196997,
+      -49.33278000504009
+     ],
+     [
+      40.68450598735106,
+      -49.319665285471025
+     ],
+     [
+      40.73789623727867,
+      -49.311745590023094
+     ],
+     [
+      40.79180566445993,
+      -49.30909718969281
+     ],
+     [
+      40.84571509164119,
+      -49.311745590023094
+     ],
+     [
+      40.8991053415688,
+      -49.319665285471025
+     ],
+     [
+      40.95146223694988,
+      -49.33278000504009
+     ],
+     [
+      41.002281552260726,
+      -49.3509634468116
+     ],
+     [
+      41.05107386971423,
+      -49.374040494301205
+     ],
+     [
+      41.09736929262071,
+      -49.401788902926405
+     ],
+     [
+      41.14072197074994,
+      -49.4339414403433
+     ],
+     [
+      41.18071439411253,
+      -49.470188460040205
+     ],
+     [
+      41.216961413809436,
+      -49.510180883402796
+     ],
+     [
+      41.24911395122633,
+      -49.55353356153202
+     ],
+     [
+      41.27686235985153,
+      -49.5998289844385
+     ],
+     [
+      41.299939407341135,
+      -49.64862130189201
+     ],
+     [
+      41.31812284911264,
+      -49.699440617202846
+     ],
+     [
+      41.33123756868171,
+      -49.751797512583934
+     ],
+     [
+      41.33915726412964,
+      -49.805187762511544
+     ]
+    ],
+    "placement": 4077
+   }
+  ],
+  "reserved": [
+   {
+    "slot": "pitch/Barracks court/0",
+    "zone": "Barracks court",
+    "pose": [
+     48.49787788065682,
+     7.0738065895211015,
+     2.475199804597729,
+     4.71238898038469
+    ],
+    "margin": 0.7681022930823511,
+    "delta": 0.08104157447814941,
+    "footprint": [
+     [
+      48.89787788065682,
+      8.073806589521102
+     ],
+     [
+      48.89787788065682,
+      6.0738065895211015
+     ],
+     [
+      47.020735023513964,
+      6.0738065895211015
+     ],
+     [
+      47.020735023513964,
+      8.073806589521102
+     ]
+    ],
+    "role": "weapon rack",
+    "size": [
+     2.0,
+     0.8
+    ],
+    "actor": [
+     47.47787788065682,
+     7.0738065895211015,
+     2.475199804597729
+    ],
+    "status": "reserved"
+   },
+   {
+    "slot": "pitch/Castle bank/0",
+    "zone": "Castle bank",
+    "pose": [
+     62.672449087378446,
+     20.74078105935821,
+     2.5186563107524704,
+     1.8766751981997483
+    ],
+    "margin": 1.1445734324749257,
+    "delta": 0.06696474552154541,
+    "footprint": [
+     [
+      60.81045346230073,
+      18.99923798145533
+     ],
+     [
+      60.14796445283912,
+      21.097119844750445
+     ],
+     [
+      65.56158946890066,
+      22.80668563929619
+     ],
+     [
+      66.22407847836227,
+      20.708803776001076
+     ]
+    ],
+    "role": "cart stand",
+    "size": [
+     2.2,
+     4.6
+    ],
+    "actor": [
+     65.45691046957015,
+     21.620084653734533,
+     2.5186563107524704
+    ],
+    "status": "reserved"
+   },
+   {
+    "slot": "pitch/Cloister north/0",
+    "zone": "Cloister north",
+    "pose": [
+     -63.55096193926728,
+     4.24308230480331,
+     2.4898249692839776,
+     0.35991570793808325
+    ],
+    "margin": 0.8427120248569245,
+    "delta": 0.06520378589630127,
+    "footprint": [
+     [
+      -64.4647131911827,
+      4.967691613067432
+     ],
+     [
+      -63.341601374053255,
+      5.390326025088264
+     ],
+     [
+      -62.25784598894269,
+      2.5103464368777564
+     ],
+     [
+      -63.38095780607214,
+      2.0877120248569243
+     ]
+    ],
+    "role": "handcart",
+    "size": [
+     1.2,
+     2.0
+    ],
+    "actor": [
+     -62.980405483039156,
+     2.726881351678558,
+     2.4898249692839776
+    ],
+    "status": "reserved"
+   },
+   {
+    "slot": "pitch/Company yard/0",
+    "zone": "Company yard",
+    "pose": [
+     -63.28343113426499,
+     35.11858127003042,
+     2.4764917377063655,
+     0.6998928697192432
+    ],
+    "margin": 1.0669086149566533,
+    "delta": 0.08448958396911621,
+    "footprint": [
+     [
+      -64.71663316863167,
+      34.95754733358473
+     ],
+     [
+      -62.88084629315075,
+      36.503473123463394
+     ],
+     [
+      -61.156402882297996,
+      34.45569657307574
+     ],
+     [
+      -62.99218975777892,
+      32.909770783197075
+     ]
+    ],
+    "role": "offloaded cargo",
+    "size": [
+     2.4,
+     1.6
+    ],
+    "actor": [
+     -62.36875837525344,
+     34.032407368704206,
+     2.4764917377063655
+    ],
+    "status": "reserved"
+   },
+   {
+    "slot": "pitch/East abutment/0",
+    "zone": "East abutment",
+    "pose": [
+     43.995985972870905,
+     -45.3179065911472,
+     2.572721985086175,
+     3.723556927448509
+    ],
+    "margin": 1.4357626120047344,
+    "delta": 0.15732407569885254,
+    "footprint": [
+     [
+      46.17914061396521,
+      -46.63465858490624
+     ],
+     [
+      44.3412945647546,
+      -47.84392360937398
+     ],
+     [
+      41.22076261200474,
+      -43.10132607719024
+     ],
+     [
+      43.05860866121535,
+      -41.8920610527225
+     ]
+    ],
+    "role": "cart stand",
+    "size": [
+     2.2,
+     4.6
+    ],
+    "actor": [
+     42.39096148585009,
+     -42.87858365310403,
+     2.572721985086175
+    ],
+    "status": "reserved"
+   },
+   {
+    "slot": "pitch/East abutment/1",
+    "zone": "East abutment",
+    "pose": [
+     38.39598597287088,
+     -48.817906591147214,
+     2.4926859409653863,
+     0.0
+    ],
+    "margin": 0.7329065911472102,
+    "delta": 0.08177542686462402,
+    "footprint": [
+     [
+      37.29598597287088,
+      -47.01790659114722
+     ],
+     [
+      39.49598597287088,
+      -47.01790659114722
+     ],
+     [
+      39.49598597287088,
+      -51.69504944829007
+     ],
+     [
+      37.29598597287088,
+      -51.69504944829007
+     ]
+    ],
+    "role": "cart stand",
+    "size": [
+     2.2,
+     3.6
+    ],
+    "actor": [
+     38.39598597287088,
+     -51.237906591147215,
+     2.4926859409653863
+    ],
+    "status": "reserved"
+   },
+   {
+    "slot": "pitch/Farriers court/0",
+    "zone": "Farriers court",
+    "pose": [
+     -16.154517937431606,
+     -39.63019255704103,
+     2.7319939118666428,
+     -0.5880026035475696
+    ],
+    "margin": 0.0062139158026635055,
+    "delta": 0.21853792667388916,
+    "footprint": [
+     [
+      -16.320927996299172,
+      -38.077032007610384
+     ],
+     [
+      -14.656827407623487,
+      -39.18643240006085
+     ],
+     [
+      -16.58559923278379,
+      -42.07959013780129
+     ],
+     [
+      -18.249699821459476,
+      -40.97018974535082
+     ]
+    ],
+    "role": "shoeing stand",
+    "size": [
+     2.0,
+     2.4
+    ],
+    "actor": [
+     -17.164072294561528,
+     -41.1445240927359,
+     2.7319939118666428
+    ],
+    "status": "reserved"
+   },
+   {
+    "slot": "pitch/Fish court/0",
+    "zone": "Fish court",
+    "pose": [
+     -69.15047091202852,
+     -31.834763721959483,
+     2.4291760121818418,
+     2.8632929945846843
+    ],
+    "margin": 1.3384234847104768,
+    "delta": 0.0801081657409668,
+    "footprint": [
+     [
+      -68.1889469643877,
+      -32.83749583878491
+     ],
+     [
+      -70.49660443872568,
+      -32.17816513183121
+     ],
+     [
+      -69.81608095904846,
+      -29.796332952960938
+     ],
+     [
+      -67.50842348471048,
+      -30.455663659914638
+     ]
+    ],
+    "role": "fish stall",
+    "size": [
+     2.4,
+     1.4
+    ],
+    "actor": [
+     -68.78783902320399,
+     -30.565552111073597,
+     2.4291760121818418
+    ],
+    "status": "reserved"
+   },
+   {
+    "slot": "pitch/Fish court/1",
+    "zone": "Fish court",
+    "pose": [
+     -62.150470912028496,
+     -30.434763721959477,
+     2.49623815169295,
+     2.8632929945846834
+    ],
+    "margin": 0.33339556127435266,
+    "delta": 0.07663273811340332,
+    "footprint": [
+     [
+      -61.188946964387675,
+      -31.437495838784905
+     ],
+     [
+      -63.49660443872565,
+      -30.7781651318312
+     ],
+     [
+      -62.81608095904843,
+      -28.396332952960933
+     ],
+     [
+      -60.508423484710455,
+      -29.055663659914636
+     ]
+    ],
+    "role": "fish stall",
+    "size": [
+     2.4,
+     1.4
+    ],
+    "actor": [
+     -61.78783902320396,
+     -29.16555211107359,
+     2.49623815169295
+    ],
+    "status": "reserved"
+   },
+   {
+    "slot": "pitch/Herbalists end/0",
+    "zone": "Herbalists end",
+    "pose": [
+     16.689347546626667,
+     51.277458040591306,
+     2.4608073210014414,
+     1.7359450042095212
+    ],
+    "margin": 2.3525111923273814,
+    "delta": 0.03899979591369629,
+    "footprint": [
+     [
+      16.492068761860235,
+      50.02802573707059
+     ],
+     [
+      16.097511192327385,
+      52.395371154267735
+     ],
+     [
+      17.949113500778008,
+      52.7039715390095
+     ],
+     [
+      18.343671070310858,
+      50.33662612181236
+     ]
+    ],
+    "role": "herb drying rack",
+    "size": [
+     2.4,
+     0.8
+    ],
+    "actor": [
+     17.695469348935454,
+     51.445145007642765,
+     2.4608073210014414
+    ],
+    "status": "reserved"
+   },
+   {
+    "slot": "pitch/Herbalists yard/0",
+    "zone": "Herbalists yard",
+    "pose": [
+     4.967713812893631,
+     56.07355980687617,
+     2.476385393260999,
+     -1.9984014443252818e-15
+    ],
+    "margin": 1.6514169497333073,
+    "delta": 0.04137372970581055,
+    "footprint": [
+     [
+      3.767713812893632,
+      56.47355980687617
+     ],
+     [
+      6.167713812893632,
+      56.47355980687617
+     ],
+     [
+      6.167713812893629,
+      54.59641694973331
+     ],
+     [
+      3.767713812893628,
+      54.59641694973331
+     ]
+    ],
+    "role": "drying rack",
+    "size": [
+     2.4,
+     0.8
+    ],
+    "actor": [
+     4.96771381289363,
+     55.053559806876166,
+     2.476385393260999
+    ],
+    "status": "reserved"
+   },
+   {
+    "slot": "pitch/Netmakers lane/0",
+    "zone": "Netmakers lane",
+    "pose": [
+     -75.24999999999999,
+     15.150000000000002,
+     2.718299982793605,
+     3.141592653589793
+    ],
+    "margin": 1.5799999999999854,
+    "delta": 0.12143111228942871,
+    "footprint": [
+     [
+      -73.74999999999999,
+      14.750000000000002
+     ],
+     [
+      -76.74999999999999,
+      14.750000000000002
+     ],
+     [
+      -76.74999999999999,
+      16.62714285714286
+     ],
+     [
+      -73.74999999999999,
+      16.62714285714286
+     ]
+    ],
+    "role": "net rack",
+    "size": [
+     3.0,
+     0.8
+    ],
+    "actor": [
+     -75.24999999999999,
+     16.17,
+     2.718299982793605
+    ],
+    "status": "reserved"
+   },
+   {
+    "slot": "pitch/Slag passage/0",
+    "zone": "Slag passage",
+    "pose": [
+     -21.08580152855135,
+     -57.91015560847065,
+     2.3802647746288157,
+     4.473141825902442
+    ],
+    "margin": 1.908203345692824,
+    "delta": 0.060599446296691895,
+    "footprint": [
+     [
+      -20.168768579809434,
+      -57.104518859729815
+     ],
+     [
+      -20.642711163196456,
+      -59.04755216558241
+     ],
+     [
+      -23.04929670058816,
+      -58.460540423015914
+     ],
+     [
+      -22.57535411720114,
+      -56.51750711716332
+     ]
+    ],
+    "role": "charcoal bay",
+    "size": [
+     2.0,
+     1.4
+    ],
+    "actor": [
+     -22.36820351041406,
+     -57.59735350343522,
+     2.3802647746288157
+    ],
+    "status": "reserved"
+   },
+   {
+    "slot": "pitch/Spice market/0",
+    "zone": "Spice market",
+    "pose": [
+     26.371456758896734,
+     -27.24162404422134,
+     2.5320043383988446,
+     -0.9505468408120739
+    ],
+    "margin": 1.0695205150586309,
+    "delta": 0.04109787940979004,
+    "footprint": [
+     [
+      26.197085300781,
+      -26.137271476155057
+     ],
+     [
+      27.3595616882192,
+      -27.764738418568527
+     ],
+     [
+      25.66932102088407,
+      -28.972053180950766
+     ],
+     [
+      24.506844633445873,
+      -27.344586238537296
+     ]
+    ],
+    "role": "relic dealer's stall",
+    "size": [
+     2.0,
+     1.0
+    ],
+    "actor": [
+     25.460075271145193,
+     -27.89261082118673,
+     2.5320043383988446
+    ],
+    "status": "reserved"
+   },
+   {
+    "slot": "pitch/Spice market/1",
+    "zone": "Spice market",
+    "pose": [
+     24.83862723857196,
+     -24.59920224556283,
+     2.5279391824158735,
+     -0.9505468408120752
+    ],
+    "margin": 0.5117378001485071,
+    "delta": 0.017019987106323242,
+    "footprint": [
+     [
+      24.815377710823196,
+      -23.87846688535115
+     ],
+     [
+      25.512863543286112,
+      -24.85494705079923
+     ],
+     [
+      23.985369570192326,
+      -25.94601417443765
+     ],
+     [
+      23.28788373772941,
+      -24.96953400898957
+     ]
+    ],
+    "role": "herb stall",
+    "size": [
+     1.2,
+     0.8
+    ],
+    "actor": [
+     24.00861909794109,
+     -25.192065203156307,
+     2.5279391824158735
+    ],
+    "status": "reserved"
+   },
+   {
+    "slot": "pitch/Spice market/2",
+    "zone": "Spice market",
+    "pose": [
+     22.038627238571962,
+     -21.799202245562817,
+     2.526657086506755,
+     0.8329812666744327
+    ],
+    "margin": 0.28760795241832116,
+    "delta": 0.02442336082458496,
+    "footprint": [
+     [
+      21.339047532815798,
+      -21.974097172001862
+     ],
+     [
+      22.14625488561137,
+      -21.086169083926727
+     ],
+     [
+      23.53522810910033,
+      -22.34887201437123
+     ],
+     [
+      22.72802075630476,
+      -23.236800102446367
+     ]
+    ],
+    "role": "pottery stall",
+    "size": [
+     1.2,
+     0.8
+    ],
+    "actor": [
+     22.793366113435827,
+     -22.485328495439056,
+     2.526657086506755
+    ],
+    "status": "reserved"
+   },
+   {
+    "slot": "pitch/Spice market/3",
+    "zone": "Spice market",
+    "pose": [
+     24.138627238571956,
+     -38.599202245562886,
+     2.7138182937058515,
+     3.141592653589793
+    ],
+    "margin": 0.20609340064913972,
+    "delta": 0.016206741333007812,
+    "footprint": [
+     [
+      24.738627238571958,
+      -38.999202245562884
+     ],
+     [
+      23.538627238571955,
+      -38.999202245562884
+     ],
+     [
+      23.538627238571955,
+      -37.12205938842003
+     ],
+     [
+      24.738627238571958,
+      -37.12205938842003
+     ]
+    ],
+    "role": "hunting produce stall",
+    "size": [
+     1.2,
+     0.8
+    ],
+    "actor": [
+     24.138627238571956,
+     -37.57920224556288,
+     2.7138182937058515
+    ],
+    "status": "reserved"
+   },
+   {
+    "slot": "pitch/Spice passage/0",
+    "zone": "Spice passage",
+    "pose": [
+     13.6971614778,
+     -21.08042776650001,
+     2.5197262039081427,
+     0.024994793618918987
+    ],
+    "margin": 1.0773275610001052,
+    "delta": 0.022545576095581055,
+    "footprint": [
+     [
+      12.679979297579735,
+      -20.405638605174524
+     ],
+     [
+      14.679354590395981,
+      -20.35565422285412
+     ],
+     [
+      14.741263818212825,
+      -22.832023335527957
+     ],
+     [
+      12.741888525396579,
+      -22.88200771784836
+     ]
+    ],
+    "role": "crate stack",
+    "size": [
+     2.0,
+     1.4
+    ],
+    "actor": [
+     13.730151170131466,
+     -22.40001545975873,
+     2.5197262039081427
+    ],
+    "status": "reserved"
+   },
+   {
+    "slot": "pitch/Temple entry/0",
+    "zone": "Temple entry",
+    "pose": [
+     -52.449999999999974,
+     -9.945957128709953,
+     2.7134116362386624,
+     1.5707963267949019
+    ],
+    "margin": 0.4562252524379633,
+    "delta": 0.014799118041992188,
+    "footprint": [
+     [
+      -53.04999999999997,
+      -10.745957128709957
+     ],
+     [
+      -53.04999999999998,
+      -9.145957128709956
+     ],
+     [
+      -50.77285714285713,
+      -9.145957128709943
+     ],
+     [
+      -50.77285714285711,
+      -10.745957128709945
+     ]
+    ],
+    "role": "offering seller",
+    "size": [
+     1.6,
+     1.2
+    ],
+    "actor": [
+     -51.229999999999976,
+     -9.945957128709946,
+     2.7134116362386624
+    ],
+    "status": "reserved"
+   },
+   {
+    "slot": "pitch/Toll court/0",
+    "zone": "Toll court",
+    "pose": [
+     -58.88067682615835,
+     19.009001067763634,
+     2.72018557786932,
+     3.7295952571373605
+    ],
+    "margin": 0.29132254096908083,
+    "delta": 0.009265661239624023,
+    "footprint": [
+     [
+      -58.07636154163176,
+      19.064471087386156
+     ],
+     [
+      -59.24123195370475,
+      18.287890812670835
+     ],
+     [
+      -60.28248346490468,
+      19.84976807947073
+     ],
+     [
+      -59.11761305283169,
+      20.626348354186053
+     ]
+    ],
+    "role": "inspection table",
+    "size": [
+     1.4,
+     0.8
+    ],
+    "actor": [
+     -59.44647102630808,
+     19.857692367988236,
+     2.72018557786932
+    ],
+    "status": "reserved"
+   },
+   {
+    "slot": "pitch/Upper gate court/0",
+    "zone": "Upper gate court",
+    "pose": [
+     38.71737363138098,
+     46.40608612245261,
+     2.496193682069674,
+     0.4732502513899972
+    ],
+    "margin": 1.6525495482897816,
+    "delta": 0.05154728889465332,
+    "footprint": [
+     [
+      37.50823484777193,
+      46.57336852431375
+     ],
+     [
+      39.28841802215024,
+      47.4849319426563
+     ],
+     [
+      40.41745442744023,
+      45.28004792524773
+     ],
+     [
+      38.63727125306192,
+      44.368484506905176
+     ]
+    ],
+    "role": "eel and herb sellers",
+    "size": [
+     2.0,
+     1.4
+    ],
+    "actor": [
+     39.31900548748706,
+     45.23116522736293,
+     2.496193682069674
+    ],
+    "status": "reserved"
+   },
+   {
+    "slot": "pitch/Warden court/0",
+    "zone": "Warden court",
+    "pose": [
+     67.81802247159779,
+     -25.668194699849614,
+     2.4289256478179584,
+     3.4339328608793513
+    ],
+    "margin": 5.010299718573457,
+    "delta": 0.050684452056884766,
+    "footprint": [
+     [
+      68.82393429449725,
+      -25.88760619579064
+     ],
+     [
+      67.10030457804059,
+      -26.40635526860673
+     ],
+     [
+      66.50168461623535,
+      -24.41734129421945
+     ],
+     [
+      68.22531433269201,
+      -23.89859222140336
+     ]
+    ],
+    "role": "toll table",
+    "size": [
+     1.8,
+     1.0
+    ],
+    "actor": [
+     67.49524527073444,
+     -24.595713987387697,
+     2.4289256478179584
+    ],
+    "status": "reserved"
+   },
+   {
+    "slot": "pitch/West vomitory/0",
+    "zone": "West vomitory",
+    "pose": [
+     -71.80999999999997,
+     -35.9621436565065,
+     2.521253031310127,
+     -0.27829965900511233
+    ],
+    "margin": 4.486171262830981,
+    "delta": 0.11834108829498291,
+    "footprint": [
+     [
+      -72.57921915811264,
+      -35.01435576526054
+     ],
+     [
+      -70.65617126283098,
+      -35.5637980210553
+     ],
+     [
+      -71.3366947425082,
+      -37.94563019992557
+     ],
+     [
+      -73.25974263778986,
+      -37.39618794413081
+     ]
+    ],
+    "role": "food seller",
+    "size": [
+     2.0,
+     1.4
+    ],
+    "actor": [
+     -72.17263188882451,
+     -37.23135526739239,
+     2.521253031310127
+    ],
+    "status": "reserved"
+   }
+  ],
+  "unmet": [
+   [
+    "Bathhouse steam court",
+    "StoneSeat",
+    1
+   ],
+   [
+    "Cloister south",
+    "StoneSeat",
+    1
+   ],
+   [
+    "East abutment",
+    "RingBitt",
+    1
+   ],
+   [
+    "Farriers court",
+    "RingBitt",
+    1
+   ],
+   [
+    "Gatehouse yard",
+    "RingBitt",
+    1
+   ],
+   [
+    "Gatehouse yard",
+    "StoneSeat",
+    1
+   ],
+   [
+    "Herbalists end",
+    "StoneSeat",
+    1
+   ],
+   [
+    "Lower east walk",
+    "StoneSeat",
+    1
+   ],
+   [
+    "Lower east walk",
+    "WallLamp",
+    1
+   ],
+   [
+    "Temple entry",
+    "StoneSeat",
+    1
+   ],
+   [
+    "Upper gate court",
+    "StoneSeat",
+    1
+   ],
+   [
+    "Warden court",
+    "RingBitt",
+    1
+   ],
+   [
+    "West vomitory",
+    "StoneSeat",
+    1
+   ],
+   [
+    "Linen frontage",
+    "cloth barrow",
+    1
+   ],
+   [
+    "Pilgrim court",
+    "herb seller",
+    1
+   ]
+  ],
+  "candidates": 3807,
+  "rejected": [
+   [
+    "Barracks court",
+    "weapon rack",
+    "bedding",
+    213
+   ],
+   [
+    "Barracks court",
+    "weapon rack",
+    "clearance",
+    113
+   ],
+   [
+    "Barracks court",
+    "weapon rack",
+    "enclosed",
+    2
+   ],
+   [
+    "Bathhouse steam court",
+    "StoneSeat",
+    "backing",
+    6
+   ],
+   [
+    "Bathhouse steam court",
+    "StoneSeat",
+    "bedding",
+    3
+   ],
+   [
+    "Bathhouse steam court",
+    "StoneSeat",
+    "clearance",
+    58
+   ],
+   [
+    "Bathhouse steam court",
+    "WallLamp",
+    "backing",
+    28
+   ],
+   [
+    "Bathhouse steam court",
+    "WallLamp",
+    "bedding",
+    46
+   ],
+   [
+    "Bathhouse steam court",
+    "WallLamp",
+    "clearance",
+    3
+   ],
+   [
+    "Bathhouse steam court",
+    "WallLamp",
+    "obstructed",
+    1
+   ],
+   [
+    "Castle bank",
+    "RingBitt",
+    "backing",
+    4
+   ],
+   [
+    "Castle bank",
+    "RingBitt",
+    "bedding",
+    6
+   ],
+   [
+    "Castle bank",
+    "RingBitt",
+    "clearance",
+    52
+   ],
+   [
+    "Castle bank",
+    "RingBitt",
+    "grade",
+    9
+   ],
+   [
+    "Castle bank",
+    "RingBitt",
+    "obstructed",
+    5
+   ],
+   [
+    "Castle bank",
+    "cart stand",
+    "bedding",
+    3
+   ],
+   [
+    "Castle bank",
+    "cart stand",
+    "clearance",
+    54
+   ],
+   [
+    "Cloister north",
+    "handcart",
+    "clearance",
+    34
+   ],
+   [
+    "Cloister north",
+    "handcart",
+    "grade",
+    1
+   ],
+   [
+    "Cloister south",
+    "StoneSeat",
+    "backing",
+    12
+   ],
+   [
+    "Cloister south",
+    "StoneSeat",
+    "clearance",
+    15
+   ],
+   [
+    "Cloister south",
+    "StoneSeat",
+    "grade",
+    14
+   ],
+   [
+    "Company yard",
+    "RingBitt",
+    "backing",
+    4
+   ],
+   [
+    "Company yard",
+    "RingBitt",
+    "bedding",
+    2
+   ],
+   [
+    "Company yard",
+    "RingBitt",
+    "clearance",
+    15
+   ],
+   [
+    "Company yard",
+    "RingBitt",
+    "grade",
+    2
+   ],
+   [
+    "Company yard",
+    "RingBitt",
+    "obstructed",
+    9
+   ],
+   [
+    "Company yard",
+    "WallLamp",
+    "backing",
+    48
+   ],
+   [
+    "Company yard",
+    "WallLamp",
+    "bedding",
+    22
+   ],
+   [
+    "Company yard",
+    "WallLamp",
+    "clearance",
+    11
+   ],
+   [
+    "Company yard",
+    "WallLamp",
+    "enclosed",
+    1
+   ],
+   [
+    "Company yard",
+    "offloaded cargo",
+    "bedding",
+    51
+   ],
+   [
+    "Company yard",
+    "offloaded cargo",
+    "clearance",
+    37
+   ],
+   [
+    "East abutment",
+    "RingBitt",
+    "backing",
+    3
+   ],
+   [
+    "East abutment",
+    "RingBitt",
+    "bedding",
+    12
+   ],
+   [
+    "East abutment",
+    "RingBitt",
+    "clearance",
+    34
+   ],
+   [
+    "East abutment",
+    "RingBitt",
+    "enclosed",
+    2
+   ],
+   [
+    "East abutment",
+    "RingBitt",
+    "grade",
+    11
+   ],
+   [
+    "East abutment",
+    "RingBitt",
+    "obstructed",
+    6
+   ],
+   [
+    "East abutment",
+    "WallLamp",
+    "backing",
+    90
+   ],
+   [
+    "East abutment",
+    "WallLamp",
+    "bedding",
+    38
+   ],
+   [
+    "East abutment",
+    "WallLamp",
+    "clearance",
+    10
+   ],
+   [
+    "East abutment",
+    "cart stand",
+    "bedding",
+    32
+   ],
+   [
+    "East abutment",
+    "cart stand",
+    "clearance",
+    56
+   ],
+   [
+    "East vomitory",
+    "StoneSeat",
+    "backing",
+    2
+   ],
+   [
+    "East vomitory",
+    "StoneSeat",
+    "bedding",
+    7
+   ],
+   [
+    "East vomitory",
+    "StoneSeat",
+    "clearance",
+    23
+   ],
+   [
+    "East vomitory",
+    "StoneSeat",
+    "grade",
+    9
+   ],
+   [
+    "Farriers court",
+    "RingBitt",
+    "backing",
+    2
+   ],
+   [
+    "Farriers court",
+    "RingBitt",
+    "clearance",
+    16
+   ],
+   [
+    "Farriers court",
+    "RingBitt",
+    "grade",
+    12
+   ],
+   [
+    "Farriers court",
+    "RingBitt",
+    "obstructed",
+    3
+   ],
+   [
+    "Farriers court",
+    "shoeing stand",
+    "clearance",
+    33
+   ],
+   [
+    "Fish court",
+    "WallLamp",
+    "backing",
+    59
+   ],
+   [
+    "Fish court",
+    "WallLamp",
+    "bedding",
+    11
+   ],
+   [
+    "Fish court",
+    "WallLamp",
+    "clearance",
+    12
+   ],
+   [
+    "Fish court",
+    "fish stall",
+    "bedding",
+    22
+   ],
+   [
+    "Fish court",
+    "fish stall",
+    "clearance",
+    256
+   ],
+   [
+    "Fish court",
+    "fish stall",
+    "grade",
+    4
+   ],
+   [
+    "Gate of the baths",
+    "StoneSeat",
+    "backing",
+    4
+   ],
+   [
+    "Gate of the baths",
+    "StoneSeat",
+    "bedding",
+    3
+   ],
+   [
+    "Gate of the baths",
+    "StoneSeat",
+    "clearance",
+    42
+   ],
+   [
+    "Gate of the baths",
+    "StoneSeat",
+    "grade",
+    6
+   ],
+   [
+    "Gatehouse yard",
+    "RingBitt",
+    "backing",
+    4
+   ],
+   [
+    "Gatehouse yard",
+    "RingBitt",
+    "bedding",
+    8
+   ],
+   [
+    "Gatehouse yard",
+    "RingBitt",
+    "clearance",
+    24
+   ],
+   [
+    "Gatehouse yard",
+    "RingBitt",
+    "grade",
+    4
+   ],
+   [
+    "Gatehouse yard",
+    "RingBitt",
+    "obstructed",
+    1
+   ],
+   [
+    "Gatehouse yard",
+    "StoneSeat",
+    "backing",
+    1
+   ],
+   [
+    "Gatehouse yard",
+    "StoneSeat",
+    "bedding",
+    18
+   ],
+   [
+    "Gatehouse yard",
+    "StoneSeat",
+    "clearance",
+    14
+   ],
+   [
+    "Gatehouse yard",
+    "StoneSeat",
+    "grade",
+    9
+   ],
+   [
+    "Gatehouse yard",
+    "WallLamp",
+    "backing",
+    40
+   ],
+   [
+    "Gatehouse yard",
+    "WallLamp",
+    "bedding",
+    23
+   ],
+   [
+    "Gatehouse yard",
+    "WallLamp",
+    "clearance",
+    11
+   ],
+   [
+    "Herbalists end",
+    "StoneSeat",
+    "backing",
+    5
+   ],
+   [
+    "Herbalists end",
+    "StoneSeat",
+    "bedding",
+    15
+   ],
+   [
+    "Herbalists end",
+    "StoneSeat",
+    "clearance",
+    45
+   ],
+   [
+    "Herbalists end",
+    "StoneSeat",
+    "grade",
+    27
+   ],
+   [
+    "Herbalists end",
+    "WallLamp",
+    "backing",
+    69
+   ],
+   [
+    "Herbalists end",
+    "WallLamp",
+    "bedding",
+    29
+   ],
+   [
+    "Herbalists end",
+    "WallLamp",
+    "clearance",
+    16
+   ],
+   [
+    "Herbalists end",
+    "WallLamp",
+    "enclosed",
+    2
+   ],
+   [
+    "Herbalists end",
+    "WallLamp",
+    "obstructed",
+    4
+   ],
+   [
+    "Herbalists end",
+    "herb drying rack",
+    "bedding",
+    28
+   ],
+   [
+    "Herbalists end",
+    "herb drying rack",
+    "clearance",
+    144
+   ],
+   [
+    "Herbalists end",
+    "herb drying rack",
+    "grade",
+    29
+   ],
+   [
+    "Herbalists yard",
+    "drying rack",
+    "bedding",
+    32
+   ],
+   [
+    "Herbalists yard",
+    "drying rack",
+    "clearance",
+    80
+   ],
+   [
+    "Linen frontage",
+    "cloth barrow",
+    "clearance",
+    5
+   ],
+   [
+    "Linen passage",
+    "WallLamp",
+    "backing",
+    34
+   ],
+   [
+    "Linen passage",
+    "WallLamp",
+    "bedding",
+    57
+   ],
+   [
+    "Linen passage",
+    "WallLamp",
+    "clearance",
+    16
+   ],
+   [
+    "Linen passage",
+    "WallLamp",
+    "obstructed",
+    5
+   ],
+   [
+    "Lower arcade",
+    "StoneSeat",
+    "backing",
+    4
+   ],
+   [
+    "Lower arcade",
+    "StoneSeat",
+    "bedding",
+    17
+   ],
+   [
+    "Lower arcade",
+    "StoneSeat",
+    "clearance",
+    90
+   ],
+   [
+    "Lower east walk",
+    "StoneSeat",
+    "bedding",
+    55
+   ],
+   [
+    "Lower east walk",
+    "StoneSeat",
+    "clearance",
+    28
+   ],
+   [
+    "Lower east walk",
+    "WallLamp",
+    "backing",
+    28
+   ],
+   [
+    "Lower east walk",
+    "WallLamp",
+    "bedding",
+    81
+   ],
+   [
+    "Lower east walk",
+    "WallLamp",
+    "clearance",
+    7
+   ],
+   [
+    "Netmakers lane",
+    "WallLamp",
+    "backing",
+    75
+   ],
+   [
+    "Netmakers lane",
+    "WallLamp",
+    "bedding",
+    16
+   ],
+   [
+    "Netmakers lane",
+    "WallLamp",
+    "clearance",
+    5
+   ],
+   [
+    "Netmakers lane",
+    "net rack",
+    "bedding",
+    50
+   ],
+   [
+    "Netmakers lane",
+    "net rack",
+    "clearance",
+    89
+   ],
+   [
+    "Netmakers lane",
+    "net rack",
+    "grade",
+    17
+   ],
+   [
+    "Pilgrim court",
+    "herb seller",
+    "grade",
+    1
+   ],
+   [
+    "Quay backwalk",
+    "StoneSeat",
+    "backing",
+    20
+   ],
+   [
+    "Quay backwalk",
+    "StoneSeat",
+    "bedding",
+    27
+   ],
+   [
+    "Quay backwalk",
+    "StoneSeat",
+    "clearance",
+    27
+   ],
+   [
+    "Quay backwalk",
+    "StoneSeat",
+    "grade",
+    19
+   ],
+   [
+    "Slag passage",
+    "charcoal bay",
+    "bedding",
+    55
+   ],
+   [
+    "Slag passage",
+    "charcoal bay",
+    "clearance",
+    27
+   ],
+   [
+    "Spice market",
+    "herb stall",
+    "bedding",
+    8
+   ],
+   [
+    "Spice market",
+    "herb stall",
+    "clearance",
+    45
+   ],
+   [
+    "Spice market",
+    "herb stall",
+    "grade",
+    1
+   ],
+   [
+    "Spice market",
+    "hunting produce stall",
+    "bedding",
+    8
+   ],
+   [
+    "Spice market",
+    "hunting produce stall",
+    "clearance",
+    45
+   ],
+   [
+    "Spice market",
+    "hunting produce stall",
+    "grade",
+    1
+   ],
+   [
+    "Spice market",
+    "pottery stall",
+    "bedding",
+    8
+   ],
+   [
+    "Spice market",
+    "pottery stall",
+    "clearance",
+    45
+   ],
+   [
+    "Spice market",
+    "pottery stall",
+    "grade",
+    1
+   ],
+   [
+    "Spice market",
+    "relic dealer's stall",
+    "bedding",
+    7
+   ],
+   [
+    "Spice market",
+    "relic dealer's stall",
+    "clearance",
+    39
+   ],
+   [
+    "Spice market",
+    "relic dealer's stall",
+    "grade",
+    2
+   ],
+   [
+    "Spice passage",
+    "crate stack",
+    "bedding",
+    18
+   ],
+   [
+    "Spice passage",
+    "crate stack",
+    "clearance",
+    150
+   ],
+   [
+    "Spice passage",
+    "crate stack",
+    "obstructed",
+    1
+   ],
+   [
+    "Temple entry",
+    "StoneSeat",
+    "backing",
+    8
+   ],
+   [
+    "Temple entry",
+    "StoneSeat",
+    "clearance",
+    78
+   ],
+   [
+    "Temple entry",
+    "StoneSeat",
+    "grade",
+    3
+   ],
+   [
+    "Temple entry",
+    "offering seller",
+    "bedding",
+    2
+   ],
+   [
+    "Temple entry",
+    "offering seller",
+    "clearance",
+    109
+   ],
+   [
+    "Toll court",
+    "inspection table",
+    "clearance",
+    35
+   ],
+   [
+    "Toll court",
+    "inspection table",
+    "grade",
+    21
+   ],
+   [
+    "Upper gate court",
+    "RingBitt",
+    "backing",
+    6
+   ],
+   [
+    "Upper gate court",
+    "RingBitt",
+    "bedding",
+    21
+   ],
+   [
+    "Upper gate court",
+    "RingBitt",
+    "clearance",
+    23
+   ],
+   [
+    "Upper gate court",
+    "RingBitt",
+    "grade",
+    9
+   ],
+   [
+    "Upper gate court",
+    "StoneSeat",
+    "backing",
+    1
+   ],
+   [
+    "Upper gate court",
+    "StoneSeat",
+    "bedding",
+    34
+   ],
+   [
+    "Upper gate court",
+    "StoneSeat",
+    "clearance",
+    36
+   ],
+   [
+    "Upper gate court",
+    "StoneSeat",
+    "grade",
+    14
+   ],
+   [
+    "Upper gate court",
+    "WallLamp",
+    "backing",
+    80
+   ],
+   [
+    "Upper gate court",
+    "WallLamp",
+    "bedding",
+    26
+   ],
+   [
+    "Upper gate court",
+    "WallLamp",
+    "clearance",
+    8
+   ],
+   [
+    "Upper gate court",
+    "WallLamp",
+    "enclosed",
+    1
+   ],
+   [
+    "Upper gate court",
+    "WallLamp",
+    "obstructed",
+    1
+   ],
+   [
+    "Upper gate court",
+    "eel and herb sellers",
+    "bedding",
+    78
+   ],
+   [
+    "Upper gate court",
+    "eel and herb sellers",
+    "clearance",
+    75
+   ],
+   [
+    "Upper gate court",
+    "eel and herb sellers",
+    "grade",
+    21
+   ],
+   [
+    "Upper gate court",
+    "eel and herb sellers",
+    "obstructed",
+    1
+   ],
+   [
+    "Warden court",
+    "RingBitt",
+    "backing",
+    3
+   ],
+   [
+    "Warden court",
+    "RingBitt",
+    "bedding",
+    34
+   ],
+   [
+    "Warden court",
+    "RingBitt",
+    "clearance",
+    48
+   ],
+   [
+    "Warden court",
+    "RingBitt",
+    "grade",
+    8
+   ],
+   [
+    "Warden court",
+    "RingBitt",
+    "obstructed",
+    10
+   ],
+   [
+    "Warden court",
+    "StoneSeat",
+    "backing",
+    1
+   ],
+   [
+    "Warden court",
+    "StoneSeat",
+    "bedding",
+    63
+   ],
+   [
+    "Warden court",
+    "StoneSeat",
+    "clearance",
+    41
+   ],
+   [
+    "Warden court",
+    "StoneSeat",
+    "grade",
+    26
+   ],
+   [
+    "Warden court",
+    "toll table",
+    "bedding",
+    213
+   ],
+   [
+    "Warden court",
+    "toll table",
+    "clearance",
+    42
+   ],
+   [
+    "Warden court",
+    "toll table",
+    "grade",
+    15
+   ],
+   [
+    "West vomitory",
+    "StoneSeat",
+    "backing",
+    4
+   ],
+   [
+    "West vomitory",
+    "StoneSeat",
+    "bedding",
+    45
+   ],
+   [
+    "West vomitory",
+    "StoneSeat",
+    "clearance",
+    16
+   ],
+   [
+    "West vomitory",
+    "StoneSeat",
+    "grade",
+    12
+   ],
+   [
+    "West vomitory",
+    "food seller",
+    "bedding",
+    87
+   ],
+   [
+    "West vomitory",
+    "food seller",
+    "clearance",
+    159
+   ]
+  ],
+  "outside": [
+   {
+    "slot": "outside/boatman",
+    "role": "boatman",
+    "size": [
+     1.2,
+     1.2
+    ],
+    "pose": [
+     -86.6,
+     2.4,
+     2.6172733402252195,
+     1.5707963267948966
+    ],
+    "actor": [
+     -85.38,
+     2.4,
+     2.6172733402252195
+    ],
+    "footprint": [
+     [
+      -87.19999999999999,
+      1.7999999999999998
+     ],
+     [
+      -87.19999999999999,
+      3.0
+     ],
+     [
+      -85.38,
+      3.0
+     ],
+     [
+      -85.38,
+      1.7999999999999998
+     ]
+    ],
+    "note": "Boat stop on the quay street at the root of the second pier.",
+    "status": "reserved",
+    "support": [
+     "Bank"
+    ],
+    "floor": [
+     2.6071815586090086,
+     2.6172733402252195
+    ],
+    "bedded": true
+   },
+   {
+    "slot": "outside/rootworm stop",
+    "role": "rootworm stop",
+    "size": [
+     3.0,
+     5.0
+    ],
+    "pose": [
+     19.5,
+     -99.5,
+     2.009206199645996,
+     1.5707963267948966
+    ],
+    "actor": [
+     22.62,
+     -99.5,
+     2.009206199645996
+    ],
+    "footprint": [
+     [
+      17.0,
+      -101.0
+     ],
+     [
+      17.0,
+      -98.0
+     ],
+     [
+      22.62,
+      -98.0
+     ],
+     [
+      22.62,
+      -101.0
+     ]
+    ],
+    "note": "Halt on the paved bed at the centre of the Hist garden, south of the gate.",
+    "status": "reserved",
+    "support": [
+     "PavementBed361983765627"
+    ],
+    "floor": [
+     1.7574135303497314,
+     2.009206199645996
+    ],
+    "bedded": true
+   }
+  ]
+ }
+}

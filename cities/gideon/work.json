@@ -6880,8 +6880,8 @@
       "status": "active",
       "title": "Eliminate unintended exposed terrain",
       "area": "Ground coverage",
-      "finding": "Walled city, East road and Castle road show 0 terrain; curtain body 36.06 m2 in named clusters, South road 0.02 m2, Giovesse common 0.24 m2.",
-      "next": "Close the Belvedere and (48.71,-48.03) curtain clusters and hut 2's eave strip; verify ground textures and grass in game.",
+      "finding": "Walled city and every road show 0 terrain; the wall body shows 19.06 m2, of which 18.48 m2 is enclosed in masonry or building voids and 0.58 m2 reaches open air in patches up to 0.16 m2. The curtain foot is held below the plinth top.",
+      "next": "Add a parity test to landhits for overlapping solids; verify ground textures, grass and the wall foot in game.",
       "accept": "Zero unintended Land hits on packed geometry and in game. Verify surface texture, grass suppression and intentional exceptions.",
       "requires": [
         "L2-05",
@@ -6893,7 +6893,8 @@
         "Independent section warps produced gaps up to 4.97 mm. Shared coordinates cleared all 6,097,348 trial probes and the previous 358 suspect points.",
         "The actual 20-centre perimeter adds skewed returns. The first survey finds about 19.72 square metres in 14 areas without underlying yard coverage. Verify alternate street surfaces separately.",
         "Merged build: walled city 6,134,850 samples at 5 cm with no terrain seen; curtain ring 190.1 m2, East road 111.5 m2, Giovesse common 3.0 m2 still seen; curtain band residual 0.0 m2.",
-        "Closing build landhits: walled city 0 seen, curtain body 36.06 m2, Giovesse common 0.24 m2, roads <=0.02 m2."
+        "Closing build landhits: walled city 0 seen, curtain body 36.06 m2, Giovesse common 0.24 m2, roads <=0.02 m2.",
+        "Final build: bank held below the curtain plinth top along the built wall foot; huts 1 and 2 packed at their outer sides; wall body measured to tower and gate bases. Curtain 19.06 m2 (18.48 enclosed), Giovesse 0.01 m2, roads 0."
       ],
       "links": [
         {
@@ -6911,34 +6912,41 @@
         {
           "label": "Giovesse court, closing build",
           "href": "L30686df1fdf9f24.jpg"
+        },
+        {
+          "label": "Curtain foot after",
+          "href": "L3060759bdbbf774.jpg"
         }
       ],
       "gates": [],
       "milestone": {
-        "reviewer": "Claude site review close",
-        "score": 87,
-        "result": "stage review below the gate",
+        "reviewer": "Claude site review final",
+        "score": 90,
+        "result": "stage readiness",
         "majorOpen": false,
-        "measurement": "landhits.py on the integrated closing build (survey 5, 4074 placements), wall domain now measured from every placed curtain panel to its faces (plans/curtain.json) instead of a guessed 2.1 m ring. Walled city 6,116,864 samples at 5 cm, 0 terrain seen. Curtain body and gate throats 36.06 m2 seen of 945.72 m2 (largest clusters 1.82 m2 under Belvedere (46.09,51.18), 1.80 m2 (53.44,43.83), then (48.71,-48.03), (17.21,-62.9), Bastion (-48.67,50.54), rest <=1.2 m2). Bank below the curtain, Banks under road spans and South Watch bank natural. Quay 0 unintended (0.7 m2 allowed). South road 0.02 m2 (2 samples under the Causeway at (-2.5,-84.2)), East road 0, Castle road 0, Giovesse common 0.24 m2 (was 3.03) under hut 2's east eave at (118.85,67.05), Giovesse ward and Twyllbek soil. Yard paving outside the east gate removed: (64.96,-32.51) is now bare Land.",
-        "comparison": "Before/after landhits maps for the curtain measure and the Giovesse common; HutPacking closes the slot behind hut 3. The curtain-clipped town floor and the bank ring were checked against the LEVEL=1 compass renders of the closing build, where the wall foot meets bank and water without visible paving outside the curtain. 2 unit tests on unseen arrangements (wall footprint and spans from site data; a long wall under an overlapping walk still encloses).",
-        "remaining": "Close the curtain body clusters under the Belvedere towers and at (48.71,-48.03), where terrain at 3.3 m stands above the 2.94 m plinth top; the 0.24 m2 under hut 2's eave; verify ground textures and grass in game.",
-        "scope": "a22ee05d10b34fcdfb7881c4e4f0acc2f56f93d1c67406f2af3696c69717ff3a",
+        "measurement": "landhits.py on the final source (survey after the fixes). Walled city 6,116,864 samples at 5 cm, 0 terrain seen. Curtain body and gate throats 19.06 m2 seen of 855.22 m2 (was 36.06 of 945.72), sky 0 (was 37). The wall body is now measured to the tower and gate bases (curtain.json bases: towers 5.64 m square, throats 9.6 x 2.6 m, measured by radial and cross rays) instead of the keep-out guards (5.76 m, 9.6 x 6.14 m), which counted 0.0-0.06 m of natural bank round every tower and the gate aprons. An enclosure test casting 26 rays from every remaining sample finds 1,848 of 1,906 (18.48 m2) closed within 25 m on all sides: terrain inside the plinth, inside the hollow tower bases and inside the curtain-home recesses, where the first face above is an overlapping solid's soffit; 58 samples (0.58 m2) reach open air, the largest patch 0.16 m2 at (-17.14,-64.76). The plinth-ledge clusters are gone: terrain at (48.71,-48.03) is 2.81 m (was 3.30) below the 2.94 m plinth top, (73.71,-21.2) 2.79, (-25.8,-62.78) 2.84, (75.05,-11.76) 2.82. South road 0 (was 0.02 m2 under the Causeway). Giovesse common and huts 0.01 m2 (was 0.24): one eye sample by the RuinScarp at (121.25,63.65); hut 2's east slot is packed. East road, Castle road and Quay 0 unintended. Banks, Watch bank, ward and garden natural or soil as intended.",
+        "comparison": "Before/after CLAY renders from one camera at the south-east curtain foot (48.7,-48.0): before, the bank rides over the plinth to the wall face; after, the plinth course stands clear above the held bank. Grey render of hut 2's east side with the new packing strip. Landhits map of the wall body domain after the fixes. Shared causes fixed at the owner: land.py holds natural bank 0.15 m below the plinth top to 1.45 m beyond the built curtain axis (district passes the axis through every tower shoulder; landform.hold_foot, tested on an unseen wall, bank and road), with extra terrain vertices along the foot so the coarse grid does not bridge it; reedcourt packs under the outer side walls of huts 1 and 2 where they run 2.6 m past the court slab; the wall-body measure uses measured bases. Neighbours checked in the same cameras: gate aprons and roads keep their beds (South, East and Castle road domains 0).",
+        "remaining": "18.48 m2 of terrain lies inside closed masonry and building voids, counted only because landhits' first-face test is fooled by overlapping solids; a parity test in landhits would clear it. 0.58 m2 open at small edge patches up to 0.16 m2. Verify landscape textures, grass through floors and the wall foot in game.",
+        "scope": "feaa344d9ab771b5f419c8bceeb2fd29b6ced11870faae65bc704b01b66cf633",
         "inputs": {
-          "src/landhits.py": "23d52ccbd8d7b6658113418fdd7bb1a47bdc8eb12bdb5ad748b1aa0d54fd4dc0",
+          "src/landhits.py": "3859441e1bb0ad104e946f2cdfea342e77b84dff2ff9c889db6a2fa606357598",
           "plans/ground-intent.json": "923d25e002b90a604f06f50b647b8aada9d6bedc6b57e35d925f54da8619902b",
-          "plans/curtain.json": "57af90bec84d164b0fadcaf3cf801058d21b8c74adca6b68002eb775ae18b315",
-          "src/land.py": "d7407c89dc1e71fd56344b718a610b30d9198aa1b8b0968278a983adcb6d1337",
-          "src/reedcourt.py": "499af1cfa298775155d098f61124519fdab7783c3ee6137ff8ebb206f0c42f03"
+          "plans/curtain.json": "9b76288897101b65e0f5519f0d52ba0433b84c47857a4edc7c912e38a78e3e78",
+          "src/land.py": "df637bbf7598156139cd5a5258c2629472eddc5ec94bde4f45c7dfa68a5fe7cf",
+          "src/landform.py": "871a0ca79e73a2f8c5f1923460afb38123fc3814b4b5255cbf2cadd6d025e7e5",
+          "src/district.py": "70704f298310737ed744d44aadd305c765a079534c94259e97302eacac611ca3",
+          "src/reedcourt.py": "35bf1fe1168275a8e375d7d6ede057db581c17110d503268ed82e2afd05c44b4"
         },
         "evidence": {
-          "Review/Physical/L3-06/af224a66ec3f6a1d235c2b89e07579dd08218eed390c5f11fe43f6e9ae9cdbac-landhits.json": "af224a66ec3f6a1d235c2b89e07579dd08218eed390c5f11fe43f6e9ae9cdbac",
-          "Review/Physical/L3-06/b5bb828deef958222ccc4063ed8b85f345942fd8fbbf0419db1591c833fe7c75-29-landhits-final.log": "b5bb828deef958222ccc4063ed8b85f345942fd8fbbf0419db1591c833fe7c75",
-          "Review/Physical/L3-06/d08facdb513f2ec117ba4437dc36f0d874aee938b0de59e6c705fa0c0fc33bd1-c-curtain-measure-after-walls.jpg": "d08facdb513f2ec117ba4437dc36f0d874aee938b0de59e6c705fa0c0fc33bd1",
-          "Review/Physical/L3-06/b004aa341dde1ddd6fc70d476752832ebf0bd5437b8897eb87b694938bb5298c-c-giovesse-common-after.jpg": "b004aa341dde1ddd6fc70d476752832ebf0bd5437b8897eb87b694938bb5298c",
-          "Review/Physical/L3-06/86df1fdf9f24576851eb263be11e4dbbe346d5538d704b73bf7a1f6d87db0481-l301-compass-giovesse-level1.jpg": "86df1fdf9f24576851eb263be11e4dbbe346d5538d704b73bf7a1f6d87db0481"
+          "Review/Physical/L3-06/f9cafbd4374f8af3236dda262023ed0a43c1c48a0c5a0765fe9218c4168f66b3-l306-landhits.json": "f9cafbd4374f8af3236dda262023ed0a43c1c48a0c5a0765fe9218c4168f66b3",
+          "Review/Physical/L3-06/9917242feec839b061411c3218588a6f6546bdb2795decb628475a80b874ea8d-l306-curtain-enclosed.log": "9917242feec839b061411c3218588a6f6546bdb2795decb628475a80b874ea8d",
+          "Review/Physical/L3-06/988018d72bc5dc0a3a7a2cccfe9cadd09b85963df35e025ea3f36fc05b6326e7-l306-plinth-ledge-before.jpg": "988018d72bc5dc0a3a7a2cccfe9cadd09b85963df35e025ea3f36fc05b6326e7",
+          "Review/Physical/L3-06/0759bdbbf7749a3f719fb154a5de28bafd52c568939ebe1a905605d355468f18-l306-plinth-ledge-after.jpg": "0759bdbbf7749a3f719fb154a5de28bafd52c568939ebe1a905605d355468f18",
+          "Review/Physical/L3-06/c75d5c5218c463e78b0801ccac47f0a481a6226b130bda0102edcaff4fc481cf-l306-hut2-east-packing.jpg": "c75d5c5218c463e78b0801ccac47f0a481a6226b130bda0102edcaff4fc481cf",
+          "Review/Physical/L3-06/2e0a6358ad0984c57c0e88bb6a6c43e0756538074348cb382320cf04f7993d67-l306-curtain-map.jpg": "2e0a6358ad0984c57c0e88bb6a6c43e0756538074348cb382320cf04f7993d67"
         }
       },
-      "reviewReceipt": "8537754c8559b5327af9262a91ad151a3fe59727b5c992753548b423ffefb981",
+      "reviewReceipt": "9cbe661f1f8214aa4ed635213c9901ce45903cd1af27fe4ebb594ca4a3f92b77",
       "reviewHistory": [
         {
           "reviewer": "Claude site review ground",
@@ -6961,6 +6969,30 @@
             "Review/Physical/L3-06/ee207c96230b69c64b8179ecd6ac052610092d42f53cfc67b0dcab8a0c1ac878-east-gate-underfoot-clay.jpg": "ee207c96230b69c64b8179ecd6ac052610092d42f53cfc67b0dcab8a0c1ac878",
             "Review/Physical/L3-06/a82e5ca12d978d396b800a8d271ec9c3b911e83c04a5fdea7b830fb3d21849ec-fish-court-underfoot-clay.jpg": "a82e5ca12d978d396b800a8d271ec9c3b911e83c04a5fdea7b830fb3d21849ec"
           }
+        },
+        {
+          "reviewer": "Claude site review close",
+          "score": 87,
+          "result": "stage review below the gate",
+          "majorOpen": false,
+          "measurement": "landhits.py on the integrated closing build (survey 5, 4074 placements), wall domain now measured from every placed curtain panel to its faces (plans/curtain.json) instead of a guessed 2.1 m ring. Walled city 6,116,864 samples at 5 cm, 0 terrain seen. Curtain body and gate throats 36.06 m2 seen of 945.72 m2 (largest clusters 1.82 m2 under Belvedere (46.09,51.18), 1.80 m2 (53.44,43.83), then (48.71,-48.03), (17.21,-62.9), Bastion (-48.67,50.54), rest <=1.2 m2). Bank below the curtain, Banks under road spans and South Watch bank natural. Quay 0 unintended (0.7 m2 allowed). South road 0.02 m2 (2 samples under the Causeway at (-2.5,-84.2)), East road 0, Castle road 0, Giovesse common 0.24 m2 (was 3.03) under hut 2's east eave at (118.85,67.05), Giovesse ward and Twyllbek soil. Yard paving outside the east gate removed: (64.96,-32.51) is now bare Land.",
+          "comparison": "Before/after landhits maps for the curtain measure and the Giovesse common; HutPacking closes the slot behind hut 3. The curtain-clipped town floor and the bank ring were checked against the LEVEL=1 compass renders of the closing build, where the wall foot meets bank and water without visible paving outside the curtain. 2 unit tests on unseen arrangements (wall footprint and spans from site data; a long wall under an overlapping walk still encloses).",
+          "remaining": "Close the curtain body clusters under the Belvedere towers and at (48.71,-48.03), where terrain at 3.3 m stands above the 2.94 m plinth top; the 0.24 m2 under hut 2's eave; verify ground textures and grass in game.",
+          "scope": "a22ee05d10b34fcdfb7881c4e4f0acc2f56f93d1c67406f2af3696c69717ff3a",
+          "inputs": {
+            "src/landhits.py": "23d52ccbd8d7b6658113418fdd7bb1a47bdc8eb12bdb5ad748b1aa0d54fd4dc0",
+            "plans/ground-intent.json": "923d25e002b90a604f06f50b647b8aada9d6bedc6b57e35d925f54da8619902b",
+            "plans/curtain.json": "57af90bec84d164b0fadcaf3cf801058d21b8c74adca6b68002eb775ae18b315",
+            "src/land.py": "d7407c89dc1e71fd56344b718a610b30d9198aa1b8b0968278a983adcb6d1337",
+            "src/reedcourt.py": "499af1cfa298775155d098f61124519fdab7783c3ee6137ff8ebb206f0c42f03"
+          },
+          "evidence": {
+            "Review/Physical/L3-06/af224a66ec3f6a1d235c2b89e07579dd08218eed390c5f11fe43f6e9ae9cdbac-landhits.json": "af224a66ec3f6a1d235c2b89e07579dd08218eed390c5f11fe43f6e9ae9cdbac",
+            "Review/Physical/L3-06/b5bb828deef958222ccc4063ed8b85f345942fd8fbbf0419db1591c833fe7c75-29-landhits-final.log": "b5bb828deef958222ccc4063ed8b85f345942fd8fbbf0419db1591c833fe7c75",
+            "Review/Physical/L3-06/d08facdb513f2ec117ba4437dc36f0d874aee938b0de59e6c705fa0c0fc33bd1-c-curtain-measure-after-walls.jpg": "d08facdb513f2ec117ba4437dc36f0d874aee938b0de59e6c705fa0c0fc33bd1",
+            "Review/Physical/L3-06/b004aa341dde1ddd6fc70d476752832ebf0bd5437b8897eb87b694938bb5298c-c-giovesse-common-after.jpg": "b004aa341dde1ddd6fc70d476752832ebf0bd5437b8897eb87b694938bb5298c",
+            "Review/Physical/L3-06/86df1fdf9f24576851eb263be11e4dbbe346d5538d704b73bf7a1f6d87db0481-l301-compass-giovesse-level1.jpg": "86df1fdf9f24576851eb263be11e4dbbe346d5538d704b73bf7a1f6d87db0481"
+          }
         }
       ]
     },
@@ -6970,8 +7002,8 @@
       "status": "active",
       "title": "Dress and inspect each named outdoor space",
       "area": "Public realm",
-      "finding": "The Justice stair foot now has a cheek wall and a level court; the wedge and spikes are gone.",
-      "next": "Recheck the relic dealer pitch and the 16 unmet dressing items; check lamps at night in game.",
+      "finding": "The relic dealer's stall is reserved in the Spice market, level and 1.07 m clear; all four market pitches are met. 15 programme items stay unmet, each with every candidate rejected by a measured cause.",
+      "next": "Trim the unmet programme or widen those spaces if the items are wanted; check lamps at night in game.",
       "accept": "Each zone has a credible use, routes, varied fixtures and reviewed views, including edges and underfoot.",
       "requires": [
         "L2-05",
@@ -6983,7 +7015,8 @@
         "125 static ground fittings. Visibility checks on the revised drains remain open.",
         "Check Tenement 30 hanging vines for stacked cutouts. At a grazing angle, transparent overlap peaks at 21 layers after trimming. A test stagger of 1.2 m along the wall reduces it to 14. Check the backing and fit before adopting.",
         "Ten wall lamps probed onto flat masonry in unlit spaces; relic dealer's stall reserved in the Spice market; 16 programme items unmet with recorded causes.",
-        "Closing build: Justice stair foot cheek wall and fan cuts, before/after CLAY."
+        "Closing build: Justice stair foot cheek wall and fan cuts, before/after CLAY.",
+        "Final build: relic dealer pitch rechecked (level within 41 mm, 1.07 m clear); hunting produce stall met; 15 unmet items each justified by rejection counts."
       ],
       "links": [
         {
@@ -7001,34 +7034,38 @@
         {
           "label": "Justice stair foot, cheek wall",
           "href": "L30727f9c5d6e411.jpg"
+        },
+        {
+          "label": "Relic dealer pitch",
+          "href": "L3077fabc8aea3ef.jpg"
         }
       ],
       "gates": [
         "dressing"
       ],
       "milestone": {
-        "reviewer": "Claude site review close",
-        "score": 86,
-        "result": "stage review below the gate",
+        "reviewer": "Claude site review final",
+        "score": 90,
+        "result": "stage readiness",
         "majorOpen": false,
-        "measurement": "Justice stair foot: the lower North Rise shoulder now stands on a cheek wall (land.cheek, RoadWall rows revetted by district.py) and the court is graded level to its foot; fan cuts at the four convex retaining joints (terrace.py) remove the earth wedge and pyramid spikes. Closing review: 48 spaces, headroom 0 body hits on 61 buildings, curtain band 3820.96 m2 with 0.0 m2 residual.",
-        "comparison": "Before/after CLAY renders from the same cameras at the stair foot and the trench: the before shows the shoulder on a smooth earth wedge; mid-fix shows spikes from the convex joints; after shows a cheek wall and level paving. Regression test test_curtain_support covers the curtain-clipped floor on unseen turned-gate and crossed-curtain cases.",
-        "remaining": "Relic dealer pitch in the Spice market and the 16 unmet dressing items were not rechecked in this pass; check lamps at night in game.",
-        "scope": "f2408b736821166fe5339ae1e62e939b524c7e297d99ef4b6874b9cbe962494a",
+        "measurement": "ground-dressing.json on the final source: 3,837 candidate stations, 21 fixed fittings and 23 pitch envelopes reserved. Spice market: the relic dealer's stall (Main quest 6, The Glass Eye) is reserved at (26.37,-27.24), 2.0 x 1.0 m, yaw -0.95 rad, bedded on paving within 41 mm, 1.07 m clear on every side, attendant at (25.46,-27.89) on the open side; the herb, pottery and hunting produce stalls are also reserved (margins 0.51, 0.29, 0.21 m), so the hunting produce stall is now met. 15 programme items stay unmet (was 16), each with every candidate rejected by a measured cause: Bathhouse steam court seat (clearance 58, backing 6, bedding 3), Cloister south seat (clearance 16, grade 14, backing 11), East abutment 2 ring bitts (clearance 33, grade 13, bedding 11, obstructed 7), Farriers court bitt (clearance 16, grade 12), Gatehouse yard bitt (clearance 23, bedding 7), Herbalists end seat (clearance 41, grade 31, bedding 16), Lower east walk seat (bedding 55, clearance 28) and lamp (bedding 81, backing 28), Temple entry seat (clearance 78), Upper gate court seat (clearance 36, bedding 34), Warden court bitt (clearance 47, bedding 34), West vomitory seat (bedding 48, clearance 16), Linen frontage cloth barrow (clearance 5 of 5) and Pilgrim court herb seller (grade, its only candidate).",
+        "comparison": "Grey renders of the relic dealer's pitch from eye height and from above on the final build: a level paved corner beside the house front, clear of the kerb line and the lamp post, with the attendant side open to the market. Each unmet item was read against its rejection counts: none is a placement fault. Every candidate fails clearance, bedding, grade, backing or obstruction, and the guide forbids forcing one; the remedy is a programme or space change, not a nudge. The Justice stair foot cheek wall and level court from the closing pass stand unchanged.",
+        "remaining": "15 unmet items are accepted as programme surplus for their spaces: the extra seats, bitts, the Lower east walk lamp, the Linen frontage barrow and the Pilgrim court herb seller do not fit any measured station; trim the programme or widen the space if they are wanted. Stall, stock and actor for the relic dealer are authored downstream. Check lamps at night in game.",
+        "scope": "fa2d09a8b9dfab52bc06fef20bd9d563e3a6389dd038bf71f5a2147321959e75",
         "inputs": {
-          "src/land.py": "d7407c89dc1e71fd56344b718a610b30d9198aa1b8b0968278a983adcb6d1337",
-          "src/terrace.py": "fae81f8c943cf4720f768447ba43190fe33331b7b55f0a2c1727967f0571cb7f",
-          "src/district.py": "06f0a9a4a0be2e3ea9079534e653b048adb9c976174a984f258eeccd5ef36315",
-          "plans/spaces.json": "84753a3bf69c979c12e3ddaa6e322319ca9cac4e4f425ca5bdda67dd93021742"
+          "src/ground_dress.py": "f1a3735eb779ebf8ffc08b7d8c01d8f84edcea1d97e0a7fdcc65f7f2ac0cf4d4",
+          "plans/stations.json": "ae3d998afc2dcd285b29b50c5731485b8b31ae1daa8a8fdf3c1b8eaafe5db8b7",
+          "plans/spaces.json": "84753a3bf69c979c12e3ddaa6e322319ca9cac4e4f425ca5bdda67dd93021742",
+          "src/land.py": "df637bbf7598156139cd5a5258c2629472eddc5ec94bde4f45c7dfa68a5fe7cf",
+          "src/terrace.py": "1c70ea78ca19d9cf79c1ffc2ef1b59e65c12fbaa173b0421f14b7a882edc08d5"
         },
         "evidence": {
-          "Review/Physical/L3-07/ae93a62903a1f5077f11d43c2c23bdfc50433ae04449eb408050997ee6d14d48-25-review4.log": "ae93a62903a1f5077f11d43c2c23bdfc50433ae04449eb408050997ee6d14d48",
-          "Review/Physical/L3-07/c03f0fcc479706844a3c8686507ea54fa43ac95e865c6464972a37b472df81ac-a-justice-foot-before-clay.jpg": "c03f0fcc479706844a3c8686507ea54fa43ac95e865c6464972a37b472df81ac",
-          "Review/Physical/L3-07/27f9c5d6e411587f914609151232b4a4fb0d5e90844f8836b3f07031dd47681e-a-justice-foot-after-clay.jpg": "27f9c5d6e411587f914609151232b4a4fb0d5e90844f8836b3f07031dd47681e",
-          "Review/Physical/L3-07/a72b22285fa8a0fb245b3dc21c61a11d398f305511d315826f69dec94d4024d4-a-justice-trench-after-clay.jpg": "a72b22285fa8a0fb245b3dc21c61a11d398f305511d315826f69dec94d4024d4"
+          "Review/Physical/L3-07/c25e4c679b65b10ffdb9e2327b9badbef3d16bfc10893d553e06c372e96af74b-l307-ground-dressing.json": "c25e4c679b65b10ffdb9e2327b9badbef3d16bfc10893d553e06c372e96af74b",
+          "Review/Physical/L3-07/7fabc8aea3ef77c77d3fba28daac98ee28a5475c9b4520d1f0ed30d590c29155-l307-relic-pitch-eye.jpg": "7fabc8aea3ef77c77d3fba28daac98ee28a5475c9b4520d1f0ed30d590c29155",
+          "Review/Physical/L3-07/d3a977e313717cbccabed206e61b4a25b9a88531de0e8e8c6a480843b2f4c2d4-l307-relic-pitch-high.jpg": "d3a977e313717cbccabed206e61b4a25b9a88531de0e8e8c6a480843b2f4c2d4"
         }
       },
-      "reviewReceipt": "b1933749cbe668c6dd354cc69d819bfb082b8aeef951a3d513049c1abe785dd0",
+      "reviewReceipt": "08e0d025da489252745fca5056e12ad01cb0f4ac8d61480b8a4afd94426952c4",
       "reviewHistory": [
         {
           "reviewer": "Claude site review ground",
@@ -7051,6 +7088,28 @@
             "Review/Physical/L3-07/225a3e836fb1255a551c296c663f291e8204433ad71fd3811951414ddc79bb43-lamps-ten-zones-clay.jpg": "225a3e836fb1255a551c296c663f291e8204433ad71fd3811951414ddc79bb43",
             "Review/Physical/L3-07/1b3ec5f8a3462ccf42f692eb5b08f7755457213dade4e91808bedbaa6062c69d-spice-market-eye-clay.jpg": "1b3ec5f8a3462ccf42f692eb5b08f7755457213dade4e91808bedbaa6062c69d",
             "Review/Physical/L3-07/b5bd954adae74a4abafe6bc3167153550f9736be8f2f158c4cb97aafa11cb01a-justice-foot-wedge-open-clay.jpg": "b5bd954adae74a4abafe6bc3167153550f9736be8f2f158c4cb97aafa11cb01a"
+          }
+        },
+        {
+          "reviewer": "Claude site review close",
+          "score": 86,
+          "result": "stage review below the gate",
+          "majorOpen": false,
+          "measurement": "Justice stair foot: the lower North Rise shoulder now stands on a cheek wall (land.cheek, RoadWall rows revetted by district.py) and the court is graded level to its foot; fan cuts at the four convex retaining joints (terrace.py) remove the earth wedge and pyramid spikes. Closing review: 48 spaces, headroom 0 body hits on 61 buildings, curtain band 3820.96 m2 with 0.0 m2 residual.",
+          "comparison": "Before/after CLAY renders from the same cameras at the stair foot and the trench: the before shows the shoulder on a smooth earth wedge; mid-fix shows spikes from the convex joints; after shows a cheek wall and level paving. Regression test test_curtain_support covers the curtain-clipped floor on unseen turned-gate and crossed-curtain cases.",
+          "remaining": "Relic dealer pitch in the Spice market and the 16 unmet dressing items were not rechecked in this pass; check lamps at night in game.",
+          "scope": "f2408b736821166fe5339ae1e62e939b524c7e297d99ef4b6874b9cbe962494a",
+          "inputs": {
+            "src/land.py": "d7407c89dc1e71fd56344b718a610b30d9198aa1b8b0968278a983adcb6d1337",
+            "src/terrace.py": "fae81f8c943cf4720f768447ba43190fe33331b7b55f0a2c1727967f0571cb7f",
+            "src/district.py": "06f0a9a4a0be2e3ea9079534e653b048adb9c976174a984f258eeccd5ef36315",
+            "plans/spaces.json": "84753a3bf69c979c12e3ddaa6e322319ca9cac4e4f425ca5bdda67dd93021742"
+          },
+          "evidence": {
+            "Review/Physical/L3-07/ae93a62903a1f5077f11d43c2c23bdfc50433ae04449eb408050997ee6d14d48-25-review4.log": "ae93a62903a1f5077f11d43c2c23bdfc50433ae04449eb408050997ee6d14d48",
+            "Review/Physical/L3-07/c03f0fcc479706844a3c8686507ea54fa43ac95e865c6464972a37b472df81ac-a-justice-foot-before-clay.jpg": "c03f0fcc479706844a3c8686507ea54fa43ac95e865c6464972a37b472df81ac",
+            "Review/Physical/L3-07/27f9c5d6e411587f914609151232b4a4fb0d5e90844f8836b3f07031dd47681e-a-justice-foot-after-clay.jpg": "27f9c5d6e411587f914609151232b4a4fb0d5e90844f8836b3f07031dd47681e",
+            "Review/Physical/L3-07/a72b22285fa8a0fb245b3dc21c61a11d398f305511d315826f69dec94d4024d4-a-justice-trench-after-clay.jpg": "a72b22285fa8a0fb245b3dc21c61a11d398f305511d315826f69dec94d4024d4"
           }
         }
       ]
