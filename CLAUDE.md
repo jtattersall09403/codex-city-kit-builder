@@ -8,14 +8,14 @@ Run `python tools/inspect_city.py` for the bundled revision, then `python tools/
 
 ## Reuse the generator
 
-Read [the new site walkthrough](docs/new-settlement.md). Translate a verified brief or image archive to a measured plan. Test it with the independent new-site command before loading any Gideon geometry. Correct recurring faults at their shared source and add a regression test on an unseen arrangement. Keep changes to local geography and narrative in the site documents. Run the full skill writers after verified changes.
+Read [the new site walkthrough](docs/new-settlement.md). Translate a verified brief or image archive to a measured plan. Test it with the independent new-site command before loading any Gideon geometry. Correct recurring faults at their shared source and add a regression test on an unseen arrangement. Keep changes to local geography and narrative in the site documents. Run the full skill writers after verified changes. Build another city with python tools/city.py --site cities/NAME. Split large reviews into parallel lanes with [tools/lanes](tools/lanes/README.md).
 
 ## Choose an entry point
 
 * **New visual brief** — Follow [derive-architecture-kit](skills/derive-architecture-kit/SKILL.md) in full. Establish the new project's axes, units, navigation, material targets and reference authority. Keep a separate city namespace, world transform and review history.
 * **Build with existing parts** — Follow [build-with-gideon](skills/build-with-gideon/SKILL.md). Begin with python tools/city.py plan and a copy of an example. Reuse piece IDs and local joints. Verify any new arrangement separately.
 * **Use Gideon in skyrim-argonia** — Read [docs/argonia.md](docs/argonia.md). Use the project-coordinate draft as a unit. Never combine a survey transform with registered meshes. Verify world anchors against the current downstream checkout. Report the exact review revision and open defects before import. Staging does not change the mod.
-* **Improve quality** — Read [verification](docs/verification.md), the [field register](docs/register.md), [performance trials](docs/performance.md) and the local Review/status.json if present. Work from a failed station, correct the generating operator and inspect affected neighbours in the same camera. Do not grant approval on file counts or route success.
+* **Improve quality** — Read [verification](docs/verification.md), the [field register](docs/register.md), [performance trials](docs/performance.md) and the local Review/status.json if present. Work from a failed station, correct the generating operator and inspect affected neighbours in the same camera. Do not grant approval on file counts or route success. Fix every clear defect at its owner. Never restyle work that has no defect behind it. A printed skip in a review is not a pass.
 
 Always regenerate both skills as whole clean recipes. Edit the authoring sources and canonical scripts, then run python tools/refresh_skills.py after a survey. Never patch a SKILL.md or write an amendment section. Keep generated imagery and source references separate from actual model renders. Keep generated game data, credentials and downstream checkouts out of commits. Retain the highest inspection standard on ordinary buildings and remote routes.
 
