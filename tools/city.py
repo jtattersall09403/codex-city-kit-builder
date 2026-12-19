@@ -33,6 +33,10 @@ def run(*args,where=None,**extra):
     env['CITY_SITE']=str(SITE)
     print('+',*args,flush=True)
     subprocess.run(args,cwd=where,check=True,env=env)
+def when(data,*args):
+    """Run a site check only when the work folder holds the data it measures, and say so when it does not."""
+    if (OUT/data).exists():return run(*args)
+    print('skip',Path(args[1]).stem+':','this site has no',data,flush=True)
 def work_images(archive):
     """Use work.attach digest aliases at every level and keep earlier public names."""
     images={}
@@ -164,9 +168,12 @@ def run_task(args):
             run(sys.executable,'src/'+m+'.py')
         if args.task=='maps':return
     if args.task in ('build','survey'):
-        for m in ('build','surveycams','craftcams','quality','signfit','waterline','fit_test','recipes','verify_recipes'):
+        for m in ('build','surveycams','craftcams','quality','signfit'):
             run(sys.executable,'src/'+m+'.py')
-        run(sys.executable,'src/aproncheck.py','plans/toll-walk.json')
+        when('survey/fleet.json',sys.executable,'src/waterline.py')
+        for m in ('fit_test','recipes','verify_recipes'):
+            run(sys.executable,'src/'+m+'.py')
+        when('plans/toll-walk.json',sys.executable,'src/aproncheck.py','plans/toll-walk.json')
         shutil.copyfile(OUT/'survey/views.json',OUT/'atlas/views.json')
         run(sys.executable,'src/finish.py')
         run(sys.executable,'src/native_maps.py')
@@ -194,7 +201,7 @@ def run_task(args):
             # A sight proof belongs only to a shell whose record gives a quiet and a direct route.
             if any('stealth' in json.loads(r.read_text()).get('routes',{}) for r in stage.glob('*/room.json')):
                 run(sys.executable,'src/watchproof.py',str(stage),'--terrain','atlas','--out','Review/WatchProof.json')
-            run(sys.executable,'src/vesselfit.py','--rooms',str(stage),'--strict')
+            when('survey/fleet.json',sys.executable,'src/vesselfit.py','--rooms',str(stage),'--strict')
             previous=None
             if folder.exists():
                 run(sys.executable,'src/room_review.py')

@@ -13,13 +13,15 @@ ln -s "$root/materials" "$tempdir/materials"
 ln -s "$root/plans" "$tempdir/plans"
 cp survey/plan.json "$tempdir"/survey
 cd "$tempdir"
+# A site without a fleet gets a printed skip for its water checks, never a crash.
+when(){ if test -e "$1"; then shift; "$@"; else echo "skip $(basename "${2%.py}"): this site has no $1"; fi; }
 python "$root"/src/build.py
 python "$root"/src/quality.py
 python "$root"/src/support.py
 python "$root"/src/headroom.py --strict
-python "$root"/src/berths.py
-python "$root"/src/moorings.py --strict
-python "$root"/src/waterline.py
+when survey/fleet.json python "$root"/src/berths.py
+when survey/fleet.json python "$root"/src/moorings.py --strict
+when survey/fleet.json python "$root"/src/waterline.py
 python "$root"/src/navigate.py
 python "$root"/src/export.py
 if [[ "${PACK:-1}" != 0 ]]; then
@@ -32,8 +34,8 @@ python "$root"/src/stage.py ProjectDraft
 cp -R Review ProjectDraft/
 # stage.py writes reservations.json in world units with the original survey markers embedded.
 test -f ProjectDraft/reservations.json
-cp survey/{placements,district,walks,fleet,spaces,blocks,arena}.json ProjectDraft/
-if test -f survey/groups.json; then cp survey/groups.json ProjectDraft/; fi
+cp survey/placements.json ProjectDraft/
+for f in district walks fleet spaces blocks arena groups; do if test -f survey/$f.json; then cp survey/$f.json ProjectDraft/; fi; done
 mkdir -p ProjectDraft/Data
 mv Data/meshes ProjectDraft/Data/
 # pack.py --adopt stages object LOD candidates beside Data. See docs/argonia.md for the generator run.

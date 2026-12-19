@@ -18,7 +18,8 @@ CHECKS=[
  ('curtain_gap',['plans/curtain.json','survey/district.json'],['curtain_gap.py','.','--out','Review/curtain-gap']),
  ('open_band',['plans/open-yards.json','survey/district.json'],['open_band.py']),
  ('moorings',['survey/fleet.json','survey/catalogue.json'],['moorings.py','--strict']),
- ('vesselfit',['survey/fleet.json','survey/catalogue.json','atlas/rooms/index.json'],['vesselfit.py','--strict']),
+ # new-site writes its rooms beside atlas, not inside it (kits/core/settlement.py).
+ ('vesselfit',['survey/fleet.json','survey/catalogue.json','rooms/index.json'],['vesselfit.py','--rooms','rooms','--strict']),
 ]
 
 def plan(site):
