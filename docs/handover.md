@@ -58,7 +58,7 @@ Everything staged is in `work/Gideon/ProjectDraft`: `Data`, `LOD`, `registration
 
 * L3-06 ground: 19.06 m² of curtain body still meets terrain, 18.48 m² of it enclosed by masonry and 0.58 m² open, the largest open patch 0.16 m² at (−17.14, −64.76). One 0.01 m² eye sample on the Giovesse common at (121.25, 63.65).
 * L3-07 dressing: 15 named-space items stay unmet, each justified by its rejection count.
-* L3-08 travel: the arena back passage west slot is 1.35 to 1.45 m clear for 8 m. Hand-finish the navmesh there. Author the two wicket door records, their open and close animation and the navmesh link.
+* L3-08 travel: the arena back passage west slot is too narrow for the walking test and no trim can widen it: the drum wall itself stands 1.54 m from the curtain's collision face and the test needs about 1.65 m. Seen widths are 1.69 to 1.72 m at x −50.8, 1.38 to 1.40 m at the pinch at x −48.0 and 1.64 to 1.66 m at x −45.1. On collision the arena's coarse hull leaves 1.04 m at x −50.8 from 0.45 m up, 1.40 to 1.42 m at the pinch and 1.72 m at x −45.1. Hand-finish the navmesh there and check the hull corner at x −50.8 in game, where collision is 0.65 m narrower than the visible stone. Author the two wicket door records, their open and close animation and the navmesh link.
 * L3-18 inspection: 0 of 1,681 views approved. The limit was accepted at the stage gate by the integrator on the owner's standing delegation; the owner is to confirm.
 * L3-01, L3-08 and L3-18 stand at 90 on the same accepted limit.
 * Daylight: 18 of 613 interior openings undecided.
