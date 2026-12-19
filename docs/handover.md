@@ -60,6 +60,7 @@ Everything staged is in `work/Gideon/ProjectDraft`: `Data`, `LOD`, `registration
 * L3-07 dressing: 15 named-space items stay unmet, each justified by its rejection count.
 * L3-08 travel: decided. The arena back passage west slot is a squeeze, not a route goal. On both streams it is 1.72 m wide at x −50.8, 1.40 m at the pinch at x −48.0 (1.38 m against the visible base course) and 1.72 m at x −45.1, measured straight across from the curtain's collision face; the drum's collision follows its visible face. A standard 0.914 by 1.83 m body sweeps from the west wicket to the east wicket with no contact on either stream, but the automatic walking test needs about 1.65 m and does not connect it. Hand-finish the navmesh there with the rest of the in-game navmesh. Author the two wicket door records, their open and close animation and the navmesh link.
 * L3-18 inspection: closed by the owner's recorded instruction. 0 of 1,681 subjects have per-view approval and none is claimed; lane station reviews stand and in-game verification belongs to skyrim-argonia.
+* The owner accepted the L3-08, L3-18 and L3-01 decisions as recorded on 19 December 2026.
 * L3-01 layout: decided. Every clause of its acceptance holds on the final build. Building beside the Triumph stair and behind curtain lengths 0, 1 and 5 is optional enrichment beyond the stage bar.
 * Daylight: 18 of 613 interior openings undecided.
 * Ruction Ring: the bearing of the four quarry lights differs by about one sector between hall plan and daylight projection. No grating is placed.
