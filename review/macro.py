@@ -201,8 +201,9 @@ def main(out='Review/macro.json'):
  # the curtain against the roofs behind it: a ridge below the parapet never reaches a ground-level skyline
  gates=tuple(plan['gates'].values())+('Curtain',)
  rim=[r for r in db.execute(f"select p.piece,count(*),max(hi_z) from placement p join host h on h.id=p.host where h.label in({','.join('?'*len(gates))}) and {skip} and p.piece not like 'Ivy%' and p.piece not like 'Standard%' group by p.piece",gates)]
- parapet=max(z for k,n,z in rim if k=='Curtain');low=[r[4] for r in roofs if inside(r) and not hill(r)]
- report['curtain']=dict(parapet=round(parapet,2),ground=2.6,above={k:dict(count=n,top=round(z,2)) for k,n,z in rim if z>parapet},
+ wall=lambda k:k=='Curtain' or k.startswith('CurtainTrim') # a trimmed panel is the same wall
+ parapet=max(z for k,n,z in rim if wall(k));low=[r[4] for r in roofs if inside(r) and not hill(r)]
+ report['curtain']=dict(parapet=round(parapet,2),ground=2.6,above={k:dict(count=n,top=round(z,2)) for k,n,z in rim if z>parapet and not wall(k)},
   ridgesBelowParapet=sum(z<=parapet for z in low),lowerTownRidges=len(low))
  # 3. silhouettes of the walled town from the four compass sides
  boxes=[r for r in db.execute(f"select lo_x,lo_y,hi_x,hi_y,hi_z from placement p join host h on h.id=p.host where h.kind in('building','wing','assembly') and h.label not in('Landscape','Street surfaces','District pavement') and {skip} and hi_x>-95 and lo_x<90 and hi_y>-75 and lo_y<70 and hi_x-lo_x<60")]
