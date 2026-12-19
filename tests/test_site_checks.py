@@ -31,6 +31,12 @@ class Plan(unittest.TestCase):
         for name,needs,argv in site_checks.CHECKS:
             self.assertTrue((ROOT/'review'/argv[0]).is_file(),name)
 
+    def test_project_build_lists_pieces_before_the_mooring_check(self):
+        # The registered variant builds in a fresh folder, so it must write its own catalogue.
+        lines=(ROOT/'targets/skyrim-argonia/project.sh').read_text().splitlines()
+        first=lambda text:next(i for i,line in enumerate(lines) if text in line and not line.lstrip().startswith('#'))
+        self.assertLess(first('compose.catalogue()'),first('moorings.py'))
+
     def test_laid_routes_become_the_outbound_record(self):
         # The Ferry dyke of test_roadway: one laid route with a deck crossing, in the shape route_walk reads.
         import settlement

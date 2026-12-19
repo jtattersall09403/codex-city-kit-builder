@@ -19,6 +19,8 @@ python "$root"/src/build.py
 python "$root"/src/quality.py
 python "$root"/src/support.py
 python "$root"/src/headroom.py --strict
+# moorings.py measures lines against catalogue sockets, so list this build's pieces first.
+python -c "import compose;compose.catalogue()"
 when survey/fleet.json python "$root"/src/berths.py
 when survey/fleet.json python "$root"/src/moorings.py --strict
 when survey/fleet.json python "$root"/src/waterline.py
