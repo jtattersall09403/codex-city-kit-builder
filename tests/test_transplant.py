@@ -1,19 +1,16 @@
 """Relief carried with a site moved by a project registration. No Gideon data."""
-import ast
+import sys
 import unittest
 from pathlib import Path
 import numpy as np
 from scipy.ndimage import map_coordinates
 
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'kits/core'))
+import landform
 
 def load():
-    # land.py reads the survey when imported, so compile only the operator.
-    tree=ast.parse((ROOT/'cities/gideon/land.py').read_text())
-    node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='transplant')
-    space={'np':np,'map_coordinates':map_coordinates}
-    exec(compile(ast.Module([node],[]),'land.py','exec'),space)
-    return space['transplant']
+    return landform.transplant
 
 class TestTransplant(unittest.TestCase):
     def setUp(self):

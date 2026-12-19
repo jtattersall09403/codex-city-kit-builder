@@ -4,6 +4,7 @@ import register
 from scipy.ndimage import gaussian_filter,distance_transform_edt,map_coordinates
 import shapely as sh
 from PIL import Image,ImageDraw
+from landform import transplant,curtain_support
 plan=json.load(open('survey/plan.json'))
 def loc(p):return ((p[0]-663)*600/1280,(542-p[1])*600/1259)
 x0,y1=loc([0,0]);x1,y0=loc(plan['pixels'])
@@ -93,30 +94,7 @@ def grade(x,y):
    d,t=dist(x,y,p,q);d-=width(k)*.5
    nearest=np.where(d<mind,p[2]+(q[2]-p[2])*t,nearest);mind=np.minimum(mind,d)
  return mind,nearest
-def transplant(z,x,y,centre,shift,*,origin,step=.5,radius=45.,feather=10.):
- """Carry the surveyed relief with a site the project registration moves by shift metres.
- Its walks follow the surveyed contour, so within radius of the moved centre the field is read
- from the surveyed place and feathered into the receiving ground. No shift leaves z untouched."""
- if not any(shift):return z
- w=np.clip((radius+feather-np.hypot(x-centre[0],y-centre[1]))/feather,0,1);m=w>0
- src=map_coordinates(z,[(origin[1]-y[m]+shift[1])/step,(x[m]-shift[0]-origin[0])/step],order=1,mode='nearest')
- out=z.copy();out[m]+=w[m]*(src-z[m])
- return out
-def curtain_support(stations,offsets,*,inset=1.04):
- # Each gate has two flanking towers on the road axis. The straight curtain
- # joins their shoulders. Keep the centre mask and add only the inside of
- # a splayed bay, stopping within the wall body (1.05 m to its inner face).
- # Where a gate axis turns its towers, the centre mask can bulge past the
- # built chord. Clip it there so no town paving runs outside the curtain.
- if len(stations)!=len(offsets) or inset<0:raise ValueError('curtain stations')
- ring=sh.Polygon([p for shoulders in offsets for p in shoulders])
- plan_area=sh.Polygon(stations)
- if not ring.is_valid or not plan_area.is_valid:raise ValueError('crossed curtain')
- support=plan_area.intersection(ring).union(ring.buffer(-inset,join_style='mitre'))
- if support.geom_type!='Polygon' or support.interiors:raise ValueError('broken curtain')
- return list(support.exterior.coords)[:-1]
-
-def field(pads,retaining=(),*,support=None):
+def field(pads,retaining=(),*,support=None,foot=None):
  n=1201
  def mask(polys):
   im=Image.new('L',(n,n));d=ImageDraw.Draw(im)
@@ -129,6 +107,8 @@ def field(pads,retaining=(),*,support=None):
  detail=noise(2.5)
  shoreline=signed(mask([[loc(p) for p in poly] for poly in plan['land']]))
  city=signed(mask([wall]))
+ # Metres outside the built curtain axis, for the bank held at its foot.
+ beyond=-signed(mask([foot])) if foot is not None else None
  # Open each surveyed reach that a planned span has to clear. A reach is one ring or a list of rings.
  for span in plan.get('spans',{}).values():
   if span.get('reach'):
@@ -147,8 +127,10 @@ def field(pads,retaining=(),*,support=None):
  shoreline=np.minimum(shoreline,np.where((x<-33)&(x>-113)&(y<-43)&(y>-80),-y-72+np.sin(x*.16)*2+detail*.69,999))
  z=np.clip(shoreline*.42,-3.6,2.02)+.28*detail+.58*noise(13)+.038*noise(.82)
  z+=np.clip((x-105)/17,0,4)*np.clip(shoreline*.24,0,1)
- # The project registration moves the South Watch; its bank travels with it.
- z=transplant(z,x,y,register.place(139.21875,-171.5647,'Watch'),register.offset('Watch'),origin=(x0,y1))
+ # The project registration moves the South Watch; its bank travels with it. The disc is the
+ # terrain-delta site file's moved site (45 m about the surveyed pin), so the patch and the build agree.
+ moved=json.load(open('plans/terrain-delta.json'))['moved']
+ z=transplant(z,x,y,register.place(*loc(plan['pins']['SouthWatch']),'Watch'),register.offset('Watch'),origin=(x0,y1),radius=moved['radius'])
  # Extra gate returns support paving only. Preserve the shore, tidal
  # channels and hill mask. Road beds and existing surveyed pads still win.
  floor=city>-.6
@@ -253,6 +235,11 @@ def field(pads,retaining=(),*,support=None):
  for p,q in zip(roads['Castle Road'][6:],roads['Castle Road'][7:]):
   d,t=dist(x,y,p,q)
   z=np.where(d<2.95,np.minimum(z,p[2]+t*(q[2]-p[2])-.115),z)
+ # The curtain stands at 2.6 m with its plinth top at 2.94 m and the plinth face 1.14 m out from the
+ # axis. Natural bank above that rode up the ledge to the wall face. Hold it 0.15 m below the plinth
+ # top to 1.45 m out and let it climb back at 0.6 beyond. Roads keep their own beds.
+ if foot is not None:
+  z=np.where((beyond>0)&(beyond<6)&(md>2)&~bridge,np.minimum(z,2.79+np.maximum(beyond-1.45,0)*.6),z)
  # No graded crease may stand through an outbound carriageway or its shoulders.
  # The east gate apron beyond the tower faces counts as part of its outbound route.
  ways=[(roads[k],width(k)) for k in ('east','south','Watch track')]+[(roads['Blackwood Way'][-2:],width('Blackwood Way'))]
@@ -265,6 +252,7 @@ def field(pads,retaining=(),*,support=None):
  np.save('survey/height.npy',z.astype('f'))
  def sample(x,y):return map_coordinates(z,[(y1-y)*2,(x-x0)*2],order=1,mode='nearest')
  sample.seats=retaining
+ sample.foot=foot
  sample.routes=ways
  return sample
 def triangulation(sample,lod):
@@ -289,6 +277,10 @@ def triangulation(sample,lod):
  line=np.asarray(cheek());q,n=roadway.along(line,np.arange(0,roadway.chain(line)[-1],.75 if not lod else 3.))
  w=width('North Rise')/2
  pts=np.unique(np.vstack([pts,*[np.round(q[:,:2]+n*o,4) for o in (w+1.2,w+1.3,w+1.5,w+2.1,w+2.8)]]),axis=0)
+ # Follow the curtain foot so the held bank is not bridged by the coarse grid.
+ if getattr(sample,'foot',None) is not None:
+  line=np.asarray([*sample.foot,sample.foot[0]],float);q,n=roadway.along(line,np.arange(0,roadway.chain(line)[-1],1. if not lod else 3.))
+  pts=np.unique(np.vstack([pts,*[np.round(q[:,:2]+n*o,4) for o in (-1.6,-1.2,1.2,1.6,2.2,3.)]]),axis=0)
  for line,w in getattr(sample,'routes',()):
   line=np.asarray(line);q,n=roadway.along(line,np.arange(0,roadway.chain(line)[-1],1.5 if not lod else 3.))
   offsets=np.r_[0,w/2-.02,w/2+.02,w/2+1.36,w/2+2.1,w/2+3.2,w/2+4.6]

@@ -1,18 +1,15 @@
 """Town floor inside a curtain whose gate towers turn off the station line. No Gideon data."""
-import ast
+import sys
 import unittest
 from pathlib import Path
 import shapely as sh
 
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'kits/core'))
+import landform
 
 def load():
-    # land.py reads the survey when imported, so compile only the operator.
-    tree=ast.parse((ROOT/'cities/gideon/land.py').read_text())
-    node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='curtain_support')
-    space={'sh':sh}
-    exec(compile(ast.Module([node],[]),'land.py','exec'),space)
-    return space['curtain_support']
+    return landform.curtain_support
 
 class TestCurtainSupport(unittest.TestCase):
     def test_turned_gate_keeps_floor_inside_the_built_chord(self):

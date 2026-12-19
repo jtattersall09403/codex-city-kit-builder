@@ -223,7 +223,8 @@ def build(lib,put):
  closed.extend(curtain_homes.place(lib,at,scene,homes,reserve))
  curtain_homes.shelter(lib,at,scene,homes)
  support=curtain_support(wall,offsets)
- sample=field(pads,retaining,support=support)
+ # The curtain axis through every tower shoulder: the bank is held below the plinth along its foot.
+ sample=field(pads,retaining,support=support,foot=[p for pair in offsets for p in pair])
  # Spans, seats and piers over every crossing the outbound survey found, on the sampled bed.
  import roadway
  outbound=('east','south','Watch track')

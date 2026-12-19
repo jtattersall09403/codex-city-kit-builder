@@ -2,7 +2,7 @@
  "units": "Metres in Gideon project coordinates. Settings for tools/terrain_delta.py. A term holds where every key it names holds: wall (inside the curtain), outside, above / atMost (city height), curtain (band half width on the ring), rect [west, south, east, north], disc with radius (a named site or [x, y]), roads with half (index routes), hosts (labels, prefix, kinds, pad). Report regions are listed in order. Required land and water are each the union of their terms; land counts where the city is dry, water where it is wet.",
  "sites": {"castle": {"placements": "Giovesse"}, "watch": {"host": "Watch"}},
  "labels": [["Gideon", [0, 0]], ["Giovesse", "castle"], ["South Watch", "watch"]],
- "moved": {"site": "watch", "radius": 40, "name": "South Watch at the project pin, 40 m"},
+ "moved": {"site": "watch", "radius": 45, "name": "South Watch at the project pin, 45 m"},
  "regions": [
   {"name": "Whole 600 m survey"},
   {"name": "Inside the curtain", "wall": true},
