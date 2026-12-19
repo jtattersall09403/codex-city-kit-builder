@@ -47,8 +47,8 @@ City minus world on 1.83 metre samples. Change is the share more than 0.5 metres
 | Curtain band, 12 m either side | 10,777 | 84 % | 4.57 | 3.28 | 11.65 | 16.43 | 9,096 | 40,149 |
 | Quay and Saxhleel water | 12,639 | 78 % | 1.71 | 1.21 | 4.84 | 6.88 | 4,155 | 17,421 |
 | Giovesse, 80 m | 20,112 | 91 % | 6.67 | 7.02 | 13.60 | 18.05 | 8,852 | 125,260 |
-| South Watch at its project pin, 40 m | 5,036 | 92 % | 2.55 | 2.44 | 5.36 | 7.18 | 7,466 | 5,362 |
-| Roads beyond the gates, 6 m either side | 8,339 | 85 % | 3.65 | 1.32 | 11.62 | 16.56 | 4,977 | 25,495 |
+| South Watch at its project pin, 45 m | 6,356 | 93 % | 2.68 | 2.74 | 5.20 | 7.18 | 9,709 | 7,311 |
+| Roads beyond the gates, 6 m either side | 10,004 | 75 % | 4.17 | 3.05 | 11.22 | 17.00 | 10,306 | 31,365 |
 | Twyllbek gardens | 1,531 | 20 % | 0.49 | 0.07 | 3.30 | 5.07 | 68 | 683 |
 | Whole 600 m square | 359,726 | 87 % | 3.22 | 2.74 | 8.28 | 19.08 | 461,567 | 696,782 |
 
