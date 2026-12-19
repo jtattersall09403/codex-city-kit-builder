@@ -23,6 +23,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 MiB=1024*1024
 FILE,BATCH,COUNT,VERSION,STORE=32*MiB,60*MiB,256,244*MiB,25
+ENTRIES=500 # one version holds at most 512 files
 PLAIN=re.compile(r'[A-Za-z0-9-]+')
 PAGES={'register':['inspection.html','work.html','materials.html'],'explorer':['index.html']}
 SEARCH={
@@ -164,8 +165,9 @@ def explorer(atlas,out,links,limit):
     rest+=sorted([m for m in maps if m not in colour],key=size)
     held,store,used=[],[],sum(map(size,first+colour))+64*1024
     need(used<=VERSION,'Core files exceed one version')
+    room=ENTRIES-len(first)-len(colour)-1
     for name in rest:
-        if used+size(name)<=VERSION:held.append(name);used+=size(name)
+        if used+size(name)<=VERSION and len(held)<room:held.append(name);used+=size(name)
         else:store.append(name)
     return [['available.js',*first],colour,held],store,data
 
