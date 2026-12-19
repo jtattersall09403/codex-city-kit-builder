@@ -220,7 +220,8 @@ def main(out='Review/macro.json',settings='plans/macro.json'):
  # the curtain against the roofs behind it: a ridge below the parapet never reaches a ground-level skyline
  gates=tuple(plan['gates'].values())+(s['curtain'],)
  rim=[r for r in db.execute(f"select p.piece,count(*),max(hi_z) from placement p join host h on h.id=p.host where h.label in({','.join('?'*len(gates))}) and {skip} and p.piece not like 'Ivy%' and p.piece not like 'Standard%' group by p.piece",gates)]
- wall=lambda k:k==s['curtain'] or k.startswith(s['curtain']+'Trim') # a trimmed panel is the same wall
+ from curtain_panel import is_panel
+ wall=lambda k:is_panel(k,s['curtain'])
  parapet=max(z for k,n,z in rim if wall(k));low=[r[4] for r in roofs if inside(r) and not hill(r)]
  report['curtain']=dict(parapet=round(parapet,2),ground=s['ground'],above={k:dict(count=n,top=round(z,2)) for k,n,z in rim if z>parapet and not wall(k)},
   ridgesBelowParapet=sum(z<=parapet for z in low),lowerTownRidges=len(low))

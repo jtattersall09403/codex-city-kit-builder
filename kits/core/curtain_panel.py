@@ -2,6 +2,10 @@
 from math import floor,ceil,sin,cos
 import numpy as np
 
+def is_panel(key,piece='Curtain'):
+    """A placed wall panel: the full piece or a panel trimmed at one end (CurtainTrimL/R) is the same wall."""
+    return key==piece or key.startswith(piece+'Trim')
+
 def infill(f,width,depth,base,top,y,opening,spring,*,lift=0.,hinge=2.46,run=.77):
     """Set a course through both faces of a blind stone arch.
 

@@ -7,6 +7,7 @@ from collections import defaultdict
 from itertools import product
 import json,argparse,os,csv,numpy as np,shapely as sh
 from shapely.ops import nearest_points
+from curtain_panel import is_panel
 def read(p):return json.loads(Path(p).read_bytes())
 def save(p,r):Path(p).write_text(json.dumps(r,indent=1,allow_nan=False)+'\n')
 def rnd(x):return round(float(x),3)
@@ -61,7 +62,7 @@ class Site:
   curtain=0;hill=0;prev=None
   for j,(k,x,y,z,a,n,sx,sy,sz) in enumerate(L):
    p=np.array([x,y]);X=unit(a);Y=unit(a+pi/2)
-   if k.startswith('CurtainTrim'):k='Curtain'
+   if is_panel(k):k='Curtain'
    if k in ('Terrace','Curtain'):
     half=(1.6 if k=='Terrace' else 3.2)*sx
     l=p-half*X;r=p+half*X

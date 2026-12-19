@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 from fabric import around,pi,cos,sin,site_plan
 import roofing
+from curtain_panel import is_panel
 
 def lancets(f):
  # Two open reveals and real leaded glass panels, with one daylight socket per light.
@@ -186,7 +187,7 @@ def resolve(axis,scene):
  a=math.atan2(u[1],u[0])
  cuts=[]
  for i,(k,x,y,z,b,tag,sx,sy,sz) in enumerate(scene):
-  if k!='Curtain' and not k.startswith('CurtainTrim'):continue
+  if not is_panel(k):continue
   v=np.array([x,y])-p;t=v@u
   if abs(v@n)<.001 and 0<t<span and cos(a-b)>.999999:
    if sy!=1 or sz!=1:raise ValueError('Curtain profile differs')

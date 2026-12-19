@@ -4,6 +4,7 @@ The high ledger follows a surveyed straight cut in a battered retaining wall.
 import hashlib
 import shapely as sh
 from fabric import *
+from curtain_panel import is_panel
 
 @lru_cache(None)
 def settlement_plan():return site_plan('backing.json')
@@ -224,7 +225,7 @@ def shelter(lib,at,scene,homes,specs,wall,blocks=()):
  """
  half=wall['panel']/2;faces=[]
  for k,x,y,z,a,n,sx,*_ in scene:
-  if k!=wall['piece'] and not k.startswith(wall['piece']+'Trim'):continue
+  if not is_panel(k,wall['piece']):continue
   p=np.array([x,y])+around(0,wall['face'],a)
   faces.append(sh.LineString([p+around(s*half*sx,0,a) for s in (-1,1)]))
  edge=sh.union_all(faces);keep=sh.union_all(list(blocks))
