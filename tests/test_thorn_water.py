@@ -22,7 +22,7 @@ import vesselfit
 def bake(root, operator):
     lib = {}
     layout = []
-    def put(key,x,y,z=0.,a=0.,section='Field'):
+    def put(key,x,y,z=0,a=0,section='Water'):
         layout.append([key,x,y,z,a,section,1.,1.,1.])
     operator(lib,put)
     meta = rk.read(ROOT/'kits/materials/scales.json')
@@ -53,6 +53,14 @@ class TestThornWater(TestCase):
             root = Path(tmp)
             atlas = root/'atlas'
             city = bake(root,thorn_water.harbour)
+            capstan = city['pieces']['ThornCapstan']
+            # Distant cut retains the rope winding and a rounded foot.
+            self.assertIn('cord',{m for m,_,_ in capstan['1']})
+            data = np.memmap(atlas/'city1.bin',mode='r',dtype='<f4').reshape(-1,8)
+            _,o,n = next(row for row in capstan['1'] if row[0]=='patina')
+            foot = data[o//32:o//32+n,:3]
+            ring = foot[(foot[:,2]>.13)&(foot[:,2]<.19),:2]
+            self.assertGreaterEqual(len(np.unique(ring.round(3),axis=0)),24)
             lines = {'quay':[[-2.5,-30,0],[-2.5,30,0]]}
             for name,rig,y,dock in thorn_water.BERTHS:
                 route = [[-2.5,y,0],[-.12,y,0],[.9,y,-.48],[19.12,y,-.48]]
@@ -100,6 +108,10 @@ class TestThornWater(TestCase):
                     self.assertTrue(result['ok'],result['issues'])
                 check = roomcheck.run(rooms,root/'Review')
                 self.assertEqual(check['clear'],len(jobs))
+                # Include future cargo, sleeping and chart use in route obstructions.
+                from housing import occupied
+                occupied(rooms,{k:dict(job,reserves=clearance.reservations(job),checks={})
+                                for k,job in jobs.items()})
             for room in jobs.values():
                 self.assertEqual(clearance.inspect(rooms,room,.003)['status'],'clear')
                 for place in room['bearing']['entries'].values():

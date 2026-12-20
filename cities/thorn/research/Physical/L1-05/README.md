@@ -1,0 +1,21 @@
+# Thorn quay, coastal stock trial
+
+**2026-12-20.** The isolated harbour uses the game construction profile at both distances. Run `RECAST=/path/to/recastnavigation OPENBLAS_NUM_THREADS=1 python tests/test_thorn_water.py` at the repository root. For the local atlas call `thorn_water.harbour` with the test's untransformed collector and `roomkit.bake(..., interior=False)` using `kits/materials/scales.json`. Use the packed exterior, the generated Thorn PNG material set and the recorded `thorn_lens.render` cameras. Both images have near stock at left, far stock at right, grey above and textured below. Each panel is 720 × 540. Local axes are east, north and up. The display omits the city, ground and water so pile lengths, fastening and boarding joints remain visible.
+
+## Site and assignments
+
+At the revised (65, −65) quay datum the measured map has 0 m² of dry land in the 29 × 50 m berth window. With the earlier 64 m easting, 7.11 m² of land crossed into that window and overlapped the stair run. The Queen and passenger lighter's conservative XY envelopes now have 18.11 m and 19.13 m clearance from dry land. The lower levels still depend on the actual game terrain. The isolated trial assumes water 1.5 m below quay datum. Require at least 1.8 m navigable depth beneath the two hulls and check the pile tips and backing on the final bed.
+
+The ship doors own their hull, the lines and piles belong to the wharf. Both inner walkways span from the three falling treads to the deck crosspieces. The public lighter is south of the Queen. The packet's salt bin was reseated clear of raised dunnage. The captain's berth reserve clears projecting nail heads by taking its datum at +15 mm. Fit actual feet against planking when the final object is known.
+
+## Review
+
+**Queen.** The near gangway has separate lapped treads. The two hand lines, upper landing, deck opening, portlight reveals and cabin door remain legible on both cuts. Far rail trim, rudder-side rope bindings, cabin hoops and individual pier planks simplify visibly in the same close camera. Both ends of all four mooring lines were checked against the real receiving necks. All eight endpoint errors fall below 1 mm.
+
+**Winch.** The timber drum has crossed handspikes, six turns of rope, pinned straps and a stone socket. The contact with the paved surface holds in the neutral view. Bracing, pile collars, wet courses and the two masts can be seen beyond. In the first distant cut the capstan's stone foot became a hexagon and the rope disappeared. The retest retains a 24-sided foot, 18-sided shaft, rope colour and six turns. The modified fitting costs 11,990 near and 1,064 far triangles. The revised distant cut adds 896 triangles to the entire wharf.
+
+**Measurements.** The packed berth uses 18 physical definitions and 47 placements. The visible mesh totals 738,113 near and 29,262 far triangles over those placements. Both game streams passed the local two-way Recast connections and direct sweeps over 928 exterior bearing stations apiece. All three enclosed cells passed the five interior walks with 27 marked stations. Moving the berth 10 mm to port cleared the occupied cabin path. The three cells passed again with cargo and cabin reservations inserted as collision obstacles. The independent vessel-lining audit found 0 protruding cells, 0 mm exterior door error and at least 29.8 mm skin allowance. See measurements.json for source digests, counts and scope.
+
+**Field inspection.** Additional site views over the discharge gate and towards the Hist show green planting rows, a timber lifting stem seated in pegged cheeks, projecting roots, a substantial stem and a pendant canopy. The distant crop loses the straw seed heads. The catchment currently uses wet stone and needs a water pass. The tree and standing saltrice are alignment models for the existing game assets listed in the game's places-northeast art audit. Their geometry and species require rechecking after that swap.
+
+**Open checks.** Inspect the actual LOD transition in the scene, retest the paths after game-side quest and trade installations, and confirm the underwater grade. The Queen's master lock, Ervyn's key, hold contents, actor marks and passenger services need the corresponding game records. This trial assigns no completion grade.
