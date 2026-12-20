@@ -1,0 +1,908 @@
+{
+ "namespace": "thorn",
+ "units": "m, east north up from Thorn game pin, positive yaw CCW",
+ "buildings": [
+  {
+   "id": "ThornPalace",
+   "style": "palace",
+   "service": "palace",
+   "x": -52.0,
+   "y": -53.5,
+   "z": 0,
+   "a": 0.0,
+   "w": 5,
+   "d": 3,
+   "levels": 2
+  },
+  {
+   "id": "Vicecanons",
+   "style": "imperial",
+   "service": "vicecanons",
+   "x": -68.0,
+   "y": -65.0,
+   "z": 0,
+   "a": 1.5707963268,
+   "w": 5,
+   "d": 3,
+   "levels": 2
+  },
+  {
+   "id": "Riana",
+   "style": "dres",
+   "service": "riana",
+   "x": -35.5,
+   "y": -58.0,
+   "z": 0,
+   "a": -1.5707963268,
+   "w": 3,
+   "d": 3,
+   "levels": 2
+  },
+  {
+   "id": "SaintRoris",
+   "style": "temple",
+   "service": "temple",
+   "x": -31.0,
+   "y": -38.0,
+   "z": 0,
+   "a": 0.0,
+   "w": 3,
+   "d": 2,
+   "levels": 2
+  },
+  {
+   "id": "ConclaveOne",
+   "style": "dres",
+   "service": "one",
+   "x": -25.0,
+   "y": -61.0,
+   "z": 0,
+   "a": 1.5707963268,
+   "w": 3,
+   "d": 2,
+   "levels": 2
+  },
+  {
+   "id": "Nine",
+   "style": "imperial",
+   "service": "nine",
+   "x": -85.0,
+   "y": -58.0,
+   "z": 0,
+   "a": 0.0,
+   "w": 3,
+   "d": 2,
+   "levels": 1
+  },
+  {
+   "id": "OldKeep",
+   "style": "imperial",
+   "service": "guard",
+   "x": -97.0,
+   "y": -59.0,
+   "z": 0,
+   "a": 0.0,
+   "w": 3,
+   "d": 2,
+   "levels": 2
+  },
+  {
+   "id": "WestForge",
+   "style": "reed",
+   "service": "smithy",
+   "x": -97.0,
+   "y": -76.0,
+   "z": 0,
+   "a": 0.0,
+   "w": 3,
+   "d": 3,
+   "levels": 1
+  },
+  {
+   "id": "TollClerk",
+   "style": "imperial",
+   "service": "factor",
+   "x": -85.0,
+   "y": -76.0,
+   "z": 0,
+   "a": 1.5707963268,
+   "w": 3,
+   "d": 2,
+   "levels": 2
+  },
+  {
+   "id": "ResinShop",
+   "style": "reed",
+   "service": "apothecary",
+   "x": -30.0,
+   "y": -86.0,
+   "z": 0,
+   "a": 3.1415926536,
+   "w": 3,
+   "d": 2,
+   "levels": 1
+  },
+  {
+   "id": "GuildGranary",
+   "style": "dres",
+   "service": "store",
+   "x": -29.5,
+   "y": -96.0,
+   "z": 0,
+   "a": 3.14159265,
+   "w": 3,
+   "d": 2,
+   "levels": 2
+  },
+  {
+   "id": "Cardruhn",
+   "style": "dres",
+   "service": "cardruhn",
+   "x": -56.0,
+   "y": -95.0,
+   "z": 0,
+   "a": 3.1415926536,
+   "w": 3,
+   "d": 3,
+   "levels": 2
+  },
+  {
+   "id": "TearFactors",
+   "style": "dres",
+   "service": "trader",
+   "x": -42.0,
+   "y": -95.0,
+   "z": 0,
+   "a": 3.1415926536,
+   "w": 3,
+   "d": 3,
+   "levels": 2
+  },
+  {
+   "id": "Ulvarys",
+   "style": "dres",
+   "service": "ulvarys",
+   "x": 49.0,
+   "y": -51.0,
+   "z": 0,
+   "a": 1.5707963268,
+   "w": 5,
+   "d": 3,
+   "levels": 2
+  },
+  {
+   "id": "DockTavern",
+   "style": "reed",
+   "service": "inn",
+   "x": 48.0,
+   "y": -88.0,
+   "z": 0,
+   "a": 1.5707963268,
+   "w": 3,
+   "d": 3,
+   "levels": 2
+  },
+  {
+   "id": "HideStore",
+   "style": "reed",
+   "service": "store",
+   "x": 48.0,
+   "y": -67.0,
+   "z": 0,
+   "a": 1.5707963268,
+   "w": 3,
+   "d": 2,
+   "levels": 1
+  },
+  {
+   "id": "TwoLanterns",
+   "style": "reed",
+   "service": "safehouse",
+   "x": -83.5,
+   "y": -110.0,
+   "z": 0,
+   "a": 0.0,
+   "w": 3,
+   "d": 2,
+   "levels": 1
+  },
+  {
+   "id": "Canal01",
+   "style": "reed",
+   "service": "home",
+   "x": -101.0,
+   "y": -100.0,
+   "z": 0,
+   "a": 1.5707963268,
+   "w": 3,
+   "d": 2,
+   "levels": 2
+  },
+  {
+   "id": "Canal02",
+   "style": "reed",
+   "service": "home",
+   "x": -84.0,
+   "y": -99.0,
+   "z": 0,
+   "a": 3.1415926536,
+   "w": 3,
+   "d": 2,
+   "levels": 1
+  },
+  {
+   "id": "Canal03",
+   "style": "reed",
+   "service": "home",
+   "x": -58.0,
+   "y": -154.0,
+   "z": 0,
+   "a": 3.1415926536,
+   "w": 3,
+   "d": 2,
+   "levels": 1
+  },
+  {
+   "id": "Canal04",
+   "style": "reed",
+   "service": "home",
+   "x": -100.5,
+   "y": -113.5,
+   "z": 0,
+   "a": 1.5707963268,
+   "w": 3,
+   "d": 2,
+   "levels": 1
+  },
+  {
+   "id": "Canal05",
+   "style": "reed",
+   "service": "home",
+   "x": -74.0,
+   "y": -125.5,
+   "z": 0,
+   "a": 0.0,
+   "w": 3,
+   "d": 2,
+   "levels": 2
+  },
+  {
+   "id": "Canal06",
+   "style": "reed",
+   "service": "home",
+   "x": -56.0,
+   "y": -110.0,
+   "z": 0,
+   "a": 0.0,
+   "w": 3,
+   "d": 2,
+   "levels": 1
+  },
+  {
+   "id": "Canal07",
+   "style": "reed",
+   "service": "home",
+   "x": -72.5,
+   "y": -108.0,
+   "z": 0,
+   "a": 1.5707963268,
+   "w": 3,
+   "d": 2,
+   "levels": 1
+  },
+  {
+   "id": "Canal08",
+   "style": "reed",
+   "service": "home",
+   "x": -88.0,
+   "y": -125.5,
+   "z": 0,
+   "a": 3.1415926536,
+   "w": 3,
+   "d": 2,
+   "levels": 1
+  },
+  {
+   "id": "Canal09",
+   "style": "reed",
+   "service": "home",
+   "x": -74.15,
+   "y": -141.35,
+   "z": 0,
+   "a": 3.1415926536,
+   "w": 3,
+   "d": 2,
+   "levels": 1
+  },
+  {
+   "id": "Canal10",
+   "style": "reed",
+   "service": "home",
+   "x": -43.0,
+   "y": -144.0,
+   "z": 0,
+   "a": 3.1415926536,
+   "w": 3,
+   "d": 2,
+   "levels": 2
+  },
+  {
+   "id": "Canal11",
+   "style": "reed",
+   "service": "home",
+   "x": -86.0,
+   "y": -142.0,
+   "z": 0,
+   "a": 0.0,
+   "w": 3,
+   "d": 2,
+   "levels": 1
+  },
+  {
+   "id": "Canal12",
+   "style": "reed",
+   "service": "home",
+   "x": -101.0,
+   "y": -143.0,
+   "z": 0,
+   "a": 0.0,
+   "w": 3,
+   "d": 2,
+   "levels": 2
+  },
+  {
+   "id": "Canal13",
+   "style": "reed",
+   "service": "home",
+   "x": -116.5,
+   "y": -120.0,
+   "z": 0,
+   "a": -1.5707963268,
+   "w": 3,
+   "d": 2,
+   "levels": 1
+  },
+  {
+   "id": "Canal14",
+   "style": "reed",
+   "service": "home",
+   "x": -118.0,
+   "y": -104.0,
+   "z": 0,
+   "a": 3.1415926536,
+   "w": 3,
+   "d": 2,
+   "levels": 1
+  },
+  {
+   "id": "Canal15",
+   "style": "reed",
+   "service": "home",
+   "x": -115.5,
+   "y": -75.0,
+   "z": 0,
+   "a": 0.0,
+   "w": 3,
+   "d": 2,
+   "levels": 1
+  },
+  {
+   "id": "Canal16",
+   "style": "reed",
+   "service": "home",
+   "x": -139.0,
+   "y": -119.0,
+   "z": 0,
+   "a": 3.1415926536,
+   "w": 3,
+   "d": 2,
+   "levels": 1
+  },
+  {
+   "id": "Canal17",
+   "style": "reed",
+   "service": "home",
+   "x": -106.0,
+   "y": -157.0,
+   "z": 0,
+   "a": 3.1415926536,
+   "w": 3,
+   "d": 2,
+   "levels": 1
+  },
+  {
+   "id": "Canal18",
+   "style": "reed",
+   "service": "home",
+   "x": -120.0,
+   "y": -151.0,
+   "z": 0,
+   "a": 1.5707963268,
+   "w": 3,
+   "d": 2,
+   "levels": 1
+  },
+  {
+   "id": "Canal19",
+   "style": "dres",
+   "service": "home",
+   "x": -32.5,
+   "y": -144.0,
+   "z": 0,
+   "a": 1.5707963268,
+   "w": 3,
+   "d": 2,
+   "levels": 2
+  },
+  {
+   "id": "Canal20",
+   "style": "reed",
+   "service": "home",
+   "x": 48.0,
+   "y": -100.5,
+   "z": 0,
+   "a": 3.1415926536,
+   "w": 3,
+   "d": 2,
+   "levels": 1
+  },
+  {
+   "id": "Canal21",
+   "style": "reed",
+   "service": "home",
+   "x": -2.0,
+   "y": -114.5,
+   "z": 0,
+   "a": -1.5707963268,
+   "w": 3,
+   "d": 2,
+   "levels": 1
+  },
+  {
+   "id": "Canal22",
+   "style": "reed",
+   "service": "home",
+   "x": -20.5,
+   "y": -142.0,
+   "z": 0,
+   "a": 3.1415926536,
+   "w": 3,
+   "d": 2,
+   "levels": 1
+  },
+  {
+   "id": "Canal23",
+   "style": "reed",
+   "service": "home",
+   "x": -2.0,
+   "y": -133.0,
+   "z": 0,
+   "a": -1.5707963268,
+   "w": 3,
+   "d": 2,
+   "levels": 1
+  },
+  {
+   "id": "Canal24",
+   "style": "reed",
+   "service": "home",
+   "x": -32.0,
+   "y": -163.5,
+   "z": 0,
+   "a": 1.5707963268,
+   "w": 3,
+   "d": 2,
+   "levels": 1
+  },
+  {
+   "id": "Canal25",
+   "style": "dres",
+   "service": "home",
+   "x": -46.0,
+   "y": -160.0,
+   "z": 0,
+   "a": 3.1415926536,
+   "w": 3,
+   "d": 2,
+   "levels": 1
+  },
+  {
+   "id": "Canal26",
+   "style": "reed",
+   "service": "home",
+   "x": -51.0,
+   "y": -179.0,
+   "z": 0,
+   "a": 0.0,
+   "w": 3,
+   "d": 2,
+   "levels": 1
+  },
+  {
+   "id": "Canal27",
+   "style": "reed",
+   "service": "home",
+   "x": -10.0,
+   "y": -181.0,
+   "z": 0,
+   "a": -1.5707963268,
+   "w": 3,
+   "d": 2,
+   "levels": 2
+  },
+  {
+   "id": "Canal28",
+   "style": "reed",
+   "service": "home",
+   "x": -73.0,
+   "y": -193.0,
+   "z": 0,
+   "a": 0.0,
+   "w": 3,
+   "d": 2,
+   "levels": 1
+  }
+ ],
+ "curtain": [
+  [
+   -108,
+   -90
+  ],
+  [
+   -108,
+   -51
+  ],
+  [
+   -75,
+   -48
+  ],
+  [
+   -40,
+   -30
+  ],
+  [
+   -15.8,
+   -30
+  ],
+  [
+   -10,
+   -30
+  ],
+  [
+   -10,
+   -76
+  ],
+  [
+   -10,
+   -107
+  ],
+  [
+   -24,
+   -125
+  ],
+  [
+   -31,
+   -134
+  ],
+  [
+   -52.34,
+   -134
+  ],
+  [
+   -96,
+   -134
+  ],
+  [
+   -108,
+   -122
+  ]
+ ],
+ "gates": {
+  "West": 0,
+  "Inlet": 4,
+  "Quay": 6,
+  "Coldbrine": 10,
+  "Ferry": 8
+ },
+ "quay": [
+  65,
+  -65
+ ],
+ "hist": [
+  -139,
+  -98
+ ],
+ "paddies": [
+  [
+   -153,
+   -137
+  ],
+  [
+   -137,
+   -174
+  ],
+  [
+   -112,
+   -196
+  ],
+  [
+   -57,
+   -213
+  ],
+  [
+   -26,
+   -195
+  ],
+  [
+   -165,
+   -167
+  ]
+ ],
+ "roads": {
+  "Salt Way": [
+   5.2,
+   [
+    [
+     -128,
+     -90
+    ],
+    [
+     -108,
+     -90
+    ],
+    [
+     -78,
+     -87
+    ],
+    [
+     -53,
+     -82
+    ],
+    [
+     -35,
+     -76
+    ],
+    [
+     -15.8,
+     -76
+    ],
+    [
+     -8,
+     -76
+    ]
+   ]
+  ],
+  "Hearings": [
+   3.8,
+   [
+    [
+     -53,
+     -82
+    ],
+    [
+     -52,
+     -71
+    ],
+    [
+     -52,
+     -69.8
+    ]
+   ]
+  ],
+  "Keep Lane": [
+   3,
+   [
+    [
+     -77,
+     -87
+    ],
+    [
+     -77,
+     -66
+    ],
+    [
+     -91,
+     -67
+    ]
+   ]
+  ],
+  "Loom Row": [
+   3,
+   [
+    [
+     -93,
+     -88.6
+    ],
+    [
+     -93,
+     -110
+    ],
+    [
+     -92,
+     -118
+    ],
+    [
+     -56,
+     -118
+    ],
+    [
+     -43,
+     -124.6
+    ]
+   ]
+  ],
+  "Sluice": [
+   2.7,
+   [
+    [
+     -64.6,
+     -84.5
+    ],
+    [
+     -64.6,
+     -104
+    ],
+    [
+     -65.3,
+     -118
+    ],
+    [
+     -65.3,
+     -130
+    ]
+   ]
+  ],
+  "Saints": [
+   2.9,
+   [
+    [
+     -15.8,
+     -48
+    ],
+    [
+     -28,
+     -48
+    ],
+    [
+     -40,
+     -46
+    ]
+   ]
+  ],
+  "Field Walk": [
+   2.8,
+   [
+    [
+     -126,
+     -89.9
+    ],
+    [
+     -128,
+     -113
+    ],
+    [
+     -128,
+     -134
+    ],
+    [
+     -131,
+     -146
+    ]
+   ]
+  ],
+  "Old Ferry": [
+   2.7,
+   [
+    [
+     -43,
+     -124.6
+    ],
+    [
+     -32,
+     -119
+    ],
+    [
+     -24,
+     -125
+    ],
+    [
+     -14,
+     -133
+    ],
+    [
+     -11,
+     -138
+    ]
+   ]
+  ],
+  "Bund": [
+   2.6,
+   [
+    [
+     -73,
+     -155
+    ],
+    [
+     -62,
+     -168
+    ],
+    [
+     -40,
+     -173
+    ],
+    [
+     -22,
+     -175
+    ]
+   ]
+  ]
+ },
+ "stations": {
+  "CardruhnStall": [
+   -46,
+   -87,
+   2
+  ],
+  "Speech": [
+   -60,
+   -77,
+   0
+  ],
+  "Relics": [
+   -41,
+   -72,
+   0
+  ],
+  "Saltrice": [
+   -38,
+   -85,
+   2
+  ]
+ },
+ "claims": {
+  "WestForge": [
+   "forge",
+   "anvil",
+   "grindstone",
+   "workbench",
+   "smelter",
+   "Huzei"
+  ],
+  "TwoLanterns": [
+   "Llaros Seloth",
+   "bed",
+   "chest",
+   "two lamps"
+  ],
+  "Vicecanons": [
+   "Owing release",
+   "locked stolen goods",
+   "follower wait"
+  ],
+  "Fields": [
+   "Owing work",
+   "saltrice x6"
+  ],
+  "ThornPalace": [
+   "inner court",
+   "Heita-Meen memory",
+   "Avumar scar below"
+  ],
+  "CardruhnStall": [
+   "Ervyn",
+   "strongbox",
+   "closure state"
+  ],
+  "OldKeep": [
+   "bounty access"
+  ],
+  "Quay": [
+   "tanning",
+   "cargo",
+   "boatman",
+   "fence",
+   "Neeja",
+   "2 guards"
+  ]
+ }
+}

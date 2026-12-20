@@ -1,0 +1,27 @@
+{
+ "pinned": false,
+ "source": "8606aa4ed39dd9c32719106f97b722588e3db09f8c94d071871ef26efda8e014",
+ "bounds": [
+  -206.0,
+  -250.0,
+  94.0,
+  15.0
+ ],
+ "waterLocal_m": -1.5,
+ "bearingLocal_m": -0.028,
+ "feather_m": 26.0,
+ "changedSamples": 10619,
+ "changedArea_m2": 35506.5,
+ "changedWet": 0,
+ "changedProtected": 0,
+ "changedCoast": 0,
+ "fill_m3": 4331.87,
+ "cut_m3": 40615.12,
+ "maxChange_m": 4.229,
+ "maxStep_units": 1016.0,
+ "maxEditedStep_units": 152.0,
+ "dryCoreSamples": 4324,
+ "maxBearingError_m": 0.0,
+ "maxRoundedError_m": 0.013714,
+ "structuralOverlapWater_m2": 158.16
+}

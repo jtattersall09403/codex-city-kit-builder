@@ -1,0 +1,783 @@
+{
+ "agent": {
+  "radius": 0.45714285714285713,
+  "height": 1.8285714285714285,
+  "step": 0.45714285714285713,
+  "slopeDegrees": 45,
+  "cell": 0.05714285714285714,
+  "cellHeight": 0.02857142857142857
+ },
+ "scope": "Local metres. Arrival round trips on strongly connected Recast compact spans, separate visible and collision streams. Swept actor disk above step height with sampled floor bearing. Excludes future objects, animation, runtime navigation and external links.",
+ "rooms": {
+  "HomeThorn_ThornPalace": {
+   "name": "ThornPalace",
+   "slot": "ThornPalace/entry.1",
+   "revision": "79b1b6a43876c2ee59dcc64496edcb8425d4f9285e2684384a544f66e6c764e9",
+   "stations": 8,
+   "lineCount": 1,
+   "key": "36fee13d1634243b59d9b216fde8deb41a1911f29fbe9463fc7bb2ca8fcece76",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_ThornPalace/36fee13d1634243b59d9b216fde8deb41a1911f29fbe9463fc7bb2ca8fcece76.json",
+   "seconds": 2.001
+  },
+  "HomeThorn_Vicecanons": {
+   "name": "Vicecanons",
+   "slot": "Vicecanons/entry.1",
+   "revision": "52b6127da602a191f16fe9c39ca4cab39307cd0acc0f05bdc4beef8cdb5bc870",
+   "stations": 11,
+   "lineCount": 1,
+   "key": "2edf5df729425f746ef0ac57dbe805e185b6c109e977e22bfa2133d8f02cbc60",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Vicecanons/2edf5df729425f746ef0ac57dbe805e185b6c109e977e22bfa2133d8f02cbc60.json",
+   "seconds": 0.804
+  },
+  "HomeThorn_Riana": {
+   "name": "Riana",
+   "slot": "Riana/entry.1",
+   "revision": "1ef7e0b43ea775bfe3edeff3bcbc48fa0d431a6b61f4e3622884cd8b2af70888",
+   "stations": 8,
+   "lineCount": 1,
+   "key": "c7ce2ebb322e3657fd240c8924914765765b84bae6805fd483e62bca536b70d4",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Riana/c7ce2ebb322e3657fd240c8924914765765b84bae6805fd483e62bca536b70d4.json",
+   "seconds": 0.519
+  },
+  "HomeThorn_SaintRoris": {
+   "name": "SaintRoris",
+   "slot": "SaintRoris/entry.1",
+   "revision": "8091a1f0b6b7543d0b877cad79afcaea50a57049d1c349110901a429c7185263",
+   "stations": 8,
+   "lineCount": 1,
+   "key": "e24084e1ac6dd0bb4149a568d0ac1f1197fcc789a1465a0edc953a56061bfc31",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_SaintRoris/e24084e1ac6dd0bb4149a568d0ac1f1197fcc789a1465a0edc953a56061bfc31.json",
+   "seconds": 0.447
+  },
+  "HomeThorn_ConclaveOne": {
+   "name": "ConclaveOne",
+   "slot": "ConclaveOne/entry.1",
+   "revision": "a44a20fca2a2a4f258771f7b99687dc5ece5ca944d6d451da52abdfa7ac240d0",
+   "stations": 9,
+   "lineCount": 1,
+   "key": "5d47545a4d6d379df02bd7c34951c1570e5ce7540d67bce66c531de7f0efc070",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_ConclaveOne/5d47545a4d6d379df02bd7c34951c1570e5ce7540d67bce66c531de7f0efc070.json",
+   "seconds": 0.528
+  },
+  "HomeThorn_Nine": {
+   "name": "Nine",
+   "slot": "Nine/entry.1",
+   "revision": "b5f6617e61e0d7ad5c4b42d4a312c3a4f1a37ff520f701652d6265064eaf5e85",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "a5209390dc958d33425dc58059b5dc09fe627f6e24284a9eb156b05fbe01ae85",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Nine/a5209390dc958d33425dc58059b5dc09fe627f6e24284a9eb156b05fbe01ae85.json",
+   "seconds": 0.239
+  },
+  "HomeThorn_OldKeep": {
+   "name": "OldKeep",
+   "slot": "OldKeep/entry.1",
+   "revision": "44f66998f415c31d35486e11dcd1daa8cd8c831932ea7849acef3faf8901ba0f",
+   "stations": 7,
+   "lineCount": 1,
+   "key": "d74fab977f7629cc22082c99753e2050964f989d993f08a60e7898e5aa9c820b",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_OldKeep/d74fab977f7629cc22082c99753e2050964f989d993f08a60e7898e5aa9c820b.json",
+   "seconds": 0.375
+  },
+  "HomeThorn_WestForge": {
+   "name": "WestForge",
+   "slot": "WestForge/entry.1",
+   "revision": "e582ea08d1eede9dfa6f913ed93db1fbc034092accc13ecab8511fe781cbd118",
+   "stations": 5,
+   "lineCount": 0,
+   "key": "4848a01c13dd90f1a08eb39942cca60cfba16c3d6be3ce53f9008710c02a0235",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_WestForge/4848a01c13dd90f1a08eb39942cca60cfba16c3d6be3ce53f9008710c02a0235.json",
+   "seconds": 0.247
+  },
+  "HomeThorn_TollClerk": {
+   "name": "TollClerk",
+   "slot": "TollClerk/entry.1",
+   "revision": "b42c767ddc00e8111da782ef003c2456d5f8e5052256538a01be7ac2f1e81274",
+   "stations": 9,
+   "lineCount": 1,
+   "key": "73c70ea692db4c68076897e1bcd70e41e88423fad0a18431224d1100038886c9",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_TollClerk/73c70ea692db4c68076897e1bcd70e41e88423fad0a18431224d1100038886c9.json",
+   "seconds": 0.393
+  },
+  "HomeThorn_ResinShop": {
+   "name": "ResinShop",
+   "slot": "ResinShop/entry.1",
+   "revision": "33cc4c5f96bc265b7defa3fa0a621a1420777cd70c9bf670e06e44053a412a34",
+   "stations": 5,
+   "lineCount": 0,
+   "key": "62bbf236f275983b5409bd65b65c0b385a837e5ff98cde196ed60fae7303243e",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_ResinShop/62bbf236f275983b5409bd65b65c0b385a837e5ff98cde196ed60fae7303243e.json",
+   "seconds": 0.201
+  },
+  "HomeThorn_GuildGranary": {
+   "name": "GuildGranary",
+   "slot": "GuildGranary/entry.1",
+   "revision": "4b24669110e7f1a9dbfc68ba50614139f93fc23e88f231ec3a1b125d9e635d3f",
+   "stations": 8,
+   "lineCount": 1,
+   "key": "2cce8700980adcf84982149250f1978f0cb344bcafc3ac746a4b6f0ab0bb1f20",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_GuildGranary/2cce8700980adcf84982149250f1978f0cb344bcafc3ac746a4b6f0ab0bb1f20.json",
+   "seconds": 0.406
+  },
+  "HomeThorn_Cardruhn": {
+   "name": "Cardruhn",
+   "slot": "Cardruhn/entry.1",
+   "revision": "66e8d0713e645e777fb2d4cefe8ffe1cddceb7f46c7c240f86ef4a5c90ec8e43",
+   "stations": 9,
+   "lineCount": 1,
+   "key": "c8af87fd77b22da05aab4dbfc51c830fe505e487673c451569fbdcd118caee4d",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Cardruhn/c8af87fd77b22da05aab4dbfc51c830fe505e487673c451569fbdcd118caee4d.json",
+   "seconds": 0.619
+  },
+  "HomeThorn_TearFactors": {
+   "name": "TearFactors",
+   "slot": "TearFactors/entry.1",
+   "revision": "3fd38af51ac4fd21c5791ee53f94a7767901d157dfd605aa5cee5bba4053c4c6",
+   "stations": 9,
+   "lineCount": 1,
+   "key": "bf56c0c0663659fb3af4c6972efaf998ad07b647d378dc269a5a3c3779687abd",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_TearFactors/bf56c0c0663659fb3af4c6972efaf998ad07b647d378dc269a5a3c3779687abd.json",
+   "seconds": 0.515
+  },
+  "HomeThorn_Ulvarys": {
+   "name": "Ulvarys",
+   "slot": "Ulvarys/entry.1",
+   "revision": "d13af0ed9688d91ecf9d0ddb2033209d6114b5d064a13f7393aaf0024c8f6156",
+   "stations": 14,
+   "lineCount": 6,
+   "key": "f185640a70f049a997ca5dbcfdbb31ccc7bba0a7364a2463f5dd00b699cad2dc",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Ulvarys/f185640a70f049a997ca5dbcfdbb31ccc7bba0a7364a2463f5dd00b699cad2dc.json",
+   "seconds": 0.913
+  },
+  "HomeThorn_DockTavern": {
+   "name": "DockTavern",
+   "slot": "DockTavern/entry.1",
+   "revision": "9f2efad7a545e4f24f55decf9216edf704ee2b476b2bdd987780e1fc651f21c2",
+   "stations": 11,
+   "lineCount": 1,
+   "key": "81a1aa1ea6be0b5d1d3e39efac835a6ad2d156f3338ef578d29495bf06acc4a7",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_DockTavern/81a1aa1ea6be0b5d1d3e39efac835a6ad2d156f3338ef578d29495bf06acc4a7.json",
+   "seconds": 0.574
+  },
+  "HomeThorn_HideStore": {
+   "name": "HideStore",
+   "slot": "HideStore/entry.1",
+   "revision": "ba0f7fe9e482327b2f4c8a772ba0b5db2a87ba2cdbb7f79625035305c4fac173",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "14ebdec6f9331f9cca03d9d0c75a614ca20cc1a52cf5d7941bddaded718204ac",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_HideStore/14ebdec6f9331f9cca03d9d0c75a614ca20cc1a52cf5d7941bddaded718204ac.json",
+   "seconds": 0.162
+  },
+  "HomeThorn_TwoLanterns": {
+   "name": "TwoLanterns",
+   "slot": "TwoLanterns/entry.1",
+   "revision": "a9877e723bd6d24e00b47845aeff022e8b796a569fc52ad894fd565a4948324e",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "16e5a846c6af0c36fb6b3c08d01ebd11e507a10558c3e78eead306eda64cfe00",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_TwoLanterns/16e5a846c6af0c36fb6b3c08d01ebd11e507a10558c3e78eead306eda64cfe00.json",
+   "seconds": 0.155
+  },
+  "HomeThorn_Canal01": {
+   "name": "Canal01",
+   "slot": "Canal01/entry.1",
+   "revision": "7d2fab8699c37ccf2b67b9fe4df62c6196b6cfdff16fef4f9e97f00a43f27a35",
+   "stations": 7,
+   "lineCount": 1,
+   "key": "00b632f312684d21fc695372aba374fc95a22dc5f2253a250b2c6d3dc8e8d2cb",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal01/00b632f312684d21fc695372aba374fc95a22dc5f2253a250b2c6d3dc8e8d2cb.json",
+   "seconds": 0.35
+  },
+  "HomeThorn_Canal02": {
+   "name": "Canal02",
+   "slot": "Canal02/entry.1",
+   "revision": "805ed94d5c1489d19b0437547dfa03c689876ccc4f17b670a37d0d81535652dd",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "1e79cced0c076446952c470b796c4ea688310b13719ab36aea275c2d2268faf3",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal02/1e79cced0c076446952c470b796c4ea688310b13719ab36aea275c2d2268faf3.json",
+   "seconds": 0.14
+  },
+  "HomeThorn_Canal03": {
+   "name": "Canal03",
+   "slot": "Canal03/entry.1",
+   "revision": "43bfb009ba6acb94584d24cd990c01e1a51fff7b1c79d442db9ade183bc0c9eb",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "466e74ab927f08b68515c86d76fc900fe22fd4b3cfd29640c56bc2d98e5b9908",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal03/466e74ab927f08b68515c86d76fc900fe22fd4b3cfd29640c56bc2d98e5b9908.json",
+   "seconds": 0.137
+  },
+  "HomeThorn_Canal04": {
+   "name": "Canal04",
+   "slot": "Canal04/entry.1",
+   "revision": "d32a29471de77469a90dc851d675bf74a5ab3ab2c065e57fc4aa30cfd70851da",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "79218656622b2862f22ca315bf2f37664215041779cf74c73d09608868a5c62c",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal04/79218656622b2862f22ca315bf2f37664215041779cf74c73d09608868a5c62c.json",
+   "seconds": 0.171
+  },
+  "HomeThorn_Canal05": {
+   "name": "Canal05",
+   "slot": "Canal05/entry.1",
+   "revision": "794ad8b280ef78241cc15ecb815f3782c20f19712841bb08d0f6f9fd278f6cfa",
+   "stations": 7,
+   "lineCount": 1,
+   "key": "9ca3159cfaf79c7b4487e0385944fb6c6661b3733fd15356f6f45bbaa62e9e78",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal05/9ca3159cfaf79c7b4487e0385944fb6c6661b3733fd15356f6f45bbaa62e9e78.json",
+   "seconds": 0.346
+  },
+  "HomeThorn_Canal06": {
+   "name": "Canal06",
+   "slot": "Canal06/entry.1",
+   "revision": "7d8a9bfcd61accdcbce2ed98f16461a06f36452e9597aeee114bcdcc77df3439",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "209343d63d795f8d7238ca251975591e8fdff3c37915afbc4f063136caa464a8",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal06/209343d63d795f8d7238ca251975591e8fdff3c37915afbc4f063136caa464a8.json",
+   "seconds": 0.148
+  },
+  "HomeThorn_Canal07": {
+   "name": "Canal07",
+   "slot": "Canal07/entry.1",
+   "revision": "33db45e50594be9d74f562c3472400fe1688e4188fce8682234e36809f73f599",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "d491b31bef283e1877a2eaa48c6da7ea6bf84e4c4ec918334e4eaca66de96b42",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal07/d491b31bef283e1877a2eaa48c6da7ea6bf84e4c4ec918334e4eaca66de96b42.json",
+   "seconds": 0.247
+  },
+  "HomeThorn_Canal08": {
+   "name": "Canal08",
+   "slot": "Canal08/entry.1",
+   "revision": "67dc9e628f39445b12b9c122d22dadf561589fc1a9e18cda720953011c54301a",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "a5abbf6b46270263dca6d1aa2d64ba4ec6cddcb88f70d6f348c619f7a39b059d",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal08/a5abbf6b46270263dca6d1aa2d64ba4ec6cddcb88f70d6f348c619f7a39b059d.json",
+   "seconds": 0.147
+  },
+  "HomeThorn_Canal09": {
+   "name": "Canal09",
+   "slot": "Canal09/entry.1",
+   "revision": "4613e6b9aaa46ecffaafefe46d9072ae4e1b39d750e03ec94092c0eaf349b6c1",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "7265f07aa94b144557c0914c2f887a49b6c003e6988caacabeabfaf603f8f364",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal09/7265f07aa94b144557c0914c2f887a49b6c003e6988caacabeabfaf603f8f364.json",
+   "seconds": 0.14
+  },
+  "HomeThorn_Canal10": {
+   "name": "Canal10",
+   "slot": "Canal10/entry.1",
+   "revision": "f57fa3c4710a1e4a05d072779bbc2ae00d729cbe2288ae85124909038e8e154a",
+   "stations": 7,
+   "lineCount": 1,
+   "key": "8124bbd950342864f6eab00c04a060638cbeb22406a5a03925f9a0c0912e6fbf",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal10/8124bbd950342864f6eab00c04a060638cbeb22406a5a03925f9a0c0912e6fbf.json",
+   "seconds": 0.333
+  },
+  "HomeThorn_Canal11": {
+   "name": "Canal11",
+   "slot": "Canal11/entry.1",
+   "revision": "28791d6a1668ff9d259c636349e7251a5a8a80280db7dd82bc9b143e92e260c9",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "c67af0e674647e1724951d4535a2b591e9eb02c29c05920a31c3dea8baac0e80",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal11/c67af0e674647e1724951d4535a2b591e9eb02c29c05920a31c3dea8baac0e80.json",
+   "seconds": 0.139
+  },
+  "HomeThorn_Canal12": {
+   "name": "Canal12",
+   "slot": "Canal12/entry.1",
+   "revision": "08a527513d8c2c8cfcedb33db8741b6507a81ee0787ab8a083d42e87ab78a8fa",
+   "stations": 7,
+   "lineCount": 1,
+   "key": "718524a703f18dd1790c9d4eee2501cd33307eb5797f77b8702561c4c885ed71",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal12/718524a703f18dd1790c9d4eee2501cd33307eb5797f77b8702561c4c885ed71.json",
+   "seconds": 0.345
+  },
+  "HomeThorn_Canal13": {
+   "name": "Canal13",
+   "slot": "Canal13/entry.1",
+   "revision": "9c1876c61c8326440c3525ff4dfbdace0c2bb89f43bbf5bfefe2edb886486c4a",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "71051360bd7db87772504bafda7c9197e4acbfc63e0f0a3b2e21382d89ec1522",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal13/71051360bd7db87772504bafda7c9197e4acbfc63e0f0a3b2e21382d89ec1522.json",
+   "seconds": 0.145
+  },
+  "HomeThorn_Canal14": {
+   "name": "Canal14",
+   "slot": "Canal14/entry.1",
+   "revision": "34165079ab2cbc1637e8aa9f968dc9fb14143a0bd86595705a40754376b37017",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "70a7ebe85ddd54ce7531fe6009d9f34050fdbc4770c925b678471e2f3257b496",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal14/70a7ebe85ddd54ce7531fe6009d9f34050fdbc4770c925b678471e2f3257b496.json",
+   "seconds": 0.14
+  },
+  "HomeThorn_Canal15": {
+   "name": "Canal15",
+   "slot": "Canal15/entry.1",
+   "revision": "5a401957b724fc9f6f9f35a80634edc43e606c62b08534ae196a369fa12446b6",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "24cc4f0b0a45f57f70414ced4209a49aa1a05373e64c9b2e46b2a57b3803c445",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal15/24cc4f0b0a45f57f70414ced4209a49aa1a05373e64c9b2e46b2a57b3803c445.json",
+   "seconds": 0.141
+  },
+  "HomeThorn_Canal16": {
+   "name": "Canal16",
+   "slot": "Canal16/entry.1",
+   "revision": "cca9fbb2b3cfdb1a32e4ce41f0d3e8f9467408899013ef6ed238bfdbd5a51ed8",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "34e07f8be3207c6d99a125a302448d3729e8b894f45d0fc420eb1b2dcda547fc",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal16/34e07f8be3207c6d99a125a302448d3729e8b894f45d0fc420eb1b2dcda547fc.json",
+   "seconds": 0.157
+  },
+  "HomeThorn_Canal17": {
+   "name": "Canal17",
+   "slot": "Canal17/entry.1",
+   "revision": "1b3cf3507167fb38368e4fe77ef11db79e79f9588373f77db6a37fe7ef049c60",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "2384bd339537daf62ebbe359c1eb0d01294018ce7071ff0355d1086b5da3c93e",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal17/2384bd339537daf62ebbe359c1eb0d01294018ce7071ff0355d1086b5da3c93e.json",
+   "seconds": 0.237
+  },
+  "HomeThorn_Canal18": {
+   "name": "Canal18",
+   "slot": "Canal18/entry.1",
+   "revision": "27679a4bef98c800b79a454e6736679db1d3666a8d43f520c2888064824fe101",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "dcb1354531d5dda646fc27779e5e0d75a33fbafd79b3967face5d9253a20eaf6",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal18/dcb1354531d5dda646fc27779e5e0d75a33fbafd79b3967face5d9253a20eaf6.json",
+   "seconds": 0.198
+  },
+  "HomeThorn_Canal19": {
+   "name": "Canal19",
+   "slot": "Canal19/entry.1",
+   "revision": "a796ef189267487e317be17a112fd8557df756ab51a812f5d12b2f3449defa17",
+   "stations": 7,
+   "lineCount": 1,
+   "key": "8c0b3c20352ac2b5100137287b60902fb727b8b2ee7115ac7ffbdded4cc8b034",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal19/8c0b3c20352ac2b5100137287b60902fb727b8b2ee7115ac7ffbdded4cc8b034.json",
+   "seconds": 0.415
+  },
+  "HomeThorn_Canal20": {
+   "name": "Canal20",
+   "slot": "Canal20/entry.1",
+   "revision": "e8d4c6fc04b8a5ae3c3591fc4f27e816bc7b0a0ef621116b774c2df8e1e1d15e",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "d6427c436fef7d0475e4fb6a80b3984675a4a3a1b425bbce942228aab4a2865e",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal20/d6427c436fef7d0475e4fb6a80b3984675a4a3a1b425bbce942228aab4a2865e.json",
+   "seconds": 0.143
+  },
+  "HomeThorn_Canal21": {
+   "name": "Canal21",
+   "slot": "Canal21/entry.1",
+   "revision": "833f686f837f6feff00fd70c1d62007a7c88a7c68ed4958ae06c1cbeb394d59c",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "c28d5317f4b293db069ddc3ec5acd150b3932d3bbebde5c12632b5e6bbacb134",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal21/c28d5317f4b293db069ddc3ec5acd150b3932d3bbebde5c12632b5e6bbacb134.json",
+   "seconds": 0.145
+  },
+  "HomeThorn_Canal22": {
+   "name": "Canal22",
+   "slot": "Canal22/entry.1",
+   "revision": "12b6513336d3d6014c7b33c761dfaae8933640e6f4199486b749073352bbc623",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "68828a7a021fcdbd240629d95dcc4ebd7e74347f325f0e24b66c189a44eb656b",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal22/68828a7a021fcdbd240629d95dcc4ebd7e74347f325f0e24b66c189a44eb656b.json",
+   "seconds": 0.149
+  },
+  "HomeThorn_Canal23": {
+   "name": "Canal23",
+   "slot": "Canal23/entry.1",
+   "revision": "af69c4575f2776385a917ffbd09926a286c6a213c89229bf1700b6009f6ec318",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "4e9d8bee329db66a903cc644ee178b5b7c4019471967ea67991b83891fe6ac1a",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal23/4e9d8bee329db66a903cc644ee178b5b7c4019471967ea67991b83891fe6ac1a.json",
+   "seconds": 0.157
+  },
+  "HomeThorn_Canal24": {
+   "name": "Canal24",
+   "slot": "Canal24/entry.1",
+   "revision": "b53f20d9eea1a4564d84b4e019da8414d66bc262dc42735b608fe966b12f4ccf",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "1e2471fb9f27ccb5fcbcd7d4dcd90a3941ef73675c6c4289594e457f0e7e2edc",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal24/1e2471fb9f27ccb5fcbcd7d4dcd90a3941ef73675c6c4289594e457f0e7e2edc.json",
+   "seconds": 0.15
+  },
+  "HomeThorn_Canal25": {
+   "name": "Canal25",
+   "slot": "Canal25/entry.1",
+   "revision": "78ef50dfe399becbe7caaac98dfe3cd2bdc2f2995db1a5f552af4540086ee8cd",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "90f9fec4062e2c93bdeaaaef8cf8f18b5c1717980a593d047871041b841cdc30",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal25/90f9fec4062e2c93bdeaaaef8cf8f18b5c1717980a593d047871041b841cdc30.json",
+   "seconds": 0.173
+  },
+  "HomeThorn_Canal26": {
+   "name": "Canal26",
+   "slot": "Canal26/entry.1",
+   "revision": "215c461488eef17ca2fa102bfea0a7bf9462ba4583aa7e16932e816e09b71c64",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "145e2ef32c759cd6ef285f00bb11b09574f0fcb0e499bb012f840c56430aeafc",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal26/145e2ef32c759cd6ef285f00bb11b09574f0fcb0e499bb012f840c56430aeafc.json",
+   "seconds": 0.144
+  },
+  "HomeThorn_Canal27": {
+   "name": "Canal27",
+   "slot": "Canal27/entry.1",
+   "revision": "2e44702395857e994ad6254d462f7bfdc392777c9e5f952bb04a410d928fbf2a",
+   "stations": 7,
+   "lineCount": 1,
+   "key": "3032e718773dcdaad44c1980eae5144b527fcc5c0f67bb87ad4b3674ab3a0024",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal27/3032e718773dcdaad44c1980eae5144b527fcc5c0f67bb87ad4b3674ab3a0024.json",
+   "seconds": 0.422
+  },
+  "HomeThorn_Canal28": {
+   "name": "Canal28",
+   "slot": "Canal28/entry.1",
+   "revision": "07792a9f58fe3d3cf2878a749820d7d7d2816b01a1e7682c131640dcee8c9653",
+   "stations": 4,
+   "lineCount": 0,
+   "key": "33d692a9bf496059ce66851dfd242434ef8f8f82e66aabc2a05e56b5290ddcb5",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/HomeThorn_Canal28/33d692a9bf496059ce66851dfd242434ef8f8f82e66aabc2a05e56b5290ddcb5.json",
+   "seconds": 0.158
+  },
+  "QueenCabin": {
+   "name": "Queen chartroom",
+   "slot": "Saltrice Queen/entry.1",
+   "revision": "c4ce2572ec9fb40e2b3a90b61dbf59f584b6ddc94116f864cf10d879f583ed61",
+   "stations": 4,
+   "lineCount": 1,
+   "key": "f82432fd4325abe1db9b899d56d5015f3109da393f1240d2ab1b2171918fbe1c",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/QueenCabin/f82432fd4325abe1db9b899d56d5015f3109da393f1240d2ab1b2171918fbe1c.json",
+   "seconds": 0.115
+  },
+  "QueenHold": {
+   "name": "Queen bonded hold",
+   "slot": "Saltrice Queen/trap.1",
+   "revision": "d0ba70e21e00e5e115c8bf675e34b22d650543ef279a26a5c161b825cda92ee8",
+   "stations": 10,
+   "lineCount": 2,
+   "key": "f7aa408b4f143f2be1cc526012287587178e19f1dc03e22ed61b579beade7b5a",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/QueenHold/f7aa408b4f143f2be1cc526012287587178e19f1dc03e22ed61b579beade7b5a.json",
+   "seconds": 0.326
+  },
+  "PacketHold": {
+   "name": "Packet hold",
+   "slot": "Thorn packet/trap.1",
+   "revision": "719315e95ebff1a9194684200b36be3bb9dd78b7a0c3e76fe30041310d2a8871",
+   "stations": 13,
+   "lineCount": 2,
+   "key": "ef400d710d9f96877667365d93de016818cfd3e87112bf399ec5e87673cb1556",
+   "ok": true,
+   "status": "clear",
+   "issues": {
+    "collision": [],
+    "render": []
+   },
+   "report": "reports/PacketHold/ef400d710d9f96877667365d93de016818cfd3e87112bf399ec5e87673cb1556.json",
+   "seconds": 0.346
+  }
+ },
+ "tested": 48,
+ "clear": 48
+}

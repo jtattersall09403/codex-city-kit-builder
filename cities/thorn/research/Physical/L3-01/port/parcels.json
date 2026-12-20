@@ -1,0 +1,30 @@
+{
+ "plots": 45,
+ "roads": [
+  "Salt Way",
+  "Hearings",
+  "Keep Lane",
+  "Loom Row",
+  "Sluice",
+  "Saints",
+  "Field Walk",
+  "Old Ferry",
+  "Bund",
+  "Coldbrine"
+ ],
+ "gates": {
+  "West": 0,
+  "Inlet": 4,
+  "Quay": 6,
+  "Coldbrine": 10,
+  "Ferry": 8
+ },
+ "paddyGroups": 6,
+ "wallWetArea_m2": 18.106937570980048,
+ "waterSource": "0d6a13c93b933f89d57eb2d866e0b6ea954562765d80b9f30eafcfda46ba0e9f",
+ "pin": [
+  213176.3,
+  170762.2
+ ],
+ "scope": "XY only. No swept route, sea bed or vertical registration claim."
+}

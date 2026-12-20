@@ -1,0 +1,2349 @@
+{
+ "agent": {
+  "radius": 0.45714285714285713,
+  "step": 0.45714285714285713
+ },
+ "doors": {
+  "ThornPalace/entry.1": {
+   "shell": "HomeThorn_ThornPalace",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -52.0,
+    -58.197,
+    0.0,
+    0.0
+   ],
+   "transform": [
+    0.0,
+    -4.697000000000001,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -52.0,
+      -59.9813,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Vicecanons/entry.1": {
+   "shell": "HomeThorn_Vicecanons",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -63.303,
+    -64.99999999997603,
+    0.0,
+    1.5707963268
+   ],
+   "transform": [
+    0.0,
+    -4.697000000000001,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -61.053,
+      -65.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Riana/entry.1": {
+   "shell": "HomeThorn_Riana",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -40.197,
+    -57.999999999976026,
+    0.0,
+    -1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -4.697000000000001,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -42.447,
+      -58.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "SaintRoris/entry.1": {
+   "shell": "HomeThorn_SaintRoris",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -31.0,
+    -41.097,
+    0.0,
+    0.0
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -31.0,
+      -42.9977,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "ConclaveOne/entry.1": {
+   "shell": "HomeThorn_ConclaveOne",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -21.903,
+    -60.9999999999842,
+    0.0,
+    1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -19.653,
+      -61.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Nine/entry.1": {
+   "shell": "HomeThorn_Nine",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -85.0,
+    -61.097,
+    0.0,
+    0.0
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -85.0,
+      -62.9977,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "OldKeep/entry.1": {
+   "shell": "HomeThorn_OldKeep",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -97.0,
+    -62.097,
+    0.0,
+    0.0
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -97.0,
+      -64.347,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "WestForge/entry.1": {
+   "shell": "HomeThorn_WestForge",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -97.0,
+    -80.697,
+    0.0,
+    0.0
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -4.697000000000001,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -97.0,
+      -82.0156,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "TollClerk/entry.1": {
+   "shell": "HomeThorn_TollClerk",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -81.903,
+    -75.9999999999842,
+    0.0,
+    1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.1138,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -79.653,
+      -76.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": 0.0955
+    }
+   }
+  },
+  "ResinShop/entry.1": {
+   "shell": "HomeThorn_ResinShop",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -30.000000000031612,
+    -82.903,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -30.0,
+      -80.653,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "GuildGranary/entry.1": {
+   "shell": "HomeThorn_GuildGranary",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -29.49999998888241,
+    -92.903,
+    0.0,
+    3.14159265
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -29.5,
+      -90.653,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Cardruhn/entry.1": {
+   "shell": "HomeThorn_Cardruhn",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -56.00000000004794,
+    -90.303,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -4.697000000000001,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -56.0,
+      -88.053,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "TearFactors/entry.1": {
+   "shell": "HomeThorn_TearFactors",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -42.00000000004794,
+    -90.303,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -4.697000000000001,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -42.0,
+      -88.053,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Ulvarys/entry.1": {
+   "shell": "HomeThorn_Ulvarys",
+   "kind": "Leaf",
+   "exteriorPose": [
+    53.697,
+    -50.999999999976026,
+    0.0,
+    1.5707963268
+   ],
+   "transform": [
+    0.0,
+    -4.697000000000001,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      55.947,
+      -51.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "DockTavern/entry.1": {
+   "shell": "HomeThorn_DockTavern",
+   "kind": "Leaf",
+   "exteriorPose": [
+    52.697,
+    -87.99999999997603,
+    0.0,
+    1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -4.697000000000001,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      54.947,
+      -88.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "HideStore/entry.1": {
+   "shell": "HomeThorn_HideStore",
+   "kind": "Leaf",
+   "exteriorPose": [
+    51.097,
+    -66.9999999999842,
+    0.0,
+    1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      53.347,
+      -67.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "TwoLanterns/entry.1": {
+   "shell": "HomeThorn_TwoLanterns",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -83.5,
+    -113.097,
+    0.0,
+    0.0
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.1134,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -83.5,
+      -115.347,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": 0.0955
+    }
+   }
+  },
+  "Canal01/entry.1": {
+   "shell": "HomeThorn_Canal01",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -97.903,
+    -99.9999999999842,
+    0.0,
+    1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.1143,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -95.653,
+      -100.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": 0.0955
+    }
+   }
+  },
+  "Canal02/entry.1": {
+   "shell": "HomeThorn_Canal02",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -84.0000000000316,
+    -95.903,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -84.0,
+      -93.653,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal03/entry.1": {
+   "shell": "HomeThorn_Canal03",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -58.00000000003161,
+    -150.903,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -58.0,
+      -148.653,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal04/entry.1": {
+   "shell": "HomeThorn_Canal04",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -97.403,
+    -113.4999999999842,
+    0.0,
+    1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.1138,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -95.153,
+      -113.5,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": 0.0955
+    }
+   }
+  },
+  "Canal05/entry.1": {
+   "shell": "HomeThorn_Canal05",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -74.0,
+    -128.597,
+    0.0,
+    0.0
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -74.0,
+      -130.847,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal06/entry.1": {
+   "shell": "HomeThorn_Canal06",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -56.0,
+    -113.097,
+    0.0,
+    0.0
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.1142,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -56.0,
+      -115.347,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": 0.0955
+    }
+   }
+  },
+  "Canal07/entry.1": {
+   "shell": "HomeThorn_Canal07",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -69.403,
+    -107.9999999999842,
+    0.0,
+    1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.1134,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -67.153,
+      -108.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": 0.0955
+    }
+   }
+  },
+  "Canal08/entry.1": {
+   "shell": "HomeThorn_Canal08",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -88.0000000000316,
+    -122.403,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.1147,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -88.0,
+      -120.153,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": 0.0955
+    }
+   }
+  },
+  "Canal09/entry.1": {
+   "shell": "HomeThorn_Canal09",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -74.15000000003161,
+    -138.253,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -74.15,
+      -136.003,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal10/entry.1": {
+   "shell": "HomeThorn_Canal10",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -43.00000000003161,
+    -140.903,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -43.0,
+      -140.0501,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal11/entry.1": {
+   "shell": "HomeThorn_Canal11",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -86.0,
+    -145.097,
+    0.0,
+    0.0
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -86.0,
+      -147.347,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal12/entry.1": {
+   "shell": "HomeThorn_Canal12",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -101.0,
+    -146.097,
+    0.0,
+    0.0
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -101.0,
+      -147.9977,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal13/entry.1": {
+   "shell": "HomeThorn_Canal13",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -119.597,
+    -119.9999999999842,
+    0.0,
+    -1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -121.847,
+      -120.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal14/entry.1": {
+   "shell": "HomeThorn_Canal14",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -118.0000000000316,
+    -100.903,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -118.0,
+      -100.0501,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal15/entry.1": {
+   "shell": "HomeThorn_Canal15",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -115.5,
+    -78.097,
+    0.0,
+    0.0
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -115.5,
+      -80.347,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal16/entry.1": {
+   "shell": "HomeThorn_Canal16",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -139.0000000000316,
+    -115.903,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -139.0,
+      -113.653,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal17/entry.1": {
+   "shell": "HomeThorn_Canal17",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -106.0000000000316,
+    -153.903,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -106.0,
+      -151.653,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal18/entry.1": {
+   "shell": "HomeThorn_Canal18",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -116.903,
+    -150.9999999999842,
+    0.0,
+    1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -114.653,
+      -151.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal19/entry.1": {
+   "shell": "HomeThorn_Canal19",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -29.403,
+    -143.9999999999842,
+    0.0,
+    1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -27.153,
+      -144.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal20/entry.1": {
+   "shell": "HomeThorn_Canal20",
+   "kind": "Leaf",
+   "exteriorPose": [
+    47.99999999996839,
+    -97.403,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      48.0,
+      -95.153,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal21/entry.1": {
+   "shell": "HomeThorn_Canal21",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -5.0969999999999995,
+    -114.4999999999842,
+    0.0,
+    -1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.0285,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -7.347,
+      -114.5,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal22/entry.1": {
+   "shell": "HomeThorn_Canal22",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -20.500000000031612,
+    -138.903,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -20.5,
+      -136.653,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal23/entry.1": {
+   "shell": "HomeThorn_Canal23",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -5.0969999999999995,
+    -132.9999999999842,
+    0.0,
+    -1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -7.347,
+      -133.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal24/entry.1": {
+   "shell": "HomeThorn_Canal24",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -28.903,
+    -163.4999999999842,
+    0.0,
+    1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.0547,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -26.653,
+      -163.5,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal25/entry.1": {
+   "shell": "HomeThorn_Canal25",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -46.00000000003161,
+    -156.903,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -46.0,
+      -154.653,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal26/entry.1": {
+   "shell": "HomeThorn_Canal26",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -51.0,
+    -182.097,
+    0.0,
+    0.0
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -51.0,
+      -184.347,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal27/entry.1": {
+   "shell": "HomeThorn_Canal27",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -13.097,
+    -180.9999999999842,
+    0.0,
+    -1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.0287,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -15.347,
+      -181.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal28/entry.1": {
+   "shell": "HomeThorn_Canal28",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -73.0,
+    -196.097,
+    0.0,
+    0.0
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -73.0,
+      -196.9499,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Saltrice Queen/entry.1": {
+   "shell": "QueenCabin",
+   "kind": "Leaf",
+   "exteriorPose": [
+    88.602,
+    -49.365,
+    -0.1100000000000001,
+    0.0
+   ],
+   "transform": [
+    0,
+    -0.036,
+    0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.2023,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.1046,
+    "contacts": []
+   },
+   "arrivalGap": 1.096,
+   "arrivalRise": 0.03,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      88.602,
+      -51.615,
+      -0.11
+     ],
+     "missing": 0,
+     "floorError": 0.129
+    }
+   }
+  },
+  "Saltrice Queen/trap.1": {
+   "shell": "QueenHold",
+   "kind": "Hatch",
+   "exteriorPose": [
+    89.566,
+    -51.583,
+    -0.10299999999999998,
+    1.5707963267948966
+   ],
+   "transform": [
+    1.417,
+    -0.964,
+    2.107,
+    0
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.0038,
+    "contacts": [],
+    "sides": 3
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0289,
+    "contacts": []
+   },
+   "drop": 2.077,
+   "issues": [],
+   "collisionApproach": {
+    "side0": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      90.616,
+      -51.583,
+      -0.103
+     ],
+     "missing": 0,
+     "floorError": -0.0189
+    },
+    "side1": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      89.566,
+      -50.533,
+      -0.103
+     ],
+     "missing": 0,
+     "floorError": 0.122
+    },
+    "side2": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      88.516,
+      -51.583,
+      -0.103
+     ],
+     "missing": 0,
+     "floorError": -0.0189
+    },
+    "side3": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      89.566,
+      -52.633,
+      -0.103
+     ],
+     "missing": 0,
+     "floorError": 0.122
+    }
+   }
+  },
+  "Thorn packet/trap.1": {
+   "shell": "PacketHold",
+   "kind": "Hatch",
+   "exteriorPose": [
+    86.543,
+    -75.07,
+    -0.577,
+    1.5707963267948966
+   ],
+   "transform": [
+    1.93,
+    0,
+    2.133,
+    0
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.1853,
+    "contacts": [],
+    "sides": 1
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0294,
+    "contacts": []
+   },
+   "drop": 2.103,
+   "issues": [],
+   "collisionApproach": {
+    "side0": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      87.593,
+      -75.07,
+      -0.577
+     ],
+     "missing": 0,
+     "floorError": -0.015
+    },
+    "side1": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      86.543,
+      -74.02,
+      -0.577
+     ],
+     "missing": 0,
+     "floorError": 0.122
+    },
+    "side2": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      85.493,
+      -75.07,
+      -0.577
+     ],
+     "missing": 0,
+     "floorError": -0.015
+    },
+    "side3": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      86.543,
+      -76.12,
+      -0.577
+     ],
+     "missing": 0,
+     "floorError": 0.122
+    }
+   }
+  }
+ },
+ "scope": "Visible geometry only. Exterior sweep from 2.25 m to 0.62 m outside each leaf, one stand 0.62 m outside each gallery casement and 1.05 m beside each hatch. Interior sweep from the arrival or gallery station to 0.62 m inside the leaf. Excludes moving leaves, load links and game navigation. A separate exterior sweep uses the full collision stream with the same paths.",
+ "totals": {
+  "doors": 48,
+  "clear": 48,
+  "kinds": {
+   "Leaf": 46,
+   "Hatch": 2,
+   "Casement": 0
+  }
+ },
+ "collisionBlocked": []
+}

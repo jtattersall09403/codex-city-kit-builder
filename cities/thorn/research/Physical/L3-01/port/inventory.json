@@ -1,0 +1,1460 @@
+{
+ "triangles": [
+  6953460,
+  765485
+ ],
+ "placements": 1236,
+ "pieces": {
+  "TmPalaceLight": {
+   "occurrences": 50,
+   "users": [
+    "SaintRoris",
+    "ThornPalace"
+   ],
+   "hulls": 5,
+   "triangles": [
+    4660,
+    652
+   ]
+  },
+  "TmPalaceEntry": {
+   "occurrences": 2,
+   "users": [
+    "SaintRoris",
+    "ThornPalace"
+   ],
+   "hulls": 3,
+   "triangles": [
+    3036,
+    472
+   ]
+  },
+  "Leaf": {
+   "occurrences": 46,
+   "users": [
+    "Canal01",
+    "Canal02",
+    "Canal03",
+    "Canal04",
+    "Canal05",
+    "Canal06",
+    "Canal07",
+    "Canal08",
+    "Canal09",
+    "Canal10",
+    "Canal11",
+    "Canal12",
+    "Canal13",
+    "Canal14",
+    "Canal15",
+    "Canal16",
+    "Canal17",
+    "Canal18",
+    "Canal19",
+    "Canal20",
+    "Canal21",
+    "Canal22",
+    "Canal23",
+    "Canal24",
+    "Canal25",
+    "Canal26",
+    "Canal27",
+    "Canal28",
+    "Cardruhn",
+    "ConclaveOne",
+    "DockTavern",
+    "GuildGranary",
+    "HideStore",
+    "Nine",
+    "OldKeep",
+    "ResinShop",
+    "Riana",
+    "SaintRoris",
+    "Saltrice Queen",
+    "TearFactors",
+    "ThornPalace",
+    "TollClerk",
+    "TwoLanterns",
+    "Ulvarys",
+    "Vicecanons",
+    "WestForge"
+   ],
+   "hulls": 1,
+   "triangles": [
+    2536,
+    84
+   ]
+  },
+  "TmFold3Stop": {
+   "occurrences": 10,
+   "users": [
+    "Cardruhn",
+    "Riana",
+    "TearFactors",
+    "ThornPalace",
+    "Ulvarys"
+   ],
+   "hulls": 60,
+   "triangles": [
+    23863,
+    2008
+   ]
+  },
+  "TmWalk": {
+   "occurrences": 32,
+   "users": [
+    "Canal19",
+    "Canal25",
+    "Cardruhn",
+    "ConclaveOne",
+    "GuildGranary",
+    "Riana",
+    "SaintRoris",
+    "TearFactors",
+    "ThornPalace",
+    "Ulvarys"
+   ],
+   "hulls": 5,
+   "triangles": [
+    1927,
+    416
+   ]
+  },
+  "TmFold3Run": {
+   "occurrences": 9,
+   "users": [
+    "Cardruhn",
+    "Riana",
+    "TearFactors",
+    "ThornPalace",
+    "Ulvarys"
+   ],
+   "hulls": 12,
+   "triangles": [
+    15195,
+    352
+   ]
+  },
+  "TmPorch": {
+   "occurrences": 2,
+   "users": [
+    "SaintRoris",
+    "ThornPalace"
+   ],
+   "hulls": 6,
+   "triangles": [
+    1177,
+    392
+   ]
+  },
+  "TmImperialLight": {
+   "occurrences": 78,
+   "users": [
+    "Nine",
+    "OldKeep",
+    "TollClerk",
+    "Vicecanons"
+   ],
+   "hulls": 5,
+   "triangles": [
+    5340,
+    404
+   ]
+  },
+  "TmImperialEntry": {
+   "occurrences": 4,
+   "users": [
+    "Nine",
+    "OldKeep",
+    "TollClerk",
+    "Vicecanons"
+   ],
+   "hulls": 3,
+   "triangles": [
+    3982,
+    400
+   ]
+  },
+  "TmHip53": {
+   "occurrences": 1,
+   "users": [
+    "Vicecanons"
+   ],
+   "hulls": 32,
+   "triangles": [
+    75924,
+    168
+   ]
+  },
+  "TmDresLight": {
+   "occurrences": 166,
+   "users": [
+    "Canal19",
+    "Canal25",
+    "Cardruhn",
+    "ConclaveOne",
+    "GuildGranary",
+    "Riana",
+    "TearFactors",
+    "Ulvarys"
+   ],
+   "hulls": 5,
+   "triangles": [
+    4184,
+    652
+   ]
+  },
+  "TmDresEntry": {
+   "occurrences": 8,
+   "users": [
+    "Canal19",
+    "Canal25",
+    "Cardruhn",
+    "ConclaveOne",
+    "GuildGranary",
+    "Riana",
+    "TearFactors",
+    "Ulvarys"
+   ],
+   "hulls": 3,
+   "triangles": [
+    2667,
+    472
+   ]
+  },
+  "TmSanctum": {
+   "occurrences": 1,
+   "users": [
+    "SaintRoris"
+   ],
+   "hulls": 1,
+   "triangles": [
+    4541,
+    584
+   ]
+  },
+  "TmFold2Stop": {
+   "occurrences": 10,
+   "users": [
+    "Canal19",
+    "Canal25",
+    "ConclaveOne",
+    "GuildGranary",
+    "SaintRoris"
+   ],
+   "hulls": 40,
+   "triangles": [
+    16325,
+    1432
+   ]
+  },
+  "TmFold2Run": {
+   "occurrences": 5,
+   "users": [
+    "Canal19",
+    "Canal25",
+    "ConclaveOne",
+    "GuildGranary",
+    "SaintRoris"
+   ],
+   "hulls": 8,
+   "triangles": [
+    10077,
+    256
+   ]
+  },
+  "TmHip32": {
+   "occurrences": 3,
+   "users": [
+    "Nine",
+    "OldKeep",
+    "TollClerk"
+   ],
+   "hulls": 32,
+   "triangles": [
+    42163,
+    168
+   ]
+  },
+  "TmReedLight": {
+   "occurrences": 345,
+   "users": [
+    "Canal01",
+    "Canal02",
+    "Canal03",
+    "Canal04",
+    "Canal05",
+    "Canal06",
+    "Canal07",
+    "Canal08",
+    "Canal09",
+    "Canal10",
+    "Canal11",
+    "Canal12",
+    "Canal13",
+    "Canal14",
+    "Canal15",
+    "Canal16",
+    "Canal17",
+    "Canal18",
+    "Canal20",
+    "Canal21",
+    "Canal22",
+    "Canal23",
+    "Canal24",
+    "Canal26",
+    "Canal27",
+    "Canal28",
+    "DockTavern",
+    "HideStore",
+    "ResinShop",
+    "TwoLanterns",
+    "WestForge"
+   ],
+   "hulls": 5,
+   "triangles": [
+    4112,
+    616
+   ]
+  },
+  "TmReedEntry": {
+   "occurrences": 31,
+   "users": [
+    "Canal01",
+    "Canal02",
+    "Canal03",
+    "Canal04",
+    "Canal05",
+    "Canal06",
+    "Canal07",
+    "Canal08",
+    "Canal09",
+    "Canal10",
+    "Canal11",
+    "Canal12",
+    "Canal13",
+    "Canal14",
+    "Canal15",
+    "Canal16",
+    "Canal17",
+    "Canal18",
+    "Canal20",
+    "Canal21",
+    "Canal22",
+    "Canal23",
+    "Canal24",
+    "Canal26",
+    "Canal27",
+    "Canal28",
+    "DockTavern",
+    "HideStore",
+    "ResinShop",
+    "TwoLanterns",
+    "WestForge"
+   ],
+   "hulls": 3,
+   "triangles": [
+    3762,
+    424
+   ]
+  },
+  "TmSheaf3Stop": {
+   "occurrences": 4,
+   "users": [
+    "DockTavern",
+    "WestForge"
+   ],
+   "hulls": 10,
+   "triangles": [
+    16009,
+    624
+   ]
+  },
+  "TmSheaf3Run": {
+   "occurrences": 2,
+   "users": [
+    "DockTavern",
+    "WestForge"
+   ],
+   "hulls": 2,
+   "triangles": [
+    12610,
+    272
+   ]
+  },
+  "TmSheaf2Stop": {
+   "occurrences": 58,
+   "users": [
+    "Canal01",
+    "Canal02",
+    "Canal03",
+    "Canal04",
+    "Canal05",
+    "Canal06",
+    "Canal07",
+    "Canal08",
+    "Canal09",
+    "Canal10",
+    "Canal11",
+    "Canal12",
+    "Canal13",
+    "Canal14",
+    "Canal15",
+    "Canal16",
+    "Canal17",
+    "Canal18",
+    "Canal20",
+    "Canal21",
+    "Canal22",
+    "Canal23",
+    "Canal24",
+    "Canal26",
+    "Canal27",
+    "Canal28",
+    "HideStore",
+    "ResinShop",
+    "TwoLanterns"
+   ],
+   "hulls": 10,
+   "triangles": [
+    13923,
+    592
+   ]
+  },
+  "TmSheaf2Run": {
+   "occurrences": 29,
+   "users": [
+    "Canal01",
+    "Canal02",
+    "Canal03",
+    "Canal04",
+    "Canal05",
+    "Canal06",
+    "Canal07",
+    "Canal08",
+    "Canal09",
+    "Canal10",
+    "Canal11",
+    "Canal12",
+    "Canal13",
+    "Canal14",
+    "Canal15",
+    "Canal16",
+    "Canal17",
+    "Canal18",
+    "Canal20",
+    "Canal21",
+    "Canal22",
+    "Canal23",
+    "Canal24",
+    "Canal26",
+    "Canal27",
+    "Canal28",
+    "HideStore",
+    "ResinShop",
+    "TwoLanterns"
+   ],
+   "hulls": 2,
+   "triangles": [
+    10858,
+    240
+   ]
+  },
+  "TmDrying": {
+   "occurrences": 2,
+   "users": [
+    "GuildGranary",
+    "Ulvarys"
+   ],
+   "hulls": 15,
+   "triangles": [
+    5520,
+    728
+   ]
+  },
+  "TmHood": {
+   "occurrences": 2,
+   "users": [
+    "GuildGranary",
+    "Ulvarys"
+   ],
+   "hulls": 4,
+   "triangles": [
+    3714,
+    416
+   ]
+  },
+  "TmGrille": {
+   "occurrences": 4,
+   "users": [
+    "GuildGranary",
+    "Ulvarys"
+   ],
+   "hulls": 1,
+   "triangles": [
+    555,
+    204
+   ]
+  },
+  "PairLamp": {
+   "occurrences": 2,
+   "users": [
+    "TwoLanterns"
+   ],
+   "hulls": 0,
+   "triangles": [
+    1992,
+    344
+   ]
+  },
+  "CourtLight": {
+   "occurrences": 10,
+   "users": [
+    "Way lights"
+   ],
+   "hulls": 2,
+   "triangles": [
+    603,
+    236
+   ]
+  },
+  "ThreshWall": {
+   "occurrences": 7,
+   "users": [
+    "Hearing gate",
+    "Petition court"
+   ],
+   "hulls": 1,
+   "triangles": [
+    574,
+    180
+   ]
+  },
+  "KeepWall": {
+   "occurrences": 6,
+   "users": [
+    "Keep return"
+   ],
+   "hulls": 1,
+   "triangles": [
+    576,
+    180
+   ]
+  },
+  "OldNiche": {
+   "occurrences": 2,
+   "users": [
+    "First burning",
+    "Nine precinct"
+   ],
+   "hulls": 13,
+   "triangles": [
+    3685,
+    428
+   ]
+  },
+  "QuenchHood": {
+   "occurrences": 1,
+   "users": [
+    "WestForge"
+   ],
+   "hulls": 3,
+   "triangles": [
+    1488,
+    464
+   ]
+  },
+  "GrainPaving": {
+   "occurrences": 22,
+   "users": [
+    "Forge court",
+    "Hearing court",
+    "Weigh yard"
+   ],
+   "hulls": 1,
+   "triangles": [
+    1719,
+    20
+   ]
+  },
+  "HideRail": {
+   "occurrences": 2,
+   "users": [
+    "Hide quay"
+   ],
+   "hulls": 1,
+   "triangles": [
+    604,
+    240
+   ]
+  },
+  "Throat": {
+   "occurrences": 4,
+   "users": [
+    "Ferry",
+    "Inlet",
+    "Quay",
+    "West"
+   ],
+   "hulls": 7,
+   "triangles": [
+    25012,
+    2760
+   ]
+  },
+  "Curtain": {
+   "occurrences": 39,
+   "users": [
+    "Old wall"
+   ],
+   "hulls": 6,
+   "triangles": [
+    6118,
+    960
+   ]
+  },
+  "GrainCut1520": {
+   "occurrences": 1,
+   "users": [
+    "Old wall"
+   ],
+   "hulls": 2,
+   "triangles": [
+    856,
+    312
+   ]
+  },
+  "Belvedere": {
+   "occurrences": 2,
+   "users": [
+    "Old wall"
+   ],
+   "hulls": 3,
+   "triangles": [
+    63717,
+    7174
+   ]
+  },
+  "GrainCut2976": {
+   "occurrences": 1,
+   "users": [
+    "Old wall"
+   ],
+   "hulls": 2,
+   "triangles": [
+    882,
+    312
+   ]
+  },
+  "Bastion": {
+   "occurrences": 6,
+   "users": [
+    "Old wall"
+   ],
+   "hulls": 3,
+   "triangles": [
+    19277,
+    4236
+   ]
+  },
+  "GrainCut2797": {
+   "occurrences": 1,
+   "users": [
+    "Old wall"
+   ],
+   "hulls": 2,
+   "triangles": [
+    875,
+    312
+   ]
+  },
+  "GrainCut5920": {
+   "occurrences": 1,
+   "users": [
+    "Old wall"
+   ],
+   "hulls": 2,
+   "triangles": [
+    928,
+    312
+   ]
+  },
+  "GrainCut320": {
+   "occurrences": 1,
+   "users": [
+    "Old wall"
+   ],
+   "hulls": 2,
+   "triangles": [
+    911,
+    312
+   ]
+  },
+  "GrainCut2120": {
+   "occurrences": 1,
+   "users": [
+    "Old wall"
+   ],
+   "hulls": 2,
+   "triangles": [
+    864,
+    312
+   ]
+  },
+  "GrainCut6320": {
+   "occurrences": 1,
+   "users": [
+    "Old wall"
+   ],
+   "hulls": 2,
+   "triangles": [
+    924,
+    312
+   ]
+  },
+  "GrainCut4524": {
+   "occurrences": 1,
+   "users": [
+    "Old wall"
+   ],
+   "hulls": 2,
+   "triangles": [
+    902,
+    312
+   ]
+  },
+  "GrainCut5922": {
+   "occurrences": 1,
+   "users": [
+    "Old wall"
+   ],
+   "hulls": 2,
+   "triangles": [
+    927,
+    312
+   ]
+  },
+  "GrainCut2330": {
+   "occurrences": 1,
+   "users": [
+    "Old wall"
+   ],
+   "hulls": 2,
+   "triangles": [
+    870,
+    312
+   ]
+  },
+  "HighThroat": {
+   "occurrences": 1,
+   "users": [
+    "Coldbrine"
+   ],
+   "hulls": 7,
+   "triangles": [
+    24452,
+    2760
+   ]
+  },
+  "GrainCut5450": {
+   "occurrences": 1,
+   "users": [
+    "Old wall"
+   ],
+   "hulls": 2,
+   "triangles": [
+    920,
+    312
+   ]
+  },
+  "GrainCut6011": {
+   "occurrences": 1,
+   "users": [
+    "Old wall"
+   ],
+   "hulls": 2,
+   "triangles": [
+    925,
+    312
+   ]
+  },
+  "GrainCut920": {
+   "occurrences": 1,
+   "users": [
+    "Old wall"
+   ],
+   "hulls": 2,
+   "triangles": [
+    880,
+    312
+   ]
+  },
+  "Causeway": {
+   "occurrences": 12,
+   "users": [
+    "Grain bridge"
+   ],
+   "hulls": 11,
+   "triangles": [
+    4351,
+    564
+   ]
+  },
+  "GrainBent": {
+   "occurrences": 6,
+   "users": [
+    "Grain bridge"
+   ],
+   "hulls": 0,
+   "triangles": [
+    4828,
+    396
+   ]
+  },
+  "ThornCapstan": {
+   "occurrences": 1,
+   "users": [
+    "Thorn wharf"
+   ],
+   "hulls": 3,
+   "triangles": [
+    11990,
+    1064
+   ]
+  },
+  "ThornQuay": {
+   "occurrences": 13,
+   "users": [
+    "Thorn wharf"
+   ],
+   "hulls": 1,
+   "triangles": [
+    18859,
+    492
+   ]
+  },
+  "ThornShoreway": {
+   "occurrences": 2,
+   "users": [
+    "Thorn wharf"
+   ],
+   "hulls": 4,
+   "triangles": [
+    7519,
+    588
+   ]
+  },
+  "Walk": {
+   "occurrences": 16,
+   "users": [
+    "Thorn wharf"
+   ],
+   "hulls": 1,
+   "triangles": [
+    16760,
+    218
+   ]
+  },
+  "Coaster": {
+   "occurrences": 1,
+   "users": [
+    "Saltrice Queen"
+   ],
+   "hulls": 24,
+   "triangles": [
+    43732,
+    2820
+   ]
+  },
+  "Rig": {
+   "occurrences": 1,
+   "users": [
+    "Saltrice Queen"
+   ],
+   "hulls": 1,
+   "triangles": [
+    39198,
+    2288
+   ]
+  },
+  "HeadSpar": {
+   "occurrences": 1,
+   "users": [
+    "Saltrice Queen"
+   ],
+   "hulls": 0,
+   "triangles": [
+    10778,
+    798
+   ]
+  },
+  "Cabin": {
+   "occurrences": 1,
+   "users": [
+    "Saltrice Queen"
+   ],
+   "hulls": 10,
+   "triangles": [
+    8378,
+    3704
+   ]
+  },
+  "Hatch": {
+   "occurrences": 2,
+   "users": [
+    "Saltrice Queen",
+    "Thorn packet"
+   ],
+   "hulls": 1,
+   "triangles": [
+    3154,
+    688
+   ]
+  },
+  "ThornGangway": {
+   "occurrences": 1,
+   "users": [
+    "Saltrice Queen"
+   ],
+   "hulls": 14,
+   "triangles": [
+    2176,
+    572
+   ]
+  },
+  "Painter_5016_793_50": {
+   "occurrences": 1,
+   "users": [
+    "Thorn wharf"
+   ],
+   "hulls": 0,
+   "triangles": [
+    384,
+    30
+   ]
+  },
+  "Painter_5384_701_50": {
+   "occurrences": 1,
+   "users": [
+    "Thorn wharf"
+   ],
+   "hulls": 0,
+   "triangles": [
+    384,
+    30
+   ]
+  },
+  "Lighter": {
+   "occurrences": 1,
+   "users": [
+    "Thorn packet"
+   ],
+   "hulls": 24,
+   "triangles": [
+    43672,
+    2820
+   ]
+  },
+  "ThornRig": {
+   "occurrences": 1,
+   "users": [
+    "Thorn packet"
+   ],
+   "hulls": 1,
+   "triangles": [
+    39348,
+    2288
+   ]
+  },
+  "ThornBoardStrip": {
+   "occurrences": 1,
+   "users": [
+    "Thorn packet"
+   ],
+   "hulls": 8,
+   "triangles": [
+    336,
+    268
+   ]
+  },
+  "Painter_2117_234_50": {
+   "occurrences": 1,
+   "users": [
+    "Thorn wharf"
+   ],
+   "hulls": 0,
+   "triangles": [
+    288,
+    30
+   ]
+  },
+  "Painter_1885_325_50": {
+   "occurrences": 1,
+   "users": [
+    "Thorn wharf"
+   ],
+   "hulls": 0,
+   "triangles": [
+    240,
+    30
+   ]
+  },
+  "ThornDitch": {
+   "occurrences": 6,
+   "users": [
+    "Field1",
+    "Field2",
+    "Field3",
+    "Field4",
+    "Field5",
+    "Field6"
+   ],
+   "hulls": 1,
+   "triangles": [
+    132,
+    36
+   ]
+  },
+  "ThornBund": {
+   "occurrences": 12,
+   "users": [
+    "Field1",
+    "Field2",
+    "Field3",
+    "Field4",
+    "Field5",
+    "Field6"
+   ],
+   "hulls": 1,
+   "triangles": [
+    560,
+    140
+   ]
+  },
+  "ThornCrossBank": {
+   "occurrences": 18,
+   "users": [
+    "Field1",
+    "Field2",
+    "Field3",
+    "Field4",
+    "Field5",
+    "Field6"
+   ],
+   "hulls": 1,
+   "triangles": [
+    344,
+    92
+   ]
+  },
+  "ThornSluice": {
+   "occurrences": 6,
+   "users": [
+    "Field1",
+    "Field2",
+    "Field3",
+    "Field4",
+    "Field5",
+    "Field6"
+   ],
+   "hulls": 5,
+   "triangles": [
+    3498,
+    152
+   ]
+  },
+  "ThornSaltrice": {
+   "occurrences": 72,
+   "users": [
+    "Field1",
+    "Field2",
+    "Field3",
+    "Field4",
+    "Field5",
+    "Field6"
+   ],
+   "hulls": 0,
+   "triangles": [
+    1760,
+    504
+   ]
+  },
+  "ThornHist": {
+   "occurrences": 1,
+   "users": [
+    "Field Hist"
+   ],
+   "hulls": 21,
+   "triangles": [
+    12172,
+    6768
+   ]
+  },
+  "GrainSale": {
+   "occurrences": 4,
+   "users": [
+    "CardruhnStall",
+    "Relics",
+    "Saltrice",
+    "Speech"
+   ],
+   "hulls": 3,
+   "triangles": [
+    2521,
+    608
+   ]
+  },
+  "LaneW1S8": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 12,
+   "triangles": [
+    979,
+    299
+   ]
+  },
+  "LaneW2S8": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 45,
+   "triangles": [
+    3948,
+    1284
+   ]
+  },
+  "LaneW3S8": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 25,
+   "triangles": [
+    2173,
+    689
+   ]
+  },
+  "LaneW3S7": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 55,
+   "triangles": [
+    4889,
+    1590
+   ]
+  },
+  "LaneW4S7": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 40,
+   "triangles": [
+    3515,
+    1152
+   ]
+  },
+  "LaneW4S8": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 34,
+   "triangles": [
+    2872,
+    912
+   ]
+  },
+  "LaneW5S8": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 7,
+   "triangles": [
+    632,
+    198
+   ]
+  },
+  "LaneW3S6": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 74,
+   "triangles": [
+    6539,
+    2128
+   ]
+  },
+  "LaneW2S6": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 52,
+   "triangles": [
+    4172,
+    1332
+   ]
+  },
+  "LaneW3S5": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 72,
+   "triangles": [
+    6182,
+    1987
+   ]
+  },
+  "LaneW2S5": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 50,
+   "triangles": [
+    4244,
+    1364
+   ]
+  },
+  "LaneW1S5": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 24,
+   "triangles": [
+    2079,
+    667
+   ]
+  },
+  "LaneW1S4": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 66,
+   "triangles": [
+    5300,
+    1711
+   ]
+  },
+  "LaneW1S3": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 48,
+   "triangles": [
+    4238,
+    1371
+   ]
+  },
+  "LaneW3S4": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 74,
+   "triangles": [
+    6077,
+    1967
+   ]
+  },
+  "LaneW4S5": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 78,
+   "triangles": [
+    6729,
+    2132
+   ]
+  },
+  "LaneW5S4": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 45,
+   "triangles": [
+    3922,
+    1272
+   ]
+  },
+  "LaneW6S5": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 42,
+   "triangles": [
+    3753,
+    1233
+   ]
+  },
+  "LaneW6S6": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 46,
+   "triangles": [
+    4123,
+    1329
+   ]
+  },
+  "LaneW6S7": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 12,
+   "triangles": [
+    979,
+    299
+   ]
+  },
+  "LaneW6S4": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 28,
+   "triangles": [
+    2461,
+    788
+   ]
+  },
+  "LaneW4S4": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 73,
+   "triangles": [
+    6273,
+    2019
+   ]
+  },
+  "LaneW4S3": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 47,
+   "triangles": [
+    4050,
+    1279
+   ]
+  },
+  "LaneW2S4": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 45,
+   "triangles": [
+    4023,
+    1301
+   ]
+  },
+  "LaneW3S3": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 13,
+   "triangles": [
+    1102,
+    350
+   ]
+  },
+  "LaneW2S3": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 10,
+   "triangles": [
+    1071,
+    365
+   ]
+  },
+  "LaneW2S2": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 28,
+   "triangles": [
+    2237,
+    693
+   ]
+  },
+  "LaneW1S2": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 51,
+   "triangles": [
+    4262,
+    1395
+   ]
+  },
+  "LaneW1S1": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 18,
+   "triangles": [
+    1511,
+    471
+   ]
+  },
+  "LaneW1S6": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 45,
+   "triangles": [
+    3942,
+    1260
+   ]
+  },
+  "LaneW4S6": {
+   "occurrences": 1,
+   "users": [
+    "Street surfaces"
+   ],
+   "hulls": 0,
+   "triangles": [
+    68,
+    68
+   ]
+  },
+  "Land": {
+   "occurrences": 1,
+   "users": [
+    "Survey"
+   ],
+   "hulls": 564,
+   "triangles": [
+    29786,
+    29786
+   ]
+  }
+ }
+}
