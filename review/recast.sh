@@ -1,3 +1,5 @@
 set -eu
-d=../scratch/recast/Recast
-g++ -std=c++17 -O3 -I"$d"/Include src/reach.cpp "$d"/Source/*.cpp -o ../scratch/reach
+d="${RECAST:-../scratch/recast}"/Recast
+cache="${KIT_BINARY_CACHE:-../scratch}"
+mkdir -p "$cache"
+g++ -std=c++17 -O3 -I"$d"/Include src/reach.cpp "$d"/Source/*.cpp -o "$cache"/reach

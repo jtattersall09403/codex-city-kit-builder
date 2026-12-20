@@ -1,5 +1,8 @@
 """Fort Thornmoth. Test the complete watch berth against the measured bank."""
+from contextlib import chdir
 import os
+import runpy
+import subprocess
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -67,6 +70,33 @@ class TestWatchboat(TestCase):
                 if driver:
                     result = roomcheck.validate(tri,driver,4,marks,lines,'jetty')
                     self.assertTrue(result['ok'],(stream,result['issues']))
+            if driver:
+                self.check_city_grid(root,rc.resolve())
+
+    def check_city_grid(self,root,rc):
+        # The rig used to break traversal at precisely this grid origin,
+        # despite clear body sweeps and a connected high-resolution walk.
+        subprocess.run(['g++','-std=c++17','-O2','-I',rc/'Include',ROOT/'review/reach.cpp',
+                        *sorted((rc/'Source').glob('*.cpp')),'-o',root/'reach'],check=True)
+        (root/'Review').mkdir()
+        env = dict(KIT_BINARY_CACHE=str(root),REACH_DRY_MIN='-1.4',
+                   REACH_BOUNDS='-246 -12 -35 132 46 270')
+        with chdir(root), patch.dict(os.environ,env):
+            nav = runpy.run_path(str(ROOT/'review/navigate.py'))
+            for row in nav['city']['layout']:
+                row[1] -= 166
+                row[2] -= 66
+            path = (np.asarray(watchboat.PATH)+[-166,-66,0]).tolist()
+            for stream in ('render','collision'):
+                nav['run'](stream=='render',walks={'board':path},anchor='board')
+                turns = rk.read(root/f'Review/nav-{stream}.json')
+                legs = rk.read(root/f'Review/direct-{stream}.json')
+                self.assertEqual(len(turns),len(path))
+                self.assertEqual(len(legs),len(path)-1)
+                for key,turn in turns.items():
+                    self.assertTrue(turn['passable'],(stream,key,turn))
+                for key,leg in legs.items():
+                    self.assertTrue(leg['continuous'],(stream,key,leg))
 
 
 if __name__=='__main__':

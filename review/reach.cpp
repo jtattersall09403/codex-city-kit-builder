@@ -34,7 +34,15 @@ int main(int argc,char**argv){
  rcFilterWalkableLowHeightSpans(&ctx,height,hf);
  rcCompactHeightfield chf;
  if(!rcBuildCompactHeightfield(&ctx,height,climb,hf,chf))return 5;
- for(int i=0;i<chf.spanCount;i++)if(bmin[1]+chf.spans[i].y*ch<.21f)chf.areas[i]=RC_NULL_AREA;
+ // Default dry level belongs to Gideon's tidal datum. Other site frames
+ // must supply their own lower bound, including any exposed boat wells.
+ float dry=.21f;
+ if(const char* value=getenv("REACH_DRY_MIN")){
+  char*end=nullptr;
+  dry=strtof(value,&end);
+  if(end==value||*end||!std::isfinite(dry)||dry<bmin[1]||dry>=bmax[1])return 7;
+ }
+ for(int i=0;i<chf.spanCount;i++)if(bmin[1]+chf.spans[i].y*ch<dry)chf.areas[i]=RC_NULL_AREA;
  if(!rcErodeWalkableArea(&ctx,2,chf))return 6;
  for(int z=0;z<h;z++)for(int x=0;x<w;x++){
   rcCompactCell c=chf.cells[x+z*w];

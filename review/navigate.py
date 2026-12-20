@@ -128,7 +128,7 @@ def member(name,spec,specs):
  owned=lambda s:name.startswith(tuple(s.get('prefix',[])) or ('\0',)) or name in s.get('goals',[])
  if spec.get('prefix') or spec.get('goals'):return owned(spec)
  return not any(owned(s) for s in specs.values())
-def run(vis):
+def run(vis,*,walks=None,anchor=None):
  rows=grid(vis);n=len(rows);assert n>0
  v=metres(rows)
  to=np.zeros(rows[-1,0]+1,'i');to[rows[:,0]]=np.arange(n)
@@ -140,11 +140,16 @@ def run(vis):
  adj=csr_matrix((np.ones(len(p),'b'),(p,to[neighbours[p,q]])),shape=(n,n))
  public=csr_matrix((np.ones(valid.sum(),'b'),(p[valid],to[neighbours[p[valid],q[valid]]])),shape=(n,n))
  del p,q,to,neighbours,rows,valid,ring
- keys,points=zip(*targets())
+ if walks is None:
+  keys,points=zip(*targets())
+ else:
+  if not walks or any(len(line)<2 for line in walks.values()) or anchor not in walks:
+   raise ValueError('Expected named nonempty paths and an origin path')
+  keys,points=zip(*((f'{name} turn {i}',pt) for name,line in walks.items() for i,pt in enumerate(line)))
  assert len(set(keys))==len(keys)
  tree=cKDTree(v);dist,idx=tree.query(points)
  components,cl=connected_components(public,directed=True,connection='strong')
- specs=groups()
+ specs=groups() if walks is None else {'City':{'at':anchor+' turn 0'}}
  anchors={group:int(idx[keys.index(spec['at'])]) for group,spec in specs.items() if spec['at'] in keys}
  routes={}
  for group,root in anchors.items():
@@ -171,7 +176,7 @@ def run(vis):
    routes[name]=dict(group=group,passable=ok,error=round(float(d),3),aim=aim,distance=round(float(length),1),returnDistance=round(float(returning),1),path=v[path[::-5]].round(2).astype(float).round(2).tolist())
  tag='render' if vis else 'collision'
  import direct
- direct.run(site,tag,tree,v,public)
+ direct.run(site,tag,tree,v,public,walks=walks)
  uneven=[(k,r['distance'],r['returnDistance']) for k,r in routes.items() if abs(r['distance']-r['returnDistance'])>max(3.,.05*r['distance'])]
  print(tag,n,'dry spans',components,'islands',len(routes),'goals',[(k,r['error']) for k,r in routes.items() if not r['passable']],'uneven returns',uneven,flush=True)
  Path('Review/nav-'+tag+'.json').write_text(json.dumps(routes,separators=(',',':')))

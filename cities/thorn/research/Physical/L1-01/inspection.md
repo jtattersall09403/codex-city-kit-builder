@@ -1,0 +1,30 @@
+# Thorn from the south · concept inspection
+
+20 December 2026 · Physical L1-01 · single generated [south study](south.png) using [this prompt](prompt.txt) and [the supplied plan](source.png). The comparison uses the [control sheet](../../../reference.md), [cultural evidence](../../../evidence.md) and [Fort Thornmoth programme](../../../fort.md).
+
+**Use the roof hierarchy, the damp field edges and the change in materials across the old wall.** Keep the plan authoritative for land, road, witness positions and distances. The image shifts the Hist, compresses the headland, changes the tributaries and leaves parts of the crossing and toll route ambiguous. It supplies no proof of mesh fit, cultural provenance, interiors or playability.
+
+## Reading the comparison
+
+The guide covers 400 × 320 m at 5 px/m. A pin at east E, north N maps to guide pixel (5 × (E + 240), 5 × (80 − N)). For example, fort centre (370, 730), Hist (505, 890), palace (940, 667.5), market (935, 810) and bridge ends (1160, 780) to (1400, 780). The guide establishes the 40 m fort and 48 m span. The painting has perspective and no calibrated projection. Compare order, adjacency and silhouette here. Measure distances on the plan and built geometry.
+
+The twelve cells below partition **one** 1402 × 1122 px RGB original. Pixel origin is top left. Column boundaries are 0, 350, 701, 1051 and 1402. Row boundaries are 0, 374, 748 and 1122. Read objects that cross a boundary together. The names in this table are screen cells. The separate evidence register uses its own identifiers.
+
+| Cell | Visible evidence | Deviation or follow-up against the guide |
+| --- | --- | --- |
+| A1 | Wooded far shore above the inlet, fort rear wall, a short jetty, a sailing boat and the two rear red hips. | Keep the open inlet. A mast and large triangular sail dominate the watch landing. Use a low wherry and verify the central north postern at (−166, −46) from the water. |
+| B1 | Low inlet bank, a pale square tower, a line of red tile and light upper infill west of the palace. | The Imperial merchant row reads clearly. An independent square keep and the return wall of its precinct are hard to distinguish. Check the break between the old keep and town curtain from the west. |
+| C1 | Folded dark civic roof, paired ridge tips near the B1 seam, deep pointed amber entrance, broad stair and smaller roofs behind. | Retain the large and small gable relationship. The headland tapers into an extra high point. Keep the north gate at (−15.8, −30). Separate the two Conclave porches and expose a slender stepped foundation return at the palace. |
+| D1 | Narrow waterfront, timber upper floor and a large sailing hull moored on the seaward side. | Preserve the outer berth. The building and vessel appear close together. Check the clear quay lane and rear grain delivery from the east. The picture leaves hatch access uncertain. |
+| A2 | Four projecting fort corners across A1/A2, continuous south curtain, open yard, cart, curving road and broad rooted Hist. | The tree appears directly below the fort. Place it 27 m east and 32 m south of fort centre. The western road bend is clipped. Verify both opposed cart arches, west toll pivot and the route through the north postern to the watch landing independently. |
+| B2 | West arch with smoke below, small reed roofs, dark tiled hall, a low ochre canopy and an open market. | The forge appears outside the western wall. Place it inside the gate at (−108, −90). Keep the tree 31 m west and 8 m south of the gate. Market to palace runs 1 m east and 28.5 m north. Preserve that public approach past the canopy. |
+| C2 | Reed roofs beside dark folded gables, a curved town wall, pale bridgehead and open water beneath the deck into D2. | The paved surface, gutter grates and six separate bents cannot be resolved. Carry the basalt deck east from −8 to +40 at N −76, with six timber bents at 8 m spacing. Show the old Guild's tall window over the new loading door south of this line. |
+| D2 | Two outer berths across D1/D2, smaller boat south, drying frames, quay equipment, low waterfront buildings and water round the southern tip. | Keep the detached spit and gap at its tip. The bridge lands against the front row. Verify the path from both berths to the bridge, the side landing, the boatman's waiting space and the counting-house loading aisle. |
+| A3 | Wet rows, a worker, raised edges, wood sluice wheel and small cascades. | Retain the visible water level change. The southwest bay has disappeared under continuous fields. Clip beds to the surveyed shore and keep the field path dry. |
+| B3 | Pale winding road between bunds, grain stacks, eaves, walkers and a low roadside hut. | The road continues from B2, with a weakly marked southern gateway. Follow the authored bend through (−52.34, −134) and (−73, −155). Check the threshold and the rear access to each plot. |
+| C3 | Small fenced holdings, reed and timber dwellings and irrigation rows leading to a shallow stream at the upper seam. | The painter subdivides field beds into many strips. Retain the guide's six working groups, both southern watercourses and separate access to the houses. Inspect wattle, mud returns and the two discreet iron lamps close up. |
+| D3 | Low vegetated bank, small outlet and a broad stretch of open bay. | The southeastern islet in the guide is absent. Preserve its separation from shore and the narrow channels. Resolve the sluice discharge against the surveyed water height. |
+
+## What remains open
+
+The [South camera](../../../views.json) is the repeatable check for the built scene. Its eye is (−40, −350, 197) and its target is (−40, −93, 0). The generated composition follows approximate verbal framing. Use the registered plan for footprint comparison. Check the fort approach from West and the bridge understructure from water level. At an eye-height door beside a 1.83 m figure compare tile overlap and rake tips, lime against rough repair, visible wattle ties, pointed Barsaebic springing and a wall return at a working court. Indoor samples need their own lit views. These items stay open after the south study.

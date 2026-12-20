@@ -150,8 +150,8 @@ def _gate(f, kind):
     f.socket('passage',0,0,0)
 
 
-def _bar(f):
-    """Vertical raised arm. The 7.7 m pivot-to-fork span also records its shut pose."""
+def _bar(f,closed=False):
+    """The same arm rotates about the axle. Retain the two posts in both states."""
     b=f.box
     for s in (-1,1):
         y=s*3.85
@@ -159,11 +159,15 @@ def _bar(f):
         for x in (-.15,.15):
             b('oak',x,y,.968,.134,.316,1.266,.013,True)
             b('iron',x,y,1.479,.161,.333,.078,.007)
-        b('iron',0,y,1.112,.427,.262,.172,.019)
-    b('oak',0,-3.85,4.568,.151,.218,8.298,.013,True)
-    b('iron',0,-3.85,.65,.275,.374,.597,.016)
-    for i in range(9):
-        b('iron' if i%2==0 else 'madder',0,-3.85,1.331+i*.881,.171,.247,.102,.004)
+        b('iron',0,y,.921,.427,.262,.172,.019)
+    # The catch saddle top is 1.007. The dropped arm bears on that
+    # surface at z=1.116-.109 and projects 80 mm beyond its centre.
+    axes=((1,0,0),(0,0,1),(0,-1,0)) if closed else None
+    with f.at(0,-3.85,1.116,axes=axes):
+        b('oak',0,0,3.54,.151,.218,8.48,.013,True)
+        b('iron',0,0,-.466,.275,.374,.597,.016)
+        for i in range(9):
+            b('iron' if i%2==0 else 'madder',0,0,.215+i*.881,.171,.247,.102,.004)
     axle(f,'iron',-3.85,1.116,[(-.365,.112),(.365,.112)])
     for x in (-.364,.364):
         axle(f,'bronze',-3.85,1.116,[(x-.031,.139),(x+.031,.139)])
@@ -234,13 +238,13 @@ def _stone(f):
     f.socket('use',0,-1.23,0)
 
 
-def assemble(lib,put):
+def assemble(lib,put,*,closed=False):
     """Walls at ±20 m. South is continuous. Gate orientation faces out."""
     stock={'MothBay':_panel,'MothTower':_tower,'MothReeds':_pennant,
            'MothWatch':partial(_gate,kind='watch'),
            'MothEast':partial(_gate,kind='east'),
            'MothWater':partial(_gate,kind='water'),
-           'MothBar':_bar,'MothShrine':_shrine,'MothBench':_bench,'MothStone':_stone}
+           'MothBar':partial(_bar,closed=closed),'MothShrine':_shrine,'MothBench':_bench,'MothStone':_stone}
     # Each return from the 8 m postern block to the corner spans four 3.5 m bays.
     stock['MothReturn']=partial(_panel,span=3.5)
     for name,fn in stock.items():

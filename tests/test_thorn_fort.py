@@ -20,6 +20,26 @@ class Fort(unittest.TestCase):
         cls.lib,cls.rows = {},[]
         watchfort.assemble(cls.lib,lambda *r:cls.rows.append(r))
 
+    def test_toll_states(self):
+        # Check both actual arm poses, including the far fork and passage.
+        for closed in (False,True):
+            stock={}
+            watchfort.assemble(stock,lambda *row:None,closed=closed)
+            for cut in (0,1):
+                f=Fabric('MothBar',cut,profile='game')
+                stock['MothBar'](f)
+                arm=next(h for h in f.hulls if h[5]>8)
+                centre=np.asarray(arm[:3])
+                half=np.abs(np.asarray(arm[6:]).reshape(3,3))@np.asarray(arm[3:6])/2
+                lower,upper=centre-half,centre+half
+                if closed:
+                    self.assertAlmostEqual(lower[2],1.007)
+                    self.assertGreater(upper[1],3.85)
+                    self.assertLess(lower[1],-3.85)
+                else:
+                    self.assertLess(upper[1],-3.3)
+                    self.assertGreater(upper[2],8.8)
+
     def test_sockets(self):
         self.assertEqual(set(self.lib),{r[0] for r in self.rows})
         markers={}

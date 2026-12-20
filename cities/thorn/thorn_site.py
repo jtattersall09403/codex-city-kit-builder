@@ -116,7 +116,7 @@ def ground(f,land,field):
         # Fitted conservative ground rectangles for offline collision tests.
         # In game, LAND carries this surface. Omit these survey hulls on transfer.
         for j in range(max(-236,int(y)),min(56,int(Y))):
-            for row in sh.get_parts(poly.intersection(sh.box(-206,j,140,j+1))):
+            for row in sh.get_parts(poly.intersection(sh.box(-240,j,140,j+1))):
                 if row.area<.001:continue
                 a,b,A,B=row.bounds
                 rect=sh.box(a+.001,j+.001,A-.001,j+.999)
@@ -149,7 +149,7 @@ def assemble(plan,source,land):
         house.assemble(lib,local(b['id'],b['x'],b['y'],b['z'],b['a']),b['style'],b['w'],b['d'],b['levels'])
         if b['id'] in ('GuildGranary','Ulvarys'):
             house.warehouse(lib,local(b['id'],b['x'],b['y'],b['z'],b['a']),b['w'],b['d'],b['levels'])
-    import watchboat,watchfort,moth_house
+    import watchboat,watchfort,moth_house,moth_yard
     for b in plan['buildings']:
         if b.get('place')==plan['fort']['id']:
             moth_house.dress(lib,local(b['id'],b['x'],b['y'],b['z'],b['a']),b)
@@ -157,6 +157,7 @@ def assemble(plan,source,land):
     put=local(site['id'],site['x'],site['y'])
     watchfort.assemble(lib,put)
     watchboat.assemble(lib,put)
+    moth_yard.assemble(lib,put)
     import precinct
     precinct.dress(lib,place,local,plan)
     grainwall.curtain(lib,place,plan['curtain'],plan['gates'])
@@ -225,6 +226,9 @@ def main(task):
         import work,thorn_walks
         work.publish(ROOT)
         if not thorn_walks.check(ROOT):raise SystemExit('Inspect Review/thorn-walks.json')
+        import through,stock_count
+        write('Review/stock-count.json',stock_count.measure(ROOT))
+        if not through.measure(ROOT):raise SystemExit('Inspect Review/through.json')
 
 
 if __name__=='__main__':

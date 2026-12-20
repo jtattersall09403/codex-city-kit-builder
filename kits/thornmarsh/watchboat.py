@@ -52,8 +52,31 @@ def apron(f):
 def wherry(f):
     """A reefed spar, two thwarts and reed colours lashed to the existing mast."""
     from estuary import binding
-    portcraft.ferry(f,hood=False)
-    with f.at(-.309*portcraft.CRAFT['Wherry'][0],0,0):
+    from marshboats import dugout
+    length,beam,_ = portcraft.CRAFT['Wherry']
+    dugout(f,length,beam)
+    station,span = .309*length,.368*beam
+    # Mount both stays on the aft thwart pins. These run a metre higher
+    # at the head than the ferry's leads, clear of a standing crew at the
+    # gunwale even with 16-unit raster cells and two cells of erosion.
+    rise = 1.0
+    for side in (-1,1):
+        x = side*station
+        f.beam('oak',(x,-span,.32),(x,span,.32),.104,.117,.012)
+        f.box('drift',x,0,.366,.36,beam*.702,.093,.008)
+        for t in (-1,1):
+            f.beam('cedar',(x,t*span,.358),(x-.451*side,t*(span+.105),.202),.097,.086,.009)
+            f.turn('drift',x,t*span,[(.132,.061),(.528,.059),(.568,.084)],8)
+    f.beam('drift',(.318*length,.118,.49),(.318*length,beam*.641,.49),.096,rounds=8)
+    for side in (-1,1):
+        portcraft.cord(f,(-station,side*.024,4.51+rise),(station,side*span,.493),.038,.088)
+    with f.at(-station,0,0):
+        f.turn('drift',0,0,[(-.192,.081),(.37,.094),(4.59+rise,.061),(4.744+rise,.034)],8)
+        f.beam('oak',(-.314,-.098,1.103),(.31,-.089,3.73),.104,rounds=8)
+        binding(f,0,0,.462,.093,3)
+        binding(f,0,-.061,2.348,.122,4)
+        binding(f,0,0,4.381+rise,.069,3,seat=.046)
+    with f.at(-station,0,rise):
         for i,(z,length,drop) in enumerate(((4.664,1.517,.311),(4.301,1.073,.486))):
             binding(f,0,0,z-.052,.064 if i==0 else .070,2)
             # Shallow folds along the fly. The halyard and the two wattle

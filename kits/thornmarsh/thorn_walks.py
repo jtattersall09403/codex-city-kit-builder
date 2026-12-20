@@ -23,7 +23,7 @@ def lines(p,roads):
         add('river',[(0,0,0)]+list(watchboat.PATH))
         for key,u,v in [('shrine',-4,4.25),('workbench',6.4,-4.57),('stone',3.8,-4.57),
                         ('merchant',7.75,-4.62),('captain',6.15,4.75),('toll',-16.2,-4.45),
-                        ('release',-9,-6.5),('wait',-11,-6.5)]:
+                        ('drill',11.812,4.729),('release',-9,-6.5),('wait',-11,-6.5)]:
             add(key,[(u,0,0),(u,v,0)])
     for b in p['buildings']:
         d=b['d']*1.6-.103

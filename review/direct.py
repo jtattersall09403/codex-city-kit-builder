@@ -22,11 +22,16 @@ def paths(site):
   if 'boarding' in b:
    x,y,z=b['boarding'];y1={'coaster':-.51,'lighter':-17,'visiting twin canoe':16}[b['type']]
    yield b['name'],[x,y1,1.02],[x,y,z]
-def run(site,tag,tree,v,adj):
+def segments(walks):
+ for name,line in walks.items():
+  for i,(a,b) in enumerate(zip(line,line[1:]),1):
+   yield f'{name} / {i}',a,b
+
+def run(site,tag,tree,v,adj,*,walks=None):
  results={}
- for name,p,q in paths(site):
+ for name,p,q in (paths(site) if walks is None else segments(walks)):
   t=np.linspace(p,q,1+max(2,math.ceil(math.dist(p,q)/.19)))
-  t=t[(t[:,0]>-309)&(t[:,0]<288)&(t[:,1]>-341)&(t[:,1]<256)]
+  if walks is None:t=t[(t[:,0]>-309)&(t[:,0]<288)&(t[:,1]>-341)&(t[:,1]<256)]
   if len(t)<2:raise ValueError('off map '+name)
   nearest,ix=tree.query(t)
   # Restrict each graph to a 1.15 m band around this segment, including height.
