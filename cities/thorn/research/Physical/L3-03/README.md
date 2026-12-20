@@ -1,5 +1,9 @@
 # Combined town and fort checks · 20 December 2026
 
+The [second pass](court/through.json) moved the lamp clear of the offering bowl and added two shrine approaches. Both meshes now pass all **91 lines, 278 named points and 187 local segments**. Each sweep has 10,523 bearing stations. The [revised geometry](court/inventory.json) has 8,993,483 near and 1,013,979 distant triangles. The room schedules and the count of unique definitions are unchanged.
+
+## Baseline before the two shrine checks
+
 The tested exterior has 2,041 placements. The game-profile scene instances 8,992,183 near triangles and 1,013,571 far triangles. These are whole-survey totals before culling, including the review terrain. [Survey hashes](registration.json) bind the atlas, both binary streams, terrain, placement inputs and source files. The [grade](grade.json) uses the trial heights.
 
 | Test | Result | Scope |
