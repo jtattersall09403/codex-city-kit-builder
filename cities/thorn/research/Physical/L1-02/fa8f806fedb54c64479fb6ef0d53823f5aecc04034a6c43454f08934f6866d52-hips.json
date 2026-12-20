@@ -1,0 +1,1016 @@
+{
+ "scales": "fcc8b7c22852b44d81b7a04d88b56d25fceca73cdc9c9f11166a4b0675f51461",
+ "roofing": "2de6ced9d484ccb117b94358ad6423a0e23483b4ec10d4d8f93063a0d2730c93",
+ "generator": "dbd59d70c31cb37756720ae88524c147aad734d784f42874ff312db3252496ca",
+ "script": "6a59ba710b993be8b01d5129e09a6fa68588066d8615874598259b7990e43bb4",
+ "profile": "game",
+ "ambientRays": 4,
+ "stats": {
+  "TmHip32 / 1 / near": {
+   "triangles": 45631,
+   "placed": 1,
+   "culled": 0,
+   "atlas": "379e323928662c94d1ee78dcf4710b9fad185b6b69bbd4144bdbc5e9c067d384",
+   "mesh": "b640e403a96e7f2261da158d0e07d57ad7a669d21533bffd94b2bd4b79efe752",
+   "view": [
+    [
+     13.2,
+     -23,
+     3.7
+    ],
+    [
+     0,
+     0,
+     -1.66
+    ],
+    38
+   ],
+   "width": 512,
+   "height": 384,
+   "level": 0,
+   "grey": false,
+   "covered": 15632,
+   "reverse": 0,
+   "materials": {
+    "smoked": {
+     "pixels": 2226,
+     "colour": "f7ab1e09aea5d68723d5ee3bacd0d3a50f8f2e6c11c9f8b11a5f41100eac2786",
+     "normal": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+    },
+    "fired": {
+     "pixels": 11910,
+     "colour": "f185473a9694695076d16f9be8acbd7952be8190443e0a8bb632da31fc8e4640",
+     "normal": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+    },
+    "oak": {
+     "pixels": 1481,
+     "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    },
+    "endgrain": {
+     "pixels": 15,
+     "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+     "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+    }
+   },
+   "missing": [],
+   "opaque": true,
+   "ambientSamples": 4,
+   "frustumPaddingMetres": 10,
+   "renderer": "6c3bb1edabb2011f6da440ad83d8a547768ec490d450e188af910fb54926f9d5",
+   "meanRGB": [
+    142.383,
+    88.329,
+    64.224
+   ]
+  },
+  "TmHip32 / 2 / near": {
+   "triangles": 45631,
+   "placed": 1,
+   "culled": 0,
+   "atlas": "379e323928662c94d1ee78dcf4710b9fad185b6b69bbd4144bdbc5e9c067d384",
+   "mesh": "b640e403a96e7f2261da158d0e07d57ad7a669d21533bffd94b2bd4b79efe752",
+   "view": [
+    [
+     10,
+     -18,
+     11
+    ],
+    [
+     0,
+     0,
+     1.5
+    ],
+    38
+   ],
+   "width": 512,
+   "height": 384,
+   "level": 0,
+   "grey": false,
+   "covered": 29373,
+   "reverse": 0,
+   "materials": {
+    "smoked": {
+     "pixels": 4360,
+     "colour": "f7ab1e09aea5d68723d5ee3bacd0d3a50f8f2e6c11c9f8b11a5f41100eac2786",
+     "normal": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+    },
+    "fired": {
+     "pixels": 23229,
+     "colour": "f185473a9694695076d16f9be8acbd7952be8190443e0a8bb632da31fc8e4640",
+     "normal": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+    },
+    "oak": {
+     "pixels": 1770,
+     "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    },
+    "endgrain": {
+     "pixels": 14,
+     "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+     "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+    }
+   },
+   "missing": [],
+   "opaque": true,
+   "ambientSamples": 4,
+   "frustumPaddingMetres": 10,
+   "renderer": "6c3bb1edabb2011f6da440ad83d8a547768ec490d450e188af910fb54926f9d5",
+   "meanRGB": [
+    147.002,
+    91.035,
+    66.461
+   ]
+  },
+  "TmHip32 / 3 / near": {
+   "triangles": 45631,
+   "placed": 1,
+   "culled": 0,
+   "atlas": "379e323928662c94d1ee78dcf4710b9fad185b6b69bbd4144bdbc5e9c067d384",
+   "mesh": "b640e403a96e7f2261da158d0e07d57ad7a669d21533bffd94b2bd4b79efe752",
+   "view": [
+    [
+     -8,
+     12,
+     12
+    ],
+    [
+     0,
+     0,
+     1.5
+    ],
+    38
+   ],
+   "width": 512,
+   "height": 384,
+   "level": 0,
+   "grey": false,
+   "covered": 52487,
+   "reverse": 0,
+   "materials": {
+    "smoked": {
+     "pixels": 8305,
+     "colour": "f7ab1e09aea5d68723d5ee3bacd0d3a50f8f2e6c11c9f8b11a5f41100eac2786",
+     "normal": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+    },
+    "fired": {
+     "pixels": 42103,
+     "colour": "f185473a9694695076d16f9be8acbd7952be8190443e0a8bb632da31fc8e4640",
+     "normal": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+    },
+    "oak": {
+     "pixels": 2079,
+     "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    }
+   },
+   "missing": [],
+   "opaque": true,
+   "ambientSamples": 4,
+   "frustumPaddingMetres": 10,
+   "renderer": "6c3bb1edabb2011f6da440ad83d8a547768ec490d450e188af910fb54926f9d5",
+   "meanRGB": [
+    86.624,
+    56.303,
+    43.991
+   ]
+  },
+  "TmHip32 / 1 / near grey": {
+   "triangles": 45631,
+   "placed": 1,
+   "culled": 0,
+   "atlas": "379e323928662c94d1ee78dcf4710b9fad185b6b69bbd4144bdbc5e9c067d384",
+   "mesh": "b640e403a96e7f2261da158d0e07d57ad7a669d21533bffd94b2bd4b79efe752",
+   "view": [
+    [
+     13.2,
+     -23,
+     3.7
+    ],
+    [
+     0,
+     0,
+     -1.66
+    ],
+    38
+   ],
+   "width": 512,
+   "height": 384,
+   "level": 0,
+   "grey": true,
+   "covered": 15632,
+   "reverse": 0,
+   "materials": {},
+   "missing": [],
+   "opaque": true,
+   "ambientSamples": 4,
+   "frustumPaddingMetres": 10,
+   "renderer": "6c3bb1edabb2011f6da440ad83d8a547768ec490d450e188af910fb54926f9d5",
+   "meanRGB": [
+    199.111,
+    191.994,
+    182.565
+   ]
+  },
+  "TmHip32 / 2 / near grey": {
+   "triangles": 45631,
+   "placed": 1,
+   "culled": 0,
+   "atlas": "379e323928662c94d1ee78dcf4710b9fad185b6b69bbd4144bdbc5e9c067d384",
+   "mesh": "b640e403a96e7f2261da158d0e07d57ad7a669d21533bffd94b2bd4b79efe752",
+   "view": [
+    [
+     10,
+     -18,
+     11
+    ],
+    [
+     0,
+     0,
+     1.5
+    ],
+    38
+   ],
+   "width": 512,
+   "height": 384,
+   "level": 0,
+   "grey": true,
+   "covered": 29373,
+   "reverse": 0,
+   "materials": {},
+   "missing": [],
+   "opaque": true,
+   "ambientSamples": 4,
+   "frustumPaddingMetres": 10,
+   "renderer": "6c3bb1edabb2011f6da440ad83d8a547768ec490d450e188af910fb54926f9d5",
+   "meanRGB": [
+    204.249,
+    197.041,
+    187.498
+   ]
+  },
+  "TmHip32 / 3 / near grey": {
+   "triangles": 45631,
+   "placed": 1,
+   "culled": 0,
+   "atlas": "379e323928662c94d1ee78dcf4710b9fad185b6b69bbd4144bdbc5e9c067d384",
+   "mesh": "b640e403a96e7f2261da158d0e07d57ad7a669d21533bffd94b2bd4b79efe752",
+   "view": [
+    [
+     -8,
+     12,
+     12
+    ],
+    [
+     0,
+     0,
+     1.5
+    ],
+    38
+   ],
+   "width": 512,
+   "height": 384,
+   "level": 0,
+   "grey": true,
+   "covered": 52487,
+   "reverse": 0,
+   "materials": {},
+   "missing": [],
+   "opaque": true,
+   "ambientSamples": 4,
+   "frustumPaddingMetres": 10,
+   "renderer": "6c3bb1edabb2011f6da440ad83d8a547768ec490d450e188af910fb54926f9d5",
+   "meanRGB": [
+    120.265,
+    121.936,
+    123.904
+   ]
+  },
+  "TmHip32 / 1 / far": {
+   "triangles": 1742,
+   "placed": 1,
+   "culled": 0,
+   "atlas": "379e323928662c94d1ee78dcf4710b9fad185b6b69bbd4144bdbc5e9c067d384",
+   "mesh": "4532e6beb917559e44b8a1f7086eeb46f110886723bf613b74a55684c778c62f",
+   "view": [
+    [
+     13.2,
+     -23,
+     3.7
+    ],
+    [
+     0,
+     0,
+     -1.66
+    ],
+    38
+   ],
+   "width": 512,
+   "height": 384,
+   "level": 1,
+   "grey": false,
+   "covered": 15787,
+   "reverse": 0,
+   "materials": {
+    "fired": {
+     "pixels": 14214,
+     "colour": "f185473a9694695076d16f9be8acbd7952be8190443e0a8bb632da31fc8e4640",
+     "normal": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+    },
+    "oak": {
+     "pixels": 1555,
+     "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    },
+    "endgrain": {
+     "pixels": 18,
+     "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+     "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+    }
+   },
+   "missing": [],
+   "opaque": true,
+   "ambientSamples": 4,
+   "frustumPaddingMetres": 10,
+   "renderer": "6c3bb1edabb2011f6da440ad83d8a547768ec490d450e188af910fb54926f9d5",
+   "meanRGB": [
+    148.405,
+    91.249,
+    65.788
+   ]
+  },
+  "TmHip32 / 2 / far": {
+   "triangles": 1742,
+   "placed": 1,
+   "culled": 0,
+   "atlas": "379e323928662c94d1ee78dcf4710b9fad185b6b69bbd4144bdbc5e9c067d384",
+   "mesh": "4532e6beb917559e44b8a1f7086eeb46f110886723bf613b74a55684c778c62f",
+   "view": [
+    [
+     10,
+     -18,
+     11
+    ],
+    [
+     0,
+     0,
+     1.5
+    ],
+    38
+   ],
+   "width": 512,
+   "height": 384,
+   "level": 1,
+   "grey": false,
+   "covered": 29538,
+   "reverse": 0,
+   "materials": {
+    "fired": {
+     "pixels": 27193,
+     "colour": "f185473a9694695076d16f9be8acbd7952be8190443e0a8bb632da31fc8e4640",
+     "normal": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+    },
+    "oak": {
+     "pixels": 2326,
+     "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    },
+    "endgrain": {
+     "pixels": 19,
+     "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+     "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+    }
+   },
+   "missing": [],
+   "opaque": true,
+   "ambientSamples": 4,
+   "frustumPaddingMetres": 10,
+   "renderer": "6c3bb1edabb2011f6da440ad83d8a547768ec490d450e188af910fb54926f9d5",
+   "meanRGB": [
+    152.134,
+    93.485,
+    67.61
+   ]
+  },
+  "TmHip32 / 3 / far": {
+   "triangles": 1742,
+   "placed": 1,
+   "culled": 0,
+   "atlas": "379e323928662c94d1ee78dcf4710b9fad185b6b69bbd4144bdbc5e9c067d384",
+   "mesh": "4532e6beb917559e44b8a1f7086eeb46f110886723bf613b74a55684c778c62f",
+   "view": [
+    [
+     -8,
+     12,
+     12
+    ],
+    [
+     0,
+     0,
+     1.5
+    ],
+    38
+   ],
+   "width": 512,
+   "height": 384,
+   "level": 1,
+   "grey": false,
+   "covered": 52529,
+   "reverse": 0,
+   "materials": {
+    "fired": {
+     "pixels": 49167,
+     "colour": "f185473a9694695076d16f9be8acbd7952be8190443e0a8bb632da31fc8e4640",
+     "normal": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+    },
+    "oak": {
+     "pixels": 3361,
+     "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    },
+    "endgrain": {
+     "pixels": 1,
+     "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+     "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+    }
+   },
+   "missing": [],
+   "opaque": true,
+   "ambientSamples": 4,
+   "frustumPaddingMetres": 10,
+   "renderer": "6c3bb1edabb2011f6da440ad83d8a547768ec490d450e188af910fb54926f9d5",
+   "meanRGB": [
+    88.56,
+    57.225,
+    44.374
+   ]
+  },
+  "TmHip32 / 1 / former clay": {
+   "triangles": 168,
+   "placed": 1,
+   "culled": 0,
+   "atlas": "7e581241d7207dbdab2c8acf9a1c97964df7b141c2166b448d1be3325560cd0e",
+   "mesh": "29ce57d8cdd5f68c2454c80dedb4beeb005eb67a4e159bc4757ba78796a65481",
+   "view": [
+    [
+     13.2,
+     -23,
+     3.7
+    ],
+    [
+     0,
+     0,
+     -1.66
+    ],
+    38
+   ],
+   "width": 512,
+   "height": 384,
+   "level": 1,
+   "grey": false,
+   "covered": 15787,
+   "reverse": 0,
+   "materials": {
+    "clay": {
+     "pixels": 14214,
+     "colour": "173679deac95078ded778aff9b0e3247607c86d77d17f4a0c4e21f32b4a5526f",
+     "normal": "ef23f70976f98fbf25f2bb21bd28602eabcd1894537260e8acffee06c429a8a4"
+    },
+    "oak": {
+     "pixels": 1555,
+     "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    },
+    "endgrain": {
+     "pixels": 18,
+     "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+     "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+    }
+   },
+   "missing": [],
+   "opaque": true,
+   "ambientSamples": 4,
+   "frustumPaddingMetres": 10,
+   "renderer": "6c3bb1edabb2011f6da440ad83d8a547768ec490d450e188af910fb54926f9d5",
+   "meanRGB": [
+    160.371,
+    88.042,
+    53.464
+   ]
+  },
+  "TmHip32 / 2 / former clay": {
+   "triangles": 168,
+   "placed": 1,
+   "culled": 0,
+   "atlas": "7e581241d7207dbdab2c8acf9a1c97964df7b141c2166b448d1be3325560cd0e",
+   "mesh": "29ce57d8cdd5f68c2454c80dedb4beeb005eb67a4e159bc4757ba78796a65481",
+   "view": [
+    [
+     10,
+     -18,
+     11
+    ],
+    [
+     0,
+     0,
+     1.5
+    ],
+    38
+   ],
+   "width": 512,
+   "height": 384,
+   "level": 1,
+   "grey": false,
+   "covered": 29538,
+   "reverse": 0,
+   "materials": {
+    "clay": {
+     "pixels": 27165,
+     "colour": "173679deac95078ded778aff9b0e3247607c86d77d17f4a0c4e21f32b4a5526f",
+     "normal": "ef23f70976f98fbf25f2bb21bd28602eabcd1894537260e8acffee06c429a8a4"
+    },
+    "oak": {
+     "pixels": 2354,
+     "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    },
+    "endgrain": {
+     "pixels": 19,
+     "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+     "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+    }
+   },
+   "missing": [],
+   "opaque": true,
+   "ambientSamples": 4,
+   "frustumPaddingMetres": 10,
+   "renderer": "6c3bb1edabb2011f6da440ad83d8a547768ec490d450e188af910fb54926f9d5",
+   "meanRGB": [
+    163.871,
+    89.718,
+    54.44
+   ]
+  },
+  "TmHip32 / 3 / former clay": {
+   "triangles": 168,
+   "placed": 1,
+   "culled": 0,
+   "atlas": "7e581241d7207dbdab2c8acf9a1c97964df7b141c2166b448d1be3325560cd0e",
+   "mesh": "29ce57d8cdd5f68c2454c80dedb4beeb005eb67a4e159bc4757ba78796a65481",
+   "view": [
+    [
+     -8,
+     12,
+     12
+    ],
+    [
+     0,
+     0,
+     1.5
+    ],
+    38
+   ],
+   "width": 512,
+   "height": 384,
+   "level": 1,
+   "grey": false,
+   "covered": 52419,
+   "reverse": 0,
+   "materials": {
+    "clay": {
+     "pixels": 48941,
+     "colour": "173679deac95078ded778aff9b0e3247607c86d77d17f4a0c4e21f32b4a5526f",
+     "normal": "ef23f70976f98fbf25f2bb21bd28602eabcd1894537260e8acffee06c429a8a4"
+    },
+    "oak": {
+     "pixels": 3477,
+     "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    },
+    "endgrain": {
+     "pixels": 1,
+     "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+     "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+    }
+   },
+   "missing": [],
+   "opaque": true,
+   "ambientSamples": 4,
+   "frustumPaddingMetres": 10,
+   "renderer": "6c3bb1edabb2011f6da440ad83d8a547768ec490d450e188af910fb54926f9d5",
+   "meanRGB": [
+    98.08,
+    56.284,
+    36.417
+   ]
+  },
+  "TmHip53 / 1 / near": {
+   "triangles": 81233,
+   "placed": 1,
+   "culled": 0,
+   "atlas": "6734ddaa030c1ae147b193680a862cf7e82ce9f7937541b28c87c433de33d4e4",
+   "mesh": "2ee96df6fad3660fc6b3ccb11ba1ee44cfe0276ce280356b663205f7c14432be",
+   "view": [
+    [
+     16,
+     -30,
+     18
+    ],
+    [
+     0,
+     0,
+     2
+    ],
+    38
+   ],
+   "width": 512,
+   "height": 384,
+   "level": 0,
+   "grey": false,
+   "covered": 22861,
+   "reverse": 0,
+   "materials": {
+    "smoked": {
+     "pixels": 3503,
+     "colour": "f7ab1e09aea5d68723d5ee3bacd0d3a50f8f2e6c11c9f8b11a5f41100eac2786",
+     "normal": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+    },
+    "fired": {
+     "pixels": 18331,
+     "colour": "f185473a9694695076d16f9be8acbd7952be8190443e0a8bb632da31fc8e4640",
+     "normal": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+    },
+    "oak": {
+     "pixels": 1021,
+     "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    },
+    "endgrain": {
+     "pixels": 6,
+     "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+     "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+    }
+   },
+   "missing": [],
+   "opaque": true,
+   "ambientSamples": 4,
+   "frustumPaddingMetres": 10,
+   "renderer": "6c3bb1edabb2011f6da440ad83d8a547768ec490d450e188af910fb54926f9d5",
+   "meanRGB": [
+    148.548,
+    91.911,
+    67.195
+   ]
+  },
+  "TmHip53 / 2 / near": {
+   "triangles": 81233,
+   "placed": 1,
+   "culled": 0,
+   "atlas": "6734ddaa030c1ae147b193680a862cf7e82ce9f7937541b28c87c433de33d4e4",
+   "mesh": "2ee96df6fad3660fc6b3ccb11ba1ee44cfe0276ce280356b663205f7c14432be",
+   "view": [
+    [
+     -12,
+     21,
+     -7
+    ],
+    [
+     0,
+     0,
+     0.4
+    ],
+    38
+   ],
+   "width": 512,
+   "height": 384,
+   "level": 0,
+   "grey": false,
+   "covered": 38769,
+   "reverse": 0,
+   "materials": {
+    "smoked": {
+     "pixels": 23332,
+     "colour": "f7ab1e09aea5d68723d5ee3bacd0d3a50f8f2e6c11c9f8b11a5f41100eac2786",
+     "normal": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+    },
+    "fired": {
+     "pixels": 7650,
+     "colour": "f185473a9694695076d16f9be8acbd7952be8190443e0a8bb632da31fc8e4640",
+     "normal": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+    },
+    "oak": {
+     "pixels": 4753,
+     "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    },
+    "endgrain": {
+     "pixels": 143,
+     "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+     "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+    },
+    "cedar": {
+     "pixels": 2891,
+     "colour": "1b6c8ed9339abb9bc3a667dbcfb61e1147fbe6842942c578d034b528d27f627c",
+     "normal": "31fc7574c6967c521884a79de2eace4d001ab683029379c45662c0d05620b41c"
+    }
+   },
+   "missing": [],
+   "opaque": true,
+   "ambientSamples": 4,
+   "frustumPaddingMetres": 10,
+   "renderer": "6c3bb1edabb2011f6da440ad83d8a547768ec490d450e188af910fb54926f9d5",
+   "meanRGB": [
+    51.138,
+    34.428,
+    26.459
+   ]
+  },
+  "TmHip53 / 1 / near grey": {
+   "triangles": 81233,
+   "placed": 1,
+   "culled": 0,
+   "atlas": "6734ddaa030c1ae147b193680a862cf7e82ce9f7937541b28c87c433de33d4e4",
+   "mesh": "2ee96df6fad3660fc6b3ccb11ba1ee44cfe0276ce280356b663205f7c14432be",
+   "view": [
+    [
+     16,
+     -30,
+     18
+    ],
+    [
+     0,
+     0,
+     2
+    ],
+    38
+   ],
+   "width": 512,
+   "height": 384,
+   "level": 0,
+   "grey": true,
+   "covered": 22861,
+   "reverse": 0,
+   "materials": {},
+   "missing": [],
+   "opaque": true,
+   "ambientSamples": 4,
+   "frustumPaddingMetres": 10,
+   "renderer": "6c3bb1edabb2011f6da440ad83d8a547768ec490d450e188af910fb54926f9d5",
+   "meanRGB": [
+    205.207,
+    197.979,
+    188.389
+   ]
+  },
+  "TmHip53 / 2 / near grey": {
+   "triangles": 81233,
+   "placed": 1,
+   "culled": 0,
+   "atlas": "6734ddaa030c1ae147b193680a862cf7e82ce9f7937541b28c87c433de33d4e4",
+   "mesh": "2ee96df6fad3660fc6b3ccb11ba1ee44cfe0276ce280356b663205f7c14432be",
+   "view": [
+    [
+     -12,
+     21,
+     -7
+    ],
+    [
+     0,
+     0,
+     0.4
+    ],
+    38
+   ],
+   "width": 512,
+   "height": 384,
+   "level": 0,
+   "grey": true,
+   "covered": 38769,
+   "reverse": 0,
+   "materials": {},
+   "missing": [],
+   "opaque": true,
+   "ambientSamples": 4,
+   "frustumPaddingMetres": 10,
+   "renderer": "6c3bb1edabb2011f6da440ad83d8a547768ec490d450e188af910fb54926f9d5",
+   "meanRGB": [
+    83.626,
+    83.113,
+    82.671
+   ]
+  },
+  "TmHip53 / 1 / far": {
+   "triangles": 3132,
+   "placed": 1,
+   "culled": 0,
+   "atlas": "6734ddaa030c1ae147b193680a862cf7e82ce9f7937541b28c87c433de33d4e4",
+   "mesh": "d2ebd6a28112432319c464dba6e955fe806792c8d28e1de1f74c5dc01f915379",
+   "view": [
+    [
+     16,
+     -30,
+     18
+    ],
+    [
+     0,
+     0,
+     2
+    ],
+    38
+   ],
+   "width": 512,
+   "height": 384,
+   "level": 1,
+   "grey": false,
+   "covered": 22933,
+   "reverse": 0,
+   "materials": {
+    "fired": {
+     "pixels": 21647,
+     "colour": "f185473a9694695076d16f9be8acbd7952be8190443e0a8bb632da31fc8e4640",
+     "normal": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+    },
+    "oak": {
+     "pixels": 1280,
+     "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    },
+    "endgrain": {
+     "pixels": 6,
+     "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+     "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+    }
+   },
+   "missing": [],
+   "opaque": true,
+   "ambientSamples": 4,
+   "frustumPaddingMetres": 10,
+   "renderer": "6c3bb1edabb2011f6da440ad83d8a547768ec490d450e188af910fb54926f9d5",
+   "meanRGB": [
+    153.568,
+    94.193,
+    68.283
+   ]
+  },
+  "TmHip53 / 2 / far": {
+   "triangles": 3132,
+   "placed": 1,
+   "culled": 0,
+   "atlas": "6734ddaa030c1ae147b193680a862cf7e82ce9f7937541b28c87c433de33d4e4",
+   "mesh": "d2ebd6a28112432319c464dba6e955fe806792c8d28e1de1f74c5dc01f915379",
+   "view": [
+    [
+     -12,
+     21,
+     -7
+    ],
+    [
+     0,
+     0,
+     0.4
+    ],
+    38
+   ],
+   "width": 512,
+   "height": 384,
+   "level": 1,
+   "grey": false,
+   "covered": 38805,
+   "reverse": 0,
+   "materials": {
+    "fired": {
+     "pixels": 33425,
+     "colour": "f185473a9694695076d16f9be8acbd7952be8190443e0a8bb632da31fc8e4640",
+     "normal": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20"
+    },
+    "oak": {
+     "pixels": 5355,
+     "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    },
+    "endgrain": {
+     "pixels": 25,
+     "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+     "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+    }
+   },
+   "missing": [],
+   "opaque": true,
+   "ambientSamples": 4,
+   "frustumPaddingMetres": 10,
+   "renderer": "6c3bb1edabb2011f6da440ad83d8a547768ec490d450e188af910fb54926f9d5",
+   "meanRGB": [
+    61.696,
+    39.276,
+    29.434
+   ]
+  },
+  "TmHip53 / 1 / former clay": {
+   "triangles": 168,
+   "placed": 1,
+   "culled": 0,
+   "atlas": "0d976495478251af39332bd58b4275e90c70508766dd2f6878d4feb56c891d07",
+   "mesh": "18581587accbb30c155e934face9947cf28b3423de2d87dab255edd02900b49e",
+   "view": [
+    [
+     16,
+     -30,
+     18
+    ],
+    [
+     0,
+     0,
+     2
+    ],
+    38
+   ],
+   "width": 512,
+   "height": 384,
+   "level": 1,
+   "grey": false,
+   "covered": 22933,
+   "reverse": 0,
+   "materials": {
+    "clay": {
+     "pixels": 21634,
+     "colour": "173679deac95078ded778aff9b0e3247607c86d77d17f4a0c4e21f32b4a5526f",
+     "normal": "ef23f70976f98fbf25f2bb21bd28602eabcd1894537260e8acffee06c429a8a4"
+    },
+    "oak": {
+     "pixels": 1293,
+     "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    },
+    "endgrain": {
+     "pixels": 6,
+     "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+     "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+    }
+   },
+   "missing": [],
+   "opaque": true,
+   "ambientSamples": 4,
+   "frustumPaddingMetres": 10,
+   "renderer": "6c3bb1edabb2011f6da440ad83d8a547768ec490d450e188af910fb54926f9d5",
+   "meanRGB": [
+    167.412,
+    91.261,
+    55.156
+   ]
+  },
+  "TmHip53 / 2 / former clay": {
+   "triangles": 168,
+   "placed": 1,
+   "culled": 0,
+   "atlas": "0d976495478251af39332bd58b4275e90c70508766dd2f6878d4feb56c891d07",
+   "mesh": "18581587accbb30c155e934face9947cf28b3423de2d87dab255edd02900b49e",
+   "view": [
+    [
+     -12,
+     21,
+     -7
+    ],
+    [
+     0,
+     0,
+     0.4
+    ],
+    38
+   ],
+   "width": 512,
+   "height": 384,
+   "level": 1,
+   "grey": false,
+   "covered": 38790,
+   "reverse": 0,
+   "materials": {
+    "clay": {
+     "pixels": 33410,
+     "colour": "173679deac95078ded778aff9b0e3247607c86d77d17f4a0c4e21f32b4a5526f",
+     "normal": "ef23f70976f98fbf25f2bb21bd28602eabcd1894537260e8acffee06c429a8a4"
+    },
+    "oak": {
+     "pixels": 5355,
+     "colour": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "normal": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    },
+    "endgrain": {
+     "pixels": 25,
+     "colour": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+     "normal": "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+    }
+   },
+   "missing": [],
+   "opaque": true,
+   "ambientSamples": 4,
+   "frustumPaddingMetres": 10,
+   "renderer": "6c3bb1edabb2011f6da440ad83d8a547768ec490d450e188af910fb54926f9d5",
+   "meanRGB": [
+    70.006,
+    39.913,
+    25.318
+   ]
+  }
+ },
+ "sheet": "d839333ed720e9a3592b36b41644d9ce520b8264c3c6c56b009f691050e1d262"
+}

@@ -121,7 +121,45 @@
      "Review/Physical/L3-03/court/scale.json": "a0de8ff75c58e7ff63778e64e3c34da4f7abf91fd952f11cce8797d31d80e67e"
     }
    },
-   "reviewReceipt": "e26053d451539b7cd859b8b4a78f74f2988dd31d164f6490802f87012a409490"
+   "reviewReceipt": "e26053d451539b7cd859b8b4a78f74f2988dd31d164f6490802f87012a409490",
+   "replays": [
+    {
+     "scope": "9b9b0b954ba555a033200a1f08dfc8a27ded29478cb1b9adfa1c37d67b04bb3a",
+     "reviewer": "Codex • 20 December 2026",
+     "result": "Rechecked wall and roof profiles, both arches, garrison frontages and the bonded store against the cultural reference sheet. All building and room extents agree to the recorded millimetre. The arch crown is 37 mm higher near and 29 mm higher at distance while retaining the 2.444 m width and offering socket. The fired red roof, folded gallery and reed rake retain their reference forms. This preserves the scale and reference milestone only.",
+     "original": "e26053d451539b7cd859b8b4a78f74f2988dd31d164f6490802f87012a409490",
+     "inputs": {
+      "src/graincourt.py": "1f376447dbd1bf40e149a0afe90b28711d6ce716a0a42f98fdeca56100d9b89b",
+      "src/house.py": "dbd59d70c31cb37756720ae88524c147aad734d784f42874ff312db3252496ca",
+      "src/roofing.py": "2de6ced9d484ccb117b94358ad6423a0e23483b4ec10d4d8f93063a0d2730c93",
+      "src/thatching.py": "127c910993b2e9d3ffcfb29379b83fe0d07fef7fc65454318e5097d5abc3be68",
+      "src/thorn_rooms.py": "ecd6ce2433e7f16b9146c693d1655eb4c84175f4d6e18cb9f6f383fe138a4d0b"
+     },
+     "evidence": {
+      "Review/Physical/L1-02/bd217ea23e9cd7af1d819c4d6191c39ecd06c311137f9c37c9e836e7cdd14c15-before.json": "bd217ea23e9cd7af1d819c4d6191c39ecd06c311137f9c37c9e836e7cdd14c15",
+      "Review/Physical/L1-02/d280e96e95c85638ff077c27752434bc04ab61843b1a60dc1e72f03e3d7dc067-edges.json": "d280e96e95c85638ff077c27752434bc04ab61843b1a60dc1e72f03e3d7dc067",
+      "Review/Physical/L1-02/ae3f0876d320324eceaf7f0c89d4d66bd26444d77ef750a7b88eaf16dfbd4559-entrances.json": "ae3f0876d320324eceaf7f0c89d4d66bd26444d77ef750a7b88eaf16dfbd4559",
+      "Review/Physical/L1-02/299b5e8f4e23a26aed21e28254dd01f3b4c223614e91dff49a0619968ac2ffe0-envelope.json": "299b5e8f4e23a26aed21e28254dd01f3b4c223614e91dff49a0619968ac2ffe0",
+      "Review/Physical/L1-02/1662257c820fa179c33ab0a842ad802087f5585850125f0c72943d373428f98d-inventory.json": "1662257c820fa179c33ab0a842ad802087f5585850125f0c72943d373428f98d",
+      "Review/Physical/L1-02/0478c1e18e1c7b68f7d819daaec7dfcc6fcec5c03d95bc7fb8155e9e3fcfeeb4-joints.json": "0478c1e18e1c7b68f7d819daaec7dfcc6fcec5c03d95bc7fb8155e9e3fcfeeb4",
+      "Review/Physical/L1-02/544a89c337ded1eaf9114e95630116effaadea18d1323a26480cc98fdead12c0-locks.json": "544a89c337ded1eaf9114e95630116effaadea18d1323a26480cc98fdead12c0",
+      "Review/Physical/L1-02/732f218e598555ea1e91c04bd2f977921d4194c198f2427fcd5cc9b131ac4623-occupied.json": "732f218e598555ea1e91c04bd2f977921d4194c198f2427fcd5cc9b131ac4623",
+      "Review/Physical/L1-02/fd7d60ef8508a3d3aaf5f61e2e990cbe47455b895496554e203d9d659c8fa2b1-registration.json": "fd7d60ef8508a3d3aaf5f61e2e990cbe47455b895496554e203d9d659c8fa2b1",
+      "Review/Physical/L1-02/723cda3d39ae79fb3c505a7ae09e2a890ba252777406a74c39ad1a40f81888cc-scale.json": "723cda3d39ae79fb3c505a7ae09e2a890ba252777406a74c39ad1a40f81888cc",
+      "Review/Physical/L1-02/a11a8280177f05dc09a2ea8cbecaa6c8a1829fb3c13d2f9f9dd2d5e184094694-stock-count.json": "a11a8280177f05dc09a2ea8cbecaa6c8a1829fb3c13d2f9f9dd2d5e184094694",
+      "Review/Physical/L1-02/2cbf865df013d33224fe30b629020bc9957ac8708e6ae531df5e6daf5ad3ac4d-thorn-walks.json": "2cbf865df013d33224fe30b629020bc9957ac8708e6ae531df5e6daf5ad3ac4d",
+      "Review/Physical/L1-02/fd2ec35469bde0f958cd09f5bdd63aacce86ddf10e3201ab23183636df39718c-through.json": "fd2ec35469bde0f958cd09f5bdd63aacce86ddf10e3201ab23183636df39718c",
+      "Review/Physical/L1-02/d839333ed720e9a3592b36b41644d9ce520b8264c3c6c56b009f691050e1d262-hips.jpg": "d839333ed720e9a3592b36b41644d9ce520b8264c3c6c56b009f691050e1d262",
+      "Review/Physical/L1-02/fa8f806fedb54c64479fb6ef0d53823f5aecc04034a6c43454f08934f6866d52-hips.json": "fa8f806fedb54c64479fb6ef0d53823f5aecc04034a6c43454f08934f6866d52",
+      "Review/Physical/L1-02/d78bb87bcae564efee8fded73a081149ec50ee8b7c12e321bf0d2dcfbf82d5fe-hips.md": "d78bb87bcae564efee8fded73a081149ec50ee8b7c12e321bf0d2dcfbf82d5fe",
+      "Review/Physical/L1-02/bce4ccb38e5c6d60808ec40118a582d5371bce65bc0df8bb058721e88ac949e5-joints.md": "bce4ccb38e5c6d60808ec40118a582d5371bce65bc0df8bb058721e88ac949e5",
+      "Review/Physical/L1-02/8206866e6bd7a6813eab35c8444bf27848bc78bbc6767ff7e4c76f14063e27ff-garrison.jpg": "8206866e6bd7a6813eab35c8444bf27848bc78bbc6767ff7e4c76f14063e27ff",
+      "Review/Physical/L1-02/6721f95e706c34fe6db2430775a2d5fa014c76359d95b8276df168790975b56a-returns.jpg": "6721f95e706c34fe6db2430775a2d5fa014c76359d95b8276df168790975b56a",
+      "Review/Physical/L1-02/c78003f96a720c368a355d0adfc4dedd19da0d5bd2e40479fb053725007e545e-inside.jpg": "c78003f96a720c368a355d0adfc4dedd19da0d5bd2e40479fb053725007e545e",
+      "Review/Physical/L1-02/924ee399eca14e56037d131a3e2f7878909a45e94ced86e04829d1b6e8e49f9e-arches.jpg": "924ee399eca14e56037d131a3e2f7878909a45e94ced86e04829d1b6e8e49f9e"
+     }
+    }
+   ]
   },
   {
    "id": "L1-02",
@@ -129,7 +167,7 @@
    "title": "Prove five envelope variants and shared indoor stock",
    "area": "Profiles, joints and wear",
    "finding": "Exposed edges and bearing faces need separate treatment.",
-   "next": "Inspect the far TmWalk roof roll, seam at its intermediate bearing, old springer and corbels, interior returns and the far red hip shift. Measure every exposed joint.",
+   "next": "Trace both axial gable valleys against the packed parent and measure the bearing under the posts, tie ends and loading brackets. Inspect wear and contact in raking light, including the stone beds. See research/Physical/L1-02/joints.md.",
    "accept": "Edges retain their intended profiles, joints seat correctly and every exposed seam has a recorded check.",
    "status": "active",
    "requires": [
@@ -138,9 +176,31 @@
    "gates": [],
    "tested": true,
    "evidence": [
-    "Five shell cases, two high gable fits, tested 40 grid combinations, plus four garrison variants."
+    "Five shell cases, two high gable fits, tested 40 grid combinations, plus four garrison variants.",
+    "18 packed cases, 36,178,434 exterior wall and roof probes with zero misses. Near and distant room enclosure from 252 eyes each. The 86 comparative frames include 20 isolated hip controls. See research/Physical/L1-02/joints.md for remaining bearing and wear tests."
    ],
-   "links": []
+   "links": [
+    {
+     "label": "Gables and gallery",
+     "href": "L102returns.jpg"
+    },
+    {
+     "label": "Inside",
+     "href": "L102inside.jpg"
+    },
+    {
+     "label": "Old niches",
+     "href": "L102arches.jpg"
+    },
+    {
+     "label": "Fort houses",
+     "href": "L102garrison.jpg"
+    },
+    {
+     "label": "Red hip switch",
+     "href": "L102hips.jpg"
+    }
+   ]
   },
   {
    "id": "L1-03",
