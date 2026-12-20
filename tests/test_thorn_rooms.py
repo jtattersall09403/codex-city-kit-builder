@@ -66,6 +66,20 @@ class ThornRooms(unittest.TestCase):
         routes=rooms['ulvarys']['routes']
         self.assertEqual(routes['quiet'],routes['escape'][::-1])
 
+    def test_occupied_cargo_and_people(self):
+        from unittest.mock import patch
+        cargo = dict(reserve=[dict(use='bin',centre=[.4,1.,0],size=[.6,.4,.7])])
+        building = dict(checks={'trader access':[1,1,0]},
+                        reserves=[dict(role='trader access',position=[1,1,0,0],extent=[.92,.92,1.83]),
+                                  dict(role='lockbox',position=[2,1,0,0],extent=[.7,.4,.5])])
+        with patch.object(thorn_rooms.housing,'occupied') as verify:
+            thorn_rooms.occupied(Path('.'),{'ship':cargo,'shop':building})
+        cases=verify.call_args.args[1]
+        self.assertEqual(cases['ship']['checks'],{})
+        self.assertEqual(cases['ship']['reserves'][0]['position'],[.4,1.,0.,0.])
+        self.assertEqual([r['role'] for r in cases['shop']['reserves']],['lockbox'])
+        self.assertNotIn('checks',cargo)
+
     def test_bake_and_partial_build_isolation(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)

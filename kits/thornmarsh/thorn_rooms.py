@@ -114,7 +114,7 @@ class Cell(housing.Dwelling):
             check(self.levels==2 and self.d==3,self.name,'dock inn needs a separate loft and social bay')
             actor('purse-cutter',-X,.42)
             actor('trainee',-X+1.18,.42)
-            self.views['Loft']=[[X,.57,homestead.H+1.47],[X,-D+.82,homestead.H+1.10],20]
+            self.views['Guest']=[[X,.57,homestead.H+1.47],[X,-D+.82,homestead.H+1.10],20]
         if service=='vicecanons':
             actor('log handover',1.83,-1.31)
             actor('Vicecanon',1.83,-2.62, a=math.pi)
@@ -258,6 +258,50 @@ def bake_one(output,b,source,meta):
     return record
 
 
+def occupied(output,jobs):
+    """Include boat cargo claims in the same occupied Recast trial as buildings."""
+    cases = {}
+    for host,record in jobs.items():
+        slots = clearance.reservations(record)
+        objects = [row for row in slots if row['kind']=='object']
+        check(not any(row['role'] in record.get('checks',{}) for row in objects),
+              host,'station has an object role')
+        cases[host] = dict(record,reserves=objects,checks=record.get('checks',{}))
+    housing.occupied(output,cases)
+
+
+def entrances(output,atlas):
+    """Sweep visible doors, then repeat exterior approaches against collision."""
+    import door_pairs
+    jobs = read(output/'index.json')
+    exterior = read(atlas/'city.json')
+    for r in jobs.values():
+        entry = roomkit.exterior(exterior,r)
+        check(all(entry[key]==r[key] for key in ('slot','exteriorOrdinal','exteriorPose')),
+              r['name'],'stale exterior binding')
+    report = door_pairs.run(output,atlas)
+    # Keep all collision triangles, including long spans crossing the approach.
+    tri = roomcheck.geometry(atlas,exterior,'collision')
+    check(len(tri),'empty collision atlas')
+    lines = {r['slot']+'|'+side:path for r in jobs.values()
+             for side,path in door_pairs.outside(r['door'],r['exteriorPose']).items()}
+    probes = roomcheck.direct(tri,lines)
+    blocked=[]
+    for slot,row in report['doors'].items():
+        approaches = {k.split('|',1)[1]:v for k,v in probes.items() if k.startswith(slot+'|')}
+        limit = .24 if row['kind']=='Hatch' else door_pairs.STEP
+        row['collisionApproach'] = approaches
+        if not any(r['clear'] and r['floorError'] is not None
+                   and abs(r['floorError'])<=limit for r in approaches.values()):
+            blocked.append(slot)
+    report['collisionBlocked']=blocked
+    report['scope']+=' A separate exterior sweep uses the full collision stream with the same paths.'
+    roomcheck.save(output/'Review/entrances.json',report)
+    check(not blocked and report['totals']['clear']==len(jobs),
+          'blocked entrance, inspect Review/entrances.json',blocked)
+    return report
+
+
 def generate(buildings,root,*,only=None,walk=False,workers=1):
     root=Path(root).resolve()
     source,meta=read(root/'atlas/city.json'),read(root/'materials/index.json')
@@ -277,7 +321,6 @@ def generate(buildings,root,*,only=None,walk=False,workers=1):
             jobs={name:job.result() for name,job in tasks.items()}
     else:
         jobs={b['id']:bake_one(output,b,source,meta) for b in chosen}
-    houses = jobs.copy()
     if not only:
         if any(row[0]=='Hatch' for row in source['layout']):
             import thorn_water
@@ -295,7 +338,8 @@ def generate(buildings,root,*,only=None,walk=False,workers=1):
     if walk:
         report=roomcheck.run(output,output/'Review'/'roomcheck')
         check(report['clear']==len(jobs),'check room walks',output)
-        housing.occupied(output,houses)
+        occupied(output,jobs)
+        if not only:entrances(output,root/'atlas')
     if target.exists():
         backup=output.with_suffix('.old')
         target.rename(backup)

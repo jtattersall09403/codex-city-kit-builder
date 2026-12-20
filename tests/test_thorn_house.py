@@ -53,6 +53,23 @@ class Shells(unittest.TestCase):
             with self.assertRaises(ValueError):
                 plot(*args)
 
+    def test_covered_walk_collision(self):
+        # Both cuts and both porch variants must preserve the complete
+        # approach, including the local point that blocked Riana.
+        for style,key in [('dres','TmWalk'),('palace','TmPorch')]:
+            lib,_=plot(style)
+            for lod in (0,1):
+                f=Fabric(key,lod,profile='game')
+                lib[key](f)
+                clear=[]
+                for hull in f.hulls:
+                    centre=np.array(hull[:3])
+                    extent=abs(np.array(hull[6:]).reshape(3,3)) @ np.array(hull[3:6])*.5
+                    if abs(centre[0])-extent[0]<32/70:
+                        clear.append(centre[2]-extent[2])
+                self.assertTrue(clear)
+                self.assertGreater(min(clear),2.45)
+
     def test_game_cuts(self):
         """Generate every used prototype once in each cut, including rotated ends."""
         scales = json.loads((ROOT/'kits/materials/scales.json').read_text())

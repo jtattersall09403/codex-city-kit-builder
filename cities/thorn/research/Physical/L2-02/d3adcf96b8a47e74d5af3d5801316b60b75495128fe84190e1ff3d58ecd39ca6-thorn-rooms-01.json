@@ -1,0 +1,1255 @@
+{
+ "date": "2026-12-20",
+ "scope": "Local metres. Arrival round trips on strongly connected Recast compact spans, separate visible and collision streams. Swept actor disk above step height with sampled floor bearing. Excludes future objects, animation, runtime navigation and external links.",
+ "summary": {
+  "cells": 48,
+  "walks": 48,
+  "occupied": 45,
+  "reserveVolumes": 224,
+  "bearing": {
+   "as drawn": 178,
+   "fitted": 46
+  },
+  "enclosureRays": 3719168,
+  "stations": 290,
+  "triangles": [
+   2863975,
+   429512
+  ],
+  "collisionHulls": 4205
+ },
+ "agent": {
+  "radius": 0.45714285714285713,
+  "height": 1.8285714285714285,
+  "step": 0.45714285714285713,
+  "slopeDegrees": 45,
+  "cell": 0.05714285714285714,
+  "cellHeight": 0.02857142857142857
+ },
+ "method": "thorn_site.assemble at quay [64,-65]. All 1176 poses matched packed city.json. Room driver with --workers 3 --walk, KIT_PROFILE=game, OPENBLAS_NUM_THREADS=1. Recast 6dc1667f580357e8a2154c28b7867bea7e8ad3a7. 3 mm base clearance. Boats use reserve declarations, housing.occupied covers buildings only.",
+ "hashes": {
+  "atlas/city.json": "d6ba35d37d1201f1485ee4457e3f682345a96c0c5d2e69a4f6ac656777312570",
+  "atlas/city0.bin": "310b49a6047661f1f97e321147d018d2be5f279f3b6dddf3788fa90ee9528e69",
+  "atlas/city1.bin": "c43740e1e58f171d1d9e0440e2c9571e322fafbaa616553ea1a53652b4dbac29",
+  "plan.json": "32d0e13c4bc1a3909cb347426d5d5091ec4960e979b2a12184c99d4b18200775",
+  "holds.json": "b6b0c7dfea62ceb146aa95d2e7b75a7c759a20155c69596a856b9ef40d8ff348",
+  "scales.json": "fcc8b7c22852b44d81b7a04d88b56d25fceca73cdc9c9f11166a4b0675f51461"
+ },
+ "inputs": "Published plan has since moved the quay. Rebuild the exteriors and repeat pairing for the new site. Guest is an additional DockTavern camera tested separately.",
+ "ulvarys": {
+  "counts": {
+   "collision": {
+    "westPatrol": {
+     "guardSamples": 15,
+     "quiet": 0,
+     "exposed": 774
+    },
+    "eastPatrol": {
+     "guardSamples": 12,
+     "quiet": 0,
+     "exposed": 834
+    }
+   },
+   "render": {
+    "westPatrol": {
+     "guardSamples": 15,
+     "quiet": 0,
+     "exposed": 774
+    },
+    "eastPatrol": {
+     "guardSamples": 12,
+     "quiet": 0,
+     "exposed": 831
+    }
+   }
+  },
+  "scope": "Sight rays every 125 mm along quiet and exposed routes to both patrols at 125 mm steps. Eye heights 1.27 m and 1.62 m. No AI detection test."
+ },
+ "doorway": {
+  "original": {
+   "doors": 48,
+   "clear": 17,
+   "kinds": {
+    "Leaf": 46,
+    "Hatch": 2,
+    "Casement": 0
+   }
+  },
+  "followup": {
+   "doors": 48,
+   "clear": 47,
+   "kinds": {
+    "Leaf": 46,
+    "Hatch": 2,
+    "Casement": 0
+   }
+  },
+  "method": "The near filter excludes large terrain triangles whose centroids are distant. Including all Land triangles in the search resolves 30 apparent missing floors. Retest with regenerated terrain.",
+  "faults": {
+   "Canal09/entry.1": {
+    "shell": "HomeThorn_Canal09",
+    "kind": "Leaf",
+    "exteriorPose": [
+     -74.0000000000316,
+     -137.903,
+     0.0,
+     3.1415926536
+    ],
+    "transform": [
+     -4.440892098500626e-16,
+     -3.097,
+     0.0,
+     3.141592653589793
+    ],
+    "scale": null,
+    "exterior": {
+     "clear": false,
+     "floorError": -0.028,
+     "contacts": [
+      {
+       "segment": 0,
+       "distance": 0.38673,
+       "intrusion": 0.07041,
+       "height": 0.5341,
+       "station": 0.0,
+       "contact": [
+        -73.9993,
+        -135.2663,
+        0.5341
+       ],
+       "feet": [
+        -74.0,
+        -135.653,
+        0.0
+       ]
+      }
+     ],
+     "sides": null
+    },
+    "interior": {
+     "clear": true,
+     "floorError": -0.032,
+     "contacts": []
+    },
+    "arrivalGap": 1.069,
+    "arrivalRise": 0.032,
+    "facing": -1.0,
+    "issues": [
+     "exterior body"
+    ]
+   }
+  }
+ },
+ "open": [
+  "Repeat on final placements and terrain.",
+  "Per-cell close, distance and reference review.",
+  "Actual doors, furnishings, animating actors, pathing and quest scripts in game.",
+  "NIF readback and production cost checks."
+ ],
+ "cells": [
+  {
+   "shell": "HomeThorn_ThornPalace",
+   "slot": "ThornPalace/entry.1",
+   "revision": "3776aa509eee135d34971ce2a7d46fa9e05a08eabba1d552701f0704df56b21a",
+   "triangles": [
+    139059,
+    18692
+   ],
+   "collisionHulls": 185,
+   "enclosureRays": 98304,
+   "escaped": 0,
+   "reserves": 6,
+   "clearance": "clear",
+   "stations": 8,
+   "walkKey": "57c70269b333b718e59460d86c1bb72bd389a0928882a5c5cb15280578013bd7",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Vicecanons",
+   "slot": "Vicecanons/entry.1",
+   "revision": "44d78b11579ffc6f205726a31d120ad3cc278b7b37b2c64012812301559d1937",
+   "triangles": [
+    123715,
+    17780
+   ],
+   "collisionHulls": 190,
+   "enclosureRays": 98304,
+   "escaped": 0,
+   "reserves": 9,
+   "clearance": "clear",
+   "stations": 11,
+   "walkKey": "57215c6577814e94b1d0c5a0b0334f96f23572e2a7b6646a7394bbe4508ce5c7",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Riana",
+   "slot": "Riana/entry.1",
+   "revision": "963686c646aba091f01a0d4015ad42358e538e80f957701893723fc0f268f2ea",
+   "triangles": [
+    112027,
+    15644
+   ],
+   "collisionHulls": 145,
+   "enclosureRays": 98304,
+   "escaped": 0,
+   "reserves": 6,
+   "clearance": "clear",
+   "stations": 8,
+   "walkKey": "731c0cfeb55f89cb09ffc8d56e904d9045ba243ea73187b6fd6df15de96b7db9",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_SaintRoris",
+   "slot": "SaintRoris/entry.1",
+   "revision": "800ee00ba48d240b30662c7de860da98de174829d25526674d90fb899da78b7d",
+   "triangles": [
+    99129,
+    13416
+   ],
+   "collisionHulls": 125,
+   "enclosureRays": 98304,
+   "escaped": 0,
+   "reserves": 6,
+   "clearance": "clear",
+   "stations": 8,
+   "walkKey": "2a17ddf48ff9b2b259fc85a3fae5a68aa9c14e4c86c780db4e7cfc796c3a20c9",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_ConclaveOne",
+   "slot": "ConclaveOne/entry.1",
+   "revision": "5b4219ea7d00b266096377b0ab9e183ca5efc4c068ce4f8dd904dcf63591a364",
+   "triangles": [
+    100637,
+    13992
+   ],
+   "collisionHulls": 129,
+   "enclosureRays": 98304,
+   "escaped": 0,
+   "reserves": 7,
+   "clearance": "clear",
+   "stations": 9,
+   "walkKey": "867109538ee3647cb99bdadc9cbfdf78728d2c6a0a150137a1d96d614904af18",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Nine",
+   "slot": "Nine/entry.1",
+   "revision": "6a473d9b25316a8e2f426730e42df947fde7d5d0e910cf5788e8501c8b2ed5e2",
+   "triangles": [
+    31106,
+    4768
+   ],
+   "collisionHulls": 51,
+   "enclosureRays": 65536,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 4,
+   "walkKey": "304b5195e30e6b669d8ad7a4a147c75a6ed6d2a6a33935e9af2656d557e40f9d",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_OldKeep",
+   "slot": "OldKeep/entry.1",
+   "revision": "4bc4efd9bdd4af1ec38c5e3b280baf8d231cad8d5ed039e94a8c149da12df384",
+   "triangles": [
+    76679,
+    11256
+   ],
+   "collisionHulls": 125,
+   "enclosureRays": 98304,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 7,
+   "walkKey": "fbe765bb5046b472efc90ce684fe078bb78eb87bcba43efe40801a5ec21d02d5",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_WestForge",
+   "slot": "WestForge/entry.1",
+   "revision": "f92a36f49abcc29cd123b2f42dd4444626967de71b4f63d86afb76f9b9f48c52",
+   "triangles": [
+    44167,
+    6188
+   ],
+   "collisionHulls": 65,
+   "enclosureRays": 65536,
+   "escaped": 0,
+   "reserves": 5,
+   "clearance": "clear",
+   "stations": 5,
+   "walkKey": "e15d0e5539a5c2f66075b8690cd58123ec63aa34c39034ec27e3797b9d576a14",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_TollClerk",
+   "slot": "TollClerk/entry.1",
+   "revision": "5bf8f9ec8c83af320965fe5dac81be165921f9a7705657fbf5105d0bedbc7b20",
+   "triangles": [
+    83045,
+    11832
+   ],
+   "collisionHulls": 129,
+   "enclosureRays": 98304,
+   "escaped": 0,
+   "reserves": 7,
+   "clearance": "clear",
+   "stations": 9,
+   "walkKey": "4e32601d717f9c716c0d4f3c42a6c513ec08a053fd1710dfe95ab23bc6423e57",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_ResinShop",
+   "slot": "ResinShop/entry.1",
+   "revision": "d76c93ee539e1b127f4d95a41bfeafb4348bd7e3cec56dd26a64ca683f358a63",
+   "triangles": [
+    35624,
+    5304
+   ],
+   "collisionHulls": 55,
+   "enclosureRays": 65536,
+   "escaped": 0,
+   "reserves": 5,
+   "clearance": "clear",
+   "stations": 5,
+   "walkKey": "03634f61c954e1117862e2ab935794ce900889b3da6021e4afdd7e7017938827",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_GuildGranary",
+   "slot": "GuildGranary/entry.1",
+   "revision": "ea78fee835aad4b50f7c5e992c14aa8327dc3e5ba68ad0ab2ccdb71ba5a5b321",
+   "triangles": [
+    94270,
+    13416
+   ],
+   "collisionHulls": 125,
+   "enclosureRays": 98304,
+   "escaped": 0,
+   "reserves": 6,
+   "clearance": "clear",
+   "stations": 8,
+   "walkKey": "59d1310104e351487268f33bfd9382a54ac961570ff2f65a4602f951487b4eaf",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Cardruhn",
+   "slot": "Cardruhn/entry.1",
+   "revision": "6735a8d085c029a8123da5bf290aeb343d032a0cbad8c99a0b9403c29377ea86",
+   "triangles": [
+    118082,
+    16220
+   ],
+   "collisionHulls": 149,
+   "enclosureRays": 98304,
+   "escaped": 0,
+   "reserves": 7,
+   "clearance": "clear",
+   "stations": 9,
+   "walkKey": "5036291340b6216c3ab7955a3db706d36684787520cd4663a329d3a1c7c9efec",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_TearFactors",
+   "slot": "TearFactors/entry.1",
+   "revision": "57720185cf5508414465b4243d23a5f7e96b0b9bd548946430ebb4fd622e4e28",
+   "triangles": [
+    118986,
+    16220
+   ],
+   "collisionHulls": 149,
+   "enclosureRays": 98304,
+   "escaped": 0,
+   "reserves": 7,
+   "clearance": "clear",
+   "stations": 9,
+   "walkKey": "bec97150634d96cdb79db062b62b854e0d77ae8845d063b8978f1e5b8701a65d",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Ulvarys",
+   "slot": "Ulvarys/entry.1",
+   "revision": "5c76a1713487d81da505aa119ff77cdbb8138456bf2eae2ffe25627e3e119ff2",
+   "triangles": [
+    163201,
+    22144
+   ],
+   "collisionHulls": 195,
+   "enclosureRays": 131072,
+   "escaped": 0,
+   "reserves": 11,
+   "clearance": "clear",
+   "stations": 14,
+   "walkKey": "fe400add38ccac135d1d7ed689d8e9735f35bebd83fb247ad35ee3738f3dfb81",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_DockTavern",
+   "slot": "DockTavern/entry.1",
+   "revision": "a068abb0804d22b6d3a4b3bc44dd258eae3c0ae616a4504246a2b9e1e12a02a4",
+   "triangles": [
+    96250,
+    14060
+   ],
+   "collisionHulls": 150,
+   "enclosureRays": 98304,
+   "escaped": 0,
+   "reserves": 9,
+   "clearance": "clear",
+   "stations": 11,
+   "walkKey": "f615d601d5d3ba4d19b9d284b3a7ecc83e3c1d00d5d49643d6270ca27ab6fa85",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_HideStore",
+   "slot": "HideStore/entry.1",
+   "revision": "ec7120c3c424be9ed3b059455b6e9a0084e777393cfea37fba3d27f79c898c49",
+   "triangles": [
+    29900,
+    4728
+   ],
+   "collisionHulls": 51,
+   "enclosureRays": 65536,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 4,
+   "walkKey": "5a48c0ae4012c219b726d8550b03f83c02a107a9da74e3191dcbfc8adbe71cca",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_TwoLanterns",
+   "slot": "TwoLanterns/entry.1",
+   "revision": "356a714485f9e2a278473d332e648a2729ca51423368d0f80dfb566375b2fcdf",
+   "triangles": [
+    29813,
+    4728
+   ],
+   "collisionHulls": 51,
+   "enclosureRays": 65536,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 4,
+   "walkKey": "b85f2fc3029de80d79562138e16c5b0058638f54271c404b6aabcfd3d2c136b7",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal01",
+   "slot": "Canal01/entry.1",
+   "revision": "fec9408b8b95e16a22153055fc96f5edb71944c33b94deaf214edd48fa0303ab",
+   "triangles": [
+    76503,
+    11464
+   ],
+   "collisionHulls": 125,
+   "enclosureRays": 98304,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 7,
+   "walkKey": "1e433c876491478416f0fadc5a5adf289c620198055b8f056f3372c99e77d9a9",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal02",
+   "slot": "Canal02/entry.1",
+   "revision": "75024792f2f8f0df964416f225dbf7cdda026ab3567334073003f60c7ae7a628",
+   "triangles": [
+    29440,
+    4728
+   ],
+   "collisionHulls": 51,
+   "enclosureRays": 65536,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 4,
+   "walkKey": "25b9b2016762be9d1b603dcac5ee89c8499372d6aeddf3e6e225692cfc1ea49e",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal03",
+   "slot": "Canal03/entry.1",
+   "revision": "786d4cc3a08ae10f4aff3783398a1aadaa62ca6cf9d6a110c735e3a68c309cd3",
+   "triangles": [
+    29889,
+    4728
+   ],
+   "collisionHulls": 51,
+   "enclosureRays": 65536,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 4,
+   "walkKey": "d53635a2a81395dcc1c3a19be88f70ce26e34d8bccf431443c2079a391bed210",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal04",
+   "slot": "Canal04/entry.1",
+   "revision": "4cf6131435689c0b3b529dd672706cb1482a3d359395c61a7b34ad4ba6c7721a",
+   "triangles": [
+    29852,
+    4728
+   ],
+   "collisionHulls": 51,
+   "enclosureRays": 65536,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 4,
+   "walkKey": "5ae88ad26ed45d8a5ba4ae1edb589b014479a8d2e7edd085bf99cfd19b75e5a0",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal05",
+   "slot": "Canal05/entry.1",
+   "revision": "1504108806207cb7acd9891cf111af972ad0b47fa1bea5dc712cfd6ec0975e11",
+   "triangles": [
+    75442,
+    11464
+   ],
+   "collisionHulls": 125,
+   "enclosureRays": 98304,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 7,
+   "walkKey": "76ffc21955f5d3ce8ddd26cab2e0cc36627445790ff672ee9a9c01144a764408",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal06",
+   "slot": "Canal06/entry.1",
+   "revision": "8f50bcb3c836fea504f3e7c3ffefb5198406c8aa28fd244068d794ad08cf7c86",
+   "triangles": [
+    31058,
+    4728
+   ],
+   "collisionHulls": 51,
+   "enclosureRays": 65536,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 4,
+   "walkKey": "e91965f3c5d08d30ae8403da4d02a838fdd61264d6366c6404f5ecd1f766e7f0",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal07",
+   "slot": "Canal07/entry.1",
+   "revision": "9f7ea5d6bbed87f4939d04a1cce2e3ef205482fe05ca836e885d19eba27e5d2a",
+   "triangles": [
+    30317,
+    4728
+   ],
+   "collisionHulls": 51,
+   "enclosureRays": 65536,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 4,
+   "walkKey": "9ff9684fbba78ac185c1b0e8d9a8cc0e85274c70afc4d3ae79c5989b1dd0ab05",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal08",
+   "slot": "Canal08/entry.1",
+   "revision": "7fbbe31d24b9ef09e8980bb11335408e1bc13609b370718dd5e1c649d6b052af",
+   "triangles": [
+    29545,
+    4728
+   ],
+   "collisionHulls": 51,
+   "enclosureRays": 65536,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 4,
+   "walkKey": "7cf92fcdee38fcca95b9128b62da8786329f189e0183083069077934b14c4b7c",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal09",
+   "slot": "Canal09/entry.1",
+   "revision": "7a5cf6801ad9bb487dc4f1b29b82de721cc20e7ee6b97330d1bfc2ef9da916b2",
+   "triangles": [
+    29579,
+    4728
+   ],
+   "collisionHulls": 51,
+   "enclosureRays": 65536,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 4,
+   "walkKey": "0cbb0b304a8800348f71ab75403d3cdcf9eee6924e47ad3f45ab872e4f81df0d",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal10",
+   "slot": "Canal10/entry.1",
+   "revision": "1026ca20b8681760b71604177f00fda3330f547ad9dc0677ea8b9437b1df3043",
+   "triangles": [
+    76255,
+    11464
+   ],
+   "collisionHulls": 125,
+   "enclosureRays": 98304,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 7,
+   "walkKey": "ca9f0a8d08cf275fd11a2e2caa4adaec92e2286fb388220d7c4c00427616162d",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal11",
+   "slot": "Canal11/entry.1",
+   "revision": "77eace0f7bebf578061534547192865b2df428cb14171941cf60958fd535b7c3",
+   "triangles": [
+    30105,
+    4728
+   ],
+   "collisionHulls": 51,
+   "enclosureRays": 65536,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 4,
+   "walkKey": "d72028c81c7a1d9174794958ea30dddc11e0088d439aa83ec31a3779c8bc9ae1",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal12",
+   "slot": "Canal12/entry.1",
+   "revision": "a5a0c8ccb4b62f7c327e1cf3b7753760794758b1c2bb7e1f6a41c4ad646793fa",
+   "triangles": [
+    76246,
+    11464
+   ],
+   "collisionHulls": 125,
+   "enclosureRays": 98304,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 7,
+   "walkKey": "002ad332d01eebac472e62c62ee41849b45eb3f5207de3190ad645d8e1fb54b7",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal13",
+   "slot": "Canal13/entry.1",
+   "revision": "ace0b69c1cb5a7017cef3e9366b13c7f31f78e9fab7e0fcaf87fb1690d9a3d70",
+   "triangles": [
+    29883,
+    4728
+   ],
+   "collisionHulls": 51,
+   "enclosureRays": 65536,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 4,
+   "walkKey": "3d1d3cad4b6550a12f62d2ba8ba81fc67fba1868018335e974fcfe562266d3c8",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal14",
+   "slot": "Canal14/entry.1",
+   "revision": "5839264710612ac500b4673bec3462194785f454c93b2d003bb0e31fd4b0d110",
+   "triangles": [
+    29852,
+    4728
+   ],
+   "collisionHulls": 51,
+   "enclosureRays": 65536,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 4,
+   "walkKey": "3441d1ad941ebea03c0b9d0db7d78e2cea0b1a06e278c5c558117af33d8849c7",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal15",
+   "slot": "Canal15/entry.1",
+   "revision": "2cf3c8b0cebfbaadbb577da2b8da21e34bc92f9b29a6566566b8da144fe9b825",
+   "triangles": [
+    30144,
+    4728
+   ],
+   "collisionHulls": 51,
+   "enclosureRays": 65536,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 4,
+   "walkKey": "4a662f6a01592f3787ae04fc98ffac5f94eb960dd0b771b8382698d46a30bbe4",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal16",
+   "slot": "Canal16/entry.1",
+   "revision": "47aed9a67fe737c112529b4adea880b7b85f52e7f956560d62d52daf2b5b8adc",
+   "triangles": [
+    30760,
+    4728
+   ],
+   "collisionHulls": 51,
+   "enclosureRays": 65536,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 4,
+   "walkKey": "692a38bd758023505041aef7b7d3dd3c3f5fe56bc05120f2a3fb3bbcedb8e436",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal17",
+   "slot": "Canal17/entry.1",
+   "revision": "f613b3a051013525476e23b32dfe6f0165ba1a7d9648836578a4a5480ad118a8",
+   "triangles": [
+    30459,
+    4728
+   ],
+   "collisionHulls": 51,
+   "enclosureRays": 65536,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 4,
+   "walkKey": "8f77a3a5d39dac2c94b08926d7a1e8f8323de05652b1897b00dba86241cf630f",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal18",
+   "slot": "Canal18/entry.1",
+   "revision": "3fc2825fc144c23f4a53a0d7e8b624df117eba89a7e037c5a9e13e12439a22b7",
+   "triangles": [
+    29149,
+    4728
+   ],
+   "collisionHulls": 51,
+   "enclosureRays": 65536,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 4,
+   "walkKey": "ce0ac63a794fbd70cc585240810258527941055ea31a601e9b15736a7434c01b",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal19",
+   "slot": "Canal19/entry.1",
+   "revision": "df2b30a258a39171fd0b616a87907ab944b217b21af4722aaa34b87f56a6b493",
+   "triangles": [
+    93672,
+    13416
+   ],
+   "collisionHulls": 125,
+   "enclosureRays": 98304,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 7,
+   "walkKey": "11a527bd23162be0ee29e5f009d37b0a13736559922f799e0aa3f196e8151555",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal20",
+   "slot": "Canal20/entry.1",
+   "revision": "4c4a536d50b2bc57fcbca4cdfd1f8272217b5ad23953d2e8f9a1f680340ee6ae",
+   "triangles": [
+    30301,
+    4728
+   ],
+   "collisionHulls": 51,
+   "enclosureRays": 65536,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 4,
+   "walkKey": "03ef58f7dd9b6dbea69d5dffae336f036bd4db99d79ae38f9e130331765f45ec",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal21",
+   "slot": "Canal21/entry.1",
+   "revision": "66ed01ac29b859ea596a6e58638d5517dc7b3064afe9e393dd06f24acdf17d56",
+   "triangles": [
+    29703,
+    4728
+   ],
+   "collisionHulls": 51,
+   "enclosureRays": 65536,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 4,
+   "walkKey": "acd21a592c370e795ad25b08c75b603f37fb7ded74c0422cc52000750819564a",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal22",
+   "slot": "Canal22/entry.1",
+   "revision": "b0de84023b71f61942e5b4686e45113a395ea206548009c0474aef820ccc550c",
+   "triangles": [
+    29404,
+    4728
+   ],
+   "collisionHulls": 51,
+   "enclosureRays": 65536,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 4,
+   "walkKey": "8e61d9c5a62b2f3248ef5a4783a8815fd8505191de24898de057f9156c5e92a8",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal23",
+   "slot": "Canal23/entry.1",
+   "revision": "621f332966eb04c3aa1d927865f9a97400286c6d88f1970b06f704af3783bb9f",
+   "triangles": [
+    31377,
+    4728
+   ],
+   "collisionHulls": 51,
+   "enclosureRays": 65536,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 4,
+   "walkKey": "5363a23cca742a31c61b520fdbf40e0d88cc0f22ed867b87291ad4260a888fd3",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal24",
+   "slot": "Canal24/entry.1",
+   "revision": "61d6ed1cc0e36f15c9e4488f51c21238e8ceda69e12f3ebf2cb1f98a28e47a59",
+   "triangles": [
+    29587,
+    4728
+   ],
+   "collisionHulls": 51,
+   "enclosureRays": 65536,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 4,
+   "walkKey": "97d4925e5849d4e7ecb869ec029a80d2084226d6aaccbdccf478b081a076cebd",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal25",
+   "slot": "Canal25/entry.1",
+   "revision": "81b8cbb8b1f9bb9cfe2580b5c844e0956963be208969153c40ed76b17cf65785",
+   "triangles": [
+    42014,
+    5848
+   ],
+   "collisionHulls": 51,
+   "enclosureRays": 65536,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 4,
+   "walkKey": "0a215b77cc87bc5c4ec41fbc4ddfa6a8aef7ca5e4d8a221e6379fecba6a1199d",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal26",
+   "slot": "Canal26/entry.1",
+   "revision": "f59faa3349cd60d208574f2319dfc8e66831d0e32a13a1eec4b793dd6cde88ba",
+   "triangles": [
+    29842,
+    4728
+   ],
+   "collisionHulls": 51,
+   "enclosureRays": 65536,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 4,
+   "walkKey": "a2ab137bc54b85751f09d79e927aac52ebfd4a4bb3f6d152380befeabd803ca1",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal27",
+   "slot": "Canal27/entry.1",
+   "revision": "c6c308a4e318181867d848ee28225a488e720f5e3e71638b609c7ce7a0fd97a9",
+   "triangles": [
+    76911,
+    11464
+   ],
+   "collisionHulls": 125,
+   "enclosureRays": 98304,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 7,
+   "walkKey": "2d5d56de3b8dc9b501c58684dcd119511e7e51edf911a760b353b28637cd84ff",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "HomeThorn_Canal28",
+   "slot": "Canal28/entry.1",
+   "revision": "80e0da73cd19e8a7d0c4083d7af81075ce4077b2d4ff3dde2234f5e3c8e9e483",
+   "triangles": [
+    29412,
+    4728
+   ],
+   "collisionHulls": 51,
+   "enclosureRays": 65536,
+   "escaped": 0,
+   "reserves": 4,
+   "clearance": "clear",
+   "stations": 4,
+   "walkKey": "25c04d36884417ded8734efb5d53c811c4529e58c26152a6b0d6eeb17231773c",
+   "bareWalk": true,
+   "occupiedCollision": true,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "QueenCabin",
+   "slot": "Saltrice Queen/entry.1",
+   "revision": "9f2194c0bf3ae5d5778c3e822a38d7c594794c4c8198c2f3a66b2646b26f24c7",
+   "triangles": [
+    43943,
+    6406
+   ],
+   "collisionHulls": 9,
+   "enclosureRays": 49152,
+   "escaped": 0,
+   "reserves": 2,
+   "clearance": "clear",
+   "stations": 4,
+   "walkKey": "e207f03b2b959f6829ef4745fb3dcda7a8b28b3a410639c5dc83f626d140a031",
+   "bareWalk": true,
+   "occupiedCollision": null,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.1046,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "QueenHold",
+   "slot": "Saltrice Queen/trap.1",
+   "revision": "2597a3915b2eb7954d0dc4f5a882d7165aa0774d92c6f2b6445a2f8d9dc14d00",
+   "triangles": [
+    89410,
+    19732
+   ],
+   "collisionHulls": 127,
+   "enclosureRays": 49152,
+   "escaped": 0,
+   "reserves": 2,
+   "clearance": "clear",
+   "stations": 10,
+   "walkKey": "d7cac00f2b7853e08413a74b820c4e23d55ab6cd9c3ecc5ac8c5b6c92a1e227a",
+   "bareWalk": true,
+   "occupiedCollision": null,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.0289,
+    "contacts": []
+   }
+  },
+  {
+   "shell": "PacketHold",
+   "slot": "Thorn packet/trap.1",
+   "revision": "87be9a9844db9ba58f74a61abb2f2a7763529e3cb8e741a321948a9efc22e58c",
+   "triangles": [
+    88231,
+    17114
+   ],
+   "collisionHulls": 128,
+   "enclosureRays": 49152,
+   "escaped": 0,
+   "reserves": 1,
+   "clearance": "clear",
+   "stations": 13,
+   "walkKey": "0005e1864754e709d482e5809c3aa8b04a3449877c763a1b0a9b337ed04277ad",
+   "bareWalk": true,
+   "occupiedCollision": null,
+   "interiorDoor": {
+    "clear": true,
+    "floorError": -0.0294,
+    "contacts": []
+   }
+  }
+ ]
+}

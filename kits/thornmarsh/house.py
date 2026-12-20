@@ -249,7 +249,15 @@ def _walk(f, entry):
         f.slab('quarry',[(-.41,2.521),(.41,2.521),(0,3.393)],-1.819,.071)
         b('bronze',0,-1.865,2.933,.053,.063,.813,.009)
     else:
-        f.hit_beam((0,-2.151,2.581),(0,.051,3.053),3.2,.172)
+        # Define the transverse axis explicitly. The generic beam basis
+        # switches axes on a shallow rake and would drop a 3.2 m slab
+        # across the player's head when approaching the threshold.
+        run=np.array([0., 2.202, .472])
+        pitch=run/np.linalg.norm(run)
+        across=np.array([1.,0.,0.])
+        axes=np.column_stack((across,pitch,np.cross(across,pitch)))
+        with f.at(0,-1.05,2.817,axes=axes):
+            f.hit(0,0,0,3.2,np.linalg.norm(run),.172)
         with f.at(a=pi/2):
             f.slab('smoked',[(-2.151,2.494),(.051,2.969),(.051,3.132),(-2.151,2.684)],0,3.2)
         for j in range(10):
@@ -337,3 +345,18 @@ def assemble(lib, put, style, w, d, levels):
             key='TmPorch' if gable else 'TmWalk'
             lib.setdefault(key,partial(_walk,entry=gable))
             put(key,x,front,0,0)
+
+
+def warehouse(lib, put, w, d, levels):
+    """Apply the working end to an existing two-storey folded roof shell."""
+    from drying import platform, grille, hood
+    if w not in (3,5) or d not in (2,3) or levels != 2:
+        raise ValueError('The loading hood needs a clear upper storey')
+    lib.setdefault('TmDrying', platform)
+    lib.setdefault('TmHood', hood)
+    lib.setdefault('TmGrille', grille)
+    # Rear delivery. The original front walk, door and load datum remain untouched.
+    put('TmDrying',0,d*BAY/2,0,pi)
+    put('TmHood',0,d*BAY/2,0,pi)
+    for sign in (-1,1):
+        put('TmGrille',sign*w*BAY/2,0,levels*RISE,sign*pi/2)

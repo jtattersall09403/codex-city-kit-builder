@@ -1,0 +1,2064 @@
+{
+ "summary": "Six frames from two room cells at 560 by 420, 8 samples per pixel. Cycles with kit denoising, ungraded. The JPEG sheet presents captures at native dimensions and preserves no raw linear channel. Receipts identify the source PNGs and input groups.",
+ "observations": [
+  "Ulvarys. The stack line screens the near aisle. The two routes need a further sight test when actual furniture, altered stack contents or dynamic lights are installed.",
+  "Ulvarys. The loft and folded window trim survive both passes. Long floorboards repeat clearly across the large loft. Recheck the threshold, wall finish, grain and fixtures at player scale.",
+  "Dock tavern. The original Loft camera faced its partition. Guest now inspects the rented berth from the opening. The frame shows the woven lining and contrasting plaster return. Confirm the reed window treatment against the facade and revisit repeated sill brackets.",
+  "These are architectural trials. The reserved cooking pot, bed, other furniture, guards and player are absent. Full-resolution material, distant, game and all-camera reviews are outstanding."
+ ],
+ "captures": {
+  "Ulvarys_Clay": {
+   "room": "Ulvarys",
+   "revision": "5c76a1713487d81da505aa119ff77cdbb8138456bf2eae2ffe25627e3e119ff2",
+   "views": [
+    "Stacks",
+    "Loft"
+   ],
+   "blender": "4.3.2",
+   "spp": 8,
+   "width": 560,
+   "raw": false,
+   "textureLimit": 0,
+   "exposure": 0.065,
+   "clay": true,
+   "look": "897c19b7523db05474c1a70fd4a7a9798b52586985e192d3427245f437d67d94",
+   "graze": {},
+   "captures": {
+    "Stacks": {
+     "pose": [
+      [
+       2.76,
+       -3.55,
+       1.48
+      ],
+      [
+       -3.09,
+       -1.66,
+       1.44
+      ],
+      19
+     ],
+     "sha256": "5a55fadb0c023271e09a07ca8be6661010c99f4225347f953de6703ef21a67a9",
+     "dependencies": {
+      "method": "room-groups-v2",
+      "pose": "8befef7e2cf401ec3abe918d4930682dba440d833a5f66b2de94cf9c588ac37b",
+      "settings": {
+       "level": 0,
+       "grey": true,
+       "raw": false,
+       "graze": null,
+       "aspect": 1.3333333333333333
+      },
+      "geometry": "81c5e99eae539a318ee6786146e4c8f504a82806611452bde111df69d5256cd0",
+      "groups": 19,
+      "pieces": [
+       "HomeThorn_Ulvarys",
+       "Leaf"
+      ],
+      "materials": {},
+      "lighting": "d376e62bced3f7802572eea7b2ef4002535f4e4366fe277c00dba45e8a1ad42b",
+      "renderer": "fb2fed43d33bd193684d238a38b2c5b1146e7c3d40a61267088e0a7652d94ebd",
+      "roomProgram": "a5d7e9229a1414d6284da87682522a93dcb7771282910f22a552cdab780875d7"
+     }
+    },
+    "Loft": {
+     "pose": [
+      [
+       7.115,
+       -1.667,
+       4.984999999999999
+      ],
+      [
+       -7.319,
+       0.122,
+       4.813
+      ],
+      20
+     ],
+     "sha256": "a4c33692847fc7bc772f966dcaad237392063265205717b411ea5f4dc7057eb2",
+     "dependencies": {
+      "method": "room-groups-v2",
+      "pose": "58eb4d4b544f3c4fa7e74712274741830e1a1f2681cea4ed819a484e7f5c6d5a",
+      "settings": {
+       "level": 0,
+       "grey": true,
+       "raw": false,
+       "graze": null,
+       "aspect": 1.3333333333333333
+      },
+      "geometry": "81c5e99eae539a318ee6786146e4c8f504a82806611452bde111df69d5256cd0",
+      "groups": 19,
+      "pieces": [
+       "HomeThorn_Ulvarys",
+       "Leaf"
+      ],
+      "materials": {},
+      "lighting": "d376e62bced3f7802572eea7b2ef4002535f4e4366fe277c00dba45e8a1ad42b",
+      "renderer": "fb2fed43d33bd193684d238a38b2c5b1146e7c3d40a61267088e0a7652d94ebd",
+      "roomProgram": "a5d7e9229a1414d6284da87682522a93dcb7771282910f22a552cdab780875d7"
+     }
+    }
+   },
+   "lights": [
+    {
+     "position": [
+      -6.4,
+      -4.546000000000001,
+      1.73
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -0.0,
+      1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -3.2,
+      -4.546000000000001,
+      1.73
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -0.0,
+      1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      3.2,
+      -4.546000000000001,
+      1.73
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -0.0,
+      1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      6.4,
+      -4.546000000000001,
+      1.73
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -0.0,
+      1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      7.746,
+      -3.2000000000000006,
+      1.73
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.0,
+      6.123233995736766e-17,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      7.746,
+      -4.743057053097699e-16,
+      1.73
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.0,
+      6.123233995736766e-17,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      7.746,
+      3.1999999999999997,
+      1.73
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.0,
+      6.123233995736766e-17,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      6.400000000000001,
+      4.545999999999999,
+      1.73
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.2246467991473532e-16,
+      -1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      3.2000000000000006,
+      4.546000000000001,
+      1.73
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.2246467991473532e-16,
+      -1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      5.567244348923868e-16,
+      4.546000000000001,
+      1.73
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.2246467991473532e-16,
+      -1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -3.1999999999999997,
+      4.546000000000001,
+      1.73
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.2246467991473532e-16,
+      -1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -6.3999999999999995,
+      4.546000000000001,
+      1.73
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.2246467991473532e-16,
+      -1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -7.745999999999999,
+      3.2000000000000015,
+      1.73
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      1.0,
+      -1.6081226496766364e-16,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -7.746,
+      1.4229171159293097e-15,
+      1.73
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      1.0,
+      -1.6081226496766364e-16,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -7.746,
+      -3.199999999999999,
+      1.73
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      1.0,
+      -1.6081226496766364e-16,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -6.4,
+      -4.546000000000001,
+      5.13
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -0.0,
+      1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -3.2,
+      -4.546000000000001,
+      5.13
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -0.0,
+      1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      0.0,
+      -4.546000000000001,
+      5.13
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -0.0,
+      1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      3.2,
+      -4.546000000000001,
+      5.13
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -0.0,
+      1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      6.4,
+      -4.546000000000001,
+      5.13
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -0.0,
+      1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      7.746,
+      -3.2000000000000006,
+      5.13
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.0,
+      6.123233995736766e-17,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      7.746,
+      -4.743057053097699e-16,
+      5.13
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.0,
+      6.123233995736766e-17,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      7.746,
+      3.1999999999999997,
+      5.13
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.0,
+      6.123233995736766e-17,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      6.400000000000001,
+      4.545999999999999,
+      5.13
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.2246467991473532e-16,
+      -1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      3.2000000000000006,
+      4.546000000000001,
+      5.13
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.2246467991473532e-16,
+      -1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      5.567244348923868e-16,
+      4.546000000000001,
+      5.13
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.2246467991473532e-16,
+      -1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -3.1999999999999997,
+      4.546000000000001,
+      5.13
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.2246467991473532e-16,
+      -1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -6.3999999999999995,
+      4.546000000000001,
+      5.13
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.2246467991473532e-16,
+      -1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -7.745999999999999,
+      3.2000000000000015,
+      5.13
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      1.0,
+      -1.6081226496766364e-16,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -7.746,
+      1.4229171159293097e-15,
+      5.13
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      1.0,
+      -1.6081226496766364e-16,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -7.746,
+      -3.199999999999999,
+      5.13
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      1.0,
+      -1.6081226496766364e-16,
+      -0.35
+     ]
+    }
+   ]
+  },
+  "Ulvarys_Paint": {
+   "room": "Ulvarys",
+   "revision": "5c76a1713487d81da505aa119ff77cdbb8138456bf2eae2ffe25627e3e119ff2",
+   "views": [
+    "Stacks",
+    "Loft"
+   ],
+   "blender": "4.3.2",
+   "spp": 8,
+   "width": 560,
+   "raw": false,
+   "textureLimit": 0,
+   "exposure": 0.065,
+   "clay": false,
+   "look": "0cbe408ef4ef53c682fb36cfc7cede2b79c662204691ba401ff520939c5710c9",
+   "graze": {},
+   "captures": {
+    "Stacks": {
+     "pose": [
+      [
+       2.76,
+       -3.55,
+       1.48
+      ],
+      [
+       -3.09,
+       -1.66,
+       1.44
+      ],
+      19
+     ],
+     "sha256": "48c3b277ee96a796da770999c647a6a6464a6d2706ee99874dd3a5a0b9849262",
+     "dependencies": {
+      "method": "room-groups-v2",
+      "pose": "8befef7e2cf401ec3abe918d4930682dba440d833a5f66b2de94cf9c588ac37b",
+      "settings": {
+       "level": 0,
+       "grey": false,
+       "raw": false,
+       "graze": null,
+       "aspect": 1.3333333333333333
+      },
+      "geometry": "7b8fdc32aee14326809336e79a9697023936dedaf819b349238b1658a9f49dce",
+      "groups": 19,
+      "pieces": [
+       "HomeThorn_Ulvarys",
+       "Leaf"
+      ],
+      "materials": {
+       "bronze": "ecf2c6bcec2662ebed2e9744018630e71da8d3d5b106e360db31abe6ff87bf9b",
+       "cedar": "d1a842f906feeda7d47b29018c4e06c77347b67108a8130bd06cd2a09aa717cf",
+       "drift": "127f71ab800e9c45738fb088856b00e5698b393a6b0e6a07b66a1714679380f0",
+       "endgrain": "9cab7d507e73264d9ed15a636189e810ae684d4d54743ea1fc90f15d1f2aca95",
+       "fired": "1db19bcb9f05336729fc78c98c649f6654468edb35ab5969f46b4a8ad415f6c6",
+       "flags": "8463bb9bcdcbdcd3d2ab925ed8bcda8fda526dc867bda395e11149caae0e2b03",
+       "iron": "0a0e3c46994da14eb6b19df778b80941960a5d36f3ff7d3e0853b7aab3212fa2",
+       "moss": "69890b11efd54dd92f281594f198c735035a219989ab28310e09bd5bd9ac4d6c",
+       "oak": "ac74df4ad38b4abe3baec4b15ae9c2c1bd5c3747aab5c2841fe77994e37a021e",
+       "ochre": "1889b19008be309f8d4eb5985e4dd1ac1e26ac9c3c027be76ee1477d1a692e60",
+       "patina": "458da97310650283929f78a1b4038b43908edb672cbd2a92b965121234ccc983",
+       "plaster": "4ee2bd481560d860d4856a4e51addadc2af03f4fedaf6e5051b1937910adf4f4",
+       "quarry": "9304c87c8d2f09b349d40aafe74ed98601725bd7c92f56cc637a689196ec14a8",
+       "smoked": "81ccce38c573d9347ec27238103f8b910c07b36a63d3d106072e7861f133e7a6",
+       "wicker": "f1d4233a41fc1d6512af050d1355f213b8cc8866142abe890ca8b901174e0e58"
+      },
+      "lighting": "772acd74db8d38a67e589a613f730ed65a495aa3d9893eeb413da8075bae3be1",
+      "renderer": "a5efce34234ca1f4d74d9bfa8ecbb682f7537cb30b1bbea2449819cace22f0ff",
+      "roomProgram": "10090efcc26ebd2bc38b5dda5b51991a06a819985b033ddb45093b9b41a423df"
+     }
+    },
+    "Loft": {
+     "pose": [
+      [
+       7.115,
+       -1.667,
+       4.984999999999999
+      ],
+      [
+       -7.319,
+       0.122,
+       4.813
+      ],
+      20
+     ],
+     "sha256": "a005e7f432b8f74bb707d6e2205061bc999c8bee51a8612400f62e53f8005216",
+     "dependencies": {
+      "method": "room-groups-v2",
+      "pose": "58eb4d4b544f3c4fa7e74712274741830e1a1f2681cea4ed819a484e7f5c6d5a",
+      "settings": {
+       "level": 0,
+       "grey": false,
+       "raw": false,
+       "graze": null,
+       "aspect": 1.3333333333333333
+      },
+      "geometry": "7b8fdc32aee14326809336e79a9697023936dedaf819b349238b1658a9f49dce",
+      "groups": 19,
+      "pieces": [
+       "HomeThorn_Ulvarys",
+       "Leaf"
+      ],
+      "materials": {
+       "bronze": "ecf2c6bcec2662ebed2e9744018630e71da8d3d5b106e360db31abe6ff87bf9b",
+       "cedar": "d1a842f906feeda7d47b29018c4e06c77347b67108a8130bd06cd2a09aa717cf",
+       "drift": "127f71ab800e9c45738fb088856b00e5698b393a6b0e6a07b66a1714679380f0",
+       "endgrain": "9cab7d507e73264d9ed15a636189e810ae684d4d54743ea1fc90f15d1f2aca95",
+       "fired": "1db19bcb9f05336729fc78c98c649f6654468edb35ab5969f46b4a8ad415f6c6",
+       "flags": "8463bb9bcdcbdcd3d2ab925ed8bcda8fda526dc867bda395e11149caae0e2b03",
+       "iron": "0a0e3c46994da14eb6b19df778b80941960a5d36f3ff7d3e0853b7aab3212fa2",
+       "moss": "69890b11efd54dd92f281594f198c735035a219989ab28310e09bd5bd9ac4d6c",
+       "oak": "ac74df4ad38b4abe3baec4b15ae9c2c1bd5c3747aab5c2841fe77994e37a021e",
+       "ochre": "1889b19008be309f8d4eb5985e4dd1ac1e26ac9c3c027be76ee1477d1a692e60",
+       "patina": "458da97310650283929f78a1b4038b43908edb672cbd2a92b965121234ccc983",
+       "plaster": "4ee2bd481560d860d4856a4e51addadc2af03f4fedaf6e5051b1937910adf4f4",
+       "quarry": "9304c87c8d2f09b349d40aafe74ed98601725bd7c92f56cc637a689196ec14a8",
+       "smoked": "81ccce38c573d9347ec27238103f8b910c07b36a63d3d106072e7861f133e7a6",
+       "wicker": "f1d4233a41fc1d6512af050d1355f213b8cc8866142abe890ca8b901174e0e58"
+      },
+      "lighting": "772acd74db8d38a67e589a613f730ed65a495aa3d9893eeb413da8075bae3be1",
+      "renderer": "a5efce34234ca1f4d74d9bfa8ecbb682f7537cb30b1bbea2449819cace22f0ff",
+      "roomProgram": "10090efcc26ebd2bc38b5dda5b51991a06a819985b033ddb45093b9b41a423df"
+     }
+    }
+   },
+   "lights": [
+    {
+     "position": [
+      -6.4,
+      -4.546000000000001,
+      1.73
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -0.0,
+      1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -3.2,
+      -4.546000000000001,
+      1.73
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -0.0,
+      1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      3.2,
+      -4.546000000000001,
+      1.73
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -0.0,
+      1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      6.4,
+      -4.546000000000001,
+      1.73
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -0.0,
+      1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      7.746,
+      -3.2000000000000006,
+      1.73
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.0,
+      6.123233995736766e-17,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      7.746,
+      -4.743057053097699e-16,
+      1.73
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.0,
+      6.123233995736766e-17,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      7.746,
+      3.1999999999999997,
+      1.73
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.0,
+      6.123233995736766e-17,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      6.400000000000001,
+      4.545999999999999,
+      1.73
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.2246467991473532e-16,
+      -1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      3.2000000000000006,
+      4.546000000000001,
+      1.73
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.2246467991473532e-16,
+      -1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      5.567244348923868e-16,
+      4.546000000000001,
+      1.73
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.2246467991473532e-16,
+      -1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -3.1999999999999997,
+      4.546000000000001,
+      1.73
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.2246467991473532e-16,
+      -1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -6.3999999999999995,
+      4.546000000000001,
+      1.73
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.2246467991473532e-16,
+      -1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -7.745999999999999,
+      3.2000000000000015,
+      1.73
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      1.0,
+      -1.6081226496766364e-16,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -7.746,
+      1.4229171159293097e-15,
+      1.73
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      1.0,
+      -1.6081226496766364e-16,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -7.746,
+      -3.199999999999999,
+      1.73
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      1.0,
+      -1.6081226496766364e-16,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -6.4,
+      -4.546000000000001,
+      5.13
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -0.0,
+      1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -3.2,
+      -4.546000000000001,
+      5.13
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -0.0,
+      1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      0.0,
+      -4.546000000000001,
+      5.13
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -0.0,
+      1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      3.2,
+      -4.546000000000001,
+      5.13
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -0.0,
+      1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      6.4,
+      -4.546000000000001,
+      5.13
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -0.0,
+      1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      7.746,
+      -3.2000000000000006,
+      5.13
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.0,
+      6.123233995736766e-17,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      7.746,
+      -4.743057053097699e-16,
+      5.13
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.0,
+      6.123233995736766e-17,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      7.746,
+      3.1999999999999997,
+      5.13
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.0,
+      6.123233995736766e-17,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      6.400000000000001,
+      4.545999999999999,
+      5.13
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.2246467991473532e-16,
+      -1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      3.2000000000000006,
+      4.546000000000001,
+      5.13
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.2246467991473532e-16,
+      -1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      5.567244348923868e-16,
+      4.546000000000001,
+      5.13
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.2246467991473532e-16,
+      -1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -3.1999999999999997,
+      4.546000000000001,
+      5.13
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.2246467991473532e-16,
+      -1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -6.3999999999999995,
+      4.546000000000001,
+      5.13
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.2246467991473532e-16,
+      -1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -7.745999999999999,
+      3.2000000000000015,
+      5.13
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      1.0,
+      -1.6081226496766364e-16,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -7.746,
+      1.4229171159293097e-15,
+      5.13
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      1.0,
+      -1.6081226496766364e-16,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -7.746,
+      -3.199999999999999,
+      5.13
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      1.0,
+      -1.6081226496766364e-16,
+      -0.35
+     ]
+    }
+   ]
+  },
+  "DockTavern_Paint": {
+   "room": "DockTavern",
+   "revision": "a068abb0804d22b6d3a4b3bc44dd258eae3c0ae616a4504246a2b9e1e12a02a4",
+   "views": [
+    "Entry",
+    "Guest"
+   ],
+   "blender": "4.3.2",
+   "spp": 8,
+   "width": 560,
+   "raw": false,
+   "textureLimit": 0,
+   "exposure": 0.065,
+   "clay": false,
+   "look": "606d167820a69f665cdcaf2bc56056770dddfcdfe67f3f7466e5fcbb0c2ac1de",
+   "graze": {},
+   "captures": {
+    "Entry": {
+     "pose": [
+      [
+       -3.7090000000000005,
+       -1.502,
+       1.66
+      ],
+      [
+       4.0120000000000005,
+       -0.475,
+       1.446
+      ],
+      20
+     ],
+     "sha256": "7faac8e3222a5117a1c8d435d3ad5a7e0efb67ceebf12d6913b4631f12eb7c4e",
+     "dependencies": {
+      "method": "room-groups-v2",
+      "pose": "f2aad465baab80a9f77d52a7c2f920337b99d1f36173a47358d358ea05a139a3",
+      "settings": {
+       "level": 0,
+       "grey": false,
+       "raw": false,
+       "graze": null,
+       "aspect": 1.3333333333333333
+      },
+      "geometry": "4a4eac2e36f0cd7fbe9c24db13a4a5069f2d29d501cc71ff56a6eeafe79a7924",
+      "groups": 21,
+      "pieces": [
+       "HomeThorn_DockTavern",
+       "Leaf"
+      ],
+      "materials": {
+       "bronze": "ecf2c6bcec2662ebed2e9744018630e71da8d3d5b106e360db31abe6ff87bf9b",
+       "cedar": "d1a842f906feeda7d47b29018c4e06c77347b67108a8130bd06cd2a09aa717cf",
+       "cord": "fccb0dff0762b1659bb7bb462fafbf0a40d432272f562807293c16bc6b0dd87c",
+       "drift": "127f71ab800e9c45738fb088856b00e5698b393a6b0e6a07b66a1714679380f0",
+       "endgrain": "9cab7d507e73264d9ed15a636189e810ae684d4d54743ea1fc90f15d1f2aca95",
+       "fired": "1db19bcb9f05336729fc78c98c649f6654468edb35ab5969f46b4a8ad415f6c6",
+       "flags": "8463bb9bcdcbdcd3d2ab925ed8bcda8fda526dc867bda395e11149caae0e2b03",
+       "freestone": "a83c0141ce0da10eabf1c89c8398250c4f44bc5dbb59052c15f2aa88b10f0247",
+       "iron": "0a0e3c46994da14eb6b19df778b80941960a5d36f3ff7d3e0853b7aab3212fa2",
+       "moss": "69890b11efd54dd92f281594f198c735035a219989ab28310e09bd5bd9ac4d6c",
+       "oak": "ac74df4ad38b4abe3baec4b15ae9c2c1bd5c3747aab5c2841fe77994e37a021e",
+       "ochre": "1889b19008be309f8d4eb5985e4dd1ac1e26ac9c3c027be76ee1477d1a692e60",
+       "patina": "458da97310650283929f78a1b4038b43908edb672cbd2a92b965121234ccc983",
+       "plaster": "4ee2bd481560d860d4856a4e51addadc2af03f4fedaf6e5051b1937910adf4f4",
+       "quarry": "9304c87c8d2f09b349d40aafe74ed98601725bd7c92f56cc637a689196ec14a8",
+       "smoked": "81ccce38c573d9347ec27238103f8b910c07b36a63d3d106072e7861f133e7a6",
+       "wicker": "f1d4233a41fc1d6512af050d1355f213b8cc8866142abe890ca8b901174e0e58"
+      },
+      "lighting": "02fd2d278324e0c560b0684b6464d989f47a005df2f48da7328a2897aff6768c",
+      "renderer": "a5efce34234ca1f4d74d9bfa8ecbb682f7537cb30b1bbea2449819cace22f0ff",
+      "roomProgram": "10090efcc26ebd2bc38b5dda5b51991a06a819985b033ddb45093b9b41a423df"
+     }
+    },
+    "Guest": {
+     "pose": [
+      [
+       3.2000000000000006,
+       0.57,
+       4.87
+      ],
+      [
+       3.2000000000000006,
+       -3.980000000000001,
+       4.5
+      ],
+      20
+     ],
+     "sha256": "d0cb3dde52d594d1c1bac1edeee1517b61539f70c1c9f3d370d6dd0864242ce4",
+     "dependencies": {
+      "method": "room-groups-v2",
+      "pose": "cbfbdaaaadbf503b49f07affb3bf68051948455fd1284c07fec9da4e23cb1832",
+      "settings": {
+       "level": 0,
+       "grey": false,
+       "raw": false,
+       "graze": null,
+       "aspect": 1.3333333333333333
+      },
+      "geometry": "4a4eac2e36f0cd7fbe9c24db13a4a5069f2d29d501cc71ff56a6eeafe79a7924",
+      "groups": 21,
+      "pieces": [
+       "HomeThorn_DockTavern",
+       "Leaf"
+      ],
+      "materials": {
+       "bronze": "ecf2c6bcec2662ebed2e9744018630e71da8d3d5b106e360db31abe6ff87bf9b",
+       "cedar": "d1a842f906feeda7d47b29018c4e06c77347b67108a8130bd06cd2a09aa717cf",
+       "cord": "fccb0dff0762b1659bb7bb462fafbf0a40d432272f562807293c16bc6b0dd87c",
+       "drift": "127f71ab800e9c45738fb088856b00e5698b393a6b0e6a07b66a1714679380f0",
+       "endgrain": "9cab7d507e73264d9ed15a636189e810ae684d4d54743ea1fc90f15d1f2aca95",
+       "fired": "1db19bcb9f05336729fc78c98c649f6654468edb35ab5969f46b4a8ad415f6c6",
+       "flags": "8463bb9bcdcbdcd3d2ab925ed8bcda8fda526dc867bda395e11149caae0e2b03",
+       "freestone": "a83c0141ce0da10eabf1c89c8398250c4f44bc5dbb59052c15f2aa88b10f0247",
+       "iron": "0a0e3c46994da14eb6b19df778b80941960a5d36f3ff7d3e0853b7aab3212fa2",
+       "moss": "69890b11efd54dd92f281594f198c735035a219989ab28310e09bd5bd9ac4d6c",
+       "oak": "ac74df4ad38b4abe3baec4b15ae9c2c1bd5c3747aab5c2841fe77994e37a021e",
+       "ochre": "1889b19008be309f8d4eb5985e4dd1ac1e26ac9c3c027be76ee1477d1a692e60",
+       "patina": "458da97310650283929f78a1b4038b43908edb672cbd2a92b965121234ccc983",
+       "plaster": "4ee2bd481560d860d4856a4e51addadc2af03f4fedaf6e5051b1937910adf4f4",
+       "quarry": "9304c87c8d2f09b349d40aafe74ed98601725bd7c92f56cc637a689196ec14a8",
+       "smoked": "81ccce38c573d9347ec27238103f8b910c07b36a63d3d106072e7861f133e7a6",
+       "wicker": "f1d4233a41fc1d6512af050d1355f213b8cc8866142abe890ca8b901174e0e58"
+      },
+      "lighting": "02fd2d278324e0c560b0684b6464d989f47a005df2f48da7328a2897aff6768c",
+      "renderer": "a5efce34234ca1f4d74d9bfa8ecbb682f7537cb30b1bbea2449819cace22f0ff",
+      "roomProgram": "10090efcc26ebd2bc38b5dda5b51991a06a819985b033ddb45093b9b41a423df"
+     }
+    }
+   },
+   "lights": [
+    {
+     "position": [
+      -3.2,
+      -4.546000000000001,
+      1.73
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -0.0,
+      1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      3.2,
+      -4.546000000000001,
+      1.73
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -0.0,
+      1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      4.546000000000001,
+      -3.2000000000000006,
+      1.73
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.0,
+      6.123233995736766e-17,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      4.546000000000001,
+      -2.783622174461934e-16,
+      1.73
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.0,
+      6.123233995736766e-17,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      4.546000000000001,
+      3.1999999999999997,
+      1.73
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.0,
+      6.123233995736766e-17,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      3.2000000000000006,
+      4.546000000000001,
+      1.73
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.2246467991473532e-16,
+      -1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      5.567244348923868e-16,
+      4.546000000000001,
+      1.73
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.2246467991473532e-16,
+      -1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -3.1999999999999997,
+      4.546000000000001,
+      1.73
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.2246467991473532e-16,
+      -1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -4.545999999999999,
+      3.200000000000001,
+      1.73
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      1.0,
+      -1.6081226496766364e-16,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -4.546000000000001,
+      8.350866523385803e-16,
+      1.73
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      1.0,
+      -1.6081226496766364e-16,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -4.546000000000001,
+      -3.1999999999999993,
+      1.73
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      1.0,
+      -1.6081226496766364e-16,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -3.2,
+      -4.546000000000001,
+      5.13
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -0.0,
+      1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      0.0,
+      -4.546000000000001,
+      5.13
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -0.0,
+      1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      3.2,
+      -4.546000000000001,
+      5.13
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -0.0,
+      1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      4.546000000000001,
+      -3.2000000000000006,
+      5.13
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.0,
+      6.123233995736766e-17,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      4.546000000000001,
+      -2.783622174461934e-16,
+      5.13
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.0,
+      6.123233995736766e-17,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      4.546000000000001,
+      3.1999999999999997,
+      5.13
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.0,
+      6.123233995736766e-17,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      3.2000000000000006,
+      4.546000000000001,
+      5.13
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.2246467991473532e-16,
+      -1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      5.567244348923868e-16,
+      4.546000000000001,
+      5.13
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.2246467991473532e-16,
+      -1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -3.1999999999999997,
+      4.546000000000001,
+      5.13
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      -1.2246467991473532e-16,
+      -1.0,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -4.545999999999999,
+      3.200000000000001,
+      5.13
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      1.0,
+      -1.6081226496766364e-16,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -4.546000000000001,
+      8.350866523385803e-16,
+      5.13
+     ],
+     "color": [
+      0.79,
+      0.872,
+      1
+     ],
+     "watts": 62,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      1.0,
+      -1.6081226496766364e-16,
+      -0.35
+     ]
+    },
+    {
+     "position": [
+      -4.546000000000001,
+      -3.1999999999999993,
+      5.13
+     ],
+     "color": [
+      0.98,
+      0.885,
+      0.734
+     ],
+     "watts": 110,
+     "size": 1.11,
+     "sizeY": 1.386,
+     "direction": [
+      1.0,
+      -1.6081226496766364e-16,
+      -0.35
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,2823 @@
+{
+ "agent": {
+  "radius": 0.45714285714285713,
+  "step": 0.45714285714285713
+ },
+ "doors": {
+  "ThornPalace/entry.1": {
+   "shell": "HomeThorn_ThornPalace",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -52.0,
+    -58.197,
+    0.0,
+    0.0
+   ],
+   "transform": [
+    0.0,
+    -4.697000000000001,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -52.0,
+      -60.447,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Vicecanons/entry.1": {
+   "shell": "HomeThorn_Vicecanons",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -63.303,
+    -64.99999999997603,
+    0.0,
+    1.5707963268
+   ],
+   "transform": [
+    0.0,
+    -4.697000000000001,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -61.053,
+      -65.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Riana/entry.1": {
+   "shell": "HomeThorn_Riana",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -40.197,
+    -57.999999999976026,
+    0.0,
+    -1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -4.697000000000001,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -42.447,
+      -58.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "SaintRoris/entry.1": {
+   "shell": "HomeThorn_SaintRoris",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -31.0,
+    -41.097,
+    0.0,
+    0.0
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -31.0,
+      -42.9977,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "ConclaveOne/entry.1": {
+   "shell": "HomeThorn_ConclaveOne",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -21.903,
+    -60.9999999999842,
+    0.0,
+    1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -19.653,
+      -61.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Nine/entry.1": {
+   "shell": "HomeThorn_Nine",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -85.0,
+    -61.097,
+    0.0,
+    0.0
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -85.0,
+      -62.9977,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "OldKeep/entry.1": {
+   "shell": "HomeThorn_OldKeep",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -97.0,
+    -62.097,
+    0.0,
+    0.0
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -97.0,
+      -64.347,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "WestForge/entry.1": {
+   "shell": "HomeThorn_WestForge",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -97.0,
+    -80.697,
+    0.0,
+    0.0
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -4.697000000000001,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -97.0,
+      -82.947,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "TollClerk/entry.1": {
+   "shell": "HomeThorn_TollClerk",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -81.903,
+    -75.9999999999842,
+    0.0,
+    1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.1138,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -79.653,
+      -76.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": 0.0955
+    }
+   }
+  },
+  "ResinShop/entry.1": {
+   "shell": "HomeThorn_ResinShop",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -30.000000000031612,
+    -82.903,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -30.0,
+      -80.653,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "GuildGranary/entry.1": {
+   "shell": "HomeThorn_GuildGranary",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -29.49999998888241,
+    -92.903,
+    0.0,
+    3.14159265
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -29.5,
+      -90.653,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Cardruhn/entry.1": {
+   "shell": "HomeThorn_Cardruhn",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -56.00000000004794,
+    -90.303,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -4.697000000000001,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -56.0,
+      -88.053,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "TearFactors/entry.1": {
+   "shell": "HomeThorn_TearFactors",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -42.00000000004794,
+    -90.303,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -4.697000000000001,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -42.0,
+      -88.053,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Ulvarys/entry.1": {
+   "shell": "HomeThorn_Ulvarys",
+   "kind": "Leaf",
+   "exteriorPose": [
+    53.697,
+    -50.999999999976026,
+    0.0,
+    1.5707963268
+   ],
+   "transform": [
+    0.0,
+    -4.697000000000001,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      55.947,
+      -51.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "DockTavern/entry.1": {
+   "shell": "HomeThorn_DockTavern",
+   "kind": "Leaf",
+   "exteriorPose": [
+    52.697,
+    -87.99999999997603,
+    0.0,
+    1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -4.697000000000001,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      54.947,
+      -88.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "HideStore/entry.1": {
+   "shell": "HomeThorn_HideStore",
+   "kind": "Leaf",
+   "exteriorPose": [
+    51.097,
+    -66.9999999999842,
+    0.0,
+    1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      53.347,
+      -67.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "TwoLanterns/entry.1": {
+   "shell": "HomeThorn_TwoLanterns",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -83.5,
+    -113.097,
+    0.0,
+    0.0
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.1134,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -83.5,
+      -115.347,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": 0.0955
+    }
+   }
+  },
+  "Canal01/entry.1": {
+   "shell": "HomeThorn_Canal01",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -97.903,
+    -99.9999999999842,
+    0.0,
+    1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.1143,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -95.653,
+      -100.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": 0.0955
+    }
+   }
+  },
+  "Canal02/entry.1": {
+   "shell": "HomeThorn_Canal02",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -84.0000000000316,
+    -95.903,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -84.0,
+      -93.653,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal03/entry.1": {
+   "shell": "HomeThorn_Canal03",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -58.00000000003161,
+    -150.903,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -58.0,
+      -148.653,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal04/entry.1": {
+   "shell": "HomeThorn_Canal04",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -97.403,
+    -113.4999999999842,
+    0.0,
+    1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.1138,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -95.153,
+      -113.5,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": 0.0955
+    }
+   }
+  },
+  "Canal05/entry.1": {
+   "shell": "HomeThorn_Canal05",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -74.0,
+    -128.597,
+    0.0,
+    0.0
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -74.0,
+      -130.847,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal06/entry.1": {
+   "shell": "HomeThorn_Canal06",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -56.0,
+    -113.097,
+    0.0,
+    0.0
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.1142,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -56.0,
+      -115.347,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": 0.0955
+    }
+   }
+  },
+  "Canal07/entry.1": {
+   "shell": "HomeThorn_Canal07",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -69.403,
+    -107.9999999999842,
+    0.0,
+    1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.1134,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -67.153,
+      -108.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": 0.0955
+    }
+   }
+  },
+  "Canal08/entry.1": {
+   "shell": "HomeThorn_Canal08",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -88.0000000000316,
+    -122.403,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.1147,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -88.0,
+      -120.153,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": 0.0955
+    }
+   }
+  },
+  "Canal09/entry.1": {
+   "shell": "HomeThorn_Canal09",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -74.15000000003161,
+    -138.253,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -74.15,
+      -136.003,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal10/entry.1": {
+   "shell": "HomeThorn_Canal10",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -43.00000000003161,
+    -140.903,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -43.0,
+      -140.0501,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal11/entry.1": {
+   "shell": "HomeThorn_Canal11",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -86.0,
+    -145.097,
+    0.0,
+    0.0
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -86.0,
+      -147.347,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal12/entry.1": {
+   "shell": "HomeThorn_Canal12",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -101.0,
+    -146.097,
+    0.0,
+    0.0
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -101.0,
+      -147.9977,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal13/entry.1": {
+   "shell": "HomeThorn_Canal13",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -119.597,
+    -119.9999999999842,
+    0.0,
+    -1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -121.847,
+      -120.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal14/entry.1": {
+   "shell": "HomeThorn_Canal14",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -118.0000000000316,
+    -100.903,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -118.0,
+      -100.0501,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal15/entry.1": {
+   "shell": "HomeThorn_Canal15",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -115.5,
+    -78.097,
+    0.0,
+    0.0
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -115.5,
+      -80.347,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal16/entry.1": {
+   "shell": "HomeThorn_Canal16",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -139.0000000000316,
+    -115.903,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -139.0,
+      -113.653,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal17/entry.1": {
+   "shell": "HomeThorn_Canal17",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -106.0000000000316,
+    -153.903,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -106.0,
+      -151.653,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal18/entry.1": {
+   "shell": "HomeThorn_Canal18",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -116.903,
+    -150.9999999999842,
+    0.0,
+    1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -114.653,
+      -151.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal19/entry.1": {
+   "shell": "HomeThorn_Canal19",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -29.403,
+    -143.9999999999842,
+    0.0,
+    1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -27.153,
+      -144.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal20/entry.1": {
+   "shell": "HomeThorn_Canal20",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -12.50000000003161,
+    -121.903,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -12.5,
+      -120.0023,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal21/entry.1": {
+   "shell": "HomeThorn_Canal21",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -5.0969999999999995,
+    -114.4999999999842,
+    0.0,
+    -1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -7.347,
+      -114.5,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal22/entry.1": {
+   "shell": "HomeThorn_Canal22",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -19.500000000031612,
+    -137.903,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -19.5,
+      -136.0023,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal23/entry.1": {
+   "shell": "HomeThorn_Canal23",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -5.0969999999999995,
+    -132.9999999999842,
+    0.0,
+    -1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -7.347,
+      -133.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal24/entry.1": {
+   "shell": "HomeThorn_Canal24",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -28.903,
+    -163.4999999999842,
+    0.0,
+    1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -26.653,
+      -163.5,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal25/entry.1": {
+   "shell": "HomeThorn_Canal25",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -46.00000000003161,
+    -156.903,
+    0.0,
+    3.1415926536
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -46.0,
+      -154.653,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal26/entry.1": {
+   "shell": "HomeThorn_Canal26",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -51.0,
+    -182.097,
+    0.0,
+    0.0
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -51.0,
+      -184.347,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal27/entry.1": {
+   "shell": "HomeThorn_Canal27",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -13.097,
+    -180.9999999999842,
+    0.0,
+    -1.5707963268
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -15.347,
+      -181.0,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Canal28/entry.1": {
+   "shell": "HomeThorn_Canal28",
+   "kind": "Leaf",
+   "exteriorPose": [
+    -73.0,
+    -196.097,
+    0.0,
+    0.0
+   ],
+   "transform": [
+    -4.440892098500626e-16,
+    -3.097,
+    0.0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.028,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.032,
+    "contacts": []
+   },
+   "arrivalGap": 1.069,
+   "arrivalRise": 0.032,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      -73.0,
+      -196.9499,
+      0.0
+     ],
+     "missing": 0,
+     "floorError": -0.028
+    }
+   }
+  },
+  "Saltrice Queen/entry.1": {
+   "shell": "QueenCabin",
+   "kind": "Leaf",
+   "exteriorPose": [
+    88.602,
+    -49.365,
+    -0.1100000000000001,
+    0.0
+   ],
+   "transform": [
+    0,
+    -0.036,
+    0,
+    3.141592653589793
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.2023,
+    "contacts": [],
+    "sides": null
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.1046,
+    "contacts": []
+   },
+   "arrivalGap": 1.096,
+   "arrivalRise": 0.03,
+   "facing": -1.0,
+   "issues": [],
+   "collisionApproach": {
+    "approach": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 15,
+     "worst": [
+      88.602,
+      -51.615,
+      -0.11
+     ],
+     "missing": 0,
+     "floorError": 0.129
+    }
+   }
+  },
+  "Saltrice Queen/trap.1": {
+   "shell": "QueenHold",
+   "kind": "Hatch",
+   "exteriorPose": [
+    89.566,
+    -51.583,
+    -0.10299999999999998,
+    1.5707963267948966
+   ],
+   "transform": [
+    1.417,
+    -0.964,
+    2.107,
+    0
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": -0.0038,
+    "contacts": [],
+    "sides": 3
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0289,
+    "contacts": []
+   },
+   "drop": 2.077,
+   "issues": [],
+   "collisionApproach": {
+    "side0": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      90.616,
+      -51.583,
+      -0.103
+     ],
+     "missing": 0,
+     "floorError": -0.0189
+    },
+    "side1": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      89.566,
+      -50.533,
+      -0.103
+     ],
+     "missing": 0,
+     "floorError": 0.122
+    },
+    "side2": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      88.516,
+      -51.583,
+      -0.103
+     ],
+     "missing": 0,
+     "floorError": -0.0189
+    },
+    "side3": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      89.566,
+      -52.633,
+      -0.103
+     ],
+     "missing": 0,
+     "floorError": 0.122
+    }
+   }
+  },
+  "Thorn packet/trap.1": {
+   "shell": "PacketHold",
+   "kind": "Hatch",
+   "exteriorPose": [
+    86.543,
+    -75.07,
+    -0.577,
+    1.5707963267948966
+   ],
+   "transform": [
+    1.93,
+    0,
+    2.133,
+    0
+   ],
+   "scale": null,
+   "exterior": {
+    "clear": true,
+    "floorError": 0.1853,
+    "contacts": [],
+    "sides": 1
+   },
+   "interior": {
+    "clear": true,
+    "floorError": -0.0294,
+    "contacts": []
+   },
+   "drop": 2.103,
+   "issues": [],
+   "collisionApproach": {
+    "side0": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      87.593,
+      -75.07,
+      -0.577
+     ],
+     "missing": 0,
+     "floorError": -0.015
+    },
+    "side1": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      86.543,
+      -74.02,
+      -0.577
+     ],
+     "missing": 0,
+     "floorError": 0.122
+    },
+    "side2": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      85.493,
+      -75.07,
+      -0.577
+     ],
+     "missing": 0,
+     "floorError": -0.015
+    },
+    "side3": {
+     "clear": true,
+     "supported": true,
+     "contacts": [],
+     "stations": 2,
+     "worst": [
+      86.543,
+      -76.12,
+      -0.577
+     ],
+     "missing": 0,
+     "floorError": 0.122
+    }
+   }
+  }
+ },
+ "scope": "Visible geometry only. Exterior sweep from 2.25 m to 0.62 m outside each leaf, one stand 0.62 m outside each gallery casement and 1.05 m beside each hatch. Interior sweep from the arrival or gallery station to 0.62 m inside the leaf. Excludes moving leaves, load links and game navigation. A separate exterior sweep uses the full collision stream with the same paths.",
+ "totals": {
+  "doors": 48,
+  "clear": 48,
+  "kinds": {
+   "Leaf": 46,
+   "Hatch": 2,
+   "Casement": 0
+  }
+ },
+ "collisionBlocked": [],
+ "parameters": {
+  "date": "2026-12-20",
+  "profile": "game",
+  "quay": [
+   65,
+   -65
+  ],
+  "references": 1177,
+  "recast": "6dc1667f580357e8a2154c28b7867bea7e8ad3a7",
+  "recastScale": 4,
+  "sourceSHA256": {
+   "cities/thorn/holds.json": "d1c811f403760031f709fc8d9bb8f0042fe2ae6ebed627e02c8e608fdcf9974a",
+   "cities/thorn/plan.json": "2ee24a0ac23fe57ca51fb762adb6459dd70a090792c1ce7b3324854e66c01c2d",
+   "kits/thornmarsh/thorn_rooms.py": "93cb43670e65e3be68b206ea21687567d8f24495e49fa5022acc7c4260d6688c",
+   "kits/thornmarsh/house.py": "0bd105ead1dc37d7206cf5f00ae1456f38961dd01b246a59b256643deb2fc52c",
+   "review/door_pairs.py": "331d7a0fb8525432547a6e68ecaf7171d2cef52e586e5fca6bbd379dc65944b4"
+  },
+  "atlasSHA256": {
+   "city.json": "07cd19a3f25856b244677abb9085c3c374244c52744d6e850d8a404a5242ca38",
+   "city0.bin": "3b043bb63636a59b84bf4555ebf7f70a237f9063430c4dbd680bc80483435d47",
+   "city1.bin": "f3e6b1bee99f22fa3de7e2d4828afb8a8ee5e4fc7b6492c129b2ebba602dceb1"
+  }
+ },
+ "changes": [
+  "Rechecked all four panel schedules and local arrivals against new site. Rebound door ordinals for all 48 cells. The move of Canal09 clears the curtain. Terrain segmentation and the updated near selection restore floor support on all approaches.",
+  "The additional collision sweep found eight obstructed Dres walks despite 48 clear visible approaches. Refreshed the TmWalk hull in the 1177 reference atlas using the explicit transverse roof axis. Both freshly packed visual cuts matched the previous bytes. Replayed thorn_rooms.entrances on this focused rebuild.",
+  "Rebaked all ships with berth X shifted 10 mm west to -0.824 m after the first occupied chartroom trial blocked at walk1.2. Verified clearance of all three ship cells. Ran thorn_rooms.occupied for all 48 cells.",
+  "Measurements describe local geometry and marker approaches. Repeat after any shell, site or cargo changes. Full-city route connectivity, rendered references, engine navigation, animations and actual load transitions remain outstanding."
+ ],
+ "occupied": {
+  "HomeThorn_ThornPalace": {
+   "revision": "3776aa509eee135d34971ce2a7d46fa9e05a08eabba1d552701f0704df56b21a",
+   "objects": [
+    "audience seat",
+    "records chest",
+    "private container"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Vicecanons": {
+   "revision": "44d78b11579ffc6f205726a31d120ad3cc278b7b37b2c64012812301559d1937",
+   "objects": [
+    "council stolen goods chest",
+    "till",
+    "private container"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Riana": {
+   "revision": "963686c646aba091f01a0d4015ad42358e538e80f957701893723fc0f268f2ea",
+   "objects": [
+    "reading desk",
+    "records chest",
+    "private container"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_SaintRoris": {
+   "revision": "800ee00ba48d240b30662c7de860da98de174829d25526674d90fb899da78b7d",
+   "objects": [
+    "Saint Roris shrine",
+    "offerings",
+    "private container"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_ConclaveOne": {
+   "revision": "5b4219ea7d00b266096377b0ab9e183ca5efc4c068ce4f8dd904dcf63591a364",
+   "objects": [
+    "arcane enchanter",
+    "till",
+    "private container"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Nine": {
+   "revision": "6a473d9b25316a8e2f426730e42df947fde7d5d0e910cf5788e8501c8b2ed5e2",
+   "objects": [
+    "Nine shrine",
+    "offerings"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_OldKeep": {
+   "revision": "4bc4efd9bdd4af1ec38c5e3b280baf8d231cad8d5ed039e94a8c149da12df384",
+   "objects": [
+    "arms chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_WestForge": {
+   "revision": "f92a36f49abcc29cd123b2f42dd4444626967de71b4f63d86afb76f9b9f48c52",
+   "objects": [
+    "stock chest",
+    "till"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_TollClerk": {
+   "revision": "5bf8f9ec8c83af320965fe5dac81be165921f9a7705657fbf5105d0bedbc7b20",
+   "objects": [
+    "ledger desk",
+    "till",
+    "private container"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_ResinShop": {
+   "revision": "d76c93ee539e1b127f4d95a41bfeafb4348bd7e3cec56dd26a64ca683f358a63",
+   "objects": [
+    "alchemy laboratory station",
+    "till"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_GuildGranary": {
+   "revision": "ea78fee835aad4b50f7c5e992c14aa8327dc3e5ba68ad0ab2ccdb71ba5a5b321",
+   "objects": [
+    "saltrice sacks",
+    "records chest",
+    "private container"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Cardruhn": {
+   "revision": "6735a8d085c029a8123da5bf290aeb343d032a0cbad8c99a0b9403c29377ea86",
+   "objects": [
+    "shipping strongbox",
+    "till",
+    "private container"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_TearFactors": {
+   "revision": "57720185cf5508414465b4243d23a5f7e96b0b9bd548946430ebb4fd622e4e28",
+   "objects": [
+    "vendor inventory container",
+    "till",
+    "private container"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Ulvarys": {
+   "revision": "5c76a1713487d81da505aa119ff77cdbb8138456bf2eae2ffe25627e3e119ff2",
+   "objects": [
+    "letter chest",
+    "till",
+    "private container",
+    "factor strongbox"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_DockTavern": {
+   "revision": "a068abb0804d22b6d3a4b3bc44dd258eae3c0ae616a4504246a2b9e1e12a02a4",
+   "objects": [
+    "cooking pot",
+    "till",
+    "rented bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_HideStore": {
+   "revision": "ec7120c3c424be9ed3b059455b6e9a0084e777393cfea37fba3d27f79c898c49",
+   "objects": [
+    "saltrice sacks",
+    "records chest"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_TwoLanterns": {
+   "revision": "356a714485f9e2a278473d332e648a2729ca51423368d0f80dfb566375b2fcdf",
+   "objects": [
+    "member chest",
+    "member bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal01": {
+   "revision": "fec9408b8b95e16a22153055fc96f5edb71944c33b94deaf214edd48fa0303ab",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal02": {
+   "revision": "75024792f2f8f0df964416f225dbf7cdda026ab3567334073003f60c7ae7a628",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal03": {
+   "revision": "786d4cc3a08ae10f4aff3783398a1aadaa62ca6cf9d6a110c735e3a68c309cd3",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal04": {
+   "revision": "4cf6131435689c0b3b529dd672706cb1482a3d359395c61a7b34ad4ba6c7721a",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal05": {
+   "revision": "1504108806207cb7acd9891cf111af972ad0b47fa1bea5dc712cfd6ec0975e11",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal06": {
+   "revision": "8f50bcb3c836fea504f3e7c3ffefb5198406c8aa28fd244068d794ad08cf7c86",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal07": {
+   "revision": "9f7ea5d6bbed87f4939d04a1cce2e3ef205482fe05ca836e885d19eba27e5d2a",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal08": {
+   "revision": "7fbbe31d24b9ef09e8980bb11335408e1bc13609b370718dd5e1c649d6b052af",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal09": {
+   "revision": "7a5cf6801ad9bb487dc4f1b29b82de721cc20e7ee6b97330d1bfc2ef9da916b2",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal10": {
+   "revision": "1026ca20b8681760b71604177f00fda3330f547ad9dc0677ea8b9437b1df3043",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal11": {
+   "revision": "77eace0f7bebf578061534547192865b2df428cb14171941cf60958fd535b7c3",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal12": {
+   "revision": "a5a0c8ccb4b62f7c327e1cf3b7753760794758b1c2bb7e1f6a41c4ad646793fa",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal13": {
+   "revision": "ace0b69c1cb5a7017cef3e9366b13c7f31f78e9fab7e0fcaf87fb1690d9a3d70",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal14": {
+   "revision": "5839264710612ac500b4673bec3462194785f454c93b2d003bb0e31fd4b0d110",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal15": {
+   "revision": "2cf3c8b0cebfbaadbb577da2b8da21e34bc92f9b29a6566566b8da144fe9b825",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal16": {
+   "revision": "47aed9a67fe737c112529b4adea880b7b85f52e7f956560d62d52daf2b5b8adc",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal17": {
+   "revision": "f613b3a051013525476e23b32dfe6f0165ba1a7d9648836578a4a5480ad118a8",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal18": {
+   "revision": "3fc2825fc144c23f4a53a0d7e8b624df117eba89a7e037c5a9e13e12439a22b7",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal19": {
+   "revision": "df2b30a258a39171fd0b616a87907ab944b217b21af4722aaa34b87f56a6b493",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal20": {
+   "revision": "4c4a536d50b2bc57fcbca4cdfd1f8272217b5ad23953d2e8f9a1f680340ee6ae",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal21": {
+   "revision": "66ed01ac29b859ea596a6e58638d5517dc7b3064afe9e393dd06f24acdf17d56",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal22": {
+   "revision": "b0de84023b71f61942e5b4686e45113a395ea206548009c0474aef820ccc550c",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal23": {
+   "revision": "621f332966eb04c3aa1d927865f9a97400286c6d88f1970b06f704af3783bb9f",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal24": {
+   "revision": "61d6ed1cc0e36f15c9e4488f51c21238e8ceda69e12f3ebf2cb1f98a28e47a59",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal25": {
+   "revision": "81b8cbb8b1f9bb9cfe2580b5c844e0956963be208969153c40ed76b17cf65785",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal26": {
+   "revision": "f59faa3349cd60d208574f2319dfc8e66831d0e32a13a1eec4b793dd6cde88ba",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal27": {
+   "revision": "c6c308a4e318181867d848ee28225a488e720f5e3e71638b609c7ce7a0fd97a9",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "HomeThorn_Canal28": {
+   "revision": "80e0da73cd19e8a7d0c4083d7af81075ce4077b2d4ff3dde2234f5e3c8e9e483",
+   "objects": [
+    "household chest",
+    "single bed"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "QueenCabin": {
+   "revision": "9f2194c0bf3ae5d5778c3e822a38d7c594794c4c8198c2f3a66b2646b26f24c7",
+   "objects": [
+    "captain berth",
+    "chart bench"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "QueenHold": {
+   "revision": "2597a3915b2eb7954d0dc4f5a882d7165aa0774d92c6f2b6445a2f8d9dc14d00",
+   "objects": [
+    "bound dead cargo",
+    "binding-stone strongbox"
+   ],
+   "clear": true,
+   "issues": []
+  },
+  "PacketHold": {
+   "revision": "87be9a9844db9ba58f74a61abb2f2a7763529e3cb8e741a321948a9efc22e58c",
+   "objects": [
+    "salt bin"
+   ],
+   "clear": true,
+   "issues": []
+  }
+ }
+}
