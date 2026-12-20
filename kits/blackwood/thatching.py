@@ -36,7 +36,7 @@ def _reed(f,m,path,r,n=5,*,loop=False,guide=(0,0,1)):
         length=end
 
 
-def _bundle(f,point,mid,width,front,back,reach,depth,scale,rng,*,edge=False):
+def _bundle(f,point,mid,width,front,back,reach,depth,scale,rng,*,edge=False,returned=False):
     """One conical or straight sheaf. The head tucks under the next course.
     point(u,v,lift) follows the support, and v increases toward the gutter.
     """
@@ -60,7 +60,8 @@ def _bundle(f,point,mid,width,front,back,reach,depth,scale,rng,*,edge=False):
         if edge:
             d=point(mid+u/scale,front-.14,-.026)
             e=point(mid+v/scale,front-.14,-.026)
-            f.face('rush',[K,L,d,e],shift)
+            heel = f.sheet if returned else f.face
+            heel('rush',[K,L,d,e],shift)
     for side,(p,l,b,u,t) in enumerate((profiles[0],profiles[-1])):
         f.face(mat,[p,l,b][::1 if side else -1],shift)
     # Tear narrow splints from actual cut points. Vary the drop, width,
@@ -74,9 +75,14 @@ def _bundle(f,point,mid,width,front,back,reach,depth,scale,rng,*,edge=False):
         b=point(x-q,t+rng.uniform(-.019,.036),lift*1.04)
         tip=point(x+q*.64,t+d*.841,lift*rng.uniform(.447,.795))
         tint='straw' if rng.random()<.205 else mat
-        f.face(tint,[A,b,pt,tip],shift)
+        if returned:
+            # Opposite fans over the same diagonal even on a twisted splint.
+            f.sheet(tint,[A,b,pt,tip],shift)
+        else:
+            f.face(tint,[A,b,pt,tip],shift)
+            if edge:
+                f.face(mat,[tip,pt,b,A],shift)
         if edge:
-            f.face(mat,[tip,pt,b,A],shift)
             # Short split ends turn down from the visible lip. Do not let
             # them become wide, flat triangular tabs at eye level.
             for side in ((-1,1) if scale!=1 else ()):
@@ -322,8 +328,9 @@ def hem(f):
 
 
 
-def _straight(f,pt,width,head,foot,rows,rng,*,outshut=False):
+def _straight(f,pt,width,head,foot,rows,rng,*,outshut=False,returned=False):
     """Dress a bay of pitched or lean-to roofing, supported on existing poles."""
+    skin = f.sheet if returned else f.face
     count=round(width/.255)
     pitch=width/count
     step=(foot-head)/rows
@@ -352,7 +359,7 @@ def _straight(f,pt,width,head,foot,rows,rng,*,outshut=False):
                                                    (u+drift,(step+reach+lap)*1.1))))
             for (left,L),(right,R) in zip(stations,stations[1:]):
                 for i in (1,0):
-                    f.face('rush',[left[i],right[i],right[i+1],left[i+1]],phase,
+                    skin('rush',[left[i],right[i],right[i+1],left[i+1]],phase,
                            [L[i],R[i],R[i+1],L[i+1]])
             continue
         if f.lod:
@@ -365,7 +372,7 @@ def _straight(f,pt,width,head,foot,rows,rng,*,outshut=False):
             x=(i+.5)*pitch-width*.5
             reach=rng.uniform(.022,.107)+.039*cos(3.19*x+j)
             _bundle(f,pt,x,pitch,v,head if j==rows-1 else v-step-.086,reach,
-                    .173 if edge else .148,1,rng,edge=edge)
+                    .173 if edge else .148,1,rng,edge=edge,returned=returned)
     if f.lod:return
     # Cut reed ends wrap over the rain stop at the foot of each bay.
     for i in range(ceil(width/.031)):
@@ -380,9 +387,9 @@ def _straight(f,pt,width,head,foot,rows,rng,*,outshut=False):
         m='straw' if rng.random()<.134 else 'rush'
         phase=(rng.random(),rng.random())
         for j in range(2):
-            f.face(m,[base[j],fold[j],fold[j+1],base[j+1]],phase)
-            f.face(m,[fold[j],tip,fold[j+1]],phase)
-        f.face('rush',[fold[2],tip,fold[0]],phase)
+            skin(m,[base[j],fold[j],fold[j+1],base[j+1]],phase)
+            skin(m,[fold[j],tip,fold[j+1]],phase)
+        skin('rush',[fold[2],tip,fold[0]],phase)
     # External battens compress the reed mat. At every crossing a figure-eight
     # lashing is pinned round the thinner cane keeper.
     keepers=max(2,round(width/.635))

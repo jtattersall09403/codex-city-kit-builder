@@ -50,6 +50,17 @@ def _window(f, reed):
 
 
 def _bay(f, family, door):
+    _wall(f, family, door)
+    # A recessed bed under the next lift. The two shell faces and lintel
+    # are independently worked and can retreat several mm at a course end.
+    # Carry the bearing slightly past the bay ends. Keep all openings clear.
+    stone = dict(reed='wicker',dres='ochre',imperial='brick',palace='plaster')[family]
+    f.box(stone,0,.192,RISE,BAY,.137,.078)
+    f.box(stone,BAY/2,.192,RISE,.092,.091,.056)
+    f.hit(0,.192,RISE,BAY,.137,.078)
+
+
+def _wall(f, family, door):
     if not door:
         # Fixed windows. A shot cannot penetrate the grille into an empty shell.
         f.hit(0, .227 if family == 'reed' else .173, 1.73, 1.16, .087, 1.44)
@@ -194,7 +205,7 @@ def _roof(f, depth, reed, end):
             def sheaf(u,v,lift):
                 x = (right-1.6)*.5-side*u
                 return x,side*v,z(x,v)+lift
-            thatching._straight(f,sheaf,width,0.,run,depth*2+1,Random(f.key+str(side)),outshut=True)
+            thatching._straight(f,sheaf,width,0.,run,depth*2+1,Random(f.key+str(side)),outshut=True,returned=True)
         else:
             # Courses overlap along the pitch. Round barge rolls turn up at
             # the outer verge. Their lower beds follow the same curved stations.
@@ -219,6 +230,19 @@ def _roof(f, depth, reed, end):
     for x,X in zip(spans,spans[1:]):
         f.beam(wood if reed else 'patina',(x,0,z(x,0)+.112),(X,0,z(X,0)+.112),
                .298,rounds=9)
+    if not end:
+        # Tongue the running boards into their neighbours below the tile
+        # bed. Use two depths so adjacent runs never share exposed faces.
+        for edge in (-1,1):
+            for side in (-1,1):
+                for i in range(stages):
+                    v, V = run*i/stages, run*(i+1)/stages
+                    def tongue(t):
+                        return z(0,t)-.112+edge*.043
+                    a, b = tongue(v), tongue(V)
+                    with f.at(x=edge*BAY/2,a=pi/2):
+                        f.slab(material,[(side*v,a-.032),(side*V,b-.032),
+                                         (side*V,b+.032),(side*v,a+.032)][::side],0,.105)
     f.socket('ridge', 0, 0, z(0,0))
 
 
@@ -246,6 +270,14 @@ def _walk(f, entry):
             f.beam('smoked',(s*1.601,-2.11,2.497),(0,-2.11,3.958),.176,.202,.012)
             p=[(0,3.933),(s*1.596,2.474),(s*1.596,2.679),(0,4.112)]
             f.slab('smoked',p[::s],-.978,2.259)
+            # The porch eave is level. The flanking walk climbs 448 mm
+            # to the wall. Return the tiles up its cheek and dress a rolled
+            # cover over both edges. Keep the soffit above the tie.
+            with f.at(x=s*BAY/2,a=pi/2):
+                f.slab('smoked',[(-2.125,2.561),(.016,2.561),
+                                 (.016,3.141),(-2.125,2.706)],0,.123)
+            f.beam('smoked',(s*BAY/2,-2.144,2.712),
+                   (s*BAY/2,.017,3.15),.144,rounds=8)
         f.slab('quarry',[(-.41,2.521),(.41,2.521),(0,3.393)],-1.819,.071)
         b('bronze',0,-1.865,2.933,.053,.063,.813,.009)
     else:
@@ -289,7 +321,7 @@ def _lantern(f):
 def _hip(f,w,d):
     W,D=w*BAY+1.26,d*BAY+1.26
     H,R=1.174*d+.412,max(1.6,(w-d)*BAY+.824)
-    roofing.hip(f,W,D,-.039,H,R)
+    roofing.hip(f,W,D,-.039,H,R,return_second=True)
     # The hip's rake reduces the projected width toward the ridge.
     for j in range(4):
         with f.at(z=-.039,a=j*pi/2):
@@ -300,6 +332,20 @@ def _hip(f,w,d):
             length=np.linalg.norm(up)
             up/=length
             axes=np.column_stack(([1.,0.,0.],up,[0.,-up[2],up[1]]))
+            # Cover the triangular void between two tapered stair-step
+            # hulls with a raking hip rib under the existing tile roll.
+            # At the centre of each of the eight bands the two plates
+            # meet. The maximum transverse gap is half a band at its foot.
+            start=np.array([-width/2,-base,0.])
+            vector=np.array([(width-ridge)/2,span/2,H])
+            length_hip=np.linalg.norm(vector)
+            along=vector/length_hip
+            cross=np.array([-along[1],along[0],0.])
+            cross/=np.linalg.norm(cross)
+            half=abs(cross[0])*vector[0]/16 + .015
+            with f.at(*(start+vector*.5-[0,0,.075]),
+                      axes=np.column_stack((cross,np.cross(along,cross),along))):
+                f.hit(0,0,0,half*2,.168,length_hip+.024)
             with f.at(0,-base,0,axes=axes):
                 for i in range(8):
                     t=(i+.5)/8
@@ -327,7 +373,12 @@ def assemble(lib, put, style, w, d, levels):
     roof=levels*RISE
     if style == 'imperial':
         key='TmHip'+str(w)+str(d)
-        lib.setdefault(key,partial(_hip,w=w,d=d))
+        if key not in lib:
+            # Request the common Hip recipe's fired game-distance pans before
+            # assigning our site key. The clay sheet had a bright orange cast.
+            stock=f'Hip{w}x{d}'
+            catalogue={stock:partial(_hip,w=w,d=d)}
+            lib[key]=roofing.fired_distant(catalogue,[stock])[stock]
         put(key,0,0,roof,0)
         return
     if style=='temple':

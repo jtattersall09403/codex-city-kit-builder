@@ -66,7 +66,7 @@ def _lap(f,mat,phase,mouth,lip,bore,head,heel,u,v,a,b,chip,crest,eased,closed):
         f.face(mat,end if j==0 else end[::-1],phase)
 
 
-def _roll(f,x,a,b,base,r,mat,*,starter=False,crest=False,divisions=None,tail_radius=None,stream=None,terminal=False):
+def _roll(f,x,a,b,base,r,mat,*,starter=False,crest=False,divisions=None,tail_radius=None,stream=None,terminal=False,return_bore=False):
     """A splayed barrel section, fired with a swept lip. The visible mouths
     and crests are solid shells. Only a field course with both ends in lap
     can share its hidden back with the roof bed at game resolution.
@@ -99,7 +99,7 @@ def _roll(f,x,a,b,base,r,mat,*,starter=False,crest=False,divisions=None,tail_rad
     chip=max(1,min(n-1,round(strike*n/gauge))) if strike>0 else -1
     thick=.022 if crest else .016
     end=r-(.029 if crest else .019) if tail_radius is None else tail_radius
-    closed=starter or crest or not game
+    closed=starter or crest or not game or return_bore
     eased=starter or crest and not game
     mouth=[];head=[];bore=[];heel=[];lip=[]
     for j in range(n+1):
@@ -220,7 +220,7 @@ def _flat(f,left,right,y,lb,rb,z,mat,starter):
         f.face(mat,[d,c,q,p],phase)
 
 
-def tiles(f,width,slope,*,bed=.032,top=None,spacing=.312,course=.42,overhang=.063,dark=False):
+def tiles(f,width,slope,*,bed=.032,top=None,spacing=.312,course=.42,overhang=.063,dark=False,return_second=False):
     """Dress an existing roof plane. The hidden water barrier belongs to the host."""
     top=width if top is None else top
     if min(width,slope,spacing,course)<=0 or not 0<=top<=width:
@@ -257,7 +257,7 @@ def tiles(f,width,slope,*,bed=.032,top=None,spacing=.312,course=.42,overhang=.06
             if a>end-.054:break
             b=min((i+1)*gauge+.015,end)
             _roll(f,x,a,b,bed+.008,r+rng.uniform(-.002,.002),
-                  colour(.157 if i else .184),starter=not i)
+                  colour(.157 if i else .184),starter=not i,return_bore=return_second and i==1)
 
 
 def eaves(f,L,slope):
@@ -480,7 +480,7 @@ def _weatherbed(f,width,slope,top,bed,thickness):
         local[:,2]=0.
 
 
-def sheet(f,width,slope,*,top=None,bed=.031,thickness=.166,m='clay'):
+def sheet(f,width,slope,*,top=None,bed=.031,thickness=.166,m='clay',return_second=False):
     """A weather barrier and courses for a single pitched, shed or hip face."""
     top=width if top is None else top
     if not 0<=top<=width or thickness<=0 or min(width,slope)<=0:
@@ -497,7 +497,7 @@ def sheet(f,width,slope,*,top=None,bed=.031,thickness=.166,m='clay'):
         f.loft(far if f.lod else 'smoked',
                [[(x,y,z) for x,y in outline] for z in (bed-thickness,bed)])
         if f.lod and far=='fired':_far_pans(f,slope,width=width,top=top,bed=bed)
-    tiles(f,width,slope,bed=bed,top=top,dark=m=='umber')
+    tiles(f,width,slope,bed=bed,top=top,dark=m=='umber',return_second=return_second)
 
 
 def seam(f,p,q):
@@ -514,8 +514,10 @@ def seam(f,p,q):
         _crest(f,length)
 
 
-def hip(f,w,d,z,h,ridge,m='clay',*,lined=False):
+def hip(f,w,d,z,h,ridge,m='clay',*,lined=False,return_second=False):
     """Four adjoining faces. kit.hip argument order and framing dimensions."""
+    # Second-row barrels can show their insides over the starter course
+    # on a steep roof viewed from under a projecting eave.
     if min(w,d,h)<=0 or not 0<=ridge<w or m not in ('clay','umber'):
         raise ValueError('A hipped tile roof needs a ridge shorter than its long side')
     for j in range(4):
@@ -526,7 +528,7 @@ def hip(f,w,d,z,h,ridge,m='clay',*,lined=False):
             run=depth/2-inset
             L=hypot(run,h)
             with f.at(0,-depth/2,0,axes=np.array([[1,0,0],[0,run/L,-h/L],[0,h/L,run/L]])):
-                sheet(f,width,L,top=end,bed=0.,thickness=.142,m=m)
+                sheet(f,width,L,top=end,bed=0.,thickness=.142,m=m,return_second=return_second)
                 if lined and not f.lod:
                     from loftboards import lining
                     lining(f,width,L,end,h,.142,j)
