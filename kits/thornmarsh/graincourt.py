@@ -35,6 +35,19 @@ def burned_arch(f):
             c=(side*hi,-.19,z+1.1/6)
             f.beam('ivory',a,c,.202,.323,.011)
         b('patina',side*.83,-.23,1.743,.492,.39,.142,.012)
+    # The front shelf projects beyond the line of the surviving masonry.
+    # Two corbels take its outer edge, a return course ties the springers
+    # to the brickwork. A weathered coping follows the truncated rear wall.
+    for side in (-1,1):
+        b('patina',.398*side,-.205,.371,.211,.52,.318,.019)
+        b('ivory',.398*side,-.281,.508,.263,.637,.088,.01)
+        b('oldstone',1.059*side,.394,1.483,.215,.253,2.57,.011)
+        b('patina',1.059*side,.39,2.652,.252,.289,.175,.015)
+        b('ivory',side*.74,-.207,1.804,.275,.402,.109,.009)
+    for i in range(4):
+        b('patina',(i-1.5)*.587,.229,2.741,.581,.466,.12,.012)
+    for z,w in ((2.29,1.94),(2.417,1.53),(2.544,1.04)):
+        b('freestone',0,.398,z,w,.106,.119,.008)
     b('basalt',0,-.408,.592,1.253,.445,.147,.02,True)
     f.turn('bronze',0,-.372,[(.656,.157),(.704,.155),(.84,.325),(.865,.336),(.874,.3),(.738,.114)],18)
     f.socket('offering',0,-.368,.853)

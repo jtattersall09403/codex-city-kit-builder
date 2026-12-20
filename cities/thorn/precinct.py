@@ -10,7 +10,7 @@ def dress(lib,place,local,plan):
     put=local('TwoLanterns',house['x'],house['y'],house['z'],house['a'])
     for sign in (-1,1):
         put('PairLamp',1.471*sign,-1.6*house['d']-.103,2.541)
-    for x,y in [(-58,-66),(-46,-66),(-100,-86),(-39,-80),(-19,-80),
+    for x,y in [(-60.13,-65.96),(-46,-66),(-100,-86),(-39,-80),(-19,-80),
                 (41,-80),(41,-72),(58,-73),(58,-79),(-131,-94)]:
         place('CourtLight',x,y,-.026,0,'Way lights')
     for x in [-58.4,-55.2,-48.8,-45.6]:

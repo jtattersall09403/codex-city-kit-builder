@@ -30,6 +30,8 @@ def lines(p,roads):
                               ((-8.06,0),(-7.44,.219),(-6.38,.055))]
     x,y=p['hist']
     walks['Hist']=[[x,y-6.3,0],[x,y-4.37,0]]
+    walks['First burning']=[[-57.9,-64.35,0],[-57.9,-65.49,0]]
+    walks['Nine precinct']=[[-83,-66.75,0],[-83,-67.78,0]]
     for name,(x,y,turn) in p['stations'].items():
         for side,role in ((1,'attendant'),(-1,'buyer')):
             walks[f'stall/{name}/{role}']=[[x-sin(turn*np.pi/2)*d*side,
