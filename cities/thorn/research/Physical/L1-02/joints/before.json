@@ -1,0 +1,2210 @@
+{
+ "script": "bc53aa089925c3434f0188f3cc9a27a8f00164a0050fb42521e5c5ca7eaa7753",
+ "atlas": "b3233201a7a0d9b3a906bffe9deb79aa0fca081b0092993bb0d00742e1e7c837",
+ "geometry": [
+  "4ca90c39355d3bc7ea49d3b77dff65a820adae2993d10149184faa017fd2637a",
+  "7b6080352c2507918bf6a4750af898133aa04ead1c7766e16595e7a7cf42eed1"
+ ],
+ "cases": {
+  "ThornPalace": {
+   "kind": [
+    "palace",
+    5,
+    3,
+    2,
+    "house"
+   ],
+   "render": {
+    "roof": {
+     "rays": 331824,
+     "missed": 36,
+     "first": [
+      4.7993,
+      -3.8477,
+      17.8
+     ],
+     "last": [
+      -4.8007,
+      0.1773,
+      17.8
+     ]
+    },
+    "front": {
+     "rays": 246333,
+     "missed": 167,
+     "first": [
+      -5.4477,
+      -3.89,
+      3.3993
+     ],
+     "last": [
+      7.6023,
+      -3.89,
+      3.3993
+     ]
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 114,
+     "first": [
+      7.09,
+      -2.2477,
+      3.3993
+     ],
+     "last": [
+      7.09,
+      4.4023,
+      3.3993
+     ]
+    },
+    "rear": {
+     "rays": 253704,
+     "missed": 206,
+     "first": [
+      5.4477,
+      3.89,
+      3.3993
+     ],
+     "last": [
+      -7.6023,
+      3.89,
+      3.3993
+     ]
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 114,
+     "first": [
+      -7.09,
+      2.2477,
+      3.3993
+     ],
+     "last": [
+      -7.09,
+      -4.4023,
+      3.3993
+     ]
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 331824,
+     "missed": 40,
+     "first": [
+      4.7993,
+      -3.8477,
+      17.8
+     ],
+     "last": [
+      4.8003,
+      -3.3477,
+      17.8
+     ]
+    },
+    "front": {
+     "rays": 246333,
+     "missed": 0
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 253704,
+     "missed": 0
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 331824,
+     "missed": 0
+    },
+    "front": {
+     "rays": 246333,
+     "missed": 30,
+     "first": [
+      -7.9727,
+      -3.89,
+      6.8003
+     ],
+     "last": [
+      7.9773,
+      -3.89,
+      6.8023
+     ]
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 253704,
+     "missed": 30,
+     "first": [
+      7.9727,
+      3.89,
+      6.8003
+     ],
+     "last": [
+      -7.9773,
+      3.89,
+      6.8023
+     ]
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 0
+    }
+   }
+  },
+  "Vicecanons": {
+   "kind": [
+    "imperial",
+    5,
+    3,
+    2,
+    "house"
+   ],
+   "render": {
+    "roof": {
+     "rays": 331824,
+     "missed": 0
+    },
+    "front": {
+     "rays": 246333,
+     "missed": 269,
+     "first": [
+      -4.8047,
+      -3.89,
+      3.3993
+     ],
+     "last": [
+      4.8003,
+      -3.89,
+      3.4043
+     ]
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 146,
+     "first": [
+      7.09,
+      -1.6047,
+      3.3993
+     ],
+     "last": [
+      7.09,
+      1.6003,
+      3.4043
+     ]
+    },
+    "rear": {
+     "rays": 253704,
+     "missed": 292,
+     "first": [
+      4.8047,
+      3.89,
+      3.3993
+     ],
+     "last": [
+      -4.8003,
+      3.89,
+      3.4043
+     ]
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 146,
+     "first": [
+      -7.09,
+      1.6047,
+      3.3993
+     ],
+     "last": [
+      -7.09,
+      -1.6003,
+      3.4043
+     ]
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 331824,
+     "missed": 0
+    },
+    "front": {
+     "rays": 246333,
+     "missed": 0
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 253704,
+     "missed": 0
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 331824,
+     "missed": 3855,
+     "first": [
+      -7.3227,
+      -4.0227,
+      17.8
+     ],
+     "last": [
+      7.3023,
+      4.0023,
+      17.8
+     ]
+    },
+    "front": {
+     "rays": 246333,
+     "missed": 0
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 253704,
+     "missed": 0
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 0
+    }
+   }
+  },
+  "Riana": {
+   "kind": [
+    "dres",
+    3,
+    3,
+    2,
+    "house"
+   ],
+   "render": {
+    "roof": {
+     "rays": 198916,
+     "missed": 36,
+     "first": [
+      1.5993,
+      -3.8477,
+      17.8
+     ],
+     "last": [
+      -1.6007,
+      0.1773,
+      17.8
+     ]
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 2,
+     "first": [
+      1.6003,
+      -3.89,
+      3.3993
+     ],
+     "last": [
+      1.6003,
+      -3.89,
+      3.3993
+     ]
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 0
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 198916,
+     "missed": 40,
+     "first": [
+      1.5993,
+      -3.8477,
+      17.8
+     ],
+     "last": [
+      1.6003,
+      -3.3477,
+      17.8
+     ]
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 198916,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 30,
+     "first": [
+      -4.7727,
+      -3.89,
+      6.8003
+     ],
+     "last": [
+      4.7773,
+      -3.89,
+      6.8023
+     ]
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 30,
+     "first": [
+      4.7727,
+      3.89,
+      6.8003
+     ],
+     "last": [
+      -4.7773,
+      3.89,
+      6.8023
+     ]
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 0
+    }
+   }
+  },
+  "SaintRoris": {
+   "kind": [
+    "temple",
+    3,
+    2,
+    2,
+    "house"
+   ],
+   "render": {
+    "roof": {
+     "rays": 123096,
+     "missed": 4,
+     "first": [
+      -1.6007,
+      0.9273,
+      17.8
+     ],
+     "last": [
+      -1.5997,
+      1.8523,
+      17.8
+     ]
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 75,
+     "first": [
+      -2.2477,
+      -2.29,
+      3.3993
+     ],
+     "last": [
+      4.4023,
+      -2.29,
+      3.3993
+     ]
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 68,
+     "first": [
+      3.89,
+      -0.6477,
+      3.3993
+     ],
+     "last": [
+      3.89,
+      2.8023,
+      3.3993
+     ]
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 114,
+     "first": [
+      2.2477,
+      2.29,
+      3.3993
+     ],
+     "last": [
+      -4.4023,
+      2.29,
+      3.3993
+     ]
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 68,
+     "first": [
+      -3.89,
+      0.6477,
+      3.3993
+     ],
+     "last": [
+      -3.89,
+      -2.8023,
+      3.3993
+     ]
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 123096,
+     "missed": 10,
+     "first": [
+      -1.6007,
+      0.9023,
+      17.8
+     ],
+     "last": [
+      -1.5997,
+      1.8523,
+      17.8
+     ]
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 30,
+     "first": [
+      -4.7727,
+      -2.29,
+      6.8003
+     ],
+     "last": [
+      4.7773,
+      -2.29,
+      6.8023
+     ]
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 30,
+     "first": [
+      4.7727,
+      2.29,
+      6.8003
+     ],
+     "last": [
+      -4.7773,
+      2.29,
+      6.8023
+     ]
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   }
+  },
+  "ConclaveOne": {
+   "kind": [
+    "dres",
+    3,
+    2,
+    2,
+    "house"
+   ],
+   "render": {
+    "roof": {
+     "rays": 123096,
+     "missed": 4,
+     "first": [
+      -1.6007,
+      0.9273,
+      17.8
+     ],
+     "last": [
+      -1.5997,
+      1.8523,
+      17.8
+     ]
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 2,
+     "first": [
+      1.6003,
+      -2.29,
+      3.3993
+     ],
+     "last": [
+      1.6003,
+      -2.29,
+      3.3993
+     ]
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 123096,
+     "missed": 10,
+     "first": [
+      -1.6007,
+      0.9023,
+      17.8
+     ],
+     "last": [
+      -1.5997,
+      1.8523,
+      17.8
+     ]
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 30,
+     "first": [
+      -4.7727,
+      -2.29,
+      6.8003
+     ],
+     "last": [
+      4.7773,
+      -2.29,
+      6.8023
+     ]
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 30,
+     "first": [
+      4.7727,
+      2.29,
+      6.8003
+     ],
+     "last": [
+      -4.7773,
+      2.29,
+      6.8023
+     ]
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   }
+  },
+  "Nine": {
+   "kind": [
+    "imperial",
+    3,
+    2,
+    1,
+    "house"
+   ],
+   "render": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 68449,
+     "missed": 0
+    },
+    "right": {
+     "rays": 46920,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "left": {
+     "rays": 46920,
+     "missed": 0
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 68449,
+     "missed": 0
+    },
+    "right": {
+     "rays": 46920,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "left": {
+     "rays": 46920,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 123096,
+     "missed": 996,
+     "first": [
+      -4.3977,
+      -2.7977,
+      14.4
+     ],
+     "last": [
+      4.4023,
+      2.8023,
+      14.4
+     ]
+    },
+    "front": {
+     "rays": 68449,
+     "missed": 0
+    },
+    "right": {
+     "rays": 46920,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "left": {
+     "rays": 46920,
+     "missed": 0
+    }
+   }
+  },
+  "OldKeep": {
+   "kind": [
+    "imperial",
+    3,
+    2,
+    2,
+    "house"
+   ],
+   "render": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 123,
+     "first": [
+      -1.6047,
+      -2.29,
+      3.3993
+     ],
+     "last": [
+      1.6003,
+      -2.29,
+      3.4043
+     ]
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 73,
+     "first": [
+      3.89,
+      -0.0047,
+      3.3993
+     ],
+     "last": [
+      3.89,
+      0.0003,
+      3.4043
+     ]
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 146,
+     "first": [
+      1.6047,
+      2.29,
+      3.3993
+     ],
+     "last": [
+      -1.6003,
+      2.29,
+      3.4043
+     ]
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 73,
+     "first": [
+      -3.89,
+      0.0047,
+      3.3993
+     ],
+     "last": [
+      -3.89,
+      -0.0003,
+      3.4043
+     ]
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 123096,
+     "missed": 996,
+     "first": [
+      -4.3977,
+      -2.7977,
+      17.8
+     ],
+     "last": [
+      4.4023,
+      2.8023,
+      17.8
+     ]
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   }
+  },
+  "WestForge": {
+   "kind": [
+    "reed",
+    3,
+    3,
+    1,
+    "house"
+   ],
+   "render": {
+    "roof": {
+     "rays": 198916,
+     "missed": 0
+    },
+    "front": {
+     "rays": 68449,
+     "missed": 0
+    },
+    "right": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "left": {
+     "rays": 75820,
+     "missed": 0
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 198916,
+     "missed": 68,
+     "first": [
+      -1.5997,
+      -0.4477,
+      14.4
+     ],
+     "last": [
+      -1.5997,
+      1.1773,
+      14.4
+     ]
+    },
+    "front": {
+     "rays": 68449,
+     "missed": 0
+    },
+    "right": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "left": {
+     "rays": 75820,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 198916,
+     "missed": 0
+    },
+    "front": {
+     "rays": 68449,
+     "missed": 0
+    },
+    "right": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "left": {
+     "rays": 75820,
+     "missed": 0
+    }
+   }
+  },
+  "ResinShop": {
+   "kind": [
+    "reed",
+    3,
+    2,
+    1,
+    "house"
+   ],
+   "render": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 68449,
+     "missed": 0
+    },
+    "right": {
+     "rays": 46920,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "left": {
+     "rays": 46920,
+     "missed": 0
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 123096,
+     "missed": 63,
+     "first": [
+      1.5993,
+      -0.6977,
+      14.4
+     ],
+     "last": [
+      1.6003,
+      2.7523,
+      14.4
+     ]
+    },
+    "front": {
+     "rays": 68449,
+     "missed": 0
+    },
+    "right": {
+     "rays": 46920,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "left": {
+     "rays": 46920,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 68449,
+     "missed": 0
+    },
+    "right": {
+     "rays": 46920,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "left": {
+     "rays": 46920,
+     "missed": 0
+    }
+   }
+  },
+  "GuildGranary": {
+   "kind": [
+    "dres",
+    3,
+    2,
+    2,
+    "warehouse"
+   ],
+   "render": {
+    "roof": {
+     "rays": 123096,
+     "missed": 4,
+     "first": [
+      -1.6007,
+      0.9273,
+      17.8
+     ],
+     "last": [
+      -1.5997,
+      1.8523,
+      17.8
+     ]
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 2,
+     "first": [
+      1.6003,
+      -2.29,
+      3.3993
+     ],
+     "last": [
+      1.6003,
+      -2.29,
+      3.3993
+     ]
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 123096,
+     "missed": 10,
+     "first": [
+      -1.6007,
+      0.9023,
+      17.8
+     ],
+     "last": [
+      -1.5997,
+      1.8523,
+      17.8
+     ]
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 30,
+     "first": [
+      -4.7727,
+      -2.29,
+      6.8003
+     ],
+     "last": [
+      4.7773,
+      -2.29,
+      6.8023
+     ]
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 30,
+     "first": [
+      4.7727,
+      2.29,
+      6.8003
+     ],
+     "last": [
+      -4.7773,
+      2.29,
+      6.8023
+     ]
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   }
+  },
+  "Ulvarys": {
+   "kind": [
+    "dres",
+    5,
+    3,
+    2,
+    "warehouse"
+   ],
+   "render": {
+    "roof": {
+     "rays": 331824,
+     "missed": 36,
+     "first": [
+      4.7993,
+      -3.8477,
+      17.8
+     ],
+     "last": [
+      -4.8007,
+      0.1773,
+      17.8
+     ]
+    },
+    "front": {
+     "rays": 246333,
+     "missed": 2,
+     "first": [
+      1.6003,
+      -3.89,
+      3.3993
+     ],
+     "last": [
+      1.6003,
+      -3.89,
+      3.3993
+     ]
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 253704,
+     "missed": 0
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 0
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 331824,
+     "missed": 40,
+     "first": [
+      4.7993,
+      -3.8477,
+      17.8
+     ],
+     "last": [
+      4.8003,
+      -3.3477,
+      17.8
+     ]
+    },
+    "front": {
+     "rays": 246333,
+     "missed": 0
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 253704,
+     "missed": 0
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 331824,
+     "missed": 0
+    },
+    "front": {
+     "rays": 246333,
+     "missed": 30,
+     "first": [
+      -7.9727,
+      -3.89,
+      6.8003
+     ],
+     "last": [
+      7.9773,
+      -3.89,
+      6.8023
+     ]
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 253704,
+     "missed": 30,
+     "first": [
+      7.9727,
+      3.89,
+      6.8003
+     ],
+     "last": [
+      -7.9773,
+      3.89,
+      6.8023
+     ]
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 0
+    }
+   }
+  },
+  "DockTavern": {
+   "kind": [
+    "reed",
+    3,
+    3,
+    2,
+    "house"
+   ],
+   "render": {
+    "roof": {
+     "rays": 198916,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 8,
+     "first": [
+      1.6013,
+      -3.89,
+      3.3993
+     ],
+     "last": [
+      1.6023,
+      -3.89,
+      3.3993
+     ]
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 18,
+     "first": [
+      3.89,
+      -1.5987,
+      3.3993
+     ],
+     "last": [
+      3.89,
+      1.6023,
+      3.3993
+     ]
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 18,
+     "first": [
+      1.5987,
+      3.89,
+      3.3993
+     ],
+     "last": [
+      -1.6023,
+      3.89,
+      3.3993
+     ]
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 18,
+     "first": [
+      -3.89,
+      1.5987,
+      3.3993
+     ],
+     "last": [
+      -3.89,
+      -1.6023,
+      3.3993
+     ]
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 198916,
+     "missed": 68,
+     "first": [
+      -1.5997,
+      -0.4477,
+      17.8
+     ],
+     "last": [
+      -1.5997,
+      1.1773,
+      17.8
+     ]
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 2,
+     "first": [
+      1.6013,
+      -3.89,
+      3.3993
+     ],
+     "last": [
+      1.6013,
+      -3.89,
+      3.3993
+     ]
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 198916,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 0
+    }
+   }
+  },
+  "Canal01": {
+   "kind": [
+    "reed",
+    3,
+    2,
+    2,
+    "house"
+   ],
+   "render": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 8,
+     "first": [
+      1.6013,
+      -2.29,
+      3.3993
+     ],
+     "last": [
+      1.6023,
+      -2.29,
+      3.3993
+     ]
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 9,
+     "first": [
+      3.89,
+      0.0013,
+      3.3993
+     ],
+     "last": [
+      3.89,
+      0.0023,
+      3.3993
+     ]
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 18,
+     "first": [
+      1.5987,
+      2.29,
+      3.3993
+     ],
+     "last": [
+      -1.6023,
+      2.29,
+      3.3993
+     ]
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 9,
+     "first": [
+      -3.89,
+      -0.0013,
+      3.3993
+     ],
+     "last": [
+      -3.89,
+      -0.0023,
+      3.3993
+     ]
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 123096,
+     "missed": 63,
+     "first": [
+      1.5993,
+      -0.6977,
+      17.8
+     ],
+     "last": [
+      1.6003,
+      2.7523,
+      17.8
+     ]
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 2,
+     "first": [
+      1.6013,
+      -2.29,
+      3.3993
+     ],
+     "last": [
+      1.6013,
+      -2.29,
+      3.3993
+     ]
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   }
+  },
+  "Canal25": {
+   "kind": [
+    "dres",
+    3,
+    2,
+    1,
+    "house"
+   ],
+   "render": {
+    "roof": {
+     "rays": 123096,
+     "missed": 4,
+     "first": [
+      -1.6007,
+      0.9273,
+      14.4
+     ],
+     "last": [
+      -1.5997,
+      1.8523,
+      14.4
+     ]
+    },
+    "front": {
+     "rays": 68449,
+     "missed": 0
+    },
+    "right": {
+     "rays": 46920,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "left": {
+     "rays": 46920,
+     "missed": 0
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 123096,
+     "missed": 10,
+     "first": [
+      -1.6007,
+      0.9023,
+      14.4
+     ],
+     "last": [
+      -1.5997,
+      1.8523,
+      14.4
+     ]
+    },
+    "front": {
+     "rays": 68449,
+     "missed": 0
+    },
+    "right": {
+     "rays": 46920,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "left": {
+     "rays": 46920,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 68449,
+     "missed": 30,
+     "first": [
+      -4.7727,
+      -2.29,
+      3.4003
+     ],
+     "last": [
+      4.7773,
+      -2.29,
+      3.4023
+     ]
+    },
+    "right": {
+     "rays": 46920,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 75820,
+     "missed": 30,
+     "first": [
+      4.7727,
+      2.29,
+      3.4003
+     ],
+     "last": [
+      -4.7773,
+      2.29,
+      3.4023
+     ]
+    },
+    "left": {
+     "rays": 46920,
+     "missed": 0
+    }
+   }
+  },
+  "MothBarracks": {
+   "kind": [
+    "imperial",
+    3,
+    2,
+    2,
+    "MothBarracks"
+   ],
+   "render": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 123,
+     "first": [
+      -1.6047,
+      -2.29,
+      3.3993
+     ],
+     "last": [
+      1.6003,
+      -2.29,
+      3.4043
+     ]
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 73,
+     "first": [
+      3.89,
+      -0.0047,
+      3.3993
+     ],
+     "last": [
+      3.89,
+      0.0003,
+      3.4043
+     ]
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 146,
+     "first": [
+      1.6047,
+      2.29,
+      3.3993
+     ],
+     "last": [
+      -1.6003,
+      2.29,
+      3.4043
+     ]
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 73,
+     "first": [
+      -3.89,
+      0.0047,
+      3.3993
+     ],
+     "last": [
+      -3.89,
+      -0.0003,
+      3.4043
+     ]
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 123096,
+     "missed": 996,
+     "first": [
+      -4.3977,
+      -2.7977,
+      17.8
+     ],
+     "last": [
+      4.4023,
+      2.8023,
+      17.8
+     ]
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   }
+  },
+  "MothCaptain": {
+   "kind": [
+    "imperial",
+    3,
+    2,
+    2,
+    "MothCaptain"
+   ],
+   "render": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 123,
+     "first": [
+      -1.6047,
+      -2.29,
+      3.3993
+     ],
+     "last": [
+      1.6003,
+      -2.29,
+      3.4043
+     ]
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 73,
+     "first": [
+      3.89,
+      -0.0047,
+      3.3993
+     ],
+     "last": [
+      3.89,
+      0.0003,
+      3.4043
+     ]
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 146,
+     "first": [
+      1.6047,
+      2.29,
+      3.3993
+     ],
+     "last": [
+      -1.6003,
+      2.29,
+      3.4043
+     ]
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 73,
+     "first": [
+      -3.89,
+      0.0047,
+      3.3993
+     ],
+     "last": [
+      -3.89,
+      -0.0003,
+      3.4043
+     ]
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 123096,
+     "missed": 996,
+     "first": [
+      -4.3977,
+      -2.7977,
+      17.8
+     ],
+     "last": [
+      4.4023,
+      2.8023,
+      17.8
+     ]
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   }
+  },
+  "MothBond": {
+   "kind": [
+    "imperial",
+    3,
+    2,
+    2,
+    "MothBond"
+   ],
+   "render": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 123,
+     "first": [
+      -1.6047,
+      -2.29,
+      3.3993
+     ],
+     "last": [
+      1.6003,
+      -2.29,
+      3.4043
+     ]
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 73,
+     "first": [
+      3.89,
+      -0.0047,
+      3.3993
+     ],
+     "last": [
+      3.89,
+      0.0003,
+      3.4043
+     ]
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 146,
+     "first": [
+      1.6047,
+      2.29,
+      3.3993
+     ],
+     "last": [
+      -1.6003,
+      2.29,
+      3.4043
+     ]
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 73,
+     "first": [
+      -3.89,
+      0.0047,
+      3.3993
+     ],
+     "last": [
+      -3.89,
+      -0.0003,
+      3.4043
+     ]
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 123096,
+     "missed": 996,
+     "first": [
+      -4.3977,
+      -2.7977,
+      17.8
+     ],
+     "last": [
+      4.4023,
+      2.8023,
+      17.8
+     ]
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   }
+  },
+  "MothArms": {
+   "kind": [
+    "imperial",
+    3,
+    2,
+    2,
+    "MothArms"
+   ],
+   "render": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 123,
+     "first": [
+      -1.6047,
+      -2.29,
+      3.3993
+     ],
+     "last": [
+      1.6003,
+      -2.29,
+      3.4043
+     ]
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 73,
+     "first": [
+      3.89,
+      -0.0047,
+      3.3993
+     ],
+     "last": [
+      3.89,
+      0.0003,
+      3.4043
+     ]
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 146,
+     "first": [
+      1.6047,
+      2.29,
+      3.3993
+     ],
+     "last": [
+      -1.6003,
+      2.29,
+      3.4043
+     ]
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 73,
+     "first": [
+      -3.89,
+      0.0047,
+      3.3993
+     ],
+     "last": [
+      -3.89,
+      -0.0003,
+      3.4043
+     ]
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 123096,
+     "missed": 996,
+     "first": [
+      -4.3977,
+      -2.7977,
+      17.8
+     ],
+     "last": [
+      4.4023,
+      2.8023,
+      17.8
+     ]
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   }
+  }
+ }
+}
