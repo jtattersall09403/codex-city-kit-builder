@@ -1,0 +1,75 @@
+# Thorn · the city at the end of the grain bridge
+
+**Written reference, 20 December 2026.** Use this file as a brief for the workshop. [Game requirements](game.md) govern services, residents, quests and changes of state. [Physical references](evidence.md) give the period evidence and identify the extrapolations. This document describes intended views. It carries no claim that an image was generated, a placement was surveyed or a review passed.
+
+## Control sheet
+
+Give the generator the latest registered north-up terrain crop and the latest authored plan at the same extent. For the preliminary black and white mask, black means land and white means water. Grid lines are measuring aids. The axes below are metres east and north in the supplied site frame. They describe the proposed registration and can move with terrain corrections. Preserve the current surveyed water boundary, registered route, protected neighbours and the latest machine-readable placement plan wherever those refine the sketch.
+
+| Study pin | East | North | Landmark to track between views |
+| --- | ---: | ---: | --- |
+| Field Hist | −139 | −98 | One broad old crown outside the west gate |
+| West gate | −108 | −90 | Smoke and an ironworking yard just inside |
+| Northern gate | −15.8 | −30 | The gate facing the headland and inlet |
+| Palace | −52 | −53.5 | Highest civic ridge over pale masonry |
+| Market approach | −53 | −82 | Open swept square and low trade awnings |
+| South exit | −52.34 | −134 | Through route to the southwest |
+| Road 335 approach | −73 | −155 | Continuation of the road beyond the houses |
+| Bridge axis | — | −76 | From east wall near E −10 across water to the outer spit |
+| Working waterfront | +65 | −65 | Small quay on the seaward edge of the spit |
+
+For the first design study frame E −200 to +160, N −240 to +80 (360 × 320 m). Retain a larger context crop to settle field edges and the independent Fort Thornmoth boundary. In this frame palace and market differ by 1 m west and 28 m south. West gate and Hist differ by 31 m west and 8 m south. Use both controls for scale. Use the quay and the bend approaching the south exit as holdouts. The nominal 440 m town estimate includes the agricultural approaches. It gives no licence to fill the strait or annex the fort.
+
+## Master image prompt
+
+Copy the block below with the map and plan. For consistent geometry, generate one approved plan first, then one full-resolution view at a time using that plan and the same scene description. The four frames can also form a single two-by-two review sheet. Keep the heading outside each image.
+
+~~~text
+A Skyrim Special Edition in-game screenshot, HUD hidden. Show THORN, the Jewel of the East, in Black Marsh in 4E 201. Build one continuous, inhabited place from the accompanying north-up plan. Every study uses this same town, in the same season, immediately after a passing shower. Match believable Skyrim SE mesh density, natural material scale, grounded ambient occlusion, soft distant haze, clear foreground, Community Shaders wet surfaces, contact shadows and warm low afternoon light from the west-southwest. Keep the light direction fixed in world space when the camera moves. Limit glare so the old masonry and roof joins remain legible. Work at full frame, sharp at the focus distance. Leave the picture free of borders, map strokes, captions, arrows, logos, heraldic symbols, invented writing, floating labels and interface elements.
+
+Thorn stands on the border of the rice country south of Tear. Look for pale foundation courses below tall, dark-folded Dunmer roofs, a smaller square Imperial keep quarter, and streets of working Argonian joinery and bound reed that wrap the old town and continue into its public frontage. The Barsaebic founders cut the first masonry. A long period of Dres power left gated agricultural courts. Imperial masons and timber builders later inserted a compact merchant quarter. Today most households are Saxhleel, with many Dunmer and mixed families and a few Imperial descendants. Local Vicecanons hear rival claims to the fields. The town is prosperous, watchful and busy. Old control points have become places where ordinary people trade and petition. Keep most roofs one or two storeys high. Ordinary doors and an adult 1.83 m high establish scale.
+
+Respect the precise irregular bays and every negative space in the plan. Place the walled core on the broad western land. The inlet eats into its northern edge. East of town keep an unmistakable open strait, a slim, detached north-south finger of low land, then open bay farther east. A single long, low timber grain bridge runs east from the city wall across that strait to the working docks on the finger. Show water between the bent timber supports. Set the ships on the outer east side where they can depart. Leave navigable gaps around the spit. Preserve the projected roads and the crooked southwest exit. Beyond the walls, wet green saltrice in six groups of uneven working plots, narrow raised clay bunds, sluices, drainage ditches, a few reed stacks, flat meadow and one enormous Hist just outside the western entrance. Tall humid forest sits back on the distant Arnesian rises. A separate frontier fort beyond the western neighbourhood has its own territory. Keep the cropped town flat, with only a low raised civic platform.
+
+Anchor the open market near the middle of town. Its Dunmer general trader has a single shaded stand, relics and lockbox. Preserve an open approach from the bridge across the square. Walk north about 28 metres to Thorn Palace, its commanding roof founded on an older pale plinth. A civic hall on the west of the palace court opens to a covered petitioners' gallery. The court is an old enclosed working yard with its gate now open. Show a broad return stair, the worn threshold and a later local timber handrail attached to the masonry. Leave a sightline from the hearing area towards the fields.
+
+In the northeast, use the border-building language of the Dres holdings near Tear and the Dunmer mainland of Deshaan. Closely study the Elder Scrolls Online Dres House in Mournhold and the simpler Dres Farmhouse. Shape the grand halls with short heavy projecting eaves, shallow concave slopes of dark, closely lapped fired tile, strongly moulded rakes climbing into two narrow crossed ridge tips. The gable sides drop well down the wall. Set a small matching porch inside the high main gable, with a deep pointed reveal, a dark centre door and narrow amber lattice sidelights. Give more ordinary holdings limewashed ochre mud brick with soft returning corners, stone feet, arched shutters, low eaves and a timber upper gallery. A vented slatted gable and small hood over a raised loading platform distinguish a granary even from the back. Group these buildings around controlled courts with wall returns, a former watch position overlooking a crop yard, a drying loft and a sheltered transfer aisle. Vary the height and pitch according to use. Let a few late patches of reed and hardwood reveal who maintains the place.
+
+Show two separate old Conclaves. Give Riana a longer, quieter forecourt and the One a more upright porch with an amber-lit narrow hall behind. A smaller maintained Temple niche or shrine of Saint Roris has a sheltered approach. The former Mages Guild has deeply set old high windows above slatted vents and a wide new door for saltrice deliveries. Place it south of the bridgehead, just inside the town, on the road towards Coldbrine. Its old entrance surround survives behind the timber loading works. The current town has no ruling Dres garrison. The round shields, chitin and netch leather here are market goods. Exclude shell houses, giant crab roofs, Telvanni mushroom towers, ash barrens, snow, a field of generic domes, pagodas and sweeping pagoda finials.
+
+In the northwest, separate a short Imperial quarter behind its own return wall, square masonry keep, plain parapet, plastered merchant upper bays, dark pegged timber, sober red roof tiles and small niches for the Nine. Expose unusually fine, much paler Barsaebic courses and part of a slender stepped arch under the later rougher masonry, especially at drains, bridgehead and palace plinth. Keep these fragments structurally embedded. No freestanding luminous ruin or active portal.
+
+At the west gate an Argonian smith works in a ventilated side yard, with furnace smoke, smelter, open forge hood and dark quench channel. Around it and in the southern lanes, low family houses stand on stone pads, with split hardwood posts, cross-braced galleries, woven panels, rounded mud returns, steep bound reed roofs shedding rain, fibre ties and curved porch screens. Turn a corner into a quiet domestic lane where exactly two iron lanterns mark one otherwise ordinary door. Give these households proper yards and good dry thresholds. Show the same hand in a market canopy and repairs to the palace stair. Outside the gate, leave a dry public footpath to the single Hist, its roots spreading into the head of a field ditch. The broadest local tree belongs here.
+
+On the spit raise House Ulvarys's counting-house above dock planks on heavy timber posts. Sheltered grain bays and a rear delivery route distinguish it from the old Guild store in town. Beside it are the dock tavern with an upper lodging window, hide-sellers' drying frames and a quiet side landing. The public boatman's shallow sailing lighter has its own clear berth and waiting space. Farther along the outer quay the larger Saltrice Queen has a separate boarding plank, closed hold hatch and rigging. Provide a continuous clear walk from either landing to the bridge. Put the tide line below the deck, knees beneath the loading edge, and tie mooring lines to solid points. Never fill the strait with cargo, ships or an embankment.
+
+Resolve every visible join. Show unevenly worn projecting stone edges, recessed mortar, wood grain following the member, seat cuts under braces, pegged and lashed joints, layered thatch ends, roof valleys and small water throws over real drains. Fixed dressing comprises a stone lamp at the bridgehead, a weighing beam under the trade porch, canopy cleats at the market, a field sluice wheel, hide rails, a quayside capstan, worn mooring posts and the pair of iron lamps at the discreet southern door. Keep through-routes, unloading zones, thresholds, gallery landings and corners usable. Make the life of the city visible through working surfaces, dry grain above wet foundations, queues in shade, one cart unloading out of the main way and a few small figures at natural scale. Every elevation, including the backs and sides, has a purpose. Preserve the view of the fields through the gates.
+~~~
+
+## Camera instructions
+
+Append one instruction to the master prompt. Compass names give the observer's position. Maintain the same focus point near E −20 N −80 for the high obliques, the same field of view, a level horizon and roughly 40° downward tilt. Adjust distance to fit the full footprint.
+
+| Study | Append to the prompt |
+| --- | --- |
+| Plan | True orthographic aerial, looking straight down. North at the top and east at the right. Fit the exact map crop. Retain the island of working land, the negative water space, every gate, the market, the court, bunds and the road bend. No tilt, ink, keys, lettering or map stylisation. |
+| North | Camera north, looking south. Northern inlet and gate in front, palace before the market, ships on the left and the Hist on the right. See the rear slopes of the civic roofs and the working court returns. |
+| East | Camera over the open bay, looking west. Ships in the foreground, the thin waterfront and then the strait, bridge leading away into the square. Palace to the right of the market. South road to the left. |
+| South | Camera south, looking north. The road bend, rice bunds and reed eaves lead to market, then raised palace. Hist left. Bridge and ships right. Keep the northern inlet visible beyond. |
+| West | Camera above the fields, looking east. Hist, smith's smoke and west entry in front, Imperial keep left, southern timber rows right. The bridge runs away from the viewer through the second depth plane to the quays. |
+
+### Pedestrian and section studies
+
+Use the master style and the relevant parts of the plan. One subject per frame, 1.62 m standing eye and 35 mm equivalent for ordinary streets. Use 28 mm in tight interiors. Repeat the same position in soft light and grazing light. These are additional studies for matching work, separate from the five high views.
+
+1. **Civic court.** Walk in from the market beneath the older gate. Look up just enough to see the full projecting rake and its smaller porch. Show one ordinary adult on the swept floor, an open gallery at the side and the visible drain crossing under a later wall. Reverse the view from the hearing place to test who can see the field path.
+2. **Guild store.** Frame the blocked upper windows, ventilated replacement gable and cart platform obliquely. Take the reverse inside beneath the tie beams. Show the exterior shutter openings at their correct height, a dry loft and a continuous carrying route clear of the door.
+3. **Ordinary rear lane.** View along the abutting plots at the turn into the timber quarter, with one paired-lamp door, a tall return of tile above reed, drainage to a side gutter, the underside of a gallery, the top of the nearest bound screen and a glimpse through an inhabited porch.
+4. **The two quays.** Stand at the small lighter arrival, looking obliquely past the capstan towards the raised counting-house. Distinguish its cargo access, the separate gangplank and the clear walking line back to the bridge. Add a waterline reverse at 0.45 m above the surface to expose the pile contacts and cross-bracing.
+5. **Counting-house.** Inside the timber store, take one view along the public aisle to the factor's partition and one reverse from behind the stacks. Show where the two guards can see, what interrupts the sightline and where daylight enters from the landing. Keep the chest reachable.
+6. **Imperial seam.** Look from within the return wall towards the market. Let old pale courses turn the corner beneath a blocky tower and a plastered framed upper room. Show one small recessed shrine, a timber shutter hinge, a deep sill and a wet stone threshold.
+7. **Field road.** From the first bund look past the Hist roots to the west gate. The smith's hood sits just inside. Show a safe way across the sluice, the separate cart line, exposed earth in the bund side, repeated crop rows at staggered growth and a low open horizon.
+
+## Review use
+
+Retain the actual image files and generation settings separately. The generated references test the interpretation of construction and density. Use the surveyed layout for dimensions. For each image inspect all twelve A1–D3 regions with cross-boundary crops and hold back one reverse camera to detect false backs. Re-open any discrepancy at its owning level. A generated image, an unexecuted prompt or a plan drawing earns no completion score.

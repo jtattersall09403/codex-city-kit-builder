@@ -1,0 +1,379 @@
+{
+ "schema": 1,
+ "levels": {
+  "1": "Physical materials and pieces",
+  "2": "Modular kits",
+  "3": "Thorn"
+ },
+ "items": [
+  {
+   "id": "L1-01",
+   "level": 1,
+   "title": "Resolve Dres, Warden, Imperial and Barsaebic evidence",
+   "area": "Cultural references and scale",
+   "finding": "Regional references and source distinctions in evidence.md and game.md. Establish measured comparisons.",
+   "next": "Match all twelve study frames, starting with the two-pronged tiled ridge, folded verge, lime repair, wattle, pointed foundation and yard wall.",
+   "accept": "Dated references and scaled samples account for each indoor and outdoor family. Assumptions are labelled.",
+   "status": "active",
+   "requires": [],
+   "gates": [],
+   "tested": false,
+   "evidence": [],
+   "links": []
+  },
+  {
+   "id": "L1-02",
+   "level": 1,
+   "title": "Prove five envelope variants and shared indoor stock",
+   "area": "Profiles, joints and wear",
+   "finding": "Exposed edges and bearing faces need separate treatment.",
+   "next": "Build size extremes and compare close and distant grey views under raking light. Measure fit in millimetres.",
+   "accept": "Edges retain their intended profiles, joints seat correctly and every exposed seam has a recorded check.",
+   "status": "queued",
+   "requires": [
+    "L1-01"
+   ],
+   "gates": [],
+   "tested": false,
+   "evidence": [],
+   "links": []
+  },
+  {
+   "id": "L1-03",
+   "level": 1,
+   "title": "Check the material response",
+   "area": "Finishes, markings and vegetation",
+   "finding": "Scale, wear and light response need verification on actual pieces.",
+   "next": "Compare textured samples with references across varied light, weathering and distances. Test cutouts on both sides where used.",
+   "accept": "Grain, joints and relief agree in scale and direction. Compressed maps and distant mips preserve markings and silhouettes.",
+   "status": "queued",
+   "requires": [
+    "L1-01"
+   ],
+   "gates": [],
+   "tested": false,
+   "evidence": [],
+   "links": []
+  },
+  {
+   "id": "L1-04",
+   "level": 1,
+   "title": "Verify the game stock",
+   "area": "Export and collision",
+   "finding": "The target format and cost limits need measured trials.",
+   "next": "Export every family at near and far detail. Read back visual and collision geometry, materials and resource paths.",
+   "accept": "Matched master and game views retain the character of each variant. Recorded shape, triangle and collision costs meet the agreed limits.",
+   "status": "queued",
+   "requires": [
+    "L1-02",
+    "L1-03",
+    "L1-05",
+    "L1-06"
+   ],
+   "gates": [],
+   "tested": false,
+   "evidence": [],
+   "links": []
+  },
+  {
+   "id": "L1-05",
+   "level": 1,
+   "title": "Resolve salt-water, root and field contacts",
+   "area": "Harbour and land",
+   "finding": "Stock crosses different tide and soil datums.",
+   "next": "Inspect both vessels, exposed beams, quay joints, moorings, ditch, sluice, saltrice and Hist at two cuts.",
+   "accept": "Full hull and foot bearing, rooted crops and canopy, verified surface and LOD transitions at measured grades.",
+   "requires": [
+    "L1-01"
+   ],
+   "gates": [],
+   "tested": false,
+   "status": "queued",
+   "evidence": [],
+   "links": []
+  },
+  {
+   "id": "L1-06",
+   "level": 1,
+   "title": "Close the wall, paving and crossing",
+   "area": "Masonry, dressed work and metal",
+   "finding": "Cut ends and tower bearings require separate capture.",
+   "next": "Measure wall terminals, upper and lower gate profile, kerb mitres, bridge bents and counter fittings.",
+   "accept": "No open seams, hanging support, collapsed UVs, relief loss or unfounded ends at either cut.",
+   "requires": [
+    "L1-01"
+   ],
+   "gates": [],
+   "tested": false,
+   "status": "queued",
+   "evidence": [],
+   "links": []
+  },
+  {
+   "id": "L2-01",
+   "level": 2,
+   "title": "Exercise the building grammar",
+   "area": "Shells, corners and returns",
+   "finding": "The kit needs compatible joints across legal variations.",
+   "next": "Assemble minimum and maximum spans, mirrored corners, backs, openings and roof returns. Measure support and clearance.",
+   "accept": "Each supported combination closes cleanly, preserves contact and rejects invalid dimensions.",
+   "status": "paused",
+   "requires": [
+    "L1-04"
+   ],
+   "gates": [],
+   "tested": false,
+   "evidence": [],
+   "links": []
+  },
+  {
+   "id": "L2-02",
+   "level": 2,
+   "title": "Pair enclosed and open spaces",
+   "area": "Rooms and circulation",
+   "finding": "Building interfaces need continuous usable space.",
+   "next": "Fit entrances, windows, levels and service areas to their hosts. Test door travel, stairs, headroom and actor reservations.",
+   "accept": "Openings match both sides. Usable spaces and transitions remain clear at each permitted size and orientation.",
+   "status": "paused",
+   "requires": [
+    "L2-01"
+   ],
+   "gates": [],
+   "tested": false,
+   "evidence": [],
+   "links": []
+  },
+  {
+   "id": "L2-03",
+   "level": 2,
+   "title": "Prove reuse on another site",
+   "area": "Ground, routes and infrastructure",
+   "finding": "Assemblies need a second setting with different boundaries.",
+   "next": "Vary grade, rotation and footprint. Exercise paths, drainage, permanent fittings and any crossings or landings.",
+   "accept": "Two distinct plans use the shared rules without local mesh repairs. Surfaces meet, routes stay clear and variations read in matched views.",
+   "status": "paused",
+   "requires": [
+    "L2-01",
+    "L2-02"
+   ],
+   "gates": [],
+   "tested": false,
+   "evidence": [],
+   "links": []
+  },
+  {
+   "id": "L2-04",
+   "level": 2,
+   "title": "Exercise a second quay and drainage run",
+   "area": "Marine kits",
+   "finding": "Harbour needs a second placement.",
+   "next": "Rebuild reversed tangent and wet-grade variations with both ships. Test field edge turns.",
+   "accept": "Walking, collision, depths and every door pass in both contexts.",
+   "requires": [
+    "L1-05",
+    "L1-04"
+   ],
+   "gates": [],
+   "tested": false,
+   "status": "paused",
+   "evidence": [],
+   "links": []
+  },
+  {
+   "id": "L3-01",
+   "level": 3,
+   "title": "Reconcile the site plan",
+   "area": "Thorn \u00b7 Survey and history",
+   "finding": "The plan needs a named inventory and evidence for its spatial decisions.",
+   "next": "Align survey anchors, boundaries and source views. Assign dates, builders, occupants, services and review cameras.",
+   "accept": "Every required place and route has a stable identifier, measured location, purpose and reference or documented inference.",
+   "status": "paused",
+   "requires": [
+    "L2-03"
+   ],
+   "gates": [],
+   "tested": false,
+   "evidence": [],
+   "links": []
+  },
+  {
+   "id": "L3-02",
+   "level": 3,
+   "title": "Review every installation",
+   "area": "Thorn \u00b7 Buildings, rooms and public ground",
+   "finding": "Local character and fit need checks in context.",
+   "next": "Inspect each named front, return, room and open space from high and low views. Compare silhouettes, lighting, ground and fixed details.",
+   "accept": "The register covers every placement. Matched images and measurements account for gaps, repetitions, historical layers and departures from sources.",
+   "status": "paused",
+   "requires": [
+    "L3-01"
+   ],
+   "gates": [],
+   "tested": false,
+   "evidence": [],
+   "links": []
+  },
+  {
+   "id": "L3-03",
+   "level": 3,
+   "title": "Verify complete journeys",
+   "area": "Thorn \u00b7 Access and services",
+   "finding": "Route endpoints and transitions need two-way tests.",
+   "next": "Trace each approach and return with actor and follower clearances. Check every entrance, arrival and reserved interaction space.",
+   "accept": "All intended destinations connect on the delivered collision. Visual and physical obstructions and deliberate restrictions are documented.",
+   "status": "paused",
+   "requires": [
+    "L3-01"
+   ],
+   "gates": [],
+   "tested": false,
+   "evidence": [],
+   "links": []
+  },
+  {
+   "id": "L3-04",
+   "level": 3,
+   "title": "Check the installed settlement",
+   "area": "Thorn \u00b7 Runtime and handoff",
+   "finding": "The playable build and retained evidence need independent verification.",
+   "next": "Install into a clean target. Compare references in motion, measure performance, verify paths and audit the review archive.",
+   "accept": "The release inventory matches the survey. Runtime checks meet the brief and retained evidence identifies the tested revision and outstanding work.",
+   "status": "paused",
+   "requires": [
+    "L3-02",
+    "L3-03",
+    "L3-05",
+    "L3-06",
+    "L3-07",
+    "L3-08",
+    "L3-09",
+    "L3-10",
+    "L3-11"
+   ],
+   "gates": [],
+   "tested": false,
+   "evidence": [],
+   "links": []
+  },
+  {
+   "id": "L3-05",
+   "level": 3,
+   "title": "Court district review",
+   "area": "palace, Vicecanons, witness circuit and floor scar",
+   "finding": "These installations require individual evidence.",
+   "next": "Inspect palace, Vicecanons, witness circuit and floor scar at eye and survey height. Compare both cuts, each linked room and its functional envelope.",
+   "accept": "Every named subject supported by matched images and measurements, including approaches, returns and relevant game states.",
+   "requires": [
+    "L3-01"
+   ],
+   "gates": [],
+   "tested": false,
+   "status": "paused",
+   "evidence": [],
+   "links": []
+  },
+  {
+   "id": "L3-06",
+   "level": 3,
+   "title": "Saints district review",
+   "area": "Riana, One, Roris, old guild, Ulvarys archive and rice wall",
+   "finding": "These installations require individual evidence.",
+   "next": "Inspect Riana, One, Roris, old guild, Ulvarys archive and rice wall at eye and survey height. Compare both cuts, each linked room and its functional envelope.",
+   "accept": "Every named subject supported by matched images and measurements, including approaches, returns and relevant game states.",
+   "requires": [
+    "L3-01"
+   ],
+   "gates": [],
+   "tested": false,
+   "status": "paused",
+   "evidence": [],
+   "links": []
+  },
+  {
+   "id": "L3-07",
+   "level": 3,
+   "title": "Keep district review",
+   "area": "Nine, guardhouse, smith lane, wall return, Owing and Hist",
+   "finding": "These installations require individual evidence.",
+   "next": "Inspect Nine, guardhouse, smith lane, wall return, Owing and Hist at eye and survey height. Compare both cuts, each linked room and its functional envelope.",
+   "accept": "Every named subject supported by matched images and measurements, including approaches, returns and relevant game states.",
+   "requires": [
+    "L3-01"
+   ],
+   "gates": [],
+   "tested": false,
+   "status": "paused",
+   "evidence": [],
+   "links": []
+  },
+  {
+   "id": "L3-08",
+   "level": 3,
+   "title": "Loom district review",
+   "area": "all Canal homes, Two Lanterns, drains, courts and saltrice field groups",
+   "finding": "These installations require individual evidence.",
+   "next": "Inspect all Canal homes, Two Lanterns, drains, courts and saltrice field groups at eye and survey height. Compare both cuts, each linked room and its functional envelope.",
+   "accept": "Every named subject supported by matched images and measurements, including approaches, returns and relevant game states.",
+   "requires": [
+    "L3-01"
+   ],
+   "gates": [],
+   "tested": false,
+   "status": "paused",
+   "evidence": [],
+   "links": []
+  },
+  {
+   "id": "L3-09",
+   "level": 3,
+   "title": "Market district review",
+   "area": "all four stalls, apothecary, traders, relics and conditional closure",
+   "finding": "These installations require individual evidence.",
+   "next": "Inspect all four stalls, apothecary, traders, relics and conditional closure at eye and survey height. Compare both cuts, each linked room and its functional envelope.",
+   "accept": "Every named subject supported by matched images and measurements, including approaches, returns and relevant game states.",
+   "requires": [
+    "L3-01"
+   ],
+   "gates": [],
+   "tested": false,
+   "status": "paused",
+   "evidence": [],
+   "links": []
+  },
+  {
+   "id": "L3-10",
+   "level": 3,
+   "title": "Water district review",
+   "area": "quays, Ulvarys stores, hides, tavern, rigging, boarding, stealth, transport and ship states",
+   "finding": "These installations require individual evidence.",
+   "next": "Inspect quays, Ulvarys stores, hides, tavern, rigging, boarding, stealth, transport and ship states at eye and survey height. Compare both cuts, each linked room and its functional envelope.",
+   "accept": "Every named subject supported by matched images and measurements, including approaches, returns and relevant game states.",
+   "requires": [
+    "L3-01",
+    "L2-04"
+   ],
+   "gates": [],
+   "tested": false,
+   "status": "paused",
+   "evidence": [],
+   "links": []
+  },
+  {
+   "id": "L3-11",
+   "level": 3,
+   "title": "Roads district review",
+   "area": "four gates, 335, bridge, alleys, ten local and regional runs and required sightlines",
+   "finding": "These installations require individual evidence.",
+   "next": "Inspect four gates, 335, bridge, alleys, ten local and regional runs and required sightlines at eye and survey height. Compare both cuts, each linked room and its functional envelope.",
+   "accept": "Every named subject supported by matched images and measurements, including approaches, returns and relevant game states.",
+   "requires": [
+    "L3-01"
+   ],
+   "gates": [],
+   "tested": false,
+   "status": "paused",
+   "evidence": [],
+   "links": []
+  }
+ ]
+}

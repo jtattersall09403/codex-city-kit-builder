@@ -1,0 +1,85 @@
+"""The fortification and the grain crossing both use the old masonry core."""
+from math import pi, hypot, atan2, ceil
+from functools import partial
+
+
+def joint(f, length):
+    """Coursed closure between full panels. The width is a cut, never a scaled reference."""
+    f.box('oldstone', 0, 0, 1.64, length, 1.74, 11.28, hit=True)
+    for side in (-1, 1):
+        f.box('splash', 0, side*.902, -1.39, length, .36, 4.5, .016)
+        for j in range(10):
+            f.box('freestone' if j % 4 else 'patina', 0, side*.875,
+                  1.17 + .62*j, length-.009, .19, .612, .012)
+    f.box('freestone', 0, 0, 7.31, length, 2.37, .24, .012)
+    f.box('oldstone', 0, -.79, 7.7, length, .57, .6, .01, True)
+    f.box('ivory', 0, -.79, 8.03, length, .69, .14, .01)
+
+
+def curtain(lib, put, points, gates):
+    from base_stock import lib as blackwood
+    for name in ('Throat', 'Curtain', 'Bastion', 'Belvedere'):
+        lib[name] = blackwood[name]
+    n = len(points)
+    gate = {i:key for key, i in gates.items()}
+    for i, (x,y) in enumerate(points):
+        left, right = points[i-1], points[(i+1)%n]
+        yaw = atan2(right[1]-left[1], right[0]-left[0])
+        # The polygon is clockwise. The carved outer face looks outwards.
+        if i in gate:
+            put('Throat',x,y,0,yaw+pi,gate[i])
+        else:
+            put('Belvedere' if i in (1,3,8) else 'Bastion',x,y,0,0,'Old wall')
+        dx,dy = right[0]-x,right[1]-y
+        span = hypot(dx,dy)
+        a = atan2(dy,dx)
+        u,v = dx/span,dy/span
+        start = 3.2 if i in gate else 2.28
+        end = span-(3.2 if (i+1)%n in gate else 2.28)
+        if end < start:
+            raise ValueError('two wall nodes too close', i)
+        while end-start >= 6.4-1e-7:
+            t = start+3.2
+            put('Curtain',x+t*u,y+t*v,0,a+pi,'Old wall')
+            start += 6.4
+        if end-start > .0001:
+            t = (end+start)*.5
+            mm = round((end-start)*1000)
+            key = 'GrainCut'+str(mm)
+            lib[key] = partial(joint,length=mm/1000)
+            put(key,x+t*u,y+t*v,0,a+pi,'Old wall')
+
+
+def bent(f):
+    for y in (-2.28,2.28):
+        for x in (-.57,.57):
+            f.turn('drift',x,y,[(-10,.268),(-1.72,.242),(-1.21,.235)],12)
+            for z in (-1.94,-1.7):
+                f.turn('iron',x,y,[(z-.062,.27),(z+.062,.27)],12)
+        f.beam('oak',(-.57,y,-3.82),(.57,y,-1.24),.22,.23,.014)
+        f.box('oak',0,y,-1.193,1.8,.616,.44,.024)
+    f.box('oak',0,0,-1.081,1.52,6.3,.29,.014)
+    for x in (-.57,.57):
+        for side in (-1,1):
+            f.beam('drift',(x,side*2.28,-3.5),(x,side*.49,-1.12),.2,.21,.012)
+
+
+def crossing(lib,put,x0,x1,y):
+    from paving import causeway
+    if (x1-x0)%4:raise ValueError('crossing must use complete 4m beds')
+    lib.update(Causeway=causeway,GrainBent=bent)
+    for x in range(x0,x1,4):
+        put('Causeway',x+2,y,0,-pi/2,'Grain bridge')
+        if (x-x0)%8==0:put('GrainBent',x+2,y,0,0,'Grain bridge')
+
+
+def sale(f):
+    from market_walk import stall
+    stall(f)
+    for side in (-1,1):
+        f.box('oak',side*1.22,.45,1.365,.117,.136,2.73,.01,True)
+        f.beam('drift',(side*1.22,-.84,2.29),(side*1.22,.82,2.74),.087,.105,.01)
+        f.beam('oak',(side*1.22,.45,1.72),(side*1.22,-.57,2.35),.07,.07)
+    for x in range(-4,5):
+        f.beam('madder' if x%2 else 'wicker',(x*.31,-.84,2.35),(x*.31,.82,2.80),.309,.033)
+    f.socket('attendant',0,1.12,0)

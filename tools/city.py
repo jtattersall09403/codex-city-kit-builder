@@ -9,21 +9,39 @@ WORK=ROOT/'work'
 OUT=WORK/'Gideon'
 CACHE=WORK/'scratch'
 SITE=ROOT/'cities/gideon'
-FOLDERS=['kits/core','kits/blackwood','kits/materials','targets/skyrim-se','targets/skyrim-argonia',
-         'cities/gideon','review','viewer','skills/authoring']
+def kit_config(site):
+    """A site selects zero or more local construction libraries and an optional driver."""
+    import re
+    manifest=site/'kit.json'
+    cfg=json.loads(manifest.read_text()) if manifest.exists() else {'libraries':['blackwood']}
+    libs=cfg.get('libraries')
+    if not isinstance(libs,list) or any(not isinstance(k,str) or not re.fullmatch('[a-z][a-z0-9_-]*',k)
+            or k in ('core','materials') or not (ROOT/'kits'/k).is_dir()
+            or (ROOT/'kits'/k).resolve().parent!=ROOT/'kits' for k in libs) or len(set(libs))!=len(libs):
+        raise ValueError(f'{manifest}: expected distinct library names under kits/')
+    driver=cfg.get('driver')
+    if driver is not None and (not isinstance(driver,str) or not re.fullmatch('[a-z][a-z0-9_]*',driver)
+            or not (site/(driver+'.py')).is_file()):
+        raise ValueError(f'{manifest}: missing site driver')
+    return cfg
+
+def source_folders(site):
+    return ['kits/core',*('kits/'+k for k in kit_config(site)['libraries']),'kits/materials',
+            'targets/skyrim-se','targets/skyrim-argonia',site.relative_to(ROOT).as_posix(),
+            'review','viewer','skills/authoring']
+
+FOLDERS=source_folders(SITE)
 def configure(site=None,out=None):
-    """Point every task at one site folder and its work folder. No arguments keeps Gideon."""
+    """Select afresh even when multiple sites are built by the same process."""
     global SITE,OUT
-    if site is not None:
-        site=Path(site)
-        if not site.is_absolute():site=(ROOT/site) if (ROOT/site).is_dir() else ROOT/'cities'/site
-        site=site.resolve()
-        if not (site/'plan.json').is_file():raise SystemExit(f'{site} has no plan.json: not a site folder')
-        if ROOT not in site.parents:raise SystemExit(f'{site} must be a tracked folder of this repository')
-        FOLDERS[FOLDERS.index(SITE.relative_to(ROOT).as_posix())]=site.relative_to(ROOT).as_posix()
-        SITE=site
-        if out is None:out=WORK/site.name.capitalize()
-    if out is not None:OUT=Path(out).resolve()
+    site=Path(site) if site is not None else ROOT/'cities/gideon'
+    if not site.is_absolute():site=(ROOT/site) if (ROOT/site).is_dir() else ROOT/'cities'/site
+    site=site.resolve()
+    if not (site/'plan.json').is_file():raise SystemExit(f'{site} has no plan.json: not a site folder')
+    if ROOT not in site.parents:raise SystemExit(f'{site} must be a tracked folder of this repository')
+    FOLDERS[:]=source_folders(site)
+    SITE=site
+    OUT=Path(out).resolve() if out is not None else WORK/site.name.capitalize()
     return SITE,OUT
 def namespace(site=None):
     """The site's transfer namespace: plan.json "namespace", else the site folder name, lower case.
@@ -61,6 +79,11 @@ def work_images(archive):
         images[alias]=file
     return images
 def prepare():
+    owner=OUT/'sources.json'
+    if owner.is_file():
+        owners={Path(f).parent.as_posix() for f in json.loads(owner.read_text()).values() if f.startswith('cities/')}
+        if owners and owners!={SITE.relative_to(ROOT).as_posix()}:
+            raise ValueError(f'{OUT} already belongs to {sorted(owners)}')
     CACHE.mkdir(parents=True,exist_ok=True)
     for d in ('atlas','survey','src','materials','Review','plans','Data'):
         (OUT/d).mkdir(parents=True,exist_ok=True)
@@ -74,10 +97,15 @@ def prepare():
     for name in ('bc3_audit.py','colour_audit.py'):
         files[name]='tools/'+name
         shutil.copyfile(ROOT/files[name],OUT/'src'/name)
+    if owner.exists():
+        for old in json.loads(owner.read_text()).keys()-files.keys():
+            if Path(old).name==old:(OUT/'src'/old).unlink(missing_ok=True)
     (OUT/'sources.json').write_text(json.dumps(files,indent=2))
     for src,dest in [(ROOT/'examples','plans'),(SITE/'research','Review'),(ROOT/'viewer/web','atlas')]:
         # A new site may have no research archive yet.
         if src.is_dir():shutil.copytree(src,OUT/dest,dirs_exist_ok=True)
+    if (SITE/'terrain').is_dir():
+        shutil.copytree(SITE/'terrain',OUT/'survey/terrain',dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__'))
     # Expose just the linked public images. The archive also holds local measurement logs.
     for alias,file in work_images(OUT/'Review/Physical').items():
         shutil.copyfile(file,OUT/'atlas'/alias)
@@ -171,6 +199,12 @@ def run_task(args):
     if args.task=='new-site':return new_site(args)
     prepare()
     if args.task=='prepare':return
+    driver=kit_config(SITE).get('driver')
+    if driver and args.task in ('plan','build','survey','interiors','review'):
+        if args.input:raise SystemExit('A site driver uses its own survey/plan.json')
+        if not (OUT/'materials/index.json').exists():
+            shutil.copyfile(ROOT/'kits/materials/scales.json',OUT/'materials/index.json')
+        return run(sys.executable,'src/'+driver+'.py',args.task,SITE_NAMESPACE=namespace())
     if args.task=='plan':return plan(args.input or ROOT/'examples/trades.json')
     if args.task=='assets':return sources()
     if args.task in ('build','maps'):

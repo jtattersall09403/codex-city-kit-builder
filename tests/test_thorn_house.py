@@ -1,0 +1,88 @@
+"""Run independently, using the same Fabric.pack as a staged roomkit bake."""
+from itertools import product
+import json
+from pathlib import Path
+import sys
+import unittest
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+for family in ('core', 'materials', 'blackwood', 'thornmarsh'):
+    sys.path.insert(0, str(ROOT / 'kits' / family))
+
+import house
+from fabric import Fabric, frame
+
+
+def plot(style, w=3, d=2, n=1):
+    lib, layout = {}, []
+    house.assemble(lib, lambda *args: layout.append(args), style, w, d, n)
+    return lib, layout
+
+
+class Shells(unittest.TestCase):
+    def test_every_front_return_and_leaf(self):
+        for style,w,d,n in product(house.STYLES,(3,5),(2,3),(1,2)):
+            with self.subTest(style=style,w=w,d=d,n=n):
+                lib, layout = plot(style,w,d,n)
+                self.assertEqual(set(lib), {r[0] for r in layout})
+                leaf, = [row for row in layout if row[0]=='Leaf']
+                self.assertEqual(leaf[1:], (0,-d*1.6+.103,0,0))
+                apertures = {}
+                for key,x,y,z,yaw in layout:
+                    if not key.endswith(('Light','Entry')):
+                        continue
+                    j = round(yaw*2/np.pi)
+                    side = (w,d)[j%2]
+                    u,v,h = np.array([x,y,z]) @ frame(yaw)
+                    i = u/3.2+(side-1)*.5
+                    self.assertAlmostEqual(v,-1.6*(d,w)[j%2])
+                    self.assertAlmostEqual(i, round(i))
+                    self.assertTrue(0<=round(i)<side)
+                    self.assertIn(h, (0.,3.4))
+                    name = (j,round(i),h)
+                    self.assertNotIn(name, apertures)
+                    apertures[name] = key.endswith('Entry')
+                self.assertEqual(len(apertures),2*(w+d)*n)
+                self.assertEqual([s for s,is_door in apertures.items() if is_door],[(0,w//2,0.)])
+
+    def test_reject_invalid_stock(self):
+        for args in [('unknown',3,2,1),('reed',4,3,1),('palace',3,0,1),
+                     ('temple',3,2,3),('dres',3,2,True)]:
+            with self.assertRaises(ValueError):
+                plot(*args)
+
+    def test_game_cuts(self):
+        """Generate every used prototype once in each cut, including rotated ends."""
+        scales = json.loads((ROOT/'kits/materials/scales.json').read_text())
+        catalog = {}
+        for style,w,d in product(house.STYLES,(3,5),(2,3)):
+            catalog.update(plot(style,w,d)[0])
+        for key,make in catalog.items():
+            sizes = []
+            for cut in (0,1):
+                with self.subTest(key=key,cut=cut):
+                    f = Fabric(key,cut,profile='game')
+                    make(f)
+                    self.assertTrue(f.hulls)
+                    for hull in f.hulls:
+                        self.assertGreater(min(hull[3:6]),0)
+                        self.assertAlmostEqual(np.linalg.det(np.array(hull[6:]).reshape(3,3)),1)
+                    if key.endswith('Entry'):
+                        socket, = [r for r in f.sockets if r[0]=='load']
+                        np.testing.assert_allclose(socket[1:], [0,.103,0,0])
+                    if key.endswith('Light'):
+                        self.assertEqual(sum(r[0]=='light' for r in f.sockets),1)
+                    parts = f.pack(scales)
+                    self.assertTrue(parts)
+                    for mat,buf in parts.items():
+                        self.assertEqual(buf.shape[1],8,mat)
+                        self.assertEqual(len(buf)%3,0,mat)
+                        self.assertTrue(np.isfinite(buf).all(), mat)
+                    sizes.append(sum(len(buf)//3 for buf in parts.values()))
+            self.assertGreater(sizes[0],sizes[1],key)
+
+
+if __name__ == '__main__':
+    unittest.main()

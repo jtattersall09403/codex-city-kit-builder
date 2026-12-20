@@ -1,0 +1,64 @@
+"""Offline registration, dry land, route and window checks."""
+import json
+import unittest
+from pathlib import Path
+
+import numpy as np
+from shapely.geometry import Point, shape
+
+if __package__:
+    from .window import cut, pinned
+else:
+    from window import cut, pinned
+
+
+class TestThorn(unittest.TestCase):
+    site = json.loads(Path(__file__).with_name('source.json').read_text())
+
+    def test_shore_and_road(self):
+        land = shape(self.site['land'])
+        self.assertTrue(land.is_valid)
+        self.assertEqual(land.bounds, (-360, -360, 263.60714, 360))
+        self.assertFalse(land.contains(Point(0, 0)))
+        self.assertTrue(land.contains(Point(-60, -80)))
+        self.assertTrue(land.contains(Point(48, -60)))
+        self.assertFalse(land.contains(Point(18, -60)))
+        # build_db's road flags use rounded pixel indices. The land polygon follows pixel edges.
+        x, y = self.site['pt3_px']
+        step = self.site['map_m_per_px']
+        def sample(e, n):
+            return Point((round(x + e / step) + 0.5 - x) * step,
+                         (y - round(y - n / step) - 0.5) * step)
+        actual = [i for i, p in enumerate(self.site['road335']) if not land.covers(sample(*p))]
+        self.assertEqual(actual, self.site['water_vertices'])
+
+    def test_cut(self):
+        world = np.broadcast_to(np.arange(6849, dtype=np.float32), (5761, 6849))
+        record = dict(height=5761, width=6849, origin_world_x=-442368, origin_world_y=360448,
+                      sample_units=128, water_level_units=0)
+        data, r = cut(world, record, self.site)
+        self.assertEqual(r['origin_units'], [186880, 196992])
+        self.assertEqual(data.shape, (411, 412))
+        self.assertEqual(data[0, 0], 4916)
+        self.assertEqual(data[-1, -1], 5327)
+        with self.assertRaises(ValueError):
+            cut(world, record, dict(self.site, anchor_units=[0, 360448]))
+
+    def test_reject_unpinned(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as root:
+            root = Path(root)
+            db = root / 'newworld/story/data/db'
+            db.mkdir(parents=True)
+            (db/'terrain_build.jsonl').write_text('{"sha256":"000"}')
+            centre = dict(id="thorn", world_x=213176.3, world_y=170762.2)
+            (db/'place.jsonl').write_text(json.dumps(centre))
+            (root/'out/newworld/terrain').mkdir(parents=True)
+            (root/'out/newworld/terrain/heightmap.npy').write_bytes(b'wrong build')
+            with self.assertRaisesRegex(ValueError, 'differs'):
+                pinned(root, root/'out-cut')
+            self.assertFalse((root/'out-cut').exists())
+
+
+if __name__ == '__main__':
+    unittest.main()
