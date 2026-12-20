@@ -70,12 +70,41 @@ class Shells(unittest.TestCase):
                 self.assertTrue(clear)
                 self.assertGreater(min(clear),2.45)
 
+    def test_warehouse_rear(self):
+        for w,d in ((3,2),(5,3)):
+            lib,layout=plot('dres',w,d,2)
+            before=layout.copy()
+            house.warehouse(lib,lambda *r:layout.append(r),w,d,2)
+            self.assertEqual(before,layout[:-4])
+            self.assertEqual([k for k,*_ in layout[-4:]],
+                             ['TmDrying','TmHood','TmGrille','TmGrille'])
+            self.assertEqual(sum(1 for row in layout if row[0]=='Leaf'),1)
+            for k,x,y,z,a in layout[-4:]:
+                f=Fabric(k,0,profile='game')
+                lib[k](f)
+                for h in f.hulls:
+                    centre=frame(a)@h[:3]+[x,y,z]
+                    extent=abs(frame(a)@np.array(h[6:]).reshape(3,3))@np.array(h[3:6])*.5
+                    self.assertLessEqual(centre[1]+extent[1],d*1.6+2.30)
+                    self.assertLess(abs(centre[0])+extent[0],w*1.6+.96)
+                    self.assertGreater(centre[1]-extent[1],-d*1.6)
+                    if k=='TmHood':
+                        self.assertGreater(centre[2]-extent[2],.813+128/70)
+                if k=='TmDrying':
+                    steps=sorted([h for h in f.hulls if h[3]==.38],key=lambda h:h[0])
+                    self.assertEqual(len(steps),5)
+                    np.testing.assert_allclose([h[2]+h[5]/2 for h in steps],
+                                               np.arange(1,6)*.813/5)
+        with self.assertRaises(ValueError):
+            house.warehouse({},lambda *r:None,3,2,1)
+
     def test_game_cuts(self):
         """Generate every used prototype once in each cut, including rotated ends."""
         scales = json.loads((ROOT/'kits/materials/scales.json').read_text())
         catalog = {}
         for style,w,d in product(house.STYLES,(3,5),(2,3)):
             catalog.update(plot(style,w,d)[0])
+        house.warehouse(catalog,lambda *r:None,3,2,2)
         for key,make in catalog.items():
             sizes = []
             for cut in (0,1):

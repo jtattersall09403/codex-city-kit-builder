@@ -13,6 +13,19 @@ class Pairs(unittest.TestCase):
     def room(self,yaw=math.pi,y=-3.1):
         return dict(slot='A/entry.1',door='Leaf',transform=[.4,y,0,yaw],arrival=[.4,y+1.1,.03,0],
             galleries=[dict(slot='A/gallery.1',transform=[2,y,3.4,yaw])],checks=dict(gallery=[2,y+1,3.4]))
+    def test_large_floor_spanning_the_approach(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as folder:
+            atlas=Path(folder)
+            v=np.zeros((6,8),dtype="<f4")
+            v[:,:3]=np.array(slab(-20,-20,20,20,0)).reshape(6,3)
+            v.tofile(atlas/"city0.bin")
+            city=dict(layout=[["Land",0,0,0,0,"ground",1,1,1]],
+                      pieces={"Land":{"0":[["earth",0,6]]}})
+            faces=door_pairs.near(atlas,city,[[0,0,0]])
+            self.assertEqual(len(faces),2)
+            self.assertAlmostEqual(0,door_pairs.ground(faces,dict(approach=[[0,0,0],[0,-2,0]]))["approach"],3)
+
     def test_sides(self):
         r=self.room();lines=door_pairs.inside(r)
         for line in lines.values():

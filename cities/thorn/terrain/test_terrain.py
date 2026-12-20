@@ -67,6 +67,55 @@ class TestThorn(unittest.TestCase):
         self.assertTrue((sub % 8 == 0).all())
         self.assertLess(sub[205, 205], 0)
 
+    def test_grade(self):
+        import shapely as sh
+        from tempfile import TemporaryDirectory
+        if __package__:
+            from .grading import solve, BEARING, DECK
+        else:
+            from grading import solve, BEARING, DECK
+        here = Path(__file__).parent
+        plan = json.loads((here.parent/'plan.json').read_text())
+        land = shape(json.loads((here/'coast.json').read_text())['land'])
+        field = solve(plan, self.site, land)
+        self.assertEqual(field.report['changedWet'], 0)
+        self.assertEqual(field.report['changedCoast'], 0)
+        self.assertEqual(field.report['changedProtected'], 0)
+        self.assertEqual(field.report['maxBearingError_m'], 0)
+        self.assertLess(field.report['maxRoundedError_m'], .015)
+        self.assertLessEqual(field.report['maxEditedStep_units'], 127 * 8)
+        self.assertGreater(field.report['changedSamples'], 0)
+        self.assertLess(field(0., -76.), -DECK)
+        self.assertEqual(field(*plan['hist']), BEARING)
+        for b in plan['buildings']:
+            c, s = np.cos(b['a']), np.sin(b['a'])
+            approach = 1.6*b['d'] + 3.5
+            self.assertEqual(field(b['x'], b['y']), BEARING)
+            self.assertEqual(field(b['x']+s*approach, b['y']-c*approach), BEARING)
+            if b['id'] in ('GuildGranary', 'Ulvarys'):
+                self.assertEqual(field(b['x']-s*approach, b['y']+c*approach), BEARING)
+        for name, (_, line) in dict(plan['roads'], Coldbrine=[3, self.site['road335'][3:26]]).items():
+            pts = sh.get_coordinates(LineString(line).segmentize(.1))
+            dry = sh.intersects_xy(land, *pts.T)
+            if not np.all(dry):
+                self.assertEqual(name, 'Salt Way')
+                # The raised approach continues to the bridge seat across the last 0.53 m.
+                self.assertTrue(np.all(sh.intersects_xy(sh.box(-9, -80, -8, -72), *pts[~dry].T)))
+            self.assertTrue(np.all(field(*pts[dry].T) == BEARING))
+        for points in [np.array(plan['paddies']), np.array(list(plan['stations'].values()))[:,:2]]:
+            self.assertTrue(np.all(field(*points.T) == BEARING))
+        # Every dry half-metre bearing, plus angular edges, on the continuous field.
+        x, y = np.meshgrid(np.arange(-206, 94, .5), np.arange(-250, 15, .5))
+        keep = sh.intersects_xy(field.required, x, y) & sh.intersects_xy(land, x, y)
+        self.assertTrue(np.all(field(x[keep], y[keep]) == BEARING))
+        with self.assertRaises(ValueError):
+            field(900, 2)
+        with TemporaryDirectory() as root:
+            dest = Path(root)/'LAND.npz'
+            with self.assertRaisesRegex(ValueError, 'pinned'):
+                field.write(dest)
+            self.assertFalse(dest.exists())
+
     def test_reject_unpinned(self):
         from tempfile import TemporaryDirectory
         with TemporaryDirectory() as root:

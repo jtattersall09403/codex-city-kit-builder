@@ -20,6 +20,13 @@ def curtain(lib, put, points, gates):
     from base_stock import lib as blackwood
     for name in ('Throat', 'Curtain', 'Bastion', 'Belvedere'):
         lib[name] = blackwood[name]
+    def wide(f):
+        from base_stock import fit_defences
+        blackwood['Throat'](f)
+        fit_defences('Throat',f)
+    lib['HighThroat']=wide
+    def extent(i):
+        return 3.2*1.228 if gate.get(i)=='Coldbrine' else (3.2 if i in gate else 2.28)
     n = len(points)
     gate = {i:key for key, i in gates.items()}
     for i, (x,y) in enumerate(points):
@@ -27,15 +34,15 @@ def curtain(lib, put, points, gates):
         yaw = atan2(right[1]-left[1], right[0]-left[0])
         # The polygon is clockwise. The carved outer face looks outwards.
         if i in gate:
-            put('Throat',x,y,0,yaw+pi,gate[i])
+            put('HighThroat' if gate[i]=='Coldbrine' else 'Throat',x,y,0,yaw+pi,gate[i])
         else:
             put('Belvedere' if i in (1,3,8) else 'Bastion',x,y,0,0,'Old wall')
         dx,dy = right[0]-x,right[1]-y
         span = hypot(dx,dy)
         a = atan2(dy,dx)
         u,v = dx/span,dy/span
-        start = 3.2 if i in gate else 2.28
-        end = span-(3.2 if (i+1)%n in gate else 2.28)
+        start = extent(i)
+        end = span-extent((i+1)%n)
         if end < start:
             raise ValueError('two wall nodes too close', i)
         while end-start >= 6.4-1e-7:

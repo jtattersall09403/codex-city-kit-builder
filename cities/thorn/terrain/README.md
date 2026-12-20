@@ -72,3 +72,21 @@ python cities/thorn/terrain/assess.py --datum 2.4 --pinned work/Thorn/LAND
 On the initial 45-plot plan all nominal house plates had dry LAND samples. Across 2,639 interior curtain samples the low, median and high elevations were 0.23, 2.40 and 4.57 m above water. One level 2.4 m platform there would cut approximately 3,304 m³ and fill 4,096 m³ before feathering or foundations. This comparison excludes the walls' physical width. Keep the ferry crossing and the shoreline masonry on surveyed bearings. A small inlet reaches the eastern curtain in the continuous contour even when no interior sample falls in it.
 
 The terrain trial gives +3.82 m at the proposed field Hist, −0.67 m at the quay datum and −0.85 m at the game pin. The surveyed east spit and the mainland therefore demand separate attention at their landings. Preserve headroom and water depth under the crossing. Check final dredging, foundations, route gradients, portal returns and the seam to road 335 after exact import.
+
+## Bounded grading
+
+[grading.py](grading.py) fits the local ground beneath the commissioned plan. The site driver can construct a callable from the loaded plan, the source JSON dictionary and the dry-land Shapely geometry in the coast file.
+
+~~~python
+from terrain.grading import solve
+
+field = solve(plan, source, land)
+height = field(x, y)  # scalar or arrays, metres relative to local deck
+print(field.report)
+~~~
+
+The local deck is 1.5 m above water. Dry bearings are 28 mm below that deck. The constrained half-metre grid includes the plot, porch, 3.5 m door approach, all road axes with 4 m clearance on each side, walls with 2 m margins, stations, six field rectangles, Hist root zone, both abutments and the shoreward quay apron. The weight interpolates through a 26 m maximum margin that narrows toward the coast or a protected neighbour. Six constrained smoothing passes soften the transition between adjoining pads. The exterior ground retains the source profile beyond the influence area.
+
+On the layout with the Salt Way bridge approach, 4,335 native dry samples meet their bearing before quantisation. The target height rounds to 104 game units, 13.7 mm above the continuous design surface. The trial changes 10,593 samples on 35,420 m², with 40,609 m³ cut and 4,296 m³ fill. The 158.16 m² of requested envelopes over water include the quay, revetment and bridge seats. The structures span or retain those edges. The patch leaves the channel and protected neighbour samples alone. The largest difference between two adjacent native samples touching a change is 152 units. Inspect those banks at the grade transitions and retain railings or edge masonry where needed. Traversal and headroom need independent checks.
+
+To prepare a downstream suggestion, supply `pinned=Path("work/Thorn/LAND")` to `solve` after running the importer. Use `field.write(path)` to save a separate draft NPZ with world X and Y axes, north-up game-unit heights and binary change weights. The heights include the graded falloff. Reapplying that falloff would blend the terrain twice. The exporter refuses the source replay. Before any game transfer, check the resulting registered sample heights, steep banks, structure bearings, bridge and hull depths, field sluices, wall footings, walkable ramps and the final waterline.

@@ -1,5 +1,6 @@
 """Build the Thorn survey in metres from the registered game pin. Run via tools/city.py."""
 import json
+import hashlib
 import os
 import sys
 from math import pi, sin, cos
@@ -34,7 +35,10 @@ def footprint(b):
     w,d=b['w']*1.6,b['d']*1.6
     edge=1.04 if b["style"]=="reed" else .96
     porch=2.30 if b['style'] in ('palace','temple','dres') else edge
-    return translate(rotate(sh.box(-w-edge,-d-porch,w+edge,d+edge),b['a'],
+    q=sh.box(-w-edge,-d-porch,w+edge,d+edge)
+    if b['id'] in ('GuildGranary','Ulvarys'):
+        q=q.union(sh.box(-4.37,d,4.37,d+2.30))
+    return translate(rotate(q,b['a'],
                             origin=(0,0),use_radians=True),b['x'],b['y'])
 
 
@@ -64,9 +68,10 @@ def check_plan(plan,source,land):
     return result
 
 
-def ground(f,land):
-    # Contour model for review. Preserve exact XY and keep the waterfront visible.
+def ground(f,land,field):
+    # Reconstruct the survey ground and retain the entire channel under the crossing.
     for poly in sh.get_parts(land.intersection(sh.box(-240,-262,190,110))):
+        triangles=[]
         if poly.area<.05:continue
         # Clip to survey tiles before meshing. Keep the work independent of the
         # chosen triangle diagonals, even underneath the middle of a large parcel.
@@ -78,7 +83,18 @@ def ground(f,land):
                 for t in sh.get_parts(sh.constrained_delaunay_triangles(q)):
                     if t.area<.00001:continue
                     vertices=list(sh.orient_polygons(t).exterior.coords)[:3]
-                    f.face('earth',[(a,b,-.028) for a,b in vertices],uv=vertices)
+                    triangles.append(vertices)
+        if triangles:
+            # Refine all panels uniformly to preserve shared edges at grade changes.
+            v=np.array(triangles)
+            for _ in range(2):
+                a,b,c=v.transpose(1,0,2)
+                u,vv,w=(a+b)*.5,(b+c)*.5,(c+a)*.5
+                v=np.concatenate([np.stack(tr,axis=1) for tr in
+                                  [(a,u,w),(u,b,vv),(w,vv,c),(u,vv,w)]])
+            heights=field(v[:,:,0],v[:,:,1])
+            for q,h in zip(v,heights):
+                f.face('earth',np.column_stack([q,h]),uv=q)
         # Fitted conservative ground rectangles for offline collision tests.
         # In game, LAND carries this surface. Omit these survey hulls on transfer.
         for j in range(max(-236,int(y)),min(56,int(Y))):
@@ -98,7 +114,7 @@ def ground(f,land):
                         f.hit(cols[start]+.25*(end-start),j+.5,-.528,.5*(end-start),1.,1.)
         for ring in [poly.exterior,*poly.interiors]:
             for a,b in zip(ring.coords,list(ring.coords)[1:]):
-                f.face('splash',[(*a,-.028),(*b,-.028),(*b,-3.8),(*a,-3.8)])
+                f.face('splash',[(*a,field(*a)),(*b,field(*b)),(*b,-3.8),(*a,-3.8)])
 
 
 def assemble(plan,source,land):
@@ -113,6 +129,10 @@ def assemble(plan,source,land):
         return put
     for b in plan['buildings']:
         house.assemble(lib,local(b['id'],b['x'],b['y'],b['z'],b['a']),b['style'],b['w'],b['d'],b['levels'])
+        if b['id'] in ('GuildGranary','Ulvarys'):
+            house.warehouse(lib,local(b['id'],b['x'],b['y'],b['z'],b['a']),b['w'],b['d'],b['levels'])
+    import precinct
+    precinct.dress(lib,place,local,plan)
     grainwall.curtain(lib,place,plan['curtain'],plan['gates'])
     grainwall.crossing(lib,place,-8,40,-76)
     thorn_water.harbour(lib,local('Thorn wharf',*plan['quay']))
@@ -130,7 +150,11 @@ def assemble(plan,source,land):
         return md,np.zeros_like(md)
     lanes.install(lib,place,roads,lambda k:paths[k][0],grade,sh.box(-8,-80,40,-72),
                   detailed=lambda x,y:False)
-    lib['Land']=lambda f:ground(f,land)
+    sys.path.insert(0,str(ROOT/'survey'))
+    from terrain.grading import solve
+    field=solve(plan,source,land,pinned=os.environ.get('THORN_LAND'))
+    write('Review/grade.json',field.report)
+    lib['Land']=lambda f:ground(f,land,field)
     place('Land',0,0,section='Survey')
     return lib,scene
 
@@ -145,6 +169,7 @@ def survey(plan,source,land):
         model,counts=roomkit.bake(stage,lib,scene,load('materials/index.json'),interior=False)
         for name in ('burial.json','atlas/city0.bin','atlas/city1.bin','atlas/city.json'):
             (stage/name).replace(ROOT/name)
+    write('survey/fleet.json',[dict(name=name) for name, *_ in __import__('thorn_water').BERTHS])
     write('survey/catalogue.json',model['pieces'])
     write('atlas/views.json',load('survey/views.json'))
     write('survey/roads.json',routes(plan,source))
@@ -169,8 +194,9 @@ def main(task):
         from thorn_rooms import generate
         generate(p['buildings'],ROOT,walk=bool(os.environ.get('RECAST')),workers=int(os.environ.get('ROOM_WORKERS','1')))
     if task=='review':
-        import work
+        import work,thorn_walks
         work.publish(ROOT)
+        if not thorn_walks.check(ROOT):raise SystemExit('Inspect Review/thorn-walks.json')
 
 
 if __name__=='__main__':

@@ -166,7 +166,7 @@ def surface(root,groups,uv,footprint,N,T,B,report):
     return colour
 
 
-def render(atlas,view,width,level,grey,root,ao,margin):
+def render(atlas,view,width,level,grey,root,ao,margin,sea=None):
     eye,aim,focal=view
     eye,aim=np.asarray(eye,'f'),np.asarray(aim,'f')
     scene,objects,tags,report=scene_at(atlas,level,eye,aim,focal,margin)
@@ -200,6 +200,21 @@ def render(atlas,view,width,level,grey,root,ao,margin):
     out=np.empty((len(rays),3),'f')
     out[:]=[.49,.621,.706]
     out[keep]=field
+    if sea is not None:
+        # An analytic review plane at game water height. Never bake into navigation.
+        report['diagnosticSeaLevel']=sea
+        depth=np.where(keep,hits['tfar'],np.inf)
+        t=(sea-eye[2])/np.minimum(rays[:,2],-1e-8)
+        wet=(rays[:,2]<0)&(t>0)&(t<depth)
+        sea_origin=eye+rays[wet]*t[wet,None]
+        if len(sea_origin):
+            sunlit=scene.run(np.ascontiguousarray(sea_origin,'f'),np.tile(sun,(len(sea_origin),1)))<0
+            x,y=sea_origin[:,:2].T
+            ripple=np.sin(3*x+1.6*y+.6*np.cos(4*y))*.024+np.sin(4.5*y+.2*x)*.014
+            fresnel=np.clip((1+rays[wet,2])**4+ripple,0,.95)[:,None]
+            ref=np.array([.058,.171,.184])*(.57+.43*sunlit[:,None])
+            out[wet]=ref*(1-fresnel)+np.array([.49,.621,.706])*fresnel
+
     image=(np.clip(out.reshape(height,width,3),0,1)**(1/2.2)*255+.5).astype('u1')
     return Image.fromarray(image),report
 
@@ -213,6 +228,7 @@ def main():
     p.add_argument('--view',required=True)
     p.add_argument('--width',type=int,default=960)
     p.add_argument('--level',type=int,choices=(0,1),default=1)
+    p.add_argument('--sea',type=float,help='Review plane Z in the surveyed frame')
     p.add_argument('--grey',action='store_true')
     p.add_argument('--ao',type=int,default=5)
     p.add_argument('--margin',type=float,default=20.,help='Shadow caster margin in metres')
@@ -220,7 +236,7 @@ def main():
     if not re.fullmatch(r'[A-Za-z0-9_-]+',a.view) or not 32<=a.width<=2048 or not 1<=a.ao<=64 or a.margin<0:
         p.error('Expected safe view name, width 32..2048, AO 1..64 and nonnegative margin')
     view=json.loads(a.views.read_text())[a.view]
-    image,report=render(a.atlas,view,a.width,a.level,a.grey,a.materials,a.ao,a.margin)
+    image,report=render(a.atlas,view,a.width,a.level,a.grey,a.materials,a.ao,a.margin,a.sea)
     dest=a.output/(a.view+'-'+str(a.level)+('-grey' if a.grey else ''))
     a.output.mkdir(parents=True,exist_ok=True)
     image.save(dest.with_suffix('.jpg'),quality=95,subsampling=0)

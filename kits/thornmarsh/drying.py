@@ -54,9 +54,10 @@ def hood(f):
     for s in (-1,1):
         x=1.394*s
         b('oak',x,-.148,2.715,.163,.417,1.386,.013)
-        f.beam('oak',(x,-.115,2.097),(x,-1.882,3.018),.153,.16,.013,hit=True)
+        # Keep the complete brace over a 128/70 m actor on the .813 m deck.
+        f.beam('oak',(x,-.115,2.792),(x,-1.882,3.018),.153,.16,.013,hit=True)
         f.beam('oak',(x,.081,3.339),(x,-2.147,3.017),.17,.191,.015)
-        for z in (2.143,3.061):
+        for z in (2.739,3.061):
             b('iron',x,-.263,z,.204,.236,.102,.009)
         f.beam('oak',(x,-2.059,2.986),(x*.715,-2.059,3.499),.137,.131,.009)
         p=[(0,3.862),(1.69*s,3.012),(1.69*s,3.179),(0,4.029)]
@@ -86,7 +87,7 @@ def grille(f):
     for z in (.264,1.38):
         b('oak',0,-.138,z,2.643,.358,.154,.012)
     for i in range(8):
-        # Five degrees of open view above each projecting timber blade.
+        # Projecting drip blades expose the dark back between successive slots.
         z=.348+i*.126
         with f.at(0,-.181,z,axes=np.array([[1,0,0],[0,.8,-.6],[0,.6,.8]])):
             b('cedar',0,0,0,2.174,.175,.036,.005)
