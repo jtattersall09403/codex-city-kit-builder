@@ -1,0 +1,2516 @@
+{
+ "ashlar": {
+  "family": "stone",
+  "mips": [
+   {
+    "decodedMeanAmplitude": 0.0465686,
+    "expectedMeanAmplitude": 0.0469979,
+    "level": 0,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0268127,
+      "differenceRMS": 0.0022957,
+      "nativeMean": 0.0270246,
+      "nativeStepRMS": 0.002846,
+      "signalRMS": 0.031268,
+      "stepDifferenceRMS": 0.0003561
+     },
+     "alongY": {
+      "bc3Mean": 0.0270656,
+      "differenceRMS": 0.0022674,
+      "nativeMean": 0.0272735,
+      "nativeStepRMS": 0.002873,
+      "signalRMS": 0.0314237,
+      "stepDifferenceRMS": 0.0003643
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 3.583435,
+     "maskRMS": 0.6838298,
+     "median": 1.5876992,
+     "p95": 6.9420109,
+     "p99": 13.3922884,
+     "texels": 4194304
+    },
+    "width": 2048
+   },
+   {
+    "decodedMeanAmplitude": 0.04596,
+    "expectedMeanAmplitude": 0.0464126,
+    "level": 1,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.027976,
+      "differenceRMS": 0.0024544,
+      "nativeMean": 0.0281023,
+      "nativeStepRMS": 0.002889,
+      "signalRMS": 0.0318424,
+      "stepDifferenceRMS": 0.0003898
+     },
+     "alongY": {
+      "bc3Mean": 0.0279925,
+      "differenceRMS": 0.0023854,
+      "nativeMean": 0.028142,
+      "nativeStepRMS": 0.0029158,
+      "signalRMS": 0.0318982,
+      "stepDifferenceRMS": 0.0003729
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 4.6758301,
+     "maskRMS": 0.7711703,
+     "median": 1.9893811,
+     "p95": 9.2598469,
+     "p99": 18.2117028,
+     "texels": 1048576
+    },
+    "width": 1024
+   },
+   {
+    "decodedMeanAmplitude": 0.0450275,
+    "expectedMeanAmplitude": 0.045483,
+    "level": 2,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0269905,
+      "differenceRMS": 0.0029422,
+      "nativeMean": 0.0271218,
+      "nativeStepRMS": 0.0028256,
+      "signalRMS": 0.0310686,
+      "stepDifferenceRMS": 0.0004596
+     },
+     "alongY": {
+      "bc3Mean": 0.0270929,
+      "differenceRMS": 0.002863,
+      "nativeMean": 0.0272463,
+      "nativeStepRMS": 0.0028491,
+      "signalRMS": 0.0311451,
+      "stepDifferenceRMS": 0.0004534
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 4.8039826,
+     "maskRMS": 0.8770858,
+     "median": 2.1002159,
+     "p95": 9.6071791,
+     "p99": 18.8230634,
+     "texels": 262144
+    },
+    "width": 512
+   },
+   {
+    "decodedMeanAmplitude": 0.0437317,
+    "expectedMeanAmplitude": 0.0441804,
+    "level": 3,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0267296,
+      "differenceRMS": 0.0025027,
+      "nativeMean": 0.0269175,
+      "nativeStepRMS": 0.0027939,
+      "signalRMS": 0.030708,
+      "stepDifferenceRMS": 0.0004011
+     },
+     "alongY": {
+      "bc3Mean": 0.0267581,
+      "differenceRMS": 0.0024282,
+      "nativeMean": 0.026936,
+      "nativeStepRMS": 0.0028129,
+      "signalRMS": 0.0307133,
+      "stepDifferenceRMS": 0.0003732
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 4.1570947,
+     "maskRMS": 0.9236361,
+     "median": 1.8963039,
+     "p95": 8.576499,
+     "p99": 15.5733715,
+     "texels": 65536
+    },
+    "width": 256
+   },
+   {
+    "decodedMeanAmplitude": 0.0422834,
+    "expectedMeanAmplitude": 0.0427398,
+    "level": 4,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0272585,
+      "differenceRMS": 0.0018583,
+      "nativeMean": 0.0274861,
+      "nativeStepRMS": 0.0027927,
+      "signalRMS": 0.030702,
+      "stepDifferenceRMS": 0.0002937
+     },
+     "alongY": {
+      "bc3Mean": 0.0272258,
+      "differenceRMS": 0.0017364,
+      "nativeMean": 0.02747,
+      "nativeStepRMS": 0.0028111,
+      "signalRMS": 0.0306831,
+      "stepDifferenceRMS": 0.0002688
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 3.1111583,
+     "maskRMS": 0.9505922,
+     "median": 1.6265432,
+     "p95": 6.0838893,
+     "p99": 11.1996784,
+     "texels": 16384
+    },
+    "width": 128
+   },
+   {
+    "decodedMeanAmplitude": 0.040857,
+    "expectedMeanAmplitude": 0.0412175,
+    "level": 5,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0260874,
+      "differenceRMS": 0.0015871,
+      "nativeMean": 0.0263293,
+      "nativeStepRMS": 0.0026784,
+      "signalRMS": 0.0294409,
+      "stepDifferenceRMS": 0.0002385
+     },
+     "alongY": {
+      "bc3Mean": 0.026173,
+      "differenceRMS": 0.0013395,
+      "nativeMean": 0.0264186,
+      "nativeStepRMS": 0.0026998,
+      "signalRMS": 0.0295117,
+      "stepDifferenceRMS": 0.0001947
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 1.9751777,
+     "maskRMS": 0.9355448,
+     "median": 1.3221943,
+     "p95": 3.6654071,
+     "p99": 5.6892783,
+     "texels": 4096
+    },
+    "width": 64
+   },
+   {
+    "decodedMeanAmplitude": 0.0391635,
+    "expectedMeanAmplitude": 0.039535,
+    "level": 6,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.02477,
+      "differenceRMS": 0.0013394,
+      "nativeMean": 0.0250034,
+      "nativeStepRMS": 0.0025312,
+      "signalRMS": 0.0278285,
+      "stepDifferenceRMS": 0.0001934
+     },
+     "alongY": {
+      "bc3Mean": 0.0248367,
+      "differenceRMS": 0.0012452,
+      "nativeMean": 0.0250914,
+      "nativeStepRMS": 0.0025538,
+      "signalRMS": 0.0279047,
+      "stepDifferenceRMS": 0.0001758
+     },
+     "texels": 1024
+    },
+    "overall": {
+     "angleRMS": 1.4716929,
+     "maskRMS": 0.9121575,
+     "median": 1.1582584,
+     "p95": 2.539598,
+     "p99": 3.608756,
+     "texels": 1024
+    },
+    "width": 32
+   },
+   {
+    "decodedMeanAmplitude": 0.0377721,
+    "expectedMeanAmplitude": 0.0381563,
+    "level": 7,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0239634,
+      "differenceRMS": 0.0009855,
+      "nativeMean": 0.0241836,
+      "nativeStepRMS": 0.0024143,
+      "signalRMS": 0.026547,
+      "stepDifferenceRMS": 0.0001396
+     },
+     "alongY": {
+      "bc3Mean": 0.0239957,
+      "differenceRMS": 0.0008639,
+      "nativeMean": 0.0242592,
+      "nativeStepRMS": 0.0024369,
+      "signalRMS": 0.0266157,
+      "stepDifferenceRMS": 0.0001145
+     },
+     "texels": 256
+    },
+    "overall": {
+     "angleRMS": 1.0346228,
+     "maskRMS": 0.7071068,
+     "median": 0.9061157,
+     "p95": 1.7282184,
+     "p99": 1.9463048,
+     "texels": 256
+    },
+    "width": 16
+   },
+   {
+    "decodedMeanAmplitude": 0.0371048,
+    "expectedMeanAmplitude": 0.0373879,
+    "level": 8,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0235513,
+      "differenceRMS": 0.0007204,
+      "nativeMean": 0.0237223,
+      "nativeStepRMS": 0.0023363,
+      "signalRMS": 0.0256978,
+      "stepDifferenceRMS": 0.0001057
+     },
+     "alongY": {
+      "bc3Mean": 0.0235887,
+      "differenceRMS": 0.0007027,
+      "nativeMean": 0.0237838,
+      "nativeStepRMS": 0.002358,
+      "signalRMS": 0.0257489,
+      "stepDifferenceRMS": 0.000103
+     },
+     "texels": 64
+    },
+    "overall": {
+     "angleRMS": 0.8621866,
+     "maskRMS": 0.4677072,
+     "median": 0.8543166,
+     "p95": 1.2628242,
+     "p99": 1.3728138,
+     "texels": 64
+    },
+    "width": 8
+   },
+   {
+    "decodedMeanAmplitude": 0.0368824,
+    "expectedMeanAmplitude": 0.037125,
+    "level": 9,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0233954,
+      "differenceRMS": 0.0006668,
+      "nativeMean": 0.0235692,
+      "nativeStepRMS": 0.0023133,
+      "signalRMS": 0.0254466,
+      "stepDifferenceRMS": 9.85e-05
+     },
+     "alongY": {
+      "bc3Mean": 0.0234813,
+      "differenceRMS": 0.0006661,
+      "nativeMean": 0.0236223,
+      "nativeStepRMS": 0.002334,
+      "signalRMS": 0.0254838,
+      "stepDifferenceRMS": 9.85e-05
+     },
+     "texels": 16
+    },
+    "overall": {
+     "angleRMS": 0.8253725,
+     "maskRMS": 0.4330127,
+     "median": 0.8283417,
+     "p95": 1.0222722,
+     "p99": 1.0445801,
+     "texels": 16
+    },
+    "width": 4
+   },
+   {
+    "decodedMeanAmplitude": 0.0362353,
+    "expectedMeanAmplitude": 0.0372059,
+    "level": 10,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0227736,
+      "differenceRMS": 0.0018891,
+      "nativeMean": 0.0236323,
+      "nativeStepRMS": 0.002319,
+      "signalRMS": 0.0255084,
+      "stepDifferenceRMS": 0.0003028
+     },
+     "alongY": {
+      "bc3Mean": 0.0230007,
+      "differenceRMS": 0.0011794,
+      "nativeMean": 0.0236778,
+      "nativeStepRMS": 0.0023389,
+      "signalRMS": 0.025534,
+      "stepDifferenceRMS": 0.0001462
+     },
+     "texels": 4
+    },
+    "overall": {
+     "angleRMS": 2.0113702,
+     "maskRMS": 0.8660254,
+     "median": 1.9971452,
+     "p95": 2.0778373,
+     "p99": 2.0865452,
+     "texels": 4
+    },
+    "width": 2
+   },
+   {
+    "decodedMeanAmplitude": 0.0375294,
+    "expectedMeanAmplitude": 0.0375294,
+    "level": 11,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.023587,
+      "differenceRMS": 0.0017276,
+      "nativeMean": 0.0238379,
+      "nativeStepRMS": 0.0023389,
+      "signalRMS": 0.0257274,
+      "stepDifferenceRMS": 0.0002914
+     },
+     "alongY": {
+      "bc3Mean": 0.0238221,
+      "differenceRMS": 0.0008777,
+      "nativeMean": 0.0238839,
+      "nativeStepRMS": 0.002359,
+      "signalRMS": 0.0257532,
+      "stepDifferenceRMS": 0.0001553
+     },
+     "texels": 1
+    },
+    "overall": {
+     "angleRMS": 2.0098372,
+     "maskRMS": 0.0,
+     "median": 2.0098372,
+     "p95": 2.0098372,
+     "p99": 2.0098372,
+     "texels": 1
+    },
+    "width": 1
+   }
+  ],
+  "profile": {
+   "bright": 65,
+   "dark": 12,
+   "gloss": 8,
+   "metal": 0,
+   "normal": 1.04,
+   "rough": 0.94,
+   "smooth": 0.67,
+   "specular": 0.32,
+   "strength": 0.33
+  },
+  "sha256": {
+   "ashlar.dds": "2880bc9518f2976dddb3e2f7c388d85e4bc7e386bbb0ed0c35c9c06a4c0961c1",
+   "ashlar.png": "851fa5c6ad61724b6dab4349ecc4e0245b28f1a87edabe4740ce1341740c668d",
+   "ashlar_n.dds": "4976a8ef35248b2528e37dfd17bad095cdfddff3cbddf412ac2a6632f7241109",
+   "ashlar_n.png": "36451fe007f43947a744eaa55b2b4d96058e506c435d1950656a79379ac18d4a",
+   "ashlar_r.png": "6c2cd1615da7d316f8a53eeb03c7b05fcda96f12781b55bcf2f64fe84c1b749c"
+  }
+ },
+ "iron": {
+  "family": "forged",
+  "mips": [
+   {
+    "decodedMeanAmplitude": 0.3064965,
+    "expectedMeanAmplitude": 0.3074739,
+    "level": 0,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.09454,
+      "differenceRMS": 0.0185063,
+      "nativeMean": 0.0944616,
+      "nativeStepRMS": 0.0296867,
+      "signalRMS": 0.1404627,
+      "stepDifferenceRMS": 0.0061668
+     },
+     "alongY": {
+      "bc3Mean": 0.0939679,
+      "differenceRMS": 0.0178605,
+      "nativeMean": 0.093933,
+      "nativeStepRMS": 0.0294602,
+      "signalRMS": 0.1396536,
+      "stepDifferenceRMS": 0.0058187
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 2.6896502,
+     "maskRMS": 1.730276,
+     "median": 1.7428229,
+     "p95": 5.2940564,
+     "p99": 8.0882778,
+     "texels": 4194304
+    },
+    "width": 2048
+   },
+   {
+    "decodedMeanAmplitude": 0.2974059,
+    "expectedMeanAmplitude": 0.2983921,
+    "level": 1,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0920784,
+      "differenceRMS": 0.0212075,
+      "nativeMean": 0.0914667,
+      "nativeStepRMS": 0.0287354,
+      "signalRMS": 0.1360827,
+      "stepDifferenceRMS": 0.0069824
+     },
+     "alongY": {
+      "bc3Mean": 0.0912626,
+      "differenceRMS": 0.0212252,
+      "nativeMean": 0.0910325,
+      "nativeStepRMS": 0.028714,
+      "signalRMS": 0.1355977,
+      "stepDifferenceRMS": 0.0069615
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 3.0660429,
+     "maskRMS": 1.6491851,
+     "median": 2.0016406,
+     "p95": 6.0078655,
+     "p99": 9.2093902,
+     "texels": 1048576
+    },
+    "width": 1024
+   },
+   {
+    "decodedMeanAmplitude": 0.2845742,
+    "expectedMeanAmplitude": 0.2855187,
+    "level": 2,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0916324,
+      "differenceRMS": 0.0196156,
+      "nativeMean": 0.0910805,
+      "nativeStepRMS": 0.0285315,
+      "signalRMS": 0.1346815,
+      "stepDifferenceRMS": 0.006605
+     },
+     "alongY": {
+      "bc3Mean": 0.0916828,
+      "differenceRMS": 0.0193891,
+      "nativeMean": 0.0912871,
+      "nativeStepRMS": 0.0286506,
+      "signalRMS": 0.1351229,
+      "stepDifferenceRMS": 0.0065106
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 3.0616062,
+     "maskRMS": 2.0600905,
+     "median": 2.1085861,
+     "p95": 5.8938074,
+     "p99": 8.7432692,
+     "texels": 262144
+    },
+    "width": 512
+   },
+   {
+    "decodedMeanAmplitude": 0.2708258,
+    "expectedMeanAmplitude": 0.2717445,
+    "level": 3,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0876811,
+      "differenceRMS": 0.0178219,
+      "nativeMean": 0.0872888,
+      "nativeStepRMS": 0.0271407,
+      "signalRMS": 0.1282676,
+      "stepDifferenceRMS": 0.0060821
+     },
+     "alongY": {
+      "bc3Mean": 0.087798,
+      "differenceRMS": 0.0168888,
+      "nativeMean": 0.0875898,
+      "nativeStepRMS": 0.0273985,
+      "signalRMS": 0.1289067,
+      "stepDifferenceRMS": 0.0057672
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 2.7050969,
+     "maskRMS": 2.3271286,
+     "median": 1.9750155,
+     "p95": 5.0938148,
+     "p99": 7.0445163,
+     "texels": 65536
+    },
+    "width": 256
+   },
+   {
+    "decodedMeanAmplitude": 0.2575319,
+    "expectedMeanAmplitude": 0.2585226,
+    "level": 4,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0844504,
+      "differenceRMS": 0.0134158,
+      "nativeMean": 0.0845248,
+      "nativeStepRMS": 0.0261294,
+      "signalRMS": 0.1234133,
+      "stepDifferenceRMS": 0.0046435
+     },
+     "alongY": {
+      "bc3Mean": 0.0849936,
+      "differenceRMS": 0.0117828,
+      "nativeMean": 0.0850808,
+      "nativeStepRMS": 0.0264714,
+      "signalRMS": 0.1244066,
+      "stepDifferenceRMS": 0.0040598
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 1.9792341,
+     "maskRMS": 2.1218382,
+     "median": 1.4974363,
+     "p95": 3.6746315,
+     "p99": 4.9393147,
+     "texels": 16384
+    },
+    "width": 128
+   },
+   {
+    "decodedMeanAmplitude": 0.2491713,
+    "expectedMeanAmplitude": 0.2502644,
+    "level": 5,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0816658,
+      "differenceRMS": 0.0087424,
+      "nativeMean": 0.0818313,
+      "nativeStepRMS": 0.0250565,
+      "signalRMS": 0.1182529,
+      "stepDifferenceRMS": 0.0030518
+     },
+     "alongY": {
+      "bc3Mean": 0.0818685,
+      "differenceRMS": 0.0069608,
+      "nativeMean": 0.0821974,
+      "nativeStepRMS": 0.0253157,
+      "signalRMS": 0.1189803,
+      "stepDifferenceRMS": 0.0024053
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 1.2256413,
+     "maskRMS": 1.5479005,
+     "median": 0.9835742,
+     "p95": 2.1976892,
+     "p99": 2.7964851,
+     "texels": 4096
+    },
+    "width": 64
+   },
+   {
+    "decodedMeanAmplitude": 0.2457851,
+    "expectedMeanAmplitude": 0.2469257,
+    "level": 6,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0813379,
+      "differenceRMS": 0.0052134,
+      "nativeMean": 0.0815204,
+      "nativeStepRMS": 0.0248162,
+      "signalRMS": 0.1171178,
+      "stepDifferenceRMS": 0.001816
+     },
+     "alongY": {
+      "bc3Mean": 0.0814001,
+      "differenceRMS": 0.0043185,
+      "nativeMean": 0.0817817,
+      "nativeStepRMS": 0.0250484,
+      "signalRMS": 0.1177038,
+      "stepDifferenceRMS": 0.0014846
+     },
+     "texels": 1024
+    },
+    "overall": {
+     "angleRMS": 0.7498974,
+     "maskRMS": 1.0968705,
+     "median": 0.6618996,
+     "p95": 1.168316,
+     "p99": 1.5675182,
+     "texels": 1024
+    },
+    "width": 32
+   },
+   {
+    "decodedMeanAmplitude": 0.2448542,
+    "expectedMeanAmplitude": 0.2460172,
+    "level": 7,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.081031,
+      "differenceRMS": 0.0044864,
+      "nativeMean": 0.081293,
+      "nativeStepRMS": 0.0246933,
+      "signalRMS": 0.1165343,
+      "stepDifferenceRMS": 0.001572
+     },
+     "alongY": {
+      "bc3Mean": 0.0814346,
+      "differenceRMS": 0.0022192,
+      "nativeMean": 0.0815484,
+      "nativeStepRMS": 0.0249231,
+      "signalRMS": 0.1171105,
+      "stepDifferenceRMS": 0.000738
+     },
+     "texels": 256
+    },
+    "overall": {
+     "angleRMS": 0.5557147,
+     "maskRMS": 0.9013878,
+     "median": 0.5203938,
+     "p95": 0.8253694,
+     "p99": 0.9283841,
+     "texels": 256
+    },
+    "width": 16
+   },
+   {
+    "decodedMeanAmplitude": 0.2448542,
+    "expectedMeanAmplitude": 0.2458382,
+    "level": 8,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.080696,
+      "differenceRMS": 0.0117109,
+      "nativeMean": 0.0812433,
+      "nativeStepRMS": 0.024648,
+      "signalRMS": 0.116318,
+      "stepDifferenceRMS": 0.0041486
+     },
+     "alongY": {
+      "bc3Mean": 0.0813735,
+      "differenceRMS": 0.0064914,
+      "nativeMean": 0.0814986,
+      "nativeStepRMS": 0.0248757,
+      "signalRMS": 0.1168898,
+      "stepDifferenceRMS": 0.0023583
+     },
+     "texels": 64
+    },
+    "overall": {
+     "angleRMS": 1.4958379,
+     "maskRMS": 0.75,
+     "median": 1.3015407,
+     "p95": 2.1728625,
+     "p99": 2.2506871,
+     "texels": 64
+    },
+    "width": 8
+   },
+   {
+    "decodedMeanAmplitude": 0.2454804,
+    "expectedMeanAmplitude": 0.2458382,
+    "level": 9,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0805703,
+      "differenceRMS": 0.0161553,
+      "nativeMean": 0.0812454,
+      "nativeStepRMS": 0.0246331,
+      "signalRMS": 0.116249,
+      "stepDifferenceRMS": 0.0057284
+     },
+     "alongY": {
+      "bc3Mean": 0.0814928,
+      "differenceRMS": 0.0091548,
+      "nativeMean": 0.0815015,
+      "nativeStepRMS": 0.0248619,
+      "signalRMS": 0.1168238,
+      "stepDifferenceRMS": 0.00334
+     },
+     "texels": 16
+    },
+    "overall": {
+     "angleRMS": 2.0550886,
+     "maskRMS": 0.5,
+     "median": 2.0644428,
+     "p95": 2.0928646,
+     "p99": 2.0935937,
+     "texels": 16
+    },
+    "width": 4
+   },
+   {
+    "decodedMeanAmplitude": 0.2454804,
+    "expectedMeanAmplitude": 0.2454804,
+    "level": 10,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0805703,
+      "differenceRMS": 0.0161219,
+      "nativeMean": 0.0811273,
+      "nativeStepRMS": 0.0245762,
+      "signalRMS": 0.115981,
+      "stepDifferenceRMS": 0.0057144
+     },
+     "alongY": {
+      "bc3Mean": 0.0814928,
+      "differenceRMS": 0.0091756,
+      "nativeMean": 0.0813835,
+      "nativeStepRMS": 0.024805,
+      "signalRMS": 0.1165561,
+      "stepDifferenceRMS": 0.0033418
+     },
+     "texels": 4
+    },
+    "overall": {
+     "angleRMS": 2.0545945,
+     "maskRMS": 0.7071068,
+     "median": 2.0500408,
+     "p95": 2.0673924,
+     "p99": 2.0697746,
+     "texels": 4
+    },
+    "width": 2
+   },
+   {
+    "decodedMeanAmplitude": 0.2461961,
+    "expectedMeanAmplitude": 0.2461961,
+    "level": 11,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0808052,
+      "differenceRMS": 0.0161346,
+      "nativeMean": 0.0813636,
+      "nativeStepRMS": 0.0246413,
+      "signalRMS": 0.1162889,
+      "stepDifferenceRMS": 0.0057256
+     },
+     "alongY": {
+      "bc3Mean": 0.0817304,
+      "differenceRMS": 0.0091469,
+      "nativeMean": 0.0816208,
+      "nativeStepRMS": 0.0248711,
+      "signalRMS": 0.1168666,
+      "stepDifferenceRMS": 0.0033435
+     },
+     "texels": 1
+    },
+    "overall": {
+     "angleRMS": 2.0545232,
+     "maskRMS": 0.0,
+     "median": 2.0545232,
+     "p95": 2.0545232,
+     "p99": 2.0545232,
+     "texels": 1
+    },
+    "width": 1
+   }
+  ],
+  "profile": {
+   "bright": 182,
+   "dark": 53,
+   "gloss": 31,
+   "metal": 0.75,
+   "normal": 0.84,
+   "rough": 0.72,
+   "smooth": 0.32,
+   "specular": 0.44,
+   "strength": 0.73
+  },
+  "sha256": {
+   "iron.dds": "280bfc668cdd93108876ed52619de177a64c068f773b74b564aebf965db883ac",
+   "iron.png": "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+   "iron_n.dds": "d8ef61a25738b87f378af9ef5c24c821f29a68d47bac5bd4bb929e6e29236937",
+   "iron_n.png": "1d8c5cfed8342d8b29109f00cff74a7da6e30216a33eb082723b0656021777bf",
+   "iron_r.png": "411ffc3c339e0c1ea75bb283b1c498f89658d0397a8b88489eb69ab92588f05a"
+  }
+ },
+ "oak": {
+  "family": "wood",
+  "mips": [
+   {
+    "decodedMeanAmplitude": 0.0511749,
+    "expectedMeanAmplitude": 0.0515558,
+    "level": 0,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0300906,
+      "differenceRMS": 0.0028841,
+      "nativeMean": 0.0300735,
+      "nativeStepRMS": 0.0031149,
+      "signalRMS": 0.0346112,
+      "stepDifferenceRMS": 0.0004914
+     },
+     "alongY": {
+      "bc3Mean": 0.0275843,
+      "differenceRMS": 0.0031917,
+      "nativeMean": 0.0276404,
+      "nativeStepRMS": 0.002902,
+      "signalRMS": 0.0314084,
+      "stepDifferenceRMS": 0.0004801
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 3.3849558,
+     "maskRMS": 0.6348869,
+     "median": 2.5544326,
+     "p95": 6.0559564,
+     "p99": 8.7668546,
+     "texels": 4194304
+    },
+    "width": 2048
+   },
+   {
+    "decodedMeanAmplitude": 0.0487495,
+    "expectedMeanAmplitude": 0.0491843,
+    "level": 1,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0298336,
+      "differenceRMS": 0.0028542,
+      "nativeMean": 0.0299081,
+      "nativeStepRMS": 0.0030536,
+      "signalRMS": 0.0339598,
+      "stepDifferenceRMS": 0.0004918
+     },
+     "alongY": {
+      "bc3Mean": 0.0277021,
+      "differenceRMS": 0.0028949,
+      "nativeMean": 0.0278175,
+      "nativeStepRMS": 0.002875,
+      "signalRMS": 0.0312334,
+      "stepDifferenceRMS": 0.0004308
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 3.3105999,
+     "maskRMS": 0.7605541,
+     "median": 2.5958202,
+     "p95": 5.8068826,
+     "p99": 8.3059919,
+     "texels": 1048576
+    },
+    "width": 1024
+   },
+   {
+    "decodedMeanAmplitude": 0.0457278,
+    "expectedMeanAmplitude": 0.0461732,
+    "level": 2,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0283819,
+      "differenceRMS": 0.0022747,
+      "nativeMean": 0.0285498,
+      "nativeStepRMS": 0.0028933,
+      "signalRMS": 0.0321058,
+      "stepDifferenceRMS": 0.0003787
+     },
+     "alongY": {
+      "bc3Mean": 0.0271565,
+      "differenceRMS": 0.0020119,
+      "nativeMean": 0.0273178,
+      "nativeStepRMS": 0.0027833,
+      "signalRMS": 0.0303721,
+      "stepDifferenceRMS": 0.0002944
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 2.4734238,
+     "maskRMS": 0.851222,
+     "median": 1.9788269,
+     "p95": 4.3536428,
+     "p99": 5.8762832,
+     "texels": 262144
+    },
+    "width": 512
+   },
+   {
+    "decodedMeanAmplitude": 0.0434009,
+    "expectedMeanAmplitude": 0.0438532,
+    "level": 3,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.027488,
+      "differenceRMS": 0.001677,
+      "nativeMean": 0.0277747,
+      "nativeStepRMS": 0.0027875,
+      "signalRMS": 0.0307018,
+      "stepDifferenceRMS": 0.0002643
+     },
+     "alongY": {
+      "bc3Mean": 0.0269964,
+      "differenceRMS": 0.0014052,
+      "nativeMean": 0.0272768,
+      "nativeStepRMS": 0.0027328,
+      "signalRMS": 0.030003,
+      "stepDifferenceRMS": 0.0002046
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 1.7669622,
+     "maskRMS": 0.8455926,
+     "median": 1.4776374,
+     "p95": 3.0297487,
+     "p99": 3.9218428,
+     "texels": 65536
+    },
+    "width": 256
+   },
+   {
+    "decodedMeanAmplitude": 0.0420597,
+    "expectedMeanAmplitude": 0.0425147,
+    "level": 4,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0266714,
+      "differenceRMS": 0.0011911,
+      "nativeMean": 0.0269702,
+      "nativeStepRMS": 0.0026925,
+      "signalRMS": 0.0295474,
+      "stepDifferenceRMS": 0.0001758
+     },
+     "alongY": {
+      "bc3Mean": 0.0265318,
+      "differenceRMS": 0.0010659,
+      "nativeMean": 0.0268216,
+      "nativeStepRMS": 0.0026763,
+      "signalRMS": 0.0293294,
+      "stepDifferenceRMS": 0.0001524
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 1.2673659,
+     "maskRMS": 0.7893718,
+     "median": 1.0862451,
+     "p95": 2.1005049,
+     "p99": 2.7259934,
+     "texels": 16384
+    },
+    "width": 128
+   },
+   {
+    "decodedMeanAmplitude": 0.0413995,
+    "expectedMeanAmplitude": 0.0418811,
+    "level": 5,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0262289,
+      "differenceRMS": 0.0009251,
+      "nativeMean": 0.0265478,
+      "nativeStepRMS": 0.0026387,
+      "signalRMS": 0.0289176,
+      "stepDifferenceRMS": 0.0001276
+     },
+     "alongY": {
+      "bc3Mean": 0.0261945,
+      "differenceRMS": 0.0008689,
+      "nativeMean": 0.0264997,
+      "nativeStepRMS": 0.0026337,
+      "signalRMS": 0.0288458,
+      "stepDifferenceRMS": 0.0001184
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 0.8925651,
+     "maskRMS": 0.7167091,
+     "median": 0.7661725,
+     "p95": 1.5019056,
+     "p99": 1.8294094,
+     "texels": 4096
+    },
+    "width": 64
+   },
+   {
+    "decodedMeanAmplitude": 0.0410527,
+    "expectedMeanAmplitude": 0.0415846,
+    "level": 6,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0260853,
+      "differenceRMS": 0.000773,
+      "nativeMean": 0.026427,
+      "nativeStepRMS": 0.002616,
+      "signalRMS": 0.0286565,
+      "stepDifferenceRMS": 0.0001003
+     },
+     "alongY": {
+      "bc3Mean": 0.0260682,
+      "differenceRMS": 0.0007303,
+      "nativeMean": 0.0264134,
+      "nativeStepRMS": 0.0026146,
+      "signalRMS": 0.0286354,
+      "stepDifferenceRMS": 9.32e-05
+     },
+     "texels": 1024
+    },
+    "overall": {
+     "angleRMS": 0.6665108,
+     "maskRMS": 0.6658524,
+     "median": 0.6050642,
+     "p95": 1.0593764,
+     "p99": 1.2976961,
+     "texels": 1024
+    },
+    "width": 32
+   },
+   {
+    "decodedMeanAmplitude": 0.0410735,
+    "expectedMeanAmplitude": 0.0414167,
+    "level": 7,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0260911,
+      "differenceRMS": 0.0007106,
+      "nativeMean": 0.0263254,
+      "nativeStepRMS": 0.0025985,
+      "signalRMS": 0.0284597,
+      "stepDifferenceRMS": 9.69e-05
+     },
+     "alongY": {
+      "bc3Mean": 0.0260881,
+      "differenceRMS": 0.0006231,
+      "nativeMean": 0.0263217,
+      "nativeStepRMS": 0.0025981,
+      "signalRMS": 0.0284538,
+      "stepDifferenceRMS": 7.96e-05
+     },
+     "texels": 256
+    },
+    "overall": {
+     "angleRMS": 0.632798,
+     "maskRMS": 0.559017,
+     "median": 0.6167552,
+     "p95": 0.9625616,
+     "p99": 1.0504396,
+     "texels": 256
+    },
+    "width": 16
+   },
+   {
+    "decodedMeanAmplitude": 0.0411765,
+    "expectedMeanAmplitude": 0.0413137,
+    "level": 8,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0261484,
+      "differenceRMS": 0.0006989,
+      "nativeMean": 0.0262614,
+      "nativeStepRMS": 0.0025889,
+      "signalRMS": 0.0283541,
+      "stepDifferenceRMS": 0.0001051
+     },
+     "alongY": {
+      "bc3Mean": 0.0261555,
+      "differenceRMS": 0.0005346,
+      "nativeMean": 0.0262602,
+      "nativeStepRMS": 0.0025888,
+      "signalRMS": 0.0283521,
+      "stepDifferenceRMS": 7.58e-05
+     },
+     "texels": 64
+    },
+    "overall": {
+     "angleRMS": 0.6869612,
+     "maskRMS": 0.4145781,
+     "median": 0.6831212,
+     "p95": 0.9129623,
+     "p99": 1.0861104,
+     "texels": 64
+    },
+    "width": 8
+   },
+   {
+    "decodedMeanAmplitude": 0.0411765,
+    "expectedMeanAmplitude": 0.0413333,
+    "level": 9,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0261346,
+      "differenceRMS": 0.0007284,
+      "nativeMean": 0.0262744,
+      "nativeStepRMS": 0.0025891,
+      "signalRMS": 0.0283557,
+      "stepDifferenceRMS": 0.0001153
+     },
+     "alongY": {
+      "bc3Mean": 0.0261491,
+      "differenceRMS": 0.0005321,
+      "nativeMean": 0.0262745,
+      "nativeStepRMS": 0.0025893,
+      "signalRMS": 0.0283556,
+      "stepDifferenceRMS": 7.89e-05
+     },
+     "texels": 16
+    },
+    "overall": {
+     "angleRMS": 0.7445422,
+     "maskRMS": 0.3535534,
+     "median": 0.7309782,
+     "p95": 0.9014564,
+     "p99": 0.9063942,
+     "texels": 16
+    },
+    "width": 4
+   },
+   {
+    "decodedMeanAmplitude": 0.0414118,
+    "expectedMeanAmplitude": 0.0414118,
+    "level": 10,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0263083,
+      "differenceRMS": 0.0006614,
+      "nativeMean": 0.0263244,
+      "nativeStepRMS": 0.0025937,
+      "signalRMS": 0.0284055,
+      "stepDifferenceRMS": 0.0001083
+     },
+     "alongY": {
+      "bc3Mean": 0.026281,
+      "differenceRMS": 0.0004647,
+      "nativeMean": 0.0263246,
+      "nativeStepRMS": 0.0025938,
+      "signalRMS": 0.0284056,
+      "stepDifferenceRMS": 7.74e-05
+     },
+     "texels": 4
+    },
+    "overall": {
+     "angleRMS": 0.8302183,
+     "maskRMS": 0.0,
+     "median": 0.832297,
+     "p95": 0.9569619,
+     "p99": 0.963957,
+     "texels": 4
+    },
+    "width": 2
+   },
+   {
+    "decodedMeanAmplitude": 0.0414118,
+    "expectedMeanAmplitude": 0.0414118,
+    "level": 11,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0259856,
+      "differenceRMS": 0.0019511,
+      "nativeMean": 0.0263244,
+      "nativeStepRMS": 0.0025937,
+      "signalRMS": 0.0284055,
+      "stepDifferenceRMS": 0.0003218
+     },
+     "alongY": {
+      "bc3Mean": 0.0260175,
+      "differenceRMS": 0.001044,
+      "nativeMean": 0.0263247,
+      "nativeStepRMS": 0.0025938,
+      "signalRMS": 0.0284057,
+      "stepDifferenceRMS": 0.0001714
+     },
+     "texels": 1
+    },
+    "overall": {
+     "angleRMS": 2.3098665,
+     "maskRMS": 0.0,
+     "median": 2.3098664,
+     "p95": 2.3098664,
+     "p99": 2.3098664,
+     "texels": 1
+    },
+    "width": 1
+   }
+  ],
+  "profile": {
+   "bright": 74,
+   "dark": 14,
+   "gloss": 8,
+   "metal": 0,
+   "normal": 1.17,
+   "rough": 0.91,
+   "smooth": 0.61,
+   "specular": 0.29,
+   "strength": 0.32
+  },
+  "sha256": {
+   "oak.dds": "4acca4b03cac6e7c8b34973555b5ade687a9cd748ea3440fcd3b02a66439d5bd",
+   "oak.png": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+   "oak_n.dds": "403ca0c5da2a26a8fde2398e415723ee8dc29310a152c99c756f0d707515fd91",
+   "oak_n.png": "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24",
+   "oak_r.png": "1d05019d450433ebf483582a898ce9a589bda05050e265d63257f055eb5c332c"
+  }
+ },
+ "quarry": {
+  "family": "glass",
+  "mips": [
+   {
+    "decodedMeanAmplitude": 0.4401047,
+    "expectedMeanAmplitude": 0.4410976,
+    "level": 0,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0902208,
+      "differenceRMS": 0.0153348,
+      "nativeMean": 0.0907041,
+      "nativeStepRMS": 0.0519368,
+      "signalRMS": 0.1650555,
+      "stepDifferenceRMS": 0.0077015
+     },
+     "alongY": {
+      "bc3Mean": 0.0888671,
+      "differenceRMS": 0.0115185,
+      "nativeMean": 0.0891023,
+      "nativeStepRMS": 0.051892,
+      "signalRMS": 0.1643914,
+      "stepDifferenceRMS": 0.005255
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 1.3335289,
+     "maskRMS": 0.8712952,
+     "median": 0.5521385,
+     "p95": 2.7409544,
+     "p99": 5.2518044,
+     "texels": 4194304
+    },
+    "width": 2048
+   },
+   {
+    "decodedMeanAmplitude": 0.4286817,
+    "expectedMeanAmplitude": 0.4295299,
+    "level": 1,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0891021,
+      "differenceRMS": 0.0153675,
+      "nativeMean": 0.0894648,
+      "nativeStepRMS": 0.0513932,
+      "signalRMS": 0.1633386,
+      "stepDifferenceRMS": 0.0077314
+     },
+     "alongY": {
+      "bc3Mean": 0.0880149,
+      "differenceRMS": 0.0118881,
+      "nativeMean": 0.0884242,
+      "nativeStepRMS": 0.0516251,
+      "signalRMS": 0.1634894,
+      "stepDifferenceRMS": 0.0052459
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 1.5373997,
+     "maskRMS": 1.6090298,
+     "median": 0.5282311,
+     "p95": 3.5200592,
+     "p99": 5.8979317,
+     "texels": 1048576
+    },
+    "width": 1024
+   },
+   {
+    "decodedMeanAmplitude": 0.4138542,
+    "expectedMeanAmplitude": 0.4146123,
+    "level": 2,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0871969,
+      "differenceRMS": 0.0169267,
+      "nativeMean": 0.0876394,
+      "nativeStepRMS": 0.0505045,
+      "signalRMS": 0.1605121,
+      "stepDifferenceRMS": 0.0083304
+     },
+     "alongY": {
+      "bc3Mean": 0.0861098,
+      "differenceRMS": 0.0137286,
+      "nativeMean": 0.0868329,
+      "nativeStepRMS": 0.0508461,
+      "signalRMS": 0.1610069,
+      "stepDifferenceRMS": 0.0061344
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 1.8928196,
+     "maskRMS": 2.2363588,
+     "median": 0.5824908,
+     "p95": 4.3832658,
+     "p99": 7.0579696,
+     "texels": 262144
+    },
+    "width": 512
+   },
+   {
+    "decodedMeanAmplitude": 0.3924244,
+    "expectedMeanAmplitude": 0.3933919,
+    "level": 3,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0854069,
+      "differenceRMS": 0.0196327,
+      "nativeMean": 0.0860948,
+      "nativeStepRMS": 0.0499259,
+      "signalRMS": 0.1586149,
+      "stepDifferenceRMS": 0.0101293
+     },
+     "alongY": {
+      "bc3Mean": 0.0841428,
+      "differenceRMS": 0.0142995,
+      "nativeMean": 0.0854609,
+      "nativeStepRMS": 0.0503231,
+      "signalRMS": 0.1594263,
+      "stepDifferenceRMS": 0.0066824
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 2.0664394,
+     "maskRMS": 2.8316352,
+     "median": 0.6786852,
+     "p95": 4.511398,
+     "p99": 7.0473741,
+     "texels": 65536
+    },
+    "width": 256
+   },
+   {
+    "decodedMeanAmplitude": 0.3662461,
+    "expectedMeanAmplitude": 0.3672815,
+    "level": 4,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.080563,
+      "differenceRMS": 0.0188054,
+      "nativeMean": 0.0808723,
+      "nativeStepRMS": 0.0477388,
+      "signalRMS": 0.1516524,
+      "stepDifferenceRMS": 0.0096704
+     },
+     "alongY": {
+      "bc3Mean": 0.0787078,
+      "differenceRMS": 0.013743,
+      "nativeMean": 0.0800178,
+      "nativeStepRMS": 0.0480958,
+      "signalRMS": 0.1523443,
+      "stepDifferenceRMS": 0.0063254
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 1.9280928,
+     "maskRMS": 3.7510822,
+     "median": 0.9799868,
+     "p95": 3.5221915,
+     "p99": 6.6992011,
+     "texels": 16384
+    },
+    "width": 128
+   },
+   {
+    "decodedMeanAmplitude": 0.3377264,
+    "expectedMeanAmplitude": 0.3383438,
+    "level": 5,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.071863,
+      "differenceRMS": 0.014029,
+      "nativeMean": 0.0719724,
+      "nativeStepRMS": 0.0434195,
+      "signalRMS": 0.1379282,
+      "stepDifferenceRMS": 0.0070866
+     },
+     "alongY": {
+      "bc3Mean": 0.0712537,
+      "differenceRMS": 0.0105447,
+      "nativeMean": 0.0716277,
+      "nativeStepRMS": 0.0437158,
+      "signalRMS": 0.138449,
+      "stepDifferenceRMS": 0.0048079
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 1.3285067,
+     "maskRMS": 4.0016476,
+     "median": 0.8491519,
+     "p95": 2.4397348,
+     "p99": 3.46875,
+     "texels": 4096
+    },
+    "width": 64
+   },
+   {
+    "decodedMeanAmplitude": 0.3022238,
+    "expectedMeanAmplitude": 0.3022672,
+    "level": 6,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0653268,
+      "differenceRMS": 0.0091067,
+      "nativeMean": 0.065105,
+      "nativeStepRMS": 0.039105,
+      "signalRMS": 0.1242133,
+      "stepDifferenceRMS": 0.0044909
+     },
+     "alongY": {
+      "bc3Mean": 0.0653962,
+      "differenceRMS": 0.0073909,
+      "nativeMean": 0.0653603,
+      "nativeStepRMS": 0.0394611,
+      "signalRMS": 0.1250039,
+      "stepDifferenceRMS": 0.003391
+     },
+     "texels": 1024
+    },
+    "overall": {
+     "angleRMS": 0.8064788,
+     "maskRMS": 3.3654378,
+     "median": 0.6891284,
+     "p95": 1.457019,
+     "p99": 1.6999299,
+     "texels": 1024
+    },
+    "width": 32
+   },
+   {
+    "decodedMeanAmplitude": 0.263858,
+    "expectedMeanAmplitude": 0.2650492,
+    "level": 7,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0569855,
+      "differenceRMS": 0.0070642,
+      "nativeMean": 0.0571358,
+      "nativeStepRMS": 0.0330434,
+      "signalRMS": 0.1049612,
+      "stepDifferenceRMS": 0.0034447
+     },
+     "alongY": {
+      "bc3Mean": 0.0569973,
+      "differenceRMS": 0.0055874,
+      "nativeMean": 0.057509,
+      "nativeStepRMS": 0.0333979,
+      "signalRMS": 0.1058043,
+      "stepDifferenceRMS": 0.0024082
+     },
+     "texels": 256
+    },
+    "overall": {
+     "angleRMS": 0.6865922,
+     "maskRMS": 2.9448047,
+     "median": 0.6423957,
+     "p95": 1.0412162,
+     "p99": 1.0943662,
+     "texels": 256
+    },
+    "width": 16
+   },
+   {
+    "decodedMeanAmplitude": 0.2429504,
+    "expectedMeanAmplitude": 0.2437941,
+    "level": 8,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0523974,
+      "differenceRMS": 0.005412,
+      "nativeMean": 0.0525706,
+      "nativeStepRMS": 0.0290391,
+      "signalRMS": 0.0922385,
+      "stepDifferenceRMS": 0.0028842
+     },
+     "alongY": {
+      "bc3Mean": 0.0535225,
+      "differenceRMS": 0.0020836,
+      "nativeMean": 0.0529421,
+      "nativeStepRMS": 0.0293626,
+      "signalRMS": 0.0930216,
+      "stepDifferenceRMS": 0.0010086
+     },
+     "texels": 64
+    },
+    "overall": {
+     "angleRMS": 0.5675555,
+     "maskRMS": 0.5153882,
+     "median": 0.5586563,
+     "p95": 0.6827067,
+     "p99": 0.7207075,
+     "texels": 64
+    },
+    "width": 8
+   },
+   {
+    "decodedMeanAmplitude": 0.2414118,
+    "expectedMeanAmplitude": 0.2437941,
+    "level": 9,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0506637,
+      "differenceRMS": 0.0190781,
+      "nativeMean": 0.0525717,
+      "nativeStepRMS": 0.029039,
+      "signalRMS": 0.0922382,
+      "stepDifferenceRMS": 0.0100174
+     },
+     "alongY": {
+      "bc3Mean": 0.0536904,
+      "differenceRMS": 0.0112845,
+      "nativeMean": 0.0529439,
+      "nativeStepRMS": 0.0293627,
+      "signalRMS": 0.0930223,
+      "stepDifferenceRMS": 0.0060966
+     },
+     "texels": 16
+    },
+    "overall": {
+     "angleRMS": 2.1450331,
+     "maskRMS": 0.8660254,
+     "median": 2.1469822,
+     "p95": 2.1899719,
+     "p99": 2.191205,
+     "texels": 16
+    },
+    "width": 4
+   },
+   {
+    "decodedMeanAmplitude": 0.2445882,
+    "expectedMeanAmplitude": 0.2445882,
+    "level": 10,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0513303,
+      "differenceRMS": 0.0190571,
+      "nativeMean": 0.0527431,
+      "nativeStepRMS": 0.0291333,
+      "signalRMS": 0.0925377,
+      "stepDifferenceRMS": 0.0100547
+     },
+     "alongY": {
+      "bc3Mean": 0.0543968,
+      "differenceRMS": 0.0115796,
+      "nativeMean": 0.0531168,
+      "nativeStepRMS": 0.0294581,
+      "signalRMS": 0.0933245,
+      "stepDifferenceRMS": 0.0062095
+     },
+     "texels": 4
+    },
+    "overall": {
+     "angleRMS": 2.1447307,
+     "maskRMS": 0.0,
+     "median": 2.1450198,
+     "p95": 2.1512954,
+     "p99": 2.1513828,
+     "texels": 4
+    },
+    "width": 2
+   },
+   {
+    "decodedMeanAmplitude": 0.2445882,
+    "expectedMeanAmplitude": 0.2445882,
+    "level": 11,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0513303,
+      "differenceRMS": 0.0190568,
+      "nativeMean": 0.0527431,
+      "nativeStepRMS": 0.0291333,
+      "signalRMS": 0.0925375,
+      "stepDifferenceRMS": 0.0100546
+     },
+     "alongY": {
+      "bc3Mean": 0.0543968,
+      "differenceRMS": 0.0115794,
+      "nativeMean": 0.0531168,
+      "nativeStepRMS": 0.0294581,
+      "signalRMS": 0.0933245,
+      "stepDifferenceRMS": 0.0062094
+     },
+     "texels": 1
+    },
+    "overall": {
+     "angleRMS": 2.1447535,
+     "maskRMS": 0.0,
+     "median": 2.1447535,
+     "p95": 2.1447535,
+     "p99": 2.1447535,
+     "texels": 1
+    },
+    "width": 1
+   }
+  ],
+  "profile": {
+   "bright": 211,
+   "dark": 77,
+   "gloss": 66,
+   "metal": 0,
+   "normal": 0.54,
+   "rough": 0.46,
+   "smooth": 0.18,
+   "specular": 0.51,
+   "strength": 0.81
+  },
+  "sha256": {
+   "quarry.dds": "bb60c6a91b7b49e6f9556bea756117f7e651729621ec4fc48b367d2afb4b3476",
+   "quarry.png": "558d600ff118be6b446291a99da5e9f8ca065e9081b095b28fa7047cdafc46b6",
+   "quarry_n.dds": "151d5dc0749b41c0227312dcce65d34afdc624b5e39b7f4c7bf11b127de8f925",
+   "quarry_n.png": "c965ea53eb18199f94ae68b3e2687ad871a2f83633dcd80794add9d08c2bea7b",
+   "quarry_r.png": "554fb48d7f4b6a7a68c160ce1ae139bec67e2359849151edd8fc163adb9135d1"
+  }
+ },
+ "smoked": {
+  "family": "hearth",
+  "mips": [
+   {
+    "decodedMeanAmplitude": 0.0497953,
+    "expectedMeanAmplitude": 0.0502126,
+    "level": 0,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0261019,
+      "differenceRMS": 0.0030793,
+      "nativeMean": 0.0261908,
+      "nativeStepRMS": 0.0035411,
+      "signalRMS": 0.0311884,
+      "stepDifferenceRMS": 0.0005831
+     },
+     "alongY": {
+      "bc3Mean": 0.0260473,
+      "differenceRMS": 0.0028557,
+      "nativeMean": 0.0261295,
+      "nativeStepRMS": 0.0035266,
+      "signalRMS": 0.0311497,
+      "stepDifferenceRMS": 0.0005219
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 3.4229831,
+     "maskRMS": 0.8576462,
+     "median": 2.1058927,
+     "p95": 6.752058,
+     "p99": 10.7650847,
+     "texels": 4194304
+    },
+    "width": 2048
+   },
+   {
+    "decodedMeanAmplitude": 0.0489905,
+    "expectedMeanAmplitude": 0.0494027,
+    "level": 1,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0259668,
+      "differenceRMS": 0.0036757,
+      "nativeMean": 0.0259076,
+      "nativeStepRMS": 0.0034571,
+      "signalRMS": 0.0306196,
+      "stepDifferenceRMS": 0.0006939
+     },
+     "alongY": {
+      "bc3Mean": 0.0260112,
+      "differenceRMS": 0.0035431,
+      "nativeMean": 0.0259641,
+      "nativeStepRMS": 0.0034889,
+      "signalRMS": 0.0306673,
+      "stepDifferenceRMS": 0.0006652
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 4.4098998,
+     "maskRMS": 1.0515306,
+     "median": 2.8042827,
+     "p95": 8.7031133,
+     "p99": 13.4991417,
+     "texels": 1048576
+    },
+    "width": 1024
+   },
+   {
+    "decodedMeanAmplitude": 0.0474175,
+    "expectedMeanAmplitude": 0.0478241,
+    "level": 2,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.025991,
+      "differenceRMS": 0.003674,
+      "nativeMean": 0.0258959,
+      "nativeStepRMS": 0.0034511,
+      "signalRMS": 0.030453,
+      "stepDifferenceRMS": 0.0006934
+     },
+     "alongY": {
+      "bc3Mean": 0.0259853,
+      "differenceRMS": 0.0036911,
+      "nativeMean": 0.025939,
+      "nativeStepRMS": 0.00348,
+      "signalRMS": 0.0304993,
+      "stepDifferenceRMS": 0.0006987
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 4.2726153,
+     "maskRMS": 1.1707042,
+     "median": 2.8849335,
+     "p95": 8.244056,
+     "p99": 12.3963865,
+     "texels": 262144
+    },
+    "width": 512
+   },
+   {
+    "decodedMeanAmplitude": 0.0455012,
+    "expectedMeanAmplitude": 0.0459176,
+    "level": 3,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0255993,
+      "differenceRMS": 0.0026772,
+      "nativeMean": 0.0256996,
+      "nativeStepRMS": 0.0033831,
+      "signalRMS": 0.0297817,
+      "stepDifferenceRMS": 0.000509
+     },
+     "alongY": {
+      "bc3Mean": 0.0256801,
+      "differenceRMS": 0.0025373,
+      "nativeMean": 0.0257821,
+      "nativeStepRMS": 0.0034183,
+      "signalRMS": 0.029856,
+      "stepDifferenceRMS": 0.0004798
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 3.0106295,
+     "maskRMS": 1.1218829,
+     "median": 2.1663178,
+     "p95": 5.6916974,
+     "p99": 8.1202406,
+     "texels": 65536
+    },
+    "width": 256
+   },
+   {
+    "decodedMeanAmplitude": 0.0442751,
+    "expectedMeanAmplitude": 0.0446941,
+    "level": 4,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0248536,
+      "differenceRMS": 0.0018963,
+      "nativeMean": 0.0250463,
+      "nativeStepRMS": 0.0032809,
+      "signalRMS": 0.0288124,
+      "stepDifferenceRMS": 0.0003528
+     },
+     "alongY": {
+      "bc3Mean": 0.0248936,
+      "differenceRMS": 0.0017325,
+      "nativeMean": 0.0251002,
+      "nativeStepRMS": 0.0033102,
+      "signalRMS": 0.0288541,
+      "stepDifferenceRMS": 0.0003202
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 1.960194,
+     "maskRMS": 1.0079336,
+     "median": 1.4747209,
+     "p95": 3.6429018,
+     "p99": 4.9549382,
+     "texels": 16384
+    },
+    "width": 128
+   },
+   {
+    "decodedMeanAmplitude": 0.0436366,
+    "expectedMeanAmplitude": 0.0440718,
+    "level": 5,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0243278,
+      "differenceRMS": 0.0013729,
+      "nativeMean": 0.0245554,
+      "nativeStepRMS": 0.0031875,
+      "signalRMS": 0.0279858,
+      "stepDifferenceRMS": 0.0002512
+     },
+     "alongY": {
+      "bc3Mean": 0.0243656,
+      "differenceRMS": 0.0011158,
+      "nativeMean": 0.0246035,
+      "nativeStepRMS": 0.0032156,
+      "signalRMS": 0.0280224,
+      "stepDifferenceRMS": 0.0001994
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 1.3264562,
+     "maskRMS": 0.8425918,
+     "median": 1.0144249,
+     "p95": 2.4066398,
+     "p99": 3.2095876,
+     "texels": 4096
+    },
+    "width": 64
+   },
+   {
+    "decodedMeanAmplitude": 0.0432655,
+    "expectedMeanAmplitude": 0.0437559,
+    "level": 6,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0241766,
+      "differenceRMS": 0.0009842,
+      "nativeMean": 0.024451,
+      "nativeStepRMS": 0.0031569,
+      "signalRMS": 0.0277123,
+      "stepDifferenceRMS": 0.0001771
+     },
+     "alongY": {
+      "bc3Mean": 0.0242142,
+      "differenceRMS": 0.0008259,
+      "nativeMean": 0.0245014,
+      "nativeStepRMS": 0.0031867,
+      "signalRMS": 0.0277499,
+      "stepDifferenceRMS": 0.0001431
+     },
+     "texels": 1024
+    },
+    "overall": {
+     "angleRMS": 0.9138316,
+     "maskRMS": 0.6702378,
+     "median": 0.7746808,
+     "p95": 1.6097198,
+     "p99": 1.993551,
+     "texels": 1024
+    },
+    "width": 32
+   },
+   {
+    "decodedMeanAmplitude": 0.0432488,
+    "expectedMeanAmplitude": 0.0435831,
+    "level": 7,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0241653,
+      "differenceRMS": 0.0007374,
+      "nativeMean": 0.0243738,
+      "nativeStepRMS": 0.0031382,
+      "signalRMS": 0.0275432,
+      "stepDifferenceRMS": 0.0001284
+     },
+     "alongY": {
+      "bc3Mean": 0.0242237,
+      "differenceRMS": 0.0006574,
+      "nativeMean": 0.0244224,
+      "nativeStepRMS": 0.0031675,
+      "signalRMS": 0.0275783,
+      "stepDifferenceRMS": 0.0001087
+     },
+     "texels": 256
+    },
+    "overall": {
+     "angleRMS": 0.6673843,
+     "maskRMS": 0.5896238,
+     "median": 0.6127757,
+     "p95": 1.0586012,
+     "p99": 1.2815883,
+     "texels": 256
+    },
+    "width": 16
+   },
+   {
+    "decodedMeanAmplitude": 0.0432221,
+    "expectedMeanAmplitude": 0.0434717,
+    "level": 8,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0241419,
+      "differenceRMS": 0.0006529,
+      "nativeMean": 0.0243173,
+      "nativeStepRMS": 0.003128,
+      "signalRMS": 0.0274533,
+      "stepDifferenceRMS": 0.0001163
+     },
+     "alongY": {
+      "bc3Mean": 0.0242122,
+      "differenceRMS": 0.0004247,
+      "nativeMean": 0.024365,
+      "nativeStepRMS": 0.0031572,
+      "signalRMS": 0.0274872,
+      "stepDifferenceRMS": 6.32e-05
+     },
+     "texels": 64
+    },
+    "overall": {
+     "angleRMS": 0.5297636,
+     "maskRMS": 0.4677072,
+     "median": 0.4716563,
+     "p95": 0.8569708,
+     "p99": 0.8986088,
+     "texels": 64
+    },
+    "width": 8
+   },
+   {
+    "decodedMeanAmplitude": 0.0432221,
+    "expectedMeanAmplitude": 0.043436,
+    "level": 9,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0241419,
+      "differenceRMS": 0.0006014,
+      "nativeMean": 0.0242989,
+      "nativeStepRMS": 0.0031248,
+      "signalRMS": 0.0274246,
+      "stepDifferenceRMS": 0.0001072
+     },
+     "alongY": {
+      "bc3Mean": 0.0242122,
+      "differenceRMS": 0.0003488,
+      "nativeMean": 0.0243468,
+      "nativeStepRMS": 0.003154,
+      "signalRMS": 0.0274588,
+      "stepDifferenceRMS": 4.54e-05
+     },
+     "texels": 16
+    },
+    "overall": {
+     "angleRMS": 0.4601006,
+     "maskRMS": 0.4330127,
+     "median": 0.4040934,
+     "p95": 0.6641567,
+     "p99": 0.7196744,
+     "texels": 16
+    },
+    "width": 4
+   },
+   {
+    "decodedMeanAmplitude": 0.0433647,
+    "expectedMeanAmplitude": 0.04365,
+    "level": 10,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0240326,
+      "differenceRMS": 0.0022056,
+      "nativeMean": 0.0244194,
+      "nativeStepRMS": 0.0031402,
+      "signalRMS": 0.0275592,
+      "stepDifferenceRMS": 0.0004315
+     },
+     "alongY": {
+      "bc3Mean": 0.0242311,
+      "differenceRMS": 0.0012455,
+      "nativeMean": 0.0244675,
+      "nativeStepRMS": 0.0031694,
+      "signalRMS": 0.0275936,
+      "stepDifferenceRMS": 0.0002365
+     },
+     "texels": 4
+    },
+    "overall": {
+     "angleRMS": 1.9673709,
+     "maskRMS": 0.5,
+     "median": 1.9479765,
+     "p95": 2.0443567,
+     "p99": 2.0540131,
+     "texels": 4
+    },
+    "width": 2
+   },
+   {
+    "decodedMeanAmplitude": 0.0433647,
+    "expectedMeanAmplitude": 0.0433647,
+    "level": 11,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0240326,
+      "differenceRMS": 0.0021605,
+      "nativeMean": 0.0242598,
+      "nativeStepRMS": 0.0031194,
+      "signalRMS": 0.0273774,
+      "stepDifferenceRMS": 0.0004245
+     },
+     "alongY": {
+      "bc3Mean": 0.0242311,
+      "differenceRMS": 0.001182,
+      "nativeMean": 0.0243077,
+      "nativeStepRMS": 0.0031486,
+      "signalRMS": 0.0274117,
+      "stepDifferenceRMS": 0.0002383
+     },
+     "texels": 1
+    },
+    "overall": {
+     "angleRMS": 1.9660271,
+     "maskRMS": 0.0,
+     "median": 1.9660271,
+     "p95": 1.9660271,
+     "p99": 1.9660271,
+     "texels": 1
+    },
+    "width": 1
+   }
+  ],
+  "profile": {
+   "bright": 83,
+   "dark": 12,
+   "gloss": 11,
+   "metal": 0,
+   "normal": 1.14,
+   "rough": 0.923,
+   "smooth": 0.635,
+   "specular": 0.3,
+   "strength": 0.291
+  },
+  "sha256": {
+   "smoked.dds": "94d17719c1e18829385604ac4a1439def354bce9ef1ac1fbb7936f0ddee73855",
+   "smoked.png": "f7ab1e09aea5d68723d5ee3bacd0d3a50f8f2e6c11c9f8b11a5f41100eac2786",
+   "smoked_n.dds": "1a30d03471c7ba0e086bb96905a661ac9d8a7b54ee070013a05daba4454adeeb",
+   "smoked_n.png": "fd8d0063229c7c82874388e22f243392589a53cddd3c201dc25a506b6ba25c20",
+   "smoked_r.png": "e501de3d2a46e720eeda40fdb8dd3094135645e7fe37fcb175e46027876742b2"
+  }
+ },
+ "wicker": {
+  "family": "fibre",
+  "mips": [
+   {
+    "decodedMeanAmplitude": 0.0499556,
+    "expectedMeanAmplitude": 0.0504341,
+    "level": 0,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0211131,
+      "differenceRMS": 0.0032846,
+      "nativeMean": 0.021269,
+      "nativeStepRMS": 0.002623,
+      "signalRMS": 0.028759,
+      "stepDifferenceRMS": 0.0004739
+     },
+     "alongY": {
+      "bc3Mean": 0.0221779,
+      "differenceRMS": 0.0030464,
+      "nativeMean": 0.0222643,
+      "nativeStepRMS": 0.0026865,
+      "signalRMS": 0.0296813,
+      "stepDifferenceRMS": 0.0004669
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 4.1401759,
+     "maskRMS": 0.8671959,
+     "median": 2.6570439,
+     "p95": 8.1419134,
+     "p99": 12.4516239,
+     "texels": 4194304
+    },
+    "width": 2048
+   },
+   {
+    "decodedMeanAmplitude": 0.0481413,
+    "expectedMeanAmplitude": 0.0485955,
+    "level": 1,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0215345,
+      "differenceRMS": 0.00419,
+      "nativeMean": 0.0214708,
+      "nativeStepRMS": 0.0025981,
+      "signalRMS": 0.0287521,
+      "stepDifferenceRMS": 0.0006441
+     },
+     "alongY": {
+      "bc3Mean": 0.0226465,
+      "differenceRMS": 0.0041208,
+      "nativeMean": 0.0224794,
+      "nativeStepRMS": 0.0026905,
+      "signalRMS": 0.0297129,
+      "stepDifferenceRMS": 0.0006249
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 6.6117973,
+     "maskRMS": 0.9970091,
+     "median": 4.2273016,
+     "p95": 12.8822513,
+     "p99": 19.8767018,
+     "texels": 1048576
+    },
+    "width": 1024
+   },
+   {
+    "decodedMeanAmplitude": 0.0444617,
+    "expectedMeanAmplitude": 0.0448947,
+    "level": 2,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0205523,
+      "differenceRMS": 0.0057691,
+      "nativeMean": 0.0202222,
+      "nativeStepRMS": 0.0024019,
+      "signalRMS": 0.0269894,
+      "stepDifferenceRMS": 0.0008787
+     },
+     "alongY": {
+      "bc3Mean": 0.0224408,
+      "differenceRMS": 0.0055766,
+      "nativeMean": 0.021821,
+      "nativeStepRMS": 0.0026025,
+      "signalRMS": 0.0285021,
+      "stepDifferenceRMS": 0.0008295
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 9.2287678,
+     "maskRMS": 1.2517078,
+     "median": 5.9736791,
+     "p95": 18.0569153,
+     "p99": 27.5701922,
+     "texels": 262144
+    },
+    "width": 512
+   },
+   {
+    "decodedMeanAmplitude": 0.0381601,
+    "expectedMeanAmplitude": 0.0385563,
+    "level": 3,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0188546,
+      "differenceRMS": 0.0068778,
+      "nativeMean": 0.0181892,
+      "nativeStepRMS": 0.0022188,
+      "signalRMS": 0.0242554,
+      "stepDifferenceRMS": 0.0011251
+     },
+     "alongY": {
+      "bc3Mean": 0.0195545,
+      "differenceRMS": 0.0062297,
+      "nativeMean": 0.0187097,
+      "nativeStepRMS": 0.0022521,
+      "signalRMS": 0.0247712,
+      "stepDifferenceRMS": 0.0008785
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 10.3226737,
+     "maskRMS": 1.4413216,
+     "median": 7.5654807,
+     "p95": 19.6969819,
+     "p99": 25.0665456,
+     "texels": 65536
+    },
+    "width": 256
+   },
+   {
+    "decodedMeanAmplitude": 0.031487,
+    "expectedMeanAmplitude": 0.0318596,
+    "level": 4,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0182388,
+      "differenceRMS": 0.0046696,
+      "nativeMean": 0.0174006,
+      "nativeStepRMS": 0.0019834,
+      "signalRMS": 0.021828,
+      "stepDifferenceRMS": 0.0007171
+     },
+     "alongY": {
+      "bc3Mean": 0.0180392,
+      "differenceRMS": 0.0049913,
+      "nativeMean": 0.0174074,
+      "nativeStepRMS": 0.0019865,
+      "signalRMS": 0.0219656,
+      "stepDifferenceRMS": 0.00081
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 8.9215718,
+     "maskRMS": 1.3300308,
+     "median": 6.9427738,
+     "p95": 16.0675652,
+     "p99": 19.8750664,
+     "texels": 16384
+    },
+    "width": 128
+   },
+   {
+    "decodedMeanAmplitude": 0.0258998,
+    "expectedMeanAmplitude": 0.0263686,
+    "level": 5,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0159528,
+      "differenceRMS": 0.0017391,
+      "nativeMean": 0.0157516,
+      "nativeStepRMS": 0.0015931,
+      "signalRMS": 0.0178033,
+      "stepDifferenceRMS": 0.0002906
+     },
+     "alongY": {
+      "bc3Mean": 0.0152023,
+      "differenceRMS": 0.0032878,
+      "nativeMean": 0.0152477,
+      "nativeStepRMS": 0.0015523,
+      "signalRMS": 0.0170538,
+      "stepDifferenceRMS": 0.0005351
+     },
+     "texels": 2304
+    },
+    "overall": {
+     "angleRMS": 5.2677736,
+     "maskRMS": 0.7525997,
+     "median": 4.2251701,
+     "p95": 9.0731468,
+     "p99": 10.6517261,
+     "texels": 4096
+    },
+    "width": 64
+   },
+   {
+    "decodedMeanAmplitude": 0.0241765,
+    "expectedMeanAmplitude": 0.0244804,
+    "level": 6,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0149857,
+      "differenceRMS": 0.0011611,
+      "nativeMean": 0.0152213,
+      "nativeStepRMS": 0.0015006,
+      "signalRMS": 0.0164991,
+      "stepDifferenceRMS": 0.0001803
+     },
+     "alongY": {
+      "bc3Mean": 0.0152199,
+      "differenceRMS": 0.0008473,
+      "nativeMean": 0.0154532,
+      "nativeStepRMS": 0.0015341,
+      "signalRMS": 0.0168269,
+      "stepDifferenceRMS": 0.0001263
+     },
+     "texels": 1024
+    },
+    "overall": {
+     "angleRMS": 2.1065961,
+     "maskRMS": 0.5537514,
+     "median": 1.8909765,
+     "p95": 3.391654,
+     "p99": 4.0022637,
+     "texels": 1024
+    },
+    "width": 32
+   },
+   {
+    "decodedMeanAmplitude": 0.02375,
+    "expectedMeanAmplitude": 0.0241471,
+    "level": 7,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0150644,
+      "differenceRMS": 0.0005867,
+      "nativeMean": 0.015329,
+      "nativeStepRMS": 0.0015071,
+      "signalRMS": 0.0165662,
+      "stepDifferenceRMS": 7.05e-05
+     },
+     "alongY": {
+      "bc3Mean": 0.015096,
+      "differenceRMS": 0.0005562,
+      "nativeMean": 0.015355,
+      "nativeStepRMS": 0.0015192,
+      "signalRMS": 0.0165785,
+      "stepDifferenceRMS": 6.29e-05
+     },
+     "texels": 256
+    },
+    "overall": {
+     "angleRMS": 0.7238136,
+     "maskRMS": 0.5625,
+     "median": 0.6358103,
+     "p95": 1.1693169,
+     "p99": 1.4077406,
+     "texels": 256
+    },
+    "width": 16
+   },
+   {
+    "decodedMeanAmplitude": 0.0237451,
+    "expectedMeanAmplitude": 0.0241373,
+    "level": 8,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0150509,
+      "differenceRMS": 0.0005662,
+      "nativeMean": 0.0153266,
+      "nativeStepRMS": 0.0015061,
+      "signalRMS": 0.0165542,
+      "stepDifferenceRMS": 6.64e-05
+     },
+     "alongY": {
+      "bc3Mean": 0.0150927,
+      "differenceRMS": 0.0005083,
+      "nativeMean": 0.0153539,
+      "nativeStepRMS": 0.0015184,
+      "signalRMS": 0.0165686,
+      "stepDifferenceRMS": 4.93e-05
+     },
+     "texels": 64
+    },
+    "overall": {
+     "angleRMS": 0.5740014,
+     "maskRMS": 0.559017,
+     "median": 0.5206557,
+     "p95": 0.8575634,
+     "p99": 1.1663615,
+     "texels": 64
+    },
+    "width": 8
+   },
+   {
+    "decodedMeanAmplitude": 0.0238431,
+    "expectedMeanAmplitude": 0.0240784,
+    "level": 9,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0151095,
+      "differenceRMS": 0.0004583,
+      "nativeMean": 0.0152903,
+      "nativeStepRMS": 0.0015022,
+      "signalRMS": 0.0165104,
+      "stepDifferenceRMS": 5.67e-05
+     },
+     "alongY": {
+      "bc3Mean": 0.0151574,
+      "differenceRMS": 0.0003917,
+      "nativeMean": 0.0153182,
+      "nativeStepRMS": 0.0015144,
+      "signalRMS": 0.0165258,
+      "stepDifferenceRMS": 3.75e-05
+     },
+     "texels": 16
+    },
+    "overall": {
+     "angleRMS": 0.4910612,
+     "maskRMS": 0.4330127,
+     "median": 0.4753468,
+     "p95": 0.6074191,
+     "p99": 0.7031827,
+     "texels": 16
+    },
+    "width": 4
+   },
+   {
+    "decodedMeanAmplitude": 0.0238431,
+    "expectedMeanAmplitude": 0.0238431,
+    "level": 10,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0149852,
+      "differenceRMS": 0.0010757,
+      "nativeMean": 0.0151416,
+      "nativeStepRMS": 0.0014872,
+      "signalRMS": 0.0163463,
+      "stepDifferenceRMS": 0.0001819
+     },
+     "alongY": {
+      "bc3Mean": 0.0151347,
+      "differenceRMS": 0.0005924,
+      "nativeMean": 0.015169,
+      "nativeStepRMS": 0.0014993,
+      "signalRMS": 0.0163611,
+      "stepDifferenceRMS": 0.0001041
+     },
+     "texels": 4
+    },
+    "overall": {
+     "angleRMS": 1.9994152,
+     "maskRMS": 0.0,
+     "median": 1.9817416,
+     "p95": 2.0560493,
+     "p99": 2.0662958,
+     "texels": 4
+    },
+    "width": 2
+   },
+   {
+    "decodedMeanAmplitude": 0.0238431,
+    "expectedMeanAmplitude": 0.0238431,
+    "level": 11,
+    "motion": {
+     "alongX": {
+      "bc3Mean": 0.0149852,
+      "differenceRMS": 0.0010755,
+      "nativeMean": 0.0151417,
+      "nativeStepRMS": 0.0014872,
+      "signalRMS": 0.0163464,
+      "stepDifferenceRMS": 0.0001818
+     },
+     "alongY": {
+      "bc3Mean": 0.0151347,
+      "differenceRMS": 0.0005915,
+      "nativeMean": 0.015169,
+      "nativeStepRMS": 0.0014993,
+      "signalRMS": 0.0163612,
+      "stepDifferenceRMS": 0.0001039
+     },
+     "texels": 1
+    },
+    "overall": {
+     "angleRMS": 1.9983137,
+     "maskRMS": 0.0,
+     "median": 1.9983137,
+     "p95": 1.9983137,
+     "p99": 1.9983137,
+     "texels": 1
+    },
+    "width": 1
+   }
+  ],
+  "profile": {
+   "bright": 79,
+   "dark": 9,
+   "gloss": 8,
+   "metal": 0,
+   "normal": 1.13,
+   "rough": 0.91,
+   "smooth": 0.63,
+   "specular": 0.33,
+   "strength": 0.32
+  },
+  "sha256": {
+   "wicker.dds": "141f183c86888c50bf2c951fbdaf97a1742a0c44467f3ca37bfbccacd883dd37",
+   "wicker.png": "738180d41c11fe04205d2227e0296e85a9e7818d2596ca6b1b468cc852286a68",
+   "wicker_n.dds": "85ccc5aeee7178d4a33224a3d5fc5ff66bd060bab4223e6eb69c0b3fd446e218",
+   "wicker_n.png": "87e40220359a007ec8ef11fa98ad015012ece48efab9fee4245eba48fc8e7f3b",
+   "wicker_r.png": "6cfcbe16af201829a4d6d2ed76123e940e9a6dba6465403e349bfcb32ec4fca9"
+  }
+ }
+}

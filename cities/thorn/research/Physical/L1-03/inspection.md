@@ -1,0 +1,14 @@
+# L1-03 · material inspection, 20 December 2026
+
+Read this against the linked [measurements](report.md) and [full-size coupon sheet](coupons.png). In this sheet 160 native texels correspond to 160 × the listed repeat width / 2048 metres. Source normals show +V up. In the game normal column green reverses to follow the game convention. Every sample is a central crop, so each observation is local.
+
+| Subject | What survived in the decoded maps | Follow-up on applied materials |
+| --- | --- | --- |
+| Oak | Strong upright dark rays and wider bands remain at mip 3. The thin pale fibres merge. | Inspect those rays along the actual grain-bridge bearer and against its cross-cut end. Check an oblique beam where a world projection could hide a reversal. |
+| Ashlar | A horizontal bed crosses a shorter upright seam. Both remain visible in the small colour map and the specular channel recess follows both. The sharp lower-right flakes blur at the small size. | Sight along the dressed return of the fort barracks, then its repeated bay. Check that the mortar lands on the relief and height repeats advance coherently at the floor band. |
+| Smoked clay | A dark irregular fired patch survives the reduction. Dense pitting recedes but the same patch remains less reflective. | Inspect the everted ridge under moving light, then sight back underneath the lip. The crop cannot establish overlap or edge wear. |
+| Quarry glass | Low-amplitude colour and normal contrast, broad reflected-light mask. A shallow vertical colour band persists at mip 3. | Inspect the same pane through and beside the grille, in wet daylight and a low side light. Check the small ripples do not produce a visible orientation switch. |
+| Wicker | The warm strips and crossed fibres remain readable but edges square off at mip 3. This case has the highest mip 3 angular error here, 19.697° at p95. | Hold open. Compare equivalent distances on the captain's corded pennants and the family wall. Determine whether the alternating relief changes apparent weave direction under the moving highlight. Test a revised mip filter or source slope only if that comparison shows the loss. |
+| Iron | The lighter patch and pits remain visible in the mask even though distant colour flattens. Highest top-level mask RMS here, 1.730 byte codes. | Check the fixed grille against the dark door in profile, then compare its shadow and the peened heads at arm's length. |
+
+No alpha-tested leafcard carrier occurred in this audited atlas. Solid fibre geometry still needs an underside and reverse-side check. The longest measured near exterior stone edge belongs to the terrain boundary. Inspect the fort watch masonry, Vicecanons' floor and roof soffits independently. The measured long runs include concealed surfaces, so classify visibility before undertaking any repair. No visual grade is assigned.
