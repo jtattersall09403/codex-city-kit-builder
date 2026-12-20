@@ -41,6 +41,7 @@ USES = {
     'ulvarys': ('letter chest', 'factor'),
     'guard': ('arms chest', 'guard'),
 }
+FORT = {'barracks','captain','quartermaster','bond'}
 MATERIALS = {'reed':'wicker', 'dres':'ochre', 'imperial':'plaster',
              'palace':'oldstone', 'temple':'plaster'}
 COUNTERS = {'inn','apothecary','one','trader','factor','ulvarys','cardruhn','smithy','vicecanons'}
@@ -52,7 +53,7 @@ def survey(b,source):
     check(all(type(v) is int for v in (w,d,n)) and w in (3,5)
           and d in (2,3) and n in (1,2), b['id'], 'unsupported spans')
     style,service = b['style'],b.get('service','home')
-    check(style in MATERIALS and service in USES, b['id'], style, service)
+    check(style in MATERIALS and service in USES.keys() | FORT, b['id'], style, service)
     # Verify all four actual courses, including the two side returns.
     # Reuse housing's checks for bay pitch, handedness, duplications and level.
     family = 'palace' if style=='temple' else style
@@ -81,6 +82,10 @@ class Cell(housing.Dwelling):
         W,D = self.W,self.D
         self.trade = service = self.spec['trade']
         self.hearthY = None
+        if service in FORT:
+            self.fort(service)
+            self.spec['services']=[dict(service=service,reserves=[r['role'] for r in self.reserves])]
+            return
         obj,user = USES[service]
         X = W - 1.6
         # Keep the west bay accessible beside the stair foot. The service
@@ -138,9 +143,76 @@ class Cell(housing.Dwelling):
             self.views['Factor']=[[-4.32,-.04,1.51],[-6.41,-3.68,1.13],20]
         self.spec['services']=[dict(service=service,reserves=[r['role'] for r in self.reserves])]
 
+    def fort(self,service):
+        check((self.n,self.d,self.levels)==(3,2,2),self.name,'expected three by two, two storeys')
+        H=homestead.H
+        def bed(role,x,y,z,step):
+            self.reserve(role,x,y,z,2.04,.79,1.17)
+            self.station(role+' access',x,y+step,z)
+        self.checks['loft']=[0,-.35,H+.01]
+        if service=='barracks':
+            # Two rows have their wake aisle between them. Keep the stair
+            # approach clear on the lower level and the landing clear above.
+            for floor,z in enumerate((.017,H+.009)):
+                for sign in (-1,1):
+                    i=4*floor+(2 if sign>0 else 0)
+                    bed('watch bunk '+str(i+1),sign*3.15,-2.45-.02*floor,z,.956)
+                    bed('watch bunk '+str(i+2),sign*3.15,-.55,z,-.93)
+            bed('guest bunk',0,-2.39,H+.009,1.03)
+            self.spec['condition']={'guest bunk':'free if captain trusts player or (MN13 Reel-Ka and no local bounty)'}
+            self.views['Bunks']=[[-.43,-.13,1.52],[3.21,-1.31,.87],18]
+        if service in ('captain','quartermaster'):
+            bed(service+' bed',-3.17,-2.39,H+.009,1.03)
+            self.reserve('pay chest' if service=='captain' else 'armour chest',3.17,-2.375,H+.009,1.41,.73,.93)
+            self.station('inventory access',3.17,-1.29,H+.009)
+            if service=='captain':
+                self.station('Block trainer marker',-2.45,-1.37)
+                self.station('trainee access',-.94,-1.37)
+                self.reserve('dispatch desk',3.14,-2.2,.017,1.94,1.03,1.22)
+                self.station('dispatch access',3.14,-.98)
+            else:
+                self.station('quartermaster marker',3.2,-2.29)
+                self.station('buyer',3.2,-.47)
+                self.reserve('vendor inventory container',-3.14,-2.34,.017,1.52,.82,1.04)
+                self.station('armour access',-3.14,-1.3)
+                self.views['Counter']=[[.42,-.22,1.53],[3.24,-1.56,1.11],19]
+        if service=='bond':
+            self.checks['loft']=[3.28,.41,H+.018]
+            # Argonia's draft jail.find_jail currently skips rooms without copy_of.
+            # Explicitly bind the placed game references when importing this cell.
+            self.spec['law']=dict(kind='foreign',places=['fort-thornmoth','Marshgate Watch','Thornway Watch'],
+                integration='explicit game references required',doorBaseEDID='jail|gaol|prison',
+                bed='west prison bed',marker='prisoner',door='west gate',
+                stolen='evidence STOL',inventory='evidence PLCN',exterior='exterior door arrival')
+            self.spec['locks']={}
+            def gate(role,x,y,z,a,target):
+                self.reserve(role,x,y,z,1.32,.092,2.29,a)
+                self.reserves[-1]['sillLift']=.031
+                self.spec['locks'][role]=target
+            for sign,side in ((-1,'west'),(1,'east')):
+                target='prisoner' if sign<0 else 'sentence'
+                self.reserve(side+' prison bed',sign*3.94,-1.79,.017,1.94,.739,.88,math.pi/2)
+                self.station(target,sign*(3.94-128/70),-1.79)
+                gate(side+' gate',sign*1.34,-1.78,.014,math.pi/2,target)
+            self.station('guard',.012,-.43)
+            self.station('intake access',.02,-2.29)
+            gate('bond gate',3.18,-.40,H+.004,0,'moon sugar access')
+            for i,role in enumerate(('evidence STOL','evidence PLCN','moon sugar','smugglers purses')):
+                x=-3.53+1.89*i
+                self.reserve(role,x,-2.432,H+.009,1.29,.705,.941)
+                self.station(role+' access',x,-1.388,H+.009)
+            self.views['Rise']=[[-3.781,.42,1.67],[-1.471,1.93,1.016],18]
+            self.views['Guard']=[[.03,-.043,1.60],[-1.49,-1.83,1.15],17]
+            self.views['Store']=[[3.49,-1.11,H+1.56],[-2.97,-2.16,H+.831],18]
+
     def fitting(self,f):
         W,D = self.W,self.D
-        if self.trade in COUNTERS:
+        if self.trade=='bond':
+            bond(f)
+        if self.trade in ('captain','quartermaster'):
+            with f.at(1.6,0,homestead.H):
+                homestead.screen(f,D,.63)
+        if self.trade in COUNTERS or self.trade=='quartermaster':
             with f.at(W-1.6,-D+1.778,0,math.pi):
                 homestead.counter(f,[(-.563,1.126,1.061),(.563,1.126,1.061)],True)
         if self.trade=='ulvarys':
@@ -174,6 +246,37 @@ class Cell(housing.Dwelling):
                    2.49 if door else 2.655,radius,.123,.134,11,.321)
             for sign in (-1,1):
                 f.box('bronze',sign*(radius+.056),.152,2.463 if door else 2.627,.19,.154,.059,.008)
+
+
+def bond(f):
+    # Fixed rails and lintels remain in both states. Three active locks
+    # are separate game references, tested as closed and open proxies.
+    def bars(length,base=0.,height=3.1):
+        f.hit(0,0,base+height/2,length,.123,height)
+        for sign in (-1,1):
+            f.box('oak',sign*(length*.5-.059),0,base+height*.5,.118,.169,height,.009)
+        for t in (.075,.51,.93):
+            f.box('iron',0,0,base+t*height,length,.127,.078,.008)
+        count=math.ceil(length/.184)
+        for j in range(1,count):
+            x=length*(j/count-.5)
+            f.box('iron',x,0,base+.5*height,.042,.048,height,.005)
+            if not f.lod and height>1:
+                for z in (.075,.51,.93):
+                    f.beam('bronze',(x,-.074,z*height),(x,.074,z*height),.031,rounds=7)
+    for s in (-1,1):
+        with f.at(s*3.007,-.494):bars(3.348)
+        with f.at(s*1.34,-1.78,0,math.pi/2):
+            with f.at(x=-.987):bars(.586)
+            with f.at(x=.968):bars(.548)
+            bars(1.401,2.38,.72)
+    for x,length,base,h in ((-1.085,7.11,0,3.1),(4.265,.77,0,3.1),(3.18,1.421,2.38,.72)):
+        with f.at(x,-.40,homestead.H+base):
+            f.box('plaster',0,0,h/2,length,.123,h,.008,True)
+            for z in (.11,h-.19):
+                f.box('oak',0,0,z,length,.179,.153,.009)
+            for side in (-1,1):
+                f.box('cedar',side*(length/2-.071),0,h/2,.131,.181,h,.008)
 
 
 def counting_house(f):
@@ -263,11 +366,41 @@ def occupied(output,jobs):
     cases = {}
     for host,record in jobs.items():
         slots = clearance.reservations(record)
-        objects = [row for row in slots if row['kind']=='object']
+        opened=record.get('programme',{}).get('locks',{})
+        objects = [row for row in slots if row['kind']=='object' and row['role'] not in opened]
         check(not any(row['role'] in record.get('checks',{}) for row in objects),
               host,'station has an object role')
         cases[host] = dict(record,reserves=objects,checks=record.get('checks',{}))
     housing.occupied(output,cases)
+    locked={key:v for key,v in jobs.items() if v.get('programme',{}).get('locks')}
+    if locked:
+        lock_trial(output,locked)
+
+
+def lock_trial(output,jobs):
+    # A gate proxy in a closed state must actually separate its protected
+    # destination. The open scenario already has to pass occupied travel.
+    import room_occupancy
+    from tempfile import TemporaryDirectory
+    report={}
+    with TemporaryDirectory() as tmp:
+        _,driver=roomcheck.recast(Path(tmp))
+        for record in jobs.values():
+            key=record['shell']
+            atlas=output/key/'atlas'
+            model=read(atlas/'city.json')
+            data=room_occupancy.claims(record,model)
+            for mode in ('collision','render'):
+                tri=roomcheck.geometry(atlas,model,mode)
+                locked=np.concatenate((tri,data['solids']))
+                targets=record['programme']['locks']
+                required=['arrival',*targets.values()]
+                scan=roomcheck.validate(locked,driver,4,
+                    {k:data['markers'][k] for k in required},{},key)
+                links={gate:scan['routes'][target]['connected'] for gate,target in targets.items()}
+                report.setdefault(key,{})[mode]=dict(closedPaths=links,revision=record['revision'])
+                check(not any(links.values()),key,mode,'gate leak',links)
+    roomcheck.save(output/'Review/locks.json',report)
 
 
 def entrances(output,atlas):

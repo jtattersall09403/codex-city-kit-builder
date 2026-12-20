@@ -15,9 +15,21 @@ def lines(p,roads):
                  Quay=[[x-2.5,y-30,0],[x-2.5,y+30,0]])
     for vessel,dy in [('Queen',12),('Packet',-12)]:
         walks[vessel]=[[x+u,y+dy,z] for u,z in [(-2.5,0),(-.12,0),(.9,-.48),(19.12,-.48)]]
+    if 'fort' in p:
+        import watchboat
+        x,y=p['fort']['x'],p['fort']['y']
+        def add(key,points):
+            walks['fort/'+key]=[[x+u,y+v,h] for u,v,h in points]
+        add('river',[(0,0,0)]+list(watchboat.PATH))
+        for key,u,v in [('shrine',-4,4.25),('workbench',6.4,-4.57),('stone',3.8,-4.57),
+                        ('merchant',7.75,-4.62),('captain',6.15,4.75),('toll',-16.2,-4.45),
+                        ('release',-9,-6.5),('wait',-11,-6.5)]:
+            add(key,[(u,0,0),(u,v,0)])
     for b in p['buildings']:
         d=b['d']*1.6-.103
         walks['door/'+b['id']]=[[b['x']+sin(b['a'])*(d+t),b['y']-cos(b['a'])*(d+t),b['z']] for t in (2.25,.62)]
+        if b.get('place')=='fort-thornmoth':
+            walks['door/'+b['id']].insert(0,[b['x'],p['fort']['y'],0])
     return walks
 
 
@@ -37,7 +49,12 @@ def sweep(atlas,model,walks,mode):
         a,b,c,d=line.bounds
         lo=region.min(1)
         hi=region.max(1)
-        pick=(hi[:,0]>=a-1)&(hi[:,1]>=b-1)&(lo[:,0]<=c+1)&(lo[:,1]<=d+1)&(lo[:,2]<2.3)&(hi[:,2]>-1.2)
+        # Boat wells can lie below the survey deck and wall walks above it.
+        # Keep the full actor height and a step of floor search at both ends.
+        z=np.asarray(points)[:,2]
+        top=z.max()+roomcheck.HEIGHT
+        bottom=z.min()-roomcheck.STEP
+        pick=(hi[:,0]>=a-1)&(hi[:,1]>=b-1)&(lo[:,0]<=c+1)&(lo[:,1]<=d+1)&(lo[:,2]<=top)&(hi[:,2]>=bottom)
         trial=roomcheck.direct(region[pick],{name:points})[name]
         result[name]=trial
         if not trial['supported'] or not trial['clear']:

@@ -42,6 +42,50 @@ class TestThorn(unittest.TestCase):
         road = LineString(self.site['road335'])
         self.assertAlmostEqual(road.difference(land).length, 8.93, delta=0.01)
 
+    def test_fort_register(self):
+        import shapely as sh
+        if __package__:
+            from .grading import solve, BEARING, DECK
+        else:
+            from grading import solve, BEARING, DECK
+        here = Path(__file__).parent
+        land = shape(json.loads((here/'coast.json').read_text())['land'])
+        plan = json.loads((here.parent/'plan.json').read_text())
+        road = self.site['road346']
+        track = self.site['fort_track']
+        pin = next(p for p in self.site['neighbours'] if p['id'] == 'fort-thornmoth')
+        self.assertEqual(road[0], pin['xy'])
+        self.assertEqual(len(road), 60)
+        self.assertEqual(track['junction_links'], ['345', '347'])
+        self.assertEqual(track['water_vertices'], [0, 1, 2, 3])
+        self.assertAlmostEqual(LineString(road[:16]).difference(land).length, 32.62, places=2)
+        self.assertAlmostEqual(land.boundary.intersection(LineString([(-166, -45), (-166, -32)])).y,
+                               -40.7944, places=3)
+        # Exercise both independent and joint plans using the documented dry approach.
+        width, toll = plan['roads']['Thornmoth']
+        self.assertEqual(toll[:7], road[15:8:-1])
+        self.assertTrue(land.covers(LineString(toll).buffer(max(4.0, width/2 + 1.38))))
+        self.assertEqual(toll[-1], plan['roads']['Salt Way'][1][0])
+        plan.pop('fort', None)
+        with self.assertRaisesRegex(ValueError, 'neighbouring place'):
+            solve(plan, self.site, land)
+        plan['fort'] = dict(id='fort-thornmoth', x=-166, y=-66, side=40)
+        field = solve(plan, self.site, land)
+        self.assertFalse(field.protected.contains(Point(*road[0])))
+        for neighbour in self.site['neighbours']:
+            if neighbour['id'] != 'fort-thornmoth':
+                self.assertTrue(field.protected.contains(Point(*neighbour['xy'])))
+        x, y = np.meshgrid(np.arange(-188, -143.9, .25), np.arange(-88, -43.9, .25))
+        self.assertTrue(np.all(field(x, y) == BEARING))
+        self.assertTrue(np.all(field(*sh.get_coordinates(LineString(toll).segmentize(.1)).T) == BEARING))
+        self.assertEqual(field(-166, -41), BEARING)
+        self.assertLess(field(-166, -39), -DECK)
+        self.assertLess(field(*road[0]), -DECK)
+        self.assertEqual(field.report['changedProtected'], 0)
+        self.assertEqual(field.report['changedWet'], 0)
+        with self.assertRaisesRegex(ValueError, 'dry bearing'):
+            solve(dict(plan, fort=dict(plan['fort'], y=-20)), self.site, land)
+
     def test_cut(self):
         world = np.broadcast_to(np.arange(6849, dtype=np.float32), (5761, 6849))
         record = dict(height=5761, width=6849, origin_world_x=-442368, origin_world_y=360448,
@@ -105,7 +149,8 @@ class TestThorn(unittest.TestCase):
         for points in [np.array(plan['paddies']), np.array(list(plan['stations'].values()))[:,:2]]:
             self.assertTrue(np.all(field(*points.T) == BEARING))
         # Every dry half-metre bearing, plus angular edges, on the continuous field.
-        x, y = np.meshgrid(np.arange(-206, 94, .5), np.arange(-250, 15, .5))
+        left, bottom, right, top = field.bounds
+        x, y = np.meshgrid(np.arange(left, right, .5), np.arange(bottom, top, .5))
         keep = sh.intersects_xy(field.required, x, y) & sh.intersects_xy(land, x, y)
         self.assertTrue(np.all(field(x[keep], y[keep]) == BEARING))
         with self.assertRaises(ValueError):

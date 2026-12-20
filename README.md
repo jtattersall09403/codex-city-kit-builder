@@ -1,4 +1,7 @@
 # City Kit Builder
+
+[Thorn and Fort Thornmoth](cities/thorn/STATUS.md) · [Plan](cities/thorn/study.png) · [Game brief](cities/thorn/game.md) · [Regional architecture](cities/thorn/evidence.md) · [Image prompts](cities/thorn/reference.md)
+
 Read [the three levels of responsibility](AGENTS.md) before starting work. Keep physical materials, kit assembly and individual places independently reusable.
 Track [work by level](cities/gideon/work.json) and [understand the verification rules](docs/register.md#work-by-level). See a [high view of the estuary from an earlier build](viewer/web/Estuary.jpg).
 Consult [finishes and dirt controls](docs/finishes.md) for the oak options, material and locale presets, game export, and seam checks.

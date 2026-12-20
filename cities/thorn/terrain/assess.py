@@ -49,7 +49,14 @@ def assess(plan, datum, raster, info):
         u, v, w, d = b['x'], b['y'], 1.6*b['w'], 1.6*b['d']
         floor = rotate(sh.box(u-w, v-d, u+w, v+d), b['a'], use_radians=True)
         plots[b['id']] = grade(floor, b['z'] + datum)
-    return dict(source_sha256=info.get('source_sha256', info.get('sha256')), pinned=info.get('pinned', True),
+    fort = plan.get('fort')
+    gates = {}
+    if fort:
+        xf, yf, r = fort['x'], fort['y'], fort['side']/2
+        gates = dict(yard=grade(sh.box(xf-r, yf-r, xf+r, yf+r), datum),
+                     originalPin_m=sample(site['road346'][0]),
+                     jettyBed_m={str(i):sample([xf, yf+r+i]) for i in range(0,41,2)})
+    return dict(fort=gates, source_sha256=info.get('source_sha256', info.get('sha256')), pinned=info.get('pinned', True),
                 datum_m=datum, note='Nominal floor plates and existing ground on LAND samples. '
                 'Curtain and plots overlap. Keep their budgets separate. No earthwork applied.',
                 pin_m=sample([0, 0]), hist_m=sample(plan['hist']), quay_m=sample(plan['quay']),

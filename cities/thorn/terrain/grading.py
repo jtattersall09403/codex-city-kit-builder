@@ -20,6 +20,23 @@ STEP = .5
 FEATHER = 26.
 
 
+def fort_pad(plan, source):
+    """Only a scheduled fort can consume the fort reservation. Keep its original pin."""
+    fort = plan.get('fort')
+    if not fort:
+        return None
+    if fort['id'] != 'fort-thornmoth':
+        raise ValueError('Unknown fort registration')
+    pin = next(p for p in source['neighbours'] if p['id'] == fort['id'])
+    x, y, side = fort['x'], fort['y'], fort['side']
+    if side <= 0 or sh.Point(*pin['xy']).distance(sh.Point(x, y)) > pin['estimated_radius_m']:
+        raise ValueError('Fort footprint or registration outside its brief')
+    r = side/2
+    # Outer 2m under projecting wall feet. Northern gate approach stops at the
+    # actual bank. The jetty's piles span the rest of the way to the wet pin.
+    return sh.box(x-r-2, y-r-2, x+r+2, y+r+2).union(sh.box(x-3, y+r, x+3, y+r+6))
+
+
 def pads(plan, source):
     """Contact depends on the authored front. Include the approach, roof apron and porch."""
     parts = []
@@ -35,6 +52,9 @@ def pads(plan, source):
         if b['id'] in ('GuildGranary', 'Ulvarys'):
             local = local.union(sh.box(-4.37, d, 4.37, d+2.30)).union(sh.box(-1.75, d, 1.75, d+3.5))
         parts.append(translate(rotate(local, b['a'], origin=(0, 0), use_radians=True), b['x'], b['y']))
+    fort = fort_pad(plan, source)
+    if fort is not None:
+        parts.append(fort)
     paths = dict(plan['roads'], Coldbrine=[3, source['road335'][3:26]])
     for width, points in paths.values():
         parts.append(sh.LineString(points).buffer(max(4., width/2+1.38)))
@@ -88,8 +108,13 @@ class Grade:
         self.base = raw.astype(float)/70 - DECK
         self.land = land
         self.required = pads(plan, source)
+        active = plan.get('fort') or {}
+        if active:
+            x, y, r = active['x'], active['y'], active['side']/2
+            if not land.covers(sh.box(x-r, y-r, x+r, y+r)):
+                raise ValueError('Fort curtain needs dry bearing')
         self.protected = sh.union_all([sh.Point(*p['xy']).buffer(p['estimated_radius_m'], quad_segs=64)
-                                       for p in source['neighbours']])
+                                       for p in source['neighbours'] if p['id'] != active.get('id')])
         if self.required.intersection(self.protected).area > 1.e-5:
             raise ValueError('A required grade crosses a neighbouring place')
         left, bottom, right, top = self.required.bounds
@@ -140,7 +165,7 @@ class Grade:
         area = (128/70)**2
         self.report = dict(pinned=info['pinned'], source=info['sha256'], bounds=self.bounds,
             waterLocal_m=-DECK, bearingLocal_m=BEARING, feather_m=FEATHER,
-            changedSamples=int(changed.sum()), changedArea_m2=round(float(changed.sum()*area), 1),
+            activeFort=active.get('id'), changedSamples=int(changed.sum()), changedArea_m2=round(float(changed.sum()*area), 1),
             changedWet=int(np.count_nonzero(changed & wet)),
             changedProtected=int(np.count_nonzero(changed & reserved)),
             changedCoast=int(np.count_nonzero((self.z > 0) != (raw > 0))),

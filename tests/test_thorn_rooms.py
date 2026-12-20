@@ -42,7 +42,11 @@ class ThornRooms(unittest.TestCase):
                 self.assertAlmostEqual(record['transform'][3],math.pi)
                 self.assertNotIn(record['slot'],slots)
                 slots.add(record['slot'])
-                for s,t in itertools.combinations(clearance.reservations(record),2):
+                slots_in_room=clearance.reservations(record)
+                for row in slots_in_room:
+                    if row['role'] in record['checks']:
+                        self.assertEqual(row['kind'],'actor',row['role'])
+                for s,t in itertools.combinations(slots_in_room,2):
                     if s['kind']==t['kind']=='actor':continue
                     self.assertLessEqual(clearance.pair(s,t),clearance.EPS)
 
@@ -65,6 +69,30 @@ class ThornRooms(unittest.TestCase):
             self.assertTrue(expected.issubset({r['role'] for r in rooms[service]['reserves']}))
         routes=rooms['ulvarys']['routes']
         self.assertEqual(routes['quiet'],routes['escape'][::-1])
+
+    def test_thornmoth_garrison_and_gaol(self):
+        rooms={b['service']:thorn_rooms.bind(b,fixture(b))[0] for b in self.jobs
+               if b.get('service') in thorn_rooms.FORT}
+        self.assertEqual(set(rooms),thorn_rooms.FORT)
+        roles={name:{r['role']:r['position'] for r in room['reserves']} for name,room in rooms.items()}
+        self.assertTrue({'watch bunk '+str(j) for j in range(1,9)} <= roles['barracks'].keys())
+        self.assertIn('guest bunk',roles['barracks'])
+        condition=rooms['barracks']['programme']['condition']['guest bunk']
+        self.assertIn('trusts',condition)
+        self.assertIn('or (MN13 Reel-Ka and no local bounty)',condition)
+        self.assertTrue({'captain bed','Block trainer marker'} <= roles['captain'].keys())
+        self.assertTrue({'quartermaster bed','vendor inventory container'} <= roles['quartermaster'].keys())
+        bond=rooms['bond']['programme']
+        self.assertEqual(bond['locks'],{'west gate':'prisoner','east gate':'sentence','bond gate':'moon sugar access'})
+        self.assertTrue({'evidence STOL','evidence PLCN','moon sugar','smugglers purses'} <= roles['bond'].keys())
+        for field in ('stolen','inventory','bed','door','marker'):
+            self.assertIn(bond['law'][field],roles['bond'])
+        for side in ('west','east'):
+            gate=side+' gate'
+            bed=roles['bond'][side+' prison bed'][:2]
+            marker=roles['bond'][bond['locks'][gate]][:2]
+            self.assertAlmostEqual(math.dist(marker,bed)*70,128)
+            self.assertLessEqual(math.dist(roles['bond'][gate][:2],bed)*70,384)
 
     def test_occupied_cargo_and_people(self):
         from unittest.mock import patch

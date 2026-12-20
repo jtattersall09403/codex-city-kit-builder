@@ -3,7 +3,7 @@
  "levels": {
   "1": "Physical materials and pieces",
   "2": "Modular kits",
-  "3": "Thorn"
+  "3": "Thorn and Fort Thornmoth"
  },
  "items": [
   {
@@ -183,7 +183,7 @@
    "id": "L3-01",
    "level": 3,
    "title": "Reconcile the site plan",
-   "area": "Thorn \u00b7 Survey and history",
+   "area": "Thorn · Survey and history",
    "finding": "The plan needs a named inventory and evidence for its spatial decisions.",
    "next": "Align survey anchors, boundaries and source views. Assign dates, builders, occupants, services and review cameras.",
    "accept": "Every required place and route has a stable identifier, measured location, purpose and reference or documented inference.",
@@ -200,7 +200,7 @@
    "id": "L3-02",
    "level": 3,
    "title": "Review every installation",
-   "area": "Thorn \u00b7 Buildings, rooms and public ground",
+   "area": "Thorn · Buildings, rooms and public ground",
    "finding": "Local character and fit need checks in context.",
    "next": "Inspect each named front, return, room and open space from high and low views. Compare silhouettes, lighting, ground and fixed details.",
    "accept": "The register covers every placement. Matched images and measurements account for gaps, repetitions, historical layers and departures from sources.",
@@ -217,7 +217,7 @@
    "id": "L3-03",
    "level": 3,
    "title": "Verify complete journeys",
-   "area": "Thorn \u00b7 Access and services",
+   "area": "Thorn · Access and services",
    "finding": "Route endpoints and transitions need two-way tests.",
    "next": "Trace each approach and return with actor and follower clearances. Check every entrance, arrival and reserved interaction space.",
    "accept": "All intended destinations connect on the delivered collision. Visual and physical obstructions and deliberate restrictions are documented.",
@@ -234,7 +234,7 @@
    "id": "L3-04",
    "level": 3,
    "title": "Check the installed settlement",
-   "area": "Thorn \u00b7 Runtime and handoff",
+   "area": "Thorn · Runtime and handoff",
    "finding": "The playable build and retained evidence need independent verification.",
    "next": "Install into a clean target. Compare references in motion, measure performance, verify paths and audit the review archive.",
    "accept": "The release inventory matches the survey. Runtime checks meet the brief and retained evidence identifies the tested revision and outstanding work.",
@@ -366,6 +366,23 @@
    "finding": "These installations require individual evidence.",
    "next": "Inspect four gates, 335, bridge, alleys, ten local and regional runs and required sightlines at eye and survey height. Compare both cuts, each linked room and its functional envelope.",
    "accept": "Every named subject supported by matched images and measurements, including approaches, returns and relevant game states.",
+   "requires": [
+    "L3-01"
+   ],
+   "gates": [],
+   "tested": false,
+   "status": "paused",
+   "evidence": [],
+   "links": []
+  },
+  {
+   "id": "L3-12",
+   "level": 3,
+   "title": "Fort Thornmoth and toll approach",
+   "area": "Foreign jurisdiction and river watch",
+   "finding": "Separate game anchor, route 346, locked store, foreign cells and watch boat.",
+   "next": "Sweep the open and closed gate states. Test jail release, all four doors, drill and service access, jetty boarding and the road to the Hist.",
+   "accept": "Compare exterior, yards, both approaches, boat and four interiors. Prove both directions of every load door and transfer the game anchors separately.",
    "requires": [
     "L3-01"
    ],

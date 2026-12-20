@@ -11,10 +11,10 @@ def plot(file,scale=5):
     p=json.loads((HERE/'plan.json').read_text())
     coast=shape(json.loads((HERE/'terrain/coast.json').read_text())['land'])
     source=json.loads((HERE/'terrain/source.json').read_text())
-    plane=Image.new('RGB',(360*scale,320*scale),'#335e68')
+    plane=Image.new('RGB',(400*scale,320*scale),'#335e68')
     d=ImageDraw.Draw(plane)
     ink='#263a37'
-    def xy(x,y):return round((x+200)*scale), round((80-y)*scale)
+    def xy(x,y):return round((x+240)*scale), round((80-y)*scale)
     def draw(shape,c,edge=None):
         for poly in sh.get_parts(shape):
             if poly.geom_type!='Polygon':continue
@@ -31,6 +31,16 @@ def plot(file,scale=5):
     for _,(width,pts) in {**p['roads'],'Coldbrine':(3,source['road335'][3:])}.items():
         line(pts,'#92856a',width+2.76)
         line(pts,'#e9d5ae',width)
+    x,y=p['fort']['x'],p['fort']['y']
+    r=p['fort']['side']/2
+    for i in [-1,1]:
+        rect(x+i*r,y+(r+3.3)/2,1.8,r-3.3,'#909696')
+        rect(x+i*r,y-(r+3.3)/2,1.8,r-3.3,'#909696')
+        rect(x+i*(r+2)/2,y+r,r-2,1.8,'#909696')
+        for j in [-1,1]:rect(x+i*r,y+j*r,4.5,4.5,'#737b80')
+    rect(x,y-r,r*2,1.8,'#909696')
+    rect(x,y+28.5,3.1,18,'#896441')
+    rect(x,y+39.6,8,2.7,'#422f26')
     x,y=p['quay']
     rect(x-2.4,y,4.8,62.4,'#d7c8a9')
     for j,size in [(12,19),(-12,12)]:

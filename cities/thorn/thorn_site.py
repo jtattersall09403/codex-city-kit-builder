@@ -58,9 +58,27 @@ def check_plan(plan,source,land):
         for name,other in outlines.items():
             if q.intersects(other):raise ValueError('plots',k,name)
         outlines[k]=q
+    fort=plan['fort']
+    x,y,r=fort['x'],fort['y'],fort['side']/2
+    if r!=20 or fort['id']!='fort-thornmoth':raise ValueError('unsupported fort')
+    pad=sh.box(x-r,y-r,x+r,y+r)
+    if not land.covers(pad.buffer(2)):raise ValueError('fort on wet ground')
+    for b in plan['buildings']:
+        q=outlines[b['id']]
+        if b.get('place')==fort['id']:
+            if not pad.buffer(-2.5).covers(q):raise ValueError('fort edge',b['id'])
+        elif pad.intersects(q):raise ValueError('fort overlap',b['id'])
+    width,line=paths['Thornmoth']
+    if line[:7]!=source['road346'][15:8:-1] or line[-1]!=paths['Salt Way'][1][0]:
+        raise ValueError('track detached from road 346 or Salt Way')
+    if not land.covers(sh.LineString(line).buffer(width/2+1.38)):
+        raise ValueError('wet cartway')
+    if not sh.LineString(line).covers(sh.LineString([(x-r,y),(x+r,y)])):
+        raise ValueError('toll gates detached')
     for x,y in plan['paddies']:
         if not land.covers(sh.box(x-12,y-8,x+12,y+8)):raise ValueError('wet paddy',x,y)
-    result=dict(plots=len(outlines),roads=list(paths),gates=plan['gates'],
+    result=dict(fort=dict(id=fort['id'],pin=source['road346'][0],centre=[fort['x'],fort['y']],
+                          dry_m2=pad.area,bank_m=pad.distance(land.boundary)),plots=len(outlines),roads=list(paths),gates=plan['gates'],
                 paddyGroups=len(plan['paddies']),wallWetArea_m2=wall.difference(land).area,
                 waterSource=source['water_sha256'],pin=source['anchor_units'],
                 scope='XY only. No swept route, sea bed or vertical registration claim.')
@@ -131,6 +149,14 @@ def assemble(plan,source,land):
         house.assemble(lib,local(b['id'],b['x'],b['y'],b['z'],b['a']),b['style'],b['w'],b['d'],b['levels'])
         if b['id'] in ('GuildGranary','Ulvarys'):
             house.warehouse(lib,local(b['id'],b['x'],b['y'],b['z'],b['a']),b['w'],b['d'],b['levels'])
+    import watchboat,watchfort,moth_house
+    for b in plan['buildings']:
+        if b.get('place')==plan['fort']['id']:
+            moth_house.dress(lib,local(b['id'],b['x'],b['y'],b['z'],b['a']),b)
+    site=plan['fort']
+    put=local(site['id'],site['x'],site['y'])
+    watchfort.assemble(lib,put)
+    watchboat.assemble(lib,put)
     import precinct
     precinct.dress(lib,place,local,plan)
     grainwall.curtain(lib,place,plan['curtain'],plan['gates'])
@@ -187,12 +213,14 @@ def survey(plan,source,land):
 
 def main(task):
     os.environ.setdefault('KIT_PROFILE','game')
+    if task in ('build','interiors') and not os.environ.get('RECAST') and not (ROOT.parent/'scratch/recast/Recast').is_dir():
+        raise SystemExit('Set RECAST to the recastnavigation checkout or use survey for the exterior alone.')
     p,s,land=inputs()
     print(check_plan(p,s,land))
     if task in ('survey','build'):survey(p,s,land)
     if task in ('interiors','build'):
         from thorn_rooms import generate
-        generate(p['buildings'],ROOT,walk=bool(os.environ.get('RECAST')),workers=int(os.environ.get('ROOM_WORKERS','1')))
+        generate(p['buildings'],ROOT,walk=True,workers=int(os.environ.get('ROOM_WORKERS','1')))
     if task=='review':
         import work,thorn_walks
         work.publish(ROOT)

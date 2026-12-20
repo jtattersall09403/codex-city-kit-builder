@@ -541,6 +541,58 @@
    "w": 3,
    "d": 2,
    "levels": 1
+  },
+  {
+   "id": "MothBarracks",
+   "style": "imperial",
+   "service": "barracks",
+   "x": -176,
+   "y": -54,
+   "z": 0,
+   "a": 0,
+   "w": 3,
+   "d": 2,
+   "levels": 2,
+   "place": "fort-thornmoth"
+  },
+  {
+   "id": "MothCaptain",
+   "style": "imperial",
+   "service": "captain",
+   "x": -156,
+   "y": -54,
+   "z": 0,
+   "a": 0,
+   "w": 3,
+   "d": 2,
+   "levels": 2,
+   "place": "fort-thornmoth"
+  },
+  {
+   "id": "MothBond",
+   "style": "imperial",
+   "service": "bond",
+   "x": -176,
+   "y": -78,
+   "z": 0,
+   "a": 3.141592653589793,
+   "w": 3,
+   "d": 2,
+   "levels": 2,
+   "place": "fort-thornmoth"
+  },
+  {
+   "id": "MothArms",
+   "style": "imperial",
+   "service": "quartermaster",
+   "x": -156,
+   "y": -78,
+   "z": 0,
+   "a": 3.141592653589793,
+   "w": 3,
+   "d": 2,
+   "levels": 2,
+   "place": "fort-thornmoth"
   }
  ],
  "curtain": [
@@ -835,6 +887,75 @@
      -175
     ]
    ]
+  ],
+  "Thornmoth": [
+   3.4,
+   [
+    [
+     -236.54429,
+     -41.07714
+    ],
+    [
+     -232.71143,
+     -38.94
+    ],
+    [
+     -228.73143,
+     -37.03857
+    ],
+    [
+     -224.78286,
+     -35.10857
+    ],
+    [
+     -217.26286,
+     -41.77857
+    ],
+    [
+     -209.97857,
+     -46.16714
+    ],
+    [
+     -201.61,
+     -47.60143
+    ],
+    [
+     -196,
+     -54
+    ],
+    [
+     -192.5,
+     -62
+    ],
+    [
+     -191.5,
+     -66
+    ],
+    [
+     -186,
+     -66
+    ],
+    [
+     -166,
+     -66
+    ],
+    [
+     -146,
+     -66
+    ],
+    [
+     -141,
+     -66
+    ],
+    [
+     -136,
+     -74
+    ],
+    [
+     -128,
+     -90
+    ]
+   ]
   ]
  },
  "stations": {
@@ -903,6 +1024,41 @@
    "fence",
    "Neeja",
    "2 guards"
+  ],
+  "MothBarracks": [
+   "trust bunk",
+   "ex-Archein garrison"
+  ],
+  "MothCaptain": [
+   "Journeyman Block",
+   "messenger"
+  ],
+  "MothArms": [
+   "Dunmer quartermaster",
+   "iron and steel",
+   "Legion armour"
+  ],
+  "MothBond": [
+   "foreign law gaol",
+   "locked moon sugar and purses"
+  ],
+  "WatchYard": [
+   "Imperial shrine",
+   "toll bar",
+   "grindstone",
+   "workbench",
+   "drill",
+   "bribe"
+  ],
+  "WatchBoat": [
+   "river patrol",
+   "landing"
   ]
+ },
+ "fort": {
+  "id": "fort-thornmoth",
+  "x": -166,
+  "y": -66,
+  "side": 40
  }
 }

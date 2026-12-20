@@ -1,6 +1,6 @@
 # Thorn · the city at the end of the grain bridge
 
-**Written reference, 20 December 2026.** Use this file as a brief for the workshop. [Game requirements](game.md) govern services, residents, quests and changes of state. [Physical references](evidence.md) give the period evidence and identify the extrapolations. This document describes intended views. It carries no claim that an image was generated, a placement was surveyed or a review passed.
+**Written reference, 20 December 2026.** Use this file as a brief for the workshop. [Game requirements](game.md) govern services, residents, quests and changes of state. [Fort Thornmoth](fort.md) sets the garrison, access, law and toll scenes from the same [game snapshot](https://github.com/jtattersall09403/skyrim-argonia/blob/ba5dc3afb28ac248a4a1ccd096787cce285bf86b/newworld/story/data/db/place_note.jsonl#L481-L490). [Physical references](evidence.md) give the period evidence and identify the extrapolations. This document describes intended views. It carries no claim that an image was generated, a placement was surveyed or a review passed.
 
 ## Control sheet
 
@@ -8,6 +8,10 @@ Give the generator the latest registered north-up terrain crop and the latest au
 
 | Study pin | East | North | Landmark to track between views |
 | --- | ---: | ---: | --- |
+| Fort Thornmoth | −166 | −66 | Independent 40 m square, four stone corner towers |
+| Fort west gate | −186 | −66 | Taller gatehouse, raised toll arm west of it |
+| Fort east gate | −146 | −66 | Cart road to the city west gate |
+| Fort north postern | −166 | −46 | Small arch to a watch jetty on the near bank |
 | Field Hist | −139 | −98 | One broad old crown outside the west gate |
 | West gate | −108 | −90 | Smoke and an ironworking yard just inside |
 | Northern gate | −15.8 | −30 | The gate facing the headland and inlet |
@@ -15,10 +19,10 @@ Give the generator the latest registered north-up terrain crop and the latest au
 | Market approach | −53 | −82 | Open swept square and low trade awnings |
 | South exit | −52.34 | −134 | Through route to the southwest |
 | Road 335 approach | −73 | −155 | Continuation of the road beyond the houses |
-| Bridge axis | — | −76 | From east wall near E −10 across water to the outer spit |
+| Bridge axis | — | −76 | Stone paved from E −8 to +40 across water, on timber bents |
 | Working waterfront | +65 | −65 | Small quay on the seaward edge of the spit |
 
-For the first design study frame E −200 to +160, N −240 to +80 (360 × 320 m). Retain a larger context crop to settle field edges and the independent Fort Thornmoth boundary. In this frame palace and market differ by 1 m west and 28 m south. West gate and Hist differ by 31 m west and 8 m south. Use both controls for scale. Use the quay and the bend approaching the south exit as holdouts. The nominal 440 m town estimate includes the agricultural approaches. It gives no licence to fill the strait or annex the fort.
+For the first design study frame E −240 to +160, N −240 to +80 (400 × 320 m). For a wider road study extend the west edge to E −250, giving 410 × 320 m. Include the full bend west of Fort Thornmoth. Hold the fort at a 40 m wall-centre span and keep the water at its northern jetty visible. In this frame palace and market differ by 1 m west and 28 m south. West gate and Hist differ by 31 m west and 8 m south. Use both controls for scale. Use the quay and the bend approaching the south exit as holdouts. The nominal 440 m town estimate includes the agricultural approaches. It gives no licence to fill the strait or annex the fort.
 
 ## Master image prompt
 
@@ -29,7 +33,11 @@ A Skyrim Special Edition in-game screenshot, HUD hidden. Show THORN, the Jewel o
 
 Thorn stands on the border of the rice country south of Tear. Look for pale foundation courses below tall, dark-folded Dunmer roofs, a smaller square Imperial keep quarter, and streets of working Argonian joinery and bound reed that wrap the old town and continue into its public frontage. The Barsaebic founders cut the first masonry. A long period of Dres power left gated agricultural courts. Imperial masons and timber builders later inserted a compact merchant quarter. Today most households are Saxhleel, with many Dunmer and mixed families and a few Imperial descendants. Local Vicecanons hear rival claims to the fields. The town is prosperous, watchful and busy. Old control points have become places where ordinary people trade and petition. Keep most roofs one or two storeys high. Ordinary doors and an adult 1.83 m high establish scale.
 
-Respect the precise irregular bays and every negative space in the plan. Place the walled core on the broad western land. The inlet eats into its northern edge. East of town keep an unmistakable open strait, a slim, detached north-south finger of low land, then open bay farther east. A single long, low timber grain bridge runs east from the city wall across that strait to the working docks on the finger. Show water between the bent timber supports. Set the ships on the outer east side where they can depart. Leave navigable gaps around the spit. Preserve the projected roads and the crooked southwest exit. Beyond the walls, wet green saltrice in six groups of uneven working plots, narrow raised clay bunds, sluices, drainage ditches, a few reed stacks, flat meadow and one enormous Hist just outside the western entrance. Tall humid forest sits back on the distant Arnesian rises. A separate frontier fort beyond the western neighbourhood has its own territory. Keep the cropped town flat, with only a low raised civic platform.
+Respect the precise irregular bays and every negative space in the plan. Place the walled core on the broad western land. The inlet eats into its northern edge. East of town keep an unmistakable open strait, a slim, detached north-south finger of low land, then open bay farther east. A single low grain bridge runs 48 metres east from the city wall across that strait towards the working docks on the finger. Its top is worn basalt paving in staggered courses, slightly cambered, with shallow paired wheel hollows, dropped side gutters and dark iron grates in the edge coping. From water level see the stone deck carried on six heavy timber bents at eight-metre centres. Each bent has paired piles at both ends, iron collars, broad oak crosshead and diagonal knees. Leave real open water between these supports. Set the ships on the outer east side where they can depart. Leave navigable gaps around the spit. Preserve the projected roads and the crooked southwest exit. Beyond the walls, wet green saltrice in six groups of uneven working plots, narrow raised clay bunds, sluices, drainage ditches, a few reed stacks, flat meadow and one enormous Hist just outside the western entrance. Tall humid forest sits back on the distant Arnesian rises. Keep the cropped town flat, with only a low raised civic platform.
+
+West of the town, above the near bank of the northern inlet, build Fort Thornmoth as a separate small Imperial toll fort in the hands of Argonian Archwardens. Show a forty-metre square of weathered grey stone with projecting square corner towers, alternating stone quoins and slits under a corbelled parapet. Its west and east cart arches face one another across the open drill yard. The thicker, taller gatehouse stands on the west, outermost from Thorn. A raised pivoting toll beam, iron axle, worn catch post and a single waiting grain cart stand outside it. Small reed-cord pennants in straw and faded madder flutter from the old sockets. Keep the masonry military and plain. The Legion has gone. The garrison drills in its inherited yard.
+
+Give the fort four compact two-storey blocks with low tiled hips, grey masonry and iron-bound oak doors facing into the yard. Barracks northwest and captain's chambers northeast look south. Opposite them the barred bonded store and cell stand southwest, the Dunmer quartermaster's arms shop southeast. A grindstone and repair bench stand together before the arms shop, a small tended Imperial shrine just north of the cart tracks. A third, narrower postern midway through the north wall opens onto a short shore path, timber jetty and one low watch wherry. Leave the south wall unbroken. Carry a cart road out of the east arch and curve it southeast to Thorn's smoking west gate. Leave open ground between the two perimeters, the broad field Hist south of that road, and the waterway beyond the postern open.
 
 Anchor the open market near the middle of town. Its Dunmer general trader has a single shaded stand, relics and lockbox. Preserve an open approach from the bridge across the square. Walk north about 28 metres to Thorn Palace, its commanding roof founded on an older pale plinth. A civic hall on the west of the palace court opens to a covered petitioners' gallery. The court is an old enclosed working yard with its gate now open. Show a broad return stair, the worn threshold and a later local timber handrail attached to the masonry. Leave a sightline from the hearing area towards the fields.
 
@@ -52,11 +60,11 @@ Append one instruction to the master prompt. Compass names give the observer's p
 
 | Study | Append to the prompt |
 | --- | --- |
-| Plan | True orthographic aerial, looking straight down. North at the top and east at the right. Fit the exact map crop. Retain the island of working land, the negative water space, every gate, the market, the court, bunds and the road bend. No tilt, ink, keys, lettering or map stylisation. |
-| North | Camera north, looking south. Northern inlet and gate in front, palace before the market, ships on the left and the Hist on the right. See the rear slopes of the civic roofs and the working court returns. |
-| East | Camera over the open bay, looking west. Ships in the foreground, the thin waterfront and then the strait, bridge leading away into the square. Palace to the right of the market. South road to the left. |
-| South | Camera south, looking north. The road bend, rice bunds and reed eaves lead to market, then raised palace. Hist left. Bridge and ships right. Keep the northern inlet visible beyond. |
-| West | Camera above the fields, looking east. Hist, smith's smoke and west entry in front, Imperial keep left, southern timber rows right. The bridge runs away from the viewer through the second depth plane to the quays. |
+| Plan | True orthographic aerial, looking straight down. North at the top and east at the right. Fit the exact map crop. Retain the island of working land, the negative water space, both separate perimeters, all three fort arches, the north jetty, every town gate, the market, the court, bunds and the road bend. No tilt, ink, keys, lettering or map stylisation. |
+| North | Camera north, looking south. Northern inlet and gate in front, palace before the market, ships on the left and the Hist on the right. Show the fort on the right with its watch boat and north postern facing the viewer. See the rear slopes of the civic roofs and the working court returns. |
+| East | Camera over the open bay, looking west. Ships in the foreground, the thin waterfront and then the strait, bridge leading away into the square. Palace to the right of the market. South road to the left. Show the fort farther back beyond the western wall, the two cart arches almost in line. |
+| South | Camera south, looking north. The road bend, rice bunds and reed eaves lead to market, then raised palace. Hist left with the fort behind it and its unbroken south wall in view. Stone bridge and ships right. Keep the northern inlet visible beyond. |
+| West | Camera above the fields, looking east. The separate fort and raised toll arm are front left. The Hist lies to their right. Follow the road towards the smith’s smoke at the second perimeter. See the inner Imperial keep left of the city entrance and southern timber rows right. The bridge runs away from the viewer through the second depth plane to the quays. |
 
 ### Pedestrian and section studies
 
@@ -69,6 +77,10 @@ Use the master style and the relevant parts of the plan. One subject per frame, 
 5. **Counting-house.** Inside the timber store, take one view along the public aisle to the factor's partition and one reverse from behind the stacks. Show where the two guards can see, what interrupts the sightline and where daylight enters from the landing. Keep the chest reachable.
 6. **Imperial seam.** Look from within the return wall towards the market. Let old pale courses turn the corner beneath a blocky tower and a plastered framed upper room. Show one small recessed shrine, a timber shutter hinge, a deep sill and a wet stone threshold.
 7. **Field road.** From the first bund look past the Hist roots to the west gate. The smith's hood sits just inside. Show a safe way across the sluice, the separate cart line, exposed earth in the bund side, repeated crop rows at staggered growth and a low open horizon.
+
+8. **Fort gate and yard.** Stand west of the raised toll bar on the cart axis and look east through the two arches. Resolve the beam pivot and catch against the worn gatehouse stones. The barracks and shrine are left, the bonded store and repair yard right. Reverse from the east opening, keeping the same road camber, shrine, hardware and pennants in place.
+9. **Watch boat.** From a boat north of the fort look south at the smaller postern. Follow the timber pier from the wherry over the actual bank to the opening. Show light under the landing, the damp lower courses and both flanking towers. Keep the public harbour vessels on their own eastern quay.
+10. **Grain bridge.** At 0.45 m above water look obliquely along the crossing to see the underside of the stone bed, oak crossheads, paired piles, bracing and iron collars. Repeat at standing eye on the bridge to show stone paving, camber, edge drain and the eastward view to the two distinct berths.
 
 ## Review use
 

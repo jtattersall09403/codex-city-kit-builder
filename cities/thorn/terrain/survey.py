@@ -45,7 +45,17 @@ def survey(game, water=None):
             land.append(box(*pixel(x - n + int(a), j + 1), *pixel(x - n + int(b), j)))
     geom = unary_union(land).intersection(box(-radius, -radius, radius, radius)).simplify(0)
     assert geom.is_valid
-    road = [v for v in rows("road_vertex") if v["road_id"] == "335"]
+    vertices = rows("road_vertex")
+    road = [v for v in vertices if v["road_id"] == "335"]
+    fort_road = sorted((v for v in vertices if v["road_id"] == "346"), key=lambda v: v["seq"])
+    nodes = {p["id"]:p for p in rows("road_node")}
+    roads = {p["id"]:p for p in rows("road")}
+    if (nodes["14"]["place_id"] != "fort-thornmoth" or roads["346"]["from_node_id"] != "14"
+            or roads["346"]["to_node_id"] != "15" or point(fort_road[0]) != point(nodes["14"])
+            or point(fort_road[-1]) != point(nodes["15"])):
+        raise ValueError("Fort approach changed. Re-register the road and landing.")
+    fort_links = sorted(k for k, r in roads.items()
+                        if "15" in (r["from_node_id"], r["to_node_id"]) and k != "346")
     road.sort(key=lambda v: v["seq"])
     assert point(road[0]) == [0, 0]
     neighbours = [{"id":p["id"], "xy":point(p), "estimated_radius_m":p["footprint_radius_m"]}
@@ -54,7 +64,11 @@ def survey(game, water=None):
             "pt3_px":[centre["px"], centre["py"]], "map_m_per_px":step / units,
             "water_sha256":digest, "clip_radius_m":radius,
             "land":mapping(geom), "road335":[point(p) for p in road],
-            "water_vertices":[p["seq"] for p in road if p["on_water"]], "neighbours":neighbours}
+            "water_vertices":[p["seq"] for p in road if p["on_water"]], "neighbours":neighbours,
+            "road346":[point(v) for v in fort_road],
+            "fort_track":{"from_node":"14","to_node":"15","junction_links":fort_links,
+                          "water_vertices":[v["seq"] for v in fort_road if v["on_water"]],
+                          "table_crossing_m":roads["346"]["crosses_water_m"]}}
 
 
 if __name__ == "__main__":
