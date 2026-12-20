@@ -29,7 +29,7 @@ def fingerprint(part, streams):
     return h.hexdigest()
 
 def category(k):
-    for prefix,name in [('LaneW','paving cut'),('Painter_','mooring cut'),('GrainCut','curtain cut'),
+    for prefix,name in [('ReedBank','bank batch'),('MarshCrown','woodland'),('LaneW','paving cut'),('Painter_','mooring cut'),('GrainCut','curtain cut'),
                         ('TmFort','fort facing'),('TmMoth','fort facing'),('TmGaol','fort facing'),
                         ('Moth','fort shell and yard'),('Tm','house and warehouse'),('Land','survey')]:
         if k.startswith(prefix):return name

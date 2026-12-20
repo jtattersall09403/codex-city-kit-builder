@@ -28,7 +28,7 @@ def inputs():
 
 def routes(plan,source):
     # Keep the original wet endpoint on the survey. Stop paving at the dry landing.
-    return dict(plan['roads'],Coldbrine=[3,source['road335'][3:26]])
+    return dict(plan['roads'],Coldbrine=[3,source['road335'][3:44]])
 
 
 def footprint(b):
@@ -115,7 +115,7 @@ def ground(f,land,field):
                 f.face('earth',np.column_stack([q,h]),uv=q)
         # Fitted conservative ground rectangles for offline collision tests.
         # In game, LAND carries this surface. Omit these survey hulls on transfer.
-        for j in range(max(-236,int(y)),min(56,int(Y))):
+        for j in range(max(-262,int(y)),min(110,int(Y))):
             for row in sh.get_parts(poly.intersection(sh.box(-240,j,140,j+1))):
                 if row.area<.001:continue
                 a,b,A,B=row.bounds
@@ -136,7 +136,7 @@ def ground(f,land,field):
 
 
 def assemble(plan,source,land):
-    import house,thorn_water,grainwall,lanes
+    import house,thorn_water,grainwall,lanes,fieldwork,high_gable,reedbank,marsh_tree
     lib={}
     scene=[]
     def place(key,x,y,z=0,a=0,section='Centre'):
@@ -147,6 +147,8 @@ def assemble(plan,source,land):
         return put
     for b in plan['buildings']:
         house.assemble(lib,local(b['id'],b['x'],b['y'],b['z'],b['a']),b['style'],b['w'],b['d'],b['levels'])
+        if b['style'] in ('temple','palace'):
+            high_gable.dress(lib,local(b['id'],b['x'],b['y'],b['z'],b['a']),b)
         if b['id'] in ('GuildGranary','Ulvarys'):
             house.warehouse(lib,local(b['id'],b['x'],b['y'],b['z'],b['a']),b['w'],b['d'],b['levels'])
     import watchboat,watchfort,moth_house,moth_yard
@@ -164,7 +166,9 @@ def assemble(plan,source,land):
     grainwall.crossing(lib,place,-8,40,-76)
     thorn_water.harbour(lib,local('Thorn wharf',*plan['quay']))
     for i,xy in enumerate(plan['paddies']):
-        thorn_water.paddy(lib,local('Field'+str(i+1),*xy))
+        plot=local('Field'+str(i+1),*xy)
+        thorn_water.paddy(lib,plot)
+        fieldwork.dress(lib,plot,i)
     thorn_water.hist(lib,local('Field Hist',*plan['hist']))
     lib['GrainSale']=grainwall.sale
     for name,(x,y,turn) in plan['stations'].items():
@@ -180,10 +184,37 @@ def assemble(plan,source,land):
     sys.path.insert(0,str(ROOT/'survey'))
     from terrain.grading import solve
     field=solve(plan,source,land,pinned=os.environ.get('THORN_LAND'))
+    reedbank.install(lib,place,plan,land,field)
+    marsh_tree.install(lib,place,plan,land,field)
     write('Review/grade.json',field.report)
     lib['Land']=lambda f:ground(f,land,field)
     place('Land',0,0,section='Survey')
     return lib,scene
+
+
+def registration(root):
+    """Keep the surveyed geometry, registration and source inputs together."""
+    def digest(path):
+        with path.open('rb') as stream:
+            return hashlib.file_digest(stream,'sha256').hexdigest()
+    paths=[root/key for key in ('survey/plan.json','survey/roads.json',
+           'survey/terrain/coast.json','survey/terrain/source.json','survey/terrain/trial.json',
+           'survey/terrain/grading.py','materials/index.json','Review/grade.json',
+           'atlas/city.json','atlas/city0.bin','atlas/city1.bin')]
+    # Include the actual site and both libraries. Camera-only work does not
+    # invalidate geometry. Additional studies are independently versioned.
+    for name,origin in sorted(load(root/'sources.json').items()):
+        if name.endswith('.py') and (origin.startswith(('kits/core/','kits/blackwood/','kits/materials/','kits/thornmarsh/'))
+                or name in ('thorn_site.py','precinct.py')) and name not in ('thorn_walks.py','thorn_lens.py','thorn_study.py'):
+            paths.append(root/'src'/name)
+    return {str(q.relative_to(root)):digest(q) for q in paths}
+
+
+def verify_survey(root):
+    old=load(root/'Review/registration.json')
+    current=registration(root)
+    stale=[k for k in sorted(set(old)|set(current)) if old.get(k)!=current.get(k)]
+    if stale:raise ValueError('Rebuild survey. Changed inputs or packing',stale)
 
 
 def survey(plan,source,land):
@@ -209,6 +240,7 @@ def survey(plan,source,land):
                      triangles=[sum(t[2]//3 for t in part[i]) for i in ('0','1')])
     if set(lib)!=set(rows):raise ValueError('unused stock',set(lib)-set(rows))
     write('Review/inventory.json',dict(triangles=counts,placements=len(scene),pieces=rows))
+    write('Review/registration.json',registration(ROOT))
     print('Instanced triangles',counts,flush=True)
 
 
@@ -219,11 +251,15 @@ def main(task):
     p,s,land=inputs()
     print(check_plan(p,s,land))
     if task in ('survey','build'):survey(p,s,land)
+    if task in ('interiors','review'):verify_survey(ROOT)
     if task in ('interiors','build'):
         from thorn_rooms import generate
         generate(p['buildings'],ROOT,walk=True,workers=int(os.environ.get('ROOM_WORKERS','1')))
+        write('atlas/rooms/survey.json',load('Review/registration.json'))
     if task=='review':
         import work,thorn_walks
+        if load('atlas/rooms/survey.json')!=load('Review/registration.json'):
+            raise ValueError('Interior and exterior surveys differ. Rebuild interiors.')
         work.publish(ROOT)
         if not thorn_walks.check(ROOT):raise SystemExit('Inspect Review/thorn-walks.json')
         import through,stock_count

@@ -138,7 +138,7 @@ class TestThorn(unittest.TestCase):
             self.assertEqual(field(b['x']+s*approach, b['y']-c*approach), BEARING)
             if b['id'] in ('GuildGranary', 'Ulvarys'):
                 self.assertEqual(field(b['x']-s*approach, b['y']+c*approach), BEARING)
-        for name, (_, line) in dict(plan['roads'], Coldbrine=[3, self.site['road335'][3:26]]).items():
+        for name, (_, line) in dict(plan['roads'], Coldbrine=[3, self.site['road335'][3:44]]).items():
             pts = sh.get_coordinates(LineString(line).segmentize(.1))
             dry = sh.intersects_xy(land, *pts.T)
             if not np.all(dry):

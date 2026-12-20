@@ -25,6 +25,15 @@ def lines(p,roads):
                         ('merchant',7.75,-4.62),('captain',6.15,4.75),('toll',-16.2,-4.45),
                         ('drill',11.812,4.729),('release',-9,-6.5),('wait',-11,-6.5)]:
             add(key,[(u,0,0),(u,v,0)])
+    for i,(x,y) in enumerate(p['paddies'],1):
+        walks[f'harvest/{i}']=[[x+1.02,y+off,z] for off,z in
+                              ((-8.06,0),(-7.44,.219),(-6.38,.055))]
+    x,y=p['hist']
+    walks['Hist']=[[x,y-6.3,0],[x,y-4.37,0]]
+    for name,(x,y,turn) in p['stations'].items():
+        for side,role in ((1,'attendant'),(-1,'buyer')):
+            walks[f'stall/{name}/{role}']=[[x-sin(turn*np.pi/2)*d*side,
+                                         y+cos(turn*np.pi/2)*d*side,0] for d in (1.63,1.12)]
     for b in p['buildings']:
         d=b['d']*1.6-.103
         walks['door/'+b['id']]=[[b['x']+sin(b['a'])*(d+t),b['y']-cos(b['a'])*(d+t),b['z']] for t in (2.25,.62)]

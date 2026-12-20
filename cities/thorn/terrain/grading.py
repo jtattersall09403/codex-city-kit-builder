@@ -55,7 +55,7 @@ def pads(plan, source):
     fort = fort_pad(plan, source)
     if fort is not None:
         parts.append(fort)
-    paths = dict(plan['roads'], Coldbrine=[3, source['road335'][3:26]])
+    paths = dict(plan['roads'], Coldbrine=[3, source['road335'][3:44]])
     for width, points in paths.values():
         parts.append(sh.LineString(points).buffer(max(4., width/2+1.38)))
     parts.append(sh.LinearRing(plan['curtain']).buffer(2.))
