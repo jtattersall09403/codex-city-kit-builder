@@ -24,11 +24,12 @@ def pack(raster, record, out):
     raw = sub.astype('<i2')
     if not np.array_equal(raw, sub):
         raise ValueError("Window is outside lossless integer storage")
+    differences = np.diff(raw, axis=0, prepend=np.int16(0)).astype('<i2')
     info.update(status='source replay only', pinned=False, sha256=sha256(raster),
                 reference_sha256=record['sha256'], source='skyrim-argonia@ba5dc3afb28ac248a4a1ccd096787cce285bf86b',
-                format='north-up int16 game units, C order, little-endian, zlib + base64',
+                format='north-up int16 game units differenced along rows from zero, C order, little-endian, zlib + base64',
                 sample_sha256=hashlib.sha256(raw.tobytes()).hexdigest(),
-                data=base64.b64encode(zlib.compress(raw.tobytes(), 9)).decode())
+                data=base64.b64encode(zlib.compress(differences.tobytes(), 9)).decode())
     out.write_text(json.dumps(info, indent=1)+'\n')
     trial, _ = read(out)
     if not np.array_equal(sub, trial):
@@ -38,9 +39,10 @@ def pack(raster, record, out):
 def read(path=HERE/'trial.json'):
     info = json.loads(path.read_text())
     data = zlib.decompress(base64.b64decode(info.pop('data'), validate=True))
-    if hashlib.sha256(data).hexdigest() != info['sample_sha256']:
+    raw = np.frombuffer(data, '<i2').reshape(info['shape']).cumsum(axis=0, dtype=np.int16).astype('<i2')
+    if hashlib.sha256(raw.tobytes()).hexdigest() != info['sample_sha256']:
         raise ValueError("Height payload differs from the recorded trial")
-    return np.frombuffer(data, '<i2').reshape(info['shape']).astype(np.float32), info
+    return raw.astype(np.float32), info
 
 
 if __name__ == '__main__':

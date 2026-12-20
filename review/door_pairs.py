@@ -25,8 +25,13 @@ def near(atlas,city,points,reach=3.5):
   M=(np.diag([u,t,w])@frame(a).T).astype('f')
   for _,i,n in city['pieces'][key]['0']:
    tri=(v[i//32:i//32+n,:3]@M+np.array([x,y,z],'f')).reshape(-1,3,3)
-   c=tri.mean(1)
-   keep=(np.linalg.norm(c[:,None,:2]-points[None,:,:2],axis=2)<reach).any(1)&(abs(c[:,None,2]-points[None,:,2])<2.6).any(1)
+   # A door can be over the corner of a long floor triangle. Use the
+   # distance to its bounds, retaining the original face for the ray test.
+   lo,hi=tri.min(1),tri.max(1)
+   keep=np.zeros(len(tri),dtype=bool)
+   for point in points:
+    gap=np.maximum(np.maximum(lo-point[:3],point[:3]-hi),0)
+    keep|=(np.square(gap[:,0])+np.square(gap[:,1])<=reach**2)&(gap[:,2]<=2.6)
    if keep.any():parts.append(tri[keep])
  return np.concatenate(parts)
 

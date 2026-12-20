@@ -32,8 +32,9 @@ def routes(plan,source):
 
 def footprint(b):
     w,d=b['w']*1.6,b['d']*1.6
-    porch=2.30 if b['style'] in ('palace','temple','dres') else .96
-    return translate(rotate(sh.box(-w-.96,-d-porch,w+.96,d+.96),b['a'],
+    edge=1.04 if b["style"]=="reed" else .96
+    porch=2.30 if b['style'] in ('palace','temple','dres') else edge
+    return translate(rotate(sh.box(-w-edge,-d-porch,w+edge,d+edge),b['a'],
                             origin=(0,0),use_radians=True),b['x'],b['y'])
 
 
@@ -67,9 +68,34 @@ def ground(f,land):
     # Contour model for review. Preserve exact XY and keep the waterfront visible.
     for poly in sh.get_parts(land.intersection(sh.box(-240,-262,190,110))):
         if poly.area<.05:continue
-        for t in sh.get_parts(sh.constrained_delaunay_triangles(poly)):
-            p=list(sh.orient_polygons(t).exterior.coords)[:3]
-            f.face('earth',[(x,y,-.028) for x,y in p],uv=p)
+        # Clip to survey tiles before meshing. Keep the work independent of the
+        # chosen triangle diagonals, even underneath the middle of a large parcel.
+        x,y,X,Y=poly.bounds
+        for i in range(int(x//12),int(X//12)+1):
+            for j in range(int(y//12),int(Y//12)+1):
+                q=poly.intersection(sh.box(12*i,12*j,12*i+12,12*j+12))
+                if q.area<.001:continue
+                for t in sh.get_parts(sh.constrained_delaunay_triangles(q)):
+                    if t.area<.00001:continue
+                    vertices=list(sh.orient_polygons(t).exterior.coords)[:3]
+                    f.face('earth',[(a,b,-.028) for a,b in vertices],uv=vertices)
+        # Fitted conservative ground rectangles for offline collision tests.
+        # In game, LAND carries this surface. Omit these survey hulls on transfer.
+        for j in range(max(-236,int(y)),min(56,int(Y))):
+            for row in sh.get_parts(poly.intersection(sh.box(-206,j,140,j+1))):
+                if row.area<.001:continue
+                a,b,A,B=row.bounds
+                rect=sh.box(a+.001,j+.001,A-.001,j+.999)
+                if A-a>.03 and row.covers(rect):
+                    f.hit((a+A)/2,j+.5,-.528,A-a,1.,1.)
+                else:
+                    # Shoreline rows can have partial cells, islands and holes.
+                    from math import ceil, floor
+                    cols=np.arange(floor(a*2),ceil(A*2))*.5
+                    good=sh.covers(row,sh.box(cols,j,cols+.5,j+1))
+                    edges=np.flatnonzero(np.diff(np.r_[False,good,False])).reshape(-1,2)
+                    for start,end in edges:
+                        f.hit(cols[start]+.25*(end-start),j+.5,-.528,.5*(end-start),1.,1.)
         for ring in [poly.exterior,*poly.interiors]:
             for a,b in zip(ring.coords,list(ring.coords)[1:]):
                 f.face('splash',[(*a,-.028),(*b,-.028),(*b,-3.8),(*a,-3.8)])

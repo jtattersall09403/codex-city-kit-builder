@@ -86,13 +86,44 @@ def _resized(f, source, scale):
         box[6:] = matrix.ravel().tolist()
 
 
+class _TurnBudget:
+    """Give the existing windlass a finer distant radial envelope.
+
+    Fabric halves the requested turn count in its distant cut. Spend 24
+    sides on the stone foot and 18 on the narrower shaft and straps. This
+    leaves all sockets, hulls, profile stations and handspikes unchanged.
+    """
+    def __init__(self, fabric):
+        self.stock = fabric
+
+    def __getattr__(self, key):
+        return getattr(self.stock, key)
+
+    def turn(self, m, x, y, profile, n=12, a=0, **kw):
+        return self.stock.turn(m, x, y, profile,
+                               max(n, 48 if m == 'patina' else 36), a, **kw)
+
+
+def _capstan(f):
+    from fittings import windlass
+    windlass(_TurnBudget(f) if f.lod else f)
+    # Rope takes up the taper before the six outer turns. Give the
+    # distant winding a beaded profile even after individual bindings go.
+    rings = [(.449,.339)]
+    if f.lod:
+        for i in range(6):
+            z = .451 + .043*i
+            rings.extend([(z,.354),(z+.022,.366)])
+    rings.extend([(.711,.353),(.712,.317)])
+    f.turn('cord',0,0,rings,32)
+
+
 def harbour(lib, put):
     """Two independent loading piers. +Y in each boat frame points inland."""
     import boats, streets, tidal, waterside
-    from fittings import windlass
     # Turn the handles clear of the quay path and the packet approach.
-    lib['Capstan'] = windlass
-    put('Capstan',-1.04,-15.76,0,pi/4)
+    lib['ThornCapstan'] = _capstan
+    put('ThornCapstan',-1.04,-15.76,0,pi/4)
     stock = {'Leaf': streets.leaf, 'Walk': tidal.walk}
     boats.register_parts(stock)
     lib.update(ThornQuay=_quay, ThornShoreway=_shoreway, Walk=tidal.walk)

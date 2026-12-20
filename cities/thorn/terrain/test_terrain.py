@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 import numpy as np
-from shapely.geometry import Point, shape
+from shapely.geometry import Point, LineString, shape
 
 if __package__:
     from .window import cut, pinned
@@ -32,6 +32,16 @@ class TestThorn(unittest.TestCase):
         actual = [i for i, p in enumerate(self.site['road335']) if not land.covers(sample(*p))]
         self.assertEqual(actual, self.site['water_vertices'])
 
+    def test_registered_shore(self):
+        coast = json.loads(Path(__file__).with_name('coast.json').read_text())
+        self.assertEqual(coast['anchor_units'], self.site['anchor_units'])
+        self.assertEqual(coast['origin_units'], [186880, 196992])
+        land = shape(coast['land'])
+        self.assertTrue(land.is_valid)
+        self.assertAlmostEqual(land.distance(Point(0, 0)), 8.87, delta=0.01)
+        road = LineString(self.site['road335'])
+        self.assertAlmostEqual(road.difference(land).length, 8.93, delta=0.01)
+
     def test_cut(self):
         world = np.broadcast_to(np.arange(6849, dtype=np.float32), (5761, 6849))
         record = dict(height=5761, width=6849, origin_world_x=-442368, origin_world_y=360448,
@@ -43,6 +53,19 @@ class TestThorn(unittest.TestCase):
         self.assertEqual(data[-1, -1], 5327)
         with self.assertRaises(ValueError):
             cut(world, record, dict(self.site, anchor_units=[0, 360448]))
+
+    def test_trial_registration(self):
+        if __package__:
+            from .trial import read
+        else:
+            from trial import read
+        sub, receipt = read()
+        self.assertFalse(receipt['pinned'])
+        self.assertEqual(sub.shape, (411, 412))
+        self.assertEqual(receipt['origin_units'], [186880, 196992])
+        self.assertEqual(receipt['anchor_units'], self.site['anchor_units'])
+        self.assertTrue((sub % 8 == 0).all())
+        self.assertLess(sub[205, 205], 0)
 
     def test_reject_unpinned(self):
         from tempfile import TemporaryDirectory
