@@ -251,8 +251,14 @@ class Cell(housing.Dwelling):
 def bond(f):
     # Fixed rails and lintels remain in both states. Three active locks
     # are separate game references, tested as closed and open proxies.
-    def bars(length,base=0.,height=3.1):
-        f.hit(0,0,base+height/2,length,.123,height)
+    # The 3 x 2 bay cell has a 134 mm wall lining. Sink the returns
+    # 16 mm beyond that face and head them into the continuous deck
+    # backing at H - .1295, including the clear spaces between joists.
+    end_x, end_y = 4.8-.134+.016, 3.2-.134+.016
+    head = homestead.H-.1295+.016
+    def bars(length,base=0.):
+        height = 3.1-base
+        f.hit(0,0,(base+head)/2,length,.123,head-base)
         for sign in (-1,1):
             f.box('oak',sign*(length*.5-.059),0,base+height*.5,.118,.169,height,.009)
         for t in (.075,.51,.93):
@@ -265,12 +271,22 @@ def bond(f):
                 for z in (.075,.51,.93):
                     f.beam('bronze',(x,-.074,z*height),(x,.074,z*height),.031,rounds=7)
     for s in (-1,1):
-        with f.at(s*3.007,-.494):bars(3.348)
+        with f.at(s*(end_x+1.333)/2,-.494):bars(end_x-1.333)
         with f.at(s*1.34,-1.78,0,math.pi/2):
-            with f.at(x=-.987):bars(.586)
+            with f.at(x=-(end_y-1.78+.694)/2):bars(end_y-1.78-.694)
             with f.at(x=.968):bars(.548)
-            bars(1.401,2.38,.72)
-    for x,length,base,h in ((-1.085,7.11,0,3.1),(4.265,.77,0,3.1),(3.18,1.421,2.38,.72)):
+            bars(2*.694,2.38)
+    # One continuous plate across each grille and over each gate.
+    # The end of the short plate butts against the long one's cheek.
+    foot = 3.1-.014
+    cheek = .494+.183/2
+    for s in (-1,1):
+        f.box('oak',s*(end_x+1.24)/2,-.494,(foot+head)/2,end_x-1.24,.183,head-foot,.009)
+        with f.at(s*1.34,-(end_y+cheek)/2,0,math.pi/2):
+            f.box('oak',0,0,(foot+head)/2,end_y-cheek,.183,head-foot,.009)
+    # Preserve the two gate jambs, sharing the header end planes.
+    for left,right,base in ((-end_x,2.47,0),(3.88,end_x,0),(2.47,3.88,2.38)):
+        x,length,h = (left+right)/2,right-left,head-base
         with f.at(x,-.40,homestead.H+base):
             f.box('plaster',0,0,h/2,length,.123,h,.008,True)
             for z in (.11,h-.19):

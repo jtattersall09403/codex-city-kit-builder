@@ -1,5 +1,5 @@
 """Perimeter stock for a wet grain city. All masonry is laid on local Z = 0."""
-from math import pi
+from math import hypot, pi
 from functools import partial
 
 
@@ -17,6 +17,28 @@ def return_wall(f, keep=False):
     for side in (-1,1):
         b('patina',1.37*side,0,height*.5,.364,.532,height,.022)
         b('ivory',1.37*side,0,height+.069,.415,.58,.154,.015)
+
+
+def _arch_bed(f):
+    """Recess the core behind the arrises, joining the cut stones at the crown."""
+    from bearing_stock import core
+    for side in (-1, 1):
+        with f.at(side*.853,-.16):
+            core(f,.388,.451,.205,1.736,inset=.028,stone='patina')
+
+    # Follow the thrust line from left to right. Use one shared crown section
+    # at the mitre, extending the bed through both sloping joints.
+    mitre=hypot(1.,(1.1/6)/(.68*(1-(5/6)**2)))
+    rows=[]
+    for i in range(-6,7):
+        t=1-abs(i)/6
+        side=(i>0)-(i<0)
+        x,z=side*.68*(1-t*t),1.75+1.1*t
+        h=hypot(1.1,1.36*t)
+        nx,nz=(side*1.1/h,1.36*t/h) if i else (0.,mitre)
+        rows.append([(x+nx*r,-.19+y,z+nz*r) for r,y in
+                     ((-.081,.133),(.080,.133),(.080,-.133),(-.081,-.133))])
+    f.loft('patina',rows,wrap=False)
 
 
 def burned_arch(f):
@@ -50,6 +72,7 @@ def burned_arch(f):
         b('freestone',0,.398,z,w,.106,.119,.008)
     b('basalt',0,-.408,.592,1.253,.445,.147,.02,True)
     f.turn('bronze',0,-.372,[(.656,.157),(.704,.155),(.84,.325),(.865,.336),(.874,.3),(.738,.114)],18)
+    _arch_bed(f)
     f.socket('offering',0,-.368,.853)
 
 
