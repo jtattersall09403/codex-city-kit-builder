@@ -12,14 +12,116 @@
    "title": "Resolve Dres, Warden, Imperial and Barsaebic evidence",
    "area": "Cultural references and scale",
    "finding": "Regional references and source distinctions in evidence.md and game.md. Establish measured comparisons.",
-   "next": "Match all twelve study frames, starting with the two-pronged tiled ridge, folded verge, lime repair, wattle, pointed foundation and yard wall.",
+   "next": "Retain the datum sheet. Add grazing light to pale stone and a lower view beneath the farm rake at next comparison.",
    "accept": "Dated references and scaled samples account for each indoor and outdoor family. Assumptions are labelled.",
    "status": "active",
    "requires": [],
    "gates": [],
-   "tested": false,
-   "evidence": [],
-   "links": []
+   "tested": true,
+   "evidence": [
+    "Twelve south study cells, ten indoor cameras, matched near, distant and grey market, fixed gate and historic niche comparisons. All 52 interior scales and both cuts measured."
+   ],
+   "links": [
+    {
+     "label": "Audience court",
+     "href": "L101Forecourt-0.jpg"
+    },
+    {
+     "label": "Market grey",
+     "href": "L101Market-0-grey.jpg"
+    },
+    {
+     "label": "South",
+     "href": "L101South-1.jpg"
+    }
+   ],
+   "milestone": {
+    "reviewer": "Codex • 20 December 2026",
+    "scope": "9b9b0b954ba555a033200a1f08dfc8a27ded29478cb1b9adfa1c37d67b04bb3a",
+    "score": 90,
+    "result": "Reference and dimensional coverage reached the milestone. This judgement applies only to L1-01.",
+    "measurement": "Packed near and far extents for 49 buildings, 52 interiors and 14 named detail samples. The standard door is 1.483 m wide by 2.282 m high. The audience hall uses five bays and the shrine three.",
+    "comparison": "Read all twelve concept regions against the survey. Checked ten room views, the high and low town views, punched arch, folded and nested gables, fort returns, ventilated work end and wet field kit. Retain surveyed channels, gate locations and Hist position in the places where the image moves them.",
+    "remaining": "Repeat pale stone in a second light and take an under-eave view at the field loading end. Joint execution, finish, game cost and complete district reviews are separate open subjects.",
+    "majorOpen": false,
+    "inputs": {
+     "src/game.md": "69cdeabd7389579ae47503380e8b494da59cb98bf570434f28ea441194a86d68",
+     "src/fort.md": "3132747f6cd158918fc0e491e55eab25f52ab8fbe548f36fce41f86a91c85ed5",
+     "src/evidence.md": "7d4f43f3d8b17ebd430f0ba8f436d57680fdbb03205b2caaf6644f3af77d69fa",
+     "src/reference.md": "93b9cb5a7cb32df2129535f013158a5a69fcbdc5fb2ccaaaa411572ab33aef56",
+     "src/scale_survey.py": "9314e8346401aedb3d08ac5d79f012f2b9af258c6cc818f8782abc41717ef58d",
+     "src/house.py": "0bd105ead1dc37d7206cf5f00ae1456f38961dd01b246a59b256643deb2fc52c",
+     "src/high_gable.py": "129f2328eeaf638b445c2e95c09854593b192e35c9d64fde0c0fe1f0221ae032",
+     "src/graincourt.py": "bee5718cb1e5f9fc9ef18be04b3cfcc66ba016e2631acf393b14882feb82e190",
+     "src/moth_house.py": "552af6be917817329dde49b6c1760428690692cec628e843ae85d845ca101837",
+     "src/watchfort.py": "70fe95d4918c3dda1af3abbc6a27ab1a89767bde420af477bb0a859771b182bb",
+     "src/thorn_rooms.py": "5b1dadd1a7836616daf3a0fcdb67dac13735392db5969980e3139d38a5275d5d",
+     "src/thorn_water.py": "e91390a430fa25beed2ecd6e5df5c5fc311e8dcfb7df80499a3404704567a247",
+     "src/thorn_lens.py": "6c3bb1edabb2011f6da440ad83d8a547768ec490d450e188af910fb54926f9d5",
+     "survey/plan.json": "1aaf76351ff0d8d8787bcf75f6290fc946dc72e7b6b7b05daa3d2a4991b80fc2",
+     "survey/terrain/coast.json": "b9ca616921896abed61cebbdc47d796db7c94bb2b74fa4c13a660c277a802dfc"
+    },
+    "evidence": {
+     "Review/Physical/L1-01/96306efe8360cc0b996119ca6e500d627673f1376a8a74d0f5d17de6f6bebf8e-comparison.md": "96306efe8360cc0b996119ca6e500d627673f1376a8a74d0f5d17de6f6bebf8e",
+     "Review/Physical/L1-01/5d51df910e781863b9131ae859df89d198cd6dad9cc32618cf5230962787dc3d-inspection.md": "5d51df910e781863b9131ae859df89d198cd6dad9cc32618cf5230962787dc3d",
+     "Review/Physical/L1-01/a0de8ff75c58e7ff63778e64e3c34da4f7abf91fd952f11cce8797d31d80e67e-scale.json": "a0de8ff75c58e7ff63778e64e3c34da4f7abf91fd952f11cce8797d31d80e67e",
+     "Review/Physical/L1-01/d5206b300cdcbcb2c2e61c3ceb5536e05f7eacfc09415023838cd6eccac56953-Forecourt-0.jpg": "d5206b300cdcbcb2c2e61c3ceb5536e05f7eacfc09415023838cd6eccac56953",
+     "Review/Physical/L1-01/c96266d99b974fa1fc4eafdf707ce2d887b312352f04b1c82510fbef565844ef-Market-0-grey.jpg": "c96266d99b974fa1fc4eafdf707ce2d887b312352f04b1c82510fbef565844ef",
+     "Review/Physical/L1-01/4bccafe990681078b92776194373397d8a97b34a59d5784fa58e24d4a907e0fd-Guard-0.jpg": "4bccafe990681078b92776194373397d8a97b34a59d5784fa58e24d4a907e0fd",
+     "Review/Physical/L1-01/south.png": "03cba28b554bfbac5d0ea9de6e02aa7276d03dd51338edab18feb9a2a39be172",
+     "Review/Physical/L1-01/comparison.md": "96306efe8360cc0b996119ca6e500d627673f1376a8a74d0f5d17de6f6bebf8e",
+     "Review/Physical/L1-01/inspection.md": "5d51df910e781863b9131ae859df89d198cd6dad9cc32618cf5230962787dc3d",
+     "Review/Physical/L1-01/HearingWall-1.json": "32c48484c771a85b4aea025026d0aec83b47242be37993999b588aa23f560486",
+     "Review/Physical/L1-01/South-1.jpg": "db637240cba209fd78d397610759e603ca31da7ab3d2012d66ea21548950c939",
+     "Review/Physical/L1-01/HearingWall-1.jpg": "a268cd52e57c0bac7f2c96ff04a5816b27fb7637f6dfab5681b709bce3c711ab",
+     "Review/Physical/L1-01/Paddies-1.json": "48f1fea287743db46f3babe7ef3fc7d256feb6f4d8247c5d583fcff29ce22b14",
+     "Review/Physical/L1-01/Inlet-1.json": "86186dd3a91e21d510c25acab218fd1208e0a7d4276ef8cd627075b2a15d7d78",
+     "Review/Physical/L1-01/Market-0.json": "64de8267b3079d793b6a70c8a575ca12481911962d32e76429daa4d726de6b37",
+     "Review/Physical/L1-01/Roris-0.jpg": "124c53bfa6e26b72a4a55b4ece71b8ab5d52d2d666d95902d37d679c85cbd541",
+     "Review/Physical/L1-01/Fort-1.jpg": "9ea2b79edda9ce754f7778907fa8d9f7a77767a7cbbe00f728a9d2faf0519b07",
+     "Review/Physical/L1-01/prompt.txt": "3b098a1eb183f00a6e1c44e7029fd58ec38e673b9583c0ac9e024280d49e686e",
+     "Review/Physical/L1-01/Forecourt-0.json": "7ebea3d05af530449988e6830d209047f8815884e5ad9d779450041bcf4baa07",
+     "Review/Physical/L1-01/Paddies-1.jpg": "a36585398d182601ce92f9d9da4ea5337851d27479038681cdab060b78c49f5e",
+     "Review/Physical/L1-01/Niche-0.json": "754b18d3e74184a6ea35e08902e034be7cbbed238201e99a9ad7221b684fa4ab",
+     "Review/Physical/L1-01/South-1.json": "f9cdeec25e9abbcf5863962041e5365ad2c88bc27575f631c4f418ab1341b599",
+     "Review/Physical/L1-01/Market-0-grey.json": "0d400ac5591a226fbb17e74241c3ddb4a7ab834d2ee92e11d9982cb758fb605b",
+     "Review/Physical/L1-01/source.png": "14b1cb9bb3cd4b57fdf14f2e660b48fd2f484d9a77f2d27bfb677ce5af91bf84",
+     "Review/Physical/L1-01/Market-0-grey.jpg": "c96266d99b974fa1fc4eafdf707ce2d887b312352f04b1c82510fbef565844ef",
+     "Review/Physical/L1-01/Roris-0.json": "e499659e7a2aed805e8256d3eb1ab87b80291a1904cead21c8f455c9768ae192",
+     "Review/Physical/L1-01/Forecourt-0.jpg": "d5206b300cdcbcb2c2e61c3ceb5536e05f7eacfc09415023838cd6eccac56953",
+     "Review/Physical/L1-01/Niche-0.jpg": "f3e158d2b3082502540d8bdcd36e15443eb9e581adb3ff60177a70bd6f491fca",
+     "Review/Physical/L1-01/Market-1.json": "57540772abe68ad9965a34098333b94b6624d18418c2b49a2a603c47b6836fa7",
+     "Review/Physical/L1-01/Inlet-1.jpg": "d56bd83eea4f7ac39e0a48ea4f2b92b855a1f444fcedc1e34db7e2a6c505f158",
+     "Review/Physical/L1-01/scale.json": "2c9066a59e355f88e446dba6898ed781fb8d61fc3e8e438dc45120731c01eecb",
+     "Review/Physical/L1-01/Market-1.jpg": "ed28e522b1c459291a5728a651f1d14c3f99e7207b019ddb316950d75758718e",
+     "Review/Physical/L1-01/Fort-1.json": "634c834a20b9e488a062174300e7bacc6666158c42bf78e1705ae6f7b15dc60d",
+     "Review/Physical/L1-01/Market-0.jpg": "70f5efd0f7c8cf7e8d15ed4af7b168dc307b781777f6640119282d732d80e85f",
+     "Review/Physical/L1-01/Indoor/QueenHold/Coast-0.jpg": "21f9feae36cebb212642aa8b6a834f634e36dccaaa97bec759e7e130df787468",
+     "Review/Physical/L1-01/Indoor/QueenHold/Coast-0.json": "41e04049af13cdfea89994df21b54c94cd92bbbb5a3aaf14e2f4c4ef5df194e3",
+     "Review/Physical/L1-01/Indoor/TwoLanterns/Work-0.json": "eeae560d2ee2771d4c627b2d5a566a49f31d03806a4213630e15956e51d7b7dc",
+     "Review/Physical/L1-01/Indoor/TwoLanterns/Work-0.jpg": "a4417c4986731d4c42af118a84c778d2790e71885ecc4775aed9c4d862556800",
+     "Review/Physical/L1-01/Indoor/QueenCabin/Trader-0.json": "ad9c21a289755879b27941bc0aa25b6cbd4887931aff493af531452a1fbf92dd",
+     "Review/Physical/L1-01/Indoor/QueenCabin/Trader-0.jpg": "f12e668c2979f24e3adae17eeb08505f6deee24d7da7c0a22ba712a8631d5480",
+     "Review/Physical/L1-01/Indoor/OldKeep/Entry-0.jpg": "8732e9177cfae241182e8d13e9d6a6259a7c0d65a3e6c375b742fa2fd635a7e8",
+     "Review/Physical/L1-01/Indoor/OldKeep/Entry-0.json": "a589757868b26c013ac1764cde771c9a29a3d075bb2ca24678112dae0cf26825",
+     "Review/Physical/L1-01/Indoor/Riana/Work-0.json": "8147e3a3e26d3ccb141ac2a20541945c3b5a3550ab1b47e36bcb61ddb7c4eb12",
+     "Review/Physical/L1-01/Indoor/Riana/Work-0.jpg": "c11225469454b05110dd575aad0bce9bcf80c4a39b942ec2e9d35de3aac1e229",
+     "Review/Physical/L1-01/Indoor/HomeThorn_SaintRoris/Service-0.json": "8ae539c78d63d88e2ec1370d27c96390bda419823e3836e659f4d9b1817d229b",
+     "Review/Physical/L1-01/Indoor/HomeThorn_SaintRoris/Service-0.jpg": "be52727d7344791c6e9f78e9241972694afce54a45f3c85462d76b2c845644d2",
+     "Review/Physical/L1-01/Indoor/PacketHold/Lighter-0.json": "d5d2760b89f6c43fbda8e7956143f483b0236540954efc43078ec3b0cf4175b3",
+     "Review/Physical/L1-01/Indoor/PacketHold/Lighter-0.jpg": "6b6bae61c70ae810a0997c588e9469fa0a7dabd6b783b02ba2dbed7dce631a11",
+     "Review/Physical/L1-01/Indoor/MothBarracks/Work-0.json": "9f3fe0fc486b6b995d6bf981405be1963e239c558e27d321180127bf047161bd",
+     "Review/Physical/L1-01/Indoor/MothBarracks/Work-0.jpg": "877105c3de602f4cf2a920c8a869184160c3a4d39c02764fe32e596a5f78ca7d",
+     "Review/Physical/L1-01/Indoor/ThornPalace/Entry-0.jpg": "fabeb7e8a7ca01d1594a8e67f1d4333cd42977d956f8fff5ba3b72606ff602e9",
+     "Review/Physical/L1-01/Indoor/ThornPalace/Entry-0.json": "89116b35d41671681268d3f59e6e0b96fee5b26261d8fa843d816ad2ad4d8e73",
+     "Review/Physical/L1-01/Indoor/MothBond/Guard-0.jpg": "4bccafe990681078b92776194373397d8a97b34a59d5784fa58e24d4a907e0fd",
+     "Review/Physical/L1-01/Indoor/MothBond/Guard-0.json": "226fbc77fb13c6a1f8efd8275830f9b3049833f7f63b541444ff36997f6ed7d9",
+     "Review/Physical/L3-03/court/Inlet-1.json": "ec2e06c08455533978544797c712221b51f4ab2235ebf8e40ebae05877980484",
+     "Review/Physical/L3-03/court/Inlet-1.jpg": "585841c27cee55bf12ac0cf137f27907d6f514f6f242389f78418bed61abf14f",
+     "Review/Physical/L3-03/court/scale.json": "a0de8ff75c58e7ff63778e64e3c34da4f7abf91fd952f11cce8797d31d80e67e"
+    }
+   },
+   "reviewReceipt": "e26053d451539b7cd859b8b4a78f74f2988dd31d164f6490802f87012a409490"
   },
   {
    "id": "L1-02",
@@ -27,15 +129,17 @@
    "title": "Prove five envelope variants and shared indoor stock",
    "area": "Profiles, joints and wear",
    "finding": "Exposed edges and bearing faces need separate treatment.",
-   "next": "Build size extremes and compare close and distant grey views under raking light. Measure fit in millimetres.",
+   "next": "Inspect the far TmWalk roof roll, seam at its intermediate bearing, old springer and corbels, interior returns and the far red hip shift. Measure every exposed joint.",
    "accept": "Edges retain their intended profiles, joints seat correctly and every exposed seam has a recorded check.",
-   "status": "queued",
+   "status": "active",
    "requires": [
     "L1-01"
    ],
    "gates": [],
-   "tested": false,
-   "evidence": [],
+   "tested": true,
+   "evidence": [
+    "Five shell cases, two high gable fits, tested 40 grid combinations, plus four garrison variants."
+   ],
    "links": []
   },
   {
@@ -44,15 +148,17 @@
    "title": "Check the material response",
    "area": "Finishes, markings and vegetation",
    "finding": "Scale, wear and light response need verification on actual pieces.",
-   "next": "Compare textured samples with references across varied light, weathering and distances. Test cutouts on both sides where used.",
+   "next": "Classify 83,484 edge incidences by seam, overlapping solid and real hole. Test wicker at grazing distance, deliberate reverse-facing vegetation and final compressed maps.",
    "accept": "Grain, joints and relief agree in scale and direction. Compressed maps and distant mips preserve markings and silhouettes.",
    "status": "queued",
    "requires": [
     "L1-01"
    ],
    "gates": [],
-   "tested": false,
-   "evidence": [],
+   "tested": true,
+   "evidence": [
+    "39 substrates, 5,098,319 measured triangles, 1,010 raw half UV failures resolved by the actual packer. Six compressed material coupons."
+   ],
    "links": []
   },
   {
@@ -81,15 +187,17 @@
    "title": "Resolve salt-water, root and field contacts",
    "area": "Harbour and land",
    "finding": "Stock crosses different tide and soil datums.",
-   "next": "Inspect both vessels, exposed beams, quay joints, moorings, ditch, sluice, saltrice and Hist at two cuts.",
+   "next": "Verify hull, keel, mooring, pole and vegetation contacts on the pinned LAND. Recheck lower channels and lateral offsets.",
    "accept": "Full hull and foot bearing, rooted crops and canopy, verified surface and LOD transitions at measured grades.",
    "requires": [
     "L1-01"
    ],
    "gates": [],
-   "tested": false,
+   "tested": true,
    "status": "queued",
-   "evidence": [],
+   "evidence": [
+    "All three boardings reachable on both global grids and swept geometry. Trial coast has zero altered water samples."
+   ],
    "links": []
   },
   {
@@ -98,15 +206,17 @@
    "title": "Close the wall, paving and crossing",
    "area": "Masonry, dressed work and metal",
    "finding": "Cut ends and tower bearings require separate capture.",
-   "next": "Measure wall terminals, upper and lower gate profile, kerb mitres, bridge bents and counter fittings.",
+   "next": "Measure wall closures under the bridge, 18.11 m² of wet curtain corridor, kerb intersections, cart gate transitions and hanging edges.",
    "accept": "No open seams, hanging support, collapsed UVs, relief loss or unfounded ends at either cut.",
    "requires": [
     "L1-01"
    ],
    "gates": [],
-   "tested": false,
+   "tested": true,
    "status": "queued",
-   "evidence": [],
+   "evidence": [
+    "The clasp, dropped beam, clear gate paths, buttress returns and six bridge bents have models."
+   ],
    "links": []
   },
   {
@@ -132,15 +242,17 @@
    "title": "Pair enclosed and open spaces",
    "area": "Rooms and circulation",
    "finding": "Building interfaces need continuous usable space.",
-   "next": "Fit entrances, windows, levels and service areas to their hosts. Test door travel, stairs, headroom and actor reservations.",
+   "next": "Test alternate lots, real doors and occupants, moving leaves, held ship services and the three closed proxies in the runtime.",
    "accept": "Openings match both sides. Usable spaces and transitions remain clear at each permitted size and orientation.",
    "status": "paused",
    "requires": [
     "L2-01"
    ],
    "gates": [],
-   "tested": false,
-   "evidence": [],
+   "tested": true,
+   "evidence": [
+    "52 paired approaches and 333 indoor stations, 128 proxies."
+   ],
    "links": []
   },
   {
@@ -185,15 +297,17 @@
    "title": "Reconcile the site plan",
    "area": "Thorn · Survey and history",
    "finding": "The plan needs a named inventory and evidence for its spatial decisions.",
-   "next": "Align survey anchors, boundaries and source views. Assign dates, builders, occupants, services and review cameras.",
+   "next": "Reconcile every game assignment on the exact terrain before export.",
    "accept": "Every required place and route has a stable identifier, measured location, purpose and reference or documented inference.",
    "status": "paused",
    "requires": [
     "L2-03"
    ],
    "gates": [],
-   "tested": false,
-   "evidence": [],
+   "tested": true,
+   "evidence": [
+    "Two centres, 49 dry plots, 6 field groups. Source venue separation is independent of the design envelope."
+   ],
    "links": []
   },
   {
@@ -219,15 +333,17 @@
    "title": "Verify complete journeys",
    "area": "Thorn · Access and services",
    "finding": "Route endpoints and transitions need two-way tests.",
-   "next": "Trace each approach and return with actor and follower clearances. Check every entrance, arrival and reserved interaction space.",
+   "next": "Recheck alternative states, follower widths and ship interiors against the downstream game.",
    "accept": "All intended destinations connect on the delivered collision. Visual and physical obstructions and deliberate restrictions are documented.",
    "status": "paused",
    "requires": [
     "L3-01"
    ],
    "gates": [],
-   "tested": false,
-   "evidence": [],
+   "tested": true,
+   "evidence": [
+    "91 lines, 278 waypoints, 187 local segments. Both geometry streams clear."
+   ],
    "links": []
   },
   {
@@ -381,15 +497,17 @@
    "title": "Fort Thornmoth and toll approach",
    "area": "Foreign jurisdiction and river watch",
    "finding": "Separate game anchor, route 346, locked store, foreign cells and watch boat.",
-   "next": "Sweep the open and closed gate states. Test jail release, all four doors, drill and service access, jetty boarding and the road to the Hist.",
+   "next": "Test cart stop, jail alias and chest assignments, workshop markers, practice clearance, boat rig and independent jurisdiction in game.",
    "accept": "Compare exterior, yards, both approaches, boat and four interiors. Prove both directions of every load door and transfer the game anchors separately.",
    "requires": [
     "L3-01"
    ],
    "gates": [],
-   "tested": false,
+   "tested": true,
    "status": "paused",
-   "evidence": [],
+   "evidence": [
+    "Paved fort and four paired buildings. Drill, toll, two law cells, locked store and watch wherry included."
+   ],
    "links": []
   }
  ]
