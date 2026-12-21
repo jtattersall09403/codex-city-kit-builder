@@ -17,10 +17,10 @@ from shapely.geometry import shape
 
 ROOT = Path(__file__).parent
 INK = '493837'
-GOLD = 'dfa556'
-CREAM = 'e0c7a7'
+GOLD = 'bc914c'
+CREAM = 'd0b99a'
 DARK = '695449'
-BLUE = '395872'
+BLUE = '3a596a'
 LEAF = ['696e3a','404f36','838447','485d37','4d6945']
 STONE = 'aa9782'
 SEA = '2d5961'
@@ -139,8 +139,58 @@ def tower(x,y,z,h=12,wings=True,turn=0):
     if wings: rect(x,y,z+.86*h,.068*h,.066*h,.082*h,GOLD,.76)
 
 
-def house(key,row):
+def palace(row,plan):
+    p=shape(row['footprint'])
+    bulk(p,1.3,row['z'],STONE)
+    for i,layer in enumerate(plan['composition']['palace']['tiers']):
+        g,z,t=shape(layer['footprint']),layer['floor'],layer['top']
+        bulk(g,z,t,CREAM,.012)
+        rim=g.difference(g.buffer(-.38,join_style=2))
+        bulk(rim,t-.11,t+.8,CREAM)
+        bulk(rim,t+.48,t+.68,'764a48')
+        # Repeating slender recesses across the courtyard-facing fronts;
+        # do not create an occupied roof beyond its measured tier.
+        for poly in sh.get_parts(g):
+            pts=list(poly.exterior.coords)
+            for (x,y),(X,Y) in zip(pts,pts[1:]):
+                d=hypot(X-x,Y-y)
+                if d<5:continue
+                for j in range(max(1,int(d/3.4))):
+                    k=(j+.5)/max(1,int(d/3.4))
+                    px,py=x+(X-x)*k,y+(Y-y)*k
+                    rect(px,py,z+.55,.75,.75,min(2.2,t-z-.85),INK,.67)
+        # Place trees on the measured residual terrace and not under volumes.
+        if i<2:
+            upper=shape(plan['composition']['palace']['tiers'][i+1]['footprint'])
+            walk=g.difference(upper)
+            for x in np.arange(g.bounds[0]+.7,g.bounds[2],4.1):
+                for y in np.arange(g.bounds[1]+.8,g.bounds[3],4.1):
+                    if walk.covers(sh.Point(x,y).buffer(.65)) and rng.random()>.42:
+                        tree(x,y,t,2.7+rng.random()*1.1)
+    for pylon in plan['composition']['palace']['pylons']:
+        g=shape(pylon['footprint']); x,y=g.centroid.coords[0]
+        tower(x,y,pylon['floor'],pylon['top']-pylon['floor'])
+
+
+def house(key,row,plan):
+    if key=='ThornPalace':
+        palace(row,plan)
+        return
     p = shape(row['footprint'])
+    if key in plan['composition']['merchantTrial']['setbackRectangles']:
+        d=plan['composition']['merchantTrial']['setbackRectangles'][key]
+        lo,hi=(shape(d[k]) for k in ('lowerFootprint','upperFootprint'))
+        z,lt,ht=(d[k] for k in ('floor','lowerRoofCap','upperRoofCap'))
+        # Conservative trial rectangles; residual lot is a low provisional
+        # court. No extra roof/cap above the tested envelopes.
+        bulk(p,1.3,z,STONE)
+        bulk(lo,z,lt,CREAM)
+        bulk(hi,lt,ht,CREAM)
+        for g,h in ((lo,lt),(hi,ht)):
+            bulk(g.difference(g.buffer(-.28)),h-.48,h,DARK)
+            x,y=g.centroid.coords[0]
+            rect(x,g.bounds[1],h-2.3,.98,.5,1.51,INK,.8)
+        return
     a,b,c,d = p.bounds
     x,y = sh.maximum_inscribed_circle(p,tolerance=.15).coords[0]
     w,l = c-a,d-b
@@ -193,20 +243,27 @@ def house(key,row):
         cap = scale_plan(p,.962,.962,origin='centroid')
         bulk(cap,t,t+.3,DARK)
         bulk(cap.difference(cap.buffer(-.38,join_style=2)),t+.3,t+1,CREAM)
-        if key=='SaintRoris' or (style=='velothi' and r>2.6):
-            gold = key.startswith('SaintRorisReturn')
-            beacon(x,y,t+.3,max(1.45,.99*r), 3.4 if gold else 6.6,gold)
-        elif key=='ThornPalace':
-            tower(x,y,t+.27,18.15)
-            for i in range(6):
-                rect(x-5+i*2,y-6.5,t-3.24,.83,.72,2.9,INK,.55)
-            tree(x+4.7,y-.8,t+.28,4.4)
-            tree(x-4.7,y-.8,t+.28,4.4)
-        elif key in ('Riana','Vicecanons'):
-            tower(x,y,t+.25,11.8)
+        crowns=[v for v in plan['composition']['shrine']['crowns'] if v['host']==key]
+        if crowns:
+            for d in crowns:
+                cx,cy=d['centre']
+                beacon(cx,cy,t+.3,d['radius'],d['shaft'],d['cap']=='gold dome')
+        elif key=='Riana':
+            # Separate shrine, a lower carved arch under the palace skyline.
+            tower(x,y,t+.25,min(5.4,2.3*r),False)
+        elif key=='Vicecanons':
+            # Tested low envelope and retained upper setback: do not add a
+            # second tall tower in front of the palace.
+            pass
         elif key=='StoneMarket':
+            hall=shape(plan['composition']['waterfrontHall']['footprint'])
             for i in range(6):
-                rect(x,y,t+i*.49,r*(2-.18*i),r*1.7,.55,'574e43')
+                bulk(hall.buffer(-i*.27,join_style=2),t+i*.48,t+(i+1)*.48,'64594c')
+            # Broad lower arched portal is represented at the centre of the
+            # actual footprint; architectural carving belongs to Level 1.
+            hx,hy=hall.centroid.coords[0]
+            rect(hx,hy,t-.85,1.2,2.4,2.2,DARK)
+
         elif r>2:
             rect(x,y,t+.27,1.34*r,1.38*r,2.6,CREAM,.85)
             rect(x,y,t+2.82,1.2*r,1.25*r,.38,'7f4840')
@@ -230,7 +287,7 @@ def house(key,row):
                     rect(px,py,z+3.7,2.75,2.42,.54,rng.choice(['8e3a40','cb873f','8f433f']),.62)
 
 
-def trace(width,height,span,centre):
+def trace(width,height,span,centre,direction=(-.30,1.,-.73)):
     """Orthographic projection. Ray cast shadow and directional sky visibility."""
     scene = EmbreeScene()
     pts = np.array(faces,dtype='f')
@@ -239,7 +296,7 @@ def trace(width,height,span,centre):
         return (x/np.maximum(1.e-7,np.linalg.norm(x,axis=-1,keepdims=True))).astype('f')
     normals = unit(np.cross(pts[:,1]-pts[:,0],pts[:,2]-pts[:,0]))
     colours_rgb = np.array([list(bytes.fromhex(v)) for v in colours],dtype='f')
-    forward = unit(np.array([-.21,1.,-.77]))
+    forward = unit(np.array(direction))
     right = unit(np.cross(forward,[0,0,1]))
     up = np.cross(right,forward)
     sun = unit(np.array([-.67,-.49,.81]))
@@ -323,21 +380,47 @@ def build(plan):
         turned(x,y,2.56,[(0,.19),(14,.086)],DARK,7)
         face([(x,y,15.95),(x-2,y+6,5),(x-.31,y+.31,5)],CREAM)
         face([(x,y,14.5),(x+2,y-6,4),(x+.31,y-.31,4)],'a54f34')
-    # Proposed stilt annex and skiffs along the gate. Outside the inner
-    # parcel accounts. Verify bathymetry and mooring clearance separately.
-    rect(-9,-77.1,2.08,8.08,27.8,.32,'947052')
-    for j,y in enumerate((-86.5,-80.1,-73.7,-67.3)):
-        for u in (-11,-6):
-            for v in (-2.7,2.7): turned(u,y+v,0,[(0,.24),(3.29,.19)],DARK,7)
-        rect(-9,y,2.4,5.6,5.92,3,'aa8964')
-        rect(-9,y,5.38,6.42,6.29,2.19,'ae8650' if j%2 else '967652',.15)
-        rect(-8.6,y-2.99,2.4,1.19,.2,2.16,INK)
-        x = -2+.76*(j%2)
-        rim = [(x+u,y+v,.84) for u,v in [(0,-3.2),(1,-1.3),(.93,1.5),
-                                          (0,3.65),(-.93,1.5),(-1,-1.3)]]
+    # Four authored joined stilt units with continuous inner pedestrian deck.
+    annex=plan['waterfront']
+    deck=shape(annex['deck'])
+    bulk(deck,2.08,2.4,'947052')
+    for y in np.arange(deck.bounds[1]+.55,deck.bounds[3],2.7):
+        for x in (-12.5,-9.6,-5.1):
+            turned(x,y,0,[(0,.24),(2.25,.19)],DARK,7)
+    for j,d in enumerate(annex['dwellings'].values()):
+        g=shape(d['footprint'])
+        x,y=g.centroid.coords[0]
+        bulk(g,2.4,5.8,'a58b65')
+        bulk(g.buffer(.16),5.8,7.95,'a18a61' if j%2 else '8d7955',.81)
+        rect(g.bounds[0]-.03,y,2.4,.19,1.27,2.1,INK)
+        # The hull, mooring and real water depth are not yet assigned.
+        x=g.bounds[2]+2.3
+        rim=[(x+u,y+v,.84) for u,v in [(0,-3.2),(1,-1.3),(.93,1.5),(0,3.65),(-.93,1.5),(-1,-1.3)]]
         bridge([(x+.67*(u-x),y+.8*(v-y),0) for u,v,_ in rim],rim,'a97f4f')
         face(rim,DARK)
-        for a in (-1,1): rect(x,y+a,.84,1.82,.42,.16,'b78e5e')
+        for a in (-1,1):rect(x,y+a,.84,1.82,.42,.16,'b78e5e')
+    # A separate hilltop fort at the registered rise. Stepped bands indicate
+    # terrain volume only; use terrain/revision for the real sampled slopes.
+    fort=plan['composition']['fort']
+    pad=shape(fort['plateau'])
+    for i in range(7):
+        spread=14-2*i
+        terrain=pad.buffer(spread,join_style=1).intersection(shore)
+        bulk(terrain,1.78+1.19*i,1.78+1.19*(i+1),'78775a')
+    base=fort['datum']; f=shape(fort['footprint'])
+    bulk(pad,1.78+1.19*7,base,'898369')
+    wall=f.difference(f.buffer(-1.8)).difference(sh.box(-267,-37,-263,-33)).difference(sh.box(-227,-37,-223,-33))
+    bulk(wall,base,base+6.6,'aaa08d')
+    bulk(f.buffer(-1.8),base-.1,base,'777064')
+    for x in (-263,-227):
+        for y in (-53,-17):
+            rect(x,y,base,5.1,5.1,8.4,STONE)
+            rect(x,y,base+8.4,5.5,5.5,2.2,'875744',.18)
+    for x,y,w,l,h in [(-245,-21,27,8,7.4),(-245,-50,27,7,5.9),(-255,-35,8,12,5),(-235,-35,7,12,5)]:
+        rect(x,y,base,w,l,h,CREAM)
+        rect(x,y,base+h,w+.4,l+.4,2.1,'895544',.12)
+    route=sh.LineString(fort['tollRoad']).buffer(2.9)
+    bulk(route,1.78,1.99,'b69e81')
     for key,row in plan['spaces'].items():
         p = shape(row['footprint'])
         t = row.get('z',dict(Hearing=19.2,StepsWest=6.6,StepsEast=6.6,
@@ -355,7 +438,14 @@ def build(plan):
             for a in range(-10,37,7): rect(a,-94,0,1.75,6,t+.09,STONE)
             bulk(p,t-.47,t,'ae8a63')
         elif key!='ClaimsStair':
-            bulk(p,1.47,t,rng.choice(['ad9e8c','b49e86','b7ab97']))
+            # Indicate stepped shelves bordering the major ascent. These
+            # are diagrammatic surfaces, not a grade or navmesh acceptance.
+            if key in ('Petitioners','Votive','TempleWalk','PalaceReturn','UpperPass','CrownLane'):
+                for lo,hi,z in [( -300,-100,2.4),(-100,-90,4.0),(-90,-80,6.6),(-80,-70,10.8),(-70,-60,15),(-60,300,19.2)]:
+                    section=p.intersection(sh.box(-400,lo,400,hi))
+                    if section.area>1.e-5:bulk(section,1.47,z,'b3aa94')
+            else:
+                bulk(p,1.47,t,rng.choice(['ad9e8c','b49e86','b7ab97']))
     stair = plan['ClaimsStair']
     x,y,z=stair['start']
     front = y
@@ -373,7 +463,7 @@ def build(plan):
             turned(x+s*3.73,front,z+2.4,[(0,.31),(.56,.78),(.68,.81)],GOLD)
     rect(x,(front+stair['end'][1])/2,1.5,8,stair['end'][1]-front,z-1.5,STONE)
     for key,row in plan['plots'].items():
-        house(key,row)
+        house(key,row,plan)
     # Bonded cargo stacks and paired mooring piles break up the long
     # quay. This is a density diagram, with the lane width to be proven.
     for y in range(-88,-40,4):
@@ -397,9 +487,10 @@ def build(plan):
     turned(-102,-113,2.42,[(0,3.8),(.77,3.72)],CREAM,24)
     turned(-102,-113,3.19,[(0,3.1),(.04,3.1)],SEA,24)
     turned(-102,-113,3.23,[(0,.8),(2.3,.38),(2.58,1.4)],DARK)
-    rect(-67,-113,2.4,3,3,7.9,'554e40',.55)
+    stx,sty=plan['composition']['marketStele']['centre']
+    rect(stx,sty,2.4,3,3,7.9,'554e40',.55)
     for _ in range(12):
-        tree(-67+rng.uniform(-1,1),-113+rng.uniform(-1,1),2.42,rng.uniform(3,7))
+        tree(stx+rng.uniform(-1,1),sty+rng.uniform(-1,1),2.42,rng.uniform(3,7))
     for i in range(220):
         x,y=rng.uniform(-65,22),rng.uniform(-176,-104)
         if shore.contains(sh.Point(x,y)) and CITY.distance(sh.Point(x,y))>3:
@@ -422,6 +513,7 @@ def build(plan):
                            [(0,.21),(1.2,.89),(1.76,.6)],rng.choice(['9c3b52','833747','6d5c36']))
     for _ in range(2000):
         x,y = rng.uniform(-255,123),rng.uniform(-217,60)
+        if pad.buffer(19).contains(sh.Point(x,y)):continue
         if shore.contains(sh.Point(x,y)) and (x<-201 or y>-17 or
               (x<-104 and y>-120 and CITY.distance(sh.Point(x,y))>6)):
             tree(x,y,1.77,rng.uniform(2.4,8.1))
@@ -429,5 +521,7 @@ def build(plan):
 
 if __name__=='__main__':
     build(json.loads((ROOT/'district.json').read_text()))
-    image = trace(2700,1680,295,(-53,-89,9))
-    image.resize((1800,1120),Image.Resampling.LANCZOS).save(ROOT/'massing.png')
+    image = trace(2340,1460,270,(-53,-94,11),direction=(-.32,1.,-.79))
+    image.resize((1800,1123),Image.Resampling.LANCZOS).save(ROOT/'massing.png')
+    image = trace(1900,1188,396,(-104,-98,8),direction=(-.18,1.,-.8))
+    image.resize((1520,950),Image.Resampling.LANCZOS).save(ROOT/'regional.png')

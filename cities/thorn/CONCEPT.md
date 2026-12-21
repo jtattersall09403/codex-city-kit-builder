@@ -1,6 +1,6 @@
 # Thorn from the saltrice fields to the grain quay
 
-**Approved direction · 21 December 2026.** [The selected overview](concepts/overview.png) controls composition, massing, street grain, roof density and precinct hierarchy. [Merchants](concepts/merchants.png) controls the cistern bend. The later inlet image helps locate the dry southern road. Take only the detached hill fort and its approach from [the later overview](concepts/rain-inlet.png). Preserve the narrow, long market ascent framed by buildings in [the original market](concepts/market.png). Keep the subject visible in ordinary daylight.
+**Approved direction · 21 December 2026.** [The selected overview](https://raw.githubusercontent.com/jtattersall09403/codex-city-kit-builder/440bac5c54587fc5f20f8fdee63db099e572960f/cities/thorn/concepts/overview.png) controls composition, massing, street grain, roof density and precinct hierarchy. [Merchants](concepts/merchants.png) controls the cistern bend. The later inlet image helps locate the dry southern road. Take only the detached hill fort and its approach from [the later overview](concepts/rain-inlet.png). Preserve the narrow, long market ascent framed by buildings in [the original market](concepts/market.png). Keep the subject visible in ordinary daylight.
 
 ![Market materials in morning sun](concepts/day-market.png)
 
@@ -12,7 +12,7 @@ The owner approved relief changes. The [earthworks](terrain/revision/) and [bloc
 
 ![Selected overview](concepts/overview.png)
 
-Carry the eye from the low working waterfront through the pylon to the flowering stele. Keep the ascent offset behind it, between terraced ranges. The old tiled keep sits left, the Velothi precinct with one gold dome, small blue crowns and a pool to the right. Build the palace as a series of occupied terraces behind the stair. The water in the foreground crosses the surveyed southern road. Turn the stilt row onto the eastern flank at the bridge and retain the southern gate to the fields. Check this in the [larger plan](blocks/).
+Carry the eye from the low working waterfront through the pylon to the flowering stele. Keep the ascent offset behind it, between terraced ranges. The old tiled keep sits left, the Velothi precinct with one gold dome, small blue crowns and a pool to the right. Build the palace as a series of occupied terraces behind the stair. The water in the foreground crosses the surveyed southern road. Turn the stilt row onto the eastern flank at the bridge and retain the southern gate to the fields. Check this against the [replanned district, exact reference, measured ground plan and current massing](blocks/README.md). The former generated district interpretation is historical; the revised plan is a measured allocation requiring actual stock and room proof.
 
 ## Western hilltop and approach only
 

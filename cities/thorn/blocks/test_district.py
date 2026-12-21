@@ -21,7 +21,7 @@ class Plan(unittest.TestCase):
         self.assertLess(p['ThornPalace'].centroid.x,p['SaintRoris'].centroid.x)
         self.assertLess(p['MerchantHall'].centroid.x,self.space['Market'].centroid.x)
         self.assertTrue(self.space['Cistern'].covers(sh.Point(-102,-113).buffer(7)))
-        self.assertTrue(self.space['Market'].covers(sh.Point(-67,-113).buffer(3)))
+        self.assertTrue(self.space['Market'].covers(shape(self.d['composition']['marketStele']['footprint'])))
         self.assertTrue(p['Ulvarys'].difference(ISLAND).is_empty)
         self.assertTrue(COAST.covers(CITY))
         self.assertTrue(self.space['ClaimsStair'].covers(sh.box(-65.75,-100,-56.25,-60)))
@@ -38,6 +38,40 @@ class Plan(unittest.TestCase):
             self.assertTrue(COAST.disjoint(sh.box(72,pier.bounds[1],73,pier.bounds[3])))
         for key,g in self.plot.items():
             self.assertGreaterEqual(g.boundary.intersection(walk.boundary).length,5,key)
+
+    def test_composition(self):
+        c=self.d['composition']
+        self.assertEqual(c['reference']['gitBlob'],'09c9da059e08bb101722ef9d52effb0b3e96e0f4')
+        self.assertEqual((ROOT/'blueprint.json').read_bytes(),(ROOT/'district.json').read_bytes())
+        tiers=c['palace']['tiers']
+        self.assertEqual(len(tiers),3)
+        self.assertGreater(self.plot['ThornPalace'].area,450)
+        for low,high in zip(tiers,tiers[1:]):
+            self.assertTrue(shape(low['footprint']).covers(shape(high['footprint'])))
+            self.assertEqual(low['top'],high['floor'])
+        for tower,support in zip(c['palace']['pylons'],(tiers[0],tiers[-1])):
+            self.assertTrue(shape(support['footprint']).covers(shape(tower['footprint'])))
+            self.assertEqual(tower['floor'],support['top'])
+        self.assertEqual(sum(x['cap']=='gold dome' for x in c['shrine']['crowns']),1)
+        self.assertTrue(all(self.plot[x['host']].covers(shape(x['footprint'])) for x in c['shrine']['crowns']))
+        self.assertGreater(c['marketStele']['centre'][0],self.d['ClaimsStair']['start'][0])
+        self.assertGreater(c['marketStele']['clearTrial_m'],1.0)
+        self.assertEqual(len(c['merchantTrial']['retainedDisplacedUses']),9)
+        self.assertEqual(c['merchantTrial']['stairTarget'],[[-62.0,-98.5,2.575],[-60.0,-98.5,2.575]])
+        for key,row in c['merchantTrial']['setbackRectangles'].items():
+            low,high=shape(row['lowerFootprint']),shape(row['upperFootprint'])
+            self.assertTrue(self.plot[key].covers(low),key)
+            self.assertTrue(low.covers(high),key)
+            self.assertLess(row['floor'],row['lowerRoofCap'])
+            self.assertLess(row['lowerRoofCap'],row['upperRoofCap'])
+            self.assertGreaterEqual(row['minLowerViewClearance_m'],.15)
+
+        self.assertTrue(self.plot['StoneMarket'].covers(shape(c['waterfrontHall']['footprint'])))
+        w=self.d['waterfront']
+        self.assertTrue(shape(w['deck']).touches(shape(self.d['spaces']['Bridge']['footprint'])))
+        self.assertEqual(len(w['dwellings']),4)
+        self.assertEqual(sum(w['area_m2'][key] for key in ('houses','public')),w['area_m2']['deck'])
+        self.assertEqual({row['role'] for row in self.d['plots'].values()}-{'GatePier'},__import__('district').IDS)
 
     def test_fields_and_fort(self):
         fields=json.loads((ROOT.parent/'fields/network.json').read_text())

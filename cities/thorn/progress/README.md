@@ -6,15 +6,15 @@
 **Earlier design: 3/22 subjects reached 90% or above in recorded reviews.**
 The current count uses measured and visually reviewed evidence for the approved redesign. The earlier scores remain visible for reference and can guide reassessment.
 
-**2026-12-21 13:58 UTC** · Isolated mid gable and plinth repair preserves near mesh, and paving patches now follow measured joints. Fresh widened test passes actual rays and routes. Combined export and corrected blueprint in progress.
+**2026-12-21 14:10 UTC** · Corrected the district and blueprint to the exact owner-selected 440bac5 overview, expanded the palace and waterfront, retained separate hill fort and all named uses; exact widened sample and revised protected contacts pass. Grid-six scoped pack passes readback with unchanged lights and geometry. Skyline, actual terrain joins, nine displaced uses and other cultural/indoor families remain open.
 
-![Latest workshop render](../research/Physical/merchant/landing/widened-trial.jpg)
+![Latest workshop render](../research/Physical/merchant/wide/street.jpg)
 
 **Next checks**
 
-- L1-01 · Replan the district against the exact owner-selected overview at 440bac5. Widen the market eye zone and build the retained uses and actual terrain connection. Correct rear mid gables/footings and trial weathered paving. Repeat the walking, geometry, lighting and twelve-cell checks; the skyline, other cultural and indoor families remain.
+- L1-01 · Build actual occupied palace podium and two pylon bearings, shrine crowns and return roofs from the exact overview-based measured allocation. Connect stepped merchant landing to actual graded terrain and build the four conservative setback volumes, retaining 9 displaced uses. Verify current target bands, contact, occupied routes, paired native twelve-cell, near/mid/far and export checks. Repair the shallow relief, awning/link join, dry rill and water outlets. Other cultural, indoor and landscape families remain.
 
-[REPAIRS.md](../research/Physical/merchant/landing/REPAIRS.md) · [lod-repair.json](../research/Physical/merchant/landing/lod-repair.json) · [flags-bond.json](../research/Physical/merchant/landing/flags-bond.json) · [widened-trial.json](../research/Physical/merchant/landing/widened-trial.json) · [widened-trial.jpg](../research/Physical/merchant/landing/widened-trial.jpg)
+[Blocks](../blocks/README.md) · [district.json](../blocks/district.json) · [development-study.txt](../blocks/development-study.txt) · [development-input.png](../blocks/development-input.png) · [district.png](../blocks/district.png) · [massing.png](../blocks/massing.png) · [review.md](../research/Physical/merchant/wide/review.md) · [revised-plan.json](../research/Physical/merchant/wide/revised-plan.json) · [packed-grid6.json](../research/Physical/merchant/wide/packed-grid6.json) · [attachments.json](../research/Physical/merchant/wide/attachments.json) · [street.jpg](../research/Physical/merchant/wide/street.jpg)
 
 ![0 of 22 subjects at 90%](track.svg)
 
@@ -26,7 +26,7 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 
 | Subject | Revised | Earlier |
 |:---|:---|:---|
-| [L1-01 · Cultural references and scale](../research/Physical/merchant/landing/REPAIRS.md) | Study | [90%](../research/Physical/L1-01/) |
+| [L1-01 · Cultural references and scale](../blocks/README.md) | Study | [90%](../research/Physical/L1-01/) |
 | L1-02 · Profiles, joints and wear | Pending | [90%](../research/Physical/L1-02/) |
 | L1-03 · Finishes, markings and vegetation | Pending | [90%](../research/Physical/L1-03/) |
 | L1-04 · Export and collision | Pending | — |
@@ -62,6 +62,12 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 ## Review trail
 
 [All snapshots](history.jsonl) · [Recording a run](guide.md) · [Previous design](baseline.json)
+
+**2026-12-21 14:10 UTC** · 0/22 at target
+
+Corrected the district and blueprint to the exact owner-selected 440bac5 overview, expanded the palace and waterfront, retained separate hill fort and all named uses; exact widened sample and revised protected contacts pass. Grid-six scoped pack passes readback with unchanged lights and geometry. Skyline, actual terrain joins, nine displaced uses and other cultural/indoor families remain open.
+
+[Blocks](../blocks/README.md) · [district.json](../blocks/district.json) · [development-study.txt](../blocks/development-study.txt) · [development-input.png](../blocks/development-input.png) · [district.png](../blocks/district.png) · [massing.png](../blocks/massing.png) · [review.md](../research/Physical/merchant/wide/review.md) · [revised-plan.json](../research/Physical/merchant/wide/revised-plan.json) · [packed-grid6.json](../research/Physical/merchant/wide/packed-grid6.json) · [attachments.json](../research/Physical/merchant/wide/attachments.json) · [street.jpg](../research/Physical/merchant/wide/street.jpg)
 
 **2026-12-21 13:58 UTC** · 0/22 at target
 

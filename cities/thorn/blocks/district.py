@@ -5,12 +5,20 @@ import shapely as sh
 from shapely.geometry import shape, mapping
 from shapely import Polygon, LineString, box, Point, unary_union
 ROOT=Path(__file__).parent
+# Owner's exact selected composition. The inlet study controls only the dry
+# southern approach and rain-inlet only the detached hill fort.
+OVERVIEW_BLOB='09c9da059e08bb101722ef9d52effb0b3e96e0f4'
+OVERVIEW_SHA256='bd4af5a04994cadda92fc991abfbcf04f7515ff9fadc53df4ace2af876db5f39'
+SOURCE_COMMIT='440bac5c54587fc5f20f8fdee63db099e572960f'
+# Stable identities inherited from the authority table. blueprint.json now
+# mirrors the current district instead of constraining a new plan to old lots.
+IDS = frozenset(('SaintRoris OldKeep Nine Ulvarys StoneMarket TwoLanterns TollClerk ThornPalace ResinShop Canal04 Canal11 Canal01 Canal02 Canal25 Canal03 HideStore Canal08 Canal05 Canal24 MerchantHall Canal12 Canal13 DockTavern GuildGranary Canal06 Canal07 Canal14 Vicecanons Canal19 Canal09 Cardruhn WestForge Canal15 Canal16 Canal17 Canal18 Canal23 Votives ConclaveOne Canal20 Riana Canal21 Canal10 Canal22 Canal26 TearFactors Canal27 Canal28').split())
 COAST=shape(json.loads((ROOT.parent/'terrain/coast.json').read_text())['land'])
 GATES={'West':(-162,-59.758620689655174),'Coldbrine':(-73.17143,-154.79857),'Quay':(-13,-94)}
 HIST=(-181,-92)
-CITY=Polygon([(-162,-55),(-142,-49),(-83,-46),(-56,-33),(-41,-22),(-15,-20),
-  (-13,-58),(-13,-101),(-26,-123),(-47,-138),(-61,-147),(-69,-154.79857),
-  (-91,-154.79857),(-100,-145),(-106,-137),(-125,-129),(-128,-117),
+CITY=Polygon([(-162,-55),(-142,-49),(-116,-43),(-99,-43),(-83,-40),(-56,-30),(-41,-22),(-15,-20),
+  (-13,-58),(-13,-101),(-24,-128),(-40,-141),(-61,-147),(-69,-154.79857),
+  (-91,-154.79857),(-100,-145),(-111,-137),(-125,-129),(-132,-117),
   (-151,-108),(-163,-94),(-168,-76),(-162,-65)])
 ISLAND=Polygon([(37,-103),(37,-35),(43,-30),(56,-32),(60,-43),(60,-98),(54,-106),(42,-106)])
 BRIDGE=box(-13,-97,37,-91)
@@ -60,24 +68,24 @@ def ground():
     way('RushWalk',3.8,[(-100,-118),(-93,-130),(-83,-141),(-73,-143),(-63,-139),(-57,-137)],'reed mats and tally')
     way('MillAlley',3.6,[(-73,-119),(-77,-133),(-79,-142)],'broken millstone')
     way('DockLane',4,[(-22,-100),(-25,-110),(-33,-118),(-48,-126),(-52,-127)],'stilt lane and net hooks','timber')
-    way('DryingLane',3.6,[(-40,-107),(-35,-118)],'tray shed')
+    way('DryingLane',4.6,[(-40,-107),(-37,-113),(-35,-118)],'tray shed')
     lay('Arrival','Boatman and wagons','timber','ferry bench and fare mark',box(37,-98,60,-90))
     way('ShipQuay',5.6,[(56,-95),(56,-41),(52,-36),(44,-36)],'ship rails and tied lines','timber')
     way('HideYard',4.4,[(55,-72),(43,-72),(43,-94)],'tanning rack and drip grating','timber')
-    way('WestPost',3.6,[(-131,-62),(-131,-42)],'inlet stair')
-    way('UpperPass',3.8,[(-91,-56),(-89,-37)],'terrace ascent')
-    way('PalaceReturn',3.6,[(-71,-56),(-71,-31)],'retaining stair')
+    way('WestPost',3.6,[(-131,-62),(-131,-36)],'inlet stair')
+    way('UpperPass',3.8,[(-91,-56),(-89,-32)],'terrace ascent')
+    way('PalaceReturn',3.6,[(-78,-56),(-78,-38),(-70,-27)],'retaining stair')
     way('CrownLane',4,[(-40,-40),(-39,-16)],'observatory walk')
     way('EastWalk',4,[(-23,-60),(-11,-59)],'shrine overlook')
     way('LowerRim',4,[(-27,-93),(-11,-81)],'dock inspection')
     way('PuntLane',4,[(56,-54),(33,-54)],'boatmen lift')
     way('YardCut',3.6,[(51,-70),(33,-70)],'wash stones')
     way('SaltSteps',3.6,[(-151,-79),(-173,-83)],'watch steps')
-    way('WagonRest',3.8,[(-138,-96),(-146,-116)],'harness rings')
-    way('OldMill',3.5,[(-120,-111),(-120,-140)],'mill leat')
-    way('LowerPass',3.8,[(-92,-129),(-102,-148)],'lower gate steps')
+    way('WagonRest',3.8,[(-138,-96),(-148,-121)],'harness rings')
+    way('OldMill',3.5,[(-120,-111),(-120,-145)],'mill leat')
+    way('LowerPass',3.8,[(-92,-129),(-103,-155)],'lower gate steps')
     way('ReedEnd',3.8,[(-81,-141),(-85,-163)],'field arch')
-    way('DockSteps',3.6,[(-36,-116),(-25,-129)],'net mending')
+    way('DockSteps',3.6,[(-36,-116),(-25,-138)],'net mending')
     way('Dyers',4,[(-48,-110),(-34,-107)],'dye trough')
     # Extend the ship edge to the bank, keeping the counting house on the inland side.
     u,p,f,g=spaces['ShipQuay']
@@ -104,14 +112,14 @@ def ground():
 # Index only selects a geometry. The asserted anchor protects against block reorder.
 LOTS=[
 ('SaintRoris','velothi',10,9),('OldKeep','imperial',5,10),('Nine','imperial',6,8),
-('Ulvarys','tile',2.4,7),('StoneMarket','civic',2.4,7),('TwoLanterns','tile',2.4,7),
+('Ulvarys','tile',2.4,7),('MerchantHall','tile',4.0148,8),('TwoLanterns','tile',2.4,7),
 ('TollClerk','imperial',3,6),('ThornPalace','civic',19.2,10),('ResinShop','velothi',5,6),
 ('Canal04','dres',7,8),('Canal11','civic',10.8,7),('Canal01','timber',3,5),('Canal02','dres',4,7),
 ('Canal25','dres',7,8),('Canal03','dres',3,7),('HideStore','timber',2.4,5),
 ('Canal08','dres',2.4,6),('Canal05','timber',2.4,5),('Canal24','timber',2.4,6),
-('MerchantHall','tile',2.4,7),('Canal12','civic',15,8),('Canal13','dres',10.8,8),
+('Canal14','reed',2.4,5),('Canal12','civic',15,8),('Canal13','dres',10.8,8),
 ('DockTavern','timber',2.4,7),('GuildGranary','dres',2.4,8),('Canal06','timber',4,5),
-('Canal07','imperial',4,7),('Canal14','reed',2.4,4),('Vicecanons','civic',19.2,7),
+('Canal07','imperial',4,7),('StoneMarket','civic',2.4,9),('Vicecanons','civic',19.2,7),
 ('Canal19','dres',6.6,7),('Canal09','tile',2.4,6),('Cardruhn','dres',2.4,7),
 ('WestForge','imperial',3,5),('Canal15','reed',2.4,4),('Canal16','reed',2.4,5),
 ('Canal17','reed',2.4,4),('Canal18','reed',2.4,4),('Canal23','timber',2.4,6),
@@ -141,8 +149,7 @@ def review():
     assert public_walk.geom_type=='Polygon' and all(public_walk.intersects(s[-1]) for s in spaces.values())
     assert COAST.covers(CITY.union(ISLAND)) and all(public.covers(Point(xy)) for xy in GATES.values())
     assert COAST.covers(Point(HIST).buffer(7))
-    required=set(json.loads((ROOT/'blueprint.json').read_text())['plots'])
-    assert required <= plots.keys()
+    assert {r['role'] for k,r in plots.items() if k!='GatePier'} == IDS
     for key,row in plots.items():
         q=shape(row['footprint'])
         row['frontage']=round(q.boundary.intersection(public.boundary).length,2)
@@ -155,12 +162,124 @@ def review():
     assert total.symmetric_difference(union).area<1e-5 and abs(sum(a.area for a in all_parts)-union.area)<1e-5
     assert spaces['Market'][-1].covers(box(-57,-104,-53,-102))
     areas=dict(assessed=total.area,city=CITY.area,plots=sum(p.area for p in parts),wall=wall.area,public=public.area)
+    annex=waterfront()
+    proposal=composition(plots,spaces)
     return dict(frame='Local metres EN. Heights are proposed datums above water.',
+        design='Owner overview 440bac5c54587fc5f20f8fdee63db099e572960f; working measured composition, awaiting built verification.',
+        composition=proposal, waterfront=annex,
         area_m2={k:round(v,5) for k,v in areas.items()}, Hist=HIST,
         CardruhnStall=dict(host='Market',reserve=mapping(box(-57,-104,-53,-102))),
         plots=plots,spaces={k:dict(use=u,paving=p,focus=f,z={'Hearing':19.2,'CourtWest':15,'CourtEast':15,'StepsEast':6.6,'StepsWest':6.6,'ShrineCourt':9,'RecordLane':16}.get(k,2.4),footprint=mapping(g)) for k,(u,p,f,g) in spaces.items()},gates=GATES,wall=mapping(wall),
         outer_reserves={k:mapping(g) for k,g in [('QuestBerth',box(60,-48,73,-44)),('PublicBerth',box(60,-97,73,-91))]},
         ClaimsStair=dict(start=[-61,-100,2.4],end=[-61,-60,19.2],width=8,risers_per_flight=24,flight_start_north=[-98.5,-89.1,-79.7,-70.3],rise=.175,going=.325))
 
+def waterfront():
+    """Working reed row at the surveyed east bank; existing household annexes.
+    Their ground plots retain service/storage, no additional ownership inferred.
+    This is a separate horizontal account because it stands off the city wall.
+    """
+    deck=box(-13,-91,-4.5,-61)
+    dwellings={}
+    for i,key in enumerate(('Canal17','Canal18','Canal23','Canal16')):
+        g=box(-10.4,-90.2+6.5*i,-5.,-90.2+6.5*(i+1))
+        dwellings[key]=dict(footprint=mapping(g),role=key,use='Reed dwelling annex; retain original household custody',z=2.4,height=4.4)
+    houses=unary_union([shape(r['footprint']) for r in dwellings.values()])
+    walk=deck.difference(houses)
+    assert CITY.intersection(deck).area==0 and ISLAND.intersection(deck).area==0
+    assert BRIDGE.touches(deck) and walk.touches(BRIDGE)
+    assert box(-13,-91,-10.4,-61).within(walk)
+    assert abs(deck.area-houses.area-walk.area)<1e-7 and walk.buffer(-1.2).geom_type=='Polygon'
+    for k,v in dwellings.items(): assert deck.covers(shape(v['footprint'])) and COAST.intersection(shape(v['footprint'])).area>0,k
+    return dict(scope='Annex envelope and walk only; pile lengths, ownership and boat access require fitted model and game checks.',
+                deck=mapping(deck),walk=mapping(walk),area_m2=dict(deck=deck.area,houses=houses.area,public=walk.area),
+                joins='Four contiguous bays and a minimum 2.6m inner walk from the north edge of the bridge; outer landing positions pending.',
+                dwellings=dwellings)
+
+
+def composition(plots,spaces):
+    """The approved skyline and functional land commitments in measured plans.
+    Upper envelopes are proposed masses, not finished interiors.
+    """
+    import hashlib
+    from shapely.affinity import rotate
+    from shapely.ops import polylabel
+    assert hashlib.sha256((ROOT.parent/'concepts/overview.png').read_bytes()).hexdigest()==OVERVIEW_SHA256
+    p={k:shape(r['footprint']) for k,r in plots.items()}
+    c=p['ThornPalace']
+    low=c
+    mid=c.buffer(-1.25,join_style=2).intersection(box(-300,-300,300,-33.0))
+    high=mid.buffer(-1.25,join_style=2).intersection(box(-300,-48.5,300,-35.6))
+    assert low.covers(mid) and mid.covers(high) and high.area>65
+    tiers=[dict(name='Occupied podium',floor=19.2,top=22.6,footprint=mapping(low),use='Palace arrival, reception and offices; hearing remains public on lower apron.'),
+           dict(name='Terrace gallery',floor=22.6,top=26.2,footprint=mapping(mid),use='Occupied upper range; stairs and recessed courtyard.'),
+           dict(name='Upper apartments',floor=26.2,top=29.4,footprint=mapping(high),use='Private rooms and raised roof court; room and stair check pending.')]
+    front=box(-70.3,-52,-61.7,-46.3)
+    rear=box(-64.2,-44.1,-57.0,-39.3)
+    assert low.covers(front) and high.covers(rear)
+    towers=[dict(name='South pylon',footprint=mapping(front),floor=22.6,top=37.9,view_target=[-66,-52,31.0]),
+            dict(name='Upper pylon',footprint=mapping(rear),floor=29.4,top=42.1)]
+    crowns=[]
+    for key,gold,r,h in [('SaintRoris',True,3.9,4.8),('SaintRorisReturn1',False,3.3,9.1),
+                         ('ConclaveOne',False,2.0,6.0),('Votives',False,2.0,5.7)]:
+        pin=polylabel(p[key],tolerance=.04)
+        r=min(r,pin.distance(p[key].boundary)-.15)
+        assert r>1.2
+        g=pin.buffer(r)
+        assert p[key].covers(g)
+        crowns.append(dict(host=key,cap='gold dome' if gold else 'blue crown',centre=list(pin.coords[0]),radius=r,
+                            floor=plots[key]['z']+plots[key]['height'],shaft=h,footprint=mapping(g)))
+    # The lower carved hall occupies a viable rectangle on the ground-facing
+    # lower southeast frontage. The real water remains east of the wall.
+    hall=rotate(box(-40.19448-5.3,-131.28382-2.9,-40.19448+5.3,-131.28382+2.9),45)
+    assert p['StoneMarket'].covers(hall) and hall.distance(p['StoneMarket'].boundary)>1.9
+    # Latest physical street experiment. Keep its measured coordinates and
+    # explicitly re-account for intersections with the re-parcelled city.
+    evidence=ROOT.parent/'research/Physical/merchant/landing/widen.json'
+    trial=json.loads(evidence.read_text())
+    mask=shape(trial['planMass'])
+    assert CITY.covers(mask)
+    overlaps=lambda ds:{k:round(mask.intersection(g).area,4) for k,g in ds.items() if mask.intersection(g).area>1e-4}
+    hard={k:spaces[k][-1] for k in ('ClaimsStair','FortRoad','Coldbrine','NineCourt','NineWay')}
+    hard.update(wall=shape(CITY.difference(CITY.buffer(-2.15,join_style=2)).__geo_interface__),cardruhn=box(-57,-104,-53,-102))
+    assert all(mask.intersection(g).area<1e-6 for g in hard.values())
+    stele=Point(-57.5,-117.5).buffer(2.65)
+    assert spaces['Market'][-1].covers(stele) and stele.distance(mask)>1.0 and not stele.intersects(box(-57,-104,-53,-102))
+    setback_caps={'Canal26':(4.0148442,7.0148442,10.0148442),'Canal27':(10.8,13.8,16.8),
+                  'Canal11':(10.8,13.8,17.8),'Vicecanons':(19.2,22.2,26.2)}
+    setbacks={}
+    for key,(floor,lower,upper) in setback_caps.items():
+        saved=trial['setbacks'][key]
+        a,b=(box(*saved[k]['bounds']) for k in ('lowerRectangle','upperRectangle'))
+        assert p[key].covers(a) and a.covers(b)
+        setbacks[key]=dict(floor=floor,lowerRoofCap=lower,upperRoofCap=upper,
+            lowerFootprint=mapping(a),upperFootprint=mapping(b),
+            lowerArea_m2=saved['lowerArea_m2'],upperArea_m2=saved['upperArea_m2'],
+            minLowerViewClearance_m=saved['towerLower']['minGap_m'],
+            minUpperViewClearance_m=saved['towerUpper']['minGap_m'],
+            additionalEnvelopeAllowance_m=saved['additionalEnvelopeAllowance_m'],
+            horizontalAllowance_m=saved['horizontalAllowance_m'])
+    return dict(reference=dict(path='concepts/overview.png',commit=SOURCE_COMMIT,gitBlob=OVERVIEW_BLOB,sha256=OVERVIEW_SHA256),
+                marketStele=dict(centre=[-57.5,-117.5],radius=2.65,footprint=mapping(stele),
+                    clearTrial_m=round(stele.distance(mask),4),use='Planted stone marker, in view of the offset ascent. Preserve Cardruhn and the demonstration.'),
+                palace=dict(tiers=tiers,pylons=towers,roofTail='Low screened garden/tail on the podium, no inaccessible decorative upper mass.'),
+                shrine=dict(crowns=crowns,precinct='ShrineCourt ceremonial pool, high eastern blue and gold silhouettes'),
+                waterfrontHall=dict(host='StoneMarket',footprint=mapping(hall),axis_deg=45,external_m=[10.6,5.8],
+                    ground='Inside the broadened southeast front; dry southern route preserved, connected via DockLane, Coldbrine and WaterGate.'),
+                merchantTrial=dict(scope='Actual tested sample reservation, not a resolved installed parcel or change to the measured court.',
+                    evidence='research/Physical/merchant/landing/widen.json',eye=trial['eye'],selected=trial['selected'],
+                    footprint=mapping(mask),intersectedPlots=overlaps(p),intersectedSpaces=overlaps({k:s[-1] for k,s in spaces.items()}),
+                    retainedDisplacedUses=list(trial['uses']),stairTarget=trial['views']['stair']['targetWorldXYZ'],
+                    targetPylon=[-66,-52,31],setbackRectangles=setbacks,next='Resolve actual sample allocation and setbacks against this changed plan. Keep all nine uses, actual measured walking and shared 1.15m eye interval.'),
+                fort=dict(centre=[-245,-35],plateau=mapping(box(-267,-57,-223,-13)),datum=10.286,
+                          footprint=mapping(box(-265,-55,-225,-15)),west=[-265,-35],east=[-225,-35],
+                          tollRoad=[[-225,-35],[-220,-35],[-209,-46],[-176,-53],list(GATES['West'])],
+                          access='Retain separately measured toll road, east postern to jetty and distinct garrison/law.'),
+                constraints=['Retain surveyed coast, south gate and Coldbrine, connected fields, separate hill fort, old west keep, existing households and roles.',
+                             'Actual stairs remain at east -61; primary aerial angle places them behind and offset from flowering market stele.',
+                             'Use daylight and muted costly surfaces, no inferred heraldry.'])
+
+
 if __name__=='__main__':
-    (ROOT/'district.json').write_text(json.dumps(review(),indent=1)+'\n')
+    report=json.dumps(review(),indent=1)+'\n'
+    (ROOT/'district.json').write_text(report)
+    (ROOT/'blueprint.json').write_text(report)

@@ -1,0 +1,633 @@
+{
+ "scope": "Gate failure, not a packed export",
+ "error": "Packing gate failed. See Review/pack.json",
+ "hashes": {
+  "city.json": "29a17c3f7286ca68f028cee9fbcb7c2b52c91982e3ab2ab700235e13dd094896",
+  "city0.bin": "31231547a80ce9e4723587e79220b9d03969fc341e5b428796a550d7399db4d4",
+  "city1.bin": "610eb5e967521af09dcb7a886f2967c9cabb003b6cbcb2a7a6e4821a05982646"
+ },
+ "plan": {
+  "policy": {
+   "limit": 2000,
+   "span": 10,
+   "member": 40000,
+   "dense": 6000,
+   "total": 150000,
+   "separate": [
+    "CourtEntry",
+    "Landing",
+    "TilePass"
+   ],
+   "view": {
+    "shapes": [
+     0.05,
+     10
+    ],
+    "triangles": [
+     0.1,
+     20000
+    ],
+    "floor": 0.5
+   },
+   "lights": {
+    "socket": "light",
+    "roles": {
+     "TilePass": "light",
+     "CourtEntry": "light",
+     "Landing": "brazier",
+     "TmDresLight": null,
+     "TmPalaceLight": null
+    },
+    "pieces": "(Lamp|Lantern|Torch|Brazier|Light)$",
+    "radius": 512,
+    "floor": 256,
+    "limit": 4,
+    "shadows": 4,
+    "cut": [
+     2,
+     3,
+     4
+    ],
+    "midCut": [
+     2,
+     3,
+     4
+    ]
+   },
+   "lod": {
+    "levels": [
+     4,
+     8
+    ],
+    "blockTriangles": [
+     9327,
+     14263
+    ],
+    "smallUnits": 512,
+    "massing": [
+     [
+      [
+       16,
+       4
+      ],
+      [
+       12,
+       3
+      ],
+      [
+       8,
+       3
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     [
+      [
+       12,
+       3
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    ]
+   },
+   "near": {
+    "pieceTriangles": 8000
+   },
+   "tolerance": 0.05
+  },
+  "anchor": [
+   0.0,
+   0.0
+  ],
+  "modular": {
+   "references": 86,
+   "nearTriangles": 568664,
+   "nearShapes": 655,
+   "distantTriangles": 75896,
+   "distantShapes": 617
+  },
+  "packed": {
+   "references": 47,
+   "nearTriangles": 568664,
+   "nearShapes": 368,
+   "distantTriangles": 75896,
+   "distantShapes": 339
+  },
+  "groups": {
+   "merged": 16,
+   "members": 55,
+   "largest": 8,
+   "sharedMeshes": 13,
+   "repeatedPlacements": 3,
+   "addedStoredTriangles": 175308,
+   "split": {
+    "lights": 1
+   }
+  },
+  "independent": {
+   "Leaf": 2,
+   "Landing": 2,
+   "TilePass": 1,
+   "CourtEntry": 1
+  },
+  "doors": 2,
+  "sockets": {
+   "light": 37,
+   "left": 34,
+   "right": 34,
+   "ridge": 11,
+   "wall": 8,
+   "load": 5,
+   "brazier": 4,
+   "counter": 3,
+   "rear-drain": 3,
+   "back-floor-0": 3,
+   "back-floor-1": 3,
+   "rear-bearing": 3,
+   "shop-landing": 3,
+   "entry": 2,
+   "exit": 2,
+   "water-out": 2,
+   "seat": 2,
+   "seat-access": 2,
+   "foot": 2,
+   "head": 2,
+   "bearing": 2,
+   "rill-head": 1,
+   "rill-outlet": 1,
+   "water-level": 1,
+   "stair-head": 1,
+   "stair-foot": 1,
+   "passage": 1
+  },
+  "cameras": {
+   "count": 6,
+   "order": "[median, 95th, most] of [triangles, shapes]",
+   "modular": [
+    [
+     451804.0,
+     533240.75,
+     536936.0
+    ],
+    [
+     492.0,
+     616.25,
+     633.0
+    ]
+   ],
+   "unrepaired": [
+    [
+     465019.0,
+     541570.0,
+     541570.0
+    ],
+    [
+     296.0,
+     344.25,
+     346.0
+    ]
+   ],
+   "packed": [
+    [
+     465019.0,
+     541570.0,
+     541570.0
+    ],
+    [
+     296.0,
+     344.25,
+     346.0
+    ]
+   ],
+   "fewerShapes": 5,
+   "moreShapes": 0,
+   "moreTriangles": 5,
+   "worse": 0,
+   "worst": [],
+   "scope": "4:3 frustum on axis-aligned boxes, near stock in the 5x5 cells round the eye and distant stock beyond. No occlusion, fade, terrain, actors, shadows or timing."
+  },
+  "lights": {
+   "limit": 4,
+   "planningShapesOver": 12,
+   "uncutShapesOver": 9,
+   "modularShapesOver": 0,
+   "packedShapesOver": 0,
+   "most": [
+    8,
+    6,
+    0,
+    0
+   ],
+   "order": "[uniform planning radius, proposed radii before cuts, proposed radii on modular shapes with cuts, on packed shapes]",
+   "cuts": {
+    "Runoff": {
+     "setts": 2,
+     "patina": 2,
+     "basalt": 2,
+     "wet": 2,
+     "earth": 2,
+     "wash": 2,
+     "flags": 3,
+     "oldstone": 2,
+     "freestone": 2
+    }
+   },
+   "cutShapes": 28,
+   "shortened": 5,
+   "atFloor": 0,
+   "shadowCasters": 12,
+   "count": 12,
+   "radiusUnits": 512,
+   "shadowCap": 4,
+   "crowded": 0,
+   "midCuts": {
+    "Runoff": {
+     "setts": 2,
+     "patina": 2,
+     "basalt": 2,
+     "wet": 2,
+     "earth": 2,
+     "wash": 2
+    }
+   },
+   "midShapesOver": 1,
+   "midCutShapes": 16
+  },
+  "objectLod": {
+   "candidates": 27,
+   "levels": [
+    {
+     "level": 4,
+     "budget": 9327,
+     "fits": true,
+     "worst": 839,
+     "massing": [
+      [
+       16,
+       4,
+       16
+      ]
+     ],
+     "choice": {
+      "CourtEntry": [
+       16,
+       4
+      ],
+      "Factor": [
+       16,
+       4
+      ],
+      "FactorBack1": [
+       16,
+       4
+      ],
+      "FactorBack2": [
+       16,
+       4
+      ],
+      "FactorBack3": [
+       16,
+       4
+      ],
+      "FactorLanding": [
+       16,
+       4
+      ],
+      "FactorLink": [
+       16,
+       4
+      ],
+      "Flight": [
+       16,
+       4
+      ],
+      "Landing": [
+       16,
+       4
+      ],
+      "MerchantParty": [
+       16,
+       4
+      ],
+      "Runoff": [
+       16,
+       4
+      ],
+      "ThroughFlags": [
+       16,
+       4
+      ],
+      "TilePass": [
+       16,
+       4
+      ],
+      "TmFold3Run": [
+       16,
+       4
+      ],
+      "TmFold3Stop": [
+       16,
+       4
+      ],
+      "TmPetitionGable": [
+       16,
+       4
+      ]
+     },
+     "blocks": {
+      "-1,-1": 112,
+      "-1,0": 189,
+      "0,-1": 276,
+      "0,0": 839
+     }
+    },
+    {
+     "level": 8,
+     "budget": 14263,
+     "fits": true,
+     "worst": 801,
+     "massing": [
+      [
+       12,
+       3,
+       16
+      ]
+     ],
+     "choice": {
+      "CourtEntry": [
+       12,
+       3
+      ],
+      "Factor": [
+       12,
+       3
+      ],
+      "FactorBack1": [
+       12,
+       3
+      ],
+      "FactorBack2": [
+       12,
+       3
+      ],
+      "FactorBack3": [
+       12,
+       3
+      ],
+      "FactorLanding": [
+       12,
+       3
+      ],
+      "FactorLink": [
+       12,
+       3
+      ],
+      "Flight": [
+       12,
+       3
+      ],
+      "Landing": [
+       12,
+       3
+      ],
+      "MerchantParty": [
+       12,
+       3
+      ],
+      "Runoff": [
+       12,
+       3
+      ],
+      "ThroughFlags": [
+       12,
+       3
+      ],
+      "TilePass": [
+       12,
+       3
+      ],
+      "TmFold3Run": [
+       12,
+       3
+      ],
+      "TmFold3Stop": [
+       12,
+       3
+      ],
+      "TmPetitionGable": [
+       12,
+       3
+      ]
+     },
+     "blocks": {
+      "-1,-1": 112,
+      "-1,0": 189,
+      "0,-1": 245,
+      "0,0": 801
+     }
+    }
+   ],
+   "scope": "k-DOP massing of every static over smallUnits in the frame of its packed model, staged as <model>_lod_0.nif (LOD4) and _lod_1.nif (LOD8). Block totals by placement position."
+  },
+  "collision": {
+   "boxes": 1115,
+   "triangles": 13380,
+   "mostInOneMesh": 84,
+   "note": "Oriented boxes only. No triangle collision is written."
+  },
+  "texturePairs": {
+   "cells": 4,
+   "most": 23,
+   "perCell": [
+    {
+     "cell": [
+      0,
+      0
+     ],
+     "near": 23,
+     "distant": 23,
+     "distantOnly": []
+    },
+    {
+     "cell": [
+      0,
+      -1
+     ],
+     "near": 20,
+     "distant": 20,
+     "distantOnly": []
+    },
+    {
+     "cell": [
+      -1,
+      -1
+     ],
+     "near": 19,
+     "distant": 19,
+     "distantOnly": []
+    },
+    {
+     "cell": [
+      -1,
+      0
+     ],
+     "near": 14,
+     "distant": 13,
+     "distantOnly": []
+    }
+   ]
+  },
+  "distant": {
+   "midTierLod4Blocks": {
+    "-1,-1": 11108,
+    "-1,0": 14132,
+    "0,-1": 15902,
+    "0,0": 34754
+   },
+   "midTierMost": 34754,
+   "largeWithoutDistant": [],
+   "smallWithDistant": 14
+  },
+  "cutoutTriangles": 0,
+  "nearStock": {
+   "pieceTriangles": 8000,
+   "piecesOver": 9,
+   "placedShare": 0.4647,
+   "heaviest": [
+    {
+     "piece": "TmFold3Stop",
+     "placements": 4,
+     "triangles": 23863,
+     "placedTriangles": 95452
+    },
+    {
+     "piece": "TmFold3Run",
+     "placements": 4,
+     "triangles": 15483,
+     "placedTriangles": 61932
+    },
+    {
+     "piece": "TilePass",
+     "placements": 1,
+     "triangles": 23238,
+     "placedTriangles": 23238
+    },
+    {
+     "piece": "CourtEntry",
+     "placements": 1,
+     "triangles": 19388,
+     "placedTriangles": 19388
+    },
+    {
+     "piece": "Runoff",
+     "placements": 1,
+     "triangles": 18491,
+     "placedTriangles": 18491
+    },
+    {
+     "piece": "Flight",
+     "placements": 2,
+     "triangles": 9078,
+     "placedTriangles": 18156
+    },
+    {
+     "piece": "FactorLanding",
+     "placements": 1,
+     "triangles": 10574,
+     "placedTriangles": 10574
+    },
+    {
+     "piece": "ArchStop",
+     "placements": 1,
+     "triangles": 8875,
+     "placedTriangles": 8875
+    },
+    {
+     "piece": "TmPetitionGable",
+     "placements": 1,
+     "triangles": 8166,
+     "placedTriangles": 8166
+    }
+   ]
+  },
+  "bounds": {
+   "groups": 16,
+   "medianGrowth": 1.5338055722727453,
+   "mostGrowth": 2.7919844364483644
+  },
+  "metrics": {
+   "references": 47,
+   "nearShapes": 368,
+   "nearTriangles": 568664,
+   "distantShapes": 339,
+   "distantTriangles": 75896,
+   "viewShapes95": 344.25,
+   "viewTriangles95": 541570.0,
+   "collisionBoxes": 1115,
+   "texturePairsCell": 23,
+   "lod4BlockTriangles": 839,
+   "lod8BlockTriangles": 801,
+   "shapesOverLightLimit": 0
+  },
+  "fails": [
+   "mid shapes exceed the light limit"
+  ]
+ }
+}

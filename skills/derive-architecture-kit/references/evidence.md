@@ -33,6 +33,8 @@ A full image and twelve written observations are only the index. Save one explic
 
 Run the correspondence command below twice in fresh directories. Keep the same study, crop and camera for the grey and finished passes. Verify the underlying mesh, placement digest, pose, projection and dimensions before comparing. Open every enlarged pair. Then force the mid model at the identical lens. Look for disappearing bars, silhouettes, insets, shadow gaps and lost signs. Check the actual switch distance before accepting the trade. Zooming cannot recover missing pixels. Render closer when needed.
 
+Freeze copies of all image-generator inputs in a digest-named study directory before the call, verify the bytes, and pass those immutable paths. Store the exact prompt and the preflight digests with the returned study. Check the same input hashes afterwards. If a live input changed before the generator completed, preserve both known revisions and label the ingested version unverified; never substitute the postflight hash as proof of the actual input. An uncertain study can guide exploration, but generate a new one with immutable inputs for acceptance.
+
 Keep a single original per digest. Preserve the full verified review locally. When publishing a compact work-in-progress report, include source hashes, camera metadata, assignments, pixel rectangles, defects and a command to reconstruct and verify both sets. Link enlarged examples. Keep every required review artifact for grading. A matched crop records where to look. It earns no points by itself.
 
 ## Recover one physical place

@@ -1,0 +1,115 @@
+{
+ "atlas": {
+  "city.json": "29a17c3f7286ca68f028cee9fbcb7c2b52c91982e3ab2ab700235e13dd094896",
+  "city0.bin": "31231547a80ce9e4723587e79220b9d03969fc341e5b428796a550d7399db4d4",
+  "city1.bin": "610eb5e967521af09dcb7a886f2967c9cabb003b6cbcb2a7a6e4821a05982646"
+ },
+ "failures": [
+  {
+   "row": 36,
+   "stock": "Runoff",
+   "material": "flags",
+   "chunk": 6,
+   "reached": 8,
+   "grids": {
+    "2": {
+     "max": 7,
+     "cells": 4,
+     "over": 2
+    },
+    "3": {
+     "max": 5,
+     "cells": 9,
+     "over": 1
+    },
+    "4": {
+     "max": 6,
+     "cells": 16,
+     "over": 2
+    },
+    "5": {
+     "max": 5,
+     "cells": 25,
+     "over": 1
+    },
+    "6": {
+     "max": 4,
+     "cells": 36,
+     "over": 0
+    },
+    "7": {
+     "max": 4,
+     "cells": 49,
+     "over": 0
+    },
+    "8": {
+     "max": 4,
+     "cells": 64,
+     "over": 0
+    },
+    "9": {
+     "max": 4,
+     "cells": 80,
+     "over": 0
+    },
+    "10": {
+     "max": 4,
+     "cells": 95,
+     "over": 0
+    },
+    "11": {
+     "max": 4,
+     "cells": 113,
+     "over": 0
+    },
+    "12": {
+     "max": 4,
+     "cells": 136,
+     "over": 0
+    },
+    "13": {
+     "max": 4,
+     "cells": 147,
+     "over": 0
+    },
+    "14": {
+     "max": 4,
+     "cells": 168,
+     "over": 0
+    },
+    "15": {
+     "max": 4,
+     "cells": 185,
+     "over": 0
+    },
+    "16": {
+     "max": 4,
+     "cells": 205,
+     "over": 0
+    },
+    "17": {
+     "max": 4,
+     "cells": 221,
+     "over": 0
+    },
+    "18": {
+     "max": 4,
+     "cells": 235,
+     "over": 0
+    },
+    "19": {
+     "max": 4,
+     "cells": 253,
+     "over": 0
+    },
+    "20": {
+     "max": 4,
+     "cells": 265,
+     "over": 0
+    }
+   },
+   "overTri": 0,
+   "overTriangles": []
+  }
+ ]
+}
