@@ -240,7 +240,7 @@ def shapes(info,level):
  return sum(len(chunks(n,seams.get(m),info.get('cut',False))) for m,_,n in info[str(level)])
 
 def cut_order(data,grid,eps=.02):
- """Triangle order and run corner counts that cut one near part (N,8 corners) into a grid by grid plan over its own
+ """Triangle order and run corner counts that cut one part (N,8 corners) into a grid by grid plan over its own
  extent. Positions, UVs and normals are untouched and triangles keep their order within a run. A run never crosses
  the part's own 60,000-corner shapes, and triangles meeting at a vertex whose faces disagree in tangent frame stay in
  one cell, so every written tangent is the one the whole part had."""
@@ -322,9 +322,9 @@ def batch_plan(rows,lib,origin,keys,limit,span,*,separate=(),motifs=None):
  if not used<=chosen:raise ValueError('Attempted to batch unreviewed stock')
  return groups
 
-def run(out,origin,limit=800,span=10,*,painted_export=False,batch_stock=None,repeat=None,step=None,batch=2,also=(),separate=(),motifs=None,groups=None,source='.',cuts=None):
+def run(out,origin,limit=800,span=10,*,painted_export=False,batch_stock=None,repeat=None,step=None,batch=2,also=(),separate=(),motifs=None,groups=None,source='.',cuts=None,mid_cuts=None):
  # pack.py supplies its own checked partition as groups. source is the built site root.
- # cuts {kind: {material: grid}} reorders those near parts into grid cells and breaks a shape at each cell.
+ # cuts (near) and mid_cuts (mid) map kind to {material: grid}. Each cell starts a new shape.
  source=Path(source)
  src=json.loads((source/'atlas/city.json').read_text());lib=src['pieces'];rows=src['layout']
  if groups is not None and (batch_stock is not None or repeat is not None):
@@ -370,17 +370,19 @@ def run(out,origin,limit=800,span=10,*,painted_export=False,batch_stock=None,rep
    k=row[0];new.append(row)
    if k in pieces:continue
    pieces[k]={**lib[k],'0':[],'1':[]}
-   cut=(cuts or {}).get(k)
-   if cut:
-    if len({m for m,_,_ in lib[k]['0']})!=len(lib[k]['0']) or set(cut)-{m for m,_,_ in lib[k]['0']}:
-     raise ValueError('A cut needs one near part per material: '+k)
+   grids=[(table or {}).get(k,{}) for table in (cuts,mid_cuts)]
+   if any(grids):
+    for d,grid in enumerate(grids):
+     materials=[m for m,_,_ in lib[k][str(d)]]
+     if grid and (len(set(materials))!=len(materials) or set(grid)-set(materials)):
+      raise ValueError('A cut needs one part per material: '+k+' level '+str(d))
     pieces[k].update(cut=True,seams={'0':{},'1':{}})
-   for d in range(2):
+   for d,grid in enumerate(grids):
     for m,p,n in lib[k][str(d)]:
      data=read[d][p//32:p//32+n]
-     if cut:
-      if d==0 and m in cut:
-       order,runs=cut_order(data,cut[m]);data=np.asarray(data).reshape(-1,3,8)[order].reshape(-1,8)
+     if any(grids):
+      if m in grid:
+       order,runs=cut_order(data,grid[m]);data=np.asarray(data).reshape(-1,3,8)[order].reshape(-1,8)
       else:runs=[n]
       pieces[k]['seams'][str(d)][m]=runs
      write(k,d,m,data)

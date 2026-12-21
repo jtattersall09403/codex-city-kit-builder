@@ -45,8 +45,9 @@ DEFAULT=dict(
  view=dict(shapes=[.05,10],triangles=[.10,20000],floor=.5),
  # radius is a planning reach in game units until the downstream light record exists.
  # floor is the smallest radius proposed for a lamp: below it a wall lamp no longer lights the frontage it hangs on.
- # cut lists the grids tried, smallest first, for a large unmerged part still over limit. [] keeps every part whole.
- lights=dict(socket='light',roles={},pieces='(Lamp|Lantern|Torch|Brazier|Light)$',radius=512,floor=256,limit=4,shadows=4,cut=[2,3,4]),
+ # cut lists near grids tried, smallest first. midCut opts into independent mid grids and a hard mid light limit.
+ # Mid uses the same proposals as near. [] keeps every part of that level whole.
+ lights=dict(socket='light',roles={},pieces='(Lamp|Lantern|Torch|Brazier|Light)$',radius=512,floor=256,limit=4,shadows=4,cut=[2,3,4],midCut=[]),
  # Downstream docs/design/lod.md: the 90th percentile LOD4 and LOD8 object blocks of Skyrim, and the size below which
  # nothing gets object LOD. massing lists [face directions beyond the six axes, split depth] options per level, best first.
  lod=dict(objectlod.DEFAULT),
@@ -83,8 +84,8 @@ class Site:
   self.lib=src['pieces'];self.rows=src['layout'];self.anchor=np.asarray(anchor,float)
   geo=[stream(root/f'atlas/city{i}.bin') for i in (0,1)]
   self.stock=objectlod.Stock(src,geo)
-  # Cut pieces {kind: {material: grid}}: near parts split into grid cells, one shape a cell (consolidate.cut_order).
-  self.cuts={};self._runs={}
+  # Cut pieces {kind: {material: grid}}: per-level parts split into grid cells, one shape a cell (consolidate.cut_order).
+  self.cuts={};self.mid_cuts={};self._runs={}
   self.chunks={}
   for k in {r[0] for r in self.rows}-consolidate.LAND:
    self.chunks[k]=[[(m,*((p.min(0),p.max(0)) if n else (np.zeros(3),np.zeros(3))),n)
@@ -110,18 +111,18 @@ class Site:
   for i in group:
    for m,_,_,n in self.chunks[self.rows[i][0]][level]:per[m].append(n)
   return per
- def runs(self,k,c,grid):
-  """Local [lo, hi, corners] of each cell of near part c of kind k cut by grid."""
-  if (k,c,grid) not in self._runs:
-   m,i,n=self.lib[k]['0'][c];data=np.asarray(self.stock.geo[0][i//32:i//32+n])
+ def runs(self,k,c,grid,level=0):
+  """Local [lo, hi, corners] of each cell of part c of kind k cut by grid."""
+  if (k,c,grid,level) not in self._runs:
+   m,i,n=self.lib[k][str(level)][c];data=np.asarray(self.stock.geo[level][i//32:i//32+n])
    order,sizes=consolidate.cut_order(data,grid);t=data[:,:3].reshape(-1,3,3)[order].reshape(-1,3);out=[];pos=0
    for size in sizes:out.append((t[pos:pos+size].min(0),t[pos:pos+size].max(0),size));pos+=size
-   self._runs[k,c,grid]=out
-  return self._runs[k,c,grid]
+   self._runs[k,c,grid,level]=out
+  return self._runs[k,c,grid,level]
  def parts(self,k,level,cut=True):
   """(material, entry, [corner counts of its shapes' runs]) of one unmerged kind, with any cut."""
-  grid=self.cuts.get(k,{}) if cut and level==0 else {}
-  return [(m,c,[r[2] for r in self.runs(k,c,grid[m])] if m in grid else None)
+  grid=(self.cuts,self.mid_cuts)[level].get(k,{}) if cut else {}
+  return [(m,c,[r[2] for r in self.runs(k,c,grid[m],level)] if m in grid else None)
           for c,(m,_,_,_) in enumerate(self.chunks[k][level])]
  def table(self,groups,cut=True):
   """Boxes [lo,hi] and [near triangles, near shapes, distant triangles, distant shapes] for each meshed group."""
@@ -208,19 +209,19 @@ def reach(points,lo,hi,radius):
  gap=np.maximum(lo-points,0)+np.maximum(points-hi,0)
  return np.flatnonzero((gap**2).sum(1)<=np.square(radius))
 
-def shapes(site,groups,points,radius):
- """Group, material and box of every near shape any lamp can reach. A merged shape boxes its members' shapes."""
+def shapes(site,groups,points,radius,level=0):
+ """Group, material and box of every shape any lamp can reach. A merged shape boxes its members' shapes."""
  at={i:j for j,i in enumerate(site.ids)};result=[]
  far=np.max(radius,initial=0)
  for n,g in enumerate(groups):
   parts=defaultdict(list)
   for i in g:
    if i not in at or not len(reach(points,*site.box[at[i]],far)):continue
-   k=site.rows[i][0];grid=site.cuts.get(k,{}) if len(g)==1 else {}
-   for c,(m,lo,hi,count) in enumerate(site.chunks[k][0]):
+   k=site.rows[i][0];grid=(site.cuts,site.mid_cuts)[level].get(k,{}) if len(g)==1 else {}
+   for c,(m,lo,hi,count) in enumerate(site.chunks[k][level]):
     if not count:continue
     if m in grid:
-     for r,(a,b,_) in enumerate(site.runs(k,c,grid[m])):parts[(m,c,r)].append(site.world(i,a,b))
+     for r,(a,b,_) in enumerate(site.runs(k,c,grid[m],level)):parts[(m,c,r)].append(site.world(i,a,b))
     else:parts[m if len(g)>1 else (m,c)].append(site.world(i,lo,hi))
   for m,boxes in parts.items():
    b=np.array(boxes);result.append((n,m,b[:,0].min(0),b[:,1].max(0)))
@@ -232,10 +233,10 @@ def gaps(points,boxes):
  lo=np.array([b[2] for b in boxes]);hi=np.array([b[3] for b in boxes])
  return np.linalg.norm(np.maximum(lo[:,None]-points,0)+np.maximum(points-hi[:,None],0),axis=2)
 
-def lit(site,groups,points,radius):
- """Lamps reaching each near shape, with one radius or one per lamp."""
+def lit(site,groups,points,radius,level=0):
+ """Lamps reaching each shape, with one radius or one per lamp."""
  radius=np.broadcast_to(np.asarray(radius,float),(len(points),))
- found=shapes(site,groups,points,radius);d=gaps(points,found)
+ found=shapes(site,groups,points,radius,level);d=gaps(points,found)
  counts=(d<=radius).sum(1)
  return [(n,m,int(c)) for (n,m,_,_),c in zip(found,counts) if c]
 
@@ -320,9 +321,29 @@ def economies(site,groups,pol,points,radius=None):
   lamps=dict(count=len(points),radiusUnits=pol['lights']['radius'],shadowCap=shadow,
    crowded=int(((np.linalg.norm(points[:,None]-points[None],axis=2)<=radius[None,:]).sum(1)>shadow).sum()) if len(points) else 0))
 
+def cut_mid(site,single,points,radius,policy):
+ """Reuse near lamp proposals. Choose one grid per material for every instance of its stock."""
+ grids=policy.get('midCut',[])
+ if not isinstance(grids,list) or any(type(n)!=int or n<2 for n in grids):
+  raise ValueError('lights.midCut must list grid sizes of at least two')
+ if not grids or not len(points):return
+ limit=policy['limit']
+ crowded=defaultdict(list)
+ for i,(m,c),n in lit(site,single,points,radius,1):
+  if n>limit:crowded[site.rows[i][0],m,c].append(i)
+ for (k,m,c),indices in crowded.items():
+  # Bounds of cells are subsets of the full part. Instances already below the cap remain clear.
+  if len({e[0] for e in site.lib[k]['1']})!=len(site.lib[k]['1']):continue
+  for grid in sorted(set(grids)):
+   cells=site.runs(k,c,grid,1)
+   if all(len(reach(points,*site.world(i,a,b),radius))<=limit for i in indices for a,b,_ in cells):
+    site.mid_cuts.setdefault(k,{})[m]=grid
+    break
+
 def plan(site,pol,views,motifs=None):
  """Group, then split every group that makes a camera worse or newly crowds a shape with lamps."""
  rows,lib=site.rows,site.lib
+ site.cuts.clear();site.mid_cuts.clear()
  for i,row,_ in lamp_sockets(site,pol['lights']):
   if row[0] in pol['lights'].get('roles',{}) and row[0] not in pol['separate']:
    raise ValueError('Keep explicit emitter host separate: '+row[0])
@@ -353,6 +374,7 @@ def plan(site,pol,views,motifs=None):
    if most<=limit:break
   if best[1]:site.cuts.setdefault(k,{})[m]=max(best[1],site.cuts.get(k,{}).get(m,0))
  if site.cuts:radius=radii(site,single,points,pol['lights'])
+ cut_mid(site,single,points,radius,pol['lights'])
  base=lit(site,single,points,radius) if len(points) else []
  split=Counter();first=None
  at={i:j for j,i in enumerate(site.ids)}
@@ -360,6 +382,9 @@ def plan(site,pol,views,motifs=None):
   drop=set()
   for n,m,count in lit(site,groups,points,radius) if len(points) else ():
    if count>limit and len(groups[n])>1:drop.add(n)
+  if pol['lights'].get('midCut') and len(points):
+   for n,m,count in lit(site,groups,points,radius,1):
+    if count>limit and len(groups[n])>1:drop.add(n)
   split['lights']+=len(drop)
   pb,pc,owners=site.table(groups)
   index={min(g):n for n,g in enumerate(groups)}
@@ -453,6 +478,11 @@ def measure(site,groups,pol,views,trace):
   objectLod=dict(candidates=len(candidates),levels=lod,
    scope='k-DOP massing of every static over smallUnits in the frame of its packed model, staged as <model>_lod_0.nif (LOD4) and _lod_1.nif (LOD8). Block totals by placement position.'),
   **eco)
+ if pol['lights'].get('midCut'):
+  mid=lit(site,groups,points,radius,1) if len(points) else []
+  result['lights'].update(midCuts={k:dict(v) for k,v in sorted(site.mid_cuts.items())},
+   midShapesOver=sum(n>limit for _,_,n in mid),
+   midCutShapes=int(site.table(single,cut=True)[1][:,3].sum()-site.table(single,cut=False)[1][:,3].sum()))
  packed=result['packed']
  result['metrics']=dict(references=packed['references'],nearShapes=packed['nearShapes'],nearTriangles=packed['nearTriangles'],
   distantShapes=packed['distantShapes'],distantTriangles=packed['distantTriangles'],
@@ -473,6 +503,7 @@ def gates(result,pol,site,groups,motifs=None):
   if any(rows[i][0] in keep or rows[i][0] in doors for i in g):fails.append(f'independent stock merged at row {g[0]}')
   if len({(rows[i][5],*consolidate.cell(rows[i],list(site.anchor))) for i in g})>1:fails.append(f'group at row {g[0]} crosses a cell or section')
  if result['cameras']['worse']:fails.append(f"{result['cameras']['worse']} cameras are worse than modular")
+ if result['lights'].get('midShapesOver',0):fails.append('mid shapes exceed the light limit')
  if result['lights']['packedShapesOver']>result['lights']['modularShapesOver']:fails.append('packing put more shapes over the light limit')
  if result['lights']['most'][2]>result['lights']['most'][1]:fails.append('lamp cuts put more lamps on a shape')
  for level in result['objectLod']['levels']:
@@ -534,7 +565,7 @@ def stage(out,anchor,pol,*,namespace='gideon',meshes=None,adopt=False,cameras=No
  save(result,views,trace,Path('Review'))
  report(result)
  if result['fails']:raise SystemExit('Packing gate failed. See Review/pack.json')
- consolidate.run(out,list(anchor),pol['limit'],pol['span'],separate=pol['separate'],motifs=trace['motifs'],groups=groups,cuts=site.cuts)
+ consolidate.run(out,list(anchor),pol['limit'],pol['span'],separate=pol['separate'],motifs=trace['motifs'],groups=groups,cuts=site.cuts,mid_cuts=site.mid_cuts)
  if exporter is None:
   def exporter(folder):
    # The export runs inside the new folder, so relative reader paths must be resolved here.

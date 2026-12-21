@@ -311,13 +311,14 @@ def pack_exterior(source, exterior, output, writer, namespace, origin, paths, po
     check(not result['fails'], 'Packing gate', result['fails'])
     summary = {k: result[k] for k in ('policy', 'modular', 'packed', 'groups', 'cameras', 'lights', 'metrics')}
     levels = result['objectLod']['levels']
-    if not any(len(g) > 1 for g in groups) and not site.cuts:
+    if not any(len(g) > 1 for g in groups) and not site.cuts and not site.mid_cuts:
         staged = lod and object_lod(site, groups, dict(pieces=site.lib, layout=site.rows), rules, levels, lod, writer, namespace)
         return dict(exterior, packing=dict(summary, readback=None), objectLod=staged)
     with TemporaryDirectory(dir=output.parent) as work:
         trial = Path(work)/'site'
         consolidate.run(trial, origin[:2], rules['limit'], rules['span'], separate=rules['separate'],
-                        motifs=trace['motifs'], groups=groups, source=source)
+                        motifs=trace['motifs'], groups=groups, source=source,
+                        cuts=site.cuts, mid_cuts=site.mid_cuts)
         meshes = Path(work)/'meshes'
         packed = emit(trial, None, meshes, writer, namespace, origin, paths=paths)
         # The NIF reader comes from the downstream tools, so it is loaded only when a group exists.
@@ -337,6 +338,7 @@ def pack_exterior(source, exterior, output, writer, namespace, origin, paths, po
                 kept = old[group[0]]
                 # A piece cut along lamp reach is rewritten in place. verify() has compared its triangles.
                 check(site.rows[group[0]][0] in site.cuts or
+                      site.rows[group[0]][0] in site.mid_cuts or
                       packed['models'][ref['mesh']]['sha256'] == exterior['models'][kept['mesh']]['sha256'],
                       'Independent mesh changed', kept['address'])
                 refs.append(kept)

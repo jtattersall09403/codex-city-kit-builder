@@ -401,6 +401,44 @@ class Cuts(unittest.TestCase):
             c=written[pos:pos+size,:2].reshape(-1,3,2).mean(1);pos+=size
             self.assertTrue(((c.max(0)-c.min(0))<=20/site.cuts['Pave'][m]+1e-3).all())
 
+    def test_mid_cut_opt_in_keeps_near_and_every_mid_triangle(self):
+        baseline=self.survey()[4]
+        self.assertNotIn('midCuts',baseline['lights'])
+        site,groups,_,_,result=self.survey(midCut=[4,3,2])
+        lights=result['lights']
+        self.assertEqual(lights['midCuts'],{'Pave':{'setts':2}})
+        self.assertEqual((lights['midShapesOver'],lights['midCutShapes']),(0,3))
+        for key in ('proposals','cuts','cutShapes'):
+            self.assertEqual(lights[key],baseline['lights'][key])
+        for key in ('nearShapes','nearTriangles','distantTriangles'):
+            self.assertEqual(result['packed'][key],baseline['packed'][key])
+        self.assertEqual(result['fails'],[])
+        out=Path(self.temp.name)/'both'
+        policy=pack.policy(self.root/'plans/pack.json')
+        consolidate.run(out,[0,0],policy['limit'],policy['span'],groups=groups,
+                        source=self.root,cuts=site.cuts,mid_cuts=site.mid_cuts)
+        def read(root):
+            piece=json.loads((root/'atlas/city.json').read_text())['pieces']['Pave']
+            (material,offset,n),=piece['1']
+            data=np.fromfile(root/'atlas/city1.bin','<f4',offset=offset,count=n*8)
+            return sorted(map(bytes,data.reshape(-1,24))),piece
+        tris,piece=read(out)
+        self.assertEqual(tris,read(self.root)[0])
+        runs=piece['seams']['1']['setts']
+        self.assertEqual((len(runs),sum(runs)),(4,3*len(tris)))
+
+    def test_mid_grid_with_a_crowded_centre_fails_closed(self):
+        # The middle of a 3x3 cut still picks up lamps from all four corners.
+        result=self.survey(midCut=[3])[4]
+        self.assertEqual(result['lights']['midCuts'],{})
+        self.assertEqual(result['lights']['midShapesOver'],1)
+        self.assertIn('mid shapes exceed the light limit',result['fails'])
+
+    def test_bad_mid_grid_is_refused(self):
+        for invalid in ([1],[2.5],True):
+            with self.assertRaisesRegex(ValueError,'midCut'):
+                self.survey(midCut=invalid)
+
     def test_cut_order_keeps_tangent_seams_whole(self):
         # A part whose UVs flip at x=0 keeps both sides of the welded seam in one cell.
         tri=np.array([[0,0,0,0,0,1,0,0],[1,0,0,0,0,1,1,0],[0,1,0,0,0,1,0,1],
