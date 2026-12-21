@@ -1,14 +1,29 @@
 import settled_flags
 from fabric import *
 
-def causeway(f):
+def _distant_sett(f,material,x,y,z,width):
+ # Keep the same phase sequence as Fabric.box. Basalt draws two
+ # offsets before the next stone is selected, patina uses its bed.
+ phase=(f.r.random(),f.r.random()) if material=='basalt' else (0,0)
+ # Keep the skirts inside the continuous basalt core even at the
+ # crown of the camber. The buried underside needs no extra face.
+ def rim(inset,height):
+  return [(x+i*(width*.5-inset),y+j*(.197-inset),height)
+          for i,j in ((-1,-1),(1,-1),(1,1),(-1,1))]
+ top=rim(.003,z)
+ f.loft(material,[rim(0.,-.056),top],phase,cap=False,wrap=False)
+ f.face(material,top,phase)
+
+
+def causeway(f,*,laid=False):
+ """Opt into matching distant stones and a keyed joint on repeated beds."""
  # 4 m run, tread width 5.6 m. Deck has slight camber and two dropped drainage gutters.
  B=f.box
  # Collide at tread height, not at the top of the buried deck core.
  f.hit(0,0,-.468,6.37,4,.936)
  B('splash',0,0,-.548,6.37,4,.776)
  B('basalt',0,0,-.107,4.87,4,.136)
- if f.lod:B('damp',0,0,-.045,4.86,4,.09)
+ if f.lod and not (laid and f.profile=='game'):B('damp',0,0,-.045,4.86,4,.09)
  else:
   for j in range(10):
    y=-1.8+j*.4
@@ -16,8 +31,16 @@ def causeway(f):
    for a,b in zip(edges,edges[1:]):
     x=(a+b)/2
     z=.019-.029*(abs(x)/2.45)**2-.019*math.exp(-((abs(x)-.943)/.314)**2)+f.r.uniform(-.008,.008)
-    B(f.r.choice(['patina','basalt','basalt','basalt','basalt','basalt']),x,y,z-.079,b-a-.007,.394,.158,.012)
+    material=f.r.choice(['patina','basalt','basalt','basalt','basalt','basalt'])
+    if f.lod:_distant_sett(f,material,x,y,z,b-a-.007)
+    else:B(material,x,y,z-.079,b-a-.007,.394,.158,.012)
  for s in [-1,1]:
+  if laid:
+   # Back the open mortar joints beneath the coping. A wider low
+   # tongue also closes the outer lip at the start of each section.
+   B('oldstone',s*2.99,-.021,.122,.37,4.,.108)
+   B('oldstone',s*2.99,-2.,-.078,.418,.062,.13)
+   f.hit(s*2.99,0,.024,.39,4.,.378)
   # Rain escapes under the coping, between the returns of the fascia.
   # Leave the same open throat under the distant grating.
   for a,b in [(-2.,-1.023),(-.577,2.)]:
@@ -27,11 +50,11 @@ def causeway(f):
   B('basalt',s*3.055,-.8,-.185,.692,.495,.064,.008)
   for j in range(5):
    y=(j-2)*.8
-   B('patina',s*2.99,y,.057 if j==1 else .024,.39,.796,.312 if j==1 else .378,.021,True)
+   B('patina',s*2.99,y,.057 if j==1 else .024,.39,.796,.312 if j==1 else .378,.021,not laid)
    if j==1:
     # Continuous iron seat down both sides. Each bar bears on both.
     for x in (2.454,2.761):B('iron',s*x,y,-.045,.056,.802,.077,.006)
-    for i in range(-4,5,2 if f.lod else 1):
+    for i in range(-4,5,2 if f.lod and not laid else 1):
      B('iron',s*2.607,y+i*.089,-.006,.35,.037,.045,.008)
    else:
     B('basalt',s*2.607,y,-.074+.004*abs(j-1),.336,.797,.086,.011)

@@ -93,7 +93,7 @@ def bent(f):
 def crossing(lib,put,x0,x1,y):
     from paving import causeway
     if (x1-x0)%4:raise ValueError('crossing must use complete 4m beds')
-    lib.update(Causeway=causeway,GrainBent=bent)
+    lib.update(Causeway=partial(causeway,laid=True),GrainBent=bent)
     for x in range(x0,x1,4):
         put('Causeway',x+2,y,0,-pi/2,'Grain bridge')
         if (x-x0)%8==0:put('GrainBent',x+2,y,0,0,'Grain bridge')
