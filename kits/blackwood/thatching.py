@@ -56,7 +56,10 @@ def _bundle(f,point,mid,width,front,back,reach,depth,scale,rng,*,edge=False,retu
     for a,b in zip(profiles,profiles[1:]):
         A,L,P,u,t=a; B,K,Q,v,w=b
         f.face('straw' if (v-u)<.04 and rng.random()<.36 else mat,[A,B,Q,P],shift,[(u,0),(v,0),(v,(w-back)*1.25),(u,(t-back)*1.25)])
-        f.face('rush',[L,K,B,A],shift,[(u,0),(v,0),(v,depth),(u,depth)])
+        # The twisted cut face between splint and heel can expose its back.
+        # Thorn's returned eaves need the same fan on both sides of the lip.
+        lip = f.sheet if returned and edge else f.face
+        lip('rush',[L,K,B,A],shift,[(u,0),(v,0),(v,depth),(u,depth)])
         if edge:
             d=point(mid+u/scale,front-.14,-.026)
             e=point(mid+v/scale,front-.14,-.026)
