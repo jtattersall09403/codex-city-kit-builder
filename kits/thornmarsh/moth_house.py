@@ -67,15 +67,28 @@ def _issue(f, role):
     f.box('oak', x, -.139, 1.65, .432, .151, .998, .018, hit=True)
     for z in (1.256, 2.044):
         f.box('iron', x, -.222, z, .458, .054, .071, .008)
-        if not f.lod:
+        if role == 'MothArms':
+            from polish import stud
+            for s in (-1, 1):
+                u = x + s * .159
+                stud(f, 'bronze', (u, -.233, z), (u, -.265, z), .04,
+                     rounds=16 if f.lod else 8, compact=True)
+            f.hit(x, -.234, z, .464, .064, .077)
+        elif not f.lod:
             for s in (-1, 1):
                 u = x + s * .159
                 f.beam('bronze', (u, -.233, z), (u, -.265, z), .04, rounds=7)
     if role == 'MothArms':
         # A buckler and boss identify the quartermaster's issue point.
         with f.at(x, -.213, 1.65, axes=((1, 0, 0), (0, 0, -1), (0, 1, 0))):
-            f.turn('iron', 0, 0, [(-.033, .242), (.034, .234), (.064, .184)], 14)
-            f.turn('bronze', 0, 0, [(.041, .101), (.088, .097), (.136, .043)], 12)
+            from buckler import shield
+            shield(f, practice=False)
+        # Keep the metal rim overhanging the board hittable independently
+        # of the small proud boss. Leave the load opening untouched.
+        f.hit(x, -.232, 1.65, .486, .092, .31)
+        f.hit(x, -.232, 1.65, .386, .092, .486)
+        f.hit(x, -.31, 1.65, .206, .08, .206)
+        return
     elif role == 'MothBond':
         # Hooped iron field on the jamb. The leaf itself belongs to the
         # inherited portal pair, with the lock bound by the game record.

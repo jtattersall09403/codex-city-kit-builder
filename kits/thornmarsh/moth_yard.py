@@ -89,24 +89,43 @@ def _seized(f):
 
 
 def _drill(f):
-    """Straw pell, leather buckler and tied shoulders on a braced cross-tree."""
+    """Straw pell, oak buckler and tied shoulders on a braced cross-tree."""
     b=f.box
     for angle in (0,pi/2):
         with f.at(a=angle):
             b('oak',0,0,.071,1.246,.154,.158,.013)
     for s in (-1,1):
         f.beam('oak',(s*.499,0,.106),(0,0,.76),.105,.103,.013)
-    f.turn('drift',0,0,[(.039,.124),(1.981,.076)],10)
-    f.turn('straw',0,0,[(.723,.211),(1.039,.264),(1.407,.322),(1.526,.197)],14)
-    f.turn('wicker',0,0,[(1.501,.145),(1.707,.206),(1.881,.175),(1.949,.058)],12)
-    f.beam('drift',(-.742,0,1.382),(.742,0,1.382),.124,rounds=8)
-    for z,r in ((.756,.221),(1.422,.309),(1.549,.165)):
-        f.turn('cord',0,0,[(z,r+.011),(z+.05,r+.013)],12)
+    from buckler import shield
+    f.turn('drift',0,0,[(.039,.124),(1.981,.076)],20)
+    body=[(.723,.211),(1.039,.264),(1.407,.322),(1.526,.197)]
+    head=[(1.501,.145),(1.707,.206),(1.881,.175),(1.949,.058)]
+    f.turn('straw',0,0,body,40)
+    f.turn('wicker',0,0,head,32)
+    f.beam('drift',(-.742,0,1.382),(.742,0,1.382),.124,rounds=16)
+    # Fit both lips of the binding to the actual taper, including the
+    # steep fall over the shoulders. Match distant angular stations.
+    for z,section,n in ((.756,body,40),(1.422,body,40),(1.549,head,32)):
+        h,r=zip(*section)
+        start,end=np.interp([z,z+.05],h,r)
+        f.turn('cord',0,0,[(z,start+.013),(z+.05,end+.013)],n)
     with f.at(.372,-.191,1.314,axes=((1,0,0),(0,0,-1),(0,1,0))):
-        f.turn('oak',0,0,[(-.136,.366),(-.052,.372),(.117,.327)],16)
-        f.turn('iron',0,0,[(.081,.345),(.139,.34),(.139,.307),(.096,.304)],16)
-        f.turn('bronze',0,0,[(.104,.135),(.157,.121),(.208,.045)],10)
-    f.hit(0,0,.92,1.49,.833,1.89)
+        shield(f,practice=True)
+    # Separate the target from the void below its arm. Cover both feet.
+    f.hit(0,0,.071,1.246,.154,.158)
+    f.hit(0,0,.071,.154,1.246,.158)
+    for s in (-1,1):
+        f.hit_beam((s*.499,0,.106),(0,0,.76),.105,.103)
+    f.hit(0,0,.445,.237,.237,.746)
+    f.hit(0,0,1.129,.604,.604,.807)
+    f.hit(0,0,1.741,.382,.382,.48)
+    f.hit(0,0,1.382,1.484,.124,.124)
+    # Cover the rolled edge, including the forged variation past the
+    # nominal 345 mm radius. Keep the space behind the disc open.
+    f.hit(.372,-.153,1.382,.122,.229,.113)
+    for w,h in ((.696,.496),(.496,.696)):
+        f.hit(.372,-.289,1.314,w,.088,h)
+    f.hit(.372,-.36,1.314,.274,.08,.274)
     f.socket('drill',0,-1.7,0)
 
 
