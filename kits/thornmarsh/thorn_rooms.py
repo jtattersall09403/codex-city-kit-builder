@@ -258,15 +258,16 @@ def bond(f):
     head = homestead.H-.1295+.016
     def bars(length,base=0.):
         height = 3.1-base
-        f.hit(0,0,(base+head)/2,length,.123,head-base)
+        # Keep the open slots between bars clear of the rigid body. A solid
+        # backing across the whole bay also stops rays through empty air.
         for sign in (-1,1):
-            f.box('oak',sign*(length*.5-.059),0,base+height*.5,.118,.169,height,.009)
+            f.box('oak',sign*(length*.5-.059),0,base+height*.5,.118,.169,height,.009,True)
         for t in (.075,.51,.93):
-            f.box('iron',0,0,base+t*height,length,.127,.078,.008)
+            f.box('iron',0,0,base+t*height,length,.127,.078,.008,True)
         count=math.ceil(length/.184)
         for j in range(1,count):
             x=length*(j/count-.5)
-            f.box('iron',x,0,base+.5*height,.042,.048,height,.005)
+            f.box('iron',x,0,base+.5*height,.042,.048,height,.005,True)
             if not f.lod and height>1:
                 for z in (.075,.51,.93):
                     f.beam('bronze',(x,-.074,z*height),(x,.074,z*height),.031,rounds=7)
@@ -281,9 +282,9 @@ def bond(f):
     foot = 3.1-.014
     cheek = .494+.183/2
     for s in (-1,1):
-        f.box('oak',s*(end_x+1.24)/2,-.494,(foot+head)/2,end_x-1.24,.183,head-foot,.009)
+        f.box('oak',s*(end_x+1.24)/2,-.494,(foot+head)/2,end_x-1.24,.183,head-foot,.009,True)
         with f.at(s*1.34,-(end_y+cheek)/2,0,math.pi/2):
-            f.box('oak',0,0,(foot+head)/2,end_y-cheek,.183,head-foot,.009)
+            f.box('oak',0,0,(foot+head)/2,end_y-cheek,.183,head-foot,.009,True)
     # Preserve the two gate jambs, sharing the header end planes.
     for left,right,base in ((-end_x,2.47,0),(3.88,end_x,0),(2.47,3.88,2.38)):
         x,length,h = (left+right)/2,right-left,head-base

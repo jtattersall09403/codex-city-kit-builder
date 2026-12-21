@@ -1,0 +1,254 @@
+{
+ "script": "7d82045d5b2ea299c93e8fd8d1d87a661a7c57373adb440b721ee6b3d02071b4",
+ "stepMM": 5,
+ "halfBandMM": 100,
+ "files": {
+  "before": {
+   "nif": {
+    "ARGGidHomeThorn_MothBond.nif": "af13ee47c1d9fcc01d0d2a124e4d58efd4d68f750a7ba2207dc3f9b05c78b914",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+   },
+   "placements": "61a101550dcfdb5248385b9707a9f0841367e83935c3c0d2d5bec07eb73cf5de",
+   "triangles": {
+    "render": 99119,
+    "collision": 1632
+   }
+  },
+  "after": {
+   "nif": {
+    "ARGGidHomeThorn_MothBond.nif": "ef6441c77f520c8e3beac06a388073982844fcdd44c4d02aa653f90ca0895ae4",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+   },
+   "placements": "61a101550dcfdb5248385b9707a9f0841367e83935c3c0d2d5bec07eb73cf5de",
+   "triangles": {
+    "render": 99119,
+    "collision": 2784
+   }
+  }
+ },
+ "tests": {
+  "West aisle": {
+   "before": {
+    "samples": 426288,
+    "commonSolid": 161816,
+    "commonOpen": 0,
+    "invisibleBlock": 264472,
+    "missingBlock": 0
+   },
+   "after": {
+    "samples": 426288,
+    "commonSolid": 161713,
+    "commonOpen": 264128,
+    "invisibleBlock": 344,
+    "missingBlock": 103
+   },
+   "after250mmHalfBand": {
+    "samples": 426288,
+    "commonSolid": 161713,
+    "commonOpen": 264128,
+    "invisibleBlock": 344,
+    "missingBlock": 103
+   }
+  },
+  "East aisle": {
+   "before": {
+    "samples": 426288,
+    "commonSolid": 162387,
+    "commonOpen": 0,
+    "invisibleBlock": 263901,
+    "missingBlock": 0
+   },
+   "after": {
+    "samples": 426288,
+    "commonSolid": 161832,
+    "commonOpen": 263676,
+    "invisibleBlock": 225,
+    "missingBlock": 555
+   },
+   "after250mmHalfBand": {
+    "samples": 426288,
+    "commonSolid": 161832,
+    "commonOpen": 263676,
+    "invisibleBlock": 225,
+    "missingBlock": 555
+   }
+  },
+  "West intake": {
+   "before": {
+    "samples": 322926,
+    "commonSolid": 123792,
+    "commonOpen": 129234,
+    "invisibleBlock": 69586,
+    "missingBlock": 314
+   },
+   "after": {
+    "samples": 322926,
+    "commonSolid": 123052,
+    "commonOpen": 198690,
+    "invisibleBlock": 130,
+    "missingBlock": 1054
+   },
+   "after250mmHalfBand": {
+    "samples": 322926,
+    "commonSolid": 123103,
+    "commonOpen": 191367,
+    "invisibleBlock": 79,
+    "missingBlock": 8377
+   },
+   "gateSamples": 120648
+  },
+  "East intake": {
+   "before": {
+    "samples": 322926,
+    "commonSolid": 123414,
+    "commonOpen": 129169,
+    "invisibleBlock": 69964,
+    "missingBlock": 379
+   },
+   "after": {
+    "samples": 322926,
+    "commonSolid": 122722,
+    "commonOpen": 198673,
+    "invisibleBlock": 460,
+    "missingBlock": 1071
+   },
+   "after250mmHalfBand": {
+    "samples": 322926,
+    "commonSolid": 122790,
+    "commonOpen": 191214,
+    "invisibleBlock": 392,
+    "missingBlock": 8530
+   },
+   "gateSamples": 120648
+  }
+ },
+ "locks": {
+  "revision": "471de8a5e6b0c88899741efe8b0189cdf57a858b0e796864370c36ca9b487ee2",
+  "states": {
+   "open": {
+    "render": {
+     "connected": {
+      "west gate": true,
+      "east gate": true,
+      "bond gate": true
+     },
+     "issues": []
+    },
+    "collision": {
+     "connected": {
+      "west gate": true,
+      "east gate": true,
+      "bond gate": true
+     },
+     "issues": []
+    }
+   },
+   "west gate": {
+    "render": {
+     "connected": {
+      "west gate": false,
+      "east gate": true,
+      "bond gate": true
+     },
+     "issues": [
+      "reach/prisoner"
+     ]
+    },
+    "collision": {
+     "connected": {
+      "west gate": false,
+      "east gate": true,
+      "bond gate": true
+     },
+     "issues": [
+      "reach/prisoner"
+     ]
+    }
+   },
+   "east gate": {
+    "render": {
+     "connected": {
+      "west gate": true,
+      "east gate": false,
+      "bond gate": true
+     },
+     "issues": [
+      "reach/sentence"
+     ]
+    },
+    "collision": {
+     "connected": {
+      "west gate": true,
+      "east gate": false,
+      "bond gate": true
+     },
+     "issues": [
+      "reach/sentence"
+     ]
+    }
+   },
+   "bond gate": {
+    "render": {
+     "connected": {
+      "west gate": true,
+      "east gate": true,
+      "bond gate": false
+     },
+     "issues": [
+      "reach/evidence STOL access",
+      "reach/evidence PLCN access",
+      "reach/moon sugar access",
+      "reach/smugglers purses access"
+     ]
+    },
+    "collision": {
+     "connected": {
+      "west gate": true,
+      "east gate": true,
+      "bond gate": false
+     },
+     "issues": [
+      "reach/evidence STOL access",
+      "reach/evidence PLCN access",
+      "reach/moon sugar access",
+      "reach/smugglers purses access"
+     ]
+    }
+   },
+   "all": {
+    "render": {
+     "connected": {
+      "west gate": false,
+      "east gate": false,
+      "bond gate": false
+     },
+     "issues": [
+      "reach/prisoner",
+      "reach/sentence",
+      "reach/evidence STOL access",
+      "reach/evidence PLCN access",
+      "reach/moon sugar access",
+      "reach/smugglers purses access"
+     ]
+    },
+    "collision": {
+     "connected": {
+      "west gate": false,
+      "east gate": false,
+      "bond gate": false
+     },
+     "issues": [
+      "reach/prisoner",
+      "reach/sentence",
+      "reach/evidence STOL access",
+      "reach/evidence PLCN access",
+      "reach/moon sugar access",
+      "reach/smugglers purses access"
+     ]
+    }
+   }
+  },
+  "driver": "2691aa4944d174c056b8a73ac390e3078ede04ce811444d4bea8ab979bc0b91c"
+ },
+ "sheet": "4a3d5d0598152e2a5f56914cf5510d7923f06d9070dfec8474e6b065702bbbfa"
+}
