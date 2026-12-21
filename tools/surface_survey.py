@@ -28,7 +28,7 @@ def diffuse(colour,source,bc,dds,key,continuous):
 def decode(colour,source,bc,dds,key):
     # Compare with earlier colour receipts at the quantized 8-bit encoder input.
     # Only the exchange error is rounded. Keep linear targets in float32.
-    card=key=='leafcards'
+    card=key in ('leafcards','ricecards')
     with Image.open(source/(key+'.png')) as im:
         w=im.width
         native=np.asarray(im.convert('RGB'))
@@ -52,7 +52,7 @@ def decode(colour,source,bc,dds,key):
         n=size*size*3
         row=dict(width=size,rgbRMS=math.sqrt(squared/n),linearRMS=math.sqrt(linear/n),linearMean=mean/n,nativeLinearMean=float(target.mean(dtype='d')))
         if card:
-            if size==256:paths=dds.stalk_paths(alpha)
+            if size==256:paths=dds.stalk_paths(alpha) if key=='leafcards' else dds.stalk_paths(alpha,tiles=(0,1,2,3))
             tar=dds.cutout_mip(alpha,coverage,paths) if i else alpha
             a=np.rint(tar).clip(0,255)
             row.update(coverage=int((pix[:,:,3]>=128).sum()),alphaTestChanged=int(((pix[:,:,3]>=128)!=(a>=128)).sum()),
@@ -88,7 +88,7 @@ def run(args):
     else:continuous=None
     with contextlib.chdir(site):
         keys=set(args.only or read(mats/'index.json'))
-        if not args.only and leaf_transfer.installed():keys.add('leafcards')
+        if not args.only:keys.update(leaf_transfer.installed_keys())
     keys.discard('silt')
     if not keys or any(not re.fullmatch('[A-Za-z0-9_-]+',k) for k in keys):raise ValueError('Material name')
     old=read(args.baseline)['materials'] if args.baseline else {}

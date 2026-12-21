@@ -176,7 +176,8 @@ def room_profiles(body,profiles):
  for node,parent in parents.items():
   if not isinstance(node,ast.Name) or not isinstance(node.ctx,ast.Load):continue
   if node.id=='profiles' and ast.unparse(parents.get(parent,parent)) not in (
-      'p = profiles[m]',"p = profiles['leaf' if m == 'leafcards' else m]"):return profiles
+      'p = profiles[m]',"p = profiles['leaf' if m == 'leafcards' else m]",
+      "p = profiles['leaf' if m in ('leafcards', 'ricecards') else m]"):return profiles
   if node.id=='p':
    if not isinstance(parent,ast.Attribute) or parent.attr not in fields:return profiles
    direct.add(parent.attr)
@@ -201,7 +202,7 @@ def finish_inputs(path,stable=False,assignment='assign',*,room=False):
    if not isinstance(fn,ast.FunctionDef):continue
    if fn.name=='material':
     for node in fn.body:
-     if isinstance(node,ast.If) and not node.orelse and ast.unparse(node.test)=="m == 'leafcards'":
+     if isinstance(node,ast.If) and not node.orelse and ast.unparse(node.test) in ("m == 'leafcards'","m in ('leafcards', 'ricecards')"):
       cutout.append(ast.get_source_segment(source,node))
       lines[node.lineno-1:node.end_lineno]=['']*(node.end_lineno-node.lineno+1)
    if fn.name=='optional_profiles' and fn.name not in referenced and not fn.decorator_list and not fn.returns and not fn.args.defaults and not fn.args.kw_defaults and not fn.args.args:
@@ -228,7 +229,8 @@ def finish_inputs(path,stable=False,assignment='assign',*,room=False):
   # Blender and system Python can omit different empty fields in ast.dump.
   common.append(ast.get_source_segment(source,statement) if stable else ast.dump(statement))
  if room and assignment=='assign':profiles=room_profiles(body,profiles)
- if cutout:profiles['leafcards']=[profiles.get('leaf'),key(cutout)]
+ if cutout:
+  for card in ('leafcards','ricecards'):profiles[card]=[profiles.get('leaf'),key(cutout)]
  for name,stain in stains.items():
   profiles[name]={**stain,'base':profiles[stain['substrate']]}
  return key(common),profiles
@@ -261,7 +263,8 @@ class Soil:
   self.skip=set(self.doc.get('skip',()))
   common,self.materials=finish_inputs(shader,stable=True,assignment='register',room=room)
   self.materials.update(self.doc.get('materials',{}))
-  if 'leaf' in self.materials:self.materials['leafcards']=self.materials['leaf']
+  if 'leaf' in self.materials:
+   for card in ('leafcards','ricecards'):self.materials[card]=self.materials['leaf']
   self.program=key([common,*[hashit(p.read_bytes()) if p.is_file() else None for p in (render,beds)]])
   # The strength option preserves the authored calculation at 1x. Only
   # these two exact, tested programme pairs can reuse the prior receipts.
@@ -328,7 +331,7 @@ def soil_keys(lit,unlit,groups):
 
 def surface_input(name,settings,profiles,directory):
  files=[directory/(source_name(name,profiles)+suffix+'.png') for suffix in ('','_n','_s','_r')]
- if name=='leafcards':files.append(directory/'leafcards_a.png')
+ if name in ('leafcards','ricecards'):files.append(directory/(name+'_a.png'))
  return key([settings,profiles.get(name),[(p.name,hashit(p.read_bytes())) for p in files if p.is_file()]])
 
 def details(city,profiles):

@@ -40,6 +40,7 @@ FAMILIES={
   'Refine inlaid and worn surfaces, validate other room/house sizes and stairs, support surfaces and native functional reserve contract; actual occupied terrace backs and service space.'),
  'timber':('Raised wet-quarter work and domestic timber',[
   ('Historical shell/joint trial','research/Physical/L1-02/loading.md'),
+  ('Current quay fit and native needs','research/Physical/quay-planning/PLAN.md'),
   ('Historical indoor safe house','research/Physical/L1-01/Indoor/TwoLanterns/Work-0.jpg')],
   'Fresh study of piling and joined raised quay, deck rails, real grade and supporting footing; warehouses, tavern, stealth patrol and paired iron lantern roles; re-review stock and native bindings.'),
  'reed':('Reed housing and wet-ground thresholds',[
@@ -54,7 +55,7 @@ OTHER=[
  ('Fort Thornmoth: independent Imperial hilltop and service spaces','Current distinct farther cut and packing','research/Physical/fort-stock/world-lod-far/README.md',
   'Installed world cuts and gate piers, hoarding, separate active bar reference, real hill support, yard/rooms, approach and native tests.'),
  ('Saltrice fields and irrigated network','Current grade-adapted crossing stock','research/Physical/fields-crossing/grade/README.md',
-  'Improve crop and stone detail; installed terrain and wet mouth connection; actual roots, wet/dry contact, lower collector outfall and six native harvests remain.'),
+  'Actual rice mixed material proof: fields-crossing/rice-mixed23/REPORT.md. Improve crop shape and distance; installed terrain and wet mouth connection, lower collector and six native harvests remain.'),
  ('Roads, retaining walls, quays, bridges and designed public spaces','Current plan','blocks/README.md',
   'Physical paired grey/finish study per distinct route and grade; bearing, clear way, actual drainage, all authored outdoor space boundaries and focus.'),
 ]

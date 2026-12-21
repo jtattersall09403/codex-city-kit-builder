@@ -112,7 +112,7 @@ def bake(key,scale,distant,preset="clean",*,bundle=None):
    piece=v[start:stop]
    # Per-triangle integer UV shift preserves texel phase while bounding half-float coordinates.
    uv=piece[:,6:].reshape(-1,3,2)
-   minuv=min(minuv,pack_uv(uv,key,atlas=m=="leafcards"))
+   minuv=min(minuv,pack_uv(uv,key,atlas=m in finish.CUTOUTS))
    color=None
    keyed=weld_key(piece,None if member is None else member[start:stop])
    if preset=='clean' and m not in finish.STAINS:
@@ -230,7 +230,7 @@ def estimate(variants,indexed=False):
     for first in range(0,n,60000):
      g=rows[first:first+60000].copy()
      g[:,7]=1-g[:,7]
-     pack_uv(g[:,6:].reshape(-1,3,2),key,atlas=m=="leafcards")
+     pack_uv(g[:,6:].reshape(-1,3,2),key,atlas=m in finish.CUTOUTS)
      g[g==0]=0
      keyed=wedge_key(g)
      vertices+=len(np.unique(keyed.view('V'+str(keyed.shape[1]*keyed.itemsize))))
@@ -249,7 +249,7 @@ def estimate(variants,indexed=False):
 
 def run(*,estimate_only=False,indexed=False,namespace='gideon'):
  import leaf_transfer
- with leaf_transfer.bindings(leaf_transfer.enabled(model_data())):
+ with leaf_transfer.bindings(leaf_transfer.active(model_data())):
   return _run(estimate_only=estimate_only,indexed=indexed,namespace=namespace)
 def _run(*,estimate_only=False,indexed=False,namespace='gideon'):
  reservations.identity('',namespace)
@@ -261,7 +261,7 @@ def _run(*,estimate_only=False,indexed=False,namespace='gideon'):
  with open('Review/readback.csv','w') as stream:
   strength=soil_strength() if soiled else 1.
   report=strength!=1
-  cards='leafcards' in model_data()['surfaces']
+  cards=set(finish.CUTOUTS)&model_data()['surfaces'].keys()
   if cards:
    from packcheck import decode
    decode.cache_clear()
@@ -270,10 +270,14 @@ def _run(*,estimate_only=False,indexed=False,namespace='gideon'):
    for l in [0,1]:
     r=bake(k,s,l,preset)
     if not r:continue
-    n=sum(v//3 for m,i,v in model_data()['pieces'][k][str(l)] if m=='leafcards')
+    by_card=Counter()
+    for m,i,v in model_data()['pieces'][k][str(l)]:
+     if m in cards:by_card[m]+=v//3
+    n=sum(by_card.values())
     if n:
-     verts=decode(out/(r[0]+'.nif'))[0]['leafcards']
-     if len(verts)!=3*n:raise ValueError((k,l,'mask count changed'))
+     parts=decode(out/(r[0]+'.nif'))[0]
+     if {m:len(parts[m])//3 for m in cards if m in parts}!=dict(by_card):
+      raise ValueError((k,l,'mask count or material changed'))
     w.writerow(r+([0. if preset=='clean' else strength] if report else [])+([n] if cards else []))
    stream.flush()
  Path('survey/placements.json').write_text(json.dumps(refs,separators=(',',':')))

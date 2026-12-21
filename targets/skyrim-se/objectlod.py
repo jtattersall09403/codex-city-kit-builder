@@ -43,7 +43,7 @@ def triangles(parts):
     """Corners, normals, areas, centroids and materials of the triangles of {material: (N,8) corners}."""
     out = []
     for m, rows in parts.items():
-        if m == 'leafcards' or not len(rows): continue
+        if m in ('leafcards','ricecards') or not len(rows): continue
         t = np.asarray(rows, float)[:, :3].reshape(-1, 3, 3)
         c = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]); a = np.linalg.norm(c, axis=1)
         keep = a > 1e-12

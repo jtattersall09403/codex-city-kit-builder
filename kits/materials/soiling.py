@@ -99,7 +99,7 @@ def rgb(material,xyz,normals,bounds,preset,strength=1.,*,key=None):
  d=config()
  if preset=='clean' or strength==0:return np.ones((len(xyz),3),'f')
  if not 0<=strength<=2:raise ValueError(strength)
- gain,warm=d['materials']['leaf' if material=='leafcards' else material]
+ gain,warm=d['materials']['leaf' if material in ('leafcards','ricecards') else material]
  amount,base,spray,dust,*colour=d['profiles'][preset]
  x,y,z=np.asarray(xyz,'f').T
  nz=np.clip(np.asarray(normals,'f')[:,2],-1.,1.)
@@ -143,8 +143,9 @@ def publish(path='atlas'):
  rooms=folder/'rooms/index.json'
  keys={v['shell'] for v in json.loads(rooms.read_bytes()).values()} if rooms.exists() else set()
  report={k:d[k] for k in ('profiles','materials','default')}
- if 'leafcards' in json.loads((folder/'city.json').read_bytes())['surfaces']:
-  report['materials']={**report['materials'],'leafcards':d['materials']['leaf']}
+ for card in ('leafcards','ricecards'):
+  if card in json.loads((folder/'city.json').read_bytes())['surfaces']:
+   report['materials']={**report['materials'],card:d['materials']['leaf']}
  report.update(skip=d.get('skip',[]),sections={s:resolve(s,'') for s in sorted(sections)},rooms={r:resolve('','',r) for r in sorted(keys)})
  from soil_beds import bed,origin
  for shell in list(keys):

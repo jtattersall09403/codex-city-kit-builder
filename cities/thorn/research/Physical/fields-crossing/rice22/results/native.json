@@ -1,0 +1,418 @@
+{
+ "scope": "Isolated rice-only leafcards material key; coexistence not implemented. No game project changes.",
+ "writer": "b387aa0118abc4bced80afeff7ab9553a83864a02853e6634e19c3c5cddc88fd",
+ "physical": "2f15cf226f22d0cb5ef69b4ce90caa9cd5772f9fbfaea1dc7e462cd063c69822",
+ "variants": {
+  "primary": {
+   "atlas": {
+    "city.json": "25ca3f1f9158895497f850fabad2f951ea8db41e9d1e36a73a588325fb2c7fb0",
+    "city0.bin": "c437f181404697c28dbb33f8e568da3fe6db61b6bf171987e1cbd906d243c6fb",
+    "city1.bin": "5f0ed0eb71a005d61ac5fff086356e6b32e77555d6776074254c81dd18e44e57"
+   },
+   "stock": "Saltrice",
+   "canonical": "Saltrice",
+   "patch": {
+    "nx": 9,
+    "ny": 7,
+    "pitch": 0.55,
+    "reserves": []
+   },
+   "nativeStaticOnly": true,
+   "maskedLeaves": true,
+   "streams": {
+    "near": {
+     "nif": {
+      "filename": "ARGGidSaltrice_soil_street.nif",
+      "digest": "a0bd980ffc7975e929d80ee545ee5b16b29e95cfa37f1aea6f3a9c827ce130c4",
+      "bytes": 202003,
+      "triangles": 2520,
+      "parts": {
+       "leafcards": 1512,
+       "rush": 1008
+      },
+      "collisionTriangles": 0,
+      "collisionLayers": [],
+      "collisionErrorUnits": 0.0,
+      "errors": {
+       "positionUnits": 0.0,
+       "normalComponent": 0.0039211083860959395,
+       "uvRepeat": 0.00023436546325683594,
+       "rgb": 0,
+       "tangentDotNormal": 0.0052748942714340025
+      },
+      "shaders": [
+       {
+        "material": "leafcards",
+        "flags": [
+         2147484417,
+         32817
+        ],
+        "gloss": 17.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.5199999809265137,
+        "textures": [
+         "textures\\Argonia\\Gideon\\leafcards.dds",
+         "textures\\Argonia\\Gideon\\leafcards_n.dds"
+        ]
+       },
+       {
+        "material": "rush",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 6.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.28999999165534973,
+        "textures": [
+         "textures\\Argonia\\Gideon\\rush.dds",
+         "textures\\Argonia\\Gideon\\rush_n.dds"
+        ]
+       }
+      ],
+      "shapes": 2,
+      "vertices": 5808,
+      "minHalfUVArea2": 0.00034450856037437916
+     },
+     "physical": {
+      "roots": 63,
+      "rootMinMax_m": [
+       -0.03018580563366413,
+       -0.028999999165534973
+      ],
+      "bounds": [
+       [
+        -2.491262197494507,
+        -1.9899497032165527,
+        -0.04392664507031441
+       ],
+       [
+        2.5467073917388916,
+        1.9622377157211304,
+        0.9896451830863953
+       ]
+      ],
+      "reserveClearance_m": [],
+      "triangles": 2520
+     }
+    },
+    "mid": {
+     "nif": {
+      "filename": "ARGGidSaltrice_soil_street_lod_0.nif",
+      "digest": "e71733177365e8c8fc7391f499ba0961116af118ff429af262398851d5e13e48",
+      "bytes": 89227,
+      "triangles": 1260,
+      "parts": {
+       "leafcards": 756,
+       "rush": 504
+      },
+      "collisionTriangles": 0,
+      "collisionLayers": [],
+      "collisionErrorUnits": 0.0,
+      "errors": {
+       "positionUnits": 0.0,
+       "normalComponent": 0.003921443574568806,
+       "uvRepeat": 0.00023436546325683594,
+       "rgb": 0,
+       "tangentDotNormal": 0.0053056516724335895
+      },
+      "shaders": [
+       {
+        "material": "leafcards",
+        "flags": [
+         2147484417,
+         32817
+        ],
+        "gloss": 17.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.5199999809265137,
+        "textures": [
+         "textures\\Argonia\\Gideon\\leafcards.dds",
+         "textures\\Argonia\\Gideon\\leafcards_n.dds"
+        ]
+       },
+       {
+        "material": "rush",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 6.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.28999999165534973,
+        "textures": [
+         "textures\\Argonia\\Gideon\\rush.dds",
+         "textures\\Argonia\\Gideon\\rush_n.dds"
+        ]
+       }
+      ],
+      "shapes": 2,
+      "vertices": 2520,
+      "minHalfUVArea2": 0.0007326758932322264
+     },
+     "physical": {
+      "roots": 63,
+      "rootMinMax_m": [
+       -0.030127491801977158,
+       -0.024423496797680855
+      ],
+      "bounds": [
+       [
+        -2.491118907928467,
+        -1.9866951704025269,
+        -0.04180051013827324
+       ],
+       [
+        2.5482797622680664,
+        1.9521723985671997,
+        0.9908060431480408
+       ]
+      ],
+      "reserveClearance_m": [],
+      "triangles": 1260
+     }
+    }
+   }
+  },
+  "alternate": {
+   "atlas": {
+    "city.json": "c8f0056e0c022d10a5cfacec9585de1f50d11cf9503a12fa8fb8b9a5342448d9",
+    "city0.bin": "58eb8d628d3239d7ccf2603c1b7f41581840d5dd4b10ee71b660c6147a3b279d",
+    "city1.bin": "cb67475ff90ffa7f91166c96ba56ec0ae0d5ff4083fa4862e89aaa6bd97abe7c"
+   },
+   "stock": "ThornSaltrice",
+   "canonical": "ThornSaltrice",
+   "patch": {
+    "nx": 6,
+    "ny": 5,
+    "pitch": 0.55,
+    "reserves": [
+     [
+      0.0,
+      0.0,
+      0.48
+     ],
+     [
+      0.82,
+      -0.54,
+      0.48
+     ]
+    ]
+   },
+   "nativeStaticOnly": true,
+   "maskedLeaves": true,
+   "streams": {
+    "near": {
+     "nif": {
+      "filename": "ARGGidThornSaltrice_soil_street.nif",
+      "digest": "f94a6d7e3c2073b7bb3ddc2c5ef83713d230a4f5a252b642a24a2023579ef8d4",
+      "bytes": 52227,
+      "triangles": 640,
+      "parts": {
+       "leafcards": 384,
+       "rush": 256
+      },
+      "collisionTriangles": 0,
+      "collisionLayers": [],
+      "collisionErrorUnits": 0.0,
+      "errors": {
+       "positionUnits": 0.0,
+       "normalComponent": 0.00390444479736618,
+       "uvRepeat": 0.00023436546325683594,
+       "rgb": 0,
+       "tangentDotNormal": 0.0051518646674356405
+      },
+      "shaders": [
+       {
+        "material": "leafcards",
+        "flags": [
+         2147484417,
+         32817
+        ],
+        "gloss": 17.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.5199999809265137,
+        "textures": [
+         "textures\\Argonia\\Gideon\\leafcards.dds",
+         "textures\\Argonia\\Gideon\\leafcards_n.dds"
+        ]
+       },
+       {
+        "material": "rush",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 6.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.28999999165534973,
+        "textures": [
+         "textures\\Argonia\\Gideon\\rush.dds",
+         "textures\\Argonia\\Gideon\\rush_n.dds"
+        ]
+       }
+      ],
+      "shapes": 2,
+      "vertices": 1480,
+      "minHalfUVArea2": 0.0003494194243103266
+     },
+     "physical": {
+      "roots": 16,
+      "rootMinMax_m": [
+       -0.02902630716562271,
+       -0.028999999165534973
+      ],
+      "bounds": [
+       [
+        -1.7318077087402344,
+        -1.4900405406951904,
+        -0.04327515512704849
+       ],
+       [
+        1.6921281814575195,
+        1.471248984336853,
+        0.9368374347686768
+       ]
+      ],
+      "reserveClearance_m": [
+       [
+        0.0,
+        0.0,
+        0.48,
+        0.6232439606792087
+       ],
+       [
+        0.82,
+        -0.54,
+        0.48,
+        0.8227202724600368
+       ]
+      ],
+      "triangles": 640
+     }
+    },
+    "mid": {
+     "nif": {
+      "filename": "ARGGidThornSaltrice_soil_street_lod_0.nif",
+      "digest": "a377cdf4c4dfc616baa9aa7bf2ad16d4ec3698aed22f5b2ed508b1544679f418",
+      "bytes": 23427,
+      "triangles": 320,
+      "parts": {
+       "leafcards": 192,
+       "rush": 128
+      },
+      "collisionTriangles": 0,
+      "collisionLayers": [],
+      "collisionErrorUnits": 0.0,
+      "errors": {
+       "positionUnits": 0.0,
+       "normalComponent": 0.003919400070227841,
+       "uvRepeat": 0.00023436546325683594,
+       "rgb": 0,
+       "tangentDotNormal": 0.005213379469434717
+      },
+      "shaders": [
+       {
+        "material": "leafcards",
+        "flags": [
+         2147484417,
+         32817
+        ],
+        "gloss": 17.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.5199999809265137,
+        "textures": [
+         "textures\\Argonia\\Gideon\\leafcards.dds",
+         "textures\\Argonia\\Gideon\\leafcards_n.dds"
+        ]
+       },
+       {
+        "material": "rush",
+        "flags": [
+         2147484417,
+         32801
+        ],
+        "gloss": 6.0,
+        "specular": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "strength": 0.28999999165534973,
+        "textures": [
+         "textures\\Argonia\\Gideon\\rush.dds",
+         "textures\\Argonia\\Gideon\\rush_n.dds"
+        ]
+       }
+      ],
+      "shapes": 2,
+      "vertices": 640,
+      "minHalfUVArea2": 0.000738995848223567
+     },
+     "physical": {
+      "roots": 16,
+      "rootMinMax_m": [
+       -0.029129134491086006,
+       -0.024190181866288185
+      ],
+      "bounds": [
+       [
+        -1.7228367328643799,
+        -1.4781466722488403,
+        -0.041242070496082306
+       ],
+       [
+        1.678334355354309,
+        1.4630132913589478,
+        0.9381858706474304
+       ]
+      ],
+      "reserveClearance_m": [
+       [
+        0.0,
+        0.0,
+        0.48,
+        0.6332239385304528
+       ],
+       [
+        0.82,
+        -0.54,
+        0.48,
+        0.8099258069679516
+       ]
+      ],
+      "triangles": 320
+     }
+    }
+   }
+  }
+ }
+}

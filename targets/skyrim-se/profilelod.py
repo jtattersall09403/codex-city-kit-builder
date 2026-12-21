@@ -64,7 +64,7 @@ def silhouette(parts,tolerance=.06,axis=1,merges=None,occlude=None,side=None,sid
     envelope=side_envelope([parts[m] for m in side if m in parts],axis,tolerance) if side and axis in (0,1) else None
     projections={}
     for material,rows in parts.items():
-        if material=='leafcards':continue
+        if material in ('leafcards','ricecards'):continue
         t=np.asarray(rows,float)[:,:3].reshape(-1,3,3);q=t[:,:,uu]
         area=np.abs(np.linalg.det(np.stack([q[:,1]-q[:,0],q[:,2]-q[:,0]],axis=1)))*.5
         p=unary_union([Polygon(v).buffer(0) for v,a in zip(q,area) if a>1e-8])

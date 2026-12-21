@@ -284,7 +284,7 @@ def economies(site,groups,pol,points,radius=None):
     for m,_,_,n in site.chunks[k][level]:
      if not n:continue
      pairs[cell][level].add(substrate(m))
-     if m=='leafcards':cut+=n//3
+     if m in ('leafcards','ricecards'):cut+=n//3
      if level:blocks[tuple(c//4 for c in cell)]+=n//3
  small=pol['lod']['smallUnits']/UNIT;bare=[];needless=[]
  used=Counter(r[0] for r in rows)

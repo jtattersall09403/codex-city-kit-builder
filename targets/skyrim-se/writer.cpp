@@ -64,7 +64,7 @@ int main(int argc,char** argv){
   shader->bslspShaderType=0;
   shader->shaderFlags1=lod?0x80400300:0x80000301;
   shader->shaderFlags2=0x8001;
-  cutouts.push_back(!lod&&mat=="leafcards");
+  cutouts.push_back(!lod&&(mat=="leafcards" || mat=="ricecards"));
   if(cutouts.back()){
    // Rigid architectural foliage. Test cutout coverage without a blended pass.
    shader->SetDoubleSided(true);

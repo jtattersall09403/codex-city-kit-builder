@@ -127,7 +127,7 @@ def main():
     summary=dict(version=versions,audit=audit,rows={},errors={})
     with contextlib.chdir(site):
         keys=set(opt.only or read(Path('materials/index.json')))
-        if not opt.only and leaf_transfer.installed():keys.add('leafcards')
+        if not opt.only:keys.update(leaf_transfer.installed_keys())
         keys.discard('silt')
         import re
         if not keys or any(not re.fullmatch('[A-Za-z0-9_-]+',k) for k in keys):raise ValueError('Invalid keys')

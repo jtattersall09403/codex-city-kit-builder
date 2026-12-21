@@ -16,6 +16,8 @@ class Finish(NamedTuple):
  bright:int
  metal:float=0
 
+CUTOUTS=('leafcards','ricecards')
+
 profiles={}
 def assign(keys,*settings):
  for key in keys.split():profiles[key]=Finish(*settings)
@@ -75,7 +77,7 @@ def material(b,m,root='materials',*,soiled=False):
  root=Path(root).resolve()
  name=m
  m=substrate(m)
- p=profiles['leaf' if m=='leafcards' else m]
+ p=profiles['leaf' if m in ('leafcards','ricecards') else m]
  mat=b.data.materials.new(name);mat.use_nodes=True
  nt=mat.node_tree;n=nt.nodes;bs=n['Principled BSDF']
  bs.inputs['Roughness'].default_value=.5*(p.rough+p.smooth)
@@ -87,7 +89,7 @@ def material(b,m,root='materials',*,soiled=False):
   if linear:tex.image.colorspace_settings.name='Non-Color'
   return tex
  diffuse=image(m,False);normal=image(m+'_n',True)
- if m=='leafcards':
+ if m in ('leafcards','ricecards'):
   coverage=image(m+'_a',True)
   test=n.new('ShaderNodeMath');test.operation='GREATER_THAN'
   test.inputs[1].default_value=.5
@@ -218,4 +220,4 @@ if __name__=='__main__':main()
 
 def optional_profiles():
  """Sheet responses are activated only when the corresponding bake is requested."""
- return {'leafcards':profiles['leaf'],'steptile':Finish(.94,.45,1,.37,13,.43,12,124)}
+ return {**{k:profiles['leaf'] for k in CUTOUTS},'steptile':Finish(.94,.45,1,.37,13,.43,12,124)}

@@ -87,7 +87,7 @@ def form(key,level,mesh,detail='site',*,origin=None,meta=None,seal=False,profile
  support={} if seal and profile!='game' and not fitted else None
  for mat,v in mesh.items():
   if not len(v):continue
-  if mat=='leafcards':continue  # bow and crease are built along the stem, never detach the root
+  if mat in ('leafcards','ricecards'):continue  # bow and crease are built along the stem, never detach the root
   kind=lookup[mat]
   if not level and profile!='game':
    pitch,span=density(key,kind,detail)

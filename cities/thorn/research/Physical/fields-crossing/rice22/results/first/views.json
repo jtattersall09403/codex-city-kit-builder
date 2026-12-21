@@ -1,0 +1,2848 @@
+{
+ "scope": "Material key leafcards belongs to standalone rice-only coupon. Existing leafcards atlas must never be overwritten in combined city.",
+ "source": "f62e3956dfd8bf881ccaa3ae29311e144e2047f83db3335c7c67d7d31f57504c",
+ "atlas": {
+  "city.json": "25ca3f1f9158895497f850fabad2f951ea8db41e9d1e36a73a588325fb2c7fb0",
+  "city0.bin": "c437f181404697c28dbb33f8e568da3fe6db61b6bf171987e1cbd906d243c6fb",
+  "city1.bin": "5f0ed0eb71a005d61ac5fff086356e6b32e77555d6776074254c81dd18e44e57"
+ },
+ "alternate": {
+  "city.json": "c8f0056e0c022d10a5cfacec9585de1f50d11cf9503a12fa8fb8b9a5342448d9",
+  "city0.bin": "58eb8d628d3239d7ccf2603c1b7f41581840d5dd4b10ee71b660c6147a3b279d",
+  "city1.bin": "cb67475ff90ffa7f91166c96ba56ec0ae0d5ff4083fa4862e89aaa6bd97abe7c"
+ },
+ "views": {
+  "eye-grey.jpg": {
+   "eye": [
+    -2.9,
+    -5.65,
+    1.75
+   ],
+   "aim": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "sun": [
+    0.32121893763542175,
+    -0.6094923615455627,
+    0.7248017191886902
+   ],
+   "lens": 42.0,
+   "width": 1200,
+   "height": 900,
+   "ambientSamples": 5,
+   "covered": 776720,
+   "reverse": 153915,
+   "materials": {
+    "wet": [
+     "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+     "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+    ],
+    "oldstone": [
+     "e98146c70a0d7ec811c69e07e8b19f1f056da4411fe39962bad215fb5a9126d3",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "splash": [
+     "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "patina": [
+     "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+     "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+    ],
+    "earth": [
+     "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+     "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+    ],
+    "endgrain": [
+     "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+     "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+    ],
+    "drift": [
+     "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+     "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+    ],
+    "oak": [
+     "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    ],
+    "leafcards": [
+     "df38318b92be133b7bad78f48f34f523941792083065bd83dc3afc187710a802",
+     "e0d94dec415c3a7b9ef9b5470f74a092099685dbd377bbc57dcc814f4e5bb997"
+    ],
+    "rush": [
+     "886f798230a5ffae7705f1b3c07d4cbed46b635544db2029825a521808d36b0a",
+     "d6e22d71707df5d7edcda91b58a4aeeeda30e84d5655c08137324290432f8be8"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "FieldContext-1",
+     "operator": "saltrice coupon",
+     "pixels": 312797,
+     "reversePixels": 0,
+     "seenTriangles": 246,
+     "peakPixels": 61995,
+     "peak": [
+      "earth",
+      2
+     ],
+     "largestDiscMM": 2801.07,
+     "largest": [
+      "earth",
+      15
+     ],
+     "maskedReversePixels": 0,
+     "opaqueReversePixels": 0
+    },
+    {
+     "family": "Saltrice-2",
+     "operator": "saltrice coupon",
+     "pixels": 275086,
+     "reversePixels": 100105,
+     "seenTriangles": 400,
+     "peakPixels": 6369,
+     "peak": [
+      "leafcards",
+      1260
+     ],
+     "largestDiscMM": 205.77,
+     "largest": [
+      "leafcards",
+      938
+     ],
+     "maskedReversePixels": 99792,
+     "opaqueReversePixels": 313
+    },
+    {
+     "family": "FieldCross-0",
+     "operator": "saltrice coupon",
+     "pixels": 89393,
+     "reversePixels": 0,
+     "seenTriangles": 118,
+     "peakPixels": 11018,
+     "peak": [
+      "oldstone",
+      26
+     ],
+     "largestDiscMM": 1310.23,
+     "largest": [
+      "oldstone",
+      21
+     ],
+     "maskedReversePixels": 0,
+     "opaqueReversePixels": 0
+    },
+    {
+     "family": "Saltrice-5",
+     "operator": "saltrice coupon",
+     "pixels": 59385,
+     "reversePixels": 30921,
+     "seenTriangles": 1315,
+     "peakPixels": 466,
+     "peak": [
+      "leafcards",
+      4547
+     ],
+     "largestDiscMM": 207.92,
+     "largest": [
+      "leafcards",
+      4688
+     ],
+     "maskedReversePixels": 30805,
+     "opaqueReversePixels": 116
+    },
+    {
+     "family": "Saltrice-3",
+     "operator": "saltrice coupon",
+     "pixels": 30215,
+     "reversePixels": 15525,
+     "seenTriangles": 430,
+     "peakPixels": 836,
+     "peak": [
+      "leafcards",
+      2532
+     ],
+     "largestDiscMM": 204.82,
+     "largest": [
+      "leafcards",
+      2947
+     ],
+     "maskedReversePixels": 15478,
+     "opaqueReversePixels": 47
+    },
+    {
+     "family": "Saltrice-4",
+     "operator": "saltrice coupon",
+     "pixels": 9844,
+     "reversePixels": 7364,
+     "seenTriangles": 31,
+     "peakPixels": 1847,
+     "peak": [
+      "leafcards",
+      3187
+     ],
+     "largestDiscMM": 208.15,
+     "largest": [
+      "leafcards",
+      3179
+     ],
+     "maskedReversePixels": 7225,
+     "opaqueReversePixels": 139
+    }
+   ],
+   "note": "Isolated two-sided source geometry. Native repeat bilinear alpha >= 0.5 on primary, sun and ambient rays. Reverse includes masked backs. Disc size measures the full supporting triangle. No alpha mipmaps or game compression.",
+   "maskedPixels": 372574,
+   "maskedReverse": 153300,
+   "opaqueReverse": 615,
+   "alphaSHA256": "442887fe711a348c66d536f294b78ef3d62d8ab679a2ca83b0ceb7796fd86505",
+   "cutout": {
+    "primary": {
+     "rays": 1080000,
+     "discarded": 1423572,
+     "maxDepth": 17,
+     "holes": 509491,
+     "throughToSurface": 479022
+    },
+    "sun": {
+     "rays": 776720,
+     "discarded": 266412,
+     "maxDepth": 6,
+     "holes": 185706,
+     "throughToSurface": 29340
+    },
+    "ambient": {
+     "rays": 3883600,
+     "discarded": 3055170,
+     "maxDepth": 24,
+     "holes": 1364740,
+     "throughToSurface": 791901
+    }
+   },
+   "atlas": "25ca3f1f9158895497f850fabad2f951ea8db41e9d1e36a73a588325fb2c7fb0",
+   "mesh": "c437f181404697c28dbb33f8e568da3fe6db61b6bf171987e1cbd906d243c6fb",
+   "level": 0,
+   "view": [
+    [
+     -2.9,
+     -5.65,
+     1.75
+    ],
+    [
+     0,
+     0,
+     0.2
+    ],
+    42.0
+   ],
+   "renderer": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101",
+   "sunDirection": [
+    0.39,
+    -0.74,
+    0.88
+   ],
+   "triangles": 13366,
+   "grey": true,
+   "image": "775bb1a947700ab94e4b37b2bac7a52b86a5f398c11494b680bdf26fd098264f"
+  },
+  "eye.jpg": {
+   "eye": [
+    -2.9,
+    -5.65,
+    1.75
+   ],
+   "aim": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "sun": [
+    0.32121893763542175,
+    -0.6094923615455627,
+    0.7248017191886902
+   ],
+   "lens": 42.0,
+   "width": 1200,
+   "height": 900,
+   "ambientSamples": 5,
+   "covered": 776720,
+   "reverse": 153915,
+   "materials": {
+    "wet": [
+     "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+     "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+    ],
+    "oldstone": [
+     "e98146c70a0d7ec811c69e07e8b19f1f056da4411fe39962bad215fb5a9126d3",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "splash": [
+     "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "patina": [
+     "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+     "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+    ],
+    "earth": [
+     "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+     "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+    ],
+    "endgrain": [
+     "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+     "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+    ],
+    "drift": [
+     "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+     "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+    ],
+    "oak": [
+     "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    ],
+    "leafcards": [
+     "df38318b92be133b7bad78f48f34f523941792083065bd83dc3afc187710a802",
+     "e0d94dec415c3a7b9ef9b5470f74a092099685dbd377bbc57dcc814f4e5bb997"
+    ],
+    "rush": [
+     "886f798230a5ffae7705f1b3c07d4cbed46b635544db2029825a521808d36b0a",
+     "d6e22d71707df5d7edcda91b58a4aeeeda30e84d5655c08137324290432f8be8"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "FieldContext-1",
+     "operator": "saltrice coupon",
+     "pixels": 312797,
+     "reversePixels": 0,
+     "seenTriangles": 246,
+     "peakPixels": 61995,
+     "peak": [
+      "earth",
+      2
+     ],
+     "largestDiscMM": 2801.07,
+     "largest": [
+      "earth",
+      15
+     ],
+     "maskedReversePixels": 0,
+     "opaqueReversePixels": 0
+    },
+    {
+     "family": "Saltrice-2",
+     "operator": "saltrice coupon",
+     "pixels": 275086,
+     "reversePixels": 100105,
+     "seenTriangles": 400,
+     "peakPixels": 6369,
+     "peak": [
+      "leafcards",
+      1260
+     ],
+     "largestDiscMM": 205.77,
+     "largest": [
+      "leafcards",
+      938
+     ],
+     "maskedReversePixels": 99792,
+     "opaqueReversePixels": 313
+    },
+    {
+     "family": "FieldCross-0",
+     "operator": "saltrice coupon",
+     "pixels": 89393,
+     "reversePixels": 0,
+     "seenTriangles": 118,
+     "peakPixels": 11018,
+     "peak": [
+      "oldstone",
+      26
+     ],
+     "largestDiscMM": 1310.23,
+     "largest": [
+      "oldstone",
+      21
+     ],
+     "maskedReversePixels": 0,
+     "opaqueReversePixels": 0
+    },
+    {
+     "family": "Saltrice-5",
+     "operator": "saltrice coupon",
+     "pixels": 59385,
+     "reversePixels": 30921,
+     "seenTriangles": 1315,
+     "peakPixels": 466,
+     "peak": [
+      "leafcards",
+      4547
+     ],
+     "largestDiscMM": 207.92,
+     "largest": [
+      "leafcards",
+      4688
+     ],
+     "maskedReversePixels": 30805,
+     "opaqueReversePixels": 116
+    },
+    {
+     "family": "Saltrice-3",
+     "operator": "saltrice coupon",
+     "pixels": 30215,
+     "reversePixels": 15525,
+     "seenTriangles": 430,
+     "peakPixels": 836,
+     "peak": [
+      "leafcards",
+      2532
+     ],
+     "largestDiscMM": 204.82,
+     "largest": [
+      "leafcards",
+      2947
+     ],
+     "maskedReversePixels": 15478,
+     "opaqueReversePixels": 47
+    },
+    {
+     "family": "Saltrice-4",
+     "operator": "saltrice coupon",
+     "pixels": 9844,
+     "reversePixels": 7364,
+     "seenTriangles": 31,
+     "peakPixels": 1847,
+     "peak": [
+      "leafcards",
+      3187
+     ],
+     "largestDiscMM": 208.15,
+     "largest": [
+      "leafcards",
+      3179
+     ],
+     "maskedReversePixels": 7225,
+     "opaqueReversePixels": 139
+    }
+   ],
+   "note": "Isolated two-sided source geometry. Native repeat bilinear alpha >= 0.5 on primary, sun and ambient rays. Reverse includes masked backs. Disc size measures the full supporting triangle. No alpha mipmaps or game compression.",
+   "maskedPixels": 372574,
+   "maskedReverse": 153300,
+   "opaqueReverse": 615,
+   "alphaSHA256": "442887fe711a348c66d536f294b78ef3d62d8ab679a2ca83b0ceb7796fd86505",
+   "cutout": {
+    "primary": {
+     "rays": 1080000,
+     "discarded": 1423572,
+     "maxDepth": 17,
+     "holes": 509491,
+     "throughToSurface": 479022
+    },
+    "sun": {
+     "rays": 776720,
+     "discarded": 266412,
+     "maxDepth": 6,
+     "holes": 185706,
+     "throughToSurface": 29340
+    },
+    "ambient": {
+     "rays": 3883600,
+     "discarded": 3055170,
+     "maxDepth": 24,
+     "holes": 1364740,
+     "throughToSurface": 791901
+    }
+   },
+   "atlas": "25ca3f1f9158895497f850fabad2f951ea8db41e9d1e36a73a588325fb2c7fb0",
+   "mesh": "c437f181404697c28dbb33f8e568da3fe6db61b6bf171987e1cbd906d243c6fb",
+   "level": 0,
+   "view": [
+    [
+     -2.9,
+     -5.65,
+     1.75
+    ],
+    [
+     0,
+     0,
+     0.2
+    ],
+    42.0
+   ],
+   "renderer": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101",
+   "sunDirection": [
+    0.39,
+    -0.74,
+    0.88
+   ],
+   "triangles": 13366,
+   "grey": false,
+   "image": "f1bcc6981042688cc2d85ad2aa16f1acc8ed58e184971989c115489d35a068df"
+  },
+  "eye-mid-grey.jpg": {
+   "eye": [
+    -2.9,
+    -5.65,
+    1.75
+   ],
+   "aim": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "sun": [
+    0.32121893763542175,
+    -0.6094923615455627,
+    0.7248017191886902
+   ],
+   "lens": 42.0,
+   "width": 1200,
+   "height": 900,
+   "ambientSamples": 5,
+   "covered": 776632,
+   "reverse": 157062,
+   "materials": {
+    "wet": [
+     "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+     "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+    ],
+    "oldstone": [
+     "e98146c70a0d7ec811c69e07e8b19f1f056da4411fe39962bad215fb5a9126d3",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "splash": [
+     "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "patina": [
+     "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+     "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+    ],
+    "earth": [
+     "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+     "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+    ],
+    "drift": [
+     "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+     "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+    ],
+    "oak": [
+     "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    ],
+    "leafcards": [
+     "df38318b92be133b7bad78f48f34f523941792083065bd83dc3afc187710a802",
+     "e0d94dec415c3a7b9ef9b5470f74a092099685dbd377bbc57dcc814f4e5bb997"
+    ],
+    "rush": [
+     "886f798230a5ffae7705f1b3c07d4cbed46b635544db2029825a521808d36b0a",
+     "d6e22d71707df5d7edcda91b58a4aeeeda30e84d5655c08137324290432f8be8"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "FieldContext-1",
+     "operator": "saltrice coupon",
+     "pixels": 311186,
+     "reversePixels": 0,
+     "seenTriangles": 143,
+     "peakPixels": 62046,
+     "peak": [
+      "earth",
+      2
+     ],
+     "largestDiscMM": 2801.07,
+     "largest": [
+      "earth",
+      15
+     ],
+     "maskedReversePixels": 0,
+     "opaqueReversePixels": 0
+    },
+    {
+     "family": "Saltrice-2",
+     "operator": "saltrice coupon",
+     "pixels": 276622,
+     "reversePixels": 102959,
+     "seenTriangles": 220,
+     "peakPixels": 7764,
+     "peak": [
+      "leafcards",
+      551
+     ],
+     "largestDiscMM": 305.56,
+     "largest": [
+      "leafcards",
+      716
+     ],
+     "maskedReversePixels": 102704,
+     "opaqueReversePixels": 255
+    },
+    {
+     "family": "FieldCross-0",
+     "operator": "saltrice coupon",
+     "pixels": 89794,
+     "reversePixels": 0,
+     "seenTriangles": 70,
+     "peakPixels": 11042,
+     "peak": [
+      "oldstone",
+      31
+     ],
+     "largestDiscMM": 1310.23,
+     "largest": [
+      "oldstone",
+      26
+     ],
+     "maskedReversePixels": 0,
+     "opaqueReversePixels": 0
+    },
+    {
+     "family": "Saltrice-5",
+     "operator": "saltrice coupon",
+     "pixels": 59381,
+     "reversePixels": 31404,
+     "seenTriangles": 753,
+     "peakPixels": 718,
+     "peak": [
+      "leafcards",
+      2522
+     ],
+     "largestDiscMM": 309.07,
+     "largest": [
+      "leafcards",
+      2469
+     ],
+     "maskedReversePixels": 31305,
+     "opaqueReversePixels": 99
+    },
+    {
+     "family": "Saltrice-3",
+     "operator": "saltrice coupon",
+     "pixels": 30226,
+     "reversePixels": 15663,
+     "seenTriangles": 265,
+     "peakPixels": 1215,
+     "peak": [
+      "leafcards",
+      1266
+     ],
+     "largestDiscMM": 305.56,
+     "largest": [
+      "leafcards",
+      1473
+     ],
+     "maskedReversePixels": 15621,
+     "opaqueReversePixels": 42
+    },
+    {
+     "family": "Saltrice-4",
+     "operator": "saltrice coupon",
+     "pixels": 9423,
+     "reversePixels": 7036,
+     "seenTriangles": 19,
+     "peakPixels": 1788,
+     "peak": [
+      "leafcards",
+      1594
+     ],
+     "largestDiscMM": 307.57,
+     "largest": [
+      "leafcards",
+      1588
+     ],
+     "maskedReversePixels": 6951,
+     "opaqueReversePixels": 85
+    }
+   ],
+   "note": "Isolated two-sided source geometry. Native repeat bilinear alpha >= 0.5 on primary, sun and ambient rays. Reverse includes masked backs. Disc size measures the full supporting triangle. No alpha mipmaps or game compression.",
+   "maskedPixels": 373852,
+   "maskedReverse": 156581,
+   "opaqueReverse": 481,
+   "alphaSHA256": "442887fe711a348c66d536f294b78ef3d62d8ab679a2ca83b0ceb7796fd86505",
+   "cutout": {
+    "primary": {
+     "rays": 1080000,
+     "discarded": 1421720,
+     "maxDepth": 20,
+     "holes": 510935,
+     "throughToSurface": 480498
+    },
+    "sun": {
+     "rays": 776632,
+     "discarded": 252302,
+     "maxDepth": 6,
+     "holes": 177811,
+     "throughToSurface": 26800
+    },
+    "ambient": {
+     "rays": 3883160,
+     "discarded": 3027656,
+     "maxDepth": 23,
+     "holes": 1360623,
+     "throughToSurface": 787377
+    }
+   },
+   "atlas": "25ca3f1f9158895497f850fabad2f951ea8db41e9d1e36a73a588325fb2c7fb0",
+   "mesh": "5f0ed0eb71a005d61ac5fff086356e6b32e77555d6776074254c81dd18e44e57",
+   "level": 1,
+   "view": [
+    [
+     -2.9,
+     -5.65,
+     1.75
+    ],
+    [
+     0,
+     0,
+     0.2
+    ],
+    42.0
+   ],
+   "renderer": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101",
+   "sunDirection": [
+    0.39,
+    -0.74,
+    0.88
+   ],
+   "triangles": 6612,
+   "grey": true,
+   "image": "9a2032e14b9293fe4ce06672d12eec4b2f0bc87ead72583cd495eada0f452730"
+  },
+  "eye-mid.jpg": {
+   "eye": [
+    -2.9,
+    -5.65,
+    1.75
+   ],
+   "aim": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "sun": [
+    0.32121893763542175,
+    -0.6094923615455627,
+    0.7248017191886902
+   ],
+   "lens": 42.0,
+   "width": 1200,
+   "height": 900,
+   "ambientSamples": 5,
+   "covered": 776632,
+   "reverse": 157062,
+   "materials": {
+    "wet": [
+     "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+     "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+    ],
+    "oldstone": [
+     "e98146c70a0d7ec811c69e07e8b19f1f056da4411fe39962bad215fb5a9126d3",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "splash": [
+     "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "patina": [
+     "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+     "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+    ],
+    "earth": [
+     "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+     "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+    ],
+    "drift": [
+     "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+     "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+    ],
+    "oak": [
+     "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    ],
+    "leafcards": [
+     "df38318b92be133b7bad78f48f34f523941792083065bd83dc3afc187710a802",
+     "e0d94dec415c3a7b9ef9b5470f74a092099685dbd377bbc57dcc814f4e5bb997"
+    ],
+    "rush": [
+     "886f798230a5ffae7705f1b3c07d4cbed46b635544db2029825a521808d36b0a",
+     "d6e22d71707df5d7edcda91b58a4aeeeda30e84d5655c08137324290432f8be8"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "FieldContext-1",
+     "operator": "saltrice coupon",
+     "pixels": 311186,
+     "reversePixels": 0,
+     "seenTriangles": 143,
+     "peakPixels": 62046,
+     "peak": [
+      "earth",
+      2
+     ],
+     "largestDiscMM": 2801.07,
+     "largest": [
+      "earth",
+      15
+     ],
+     "maskedReversePixels": 0,
+     "opaqueReversePixels": 0
+    },
+    {
+     "family": "Saltrice-2",
+     "operator": "saltrice coupon",
+     "pixels": 276622,
+     "reversePixels": 102959,
+     "seenTriangles": 220,
+     "peakPixels": 7764,
+     "peak": [
+      "leafcards",
+      551
+     ],
+     "largestDiscMM": 305.56,
+     "largest": [
+      "leafcards",
+      716
+     ],
+     "maskedReversePixels": 102704,
+     "opaqueReversePixels": 255
+    },
+    {
+     "family": "FieldCross-0",
+     "operator": "saltrice coupon",
+     "pixels": 89794,
+     "reversePixels": 0,
+     "seenTriangles": 70,
+     "peakPixels": 11042,
+     "peak": [
+      "oldstone",
+      31
+     ],
+     "largestDiscMM": 1310.23,
+     "largest": [
+      "oldstone",
+      26
+     ],
+     "maskedReversePixels": 0,
+     "opaqueReversePixels": 0
+    },
+    {
+     "family": "Saltrice-5",
+     "operator": "saltrice coupon",
+     "pixels": 59381,
+     "reversePixels": 31404,
+     "seenTriangles": 753,
+     "peakPixels": 718,
+     "peak": [
+      "leafcards",
+      2522
+     ],
+     "largestDiscMM": 309.07,
+     "largest": [
+      "leafcards",
+      2469
+     ],
+     "maskedReversePixels": 31305,
+     "opaqueReversePixels": 99
+    },
+    {
+     "family": "Saltrice-3",
+     "operator": "saltrice coupon",
+     "pixels": 30226,
+     "reversePixels": 15663,
+     "seenTriangles": 265,
+     "peakPixels": 1215,
+     "peak": [
+      "leafcards",
+      1266
+     ],
+     "largestDiscMM": 305.56,
+     "largest": [
+      "leafcards",
+      1473
+     ],
+     "maskedReversePixels": 15621,
+     "opaqueReversePixels": 42
+    },
+    {
+     "family": "Saltrice-4",
+     "operator": "saltrice coupon",
+     "pixels": 9423,
+     "reversePixels": 7036,
+     "seenTriangles": 19,
+     "peakPixels": 1788,
+     "peak": [
+      "leafcards",
+      1594
+     ],
+     "largestDiscMM": 307.57,
+     "largest": [
+      "leafcards",
+      1588
+     ],
+     "maskedReversePixels": 6951,
+     "opaqueReversePixels": 85
+    }
+   ],
+   "note": "Isolated two-sided source geometry. Native repeat bilinear alpha >= 0.5 on primary, sun and ambient rays. Reverse includes masked backs. Disc size measures the full supporting triangle. No alpha mipmaps or game compression.",
+   "maskedPixels": 373852,
+   "maskedReverse": 156581,
+   "opaqueReverse": 481,
+   "alphaSHA256": "442887fe711a348c66d536f294b78ef3d62d8ab679a2ca83b0ceb7796fd86505",
+   "cutout": {
+    "primary": {
+     "rays": 1080000,
+     "discarded": 1421720,
+     "maxDepth": 20,
+     "holes": 510935,
+     "throughToSurface": 480498
+    },
+    "sun": {
+     "rays": 776632,
+     "discarded": 252302,
+     "maxDepth": 6,
+     "holes": 177811,
+     "throughToSurface": 26800
+    },
+    "ambient": {
+     "rays": 3883160,
+     "discarded": 3027656,
+     "maxDepth": 23,
+     "holes": 1360623,
+     "throughToSurface": 787377
+    }
+   },
+   "atlas": "25ca3f1f9158895497f850fabad2f951ea8db41e9d1e36a73a588325fb2c7fb0",
+   "mesh": "5f0ed0eb71a005d61ac5fff086356e6b32e77555d6776074254c81dd18e44e57",
+   "level": 1,
+   "view": [
+    [
+     -2.9,
+     -5.65,
+     1.75
+    ],
+    [
+     0,
+     0,
+     0.2
+    ],
+    42.0
+   ],
+   "renderer": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101",
+   "sunDirection": [
+    0.39,
+    -0.74,
+    0.88
+   ],
+   "triangles": 6612,
+   "grey": false,
+   "image": "44add7bb4d0ed416c77822d2d90920189d3ec1303ab1a51405fc8973323060a2"
+  },
+  "close-grey.jpg": {
+   "eye": [
+    3.1,
+    -6.25,
+    1.12
+   ],
+   "aim": [
+    2.43,
+    -4.6,
+    0.39
+   ],
+   "sun": [
+    0.32121893763542175,
+    -0.6094923615455627,
+    0.7248017191886902
+   ],
+   "lens": 48.0,
+   "width": 1200,
+   "height": 900,
+   "ambientSamples": 5,
+   "covered": 1080000,
+   "reverse": 499932,
+   "materials": {
+    "wet": [
+     "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+     "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+    ],
+    "oldstone": [
+     "e98146c70a0d7ec811c69e07e8b19f1f056da4411fe39962bad215fb5a9126d3",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "splash": [
+     "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "patina": [
+     "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+     "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+    ],
+    "earth": [
+     "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+     "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+    ],
+    "leafcards": [
+     "df38318b92be133b7bad78f48f34f523941792083065bd83dc3afc187710a802",
+     "e0d94dec415c3a7b9ef9b5470f74a092099685dbd377bbc57dcc814f4e5bb997"
+    ],
+    "rush": [
+     "886f798230a5ffae7705f1b3c07d4cbed46b635544db2029825a521808d36b0a",
+     "d6e22d71707df5d7edcda91b58a4aeeeda30e84d5655c08137324290432f8be8"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "Saltrice-4",
+     "operator": "saltrice coupon",
+     "pixels": 771662,
+     "reversePixels": 499931,
+     "seenTriangles": 631,
+     "peakPixels": 36978,
+     "peak": [
+      "leafcards",
+      3551
+     ],
+     "largestDiscMM": 208.15,
+     "largest": [
+      "leafcards",
+      3179
+     ],
+     "maskedReversePixels": 498931,
+     "opaqueReversePixels": 1000
+    },
+    {
+     "family": "FieldContext-1",
+     "operator": "saltrice coupon",
+     "pixels": 295142,
+     "reversePixels": 1,
+     "seenTriangles": 76,
+     "peakPixels": 139981,
+     "peak": [
+      "earth",
+      72
+     ],
+     "largestDiscMM": 2801.07,
+     "largest": [
+      "earth",
+      15
+     ],
+     "maskedReversePixels": 0,
+     "opaqueReversePixels": 1
+    },
+    {
+     "family": "FieldCross-0",
+     "operator": "saltrice coupon",
+     "pixels": 13196,
+     "reversePixels": 0,
+     "seenTriangles": 78,
+     "peakPixels": 5364,
+     "peak": [
+      "oldstone",
+      26
+     ],
+     "largestDiscMM": 1310.23,
+     "largest": [
+      "oldstone",
+      21
+     ],
+     "maskedReversePixels": 0,
+     "opaqueReversePixels": 0
+    }
+   ],
+   "note": "Isolated two-sided source geometry. Native repeat bilinear alpha >= 0.5 on primary, sun and ambient rays. Reverse includes masked backs. Disc size measures the full supporting triangle. No alpha mipmaps or game compression.",
+   "maskedPixels": 767167,
+   "maskedReverse": 498931,
+   "opaqueReverse": 1001,
+   "alphaSHA256": "442887fe711a348c66d536f294b78ef3d62d8ab679a2ca83b0ceb7796fd86505",
+   "cutout": {
+    "primary": {
+     "rays": 1080000,
+     "discarded": 3001235,
+     "maxDepth": 13,
+     "holes": 901451,
+     "throughToSurface": 901451
+    },
+    "sun": {
+     "rays": 1080000,
+     "discarded": 696502,
+     "maxDepth": 6,
+     "holes": 469169,
+     "throughToSurface": 62015
+    },
+    "ambient": {
+     "rays": 5400000,
+     "discarded": 6602237,
+     "maxDepth": 23,
+     "holes": 3072244,
+     "throughToSurface": 1598453
+    }
+   },
+   "atlas": "25ca3f1f9158895497f850fabad2f951ea8db41e9d1e36a73a588325fb2c7fb0",
+   "mesh": "c437f181404697c28dbb33f8e568da3fe6db61b6bf171987e1cbd906d243c6fb",
+   "level": 0,
+   "view": [
+    [
+     3.1,
+     -6.25,
+     1.12
+    ],
+    [
+     2.43,
+     -4.6,
+     0.39
+    ],
+    48.0
+   ],
+   "renderer": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101",
+   "sunDirection": [
+    0.39,
+    -0.74,
+    0.88
+   ],
+   "triangles": 13366,
+   "grey": true,
+   "image": "322bedd069bb6fc0cc8fb4d0641154b505776ce1e942fde1d65521fc89f802a6"
+  },
+  "close.jpg": {
+   "eye": [
+    3.1,
+    -6.25,
+    1.12
+   ],
+   "aim": [
+    2.43,
+    -4.6,
+    0.39
+   ],
+   "sun": [
+    0.32121893763542175,
+    -0.6094923615455627,
+    0.7248017191886902
+   ],
+   "lens": 48.0,
+   "width": 1200,
+   "height": 900,
+   "ambientSamples": 5,
+   "covered": 1080000,
+   "reverse": 499932,
+   "materials": {
+    "wet": [
+     "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+     "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+    ],
+    "oldstone": [
+     "e98146c70a0d7ec811c69e07e8b19f1f056da4411fe39962bad215fb5a9126d3",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "splash": [
+     "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "patina": [
+     "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+     "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+    ],
+    "earth": [
+     "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+     "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+    ],
+    "leafcards": [
+     "df38318b92be133b7bad78f48f34f523941792083065bd83dc3afc187710a802",
+     "e0d94dec415c3a7b9ef9b5470f74a092099685dbd377bbc57dcc814f4e5bb997"
+    ],
+    "rush": [
+     "886f798230a5ffae7705f1b3c07d4cbed46b635544db2029825a521808d36b0a",
+     "d6e22d71707df5d7edcda91b58a4aeeeda30e84d5655c08137324290432f8be8"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "Saltrice-4",
+     "operator": "saltrice coupon",
+     "pixels": 771662,
+     "reversePixels": 499931,
+     "seenTriangles": 631,
+     "peakPixels": 36978,
+     "peak": [
+      "leafcards",
+      3551
+     ],
+     "largestDiscMM": 208.15,
+     "largest": [
+      "leafcards",
+      3179
+     ],
+     "maskedReversePixels": 498931,
+     "opaqueReversePixels": 1000
+    },
+    {
+     "family": "FieldContext-1",
+     "operator": "saltrice coupon",
+     "pixels": 295142,
+     "reversePixels": 1,
+     "seenTriangles": 76,
+     "peakPixels": 139981,
+     "peak": [
+      "earth",
+      72
+     ],
+     "largestDiscMM": 2801.07,
+     "largest": [
+      "earth",
+      15
+     ],
+     "maskedReversePixels": 0,
+     "opaqueReversePixels": 1
+    },
+    {
+     "family": "FieldCross-0",
+     "operator": "saltrice coupon",
+     "pixels": 13196,
+     "reversePixels": 0,
+     "seenTriangles": 78,
+     "peakPixels": 5364,
+     "peak": [
+      "oldstone",
+      26
+     ],
+     "largestDiscMM": 1310.23,
+     "largest": [
+      "oldstone",
+      21
+     ],
+     "maskedReversePixels": 0,
+     "opaqueReversePixels": 0
+    }
+   ],
+   "note": "Isolated two-sided source geometry. Native repeat bilinear alpha >= 0.5 on primary, sun and ambient rays. Reverse includes masked backs. Disc size measures the full supporting triangle. No alpha mipmaps or game compression.",
+   "maskedPixels": 767167,
+   "maskedReverse": 498931,
+   "opaqueReverse": 1001,
+   "alphaSHA256": "442887fe711a348c66d536f294b78ef3d62d8ab679a2ca83b0ceb7796fd86505",
+   "cutout": {
+    "primary": {
+     "rays": 1080000,
+     "discarded": 3001235,
+     "maxDepth": 13,
+     "holes": 901451,
+     "throughToSurface": 901451
+    },
+    "sun": {
+     "rays": 1080000,
+     "discarded": 696502,
+     "maxDepth": 6,
+     "holes": 469169,
+     "throughToSurface": 62015
+    },
+    "ambient": {
+     "rays": 5400000,
+     "discarded": 6602237,
+     "maxDepth": 23,
+     "holes": 3072244,
+     "throughToSurface": 1598453
+    }
+   },
+   "atlas": "25ca3f1f9158895497f850fabad2f951ea8db41e9d1e36a73a588325fb2c7fb0",
+   "mesh": "c437f181404697c28dbb33f8e568da3fe6db61b6bf171987e1cbd906d243c6fb",
+   "level": 0,
+   "view": [
+    [
+     3.1,
+     -6.25,
+     1.12
+    ],
+    [
+     2.43,
+     -4.6,
+     0.39
+    ],
+    48.0
+   ],
+   "renderer": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101",
+   "sunDirection": [
+    0.39,
+    -0.74,
+    0.88
+   ],
+   "triangles": 13366,
+   "grey": false,
+   "image": "b487a5cebbe60b2f40eb33cd3ad40a4779695a58be536b8c65ee660694b9df00"
+  },
+  "held-grey.jpg": {
+   "eye": [
+    1.6,
+    5.85,
+    1.43
+   ],
+   "aim": [
+    2.6,
+    4.1,
+    0.36
+   ],
+   "sun": [
+    0.32121893763542175,
+    -0.6094923615455627,
+    0.7248017191886902
+   ],
+   "lens": 40.0,
+   "width": 1200,
+   "height": 900,
+   "ambientSamples": 5,
+   "covered": 1073922,
+   "reverse": 313847,
+   "materials": {
+    "earth": [
+     "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+     "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+    ],
+    "drift": [
+     "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+     "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+    ],
+    "leafcards": [
+     "df38318b92be133b7bad78f48f34f523941792083065bd83dc3afc187710a802",
+     "e0d94dec415c3a7b9ef9b5470f74a092099685dbd377bbc57dcc814f4e5bb997"
+    ],
+    "rush": [
+     "886f798230a5ffae7705f1b3c07d4cbed46b635544db2029825a521808d36b0a",
+     "d6e22d71707df5d7edcda91b58a4aeeeda30e84d5655c08137324290432f8be8"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "Saltrice-5",
+     "operator": "saltrice coupon",
+     "pixels": 670126,
+     "reversePixels": 269816,
+     "seenTriangles": 862,
+     "peakPixels": 15989,
+     "peak": [
+      "leafcards",
+      4847
+     ],
+     "largestDiscMM": 206.43,
+     "largest": [
+      "leafcards",
+      4938
+     ],
+     "maskedReversePixels": 268622,
+     "opaqueReversePixels": 1194
+    },
+    {
+     "family": "FieldContext-1",
+     "operator": "saltrice coupon",
+     "pixels": 403796,
+     "reversePixels": 44031,
+     "seenTriangles": 29,
+     "peakPixels": 261974,
+     "peak": [
+      "earth",
+      97
+     ],
+     "largestDiscMM": 2800.44,
+     "largest": [
+      "earth",
+      94
+     ],
+     "maskedReversePixels": 0,
+     "opaqueReversePixels": 44031
+    }
+   ],
+   "note": "Isolated two-sided source geometry. Native repeat bilinear alpha >= 0.5 on primary, sun and ambient rays. Reverse includes masked backs. Disc size measures the full supporting triangle. No alpha mipmaps or game compression.",
+   "maskedPixels": 665031,
+   "maskedReverse": 268622,
+   "opaqueReverse": 45225,
+   "alphaSHA256": "442887fe711a348c66d536f294b78ef3d62d8ab679a2ca83b0ceb7796fd86505",
+   "cutout": {
+    "primary": {
+     "rays": 1080000,
+     "discarded": 2500013,
+     "maxDepth": 14,
+     "holes": 893112,
+     "throughToSurface": 887034
+    },
+    "sun": {
+     "rays": 1073922,
+     "discarded": 501947,
+     "maxDepth": 6,
+     "holes": 256451,
+     "throughToSurface": 86917
+    },
+    "ambient": {
+     "rays": 5369610,
+     "discarded": 7015043,
+     "maxDepth": 28,
+     "holes": 3141264,
+     "throughToSurface": 1710726
+    }
+   },
+   "atlas": "25ca3f1f9158895497f850fabad2f951ea8db41e9d1e36a73a588325fb2c7fb0",
+   "mesh": "c437f181404697c28dbb33f8e568da3fe6db61b6bf171987e1cbd906d243c6fb",
+   "level": 0,
+   "view": [
+    [
+     1.6,
+     5.85,
+     1.43
+    ],
+    [
+     2.6,
+     4.1,
+     0.36
+    ],
+    40.0
+   ],
+   "renderer": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101",
+   "sunDirection": [
+    0.39,
+    -0.74,
+    0.88
+   ],
+   "triangles": 13366,
+   "grey": true,
+   "image": "c711354913f12dfe95f680ad06de3ddfb35c319a5e4efb49ca252f01559f35ff"
+  },
+  "held.jpg": {
+   "eye": [
+    1.6,
+    5.85,
+    1.43
+   ],
+   "aim": [
+    2.6,
+    4.1,
+    0.36
+   ],
+   "sun": [
+    0.32121893763542175,
+    -0.6094923615455627,
+    0.7248017191886902
+   ],
+   "lens": 40.0,
+   "width": 1200,
+   "height": 900,
+   "ambientSamples": 5,
+   "covered": 1073922,
+   "reverse": 313847,
+   "materials": {
+    "earth": [
+     "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+     "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+    ],
+    "drift": [
+     "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+     "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+    ],
+    "leafcards": [
+     "df38318b92be133b7bad78f48f34f523941792083065bd83dc3afc187710a802",
+     "e0d94dec415c3a7b9ef9b5470f74a092099685dbd377bbc57dcc814f4e5bb997"
+    ],
+    "rush": [
+     "886f798230a5ffae7705f1b3c07d4cbed46b635544db2029825a521808d36b0a",
+     "d6e22d71707df5d7edcda91b58a4aeeeda30e84d5655c08137324290432f8be8"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "Saltrice-5",
+     "operator": "saltrice coupon",
+     "pixels": 670126,
+     "reversePixels": 269816,
+     "seenTriangles": 862,
+     "peakPixels": 15989,
+     "peak": [
+      "leafcards",
+      4847
+     ],
+     "largestDiscMM": 206.43,
+     "largest": [
+      "leafcards",
+      4938
+     ],
+     "maskedReversePixels": 268622,
+     "opaqueReversePixels": 1194
+    },
+    {
+     "family": "FieldContext-1",
+     "operator": "saltrice coupon",
+     "pixels": 403796,
+     "reversePixels": 44031,
+     "seenTriangles": 29,
+     "peakPixels": 261974,
+     "peak": [
+      "earth",
+      97
+     ],
+     "largestDiscMM": 2800.44,
+     "largest": [
+      "earth",
+      94
+     ],
+     "maskedReversePixels": 0,
+     "opaqueReversePixels": 44031
+    }
+   ],
+   "note": "Isolated two-sided source geometry. Native repeat bilinear alpha >= 0.5 on primary, sun and ambient rays. Reverse includes masked backs. Disc size measures the full supporting triangle. No alpha mipmaps or game compression.",
+   "maskedPixels": 665031,
+   "maskedReverse": 268622,
+   "opaqueReverse": 45225,
+   "alphaSHA256": "442887fe711a348c66d536f294b78ef3d62d8ab679a2ca83b0ceb7796fd86505",
+   "cutout": {
+    "primary": {
+     "rays": 1080000,
+     "discarded": 2500013,
+     "maxDepth": 14,
+     "holes": 893112,
+     "throughToSurface": 887034
+    },
+    "sun": {
+     "rays": 1073922,
+     "discarded": 501947,
+     "maxDepth": 6,
+     "holes": 256451,
+     "throughToSurface": 86917
+    },
+    "ambient": {
+     "rays": 5369610,
+     "discarded": 7015043,
+     "maxDepth": 28,
+     "holes": 3141264,
+     "throughToSurface": 1710726
+    }
+   },
+   "atlas": "25ca3f1f9158895497f850fabad2f951ea8db41e9d1e36a73a588325fb2c7fb0",
+   "mesh": "c437f181404697c28dbb33f8e568da3fe6db61b6bf171987e1cbd906d243c6fb",
+   "level": 0,
+   "view": [
+    [
+     1.6,
+     5.85,
+     1.43
+    ],
+    [
+     2.6,
+     4.1,
+     0.36
+    ],
+    40.0
+   ],
+   "renderer": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101",
+   "sunDirection": [
+    0.39,
+    -0.74,
+    0.88
+   ],
+   "triangles": 13366,
+   "grey": false,
+   "image": "d2bf88dac8af8565c6302b31182ef20290931e1a75b7b65d3a2843e015d351a5"
+  },
+  "alternate-grey.jpg": {
+   "eye": [
+    2.9,
+    -3.1,
+    1.65
+   ],
+   "aim": [
+    0.0,
+    0.0,
+    0.32
+   ],
+   "sun": [
+    0.32121893763542175,
+    -0.6094923615455627,
+    0.7248017191886902
+   ],
+   "lens": 42.0,
+   "width": 1200,
+   "height": 900,
+   "ambientSamples": 5,
+   "covered": 156245,
+   "reverse": 101003,
+   "materials": {
+    "leafcards": [
+     "df38318b92be133b7bad78f48f34f523941792083065bd83dc3afc187710a802",
+     "e0d94dec415c3a7b9ef9b5470f74a092099685dbd377bbc57dcc814f4e5bb997"
+    ],
+    "rush": [
+     "886f798230a5ffae7705f1b3c07d4cbed46b635544db2029825a521808d36b0a",
+     "d6e22d71707df5d7edcda91b58a4aeeeda30e84d5655c08137324290432f8be8"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "ThornSaltrice-0",
+     "operator": "saltrice coupon",
+     "pixels": 156245,
+     "reversePixels": 101003,
+     "seenTriangles": 468,
+     "peakPixels": 2447,
+     "peak": [
+      "leafcards",
+      235
+     ],
+     "largestDiscMM": 207.14,
+     "largest": [
+      "leafcards",
+      155
+     ],
+     "maskedReversePixels": 100634,
+     "opaqueReversePixels": 369
+    }
+   ],
+   "note": "Isolated two-sided source geometry. Native repeat bilinear alpha >= 0.5 on primary, sun and ambient rays. Reverse includes masked backs. Disc size measures the full supporting triangle. No alpha mipmaps or game compression.",
+   "maskedPixels": 154600,
+   "maskedReverse": 100634,
+   "opaqueReverse": 369,
+   "alphaSHA256": "442887fe711a348c66d536f294b78ef3d62d8ab679a2ca83b0ceb7796fd86505",
+   "cutout": {
+    "primary": {
+     "rays": 1080000,
+     "discarded": 611660,
+     "maxDepth": 9,
+     "holes": 279123,
+     "throughToSurface": 94263
+    },
+    "sun": {
+     "rays": 156245,
+     "discarded": 54764,
+     "maxDepth": 4,
+     "holes": 47038,
+     "throughToSurface": 1713
+    },
+    "ambient": {
+     "rays": 781225,
+     "discarded": 547927,
+     "maxDepth": 16,
+     "holes": 349809,
+     "throughToSurface": 61613
+    }
+   },
+   "atlas": "c8f0056e0c022d10a5cfacec9585de1f50d11cf9503a12fa8fb8b9a5342448d9",
+   "mesh": "58eb8d628d3239d7ccf2603c1b7f41581840d5dd4b10ee71b660c6147a3b279d",
+   "level": 0,
+   "view": [
+    [
+     2.9,
+     -3.1,
+     1.65
+    ],
+    [
+     0,
+     0,
+     0.32
+    ],
+    42.0
+   ],
+   "renderer": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101",
+   "sunDirection": [
+    0.39,
+    -0.74,
+    0.88
+   ],
+   "triangles": 640,
+   "grey": true,
+   "image": "fc541743997f07319d91b6bdc5497e3b20fe34ca4e4f72a00a838478a3109a9b"
+  },
+  "alternate.jpg": {
+   "eye": [
+    2.9,
+    -3.1,
+    1.65
+   ],
+   "aim": [
+    0.0,
+    0.0,
+    0.32
+   ],
+   "sun": [
+    0.32121893763542175,
+    -0.6094923615455627,
+    0.7248017191886902
+   ],
+   "lens": 42.0,
+   "width": 1200,
+   "height": 900,
+   "ambientSamples": 5,
+   "covered": 156245,
+   "reverse": 101003,
+   "materials": {
+    "leafcards": [
+     "df38318b92be133b7bad78f48f34f523941792083065bd83dc3afc187710a802",
+     "e0d94dec415c3a7b9ef9b5470f74a092099685dbd377bbc57dcc814f4e5bb997"
+    ],
+    "rush": [
+     "886f798230a5ffae7705f1b3c07d4cbed46b635544db2029825a521808d36b0a",
+     "d6e22d71707df5d7edcda91b58a4aeeeda30e84d5655c08137324290432f8be8"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "ThornSaltrice-0",
+     "operator": "saltrice coupon",
+     "pixels": 156245,
+     "reversePixels": 101003,
+     "seenTriangles": 468,
+     "peakPixels": 2447,
+     "peak": [
+      "leafcards",
+      235
+     ],
+     "largestDiscMM": 207.14,
+     "largest": [
+      "leafcards",
+      155
+     ],
+     "maskedReversePixels": 100634,
+     "opaqueReversePixels": 369
+    }
+   ],
+   "note": "Isolated two-sided source geometry. Native repeat bilinear alpha >= 0.5 on primary, sun and ambient rays. Reverse includes masked backs. Disc size measures the full supporting triangle. No alpha mipmaps or game compression.",
+   "maskedPixels": 154600,
+   "maskedReverse": 100634,
+   "opaqueReverse": 369,
+   "alphaSHA256": "442887fe711a348c66d536f294b78ef3d62d8ab679a2ca83b0ceb7796fd86505",
+   "cutout": {
+    "primary": {
+     "rays": 1080000,
+     "discarded": 611660,
+     "maxDepth": 9,
+     "holes": 279123,
+     "throughToSurface": 94263
+    },
+    "sun": {
+     "rays": 156245,
+     "discarded": 54764,
+     "maxDepth": 4,
+     "holes": 47038,
+     "throughToSurface": 1713
+    },
+    "ambient": {
+     "rays": 781225,
+     "discarded": 547927,
+     "maxDepth": 16,
+     "holes": 349809,
+     "throughToSurface": 61613
+    }
+   },
+   "atlas": "c8f0056e0c022d10a5cfacec9585de1f50d11cf9503a12fa8fb8b9a5342448d9",
+   "mesh": "58eb8d628d3239d7ccf2603c1b7f41581840d5dd4b10ee71b660c6147a3b279d",
+   "level": 0,
+   "view": [
+    [
+     2.9,
+     -3.1,
+     1.65
+    ],
+    [
+     0,
+     0,
+     0.32
+    ],
+    42.0
+   ],
+   "renderer": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101",
+   "sunDirection": [
+    0.39,
+    -0.74,
+    0.88
+   ],
+   "triangles": 640,
+   "grey": false,
+   "image": "d2b2ade9ded2b6935b9449a764e4cfff55ca2b3a993b015bfad60ca940a76f6e"
+  },
+  "opaque-control-grey.jpg": {
+   "eye": [
+    -2.9,
+    -5.65,
+    1.75
+   ],
+   "aim": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "sun": [
+    0.32121893763542175,
+    -0.6094923615455627,
+    0.7248017191886902
+   ],
+   "lens": 42.0,
+   "width": 1200,
+   "height": 900,
+   "ambientSamples": 5,
+   "covered": 748712,
+   "reverse": 129590,
+   "materials": {
+    "wet": [
+     "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+     "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+    ],
+    "oldstone": [
+     "e98146c70a0d7ec811c69e07e8b19f1f056da4411fe39962bad215fb5a9126d3",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "splash": [
+     "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "patina": [
+     "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+     "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+    ],
+    "earth": [
+     "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+     "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+    ],
+    "endgrain": [
+     "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+     "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+    ],
+    "drift": [
+     "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+     "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+    ],
+    "oak": [
+     "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    ],
+    "leaf": [
+     "2774caf8b71881915b52d81d7da380231ae2f8a84ca6227cd56f74152e1a6e6a",
+     "a6615949b7a682d043ffc921e0dc18c170bb6c910cd1a905862b10a43c0dba52"
+    ],
+    "moss": [
+     "b28e1588eea9d50ad4e50dfeed8d6c81a5b9554f54975d2bd3828c2745cc2489",
+     "813d74ee30bbd8233dadf180731c841f9e96341fe171c71c87b662af668605da"
+    ],
+    "rush": [
+     "886f798230a5ffae7705f1b3c07d4cbed46b635544db2029825a521808d36b0a",
+     "d6e22d71707df5d7edcda91b58a4aeeeda30e84d5655c08137324290432f8be8"
+    ],
+    "straw": [
+     "4086ecfc5b5567ef9af7f5bcfb8251791d83b66361d488a0287eb96ed895426b",
+     "5a0f02142a14bd3de98b8b27cf594312f420ce0fff11574d41bc2f6627d0df49"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "FieldContext-1",
+     "operator": "saltrice coupon",
+     "pixels": 446378,
+     "reversePixels": 0,
+     "seenTriangles": 264,
+     "peakPixels": 83436,
+     "peak": [
+      "earth",
+      32
+     ],
+     "largestDiscMM": 2801.07,
+     "largest": [
+      "earth",
+      15
+     ]
+    },
+    {
+     "family": "Saltrice-2",
+     "operator": "saltrice coupon",
+     "pixels": 140661,
+     "reversePixels": 98046,
+     "seenTriangles": 4560,
+     "peakPixels": 801,
+     "peak": [
+      "leaf",
+      9013
+     ],
+     "largestDiscMM": 39.86,
+     "largest": [
+      "leaf",
+      8117
+     ]
+    },
+    {
+     "family": "FieldCross-0",
+     "operator": "saltrice coupon",
+     "pixels": 97975,
+     "reversePixels": 0,
+     "seenTriangles": 124,
+     "peakPixels": 11553,
+     "peak": [
+      "oldstone",
+      26
+     ],
+     "largestDiscMM": 1310.23,
+     "largest": [
+      "oldstone",
+      21
+     ]
+    },
+    {
+     "family": "Saltrice-5",
+     "operator": "saltrice coupon",
+     "pixels": 39523,
+     "reversePixels": 19549,
+     "seenTriangles": 9856,
+     "peakPixels": 81,
+     "peak": [
+      "leaf",
+      28949
+     ],
+     "largestDiscMM": 40.91,
+     "largest": [
+      "leaf",
+      28757
+     ]
+    },
+    {
+     "family": "Saltrice-3",
+     "operator": "saltrice coupon",
+     "pixels": 18960,
+     "reversePixels": 9454,
+     "seenTriangles": 3606,
+     "peakPixels": 131,
+     "peak": [
+      "moss",
+      3173
+     ],
+     "largestDiscMM": 39.86,
+     "largest": [
+      "leaf",
+      17685
+     ]
+    },
+    {
+     "family": "Saltrice-4",
+     "operator": "saltrice coupon",
+     "pixels": 5215,
+     "reversePixels": 2541,
+     "seenTriangles": 291,
+     "peakPixels": 279,
+     "peak": [
+      "leaf",
+      20145
+     ],
+     "largestDiscMM": 38.89,
+     "largest": [
+      "leaf",
+      20181
+     ]
+    }
+   ],
+   "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only.",
+   "atlas": "de0d7d43424069896707642430ff4c56bffe8809d03fe8dfddca62ee51f13e02",
+   "mesh": "67c3f3988e664c8b0944ea848fdb368cba2ad95a262829f21e2565fbc8b3618f",
+   "level": 0,
+   "view": [
+    [
+     -2.9,
+     -5.65,
+     1.75
+    ],
+    [
+     0,
+     0,
+     0.2
+    ],
+    42.0
+   ],
+   "renderer": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101",
+   "sunDirection": [
+    0.39,
+    -0.74,
+    0.88
+   ],
+   "triangles": 158518,
+   "grey": true,
+   "image": "e10889022b82e5aefe5f726f0bc2d3a585e556ff92040557275c5038d4707ced"
+  },
+  "opaque-control.jpg": {
+   "eye": [
+    -2.9,
+    -5.65,
+    1.75
+   ],
+   "aim": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "sun": [
+    0.32121893763542175,
+    -0.6094923615455627,
+    0.7248017191886902
+   ],
+   "lens": 42.0,
+   "width": 1200,
+   "height": 900,
+   "ambientSamples": 5,
+   "covered": 748712,
+   "reverse": 129590,
+   "materials": {
+    "wet": [
+     "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+     "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+    ],
+    "oldstone": [
+     "e98146c70a0d7ec811c69e07e8b19f1f056da4411fe39962bad215fb5a9126d3",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "splash": [
+     "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "patina": [
+     "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+     "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+    ],
+    "earth": [
+     "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+     "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+    ],
+    "endgrain": [
+     "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+     "72d0d16e76055230fba7803c7f4a425a5f755e8dceda4a0e8b7e71630650f0dc"
+    ],
+    "drift": [
+     "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+     "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+    ],
+    "oak": [
+     "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    ],
+    "leaf": [
+     "2774caf8b71881915b52d81d7da380231ae2f8a84ca6227cd56f74152e1a6e6a",
+     "a6615949b7a682d043ffc921e0dc18c170bb6c910cd1a905862b10a43c0dba52"
+    ],
+    "moss": [
+     "b28e1588eea9d50ad4e50dfeed8d6c81a5b9554f54975d2bd3828c2745cc2489",
+     "813d74ee30bbd8233dadf180731c841f9e96341fe171c71c87b662af668605da"
+    ],
+    "rush": [
+     "886f798230a5ffae7705f1b3c07d4cbed46b635544db2029825a521808d36b0a",
+     "d6e22d71707df5d7edcda91b58a4aeeeda30e84d5655c08137324290432f8be8"
+    ],
+    "straw": [
+     "4086ecfc5b5567ef9af7f5bcfb8251791d83b66361d488a0287eb96ed895426b",
+     "5a0f02142a14bd3de98b8b27cf594312f420ce0fff11574d41bc2f6627d0df49"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "FieldContext-1",
+     "operator": "saltrice coupon",
+     "pixels": 446378,
+     "reversePixels": 0,
+     "seenTriangles": 264,
+     "peakPixels": 83436,
+     "peak": [
+      "earth",
+      32
+     ],
+     "largestDiscMM": 2801.07,
+     "largest": [
+      "earth",
+      15
+     ]
+    },
+    {
+     "family": "Saltrice-2",
+     "operator": "saltrice coupon",
+     "pixels": 140661,
+     "reversePixels": 98046,
+     "seenTriangles": 4560,
+     "peakPixels": 801,
+     "peak": [
+      "leaf",
+      9013
+     ],
+     "largestDiscMM": 39.86,
+     "largest": [
+      "leaf",
+      8117
+     ]
+    },
+    {
+     "family": "FieldCross-0",
+     "operator": "saltrice coupon",
+     "pixels": 97975,
+     "reversePixels": 0,
+     "seenTriangles": 124,
+     "peakPixels": 11553,
+     "peak": [
+      "oldstone",
+      26
+     ],
+     "largestDiscMM": 1310.23,
+     "largest": [
+      "oldstone",
+      21
+     ]
+    },
+    {
+     "family": "Saltrice-5",
+     "operator": "saltrice coupon",
+     "pixels": 39523,
+     "reversePixels": 19549,
+     "seenTriangles": 9856,
+     "peakPixels": 81,
+     "peak": [
+      "leaf",
+      28949
+     ],
+     "largestDiscMM": 40.91,
+     "largest": [
+      "leaf",
+      28757
+     ]
+    },
+    {
+     "family": "Saltrice-3",
+     "operator": "saltrice coupon",
+     "pixels": 18960,
+     "reversePixels": 9454,
+     "seenTriangles": 3606,
+     "peakPixels": 131,
+     "peak": [
+      "moss",
+      3173
+     ],
+     "largestDiscMM": 39.86,
+     "largest": [
+      "leaf",
+      17685
+     ]
+    },
+    {
+     "family": "Saltrice-4",
+     "operator": "saltrice coupon",
+     "pixels": 5215,
+     "reversePixels": 2541,
+     "seenTriangles": 291,
+     "peakPixels": 279,
+     "peak": [
+      "leaf",
+      20145
+     ],
+     "largestDiscMM": 38.89,
+     "largest": [
+      "leaf",
+      20181
+     ]
+    }
+   ],
+   "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only.",
+   "atlas": "de0d7d43424069896707642430ff4c56bffe8809d03fe8dfddca62ee51f13e02",
+   "mesh": "67c3f3988e664c8b0944ea848fdb368cba2ad95a262829f21e2565fbc8b3618f",
+   "level": 0,
+   "view": [
+    [
+     -2.9,
+     -5.65,
+     1.75
+    ],
+    [
+     0,
+     0,
+     0.2
+    ],
+    42.0
+   ],
+   "renderer": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101",
+   "sunDirection": [
+    0.39,
+    -0.74,
+    0.88
+   ],
+   "triangles": 158518,
+   "grey": false,
+   "image": "94ced1c216472d809b1317130fa5d5fa2db2cf10304d4d88e07e974111b27108"
+  },
+  "opaque-control-mid-grey.jpg": {
+   "eye": [
+    -2.9,
+    -5.65,
+    1.75
+   ],
+   "aim": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "sun": [
+    0.32121893763542175,
+    -0.6094923615455627,
+    0.7248017191886902
+   ],
+   "lens": 42.0,
+   "width": 1200,
+   "height": 900,
+   "ambientSamples": 5,
+   "covered": 738551,
+   "reverse": 86123,
+   "materials": {
+    "wet": [
+     "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+     "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+    ],
+    "oldstone": [
+     "e98146c70a0d7ec811c69e07e8b19f1f056da4411fe39962bad215fb5a9126d3",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "splash": [
+     "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "patina": [
+     "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+     "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+    ],
+    "earth": [
+     "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+     "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+    ],
+    "drift": [
+     "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+     "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+    ],
+    "oak": [
+     "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    ],
+    "leaf": [
+     "2774caf8b71881915b52d81d7da380231ae2f8a84ca6227cd56f74152e1a6e6a",
+     "a6615949b7a682d043ffc921e0dc18c170bb6c910cd1a905862b10a43c0dba52"
+    ],
+    "rush": [
+     "886f798230a5ffae7705f1b3c07d4cbed46b635544db2029825a521808d36b0a",
+     "d6e22d71707df5d7edcda91b58a4aeeeda30e84d5655c08137324290432f8be8"
+    ],
+    "straw": [
+     "4086ecfc5b5567ef9af7f5bcfb8251791d83b66361d488a0287eb96ed895426b",
+     "5a0f02142a14bd3de98b8b27cf594312f420ce0fff11574d41bc2f6627d0df49"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "FieldContext-1",
+     "operator": "saltrice coupon",
+     "pixels": 506283,
+     "reversePixels": 0,
+     "seenTriangles": 161,
+     "peakPixels": 90610,
+     "peak": [
+      "earth",
+      33
+     ],
+     "largestDiscMM": 2801.07,
+     "largest": [
+      "earth",
+      15
+     ]
+    },
+    {
+     "family": "FieldCross-0",
+     "operator": "saltrice coupon",
+     "pixels": 99319,
+     "reversePixels": 0,
+     "seenTriangles": 72,
+     "peakPixels": 11565,
+     "peak": [
+      "oldstone",
+      31
+     ],
+     "largestDiscMM": 1310.23,
+     "largest": [
+      "oldstone",
+      26
+     ]
+    },
+    {
+     "family": "Saltrice-2",
+     "operator": "saltrice coupon",
+     "pixels": 87702,
+     "reversePixels": 61866,
+     "seenTriangles": 1193,
+     "peakPixels": 1631,
+     "peak": [
+      "leaf",
+      2833
+     ],
+     "largestDiscMM": 42.74,
+     "largest": [
+      "leaf",
+      2289
+     ]
+    },
+    {
+     "family": "Saltrice-5",
+     "operator": "saltrice coupon",
+     "pixels": 28026,
+     "reversePixels": 14893,
+     "seenTriangles": 3728,
+     "peakPixels": 176,
+     "peak": [
+      "leaf",
+      9153
+     ],
+     "largestDiscMM": 44.2,
+     "largest": [
+      "leaf",
+      9089
+     ]
+    },
+    {
+     "family": "Saltrice-3",
+     "operator": "saltrice coupon",
+     "pixels": 13946,
+     "reversePixels": 7586,
+     "seenTriangles": 1260,
+     "peakPixels": 238,
+     "peak": [
+      "leaf",
+      5585
+     ],
+     "largestDiscMM": 42.92,
+     "largest": [
+      "leaf",
+      5545
+     ]
+    },
+    {
+     "family": "Saltrice-4",
+     "operator": "saltrice coupon",
+     "pixels": 3275,
+     "reversePixels": 1778,
+     "seenTriangles": 89,
+     "peakPixels": 494,
+     "peak": [
+      "leaf",
+      6353
+     ],
+     "largestDiscMM": 41.79,
+     "largest": [
+      "leaf",
+      6361
+     ]
+    }
+   ],
+   "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only.",
+   "atlas": "de0d7d43424069896707642430ff4c56bffe8809d03fe8dfddca62ee51f13e02",
+   "mesh": "58ef7b5eae5e4312a835f65e14b7a34d0c8e6ec1f12a1fcc5bb27ef636937c4f",
+   "level": 1,
+   "view": [
+    [
+     -2.9,
+     -5.65,
+     1.75
+    ],
+    [
+     0,
+     0,
+     0.2
+    ],
+    42.0
+   ],
+   "renderer": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101",
+   "sunDirection": [
+    0.39,
+    -0.74,
+    0.88
+   ],
+   "triangles": 37460,
+   "grey": true,
+   "image": "577f6ec8a69001d8bca69575ef69621ef97811d3642f2f2bcb81437e43f94cef"
+  },
+  "opaque-control-mid.jpg": {
+   "eye": [
+    -2.9,
+    -5.65,
+    1.75
+   ],
+   "aim": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "sun": [
+    0.32121893763542175,
+    -0.6094923615455627,
+    0.7248017191886902
+   ],
+   "lens": 42.0,
+   "width": 1200,
+   "height": 900,
+   "ambientSamples": 5,
+   "covered": 738551,
+   "reverse": 86123,
+   "materials": {
+    "wet": [
+     "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+     "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+    ],
+    "oldstone": [
+     "e98146c70a0d7ec811c69e07e8b19f1f056da4411fe39962bad215fb5a9126d3",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "splash": [
+     "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "patina": [
+     "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+     "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+    ],
+    "earth": [
+     "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+     "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+    ],
+    "drift": [
+     "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+     "1960e109252ae09286555000417a33ad98a49890ba22c497de0b5281fb196b7b"
+    ],
+    "oak": [
+     "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+     "879477fa831cf93c7058f2c80d30191d645dc7988c8f9099e2d06c8437c7fd24"
+    ],
+    "leaf": [
+     "2774caf8b71881915b52d81d7da380231ae2f8a84ca6227cd56f74152e1a6e6a",
+     "a6615949b7a682d043ffc921e0dc18c170bb6c910cd1a905862b10a43c0dba52"
+    ],
+    "rush": [
+     "886f798230a5ffae7705f1b3c07d4cbed46b635544db2029825a521808d36b0a",
+     "d6e22d71707df5d7edcda91b58a4aeeeda30e84d5655c08137324290432f8be8"
+    ],
+    "straw": [
+     "4086ecfc5b5567ef9af7f5bcfb8251791d83b66361d488a0287eb96ed895426b",
+     "5a0f02142a14bd3de98b8b27cf594312f420ce0fff11574d41bc2f6627d0df49"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "FieldContext-1",
+     "operator": "saltrice coupon",
+     "pixels": 506283,
+     "reversePixels": 0,
+     "seenTriangles": 161,
+     "peakPixels": 90610,
+     "peak": [
+      "earth",
+      33
+     ],
+     "largestDiscMM": 2801.07,
+     "largest": [
+      "earth",
+      15
+     ]
+    },
+    {
+     "family": "FieldCross-0",
+     "operator": "saltrice coupon",
+     "pixels": 99319,
+     "reversePixels": 0,
+     "seenTriangles": 72,
+     "peakPixels": 11565,
+     "peak": [
+      "oldstone",
+      31
+     ],
+     "largestDiscMM": 1310.23,
+     "largest": [
+      "oldstone",
+      26
+     ]
+    },
+    {
+     "family": "Saltrice-2",
+     "operator": "saltrice coupon",
+     "pixels": 87702,
+     "reversePixels": 61866,
+     "seenTriangles": 1193,
+     "peakPixels": 1631,
+     "peak": [
+      "leaf",
+      2833
+     ],
+     "largestDiscMM": 42.74,
+     "largest": [
+      "leaf",
+      2289
+     ]
+    },
+    {
+     "family": "Saltrice-5",
+     "operator": "saltrice coupon",
+     "pixels": 28026,
+     "reversePixels": 14893,
+     "seenTriangles": 3728,
+     "peakPixels": 176,
+     "peak": [
+      "leaf",
+      9153
+     ],
+     "largestDiscMM": 44.2,
+     "largest": [
+      "leaf",
+      9089
+     ]
+    },
+    {
+     "family": "Saltrice-3",
+     "operator": "saltrice coupon",
+     "pixels": 13946,
+     "reversePixels": 7586,
+     "seenTriangles": 1260,
+     "peakPixels": 238,
+     "peak": [
+      "leaf",
+      5585
+     ],
+     "largestDiscMM": 42.92,
+     "largest": [
+      "leaf",
+      5545
+     ]
+    },
+    {
+     "family": "Saltrice-4",
+     "operator": "saltrice coupon",
+     "pixels": 3275,
+     "reversePixels": 1778,
+     "seenTriangles": 89,
+     "peakPixels": 494,
+     "peak": [
+      "leaf",
+      6353
+     ],
+     "largestDiscMM": 41.79,
+     "largest": [
+      "leaf",
+      6361
+     ]
+    }
+   ],
+   "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only.",
+   "atlas": "de0d7d43424069896707642430ff4c56bffe8809d03fe8dfddca62ee51f13e02",
+   "mesh": "58ef7b5eae5e4312a835f65e14b7a34d0c8e6ec1f12a1fcc5bb27ef636937c4f",
+   "level": 1,
+   "view": [
+    [
+     -2.9,
+     -5.65,
+     1.75
+    ],
+    [
+     0,
+     0,
+     0.2
+    ],
+    42.0
+   ],
+   "renderer": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101",
+   "sunDirection": [
+    0.39,
+    -0.74,
+    0.88
+   ],
+   "triangles": 37460,
+   "grey": false,
+   "image": "42a8bd907e5a08327356494ae62f3f34f2bc5babb2e1f5eedff12a60c3678c6d"
+  },
+  "opaque-control-close-grey.jpg": {
+   "eye": [
+    3.1,
+    -6.25,
+    1.12
+   ],
+   "aim": [
+    2.43,
+    -4.6,
+    0.39
+   ],
+   "sun": [
+    0.32121893763542175,
+    -0.6094923615455627,
+    0.7248017191886902
+   ],
+   "lens": 48.0,
+   "width": 1200,
+   "height": 900,
+   "ambientSamples": 5,
+   "covered": 1080000,
+   "reverse": 294641,
+   "materials": {
+    "wet": [
+     "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+     "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+    ],
+    "oldstone": [
+     "e98146c70a0d7ec811c69e07e8b19f1f056da4411fe39962bad215fb5a9126d3",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "splash": [
+     "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "patina": [
+     "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+     "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+    ],
+    "earth": [
+     "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+     "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+    ],
+    "leaf": [
+     "2774caf8b71881915b52d81d7da380231ae2f8a84ca6227cd56f74152e1a6e6a",
+     "a6615949b7a682d043ffc921e0dc18c170bb6c910cd1a905862b10a43c0dba52"
+    ],
+    "moss": [
+     "b28e1588eea9d50ad4e50dfeed8d6c81a5b9554f54975d2bd3828c2745cc2489",
+     "813d74ee30bbd8233dadf180731c841f9e96341fe171c71c87b662af668605da"
+    ],
+    "rush": [
+     "886f798230a5ffae7705f1b3c07d4cbed46b635544db2029825a521808d36b0a",
+     "d6e22d71707df5d7edcda91b58a4aeeeda30e84d5655c08137324290432f8be8"
+    ],
+    "straw": [
+     "4086ecfc5b5567ef9af7f5bcfb8251791d83b66361d488a0287eb96ed895426b",
+     "5a0f02142a14bd3de98b8b27cf594312f420ce0fff11574d41bc2f6627d0df49"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "FieldContext-1",
+     "operator": "saltrice coupon",
+     "pixels": 554233,
+     "reversePixels": 0,
+     "seenTriangles": 107,
+     "peakPixels": 239043,
+     "peak": [
+      "earth",
+      73
+     ],
+     "largestDiscMM": 2801.07,
+     "largest": [
+      "earth",
+      15
+     ]
+    },
+    {
+     "family": "Saltrice-4",
+     "operator": "saltrice coupon",
+     "pixels": 483045,
+     "reversePixels": 294641,
+     "seenTriangles": 6506,
+     "peakPixels": 3261,
+     "peak": [
+      "rush",
+      7056
+     ],
+     "largestDiscMM": 39.83,
+     "largest": [
+      "leaf",
+      19973
+     ]
+    },
+    {
+     "family": "FieldCross-0",
+     "operator": "saltrice coupon",
+     "pixels": 42722,
+     "reversePixels": 0,
+     "seenTriangles": 121,
+     "peakPixels": 11972,
+     "peak": [
+      "oldstone",
+      26
+     ],
+     "largestDiscMM": 1310.23,
+     "largest": [
+      "oldstone",
+      21
+     ]
+    }
+   ],
+   "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only.",
+   "atlas": "de0d7d43424069896707642430ff4c56bffe8809d03fe8dfddca62ee51f13e02",
+   "mesh": "67c3f3988e664c8b0944ea848fdb368cba2ad95a262829f21e2565fbc8b3618f",
+   "level": 0,
+   "view": [
+    [
+     3.1,
+     -6.25,
+     1.12
+    ],
+    [
+     2.43,
+     -4.6,
+     0.39
+    ],
+    48.0
+   ],
+   "renderer": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101",
+   "sunDirection": [
+    0.39,
+    -0.74,
+    0.88
+   ],
+   "triangles": 158518,
+   "grey": true,
+   "image": "8aaf75f3c02db5d3299b23e7335671e93782a68df32c57418195bca1b855ab1b"
+  },
+  "opaque-control-close.jpg": {
+   "eye": [
+    3.1,
+    -6.25,
+    1.12
+   ],
+   "aim": [
+    2.43,
+    -4.6,
+    0.39
+   ],
+   "sun": [
+    0.32121893763542175,
+    -0.6094923615455627,
+    0.7248017191886902
+   ],
+   "lens": 48.0,
+   "width": 1200,
+   "height": 900,
+   "ambientSamples": 5,
+   "covered": 1080000,
+   "reverse": 294641,
+   "materials": {
+    "wet": [
+     "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+     "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+    ],
+    "oldstone": [
+     "e98146c70a0d7ec811c69e07e8b19f1f056da4411fe39962bad215fb5a9126d3",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "splash": [
+     "ab6012d72e32386f949c286effd94e1398e008c4e93005f0101422b09b8362a8",
+     "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+    ],
+    "patina": [
+     "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+     "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+    ],
+    "earth": [
+     "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+     "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+    ],
+    "leaf": [
+     "2774caf8b71881915b52d81d7da380231ae2f8a84ca6227cd56f74152e1a6e6a",
+     "a6615949b7a682d043ffc921e0dc18c170bb6c910cd1a905862b10a43c0dba52"
+    ],
+    "moss": [
+     "b28e1588eea9d50ad4e50dfeed8d6c81a5b9554f54975d2bd3828c2745cc2489",
+     "813d74ee30bbd8233dadf180731c841f9e96341fe171c71c87b662af668605da"
+    ],
+    "rush": [
+     "886f798230a5ffae7705f1b3c07d4cbed46b635544db2029825a521808d36b0a",
+     "d6e22d71707df5d7edcda91b58a4aeeeda30e84d5655c08137324290432f8be8"
+    ],
+    "straw": [
+     "4086ecfc5b5567ef9af7f5bcfb8251791d83b66361d488a0287eb96ed895426b",
+     "5a0f02142a14bd3de98b8b27cf594312f420ce0fff11574d41bc2f6627d0df49"
+    ]
+   },
+   "pigments": {},
+   "exposed": [
+    {
+     "family": "FieldContext-1",
+     "operator": "saltrice coupon",
+     "pixels": 554233,
+     "reversePixels": 0,
+     "seenTriangles": 107,
+     "peakPixels": 239043,
+     "peak": [
+      "earth",
+      73
+     ],
+     "largestDiscMM": 2801.07,
+     "largest": [
+      "earth",
+      15
+     ]
+    },
+    {
+     "family": "Saltrice-4",
+     "operator": "saltrice coupon",
+     "pixels": 483045,
+     "reversePixels": 294641,
+     "seenTriangles": 6506,
+     "peakPixels": 3261,
+     "peak": [
+      "rush",
+      7056
+     ],
+     "largestDiscMM": 39.83,
+     "largest": [
+      "leaf",
+      19973
+     ]
+    },
+    {
+     "family": "FieldCross-0",
+     "operator": "saltrice coupon",
+     "pixels": 42722,
+     "reversePixels": 0,
+     "seenTriangles": 121,
+     "peakPixels": 11972,
+     "peak": [
+      "oldstone",
+      26
+     ],
+     "largestDiscMM": 1310.23,
+     "largest": [
+      "oldstone",
+      21
+     ]
+    }
+   ],
+   "note": "Isolated opaque geometry. Both sides sampled. Disc size belongs to the entire triangle with at least one visible pixel. Source maps and diffuse direct and ambient lighting only.",
+   "atlas": "de0d7d43424069896707642430ff4c56bffe8809d03fe8dfddca62ee51f13e02",
+   "mesh": "67c3f3988e664c8b0944ea848fdb368cba2ad95a262829f21e2565fbc8b3618f",
+   "level": 0,
+   "view": [
+    [
+     3.1,
+     -6.25,
+     1.12
+    ],
+    [
+     2.43,
+     -4.6,
+     0.39
+    ],
+    48.0
+   ],
+   "renderer": "87eae396f24f0b885cfe67c6db5e93f94076447b378087472156755d101f9101",
+   "sunDirection": [
+    0.39,
+    -0.74,
+    0.88
+   ],
+   "triangles": 158518,
+   "grey": false,
+   "image": "8819ad257b8ddd1f25d4f314dabbb5612f322fb927cc5e5066496f97e22fadb4"
+  }
+ }
+}
