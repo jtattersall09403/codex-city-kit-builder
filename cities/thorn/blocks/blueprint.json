@@ -1,0 +1,3153 @@
+{
+ "frame": "local metres EN from Thorn pin, planning envelopes only",
+ "area_m2": {
+  "assessed": 10488.5,
+  "plots": 5637.71894,
+  "wall": 675.1446,
+  "public": 4175.63646,
+  "overlap": 0.0,
+  "residual": 0.0
+ },
+ "gates": {
+  "West": [
+   -108,
+   -90
+  ],
+  "Coldbrine": [
+   -52.34,
+   -134
+  ],
+  "Quay": [
+   -13,
+   -76
+  ]
+ },
+ "outer_reserves": {
+  "QuestBerth": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      73.0,
+      -48.0
+     ],
+     [
+      73.0,
+      -44.0
+     ],
+     [
+      58.0,
+      -44.0
+     ],
+     [
+      58.0,
+      -48.0
+     ],
+     [
+      73.0,
+      -48.0
+     ]
+    ]
+   ]
+  },
+  "PublicBerth": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      73.0,
+      -79.0
+     ],
+     [
+      73.0,
+      -73.0
+     ],
+     [
+      58.0,
+      -73.0
+     ],
+     [
+      58.0,
+      -79.0
+     ],
+     [
+      73.0,
+      -79.0
+     ]
+    ]
+   ]
+  }
+ },
+ "plots": {
+  "Canal01": {
+   "style": "timber",
+   "block": 1,
+   "frontage": 10.0,
+   "joins": [
+    "Canal02"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -101.0,
+       -93.0
+      ],
+      [
+       -101.0,
+       -108.0
+      ],
+      [
+       -106.0,
+       -108.0
+      ],
+      [
+       -106.0,
+       -93.0
+      ],
+      [
+       -101.0,
+       -93.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Canal02": {
+   "style": "timber",
+   "block": 1,
+   "frontage": 10.0,
+   "joins": [
+    "Canal01",
+    "Canal03"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -96.0,
+       -93.0
+      ],
+      [
+       -96.0,
+       -108.0
+      ],
+      [
+       -101.0,
+       -108.0
+      ],
+      [
+       -101.0,
+       -93.0
+      ],
+      [
+       -96.0,
+       -93.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Canal03": {
+   "style": "timber",
+   "block": 1,
+   "frontage": 25.0,
+   "joins": [
+    "Canal02"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -91.0,
+       -93.0
+      ],
+      [
+       -91.0,
+       -100.0
+      ],
+      [
+       -91.0,
+       -108.0
+      ],
+      [
+       -96.0,
+       -108.0
+      ],
+      [
+       -96.0,
+       -93.0
+      ],
+      [
+       -91.0,
+       -93.0
+      ]
+     ]
+    ]
+   }
+  },
+  "WestForge": {
+   "style": "imperial",
+   "block": 2,
+   "frontage": 32.0,
+   "joins": [
+    "TollClerk"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -90.0,
+       -70.0
+      ],
+      [
+       -90.0,
+       -77.0
+      ],
+      [
+       -106.0,
+       -77.0
+      ],
+      [
+       -106.0,
+       -70.0
+      ],
+      [
+       -90.0,
+       -70.0
+      ]
+     ]
+    ]
+   }
+  },
+  "TollClerk": {
+   "style": "imperial",
+   "block": 2,
+   "frontage": 45.0,
+   "joins": [
+    "WestForge"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -81.0,
+       -70.0
+      ],
+      [
+       -81.0,
+       -87.0
+      ],
+      [
+       -90.0,
+       -87.0
+      ],
+      [
+       -90.0,
+       -77.0
+      ],
+      [
+       -90.0,
+       -70.0
+      ],
+      [
+       -81.0,
+       -70.0
+      ]
+     ]
+    ]
+   }
+  },
+  "OldKeep": {
+   "style": "imperial",
+   "block": 3,
+   "frontage": 10.0,
+   "joins": [
+    "Nine"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -106.0,
+       -64.0
+      ],
+      [
+       -106.0,
+       -50.5987418
+      ],
+      [
+       -96.0,
+       -48.3406773
+      ],
+      [
+       -96.0,
+       -64.0
+      ],
+      [
+       -106.0,
+       -64.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Nine": {
+   "style": "imperial",
+   "block": 3,
+   "frontage": 9.0,
+   "joins": [
+    "OldKeep",
+    "Canal25"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -96.0,
+       -64.0
+      ],
+      [
+       -96.0,
+       -48.3406773
+      ],
+      [
+       -87.0,
+       -46.3084192
+      ],
+      [
+       -87.0,
+       -64.0
+      ],
+      [
+       -96.0,
+       -64.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Canal25": {
+   "style": "imperial",
+   "block": 3,
+   "frontage": 25.05,
+   "joins": [
+    "Nine"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -81.0,
+       -64.0
+      ],
+      [
+       -87.0,
+       -64.0
+      ],
+      [
+       -87.0,
+       -46.3084192
+      ],
+      [
+       -81.0,
+       -44.9535805
+      ],
+      [
+       -81.0,
+       -64.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Canal04": {
+   "style": "timber",
+   "block": 4,
+   "frontage": 26.36,
+   "joins": [
+    "Canal05"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -105.3573742,
+       -112.0
+      ],
+      [
+       -91.0,
+       -112.0
+      ],
+      [
+       -91.0,
+       -119.0
+      ],
+      [
+       -91.0,
+       -122.0
+      ],
+      [
+       -89.0,
+       -122.0
+      ],
+      [
+       -89.0,
+       -130.9401175
+      ],
+      [
+       -105.3573742,
+       -112.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Canal05": {
+   "style": "timber",
+   "block": 4,
+   "frontage": 9.0,
+   "joins": [
+    "Canal04",
+    "Canal06"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -89.0,
+       -130.9401175
+      ],
+      [
+       -89.0,
+       -122.0
+      ],
+      [
+       -80.0,
+       -122.0
+      ],
+      [
+       -80.0,
+       -132.0
+      ],
+      [
+       -88.0846469,
+       -132.0
+      ],
+      [
+       -89.0,
+       -130.9401175
+      ]
+     ]
+    ]
+   }
+  },
+  "Canal06": {
+   "style": "timber",
+   "block": 4,
+   "frontage": 8.0,
+   "joins": [
+    "Canal05",
+    "Canal07"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -72.0,
+       -122.0
+      ],
+      [
+       -72.0,
+       -132.0
+      ],
+      [
+       -80.0,
+       -132.0
+      ],
+      [
+       -80.0,
+       -122.0
+      ],
+      [
+       -72.0,
+       -122.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Canal07": {
+   "style": "timber",
+   "block": 4,
+   "frontage": 8.0,
+   "joins": [
+    "Canal06",
+    "Canal08"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -64.0,
+       -122.0
+      ],
+      [
+       -64.0,
+       -132.0
+      ],
+      [
+       -72.0,
+       -132.0
+      ],
+      [
+       -72.0,
+       -122.0
+      ],
+      [
+       -64.0,
+       -122.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Canal08": {
+   "style": "timber",
+   "block": 4,
+   "frontage": 18.66,
+   "joins": [
+    "Canal07"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -55.34,
+       -122.0
+      ],
+      [
+       -55.34,
+       -132.0
+      ],
+      [
+       -64.0,
+       -132.0
+      ],
+      [
+       -64.0,
+       -122.0
+      ],
+      [
+       -55.34,
+       -122.0
+      ]
+     ]
+    ]
+   }
+  },
+  "MerchantHall": {
+   "style": "tile",
+   "block": 5,
+   "frontage": 44.0,
+   "joins": [
+    "Canal09"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -88.0,
+       -119.0
+      ],
+      [
+       -88.0,
+       -108.0
+      ],
+      [
+       -74.0,
+       -108.0
+      ],
+      [
+       -74.0,
+       -113.0
+      ],
+      [
+       -74.0,
+       -119.0
+      ],
+      [
+       -88.0,
+       -119.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Canal09": {
+   "style": "tile",
+   "block": 5,
+   "frontage": 18.0,
+   "joins": [
+    "MerchantHall",
+    "Canal10"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -74.0,
+       -119.0
+      ],
+      [
+       -74.0,
+       -113.0
+      ],
+      [
+       -65.0,
+       -113.0
+      ],
+      [
+       -65.0,
+       -119.0
+      ],
+      [
+       -74.0,
+       -119.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Canal10": {
+   "style": "tile",
+   "block": 5,
+   "frontage": 25.32,
+   "joins": [
+    "Canal09"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -55.34,
+       -119.0
+      ],
+      [
+       -65.0,
+       -119.0
+      ],
+      [
+       -65.0,
+       -113.0
+      ],
+      [
+       -55.34,
+       -113.0
+      ],
+      [
+       -55.34,
+       -119.0
+      ]
+     ]
+    ]
+   }
+  },
+  "TwoLanterns": {
+   "style": "timber",
+   "block": 6,
+   "frontage": 28.0,
+   "joins": [],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -88.0,
+       -100.0
+      ],
+      [
+       -88.0,
+       -93.0
+      ],
+      [
+       -81.0,
+       -93.0
+      ],
+      [
+       -81.0,
+       -100.0
+      ],
+      [
+       -88.0,
+       -100.0
+      ]
+     ]
+    ]
+   }
+  },
+  "StoneMarket": {
+   "style": "civic",
+   "block": 7,
+   "frontage": 30.0,
+   "joins": [
+    "Canal26"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -77.0,
+       -100.0
+      ],
+      [
+       -77.0,
+       -91.0
+      ],
+      [
+       -65.0,
+       -91.0
+      ],
+      [
+       -65.0,
+       -100.0
+      ],
+      [
+       -74.0,
+       -100.0
+      ],
+      [
+       -77.0,
+       -100.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Canal26": {
+   "style": "civic",
+   "block": 7,
+   "frontage": 14.0,
+   "joins": [
+    "StoneMarket",
+    "Canal11"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -77.0,
+       -84.0
+      ],
+      [
+       -65.0,
+       -84.0
+      ],
+      [
+       -65.0,
+       -91.0
+      ],
+      [
+       -77.0,
+       -91.0
+      ],
+      [
+       -77.0,
+       -84.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Canal11": {
+   "style": "civic",
+   "block": 7,
+   "frontage": 14.0,
+   "joins": [
+    "Canal26",
+    "Canal12"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -77.0,
+       -77.0
+      ],
+      [
+       -65.0,
+       -77.0
+      ],
+      [
+       -65.0,
+       -84.0
+      ],
+      [
+       -77.0,
+       -84.0
+      ],
+      [
+       -77.0,
+       -77.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Canal12": {
+   "style": "civic",
+   "block": 7,
+   "frontage": 14.0,
+   "joins": [
+    "Canal11",
+    "Vicecanons"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -77.0,
+       -70.0
+      ],
+      [
+       -65.0,
+       -70.0
+      ],
+      [
+       -65.0,
+       -77.0
+      ],
+      [
+       -77.0,
+       -77.0
+      ],
+      [
+       -77.0,
+       -70.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Vicecanons": {
+   "style": "civic",
+   "block": 7,
+   "frontage": 32.0,
+   "joins": [
+    "Canal12"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -77.0,
+       -60.0
+      ],
+      [
+       -65.0,
+       -60.0
+      ],
+      [
+       -65.0,
+       -70.0
+      ],
+      [
+       -77.0,
+       -70.0
+      ],
+      [
+       -77.0,
+       -60.0
+      ]
+     ]
+    ]
+   }
+  },
+  "ThornPalace": {
+   "style": "civic",
+   "block": 8,
+   "frontage": 98.74,
+   "joins": [],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -45.0,
+       -29.2088246
+      ],
+      [
+       -45.0,
+       -38.0
+      ],
+      [
+       -62.0,
+       -38.0
+      ],
+      [
+       -62.0,
+       -41.0
+      ],
+      [
+       -45.0,
+       -41.0
+      ],
+      [
+       -45.0,
+       -53.0
+      ],
+      [
+       -77.0,
+       -53.0
+      ],
+      [
+       -77.0,
+       -44.0503547
+      ],
+      [
+       -76.3477087,
+       -43.9030631
+      ],
+      [
+       -45.0,
+       -29.2088246
+      ]
+     ]
+    ]
+   }
+  },
+  "Cardruhn": {
+   "style": "dres",
+   "block": 9,
+   "frontage": 30.0,
+   "joins": [
+    "TearFactors"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -45.0,
+       -100.0
+      ],
+      [
+       -57.0,
+       -100.0
+      ],
+      [
+       -57.0,
+       -91.0
+      ],
+      [
+       -45.0,
+       -91.0
+      ],
+      [
+       -45.0,
+       -100.0
+      ]
+     ]
+    ]
+   }
+  },
+  "TearFactors": {
+   "style": "dres",
+   "block": 9,
+   "frontage": 14.0,
+   "joins": [
+    "Cardruhn",
+    "Canal27"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -45.0,
+       -91.0
+      ],
+      [
+       -57.0,
+       -91.0
+      ],
+      [
+       -57.0,
+       -84.0
+      ],
+      [
+       -45.0,
+       -84.0
+      ],
+      [
+       -45.0,
+       -91.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Canal27": {
+   "style": "dres",
+   "block": 9,
+   "frontage": 14.0,
+   "joins": [
+    "TearFactors",
+    "Canal13"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -45.0,
+       -84.0
+      ],
+      [
+       -57.0,
+       -84.0
+      ],
+      [
+       -57.0,
+       -77.0
+      ],
+      [
+       -45.0,
+       -77.0
+      ],
+      [
+       -45.0,
+       -84.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Canal13": {
+   "style": "dres",
+   "block": 9,
+   "frontage": 14.0,
+   "joins": [
+    "Canal27",
+    "Riana"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -45.0,
+       -77.0
+      ],
+      [
+       -57.0,
+       -77.0
+      ],
+      [
+       -57.0,
+       -70.0
+      ],
+      [
+       -45.0,
+       -70.0
+      ],
+      [
+       -45.0,
+       -77.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Riana": {
+   "style": "dres",
+   "block": 9,
+   "frontage": 32.0,
+   "joins": [
+    "Canal13"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -45.0,
+       -70.0
+      ],
+      [
+       -57.0,
+       -70.0
+      ],
+      [
+       -57.0,
+       -60.0
+      ],
+      [
+       -45.0,
+       -60.0
+      ],
+      [
+       -45.0,
+       -70.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Canal14": {
+   "style": "reed",
+   "block": 10,
+   "frontage": 19.34,
+   "joins": [
+    "Canal15"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -37.9612497,
+       -132.0
+      ],
+      [
+       -49.34,
+       -132.0
+      ],
+      [
+       -49.34,
+       -122.0
+      ],
+      [
+       -40.0,
+       -122.0
+      ],
+      [
+       -29.9612497,
+       -122.0
+      ],
+      [
+       -37.9612497,
+       -132.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Canal15": {
+   "style": "reed",
+   "block": 10,
+   "frontage": 24.68,
+   "joins": [
+    "Canal14",
+    "Canal16"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -29.9612497,
+       -122.0
+      ],
+      [
+       -40.0,
+       -122.0
+      ],
+      [
+       -40.0,
+       -119.0
+      ],
+      [
+       -49.34,
+       -119.0
+      ],
+      [
+       -49.34,
+       -113.0
+      ],
+      [
+       -45.0,
+       -113.0
+      ],
+      [
+       -45.0,
+       -111.0
+      ],
+      [
+       -21.1612497,
+       -111.0
+      ],
+      [
+       -29.9612497,
+       -122.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Canal16": {
+   "style": "reed",
+   "block": 10,
+   "frontage": 29.0,
+   "joins": [
+    "Canal15",
+    "Canal17"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -21.1612497,
+       -111.0
+      ],
+      [
+       -45.0,
+       -111.0
+      ],
+      [
+       -45.0,
+       -108.0
+      ],
+      [
+       -41.0,
+       -108.0
+      ],
+      [
+       -35.0,
+       -108.0
+      ],
+      [
+       -35.0,
+       -104.0
+      ],
+      [
+       -23.0,
+       -104.0
+      ],
+      [
+       -15.5612497,
+       -104.0
+      ],
+      [
+       -21.1612497,
+       -111.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Canal17": {
+   "style": "reed",
+   "block": 10,
+   "frontage": 8.0,
+   "joins": [
+    "Canal16",
+    "Canal18"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -15.5612497,
+       -104.0
+      ],
+      [
+       -23.0,
+       -104.0
+      ],
+      [
+       -23.0,
+       -101.0
+      ],
+      [
+       -23.0,
+       -96.0
+      ],
+      [
+       -15.0,
+       -96.0
+      ],
+      [
+       -15.0,
+       -103.2984379
+      ],
+      [
+       -15.5612497,
+       -104.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Canal18": {
+   "style": "reed",
+   "block": 10,
+   "frontage": 16.0,
+   "joins": [
+    "Canal17"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -23.0,
+       -88.0
+      ],
+      [
+       -15.0,
+       -88.0
+      ],
+      [
+       -15.0,
+       -96.0
+      ],
+      [
+       -23.0,
+       -96.0
+      ],
+      [
+       -23.0,
+       -88.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Canal19": {
+   "style": "velothi",
+   "block": 11,
+   "frontage": 19.0,
+   "joins": [
+    "Canal21"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -15.0,
+       -73.0
+      ],
+      [
+       -26.0,
+       -73.0
+      ],
+      [
+       -26.0,
+       -65.0
+      ],
+      [
+       -15.0,
+       -65.0
+      ],
+      [
+       -15.0,
+       -73.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Canal21": {
+   "style": "velothi",
+   "block": 11,
+   "frontage": 8.0,
+   "joins": [
+    "Canal19",
+    "Canal22"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -15.0,
+       -65.0
+      ],
+      [
+       -26.0,
+       -65.0
+      ],
+      [
+       -26.0,
+       -57.0
+      ],
+      [
+       -15.0,
+       -57.0
+      ],
+      [
+       -15.0,
+       -65.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Canal22": {
+   "style": "velothi",
+   "block": 11,
+   "frontage": 14.0,
+   "joins": [
+    "Canal21",
+    "Votives"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -15.0,
+       -57.0
+      ],
+      [
+       -26.0,
+       -57.0
+      ],
+      [
+       -26.0,
+       -48.0
+      ],
+      [
+       -21.0,
+       -48.0
+      ],
+      [
+       -15.0,
+       -48.0
+      ],
+      [
+       -15.0,
+       -57.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Votives": {
+   "style": "velothi",
+   "block": 11,
+   "frontage": 9.0,
+   "joins": [
+    "Canal22",
+    "SaintRoris"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -15.0,
+       -48.0
+      ],
+      [
+       -21.0,
+       -48.0
+      ],
+      [
+       -21.0,
+       -39.0
+      ],
+      [
+       -15.0,
+       -39.0
+      ],
+      [
+       -15.0,
+       -48.0
+      ]
+     ]
+    ]
+   }
+  },
+  "SaintRoris": {
+   "style": "velothi",
+   "block": 11,
+   "frontage": 30.48,
+   "joins": [
+    "Votives"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -15.0,
+       -39.0
+      ],
+      [
+       -21.0,
+       -39.0
+      ],
+      [
+       -41.0,
+       -39.0
+      ],
+      [
+       -41.0,
+       -28.5155644
+      ],
+      [
+       -15.0,
+       -25.2655644
+      ],
+      [
+       -15.0,
+       -39.0
+      ]
+     ]
+    ]
+   }
+  },
+  "ResinShop": {
+   "style": "velothi",
+   "block": 12,
+   "frontage": 28.0,
+   "joins": [
+    "Canal23"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -41.0,
+       -73.0
+      ],
+      [
+       -41.0,
+       -65.0
+      ],
+      [
+       -29.0,
+       -65.0
+      ],
+      [
+       -29.0,
+       -73.0
+      ],
+      [
+       -41.0,
+       -73.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Canal23": {
+   "style": "velothi",
+   "block": 12,
+   "frontage": 16.0,
+   "joins": [
+    "ResinShop",
+    "ConclaveOne"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -41.0,
+       -57.0
+      ],
+      [
+       -29.0,
+       -57.0
+      ],
+      [
+       -29.0,
+       -65.0
+      ],
+      [
+       -41.0,
+       -65.0
+      ],
+      [
+       -41.0,
+       -57.0
+      ]
+     ]
+    ]
+   }
+  },
+  "ConclaveOne": {
+   "style": "velothi",
+   "block": 12,
+   "frontage": 30.0,
+   "joins": [
+    "Canal23"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -41.0,
+       -48.0
+      ],
+      [
+       -29.0,
+       -48.0
+      ],
+      [
+       -29.0,
+       -57.0
+      ],
+      [
+       -41.0,
+       -57.0
+      ],
+      [
+       -41.0,
+       -48.0
+      ]
+     ]
+    ]
+   }
+  },
+  "GuildGranary": {
+   "style": "dres",
+   "block": 13,
+   "frontage": 62.0,
+   "joins": [],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -35.0,
+       -79.0
+      ],
+      [
+       -31.0,
+       -79.0
+      ],
+      [
+       -31.0,
+       -88.0
+      ],
+      [
+       -26.0,
+       -88.0
+      ],
+      [
+       -26.0,
+       -101.0
+      ],
+      [
+       -35.0,
+       -101.0
+      ],
+      [
+       -35.0,
+       -79.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Canal20": {
+   "style": "timber",
+   "block": 14,
+   "frontage": 8.0,
+   "joins": [
+    "DockTavern"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       39.0,
+       -94.0
+      ],
+      [
+       52.0,
+       -94.0
+      ],
+      [
+       52.0,
+       -102.0
+      ],
+      [
+       39.0,
+       -102.0
+      ],
+      [
+       39.0,
+       -94.0
+      ]
+     ]
+    ]
+   }
+  },
+  "DockTavern": {
+   "style": "timber",
+   "block": 14,
+   "frontage": 28.0,
+   "joins": [
+    "Canal20"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       39.0,
+       -79.0
+      ],
+      [
+       52.0,
+       -79.0
+      ],
+      [
+       52.0,
+       -94.0
+      ],
+      [
+       39.0,
+       -94.0
+      ],
+      [
+       39.0,
+       -79.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Canal28": {
+   "style": "timber",
+   "block": 15,
+   "frontage": 27.0,
+   "joins": [
+    "HideStore"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       52.0,
+       -66.0
+      ],
+      [
+       52.0,
+       -73.0
+      ],
+      [
+       39.0,
+       -73.0
+      ],
+      [
+       39.0,
+       -66.0
+      ],
+      [
+       45.0,
+       -66.0
+      ],
+      [
+       52.0,
+       -66.0
+      ]
+     ]
+    ]
+   }
+  },
+  "HideStore": {
+   "style": "timber",
+   "block": 15,
+   "frontage": 8.0,
+   "joins": [
+    "Canal28",
+    "Ulvarys"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       45.0,
+       -66.0
+      ],
+      [
+       39.0,
+       -66.0
+      ],
+      [
+       39.0,
+       -58.0
+      ],
+      [
+       45.0,
+       -58.0
+      ],
+      [
+       45.0,
+       -66.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Ulvarys": {
+   "style": "timber",
+   "block": 15,
+   "frontage": 23.0,
+   "joins": [
+    "HideStore",
+    "Canal24"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       52.0,
+       -58.0
+      ],
+      [
+       45.0,
+       -58.0
+      ],
+      [
+       39.0,
+       -58.0
+      ],
+      [
+       39.0,
+       -42.0
+      ],
+      [
+       52.0,
+       -42.0
+      ],
+      [
+       52.0,
+       -58.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Canal24": {
+   "style": "timber",
+   "block": 15,
+   "frontage": 10.0,
+   "joins": [
+    "Ulvarys"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       52.0,
+       -32.0
+      ],
+      [
+       52.0,
+       -42.0
+      ],
+      [
+       39.0,
+       -42.0
+      ],
+      [
+       39.0,
+       -32.0
+      ],
+      [
+       52.0,
+       -32.0
+      ]
+     ]
+    ]
+   }
+  }
+ },
+ "wall": {
+  "type": "MultiPolygon",
+  "coordinates": [
+   [
+    [
+     [
+      -77.0,
+      -42.0
+     ],
+     [
+      -45.0,
+      -27.0
+     ],
+     [
+      -13.0,
+      -23.0
+     ],
+     [
+      -13.0,
+      -73.0
+     ],
+     [
+      -15.0,
+      -73.0
+     ],
+     [
+      -15.0,
+      -25.2655644
+     ],
+     [
+      -41.0,
+      -28.515564433120694
+     ],
+     [
+      -41.0,
+      -28.5155644
+     ],
+     [
+      -44.4377885,
+      -28.945288
+     ],
+     [
+      -45.0,
+      -29.2088246
+     ],
+     [
+      -45.0,
+      -29.208824640735116
+     ],
+     [
+      -76.3477087,
+      -43.9030631
+     ],
+     [
+      -106.0,
+      -50.5987418
+     ],
+     [
+      -106.0,
+      -64.0
+     ],
+     [
+      -106.0,
+      -70.0
+     ],
+     [
+      -106.0,
+      -77.0
+     ],
+     [
+      -106.0,
+      -87.0
+     ],
+     [
+      -108.0,
+      -87.0
+     ],
+     [
+      -108.0,
+      -49.0
+     ],
+     [
+      -77.0,
+      -42.0
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -13.0,
+      -104.0
+     ],
+     [
+      -37.0,
+      -134.0
+     ],
+     [
+      -49.34,
+      -134.0
+     ],
+     [
+      -49.34,
+      -132.0
+     ],
+     [
+      -37.9612497,
+      -132.0
+     ],
+     [
+      -15.0,
+      -103.2984379
+     ],
+     [
+      -15.0,
+      -88.0
+     ],
+     [
+      -15.0,
+      -79.0
+     ],
+     [
+      -13.0,
+      -79.0
+     ],
+     [
+      -13.0,
+      -104.0
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -89.0,
+      -134.0
+     ],
+     [
+      -108.0,
+      -112.0
+     ],
+     [
+      -108.0,
+      -93.0
+     ],
+     [
+      -106.0,
+      -93.0
+     ],
+     [
+      -106.0,
+      -108.0
+     ],
+     [
+      -106.0,
+      -111.255907
+     ],
+     [
+      -88.0846469,
+      -132.0
+     ],
+     [
+      -55.34,
+      -132.0
+     ],
+     [
+      -55.34,
+      -134.0
+     ],
+     [
+      -89.0,
+      -134.0
+     ]
+    ]
+   ]
+  ]
+ },
+ "spaces": {
+  "ClaimsStair": {
+   "use": "Hearing ascent",
+   "paving": "basalt",
+   "focus": "lantern pylons and rain runnels",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -57.0,
+       -60.0
+      ],
+      [
+       -57.0,
+       -100.0
+      ],
+      [
+       -65.0,
+       -100.0
+      ],
+      [
+       -65.0,
+       -60.0
+      ],
+      [
+       -57.0,
+       -60.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Hearing": {
+   "use": "Claims and release",
+   "paving": "worn limestone",
+   "focus": "writ stone, waiting bench and rain chain",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -45.0,
+       -53.0
+      ],
+      [
+       -45.0,
+       -60.0
+      ],
+      [
+       -57.0,
+       -60.0
+      ],
+      [
+       -65.0,
+       -60.0
+      ],
+      [
+       -77.0,
+       -60.0
+      ],
+      [
+       -77.0,
+       -53.0
+      ],
+      [
+       -45.0,
+       -53.0
+      ]
+     ]
+    ]
+   }
+  },
+  "RecordLane": {
+   "use": "Archive deliveries",
+   "paving": "brick",
+   "focus": "sealed chests beneath a projecting hoist",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -45.0,
+       -38.0
+      ],
+      [
+       -45.0,
+       -41.0
+      ],
+      [
+       -62.0,
+       -41.0
+      ],
+      [
+       -62.0,
+       -38.0
+      ],
+      [
+       -45.0,
+       -38.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Market": {
+   "use": "Cardruhn trade and demonstration",
+   "paving": "dark flagstones",
+   "focus": "carved stele, grain balance and public drain",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -65.0,
+       -100.0
+      ],
+      [
+       -57.0,
+       -100.0
+      ],
+      [
+       -45.0,
+       -100.0
+      ],
+      [
+       -45.0,
+       -113.0
+      ],
+      [
+       -74.0,
+       -113.0
+      ],
+      [
+       -74.0,
+       -100.0
+      ],
+      [
+       -65.0,
+       -100.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Coldbrine": {
+   "use": "Southern cart arrival",
+   "paving": "setts",
+   "focus": "salt tally and inset wheel guards",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -49.34,
+       -113.0
+      ],
+      [
+       -49.34,
+       -134.0
+      ],
+      [
+       -55.34,
+       -134.0
+      ],
+      [
+       -55.34,
+       -113.0
+      ],
+      [
+       -49.34,
+       -113.0
+      ]
+     ]
+    ]
+   }
+  },
+  "GateStreet": {
+   "use": "West gate patrol",
+   "paving": "setts",
+   "focus": "watch bell, covered scales and lamp niche",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -81.0,
+       -93.0
+      ],
+      [
+       -108.0,
+       -93.0
+      ],
+      [
+       -108.0,
+       -87.0
+      ],
+      [
+       -81.0,
+       -87.0
+      ],
+      [
+       -81.0,
+       -93.0
+      ]
+     ]
+    ]
+   }
+  },
+  "SmithYard": {
+   "use": "Forge and deliveries",
+   "paving": "cinder brick",
+   "focus": "smelter, quench trough and tool rail",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -90.0,
+       -77.0
+      ],
+      [
+       -90.0,
+       -87.0
+      ],
+      [
+       -106.0,
+       -87.0
+      ],
+      [
+       -106.0,
+       -77.0
+      ],
+      [
+       -90.0,
+       -77.0
+      ]
+     ]
+    ]
+   }
+  },
+  "NineCourt": {
+   "use": "Devotions",
+   "paving": "reused limestone",
+   "focus": "oil table beneath the old keep",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -81.0,
+       -64.0
+      ],
+      [
+       -81.0,
+       -70.0
+      ],
+      [
+       -106.0,
+       -70.0
+      ],
+      [
+       -106.0,
+       -64.0
+      ],
+      [
+       -81.0,
+       -64.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Petitioners": {
+   "use": "Climb to the hall",
+   "paving": "stair brick",
+   "focus": "scrivener ledge and shaded seat",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -77.0,
+       -44.0503547
+      ],
+      [
+       -77.0,
+       -53.0
+      ],
+      [
+       -77.0,
+       -60.0
+      ],
+      [
+       -77.0,
+       -104.0
+      ],
+      [
+       -81.0,
+       -104.0
+      ],
+      [
+       -81.0,
+       -93.0
+      ],
+      [
+       -81.0,
+       -87.0
+      ],
+      [
+       -81.0,
+       -70.0
+      ],
+      [
+       -81.0,
+       -64.0
+      ],
+      [
+       -81.0,
+       -44.9535805
+      ],
+      [
+       -77.0,
+       -44.0503547
+      ]
+     ]
+    ]
+   }
+  },
+  "Cistern": {
+   "use": "Merchant street",
+   "paving": "fired tile",
+   "focus": "Tsonac cistern, seats and jade spouts",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -81.0,
+       -100.0
+      ],
+      [
+       -81.0,
+       -104.0
+      ],
+      [
+       -77.0,
+       -104.0
+      ],
+      [
+       -77.0,
+       -100.0
+      ],
+      [
+       -74.0,
+       -100.0
+      ],
+      [
+       -74.0,
+       -108.0
+      ],
+      [
+       -91.0,
+       -108.0
+      ],
+      [
+       -91.0,
+       -100.0
+      ],
+      [
+       -81.0,
+       -100.0
+      ]
+     ]
+    ]
+   }
+  },
+  "WashLane": {
+   "use": "Cloth rinsing",
+   "paving": "grated stone",
+   "focus": "wash vats and line posts",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -91.0,
+       -108.0
+      ],
+      [
+       -91.0,
+       -112.0
+      ],
+      [
+       -105.3573742,
+       -112.0
+      ],
+      [
+       -106.0,
+       -111.255907
+      ],
+      [
+       -106.0,
+       -108.0
+      ],
+      [
+       -91.0,
+       -108.0
+      ]
+     ]
+    ]
+   }
+  },
+  "SelothLane": {
+   "use": "Timber row deliveries",
+   "paving": "timber",
+   "focus": "hand winch and net pegs",
+   "footprint": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -88.0,
+        -93.0
+       ],
+       [
+        -88.0,
+        -100.0
+       ],
+       [
+        -91.0,
+        -100.0
+       ],
+       [
+        -91.0,
+        -93.0
+       ],
+       [
+        -88.0,
+        -93.0
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        -88.0,
+        -119.0
+       ],
+       [
+        -91.0,
+        -119.0
+       ],
+       [
+        -91.0,
+        -112.0
+       ],
+       [
+        -91.0,
+        -108.0
+       ],
+       [
+        -88.0,
+        -108.0
+       ],
+       [
+        -88.0,
+        -119.0
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  "RushWalk": {
+   "use": "Route to the fields",
+   "paving": "brick",
+   "focus": "cart rests and a broken millstone",
+   "footprint": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -88.0,
+        -119.0
+       ],
+       [
+        -55.34,
+        -119.0
+       ],
+       [
+        -55.34,
+        -122.0
+       ],
+       [
+        -91.0,
+        -122.0
+       ],
+       [
+        -91.0,
+        -119.0
+       ],
+       [
+        -88.0,
+        -119.0
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        -40.0,
+        -119.0
+       ],
+       [
+        -40.0,
+        -122.0
+       ],
+       [
+        -49.34,
+        -122.0
+       ],
+       [
+        -49.34,
+        -119.0
+       ],
+       [
+        -40.0,
+        -119.0
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  "Votive": {
+   "use": "Pilgrim stair",
+   "paving": "limestone",
+   "focus": "incense dishes, weathered relief and oil pans",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -44.4377885,
+       -28.945288
+      ],
+      [
+       -41.0,
+       -28.5155644
+      ],
+      [
+       -41.0,
+       -100.0
+      ],
+      [
+       -45.0,
+       -100.0
+      ],
+      [
+       -45.0,
+       -60.0
+      ],
+      [
+       -45.0,
+       -53.0
+      ],
+      [
+       -45.0,
+       -41.0
+      ],
+      [
+       -45.0,
+       -38.0
+      ],
+      [
+       -45.0,
+       -29.2088246
+      ],
+      [
+       -44.4377885,
+       -28.945288
+      ]
+     ]
+    ]
+   }
+  },
+  "ShrineCourt": {
+   "use": "Roris offerings",
+   "paving": "blue tile",
+   "focus": "family niches and covered font",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -21.0,
+       -39.0
+      ],
+      [
+       -21.0,
+       -48.0
+      ],
+      [
+       -41.0,
+       -48.0
+      ],
+      [
+       -41.0,
+       -39.0
+      ],
+      [
+       -21.0,
+       -39.0
+      ]
+     ]
+    ]
+   }
+  },
+  "RelicLane": {
+   "use": "Bronze and relics",
+   "paving": "brick",
+   "focus": "old workbench, lamp and crate shelves",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -26.0,
+       -48.0
+      ],
+      [
+       -26.0,
+       -73.0
+      ],
+      [
+       -29.0,
+       -73.0
+      ],
+      [
+       -29.0,
+       -48.0
+      ],
+      [
+       -26.0,
+       -48.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Wage": {
+   "use": "Wage disputes",
+   "paving": "limestone",
+   "focus": "bench and stone ledger",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -41.0,
+       -100.0
+      ],
+      [
+       -41.0,
+       -108.0
+      ],
+      [
+       -45.0,
+       -108.0
+      ],
+      [
+       -45.0,
+       -100.0
+      ],
+      [
+       -41.0,
+       -100.0
+      ]
+     ]
+    ]
+   }
+  },
+  "GrainBend": {
+   "use": "Grain wagons",
+   "paving": "setts",
+   "focus": "bollards and awning over the wage desk",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -35.0,
+       -78.0
+      ],
+      [
+       -35.0,
+       -108.0
+      ],
+      [
+       -41.0,
+       -108.0
+      ],
+      [
+       -41.0,
+       -100.0
+      ],
+      [
+       -41.0,
+       -78.0
+      ],
+      [
+       -35.0,
+       -78.0
+      ]
+     ]
+    ]
+   }
+  },
+  "WaterGate": {
+   "use": "Dock gate arrival",
+   "paving": "setts",
+   "focus": "bell and mooring rings in reused stone",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -29.0,
+       -73.0
+      ],
+      [
+       -26.0,
+       -73.0
+      ],
+      [
+       -13.0,
+       -73.0
+      ],
+      [
+       -13.0,
+       -79.0
+      ],
+      [
+       -35.0,
+       -79.0
+      ],
+      [
+       -35.0,
+       -78.0
+      ],
+      [
+       -41.0,
+       -78.0
+      ],
+      [
+       -41.0,
+       -73.0
+      ],
+      [
+       -29.0,
+       -73.0
+      ]
+     ]
+    ]
+   }
+  },
+  "WeighYard": {
+   "use": "Storage and weighing",
+   "paving": "stone",
+   "focus": "beam, weights and bonded chest",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -15.0,
+       -79.0
+      ],
+      [
+       -15.0,
+       -88.0
+      ],
+      [
+       -31.0,
+       -88.0
+      ],
+      [
+       -31.0,
+       -79.0
+      ],
+      [
+       -15.0,
+       -79.0
+      ]
+     ]
+    ]
+   }
+  },
+  "DryingLane": {
+   "use": "Crop drying",
+   "paving": "terracotta",
+   "focus": "drying trays under a shed",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -23.0,
+       -101.0
+      ],
+      [
+       -23.0,
+       -104.0
+      ],
+      [
+       -35.0,
+       -104.0
+      ],
+      [
+       -35.0,
+       -101.0
+      ],
+      [
+       -23.0,
+       -101.0
+      ]
+     ]
+    ]
+   }
+  },
+  "StoreLane": {
+   "use": "Guild store deliveries",
+   "paving": "brick",
+   "focus": "sack slide and tool hooks",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -23.0,
+       -88.0
+      ],
+      [
+       -23.0,
+       -101.0
+      ],
+      [
+       -26.0,
+       -101.0
+      ],
+      [
+       -26.0,
+       -88.0
+      ],
+      [
+       -23.0,
+       -88.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Bridge": {
+   "use": "Channel crossing",
+   "paving": "timber",
+   "focus": "shelter at the bridgehead and guide lamps",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       39.0,
+       -73.0
+      ],
+      [
+       39.0,
+       -79.0
+      ],
+      [
+       -13.0,
+       -79.0
+      ],
+      [
+       -13.0,
+       -73.0
+      ],
+      [
+       39.0,
+       -73.0
+      ]
+     ]
+    ]
+   }
+  },
+  "ShipQuay": {
+   "use": "Quest boarding",
+   "paving": "timber",
+   "focus": "gangway winch, cargo nets and guard lantern",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       58.0,
+       -32.0
+      ],
+      [
+       58.0,
+       -73.0
+      ],
+      [
+       52.0,
+       -73.0
+      ],
+      [
+       52.0,
+       -32.0
+      ],
+      [
+       58.0,
+       -32.0
+      ]
+     ]
+    ]
+   }
+  },
+  "Arrival": {
+   "use": "Public boatman and waiting",
+   "paving": "stone",
+   "focus": "bollards and carved fare post",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       52.0,
+       -73.0
+      ],
+      [
+       58.0,
+       -73.0
+      ],
+      [
+       58.0,
+       -79.0
+      ],
+      [
+       39.0,
+       -79.0
+      ],
+      [
+       39.0,
+       -73.0
+      ],
+      [
+       52.0,
+       -73.0
+      ]
+     ]
+    ]
+   }
+  },
+  "SouthQuay": {
+   "use": "Quiet deliveries",
+   "paving": "timber",
+   "focus": "low tide ladder, net mending bench and lantern",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       58.0,
+       -79.0
+      ],
+      [
+       58.0,
+       -102.0
+      ],
+      [
+       52.0,
+       -102.0
+      ],
+      [
+       52.0,
+       -79.0
+      ],
+      [
+       58.0,
+       -79.0
+      ]
+     ]
+    ]
+   }
+  },
+  "HideYard": {
+   "use": "Hide curing",
+   "paving": "wood grating",
+   "focus": "tanning rack and drip channels",
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       52.0,
+       -58.0
+      ],
+      [
+       52.0,
+       -66.0
+      ],
+      [
+       45.0,
+       -66.0
+      ],
+      [
+       45.0,
+       -58.0
+      ],
+      [
+       52.0,
+       -58.0
+      ]
+     ]
+    ]
+   }
+  }
+ },
+ "CardruhnStall": {
+  "host": "Market",
+  "reserve": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      -53.0,
+      -104.0
+     ],
+     [
+      -53.0,
+      -102.0
+     ],
+     [
+      -57.0,
+      -102.0
+     ],
+     [
+      -57.0,
+      -104.0
+     ],
+     [
+      -53.0,
+      -104.0
+     ]
+    ]
+   ]
+  }
+ },
+ "ClaimsStair": {
+  "start": [
+   -61,
+   -100,
+   2.4
+  ],
+  "end": [
+   -61,
+   -60,
+   19.2
+  ],
+  "width": 8,
+  "risers_per_flight": 24,
+  "flight_start_north": [
+   -98.5,
+   -89.1,
+   -79.7,
+   -70.3
+  ],
+  "rise": 0.175,
+  "going": 0.325
+ }
+}

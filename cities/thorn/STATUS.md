@@ -1,8 +1,14 @@
 # Thorn and Fort Thornmoth · workshop build
 
-## Awaiting owner approval of the new city concept · 21 December 2026
+## Approved direction · 21 December 2026
 
-[Review the seven proposed views and their sources](CONCEPT.md). The owner has asked to start the whole city again from concept. Stop here until the owner accepts a direction. Keep the scheduled build paused. No new site layout, kit construction, detailed studies or regrading during this hold. The existing plan, register, measurements and renders below describe the previous iteration. Preserve the stock, assemblies and their evidence for selective reuse. Recheck their applicability against the selected design before crediting any subject.
+[**Live progress and review history**](progress/README.md) · [Concepts](CONCEPT.md) · [Block plan](blocks/) · [Relief](terrain/revision/) · [Saltrice](fields/) · [Ownership](authority/) · [Usable furniture](USABLE.md)
+
+![Revised market lighting study](concepts/rain-market.png)
+
+The owner approved the seven views with changes to mood, elevation, fort separation, faction accuracy, connected fields and furnishing. The new market view controls the palette. Preserve the silhouettes, density, cultural mix and long sightlines from the approved images. Resolve contradictions against the survey. The earlier plan and atlas remain a separate implementation. Select reusable parts and recheck them against this direction. The workshop register below preserves old evidence. Use the live page to distinguish fresh assessments.
+
+Current design work covers a 2D plot partition, a regional terrain patch and a field network. No revised city meshes or game deployment yet. Start with L1-01, including Tsonac stone, Dres civic work, Velothi towers, reed waterfront, darker materials, field engineering and garrison. On every substantive loop generate a fresh matched study, inspect all twelve cells against grey and textured cameras, correct the owning generator, measure, test and rerender. Show images in chat. Update [the history](progress/guide.md) each run. Preserve the 90% gate for each subject in order and check both sites. No old score transfers automatically.
 
 ## Previous build and evidence
 

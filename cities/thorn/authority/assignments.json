@@ -1,0 +1,884 @@
+{
+ "source": "ba5dc3afb28ac248a4a1ccd096787cce285bf86b",
+ "sites": {
+  "thorn": {
+   "held_by": "Vicecanons and the saltrice field-owners",
+   "law": "native",
+   "watch": "Vicecanons’ local watch",
+   "state_override": null
+  },
+  "fort-thornmoth": {
+   "held_by": "The Archwardens' garrison of ex-Archein families",
+   "law": "foreign",
+   "watch": "The Archwardens",
+   "state_override": null
+  }
+ },
+ "records": [
+  {
+   "id": "ThornPalace",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": "Vicecanons and the saltrice field-owners",
+   "occupants": "Field delegations and civic hosts",
+   "scope": "Reception and outlook over paddies. Keep the decision hall distinct.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Vicecanons",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": "Vicecanons",
+   "occupants": "One to three local officeholders, factor and lawkeeper",
+   "scope": "Field hearings, log handover, Owing release outside, locked evidence.",
+   "evidence": "regional",
+   "services": []
+  },
+  {
+   "id": "Riana",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Preserve a separate entrance and hall. Current keeper unresolved.",
+   "evidence": "regional",
+   "services": []
+  },
+  {
+   "id": "SaintRoris",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": "Dunmer families",
+   "occupants": "Temple worshippers",
+   "scope": "Shrine maintained by local families. Keep the offering and use fronts accessible.",
+   "evidence": "regional",
+   "services": [
+    {
+     "seq": 19,
+     "give_kind_id": "shrine-blessing",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "ConclaveOne",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": "Dunmer enchanter",
+   "scope": "Spell service and workbench. Enchanter access for House Cardruhn 5.",
+   "evidence": "regional",
+   "services": [
+    {
+     "seq": 11,
+     "give_kind_id": "trader-spells",
+     "count": 1
+    },
+    {
+     "seq": 12,
+     "give_kind_id": "arcane-enchanter",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "Nine",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": "Local worshippers",
+   "scope": "Old Imperial quarter shrines. Keep separate from the fort shrine.",
+   "evidence": "regional",
+   "services": []
+  },
+  {
+   "id": "OldKeep",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": "Local watch",
+   "occupants": "City guards",
+   "scope": "Bounty counter and barracks without prison.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "WestForge",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": "West gate smith",
+   "occupants": "Argonian smith and Huzei if freed",
+   "scope": "Keep a second operator path and separate trading queue.",
+   "evidence": "chainbreakers",
+   "services": [
+    {
+     "seq": 2,
+     "give_kind_id": "trader-blacksmith",
+     "count": 1
+    },
+    {
+     "seq": 3,
+     "give_kind_id": "forge",
+     "count": 1
+    },
+    {
+     "seq": 4,
+     "give_kind_id": "anvil",
+     "count": 1
+    },
+    {
+     "seq": 5,
+     "give_kind_id": "grindstone",
+     "count": 1
+    },
+    {
+     "seq": 6,
+     "give_kind_id": "armour-workbench",
+     "count": 1
+    },
+    {
+     "seq": 7,
+     "give_kind_id": "smelter",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "TollClerk",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": "Vicecanons",
+   "occupants": "Local factor",
+   "scope": "Local receiving desk. Fort toll collected at the road bar.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "ResinShop",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": "Apothecary",
+   "occupants": "Apothecary and customers",
+   "scope": "Separate sales counter and use side of lab.",
+   "evidence": "regional",
+   "services": [
+    {
+     "seq": 9,
+     "give_kind_id": "trader-apothecary",
+     "count": 1
+    },
+    {
+     "seq": 10,
+     "give_kind_id": "alchemy-lab",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "GuildGranary",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": "Saltrice workers",
+   "scope": "Closed former Mages Guild hall, now grain storage.",
+   "evidence": "regional",
+   "services": []
+  },
+  {
+   "id": "Cardruhn",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": "House Cardruhn",
+   "occupants": "Household to cast",
+   "scope": "Proposed private rooms. The stall, ship and Ovezza hall have separate controls.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "TearFactors",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": "Visiting traders",
+   "scope": "Proposed merchants’ lodging.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Ulvarys",
+   "site": "thorn",
+   "kind": "building",
+   "owner": "House Ulvarys",
+   "operator": "House Ulvarys",
+   "occupants": "Factor and two watchmen",
+   "scope": "Counting-house. Expert lock at night. Keep letter chest and cash strongbox separate.",
+   "evidence": "chainbreakers",
+   "services": []
+  },
+  {
+   "id": "DockTavern",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": "Innkeeper",
+   "occupants": "Innkeeper, guests and purse-cutter",
+   "scope": "Separate rented bed, working hearth and trainer.",
+   "evidence": "regional",
+   "services": [
+    {
+     "seq": 13,
+     "give_kind_id": "trader-innkeeper",
+     "count": 1
+    },
+    {
+     "seq": 14,
+     "give_kind_id": "inn-room",
+     "count": 1
+    },
+    {
+     "seq": 15,
+     "give_kind_id": "cooking-pot",
+     "count": 1
+    },
+    {
+     "seq": 18,
+     "give_kind_id": "trainer",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "HideStore",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": "Hide sellers",
+   "scope": "Storage beside the tanning work, outside its use envelope.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "TwoLanterns",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": "Chainbreakers",
+   "occupants": "Llaros Seloth",
+   "scope": "Seloth door and two iron lanterns. Member bed and chest. Legal ending closes, Fire adds fence.",
+   "evidence": "chainbreakers",
+   "services": []
+  },
+  {
+   "id": "Canal01",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Canal02",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Canal03",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Canal04",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Canal05",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Canal06",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Canal07",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Canal08",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Canal09",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Canal10",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Canal11",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Canal12",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Canal13",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Canal14",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Canal15",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Canal16",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Canal17",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Canal18",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Canal19",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Canal20",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Canal21",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Canal22",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Canal23",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Canal24",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Canal25",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Canal26",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Canal27",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Canal28",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": null,
+   "scope": "Private. Resolve household, assigned beds and storage before binding.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "MothBarracks",
+   "site": "fort-thornmoth",
+   "kind": "building",
+   "owner": null,
+   "operator": "The Archwardens",
+   "occupants": "Garrison and authorised guest",
+   "scope": "Guest bunk conditional on trust or rank and bounty checks.",
+   "evidence": "fort",
+   "services": [
+    {
+     "seq": 4,
+     "give_kind_id": "free-bed",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "MothCaptain",
+   "site": "fort-thornmoth",
+   "kind": "building",
+   "owner": null,
+   "operator": "The Archwardens",
+   "occupants": "Watch captain",
+   "scope": "Captain drills in yard and dines with Vicecanons. Private orders.",
+   "evidence": "fort",
+   "services": [
+    {
+     "seq": 3,
+     "give_kind_id": "trainer",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "MothArms",
+   "site": "fort-thornmoth",
+   "kind": "building",
+   "owner": null,
+   "operator": "The Archwardens",
+   "occupants": "Dunmer quartermaster",
+   "scope": "Public sales separate from locked stock.",
+   "evidence": "fort",
+   "services": [
+    {
+     "seq": 0,
+     "give_kind_id": "trader-blacksmith",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "MothBond",
+   "site": "fort-thornmoth",
+   "kind": "building",
+   "owner": null,
+   "operator": "The Archwardens",
+   "occupants": "Guard, prisoners and custodian",
+   "scope": "Separate cell, evidence, prisoner gear and locked contraband store.",
+   "evidence": "fort",
+   "services": [
+    {
+     "seq": 5,
+     "give_kind_id": "treasure",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "CardruhnStall",
+   "site": "thorn",
+   "kind": "locale",
+   "owner": "House Cardruhn",
+   "operator": "House Cardruhn",
+   "occupants": "Ervyn Cardruhn",
+   "scope": "Open trade and conjuration test. Closure isolates trader and stock. Ervyn ending transfers stall strongbox and trade to player.",
+   "evidence": "cardruhn",
+   "services": [
+    {
+     "seq": 1,
+     "give_kind_id": "trader-general",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "SaltriceQueen",
+   "site": "thorn",
+   "kind": "locale",
+   "owner": "House Cardruhn",
+   "operator": "House Cardruhn",
+   "occupants": "Crew, Ervyn and encounter actors",
+   "scope": "Master hold door. Distinct quest states and escape from public landing.",
+   "evidence": "cardruhn",
+   "services": []
+  },
+  {
+   "id": "Arrival",
+   "site": "thorn",
+   "kind": "locale",
+   "owner": null,
+   "operator": null,
+   "occupants": "Dunmer boatman",
+   "scope": "Public passage independent of ship combat.",
+   "evidence": "regional",
+   "services": [
+    {
+     "seq": 0,
+     "give_kind_id": "boat-stop",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "HideYard",
+   "site": "thorn",
+   "kind": "locale",
+   "owner": null,
+   "operator": "Hide sellers",
+   "occupants": "Tanners",
+   "scope": "Rack reachable from public walk.",
+   "evidence": "regional",
+   "services": [
+    {
+     "seq": 8,
+     "give_kind_id": "tanning-rack",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "SouthQuay",
+   "site": "thorn",
+   "kind": "locale",
+   "owner": null,
+   "operator": null,
+   "occupants": "Quay smuggler",
+   "scope": "Unlocked by the ring. Independent of Seloth’s trade.",
+   "evidence": "regional",
+   "services": [
+    {
+     "seq": 16,
+     "give_kind_id": "fence",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "Market",
+   "site": "thorn",
+   "kind": "locale",
+   "owner": null,
+   "operator": "Vicecanons",
+   "occupants": "Vicecanon’s factor",
+   "scope": "Speech trainer. Coordinate route to hall.",
+   "evidence": "regional",
+   "services": [
+    {
+     "seq": 17,
+     "give_kind_id": "trainer",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "Fields",
+   "site": "thorn",
+   "kind": "locale",
+   "owner": null,
+   "operator": null,
+   "occupants": "Saltrice gangs and field claimants",
+   "scope": "Disputed plots. Allow ex-Archein and freed descendants to contest a holding. Preserve access to harvests and Owing work.",
+   "evidence": "regional",
+   "services": [
+    {
+     "seq": 20,
+     "give_kind_id": "harvest-common",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "id": "Hist",
+   "site": "thorn",
+   "kind": "locale",
+   "owner": null,
+   "operator": null,
+   "occupants": "Local Argonians",
+   "scope": "Public field approach clear of toll queue.",
+   "evidence": "regional",
+   "services": []
+  },
+  {
+   "id": "WatchYard",
+   "site": "fort-thornmoth",
+   "kind": "locale",
+   "owner": null,
+   "operator": "The Archwardens",
+   "occupants": "Garrison",
+   "scope": "Drill yard, shrine, repairs and cart route.",
+   "evidence": "fort",
+   "services": [
+    {
+     "seq": 1,
+     "give_kind_id": "grindstone",
+     "count": 1
+    },
+    {
+     "seq": 2,
+     "give_kind_id": "armour-workbench",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "WatchBoat",
+   "site": "fort-thornmoth",
+   "kind": "locale",
+   "owner": null,
+   "operator": "The Archwardens",
+   "occupants": "River watch",
+   "scope": "Water toll and watch jetty.",
+   "evidence": "fort",
+   "services": []
+  },
+  {
+   "id": "MerchantHall",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": "Visiting brokers",
+   "scope": "Meetings and sealed samples by the cistern. Resolve tenant before showing marks.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "Votives",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": "Shrine attendants",
+   "scope": "Offerings and lamp oil. Verify connection to shrine.",
+   "evidence": "proposal",
+   "services": []
+  },
+  {
+   "id": "StoneMarket",
+   "site": "thorn",
+   "kind": "building",
+   "owner": null,
+   "operator": null,
+   "occupants": "Grain sellers and market weighers",
+   "scope": "Public balance. Cardruhn stall separate.",
+   "evidence": "proposal",
+   "services": []
+  }
+ ],
+ "banners": [
+  {
+   "site": "fort-thornmoth",
+   "target": "MothCaptain",
+   "condition": "garrison in possession",
+   "id": "archwardens",
+   "edid": "ArgoniaBannerArchwardens",
+   "key": "ArgoniaOwn.esp:00D010",
+   "shown_name": "Banner of the Archwardens",
+   "made_for": "The Archwardens"
+  },
+  {
+   "site": "fort-thornmoth",
+   "target": "WatchYard",
+   "condition": "gate only, garrison in possession",
+   "id": "archwardens",
+   "edid": "ArgoniaBannerArchwardens",
+   "key": "ArgoniaOwn.esp:00D010",
+   "shown_name": "Banner of the Archwardens",
+   "made_for": "The Archwardens"
+  },
+  {
+   "site": "thorn",
+   "target": "CardruhnStall",
+   "condition": "house operates stall",
+   "id": "house-cardruhn",
+   "edid": "ArgoniaBannerHouseCardruhn",
+   "key": "ArgoniaOwn.esp:00D016",
+   "shown_name": "Banner of House Cardruhn",
+   "made_for": "House Cardruhn"
+  }
+ ]
+}

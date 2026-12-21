@@ -1,0 +1,126 @@
+{
+  "pinned": false,
+  "source": "8606aa4ed39dd9c32719106f97b722588e3db09f8c94d071871ef26efda8e014",
+  "pads": {
+    "fort": {
+      "bounds": [
+        -267.0,
+        -57.0,
+        -223.0,
+        -13.0
+      ],
+      "z_m": 10.2857,
+      "coastClear_m": 20.13
+    },
+    "palace": {
+      "bounds": [
+        -77.0,
+        -60.0,
+        -45.0,
+        -42.0
+      ],
+      "z_m": 19.2,
+      "coastClear_m": 10.29
+    },
+    "market": {
+      "bounds": [
+        -70.0,
+        -110.0,
+        -51.0,
+        -100.0
+      ],
+      "z_m": 2.4,
+      "coastClear_m": 39.09
+    }
+  },
+  "stair": {
+    "x": -61,
+    "width_m": 8,
+    "yStart": -100,
+    "yEnd": -60,
+    "firstRisers": [
+      -98.5,
+      -89.1,
+      -79.7,
+      -70.3
+    ],
+    "relief_m": 16.8,
+    "maxSubstructure_m": 1.24
+  },
+  "paths": {
+    "toll": {
+      "axis": [
+        [
+          -322.50143,
+          -48.42
+        ],
+        [
+          -306,
+          -48
+        ],
+        [
+          -284,
+          -39
+        ],
+        [
+          -272,
+          -35
+        ],
+        [
+          -265,
+          -35
+        ],
+        [
+          -225,
+          -35
+        ],
+        [
+          -220,
+          -35
+        ],
+        [
+          -209,
+          -46
+        ],
+        [
+          -176,
+          -53
+        ],
+        [
+          -147,
+          -67
+        ],
+        [
+          -108,
+          -90
+        ]
+      ],
+      "width_m": 3,
+      "length_m": 231.7,
+      "maxAxisGrade": 0.188,
+      "coastClear_m": 12.31
+    },
+    "postern": {
+      "axis": [
+        [
+          -225,
+          -22
+        ],
+        [
+          -199,
+          -22
+        ]
+      ],
+      "width_m": 2.4,
+      "length_m": 26.0,
+      "maxAxisGrade": 0.438,
+      "coastClear_m": 5.46
+    }
+  },
+  "changed": 4908,
+  "changedWet": 0,
+  "cut_m3": 1461.66,
+  "fill_m3": 74255.54,
+  "maxAdjacent_units": 1016.0,
+  "maxEditedAdjacent_units": 544.0
+}

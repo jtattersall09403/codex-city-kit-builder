@@ -1,0 +1,62 @@
+# Thorn & Fort Thornmoth
+
+<a href="../concepts/rain-market.png"><img src="../concepts/rain-market.png" width="170" alt="Market concept"/></a> <a href="../concepts/inlet.png"><img src="../concepts/inlet.png" width="128" alt="Inlet concept"/></a>
+
+Design references · [Gallery](../CONCEPT.md) · [Workshop](../STATUS.md) · [Register](../work.json)
+
+**2026-12-21 11:14 UTC** · The new direction is approved. The first terrain, block and field layouts are ready for comparison with the artwork. All three earlier milestones await review.
+
+[sections.png](../terrain/revision/sections.png) · [plan.png](../blocks/plan.png) · [network.png](../fields/network.png)
+
+![0 of 22 subjects at 90%](track.svg)
+
+Each segment is one subject. Green means at least 90% at review, amber means below target or due for recheck. Blue has a linked study and grey awaits work. Scores describe reviewed quality. Pending work has no numerical grade.
+
+The previous design earned three milestones. These stay separate until reassessed. The trend covers up to 24 updates. Refresh this page after each published run.
+
+## 1 · Physical materials and pieces
+
+| Subject | Revised | Earlier |
+|:---|:---|:---|
+| L1-01 · Cultural references and scale | Pending | [90%](../research/Physical/L1-01/) |
+| L1-02 · Profiles, joints and wear | Pending | [90%](../research/Physical/L1-02/) |
+| L1-03 · Finishes, markings and vegetation | Pending | [90%](../research/Physical/L1-03/) |
+| L1-04 · Export and collision | Pending | — |
+| L1-05 · Harbour and land | Pending | — |
+| L1-06 · Masonry, dressed work and metal | Pending | — |
+
+## 2 · Modular kits
+
+| Subject | Revised | Earlier |
+|:---|:---|:---|
+| L2-01 · Shells, corners and returns | Pending | — |
+| L2-02 · Rooms and circulation | Pending | — |
+| L2-03 · Ground, routes and infrastructure | Pending | — |
+| L2-04 · Marine kits | Pending | — |
+
+## 3 · Thorn and Fort Thornmoth
+
+| Subject | Revised | Earlier |
+|:---|:---|:---|
+| [L3-01 · Reconcile the site plan](../terrain/revision/sections.png) | Study | — |
+| L3-02 · Review every installation | Pending | — |
+| L3-03 · Verify complete journeys | Pending | — |
+| L3-04 · Check the installed settlement | Pending | — |
+| L3-05 · Court district review | Pending | — |
+| L3-06 · Saints district review | Pending | — |
+| L3-07 · Keep district review | Pending | — |
+| L3-08 · Loom district review | Pending | — |
+| L3-09 · Market district review | Pending | — |
+| L3-10 · Water district review | Pending | — |
+| L3-11 · Roads district review | Pending | — |
+| L3-12 · Fort Thornmoth and toll approach | Pending | — |
+
+## Review trail
+
+[All snapshots](history.jsonl) · [Recording a run](guide.md) · [Previous design](baseline.json)
+
+**2026-12-21 11:14 UTC** · 0/22 at target
+
+The new direction is approved. The first terrain, block and field layouts are ready for comparison with the artwork. All three earlier milestones await review.
+
+[sections.png](../terrain/revision/sections.png) · [plan.png](../blocks/plan.png) · [network.png](../fields/network.png)
