@@ -1,0 +1,379 @@
+{
+ "script": "ce8e817bd1b817084b1ca47fd0d2c98a4ab8b332bf68f07edd75f30b98453776",
+ "proof": "7d14d6d7deebaf152713eecbcb1a456781edbf9dcabe60fc6b0770875dc286ad",
+ "revision": "7377912c792281d860bc8d0f9e00a2786c39ee51255ae2ca1548007e6a87c4f4",
+ "streams": {
+  "sourceNear": {
+   "bed": {
+    "centrePath": {
+     "count": 11460,
+     "pitchMm": 0.5,
+     "projectionMm": [
+      137.752377,
+      141.335015,
+      146.063846
+     ],
+     "revealMm": [
+      3.018294,
+      7.113375,
+      12.334276
+     ],
+     "buried": 0,
+     "shallowest": [
+      "2/0/-1",
+      3,
+      0.084,
+      1.161
+     ],
+     "under138mm": 38
+    },
+    "raysPerFace": 500,
+    "embedMm": [
+     3.914681,
+     6.970909,
+     10.814798
+    ],
+    "revealMm": [
+     3.239889,
+     7.043455,
+     10.112461
+    ],
+    "poorlySeated": 0,
+    "buried": 0
+   },
+   "sections": {
+    "0.136": {
+     "joins": 20,
+     "turns": 80,
+     "errors": [],
+     "overlapMM2": [
+      45.699438,
+      91.568907,
+      144.002232
+     ],
+     "minimumInsetMm": [
+      5.107768,
+      5.93212,
+      6.669961
+     ]
+    },
+    "0.137": {
+     "joins": 20,
+     "turns": 80,
+     "errors": [],
+     "overlapMM2": [
+      45.201539,
+      91.649161,
+      144.211485
+     ],
+     "minimumInsetMm": [
+      5.153152,
+      5.93148,
+      6.698454
+     ]
+    },
+    "0.138": {
+     "joins": 20,
+     "turns": 79,
+     "errors": [
+      {
+       "location": "2/0/-1",
+       "turns": 3,
+       "supported": false,
+       "uprightOverlapMM2": 91.44612906488835
+      }
+     ],
+     "overlapMM2": [
+      44.717507,
+      91.758717,
+      144.371011
+     ],
+     "minimumInsetMm": [
+      0.0,
+      5.776296,
+      6.681568
+     ]
+    }
+   }
+  },
+  "nativeNear": {
+   "bed": {
+    "centrePath": {
+     "count": 11460,
+     "pitchMm": 0.5,
+     "projectionMm": [
+      137.752377,
+      141.335013,
+      146.063846
+     ],
+     "revealMm": [
+      3.018294,
+      7.113375,
+      12.334276
+     ],
+     "buried": 0,
+     "shallowest": [
+      "2/0/-1",
+      3,
+      0.084,
+      1.161
+     ],
+     "under138mm": 38
+    },
+    "raysPerFace": 500,
+    "embedMm": [
+     3.914681,
+     6.970909,
+     10.814798
+    ],
+    "revealMm": [
+     3.239889,
+     7.043455,
+     10.112461
+    ],
+    "poorlySeated": 0,
+    "buried": 0
+   },
+   "sections": {
+    "0.136": {
+     "joins": 20,
+     "turns": 80,
+     "errors": [],
+     "overlapMM2": [
+      45.699438,
+      91.568907,
+      144.002232
+     ],
+     "minimumInsetMm": [
+      5.107768,
+      5.932126,
+      6.669961
+     ]
+    },
+    "0.137": {
+     "joins": 20,
+     "turns": 80,
+     "errors": [],
+     "overlapMM2": [
+      45.201539,
+      91.649161,
+      144.211485
+     ],
+     "minimumInsetMm": [
+      5.153152,
+      5.931486,
+      6.698454
+     ]
+    },
+    "0.138": {
+     "joins": 20,
+     "turns": 79,
+     "errors": [
+      {
+       "location": "2/0/-1",
+       "turns": 3,
+       "supported": false,
+       "uprightOverlapMM2": 91.44612906488835
+      }
+     ],
+     "overlapMM2": [
+      44.717507,
+      91.758717,
+      144.371011
+     ],
+     "minimumInsetMm": [
+      0.0,
+      5.776296,
+      6.681568
+     ]
+    }
+   }
+  },
+  "sourceMid": {
+   "bed": {
+    "centrePath": {
+     "count": 11460,
+     "pitchMm": 0.5,
+     "projectionMm": [
+      137.752377,
+      141.337155,
+      146.194902
+     ],
+     "revealMm": [
+      3.005039,
+      7.03916,
+      12.369193
+     ],
+     "buried": 0,
+     "shallowest": [
+      "2/0/-1",
+      3,
+      0.084,
+      1.161
+     ],
+     "under138mm": 38
+    },
+    "raysPerFace": 500,
+    "embedMm": [
+     4.085471,
+     7.048492,
+     10.826324
+    ],
+    "revealMm": [
+     3.226701,
+     6.947985,
+     9.941671
+    ],
+    "poorlySeated": 0,
+    "buried": 0
+   },
+   "sections": {
+    "0.136": {
+     "joins": 20,
+     "turns": 80,
+     "errors": [],
+     "overlapMM2": [
+      44.833145,
+      89.937865,
+      142.646466
+     ],
+     "minimumInsetMm": [
+      5.107768,
+      5.93212,
+      6.66961
+     ]
+    },
+    "0.137": {
+     "joins": 20,
+     "turns": 80,
+     "errors": [],
+     "overlapMM2": [
+      44.331243,
+      90.056768,
+      143.00684
+     ],
+     "minimumInsetMm": [
+      5.153152,
+      5.93148,
+      6.698005
+     ]
+    },
+    "0.138": {
+     "joins": 20,
+     "turns": 79,
+     "errors": [
+      {
+       "location": "2/0/-1",
+       "turns": 3,
+       "supported": false,
+       "uprightOverlapMM2": 90.22626002747829
+      }
+     ],
+     "overlapMM2": [
+      43.843223,
+      90.205044,
+      143.574408
+     ],
+     "minimumInsetMm": [
+      0.0,
+      5.776086,
+      6.681568
+     ]
+    }
+   }
+  },
+  "nativeMid": {
+   "bed": {
+    "centrePath": {
+     "count": 11460,
+     "pitchMm": 0.5,
+     "projectionMm": [
+      137.752377,
+      141.337155,
+      146.194902
+     ],
+     "revealMm": [
+      3.005039,
+      7.03916,
+      12.369193
+     ],
+     "buried": 0,
+     "shallowest": [
+      "2/0/-1",
+      3,
+      0.084,
+      1.161
+     ],
+     "under138mm": 38
+    },
+    "raysPerFace": 500,
+    "embedMm": [
+     4.085471,
+     7.048492,
+     10.826324
+    ],
+    "revealMm": [
+     3.226701,
+     6.947985,
+     9.941671
+    ],
+    "poorlySeated": 0,
+    "buried": 0
+   },
+   "sections": {
+    "0.136": {
+     "joins": 20,
+     "turns": 80,
+     "errors": [],
+     "overlapMM2": [
+      44.833145,
+      89.937865,
+      142.646466
+     ],
+     "minimumInsetMm": [
+      5.107768,
+      5.932126,
+      6.66961
+     ]
+    },
+    "0.137": {
+     "joins": 20,
+     "turns": 80,
+     "errors": [],
+     "overlapMM2": [
+      44.331243,
+      90.056768,
+      143.00684
+     ],
+     "minimumInsetMm": [
+      5.153152,
+      5.931486,
+      6.698005
+     ]
+    },
+    "0.138": {
+     "joins": 20,
+     "turns": 79,
+     "errors": [
+      {
+       "location": "2/0/-1",
+       "turns": 3,
+       "supported": false,
+       "uprightOverlapMM2": 90.22626002747829
+      }
+     ],
+     "overlapMM2": [
+      43.843223,
+      90.205044,
+      143.574408
+     ],
+     "minimumInsetMm": [
+      0.0,
+      5.776086,
+      6.681568
+     ]
+    }
+   }
+  }
+ }
+}

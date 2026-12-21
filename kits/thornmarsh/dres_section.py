@@ -1,8 +1,23 @@
 """Canal25 physical trial. Interior metres, positive local Y into each room."""
 from math import pi, hypot, asinh
+import random
 import numpy as np
 import homestead
 import thorn_rooms
+
+
+def hook(f, side):
+    """A single mitred red return, with its back bedded inside the lime."""
+    # Outline offsets in mm. Each station gives the centre line and
+    # the mitred half-width on the left of travel in the u,z plane.
+    path = [(6,1115,0,8), (83,1115,-8,8), (83,1161,-8,8),
+            (139,1161,8,8), (139,1089,8,-8), (99,1089,0,-8)]
+    rings = []
+    for u,z,du,dz in path:
+        ring = [(side*(1.354-(u+t*du)/1000),y,(z+t*dz)/1000)
+                for t,y in ((-1,.127),(-1,.141),(1,.141),(1,.127))]
+        rings.append(ring[::-1] if side>0 else ring)
+    f.loft('madder',rings,wrap=False)
 
 
 def opening(f, kind):
@@ -22,7 +37,8 @@ def opening(f, kind):
         pier(s*(1.6+r)/2, 1.6-r, 0, H)
         B('oak', s*(r+.016), .119, (base+head)/2, .096, .15, head-base, .005)
         # Oxide border follows the shoulder of the wall panel.
-        B('madder', s*1.354, .137, 1.845, .024, .013, 1.81)
+        B('madder', s*1.354, .137, 1.879, .024, .013, 1.73)
+        hook(f, s)
         B('madder', s*(1.6+r)/2, .137, 1.004, 1.6-r, .015, .043)
         B('madder', s*(1.6+r)/2, .137, 2.818, 1.6-r, .015, .032)
         B('madder', s*1.218, .137, 2.74, .29, .013, .027)
@@ -155,9 +171,17 @@ def pavement(f, W, D):
     for j in range(9):
         cuts = [-w]+[(i+(j%2)*.5)*w/5 for i in range(-4-j%2,5)]+[w]
         for i,(a,b) in enumerate(zip(cuts,cuts[1:])):
-            material = 'patina' if (i+3*j)%11 else 'freestone'
-            B(material,(a+b)/2,((2*j+1)/9-1)*d,-.014,b-a-.007,2*d/9-.007,
-              .05,.005,as_course=False)
+            material = 'worn' if (i+3*j)%11 else 'freestone'
+            # Keep each repair on one chart across cuts without reseeding
+            # the host's stream. Worn already uses the slab centre.
+            host = f.r
+            if material == 'freestone':
+                f.r = random.Random(f'DresRepair/{j}/{i}')
+            try:
+                B(material,(a+b)/2,((2*j+1)/9-1)*d,-.014,b-a-.007,2*d/9-.007,
+                  .05,.005,as_course=False)
+            finally:
+                f.r = host
 
 
 class Domestic(thorn_rooms.Cell):
@@ -169,8 +193,13 @@ class Domestic(thorn_rooms.Cell):
             # shift the soffit lip across the side of its collision box.
             xyz = before.reshape(-1,3)
             for axis, bound in enumerate((self.W,self.D)):
-                mask = np.isclose(abs(xyz[:,axis]),bound,rtol=0,atol=1e-5)
-                packed[mask,axis] = xyz[mask,axis]
+                # Ease displacement into the party plane over the last
+                # 25 mm, including bevels and newly sampled edges.
+                t = np.clip((bound-abs(xyz[:,axis]))/.025,0,1)
+                packed[:,axis] = xyz[:,axis]+t*t*(3-2*t)*(packed[:,axis]-xyz[:,axis])
+                if abs(packed[:,axis]).max()>bound+1e-6:
+                    i = abs(packed[:,axis]).argmax()
+                    raise ValueError(('party plane',material,axis,bound,xyz[i],packed[i,:3]))
             if material=='freestone':
                 x = abs(xyz[:,0])
                 lip = (abs(xyz[:,2]-2.787)<.05) & (abs(abs(x-1.6)-.137)<.00001)

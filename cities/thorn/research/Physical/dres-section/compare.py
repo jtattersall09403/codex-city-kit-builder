@@ -15,11 +15,11 @@ import correspondence
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('review',choices=['review-20261221','fit-20261221'])
+    cli.add_argument('review',choices=['review-20261221','fit-20261221','stone-20261221','stone-20261221/hook'])
     cli.add_argument('destination',type=Path)
     args = cli.parse_args()
     folder = Path(__file__).resolve().parent/args.review
-    study = (folder.parent if args.review.startswith('review') else folder)/'study.png'
+    study = (folder.parent if args.review.startswith('review') or args.review.endswith('/hook') else folder)/'study.png'
     dest = args.destination
     dest.mkdir(exist_ok=False,parents=True)
     cases = {}

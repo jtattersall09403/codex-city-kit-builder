@@ -16,6 +16,8 @@ kit = Path('cities/thorn/workshop/construction').resolve()
 sys.path[:0] = [str(kit), str(site/'src')]
 os.environ['KIT_PROFILE'] = 'game'
 os.environ['SOIL_PLAN'] = str(Path('cities/thorn/soil.json').resolve())
+if os.getenv("DRES_SHELF_OVERRIDE"):
+    sys.path.insert(0, os.environ["DRES_SHELF_OVERRIDE"])
 import dres_control
 import shelf_trial
 

@@ -1,0 +1,34 @@
+{
+ "0": {
+  "mesh": "e153b925c3f8a7002ddad69ae5ada8757e07a0118b762bd967c71b600d4ee637",
+  "count": 500,
+  "embedMm": [
+   3.3004,
+   6.9253,
+   10.6378
+  ],
+  "revealMm": [
+   3.2935,
+   7.0112,
+   10.7729
+  ],
+  "poorlySeated": 0,
+  "buried": 0
+ },
+ "1": {
+  "mesh": "1cf4058a93a523d97fb52a8983d5542b8d9e4671d0e147811e746f7f303e4ede",
+  "count": 500,
+  "embedMm": [
+   4.0855,
+   7.0485,
+   10.8263
+  ],
+  "revealMm": [
+   3.2267,
+   6.948,
+   9.9417
+  ],
+  "poorlySeated": 0,
+  "buried": 0
+ }
+}

@@ -29,12 +29,14 @@ All 5,310 sampled positions are now seated in the source profile. All 2,655 near
 
 ## Replay
 
-Run from the checkout with site sources prepared from this revision, pinned workshop dependencies, and the prior generator in a temporary file.
+Run from the checkout with prepared site sources and the 22d761e shelf, pinned workshop dependencies, and the prior generator in a temporary file.
 
 ```sh
 E=cities/thorn/research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221
+export DRES_SHELF_OVERRIDE=$(mktemp -d)
+git show 22d761e0a5cfb73a6eb340a73516ac9973d97267:kits/thornmarsh/dres_ledger_shelf.py > "$DRES_SHELF_OVERRIDE/dres_ledger_shelf.py"
 git show 87f20c53ace8a7a4868c0661e938e94f5044e1f3:kits/thornmarsh/dres_ledger_shelf.py > /tmp/pre-seating.py
-PYTHONPATH="work/Thorn/src:$PYTHONPATH" KIT_PROFILE=source OPENBLAS_NUM_THREADS=1 python "$E/seating.py" /tmp/pre-seating.py /tmp/source.json
+PYTHONPATH="$DRES_SHELF_OVERRIDE:work/Thorn/src:$PYTHONPATH" KIT_PROFILE=source OPENBLAS_NUM_THREADS=1 python "$E/seating.py" /tmp/pre-seating.py /tmp/source.json
 cmp "$E/source.json" /tmp/source.json
 ```
 
@@ -54,7 +56,7 @@ Run from the checkout with the pinned Recast path in RECAST and workshop depende
 
 ```sh
 export KIT_PROFILE=game OPENBLAS_NUM_THREADS=1
-export PYTHONPATH="$PWD/work/Thorn/src:$PYTHONPATH"
+export PYTHONPATH="$DRES_SHELF_OVERRIDE:$PWD/work/Thorn/src:$PYTHONPATH"
 python "$E/seating.py" /tmp/pre-seating.py /tmp/game.json
 cmp "$E/game.json" /tmp/game.json
 python -B "$E/rebuild.py" /tmp/shelf-rooms
@@ -64,7 +66,7 @@ python "$E/render.py" /tmp/shelf-rooms/revised /tmp/shelf-maps/materials /tmp/sh
 python "$E/render.py" /tmp/shelf-rooms/revised /tmp/shelf-maps/materials /tmp/shelf-frames
 ```
 
-These 512 px colour and normal maps are an isolated visual diagnostic. No native texture, live lighting, NIF, placement adapter, current district fit or runtime credit here. Matching finish comparisons are in progress.
+These 512 px colour and normal maps are an isolated visual diagnostic. No native texture, live lighting, NIF, placement adapter, current district fit or runtime credit here.
 
 ## Grey feature inspection
 
@@ -88,3 +90,43 @@ All twelve grey pairs opened with exact native reference and camera crops. Separ
 | D3 | The whole-room view shows the right foot sitting by the skirting. View angle compresses the wall behind the post and one low peg pair. |
 
 The [Riana held-back view](frames/Riana-LedgerShelf-0-grey.jpg) retains the fixture's three working tiers. The surrounding room has a second near-identical pair of straight rectangular glazed windows and a clay grid. This is weak evidence of cultural distinction even though the physical shelf passes the limited contact tests.
+
+## Finish inspection and measured grain failure
+
+[Actual close](frames/Ulvarys-ShelfJoints-0.jpg) · [Forced mid, same lens](frames/Ulvarys-ShelfJoints-1.jpg) · [Whole fixture](frames/Ulvarys-LedgerShelf-0.jpg) · [Finish metadata](frames/finish.json) · [Assignments](finish/matches.json) · [Verified crop manifest](finish/manifest.json) · [Review hashes](finish/files.sha256) · [B1 native pair](finish/B1.png)
+
+Opened all twelve native finish pairs at the same feature rectangles as the grey review. Daylight diagnostic of actual geometry with six ambient samples. This lighting model omits fixture emission and deposited soil. The study's stronger polished highlights and high-frequency wear remain targets for a production-map review.
+
+| Cell | Observation |
+|---|---|
+| A1 | Dark diamond glass and green socket survive. Light catches much less along the actual thin bronze trim than in the study. |
+| B1 | Three short courses support the top board. Pegs and bronze blend into the cedar instead of giving a bright rubbed edge. |
+| C1 | The two right pins are separate. A short dark step cuts across the grain, with less polish or local colour variation than intended. |
+| D1 | Upright oxidised bronze projects over the horizontal stone joint. The fine green damp at the joint in the study reads as a broad even wash in the mesh. |
+| A2 | The sill bracket has a green square. Heavy mottled plaster and abrupt dark stone dominate the bottom return. |
+| B2 | The two small end fasteners and stair-step line are almost the timber colour. The pier insert reads clearly, the middle bracket less so. |
+| C2 | Vertical backs show four pin heads above a horizontal grain deck. Peg faces look flat even though the grey profile shows real relief. |
+| D2 | The blue-green inset sits in double framing. Mortar joint lacks the irregular chipping and the wall has a larger dark stain. |
+| A3 | Distinct tile values and joints survive but the regular red field remains visually close to inherited stock. |
+| B3 | Lower step has distinct jade and bronze layers. The base changes abruptly to dark blue-black stone. |
+| C3 | Timber fibres align with the front near. On the forced mid cut they visibly run perpendicular to the front. |
+| D3 | Darkened stone meets the floor. The side return is compressed and has less ceramic and exposed brick detail than the study. |
+
+The near and mid close images show a new reproducible issue. [Independent triangle UV measurement](grain.json) uses 153 real hits on each of the three boards in each cut. The oak V direction deviates from the span by at most 0.129° near and by 87.878–89.953° mid. In the forced mid view the window's diagonal texture remains after loss of its raised leading. Inspect grain under native maps and test an explicit long-grain chart on the distant functional planks. Keep the 60 mm plank thickness, measured support and all sockets. Require span alignment within 3° at every sampled point in both cuts, verify UV continuity and repeat all affected geometry and interface checks. Keep the high-contrast weathering and fastening detail open.
+
+Rebuild the full comparison archives from the checked-in frames with the repository root as current directory. The manifests retain the original absolute review paths. Compare the individual crop hashes when reproducing at a different checkout path.
+
+```sh
+python -B "$E/pairs.py" /tmp/shelf-comparisons
+python -B "$E/grain_check.py" /tmp/shelf-rooms/revised/HomeThorn_Ulvarys-stock/atlas
+```
+
+The [Riana finish](frames/Riana-LedgerShelf-0.jpg) repeats the same low-contrast stepped lines and blackened foot against a different floor bond. This view and the full Ulvarys view show how strongly the paired straight windows still dominate both rooms. All four camera pairs were verified for atlas, pose, dimensions, projection, renderer, light vector, room and image identities. No diagnostic material was missing.
+
+## Offline NIF follow-up
+
+Generator 22d761e0a5cfb73a6eb340a73516ac9973d97267, SHA-256 `43d351a6de0d4964d7dc1f042125d0ed0d3b40be8908be296a83a808f595be54`. [Native export](native.json) and [decoded contact replay](seating.json) cover the three widths in both cuts. All 5,310 probes agree with their packed counterparts. Maximum absolute vertex error after dividing by 70 is below 0.00011 mm. All 2,655 near backs remain absent, with the fronts and receivers preserved. The compact native near cut carries 768 collision triangles and nine shapes. The mid proxy carries eight shapes and no independent collision.
+
+The [adapter](adapter/atlas-provenance.json) verified the four pinned Argonia tool blobs. Its fixed historical gameBranch field names the original fixture contract f068089. The live integration checkout was 2d8c1e3c69cfefe363b5738b956d042b3c8a214f. [Five points per board](adapter/exact-plane-samples.json) in both hosts agree within 0.036 mm across rendered and collision geometry. Native goods remain unbound. See the [next experiment](../grain-20261221/README.md) for both export commands and the corrected grain. Keep this directory pinned to the earlier shelf when replaying.
+
+The optional Riana layout solver [exceeded its 180 s limit](adapter/timeout.log) during Recast compilation. The corrected trial repeats this separate solver check with a longer wall limit.

@@ -113,7 +113,11 @@ def stock(f,w):
         for y in (-.125,0,.125):
             a=inside+.066;lo=y-.0625;hi=y+.0625
             def ring(h):return [(-a,lo,h),(a,lo,h),(a,hi,h),(-a,hi,h)]
-            f.loft('oak',[ring(z-.06),ring(z)])
+            # The distant generic loft projects square caps across the fibres.
+            # Use the same long-grain chart in both cuts, with true end grain.
+            from worked import loft_grain
+            if not loft_grain(f,'oak',[ring(z-.06),ring(z)],(0,0),True):
+                raise ValueError('invalid ledger plank')
             f.hit(0,y,z-.03,2*a,.125,.06)
         B('cedar',0,-.204,z-.037,2*(inside+.038),.043,.062,.004,True,exposed=True)
         stepped(z-.054,(w-.51)*.80,-.229)

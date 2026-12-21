@@ -1,0 +1,1244 @@
+{
+ "scripts": {
+  "contacts.py": "f881fd6b8d532269e1d29bd39ae4f484d2cb70ea6f2ced75c680fa61a838ecf3",
+  "dres_section_check.py": "2da3e52125d1ace19686c4435bb39712107eae2922f7ee7d3684ec164ca36517",
+  "ledges.py": "4a3ed87c82b3aafdbdc6854d39f8228b3c305674310923a62feb31b032ed68c8",
+  "shoulders.py": "ab552c598dc825d8246030f5b68d6475a6b0b977f474eb0779b18a84d2c72be0",
+  "seam.py": "9880e9153dabceade9f260c66c1ac1f0778f8092bb011522bb2db9c28784b910"
+ },
+ "proof": "7d14d6d7deebaf152713eecbcb1a456781edbf9dcabe60fc6b0770875dc286ad",
+ "revision": "7377912c792281d860bc8d0f9e00a2786c39ee51255ae2ca1548007e6a87c4f4",
+ "costs": {
+  "ARGGidHomeThorn_Canal25.nif": {
+   "sha256": "a78b9def2737f958f196706cfd65825b3b0bcdd1f01625b76a441b921aa2d928",
+   "materials": {
+    "ochre": {
+     "triangles": 1574,
+     "degenerate": 0,
+     "areaM2": 213.13967,
+     "tileDensityPerM": [
+      0.276657,
+      0.277739,
+      0.278605
+     ],
+     "texelsPerMAt2048": [
+      566.6,
+      568.8,
+      570.6
+     ]
+    },
+    "patina": {
+     "triangles": 10950,
+     "degenerate": 0,
+     "areaM2": 134.79627,
+     "tileDensityPerM": [
+      0.49237,
+      0.500045,
+      0.504567
+     ],
+     "texelsPerMAt2048": [
+      1008.4,
+      1024.1,
+      1033.4
+     ]
+    },
+    "freestone": {
+     "triangles": 13463,
+     "degenerate": 0,
+     "areaM2": 108.90081,
+     "tileDensityPerM": [
+      0.470252,
+      0.499958,
+      0.506414
+     ],
+     "texelsPerMAt2048": [
+      963.1,
+      1023.9,
+      1037.1
+     ]
+    },
+    "oak": {
+     "triangles": 2045,
+     "degenerate": 0,
+     "areaM2": 43.15202,
+     "tileDensityPerM": [
+      1.086901,
+      1.101903,
+      1.120126
+     ],
+     "texelsPerMAt2048": [
+      2226.0,
+      2256.7,
+      2294.0
+     ]
+    },
+    "endgrain": {
+     "triangles": 300,
+     "degenerate": 0,
+     "areaM2": 1.00904,
+     "tileDensityPerM": [
+      2.67825,
+      2.727468,
+      2.785661
+     ],
+     "texelsPerMAt2048": [
+      5485.1,
+      5585.9,
+      5705.0
+     ]
+    },
+    "madder": {
+     "triangles": 4392,
+     "degenerate": 0,
+     "areaM2": 8.67438,
+     "tileDensityPerM": [
+      0.981028,
+      0.999441,
+      1.01921
+     ],
+     "texelsPerMAt2048": [
+      2009.1,
+      2046.9,
+      2087.3
+     ]
+    },
+    "quarry": {
+     "triangles": 360,
+     "degenerate": 0,
+     "areaM2": 33.51577,
+     "tileDensityPerM": [
+      0.617102,
+      0.617277,
+      0.617411
+     ],
+     "texelsPerMAt2048": [
+      1263.8,
+      1264.2,
+      1264.5
+     ]
+    },
+    "glaze": {
+     "triangles": 1430,
+     "degenerate": 0,
+     "areaM2": 0.70043,
+     "tileDensityPerM": [
+      0.990618,
+      0.999705,
+      1.003269
+     ],
+     "texelsPerMAt2048": [
+      2028.8,
+      2047.4,
+      2054.7
+     ]
+    },
+    "bronze": {
+     "triangles": 490,
+     "degenerate": 0,
+     "areaM2": 1.3729,
+     "tileDensityPerM": [
+      0.990645,
+      1.000189,
+      1.006983
+     ],
+     "texelsPerMAt2048": [
+      2028.8,
+      2048.4,
+      2062.3
+     ]
+    },
+    "plaster": {
+     "triangles": 388,
+     "degenerate": 0,
+     "areaM2": 132.7642,
+     "tileDensityPerM": [
+      0.276182,
+      0.277732,
+      0.279373
+     ],
+     "texelsPerMAt2048": [
+      565.6,
+      568.8,
+      572.2
+     ]
+    },
+    "flags": {
+     "triangles": 44,
+     "degenerate": 0,
+     "areaM2": 128.69788,
+     "tileDensityPerM": [
+      0.500015,
+      0.50002,
+      0.500033
+     ],
+     "texelsPerMAt2048": [
+      1024.0,
+      1024.0,
+      1024.1
+     ]
+    },
+    "worn": {
+     "triangles": 2580,
+     "degenerate": 0,
+     "areaM2": 54.74679,
+     "tileDensityPerM": [
+      0.579497,
+      0.587848,
+      0.595683
+     ],
+     "texelsPerMAt2048": [
+      1186.8,
+      1203.9,
+      1220.0
+     ]
+    },
+    "smoked": {
+     "triangles": 99,
+     "degenerate": 0,
+     "areaM2": 8.82122,
+     "tileDensityPerM": [
+      0.764132,
+      0.778935,
+      0.792011
+     ],
+     "texelsPerMAt2048": [
+      1564.9,
+      1595.3,
+      1622.0
+     ]
+    }
+   }
+  },
+  "ARGGidHomeThorn_Canal25_lod_0.nif": {
+   "sha256": "5142e289ef35f395c7709484b0d313a80b54cb6acdf228bda6333ee8ee12ce8b",
+   "materials": {
+    "ochre": {
+     "triangles": 468,
+     "degenerate": 0,
+     "areaM2": 215.28928,
+     "tileDensityPerM": [
+      0.276799,
+      0.277749,
+      0.278528
+     ],
+     "texelsPerMAt2048": [
+      566.9,
+      568.8,
+      570.4
+     ]
+    },
+    "patina": {
+     "triangles": 3364,
+     "degenerate": 0,
+     "areaM2": 146.01617,
+     "tileDensityPerM": [
+      0.49522,
+      0.500176,
+      0.503971
+     ],
+     "texelsPerMAt2048": [
+      1014.2,
+      1024.4,
+      1032.1
+     ]
+    },
+    "freestone": {
+     "triangles": 3768,
+     "degenerate": 0,
+     "areaM2": 122.63389,
+     "tileDensityPerM": [
+      0.495214,
+      0.500141,
+      0.505556
+     ],
+     "texelsPerMAt2048": [
+      1014.2,
+      1024.3,
+      1035.4
+     ]
+    },
+    "oak": {
+     "triangles": 768,
+     "degenerate": 0,
+     "areaM2": 44.22202,
+     "tileDensityPerM": [
+      1.085898,
+      1.099207,
+      1.113138
+     ],
+     "texelsPerMAt2048": [
+      2223.9,
+      2251.2,
+      2279.7
+     ]
+    },
+    "endgrain": {
+     "triangles": 384,
+     "degenerate": 0,
+     "areaM2": 1.32104,
+     "tileDensityPerM": [
+      2.671975,
+      2.718768,
+      2.758771
+     ],
+     "texelsPerMAt2048": [
+      5472.2,
+      5568.0,
+      5650.0
+     ]
+    },
+    "madder": {
+     "triangles": 2416,
+     "degenerate": 0,
+     "areaM2": 10.05614,
+     "tileDensityPerM": [
+      0.983658,
+      0.999315,
+      1.016295
+     ],
+     "texelsPerMAt2048": [
+      2014.5,
+      2046.6,
+      2081.4
+     ]
+    },
+    "quarry": {
+     "triangles": 108,
+     "degenerate": 0,
+     "areaM2": 33.57225,
+     "tileDensityPerM": [
+      0.617112,
+      0.617288,
+      0.617423
+     ],
+     "texelsPerMAt2048": [
+      1263.8,
+      1264.2,
+      1264.5
+     ]
+    },
+    "glaze": {
+     "triangles": 624,
+     "degenerate": 0,
+     "areaM2": 1.21053,
+     "tileDensityPerM": [
+      0.997274,
+      1.000523,
+      1.003077
+     ],
+     "texelsPerMAt2048": [
+      2042.4,
+      2049.1,
+      2054.3
+     ]
+    },
+    "bronze": {
+     "triangles": 140,
+     "degenerate": 0,
+     "areaM2": 1.89818,
+     "tileDensityPerM": [
+      0.992059,
+      0.998438,
+      1.005442
+     ],
+     "texelsPerMAt2048": [
+      2031.7,
+      2044.8,
+      2059.1
+     ]
+    },
+    "plaster": {
+     "triangles": 196,
+     "degenerate": 0,
+     "areaM2": 132.7914,
+     "tileDensityPerM": [
+      0.276882,
+      0.27774,
+      0.278957
+     ],
+     "texelsPerMAt2048": [
+      567.1,
+      568.8,
+      571.3
+     ]
+    },
+    "flags": {
+     "triangles": 12,
+     "degenerate": 0,
+     "areaM2": 128.9175,
+     "tileDensityPerM": [
+      0.500018,
+      0.500018,
+      0.500018
+     ],
+     "texelsPerMAt2048": [
+      1024.0,
+      1024.0,
+      1024.0
+     ]
+    },
+    "worn": {
+     "triangles": 1032,
+     "degenerate": 0,
+     "areaM2": 101.89313,
+     "tileDensityPerM": [
+      0.584717,
+      0.587906,
+      0.590544
+     ],
+     "texelsPerMAt2048": [
+      1197.5,
+      1204.0,
+      1209.4
+     ]
+    },
+    "smoked": {
+     "triangles": 48,
+     "degenerate": 0,
+     "areaM2": 15.58716,
+     "tileDensityPerM": [
+      0.773997,
+      0.781118,
+      0.787519
+     ],
+     "texelsPerMAt2048": [
+      1585.1,
+      1599.7,
+      1612.8
+     ]
+    }
+   }
+  },
+  "ARGGidLeaf.nif": {
+   "sha256": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+   "materials": {
+    "oak": {
+     "triangles": 72,
+     "degenerate": 0,
+     "areaM2": 12.88138,
+     "tileDensityPerM": [
+      1.095912,
+      1.098784,
+      1.10482
+     ],
+     "texelsPerMAt2048": [
+      2244.4,
+      2250.3,
+      2262.7
+     ]
+    },
+    "endgrain": {
+     "triangles": 40,
+     "degenerate": 0,
+     "areaM2": 0.14675,
+     "tileDensityPerM": [
+      2.704508,
+      2.720877,
+      2.749945
+     ],
+     "texelsPerMAt2048": [
+      5538.8,
+      5572.4,
+      5631.9
+     ]
+    },
+    "iron": {
+     "triangles": 264,
+     "degenerate": 0,
+     "areaM2": 0.76629,
+     "tileDensityPerM": [
+      0.996764,
+      1.00046,
+      1.004117
+     ],
+     "texelsPerMAt2048": [
+      2041.4,
+      2048.9,
+      2056.4
+     ]
+    },
+    "bronze": {
+     "triangles": 2160,
+     "degenerate": 0,
+     "areaM2": 0.09677,
+     "tileDensityPerM": [
+      0.937349,
+      0.999656,
+      1.081738
+     ],
+     "texelsPerMAt2048": [
+      1919.7,
+      2047.3,
+      2215.4
+     ]
+    }
+   }
+  },
+  "ARGGidLeaf_lod_0.nif": {
+   "sha256": "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb",
+   "materials": {
+    "oak": {
+     "triangles": 92,
+     "degenerate": 0,
+     "areaM2": 16.08208,
+     "tileDensityPerM": [
+      1.09387,
+      1.098672,
+      1.102974
+     ],
+     "texelsPerMAt2048": [
+      2240.2,
+      2250.1,
+      2258.9
+     ]
+    },
+    "endgrain": {
+     "triangles": 40,
+     "degenerate": 0,
+     "areaM2": 0.14754,
+     "tileDensityPerM": [
+      2.698255,
+      2.716836,
+      2.736975
+     ],
+     "texelsPerMAt2048": [
+      5526.0,
+      5564.1,
+      5605.3
+     ]
+    },
+    "iron": {
+     "triangles": 72,
+     "degenerate": 0,
+     "areaM2": 0.83383,
+     "tileDensityPerM": [
+      0.998289,
+      0.999943,
+      1.002483
+     ],
+     "texelsPerMAt2048": [
+      2044.5,
+      2047.9,
+      2053.1
+     ]
+    },
+    "bronze": {
+     "triangles": 672,
+     "degenerate": 0,
+     "areaM2": 0.11017,
+     "tileDensityPerM": [
+      0.995496,
+      1.00172,
+      1.135267
+     ],
+     "texelsPerMAt2048": [
+      2038.8,
+      2051.5,
+      2325.0
+     ]
+    }
+   }
+  }
+ },
+ "scans": {
+  "nativeNear": {
+   "ledges": {
+    "columns": 198,
+    "rays": 23958,
+    "pitchMm": 0.5,
+    "struts": 198,
+    "sills": 198,
+    "unsupported": 0,
+    "firstFailure": [],
+    "frontProjectionM": {
+     "samples": 23958,
+     "missed": 0,
+     "range": [
+      0.285053,
+      0.342423
+     ]
+    }
+   },
+   "shoulders": {
+    "-4.584": {
+     "endGapMm": {
+      "samples": 198,
+      "missed": 0,
+      "range": [
+       -21.477219,
+       -18.957324
+      ]
+     },
+     "ribTopM": {
+      "samples": 323,
+      "missed": 323,
+      "range": []
+     },
+     "vaultM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.979239,
+       3.046483
+      ]
+     },
+     "fieldGapMm": {
+      "samples": 323,
+      "missed": 323,
+      "range": []
+     },
+     "positiveOver1mm": 0
+    },
+    "-1.6": {
+     "endGapMm": {
+      "samples": 198,
+      "missed": 0,
+      "range": [
+       -21.357223,
+       -19.479178
+      ]
+     },
+     "ribTopM": {
+      "samples": 323,
+      "missed": 323,
+      "range": []
+     },
+     "vaultM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.930412,
+       2.967367
+      ]
+     },
+     "fieldGapMm": {
+      "samples": 323,
+      "missed": 323,
+      "range": []
+     },
+     "positiveOver1mm": 0
+    },
+    "1.6": {
+     "endGapMm": {
+      "samples": 198,
+      "missed": 0,
+      "range": [
+       -21.473538,
+       -18.436395
+      ]
+     },
+     "ribTopM": {
+      "samples": 323,
+      "missed": 323,
+      "range": []
+     },
+     "vaultM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.929384,
+       2.967291
+      ]
+     },
+     "fieldGapMm": {
+      "samples": 323,
+      "missed": 323,
+      "range": []
+     },
+     "positiveOver1mm": 0
+    },
+    "4.584": {
+     "endGapMm": {
+      "samples": 198,
+      "missed": 0,
+      "range": [
+       -19.415643,
+       -17.71288
+      ]
+     },
+     "ribTopM": {
+      "samples": 323,
+      "missed": 323,
+      "range": []
+     },
+     "vaultM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.979075,
+       3.046222
+      ]
+     },
+     "fieldGapMm": {
+      "samples": 323,
+      "missed": 323,
+      "range": []
+     },
+     "positiveOver1mm": 0
+    }
+   },
+   "exposedEdges": {
+    "-4.584/1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.085144,
+       3.085184
+      ]
+     },
+     "probes": 7140,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "-1.6/-1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.008436,
+       3.011865
+      ]
+     },
+     "probes": 4587,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "-1.6/1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.010257,
+       3.012394
+      ]
+     },
+     "probes": 4626,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "1.6/-1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.009181,
+       3.010406
+      ]
+     },
+     "probes": 4574,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "1.6/1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.011526,
+       3.012814
+      ]
+     },
+     "probes": 4656,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "4.584/-1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.083253,
+       3.085895
+      ]
+     },
+     "probes": 7117,
+     "beyond15mm": 0,
+     "firstFailure": []
+    }
+   }
+  },
+  "nativeMid": {
+   "ledges": {
+    "columns": 198,
+    "rays": 23958,
+    "pitchMm": 0.5,
+    "struts": 198,
+    "sills": 198,
+    "unsupported": 0,
+    "firstFailure": [],
+    "frontProjectionM": {
+     "samples": 23958,
+     "missed": 0,
+     "range": [
+      0.284757,
+      0.342486
+     ]
+    }
+   },
+   "shoulders": {
+    "-4.584": {
+     "endGapMm": {
+      "samples": 198,
+      "missed": 0,
+      "range": [
+       -25.641337,
+       -19.184247
+      ]
+     },
+     "ribTopM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       3.074375,
+       3.076868
+      ]
+     },
+     "vaultM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.976583,
+       3.044643
+      ]
+     },
+     "fieldGapMm": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       -97.844556,
+       -30.088082
+      ]
+     },
+     "positiveOver1mm": 0
+    },
+    "-1.6": {
+     "endGapMm": {
+      "samples": 198,
+      "missed": 0,
+      "range": [
+       -21.26126,
+       -19.091215
+      ]
+     },
+     "ribTopM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.988837,
+       2.990409
+      ]
+     },
+     "vaultM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.930406,
+       2.965205
+      ]
+     },
+     "fieldGapMm": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       -59.483021,
+       -24.268217
+      ]
+     },
+     "positiveOver1mm": 0
+    },
+    "1.6": {
+     "endGapMm": {
+      "samples": 198,
+      "missed": 0,
+      "range": [
+       -20.64684,
+       -18.982325
+      ]
+     },
+     "ribTopM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.9901,
+       2.990792
+      ]
+     },
+     "vaultM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.92937,
+       2.964487
+      ]
+     },
+     "fieldGapMm": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       -61.100677,
+       -26.281662
+      ]
+     },
+     "positiveOver1mm": 0
+    },
+    "4.584": {
+     "endGapMm": {
+      "samples": 198,
+      "missed": 0,
+      "range": [
+       -26.698481,
+       -17.018057
+      ]
+     },
+     "ribTopM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       3.075933,
+       3.077651
+      ]
+     },
+     "vaultM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.975241,
+       3.044189
+      ]
+     },
+     "fieldGapMm": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       -102.389529,
+       -31.743228
+      ]
+     },
+     "positiveOver1mm": 0
+    }
+   },
+   "exposedEdges": {
+    "-4.584/1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.084521,
+       3.084584
+      ]
+     },
+     "probes": 7123,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "-1.6/-1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.005556,
+       3.006012
+      ]
+     },
+     "probes": 4442,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "-1.6/1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.00539,
+       3.007931
+      ]
+     },
+     "probes": 4475,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "1.6/-1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.004944,
+       3.005286
+      ]
+     },
+     "probes": 4418,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "1.6/1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.00558,
+       3.006785
+      ]
+     },
+     "probes": 4445,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "4.584/-1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.082895,
+       3.085513
+      ]
+     },
+     "probes": 7106,
+     "beyond15mm": 0,
+     "firstFailure": []
+    }
+   }
+  },
+  "nativeCollision": {
+   "ledges": {
+    "columns": 198,
+    "rays": 23958,
+    "pitchMm": 0.5,
+    "struts": 198,
+    "sills": 198,
+    "unsupported": 0,
+    "firstFailure": [],
+    "frontProjectionM": {
+     "samples": 23958,
+     "missed": 0,
+     "range": [
+      0.288,
+      0.34
+     ]
+    }
+   },
+   "shoulders": {
+    "-4.584": {
+     "endGapMm": {
+      "samples": 198,
+      "missed": 0,
+      "range": [
+       -43.99991,
+       -43.99991
+      ]
+     },
+     "ribTopM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       3.076,
+       3.076
+      ]
+     },
+     "vaultM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.976856,
+       3.043794
+      ]
+     },
+     "fieldGapMm": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       -99.143744,
+       -32.206297
+      ]
+     },
+     "positiveOver1mm": 0
+    },
+    "-1.6": {
+     "endGapMm": {
+      "samples": 198,
+      "missed": 0,
+      "range": [
+       -43.99991,
+       -43.99991
+      ]
+     },
+     "ribTopM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.99,
+       2.99
+      ]
+     },
+     "vaultM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.93,
+       2.963469
+      ]
+     },
+     "fieldGapMm": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       -60.000181,
+       -26.531398
+      ]
+     },
+     "positiveOver1mm": 0
+    },
+    "1.6": {
+     "endGapMm": {
+      "samples": 198,
+      "missed": 0,
+      "range": [
+       -43.99991,
+       -43.99991
+      ]
+     },
+     "ribTopM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.99,
+       2.99
+      ]
+     },
+     "vaultM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.93,
+       2.963469
+      ]
+     },
+     "fieldGapMm": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       -60.000181,
+       -26.531406
+      ]
+     },
+     "positiveOver1mm": 0
+    },
+    "4.584": {
+     "endGapMm": {
+      "samples": 198,
+      "missed": 0,
+      "range": [
+       -43.99991,
+       -43.99991
+      ]
+     },
+     "ribTopM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       3.076,
+       3.076
+      ]
+     },
+     "vaultM": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       2.976856,
+       3.043794
+      ]
+     },
+     "fieldGapMm": {
+      "samples": 323,
+      "missed": 0,
+      "range": [
+       -99.143758,
+       -32.206312
+      ]
+     },
+     "positiveOver1mm": 0
+    }
+   },
+   "exposedEdges": {
+    "-4.584/1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.084328,
+       3.084328
+      ]
+     },
+     "probes": 7106,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "-1.6/-1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.006234,
+       3.006234
+      ]
+     },
+     "probes": 4454,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "-1.6/1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.006234,
+       3.006234
+      ]
+     },
+     "probes": 4454,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "1.6/-1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.006234,
+       3.006234
+      ]
+     },
+     "probes": 4454,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "1.6/1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.006234,
+       3.006234
+      ]
+     },
+     "probes": 4454,
+     "beyond15mm": 0,
+     "firstFailure": []
+    },
+    "4.584/-1": {
+     "ceilingM": {
+      "samples": 17,
+      "missed": 0,
+      "range": [
+       3.084328,
+       3.084328
+      ]
+     },
+     "probes": 7106,
+     "beyond15mm": 0,
+     "firstFailure": []
+    }
+   }
+  }
+ }
+}
