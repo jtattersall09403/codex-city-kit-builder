@@ -12,12 +12,13 @@ except ModuleNotFoundError as error:
  from pathlib import Path
  sys.path.append(str(Path(__file__).resolve().parents[1]/'materials'))
  from finish import STAINS, substrate
-WOOD=('oak','cedar','drift',*STAINS)
+_TIMBER=('oak','cedar','drift')
+WOOD=(*_TIMBER,*(m for m in STAINS if substrate(m) in _TIMBER))
 from collections import defaultdict
 # Displacement amplitudes in millimetres. A material without a family fails at source.
 families={
  'wood':(*WOOD,'endgrain','shadow','signpaint','greyoak','greycross'),
- 'stone':('patina','freestone','splash','basalt','ivory','oldstone','flags','damp','ashlar','brick','worn','wet','earth','wash','setts','silt'),
+ 'stone':(*(m for m in STAINS if substrate(m)=='freestone'),'patina','freestone','splash','basalt','ivory','oldstone','flags','damp','ashlar','brick','worn','wet','earth','wash','setts','silt'),
  'hearth':('clay','umber','ochre','plaster','fired','smoked'),
  'forged':('bronze','iron'),
  'glass':('glaze','quarry','amber'),

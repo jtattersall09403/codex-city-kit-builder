@@ -231,26 +231,63 @@ async function pathPanel(){
 $('rooms').onclick=()=>panel('rooms');
 $('routes').onclick=()=>panel('routes');
 $('kit').onclick=()=>panel('kit');$('review').onclick=()=>panel('review');
+function stainGroups(vertices,index,groups){
+ // Indexed room streams can weld a corner across two material slots.
+ // Duplicate just the shared corners that require distinct pigments.
+ const slots=groups.filter(([m])=>materials[m]?.userData.stain);
+ if(!slots.length)return {vertices,index};
+ const owner=slots.length>1&&index?new Uint16Array(vertices.length/8):null;
+ const splits=[];
+ let start=0,slot=0;
+ for(const [mat,,n] of groups){
+  if(owner&&materials[mat]?.userData.stain){
+   slot++;
+   const copies=new Map();
+   for(let j=start;j<start+n;j++){
+    const i=index[j];
+    if(!owner[i])owner[i]=slot;
+    if(owner[i]===slot)continue;
+    if(!splits.length)index=new Uint32Array(index);
+    if(!copies.has(i)){
+     copies.set(i,owner.length+splits.length);
+     splits.push(i);
+    }
+    index[j]=copies.get(i);
+   }
+  }
+  start+=n;
+ }
+ if(splits.length){
+  const expanded=new Float32Array(vertices.length+8*splits.length);
+  expanded.set(vertices);
+  splits.forEach((i,j)=>expanded.set(vertices.subarray(i*8,i*8+8),vertices.length+8*j));
+  vertices=expanded;
+ }
+ const rgb=new Uint8Array(3*vertices.length/8).fill(255);
+ start=0;
+ for(const [mat,,n] of groups){
+  const tint=materials[mat]?.userData.stain;
+  if(tint)for(let k=start;k<start+n;k++){
+   const i=index?index[k]:k;
+   const u=vertices[i*8+6]*2*Math.PI,v=vertices[i*8+7]*2*Math.PI;
+   const wear=tint.substrate==='freestone'?
+    Math.min(1,Math.max(0,.39+.10*Math.sin(3*u+4*v)+.23*Math.sin(19*u-9*v)+.19*Math.cos(25*v+11*u)))**1.5:
+    (.5-.41*Math.cos(u)-.09*Math.cos(3*u+v))**2;
+   for(let j=0;j<3;j++)rgb[3*i+j]=Math.round(tint.deep[j]+(tint.worn[j]-tint.deep[j])*wear);
+  }
+  start+=n;
+ }
+ return {vertices,index,rgb};
+}
 function geometry(k,arr,level=0,source=model){
  const g=new T.BufferGeometry(),groups=source.pieces[k][level];
  if(!groups.length)return;
  const len=groups.reduce((n,a)=>n+a[2],0);
- const data=new T.InterleavedBuffer(arr.vertices||new Float32Array(arr,groups[0][1],len*8),8);
- if(arr.index)g.setIndex(new T.BufferAttribute(arr.index,1));
+ const {vertices,index,rgb}=stainGroups(arr.vertices||new Float32Array(arr,groups[0][1],len*8),arr.index,groups);
+ const data=new T.InterleavedBuffer(vertices,8);
+ if(index)g.setIndex(new T.BufferAttribute(index,1));
  for(const [name,size,offset] of [['position',3,0],['normal',3,3],['uv',2,6]])g.setAttribute(name,new T.InterleavedBufferAttribute(data,size,offset));
- // Only coloured surfaces read this attribute, including indexed room geometry.
- for(const [mat] of groups){
-  const tint=materials[mat]?.userData.stain;
-  if(!tint)continue;
-  const rgb=new Uint8Array(3*data.count);
-  for(let i=0;i<data.count;i++){
-   const u=data.array[i*8+6]*2*Math.PI,v=data.array[i*8+7]*2*Math.PI;
-   const wear=(.5-.41*Math.cos(u)-.09*Math.cos(3*u+v))**2;
-   for(let j=0;j<3;j++)rgb[3*i+j]=Math.round(tint.deep[j]+(tint.worn[j]-tint.deep[j])*wear);
-  }
-  g.setAttribute('color',new T.BufferAttribute(rgb,3,true));
-  break;
- }
+ if(rgb)g.setAttribute('color',new T.BufferAttribute(rgb,3,true));
  let i=0;for(const [mat,offset,n] of groups){g.addGroup(i,n,Object.keys(materials).indexOf(k==='Water'?'tidal':mat));i+=n}
  return g
 }
