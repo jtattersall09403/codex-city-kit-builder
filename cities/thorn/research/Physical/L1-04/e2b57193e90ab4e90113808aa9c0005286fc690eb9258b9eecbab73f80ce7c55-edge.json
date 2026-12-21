@@ -1,0 +1,362 @@
+{
+ "edge": {
+  "first": 145,
+  "metres": 18.18887710571289,
+  "pixel": [
+   322,
+   395
+  ],
+  "ray": [
+   -0.5432260632514954,
+   0.43971046805381775,
+   -0.7152343392372131
+  ],
+  "strict": {
+   "back": {
+    "face": 145,
+    "metres": 18.188875625719888,
+    "weight": 1.4375349177697672e-07
+   },
+   "front": {
+    "face": 142,
+    "metres": 18.188875580969114,
+    "weight": 5.264340769417508e-07
+   }
+  }
+ },
+ "index": "7013ab437e347a2d9c1ef5e4b34aeac0966fa2c28c45153a3d624c71c25cc4de",
+ "module": "1e1f22d9ad6f2be9cd5c766eb138e44a02d7d564bf5d7405629ce86a0d297119",
+ "script": "b002d7368de180f3577c8c59463c56bebb127ed497892ff996e614639dfdb689",
+ "size": [
+  640,
+  480
+ ],
+ "views": {
+  "Barracks crown": {
+   "difference": {
+    "common": 74972,
+    "depthMM": [
+     10.196208953857422,
+     76.11036300659177,
+     103.62928390502904,
+     199.86724853515625
+    ],
+    "gained": 213,
+    "lost": 167,
+    "overlap": 0.9949570018048625
+   },
+   "far": {
+    "deeper1mm": 0,
+    "issues": {},
+    "lost": 0,
+    "roofPixels": 75185,
+    "visible": {
+     "cedar": 0,
+     "endgrain": 51,
+     "fired": 68070,
+     "oak": 3934,
+     "smoked": 3130
+    }
+   },
+   "near": {
+    "deeper1mm": 0,
+    "issues": {},
+    "lost": 0,
+    "roofPixels": 75139,
+    "visible": {
+     "cedar": 0,
+     "endgrain": 40,
+     "fired": 60571,
+     "oak": 3687,
+     "smoked": 10841
+    }
+   },
+   "pose": [
+    [
+     -166,
+     -64,
+     16
+    ],
+    [
+     -176,
+     -54,
+     7.94
+    ],
+    33
+   ],
+   "site": "MothBarracks"
+  },
+  "Barracks return": {
+   "difference": {
+    "common": 58714,
+    "depthMM": [
+     1.5721321105957031,
+     17.42172241210936,
+     251.78261230468755,
+     613.699462890625
+    ],
+    "gained": 539,
+    "lost": 1167,
+    "overlap": 0.9717643164515061
+   },
+   "far": {
+    "deeper1mm": 0,
+    "issues": {},
+    "lost": 0,
+    "roofPixels": 59253,
+    "visible": {
+     "cedar": 15738,
+     "endgrain": 175,
+     "fired": 17354,
+     "oak": 25930,
+     "smoked": 56
+    }
+   },
+   "near": {
+    "deeper1mm": 0,
+    "issues": {},
+    "lost": 0,
+    "roofPixels": 59881,
+    "visible": {
+     "cedar": 15185,
+     "endgrain": 139,
+     "fired": 1878,
+     "oak": 24747,
+     "smoked": 17932
+    }
+   },
+   "pose": [
+    [
+     -169.7,
+     -59,
+     1.65
+    ],
+    [
+     -171.5,
+     -57,
+     6.72
+    ],
+    41
+   ],
+   "site": "MothBarracks"
+  },
+  "Barracks yard": {
+   "difference": {
+    "common": 13348,
+    "depthMM": [
+     2.6693344116210938,
+     127.76985168457023,
+     685.6944079589889,
+     5345.6298828125
+    ],
+    "gained": 202,
+    "lost": 215,
+    "overlap": 0.9697057755176172
+   },
+   "far": {
+    "deeper1mm": 0,
+    "issues": {},
+    "lost": 0,
+    "roofPixels": 13550,
+    "visible": {
+     "cedar": 2744,
+     "endgrain": 69,
+     "fired": 3286,
+     "oak": 7287,
+     "smoked": 164
+    }
+   },
+   "near": {
+    "deeper1mm": 0,
+    "issues": {},
+    "lost": 0,
+    "roofPixels": 13563,
+    "visible": {
+     "cedar": 2744,
+     "endgrain": 52,
+     "fired": 2711,
+     "oak": 6888,
+     "smoked": 1168
+    }
+   },
+   "pose": [
+    [
+     -170,
+     -65,
+     1.65
+    ],
+    [
+     -175,
+     -57,
+     6.7
+    ],
+    26
+   ],
+   "site": "MothBarracks"
+  },
+  "Nine corner": {
+   "difference": {
+    "common": 41541,
+    "depthMM": [
+     6.1798095703125,
+     378.6459045410156,
+     543.6396850585937,
+     2193.625
+    ],
+    "gained": 347,
+    "lost": 357,
+    "overlap": 0.9833353059533673
+   },
+   "far": {
+    "deeper1mm": 0,
+    "issues": {},
+    "lost": 0,
+    "roofPixels": 41888,
+    "visible": {
+     "cedar": 6497,
+     "endgrain": 491,
+     "fired": 14580,
+     "oak": 18994,
+     "smoked": 1326
+    }
+   },
+   "near": {
+    "deeper1mm": 0,
+    "issues": {},
+    "lost": 0,
+    "roofPixels": 41898,
+    "visible": {
+     "cedar": 6831,
+     "endgrain": 381,
+     "fired": 13996,
+     "oak": 17953,
+     "smoked": 2737
+    }
+   },
+   "pose": [
+    [
+     -78,
+     -65,
+     1.65
+    ],
+    [
+     -81,
+     -61.6,
+     3.56
+    ],
+    29
+   ],
+   "site": "Nine"
+  },
+  "Vicecanons crown": {
+   "difference": {
+    "common": 93452,
+    "depthMM": [
+     10.051727294921875,
+     69.39363479614255,
+     108.04924011230477,
+     244.19403076171875
+    ],
+    "gained": 124,
+    "lost": 153,
+    "overlap": 0.9970446713397134
+   },
+   "far": {
+    "deeper1mm": 1,
+    "issues": {
+     "fired": 1
+    },
+    "lost": 0,
+    "roofPixels": 93576,
+    "visible": {
+     "cedar": 0,
+     "endgrain": 0,
+     "fired": 86120,
+     "oak": 2887,
+     "smoked": 4569
+    }
+   },
+   "near": {
+    "deeper1mm": 0,
+    "issues": {},
+    "lost": 0,
+    "roofPixels": 93605,
+    "visible": {
+     "cedar": 0,
+     "endgrain": 0,
+     "fired": 75482,
+     "oak": 2743,
+     "smoked": 15380
+    }
+   },
+   "pose": [
+    [
+     -53,
+     -77,
+     20
+    ],
+    [
+     -68,
+     -65,
+     8.35
+    ],
+    34
+   ],
+   "site": "Vicecanons"
+  },
+  "Vicecanons street": {
+   "difference": {
+    "common": 22557,
+    "depthMM": [
+     2.2668838500976562,
+     59.42134857177735,
+     895.7783178710935,
+     1821.8831787109375
+    ],
+    "gained": 271,
+    "lost": 687,
+    "overlap": 0.959260046778652
+   },
+   "far": {
+    "deeper1mm": 0,
+    "issues": {},
+    "lost": 0,
+    "roofPixels": 22828,
+    "visible": {
+     "cedar": 5962,
+     "endgrain": 0,
+     "fired": 2788,
+     "oak": 13925,
+     "smoked": 153
+    }
+   },
+   "near": {
+    "deeper1mm": 0,
+    "issues": {},
+    "lost": 0,
+    "roofPixels": 23244,
+    "visible": {
+     "cedar": 5858,
+     "endgrain": 0,
+     "fired": 2201,
+     "oak": 13054,
+     "smoked": 2131
+    }
+   },
+   "pose": [
+    [
+     -57.8,
+     -72.8,
+     1.65
+    ],
+    [
+     -63,
+     -69,
+     6.57
+    ],
+    30
+   ],
+   "site": "Vicecanons"
+  }
+ }
+}

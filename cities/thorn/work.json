@@ -383,6 +383,42 @@
       "Review/Physical/L1-04/5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2-walk.json": "5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2",
       "Review/Physical/L1-04/96051cf9e616f4d09acccc154cb79eee2956041eecb48eb50cb7a540a84614f7-registration.json": "96051cf9e616f4d09acccc154cb79eee2956041eecb48eb50cb7a540a84614f7"
      }
+    },
+    {
+     "scope": "9b9b0b954ba555a033200a1f08dfc8a27ded29478cb1b9adfa1c37d67b04bb3a",
+     "reviewer": "Codex • 21 December 2026",
+     "result": "Compared with 3b4d3e44. Eight Imperial hip roofs retain their registered placements, sockets and hulls. Closed the exposed cut pans and recovered the rafter ends and hollow tile mouths at distance. The four isolated grey and colour studies and six installed pairs show unchanged cultural assignments, preserved eave lines and more visible fired courses. Same 74 DDS hashes and 52 room exports. Keep coarser near curvature, distant cost and live checks under L1-04.",
+     "original": "e26053d451539b7cd859b8b4a78f74f2988dd31d164f6490802f87012a409490",
+     "inputs": {
+      "plans/holds.json": "bbf7b72096d2a08578f2b7efefeb6e54505dc5a15de65e1f778b7e7427957d9a",
+      "src/drying.py": "7edd1114a1fb50bd382f90c5c2a4f1e67574673bf618d8659d2414fcd7353c9c",
+      "src/graincourt.py": "1f376447dbd1bf40e149a0afe90b28711d6ce716a0a42f98fdeca56100d9b89b",
+      "src/grainwall.py": "1f0fac03f4dfae41ce261c3c18b5272721b66c7110d75dc7d403f83a775a37c1",
+      "src/high_gable.py": "a387b4841da1da89d896ad884f5d9511220093389f95d93f40cfaeb4e579cfd1",
+      "src/hold.py": "03e6962b47e365da2f5720d9c4e2e39cb1b653cf7b9acf943e629fb42a01ab6b",
+      "src/homestead.py": "ba637f3758c610c98b9b90011101c853afe628ccbb8f85c8fc796c63382f65a6",
+      "src/house.py": "49631e9feba39bd67b5e6935a6d9a253bf4ff9a3eced540839b6e4a3cc96c3cb",
+      "src/joinery.py": "f0c3f90e203222b4f60f12d66c350e6bde75758dda75a7262aa5cd0161a62e93",
+      "src/roofing.py": "cafd95d69987fcd1b90ad8fc5f961d8d87ac3d98d4bbc8fd876524558c6f3d31",
+      "src/shopfloor.py": "b66e15ee01d9be0f72230b7d47e779f7c552e27dda430dc8fc31d4c98713da21",
+      "src/streets.py": "c1a6ca77c3f6a91a1eb020ef41454c6604d61d8355777ad2cc0a28ff039bffb7",
+      "src/thatching.py": "819666de523cb352bf2ca9fcbb48c64e92cef2ac314e31d3f7a3fdd14da768a0",
+      "src/thorn_lens.py": "b6d61d9a2f96daace1d1f2d79850d2f435b038487a9b7786a593d19f7d3fa85f",
+      "src/thorn_rooms.py": "feae66d4907053a96558017ce8abf175204f49d341fd24a87845df47dc1231f7"
+     },
+     "evidence": {
+      "Review/Physical/L1-04/80b982ec92265bbd21f980815d9ab623bdeba9fed996c3be9059b2c39d5600ee-README.md": "80b982ec92265bbd21f980815d9ab623bdeba9fed996c3be9059b2c39d5600ee",
+      "Review/Physical/L1-04/5086fd44e69b4f009d3c4cda744ad0b63cac1eceabe91505b8759d9c8553fa43-change.json": "5086fd44e69b4f009d3c4cda744ad0b63cac1eceabe91505b8759d9c8553fa43",
+      "Review/Physical/L1-04/db1899d45946a3f9e59cb86ae43de802a32d801860c37c3b208fae89d3090f31-master.json": "db1899d45946a3f9e59cb86ae43de802a32d801860c37c3b208fae89d3090f31",
+      "Review/Physical/L1-04/c36288987fcb3337ab6552d704cb7e18b0e18c0a6ef5fc722343ed34c8947631-master-grey.jpg": "c36288987fcb3337ab6552d704cb7e18b0e18c0a6ef5fc722343ed34c8947631",
+      "Review/Physical/L1-04/429bfffb32f75885445c2f168183c09352c0dcc238dc5cbb3cbc34d0137db02d-master-colour.jpg": "429bfffb32f75885445c2f168183c09352c0dcc238dc5cbb3cbc34d0137db02d",
+      "Review/Physical/L1-04/cdfb661b4e5045b4f21e0599fa84d2f533d7cf1c663b8dc55948632277ee1669-hip-scene-rgb.jpg": "cdfb661b4e5045b4f21e0599fa84d2f533d7cf1c663b8dc55948632277ee1669",
+      "Review/Physical/L1-04/a2459e7785eaafdd64b7629ab2844d2b565f113fdb83bbe40d880abd1c6f4f7a-hip-scene.json": "a2459e7785eaafdd64b7629ab2844d2b565f113fdb83bbe40d880abd1c6f4f7a",
+      "Review/Physical/L1-04/e2b57193e90ab4e90113808aa9c0005286fc690eb9258b9eecbab73f80ce7c55-edge.json": "e2b57193e90ab4e90113808aa9c0005286fc690eb9258b9eecbab73f80ce7c55",
+      "Review/Physical/L1-04/1e51d28ba0443e4ea254042678f07509da7992a004b92a42e6c18fe4da79ce08-through.json": "1e51d28ba0443e4ea254042678f07509da7992a004b92a42e6c18fe4da79ce08",
+      "Review/Physical/L1-04/5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2-walk.json": "5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2",
+      "Review/Physical/L1-04/c676c4744e2573d8728501209bb7ebaf2fa6f1e23fb840a2fef87fd7e829d094-registration.json": "c676c4744e2573d8728501209bb7ebaf2fa6f1e23fb840a2fef87fd7e829d094"
+     }
     }
    ]
   },
@@ -669,6 +705,38 @@
       "Review/Physical/L1-04/ed6bf1e85e29f91bee026100ce4b814f6903ea2b0d783ef9238124733ed0755b-through.json": "ed6bf1e85e29f91bee026100ce4b814f6903ea2b0d783ef9238124733ed0755b",
       "Review/Physical/L1-04/5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2-walk.json": "5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2",
       "Review/Physical/L1-04/96051cf9e616f4d09acccc154cb79eee2956041eecb48eb50cb7a540a84614f7-registration.json": "96051cf9e616f4d09acccc154cb79eee2956041eecb48eb50cb7a540a84614f7"
+     }
+    },
+    {
+     "scope": "5aea971b11138732ac48b995b664bf6acdce1ac52e5c4f9f3a00491a46e5223a",
+     "reviewer": "Codex • 21 December 2026",
+     "result": "Compared with 3b4d3e44. Eight Imperial hip roofs retain their registered placements, sockets and hulls. Closed the exposed cut pans and recovered the rafter ends and hollow tile mouths at distance. The four isolated grey and colour studies and six installed pairs show unchanged cultural assignments, preserved eave lines and more visible fired courses. Same 74 DDS hashes and 52 room exports. Keep coarser near curvature, distant cost and live checks under L1-04.",
+     "original": "a6b44f2fe5d68767ffa2ee7cb7f4a481afd4caaf05d91aa9196d41c756ef538f",
+     "inputs": {
+      "plans/holds.json": "bbf7b72096d2a08578f2b7efefeb6e54505dc5a15de65e1f778b7e7427957d9a",
+      "src/grainwall.py": "1f0fac03f4dfae41ce261c3c18b5272721b66c7110d75dc7d403f83a775a37c1",
+      "src/hold.py": "03e6962b47e365da2f5720d9c4e2e39cb1b653cf7b9acf943e629fb42a01ab6b",
+      "src/homestead.py": "ba637f3758c610c98b9b90011101c853afe628ccbb8f85c8fc796c63382f65a6",
+      "src/house.py": "49631e9feba39bd67b5e6935a6d9a253bf4ff9a3eced540839b6e4a3cc96c3cb",
+      "src/joinery.py": "f0c3f90e203222b4f60f12d66c350e6bde75758dda75a7262aa5cd0161a62e93",
+      "src/roofing.py": "cafd95d69987fcd1b90ad8fc5f961d8d87ac3d98d4bbc8fd876524558c6f3d31",
+      "src/shopfloor.py": "b66e15ee01d9be0f72230b7d47e779f7c552e27dda430dc8fc31d4c98713da21",
+      "src/streets.py": "c1a6ca77c3f6a91a1eb020ef41454c6604d61d8355777ad2cc0a28ff039bffb7",
+      "src/thatching.py": "819666de523cb352bf2ca9fcbb48c64e92cef2ac314e31d3f7a3fdd14da768a0",
+      "src/thorn_rooms.py": "feae66d4907053a96558017ce8abf175204f49d341fd24a87845df47dc1231f7"
+     },
+     "evidence": {
+      "Review/Physical/L1-04/80b982ec92265bbd21f980815d9ab623bdeba9fed996c3be9059b2c39d5600ee-README.md": "80b982ec92265bbd21f980815d9ab623bdeba9fed996c3be9059b2c39d5600ee",
+      "Review/Physical/L1-04/5086fd44e69b4f009d3c4cda744ad0b63cac1eceabe91505b8759d9c8553fa43-change.json": "5086fd44e69b4f009d3c4cda744ad0b63cac1eceabe91505b8759d9c8553fa43",
+      "Review/Physical/L1-04/db1899d45946a3f9e59cb86ae43de802a32d801860c37c3b208fae89d3090f31-master.json": "db1899d45946a3f9e59cb86ae43de802a32d801860c37c3b208fae89d3090f31",
+      "Review/Physical/L1-04/c36288987fcb3337ab6552d704cb7e18b0e18c0a6ef5fc722343ed34c8947631-master-grey.jpg": "c36288987fcb3337ab6552d704cb7e18b0e18c0a6ef5fc722343ed34c8947631",
+      "Review/Physical/L1-04/429bfffb32f75885445c2f168183c09352c0dcc238dc5cbb3cbc34d0137db02d-master-colour.jpg": "429bfffb32f75885445c2f168183c09352c0dcc238dc5cbb3cbc34d0137db02d",
+      "Review/Physical/L1-04/cdfb661b4e5045b4f21e0599fa84d2f533d7cf1c663b8dc55948632277ee1669-hip-scene-rgb.jpg": "cdfb661b4e5045b4f21e0599fa84d2f533d7cf1c663b8dc55948632277ee1669",
+      "Review/Physical/L1-04/a2459e7785eaafdd64b7629ab2844d2b565f113fdb83bbe40d880abd1c6f4f7a-hip-scene.json": "a2459e7785eaafdd64b7629ab2844d2b565f113fdb83bbe40d880abd1c6f4f7a",
+      "Review/Physical/L1-04/e2b57193e90ab4e90113808aa9c0005286fc690eb9258b9eecbab73f80ce7c55-edge.json": "e2b57193e90ab4e90113808aa9c0005286fc690eb9258b9eecbab73f80ce7c55",
+      "Review/Physical/L1-04/1e51d28ba0443e4ea254042678f07509da7992a004b92a42e6c18fe4da79ce08-through.json": "1e51d28ba0443e4ea254042678f07509da7992a004b92a42e6c18fe4da79ce08",
+      "Review/Physical/L1-04/5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2-walk.json": "5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2",
+      "Review/Physical/L1-04/c676c4744e2573d8728501209bb7ebaf2fa6f1e23fb840a2fef87fd7e829d094-registration.json": "c676c4744e2573d8728501209bb7ebaf2fa6f1e23fb840a2fef87fd7e829d094"
      }
     }
    ]
@@ -1003,6 +1071,57 @@
       "Review/Physical/L1-04/c0355a62f67ab19daafeaf8e22e6b1e960e2060f141cec51ddcc9548071d1b95-visibility.json": "c0355a62f67ab19daafeaf8e22e6b1e960e2060f141cec51ddcc9548071d1b95",
       "Review/Physical/L1-04/5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2-walk.json": "5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2"
      }
+    },
+    {
+     "scope": "64c44f4cfbba511c9f7d097b7e9b6076218fb243a206b9cb0df534a67aad3e89",
+     "reviewer": "Codex • 21 December 2026",
+     "result": "Compared with 3b4d3e44. Eight Imperial hip roofs retain their registered placements, sockets and hulls. Closed the exposed cut pans and recovered the rafter ends and hollow tile mouths at distance. The four isolated grey and colour studies and six installed pairs show unchanged cultural assignments, preserved eave lines and more visible fired courses. Same 74 DDS hashes and 52 room exports. Keep coarser near curvature, distant cost and live checks under L1-04.",
+     "original": "8ac53cab3475214bea19fb47b1eaf4369ced48b9d813aa7f1cbdcb4ac7445f90",
+     "inputs": {
+      "plans/holds.json": "bbf7b72096d2a08578f2b7efefeb6e54505dc5a15de65e1f778b7e7427957d9a",
+      "src/finish_details.py": "46d0222e0a462d5d8530f58cc3eb24921caf1c6aaa06b7001411460e794b0f7a",
+      "src/grainwall.py": "1f0fac03f4dfae41ce261c3c18b5272721b66c7110d75dc7d403f83a775a37c1",
+      "src/hold.py": "03e6962b47e365da2f5720d9c4e2e39cb1b653cf7b9acf943e629fb42a01ab6b",
+      "src/homestead.py": "ba637f3758c610c98b9b90011101c853afe628ccbb8f85c8fc796c63382f65a6",
+      "src/house.py": "49631e9feba39bd67b5e6935a6d9a253bf4ff9a3eced540839b6e4a3cc96c3cb",
+      "src/joinery.py": "f0c3f90e203222b4f60f12d66c350e6bde75758dda75a7262aa5cd0161a62e93",
+      "src/roofing.py": "cafd95d69987fcd1b90ad8fc5f961d8d87ac3d98d4bbc8fd876524558c6f3d31",
+      "src/shopfloor.py": "b66e15ee01d9be0f72230b7d47e779f7c552e27dda430dc8fc31d4c98713da21",
+      "src/streets.py": "c1a6ca77c3f6a91a1eb020ef41454c6604d61d8355777ad2cc0a28ff039bffb7",
+      "src/thatching.py": "819666de523cb352bf2ca9fcbb48c64e92cef2ac314e31d3f7a3fdd14da768a0",
+      "src/thorn_rooms.py": "feae66d4907053a96558017ce8abf175204f49d341fd24a87845df47dc1231f7"
+     },
+     "evidence": {
+      "Review/Physical/L1-04/80b982ec92265bbd21f980815d9ab623bdeba9fed996c3be9059b2c39d5600ee-README.md": "80b982ec92265bbd21f980815d9ab623bdeba9fed996c3be9059b2c39d5600ee",
+      "Review/Physical/L1-04/6f5403a66d1f707988a7d7f58001b51618286133b2106d3438cf03ae0abc047c-before.json": "6f5403a66d1f707988a7d7f58001b51618286133b2106d3438cf03ae0abc047c",
+      "Review/Physical/L1-04/7455fd2d3fa23483fd8ef15cc5b4d3c2d7e7d30afe390ed2998070729bdefd88-before768.json": "7455fd2d3fa23483fd8ef15cc5b4d3c2d7e7d30afe390ed2998070729bdefd88",
+      "Review/Physical/L1-04/5086fd44e69b4f009d3c4cda744ad0b63cac1eceabe91505b8759d9c8553fa43-change.json": "5086fd44e69b4f009d3c4cda744ad0b63cac1eceabe91505b8759d9c8553fa43",
+      "Review/Physical/L1-04/3c1153ba5f7f77e8c8625630a5eb8160039bff8eb2d8251fe2309692b5a19b77-current.json": "3c1153ba5f7f77e8c8625630a5eb8160039bff8eb2d8251fe2309692b5a19b77",
+      "Review/Physical/L1-04/b0bd1de4f4edc30cb8bc41480a2f423e2339335ccea830b0c6a91585c6cc5372-current768.json": "b0bd1de4f4edc30cb8bc41480a2f423e2339335ccea830b0c6a91585c6cc5372",
+      "Review/Physical/L1-04/e2b57193e90ab4e90113808aa9c0005286fc690eb9258b9eecbab73f80ce7c55-edge.json": "e2b57193e90ab4e90113808aa9c0005286fc690eb9258b9eecbab73f80ce7c55",
+      "Review/Physical/L1-04/17c9ec3adabb79df4e41995973fa895ff0b9cb0879c883d2e2dc09f1da4640ba-envelope.json": "17c9ec3adabb79df4e41995973fa895ff0b9cb0879c883d2e2dc09f1da4640ba",
+      "Review/Physical/L1-04/faabf7fea091329a9c1286813405c5a16c1ed4f00b07f00d8893edfb2de61dac-hip-scene-grey.jpg": "faabf7fea091329a9c1286813405c5a16c1ed4f00b07f00d8893edfb2de61dac",
+      "Review/Physical/L1-04/cdfb661b4e5045b4f21e0599fa84d2f533d7cf1c663b8dc55948632277ee1669-hip-scene-rgb.jpg": "cdfb661b4e5045b4f21e0599fa84d2f533d7cf1c663b8dc55948632277ee1669",
+      "Review/Physical/L1-04/a2459e7785eaafdd64b7629ab2844d2b565f113fdb83bbe40d880abd1c6f4f7a-hip-scene.json": "a2459e7785eaafdd64b7629ab2844d2b565f113fdb83bbe40d880abd1c6f4f7a",
+      "Review/Physical/L1-04/c91e1b2470092a7f86ebef5098a1eb827e956e610c9e746dd05e27466ecd0506-inventory.json": "c91e1b2470092a7f86ebef5098a1eb827e956e610c9e746dd05e27466ecd0506",
+      "Review/Physical/L1-04/429bfffb32f75885445c2f168183c09352c0dcc238dc5cbb3cbc34d0137db02d-master-colour.jpg": "429bfffb32f75885445c2f168183c09352c0dcc238dc5cbb3cbc34d0137db02d",
+      "Review/Physical/L1-04/c36288987fcb3337ab6552d704cb7e18b0e18c0a6ef5fc722343ed34c8947631-master-grey.jpg": "c36288987fcb3337ab6552d704cb7e18b0e18c0a6ef5fc722343ed34c8947631",
+      "Review/Physical/L1-04/db1899d45946a3f9e59cb86ae43de802a32d801860c37c3b208fae89d3090f31-master.json": "db1899d45946a3f9e59cb86ae43de802a32d801860c37c3b208fae89d3090f31",
+      "Review/Physical/L1-04/5acda358633fd729a180f33b9cc4e22247bbf18c001081719851d14ec29fb10d-meshes.json": "5acda358633fd729a180f33b9cc4e22247bbf18c001081719851d14ec29fb10d",
+      "Review/Physical/L1-04/be9c7f452b46ac8f1ca47830505f2c9a99037fb32ad6e131b9939d06d0d22738-outside.json": "be9c7f452b46ac8f1ca47830505f2c9a99037fb32ad6e131b9939d06d0d22738",
+      "Review/Physical/L1-04/60a29dbb472b519d934801233124e453f62248bc0fa5797857f22d36cce40b58-prior-master-colour.jpg": "60a29dbb472b519d934801233124e453f62248bc0fa5797857f22d36cce40b58",
+      "Review/Physical/L1-04/575f0790353ba07f60abe6d785dc57bd6e7fb74cb105acdbab37b66c1598f947-prior-master-grey.jpg": "575f0790353ba07f60abe6d785dc57bd6e7fb74cb105acdbab37b66c1598f947",
+      "Review/Physical/L1-04/188201159e9c0fe88b888c63c80853dc9a7dcbafce9561aae3e313a21f41cdcf-prior-master.json": "188201159e9c0fe88b888c63c80853dc9a7dcbafce9561aae3e313a21f41cdcf",
+      "Review/Physical/L1-04/c676c4744e2573d8728501209bb7ebaf2fa6f1e23fb840a2fef87fd7e829d094-registration.json": "c676c4744e2573d8728501209bb7ebaf2fa6f1e23fb840a2fef87fd7e829d094",
+      "Review/Physical/L1-04/b681593150ce934c6ef3e19ef991d6860de5977d440f5df5abb9341385561037-solid-grey.jpg": "b681593150ce934c6ef3e19ef991d6860de5977d440f5df5abb9341385561037",
+      "Review/Physical/L1-04/7e26c1e8bac1ac32e2de0cf398c82899c2fc327c35668956f594c322f7e1a392-solid.jpg": "7e26c1e8bac1ac32e2de0cf398c82899c2fc327c35668956f594c322f7e1a392",
+      "Review/Physical/L1-04/5c1864fc561df4a5b0e7e9669774fd6f15f3fe30ada7a27b1a1c94837229c515-solid.json": "5c1864fc561df4a5b0e7e9669774fd6f15f3fe30ada7a27b1a1c94837229c515",
+      "Review/Physical/L1-04/fa994fc060d39b4e2b51e3b58f660c7e95d815c1f53f670cb6b881100ea76cc4-stock-count.json": "fa994fc060d39b4e2b51e3b58f660c7e95d815c1f53f670cb6b881100ea76cc4",
+      "Review/Physical/L1-04/8cd436472dc2bcfd0ada93626d3245a865716e66d95141b9d644c4eae8d231dc-thorn-walks.json": "8cd436472dc2bcfd0ada93626d3245a865716e66d95141b9d644c4eae8d231dc",
+      "Review/Physical/L1-04/1e51d28ba0443e4ea254042678f07509da7992a004b92a42e6c18fe4da79ce08-through.json": "1e51d28ba0443e4ea254042678f07509da7992a004b92a42e6c18fe4da79ce08",
+      "Review/Physical/L1-04/e581a82570227ad7f311f1c659ace8b1324d51be2bce6dab983ce8b4a1f870f7-visibility.json": "e581a82570227ad7f311f1c659ace8b1324d51be2bce6dab983ce8b4a1f870f7",
+      "Review/Physical/L1-04/5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2-walk.json": "5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2"
+     }
     }
    ]
   },
@@ -1012,7 +1131,7 @@
    "title": "Verify the game stock",
    "area": "Export and collision",
    "finding": "The target format and cost limits need measured trials.",
-   "next": "Compare exposed hip courses and eave seats at street height and above. Check bridge paving, lamp edge, shield and counter relief, Packet ladder, guard collision and actual switch costs. Recheck the Forge underside and far tooth spacing in motion. See research/Physical/L1-04/reeds/README.md. Recheck after contact and closure and qualify in game.",
+   "next": "Check the bridge paving at both approaches, deck and margins in low light and across switches. Compare lamp edge, shields, counter relief and Packet ladder. Recheck hip curvature at the Nine and distant cost alongside the reed switch in motion. See research/Physical/L1-04/hips/README.md. Repeat after contact and closure and qualify in game.",
    "accept": "Matched master and game views retain the character of each variant. Recorded shape, triangle and collision costs meet the agreed limits.",
    "status": "active",
    "requires": [
@@ -1027,24 +1146,25 @@
     "21 December 2026. 682 diagnostic NIF files, 74 resolved DDS paths. All 333 stations and 32 lines in 52 rooms pass on decoded visual and collision geometry. Seven isolated master comparisons, five viewer switch poses and 15 exterior cost cameras. Reduced the four distant covers by 4,080 triangles and corrected the tower colour. Runtime performance, remaining stock and cross-checks are open.",
     "21 December 2026. Restored distant Imperial shutters and brackets, removed 338,776 near triangles over 665 bays. Tested seven installed cameras, nine paired master views, 682 NIFs, 74 DDS paths and 52 decoded cells. Gaol fixed-screen false blocks fell from 667,923 to 1,159 in 1,498,428 samples. All occupied gate states matched. The thatch fringe and stair and hold collision still need work.",
     "21 December 2026. 22 stair guards and two holds rebuilt. The largest sampled guard opening is 140 mm. Across 10,410,906 stair samples, invisible blocks fell from 4,477,713 to 101,382. Ship side errors over 100 mm with early collision fell from 149,419 to 9,175. Corrected barracks access with all nine bunks reserved. 219 occupied stations clear in both streams. Additional 52,248 room collision triangles and remaining ladder mismatch need in-game checks.",
-    "21 December 2026. Rebuilt 93 reed sections. Saved 124,765 near triangles and added 37,572 distant. Paired the cheeks after two culling misses at Two Lanterns. No front misses over 1 mm in the twelve current frames. Switch depth p95 decreased in five of six views and rose from 208 to 211 mm beneath West Forge. Eight isolated export files changed. All 52 room readbacks and both route checks pass. Distant cost and in-game behaviour remain open."
+    "21 December 2026. Rebuilt 93 reed sections. Saved 124,765 near triangles and added 37,572 distant. Paired the cheeks after two culling misses at Two Lanterns. No front misses over 1 mm in the twelve current frames. Switch depth p95 decreased in five of six views and rose from 208 to 211 mm beneath West Forge. Eight isolated export files changed. All 52 room readbacks and both route checks pass. Distant cost and in-game behaviour remain open.",
+    "21 December 2026. Eight Imperial hips across Thorn and Thornmoth save 78,367 near triangles at a cost of 17,100 distant. Closed cut pans and restored rafter ends. Replaced the solid cap trial with a hollow starter. Six installed switches improve overlap and p95 depth. Four isolated back-face errors over 1 mm fall to zero. Double-width installed trace retains one 4 mm edge ambiguity. Closest large corner master-to-near p95 rises to 32 mm. All 52 room readbacks pass. Runtime and contact checks remain open."
    ],
    "links": [
     {
-     "label": "Street pairs",
-     "href": "L104687a91d9f75c.jpg"
+     "label": "Installed hips",
+     "href": "L104cdfb661b4e50.jpg"
     },
     {
-     "label": "Grey cuts",
-     "href": "L1044fac23b748a9.jpg"
+     "label": "Grey views",
+     "href": "L104faabf7fea091.jpg"
     },
     {
-     "label": "Reed bindings",
-     "href": "L104f7d65ad52c95.jpg"
+     "label": "Hollow ends",
+     "href": "L104429bfffb32f7.jpg"
     },
     {
-     "label": "Edge views",
-     "href": "L1047ac65fa4f6c0.jpg"
+     "label": "Solid trial",
+     "href": "L1047e26c1e8bac1.jpg"
     }
    ]
   },
