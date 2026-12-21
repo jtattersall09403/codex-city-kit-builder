@@ -2,15 +2,15 @@
 
 [Illustrated build log](https://github.com/jtattersall09403/codex-city-kit-builder/issues/1) · [City plan](../blocks/) · [Concepts](../CONCEPT.md) · [Workshop](../workshop/) · [Status](../STATUS.md) · [Register](../work.json)
 
-**2026-12-21 12:43 UTC** · Turned the shop around the corner and shortened the arch. All five walking routes pass in the test street. The eastern row crosses the site boundary and the palace view is still blocked.
+**2026-12-21 12:56 UTC** · Compared 12 close-ups in grey and colour. Restored the five bars on the amber gable at distance. Read back 50 modular Skyrim meshes. The default light assignment fails both cameras. A trial with eight lanterns and four braziers passes the sample plan.
 
-![Latest workshop render](../research/Physical/merchant/return/corner.jpg)
+![Latest workshop render](../research/Physical/merchant/return/spout.jpg)
 
 **Next checks**
 
-- L1-01 · Step the foundations, bring the east row inside the boundary and test a setback at Vicecanons. Keep all displaced uses and protected routes. Check both the first step and a palace tower from the street.
+- L1-01 · Recheck the 12 actual light fittings in the packed export. Step the rear foundations and turn the eastern shops north. Test a setback at Vicecanons with every affected use, both stair and tower sightlines and protected routes intact.
 
-[Return](../research/Physical/merchant/return/README.md) · [fit.json](../research/Physical/merchant/return/fit.json) · [corner.json](../research/Physical/merchant/return/corner.json) · [check.json](../research/Physical/merchant/return/check.json) · [corner.jpg](../research/Physical/merchant/return/corner.jpg)
+[DETAIL.md](../research/Physical/merchant/return/DETAIL.md) · [zooms.jpg](../research/Physical/merchant/return/zooms.jpg) · [cost.json](../research/Physical/merchant/return/cost.json) · [pairs.json](../research/Physical/merchant/return/pairs.json) · [switch.jpg](../research/Physical/merchant/return/switch.jpg) · [detail.json](../research/Physical/merchant/return/detail.json) · [corner.json](../research/Physical/merchant/return/corner.json) · [spout.jpg](../research/Physical/merchant/return/spout.jpg)
 
 ![0 of 22 subjects at 90%](track.svg)
 
@@ -22,7 +22,7 @@ The previous design earned three milestones. These stay separate until reassesse
 
 | Subject | Revised | Earlier |
 |:---|:---|:---|
-| [L1-01 · Cultural references and scale](../research/Physical/merchant/return/README.md) | Study | [90%](../research/Physical/L1-01/) |
+| [L1-01 · Cultural references and scale](../research/Physical/merchant/return/DETAIL.md) | Study | [90%](../research/Physical/L1-01/) |
 | L1-02 · Profiles, joints and wear | Pending | [90%](../research/Physical/L1-02/) |
 | L1-03 · Finishes, markings and vegetation | Pending | [90%](../research/Physical/L1-03/) |
 | L1-04 · Export and collision | Pending | — |
@@ -58,6 +58,12 @@ The previous design earned three milestones. These stay separate until reassesse
 ## Review trail
 
 [All snapshots](history.jsonl) · [Recording a run](guide.md) · [Previous design](baseline.json)
+
+**2026-12-21 12:56 UTC** · 0/22 at target
+
+Compared 12 close-ups in grey and colour. Restored the five bars on the amber gable at distance. Read back 50 modular Skyrim meshes. The default light assignment fails both cameras. A trial with eight lanterns and four braziers passes the sample plan.
+
+[DETAIL.md](../research/Physical/merchant/return/DETAIL.md) · [zooms.jpg](../research/Physical/merchant/return/zooms.jpg) · [cost.json](../research/Physical/merchant/return/cost.json) · [pairs.json](../research/Physical/merchant/return/pairs.json) · [switch.jpg](../research/Physical/merchant/return/switch.jpg) · [detail.json](../research/Physical/merchant/return/detail.json) · [corner.json](../research/Physical/merchant/return/corner.json) · [spout.jpg](../research/Physical/merchant/return/spout.jpg)
 
 **2026-12-21 12:43 UTC** · 0/22 at target
 

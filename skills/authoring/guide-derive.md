@@ -8,6 +8,8 @@ From the first brief and generated panorama, design the ordinary joined houses a
 
 Keep the approved images in sight on every pass. Use [the evidence loop](references/evidence.md) to generate a new matched study, compare all twelve cells with grey and textured renders, repair the source and verify again. Trace [terrain, ownership, banner permissions and working land](references/site.md) through to gameplay. For a furnished commission build all fixed dressing and author the placement of usable furniture and remaining items [inside and out](references/interiors.md). Update the dated [progress record](references/delivery.md) with each review.
 
+For every substantive change, [inspect the enlarged matches](references/evidence.md) for A1 through D3. Choose actual rectangles by feature, including another camera when needed. Check grey and finished pairs and the same lens at the distance switch. [Measure the game cost](references/skyrim-se.md) of repeats and check actual lamp positions before relying on packed counts. Carry open defects and the next test into the register.
+
 ## Establish the brief
 
 1. Record the client’s goals, game and renderer, period, geographic frame, camera reach, required places, exclusions, integration format and target machine. Separate fixed requirements from choices that may adapt. If the only input is prose, draw a dimensioned plan and generate independent views to test the interpretation.

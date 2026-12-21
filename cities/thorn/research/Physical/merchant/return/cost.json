@@ -1,0 +1,667 @@
+{
+ "scope": "Local court, origin zero. Clean modular SSE NIFs decoded, including collision. Mid is the alternate atlas cut. Packing is a plan only. Camera costs are [triangles, shapes] before occlusion. No DDS, object LOD readback, live light records or frame timings.",
+ "hashes": {
+  "city.json": "450dbaf277cc0035c014a0d8bc06a5c3b3bfb7a68c6f52fde3dc6e2ad256a361",
+  "city0.bin": "c519c98a32577ceb32cc4917cd389cd86da9fd1bf8c5dc6c7ec5aa00267ce222",
+  "city1.bin": "71cb822e85dfeccf7646a38b3bf8765c6f1270252e741b020386b74d8adff8fc"
+ },
+ "writer": "105c4da6ce4a94c1715efef2bf3b508ea571695bd9e4eda5a1bbde5331d53bd7",
+ "meshes": 50,
+ "totals": {
+  "placed": 81,
+  "uniqueMeshBytes": 10946494,
+  "collisionTriangles": 10800,
+  "nearTriangles": 536133,
+  "nearShapes": 614,
+  "midTriangles": 66846,
+  "midShapes": 574
+ },
+ "pieces": {
+  "TmFold3Stop": {
+   "uses": 4,
+   "collisionTriangles": 720,
+   "nearTriangles": 23863,
+   "nearShapes": 7,
+   "midTriangles": 2008,
+   "midShapes": 6,
+   "placedNear": 95452,
+   "placedShapes": 28,
+   "maxCollisionErrorUnits": 1.79e-05
+  },
+  "TmPalaceLight": {
+   "uses": 19,
+   "collisionTriangles": 72,
+   "nearTriangles": 4731,
+   "nearShapes": 11,
+   "midTriangles": 676,
+   "midShapes": 10,
+   "placedNear": 89889,
+   "placedShapes": 209,
+   "maxCollisionErrorUnits": 7.2e-06
+  },
+  "Planter": {
+   "uses": 8,
+   "collisionTriangles": 12,
+   "nearTriangles": 7906,
+   "nearShapes": 6,
+   "midTriangles": 706,
+   "midShapes": 6,
+   "placedNear": 63248,
+   "placedShapes": 48,
+   "maxCollisionErrorUnits": 5e-07
+  },
+  "TmFold3Run": {
+   "uses": 4,
+   "collisionTriangles": 144,
+   "nearTriangles": 15483,
+   "nearShapes": 4,
+   "midTriangles": 640,
+   "midShapes": 4,
+   "placedNear": 61932,
+   "placedShapes": 16,
+   "maxCollisionErrorUnits": 1.77e-05
+  },
+  "TmDresLight": {
+   "uses": 10,
+   "collisionTriangles": 72,
+   "nearTriangles": 3883,
+   "nearShapes": 10,
+   "midTriangles": 676,
+   "midShapes": 9,
+   "placedNear": 38830,
+   "placedShapes": 100,
+   "maxCollisionErrorUnits": 7.2e-06
+  },
+  "TilePass": {
+   "uses": 1,
+   "collisionTriangles": 552,
+   "nearTriangles": 23238,
+   "nearShapes": 10,
+   "midTriangles": 2528,
+   "midShapes": 10,
+   "placedNear": 23238,
+   "placedShapes": 10,
+   "maxCollisionErrorUnits": 1.82e-05
+  },
+  "Factor": {
+   "uses": 3,
+   "collisionTriangles": 204,
+   "nearTriangles": 7635,
+   "nearShapes": 9,
+   "midTriangles": 1868,
+   "midShapes": 9,
+   "placedNear": 22905,
+   "placedShapes": 27,
+   "maxCollisionErrorUnits": 2.49e-05
+  },
+  "CourtEntry": {
+   "uses": 1,
+   "collisionTriangles": 540,
+   "nearTriangles": 19388,
+   "nearShapes": 9,
+   "midTriangles": 2324,
+   "midShapes": 9,
+   "placedNear": 19388,
+   "placedShapes": 9,
+   "maxCollisionErrorUnits": 2.04e-05
+  },
+  "Flight": {
+   "uses": 2,
+   "collisionTriangles": 504,
+   "nearTriangles": 9078,
+   "nearShapes": 5,
+   "midTriangles": 1008,
+   "midShapes": 4,
+   "placedNear": 18156,
+   "placedShapes": 10,
+   "maxCollisionErrorUnits": 1.79e-05
+  },
+  "Runoff": {
+   "uses": 1,
+   "collisionTriangles": 12,
+   "nearTriangles": 16935,
+   "nearShapes": 8,
+   "midTriangles": 2090,
+   "midShapes": 5,
+   "placedNear": 16935,
+   "placedShapes": 8,
+   "maxCollisionErrorUnits": 1.75e-05
+  },
+  "Landing": {
+   "uses": 2,
+   "collisionTriangles": 168,
+   "nearTriangles": 6786,
+   "nearShapes": 6,
+   "midTriangles": 472,
+   "midShapes": 5,
+   "placedNear": 13572,
+   "placedShapes": 12,
+   "maxCollisionErrorUnits": 6e-06
+  },
+  "ArchRun": {
+   "uses": 2,
+   "collisionTriangles": 48,
+   "nearTriangles": 5134,
+   "nearShapes": 4,
+   "midTriangles": 256,
+   "midShapes": 4,
+   "placedNear": 10268,
+   "placedShapes": 8,
+   "maxCollisionErrorUnits": 4.9e-06
+  },
+  "TmWalk": {
+   "uses": 5,
+   "collisionTriangles": 60,
+   "nearTriangles": 1927,
+   "nearShapes": 5,
+   "midTriangles": 416,
+   "midShapes": 5,
+   "placedNear": 9635,
+   "placedShapes": 25,
+   "maxCollisionErrorUnits": 1e-05
+  },
+  "ArchStop": {
+   "uses": 1,
+   "collisionTriangles": 240,
+   "nearTriangles": 8875,
+   "nearShapes": 6,
+   "midTriangles": 856,
+   "midShapes": 6,
+   "placedNear": 8875,
+   "placedShapes": 6,
+   "maxCollisionErrorUnits": 6.5e-06
+  },
+  "TmPetitionGable": {
+   "uses": 1,
+   "collisionTriangles": 468,
+   "nearTriangles": 8166,
+   "nearShapes": 8,
+   "midTriangles": 1494,
+   "midShapes": 8,
+   "placedNear": 8166,
+   "placedShapes": 8,
+   "maxCollisionErrorUnits": 1.31e-05
+  },
+  "Shutter": {
+   "uses": 3,
+   "collisionTriangles": 12,
+   "nearTriangles": 2536,
+   "nearShapes": 4,
+   "midTriangles": 876,
+   "midShapes": 4,
+   "placedNear": 7608,
+   "placedShapes": 12,
+   "maxCollisionErrorUnits": 5.9e-06
+  },
+  "TsonacCistern": {
+   "uses": 1,
+   "collisionTriangles": 192,
+   "nearTriangles": 7216,
+   "nearShapes": 7,
+   "midTriangles": 2202,
+   "midShapes": 7,
+   "placedNear": 7216,
+   "placedShapes": 7,
+   "maxCollisionErrorUnits": 5.2e-06
+  },
+  "Counter": {
+   "uses": 3,
+   "collisionTriangles": 12,
+   "nearTriangles": 1863,
+   "nearShapes": 6,
+   "midTriangles": 428,
+   "midShapes": 6,
+   "placedNear": 5589,
+   "placedShapes": 18,
+   "maxCollisionErrorUnits": 2.3e-06
+  },
+  "Leaf": {
+   "uses": 2,
+   "collisionTriangles": 12,
+   "nearTriangles": 2536,
+   "nearShapes": 4,
+   "midTriangles": 876,
+   "midShapes": 4,
+   "placedNear": 5072,
+   "placedShapes": 8,
+   "maxCollisionErrorUnits": 5.9e-06
+  },
+  "TmPalaceEntry": {
+   "uses": 1,
+   "collisionTriangles": 48,
+   "nearTriangles": 3107,
+   "nearShapes": 9,
+   "midTriangles": 496,
+   "midShapes": 9,
+   "placedNear": 3107,
+   "placedShapes": 9,
+   "maxCollisionErrorUnits": 7.8e-06
+  },
+  "TmDresEntry": {
+   "uses": 1,
+   "collisionTriangles": 48,
+   "nearTriangles": 2739,
+   "nearShapes": 8,
+   "midTriangles": 496,
+   "midShapes": 8,
+   "placedNear": 2739,
+   "placedShapes": 8,
+   "maxCollisionErrorUnits": 7.8e-06
+  },
+  "TsonacSeat": {
+   "uses": 2,
+   "collisionTriangles": 36,
+   "nearTriangles": 980,
+   "nearShapes": 3,
+   "midTriangles": 360,
+   "midShapes": 3,
+   "placedNear": 1960,
+   "placedShapes": 6,
+   "maxCollisionErrorUnits": 8e-07
+  },
+  "TmPorch": {
+   "uses": 1,
+   "collisionTriangles": 72,
+   "nearTriangles": 1473,
+   "nearShapes": 9,
+   "midTriangles": 472,
+   "midShapes": 9,
+   "placedNear": 1473,
+   "placedShapes": 9,
+   "maxCollisionErrorUnits": 1.03e-05
+  },
+  "MerchantParty": {
+   "uses": 2,
+   "collisionTriangles": 204,
+   "nearTriangles": 384,
+   "nearShapes": 6,
+   "midTriangles": 228,
+   "midShapes": 6,
+   "placedNear": 768,
+   "placedShapes": 12,
+   "maxCollisionErrorUnits": 3.47e-05
+  },
+  "ThroughFlags": {
+   "uses": 1,
+   "collisionTriangles": 60,
+   "nearTriangles": 112,
+   "nearShapes": 1,
+   "midTriangles": 48,
+   "midShapes": 1,
+   "placedNear": 112,
+   "placedShapes": 1,
+   "maxCollisionErrorUnits": 6.09e-05
+  }
+ },
+ "currentPlan": {
+  "modular": {
+   "references": 81,
+   "nearTriangles": 536133,
+   "nearShapes": 614,
+   "distantTriangles": 66846,
+   "distantShapes": 574
+  },
+  "packed": {
+   "references": 71,
+   "nearTriangles": 536133,
+   "nearShapes": 1226,
+   "distantTriangles": 66846,
+   "distantShapes": 537
+  },
+  "planningLampRows": {
+   "TmPalaceLight": 19,
+   "TmDresLight": 10
+  },
+  "cuts": {
+   "Leaf": {
+    "endgrain": 2,
+    "iron": 2,
+    "bronze": 2
+   },
+   "MerchantParty": {
+    "oak": 2,
+    "endgrain": 2
+   },
+   "Runoff": {
+    "setts": 2,
+    "patina": 2,
+    "basalt": 2,
+    "wet": 2,
+    "earth": 2,
+    "oldstone": 2,
+    "freestone": 2
+   },
+   "TmDresLight": {
+    "splash": 2,
+    "patina": 2
+   },
+   "TmFold3Run": {
+    "oak": 2,
+    "endgrain": 2,
+    "smoked": 3
+   },
+   "TmFold3Stop": {
+    "oak": 2,
+    "endgrain": 2,
+    "smoked": 3,
+    "patina": 2,
+    "ochre": 3
+   },
+   "TmPalaceEntry": {
+    "endgrain": 2
+   },
+   "TmPalaceLight": {
+    "endgrain": 3,
+    "cedar": 2,
+    "iron": 2,
+    "oldstone": 2,
+    "patina": 2
+   },
+   "TmPetitionGable": {
+    "smoked": 2,
+    "patina": 2,
+    "endgrain": 3,
+    "ivory": 2
+   },
+   "TmPorch": {
+    "endgrain": 2,
+    "bronze": 2,
+    "quarry": 2
+   },
+   "TmWalk": {
+    "endgrain": 2,
+    "bronze": 2
+   }
+  },
+  "extraShapesFromCuts": 651,
+  "shapesOverLampLimit": 127,
+  "cameras": {
+   "corner.jpg": {
+    "modular": [
+     484823,
+     514
+    ],
+    "packed": [
+     485803,
+     1081
+    ]
+   },
+   "turn.jpg": {
+    "modular": [
+     397431,
+     492
+    ],
+    "packed": [
+     399391,
+     1131
+    ]
+   }
+  },
+  "failures": [
+   "2 cameras are worse than modular"
+  ]
+ },
+ "diagnostic": "Exclude only TmPalaceLight and TmDresLight window stock from point-light discovery. No change to the active policy.",
+ "diagnosticPlan": {
+  "modular": {
+   "references": 81,
+   "nearTriangles": 536133,
+   "nearShapes": 614,
+   "distantTriangles": 66846,
+   "distantShapes": 574
+  },
+  "packed": {
+   "references": 40,
+   "nearTriangles": 536133,
+   "nearShapes": 303,
+   "distantTriangles": 66846,
+   "distantShapes": 286
+  },
+  "planningLampRows": {},
+  "cuts": {},
+  "extraShapesFromCuts": 0,
+  "shapesOverLampLimit": 0,
+  "cameras": {
+   "corner.jpg": {
+    "modular": [
+     484823,
+     514
+    ],
+    "packed": [
+     507754,
+     273
+    ]
+   },
+   "turn.jpg": {
+    "modular": [
+     397431,
+     492
+    ],
+    "packed": [
+     399775,
+     223
+    ]
+   }
+  },
+  "failures": []
+ },
+ "correctedTrial": "Point lights at the eight actual vault lantern wicks and four stair bowl sockets, all on. Keep fixture carriers independent. Positions and radii in game units. Local planning test only.",
+ "fittingsPlan": {
+  "modular": {
+   "references": 81,
+   "nearTriangles": 536133,
+   "nearShapes": 614,
+   "distantTriangles": 66846,
+   "distantShapes": 574
+  },
+  "packed": {
+   "references": 45,
+   "nearTriangles": 536133,
+   "nearShapes": 339,
+   "distantTriangles": 66846,
+   "distantShapes": 303
+  },
+  "planningLampRows": {
+   "TilePass": 4,
+   "CourtEntry": 4,
+   "Landing": 4
+  },
+  "fixtureProposals": [
+   {
+    "row": 33,
+    "piece": "TilePass",
+    "section": "TileArch",
+    "position": [
+     600.88,
+     -83.79,
+     128.8
+    ],
+    "radiusUnits": 512.0,
+    "shadow": true
+   },
+   {
+    "row": 33,
+    "piece": "TilePass",
+    "section": "TileArch",
+    "position": [
+     1191.12,
+     -83.79,
+     128.8
+    ],
+    "radiusUnits": 416.9,
+    "shadow": true
+   },
+   {
+    "row": 33,
+    "piece": "TilePass",
+    "section": "TileArch",
+    "position": [
+     1191.12,
+     307.79,
+     128.8
+    ],
+    "radiusUnits": 512.0,
+    "shadow": true
+   },
+   {
+    "row": 33,
+    "piece": "TilePass",
+    "section": "TileArch",
+    "position": [
+     600.88,
+     307.79,
+     128.8
+    ],
+    "radiusUnits": 512.0,
+    "shadow": true
+   },
+   {
+    "row": 35,
+    "piece": "CourtEntry",
+    "section": "TileArch",
+    "position": [
+     -53.62,
+     -1338.19,
+     128.8
+    ],
+    "radiusUnits": 512.0,
+    "shadow": true
+   },
+   {
+    "row": 35,
+    "piece": "CourtEntry",
+    "section": "TileArch",
+    "position": [
+     536.62,
+     -1338.19,
+     128.8
+    ],
+    "radiusUnits": 512.0,
+    "shadow": true
+   },
+   {
+    "row": 35,
+    "piece": "CourtEntry",
+    "section": "TileArch",
+    "position": [
+     536.62,
+     -1058.61,
+     128.8
+    ],
+    "radiusUnits": 379.0,
+    "shadow": true
+   },
+   {
+    "row": 35,
+    "piece": "CourtEntry",
+    "section": "TileArch",
+    "position": [
+     -53.62,
+     -1058.61,
+     128.8
+    ],
+    "radiusUnits": 379.0,
+    "shadow": true
+   },
+   {
+    "row": 54,
+    "piece": "Landing",
+    "section": "Dres ascent",
+    "position": [
+     1455.28,
+     2145.58,
+     380.66
+    ],
+    "radiusUnits": 512.0,
+    "shadow": true
+   },
+   {
+    "row": 54,
+    "piece": "Landing",
+    "section": "Dres ascent",
+    "position": [
+     2001.99,
+     1867.87,
+     380.66
+    ],
+    "radiusUnits": 456.3,
+    "shadow": true
+   },
+   {
+    "row": 56,
+    "piece": "Landing",
+    "section": "Dres ascent",
+    "position": [
+     1753.28,
+     2732.23,
+     674.66
+    ],
+    "radiusUnits": 512.0,
+    "shadow": true
+   },
+   {
+    "row": 56,
+    "piece": "Landing",
+    "section": "Dres ascent",
+    "position": [
+     2299.99,
+     2454.52,
+     674.66
+    ],
+    "radiusUnits": 512.0,
+    "shadow": true
+   }
+  ],
+  "lightLimits": {
+   "socket": "courtEmitter",
+   "pieces": "^(TilePass|CourtEntry|Landing)$",
+   "radius": 512,
+   "floor": 256,
+   "limit": 4,
+   "shadows": 4,
+   "cut": [
+    2,
+    3,
+    4
+   ]
+  },
+  "shadowCasters": 12,
+  "cuts": {
+   "Runoff": {
+    "flags": 2,
+    "setts": 2,
+    "patina": 2,
+    "basalt": 2,
+    "wet": 2,
+    "earth": 2,
+    "oldstone": 2,
+    "freestone": 2
+   }
+  },
+  "extraShapesFromCuts": 17,
+  "shapesOverLampLimit": 0,
+  "cameras": {
+   "corner.jpg": {
+    "modular": [
+     484823,
+     514
+    ],
+    "packed": [
+     506774,
+     306
+    ]
+   },
+   "turn.jpg": {
+    "modular": [
+     397431,
+     492
+    ],
+    "packed": [
+     397815,
+     240
+    ]
+   }
+  },
+  "failures": []
+ }
+}

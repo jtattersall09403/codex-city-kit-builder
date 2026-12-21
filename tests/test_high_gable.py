@@ -77,6 +77,31 @@ class HighGables(unittest.TestCase):
                     self.assertLess(h[2]+z-h[5]/2,2.478)
             self.assertGreater(sizes[0],sizes[1])
 
+    def test_distant_amber_divisions(self):
+        for temple in (True,False):
+            cut=high_gable.Cut(temple)
+            f=Fabric('Light',1,profile='game')
+            high_gable._light(f,cut)
+            strips=[p for p,_,_ in f.faces['bronze']
+                    if np.allclose(p[:,1],cut.frame-.2965)]
+            self.assertEqual(len(strips),5)
+            h=cut.roof(0,cut.frame-.17)-.554
+            for j,p in enumerate(strips,1):
+                self.assertEqual(p.shape,(4,3))
+                self.assertAlmostEqual(p[:,2].mean(),.128+(h-.128)*j/6)
+                self.assertAlmostEqual(np.ptp(p[:,2]),.048)
+                self.assertAlmostEqual(np.ptp(p[:,0]),2*(cut.post-.163)*(1-j/6)+.059)
+                self.assertLess(np.cross(p[1]-p[0],p[2]-p[0])[1],0)
+            returns=[p for p,_,_ in f.faces['bronze']
+                     if np.allclose(p[:,1].min(),cut.frame-.2965) and
+                     np.allclose(p[:,1].max(),cut.frame-.208)]
+            self.assertEqual(len(returns),10)
+            for j,p in enumerate(returns):
+                sign=(-1,1)[j%2]
+                self.assertTrue(np.allclose(p[:,2],strips[j//2][:,2].mean()+sign*.024))
+                self.assertGreater(sign*np.cross(p[1]-p[0],p[2]-p[0])[2],0)
+            self.assertEqual(f.hulls,[])
+
     def test_decline_mismatched_bay(self):
         with self.assertRaises(ValueError):
             high_gable.dress({},self.fail,dict(style='temple',w=5,d=2,levels=2))

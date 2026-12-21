@@ -8,6 +8,8 @@ The [owner’s street view](../../../../concepts/merchants.png) puts the amber h
 
 [Previous straight row](../) · [Render and walk results](corner.json) · [Wall and door probes](check.json) · [Terrain and sightlines](fit.json)
 
+[Follow-up with enlarged crops, distance change and Skyrim mesh costs](DETAIL.md)
+
 ## Fresh study and matching grey view
 
 ![Generated study for the shorter arch and turned shop](study.jpg)
@@ -30,7 +32,7 @@ The middle shop entrance aimed directly at a hall post near (-4.48, -1.72). The 
 
 - All nine stations and five corridors pass on both meshes in the test court. The two seats and two water points have clear standing boxes. The 1.444 × 2.194 m door probe is obstructed with the leaf present and clear with it removed. The open approach has 4.6 m of clear travel. Swing and activation still need testing.
 - Each of the near, distant and collision models caught all 20,790 wall rays and 9,086 roof rays in the sampled strips. These tests cover the changed joints.
-- The 81 placements total 536,133 near, 66,816 distant and 10,800 collision triangles. Part of the reduction comes from losing the upper shop floor. Recheck the cost and street enclosure when restoring that space.
+- The 81 placements total 536,133 near, 66,846 mid-distance and 10,800 collision triangles. Part of the reduction comes from losing the upper shop floor. Recheck the cost and street enclosure when restoring that space.
 
 ## Does it fit Thorn?
 

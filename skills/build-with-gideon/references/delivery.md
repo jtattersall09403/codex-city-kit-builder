@@ -117,6 +117,10 @@ It runs skills/authoring/recipes.py and then skills/authoring/verify_recipes.py.
 
 The equivalent prepared commands are `python src/recipes.py` and `python src/verify_recipes.py`. Inspect both archives, the verification report and the source diff. Exercise the example commands in a clean destination. Keep installed copies, checked-in packages and the published download revision identifiable.
 
+## Record what changed
+
+For each substantive review keep the prior failure, repair, tested scope, new failure if any, and the next experiment with pass conditions. Update the project progress page, evidence and review history together. Check for stale inputs before publishing and verify the published revision. A new visual study or a cost diagnostic alone cannot improve a score. When a fix exposes a reusable rule, update the owning check, regenerate both guides and exercise the rule in a second context.
+
 ## Monitor and close
 
 Use `python src/stills.py --watch 30` during rendering and `python src/stills.py --sheet` for `Review/Progress.jpg`. Refresh room reviews and run `python src/viewer_manifest.py`. Serve only the atlas with `python -m http.server 8000 --bind 127.0.0.1 --directory atlas`. Check the explorer, work.html, materials.html, inspection.html and stills.html at desktop and phone widths. `node tests/browser_probe.cjs http://127.0.0.1:8000/ Review/Probe --device desktop,phone --shots` records console faults, failed and foreign requests, loaded map widths and deep links in a real browser; add `--isolate` for a hosted bundle. Audit all published previews and study permissions. Keep private evidence outside the served tree.

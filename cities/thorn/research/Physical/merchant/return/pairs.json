@@ -1,0 +1,219 @@
+{
+ "study": "bd05e021ed40ae986386c471f3a75fd5f82c9de2549d44fd0e2a80c06cfd7130",
+ "assignments": "21143f7730b5ae29509c952e7faf57c7e0f289fc819c7d53b7ceb970ecd01283",
+ "frames": {
+  "corner.jpg": "ea4d077260696eac84a55ceff71904097da36f63386109847a2f89cbc1a239d4",
+  "corner-grey.jpg": "7e17042b77c45b951e0d28a5a7596319ecb64a3f4f5f590de0fad9a32a17ea37",
+  "turn.jpg": "40721d7096d4f3bed251f3232e6b3114d155d177c61c505a36c80204390ec69e",
+  "corner-far.jpg": "951dc4bcd3fa73b4dcf11e153fec3bf6c0650523a9d904c850030bfca33431f4",
+  "turn-grey.jpg": "317bc33ae4ba8b6c57ace050b2ee18222fc70e108b84a9b77a3365cf9eff4211",
+  "spout.jpg": "de032b0d540565a77e9efd2aaa6d5cb06e6a07261191aff23279e3fea2e6ef6d",
+  "spout-grey.jpg": "a9b70a3f085b48f0fa5edf105c9a394d9094e9149ca7d0a036b8eab14afe9e31"
+ },
+ "cells": {
+  "A1": {
+   "status": "matched",
+   "studyBox": [
+    0,
+    0,
+    362,
+    362
+   ],
+   "actualBox": [
+    0,
+    0,
+    301,
+    357
+   ],
+   "finish": "corner.jpg",
+   "grey": "corner-grey.jpg"
+  },
+  "B1": {
+   "status": "matched",
+   "studyBox": [
+    362,
+    0,
+    724,
+    362
+   ],
+   "actualBox": [
+    198,
+    80,
+    549,
+    388
+   ],
+   "finish": "corner.jpg",
+   "grey": "corner-grey.jpg"
+  },
+  "C1": {
+   "status": "missing",
+   "studyBox": [
+    724,
+    0,
+    1086,
+    362
+   ],
+   "actualBox": [
+    542,
+    0,
+    879,
+    336
+   ],
+   "finish": "corner.jpg",
+   "grey": "corner-grey.jpg"
+  },
+  "D1": {
+   "status": "missing",
+   "studyBox": [
+    1086,
+    0,
+    1448,
+    362
+   ],
+   "actualBox": [
+    836,
+    19,
+    1120,
+    335
+   ],
+   "finish": "corner.jpg",
+   "grey": "corner-grey.jpg"
+  },
+  "A2": {
+   "status": "matched",
+   "studyBox": [
+    0,
+    362,
+    362,
+    724
+   ],
+   "actualBox": [
+    168,
+    193,
+    610,
+    603
+   ],
+   "finish": "turn.jpg",
+   "grey": "turn-grey.jpg"
+  },
+  "B2": {
+   "status": "matched",
+   "studyBox": [
+    362,
+    362,
+    724,
+    724
+   ],
+   "actualBox": [
+    210,
+    283,
+    557,
+    589
+   ],
+   "finish": "corner.jpg",
+   "grey": "corner-grey.jpg"
+  },
+  "C2": {
+   "status": "matched",
+   "studyBox": [
+    724,
+    362,
+    1086,
+    724
+   ],
+   "actualBox": [
+    589,
+    324,
+    866,
+    587
+   ],
+   "finish": "corner.jpg",
+   "grey": "corner-grey.jpg"
+  },
+  "D2": {
+   "status": "matched",
+   "studyBox": [
+    1086,
+    362,
+    1448,
+    724
+   ],
+   "actualBox": [
+    833,
+    278,
+    1120,
+    579
+   ],
+   "finish": "corner.jpg",
+   "grey": "corner-grey.jpg"
+  },
+  "A3": {
+   "status": "matched",
+   "studyBox": [
+    0,
+    724,
+    362,
+    1086
+   ],
+   "actualBox": [
+    0,
+    525,
+    376,
+    815
+   ],
+   "finish": "corner.jpg",
+   "grey": "corner-grey.jpg"
+  },
+  "B3": {
+   "status": "matched",
+   "studyBox": [
+    362,
+    724,
+    724,
+    1086
+   ],
+   "actualBox": [
+    196,
+    476,
+    765,
+    819
+   ],
+   "finish": "turn.jpg",
+   "grey": "turn-grey.jpg"
+  },
+  "C3": {
+   "status": "matched",
+   "studyBox": [
+    724,
+    724,
+    1086,
+    1086
+   ],
+   "actualBox": [
+    603,
+    494,
+    901,
+    698
+   ],
+   "finish": "corner.jpg",
+   "grey": "corner-grey.jpg"
+  },
+  "D3": {
+   "status": "matched",
+   "studyBox": [
+    1086,
+    724,
+    1448,
+    1086
+   ],
+   "actualBox": [
+    190,
+    218,
+    1017,
+    806
+   ],
+   "finish": "spout.jpg",
+   "grey": "spout-grey.jpg"
+  }
+ }
+}

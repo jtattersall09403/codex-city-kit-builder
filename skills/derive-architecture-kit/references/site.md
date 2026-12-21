@@ -1,5 +1,9 @@
 # Fit and audit a complete place
 
+## Test the whole frontage against the ground
+
+For a framed climb, aim separate rays at the first rise and the intended skyline feature from the actual eye height. Intersect both meshes, sampled ground and every retained neighbour. Distinguish preliminary plot bounds from the placed outlines including eaves, aprons, lamps, seats and adjoining returns. List displaced uses and recheck the whole arrangement after each change. A clear ray through an isolated arch proves only that opening. Measure cut and fill across the complete footprint and keep adjoining field routes, doors, stairs, reserve areas and road connections clear.
+
 ## Read the land and power structure together
 
 Read the current game decisions, local dossier, quest stages, faction states, law, household and service records and actual banner catalogue. Key a register to building, room, stall, field and post IDs. Record title, operator, occupants, access, crime owner and stage effects independently. Link each assertion to a source. Give unresolved titles an explicit unknown value. A builder's ancestry, a local office and provincial government can each imply different rights. Trace opposing parties through public and hidden routes at the hours they use them.

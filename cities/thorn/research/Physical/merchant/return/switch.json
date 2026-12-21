@@ -1,0 +1,99 @@
+{
+ "pose": [
+  [
+   0.85,
+   -18.5,
+   1.65
+  ],
+  [
+   5.8,
+   -0.1,
+   4.38
+  ],
+  18
+ ],
+ "cropXYWH": [
+  252,
+  86,
+  267,
+  257
+ ],
+ "initial": {
+  "city.json": "8d6a10fb0162b9afd2a72fd25f93f5694a996c71ff4c876d88ed65a8a3cc9bf2",
+  "city0.bin": "c519c98a32577ceb32cc4917cd389cd86da9fd1bf8c5dc6c7ec5aa00267ce222",
+  "city1.bin": "412964b53fba9af96de8bf3a465bb7cf24472ba7ab97a8fe76b08633c7e91679",
+  "image": "6a6e6939d7d7509a8a6211b3d63d616882df9c453d0c63ade2d2d428e407f61c",
+  "gable": {
+   "uses": 1,
+   "collisionTriangles": 468,
+   "nearTriangles": 8166,
+   "nearShapes": 8,
+   "midTriangles": 1464,
+   "midShapes": 8,
+   "placedNear": 8166,
+   "placedShapes": 8,
+   "maxCollisionErrorUnits": 1.31e-05
+  },
+  "assembly": {
+   "placed": 81,
+   "uniqueMeshBytes": 10944634,
+   "collisionTriangles": 10800,
+   "nearTriangles": 536133,
+   "nearShapes": 614,
+   "midTriangles": 66816,
+   "midShapes": 574
+  }
+ },
+ "flat": {
+  "city.json": "4a0015d700c56931f4f07915aade261264621ee6e86e3984f89c132c6d52b63a",
+  "city0.bin": "c519c98a32577ceb32cc4917cd389cd86da9fd1bf8c5dc6c7ec5aa00267ce222",
+  "city1.bin": "e3afaa7110b159309728c62800990d2d931103b3ad86d05050ee12c4ae5e5b9f",
+  "image": "5d9371d9b228f14ce19bdcbe0b8f0ea1148f6499294c4a1435940fa19b3fd16f",
+  "gable": {
+   "uses": 1,
+   "collisionTriangles": 468,
+   "nearTriangles": 8166,
+   "nearShapes": 8,
+   "midTriangles": 1474,
+   "midShapes": 8,
+   "placedNear": 8166,
+   "placedShapes": 8,
+   "maxCollisionErrorUnits": 1.31e-05
+  },
+  "assembly": {
+   "placed": 81,
+   "uniqueMeshBytes": 10945254,
+   "collisionTriangles": 10800,
+   "nearTriangles": 536133,
+   "nearShapes": 614,
+   "midTriangles": 66826,
+   "midShapes": 574
+  }
+ },
+ "return": {
+  "city.json": "450dbaf277cc0035c014a0d8bc06a5c3b3bfb7a68c6f52fde3dc6e2ad256a361",
+  "city0.bin": "c519c98a32577ceb32cc4917cd389cd86da9fd1bf8c5dc6c7ec5aa00267ce222",
+  "city1.bin": "71cb822e85dfeccf7646a38b3bf8765c6f1270252e741b020386b74d8adff8fc",
+  "image": "951dc4bcd3fa73b4dcf11e153fec3bf6c0650523a9d904c850030bfca33431f4",
+  "gable": {
+   "uses": 1,
+   "collisionTriangles": 468,
+   "nearTriangles": 8166,
+   "nearShapes": 8,
+   "midTriangles": 1494,
+   "midShapes": 8,
+   "placedNear": 8166,
+   "placedShapes": 8,
+   "maxCollisionErrorUnits": 1.31e-05
+  },
+  "assembly": {
+   "placed": 81,
+   "uniqueMeshBytes": 10946494,
+   "collisionTriangles": 10800,
+   "nearTriangles": 536133,
+   "nearShapes": 614,
+   "midTriangles": 66846,
+   "midShapes": 574
+  }
+ }
+}

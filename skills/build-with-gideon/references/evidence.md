@@ -27,6 +27,14 @@ python src/study_prompt.py --space --check weigh.txt
 
 Keep the approved view, camera and specific features beside the current work. Generate a fresh subject study on each substantive loop, with approved references provided to the generator. Show it inline beside the corresponding build images. Hold the silhouette, ordinary roof grain, sightlines, materials and value range. Document a correction where an image conflicts with geography, room dimensions, an access route or the game's records. Compare all twelve cells individually with corresponding grey and textured geometry. Preserve a failure view and its repaired counterpart. Label studies, measured drawings, offline renders and game captures distinctly. A new study can guide a repair without replacing the approved target.
 
+### Keep the close-ups reproducible
+
+A full image and twelve written observations are only the index. Save one explicit feature assignment per study cell. For a feature crossing a boundary inspect both tiles together. Include the native crop in each review. Use a reverse or low camera to inspect details hidden in the overall image. Keep that original image to judge enclosure. Mark a genuinely absent feature at its expected location. Use unavailable when there is no usable view.
+
+Run the correspondence command below twice in fresh directories. Keep the same study, crop and camera for the grey and finished passes. Verify the underlying mesh, placement digest, pose, projection and dimensions before comparing. Open every enlarged pair. Then force the mid model at the identical lens. Look for disappearing bars, silhouettes, insets, shadow gaps and lost signs. Check the actual switch distance before accepting the trade. Zooming cannot recover missing pixels. Render closer when needed.
+
+Keep a single original per digest. Preserve the full verified review locally. When publishing a compact work-in-progress report, include source hashes, camera metadata, assignments, pixel rectangles, defects and a command to reconstruct and verify both sets. Link enlarged examples. Keep every required review artifact for grading. A matched crop records where to look. It earns no points by itself.
+
 ## Recover one physical place
 
 1. Split compass panels before subdividing. Exclude borders, captions, scale controls and overlays from measurements. Determine whether each name indicates the observer’s position or the direction of gaze. Test both hypotheses against landmarks, winding, stable neighbours, axial routes, slopes and water.
@@ -75,6 +83,30 @@ Use left, top, width and height as fractions of each oriented camera from top le
 ~~~sh
 python src/correspondence.py study.png matches.json Review/Compare01
 python src/correspondence.py --verify Review/Compare01
+~~~
+
+Image paths in the assignment resolve from the command's working directory. For example, with study.jpg and matches.json beside the images, run from that image folder. Set TOOL to the absolute path of the bundled scripts/correspondence.py first. For each camera.jpg supply the same pose in camera-grey.jpg. For a different naming convention map the exact filenames explicitly.
+
+~~~sh
+python - <<'PYTHON'
+from pathlib import Path
+import json
+rows = json.loads(Path('matches.json').read_text())
+for item in rows.values():
+    if item.get('unavailable'):
+        continue
+    path = Path(item['image'])
+    grey = path.with_name(path.stem+'-grey'+path.suffix)
+    if not grey.is_file():
+        raise FileNotFoundError(grey)
+    item['image'] = str(grey)
+with Path('matches-grey.json').open('x') as out:
+    json.dump(rows, out, indent=2)
+PYTHON
+python "$TOOL" study.jpg matches.json Finished
+python "$TOOL" study.jpg matches-grey.json Grey
+python "$TOOL" --verify Finished
+python "$TOOL" --verify Grey
 ~~~
 
 Inspect pair.jpg, contact.jpg, each row in rows and all twelve enlarged pairs in grid. Read native tiles in reference and actual. Keep report.md, manifest.json, sources and files.sha256. The bundled grid-pairs.sh offers a quick alignment check. Use feature correspondence for judgement. Feed each discrepancy to the responsible generator, assembly or placement. Rerender matched lenses and compare before and after, including the adjacent return. Capture a second use and a held-back view before recording the review.

@@ -146,10 +146,20 @@ def _light(f,c):
         x=i*w/4
         z=h*(1-abs(i)/4)+.031
         f.box('oak',x,y-.065,(z+.067)/2,.091,.106,z-.06,.008)
-    if not f.lod:
-        for j in range(1,6):
-            z=.128+(h-.128)*j/6
-            f.box('bronze',0,y-.086,z,2*w*(1-j/6)+.059,.081,.048,.006)
+    for j in range(1,6):
+        z=.128+(h-.128)*j/6
+        width=2*w*(1-j/6)+.059
+        if f.lod:
+            # Keep the bronze across the amber at the distance switch.
+            # Return both edges to the glass so the shadow stays attached.
+            x=width/2
+            v,back=y-.1265,y-.038
+            f.face('bronze',[(-x,v,z-.024),(x,v,z-.024),(x,v,z+.024),(-x,v,z+.024)])
+            for sign in (-1,1):
+                top=z+sign*.024
+                f.face('bronze',[(-x,v,top),(x,v,top),(x,back,top),(-x,back,top)][::sign])
+        else:
+            f.box('bronze',0,y-.086,z,width,.081,.048,.006)
 
 
 def dress(lib,put,b):

@@ -6,6 +6,8 @@
 
 This full-scale test street is part of the first stage, checking physical pieces and finishes. See [the comparison](research/Physical/merchant/return/) for the gap between the built street and the design, and what needs to change to fit the shore.
 
+[Zoom comparisons and Skyrim mesh checks](research/Physical/merchant/return/DETAIL.md)
+
 | Area | Start here |
 | --- | --- |
 | Art direction | [Approved views](CONCEPT.md) · [Cultural evidence](evidence.md) |
