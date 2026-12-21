@@ -77,3 +77,5 @@ python "$market/fitted_readback.py" > work/Review/packed.json
 ## Next experiment
 
 Build the three stepped shop backs with actual eaves, foundation walls and a continuous supported landing. Test a recessed upper floor at Vicecanons against the line to (−66, −52, 31) before changing the palace height. Retain the stair view, all nine affected uses, the demonstration space, saltrice routes, fort road and south approach. Require no accidental slivers or overlap, three usable doorways and connected walking routes on both meshes at grade. Check a fresh study against grey and finished daylight views from the entrance and above. Repeat the light test with the joined street and adjoining fittings.
+
+**Follow-up.** [Joined shops, lower steps and Skyrim readback](../landing/) provide the built counterpart, complete comparison and further sightline experiments.

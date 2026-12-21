@@ -6,7 +6,7 @@ Start with [market](market/) for the revised design. The older city driver and i
 
 | Folder | Work | Entry points |
 | --- | --- | --- |
-| [market](market/) | Street samples, stair flights, joined shops and cistern | [Market section](market/market_sample.py), [ascent](market/market_climb.py), [merchant corner](market/merchant_corner.py) |
+| [market](market/) | Street samples, stair flights, joined shops and cistern | [Market section](market/market_sample.py), [ascent](market/market_climb.py), [merchant corner](market/merchant_corner.py), [stepped shops](market/landing_review.py), [setback](market/setback_fit.py) |
 | [site](site/) | Site driver, plot outlines, warehouse loads, access and quantities | [Driver](site/thorn_site.py), [envelopes](site/envelope.py), [stock count](site/stock_count.py) |
 | [construction](construction/) | Joint and roof contact, decks, shields, shutters and doors | [Joints](construction/joint_study.py), [master cut](construction/master_trial.py), [door inspection](construction/door_check.py) |
 | [finishes](finishes/) | Mud, materials, small markings, leaf masks and compressed surfaces | [Soil checks](finishes/soil_check.py), [material proof](finishes/material_proof.py) |

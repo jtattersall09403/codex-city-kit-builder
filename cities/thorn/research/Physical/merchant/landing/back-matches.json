@@ -1,0 +1,174 @@
+{
+ "A1": {
+  "feature": "Sky over the far return",
+  "image": "back.jpg",
+  "rect": [
+   0.2,
+   0,
+   0.25,
+   0.28
+  ],
+  "note": "Study cell is sky only. Actual unbuilt horizon and far arch edge are visible; no architectural quality credit.",
+  "defects": [
+   "Open site beyond sample."
+  ]
+ },
+ "B1": {
+  "feature": "Far parapet and return",
+  "image": "back.jpg",
+  "rect": [
+   0.27,
+   0.16,
+   0.28,
+   0.22
+  ],
+  "note": "Segmented cap blocks and continuous bedding survive near; individual joints simplify at mid.",
+  "defects": [
+   "Study has more irregular block surfaces."
+  ]
+ },
+ "C1": {
+  "feature": "Middle roof and party wall",
+  "image": "back.jpg",
+  "rect": [
+   0.44,
+   0.2,
+   0.29,
+   0.24
+  ],
+  "note": "Shared raised wall encloses small roof.",
+  "defects": [
+   "Study has irregular coping course."
+  ]
+ },
+ "D1": {
+  "feature": "Hall roof sweep and underside",
+  "image": "back.jpg",
+  "rect": [
+   0.65,
+   0,
+   0.35,
+   0.38
+  ],
+  "note": "Rear hall gable and crossed ridge visible.",
+  "defects": [
+   "Mid rear gable changes from board texture and relief to ochre. Preserve timber face at both cuts.",
+   "No rear context behind hall."
+  ]
+ },
+ "A2": {
+  "feature": "Far wall and terrain",
+  "image": "back.jpg",
+  "rect": [
+   0.05,
+   0.29,
+   0.32,
+   0.31
+  ],
+  "note": "Visible outer end, exposed ground edge.",
+  "defects": [
+   "No continuous surrounding terrain."
+  ],
+  "missing": true
+ },
+ "B2": {
+  "feature": "Far recessed windows",
+  "image": "back.jpg",
+  "rect": [
+   0.3,
+   0.24,
+   0.24,
+   0.39
+  ],
+  "note": "Bonded corner stones and deep rebate are now present.",
+  "defects": [
+   "Window frame relief is simplified and too uniform."
+  ]
+ },
+ "C2": {
+  "feature": "Roof joint and middle return",
+  "image": "back.jpg",
+  "rect": [
+   0.43,
+   0.29,
+   0.33,
+   0.32
+  ],
+  "note": "New pierced drainage throat notch in the cornice, and cap joints.",
+  "defects": [
+   "Study has heavier outlet surround and streaked plaster beneath it. Actual water discharge and wall stains remain unverified."
+  ]
+ },
+ "D2": {
+  "feature": "Near parapet and upper wall",
+  "image": "back.jpg",
+  "rect": [
+   0.65,
+   0.31,
+   0.35,
+   0.36
+  ],
+  "note": "Near flat cap and raised profile.",
+  "defects": [
+   "Study has broken-up blocks and stronger reveal shadows."
+  ]
+ },
+ "A3": {
+  "feature": "Ground meeting the far footing",
+  "image": "back.jpg",
+  "rect": [
+   0.14,
+   0.48,
+   0.36,
+   0.34
+  ],
+  "note": "Foundation follows stepped depth.",
+  "defects": [
+   "Sample ground ends; contact with site needs building."
+  ],
+  "missing": true
+ },
+ "B3": {
+  "feature": "Middle plinth",
+  "image": "back.jpg",
+  "rect": [
+   0.36,
+   0.46,
+   0.28,
+   0.37
+  ],
+  "note": "Masonry base below stained ochre upper face.",
+  "defects": [
+   "Foundation horizontal courses disappear into vertical grey stripes in forced mid.",
+   "No finished soil contact."
+  ]
+ },
+ "C3": {
+  "feature": "Rear window and terminal masonry",
+  "image": "back.jpg",
+  "rect": [
+   0.54,
+   0.5,
+   0.27,
+   0.4
+  ],
+  "note": "New staggered ashlar returns, short sill and recessed opening.",
+  "defects": [
+   "Reference has larger varied stones, cracks and local moisture streaks."
+  ]
+ },
+ "D3": {
+  "feature": "Near plinth, corner and window",
+  "image": "back.jpg",
+  "rect": [
+   0.62,
+   0.45,
+   0.3,
+   0.5
+  ],
+  "note": "Bonded corners and rear stepped plinth visible.",
+  "defects": [
+   "Soil grade, lower lane, moss and damp runoff need authored connections."
+  ]
+ }
+}

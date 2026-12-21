@@ -65,10 +65,10 @@ def fixtures(folder,dest):
     return pairs(folder,dest,frames)
 
 
-def pairs(folder,dest,frames):
-    original = folder/'matches.json'
+def pairs(folder,dest,frames,*,study='study.jpg',assignments='matches.json'):
+    original = folder/assignments
     items = correspondence.parse(original.read_bytes())
-    output = dict(study=sha(folder/'study.jpg'), assignments=sha(original),
+    output = dict(study=sha(folder/study), assignments=sha(original),
                   frames={k:v['image'] for k,v in frames.items()}, cells={})
     for variant in ('finish','grey'):
         for item in items.values():
@@ -82,7 +82,7 @@ def pairs(folder,dest,frames):
                 item['image'] = filename
         mapping = dest/(variant+'.json')
         mapping.write_text(json.dumps(items,indent=1))
-        correspondence.run(folder/'study.jpg',mapping,dest/variant)
+        correspondence.run(folder/study,mapping,dest/variant)
         review = correspondence.verify(dest/variant)
         for k,v in review['cells'].items():
             entry = dict(status=v['status'],studyBox=v['studyBox'],actualBox=v.get('actualBox'))

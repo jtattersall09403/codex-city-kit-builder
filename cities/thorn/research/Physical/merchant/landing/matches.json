@@ -1,0 +1,173 @@
+{
+ "A1": {
+  "feature": "Vault and left eave",
+  "image": "street.jpg",
+  "rect": [
+   0,
+   0,
+   0.28,
+   0.4
+  ],
+  "note": "Actual arch frames swept tile eaves.",
+  "defects": [
+   "Reference has more irregular stone and roof staining."
+  ]
+ },
+ "B1": {
+  "feature": "Amber crossed gable",
+  "image": "street.jpg",
+  "rect": [
+   0.21,
+   0.1,
+   0.31,
+   0.38
+  ],
+  "note": "Roof sweep, crossed ridge and amber lattice match.",
+  "defects": [
+   "Mid cut loses gable vertical lining and tile relief."
+  ]
+ },
+ "C1": {
+  "feature": "Distant palace and climb",
+  "image": "street.jpg",
+  "rect": [
+   0.46,
+   0.02,
+   0.36,
+   0.39
+  ],
+  "note": "Sample stops before upper district.",
+  "defects": [
+   "Palace is absent."
+  ],
+  "missing": true
+ },
+ "D1": {
+  "feature": "Blue and gold shrine precinct",
+  "image": "street.jpg",
+  "rect": [
+   0.76,
+   0.01,
+   0.24,
+   0.36
+  ],
+  "note": "Open sky beyond the merchants.",
+  "defects": [
+   "Shrine skyline absent."
+  ],
+  "missing": true
+ },
+ "A2": {
+  "feature": "Left lamp and shuttered shop",
+  "image": "street.jpg",
+  "rect": [
+   0,
+   0.38,
+   0.248,
+   0.3
+  ],
+  "note": "Actual bracket and shade retain near silhouette.",
+  "defects": [
+   "Reference has chain, ornamental bracket, window reflectance and more visible hardware."
+  ]
+ },
+ "B2": {
+  "feature": "Hall porch, door and shutters",
+  "image": "street.jpg",
+  "rect": [
+   0.18,
+   0.38,
+   0.37,
+   0.31
+  ],
+  "note": "Joined porch and support piers establish an entrance rhythm.",
+  "defects": [
+   "Doors and braces have simplified thickness and wear."
+  ]
+ },
+ "C2": {
+  "feature": "Stair vista through arcade",
+  "image": "street.jpg",
+  "rect": [
+   0.56,
+   0.4,
+   0.26,
+   0.26
+  ],
+  "note": "Arch, lower stair and lantern present.",
+  "defects": [
+   "No connected upper terrace; open sky behind."
+  ]
+ },
+ "D2": {
+  "feature": "Joined east shop junction",
+  "image": "street.jpg",
+  "rect": [
+   0.74,
+   0.32,
+   0.26,
+   0.3
+  ],
+  "note": "Screen masonry and three triangular details close the corner.",
+  "defects": [
+   "Shop awnings and lights lack the study\u2019s rich small features.",
+   "The actual lower approach stair is outside this camera."
+  ]
+ },
+ "A3": {
+  "feature": "Curved rill",
+  "image": "street.jpg",
+  "rect": [
+   0,
+   0.65,
+   0.28,
+   0.24
+  ],
+  "note": "Meandering drainage course defines approach.",
+  "defects": [
+   "Water surface and damp edge less apparent."
+  ]
+ },
+ "B3": {
+  "feature": "Weathered paving",
+  "image": "street.jpg",
+  "rect": [
+   0.25,
+   0.68,
+   0.32,
+   0.32
+  ],
+  "note": "Continuous patched stone field.",
+  "defects": [
+   "Reference has much stronger depth, size variation and wet joints."
+  ]
+ },
+ "C3": {
+  "feature": "Carved seat and cistern",
+  "image": "street.jpg",
+  "rect": [
+   0.54,
+   0.53,
+   0.4,
+   0.24
+  ],
+  "note": "Recognisable low seat, spout, inlaid diamonds and curb.",
+  "defects": [
+   "Jade spouts, water, moss, planted surround require more detail."
+  ]
+ },
+ "D3": {
+  "feature": "Steps and retaining plinth",
+  "image": "foot.jpg",
+  "rect": [
+   0.21,
+   0.56,
+   0.58,
+   0.44
+  ],
+  "note": "Actual stair connecting the 1.615 m lower grade; the staged street view hides it around the turn.",
+  "defects": [
+   "Stair lands on the lower side of the row outside the street frame. Design must show the usable route."
+  ]
+ }
+}

@@ -1,0 +1,222 @@
+{
+ "study": "cf1102373d0c0da76a1cfd94dcb57e091d2f80f751ce0103e5eaf0d28db26f96",
+ "assignments": "d6d0a488bf836e6756ff801523a3a89ada7051b46129e2bb64361c65fd3ee9bb",
+ "frames": {
+  "street-grey.jpg": "8828c09be0a81bf99fefa116b47a1a8beef19740817f2899f57d2466d3d8b2c9",
+  "street.jpg": "c7ed6160781222efe6e8a73ecae82be78471c56adbc1f717747fb23016bc4da1",
+  "street-mid.jpg": "6c021de7c78620cfcb08b679ffa4fecd6ba9aedbe1f36b2660263c05806f30ca",
+  "foot-grey.jpg": "aba32adf5e5eed003dfb6a773fd39a55b39e6644a9876d04a92b99d847229182",
+  "foot.jpg": "b845b1b61e91c91d22e5840be47f87587436b06fc7ba1c8d97dc998a6c4b911d",
+  "back-grey.jpg": "0a3892b15b6e9722ec0931c6e3a3f5ce4ae34ac17b8b6c417b81372464211b27",
+  "back.jpg": "e210633d72d53a52f188e7b3161c4b28f6876c018c1372046b2d01aeaa0d7dfc",
+  "back-mid.jpg": "c2eb33dce080783afbb317ea69824865f635faa05ac4bba709c3629c5559c3c9",
+  "apron-grey.jpg": "dea42c124da729d14ff6bfd0013e1010938f038b31dd79169d5890caaf75d571",
+  "apron.jpg": "914a103b398e04c5e05f846e859552a027d65b0fbca122925d3d756816cce5da"
+ },
+ "cells": {
+  "A1": {
+   "status": "matched",
+   "studyBox": [
+    0,
+    0,
+    362,
+    362
+   ],
+   "actualBox": [
+    0,
+    0,
+    314,
+    336
+   ],
+   "finish": "street.jpg",
+   "grey": "street-grey.jpg"
+  },
+  "B1": {
+   "status": "matched",
+   "studyBox": [
+    362,
+    0,
+    724,
+    362
+   ],
+   "actualBox": [
+    235,
+    84,
+    583,
+    404
+   ],
+   "finish": "street.jpg",
+   "grey": "street-grey.jpg"
+  },
+  "C1": {
+   "status": "missing",
+   "studyBox": [
+    724,
+    0,
+    1086,
+    362
+   ],
+   "actualBox": [
+    515,
+    16,
+    919,
+    345
+   ],
+   "finish": "street.jpg",
+   "grey": "street-grey.jpg"
+  },
+  "D1": {
+   "status": "missing",
+   "studyBox": [
+    1086,
+    0,
+    1448,
+    362
+   ],
+   "actualBox": [
+    851,
+    8,
+    1120,
+    311
+   ],
+   "finish": "street.jpg",
+   "grey": "street-grey.jpg"
+  },
+  "A2": {
+   "status": "matched",
+   "studyBox": [
+    0,
+    362,
+    362,
+    724
+   ],
+   "actualBox": [
+    0,
+    319,
+    278,
+    572
+   ],
+   "finish": "street.jpg",
+   "grey": "street-grey.jpg"
+  },
+  "B2": {
+   "status": "matched",
+   "studyBox": [
+    362,
+    362,
+    724,
+    724
+   ],
+   "actualBox": [
+    201,
+    319,
+    616,
+    580
+   ],
+   "finish": "street.jpg",
+   "grey": "street-grey.jpg"
+  },
+  "C2": {
+   "status": "matched",
+   "studyBox": [
+    724,
+    362,
+    1086,
+    724
+   ],
+   "actualBox": [
+    627,
+    336,
+    919,
+    555
+   ],
+   "finish": "street.jpg",
+   "grey": "street-grey.jpg"
+  },
+  "D2": {
+   "status": "matched",
+   "studyBox": [
+    1086,
+    362,
+    1448,
+    724
+   ],
+   "actualBox": [
+    828,
+    268,
+    1120,
+    521
+   ],
+   "finish": "street.jpg",
+   "grey": "street-grey.jpg"
+  },
+  "A3": {
+   "status": "matched",
+   "studyBox": [
+    0,
+    724,
+    362,
+    1086
+   ],
+   "actualBox": [
+    0,
+    546,
+    314,
+    748
+   ],
+   "finish": "street.jpg",
+   "grey": "street-grey.jpg"
+  },
+  "B3": {
+   "status": "matched",
+   "studyBox": [
+    362,
+    724,
+    724,
+    1086
+   ],
+   "actualBox": [
+    280,
+    571,
+    639,
+    840
+   ],
+   "finish": "street.jpg",
+   "grey": "street-grey.jpg"
+  },
+  "C3": {
+   "status": "matched",
+   "studyBox": [
+    724,
+    724,
+    1086,
+    1086
+   ],
+   "actualBox": [
+    604,
+    445,
+    1053,
+    647
+   ],
+   "finish": "street.jpg",
+   "grey": "street-grey.jpg"
+  },
+  "D3": {
+   "status": "matched",
+   "studyBox": [
+    1086,
+    724,
+    1448,
+    1086
+   ],
+   "actualBox": [
+    235,
+    470,
+    885,
+    840
+   ],
+   "finish": "foot.jpg",
+   "grey": "foot-grey.jpg"
+  }
+ }
+}

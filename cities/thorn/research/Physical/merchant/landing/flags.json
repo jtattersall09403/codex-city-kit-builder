@@ -1,0 +1,458 @@
+{
+ "scope": "Opt-in market Runoff paving material partition. Actual physical atlas, isolated court coupon. No assembled street re-review or grade.",
+ "inputStudy": "study.jpg",
+ "view": [
+  [
+   0.85,
+   -18.5,
+   1.65
+  ],
+  [
+   3.5,
+   -15.0,
+   0.05
+  ],
+  35.0
+ ],
+ "source": {
+  "kits/thornmarsh/market_flags.py": "c21bb4b43660a08a18925d3aad9632d129a2e32739afb9541cffb4b88f8aaff7",
+  "kits/thornmarsh/cistern_court.py": "7a0430ae4bc30b57d8ef3e8c0bf286730138b227ceaacf3447563d2e97109350",
+  "tests/test_market_flags.py": "fda2efb19ab3cfca46397d470ae27585a49b1859f119cfb01f8508c7cbf73572"
+ },
+ "proof": {
+  "0": {
+   "baseTriangles": 16935,
+   "repairTriangles": 17361,
+   "extraTriangles": 426,
+   "baseArea_m2": 921.9378622136475,
+   "changedMaterialsArea_m2": {
+    "flags": 804.7291632348829,
+    "wash": 101.63671897223038,
+    "setts": 9.265966991242948,
+    "wet": 6.306013015291248
+   },
+   "missingArea_m2": 0.0,
+   "overlappingArea_m2": 1.1368683772161603e-13,
+   "packedMissing_m2": 1.8006567010786512e-06,
+   "packedOverlap_m2": 1.8225568965135608e-07,
+   "rays": 54179,
+   "maxDelta_m": 5.960464477539063e-08,
+   "maxCollisionDelta_m": 0.005511820316314697,
+   "hulls": 1,
+   "sockets": [
+    [
+     "rill-head",
+     12.0,
+     0.0,
+     -0.032,
+     3.141592653589793
+    ],
+    [
+     "rill-outlet",
+     -6.0,
+     -20.0,
+     -0.066,
+     0.0
+    ]
+   ]
+  },
+  "1": {
+   "baseTriangles": 2090,
+   "repairTriangles": 2516,
+   "extraTriangles": 426,
+   "baseArea_m2": 921.9616080707422,
+   "changedMaterialsArea_m2": {
+    "flags": 804.7512623551994,
+    "wash": 101.63968584924037,
+    "setts": 9.266470771335378,
+    "wet": 6.30418909496711
+   },
+   "missingArea_m2": 0.0,
+   "overlappingArea_m2": 3.410605131648481e-13,
+   "packedMissing_m2": 1.9685561376547867e-06,
+   "packedOverlap_m2": 1.8225546227768064e-07,
+   "rays": 54180,
+   "maxDelta_m": 5.960464477539063e-08,
+   "maxCollisionDelta_m": 5.960464477539063e-08,
+   "hulls": 1,
+   "sockets": [
+    [
+     "rill-head",
+     12.0,
+     0.0,
+     -0.032,
+     3.141592653589793
+    ],
+    [
+     "rill-outlet",
+     -6.0,
+     -20.0,
+     -0.066,
+     0.0
+    ]
+   ]
+  }
+ },
+ "renderLimit": "Ordinary daylight diffuse shading and normal maps from thorn_lens; no specular or water reflections. Wetness and relief map assignment are actual, but SSE visual and runtime checks outstanding.",
+ "Original": {
+  "counts": [
+   16935,
+   2090
+  ],
+  "views": [
+   {
+    "triangles": 16935,
+    "placed": 1,
+    "culled": 0,
+    "atlas": "4a09020e7eb292a4924e3ba8e271373f7acaec162c1f6332c5933eeb2d309fce",
+    "mesh": "747ab21d448d7280648335584ddefe4645c29d49e18656728ee4ced484e9d470",
+    "soil": {
+     "force": null,
+     "profiles": {
+      "paving": 1
+     },
+     "sha256": "89ad7724ecbadc117fda478d6728692276e612f0a76dd2a0969c8c4a5f718b9a"
+    },
+    "view": [
+     [
+      0.85,
+      -18.5,
+      1.65
+     ],
+     [
+      3.5,
+      -15.0,
+      0.05
+     ],
+     35.0
+    ],
+    "width": 640,
+    "height": 480,
+    "level": 0,
+    "grey": false,
+    "covered": 266071,
+    "reverse": 0,
+    "materials": {
+     "flags": {
+      "pixels": 264226,
+      "colour": "d9c0ee2e50a058c760a0b655c0a35935574b108c5ea555fed522c1c05de85b2c",
+      "normal": "bf438422ba7cba8931f4966d75666707da1cc2d1c3879f65bdd9883beb287d1f"
+     },
+     "setts": {
+      "pixels": 443,
+      "colour": "dbc672b717544c38db8b668b8f218de151115ff6494938d16c8833bec13c488b",
+      "normal": "a1a308015926f9ebae1f5d81a82883cf43e27315d26cc1e8bb7a423d02c3254e"
+     },
+     "patina": {
+      "pixels": 434,
+      "colour": "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+      "normal": "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+     },
+     "basalt": {
+      "pixels": 198,
+      "colour": "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+      "normal": "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+     },
+     "wet": {
+      "pixels": 12,
+      "colour": "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+      "normal": "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+     },
+     "earth": {
+      "pixels": 307,
+      "colour": "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+      "normal": "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+     },
+     "oldstone": {
+      "pixels": 262,
+      "colour": "e98146c70a0d7ec811c69e07e8b19f1f056da4411fe39962bad215fb5a9126d3",
+      "normal": "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+     },
+     "freestone": {
+      "pixels": 189,
+      "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+      "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+     }
+    },
+    "missing": [],
+    "opaque": true,
+    "ambientSamples": 3,
+    "frustumPaddingMetres": 26.0,
+    "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+    "sunDirection": [
+     0.32121893763542175,
+     -0.6094923615455627,
+     0.7248017191886902
+    ]
+   },
+   {
+    "triangles": 2090,
+    "placed": 1,
+    "culled": 0,
+    "atlas": "4a09020e7eb292a4924e3ba8e271373f7acaec162c1f6332c5933eeb2d309fce",
+    "mesh": "32f65794845879afdf7365d06b0fad14f7c31295c3baf41a704c845753afc0c6",
+    "soil": {
+     "force": null,
+     "profiles": {
+      "paving": 1
+     },
+     "sha256": "89ad7724ecbadc117fda478d6728692276e612f0a76dd2a0969c8c4a5f718b9a"
+    },
+    "view": [
+     [
+      0.85,
+      -18.5,
+      1.65
+     ],
+     [
+      3.5,
+      -15.0,
+      0.05
+     ],
+     35.0
+    ],
+    "width": 640,
+    "height": 480,
+    "level": 1,
+    "grey": false,
+    "covered": 266058,
+    "reverse": 0,
+    "materials": {
+     "flags": {
+      "pixels": 264247,
+      "colour": "d9c0ee2e50a058c760a0b655c0a35935574b108c5ea555fed522c1c05de85b2c",
+      "normal": "bf438422ba7cba8931f4966d75666707da1cc2d1c3879f65bdd9883beb287d1f"
+     },
+     "setts": {
+      "pixels": 800,
+      "colour": "dbc672b717544c38db8b668b8f218de151115ff6494938d16c8833bec13c488b",
+      "normal": "a1a308015926f9ebae1f5d81a82883cf43e27315d26cc1e8bb7a423d02c3254e"
+     },
+     "patina": {
+      "pixels": 614,
+      "colour": "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+      "normal": "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+     },
+     "basalt": {
+      "pixels": 319,
+      "colour": "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+      "normal": "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+     },
+     "wet": {
+      "pixels": 78,
+      "colour": "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+      "normal": "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+     }
+    },
+    "missing": [],
+    "opaque": true,
+    "ambientSamples": 3,
+    "frustumPaddingMetres": 26.0,
+    "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+    "sunDirection": [
+     0.32121893763542175,
+     -0.6094923615455627,
+     0.7248017191886902
+    ]
+   }
+  ]
+ },
+ "Repaired": {
+  "counts": [
+   17361,
+   2516
+  ],
+  "views": [
+   {
+    "triangles": 17361,
+    "placed": 1,
+    "culled": 0,
+    "atlas": "37f04f43b80c3b69df8dcf555dfdf5ab53816ebda5e37614cd720aeecd852c35",
+    "mesh": "e74eea403df1004440aa0c0449605610cc42d45ef32e2152241df6670aa9763d",
+    "soil": {
+     "force": null,
+     "profiles": {
+      "paving": 1
+     },
+     "sha256": "89ad7724ecbadc117fda478d6728692276e612f0a76dd2a0969c8c4a5f718b9a"
+    },
+    "view": [
+     [
+      0.85,
+      -18.5,
+      1.65
+     ],
+     [
+      3.5,
+      -15.0,
+      0.05
+     ],
+     35.0
+    ],
+    "width": 640,
+    "height": 480,
+    "level": 0,
+    "grey": false,
+    "covered": 266071,
+    "reverse": 0,
+    "materials": {
+     "setts": {
+      "pixels": 717,
+      "colour": "dbc672b717544c38db8b668b8f218de151115ff6494938d16c8833bec13c488b",
+      "normal": "a1a308015926f9ebae1f5d81a82883cf43e27315d26cc1e8bb7a423d02c3254e"
+     },
+     "patina": {
+      "pixels": 434,
+      "colour": "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+      "normal": "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+     },
+     "basalt": {
+      "pixels": 198,
+      "colour": "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+      "normal": "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+     },
+     "wet": {
+      "pixels": 1922,
+      "colour": "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+      "normal": "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+     },
+     "earth": {
+      "pixels": 307,
+      "colour": "aa81efd75c93235850795d6ee374f4cb5b290feb5dc74fa5b6e2b98e21fdcf86",
+      "normal": "f6f4c9aef2cbcdb33e71cfe924a113c199589fedd08ff8a84adbc8b4f160ff13"
+     },
+     "wash": {
+      "pixels": 119386,
+      "colour": "3e5c1c9e8e9e8a9b80a8ff688e4a77453d66dacf223fef74cf5ce8c665734c94",
+      "normal": "69db7bc77f39abf0582bf1960524c22025c9333680f65b75d3c2a12417268dcc"
+     },
+     "flags": {
+      "pixels": 142656,
+      "colour": "d9c0ee2e50a058c760a0b655c0a35935574b108c5ea555fed522c1c05de85b2c",
+      "normal": "bf438422ba7cba8931f4966d75666707da1cc2d1c3879f65bdd9883beb287d1f"
+     },
+     "oldstone": {
+      "pixels": 262,
+      "colour": "e98146c70a0d7ec811c69e07e8b19f1f056da4411fe39962bad215fb5a9126d3",
+      "normal": "c6ed607fb2155c2f33015e9b7b4eda14fe8df1248e251741bda5ee524ca7ea69"
+     },
+     "freestone": {
+      "pixels": 189,
+      "colour": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+      "normal": "a047737c698bc89e64941b5174947dc4276b929587f562a868118511426996e4"
+     }
+    },
+    "missing": [],
+    "opaque": true,
+    "ambientSamples": 3,
+    "frustumPaddingMetres": 26.0,
+    "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+    "sunDirection": [
+     0.32121893763542175,
+     -0.6094923615455627,
+     0.7248017191886902
+    ]
+   },
+   {
+    "triangles": 2516,
+    "placed": 1,
+    "culled": 0,
+    "atlas": "37f04f43b80c3b69df8dcf555dfdf5ab53816ebda5e37614cd720aeecd852c35",
+    "mesh": "ae4e31ac97057bc18ca688e8a77ee4961b4f3551962066d8706c87d6c88f9b6b",
+    "soil": {
+     "force": null,
+     "profiles": {
+      "paving": 1
+     },
+     "sha256": "89ad7724ecbadc117fda478d6728692276e612f0a76dd2a0969c8c4a5f718b9a"
+    },
+    "view": [
+     [
+      0.85,
+      -18.5,
+      1.65
+     ],
+     [
+      3.5,
+      -15.0,
+      0.05
+     ],
+     35.0
+    ],
+    "width": 640,
+    "height": 480,
+    "level": 1,
+    "grey": false,
+    "covered": 266058,
+    "reverse": 0,
+    "materials": {
+     "setts": {
+      "pixels": 1074,
+      "colour": "dbc672b717544c38db8b668b8f218de151115ff6494938d16c8833bec13c488b",
+      "normal": "a1a308015926f9ebae1f5d81a82883cf43e27315d26cc1e8bb7a423d02c3254e"
+     },
+     "patina": {
+      "pixels": 614,
+      "colour": "ace308d1898b13bed7fe5861061b51ca2512926e60db9b10870494ec33795c79",
+      "normal": "9d625fd04c3727ad7a58927d3d4a93d76ed93bb10d9663252287ebda0bb26ac5"
+     },
+     "basalt": {
+      "pixels": 319,
+      "colour": "75dfdde7e5cb891db25be216ed47f28985d56df418be8dd56aac9e5bf461ff87",
+      "normal": "f9d16e6d05fef727748c998fd6c15c0ebe5abb19a56020e65f0b324637d8a260"
+     },
+     "wet": {
+      "pixels": 1988,
+      "colour": "70c618e2cebafe7ff0c9c7a7beae50c148933a89876955bccb681ca7e43650d6",
+      "normal": "1c0dc848434e189c6dc9eb5ccc80329b9319400dbedc4e97c41938e4d6672588"
+     },
+     "wash": {
+      "pixels": 119386,
+      "colour": "3e5c1c9e8e9e8a9b80a8ff688e4a77453d66dacf223fef74cf5ce8c665734c94",
+      "normal": "69db7bc77f39abf0582bf1960524c22025c9333680f65b75d3c2a12417268dcc"
+     },
+     "flags": {
+      "pixels": 142677,
+      "colour": "d9c0ee2e50a058c760a0b655c0a35935574b108c5ea555fed522c1c05de85b2c",
+      "normal": "bf438422ba7cba8931f4966d75666707da1cc2d1c3879f65bdd9883beb287d1f"
+     }
+    },
+    "missing": [],
+    "opaque": true,
+    "ambientSamples": 3,
+    "frustumPaddingMetres": 26.0,
+    "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+    "sunDirection": [
+     0.32121893763542175,
+     -0.6094923615455627,
+     0.7248017191886902
+    ]
+   }
+  ]
+ },
+ "comparison": {
+  "path": "flags.jpg",
+  "sha256": "e9199b1d77161a6a9d3f032d2bb5bebb73d03006aac280f04357b21f61898453"
+ },
+ "inspection": {
+  "reviewer": "landing/paving worker, 21 December 2026",
+  "opened": [
+   "study.jpg",
+   "street.jpg",
+   "flags.jpg (all four actual views)"
+  ],
+  "observed": [
+   "Existing foreground flags repeat a uniform dry bond in study correspondence cells A3/B3; reference uses much darker worn and wet bands.",
+   "Repaired coupon has visibly distinct worn slabs, moss-darkened joints, and inset material repairs. They persist in forced mid at the same lens.",
+   "The inset edges still cut some source flag joints abruptly. Wet films and actual moving water highlights remain visually unverified."
+  ],
+  "decision": "Keep the opt-in material trial, do not change current accepted construction or award a subject grade.",
+  "nextExperiment": "Add integrated repair edge joints or align cuts to existing bond; use material boundaries as actual cut marks. Apply to the composed street only after checking the new stair, cistern, arch and public-space geometry. Compare A3/B3 reference/actual at matching scales in grey and textured. Check actual native specularity, shape count impact, grade, collision and mid transition.",
+  "acceptance": [
+   "No uncovered or overlapping planar regions within float32 tolerances, unchanged support planes and rill sockets.",
+   "Visible inset confines read as repaving and wear. No abrupt severed stone joint without an authored cut.",
+   "Native specular and normal maps verified on export readback and runtime outstanding explicitly reported.",
+   "Use no new textures; one additional existing wash surface material is carried by the trial."
+  ]
+ }
+}

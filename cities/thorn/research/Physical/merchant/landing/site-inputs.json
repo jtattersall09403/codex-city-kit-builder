@@ -1,0 +1,15 @@
+{
+ "scope": "Current provisional district, relief and prior fit measurements used for this checkpoint. Recheck projected fit, displaced uses and ray targets after the owner-requested district replan.",
+ "sha256": {
+  "cities/thorn/blocks/district.json": "bbfd67d9eafb73da157b0632bdbfeef2c12e8adb0c2519d56be47338f5692dab",
+  "cities/thorn/blocks/district.py": "a02d541bf6391ee3182e8315225eee35b33b6158c3e7b1d612484b8fa0cc9b49",
+  "cities/thorn/fields/network.json": "94235d8fffce730d75d54200555d436f0461a43056215bf7de3207a2b611abfd",
+  "cities/thorn/terrain/revision/relief.py": "a65655f51adadaa501f5fd4e26968e8738855c0fb68ca1f43374aae43b57b8dc",
+  "cities/thorn/terrain/revision/trial-report.json": "2c07b8ff76f0b74ca81aa95d6c88642f73c892d31a2253443681c304e4dcd038",
+  "cities/thorn/concepts/overview.png": "bd4af5a04994cadda92fc991abfbcf04f7515ff9fadc53df4ace2af876db5f39",
+  "cities/thorn/concepts/merchants.png": "faa1ee843b5ae73678a33c3892201090002c7fdcca08d578dd5716867caecdf8",
+  "cities/thorn/concepts/day-market.png": "52b3847cc94d8633940b002b50977acb5d2ffcd52b88d72fa9cd3183465ed9b4",
+  "cities/thorn/research/Physical/merchant/lamps/east.json": "5f0bedc6b1492dd4c977c404af99520359c332a4717189deae9f280924327868",
+  "cities/thorn/research/Physical/merchant/return/fit.json": "a444313e4d2a321540b0c6462dfc875aab2c73073ba50988103ea23c50543e51"
+ }
+}

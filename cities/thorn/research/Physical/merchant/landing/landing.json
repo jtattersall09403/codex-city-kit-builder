@@ -1,0 +1,537 @@
+{
+ "scope": "Local physical coupon. Full projected landing bounds tested against actual district relief and protected reservations. The assembled sample contains only the three factors and shutter leaves; joins to the existing district remain separate.",
+ "measures": {
+  "depths": [
+   6.4,
+   5.6,
+   4.0
+  ],
+  "rise": 1.6148,
+  "apron": 2.1,
+  "half": 9.600000000000001,
+  "count": 10,
+  "run": 3.25,
+  "riseEach": 0.16148,
+  "pitch": 0.325,
+  "plinths": [
+   [
+    -9.600000000000001,
+    -2.1,
+    -3.200000000000001,
+    6.4
+   ],
+   [
+    -3.200000000000001,
+    -2.1,
+    3.1999999999999993,
+    5.6
+   ],
+   [
+    3.1999999999999993,
+    -2.1,
+    9.600000000000001,
+    4.0
+   ]
+  ],
+  "apronBounds": [
+   -9.600000000000001,
+   -2.1,
+   9.600000000000001,
+   0.0
+  ],
+  "stairBounds": [
+   -5.8,
+   -6.6499999999999995,
+   -3.8,
+   -2.1
+  ],
+  "stairClearWidth": 1.42,
+  "stairX": -4.8,
+  "floor": -1.6148,
+  "foot": 1.3,
+  "bottom": -1.9948000000000001
+ },
+ "mesh": {
+  "near": {
+   "triangles": 10574,
+   "treadRays": 552,
+   "maxFootError_m": 0.0028365873146057874,
+   "minXYZ": [
+    -9.602994918823242,
+    -6.652964115142822,
+    -1.998022198677063
+   ],
+   "maxXYZ": [
+    9.603514671325684,
+    6.404411315917969,
+    0.7307860255241394
+   ]
+  },
+  "mid": {
+   "triangles": 804,
+   "treadRays": 552,
+   "maxFootError_m": 0.002977516822814774,
+   "minXYZ": [
+    -9.602707862854004,
+    -6.649781703948975,
+    -1.9980188608169556
+   ],
+   "maxXYZ": [
+    9.602169036865234,
+    6.401371955871582,
+    0.730790376663208
+   ]
+  },
+  "collision": {
+   "triangles": 660,
+   "treadRays": 552,
+   "maxFootError_m": 4.2762756446990124e-08,
+   "minXYZ": [
+    -9.600000000000001,
+    -6.65,
+    -1.9948000000000001
+   ],
+   "maxXYZ": [
+    9.600000000000001,
+    6.4,
+    0.72752
+   ]
+  }
+ },
+ "site": {
+  "near": {
+   "footprint_m2": 151.65405590863236,
+   "bounds": [
+    -74.14540391003739,
+    -114.70356390803926,
+    -53.44910809323015,
+    -100.61851519457412
+   ],
+   "protectedGap_m": 0.10093037188217124,
+   "southEdgeGap_m": 0.29643609196074294,
+   "groundRange_m": [
+    2.3081042868399906,
+    3.0705392100169058
+   ],
+   "minimumFootingBurial_m": 0.2913262945914554,
+   "footTerrainError_m": 4.440892098500626e-16
+  },
+  "mid": {
+   "footprint_m2": 151.87079781838366,
+   "bounds": [
+    -74.14589899294087,
+    -114.7027909316016,
+    -53.44897544225564,
+    -100.61702829598072
+   ],
+   "protectedGap_m": 0.0991746188847884,
+   "southEdgeGap_m": 0.2972090683984021,
+   "groundRange_m": [
+    2.308201822274989,
+    3.070359540243089
+   ],
+   "minimumFootingBurial_m": 0.29142049216634636,
+   "footTerrainError_m": 4.440892098500626e-16
+  },
+  "collision": {
+   "footprint_m2": 151.82000000000005,
+   "bounds": [
+    -74.143267716697,
+    -114.7030015660867,
+    -53.449434553597555,
+    -100.61677973175142
+   ],
+   "protectedGap_m": 0.1018565925298276,
+   "southEdgeGap_m": 0.29699843391330205,
+   "groundRange_m": [
+    2.308102342369042,
+    3.0700964539892084
+   ],
+   "minimumFootingBurial_m": 0.28810234236904186,
+   "footTerrainError_m": 4.440892098500626e-16
+  }
+ },
+ "assembledTriangles": [
+  41087,
+  9036
+ ],
+ "recast": "2691aa4944d174c056b8a73ac390e3078ede04ce811444d4bea8ab979bc0b91c",
+ "collision": {
+  "doors": [
+   {
+    "x": -6.4,
+    "open": true,
+    "closed": true
+   },
+   {
+    "x": 0,
+    "open": true,
+    "closed": true
+   },
+   {
+    "x": 6.4,
+    "open": true,
+    "closed": true
+   }
+  ],
+  "ok": true,
+  "spans": 24665,
+  "issues": [],
+  "corridors": {
+   "stairs": {
+    "continuous": true,
+    "spans": 1323,
+    "worst": [
+     -4.8,
+     -5.133,
+     -1.507
+    ],
+    "offset": 0.1076
+   },
+   "fronts": {
+    "continuous": true,
+    "spans": 4697,
+    "worst": [
+     -3.915,
+     -0.75,
+     0.0
+    ],
+    "offset": 0.0325
+   }
+  },
+  "direct": {
+   "arrival": {
+    "clear": true,
+    "supported": true,
+    "contacts": [],
+    "stations": 2,
+    "worst": [
+     -4.8,
+     -6.0,
+     -1.6148
+    ],
+    "missing": 0,
+    "floorError": 0.0
+   },
+   "head": {
+    "clear": true,
+    "supported": true,
+    "contacts": [],
+    "stations": 2,
+    "worst": [
+     -4.8,
+     -1.35,
+     0.0
+    ],
+    "missing": 0,
+    "floorError": 0.0
+   },
+   "left": {
+    "clear": true,
+    "supported": true,
+    "contacts": [],
+    "stations": 2,
+    "worst": [
+     -6.4,
+     -0.65,
+     0.0
+    ],
+    "missing": 0,
+    "floorError": 0.0
+   },
+   "middle": {
+    "clear": true,
+    "supported": true,
+    "contacts": [],
+    "stations": 2,
+    "worst": [
+     0.0,
+     -0.65,
+     0.0
+    ],
+    "missing": 0,
+    "floorError": 0.0
+   },
+   "right": {
+    "clear": true,
+    "supported": true,
+    "contacts": [],
+    "stations": 2,
+    "worst": [
+     6.4,
+     -0.65,
+     0.0
+    ],
+    "missing": 0,
+    "floorError": 0.0
+   },
+   "route/head": {
+    "clear": true,
+    "supported": true,
+    "contacts": [],
+    "stations": 59,
+    "worst": [
+     -4.8,
+     -2.1143,
+     0.0143
+    ],
+    "missing": 0,
+    "floorError": -0.1758
+   },
+   "route/left": {
+    "clear": true,
+    "supported": true,
+    "contacts": [],
+    "stations": 77,
+    "worst": [
+     -4.8,
+     -2.1143,
+     0.0143
+    ],
+    "missing": 0,
+    "floorError": -0.1758
+   },
+   "route/middle": {
+    "clear": true,
+    "supported": true,
+    "contacts": [],
+    "stations": 102,
+    "worst": [
+     -4.8,
+     -2.1143,
+     0.0143
+    ],
+    "missing": 0,
+    "floorError": -0.1758
+   },
+   "route/right": {
+    "clear": true,
+    "supported": true,
+    "contacts": [],
+    "stations": 155,
+    "worst": [
+     -4.8,
+     -2.1143,
+     0.0143
+    ],
+    "missing": 0,
+    "floorError": -0.1758
+   },
+   "line/stairs": {
+    "clear": true,
+    "supported": true,
+    "contacts": [],
+    "stations": 43,
+    "worst": [
+     -4.8,
+     -5.1333,
+     -1.5071
+    ],
+    "missing": 0,
+    "floorError": -0.1077
+   },
+   "line/fronts": {
+    "clear": true,
+    "supported": true,
+    "contacts": [],
+    "stations": 104,
+    "worst": [
+     -6.4,
+     -0.75,
+     0.0
+    ],
+    "missing": 0,
+    "floorError": 0.0
+   }
+  }
+ },
+ "render": {
+  "doors": [
+   {
+    "x": -6.4,
+    "open": true,
+    "closed": true
+   },
+   {
+    "x": 0,
+    "open": true,
+    "closed": true
+   },
+   {
+    "x": 6.4,
+    "open": true,
+    "closed": true
+   }
+  ],
+  "ok": true,
+  "spans": 26633,
+  "issues": [],
+  "corridors": {
+   "stairs": {
+    "continuous": true,
+    "spans": 1329,
+    "worst": [
+     -4.8,
+     -4.158,
+     -1.023
+    ],
+    "offset": 0.1067
+   },
+   "fronts": {
+    "continuous": true,
+    "spans": 4616,
+    "worst": [
+     -3.915,
+     -0.75,
+     0.0
+    ],
+    "offset": 0.0325
+   }
+  },
+  "direct": {
+   "arrival": {
+    "clear": true,
+    "supported": true,
+    "contacts": [],
+    "stations": 2,
+    "worst": [
+     -4.8,
+     -6.0,
+     -1.6148
+    ],
+    "missing": 0,
+    "floorError": 0.0012
+   },
+   "head": {
+    "clear": true,
+    "supported": true,
+    "contacts": [],
+    "stations": 2,
+    "worst": [
+     -4.8,
+     -1.35,
+     0.0
+    ],
+    "missing": 0,
+    "floorError": 0.0
+   },
+   "left": {
+    "clear": true,
+    "supported": true,
+    "contacts": [],
+    "stations": 2,
+    "worst": [
+     -6.4,
+     -0.65,
+     0.0
+    ],
+    "missing": 0,
+    "floorError": -0.0
+   },
+   "middle": {
+    "clear": true,
+    "supported": true,
+    "contacts": [],
+    "stations": 2,
+    "worst": [
+     0.0,
+     -0.65,
+     0.0
+    ],
+    "missing": 0,
+    "floorError": 0.0
+   },
+   "right": {
+    "clear": true,
+    "supported": true,
+    "contacts": [],
+    "stations": 2,
+    "worst": [
+     6.4,
+     -0.65,
+     0.0
+    ],
+    "missing": 0,
+    "floorError": 0.0
+   },
+   "route/head": {
+    "clear": true,
+    "supported": true,
+    "contacts": [],
+    "stations": 59,
+    "worst": [
+     -4.8,
+     -5.0286,
+     -1.4429
+    ],
+    "missing": 0,
+    "floorError": -0.1764
+   },
+   "route/left": {
+    "clear": true,
+    "supported": true,
+    "contacts": [],
+    "stations": 77,
+    "worst": [
+     -4.8,
+     -5.0286,
+     -1.4429
+    ],
+    "missing": 0,
+    "floorError": -0.1764
+   },
+   "route/middle": {
+    "clear": true,
+    "supported": true,
+    "contacts": [],
+    "stations": 102,
+    "worst": [
+     -4.8,
+     -5.0286,
+     -1.4429
+    ],
+    "missing": 0,
+    "floorError": -0.1764
+   },
+   "route/right": {
+    "clear": true,
+    "supported": true,
+    "contacts": [],
+    "stations": 155,
+    "worst": [
+     -4.8,
+     -5.0286,
+     -1.4429
+    ],
+    "missing": 0,
+    "floorError": -0.1764
+   },
+   "line/stairs": {
+    "clear": true,
+    "supported": true,
+    "contacts": [],
+    "stations": 43,
+    "worst": [
+     -4.8,
+     -3.725,
+     -0.8074
+    ],
+    "missing": 0,
+    "floorError": -0.136
+   },
+   "line/fronts": {
+    "clear": true,
+    "supported": true,
+    "contacts": [],
+    "stations": 104,
+    "worst": [
+     -6.4,
+     -0.75,
+     0.0
+    ],
+    "missing": 0,
+    "floorError": -0.0
+   }
+  }
+ }
+}
