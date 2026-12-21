@@ -1,0 +1,24 @@
+--- a/kits/core/polish.py
++++ b/kits/core/polish.py
+@@ -320,8 +320,8 @@
+    roll=True
+  if distant and f.lod:
+   # Preserve the full inside and outside diameters of small forged pulls.
+-  # Sixteen stations keep the 69 mm outer radius within 1.4 mm.
+-  steps=max(16,ceil(pi/acos(1-min(.0014/(r+wire),1.))))
++  # Twelve stations keep the 69 mm outer radius within 2.4 mm.
++  steps=max(12,ceil(pi/acos(1-min(.0024/(r+wire),1.))))
+   section=4
+   roll=True
+  rings=[]
+--- a/kits/blackwood/streets.py
++++ b/kits/blackwood/streets.py
+@@ -21,7 +21,7 @@
+  for s in [-1,1]:
+   for z in [.32,1.81]:
+    B('iron',s*.415,-.051,z,.613,.042,.083,.007)
+-   for j in range(4):stud(f,'bronze',(s*(.20+.147*j),-.07,z),(s*(.20+.147*j),-.088,z),.031,rounds=14 if f.lod else 6)
++   for j in range(4):stud(f,'bronze',(s*(.20+.147*j),-.07,z),(s*(.20+.147*j),-.088,z),.031,rounds=6)
+   # Embed the back of the escutcheon in both boards and seat the pivot in its face.
+   B('iron',s*.141,-.047,1.075,.127,.040,.259,.009)
+   f.beam('bronze',(s*.141,-.062,1.114),(s*.141,-.152,1.114),.043,rounds=7)

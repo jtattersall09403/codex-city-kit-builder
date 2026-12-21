@@ -1,0 +1,1503 @@
+{
+ "decoded": [
+  {
+   "fanlight": {
+    "far": {
+     "mesh": "8e2bd8d236d42bd16acf9a64c90e38cd1f4249cafe19c2362e74a713e3208d4a",
+     "visible": 0
+    },
+    "near": {
+     "bars": [
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         15.699,
+         15.824,
+         15.888
+        ],
+        "max": -15.693,
+        "min": -15.904
+       },
+       "positive": 0,
+       "samples": 13
+      },
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         15.99,
+         16.003,
+         16.004
+        ],
+        "max": -15.967,
+        "min": -16.005
+       },
+       "positive": 0,
+       "samples": 13
+      },
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         16.159,
+         16.167,
+         16.167
+        ],
+        "max": -16.15,
+        "min": -16.168
+       },
+       "positive": 0,
+       "samples": 13
+      },
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         15.839,
+         15.843,
+         15.844
+        ],
+        "max": -15.837,
+        "min": -15.844
+       },
+       "positive": 0,
+       "samples": 13
+      },
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         16.187,
+         16.198,
+         16.199
+        ],
+        "max": -16.18,
+        "min": -16.199
+       },
+       "positive": 0,
+       "samples": 13
+      },
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         15.942,
+         15.945,
+         15.946
+        ],
+        "max": -15.939,
+        "min": -15.946
+       },
+       "positive": 0,
+       "samples": 13
+      },
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         16.478,
+         16.487,
+         16.488
+        ],
+        "max": -16.457,
+        "min": -16.488
+       },
+       "positive": 0,
+       "samples": 13
+      },
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         16.838,
+         16.861,
+         16.863
+        ],
+        "max": -16.818,
+        "min": -16.864
+       },
+       "positive": 0,
+       "samples": 13
+      },
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         15.895,
+         15.943,
+         15.948
+        ],
+        "max": -15.865,
+        "min": -15.949
+       },
+       "positive": 0,
+       "samples": 13
+      },
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         15.612,
+         16.209,
+         16.585
+        ],
+        "max": -15.567,
+        "min": -16.679
+       },
+       "positive": 0,
+       "samples": 13
+      }
+     ],
+     "mesh": "c5126fb9ababc3524635d1fb210063e19c367bcff9a987599497140e51bb9752",
+     "overGlass": 57586,
+     "positive": 0,
+     "sharedDepthMM": {
+      "absP50P95P99": [
+       16.059,
+       16.968,
+       17.641
+      ],
+      "max": -15.518,
+      "min": -38.987
+     },
+     "visible": 57586
+    }
+   },
+   "leaf": {
+    "change": {
+     "bronze": {
+      "commonMM2": 0,
+      "farMinusNearMM": null,
+      "iou": 0.0
+     },
+     "commonMM2": 3374068,
+     "farMinusNearMM": {
+      "absP50P95P99": [
+       34.193,
+       35.36,
+       35.468
+      ],
+      "max": 153.961,
+      "min": -81.182
+     },
+     "iron": {
+      "commonMM2": 244323,
+      "farMinusNearMM": {
+       "absP50P95P99": [
+        0.029,
+        5.726,
+        7.184
+       ],
+       "max": 43.285,
+       "min": -31.914
+      },
+      "iou": 0.904475
+     },
+     "wood": {
+      "commonMM2": 3103205,
+      "farMinusNearMM": {
+       "absP50P95P99": [
+        34.272,
+        35.359,
+        35.436
+       ],
+       "max": 35.981,
+       "min": -81.182
+      },
+      "iou": 0.999324
+     }
+    },
+    "far": {
+     "bronze": {
+      "aheadOfProxyMM": null,
+      "collisionMiss": 0,
+      "visibleMM2": 0
+     },
+     "iron": {
+      "aheadOfProxyMM": {
+       "absP50P95P99": [
+        74.702,
+        75.006,
+        75.072
+       ],
+       "max": 75.141,
+       "min": 0.577
+      },
+      "collisionMiss": 0,
+      "visibleMM2": 269982
+     },
+     "jointsMM": {
+      "0.6": [
+       0.003,
+       0.003,
+       -0.004,
+       0.003,
+       0.003,
+       0.003,
+       0.003,
+       0.003,
+       0.003
+      ],
+      "1.42": [
+       0.003,
+       0.003,
+       0.003,
+       0.003,
+       0.003,
+       -0.013,
+       0.003,
+       0.003,
+       0.003
+      ],
+      "2.07": [
+       0.003,
+       0.003,
+       0.003,
+       0.003,
+       0.003,
+       0.003,
+       0.003,
+       0.003,
+       -0.02
+      ]
+     },
+     "lowerRingMM2": [
+      0,
+      0
+     ],
+     "mesh": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+     "missingInside3mm": 0,
+     "missingProxy": 0,
+     "missingVisual": 240,
+     "pinMM2": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "samples": 3374400,
+     "wood": {
+      "aheadOfProxyMM": {
+       "absP50P95P99": [
+        0.309,
+        0.488,
+        0.503
+       ],
+       "max": 0.514,
+       "min": -83.04
+      },
+      "collisionMiss": 0,
+      "visibleMM2": 3104178
+     }
+    },
+    "near": {
+     "bronze": {
+      "aheadOfProxyMM": {
+       "absP50P95P99": [
+        148.984,
+        154.907,
+        155.391
+       ],
+       "max": 155.893,
+       "min": 71.148
+      },
+      "collisionMiss": 0,
+      "visibleMM2": 25268
+     },
+     "iron": {
+      "aheadOfProxyMM": {
+       "absP50P95P99": [
+        74.636,
+        74.98,
+        75.079
+       ],
+       "max": 75.154,
+       "min": 38.947
+      },
+      "collisionMiss": 0,
+      "visibleMM2": 244468
+     },
+     "jointsMM": {
+      "0.6": [
+       34.464,
+       33.575,
+       33.817,
+       34.53,
+       34.626,
+       34.462,
+       34.167,
+       34.202,
+       34.771
+      ],
+      "1.42": [
+       35.016,
+       34.067,
+       33.806,
+       34.376,
+       34.587,
+       34.395,
+       33.987,
+       33.74,
+       34.352
+      ],
+      "2.07": [
+       35.358,
+       34.693,
+       34.068,
+       34.257,
+       34.705,
+       34.689,
+       34.133,
+       33.708,
+       33.957
+      ]
+     },
+     "lowerRingMM2": [
+      4366,
+      4373
+     ],
+     "mesh": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+     "missingInside3mm": 0,
+     "missingProxy": 0,
+     "missingVisual": 332,
+     "pinMM2": [
+      713,
+      709,
+      704,
+      706,
+      707,
+      694,
+      709,
+      709,
+      697,
+      702,
+      712,
+      706,
+      715,
+      710,
+      698,
+      711
+     ],
+     "samples": 3374400,
+     "wood": {
+      "aheadOfProxyMM": {
+       "absP50P95P99": [
+        34.602,
+        35.423,
+        35.639
+       ],
+       "max": 35.892,
+       "min": -83.218
+      },
+      "collisionMiss": 0,
+      "visibleMM2": 3104332
+     }
+    }
+   },
+   "shared": [
+    "HomeThorn_Canal01",
+    "HomeThorn_Canal02",
+    "HomeThorn_Canal03",
+    "HomeThorn_Canal04",
+    "HomeThorn_Canal05",
+    "HomeThorn_Canal06",
+    "HomeThorn_Canal07",
+    "HomeThorn_Canal08",
+    "HomeThorn_Canal09",
+    "HomeThorn_Canal10",
+    "HomeThorn_Canal11",
+    "HomeThorn_Canal12",
+    "HomeThorn_Canal13",
+    "HomeThorn_Canal14",
+    "HomeThorn_Canal15",
+    "HomeThorn_Canal16",
+    "HomeThorn_Canal17",
+    "HomeThorn_Canal18",
+    "HomeThorn_Canal19",
+    "HomeThorn_Canal20",
+    "HomeThorn_Canal21",
+    "HomeThorn_Canal22",
+    "HomeThorn_Canal23",
+    "HomeThorn_Canal24",
+    "HomeThorn_Canal25",
+    "HomeThorn_Canal26",
+    "HomeThorn_Canal27",
+    "HomeThorn_Canal28",
+    "HomeThorn_Cardruhn",
+    "HomeThorn_ConclaveOne",
+    "HomeThorn_DockTavern",
+    "HomeThorn_GuildGranary",
+    "HomeThorn_HideStore",
+    "HomeThorn_MothArms",
+    "HomeThorn_MothBarracks",
+    "HomeThorn_MothBond",
+    "HomeThorn_MothCaptain",
+    "HomeThorn_Nine",
+    "HomeThorn_OldKeep",
+    "HomeThorn_ResinShop",
+    "HomeThorn_Riana",
+    "HomeThorn_SaintRoris",
+    "HomeThorn_TearFactors",
+    "HomeThorn_ThornPalace",
+    "HomeThorn_TollClerk",
+    "HomeThorn_TwoLanterns",
+    "HomeThorn_Ulvarys",
+    "HomeThorn_Vicecanons",
+    "HomeThorn_WestForge",
+    "QueenCabin"
+   ]
+  },
+  {
+   "fanlight": {
+    "far": {
+     "bars": [
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         3.85,
+         3.859,
+         3.86
+        ],
+        "max": 3.86,
+        "min": 3.839
+       },
+       "positive": 9,
+       "samples": 13
+      },
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         3.568,
+         3.584,
+         3.585
+        ],
+        "max": 3.586,
+        "min": 3.551
+       },
+       "positive": 13,
+       "samples": 13
+      },
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         3.489,
+         3.494,
+         3.495
+        ],
+        "max": 3.495,
+        "min": 3.484
+       },
+       "positive": 13,
+       "samples": 13
+      },
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         3.572,
+         3.577,
+         3.577
+        ],
+        "max": 3.577,
+        "min": 3.567
+       },
+       "positive": 13,
+       "samples": 13
+      },
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         3.317,
+         3.32,
+         3.32
+        ],
+        "max": 3.32,
+        "min": 3.313
+       },
+       "positive": 13,
+       "samples": 13
+      },
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         6.549,
+         6.563,
+         6.564
+        ],
+        "max": 6.564,
+        "min": 6.534
+       },
+       "positive": 13,
+       "samples": 13
+      },
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         6.165,
+         6.167,
+         6.167
+        ],
+        "max": 6.167,
+        "min": 6.162
+       },
+       "positive": 13,
+       "samples": 13
+      },
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         5.58,
+         5.587,
+         5.588
+        ],
+        "max": 5.588,
+        "min": 5.572
+       },
+       "positive": 13,
+       "samples": 13
+      },
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         6.606,
+         6.633,
+         6.635
+        ],
+        "max": 6.636,
+        "min": 6.594
+       },
+       "positive": 13,
+       "samples": 13
+      },
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         6.657,
+         6.69,
+         6.693
+        ],
+        "max": 6.693,
+        "min": 6.621
+       },
+       "positive": 10,
+       "samples": 13
+      }
+     ],
+     "mesh": "69956d51e24f1d1f3be4e8dcc6a36be26433fee9374c93eb1879a7f3fc17e366",
+     "overGlass": 58288,
+     "positive": 58142,
+     "sharedDepthMM": {
+      "absP50P95P99": [
+       5.585,
+       6.733,
+       6.795
+      ],
+      "max": 6.82,
+      "min": -20.06
+     },
+     "visible": 58288
+    },
+    "near": {
+     "bars": [
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         3.788,
+         3.798,
+         3.799
+        ],
+        "max": 3.799,
+        "min": 3.611
+       },
+       "positive": 9,
+       "samples": 13
+      },
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         3.522,
+         3.545,
+         3.547
+        ],
+        "max": 3.547,
+        "min": 3.508
+       },
+       "positive": 13,
+       "samples": 13
+      },
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         3.475,
+         3.479,
+         3.479
+        ],
+        "max": 3.479,
+        "min": 3.472
+       },
+       "positive": 13,
+       "samples": 13
+      },
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         3.576,
+         3.579,
+         3.579
+        ],
+        "max": 3.579,
+        "min": 3.572
+       },
+       "positive": 13,
+       "samples": 13
+      },
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         3.322,
+         3.329,
+         3.329
+        ],
+        "max": 3.33,
+        "min": 3.311
+       },
+       "positive": 13,
+       "samples": 13
+      },
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         6.543,
+         6.544,
+         6.544
+        ],
+        "max": 6.544,
+        "min": 6.535
+       },
+       "positive": 13,
+       "samples": 13
+      },
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         6.145,
+         6.158,
+         6.16
+        ],
+        "max": 6.161,
+        "min": 6.138
+       },
+       "positive": 13,
+       "samples": 13
+      },
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         5.59,
+         5.603,
+         5.604
+        ],
+        "max": 5.605,
+        "min": 5.569
+       },
+       "positive": 13,
+       "samples": 13
+      },
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         6.587,
+         6.614,
+         6.62
+        ],
+        "max": 6.622,
+        "min": 6.529
+       },
+       "positive": 13,
+       "samples": 13
+      },
+      {
+       "depthMM": {
+        "absP50P95P99": [
+         6.7,
+         6.746,
+         6.752
+        ],
+        "max": 6.753,
+        "min": 5.726
+       },
+       "positive": 10,
+       "samples": 13
+      }
+     ],
+     "mesh": "0497e61317dfc0b2d49b77d6aa76841d4dcb2eff5c65046e2d86c2ed26a9edc4",
+     "overGlass": 57529,
+     "positive": 57377,
+     "sharedDepthMM": {
+      "absP50P95P99": [
+       5.445,
+       6.707,
+       6.791
+      ],
+      "max": 6.837,
+      "min": -18.247
+     },
+     "visible": 57529
+    }
+   },
+   "leaf": {
+    "change": {
+     "bronze": {
+      "commonMM2": 23512,
+      "farMinusNearMM": {
+       "absP50P95P99": [
+        1.154,
+        3.605,
+        4.612
+       ],
+       "max": 76.818,
+       "min": -15.457
+      },
+      "iou": 0.918509
+     },
+     "commonMM2": 3374068,
+     "farMinusNearMM": {
+      "absP50P95P99": [
+       0.1,
+       0.346,
+       4.208
+      ],
+      "max": 116.34,
+      "min": -112.79
+     },
+     "iron": {
+      "commonMM2": 244076,
+      "farMinusNearMM": {
+       "absP50P95P99": [
+        0.029,
+        5.686,
+        7.092
+       ],
+       "max": 22.958,
+       "min": -31.914
+      },
+      "iou": 0.987283
+     },
+     "wood": {
+      "commonMM2": 3103210,
+      "farMinusNearMM": {
+       "absP50P95P99": [
+        0.107,
+        0.328,
+        0.403
+       ],
+       "max": 34.961,
+       "min": -81.182
+      },
+      "iou": 0.999548
+     }
+    },
+    "far": {
+     "bronze": {
+      "aheadOfProxyMM": {
+       "absP50P95P99": [
+        146.831,
+        154.845,
+        154.966
+       ],
+       "max": 156.123,
+       "min": 75.663
+      },
+      "collisionMiss": 0,
+      "visibleMM2": 23842
+     },
+     "iron": {
+      "aheadOfProxyMM": {
+       "absP50P95P99": [
+        74.716,
+        75.01,
+        75.075
+       ],
+       "max": 75.141,
+       "min": 34.537
+      },
+      "collisionMiss": 0,
+      "visibleMM2": 246828
+     },
+     "jointsMM": {
+      "0.6": [
+       34.514,
+       33.728,
+       33.921,
+       34.571,
+       34.735,
+       34.481,
+       34.086,
+       34.306,
+       35.051
+      ],
+      "1.42": [
+       35.057,
+       34.14,
+       33.862,
+       34.372,
+       34.668,
+       34.409,
+       33.88,
+       33.761,
+       34.566
+      ],
+      "2.07": [
+       35.326,
+       34.646,
+       34.072,
+       34.22,
+       34.743,
+       34.695,
+       34.058,
+       33.704,
+       34.095
+      ]
+     },
+     "lowerRingMM2": [
+      4325,
+      4342
+     ],
+     "mesh": "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb",
+     "missingInside3mm": 0,
+     "missingProxy": 0,
+     "missingVisual": 240,
+     "pinMM2": [
+      667,
+      660,
+      656,
+      655,
+      655,
+      649,
+      658,
+      658,
+      658,
+      664,
+      659,
+      656,
+      667,
+      666,
+      659,
+      661
+     ],
+     "samples": 3374400,
+     "wood": {
+      "aheadOfProxyMM": {
+       "absP50P95P99": [
+        34.724,
+        35.575,
+        35.707
+       ],
+       "max": 35.926,
+       "min": -83.04
+      },
+      "collisionMiss": 0,
+      "visibleMM2": 3103490
+     }
+    },
+    "near": {
+     "bronze": {
+      "aheadOfProxyMM": {
+       "absP50P95P99": [
+        148.984,
+        154.907,
+        155.391
+       ],
+       "max": 155.893,
+       "min": 71.148
+      },
+      "collisionMiss": 0,
+      "visibleMM2": 25268
+     },
+     "iron": {
+      "aheadOfProxyMM": {
+       "absP50P95P99": [
+        74.636,
+        74.98,
+        75.079
+       ],
+       "max": 75.154,
+       "min": 38.947
+      },
+      "collisionMiss": 0,
+      "visibleMM2": 244468
+     },
+     "jointsMM": {
+      "0.6": [
+       34.464,
+       33.575,
+       33.817,
+       34.53,
+       34.626,
+       34.462,
+       34.167,
+       34.202,
+       34.771
+      ],
+      "1.42": [
+       35.016,
+       34.067,
+       33.806,
+       34.376,
+       34.587,
+       34.395,
+       33.987,
+       33.74,
+       34.352
+      ],
+      "2.07": [
+       35.358,
+       34.693,
+       34.068,
+       34.257,
+       34.705,
+       34.689,
+       34.133,
+       33.708,
+       33.957
+      ]
+     },
+     "lowerRingMM2": [
+      4366,
+      4373
+     ],
+     "mesh": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+     "missingInside3mm": 0,
+     "missingProxy": 0,
+     "missingVisual": 332,
+     "pinMM2": [
+      713,
+      709,
+      704,
+      706,
+      707,
+      694,
+      709,
+      709,
+      697,
+      702,
+      712,
+      706,
+      715,
+      710,
+      698,
+      711
+     ],
+     "samples": 3374400,
+     "wood": {
+      "aheadOfProxyMM": {
+       "absP50P95P99": [
+        34.602,
+        35.423,
+        35.639
+       ],
+       "max": 35.892,
+       "min": -83.218
+      },
+      "collisionMiss": 0,
+      "visibleMM2": 3104332
+     }
+    }
+   },
+   "shared": [
+    "HomeThorn_Canal01",
+    "HomeThorn_Canal02",
+    "HomeThorn_Canal03",
+    "HomeThorn_Canal04",
+    "HomeThorn_Canal05",
+    "HomeThorn_Canal06",
+    "HomeThorn_Canal07",
+    "HomeThorn_Canal08",
+    "HomeThorn_Canal09",
+    "HomeThorn_Canal10",
+    "HomeThorn_Canal11",
+    "HomeThorn_Canal12",
+    "HomeThorn_Canal13",
+    "HomeThorn_Canal14",
+    "HomeThorn_Canal15",
+    "HomeThorn_Canal16",
+    "HomeThorn_Canal17",
+    "HomeThorn_Canal18",
+    "HomeThorn_Canal19",
+    "HomeThorn_Canal20",
+    "HomeThorn_Canal21",
+    "HomeThorn_Canal22",
+    "HomeThorn_Canal23",
+    "HomeThorn_Canal24",
+    "HomeThorn_Canal25",
+    "HomeThorn_Canal26",
+    "HomeThorn_Canal27",
+    "HomeThorn_Canal28",
+    "HomeThorn_Cardruhn",
+    "HomeThorn_ConclaveOne",
+    "HomeThorn_DockTavern",
+    "HomeThorn_GuildGranary",
+    "HomeThorn_HideStore",
+    "HomeThorn_MothArms",
+    "HomeThorn_MothBarracks",
+    "HomeThorn_MothBond",
+    "HomeThorn_MothCaptain",
+    "HomeThorn_Nine",
+    "HomeThorn_OldKeep",
+    "HomeThorn_ResinShop",
+    "HomeThorn_Riana",
+    "HomeThorn_SaintRoris",
+    "HomeThorn_TearFactors",
+    "HomeThorn_ThornPalace",
+    "HomeThorn_TollClerk",
+    "HomeThorn_TwoLanterns",
+    "HomeThorn_Ulvarys",
+    "HomeThorn_Vicecanons",
+    "HomeThorn_WestForge",
+    "QueenCabin"
+   ]
+  }
+ ],
+ "exports": {
+  "changed": {
+   "Exterior/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "Exterior/Data/meshes/Argonia/Gideon/ARGGidTmImperialEntry.nif": [
+    "c5126fb9ababc3524635d1fb210063e19c367bcff9a987599497140e51bb9752",
+    "0497e61317dfc0b2d49b77d6aa76841d4dcb2eff5c65046e2d86c2ed26a9edc4"
+   ],
+   "Exterior/Data/meshes/Argonia/Gideon/ARGGidTmImperialEntry_lod_0.nif": [
+    "8e2bd8d236d42bd16acf9a64c90e38cd1f4249cafe19c2362e74a713e3208d4a",
+    "69956d51e24f1d1f3be4e8dcc6a36be26433fee9374c93eb1879a7f3fc17e366"
+   ],
+   "HomeThorn_Canal01/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Canal02/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Canal03/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Canal04/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Canal05/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Canal06/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Canal07/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Canal08/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Canal09/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Canal10/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Canal11/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Canal12/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Canal13/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Canal14/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Canal15/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Canal16/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Canal17/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Canal18/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Canal19/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Canal20/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Canal21/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Canal22/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Canal23/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Canal24/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Canal25/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Canal26/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Canal27/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Canal28/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Cardruhn/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_ConclaveOne/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_DockTavern/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_GuildGranary/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_HideStore/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_MothArms/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_MothBarracks/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_MothBond/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_MothCaptain/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Nine/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_OldKeep/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_ResinShop/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Riana/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_SaintRoris/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_TearFactors/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_ThornPalace/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_TollClerk/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_TwoLanterns/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Ulvarys/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_Vicecanons/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "HomeThorn_WestForge/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ],
+   "QueenCabin/Data/meshes/Argonia/Gideon/ARGGidLeaf_lod_0.nif": [
+    "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "565bbfbd909d3c102867d190185fc1d3c41df1d8a099e421844ac7a7eddc8bbb"
+   ]
+  },
+  "files": 682
+ },
+ "inputs": [
+  [
+   "e1ac06dae19c67987a2637cc9c472d541629f53f41db391fd3d7a216d4a3313f",
+   "c74dc74c1a3601c7516f5962426bc7be04470ac12e9cfff1702a98fe02a6f181",
+   "3cdbe3ddbb6d260059bd33261be85d9dc1df2028bafb17caec30705c9921f02e"
+  ],
+  [
+   "565b16fde016000d65d30b1062301e73e978987ac571c9d0833cfae72e80d901",
+   "83631d5e5af47d2955c6077f1be271d7d2917952f50e2c8caf2add5e5ac4a960",
+   "14d70e0fee76f9153ac2a31f8cb2deb5f259691bba843db08062363dd2905133"
+  ]
+ ],
+ "keys": 238,
+ "layout": 2041,
+ "pieces": {
+  "Leaf": {
+   "0": {
+    "charts": {},
+    "materials": [
+     4,
+     4
+    ],
+    "triangles": [
+     2536,
+     2536
+    ]
+   },
+   "1": {
+    "charts": {
+     "bronze": {
+      "after": {
+       "area": 0.11016910132710335,
+       "texelsPerMetre": [
+        2038.5999090178225,
+        2051.4121280688664,
+        2325.377321791677
+       ],
+       "triangles": 672
+      },
+      "before": null,
+      "sheet": "939e6aded9e9d46796b1636b1fd1c95617e10c5df557cce5a124b7d582d27e0c",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "endgrain": {
+      "after": {
+       "area": 0.14753507957228876,
+       "texelsPerMetre": [
+        5524.152123575219,
+        5565.9439627371985,
+        5606.194366842276
+       ],
+       "triangles": 40
+      },
+      "before": null,
+      "sheet": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "iron": {
+      "after": {
+       "area": 0.8338252434662662,
+       "texelsPerMetre": [
+        2045.2163659122564,
+        2048.4227634791728,
+        2052.263017065229
+       ],
+       "triangles": 72
+      },
+      "before": {
+       "area": 1.1131101972349344,
+       "texelsPerMetre": [
+        2045.308873710653,
+        2048.572618618164,
+        2052.362049533428
+       ],
+       "triangles": 72
+      },
+      "sheet": "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "oak": {
+      "after": {
+       "area": 16.08208108195122,
+       "texelsPerMetre": [
+        2240.571269575879,
+        2249.8537713254964,
+        2259.218147046324
+       ],
+       "triangles": 92
+      },
+      "before": {
+       "area": 7.389322860758069,
+       "texelsPerMetre": [
+        2248.3494250851895,
+        2248.9365943308535,
+        2250.131480236817
+       ],
+       "triangles": 12
+      },
+      "sheet": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    },
+    "materials": [
+     2,
+     4
+    ],
+    "triangles": [
+     84,
+     876
+    ]
+   },
+   "boxes": 1,
+   "placed": 50
+  },
+  "TmImperialEntry": {
+   "0": {
+    "charts": {
+     "iron": {
+      "after": {
+       "area": 0.389894143794602,
+       "texelsPerMetre": [
+        2035.9284530133414,
+        2047.773251993304,
+        2058.1041998550427
+       ],
+       "triangles": 300
+      },
+      "before": {
+       "area": 0.38947803721906166,
+       "texelsPerMetre": [
+        2035.9418830663299,
+        2049.316243407341,
+        2058.5018954792163
+       ],
+       "triangles": 300
+      },
+      "sheet": "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    },
+    "materials": [
+     6,
+     6
+    ],
+    "triangles": [
+     4049,
+     4049
+    ]
+   },
+   "1": {
+    "charts": {
+     "freestone": {
+      "after": {
+       "area": 28.898112645916793,
+       "texelsPerMetre": [
+        1015.2000194422491,
+        1024.459718443291,
+        1033.8663969148545
+       ],
+       "triangles": 432
+      },
+      "before": {
+       "area": 26.102309069179945,
+       "texelsPerMetre": [
+        1016.004247550549,
+        1024.47248008904,
+        1033.6435043628367
+       ],
+       "triangles": 264
+      },
+      "sheet": "eaa68d99b42fb1898a0f6cbf10542cffa759d29131bb418b4a25c94eaf7db158",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "iron": {
+      "after": {
+       "area": 0.4114298805037528,
+       "texelsPerMetre": [
+        2037.7421638364754,
+        2047.6584393676426,
+        2057.040877657792
+       ],
+       "triangles": 120
+      },
+      "before": null,
+      "sheet": "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    },
+    "materials": [
+     5,
+     6
+    ],
+    "triangles": [
+     424,
+     712
+    ]
+   },
+   "boxes": 4,
+   "placed": 8
+  }
+ },
+ "script": "240279604ef86d456463e4eb14ee508db6a376570e3e1c39fd630bd7173e3c26"
+}

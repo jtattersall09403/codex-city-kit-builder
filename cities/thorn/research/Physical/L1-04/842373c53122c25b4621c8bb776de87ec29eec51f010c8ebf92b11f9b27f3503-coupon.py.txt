@@ -1,0 +1,19 @@
+from master_trial import *
+import house,streets
+out=Path('coupon')
+out.mkdir(exist_ok=True)
+meta=json.loads(Path('materials/index.json').read_bytes())
+model=dict(pieces={},layout=[])
+for cut in (0,1):
+ with (out/f'city{cut}.bin').open('wb') as buf:
+  for k,fn in [('Leaf',partial(streets.leaf,detailed=True)),('TmImperialEntry',partial(house._bay,family='imperial',door=True))]:
+   f=Fabric(k,cut,profile='game')
+   fn(f)
+   parts=f.pack(meta,detail='site')
+   p=model['pieces'].setdefault(k,dict(hulls=f.hulls,sockets=f.sockets))
+   assert f.hulls==p['hulls']
+   p[str(cut)]=[]
+   for m,t in parts.items():
+    p[str(cut)].append([m,buf.tell(),len(t)]);buf.write(t.tobytes())
+   print(k,cut,sum(len(t)//3 for t in parts.values()),{m:len(t)//3 for m,t in parts.items()})
+(out/'city.json').write_text(json.dumps(model))

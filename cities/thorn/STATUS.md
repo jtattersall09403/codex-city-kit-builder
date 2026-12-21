@@ -8,19 +8,19 @@ The opening overview and five linked views preserve the pre-repair geometry. See
 
 ## Review position · 21 December 2026
 
-**Three of 22 subjects have reached the 90% workshop milestone.** L1-01 covers [cultural references and scale](research/Physical/L1-01/comparison.md). L1-02 covers [profiles, joints and wear](research/Physical/L1-02/bearing.md), including the gable valleys, ties, loading brackets and stone beds. L1-03 covers [material response](research/Physical/L1-03/finish/finish.md), including the repaired reed returns and four market awnings. The [register](work.json) separates these results from final verification. The current archive audit covers 336 distinct records. Three Level 1 subjects, four Level 2 subjects and twelve Level 3 subjects remain below target.
+**Three of 22 subjects have reached the 90% workshop milestone.** L1-01 covers [cultural references and scale](research/Physical/L1-01/comparison.md). L1-02 covers [profiles, joints and wear](research/Physical/L1-02/bearing.md), including the gable valleys, ties, loading brackets and stone beds. L1-03 covers [material response](research/Physical/L1-03/finish/finish.md), including the repaired reed returns and four market awnings. The [register](work.json) separates these results from final verification. The current archive audit covers 368 distinct records. Three Level 1 subjects, four Level 2 subjects and twelve Level 3 subjects remain below target.
 
 [Roof intersections](research/Physical/L1-02/bearing/valleys.jpg) · [Working ends](research/Physical/L1-02/bearing/landing.jpg) · [Gallery and reed corner](research/Physical/L1-02/bearing/timber.jpg) · [Reset stone and fort](research/Physical/L1-02/bearing/beds.jpg) · [Woven lining](research/Physical/L1-03/dec21/weave.png)
 
 | Combined trial | Result |
 | --- | --- |
-| [Packed geometry](research/Physical/L1-04/pell/inventory.json) | 2,041 exterior placements, 8,816,758 near and 1,158,769 distant instanced triangles before culling |
-| [Exact stock](research/Physical/L1-04/pell/stock-count.json) | 238 exterior keys including survey terrain, plus 52 room shells after sharing leaves and hatches. This counts the current fixed geometry with its placement frames. See the [scope and breakdown](research/Physical/L3-03/README.md). |
-| [Routes](research/Physical/L1-04/pell/through.json) | 278 named points reached and returned, 187/187 local segments in each stream. Maximum offset 0.422 m on render, 0.253 m on collision. [91 swept lines](research/Physical/L1-04/pell/thorn-walks.json) include the two new offering approaches. |
+| [Packed geometry](research/Physical/L1-04/doors/inventory.json) | 2,041 exterior placements, 8,816,758 near and 1,200,673 distant instanced triangles before culling |
+| [Exact stock](research/Physical/L1-04/doors/stock-count.json) | 238 exterior keys including survey terrain, plus 52 room shells after sharing leaves and hatches. This counts the current fixed geometry with its placement frames. See the [scope and breakdown](research/Physical/L3-03/README.md). |
+| [Routes](research/Physical/L1-04/doors/through.json) | 278 named points reached and returned, 187/187 local segments in each stream. Maximum offset 0.422 m on render, 0.253 m on collision. [91 swept lines](research/Physical/L1-04/doors/thorn-walks.json) include the two new offering approaches. |
 | [Paired interiors](research/Physical/L1-04/guards/entrances.json) | 49 buildings and 3 ship cells. 333 stations, [128 occupied proxy objects](research/Physical/L1-04/guards/occupied.json). Both cells and the customs loft become inaccessible when the three [gate proxies](research/Physical/L1-04/guards/locks.json) close. |
 | [Material trial](research/Physical/L1-03/finish/finish.md) | The prior trial covered 39 compressed pairs. The [tower repair](research/Physical/L1-04/sse/switch.md) brings the current set to 37 active pairs. Keep the opaque foliage. |
-| [Skyrim mesh trial](research/Physical/L1-04/pell/README.md) | 682 isolated NIF files. All 52 rooms passed on decoded render and collision geometry. [Previous seven master comparisons](research/Physical/L1-04/sse/master.md). L1-04 remains ungraded. |
-| [Registration](research/Physical/L1-04/pell/registration.json) | Trial elevation only. The fitted cut is substantial. Zero wet, protected or coast samples changed. The [terrain procedure](terrain/README.md) requires the actual pinned height window for export. |
+| [Skyrim mesh trial](research/Physical/L1-04/doors/README.md) | 682 isolated NIF files. All 52 rooms passed on decoded render and collision geometry. [Previous seven master comparisons](research/Physical/L1-04/sse/master.md). L1-04 remains ungraded. |
+| [Registration](research/Physical/L1-04/doors/registration.json) | Trial elevation only. The fitted cut is substantial. Zero wet, protected or coast samples changed. The [terrain procedure](terrain/README.md) requires the actual pinned height window for export. |
 
 [Decoded rooms and collision](research/Physical/L1-04/guards/rooms.jpg) · [Master and game cuts](research/Physical/L1-04/sse/master-colour.jpg) · [Tower, bridge and issue fittings](research/Physical/L1-04/sse/switch.jpg) · [Awning and fort marks](research/Physical/L1-04/sse/marks.jpg)
 
@@ -58,9 +58,15 @@ Twelve sections retain the same worn paving and both nine-bar drains at distance
 
 Both practice posts now have tenoned oak discs and fitted bindings. The arms issue board keeps four forged pins in both cuts. Iron radius differences between cuts at p95 fell from 26.5 and 23.5 mm to 2.5 mm each. Corrected two misses at the rolled edge. All sampled visible metal meets collision from the front on both decoded meshes. Check the box corners, rear strikes and door interactions in game. The drill camera still projects 6.32 million triangles before occlusion. The distant door loses its rings and part of the grille.
 
+### Load doors and Imperial fanlights
+
+[Installed doors](research/Physical/L1-04/doors/door-rgb.jpg) · [Grey comparisons](research/Physical/L1-04/doors/door-grey.jpg) · [Interior returns](research/Physical/L1-04/doors/inside.jpg) · [Grid, attachment and cost](research/Physical/L1-04/doors/README.md)
+
+All 49 building cells and the Saltrice Queen cabin share the exterior door in both cuts. Returning the board joints, pins and pulls to the distant leaf reduces frontal depth p95 from 35.36 to 0.35 mm. Seated the ten iron bars in each Imperial fanlight. The armoury bay still loses stone joints and the cabin side window still loses its grille. Adds 41,904 distant triangles across the two sites. Near triangle count, shell exports, door proxies, placements and walking results are unchanged. Verify moving switches, activation and cost in game.
+
 ## Next working pass
 
-1. Continue [L1-04](research/Physical/L1-04/pell/README.md). Test the lamp edge, counter relief, Packet ladder, armoury leaf and lattice, guard cost and live switches including the Forge underside and Nine corner. The clean diagnostic meshes use legacy names and must stay in isolation. Keep the award open through L1-05 and L1-06.
+1. Continue [L1-04](research/Physical/L1-04/doors/README.md). Test the lamp edge, counter relief, Packet ladder, cabin side grille, arch, door activation, guard cost and live switches including the Forge underside and Nine corner. The clean diagnostic meshes use legacy names and must stay in isolation. Keep the award open through L1-05 and L1-06.
 2. At L1-05 verify tide, hull, mooring, root and field contact. Use the trial terrain for diagnosis. Seek the pinned height window before accepting grade-dependent results.
 3. At L1-06 check the gate, road, wall and bridge joints, wet corridor and service approaches. Fit the eastern coping termination, check the west backing projection and measure both approach steps again. Preserve the Coldbrine and fort road connections. Repeat affected L1-04 comparisons after any repair.
 4. At site review, the foreground and street margins still have broad bare areas. Resolve district surfaces, gutters, keeping walls, saltrice service paths, quest sightlines, signage and static furnishing. Retain the separate fort jurisdiction. Its real jail registration, animated toll operation, actor markers and service assets are outstanding. A clear walking line cannot establish a working game service.
