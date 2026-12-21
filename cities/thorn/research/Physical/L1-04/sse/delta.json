@@ -1,0 +1,48 @@
+{
+ "script": "1daa723efdac92fc5e23cbd8e3dc1de563d3924ce3901eb833a6e6ff50d073c3",
+ "receipt": "01e92b3ff02c6e85f303a4ac4a678410b5d164048455b0e420f54fa5de46881e",
+ "near": "7e6f77cff0e46bdb772767e66364026261c8089a89150b1ff5c5e39743bcb175",
+ "indices": [
+  "a77cbcdf96c8f5c5f71d118b3d4515d967fa9981a1fd2c82eda062e1ec697f63",
+  "8a2366e4ac785718b18f18203ac1144aadc91263340e34819b4d688f6b65ff72"
+ ],
+ "batches": {
+  "Belvedere/clay": [
+   80,
+   0
+  ],
+  "Belvedere/fired": [
+   0,
+   80
+  ],
+  "Belvedere/smoked": [
+   140,
+   180
+  ],
+  "Belvedere/umber": [
+   40,
+   0
+  ],
+  "GrainSale/madder": [
+   704,
+   256
+  ],
+  "GrainSale/wicker": [
+   920,
+   348
+  ]
+ },
+ "keys": 238,
+ "instances": 2041,
+ "total": 682,
+ "changes": {
+  "Exterior/Data/meshes/Argonia/Gideon/ARGGidBelvedere_lod_0.nif": [
+   "571969f63133081c3473359131c18e0d93a5641394205466a759a46125fbf572",
+   "61e0ccbf3c2b46306516bf2b8b6388b8e1bd46cfc50571af99a5ac34c0a427af"
+  ],
+  "Exterior/Data/meshes/Argonia/Gideon/ARGGidGrainSale_lod_0.nif": [
+   "927b82403ab635ef66b47441d8f796af335bce8703fc85d8d193ef266db18760",
+   "2e8665656c248b36005c268ad5d92c5ffa7e53346540c54ef29329f3028f0929"
+  ]
+ }
+}

@@ -241,6 +241,39 @@
       "Review/Physical/L1-03/cc204db97adcc2859a76a11c07c78b87992dd1c844fb151d4b54b36a24b6764a-garrison-compare.jpg": "cc204db97adcc2859a76a11c07c78b87992dd1c844fb151d4b54b36a24b6764a",
       "Review/Physical/L1-03/259b9c75c10eb375b5ee4b1c963b5ffeb9b9debe19fbf98d87efbc98ef1831bf-finish.md": "259b9c75c10eb375b5ee4b1c963b5ffeb9b9debe19fbf98d87efbc98ef1831bf"
      }
+    },
+    {
+     "scope": "9b9b0b954ba555a033200a1f08dfc8a27ded29478cb1b9adfa1c37d67b04bb3a",
+     "reviewer": "Codex • 21 December 2026",
+     "result": "All near files, local cells, sockets, positions and collision agree with 2046c03. The two changed distant NIFs preserve the measured tower silhouette and the covered roller seats. The repaired hip reduces the orange shift. The lighter cloth keeps the nine bands, with 98.89% common frontal mask overlap. The low hem p95 depth difference reaches 30.17 mm. Full survey and decoded indoor walking tests pass.",
+     "original": "e26053d451539b7cd859b8b4a78f74f2988dd31d164f6490802f87012a409490",
+     "inputs": {
+      "src/drying.py": "7edd1114a1fb50bd382f90c5c2a4f1e67574673bf618d8659d2414fcd7353c9c",
+      "src/graincourt.py": "1f376447dbd1bf40e149a0afe90b28711d6ce716a0a42f98fdeca56100d9b89b",
+      "src/grainwall.py": "1f0fac03f4dfae41ce261c3c18b5272721b66c7110d75dc7d403f83a775a37c1",
+      "src/high_gable.py": "a387b4841da1da89d896ad884f5d9511220093389f95d93f40cfaeb4e579cfd1",
+      "src/homestead.py": "246daf5193f1d73df66f1595747b048246097854ea74037abef3452952141cac",
+      "src/house.py": "ef2b256c4042273b16e2ec7621072316867a0c2b4b725872f8063ebd149e2dad",
+      "src/roofing.py": "2de6ced9d484ccb117b94358ad6423a0e23483b4ec10d4d8f93063a0d2730c93",
+      "src/thatching.py": "e927173dbf2f4239053d42dd440da35f38bd8414bcd143d2a8132c23b430d102",
+      "src/thorn_lens.py": "b6d61d9a2f96daace1d1f2d79850d2f435b038487a9b7786a593d19f7d3fa85f",
+      "src/thorn_rooms.py": "6ef240582245361e719f0af131ec253135746abf49bdb3dbe78fec96086e2eaf"
+     },
+     "evidence": {
+      "Review/Physical/L1-04/1ed37e2442447fd65e9b5c4117b4b2916c504ecbe8981af0c20dfd00e909ff1a-README.md": "1ed37e2442447fd65e9b5c4117b4b2916c504ecbe8981af0c20dfd00e909ff1a",
+      "Review/Physical/L1-04/231887f2660f2f80b17e7011139456bb49aa6cf5776349755ee62c0671d71b7d-delta.json": "231887f2660f2f80b17e7011139456bb49aa6cf5776349755ee62c0671d71b7d",
+      "Review/Physical/L1-04/aa4d9c65a3599ea67c04148ec3712b4c32aef8b75ca682717923bae2f6d3c7dd-master.json": "aa4d9c65a3599ea67c04148ec3712b4c32aef8b75ca682717923bae2f6d3c7dd",
+      "Review/Physical/L1-04/aa7a90b1c998e041134470148d7fb88f3ccf48e391a81b889ef5f503e6fd106e-master-grey.jpg": "aa7a90b1c998e041134470148d7fb88f3ccf48e391a81b889ef5f503e6fd106e",
+      "Review/Physical/L1-04/1feeb597c123962c63d7b7d778fea5fe3be34a7368390f39b37886b384c7de1b-master-colour.jpg": "1feeb597c123962c63d7b7d778fea5fe3be34a7368390f39b37886b384c7de1b",
+      "Review/Physical/L1-04/2e060ef85ed3b198654b2ad74b275b9e0e7f2572c5f5f12edf09b0a64ba40f22-switch.json": "2e060ef85ed3b198654b2ad74b275b9e0e7f2572c5f5f12edf09b0a64ba40f22",
+      "Review/Physical/L1-04/ce7e686c18e1b04dea097c7e6ac69e7fadc86dae8a4949638dbc46433463f156-switch.jpg": "ce7e686c18e1b04dea097c7e6ac69e7fadc86dae8a4949638dbc46433463f156",
+      "Review/Physical/L1-04/f389d48ada486d9c18c8655f2feef094b318413de086b38c506a4468d3e7102e-marks.json": "f389d48ada486d9c18c8655f2feef094b318413de086b38c506a4468d3e7102e",
+      "Review/Physical/L1-04/6c2efaa669a7387f8efdf40553cee9baaf8f56d270480b0b60280c6c83fb0583-marks.jpg": "6c2efaa669a7387f8efdf40553cee9baaf8f56d270480b0b60280c6c83fb0583",
+      "Review/Physical/L1-04/19e98ec3b0b146a7bf6f1074032f1820ba37bd7243cd5c69327c2c9d0e55a477-spacing.json": "19e98ec3b0b146a7bf6f1074032f1820ba37bd7243cd5c69327c2c9d0e55a477",
+      "Review/Physical/L1-04/8d1e5790d4cb17e5afd364f3a0990aae676114efc150f4717953f1474ca3ef70-through.json": "8d1e5790d4cb17e5afd364f3a0990aae676114efc150f4717953f1474ca3ef70",
+      "Review/Physical/L1-04/e202f51c59c54926de4e18341df523b30304734eb43230cf82a5cf8f692eaca6-walk.json": "e202f51c59c54926de4e18341df523b30304734eb43230cf82a5cf8f692eaca6",
+      "Review/Physical/L1-04/66646f237ef632250038c96e9ea66a8ef83a253e922809aa4de0a65a72eed722-registration.json": "66646f237ef632250038c96e9ea66a8ef83a253e922809aa4de0a65a72eed722"
+     }
     }
    ]
   },
@@ -410,6 +443,31 @@
       "Review/Physical/L1-03/cc204db97adcc2859a76a11c07c78b87992dd1c844fb151d4b54b36a24b6764a-garrison-compare.jpg": "cc204db97adcc2859a76a11c07c78b87992dd1c844fb151d4b54b36a24b6764a",
       "Review/Physical/L1-03/259b9c75c10eb375b5ee4b1c963b5ffeb9b9debe19fbf98d87efbc98ef1831bf-finish.md": "259b9c75c10eb375b5ee4b1c963b5ffeb9b9debe19fbf98d87efbc98ef1831bf"
      }
+    },
+    {
+     "scope": "5aea971b11138732ac48b995b664bf6acdce1ac52e5c4f9f3a00491a46e5223a",
+     "reviewer": "Codex • 21 December 2026",
+     "result": "All near files, local cells, sockets, positions and collision agree with 2046c03. The two changed distant NIFs preserve the measured tower silhouette and the covered roller seats. The repaired hip reduces the orange shift. The lighter cloth keeps the nine bands, with 98.89% common frontal mask overlap. The low hem p95 depth difference reaches 30.17 mm. Full survey and decoded indoor walking tests pass.",
+     "original": "a6b44f2fe5d68767ffa2ee7cb7f4a481afd4caaf05d91aa9196d41c756ef538f",
+     "inputs": {
+      "src/grainwall.py": "1f0fac03f4dfae41ce261c3c18b5272721b66c7110d75dc7d403f83a775a37c1",
+      "src/thatching.py": "e927173dbf2f4239053d42dd440da35f38bd8414bcd143d2a8132c23b430d102"
+     },
+     "evidence": {
+      "Review/Physical/L1-04/1ed37e2442447fd65e9b5c4117b4b2916c504ecbe8981af0c20dfd00e909ff1a-README.md": "1ed37e2442447fd65e9b5c4117b4b2916c504ecbe8981af0c20dfd00e909ff1a",
+      "Review/Physical/L1-04/231887f2660f2f80b17e7011139456bb49aa6cf5776349755ee62c0671d71b7d-delta.json": "231887f2660f2f80b17e7011139456bb49aa6cf5776349755ee62c0671d71b7d",
+      "Review/Physical/L1-04/aa4d9c65a3599ea67c04148ec3712b4c32aef8b75ca682717923bae2f6d3c7dd-master.json": "aa4d9c65a3599ea67c04148ec3712b4c32aef8b75ca682717923bae2f6d3c7dd",
+      "Review/Physical/L1-04/aa7a90b1c998e041134470148d7fb88f3ccf48e391a81b889ef5f503e6fd106e-master-grey.jpg": "aa7a90b1c998e041134470148d7fb88f3ccf48e391a81b889ef5f503e6fd106e",
+      "Review/Physical/L1-04/1feeb597c123962c63d7b7d778fea5fe3be34a7368390f39b37886b384c7de1b-master-colour.jpg": "1feeb597c123962c63d7b7d778fea5fe3be34a7368390f39b37886b384c7de1b",
+      "Review/Physical/L1-04/2e060ef85ed3b198654b2ad74b275b9e0e7f2572c5f5f12edf09b0a64ba40f22-switch.json": "2e060ef85ed3b198654b2ad74b275b9e0e7f2572c5f5f12edf09b0a64ba40f22",
+      "Review/Physical/L1-04/ce7e686c18e1b04dea097c7e6ac69e7fadc86dae8a4949638dbc46433463f156-switch.jpg": "ce7e686c18e1b04dea097c7e6ac69e7fadc86dae8a4949638dbc46433463f156",
+      "Review/Physical/L1-04/f389d48ada486d9c18c8655f2feef094b318413de086b38c506a4468d3e7102e-marks.json": "f389d48ada486d9c18c8655f2feef094b318413de086b38c506a4468d3e7102e",
+      "Review/Physical/L1-04/6c2efaa669a7387f8efdf40553cee9baaf8f56d270480b0b60280c6c83fb0583-marks.jpg": "6c2efaa669a7387f8efdf40553cee9baaf8f56d270480b0b60280c6c83fb0583",
+      "Review/Physical/L1-04/19e98ec3b0b146a7bf6f1074032f1820ba37bd7243cd5c69327c2c9d0e55a477-spacing.json": "19e98ec3b0b146a7bf6f1074032f1820ba37bd7243cd5c69327c2c9d0e55a477",
+      "Review/Physical/L1-04/8d1e5790d4cb17e5afd364f3a0990aae676114efc150f4717953f1474ca3ef70-through.json": "8d1e5790d4cb17e5afd364f3a0990aae676114efc150f4717953f1474ca3ef70",
+      "Review/Physical/L1-04/e202f51c59c54926de4e18341df523b30304734eb43230cf82a5cf8f692eaca6-walk.json": "e202f51c59c54926de4e18341df523b30304734eb43230cf82a5cf8f692eaca6",
+      "Review/Physical/L1-04/66646f237ef632250038c96e9ea66a8ef83a253e922809aa4de0a65a72eed722-registration.json": "66646f237ef632250038c96e9ea66a8ef83a253e922809aa4de0a65a72eed722"
+     }
     }
    ]
   },
@@ -572,7 +630,47 @@
      "Review/Physical/L1-03/da74261244009663ab28987eb9e7a2253014bbd735ffbb30d950a8858bc6a62f-weave.png": "da74261244009663ab28987eb9e7a2253014bbd735ffbb30d950a8858bc6a62f"
     }
    },
-   "reviewReceipt": "8ac53cab3475214bea19fb47b1eaf4369ced48b9d813aa7f1cbdcb4ac7445f90"
+   "reviewReceipt": "8ac53cab3475214bea19fb47b1eaf4369ced48b9d813aa7f1cbdcb4ac7445f90",
+   "replays": [
+    {
+     "scope": "64c44f4cfbba511c9f7d097b7e9b6076218fb243a206b9cb0df534a67aad3e89",
+     "reviewer": "Codex • 21 December 2026",
+     "result": "All near files, local cells, sockets, positions and collision agree with 2046c03. The two changed distant NIFs preserve the measured tower silhouette and the covered roller seats. The repaired hip reduces the orange shift. The lighter cloth keeps the nine bands, with 98.89% common frontal mask overlap. The low hem p95 depth difference reaches 30.17 mm. Full survey and decoded indoor walking tests pass.",
+     "original": "8ac53cab3475214bea19fb47b1eaf4369ced48b9d813aa7f1cbdcb4ac7445f90",
+     "inputs": {
+      "src/finish_details.py": "46d0222e0a462d5d8530f58cc3eb24921caf1c6aaa06b7001411460e794b0f7a",
+      "src/grainwall.py": "1f0fac03f4dfae41ce261c3c18b5272721b66c7110d75dc7d403f83a775a37c1"
+     },
+     "evidence": {
+      "Review/Physical/L1-04/1ed37e2442447fd65e9b5c4117b4b2916c504ecbe8981af0c20dfd00e909ff1a-README.md": "1ed37e2442447fd65e9b5c4117b4b2916c504ecbe8981af0c20dfd00e909ff1a",
+      "Review/Physical/L1-04/231887f2660f2f80b17e7011139456bb49aa6cf5776349755ee62c0671d71b7d-delta.json": "231887f2660f2f80b17e7011139456bb49aa6cf5776349755ee62c0671d71b7d",
+      "Review/Physical/L1-04/1ebe89394d0fb7e00b9b8ea0423434cb49f33c979256fbf2d44d0e3b2f765959-details-compare.jpg": "1ebe89394d0fb7e00b9b8ea0423434cb49f33c979256fbf2d44d0e3b2f765959",
+      "Review/Physical/L1-04/9c880bc58044bb573203a16b76d8dde56f47376676d83f15b12b4b237ebed18d-details-sweep.jpg": "9c880bc58044bb573203a16b76d8dde56f47376676d83f15b12b4b237ebed18d",
+      "Review/Physical/L1-04/53b666f56279818b0bf098a9bf263017152b76b55740d35bd03472510026d2df-details.json": "53b666f56279818b0bf098a9bf263017152b76b55740d35bd03472510026d2df",
+      "Review/Physical/L1-04/6e1928a061e515b13187bedeb2e30fbef90c26d409c4d91f14f3b21e9500dc5e-inventory.json": "6e1928a061e515b13187bedeb2e30fbef90c26d409c4d91f14f3b21e9500dc5e",
+      "Review/Physical/L1-04/6c2efaa669a7387f8efdf40553cee9baaf8f56d270480b0b60280c6c83fb0583-marks.jpg": "6c2efaa669a7387f8efdf40553cee9baaf8f56d270480b0b60280c6c83fb0583",
+      "Review/Physical/L1-04/f389d48ada486d9c18c8655f2feef094b318413de086b38c506a4468d3e7102e-marks.json": "f389d48ada486d9c18c8655f2feef094b318413de086b38c506a4468d3e7102e",
+      "Review/Physical/L1-04/1feeb597c123962c63d7b7d778fea5fe3be34a7368390f39b37886b384c7de1b-master-colour.jpg": "1feeb597c123962c63d7b7d778fea5fe3be34a7368390f39b37886b384c7de1b",
+      "Review/Physical/L1-04/aa7a90b1c998e041134470148d7fb88f3ccf48e391a81b889ef5f503e6fd106e-master-grey.jpg": "aa7a90b1c998e041134470148d7fb88f3ccf48e391a81b889ef5f503e6fd106e",
+      "Review/Physical/L1-04/aa4d9c65a3599ea67c04148ec3712b4c32aef8b75ca682717923bae2f6d3c7dd-master.json": "aa4d9c65a3599ea67c04148ec3712b4c32aef8b75ca682717923bae2f6d3c7dd",
+      "Review/Physical/L1-04/a1c5e6d10fd09dfd3ef13f4fe21810034a6fe23eb4797fa9c3f17f7a8b5ce07c-master.md": "a1c5e6d10fd09dfd3ef13f4fe21810034a6fe23eb4797fa9c3f17f7a8b5ce07c",
+      "Review/Physical/L1-04/01e92b3ff02c6e85f303a4ac4a678410b5d164048455b0e420f54fa5de46881e-meshes.json": "01e92b3ff02c6e85f303a4ac4a678410b5d164048455b0e420f54fa5de46881e",
+      "Review/Physical/L1-04/b62b8afd41550301b9dd6c367b544bbce2abd245c2daf5ee5dbdb33d8e747b59-outside.json": "b62b8afd41550301b9dd6c367b544bbce2abd245c2daf5ee5dbdb33d8e747b59",
+      "Review/Physical/L1-04/66646f237ef632250038c96e9ea66a8ef83a253e922809aa4de0a65a72eed722-registration.json": "66646f237ef632250038c96e9ea66a8ef83a253e922809aa4de0a65a72eed722",
+      "Review/Physical/L1-04/43b0e7e3c29025bb00887b5f7ec0677f2235eb778e2321d7ae38449acab0e2c8-rooms.jpg": "43b0e7e3c29025bb00887b5f7ec0677f2235eb778e2321d7ae38449acab0e2c8",
+      "Review/Physical/L1-04/a21a9e059b5d38010b4a169e3c69b8b14e60db31d5d3d17dd6b745d19723e754-rooms.json": "a21a9e059b5d38010b4a169e3c69b8b14e60db31d5d3d17dd6b745d19723e754",
+      "Review/Physical/L1-04/19e98ec3b0b146a7bf6f1074032f1820ba37bd7243cd5c69327c2c9d0e55a477-spacing.json": "19e98ec3b0b146a7bf6f1074032f1820ba37bd7243cd5c69327c2c9d0e55a477",
+      "Review/Physical/L1-04/dd3d29e81e7550d1124fad8ff5f0d843395fe857864b0aad2b329fb2fc6f9ec3-stock-count.json": "dd3d29e81e7550d1124fad8ff5f0d843395fe857864b0aad2b329fb2fc6f9ec3",
+      "Review/Physical/L1-04/ce7e686c18e1b04dea097c7e6ac69e7fadc86dae8a4949638dbc46433463f156-switch.jpg": "ce7e686c18e1b04dea097c7e6ac69e7fadc86dae8a4949638dbc46433463f156",
+      "Review/Physical/L1-04/2e060ef85ed3b198654b2ad74b275b9e0e7f2572c5f5f12edf09b0a64ba40f22-switch.json": "2e060ef85ed3b198654b2ad74b275b9e0e7f2572c5f5f12edf09b0a64ba40f22",
+      "Review/Physical/L1-04/da940581e6425c3a82c4df805dfdf1f505b6c80e3f8b9efc5f7a868f3465aeab-switch.md": "da940581e6425c3a82c4df805dfdf1f505b6c80e3f8b9efc5f7a868f3465aeab",
+      "Review/Physical/L1-04/31c702de8c67cbea7ba86656241e834e985848c680b365afcb51b9813cb64d5d-thorn-walks.json": "31c702de8c67cbea7ba86656241e834e985848c680b365afcb51b9813cb64d5d",
+      "Review/Physical/L1-04/8d1e5790d4cb17e5afd364f3a0990aae676114efc150f4717953f1474ca3ef70-through.json": "8d1e5790d4cb17e5afd364f3a0990aae676114efc150f4717953f1474ca3ef70",
+      "Review/Physical/L1-04/079142c9c22b9726e249c36e7c470e991904f777b102a364381e4a2d5cf4f02f-visibility.json": "079142c9c22b9726e249c36e7c470e991904f777b102a364381e4a2d5cf4f02f",
+      "Review/Physical/L1-04/e202f51c59c54926de4e18341df523b30304734eb43230cf82a5cf8f692eaca6-walk.json": "e202f51c59c54926de4e18341df523b30304734eb43230cf82a5cf8f692eaca6"
+     }
+    }
+   ]
   },
   {
    "id": "L1-04",
@@ -580,7 +678,7 @@
    "title": "Verify the game stock",
    "area": "Export and collision",
    "finding": "The target format and cost limits need measured trials.",
-   "next": "Compare master against game cuts and read back NIF, material paths, hulls and costs. Check switch distances for bridge paving, hip colour, amber grille, reed tips and issue pins. Include the increased cost of the four awnings. Recheck after contact and wall repairs before grading.",
+   "next": "Measure the three repeated window bays and reed strips against source masters and installed near and distant views. Inspect hidden faces, sight through the gaol grille, hold wall and stair rail collision. Check costs under the actual game LOD and lighting after the contact and closure work. See research/Physical/L1-04/sse/README.md.",
    "accept": "Matched master and game views retain the character of each variant. Recorded shape, triangle and collision costs meet the agreed limits.",
    "status": "active",
    "requires": [
@@ -590,9 +688,36 @@
     "L1-06"
    ],
    "gates": [],
-   "tested": false,
-   "evidence": [],
-   "links": []
+   "tested": true,
+   "evidence": [
+    "21 December 2026. 682 diagnostic NIF files, 74 resolved DDS paths. All 333 stations and 32 lines in 52 rooms pass on decoded visual and collision geometry. Seven isolated master comparisons, five viewer switch poses and 15 exterior cost cameras. Reduced the four distant covers by 4,080 triangles and corrected the tower colour. Runtime performance, remaining stock and cross-checks are open."
+   ],
+   "links": [
+    {
+     "label": "Decoded rooms",
+     "href": "L10443b0e7e3c290.jpg"
+    },
+    {
+     "label": "Master",
+     "href": "L1041feeb597c123.jpg"
+    },
+    {
+     "label": "Neutral",
+     "href": "L104aa7a90b1c998.jpg"
+    },
+    {
+     "label": "Switch",
+     "href": "L104ce7e686c18e1.jpg"
+    },
+    {
+     "label": "Installed marks",
+     "href": "L1046c2efaa669a7.jpg"
+    },
+    {
+     "label": "Detail",
+     "href": "L1041ebe89394d0f.jpg"
+    }
+   ]
   },
   {
    "id": "L1-05",
