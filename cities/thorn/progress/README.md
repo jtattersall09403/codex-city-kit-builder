@@ -6,15 +6,15 @@
 **Earlier design: 3/22 subjects reached 90% or above in recorded reviews.**
 The current count uses measured and visually reviewed evidence for the approved redesign. The earlier scores remain visible for reference and can guide reassessment.
 
-**2026-12-21 14:33 UTC** · Proved the first occupied palace tier and pylon with eleven walking destinations, repaired the sheltered merchant link with actual 51.2mm window clearance and preserved pack checks, and built floor-founded Dres interior jambs plus matched near/mid clay pavement. Three room variants and Gideon default stock regressions pass. Further detailing, western link cap, actual district, furnishings and runtime remain open.
+**2026-12-21 14:44 UTC** · Measured carved fountain mouths and restored 48 mid-distance blocks; actual Fort Thornmoth tower recesses pass repeated aperture and bearing checks. Water/rill and native bindings, fort gate detail/readback, combined city fit remain open.
 
-![Latest workshop render](../research/Physical/palace/tier/main-stair.jpg)
+![Latest workshop render](../research/Physical/merchant/cistern/water.jpg)
 
 **Next checks**
 
-- L1-01 · Refine palace pylon belts, carved gallery rail/fanlights and actual upper tier; shrine gold finish and physical dome edging; fix sheltered link west upper bearing while retaining 51 mm clearance and route/pack tests. Furnish representative Dres counter and other actual room families, preserving reservations and verified native bindings. Complete the cistern through open spouts and water/rill handoff, grade joins, setback volumes and nine uses. Repeat native comparisons, actual geometry, contact, routes and near/mid/far/export checks across all cultures and both sites.
+- L1-01 · Complete measured merchant west cap, palace ornament and shrine gilt stages; verify Fort stock actual Skyrim readback, Dres fixed reading desk and reusable support anchors. Apply already-tested cistern, sheltered link and roofing variants together in one sample and recheck exact route, light, readback and plan fit. Build lined overflow and gravity feed from the trial cistern into the rill about 7.84m from centre, survey excavation under the graded city and verify openings, contact, paths and runtime handoff; correct full palette, carving and mid switches. Recheck remaining culture families with fresh studies before Level 2.
 
-[Tier](../research/Physical/palace/tier/README.md) · [receipt.json](../research/Physical/palace/tier/receipt.json) · [attachments.json](../research/Physical/palace/tier/attachments.json) · [review.md](../research/Physical/merchant/sheltered/review.md) · [bearings.json](../research/Physical/merchant/sheltered/bearings.json) · [attachments.json](../research/Physical/merchant/sheltered/attachments.json) · [Dresreveals](../research/Physical/L1-01/Indoor/DresReveals/README.md) · [measurements-assertions.json](../research/Physical/L1-01/Indoor/DresReveals/measurements-assertions.json) · [attachments.json](../research/Physical/L1-01/Indoor/DresReveals/attachments.json) · [main-stair.jpg](../research/Physical/palace/tier/main-stair.jpg)
+[REPORT.md](../research/Physical/merchant/cistern/REPORT.md) · [Fort Stock](../research/Physical/fort-stock/README.md) · [water.jpg](../research/Physical/merchant/cistern/water.jpg)
 
 ![0 of 22 subjects at 90%](track.svg)
 
@@ -26,7 +26,7 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 
 | Subject | Revised | Earlier |
 |:---|:---|:---|
-| [L1-01 · Cultural references and scale](../research/Physical/palace/tier/README.md) | Study | [90%](../research/Physical/L1-01/) |
+| [L1-01 · Cultural references and scale](../research/Physical/merchant/cistern/REPORT.md) | Study | [90%](../research/Physical/L1-01/) |
 | L1-02 · Profiles, joints and wear | Pending | [90%](../research/Physical/L1-02/) |
 | L1-03 · Finishes, markings and vegetation | Pending | [90%](../research/Physical/L1-03/) |
 | L1-04 · Export and collision | Pending | — |
@@ -62,6 +62,12 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 ## Review trail
 
 [All snapshots](history.jsonl) · [Recording a run](guide.md) · [Previous design](baseline.json)
+
+**2026-12-21 14:44 UTC** · 0/22 at target
+
+Measured carved fountain mouths and restored 48 mid-distance blocks; actual Fort Thornmoth tower recesses pass repeated aperture and bearing checks. Water/rill and native bindings, fort gate detail/readback, combined city fit remain open.
+
+[REPORT.md](../research/Physical/merchant/cistern/REPORT.md) · [Fort Stock](../research/Physical/fort-stock/README.md) · [water.jpg](../research/Physical/merchant/cistern/water.jpg)
 
 **2026-12-21 14:33 UTC** · 0/22 at target
 
@@ -128,9 +134,3 @@ Expanded the district to 155 m across. Repaired the daylight market stair and ch
 Compared the rainy market, skyline and Ulvarys counting-house with earlier geometry. Both proxy containers reached their separate reserves. Rebuild the market profiles and check real meshes next.
 
 [review.md](../concepts/review.md) · [result.json](../fit_trial/result.json) · [ITEMS.md](../ITEMS.md) · [Authority](../authority/README.md)
-
-**2026-12-21 11:14 UTC** · 0/22 at target
-
-The new direction is approved. The first terrain, block and field layouts are ready for comparison with the artwork. All three earlier milestones await review.
-
-[sections.png](../terrain/revision/sections.png) · [plan.png](../blocks/plan.png) · [network.png](../fields/network.png)

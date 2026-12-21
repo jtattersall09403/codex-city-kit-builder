@@ -1,0 +1,114 @@
+{
+  "scope": "measured merchant-court trial, not final district registration or game verification",
+  "source": {
+    "probeSha256": "9430f2454814eca82c8fe3e3d047cebaeaf663127a745979af0ca4bfaaab6325",
+    "integratedSha256": "739d69d3d94d075f602f48a95b0ab20ba3863a634f41263173ee16dcdcc47e7e",
+    "physicalSource": "f2532ddc56fcaf4fec9a8669259078a0ed10702a9ead205b5aedb855bc77d2b7",
+    "sampleAtlas": {
+      "city.json": "ee7922513172c34a7bd1ca5787ed0696bf5c7c2605e5d581934439ea5f11fe49",
+      "city0.bin": "555a74a31d76a68eb11b32f11ea5dadbcef408fc375f7303a54086a348b1d3cd",
+      "city1.bin": "86f022e86e923bdf699cce30259c07e6da21eaad7deb99a7a686adc49762bee1"
+    }
+  },
+  "fixture": "Thorn.MerchantCourt.Cistern",
+  "fixtureSamplePose": [
+    8.8,
+    -10.2,
+    0,
+    0
+  ],
+  "waterSurface": {
+    "native": null,
+    "socketLocal": [
+      0.0,
+      0.0,
+      0.431,
+      0.0
+    ],
+    "trialWorldPosition": [
+      8.8,
+      -10.2,
+      0.431
+    ],
+    "basinInnerApothem_m": 1.726,
+    "centralIsland": "exclude actual solid masonry at the water plane; use decoded asset outline; verify surface clips neither island nor coping",
+    "note": "level marker measured; shallower and deeper cuts, actual filled surface, shader and runtime behaviour unresolved"
+  },
+  "emitters": [
+    {
+      "id": "Thorn.MerchantCourt.Cistern.Jet1",
+      "native": null,
+      "socketLocal": [
+        0.8916616510762363,
+        -0.8916616510762364,
+        1.023,
+        0.7853981633974483
+      ],
+      "trialWorldPosition": [
+        9.691662,
+        -11.091662,
+        1.023
+      ],
+      "trialWorldDirection": [
+        0.70710678,
+        -0.70710678,
+        0.0
+      ],
+      "trialWorldLanding": [
+        9.90379,
+        -11.30379,
+        0.431
+      ],
+      "boreDepthMin_mm": 227.55999755859375,
+      "landingDepthMin_m": 0.254,
+      "checkedSegmentsPerCut": 60,
+      "effect": "candidate visible jet with splash; exact native record and animation unresolved"
+    },
+    {
+      "id": "Thorn.MerchantCourt.Cistern.Jet2",
+      "native": null,
+      "socketLocal": [
+        -0.8916616510762365,
+        -0.8916616510762362,
+        1.023,
+        -0.7853981633974485
+      ],
+      "trialWorldPosition": [
+        7.908338,
+        -11.091662,
+        1.023
+      ],
+      "trialWorldDirection": [
+        -0.70710678,
+        -0.70710678,
+        0.0
+      ],
+      "trialWorldLanding": [
+        7.69621,
+        -11.30379,
+        0.431
+      ],
+      "boreDepthMin_mm": 227.72000122070312,
+      "landingDepthMin_m": 0.2552,
+      "checkedSegmentsPerCut": 60,
+      "effect": "candidate visible jet with splash; exact native record and animation unresolved"
+    }
+  ],
+  "rill": {
+    "sampleNearestStation_m": 6.4712958385621295,
+    "sampleNearestXY": [
+      6.386356552834795,
+      -2.745503200349598
+    ],
+    "sampleNearestCenterDistance_m": 7.835508740729067,
+    "invert_m": -0.039514,
+    "state": "separate drain; no physical connection measured",
+    "next": "survey buried gravity overflow pipe from basin to rill side wall, check actual grade and excavation, open and line both ports; preserve all user routes, paving and protected reserves"
+  },
+  "runtimeAcceptance": [
+    "Resolve local winning records for water surface, jet and splash; bind exact plugin and form keys independently.",
+    "Confirm local to final world transform and each emitter axis against the actual rendered lip.",
+    "Inspect water level, central pile and rim in daylight and at actual LOD transition.",
+    "Test flow appearance, animation, no collision or obstruction of actor access, saving/reloading and final connected drainage."
+  ]
+}

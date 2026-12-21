@@ -1,0 +1,170 @@
+{
+  "A1": {
+    "feature": "West gate battlement and merlon caps",
+    "image": "street-near.jpg",
+    "rect": [
+      0,
+      0.15,
+      0.28,
+      0.2
+    ],
+    "note": "Study shows pale chipped caps and darker damp underside; actual merlons and cornice retained, edges more regular and texture contrast flatter.",
+    "defects": [
+      "Open visual matter listed in note; no grade."
+    ]
+  },
+  "B1": {
+    "feature": "Gallery beam intersections and tiled cover",
+    "image": "street-near.jpg",
+    "rect": [
+      0.175,
+      0.202,
+      0.24,
+      0.21
+    ],
+    "note": "Reference exposes individual peg heads, rough timbers and shadow between boards; actual board and upright silhouette matches; peg joinery and tile roll edges remain visibly simpler.",
+    "defects": [
+      "Open visual matter listed in note; no grade."
+    ]
+  },
+  "C1": {
+    "feature": "Eastern gate crown and adjoining panel crest",
+    "image": "street-near.jpg",
+    "rect": [
+      0.44,
+      0.2,
+      0.275,
+      0.25
+    ],
+    "note": "Study tile is almost entirely sky with last higher gate merlon and cornice at lower left; matching actual upper gate at left, additional panel crest in adjacent C2. Compare skyline step and softened edge silhouette here; weathering judged C2.",
+    "defects": [
+      "Open visual matter listed in note; no grade."
+    ]
+  },
+  "D1": {
+    "feature": "Tower merlons, cap and corbels",
+    "image": "street-near.jpg",
+    "rect": [
+      0.7,
+      0.29,
+      0.277,
+      0.19
+    ],
+    "note": "Study tile is mostly sky; only tops of first three tower merlons appear at bottom. Actual selected crop shows complete crown. Judge cap edge and tier silhouette here; corbels and staining judged D2.",
+    "defects": [
+      "Open visual matter listed in note; no grade."
+    ]
+  },
+  "A2": {
+    "feature": "West jamb, broad left arch and near gate slit",
+    "image": "street-near.jpg",
+    "rect": [
+      0,
+      0.34,
+      0.274,
+      0.37
+    ],
+    "note": "Reference shows actual dark recessed-looking slit and more individual arch arrises; actual watch gate slit is still the old shallow surface patch. Gate slit improvement remains owed; reviewed tower cut is separate.",
+    "defects": [
+      "Open visual matter listed in note; no grade."
+    ]
+  },
+  "B2": {
+    "feature": "Gate opening and deep visible arch soffit",
+    "image": "street-near.jpg",
+    "rect": [
+      0.2,
+      0.37,
+      0.24,
+      0.34
+    ],
+    "note": "Same real open passage and deep soffit; reference mortar, chipped arch edges and stone face contrast more pronounced. Render is structural proof of thick gate opening, not runtime route validation.",
+    "defects": [
+      "Open visual matter listed in note; no grade."
+    ]
+  },
+  "C2": {
+    "feature": "Gate east pier and bonded adjoining curtain",
+    "image": "street-near.jpg",
+    "rect": [
+      0.425,
+      0.33,
+      0.284,
+      0.38
+    ],
+    "note": "Reference has independent wet-ledged quoins, seam and corbels; actual joined stock matching structural elements; repeated blocks and lighter face less irregular and less stained. Watch gate slit still shallow.",
+    "defects": [
+      "Open visual matter listed in note; no grade."
+    ]
+  },
+  "D2": {
+    "feature": "Tower facade and real four-sided blind recess",
+    "image": "street-near.jpg",
+    "rect": [
+      0.705,
+      0.36,
+      0.282,
+      0.35
+    ],
+    "note": "Actual tower jamb and blind stone backing physically separated by ~0.36 m from nominal face; study has similar slit silhouette, richer coursing and more mixed edge wear; supplemental true close/grey views show increased masonry band overlap closes trial 1 dark slits; minor straight horizontal joint remains.",
+    "defects": [
+      "Open visual matter listed in note; no grade."
+    ]
+  },
+  "A3": {
+    "feature": "West pier footing, muddy paving and cut deck",
+    "image": "street-near.jpg",
+    "rect": [
+      0,
+      0.642,
+      0.28,
+      0.26
+    ],
+    "note": "Reference continuous mossy foot and varied dark joins; actual mud and base material profile retained but needs softer irregular water run edge; isolated sample foundation shows intentional cut.",
+    "defects": [
+      "Open visual matter listed in note; no grade."
+    ]
+  },
+  "B3": {
+    "feature": "Gate floor/threshold slab and cut deck edge",
+    "image": "street-near.jpg",
+    "rect": [
+      0.23,
+      0.642,
+      0.26,
+      0.26
+    ],
+    "note": "Opening and flat walk retained; reference individually resolved setts and thin moss strings; actual paving reads darker and more uniform, isolated foundation edge is never a placed world terrain surface.",
+    "defects": [
+      "Open visual matter listed in note; no grade."
+    ]
+  },
+  "C3": {
+    "feature": "Curtain base and wall foot contact",
+    "image": "street-near.jpg",
+    "rect": [
+      0.49,
+      0.642,
+      0.26,
+      0.26
+    ],
+    "note": "Reference dark base has nonuniform stain mottling and finer lime texture; actual wall stock planted onto deliberately layered sample slab with continuous masonry base. No terrain claim.",
+    "defects": [
+      "Open visual matter listed in note; no grade."
+    ]
+  },
+  "D3": {
+    "feature": "Tower toe, deck contact and stone base",
+    "image": "street-near.jpg",
+    "rect": [
+      0.73,
+      0.642,
+      0.27,
+      0.26
+    ],
+    "note": "Same base plinth, low damp band and joined deck; reference upper base stone variation and moss richer, actual sharp repeat and horizontal stain band still mechanically consistent.",
+    "defects": [
+      "Open visual matter listed in note; no grade."
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "A1": {
+    "feature": "Amber crossed gable, timber lattice and porch",
+    "note": "Cross braces and muntins are installed; this background is unchanged. Reference has chipped timber edges and richer tucked weather. Actual pane/trim simpler.",
+    "defects": [
+      "Cross braces and muntins are installed; this background is unchanged. Reference has chipped timber edges and richer tucked weather. Actual pane/trim simpler."
+    ],
+    "image": "water.jpg",
+    "rect": [
+      0,
+      0.005,
+      0.26,
+      0.37
+    ]
+  },
+  "B1": {
+    "feature": "Swept roof tiles and cistern upper bowl",
+    "note": "Roof and bowl silhouettes read; reference has refined architrave and raised rim weathering.",
+    "defects": [
+      "Roof and bowl silhouettes read; reference has refined architrave and raised rim weathering."
+    ],
+    "image": "water.jpg",
+    "rect": [
+      0.26,
+      0.01,
+      0.35,
+      0.39
+    ]
+  },
+  "C1": {
+    "feature": "Swept roof return, triangle vents and arch haunch; top bowl at corner",
+    "note": "Actual roof bend and triangular vents align with generated cropping. Actual tile ends are shallower and vault/roof join lacks some wear. Upper bowl dark and simple. Corrected correspondence preserves original crop separately.",
+    "defects": [
+      "Tile ends solid-looking and arch/roof weathering simpler; actual bowl rim less articulated."
+    ],
+    "image": "water.jpg",
+    "rect": [
+      0.43,
+      0,
+      0.37,
+      0.35
+    ]
+  },
+  "D1": {
+    "feature": "Tile arc and undercroft open span",
+    "note": "Actual voussoir arch, tile overhang and open sky; study asks deeper weathered blocks.",
+    "defects": [
+      "Actual voussoir arch, tile overhang and open sky; study asks deeper weathered blocks."
+    ],
+    "image": "water.jpg",
+    "rect": [
+      0.67,
+      0.02,
+      0.33,
+      0.39
+    ]
+  },
+  "A2": {
+    "feature": "Pot, petals, shaded woodwork and paving",
+    "note": "Actual pot and foliage register but fewer leaves, flat petals and clean rim remain.",
+    "defects": [
+      "Actual pot and foliage register but fewer leaves, flat petals and clean rim remain."
+    ],
+    "image": "water.jpg",
+    "rect": [
+      0.18,
+      0.43,
+      0.18,
+      0.26
+    ]
+  },
+  "B2": {
+    "feature": "Left carved spout and radial jade/bronze collar",
+    "note": "Hollow bore, patterned radial plates and eye/flank shapes render. Reference carved nose and brows are more organic; water is absent.",
+    "defects": [
+      "Hollow bore, patterned radial plates and eye/flank shapes render. Reference carved nose and brows are more organic; water is absent."
+    ],
+    "image": "mouth.jpg",
+    "rect": [
+      0.05,
+      0.19,
+      0.46,
+      0.56
+    ]
+  },
+  "C2": {
+    "feature": "Right carved mask and annular outlet",
+    "note": "Actual bronze lines, jade face and aperture; more sculpted cohesive form, less orange metal, chipped stone and varied jade needed.",
+    "defects": [
+      "Actual bronze lines, jade face and aperture; more sculpted cohesive form, less orange metal, chipped stone and varied jade needed."
+    ],
+    "image": "mouth.jpg",
+    "rect": [
+      0.47,
+      0.2,
+      0.48,
+      0.54
+    ]
+  },
+  "D2": {
+    "feature": "Right planter and ascent",
+    "note": "Planter and actual sample stair present, higher stair in city remains unbuilt.",
+    "defects": [
+      "Planter and actual sample stair present, higher stair in city remains unbuilt."
+    ],
+    "image": "water.jpg",
+    "rect": [
+      0.74,
+      0.39,
+      0.26,
+      0.31
+    ]
+  },
+  "A3": {
+    "feature": "Left curved coping and stained paving",
+    "note": "Mitred basin coping and blockwork visible; darker waterline staining and variable arris wear still needed.",
+    "defects": [
+      "Mitred basin coping and blockwork visible; darker waterline staining and variable arris wear still needed."
+    ],
+    "image": "water.jpg",
+    "rect": [
+      0.12,
+      0.66,
+      0.31,
+      0.28
+    ]
+  },
+  "B3": {
+    "feature": "Jade lozenge and bronze bevels in basin wall",
+    "note": "Layered inlay, feet and masonry bands match; reference shows finer joint moss and edge relief.",
+    "defects": [
+      "Layered inlay, feet and masonry bands match; reference shows finer joint moss and edge relief."
+    ],
+    "image": "water.jpg",
+    "rect": [
+      0.32,
+      0.7,
+      0.29,
+      0.29
+    ]
+  },
+  "C3": {
+    "feature": "Native water surface, flowing jet landing and splash",
+    "note": "Missing water surface, emitter and splash motion. Candidate dry ballistic path measured; native game effects unbound.",
+    "defects": [
+      "Missing water surface, emitter and splash motion. Candidate dry ballistic path measured; native game effects unbound."
+    ],
+    "image": "water.jpg",
+    "rect": [
+      0.54,
+      0.61,
+      0.27,
+      0.17
+    ],
+    "missing": true
+  },
+  "D3": {
+    "feature": "Right basin chamfer and edge stone floor",
+    "note": "Actual right lozenge and low courses present. Bottom margins lack convincing irregular wet moss and water seal.",
+    "defects": [
+      "Actual right lozenge and low courses present. Bottom margins lack convincing irregular wet moss and water seal."
+    ],
+    "image": "water.jpg",
+    "rect": [
+      0.64,
+      0.69,
+      0.3,
+      0.3
+    ]
+  }
+}

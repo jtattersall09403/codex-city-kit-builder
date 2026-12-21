@@ -1,0 +1,41 @@
+{
+ "source": "f2532ddc56fcaf4fec9a8669259078a0ed10702a9ead205b5aedb855bc77d2b7",
+ "originalDefaultUnchanged": true,
+ "carvedBeforeReproduced": true,
+ "nearUnchanged": true,
+ "collisionUnchanged": true,
+ "socketsUnchanged": true,
+ "hydraulicAndSeatUnchanged": true,
+ "oldMidTriangles": 4998,
+ "newMidTriangles": 5574,
+ "additionalMidTriangles": 576,
+ "nearImages": {
+  "carved-overall.jpg": "eea6083ad30f488885211c744bc1551c9a14b10a3fc1f5a50894a67e9eb1f3fb",
+  "carved-overall-grey.jpg": "951836b33901425a0b735a0c34934e4fd3912c6779fcfc9e9c70ffb5ecc07d9c",
+  "carved-mouth.jpg": "231e9d4df64955e7fb1e325e4bb6dbfd84012a31dee73aa2861c8d425a3ce0b0",
+  "carved-mouth-grey.jpg": "8f96712c3bfd9597cd7a473bcf2fe7d81699faa6782e83bc15c8188118ec5a06",
+  "carved-return.jpg": "af408b709d3b6ff7b1962bf47753cae3f87449b6928d8a2c1b353cea9efbb4b3",
+  "carved-return-grey.jpg": "8333cf211784f67f8d2b9126d0c3b340d7d8d582aa7f188c78532c28daadf240"
+ },
+ "scope": "Carved variant retains 48 low-poly patina belt blocks at forced mid; native water effects not bound.",
+ "integratedNearUnchanged": true,
+ "integratedChecksUnchanged": true,
+ "oldIntegrated": [
+  570623,
+  77960
+ ],
+ "newIntegrated": [
+  570623,
+  78536
+ ],
+ "integratedNearImages": {
+  "water.jpg": "80bc14fa96028621c1f6dc40cc73441e56079561534551c08b044b911796d6d1",
+  "water-grey.jpg": "02a0f618ec255e694b1d7ba85919dde0ed9aaa1756c5113c7acfb8c8f179dadc",
+  "street.jpg": "b88ce432acd1b11151920b132e7ab7f247576f7e8247d5d41bbb05ba3050b154",
+  "street-grey.jpg": "caec54ea62d2da4519601bd36bbda19e891f4b3fd03155e52c04fb9f1cc6763f",
+  "held.jpg": "38481aeda90b80b82e85a854c351902dcaf75700ad5fc5ad3cc7a0c0a7cccfcc",
+  "held-grey.jpg": "54220192c7eaa745cbdbfc22a93289a9ac5ff55e997782fb976e37e16d14fbb8",
+  "mouth.jpg": "eb6e92e234d365d1256a5dbcf7f495641f60f7c0bc7ae7a5938b48400ec46299",
+  "mouth-grey.jpg": "1eb48fadb52355e670c963946a221d314887ea4dfa5db94414ad70b32616d49c"
+ }
+}

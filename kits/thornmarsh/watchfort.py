@@ -41,7 +41,25 @@ def _panel(f, span=4):
 def _tower(f):
     """Four-faced flanking block with projecting machicolation and slit reveals."""
     b=f.box
-    b('ashlar',0,0,2.324,4.18,4.18,9.154,hit=True,exposed='both')
+    # Preserve the original core and all load-bearing caps; four shallow
+    # blind arrow recesses replace the surface-applied dark slit. Their
+    # continuous stone back is structural fill, not an inaccessible room.
+    # Main and middle boxes overlap 18 mm behind the lintels; the side
+    # bands leave only a 240 mm slot at the face, narrowed to 176 mm by
+    # the dressed jamb. Shared core supports all four inner reveals.
+    low,high=-2.253,6.901
+    a,A=4.845,6.045
+    half,back,slot=2.09,1.73,.12
+    for z,Z in ((low,a+.018),(A-.018,high)):
+        b('ashlar',0,0,(z+Z)/2,4.18,4.18,Z-z,hit=True,exposed='both')
+    z,h=(a+A)/2,A-a
+    b('ashlar',0,0,z,2*back,2*back,h,hit=True,exposed='both')
+    for sign in (-1,1):
+        for hand in (-1,1):
+            b('ashlar',hand*(half+slot)/2,sign*(half+back)/2,z,
+              half-slot,half-back,h,hit=True,exposed='both')
+            b('ashlar',sign*(half+back)/2,hand*(back+slot)/2,z,
+              half-back,back-slot,h,hit=True,exposed='both')
     b('splash',0,0,-.31,4.556,4.556,2.265,.031,True)
     b('patina',0,0,.871,4.704,4.704,.228,.021)
     b('worn',0,0,6.831,4.785,4.785,.312,.024,True)
@@ -58,7 +76,7 @@ def _tower(f):
             _merlon(f,1.934,-1.934,7.494)
             b('ashlar',0,-1.941,7.211,3.427,.467,.579,.012,True)
             _merlon(f,0,-1.934,7.481)
-            b('shadow',0,-2.101,5.445,.167,.054,1.112)
+            b('worn',0,-1.734,5.445,.177,.016,1.112)
             for s in (-1,1):
                 b('worn',s*.216,-2.105,5.445,.256,.208,1.117,.016)
             for z in (4.834,6.057):

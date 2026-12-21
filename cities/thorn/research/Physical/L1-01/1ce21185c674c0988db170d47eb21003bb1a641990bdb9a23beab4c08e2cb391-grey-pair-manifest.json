@@ -1,0 +1,781 @@
+{
+  "study": {
+    "path": "/tmp/thornfort16/after/study.jpg",
+    "sha256": "76d96d596817105c4b43e112b62383a02e35cbbe65e474b4d5e46a54cebf51b3",
+    "file": "sources/76d96d596817105c4b43e112b62383a02e35cbbe65e474b4d5e46a54cebf51b3.jpeg",
+    "size": [
+      1448,
+      1086
+    ]
+  },
+  "matches": {
+    "path": "/tmp/thornfort16/after/matches-grey.json",
+    "file": "matches.json",
+    "sha256": "081fc8ea04919780d7d53861051d8ff9fce633710a659f3660d3477964604724"
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "cells": {
+    "A1": {
+      "feature": "West gate battlement and merlon caps",
+      "image": "street-grey.jpg",
+      "rect": [
+        0,
+        0.15,
+        0.28,
+        0.2
+      ],
+      "note": "Study shows pale chipped caps and darker damp underside; actual merlons and cornice retained, edges more regular and texture contrast flatter. Grey isolates built silhouette and relief; ignore colour-only comparisons in this pass.",
+      "defects": [
+        "Open visual matter listed in note; no grade."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        0,
+        362,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/A1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "b4b44e84b13a8e8239e97ea959f9d08ef44ab0b078ae9f59275acb917e7a4e9b"
+      },
+      "source": {
+        "path": "/tmp/thornfort16/after/street-grey.jpg",
+        "sha256": "b63008d68507541f23b35725797240476d53d122073f021116747216a3ba96d8",
+        "file": "sources/b63008d68507541f23b35725797240476d53d122073f021116747216a3ba96d8.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        0,
+        130,
+        325,
+        305
+      ],
+      "actualTile": {
+        "file": "actual/A1.png",
+        "size": [
+          325,
+          175
+        ],
+        "sha256": "6227a1f24ab796e2166d93b10bd8beb039455e679435d4b7dbcbca40be817e7d"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "087578d093b46c2c7fbcc2b78cbdf887024c29ebbbe323799db9634a7f99167f"
+      }
+    },
+    "B1": {
+      "feature": "Gallery beam intersections and tiled cover",
+      "image": "street-grey.jpg",
+      "rect": [
+        0.175,
+        0.202,
+        0.24,
+        0.21
+      ],
+      "note": "Reference exposes individual peg heads, rough timbers and shadow between boards; actual board and upright silhouette matches; peg joinery and tile roll edges remain visibly simpler. Grey isolates built silhouette and relief; ignore colour-only comparisons in this pass.",
+      "defects": [
+        "Open visual matter listed in note; no grade."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        0,
+        724,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/B1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "38831ad89c9481f02417dcae8a6cd9104fcd7356dd39c287384080390cb4786a"
+      },
+      "source": {
+        "path": "/tmp/thornfort16/after/street-grey.jpg",
+        "sha256": "b63008d68507541f23b35725797240476d53d122073f021116747216a3ba96d8",
+        "file": "sources/b63008d68507541f23b35725797240476d53d122073f021116747216a3ba96d8.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        203,
+        175,
+        482,
+        359
+      ],
+      "actualTile": {
+        "file": "actual/B1.png",
+        "size": [
+          279,
+          184
+        ],
+        "sha256": "b3be402447bcca7093f094d3a7e04046397c1a64463e0d0ac4a0a90b28205f77"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "62ff15635cc888a8bfd1e3dc26fbfdba21c23f271b6e9d612873c22615a73f45"
+      }
+    },
+    "C1": {
+      "feature": "Eastern gate crown and adjoining panel crest",
+      "image": "street-grey.jpg",
+      "rect": [
+        0.44,
+        0.2,
+        0.275,
+        0.25
+      ],
+      "note": "Study tile is almost entirely sky with last higher gate merlon and cornice at lower left; matching actual upper gate at left, additional panel crest in adjacent C2. Compare skyline step and softened edge silhouette here; weathering judged C2. Grey isolates built silhouette and relief; ignore colour-only comparisons in this pass.",
+      "defects": [
+        "Open visual matter listed in note; no grade."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        0,
+        1086,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/C1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "4ca7d4bb29b1d9dc2c2dbeb4233bb602ac23e8233c8e80ff0893f34064a50038"
+      },
+      "source": {
+        "path": "/tmp/thornfort16/after/street-grey.jpg",
+        "sha256": "b63008d68507541f23b35725797240476d53d122073f021116747216a3ba96d8",
+        "file": "sources/b63008d68507541f23b35725797240476d53d122073f021116747216a3ba96d8.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        510,
+        174,
+        830,
+        392
+      ],
+      "actualTile": {
+        "file": "actual/C1.png",
+        "size": [
+          320,
+          218
+        ],
+        "sha256": "2f3b0a227e2bb28b44c19a6e948be366a56578d7958a9ad3e574e76b3bb7976b"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "6e3c5e4d9585bd452178a74d4ac0b63847d420fdbaad64a2c50994c641492213"
+      }
+    },
+    "D1": {
+      "feature": "Tower merlons, cap and corbels",
+      "image": "street-grey.jpg",
+      "rect": [
+        0.7,
+        0.29,
+        0.277,
+        0.19
+      ],
+      "note": "Study tile is mostly sky; only tops of first three tower merlons appear at bottom. Actual selected crop shows complete crown. Judge cap edge and tier silhouette here; corbels and staining judged D2. Grey isolates built silhouette and relief; ignore colour-only comparisons in this pass.",
+      "defects": [
+        "Open visual matter listed in note; no grade."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        0,
+        1448,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/D1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "09896e2881b0d03c7a99052762edd38e8858cf8064f41c01467a928af13b0b54"
+      },
+      "source": {
+        "path": "/tmp/thornfort16/after/street-grey.jpg",
+        "sha256": "b63008d68507541f23b35725797240476d53d122073f021116747216a3ba96d8",
+        "file": "sources/b63008d68507541f23b35725797240476d53d122073f021116747216a3ba96d8.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        812,
+        252,
+        1134,
+        418
+      ],
+      "actualTile": {
+        "file": "actual/D1.png",
+        "size": [
+          322,
+          166
+        ],
+        "sha256": "8ee8a7d6398e82c4f60b4aa26491155ba90bc550f88fc1f37be80d7f32913610"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "f56659d5cdea858efa3135281ec398bcff0a264da37499d2422de3de474a217f"
+      }
+    },
+    "A2": {
+      "feature": "West jamb, broad left arch and near gate slit",
+      "image": "street-grey.jpg",
+      "rect": [
+        0,
+        0.34,
+        0.274,
+        0.37
+      ],
+      "note": "Reference shows actual dark recessed-looking slit and more individual arch arrises; actual watch gate slit is still the old shallow surface patch. Gate slit improvement remains owed; reviewed tower cut is separate. Grey isolates built silhouette and relief; ignore colour-only comparisons in this pass.",
+      "defects": [
+        "Open visual matter listed in note; no grade."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        362,
+        362,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/A2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "cbfec2bcfaa53177f810158ea6f58265cde4867d6260a0b463c18c1f5a26ee46"
+      },
+      "source": {
+        "path": "/tmp/thornfort16/after/street-grey.jpg",
+        "sha256": "b63008d68507541f23b35725797240476d53d122073f021116747216a3ba96d8",
+        "file": "sources/b63008d68507541f23b35725797240476d53d122073f021116747216a3ba96d8.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        0,
+        295,
+        318,
+        618
+      ],
+      "actualTile": {
+        "file": "actual/A2.png",
+        "size": [
+          318,
+          323
+        ],
+        "sha256": "28048eac35465b5b40de8919411a44178d9d683ee659878b4bca6e92e566eafc"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "b1fd60622dae40ca44703f757dc9cb03f51e8cbe4d1519e27e62505ca35926a0"
+      }
+    },
+    "B2": {
+      "feature": "Gate opening and deep visible arch soffit",
+      "image": "street-grey.jpg",
+      "rect": [
+        0.2,
+        0.37,
+        0.24,
+        0.34
+      ],
+      "note": "Same real open passage and deep soffit; reference mortar, chipped arch edges and stone face contrast more pronounced. Render is structural proof of thick gate opening, not runtime route validation. Grey isolates built silhouette and relief; ignore colour-only comparisons in this pass.",
+      "defects": [
+        "Open visual matter listed in note; no grade."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        362,
+        724,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/B2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "6bd8636ed1d58303e42f14820815e7f934aaaac459d3dfd597139b80fa9196ca"
+      },
+      "source": {
+        "path": "/tmp/thornfort16/after/street-grey.jpg",
+        "sha256": "b63008d68507541f23b35725797240476d53d122073f021116747216a3ba96d8",
+        "file": "sources/b63008d68507541f23b35725797240476d53d122073f021116747216a3ba96d8.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        232,
+        321,
+        511,
+        618
+      ],
+      "actualTile": {
+        "file": "actual/B2.png",
+        "size": [
+          279,
+          297
+        ],
+        "sha256": "64cf28014f02704e98d4a3ba7297499992d011565474214fb14c587bf4680f81"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "422ebcb066f567e2ef1694df34d09572bd75148ceead38eb52f72a91bd475b20"
+      }
+    },
+    "C2": {
+      "feature": "Gate east pier and bonded adjoining curtain",
+      "image": "street-grey.jpg",
+      "rect": [
+        0.425,
+        0.33,
+        0.284,
+        0.38
+      ],
+      "note": "Reference has independent wet-ledged quoins, seam and corbels; actual joined stock matching structural elements; repeated blocks and lighter face less irregular and less stained. Watch gate slit still shallow. Grey isolates built silhouette and relief; ignore colour-only comparisons in this pass.",
+      "defects": [
+        "Open visual matter listed in note; no grade."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        362,
+        1086,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/C2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "9d48b226f9987c9026e05572a37a561904ed4cd43ff2b9f0f10fab8683e45216"
+      },
+      "source": {
+        "path": "/tmp/thornfort16/after/street-grey.jpg",
+        "sha256": "b63008d68507541f23b35725797240476d53d122073f021116747216a3ba96d8",
+        "file": "sources/b63008d68507541f23b35725797240476d53d122073f021116747216a3ba96d8.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        493,
+        287,
+        823,
+        618
+      ],
+      "actualTile": {
+        "file": "actual/C2.png",
+        "size": [
+          330,
+          331
+        ],
+        "sha256": "706aa9ad4b0040383914ccdc9ed285797ec4f3eab2ab049438c08441e4d5d083"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "06b44bd3bc9157e77e7f7e21c0d92a6eacf1fec28d1289febb6390f77336ea83"
+      }
+    },
+    "D2": {
+      "feature": "Tower facade and real four-sided blind recess",
+      "image": "street-grey.jpg",
+      "rect": [
+        0.705,
+        0.36,
+        0.282,
+        0.35
+      ],
+      "note": "Actual tower jamb and blind stone backing physically separated by ~0.36 m from nominal face; study has similar slit silhouette, richer coursing and more mixed edge wear; supplemental true close/grey views show increased masonry band overlap closes trial 1 dark slits; minor straight horizontal joint remains. Grey isolates built silhouette and relief; ignore colour-only comparisons in this pass.",
+      "defects": [
+        "Open visual matter listed in note; no grade."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        362,
+        1448,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/D2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "475794afd32146fa45f7f6456b93f6f32094911230611889c005031fb436c7d2"
+      },
+      "source": {
+        "path": "/tmp/thornfort16/after/street-grey.jpg",
+        "sha256": "b63008d68507541f23b35725797240476d53d122073f021116747216a3ba96d8",
+        "file": "sources/b63008d68507541f23b35725797240476d53d122073f021116747216a3ba96d8.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        817,
+        313,
+        1145,
+        618
+      ],
+      "actualTile": {
+        "file": "actual/D2.png",
+        "size": [
+          328,
+          305
+        ],
+        "sha256": "5e8ae327c203109f94fa0694e245b3adb5207eb6ea0b5d45694407854b7c4c79"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "a55aeaa18999f71d020836c11405116462ee8de46afab1954ba3c3ecef20ca7f"
+      }
+    },
+    "A3": {
+      "feature": "West pier footing, muddy paving and cut deck",
+      "image": "street-grey.jpg",
+      "rect": [
+        0,
+        0.642,
+        0.28,
+        0.26
+      ],
+      "note": "Reference continuous mossy foot and varied dark joins; actual mud and base material profile retained but needs softer irregular water run edge; isolated sample foundation shows intentional cut. Grey isolates built silhouette and relief; ignore colour-only comparisons in this pass.",
+      "defects": [
+        "Open visual matter listed in note; no grade."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        724,
+        362,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/A3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "f60c0ea89f011c42d75ead75e3fb406099ff44128f696c14eb4b63a8ac9c60be"
+      },
+      "source": {
+        "path": "/tmp/thornfort16/after/street-grey.jpg",
+        "sha256": "b63008d68507541f23b35725797240476d53d122073f021116747216a3ba96d8",
+        "file": "sources/b63008d68507541f23b35725797240476d53d122073f021116747216a3ba96d8.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        0,
+        558,
+        325,
+        785
+      ],
+      "actualTile": {
+        "file": "actual/A3.png",
+        "size": [
+          325,
+          227
+        ],
+        "sha256": "342d930c8cbde12ff0089d4270e5ac6ca67b130a7124e0c8081981f34442569d"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "0df3e63aa74a2d389a08eeeb0e743e3e19f2f38710c3625791eb972cbd3086a9"
+      }
+    },
+    "B3": {
+      "feature": "Gate floor/threshold slab and cut deck edge",
+      "image": "street-grey.jpg",
+      "rect": [
+        0.23,
+        0.642,
+        0.26,
+        0.26
+      ],
+      "note": "Opening and flat walk retained; reference individually resolved setts and thin moss strings; actual paving reads darker and more uniform, isolated foundation edge is never a placed world terrain surface. Grey isolates built silhouette and relief; ignore colour-only comparisons in this pass.",
+      "defects": [
+        "Open visual matter listed in note; no grade."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        724,
+        724,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/B3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "7779bbd875051ec36027dca68f9a9a8ad6cb7fc2ca6b2c17de5d2cfaea972d94"
+      },
+      "source": {
+        "path": "/tmp/thornfort16/after/street-grey.jpg",
+        "sha256": "b63008d68507541f23b35725797240476d53d122073f021116747216a3ba96d8",
+        "file": "sources/b63008d68507541f23b35725797240476d53d122073f021116747216a3ba96d8.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        266,
+        558,
+        569,
+        785
+      ],
+      "actualTile": {
+        "file": "actual/B3.png",
+        "size": [
+          303,
+          227
+        ],
+        "sha256": "24518db9704fcb4df70bdaddec3f9433f2ef68d2e305697a8ddbdc0060e84b06"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "91e1514cdd90f9f7c1acb45ad0c4d02cc10e6e5d4a1d5254ba13acff4fe0b9ad"
+      }
+    },
+    "C3": {
+      "feature": "Curtain base and wall foot contact",
+      "image": "street-grey.jpg",
+      "rect": [
+        0.49,
+        0.642,
+        0.26,
+        0.26
+      ],
+      "note": "Reference dark base has nonuniform stain mottling and finer lime texture; actual wall stock planted onto deliberately layered sample slab with continuous masonry base. No terrain claim. Grey isolates built silhouette and relief; ignore colour-only comparisons in this pass.",
+      "defects": [
+        "Open visual matter listed in note; no grade."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        724,
+        1086,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/C3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "e9cff135b7761b984f7ea0812c5d361b9f5017781c1ada67930e5644df301851"
+      },
+      "source": {
+        "path": "/tmp/thornfort16/after/street-grey.jpg",
+        "sha256": "b63008d68507541f23b35725797240476d53d122073f021116747216a3ba96d8",
+        "file": "sources/b63008d68507541f23b35725797240476d53d122073f021116747216a3ba96d8.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        568,
+        558,
+        870,
+        785
+      ],
+      "actualTile": {
+        "file": "actual/C3.png",
+        "size": [
+          302,
+          227
+        ],
+        "sha256": "6580d333e026496c230c8ce2051df249869fc6a7439f82308bf6562444ddff12"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "90f5eee0ad6259c9a841011f188bc133d9cc9bd3323f9648794151085796ee23"
+      }
+    },
+    "D3": {
+      "feature": "Tower toe, deck contact and stone base",
+      "image": "street-grey.jpg",
+      "rect": [
+        0.73,
+        0.642,
+        0.27,
+        0.26
+      ],
+      "note": "Same base plinth, low damp band and joined deck; reference upper base stone variation and moss richer, actual sharp repeat and horizontal stain band still mechanically consistent. Grey isolates built silhouette and relief; ignore colour-only comparisons in this pass.",
+      "defects": [
+        "Open visual matter listed in note; no grade."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        724,
+        1448,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/D3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "9c70094bc33815f53a7a62f4406e3c05ab5e41fa3300dfcddd5336536395a22c"
+      },
+      "source": {
+        "path": "/tmp/thornfort16/after/street-grey.jpg",
+        "sha256": "b63008d68507541f23b35725797240476d53d122073f021116747216a3ba96d8",
+        "file": "sources/b63008d68507541f23b35725797240476d53d122073f021116747216a3ba96d8.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        846,
+        558,
+        1160,
+        785
+      ],
+      "actualTile": {
+        "file": "actual/D3.png",
+        "size": [
+          314,
+          227
+        ],
+        "sha256": "28ae1fa5805ef8eb1e2be56b6dd1497285284f0c3484f6c9a884dd9039cdceb6"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "5155e9a29a92a76e38cb76064c610b8d05052d46822d35ee12f6c9ff6e3dbb78"
+      }
+    }
+  },
+  "missing": [],
+  "unavailable": [],
+  "status": "review required",
+  "counts": {
+    "matched": 12
+  }
+}

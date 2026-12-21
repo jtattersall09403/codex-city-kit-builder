@@ -1,0 +1,856 @@
+{
+ "study": "343cec53726713e76adafa503b4d923936a189bf8fec2f14588bf3302b2d5cfd",
+ "assignments": "a3fe5d94b5420a705b08ce2a1acff50d8dd425ada53165dd66b1b6c58ae8227e",
+ "frames": {
+  "water.jpg": "80bc14fa96028621c1f6dc40cc73441e56079561534551c08b044b911796d6d1",
+  "water-grey.jpg": "02a0f618ec255e694b1d7ba85919dde0ed9aaa1756c5113c7acfb8c8f179dadc",
+  "water-mid.jpg": "124b372b4c734b31f5a6413491cff3dd0f471d9002a27bb94522c21278e1c74b",
+  "street.jpg": "b88ce432acd1b11151920b132e7ab7f247576f7e8247d5d41bbb05ba3050b154",
+  "street-grey.jpg": "caec54ea62d2da4519601bd36bbda19e891f4b3fd03155e52c04fb9f1cc6763f",
+  "held.jpg": "38481aeda90b80b82e85a854c351902dcaf75700ad5fc5ad3cc7a0c0a7cccfcc",
+  "held-grey.jpg": "54220192c7eaa745cbdbfc22a93289a9ac5ff55e997782fb976e37e16d14fbb8",
+  "mouth.jpg": "eb6e92e234d365d1256a5dbcf7f495641f60f7c0bc7ae7a5938b48400ec46299",
+  "mouth-grey.jpg": "1eb48fadb52355e670c963946a221d314887ea4dfa5db94414ad70b32616d49c",
+  "mouth-mid.jpg": "43701a763926452d366a3616ace5d8ddd6eb163422a32805af923fe3d7204aa5"
+ },
+ "cells": {
+  "A1": {
+   "status": "matched",
+   "studyBox": [
+    0,
+    0,
+    362,
+    362
+   ],
+   "actualBox": [
+    0,
+    4,
+    292,
+    315
+   ],
+   "finish": "water.jpg",
+   "grey": "water-grey.jpg",
+   "finishTiles": {
+    "referenceTile": {
+     "file": "reference/A1.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "b9e961ff22478f6ed6a168f28e8a6f855e43c00d8e4244c8c9cfc833b2a80a6d"
+    },
+    "actualTile": {
+     "file": "actual/A1.png",
+     "size": [
+      292,
+      311
+     ],
+     "sha256": "d6c19b601f0066b0f3e48929e41643454b767adedc0bafcd78e6a27396ba0eb3"
+    },
+    "zoom": {
+     "file": "grid/A1.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "aeb47565f99bf6f1a487685f58f19b6c1189656c0f883597e0844f95f0d15ffc"
+    }
+   },
+   "greyTiles": {
+    "referenceTile": {
+     "file": "reference/A1.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "b9e961ff22478f6ed6a168f28e8a6f855e43c00d8e4244c8c9cfc833b2a80a6d"
+    },
+    "actualTile": {
+     "file": "actual/A1.png",
+     "size": [
+      292,
+      311
+     ],
+     "sha256": "3542ba2b58a41ec14542dfae5dc8cb9faf8209ba542b7cd4f71f76069eb5d45f"
+    },
+    "zoom": {
+     "file": "grid/A1.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "cf84131f7f0ce3703cd99f3e838d5f53d92a397a993d700bec1976dab4edacdf"
+    }
+   }
+  },
+  "B1": {
+   "status": "matched",
+   "studyBox": [
+    362,
+    0,
+    724,
+    362
+   ],
+   "actualBox": [
+    291,
+    8,
+    684,
+    336
+   ],
+   "finish": "water.jpg",
+   "grey": "water-grey.jpg",
+   "finishTiles": {
+    "referenceTile": {
+     "file": "reference/B1.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "f1e5628e789909c92f0216bd07704737d6b205f2510318fb40b6c1803c3866d8"
+    },
+    "actualTile": {
+     "file": "actual/B1.png",
+     "size": [
+      393,
+      328
+     ],
+     "sha256": "30d1b99319650597cd28b7a1f54848ee91cc8b36994f1e2791095764dae07698"
+    },
+    "zoom": {
+     "file": "grid/B1.jpg",
+     "size": [
+      2427,
+      1138
+     ],
+     "sha256": "3d53facc42179ff987f4865f48f9741c148136d7adcdd6a3bc3075e5eda044b8"
+    }
+   },
+   "greyTiles": {
+    "referenceTile": {
+     "file": "reference/B1.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "f1e5628e789909c92f0216bd07704737d6b205f2510318fb40b6c1803c3866d8"
+    },
+    "actualTile": {
+     "file": "actual/B1.png",
+     "size": [
+      393,
+      328
+     ],
+     "sha256": "90ffea3ef041ca2dc6a312d0b9688a81aea63dc167dcfddf538916962db0c89d"
+    },
+    "zoom": {
+     "file": "grid/B1.jpg",
+     "size": [
+      2427,
+      1138
+     ],
+     "sha256": "f239c1c6fbbc70c3a60b15286d907fdedd3024d3722658e0384367eb00415b14"
+    }
+   }
+  },
+  "C1": {
+   "status": "matched",
+   "studyBox": [
+    724,
+    0,
+    1086,
+    362
+   ],
+   "actualBox": [
+    481,
+    0,
+    896,
+    294
+   ],
+   "finish": "water.jpg",
+   "grey": "water-grey.jpg",
+   "finishTiles": {
+    "referenceTile": {
+     "file": "reference/C1.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "123a9f3b86d60af2efa0951a4b673103e96bf81ae4a25b849db3fa802bbe763f"
+    },
+    "actualTile": {
+     "file": "actual/C1.png",
+     "size": [
+      415,
+      294
+     ],
+     "sha256": "b891bd1a21b805bcafdff79981c2cfb1f76ef97b0772b3212e49b44495646cf5"
+    },
+    "zoom": {
+     "file": "grid/C1.jpg",
+     "size": [
+      2559,
+      1138
+     ],
+     "sha256": "5636f708713648bd4045c55f9eb7144945f0ec02273899cbd62f69f4018a54b8"
+    }
+   },
+   "greyTiles": {
+    "referenceTile": {
+     "file": "reference/C1.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "123a9f3b86d60af2efa0951a4b673103e96bf81ae4a25b849db3fa802bbe763f"
+    },
+    "actualTile": {
+     "file": "actual/C1.png",
+     "size": [
+      415,
+      294
+     ],
+     "sha256": "a4d64989d466482cb30d7e6d5a020b5ebc6cadd07d77106a8172957995340a96"
+    },
+    "zoom": {
+     "file": "grid/C1.jpg",
+     "size": [
+      2559,
+      1138
+     ],
+     "sha256": "d0c51720ae931f7ed0d728d379819358bec067051fc870a44bf57d0145f9a47d"
+    }
+   }
+  },
+  "D1": {
+   "status": "matched",
+   "studyBox": [
+    1086,
+    0,
+    1448,
+    362
+   ],
+   "actualBox": [
+    750,
+    16,
+    1120,
+    345
+   ],
+   "finish": "water.jpg",
+   "grey": "water-grey.jpg",
+   "finishTiles": {
+    "referenceTile": {
+     "file": "reference/D1.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "5ddc1b11f8fdfb93372455e29f9f18e9ead432a324b9b1501abc7b3881bfc9e3"
+    },
+    "actualTile": {
+     "file": "actual/D1.png",
+     "size": [
+      370,
+      329
+     ],
+     "sha256": "fb839086aac5a6c810f98e987f733b2699aaf53d02dca2a8e2764b8eee6972b9"
+    },
+    "zoom": {
+     "file": "grid/D1.jpg",
+     "size": [
+      2289,
+      1138
+     ],
+     "sha256": "b3cc60529a06d0c3324159e016e6a50d5eedd69e9d92911442843762406dc11e"
+    }
+   },
+   "greyTiles": {
+    "referenceTile": {
+     "file": "reference/D1.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "5ddc1b11f8fdfb93372455e29f9f18e9ead432a324b9b1501abc7b3881bfc9e3"
+    },
+    "actualTile": {
+     "file": "actual/D1.png",
+     "size": [
+      370,
+      329
+     ],
+     "sha256": "28217c13897cda713766bb85404a322bb5209c10219d3c63ec13aafb3c8c6c37"
+    },
+    "zoom": {
+     "file": "grid/D1.jpg",
+     "size": [
+      2289,
+      1138
+     ],
+     "sha256": "01ed1abb65ae294fdf6c193ab42d430548f814e83f83e7c9680567a7c95edf59"
+    }
+   }
+  },
+  "A2": {
+   "status": "matched",
+   "studyBox": [
+    0,
+    362,
+    362,
+    724
+   ],
+   "actualBox": [
+    201,
+    361,
+    404,
+    580
+   ],
+   "finish": "water.jpg",
+   "grey": "water-grey.jpg",
+   "finishTiles": {
+    "referenceTile": {
+     "file": "reference/A2.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "f848d1602e9c04e93f394937271076ec0c9fee64a97db0daeb010a1bbb9c1d8f"
+    },
+    "actualTile": {
+     "file": "actual/A2.png",
+     "size": [
+      203,
+      219
+     ],
+     "sha256": "5d976277e85e033f7e92db8a693cba604ce05d82dc4f4c3632332092918d8fe7"
+    },
+    "zoom": {
+     "file": "grid/A2.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "42036d88c8b3afff297cc33521595f75f1799184c9c4f3e5e3007ae0e5ed3799"
+    }
+   },
+   "greyTiles": {
+    "referenceTile": {
+     "file": "reference/A2.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "f848d1602e9c04e93f394937271076ec0c9fee64a97db0daeb010a1bbb9c1d8f"
+    },
+    "actualTile": {
+     "file": "actual/A2.png",
+     "size": [
+      203,
+      219
+     ],
+     "sha256": "19f40ce03fd8a627def32119062e397c5646bfa0c20482a7a32cf8a9ed7a8aae"
+    },
+    "zoom": {
+     "file": "grid/A2.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "d71ac3eec1402afe36e1f749e6e6e1c82667836769e5be633716700f6253848f"
+    }
+   }
+  },
+  "B2": {
+   "status": "matched",
+   "studyBox": [
+    362,
+    362,
+    724,
+    724
+   ],
+   "actualBox": [
+    56,
+    159,
+    572,
+    630
+   ],
+   "finish": "mouth.jpg",
+   "grey": "mouth-grey.jpg",
+   "finishTiles": {
+    "referenceTile": {
+     "file": "reference/B2.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "5306d155eb2dd8ba2a8b8d0319e2cb75f4cb48c0123561e5a2929f64109524bc"
+    },
+    "actualTile": {
+     "file": "actual/B2.png",
+     "size": [
+      516,
+      471
+     ],
+     "sha256": "cd958a19e33f1043faf007bc322c89f265257f03c344f0d5bdd11ef3bec408ed"
+    },
+    "zoom": {
+     "file": "grid/B2.jpg",
+     "size": [
+      2629,
+      1138
+     ],
+     "sha256": "3a8675779a13d2d784c02751cbd3c924d4a890246f478e60430e806c05e4e3cf"
+    }
+   },
+   "greyTiles": {
+    "referenceTile": {
+     "file": "reference/B2.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "5306d155eb2dd8ba2a8b8d0319e2cb75f4cb48c0123561e5a2929f64109524bc"
+    },
+    "actualTile": {
+     "file": "actual/B2.png",
+     "size": [
+      516,
+      471
+     ],
+     "sha256": "98ae627c20fef6f32ca5830dcf219d41d22cff0b9a6e736252e6ce480235613d"
+    },
+    "zoom": {
+     "file": "grid/B2.jpg",
+     "size": [
+      2629,
+      1138
+     ],
+     "sha256": "55326a53e4460d5ff05a2b597f2453c157463d2eff70b754725cb5e8f0be528d"
+    }
+   }
+  },
+  "C2": {
+   "status": "matched",
+   "studyBox": [
+    724,
+    362,
+    1086,
+    724
+   ],
+   "actualBox": [
+    526,
+    168,
+    1064,
+    622
+   ],
+   "finish": "mouth.jpg",
+   "grey": "mouth-grey.jpg",
+   "finishTiles": {
+    "referenceTile": {
+     "file": "reference/C2.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "b0347cf49d6a303829df27b71c49274f8799fabe346a0b869e453e94483ce0a6"
+    },
+    "actualTile": {
+     "file": "actual/C2.png",
+     "size": [
+      538,
+      454
+     ],
+     "sha256": "9a65f600c95efa0c595ff4885231544c42d3dce29bfe55280abf2853ee3948ca"
+    },
+    "zoom": {
+     "file": "grid/C2.jpg",
+     "size": [
+      2629,
+      1138
+     ],
+     "sha256": "fa92fc7d9c61f341fba76f44e198c8cba935fb426772ef8bce5333371191525c"
+    }
+   },
+   "greyTiles": {
+    "referenceTile": {
+     "file": "reference/C2.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "b0347cf49d6a303829df27b71c49274f8799fabe346a0b869e453e94483ce0a6"
+    },
+    "actualTile": {
+     "file": "actual/C2.png",
+     "size": [
+      538,
+      454
+     ],
+     "sha256": "6a810918641eeb1674a9727ecce56dd563361d30589cd3332bfb6d5b0d1f09c2"
+    },
+    "zoom": {
+     "file": "grid/C2.jpg",
+     "size": [
+      2629,
+      1138
+     ],
+     "sha256": "651ddf793f771106a3807f98d9d74842219897705e1d8f97a161f3e38a211fbb"
+    }
+   }
+  },
+  "D2": {
+   "status": "matched",
+   "studyBox": [
+    1086,
+    362,
+    1448,
+    724
+   ],
+   "actualBox": [
+    828,
+    327,
+    1120,
+    588
+   ],
+   "finish": "water.jpg",
+   "grey": "water-grey.jpg",
+   "finishTiles": {
+    "referenceTile": {
+     "file": "reference/D2.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "d041ce599eaf2b4438a31bc86a43d35c71bbbb943c6a060a73c8a8acab2a0b46"
+    },
+    "actualTile": {
+     "file": "actual/D2.png",
+     "size": [
+      292,
+      261
+     ],
+     "sha256": "eb6adcd2ffe2e9cd83fe77fb86f8f1a74b98d7ff40bd8f5410c67de7994ee791"
+    },
+    "zoom": {
+     "file": "grid/D2.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "44871bc04f4414ad0982663357453963ec85f5339dbbe7eefd6fbdf34edd731a"
+    }
+   },
+   "greyTiles": {
+    "referenceTile": {
+     "file": "reference/D2.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "d041ce599eaf2b4438a31bc86a43d35c71bbbb943c6a060a73c8a8acab2a0b46"
+    },
+    "actualTile": {
+     "file": "actual/D2.png",
+     "size": [
+      292,
+      261
+     ],
+     "sha256": "1742c0b0bf348e85d2bcdb1bcc545bc862d986b51d5f56a19c7677604e8884a1"
+    },
+    "zoom": {
+     "file": "grid/D2.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "f50e944aee108656b64d4a9f83be0999e49aab47e68f8565a280de60d2267636"
+    }
+   }
+  },
+  "A3": {
+   "status": "matched",
+   "studyBox": [
+    0,
+    724,
+    362,
+    1086
+   ],
+   "actualBox": [
+    134,
+    554,
+    482,
+    790
+   ],
+   "finish": "water.jpg",
+   "grey": "water-grey.jpg",
+   "finishTiles": {
+    "referenceTile": {
+     "file": "reference/A3.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "dcb063346c5671fc0d44d071bbd05d6cc3d07621dd7a88eeef8e440d66493911"
+    },
+    "actualTile": {
+     "file": "actual/A3.png",
+     "size": [
+      348,
+      236
+     ],
+     "sha256": "2264f9bc5ef1149abc3d1fe7814809693533dcfcd119b0476b5a8eda86ad115b"
+    },
+    "zoom": {
+     "file": "grid/A3.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "3bc3521bffe031891d39a51a4b603951fac561367c19e68ae9e7c1d4d4b9a39c"
+    }
+   },
+   "greyTiles": {
+    "referenceTile": {
+     "file": "reference/A3.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "dcb063346c5671fc0d44d071bbd05d6cc3d07621dd7a88eeef8e440d66493911"
+    },
+    "actualTile": {
+     "file": "actual/A3.png",
+     "size": [
+      348,
+      236
+     ],
+     "sha256": "7141a45188a6e88c12f9ebf7e4ea9022ad838b9d046e2d56549718e69d60a273"
+    },
+    "zoom": {
+     "file": "grid/A3.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "9f2a0dee9ce38f472c5bcd0f79d9197cef328a675aef96608efe0283ac71796e"
+    }
+   }
+  },
+  "B3": {
+   "status": "matched",
+   "studyBox": [
+    362,
+    724,
+    724,
+    1086
+   ],
+   "actualBox": [
+    358,
+    588,
+    684,
+    832
+   ],
+   "finish": "water.jpg",
+   "grey": "water-grey.jpg",
+   "finishTiles": {
+    "referenceTile": {
+     "file": "reference/B3.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "5a886c04c5a0b271f70d5128189b690427af3912f5c01ac71329cce7e99d7797"
+    },
+    "actualTile": {
+     "file": "actual/B3.png",
+     "size": [
+      326,
+      244
+     ],
+     "sha256": "7dbf937f2b95545d212913e9f31b7b2a620086a5bfc6f01edc38ffad1b2cc52c"
+    },
+    "zoom": {
+     "file": "grid/B3.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "e3ec2c9df432424927dadf28df00141b681f475ece6db788f9fba4fbadb2e950"
+    }
+   },
+   "greyTiles": {
+    "referenceTile": {
+     "file": "reference/B3.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "5a886c04c5a0b271f70d5128189b690427af3912f5c01ac71329cce7e99d7797"
+    },
+    "actualTile": {
+     "file": "actual/B3.png",
+     "size": [
+      326,
+      244
+     ],
+     "sha256": "7fd220aa7f50d7ca7919aa71eda831d3e16de41e46eba51166146903c57fb728"
+    },
+    "zoom": {
+     "file": "grid/B3.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "a168a2e4e89aa4695fe41bac85e545c7b73f6f65e249e004801e4706a2a3bfa7"
+    }
+   }
+  },
+  "C3": {
+   "status": "missing",
+   "studyBox": [
+    724,
+    724,
+    1086,
+    1086
+   ],
+   "actualBox": [
+    604,
+    512,
+    908,
+    656
+   ],
+   "finish": "water.jpg",
+   "grey": "water-grey.jpg",
+   "finishTiles": {
+    "referenceTile": {
+     "file": "reference/C3.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "faeb0554acb210e74559fc467e9a35bd22f743c57bc499329619aaa4e6ffe537"
+    },
+    "actualTile": {
+     "file": "actual/C3.png",
+     "size": [
+      304,
+      144
+     ],
+     "sha256": "56a201694c6b4bfe8b1ed5200834ea0b70536246a07d97785cc1176a5f46c95a"
+    },
+    "zoom": {
+     "file": "grid/C3.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "dccbf6f2d4456fb45d7cbc7e73e866cbdfbdb749a6ebb49d712749f5aabe6884"
+    }
+   },
+   "greyTiles": {
+    "referenceTile": {
+     "file": "reference/C3.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "faeb0554acb210e74559fc467e9a35bd22f743c57bc499329619aaa4e6ffe537"
+    },
+    "actualTile": {
+     "file": "actual/C3.png",
+     "size": [
+      304,
+      144
+     ],
+     "sha256": "40484a71bd01d9a32d4887f2243e295f63cce3bb9f77c4a90e2aab3eeb85dac1"
+    },
+    "zoom": {
+     "file": "grid/C3.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "64c6ec8f89397c4c9ace2eb1503c8d32f18ad90fd6e7f30b9e937c6d3b8bedcb"
+    }
+   }
+  },
+  "D3": {
+   "status": "matched",
+   "studyBox": [
+    1086,
+    724,
+    1448,
+    1086
+   ],
+   "actualBox": [
+    716,
+    579,
+    1053,
+    832
+   ],
+   "finish": "water.jpg",
+   "grey": "water-grey.jpg",
+   "finishTiles": {
+    "referenceTile": {
+     "file": "reference/D3.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "fe93aeb87a6431c670ee3bf30a168a8aaf93827684ff4cd1587acfe2fdd1e190"
+    },
+    "actualTile": {
+     "file": "actual/D3.png",
+     "size": [
+      337,
+      253
+     ],
+     "sha256": "a648cc330631fe367e00ae4fd824f6d21e63d43069e6367345383c868083afb7"
+    },
+    "zoom": {
+     "file": "grid/D3.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "57528077a2877eb6d2be0eaa5a684d578296a77fba15b8534ef34fdf365bea81"
+    }
+   },
+   "greyTiles": {
+    "referenceTile": {
+     "file": "reference/D3.png",
+     "size": [
+      362,
+      362
+     ],
+     "sha256": "fe93aeb87a6431c670ee3bf30a168a8aaf93827684ff4cd1587acfe2fdd1e190"
+    },
+    "actualTile": {
+     "file": "actual/D3.png",
+     "size": [
+      337,
+      253
+     ],
+     "sha256": "a6df72aa1d51be01253ecd2bf7a121095eb201ebfe253831f73423a141609ad8"
+    },
+    "zoom": {
+     "file": "grid/D3.jpg",
+     "size": [
+      2241,
+      1138
+     ],
+     "sha256": "f5c11760824bd7e895f088853dd8ad135d115ee3c29bb0e5cc5b884bac7c93e0"
+    }
+   }
+  }
+ },
+ "finishCounts": {
+  "matched": 11,
+  "missing": 1
+ },
+ "finishArchiveSha256": "d12418022c1bc7593b0e20f83e78a4af5b6aed2710066d8b758b0b71f08aa9c4",
+ "greyCounts": {
+  "matched": 11,
+  "missing": 1
+ },
+ "greyArchiveSha256": "3035bd3408e641f82f7099f4f7ecec2543fc6714c28ea513fd3f203210414884"
+}

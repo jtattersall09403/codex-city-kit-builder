@@ -1,0 +1,784 @@
+{
+  "study": {
+    "path": "/tmp/thorn-cistern16/integrated/study.jpg",
+    "sha256": "343cec53726713e76adafa503b4d923936a189bf8fec2f14588bf3302b2d5cfd",
+    "file": "sources/343cec53726713e76adafa503b4d923936a189bf8fec2f14588bf3302b2d5cfd.jpeg",
+    "size": [
+      1448,
+      1086
+    ]
+  },
+  "matches": {
+    "path": "/tmp/thorn-cistern16/pairs/finish.json",
+    "file": "matches.json",
+    "sha256": "1d23551a0462108131785f53450e45414b021db025dc089cd5f6ccbbfc148a76"
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "cells": {
+    "A1": {
+      "feature": "Amber crossed gable, timber lattice and porch",
+      "note": "Cross braces and muntins are installed; this background is unchanged. Reference has chipped timber edges and richer tucked weather. Actual pane/trim simpler.",
+      "defects": [
+        "Cross braces and muntins are installed; this background is unchanged. Reference has chipped timber edges and richer tucked weather. Actual pane/trim simpler."
+      ],
+      "image": "water.jpg",
+      "rect": [
+        0,
+        0.005,
+        0.26,
+        0.37
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        0,
+        362,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/A1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "b9e961ff22478f6ed6a168f28e8a6f855e43c00d8e4244c8c9cfc833b2a80a6d"
+      },
+      "source": {
+        "path": "/tmp/thorn-cistern16/integrated/water.jpg",
+        "sha256": "80bc14fa96028621c1f6dc40cc73441e56079561534551c08b044b911796d6d1",
+        "file": "sources/80bc14fa96028621c1f6dc40cc73441e56079561534551c08b044b911796d6d1.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        0,
+        4,
+        292,
+        315
+      ],
+      "actualTile": {
+        "file": "actual/A1.png",
+        "size": [
+          292,
+          311
+        ],
+        "sha256": "d6c19b601f0066b0f3e48929e41643454b767adedc0bafcd78e6a27396ba0eb3"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "aeb47565f99bf6f1a487685f58f19b6c1189656c0f883597e0844f95f0d15ffc"
+      }
+    },
+    "B1": {
+      "feature": "Swept roof tiles and cistern upper bowl",
+      "note": "Roof and bowl silhouettes read; reference has refined architrave and raised rim weathering.",
+      "defects": [
+        "Roof and bowl silhouettes read; reference has refined architrave and raised rim weathering."
+      ],
+      "image": "water.jpg",
+      "rect": [
+        0.26,
+        0.01,
+        0.35,
+        0.39
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        0,
+        724,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/B1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "f1e5628e789909c92f0216bd07704737d6b205f2510318fb40b6c1803c3866d8"
+      },
+      "source": {
+        "path": "/tmp/thorn-cistern16/integrated/water.jpg",
+        "sha256": "80bc14fa96028621c1f6dc40cc73441e56079561534551c08b044b911796d6d1",
+        "file": "sources/80bc14fa96028621c1f6dc40cc73441e56079561534551c08b044b911796d6d1.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        291,
+        8,
+        684,
+        336
+      ],
+      "actualTile": {
+        "file": "actual/B1.png",
+        "size": [
+          393,
+          328
+        ],
+        "sha256": "30d1b99319650597cd28b7a1f54848ee91cc8b36994f1e2791095764dae07698"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B1.jpg",
+        "size": [
+          2427,
+          1138
+        ],
+        "sha256": "3d53facc42179ff987f4865f48f9741c148136d7adcdd6a3bc3075e5eda044b8"
+      }
+    },
+    "C1": {
+      "feature": "Swept roof return, triangle vents and arch haunch; top bowl at corner",
+      "note": "Actual roof bend and triangular vents align with generated cropping. Actual tile ends are shallower and vault/roof join lacks some wear. Upper bowl dark and simple. Corrected correspondence preserves original crop separately.",
+      "defects": [
+        "Tile ends solid-looking and arch/roof weathering simpler; actual bowl rim less articulated."
+      ],
+      "image": "water.jpg",
+      "rect": [
+        0.43,
+        0,
+        0.37,
+        0.35
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        0,
+        1086,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/C1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "123a9f3b86d60af2efa0951a4b673103e96bf81ae4a25b849db3fa802bbe763f"
+      },
+      "source": {
+        "path": "/tmp/thorn-cistern16/integrated/water.jpg",
+        "sha256": "80bc14fa96028621c1f6dc40cc73441e56079561534551c08b044b911796d6d1",
+        "file": "sources/80bc14fa96028621c1f6dc40cc73441e56079561534551c08b044b911796d6d1.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        481,
+        0,
+        896,
+        294
+      ],
+      "actualTile": {
+        "file": "actual/C1.png",
+        "size": [
+          415,
+          294
+        ],
+        "sha256": "b891bd1a21b805bcafdff79981c2cfb1f76ef97b0772b3212e49b44495646cf5"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C1.jpg",
+        "size": [
+          2559,
+          1138
+        ],
+        "sha256": "5636f708713648bd4045c55f9eb7144945f0ec02273899cbd62f69f4018a54b8"
+      }
+    },
+    "D1": {
+      "feature": "Tile arc and undercroft open span",
+      "note": "Actual voussoir arch, tile overhang and open sky; study asks deeper weathered blocks.",
+      "defects": [
+        "Actual voussoir arch, tile overhang and open sky; study asks deeper weathered blocks."
+      ],
+      "image": "water.jpg",
+      "rect": [
+        0.67,
+        0.02,
+        0.33,
+        0.39
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        0,
+        1448,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/D1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "5ddc1b11f8fdfb93372455e29f9f18e9ead432a324b9b1501abc7b3881bfc9e3"
+      },
+      "source": {
+        "path": "/tmp/thorn-cistern16/integrated/water.jpg",
+        "sha256": "80bc14fa96028621c1f6dc40cc73441e56079561534551c08b044b911796d6d1",
+        "file": "sources/80bc14fa96028621c1f6dc40cc73441e56079561534551c08b044b911796d6d1.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        750,
+        16,
+        1120,
+        345
+      ],
+      "actualTile": {
+        "file": "actual/D1.png",
+        "size": [
+          370,
+          329
+        ],
+        "sha256": "fb839086aac5a6c810f98e987f733b2699aaf53d02dca2a8e2764b8eee6972b9"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D1.jpg",
+        "size": [
+          2289,
+          1138
+        ],
+        "sha256": "b3cc60529a06d0c3324159e016e6a50d5eedd69e9d92911442843762406dc11e"
+      }
+    },
+    "A2": {
+      "feature": "Pot, petals, shaded woodwork and paving",
+      "note": "Actual pot and foliage register but fewer leaves, flat petals and clean rim remain.",
+      "defects": [
+        "Actual pot and foliage register but fewer leaves, flat petals and clean rim remain."
+      ],
+      "image": "water.jpg",
+      "rect": [
+        0.18,
+        0.43,
+        0.18,
+        0.26
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        362,
+        362,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/A2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "f848d1602e9c04e93f394937271076ec0c9fee64a97db0daeb010a1bbb9c1d8f"
+      },
+      "source": {
+        "path": "/tmp/thorn-cistern16/integrated/water.jpg",
+        "sha256": "80bc14fa96028621c1f6dc40cc73441e56079561534551c08b044b911796d6d1",
+        "file": "sources/80bc14fa96028621c1f6dc40cc73441e56079561534551c08b044b911796d6d1.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        201,
+        361,
+        404,
+        580
+      ],
+      "actualTile": {
+        "file": "actual/A2.png",
+        "size": [
+          203,
+          219
+        ],
+        "sha256": "5d976277e85e033f7e92db8a693cba604ce05d82dc4f4c3632332092918d8fe7"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "42036d88c8b3afff297cc33521595f75f1799184c9c4f3e5e3007ae0e5ed3799"
+      }
+    },
+    "B2": {
+      "feature": "Left carved spout and radial jade/bronze collar",
+      "note": "Hollow bore, patterned radial plates and eye/flank shapes render. Reference carved nose and brows are more organic; water is absent.",
+      "defects": [
+        "Hollow bore, patterned radial plates and eye/flank shapes render. Reference carved nose and brows are more organic; water is absent."
+      ],
+      "image": "mouth.jpg",
+      "rect": [
+        0.05,
+        0.19,
+        0.46,
+        0.56
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        362,
+        724,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/B2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "5306d155eb2dd8ba2a8b8d0319e2cb75f4cb48c0123561e5a2929f64109524bc"
+      },
+      "source": {
+        "path": "/tmp/thorn-cistern16/integrated/mouth.jpg",
+        "sha256": "eb6e92e234d365d1256a5dbcf7f495641f60f7c0bc7ae7a5938b48400ec46299",
+        "file": "sources/eb6e92e234d365d1256a5dbcf7f495641f60f7c0bc7ae7a5938b48400ec46299.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        56,
+        159,
+        572,
+        630
+      ],
+      "actualTile": {
+        "file": "actual/B2.png",
+        "size": [
+          516,
+          471
+        ],
+        "sha256": "cd958a19e33f1043faf007bc322c89f265257f03c344f0d5bdd11ef3bec408ed"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B2.jpg",
+        "size": [
+          2629,
+          1138
+        ],
+        "sha256": "3a8675779a13d2d784c02751cbd3c924d4a890246f478e60430e806c05e4e3cf"
+      }
+    },
+    "C2": {
+      "feature": "Right carved mask and annular outlet",
+      "note": "Actual bronze lines, jade face and aperture; more sculpted cohesive form, less orange metal, chipped stone and varied jade needed.",
+      "defects": [
+        "Actual bronze lines, jade face and aperture; more sculpted cohesive form, less orange metal, chipped stone and varied jade needed."
+      ],
+      "image": "mouth.jpg",
+      "rect": [
+        0.47,
+        0.2,
+        0.48,
+        0.54
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        362,
+        1086,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/C2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "b0347cf49d6a303829df27b71c49274f8799fabe346a0b869e453e94483ce0a6"
+      },
+      "source": {
+        "path": "/tmp/thorn-cistern16/integrated/mouth.jpg",
+        "sha256": "eb6e92e234d365d1256a5dbcf7f495641f60f7c0bc7ae7a5938b48400ec46299",
+        "file": "sources/eb6e92e234d365d1256a5dbcf7f495641f60f7c0bc7ae7a5938b48400ec46299.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        526,
+        168,
+        1064,
+        622
+      ],
+      "actualTile": {
+        "file": "actual/C2.png",
+        "size": [
+          538,
+          454
+        ],
+        "sha256": "9a65f600c95efa0c595ff4885231544c42d3dce29bfe55280abf2853ee3948ca"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C2.jpg",
+        "size": [
+          2629,
+          1138
+        ],
+        "sha256": "fa92fc7d9c61f341fba76f44e198c8cba935fb426772ef8bce5333371191525c"
+      }
+    },
+    "D2": {
+      "feature": "Right planter and ascent",
+      "note": "Planter and actual sample stair present, higher stair in city remains unbuilt.",
+      "defects": [
+        "Planter and actual sample stair present, higher stair in city remains unbuilt."
+      ],
+      "image": "water.jpg",
+      "rect": [
+        0.74,
+        0.39,
+        0.26,
+        0.31
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        362,
+        1448,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/D2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "d041ce599eaf2b4438a31bc86a43d35c71bbbb943c6a060a73c8a8acab2a0b46"
+      },
+      "source": {
+        "path": "/tmp/thorn-cistern16/integrated/water.jpg",
+        "sha256": "80bc14fa96028621c1f6dc40cc73441e56079561534551c08b044b911796d6d1",
+        "file": "sources/80bc14fa96028621c1f6dc40cc73441e56079561534551c08b044b911796d6d1.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        828,
+        327,
+        1120,
+        588
+      ],
+      "actualTile": {
+        "file": "actual/D2.png",
+        "size": [
+          292,
+          261
+        ],
+        "sha256": "eb6adcd2ffe2e9cd83fe77fb86f8f1a74b98d7ff40bd8f5410c67de7994ee791"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "44871bc04f4414ad0982663357453963ec85f5339dbbe7eefd6fbdf34edd731a"
+      }
+    },
+    "A3": {
+      "feature": "Left curved coping and stained paving",
+      "note": "Mitred basin coping and blockwork visible; darker waterline staining and variable arris wear still needed.",
+      "defects": [
+        "Mitred basin coping and blockwork visible; darker waterline staining and variable arris wear still needed."
+      ],
+      "image": "water.jpg",
+      "rect": [
+        0.12,
+        0.66,
+        0.31,
+        0.28
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        724,
+        362,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/A3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "dcb063346c5671fc0d44d071bbd05d6cc3d07621dd7a88eeef8e440d66493911"
+      },
+      "source": {
+        "path": "/tmp/thorn-cistern16/integrated/water.jpg",
+        "sha256": "80bc14fa96028621c1f6dc40cc73441e56079561534551c08b044b911796d6d1",
+        "file": "sources/80bc14fa96028621c1f6dc40cc73441e56079561534551c08b044b911796d6d1.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        134,
+        554,
+        482,
+        790
+      ],
+      "actualTile": {
+        "file": "actual/A3.png",
+        "size": [
+          348,
+          236
+        ],
+        "sha256": "2264f9bc5ef1149abc3d1fe7814809693533dcfcd119b0476b5a8eda86ad115b"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "3bc3521bffe031891d39a51a4b603951fac561367c19e68ae9e7c1d4d4b9a39c"
+      }
+    },
+    "B3": {
+      "feature": "Jade lozenge and bronze bevels in basin wall",
+      "note": "Layered inlay, feet and masonry bands match; reference shows finer joint moss and edge relief.",
+      "defects": [
+        "Layered inlay, feet and masonry bands match; reference shows finer joint moss and edge relief."
+      ],
+      "image": "water.jpg",
+      "rect": [
+        0.32,
+        0.7,
+        0.29,
+        0.29
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        724,
+        724,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/B3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "5a886c04c5a0b271f70d5128189b690427af3912f5c01ac71329cce7e99d7797"
+      },
+      "source": {
+        "path": "/tmp/thorn-cistern16/integrated/water.jpg",
+        "sha256": "80bc14fa96028621c1f6dc40cc73441e56079561534551c08b044b911796d6d1",
+        "file": "sources/80bc14fa96028621c1f6dc40cc73441e56079561534551c08b044b911796d6d1.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        358,
+        588,
+        684,
+        832
+      ],
+      "actualTile": {
+        "file": "actual/B3.png",
+        "size": [
+          326,
+          244
+        ],
+        "sha256": "7dbf937f2b95545d212913e9f31b7b2a620086a5bfc6f01edc38ffad1b2cc52c"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "e3ec2c9df432424927dadf28df00141b681f475ece6db788f9fba4fbadb2e950"
+      }
+    },
+    "C3": {
+      "feature": "Native water surface, flowing jet landing and splash",
+      "note": "Missing water surface, emitter and splash motion. Candidate dry ballistic path measured; native game effects unbound.",
+      "defects": [
+        "Missing water surface, emitter and splash motion. Candidate dry ballistic path measured; native game effects unbound."
+      ],
+      "image": "water.jpg",
+      "rect": [
+        0.54,
+        0.61,
+        0.27,
+        0.17
+      ],
+      "missing": true,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        724,
+        1086,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/C3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "faeb0554acb210e74559fc467e9a35bd22f743c57bc499329619aaa4e6ffe537"
+      },
+      "source": {
+        "path": "/tmp/thorn-cistern16/integrated/water.jpg",
+        "sha256": "80bc14fa96028621c1f6dc40cc73441e56079561534551c08b044b911796d6d1",
+        "file": "sources/80bc14fa96028621c1f6dc40cc73441e56079561534551c08b044b911796d6d1.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        604,
+        512,
+        908,
+        656
+      ],
+      "actualTile": {
+        "file": "actual/C3.png",
+        "size": [
+          304,
+          144
+        ],
+        "sha256": "56a201694c6b4bfe8b1ed5200834ea0b70536246a07d97785cc1176a5f46c95a"
+      },
+      "status": "missing",
+      "zoom": {
+        "file": "grid/C3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "dccbf6f2d4456fb45d7cbc7e73e866cbdfbdb749a6ebb49d712749f5aabe6884"
+      }
+    },
+    "D3": {
+      "feature": "Right basin chamfer and edge stone floor",
+      "note": "Actual right lozenge and low courses present. Bottom margins lack convincing irregular wet moss and water seal.",
+      "defects": [
+        "Actual right lozenge and low courses present. Bottom margins lack convincing irregular wet moss and water seal."
+      ],
+      "image": "water.jpg",
+      "rect": [
+        0.64,
+        0.69,
+        0.3,
+        0.3
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        724,
+        1448,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/D3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "fe93aeb87a6431c670ee3bf30a168a8aaf93827684ff4cd1587acfe2fdd1e190"
+      },
+      "source": {
+        "path": "/tmp/thorn-cistern16/integrated/water.jpg",
+        "sha256": "80bc14fa96028621c1f6dc40cc73441e56079561534551c08b044b911796d6d1",
+        "file": "sources/80bc14fa96028621c1f6dc40cc73441e56079561534551c08b044b911796d6d1.jpeg",
+        "size": [
+          1120,
+          840
+        ]
+      },
+      "actualBox": [
+        716,
+        579,
+        1053,
+        832
+      ],
+      "actualTile": {
+        "file": "actual/D3.png",
+        "size": [
+          337,
+          253
+        ],
+        "sha256": "a648cc330631fe367e00ae4fd824f6d21e63d43069e6367345383c868083afb7"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "57528077a2877eb6d2be0eaa5a684d578296a77fba15b8534ef34fdf365bea81"
+      }
+    }
+  },
+  "missing": [
+    "C3"
+  ],
+  "unavailable": [],
+  "status": "review required",
+  "counts": {
+    "matched": 11,
+    "missing": 1
+  }
+}
