@@ -34,10 +34,10 @@ Keep work on `codex/tsonac`. Read the latest [diary post](https://github.com/jta
 
 | Subject | Evidence |
 |---|---|
-| Market | [Carved doorway](workshop/patina/) · [Service screen](workshop/screens/) · [Five comparisons](workshop/studies/) |
+| Market | [Carved doorway](workshop/patina/) · [Joined return](workshop/returns/) · [Private counter](workshop/shade/) · [Matched details](workshop/studies/) |
 | Smith | [Workstation clearance and ash drains](workshop/forge/) |
 | Council | [Velothi niche and Ayleid ribs](workshop/undercroft/) |
-| Landing | [Raft, moorings and water tests](workshop/landing/) |
-| Hist Square | [Owned-asset reservation trial](workshop/roots/) |
-| Furnishing | [Integration routes and refusals](workshop/fixtures/) |
+| Landing | [Raft, moorings and water tests](workshop/landing/) · [Shore and road trial](workshop/ground-fit/) |
+| Hist Square | [Owned-asset reservation trial](workshop/roots/) · [Camera checks](workshop/scale/) |
+| Furnishing | [Integration routes and refusals](workshop/fixtures/) · [Sap seller’s sign and lamp](workshop/trade-sign/) |
 | Game packaging | [Repeat costs and lighting](workshop/budget/) · [Coexistence with Thorn](workshop/bindings/) |

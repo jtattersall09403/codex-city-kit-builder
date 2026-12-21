@@ -34,3 +34,5 @@ python -B cities/tsonac/workshop/studies/compare.py Berth --check
 [Quay crane](Crane.png) · [Sources](Crane.sha256) · [Prompt](Crane.txt). Check the swing and block clearance against the occupied landing.
 
 [Return measurements](MarketReturn.json) · [Private setting](CounterView.json)
+
+[Sap disc, receiver and lamp](SapSign.json) · [Wall and swing measurements](../trade-sign/)

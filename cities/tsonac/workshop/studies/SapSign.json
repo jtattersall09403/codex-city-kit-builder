@@ -1,0 +1,154 @@
+{
+ "folder": "trade-sign",
+ "cameras": {
+  "main": [
+   "near",
+   "grey",
+   "mid"
+  ]
+ },
+ "keys": [],
+ "cells": {
+  "A1": [
+   "Arm end",
+   "main",
+   [
+    57,
+    80,
+    138,
+    139
+   ],
+   "Square end shows a blurred end plate. The study has a checked round end. Recheck on the game carrier."
+  ],
+  "B1": [
+   "Arm and ties",
+   "main",
+   [
+    150,
+    109,
+    218,
+    169
+   ],
+   "Two vertical bindings contact the beam but the study windings around it are absent from the gauge."
+  ],
+  "C1": [
+   "Wall seat",
+   "main",
+   [
+    365,
+    110,
+    183,
+    189
+   ],
+   "Pale projecting receiver carries the square arm on peened fixings. Heads become hexagonal at mid."
+  ],
+  "D1": [
+   "Lamp pin",
+   "main",
+   [
+    592,
+    118,
+    215,
+    145
+   ],
+   "Wall lug supports the loop. At mid the curved iron flattens and a bright face appears on the peg tip."
+  ],
+  "A2": [
+   "Outer reed rim",
+   "main",
+   [
+    47,
+    237,
+    154,
+    228
+   ],
+   "Outer triple reed hoop retains the profile. Upper lashing details drop at mid. Wicker follows a square weave."
+  ],
+  "B2": [
+   "Drop",
+   "main",
+   [
+    178,
+    272,
+    153,
+    149
+   ],
+   "Raised luminous drop stays distinct. The study shows a darker painted motif in a radial weave."
+  ],
+  "C2": [
+   "Pendant set",
+   "main",
+   [
+    371,
+    207,
+    154,
+    202
+   ],
+   "Three pendants hang in the same order, with a longer central bone. Shaft taper diminishes at mid."
+  ],
+  "D2": [
+   "Lamp panes",
+   "main",
+   [
+    547,
+    230,
+    243,
+    249
+   ],
+   "Amber panels stand clear of the wall bracket. Roof ventilation slots and frame braces go at mid. Flame and light require the runtime emitter."
+  ],
+  "A3": [
+   "Lashing",
+   "main",
+   [
+    43,
+    394,
+    174,
+    183
+   ],
+   "Thread bridges across the lower hoop disappear at mid. The dark outline stays readable."
+  ],
+  "B3": [
+   "Bowl",
+   "main",
+   [
+    156,
+    385,
+    208,
+    171
+   ],
+   "Wide bowl and short base read in both cuts. Rim nearly merges with fill in the finished model."
+  ],
+  "C3": [
+   "Lower trim",
+   "main",
+   [
+    259,
+    402,
+    152,
+    198
+   ],
+   "Lower edge shadow clears the joint despite the change in hoop profile. Wall lacks the pitted texture."
+  ],
+  "D3": [
+   "Finial",
+   "main",
+   [
+    541,
+    394,
+    226,
+    173
+   ],
+   "Faceted stepped base and finial survive, losing three braces and rivets at mid. Wall illumination remains to be qualified."
+  ]
+ },
+ "images": {
+  "near": "2c5644a0ea30b3a95bd101cc5bcbcc90161e71085b145169e4cdb208b945e697",
+  "grey": "af40b49f94e104278f8f0bbd88f129ad0d30efde1c399cd4a8392a0d10d33a33",
+  "mid": "e2200d923a50353246dda6990824423bd5f7f3f0674a0c501ea323bfc99a17e2"
+ },
+ "source": "650bbf42d7a64d079ec7733eb3aef332c27ab58d188ba50c47966664c3c4e820",
+ "missing": [
+  "B1"
+ ]
+}
