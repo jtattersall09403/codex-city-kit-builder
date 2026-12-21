@@ -432,7 +432,7 @@ def lean(f,width,front,lift):
     _straight(f,pt,width,-.214,-front,round(abs(front)/.763),Random(f.key+'/shed'),outshut=True)
 
 
-def post_binding(f,x,y,z,r,n):
+def post_binding(f,x,y,z,r,n,*,buried=None):
     """Continuous wound joint, omitting the buried caps of adjacent turns."""
     if f.lod:return
     count=30
@@ -446,6 +446,12 @@ def post_binding(f,x,y,z,r,n):
             ring.append((x+radius*cos(a),y+radius*sin(a),h))
         if last:
             for i in range(count):
+                # A solid wall may surround the return. Keep the stations on
+                # both sides of the bed and preserve the complete UV development.
+                if buried is not None and f.profile=='game':
+                    band=(last[i-1],last[i],ring[i],ring[i-1])
+                    if all(buried(*p) for p in band):
+                        continue
                 u,v=tau*r*(i-1)/count,tau*r*i/count
                 lo,hi=.043*(k-1)/3,.043*k/3
                 f.face('cord',[last[i-1],last[i],ring[i],ring[i-1]],uv=[(u,lo),(v,lo),(v,hi),(u,hi)])

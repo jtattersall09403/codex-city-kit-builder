@@ -28,14 +28,17 @@ def casement(f):
   f.beam('bronze',(s*.069,-.06,1.16),(s*.069,-.156,1.16),.046,rounds=7)
   from fittings import hoop
   hoop(f,s*.069,-.146,1.108,.052,.013,'bronze')
-def ironwork(f,x,s,z):
+def ironwork(f,x,s,z,*,compact=False):
  if f.lod:return
- f.box('iron',x,-.231,z,.389,.023,.049,.004)
- f.turn('iron',x-.198*s,-.219,[(z-.064,.028),(z+.064,.028)],6)
+ if compact:
+  from metalstock import strap
+  strap(f,'iron',x,-.231,z,.389,.023,.049,.004)
+ else:f.box('iron',x,-.231,z,.389,.023,.049,.004)
+ f.turn('iron',x-.198*s,-.219,[(z-.064,.028),(z+.064,.028)],6,game_error=.0008 if compact else None)
  for j in [-1,0,1]:
   xx=x+j*.129
-  stud(f,'bronze',(xx,-.24,z),(xx,-.257,z),.027,rounds=5)
-def casing(f,w,b,h,timber,brick):
+  stud(f,'bronze',(xx,-.24,z),(xx,-.257,z),.027,rounds=5,compact=compact)
+def casing(f,w,b,h,timber,brick,*,compact=False):
  if f.lod:return
  B=f.box
  for s in [-1,1]:
@@ -44,7 +47,7 @@ def casing(f,w,b,h,timber,brick):
    if brick:
     for i in [-1,0,1]:B('oak',x+i*.142,-.129,b+h/2,.14,.103,h-.022,.009)
     for z in [b+.22,b+h-.22]:B('oak',x,-.182,z,.428,.067,.105,.006)
-   for z in [b+.22,b+h-.22]:ironwork(f,x,s,z)
+   for z in [b+.22,b+h-.22]:ironwork(f,x,s,z,compact=compact)
   B('oak',s*(w*.5-.027),.079,b+h/2,.067,.117,h,.009)
  for z in [b+.031,b+h-.031]:
   f.beam('oak',(-w*.5,.049,z),(w*.5,.049,z),.069,.089,.008)

@@ -26,7 +26,7 @@ def leaf(f):
   B('iron',s*.141,-.047,1.075,.127,.040,.259,.009)
   f.beam('bronze',(s*.141,-.062,1.114),(s*.141,-.152,1.114),.043,rounds=7)
   loop(f,'bronze',s*.141,-.143,1.053,.061,.0083,s*1.782)
-def bay(f,m,kind='light',bars=False,*,glass_shift=(0.,0.)):
+def bay(f,m,kind='light',bars=False,*,glass_shift=(0.,0.),compact=False):
  B=f.box
  timber=m=='plaster';wood='oak' if timber else 'freestone'
  door=kind=='entry'
@@ -47,7 +47,7 @@ def bay(f,m,kind='light',bars=False,*,glass_shift=(0.,0.)):
 
   else:
    f.socket('light',0,0,b)
-   joinery.casing(f,w,b,h,timber,m=='brick')
+   joinery.casing(f,w,b,h,timber,m=='brick',compact=compact)
    from quarries import pane
    pane(f,0,.183,b+h/2,w,.045,h,shift=glass_shift,bed=.029)
    for i in range(1,4 if not bars else 7):

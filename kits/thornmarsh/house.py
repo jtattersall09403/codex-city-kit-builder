@@ -18,7 +18,7 @@ BAY, RISE = 3.2, 3.4
 STYLES = ('dres', 'reed', 'imperial', 'temple', 'palace')
 
 
-def _window(f, reed):
+def _window(f, reed, *, compact=False):
     b = f.box
     f.socket('light', 0, 0, 1.01)
     if reed:
@@ -44,8 +44,13 @@ def _window(f, reed):
         for dx in (-.19, 0, .19):
             b('cedar', x+dx, -.081, 1.73, .186, .114, 1.425, .007)
         for h in (1.176, 2.284):
-            b('iron', x-.068*s, -.151, h, .613, .043, .056, .006)
-            f.turn('bronze', .684*s, -.153, [(h-.067,.033),(h+.068,.033)], 8)
+            if compact:
+                from metalstock import strap
+                strap(f,'iron',x-.068*s,-.151,h,.613,.043,.056,.006)
+            else:
+                b('iron', x-.068*s, -.151, h, .613, .043, .056, .006)
+            f.turn('bronze', .684*s, -.153, [(h-.067,.033),(h+.068,.033)], 8,
+                   game_error=.0008 if compact else None)
         f.beam('oak', (x-.21*s, -.151, 1.19), (x+.21*s, -.151, 2.264), .071, .056, .008)
 
 
@@ -60,12 +65,28 @@ def _bay(f, family, door):
     f.hit(0,.192,RISE,BAY,.137,.078)
 
 
+def _reed_bed(x,y,z):
+    # In the opaque side panel, well behind the weather face. The panel
+    # triangle and winding checks in test_thorn_bays guard both stations.
+    return abs(abs(x)-1.47)<.12 and .035<y<.17 and 2.80<z<3.01
+
+
 def _wall(f, family, door):
+    compact = not door and not f.lod and f.profile=='game'
     if not door:
         # Fixed windows. A shot cannot penetrate the grille into an empty shell.
         f.hit(0, .227 if family == 'reed' else .173, 1.73, 1.16, .087, 1.44)
     if family == 'imperial':
-        streets.bay(f, 'brick', 'entry' if door else 'light')
+        streets.bay(f, 'brick', 'entry' if door else 'light',compact=compact)
+        if f.lod and not door:
+            # Preserve the depth break at the open leaves, cleats and sill
+            # corbels. The iron and individual edge cuts resolve only up close.
+            for side in (-1,1):
+                x = side*1.048
+                f.box('oak',x,-.129,1.73,.424,.103,1.418)
+                for z in (1.23,2.23):
+                    f.box('oak',x,-.182,z,.428,.067,.105)
+                f.box('freestone',side*.486,-.128,.826,.142,.244,.26)
         return
     reed = family == 'reed'
     b = f.box
@@ -81,7 +102,8 @@ def _wall(f, family, door):
             f.turn(m, toe, .047, [(0,.211),(.461,.203),(2.71,.143),(3.25,.176)], 12)
         else:
             f.beam('drift', (s*1.47, .018, 0), (s*1.47, .018, RISE), .224, rounds=9)
-            thatching.post_binding(f, s*1.47, .018, 2.82, .118, 4)
+            thatching.post_binding(f, s*1.47, .018, 2.82, .118, 4,
+                                   buried=_reed_bed if compact else None)
             for k in range(3):
                 x = s*(half+.281+k*.188)
                 f.beam('drift', (x, .013, .085), (x+.02*s, .013, 3.2), .067, rounds=6)
@@ -100,7 +122,7 @@ def _wall(f, family, door):
     else:
         b(m, 0, .19, low/2, 2*half, .38, low, hit=True)
         b(timber, 0, -.025, .943, 1.614, .469, .136, .018)
-        _window(f, reed)
+        _window(f, reed, compact=compact and family=='dres')
     b(timber, 0, .031, top+.048, 2*half+.381, .387, .113, .012)
     if not reed:
         rise = .624 if door else .443
