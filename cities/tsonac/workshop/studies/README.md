@@ -10,3 +10,17 @@ Each image is a generated visual target. Each input was copied to a SHA-256 dire
 | [Berth](Berth.png) | Three timber treads up to the apron between two posts. The full quay also needs the cargo operation. | [Inputs](Berth.sha256) | [Prompt](Berth.txt) |
 | [Fireback](Fireback.png) | Test the riveted hood, firebrick and grated return drains. Leave the inside of the fireplace free for a native workstation. | [Inputs](Fireback.sha256) | [Prompt](Fireback.txt) |
 
+| [Market return](MarketReturn.png) | Check the same three-crested head and the woven blind together in a roofed recess. The serving sill is inside on the right. | [Inputs](MarketReturn.sha256) | [Prompt](MarketReturn.txt) |
+
+## Review the models
+
+[Market beam](Soffit.json) · [Niche and rib](Undercroft.json) · [Rush blind](Blind.json) · [Raft and steps](Berth.json) · [Forge](Fireback.json)
+
+Each of the five trials has twelve explicit pixel rectangles, a named camera, three image fingerprints per camera and findings. The paired review requires the same projection, sun, placement and dimensions for grey, colour and forced mid. It also checks that the grey and colour use the same underlying geometry. Material appearance and installation need their own checks.
+
+From the repository root, replace Berth with any study identifier above. Use a new scratch folder to rebuild native crops. The second command validates the checked-in records without retaining any duplicate images.
+
+~~~sh
+python -B cities/tsonac/workshop/studies/compare.py Berth work/BerthCheck
+python -B cities/tsonac/workshop/studies/compare.py Berth --check
+~~~

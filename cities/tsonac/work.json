@@ -12,7 +12,7 @@
       "title": "Calibrate Stone-Sleeper construction and the buried layers",
       "area": "Cultural references and scale",
       "finding": "The new inlet panorama governs composition. Its scale and the separate compass generations need checks against player dimensions.",
-      "next": "Check the two earlier stone traditions, screens and wall finishes. Resolve the scale and forge sightline with measured upper and lower approaches.",
+      "next": "Test the gate, historic fabric, reveals and local working details at real scale. Resolve the forge sightline and matched scale.",
       "accept": "Each family has a dated source, dimensions, local fabrication and load path. All twelve study features have inspected grey and finished matches and a same-lens forced-mid check.",
       "status": "active",
       "requires": [],
@@ -21,7 +21,9 @@
       "evidence": [
         "Checked 19 source PNGs and four full compass crops. All four quadrants match their references pixel for pixel.",
         "Discovery held-out errors are 35 px at the crane and 216.3 px at the forge. The south view places the West Way arch across the Hist. Workshop scale remains open.",
-        "18 shared parts surveyed at both cuts. The 3.60 m lintel was assessed against 12 enlarged matches on two builds."
+        "18 shared parts surveyed at both cuts. The 3.60 m lintel was assessed against 12 enlarged matches on two builds.",
+        "The Velothi back passed 18,605 rays per cut. The ivory arch now retains twelve mitres at mid and the apex is within 0.4 mm on both cuts.",
+        "Five further physical studies checked at twelve features in three passes each. Upper wall, daylight, wet edges and actual switch defects remain open."
       ],
       "links": []
     },
@@ -92,7 +94,7 @@
       "title": "Check fixed fittings and interfaces for usable items",
       "area": "Fixtures and household craft",
       "finding": "Crane parts, lamp seats, forge hardware, woven sign discs, sockets and interior furniture have different owners and interaction volumes.",
-      "next": "Test the real workstation and animation sweep. Check the crane, sign and lamp interfaces, blind, ledges and indoor fixtures.",
+      "next": "Test the blind against the sales ledge, route and privacy angles. Verify signs, lamp mounts, crane movement and reserved furniture.",
       "accept": "Stationary detail, native item allowances, working clearances, lamp positions and variation survive measured repetitions and material changes.",
       "status": "active",
       "requires": [
@@ -101,7 +103,8 @@
       "gates": [],
       "tested": true,
       "evidence": [
-        "Reworked forge clears the original 223 mm stress case and measured contacts agree within 2 mm across near, mid and collision. Seven shapes, 10,890 near triangles."
+        "Reworked forge clears the original 223 mm stress case and measured contacts agree within 2 mm across near, mid and collision. Seven shapes, 10,890 near triangles.",
+        "91,160 rays per cut at the opaque mat. The near tassel simplifies to one line at mid. Edge sightlines around this free test panel need a fitted recess."
       ],
       "links": []
     },
