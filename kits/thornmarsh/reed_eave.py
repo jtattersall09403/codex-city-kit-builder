@@ -4,6 +4,7 @@ Open bay only. The wall and remaining roof beyond y=1.35 belong to the host.
 from math import cos,hypot,isfinite,pi,sin,tau
 import numpy as np
 from thatching import _reed
+from worked import loft_grain
 
 
 def _wrap(f,x,z,n=3):
@@ -55,6 +56,24 @@ def _fork(f,x,direction,plate):
                                     (side*u,z+.018)][::side],-.07,.012)
 
 
+def _lash(f,x,direction,plate):
+    # Crossed turns in front of the knee seat. Bury both tails in the plate.
+    for side in (-1,1):
+        for dx in ([0] if f.lod else [-.018,.018]):
+            c=x+direction*.54+dx
+            path=[(c-side*.118,.048,plate+.206),(c-side*.111,-.013,plate+.215),
+                  (c,-.023 if side==1 else -.045,plate+.107),
+                  (c+side*.101,-.014,plate+.008),(c+side*.105,.057,plate+.022)]
+            _reed(f,'cord',path,.025 if f.lod else .019,4,guide=(1,0,0))
+    if not f.lod:
+        # Paired cut-straw chevrons follow the post surface under each fork.
+        for z in (plate-1.16,plate-.635):
+            for side in (-1,1):
+                path=[(x+side*r,.14-(.14**2-r*r)**.5,z+lift)
+                      for r,lift in [(0,0),(.056,.127),(.105,.217)]]
+                _reed(f,'straw',path,.011,4,guide=(0,1,0))
+
+
 def _roof(f,width,height,stations):
     h=height-1.06
     # Rafter top rises 0.32 m/m. Flat heel from -0.58 to +0.28 on plate.
@@ -73,18 +92,18 @@ def _roof(f,width,height,stations):
              (-.767,bed(-.58)+.153),(-.762,bed(-.58)+.074),
              (-.708,bed(-.58)+.017)]
     if f.lod:profile=[profile[i] for i in (0,1,2,5,7,9,10)]
-    n=max(7,round(width/.238))
+    n=max(7,round(width/.302))
     cuts=np.linspace(-width/2,width/2,n+1)
     # Meter-developed V follows the curved fibre direction around the nose.
     v=np.r_[0,np.cumsum([hypot(y-Y,z-Z) for (y,z),(Y,Z) in zip(profile,profile[1:]+profile[:1])])]
     def section(x,lift):
-        return [(x,y-(lift*.55 if y<-.61 else 0), z+(lift if i>=2 else 0))
+        return [(x,y-(lift*.55 if y<-.61 else 0), z+(lift if 2<i<len(profile)-1 else 0))
                 for i,(y,z) in enumerate(profile)]
     rows=[]
     for i,x in enumerate(cuts):
         rows.append(section(x,0))
         if not f.lod and i<n:
-            rows.append(section((x+cuts[i+1])/2,.021+.009*sin(i*3.1+.39)))
+            rows.append(section((x+cuts[i+1])/2,.028+.014*sin(i*2.41+.39)))
     for left,right in zip(rows,rows[1:]):
         u,U=left[0][0],right[0][0]
         for j in range(len(left)):
@@ -96,17 +115,37 @@ def _roof(f,width,height,stations):
         centre=(ring[0][0],-.4,bed(-.4)+.124)
         for j in range(len(ring)):
             f.face('rush',[centre,ring[j-1],ring[j]][::sign])
+    # A second course rolls over the first. Its rear cut beds inside the
+    # rising roof. Leave the underside and all five rafter bearings intact.
+    top=[(-.53,.255),(.58,.211),(.58,.282),(-.33,.412),
+         (-.497,.405),(-.574,.371),(-.596,.309)]
+    if f.lod:top=[top[j] for j in (0,1,2,4,6)]
+    profile=[(y,bed(y)+a) for y,a in top]
+    v=np.r_[0,np.cumsum([hypot(y-Y,z-Z) for (y,z),(Y,Z) in zip(profile,profile[1:]+profile[:1])])]
+    upper=[]
+    for i,x in enumerate(cuts):
+        lift=0 if i in (0,n) else .021*sin(2.64*i)
+        upper.append([(x,y-lift if y<-.3 else y,z+lift if j>=3 else z)
+                      for j,(y,z) in enumerate(profile)])
+    for left,right in zip(upper,upper[1:]):
+        u,U=left[0][0],right[0][0]
+        for j in range(len(left)):
+            k=(j+1)%len(left)
+            f.face('rush',[left[j],left[k],right[k],right[j]],
+                   uv=[(u,v[j]),(u,v[j+1]),(U,v[j+1]),(U,v[j])])
+    for sign,ring in [(-1,upper[0]),(1,upper[-1])]:
+        f.face('rush',ring[::sign])
     for i in range(1,n,3):
         # Double rope turns at the thick folded lip. The return bites into
         # the backing sheaf, beneath the eave.
         for dx in ([0] if f.lod else [-.021,.021]):
             x=cuts[i]+dx
-            path=[(x,.55,bed(.55)+.243),(x,.06,bed(.06)+.281),
-                  (x,-.43,bed(-.43)+.305),(x,-.62,bed(-.58)+.293),
+            path=[(x,.57,bed(.57)+.255),(x,-.33,bed(-.33)+.457),
+                  (x,-.512,bed(-.512)+.451),(x,-.642,bed(-.58)+.301),
                   (x,-.735,bed(-.58)+.239),(x,-.788,bed(-.58)+.152),
                   (x,-.782,bed(-.58)+.061),(x,-.716,bed(-.58)-.002),
                   (x,-.58,bed(-.58)-.014),(x,-.37,bed(-.37)+.017)]
-            _reed(f,'cord',path,.028 if f.lod else .022,4 if f.lod else 5,guide=(1,0,0))
+            _reed(f,'cord',path,.028 if f.lod else .022,4,guide=(1,0,0))
     # f._beam_frame selects its second transverse axis along X here.
     f.hit_beam((0,-.58,bed(-.58)+.13),(0,1.35,bed(1.35)+.13),.24,width)
     f.hit(0,-.667,bed(-.58)+.138,width,.174,.216)
@@ -154,9 +193,13 @@ def build(f,width=4.0,height=4.0):
         for z in (.19,plate-.79):
             _wrap(f,x,z)
         _fork(f,x,direction,plate)
+        _lash(f,x,direction,plate)
     # A fully dressed stock beam perturbs the head and heel before the
     # relief pass. Cut the plate from metric rings so the seats stay flat.
     section=[(0.,plate),(.28,plate),(.28,plate+.24),(0.,plate+.24)]
-    f.loft('drift',[[(x,y,z) for y,z in section] for x in (-width/2,width/2)])
+    # Force the same longitudinal chart on the four-sided plate at both cuts.
+    rings=[[(x,y,z) for y,z in section] for x in (-width/2,width/2)]
+    if not loft_grain(f,'drift',rings,(0,0),True):
+        raise ValueError('invalid eave plate')
     f.hit(0,.14,plate+.12,width,.28,.24)
     _roof(f,width,height,np.linspace(-end,end,5))

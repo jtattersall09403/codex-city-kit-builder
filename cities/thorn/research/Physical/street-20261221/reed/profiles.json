@@ -1,0 +1,65 @@
+{
+  "meta": "7fe73533548aaef6095126c698a4b217aa46ade927cf11555f9c317b9ce1c4bd",
+  "profiles": [
+    {
+      "key": "ReedStandard",
+      "width": 4.0,
+      "level": 0,
+      "rawTriangles": 3358,
+      "profileProbes": 366,
+      "layerOverlapMm": [
+        28.071178522201645,
+        79.93347404704387
+      ],
+      "lintelGrainDegFromHorizontal": [
+        0.0,
+        9.186826505410352e-14
+      ]
+    },
+    {
+      "key": "ReedStandard",
+      "width": 4.0,
+      "level": 1,
+      "rawTriangles": 1248,
+      "profileProbes": 366,
+      "layerOverlapMm": [
+        26.88448017545797,
+        62.43259704082993
+      ],
+      "lintelGrainDegFromHorizontal": [
+        0.0,
+        9.186826505410352e-14
+      ]
+    },
+    {
+      "key": "ReedNarrow",
+      "width": 3.2,
+      "level": 0,
+      "rawTriangles": 3242,
+      "profileProbes": 366,
+      "layerOverlapMm": [
+        27.931782260224747,
+        76.77039177170553
+      ],
+      "lintelGrainDegFromHorizontal": [
+        8.707050591312604e-15,
+        4.175830382026983e-14
+      ]
+    },
+    {
+      "key": "ReedNarrow",
+      "width": 3.2,
+      "level": 1,
+      "rawTriangles": 1200,
+      "profileProbes": 366,
+      "layerOverlapMm": [
+        26.85324010956247,
+        63.87043204105591
+      ],
+      "lintelGrainDegFromHorizontal": [
+        8.707050591312604e-15,
+        4.175830382026983e-14
+      ]
+    }
+  ]
+}

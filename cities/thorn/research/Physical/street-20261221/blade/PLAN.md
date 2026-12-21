@@ -1,0 +1,12 @@
+# Paired entry stock, repeated frontage trial
+
+The original generated three-panel study establishes a pointed outer basalt reveal, narrow amber high slots, red support shafts receding from dark bases, restrained metal collars and a continuous blackened wall base on its left panel. Mainland Dres in CULTURAL-IDENTITY.md requires a broad battered base, narrowed upper volume and deep pointed openings. Keep the roof as an independent bearing assembly. In a run only selected hall or yard ends should carry the high tiled sweep.
+
+Current comparison input is batch/v2/Standard and batch/v2/Narrow34. Run python sections.py /path/to/v2 to reproduce before.jsonl. Horizontal cuts in the packed triangle buffers measure the front-most vertex and the separation of the two interpolated normals there. Width minus the full section span gives the actual repeated gap where identical bays meet. The 44 degree smoothing threshold in kits/core/relief.py masks the front arris. Actual normal breaks at the 715 and 1660 mm stations are zero at both widths and cuts. The tip moves by <1.3 mm from the lower station to 3680 mm height. Repetition would produce a row of round-looking shafts; narrow boot gap is only 46–47 mm at both lower and upper stations. The standard bay has 447–448 mm.
+
+Trial acceptance at 4 m height and 3.2 or 4 m width
+
+- Retain 1.5 m clear nominal throat to 2.1 m. No triangle or hull bounds entering the conservative 1.46 × 2.08 m core and no stock outside either party plane. Floor z=0, nominal 320 mm wall behind y=0 and top of wall plate at 4 m.
+- Facet-normal break above 45 degrees at all four shaft stations. Standard stance and controlled inward canted stance. Both need a visibly stepped black foundation and tapered boot with at least 30 mm more gap at z=.485 than z=.16 in a repeat and a broader elevated stem separation. Retain low wall dado, avoid independent pillars with no wall seat. Keep projection below 850 mm.
+- Foot and top each receive a positive seat at nine witnesses per support on both cuts. Upper witness follows actual socket. Additional witnesses through the recessed high light must hit its amber backing behind the wall face, not a proud painted patch. No hood over the entrance.
+- Near target 2,000 triangles, forced mid 900, at most six material groups. Recheck oriented half-UV and geometry. Test both controlled upper offsets and the narrower repeat under the same camera before any grading. Keep the original atlas available as the control.

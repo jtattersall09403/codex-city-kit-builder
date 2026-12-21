@@ -12,6 +12,12 @@ Use the [selected overview](concepts/overview.png) for composition and [merchant
 
 The [replanned district](blocks/district.json) and matching [blueprint](blocks/blueprint.json) are a working interpretation. The selected overview governs corrections to the skyline, stele, climb and waterfront. Test a more distant western hill for Thornmoth. The measured allocation covers 16,391.36 m² with 45 blocks, 64 envelopes and 51 named outdoor spaces. The palace now has 462.02 m² of occupied podium, 299.43 m² of gallery and 179.28 m² of upper tier. Two pylons crown the nested terraces; the east shore has a linked stilt frontage. The second [waterfront revision](blocks/eastern.png) locates StoneMarket within 3.42 m of the stilt deck and preserves the existing WaterGate, with an authored balance/porter/rain court and 2 m reserved public approach. The same 48 identities and all protected paths remain. The [repeat fit](blocks/alternatives/shore-wide-fit.json) confirms unchanged physical merchant geometry and reservation. The dry southern approach, field network and detached western hill fort follow the measured terrain. See [plan, massing and remaining discrepancies](blocks/README.md). This is the working allocation; matching physical geometry, room and furnishing proofs remain open.
 
+### 21 December · Three street traditions at two widths
+
+[Street gallery and native replay](research/Physical/street-20261221/)
+
+The blade rear collision probes now pass and the lintel grain stays horizontal at forced mid. The 18 paired views reveal loose bindings and small interruptions in the arch. Native checks expose daylight through the standard blade wall. Test revised joints and rope bearing on both widths. No level credit.
+
 ### 21 December · Shared street and furnishing trials
 
 [Actual mesh gallery and measurements](research/Physical/stock-batches-20261221/) · [Integration guard](research/Physical/stock-batches-20261221/furnishing/adapter/)
