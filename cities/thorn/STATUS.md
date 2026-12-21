@@ -6,23 +6,25 @@
 
 The opening overview and five linked views preserve the pre-repair geometry. See the [current gables and reed roofs](research/Physical/L1-02/returns.jpg), [fort](research/Physical/L1-02/garrison.jpg), [interior returns](research/Physical/L1-02/inside.jpg) and [reset arches](research/Physical/L1-02/arches.jpg). The generated concept shows the art direction. The visible terrain edge is the limit of the survey. These are offline previews. The game has no deployment from this branch.
 
-## Review position · 20 December 2026
+## Review position · 21 December 2026
 
-**One of 22 subjects at 90%.** L1-01 covers [cultural references and scale](research/Physical/L1-01/comparison.md). Its 57 original evidence files passed archive verification. A [focused comparison](research/Physical/L1-02/joints.md) checks the changed stock against that milestone. The [register](work.json) retains the assessed result separately from physical and game acceptance. Level 1 has five open subjects, Level 2 has four and Level 3 has twelve.
+**Two of 22 subjects have reached the 90% workshop milestone.** L1-01 covers [cultural references and scale](research/Physical/L1-01/comparison.md). L1-02 covers [profiles, joints and wear](research/Physical/L1-02/bearing.md), including the gable valleys, ties, loading brackets and stone beds. The [register](work.json) separates these results from final verification. The current archive audit covers 102 distinct records. Four Level 1 subjects, four Level 2 subjects and twelve Level 3 subjects remain below target.
+
+[Roof intersections](research/Physical/L1-02/bearing/valleys.jpg) · [Working ends](research/Physical/L1-02/bearing/landing.jpg) · [Gallery and reed corner](research/Physical/L1-02/bearing/timber.jpg) · [Reset stone and fort](research/Physical/L1-02/bearing/beds.jpg) · [Woven lining](research/Physical/L1-03/dec21/weave.png)
 
 | Combined trial | Result |
 | --- | --- |
-| [Packed geometry](research/Physical/L1-02/joints/inventory.json) | 2,041 exterior placements, 9,322,840 near and 1,067,017 distant instanced triangles before culling |
-| [Exact stock](research/Physical/L1-02/joints/stock-count.json) | 238 exterior keys including survey terrain, plus 52 room shells after sharing leaves and hatches. This counts the current fixed geometry with its placement frames. See the [scope and breakdown](research/Physical/L3-03/README.md). |
-| [Routes](research/Physical/L1-02/joints/through.json) | 278 named points reached and returned, 187/187 local segments in each stream. Maximum offset 0.422 m on render, 0.253 m on collision. [91 swept lines](research/Physical/L1-02/joints/thorn-walks.json) include the two new offering approaches. |
-| [Paired interiors](research/Physical/L1-02/joints/entrances.json) | 49 buildings and 3 ship cells. 333 stations, [128 occupied proxy objects](research/Physical/L1-02/joints/occupied.json). Both cells and the customs loft become inaccessible when the three [gate proxies](research/Physical/L1-02/joints/locks.json) close. |
-| [Material trial](research/Physical/L1-03/court/report.md) | 39 substrates. Export packing resolved 1,010 half-precision UV failures. Six compressed coupons. Review 83,484 non-manifold edge incidences by cause. |
-| [Registration](research/Physical/L1-02/joints/registration.json) | Trial elevation only. The fitted cut is substantial. Zero wet, protected or coast samples changed. The [terrain procedure](terrain/README.md) requires the actual pinned height window for export. |
+| [Packed geometry](research/Physical/L1-02/bearing/inventory.json) | 2,041 exterior placements, 9,322,660 near and 1,067,065 distant instanced triangles before culling |
+| [Exact stock](research/Physical/L1-02/bearing/stock-count.json) | 238 exterior keys including survey terrain, plus 52 room shells after sharing leaves and hatches. This counts the current fixed geometry with its placement frames. See the [scope and breakdown](research/Physical/L3-03/README.md). |
+| [Routes](research/Physical/L1-02/bearing/through.json) | 278 named points reached and returned, 187/187 local segments in each stream. Maximum offset 0.422 m on render, 0.253 m on collision. [91 swept lines](research/Physical/L1-02/bearing/thorn-walks.json) include the two new offering approaches. |
+| [Paired interiors](research/Physical/L1-02/bearing/entrances.json) | 49 buildings and 3 ship cells. 333 stations, [128 occupied proxy objects](research/Physical/L1-02/bearing/occupied.json). Both cells and the customs loft become inaccessible when the three [gate proxies](research/Physical/L1-02/bearing/locks.json) close. |
+| [Material trial](research/Physical/L1-03/dec21/README.md) | 39 substrates and six compressed coupons. Export packing resolves 1,012 raw half-precision UV failures. The ten counters lose 5,120 duplicate triangles. The 88,063 remaining edge warnings are classified by pattern. |
+| [Registration](research/Physical/L1-02/bearing/registration.json) | Trial elevation only. The fitted cut is substantial. Zero wet, protected or coast samples changed. The [terrain procedure](terrain/README.md) requires the actual pinned height window for export. |
 
 ## Next working pass
 
-1. Continue [L1-02](research/Physical/L1-02/joints.md). The 18 installed envelope cases passed the roof and wall probes and 52 rooms passed both enclosure cuts. Test packed bearing across the high-gable valleys, tie and post ends and loading brackets. Check exposed wear in raking light. Preserve the [hip comparison](research/Physical/L1-02/hips.md) and replay the one-sided cameras. The previous material trial predates these geometry changes.
-2. For L1-03 and L1-04 classify coincident edge reports, compare relief in grazing light, test compressed wicker and leaf orientation, measure master versus game shape and collision cost, and read back actual Skyrim geometry. The ten indoor views show architecture. Use the room programmes for reserved functions.
+1. Continue [L1-03](research/Physical/L1-03/dec21/README.md). Inspect the four near rush sheaf junctions, the MothArms edge and the hold ends. Check relief direction across seams, lettering and cloth motifs under grazing light, gloss in motion and the masked leaf mip chain. Extend the installed wicker comparison to the other material families. Preserve the counter comparison against f62d0dc.
+2. At L1-04 compare master and game shape, switch distance, hidden faces and collision cost. Read back the actual Skyrim output. Recheck the lamp edge, hip colour and the loss of small counter relief through the switch. The enclosed rooms still use proxy reservations.
 3. Complete tide, root and field contact checks at L1-05, then gate, road, wall and bridge joints at L1-06. Preserve both the Coldbrine and fort road connections. Keep lower-level regressions scoped. Other trials exercise the dependencies early.
 4. At site review, the foreground and street margins still have broad bare areas. Resolve district surfaces, gutters, keeping walls, saltrice service paths, quest sightlines, signage and static furnishing. Retain the separate fort jurisdiction. Its real jail registration, animated toll operation, actor markers and service assets are outstanding. A clear walking line cannot establish a working game service.
 
@@ -58,6 +60,7 @@ python src/work.py --audit-archive
 python src/scale_survey.py
 python src/envelope.py
 python src/edge_probe.py
+python src/valley.py
 python src/joint_study.py Review/JointReplay
 python src/thorn_lens.py --view Fort --width 1060 --level 1 --sea -1.5 --output Review/Frames
 python src/thorn_lens.py --view Toll --width 960 --level 0 --sea -1.5 --output Review/Frames

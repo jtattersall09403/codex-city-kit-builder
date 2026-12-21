@@ -158,6 +158,51 @@
       "Review/Physical/L1-02/c78003f96a720c368a355d0adfc4dedd19da0d5bd2e40479fb053725007e545e-inside.jpg": "c78003f96a720c368a355d0adfc4dedd19da0d5bd2e40479fb053725007e545e",
       "Review/Physical/L1-02/924ee399eca14e56037d131a3e2f7878909a45e94ced86e04829d1b6e8e49f9e-arches.jpg": "924ee399eca14e56037d131a3e2f7878909a45e94ced86e04829d1b6e8e49f9e"
      }
+    },
+    {
+     "scope": "9b9b0b954ba555a033200a1f08dfc8a27ded29478cb1b9adfa1c37d67b04bb3a",
+     "reviewer": "Codex • 21 December 2026",
+     "result": "All room and detail dimensions agree with the preceding millimetre survey. The second light preserves the pale reset crown and dressed returns, folded gallery, reed binding and garrison courses. The under-eave camera confirms the covered loading end. Both sampled counter fronts match pixel for pixel after removing repeated relief. Trial heights and the two building grids are unchanged.",
+     "original": "e26053d451539b7cd859b8b4a78f74f2988dd31d164f6490802f87012a409490",
+     "inputs": {
+      "src/drying.py": "7edd1114a1fb50bd382f90c5c2a4f1e67574673bf618d8659d2414fcd7353c9c",
+      "src/graincourt.py": "1f376447dbd1bf40e149a0afe90b28711d6ce716a0a42f98fdeca56100d9b89b",
+      "src/high_gable.py": "a387b4841da1da89d896ad884f5d9511220093389f95d93f40cfaeb4e579cfd1",
+      "src/homestead.py": "246daf5193f1d73df66f1595747b048246097854ea74037abef3452952141cac",
+      "src/house.py": "ef2b256c4042273b16e2ec7621072316867a0c2b4b725872f8063ebd149e2dad",
+      "src/roofing.py": "2de6ced9d484ccb117b94358ad6423a0e23483b4ec10d4d8f93063a0d2730c93",
+      "src/thatching.py": "127c910993b2e9d3ffcfb29379b83fe0d07fef7fc65454318e5097d5abc3be68",
+      "src/thorn_lens.py": "b6d61d9a2f96daace1d1f2d79850d2f435b038487a9b7786a593d19f7d3fa85f",
+      "src/thorn_rooms.py": "6ef240582245361e719f0af131ec253135746abf49bdb3dbe78fec96086e2eaf"
+     },
+     "evidence": {
+      "Review/Physical/L1-02/7943fa3e2b4c9d173822049d508caa2a42bb7e07f9d2219c0e2f6c2c69f8543e-beds.jpg": "7943fa3e2b4c9d173822049d508caa2a42bb7e07f9d2219c0e2f6c2c69f8543e",
+      "Review/Physical/L1-02/472f1dbd2a7e5757def2dfdb83fa3ee091c5d500b53a8845e079ffd90c8591ef-beds.json": "472f1dbd2a7e5757def2dfdb83fa3ee091c5d500b53a8845e079ffd90c8591ef",
+      "Review/Physical/L1-02/d3c83b2ead9b5eb6235a91c8c5b9ef8c65f3a2238f19137b889f18df6d3fdb8e-before.json": "d3c83b2ead9b5eb6235a91c8c5b9ef8c65f3a2238f19137b889f18df6d3fdb8e",
+      "Review/Physical/L1-02/668de9a6b0f5ea52ad4ec088b305192975dc65189f0f2ce5a4159979b1a78cd7-edges.json": "668de9a6b0f5ea52ad4ec088b305192975dc65189f0f2ce5a4159979b1a78cd7",
+      "Review/Physical/L1-02/ae3f0876d320324eceaf7f0c89d4d66bd26444d77ef750a7b88eaf16dfbd4559-entrances.json": "ae3f0876d320324eceaf7f0c89d4d66bd26444d77ef750a7b88eaf16dfbd4559",
+      "Review/Physical/L1-02/3fdd6158e85a31cd352f0c1a70d1fb074ae12caffcc5ff04d60354a56a5e8518-envelope.json": "3fdd6158e85a31cd352f0c1a70d1fb074ae12caffcc5ff04d60354a56a5e8518",
+      "Review/Physical/L1-02/68cea03dd2f0f7cb9766a997f3700198f585924d76ac85533787795b34f0694a-inventory.json": "68cea03dd2f0f7cb9766a997f3700198f585924d76ac85533787795b34f0694a",
+      "Review/Physical/L1-02/86c8dad749b04289a77fdea91c28a0b97fe8883c71f17b67914f7f419a30bece-landing.jpg": "86c8dad749b04289a77fdea91c28a0b97fe8883c71f17b67914f7f419a30bece",
+      "Review/Physical/L1-02/dc0cbace5196786f4ae0d35625759094b3a642d14c5cba80a53c72447a789190-landing.json": "dc0cbace5196786f4ae0d35625759094b3a642d14c5cba80a53c72447a789190",
+      "Review/Physical/L1-02/544a89c337ded1eaf9114e95630116effaadea18d1323a26480cc98fdead12c0-locks.json": "544a89c337ded1eaf9114e95630116effaadea18d1323a26480cc98fdead12c0",
+      "Review/Physical/L1-02/44c0548e102d12d0411e245d2d0d073b6d3d0415eabb980473eedd09eea490fe-occupied.json": "44c0548e102d12d0411e245d2d0d073b6d3d0415eabb980473eedd09eea490fe",
+      "Review/Physical/L1-02/572020885a350d787ddbd44276f0fba24adc1e7a82f281b8c4909c669cbab2e1-registration.json": "572020885a350d787ddbd44276f0fba24adc1e7a82f281b8c4909c669cbab2e1",
+      "Review/Physical/L1-02/a1e9bffe1d78f09810527edbe3ba35b48d1f025dd1c42d9e83e32b778f9c39bd-scale.json": "a1e9bffe1d78f09810527edbe3ba35b48d1f025dd1c42d9e83e32b778f9c39bd",
+      "Review/Physical/L1-02/cfc1a33e9ad1d72955c23bb9d3687913f9fb79dd2e594a6fcb24d6bdcac358b8-stock-count.json": "cfc1a33e9ad1d72955c23bb9d3687913f9fb79dd2e594a6fcb24d6bdcac358b8",
+      "Review/Physical/L1-02/063a6690bfc5545ecf617dabf89b0ad41311f7886ab3da6c1646c34e408c14f6-thorn-walks.json": "063a6690bfc5545ecf617dabf89b0ad41311f7886ab3da6c1646c34e408c14f6",
+      "Review/Physical/L1-02/a0f909cb1fce728f6008aed3485413fc73d7582babcff4e7bb79bfc542556618-through.json": "a0f909cb1fce728f6008aed3485413fc73d7582babcff4e7bb79bfc542556618",
+      "Review/Physical/L1-02/12a5f4bd43b4f98bdaf795f1fdf101e4f3414e96f578d0c2158a35deb639b8c0-timber.jpg": "12a5f4bd43b4f98bdaf795f1fdf101e4f3414e96f578d0c2158a35deb639b8c0",
+      "Review/Physical/L1-02/b7763fc1bab97ffa95ebdf54830937d50ea7480fb65285091a705de19363dec0-timber.json": "b7763fc1bab97ffa95ebdf54830937d50ea7480fb65285091a705de19363dec0",
+      "Review/Physical/L1-02/6ea5deecf845dd7b10a509ba06704082a2c142c73fd123f8cdedda6ba0d0b69b-valley.json": "6ea5deecf845dd7b10a509ba06704082a2c142c73fd123f8cdedda6ba0d0b69b",
+      "Review/Physical/L1-02/804eee69b51694a30d028641cab076ab3245cdbefd93a96db0177dbee085b862-valleys.jpg": "804eee69b51694a30d028641cab076ab3245cdbefd93a96db0177dbee085b862",
+      "Review/Physical/L1-02/47385a569bf3c0f399622772722f4b0b52f0018e157b280b8332a77a119bc410-valleys.json": "47385a569bf3c0f399622772722f4b0b52f0018e157b280b8332a77a119bc410",
+      "Review/Physical/L1-02/ee1403c0c0e6ee02ef9f384e148a280a1b6121a5f0627ff111953e44b73b98a0-bearing.md": "ee1403c0c0e6ee02ef9f384e148a280a1b6121a5f0627ff111953e44b73b98a0",
+      "Review/Physical/L1-03/06e84d1316c7e2ef3a3e2b8278df7b164b0fe38f55c16aca8b90540dfce92875-counter.jpg": "06e84d1316c7e2ef3a3e2b8278df7b164b0fe38f55c16aca8b90540dfce92875",
+      "Review/Physical/L1-03/e08040318e50ad8b621698a32d8a564cf80cc258545a643c94707f595e971ecd-counter.json": "e08040318e50ad8b621698a32d8a564cf80cc258545a643c94707f595e971ecd",
+      "Review/Physical/L1-03/dcf9db7963aa54b16014000c6225d6063dca32d81128dbd2f46a9153de0f6659-edges.json": "dcf9db7963aa54b16014000c6225d6063dca32d81128dbd2f46a9153de0f6659",
+      "Review/Physical/L1-03/c62601237693948e407885526b26f202add6a9664f0a3235e5cb8cc734eb61d2-coincidences.json": "c62601237693948e407885526b26f202add6a9664f0a3235e5cb8cc734eb61d2"
+     }
     }
    ]
   },
@@ -167,7 +212,7 @@
    "title": "Prove five envelope variants and shared indoor stock",
    "area": "Profiles, joints and wear",
    "finding": "Exposed edges and bearing faces need separate treatment.",
-   "next": "Trace both axial gable valleys against the packed parent and measure the bearing under the posts, tie ends and loading brackets. Inspect wear and contact in raking light, including the stone beds. See research/Physical/L1-02/joints.md.",
+   "next": "Retain the sampled joints. Check lamp rasterisation, inaccessible slivers and switch distances during final verification. Recheck only affected bearings if material or cost work changes them.",
    "accept": "Edges retain their intended profiles, joints seat correctly and every exposed seam has a recorded check.",
    "status": "active",
    "requires": [
@@ -177,9 +222,26 @@
    "tested": true,
    "evidence": [
     "Five shell cases, two high gable fits, tested 40 grid combinations, plus four garrison variants.",
-    "18 packed cases, 36,178,434 exterior wall and roof probes with zero misses. Near and distant room enclosure from 252 eyes each. The 86 comparative frames include 20 isolated hip controls. See research/Physical/L1-02/joints.md for remaining bearing and wear tests."
+    "18 packed cases, 36,178,434 exterior wall and roof probes with zero misses. Near and distant room enclosure from 252 eyes each. The 86 comparative frames include 20 isolated hip controls. See research/Physical/L1-02/joints.md for remaining bearing and wear tests.",
+    "21 December 2026. See research/Physical/L1-02/bearing.md. 3,870 valley sections, 750 transverse sections through metal seats, 115,192 tie samples and 48 raking frames. Zero leaks in the full enclosure replay."
    ],
    "links": [
+    {
+     "label": "Roof bearing",
+     "href": "L102804eee69b516.jpg"
+    },
+    {
+     "label": "Gallery",
+     "href": "L10212a5f4bd43b4.jpg"
+    },
+    {
+     "label": "Working ends",
+     "href": "L10286c8dad749b0.jpg"
+    },
+    {
+     "label": "Stone beds",
+     "href": "L1027943fa3e2b4c.jpg"
+    },
     {
      "label": "Gables and gallery",
      "href": "L102returns.jpg"
@@ -200,7 +262,86 @@
      "label": "Red hip switch",
      "href": "L102hips.jpg"
     }
-   ]
+   ],
+   "milestone": {
+    "reviewer": "Codex • 21 December 2026",
+    "scope": "5aea971b11138732ac48b995b664bf6acdce1ac52e5c4f9f3a00491a46e5223a",
+    "score": 90,
+    "majorOpen": false,
+    "result": "The five representative shells and paired interior stock meet the profile, joint and wear milestone. The corrected members meet their independently tested seats on both detail cuts.",
+    "measurement": "18 envelope cases, 36,178,434 probes and 52 paired cells at 252 eyes per cut with zero escapes. Minimum projected valley bearing 275 mm across 3,870 sections. Both tie ends covered at all 115,192 samples. No loss or depth shift over 1 mm across 4,478,976 one-sided camera samples.",
+    "comparison": "In matched textured, neutral and distant views the swept returns stay seated, weathered gallery ends meet beneath the eaves and the working hood covers its uprights. The reed corner retains its binding. Stone beds step into the reset arch and turn the fort corners on both cuts. The gaol and woven lining retain their measured returns. Individual ribs, sprigs and fine cord simplify at distance.",
+    "remaining": "Finite sample spacing leaves sub-grid slivers and concealed seams for final verification. Revisit the earlier lamp-edge pixel and check relief transitions in the game. Material response and export costs remain open in L1-03 and L1-04.",
+    "inputs": {
+     "src/house.py": "ef2b256c4042273b16e2ec7621072316867a0c2b4b725872f8063ebd149e2dad",
+     "src/high_gable.py": "a387b4841da1da89d896ad884f5d9511220093389f95d93f40cfaeb4e579cfd1",
+     "src/graincourt.py": "1f376447dbd1bf40e149a0afe90b28711d6ce716a0a42f98fdeca56100d9b89b",
+     "src/moth_house.py": "552af6be917817329dde49b6c1760428690692cec628e843ae85d845ca101837",
+     "src/drying.py": "7edd1114a1fb50bd382f90c5c2a4f1e67574673bf618d8659d2414fcd7353c9c",
+     "src/thatching.py": "127c910993b2e9d3ffcfb29379b83fe0d07fef7fc65454318e5097d5abc3be68",
+     "src/roofing.py": "2de6ced9d484ccb117b94358ad6423a0e23483b4ec10d4d8f93063a0d2730c93",
+     "src/thorn_rooms.py": "6ef240582245361e719f0af131ec253135746abf49bdb3dbe78fec96086e2eaf",
+     "src/homestead.py": "246daf5193f1d73df66f1595747b048246097854ea74037abef3452952141cac",
+     "src/thorn_lens.py": "b6d61d9a2f96daace1d1f2d79850d2f435b038487a9b7786a593d19f7d3fa85f",
+     "src/joint_study.py": "03ba50dd57641554a143da43a77fa1b91191e16fbacc9998d1e1d582f2c95485",
+     "src/envelope.py": "2477d4564a04b3c198cb1aa56fd3558c77d8a8ab73609221a75c18cdb842df1f",
+     "src/edge_probe.py": "3bf62694861d3a738296077bf0e1ae01970ef515481da8ff044eb8b5747dc6ab",
+     "src/valley.py": "40ba607572d73d318c96e26f315870fa3368aea7536a9a500fb36f78a83f3c02",
+     "src/scale_survey.py": "9314e8346401aedb3d08ac5d79f012f2b9af258c6cc818f8782abc41717ef58d",
+     "src/counter_trial.py": "ea06f46c785000a33520b7698d551df60313f0df6f20718c40714b99937f33ee",
+     "src/duplicate_sight.py": "585ab0d6582e7595205898ccfbcd9c7b5eb2d048aed867cbd4861c4509c1f327",
+     "src/edge_audit.py": "6a71b0c19fea92aa2b93d7a432ff619f8154fe6b467ab0017ca6e0ea8616241a",
+     "survey/plan.json": "1aaf76351ff0d8d8787bcf75f6290fc946dc72e7b6b7b05daa3d2a4991b80fc2"
+    },
+    "evidence": {
+     "Review/Physical/L1-02/7943fa3e2b4c9d173822049d508caa2a42bb7e07f9d2219c0e2f6c2c69f8543e-beds.jpg": "7943fa3e2b4c9d173822049d508caa2a42bb7e07f9d2219c0e2f6c2c69f8543e",
+     "Review/Physical/L1-02/472f1dbd2a7e5757def2dfdb83fa3ee091c5d500b53a8845e079ffd90c8591ef-beds.json": "472f1dbd2a7e5757def2dfdb83fa3ee091c5d500b53a8845e079ffd90c8591ef",
+     "Review/Physical/L1-02/d3c83b2ead9b5eb6235a91c8c5b9ef8c65f3a2238f19137b889f18df6d3fdb8e-before.json": "d3c83b2ead9b5eb6235a91c8c5b9ef8c65f3a2238f19137b889f18df6d3fdb8e",
+     "Review/Physical/L1-02/668de9a6b0f5ea52ad4ec088b305192975dc65189f0f2ce5a4159979b1a78cd7-edges.json": "668de9a6b0f5ea52ad4ec088b305192975dc65189f0f2ce5a4159979b1a78cd7",
+     "Review/Physical/L1-02/ae3f0876d320324eceaf7f0c89d4d66bd26444d77ef750a7b88eaf16dfbd4559-entrances.json": "ae3f0876d320324eceaf7f0c89d4d66bd26444d77ef750a7b88eaf16dfbd4559",
+     "Review/Physical/L1-02/3fdd6158e85a31cd352f0c1a70d1fb074ae12caffcc5ff04d60354a56a5e8518-envelope.json": "3fdd6158e85a31cd352f0c1a70d1fb074ae12caffcc5ff04d60354a56a5e8518",
+     "Review/Physical/L1-02/68cea03dd2f0f7cb9766a997f3700198f585924d76ac85533787795b34f0694a-inventory.json": "68cea03dd2f0f7cb9766a997f3700198f585924d76ac85533787795b34f0694a",
+     "Review/Physical/L1-02/86c8dad749b04289a77fdea91c28a0b97fe8883c71f17b67914f7f419a30bece-landing.jpg": "86c8dad749b04289a77fdea91c28a0b97fe8883c71f17b67914f7f419a30bece",
+     "Review/Physical/L1-02/dc0cbace5196786f4ae0d35625759094b3a642d14c5cba80a53c72447a789190-landing.json": "dc0cbace5196786f4ae0d35625759094b3a642d14c5cba80a53c72447a789190",
+     "Review/Physical/L1-02/544a89c337ded1eaf9114e95630116effaadea18d1323a26480cc98fdead12c0-locks.json": "544a89c337ded1eaf9114e95630116effaadea18d1323a26480cc98fdead12c0",
+     "Review/Physical/L1-02/44c0548e102d12d0411e245d2d0d073b6d3d0415eabb980473eedd09eea490fe-occupied.json": "44c0548e102d12d0411e245d2d0d073b6d3d0415eabb980473eedd09eea490fe",
+     "Review/Physical/L1-02/572020885a350d787ddbd44276f0fba24adc1e7a82f281b8c4909c669cbab2e1-registration.json": "572020885a350d787ddbd44276f0fba24adc1e7a82f281b8c4909c669cbab2e1",
+     "Review/Physical/L1-02/a1e9bffe1d78f09810527edbe3ba35b48d1f025dd1c42d9e83e32b778f9c39bd-scale.json": "a1e9bffe1d78f09810527edbe3ba35b48d1f025dd1c42d9e83e32b778f9c39bd",
+     "Review/Physical/L1-02/cfc1a33e9ad1d72955c23bb9d3687913f9fb79dd2e594a6fcb24d6bdcac358b8-stock-count.json": "cfc1a33e9ad1d72955c23bb9d3687913f9fb79dd2e594a6fcb24d6bdcac358b8",
+     "Review/Physical/L1-02/063a6690bfc5545ecf617dabf89b0ad41311f7886ab3da6c1646c34e408c14f6-thorn-walks.json": "063a6690bfc5545ecf617dabf89b0ad41311f7886ab3da6c1646c34e408c14f6",
+     "Review/Physical/L1-02/a0f909cb1fce728f6008aed3485413fc73d7582babcff4e7bb79bfc542556618-through.json": "a0f909cb1fce728f6008aed3485413fc73d7582babcff4e7bb79bfc542556618",
+     "Review/Physical/L1-02/12a5f4bd43b4f98bdaf795f1fdf101e4f3414e96f578d0c2158a35deb639b8c0-timber.jpg": "12a5f4bd43b4f98bdaf795f1fdf101e4f3414e96f578d0c2158a35deb639b8c0",
+     "Review/Physical/L1-02/b7763fc1bab97ffa95ebdf54830937d50ea7480fb65285091a705de19363dec0-timber.json": "b7763fc1bab97ffa95ebdf54830937d50ea7480fb65285091a705de19363dec0",
+     "Review/Physical/L1-02/6ea5deecf845dd7b10a509ba06704082a2c142c73fd123f8cdedda6ba0d0b69b-valley.json": "6ea5deecf845dd7b10a509ba06704082a2c142c73fd123f8cdedda6ba0d0b69b",
+     "Review/Physical/L1-02/804eee69b51694a30d028641cab076ab3245cdbefd93a96db0177dbee085b862-valleys.jpg": "804eee69b51694a30d028641cab076ab3245cdbefd93a96db0177dbee085b862",
+     "Review/Physical/L1-02/47385a569bf3c0f399622772722f4b0b52f0018e157b280b8332a77a119bc410-valleys.json": "47385a569bf3c0f399622772722f4b0b52f0018e157b280b8332a77a119bc410",
+     "Review/Physical/L1-02/ee1403c0c0e6ee02ef9f384e148a280a1b6121a5f0627ff111953e44b73b98a0-bearing.md": "ee1403c0c0e6ee02ef9f384e148a280a1b6121a5f0627ff111953e44b73b98a0",
+     "Review/Physical/L1-03/06e84d1316c7e2ef3a3e2b8278df7b164b0fe38f55c16aca8b90540dfce92875-counter.jpg": "06e84d1316c7e2ef3a3e2b8278df7b164b0fe38f55c16aca8b90540dfce92875",
+     "Review/Physical/L1-03/e08040318e50ad8b621698a32d8a564cf80cc258545a643c94707f595e971ecd-counter.json": "e08040318e50ad8b621698a32d8a564cf80cc258545a643c94707f595e971ecd",
+     "Review/Physical/L1-03/dcf9db7963aa54b16014000c6225d6063dca32d81128dbd2f46a9153de0f6659-edges.json": "dcf9db7963aa54b16014000c6225d6063dca32d81128dbd2f46a9153de0f6659",
+     "Review/Physical/L1-03/c62601237693948e407885526b26f202add6a9664f0a3235e5cb8cc734eb61d2-coincidences.json": "c62601237693948e407885526b26f202add6a9664f0a3235e5cb8cc734eb61d2",
+     "Review/Physical/L1-02/bd217ea23e9cd7af1d819c4d6191c39ecd06c311137f9c37c9e836e7cdd14c15-before.json": "bd217ea23e9cd7af1d819c4d6191c39ecd06c311137f9c37c9e836e7cdd14c15",
+     "Review/Physical/L1-02/d280e96e95c85638ff077c27752434bc04ab61843b1a60dc1e72f03e3d7dc067-edges.json": "d280e96e95c85638ff077c27752434bc04ab61843b1a60dc1e72f03e3d7dc067",
+     "Review/Physical/L1-02/299b5e8f4e23a26aed21e28254dd01f3b4c223614e91dff49a0619968ac2ffe0-envelope.json": "299b5e8f4e23a26aed21e28254dd01f3b4c223614e91dff49a0619968ac2ffe0",
+     "Review/Physical/L1-02/1662257c820fa179c33ab0a842ad802087f5585850125f0c72943d373428f98d-inventory.json": "1662257c820fa179c33ab0a842ad802087f5585850125f0c72943d373428f98d",
+     "Review/Physical/L1-02/0478c1e18e1c7b68f7d819daaec7dfcc6fcec5c03d95bc7fb8155e9e3fcfeeb4-joints.json": "0478c1e18e1c7b68f7d819daaec7dfcc6fcec5c03d95bc7fb8155e9e3fcfeeb4",
+     "Review/Physical/L1-02/732f218e598555ea1e91c04bd2f977921d4194c198f2427fcd5cc9b131ac4623-occupied.json": "732f218e598555ea1e91c04bd2f977921d4194c198f2427fcd5cc9b131ac4623",
+     "Review/Physical/L1-02/fd7d60ef8508a3d3aaf5f61e2e990cbe47455b895496554e203d9d659c8fa2b1-registration.json": "fd7d60ef8508a3d3aaf5f61e2e990cbe47455b895496554e203d9d659c8fa2b1",
+     "Review/Physical/L1-02/723cda3d39ae79fb3c505a7ae09e2a890ba252777406a74c39ad1a40f81888cc-scale.json": "723cda3d39ae79fb3c505a7ae09e2a890ba252777406a74c39ad1a40f81888cc",
+     "Review/Physical/L1-02/a11a8280177f05dc09a2ea8cbecaa6c8a1829fb3c13d2f9f9dd2d5e184094694-stock-count.json": "a11a8280177f05dc09a2ea8cbecaa6c8a1829fb3c13d2f9f9dd2d5e184094694",
+     "Review/Physical/L1-02/2cbf865df013d33224fe30b629020bc9957ac8708e6ae531df5e6daf5ad3ac4d-thorn-walks.json": "2cbf865df013d33224fe30b629020bc9957ac8708e6ae531df5e6daf5ad3ac4d",
+     "Review/Physical/L1-02/fd2ec35469bde0f958cd09f5bdd63aacce86ddf10e3201ab23183636df39718c-through.json": "fd2ec35469bde0f958cd09f5bdd63aacce86ddf10e3201ab23183636df39718c",
+     "Review/Physical/L1-02/d839333ed720e9a3592b36b41644d9ce520b8264c3c6c56b009f691050e1d262-hips.jpg": "d839333ed720e9a3592b36b41644d9ce520b8264c3c6c56b009f691050e1d262",
+     "Review/Physical/L1-02/fa8f806fedb54c64479fb6ef0d53823f5aecc04034a6c43454f08934f6866d52-hips.json": "fa8f806fedb54c64479fb6ef0d53823f5aecc04034a6c43454f08934f6866d52",
+     "Review/Physical/L1-02/d78bb87bcae564efee8fded73a081149ec50ee8b7c12e321bf0d2dcfbf82d5fe-hips.md": "d78bb87bcae564efee8fded73a081149ec50ee8b7c12e321bf0d2dcfbf82d5fe",
+     "Review/Physical/L1-02/bce4ccb38e5c6d60808ec40118a582d5371bce65bc0df8bb058721e88ac949e5-joints.md": "bce4ccb38e5c6d60808ec40118a582d5371bce65bc0df8bb058721e88ac949e5",
+     "Review/Physical/L1-02/8206866e6bd7a6813eab35c8444bf27848bc78bbc6767ff7e4c76f14063e27ff-garrison.jpg": "8206866e6bd7a6813eab35c8444bf27848bc78bbc6767ff7e4c76f14063e27ff",
+     "Review/Physical/L1-02/6721f95e706c34fe6db2430775a2d5fa014c76359d95b8276df168790975b56a-returns.jpg": "6721f95e706c34fe6db2430775a2d5fa014c76359d95b8276df168790975b56a",
+     "Review/Physical/L1-02/c78003f96a720c368a355d0adfc4dedd19da0d5bd2e40479fb053725007e545e-inside.jpg": "c78003f96a720c368a355d0adfc4dedd19da0d5bd2e40479fb053725007e545e",
+     "Review/Physical/L1-02/924ee399eca14e56037d131a3e2f7878909a45e94ced86e04829d1b6e8e49f9e-arches.jpg": "924ee399eca14e56037d131a3e2f7878909a45e94ced86e04829d1b6e8e49f9e"
+    }
+   },
+   "reviewReceipt": "a6b44f2fe5d68767ffa2ee7cb7f4a481afd4caaf05d91aa9196d41c756ef538f"
   },
   {
    "id": "L1-03",
@@ -208,18 +349,24 @@
    "title": "Check the material response",
    "area": "Finishes, markings and vegetation",
    "finding": "Scale, wear and light response need verification on actual pieces.",
-   "next": "Classify 83,484 edge incidences by seam, overlapping solid and real hole. Test wicker at grazing distance, deliberate reverse-facing vegetation and final compressed maps.",
+   "next": "Inspect the four rush sheaf junctions, MothArms and hold fans, directional relief and markings. Verify masked mips, gloss in motion and remaining substrates on installed stock. See research/Physical/L1-03/dec21/README.md.",
    "accept": "Grain, joints and relief agree in scale and direction. Compressed maps and distant mips preserve markings and silhouettes.",
-   "status": "queued",
+   "status": "active",
    "requires": [
     "L1-01"
    ],
    "gates": [],
    "tested": true,
    "evidence": [
-    "39 substrates, 5,098,319 measured triangles, 1,010 raw half UV failures resolved by the actual packer. Six compressed material coupons."
+    "39 substrates, 5,098,319 measured triangles, 1,010 raw half UV failures resolved by the actual packer. Six compressed material coupons.",
+    "21 December. 53 atlases, 5,119,232 measured triangles. 1,012 raw half UV losses resolved. Reduced edge warnings from 95,743 to 88,063. Residual exact duplicate pairs hidden from all 22,064 trial rays. The opaque leaf trial preserved coverage. Six installed weave views cover 292,969 pixels. See research/Physical/L1-03/dec21/README.md."
    ],
-   "links": []
+   "links": [
+    {
+     "label": "Counter study",
+     "href": "L10306e84d1316c7.jpg"
+    }
+   ]
   },
   {
    "id": "L1-04",
