@@ -1,5 +1,6 @@
 """Canal25 physical trial. Interior metres, positive local Y into each room."""
-from math import pi
+from math import pi, hypot, asinh
+import numpy as np
 import homestead
 import thorn_rooms
 
@@ -22,6 +23,8 @@ def opening(f, kind):
         B('oak', s*(r+.016), .119, (base+head)/2, .096, .15, head-base, .005)
         # Oxide border follows the shoulder of the wall panel.
         B('madder', s*1.354, .137, 1.845, .024, .013, 1.81)
+        B('madder', s*(1.6+r)/2, .137, 1.004, 1.6-r, .015, .043)
+        B('madder', s*(1.6+r)/2, .137, 2.818, 1.6-r, .015, .032)
         B('madder', s*1.218, .137, 2.74, .29, .013, .027)
     pier(0, 2*r, head, H)
     B('oak', 0, .127, head+.034, 2*r+.12, .15, .109, .007)
@@ -31,10 +34,15 @@ def opening(f, kind):
         for s in (-1, 1):
             B('oak', s*.737, .143, 1.139, .074, .068, 2.278, .006)
         B('oak', 0, .137, 2.272, 1.527, .104, .081, .007)
-        f.slab('freestone', [(-.46,2.36),(.46,2.36),(.16,2.78),(.084,3.05),
-                             (-.084,3.05),(-.16,2.78)], .208, .154)
-        for mat, w, y in [('bronze',.161,.285),('glaze',.135,.297)]:
-            f.slab(mat, [(0,2.61-w),(w,2.61),(0,2.61+w),(-w,2.61)], y,.018)
+        # The outer ring beds on the engaged jambs. A narrower radial
+        # key descends to the lintel instead of covering the arch with a panel.
+        f.arch('freestone',0,.20,2.49,.761,.112,.177,13,.207)
+        f.slab('patina',[(-.192,2.346),(.192,2.346),(.316,2.838),
+                         (.204,2.985),(-.204,2.985),(-.316,2.838)],.197,.205)
+        for mat,w,y in [('freestone',.276,.298),('bronze',.197,.326),
+                        ('patina',.162,.34),('glaze',.14,.353)]:
+            f.slab(mat, [(0,2.64-w),(w,2.64),(0,2.64+w),(-w,2.64)], y,
+                   .042 if mat=='freestone' else .024)
     else:
         pier(0, 2*r, 0, base)
         f.socket('daylight', 0, .254, 1.73)
@@ -47,13 +55,50 @@ def opening(f, kind):
     thorn_rooms.dres_reveal(f, kind)
 
 
+def soffit(f, a, h, b, k, depth, origin):
+    """Develop the parabolic underside on one chart across all spans.
+
+    The ordinary planar mapping changes axes on steep faces. Use distance
+    along the spring curve instead, measured from the west wall.
+    """
+    def primitive(t):
+        slope = .425*t
+        return .8*(t*hypot(1,slope)+asinh(slope)/.425)
+
+    def length(x):
+        return round((origin+4.8)/3.2)*2*primitive(1)+primitive((x-origin)/1.6-1)+primitive(1)
+
+    u, v = length(a), length(b)
+    # CCW viewed from below. Each strip shares the same UV at its seam.
+    f.face('plaster', [(a,depth,h),(b,depth,k),(b,-depth,k),(a,-depth,h)],
+           uv=[(u,depth),(v,depth),(v,-depth),(u,-depth)])
+    # Close both ends and the roof. The two spring edges lie in the
+    # masonry. No duplicate vertical interiors between adjacent strips.
+    front = [(a,-depth,h),(b,-depth,k),(b,-depth,3.4),(a,-depth,3.4)]
+    back = [(x,depth,z) for x,_,z in front]
+    f.face('plaster',front)
+    f.face('plaster',back[::-1])
+    f.face('plaster',[front[3],front[2],back[2],back[3]])
+    if a < -4.799:
+        f.face('plaster',[front[0],front[3],back[3],back[0]])
+    if b > 4.799:
+        f.face('plaster',[front[1],back[1],back[2],front[2]])
+
+
 def vault(f, W, D):
     """Shallow barrel fields carried on longitudinal ribs and paired capitals."""
     B = f.box
     for i in range(round(W/1.6)+1):
-        x = -W+i*3.2
-        B('patina', x, 0, 2.875, .21, 2*(D-.09), .23, .009, True, as_course=False)
+        start = -W+i*3.2
+        # Keep the complete end capital inside the party-wall plane.
+        x = max(-W+.216, min(W-.216,start))
+        # Moving the wall rib inboard raises the spring over its full
+        # width. Keep the underside on the cap and seat the top in plaster.
+        top = 3.076 if abs(x-start)>.01 else 2.99
+        B('patina', x, 0, (2.76+top)/2, .21, 2*(D-.09), top-2.76,
+          .009, as_course=False)
         B('freestone', x, 0, 2.787, .274, 2*(D-.12), .089, .008, as_course=False)
+        f.hit(x,0,(2.736+top)/2,.274,2*(D-.12),top-2.736)
         B('bronze', x, 0, 2.743, .021, 2*(D-.19), .014)
         for sign in (-1, 1):
             with f.at(x, sign*D, 0, pi if sign>0 else 0):
@@ -61,21 +106,43 @@ def vault(f, W, D):
                                     (2.47,.235,.224,.14),(2.59,.305,.292,.16),
                                     (2.72,.39,.38,.12)]:
                     B('freestone',0,.05+d/2,z,w,d,h,.008,True,as_course=False)
+                def shoulder(z,w,d):
+                    return [(-w,.096,z),(w,.096,z),(w,d,z),(-w,d,z)]
+                f.loft('patina',[shoulder(2.286,.060,.236),
+                                 shoulder(2.469,.088,.294),
+                                 shoulder(2.606,.136,.366)])
                 B('glaze',0,.43,2.72,.129,.016,.068,.004)
-        if x>W-.5:
+        if start>W-.5:
             continue
         n = 8 if f.lod else 16
         def point(j):
             t = 2*j/n-1
-            return x+1.6*(1+t), 3.27-.34*t*t
+            return start+1.6*(1+t), 3.27-.34*t*t
         for j in range(n):
             a,h = point(j)
             b,k = point(j+1)
-            f.slab('plaster', [(a,h),(b,k),(b,3.4),(a,3.4)], 0, 2*(D-.064))
+            soffit(f,a,h,b,k,D-.064,start)
             for sign in (-1,1):
                 f.slab('madder',[(a,h-.012),(b,k-.012),(b,k+.016),(a,h+.016)],
                        sign*(D-.193),.031)
-        f.hit(x+1.6,0,3.335,3.2,2*D,.13)
+        # The flat top closes the haunches. Eight sloping hulls track
+        # the intrados. Offset along each segment normal by half depth.
+        f.hit(start+1.6,0,3.335,3.2,2*D,.13)
+        for j in range(8):
+            a,h = point(j*n//8)
+            b,k = point((j+1)*n//8)
+            # Trim only the ends buried in the exterior wall. The back
+            # corners of a tilted collision box extend past its soffit.
+            gradient = (k-h)/(b-a)
+            if a < -W+.04:
+                h += (-W+.04-a)*gradient
+                a = -W+.04
+            if b > W-.04:
+                k -= (b-W+.04)*gradient
+                b = W-.04
+            scale = .051/hypot(b-a,k-h)
+            dx,dz = (h-k)*scale,(b-a)*scale
+            f.hit_beam((a+dx,0,h+dz),(b+dx,0,k+dz),.102,2*(D-.08))
 
 
 def pavement(f, W, D):
@@ -97,6 +164,18 @@ class Domestic(thorn_rooms.Cell):
     def build(self, f):
         if self.spec['tradition'] != 'dres' or self.spec['walls'] != [['WDW','WW','WWW','WW']]:
             raise ValueError('unproved domestic section')
+        def joints(material, before, packed):
+            # Wear must not move a party face over the plot boundary or
+            # shift the soffit lip across the side of its collision box.
+            xyz = before.reshape(-1,3)
+            for axis, bound in enumerate((self.W,self.D)):
+                mask = np.isclose(abs(xyz[:,axis]),bound,rtol=0,atol=1e-5)
+                packed[mask,axis] = xyz[mask,axis]
+            if material=='freestone':
+                x = abs(xyz[:,0])
+                lip = (abs(xyz[:,2]-2.787)<.05) & (abs(abs(x-1.6)-.137)<.00001)
+                packed[lip,0] = xyz[lip,0]
+        vars(f).setdefault('normal_guides', []).append(joints)
         f.socket('arrival', *self.arrival)
         for side,mask in enumerate(self.spec['walls'][0]):
             for i,c in enumerate(mask):

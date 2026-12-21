@@ -97,7 +97,11 @@ def stock(f,w):
                 nx,nz=-vz/L*w/2,vx/L*w/2
                 outline=[(a[0]-nx,a[2]-nz),(b[0]-nx,b[2]-nz),(b[0]+nx,b[2]+nz),(a[0]+nx,a[2]+nz)]
                 f.slab(material,outline,yy,d)
-            strip(mat,.017 if wide else .008,.010 if wide else .006,y)
+            # Seat the rear of the bronze beyond the worked surface relief.
+            # Increasing thickness about the old centre would also push the
+            # visible line out of the jade setting. Keep the front fixed.
+            tail=.006 if wide else .008
+            strip(mat,.017 if wide else .008,(.010 if wide else .006)+tail,y+tail/2)
             if wide:strip('glaze',.008,.004,y-.006)
         B('bronze',0,y-.004,z+.019*scale,.078,.008,.036,.003,as_course=False)
         B('glaze',0,y-.010,z+.019*scale,.063,.008,.025,.002,as_course=False)
@@ -117,8 +121,8 @@ def stock(f,w):
         for s in (-1,1):
             for h in (z-.017,z-.047):
                 x=s*(inside+.015)
-                if not f.lod:f.beam('bronze',(x,-.225,h),(x,-.235,h),.014,rounds=7)
-                else:B('bronze',x,-.23,h,.013,.008,.013,.0,as_course=False)
+                if not f.lod:f.beam('bronze',(x,-.217,h),(x,-.235,h),.014,rounds=7)
+                else:B('bronze',x,-.226,h,.013,.016,.013,.0,as_course=False)
         f.socket(name,0,-.015,z)
     # Real roof board; the upper sheet is fixed, upper surface not registered.
     B('oak',0,0,2.015,w,.46,.07,.004,True,exposed=True)

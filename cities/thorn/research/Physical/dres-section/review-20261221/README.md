@@ -43,3 +43,20 @@ The joists and regular square tile grid in the [previous room](before.json) give
 cd work/Thorn
 python src/thorn_lens.py --atlas /tmp/canal/rooms/HomeThorn_Canal25/atlas --views ../../cities/thorn/research/Physical/dres-section/review-20261221/poses.json --output /tmp/canal/grey --view Control --level 0 --grey --width 960 --ao 6
 ```
+
+## Follow-up inspection of the same buffers
+
+[First full finish frame](Control-0.jpg) · [Forced mid](Control-1.jpg) · [Frontal grey](Front-0-grey.jpg) · [Frontal finish](Front-0.jpg) · [Grey assignments](matches-grey.json) · [Finish assignments](matches.json)
+
+I opened each of the twelve reference tiles next to the corresponding two native crops, 24 actual crops in all. A1–D1 show a repeating dark fan in the plaster and an overlaid flat crest. A2–D2 show the stepped jambs and brackets but also a strip crossing the return window head and diamond leading still baked into the glass. A3–D3 show straight perimeter paving, hard transitions at replacement stones, a break in the plinth and little sign of damp at the foot. Each assignment records the specific finding. The forced source mid loses door pulls, straps and board divisions. The separate game-profile door requires its own readback.
+
+The labelled finish frames use the [isolated diagnostic recipes](../fit-20261221/maps.py) at 512 pixels, with all sampled colour and normal channels present. These images use ambient occlusion and opaque glass. They establish neither final map quality nor actual daylight transmission. The [UV test](../fit-20261221/first-uv.json) found discontinuities greater than a thousandth of a texture repeat at 752 of 784 coincident near positions and 46 of 50 mid positions. The default local projection changes axis when the normal crosses the slope threshold. Retest after unrolling the underside by distance along the curve.
+
+To reproduce the full comparison sheets from this folder, set TOOL to the absolute path of the prepared src/correspondence.py and choose fresh destination folders. The retained inputs regenerate the large zoom sheets without duplicating the full images in Git.
+
+```sh
+for pass in matches matches-grey; do
+  python "$TOOL" ../study.png "$pass.json" "/tmp/canal-$pass"
+  python "$TOOL" --verify "/tmp/canal-$pass"
+done
+```

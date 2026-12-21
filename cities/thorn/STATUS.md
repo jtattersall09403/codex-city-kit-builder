@@ -12,6 +12,12 @@ Use the [selected overview](concepts/overview.png) for composition and [merchant
 
 The [replanned district](blocks/district.json) and matching [blueprint](blocks/blueprint.json) use the exact owner-selected composition. The measured allocation covers 16,391.36 m² with 45 blocks, 64 envelopes and 51 named outdoor spaces. The palace now has 462.02 m² of occupied podium, 299.43 m² of gallery and 179.28 m² of upper tier. Two pylons crown the nested terraces; the east shore has a linked stilt frontage. The second [waterfront revision](blocks/eastern.png) locates StoneMarket within 3.42 m of the stilt deck and preserves the existing WaterGate, with an authored balance/porter/rain court and 2 m reserved public approach. The same 48 identities and all protected paths remain. The [repeat fit](blocks/alternatives/shore-wide-fit.json) confirms unchanged physical merchant geometry and reservation. The dry southern approach, field network and detached western hill fort follow the measured terrain. See [plan, massing and remaining discrepancies](blocks/README.md). This is the working allocation; matching physical geometry, room and furnishing proofs remain open.
 
+### 21 December · Canal25 fitted vault and shelf contacts
+
+[Room comparison](research/Physical/dres-section/fit-20261221/) · [Gideon controls](research/Physical/dres-section/baseline/) · [Independent measurements](research/Physical/dres-section/checks/) · [Shelf joints](research/Physical/L1-01/Indoor/DresLedgerShelf/contact-20261221/)
+
+The room trial now has seated ribs, continuous ceiling mapping and a double arch. All 792 end samples bear. Maximum central ceiling mismatch falls from 530 mm to 14.115 mm in source and 15.469 mm in game geometry. Both game cuts retain the door hardware. The shelf inlays seat across all three sizes. The wall edges still overrun by up to 1.821 mm. Contain the relief, change the floor finish and check the shelf grain switch. Verify daylight, occupation, packed geometry and the narrower Riana alternate before reconsidering the Dres room. The isolated trial leaves the city build unchanged. L1-01 remains open at 0/22 subjects accepted.
+
 ### 21 December · Canal25 vaulted room trial
 
 [Matched grey renders and measurements](research/Physical/dres-section/review-20261221/) · [Generated study](research/Physical/dres-section/study.png) · [Game and quest checks](research/Physical/dres-section/review-20261221/lore.md) · [Native crops](research/Physical/dres-section/review-20261221/native.md)
