@@ -12,6 +12,7 @@ import numpy as np
 import streets
 import thatching
 import roofing
+import swept_tile
 from quarries import pane
 
 BAY, RISE = 3.2, 3.4
@@ -145,7 +146,7 @@ def _rise(run, reed):
     return run * (.847 if reed else .686)
 
 
-def _roof(f, depth, reed, end):
+def _roof(f, depth, reed, end, *, mid_roll=False):
     """One width of a gable. If end, the +X verge rises into a pair of horns.
 
     Opposite end is this same component rotated by pi. Front and back meet
@@ -248,7 +249,7 @@ def _roof(f, depth, reed, end):
         else:
             # Courses overlap along the pitch. Round barge rolls turn up at
             # the outer verge. Their lower beds follow the same curved stations.
-            steps=stages if f.lod else 2*stages
+            steps=stages if f.lod and not (mid_roll and f.profile=='game') else 2*stages
             for j in range(steps):
                 v,V=run*j/steps,run*(j+1)/steps
                 for x,X in zip(spans,spans[1:]):
@@ -262,6 +263,15 @@ def _roof(f, depth, reed, end):
                         v,V=run*k/stages,run*(k+1)/stages
                         f.beam('smoked',(x,side*v,z(x,v)+.072),
                                (x,side*V,z(x,V)+.072),.109,rounds=6)
+            elif mid_roll and f.profile=='game':
+                # Keep the actual roll pitch and lifted eave in the game
+                # middle cut. Lower tabs seat in unchanged ceramic pans;
+                # ten exposed triangles per span instead of round tubes.
+                for j in range(round(width/.32)):
+                    x=-1.6+width*(j+.5)/round(width/.32)
+                    stations=[(x,side*v,z(x,v)+.072)
+                              for v in np.linspace(0,run,stages+1)]
+                    swept_tile.roll(f,stations,.109,foot=.116,crest=.047)
         if end and not reed:
             f.beam('patina', (right,side*.91,z(right,.91)), (right+.129,-side*.439,z(right,0)+.853), .176,.194,.019)
             f.beam('bronze', (right+.108,-side*.261,z(right,0)+.652),

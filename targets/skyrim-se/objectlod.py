@@ -4,7 +4,9 @@ Skyrim draws loaded cells with full models and everything beyond from object LOD
 (DynDOLOD, LODGen) merges from each base's <model>_lod_0.nif (LOD4) and _lod_1.nif (LOD8). Our distant tier
 stays the explorer's and renderer's far cut. For the game each large static gets a k-DOP: the intersection of
 the half-spaces that bound its distant geometry along the six axes and its own largest face directions. That
-keeps the bounds, wall planes and roof pitches, fills openings and drops joinery and dressing. Pieces under
+keeps the bounds, wall planes and roof pitches, fills openings and drops joinery and dressing. A reviewed
+stock-specific silhouette projection can be opted into explicitly with lod.profiles; moving or native stock
+can be excluded explicitly with lod.exclude. Pieces under
 smallUnits get no object LOD, as in Skyrim. A piece whose convex massing would cover less than FILL of it in an axis
 view (a curved lane, a stair, an L plan) is split in half along its longest extent, up to a depth, and each half
 is massed alone. Each block takes the finest face directions and depth that keep it within its budget; a kind shared by
@@ -178,7 +180,7 @@ def count(parts):
 class Stock:
     """Massing of each kind at each scale and plane count, from a built atlas."""
     def __init__(self, city, geo):
-        self.lib = city['pieces']; self.geo = geo
+        self.lib = city['pieces']; self.geo = geo; self.profiles = {}; self.excluded = set()
 
     @lru_cache(None)
     def parts(self, key, scale):
@@ -194,14 +196,34 @@ class Stock:
         p = np.concatenate(p)
         return float(np.linalg.norm(p.max(0) - p.min(0)))*UNIT
 
+    def configure(self, pol):
+        # Explicit policy only. The absent case keeps the existing k-DOP path.
+        profiles=pol.get('profiles',{});excluded=pol.get('exclude',[])
+        if not isinstance(profiles,dict) or not isinstance(excluded,list):raise ValueError('Expected LOD profiles object and exclude list')
+        if any(not isinstance(k,str) or not k for k in [*profiles,*excluded]):raise ValueError('Expected explicit LOD stock names')
+        if profiles:
+            import profilelod
+            for spec in profiles.values():profilelod.validate(spec)
+        self.profiles={k:json.dumps(v,sort_keys=True,separators=(',',':')) for k,v in profiles.items()}
+        self.excluded=set(excluded)
+
     def mass(self, key, scale, extra, turn=0.):
         """extra is a plane count, or [planes, split depth]. turn is the piece's yaw in the model frame: the massing
         is made in that frame, so its bounds stay inside the model's."""
-        return self._mass(key, scale, *((int(extra), 0) if np.isscalar(extra) else map(int, extra)), round(float(turn) % (2*np.pi), 9))
+        return self._mass(key, scale, *((int(extra), 0) if np.isscalar(extra) else map(int, extra)), round(float(turn) % (2*np.pi), 9), self.profiles.get(key,''))
 
     @lru_cache(None)
-    def _mass(self, key, scale, planes, depth, turn):
+    def _mass(self, key, scale, planes, depth, turn, profile=''):
         parts = self.parts(key, scale)
+        if profile:
+            import profilelod
+            config=json.loads(profile);config['crown']*=scale[2]
+            if 'parapet' in config:config['parapet']*=scale[2]
+            # Finer global block budget option maps to smaller contour tolerance.
+            geometry=profilelod.profile_massing(parts,max(.04,.16-.03*depth),config)
+            if turn:
+                R=rotation(turn);geometry={m:np.column_stack((v[:,:3]@R.T,v[:,3:6]@R.T,v[:,6:])) for m,v in geometry.items()}
+            return geometry
         if turn:
             R = rotation(turn); parts = {m: np.column_stack((v[:, :3] @ R.T, v[:, 3:6] @ R.T, v[:, 6:])) for m, v in parts.items()}
         return massing(parts, planes, depth)
@@ -232,6 +254,7 @@ def blocks(stock, rows, anchor, pol, groups=None):
     """Per level: the massing option of every kind, the worst block and the per-block tally.
     Each block takes the finest option that fits its own budget. A kind placed in several blocks takes the
     coarsest of their options, since one model serves every reference. A block still over coarsens its heaviest kind."""
+    stock.configure(pol)
     groups = [[i] for i in range(len(rows))] if groups is None else groups
     parts = {m[0]: m for g in groups for m in members(stock, rows, g, pol['smallUnits'])}
     use = sorted(parts)
@@ -318,7 +341,7 @@ def read(path):
 
 
 def qualifies(stock, row, small):
-    return (row[0] not in ('Land', 'Water') and row[0] in stock.lib
+    return (row[0] not in ('Land', 'Water') and row[0] not in stock.excluded and row[0] in stock.lib
             and stock.size(row[0], scale_of(row))*factor(row) >= small)
 
 

@@ -6,18 +6,18 @@
 **Earlier design: 3/22 subjects reached 90% or above in recorded reviews.**
 The current count uses measured and visually reviewed evidence for the approved redesign. The earlier scores remain visible for reference and can guide reassessment.
 
-**2026-12-21 14:55 UTC** · Combined merchant court passes physical, route, light and NIF checks; palace detail, gilt/legacy regression, counter fixture and fort export measured. World gate LOD and roof/stair mid detail fail; connected drainage, native fitting and final grading remain open.
+**2026-12-21 15:18 UTC** · Combined roof and stair mid cut replay exact; lower cistern collector trial; actual side-aware fort world LOD apertures and ≥97.8% side silhouette; current 64-envelope cultural coverage and shared-room native support adapter. Grade unchanged; terrain, runtime, other stock families and a coarser fort LOD8 remain.
 
-![Latest workshop render](../research/Physical/merchant/combined/street.jpg)
+![Latest workshop render](../research/Physical/merchant/combined-mid/street-mid.jpg)
 
 **Next checks**
 
-- L1-01 · Fix visibly flattened roof tile ribs and stair tread contrast at forced mid using separate fresh studies, retain actual near/collision/socket data and test alternate run. Rebuild combined court, retest actual paths, roof contacts, rays, pack/light limits and plan. Cistern overflow direct connection to shallow rill is geometrically impossible under existing deck: trial screened port and lower collector with explicit excavation, head and outlet. Refine carved shrine, palace and counter, test separate fort gate apertures, cultural reed/water and other room/merchant families, retain evidence and current-grade boundary.
-- L1-02 · Check moving antialiasing at the lamp, inaccessible slivers and actual switch distances. Recheck only affected bearings after finish and cost work.
-- L1-03 · Retain the opaque stock. Check the tower hip, bridge paving, iron grille, pin heads, wet stones and woven highlights at actual game switches and under moving light. Alpha foliage needs separate qualification before any adoption.
-- L1-04 · Preserve the distinct native gate/bar reference; verify shape-aware world LOD on both gate sizes with aperture and crenellation coverage, cell budgets, decoded NIFs and near/mid equivalence. Run actual in-game tests downstream. Re-evaluate all inherited affected stock and costs before rating.
+- L1-01 · Continue earliest L1 cultural coverage: finish market planted stele, reed/stilt foundation and Imperial Old Keep representative with current study, both mesh streams, native export, held-back variant; refine shrine finish and fixed room pieces. Cistern export and merged-site drainage/outfall remain; compare approved merchant/overview with current site and test actual skyline, grade and nine displaced uses. No credit from historical receipts.
+- L1-02 · Repeat installed alternatives with measured crest/contact and party walls; inspect actual switch, terrain landing and weathered backs. Recheck new roof and stair against adjoining stocks, retain protected ways and real grade.
+- L1-03 · Refine side material response and other cultural families using generated subject-specific studies, actual normal/relief and source render comparisons, game texture readback; inspect daylight transition and wider context.
+- L1-04 · Evaluate explicitly coarser LOD8 while preserving all gate rays, ≥95% side and >99% front, continuous wet join, supported crowns and one-block budget. Retain profile option only after actual installed packed event and independent moving bar verification. Test actual runtime, neighbouring cells and native usable/CONT clearance; inspect light sphere warnings.
 
-[Combined](../research/Physical/merchant/combined/README.md) · [Tier Detail](../research/Physical/palace/tier-detail/README.md) · [Gilt](../research/Physical/velothi/gilt/README.md) · [Drescounter](../research/Physical/L1-01/Indoor/DresCounter/README.md) · [Export](../research/Physical/fort-stock/export/README.md) · [street.jpg](../research/Physical/merchant/combined/street.jpg)
+[Combined Mid](../research/Physical/merchant/combined-mid/README.md) · [review.md](../research/Physical/merchant/roof-mid/review.md) · [Stair Mid](../research/Physical/merchant/stair-mid/README.md) · [REPORT.md](../research/Physical/merchant/overflow/REPORT.md) · [World Lod Side](../research/Physical/fort-stock/world-lod-side/README.md) · [Coverage](../research/coverage/README.md) · [street-mid.jpg](../research/Physical/merchant/combined-mid/street-mid.jpg)
 
 ![0 of 22 subjects at 90%](track.svg)
 
@@ -29,10 +29,10 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 
 | Subject | Revised | Earlier |
 |:---|:---|:---|
-| [L1-01 · Cultural references and scale](../research/Physical/merchant/combined/README.md) | Study | [90%](../research/Physical/L1-01/) |
-| [L1-02 · Profiles, joints and wear](../research/Physical/merchant/combined/README.md) | Study | [90%](../research/Physical/L1-02/) |
-| [L1-03 · Finishes, markings and vegetation](../research/Physical/merchant/combined/README.md) | Study | [90%](../research/Physical/L1-03/) |
-| [L1-04 · Export and collision](../research/Physical/merchant/combined/README.md) | Study | — |
+| [L1-01 · Cultural references and scale](../research/Physical/merchant/combined-mid/README.md) | Study | [90%](../research/Physical/L1-01/) |
+| [L1-02 · Profiles, joints and wear](../research/Physical/merchant/combined-mid/README.md) | Study | [90%](../research/Physical/L1-02/) |
+| [L1-03 · Finishes, markings and vegetation](../research/Physical/merchant/combined-mid/README.md) | Study | [90%](../research/Physical/L1-03/) |
+| [L1-04 · Export and collision](../research/Physical/merchant/combined-mid/README.md) | Study | — |
 | L1-05 · Harbour and land | Pending | — |
 | L1-06 · Masonry, dressed work and metal | Pending | — |
 
@@ -65,6 +65,12 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 ## Review trail
 
 [All snapshots](history.jsonl) · [Recording a run](guide.md) · [Previous design](baseline.json)
+
+**2026-12-21 15:18 UTC** · 0/22 at target
+
+Combined roof and stair mid cut replay exact; lower cistern collector trial; actual side-aware fort world LOD apertures and ≥97.8% side silhouette; current 64-envelope cultural coverage and shared-room native support adapter. Grade unchanged; terrain, runtime, other stock families and a coarser fort LOD8 remain.
+
+[Combined Mid](../research/Physical/merchant/combined-mid/README.md) · [review.md](../research/Physical/merchant/roof-mid/review.md) · [Stair Mid](../research/Physical/merchant/stair-mid/README.md) · [REPORT.md](../research/Physical/merchant/overflow/REPORT.md) · [World Lod Side](../research/Physical/fort-stock/world-lod-side/README.md) · [Coverage](../research/coverage/README.md) · [street-mid.jpg](../research/Physical/merchant/combined-mid/street-mid.jpg)
 
 **2026-12-21 14:55 UTC** · 0/22 at target
 
@@ -131,9 +137,3 @@ Turned the shop around the corner and shortened the arch. All five walking route
 Built the merchant hall, arch and cistern at full scale. Both meshes reach all nine destinations. The site needs a new shop layout to preserve the palace climb. Native model checks are on the game integration branch.
 
 [Merchant](../research/Physical/merchant/README.md) · [corner.json](../research/Physical/merchant/corner.json) · [fit.json](../research/Physical/merchant/fit.json) · [court.json](../research/Physical/merchant/court.json) · [row.jsonl](../research/Physical/merchant/row.jsonl) · [corner.jpg](../research/Physical/merchant/corner.jpg)
-
-**2026-12-21 12:18 UTC** · 0/22 at target
-
-Expanded the district to 155 m across. Repaired the daylight market stair and checked both meshes. Joined MerchantHall and cistern sightlines remain open.
-
-[Restart](../research/Physical/restart/README.md) · [Blocks](../blocks/README.md) · [district-study.png](../concepts/district-study.png)

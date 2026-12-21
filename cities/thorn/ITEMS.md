@@ -59,3 +59,20 @@ Use the appropriate signature and use pair. Examples include FURN/sleep or sit w
 Reviewed [game main ba5dc3a](https://github.com/jtattersall09403/skyrim-argonia/tree/ba5dc3afb28ac248a4a1ccd096787cce285bf86b/tools/places). The catalogue keeps origin keys, winning plugins, record signatures, keywords, models and alternates. Keep it. The furniture cache measures how designers used pieces. Its 30 cm floor-sample threshold, upright filter, centre coverage, proximity and rounded sizes make it useful for ranking. They cannot establish support, correct shelf, permissions, true user side or whether a wall item hangs. Do not assemble every nearby prop automatically.
 
 Current layout has a shell survey, coded failures, named sessions and triangle checks. Its fills test allows spare horizontal tolerance and can reorient the long side. Check exact facing, contact, access and vertical limits. A clear status alone leaves optional omissions possible. The normal edit writer can emit removals on a refused solve. This adapter blocks omitted items, ambiguous reserves, missing markers for seats and beds, wrong specified shelf, missing walk evidence, changed sessions, removals and unexpected IDs. It does not yet sign the mesh bytes, cache complete scene solutions, bind owners automatically or validate marker sweeps. For faster production, cache support patches and marker data by effective mesh and record digest. Invalidate dependent groups on scene changes. Prove any fast path by matching a cold solve.
+
+## Measured fixtures in a shared room solve · 21 December 2026
+
+The authorised integration branch now contains the [multi-fixture adapter and proof](https://github.com/jtattersall09403/skyrim-argonia/commit/08e41e8d6de9e3b7e5e3fb23394c0bf74ac54cca).
+Use the integration guide `docs/design/kit-surfaces.md` there. An authored
+support carries its verified local polygon, normal and height, a fixed
+fixture identity and its registered transform. One room may nominate
+several fixtures, including repeated stock. Distinct stock within the same
+atlas must identify the `piece` in each readback. The adapter resolves the
+measured asset geometry against all supports in one room context, stages
+one batch, refuses changed/moved or overlapping surfaces, and rejects
+partial or ambiguous staging. Sixteen focused tests passed. The actual
+layout kernel placed four synthetic books on two decoded counter models
+with all three walk stations reached; a deliberate overlap refused the
+batch. Earlier Riana and Ulvarys geometric receipts replayed successfully.
+Actual native items, free-floor mixes, runtime physics settling, and
+Ulvarys full-room plan drawing memory use remain to be verified.

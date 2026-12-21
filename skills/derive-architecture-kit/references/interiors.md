@@ -84,3 +84,19 @@ blender -b -t 2 --python-exit-code 1 -P src/roomview.py -- TrialRooms --pass Wal
 The door check sweeps an actor from 2.25 m outside each leaf on the exterior and from the arrival back to the same leaf inside. It stands beside each hatch and at each gallery casement and reports facing, sill step and scale. Check for escapes among 16,384 enclosure rays per eye, then independently check bidirectional connectivity and swept paths on visible and collision geometry. Separate 3 mm floor contacts from deeper intrusions. Flag spaces without declared volumes as untested. Separately exercise routes with every reservation occupied and doors partway open. Repeat at several rotations to expose navigation grid alignment failures. Inspect ceilings, returns, corners and each landing from both directions.
 
 With a current `atlas/rooms`, archive a trial using `python src/room_review.py --source TrialRooms`. Append `--comparison Gaol Review/Compare/Gaol01` for an existing verified comparison. Check image hashes and review each named view. After installation regenerate `survey/daylight.json` with `python src/daylight.py`, rebuild the almanac and check `python tools/inspect_city.py --daylight Shopfloor` from the repository root. Deliver the shell index, local transforms, daylight survey, unresolved services, route failures and camera evidence. Verify teleport pairs, follower recovery, ownership, activation, collision and animations with the actual game references before sign-off.
+
+### Measured multi-fixture handoff
+
+Give every fixed geometry fixture a stable authored instance identity and a
+model-local support polygon, surface elevation and orientation, an explicit
+placement transform and actual exported-model digest. For multiple stocks
+in an atlas identify the exact stock piece, not only the whole atlas file.
+Hand over user reach/approach reserves and the named native record obligation
+separately. Resolve every requested loose item against the current measured
+geometry and all nominated fixtures in a single room context. Validate
+contact at the chosen support, overlap, route clearance and exact intended
+item IDs; refuse stale or moved supports, silent omissions and partial
+staging. Compare one multi-fixture cold solve against earlier independent
+measured support cases, with deliberate overlap and stale-input failures.
+Keep runtime pickup, activation, settling, containers and animation markers
+explicitly unverified until tested with the actual native records.

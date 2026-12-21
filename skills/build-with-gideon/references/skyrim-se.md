@@ -229,6 +229,30 @@ When a city adds a new material recipe, declare it explicitly in its manifest. R
 
 For Gideon, follow `docs/argonia.md` through `python tools/city.py transfer`. Another city transfers with `python tools/city.py --site cities/NAME transfer`: its namespace, the plan.json `namespace` or else the folder name, selects the downstream place anchor, the reservation IDs, the mesh folder Data/meshes/Argonia/<Namespace> and the registration entry, while textures stay in the shared library. The transfer produces a packed, read-back draft for integration. Verify the registered references, near collision and navmesh. Check the staged `LOD` candidates for alignment, coverage and absence of collision. Generate world LOD downstream from `LOD`, as docs/argonia.md describes, never from the mid tier. Measure the ground the built work needs against the destination heightmap with `tools/terrain_delta.py` and hand over its required patch and blend skirt with the draft, as docs/terrain-delta.md describes. Test near and distant transitions, door loads, reloads, shadow flicker and traversal in Skyrim SE. Record hardware, save, shader stack, weather and camera path. Compare CPU and GPU frame times, high-percentile stalls and memory under travel, combat, foliage and actor load. Offline counts establish risk. Claim performance only from the tested runtime.
 
+For world-object proxies, measure silhouettes in both orthogonal elevations
+and in plan against the actual mid stream, with aperture rays and separated
+crown/roof silhouettes. Convex whole-piece massing can fill a large gate or
+an arcade. A profile extruded to maximum depth can preserve the front while
+wrongly fattening side views. Use measured depth bands with a shared contact
+interface, separate crown and roof profiles and material-island cuts where
+the source requires them. Verify dense material joins in the actual decoded
+NIF, aperture rays at both LOD cuts, supported crowns, the worst block
+budget, independent moving reference exclusion and representative held-back
+views. Keep the refined treatment opt-in, replay old default stock exactly,
+and inspect actual transitions and world atlas in game. A reduced silhouette
+error does not establish real frame cost. If two LOD cuts have identical
+geometry, count the actual files/unique data and evaluate whether a coarser
+cut meets the same aperture and silhouette acceptance.
+
+When several independently repaired mid features meet in one test assembly,
+rebuild them together at the current source revision. Compare the unchanged
+near atlas, actual collision and socket positions, routes, view clearances,
+packed costs and lighting, then repeat the matching fixed cameras. Preserve
+the smallest useful composite receipt alongside the individual study and
+native enlarged crops. Changes to a later optional feature should reproduce
+the previous default assembly and stills exactly where the new path is
+inactive.
+
 ## Sources
 
 Use `docs/physical-stock.md`, `docs/readback.md`, `docs/bc3.md` and `docs/daylight-skyrim.md`. In skyrim-argonia revision `178468086b13c6e84183ccf4e208deb22f32463d`, see `docs/research/new-art/buildings.md` lines 114 and 385–403, `docs/research/new-art/skyrim-asset-pipeline.md` lines 232–239, `docs/research/new-art/vegetation-and-vessels-by-hand.md` and `tools/newworld/niflod/niflod.cpp`.

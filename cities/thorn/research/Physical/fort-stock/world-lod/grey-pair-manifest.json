@@ -1,0 +1,776 @@
+{
+  "study": {
+    "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/study-original.png",
+    "sha256": "db30f298643d1508e634234548a7b53180e73cb607a42e49e2901cc09b6da430",
+    "file": "sources/db30f298643d1508e634234548a7b53180e73cb607a42e49e2901cc09b6da430.png",
+    "size": [
+      1448,
+      1086
+    ]
+  },
+  "matches": {
+    "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/matches-grey.json",
+    "file": "matches.json",
+    "sha256": "6b47875cc3c6d83394988f6bf192faaff64082089743fb7c360aebc11e13938a"
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "cells": {
+    "A1": {
+      "feature": "Empty blue background",
+      "note": "Upper-left sky is empty in both; this cell establishes background only. No built surface to compare. Grey pass isolates shape and openings; staining/colour evaluated in texture pass.",
+      "defects": [],
+      "image": "lod4-primary-grey.jpg",
+      "rect": [
+        0,
+        0,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        0,
+        362,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/A1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "a76f1fc1257a6c5afb0986c74f4e8e8516162a7ecddfe0760551a1c1ee9ec3e5"
+      },
+      "source": {
+        "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/lod4-primary-grey.jpg",
+        "sha256": "5cd698017778199d5d4745c6616f1fde51ff254aaa4bf7dcf98dfa5c3d1ccd04",
+        "file": "sources/5cd698017778199d5d4745c6616f1fde51ff254aaa4bf7dcf98dfa5c3d1ccd04.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        0,
+        0,
+        400,
+        400
+      ],
+      "actualTile": {
+        "file": "actual/A1.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "d0084742b49c535e8d58d9d95f80c9b860f436f66f5068885f53f1a767f3f8a8"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A1.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "e6aa275a0b3dfe8316e2e79bd3fdc3190c67fb83160fecee538d191be55fbe9b"
+      }
+    },
+    "B1": {
+      "feature": "Rear left tower crown",
+      "note": "Only the upper crown of the rear tower crosses the lower edge. Segmented crown preserves detached squared merlons and width. Small cap bevels omitted. Grey pass isolates shape and openings; staining/colour evaluated in texture pass.",
+      "defects": [
+        "cap trim omitted at world cut"
+      ],
+      "image": "lod4-primary-grey.jpg",
+      "rect": [
+        0.25,
+        0,
+        0.25,
+        0.342
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        0,
+        724,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/B1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "cf3bb422b7e690d2b52d133d95848381c87391c48b7c5994bd9e23bc840c774d"
+      },
+      "source": {
+        "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/lod4-primary-grey.jpg",
+        "sha256": "5cd698017778199d5d4745c6616f1fde51ff254aaa4bf7dcf98dfa5c3d1ccd04",
+        "file": "sources/5cd698017778199d5d4745c6616f1fde51ff254aaa4bf7dcf98dfa5c3d1ccd04.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        400,
+        0,
+        800,
+        411
+      ],
+      "actualTile": {
+        "file": "actual/B1.png",
+        "size": [
+          400,
+          411
+        ],
+        "sha256": "b97df7e4365675d7c7fbdfa79fa36148e7bb1c090186373a730af6201495e4f5"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B1.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "effc39d435474aaed57c43d592b3508a99a748d448133b92378b84bc1f7fdaa7"
+      }
+    },
+    "C1": {
+      "feature": "Empty blue background",
+      "note": "Upper central sky above rear ward and East arch matches empty background. No architectural feature merits credit. Grey pass isolates shape and openings; staining/colour evaluated in texture pass.",
+      "defects": [],
+      "image": "lod4-primary-grey.jpg",
+      "rect": [
+        0.5,
+        0,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        0,
+        1086,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/C1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "d2fb1f53b6aaa68fe7767ba241b1cc5f72599df83b8d3fbf8244f55290034a59"
+      },
+      "source": {
+        "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/lod4-primary-grey.jpg",
+        "sha256": "5cd698017778199d5d4745c6616f1fde51ff254aaa4bf7dcf98dfa5c3d1ccd04",
+        "file": "sources/5cd698017778199d5d4745c6616f1fde51ff254aaa4bf7dcf98dfa5c3d1ccd04.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        800,
+        0,
+        1200,
+        400
+      ],
+      "actualTile": {
+        "file": "actual/C1.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "d0084742b49c535e8d58d9d95f80c9b860f436f66f5068885f53f1a767f3f8a8"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C1.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "4258b27261b12e6fbce81f8091e67794ea47d67457f80affb956024cbd0524a8"
+      }
+    },
+    "D1": {
+      "feature": "Empty blue background",
+      "note": "Upper right blue backdrop matches empty background. No built feature to grade. Grey pass isolates shape and openings; staining/colour evaluated in texture pass.",
+      "defects": [],
+      "image": "lod4-primary-grey.jpg",
+      "rect": [
+        0.75,
+        0,
+        0.25,
+        0.3333333333333333
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        0,
+        1448,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/D1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "0e9865925e2906eaa60d15c54d324fd15b61f827df7b56bdd8a57e50cafd6df1"
+      },
+      "source": {
+        "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/lod4-primary-grey.jpg",
+        "sha256": "5cd698017778199d5d4745c6616f1fde51ff254aaa4bf7dcf98dfa5c3d1ccd04",
+        "file": "sources/5cd698017778199d5d4745c6616f1fde51ff254aaa4bf7dcf98dfa5c3d1ccd04.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        1200,
+        0,
+        1600,
+        400
+      ],
+      "actualTile": {
+        "file": "actual/D1.png",
+        "size": [
+          400,
+          400
+        ],
+        "sha256": "d0084742b49c535e8d58d9d95f80c9b860f436f66f5068885f53f1a767f3f8a8"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D1.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "cfc2440819d35165d9b1d164f5105b20c8e822b7d448b36e2365580dbcb8c2fc"
+      }
+    },
+    "A2": {
+      "feature": "Left watchtower crown, curtain and outer wall face",
+      "note": "Actual exterior front corner crenels and left curtain keep silhouette and opening gap. Reference has richer crown cornice and dressed corner quoins; world stone forms materially simplified. Grey pass isolates shape and openings; staining/colour evaluated in texture pass.",
+      "defects": [
+        "lost cornice profile and tower slits",
+        "vertical profile/material-island seams visible under flat grey"
+      ],
+      "image": "lod4-primary-grey.jpg",
+      "rect": [
+        0.05,
+        0.35,
+        0.225,
+        0.34
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        362,
+        362,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/A2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "e2e63bdd6529bffb56f0a17639158f605904864df51bea5e7f7b40ee397b1c31"
+      },
+      "source": {
+        "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/lod4-primary-grey.jpg",
+        "sha256": "5cd698017778199d5d4745c6616f1fde51ff254aaa4bf7dcf98dfa5c3d1ccd04",
+        "file": "sources/5cd698017778199d5d4745c6616f1fde51ff254aaa4bf7dcf98dfa5c3d1ccd04.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        80,
+        420,
+        440,
+        828
+      ],
+      "actualTile": {
+        "file": "actual/A2.png",
+        "size": [
+          360,
+          408
+        ],
+        "sha256": "ac4dc7646000315276d80a3932344d255500b990dd225123a62bd155177ef778"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "1e1b2078e84b4b0d2f8c450c86fc7656b4e8cd967b602486d9a526409478157b"
+      }
+    },
+    "B2": {
+      "feature": "Rear tower, hidden Water arch and front Watch canopy",
+      "note": "Actual rear tower, low arch and gate canopy align with generated subject. Crown separates merlons rather than deep beams. Gate canopy reduced to timber band; arch surrounds and slit recesses simplified. Grey pass isolates shape and openings; staining/colour evaluated in texture pass.",
+      "defects": [
+        "arch trim and recessed apertures smaller than near stock",
+        "vertical profile/material-island seams visible under flat grey"
+      ],
+      "image": "lod4-primary-grey.jpg",
+      "rect": [
+        0.255,
+        0.32,
+        0.25,
+        0.35
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        362,
+        724,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/B2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "4c74f877dcdf278e9a7b8bc35ba8fbf62f0e0dd93480e8e6dbb5186988ee5847"
+      },
+      "source": {
+        "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/lod4-primary-grey.jpg",
+        "sha256": "5cd698017778199d5d4745c6616f1fde51ff254aaa4bf7dcf98dfa5c3d1ccd04",
+        "file": "sources/5cd698017778199d5d4745c6616f1fde51ff254aaa4bf7dcf98dfa5c3d1ccd04.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        408,
+        384,
+        808,
+        804
+      ],
+      "actualTile": {
+        "file": "actual/B2.png",
+        "size": [
+          400,
+          420
+        ],
+        "sha256": "b910fe738068cdba9cb74ab671b679a65dfcc7f40a10df5aee795558546976d0"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B2.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "d062c9178212e7eba92a56fac34057993246e69f40965bc508584f1d26c66197"
+      }
+    },
+    "C2": {
+      "feature": "Rear East arch, Watch gate upper body and foreground crown",
+      "note": "East arch remains open with measured width/height, matching gate and crown silhouette. Candidate leaves dark coarse material rather than contrasting voussoirs; depth is projected. Grey pass isolates shape and openings; staining/colour evaluated in texture pass.",
+      "defects": [
+        "no contrasting stone trim",
+        "world projection simplifies wall thickness"
+      ],
+      "image": "lod4-primary-grey.jpg",
+      "rect": [
+        0.49,
+        0.33,
+        0.26,
+        0.36
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        362,
+        1086,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/C2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "844ffc70104349ffcbeb5264cddd687b320f6d935aae1a42e5791606511c9995"
+      },
+      "source": {
+        "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/lod4-primary-grey.jpg",
+        "sha256": "5cd698017778199d5d4745c6616f1fde51ff254aaa4bf7dcf98dfa5c3d1ccd04",
+        "file": "sources/5cd698017778199d5d4745c6616f1fde51ff254aaa4bf7dcf98dfa5c3d1ccd04.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        784,
+        396,
+        1200,
+        828
+      ],
+      "actualTile": {
+        "file": "actual/C2.png",
+        "size": [
+          416,
+          432
+        ],
+        "sha256": "a80519f1bb083410f727a1273ede9b2bb6f9ec386a921b69e74230ab1e976098"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C2.jpg",
+        "size": [
+          2565,
+          1138
+        ],
+        "sha256": "67d6e5f89ec597578992971dd3b5eff5a40b64470dde1591f73f256f5c42c17d"
+      }
+    },
+    "D2": {
+      "feature": "Rear right tower and long upper curtain",
+      "note": "Tower merlons remain separate and right side wall run continuous. Midsource crown molding, vertical repairs and material edges are reduced. Distinct foreground/right curtain joins aligned. Grey pass isolates shape and openings; staining/colour evaluated in texture pass.",
+      "defects": [
+        "cornice and repair definition reduced",
+        "vertical profile/material-island seams visible under flat grey"
+      ],
+      "image": "lod4-primary-grey.jpg",
+      "rect": [
+        0.75,
+        0.35,
+        0.16,
+        0.35
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        362,
+        1448,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/D2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "edc98504159f9f653e3c53fb5393f62665c8b0fac9ec6cf0a7c3391b7e37201c"
+      },
+      "source": {
+        "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/lod4-primary-grey.jpg",
+        "sha256": "5cd698017778199d5d4745c6616f1fde51ff254aaa4bf7dcf98dfa5c3d1ccd04",
+        "file": "sources/5cd698017778199d5d4745c6616f1fde51ff254aaa4bf7dcf98dfa5c3d1ccd04.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        1200,
+        420,
+        1456,
+        840
+      ],
+      "actualTile": {
+        "file": "actual/D2.png",
+        "size": [
+          256,
+          420
+        ],
+        "sha256": "988f02897f127b74b1d049180548ffff07626da76e02f0d663b934fcf630aa0a"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "d1146a674fae61a2ab76199e669431e3d0c399e176e896a66abdf7c8529ff092"
+      }
+    },
+    "A3": {
+      "feature": "Empty lower background",
+      "note": "This study tile contains no architecture. Corresponding lower background crop confirms no subject. No architectural credit.",
+      "defects": [],
+      "image": "lod4-primary-grey.jpg",
+      "rect": [
+        0,
+        0.8,
+        0.25,
+        0.2
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        724,
+        362,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/A3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "d2dbbe4073ab22234e078bdb09c1ee0753750586e655bd200e2629272fb26217"
+      },
+      "source": {
+        "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/lod4-primary-grey.jpg",
+        "sha256": "5cd698017778199d5d4745c6616f1fde51ff254aaa4bf7dcf98dfa5c3d1ccd04",
+        "file": "sources/5cd698017778199d5d4745c6616f1fde51ff254aaa4bf7dcf98dfa5c3d1ccd04.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        0,
+        960,
+        400,
+        1200
+      ],
+      "actualTile": {
+        "file": "actual/A3.png",
+        "size": [
+          400,
+          240
+        ],
+        "sha256": "e516fdcc1773a85b73fc7cb4143f45644ec78d61f3dc618d86d18e78ddeca753"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A3.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "3210345f0796d6bfd183711623de3f4015f2d81c344bf85504b7372ad745b135"
+      }
+    },
+    "B3": {
+      "feature": "Watch gate throat and front lower abutments",
+      "note": "Only lower pier/linked curtain edges enter this study tile. Candidate crop deliberately includes Watch arch and lower abutments for context. The open passage and splash band persist; no additional subject below these edges.",
+      "defects": [
+        "voussoir relief and trim reduced"
+      ],
+      "image": "lod4-primary-grey.jpg",
+      "rect": [
+        0.26,
+        0.55,
+        0.25,
+        0.22
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        724,
+        724,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/B3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "9041e05f097b9062ffe1f03c6d9fbc46142a1471f61d3f56040cd5192ee53db6"
+      },
+      "source": {
+        "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/lod4-primary-grey.jpg",
+        "sha256": "5cd698017778199d5d4745c6616f1fde51ff254aaa4bf7dcf98dfa5c3d1ccd04",
+        "file": "sources/5cd698017778199d5d4745c6616f1fde51ff254aaa4bf7dcf98dfa5c3d1ccd04.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        416,
+        660,
+        816,
+        924
+      ],
+      "actualTile": {
+        "file": "actual/B3.png",
+        "size": [
+          400,
+          264
+        ],
+        "sha256": "bdd0feacf89fd65351776635b1b9035c0f6206a7105a7991fd6eec682eade8d8"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B3.jpg",
+        "size": [
+          2469,
+          1138
+        ],
+        "sha256": "c27819dae152d0d27a717630a91e660fe8a3d48750e4b24fe0058fec8b88f4c8"
+      }
+    },
+    "C3": {
+      "feature": "Foreground tower foot and wall return",
+      "note": "Wet base continuous from adjacent linked front curtain to tower foot after fix. Candidate corner extrusions simplify courses and gradient definition; silhouette still intact. Grey pass isolates shape and openings; staining/colour evaluated in texture pass.",
+      "defects": [
+        "stone course and water band transition coarsened",
+        "vertical profile/material-island seams visible under flat grey"
+      ],
+      "image": "lod4-primary-grey.jpg",
+      "rect": [
+        0.485,
+        0.585,
+        0.27,
+        0.26
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        724,
+        1086,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/C3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "852e5d7efa6a6a3601190f24b3831b9d90245418ab27adcc62fcb0907ec337d5"
+      },
+      "source": {
+        "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/lod4-primary-grey.jpg",
+        "sha256": "5cd698017778199d5d4745c6616f1fde51ff254aaa4bf7dcf98dfa5c3d1ccd04",
+        "file": "sources/5cd698017778199d5d4745c6616f1fde51ff254aaa4bf7dcf98dfa5c3d1ccd04.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        776,
+        702,
+        1208,
+        1014
+      ],
+      "actualTile": {
+        "file": "actual/C3.png",
+        "size": [
+          432,
+          312
+        ],
+        "sha256": "f5f9115a4ecc56f99cd550e52d68a7e87e43cb13308a7bcc0ca2d532740f2f98"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C3.jpg",
+        "size": [
+          2629,
+          1138
+        ],
+        "sha256": "288484a629d2c28b69c421ceb68e17c19ff867588c5a4d62be709b9be56041e6"
+      }
+    },
+    "D3": {
+      "feature": "Empty lower background",
+      "note": "This study tile contains no architecture. Corresponding lower background crop confirms no subject. No architectural credit.",
+      "defects": [],
+      "image": "lod4-primary-grey.jpg",
+      "rect": [
+        0.88,
+        0.68,
+        0.12,
+        0.32
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        724,
+        1448,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/D3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "1dd0861952636a27fd0b568e927b961b2af75906990219b4194b3ed1ca0550f0"
+      },
+      "source": {
+        "path": "/tmp/thornfort-lod18/publish/cities/thorn/research/Physical/fort-stock/world-lod/lod4-primary-grey.jpg",
+        "sha256": "5cd698017778199d5d4745c6616f1fde51ff254aaa4bf7dcf98dfa5c3d1ccd04",
+        "file": "sources/5cd698017778199d5d4745c6616f1fde51ff254aaa4bf7dcf98dfa5c3d1ccd04.jpeg",
+        "size": [
+          1600,
+          1200
+        ]
+      },
+      "actualBox": [
+        1408,
+        816,
+        1600,
+        1200
+      ],
+      "actualTile": {
+        "file": "actual/D3.png",
+        "size": [
+          192,
+          384
+        ],
+        "sha256": "771a2c71955f6f7a19462e7a20165ea2741cba7f75d521cd2af45ce07101a84c"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "a514a9e86987c89affdf385df5076a450b57ed8748f112e63448e9d63be36d6f"
+      }
+    }
+  },
+  "missing": [],
+  "unavailable": [],
+  "status": "review required",
+  "counts": {
+    "matched": 12
+  }
+}

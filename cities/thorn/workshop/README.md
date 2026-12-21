@@ -23,12 +23,12 @@ python tools/city.py --site thorn prepare
 (cd work/Thorn && python src/work.py --audit-archive)
 ```
 
-The [site manifest](../kit.json) lists each source directory explicitly. Each module keeps its original filename under `work/Thorn/src`. Preparation checks for duplicate names and records its source path in `work/Thorn/sources.json`. A script cited in a historical review at `cities/thorn/NAME.py` now lives in one of the listed folders above. From a prepared folder the original `python src/NAME.py` commands still apply.
+The [site manifest](../kit.json) lists each source directory explicitly. Each module keeps its original filename under `work/Thorn/src`. For scripts deriving paths from their own source location, load the authored directories before the prepared module copies. Preparation checks for duplicate names and records its source path in `work/Thorn/sources.json`. A script cited in a historical review at `cities/thorn/NAME.py` now lives in one of the listed folders above. From a prepared folder the original `python src/NAME.py` commands still apply.
 
 For a market sample run the authored script from the checkout root with the prepared modules available. Use a built Thorn materials folder and point `RECAST` at the workshop checkout of recastnavigation for walking checks.
 
 ```sh
-export PYTHONPATH="$PWD/kits/thornmarsh:$PWD/work/Thorn/src:$PWD/tools:$PWD/cities/thorn"
+export PYTHONPATH="$PWD/kits/thornmarsh:$PWD/cities/thorn/workshop/market:$PWD/cities/thorn/workshop/construction:$PWD/cities/thorn/workshop/palace:$PWD/work/Thorn/src:$PWD/tools:$PWD/cities/thorn:$PWD/review"
 export KIT_PROFILE=game OPENBLAS_NUM_THREADS=1
 export SOIL_PLAN="$PWD/cities/thorn/soil.json"
 python cities/thorn/workshop/market/market_sample.py
