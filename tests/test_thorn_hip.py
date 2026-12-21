@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 for family in ('core', 'materials', 'blackwood', 'thornmarsh'):
     sys.path.insert(0, str(ROOT/'kits'/family))
 
-sys.path.insert(0,str(ROOT/'cities/thorn'))
+from thorn_paths import WORKSHOP
+sys.path[:0] = [str(folder) for folder in WORKSHOP]
 sys.path.insert(0,str(ROOT/'review'))
 from fabric import Fabric
 import house

@@ -5,7 +5,8 @@ from tempfile import TemporaryDirectory
 import json
 import unittest
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/'cities/thorn'))
+from thorn_paths import WORKSHOP
+sys.path[:0] = [str(folder) for folder in WORKSHOP]
 import thorn_site
 
 class Survey(unittest.TestCase):

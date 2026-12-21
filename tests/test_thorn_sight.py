@@ -5,7 +5,8 @@ import unittest
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-for folder in ('kits/core','kits/materials','kits/blackwood','kits/thornmarsh','cities/thorn','review','tools'):
+from thorn_paths import WORKSHOP
+for folder in ('kits/core','kits/materials','kits/blackwood','kits/thornmarsh',*WORKSHOP,'review','tools'):
     sys.path.insert(0,str(ROOT/folder))
 
 from duplicate_sight import probe

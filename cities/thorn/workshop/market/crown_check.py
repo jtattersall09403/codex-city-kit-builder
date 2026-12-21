@@ -49,7 +49,7 @@ if __name__=='__main__':
     assert os.environ['KIT_PROFILE']=='game'
     with TemporaryDirectory() as folder:
         result = inspect(Path(folder))
-    out = Path(__file__).parent/'research/Physical/restart/crown.json'
+    out = Path(__file__).resolve().parents[2]/'research/Physical/restart/crown.json'
     out.parent.mkdir(parents=True,exist_ok=True)
     roomkit.write(out,result)
     print(result)

@@ -50,11 +50,11 @@ Prepare a fresh game build as in [STATUS](../../../../STATUS.md). Compile the wo
 export KIT_PROFILE=game OPENBLAS_NUM_THREADS=1
 export PYTHONPATH="$PROJECT:$PWD/work/Thorn/src:$PWD/tools"
 mkdir "$TRIAL"
-python cities/thorn/mesh_trial.py work/Thorn "$TRIAL/stock" work/scratch/nifwrite
-python cities/thorn/mesh_audit.py "$TRIAL/stock" "$COAT/Data" "$TRIAL/measure"
-python cities/thorn/mesh_lens.py "$TRIAL/stock" "$COAT/Data" "$TRIAL/measure"
+python cities/thorn/workshop/export/mesh_trial.py work/Thorn "$TRIAL/stock" work/scratch/nifwrite
+python cities/thorn/workshop/export/mesh_audit.py "$TRIAL/stock" "$COAT/Data" "$TRIAL/measure"
+python cities/thorn/workshop/export/mesh_lens.py "$TRIAL/stock" "$COAT/Data" "$TRIAL/measure"
 python tools/sse_visibility.py "$TRIAL/stock/Exterior" work/Thorn/survey/views.json GrainBridge Market Quay Court Forecourt Weir Foundry Roris Drill Postern RiverWatch Bond Toll MothRoad Inlet > "$TRIAL/visibility.json"
-python cities/thorn/mesh_delta.py "$CONTROL_ATLAS" work/Thorn/atlas "$CONTROL_STOCK" "$TRIAL/measure/meshes.json"
+python cities/thorn/workshop/export/mesh_delta.py "$CONTROL_ATLAS" work/Thorn/atlas "$CONTROL_STOCK" "$TRIAL/measure/meshes.json"
 ~~~
 
 The final line uses the saved exterior atlas and independent clean export from 2046c03. Keep the control and new builds apart. In work/Thorn repeat master_trial, switch_trial, mark_trial, stall_spacing and finish_details as in the linked reports. For the snapshot test link the private texture tree into the trial exterior Data folder and set SSE_SNAPSHOT to the exterior scope. The checks ran with assertions enabled. All 96 tests passed across the previous 77, seven new master and transition controls, four mesh controls and eight SSE tests including real writer output.

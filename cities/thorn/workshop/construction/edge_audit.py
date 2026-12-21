@@ -1,6 +1,6 @@
 """Classify the packed edge warnings counted by grain.measure.
 
-From the checkout run python cities/thorn/edge_audit.py work/Thorn --out edges.json.
+From the checkout run python cities/thorn/workshop/construction/edge_audit.py work/Thorn --out edges.json.
 Use a built site and a fresh output path. This is a topology diagnostic only.
 """
 from collections import Counter, defaultdict

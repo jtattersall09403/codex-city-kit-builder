@@ -62,7 +62,7 @@ python src/envelope.py
 From the revised repository root compare the decoded stock.
 
 ~~~sh
-python cities/thorn/door_delta.py "$CONTROL_ATLAS" work/Thorn/atlas work/Thorn/materials "$CONTROL_STOCK" "$TRIAL/stock" "$TRIAL/change.json"
+python cities/thorn/workshop/construction/door_delta.py "$CONTROL_ATLAS" work/Thorn/atlas work/Thorn/materials "$CONTROL_STOCK" "$TRIAL/stock" "$TRIAL/change.json"
 ~~~
 
 171 test executions passed across Thorn, terrain, register, shared kit and SSE readback tests. The checks above cover the physical revision. The remaining workshop subjects retain their prior status.

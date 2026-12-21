@@ -1,4 +1,4 @@
-"""PYTHONPATH=kits/thornmarsh:work/Thorn/src python cities/thorn/cistern_check.py"""
+"""PYTHONPATH=kits/thornmarsh:work/Thorn/src python cities/thorn/workshop/market/cistern_check.py"""
 import json
 from math import pi
 import os
@@ -12,7 +12,7 @@ import roomcheck
 from fabric import frame
 from thorn_lens import render, digest
 
-HERE=Path(__file__).resolve().parent
+HERE=Path(__file__).resolve().parents[2]
 OUT=HERE/'research/Physical/restart'
 
 

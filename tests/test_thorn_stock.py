@@ -5,7 +5,8 @@ from pathlib import Path
 import sys
 import unittest
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'cities'/'thorn'))
+from thorn_paths import WORKSHOP
+sys.path[:0] = [str(folder) for folder in WORKSHOP]
 from stock_count import fingerprint
 
 class Stock(unittest.TestCase):

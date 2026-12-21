@@ -44,9 +44,9 @@ The exterior atlas streams match the previous survey on provisional terrain. Bot
 Use the [isolated writer and readback procedure](../sse/README.md) on both builds with the same pinned game readers. Keep each atlas beside its matching room.json. Use absolute paths. Retain assertions.
 
 ~~~sh
-python cities/thorn/guard_trial.py "$CONTROL_STOCK" "$TRIAL/stock" work/Thorn/survey/plan.json "$COAT/Data" "$TRIAL/guard"
-python cities/thorn/barracks_trial.py "$TRIAL/stock" "$TRIAL/bunks.json"
-python cities/thorn/hold_trial.py "$CONTROL_STOCK" "$TRIAL/stock" "$COAT/Data" "$TRIAL/hold"
+python cities/thorn/workshop/access/guard_trial.py "$CONTROL_STOCK" "$TRIAL/stock" work/Thorn/survey/plan.json "$COAT/Data" "$TRIAL/guard"
+python cities/thorn/workshop/access/barracks_trial.py "$TRIAL/stock" "$TRIAL/bunks.json"
+python cities/thorn/workshop/access/hold_trial.py "$CONTROL_STOCK" "$TRIAL/stock" "$COAT/Data" "$TRIAL/hold"
 ~~~
 
 117 tests passed including the Thorn, terrain, hold, guard, Gideon curtain home and work-register tests. All eight SSE readback tests passed with the new exterior snapshot. Set CITY_SITE to the Gideon source directory for its curtain fixture when importing from Thorn's staged Python path. Use isolated diagnostic files only. The workshop writer retains legacy asset names.

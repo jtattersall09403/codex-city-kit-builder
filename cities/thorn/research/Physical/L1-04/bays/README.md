@@ -60,9 +60,9 @@ All 36,178,434 envelope probes passed. All 333 stations and 32 lines across 52 c
 Keep separate clean game-profile builds and export directories for the control and revision. Use the [previous export procedure](../sse/README.md) through the visibility command. Use absolute paths and the same workshop Python, project readers, Recast and writer. Run bay_master from each prepared root with the new review script available, each time importing the corresponding staged house constructor. Keep the old city.json and both streams together.
 
 ~~~sh
-python cities/thorn/bay_change.py "$CONTROL_ATLAS" work/Thorn/atlas "$CONTROL_STOCK" "$TRIAL/stock" "$TRIAL/change.json"
-python cities/thorn/bay_density.py "$CONTROL_ATLAS" work/Thorn/atlas work/Thorn/materials "$TRIAL/density.json"
-python cities/thorn/grille_trial.py "$CONTROL_STOCK" "$TRIAL/stock" "$TRIAL/grille"
+python cities/thorn/workshop/construction/bay_change.py "$CONTROL_ATLAS" work/Thorn/atlas "$CONTROL_STOCK" "$TRIAL/stock" "$TRIAL/change.json"
+python cities/thorn/workshop/construction/bay_density.py "$CONTROL_ATLAS" work/Thorn/atlas work/Thorn/materials "$TRIAL/density.json"
+python cities/thorn/workshop/access/grille_trial.py "$CONTROL_STOCK" "$TRIAL/stock" "$TRIAL/grille"
 cd work/Thorn
 python src/envelope.py
 python src/bay_master.py "$TRIAL/masters"

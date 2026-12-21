@@ -8,7 +8,8 @@ import unittest
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[1]
-for path in ('kits/core','kits/materials','kits/blackwood','kits/thornmarsh','cities/thorn','review'):
+from thorn_paths import WORKSHOP
+for path in ('kits/core','kits/materials','kits/blackwood','kits/thornmarsh',*WORKSHOP,'review'):
     sys.path.insert(0,str(ROOT/path))
 
 from roof_street import neighbours,trace

@@ -5,7 +5,8 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'cities/thorn'))
+from thorn_paths import WORKSHOP
+sys.path[:0] = [str(folder) for folder in WORKSHOP]
 from mask_trial import decisions,difference
 
 

@@ -8,7 +8,7 @@
 
 ## What changed
 
-Control `72245332`, revision `b8520256`. The four returned reed sections cover 93 placements. The game cut keeps each split end and its closed point. The two shoulders root on a shared vertex inside the bunch. Longitudinal canes use five sides and the paired bindings use four. The [first trial](rejected.jpg) had regular triangular ends with roots away from the supporting edge. Read across as prior near, trial near, prior distant, trial distant. Rejected that construction.
+Control `72245332`, revision `b8520256`. The four returned reed sections cover 93 placements. The game cut keeps each split end and its closed point. The two shoulders root on a shared vertex inside the bunch. Longitudinal canes use five sides and the paired bindings use four. The [first trial](../f143d8107c878a5421d0fcee59f5367ebbecfa1012739b035813485d87b60e91-rejected.jpg) had regular triangular ends with roots away from the supporting edge. Read across as prior near, trial near, prior distant, trial distant. Rejected that construction.
 
 Three uneven ends now share each distant toe segment. Their split points lie along its actual 3D edge. Both skirts of each of two folded bindings return into the slope. Kept the exposed rafter ends beneath the verge after checking the low view. In the near source and game cuts, a gap between bunches exposed the reverse of the upper triangular cheeks. Paired these faces on the returned stock with the workshop sheet operation. The ordinary round and lean-to recipes retain their earlier calls.
 
@@ -64,7 +64,7 @@ python src/envelope.py
 From the repository root with the same staged modules and pinned game readers on PYTHONPATH run the packed and exported comparison.
 
 ~~~sh
-python cities/thorn/reed_trial.py "$CONTROL_ATLAS" work/Thorn/atlas work/Thorn/materials "$CONTROL_STOCK" "$TRIAL/stock" "$TRIAL/change.json"
+python cities/thorn/workshop/construction/reed_trial.py "$CONTROL_ATLAS" work/Thorn/atlas work/Thorn/materials "$CONTROL_STOCK" "$TRIAL/stock" "$TRIAL/change.json"
 ~~~
 
 Regression runs passed 109 tests covering Thorn, roofs, work records and terrain, 35 more covering shared stock, reed contacts, Gideon curtain homes, archive and holds, and eight SSE readback tests against this snapshot. The two new suites are `test_thorn_reeds.py` and `test_thorn_roof_street.py`.

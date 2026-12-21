@@ -6,7 +6,7 @@ from PIL import Image,ImageDraw,ImageFont
 import shapely as sh
 from shapely.geometry import shape
 
-HERE=Path(__file__).parent
+HERE=Path(__file__).resolve().parents[2]
 def plot(file,scale=5):
     p=json.loads((HERE/'plan.json').read_text())
     coast=shape(json.loads((HERE/'terrain/coast.json').read_text())['land'])

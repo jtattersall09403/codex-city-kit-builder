@@ -1,0 +1,36 @@
+# Thorn workshop
+
+[Current district](../blocks/) · [Reference images](../CONCEPT.md) · [Review history](../progress/) · [Evidence](../research/Physical/)
+
+Start with [market](market/) for the revised design. The older city driver and its atlas provide reusable pieces and historical measurements. Current street positions come from [district.json](../blocks/district.json).
+
+| Folder | Work | Entry points |
+| --- | --- | --- |
+| [market](market/) | Street samples, stair flights, joined shops and cistern | [Market section](market/market_sample.py), [ascent](market/market_climb.py), [merchant corner](market/merchant_corner.py) |
+| [site](site/) | Site driver, plot outlines, warehouse loads, access and quantities | [Driver](site/thorn_site.py), [envelopes](site/envelope.py), [stock count](site/stock_count.py) |
+| [construction](construction/) | Joint and roof contact, decks, shields, shutters and doors | [Joints](construction/joint_study.py), [master cut](construction/master_trial.py), [door inspection](construction/door_check.py) |
+| [finishes](finishes/) | Mud, materials, small markings, leaf masks and compressed surfaces | [Soil checks](finishes/soil_check.py), [material proof](finishes/material_proof.py) |
+| [access](access/) | Occupied spaces, guards, grilles, openings, holds and ladders | [Guards](access/guard_trial.py), [rungs](access/rung_check.py) |
+| [export](export/) | Skyrim mesh readback, visibility, light and distance switching | [Mesh audit](export/mesh_audit.py), [switches](export/switch_trial.py) |
+
+## Run a check
+
+From the repository root, prepare the flat Python modules and check the archived receipts.
+
+```sh
+python tools/city.py --site thorn prepare
+(cd work/Thorn && python src/work.py --audit-archive)
+```
+
+The [site manifest](../kit.json) lists each source directory explicitly. Each module keeps its original filename under `work/Thorn/src`. Preparation checks for duplicate names and records its source path in `work/Thorn/sources.json`. A script cited in a historical review at `cities/thorn/NAME.py` now lives in one of the six folders above. From a prepared folder the original `python src/NAME.py` commands still apply.
+
+For a market sample run the authored script from the checkout root with the prepared modules available. Use a built Thorn materials folder and point `RECAST` at the workshop checkout of recastnavigation for walking checks.
+
+```sh
+export PYTHONPATH="$PWD/kits/thornmarsh:$PWD/work/Thorn/src:$PWD/tools"
+export KIT_PROFILE=game OPENBLAS_NUM_THREADS=1
+export SOIL_PLAN="$PWD/cities/thorn/soil.json"
+python cities/thorn/workshop/market/market_sample.py
+```
+
+The sample writes its comparisons under [restart](../research/Physical/restart/). Keep the authored scripts, latest comparison and registered evidence. Use temporary directories for scratch renders and full builds.

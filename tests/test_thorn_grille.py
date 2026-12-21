@@ -8,7 +8,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tests'))
-sys.path.insert(0,str(ROOT/'cities/thorn'))
+from thorn_paths import WORKSHOP
+sys.path[:0] = [str(folder) for folder in WORKSHOP]
 from test_thorn_returns import streams, thorn_rooms, roomkit, fixture, watchproof
 from grille_trial import mask, compare
 

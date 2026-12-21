@@ -1,4 +1,4 @@
-"""Run python cities/thorn/silt_check.py from a checkout with Thorn prepared."""
+"""Run python cities/thorn/workshop/market/silt_check.py from a checkout with Thorn prepared."""
 import json
 from pathlib import Path
 import sys
@@ -7,7 +7,7 @@ import numpy as np
 from embreex.rtcore_scene import EmbreeScene
 from embreex.mesh_construction import TriangleMesh
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[4]
 STAGE = ROOT/'work/Thorn'
 sys.path[:0] = [str(ROOT/'kits/thornmarsh'), str(STAGE/'src')]
 from fabric import Fabric
@@ -80,7 +80,7 @@ def main():
                   equalEndProfiles=8, checks=['XYZ translated to join','normal','UV modulo repeat'],
                   scope='Directly packed kit triangles and box supports. No game traversal test.')
     print(json.dumps(report,indent=2))
-    out = Path(__file__).parent/'research/Physical/restart/silt.json'
+    out = Path(__file__).resolve().parents[2]/'research/Physical/restart/silt.json'
     out.parent.mkdir(exist_ok=True,parents=True)
     out.write_text(json.dumps(report,indent=2)+'\n')
 

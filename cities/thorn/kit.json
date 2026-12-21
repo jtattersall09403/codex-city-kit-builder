@@ -1,4 +1,12 @@
 {
   "libraries": ["blackwood", "thornmarsh"],
-  "driver": "thorn_site"
+  "driver": "thorn_site",
+  "sourceFolders": [
+    "workshop/site",
+    "workshop/market",
+    "workshop/construction",
+    "workshop/finishes",
+    "workshop/export",
+    "workshop/access"
+  ]
 }

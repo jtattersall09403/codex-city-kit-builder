@@ -53,11 +53,11 @@ At pixel 139839 (63, 312 in the 448 × 336 frame) the earlier double-precision t
 Use the [isolated export workflow](../sse/README.md) for both revisions with KIT_PROFILE=game. Keep matching room and atlas directories with each export. Apply [first.patch](first.patch) to the final source in a separate checkout to reproduce the first fit. Use absolute paths and the prepared sources, tools and game reader on PYTHONPATH. Use an EGL surfaceless GLES process for the raster comparison.
 
 ~~~sh
-python cities/thorn/rung_check.py "$OLD" "$NEW" "$OUT"
-python cities/thorn/ladder_band.py "$OUT/band.json" "$OLD" "$FIRST" "$NEW"
-python cities/thorn/hatch_trial.py "$OLD" "$NEW" "$COAT/Data" "$OUT"
-python cities/thorn/hold_trial.py "$OLD" "$NEW" "$COAT/Data" "$OUT"
-python cities/thorn/barracks_trial.py "$NEW" "$OUT/occupied-nif.json"
+python cities/thorn/workshop/access/rung_check.py "$OLD" "$NEW" "$OUT"
+python cities/thorn/workshop/access/ladder_band.py "$OUT/band.json" "$OLD" "$FIRST" "$NEW"
+python cities/thorn/workshop/access/hatch_trial.py "$OLD" "$NEW" "$COAT/Data" "$OUT"
+python cities/thorn/workshop/access/hold_trial.py "$OLD" "$NEW" "$COAT/Data" "$OUT"
+python cities/thorn/workshop/access/barracks_trial.py "$NEW" "$OUT/occupied-nif.json"
 cd work/Thorn
 python src/vesselfit.py --strict --out "$OUT/vesselfit.json"
 python src/lamp_raster.py "$NEW/Exterior" "$OUT"

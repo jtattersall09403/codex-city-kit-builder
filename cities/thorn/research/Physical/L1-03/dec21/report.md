@@ -78,6 +78,6 @@ Each selected substrate uses dds.emit in a temporary directory. bc3_audit decode
 
 ## Reproduce
 
-From the checkout root run `python cities/thorn/material_proof.py work/Thorn --out /tmp/thorn-material-trial` with a fresh path. Requires the prepared kit sources, C++17 compiler, full atlas, room index, response.json and original material PNGs. The prepared site remains read-only.
+From the checkout root run `python cities/thorn/workshop/finishes/material_proof.py work/Thorn --out /tmp/thorn-material-trial` with a fresh path. Requires the prepared kit sources, C++17 compiler, full atlas, room index, response.json and original material PNGs. The prepared site remains read-only.
 
 The audit covers no live shader, Skyrim mesh readback, two-sided leaf test, visibility proof, master comparison, signed relief attribution or completed appearance judgement. Review cutouts if introduced. Validate every other substrate in the final DDS build and retain a matched grazing, underside, grey and finished review on the installed pieces.

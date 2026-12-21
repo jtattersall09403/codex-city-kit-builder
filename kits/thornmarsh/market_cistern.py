@@ -88,3 +88,28 @@ def seat(f):
                     f.box('patina',k*.174,s*.219,.233,.136,.043,.089,.006)
     f.socket('seat',0,0,.48)
     f.socket('seat-access',0,-.87,0)
+
+
+def planter(f):
+    """A planted stone pot. Stem nodes seat each leaf and each blossom."""
+    from fibre_stock import blade
+    f.turn('patina',0,0,[(-.04,.326),(.11,.344),(.14,.287),(.63,.467),
+                        (.68,.435),(.763,.482),(.817,.476),(.817,.398),(.73,.385)],14)
+    f.turn('earth',0,0,[(.709,.393),(.754,.409)],14)
+    f.hit(0,0,.383,.705,.705,.83)
+    for i in range(6 if f.lod else 15):
+        a=i*2.4
+        with f.at(a=a):
+            r=.169+.233*(i%4)/3
+            z=1.11+.45*cos(i*.91)**2
+            root=(.11,-.077,.739)
+            node=(r,-.167,z)
+            f.beam('moss',root,node,.029,rounds=5)
+            with f.at(*node):
+                for side in (-1,1):
+                    blade(f,'leaf' if i%3 else 'moss',side,.14+.038*sin(i),a,broad=True)
+                if i%3:
+                    for k in range(4):
+                        with f.at(a=k*pi/2):
+                            f.beam('madder',(0,0,0),(.061,0,.071+.024*cos(i+k)),.075,rounds=5)
+                    f.beam('amber',(0,0,.028),(0,0,.089),.034,rounds=5)

@@ -21,4 +21,4 @@ Read the sheet from diffuse through old and new collision to the two depth compa
 
 Placed collision grows from 1,524 to 4,572 triangles for the Queen and 1,536 to 4,272 for the packet. Their shell files grow by 34,544 and 31,008 bytes. Both holds pass decoded visual and collision walking checks at 23 stations and four lines combined. Engine cost, dynamic actors and projectile behaviour remain open.
 
-Run `python cities/thorn/hold_trial.py OLD_EXPORT NEW_EXPORT COAT/Data OUTPUT` with the prepared workshop sources, tools and game reader on PYTHONPATH. The old export is the isolated trial for f2cd8e1. Each new atlas link needs its corresponding room.json beside the atlas directory.
+Run `python cities/thorn/workshop/access/hold_trial.py OLD_EXPORT NEW_EXPORT COAT/Data OUTPUT` with the prepared workshop sources, tools and game reader on PYTHONPATH. The old export is the isolated trial for f2cd8e1. Each new atlas link needs its corresponding room.json beside the atlas directory.

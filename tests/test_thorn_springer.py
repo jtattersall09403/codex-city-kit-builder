@@ -13,7 +13,8 @@ for family in ('core', 'materials', 'blackwood', 'thornmarsh'):
     sys.path.insert(0, str(ROOT / 'kits' / family))
 
 from fabric import Fabric, frame
-sys.path.insert(0, str(ROOT/'cities/thorn'))
+from thorn_paths import WORKSHOP
+sys.path[:0] = [str(folder) for folder in WORKSHOP]
 import precinct
 
 

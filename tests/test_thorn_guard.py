@@ -8,7 +8,8 @@ import unittest
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[1]
-for folder in ('kits/core','kits/blackwood','kits/materials','cities/thorn','review'):
+from thorn_paths import WORKSHOP
+for folder in ('kits/core','kits/blackwood','kits/materials',*WORKSHOP,'review'):
     sys.path.insert(0,str(ROOT/folder))
 
 from fabric import Fabric

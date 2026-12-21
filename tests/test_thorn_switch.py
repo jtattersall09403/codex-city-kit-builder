@@ -6,7 +6,8 @@ import unittest
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[1]
-for d in ('kits/core','kits/materials','kits/blackwood','kits/thornmarsh','cities/thorn','tools','review'):
+from thorn_paths import WORKSHOP
+for d in ('kits/core','kits/materials','kits/blackwood','kits/thornmarsh',*WORKSHOP,'tools','review'):
     sys.path.insert(0,str(ROOT/d))
 
 import switch_trial as trial

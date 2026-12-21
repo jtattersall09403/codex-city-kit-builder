@@ -1,6 +1,6 @@
 """From repository root after staging Thorn, run
 
-PYTHONPATH=kits/thornmarsh:work/Thorn/src python cities/thorn/tsonac_check.py
+PYTHONPATH=kits/thornmarsh:work/Thorn/src python cities/thorn/workshop/market/tsonac_check.py
 """
 from pathlib import Path
 import hashlib
@@ -55,7 +55,7 @@ def check():
 
 
 if __name__=='__main__':
-    out = Path(__file__).parent/'research/Physical/restart/tsonac.json'
+    out = Path(__file__).resolve().parents[2]/'research/Physical/restart/tsonac.json'
     out.parent.mkdir(exist_ok=True,parents=True)
     out.write_text(json.dumps(check(),indent=2)+'\n')
     print(out.read_text())

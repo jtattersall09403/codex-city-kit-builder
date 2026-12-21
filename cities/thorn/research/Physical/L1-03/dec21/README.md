@@ -9,7 +9,7 @@ The [material survey](report.md) reads all 53 final atlases. The geometry, culli
 The [baseline](before.json) was taken at f62d0dc after the roof correction. The [repeat](edges.json) matches the 106 layout and mesh digest pairs in [measured.json](measured.json). Run the following from the checkout with the game survey built. Copy the rooms tree from the baseline before building the revision.
 
 ~~~sh
-python cities/thorn/edge_audit.py work/Thorn --out /tmp/edges.json
+python cities/thorn/workshop/construction/edge_audit.py work/Thorn --out /tmp/edges.json
 python tests/test_thorn_edge_audit.py
 python tests/test_thorn_counter.py
 cd work/Thorn

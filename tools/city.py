@@ -19,15 +19,24 @@ def kit_config(site):
             or k in ('core','materials') or not (ROOT/'kits'/k).is_dir()
             or (ROOT/'kits'/k).resolve().parent!=ROOT/'kits' for k in libs) or len(set(libs))!=len(libs):
         raise ValueError(f'{manifest}: expected distinct library names under kits/')
+    folders=cfg.get('sourceFolders',[])
+    if (not isinstance(folders,list) or any(
+            not isinstance(folder,str) or not re.fullmatch(r'[a-z][a-z0-9_-]*(?:/[a-z][a-z0-9_-]*)*',folder)
+            or not (site/folder).is_dir() or (site/folder).resolve()!=site.resolve()/folder
+            for folder in folders) or len(set(folders))!=len(folders)):
+        raise ValueError(f'{manifest}: expected distinct sourceFolders inside the site')
     driver=cfg.get('driver')
     if driver is not None and (not isinstance(driver,str) or not re.fullmatch('[a-z][a-z0-9_]*',driver)
-            or not (site/(driver+'.py')).is_file()):
+            or not any((site/path/(driver+'.py')).is_file() for path in ['',*folders])):
         raise ValueError(f'{manifest}: missing site driver')
     return cfg
 
 def source_folders(site):
-    return ['kits/core',*('kits/'+k for k in kit_config(site)['libraries']),'kits/materials',
-            'targets/skyrim-se','targets/skyrim-argonia',site.relative_to(ROOT).as_posix(),
+    config=kit_config(site)
+    local=site.relative_to(ROOT).as_posix()
+    return ['kits/core',*('kits/'+k for k in config['libraries']),'kits/materials',
+            'targets/skyrim-se','targets/skyrim-argonia',local,
+            *(local+'/'+folder for folder in config.get('sourceFolders',[])),
             'review','viewer','skills/authoring']
 
 FOLDERS=source_folders(SITE)
@@ -81,8 +90,9 @@ def work_images(archive):
 def prepare():
     owner=OUT/'sources.json'
     if owner.is_file():
-        owners={Path(f).parent.as_posix() for f in json.loads(owner.read_text()).values() if f.startswith('cities/')}
-        if owners and owners!={SITE.relative_to(ROOT).as_posix()}:
+        # Staged paths identify the original site even after a workshop reorganisation.
+        owners={Path(f).parent for f in json.loads(owner.read_text()).values() if f.startswith('cities/')}
+        if any(not path.is_relative_to(SITE.relative_to(ROOT)) for path in owners):
             raise ValueError(f'{OUT} already belongs to {sorted(owners)}')
     CACHE.mkdir(parents=True,exist_ok=True)
     for d in ('atlas','survey','src','materials','Review','plans','Data'):

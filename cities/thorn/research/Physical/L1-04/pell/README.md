@@ -81,7 +81,7 @@ python src/envelope.py
 From the revised repository root run the final comparison with the same dependencies.
 
 ~~~sh
-python cities/thorn/pell_delta.py "$CONTROL_ATLAS" work/Thorn/atlas work/Thorn/materials "$CONTROL_STOCK" "$TRIAL/stock" "$TRIAL/change.json"
+python cities/thorn/workshop/construction/pell_delta.py "$CONTROL_ATLAS" work/Thorn/atlas work/Thorn/materials "$CONTROL_STOCK" "$TRIAL/stock" "$TRIAL/change.json"
 ~~~
 
 159 distinct tests passed across the revision, including the final rerun of the affected fort, yard, shield, camera and conversion tests. Counts include 129 Thorn, register, terrain and curtain tests, 3 fort conversion tests, 19 shared stock and material tests and 8 SSE readback tests. Retain L1-04 for lamp rasterisation, door hardware, counter relief, Packet ladder and engine checks.

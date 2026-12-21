@@ -71,7 +71,7 @@ python src/envelope.py
 For the high density checks, call hip_check.run on each atlas Path with width=768. The control and intermediate master images in this folder have prefixes to disambiguate the original master filenames in their reports. Run the stock comparison from the repository root with the same staged modules.
 
 ~~~sh
-python cities/thorn/hip_delta.py "$CONTROL_ATLAS" work/Thorn/atlas work/Thorn/materials "$CONTROL_STOCK" "$TRIAL/stock" "$TRIAL/change.json"
+python cities/thorn/workshop/construction/hip_delta.py "$CONTROL_ATLAS" work/Thorn/atlas work/Thorn/materials "$CONTROL_STOCK" "$TRIAL/stock" "$TRIAL/change.json"
 ~~~
 
 141 regression and readback tests passed. The run covered eight hip tests, 17 shared roof tests, 108 further Thorn, terrain, register and shared building tests, and eight SSE readback tests on the final snapshot. Use the Gideon site fixture for its curtain homes test. Further L1-04 work includes bridge paving, lamp edge, shields, counter relief, Packet ladder and switch costs.

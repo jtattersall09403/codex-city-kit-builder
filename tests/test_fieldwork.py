@@ -8,7 +8,8 @@ from shapely.geometry import box, LineString
 from shapely.affinity import translate
 
 ROOT=Path(__file__).resolve().parents[1]
-for folder in ('kits/core','kits/materials','kits/blackwood','kits/thornmarsh','cities/thorn'):
+from thorn_paths import WORKSHOP
+for folder in ('kits/core','kits/materials','kits/blackwood','kits/thornmarsh',*WORKSHOP):
     sys.path.insert(0,str(ROOT/folder))
 
 import fieldwork

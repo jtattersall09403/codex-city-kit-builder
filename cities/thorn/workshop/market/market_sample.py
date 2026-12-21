@@ -11,7 +11,7 @@ import dres_bay, tsonac_bay, silt_way, streets
 import market_walk, graincourt, fittings
 import roomkit, roomcheck, thorn_lens, soil_render, export, headroom
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[2]
 OUT = HERE/'research/Physical/restart'
 MATS = Path('work/Thorn/materials').resolve()
 VIEWS = {

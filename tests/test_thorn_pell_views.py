@@ -6,7 +6,8 @@ from tempfile import TemporaryDirectory
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-for folder in ('kits/core','kits/materials','kits/blackwood','kits/thornmarsh','cities/thorn','review'):
+from thorn_paths import WORKSHOP
+for folder in ('kits/core','kits/materials','kits/blackwood','kits/thornmarsh',*WORKSHOP,'review'):
     sys.path.insert(0,str(ROOT/folder))
 
 import pell_views as views

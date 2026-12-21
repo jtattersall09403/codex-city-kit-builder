@@ -69,7 +69,7 @@ if __name__=='__main__':
     assert os.getenv('KIT_PROFILE')=='game'
     with TemporaryDirectory() as tmp:
         result = inspect(Path(tmp))
-    dest = Path(__file__).parent/'research/Physical/restart/dres.json'
+    dest = Path(__file__).resolve().parents[2]/'research/Physical/restart/dres.json'
     dest.parent.mkdir(parents=True,exist_ok=True)
     dest.write_text(json.dumps(result,indent=2)+'\n')
     print(dest,result['cuts'])

@@ -88,9 +88,9 @@ python src/envelope.py
 From the repository root with the same dependencies run the complete comparisons.
 
 ~~~sh
-python cities/thorn/deck_delta.py "$CONTROL_ATLAS" work/Thorn/atlas work/Thorn/materials "$CONTROL_STOCK" "$TRIAL/stock" "$TRIAL/change.json"
-python cities/thorn/deck_mix.py "$CONTROL_STOCK/Exterior" "$TRIAL/mix08.json"
-python cities/thorn/deck_mix.py "$TRIAL/stock/Exterior" "$TRIAL/mix09.json"
+python cities/thorn/workshop/construction/deck_delta.py "$CONTROL_ATLAS" work/Thorn/atlas work/Thorn/materials "$CONTROL_STOCK" "$TRIAL/stock" "$TRIAL/change.json"
+python cities/thorn/workshop/construction/deck_mix.py "$CONTROL_STOCK/Exterior" "$TRIAL/mix08.json"
+python cities/thorn/workshop/construction/deck_mix.py "$TRIAL/stock/Exterior" "$TRIAL/mix09.json"
 ~~~
 
 146 tests passed in isolated discovery runs. These include 119 Thorn, terrain, register and shared building tests, 19 shared road and paving tests and eight readback tests against this export. Keep the lamp edge, shields, counter, Packet ladder, roof switches and frame cost under L1-04. Repeat affected comparisons after contact and closure.

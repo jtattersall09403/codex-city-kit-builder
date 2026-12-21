@@ -1,7 +1,7 @@
 """Exercise Thorn's actual export colours, without writing NIFs or altering the stage.
 
 From the repository root after the Thorn build:
-python cities/thorn/soil_check.py --output cities/thorn/research/Physical/restart/soil.json
+python cities/thorn/workshop/finishes/soil_check.py --output cities/thorn/research/Physical/restart/soil.json
 """
 import argparse
 from collections import Counter, defaultdict
@@ -145,7 +145,7 @@ def main(stage, recipe):
 
 
 if __name__ == '__main__':
-    here = Path(__file__).resolve().parent
+    here = Path(__file__).resolve().parents[2]
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--stage', type=Path, default=here.parents[1]/'work/Thorn')
     cli.add_argument('--recipe', type=Path, default=here/'soil.json')
