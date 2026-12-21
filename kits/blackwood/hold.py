@@ -225,7 +225,9 @@ def loft_x(f,m,a,b,profile):
  # Sections in the YZ plane wind around +X. Keep the fibre direction down the strake.
  f.loft(m,[[(x,y,z) for y,z in profile(x)] for x in (a,b)],(f.r.random(),f.r.random()))
 
-def ladder(f,x,y,h,side):
+def ladder(f,x,y,h,side,*,open_rungs=False):
+ # A load hatch has a separate return marker. In these holds the ladder
+ # blocks actors at its rails but a shot can pass between individual treads.
  B=f.box
  top=y+side*.791
  foot=side*(.79 if y else .252)
@@ -234,21 +236,23 @@ def ladder(f,x,y,h,side):
   u=x+s*.344
   f.beam('cedar',(u,foot,-.024),(u,top,h),.112,.143,.011,hit=True)
   for z in (.108,h-.189):
-   B('iron',u,at(z),z,.148,.181,.109,.007)
+   B('iron',u,at(z),z,.148,.181,.109,.007,hit=open_rungs)
    f.beam('bronze',(u,at(z),z),(u,at(z)-.125*side,z),.062,rounds=8)
-  if not f.lod:
+  if open_rungs or not f.lod:
    a=(u,at(h-.733),h-.733)
    b=(u,at(h-.291)-.165*side,h-.291)
    for p,q in zip([a,(u,at(h-.644)-.165*side,h-.644),b],[(u,at(h-.644)-.165*side,h-.644),b,(u,at(h-.231),h-.231)]):
-    f.beam('bronze',p,q,.038,rounds=7)
+    if not f.lod:f.beam('bronze',p,q,.038,rounds=7)
+    if open_rungs:f.hit_beam(p,q,.038)
  for j in range(7):
   z=.221+j*(h-.501)/6
-  B('oak',x,at(z),z,.813,.131,.093,.013)
+  B('oak',x,at(z),z,.813,.131,.093,.013,hit=open_rungs)
   for s in (-1,1):
    pin(f,x+s*.264,at(z),z+.046,.017)
  B('drift',x,foot,.045,.919,.241,.104,.012,True)
  f.socket('ladder',x,foot,0)
- # Full proxy up the inclined companion, while the top cover stays independent.
+ if open_rungs:return
+ # The original inclined companion remains available to existing rooms.
  q=atan2(foot-top,h)
  with f.at(x,(top+foot)/2,h/2,axes=np.array([[1,0,0],[0,cos(q),-sin(q)],[0,sin(q),cos(q)]])):
   f.hit(0,0,0,.782,.132,hypot(h,top-foot))
@@ -284,6 +288,7 @@ def _side_hit(f,width,p,q,z,u,s):
 
 def cargo(f,spec):
  fitted=spec.get('fittedSides',False)
+ open_rungs=spec.get('openRungs',False)
  xh,yh,h,a=spec['transform']
  B=f.box;L=spec['length']/2;W=spec['beam']/2
  deck=spec['freeboard'];draft=spec['draft'];mast=spec['mast'];pitch=spec['pitch']
@@ -459,11 +464,11 @@ def cargo(f,spec):
  for z in (.987,1.673):
   f.turn('iron',mast,0,[(z,r+.024),(z+.062,r+.023)],13)
  for s in (-1,1):
-  B('cedar',xh,yh+s*.824,H-.021,2.176,.131,.156,.011)
+  B('cedar',xh,yh+s*.824,H-.021,2.176,.131,.156,.011,hit=open_rungs)
   B('iron',xh,yh+s*.774,H-.05,2.19,.049,.088,.007)
   for i in range(9):
    f.beam('bronze',(xh-.98+.245*i,yh+s*.794,H-.067),(xh-.98+.245*i,yh+s*.728,H-.067),.039,rounds=6)
- ladder(f,xh,yh,h,1 if salt else -1)
+ ladder(f,xh,yh,h,1 if salt else -1,open_rungs=open_rungs)
 
 def register(lib,plans=None):
  for spec in (plans or rooms()).values():
