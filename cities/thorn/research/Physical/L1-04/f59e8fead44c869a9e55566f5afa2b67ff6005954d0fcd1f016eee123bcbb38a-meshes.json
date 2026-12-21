@@ -1,0 +1,3315 @@
+{
+ "sources": {
+  "nif.py": "64f42f460906bedd087c103e4384c4b2d93929ced28d20260f94839e7b84ce6f",
+  "packcheck.py": "89ceaf870abe507fbb6e5d28716a9b256cbc19ff54097b257740401763208c57",
+  "export.py": "7e6c45adb132d226aed35ba15ab94e3db937328f727f2c39d3d5159f46d0e382",
+  "roomcheck.py": "3f3dcf8be265faf29ca78ac4c416bb3eca9d5893b1a8f4b60e2cb48839ef544f",
+  "sse_readback.py": "3f3cabff231dd7d038f1e8ddb87251143b068e466abc93ac201ffc3c0fda3565",
+  "site_export.py": "f1e399df2f9fa0c4600ee50204eeb19be8e62178dd789c968a157cb2e1276f83",
+  "driver": "5b43974c29ea2f600971bc3586882227a30c6e51d2e7d5759ae41f2e66ebcffe"
+ },
+ "scopes": {
+  "Exterior": {
+   "atlas": "fa92dddddac9bff8e28e55c41d05c51ddb5b7e6f3eda382cec50359abf683977",
+   "files": {
+    "ARGGidTmPalaceLight.nif": "7b7d80791b2f06a0e85f27db6fcdb0037c6cc97f1fe6f71b6483658930d874c2",
+    "ARGGidTmPalaceEntry.nif": "a3e484379fe6c98410cd034e6589b70aaf6b6e03458b8bd74b042daa20311bb3",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidTmFold3Stop.nif": "cbf51b7f6f750e081e63da0f9fb498479af8e9f1744dcb8ba899af5b03fbfcdd",
+    "ARGGidTmWalk.nif": "6cc4d6e3ebd82110f522c3670bb2149d767ac401cb85b38fe22b58eb9b7784fd",
+    "ARGGidTmFold3Run.nif": "eb3c08321a3449fd8e443469a4ee263421710a583d4225fcd21064861bc1d590",
+    "ARGGidTmPorch.nif": "488ef6a5cf64f6a786a020e2501b925da24143c323b706dc0360e55cff53caf7",
+    "ARGGidTmPetitionGable.nif": "619173dcb5994a4420906f5ca760a8ba572eed3afbfa9271b8f8f287972154bf",
+    "ARGGidTmImperialLight.nif": "65d4e7abb27466ea992ba167ccdf55fa901b5acc1773fb485134b49a29416056",
+    "ARGGidTmImperialEntry.nif": "c5126fb9ababc3524635d1fb210063e19c367bcff9a987599497140e51bb9752",
+    "ARGGidTmHip53.nif": "e8c0b0c7a1b1153492ca5f7c8c18aae9cabac2063ac996b29371006b0c747ad0",
+    "ARGGidTmDresLight.nif": "779cbb32fea32a81d39157db81ca5130a88c4278d439a19bbf00e41371e66828",
+    "ARGGidTmDresEntry.nif": "9345f000b8dfc67126f5644937604b88b4afd27357488a50d28655f62c4602e9",
+    "ARGGidTmSanctum.nif": "b267818f711f01edc0878ee25f5d3e0f7e5be9c56d1666fdb4c84fe1f7e07899",
+    "ARGGidTmFold2Stop.nif": "63043097ed36ca6264f60d1bf1178de3fc08b89e54eb65574e7b8c3ef3be67e7",
+    "ARGGidTmFold2Run.nif": "c864f0589a597be23eec69f16c1238d23e5cb6af1730761a5b17f01df42af126",
+    "ARGGidTmSanctuaryGable.nif": "ed7551ca7b0f0b0c197b8e1f019ecefc3253b9e9169a5492580a75409b349d50",
+    "ARGGidTmHip32.nif": "6c31f19981bf1dec7a460e828e983d30fe7cf47c9b96bf96be136509069d07d8",
+    "ARGGidTmReedLight.nif": "f20d60e48f80faa5926e0616767ba1cf291936f2beba5d584b5df4b69c5296e5",
+    "ARGGidTmReedEntry.nif": "76d151fd105e82583f921d801f0e7d0a09afaaea6c0374d5fbc2dd7a13a6ea92",
+    "ARGGidTmSheaf3Stop.nif": "5eff03f5acab816763b3c5b1042f2802ce35bca80a503337394f459b42cae62c",
+    "ARGGidTmSheaf3Run.nif": "f831599785f8e7f0128ff92b0a43e55444497df9ad2b742bc4b143efaad46a8c",
+    "ARGGidTmSheaf2Stop.nif": "e30b79765b1bcce9c4a8ae0caabef6233dcab85261fa2e0145ba415035a6d028",
+    "ARGGidTmSheaf2Run.nif": "1a90fd185730bdc2e1c70de8c2b922b3bd6c1d7693846874ecd396bf488d3f98",
+    "ARGGidTmDrying.nif": "135267f7457b46505fd4021d846e7c726f6627277795b85d214300a81c5cf1b0",
+    "ARGGidTmHood.nif": "491743d9802ab46aabfdc38c660880a20abbf1c1e2ec9545f498ae2441393586",
+    "ARGGidTmGrille.nif": "d9047d40216abdd69dc3bde09ddbe1d7cfac36638c11782c22103a791afc43ee",
+    "ARGGidTmFortReturn.nif": "418b34b1d3e9a391c55bb081e0f322b2e763c395f33dcea26a5047f095abe878",
+    "ARGGidTmFortBay.nif": "eaef50373ac8053378f400b6cc91fe41bdc6998d7c4709a5c2c611b5db8c7eb2",
+    "ARGGidTmMothBarracksJamb.nif": "f8af40f4274b02eca9e6f6f0fae8cb3386e68e1dd34bf6e605088124f55b7144",
+    "ARGGidTmMothCaptainJamb.nif": "c8af63ecc6e935ba39646007953ce5c6f082a495b43a1ce5696dec75bff74b60",
+    "ARGGidTmGaolBars.nif": "6b4ba338bc76028f8528273c2c5aea5b9e49ae2c94b758d4ef498f75333467eb",
+    "ARGGidTmMothBondJamb.nif": "f0a02ed670d3ae83df7467a7f69b191e0c46613f45a6c036b08f5c74a00622d0",
+    "ARGGidTmMothArmsJamb.nif": "93c45aef6fed4818aa92a2581abdcbacc5ce1ae0dfc324e9ef7cf2af27d10c6e",
+    "ARGGidMothTower.nif": "ed566bc90b7d72a466abfb9eeb538352c96ea9c639d792224a13a04001031249",
+    "ARGGidMothBay.nif": "f277e1ac92e2c8a601eaf716a28b9895c9f60787aba51d719b0ab0ca6a2cf61b",
+    "ARGGidMothReeds.nif": "c541ab5126cb7c63f9b748d7068bc7c36701941264eab01c352adf5c86191c56",
+    "ARGGidMothReturn.nif": "f38c188606090890118c7cb91f288c0af33a0e77dfdbc36a7e9c9c3c1eb749bd",
+    "ARGGidMothWatch.nif": "12b9ff5addc8928f698cf136dfb2e4d15b126e6bf0fb36864867d9cf4b673e18",
+    "ARGGidMothEast.nif": "e618143e063dbcece5473c61abd7dddadaf0738fd69191a5f0a80ca47bc82a55",
+    "ARGGidMothWater.nif": "d7ac578a34c500bf0d3a2c1ba73a04eb46b943aff471971634c5a1aa3df1cf44",
+    "ARGGidMothBar.nif": "b0530c4f897b6a4ec678663575bf23b4d33d6360f58d3b3d974171449ad87e4f",
+    "ARGGidMothShrine.nif": "a468ee3d1f149eb23675b288e9f578ddb167b8b7f1bd5cea0a4c72bf7fcc999d",
+    "ARGGidMothBench.nif": "9c5ce0597761a21fc193ecb3e72e5bf1df1e903fb51785c28429d766f3f5bca4",
+    "ARGGidMothStone.nif": "f03fdbfd0d867af4f83bbe82d89f34b87106118ec6c794ed96fd4ab111ba40ae",
+    "ARGGidWatchApron.nif": "93e4468f07d405d9952db878dc1078e18394afaf1521189ced14cb3a096af859",
+    "ARGGidThornShoreway.nif": "f48d423dc61d2cee5159bcdf2d2771772c2582f556f56eb2cc9a16482b3ea430",
+    "ARGGidWalk.nif": "e3569d1c2bc55118c58745afe2b10fdbf4b8c1e6aeee08c0a612de5f6bda1b40",
+    "ARGGidWatchWherry.nif": "da8e8d8721bd16d4bdbf2d9c79912d99ef0f2868a9879bcf2e7ca9f8fe12cf5a",
+    "ARGGidLowStage.nif": "421494f7d13a0b7180c32638deb74decb9323e9e036fa72e885f5f65e8105758",
+    "ARGGidBoatShoe.nif": "4d1f2344281e01028448e4071451bbd7ef361866583563e76bc938944bc0bd95",
+    "ARGGidPainter_2732_347_44.nif": "c94e55df2b2a8b37022d7322b0c22712532aabd0ab761dfe4b00a2ac39a32b1b",
+    "ARGGidPileLight.nif": "f41a3c339f0e02dc2cb7ead5ce6408c793b90f056ba730312172fbc97d0cefd8",
+    "ARGGidMothSlope.nif": "74f16f44235cd2aeefb6e37bc955dd016a61e598b474405add59bb0ef03c2038",
+    "ARGGidMothFront.nif": "243985eb5e344b2e0512222bbd01d10108a74f8ef22959de33a4d3ab42222163",
+    "ARGGidMothRear.nif": "eabda6f90b934c79252651316fd666366e3dee2faf1181afce0cc0bc17676134",
+    "ARGGidMothOuter.nif": "48f0aafc55784eb8d6408630d4b113ad78a0e4321fc8125465254ffb5c8173ac",
+    "ARGGidMothCross.nif": "a0fccacdb984b7162ea5fdbf40c2d5f4109d8261f145cfb3b1ffbabd18d1cb7f",
+    "ARGGidMothRill.nif": "704a2141fee56229065c857bbd57c765e2d9c3372eedc637b1ae2c80c68020e2",
+    "ARGGidMothShade.nif": "77d9ede80cf64b49bdef51dcd7291cb46e98e3b17625a11f807cd81243d520f8",
+    "ARGGidMothTollShade.nif": "8dc6a0a1c762dd765ab5ebc9d455f455e02bd95f380a06a29b55578e0d746696",
+    "ARGGidMothLedger.nif": "c100647e0fd8861b240a3d2b822280cb90990427f323325d4546d1527aabd640",
+    "ARGGidMothBonded.nif": "d9c22659b5b2e188ada8ad5dc8efebf0674e1e6d9a06de4c5832009f09ca187c",
+    "ARGGidMothPell.nif": "ca6b5279a38af9b9d6c16bc6871df03f6b1638bde83e33781d8197996cf0be6b",
+    "ARGGidPairLamp.nif": "7e5ff962ea882553c99d2d26b98774e8c60567696ed09c237d3dc52a14ba40be",
+    "ARGGidCourtLight.nif": "ca3a08a32d68eb018b0a5749ca8fffe1479a36862e5db945aa5841f6f22e39a8",
+    "ARGGidThreshWall.nif": "9b5ad2630456683495b42c8664dbdd65867927c474f293a06c74f2daea01c274",
+    "ARGGidKeepWall.nif": "f7764ae854acb6fe4f2566076caa29efdae93d8574f1122060317f2991ed80e2",
+    "ARGGidOldNiche.nif": "bb3c42a7468f603c9efadbd0d70c21c3e9ed987bb8dc8d7779f542ac882e7979",
+    "ARGGidQuenchHood.nif": "02edd864f61639d9cf3b5f6e032b2815ec583509a91b04a2348a1a51f404c201",
+    "ARGGidGrainPaving.nif": "a97b8c9627b466f41fe145789c11b28c8784ec849adfc53f17d8d49e21ade877",
+    "ARGGidHideRail.nif": "a34522312f58a8a789ff1678be527e8b63dfc52468fd11d02c6cf5a3c8b073d3",
+    "ARGGidThroat.nif": "1fcb7e88601a0c1aa430d8c920db1b92cfecc4f0e3a6a9446e1329888a5a2116",
+    "ARGGidCurtain.nif": "9038a37e67ce67c41d55c715164cbb49c6a56dfadcf8e8501e99341b2fd6f768",
+    "ARGGidGrainCut1520.nif": "077b43950fb3bd8696f8290c184373a47d991126bb32454ba595188b0254b0a1",
+    "ARGGidBelvedere.nif": "0eb86b4b4c6ca238e8eea48f3be38bc3066f15905edd4d5696e1b76ebb4ba7b3",
+    "ARGGidGrainCut2976.nif": "0d7fe8f6f52ceb178a9f9eed64307797398eb38961ff7047502542998fd24612",
+    "ARGGidBastion.nif": "4155c045ebacd568c9df9b638c7548fa8d83e2ca6fe8259cfc7e63b85278db9b",
+    "ARGGidGrainCut2797.nif": "fe976704dd59938b5290fa4add5736f0d9e4c90861d54348a786c06969730fe7",
+    "ARGGidGrainCut5920.nif": "763f4026e51d11171800527b26a6d4852553539f398865095df383e5c1a03918",
+    "ARGGidGrainCut320.nif": "f2d24e1950fdb97eae6ca584680553f7d4e93590254cdb13cd85b321fe3671e5",
+    "ARGGidGrainCut2120.nif": "c3b9d5477a55b0db5b5e86126c1051772f8d7502aea5349b0e83110b9d439f55",
+    "ARGGidGrainCut6320.nif": "ef839502fe90ad8086248b0c05b0155f25840b3b96c116987fa0c27a4d0c68a9",
+    "ARGGidGrainCut4524.nif": "3d2769676a8d60a7028fce3c61e07b502e12d0ef43c94453e48984a68d5e6910",
+    "ARGGidGrainCut5922.nif": "2832f9c31c40b207962fc7c7bf2d0a95cd032d30a14f130e718fe03d05ceb5a9",
+    "ARGGidGrainCut2330.nif": "b86608db465a7862224a6ad3808d19a8dabc80f3ef01d69754d56a5312567968",
+    "ARGGidHighThroat.nif": "3d0a6060134c3cc8c5ead8ef9b1a05c95ca49249e1abb9403f70a2305582909c",
+    "ARGGidGrainCut5450.nif": "94f0f631927f25705ba142646e0cea101915fb97f45180f5fe1e72f22f06dee9",
+    "ARGGidGrainCut6011.nif": "f83e59e5e1613da370d4df444ab037caf4fe09f7fe660670a98ac766a5c921e4",
+    "ARGGidGrainCut920.nif": "d7681774d0253b8d3d66526b843793601e52fdaf1187a83a661b2816d709cab6",
+    "ARGGidCauseway.nif": "fde9304bede8cd09322319db9e120991bfff879228a8922ecab25c59a3edc42c",
+    "ARGGidGrainBent.nif": "7a7c5a602c1f46d855de30295fac84c2807252e7debfab219f469c882427cd33",
+    "ARGGidThornCapstan.nif": "b46ab82fdaa6380722e595fcff1ec94e3bc45128b1066d4227610025a00ef686",
+    "ARGGidThornQuay.nif": "3154972b064a41dd4cd6615d16d695d849ede237ec584e6a629dadf7783288b1",
+    "ARGGidCoaster.nif": "34ff3164254a69246c981fb2002b96f7fc5c394dda2a78a4f4385cf6c6214386",
+    "ARGGidRig.nif": "49d7e22aedcc6282b0274cedb9914a6b736114f4660d6aa19bea54a9878389b6",
+    "ARGGidHeadSpar.nif": "394317876e622f549acae235199572bb63b7d1ecdd51e7c3a0cff1ffca114dd8",
+    "ARGGidCabin.nif": "6fca3b7d7d430342d66251c1e031a98408bdc2fe800cc40d5c867aab6c1709c1",
+    "ARGGidHatch.nif": "ef9afc5b154b6cfc011e12caa16c2584a5987b9554338de5da0dec46d90b867d",
+    "ARGGidThornGangway.nif": "943fb3647029fbd8d5f7e77920fff0dc4717adafa1c6514a4da58ee0b2dbe540",
+    "ARGGidPainter_5016_793_50.nif": "c55b2a0f811bf29355fcfc195133e4c14ffc96a35e89ee146303e928291ec50a",
+    "ARGGidPainter_5384_701_50.nif": "a4998c04c13b9d7faa289d55fbab1aae7d86c89fe96d2d3130cb4ec905222139",
+    "ARGGidLighter.nif": "76f1f4052dfc7e3824dbd18a1a6ae3929599b6d909c9f28a80259a17666f2967",
+    "ARGGidThornRig.nif": "7f784b8bf091495a51f6bb62e8bb4a1da9581a0a4ad6beaf2b66fca3a219e144",
+    "ARGGidThornBoardStrip.nif": "67f8f95ba9f6778359794fbaa813330dcbfb42d99c71ffb9b3e0c7f41eec9a1e",
+    "ARGGidPainter_2117_234_50.nif": "4046362e395700221538551355c735aabf32a09cc83e8f40fb7d902123a01f84",
+    "ARGGidPainter_1885_325_50.nif": "376743acb92583ce93d3983cdf7c702131c61c6c04c0759614e7e49e7abb91fa",
+    "ARGGidThornDitch.nif": "ae8471cc7b8757aa92eed2ab6478dd51cfb48b5a335d4313d6d7b0bc47a9d352",
+    "ARGGidThornBund.nif": "03558a9676f73c48bccdb2a2c2716fea30f8e222ec40ef9ff6e953a29cd068b1",
+    "ARGGidThornCrossBank.nif": "ec3ad56a618543cc6ad8f0de9279d50529952bb4b76e2a27beed9d4699a2ab34",
+    "ARGGidThornSluice.nif": "f63c5bc3b47f6c2e7b96c409c095d798448591a94af0ea0e1031840b244a5ab4",
+    "ARGGidThornSaltrice.nif": "a13aeadaf6568c9e8a2e56deeb112fb561ca3ca05eb92f125724ac8ddf65618f",
+    "ARGGidThornStook.nif": "8cff1903aebc45183f1156f13478ee9504995f358df351425b0b50b3e95e02f3",
+    "ARGGidThornHurdle.nif": "d43626e3d4cf8f1234c2eeace4d1d5c30405da2f47d8ac6ab23fad200d30ac5b",
+    "ARGGidThornRick.nif": "8bdc2569b8be456d24d0bb01a17ee48f1a5034942f0b3113d74a99903a045664",
+    "ARGGidThornLift.nif": "69667aee37abfa37145e9258ed04f7e4939283a71d7bc2dc3f302e91621a4ec0",
+    "ARGGidThornHist.nif": "4dcb70553a3b43a5c0b4f6f58421222076bbc90858ce36a8d2352277abd97c8e",
+    "ARGGidGrainSale.nif": "bf8a19d494a68e0ce5c804cacd6f366c87b2119c90c38eafec42582320ac6faa",
+    "ARGGidLaneW6S7.nif": "ada60f83264330b6ae551ab70e5e0ea55c648eacdd0c44d5a6b096399223a457",
+    "ARGGidLaneW6S6.nif": "9403da823295e213c88b4f2af51d010d2c6b1ee8518ae0cb00ff37a590410b0a",
+    "ARGGidLaneW6S5.nif": "9077dd442a61d9ad4dd6562dcd5dbf2174b2b784f586dfb0c53d327c1720f9a4",
+    "ARGGidLaneW6S4.nif": "2ac3215a51fb5552c0f4a6fc5040d09a0bd5a7b5a12f8190aa387941feaa3ca7",
+    "ARGGidLaneW6S3.nif": "17061b97890716f15cf89790782feb423ec57906a313b972d9fb8e6097f82bd2",
+    "ARGGidLaneW9S3.nif": "ebd0fe9ac94f6902a3d64e3502ba6f0b2397f6c5e9c8f7b17336ced2d5f3433e",
+    "ARGGidLaneW9S2.nif": "1127dd5dc106cbf9e63e173ff0b439b4cb60391ec17c8c8b7435933ed666e6e4",
+    "ARGGidLaneW10S2.nif": "ac530ede23ac3d7dfb4dcdb59b2d310e865fa21db2b39f97a212b4bbceeff410",
+    "ARGGidLaneW8S3.nif": "875730ba615ba307345e238b315660270020807c97bc0c86906582a867e4f14a",
+    "ARGGidLaneW5S4.nif": "f8c63b63118f57454ae5c305779c75aad5bebd80c366694f5392ef6b86c6ea6f",
+    "ARGGidLaneW4S4.nif": "6f0b29a2ad5bcfd7dc60027b5d08007345956d32f11b1e59cf5eb55c45f50f93",
+    "ARGGidLaneW4S5.nif": "258752973321e5c898d05e102b353f1974f76d9202c17cb57f020ea58ba0b20e",
+    "ARGGidLaneW3S5.nif": "2a7c43c8fa322c63f97bbda8f826aa5cec6fde3dc54f807910deffa4e80f68d7",
+    "ARGGidLaneW3S4.nif": "081a2fe1a10c80cb6378f48174a9a472bb6bb7f139e8f6286f022bf08100160f",
+    "ARGGidLaneW4S3.nif": "f4a2a854e7fcae510463902f3a1e6e8124d43aeb35067e5f6ee0d6ae3ee8d6cc",
+    "ARGGidLaneW2S4.nif": "591dfd8b1975afc9deb9bcff2b07b1c6ec79a7380aafea2715f6d7f33400942f",
+    "ARGGidLaneW3S3.nif": "3b5e581a04555048993d8ed8577e358943b3211385ed0e062ec0df0e1ff49baf",
+    "ARGGidLaneW2S3.nif": "1cc8277a7d8138299472c53030654b5273c69a34dcac05f727995ae06c682b8c",
+    "ARGGidLaneW2S2.nif": "430fd6964c6dbf2626ec08ed9d3b402d67ef22d6c1d80f4ec4e2f9f855d0a97a",
+    "ARGGidLaneW1S2.nif": "8a1fc5a5450cb2c1d48aefb2df648502b02a6baf4c1b0400c4b9c711e6d558c0",
+    "ARGGidLaneW1S1.nif": "41e41c8c1b6aca83ebe32e40af4c846a2789dbf7b6bce46619b95514fe57517c",
+    "ARGGidLaneW1S4.nif": "0757488567345859e44f7318ada9a7ce2d2023d5658a3515e37af854030d1965",
+    "ARGGidLaneW1S5.nif": "5e8d232fe692300cadf3b28820200d84fcde9a61adfdec897ed5e3f7d58dec82",
+    "ARGGidLaneW2S5.nif": "c6a87c546d46cd5de9e680993b44867700eddadbaafd262801b7df02e44899b8",
+    "ARGGidLaneW1S6.nif": "c81e74b2642e81bfc3f32542c72bdc166ab1141be9337bc5bb85846c1194d476",
+    "ARGGidLaneW2S6.nif": "ff84cf6f5a924a624db0974656c8b97f9b7520c7a15de91aadd39fe0677b6a14",
+    "ARGGidLaneW3S6.nif": "0ff059462cf8203177a98d81d2191e99bf235d4f19b8a07c61e0e690a00e3bd9",
+    "ARGGidLaneW3S7.nif": "460577f14247f312a7c3d74f69baf77561e114853fd5cc30e6350fb4d57fe226",
+    "ARGGidLaneW3S8.nif": "edc190957fcd15227ffb52a39e9606e425a24188226862e4e026026d6e5a481e",
+    "ARGGidLaneW2S8.nif": "847d1c47f85637f591b0e7443d5029e8fbb2695ce257cbe6e86eb6e49c2d551a",
+    "ARGGidLaneW1S8.nif": "ccb7136f95fa2e55deb6ad8ad7b95281fe9213857960695f19894bc65e222ebd",
+    "ARGGidLaneW4S7.nif": "d2af0db18033200e4eb5c0d1a019e3f999949b17c7b3b438b1ac6c72fe10af6b",
+    "ARGGidLaneW4S8.nif": "abb9013a6780e5c92853560d5c1254295373a220c130fdca9cd4175db3599b0b",
+    "ARGGidLaneW4S9.nif": "c803d73324527bf676abb0bab8adbec4d38aa53e6cbc8d9a581e590a000445ae",
+    "ARGGidLaneW4S10.nif": "0dc9241b95cf8f422ddd920338c74d82da605f2dc72edadb3afeae53ba3186b3",
+    "ARGGidLaneW4S11.nif": "5a352d3085d68c57c0269adb04f20fecb11611e590331dd2e6623b0e4661376a",
+    "ARGGidLaneW5S11.nif": "1af20d4b6c741e29322683929b3752aa1610dd7a3fe500305363ead82d03ba5c",
+    "ARGGidLaneW5S9.nif": "9b6f051f47b6d0128582f50fc4fbd86903ebc19961f11ffaf5c0bcffc8fd83d8",
+    "ARGGidLaneW5S8.nif": "89464d2e38ab96b37ce667a28bbdea73d1d4a292d8c8f6aa4ce66724f6460a85",
+    "ARGGidLaneW1S3.nif": "5fc5452808ec40b4b0ffec16cc44067ee37902d497e4538ae3850bf465c889c9",
+    "ARGGidLaneW7S3.nif": "d09738416ea62c4e5118a87f9206e0e1b2d40845f09ee763230354692d33222e",
+    "ARGGidLaneW4S6.nif": "15788fcde3a306d583c63d66667f9f5fd6f92efcb1cc4e271c47eaa92b96d5ce",
+    "ARGGidReedBank2425.nif": "d7f88672deda7f4503ba74f3f135b03704e28e2e14ed112b2ba91e3209e2f6f2",
+    "ARGGidReedBank2429.nif": "6661ff1ec3908c6c404025cac563ce57d58207a6c6df908ae25f85788ac7dc5b",
+    "ARGGidReedBank2431.nif": "f94eb3cd7d41e88570e1ded876993a41b38aff33faae8076bb4b56c24a4ce27a",
+    "ARGGidReedBank2432.nif": "4db72e432e9f3723e0e04b6c25aecc4dc34aa046d8de85e5621eebbcc9ba3919",
+    "ARGGidReedBank2433.nif": "2ce6d56ed832f752c331c34b6d1bbd62b2cd2aa931f6b3059d18a2a19895daaf",
+    "ARGGidReedBank2434.nif": "1daf30b8ad99506c3554a4b51243f89b568424f005936013f76016905ad466e2",
+    "ARGGidReedBank2524.nif": "9518679354068cc824d74062bebd631cdc262513b9b3f45d9a4511a0545b3304",
+    "ARGGidReedBank2525.nif": "c0fe09bdd871c7e7f6c4f9c8a9de9e375f3ab5139fe40087457e9444443ed9c0",
+    "ARGGidReedBank2526.nif": "f4b8d466265177aff54f141630646bd66c8a33c6dfde2203e1c8934f10b2c891",
+    "ARGGidReedBank2527.nif": "b261d5a3957244aa3998d04f498317df3f3409165377bb9bdc31f658142de986",
+    "ARGGidReedBank2528.nif": "41fa9fc1167117acf83340c8e0e634c0744b3940bcc7498e3ea02cb11f7fbcd9",
+    "ARGGidReedBank2529.nif": "da34badf420bf6bbcc6202dab94f99c1419e6b5198f4a3abe90c3f2e4cc2c631",
+    "ARGGidReedBank2530.nif": "a25aba2ef7f481342028c7ced60fb1220e3f76c9aaf1df936be77ff76c50b7f0",
+    "ARGGidReedBank2531.nif": "02eeed34b082ce60ae96e797dd85e776eaf978e78ae98c7dd0b380d753e99445",
+    "ARGGidReedBank2532.nif": "8838458bf24a067fc96992ffb2d2891fdf85ca976f2ddea96b54ccdb81c1a4d2",
+    "ARGGidReedBank2534.nif": "ef61f1654dc0611d79ad2d9abf1024cb9ad2c8f0a83d5677f36fdeac831d8370",
+    "ARGGidReedBank2535.nif": "d7f1bf639e4824669985b3d071b048b92576cfaf89b4f95d531bc8ec65cb9f06",
+    "ARGGidReedBank2624.nif": "0dca62e49ac37a5bc0f04891bdd70ca41acba307cda83fa446622b168c15b6c4",
+    "ARGGidReedBank2625.nif": "34c203869e1e6e5979a798895b20f9b986033c8fab86e46782cbd064e1762cdf",
+    "ARGGidReedBank2626.nif": "19a564f9f25c6248000ff23841a59b4eb9519aced2c28b62376a7a5d48c82700",
+    "ARGGidReedBank2627.nif": "547a32e0ec4cf11c899c9256b590c782b6149b37f38d776a148e05348fb0b0f5",
+    "ARGGidReedBank2628.nif": "bcedf0b75797373d6f6ba4b8059f6e921ab80b4aa11cb07be05579028e96212d",
+    "ARGGidReedBank2629.nif": "7966811f4de9f9dfd6fb995e109d6fde684d731c8be9abd11cec62b383a9ec1c",
+    "ARGGidReedBank2630.nif": "f24b6e9bcac9a0d661692c7fa1d953f07bf276e1adb984d6963808db8c53dfbb",
+    "ARGGidReedBank2631.nif": "0195c13a66806073ce513c28c9f8045773730c0bebb3a280cfde2762fa3b1bed",
+    "ARGGidReedBank2632.nif": "3cf81e11618e859a6fa7e0794fd95fc620818a139babed76302d0915325cfa3d",
+    "ARGGidReedBank2633.nif": "2902ae443f4f12d4025b6815ba472bed28edeba04f914a50eed98f0c77e0dec5",
+    "ARGGidReedBank2634.nif": "c8dfedd65879eb98ccd313a3be9b95db4ac857e4a2554fe01cda2f3523d7c1ff",
+    "ARGGidReedBank2724.nif": "71cb9b4888d231d0dd5f661313dce909b8a869143faffc6c8c19fdcf5d2e7c02",
+    "ARGGidReedBank2725.nif": "594f3f230fb1259048c837403e5f6e10352d6dd15554c31c2fff5bc173478654",
+    "ARGGidReedBank2726.nif": "09c5296b41fd52a1548e9a79bd5b8699d1c43eb58736cc7873a87ee1cde0a6ef",
+    "ARGGidReedBank2727.nif": "0f8143d963847e7db3ef0df3192fc92ac8a61b890a6571d938c0b18de79c7566",
+    "ARGGidReedBank2732.nif": "e335f433aee433ccdd2dbe2e1ef4115c3c8f24b47e8347088d427948fb086725",
+    "ARGGidReedBank2733.nif": "11aed45d9f3a2eb895ba3449dc2af519f762bdba97bcfb2ab574b610cee2ea28",
+    "ARGGidReedBank2734.nif": "14e0409f7dd1d1292bb6b75e2d878113daa0b40e3e03d14451c661daaed91d5e",
+    "ARGGidReedBank2825.nif": "36cecfabc407a3f32e3328caeb3427ea916501ebb39dda78faa255209ff10756",
+    "ARGGidReedBank2826.nif": "82d365070187e41b1bb8ec3eb608ef42e9408e70273e91369b62adf03345d8c9",
+    "ARGGidReedBank2827.nif": "4f42ed1cc90250a3118628023b7bdffc5247bd151717f873cdb7d9fb9f6d307e",
+    "ARGGidReedBank2830.nif": "2ab9d902c866bf49f65fc97809ff9b29562b6437a22345212b566b64664eb6e4",
+    "ARGGidReedBank2832.nif": "cd489ecaee7e37e4b8db3c03d0bf7c0ffa059ae5972c2440f52300f70f185ce0",
+    "ARGGidReedBank2833.nif": "a601775878a2a9f28dbfd98436d77b1c52dd14b385c7a148db935ead541905f1",
+    "ARGGidReedBank2834.nif": "bcc1adb13e6cc56bfc05a4858451a64820a63da3582498d4d74817b9b0be679a",
+    "ARGGidReedBank2924.nif": "0cc1e65113bf3e073c48719e836021dc0503ea9ba1726dc56b5ad06c7ec8bad1",
+    "ARGGidReedBank2925.nif": "c3d094fa58123dc0eabc6c30aecc60c8d1ddc2f9a9f3f4f45efc5baf804508d9",
+    "ARGGidReedBank2926.nif": "23076813ebb77ed00d36ec4bcbbb12c091ed77b7435e1d88e2ab03baee076281",
+    "ARGGidReedBank2932.nif": "c073eb573311aa142baa35c4dd7ab91cb52461877359140280e40d5b34a59915",
+    "ARGGidReedBank2933.nif": "4ae0417fb93238777ee95602419cd4563f493224bac72c5f8fdc21cfef205af2",
+    "ARGGidReedBank2934.nif": "9861818487ae081d8606c721dafdd328a896e00170cae5026a50ba1369c68bdd",
+    "ARGGidReedBank3024.nif": "ba5fa8eaf2a0a7ca06ce56b308ad76b3cf13964eadbc4448decc758261b5612f",
+    "ARGGidReedBank3025.nif": "41dac41668e9a0e2c5e28ad744407e46487fadb7801b11f86ece63e5730eded4",
+    "ARGGidReedBank3026.nif": "279b42fe8a810546effec4674326ad44ba35dbd1c519f1d6164101c3409667bc",
+    "ARGGidReedBank3031.nif": "2f0ad2ad802d77eca430510f2183771eb1f65766ec3e52a8bcdc7c69738b2e49",
+    "ARGGidReedBank3032.nif": "e7bd11abc88918e684ed71c158c1c1829b692006727d9a6547a1c72fb02b99d1",
+    "ARGGidReedBank3033.nif": "f5a049b3f83b592c31354e17285b4ed30fe13743d032ca7a7901b343b3db3378",
+    "ARGGidReedBank3034.nif": "7ff272231b0cbfb54dc2e50983e36dc819ab0c9b0ba1971562299aae7e98f49a",
+    "ARGGidReedBank3124.nif": "699bdaeadb6bc9aa36583a10145edbec08c177ae14cdd0fc710e138a68c111fb",
+    "ARGGidReedBank3125.nif": "a670f6808c3ebd55cd822c60f8df2c959ba7f0d7da22a1c8cbdb3d132957f2a7",
+    "ARGGidReedBank3126.nif": "3e6ee1c2db6507d8394203bb0030b2e3eb372243b297271694d459abb926eee6",
+    "ARGGidReedBank3127.nif": "63112e1a9287d5193f8f2da6319673b1898813b7bf88bd492dc2e2a2d1aab4bb",
+    "ARGGidReedBank3131.nif": "b06188e311ad6f02454ab63a965943b5bb8c39f16c5bf4b9c70d22c62da6a476",
+    "ARGGidReedBank3132.nif": "8bb8319682b1e041483588104130c5840b520fb9d7e61b678c69d98320e8ad80",
+    "ARGGidReedBank3133.nif": "6fcea70a49e1ef7ead4c5eaaf78f43ffcde730802f040f051888d79990348747",
+    "ARGGidReedBank3224.nif": "c109e204d75d086d0e3912819b6d78b5ee61c2fde25966dc6179a82dcdaa8089",
+    "ARGGidReedBank3225.nif": "470e842517886981fff16638171ad9320c295cab747c270b7812ca544fc818a3",
+    "ARGGidReedBank3226.nif": "71718e504c42b9225328c3ec34031b6c6636742c250a7c65ccc7c5e97e418087",
+    "ARGGidReedBank3227.nif": "3f72695dea4af469991345b03969a13c0f37113a3ad7a394ad0b3ea2fcb3857f",
+    "ARGGidReedBank3228.nif": "f9239767499d7d55db051fb264a8674d0d4706d6ea1df1bfd2d05a035662ffe7",
+    "ARGGidReedBank3326.nif": "9501e79a9213e48b9159ed121c734275cdbeeb950fc991b88feb9e819d92a291",
+    "ARGGidReedBank3327.nif": "3c08b275557e2d2d6aa8ab8e2ce76bf3799f35818388b534ec8961b6cfa188c9",
+    "ARGGidReedBank3328.nif": "1fedd842e2f25ca7cae7c300a20ef716742bb13d894858efc0f5000d2215083b",
+    "ARGGidReedBank3329.nif": "5bc24a515035212e5b00081d76ab89ce1068c7a42146086e5ffb97bdc62b6b12",
+    "ARGGidReedBank3330.nif": "63ba08a65b23ebc9b3dc01892df9899062102d35679ee2d75f55813f13cd982d",
+    "ARGGidMarshCrown1.nif": "58d6d98ca0004d09e9efbfb68ab97c5da4c0f955fa3be802fec5ba721c01deda",
+    "ARGGidMarshCrown4.nif": "3b716f593e4aeb33444e0fd9e21fae28225d3378b095a365df49b1db903f87bf",
+    "ARGGidMarshCrown3.nif": "48786fd25aa9c7b74c9255027a1a3550ab0f8645b2494efa8f0fe2ef655ec0b9",
+    "ARGGidMarshCrown0.nif": "6bda85d98e4bba3e171fb1d12a7d72814b9fc9c567dcca8057a2544feafaeecc",
+    "ARGGidMarshCrown2.nif": "60785e337b868eb450a34c27f704754304c32bfe0a85353c32ce6707cdcca01c",
+    "ARGGidTmPalaceLight_lod_0.nif": "fdf1dd3a6c403cd869dff29f452b2f38115bdf787cdb9c89c23f4ab5b92f958e",
+    "ARGGidTmPalaceEntry_lod_0.nif": "6773933f896734ebd8aced9b4da64830d0a50897dc2797d481d584a3cd767e15",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896",
+    "ARGGidTmFold3Stop_lod_0.nif": "3cb5fd4391fdcc5e6e6808395bfa589274182d5e9db8823d3eef1a17220b1793",
+    "ARGGidTmWalk_lod_0.nif": "516a302585d8306a14d6d7fa878e3aec57dbe369e78aa225033c2f97522ff6df",
+    "ARGGidTmFold3Run_lod_0.nif": "f7f14a3950ae31fd44e74ff3c60cf813a8c94926f8c1e23e21dde1898e91046b",
+    "ARGGidTmPorch_lod_0.nif": "a0be301798b9940d6b229587eee8e82351b3811ef7f4ce343fb3b1f0d097267d",
+    "ARGGidTmPetitionGable_lod_0.nif": "17a21869a9043ae440e1bc0fe0c5e9eeea1e63d4e34003d593fe1af5099d1173",
+    "ARGGidTmImperialLight_lod_0.nif": "15f009ca008d629eab5342fdbf21753dfec122f31ce4288bbff771c7ae875537",
+    "ARGGidTmImperialEntry_lod_0.nif": "8e2bd8d236d42bd16acf9a64c90e38cd1f4249cafe19c2362e74a713e3208d4a",
+    "ARGGidTmHip53_lod_0.nif": "7f2cda0d2e54b938ce52864de880145100c017ef1f2a79f4ebe9d29e55e61e86",
+    "ARGGidTmDresLight_lod_0.nif": "c30503700557bda604a58a9e53ab52c103c8d5d21ae300770247b5b32d5d3c81",
+    "ARGGidTmDresEntry_lod_0.nif": "1f2c0a46b9e9e0111264e26c8edd6307ea09bedc98df9f975d2511ebd01df0cc",
+    "ARGGidTmSanctum_lod_0.nif": "7e3bece404cfa36656d88fe1f0956efca12617dd63f659471a40f6425dcd1c30",
+    "ARGGidTmFold2Stop_lod_0.nif": "d26b5740353815c8173f106c8c75729d8f06e8c38e461357e246f09b2076e8d1",
+    "ARGGidTmFold2Run_lod_0.nif": "15fca90bdb1046b3942a102e9222154bc192038e517f0a9d3c01823a04c4f86b",
+    "ARGGidTmSanctuaryGable_lod_0.nif": "64d4c558192750234abd2d8a8ecce9c7b77ae60506fc445cb9583acc621d3f98",
+    "ARGGidTmHip32_lod_0.nif": "161a1a814d5746a08c9f33a2eed6d0cc0281671354796395cbb16cfcc3a09a62",
+    "ARGGidTmReedLight_lod_0.nif": "41f96909e4674957d3e0b53264cd80b6f70bdb3b75d0b1709617e8c3ef7cef6e",
+    "ARGGidTmReedEntry_lod_0.nif": "e13062e81c629f5f736ee37708e45a1603180881eee42683e659745b11eb9ca4",
+    "ARGGidTmSheaf3Stop_lod_0.nif": "0753b67d258b8d436d350b00cc98843adf36695d51dba902b63d83cbdf86e920",
+    "ARGGidTmSheaf3Run_lod_0.nif": "6bfe370db4f13ee09899e21fefbf7e619236cba8ef03e3ed467b5628d8b64d31",
+    "ARGGidTmSheaf2Stop_lod_0.nif": "550b4d5c4385013c86be6be95e438b645c3b56c906f41077479621367657f030",
+    "ARGGidTmSheaf2Run_lod_0.nif": "e40c9840df6f6aa9598eb7bea479d3021242654288ca6fcd3e989e698fbb3bc7",
+    "ARGGidTmDrying_lod_0.nif": "8d05989b5cf75eb8269391226274f3c8552b2a885169eeaf07e8d94c85a7eedf",
+    "ARGGidTmHood_lod_0.nif": "b081f0598d0c890ed0ff4bd4d744288291474ce4249312fd370b50419ee17908",
+    "ARGGidTmGrille_lod_0.nif": "e51bdea2bbc1c7585756fbcd2cb30ddbddfad60375b91d167cb595146efeda46",
+    "ARGGidTmFortReturn_lod_0.nif": "dbfd5162b655eae55095c192e701c57fcc49f58f3f01e45096a2176d2e1751d0",
+    "ARGGidTmFortBay_lod_0.nif": "7f8cf4c1ef685d39067b13d6db374cac04a72fcc92e02564465c5e22010ed33d",
+    "ARGGidTmMothBarracksJamb_lod_0.nif": "6e5a1b1a2bc146f451cf2d30f43cd89632103376c5668b04bd3156ac956024f3",
+    "ARGGidTmMothCaptainJamb_lod_0.nif": "b15fc7bcc521329b5734a292030ffc1cf9cae59c913abfa6c0a52bac733e09a8",
+    "ARGGidTmGaolBars_lod_0.nif": "215bb060791d22a01a1988347f590fd00f2d60f6bc92d0dcca695c57bd303384",
+    "ARGGidTmMothBondJamb_lod_0.nif": "adbd922ec1ac7e080a79920cc2a62a5b3710ed4dfe6624b57753fcf115b4547d",
+    "ARGGidTmMothArmsJamb_lod_0.nif": "d287f4d90ce044ce074e9aa9883044b477d8460c6a05c69e43b31b58c4a345fd",
+    "ARGGidMothTower_lod_0.nif": "be2e84a7258462666eb4fae5b05b4428d76109b09ac6934f714532e2052b0281",
+    "ARGGidMothBay_lod_0.nif": "6681ed66e0aa7adb31ca0689f0cbbb26136229522e3d3a5c3456f43dbb015270",
+    "ARGGidMothReeds_lod_0.nif": "541f9e28ed12f4d95de5d5901d3a2f0efdc7ba48a0c6148ae4ccaa57e7c3455a",
+    "ARGGidMothReturn_lod_0.nif": "e4cb97e36a7c51738ebc17eb625ae3a215e2fb42461c238856026ffeb7a1c2e2",
+    "ARGGidMothWatch_lod_0.nif": "d895e601f5f14d9b0282c92f4eca964db7555a7a777596ecb8e07372556f6e24",
+    "ARGGidMothEast_lod_0.nif": "04278141a4618330a1fbdcc507d1a91657ebfe789f8ff815e5bfe3aefd0c5601",
+    "ARGGidMothWater_lod_0.nif": "02e28274bda4567aa8d389143dee223075751ad317737a2b7e6b4353e699340d",
+    "ARGGidMothBar_lod_0.nif": "7370bb405dc4e34ed0de948d1b3c42c1d5572ba796ff2140a8389b19ef11f6c0",
+    "ARGGidMothShrine_lod_0.nif": "c8695a42f0d39368d9292dd04a5612228e17b99c009dad08ec6ec7bb00af0279",
+    "ARGGidMothBench_lod_0.nif": "52d326ebfbd4aa6a0f539c2a360b3665f01adcd0df49b0e357c4740d31fe21e0",
+    "ARGGidMothStone_lod_0.nif": "fa966723b3c215fafdbdce00b4d969b440ce43bd080f822f8e311181b17e4121",
+    "ARGGidWatchApron_lod_0.nif": "0e97dc182890f93448efc9ddd10343505178adeb56e030b44c29471b7b6c0794",
+    "ARGGidThornShoreway_lod_0.nif": "889c82484762b27278c5984d78f08d701238f2c188c4836ab115bb9e5fa13bd2",
+    "ARGGidWalk_lod_0.nif": "55f6917682c72320f69aa23ef084de12b53188a2d555389ac94d34919f1cd1b3",
+    "ARGGidWatchWherry_lod_0.nif": "666de973f4309eedeb4cb0c338653dddc68d4333ef198bacde2ab92f0d5ef786",
+    "ARGGidLowStage_lod_0.nif": "098f5155ea696f940696d1697acefab22698938caad9174c39dfbeb9fe22ff5b",
+    "ARGGidBoatShoe_lod_0.nif": "6747fa1296a0ae96b77a6c7a9ac1348207fdf9d79cf982a340b4c1ff561d134f",
+    "ARGGidPainter_2732_347_44_lod_0.nif": "3208e019c8a3aa19a2413a13546f8897227372d688f3b312595e7cde8d6379ad",
+    "ARGGidPileLight_lod_0.nif": "ebc2a9c813d5c646f14369e2de7d91e556e17d985bc29fdbe459d1778f82c732",
+    "ARGGidMothSlope_lod_0.nif": "c00a1240cf69ec310c22b4eba88a5afcd47d5fdf48bfb6d2f7258b77edf97c9e",
+    "ARGGidMothFront_lod_0.nif": "b3453173337daaa5032ed0815df1a2752f350f20f2a17efc33027d001d06ad70",
+    "ARGGidMothRear_lod_0.nif": "a81da93a8abc371783ff74a58841da6540fc07b03c56d86fe483e5ac717ffe40",
+    "ARGGidMothOuter_lod_0.nif": "ec814a2676d7c934c2beae9fa8d99d9abe1f2ca2e73d8812b05afd0bddbded28",
+    "ARGGidMothCross_lod_0.nif": "bd7e25d02da568845aa54bd292b711a7571946086ef9e57e5abcb82d72b5537f",
+    "ARGGidMothRill_lod_0.nif": "c47539a87a362061af05b52e51150245cf3e457d058b3a61117d3fea8befcf61",
+    "ARGGidMothShade_lod_0.nif": "a8bb02f8cdcc22af3b46d6429ae4ec1c4109f932bd343d4131f3dc654c000493",
+    "ARGGidMothTollShade_lod_0.nif": "84a4387420743c893abc04514087ee0f313b984de618916f6259123e868a71f8",
+    "ARGGidMothLedger_lod_0.nif": "0e86ebea5e7a1c1a4e1f28606f52b1f08ce07b979ec1344c5956add972849303",
+    "ARGGidMothBonded_lod_0.nif": "d2da18f60c401c64b7a9400a298022046607dfef61b71569241c8ec1c1ddbfd4",
+    "ARGGidMothPell_lod_0.nif": "bbafc9da84e13c7dcabf47e2ee4ab96d92c1f7e50a86a0fc6264ff290354c6b4",
+    "ARGGidPairLamp_lod_0.nif": "45cfa1b678fce8a4f4f6e47b83922f3a9c589f3a7e6d7638aa5573bc789552c0",
+    "ARGGidCourtLight_lod_0.nif": "931f1298f44022c4f222d2734cc6e046156071da0c4b80033fc43300f9d8e1a3",
+    "ARGGidThreshWall_lod_0.nif": "3080745e81ee46d897a0b51742b86a135a082cfba279b0ab868a7f4f011cda2b",
+    "ARGGidKeepWall_lod_0.nif": "14c4bb83b3887c50cdba32fa50c88b6ccb0fe371afeba297048919b5235b2ce1",
+    "ARGGidOldNiche_lod_0.nif": "4e71a78d43d28e2a9ac04c4d42fd797a99e5a976c9c5b9a74d13c05dba0a6f19",
+    "ARGGidQuenchHood_lod_0.nif": "d2c23e1289d11d6342a453110a4043640fbd66416b612016f50f51e26cdb5850",
+    "ARGGidGrainPaving_lod_0.nif": "7103828ecbd7b8d66a95114ef1dfc0e7b42d010d5a2700123760d63ca64bebd4",
+    "ARGGidHideRail_lod_0.nif": "259504c0a06651ca6024242bb5b79ad7cb15324a8cb9ce7f584d19a8d9c9076a",
+    "ARGGidThroat_lod_0.nif": "97637ef0c582f0de868dbaac950b7209d046236ce821c88d4f1035a4a1dea7fe",
+    "ARGGidCurtain_lod_0.nif": "a0295f543fa7292511437771770f8b5c27070041454f2d179f9b4de7c2feaae7",
+    "ARGGidGrainCut1520_lod_0.nif": "daa0e6ccd1f3a26ac3f3e9ddd1df5e6b9be65b9bae358026913984bc7c55f474",
+    "ARGGidBelvedere_lod_0.nif": "61e0ccbf3c2b46306516bf2b8b6388b8e1bd46cfc50571af99a5ac34c0a427af",
+    "ARGGidGrainCut2976_lod_0.nif": "b0d06efbc01d053746bdf2df78cc338a96b435b4756f9473363e1cddb1a27361",
+    "ARGGidBastion_lod_0.nif": "9bc6214acebea9cdcdf061fb7661c06eb6b0a499b40703589c7142a071dc219d",
+    "ARGGidGrainCut2797_lod_0.nif": "2e62a05a7cd0ffdf6623294ba38e5076b5e420a0ce6b48cf4572b40cf07783b2",
+    "ARGGidGrainCut5920_lod_0.nif": "aaf525d8627e1f64216d7f99237a0d7396d21378c1806871d25d069102534f12",
+    "ARGGidGrainCut320_lod_0.nif": "b1012a5882290a53cad2d96f8664f4db0051965ae5bd7ae7439acb44f091786f",
+    "ARGGidGrainCut2120_lod_0.nif": "e5791c97f89cb910b821dfa43473aaac244ed8279e138519e4b6680ce0799d37",
+    "ARGGidGrainCut6320_lod_0.nif": "4c8e2695d083a3c7987b8c82884278730a67bbe9329230e9e291b09d14b3ed7a",
+    "ARGGidGrainCut4524_lod_0.nif": "e56cd932f8d589a27845b94f9f491bf33dc1b496df8a0284eca377bead59980c",
+    "ARGGidGrainCut5922_lod_0.nif": "b140f70bc3ce793dc776f49da360cf2473451a3ab8f872a79bb9f9b2ddafece6",
+    "ARGGidGrainCut2330_lod_0.nif": "fc3f6353649b88a9a0aea82373fcf2411f7b34e9cbd4f8bb3b03782982fe9909",
+    "ARGGidHighThroat_lod_0.nif": "3618d4aa238163008fac86b3f6f607e6d71e4da8827ea16b737abe4c4beed746",
+    "ARGGidGrainCut5450_lod_0.nif": "3a4b3fdd0d1d1651957479b7221a5047b9419692143625a4e823f4c186146495",
+    "ARGGidGrainCut6011_lod_0.nif": "befb44f7173397125a45301b7538d812c3a98f12154d52df1d2160653fc13033",
+    "ARGGidGrainCut920_lod_0.nif": "4c891715a90684bbf323f9b703709991a757c0b3db035fcbda7fd2aebf4bd261",
+    "ARGGidCauseway_lod_0.nif": "0f0e3a8c376030c0e9c7d385beaca94c15fc4d017b683460bb0f31d53dfafa13",
+    "ARGGidGrainBent_lod_0.nif": "47211945545d6279eed29fc58f52164de6da9fcb7294008fe34c9a39c56a2101",
+    "ARGGidThornCapstan_lod_0.nif": "e4985a844b70a43a45877a08e0633e03f7eca25e8aaa7700c83aff0993a9a9b3",
+    "ARGGidThornQuay_lod_0.nif": "65a03c44174040869df07be584d34f658e10dc786d0d5988c63acf6ae948d9bf",
+    "ARGGidCoaster_lod_0.nif": "4ae8a5effc230b0f2a329248d808ba6f947abdb7dd7c7444bfb8961dd4f5280e",
+    "ARGGidRig_lod_0.nif": "2b9051ece10ae1197616fa0ef7871e515388cc61e1c1802a45648ee3d4c016eb",
+    "ARGGidHeadSpar_lod_0.nif": "6857da00600ce9aa14e26a491674e36711c25eaf24453c0ab840653012df82e7",
+    "ARGGidCabin_lod_0.nif": "6b48bf749ceb646152f527d4b7e39b597f92c6af54d0c62fa0949cc0dc219844",
+    "ARGGidHatch_lod_0.nif": "e358e5eb6c90dbcbe60d702ac43097417c8781d14c536f7b7e1593314cec2576",
+    "ARGGidThornGangway_lod_0.nif": "5bdd12bed8c7ab88eb784cb07815d415559518f0a821a5963f6f59a826f45dc2",
+    "ARGGidPainter_5016_793_50_lod_0.nif": "57a6d96af67a1b4030aab854711bd984d01cc48b6bf8ac94e55e43922725ebb9",
+    "ARGGidPainter_5384_701_50_lod_0.nif": "c6bed725bca7df2480b24be3a208d98e4055df76884d787d5dd83c2e123e1bc1",
+    "ARGGidLighter_lod_0.nif": "924680ae0860b53007a604e5ee1cc74a9e97c3aa8693f4c445299c9f699382dc",
+    "ARGGidThornRig_lod_0.nif": "e3b6c339a15fd4ca4effed93395c0afe57f68f1476e1d776a156371cf2c9e481",
+    "ARGGidThornBoardStrip_lod_0.nif": "f936d243605a635762641435434c097010926db2ab139c73c2cf6a457c44f3e8",
+    "ARGGidPainter_2117_234_50_lod_0.nif": "b5b547b39bfaef97ffb35674960d6956fd39b89e20282510174de3ad6f6ba8d0",
+    "ARGGidPainter_1885_325_50_lod_0.nif": "bdac069ff1be8be5d28b66f1590b12c4b904e745af6deb7300f1a4e973983bed",
+    "ARGGidThornDitch_lod_0.nif": "6de1b4a79c554ed3eb3d276251dfaca3270188725a8fe8f5357bb5769bbe87c3",
+    "ARGGidThornBund_lod_0.nif": "4d329af39c0ebf8d4774dcadd179262a64cdc1aaed460f184b03b160fcd90b30",
+    "ARGGidThornCrossBank_lod_0.nif": "2c7ffa72c8b2786ef78451bf08db4701ac57c1709db2e59781872d659a94c3e5",
+    "ARGGidThornSluice_lod_0.nif": "fc89299ffd530918f89fd7f1905ef31ebe057dfcbc95b9055e84d633802551be",
+    "ARGGidThornSaltrice_lod_0.nif": "175f6390204e36a6ee7b24d6c31c078b6f436bc8633bb7c4ed3e15bdd43dcbc0",
+    "ARGGidThornStook_lod_0.nif": "f552dbf7e11a368c6e00677e1b3a66d4b7d414565200ba8401676899830496e1",
+    "ARGGidThornHurdle_lod_0.nif": "24a733f03019269045c4d245c85f2ac42029fda2b27b02a71ac30199578d9276",
+    "ARGGidThornRick_lod_0.nif": "755a5ceaa3c7f7d7f07d431c273f4d43e2be7303c0b785c4855fa2dc77f0fee8",
+    "ARGGidThornLift_lod_0.nif": "1c01536113f259dd933f8c767fd4030761bfa203cceab1f451181050b0d03829",
+    "ARGGidThornHist_lod_0.nif": "c340bc1afb8f5308cc3a3c9345ef0cc7973bbf16c5e8ce76b7ee5a0afb985c86",
+    "ARGGidGrainSale_lod_0.nif": "2e8665656c248b36005c268ad5d92c5ffa7e53346540c54ef29329f3028f0929",
+    "ARGGidLaneW6S7_lod_0.nif": "5cfd38e281692580e9b272a35fc0c70bc9c42ab57553eac9870a54d6d22ca0c4",
+    "ARGGidLaneW6S6_lod_0.nif": "8c77233e08fb893b45908ee1302146cdabcee352fcce24b6a9b285f0e4a45404",
+    "ARGGidLaneW6S5_lod_0.nif": "25f3f8e664ed3fec660868dcdd2d18b126b7b3f35c930734defd75d366ae7f6e",
+    "ARGGidLaneW6S4_lod_0.nif": "f546aafb27850e8714edb83b657fc5837ab8cebd48d8f630a6d69968282bd48f",
+    "ARGGidLaneW6S3_lod_0.nif": "f2ee31ef02afe5e1cf1141836abd032769e0585ff1b0302328ef7e7cd57ed13e",
+    "ARGGidLaneW9S3_lod_0.nif": "5b2ec40403dc176c12562e49225fe3993ecaa7f9c85fed934aa2e70bd4872b5f",
+    "ARGGidLaneW9S2_lod_0.nif": "4c764b0b179ae24b1c7c690b2516b1f906b31508a5d603e97e5396ab2ca3c962",
+    "ARGGidLaneW10S2_lod_0.nif": "4b9e8c42bf5a6373368cd5b5e3d6ad040a6c33d26c8db25f5c50185be995ba18",
+    "ARGGidLaneW8S3_lod_0.nif": "20b65f9c8438b24a7b51dd34fdf1f0f2469046f491fca6ce5c6fe87e020c6f8f",
+    "ARGGidLaneW5S4_lod_0.nif": "015a67d7f2fb1100d1dec285b635b86cc2672f2c8a44d124ddd2573fed47e5de",
+    "ARGGidLaneW4S4_lod_0.nif": "9a2dbcc140bb0d5b11349847d9c17633454f1cab09cebd91d43d255fd799bfa2",
+    "ARGGidLaneW4S5_lod_0.nif": "a7e14946029d2600bbb7966d1551de3e0fd7475b742de62ac3291dcb6ab3f4ab",
+    "ARGGidLaneW3S5_lod_0.nif": "a0e749d8df7ed3c34286414d08eaef8eca1dcc2b252e415d7fefff848425b5c9",
+    "ARGGidLaneW3S4_lod_0.nif": "c92b744dd234b3ff07b56bdd67e42f58a9f3a86be97703caf1756d962a8a43e1",
+    "ARGGidLaneW4S3_lod_0.nif": "17869a4400cc3a54ce43f4167940f53c80482cd9dc5c8b359c012c89d2652bd2",
+    "ARGGidLaneW2S4_lod_0.nif": "fcc8ddcc0174a65bef77a5f68297373ff15f5b36f65cd801a6f7619ff6b9cf16",
+    "ARGGidLaneW3S3_lod_0.nif": "aae85d320ca525faedf8a6c0850002a092aedba89d0226566af50656925e0678",
+    "ARGGidLaneW2S3_lod_0.nif": "8b3ca03329c4ea0fac62187cb86ff6087b722adc7ea70728d105b410a00876b2",
+    "ARGGidLaneW2S2_lod_0.nif": "496a410607c5133b0da028e526611bdd890acc18b1ed6d07bb023c5b7dca9643",
+    "ARGGidLaneW1S2_lod_0.nif": "a00490fff953893efc9cf71837863dab0e5cf1399f6b30f215187305de2913fb",
+    "ARGGidLaneW1S1_lod_0.nif": "1130f7d2cbbcc26acbb250fb80428abfc2e7ca083d05ef764e20bae50b9bfab6",
+    "ARGGidLaneW1S4_lod_0.nif": "849d1208eb7c5affa68b442e45d1ddfac6ece7327ad1530c1b0fb8bc3013e2e2",
+    "ARGGidLaneW1S5_lod_0.nif": "b7ceef5abf392183e1a5c82f07be4fa834959b87fc394c735f7b901a7e5b9022",
+    "ARGGidLaneW2S5_lod_0.nif": "bd7c21fa74b83ba8fb7836b2b0a89c5e87db8ff9693a73505a76b9c9cba628aa",
+    "ARGGidLaneW1S6_lod_0.nif": "68fc528c0b274b82adf823e1fdfb3c3e4ea098afdd131ee35e24c7425ce71392",
+    "ARGGidLaneW2S6_lod_0.nif": "084209d46c84b25d8305a9ba6dea4e04ccb83b7624ff01413df43697701498f5",
+    "ARGGidLaneW3S6_lod_0.nif": "2a67eb1e27289e85583992f20278cc98e7eecae0edaba88df99833b1811808bc",
+    "ARGGidLaneW3S7_lod_0.nif": "aad87e39c38ea158b3f24d968cc260a70488acdc3d17f8e6397ccd204bf14e05",
+    "ARGGidLaneW3S8_lod_0.nif": "17ec3b376fe3b404c9723cbc6c908dc757b1ccb79e2d7563c5dc5c77924a7625",
+    "ARGGidLaneW2S8_lod_0.nif": "616b0a3c3f6fd1953d083c132b1733a099150da13ade5b83f5e4bd05fa0686d4",
+    "ARGGidLaneW1S8_lod_0.nif": "8c09922713c3e28b242b46ec44eed6e8ba7b63478ac17ce94268006a06c73b1b",
+    "ARGGidLaneW4S7_lod_0.nif": "6089fb7e258eda0b55a0c4ef8d31b015cf6f11370b10b2a965201fa9be2e3659",
+    "ARGGidLaneW4S8_lod_0.nif": "2a14466d89dc329dfc127c1f483c18d1e28c2ef960329c5862851eb4b56f39ef",
+    "ARGGidLaneW4S9_lod_0.nif": "81eeaa7465998a27f7f1ccb2347cab2006d28b4d3a93a2dcfa279a7aed4c123f",
+    "ARGGidLaneW4S10_lod_0.nif": "cfb05da02645c8413b186de40ac0ac7a90ff1eb6fba5232b44b0739077cc4cdb",
+    "ARGGidLaneW4S11_lod_0.nif": "eb644196852fe8c2b8bb9b9dc5ba943c7a4ff8e3c24de57ee4e2740a9c5a81ee",
+    "ARGGidLaneW5S11_lod_0.nif": "d4e4bde055e9c58baf4bcba951bf29301d41b263df62bf9c0447faa5091ef097",
+    "ARGGidLaneW5S9_lod_0.nif": "0c8ccecdafaf0edcd5f7a4825d392baf19af2216a96a25806dd0f82284a0f0e4",
+    "ARGGidLaneW5S8_lod_0.nif": "d5d82f72bb698138569815d8d65ccab7a695bd74ed5995043a847a8cd9e8da29",
+    "ARGGidLaneW1S3_lod_0.nif": "5232b52fc9869d210533841d1a0df00bc33ae764e6adfe33a59aa5b8443c0ab7",
+    "ARGGidLaneW7S3_lod_0.nif": "addddb84c23f7cbc7768709923c4fd79de9ae2d6bf311fd1524c5b242ce9c4ff",
+    "ARGGidLaneW4S6_lod_0.nif": "15788fcde3a306d583c63d66667f9f5fd6f92efcb1cc4e271c47eaa92b96d5ce",
+    "ARGGidReedBank2425_lod_0.nif": "0b9d1155cb506091d5f0b4a787724e46310ea294ff05496848bd5dcd633d5b4e",
+    "ARGGidReedBank2429_lod_0.nif": "6afae3c507b3cdedbbd9e45efa158f7f6e186e3fcdb1a5b84d27cb005640763b",
+    "ARGGidReedBank2431_lod_0.nif": "a26ba57a915cac24d6c3fc91a72aee63ed589377860807bd4ee579df983ad427",
+    "ARGGidReedBank2432_lod_0.nif": "e17e07d79a8a4283aeb6832624458b8c215f4bd31393a456c7bdd8d5d3f0cf07",
+    "ARGGidReedBank2433_lod_0.nif": "980f5a382e11d8e3c9b0f7ed34a94f1e3a0e08bbda73d398575ab0c1559dac41",
+    "ARGGidReedBank2434_lod_0.nif": "f778db766a73619d627a9f1854007e8af79401c6901c995cacaa337daf33ef4c",
+    "ARGGidReedBank2524_lod_0.nif": "31e98c8c1ecfaa4413312a885c460c1ebb2ab9861a9baa66e0a6779a67765fa5",
+    "ARGGidReedBank2525_lod_0.nif": "00ce4c889c3a91951fdac84ee39660a651134c6f312a1eee2f9ac163f6aaf44f",
+    "ARGGidReedBank2526_lod_0.nif": "c1539b8151be9b48333c34653d1c0f113118a72cb30e66d8713259bf9ced5acf",
+    "ARGGidReedBank2527_lod_0.nif": "04485132cd088aaa14a292a8bdff2e3d1d6895d1af85a33b006e218653049102",
+    "ARGGidReedBank2528_lod_0.nif": "38d0ed26b3b0dede43b51f6631821dadda8809d69b831aa1a3358ace81289ba4",
+    "ARGGidReedBank2529_lod_0.nif": "7a5db2d85d548a231838fdf3f675ebe0cca402e4f8ea923201d6bb80af2a486b",
+    "ARGGidReedBank2530_lod_0.nif": "05a6389d61e647f1024ab47c39e2c8700a553e4ba015098450ea80e688ff484d",
+    "ARGGidReedBank2531_lod_0.nif": "b88aa122ed9afcefcea0f6f801c66e672223e4d336b16d4c720d853955c74a0a",
+    "ARGGidReedBank2532_lod_0.nif": "560c3b82ae19faa0c81a481ce9f72797edc68eb81cc470231b2e6ea9dd676ebb",
+    "ARGGidReedBank2534_lod_0.nif": "0c43396b0eff1ab675e1e3cef154ceda34452399397c9f00e7238269a36eae5e",
+    "ARGGidReedBank2535_lod_0.nif": "320628f66945636994add3cbb146cabdb37d8825fb708bfee11776ae3c539748",
+    "ARGGidReedBank2624_lod_0.nif": "0944c8ce8392d4f293eefdd3c58a34d8e9f12d219e652450316e30b78cc5f690",
+    "ARGGidReedBank2625_lod_0.nif": "5e2276f7ae0f5f915dcfbac6cd64fbd41f7efe607cf12079697ec9ca7e33421f",
+    "ARGGidReedBank2626_lod_0.nif": "389c9d4edafb006e607e8f0f19ecb05dadc146db72f554a718d98565b500985e",
+    "ARGGidReedBank2627_lod_0.nif": "9111d8fc83314bdbc9d3aced2462e7b76e596cba1c7d68b5f466aa04b5eaa4a5",
+    "ARGGidReedBank2628_lod_0.nif": "1df4698b7faeb609be70dfb3ef266603b39078e09639ef7b66ab75b4688f3398",
+    "ARGGidReedBank2629_lod_0.nif": "408b4998146e93dddc1ff28d8853c09acbd04466fee6a42c80d3fa7981448ed8",
+    "ARGGidReedBank2630_lod_0.nif": "6f490e3e39790120a0ef647672712561f620a427dec8fab1ae2129c112280311",
+    "ARGGidReedBank2631_lod_0.nif": "9882d54116ec6f6b9948673ca59dbd1636d79afd60ffb51fe7c430a351b82390",
+    "ARGGidReedBank2632_lod_0.nif": "134dd6d4c74966c4d92d42f3a1dc9e3621079267b8301388a2e9ea69a8510c24",
+    "ARGGidReedBank2633_lod_0.nif": "08ac48036c38a576ba09c7804bd3c12a4496f1867048a3a7f1f57b3c4a50a879",
+    "ARGGidReedBank2634_lod_0.nif": "9aaa61fa61fcf3c7fa951105e267e6b22b6d01e91f0edc687ce6ee741e60a51c",
+    "ARGGidReedBank2724_lod_0.nif": "f10d926634a6bf0097426d2f78e396add8c285fdf7fc7e5b906cf34141111314",
+    "ARGGidReedBank2725_lod_0.nif": "594a35ecc56e65e8799b4b8ac44da06a2079048475f143bbeb1e64a6327d3c24",
+    "ARGGidReedBank2726_lod_0.nif": "18fcb0b0d229523c899753f84d84d569a83ffaa9f2c82f13d05239b2ac85a41e",
+    "ARGGidReedBank2727_lod_0.nif": "64fa80cbf9e7a2c2b0b9dcc96f46b8253c9cc563516544bbfb1e368990a67cdf",
+    "ARGGidReedBank2732_lod_0.nif": "04bd0f6d3ce9e5884cccfba1b2307041c63632d1be640a12138149a25ad93995",
+    "ARGGidReedBank2733_lod_0.nif": "6e4910e1f90e1542f756c6160282a86fc693f3064c0b08f3f880b7d442394625",
+    "ARGGidReedBank2734_lod_0.nif": "e127513e5675889fd642b9bd4760bdbc8b179d5ce872a0b08982f1b2ddaea4a6",
+    "ARGGidReedBank2825_lod_0.nif": "561b67c4864724051bf385526fb4e4807ca4184f1166d52a02ea2e44f030fb56",
+    "ARGGidReedBank2826_lod_0.nif": "56e6226a70c9655c579b3f5f303b30b61cbfcfd638a871ba7898dd66b9fe94be",
+    "ARGGidReedBank2827_lod_0.nif": "53bdcef5eaacfd718bca87d6e36aa5475b725fe79a3f012894c2d84957d07ab7",
+    "ARGGidReedBank2830_lod_0.nif": "e5dd311534e2f1a382b9eac2a13283bf1cbda1e426ca57b11f6b5672091451ee",
+    "ARGGidReedBank2832_lod_0.nif": "88cb8e47fb165a2c5fcdf1b0f0e58f2e188e386e542bc0666a378e6001983855",
+    "ARGGidReedBank2833_lod_0.nif": "b2df5d1d412532d26e03cd808068bf386e2c669978ab6dc4a62a08231d864e64",
+    "ARGGidReedBank2834_lod_0.nif": "d8a894415502464073ea2cf985ff01fbe6e950738a48e453d6e5bb2bd871cf7a",
+    "ARGGidReedBank2924_lod_0.nif": "700e8b8c4d60a882695f74643c62b2e8cdd2cd87cbcf35bfc2e84271c423478e",
+    "ARGGidReedBank2925_lod_0.nif": "c147887e381ca91937a9e5b30704fee294991322371d064cd88c647cb443566f",
+    "ARGGidReedBank2926_lod_0.nif": "2a06be0efff79406f18f135d8de75d888ae319387ddf4a10c5f40ba83307f6e9",
+    "ARGGidReedBank2932_lod_0.nif": "0406aa53763ced5c1ee22f7bc8a0c866f57e24c69a71082c42cda4c3f7f089ab",
+    "ARGGidReedBank2933_lod_0.nif": "7c469fc82b664b93b6476c6c89c8fa732b5e34d9bd4fc2f5c2c6b0c4ced6ebd9",
+    "ARGGidReedBank2934_lod_0.nif": "2fc76723e03d6206a42e2f6272465f1e97896c90f1fbe91f4dc54991250280e4",
+    "ARGGidReedBank3024_lod_0.nif": "a2e7545ca4c937a5f147739969382b67d77aa5163e2738b0855440b05e5510cf",
+    "ARGGidReedBank3025_lod_0.nif": "3565310912a5e768a9b38402f7d4646670f28071cd74b1d595221fdcb3654991",
+    "ARGGidReedBank3026_lod_0.nif": "3fbabc9df589db22c76931f6b9aa6bb1ff9ddb60fb84cea5a48669bcb7994398",
+    "ARGGidReedBank3031_lod_0.nif": "696e2fa78a24761f4de9b1839182c10cfe24a97fdafad5b6fd8a7f623ea27333",
+    "ARGGidReedBank3032_lod_0.nif": "b0d1ab526cab02ded2038f03fe1e91ce86c526dc6439d0250b9b99b013709458",
+    "ARGGidReedBank3033_lod_0.nif": "ef34802fb22bd580238a615dd130488ce11bcdfc4c6c9545af2b6c79c1cb51c8",
+    "ARGGidReedBank3034_lod_0.nif": "7a1e9097acbcccc0cdd3ab43cd8d224ac0330ddc8ea6aae37e5766ec05562162",
+    "ARGGidReedBank3124_lod_0.nif": "f5aa7d056413304d5788e7bad1f50a89fbe2e7afb9c09b44f86a03381aea7e4d",
+    "ARGGidReedBank3125_lod_0.nif": "00b15647991f39362f204bbd836486ea895dff1372c7c34aeadac31f44f8f687",
+    "ARGGidReedBank3126_lod_0.nif": "2a99db8421d61e5dc5849ed17e03a3e52e75cc9def72daef40139a3520b1ad7d",
+    "ARGGidReedBank3127_lod_0.nif": "1b8faf9b3b2e104b087185bd987874bd87f4dd7255dc9773469e3b160c6ab85e",
+    "ARGGidReedBank3131_lod_0.nif": "10266e552a25a8a1aed82fbc99e99f62dafe78c79dd84261ea192c004ea4e97f",
+    "ARGGidReedBank3132_lod_0.nif": "3af4b795e50950cf5f155cfc685553887ceb4632a51578daaa7ec329fd48d435",
+    "ARGGidReedBank3133_lod_0.nif": "f4268f058d4268734566eec2c5aa8b5a50a443598a2b17bdb75195ddc41b661c",
+    "ARGGidReedBank3224_lod_0.nif": "60373a7f32e005a3d5289e8bee5c89eb9ff698af0ff0ede678d650466ef74ef0",
+    "ARGGidReedBank3225_lod_0.nif": "856de62de28a2dba5ed495fc94663e0c370a530c59c973abf4289b230e1c2e8d",
+    "ARGGidReedBank3226_lod_0.nif": "efc9d731fff515d5b05885b70dbf50c48f301547738e08c987b6c0e058524b86",
+    "ARGGidReedBank3227_lod_0.nif": "161c6556157ad795384bfe59689f8b26b67ea086245fc6e3b34a3037d3c47622",
+    "ARGGidReedBank3228_lod_0.nif": "becfbd52b760d02be812bd26a5541345d9b4c363b93d9dc8e677c45c1fb6147b",
+    "ARGGidReedBank3326_lod_0.nif": "8b5218612f419222dd9feda268f4a5738533f6e61868271f80c175791750899c",
+    "ARGGidReedBank3327_lod_0.nif": "fd7d83cde623811fdf1308d55e31b71e5869e9f6a76029fac467a11d6491cd70",
+    "ARGGidReedBank3328_lod_0.nif": "a41ef8d8dcebcb6afafb662f4255575105f7ea0865c9fc6136eee16079761444",
+    "ARGGidReedBank3329_lod_0.nif": "334ae1813ae3fc7a8be76021ca481c6c4ae55d66765156194f81859ce66100e6",
+    "ARGGidReedBank3330_lod_0.nif": "db2f43f0595f2ba639e7b44563aed003c5a87b31973bf2398504fae3125a934f",
+    "ARGGidMarshCrown1_lod_0.nif": "cd7bc89331e09c8e19b8236092e680b9c9c4a2b979bbb229f3c1d348f17298f8",
+    "ARGGidMarshCrown4_lod_0.nif": "18df8716e610af6b4d116822d2c062042d3671ec6208c0efbbbb733c9226c758",
+    "ARGGidMarshCrown3_lod_0.nif": "c85efcabfd000b3126c3b1d481eb0eb08085fa1f8067fd505d33644375a56d6d",
+    "ARGGidMarshCrown0_lod_0.nif": "4e50e80ba979fb7304b3fcc2353cc78bc36db952c8bd71ffa0ae92c439fcb69f",
+    "ARGGidMarshCrown2_lod_0.nif": "72a96ad837f946944098d24b108a5136847a5f3185289fa9b9f650dedd218273"
+   },
+   "errors": {
+    "collision": 4.8866086670317864e-05,
+    "position": 0.0001341720545529557,
+    "normal": 0.003921710504069198,
+    "repeat": 0.0038860440254211426
+   },
+   "layers": {
+    "1": 30672
+   },
+   "doors": 52,
+   "placements": "9dccc259aa13052700cdc29fff35c8c754461560734ad541de49933ecdab1fdd",
+   "levels": {
+    "near": {
+     "references": 2040,
+     "uniqueMeshes": 237,
+     "uniqueNifBytes": 62551394,
+     "renderTris": 8788918,
+     "collisionTris": 130752,
+     "shapeBatches": 11334,
+     "vertices": 14346183,
+     "geometryBytes": 454432384,
+     "uniqueGeometryBytes": 61654994,
+     "textureCount": 74,
+     "fullMipBytes": 511706568,
+     "afterTopMipBytes": 127927752,
+     "signature": "2cf2b58b707d0b702feaf744a90078385fb0ed8b1dde9ac85c27465381f99388"
+    },
+    "far": {
+     "references": 2040,
+     "uniqueMeshes": 237,
+     "uniqueNifBytes": 12365110,
+     "renderTris": 1127423,
+     "collisionTris": 0,
+     "shapeBatches": 9112,
+     "vertices": 2578811,
+     "geometryBytes": 78975334,
+     "uniqueGeometryBytes": 11935118,
+     "textureCount": 72,
+     "fullMipBytes": 503317920,
+     "afterTopMipBytes": 125830560,
+     "signature": "f70f99f1cb95e8d0513dc7eeff808b989c478bbf7747c42c85d14315365497e4"
+    }
+   }
+  },
+  "HomeThorn_Canal01": {
+   "atlas": "385b254e58ef96fff6d0058186d7fef23eaaf276c0f558803fb25dd7ef3befd0",
+   "files": {
+    "ARGGidHomeThorn_Canal01.nif": "e8397669c116f41e296a15ccc72c1f8f2ea0afb706be13134646ac2bf0edba22",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal01_lod_0.nif": "472b759e22f571bebabb6c3147953d60ed4e71caffc800333e0aabf533bce88c",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 2.1259373836813564e-05,
+    "position": 2.2263751087052826e-05,
+    "normal": 0.003921699269395895,
+    "repeat": 0.0019281506538391113
+   },
+   "layers": {
+    "1": 3612
+   },
+   "doors": 1,
+   "placements": "8bfa2b1128b528efa538b31a465e6a63ec62628a1484103fc6f5b9f1dbad94bd",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 3937297,
+     "renderTris": 76503,
+     "collisionTris": 3612,
+     "shapeBatches": 20,
+     "vertices": 122454,
+     "geometryBytes": 3887730,
+     "uniqueGeometryBytes": 3887730,
+     "textureCount": 30,
+     "fullMipBytes": 150995544,
+     "afterTopMipBytes": 37749336,
+     "signature": "4f15a48909f267b44d12e22c8fec9a97dec683394a3d45e71394916667a4e85b"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 837233,
+     "renderTris": 11464,
+     "collisionTris": 0,
+     "shapeBatches": 14,
+     "vertices": 27246,
+     "geometryBytes": 831672,
+     "uniqueGeometryBytes": 831672,
+     "textureCount": 24,
+     "fullMipBytes": 125829600,
+     "afterTopMipBytes": 31457760,
+     "signature": "fc222ea567ac6809e8550f9976882ae3514cde64047610156ced5b1edb02aa6e"
+    }
+   }
+  },
+  "HomeThorn_Canal02": {
+   "atlas": "ee8e8a5042086c9d942dde9e88d42fd8bcf7eb8bb2ff5b6637bfa1f42a5104a8",
+   "files": {
+    "ARGGidHomeThorn_Canal02.nif": "ff280e6ee785ce5572a99c7ae1e4227990730f1ea9c41786629dc3130545897c",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal02_lod_0.nif": "9e8e811b90ea1f095d33370d059a8b900b05d141de7b3f3d0af96990a543a0d8",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.765510118994226e-05,
+    "position": 1.8401528364617797e-05,
+    "normal": 0.0039215686274509665,
+    "repeat": 0.001911163330078125
+   },
+   "layers": {
+    "1": 612
+   },
+   "doors": 1,
+   "placements": "96bc3122a86cb1be750b7a7751b90b9edadc2c4add8bf2ec46a9ece04943ecda",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1695125,
+     "renderTris": 29440,
+     "collisionTris": 612,
+     "shapeBatches": 17,
+     "vertices": 53714,
+     "geometryBytes": 1680632,
+     "uniqueGeometryBytes": 1680632,
+     "textureCount": 28,
+     "fullMipBytes": 117441072,
+     "afterTopMipBytes": 29360688,
+     "signature": "ab0234a22e574d8520bd1d87046146a361b2758ada4db3fe412033a90cad9daa"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 347899,
+     "renderTris": 4728,
+     "collisionTris": 0,
+     "shapeBatches": 12,
+     "vertices": 11239,
+     "geometryBytes": 343060,
+     "uniqueGeometryBytes": 343060,
+     "textureCount": 20,
+     "fullMipBytes": 83886480,
+     "afterTopMipBytes": 20971920,
+     "signature": "405008e6f0a42106022bf95e96b7940d4fe83b362d9ef37580c9fbf246e97571"
+    }
+   }
+  },
+  "HomeThorn_Canal03": {
+   "atlas": "957126583553c4deb312c9732cb6bc9b9f7e7d70816f0333226a7cc5d6224255",
+   "files": {
+    "ARGGidHomeThorn_Canal03.nif": "f2244972d1c2f9455f1b6bd8426590d1bc79b0024bddf5dca551d12ae0ebb88e",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal03_lod_0.nif": "dea4d8aa0f75328973edd4ff539e8cf9219b057ac9e33dbd63aa152edc166ae5",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.765510118994226e-05,
+    "position": 1.8688123647942946e-05,
+    "normal": 0.003921688574571869,
+    "repeat": 0.0019378662109375
+   },
+   "layers": {
+    "1": 612
+   },
+   "doors": 1,
+   "placements": "10304a4280b29712c03052869fe54da0a3d31b88dfba404a46262b00b18156b8",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1725343,
+     "renderTris": 29889,
+     "collisionTris": 612,
+     "shapeBatches": 17,
+     "vertices": 54697,
+     "geometryBytes": 1710850,
+     "uniqueGeometryBytes": 1710850,
+     "textureCount": 28,
+     "fullMipBytes": 117441072,
+     "afterTopMipBytes": 29360688,
+     "signature": "73efef8ee9ebf1bac4bb27f29a3c8778dccd3a4dfdcc07b5d79df2a7848c3d1c"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 347759,
+     "renderTris": 4728,
+     "collisionTris": 0,
+     "shapeBatches": 12,
+     "vertices": 11234,
+     "geometryBytes": 342920,
+     "uniqueGeometryBytes": 342920,
+     "textureCount": 20,
+     "fullMipBytes": 83886480,
+     "afterTopMipBytes": 20971920,
+     "signature": "6d37c71b7df59d3ad6f19d66ed338093198202d94fca25fe324e7a3f834ed88d"
+    }
+   }
+  },
+  "HomeThorn_Canal04": {
+   "atlas": "ce86a4afe2273a071ee70a582e307707f350b8a948ce1a684d23f1cc4e24f879",
+   "files": {
+    "ARGGidHomeThorn_Canal04.nif": "b7c59967663e4a4d447cf420461cb69c3e8782fc879764ef143aecbf3c949719",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal04_lod_0.nif": "4c1d86550498a42a0aa41695bd5b41b31726f66332f6fd5128225c42fc683265",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.765510118994226e-05,
+    "position": 1.8401528364617797e-05,
+    "normal": 0.003921659042191328,
+    "repeat": 0.001932293176651001
+   },
+   "layers": {
+    "1": 612
+   },
+   "doors": 1,
+   "placements": "5d367eb31cebff9872059d0fe8df5dd3cca9088587743e77b48e67cde60b0a5b",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1724057,
+     "renderTris": 29852,
+     "collisionTris": 612,
+     "shapeBatches": 17,
+     "vertices": 54659,
+     "geometryBytes": 1709564,
+     "uniqueGeometryBytes": 1709564,
+     "textureCount": 28,
+     "fullMipBytes": 117441072,
+     "afterTopMipBytes": 29360688,
+     "signature": "9d665901570854e98c5dabd654aa139f5406cbd53201f89f6d38c785b0a3b868"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 346471,
+     "renderTris": 4728,
+     "collisionTris": 0,
+     "shapeBatches": 12,
+     "vertices": 11188,
+     "geometryBytes": 341632,
+     "uniqueGeometryBytes": 341632,
+     "textureCount": 20,
+     "fullMipBytes": 83886480,
+     "afterTopMipBytes": 20971920,
+     "signature": "ade2e5593dd8c7c74430ef28c1c5f93bc9e1e40a6c06c035a56a4a9a88a77f9a"
+    }
+   }
+  },
+  "HomeThorn_Canal05": {
+   "atlas": "480a9333fb9d29cda37d0a9fdda01ea2ac1b47ccf9ab94aeb1ff9925ac6bcc78",
+   "files": {
+    "ARGGidHomeThorn_Canal05.nif": "b834cf1346d6f17d2b86c79a2d2913e4a1a8fb6ef1c3bdf2c1479a023362e55e",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal05_lod_0.nif": "93b2ae436b97744728a4ec4ed2c7bb568ed79e9de55ba5bab0f9a33524d0baf3",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 2.1259373836813564e-05,
+    "position": 2.273368347370189e-05,
+    "normal": 0.0039216460655586705,
+    "repeat": 0.0019446015357971191
+   },
+   "layers": {
+    "1": 3612
+   },
+   "doors": 1,
+   "placements": "26bac21ccbf2297cf4452ffdb7eafe174b1dd3d3356d2be15f7db14a9ae13a97",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 3870479,
+     "renderTris": 75442,
+     "collisionTris": 3612,
+     "shapeBatches": 20,
+     "vertices": 120295,
+     "geometryBytes": 3820912,
+     "uniqueGeometryBytes": 3820912,
+     "textureCount": 30,
+     "fullMipBytes": 150995544,
+     "afterTopMipBytes": 37749336,
+     "signature": "6bd10921f08af4f36370b6f8d385b1bcdb31ce65d2ffba9781dd8e8efdfc088c"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 836449,
+     "renderTris": 11464,
+     "collisionTris": 0,
+     "shapeBatches": 14,
+     "vertices": 27218,
+     "geometryBytes": 830888,
+     "uniqueGeometryBytes": 830888,
+     "textureCount": 24,
+     "fullMipBytes": 125829600,
+     "afterTopMipBytes": 31457760,
+     "signature": "722a48e24353d08d1cc10416162c8ac7f0bf2d284f4f8dde749c123623ed74c8"
+    }
+   }
+  },
+  "HomeThorn_Canal06": {
+   "atlas": "f5d42fb2f57603c64b217b56688b7957d6ba350c644955ad127619f6a1e4d668",
+   "files": {
+    "ARGGidHomeThorn_Canal06.nif": "0ba60b982ffd4b3e6b13c1111fb67e0cba40b2fb271b70ca3801b628fae855b5",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal06_lod_0.nif": "4925c952077e7c897315edcc66825e680fbc73c7fde268987e51fbbb9877c54f",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.765510118994226e-05,
+    "position": 1.8319485389994188e-05,
+    "normal": 0.0039215686274509665,
+    "repeat": 0.001936197280883789
+   },
+   "layers": {
+    "1": 612
+   },
+   "doors": 1,
+   "placements": "638bdff88f5df50b38944e85f5b812d17b7cc6c4ea790d9db67bdb67edf25dc2",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1802413,
+     "renderTris": 31058,
+     "collisionTris": 612,
+     "shapeBatches": 17,
+     "vertices": 57199,
+     "geometryBytes": 1787920,
+     "uniqueGeometryBytes": 1787920,
+     "textureCount": 28,
+     "fullMipBytes": 117441072,
+     "afterTopMipBytes": 29360688,
+     "signature": "6f40cf4d60eef5d923ed1f2e15111adb8f9bed7d54ea75ae4348fcb6140672eb"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 346079,
+     "renderTris": 4728,
+     "collisionTris": 0,
+     "shapeBatches": 12,
+     "vertices": 11174,
+     "geometryBytes": 341240,
+     "uniqueGeometryBytes": 341240,
+     "textureCount": 20,
+     "fullMipBytes": 83886480,
+     "afterTopMipBytes": 20971920,
+     "signature": "f588128be6ce846d4ade6151f51a9db3399608ae1d92c3478f02973626f7f384"
+    }
+   }
+  },
+  "HomeThorn_Canal07": {
+   "atlas": "030cfd1de156b1b92a2cbcf139ec2d85e262c287208504a1320a1ac8b688a4b4",
+   "files": {
+    "ARGGidHomeThorn_Canal07.nif": "fcff2859726f5d269060ae63b376de3d9190776b46c55a9a8ecdc911ae348a9c",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal07_lod_0.nif": "4843be29f380c499438b65ce2077866ca65b08864af0e576e94ee6e208d8b70c",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.765510118994226e-05,
+    "position": 1.815115576808384e-05,
+    "normal": 0.003921597432195445,
+    "repeat": 0.001953125
+   },
+   "layers": {
+    "1": 612
+   },
+   "doors": 1,
+   "placements": "7a7f7d44634c3b1b8615cdfea92967387a91df3543d5be3cbf7067f83c8d00c6",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1754035,
+     "renderTris": 30317,
+     "collisionTris": 612,
+     "shapeBatches": 17,
+     "vertices": 55630,
+     "geometryBytes": 1739542,
+     "uniqueGeometryBytes": 1739542,
+     "textureCount": 28,
+     "fullMipBytes": 117441072,
+     "afterTopMipBytes": 29360688,
+     "signature": "1529f5deb65368ad6892afe00e72416e316572f24c44f76cab73ca981bbc7f3b"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 346863,
+     "renderTris": 4728,
+     "collisionTris": 0,
+     "shapeBatches": 12,
+     "vertices": 11202,
+     "geometryBytes": 342024,
+     "uniqueGeometryBytes": 342024,
+     "textureCount": 20,
+     "fullMipBytes": 83886480,
+     "afterTopMipBytes": 20971920,
+     "signature": "41d7351a9c439655b62c40403a88835df3cb025a67084c073311deec81d5b6a4"
+    }
+   }
+  },
+  "HomeThorn_Canal08": {
+   "atlas": "86471940dc22407385cab74b6e8cf3ebaabe6dfa1d7f1fed2583993ea27b9a76",
+   "files": {
+    "ARGGidHomeThorn_Canal08.nif": "72bed88e309c2688aadbed584a129c9be4492485e70badc6ab700f4ca02df65b",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal08_lod_0.nif": "74f97779b6cffa2431eca3bd199dd1dcb8aba0ab2e78ed0dca7264110734b97c",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.765510118994226e-05,
+    "position": 1.8592063631898786e-05,
+    "normal": 0.00392159656702523,
+    "repeat": 0.0018945932388305664
+   },
+   "layers": {
+    "1": 612
+   },
+   "doors": 1,
+   "placements": "ac70875fe7d9b004f1fbb3342152ad3daf5c9e94dc9cf6446166561f0c1739fa",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1700823,
+     "renderTris": 29545,
+     "collisionTris": 612,
+     "shapeBatches": 17,
+     "vertices": 53895,
+     "geometryBytes": 1686330,
+     "uniqueGeometryBytes": 1686330,
+     "textureCount": 28,
+     "fullMipBytes": 117441072,
+     "afterTopMipBytes": 29360688,
+     "signature": "1c2155b23b4ed3818f61a274962a733c9948438a2b2ea9de29aaf02faa66ca30"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 346947,
+     "renderTris": 4728,
+     "collisionTris": 0,
+     "shapeBatches": 12,
+     "vertices": 11205,
+     "geometryBytes": 342108,
+     "uniqueGeometryBytes": 342108,
+     "textureCount": 20,
+     "fullMipBytes": 83886480,
+     "afterTopMipBytes": 20971920,
+     "signature": "58f1c899b1e3fe0ab69b4fd6266a62c9688adb1720f813a2161d90229c542ae8"
+    }
+   }
+  },
+  "HomeThorn_Canal09": {
+   "atlas": "40dab7b10aa1014332163ef1f0c59a5adfc5574f6534534a5a574b8f728bfd68",
+   "files": {
+    "ARGGidHomeThorn_Canal09.nif": "c458c7b3e4bac6aad70287a55b3b86b5dc13b54e32720ba0c0bf66124bfd7d51",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal09_lod_0.nif": "3aaeb264a1090e6b34d50a7c9f4348ea4f76a8d59bf364cde31821c16e2fab45",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.765510118994226e-05,
+    "position": 1.830706960721251e-05,
+    "normal": 0.0039215686274509665,
+    "repeat": 0.0019497871398925781
+   },
+   "layers": {
+    "1": 612
+   },
+   "doors": 1,
+   "placements": "5bed69018e95846632927fff7a67867b5876acd01966b9224001699b6543cfd2",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1704947,
+     "renderTris": 29579,
+     "collisionTris": 612,
+     "shapeBatches": 17,
+     "vertices": 54035,
+     "geometryBytes": 1690454,
+     "uniqueGeometryBytes": 1690454,
+     "textureCount": 28,
+     "fullMipBytes": 117441072,
+     "afterTopMipBytes": 29360688,
+     "signature": "6f0648e34a4eb8d09d9e8163f116993229c8c502266412702b103a09ff5651c3"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 347115,
+     "renderTris": 4728,
+     "collisionTris": 0,
+     "shapeBatches": 12,
+     "vertices": 11211,
+     "geometryBytes": 342276,
+     "uniqueGeometryBytes": 342276,
+     "textureCount": 20,
+     "fullMipBytes": 83886480,
+     "afterTopMipBytes": 20971920,
+     "signature": "941e5da6632717256ce23e93821da2f746c765c450f62585e56208169bcc7751"
+    }
+   }
+  },
+  "HomeThorn_Canal10": {
+   "atlas": "e6b75212330cd6f2e8865b5d3edd6bd5615e72308a3b778c7fd02a5ffd4c50be",
+   "files": {
+    "ARGGidHomeThorn_Canal10.nif": "8204ea911eae37e9e0bf53ed27cabeda361336a20a2b32156ce87176c4f2a599",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal10_lod_0.nif": "7f281b3c75b06299020b8f2658d46762bce86f68e0a6c8ca519d858f52678e02",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 2.1259373836813564e-05,
+    "position": 2.2451891645419224e-05,
+    "normal": 0.003921595500086126,
+    "repeat": 0.0019197463989257812
+   },
+   "layers": {
+    "1": 3612
+   },
+   "doors": 1,
+   "placements": "7c8a36c953249c6049b9545b813dcce130f67175412ac7e03a96683b222360b1",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 3922985,
+     "renderTris": 76255,
+     "collisionTris": 3612,
+     "shapeBatches": 20,
+     "vertices": 121996,
+     "geometryBytes": 3873418,
+     "uniqueGeometryBytes": 3873418,
+     "textureCount": 30,
+     "fullMipBytes": 150995544,
+     "afterTopMipBytes": 37749336,
+     "signature": "1a654e0f593862bfd31607cf1c4d17caa724e287fff516f1d40450944193f9b6"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 839445,
+     "renderTris": 11464,
+     "collisionTris": 0,
+     "shapeBatches": 14,
+     "vertices": 27325,
+     "geometryBytes": 833884,
+     "uniqueGeometryBytes": 833884,
+     "textureCount": 24,
+     "fullMipBytes": 125829600,
+     "afterTopMipBytes": 31457760,
+     "signature": "fa0f54bd85b9f2e020d21730d509b631f14524520f8ebe7dad3c0447e7ac3ac5"
+    }
+   }
+  },
+  "HomeThorn_Canal11": {
+   "atlas": "3446a5fd7a013262ccbdc6e5d8da83ea8b4b9507c5ada0dda0fcae22a0b3c3c8",
+   "files": {
+    "ARGGidHomeThorn_Canal11.nif": "5a32a3219de23bd128c67e0deddeaa7357e45df55f93407d3945c71392304e08",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal11_lod_0.nif": "b5bd7ae86a04e99a9b21c8d66c175dc726903c11a802af8aa2ca40b4d23c10b6",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.765510118994226e-05,
+    "position": 1.830706960721251e-05,
+    "normal": 0.00392162391247344,
+    "repeat": 0.0019326210021972656
+   },
+   "layers": {
+    "1": 612
+   },
+   "doors": 1,
+   "placements": "c0abf1f1809766da842d9e0dbfa0d9a08d122072c4974c3adcf62be789fb266e",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1742039,
+     "renderTris": 30105,
+     "collisionTris": 612,
+     "shapeBatches": 17,
+     "vertices": 55247,
+     "geometryBytes": 1727546,
+     "uniqueGeometryBytes": 1727546,
+     "textureCount": 28,
+     "fullMipBytes": 117441072,
+     "afterTopMipBytes": 29360688,
+     "signature": "e0e68f1ecc8f3e598aabd45ac9c7a2a7cc565eefee98fa168ec1e43ba296be73"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 345519,
+     "renderTris": 4728,
+     "collisionTris": 0,
+     "shapeBatches": 12,
+     "vertices": 11154,
+     "geometryBytes": 340680,
+     "uniqueGeometryBytes": 340680,
+     "textureCount": 20,
+     "fullMipBytes": 83886480,
+     "afterTopMipBytes": 20971920,
+     "signature": "f85721506ee81e48fa45edddc0e388c89ca76afdd1427adeb2d45cd3635f5a4e"
+    }
+   }
+  },
+  "HomeThorn_Canal12": {
+   "atlas": "0a13515e8f3abed1592bfe08f1c73b81de0423d98d0c83004c56a001b273a27d",
+   "files": {
+    "ARGGidHomeThorn_Canal12.nif": "7564673c2a65810e36472b4c870a81085133a9d833efd2f0ede43d65edc41c0c",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal12_lod_0.nif": "ca53b76bdb1888a124f1049099a66949e0e592cba8602a37aa845242dfeea89d",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 2.1259373836813564e-05,
+    "position": 2.273368347370189e-05,
+    "normal": 0.0039215686274509665,
+    "repeat": 0.0018894374370574951
+   },
+   "layers": {
+    "1": 3612
+   },
+   "doors": 1,
+   "placements": "7f2abc6db283c3d3f66a8fe91ac859b934c44d3ef42d370b33e246b2813c1f0e",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 3922007,
+     "renderTris": 76246,
+     "collisionTris": 3612,
+     "shapeBatches": 20,
+     "vertices": 121963,
+     "geometryBytes": 3872440,
+     "uniqueGeometryBytes": 3872440,
+     "textureCount": 30,
+     "fullMipBytes": 150995544,
+     "afterTopMipBytes": 37749336,
+     "signature": "54ffc2076292f8532945e99d52ac318f76beb02d0bdb0608283dc4e65689ea95"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 839781,
+     "renderTris": 11464,
+     "collisionTris": 0,
+     "shapeBatches": 14,
+     "vertices": 27337,
+     "geometryBytes": 834220,
+     "uniqueGeometryBytes": 834220,
+     "textureCount": 24,
+     "fullMipBytes": 125829600,
+     "afterTopMipBytes": 31457760,
+     "signature": "7d3129d1ba38ca28ff4640322610d07c7be5fcfe6aaded50f0c801c4ed7e1c9d"
+    }
+   }
+  },
+  "HomeThorn_Canal13": {
+   "atlas": "82aa90e5d5bda1b66784f4e82019f33371debae85dc734f82ccaa98cac5a01cf",
+   "files": {
+    "ARGGidHomeThorn_Canal13.nif": "a647c7fbf6100612fb644aaa618bb396dd997ccfe6ea5bff9e7defb7317ec6a1",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal13_lod_0.nif": "59540dced64efa8231c596cc1675ddae24f33343a5d64164829e0d002416d3a3",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.765510118994226e-05,
+    "position": 1.849857782485087e-05,
+    "normal": 0.003921594541724083,
+    "repeat": 0.001918792724609375
+   },
+   "layers": {
+    "1": 612
+   },
+   "doors": 1,
+   "placements": "9e422310c4e354644011bbf7aa840e4ab41bcf1ffc14e04c363d026425ff0651",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1731887,
+     "renderTris": 29883,
+     "collisionTris": 612,
+     "shapeBatches": 17,
+     "vertices": 54932,
+     "geometryBytes": 1717394,
+     "uniqueGeometryBytes": 1717394,
+     "textureCount": 28,
+     "fullMipBytes": 117441072,
+     "afterTopMipBytes": 29360688,
+     "signature": "7f1f10d7cf98f52e98ba9e810fa17b83503a6173fa780042a8e97b98fbf403ec"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 347423,
+     "renderTris": 4728,
+     "collisionTris": 0,
+     "shapeBatches": 12,
+     "vertices": 11222,
+     "geometryBytes": 342584,
+     "uniqueGeometryBytes": 342584,
+     "textureCount": 20,
+     "fullMipBytes": 83886480,
+     "afterTopMipBytes": 20971920,
+     "signature": "810d7bdfd0bea1fdde4d6d27b178e2e5de92f458e2adc33d8cc076ab5a0044e0"
+    }
+   }
+  },
+  "HomeThorn_Canal14": {
+   "atlas": "685b9859ec21cf5d11452f22d2f48d60ecc0d90e7666372f3ec46a7d46a0341f",
+   "files": {
+    "ARGGidHomeThorn_Canal14.nif": "fd473fb6a9c6f20e90a61dd69fab18cfca58aafb281c5d6a18e3f04b4f75b6f4",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal14_lod_0.nif": "c497cc52dadf8a5a58568b0ec324edb2151e0539548d93e6f9c097f7961474a8",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.765510118994226e-05,
+    "position": 1.8126085098980152e-05,
+    "normal": 0.003921679000793765,
+    "repeat": 0.0019254684448242188
+   },
+   "layers": {
+    "1": 612
+   },
+   "doors": 1,
+   "placements": "50e2949f71c001f1048b75a1e25d3f8889bb25502d5ffc866720921a7f32299e",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1722657,
+     "renderTris": 29852,
+     "collisionTris": 612,
+     "shapeBatches": 17,
+     "vertices": 54609,
+     "geometryBytes": 1708164,
+     "uniqueGeometryBytes": 1708164,
+     "textureCount": 28,
+     "fullMipBytes": 117441072,
+     "afterTopMipBytes": 29360688,
+     "signature": "e640900610d476678257d1e663e828d92b9ecd4006dc06ca578cd112cc19574d"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 348879,
+     "renderTris": 4728,
+     "collisionTris": 0,
+     "shapeBatches": 12,
+     "vertices": 11274,
+     "geometryBytes": 344040,
+     "uniqueGeometryBytes": 344040,
+     "textureCount": 20,
+     "fullMipBytes": 83886480,
+     "afterTopMipBytes": 20971920,
+     "signature": "177f215e84602e119372e7b156722e3181600908ec2c0cc77284df2c43ced61d"
+    }
+   }
+  },
+  "HomeThorn_Canal15": {
+   "atlas": "7473c58f9b4ab17a38adccad54001f4199e3ca038bb1a5c5a7fbbb335174c1fb",
+   "files": {
+    "ARGGidHomeThorn_Canal15.nif": "3bf9c3e50aa236d90e6552d013490d4c618436646e95730bf14fdfb4e4d3d2e6",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal15_lod_0.nif": "b794fec3822bc8ce7dae868ac5475820db4b3b8b687e85b7c1aca4ba383d16ea",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.765510118994226e-05,
+    "position": 1.849857782485087e-05,
+    "normal": 0.0039215686274509665,
+    "repeat": 0.0019458532333374023
+   },
+   "layers": {
+    "1": 612
+   },
+   "doors": 1,
+   "placements": "e03bce27ee4e99f9f15d33b5e71c7a9869ccaf37d7b7af6e5b8fe26f86973dc4",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1744737,
+     "renderTris": 30144,
+     "collisionTris": 612,
+     "shapeBatches": 17,
+     "vertices": 55335,
+     "geometryBytes": 1730244,
+     "uniqueGeometryBytes": 1730244,
+     "textureCount": 28,
+     "fullMipBytes": 117441072,
+     "afterTopMipBytes": 29360688,
+     "signature": "fccf99ea627b7f2393daab222290dc60f2c81917d67ad409bd40643e64e914fa"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 348767,
+     "renderTris": 4728,
+     "collisionTris": 0,
+     "shapeBatches": 12,
+     "vertices": 11270,
+     "geometryBytes": 343928,
+     "uniqueGeometryBytes": 343928,
+     "textureCount": 20,
+     "fullMipBytes": 83886480,
+     "afterTopMipBytes": 20971920,
+     "signature": "0204b6e0998bdea78724b24da3507168ee6a609ed451da3c248a35bf8039b524"
+    }
+   }
+  },
+  "HomeThorn_Canal16": {
+   "atlas": "8d0f37b798f91a1ab05115b6e9dd91d209d7e2b36f9c3c9d16473afed99e19be",
+   "files": {
+    "ARGGidHomeThorn_Canal16.nif": "42c61253813aa6554cf8d3979eb396e61acc881b42a388cd9c2181be6a5aa559",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal16_lod_0.nif": "ef9db992505065e18b8dc7a44cd52e358e8fa720d984e6492f6696adc0baadd8",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.765510118994226e-05,
+    "position": 1.849857782485087e-05,
+    "normal": 0.003921677253799216,
+    "repeat": 0.0019512176513671875
+   },
+   "layers": {
+    "1": 612
+   },
+   "doors": 1,
+   "placements": "e2c376eb5403529b3e5a8fd7b93e9a0ea829819774541c68dc142f710575e3a3",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1787409,
+     "renderTris": 30760,
+     "collisionTris": 612,
+     "shapeBatches": 17,
+     "vertices": 56727,
+     "geometryBytes": 1772916,
+     "uniqueGeometryBytes": 1772916,
+     "textureCount": 28,
+     "fullMipBytes": 117441072,
+     "afterTopMipBytes": 29360688,
+     "signature": "8f59a176102314a523c757564eb676810adf33011059ce4fd5e267f25b37cccd"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 347647,
+     "renderTris": 4728,
+     "collisionTris": 0,
+     "shapeBatches": 12,
+     "vertices": 11230,
+     "geometryBytes": 342808,
+     "uniqueGeometryBytes": 342808,
+     "textureCount": 20,
+     "fullMipBytes": 83886480,
+     "afterTopMipBytes": 20971920,
+     "signature": "a41c15fbc389fb563cd9b7d8e5a42b2078b63c82990dbc39a6dacc55ac7db62d"
+    }
+   }
+  },
+  "HomeThorn_Canal17": {
+   "atlas": "4856498522a5b275e3bbe48b29548bcc486745815674ea647e425102cffd3bb6",
+   "files": {
+    "ARGGidHomeThorn_Canal17.nif": "67a88f3648d39892d49fb3f8c61926cf59dc1957c574ad0f9c9d6288991ecc45",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal17_lod_0.nif": "c9789ea9ce27e442639b0f19c14019bef3ae64008a4d1179eaaaa1e6c4c9faea",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.765510118994226e-05,
+    "position": 1.830706960721251e-05,
+    "normal": 0.003921669578986986,
+    "repeat": 0.0019001960754394531
+   },
+   "layers": {
+    "1": 612
+   },
+   "doors": 1,
+   "placements": "9bf871136be22b517c834296070b4671f5c9415abb3cc5826c3e8ae6efcd8f05",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1765919,
+     "renderTris": 30459,
+     "collisionTris": 612,
+     "shapeBatches": 17,
+     "vertices": 56024,
+     "geometryBytes": 1751426,
+     "uniqueGeometryBytes": 1751426,
+     "textureCount": 28,
+     "fullMipBytes": 117441072,
+     "afterTopMipBytes": 29360688,
+     "signature": "b8470ba6390debe17c5354570bfe1dd5df6a6da66c0bfc1a8291a8c288167544"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 349103,
+     "renderTris": 4728,
+     "collisionTris": 0,
+     "shapeBatches": 12,
+     "vertices": 11282,
+     "geometryBytes": 344264,
+     "uniqueGeometryBytes": 344264,
+     "textureCount": 20,
+     "fullMipBytes": 83886480,
+     "afterTopMipBytes": 20971920,
+     "signature": "a6501a62e991f9c3e7486eb8210648d6f61cf313ac639792d2dc3f8200c15593"
+    }
+   }
+  },
+  "HomeThorn_Canal18": {
+   "atlas": "cc63701e318692675ed197f3232f15a5f3e62fc7a69e5f9ae67af3ab13bb4da8",
+   "files": {
+    "ARGGidHomeThorn_Canal18.nif": "7a51cd32801b1e89f06e3d5974acf33190b87fc631ae806c8da76d3ee076472c",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal18_lod_0.nif": "43f8c8a090e61524852e981227cb27ee6be29217b8971615c4af0e774c74ab30",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.765510118994226e-05,
+    "position": 1.849857782485087e-05,
+    "normal": 0.0039216415733112076,
+    "repeat": 0.0019502639770507812
+   },
+   "layers": {
+    "1": 612
+   },
+   "doors": 1,
+   "placements": "131736c528c85cce050034d3838179e8614b8f6ced468bb20dde1da99601000d",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1678651,
+     "renderTris": 29149,
+     "collisionTris": 612,
+     "shapeBatches": 17,
+     "vertices": 53188,
+     "geometryBytes": 1664158,
+     "uniqueGeometryBytes": 1664158,
+     "textureCount": 28,
+     "fullMipBytes": 117441072,
+     "afterTopMipBytes": 29360688,
+     "signature": "9a1f0608381528360b7ccbe6256eaa0ce150461c64872eba9182704abb1c2245"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 346107,
+     "renderTris": 4728,
+     "collisionTris": 0,
+     "shapeBatches": 12,
+     "vertices": 11175,
+     "geometryBytes": 341268,
+     "uniqueGeometryBytes": 341268,
+     "textureCount": 20,
+     "fullMipBytes": 83886480,
+     "afterTopMipBytes": 20971920,
+     "signature": "381537c53d7e1245dc8fc272e97b57489816362f522c916399e80b9cb26ff4be"
+    }
+   }
+  },
+  "HomeThorn_Canal19": {
+   "atlas": "6660ed34fb0027f8ebf118e0d372c5a013eec555e2d2ef3a37800b3d2e84a1e0",
+   "files": {
+    "ARGGidHomeThorn_Canal19.nif": "cd3d61edea915dd296f5866836637dbd99a69920418260d2fce1176efe9f7f69",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal19_lod_0.nif": "fb80df136873dd17d19ac1c4b9c78eae65e77734a2c9b69692999a45c6a33fa1",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 2.1259373836813564e-05,
+    "position": 2.2104886982916372e-05,
+    "normal": 0.0039216396774860995,
+    "repeat": 0.0019407272338867188
+   },
+   "layers": {
+    "1": 3612
+   },
+   "doors": 1,
+   "placements": "38777186a8fa645635a6849a054aa18ca638e92e9b69c6327ca1dd2ac528a849",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 4960223,
+     "renderTris": 93672,
+     "collisionTris": 3612,
+     "shapeBatches": 17,
+     "vertices": 155347,
+     "geometryBytes": 4911748,
+     "uniqueGeometryBytes": 4911748,
+     "textureCount": 22,
+     "fullMipBytes": 117440952,
+     "afterTopMipBytes": 29360568,
+     "signature": "470ab1f25806b664000764a5bd6bb30917bddc627518e55d928768815aa2c8a1"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 971224,
+     "renderTris": 13416,
+     "collisionTris": 0,
+     "shapeBatches": 13,
+     "vertices": 31626,
+     "geometryBytes": 966024,
+     "uniqueGeometryBytes": 966024,
+     "textureCount": 22,
+     "fullMipBytes": 117440952,
+     "afterTopMipBytes": 29360568,
+     "signature": "8dbcd835034f199bef7209fc5b07f65a33e85814d723ac3a284b934f4715f58d"
+    }
+   }
+  },
+  "HomeThorn_Canal20": {
+   "atlas": "17f5d91522e4e3d90da85392aba2370bc5aae548d6bf4810da5c9c80dc717542",
+   "files": {
+    "ARGGidHomeThorn_Canal20.nif": "9d5905251727dd5b8ae2cd6d5296fe5dd2a11f5ea25a003742667dba157e9d50",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal20_lod_0.nif": "2c33019a4599983d0a91954c222919a3a107b63a8911912fd529879a4ef4eb8c",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.765510118994226e-05,
+    "position": 1.8126085098980152e-05,
+    "normal": 0.003921572721259495,
+    "repeat": 0.0019497424364089966
+   },
+   "layers": {
+    "1": 612
+   },
+   "doors": 1,
+   "placements": "1361b83cdeb618078dc2ed502521e7f89c1739524155141120ee986cdfca3f2d",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1752007,
+     "renderTris": 30301,
+     "collisionTris": 612,
+     "shapeBatches": 17,
+     "vertices": 55561,
+     "geometryBytes": 1737514,
+     "uniqueGeometryBytes": 1737514,
+     "textureCount": 28,
+     "fullMipBytes": 117441072,
+     "afterTopMipBytes": 29360688,
+     "signature": "21e5888bec3bfcc27c7b3de64cae5a472d9c964f3bd82a58e87b69663bbbcac5"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 347451,
+     "renderTris": 4728,
+     "collisionTris": 0,
+     "shapeBatches": 12,
+     "vertices": 11223,
+     "geometryBytes": 342612,
+     "uniqueGeometryBytes": 342612,
+     "textureCount": 20,
+     "fullMipBytes": 83886480,
+     "afterTopMipBytes": 20971920,
+     "signature": "9baa64711183dde022aa097defbc60046a91130d475384d9eae75352ea018073"
+    }
+   }
+  },
+  "HomeThorn_Canal21": {
+   "atlas": "0a2ac725ae7ee922d72deade7cbf67bafcf37fc9068defd2a03c0867631b1f92",
+   "files": {
+    "ARGGidHomeThorn_Canal21.nif": "27050c170783d95e855331eb3cb475abf1fb2f52da33b3299a7213c18986e59a",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal21_lod_0.nif": "be5c095e84ced1d4c1c3a46b5b5c57b65482a6fe56f9116c08530907b47301bb",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.765510118994226e-05,
+    "position": 1.8319485389994188e-05,
+    "normal": 0.003921579757319411,
+    "repeat": 0.0019445419311523438
+   },
+   "layers": {
+    "1": 612
+   },
+   "doors": 1,
+   "placements": "8a6d5f5bac2e9386f4739a09505ffeb3065445d63a040f4914544e6af1721b04",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1714987,
+     "renderTris": 29703,
+     "collisionTris": 612,
+     "shapeBatches": 17,
+     "vertices": 54367,
+     "geometryBytes": 1700494,
+     "uniqueGeometryBytes": 1700494,
+     "textureCount": 28,
+     "fullMipBytes": 117441072,
+     "afterTopMipBytes": 29360688,
+     "signature": "b8c06e651c1877b3809abd551c6505ded1d81cf0f3cfd7b16304012624a2a529"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 346639,
+     "renderTris": 4728,
+     "collisionTris": 0,
+     "shapeBatches": 12,
+     "vertices": 11194,
+     "geometryBytes": 341800,
+     "uniqueGeometryBytes": 341800,
+     "textureCount": 20,
+     "fullMipBytes": 83886480,
+     "afterTopMipBytes": 20971920,
+     "signature": "399ed15ad002911b8b7675a4b6314cd35e76b72ef3d9d01e5745bb4b93652d5a"
+    }
+   }
+  },
+  "HomeThorn_Canal22": {
+   "atlas": "dae595c022ca6dd9354866cd31ec5c3e46f58e51ccbd23ee4c8e37ab66054db1",
+   "files": {
+    "ARGGidHomeThorn_Canal22.nif": "457c10c7386c12334cdcf7dce1aba288ae1af44e7195f4fa9238b4bcbd151200",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal22_lod_0.nif": "61889d63fcddd2011528dbc362e6ede0bf3b39184fb8ab68a2b261b414f7a63e",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.765510118994226e-05,
+    "position": 1.7911567660325e-05,
+    "normal": 0.00392161865482038,
+    "repeat": 0.0019229352474212646
+   },
+   "layers": {
+    "1": 612
+   },
+   "doors": 1,
+   "placements": "461814ef08dd91319a393a0eb3dd47bebad13d16eca01e7b2f5445720420beec",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1689337,
+     "renderTris": 29404,
+     "collisionTris": 612,
+     "shapeBatches": 17,
+     "vertices": 53515,
+     "geometryBytes": 1674844,
+     "uniqueGeometryBytes": 1674844,
+     "textureCount": 28,
+     "fullMipBytes": 117441072,
+     "afterTopMipBytes": 29360688,
+     "signature": "df20be4234d10d59122250a398bc75e03f1e176937e310807e5c7154e5c5d96e"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 346527,
+     "renderTris": 4728,
+     "collisionTris": 0,
+     "shapeBatches": 12,
+     "vertices": 11190,
+     "geometryBytes": 341688,
+     "uniqueGeometryBytes": 341688,
+     "textureCount": 20,
+     "fullMipBytes": 83886480,
+     "afterTopMipBytes": 20971920,
+     "signature": "894dc162d8270b47447a2578986e8e18c5c830642df5bd67c9181a2abec9546b"
+    }
+   }
+  },
+  "HomeThorn_Canal23": {
+   "atlas": "15f3dd454115954f4f1cc7b7484b35ca9ef0ae0bc6430c6d5165e82ec6cb6ea5",
+   "files": {
+    "ARGGidHomeThorn_Canal23.nif": "e2b4e93fdf66d27115abbac814fe6597fd4728a59b1881b4981e9822af1a2b3f",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal23_lod_0.nif": "b516b276b08987aad73846008c0419b7df6b0ec6e3ec4a7b531d2c4afd92cfb6",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.765510118994226e-05,
+    "position": 1.8319485389994188e-05,
+    "normal": 0.0039215686274509665,
+    "repeat": 0.0019457340240478516
+   },
+   "layers": {
+    "1": 612
+   },
+   "doors": 1,
+   "placements": "0e797805eaf35d86d6502e9a973777002bdcbc056f2d487290a43ee52c1f3c60",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1825355,
+     "renderTris": 31377,
+     "collisionTris": 612,
+     "shapeBatches": 17,
+     "vertices": 57950,
+     "geometryBytes": 1810862,
+     "uniqueGeometryBytes": 1810862,
+     "textureCount": 28,
+     "fullMipBytes": 117441072,
+     "afterTopMipBytes": 29360688,
+     "signature": "76a5a72596d83bc03de105395b11c762e109bab3631fa33b54f74b287b59f56f"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 346415,
+     "renderTris": 4728,
+     "collisionTris": 0,
+     "shapeBatches": 12,
+     "vertices": 11186,
+     "geometryBytes": 341576,
+     "uniqueGeometryBytes": 341576,
+     "textureCount": 20,
+     "fullMipBytes": 83886480,
+     "afterTopMipBytes": 20971920,
+     "signature": "b8d6fbdc71f81f6e23f55ac470d56802c1702f4c80a2ff7e5da1bcdd12d55f69"
+    }
+   }
+  },
+  "HomeThorn_Canal24": {
+   "atlas": "8117c39c5427c7ae79c75935d3edc7a2b864fdc068ff08601ed01a88e2f750fd",
+   "files": {
+    "ARGGidHomeThorn_Canal24.nif": "78dc1708ee4e84f273d09c4d91fbdd251c1fff2063d5ef8b3d5ca6943108ff1c",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal24_lod_0.nif": "2edff78311a07b96cf28284910287bc160da4e3ba87716a8397bbcdf104b27a3",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.765510118994226e-05,
+    "position": 1.849857782485087e-05,
+    "normal": 0.003921588043024505,
+    "repeat": 0.0019351840019226074
+   },
+   "layers": {
+    "1": 612
+   },
+   "doors": 1,
+   "placements": "2d8cb5989345e864233193999c2ae72275b12ec6b8fa9e69404bc5b8aca86f1c",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1701103,
+     "renderTris": 29587,
+     "collisionTris": 612,
+     "shapeBatches": 17,
+     "vertices": 53896,
+     "geometryBytes": 1686610,
+     "uniqueGeometryBytes": 1686610,
+     "textureCount": 28,
+     "fullMipBytes": 117441072,
+     "afterTopMipBytes": 29360688,
+     "signature": "a193e91ebfc9fede04388e8bace57a1a62d51d90db5cb4bc29b1039ef13baf77"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 348095,
+     "renderTris": 4728,
+     "collisionTris": 0,
+     "shapeBatches": 12,
+     "vertices": 11246,
+     "geometryBytes": 343256,
+     "uniqueGeometryBytes": 343256,
+     "textureCount": 20,
+     "fullMipBytes": 83886480,
+     "afterTopMipBytes": 20971920,
+     "signature": "20d416fb502be89258a163c41f39af35839218c3906a29f216fa10fbdbebf26e"
+    }
+   }
+  },
+  "HomeThorn_Canal25": {
+   "atlas": "f8d390300095bdd5ab91e7b35c1805a6b53bc0bf0fbdd2d4441e3f5b9cb0e5d5",
+   "files": {
+    "ARGGidHomeThorn_Canal25.nif": "c816208433ab5f47a4429a691c653a537687ea6219e6ff5b80a1924446828abb",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal25_lod_0.nif": "fe0b675e90b2094755c50e5f10a1440e1b7f3d7f6431485994ca1d6c3d1fa59e",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.765510118994226e-05,
+    "position": 1.8126085098980152e-05,
+    "normal": 0.0039215803189395215,
+    "repeat": 0.0019447803497314453
+   },
+   "layers": {
+    "1": 612
+   },
+   "doors": 1,
+   "placements": "2704455198f8c8bd0ab2b6dc0fd2bf89c80cecc166fc9ad0a12b2ee4d45d53ff",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 2475354,
+     "renderTris": 42014,
+     "collisionTris": 612,
+     "shapeBatches": 15,
+     "vertices": 78911,
+     "geometryBytes": 2461592,
+     "uniqueGeometryBytes": 2461592,
+     "textureCount": 22,
+     "fullMipBytes": 117440952,
+     "afterTopMipBytes": 29360568,
+     "signature": "74319498c564fbfe7a39204beddbdad904357c3c96301e497d30322cd25f7d3e"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 426072,
+     "renderTris": 5848,
+     "collisionTris": 0,
+     "shapeBatches": 13,
+     "vertices": 13778,
+     "geometryBytes": 420872,
+     "uniqueGeometryBytes": 420872,
+     "textureCount": 22,
+     "fullMipBytes": 117440952,
+     "afterTopMipBytes": 29360568,
+     "signature": "5faf941be257df6c1396ca13cc231782c1242c26ecde2e107fc5d52eff30dfc9"
+    }
+   }
+  },
+  "HomeThorn_Canal26": {
+   "atlas": "72d0c1f119c6089f983af9706ee20dd29cf1ae1646ec95d86d5f4d994cea391f",
+   "files": {
+    "ARGGidHomeThorn_Canal26.nif": "fe6210315c8c4cf1c2e28a26d6f8d7c18b1f01d4b9573e1e3719a99da6cea475",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal26_lod_0.nif": "1941f2fc00d072376a353c3eb61eca74da3c26b884d7f98b020ae611d347b048",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.765510118994226e-05,
+    "position": 1.849857782485087e-05,
+    "normal": 0.003921576014570097,
+    "repeat": 0.0019435882568359375
+   },
+   "layers": {
+    "1": 612
+   },
+   "doors": 1,
+   "placements": "608bf32e3f5f57983b624f1680fdd77132439bcb4ef48600be8b1bd4245fb786",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1722737,
+     "renderTris": 29842,
+     "collisionTris": 612,
+     "shapeBatches": 17,
+     "vertices": 54614,
+     "geometryBytes": 1708244,
+     "uniqueGeometryBytes": 1708244,
+     "textureCount": 28,
+     "fullMipBytes": 117441072,
+     "afterTopMipBytes": 29360688,
+     "signature": "095b2daf7d989f95d26f4ece27e52967e4e21a2d3ef82fd6e2cfbc4e04b32f78"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 346303,
+     "renderTris": 4728,
+     "collisionTris": 0,
+     "shapeBatches": 12,
+     "vertices": 11182,
+     "geometryBytes": 341464,
+     "uniqueGeometryBytes": 341464,
+     "textureCount": 20,
+     "fullMipBytes": 83886480,
+     "afterTopMipBytes": 20971920,
+     "signature": "43a758b91d0020785997698999844350aa4ee2bbb2a24be1c169d66e7c009380"
+    }
+   }
+  },
+  "HomeThorn_Canal27": {
+   "atlas": "86152a4830175129c519e9d67911ac7c0ecbffff6cbb00b6c77d1c14824dc80c",
+   "files": {
+    "ARGGidHomeThorn_Canal27.nif": "f86e0251275351b5bc08b7a758b49f642c0b9a8e4d8a247163c7d5b7acb3c396",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal27_lod_0.nif": "e09ff0e8ba2ee7d966c83cd8ae23d746fcd302ea3ef7b385235b602c51f72ff6",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 2.1259373836813564e-05,
+    "position": 2.1835809978209135e-05,
+    "normal": 0.003921614243622196,
+    "repeat": 0.00194549560546875
+   },
+   "layers": {
+    "1": 3612
+   },
+   "doors": 1,
+   "placements": "eeca3698df0a52e00ad7bfe0bebefe7435279b3df6a13e7744b88836ffcd21d8",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 3968501,
+     "renderTris": 76911,
+     "collisionTris": 3612,
+     "shapeBatches": 20,
+     "vertices": 123481,
+     "geometryBytes": 3918934,
+     "uniqueGeometryBytes": 3918934,
+     "textureCount": 30,
+     "fullMipBytes": 150995544,
+     "afterTopMipBytes": 37749336,
+     "signature": "5c65887a881e3eba1f9d8782d252c9646a9d514cfaaf231229ee1153ca9d7be0"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 836113,
+     "renderTris": 11464,
+     "collisionTris": 0,
+     "shapeBatches": 14,
+     "vertices": 27206,
+     "geometryBytes": 830552,
+     "uniqueGeometryBytes": 830552,
+     "textureCount": 24,
+     "fullMipBytes": 125829600,
+     "afterTopMipBytes": 31457760,
+     "signature": "16200bf98f5c6903a2fc9e64e94a229ca08d991de25f87e518d2925f45456b9e"
+    }
+   }
+  },
+  "HomeThorn_Canal28": {
+   "atlas": "88e79ee52f96a123ca54b0718e357b973a42db6c6743a837a736b7e76844d5df",
+   "files": {
+    "ARGGidHomeThorn_Canal28.nif": "cbb4ddc02ecc3cea350a40f87a7d3f03b680c225cb021d608e0ab2449df77355",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Canal28_lod_0.nif": "1fcb414623e6f7560ca2479ed5c344ae4ea0bebf4238c3a263fabcae6ada8a5c",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.765510118994226e-05,
+    "position": 1.8319485389994188e-05,
+    "normal": 0.0039215686274509665,
+    "repeat": 0.0018596649169921875
+   },
+   "layers": {
+    "1": 612
+   },
+   "doors": 1,
+   "placements": "d58565e655960655408ded55685758d09c393d06abca7965acc4e74a8cfe915c",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1691541,
+     "renderTris": 29412,
+     "collisionTris": 612,
+     "shapeBatches": 17,
+     "vertices": 53592,
+     "geometryBytes": 1677048,
+     "uniqueGeometryBytes": 1677048,
+     "textureCount": 28,
+     "fullMipBytes": 117441072,
+     "afterTopMipBytes": 29360688,
+     "signature": "8db20b8b0853bfe2317186ba690e8c6a94f59c929243eb200c6ed8763d218536"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 345071,
+     "renderTris": 4728,
+     "collisionTris": 0,
+     "shapeBatches": 12,
+     "vertices": 11138,
+     "geometryBytes": 340232,
+     "uniqueGeometryBytes": 340232,
+     "textureCount": 20,
+     "fullMipBytes": 83886480,
+     "afterTopMipBytes": 20971920,
+     "signature": "4d2115601791b74f47ad8dcc137ee4b6414bf960ccc641e8b94c937d09b44096"
+    }
+   }
+  },
+  "HomeThorn_Cardruhn": {
+   "atlas": "67e7fd11a1b307147650d5cfe9ec87fc88bd8b7cbfb7638b017ba90bf3d0b62f",
+   "files": {
+    "ARGGidHomeThorn_Cardruhn.nif": "af7c18b8d48173c4e595a8c467f7263b58302f10f29f1f1a3634ed8b451e9672",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Cardruhn_lod_0.nif": "1960306f2aed21b06bf5f0ffa745e3706e9d5931954416fe8fa8170f2800d04b",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 2.3159714922314057e-05,
+    "position": 2.5890106125828223e-05,
+    "normal": 0.003921624739144647,
+    "repeat": 0.0019454360008239746
+   },
+   "layers": {
+    "1": 3900
+   },
+   "doors": 1,
+   "placements": "d1aca75094db689bd9ebb66ecaff5e162630541d5ef3e2909a8db6d3b7802365",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 6334781,
+     "renderTris": 117570,
+     "collisionTris": 3900,
+     "shapeBatches": 18,
+     "vertices": 199188,
+     "geometryBytes": 6282684,
+     "uniqueGeometryBytes": 6282684,
+     "textureCount": 24,
+     "fullMipBytes": 125829600,
+     "afterTopMipBytes": 31457760,
+     "signature": "fb8e3f90d87d60e6c95732278ab545b755a3d1fb4f85fb356c7f1b937030673a"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1173598,
+     "renderTris": 16220,
+     "collisionTris": 0,
+     "shapeBatches": 14,
+     "vertices": 38240,
+     "geometryBytes": 1168040,
+     "uniqueGeometryBytes": 1168040,
+     "textureCount": 24,
+     "fullMipBytes": 125829600,
+     "afterTopMipBytes": 31457760,
+     "signature": "080d9a8f5b056755a2991189db5922d3204d23a01ac9c7d804729a97460ccf45"
+    }
+   }
+  },
+  "HomeThorn_ConclaveOne": {
+   "atlas": "8dac4e325a829ffbc70f974fc1b129617f0cd11c9607ffc7bebccf91c7f11d94",
+   "files": {
+    "ARGGidHomeThorn_ConclaveOne.nif": "c4ad666caf1ae29df1c82ebcfb7baa0165b237337411931896dff5f08f84fa4c",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_ConclaveOne_lod_0.nif": "6fb2d244ea583da7fd18ea86c4f5dae52840b2092fb4cbc7827cb6f0250031b4",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 2.1259373836813564e-05,
+    "position": 2.2588194431928655e-05,
+    "normal": 0.003921606044923295,
+    "repeat": 0.0019521713256835938
+   },
+   "layers": {
+    "1": 3660
+   },
+   "doors": 1,
+   "placements": "88036c7602fd9b9a806380bbe9912bdb2e98ab27308f2326e2da54eedda0d945",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 5275951,
+     "renderTris": 100125,
+     "collisionTris": 3660,
+     "shapeBatches": 18,
+     "vertices": 165208,
+     "geometryBytes": 5226574,
+     "uniqueGeometryBytes": 5226574,
+     "textureCount": 24,
+     "fullMipBytes": 125829600,
+     "afterTopMipBytes": 31457760,
+     "signature": "27f4a10cb757bfa767fbc8837094ca6959a989884fb46c68bad418b32d2b61a1"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1007238,
+     "renderTris": 13992,
+     "collisionTris": 0,
+     "shapeBatches": 14,
+     "vertices": 32776,
+     "geometryBytes": 1001680,
+     "uniqueGeometryBytes": 1001680,
+     "textureCount": 24,
+     "fullMipBytes": 125829600,
+     "afterTopMipBytes": 31457760,
+     "signature": "6a3286f5ef72bf1dcea3e40bc817d7480043e47309a310bc4e8cbe9dd074688c"
+    }
+   }
+  },
+  "HomeThorn_DockTavern": {
+   "atlas": "7e77d18206af311e49da67960e2dc16705f0f423025ed2b3239027f4d0577ea5",
+   "files": {
+    "ARGGidHomeThorn_DockTavern.nif": "5931e50915d31e5dc47ef4d8abc6dd7a23100f51ff814c093d68febaf8746cbc",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_DockTavern_lod_0.nif": "3012e30707af590aba124bfb0716715caace74df0dd4e09c88302df296212f64",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 2.3159714922314057e-05,
+    "position": 2.5890106125828223e-05,
+    "normal": 0.0039216162299754165,
+    "repeat": 0.0019432604312896729
+   },
+   "layers": {
+    "1": 3912
+   },
+   "doors": 1,
+   "placements": "1b76051926c586029b47b6ee30c200311ec52ffae12f8e092b104c7aed842cd7",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 5050776,
+     "renderTris": 95738,
+     "collisionTris": 3912,
+     "shapeBatches": 23,
+     "vertices": 157939,
+     "geometryBytes": 4996720,
+     "uniqueGeometryBytes": 4996720,
+     "textureCount": 34,
+     "fullMipBytes": 192938664,
+     "afterTopMipBytes": 48235176,
+     "signature": "9d8493f2fbdfc35ef5d9b8bef2f90ec2a04cfd56713a5b3a0dbf1c3bdcb7b2e3"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1029318,
+     "renderTris": 14060,
+     "collisionTris": 0,
+     "shapeBatches": 17,
+     "vertices": 33511,
+     "geometryBytes": 1022668,
+     "uniqueGeometryBytes": 1022668,
+     "textureCount": 30,
+     "fullMipBytes": 176161368,
+     "afterTopMipBytes": 44040792,
+     "signature": "de2d79f3aba1c6e4513d081c540f7440be95e189e16f4b800dcffc07f7ccdce1"
+    }
+   }
+  },
+  "HomeThorn_GuildGranary": {
+   "atlas": "eb0179f2692a788a4a84f537e1eaa90d3faa2ebc3b8d11b4ede294377e9835d3",
+   "files": {
+    "ARGGidHomeThorn_GuildGranary.nif": "c4bbd340bdc8d1e414136ac23663c64ba1e61cd98969144e6c4aa0ae541f48f4",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_GuildGranary_lod_0.nif": "7e355d0e961ad3c966dccad9ea11874f6395b20f0552f3f4ef909f0ba380ccba",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 2.1259373836813564e-05,
+    "position": 2.288818359375e-05,
+    "normal": 0.003921727547728682,
+    "repeat": 0.00194549560546875
+   },
+   "layers": {
+    "1": 3612
+   },
+   "doors": 1,
+   "placements": "28c8ac1a6a886f4f8c4ee202030384d0375ee49dad4c44ffae3794199330ee26",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 5008947,
+     "renderTris": 94270,
+     "collisionTris": 3612,
+     "shapeBatches": 17,
+     "vertices": 156959,
+     "geometryBytes": 4960472,
+     "uniqueGeometryBytes": 4960472,
+     "textureCount": 22,
+     "fullMipBytes": 117440952,
+     "afterTopMipBytes": 29360568,
+     "signature": "d52f64a8883c521a8384d420fb6ae4c5268bc8fcdd64754d5825b8e6983aa6cc"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 973240,
+     "renderTris": 13416,
+     "collisionTris": 0,
+     "shapeBatches": 13,
+     "vertices": 31698,
+     "geometryBytes": 968040,
+     "uniqueGeometryBytes": 968040,
+     "textureCount": 22,
+     "fullMipBytes": 117440952,
+     "afterTopMipBytes": 29360568,
+     "signature": "64b34163443aa53bf864069d1510cc070bf6b271ce8af402a672b0cb271884ee"
+    }
+   }
+  },
+  "HomeThorn_HideStore": {
+   "atlas": "2ba38b3fa49cf881c443a7716a4f6ca65d602ecf86264ccdd89cd626116b672f",
+   "files": {
+    "ARGGidHomeThorn_HideStore.nif": "6cae55c11ca2f864288d7bd7ab952135641b456f19f5490915f0f46de2f2fc36",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_HideStore_lod_0.nif": "c1e2569c5e468ac8cd858917cf93a98080857394bf6b3e0c22594f1b11a41733",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.765510118994226e-05,
+    "position": 1.849857782485087e-05,
+    "normal": 0.0039215953859892405,
+    "repeat": 0.0019159317016601562
+   },
+   "layers": {
+    "1": 612
+   },
+   "doors": 1,
+   "placements": "2ea0a14f5b20c2ab30b93300dc4d8192fcb9d3f73b961cfafc4774fc99533a87",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1723225,
+     "renderTris": 29900,
+     "collisionTris": 612,
+     "shapeBatches": 17,
+     "vertices": 54619,
+     "geometryBytes": 1708732,
+     "uniqueGeometryBytes": 1708732,
+     "textureCount": 28,
+     "fullMipBytes": 117441072,
+     "afterTopMipBytes": 29360688,
+     "signature": "35e01681cad59815f05dab777f258d80cd366df397d51074b47b22f9502d9e4b"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 348879,
+     "renderTris": 4728,
+     "collisionTris": 0,
+     "shapeBatches": 12,
+     "vertices": 11274,
+     "geometryBytes": 344040,
+     "uniqueGeometryBytes": 344040,
+     "textureCount": 20,
+     "fullMipBytes": 83886480,
+     "afterTopMipBytes": 20971920,
+     "signature": "9bc28b8e4804313d3d6cbb21e3efdec2a78cc75bde2482717c0d1eb877e14500"
+    }
+   }
+  },
+  "HomeThorn_MothArms": {
+   "atlas": "22c28ad4653923eda4aca1dda2b22085ea1c24f67615fe229e396084d2aa95f7",
+   "files": {
+    "ARGGidHomeThorn_MothArms.nif": "e3aa1c5a1e4023ed612ae1e2c4ab23ced1fbe5b0d1b731869fefa306a6c05759",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_MothArms_lod_0.nif": "d7c6bf8d653cad9c3627f36fb10b340d7b7c1936569e7ef68efbe57d84f6a754",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 2.1259373836813564e-05,
+    "position": 2.273368347370189e-05,
+    "normal": 0.003921682460393039,
+    "repeat": 0.001929163932800293
+   },
+   "layers": {
+    "1": 3672
+   },
+   "doors": 1,
+   "placements": "8cd8b0b7be958355f96f53eefcf19b8fc9a4ac020c4d892dd0ed6e12c840e955",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 4284787,
+     "renderTris": 82625,
+     "collisionTris": 3672,
+     "shapeBatches": 20,
+     "vertices": 133528,
+     "geometryBytes": 4234534,
+     "uniqueGeometryBytes": 4234534,
+     "textureCount": 28,
+     "fullMipBytes": 167772720,
+     "afterTopMipBytes": 41943600,
+     "signature": "d23790cd9e09324168ae3b97248940ff41e0c685d4b5fa64653c8b37e187d649"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 874737,
+     "renderTris": 11928,
+     "collisionTris": 0,
+     "shapeBatches": 15,
+     "vertices": 28473,
+     "geometryBytes": 868812,
+     "uniqueGeometryBytes": 868812,
+     "textureCount": 26,
+     "fullMipBytes": 159384072,
+     "afterTopMipBytes": 39846408,
+     "signature": "23f5bb9396533429f507805b7232096bc2a3df34fade2f97321536b8fdea751c"
+    }
+   }
+  },
+  "HomeThorn_MothBarracks": {
+   "atlas": "38bf2df2cabc857a6d6222f795c5cb4f9b2a2fd4a4055177f5b8e00f730bc526",
+   "files": {
+    "ARGGidHomeThorn_MothBarracks.nif": "7403e789cc1d2ee70ac89565d3e9362b85215bb5c9fe11778d33bf402eea6a70",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_MothBarracks_lod_0.nif": "f03fb81bce01fb4292525f3bc1bd36d32df3cb3f374c25f2d36a42efdc6c71cd",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 2.1259373836813564e-05,
+    "position": 2.288818359375e-05,
+    "normal": 0.00392159116545147,
+    "repeat": 0.0019500255584716797
+   },
+   "layers": {
+    "1": 3612
+   },
+   "doors": 1,
+   "placements": "9c15a839e41f74906f080de1774b3dc67fa68dc7727deaa17eaae08f048a85c0",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 3953669,
+     "renderTris": 76257,
+     "collisionTris": 3612,
+     "shapeBatches": 18,
+     "vertices": 123117,
+     "geometryBytes": 3904818,
+     "uniqueGeometryBytes": 3904818,
+     "textureCount": 26,
+     "fullMipBytes": 159384072,
+     "afterTopMipBytes": 39846408,
+     "signature": "a70af96248750aacb3c0686a92d8611a49a6dfcb5294129ec2c58179827af932"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 824875,
+     "renderTris": 11256,
+     "collisionTris": 0,
+     "shapeBatches": 13,
+     "vertices": 26862,
+     "geometryBytes": 819672,
+     "uniqueGeometryBytes": 819672,
+     "textureCount": 22,
+     "fullMipBytes": 142606776,
+     "afterTopMipBytes": 35652024,
+     "signature": "52ae921e006a0c473eaed59e11ac5575a51cf7bf8936b9f00be9d12e9aaed3f0"
+    }
+   }
+  },
+  "HomeThorn_MothBond": {
+   "atlas": "70bca8764102e7d3a83d077a0989038c90e1d482e88c2eceadd35d91fd2c126a",
+   "files": {
+    "ARGGidHomeThorn_MothBond.nif": "83ba74d9672fe3338b42b1dbd195cecd136f6ac0e5c4f462c7a5f8d6519723d6",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_MothBond_lod_0.nif": "017801c0875d0630b2e94935a0d7513349bc438b428cf039e6fa3d22f6c7b158",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 2.1259373836813564e-05,
+    "position": 2.2263751087052826e-05,
+    "normal": 0.003921622002077574,
+    "repeat": 0.0019527673721313477
+   },
+   "layers": {
+    "1": 4896
+   },
+   "doors": 1,
+   "placements": "61a101550dcfdb5248385b9707a9f0841367e83935c3c0d2d5bec07eb73cf5de",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 4813345,
+     "renderTris": 99119,
+     "collisionTris": 4896,
+     "shapeBatches": 19,
+     "vertices": 148388,
+     "geometryBytes": 4749578,
+     "uniqueGeometryBytes": 4749578,
+     "textureCount": 26,
+     "fullMipBytes": 159384072,
+     "afterTopMipBytes": 39846408,
+     "signature": "cc0371d525f7a1c2ff49b62934e9dcfce3e2618875445393790134586c6203ba"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 941719,
+     "renderTris": 12684,
+     "collisionTris": 0,
+     "shapeBatches": 13,
+     "vertices": 30729,
+     "geometryBytes": 936516,
+     "uniqueGeometryBytes": 936516,
+     "textureCount": 22,
+     "fullMipBytes": 142606776,
+     "afterTopMipBytes": 35652024,
+     "signature": "010337d20ff19e71f5b191eaed589b87e5e51b4b9eeb66fe8ff7f8a1fffe415d"
+    }
+   }
+  },
+  "HomeThorn_MothCaptain": {
+   "atlas": "b76f96fead8c2778aaa95d429a54bee33dd8a0e2c0abc3d777bbd084328ed1ff",
+   "files": {
+    "ARGGidHomeThorn_MothCaptain.nif": "ab37afb70b0f2ef9ce65be8471f7b078d60d4605546d6ca24c4963eeb3f6d8be",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_MothCaptain_lod_0.nif": "2c1657f276156cb0f8fba7f03ff3ea7e9c76e41fc1b7531180199f96eb1152f0",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 2.1259373836813564e-05,
+    "position": 2.2263751087052826e-05,
+    "normal": 0.003921612045362788,
+    "repeat": 0.0019432902336120605
+   },
+   "layers": {
+    "1": 3624
+   },
+   "doors": 1,
+   "placements": "b2917e5ace1a7a7f507ef08ef62d319a56a74a8abb4ac541c630ad21e9c4cffc",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 4024913,
+     "renderTris": 77375,
+     "collisionTris": 3624,
+     "shapeBatches": 18,
+     "vertices": 125417,
+     "geometryBytes": 3975926,
+     "uniqueGeometryBytes": 3975926,
+     "textureCount": 26,
+     "fullMipBytes": 159384072,
+     "afterTopMipBytes": 39846408,
+     "signature": "e37ffb2a43baac851aa73bf0ebaf1c5e359f2f702f429a6c3792c85a2d19b9ce"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 835559,
+     "renderTris": 11352,
+     "collisionTris": 0,
+     "shapeBatches": 13,
+     "vertices": 27223,
+     "geometryBytes": 830356,
+     "uniqueGeometryBytes": 830356,
+     "textureCount": 22,
+     "fullMipBytes": 142606776,
+     "afterTopMipBytes": 35652024,
+     "signature": "9df7c117deb40e679467d0291b86ef6396bd45a644b6dae74694f0056d2b15af"
+    }
+   }
+  },
+  "HomeThorn_Nine": {
+   "atlas": "18ef48bd5d9c09dcc467c187176a2a11fa1048fee772f389632f7fabd93e9b2f",
+   "files": {
+    "ARGGidHomeThorn_Nine.nif": "42704f828a88f350826a39d1864bcd5baa3368b8fe64be190d714251546274f8",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Nine_lod_0.nif": "9230874aa11607e031d7622d3f809edef64cf461f5bd7ded9153f58c7eccd7de",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.765510118994226e-05,
+    "position": 1.7955942519915325e-05,
+    "normal": 0.0039215686274509665,
+    "repeat": 0.0019466457888484001
+   },
+   "layers": {
+    "1": 612
+   },
+   "doors": 1,
+   "placements": "98ebb3b31d8b6e0fc33826eea025157a88810b96bbec1da4b47407d198487c88",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1827857,
+     "renderTris": 31106,
+     "collisionTris": 612,
+     "shapeBatches": 15,
+     "vertices": 58123,
+     "geometryBytes": 1814080,
+     "uniqueGeometryBytes": 1814080,
+     "textureCount": 24,
+     "fullMipBytes": 125829600,
+     "afterTopMipBytes": 31457760,
+     "signature": "3a106748afae3f25756e57c4d6ce7b1f81174519ce500b737e17e7d73ca61ac4"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 354526,
+     "renderTris": 4768,
+     "collisionTris": 0,
+     "shapeBatches": 12,
+     "vertices": 11467,
+     "geometryBytes": 349684,
+     "uniqueGeometryBytes": 349684,
+     "textureCount": 20,
+     "fullMipBytes": 109052304,
+     "afterTopMipBytes": 27263376,
+     "signature": "d4ddfde63a767fe8d8ab6e9a9022caaa08335aecd9a61e3b57b64da7b578103b"
+    }
+   }
+  },
+  "HomeThorn_OldKeep": {
+   "atlas": "65585c3453040a1c665e683c4ed9e92102f2c2af603038be7a500d569a56294c",
+   "files": {
+    "ARGGidHomeThorn_OldKeep.nif": "4e1a2ba6a15ed9395314efded073d02e53cab9cfea04b606ce410e675d0d1f84",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_OldKeep_lod_0.nif": "146a96aaa524a1255d2e5e273a96a666df23a6161221eb1173d51c83bc63da32",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 2.1259373836813564e-05,
+    "position": 2.232494337219167e-05,
+    "normal": 0.003921616286038543,
+    "repeat": 0.001950383186340332
+   },
+   "layers": {
+    "1": 3612
+   },
+   "doors": 1,
+   "placements": "14ae3b97b09450e5d2f236090512ebc2f3de8c7c1c97af253524750e5642a11b",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 3986105,
+     "renderTris": 76679,
+     "collisionTris": 3612,
+     "shapeBatches": 18,
+     "vertices": 124185,
+     "geometryBytes": 3937254,
+     "uniqueGeometryBytes": 3937254,
+     "textureCount": 26,
+     "fullMipBytes": 159384072,
+     "afterTopMipBytes": 39846408,
+     "signature": "b9d721a8b745ba6bb74eea44f2262e1748d7f576e4b2f4579b92cd8b08a74fef"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 830839,
+     "renderTris": 11256,
+     "collisionTris": 0,
+     "shapeBatches": 13,
+     "vertices": 27075,
+     "geometryBytes": 825636,
+     "uniqueGeometryBytes": 825636,
+     "textureCount": 22,
+     "fullMipBytes": 142606776,
+     "afterTopMipBytes": 35652024,
+     "signature": "d73fd7f753779679a512df1bf76074d1f11263465cff18cc252d6ecd2c4a211f"
+    }
+   }
+  },
+  "HomeThorn_ResinShop": {
+   "atlas": "95e183bd7c2567b5bf5d7b34a197b6c7b8b3ac5c2489403868f1ae044af9eba0",
+   "files": {
+    "ARGGidHomeThorn_ResinShop.nif": "ec768778c31981b6428fcf2851dc3dacfb6805b9c42be9c0e54492c1201ee28c",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_ResinShop_lod_0.nif": "825ebf31874e32543761a12360672e4587446563f226a398d62b388a3a61d2e7",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.765510118994226e-05,
+    "position": 1.830706960721251e-05,
+    "normal": 0.00392166212816758,
+    "repeat": 0.0019044876098632812
+   },
+   "layers": {
+    "1": 660
+   },
+   "doors": 1,
+   "placements": "b65657f5a3048b1ccf55e6cbc03aa49b8e8cbf05dfd950a75cc6c591161f3230",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1964360,
+     "renderTris": 35112,
+     "collisionTris": 660,
+     "shapeBatches": 20,
+     "vertices": 62056,
+     "geometryBytes": 1948240,
+     "uniqueGeometryBytes": 1948240,
+     "textureCount": 32,
+     "fullMipBytes": 159384192,
+     "afterTopMipBytes": 39846528,
+     "signature": "343637bc3e1d19c85b8709a6c51835db966ff94407d6ffa4db672fbd3777befc"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 387662,
+     "renderTris": 5304,
+     "collisionTris": 0,
+     "shapeBatches": 15,
+     "vertices": 12497,
+     "geometryBytes": 381740,
+     "uniqueGeometryBytes": 381740,
+     "textureCount": 26,
+     "fullMipBytes": 134218248,
+     "afterTopMipBytes": 33554952,
+     "signature": "b51930fad6331e1038a7682382e8d4bbdcea5d1d4bb54c724188afbe16e52707"
+    }
+   }
+  },
+  "HomeThorn_Riana": {
+   "atlas": "5c986060ec7e1c5f04777bca2aaba73c4f2ce4c2260af889d96428279dadfe7f",
+   "files": {
+    "ARGGidHomeThorn_Riana.nif": "ba3055fe689aa816a12fb042d7fa5c6a5d7ca8ffb864e3545185395ea0b5ac61",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Riana_lod_0.nif": "30491c1c3426a3d9cf6a88dd064bc712723abb0ca32216a7fb264f440d0e2110",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 2.3159714922314057e-05,
+    "position": 2.615659361248489e-05,
+    "normal": 0.003921654013956777,
+    "repeat": 0.0019528865814208984
+   },
+   "layers": {
+    "1": 3852
+   },
+   "doors": 1,
+   "placements": "c43a9d258e10d2366b5fd6b10a8ccbe51ffd112ef53e0d2038b262801fca261d",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 6077153,
+     "renderTris": 112027,
+     "collisionTris": 3852,
+     "shapeBatches": 17,
+     "vertices": 191207,
+     "geometryBytes": 6025958,
+     "uniqueGeometryBytes": 6025958,
+     "textureCount": 22,
+     "fullMipBytes": 117440952,
+     "afterTopMipBytes": 29360568,
+     "signature": "e48c805efa1a040af1d6754c2ed667d1644e78cd115a57097857236a4dfd2587"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1136464,
+     "renderTris": 15644,
+     "collisionTris": 0,
+     "shapeBatches": 13,
+     "vertices": 37050,
+     "geometryBytes": 1131264,
+     "uniqueGeometryBytes": 1131264,
+     "textureCount": 22,
+     "fullMipBytes": 117440952,
+     "afterTopMipBytes": 29360568,
+     "signature": "bdef895afc2cc977f9c91829ee4e5793e848282ba6899e3d58f27abee0b140a5"
+    }
+   }
+  },
+  "HomeThorn_SaintRoris": {
+   "atlas": "54f4aba485fd354000a4ac350ff1f2ab8af217b7aef3bba1bfa02364f0b81f1a",
+   "files": {
+    "ARGGidHomeThorn_SaintRoris.nif": "58413f26b08a4e1e42146b16bdf3b9bcc439085b49fa7b46c6c0b19b10929065",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_SaintRoris_lod_0.nif": "baa94bde19b2ef539c045d1bdf1cc840753aaedee36f244b04cca1a353ee9d20",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 2.1259373836813564e-05,
+    "position": 2.2588194431928655e-05,
+    "normal": 0.003921611782500334,
+    "repeat": 0.0019351020455360413
+   },
+   "layers": {
+    "1": 3612
+   },
+   "doors": 1,
+   "placements": "b2b537f12572c49ff659ae3a24d96f4931961d47dd790c62087311704aea310f",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 5434920,
+     "renderTris": 99129,
+     "collisionTris": 3612,
+     "shapeBatches": 18,
+     "vertices": 171118,
+     "geometryBytes": 5386078,
+     "uniqueGeometryBytes": 5386078,
+     "textureCount": 24,
+     "fullMipBytes": 150995424,
+     "afterTopMipBytes": 37749216,
+     "signature": "6b89d8ec4c223d199035df0d0324f22c68e2413306d0d55b36d6f60551d369c0"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 969463,
+     "renderTris": 13416,
+     "collisionTris": 0,
+     "shapeBatches": 14,
+     "vertices": 31550,
+     "geometryBytes": 963896,
+     "uniqueGeometryBytes": 963896,
+     "textureCount": 24,
+     "fullMipBytes": 150995424,
+     "afterTopMipBytes": 37749216,
+     "signature": "1835b0b2fb2f6dda6241927bdb5b64833da216dd3e2ae81b09d3f9e4b550161d"
+    }
+   }
+  },
+  "HomeThorn_TearFactors": {
+   "atlas": "bb12fc85435fe5992fccb4765427cf3c1854b092299eb837535e0c85d69aa926",
+   "files": {
+    "ARGGidHomeThorn_TearFactors.nif": "639793ea91724ff5858a63b04eb6d5edab5f5420dbbf8568ccff63187ae9ca72",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_TearFactors_lod_0.nif": "c58b2b0f3bb44d33f40d3e43b4599ea8525d36bb72173eff9a0816a8af7cda0f",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 2.3159714922314057e-05,
+    "position": 2.5890106125828223e-05,
+    "normal": 0.003921691411373884,
+    "repeat": 0.0019428133964538574
+   },
+   "layers": {
+    "1": 3900
+   },
+   "doors": 1,
+   "placements": "725a1d9168a82fec1c42abc355f8e31a9a61edb7239dc1fcee6fb8be417822c1",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 6402001,
+     "renderTris": 118474,
+     "collisionTris": 3900,
+     "shapeBatches": 18,
+     "vertices": 201395,
+     "geometryBytes": 6349904,
+     "uniqueGeometryBytes": 6349904,
+     "textureCount": 24,
+     "fullMipBytes": 125829600,
+     "afterTopMipBytes": 31457760,
+     "signature": "eefcf7ce42e274b4fb314635b900fdd4f9ea62b0762a016eb781a9792fcd6809"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1173542,
+     "renderTris": 16220,
+     "collisionTris": 0,
+     "shapeBatches": 14,
+     "vertices": 38238,
+     "geometryBytes": 1167984,
+     "uniqueGeometryBytes": 1167984,
+     "textureCount": 24,
+     "fullMipBytes": 125829600,
+     "afterTopMipBytes": 31457760,
+     "signature": "9b0659ffb938540caf624cef2a6400e24e49ba7a93abd2af4dd7eec63532ee3c"
+    }
+   }
+  },
+  "HomeThorn_ThornPalace": {
+   "atlas": "49eb6f4498fadd57671c35083959cc9075fba9b4cf8708560a293bf35d284596",
+   "files": {
+    "ARGGidHomeThorn_ThornPalace.nif": "ece06034915626e05d3580418a71a146865d913b07000aac74d1e9775bd7f37e",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_ThornPalace_lod_0.nif": "0bc98ea744e6b31025d624c92a80c3369977a26846559713046be24be22d23dc",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.962112955168306e-05,
+    "position": 3.699715564970174e-05,
+    "normal": 0.003921668883888896,
+    "repeat": 0.0038814544677734375
+   },
+   "layers": {
+    "1": 4332
+   },
+   "doors": 1,
+   "placements": "85da15d162b1d2596c9e33672cafb3fa9186526de0fa7b47591c43acfe924471",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 7783369,
+     "renderTris": 139059,
+     "collisionTris": 4332,
+     "shapeBatches": 20,
+     "vertices": 246117,
+     "geometryBytes": 7725630,
+     "uniqueGeometryBytes": 7725630,
+     "textureCount": 28,
+     "fullMipBytes": 167772720,
+     "afterTopMipBytes": 41943600,
+     "signature": "d5f443097e19142fdf0206140716ee03f5586942c89ddfcdefaa324cb65f63b4"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1338687,
+     "renderTris": 18692,
+     "collisionTris": 0,
+     "shapeBatches": 15,
+     "vertices": 43593,
+     "geometryBytes": 1332756,
+     "uniqueGeometryBytes": 1332756,
+     "textureCount": 26,
+     "fullMipBytes": 159384072,
+     "afterTopMipBytes": 39846408,
+     "signature": "17be395de060c02a4b9dec001341b12a5c397ab5d0eb23051b0f57ea86d7df30"
+    }
+   }
+  },
+  "HomeThorn_TollClerk": {
+   "atlas": "6fb97114d47eee3083370e1b56da20292a7351e9912f6b07847c433a7a94ca81",
+   "files": {
+    "ARGGidHomeThorn_TollClerk.nif": "f97ed1e6795d1257fa772af33d80c70e558e868435547b96e35708534c70f16a",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_TollClerk_lod_0.nif": "4048927766f4607b90dbabce6e210f151b719f2618bca90c1f0718b57ac9f5b2",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 2.1259373836813564e-05,
+    "position": 2.2573090321625947e-05,
+    "normal": 0.003921625093135761,
+    "repeat": 0.0019526630640029907
+   },
+   "layers": {
+    "1": 3660
+   },
+   "doors": 1,
+   "placements": "571c8bf92099843ac3f947a5998e4d925a12c1a701d0c7af33ca8b59b9265b3a",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 4274803,
+     "renderTris": 82533,
+     "collisionTris": 3660,
+     "shapeBatches": 20,
+     "vertices": 133196,
+     "geometryBytes": 4224686,
+     "uniqueGeometryBytes": 4224686,
+     "textureCount": 28,
+     "fullMipBytes": 167772720,
+     "afterTopMipBytes": 41943600,
+     "signature": "58e252c69405ba047bbae9d4bdd28adb207742c6d557d371dfbeed56fd595330"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 868337,
+     "renderTris": 11832,
+     "collisionTris": 0,
+     "shapeBatches": 15,
+     "vertices": 28265,
+     "geometryBytes": 862412,
+     "uniqueGeometryBytes": 862412,
+     "textureCount": 26,
+     "fullMipBytes": 159384072,
+     "afterTopMipBytes": 39846408,
+     "signature": "73369bb5444f79d4b377cfe2dacce5705566694503125d988117d3aad8b127bb"
+    }
+   }
+  },
+  "HomeThorn_TwoLanterns": {
+   "atlas": "6f4a9fde5d19fd94092f46dbe208308d0714f53e55115870bcab426d47db2430",
+   "files": {
+    "ARGGidHomeThorn_TwoLanterns.nif": "904703efe29cfe8d5b1fa54efa62f19078b03d4a2f9c32e1f2fa56488b776e28",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_TwoLanterns_lod_0.nif": "20d0aa6c5ad5a3465259f4b70f831e3501e47ae78bd93284d3fa0617e3b384ac",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.765510118994226e-05,
+    "position": 1.840770544715654e-05,
+    "normal": 0.0039216064270829465,
+    "repeat": 0.001941576600074768
+   },
+   "layers": {
+    "1": 612
+   },
+   "doors": 1,
+   "placements": "2f6af0f42bb72bbbf4614f46dba896fb5f12d6bf7d20fc94c63d7143970d4fbe",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1721303,
+     "renderTris": 29813,
+     "collisionTris": 612,
+     "shapeBatches": 17,
+     "vertices": 54569,
+     "geometryBytes": 1706810,
+     "uniqueGeometryBytes": 1706810,
+     "textureCount": 28,
+     "fullMipBytes": 117441072,
+     "afterTopMipBytes": 29360688,
+     "signature": "a632435b0882983bf8f8ed033b9cf62fb9e7cd6f75729575950797d8c45e6599"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 347199,
+     "renderTris": 4728,
+     "collisionTris": 0,
+     "shapeBatches": 12,
+     "vertices": 11214,
+     "geometryBytes": 342360,
+     "uniqueGeometryBytes": 342360,
+     "textureCount": 20,
+     "fullMipBytes": 83886480,
+     "afterTopMipBytes": 20971920,
+     "signature": "17785da1837910ebcd64971e61da0c98cbe29d90f39e34de12e6b7f29d89d483"
+    }
+   }
+  },
+  "HomeThorn_Ulvarys": {
+   "atlas": "27558234b0657cea4356558a25acabdf35d30bac7fbcc2af28c0de2e3969c048",
+   "files": {
+    "ARGGidHomeThorn_Ulvarys.nif": "7beebb5bbee6966f3308aa148e3ed726c9895757c27d76721c074ec2688f59da",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Ulvarys_lod_0.nif": "c3fb5bd76696ef1672388780d0b7ea93ba29fff45858045fe594c1d31adcd8ce",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.962112955168306e-05,
+    "position": 3.630231153616768e-05,
+    "normal": 0.003921659514123377,
+    "repeat": 0.0038905441761016846
+   },
+   "layers": {
+    "1": 4452
+   },
+   "doors": 1,
+   "placements": "0d152aa93f81fe0a38c18a8c4c21eabce7dfdd0e3b8cd53af80fa53f683690b1",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 9046656,
+     "renderTris": 162689,
+     "collisionTris": 4452,
+     "shapeBatches": 22,
+     "vertices": 286097,
+     "geometryBytes": 8986850,
+     "uniqueGeometryBytes": 8986850,
+     "textureCount": 30,
+     "fullMipBytes": 176161368,
+     "afterTopMipBytes": 44040792,
+     "signature": "fd17c78393f949d8d4575e6c950cfbbda1878f2c158e39dbde9822b75114fb73"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1602822,
+     "renderTris": 22144,
+     "collisionTris": 0,
+     "shapeBatches": 17,
+     "vertices": 52261,
+     "geometryBytes": 1596172,
+     "uniqueGeometryBytes": 1596172,
+     "textureCount": 30,
+     "fullMipBytes": 176161368,
+     "afterTopMipBytes": 44040792,
+     "signature": "bf4fd352e543972490d98b72848827a49a0fea05b310ea07cf95f22183defc19"
+    }
+   }
+  },
+  "HomeThorn_Vicecanons": {
+   "atlas": "2a4d34925df1291abe3c8a0df4ae442a20819090f96e7d178720495c84e852d3",
+   "files": {
+    "ARGGidHomeThorn_Vicecanons.nif": "755969a8c58dfa76b538b814d0ce3eb7b1f84ead0aec9dda00a715972c953e76",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_Vicecanons_lod_0.nif": "b1b52aba9ad2ee83da6266a83c70bc07dc5f66d2015f0b8bb6d2d8b54e174dd1",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.962112955168306e-05,
+    "position": 3.6638970779988376e-05,
+    "normal": 0.003921622956772584,
+    "repeat": 0.0038578882813453674
+   },
+   "layers": {
+    "1": 4392
+   },
+   "doors": 1,
+   "placements": "3e219c1388292f954868054d15c4120b71a96731dd18d0ed1270230d3512d7e4",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 6773923,
+     "renderTris": 123203,
+     "collisionTris": 4392,
+     "shapeBatches": 20,
+     "vertices": 213439,
+     "geometryBytes": 6715510,
+     "uniqueGeometryBytes": 6715510,
+     "textureCount": 28,
+     "fullMipBytes": 167772720,
+     "afterTopMipBytes": 41943600,
+     "signature": "4d1db74d3abb0fa64fd60522002984e35b105e2d3058d256abbfdb87cefbb631"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1306021,
+     "renderTris": 17780,
+     "collisionTris": 0,
+     "shapeBatches": 15,
+     "vertices": 42622,
+     "geometryBytes": 1300096,
+     "uniqueGeometryBytes": 1300096,
+     "textureCount": 26,
+     "fullMipBytes": 159384072,
+     "afterTopMipBytes": 39846408,
+     "signature": "17b1fb95d12a30f8e0b387b8b526f7114a6c868a1ee81594784368ac32f13588"
+    }
+   }
+  },
+  "HomeThorn_WestForge": {
+   "atlas": "f814a788172f7e31004ae72237517f9afe4a627c54dcd84cc8c5496a7133cae0",
+   "files": {
+    "ARGGidHomeThorn_WestForge.nif": "4c0dcdaa1750c976a9a4f727bf33237322ef05eff53769fec454fc15318e9cd1",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidHomeThorn_WestForge_lod_0.nif": "b82af65a3a88244d7749f089193d46d3551ca7d73599e2e7f5a1158371499339",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 1.9902613330328352e-05,
+    "position": 2.273368347370189e-05,
+    "normal": 0.0039216245828206375,
+    "repeat": 0.001941923052072525
+   },
+   "layers": {
+    "1": 780
+   },
+   "doors": 1,
+   "placements": "042f4246a4d1054a31d526e26bd783a82beeceb3e935194c02693af490b43b39",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 2501098,
+     "renderTris": 43655,
+     "collisionTris": 780,
+     "shapeBatches": 20,
+     "vertices": 79346,
+     "geometryBytes": 2483618,
+     "uniqueGeometryBytes": 2483618,
+     "textureCount": 32,
+     "fullMipBytes": 159384192,
+     "afterTopMipBytes": 39846528,
+     "signature": "b190353acaea8c39cba6223a465d774347114d4fe0219ea1ab72a114cac74136"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 453922,
+     "renderTris": 6188,
+     "collisionTris": 0,
+     "shapeBatches": 15,
+     "vertices": 14674,
+     "geometryBytes": 448000,
+     "uniqueGeometryBytes": 448000,
+     "textureCount": 26,
+     "fullMipBytes": 134218248,
+     "afterTopMipBytes": 33554952,
+     "signature": "27914e18fafb909eea90e7c68a018103ce413710f76009c6d7f8ce5e9734f996"
+    }
+   }
+  },
+  "PacketHold": {
+   "atlas": "7e02bd3f448a99c9603f745a67e98dd2302f085a4f6366a22d8e8425b9f7b4dc",
+   "files": {
+    "ARGGidPacketHold.nif": "0b337a0fd5debfcfc2eaf8a5be03e63a27ebb43688094f109596b3945ea99424",
+    "ARGGidHatch.nif": "ef9afc5b154b6cfc011e12caa16c2584a5987b9554338de5da0dec46d90b867d",
+    "ARGGidPacketHold_lod_0.nif": "d628f62e1fb335afa2f822775d04de0e8564097b8f3366e6446ef2da5daf88a9",
+    "ARGGidHatch_lod_0.nif": "e358e5eb6c90dbcbe60d702ac43097417c8781d14c536f7b7e1593314cec2576"
+   },
+   "errors": {
+    "collision": 1.4516622267776655e-05,
+    "position": 1.7060007493622628e-05,
+    "normal": 0.0039215588748199755,
+    "repeat": 0.000972747802734375
+   },
+   "layers": {
+    "1": 4272
+   },
+   "doors": 1,
+   "placements": "5b4a1eea0dffb19298c287b34a6b47726b44eecb4db5da2e1b5c90f99d0ed7dc",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 3291851,
+     "renderTris": 88231,
+     "collisionTris": 4272,
+     "shapeBatches": 16,
+     "vertices": 96674,
+     "geometryBytes": 3236258,
+     "uniqueGeometryBytes": 3236258,
+     "textureCount": 16,
+     "fullMipBytes": 67109184,
+     "afterTopMipBytes": 16777536,
+     "signature": "c29c9e73bdfb3678fa9d202a121d41fddecbec83f193558301053a2b8fedcd76"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1037461,
+     "renderTris": 17114,
+     "collisionTris": 0,
+     "shapeBatches": 13,
+     "vertices": 33199,
+     "geometryBytes": 1032256,
+     "uniqueGeometryBytes": 1032256,
+     "textureCount": 16,
+     "fullMipBytes": 67109184,
+     "afterTopMipBytes": 16777536,
+     "signature": "a24bb78fb480c76267330fb747bba0901f843901e53f2d1ca679ef7e990e32b7"
+    }
+   }
+  },
+  "QueenCabin": {
+   "atlas": "a280bbba4d404320d3553cf13bde53c02324da31236b94a8265107acc853ba71",
+   "files": {
+    "ARGGidQueenCabin.nif": "118fc8b00a1f16ba4f341406eabcca2013583c73241617a4d24d4b2a23b203e5",
+    "ARGGidLeaf.nif": "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4",
+    "ARGGidQueenCabin_lod_0.nif": "fcc96e58805945c2b01114ee4a2dd53279a0652670d87f13065c453029617fc7",
+    "ARGGidLeaf_lod_0.nif": "50bfee6739893b8c15756b9707f63cc366c5a5662ca7aa02ccd8cd5cf8110896"
+   },
+   "errors": {
+    "collision": 8.270545869483833e-06,
+    "position": 1.1294097215964327e-05,
+    "normal": 0.003921569661914481,
+    "repeat": 0.0009489059448242188
+   },
+   "layers": {
+    "1": 108
+   },
+   "doors": 1,
+   "placements": "cbb72d5ceff40f22e2611f6b4e43541cb87172aa5379c9088adc06d1b36acd3d",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1887388,
+     "renderTris": 43943,
+     "collisionTris": 108,
+     "shapeBatches": 15,
+     "vertices": 57504,
+     "geometryBytes": 1879338,
+     "uniqueGeometryBytes": 1879338,
+     "textureCount": 18,
+     "fullMipBytes": 75497832,
+     "afterTopMipBytes": 18874728,
+     "signature": "2da45b12a71fb2e5c43f27b45393b54f74ce083c8af7edb4d1f66b4dc4ddf21e"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 438541,
+     "renderTris": 6406,
+     "collisionTris": 0,
+     "shapeBatches": 11,
+     "vertices": 14008,
+     "geometryBytes": 434068,
+     "uniqueGeometryBytes": 434068,
+     "textureCount": 16,
+     "fullMipBytes": 67109184,
+     "afterTopMipBytes": 16777536,
+     "signature": "88176672cc4660ce231452df9bebd19775bc19d9dab3e72ae5dde76ffea6af0c"
+    }
+   }
+  },
+  "QueenHold": {
+   "atlas": "48b914d2469e9520e767328e58a9eb0c3b4ef7484aa583afb10d5ded57f5dacb",
+   "files": {
+    "ARGGidQueenHold.nif": "03bb8123b47724203c19a397c2aa4db5f1664153c7fc2ee0b8fb21b57fb43750",
+    "ARGGidHatch.nif": "ef9afc5b154b6cfc011e12caa16c2584a5987b9554338de5da0dec46d90b867d",
+    "ARGGidQueenHold_lod_0.nif": "fdfe0e7f1d6f58882bd57c225f8e7caf2b01d982f231a95fc1fb6ea1119cbb8a",
+    "ARGGidHatch_lod_0.nif": "e358e5eb6c90dbcbe60d702ac43097417c8781d14c536f7b7e1593314cec2576"
+   },
+   "errors": {
+    "collision": 1.7248907159127983e-05,
+    "position": 1.7110167094095735e-05,
+    "normal": 0.003921685742665493,
+    "repeat": 0.0009473562240600586
+   },
+   "layers": {
+    "1": 4572
+   },
+   "doors": 1,
+   "placements": "88c5b20ca3496e2b597cdc560eb119eff85d4efef58fb83af21934c048278083",
+   "levels": {
+    "near": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 3447981,
+     "renderTris": 89410,
+     "collisionTris": 4572,
+     "shapeBatches": 15,
+     "vertices": 101889,
+     "geometryBytes": 3389352,
+     "uniqueGeometryBytes": 3389352,
+     "textureCount": 16,
+     "fullMipBytes": 67109184,
+     "afterTopMipBytes": 16777536,
+     "signature": "a7de4fa7e302b458f5c34385f549bbf7ec3fba2079e90d827c58e022053e7440"
+    },
+    "far": {
+     "references": 2,
+     "uniqueMeshes": 2,
+     "uniqueNifBytes": 1194849,
+     "renderTris": 19732,
+     "collisionTris": 0,
+     "shapeBatches": 13,
+     "vertices": 38259,
+     "geometryBytes": 1189644,
+     "uniqueGeometryBytes": 1189644,
+     "textureCount": 16,
+     "fullMipBytes": 67109184,
+     "afterTopMipBytes": 16777536,
+     "signature": "b17e99725096387580338c41161cd15dea9850f59b796f6fde8cab251185344e"
+    }
+   }
+  }
+ },
+ "textures": {
+  "textures/Argonia/Gideon/splash.dds": "6076302c3225637dca31a81ab32cf55afc11522f59034bef73682db1f9b55f46",
+  "textures/Argonia/Gideon/splash_n.dds": "19d465c951af519009a2be072db121fcd76c2507a09fe22b96d0499e6d5fd3e0",
+  "textures/Argonia/Gideon/freestone.dds": "e065e84c4bba2278dda13afea037f628956687f4acda07ddfcd9d42947681821",
+  "textures/Argonia/Gideon/freestone_n.dds": "b6b91a6e24fd2bc1d8be668304fc292cbef2d3a120ea271b1b1a96f8b7fb17c1",
+  "textures/Argonia/Gideon/oldstone.dds": "ef5c7fde277642c4ae1cfc033b37cea1c44c2042ccd91ea45f6b8a5f62799a71",
+  "textures/Argonia/Gideon/oldstone_n.dds": "cd1ad38324ac4b7d753c3544aaeb2f88f4cbaa9f75314b4ce3ef50e39d45cc94",
+  "textures/Argonia/Gideon/ivory.dds": "54b92f035468b3d1a6f8cc7f926d476bed3edd8da9439de2d43325437c77873a",
+  "textures/Argonia/Gideon/ivory_n.dds": "012b996387325d68063d02799a7ddd05d4140fb362a4bac108ce034e23933c56",
+  "textures/Argonia/Gideon/patina.dds": "ea58be95841db07e8c4e7660b178f11ebe924955b3b820756fb016d5f7e2bd50",
+  "textures/Argonia/Gideon/patina_n.dds": "1e46ffdf3e0b73da9b11b1e3e7960d946ec400cc655444f8ed59ea759f7e6350",
+  "textures/Argonia/Gideon/brick.dds": "28d590443bbe04ff182b68e1cecada88ef0ad316c7741748b223bb90d417b0fb",
+  "textures/Argonia/Gideon/brick_n.dds": "ce33320d8199005876d7f83207cfcaae54257db5b9fb7d9e89792c62e75e7854",
+  "textures/Argonia/Gideon/shadow.dds": "4869eefaeda2733c9d770168f3acd63f0c53470bdc4a4ae14602c7a2cc7814d3",
+  "textures/Argonia/Gideon/shadow_n.dds": "017d268230e0dd2ffcbf62aa5837de70615b6fdd24ac03f2f09e849446e54d7b",
+  "textures/Argonia/Gideon/oak.dds": "4acca4b03cac6e7c8b34973555b5ade687a9cd748ea3440fcd3b02a66439d5bd",
+  "textures/Argonia/Gideon/oak_n.dds": "403ca0c5da2a26a8fde2398e415723ee8dc29310a152c99c756f0d707515fd91",
+  "textures/Argonia/Gideon/smoked.dds": "94d17719c1e18829385604ac4a1439def354bce9ef1ac1fbb7936f0ddee73855",
+  "textures/Argonia/Gideon/smoked_n.dds": "1a30d03471c7ba0e086bb96905a661ac9d8a7b54ee070013a05daba4454adeeb",
+  "textures/Argonia/Gideon/fired.dds": "ad66546407391747b94ac1a35e251c2b27125d062ae6e955390fe9cc35f83633",
+  "textures/Argonia/Gideon/fired_n.dds": "0583192450c514a211b4fd30411719b5f7cff3ef9c86b101788297e861ffe8ef",
+  "textures/Argonia/Gideon/cedar.dds": "a524a7b44ccc1091807f19337b7278827db54eaa031371ad34fec330fb438017",
+  "textures/Argonia/Gideon/cedar_n.dds": "748bffdc70137e8db62f4494ca31acee0150b3b585910feca9511b07bc21620f",
+  "textures/Argonia/Gideon/endgrain.dds": "de1cbd5e20b9a74ed35d0c9499c8bf26e44724208ceb6451e6bda2ce2cf51954",
+  "textures/Argonia/Gideon/endgrain_n.dds": "158b593b37edd7ddf08667534a35bcbc81e55a1a69d88109cc806e5b4471f9b1",
+  "textures/Argonia/Gideon/bronze.dds": "382488a348e6e56a25d5d52098c83803a78ac519a8dc29ed4b2c63d91f77b45f",
+  "textures/Argonia/Gideon/bronze_n.dds": "c7293aa75ab980157d06219751b1a82f825584bf7ffb72803870642609e2ee19",
+  "textures/Argonia/Gideon/drift.dds": "d36f584f7a90a773d9e95e33e2694b7adaf5fc68a32072445d18761bb2a94380",
+  "textures/Argonia/Gideon/drift_n.dds": "37fc06428d0a6663621021a7fa23271e6d552886188d9ad71de2a2f8fd091b83",
+  "textures/Argonia/Gideon/iron.dds": "280bfc668cdd93108876ed52619de177a64c068f773b74b564aebf965db883ac",
+  "textures/Argonia/Gideon/iron_n.dds": "d8ef61a25738b87f378af9ef5c24c821f29a68d47bac5bd4bb929e6e29236937",
+  "textures/Argonia/Gideon/glaze.dds": "8529bac6eb2271da6c7ec1e013ee1c47e60e39c8e9991572a63a4a156b92834b",
+  "textures/Argonia/Gideon/glaze_n.dds": "ed2701f6c28886356e3c1d47d853fdaedb52da44ddda84d7889a6701b72b83b4",
+  "textures/Argonia/Gideon/basalt.dds": "eafe56138c1af943c50ca3c51649dc459b7b229e5699ce6a48b6aa52d7f51900",
+  "textures/Argonia/Gideon/basalt_n.dds": "5e63dde906c79aabfd9a5c5b7bf2caf8792cdb1676dd14dd793bb676cc275559",
+  "textures/Argonia/Gideon/cord.dds": "d3377f1f019aa70b1a815ef74c51e3f5f91e6807ed36387c60690f59b98456fa",
+  "textures/Argonia/Gideon/cord_n.dds": "9ff3b28c5af5265e6810548f24d50f2f4f058803ef087fd856d3d0bdbe296b5c",
+  "textures/Argonia/Gideon/ashlar.dds": "2880bc9518f2976dddb3e2f7c388d85e4bc7e386bbb0ed0c35c9c06a4c0961c1",
+  "textures/Argonia/Gideon/ashlar_n.dds": "4976a8ef35248b2528e37dfd17bad095cdfddff3cbddf412ac2a6632f7241109",
+  "textures/Argonia/Gideon/amber.dds": "effa19cc3381ac4eb1d1f009ea25a6ed5b41bef7a198738d0250f0a652447baf",
+  "textures/Argonia/Gideon/amber_n.dds": "3a02d2b3639a0866ce672a2c6ee1d27132c5674df47ee683b07350bee17f74c9",
+  "textures/Argonia/Gideon/flags.dds": "be504710747974014491a5ba0a7f9d6fdb52310b44c71cf5dff6f1c44ad65352",
+  "textures/Argonia/Gideon/flags_n.dds": "872d2ca70bed6c65cd196879333700e38f8dc65c20ff0151cf6956731333afe2",
+  "textures/Argonia/Gideon/worn.dds": "e695504df9613ce80f46674ad551f5ad6a219f8f66fd6c912119f9469740b960",
+  "textures/Argonia/Gideon/worn_n.dds": "e7a9f11514a1e09d3e83bc5d67e45aad5cd2797365840637ac9a2d3f0f00de66",
+  "textures/Argonia/Gideon/damp.dds": "52d3fa321b971c6fa1a187bd0c1ca16c7ebe031aeef1184f4839d4e1f6592667",
+  "textures/Argonia/Gideon/damp_n.dds": "aa7ebd44714babcef53fd5aef14ade68f7200e9f00b239abe99f5ae7c9b703a5",
+  "textures/Argonia/Gideon/wicker.dds": "141f183c86888c50bf2c951fbdaf97a1742a0c44467f3ca37bfbccacd883dd37",
+  "textures/Argonia/Gideon/wicker_n.dds": "85ccc5aeee7178d4a33224a3d5fc5ff66bd060bab4223e6eb69c0b3fd446e218",
+  "textures/Argonia/Gideon/madder.dds": "2af4048e3849f62d236a647b7a9d0e181791c42e1b29e4366fdb601f78bcf76a",
+  "textures/Argonia/Gideon/madder_n.dds": "c2c21b800962f4ac7f2d6c794904feac60d0c8947acd541d3d624b6ad54ca3c2",
+  "textures/Argonia/Gideon/plaster.dds": "5460d0d3f0753871227d81379c73de5b48efbf782078fd989f7a31b2300ce67c",
+  "textures/Argonia/Gideon/plaster_n.dds": "8194f0f7327e48d295cc228e21f68102b8be109b5fd7a8fb412a2e7288b6cf6c",
+  "textures/Argonia/Gideon/setts.dds": "5907ba70f98f7a032a359e6d05e8676b9ab1617120d57aeea6351844a72f6201",
+  "textures/Argonia/Gideon/setts_n.dds": "0b8efe50801f56a591ee40523ff790305ed7a5b6db2b3822527f9598b9a57a55",
+  "textures/Argonia/Gideon/wash.dds": "a60ecd64827281f4712d064c4a8c45e9ae477db75b864aa97728fdff8589bdba",
+  "textures/Argonia/Gideon/wash_n.dds": "2cff0c01364d838e3d7d9c1d71d42724bd02304b776194b986d1ac77c856709f",
+  "textures/Argonia/Gideon/moss.dds": "eeac18f57b60b60ebc94662db249a79a7c55285fc3a36b4a1ad12c2d06aaeeba",
+  "textures/Argonia/Gideon/moss_n.dds": "b20405422dfa4698dbecfd8f0ff194c123d71a21bd23945c303ea0c4cc5a790a",
+  "textures/Argonia/Gideon/leaf.dds": "007f771fd1cf4ac80351705d8e67346a35c7ceb409d20bba8fec5ea8924d6891",
+  "textures/Argonia/Gideon/leaf_n.dds": "59f03201bbd7fd6e78e5490fe276a16589b06ade53a7e4888609d8c911d55ee1",
+  "textures/Argonia/Gideon/straw.dds": "b27eb15705fb811eed9422c380d90155d6dd1f981b2fb4afdf935e1c455128b9",
+  "textures/Argonia/Gideon/straw_n.dds": "3f9937b904b575d9da2dffeaf164842b1e851a2cce6da0875724e87df459262f",
+  "textures/Argonia/Gideon/wet.dds": "679245f92629fdf9db04a33bfda0b13fdcd556b9ccaf19ee6006ebb235b02bb7",
+  "textures/Argonia/Gideon/wet_n.dds": "d3c99fb004021d389c42dc689a9d23d769208c4962a62777d564fc24a1aaca12",
+  "textures/Argonia/Gideon/rush.dds": "092c196eb59c9c9db1f1ccd9a4515d04fa7d30d7ca50116f837363e9e6fb142f",
+  "textures/Argonia/Gideon/rush_n.dds": "9879ba75be9fdc4f13048d2577dce2757467550947f8afea713e5667e3c7fbd2",
+  "textures/Argonia/Gideon/earth.dds": "a69cc1e6043ab4248ab80d2484d8d0393be06489a666cd2647004945c7bb6cac",
+  "textures/Argonia/Gideon/earth_n.dds": "1274021f34227d1761d7b68449bcc27a277df3d8a29884f9666a8a943f5e961c",
+  "textures/Argonia/Gideon/ochre.dds": "33d1a9deacec88e4dda3f099c5f80b671baf8bc413a09fb2a05b27172a88f084",
+  "textures/Argonia/Gideon/ochre_n.dds": "c34d5d3077b4c609daff8f0024abc9678f4ea66d696a59c9fe94ff192aba167a",
+  "textures/Argonia/Gideon/quarry.dds": "bb60c6a91b7b49e6f9556bea756117f7e651729621ec4fc48b367d2afb4b3476",
+  "textures/Argonia/Gideon/quarry_n.dds": "151d5dc0749b41c0227312dcce65d34afdc624b5e39b7f4c7bf11b127de8f925",
+  "textures/Argonia/Gideon/lozenge.dds": "75447afed94b29aac3688a2d4377bdf6a49718f6b6e4efed2625067122960796",
+  "textures/Argonia/Gideon/lozenge_n.dds": "0a668c0876e96077756850c9770a3cbf2a883b319ce6758f94de0bda85642dcc"
+ }
+}

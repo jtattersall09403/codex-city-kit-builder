@@ -1,0 +1,2124 @@
+{
+ "script": "2e4842ce0b90b58725edff9e72a559977682d1906cdd7ea4a1ae071fce4c7164",
+ "atlas": [
+  "fa92dddddac9bff8e28e55c41d05c51ddb5b7e6f3eda382cec50359abf683977",
+  "e9b843af3fe70f423b8658edf584a1c39934c8e5a46796c03c6e14ddb2b29c98",
+  "f972b91c1cd5b34d49e56416c4f434c74e250a02c8dc630e6af1f7d913e1477b"
+ ],
+ "hulls": [
+  [
+   0.0,
+   0.0,
+   -0.468,
+   6.37,
+   4,
+   0.936,
+   1.0,
+   -0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  [
+   -2.99,
+   0.0,
+   0.024,
+   0.39,
+   4.0,
+   0.378,
+   1.0,
+   -0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  [
+   2.99,
+   0.0,
+   0.024,
+   0.39,
+   4.0,
+   0.378,
+   1.0,
+   -0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "grid": {
+  "along": 18097,
+  "across": 782,
+  "samples": 14151854
+ },
+ "streams": {
+  "collision": {
+   "sections": {
+    "inner2": {
+     "samples": 7986,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -0.0,
+     "below100": 1331,
+     "versusCollision": {
+      "samples": 7986,
+      "missing": 0,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    },
+    "outer2": {
+     "samples": 7986,
+     "missing": 1210,
+     "lowOrMissing": 1210,
+     "northLow": 1210,
+     "minMM": -28.0,
+     "below100": 121,
+     "versusCollision": {
+      "samples": 7986,
+      "missing": 1210,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": [
+      [
+       -4.006,
+       3.185
+      ],
+      [
+       -4.0059,
+       3.185
+      ]
+     ]
+    },
+    "shoulders": {
+     "samples": 90508,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": 213.0,
+     "below100": 0,
+     "versusCollision": {
+      "samples": 90508,
+      "missing": 0,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    },
+    "body": {
+     "samples": 934362,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": 213.0,
+     "below100": 0,
+     "versusCollision": {
+      "samples": 934362,
+      "missing": 0,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    }
+   },
+   "mortar": {
+    "inner2": {
+     "samples": 34848,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -0.0,
+     "below100": 5808,
+     "versusCollision": {
+      "samples": 34848,
+      "missing": 0,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    },
+    "outer2": {
+     "samples": 34848,
+     "missing": 4840,
+     "lowOrMissing": 4840,
+     "northLow": 4840,
+     "minMM": -28.0,
+     "below100": 968,
+     "versusCollision": {
+      "samples": 34848,
+      "missing": 4840,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": [
+      [
+       -7.206,
+       3.185
+      ],
+      [
+       -7.2059,
+       3.185
+      ]
+     ]
+    },
+    "shoulders": {
+     "samples": 394944,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": 213.0,
+     "below100": 0,
+     "versusCollision": {
+      "samples": 394944,
+      "missing": 0,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    },
+    "body": {
+     "samples": 4077216,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": 213.0,
+     "below100": 0,
+     "versusCollision": {
+      "samples": 4077216,
+      "missing": 0,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    }
+   },
+   "backing": {
+    "inner2": {
+     "samples": 8712,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -0.0,
+     "below100": 1452,
+     "versusCollision": {
+      "samples": 8712,
+      "missing": 0,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    },
+    "outer2": {
+     "samples": 8712,
+     "missing": 1210,
+     "lowOrMissing": 1210,
+     "northLow": 1210,
+     "minMM": -28.0,
+     "below100": 242,
+     "versusCollision": {
+      "samples": 8712,
+      "missing": 1210,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": [
+      [
+       -4.027,
+       3.185
+      ],
+      [
+       -4.0269,
+       3.185
+      ]
+     ]
+    },
+    "shoulders": {
+     "samples": 98736,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": 213.0,
+     "below100": 0,
+     "versusCollision": {
+      "samples": 98736,
+      "missing": 0,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    },
+    "body": {
+     "samples": 1019304,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": 213.0,
+     "below100": 0,
+     "versusCollision": {
+      "samples": 1019304,
+      "missing": 0,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    }
+   },
+   "west": {
+    "inner2": {
+     "samples": 366,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": 95.5,
+     "below100": 61,
+     "versusCollision": {
+      "samples": 366,
+      "missing": 0,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    },
+    "outer2": {
+     "samples": 366,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": 95.5,
+     "below100": 61,
+     "versusCollision": {
+      "samples": 366,
+      "missing": 0,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    },
+    "shoulders": {
+     "samples": 4148,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": 213.0,
+     "below100": 0,
+     "versusCollision": {
+      "samples": 4148,
+      "missing": 0,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    },
+    "body": {
+     "samples": 42822,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": 213.0,
+     "below100": 0,
+     "versusCollision": {
+      "samples": 42822,
+      "missing": 0,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    }
+   },
+   "east": {
+    "inner2": {
+     "samples": 366,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -28.0,
+     "below100": 66,
+     "versusCollision": {
+      "samples": 366,
+      "missing": 0,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    },
+    "outer2": {
+     "samples": 366,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -28.0,
+     "below100": 66,
+     "versusCollision": {
+      "samples": 366,
+      "missing": 0,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    },
+    "shoulders": {
+     "samples": 4148,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -28.0,
+     "below100": 68,
+     "versusCollision": {
+      "samples": 4148,
+      "missing": 0,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    },
+    "body": {
+     "samples": 42822,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -28.0,
+     "below100": 702,
+     "versusCollision": {
+      "samples": 42822,
+      "missing": 0,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    }
+   },
+   "between": {
+    "inner2": {
+     "samples": 56304,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -0.0,
+     "below100": 9384,
+     "versusCollision": {
+      "samples": 56304,
+      "missing": 0,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    },
+    "outer2": {
+     "samples": 56304,
+     "missing": 7918,
+     "lowOrMissing": 7918,
+     "northLow": 7918,
+     "minMM": -28.0,
+     "below100": 1466,
+     "versusCollision": {
+      "samples": 56304,
+      "missing": 7918,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": [
+      [
+       -7.99,
+       3.185
+      ],
+      [
+       -7.985,
+       3.185
+      ]
+     ]
+    },
+    "shoulders": {
+     "samples": 638112,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": 213.0,
+     "below100": 0,
+     "versusCollision": {
+      "samples": 638112,
+      "missing": 0,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    },
+    "body": {
+     "samples": 6587568,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": 213.0,
+     "below100": 0,
+     "versusCollision": {
+      "samples": 6587568,
+      "missing": 0,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    }
+   },
+   "all": {
+    "inner2": {
+     "samples": 108582,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -28.0,
+     "below100": 18102,
+     "versusCollision": {
+      "samples": 108582,
+      "missing": 0,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    },
+    "outer2": {
+     "samples": 108582,
+     "missing": 15178,
+     "lowOrMissing": 15178,
+     "northLow": 15178,
+     "minMM": -28.0,
+     "below100": 2924,
+     "versusCollision": {
+      "samples": 108582,
+      "missing": 15178,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": [
+      [
+       -7.99,
+       3.185
+      ],
+      [
+       -7.985,
+       3.185
+      ]
+     ]
+    },
+    "shoulders": {
+     "samples": 1230596,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -28.0,
+     "below100": 68,
+     "versusCollision": {
+      "samples": 1230596,
+      "missing": 0,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    },
+    "body": {
+     "samples": 12704094,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -28.0,
+     "below100": 702,
+     "versusCollision": {
+      "samples": 12704094,
+      "missing": 0,
+      "minMM": 0.0,
+      "maxMM": 0.0,
+      "absMM": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    }
+   }
+  },
+  "render": {
+   "sections": {
+    "inner2": {
+     "samples": 7986,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -13.551,
+     "below100": 7986,
+     "versusCollision": {
+      "samples": 7986,
+      "missing": 0,
+      "minMM": -226.548,
+      "maxMM": -13.526,
+      "absMM": [
+       225.656,
+       226.543,
+       226.546,
+       226.548
+      ],
+      "over50": 6655,
+      "over100": 6655
+     },
+     "examples": []
+    },
+    "outer2": {
+     "samples": 7986,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -12.577,
+     "below100": 7986,
+     "versusCollision": {
+      "samples": 7986,
+      "missing": 1210,
+      "minMM": -225.577,
+      "maxMM": 16.148,
+      "absMM": [
+       225.471,
+       225.564,
+       225.573,
+       225.577
+      ],
+      "over50": 6655,
+      "over100": 6655
+     },
+     "examples": []
+    },
+    "shoulders": {
+     "samples": 90508,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -13.542,
+     "below100": 41261,
+     "versusCollision": {
+      "samples": 90508,
+      "missing": 0,
+      "minMM": -226.542,
+      "maxMM": -14.435,
+      "absMM": [
+       42.927,
+       226.52,
+       226.533,
+       226.542
+      ],
+      "over50": 42592,
+      "over100": 41261
+     },
+     "examples": []
+    },
+    "body": {
+     "samples": 934362,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": 174.331,
+     "below100": 0,
+     "versusCollision": {
+      "samples": 934362,
+      "missing": 0,
+      "minMM": -38.669,
+      "maxMM": -13.077,
+      "absMM": [
+       20.448,
+       38.238,
+       38.594,
+       38.669
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    }
+   },
+   "mortar": {
+    "inner2": {
+     "samples": 34848,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -37.953,
+     "below100": 34848,
+     "versusCollision": {
+      "samples": 34848,
+      "missing": 0,
+      "minMM": -250.953,
+      "maxMM": -28.0,
+      "absMM": [
+       248.575,
+       250.941,
+       250.95,
+       250.953
+      ],
+      "over50": 29040,
+      "over100": 29040
+     },
+     "examples": []
+    },
+    "outer2": {
+     "samples": 34848,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -13.868,
+     "below100": 34848,
+     "versusCollision": {
+      "samples": 34848,
+      "missing": 4840,
+      "minMM": -226.868,
+      "maxMM": 15.298,
+      "absMM": [
+       226.096,
+       226.864,
+       226.867,
+       226.868
+      ],
+      "over50": 29040,
+      "over100": 29040
+     },
+     "examples": []
+    },
+    "shoulders": {
+     "samples": 394944,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -38.039,
+     "below100": 183288,
+     "versusCollision": {
+      "samples": 394944,
+      "missing": 0,
+      "minMM": -251.039,
+      "maxMM": -15.503,
+      "absMM": [
+       43.959,
+       250.846,
+       251.011,
+       251.039
+      ],
+      "over50": 194568,
+      "over100": 184404
+     },
+     "examples": []
+    },
+    "body": {
+     "samples": 4077216,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": 174.531,
+     "below100": 0,
+     "versusCollision": {
+      "samples": 4077216,
+      "missing": 0,
+      "minMM": -38.469,
+      "maxMM": -13.944,
+      "absMM": [
+       20.641,
+       37.646,
+       38.186,
+       38.469
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    }
+   },
+   "backing": {
+    "inner2": {
+     "samples": 8712,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -31.904,
+     "below100": 5712,
+     "versusCollision": {
+      "samples": 8712,
+      "missing": 0,
+      "minMM": -244.904,
+      "maxMM": -13.57,
+      "absMM": [
+       79.976,
+       226.578,
+       244.897,
+       244.904
+      ],
+      "over50": 4932,
+      "over100": 4260
+     },
+     "examples": []
+    },
+    "outer2": {
+     "samples": 8712,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -13.41,
+     "below100": 7164,
+     "versusCollision": {
+      "samples": 8712,
+      "missing": 1210,
+      "minMM": -226.41,
+      "maxMM": 86.696,
+      "absMM": [
+       225.257,
+       225.316,
+       226.406,
+       226.41
+      ],
+      "over50": 5966,
+      "over100": 5736
+     },
+     "examples": []
+    },
+    "shoulders": {
+     "samples": 98736,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -31.922,
+     "below100": 9168,
+     "versusCollision": {
+      "samples": 98736,
+      "missing": 0,
+      "minMM": -244.922,
+      "maxMM": -1.452,
+      "absMM": [
+       13.266,
+       225.256,
+       226.56,
+       244.922
+      ],
+      "over50": 10410,
+      "over100": 9420
+     },
+     "examples": []
+    },
+    "body": {
+     "samples": 1019304,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": 202.099,
+     "below100": 0,
+     "versusCollision": {
+      "samples": 1019304,
+      "missing": 0,
+      "minMM": -10.901,
+      "maxMM": 2.516,
+      "absMM": [
+       2.356,
+       7.389,
+       8.674,
+       10.901
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    }
+   },
+   "west": {
+    "inner2": {
+     "samples": 366,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -13.538,
+     "below100": 366,
+     "versusCollision": {
+      "samples": 366,
+      "missing": 0,
+      "minMM": -226.535,
+      "maxMM": -109.026,
+      "absMM": [
+       225.669,
+       226.532,
+       226.535,
+       226.535
+      ],
+      "over50": 366,
+      "over100": 366
+     },
+     "examples": []
+    },
+    "outer2": {
+     "samples": 366,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -12.516,
+     "below100": 366,
+     "versusCollision": {
+      "samples": 366,
+      "missing": 0,
+      "minMM": -225.516,
+      "maxMM": -107.352,
+      "absMM": [
+       225.359,
+       225.507,
+       225.513,
+       225.516
+      ],
+      "over50": 366,
+      "over100": 366
+     },
+     "examples": []
+    },
+    "shoulders": {
+     "samples": 4148,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -13.529,
+     "below100": 1891,
+     "versusCollision": {
+      "samples": 4148,
+      "missing": 0,
+      "minMM": -226.529,
+      "maxMM": -14.435,
+      "absMM": [
+       42.927,
+       226.513,
+       226.523,
+       226.529
+      ],
+      "over50": 1952,
+      "over100": 1891
+     },
+     "examples": []
+    },
+    "body": {
+     "samples": 42822,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": 174.332,
+     "below100": 0,
+     "versusCollision": {
+      "samples": 42822,
+      "missing": 0,
+      "minMM": -38.668,
+      "maxMM": -14.44,
+      "absMM": [
+       34.79,
+       38.444,
+       38.626,
+       38.668
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    }
+   },
+   "east": {
+    "inner2": {
+     "samples": 366,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -31.917,
+     "below100": 366,
+     "versusCollision": {
+      "samples": 366,
+      "missing": 0,
+      "minMM": -244.917,
+      "maxMM": -0.773,
+      "absMM": [
+       241.771,
+       244.915,
+       244.917,
+       244.917
+      ],
+      "over50": 300,
+      "over100": 300
+     },
+     "examples": []
+    },
+    "outer2": {
+     "samples": 366,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -33.381,
+     "below100": 366,
+     "versusCollision": {
+      "samples": 366,
+      "missing": 0,
+      "minMM": -246.381,
+      "maxMM": 14.598,
+      "absMM": [
+       228.333,
+       232.495,
+       246.381,
+       246.381
+      ],
+      "over50": 300,
+      "over100": 300
+     },
+     "examples": []
+    },
+    "shoulders": {
+     "samples": 4148,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -33.37,
+     "below100": 3985,
+     "versusCollision": {
+      "samples": 4148,
+      "missing": 0,
+      "minMM": -246.37,
+      "maxMM": 8.392,
+      "absMM": [
+       232.423,
+       244.971,
+       246.345,
+       246.37
+      ],
+      "over50": 3960,
+      "over100": 3927
+     },
+     "examples": []
+    },
+    "body": {
+     "samples": 42822,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -33.306,
+     "below100": 11481,
+     "versusCollision": {
+      "samples": 42822,
+      "missing": 0,
+      "minMM": -246.306,
+      "maxMM": 8.252,
+      "absMM": [
+       19.243,
+       241.772,
+       245.977,
+       246.306
+      ],
+      "over50": 11345,
+      "over100": 10908
+     },
+     "examples": []
+    }
+   },
+   "between": {
+    "inner2": {
+     "samples": 56304,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -156.305,
+     "below100": 16728,
+     "versusCollision": {
+      "samples": 56304,
+      "missing": 0,
+      "minMM": -251.191,
+      "maxMM": 194.095,
+      "absMM": [
+       22.18,
+       248.96,
+       250.718,
+       251.191
+      ],
+      "over50": 18302,
+      "over100": 16850
+     },
+     "examples": []
+    },
+    "outer2": {
+     "samples": 56304,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -153.828,
+     "below100": 20820,
+     "versusCollision": {
+      "samples": 56304,
+      "missing": 7918,
+      "minMM": -366.828,
+      "maxMM": 225.211,
+      "absMM": [
+       21.329,
+       226.405,
+       365.652,
+       366.828
+      ],
+      "over50": 18841,
+      "over100": 17389
+     },
+     "examples": []
+    },
+    "shoulders": {
+     "samples": 638112,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -38.043,
+     "below100": 6781,
+     "versusCollision": {
+      "samples": 638112,
+      "missing": 0,
+      "minMM": -251.043,
+      "maxMM": 2.422,
+      "absMM": [
+       10.977,
+       19.245,
+       224.872,
+       251.043
+      ],
+      "over50": 7035,
+      "over100": 6781
+     },
+     "examples": []
+    },
+    "body": {
+     "samples": 6587568,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": 193.882,
+     "below100": 0,
+     "versusCollision": {
+      "samples": 6587568,
+      "missing": 0,
+      "minMM": -19.118,
+      "maxMM": 3.177,
+      "absMM": [
+       1.17,
+       2.999,
+       11.856,
+       19.118
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    }
+   },
+   "all": {
+    "inner2": {
+     "samples": 108582,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -156.305,
+     "below100": 66006,
+     "versusCollision": {
+      "samples": 108582,
+      "missing": 0,
+      "minMM": -251.191,
+      "maxMM": 194.095,
+      "absMM": [
+       176.199,
+       250.839,
+       250.946,
+       251.191
+      ],
+      "over50": 59595,
+      "over100": 57471
+     },
+     "examples": []
+    },
+    "outer2": {
+     "samples": 108582,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -153.828,
+     "below100": 71550,
+     "versusCollision": {
+      "samples": 108582,
+      "missing": 15178,
+      "minMM": -366.828,
+      "maxMM": 225.211,
+      "absMM": [
+       225.28,
+       226.861,
+       228.862,
+       366.828
+      ],
+      "over50": 61168,
+      "over100": 59486
+     },
+     "examples": []
+    },
+    "shoulders": {
+     "samples": 1230596,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -38.043,
+     "below100": 246374,
+     "versusCollision": {
+      "samples": 1230596,
+      "missing": 0,
+      "minMM": -251.043,
+      "maxMM": 8.392,
+      "absMM": [
+       17.078,
+       248.563,
+       250.959,
+       251.043
+      ],
+      "over50": 260517,
+      "over100": 247684
+     },
+     "examples": []
+    },
+    "body": {
+     "samples": 12704094,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -33.306,
+     "below100": 11481,
+     "versusCollision": {
+      "samples": 12704094,
+      "missing": 0,
+      "minMM": -246.306,
+      "maxMM": 8.252,
+      "absMM": [
+       2.605,
+       37.152,
+       38.143,
+       246.306
+      ],
+      "over50": 11345,
+      "over100": 10908
+     },
+     "examples": []
+    }
+   }
+  },
+  "far": {
+   "sections": {
+    "inner2": {
+     "samples": 7986,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -13.453,
+     "below100": 5237,
+     "versusCollision": {
+      "samples": 7986,
+      "missing": 0,
+      "minMM": -226.446,
+      "maxMM": 0.815,
+      "absMM": [
+       46.782,
+       226.443,
+       226.446,
+       226.446
+      ],
+      "over50": 3983,
+      "over100": 3928
+     },
+     "examples": []
+    },
+    "outer2": {
+     "samples": 7986,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -12.532,
+     "below100": 4708,
+     "versusCollision": {
+      "samples": 7986,
+      "missing": 1210,
+      "minMM": -225.532,
+      "maxMM": 243.212,
+      "absMM": [
+       174.446,
+       225.522,
+       225.531,
+       243.212
+      ],
+      "over50": 4064,
+      "over100": 3929
+     },
+     "examples": []
+    },
+    "shoulders": {
+     "samples": 90508,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -13.44,
+     "below100": 13321,
+     "versusCollision": {
+      "samples": 90508,
+      "missing": 0,
+      "minMM": -226.44,
+      "maxMM": 2.706,
+      "absMM": [
+       2.647,
+       225.616,
+       226.43,
+       226.44
+      ],
+      "over50": 15004,
+      "over100": 13574
+     },
+     "examples": []
+    },
+    "body": {
+     "samples": 934362,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": 174.592,
+     "below100": 0,
+     "versusCollision": {
+      "samples": 934362,
+      "missing": 0,
+      "minMM": -38.408,
+      "maxMM": 2.641,
+      "absMM": [
+       2.013,
+       37.943,
+       38.316,
+       38.408
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    }
+   },
+   "mortar": {
+    "inner2": {
+     "samples": 34848,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -37.949,
+     "below100": 14388,
+     "versusCollision": {
+      "samples": 34848,
+      "missing": 0,
+      "minMM": -250.949,
+      "maxMM": 215.623,
+      "absMM": [
+       34.685,
+       250.361,
+       250.944,
+       250.949
+      ],
+      "over50": 13788,
+      "over100": 13238
+     },
+     "examples": []
+    },
+    "outer2": {
+     "samples": 34848,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -13.867,
+     "below100": 18456,
+     "versusCollision": {
+      "samples": 34848,
+      "missing": 4840,
+      "minMM": -226.867,
+      "maxMM": 239.214,
+      "absMM": [
+       91.382,
+       226.863,
+       226.866,
+       239.214
+      ],
+      "over50": 16418,
+      "over100": 14498
+     },
+     "examples": []
+    },
+    "shoulders": {
+     "samples": 394944,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -37.962,
+     "below100": 54658,
+     "versusCollision": {
+      "samples": 394944,
+      "missing": 0,
+      "minMM": -250.962,
+      "maxMM": 2.622,
+      "absMM": [
+       2.333,
+       244.207,
+       250.393,
+       250.962
+      ],
+      "over50": 61582,
+      "over100": 55396
+     },
+     "examples": []
+    },
+    "body": {
+     "samples": 4077216,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": 174.654,
+     "below100": 0,
+     "versusCollision": {
+      "samples": 4077216,
+      "missing": 0,
+      "minMM": -38.346,
+      "maxMM": 2.616,
+      "absMM": [
+       2.264,
+       37.551,
+       38.084,
+       38.346
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    }
+   },
+   "backing": {
+    "inner2": {
+     "samples": 8712,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -31.896,
+     "below100": 2904,
+     "versusCollision": {
+      "samples": 8712,
+      "missing": 0,
+      "minMM": -175.574,
+      "maxMM": -0.884,
+      "absMM": [
+       7.179,
+       173.898,
+       175.247,
+       175.574
+      ],
+      "over50": 1452,
+      "over100": 1452
+     },
+     "examples": []
+    },
+    "outer2": {
+     "samples": 8712,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -0.503,
+     "below100": 4356,
+     "versusCollision": {
+      "samples": 8712,
+      "missing": 1210,
+      "minMM": -213.503,
+      "maxMM": 51.171,
+      "absMM": [
+       25.746,
+       213.311,
+       213.466,
+       213.503
+      ],
+      "over50": 2952,
+      "over100": 2904
+     },
+     "examples": []
+    },
+    "shoulders": {
+     "samples": 98736,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": 212.074,
+     "below100": 0,
+     "versusCollision": {
+      "samples": 98736,
+      "missing": 0,
+      "minMM": -0.926,
+      "maxMM": 2.702,
+      "absMM": [
+       1.08,
+       2.689,
+       2.7,
+       2.702
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    },
+    "body": {
+     "samples": 1019304,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": 212.109,
+     "below100": 0,
+     "versusCollision": {
+      "samples": 1019304,
+      "missing": 0,
+      "minMM": -0.891,
+      "maxMM": 2.636,
+      "absMM": [
+       1.084,
+       2.501,
+       2.609,
+       2.636
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    }
+   },
+   "west": {
+    "inner2": {
+     "samples": 366,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -13.449,
+     "below100": 316,
+     "versusCollision": {
+      "samples": 366,
+      "missing": 0,
+      "minMM": -226.446,
+      "maxMM": 0.815,
+      "absMM": [
+       211.915,
+       226.445,
+       226.446,
+       226.446
+      ],
+      "over50": 323,
+      "over100": 318
+     },
+     "examples": []
+    },
+    "outer2": {
+     "samples": 366,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -12.529,
+     "below100": 190,
+     "versusCollision": {
+      "samples": 366,
+      "missing": 0,
+      "minMM": -225.529,
+      "maxMM": 119.712,
+      "absMM": [
+       119.71,
+       225.522,
+       225.527,
+       225.529
+      ],
+      "over50": 235,
+      "over100": 223
+     },
+     "examples": []
+    },
+    "shoulders": {
+     "samples": 4148,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -13.44,
+     "below100": 871,
+     "versusCollision": {
+      "samples": 4148,
+      "missing": 0,
+      "minMM": -226.44,
+      "maxMM": 2.201,
+      "absMM": [
+       16.556,
+       226.421,
+       226.436,
+       226.44
+      ],
+      "over50": 993,
+      "over100": 890
+     },
+     "examples": []
+    },
+    "body": {
+     "samples": 42822,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": 174.591,
+     "below100": 0,
+     "versusCollision": {
+      "samples": 42822,
+      "missing": 0,
+      "minMM": -38.409,
+      "maxMM": 2.14,
+      "absMM": [
+       13.998,
+       38.195,
+       38.37,
+       38.409
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    }
+   },
+   "east": {
+    "inner2": {
+     "samples": 366,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -31.913,
+     "below100": 171,
+     "versusCollision": {
+      "samples": 366,
+      "missing": 0,
+      "minMM": -244.913,
+      "maxMM": 206.687,
+      "absMM": [
+       31.907,
+       241.772,
+       241.773,
+       244.913
+      ],
+      "over50": 107,
+      "over100": 107
+     },
+     "examples": []
+    },
+    "outer2": {
+     "samples": 366,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -33.381,
+     "below100": 244,
+     "versusCollision": {
+      "samples": 366,
+      "missing": 0,
+      "minMM": -246.381,
+      "maxMM": 40.585,
+      "absMM": [
+       59.119,
+       226.443,
+       246.377,
+       246.381
+      ],
+      "over50": 184,
+      "over100": 178
+     },
+     "examples": []
+    },
+    "shoulders": {
+     "samples": 4148,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -33.37,
+     "below100": 1026,
+     "versusCollision": {
+      "samples": 4148,
+      "missing": 0,
+      "minMM": -246.37,
+      "maxMM": 243.706,
+      "absMM": [
+       2.644,
+       241.772,
+       246.309,
+       246.37
+      ],
+      "over50": 1047,
+      "over100": 1004
+     },
+     "examples": []
+    },
+    "body": {
+     "samples": 42822,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -33.306,
+     "below100": 10441,
+     "versusCollision": {
+      "samples": 42822,
+      "missing": 0,
+      "minMM": -246.306,
+      "maxMM": 243.64,
+      "absMM": [
+       1.876,
+       227.5,
+       241.773,
+       246.306
+      ],
+      "over50": 9965,
+      "over100": 9898
+     },
+     "examples": []
+    }
+   },
+   "between": {
+    "inner2": {
+     "samples": 56304,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -156.434,
+     "below100": 12828,
+     "versusCollision": {
+      "samples": 56304,
+      "missing": 0,
+      "minMM": -250.904,
+      "maxMM": 215.604,
+      "absMM": [
+       2.484,
+       248.99,
+       249.972,
+       250.904
+      ],
+      "over50": 12614,
+      "over100": 11654
+     },
+     "examples": []
+    },
+    "outer2": {
+     "samples": 56304,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -151.116,
+     "below100": 17196,
+     "versusCollision": {
+      "samples": 56304,
+      "missing": 7918,
+      "minMM": -364.116,
+      "maxMM": 243.194,
+      "absMM": [
+       1.637,
+       226.384,
+       242.598,
+       364.116
+      ],
+      "over50": 15760,
+      "over100": 13842
+     },
+     "examples": []
+    },
+    "shoulders": {
+     "samples": 638112,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": 193.999,
+     "below100": 0,
+     "versusCollision": {
+      "samples": 638112,
+      "missing": 0,
+      "minMM": -19.001,
+      "maxMM": 2.704,
+      "absMM": [
+       1.026,
+       2.741,
+       3.562,
+       19.001
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    },
+    "body": {
+     "samples": 6587568,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": 209.264,
+     "below100": 0,
+     "versusCollision": {
+      "samples": 6587568,
+      "missing": 0,
+      "minMM": -3.736,
+      "maxMM": 2.638,
+      "absMM": [
+       0.994,
+       2.375,
+       2.882,
+       3.736
+      ],
+      "over50": 0,
+      "over100": 0
+     },
+     "examples": []
+    }
+   },
+   "all": {
+    "inner2": {
+     "samples": 108582,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -156.434,
+     "below100": 35844,
+     "versusCollision": {
+      "samples": 108582,
+      "missing": 0,
+      "minMM": -250.949,
+      "maxMM": 215.623,
+      "absMM": [
+       3.182,
+       249.348,
+       250.936,
+       250.949
+      ],
+      "over50": 32267,
+      "over100": 30697
+     },
+     "examples": []
+    },
+    "outer2": {
+     "samples": 108582,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -151.116,
+     "below100": 45150,
+     "versusCollision": {
+      "samples": 108582,
+      "missing": 15178,
+      "minMM": -364.116,
+      "maxMM": 243.212,
+      "absMM": [
+       2.329,
+       226.428,
+       239.203,
+       364.116
+      ],
+      "over50": 39613,
+      "over100": 35574
+     },
+     "examples": []
+    },
+    "shoulders": {
+     "samples": 1230596,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -37.962,
+     "below100": 69876,
+     "versusCollision": {
+      "samples": 1230596,
+      "missing": 0,
+      "minMM": -250.962,
+      "maxMM": 243.706,
+      "absMM": [
+       1.274,
+       198.558,
+       248.752,
+       250.962
+      ],
+      "over50": 78626,
+      "over100": 70864
+     },
+     "examples": []
+    },
+    "body": {
+     "samples": 12704094,
+     "missing": 0,
+     "lowOrMissing": 0,
+     "northLow": 0,
+     "minMM": -33.306,
+     "below100": 10441,
+     "versusCollision": {
+      "samples": 12704094,
+      "missing": 0,
+      "minMM": -246.306,
+      "maxMM": 243.64,
+      "absMM": [
+       1.225,
+       37.08,
+       37.95,
+       246.306
+      ],
+      "over50": 9965,
+      "over100": 9898
+     },
+     "examples": []
+    }
+   }
+  }
+ },
+ "collisionInset": {
+  "offsets": [
+   -3.1849,
+   -2.7951,
+   2.7951,
+   3.1849
+  ],
+  "level": {
+   "samples": 72388,
+   "missing": 0,
+   "minMM": 213.0,
+   "maxMM": 213.0,
+   "absMM": [
+    213.0,
+    213.0,
+    213.0,
+    213.0
+   ],
+   "over50": 72388,
+   "over100": 72388
+  },
+  "edgeFailures": {
+   "-3185": 0,
+   "-2795": 0,
+   "2795": 0,
+   "3185": 15178
+  },
+  "endLineMM": [
+   -28.0
+  ]
+ }
+}

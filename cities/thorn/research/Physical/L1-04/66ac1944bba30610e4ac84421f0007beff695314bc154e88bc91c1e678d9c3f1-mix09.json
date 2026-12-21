@@ -1,0 +1,378 @@
+{
+ "script": "753e190d93c77e8e5b18a3cf1ebf95ca6ec86a815cd48ac211e4dae474717594",
+ "files": {
+  "placements.json": "9dccc259aa13052700cdc29fff35c8c754461560734ad541de49933ecdab1fdd",
+  "ARGGidCauseway.nif": "fde9304bede8cd09322319db9e120991bfff879228a8922ecab25c59a3edc42c",
+  "ARGGidCauseway_lod_0.nif": "0f0e3a8c376030c0e9c7d385beaca94c15fc4d017b683460bb0f31d53dfafa13"
+ },
+ "results": {
+  "near": {
+   "tread": {
+    "surface": {
+     "samples": 4853721,
+     "missing": 0,
+     "minMM": -46.066,
+     "maxMM": 26.969,
+     "absMM": [
+      8.129,
+      24.207,
+      42.461,
+      46.066
+     ],
+     "over50": 0,
+     "over100": 0
+    },
+    "hit": {
+     "samples": 4853721,
+     "missing": 0,
+     "minMM": -0.0,
+     "maxMM": -0.0,
+     "absMM": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "over50": 0,
+     "over100": 0
+    },
+    "difference": {
+     "samples": 4853721,
+     "missing": 0,
+     "minMM": -46.066,
+     "maxMM": 26.969,
+     "absMM": [
+      8.129,
+      24.207,
+      42.461,
+      46.066
+     ],
+     "over50": 0,
+     "over100": 0
+    },
+    "lowOrMissing": 0
+   },
+   "coping": {
+    "surface": {
+     "samples": 691242,
+     "missing": 0,
+     "minMM": 174.358,
+     "maxMM": 216.174,
+     "absMM": [
+      212.434,
+      215.714,
+      215.968,
+      216.174
+     ],
+     "over50": 691242,
+     "over100": 691242
+    },
+    "hit": {
+     "samples": 691242,
+     "missing": 0,
+     "minMM": 213.0,
+     "maxMM": 213.0,
+     "absMM": [
+      213.0,
+      213.0,
+      213.0,
+      213.0
+     ],
+     "over50": 691242,
+     "over100": 691242
+    },
+    "difference": {
+     "samples": 691242,
+     "missing": 0,
+     "minMM": -38.642,
+     "maxMM": 3.174,
+     "absMM": [
+      1.243,
+      15.689,
+      34.763,
+      38.642
+     ],
+     "over50": 0,
+     "over100": 0
+    },
+    "lowOrMissing": 0
+   }
+  },
+  "far": {
+   "tread": {
+    "surface": {
+     "samples": 4853721,
+     "missing": 0,
+     "minMM": -40.417,
+     "maxMM": 26.471,
+     "absMM": [
+      8.272,
+      26.17,
+      39.361,
+      40.417
+     ],
+     "over50": 0,
+     "over100": 0
+    },
+    "hit": {
+     "samples": 4853721,
+     "missing": 0,
+     "minMM": -0.0,
+     "maxMM": -0.0,
+     "absMM": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "over50": 0,
+     "over100": 0
+    },
+    "difference": {
+     "samples": 4853721,
+     "missing": 0,
+     "minMM": -40.417,
+     "maxMM": 26.471,
+     "absMM": [
+      8.272,
+      26.17,
+      39.361,
+      40.417
+     ],
+     "over50": 0,
+     "over100": 0
+    },
+    "lowOrMissing": 0
+   },
+   "coping": {
+    "surface": {
+     "samples": 691242,
+     "missing": 0,
+     "minMM": 174.613,
+     "maxMM": 215.621,
+     "absMM": [
+      212.785,
+      215.25,
+      215.474,
+      215.621
+     ],
+     "over50": 691242,
+     "over100": 691242
+    },
+    "hit": {
+     "samples": 691242,
+     "missing": 0,
+     "minMM": 213.0,
+     "maxMM": 213.0,
+     "absMM": [
+      213.0,
+      213.0,
+      213.0,
+      213.0
+     ],
+     "over50": 691242,
+     "over100": 691242
+    },
+    "difference": {
+     "samples": 691242,
+     "missing": 0,
+     "minMM": -38.387,
+     "maxMM": 2.621,
+     "absMM": [
+      1.005,
+      2.423,
+      3.608,
+      38.387
+     ],
+     "over50": 0,
+     "over100": 0
+    },
+    "lowOrMissing": 0
+   }
+  },
+  "nearFirst": {
+   "tread": {
+    "surface": {
+     "samples": 4853721,
+     "missing": 0,
+     "minMM": -63.186,
+     "maxMM": 26.969,
+     "absMM": [
+      8.182,
+      25.054,
+      39.796,
+      63.186
+     ],
+     "over50": 293,
+     "over100": 0
+    },
+    "hit": {
+     "samples": 4853721,
+     "missing": 0,
+     "minMM": -0.0,
+     "maxMM": -0.0,
+     "absMM": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "over50": 0,
+     "over100": 0
+    },
+    "difference": {
+     "samples": 4853721,
+     "missing": 0,
+     "minMM": -63.186,
+     "maxMM": 26.969,
+     "absMM": [
+      8.182,
+      25.055,
+      39.796,
+      63.186
+     ],
+     "over50": 293,
+     "over100": 0
+    },
+    "lowOrMissing": 0
+   },
+   "coping": {
+    "surface": {
+     "samples": 691242,
+     "missing": 0,
+     "minMM": 174.358,
+     "maxMM": 216.174,
+     "absMM": [
+      212.609,
+      215.487,
+      215.883,
+      216.174
+     ],
+     "over50": 691242,
+     "over100": 691242
+    },
+    "hit": {
+     "samples": 691242,
+     "missing": 0,
+     "minMM": 213.0,
+     "maxMM": 213.0,
+     "absMM": [
+      213.0,
+      213.0,
+      213.0,
+      213.0
+     ],
+     "over50": 691242,
+     "over100": 691242
+    },
+    "difference": {
+     "samples": 691242,
+     "missing": 0,
+     "minMM": -38.642,
+     "maxMM": 3.174,
+     "absMM": [
+      1.126,
+      3.688,
+      25.471,
+      38.642
+     ],
+     "over50": 0,
+     "over100": 0
+    },
+    "lowOrMissing": 0
+   }
+  },
+  "farFirst": {
+   "tread": {
+    "surface": {
+     "samples": 4853721,
+     "missing": 0,
+     "minMM": -63.503,
+     "maxMM": 26.969,
+     "absMM": [
+      8.183,
+      25.055,
+      39.841,
+      63.503
+     ],
+     "over50": 354,
+     "over100": 0
+    },
+    "hit": {
+     "samples": 4853721,
+     "missing": 0,
+     "minMM": -0.0,
+     "maxMM": -0.0,
+     "absMM": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "over50": 0,
+     "over100": 0
+    },
+    "difference": {
+     "samples": 4853721,
+     "missing": 0,
+     "minMM": -63.503,
+     "maxMM": 26.969,
+     "absMM": [
+      8.183,
+      25.055,
+      39.841,
+      63.503
+     ],
+     "over50": 354,
+     "over100": 0
+    },
+    "lowOrMissing": 0
+   },
+   "coping": {
+    "surface": {
+     "samples": 691242,
+     "missing": 0,
+     "minMM": 174.358,
+     "maxMM": 216.174,
+     "absMM": [
+      212.609,
+      215.488,
+      215.883,
+      216.174
+     ],
+     "over50": 691242,
+     "over100": 691242
+    },
+    "hit": {
+     "samples": 691242,
+     "missing": 0,
+     "minMM": 213.0,
+     "maxMM": 213.0,
+     "absMM": [
+      213.0,
+      213.0,
+      213.0,
+      213.0
+     ],
+     "over50": 691242,
+     "over100": 691242
+    },
+    "difference": {
+     "samples": 691242,
+     "missing": 0,
+     "minMM": -38.642,
+     "maxMM": 3.174,
+     "absMM": [
+      1.126,
+      3.585,
+      24.914,
+      38.642
+     ],
+     "over50": 0,
+     "over100": 0
+    },
+    "lowOrMissing": 0
+   }
+  }
+ }
+}

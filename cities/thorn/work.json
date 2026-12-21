@@ -419,6 +419,44 @@
       "Review/Physical/L1-04/5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2-walk.json": "5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2",
       "Review/Physical/L1-04/c676c4744e2573d8728501209bb7ebaf2fa6f1e23fb840a2fef87fd7e829d094-registration.json": "c676c4744e2573d8728501209bb7ebaf2fa6f1e23fb840a2fef87fd7e829d094"
      }
+    },
+    {
+     "scope": "9b9b0b954ba555a033200a1f08dfc8a27ded29478cb1b9adfa1c37d67b04bb3a",
+     "reviewer": "Codex • 21 December 2026",
+     "result": "Compared with cc8295e2. The twelve field crossing beds keep the same placement, path sockets, camber and near stone assignments. In the six installed comparisons and four master views the new distant basalt, worn blocks and grates retain the source pattern. Only the two Causeway meshes change. No changes to other cultural stock, room exports or 74 DDS hashes. Continuous backing closes the internal kerb joints. Keep the east coping end, shoulder detail, original support contacts and game costs open.",
+     "original": "e26053d451539b7cd859b8b4a78f74f2988dd31d164f6490802f87012a409490",
+     "inputs": {
+      "plans/holds.json": "bbf7b72096d2a08578f2b7efefeb6e54505dc5a15de65e1f778b7e7427957d9a",
+      "src/drying.py": "7edd1114a1fb50bd382f90c5c2a4f1e67574673bf618d8659d2414fcd7353c9c",
+      "src/graincourt.py": "1f376447dbd1bf40e149a0afe90b28711d6ce716a0a42f98fdeca56100d9b89b",
+      "src/grainwall.py": "d0b0a1c0f886a1237e99e58df17d0bde161dd22e390c730bb5ef28cec8a1e258",
+      "src/high_gable.py": "a387b4841da1da89d896ad884f5d9511220093389f95d93f40cfaeb4e579cfd1",
+      "src/hold.py": "03e6962b47e365da2f5720d9c4e2e39cb1b653cf7b9acf943e629fb42a01ab6b",
+      "src/homestead.py": "ba637f3758c610c98b9b90011101c853afe628ccbb8f85c8fc796c63382f65a6",
+      "src/house.py": "49631e9feba39bd67b5e6935a6d9a253bf4ff9a3eced540839b6e4a3cc96c3cb",
+      "src/joinery.py": "f0c3f90e203222b4f60f12d66c350e6bde75758dda75a7262aa5cd0161a62e93",
+      "src/paving.py": "0495b6c881487504d865b5115fc839a18f1b795a2ab09bdbb80a147a28fcfbef",
+      "src/roofing.py": "cafd95d69987fcd1b90ad8fc5f961d8d87ac3d98d4bbc8fd876524558c6f3d31",
+      "src/shopfloor.py": "b66e15ee01d9be0f72230b7d47e779f7c552e27dda430dc8fc31d4c98713da21",
+      "src/streets.py": "c1a6ca77c3f6a91a1eb020ef41454c6604d61d8355777ad2cc0a28ff039bffb7",
+      "src/thatching.py": "819666de523cb352bf2ca9fcbb48c64e92cef2ac314e31d3f7a3fdd14da768a0",
+      "src/thorn_lens.py": "b6d61d9a2f96daace1d1f2d79850d2f435b038487a9b7786a593d19f7d3fa85f",
+      "src/thorn_rooms.py": "feae66d4907053a96558017ce8abf175204f49d341fd24a87845df47dc1231f7"
+     },
+     "evidence": {
+      "Review/Physical/L1-04/b012b649836a8626852075c0edd2613df1fd801eaea61de31bdcf7df977abf4b-README.md": "b012b649836a8626852075c0edd2613df1fd801eaea61de31bdcf7df977abf4b",
+      "Review/Physical/L1-04/7f213052156e93238dad9b1acd56f33c3b028efdbe1690862992b63a982f966d-change.json": "7f213052156e93238dad9b1acd56f33c3b028efdbe1690862992b63a982f966d",
+      "Review/Physical/L1-04/678d4448f199bc52dc66ee788dd4e42a1278391189ede1e41a89d1cd1131727e-master.json": "678d4448f199bc52dc66ee788dd4e42a1278391189ede1e41a89d1cd1131727e",
+      "Review/Physical/L1-04/c90b674a82676c11523536518ed0b6092b5b470ccc3cd4075d59f20c1ae23be0-master-grey.jpg": "c90b674a82676c11523536518ed0b6092b5b470ccc3cd4075d59f20c1ae23be0",
+      "Review/Physical/L1-04/c6bc5bb03de704e49dfa6400d6b374505a955d68206d6f1e5e0f39a0c3896e8f-master-colour.jpg": "c6bc5bb03de704e49dfa6400d6b374505a955d68206d6f1e5e0f39a0c3896e8f",
+      "Review/Physical/L1-04/ab1cc52ced4ad593b7f5cdfe37f397a9868c4d6d28a0b67a5045376fa1309787-deck-rgb.jpg": "ab1cc52ced4ad593b7f5cdfe37f397a9868c4d6d28a0b67a5045376fa1309787",
+      "Review/Physical/L1-04/1bd6cc3c32f2df126fa419db29a42fcd9be695d23d8dbed1e8df1f26251e2476-deck.json": "1bd6cc3c32f2df126fa419db29a42fcd9be695d23d8dbed1e8df1f26251e2476",
+      "Review/Physical/L1-04/1c4136d1df2c2d9cca9f6d4739b3a8238ad41271a23d79f9c8d409c59fff2d0d-edges.json": "1c4136d1df2c2d9cca9f6d4739b3a8238ad41271a23d79f9c8d409c59fff2d0d",
+      "Review/Physical/L1-04/66ac1944bba30610e4ac84421f0007beff695314bc154e88bc91c1e678d9c3f1-mix09.json": "66ac1944bba30610e4ac84421f0007beff695314bc154e88bc91c1e678d9c3f1",
+      "Review/Physical/L1-04/db0c59c1da6618d36a53f12909c70193892de71028a589ba245a88264f609533-through.json": "db0c59c1da6618d36a53f12909c70193892de71028a589ba245a88264f609533",
+      "Review/Physical/L1-04/5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2-walk.json": "5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2",
+      "Review/Physical/L1-04/600a2fbf037050355112af06cd2453eead2341cbbec6af130c46ffcd62d99955-registration.json": "600a2fbf037050355112af06cd2453eead2341cbbec6af130c46ffcd62d99955"
+     }
     }
    ]
   },
@@ -737,6 +775,40 @@
       "Review/Physical/L1-04/1e51d28ba0443e4ea254042678f07509da7992a004b92a42e6c18fe4da79ce08-through.json": "1e51d28ba0443e4ea254042678f07509da7992a004b92a42e6c18fe4da79ce08",
       "Review/Physical/L1-04/5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2-walk.json": "5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2",
       "Review/Physical/L1-04/c676c4744e2573d8728501209bb7ebaf2fa6f1e23fb840a2fef87fd7e829d094-registration.json": "c676c4744e2573d8728501209bb7ebaf2fa6f1e23fb840a2fef87fd7e829d094"
+     }
+    },
+    {
+     "scope": "5aea971b11138732ac48b995b664bf6acdce1ac52e5c4f9f3a00491a46e5223a",
+     "reviewer": "Codex • 21 December 2026",
+     "result": "Compared with cc8295e2. The twelve field crossing beds keep the same placement, path sockets, camber and near stone assignments. In the six installed comparisons and four master views the new distant basalt, worn blocks and grates retain the source pattern. Only the two Causeway meshes change. No changes to other cultural stock, room exports or 74 DDS hashes. Continuous backing closes the internal kerb joints. Keep the east coping end, shoulder detail, original support contacts and game costs open.",
+     "original": "a6b44f2fe5d68767ffa2ee7cb7f4a481afd4caaf05d91aa9196d41c756ef538f",
+     "inputs": {
+      "plans/holds.json": "bbf7b72096d2a08578f2b7efefeb6e54505dc5a15de65e1f778b7e7427957d9a",
+      "src/grainwall.py": "d0b0a1c0f886a1237e99e58df17d0bde161dd22e390c730bb5ef28cec8a1e258",
+      "src/hold.py": "03e6962b47e365da2f5720d9c4e2e39cb1b653cf7b9acf943e629fb42a01ab6b",
+      "src/homestead.py": "ba637f3758c610c98b9b90011101c853afe628ccbb8f85c8fc796c63382f65a6",
+      "src/house.py": "49631e9feba39bd67b5e6935a6d9a253bf4ff9a3eced540839b6e4a3cc96c3cb",
+      "src/joinery.py": "f0c3f90e203222b4f60f12d66c350e6bde75758dda75a7262aa5cd0161a62e93",
+      "src/paving.py": "0495b6c881487504d865b5115fc839a18f1b795a2ab09bdbb80a147a28fcfbef",
+      "src/roofing.py": "cafd95d69987fcd1b90ad8fc5f961d8d87ac3d98d4bbc8fd876524558c6f3d31",
+      "src/shopfloor.py": "b66e15ee01d9be0f72230b7d47e779f7c552e27dda430dc8fc31d4c98713da21",
+      "src/streets.py": "c1a6ca77c3f6a91a1eb020ef41454c6604d61d8355777ad2cc0a28ff039bffb7",
+      "src/thatching.py": "819666de523cb352bf2ca9fcbb48c64e92cef2ac314e31d3f7a3fdd14da768a0",
+      "src/thorn_rooms.py": "feae66d4907053a96558017ce8abf175204f49d341fd24a87845df47dc1231f7"
+     },
+     "evidence": {
+      "Review/Physical/L1-04/b012b649836a8626852075c0edd2613df1fd801eaea61de31bdcf7df977abf4b-README.md": "b012b649836a8626852075c0edd2613df1fd801eaea61de31bdcf7df977abf4b",
+      "Review/Physical/L1-04/7f213052156e93238dad9b1acd56f33c3b028efdbe1690862992b63a982f966d-change.json": "7f213052156e93238dad9b1acd56f33c3b028efdbe1690862992b63a982f966d",
+      "Review/Physical/L1-04/678d4448f199bc52dc66ee788dd4e42a1278391189ede1e41a89d1cd1131727e-master.json": "678d4448f199bc52dc66ee788dd4e42a1278391189ede1e41a89d1cd1131727e",
+      "Review/Physical/L1-04/c90b674a82676c11523536518ed0b6092b5b470ccc3cd4075d59f20c1ae23be0-master-grey.jpg": "c90b674a82676c11523536518ed0b6092b5b470ccc3cd4075d59f20c1ae23be0",
+      "Review/Physical/L1-04/c6bc5bb03de704e49dfa6400d6b374505a955d68206d6f1e5e0f39a0c3896e8f-master-colour.jpg": "c6bc5bb03de704e49dfa6400d6b374505a955d68206d6f1e5e0f39a0c3896e8f",
+      "Review/Physical/L1-04/ab1cc52ced4ad593b7f5cdfe37f397a9868c4d6d28a0b67a5045376fa1309787-deck-rgb.jpg": "ab1cc52ced4ad593b7f5cdfe37f397a9868c4d6d28a0b67a5045376fa1309787",
+      "Review/Physical/L1-04/1bd6cc3c32f2df126fa419db29a42fcd9be695d23d8dbed1e8df1f26251e2476-deck.json": "1bd6cc3c32f2df126fa419db29a42fcd9be695d23d8dbed1e8df1f26251e2476",
+      "Review/Physical/L1-04/1c4136d1df2c2d9cca9f6d4739b3a8238ad41271a23d79f9c8d409c59fff2d0d-edges.json": "1c4136d1df2c2d9cca9f6d4739b3a8238ad41271a23d79f9c8d409c59fff2d0d",
+      "Review/Physical/L1-04/66ac1944bba30610e4ac84421f0007beff695314bc154e88bc91c1e678d9c3f1-mix09.json": "66ac1944bba30610e4ac84421f0007beff695314bc154e88bc91c1e678d9c3f1",
+      "Review/Physical/L1-04/db0c59c1da6618d36a53f12909c70193892de71028a589ba245a88264f609533-through.json": "db0c59c1da6618d36a53f12909c70193892de71028a589ba245a88264f609533",
+      "Review/Physical/L1-04/5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2-walk.json": "5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2",
+      "Review/Physical/L1-04/600a2fbf037050355112af06cd2453eead2341cbbec6af130c46ffcd62d99955-registration.json": "600a2fbf037050355112af06cd2453eead2341cbbec6af130c46ffcd62d99955"
      }
     }
    ]
@@ -1122,6 +1194,62 @@
       "Review/Physical/L1-04/e581a82570227ad7f311f1c659ace8b1324d51be2bce6dab983ce8b4a1f870f7-visibility.json": "e581a82570227ad7f311f1c659ace8b1324d51be2bce6dab983ce8b4a1f870f7",
       "Review/Physical/L1-04/5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2-walk.json": "5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2"
      }
+    },
+    {
+     "scope": "64c44f4cfbba511c9f7d097b7e9b6076218fb243a206b9cb0df534a67aad3e89",
+     "reviewer": "Codex • 21 December 2026",
+     "result": "Compared with cc8295e2. The twelve field crossing beds keep the same placement, path sockets, camber and near stone assignments. In the six installed comparisons and four master views the new distant basalt, worn blocks and grates retain the source pattern. Only the two Causeway meshes change. No changes to other cultural stock, room exports or 74 DDS hashes. Continuous backing closes the internal kerb joints. Keep the east coping end, shoulder detail, original support contacts and game costs open.",
+     "original": "8ac53cab3475214bea19fb47b1eaf4369ced48b9d813aa7f1cbdcb4ac7445f90",
+     "inputs": {
+      "plans/holds.json": "bbf7b72096d2a08578f2b7efefeb6e54505dc5a15de65e1f778b7e7427957d9a",
+      "src/finish_details.py": "46d0222e0a462d5d8530f58cc3eb24921caf1c6aaa06b7001411460e794b0f7a",
+      "src/grainwall.py": "d0b0a1c0f886a1237e99e58df17d0bde161dd22e390c730bb5ef28cec8a1e258",
+      "src/hold.py": "03e6962b47e365da2f5720d9c4e2e39cb1b653cf7b9acf943e629fb42a01ab6b",
+      "src/homestead.py": "ba637f3758c610c98b9b90011101c853afe628ccbb8f85c8fc796c63382f65a6",
+      "src/house.py": "49631e9feba39bd67b5e6935a6d9a253bf4ff9a3eced540839b6e4a3cc96c3cb",
+      "src/joinery.py": "f0c3f90e203222b4f60f12d66c350e6bde75758dda75a7262aa5cd0161a62e93",
+      "src/paving.py": "0495b6c881487504d865b5115fc839a18f1b795a2ab09bdbb80a147a28fcfbef",
+      "src/roofing.py": "cafd95d69987fcd1b90ad8fc5f961d8d87ac3d98d4bbc8fd876524558c6f3d31",
+      "src/shopfloor.py": "b66e15ee01d9be0f72230b7d47e779f7c552e27dda430dc8fc31d4c98713da21",
+      "src/streets.py": "c1a6ca77c3f6a91a1eb020ef41454c6604d61d8355777ad2cc0a28ff039bffb7",
+      "src/thatching.py": "819666de523cb352bf2ca9fcbb48c64e92cef2ac314e31d3f7a3fdd14da768a0",
+      "src/thorn_rooms.py": "feae66d4907053a96558017ce8abf175204f49d341fd24a87845df47dc1231f7"
+     },
+     "evidence": {
+      "Review/Physical/L1-04/b012b649836a8626852075c0edd2613df1fd801eaea61de31bdcf7df977abf4b-README.md": "b012b649836a8626852075c0edd2613df1fd801eaea61de31bdcf7df977abf4b",
+      "Review/Physical/L1-04/9e67b2044d49b83ac5b3bddce2f1a8681e752e0be4b1d98b7ad09879a5cfe354-before.json": "9e67b2044d49b83ac5b3bddce2f1a8681e752e0be4b1d98b7ad09879a5cfe354",
+      "Review/Physical/L1-04/ff57cc48496572b5babaa6b259e98de653e337b2a71654349ad5eb189f804aa8-before.png": "ff57cc48496572b5babaa6b259e98de653e337b2a71654349ad5eb189f804aa8",
+      "Review/Physical/L1-04/7f213052156e93238dad9b1acd56f33c3b028efdbe1690862992b63a982f966d-change.json": "7f213052156e93238dad9b1acd56f33c3b028efdbe1690862992b63a982f966d",
+      "Review/Physical/L1-04/1f6a6e93043a15fdcaf9b9555deba63b17881bdc1bb3b1b3ae375542dd05946f-current.json": "1f6a6e93043a15fdcaf9b9555deba63b17881bdc1bb3b1b3ae375542dd05946f",
+      "Review/Physical/L1-04/dd865ed9d8b3d3ffcc4b944331891784829341588d7a46fb12fa58e3af223177-current.png": "dd865ed9d8b3d3ffcc4b944331891784829341588d7a46fb12fa58e3af223177",
+      "Review/Physical/L1-04/baf58e85a374c359ce885354fd96d0e47b93759f033fa26b62d25dcf5b55956d-deck-grey.jpg": "baf58e85a374c359ce885354fd96d0e47b93759f033fa26b62d25dcf5b55956d",
+      "Review/Physical/L1-04/ab1cc52ced4ad593b7f5cdfe37f397a9868c4d6d28a0b67a5045376fa1309787-deck-rgb.jpg": "ab1cc52ced4ad593b7f5cdfe37f397a9868c4d6d28a0b67a5045376fa1309787",
+      "Review/Physical/L1-04/1bd6cc3c32f2df126fa419db29a42fcd9be695d23d8dbed1e8df1f26251e2476-deck.json": "1bd6cc3c32f2df126fa419db29a42fcd9be695d23d8dbed1e8df1f26251e2476",
+      "Review/Physical/L1-04/1c4136d1df2c2d9cca9f6d4739b3a8238ad41271a23d79f9c8d409c59fff2d0d-edges.json": "1c4136d1df2c2d9cca9f6d4739b3a8238ad41271a23d79f9c8d409c59fff2d0d",
+      "Review/Physical/L1-04/dd83fbb4cddf2cbc1a6fed9bed9267b5e616291d1d7f1e7ba0faeb5405be7555-envelope.json": "dd83fbb4cddf2cbc1a6fed9bed9267b5e616291d1d7f1e7ba0faeb5405be7555",
+      "Review/Physical/L1-04/a42bbdeebbc993ccaa379c9913bf24135aa283e20833c4aa9726a353ca789b03-intermediate.json": "a42bbdeebbc993ccaa379c9913bf24135aa283e20833c4aa9726a353ca789b03",
+      "Review/Physical/L1-04/39dd2cc1b8e69155f7f58e7a9bbde95109d306017b5e5be5bdacaa3958557172-intermediate.patch": "39dd2cc1b8e69155f7f58e7a9bbde95109d306017b5e5be5bdacaa3958557172",
+      "Review/Physical/L1-04/23860f0493c51cc148921f60b55cf1f1ece0bb1be18352c8123c4a486041a956-intermediate.png": "23860f0493c51cc148921f60b55cf1f1ece0bb1be18352c8123c4a486041a956",
+      "Review/Physical/L1-04/eb3e21877467b96eaedcc97902863d04692a8629bc5e06e7e39eeaa9d236a7d3-inventory.json": "eb3e21877467b96eaedcc97902863d04692a8629bc5e06e7e39eeaa9d236a7d3",
+      "Review/Physical/L1-04/c6bc5bb03de704e49dfa6400d6b374505a955d68206d6f1e5e0f39a0c3896e8f-master-colour.jpg": "c6bc5bb03de704e49dfa6400d6b374505a955d68206d6f1e5e0f39a0c3896e8f",
+      "Review/Physical/L1-04/c90b674a82676c11523536518ed0b6092b5b470ccc3cd4075d59f20c1ae23be0-master-grey.jpg": "c90b674a82676c11523536518ed0b6092b5b470ccc3cd4075d59f20c1ae23be0",
+      "Review/Physical/L1-04/678d4448f199bc52dc66ee788dd4e42a1278391189ede1e41a89d1cd1131727e-master.json": "678d4448f199bc52dc66ee788dd4e42a1278391189ede1e41a89d1cd1131727e",
+      "Review/Physical/L1-04/f59e8fead44c869a9e55566f5afa2b67ff6005954d0fcd1f016eee123bcbb38a-meshes.json": "f59e8fead44c869a9e55566f5afa2b67ff6005954d0fcd1f016eee123bcbb38a",
+      "Review/Physical/L1-04/044a64ddb631d668c422455d4419f8767315abe333751e739cb362090b7f1ac3-mix08.json": "044a64ddb631d668c422455d4419f8767315abe333751e739cb362090b7f1ac3",
+      "Review/Physical/L1-04/66ac1944bba30610e4ac84421f0007beff695314bc154e88bc91c1e678d9c3f1-mix09.json": "66ac1944bba30610e4ac84421f0007beff695314bc154e88bc91c1e678d9c3f1",
+      "Review/Physical/L1-04/114d14582f0baef524900a2b423146f9fb4637faa7f40ad018096053cd890639-outside.json": "114d14582f0baef524900a2b423146f9fb4637faa7f40ad018096053cd890639",
+      "Review/Physical/L1-04/41c14e4e16ae1e3b5bfb50567c67e7d4241b2e6f7aa38634a35986cf9c2dc093-prior-master-colour.jpg": "41c14e4e16ae1e3b5bfb50567c67e7d4241b2e6f7aa38634a35986cf9c2dc093",
+      "Review/Physical/L1-04/ea31b4b46714f299a48e5dd8765998bf0ec756c1b814f0dd47efd6fa799af0bf-prior-master-grey.jpg": "ea31b4b46714f299a48e5dd8765998bf0ec756c1b814f0dd47efd6fa799af0bf",
+      "Review/Physical/L1-04/e9ec4fe8bc74c8af1c4c9edcf4cc92bd0d4d1bbda7ac2d25fa4baeb14cfa286b-prior-master.json": "e9ec4fe8bc74c8af1c4c9edcf4cc92bd0d4d1bbda7ac2d25fa4baeb14cfa286b",
+      "Review/Physical/L1-04/600a2fbf037050355112af06cd2453eead2341cbbec6af130c46ffcd62d99955-registration.json": "600a2fbf037050355112af06cd2453eead2341cbbec6af130c46ffcd62d99955",
+      "Review/Physical/L1-04/d940f86c7a25dc4e9b5cd7e05184d143ee9500689555289d0599f3c7a0d49ede-stock-count.json": "d940f86c7a25dc4e9b5cd7e05184d143ee9500689555289d0599f3c7a0d49ede",
+      "Review/Physical/L1-04/78d430cc0707a6b1b07a0babc689267edead2ea04d90256cb8254d9a1d282c90-switch.jpg": "78d430cc0707a6b1b07a0babc689267edead2ea04d90256cb8254d9a1d282c90",
+      "Review/Physical/L1-04/4b391c6b1774f0f3fb0fdd63b10a9530a52a357e0307ca28456c0d94c06df6a9-switch.json": "4b391c6b1774f0f3fb0fdd63b10a9530a52a357e0307ca28456c0d94c06df6a9",
+      "Review/Physical/L1-04/7d6d485d18f811ba18c6a1a2ac7cf3ccf405cdb1c90afae5ce977f30bcfd61f4-thorn-walks.json": "7d6d485d18f811ba18c6a1a2ac7cf3ccf405cdb1c90afae5ce977f30bcfd61f4",
+      "Review/Physical/L1-04/db0c59c1da6618d36a53f12909c70193892de71028a589ba245a88264f609533-through.json": "db0c59c1da6618d36a53f12909c70193892de71028a589ba245a88264f609533",
+      "Review/Physical/L1-04/6b7b898160d706b29a9b1f19c34ac032a6c4e532366287ee10ed01d6551abebc-visibility.json": "6b7b898160d706b29a9b1f19c34ac032a6c4e532366287ee10ed01d6551abebc",
+      "Review/Physical/L1-04/5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2-walk.json": "5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2"
+     }
     }
    ]
   },
@@ -1131,7 +1259,7 @@
    "title": "Verify the game stock",
    "area": "Export and collision",
    "finding": "The target format and cost limits need measured trials.",
-   "next": "Check the bridge paving at both approaches, deck and margins in low light and across switches. Compare lamp edge, shields, counter relief and Packet ladder. Recheck hip curvature at the Nine and distant cost alongside the reed switch in motion. See research/Physical/L1-04/hips/README.md. Repeat after contact and closure and qualify in game.",
+   "next": "Compare the lamp edge, shields, counter relief and Packet ladder against their masters and installed cuts. Recheck the Nine, Forge and deck switches in motion. Carry the east coping end, two approaches and repeated paving to closure. See research/Physical/L1-04/deck/README.md. Repeat after contact and closure and qualify in game.",
    "accept": "Matched master and game views retain the character of each variant. Recorded shape, triangle and collision costs meet the agreed limits.",
    "status": "active",
    "requires": [
@@ -1147,24 +1275,25 @@
     "21 December 2026. Restored distant Imperial shutters and brackets, removed 338,776 near triangles over 665 bays. Tested seven installed cameras, nine paired master views, 682 NIFs, 74 DDS paths and 52 decoded cells. Gaol fixed-screen false blocks fell from 667,923 to 1,159 in 1,498,428 samples. All occupied gate states matched. The thatch fringe and stair and hold collision still need work.",
     "21 December 2026. 22 stair guards and two holds rebuilt. The largest sampled guard opening is 140 mm. Across 10,410,906 stair samples, invisible blocks fell from 4,477,713 to 101,382. Ship side errors over 100 mm with early collision fell from 149,419 to 9,175. Corrected barracks access with all nine bunks reserved. 219 occupied stations clear in both streams. Additional 52,248 room collision triangles and remaining ladder mismatch need in-game checks.",
     "21 December 2026. Rebuilt 93 reed sections. Saved 124,765 near triangles and added 37,572 distant. Paired the cheeks after two culling misses at Two Lanterns. No front misses over 1 mm in the twelve current frames. Switch depth p95 decreased in five of six views and rose from 208 to 211 mm beneath West Forge. Eight isolated export files changed. All 52 room readbacks and both route checks pass. Distant cost and in-game behaviour remain open.",
-    "21 December 2026. Eight Imperial hips across Thorn and Thornmoth save 78,367 near triangles at a cost of 17,100 distant. Closed cut pans and restored rafter ends. Replaced the solid cap trial with a hollow starter. Six installed switches improve overlap and p95 depth. Four isolated back-face errors over 1 mm fall to zero. Double-width installed trace retains one 4 mm edge ambiguity. Closest large corner master-to-near p95 rises to 32 mm. All 52 room readbacks pass. Runtime and contact checks remain open."
+    "21 December 2026. Eight Imperial hips across Thorn and Thornmoth save 78,367 near triangles at a cost of 17,100 distant. Closed cut pans and restored rafter ends. Replaced the solid cap trial with a hollow starter. Six installed switches improve overlap and p95 depth. Four isolated back-face errors over 1 mm fall to zero. Double-width installed trace retains one 4 mm edge ambiguity. Closest large corner master-to-near p95 rises to 32 mm. All 52 room readbacks pass. Runtime and contact checks remain open.",
+    "21 December 2026. Twelve grain bridge beds retain 80 cambered stones and nine bars per drain at distance. Backed open joints and consolidated kerb collision after the first trial increased large discrepancies. Six installed views improve near to far p95 depth. The 1,175,391 tread probes improve from 23.524 to 6.963 mm at p95. Four decoded cut orders have zero deep or missing kerb samples inside the shoulders. Full boundary scan retains the east terminal discrepancy. Adds 1,656 near and 11,184 distant triangles. All 52 room exports match. Frame costs, game switches and end closure remain open."
    ],
    "links": [
     {
-     "label": "Installed hips",
-     "href": "L104cdfb661b4e50.jpg"
+     "label": "Field crossing",
+     "href": "L104ab1cc52ced4a.jpg"
     },
     {
      "label": "Grey views",
-     "href": "L104faabf7fea091.jpg"
+     "href": "L104baf58e85a374.jpg"
     },
     {
-     "label": "Hollow ends",
-     "href": "L104429bfffb32f7.jpg"
+     "label": "Master and cuts",
+     "href": "L104c6bc5bb03de7.jpg"
     },
     {
-     "label": "Solid trial",
-     "href": "L1047e26c1e8bac1.jpg"
+     "label": "Distance",
+     "href": "L10478d430cc0707.jpg"
     }
    ]
   },
