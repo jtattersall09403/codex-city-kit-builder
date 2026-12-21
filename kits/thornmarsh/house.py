@@ -202,6 +202,23 @@ def _roof(f, depth, reed, end):
                         t=v+(V-v)*(j+.5)/n
                         h=z(1.56,t)-.093
                         f.box(wood,1.591,side*t,h*.5,.091,.055,h,.008)
+                elif not reed:
+                    # Keep the weatherboards at the same centres and
+                    # projection as the near gable. Three flat faces carry
+                    # the correct vertical grain and read as timber across
+                    # the distance switch without dense worked edges.
+                    n=max(2,round((V-v)/.192))
+                    for j in range(n):
+                        y=side*(v+(V-v)*(j+.5)/n)
+                        h=z(1.56,abs(y))-.093
+                        lo,hi=y-.0275,y+.0275
+                        inner,outer=1.571,1.6365
+                        front=[(outer,lo,0),(outer,hi,0),(outer,hi,h),(outer,lo,h)]
+                        f.face(wood,front,uv=[(-.0275,0),(.0275,0),(.0275,h),(-.0275,h)])
+                        for q,u in ((lo,1),(hi,-1)):
+                            f.face(wood,[(inner,q,0),(outer,q,0),(outer,q,h),(inner,q,h)][::u],
+                                   uv=[(0,0),(outer-inner,0),(outer-inner,h),(0,h)][::u])
+
                 f.beam(wood,(1.603,side*v,-.023),(1.603,side*V,-.023),.13,.166,.012)
                 f.beam(wood,(1.618,side*v,z(1.618,v)-.247),
                        (1.618,side*V,z(1.618,V)-.247),.132,.171,.012)

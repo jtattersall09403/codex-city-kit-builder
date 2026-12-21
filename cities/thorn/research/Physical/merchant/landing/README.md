@@ -82,3 +82,5 @@ python -m unittest discover -s tests -p 'test_factor*.py'
 Use fresh local directories. Compare the recorded image and mesh hashes; the scripts reject mismatched camera passes and packed geometry. The 50 regression tests across Factor, correspondence, site export, fitted export, package recipes and packing passed; the three extra connector tests and paving trial also passed. [Site input digests](site-inputs.json) bind the fit and view measurements to this provisional plan.
 
 Next: implement the widened court transform in a copied assembly, rerender at the same lenses, verify the arch, cistern, seats, pots and four actor boxes against the real surrounding slopes, preserving the whole market and nine displaced functions. Correct rear mid gables and footing courses. Trial weathered paving and rill surfaces in both cuts. Build actual Vicecanons setback, connected lower street, edge barriers, actual palace and shrine crowns in the corrected district reference frame. Recheck walk, lighting, site footprint and daylight matched comparisons. No 90% score awarded.
+
+[Next cycle: tested detail and bond repairs, widened geometry trial](REPAIRS.md).

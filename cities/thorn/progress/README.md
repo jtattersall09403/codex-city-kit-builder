@@ -6,15 +6,15 @@
 **Earlier design: 3/22 subjects reached 90% or above in recorded reviews.**
 The current count uses measured and visually reviewed evidence for the approved redesign. The earlier scores remain visible for reference and can guide reassessment.
 
-**2026-12-21 13:50 UTC** · Joined stepped shops and stair pass both meshes; 12 lights retained. Widened candidate sees the stair and tower across 1.15 m, with 17 stations clear. Terrain, mid materials and actual corrected overview plan remain open.
+**2026-12-21 13:58 UTC** · Isolated mid gable and plinth repair preserves near mesh, and paving patches now follow measured joints. Fresh widened test passes actual rays and routes. Combined export and corrected blueprint in progress.
 
-![Latest workshop render](../research/Physical/merchant/landing/street.jpg)
+![Latest workshop render](../research/Physical/merchant/landing/widened-trial.jpg)
 
 **Next checks**
 
 - L1-01 · Replan the district against the exact owner-selected overview at 440bac5. Widen the market eye zone and build the retained uses and actual terrain connection. Correct rear mid gables/footings and trial weathered paving. Repeat the walking, geometry, lighting and twelve-cell checks; the skyline, other cultural and indoor families remain.
 
-[Landing](../research/Physical/merchant/landing/README.md) · [views.json](../research/Physical/merchant/landing/views.json) · [packed.json](../research/Physical/merchant/landing/packed.json) · [pairs.json](../research/Physical/merchant/landing/pairs.json) · [back-pairs.json](../research/Physical/merchant/landing/back-pairs.json) · [landing.json](../research/Physical/merchant/landing/landing.json) · [widen.json](../research/Physical/merchant/landing/widen.json) · [setback.json](../research/Physical/merchant/landing/setback.json) · [flags.json](../research/Physical/merchant/landing/flags.json) · [site-inputs.json](../research/Physical/merchant/landing/site-inputs.json) · [street.jpg](../research/Physical/merchant/landing/street.jpg)
+[REPAIRS.md](../research/Physical/merchant/landing/REPAIRS.md) · [lod-repair.json](../research/Physical/merchant/landing/lod-repair.json) · [flags-bond.json](../research/Physical/merchant/landing/flags-bond.json) · [widened-trial.json](../research/Physical/merchant/landing/widened-trial.json) · [widened-trial.jpg](../research/Physical/merchant/landing/widened-trial.jpg)
 
 ![0 of 22 subjects at 90%](track.svg)
 
@@ -26,7 +26,7 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 
 | Subject | Revised | Earlier |
 |:---|:---|:---|
-| [L1-01 · Cultural references and scale](../research/Physical/merchant/landing/README.md) | Study | [90%](../research/Physical/L1-01/) |
+| [L1-01 · Cultural references and scale](../research/Physical/merchant/landing/REPAIRS.md) | Study | [90%](../research/Physical/L1-01/) |
 | L1-02 · Profiles, joints and wear | Pending | [90%](../research/Physical/L1-02/) |
 | L1-03 · Finishes, markings and vegetation | Pending | [90%](../research/Physical/L1-03/) |
 | L1-04 · Export and collision | Pending | — |
@@ -62,6 +62,12 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 ## Review trail
 
 [All snapshots](history.jsonl) · [Recording a run](guide.md) · [Previous design](baseline.json)
+
+**2026-12-21 13:58 UTC** · 0/22 at target
+
+Isolated mid gable and plinth repair preserves near mesh, and paving patches now follow measured joints. Fresh widened test passes actual rays and routes. Combined export and corrected blueprint in progress.
+
+[REPAIRS.md](../research/Physical/merchant/landing/REPAIRS.md) · [lod-repair.json](../research/Physical/merchant/landing/lod-repair.json) · [flags-bond.json](../research/Physical/merchant/landing/flags-bond.json) · [widened-trial.json](../research/Physical/merchant/landing/widened-trial.json) · [widened-trial.jpg](../research/Physical/merchant/landing/widened-trial.jpg)
 
 **2026-12-21 13:50 UTC** · 0/22 at target
 

@@ -1,7 +1,7 @@
 """Opt-in Thorn market paving repair.
 
 Names locate repair work and worn traffic in the Runoff's local metres.
-The outer slabs are partitioned into regions, sharing the original grade.
+The outer slabs are partitioned along the original measured flag bond, sharing the original grade.
 Drain geometry, lips, silt, collision and outlet/approach sockets are reused
 from cistern_court. This is a material repair trial, not a water simulation.
 The court remains opt-in until reviewed in the assembled street.
@@ -11,7 +11,7 @@ from random import Random
 
 import numpy as np
 import shapely as sh
-from shapely.geometry import Polygon
+from shapely.geometry import Polygon, box
 
 import cistern_court
 
@@ -65,6 +65,56 @@ def outline(row):
     return Polygon([(x+u*w*c-v*d*s,y+u*w*s+v*d*c) for u,v in q])
 
 
+# Measured from the actual 2048² flags atlas. Row order is image-down,
+# the renderer samples UV-up; world y grows in the reverse direction.
+# The source generates five headers across seven courses at 2m repeat.
+# Each nominal header here is its median dark joint position, in metres.
+FLAG_HEADERS=(
+    (.0117,.3975,.8252,1.1807,1.6152),
+    (.2031,.6240,1.0098,1.3877,1.8096),
+    (.3486,.7666,1.1631,1.5674,1.9473),
+    (.1699,.5869,.9502,1.3867,1.7695),
+    (.4238,.8057,1.2109,1.5918,1.9775),
+    (.1865,.5830,.9590,1.3896,1.7402),
+    (.3271,.7627,1.1475,1.5596,1.9775),
+)
+ROW=2/7
+JOINT=.009
+
+
+def cells(row):
+    """Whole old flag cells under an authored material or wear region."""
+    nominal=outline(row)
+    x0,y0,x1,y1=nominal.bounds
+    cells=[]
+    for k in range(math.floor(y0/ROW),math.ceil(y1/ROW)):
+        # UV=(x/2,y/2); image rows have reversed y.
+        j=(-k-1)%7
+        xs=sorted(v+2*i for i in range(math.floor(x0/2)-1,math.ceil(x1/2)+1)
+                  for v in FLAG_HEADERS[j])
+        for a,b in zip(xs,xs[1:]):
+            mid=(a+b)/2
+            if mid<x0 or mid>x1:continue
+            if nominal.covers(sh.Point(mid,(k+.5)*ROW)):
+                cells.append(box(a,k*ROW,b,(k+1)*ROW))
+    if not cells:raise ValueError(('No original flag cells selected',row[0]))
+    return cells
+
+
+def bond_patch(row):
+    # Relaying may replace a run with a new stone pitch, but the outer
+    # old flags end at their existing bonds. Film preserves each original
+    # slab and its internal seams. On broad repairs keep the actual old
+    # flag bond as the shared cut; the 18 mm joint is needed only in the
+    # wet film cells whose atlas describes a single worn stone face.
+    blocks=cells(row)
+    boundary=sh.union_all(blocks).simplify(1e-8,preserve_topology=True)
+    if row[5]!='wet':
+        return boundary,boundary
+    inside=sh.union_all([b.buffer(-JOINT,join_style='mitre') for b in blocks])
+    return boundary,inside
+
+
 def _emit(f, mat, region):
     # GEOS constrained triangulation preserves the actual cut boundary,
     # including interior holes. No overdraw, z fight, or second floor.
@@ -85,7 +135,7 @@ def partition(f):
         raise ValueError('The market repair expects Runoff local coordinates')
     faces=f.faces.pop('flags',[])
     patches=sorted(REPAIRS,key=lambda row: {'wet':0,'setts':1,'wash':2}[row[5]])
-    outlines=[outline(row) for row in patches]
+    outlines=[bond_patch(row) for row in patches]
     base=[]
     for points,_,_ in faces:
         if not np.allclose(points[:,2],0):
@@ -98,11 +148,13 @@ def partition(f):
     # sections from the broad field while preserving the actual rill edge.
     # No simplification of that curved boundary is permitted.
     remaining=sh.union_all(base)
-    for row,outline_ in zip(patches,outlines):
-        area=remaining.intersection(outline_)
+    for row,(outside,inside) in zip(patches,outlines):
+        area=remaining.intersection(outside)
         if area.area<=1e-10:continue
         remaining=remaining.difference(area)
-        _emit(f,row[5],area)
+        fill=area.intersection(inside)
+        _emit(f,row[5],fill)
+        _emit(f,'earth',area.difference(fill))
     _emit(f,'flags',remaining)
 
 

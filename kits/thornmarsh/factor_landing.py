@@ -18,6 +18,21 @@ CHEEK = .29
 BURIED = .38
 
 
+def _mid_plane(material,before,packed):
+    """Seat the coplanar mid courses and common cap at their exact datums.
+
+    Relief warp at a new head joint would leave a T-junction crack where
+    the adjacent larger panel lacks a vertex. Stone colour and normal
+    maps still carry the high-frequency finish at the mid distance.
+    """
+    if material not in ('oldstone','splash','flags'):
+        return
+    import numpy as np
+    packed[:,:3]=before.reshape(-1,3)
+    n=np.cross(before[:,1]-before[:,0],before[:,2]-before[:,0])
+    packed[:,3:6]=np.repeat(n/np.linalg.norm(n,axis=1,keepdims=True),3,axis=0)
+
+
 def measures(depths=(6.4,5.6,4.), rise=1.615, apron=2.1, stair_x=-4.8):
     """Exact local plan and step data, independent of detail level."""
     ds = tuple(float(d) for d in depths)
@@ -61,7 +76,46 @@ def _masonry(f,x0,x1,y0,y1,lo,hi,top_material=None, *, exposed=(0,1,2,3)):
     cap = min(.108,h/4) if top_material else 0.
     body_top = hi-cap
     if f.lod:
-        f.box('oldstone',x,y,(body_top+lo)/2,w,d,body_top-lo)
+        # Keep the exact continuous body and the near course heights and
+        # material turns. Merge contiguous blocks of each finish into
+        # single flat lateral polygons, without bevels or rear faces.
+        # The near/collision paths remain unchanged.
+        q=[(x0,y0),(x1,y0),(x1,y1),(x0,y1)]
+        f.face('oldstone',[(u,v,lo) for u,v in q[::-1]])
+        f.face('oldstone',[(u,v,body_top) for u,v in q])
+        sides = ((w,lambda u,h:(x0+u,y0,h)),
+                 (d,lambda u,h:(x1,y0+u,h)),
+                 (w,lambda u,h:(x1-u,y1,h)),
+                 (d,lambda u,h:(x0,y1-u,h)))
+        n=max(1,ceil((body_top-lo)/.29))
+        h0=(body_top-lo)/n
+        for side,(length,point) in enumerate(sides):
+            if side not in exposed or length<3.2:
+                f.face('oldstone',[point(0.,lo),point(length,lo),
+                                   point(length,body_top),point(0.,body_top)])
+                continue
+            k=max(1,ceil(length/.92))
+            for i in range(n):
+                a,b=lo+i*h0,lo+(i+1)*h0
+                course='splash' if b<hi-.32 and i%3!=2 else 'oldstone'
+                starts=[0.,*[length*(j+.5*(i%2))/k for j in range(1,k)],length]
+                # Preserve the principal splash courses while a few
+                # pale replacement blocks mark the broad runs.
+                # The high-frequency near bond remains in the texture.
+                blocks=[]
+                pale=[j for j in range(k) if (i+j)%5==0]
+                # Adjacent middle groups share texture rather than a
+                # separate triangle per stone. Retain the nearest central
+                # replacement to break the stripe across wider walls.
+                pick=min(pale,key=lambda j:abs(j-(k-1)*.5)) if pale and not i%2 else -1
+                for j,(u,v) in enumerate(zip(starts,starts[1:])):
+                    m='oldstone' if j==pick else course
+                    if blocks and blocks[-1][2]==m:
+                        blocks[-1][1]=v
+                    else:
+                        blocks.append([u,v,m])
+                for u,v,m in blocks:
+                    f.face(m,[point(u,a),point(v,a),point(v,b),point(u,b)])
     else:
         # Recessed return behind broken joints, not behind floors.
         inset = min(.012,w/10,d/10)
@@ -123,6 +177,8 @@ def landing(f, *, depths=(6.4,5.6,4.), rise=1.615, apron=2.1,
     use guard=True along an exposed outer edge. Ground beyond the lower pad
     is a distinct site join. The stair cheeks are always built.
     """
+    if f.lod:
+        vars(f).setdefault('normal_guides',[]).append(_mid_plane)
     m=measures(depths,rise,apron,stair_x)
     half=m['half']; lo=m['bottom']; nz=m['riseEach']; n=m['count']
     sx=m['stairX']; y=-apron; run=m['run']; w=WIDTH/2
