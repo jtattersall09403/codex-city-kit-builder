@@ -6,8 +6,9 @@ Local front is -Y; height datum is seated floor; metres.
 """
 from functools import partial
 import numpy as np
+from math import pi,cos,sin
 
-SIZES={'DresLedgerShelf':1.60,'DresLedgerShelfNarrow':1.32}
+SIZES={'DresLedgerShelf':1.60,'DresLedgerShelfNarrow':1.32,'DresLedgerShelfCompact':1.08}
 HEIGHTS={'ledger-low':.34,'ledger-middle':.86,'ledger-high':1.40}
 DEPTH=.46
 TOP=2.05
@@ -57,7 +58,7 @@ def stock(f,w):
         for a,b,t,dd in [(1.817,1.857,.19,.42),(1.857,1.921,.205,.432),(1.921,1.98,.21,.46)]:
             stone('freestone',x,a,b,t,dd,y=.0)
         # Inset-looking copper/jade decoration captured on the pier plane.
-        y=-.202
+        y=-.1965
         def plate(mat,dx0,dx1,z0,z1,depth=0.003):
             B(mat,x+(dx0+dx1)/2,y-depth,(z0+z1)/2,dx1-dx0,.008,z1-z0,.001,as_course=False)
         for centre in (.56,1.42):
@@ -73,25 +74,33 @@ def stock(f,w):
         # Large enough for the physical board support but sheltered from
         # the authored clear shelf polygon.
         for z in HEIGHTS.values():
-            stone('freestone',s*(inside+.035),z-.143,z-.06,.060,.278,y=.009,b=.005)
-            stone('patina',s*(inside+.027),z-.108,z-.06,.084,.295,y=.009,b=.004)
+            stone('freestone',s*(inside+.010),z-.151,z-.12,.104,.295,y=-.020,b=.004)
+            stone('patina',s*(inside-.012),z-.12,z-.09,.149,.32,y=-.027,b=.004)
+            stone('freestone',s*(inside-.025),z-.09,z-.06,.18,.34,y=-.027,b=.004)
     # Rear wood boards seated on lower plinth and captured by top rails.
     n=max(5,round((w-.36)/.15));xs=np.linspace(-inside-.008,inside+.008,n+1)
     for j,(a,b) in enumerate(zip(xs[:-1],xs[1:])):
         B('oak',(a+b)/2,.205,1.107,b-a-.002,.041,1.744,.002,True,exposed=True)
         if not f.lod:
-            for z in (.275,1.925):
-                f.beam('iron',((a+b)/2,.183,z),((a+b)/2,.175,z),.009,rounds=5)
+            for z in (.275,.48,.99,1.53,1.925):
+                f.slab('iron',[((a+b)/2+.0065*cos(i*pi/3),z+.0065*sin(i*pi/3)) for i in range(6)],.177,.014)
     # An inset stepped motif travels along the front timber face.
-    def stepped(z,span,y,mat='bronze'):
+    def stepped(z,span,y,mat='bronze',scale=1,wide=False):
         nodes=[(-span/2,0),(-.21,0),(-.21,.009),(-.10,.009),(-.10,.019),(-.038,.019)]
         nodes+= [(-x,h) for x,h in nodes[::-1]]
         for p,q in zip(nodes[:-1],nodes[1:]):
             if p==q:continue
-            a=(p[0],y,z+p[1]);b=(q[0],y,z+q[1])
-            f.beam(mat,a,b,.008 if mat=='bronze' else .014,.006,bevel=.001)
-        B('bronze',0,y-.004,z+.019,.078,.008,.036,.003,as_course=False)
-        B('glaze',0,y-.010,z+.019,.063,.008,.025,.002,as_course=False)
+            a=(p[0],y,z+p[1]*scale);b=(q[0],y,z+q[1]*scale)
+            def strip(material,w,d,yy):
+                # Straight prism with no generic forged bevel tessellation.
+                vx,vz=b[0]-a[0],b[2]-a[2];L=(vx*vx+vz*vz)**.5
+                nx,nz=-vz/L*w/2,vx/L*w/2
+                outline=[(a[0]-nx,a[2]-nz),(b[0]-nx,b[2]-nz),(b[0]+nx,b[2]+nz),(a[0]+nx,a[2]+nz)]
+                f.slab(material,outline,yy,d)
+            strip(mat,.017 if wide else .008,.010 if wide else .006,y)
+            if wide:strip('glaze',.008,.004,y-.006)
+        B('bronze',0,y-.004,z+.019*scale,.078,.008,.036,.003,as_course=False)
+        B('glaze',0,y-.010,z+.019*scale,.063,.008,.025,.002,as_course=False)
     # Three independent support boards. Front apron and back joints don't
     # protrude above the measured clear top polygon.
     for name,z in HEIGHTS.items():
@@ -113,9 +122,9 @@ def stock(f,w):
         f.socket(name,0,-.015,z)
     # Real roof board; the upper sheet is fixed, upper surface not registered.
     B('oak',0,0,2.015,w,.46,.07,.004,True,exposed=True)
-    B('cedar',0,-.214,1.977,w-.012,.042,.047,.004,True,exposed=True)
-    stepped(1.958,w-.17,-.239)
-    stepped(.145,w-.39,-.205)
+    B('cedar',0,-.214,1.935,w-.012,.042,.09,.004,True,exposed=True)
+    stepped(1.916,w-.17,-.237,scale=2,wide=True)
+    stepped(.109,w-.39,-.196,scale=2.4,wide=True)
     f.socket('standing-approach',0,-.76,0)
     for s in (-1,1):f.socket('stone-foot',s*side,0,0)
     f.normal_guides=[*getattr(f,'normal_guides',()),guide]

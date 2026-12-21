@@ -23,8 +23,14 @@ def verify_surface(tri,key):
 def run(root,out,writer):
     out.mkdir(parents=True,exist_ok=True);meshes=out/'meshes';meshes.mkdir(exist_ok=True)
     result=dict(scope='Exact static furniture NIF geometry; no native records bound, runtime excluded',writerSHA256=digest(writer),fixtures={})
-    for key,host in [('DresLedgerShelf','HomeThorn_Ulvarys'),('DresLedgerShelfNarrow','HomeThorn_Riana')]:
-        r=root/(host+'-stock');a=r/'atlas';m=roomkit.read(a/'city.json');info=m['pieces'][key]
+    for key in stock.SIZES:
+        if key=='DresLedgerShelfCompact':
+            r=root/'HomeThorn_Ulvarys-stock'
+            other=root/'HomeThorn_Riana-stock'
+            for n in ('city0.bin','city1.bin'):assert digest(r/'atlas'/n)==digest(other/'atlas'/n)
+        else:
+            r=out/(key+'-stock');roomkit.bake(r,stock.makers(),[[key,0,0,0,0,'trial',1,1,1]],roomkit.read(Path('work/Thorn/materials/index.json')))
+        a=r/'atlas';m=roomkit.read(a/'city.json');info=m['pieces'][key]
         geo=[np.memmap(a/f'city{i}.bin','<f4','r').reshape(-1,8) for i in (0,1)];record={}
         with chdir(r):
             export.model_data.cache_clear();export.source.cache_clear();export.local_bounds.cache_clear()

@@ -15,6 +15,10 @@ Keep the approved images in sight on every pass. Use [the evidence loop](referen
 
 For every substantive change, [inspect the enlarged matches](references/evidence.md) for A1 through D3. Choose actual rectangles by feature, including another camera when needed. Check grey and finished pairs and the same lens at the distance switch. [Measure the game cost](references/skyrim-se.md) of repeats and check actual lamp positions before relying on packed counts. Carry open defects and the next test into the register. Gate imported room or exterior atlases against their current source scope, measure actor support independently of furnishing surfaces, and keep material diagnostics separate from installed lighting. Use the corresponding detailed procedures in the technical chapters.
 
+## Reuse engineering; select architecture from the brief
+
+Reuse existing visible stock only where builder, period, construction, local resources, use and the approved visual brief support it. For a distinct culture or appearance requirement, invoke derive-architecture-kit for the affected physical and room families before placing them. Keep the tested engineering, but create the required culture-specific sections, profiles, finishes and fitout. Follow [cultural identity acceptance](references/evidence.md) with actual grey and textured views, a held-back use and an explicit comparison against earlier stock. A previous city's passing marks, inherited materials or generic room outline carry no automatic approval for a new culture. Continue to apply the site's actual measured geometry and clearances.
+
 ## Choose the scope and check its readiness
 
 Read README.md, CLAUDE.md and docs/layout.md in [City Kit Builder](https://github.com/jtattersall09403/codex-city-kit-builder). Inspect the relevant lore, place and service files in the target project. Map each requested element to a kit role, a room function if enclosed, an approach and a review subject. Distinguish the requested site from Gideon’s example decisions below.

@@ -36,13 +36,16 @@ FAMILIES={
   ('Current joined market','research/Physical/merchant/combined/README.md'),
   ('Interior reveals','research/Physical/L1-01/Indoor/DresReveals/README.md'),
   ('Fixed reading and ledger trial','research/Physical/L1-01/Indoor/DresCounter/README.md'),
-  ('Three independent shelf boards','research/Physical/L1-01/Indoor/DresLedgerShelf/README.md')],
-  'Refine inlaid and worn surfaces, validate other room/house sizes and stairs, support surfaces and native functional reserve contract; actual occupied terrace backs and service space.'),
+  ('Three independent shelf boards','research/Physical/L1-01/Indoor/DresLedgerShelf/README.md'),
+  ('Compact shelf, matched views and new defect','research/Physical/L1-01/Indoor/DresLedgerShelf/compact/README.md'),
+  ('New cultural identity acceptance','CULTURAL-IDENTITY.md')],
+  'Develop distinctly Dres structural sections, vaults, battered shoulders, doors and floor finish. Fix measured shelf inlay contact; refine inlaid and worn surfaces, validate other room/house sizes and stairs, support surfaces and native functional reserve contract; actual occupied terrace backs and service space.'),
  'timber':('Raised wet-quarter work and domestic timber',[
   ('Historical shell/joint trial','research/Physical/L1-02/loading.md'),
   ('Current quay fit and native needs','research/Physical/quay-planning/PLAN.md'),
+  ('Joined dry-bank quay prototype','research/Physical/quay/README.md'),
   ('Historical indoor safe house','research/Physical/L1-01/Indoor/TwoLanterns/Work-0.jpg')],
-  'Fresh study of piling and joined raised quay, deck rails, real grade and supporting footing; warehouses, tavern, stealth patrol and paired iron lantern roles; re-review stock and native bindings.'),
+  'Complete joined raised quay after verified bearing and seams, mid yard paving, covered entrance and repeat visual tests; real grade and supporting footing; warehouses, tavern, stealth patrol and paired iron lantern roles; re-review stock and native bindings.'),
  'reed':('Reed housing and wet-ground thresholds',[
   ('Current fitted piling','research/Physical/reed-stilt/README.md'),
   ('Joined reed-bank row','research/Physical/stilt-join/README.md'),
@@ -66,7 +69,7 @@ def main(out):
     assert set(by)==set(FAMILIES)
     entries=[]
     md=['# Cultural stock coverage under L1-01','',
-        '21 December 2026, derived from the owner-approved revised district. This inventory identifies all plot families and representative proof available so far. It is **not an acceptance review**. No grade is inferred from partial or historical evidence. The task remains L1-01 until every family meets its current scope; other L1 objectives remain independent. Site integration stays at Level 3.','',
+        '21 December 2026, derived from the owner-approved revised district. The [owner’s regional identity and acceptance requirements](../../CULTURAL-IDENTITY.md) add distinct structure and interiors to every family. This inventory identifies all plot families and representative proof available so far. It is **not an acceptance review**. No grade is inferred from partial or historical evidence. The task remains L1-01 until every family meets its current scope; other L1 objectives remain independent. Site integration stays at Level 3.','',
         f'Current plan SHA-256: `{hashlib.sha256(raw).hexdigest()}`. {len(plan["plots"])} plot envelopes. Previous compact site not counted.','',
         '| Physical family | Planned envelopes | Evidence available | Outstanding physical work |','| --- | ---: | --- | --- |']
     def href(path):

@@ -18,6 +18,26 @@ keys += ["kit_leafcards=1", "stock_gallery.py", "stock_evidence.py", "finish.sta
          "separate process", "installed lighting", "branch-unique material stem"]
 
 
+# Guard cultural acceptance in both main entry guides and the active shared
+# chapters. A stray mention in an unrelated chapter cannot satisfy this gate.
+identity_content = {
+    "SKILL.md": ("cultural identity acceptance", "derive-architecture-kit") ,
+    "references/evidence.md": ("establish cultural identity acceptance",
+                               "controlled predecessor comparison", "three scales",
+                               "ordinary daylight", "held-back room", "recorded origin",
+                               "twelve-cell", "independently measure"),
+    "references/construction.md": ("own the culture-specific section", "default construction"),
+    "references/interiors.md": ("derive the inside of every visible building tradition",
+                                "floor layouts", "controlled predecessor comparison",
+                                "held-back room", "wall sections"),
+    "references/delivery.md": ("record cultural proof with the ordinary review",
+                               "no averaging", "90%"),
+}
+# The derive index is already the derive skill and need not name itself.
+index_identity = {"derive-architecture-kit": ("cultural identity acceptance", "culture-specific construction"),
+                  "build-with-gideon": ("cultural identity acceptance", "derive-architecture-kit")}
+
+
 def require(ok, detail):
     if not ok:
         raise ValueError(detail)
@@ -58,6 +78,11 @@ def verify(name, base, expected):
                 json.loads(body)
         chapters.append(text)
     require(all(key in visited for key in files if key.startswith("references/")), name + " unreachable reference")
+    for key, required in identity_content.items():
+        body = files[key].decode().lower()
+        terms = index_identity[name] if key == "SKILL.md" else required
+        require(all(term in body for term in terms),
+                f"{name} missing cultural identity acceptance in {key}")
     doc = "\n".join(chapters).lower()
     missing = [k for k in keys if k not in doc]
     require(not missing, f"{name} missing {missing}")

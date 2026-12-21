@@ -6,15 +6,15 @@
 **Earlier design: 3/22 subjects reached 90% or above in recorded reviews.**
 The current count uses measured and visually reviewed evidence for the approved redesign. The earlier scores remain visible for reference and can guide reassessment.
 
-**2026-12-21 16:26 UTC** · Rice low-cost geometry and distinct native material coexistence proved; fresh room import verified, both skills updated, quay fit measured; actual site and full shelf review remain
+**2026-12-21 16:41 UTC** · Regional architectural identity requirement, compact shelf exact independent rooms and visual review with contact defect, physical dry-bank quay native seams verified. Dedicated new room construction, decorative embed, full quay and current terrain remain.
 
-![Latest workshop render](../research/Physical/fields-crossing/rice22/results/first/eye.jpg)
+![Latest workshop render](../research/Physical/quay/join-near.jpg)
 
 **Next checks**
 
-- L1-01 · Finish corrected shelf stock/room fitting from fresh bases, exact actor support datum and route prefilter, full comparison and native handoff. Complete isolated long island quay dry-head supports, joined waterfront geometry, boat depth/boarding, crop detail/distance treatment, city grade/water and occupied eastern backs/climb/skyline/nine displaced uses. Current measured review remains open.
+- L1-01 · Use CULTURAL-IDENTITY.md and exact overview: distinctive Dres vault, battered room bays/portal and independent Tsonac/Velothi stone interior stock; generate conditioned studies, actual grey/finish pairs and alternative, measure clearances and source/native support. Recheck compact shelf bronze-to-receiver contact (positive gaps), extend hidden embed while preserving visible face, functional boards, collision and 15/9 stations; rerun direct support and adapter. Quay: refine eve and roof valley details, mid yard paving, Canal28 return and island paths; actual terrain and water, boats, east backs and all nine displaced uses remain. No grade until current family-wide evidence meets 90%.
 
-[REPORT.md](../research/Physical/fields-crossing/rice22/REPORT.md) · [REPORT.md](../research/Physical/fields-crossing/rice-mixed23/REPORT.md) · [Pavingreplay](../research/Physical/L1-01/Indoor/PavingReplay/README.md) · [PLAN.md](../research/Physical/quay-planning/PLAN.md) · [eye.jpg](../research/Physical/fields-crossing/rice22/results/first/eye.jpg)
+[CULTURAL-IDENTITY.md](../CULTURAL-IDENTITY.md) · [Compact](../research/Physical/L1-01/Indoor/DresLedgerShelf/compact/README.md) · [Quay](../research/Physical/quay/README.md) · [join-near.jpg](../research/Physical/quay/join-near.jpg)
 
 ![0 of 22 subjects at 90%](track.svg)
 
@@ -26,7 +26,7 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 
 | Subject | Revised | Earlier |
 |:---|:---|:---|
-| [L1-01 · Cultural references and scale](../research/Physical/fields-crossing/rice22/REPORT.md) | Study | [90%](../research/Physical/L1-01/) |
+| [L1-01 · Cultural references and scale](../CULTURAL-IDENTITY.md) | Study | [90%](../research/Physical/L1-01/) |
 | [L1-02 · Profiles, joints and wear](../research/Physical/merchant/combined-mid/README.md) | Study | [90%](../research/Physical/L1-02/) |
 | [L1-03 · Finishes, markings and vegetation](../research/Physical/merchant/combined-mid/README.md) | Study | [90%](../research/Physical/L1-03/) |
 | [L1-04 · Export and collision](../research/Physical/merchant/combined-mid/README.md) | Study | — |
@@ -62,6 +62,12 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 ## Review trail
 
 [All snapshots](history.jsonl) · [Recording a run](guide.md) · [Previous design](baseline.json)
+
+**2026-12-21 16:41 UTC** · 0/22 at target
+
+Regional architectural identity requirement, compact shelf exact independent rooms and visual review with contact defect, physical dry-bank quay native seams verified. Dedicated new room construction, decorative embed, full quay and current terrain remain.
+
+[CULTURAL-IDENTITY.md](../CULTURAL-IDENTITY.md) · [Compact](../research/Physical/L1-01/Indoor/DresLedgerShelf/compact/README.md) · [Quay](../research/Physical/quay/README.md) · [join-near.jpg](../research/Physical/quay/join-near.jpg)
 
 **2026-12-21 16:26 UTC** · 0/22 at target
 
@@ -128,9 +134,3 @@ Corrected the district and blueprint to the exact owner-selected 440bac5 overvie
 Isolated mid gable and plinth repair preserves near mesh, and paving patches now follow measured joints. Fresh widened test passes actual rays and routes. Combined export and corrected blueprint in progress.
 
 [REPAIRS.md](../research/Physical/merchant/landing/REPAIRS.md) · [lod-repair.json](../research/Physical/merchant/landing/lod-repair.json) · [flags-bond.json](../research/Physical/merchant/landing/flags-bond.json) · [widened-trial.json](../research/Physical/merchant/landing/widened-trial.json) · [widened-trial.jpg](../research/Physical/merchant/landing/widened-trial.jpg)
-
-**2026-12-21 13:50 UTC** · 0/22 at target
-
-Joined stepped shops and stair pass both meshes; 12 lights retained. Widened candidate sees the stair and tower across 1.15 m, with 17 stations clear. Terrain, mid materials and actual corrected overview plan remain open.
-
-[Landing](../research/Physical/merchant/landing/README.md) · [views.json](../research/Physical/merchant/landing/views.json) · [packed.json](../research/Physical/merchant/landing/packed.json) · [pairs.json](../research/Physical/merchant/landing/pairs.json) · [back-pairs.json](../research/Physical/merchant/landing/back-pairs.json) · [landing.json](../research/Physical/merchant/landing/landing.json) · [widen.json](../research/Physical/merchant/landing/widen.json) · [setback.json](../research/Physical/merchant/landing/setback.json) · [flags.json](../research/Physical/merchant/landing/flags.json) · [site-inputs.json](../research/Physical/merchant/landing/site-inputs.json) · [street.jpg](../research/Physical/merchant/landing/street.jpg)

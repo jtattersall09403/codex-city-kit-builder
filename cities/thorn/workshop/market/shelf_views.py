@@ -18,7 +18,7 @@ def main(root,out,selected=None):
         folder=root/host;room=json.loads((folder/'room.json').read_text())
         for level in (0,1):
             if host.endswith('Riana') and level:continue
-            if selected and (host,level)!=selected:continue
+            if selected and (host,level)!=selected[:2]:continue
             a=folder/'atlas';target=folder
             if level:
                 target=out/(host+'-mid');mid=target/'atlas';mid.mkdir(parents=True,exist_ok=True)
@@ -27,10 +27,11 @@ def main(root,out,selected=None):
                 (mid/'city.json').write_text(json.dumps(d,indent=1))
                 if not (mid/'city0.bin').exists():(mid/'city0.bin').symlink_to((a/'city1.bin').resolve())
             for grey in (False,True):
+                if selected and len(selected)>2 and int(grey)!=selected[2]:continue
                 args.clay=grey
                 s=roomview.scene_for(target,room,args)
                 cam=s.camera
-                for name in ['LedgerShelf','ShelfJoints'] if host.endswith('Ulvarys') and not level else ['LedgerShelf']:
+                for name in ([selected[3]] if selected and len(selected)>3 else ['LedgerShelf','ShelfJoints'] if host.endswith('Ulvarys') and not level else ['LedgerShelf']):
                     eye,aim,lens=room['views'][name]
                     cam.location=eye;cam.rotation_euler=(Vector(aim)-Vector(eye)).to_track_quat('-Z','Y').to_euler()
                     cam.data.lens=lens
@@ -43,4 +44,4 @@ def main(root,out,selected=None):
                 bpy.ops.wm.read_factory_settings(use_empty=True)
     (out/'views.json').write_text(json.dumps(receipt,indent=1)+'\n')
 if __name__=='__main__':
-    argv=sys.argv[sys.argv.index('--')+1:];a,b=map(Path,argv[:2]);main(a.resolve(),b.resolve(),(argv[2],int(argv[3])) if len(argv)>2 else None)
+    argv=sys.argv[sys.argv.index('--')+1:];a,b=map(Path,argv[:2]);main(a.resolve(),b.resolve(),(argv[2],int(argv[3]),int(argv[4]),argv[5]) if len(argv)>5 else (argv[2],int(argv[3]),int(argv[4])) if len(argv)>4 else None)

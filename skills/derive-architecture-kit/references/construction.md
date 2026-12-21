@@ -8,6 +8,10 @@ Give generators dimensions in local metres, exposed edges, supports, fabrication
 
 Make construction the default path through Fabric. Include curved, tapered, cut, mirrored, fitted, rotated and resized stock. Audit raw triangles, direct face helpers, loft caps, indirect trim, emblems, cast shadows, distant meshes and interior pieces for bypasses. A material tag on an already coarse box cannot add missing section changes or credible sampling.
 
+## Own the culture-specific section
+
+Share the reliable engineering for bearings, joints, wall apertures, floors, roof/deck manufacture, parametric profiles, wear and material baking. Expose the construction family, period, use and resource/finish choices as authored inputs with independent physical profiles and stock identity. A culture-specific masonry reveal, stone vault or timber truss belongs to the primitive that creates its actual form. The room and external assembly own which profiles are selected and how they bear. Keep protected planes, openings, supports and native socket interfaces exact, with new dimensions explicitly measured. Add scoped variant paths or parameters so a different visual tradition does not silently replace the default construction in an existing city. Measure and render unchanged control uses after changing a shared operator. See [cultural identity acceptance](evidence.md) for the visual gate and held-back comparisons.
+
 ## Make variation work at several scales
 
 * At span scale, establish load, settlement, controlled sag or twist, course and scarf rhythm, bays, drainage, repairs and believable asymmetry. Preserve snap planes, thresholds, bearings and clearance. Do not deform a whole run into a single arc.

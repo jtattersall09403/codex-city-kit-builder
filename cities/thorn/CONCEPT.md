@@ -8,6 +8,10 @@
 
 The owner approved relief changes. The [earthworks](terrain/revision/) and [block plan](blocks/) take precedence over depicted distances and locations. Move Thornmoth further west onto its own hill. Connect all [saltrice fields](fields/). Follow the [ownership and sign decisions](authority/), especially the separate Ulvarys counting-house on the island quay, and the [furnishing handoff](USABLE.md). All images are generated design targets.
 
+## Regional construction and interior identity
+
+See [cultural identity and acceptance](CULTURAL-IDENTITY.md) for the owner’s explicit requirement that Thorn’s buildings and rooms have a recognisable construction language distinct from Gideon, especially Dres rooms. The approved street composition and wet-climate finish remain authoritative. Distinct physical sections, openings, ceilings, floor materials and furnishings must survive grey and textured review, actual alternate uses and native export. Shared engineering and unchanged reference-city defaults remain mandatory.
+
 ## Primary composition
 
 ![Selected overview](concepts/overview.png)

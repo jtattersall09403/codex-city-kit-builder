@@ -15,6 +15,10 @@ Keep the approved images in sight on every pass. Use [the evidence loop](referen
 
 For every substantive change, [inspect the enlarged matches](references/evidence.md) for A1 through D3. Choose actual rectangles by feature, including another camera when needed. Check grey and finished pairs and the same lens at the distance switch. [Measure the game cost](references/skyrim-se.md) of repeats and check actual lamp positions before relying on packed counts. Carry open defects and the next test into the register. Gate imported room or exterior atlases against their current source scope, measure actor support independently of furnishing surfaces, and keep material diagnostics separate from installed lighting. Use the corresponding detailed procedures in the technical chapters.
 
+## Design the new culture through its construction
+
+Reuse the reference implementation's engineering: reliable geometric primitives, materials and wear operators, measurements, collision, movement tests, export, native interfaces and review. Derive the new culture's visible sections, proportions, structural systems, joins, openings, surfaces and daily-use fixed furnishings from its own sources. Give each building family a specific exterior and matching interior; map documented, inherited, mixed and proposed construction separately. For each new visible family establish and test the [cultural identity acceptance](references/evidence.md) before relying on it. An inherited skin, trim change or passing fit check does not demonstrate a new cultural result. Use culture-specific construction hooks and test that the proven reference defaults remain unchanged.
+
 ## Establish the brief
 
 1. Record the client’s goals, game and renderer, period, geographic frame, camera reach, required places, exclusions, integration format and target machine. Separate fixed requirements from choices that may adapt. If the only input is prose, draw a dimensioned plan and generate independent views to test the interpretation.

@@ -1,0 +1,336 @@
+{
+ "scope": "Exact static furniture NIF geometry; no native records bound, runtime excluded",
+ "writerSHA256": "f1d0e86c06c65579bc1a982b341986c83372fe2025996d81c720a4b424afb66c",
+ "fixtures": {
+  "DresLedgerShelf": {
+   "atlas": {
+    "city.json": "1230d7e409d009c1090e9883fdb7a7daeb61ba1e8f7d16a6c5428e274fd05662",
+    "city1.bin": "12c7cca569ba0d7be9784d0d461ae95d5cc973217b5ece8f509018efddb1e1c3",
+    "city0.bin": "e4e1e2a3c260674b1db83a3f4ee2d410dcd16ffd6c3af90fef048510943b7791"
+   },
+   "sockets": [
+    [
+     "ledger-low",
+     0.0,
+     -0.015,
+     0.34,
+     0.0
+    ],
+    [
+     "ledger-middle",
+     0.0,
+     -0.015,
+     0.86,
+     0.0
+    ],
+    [
+     "ledger-high",
+     0.0,
+     -0.015,
+     1.4,
+     0.0
+    ],
+    [
+     "standing-approach",
+     0.0,
+     -0.76,
+     0.0,
+     0.0
+    ],
+    [
+     "stone-foot",
+     -0.6950000000000001,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     "stone-foot",
+     0.6950000000000001,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "native": {
+    "0": {
+     "mesh": "ARGGidDresLedgerShelf_soil_interior.nif",
+     "sha256": "89308304625500a86c60b45d1ce03eda563bf2d0c8b5a17b14fad22ba0b8783b",
+     "triangles": 6840,
+     "collisionTriangles": 804,
+     "shapes": 9,
+     "bytes": 456358,
+     "cornerErrorGameUnits": 0.0,
+     "normalComponentError": 0.00392154906602471,
+     "uvRepeatError": 0.0004621744155883789,
+     "supportDeltasMetres": {
+      "ledger-low": 0.0,
+      "ledger-middle": 0.0,
+      "ledger-high": 0.0
+     },
+     "maxSupportDeltaMetres": 0.0,
+     "minClearHeightsMetres": {
+      "ledger-low": 0.3684608042240143,
+      "ledger-middle": 0.3884965181350708,
+      "ledger-high": 0.42688465118408203
+     },
+     "collision": {
+      "supportDeltasMetres": {
+       "ledger-low": 0.0,
+       "ledger-middle": 0.0,
+       "ledger-high": 1.1920928955078125e-07
+      },
+      "maxSupportDeltaMetres": 1.1920928955078125e-07,
+      "minClearHeightsMetres": {
+       "ledger-low": 0.36900007724761963,
+       "ledger-middle": 0.38899996876716614,
+       "ledger-high": 0.4169999063014984
+      }
+     }
+    },
+    "1": {
+     "mesh": "ARGGidDresLedgerShelf_soil_interior_lod_0.nif",
+     "sha256": "1bdd03540c3e54748b6c654965440dbdc9895778636d09102195759aca5b2b15",
+     "triangles": 2448,
+     "collisionTriangles": 0,
+     "shapes": 8,
+     "bytes": 177210,
+     "cornerErrorGameUnits": 0.0,
+     "normalComponentError": 0.003920514834131694,
+     "uvRepeatError": 0.0004494190216064453,
+     "supportDeltasMetres": {
+      "ledger-low": 0.0,
+      "ledger-middle": 0.0,
+      "ledger-high": 0.0
+     },
+     "maxSupportDeltaMetres": 0.0,
+     "minClearHeightsMetres": {
+      "ledger-low": 0.3682578504085541,
+      "ledger-middle": 0.3883744478225708,
+      "ledger-high": 0.420080304145813
+     }
+    }
+   }
+  },
+  "DresLedgerShelfNarrow": {
+   "atlas": {
+    "city.json": "b108720f1fd6657d4e66cb5a5681e1a35c433187b09eb107a778d3c1b30dd602",
+    "city1.bin": "464e4d6e2c0f6c2c8a776c2e2b4ce26240c52dc522ad3c7b9e51b95fca394dbd",
+    "city0.bin": "7e2836d3b247cc0aa39b79911709da6fc932d28b2a35979a9c45ab76424245e6"
+   },
+   "sockets": [
+    [
+     "ledger-low",
+     0.0,
+     -0.015,
+     0.34,
+     0.0
+    ],
+    [
+     "ledger-middle",
+     0.0,
+     -0.015,
+     0.86,
+     0.0
+    ],
+    [
+     "ledger-high",
+     0.0,
+     -0.015,
+     1.4,
+     0.0
+    ],
+    [
+     "standing-approach",
+     0.0,
+     -0.76,
+     0.0,
+     0.0
+    ],
+    [
+     "stone-foot",
+     -0.555,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     "stone-foot",
+     0.555,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "native": {
+    "0": {
+     "mesh": "ARGGidDresLedgerShelfNarrow_soil_interior.nif",
+     "sha256": "11d81d088396e6116d5ff8686698724f460d75203e3cde7a7c5ac713d565070c",
+     "triangles": 6634,
+     "collisionTriangles": 780,
+     "shapes": 9,
+     "bytes": 438626,
+     "cornerErrorGameUnits": 0.0,
+     "normalComponentError": 0.003921311275631778,
+     "uvRepeatError": 0.0004838705062866211,
+     "supportDeltasMetres": {
+      "ledger-low": 0.0,
+      "ledger-middle": 0.0,
+      "ledger-high": 0.0
+     },
+     "maxSupportDeltaMetres": 0.0,
+     "minClearHeightsMetres": {
+      "ledger-low": 0.3669513761997223,
+      "ledger-middle": 0.38703614473342896,
+      "ledger-high": 0.4211686849594116
+     },
+     "collision": {
+      "supportDeltasMetres": {
+       "ledger-low": 0.0,
+       "ledger-middle": 0.0,
+       "ledger-high": 1.1920928955078125e-07
+      },
+      "maxSupportDeltaMetres": 1.1920928955078125e-07,
+      "minClearHeightsMetres": {
+       "ledger-low": 0.36900007724761963,
+       "ledger-middle": 0.38899996876716614,
+       "ledger-high": 0.4169999063014984
+      }
+     }
+    },
+    "1": {
+     "mesh": "ARGGidDresLedgerShelfNarrow_soil_interior_lod_0.nif",
+     "sha256": "dde19b618d57c6b659c21d9ef1fd18604d8fb8fbc3af786d78a3128a69c84f37",
+     "triangles": 2424,
+     "collisionTriangles": 0,
+     "shapes": 8,
+     "bytes": 173994,
+     "cornerErrorGameUnits": 0.0,
+     "normalComponentError": 0.003921358483371051,
+     "uvRepeatError": 0.0004737377166748047,
+     "supportDeltasMetres": {
+      "ledger-low": 0.0,
+      "ledger-middle": 0.0,
+      "ledger-high": 0.0
+     },
+     "maxSupportDeltaMetres": 0.0,
+     "minClearHeightsMetres": {
+      "ledger-low": 0.36689499020576477,
+      "ledger-middle": 0.3869198262691498,
+      "ledger-high": 0.4154144525527954
+     }
+    }
+   }
+  },
+  "DresLedgerShelfCompact": {
+   "atlas": {
+    "city.json": "d02566d45b55e4ff1809b0161616a5daf3646e3bce28d1ced1d4db7db51a8045",
+    "city1.bin": "38fe63eb1038bf302f14fd1ea4df972169cce4323c5e96929e7eeeca19b97b5e",
+    "city0.bin": "81417e9dad48e1243c488fe1329a7f3b02054a6c5e2c31b32d20e36bc11eb709"
+   },
+   "sockets": [
+    [
+     "ledger-low",
+     0.0,
+     -0.015,
+     0.34,
+     0.0
+    ],
+    [
+     "ledger-middle",
+     0.0,
+     -0.015,
+     0.86,
+     0.0
+    ],
+    [
+     "ledger-high",
+     0.0,
+     -0.015,
+     1.4,
+     0.0
+    ],
+    [
+     "standing-approach",
+     0.0,
+     -0.76,
+     0.0,
+     0.0
+    ],
+    [
+     "stone-foot",
+     -0.43500000000000005,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     "stone-foot",
+     0.43500000000000005,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "native": {
+    "0": {
+     "mesh": "ARGGidDresLedgerShelfCompact_soil_interior.nif",
+     "sha256": "33f453d2cb65f8b7c7522b6866d13834d93780533e286beb4aaa5114c3c0369b",
+     "triangles": 6277,
+     "collisionTriangles": 768,
+     "shapes": 9,
+     "bytes": 416380,
+     "cornerErrorGameUnits": 0.0,
+     "normalComponentError": 0.003921488687103847,
+     "uvRepeatError": 0.0004649162292480469,
+     "supportDeltasMetres": {
+      "ledger-low": 0.0,
+      "ledger-middle": 0.0,
+      "ledger-high": 0.0
+     },
+     "maxSupportDeltaMetres": 0.0,
+     "minClearHeightsMetres": {
+      "ledger-low": 0.3677436411380768,
+      "ledger-middle": 0.38749900460243225,
+      "ledger-high": 0.4223850667476654
+     },
+     "collision": {
+      "supportDeltasMetres": {
+       "ledger-low": 0.0,
+       "ledger-middle": 0.0,
+       "ledger-high": 1.1920928955078125e-07
+      },
+      "maxSupportDeltaMetres": 1.1920928955078125e-07,
+      "minClearHeightsMetres": {
+       "ledger-low": 0.36900007724761963,
+       "ledger-middle": 0.38899996876716614,
+       "ledger-high": 0.4169999063014984
+      }
+     }
+    },
+    "1": {
+     "mesh": "ARGGidDresLedgerShelfCompact_soil_interior_lod_0.nif",
+     "sha256": "ec5b963cf411ba048e8531d3f67e3b1ebcefa3133ed77a6986244f6460b6ba05",
+     "triangles": 2412,
+     "collisionTriangles": 0,
+     "shapes": 8,
+     "bytes": 172194,
+     "cornerErrorGameUnits": 0.0,
+     "normalComponentError": 0.003920738742070995,
+     "uvRepeatError": 0.000471651554107666,
+     "supportDeltasMetres": {
+      "ledger-low": 0.0,
+      "ledger-middle": 0.0,
+      "ledger-high": 0.0
+     },
+     "maxSupportDeltaMetres": 0.0,
+     "minClearHeightsMetres": {
+      "ledger-low": 0.36768051981925964,
+      "ledger-middle": 0.3875042498111725,
+      "ledger-high": 0.4160912334918976
+     }
+    }
+   }
+  }
+ }
+}

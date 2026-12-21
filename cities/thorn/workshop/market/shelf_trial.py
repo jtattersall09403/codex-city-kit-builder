@@ -6,7 +6,7 @@ STAT in a separate selected, measured wall bay; preserve all native reserves.
 import argparse,hashlib,json,math,shutil
 from pathlib import Path
 import numpy as np
-from shapely.geometry import Polygon
+from shapely.geometry import Polygon,Point,LineString
 import roomkit,roomcheck,clearance,thorn_rooms
 from fabric import frame
 from fixed_counter_trial import geometry,scene,down,transform
@@ -33,13 +33,15 @@ def candidates(folder,record,model,key,level,preferred):
         a=abs(R)@r;lo,hi=bounds[k];mask=((lo<=c+a)&(hi>=c-a)).all(1)
         return clearance.triangles((t[mask]-c)@R,r).any()
     bound=np.concatenate([tris['0'].min(axis=(0,1))[None],tris['0'].max(axis=(0,1))[None]])
+    protected=[Point(p[:2]).buffer(.50) for p in [record['arrival'],*record['checks'].values()] if abs(p[2]-level)<.25]
+    protected.extend(LineString([a[:2],b[:2]]).buffer(.50) for line in record['routes'].values() for a,b in zip(line[:-1],line[1:]) if abs(a[2]-level)<.25 and abs(b[2]-level)<.25)
     poses=[]
     # Use real room bounds only for search ranges, verify actual surfaces.
     for ax in (0,1):
         for s in (-1,1):
             angle=-s*math.pi/2 if ax==0 else (0 if s>0 else math.pi)
             wall=bound[1 if s>0 else 0,ax]-s*.17
-            for inset in np.arange(.04,.92,.10):
+            for inset in np.arange(-.10,.92,.06):
                 for along in np.arange(bound[0,1-ax]+1.1,bound[1,1-ax]-1.05,.32):
                     p=[0.,0.,level,angle];p[ax]=float(wall-s*(d/2+inset));p[1-ax]=float(along);poses.append(p)
     poses.sort(key=lambda p:np.linalg.norm(np.array(p[:2])-preferred))
@@ -50,6 +52,7 @@ def candidates(folder,record,model,key,level,preferred):
         P=polygon(w,d,pose,.02)
         user=transform([[0,-.76]],pose)[0];Up=polygon(.916,.916,[*user,pose[2],pose[3]],.02)
         preexisting=[polygon(r['extent'][0],r['extent'][1],r['position']) for r in record['reserves'] if abs(r['position'][2]-level)<.20]
+        if any(P.intersects(p) for p in protected):refusals['protected route or station']+=1;continue
         if any(P.intersects(p) or Up.intersects(p) for p in preexisting):refusals['reserve']+=1;continue
         # User must be able to use the front, and no shell or route may be buried.
         if any(near_box(t,k,np.array(pose[:3])+[0,0,1.08],frame(pose[3]),np.array([w/2+.012,d/2+.016,1.035])) for k,t in tris.items()):refusals['shell or user box']+=1;continue
@@ -59,18 +62,30 @@ def candidates(folder,record,model,key,level,preferred):
         sample=np.array([[x,d/2+.018,z] for x in np.linspace(-w/2+.06,w/2-.06,5) for z in (.38,1.03,1.77)])
         s=scenes['0'][0];P0=sample@frame(pose[3]).T+pose[:3]
         back=hits(s,P0,frame(pose[3])@[0,1,0])
-        if np.any(back>.37) or not np.isfinite(back).all() or back.min()<.002:refusals['backing']+=1;continue
+        if np.any(back>.22) or not np.isfinite(back).all() or back.min()<.002 or back.max()-back.min()>.10:refusals['backing']+=1;continue
         try:floors={k:down(v[0],transform(sample_feet,pose),level+.10) for k,v in scenes.items()}
         except ValueError:refusals['floor missing']+=1;continue
         floor=np.concatenate(list(floors.values()))
         if abs(floor.mean()-level)>.04 or floor.max()-floor.min()>.024:refusals['floor grade']+=1;continue
+        # Seats and users have independent support datums. The actual walking
+        # surface in the user box can stand higher than the shelf feet.
+        user_xy=np.array([[user[0]+x,user[1]+y] for x in np.linspace(-.46,.46,13) for y in np.linspace(-.46,.46,13)])
+        try: uf={k:down(v[0],user_xy,level+.10) for k,v in scenes.items()}
+        except ValueError:refusals['user floor missing']+=1;continue
+        ufa=np.concatenate(list(uf.values()))
+        if ufa.max()-ufa.min()>.025:refusals['user floor grade']+=1;continue
         pose[2]=float(floor.max())
-        return pose,dict(backingMin=float(back.min()),backingMax=float(back.max()),backingRays=len(back),
+        return pose,dict(userFloorMin=float(ufa.min()),userFloorMax=float(ufa.max()),userFloorRays=len(ufa),backingMin=float(back.min()),backingMax=float(back.max()),backingRays=len(back),
                          floorMin=float(floor.min()),floorMax=float(floor.max()),floorRays=len(floor)),floors
     raise ValueError(('no measured shelf wall bay',record['shell'],level,refusals))
 
 def run_one(out,host,key,level,preferred):
-    orig=ROOMS/host;folder=out/host;shutil.copytree(orig,folder)
+    orig=ROOMS/host;folder=out/host
+    from paving_freshness import audit
+    base=audit(orig)
+    if not base['clear']:raise ValueError(('stale or inconsistent room floor',base))
+    roomkit.write(out/(host+'-base.json'),base)
+    shutil.copytree(orig,folder)
     a=folder/'atlas';record=roomkit.read(folder/'room.json');model=roomkit.read(a/'city.json')
     roomold=json.loads(json.dumps(record));modelold=json.loads(json.dumps(model))
     pose,wall,floors=candidates(folder,record,model,key,level,np.array(preferred))
@@ -88,7 +103,7 @@ def run_one(out,host,key,level,preferred):
     assert model['layout'][:-1]==modelold['layout']
     assert all(model['pieces'][k]==v for k,v in modelold['pieces'].items())
     user=transform([[0,-.76]],pose)[0]
-    access=[float(user[0]),float(user[1]),pose[2],pose[3]+math.pi]
+    access=[float(user[0]),float(user[1]),wall['userFloorMax']+.001,pose[3]+math.pi]
     tag='trial ledger shelf access'
     record['checks'][tag]=access[:3];record['reserves'].append(dict(role=tag,position=access,extent=[.916,.916,1.846]))
     itemproof=dict(id=key+'-1',purpose='provisional fixed ledger shelf trial, additional use; no confirmed placement',
@@ -140,16 +155,18 @@ def run_one(out,host,key,level,preferred):
     itemproof['measurements']=dict(floors=nfloor,assembled=measured,clearance=c['status'],wall=wall)
     # Same camera geometry for both visual streams. Add user-height view and close reverse.
     def world(local):return (frame(pose[3])@np.array(local)+pose[:3]).tolist()
-    record['views'].update(LedgerShelf=[world([-.64,-2.28,1.58]),world([0,-.13,1.02]),26],
-                           ShelfJoints=[world([.67,-1.20,1.2]),world([0,-.16,.88]),26])
+    record['views'].update(LedgerShelf=[world([-.56,-2.80,1.43]),world([0,-.13,1.08]),26],
+                           ShelfJoints=[world([.67,-1.20,1.2]),world([0,-.16,.88]),26],
+                           ShelfCrown=[world([.38,-1.68,1.70]),world([0,-.16,1.72]),34],
+                           ShelfBase=[world([-.38,-1.55,.74]),world([0,-.16,.29]),34])
     roomkit.write(folder/'room.json',record)
     print(key,[x['clearHeightMetres'] for x in itemproof['surfaces']],measured,flush=True)
     return record
 
 def run(out):
     out.mkdir(exist_ok=False,parents=True)
-    primary=run_one(out,'HomeThorn_Ulvarys','DresLedgerShelf',.017,[7.1,2.1])
-    alt=run_one(out,'HomeThorn_Riana','DresLedgerShelfNarrow',.017,[4.1,2.1])
+    primary=run_one(out,'HomeThorn_Ulvarys','DresLedgerShelfCompact',.017,[7.1,2.1])
+    alt=run_one(out,'HomeThorn_Riana','DresLedgerShelfCompact',.017,[4.1,2.1])
     jobs={r['shell']:r for r in (primary,alt)}
     roomkit.write(out/'index.json',jobs)
     rc=roomcheck.run(out,out/'Review/roomcheck',force=True)
@@ -157,4 +174,4 @@ def run(out):
     thorn_rooms.occupied(out,jobs)
     print('two actual room contexts and all old user reservations retained')
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('out',type=Path);run(p.parse_args().out)
+    p=argparse.ArgumentParser();p.add_argument('out',type=Path);p.add_argument('--rooms',type=Path,required=True);a=p.parse_args();ROOMS=a.rooms.resolve();run(a.out.resolve())
