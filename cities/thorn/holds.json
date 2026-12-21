@@ -96,6 +96,7 @@
  "Queen bonded hold": {
   "exterior": "Saltrice Queen",
   "shell": "QueenHold",
+  "fittedSides": true,
   "kind": "cargo",
   "length": 17.6,
   "beam": 4.8,
@@ -225,6 +226,7 @@
  "Packet hold": {
   "exterior": "Thorn packet",
   "shell": "PacketHold",
+  "fittedSides": true,
   "kind": "salt",
   "length": 12.89,
   "beam": 3.66,

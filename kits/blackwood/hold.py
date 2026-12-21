@@ -265,7 +265,25 @@ def caulk(f,p,q,seam):
                 ((-.011,-.011),(.011,-.011),(.011,.011),(-.011,.011))])
  f.loft('shadow',rings)
 
+def _side_hit(f,width,p,q,z,u,s):
+ # Fit the local tangent in both directions. Keep the vertical edges at
+ # constant station so the turned bilge cannot open a slot between boxes.
+ a,b,c,d=(width(x,h) for x,h in ((p,z),(q,z),(p,u),(q,u)))
+ dx=s*((b-a)+(d-c))/(2*(q-p))
+ dz=s*((c-a)+(d-b))/(2*(u-z))
+ y=unit(np.array([-dx,1.,-dz]))
+ up=unit(np.array([0.,dz,1.]))
+ axes=np.stack((np.cross(y,up),y,up),axis=1)
+ centre=np.array([.5*(p+q),s*(a+b+c+d)/4,.5*(z+u)])
+ corners=np.array([(p,s*a,z),(q,s*b,z),(p,s*c,u),(q,s*d,u)])
+ half=np.max(np.abs((corners-centre)@axes),axis=0)
+ with f.at(*centre,axes=axes):
+  # Carry collision through the outer plank. The spread along the normal
+  # includes twist from the change of rake between frames.
+  f.hit(0,s*.035,0,2*half[0]+.026,2*half[1]+.086,2*half[2]+.036)
+
 def cargo(f,spec):
+ fitted=spec.get('fittedSides',False)
  xh,yh,h,a=spec['transform']
  B=f.box;L=spec['length']/2;W=spec['beam']/2
  deck=spec['freeboard'];draft=spec['draft'];mast=spec['mast'];pitch=spec['pitch']
@@ -304,13 +322,16 @@ def cargo(f,spec):
     lo=min(width(p,z),width(q,z));hi=min(width(p,v),width(q,v))
     if i in (0,2,4,6,8):
      U=heights[min(i+2,len(heights)-1)]
+     if fitted:
+      _side_hit(f,width,p,q,z,U,s)
+      continue
      hi=min(width(p,U),width(q,U))
      r=-s*atan2(hi-lo,U-z)
      with f.at((p+q)/2,s*((lo+hi)*.5+.036),(z+U)/2,axes=np.array([[1,0,0],[0,cos(r),-sin(r)],[0,sin(r),cos(r)]])):
       f.hit(0,0,0,q-p+.008,.127,hypot(U-z,hi-lo)+.023)
    # Rub rails keep lashings off softer strakes.
    for z in (.326 if salt else .514,1.442):
-    f.beam('oak',(p,s*(width(p,z)-.048),z),(q,s*(width(q,z)-.048),z),.101,.132,.009)
+    f.beam('oak',(p,s*(width(p,z)-.048),z),(q,s*(width(q,z)-.048),z),.101,.132,.009,hit=fitted)
   # Ceiling and floor planks follow the bow taper, leaving a genuine opening.
   for z,hole in [(H,aperture),(0,False)]:
    count=round(W*(7 if z else 4.4))
@@ -333,6 +354,15 @@ def cargo(f,spec):
     if i and not (hole and i==count//2):
      caulk(f,p,q,lambda x:(bed(x)[0][0],z+.022 if z else -.022))
    m=(p+q)/2;w=min(width(p,z),width(q,z))
+   if fitted and not z:
+    # Close the tapered margin between the rectangular sole and bilge.
+    # Each edge strip follows the actual floor plank and avoids projecting
+    # the wider end under the full bay.
+    spread=abs(width(q,z)-width(p,z))
+    for side in (-1,1):
+     a,b=[side*(width(x,z)-spread/2) for x in (p,q)]
+     with f.at(m,(a+b)/2,-.049,atan2(b-a,q-p)):
+      f.hit(0,0,0,hypot(q-p,b-a)+.016,spread+.056,.097)
    if not hole:f.hit(m,0,z+(.029 if z else -.049),q-p+.003,w*2,.094 if z else .097)
    else:
     for t in [-1,1]:
@@ -377,6 +407,7 @@ def cargo(f,spec):
   for s in (-1,1):
    for j,(z,v) in enumerate(zip(heights,heights[1:])):
     def p(t):return x,s*(fw(t)-.007),t
+    if fitted:f.hit_beam(p(z),p(v),.129,.144)
     if j>1:f.beam('oak',p(z),p(v),.129,.144,.01)
     elif not j:
      # The foot is cut level on the floor. A square end would dip through the turn of the bilge.
@@ -384,7 +415,7 @@ def cargo(f,spec):
     if j in (2,4,6):
      y=p(z)[1]
      f.beam('iron',(x,y,z),(x,y-s*.144,z),.057,rounds=7)
-   f.beam('drift',(x,s*(w-.071),H-(.314 if salt else .513)),(x,s*(w-(.314 if salt else .502)),H-.053),.147,.125,.011)
+   f.beam('drift',(x,s*(w-.071),H-(.314 if salt else .513)),(x,s*(w-(.314 if salt else .502)),H-.053),.147,.125,.011,hit=fitted)
    if salt:
     # The post hangs plumb, so its foot sets how far out it may stand.
     B('cedar',x,s*(min(w-.142,width(x,1.284)-.058)),1.54,.101,.115,.512,.009)
