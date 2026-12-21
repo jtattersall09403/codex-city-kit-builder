@@ -83,6 +83,12 @@ def verify(name, base, expected):
         terms = index_identity[name] if key == "SKILL.md" else required
         require(all(term in body for term in terms),
                 f"{name} missing cultural identity acceptance in {key}")
+    for key, terms in {
+        "SKILL.md": ("broad parallel sweeps", "batch procedure"),
+        "references/evidence.md": ("reverse dependencies", "held-back cases", "placement-weighted cost"),
+        "references/interiors.md": ("batch furniture and wall dressing", "entire usable prism", "native exclusions"),
+    }.items():
+        require(all(term in files[key].decode().lower() for term in terms), f"{name} incomplete batch guidance in {key}")
     doc = "\n".join(chapters).lower()
     missing = [k for k in keys if k not in doc]
     require(not missing, f"{name} missing {missing}")

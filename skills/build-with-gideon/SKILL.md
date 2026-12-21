@@ -7,6 +7,8 @@ description: Assemble and review buildings, interiors, streets, waterways and se
 
 Use this guide for an existing city, a new place in these traditions, or one building, street, interior or boat. A new culture or a missing construction system starts with the companion skill **derive-architecture-kit**. Keep the application and the reusable kit separate.
 
+**Work in broad parallel sweeps.** Start each level with a complete inventory and an illustrated comparison across its families. Use the [batch procedure](references/evidence.md) to generate many related pieces together, group failures by cause, repair shared operators and replay all affected cases. Include [furniture and wall dressing](references/interiors.md) from the first stock pass. Keep the ordered level gates and individual evidence requirements.
+
 ## Start a city with its streets
 
 For a new city or a redesign, generate [overall views](references/evidence.md) showing joined housing runs, corner turns, deep blocks and the streets, alleys, courts and yards they enclose. Establish the purpose, focus and permanent dressing of those spaces at concept stage. Show the images and wait for any requested approval before a detailed plan or build. Then give each space its own study and [account for all urban ground](references/site.md). Reuse the tested parts that fit this composition. An earlier site layout carries no presumption of approval.

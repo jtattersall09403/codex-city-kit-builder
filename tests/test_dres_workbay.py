@@ -26,8 +26,8 @@ from fabric import Fabric
 class WorkBay(unittest.TestCase):
     def setUp(self):
         # Use the authored plot and the real exterior assembly without a staged site.
-        paths = {'survey/plan.json': SITE/'plan.json',
-                 '../../cities/thorn/blocks/district.json': SITE/'blocks/district.json'}
+        # Fail if the stock trial ever reads a second plan alongside the district.
+        paths = {'../../cities/thorn/blocks/district.json': SITE/'blocks/district.json'}
         with patch.object(dres_control, 'read', side_effect=lambda p: roomkit.read(paths[p])):
             self.plot, self.band, self.builders = dres_workbay.section(west_rim=True)
         self.options = dict(expected=dres_section.WestRim.schedule, cell_type=dres_section.WestRim)

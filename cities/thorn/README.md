@@ -2,6 +2,10 @@
 
 [**Progress and latest build**](progress/) · [**Illustrated diary**](https://github.com/jtattersall09403/codex-city-kit-builder/issues/1) · [Build status and next checks](STATUS.md)
 
+[![New regional massing including the hill fort](research/Physical/rebuild-20261221/regional.png)](research/Physical/rebuild-20261221/)
+
+[Expanded district and fresh measured build](research/Physical/rebuild-20261221/). The former compact city is retired. The regional view is a working scale model.
+
 [![MerchantHall, public cistern and covered street in the workshop](research/Physical/merchant/lamps/east.jpg)](research/Physical/merchant/lamps/)
 
 This full-scale test street is part of the first stage, checking physical pieces and finishes. See [the comparison](research/Physical/merchant/return/) for the gap between the built street and the design, and what needs to change to fit the shore.

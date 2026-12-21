@@ -31,7 +31,7 @@ def main():
     parser.add_argument("--list", action="store_true", help="show room intent, family, host and reserves")
     args = parser.parse_args()
     plots = load("blocks/district.json")["plots"]
-    legacy = index(load("plan.json")["buildings"], "id")
+    require(load("plan.json")["district"] == "blocks/district.json", "unexpected district")
     authority = load("authority/assignments.json")
     records = index(authority["records"], "id")
     inventory = load("integration/native-inventory.json")
@@ -40,7 +40,7 @@ def main():
     buildings = {k for k, r in records.items() if r["kind"] == "building"}
     require(set(portals) == buildings | {"GatePier"}, "portal and building hosts")
     named = {h: p["intendedRoom"] for h, p in portals.items() if p["intendedRoom"]}
-    require(set(named) == set(legacy), "historical name inventory changed")
+    require(len(named) == len(set(named.values())) == 49, "historical name inventory changed")
     rooms = dict(named)
     reserves = {}
     for row in inventory["references"]:

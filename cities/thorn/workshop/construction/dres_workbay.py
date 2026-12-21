@@ -15,7 +15,8 @@ def solid(f):
 
 
 def section(*, west_rim=False):
-    original = next(p for p in control.read('survey/plan.json')['buildings'] if p['id']=='Canal25')
+    # Isolated three-by-two stock trial. No location or shell from the old town.
+    original = dict(id='Canal25',style='dres',service='home',w=3,d=2,levels=1)
     district=control.read('../../cities/thorn/blocks/district.json')
     parcels=district['plots']
     parcel=parcels['Canal25']

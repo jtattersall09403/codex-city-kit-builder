@@ -6,15 +6,15 @@
 **Earlier design: 3/22 subjects reached 90% or above in recorded reviews.**
 The current count uses measured and visually reviewed evidence for the approved redesign. The earlier scores remain visible for reference and can guide reassessment.
 
-**2026-12-21 18:53 UTC** · Surveyed all 52 old rooms, six paired exterior views and 290 stock classes. Changed 27 roof proxies in the expanded plan trial. Resolve the overlapping stilt eaves before use.
+**2026-12-21 19:12 UTC** · Retired the compact city. Rebuilt the district model from 17 clean inputs and checked 45 annex seam stations. The isolated fort and 20 proposed field basins are visible. Terrain, street connections and room construction remain open.
 
-![Latest workshop render](../research/Physical/sweeps-20261221/city/Market-full.jpg)
+![Latest workshop render](../research/Physical/rebuild-20261221/regional.png)
 
 **Next checks**
 
-- L1-01 · Bake and compare the 4 and 3.2 m stock lines for all three families. Gather counters, shelves and wall fittings together, verify supporting faces and all dependent placements. Resolve the 320 mm waterfront overlap and annex datum, update both skills with verified batching. Use CULTURAL-IDENTITY.md and exact overview: distinctive Dres vault, battered room bays/portal and independent Tsonac/Velothi stone interior stock; generate conditioned studies, actual grey/finish pairs and alternative, measure clearances and source/native support. Recheck compact shelf bronze-to-receiver contact (positive gaps), extend hidden embed while preserving visible face, functional boards, collision and 15/9 stations; rerun direct support and adapter. Quay: refine eve and roof valley details, mid yard paving, Canal28 return and island paths; actual terrain and water, boats, east backs and all nine displaced uses remain. No grade until current family-wide evidence meets 90%.
+- L1-01 · Keep the district-only rebuild. Replace both bare stair-side shoulders as a set, preserve sightlines and the offset climb. Survey 28 frontage conflicts and resolve WestRim section, actual saltrice earthworks and terrace returns. Test the three culture stock lines and all six wall fittings together. Use CULTURAL-IDENTITY.md and exact overview: distinctive Dres vault, battered room bays/portal and independent Tsonac/Velothi stone interior stock; generate conditioned studies, actual grey/finish pairs and alternative, measure clearances and source/native support. Recheck compact shelf bronze-to-receiver contact (positive gaps), extend hidden embed while preserving visible face, functional boards, collision and 15/9 stations; rerun direct support and adapter. Quay: refine eve and roof valley details, mid yard paving, Canal28 return and island paths; actual terrain and water, boats, east backs and all nine displaced uses remain. No grade until current family-wide evidence meets 90%.
 
-[Sweeps 20261221](../research/Physical/sweeps-20261221/README.md) · [attachments.json](../research/Physical/sweeps-20261221/attachments.json) · [Stock](../research/Physical/sweeps-20261221/stock/README.md) · [Roof](../research/Physical/sweeps-20261221/roof/README.md) · [Market-full.jpg](../research/Physical/sweeps-20261221/city/Market-full.jpg)
+[Rebuild 20261221](../research/Physical/rebuild-20261221/README.md) · [attachments.json](../research/Physical/rebuild-20261221/attachments.json) · [report.json](../research/Physical/rebuild-20261221/verification/report.json) · [Edges](../research/Physical/rebuild-20261221/edges/README.md) · [regional.png](../research/Physical/rebuild-20261221/regional.png)
 
 ![0 of 22 subjects at 90%](track.svg)
 
@@ -26,7 +26,7 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 
 | Subject | Revised | Earlier |
 |:---|:---|:---|
-| [L1-01 · Cultural references and scale](../research/Physical/sweeps-20261221/README.md) | Study | [90%](../research/Physical/L1-01/) |
+| [L1-01 · Cultural references and scale](../research/Physical/rebuild-20261221/README.md) | Study | [90%](../research/Physical/L1-01/) |
 | [L1-02 · Profiles, joints and wear](../research/Physical/merchant/combined-mid/README.md) | Study | [90%](../research/Physical/L1-02/) |
 | [L1-03 · Finishes, markings and vegetation](../research/Physical/merchant/combined-mid/README.md) | Study | [90%](../research/Physical/L1-03/) |
 | [L1-04 · Export and collision](../research/Physical/merchant/combined-mid/README.md) | Study | — |
@@ -62,6 +62,12 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 ## Review trail
 
 [All snapshots](history.jsonl) · [Recording a run](guide.md) · [Previous design](baseline.json)
+
+**2026-12-21 19:12 UTC** · 0/22 at target
+
+Retired the compact city. Rebuilt the district model from 17 clean inputs and checked 45 annex seam stations. The isolated fort and 20 proposed field basins are visible. Terrain, street connections and room construction remain open.
+
+[Rebuild 20261221](../research/Physical/rebuild-20261221/README.md) · [attachments.json](../research/Physical/rebuild-20261221/attachments.json) · [report.json](../research/Physical/rebuild-20261221/verification/report.json) · [Edges](../research/Physical/rebuild-20261221/edges/README.md) · [regional.png](../research/Physical/rebuild-20261221/regional.png)
 
 **2026-12-21 18:53 UTC** · 0/22 at target
 
@@ -128,9 +134,3 @@ Connected stilt fronts, Barsaebic foundation, carved shrine, exact shelf-board f
 Planted stele, fitted reed piles, Old Keep ashlar, separate fort far cut and actual native field crossing and cistern exports. Field mouth grades and visual detail, placed homes and native forms remain unresolved. No new accepted grade.
 
 [Fields Crossing](../research/Physical/fields-crossing/README.md) · [Stele](../research/Physical/merchant/stele/README.md) · [Reed Stilt](../research/Physical/reed-stilt/README.md) · [review.md](../research/Physical/old-keep/review.md) · [World Lod Far](../research/Physical/fort-stock/world-lod-far/README.md) · [REPORT.md](../research/Physical/merchant/overflow-export/REPORT.md) · [Integration](../integration/README.md) · [eye.jpg](../research/Physical/merchant/stele/eye.jpg)
-
-**2026-12-21 15:18 UTC** · 0/22 at target
-
-Combined roof and stair mid cut replay exact; lower cistern collector trial; actual side-aware fort world LOD apertures and ≥97.8% side silhouette; current 64-envelope cultural coverage and shared-room native support adapter. Grade unchanged; terrain, runtime, other stock families and a coarser fort LOD8 remain.
-
-[Combined Mid](../research/Physical/merchant/combined-mid/README.md) · [review.md](../research/Physical/merchant/roof-mid/review.md) · [Stair Mid](../research/Physical/merchant/stair-mid/README.md) · [REPORT.md](../research/Physical/merchant/overflow/REPORT.md) · [World Lod Side](../research/Physical/fort-stock/world-lod-side/README.md) · [Coverage](../research/coverage/README.md) · [street-mid.jpg](../research/Physical/merchant/combined-mid/street-mid.jpg)

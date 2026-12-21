@@ -2,13 +2,19 @@
 
 [Current district](../blocks/) · [Reference images](../CONCEPT.md) · [Review history](../progress/) · [Evidence](../research/Physical/)
 
-Start with [market](market/) for the revised design. The older city driver and its atlas provide reusable pieces and historical measurements. Current street positions come from [district.json](../blocks/district.json).
+The compact city has been retired. The [expanded driver](site/thorn_district.py) reads the [district](../blocks/district.json) and revised terrain. Run the following from the checkout root. Use a fresh --out for older working directories with a compiled city. At L1, build produces a measured scale model in Review/District, interiors writes a programme, and review regenerates and compares the full stream. No game package or final room assembly exists yet.
+
+```sh
+python tools/city.py --site thorn plan
+python tools/city.py --site thorn build
+python tools/city.py --site thorn review
+```
 
 | Folder | Work | Entry points |
 | --- | --- | --- |
 | [market](market/) | Street samples, stair flights, joined shops and cistern | [Market section](market/market_sample.py), [ascent](market/market_climb.py), [merchant corner](market/merchant_corner.py), [stepped shops](market/landing_review.py), [setback](market/setback_fit.py) |
 | [palace](palace/) | Occupied terrace, pylons, carved gallery and comparison | [Build/review](palace/palace_review.py), [correspondence](palace/palace_matches.py) |
-| [site](site/) | Site driver, plot outlines, warehouse loads, access and quantities | [Driver](site/thorn_site.py), [envelopes](site/envelope.py), [stock count](site/stock_count.py) |
+| [site](site/) | Site driver, plot outlines, warehouse loads, access and quantities | [Driver](site/thorn_district.py), [envelopes](site/envelope.py), [stock count](site/stock_count.py) |
 | [construction](construction/) | Joint and roof contact, decks, shields, shutters and doors | [Joints](construction/joint_study.py), [master cut](construction/master_trial.py), [door inspection](construction/door_check.py) |
 | [finishes](finishes/) | Mud, materials, small markings, leaf masks and compressed surfaces | [Soil checks](finishes/soil_check.py), [material proof](finishes/material_proof.py) |
 | [access](access/) | Occupied spaces, guards, grilles, openings, holds and ladders | [Guards](access/guard_trial.py), [rungs](access/rung_check.py) |

@@ -207,6 +207,19 @@ def stream_exterior():
 
 def run_task(args):
     if args.task=='new-site':return new_site(args)
+    if kit_config(SITE).get('driver')=='thorn_district':
+        if args.task=='transfer':
+            raise SystemExit('Thorn is an offline district study. No accepted game placement set exists.')
+        # Never overlay a new district on a staged city, game tree or viewer.
+        from itertools import chain
+        retired=('atlas/city*.bin','atlas/city.json','atlas/rooms','atlas/geometry',
+                 'atlas/views.json','atlas/nav-*.json','atlas/response.json','atlas/available.js',
+                 'Data/meshes/*','packed','ProjectDraft','LOD','burial.json','survey/claims.json',
+                 'survey/roads.json','survey/fleet.json','survey/layout.json','survey/placements.json',
+                 'Review/registration.json')
+        stale=next(chain.from_iterable(OUT.glob(pattern) for pattern in retired),None)
+        if stale is not None:
+            raise SystemExit(f'Existing site output at {stale}. Use a clean --out for the new district.')
     prepare()
     if args.task=='prepare':return
     driver=kit_config(SITE).get('driver')

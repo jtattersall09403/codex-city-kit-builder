@@ -12,6 +12,12 @@ Use the [selected overview](concepts/overview.png) for composition and [merchant
 
 The [replanned district](blocks/district.json) and matching [blueprint](blocks/blueprint.json) use the exact owner-selected composition. The measured allocation covers 16,391.36 m² with 45 blocks, 64 envelopes and 51 named outdoor spaces. The palace now has 462.02 m² of occupied podium, 299.43 m² of gallery and 179.28 m² of upper tier. Two pylons crown the nested terraces; the east shore has a linked stilt frontage. The second [waterfront revision](blocks/eastern.png) locates StoneMarket within 3.42 m of the stilt deck and preserves the existing WaterGate, with an authored balance/porter/rain court and 2 m reserved public approach. The same 48 identities and all protected paths remain. The [repeat fit](blocks/alternatives/shore-wide-fit.json) confirms unchanged physical merchant geometry and reservation. The dry southern approach, field network and detached western hill fort follow the measured terrain. See [plan, massing and remaining discrepancies](blocks/README.md). This is the working allocation; matching physical geometry, room and furnishing proofs remain open.
 
+### 21 December · Rebuilt district from clean inputs
+
+[New city and regional views](research/Physical/rebuild-20261221/) · [Registered district driver](workshop/site/thorn_district.py) · [Edge measurements](research/Physical/rebuild-20261221/edges/)
+
+The owner retired the compact settlement. Its plan is a regression fixture only. Build from the expanded district and surveyed relief. No compact settlement geometry, rooms, camera positions or water-level fort. The clean input replay reproduces all 273,482 coloured triangles. The fort sits at (−245, −35) on its own plateau. All 45 sampled stilt roof seam points coincide. Field cuts are illustrative. Rerun both bare shoulders, 28 frontage discrepancies and 20 basin interfaces. Both skills now require broad inventory and batch repair before local refinement. L1-01 open, no grade. No production town, room placements or game export.
+
 ### 21 December · Expanded roofs and whole inventory
 
 [Illustrated survey](research/Physical/sweeps-20261221/) · [Roof trial](research/Physical/sweeps-20261221/roof/) · [Stock costs](research/Physical/sweeps-20261221/stock/)
