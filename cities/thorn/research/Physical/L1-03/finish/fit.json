@@ -1,0 +1,169 @@
+{
+ "comparison": {
+  "after": "a77cbcdf96c8f5c5f71d118b3d4515d967fa9981a1fd2c82eda062e1ec697f63",
+  "before": "b8f2e9cfeb06981970d51bbec2dbc6281c056a3fc1efd1050b962f6a9364124d",
+  "changes": {
+   "GrainSale/0/drift": {
+    "after": 192,
+    "before": 208
+   },
+   "GrainSale/0/endgrain": {
+    "after": 110,
+    "before": 70
+   },
+   "GrainSale/0/madder": {
+    "after": 608,
+    "before": 176
+   },
+   "GrainSale/0/oak": {
+    "after": 682,
+    "before": 642
+   },
+   "GrainSale/0/wicker": {
+    "after": 800,
+    "before": 220
+   },
+   "GrainSale/1/madder": {
+    "after": 704,
+    "before": 48
+   },
+   "GrainSale/1/oak": {
+    "after": 144,
+    "before": 112
+   },
+   "GrainSale/1/wicker": {
+    "after": 920,
+    "before": 60
+   },
+   "TmSheaf2Run/0/rush": {
+    "after": 7183,
+    "before": 6871,
+    "changedNormals": 290,
+    "opposedCorners": 0
+   },
+   "TmSheaf2Stop/0/rush": {
+    "after": 8587,
+    "before": 8227,
+    "changedNormals": 352,
+    "opposedCorners": 0
+   },
+   "TmSheaf3Run/0/rush": {
+    "after": 8813,
+    "before": 8501,
+    "changedNormals": 312,
+    "opposedCorners": 0
+   },
+   "TmSheaf3Stop/0/rush": {
+    "after": 10012,
+    "before": 9652,
+    "changedNormals": 341,
+    "opposedCorners": 0
+   }
+  },
+  "keys": 238,
+  "placements": 2041
+ },
+ "grain": {
+  "GrainSale/oak/0": {
+   "lengthRatio": [
+    0.9998238769519673,
+    0.9999497553008868,
+    0.9999497553008868
+   ],
+   "maxAngle": 0.025817737997321177,
+   "p95Angle": 0.025817737997321177,
+   "probes": 101
+  },
+  "GrainSale/oak/1": {
+   "lengthRatio": [
+    0.9999414853782196,
+    0.9999414853782196,
+    1.000375200536168
+   ],
+   "maxAngle": 0.03863801996963786,
+   "p95Angle": 0.03863801996963786,
+   "probes": 101
+  },
+  "TmDrying/cedar/0": {
+   "lengthRatio": [
+    0.9977754940942323,
+    0.9990864172682404,
+    1.0002795232106387
+   ],
+   "maxAngle": 0.15540012875542875,
+   "p95Angle": 0.15498960878888907,
+   "probes": 1111
+  },
+  "TmDrying/cedar/1": {
+   "lengthRatio": [
+    0.998748058658056,
+    0.9990724677211706,
+    0.9996908877471521
+   ],
+   "maxAngle": 0.04313564652379999,
+   "p95Angle": 0.04174915790761431,
+   "probes": 1111
+  },
+  "TmMothArmsJamb/oak/0": {
+   "lengthRatio": [
+    0.9940570244404865,
+    0.9980116904492087,
+    1.0073661352764023
+   ],
+   "maxAngle": 0.32836441672872996,
+   "p95Angle": 0.32836441672872996,
+   "probes": 162
+  },
+  "TmMothArmsJamb/oak/1": {
+   "lengthRatio": [
+    0.9971571562735899,
+    0.9976404494806963,
+    1.002439990228319
+   ],
+   "maxAngle": 0.1401386188686126,
+   "p95Angle": 0.1401386188686126,
+   "probes": 162
+  },
+  "TmMothBondJamb/oak/0": {
+   "lengthRatio": [
+    0.9931460549329963,
+    0.9984376734992406,
+    1.0022030380253073
+   ],
+   "maxAngle": 0.7579881362415251,
+   "p95Angle": 0.7579881362415251,
+   "probes": 162
+  },
+  "TmMothBondJamb/oak/1": {
+   "lengthRatio": [
+    0.998148231643194,
+    0.9987244176205704,
+    1.0013063966141842
+   ],
+   "maxAngle": 0.19771208565097168,
+   "p95Angle": 0.19771208565097168,
+   "probes": 162
+  },
+  "TmWalk/oak/0": {
+   "lengthRatio": [
+    0.999210530189058,
+    0.9995642995351464,
+    0.9995642995351464
+   ],
+   "maxAngle": 0.1638046687119335,
+   "p95Angle": 0.1638046687119335,
+   "probes": 101
+  },
+  "TmWalk/oak/1": {
+   "lengthRatio": [
+    0.999083062576755,
+    0.999083062576755,
+    1.0006624593580098
+   ],
+   "maxAngle": 0.07017572366198259,
+   "p95Angle": 0.07017572366198259,
+   "probes": 101
+  }
+ },
+ "script": "e98348a4e85fb3cbba28fb8b13d3089de79b76047e2674684bef00e63970b757"
+}
