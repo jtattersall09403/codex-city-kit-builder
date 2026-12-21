@@ -88,6 +88,8 @@ def _roll(f,x,a,b,base,r,mat,*,starter=False,crest=False,divisions=None,tail_rad
     # needs one chord per three mouth cuts. No T-junctions on either skin.
     fan=starter and not crest
     if fan:n=18 if game else 33
+    if game and f.lod and crest and starter and divisions:
+        n=divisions
     if game and getattr(f,'compact_hip',False) and not terminal and not f.lod:
         # Keep both terminal crest sections full. The rest of each run
         # still has a crown, the original gauge and a separate chipped lip.
@@ -220,7 +222,7 @@ def _flat(f,left,right,y,lb,rb,z,mat,starter):
         f.face(mat,[d,c,q,p],phase)
 
 
-def tiles(f,width,slope,*,bed=.032,top=None,spacing=.312,course=.42,overhang=.063,dark=False,return_second=False):
+def tiles(f,width,slope,*,bed=.032,top=None,spacing=.312,course=.42,overhang=.063,dark=False,return_second=False,projecting=False):
     """Dress an existing roof plane. The hidden water barrier belongs to the host."""
     top=width if top is None else top
     if min(width,slope,spacing,course)<=0 or not 0<=top<=width:
@@ -247,7 +249,10 @@ def tiles(f,width,slope,*,bed=.032,top=None,spacing=.312,course=.42,overhang=.06
             # Cut each end against the hip, leaving the small point behind the roll.
             lb=max(a+.024,min(stop(l),(i+1)*gauge+.018))
             rb=max(a+.024,min(stop(r),(i+1)*gauge+.018))
-            _flat(f,l,r,a,lb,rb,bed+.004,colour(.167),not i)
+            # Mitres can expose the underside of the shortened pan
+            # beyond its neighbour, even high on the hip.
+            cut=projecting and min(lb,rb)<(i+1)*gauge+.018
+            _flat(f,l,r,a,lb,rb,bed+.004,colour(.167),not i or cut)
     for lane in range(count):
         x=(lane+.5)*pitch-width/2
         r=min(pitch*.31,.081)+rng.uniform(-.003,.003)
@@ -352,7 +357,7 @@ def distant_map(f,material='clay'):
     return material
 
 
-def _far_pans(f,L,*,width=3.2,top=None,bed=.031,lower=(0.,0.),spacing=.312,lap=0.):
+def _far_pans(f,L,*,width=3.2,top=None,bed=.031,lower=(0.,0.),spacing=.312,lap=0.,projecting=False):
     """Two-pitch covers with staggered laps. The sheathing seals the buried side.
     The ridge can narrow to a point. The eave may follow a scribed rear cut.
     """
@@ -369,30 +374,45 @@ def _far_pans(f,L,*,width=3.2,top=None,bed=.031,lower=(0.,0.),spacing=.312,lap=0
         low=max(side(x-.08),side(x+.08))
         high=L if top==width else L*min(1.,(width-2*(abs(x)+.081))/(width-top))
         if high-low<.128:continue
-        start=low+.002
+        # Follow the projecting starter. Seat the lower chord inside
+        # the pan, with the uphill part still inside the roof bed.
+        start=low+(-.069 if projecting else .002)
         stops=[low+(L-low)*i/rows for i in range(1+(lane*7+1)%5,rows,5)]
         for end in [y for y in stops if y<high-.125]+[high]:
             y=high-.036 if end==high else end+.018
             angle=11*lane+23*round(rows*(end-low)/(L-low))
             crown=.120+.007*sin(angle)
-            u,v,w=[(x+a,start,z+dz) for a,z in ((-.08,.026),(0,crown),(.08,.026))]
+            foot=.038 if projecting and start<low else .026
+            u,v,w=[(x+a,start,z+dz) for a,z in ((-.08,foot),(0,crown),(.08,foot))]
             r,s,t=[(x+a,y,z+dz) for a,z in ((-.071,.026),(0,.091),(.071,.026))]
             phase=(sin(angle),cos(angle))
+            # Carry the scattered dark kiln marks onto individual
+            # runs. A whole row of dark pans would stripe the slope.
+            mat='smoked' if projecting and sin(angle*1.31)<-.89 else 'fired'
             for face in ((u,v,s,r),(v,w,t,s),(u,w,v)):
-                f.face('fired',face,phase)
-            if end==high:f.face('fired',(r,s,t),phase)
+                f.face(mat,face,phase)
+            if projecting and start<low:
+                f.face(mat,(u,r,t,w),phase)
+            if end==high:f.face(mat,(r,s,t),phase)
             start=end-.007+.003*sin(angle)
     for i in range(rows):
         # Share a single pan row across all cover lanes. Limit the cut at
         # each mitre to the actual slope span and wrap both exposed sides.
-        a=i*L/rows+.001
+        starter=projecting and i==0
+        a=-.063 if starter else i*L/rows+.001
         b=min(L+lap,(i+1)*L/rows+.008)
         def edge(y,z):
-            return tuple((x,y+side(x)*(1-y/L),z+dz) for x in (-half(y),half(y)))
-        low=edge(a,.028)
+            return tuple((x,y+side(x)*(1-y/L),z+dz) for x in (-half(max(0,y)),half(max(0,y))))
+        low=edge(a,.038 if starter else .028)
         lip=edge(a,.056+.002*sin(i*5))
         heel=edge(b,.029)
         phase=(cos(i*3),sin(i*3))
+        if starter:
+            # Return the drip into the bed under the first course.
+            back=edge(.028,.026)
+            f.face('fired',(low[0],back[0],back[1],low[1]),phase)
+            f.face('fired',(low[0],heel[0],back[0]),phase)
+            f.face('fired',(low[1],back[1],heel[1]),phase)
         f.face('fired',(low[0],low[1],lip[1],lip[0]),phase)
         f.face('fired',(lip[0],lip[1],heel[1],heel[0]),phase)
         for j in (0,1):
@@ -480,7 +500,7 @@ def _weatherbed(f,width,slope,top,bed,thickness):
         local[:,2]=0.
 
 
-def sheet(f,width,slope,*,top=None,bed=.031,thickness=.166,m='clay',return_second=False):
+def sheet(f,width,slope,*,top=None,bed=.031,thickness=.166,m='clay',return_second=False,projecting=False):
     """A weather barrier and courses for a single pitched, shed or hip face."""
     top=width if top is None else top
     if not 0<=top<=width or thickness<=0 or min(width,slope)<=0:
@@ -496,11 +516,11 @@ def sheet(f,width,slope,*,top=None,bed=.031,thickness=.166,m='clay',return_secon
         far=distant_map(f,m)
         f.loft(far if f.lod else 'smoked',
                [[(x,y,z) for x,y in outline] for z in (bed-thickness,bed)])
-        if f.lod and far=='fired':_far_pans(f,slope,width=width,top=top,bed=bed)
-    tiles(f,width,slope,bed=bed,top=top,dark=m=='umber',return_second=return_second)
+        if f.lod and far=='fired':_far_pans(f,slope,width=width,top=top,bed=bed,projecting=projecting)
+    tiles(f,width,slope,bed=bed,top=top,dark=m=='umber',return_second=return_second,projecting=projecting)
 
 
-def seam(f,p,q):
+def seam(f,p,q,*,projecting=False):
     """Flared caps over a rising hip. p is the eave end of the joint."""
     a=np.asarray(p,dtype=float)
     axis=np.asarray(q)-a
@@ -511,15 +531,39 @@ def seam(f,p,q):
     x=np.array([axis[1],-axis[0],0])/horizontal
     z=np.cross(x,y)
     with f.at(*a,axes=np.stack([x,y,z],axis=1)):
-        _crest(f,length)
+        if projecting and f.lod:
+            # The crest straddles both weather beds. A round pole
+            # leaves a sightline below the caps at a glancing angle.
+            # Carry both legs down from the shoulder to the roof.
+            # Keep the hollow mouth where the two eaves meet.
+            # Overlap the batten above it without shifting timber UVs.
+            from random import Random
+            lead=min(.398,length*.45)
+            mat=distant_map(f,'clay')
+            _roll(f,0,-.033,lead+.02,-.049,.184,mat,starter=True,
+                  crest=True,divisions=6,stream=Random(str((p,q))))
+            rings=[]
+            n=max(1,round((length-lead)/1.2))
+            pitch=(length-lead)/n
+            for i in range(n):
+                tail=length+.02 if i==n-1 else lead+(i+1)*pitch-.053
+                for v,r in ((lead+i*pitch-.033,.184),(tail,.157)):
+                    rings.append([(-r,v,-.17),(-r,v,-.049),
+                                  (-.707*r,v,.707*r-.049),(0,v,r-.049),
+                                  (.707*r,v,.707*r-.049),(r,v,-.049),(r,v,-.17)])
+            f.loft(mat,rings)
+        else:
+            _crest(f,length)
 
 
-def hip(f,w,d,z,h,ridge,m='clay',*,lined=False,return_second=False):
+def hip(f,w,d,z,h,ridge,m='clay',*,lined=False,return_second=False,projecting=False):
     """Four adjoining faces. kit.hip argument order and framing dimensions."""
     # Second-row barrels can show their insides over the starter course
     # on a steep roof viewed from under a projecting eave.
     if min(w,d,h)<=0 or not 0<=ridge<w or m not in ('clay','umber'):
         raise ValueError('A hipped tile roof needs a ridge shorter than its long side')
+    # Limit the returned starter and rafter cut to opted-in game roofs.
+    projecting=projecting and f.profile=='game'
     for j in range(4):
         with f.at(z=z,a=j*pi/2):
             width,depth=(w,d) if j%2==0 else (d,w)
@@ -528,17 +572,19 @@ def hip(f,w,d,z,h,ridge,m='clay',*,lined=False,return_second=False):
             run=depth/2-inset
             L=hypot(run,h)
             with f.at(0,-depth/2,0,axes=np.array([[1,0,0],[0,run/L,-h/L],[0,h/L,run/L]])):
-                sheet(f,width,L,top=end,bed=0.,thickness=.142,m=m,return_second=return_second)
+                sheet(f,width,L,top=end,bed=0.,thickness=.142,m=m,return_second=return_second,projecting=projecting)
                 if lined and not f.lod:
                     from loftboards import lining
                     lining(f,width,L,end,h,.142,j)
             f.beam('oak',(-width/2,-depth/2,-.17),(width/2,-depth/2,-.17),.22,.18,.016,exposed=True)
-            seam(f,(-width/2,-depth/2,.062),(-end/2,-inset,h+.062))
-            if not f.lod:
+            seam(f,(-width/2,-depth/2,.062),(-end/2,-inset,h+.062),projecting=projecting)
+            if not f.lod or projecting:
+                if f.lod:state=f.r.getstate()
                 for i in range(int(width/.53)):
                     x=-width/2+.26+i*.53
                     f.beam('cedar',(x,-depth/2,-.219),(x,-depth/2+.74,-.081),.106,.124,.009)
-    if ridge:seam(f,(-ridge/2,0,z+h+.068),(ridge/2,0,z+h+.068))
+                if f.lod:f.r.setstate(state)
+    if ridge:seam(f,(-ridge/2,0,z+h+.068),(ridge/2,0,z+h+.068),projecting=projecting)
 
 
 def flashing(f,p,q,out,*,rise=.135,drop=.119,gauge=.472,m='iron'):

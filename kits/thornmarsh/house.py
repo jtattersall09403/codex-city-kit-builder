@@ -347,7 +347,7 @@ def _lantern(f):
 def _hip(f,w,d):
     W,D=w*BAY+1.26,d*BAY+1.26
     H,R=1.174*d+.412,max(1.6,(w-d)*BAY+.824)
-    roofing.hip(f,W,D,-.039,H,R,return_second=True)
+    roofing.hip(f,W,D,-.039,H,R,return_second=True,projecting=True)
     # The hip's rake reduces the projected width toward the ridge.
     for j in range(4):
         with f.at(z=-.039,a=j*pi/2):
@@ -404,6 +404,7 @@ def assemble(lib, put, style, w, d, levels):
             # assigning our site key. The clay sheet had a bright orange cast.
             stock=f'Hip{w}x{d}'
             catalogue={stock:partial(_hip,w=w,d=d)}
+            catalogue=roofing.compact_hips(catalogue,[stock])
             lib[key]=roofing.fired_distant(catalogue,[stock])[stock]
         put(key,0,0,roof,0)
         return
