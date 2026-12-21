@@ -280,6 +280,10 @@ def _walk(f, entry):
                    (s*BAY/2,.017,3.15),.144,rounds=8)
         f.slab('quarry',[(-.41,2.521),(.41,2.521),(0,3.393)],-1.819,.071)
         b('bronze',0,-1.865,2.933,.053,.063,.813,.009)
+        # The adjoining ties weather independently at the porch. A recessed
+        # tongue bridges each end without forcing the arrises to coincide.
+        for s in (-1,1):
+            b('oak',s*BAY/2,-1.727,2.475,.216,.157,.144,.006)
     else:
         # Define the transverse axis explicitly. The generic beam basis
         # switches axes on a shallow rake and would drop a 3.2 m slab

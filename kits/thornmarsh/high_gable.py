@@ -75,17 +75,26 @@ def _cover(f, c):
                        (X,b,c.roof(X,b)+.066),.102,rounds=7)
                 f.beam('bronze',(x,front-.122,c.roof(x,front)+.043),
                        (X,front-.122,c.roof(X,front)+.043),.045,rounds=6)
-            # A rafter-sized hull in the plate plane, cut at the valley.
-            across=np.array([X-x,0,c.roof(X,front)-c.roof(x,front)])
+            # Follow the full fall line. A box built across the rake
+            # first shears away from the adjacent strip on a graded roof.
+            # Both long edges now meet the next plate along the full run.
             along=np.array([0.,1.,-c.grade])
-            across/=np.linalg.norm(across)
+            along/=np.linalg.norm(along)
+            across=np.array([X-x,0,c.roof(X,front)-c.roof(x,front)])
             normal=np.cross(across,along)*sign
             normal/=np.linalg.norm(normal)
-            y=(front+min(a,b))/2
+            axes=np.column_stack((np.cross(along,normal),along,normal))
+            points=np.array([(u,y,c.roof(u,y)-.064) for u,y in xy])@axes
+            lower,upper=points.min(0),points.max(0)
+            # Keep the lower corner behind the bronze lip. The outer
+            # diagonal of a bounding rectangle can exceed the drip line.
+            lower[1]=max(lower[1],max((front-.135-axes[1,0]*u-axes[1,2]*v)/along[1]
+                                       for u in (lower[0],upper[0])
+                                       for v in (lower[2]-.0815,upper[2]+.0815)))
+            centre=axes@((lower+upper)/2)
             u=(x+X)/2
-            with f.at(u,y,c.roof(u,y)-.064,
-                      axes=np.column_stack((across,np.cross(normal,across),normal))):
-                f.hit(0,0,0,abs(X-x)/abs(across[0]),2*(y-front),.163)
+            with f.at(*centre,axes=axes):
+                f.hit(0,0,0,upper[0]-lower[0],upper[1]-lower[1],.163)
             # A closed front, inset behind the extended verge.
             y=c.frame
             poly=[(x,-.055),(X,-.055),(X,c.roof(X,y)-.106),(x,c.roof(x,y)-.106)]

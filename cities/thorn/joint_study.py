@@ -19,7 +19,34 @@ import thorn_lens as lens
 
 
 # Exterior poses relative to the host, with its entry facing -Y.
+# Low sun across the cut edges. Reverse its Y on the loading side.
+RAKING = {'valleys': (.91,-.33,.21), 'landing': (.82,.49,.22),
+          'beds': (-.93,-.32,.18), 'timber': (-.82,-.48,.26)}
 VIEWS = {
+    'valleys': [
+        ('SaintRoris', [5.9,-7.8,11.7], [1.2,-2.5,8.35], 42),
+        ('ThornPalace', [-8.4,-9.5,15.4], [-1.8,-2.7,9.55], 40),
+        ('SaintRoris', [2.5,-7.45,1.55], [1.47,-4.92,2.45], 44),
+        ('ThornPalace', [-4.1,-9.2,1.65], [-1.82,-6.49,4.5], 25),
+    ],
+    'landing': [
+        ('GuildGranary', [4.2,8.3,6.4], [.5,4.1,3.2], 41),
+        ('GuildGranary', [-2.43,5.92,2.06], [-1.09,4.39,3.07], 31),
+        ('Ulvarys', [4.45,7.5,1.65], [1.57,6.22,3.03], 36),
+        ('Ulvarys', [5.86,7.57,1.86], [2.6,5.91,.69], 35),
+    ],
+    'beds': [
+        ('First burning', [-2.08,-3.23,1.73], [0,-.12,1.91], 34),
+        ('Nine precinct', [-.94,-1.76,2.44], [-.22,0,2.6], 41),
+        ('MothBond', [-7.93,-6.8,3.42], [-4.55,-3.18,3.22], 39),
+        ('MothCaptain', [-6,-11,1.65], [-1,-3.3,3.8], 28),
+    ],
+    'timber': [
+        ('Riana', [3.7,-8.95,1.56], [1.55,-6.52,2.17], 36),
+        ('TwoLanterns', [6.7,-6.1,1.53], [4.1,-3.1,3.39], 31),
+        ('ThornPalace', [3.45,-8.54,4.32], [1.89,-6.52,3.02], 41),
+        ('SaintRoris', [.51,-7.91,4.15], [.16,-5.05,3.55], 40),
+    ],
     'returns': [
         ('SaintRoris', [12,-14,16], [0,-2,6], 30),
         ('SaintRoris', [2.8,-7.5,4.2], [1.56,-4.4,2.79], 50),
@@ -129,7 +156,8 @@ def run(out, width, groups):
                     isolate(src,folder,host,buildings)
                 for j,(level,grey,label) in enumerate(((0,False,'near'),(0,True,'clay'),(1,False,'far'))):
                     name = f'{group}-{i}-{host}-{label}'
-                    image,r = lens.render(folder,view,width,level,grey,Path('materials'),4,8.)
+                    lighting = {'sun_direction':RAKING[group]} if group in RAKING else {}
+                    image,r = lens.render(folder,view,width,level,grey,Path('materials'),4,8.,**lighting)
                     if r['missing']:
                         raise ValueError((host,r['missing']))
                     if not grey:

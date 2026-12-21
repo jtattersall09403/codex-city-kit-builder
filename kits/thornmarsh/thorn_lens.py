@@ -166,7 +166,7 @@ def surface(root,groups,uv,footprint,N,T,B,report):
     return colour
 
 
-def render(atlas,view,width,level,grey,root,ao,margin,sea=None):
+def render(atlas,view,width,level,grey,root,ao,margin,sea=None,*,sun_direction=(.47,-.65,.73)):
     eye,aim,focal=view
     eye,aim=np.asarray(eye,'f'),np.asarray(aim,'f')
     scene,objects,tags,report=scene_at(atlas,level,eye,aim,focal,margin)
@@ -182,7 +182,11 @@ def render(atlas,view,width,level,grey,root,ao,margin,sea=None):
                   opaque=True,ambientSamples=ao,frustumPaddingMetres=margin,
                   renderer=digest(Path(__file__)))
     origin=np.ascontiguousarray(eye+rays[keep]*hits['tfar'][keep,None]+face*.00029)
-    sun=unit(np.asarray([.47,-.65,.73],dtype='f'))
+    sun=np.asarray(sun_direction,dtype='f')
+    if sun.shape!=(3,) or not np.isfinite(sun).all() or sun[2]<=0:
+        raise ValueError('Expected a finite sun direction above the horizon')
+    sun=unit(sun)
+    report['sunDirection']=sun.tolist()
     lit=scene.run(origin,np.tile(sun,(len(origin),1)))<0
     angle=np.random.default_rng(109).uniform(0,2*np.pi,(len(N),1)).astype('f')
     ambient=np.zeros(len(N),dtype='f')

@@ -53,13 +53,15 @@ def hood(f):
     b=f.box
     for s in (-1,1):
         x=1.394*s
-        b('oak',x,-.148,2.715,.163,.417,1.386,.013)
+        # The eaves run level along Y. Seat the top of the wall post
+        # and the rail inside the 167 mm roof plate, clear of its top.
+        b('oak',x,-.148,2.621,.163,.417,1.198,.013)
         # Keep the complete brace over a 128/70 m actor on the .813 m deck.
         f.beam('oak',(x,-.115,2.792),(x,-1.882,3.018),.153,.16,.013,hit=True)
-        f.beam('oak',(x,.081,3.339),(x,-2.147,3.017),.17,.191,.015)
+        f.beam('oak',(x,.081,3.14),(x,-2.089,3.14),.17,.191,.015)
         for z in (2.739,3.061):
             b('iron',x,-.263,z,.204,.236,.102,.009)
-        f.beam('oak',(x,-2.059,2.986),(x*.715,-2.059,3.499),.137,.131,.009)
+        f.beam('oak',(x,-2.059,3.067),(x*.715,-2.059,3.407),.137,.131,.009)
         p=[(0,3.862),(1.69*s,3.012),(1.69*s,3.179),(0,4.029)]
         f.slab('smoked',p[::s],-.991,2.195)
         f.hit_beam((0,-.991,3.944),(s*1.69,-.991,3.093),.163,2.195)
