@@ -172,9 +172,81 @@ def palace(row,plan):
         tower(x,y,pylon['floor'],pylon['top']-pylon['floor'])
 
 
+def shorehall(row,plan):
+    """Measured 14 x 7 m hall mass, roof cap +13.4, joined storage range.
+    Ordinary daylight visual proxy; detailed openings are illustrative.
+    """
+    q=plan['composition']['waterfrontHall']
+    hall=shape(q['footprint']); p=shape(row['footprint'])
+    annex=shape(q['occupiedAnnex']); z=q['floor']
+    x,y=hall.centroid.coords[0]
+    angle=q['axis_deg']*pi/180
+    def pin(l,d,zz):
+        return (x+l*cos(angle)-d*sin(angle),y+l*sin(angle)+d*cos(angle),zz)
+    # All residual land is the raised court, easement, porter stations and
+    # wet wall-foot drain; do not fill parcel to the height of the hall.
+    bulk(p,.25,z,STONE)
+    bulk(shape(q['parcelCourt']),z-.025,z+.025,'978474')
+    bulk(annex,z,q['annexRoof']-.4,'8a735f')
+    bulk(annex.buffer(.08),q['annexRoof']-.4,q['annexRoof'],'795746',.87)
+    bulk(hall,z,9.58,'8e8375')
+    # Recessed upper arches on the actual long east-facing wall; proxy panels.
+    def band(l,d,L,D,Z,T,c):
+        bridge([pin(a,b,Z) for a,b in [(l,d),(L,d),(L,D),(l,D)]],
+               [pin(a,b,T) for a,b in [(l,d),(L,d),(L,D),(l,D)]],c)
+        face([pin(a,b,T) for a,b in [(l,d),(L,d),(L,D),(l,D)]],c)
+    for D in (-3.5,3.5):
+        out=.06 if D>0 else -.06
+        for i in (-5.2,-1.74,1.74,5.2):
+            # Semicircular blind arches above curtain at upper clerestory.
+            pts=[pin(i-.66,D+out,7.48),pin(i+.66,D+out,7.48)]
+            pts.extend(pin(i+.66*cos(a),D+out,8.42+.66*sin(a)) for a in np.linspace(0,pi,13))
+            face(pts,'493f35')
+            for l in (i-.91,i+.91):
+                band(l-.12,min(D,D+out*3),l+.12,max(D,D+out*3),6.9,9.37,CREAM)
+        band(-7.05,min(D,D+out*3),7.05,max(D,D+out*3),9.2,9.58,'595248')
+    roofz=9.58
+    # Curved regional stone/tile roof from sampled cross-section, gable rises
+    # held to the +13.4 envelope, muted wet stone rather than bright colour.
+    N=24
+    section=[(3.52*cos(k*pi/N),roofz+3.72*sin(k*pi/N)) for k in range(N+1)]
+    a=[pin(-7.12,d,w) for d,w in section]; b=[pin(7.12,d,w) for d,w in section]
+    for i in range(N):
+        face([a[i],a[i+1],b[i+1],b[i]], '645e56' if i%2 else '797067')
+    for l in (-7.12,7.12):
+        face([pin(l,d,w) for d,w in section], '857666')
+        for k in range(N):
+            d,w=section[k]; D,W=section[k+1]
+            face([pin(l,d,w-.22),pin(l,D,W-.22),pin(l,D,W),pin(l,d,w)],'b1a18b')
+    # Tall stone arch motif at public hall's actual south doorway. This is
+    # a massing panel, not a working portal or a clear collision opening.
+    pts=[pin(-7.15,-1.4,z+.15),pin(-7.15,1.4,z+.15)]
+    pts.extend(pin(-7.15,1.4*cos(a),z+4.8+1.4*sin(a)) for a in np.linspace(0,pi,20))
+    face(pts,'443a32')
+    for d in (-2.75,2.75):
+        band(-7.21,d-.24,-6.9,d+.24,z,9.75,'796f64')
+    band(-7.15,-3.5,-6.93,3.5,8.86,9.22,'918a72')
+    band(-.15,-.17,.15,.17,13.28,q['roofTop'],GOLD)
+    # Exact proposed court fittings; user approach remains a separate clear band.
+    a=shape(q['courtFittings']['Covered public balance'])
+    A,B,C,D=a.bounds
+    for X in (A+.15,C-.15):
+        for Y in (B+.15,D-.15):rect(X,Y,z,.2,.2,2.5,DARK)
+    bulk(a,z+2.5,z+3.07,'8a5146',.96)
+    bulk(a.buffer(-.35),z,z+.91,CREAM,.84)
+    b=shape(q['courtFittings']['Porter bench'])
+    X,Y=b.centroid.coords[0]
+    rect(X,Y,z,.4,.48,.53,STONE)
+    bulk(b,z+.48,z+.67,'8a6b54')
+
+
+
 def house(key,row,plan):
     if key=='ThornPalace':
         palace(row,plan)
+        return
+    if key=='StoneMarket':
+        shorehall(row,plan)
         return
     p = shape(row['footprint'])
     if key in plan['composition']['merchantTrial']['setbackRectangles']:
@@ -255,15 +327,6 @@ def house(key,row,plan):
             # Tested low envelope and retained upper setback: do not add a
             # second tall tower in front of the palace.
             pass
-        elif key=='StoneMarket':
-            hall=shape(plan['composition']['waterfrontHall']['footprint'])
-            for i in range(6):
-                bulk(hall.buffer(-i*.27,join_style=2),t+i*.48,t+(i+1)*.48,'64594c')
-            # Broad lower arched portal is represented at the centre of the
-            # actual footprint; architectural carving belongs to Level 1.
-            hx,hy=hall.centroid.coords[0]
-            rect(hx,hy,t-.85,1.2,2.4,2.2,DARK)
-
         elif r>2:
             rect(x,y,t+.27,1.34*r,1.38*r,2.6,CREAM,.85)
             rect(x,y,t+2.82,1.2*r,1.25*r,.38,'7f4840')
@@ -525,3 +588,5 @@ if __name__=='__main__':
     image.resize((1800,1123),Image.Resampling.LANCZOS).save(ROOT/'massing.png')
     image = trace(1900,1188,396,(-104,-98,8),direction=(-.18,1.,-.8))
     image.resize((1520,950),Image.Resampling.LANCZOS).save(ROOT/'regional.png')
+    image=trace(1900,1188,152,(-18,-82,8),direction=(-1.,.34,-.73))
+    image.resize((1520,950),Image.Resampling.LANCZOS).save(ROOT/'eastern.png')

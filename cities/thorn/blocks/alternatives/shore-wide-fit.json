@@ -1,0 +1,705 @@
+{
+ "scope": "Revised plan contacts and finite rays; actual sample atlas hash identical. Long-range bands use planned mass envelopes and sampled terrain only. No district placement approval.",
+ "districtSha256": "69fb6cabcd474f40b7e0d7dd067361ce8b4fd0e7c27671b59d88b30cd69c8fc1",
+ "atlas": {
+  "city.json": "29a17c3f7286ca68f028cee9fbcb7c2b52c91982e3ab2ab700235e13dd094896",
+  "city0.bin": "31231547a80ce9e4723587e79220b9d03969fc341e5b428796a550d7399db4d4",
+  "city1.bin": "610eb5e967521af09dcb7a886f2967c9cabb003b6cbcb2a7a6e4821a05982646"
+ },
+ "shop": {
+  "scope": "Union of actual near and collision triangle projections. Includes intentional end bearings. Exact grade and full city use allocation still required.",
+  "pieces": {
+   "Factor": {
+    "bounds": [
+     -73.8754,
+     -111.9712,
+     -54.7238,
+     -104.9033
+    ],
+    "insideCity": true,
+    "insideLand": true,
+    "southClear": 3.0288,
+    "hardClear": 0.9033,
+    "hardOverlap": {},
+    "lowerSightGap": 7.5837
+   },
+   "Shutter": {
+    "bounds": [
+     -71.1365,
+     -110.7504,
+     -57.2631,
+     -107.1161
+    ],
+    "insideCity": true,
+    "insideLand": true,
+    "southClear": 4.2496,
+    "hardClear": 3.1333,
+    "hardOverlap": {},
+    "lowerSightGap": 9.1879
+   },
+   "FactorBack1": {
+    "bounds": [
+     -60.9593,
+     -113.9067,
+     -53.4494,
+     -107.1663
+    ],
+    "insideCity": true,
+    "insideLand": true,
+    "southClear": 1.0933,
+    "hardClear": 3.1663,
+    "hardOverlap": {},
+    "lowerSightGap": 9.9278
+   },
+   "FactorBack2": {
+    "bounds": [
+     -67.1661,
+     -114.6937,
+     -59.8506,
+     -108.728
+    ],
+    "insideCity": true,
+    "insideLand": true,
+    "southClear": 0.3063,
+    "hardClear": 6.1669,
+    "hardOverlap": {},
+    "lowerSightGap": 9.9572
+   },
+   "FactorBack3": {
+    "bounds": [
+     -73.3747,
+     -114.7055,
+     -66.4481,
+     -110.29
+    ],
+    "insideCity": true,
+    "insideLand": true,
+    "southClear": 0.2945,
+    "hardClear": 10.3803,
+    "hardOverlap": {},
+    "lowerSightGap": 10.0404
+   },
+   "FactorLanding": {
+    "bounds": [
+     -74.1454,
+     -114.7036,
+     -53.4491,
+     -100.6168
+    ],
+    "insideCity": true,
+    "insideLand": true,
+    "southClear": 0.2964,
+    "hardClear": 0.1009,
+    "hardOverlap": {},
+    "lowerSightGap": 2.2189
+   },
+   "FactorLink": {
+    "bounds": [
+     -67.8933,
+     -110.0813,
+     -66.7047,
+     -104.5731
+    ],
+    "insideCity": true,
+    "insideLand": true,
+    "southClear": 4.9187,
+    "hardClear": 4.7056,
+    "hardOverlap": {},
+    "lowerSightGap": 4.3495
+   }
+  },
+  "combined": {
+   "bounds": [
+    -74.1454,
+    -114.7055,
+    -53.4491,
+    -100.6168
+   ],
+   "insideCity": true,
+   "insideLand": true,
+   "southClear": 0.2945,
+   "hardClear": 0.1009,
+   "hardOverlap": {},
+   "lowerSightGap": 2.2189
+  },
+  "plots": {},
+  "spaces": {
+   "Market": 154.55
+  }
+ },
+ "shopUnchanged": true,
+ "exactPhysical": {
+  "bounds": [
+   -97.5545,
+   -114.7055,
+   -53.4491,
+   -76.7538
+  ],
+  "area_m2": 574.1648,
+  "insideCity": true,
+  "insideLand": true,
+  "hardDisjoint": true,
+  "gaps": {
+   "ClaimsStair": 0.6168,
+   "FortRoad": 9.5205,
+   "Coldbrine": 6.9049,
+   "NineCourt": 26.4455,
+   "NineWay": 0.3063,
+   "reserve": 0.1009,
+   "wall": 28.5708,
+   "farm": 38.4023,
+   "road335": 12.0737,
+   "toll": 8.9943
+  },
+  "plots": {
+   "Canal26": 18.99,
+   "MerchantHall": 106.33,
+   "Canal04Return1": 73.82,
+   "Canal27": 66.84,
+   "Canal11": 0.73
+  },
+  "spaces": {
+   "Market": 194.13,
+   "GableRow": 9.79,
+   "Petitioners": 49.06,
+   "StepsWest": 54.48
+  }
+ },
+ "combined": {
+  "bounds": [
+   -97.5545,
+   -114.7055,
+   -53.4491,
+   -76.7538
+  ],
+  "area_m2": 694.9625,
+  "insideCity": true,
+  "insideLand": true,
+  "hardDisjoint": true,
+  "gaps": {
+   "ClaimsStair": 0.2248,
+   "FortRoad": 9.5205,
+   "Coldbrine": 6.9049,
+   "NineCourt": 26.4455,
+   "NineWay": 0.3063,
+   "reserve": 0.1009,
+   "wall": 28.5708,
+   "farm": 38.3443,
+   "road335": 12.0737,
+   "toll": 8.9943
+  },
+  "plots": {
+   "Canal26": 50.03,
+   "MerchantHall": 129.91,
+   "Canal04Return1": 74.37,
+   "Canal27": 67.12,
+   "Canal11": 0.74
+  },
+  "spaces": {
+   "Market": 239.89,
+   "GableRow": 25.95,
+   "Petitioners": 49.58,
+   "StepsWest": 57.39
+  }
+ },
+ "oldCombinedDelta_m2": 0.0,
+ "planReservationDelta_m2": 0.0,
+ "bands": {
+  "stair": {
+   "target": [
+    [
+     -62.0,
+     -98.5,
+     2.575
+    ],
+    [
+     -60.0,
+     -98.5,
+     2.575
+    ]
+   ],
+   "old": [
+    [
+     -62.0,
+     -98.5,
+     2.575
+    ],
+    [
+     -60.0,
+     -98.5,
+     2.575
+    ]
+   ],
+   "samples": 936,
+   "minimumTerrainGap_m": 0.175,
+   "terrainViolations": 0
+  },
+  "tower": {
+   "target": [
+    [
+     -67.5,
+     -52.0,
+     30.0
+    ],
+    [
+     -64.5,
+     -52.0,
+     31.0
+    ]
+   ],
+   "old": [
+    [
+     -67.5,
+     -52.0,
+     30.0
+    ],
+    [
+     -64.5,
+     -52.0,
+     31.0
+    ]
+   ],
+   "samples": 2808,
+   "minimumTerrainGap_m": 1.6,
+   "terrainViolations": 0
+  }
+ },
+ "setbacks": {
+  "Canal11": {
+   "priorLowerArea_m2": 129.5417,
+   "lowerArea_m2": 129.5417,
+   "priorUpperArea_m2": 127.5214,
+   "upperArea_m2": 127.0227,
+   "lowerRectangle": {
+    "bounds": [
+     -77.4,
+     -79.8,
+     -66.0,
+     -72.0
+    ],
+    "outside": [
+     11.4,
+     7.8
+    ],
+    "clear": [
+     10.8,
+     7.2
+    ],
+    "area_m2": 88.92
+   },
+   "upperRectangle": {
+    "bounds": [
+     -77.4,
+     -79.8,
+     -66.0,
+     -72.0
+    ],
+    "outside": [
+     11.4,
+     7.8
+    ],
+    "clear": [
+     10.8,
+     7.2
+    ],
+    "area_m2": 88.92
+   },
+   "originalLowerTest": {
+    "intersections": 2808,
+    "minGap_m": 3.4935,
+    "violations": 0
+   },
+   "additionalEnvelopeAllowance_m": 0.0,
+   "intermediateLowerTest": {
+    "intersections": 2808,
+    "minGap_m": 3.4935,
+    "violations": 0
+   },
+   "horizontalAllowance_m": 0.0,
+   "towerLower": {
+    "intersections": 2808,
+    "minGap_m": 3.4935,
+    "violations": 0
+   },
+   "towerUpper": {
+    "intersections": 2808,
+    "minGap_m": 0.7449,
+    "violations": 0
+   },
+   "remainingStairGap_m": 18.8862
+  },
+  "Canal26": {
+   "priorLowerArea_m2": 99.9748,
+   "lowerArea_m2": 97.3576,
+   "priorUpperArea_m2": 95.9384,
+   "upperArea_m2": 87.6445,
+   "lowerRectangle": {
+    "bounds": [
+     -87.8,
+     -100.8,
+     -83.2,
+     -93.6
+    ],
+    "outside": [
+     4.6,
+     7.2
+    ],
+    "clear": [
+     4.0,
+     6.6
+    ],
+    "area_m2": 33.12
+   },
+   "upperRectangle": {
+    "bounds": [
+     -87.0,
+     -100.8,
+     -83.2,
+     -96.8
+    ],
+    "outside": [
+     3.8,
+     4.0
+    ],
+    "clear": [
+     3.2,
+     3.4
+    ],
+    "area_m2": 15.2
+   },
+   "originalLowerTest": {
+    "intersections": 2826,
+    "minGap_m": 0.1067,
+    "violations": 5
+   },
+   "additionalEnvelopeAllowance_m": 0.055,
+   "intermediateLowerTest": {
+    "intersections": 2817,
+    "minGap_m": 0.1067,
+    "violations": 2
+   },
+   "horizontalAllowance_m": 0.005,
+   "towerLower": {
+    "intersections": 2808,
+    "minGap_m": 0.207,
+    "violations": 0
+   },
+   "towerUpper": {
+    "intersections": 0,
+    "minGap_m": null,
+    "violations": 0
+   },
+   "remainingStairGap_m": 0.15
+  },
+  "Canal27": {
+   "priorLowerArea_m2": 67.8772,
+   "lowerArea_m2": 67.8772,
+   "priorUpperArea_m2": 67.528,
+   "upperArea_m2": 67.2308,
+   "lowerRectangle": {
+    "bounds": [
+     -71.6,
+     -86.0,
+     -66.0,
+     -80.2
+    ],
+    "outside": [
+     5.6,
+     5.8
+    ],
+    "clear": [
+     5.0,
+     5.2
+    ],
+    "area_m2": 32.48
+   },
+   "upperRectangle": {
+    "bounds": [
+     -71.6,
+     -86.0,
+     -66.0,
+     -80.2
+    ],
+    "outside": [
+     5.6,
+     5.8
+    ],
+    "clear": [
+     5.0,
+     5.2
+    ],
+    "area_m2": 32.48
+   },
+   "originalLowerTest": {
+    "intersections": 1944,
+    "minGap_m": 2.4831,
+    "violations": 0
+   },
+   "additionalEnvelopeAllowance_m": 0.0,
+   "intermediateLowerTest": {
+    "intersections": 1944,
+    "minGap_m": 2.4831,
+    "violations": 0
+   },
+   "horizontalAllowance_m": 0.0,
+   "towerLower": {
+    "intersections": 1944,
+    "minGap_m": 2.4831,
+    "violations": 0
+   },
+   "towerUpper": {
+    "intersections": 0,
+    "minGap_m": null,
+    "violations": 0
+   },
+   "remainingStairGap_m": 11.7716
+  },
+  "Vicecanons": {
+   "priorLowerArea_m2": 104.7195,
+   "lowerArea_m2": 104.7195,
+   "priorUpperArea_m2": 85.1208,
+   "upperArea_m2": 83.296,
+   "lowerRectangle": {
+    "bounds": [
+     -77.2,
+     -68.2,
+     -66.0,
+     -60.2
+    ],
+    "outside": [
+     11.2,
+     8.0
+    ],
+    "clear": [
+     10.6,
+     7.4
+    ],
+    "area_m2": 89.6
+   },
+   "upperRectangle": {
+    "bounds": [
+     -69.8,
+     -68.2,
+     -66.0,
+     -62.8
+    ],
+    "outside": [
+     3.8,
+     5.4
+    ],
+    "clear": [
+     3.2,
+     4.8
+    ],
+    "area_m2": 20.52
+   },
+   "originalLowerTest": {
+    "intersections": 2808,
+    "minGap_m": 0.403,
+    "violations": 0
+   },
+   "additionalEnvelopeAllowance_m": 0.0,
+   "intermediateLowerTest": {
+    "intersections": 2808,
+    "minGap_m": 0.403,
+    "violations": 0
+   },
+   "horizontalAllowance_m": 0.0,
+   "towerLower": {
+    "intersections": 2808,
+    "minGap_m": 0.403,
+    "violations": 0
+   },
+   "towerUpper": {
+    "intersections": 0,
+    "minGap_m": null,
+    "violations": 0
+   },
+   "remainingStairGap_m": 30.4381
+  }
+ },
+ "recordedRectangles": {
+  "Canal26": {
+   "lowerInsidePlot": true,
+   "upperInsideLower": true,
+   "lowerGap_m": 0.191,
+   "upperGap_m": 0.2252,
+   "stairGap_m": 2.5978,
+   "lower": {
+    "intersections": 2808,
+    "minGap_m": 2.295,
+    "violations": 0
+   },
+   "upper": {
+    "intersections": 0,
+    "minGap_m": null,
+    "violations": 0
+   }
+  },
+  "Canal27": {
+   "lowerInsidePlot": true,
+   "upperInsideLower": true,
+   "lowerGap_m": 0.133,
+   "upperGap_m": 0.133,
+   "stairGap_m": 13.0829,
+   "lower": {
+    "intersections": 0,
+    "minGap_m": null,
+    "violations": 0
+   },
+   "upper": {
+    "intersections": 0,
+    "minGap_m": null,
+    "violations": 0
+   }
+  },
+  "Canal11": {
+   "lowerInsidePlot": true,
+   "upperInsideLower": true,
+   "lowerGap_m": 0.2853,
+   "upperGap_m": 0.2853,
+   "stairGap_m": 19.123,
+   "lower": {
+    "intersections": 2808,
+    "minGap_m": 4.7449,
+    "violations": 0
+   },
+   "upper": {
+    "intersections": 2808,
+    "minGap_m": 0.7449,
+    "violations": 0
+   }
+  },
+  "Vicecanons": {
+   "lowerInsidePlot": true,
+   "upperInsideLower": true,
+   "lowerGap_m": 11.0625,
+   "upperGap_m": 13.9556,
+   "stairGap_m": 30.5629,
+   "lower": {
+    "intersections": 2808,
+    "minGap_m": 0.4484,
+    "violations": 0
+   },
+   "upper": {
+    "intersections": 0,
+    "minGap_m": null,
+    "violations": 0
+   }
+  }
+ },
+ "otherPlannedMassing": {
+  "Occupied podium": {
+   "intersections": 2808,
+   "minGap_m": 7.4,
+   "violations": 0
+  },
+  "Terrace gallery": {
+   "intersections": 0,
+   "minGap_m": null,
+   "violations": 0
+  },
+  "Upper apartments": {
+   "intersections": 0,
+   "minGap_m": null,
+   "violations": 0
+  },
+  "Upper pylon": {
+   "intersections": 0,
+   "minGap_m": null,
+   "violations": 0
+  }
+ },
+ "useLedger": {
+  "Canal04Return1": {
+   "current": {
+    "original_m2": 168.9025,
+    "used_m2": 74.3657,
+    "remaining_m2": 94.5368
+   },
+   "deltaArea_m2": 0.0,
+   "retained": true,
+   "verifiedPlacement": false
+  },
+  "Canal11": {
+   "current": {
+    "original_m2": 130.2824,
+    "used_m2": 0.7407,
+    "remaining_m2": 129.5417
+   },
+   "deltaArea_m2": 0.0,
+   "retained": true,
+   "verifiedPlacement": false
+  },
+  "Canal26": {
+   "current": {
+    "original_m2": 150.5721,
+    "used_m2": 50.0266,
+    "remaining_m2": 100.5455
+   },
+   "deltaArea_m2": 0.0,
+   "retained": true,
+   "verifiedPlacement": false
+  },
+  "Canal27": {
+   "current": {
+    "original_m2": 134.9978,
+    "used_m2": 67.1206,
+    "remaining_m2": 67.8772
+   },
+   "deltaArea_m2": 0.0,
+   "retained": true,
+   "verifiedPlacement": false
+  },
+  "GableRow": {
+   "current": {
+    "original_m2": 248.7383,
+    "used_m2": 25.946,
+    "remaining_m2": 222.7922
+   },
+   "deltaArea_m2": 0.0,
+   "retained": true,
+   "verifiedPlacement": false
+  },
+  "Market": {
+   "current": {
+    "original_m2": 635.592,
+    "used_m2": 239.8858,
+    "remaining_m2": 395.7062
+   },
+   "deltaArea_m2": 0.0,
+   "retained": true,
+   "verifiedPlacement": false
+  },
+  "Petitioners": {
+   "current": {
+    "original_m2": 192.5181,
+    "used_m2": 49.5776,
+    "remaining_m2": 142.9406
+   },
+   "deltaArea_m2": 0.0,
+   "retained": true,
+   "verifiedPlacement": false
+  },
+  "StepsWest": {
+   "current": {
+    "original_m2": 68.8824,
+    "used_m2": 57.394,
+    "remaining_m2": 11.4884
+   },
+   "deltaArea_m2": 0.0,
+   "retained": true,
+   "verifiedPlacement": false
+  },
+  "StoneMarket": {
+   "current": {
+    "original_m2": 279.9085,
+    "used_m2": 0.0,
+    "remaining_m2": 279.9085
+   },
+   "deltaArea_m2": -129.9056,
+   "retained": true,
+   "verifiedPlacement": false
+  }
+ }
+}

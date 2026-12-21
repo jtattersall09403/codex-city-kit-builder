@@ -66,7 +66,29 @@ class Plan(unittest.TestCase):
             self.assertLess(row['lowerRoofCap'],row['upperRoofCap'])
             self.assertGreaterEqual(row['minLowerViewClearance_m'],.15)
 
-        self.assertTrue(self.plot['StoneMarket'].covers(shape(c['waterfrontHall']['footprint'])))
+        hall=c['waterfrontHall']; foot=shape(hall['footprint'])
+        self.assertTrue(self.plot['StoneMarket'].covers(foot))
+        self.assertAlmostEqual(foot.area,98)
+        self.assertGreater(foot.distance(self.plot['StoneMarket'].boundary),1.25)
+        self.assertTrue(self.plot['ResinShop'].touches(self.plot['ResinShopReturn1']))
+        self.assertEqual(self.d['plots']['ResinShopReturn1']['role'],'ResinShop')
+        self.assertLess(foot.distance(shape(self.d['waterfront']['deck'])),3.5)
+        approach=shape(hall['approach'])
+        public=sh.union_all([*self.space.values(),shape(self.d['waterfront']['walk']),self.plot['StoneMarket']])
+        self.assertTrue(public.buffer(1e-6).covers(approach))
+        self.assertLess(approach.intersection(shape(self.d['wall'])).area,1e-6)
+        self.assertLess(approach.intersection(foot).area,1e-6)
+        self.assertLess(approach.intersection(shape(c['merchantTrial']['footprint'])).area,1e-6)
+        q=[foot,shape(hall['occupiedAnnex']),shape(hall['parcelCourt']),approach.intersection(self.plot['StoneMarket'])]
+        self.assertLess(sh.union_all(q).symmetric_difference(self.plot['StoneMarket']).area,1e-6)
+        self.assertAlmostEqual(sum(g.area for g in q),self.plot['StoneMarket'].area)
+        court=shape(hall['parcelCourt']); access=shape(hall['balanceApproach'])
+        for p in hall['courtFittings'].values():
+            g=shape(p);self.assertTrue(court.covers(g));self.assertLess(g.intersection(access).area,1e-6)
+        self.assertTrue(court.union(sh.union_all(list(self.space.values()))).buffer(1e-6).covers(access))
+        self.assertGreater(hall['groundMin_m'],0)
+        self.assertLess(hall['groundMax_m'],hall['floor'])
+
         w=self.d['waterfront']
         self.assertTrue(shape(w['deck']).touches(shape(self.d['spaces']['Bridge']['footprint'])))
         self.assertEqual(len(w['dwellings']),4)

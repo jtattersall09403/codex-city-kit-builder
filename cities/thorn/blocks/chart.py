@@ -64,7 +64,14 @@ def draw(regional=False):
     for i,row in enumerate(p['tiers'][1:],1):fill(shape(row['footprint']),['#bc8865','#d4ae83','#efd4a8'][i],'#554037',.7)
     for row in p['pylons']:fill(shape(row['footprint']),'#f1e2b8','#78442d',.8)
     for row in d['composition']['shrine']['crowns']:fill(shape(row['footprint']),'#c59346' if row['cap']=='gold dome' else '#466c9b','#e8d3aa',.7)
-    fill(shape(d['composition']['waterfrontHall']['footprint']),'#755447','#e9c59d',1)
+    h=d['composition']['waterfrontHall']
+    fill(shape(h['parcelCourt']),'#d0b58d','#b49d73',.4)
+    fill(shape(h['occupiedAnnex']),'#955f4c','#e4b98d',.7)
+    fill(shape(h['footprint']),'#755447','#e9c59d',1)
+    fill(shape(h['approach']),'none','#8ebeb0',.55,hatch='..')
+    for p in h['courtFittings'].values():fill(shape(p),'#826d4e','#e4be83',.6)
+    fill(shape(h['balanceApproach']),'none','#8ebeb0',.55,hatch='..')
+
     # Show the actual measured sample separately from final occupied plots.
     trial=d['composition']['merchantTrial']
     fill(shape(trial['footprint']),'none','#9e5290',.7,hatch='//',alpha=.75)
@@ -82,7 +89,7 @@ def draw(regional=False):
         label(-31,-64,'Velothi',8)
         label(-113,-72,'Old keep',8)
         label(-70,-116,'Market',8)
-        label(-35,-139,'Waterward hall',8)
+        label(-23,-76,'Waterward hall',8)
         label(50,-54,'Ulvarys',8)
         label(12,-101,'Bridge',8)
         label(-279,13,'↑ N',12)
@@ -93,11 +100,13 @@ def draw(regional=False):
         subtitle='Measured dry shore • 69.84 m exterior toll road • 20 fields • independent hill fort • north up'
     else:
         labels={'ThornPalace':'Palace','OldKeepReturn1':'Old keep','Nine':'Nine','SaintRorisReturn1':'Blue crowns',
-              'SaintRoris':'Gold dome','MerchantHall':'Merchant hall*','StoneMarket':'Stone hall','Ulvarys':'Ulvarys',
+              'SaintRoris':'Gold dome','MerchantHall':'Merchant hall*','StoneMarket':'Stone hall','ResinShop':'Apothecary','Ulvarys':'Ulvarys',
               'HideStore':'Hides','DockTavern':'Tavern','Vicecanons':'Vicecanons','Riana':'Riana','WestForge':'Forge','Cardruhn':'Cardruhn'}
         for k,t in labels.items():
             q=shape(d['plots'][k]['footprint']);x,y=q.representative_point().coords[0]
             if k=='ThornPalace':y-=2.2
+            if k=='StoneMarket':x,y=-21.6,-76
+            if k=='ResinShop':x,y=-47,-137
             label(x,y,t,8.5)
         for x,y,t in [(-61,-56,'Hearing'),(-57.5,-117.5,'Flowering stele'),(-103,-118,'Cistern'),(-31,-60,'Ritual pool'),
                       (-28,-95,'Weigh yard'),(12,-94,'Bridge'),(-181,-105,'Hist'),(-168,-51,'West gate'),

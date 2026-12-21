@@ -1,0 +1,261 @@
+{
+  "scope": "Same-lens native planning comparison. No grey/textured geometry grade, physical mesh, correspondence archive score or LOD claims.",
+  "study_s256": "d4af3cec5d4dbd696adc16c357e468ee5f9f05573126525a2ba53558a49d47ea",
+  "proxy_s256": "0e01ab602d34b8e34fe425376992cc1929850e504e7e535534344c373eeb25b9",
+  "study_size": [
+    1586,
+    992
+  ],
+  "proxy_size": [
+    1520,
+    950
+  ],
+  "cells": [
+    {
+      "cell": 1,
+      "studyCrop": [
+        0,
+        0,
+        396,
+        331
+      ],
+      "proxyCrop": [
+        0,
+        0,
+        380,
+        317
+      ],
+      "sheet": "row1.jpg",
+      "withinSheet": 1,
+      "correspondingSubject": "Merchant lane, roofs, trader canopies, reed courts",
+      "inspection": "Study roof plates, arches, drainage, stepped threshholds and stall dressing crowd the street. Proxy preserves the joined run and route shape; all roof texture and actual door/detail are absent, street materials and canopy supports are placeholders."
+    },
+    {
+      "cell": 2,
+      "studyCrop": [
+        396,
+        0,
+        793,
+        331
+      ],
+      "proxyCrop": [
+        380,
+        0,
+        760,
+        317
+      ],
+      "sheet": "row1.jpg",
+      "withinSheet": 2,
+      "correspondingSubject": "Lower terrace block and stair",
+      "inspection": "Study preserves general setback but draws open arches and stained stone; proxy's conservative physical rectangles are plain and the stair view narrow. Need actual nine-use fit, joints, balcony and walking proof."
+    },
+    {
+      "cell": 3,
+      "studyCrop": [
+        793,
+        0,
+        1190,
+        331
+      ],
+      "proxyCrop": [
+        760,
+        0,
+        1140,
+        317
+      ],
+      "sheet": "row1.jpg",
+      "withinSheet": 3,
+      "correspondingSubject": "Shrine precinct and pool",
+      "inspection": "Proxy retains layered terraces, round pool, crown silhouettes and court; study adds realistic retaining fabric, steps and deep portals, changes exact terrace heights, and more dense planted ornament. Fit details to measured levels."
+    },
+    {
+      "cell": 4,
+      "studyCrop": [
+        1190,
+        0,
+        1586,
+        331
+      ],
+      "proxyCrop": [
+        1140,
+        0,
+        1520,
+        317
+      ],
+      "sheet": "row1.jpg",
+      "withinSheet": 4,
+      "correspondingSubject": "Blue crown and channel",
+      "inspection": "Both show blue/gold domes and open channel. Actual cap and shafts are simplified in colour, fluting and profile; generated sky water ripples decorative. Check cap bearing and LOD when built."
+    },
+    {
+      "cell": 5,
+      "studyCrop": [
+        0,
+        331,
+        396,
+        661
+      ],
+      "proxyCrop": [
+        0,
+        317,
+        380,
+        633
+      ],
+      "sheet": "row2.jpg",
+      "withinSheet": 1,
+      "correspondingSubject": "South curtain and dry approach",
+      "inspection": "Buttresses and curtain align, roofs behind. Study adds masonry courses, wet staining, planted feet and undercut plinth details. Proxy wall thickness/sections are unbuilt and landscape flat; no invented shoreline additions."
+    },
+    {
+      "cell": 6,
+      "studyCrop": [
+        396,
+        331,
+        793,
+        661
+      ],
+      "proxyCrop": [
+        380,
+        317,
+        760,
+        633
+      ],
+      "sheet": "row2.jpg",
+      "withinSheet": 2,
+      "correspondingSubject": "Existing WaterGate and attached approaches",
+      "inspection": "Gate appears at exact same bridge axis. Study arch has deep shaped mouldings, carvings, roof and lights; proxy gate geometry and opening volume unverified. Discard generated banners, preserve 6 m approach and all body checks."
+    },
+    {
+      "cell": 7,
+      "studyCrop": [
+        793,
+        331,
+        1190,
+        661
+      ],
+      "proxyCrop": [
+        760,
+        317,
+        1140,
+        633
+      ],
+      "sheet": "row2.jpg",
+      "withinSheet": 3,
+      "correspondingSubject": "StoneMarket, eastern stilt row and curtain",
+      "inspection": "The relocated hall's curved roof is above curtain, adjacent to reed row and gate. Study proposes sunburst, dark stone, jade bands, curved roof articulations and upper arch. Proxy lacks these; study main portal incorrectly faces curtain; actual door remains on interior route. Reed walk, piles, porch joins and boats require actual shell and route tests."
+    },
+    {
+      "cell": 8,
+      "studyCrop": [
+        1190,
+        331,
+        1586,
+        661
+      ],
+      "proxyCrop": [
+        1140,
+        317,
+        1520,
+        633
+      ],
+      "sheet": "row2.jpg",
+      "withinSheet": 4,
+      "correspondingSubject": "Eastern shore wall and shrine",
+      "inspection": "The wall and water edge relationships persist. Study adds thick rubble plinth, moss and rock edging; proxy is flat mass. Do not move surveyed land or alter prescribed wall/gate access. Verify foundations and water clearance."
+    },
+    {
+      "cell": 9,
+      "studyCrop": [
+        0,
+        661,
+        396,
+        992
+      ],
+      "proxyCrop": [
+        0,
+        633,
+        380,
+        950
+      ],
+      "sheet": "row3.jpg",
+      "withinSheet": 1,
+      "correspondingSubject": "Dry wooded foreland and side cut",
+      "inspection": "Same outline, but artist adds terrain scatter, bank rocks, lush varied canopy and mud. Proxy plants are scale only; new vegetation/ground patches need authored landscape and performance tests."
+    },
+    {
+      "cell": 10,
+      "studyCrop": [
+        396,
+        661,
+        793,
+        992
+      ],
+      "proxyCrop": [
+        380,
+        633,
+        760,
+        950
+      ],
+      "sheet": "row3.jpg",
+      "withinSheet": 2,
+      "correspondingSubject": "Bridge landfall and channel",
+      "inspection": "Bridge and wet side remain connected to dry land. Study varies bank shape and piles; proxy supports simplified. Match slope, bridge support, waterline, shelter/refuge and nav width in actual build."
+    },
+    {
+      "cell": 11,
+      "studyCrop": [
+        793,
+        661,
+        1190,
+        992
+      ],
+      "proxyCrop": [
+        760,
+        633,
+        1140,
+        950
+      ],
+      "sheet": "row3.jpg",
+      "withinSheet": 3,
+      "correspondingSubject": "Joined quay buildings and crossing",
+      "inspection": "Proxy shows repeated attached roof runs, cargo ledges and bridge. Study makes arches, tiles, stone depth, people, cart and doorway-scale structures. Preserve lane widths, avoid invented NPCs; actual doors, interiors, quay clutter and collision needed."
+    },
+    {
+      "cell": 12,
+      "studyCrop": [
+        1190,
+        661,
+        1586,
+        992
+      ],
+      "proxyCrop": [
+        1140,
+        633,
+        1520,
+        950
+      ],
+      "sheet": "row3.jpg",
+      "withinSheet": 4,
+      "correspondingSubject": "Long quay, private berth and boat",
+      "inspection": "Proxy has joined occupied masses, cargo band and berth. Study adds carved arches, tile relief, wharf deck seams and rigged boat but exact berth location and building footprint are altered. Keep documented Ulvarys/boatman roles and merge only compatible actual pieces."
+    }
+  ],
+  "camera": {
+    "positionTarget": [
+      -18,
+      -82,
+      8
+    ],
+    "span_m": 152,
+    "direction": [
+      -1,
+      0.34,
+      -0.73
+    ],
+    "projection": "shared ray-traced ortho proxy; generated target approximates camera",
+    "generatedSource": "eastern-study-input.png (immutable)",
+    "comparisonProxy": "eastern.png after exact minor court fittings"
+  },
+  "inspectionDate": "2026-12-21",
+  "qualification": "Native study and actual proxy crop pairs each explicitly inspected. This is plan-level full massing correspondence only; all grey/textured physical mesh pairs and measured LOD/room/walk acceptance remain outstanding. No review score."
+}

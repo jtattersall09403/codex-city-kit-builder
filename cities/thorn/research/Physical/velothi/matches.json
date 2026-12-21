@@ -1,0 +1,182 @@
+{
+ "A1": {
+  "feature": "Blue dome left lap and finial",
+  "image": "roof-near.jpg",
+  "rect": [
+   0,
+   0.19,
+   0.2,
+   0.55
+  ],
+  "note": "Rib and finial in silhouette; weathered blue glaze lacks convincing discrete lap joints.",
+  "defects": [
+   "Thin lap edges unreadable in textured render; no lead patination differentiation."
+  ],
+  "missing": false
+ },
+ "B1": {
+  "feature": "Blue dome return and frieze",
+  "image": "front-near.jpg",
+  "rect": [
+   0.21,
+   0.12,
+   0.235,
+   0.26
+  ],
+  "note": "Actual copper ribs and enamel ring. Pointed frieze is more angular and sparse than the study.",
+  "defects": [
+   "Shallow frieze leading and plain border."
+  ],
+  "missing": false
+ },
+ "C1": {
+  "feature": "Gold cap left and finial",
+  "image": "roof-near.jpg",
+  "rect": [
+   0.25,
+   0.16,
+   0.42,
+   0.6
+  ],
+  "note": "The true shallow elliptical return and apex seat are modelled. Shared bronze is strongly copper-orange.",
+  "defects": [
+   "Gold appearance and lapped sheet shading incomplete."
+  ],
+  "missing": false
+ },
+ "D1": {
+  "feature": "Gold cap right and cornice",
+  "image": "front-near.jpg",
+  "rect": [
+   0.65,
+   0.19,
+   0.18,
+   0.27
+  ],
+  "note": "Raised meridians, spine and cornice read; study has stronger profiles.",
+  "defects": [
+   "Rib/plate contrast and eave drip layering below study."
+  ],
+  "missing": false
+ },
+ "A2": {
+  "feature": "Blue battered wall and left metal lamp",
+  "image": "front-near.jpg",
+  "rect": [
+   0.17,
+   0.35,
+   0.15,
+   0.43
+  ],
+  "note": "Taper, thick wall and tall lancet physically present; separate lantern stands off correctly in this camera.",
+  "defects": [
+   "Study has carved stone courses and wall marks; fixture has no authored relief markings."
+  ],
+  "missing": false
+ },
+ "B2": {
+  "feature": "Blue vent group, pointed arch and inner reveal",
+  "image": "front-near.jpg",
+  "rect": [
+   0.25,
+   0.36,
+   0.16,
+   0.45
+  ],
+  "note": "Three actual perforations and deep pointed opening. True opening is slightly wider and stonemasonry sparse.",
+  "defects": [
+   "No votive arch or carved wall motif; thin pale interior vent sliver visible."
+  ],
+  "missing": false
+ },
+ "C2": {
+  "feature": "Gold door throat and inner furnishing",
+  "image": "head-near.jpg",
+  "rect": [
+   0.03,
+   0.03,
+   0.94,
+   0.93
+  ],
+  "note": "Physical arch reveal, floor and ledge. Actual interior ring is plain with a trial static offering slab.",
+  "defects": [
+   "Study altar and inner carved niche missing; no final lighting or furnishing."
+  ],
+  "missing": false
+ },
+ "D2": {
+  "feature": "Gold lancet, wall texture and lamp",
+  "image": "front-near.jpg",
+  "rect": [
+   0.69,
+   0.4,
+   0.19,
+   0.44
+  ],
+  "note": "Amber lantern and lancet present; broad ashlar joints are darker and regular.",
+  "defects": [
+   "Missing horizontal masonry marks and richer local courses; metal/copper appearance incomplete."
+  ],
+  "missing": false
+ },
+ "A3": {
+  "feature": "Blue rounded plinth and tread",
+  "image": "front-near.jpg",
+  "rect": [
+   0.17,
+   0.68,
+   0.235,
+   0.26
+  ],
+  "note": "Two actual risers, visible rounded foundation, damp band. Actual dark band has too abrupt a top edge.",
+  "defects": [
+   "Needs warmer stone and irregular wet splash feathering."
+  ],
+  "missing": false
+ },
+ "B3": {
+  "feature": "Joined precinct ground, person scale and rill",
+  "image": "front-near.jpg",
+  "rect": [
+   0.34,
+   0.69,
+   0.21,
+   0.3
+  ],
+  "note": "Scale remains checked by metre and headroom, but fixture only has simplified ground and no rill.",
+  "defects": [
+   "Rill, person and planted precinct route absent in coupon."
+  ],
+  "missing": true
+ },
+ "C3": {
+  "feature": "Gold two step approach and threshold",
+  "image": "front-near.jpg",
+  "rect": [
+   0.49,
+   0.68,
+   0.25,
+   0.27
+  ],
+  "note": "Broad open two-step approach present. Threshold support and route checked in all streams.",
+  "defects": [
+   "Fewer weathered carved step joints and no precinct rill."
+  ],
+  "missing": false
+ },
+ "D3": {
+  "feature": "Gold plinth foot to pavement",
+  "image": "front-near.jpg",
+  "rect": [
+   0.73,
+   0.66,
+   0.26,
+   0.32
+  ],
+  "note": "Round stepped foot and paved foreground visible. Coupon lacks the district flag bond and authored drainage.",
+  "defects": [
+   "Pavement field is trial only; no judged site transition."
+  ],
+  "missing": false
+ }
+}

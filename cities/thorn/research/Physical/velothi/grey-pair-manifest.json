@@ -1,0 +1,784 @@
+{
+  "study": {
+    "path": "/tmp/velothi14/study.jpg",
+    "sha256": "e299c475086df26f5f869afad21cf95fa98d91b1ac005f70a7b6ddf9fc51847c",
+    "file": "sources/e299c475086df26f5f869afad21cf95fa98d91b1ac005f70a7b6ddf9fc51847c.jpeg",
+    "size": [
+      1448,
+      1086
+    ]
+  },
+  "matches": {
+    "path": "/tmp/velothi14/matches-grey.json",
+    "file": "matches.json",
+    "sha256": "cd126cdc54d90e0c499d77a69c6abb66d9dd87f81bb1ec2ec40a1a0dc251ca56"
+  },
+  "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+  "cells": {
+    "A1": {
+      "feature": "Blue dome left lap and finial",
+      "image": "roof-grey.jpg",
+      "rect": [
+        0,
+        0.19,
+        0.2,
+        0.55
+      ],
+      "note": "Rib and finial in silhouette; weathered blue glaze lacks convincing discrete lap joints.",
+      "defects": [
+        "Thin lap edges unreadable in textured render; no lead patination differentiation."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        0,
+        362,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/A1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "67901b56e16b7eb063109d0d5df525edef1990f7e2ab2866bde0fc1561e25c34"
+      },
+      "source": {
+        "path": "/tmp/velothi14/roof-grey.jpg",
+        "sha256": "53f3b02d24b5924f1d7a7df8bdb9b77572626438bd330fe26ae5b4b4f8c7e209",
+        "file": "sources/53f3b02d24b5924f1d7a7df8bdb9b77572626438bd330fe26ae5b4b4f8c7e209.jpeg",
+        "size": [
+          960,
+          720
+        ]
+      },
+      "actualBox": [
+        0,
+        136,
+        192,
+        533
+      ],
+      "actualTile": {
+        "file": "actual/A1.png",
+        "size": [
+          192,
+          397
+        ],
+        "sha256": "c0d48f3da2b0c2c9326ea154dc1bae7a746ee6af86093e8d997935b03aa3ec0e"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "4071e0d3a8dc80ae22b3559863be57fb2f24ba1bba0a1164dcd69754775067ba"
+      }
+    },
+    "B1": {
+      "feature": "Blue dome return and frieze",
+      "image": "front-grey.jpg",
+      "rect": [
+        0.21,
+        0.12,
+        0.235,
+        0.26
+      ],
+      "note": "Actual copper ribs and enamel ring. Pointed frieze is more angular and sparse than the study.",
+      "defects": [
+        "Shallow frieze leading and plain border."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        0,
+        724,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/B1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "411023bedd4c78e40852d0bb7b80f1cbcef27ef3664637cabbf5480e93fb881b"
+      },
+      "source": {
+        "path": "/tmp/velothi14/front-grey.jpg",
+        "sha256": "4f4c464482bbb6c47334da33e5c78ce2f0d3574a94ea029fcca61f91cc9a99bc",
+        "file": "sources/4f4c464482bbb6c47334da33e5c78ce2f0d3574a94ea029fcca61f91cc9a99bc.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        243,
+        104,
+        517,
+        331
+      ],
+      "actualTile": {
+        "file": "actual/B1.png",
+        "size": [
+          274,
+          227
+        ],
+        "sha256": "ca4d0ffaea93a524749ec42e303aa796ffd9c2d1200e770701b2a97a315ea31f"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "5dc672c388f53d256c1aa2fed5677b6915593850b220b11e851c530ecfab04c0"
+      }
+    },
+    "C1": {
+      "feature": "Gold cap left and finial",
+      "image": "roof-grey.jpg",
+      "rect": [
+        0.25,
+        0.16,
+        0.42,
+        0.6
+      ],
+      "note": "The true shallow elliptical return and apex seat are modelled. Shared bronze is strongly copper-orange.",
+      "defects": [
+        "Gold appearance and lapped sheet shading incomplete."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        0,
+        1086,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/C1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "9c66fdc4e2e4b7c15860b3a52581ce7f8db95f8ad20f37d0f52f0f71551ad515"
+      },
+      "source": {
+        "path": "/tmp/velothi14/roof-grey.jpg",
+        "sha256": "53f3b02d24b5924f1d7a7df8bdb9b77572626438bd330fe26ae5b4b4f8c7e209",
+        "file": "sources/53f3b02d24b5924f1d7a7df8bdb9b77572626438bd330fe26ae5b4b4f8c7e209.jpeg",
+        "size": [
+          960,
+          720
+        ]
+      },
+      "actualBox": [
+        240,
+        115,
+        644,
+        548
+      ],
+      "actualTile": {
+        "file": "actual/C1.png",
+        "size": [
+          404,
+          433
+        ],
+        "sha256": "10668dfdd4226b7d710b945e4b86e261ae7a3a4c9488414fc6373d4943e16cc8"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C1.jpg",
+        "size": [
+          2493,
+          1138
+        ],
+        "sha256": "3a42bda49624c01ea48b13c9a6f7d40882e2bab8e6541a64d26dc557d8169af5"
+      }
+    },
+    "D1": {
+      "feature": "Gold cap right and cornice",
+      "image": "front-grey.jpg",
+      "rect": [
+        0.65,
+        0.19,
+        0.18,
+        0.27
+      ],
+      "note": "Raised meridians, spine and cornice read; study has stronger profiles.",
+      "defects": [
+        "Rib/plate contrast and eave drip layering below study."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        0,
+        1448,
+        362
+      ],
+      "referenceTile": {
+        "file": "reference/D1.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "a4b4527925d3da1ee6103dfcab1393807d9910f926954e7208f0773a853e7422"
+      },
+      "source": {
+        "path": "/tmp/velothi14/front-grey.jpg",
+        "sha256": "4f4c464482bbb6c47334da33e5c78ce2f0d3574a94ea029fcca61f91cc9a99bc",
+        "file": "sources/4f4c464482bbb6c47334da33e5c78ce2f0d3574a94ea029fcca61f91cc9a99bc.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        754,
+        165,
+        963,
+        401
+      ],
+      "actualTile": {
+        "file": "actual/D1.png",
+        "size": [
+          209,
+          236
+        ],
+        "sha256": "bcda55973f4d6b733e6e82fcdc92a7254e72acd0a03255775dd965d5ce853ebb"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D1.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "500710a8ed045db1481767feb8593059479fd6436b338b4bb651bfe16970ac18"
+      }
+    },
+    "A2": {
+      "feature": "Blue battered wall and left metal lamp",
+      "image": "front-grey.jpg",
+      "rect": [
+        0.17,
+        0.35,
+        0.15,
+        0.43
+      ],
+      "note": "Taper, thick wall and tall lancet physically present; separate lantern stands off correctly in this camera.",
+      "defects": [
+        "Study has carved stone courses and wall marks; fixture has no authored relief markings."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        362,
+        362,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/A2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "f151879b3b7c1b5700248108159769c27f30504b814308b77782bcb1f9ecb8f4"
+      },
+      "source": {
+        "path": "/tmp/velothi14/front-grey.jpg",
+        "sha256": "4f4c464482bbb6c47334da33e5c78ce2f0d3574a94ea029fcca61f91cc9a99bc",
+        "file": "sources/4f4c464482bbb6c47334da33e5c78ce2f0d3574a94ea029fcca61f91cc9a99bc.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        197,
+        304,
+        372,
+        679
+      ],
+      "actualTile": {
+        "file": "actual/A2.png",
+        "size": [
+          175,
+          375
+        ],
+        "sha256": "759895aacc1c7fb462763330d4d3eadec031f58cda3021adffd1359b62e1681d"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "26df4ffaa628591ce8409462cf5f0ac8a0f391b833f1567c05b4cb37fe565c67"
+      }
+    },
+    "B2": {
+      "feature": "Blue vent group, pointed arch and inner reveal",
+      "image": "front-grey.jpg",
+      "rect": [
+        0.25,
+        0.36,
+        0.16,
+        0.45
+      ],
+      "note": "Three actual perforations and deep pointed opening. True opening is slightly wider and stonemasonry sparse.",
+      "defects": [
+        "No votive arch or carved wall motif; thin pale interior vent sliver visible."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        362,
+        724,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/B2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "9df7a738f34eed879760f9c2d2b78e6161e41df62782c1cd95d3f48c015f4760"
+      },
+      "source": {
+        "path": "/tmp/velothi14/front-grey.jpg",
+        "sha256": "4f4c464482bbb6c47334da33e5c78ce2f0d3574a94ea029fcca61f91cc9a99bc",
+        "file": "sources/4f4c464482bbb6c47334da33e5c78ce2f0d3574a94ea029fcca61f91cc9a99bc.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        290,
+        313,
+        476,
+        705
+      ],
+      "actualTile": {
+        "file": "actual/B2.png",
+        "size": [
+          186,
+          392
+        ],
+        "sha256": "4eb6502114a327d7a9b698a084786bdc3df26590a8d54e9ea5daf14bda8bdefb"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/B2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "47d001a0c999e913fed3ff63d4183d8de277168e45c8fff98d735348cd399f33"
+      }
+    },
+    "C2": {
+      "feature": "Gold door throat and inner furnishing",
+      "image": "head-grey.jpg",
+      "rect": [
+        0.03,
+        0.03,
+        0.94,
+        0.93
+      ],
+      "note": "Physical arch reveal, floor and ledge. Actual interior ring is plain with a trial static offering slab.",
+      "defects": [
+        "Study altar and inner carved niche missing; no final lighting or furnishing."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        362,
+        1086,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/C2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "b0282fd256e0f0db4a60f66bb7cbe2dc791991985af569ac91f6cc3263038075"
+      },
+      "source": {
+        "path": "/tmp/velothi14/head-grey.jpg",
+        "sha256": "2b84630944ea98944b650542d14d34699e109fc3f1ccc328901a5a8a28aef397",
+        "file": "sources/2b84630944ea98944b650542d14d34699e109fc3f1ccc328901a5a8a28aef397.jpeg",
+        "size": [
+          960,
+          720
+        ]
+      },
+      "actualBox": [
+        28,
+        21,
+        932,
+        692
+      ],
+      "actualTile": {
+        "file": "actual/C2.png",
+        "size": [
+          904,
+          671
+        ],
+        "sha256": "d96b8f83a67723c037c166e327e32e0f2fa757fc2babf18c5e42cec85997da6f"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C2.jpg",
+        "size": [
+          2629,
+          1138
+        ],
+        "sha256": "aa72820bf045a880107f138343ce13539b59c1b972e8968fa65d4f25bd1afca4"
+      }
+    },
+    "D2": {
+      "feature": "Gold lancet, wall texture and lamp",
+      "image": "front-grey.jpg",
+      "rect": [
+        0.69,
+        0.4,
+        0.19,
+        0.44
+      ],
+      "note": "Amber lantern and lancet present; broad ashlar joints are darker and regular.",
+      "defects": [
+        "Missing horizontal masonry marks and richer local courses; metal/copper appearance incomplete."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        362,
+        1448,
+        724
+      ],
+      "referenceTile": {
+        "file": "reference/D2.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "80d51f5bf75d6f906951e15765c53fe73a33beb15504bc094af1cd6cc128113b"
+      },
+      "source": {
+        "path": "/tmp/velothi14/front-grey.jpg",
+        "sha256": "4f4c464482bbb6c47334da33e5c78ce2f0d3574a94ea029fcca61f91cc9a99bc",
+        "file": "sources/4f4c464482bbb6c47334da33e5c78ce2f0d3574a94ea029fcca61f91cc9a99bc.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        800,
+        348,
+        1021,
+        731
+      ],
+      "actualTile": {
+        "file": "actual/D2.png",
+        "size": [
+          221,
+          383
+        ],
+        "sha256": "9e7b51c00ae0be8218c248e3513b55f5c214bc186bf57f60ad3976e59b0e33ce"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D2.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "026c3c8570b4c71ad3f6dcc5724703e40cf7bc0875d0903319a295c42340638b"
+      }
+    },
+    "A3": {
+      "feature": "Blue rounded plinth and tread",
+      "image": "front-grey.jpg",
+      "rect": [
+        0.17,
+        0.68,
+        0.235,
+        0.26
+      ],
+      "note": "Two actual risers, visible rounded foundation, damp band. Actual dark band has too abrupt a top edge.",
+      "defects": [
+        "Needs warmer stone and irregular wet splash feathering."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        0,
+        724,
+        362,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/A3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "b5a8a15bc582c00e51f5debd32af54b0bf348fead7e27385ea0eaac6b023359d"
+      },
+      "source": {
+        "path": "/tmp/velothi14/front-grey.jpg",
+        "sha256": "4f4c464482bbb6c47334da33e5c78ce2f0d3574a94ea029fcca61f91cc9a99bc",
+        "file": "sources/4f4c464482bbb6c47334da33e5c78ce2f0d3574a94ea029fcca61f91cc9a99bc.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        197,
+        591,
+        470,
+        818
+      ],
+      "actualTile": {
+        "file": "actual/A3.png",
+        "size": [
+          273,
+          227
+        ],
+        "sha256": "47308e3b330bf4d852f74bf9ec3e4f5625d683f63d71983360ad587340d57fad"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/A3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "5d69b64a91a680e9735c54a153f1691e07bb292123384fc7fa3b727762c4ccb7"
+      }
+    },
+    "B3": {
+      "feature": "Joined precinct ground, person scale and rill",
+      "image": "front-grey.jpg",
+      "rect": [
+        0.34,
+        0.69,
+        0.21,
+        0.3
+      ],
+      "note": "Scale remains checked by metre and headroom, but fixture only has simplified ground and no rill.",
+      "defects": [
+        "Rill, person and planted precinct route absent in coupon."
+      ],
+      "missing": true,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        362,
+        724,
+        724,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/B3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "e19ed1fcf0426c500d2adde0f26d620b56248055545ec51540536fbd01c36090"
+      },
+      "source": {
+        "path": "/tmp/velothi14/front-grey.jpg",
+        "sha256": "4f4c464482bbb6c47334da33e5c78ce2f0d3574a94ea029fcca61f91cc9a99bc",
+        "file": "sources/4f4c464482bbb6c47334da33e5c78ce2f0d3574a94ea029fcca61f91cc9a99bc.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        394,
+        600,
+        638,
+        862
+      ],
+      "actualTile": {
+        "file": "actual/B3.png",
+        "size": [
+          244,
+          262
+        ],
+        "sha256": "0f015cacb90a7c9aee45ec97d2a94845ae5abcad7494b08b7ab707d7c68d5b7b"
+      },
+      "status": "missing",
+      "zoom": {
+        "file": "grid/B3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "463a2fa09d8448c7ae6c2fb92192df7357c9ea475f6e60af678c3ec4d509856d"
+      }
+    },
+    "C3": {
+      "feature": "Gold two step approach and threshold",
+      "image": "front-grey.jpg",
+      "rect": [
+        0.49,
+        0.68,
+        0.25,
+        0.27
+      ],
+      "note": "Broad open two-step approach present. Threshold support and route checked in all streams.",
+      "defects": [
+        "Fewer weathered carved step joints and no precinct rill."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        724,
+        724,
+        1086,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/C3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "a3eded4f25a18eae18ea810ea2b06039818df78eaa60d19699979c21db6ff05e"
+      },
+      "source": {
+        "path": "/tmp/velothi14/front-grey.jpg",
+        "sha256": "4f4c464482bbb6c47334da33e5c78ce2f0d3574a94ea029fcca61f91cc9a99bc",
+        "file": "sources/4f4c464482bbb6c47334da33e5c78ce2f0d3574a94ea029fcca61f91cc9a99bc.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        568,
+        591,
+        859,
+        827
+      ],
+      "actualTile": {
+        "file": "actual/C3.png",
+        "size": [
+          291,
+          236
+        ],
+        "sha256": "a070b9f68e29f1a0a295f8431f57d524ad39cc74a6047d65c1e3a12f3181e16a"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/C3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "abbd535d54f250f9de5c0c4dfde596688ee0081336c5b824e590610ab4d572b6"
+      }
+    },
+    "D3": {
+      "feature": "Gold plinth foot to pavement",
+      "image": "front-grey.jpg",
+      "rect": [
+        0.73,
+        0.66,
+        0.26,
+        0.32
+      ],
+      "note": "Round stepped foot and paved foreground visible. Coupon lacks the district flag bond and authored drainage.",
+      "defects": [
+        "Pavement field is trial only; no judged site transition."
+      ],
+      "missing": false,
+      "unavailable": false,
+      "measurements": {},
+      "studyBox": [
+        1086,
+        724,
+        1448,
+        1086
+      ],
+      "referenceTile": {
+        "file": "reference/D3.png",
+        "size": [
+          362,
+          362
+        ],
+        "sha256": "e2a7037c1a0cff712172cc5a98ba57948d6fe93fc488ac06d989a54def1928fc"
+      },
+      "source": {
+        "path": "/tmp/velothi14/front-grey.jpg",
+        "sha256": "4f4c464482bbb6c47334da33e5c78ce2f0d3574a94ea029fcca61f91cc9a99bc",
+        "file": "sources/4f4c464482bbb6c47334da33e5c78ce2f0d3574a94ea029fcca61f91cc9a99bc.jpeg",
+        "size": [
+          1160,
+          870
+        ]
+      },
+      "actualBox": [
+        846,
+        574,
+        1149,
+        853
+      ],
+      "actualTile": {
+        "file": "actual/D3.png",
+        "size": [
+          303,
+          279
+        ],
+        "sha256": "c404d69714dd7546e42cc4c52b6855e816aad32bc60f41cabc661c104cc9ef05"
+      },
+      "status": "matched",
+      "zoom": {
+        "file": "grid/D3.jpg",
+        "size": [
+          2241,
+          1138
+        ],
+        "sha256": "46f01a63644875eb49bc396e70c95286982f203d2b94a4e307acb0818e7e2760"
+      }
+    }
+  },
+  "missing": [
+    "B3"
+  ],
+  "unavailable": [],
+  "status": "review required",
+  "counts": {
+    "matched": 11,
+    "missing": 1
+  }
+}

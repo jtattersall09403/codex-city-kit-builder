@@ -113,13 +113,13 @@ def ground():
 LOTS=[
 ('SaintRoris','velothi',10,9),('OldKeep','imperial',5,10),('Nine','imperial',6,8),
 ('Ulvarys','tile',2.4,7),('MerchantHall','tile',4.0148,8),('TwoLanterns','tile',2.4,7),
-('TollClerk','imperial',3,6),('ThornPalace','civic',19.2,10),('ResinShop','velothi',5,6),
+('TollClerk','imperial',3,6),('ThornPalace','civic',19.2,10),('StoneMarket','civic',2.4,11),
 ('Canal04','dres',7,8),('Canal11','civic',10.8,7),('Canal01','timber',3,5),('Canal02','dres',4,7),
 ('Canal25','dres',7,8),('Canal03','dres',3,7),('HideStore','timber',2.4,5),
 ('Canal08','dres',2.4,6),('Canal05','timber',2.4,5),('Canal24','timber',2.4,6),
 ('Canal14','reed',2.4,5),('Canal12','civic',15,8),('Canal13','dres',10.8,8),
 ('DockTavern','timber',2.4,7),('GuildGranary','dres',2.4,8),('Canal06','timber',4,5),
-('Canal07','imperial',4,7),('StoneMarket','civic',2.4,9),('Vicecanons','civic',19.2,7),
+('Canal07','imperial',4,7),('ResinShop','velothi',2.4,6),('Vicecanons','civic',19.2,7),
 ('Canal19','dres',6.6,7),('Canal09','tile',2.4,6),('Cardruhn','dres',2.4,7),
 ('WestForge','imperial',3,5),('Canal15','reed',2.4,4),('Canal16','reed',2.4,5),
 ('Canal17','reed',2.4,4),('Canal18','reed',2.4,4),('Canal23','timber',2.4,6),
@@ -127,7 +127,7 @@ LOTS=[
 ('Riana','dres',19.2,8),('Canal21','velothi',10,7),('Canal10','tile',2.4,6),
 ('Canal22','dres',16,7),('GatePier','civic',2.4,5)]
 CUTS={0:('y',[-37]),1:('x',[-126]),2:('x',[-99]),4:('x',[-83]),5:('x',[-107]),
-      6:('x',[-116]),8:('y',[-74]),9:('x',[-98]),10:('y',[-80]),11:('y',[-97]),
+      6:('x',[-116]),26:('y',[-132.75]),9:('x',[-98]),10:('y',[-80]),11:('y',[-97]),
       12:('x',[-146]),13:('x',[-117,-106]),14:('y',[-111]),15:('x',[45]),
       16:('x',[-64]),17:('x',[-90]),18:('x',[48]),21:('y',[-80])}
 EXTRA={(4,0):'Canal26',(21,0):'TearFactors',(10,0):'Canal27',(15,1):'Canal28'}
@@ -165,7 +165,7 @@ def review():
     annex=waterfront()
     proposal=composition(plots,spaces)
     return dict(frame='Local metres EN. Heights are proposed datums above water.',
-        design='Owner overview 440bac5c54587fc5f20f8fdee63db099e572960f; working measured composition, awaiting built verification.',
+        design='Owner overview 440bac5c54587fc5f20f8fdee63db099e572960f; working measured composition and eastern shore hall revision, awaiting built verification.',
         composition=proposal, waterfront=annex,
         area_m2={k:round(v,5) for k,v in areas.items()}, Hist=HIST,
         CardruhnStall=dict(host='Market',reserve=mapping(box(-57,-104,-53,-102))),
@@ -228,10 +228,66 @@ def composition(plots,spaces):
         assert p[key].covers(g)
         crowns.append(dict(host=key,cap='gold dome' if gold else 'blue crown',centre=list(pin.coords[0]),radius=r,
                             floor=plots[key]['z']+plots[key]['height'],shaft=h,footprint=mapping(g)))
-    # The lower carved hall occupies a viable rectangle on the ground-facing
-    # lower southeast frontage. The real water remains east of the wall.
-    hall=rotate(box(-40.19448-5.3,-131.28382-2.9,-40.19448+5.3,-131.28382+2.9),45)
-    assert p['StoneMarket'].covers(hall) and hall.distance(p['StoneMarket'].boundary)>1.9
+    # Relocate the hall to the eastern shore in the measured alternative.
+    # Preserve roles; the apothecary now occupies the old south hall plot as
+    # a single joined shop + laboratory. The WaterGate remains the only port.
+    shore=json.loads((ROOT/'alternatives/shore-hall.json').read_text())
+    hall=shape(shore['geometry']['hall'])
+    assert p['StoneMarket'].covers(hall) and hall.distance(p['StoneMarket'].boundary)>1.25
+    assert p['StoneMarket'].symmetric_difference(shape(shore['geometry']['new']['StoneMarket'])).area<1e-6
+    for key in ('ResinShop','ResinShopReturn1'):
+        assert p[key].symmetric_difference(shape(shore['geometry']['new'][key])).area<1e-6
+    assert p['ResinShop'].touches(p['ResinShopReturn1'])
+    door=Point(*shore['proposal']['hallDoor'])
+    approach=shape(shore['geometry']['existingRoute'])
+    assert hall.intersection(approach).area<1e-7 and hall.distance(door)<1e-6
+    # Hall's residual lot is planned, not an undeveloped allotment.
+    public=unary_union([v[-1] for v in spaces.values()])
+    deck=waterfront()
+    assert unary_union([p['StoneMarket'],public,shape(deck['walk'])]).buffer(1e-6).covers(approach)
+    hall_walk=approach.intersection(p['StoneMarket'])
+    assert hall_walk.area>3
+    assert COAST.covers(hall)
+    # North-side attached low sales/storage range and west sheltered work
+    # bench line, with a shared hall party wall; geometry follows the measured
+    # hall axis, exactly clipped to its parcel. Keep full door approach clear.
+    import numpy as np
+    t=np.deg2rad(75)
+    u=np.array([np.cos(t),np.sin(t)]); v=np.array([-np.sin(t),np.cos(t)])
+    centre=np.array([-21.61,-76.])
+    def frame(l,d,L,D):
+        return Polygon([centre+a*u+b*v for a,b in ((l,d),(L,d),(L,D),(l,D))])
+    range0=frame(-3,3.5,4.7,6.5).intersection(p['StoneMarket'])
+    assert range0.area>10 and range0.boundary.intersection(hall.buffer(1e-6)).length>3
+    assert range0.intersection(hall_walk).area<1e-6
+    occupied=hall.union(range0)
+    yard=p['StoneMarket'].difference(occupied.union(hall_walk))
+    assert abs(sum(s.area for s in (occupied,yard,hall_walk))-p['StoneMarket'].area)<1e-6
+    assert occupied.intersection(yard).area<1e-6 and occupied.intersection(hall_walk).area<1e-6
+    kiosk=box(-20.45,-67.7,-16.55,-65.1)
+    bench=box(-17.35,-64.1,-15.45,-63.5)
+    users=LineString([(-19.5,-61),(-18.5,-64.72)]).buffer(.85,cap_style=2)
+    assert yard.covers(kiosk) and yard.covers(bench) and kiosk.disjoint(bench)
+    assert yard.union(public).buffer(1e-6).covers(users)
+    assert kiosk.intersection(users).area<1e-6 and bench.intersection(users).area<1e-6
+    hall_plan=dict(host='StoneMarket',footprint=mapping(hall),axis_deg=75,external_m=[14,7],
+                    floor=2.4,roofTop=13.4,door=shore['proposal']['hallDoor'],
+                    approach=mapping(approach),route_m=shore['existingGate']['length_m'],clearWidth_m=2,
+                    occupiedAnnex=mapping(range0),annexRoof=7.3,parcelCourt=mapping(yard),
+                    courtFittings={'Covered public balance':mapping(kiosk),'Porter bench':mapping(bench)},
+                    balanceApproach=mapping(users),balanceApproachWidth_m=1.7,
+
+                    parcelCourtsUse='Covered public balance and grain sampling, open rain-water yard, porter bench, storage access and drenched wall-foot drain. Keep easement and doorway clear.',
+                    portal='Existing WaterGate, via LowerRim and WeighYard, no new curtain opening.',
+                    groundMin_m=shore['proposal']['groundUnderHall']['groundMin_m'],
+                    groundMax_m=shore['proposal']['groundUnderHall']['groundMax_m'],
+                    minPlanMargin_m=shore['proposal']['minPlanMargin_m'],
+                    deckGap_m=shore['proposal']['hallToDeck_m'],
+                    bridgeGap_m=shore['proposal']['hallToBridge_m'],
+                    lowerRimGap_m=shore['proposal']['hallToLowerRim_m'],
+                    ground='Surveyed low shore, raised structural podium to +2.4; no water or shore change. Real grade, support, path and shell proof pending.',
+                    proposalEvidence='blocks/alternatives/shore-hall.json')
+
     # Latest physical street experiment. Keep its measured coordinates and
     # explicitly re-account for intersections with the re-parcelled city.
     evidence=ROOT.parent/'research/Physical/merchant/landing/widen.json'
@@ -263,8 +319,7 @@ def composition(plots,spaces):
                     clearTrial_m=round(stele.distance(mask),4),use='Planted stone marker, in view of the offset ascent. Preserve Cardruhn and the demonstration.'),
                 palace=dict(tiers=tiers,pylons=towers,roofTail='Low screened garden/tail on the podium, no inaccessible decorative upper mass.'),
                 shrine=dict(crowns=crowns,precinct='ShrineCourt ceremonial pool, high eastern blue and gold silhouettes'),
-                waterfrontHall=dict(host='StoneMarket',footprint=mapping(hall),axis_deg=45,external_m=[10.6,5.8],
-                    ground='Inside the broadened southeast front; dry southern route preserved, connected via DockLane, Coldbrine and WaterGate.'),
+                waterfrontHall=hall_plan,
                 merchantTrial=dict(scope='Actual tested sample reservation, not a resolved installed parcel or change to the measured court.',
                     evidence='research/Physical/merchant/landing/widen.json',eye=trial['eye'],selected=trial['selected'],
                     footprint=mapping(mask),intersectedPlots=overlaps(p),intersectedSpaces=overlaps({k:s[-1] for k,s in spaces.items()}),

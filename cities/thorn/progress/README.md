@@ -6,15 +6,15 @@
 **Earlier design: 3/22 subjects reached 90% or above in recorded reviews.**
 The current count uses measured and visually reviewed evidence for the approved redesign. The earlier scores remain visible for reference and can guide reassessment.
 
-**2026-12-21 14:10 UTC** · Corrected the district and blueprint to the exact owner-selected 440bac5 overview, expanded the palace and waterfront, retained separate hill fort and all named uses; exact widened sample and revised protected contacts pass. Grid-six scoped pack passes readback with unchanged lights and geometry. Skyline, actual terrain joins, nine displaced uses and other cultural/indoor families remain open.
+**2026-12-21 14:24 UTC** · Moved StoneMarket beside the eastern stilt deck, authored court and protected existing WaterGate route, retained all mapped roles; exact merchant mesh recheck and plan tests pass. First reusable Velothi crown/drum trial passes near/mid/collision routes and roof probes at three scales; surface finish, deeper carvings, site and runtime still open.
 
-![Latest workshop render](../research/Physical/merchant/wide/street.jpg)
+![Latest workshop render](../research/Physical/velothi/front-near.jpg)
 
 **Next checks**
 
-- L1-01 · Build actual occupied palace podium and two pylon bearings, shrine crowns and return roofs from the exact overview-based measured allocation. Connect stepped merchant landing to actual graded terrain and build the four conservative setback volumes, retaining 9 displaced uses. Verify current target bands, contact, occupied routes, paired native twelve-cell, near/mid/far and export checks. Repair the shallow relief, awning/link join, dry rill and water outlets. Other cultural, indoor and landscape families remain.
+- L1-01 · Continue occupied palace tier and pylon bearing and integrate the measured Velothi crown variants, with richer carved masonry and aged gold/brass finish. Prove the new eastern hall podium and route via existing WaterGate, retaining functions and the dry approach. Fix merchant awning/link contact, water emitters, rill drainage and actual grade connection; build four setback volumes retaining nine use roles. Repeat native visual comparisons, geometry, both mesh streams, near/mid/far and export checks across all cultural and indoor families.
 
-[Blocks](../blocks/README.md) · [district.json](../blocks/district.json) · [development-study.txt](../blocks/development-study.txt) · [development-input.png](../blocks/development-input.png) · [district.png](../blocks/district.png) · [massing.png](../blocks/massing.png) · [review.md](../research/Physical/merchant/wide/review.md) · [revised-plan.json](../research/Physical/merchant/wide/revised-plan.json) · [packed-grid6.json](../research/Physical/merchant/wide/packed-grid6.json) · [attachments.json](../research/Physical/merchant/wide/attachments.json) · [street.jpg](../research/Physical/merchant/wide/street.jpg)
+[Blocks](../blocks/README.md) · [eastern.png](../blocks/eastern.png) · [matches.json](../blocks/eastern-review/matches.json) · [shore-wide-fit.json](../blocks/alternatives/shore-wide-fit.json) · [Velothi](../research/Physical/velothi/README.md) · [receipt.json](../research/Physical/velothi/receipt.json) · [attachments.json](../research/Physical/velothi/attachments.json) · [front-near.jpg](../research/Physical/velothi/front-near.jpg)
 
 ![0 of 22 subjects at 90%](track.svg)
 
@@ -62,6 +62,12 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 ## Review trail
 
 [All snapshots](history.jsonl) · [Recording a run](guide.md) · [Previous design](baseline.json)
+
+**2026-12-21 14:24 UTC** · 0/22 at target
+
+Moved StoneMarket beside the eastern stilt deck, authored court and protected existing WaterGate route, retained all mapped roles; exact merchant mesh recheck and plan tests pass. First reusable Velothi crown/drum trial passes near/mid/collision routes and roof probes at three scales; surface finish, deeper carvings, site and runtime still open.
+
+[Blocks](../blocks/README.md) · [eastern.png](../blocks/eastern.png) · [matches.json](../blocks/eastern-review/matches.json) · [shore-wide-fit.json](../blocks/alternatives/shore-wide-fit.json) · [Velothi](../research/Physical/velothi/README.md) · [receipt.json](../research/Physical/velothi/receipt.json) · [attachments.json](../research/Physical/velothi/attachments.json) · [front-near.jpg](../research/Physical/velothi/front-near.jpg)
 
 **2026-12-21 14:10 UTC** · 0/22 at target
 
