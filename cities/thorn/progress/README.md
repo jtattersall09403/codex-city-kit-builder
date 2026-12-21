@@ -6,15 +6,15 @@
 **Earlier design: 3/22 subjects reached 90% or above in recorded reviews.**
 The current count uses measured and visually reviewed evidence for the approved redesign. The earlier scores remain visible for reference and can guide reassessment.
 
-**2026-12-21 19:12 UTC** · Retired the compact city. Rebuilt the district model from 17 clean inputs and checked 45 annex seam stations. The isolated fort and 20 proposed field basins are visible. Terrain, street connections and room construction remain open.
+**2026-12-21 19:24 UTC** · Tested six wall fittings, shelf volumes and three street families across 23 matched views. All 150 foot probes meet the floor. Rear collision and mid grain need correction. Provisional rooms remain blocked.
 
-![Latest workshop render](../research/Physical/rebuild-20261221/regional.png)
+![Latest workshop render](../research/Physical/stock-batches-20261221/furnishing/v3/Walls-0.jpg)
 
 **Next checks**
 
-- L1-01 · Keep the district-only rebuild. Replace both bare stair-side shoulders as a set, preserve sightlines and the offset climb. Survey 28 frontage conflicts and resolve WestRim section, actual saltrice earthworks and terrace returns. Test the three culture stock lines and all six wall fittings together. Use CULTURAL-IDENTITY.md and exact overview: distinctive Dres vault, battered room bays/portal and independent Tsonac/Velothi stone interior stock; generate conditioned studies, actual grey/finish pairs and alternative, measure clearances and source/native support. Recheck compact shelf bronze-to-receiver contact (positive gaps), extend hidden embed while preserving visible face, functional boards, collision and 15/9 stations; rerun direct support and adapter. Quay: refine eve and roof valley details, mid yard paving, Canal28 return and island paths; actual terrain and water, boats, east backs and all nine displaced uses remain. No grade until current family-wide evidence meets 90%.
+- L1-01 · Recheck the third street batch at both widths for rear blade collision, mid lintel grain and shrine relief. Keep overview.png at 440bac5c fixed. Correct the district against it and measure a more distant western hill fort against rain-inlet. Survey 28 frontage conflicts and resolve WestRim section, actual saltrice earthworks and terrace returns. Load the wall fittings and check occupied projection and bearing. Use CULTURAL-IDENTITY.md and exact overview: distinctive Dres vault, battered room bays/portal and independent Tsonac/Velothi stone interior stock; generate conditioned studies, actual grey/finish pairs and alternative, measure clearances and source/native support. Recheck compact shelf bronze-to-receiver contact (positive gaps), extend hidden embed while preserving visible face, functional boards, collision and 15/9 stations; rerun direct support and adapter. Quay: refine eve and roof valley details, mid yard paving, Canal28 return and island paths; actual terrain and water, boats, east backs and all nine displaced uses remain. No grade until current family-wide evidence meets 90%.
 
-[Rebuild 20261221](../research/Physical/rebuild-20261221/README.md) · [attachments.json](../research/Physical/rebuild-20261221/attachments.json) · [report.json](../research/Physical/rebuild-20261221/verification/report.json) · [Edges](../research/Physical/rebuild-20261221/edges/README.md) · [regional.png](../research/Physical/rebuild-20261221/regional.png)
+[Stock Batches 20261221](../research/Physical/stock-batches-20261221/README.md) · [attachments.json](../research/Physical/stock-batches-20261221/attachments.json) · [Native](../research/Physical/stock-batches-20261221/native/README.md) · [Contacts](../research/Physical/stock-batches-20261221/furnishing/contacts/README.md) · [Walls-0.jpg](../research/Physical/stock-batches-20261221/furnishing/v3/Walls-0.jpg)
 
 ![0 of 22 subjects at 90%](track.svg)
 
@@ -26,7 +26,7 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 
 | Subject | Revised | Earlier |
 |:---|:---|:---|
-| [L1-01 · Cultural references and scale](../research/Physical/rebuild-20261221/README.md) | Study | [90%](../research/Physical/L1-01/) |
+| [L1-01 · Cultural references and scale](../research/Physical/stock-batches-20261221/README.md) | Study | [90%](../research/Physical/L1-01/) |
 | [L1-02 · Profiles, joints and wear](../research/Physical/merchant/combined-mid/README.md) | Study | [90%](../research/Physical/L1-02/) |
 | [L1-03 · Finishes, markings and vegetation](../research/Physical/merchant/combined-mid/README.md) | Study | [90%](../research/Physical/L1-03/) |
 | [L1-04 · Export and collision](../research/Physical/merchant/combined-mid/README.md) | Study | — |
@@ -62,6 +62,12 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 ## Review trail
 
 [All snapshots](history.jsonl) · [Recording a run](guide.md) · [Previous design](baseline.json)
+
+**2026-12-21 19:24 UTC** · 0/22 at target
+
+Tested six wall fittings, shelf volumes and three street families across 23 matched views. All 150 foot probes meet the floor. Rear collision and mid grain need correction. Provisional rooms remain blocked.
+
+[Stock Batches 20261221](../research/Physical/stock-batches-20261221/README.md) · [attachments.json](../research/Physical/stock-batches-20261221/attachments.json) · [Native](../research/Physical/stock-batches-20261221/native/README.md) · [Contacts](../research/Physical/stock-batches-20261221/furnishing/contacts/README.md) · [Walls-0.jpg](../research/Physical/stock-batches-20261221/furnishing/v3/Walls-0.jpg)
 
 **2026-12-21 19:12 UTC** · 0/22 at target
 
@@ -128,9 +134,3 @@ Graded field mouth and seam correction verified across all 40 draft placements; 
 Connected stilt fronts, Barsaebic foundation, carved shrine, exact shelf-board fitting; shelf full visual comparison, graded fields and site scope open
 
 [Stilt Join](../research/Physical/stilt-join/README.md) · [Barsaebic](../research/Physical/barsaebic/README.md) · [Flank](../research/Physical/velothi/flank/README.md) · [Dresledgershelf](../research/Physical/L1-01/Indoor/DresLedgerShelf/README.md) · [joint-near.jpg](../research/Physical/stilt-join/joint-near.jpg)
-
-**2026-12-21 15:39 UTC** · 0/22 at target
-
-Planted stele, fitted reed piles, Old Keep ashlar, separate fort far cut and actual native field crossing and cistern exports. Field mouth grades and visual detail, placed homes and native forms remain unresolved. No new accepted grade.
-
-[Fields Crossing](../research/Physical/fields-crossing/README.md) · [Stele](../research/Physical/merchant/stele/README.md) · [Reed Stilt](../research/Physical/reed-stilt/README.md) · [review.md](../research/Physical/old-keep/review.md) · [World Lod Far](../research/Physical/fort-stock/world-lod-far/README.md) · [REPORT.md](../research/Physical/merchant/overflow-export/REPORT.md) · [Integration](../integration/README.md) · [eye.jpg](../research/Physical/merchant/stele/eye.jpg)

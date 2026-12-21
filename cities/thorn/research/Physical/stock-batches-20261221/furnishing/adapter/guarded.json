@@ -1,0 +1,30 @@
+{
+  "adapterSHA256": "0cc9c94b19bf06316cfed9929fdabb8e848671bf30a7381fb064e47dd803bf45",
+  "guardSHA256": "7114f7fbdc05208f6482bcd92d9a59b328c960a8d0f94077958caa63b98b89ab",
+  "hosts": {
+    "Riana": {
+      "revision": "527e8a9cc94fb88a9e824516bb2eccf13b0f33d9365aa1d70867b115ebb277d6",
+      "compiledAndAuditEqual": true,
+      "archivedSolutionChecked": true,
+      "refusals": {
+        "ledger-low": "stale guarded fixture or export",
+        "ledger-middle": "stale guarded fixture or export",
+        "ledger-high": "stale guarded fixture or export",
+        "unguarded": "Thorn requires a workshop fixture guard"
+      },
+      "routeStationsInArchivedSolve": 9
+    },
+    "Ulvarys": {
+      "revision": "7601b5a71f6de8bda9c2ee164a618a79f747c53b74dce1b74208b1aecb86890c",
+      "compiledAndAuditEqual": true,
+      "archivedSolutionChecked": true,
+      "refusals": {
+        "ledger-low": "stale guarded fixture or export",
+        "ledger-middle": "stale guarded fixture or export",
+        "ledger-high": "stale guarded fixture or export",
+        "unguarded": "Thorn requires a workshop fixture guard"
+      },
+      "routeStationsInArchivedSolve": 15
+    }
+  }
+}

@@ -55,7 +55,14 @@ def _reed(f):
         # Narrow returns close the uneven fringe and bind the head.
         f.face('cord',[a[0],b[0],back(b[0]),back(a[0])])
         f.face('lozenge',[b[-1],a[-1],back(a[-1]),back(b[-1])])
-        teal([back(a[0]),back(b[0]),back(b[-1]),back(a[-1])])
+        # The return has a vertex at every dye boundary. Carry each
+        # through the rear fan so relief cannot open a slit at its edge.
+        if i == 0:
+            teal([back(b[0]),back(b[-1]),*map(back,reversed(a))])
+        elif i == count-1:
+            teal([back(a[0]),*map(back,b),back(a[-1])])
+        else:
+            teal([back(a[0]),back(b[0]),back(b[-1]),back(a[-1])])
     for i in (0,count):
         p = column(i)
         for a,b in zip(p,p[1:]):
@@ -128,6 +135,12 @@ def tally(f):
         normal = axes[:,1]
         d = (packed[mask,:3]-source[mask])@normal
         packed[mask,:3] -= d[:,None]*normal
+        # The rear course and the return use different materials.
+        # Give the thin rear fan its exact planar bearing. Relief can
+        # otherwise retract a shared point on just one side of the weld.
+        if material in ('lozenge','cord'):
+            rear = mask & (abs(p[:,1]-.042)<1.e-5)
+            packed[rear,:3] = source[rear]
     f.normal_guides = [*getattr(f,'normal_guides',()),register]
 
 

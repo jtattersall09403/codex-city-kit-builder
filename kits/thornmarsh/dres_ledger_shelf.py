@@ -16,7 +16,7 @@ TOP=2.05
 def surfaces(key):
     w=SIZES[key]
     # No contact in the two supporting piers, the back or the boards' bevel.
-    x=w/2-.20;y0=-.17;y1=.157
+    x=w/2-.218;y0=-.17;y1=.157
     out=[]
     for name,z in HEIGHTS.items():
         out.append(dict(id=name,signature='STAT',supportZ=z,polygons=[[[-x,y0,z],[x,y0,z],[x,y1,z],[-x,y1,z]]],

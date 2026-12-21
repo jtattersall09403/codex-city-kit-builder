@@ -1,0 +1,55 @@
+{
+  "inputs": {
+    "original": "d733ef4938c5853037243b65c6728639c96764357927b3d6311c20e328906106",
+    "candidate": "2930422a94f5e65fd0f100a717d6320008518413b52a293433122e53e2312857",
+    "source": "d6b05ad815b10792e04d48fce072fa5963ae0e96d97fedf0d19e54c664bb2841",
+    "probe": "4493c2b37b83e3431fe5b5cfe268e238903101ae67f03d6146c2113c5b922c38"
+  },
+  "shared": "ValueError: sampling cache needs private ownership and mode 0700",
+  "link": "NotADirectoryError: [Errno 20] Not a directory: '/workspace/compiler/tmpo_ekeknt/link'",
+  "../relative": "ValueError: absolute cache path required",
+  "uncached": {
+    "compiles": 1,
+    "seconds": 52.019609,
+    "selftest": "Profile, ribbon, UV seam, displacement, bevel and smoothing checks passed",
+    "cached": false,
+    "hashes": {
+      "courses": "142d802a061747795a55fce4b67d0e60d3e5867da369e0be56468d7943ecd533",
+      "profiles": "eb0ff5c8f11229ab4040a8f89f3abae90db46372fafedb7184580c909d29f2b4",
+      "ribbons": "c8c12f345937bf0baa41b6aca0fd66fbb9a5929c519dfa6b199236758eee2819",
+      "identify": "58a6154cf6b8fb0c49b12f4ccc03acfab9999164a97dc6d546cf91d7c831c4db",
+      "displace": "16350c9e0b5a6f8dcf0c2e7d673e5a840237e23c11b9486f26e59046a0e024ab",
+      "smooth": "592dcdb13f0618d6ee38100702c29419410eff344680200e86ea4f6df5d1d3ef"
+    },
+    "result": "833bb83ca72971eddb19cc164dcbfbe0eb9230206f108352e4e6c8bf39bca9fb"
+  },
+  "race": [
+    {
+      "compiles": 0,
+      "seconds": 51.458277
+    },
+    {
+      "compiles": 0,
+      "seconds": 51.809902
+    },
+    {
+      "compiles": 1,
+      "seconds": 52.287511
+    },
+    {
+      "compiles": 0,
+      "seconds": 52.071456
+    }
+  ],
+  "hits": [
+    2.523393,
+    1.186966,
+    1.033437,
+    2.070911
+  ],
+  "hitMedian": 1.6289385,
+  "binary": "ee48e2d134768aff45f15b9d11450c3720c03d889fee0c67234d8330f376068e",
+  "repairSeconds": 77.01767,
+  "sourceChangeSeconds": 46.740826,
+  "matchingProcesses": 10
+}
