@@ -1,0 +1,44 @@
+{
+ "triangles": 76257,
+ "placed": 2,
+ "culled": 0,
+ "atlas": "19b2c4894b6c0b6de4d7cf942f2930f3ed58ae830637ec7710bf562fb6a31d62",
+ "mesh": "e05ab1beacbf78d962178631861c27ea512226f80a32ea3296fee0cf5debc2ec",
+ "view": [
+  [
+   -0.43,
+   -0.13,
+   1.52
+  ],
+  [
+   3.21,
+   -1.31,
+   0.87
+  ],
+  18
+ ],
+ "width": 384,
+ "height": 288,
+ "level": 0,
+ "grey": true,
+ "covered": 110592,
+ "reverse": 0,
+ "materials": {},
+ "missing": [],
+ "opaque": true,
+ "ambientSamples": 6,
+ "frustumPaddingMetres": 2.0,
+ "renderer": "172e61f8dd6d77ecc6348486c1251f59e08a3d8d04314eb11ccff30bdeaebba3",
+ "sunDirection": [
+  0.4333500266075134,
+  -0.5993138551712036,
+  0.6730755567550659
+ ],
+ "shell": "HomeThorn_MothBarracks",
+ "roomRevision": "08b7a4ad8eddd80d00596fafafab78bbd5de6c45cb4d08a7812fe02405f6fcaa",
+ "viewName": "Bunks",
+ "cameraSource": "/workspace/freeze/work/Thorn/atlas/rooms/HomeThorn_MothBarracks/atlas/views.json",
+ "viewsSha": "8af544349f365ca655aa7a3f35b828e76138a905dd174a55537fd93cd4094aaf",
+ "jpegSha": "0664e36b618f56fff93c53f5ba7c2102528161b92cbb9a96d7b9da183134f72a",
+ "materialsRoot": "/workspace/baymaps"
+}

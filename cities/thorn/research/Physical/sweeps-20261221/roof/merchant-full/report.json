@@ -1,0 +1,29 @@
+{
+  "input": "69fb6cabcd474f40b7e0d7dd067361ce8b4fd0e7c27671b59d88b30cd69c8fc1",
+  "script": "56cc210fcdcd6fb0111c5cc5e500d009202eae2bf2be07852e5f770ced86defd",
+  "camera": [
+    1000,
+    625,
+    31,
+    [
+      -74.4,
+      -98.55,
+      10.6
+    ],
+    [
+      -0.37,
+      1.0,
+      -0.395
+    ]
+  ],
+  "host": "MerchantHall",
+  "base": 4.0148,
+  "wall": 12.014800000000001,
+  "originalRoof": 16.038800000000005,
+  "originalCap": 16.778800000000004,
+  "fixed": "42759a99571722b1b33adcaeebb6e5285c3e551935ca90dbb7c7f51bc721d5f6",
+  "sha256": {
+    "first": "f078e5f8bcc3f4bd4d3840a6ad085a4934238b3adff6d9731b5554b5bd88fd7a",
+    "second": "639fb00f06e544cf84126041a67874b484651278a9a6d9a98b34b5fb7fec3e39"
+  }
+}

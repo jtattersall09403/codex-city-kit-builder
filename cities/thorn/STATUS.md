@@ -12,6 +12,12 @@ Use the [selected overview](concepts/overview.png) for composition and [merchant
 
 The [replanned district](blocks/district.json) and matching [blueprint](blocks/blueprint.json) use the exact owner-selected composition. The measured allocation covers 16,391.36 m² with 45 blocks, 64 envelopes and 51 named outdoor spaces. The palace now has 462.02 m² of occupied podium, 299.43 m² of gallery and 179.28 m² of upper tier. Two pylons crown the nested terraces; the east shore has a linked stilt frontage. The second [waterfront revision](blocks/eastern.png) locates StoneMarket within 3.42 m of the stilt deck and preserves the existing WaterGate, with an authored balance/porter/rain court and 2 m reserved public approach. The same 48 identities and all protected paths remain. The [repeat fit](blocks/alternatives/shore-wide-fit.json) confirms unchanged physical merchant geometry and reservation. The dry southern approach, field network and detached western hill fort follow the measured terrain. See [plan, massing and remaining discrepancies](blocks/README.md). This is the working allocation; matching physical geometry, room and furnishing proofs remain open.
 
+### 21 December · Expanded roofs and whole inventory
+
+[Illustrated survey](research/Physical/sweeps-20261221/) · [Roof trial](research/Physical/sweeps-20261221/roof/) · [Stock costs](research/Physical/sweeps-20261221/stock/)
+
+Revised 27 roof proxies in parallel, preserving 202,771 other faces. Deck eaves overlap by 320 mm. Reviewed the scope of all 52 legacy rooms and 2,145 placements across the old city and rooms. The paired renderer reproduced four Bay frames exactly. Next compare three cultural stock lines at two widths and sweep furnishing and wall stock together. Legacy surveys confer no credit. L1-01 remains open at 0/22 current acceptances.
+
 ### 21 December · Citywide exterior direction and mounted tally mat
 
 [Citywide visual review](research/Physical/city-identity-20261221/) · [Mounted mat and native readback](research/Physical/dres-section/tally-20261221/) · [Alternate counter](research/Physical/dres-section/tally-20261221/island/)
