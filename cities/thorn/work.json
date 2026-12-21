@@ -541,6 +541,48 @@
       "Review/Physical/L1-04/1394e47f9f984089ec9bada6d9c7cc0fdfe9ada320c6dfc8ff68ca10a927f239-walk.json": "1394e47f9f984089ec9bada6d9c7cc0fdfe9ada320c6dfc8ff68ca10a927f239",
       "Review/Physical/L1-04/26c6f3c0b8f937949eccf0a9ad8975e83cd10646be768e5dbd6ec79cd2a5079a-registration.json": "26c6f3c0b8f937949eccf0a9ad8975e83cd10646be768e5dbd6ec79cd2a5079a"
      }
+    },
+    {
+     "scope": "9b9b0b954ba555a033200a1f08dfc8a27ded29478cb1b9adfa1c37d67b04bb3a",
+     "reviewer": "Codex • 21 December 2026",
+     "result": "Compared with 96877ec. Only the two near hold collision meshes changed. Both visual streams, paired hatch poses, 74 DDS, independent packet access and Queen lock requirement retained. Inspected clay, textured, collision and depth views, occupied returns and each ladder opening. All three vessel shells fit. Two Lanterns lamp coverage agrees on packed and exported geometry. Check tread edges, upper rail, moving lights, activation and cost in game.",
+     "original": "e26053d451539b7cd859b8b4a78f74f2988dd31d164f6490802f87012a409490",
+     "inputs": {
+      "plans/holds.json": "48acddd6d53cf05e80ebf3d493eb3a90672c11980df3812b4878d1b3e311f43b",
+      "src/buckler.py": "466dddcba8d978b144c236d79ad00930b7ce3401b6ec9896dcd3c1cb67ac944b",
+      "src/drying.py": "7edd1114a1fb50bd382f90c5c2a4f1e67574673bf618d8659d2414fcd7353c9c",
+      "src/graincourt.py": "1f376447dbd1bf40e149a0afe90b28711d6ce716a0a42f98fdeca56100d9b89b",
+      "src/grainwall.py": "d0b0a1c0f886a1237e99e58df17d0bde161dd22e390c730bb5ef28cec8a1e258",
+      "src/high_gable.py": "a387b4841da1da89d896ad884f5d9511220093389f95d93f40cfaeb4e579cfd1",
+      "src/hold.py": "4fc2fd742c4621317593e38080c566084af90414d23042cadecf7c6b45531f1e",
+      "src/homestead.py": "ba637f3758c610c98b9b90011101c853afe628ccbb8f85c8fc796c63382f65a6",
+      "src/house.py": "20987521431fd8bbf114aae66870b4df98ea2446c88a11f0afd4d79787816c64",
+      "src/joinery.py": "3d957058114bf4075c4ee1349be7475215b557e6bad23c587765af822e7f7304",
+      "src/moth_house.py": "c21c078b622eeff07ce3a3d500f5c99d3259bfd7ffa63c64f84892946bf6690f",
+      "src/moth_yard.py": "9137d6c9a542f4f0339257300fd79e14d708fc93ec34a8111a4bf4c33753beb5",
+      "src/paving.py": "0495b6c881487504d865b5115fc839a18f1b795a2ab09bdbb80a147a28fcfbef",
+      "src/polish.py": "c57c1dd160590120394a04bd2dc187bf60abd6b1a57215d1ffd0be98e31fb49f",
+      "src/roofing.py": "cafd95d69987fcd1b90ad8fc5f961d8d87ac3d98d4bbc8fd876524558c6f3d31",
+      "src/shopfloor.py": "b66e15ee01d9be0f72230b7d47e779f7c552e27dda430dc8fc31d4c98713da21",
+      "src/streets.py": "ec490d0ac238dc770544b5bb6291349e36013b522fbf4730c0172a8db10c115b",
+      "src/thatching.py": "819666de523cb352bf2ca9fcbb48c64e92cef2ac314e31d3f7a3fdd14da768a0",
+      "src/thorn_lens.py": "b6d61d9a2f96daace1d1f2d79850d2f435b038487a9b7786a593d19f7d3fa85f",
+      "src/thorn_rooms.py": "b6e397dc9f6703fc2d6f4cdc0b1ecf7d16a6ddd8123ec9bb0d211b1f1729b08a",
+      "src/thorn_water.py": "133c530c7093c3bc2848821c70c531543080232b27f7bde4bf044021bd0d6c41"
+     },
+     "evidence": {
+      "Review/Physical/L1-04/4c720c3e1d02aa376e049e98167c94a82474db1e948f1a0706dcdb4d0817f973-README.md": "4c720c3e1d02aa376e049e98167c94a82474db1e948f1a0706dcdb4d0817f973",
+      "Review/Physical/L1-04/315878a06170b0232c8cb610df7ae5e0c74dc124be2dcc6531694d5716f95005-hatch.json": "315878a06170b0232c8cb610df7ae5e0c74dc124be2dcc6531694d5716f95005",
+      "Review/Physical/L1-04/3dadd25e1d78f9136ab20f7819f271e5e610313c0a689bc0d3da6f2c4b4bdac9-hatch.jpg": "3dadd25e1d78f9136ab20f7819f271e5e610313c0a689bc0d3da6f2c4b4bdac9",
+      "Review/Physical/L1-04/823eb1146f6ce78e3c1ebed14b5d3f9e3ff9582692da74a45c8a189a3517005d-rungs.json": "823eb1146f6ce78e3c1ebed14b5d3f9e3ff9582692da74a45c8a189a3517005d",
+      "Review/Physical/L1-04/f6da579d77c53ae355d9e3a4905f9b4a9e4f16922f942e936b51a3b91d7b3329-rungs.png": "f6da579d77c53ae355d9e3a4905f9b4a9e4f16922f942e936b51a3b91d7b3329",
+      "Review/Physical/L1-04/cd9d99a31a5fc89a88f60f14348afc6c5b5db70bd9fd4ff5ce9ae395d13661d2-band.json": "cd9d99a31a5fc89a88f60f14348afc6c5b5db70bd9fd4ff5ce9ae395d13661d2",
+      "Review/Physical/L1-04/a2616beb2243d2a19ab0ca05bc418b63080a24e3e9552e203f8343f472a419eb-lamp.png": "a2616beb2243d2a19ab0ca05bc418b63080a24e3e9552e203f8343f472a419eb",
+      "Review/Physical/L1-04/e35f031c27bc80cb771253211a03b8af1292cb53df0e0af444c148087bd56cb4-lamp.json": "e35f031c27bc80cb771253211a03b8af1292cb53df0e0af444c148087bd56cb4",
+      "Review/Physical/L1-04/f95c604d2f6d5781ce24fa91c9194443ce649da5f402401cc2fc45b5d0b51d42-vesselfit.json": "f95c604d2f6d5781ce24fa91c9194443ce649da5f402401cc2fc45b5d0b51d42",
+      "Review/Physical/L1-04/8ceb2ae9c513d11c901d8d9dc10c25104e1ef56af1544f9342daf0040e6dc837-occupied-nif.json": "8ceb2ae9c513d11c901d8d9dc10c25104e1ef56af1544f9342daf0040e6dc837",
+      "Review/Physical/L1-04/9d1824a5b9a63e3f7895d82cbaf1dd240557d36c7890d33a37214e7a393235de-registration.json": "9d1824a5b9a63e3f7895d82cbaf1dd240557d36c7890d33a37214e7a393235de"
+     }
     }
    ]
   },
@@ -550,7 +592,7 @@
    "title": "Prove five envelope variants and shared indoor stock",
    "area": "Profiles, joints and wear",
    "finding": "Exposed edges and bearing faces need separate treatment.",
-   "next": "Retain the sampled joints. Check lamp rasterisation, inaccessible slivers and switch distances during final verification. Recheck only affected bearings if material or cost work changes them.",
+   "next": "Check moving antialiasing at the lamp, inaccessible slivers and actual switch distances. Recheck only affected bearings after finish and cost work.",
    "accept": "Edges retain their intended profiles, joints seat correctly and every exposed seam has a recorded check.",
    "status": "active",
    "requires": [
@@ -969,6 +1011,44 @@
       "Review/Physical/L1-04/a9a09c74443fca01e7bb8801b9d4b76edb1c740702ad3d1af06b5654e186a258-through.json": "a9a09c74443fca01e7bb8801b9d4b76edb1c740702ad3d1af06b5654e186a258",
       "Review/Physical/L1-04/1394e47f9f984089ec9bada6d9c7cc0fdfe9ada320c6dfc8ff68ca10a927f239-walk.json": "1394e47f9f984089ec9bada6d9c7cc0fdfe9ada320c6dfc8ff68ca10a927f239",
       "Review/Physical/L1-04/26c6f3c0b8f937949eccf0a9ad8975e83cd10646be768e5dbd6ec79cd2a5079a-registration.json": "26c6f3c0b8f937949eccf0a9ad8975e83cd10646be768e5dbd6ec79cd2a5079a"
+     }
+    },
+    {
+     "scope": "5aea971b11138732ac48b995b664bf6acdce1ac52e5c4f9f3a00491a46e5223a",
+     "reviewer": "Codex • 21 December 2026",
+     "result": "Compared with 96877ec. Only the two near hold collision meshes changed. Both visual streams, paired hatch poses, 74 DDS, independent packet access and Queen lock requirement retained. Inspected clay, textured, collision and depth views, occupied returns and each ladder opening. All three vessel shells fit. Two Lanterns lamp coverage agrees on packed and exported geometry. Check tread edges, upper rail, moving lights, activation and cost in game.",
+     "original": "a6b44f2fe5d68767ffa2ee7cb7f4a481afd4caaf05d91aa9196d41c756ef538f",
+     "inputs": {
+      "plans/holds.json": "48acddd6d53cf05e80ebf3d493eb3a90672c11980df3812b4878d1b3e311f43b",
+      "src/buckler.py": "466dddcba8d978b144c236d79ad00930b7ce3401b6ec9896dcd3c1cb67ac944b",
+      "src/grainwall.py": "d0b0a1c0f886a1237e99e58df17d0bde161dd22e390c730bb5ef28cec8a1e258",
+      "src/hold.py": "4fc2fd742c4621317593e38080c566084af90414d23042cadecf7c6b45531f1e",
+      "src/homestead.py": "ba637f3758c610c98b9b90011101c853afe628ccbb8f85c8fc796c63382f65a6",
+      "src/house.py": "20987521431fd8bbf114aae66870b4df98ea2446c88a11f0afd4d79787816c64",
+      "src/joinery.py": "3d957058114bf4075c4ee1349be7475215b557e6bad23c587765af822e7f7304",
+      "src/moth_house.py": "c21c078b622eeff07ce3a3d500f5c99d3259bfd7ffa63c64f84892946bf6690f",
+      "src/moth_yard.py": "9137d6c9a542f4f0339257300fd79e14d708fc93ec34a8111a4bf4c33753beb5",
+      "src/paving.py": "0495b6c881487504d865b5115fc839a18f1b795a2ab09bdbb80a147a28fcfbef",
+      "src/polish.py": "c57c1dd160590120394a04bd2dc187bf60abd6b1a57215d1ffd0be98e31fb49f",
+      "src/roofing.py": "cafd95d69987fcd1b90ad8fc5f961d8d87ac3d98d4bbc8fd876524558c6f3d31",
+      "src/shopfloor.py": "b66e15ee01d9be0f72230b7d47e779f7c552e27dda430dc8fc31d4c98713da21",
+      "src/streets.py": "ec490d0ac238dc770544b5bb6291349e36013b522fbf4730c0172a8db10c115b",
+      "src/thatching.py": "819666de523cb352bf2ca9fcbb48c64e92cef2ac314e31d3f7a3fdd14da768a0",
+      "src/thorn_rooms.py": "b6e397dc9f6703fc2d6f4cdc0b1ecf7d16a6ddd8123ec9bb0d211b1f1729b08a",
+      "src/thorn_water.py": "133c530c7093c3bc2848821c70c531543080232b27f7bde4bf044021bd0d6c41"
+     },
+     "evidence": {
+      "Review/Physical/L1-04/4c720c3e1d02aa376e049e98167c94a82474db1e948f1a0706dcdb4d0817f973-README.md": "4c720c3e1d02aa376e049e98167c94a82474db1e948f1a0706dcdb4d0817f973",
+      "Review/Physical/L1-04/315878a06170b0232c8cb610df7ae5e0c74dc124be2dcc6531694d5716f95005-hatch.json": "315878a06170b0232c8cb610df7ae5e0c74dc124be2dcc6531694d5716f95005",
+      "Review/Physical/L1-04/3dadd25e1d78f9136ab20f7819f271e5e610313c0a689bc0d3da6f2c4b4bdac9-hatch.jpg": "3dadd25e1d78f9136ab20f7819f271e5e610313c0a689bc0d3da6f2c4b4bdac9",
+      "Review/Physical/L1-04/823eb1146f6ce78e3c1ebed14b5d3f9e3ff9582692da74a45c8a189a3517005d-rungs.json": "823eb1146f6ce78e3c1ebed14b5d3f9e3ff9582692da74a45c8a189a3517005d",
+      "Review/Physical/L1-04/f6da579d77c53ae355d9e3a4905f9b4a9e4f16922f942e936b51a3b91d7b3329-rungs.png": "f6da579d77c53ae355d9e3a4905f9b4a9e4f16922f942e936b51a3b91d7b3329",
+      "Review/Physical/L1-04/cd9d99a31a5fc89a88f60f14348afc6c5b5db70bd9fd4ff5ce9ae395d13661d2-band.json": "cd9d99a31a5fc89a88f60f14348afc6c5b5db70bd9fd4ff5ce9ae395d13661d2",
+      "Review/Physical/L1-04/a2616beb2243d2a19ab0ca05bc418b63080a24e3e9552e203f8343f472a419eb-lamp.png": "a2616beb2243d2a19ab0ca05bc418b63080a24e3e9552e203f8343f472a419eb",
+      "Review/Physical/L1-04/e35f031c27bc80cb771253211a03b8af1292cb53df0e0af444c148087bd56cb4-lamp.json": "e35f031c27bc80cb771253211a03b8af1292cb53df0e0af444c148087bd56cb4",
+      "Review/Physical/L1-04/f95c604d2f6d5781ce24fa91c9194443ce649da5f402401cc2fc45b5d0b51d42-vesselfit.json": "f95c604d2f6d5781ce24fa91c9194443ce649da5f402401cc2fc45b5d0b51d42",
+      "Review/Physical/L1-04/8ceb2ae9c513d11c901d8d9dc10c25104e1ef56af1544f9342daf0040e6dc837-occupied-nif.json": "8ceb2ae9c513d11c901d8d9dc10c25104e1ef56af1544f9342daf0040e6dc837",
+      "Review/Physical/L1-04/9d1824a5b9a63e3f7895d82cbaf1dd240557d36c7890d33a37214e7a393235de-registration.json": "9d1824a5b9a63e3f7895d82cbaf1dd240557d36c7890d33a37214e7a393235de"
      }
     }
    ]
@@ -1526,6 +1606,62 @@
       "Review/Physical/L1-04/c233e0c197d8f8587a747ad75acdc315858f52a8c65f55fa1c64dafca341fa25-visibility.json": "c233e0c197d8f8587a747ad75acdc315858f52a8c65f55fa1c64dafca341fa25",
       "Review/Physical/L1-04/1394e47f9f984089ec9bada6d9c7cc0fdfe9ada320c6dfc8ff68ca10a927f239-walk.json": "1394e47f9f984089ec9bada6d9c7cc0fdfe9ada320c6dfc8ff68ca10a927f239"
      }
+    },
+    {
+     "scope": "64c44f4cfbba511c9f7d097b7e9b6076218fb243a206b9cb0df534a67aad3e89",
+     "reviewer": "Codex • 21 December 2026",
+     "result": "Compared with 96877ec. Only the two near hold collision meshes changed. Both visual streams, paired hatch poses, 74 DDS, independent packet access and Queen lock requirement retained. Inspected clay, textured, collision and depth views, occupied returns and each ladder opening. All three vessel shells fit. Two Lanterns lamp coverage agrees on packed and exported geometry. Check tread edges, upper rail, moving lights, activation and cost in game.",
+     "original": "8ac53cab3475214bea19fb47b1eaf4369ced48b9d813aa7f1cbdcb4ac7445f90",
+     "inputs": {
+      "plans/holds.json": "48acddd6d53cf05e80ebf3d493eb3a90672c11980df3812b4878d1b3e311f43b",
+      "src/buckler.py": "466dddcba8d978b144c236d79ad00930b7ce3401b6ec9896dcd3c1cb67ac944b",
+      "src/finish_details.py": "46d0222e0a462d5d8530f58cc3eb24921caf1c6aaa06b7001411460e794b0f7a",
+      "src/grainwall.py": "d0b0a1c0f886a1237e99e58df17d0bde161dd22e390c730bb5ef28cec8a1e258",
+      "src/hold.py": "4fc2fd742c4621317593e38080c566084af90414d23042cadecf7c6b45531f1e",
+      "src/homestead.py": "ba637f3758c610c98b9b90011101c853afe628ccbb8f85c8fc796c63382f65a6",
+      "src/house.py": "20987521431fd8bbf114aae66870b4df98ea2446c88a11f0afd4d79787816c64",
+      "src/joinery.py": "3d957058114bf4075c4ee1349be7475215b557e6bad23c587765af822e7f7304",
+      "src/moth_house.py": "c21c078b622eeff07ce3a3d500f5c99d3259bfd7ffa63c64f84892946bf6690f",
+      "src/moth_yard.py": "9137d6c9a542f4f0339257300fd79e14d708fc93ec34a8111a4bf4c33753beb5",
+      "src/paving.py": "0495b6c881487504d865b5115fc839a18f1b795a2ab09bdbb80a147a28fcfbef",
+      "src/polish.py": "c57c1dd160590120394a04bd2dc187bf60abd6b1a57215d1ffd0be98e31fb49f",
+      "src/roofing.py": "cafd95d69987fcd1b90ad8fc5f961d8d87ac3d98d4bbc8fd876524558c6f3d31",
+      "src/shopfloor.py": "b66e15ee01d9be0f72230b7d47e779f7c552e27dda430dc8fc31d4c98713da21",
+      "src/streets.py": "ec490d0ac238dc770544b5bb6291349e36013b522fbf4730c0172a8db10c115b",
+      "src/thatching.py": "819666de523cb352bf2ca9fcbb48c64e92cef2ac314e31d3f7a3fdd14da768a0",
+      "src/thorn_rooms.py": "b6e397dc9f6703fc2d6f4cdc0b1ecf7d16a6ddd8123ec9bb0d211b1f1729b08a",
+      "src/thorn_water.py": "133c530c7093c3bc2848821c70c531543080232b27f7bde4bf044021bd0d6c41"
+     },
+     "evidence": {
+      "Review/Physical/L1-04/4c720c3e1d02aa376e049e98167c94a82474db1e948f1a0706dcdb4d0817f973-README.md": "4c720c3e1d02aa376e049e98167c94a82474db1e948f1a0706dcdb4d0817f973",
+      "Review/Physical/L1-04/cd9d99a31a5fc89a88f60f14348afc6c5b5db70bd9fd4ff5ce9ae395d13661d2-band.json": "cd9d99a31a5fc89a88f60f14348afc6c5b5db70bd9fd4ff5ce9ae395d13661d2",
+      "Review/Physical/L1-04/ae3f0876d320324eceaf7f0c89d4d66bd26444d77ef750a7b88eaf16dfbd4559-entrances.json": "ae3f0876d320324eceaf7f0c89d4d66bd26444d77ef750a7b88eaf16dfbd4559",
+      "Review/Physical/L1-04/f30e8be578dcb262521b9b7b52fbeff4d3105c5e989e71f7985469c6fdf980a7-envelope.json": "f30e8be578dcb262521b9b7b52fbeff4d3105c5e989e71f7985469c6fdf980a7",
+      "Review/Physical/L1-04/a356a5aa385c945e6846d07f109bf878f5183739e5b9519b986c2de739be065e-first-hatch.jpg": "a356a5aa385c945e6846d07f109bf878f5183739e5b9519b986c2de739be065e",
+      "Review/Physical/L1-04/c1833751915d77e39817a6bb92e39420bee4294adf459eae906c28385c019491-first-hatch.json": "c1833751915d77e39817a6bb92e39420bee4294adf459eae906c28385c019491",
+      "Review/Physical/L1-04/a6b8eb9ca91f0eef71e44d7266a1d4de89e134dfd58f597444c9cc98aa235e6e-first.patch": "a6b8eb9ca91f0eef71e44d7266a1d4de89e134dfd58f597444c9cc98aa235e6e",
+      "Review/Physical/L1-04/3dadd25e1d78f9136ab20f7819f271e5e610313c0a689bc0d3da6f2c4b4bdac9-hatch.jpg": "3dadd25e1d78f9136ab20f7819f271e5e610313c0a689bc0d3da6f2c4b4bdac9",
+      "Review/Physical/L1-04/315878a06170b0232c8cb610df7ae5e0c74dc124be2dcc6531694d5716f95005-hatch.json": "315878a06170b0232c8cb610df7ae5e0c74dc124be2dcc6531694d5716f95005",
+      "Review/Physical/L1-04/9f1530c91d26d9649f901a4d080228326150d5f07f740f01568223197be3e664-holds.jpg": "9f1530c91d26d9649f901a4d080228326150d5f07f740f01568223197be3e664",
+      "Review/Physical/L1-04/9fcfa5d6a7abf33ec17a9a5429899ff505bc8ded2cc8ee54da80e51ca80a48ef-holds.json": "9fcfa5d6a7abf33ec17a9a5429899ff505bc8ded2cc8ee54da80e51ca80a48ef",
+      "Review/Physical/L1-04/469344069ae0bcb5de85debb4e90b2ecd381507953c06d226d1f4e57272da56d-inventory.json": "469344069ae0bcb5de85debb4e90b2ecd381507953c06d226d1f4e57272da56d",
+      "Review/Physical/L1-04/e35f031c27bc80cb771253211a03b8af1292cb53df0e0af444c148087bd56cb4-lamp.json": "e35f031c27bc80cb771253211a03b8af1292cb53df0e0af444c148087bd56cb4",
+      "Review/Physical/L1-04/a2616beb2243d2a19ab0ca05bc418b63080a24e3e9552e203f8343f472a419eb-lamp.png": "a2616beb2243d2a19ab0ca05bc418b63080a24e3e9552e203f8343f472a419eb",
+      "Review/Physical/L1-04/78d5fb9e7f2c81448a2907d94e13fd0b12067ec034173d004c0e60d82c00b8db-locks.json": "78d5fb9e7f2c81448a2907d94e13fd0b12067ec034173d004c0e60d82c00b8db",
+      "Review/Physical/L1-04/725bedc561e3b21f405da3e920a977a54e8f6fe260e684d0d8858c92d00ba696-meshes.json": "725bedc561e3b21f405da3e920a977a54e8f6fe260e684d0d8858c92d00ba696",
+      "Review/Physical/L1-04/8ceb2ae9c513d11c901d8d9dc10c25104e1ef56af1544f9342daf0040e6dc837-occupied-nif.json": "8ceb2ae9c513d11c901d8d9dc10c25104e1ef56af1544f9342daf0040e6dc837",
+      "Review/Physical/L1-04/3740e72c0dff214da5f1413f846f6da0491d87e32ff2a758361c9bf293a6e8d9-occupied.json": "3740e72c0dff214da5f1413f846f6da0491d87e32ff2a758361c9bf293a6e8d9",
+      "Review/Physical/L1-04/2544f0dd34d946bc17b375fc8e165d59bc5b1aa56614dd06671575d39fc549cd-outside.json": "2544f0dd34d946bc17b375fc8e165d59bc5b1aa56614dd06671575d39fc549cd",
+      "Review/Physical/L1-04/9d1824a5b9a63e3f7895d82cbaf1dd240557d36c7890d33a37214e7a393235de-registration.json": "9d1824a5b9a63e3f7895d82cbaf1dd240557d36c7890d33a37214e7a393235de",
+      "Review/Physical/L1-04/823eb1146f6ce78e3c1ebed14b5d3f9e3ff9582692da74a45c8a189a3517005d-rungs.json": "823eb1146f6ce78e3c1ebed14b5d3f9e3ff9582692da74a45c8a189a3517005d",
+      "Review/Physical/L1-04/f6da579d77c53ae355d9e3a4905f9b4a9e4f16922f942e936b51a3b91d7b3329-rungs.png": "f6da579d77c53ae355d9e3a4905f9b4a9e4f16922f942e936b51a3b91d7b3329",
+      "Review/Physical/L1-04/948b92d2aab2062eba04cbaf609b79b1e80f2f14f7bea2b9760bb7cd7dcfebbd-stock-count.json": "948b92d2aab2062eba04cbaf609b79b1e80f2f14f7bea2b9760bb7cd7dcfebbd",
+      "Review/Physical/L1-04/8177e3e0d157aac1e16fe422fc2812fa26926088b8e79b7c72bf100245b9157c-thorn-walks.json": "8177e3e0d157aac1e16fe422fc2812fa26926088b8e79b7c72bf100245b9157c",
+      "Review/Physical/L1-04/a9a09c74443fca01e7bb8801b9d4b76edb1c740702ad3d1af06b5654e186a258-through.json": "a9a09c74443fca01e7bb8801b9d4b76edb1c740702ad3d1af06b5654e186a258",
+      "Review/Physical/L1-04/f95c604d2f6d5781ce24fa91c9194443ce649da5f402401cc2fc45b5d0b51d42-vesselfit.json": "f95c604d2f6d5781ce24fa91c9194443ce649da5f402401cc2fc45b5d0b51d42",
+      "Review/Physical/L1-04/27c5268f134ec700ece1f991d20f4a8fa4e6fd47854cdf19a32fb1e653e6b5fc-visibility.json": "27c5268f134ec700ece1f991d20f4a8fa4e6fd47854cdf19a32fb1e653e6b5fc",
+      "Review/Physical/L1-04/d304d02ab06ff37f207250d9ba5d61b53fc30d1513e11dbbed7a8ad7f26de7be-walk.json": "d304d02ab06ff37f207250d9ba5d61b53fc30d1513e11dbbed7a8ad7f26de7be"
+     }
     }
    ]
   },
@@ -1535,7 +1671,7 @@
    "title": "Verify the game stock",
    "area": "Export and collision",
    "finding": "The target format and cost limits need measured trials.",
-   "next": "Check lamp rasterisation, counter relief, Packet ladder and the cabin side grille. Check the Imperial arch, door activation, guard cost, Forge, Nine, deck and fort switches in motion. Keep both approaches and the east coping end open. See research/Physical/L1-04/doors/README.md. Repeat affected checks after contact and closure and qualify in game.",
+   "next": "Review the quartermaster counter and packet upper rail, cabin side grille and Imperial arch. Check the ladder edge maxima, hatch activation, moving lamp, guards, Forge, Nine, deck and fort switches in game. Keep both approaches and the eastern coping end open. See research/Physical/L1-04/ladders/README.md. Repeat affected checks after contact and closure.",
    "accept": "Matched master and game views retain the character of each variant. Recorded shape, triangle and collision costs meet the agreed limits.",
    "status": "active",
    "requires": [
@@ -1554,24 +1690,21 @@
     "21 December 2026. Eight Imperial hips across Thorn and Thornmoth save 78,367 near triangles at a cost of 17,100 distant. Closed cut pans and restored rafter ends. Replaced the solid cap trial with a hollow starter. Six installed switches improve overlap and p95 depth. Four isolated back-face errors over 1 mm fall to zero. Double-width installed trace retains one 4 mm edge ambiguity. Closest large corner master-to-near p95 rises to 32 mm. All 52 room readbacks pass. Runtime and contact checks remain open.",
     "21 December 2026. Twelve grain bridge beds retain 80 cambered stones and nine bars per drain at distance. Backed open joints and consolidated kerb collision after the first trial increased large discrepancies. Six installed views improve near to far p95 depth. The 1,175,391 tread probes improve from 23.524 to 6.963 mm at p95. Four decoded cut orders have zero deep or missing kerb samples inside the shoulders. Full boundary scan retains the east terminal discrepancy. Adds 1,656 near and 11,184 distant triangles. All 52 room exports match. Frame costs, game switches and end closure remain open.",
     "21 December 2026. Tenoned both practice shields at Thornmoth, restored four pins on the distant arms board and revised collision after two edge misses. Across six installed views p95 depth differences fall. Measured p95 radial change on both iron rims falls to 2.5 mm. Both cuts have zero frontal metal misses on the decoded grid. Collision may stand up to 99 mm proud. Saves 1,946 near triangles, adds 1,560 distant and 312 collision. All room exports match. Upper lattice, leaf rings, strike tests and runtime cost remain open.",
-    "21 December 2026. Restored distant boards, rings and pin heads to all fifty paired entrances. Seated all ten fanlight bars at eight Imperial entries. Leaf depth p95 on the frontal grid falls from 35.36 to 0.346 mm. The decoded comparison isolates 53 changed files in 682 paths. Adds 41,904 distant triangles, unchanged near count. Both decoded room streams pass. Retain the angular arch, glass edge cases, cabin side grille and interaction at the closed proxy for review."
+    "21 December 2026. Restored distant boards, rings and pin heads to all fifty paired entrances. Seated all ten fanlight bars at eight Imperial entries. Leaf depth p95 on the frontal grid falls from 35.36 to 0.346 mm. The decoded comparison isolates 53 changed files in 682 paths. Adds 41,904 distant triangles, unchanged near count. Both decoded room streams pass. Retain the angular arch, glass edge cases, cabin side grille and interaction at the closed proxy for review.",
+    "21 December 2026. Fitted both load ladders and their handholds and hatch framing. All 240,000 inset gap rays clear, all 139,200 inset tread rays blocked. Packet side peak still 1,035 mm at a tread edge. Two of 682 NIF paths changed, adding 216 collision triangles apiece. All 23 occupied hold stations pass. Two Lanterns masks match on 2,226 near and 2,054 distant lamp pixels. Actual activation, motion and cost remain open."
    ],
    "links": [
     {
-     "label": "Installed doors",
-     "href": "L104b1b6a3cf0dee.jpg"
+     "label": "Cargo ladders",
+     "href": "L1043dadd25e1d78.jpg"
     },
     {
-     "label": "Grey views",
-     "href": "L104fb1c245487aa.jpg"
+     "label": "First fit",
+     "href": "L104a356a5aa385c.jpg"
     },
     {
-     "label": "Interior returns",
-     "href": "L1041d0ca4a87cf2.jpg"
-    },
-    {
-     "label": "Master and cuts",
-     "href": "L10407b188150108.jpg"
+     "label": "Wider holds",
+     "href": "L1049f1530c91d26.jpg"
     }
    ]
   },

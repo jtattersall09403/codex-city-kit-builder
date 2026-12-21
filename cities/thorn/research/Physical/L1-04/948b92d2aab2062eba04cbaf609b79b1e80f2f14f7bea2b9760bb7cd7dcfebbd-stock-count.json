@@ -1,0 +1,3185 @@
+{
+ "scope": "Exact packed assets in this plan. Draw order and local frame fixed. No redesign, material substitution, mesh merging, scale or approximate fitting.",
+ "includesSurveyLand": true,
+ "roomAtlases": 52,
+ "exteriorKeysByType": {
+  "house and warehouse": 26,
+  "other exterior": 45,
+  "fort facing": 7,
+  "fort shell and yard": 22,
+  "mooring cut": 5,
+  "curtain cut": 13,
+  "paving cut": 42,
+  "bank batch": 72,
+  "woodland": 5,
+  "survey": 1
+ },
+ "exteriorMinimum": 238,
+ "additionalInteriorMinimum": 52,
+ "totalMinimum": 290,
+ "rawDefinitions": 342,
+ "placements": 2145,
+ "singletonClasses": 220,
+ "witnesses": {
+  "00ce98c4930226267a9899c6c17474b7bbe83dd850c460195873a704d65669d5": {
+   "placementsLostIfRemoved": 57,
+   "members": [
+    [
+     "outside",
+     "MarshCrown0",
+     57
+    ]
+   ]
+  },
+  "00f52baf0b0b01e712e240089011d350c18b8e28ee0f9c33b6a30f20fb92763f": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "TmHip53",
+     1
+    ]
+   ]
+  },
+  "01859ad5a7817b6cd01755d33995c62a16380b4d65d37f485bf72354efb600e4": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW4S8",
+     1
+    ]
+   ]
+  },
+  "01a45ff19d917deed3379ccc5d1460351330957ab3a58916335aa22f5a157bb1": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "GrainCut5922",
+     1
+    ]
+   ]
+  },
+  "02f3767253c4d06065818dbbc949fe3ecc546fb905267f3d31c3f4b8d1e877b3": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2528",
+     1
+    ]
+   ]
+  },
+  "049b3b1311ffd405773ecf629ac00f23d9d98dc5ab6d1f844dbe864306dcf45b": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal28",
+     "HomeThorn_Canal28",
+     1
+    ]
+   ]
+  },
+  "064e4c66f87aff4f8f7dffce9765acd12febea878ee9c6a176c73724ac25c77b": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "QueenCabin",
+     "QueenCabin",
+     1
+    ]
+   ]
+  },
+  "07aa0eae39062156eaf647deba2d05fc8b1b203d0052974b308e2ea3f2e11603": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank3125",
+     1
+    ]
+   ]
+  },
+  "07d37f1f5dea217fb868d6be855c4a870a94033b8ba8a6b49e6647593e81bc45": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank3127",
+     1
+    ]
+   ]
+  },
+  "07e0f306d3164cb0a60f0f5553971737967e8b1cdab96420c125facdfb715f6c": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal11",
+     "HomeThorn_Canal11",
+     1
+    ]
+   ]
+  },
+  "07fd494153354305ab0df37113e2804c3ad00651df7492dea499d855f435b239": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW4S11",
+     1
+    ]
+   ]
+  },
+  "0971af967a459bbd187e0302d352dc31ddf2079d90f4e4f5c6481973e36e86fd": {
+   "placementsLostIfRemoved": 345,
+   "members": [
+    [
+     "outside",
+     "TmReedLight",
+     345
+    ]
+   ]
+  },
+  "09c2e7f56da3a3255de3286406cd7a0526d9dd22d59274d3d7b51582c335d4c1": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal16",
+     "HomeThorn_Canal16",
+     1
+    ]
+   ]
+  },
+  "0a1bd7563a3e3200819a0012c33057bd7d8bb4e67a6d2d10fe90514dacd0cfb0": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "Painter_5016_793_50",
+     1
+    ]
+   ]
+  },
+  "0a6b5574b087bde9b49d2c516e14b5bcd5521d3c7ce9743564d023a518f721df": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2429",
+     1
+    ]
+   ]
+  },
+  "0a71e2189baebe1726ec2e9da6a3336ef580ba86b64da9d4c5b5abd7010cdf75": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Riana",
+     "HomeThorn_Riana",
+     1
+    ]
+   ]
+  },
+  "0ad3a81ac3f78c793cd35ce98f879c8ca49d2e4a99cb31d2e847f94f340c0bdd": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal13",
+     "HomeThorn_Canal13",
+     1
+    ]
+   ]
+  },
+  "0b2a786b28b91c51c555ffd546b218ac14ec68b380dec173ddddd02cf06b8a78": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal24",
+     "HomeThorn_Canal24",
+     1
+    ]
+   ]
+  },
+  "0b46e89267fedaaccf468bcc6050f342f5d041b896c12662c6268940024c52cc": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2629",
+     1
+    ]
+   ]
+  },
+  "0cfcc47338c16e3f803c28a187be1a1c393392fbb0503a2d53649330e5853b8d": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal09",
+     "HomeThorn_Canal09",
+     1
+    ]
+   ]
+  },
+  "0d0b6d97d04646416972a88033157ab292fad4d45b25144d4340725f10577188": {
+   "placementsLostIfRemoved": 10,
+   "members": [
+    [
+     "outside",
+     "TmFold2Stop",
+     10
+    ]
+   ]
+  },
+  "0d9e810b6862553e9c036a7aaee84afbe185a3d1614b6266dcd6c50aabb47e74": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2527",
+     1
+    ]
+   ]
+  },
+  "0da39497798fc87d820ad4349f38e277891ef52911da1fee16dfd69a3150f5e0": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2530",
+     1
+    ]
+   ]
+  },
+  "0dc481d7c66d63a7b564b22aaa854929e299d64c13f5446a62b1d7950a12def0": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2628",
+     1
+    ]
+   ]
+  },
+  "0df339dd0d9101d80747fea0d8e26d645079c054bceb6803d2153faf690de1a6": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW5S11",
+     1
+    ]
+   ]
+  },
+  "0ef3a4efeb22294b14a7e959c9dbcff12c7f0e0f830c778ed214f2b0507a8b05": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank3326",
+     1
+    ]
+   ]
+  },
+  "0f515b38be886101414ad7f6de87bb0db6d91364263b5673062e1a477646a2e5": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank3033",
+     1
+    ]
+   ]
+  },
+  "0f7ac3003d777bda33d8ff52f97b377c1b4657a936276dd3b05b87abddc0221a": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW3S3",
+     1
+    ]
+   ]
+  },
+  "10e569413c9758d6b0a290278541e6ff2ac458d2f3df07cc90963c847493f4a6": {
+   "placementsLostIfRemoved": 73,
+   "members": [
+    [
+     "outside",
+     "MarshCrown2",
+     73
+    ]
+   ]
+  },
+  "11d8ce39e90a605bc2145368099a732af4851f6c3d6e8314e598173b074be420": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2626",
+     1
+    ]
+   ]
+  },
+  "11e9afb53f15fc6c3bad4b1db39be8bf92c9356ccb9acd6484662144e3f906bb": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank3330",
+     1
+    ]
+   ]
+  },
+  "1452c033bd8912ab47933412e1e406b9ae99dbff4c94a975d4044db637902bb9": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "TmSanctuaryGable",
+     1
+    ]
+   ]
+  },
+  "19c03c429a9268350dc94967825a0d9ad9b64564ce8ee231ac3101987967df53": {
+   "placementsLostIfRemoved": 2,
+   "members": [
+    [
+     "outside",
+     "Painter_2732_347_44",
+     2
+    ]
+   ]
+  },
+  "1a8c9c50af749eb7c4089e4eb67f5fecf8c6cf48f7b83aed6347370470ca5204": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Ulvarys",
+     "HomeThorn_Ulvarys",
+     1
+    ]
+   ]
+  },
+  "1c5a9ef87a7c58c8dbb915b398f48b3b7748921388583d05ea335bb179811778": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_HideStore",
+     "HomeThorn_HideStore",
+     1
+    ]
+   ]
+  },
+  "1e76373141084c0b1557912d48ad9b642d82504eb05771021bad1cfb2b5a9ef4": {
+   "placementsLostIfRemoved": 16,
+   "members": [
+    [
+     "outside",
+     "MothRear",
+     16
+    ]
+   ]
+  },
+  "1eaf60992b6f065395ea64eeeb8367d02cc0921db0d3999c17e6edb66bf6c193": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "GrainCut5450",
+     1
+    ]
+   ]
+  },
+  "1f1efabc49039d47a11fb01c6137584a656350536c73025fb342614677bd6d77": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2431",
+     1
+    ]
+   ]
+  },
+  "1f856f170316f3450853fc3f63bfa119103fa5093b2b32cb5a9587b9e2a7e74c": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "WatchApron",
+     1
+    ]
+   ]
+  },
+  "1f882ce49a5a36e462bf912df172488ee79c773bc395645ba66b2c328dd588a0": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2732",
+     1
+    ]
+   ]
+  },
+  "22b5091ee3425093834711a7a04c445c268c129939f316f67f5080d3e9c0dcd6": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "MothLedger",
+     1
+    ]
+   ]
+  },
+  "23f7cf2ccdfd166fc1c723ecc35d2424aca63819a9c5d5dda75e26bf52fe7f1d": {
+   "placementsLostIfRemoved": 19,
+   "members": [
+    [
+     "outside",
+     "TmGaolBars",
+     19
+    ]
+   ]
+  },
+  "240ff530ca71e52fc11e9b13dafbbcd9d0c5768ad866529c0a8ba06c4068654e": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW1S3",
+     1
+    ]
+   ]
+  },
+  "2421fc86a3f7cc10412e14dd1660b8dca73108c254970b88e81f3258586fb584": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2825",
+     1
+    ]
+   ]
+  },
+  "2489e6e7ebbf00da2499d3df7316f30a280297c6dc97b90051fb170b323e2cfc": {
+   "placementsLostIfRemoved": 58,
+   "members": [
+    [
+     "outside",
+     "TmSheaf2Stop",
+     58
+    ]
+   ]
+  },
+  "25275be6c5c98fecda4c4f0b9b94eb38dd7b5718a3ea3be0be359fe7e8b036ba": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "MothStone",
+     1
+    ]
+   ]
+  },
+  "252a52e48d2587a55faac52308daf33e23437f9c2bb3375d4d166c84e9f997a3": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "GrainCut2797",
+     1
+    ]
+   ]
+  },
+  "2610c7d4a6492b80c889599fd29c04d0529fefb85fb5f531a436482fd470b909": {
+   "placementsLostIfRemoved": 2,
+   "members": [
+    [
+     "outside",
+     "Belvedere",
+     2
+    ]
+   ]
+  },
+  "27319888eaba9708a06a222d0d9846c4c024aa9cc2fd12f732e8a480929a29f6": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "TmPetitionGable",
+     1
+    ]
+   ]
+  },
+  "2af3ca9c467e403008ff9603cbc210c6457408cc68bf396abea3219c5e47d05a": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "GrainCut6320",
+     1
+    ]
+   ]
+  },
+  "2b476e1b530175b381d1ce84a8a7f929711e0f63caed2e40da41d716c7fc6eaf": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW3S7",
+     1
+    ]
+   ]
+  },
+  "2c4e2967e891502d97c6d938f2d089c7648bd4e0e79fb7b3ae50ac8ac00052aa": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Nine",
+     "HomeThorn_Nine",
+     1
+    ]
+   ]
+  },
+  "2dcb752d36faae1b6194b5c70426f95fcc1525709ccd39cc12df54c342dda729": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2833",
+     1
+    ]
+   ]
+  },
+  "2e692313dd335c514f0ff44773ad9b3e7863744e2bc0df22bca211bec518c381": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank3132",
+     1
+    ]
+   ]
+  },
+  "2f39dfe6b40a491cb1d3158a5b30f1bc2c33b4660f13323f01aecb88fbe908fb": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_ConclaveOne",
+     "HomeThorn_ConclaveOne",
+     1
+    ]
+   ]
+  },
+  "315fc501bf70556daf230f9a0a9106a600c8d8737da1d79a1b4fd7df052bfd2c": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "GrainCut5920",
+     1
+    ]
+   ]
+  },
+  "31abbf91e1bac9ac109df1c220ab7bdcf470373e5663083cb4d2eb75351cb3fc": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "MothEast",
+     1
+    ]
+   ]
+  },
+  "31abfb0342c04bd7d63cd514fb7b5b1526cc8b4e06e892dd98858c22ba3743f8": {
+   "placementsLostIfRemoved": 2,
+   "members": [
+    [
+     "outside",
+     "MothPell",
+     2
+    ]
+   ]
+  },
+  "31dd0904d2347879a820f680cc6ce28594009b34cce6343ec3f2a62befca9e42": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW6S3",
+     1
+    ]
+   ]
+  },
+  "330de62dc68350eebf6fe3fb9818f27997e77928adf9b4934fbc7b8afb88ee99": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal15",
+     "HomeThorn_Canal15",
+     1
+    ]
+   ]
+  },
+  "33839a92f3d186ca75de2913ae533c0ea2d7f2507a674d653739326638a54463": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal12",
+     "HomeThorn_Canal12",
+     1
+    ]
+   ]
+  },
+  "33dda072d39e400ad53370612fac08daaf0f2cda1044a9ccc62b98b69e31c487": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW1S4",
+     1
+    ]
+   ]
+  },
+  "346b0f9dc01771e3ae9a8032d59eedc0d41a07bc4851137845e157ff9638bc9f": {
+   "placementsLostIfRemoved": 8,
+   "members": [
+    [
+     "outside",
+     "TmImperialEntry",
+     8
+    ]
+   ]
+  },
+  "34bc8d16874dac7f4153b686b203effe7733c264aa94789c8bd18defaeb615d8": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal23",
+     "HomeThorn_Canal23",
+     1
+    ]
+   ]
+  },
+  "35c7c1860c0d02eab5c1f95eb7a90fdfe6e4d54a86587d58aadfcc2b2a98fd47": {
+   "placementsLostIfRemoved": 16,
+   "members": [
+    [
+     "outside",
+     "MothFront",
+     16
+    ]
+   ]
+  },
+  "35c8dde3c7cb2374bfec9c9edc695ff0241dd1da078f49e4978a99378de3d6bc": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "MothTollShade",
+     1
+    ]
+   ]
+  },
+  "36f6ded9634ea30956e1fb2f967fe791a2631f80b00387ab7b9e686e3a11727a": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal03",
+     "HomeThorn_Canal03",
+     1
+    ]
+   ]
+  },
+  "372f5f19c908afbcabf4fde1a881257294e3782f781c75717c3e9f1718c19d27": {
+   "placementsLostIfRemoved": 9,
+   "members": [
+    [
+     "outside",
+     "TmFold3Run",
+     9
+    ]
+   ]
+  },
+  "389fe2e4b49cd01fa512575068d533120cd421b006ebf2b2d51479bda828a53f": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal06",
+     "HomeThorn_Canal06",
+     1
+    ]
+   ]
+  },
+  "38e21180eda62cdf736655e63986ed44fc7081b510f1c4bc9cf357bdac9aacb2": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW2S5",
+     1
+    ]
+   ]
+  },
+  "3c636c1a0caf7e8f508ba0fda0b3c840a50c77341fa4e37839caff6d5752cea9": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2726",
+     1
+    ]
+   ]
+  },
+  "3c77b97e79b487f516abace8f711e49c544d08b326d6ab1528f02648c37a8edc": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW3S8",
+     1
+    ]
+   ]
+  },
+  "3e63d9dcc9cdef445221ede8f3147af8f3f50689c7402e6b80bd0abe0e03b850": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW6S7",
+     1
+    ]
+   ]
+  },
+  "3e8fe1fb12e94b15bdfbdf08d419ca0256ae1ca70bff594fa60eb7ce3da0dc16": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal19",
+     "HomeThorn_Canal19",
+     1
+    ]
+   ]
+  },
+  "3f75d9aec8177f7d8f8103043fb9541d7ae722e8abe915cffb8f860711a19f56": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank3227",
+     1
+    ]
+   ]
+  },
+  "3fa7feda26a407334d38b9c15a07aa484dc615317dbf99317d068323a750db14": {
+   "placementsLostIfRemoved": 21,
+   "members": [
+    [
+     "outside",
+     "MothBay",
+     21
+    ]
+   ]
+  },
+  "3fa98767af5cf58841de063badc204f58e672e7fc917b0f913367075985dac0a": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "TmMothBondJamb",
+     1
+    ]
+   ]
+  },
+  "3fc2ed1e401407e18c2dd5b986e0fa89f93a0909719b6c3d8419ab66403f8360": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank3327",
+     1
+    ]
+   ]
+  },
+  "40254d7979479bad67040b8915edb1b9e872e472ffed7edd093ab333c9a9be79": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2933",
+     1
+    ]
+   ]
+  },
+  "41b72f1158477af5b47486e80eec12025c18def304863573242b3db610a78e23": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "Painter_5384_701_50",
+     1
+    ]
+   ]
+  },
+  "4280a76a9cf9fb4f1937d456f01af02d58ddc2764d35e16e1891649e4da7bbfd": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW8S3",
+     1
+    ]
+   ]
+  },
+  "43917cb15f5d8e6228f3727409e4a4b06aeab2ad822ba304a7aed8e33a019865": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "QueenHold",
+     "QueenHold",
+     1
+    ]
+   ]
+  },
+  "43c74464ca995c4eb9f331b52ef69d99237949a01a9f457a377144edfa313b4b": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW1S5",
+     1
+    ]
+   ]
+  },
+  "444995ebafc6138a2e9c546e0da8baebbd862d5c11ee8ff871dd1a4b34a1e5b4": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW2S8",
+     1
+    ]
+   ]
+  },
+  "451c42a41650ac9c6a566104b01f7911a29a9d08f8c0c76b0768b467abd359e8": {
+   "placementsLostIfRemoved": 4,
+   "members": [
+    [
+     "outside",
+     "MothOuter",
+     4
+    ]
+   ]
+  },
+  "459b48010e5e006aa88f6990c0f8423c845a690cccb47c13a1fccbfa4d31c284": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2924",
+     1
+    ]
+   ]
+  },
+  "45ce7c84f63d8fc4c191ff16d6740efb480cadca43f3451ffe084df05f47a210": {
+   "placementsLostIfRemoved": 8,
+   "members": [
+    [
+     "outside",
+     "MothRill",
+     8
+    ]
+   ]
+  },
+  "465059b4ca900855ec3aa3d48b71606780fd4c341619bce1b44811afb7abfc4c": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2627",
+     1
+    ]
+   ]
+  },
+  "46c15bf5adad83baaebd787a215f538c7c809a971e506228b0348f915df9723a": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_TwoLanterns",
+     "HomeThorn_TwoLanterns",
+     1
+    ]
+   ]
+  },
+  "47d36b39325ca8df5108afe743f2720461413ea2126b241c9be03f177426b432": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW4S7",
+     1
+    ]
+   ]
+  },
+  "48590efa0d612f9a0632c0ef90d417afefb7042e9a3fa6e9ceba877cef992abf": {
+   "placementsLostIfRemoved": 57,
+   "members": [
+    [
+     "outside",
+     "TmFortBay",
+     57
+    ]
+   ]
+  },
+  "48f2605ff10c2feaeef23d2ab010276c19f35ef01ede9ebdf3188423ef20d1c0": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_TearFactors",
+     "HomeThorn_TearFactors",
+     1
+    ]
+   ]
+  },
+  "4b4c370d7ee75284d6fd994f6304bff19d601f0a8c626d131f29643e61952c04": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2531",
+     1
+    ]
+   ]
+  },
+  "4c850417117249d936ec5ca72d7726c701ca5374849d1943b6a568910f710b97": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ThornRig",
+     1
+    ]
+   ]
+  },
+  "4dbe4c52f4baf5bafefceab9d10fd19e3bc2c4b8a28c72b88508e7601dae09b5": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_MothBarracks",
+     "HomeThorn_MothBarracks",
+     1
+    ]
+   ]
+  },
+  "4ed84a105d30fc5b316867f3ac3a2e77ebe76a422525f619e4611d680aefab48": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank3124",
+     1
+    ]
+   ]
+  },
+  "4ef5fab51360fd596f5e52ac8e188bb0fcce740e2508004bb5392b94b2885126": {
+   "placementsLostIfRemoved": 10,
+   "members": [
+    [
+     "outside",
+     "TmFold3Stop",
+     10
+    ]
+   ]
+  },
+  "5038cb6fb4945c5a28a1cc7af80754d67cffec64bab5fcbbded79b8e830f2f32": {
+   "placementsLostIfRemoved": 8,
+   "members": [
+    [
+     "outside",
+     "MothReturn",
+     8
+    ]
+   ]
+  },
+  "529c4b9544d83c49cec8974c96e4154d94d82f002859c57d9cf038e307ee8685": {
+   "placementsLostIfRemoved": 2,
+   "members": [
+    [
+     "outside",
+     "TmDrying",
+     2
+    ]
+   ]
+  },
+  "53e2e58d802a122791231cbf933a9763e56a06448341f233dd159263dcbf7a97": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal27",
+     "HomeThorn_Canal27",
+     1
+    ]
+   ]
+  },
+  "547c4cb0129112aec5a8c7b7a04bc660e56b5d2a8376fd7eb870f24123441c2b": {
+   "placementsLostIfRemoved": 2,
+   "members": [
+    [
+     "outside",
+     "TmPorch",
+     2
+    ]
+   ]
+  },
+  "55186057ac2bf541af6db160f6fe6e7789da4a32dde7844900a1e637273fa6e4": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW2S3",
+     1
+    ]
+   ]
+  },
+  "5534af05ac4994e20ea772df7110ef1dae82fda1e6d70e4ccefa3e3f8eb2cb1e": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2634",
+     1
+    ]
+   ]
+  },
+  "55bf1d4db53ccf7e1f619413f626117e7c26161a838a0490e6f74cbdea989a69": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_GuildGranary",
+     "HomeThorn_GuildGranary",
+     1
+    ]
+   ]
+  },
+  "56190cdfe2625df7dced49d9d978c1e1d6a522155e00d5f95fa212b5399035cd": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "TmMothCaptainJamb",
+     1
+    ]
+   ]
+  },
+  "570f1411a1e5aea5f93d86415ee2e569c18775e3440cc8ad6e7498585dd7dc91": {
+   "placementsLostIfRemoved": 32,
+   "members": [
+    [
+     "outside",
+     "TmWalk",
+     32
+    ]
+   ]
+  },
+  "570f79e922279572eb3f9aefb2fb9fa7ff920b46f6969708edf044285cdaed95": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "Land",
+     1
+    ]
+   ]
+  },
+  "577e35712b14b74fcdccb361da69b2bb4d95f1f89591bc95fa6af37b5a3cf380": {
+   "placementsLostIfRemoved": 2,
+   "members": [
+    [
+     "outside",
+     "TmPalaceEntry",
+     2
+    ]
+   ]
+  },
+  "5895bc8271e6f820ae4761c4c7b7e628c53e7e33ee70347d3eb396d87ea25bd6": {
+   "placementsLostIfRemoved": 4,
+   "members": [
+    [
+     "outside",
+     "MothCross",
+     4
+    ]
+   ]
+  },
+  "58bee5e34de2b1a64f825d5304b4d5c267d61ac0882118f7631c75449b83b13f": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "Cabin",
+     1
+    ]
+   ]
+  },
+  "5bd497b647855a5dcf2de3a01cd3a55adcf7cbe44a68da34339c70a4041c709e": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank3226",
+     1
+    ]
+   ]
+  },
+  "5c404107785f386a812e9de8e7cdc6d255787772ca9ff4515ea83752fa879717": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW7S3",
+     1
+    ]
+   ]
+  },
+  "5d9049996c82b0d1ee3919dbd886a992eed34a850febc1f2cc70a383c240eb5e": {
+   "placementsLostIfRemoved": 6,
+   "members": [
+    [
+     "outside",
+     "GrainBent",
+     6
+    ]
+   ]
+  },
+  "60505f4e67933bd9ea9f52408070099bd6b5a092775b9c14a0aad4b633a8fdc3": {
+   "placementsLostIfRemoved": 6,
+   "members": [
+    [
+     "outside",
+     "ThornRick",
+     6
+    ]
+   ]
+  },
+  "6254669c035ff7e464ebf360865d6489efd091dacbee9f988f638bad81854015": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2925",
+     1
+    ]
+   ]
+  },
+  "648167dd09f241394e2db01f7429048ab3636a0f9ebf193b04b31ebdef6591f4": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2432",
+     1
+    ]
+   ]
+  },
+  "6559570f822712ad47f6c23c422e6839a2fc6b3c5cded014e4ca3c0e0fd85967": {
+   "placementsLostIfRemoved": 7,
+   "members": [
+    [
+     "outside",
+     "ThreshWall",
+     7
+    ]
+   ]
+  },
+  "657542e9431437fc5c0780daa78e78b1b5a7bef1551463b524d52a39396bbfa4": {
+   "placementsLostIfRemoved": 10,
+   "members": [
+    [
+     "outside",
+     "CourtLight",
+     10
+    ]
+   ]
+  },
+  "67b3832b1e64a8f9e2b9448f1ef7659cea11a18a41365c4e9c6e0b9efdaf3b30": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "MothShrine",
+     1
+    ]
+   ]
+  },
+  "6860f5577f20a638af052227fa24ae7463413c2fb87b81c2ee0550419ead49b8": {
+   "placementsLostIfRemoved": 18,
+   "members": [
+    [
+     "outside",
+     "ThornCrossBank",
+     18
+    ]
+   ]
+  },
+  "68dd2f277e98464106bd6f00ef8bd68deddce3cecb36095ac14ea1b78b512768": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "MothBench",
+     1
+    ]
+   ]
+  },
+  "69d21cef81b036551ecb026601f05bf883d3a393219a6c6bfa0f8d09694700da": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW6S4",
+     1
+    ]
+   ]
+  },
+  "69f5ead96583bbd6457aefcd47c20e279efb0a4b70470bc1fe3c8960e53958e0": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "MothWater",
+     1
+    ]
+   ]
+  },
+  "6bed045b6fa25c8871ecfb2b34b2a8937991a057b59b6f51d0a2e0b699017822": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal10",
+     "HomeThorn_Canal10",
+     1
+    ]
+   ]
+  },
+  "6c1353eb106fe01e0a502d8e45cd2274dccc43bf4ad67fa5b5e0134330602ad8": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2630",
+     1
+    ]
+   ]
+  },
+  "6c35e770cf6377c0f1efb49db34082f23c62ecd068f7201f50e8cd243207e950": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal18",
+     "HomeThorn_Canal18",
+     1
+    ]
+   ]
+  },
+  "6c65bb31e722c7cc0724f7c69263674460c4115606e41575e99b635502f22c0e": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal25",
+     "HomeThorn_Canal25",
+     1
+    ]
+   ]
+  },
+  "6e1a2e252edd096e14d4a1cfae9cb415e7b3ee4ae382c3ac9d12c4fc82745a47": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2525",
+     1
+    ]
+   ]
+  },
+  "6e4db990932c30f98f6017ac8a5aff324c7b832ee9571cb2347ce94278ef2339": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "BoatShoe",
+     1
+    ]
+   ]
+  },
+  "6e58e25841a77ff2590589ebad386c22c9b2293bb0844063c2b798a0bcd1fad7": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "Painter_2117_234_50",
+     1
+    ]
+   ]
+  },
+  "6ebfcb725a5fab43daf609f1db0c4522be0d0e0660926c412113eb031f69e082": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "GrainCut2976",
+     1
+    ]
+   ]
+  },
+  "7009db6910f31339b3ec6de4277ee23f735c1458d14f0aa8c8372673f736f0f7": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank3329",
+     1
+    ]
+   ]
+  },
+  "71c72afa04ec50f12587f54fa42310e0b66a56d847263ec4fe20c7a6fe5ce307": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW4S9",
+     1
+    ]
+   ]
+  },
+  "71d7c5d81571caf950edcd29f77c2f48c13a7ab4338c9c2082ee7870d32df3d3": {
+   "placementsLostIfRemoved": 78,
+   "members": [
+    [
+     "outside",
+     "MarshCrown4",
+     78
+    ]
+   ]
+  },
+  "72d7eebb8f62d35953b38cee7830d87b871696e753282708ef2a73c63cbc3768": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW2S2",
+     1
+    ]
+   ]
+  },
+  "735a9c7310e5ee8f15ba5eb9f10c3b5d094533fdb2d85112bd639529a80dbf14": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal17",
+     "HomeThorn_Canal17",
+     1
+    ]
+   ]
+  },
+  "7445c2e5b30e3b8d067509de3697f7811cc81d319da65369f00f1dc71f2b3c2f": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW1S1",
+     1
+    ]
+   ]
+  },
+  "74c7812507185ca0ba5045df47a4fe513ae71e662c18a60683f0e44c2a02dcd8": {
+   "placementsLostIfRemoved": 39,
+   "members": [
+    [
+     "outside",
+     "Curtain",
+     39
+    ]
+   ]
+  },
+  "75f1ec928f30102a33445eb17ba0c329576f80e8210154cd197a797d614f808a": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2433",
+     1
+    ]
+   ]
+  },
+  "7661100c5bd96a5abd6f667eb8b76a83c887991dcb9aae47cd01a235137192a9": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW10S2",
+     1
+    ]
+   ]
+  },
+  "77028a76b4a0b9c55726ba1eb8356be86563763413fef30277558eed4621ec57": {
+   "placementsLostIfRemoved": 4,
+   "members": [
+    [
+     "outside",
+     "Throat",
+     4
+    ]
+   ]
+  },
+  "78d9f6f26108160dffc3280d28c4ad8537cb49c2595bacf6d439ef7848e8c45d": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_MothArms",
+     "HomeThorn_MothArms",
+     1
+    ]
+   ]
+  },
+  "78ff78a923c9f30f48e7ad99cbd346c9f0a310bea0ae7597c48cba53b3302cd7": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank3224",
+     1
+    ]
+   ]
+  },
+  "7a8d5c23749b2f5525b4aa467270291cf238855eb7ea7f541ad8eb337611aa89": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW5S4",
+     1
+    ]
+   ]
+  },
+  "7afc653f0c9e9e257dfc9118cfb1e9ee3bc96fc79a841de192600e78bf13fd19": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW9S3",
+     1
+    ]
+   ]
+  },
+  "7df13d0c4dd09bd4191f7bbbaee138837115c2f4c34dfc3c2cd3aa9e76d8d93a": {
+   "placementsLostIfRemoved": 63,
+   "members": [
+    [
+     "outside",
+     "MarshCrown3",
+     63
+    ]
+   ]
+  },
+  "7eb67c41a0ad65b0b5c05614e3d4b616de3cb2c723c9c1f4c6b2c812408cc7b6": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2826",
+     1
+    ]
+   ]
+  },
+  "8051c8dd6b2380afb09dfe4411ddc7c3df9b6eadbcef4be306460bf3a710ea1a": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "GrainCut320",
+     1
+    ]
+   ]
+  },
+  "80a77878e3e7d534f3e7399c2cfc5e22d320748bcc56a9b5f90cbe6f0c490f4a": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW3S6",
+     1
+    ]
+   ]
+  },
+  "8103b0e7d75da9a97d3e85016af652d2616bbf29bc473e012aef2c6411f2024a": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_MothBond",
+     "HomeThorn_MothBond",
+     1
+    ]
+   ]
+  },
+  "8199bf3bf7e151f6ca26ace8728ad1cd4a7300ff58aefcc4e1c09315b241aa28": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank3032",
+     1
+    ]
+   ]
+  },
+  "81ab36bd1a5d333fdc4e75c26f2730d66ef0b5946ae63c989537b3d0460540af": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal26",
+     "HomeThorn_Canal26",
+     1
+    ]
+   ]
+  },
+  "8367239fa278167b7642dfa911c04f63d66e8720240a0d2fb8563c641bdc2683": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_ThornPalace",
+     "HomeThorn_ThornPalace",
+     1
+    ]
+   ]
+  },
+  "84075af4e63a7b96b8ee8aad1326d0f751efa1bf2f68c58787f41fc2e0a8d3a6": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Cardruhn",
+     "HomeThorn_Cardruhn",
+     1
+    ]
+   ]
+  },
+  "84d17deed9fd3fde0f836b2015e04a87d5f3c57a3b4cb609373cb80b8dd76926": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW4S10",
+     1
+    ]
+   ]
+  },
+  "855a6fe29198932166944097dbbe8d21f364f72cde3c0a1157a1b333fbd9cb50": {
+   "placementsLostIfRemoved": 3,
+   "members": [
+    [
+     "outside",
+     "ThornShoreway",
+     3
+    ]
+   ]
+  },
+  "8929a218adf7106a04cd44944efd874c72d33212e0c9b4ab52044da3e08ffee9": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_ResinShop",
+     "HomeThorn_ResinShop",
+     1
+    ]
+   ]
+  },
+  "89527725f864ea285662199a77ba0a245e2d06021c5c0258b02200fa425f597e": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "TmMothBarracksJamb",
+     1
+    ]
+   ]
+  },
+  "8978df646da61ee7e2b849b7c4daaddf9647038e1780446628bbcfdadda5b6ee": {
+   "placementsLostIfRemoved": 6,
+   "members": [
+    [
+     "outside",
+     "ThornStook",
+     6
+    ]
+   ]
+  },
+  "8a3279cefff452fae080a06b4a410a366b1703369ba3d43b4629c20f02793571": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank3126",
+     1
+    ]
+   ]
+  },
+  "8a8198d3a34c9f97c9249af41a89dde278d474f2bc0a5c085f99fb89846f97f7": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "PileLight",
+     1
+    ]
+   ]
+  },
+  "8c2e844364c8cba028c37a892ca5630ccf527b19f4611fffb6a7ab542784f231": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2632",
+     1
+    ]
+   ]
+  },
+  "8c52771c275c23ee944b65af743cf676e668f31bcb3e4ff379da589951d657c6": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2727",
+     1
+    ]
+   ]
+  },
+  "8e95d972afedd7fcf4940c6ab5f2ffcb2609b839ebb38605f0d0351e72d1612a": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2524",
+     1
+    ]
+   ]
+  },
+  "8f35a3a1b7f807e50b2652ab73b5b24f2d6e1fcf218bda2285ef6d85c322970e": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2534",
+     1
+    ]
+   ]
+  },
+  "903c4a33d8f93f8824764697a006b5e62c52a2b55dbe977590fa2b5a40483478": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2434",
+     1
+    ]
+   ]
+  },
+  "903ecd478d361f69c1362308ff2e6821ce339f66cfd4ad0a45a871c8a28e0f78": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank3025",
+     1
+    ]
+   ]
+  },
+  "9345594bc75ca905533fc68777c5d6c00757f400ac2e86f5acd73749f618d881": {
+   "placementsLostIfRemoved": 100,
+   "members": [
+    [
+     "outside",
+     "Leaf",
+     50
+    ],
+    [
+     "HomeThorn_ThornPalace",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Vicecanons",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Riana",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_SaintRoris",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_ConclaveOne",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Nine",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_OldKeep",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_WestForge",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_TollClerk",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_ResinShop",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_GuildGranary",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Cardruhn",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_TearFactors",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Ulvarys",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_DockTavern",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_HideStore",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_TwoLanterns",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal01",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal02",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal03",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal04",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal05",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal06",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal07",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal08",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal09",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal10",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal11",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal12",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal13",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal14",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal15",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal16",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal17",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal18",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal19",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal20",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal21",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal22",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal23",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal24",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal25",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal26",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal27",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_Canal28",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_MothBarracks",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_MothCaptain",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_MothBond",
+     "Leaf",
+     1
+    ],
+    [
+     "HomeThorn_MothArms",
+     "Leaf",
+     1
+    ],
+    [
+     "QueenCabin",
+     "Leaf",
+     1
+    ]
+   ]
+  },
+  "941071b73c18be96d5cdc43228f7dad206c7bd48f5e8f7ac7bc1d6726be2bff0": {
+   "placementsLostIfRemoved": 16,
+   "members": [
+    [
+     "outside",
+     "MothSlope",
+     16
+    ]
+   ]
+  },
+  "95f6c8d9817d4cc4c3f328e33f8eb678b8b82d2b826d1d160ba2478873688821": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2425",
+     1
+    ]
+   ]
+  },
+  "976ef5326298df6216f87776083ceb13753c0deb606024ee7b809aee3b2ce5f8": {
+   "placementsLostIfRemoved": 6,
+   "members": [
+    [
+     "outside",
+     "ThornDitch",
+     6
+    ]
+   ]
+  },
+  "981f220249af8026f3c90476b2247cd091d1c0559a0e47014c487b8622d0461c": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank3131",
+     1
+    ]
+   ]
+  },
+  "98cd8bbe459e5be39c6032723bedaa05abc07196b42d7db8072e133fbae7a86a": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2535",
+     1
+    ]
+   ]
+  },
+  "9995aac82e6f58277b169b597787415581de8de4295a79713adad89ab447ecde": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2631",
+     1
+    ]
+   ]
+  },
+  "9ac7c61bf9a9787a48593f04bf7bae39d416691263ad46ac712e7e8b8bb428a1": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2724",
+     1
+    ]
+   ]
+  },
+  "9c5f52a0f246c5c652e5b4cf6840517118b3515f4c519debabb1d407a4733bcf": {
+   "placementsLostIfRemoved": 4,
+   "members": [
+    [
+     "outside",
+     "Hatch",
+     2
+    ],
+    [
+     "QueenHold",
+     "Hatch",
+     1
+    ],
+    [
+     "PacketHold",
+     "Hatch",
+     1
+    ]
+   ]
+  },
+  "9de81d578f43e92138eb405c37e20ebcb0ed213c70b6cd885aac7401665811a4": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "GrainCut2330",
+     1
+    ]
+   ]
+  },
+  "9df66f50d68c137e67a3f9a05f419a3611d7c48efbca4b55d2ad29b70bd7b7ca": {
+   "placementsLostIfRemoved": 154,
+   "members": [
+    [
+     "outside",
+     "TmImperialLight",
+     154
+    ]
+   ]
+  },
+  "9e2ecad61e5c1ed6243d16dd578215d6669b5a3bf489f7b06f465232b6cdd513": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2834",
+     1
+    ]
+   ]
+  },
+  "9e877f55b404f6a2f230180f690c8b1854104a49822c9b6ba8170b2ef41e6e83": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW3S4",
+     1
+    ]
+   ]
+  },
+  "9ed3a6a9e3eeb33c2aa48c635c9dd58e7e3cc309dc28dd889c9d6a41e50a6d41": {
+   "placementsLostIfRemoved": 2,
+   "members": [
+    [
+     "outside",
+     "HideRail",
+     2
+    ]
+   ]
+  },
+  "9fa675653269143cb6bcceac319de3490deaf2260e4235382d3ba86a6546bb25": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ThornCapstan",
+     1
+    ]
+   ]
+  },
+  "9fa76e829eec8cc4ba4dcb12d069455c72a3a9c6fdf53b0f2f3b30d2eadd1b7a": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "TmMothArmsJamb",
+     1
+    ]
+   ]
+  },
+  "9fa770a0a977878c183f13f5eb08085e7a7b9ff888d6d58b08f7f3fbaf307250": {
+   "placementsLostIfRemoved": 72,
+   "members": [
+    [
+     "outside",
+     "ThornSaltrice",
+     72
+    ]
+   ]
+  },
+  "a2d7391c7bd3061b49d452f429c0d01e7475209c42a0859954d855daf04f71e1": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW1S8",
+     1
+    ]
+   ]
+  },
+  "a36388de596d4bce56bbf1a2d40de3194f0c19cfc4d54578ff5a650e74b9a8e0": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "GrainCut6011",
+     1
+    ]
+   ]
+  },
+  "a4264800d12ffa9c1d4e123710056fbfb59ac9024f989d1028c7580c123d9bbc": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "Painter_1885_325_50",
+     1
+    ]
+   ]
+  },
+  "a48f95d8fae329a6458f0235b05bfb70373960921597d4e0b93f1ea698767265": {
+   "placementsLostIfRemoved": 66,
+   "members": [
+    [
+     "outside",
+     "MarshCrown1",
+     66
+    ]
+   ]
+  },
+  "a5863212dd55ede6fd95c05654a3e07c5256ece6a7b1bab0e7e258391c2b0412": {
+   "placementsLostIfRemoved": 29,
+   "members": [
+    [
+     "outside",
+     "TmSheaf2Run",
+     29
+    ]
+   ]
+  },
+  "a614e7bd58f0f6d80e60e330c7c0db3bd74bc55e0ae6c4d5fa1ef27564ab076e": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW2S6",
+     1
+    ]
+   ]
+  },
+  "a7115c9d741c321181d2d5940593d9031cf96e4a8f1e2fb6c1dbbb48fc5e35f2": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2725",
+     1
+    ]
+   ]
+  },
+  "a8dad571b18968126f2ab12260713d807e0a0ede86ce86a5c3b9cc1a4424f434": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "PacketHold",
+     "PacketHold",
+     1
+    ]
+   ]
+  },
+  "a9072a2ccbc7743df61705242d04468e42294600aa510597606e3ba494124453": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal05",
+     "HomeThorn_Canal05",
+     1
+    ]
+   ]
+  },
+  "a9de7aa4d30676e21d39706bd893922b10ba394298f0d8291485ec49ab81493e": {
+   "placementsLostIfRemoved": 6,
+   "members": [
+    [
+     "outside",
+     "KeepWall",
+     6
+    ]
+   ]
+  },
+  "a9ece5bca829aea02182457b4f1a9f81dc113b4c2a65f2f92c39a4643e132b65": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "WatchWherry",
+     1
+    ]
+   ]
+  },
+  "aa2690f0effcbd5199fed32d086f27525a330f5256924dfd39519a2cf86b9c66": {
+   "placementsLostIfRemoved": 2,
+   "members": [
+    [
+     "outside",
+     "TmSheaf3Run",
+     2
+    ]
+   ]
+  },
+  "acb66bfdf7eb218c2f45689a64f48cdc167e2a3432d83d11dea14f6c4efe505d": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal20",
+     "HomeThorn_Canal20",
+     1
+    ]
+   ]
+  },
+  "ae05808c055c427c82edac898f9032b5f06b398ade2d80b7965b1a6883b1e2b4": {
+   "placementsLostIfRemoved": 4,
+   "members": [
+    [
+     "outside",
+     "MothTower",
+     4
+    ]
+   ]
+  },
+  "af5cdf019fcba9f6d6e5854dbb64ba05841b4eac593f03feb4b817f090660834": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW4S5",
+     1
+    ]
+   ]
+  },
+  "b0a27f8b190839b5f09b5c28be89832667dc09acd30a0b86dfadb015fd62ac48": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal04",
+     "HomeThorn_Canal04",
+     1
+    ]
+   ]
+  },
+  "b0fab3997e42188a5bbc02249013c05e38a14a8c93d9068ecb10775f1ea13f4b": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "GrainCut920",
+     1
+    ]
+   ]
+  },
+  "b222318a03cf8a14b17765ddd4bcd3f4d80c1f6e79c2b4ea4c5f397eef9823a6": {
+   "placementsLostIfRemoved": 5,
+   "members": [
+    [
+     "outside",
+     "TmFold2Run",
+     5
+    ]
+   ]
+  },
+  "b242636755d8d7ed7e3ed3bab623a9c7e834b71c7509104f92b04202c7485068": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank3026",
+     1
+    ]
+   ]
+  },
+  "b61872beec101d9e53e295e1044e34f58cbbe833285afc2cf8a3e07e800fcc5d": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank3133",
+     1
+    ]
+   ]
+  },
+  "b7f106bc7d05a74d1aeb86b1ec0bd8b54aa9c91964741ac6fc29798d5ad91166": {
+   "placementsLostIfRemoved": 4,
+   "members": [
+    [
+     "outside",
+     "TmGrille",
+     4
+    ]
+   ]
+  },
+  "b8cb0c23fec8e46db9fe25caf4a22a4eec391ecf1a5d751436155a7adc324759": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "GrainCut1520",
+     1
+    ]
+   ]
+  },
+  "ba6293c6146694f55e5c053a8ca35f48c12854ce83af0ec309aa88890726b0d4": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "MothShade",
+     1
+    ]
+   ]
+  },
+  "bba7e3477b388d8a1e6019afb6cb86006e97080bb4ecc0b8fb51e3a1c9007660": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal21",
+     "HomeThorn_Canal21",
+     1
+    ]
+   ]
+  },
+  "bd02db01aa419e2268b914a966a3ab5b6b5d848b72199aaa11ded873fd1cb3d0": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2832",
+     1
+    ]
+   ]
+  },
+  "bd41c3063d9de8f294b9b9c23c0fc32d590678b43ab1eac4483f9317685bf419": {
+   "placementsLostIfRemoved": 44,
+   "members": [
+    [
+     "outside",
+     "ThornHurdle",
+     44
+    ]
+   ]
+  },
+  "bd7286c044988b956ad10888c1f30179db2b58c744a1764faeff04ececed201d": {
+   "placementsLostIfRemoved": 50,
+   "members": [
+    [
+     "outside",
+     "TmPalaceLight",
+     50
+    ]
+   ]
+  },
+  "befbe193629655d11e22a5f69c1a199ee61946744d37267ea89a04eedcfc9571": {
+   "placementsLostIfRemoved": 4,
+   "members": [
+    [
+     "outside",
+     "TmSheaf3Stop",
+     4
+    ]
+   ]
+  },
+  "bf7402c70d8e29285aa5125d7a93837c51b41c4daa32db23880295cb1b9ba396": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW1S6",
+     1
+    ]
+   ]
+  },
+  "bf95175794ae268d6dd1aa3ede1c2a32bf06a098b7151ec4ba8899af330ae6e4": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "MothBar",
+     1
+    ]
+   ]
+  },
+  "bff2aea2d4590f3b078ac6f9af0a7ed4a4e5e217c755888a3ee267cab6a7225a": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "QuenchHood",
+     1
+    ]
+   ]
+  },
+  "c074ec49a1c0f2832405061495590a391eec78c1ffd176fe8ddba31771079eec": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW6S5",
+     1
+    ]
+   ]
+  },
+  "c4243b89e06b5a0e784a66e3506564fbabacdd78789345a236e025015254a15a": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2633",
+     1
+    ]
+   ]
+  },
+  "c43c2da82fb5f07cc14d2fcf94b9b134c2550704649312da003e1477eeebed27": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "Lighter",
+     1
+    ]
+   ]
+  },
+  "c53370b103424f3824307878a6d10919c0f32d34a632f637daff7765f3ac9f04": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Vicecanons",
+     "HomeThorn_Vicecanons",
+     1
+    ]
+   ]
+  },
+  "c565207f5a33610d49379c86d3454c6a333e595387deca19f498b07404fd646b": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_TollClerk",
+     "HomeThorn_TollClerk",
+     1
+    ]
+   ]
+  },
+  "c71c236e87b32603b22641acdcbe7a65146bdd61d95bb1d7d33f78274a69ed2d": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_DockTavern",
+     "HomeThorn_DockTavern",
+     1
+    ]
+   ]
+  },
+  "c73958e52eca696fba3b0774116302683172b9a2d20624c9ac90365e97ac610c": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2830",
+     1
+    ]
+   ]
+  },
+  "c7499b8700adb1d9c826c34912161ddd8204025ded9aad19642d4a00b50137a3": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2827",
+     1
+    ]
+   ]
+  },
+  "c89f80ae83644316981658880f957f27ffdf0d0d29b1e5930f9977ef9686328d": {
+   "placementsLostIfRemoved": 2,
+   "members": [
+    [
+     "outside",
+     "OldNiche",
+     2
+    ]
+   ]
+  },
+  "c8eedbc7717ac2ef3e07fc3a2b0182649060aa0c3212ab12bdf851d2bf013365": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2625",
+     1
+    ]
+   ]
+  },
+  "c9a3e13faf166cdd1bf04dde334cb641ce71126713884acec1f0d37e3a3108c9": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW4S3",
+     1
+    ]
+   ]
+  },
+  "cbfff1eb7227ef2160954c321a774dea61f9561f34e30654c5bed363bdd1408e": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2932",
+     1
+    ]
+   ]
+  },
+  "cc77948a96f752e63499603fc9c1d247be2e0bb376c7d66bf0934e243c96d5b2": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW2S4",
+     1
+    ]
+   ]
+  },
+  "cf380033c641714b0b30a653acff4a9bd21c3862107c44cd5571226ee6afdb79": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank3228",
+     1
+    ]
+   ]
+  },
+  "cf66ec656c202efbca2564caeffdb0cbd1606168636872a2e61dbbc3b5032aef": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank3024",
+     1
+    ]
+   ]
+  },
+  "cf9a5eb616c87edbdd0a576d30c9e4116c80ffe492feb4365fe93778535ac9e8": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW1S2",
+     1
+    ]
+   ]
+  },
+  "d0c51c9b2fdb3477124897c25224ffb579857103e95811fe3811800d42ca37bb": {
+   "placementsLostIfRemoved": 22,
+   "members": [
+    [
+     "outside",
+     "GrainPaving",
+     22
+    ]
+   ]
+  },
+  "d0cfef7272ba39ac187b4bf18607afaa926f16e7c431aa32257e4730b44b25bb": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal01",
+     "HomeThorn_Canal01",
+     1
+    ]
+   ]
+  },
+  "d3b4c88c031e53dc536157aa6427fad1dee9fe6bfc3594bf4f5e798d1f419d04": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_OldKeep",
+     "HomeThorn_OldKeep",
+     1
+    ]
+   ]
+  },
+  "d4ecc04ea238f628df4a8d960b5fce38f999d03fa5d5b96deebe85d541dccaee": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2926",
+     1
+    ]
+   ]
+  },
+  "d501ff503f4972ae90b740bb397a6a33cc16d21bd2a4efbaac2636c05a8c0d69": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank3031",
+     1
+    ]
+   ]
+  },
+  "d51c5a658a557459cd6d62913cc6887c013b282f18ad7999547b59e6a02a2878": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2934",
+     1
+    ]
+   ]
+  },
+  "d5768e344a00386af61ef598ee3f89ff3218be902a6f1e259808ade3ad84031b": {
+   "placementsLostIfRemoved": 12,
+   "members": [
+    [
+     "outside",
+     "Causeway",
+     12
+    ]
+   ]
+  },
+  "d6b83d4271eef054fe880efe96c88b35892cdee8ce990bf1ab3e7b069d4c9659": {
+   "placementsLostIfRemoved": 32,
+   "members": [
+    [
+     "outside",
+     "TmFortReturn",
+     32
+    ]
+   ]
+  },
+  "d6f15225ef60aa0c3088a5633160625c14d5fc6c0f493f00088995d841fc99c9": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "GrainCut2120",
+     1
+    ]
+   ]
+  },
+  "d920d28165ac1bb264deae7a8ae253433aeaf501d1b70b5c7b4bf7baa0946821": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ThornHist",
+     1
+    ]
+   ]
+  },
+  "d9af1b7540775ce3d1ccaf209e0aab922e1090de7110859a848da43dd9c8d010": {
+   "placementsLostIfRemoved": 13,
+   "members": [
+    [
+     "outside",
+     "ThornQuay",
+     13
+    ]
+   ]
+  },
+  "db9251d6ddb1fc1d71dd0c9d049378d24ab3a48c5f15cb1f383ab3c04ca6d501": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW9S2",
+     1
+    ]
+   ]
+  },
+  "dc0f4a8023fba6249804321ceda2b85785f5b7f2de8ff51fe173ce8232073ab8": {
+   "placementsLostIfRemoved": 4,
+   "members": [
+    [
+     "outside",
+     "GrainSale",
+     4
+    ]
+   ]
+  },
+  "dca00c0346121dc3f203d267b63d7fc9e9eadcad8e5249d844720fda4fb8b4fd": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LowStage",
+     1
+    ]
+   ]
+  },
+  "dcad0ce2a008d3cffa604291df70ba8589cda3ca9a54316b40c4736f7ebeb774": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "Rig",
+     1
+    ]
+   ]
+  },
+  "de8624396d02968e7d2499ed7adbfcefdfd224a1d047aa12136c34443a2a6171": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank3328",
+     1
+    ]
+   ]
+  },
+  "dec0f69451aa343719faa007fa76d731b4b28b1c51ec8133b07d0fa433cf0adf": {
+   "placementsLostIfRemoved": 12,
+   "members": [
+    [
+     "outside",
+     "ThornBund",
+     12
+    ]
+   ]
+  },
+  "dec2161efa794404a82a79a63af7a98cfce6b2a40820cc4586ed546a69c238c7": {
+   "placementsLostIfRemoved": 7,
+   "members": [
+    [
+     "outside",
+     "TmHip32",
+     7
+    ]
+   ]
+  },
+  "dee0ed22cb332d4c49dab382bb068993cdc4b90eb57835af5c7bf692460398f2": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2529",
+     1
+    ]
+   ]
+  },
+  "e0620abe2f57a809a6deb17c33b192c1fec4a63bf1aa677bd8f1fab3d83d1d37": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW5S8",
+     1
+    ]
+   ]
+  },
+  "e0944a7a582d0b5ddfd407c2fb3627c48e2b8edc17357d4245b0fbc1adbeea74": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank3034",
+     1
+    ]
+   ]
+  },
+  "e1b9aeb351039997dea501cad31e7d731a7b1f68e82535f0cadee6c0928db419": {
+   "placementsLostIfRemoved": 4,
+   "members": [
+    [
+     "outside",
+     "MothReeds",
+     4
+    ]
+   ]
+  },
+  "e226c0ee40a3b332178d5f8e234bb45a9c8b61202625cfaa841e4fd078c2303b": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal08",
+     "HomeThorn_Canal08",
+     1
+    ]
+   ]
+  },
+  "e2eaf44a3df1d29e6e339325ed655d6e82611c997f924530230cfcdb147c7c62": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_MothCaptain",
+     "HomeThorn_MothCaptain",
+     1
+    ]
+   ]
+  },
+  "e2fc6b02a6e6d7214092d70e36e0cf5c3acb95bdc4665b394e991d0c9c36420c": {
+   "placementsLostIfRemoved": 166,
+   "members": [
+    [
+     "outside",
+     "TmDresLight",
+     166
+    ]
+   ]
+  },
+  "e314e63403e1e7a46d0a28bb9d81299fbfb5d7ad77188190c777ebcecb2ebe5e": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "HighThroat",
+     1
+    ]
+   ]
+  },
+  "e3979fc701304b363bb25192ebd93d1046df35e28ec3c8b8f447dfa8bf92f15c": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal07",
+     "HomeThorn_Canal07",
+     1
+    ]
+   ]
+  },
+  "e3d97b22278475f43013e89dd23693ae799ad45bd2d61726ef7449f77f21730d": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "HeadSpar",
+     1
+    ]
+   ]
+  },
+  "e4afff1851ba66e053ba205a44021367e0242b93491147a26d89dcafcea96d42": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "MothWatch",
+     1
+    ]
+   ]
+  },
+  "e67d3ab6387cd3fd769fda9daee9b83abd68cb0e62978637c132b7b5889bb5f5": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal02",
+     "HomeThorn_Canal02",
+     1
+    ]
+   ]
+  },
+  "e7e2077f7a4f7b2ad14fe033cac27fee956d9f8c7860a9e36f9f89079ed3c6fa": {
+   "placementsLostIfRemoved": 2,
+   "members": [
+    [
+     "outside",
+     "MothBonded",
+     2
+    ]
+   ]
+  },
+  "e86cd7025ae0f1bfd70fbbf38719d11076aee76fe3a7cd0adebe30962ec0991a": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2526",
+     1
+    ]
+   ]
+  },
+  "e90a29d20e3ad2c33c64a5c8922e8bedfdf1733591f592101a424e82c2da4213": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "TmSanctum",
+     1
+    ]
+   ]
+  },
+  "e93d2ae502e5fd1688b13c59902a2be57e5a64025c253f9fec68cd9e0dca2be6": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_WestForge",
+     "HomeThorn_WestForge",
+     1
+    ]
+   ]
+  },
+  "ea340cab8914d9b81a71ab7f2be092676425cfe800fc91b464d06dfdb0c6a14b": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2734",
+     1
+    ]
+   ]
+  },
+  "ec751c813fbb53ab4591e5c74fa50591078d127536af346af827662171521d29": {
+   "placementsLostIfRemoved": 8,
+   "members": [
+    [
+     "outside",
+     "TmDresEntry",
+     8
+    ]
+   ]
+  },
+  "ed9b715ce6b633111104ffa2ba16e306d494787911910328b887f80392a42cfb": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW5S9",
+     1
+    ]
+   ]
+  },
+  "edd4a8bf6fa7b2f0d927da1af43da7102110dc490d5a745e6c0c5faef6e87b4b": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_SaintRoris",
+     "HomeThorn_SaintRoris",
+     1
+    ]
+   ]
+  },
+  "ede9d83298a667474123efda8e504d043f7153eb8cb039d1ed8e8a42ff013229": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank3225",
+     1
+    ]
+   ]
+  },
+  "eee70cf5aa6d48acd4e89fd7f62a2c5a038213fb5feb25cf049ce01819e59196": {
+   "placementsLostIfRemoved": 2,
+   "members": [
+    [
+     "outside",
+     "TmHood",
+     2
+    ]
+   ]
+  },
+  "ef24109a0d85323fea22a9717fdda7063e53dde501988e7f6e9e3a89cb3dde4b": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW3S5",
+     1
+    ]
+   ]
+  },
+  "ef99c1386f4d0281e88f163d92b7f5bc302a885272091021272070a38f02d313": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2733",
+     1
+    ]
+   ]
+  },
+  "ef9bcac714fde629d8981834856ef633f403e814a5f69d08e7600805d9ca6a37": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "GrainCut4524",
+     1
+    ]
+   ]
+  },
+  "ef9d01ad0575ecc6c2b6f547f37489d6ca9af94436177bf9013fe053a287556b": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ThornLift",
+     1
+    ]
+   ]
+  },
+  "f01a4fc0b944b5c35f51d7ec6a4d5f8c915ba36f34f1969d4382f88205f473f7": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW6S6",
+     1
+    ]
+   ]
+  },
+  "f11ffdca0066d50dc2bc1f260bd968ea78d688428a48ba241e86fa7ada368409": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal14",
+     "HomeThorn_Canal14",
+     1
+    ]
+   ]
+  },
+  "f157260a671378266e1044902b73ad6d7f2d2cb7ecb10584aa1d704fd9bdbac1": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW4S6",
+     1
+    ]
+   ]
+  },
+  "f1beda62cc8249b5e9acdd795b9b5fde979f6f7d62bcbe52a16e9b3882b65db9": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2532",
+     1
+    ]
+   ]
+  },
+  "f358cb2097f5e40ae1762fa1cee93cf329cd13ccf5065a9fe4d74aef36fe4622": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ThornBoardStrip",
+     1
+    ]
+   ]
+  },
+  "f3f01e807cfaaf5988b61e2eb79a8fe83f593a4943dc26388e7bb7659f601d1e": {
+   "placementsLostIfRemoved": 19,
+   "members": [
+    [
+     "outside",
+     "Walk",
+     19
+    ]
+   ]
+  },
+  "f52c4207759d8db34c271fa9b13ceba2367e9d0f8cf9713dff4d8d1d12e7ac87": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ReedBank2624",
+     1
+    ]
+   ]
+  },
+  "f8bf11c6fde28ae1f3b870475df13dd58576c44a29862efe8d769c244a096b38": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "ThornGangway",
+     1
+    ]
+   ]
+  },
+  "fa47b286e62ed7a9f92bbb05eb2ba0f2293f5bec988780b28b2ec72dd1bd7ad3": {
+   "placementsLostIfRemoved": 6,
+   "members": [
+    [
+     "outside",
+     "Bastion",
+     6
+    ]
+   ]
+  },
+  "fb50c2ec84313287234b0d67f14740fc7be5244e4fae38828f5cb69d924d95cd": {
+   "placementsLostIfRemoved": 31,
+   "members": [
+    [
+     "outside",
+     "TmReedEntry",
+     31
+    ]
+   ]
+  },
+  "fb5a4ccc63343a355efc82effcf569bf5163fca7a3d6927783ec49349b66eb52": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "Coaster",
+     1
+    ]
+   ]
+  },
+  "fbbc800a058baf91900d3cf6ca69a7eff71e77beecac677ce1fbb0446e86687e": {
+   "placementsLostIfRemoved": 6,
+   "members": [
+    [
+     "outside",
+     "ThornSluice",
+     6
+    ]
+   ]
+  },
+  "fbca94a29da0d1d08db712c8cf9b1eb6e6b1605bbd475b0ecabf2de214b58753": {
+   "placementsLostIfRemoved": 2,
+   "members": [
+    [
+     "outside",
+     "PairLamp",
+     2
+    ]
+   ]
+  },
+  "fbe93a126f3e8d3356b1d7ba5a89ab6c599799c29cd0b6284e39860524b2de16": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "HomeThorn_Canal22",
+     "HomeThorn_Canal22",
+     1
+    ]
+   ]
+  },
+  "fbf912c0fd39bbaf9e7f7fce4496670b63a9002efc7d2ee41df8a1a3690eda69": {
+   "placementsLostIfRemoved": 1,
+   "members": [
+    [
+     "outside",
+     "LaneW4S4",
+     1
+    ]
+   ]
+  }
+ }
+}
