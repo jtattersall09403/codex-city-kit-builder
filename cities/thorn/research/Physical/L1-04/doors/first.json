@@ -1,0 +1,1391 @@
+{
+ "script": "4675f258c3510a5fead5e841fc59b0e895c9b0d027345d5e1e254a0cfdf4311b",
+ "materials": "b75ca5a2f104b2c5d3086a4c7c038cc838166b210bd7a85601e8a574ce5fb884",
+ "detailed": true,
+ "atlas": [
+  "3d8ddf598bcbd27727791bd0dc768d4cbdbce3708b0f2a76f2005672806b0c92",
+  "8ff74af85b50ddba7a54078bccb7a2e6c1cd3f896b7def6dd7d220780eb0e3bc",
+  "f7f5e412e0ca6d2859c917d1f14913b6380ced3b64ded023ea1fa4f9735ab617"
+ ],
+ "hulls": [
+  [
+   0.0,
+   0.045,
+   1.14,
+   1.48,
+   0.084,
+   2.28,
+   1.0,
+   -0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "quantity": 0,
+ "near": {
+  "samples": 3374400,
+  "missingVisual": 332,
+  "missingProxy": 0,
+  "missingInside3mm": 0,
+  "wood": {
+   "visibleMM2": 3104333,
+   "collisionMiss": 0,
+   "aheadOfProxyMM": {
+    "min": -83.218,
+    "max": 35.892,
+    "absP50P95P99": [
+     34.602,
+     35.423,
+     35.639
+    ]
+   }
+  },
+  "iron": {
+   "visibleMM2": 244467,
+   "collisionMiss": 0,
+   "aheadOfProxyMM": {
+    "min": 38.947,
+    "max": 75.154,
+    "absP50P95P99": [
+     74.636,
+     74.98,
+     75.079
+    ]
+   }
+  },
+  "bronze": {
+   "visibleMM2": 25268,
+   "collisionMiss": 0,
+   "aheadOfProxyMM": {
+    "min": 71.149,
+    "max": 155.893,
+    "absP50P95P99": [
+     148.984,
+     154.907,
+     155.391
+    ]
+   }
+  },
+  "pinMM2": [
+   713,
+   709,
+   704,
+   706,
+   707,
+   694,
+   709,
+   709,
+   697,
+   702,
+   712,
+   706,
+   715,
+   710,
+   698,
+   711
+  ],
+  "lowerRingMM2": [
+   4366,
+   4373
+  ],
+  "seats": {
+   "pinToStrap": [
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.758,
+      "max": 1.79,
+      "absP50P95P99": [
+       1.765,
+       1.783,
+       1.787
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.67,
+      "max": 1.694,
+      "absP50P95P99": [
+       1.682,
+       1.69,
+       1.693
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.576,
+      "max": 1.628,
+      "absP50P95P99": [
+       1.601,
+       1.62,
+       1.626
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.831,
+      "max": 1.885,
+      "absP50P95P99": [
+       1.865,
+       1.879,
+       1.884
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.925,
+      "max": 1.942,
+      "absP50P95P99": [
+       1.932,
+       1.94,
+       1.942
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.404,
+      "max": 1.471,
+      "absP50P95P99": [
+       1.437,
+       1.464,
+       1.469
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.624,
+      "max": 1.665,
+      "absP50P95P99": [
+       1.646,
+       1.659,
+       1.663
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.96,
+      "max": 1.987,
+      "absP50P95P99": [
+       1.975,
+       1.985,
+       1.986
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.663,
+      "max": 1.718,
+      "absP50P95P99": [
+       1.69,
+       1.712,
+       1.717
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.398,
+      "max": 1.461,
+      "absP50P95P99": [
+       1.418,
+       1.452,
+       1.458
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.625,
+      "max": 1.66,
+      "absP50P95P99": [
+       1.642,
+       1.658,
+       1.659
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.852,
+      "max": 1.895,
+      "absP50P95P99": [
+       1.864,
+       1.885,
+       1.892
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.843,
+      "max": 1.863,
+      "absP50P95P99": [
+       1.857,
+       1.863,
+       1.863
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.592,
+      "max": 1.618,
+      "absP50P95P99": [
+       1.598,
+       1.612,
+       1.617
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.58,
+      "max": 1.616,
+      "absP50P95P99": [
+       1.601,
+       1.613,
+       1.615
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.918,
+      "max": 1.949,
+      "absP50P95P99": [
+       1.93,
+       1.943,
+       1.946
+      ]
+     }
+    }
+   ],
+   "strapToWood": [
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 2.157,
+      "max": 2.181,
+      "absP50P95P99": [
+       2.169,
+       2.179,
+       2.181
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.26,
+      "max": 1.368,
+      "absP50P95P99": [
+       1.314,
+       1.364,
+       1.367
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.232,
+      "max": 1.288,
+      "absP50P95P99": [
+       1.26,
+       1.283,
+       1.287
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 2.435,
+      "max": 2.52,
+      "absP50P95P99": [
+       2.477,
+       2.515,
+       2.519
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.032,
+      "max": 1.058,
+      "absP50P95P99": [
+       1.045,
+       1.058,
+       1.058
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 0.825,
+      "max": 0.872,
+      "absP50P95P99": [
+       0.848,
+       0.867,
+       0.87
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.664,
+      "max": 1.738,
+      "absP50P95P99": [
+       1.701,
+       1.735,
+       1.737
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 2.345,
+      "max": 2.351,
+      "absP50P95P99": [
+       2.348,
+       2.351,
+       2.351
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.794,
+      "max": 1.924,
+      "absP50P95P99": [
+       1.859,
+       1.912,
+       1.921
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.084,
+      "max": 1.15,
+      "absP50P95P99": [
+       1.117,
+       1.142,
+       1.147
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.549,
+      "max": 1.64,
+      "absP50P95P99": [
+       1.595,
+       1.636,
+       1.639
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 2.144,
+      "max": 2.201,
+      "absP50P95P99": [
+       2.172,
+       2.195,
+       2.2
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 2.049,
+      "max": 2.132,
+      "absP50P95P99": [
+       2.09,
+       2.123,
+       2.13
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.279,
+      "max": 1.322,
+      "absP50P95P99": [
+       1.3,
+       1.317,
+       1.32
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.279,
+      "max": 1.309,
+      "absP50P95P99": [
+       1.294,
+       1.306,
+       1.308
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.949,
+      "max": 2.02,
+      "absP50P95P99": [
+       1.985,
+       2.018,
+       2.02
+      ]
+     }
+    }
+   ],
+   "plateToWood": [
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 4.639,
+      "max": 4.742,
+      "absP50P95P99": [
+       4.69,
+       4.737,
+       4.741
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 5.221,
+      "max": 5.266,
+      "absP50P95P99": [
+       5.243,
+       5.262,
+       5.265
+      ]
+     }
+    }
+   ],
+   "pivotToPlate": [
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 4.876,
+      "max": 4.926,
+      "absP50P95P99": [
+       4.896,
+       4.916,
+       4.923
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 4.927,
+      "max": 4.974,
+      "absP50P95P99": [
+       4.957,
+       4.969,
+       4.974
+      ]
+     }
+    }
+   ],
+   "ringToPivot": [
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 11.4,
+      "max": 15.027,
+      "absP50P95P99": [
+       14.98,
+       15.011,
+       15.02
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 9.89,
+      "max": 13.978,
+      "absP50P95P99": [
+       13.569,
+       13.949,
+       13.974
+      ]
+     }
+    }
+   ]
+  },
+  "jointsMM": {
+   "0.6": [
+    34.464,
+    33.575,
+    33.817,
+    34.53,
+    34.626,
+    34.462,
+    34.167,
+    34.202,
+    34.771
+   ],
+   "1.42": [
+    35.016,
+    34.067,
+    33.806,
+    34.376,
+    34.587,
+    34.395,
+    33.987,
+    33.74,
+    34.352
+   ],
+   "2.07": [
+    35.358,
+    34.693,
+    34.068,
+    34.257,
+    34.705,
+    34.689,
+    34.133,
+    33.708,
+    33.957
+   ]
+  },
+  "culling": {
+   "front": {
+    "rays": 110592,
+    "hits": 35576,
+    "reverse": 0,
+    "lost": 0,
+    "deeper1mm": 0,
+    "samples": [],
+    "affected": {}
+   },
+   "low": {
+    "rays": 110592,
+    "hits": 95549,
+    "reverse": 0,
+    "lost": 0,
+    "deeper1mm": 0,
+    "samples": [],
+    "affected": {}
+   },
+   "high": {
+    "rays": 110592,
+    "hits": 110592,
+    "reverse": 0,
+    "lost": 0,
+    "deeper1mm": 0,
+    "samples": [],
+    "affected": {}
+   },
+   "side": {
+    "rays": 110592,
+    "hits": 60694,
+    "reverse": 0,
+    "lost": 0,
+    "deeper1mm": 0,
+    "samples": [],
+    "affected": {}
+   },
+   "back": {
+    "rays": 110592,
+    "hits": 34182,
+    "reverse": 0,
+    "lost": 0,
+    "deeper1mm": 0,
+    "samples": [],
+    "affected": {}
+   }
+  }
+ },
+ "far": {
+  "samples": 3374400,
+  "missingVisual": 240,
+  "missingProxy": 0,
+  "missingInside3mm": 0,
+  "wood": {
+   "visibleMM2": 3103649,
+   "collisionMiss": 0,
+   "aheadOfProxyMM": {
+    "min": -83.04,
+    "max": 35.926,
+    "absP50P95P99": [
+     34.724,
+     35.575,
+     35.707
+    ]
+   }
+  },
+  "iron": {
+   "visibleMM2": 248277,
+   "collisionMiss": 0,
+   "aheadOfProxyMM": {
+    "min": 34.538,
+    "max": 75.141,
+    "absP50P95P99": [
+     74.716,
+     75.009,
+     75.075
+    ]
+   }
+  },
+  "bronze": {
+   "visibleMM2": 22234,
+   "collisionMiss": 0,
+   "aheadOfProxyMM": {
+    "min": 75.571,
+    "max": 155.886,
+    "absP50P95P99": [
+     147.401,
+     154.853,
+     154.965
+    ]
+   }
+  },
+  "pinMM2": [
+   567,
+   569,
+   579,
+   567,
+   571,
+   574,
+   574,
+   578,
+   568,
+   567,
+   583,
+   575,
+   569,
+   570,
+   568,
+   584
+  ],
+  "lowerRingMM2": [
+   4247,
+   4277
+  ],
+  "seats": {
+   "pinToStrap": [
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.792,
+      "max": 1.815,
+      "absP50P95P99": [
+       1.804,
+       1.813,
+       1.815
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.641,
+      "max": 1.651,
+      "absP50P95P99": [
+       1.646,
+       1.65,
+       1.651
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.596,
+      "max": 1.63,
+      "absP50P95P99": [
+       1.615,
+       1.626,
+       1.629
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.805,
+      "max": 1.847,
+      "absP50P95P99": [
+       1.824,
+       1.839,
+       1.843
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.926,
+      "max": 1.966,
+      "absP50P95P99": [
+       1.947,
+       1.963,
+       1.965
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.372,
+      "max": 1.412,
+      "absP50P95P99": [
+       1.392,
+       1.41,
+       1.412
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.621,
+      "max": 1.646,
+      "absP50P95P99": [
+       1.633,
+       1.644,
+       1.645
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.932,
+      "max": 1.967,
+      "absP50P95P99": [
+       1.949,
+       1.963,
+       1.966
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.666,
+      "max": 1.708,
+      "absP50P95P99": [
+       1.687,
+       1.704,
+       1.707
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.476,
+      "max": 1.526,
+      "absP50P95P99": [
+       1.501,
+       1.521,
+       1.525
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.672,
+      "max": 1.704,
+      "absP50P95P99": [
+       1.688,
+       1.701,
+       1.703
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.947,
+      "max": 1.971,
+      "absP50P95P99": [
+       1.959,
+       1.968,
+       1.97
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.825,
+      "max": 1.841,
+      "absP50P95P99": [
+       1.833,
+       1.84,
+       1.84
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.667,
+      "max": 1.689,
+      "absP50P95P99": [
+       1.679,
+       1.688,
+       1.689
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.598,
+      "max": 1.617,
+      "absP50P95P99": [
+       1.607,
+       1.615,
+       1.616
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.989,
+      "max": 2.025,
+      "absP50P95P99": [
+       2.007,
+       2.021,
+       2.024
+      ]
+     }
+    }
+   ],
+   "strapToWood": [
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 2.184,
+      "max": 2.196,
+      "absP50P95P99": [
+       2.19,
+       2.195,
+       2.196
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.528,
+      "max": 1.614,
+      "absP50P95P99": [
+       1.571,
+       1.611,
+       1.614
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.357,
+      "max": 1.442,
+      "absP50P95P99": [
+       1.4,
+       1.434,
+       1.441
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 2.51,
+      "max": 2.592,
+      "absP50P95P99": [
+       2.551,
+       2.584,
+       2.59
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.018,
+      "max": 1.05,
+      "absP50P95P99": [
+       1.034,
+       1.047,
+       1.049
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 0.967,
+      "max": 1.021,
+      "absP50P95P99": [
+       0.994,
+       1.014,
+       1.018
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.666,
+      "max": 1.749,
+      "absP50P95P99": [
+       1.707,
+       1.741,
+       1.747
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 2.552,
+      "max": 2.589,
+      "absP50P95P99": [
+       2.571,
+       2.586,
+       2.588
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.711,
+      "max": 1.831,
+      "absP50P95P99": [
+       1.771,
+       1.82,
+       1.828
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 0.992,
+      "max": 1.074,
+      "absP50P95P99": [
+       1.033,
+       1.064,
+       1.071
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.869,
+      "max": 1.943,
+      "absP50P95P99": [
+       1.906,
+       1.941,
+       1.943
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 2.391,
+      "max": 2.465,
+      "absP50P95P99": [
+       2.428,
+       2.458,
+       2.463
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 2.001,
+      "max": 2.071,
+      "absP50P95P99": [
+       2.036,
+       2.063,
+       2.069
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.259,
+      "max": 1.3,
+      "absP50P95P99": [
+       1.28,
+       1.295,
+       1.298
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 1.455,
+      "max": 1.475,
+      "absP50P95P99": [
+       1.465,
+       1.473,
+       1.474
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 2.257,
+      "max": 2.326,
+      "absP50P95P99": [
+       2.292,
+       2.323,
+       2.326
+      ]
+     }
+    }
+   ],
+   "plateToWood": [
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 4.822,
+      "max": 4.909,
+      "absP50P95P99": [
+       4.866,
+       4.904,
+       4.908
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 5.291,
+      "max": 5.307,
+      "absP50P95P99": [
+       5.299,
+       5.305,
+       5.307
+      ]
+     }
+    }
+   ],
+   "pivotToPlate": [
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 4.93,
+      "max": 4.987,
+      "absP50P95P99": [
+       4.959,
+       4.981,
+       4.986
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 4.922,
+      "max": 4.967,
+      "absP50P95P99": [
+       4.945,
+       4.961,
+       4.965
+      ]
+     }
+    }
+   ],
+   "ringToPivot": [
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 5.778,
+      "max": 15.723,
+      "absP50P95P99": [
+       11.368,
+       15.372,
+       15.715
+      ]
+     }
+    },
+    {
+     "samples": 81,
+     "positive": 81,
+     "overlapMM": {
+      "min": 3.803,
+      "max": 14.492,
+      "absP50P95P99": [
+       9.971,
+       13.972,
+       14.328
+      ]
+     }
+    }
+   ]
+  },
+  "jointsMM": {
+   "0.6": [
+    34.514,
+    33.728,
+    33.921,
+    34.571,
+    34.735,
+    34.481,
+    34.086,
+    34.306,
+    35.051
+   ],
+   "1.42": [
+    35.057,
+    34.14,
+    33.862,
+    34.372,
+    34.668,
+    34.409,
+    33.88,
+    33.761,
+    34.566
+   ],
+   "2.07": [
+    35.326,
+    34.646,
+    34.072,
+    34.22,
+    34.743,
+    34.695,
+    34.058,
+    33.704,
+    34.095
+   ]
+  },
+  "culling": {
+   "front": {
+    "rays": 110592,
+    "hits": 35587,
+    "reverse": 0,
+    "lost": 0,
+    "deeper1mm": 0,
+    "samples": [],
+    "affected": {}
+   },
+   "low": {
+    "rays": 110592,
+    "hits": 95589,
+    "reverse": 0,
+    "lost": 0,
+    "deeper1mm": 0,
+    "samples": [],
+    "affected": {}
+   },
+   "high": {
+    "rays": 110592,
+    "hits": 110592,
+    "reverse": 0,
+    "lost": 0,
+    "deeper1mm": 0,
+    "samples": [],
+    "affected": {}
+   },
+   "side": {
+    "rays": 110592,
+    "hits": 60691,
+    "reverse": 0,
+    "lost": 0,
+    "deeper1mm": 0,
+    "samples": [],
+    "affected": {}
+   },
+   "back": {
+    "rays": 110592,
+    "hits": 34195,
+    "reverse": 0,
+    "lost": 0,
+    "deeper1mm": 0,
+    "samples": [],
+    "affected": {}
+   }
+  }
+ },
+ "change": {
+  "commonMM2": 3374068,
+  "farMinusNearMM": {
+   "min": -112.754,
+   "max": 117.637,
+   "absP50P95P99": [
+    0.1,
+    0.346,
+    4.848
+   ]
+  },
+  "wood": {
+   "iou": 0.999504,
+   "commonMM2": 3103221,
+   "farMinusNearMM": {
+    "min": -81.182,
+    "max": 34.961,
+    "absP50P95P99": [
+     0.107,
+     0.328,
+     0.403
+    ]
+   }
+  },
+  "iron": {
+   "iou": 0.979917,
+   "commonMM2": 243873,
+   "farMinusNearMM": {
+    "min": -31.914,
+    "max": 22.955,
+    "absP50P95P99": [
+     0.029,
+     5.688,
+     7.093
+    ]
+   }
+  },
+  "bronze": {
+   "iou": 0.841948,
+   "commonMM2": 21713,
+   "farMinusNearMM": {
+    "min": -15.601,
+    "max": 76.819,
+    "absP50P95P99": [
+     0.934,
+     4.185,
+     5.081
+    ]
+   }
+  }
+ }
+}

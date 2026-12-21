@@ -1,0 +1,2646 @@
+{
+ "script": "2477d4564a04b3c198cb1aa56fd3558c77d8a8ab73609221a75c18cdb842df1f",
+ "atlas": "565b16fde016000d65d30b1062301e73e978987ac571c9d0833cfae72e80d901",
+ "geometry": [
+  "83631d5e5af47d2955c6077f1be271d7d2917952f50e2c8caf2add5e5ac4a960",
+  "14d70e0fee76f9153ac2a31f8cb2deb5f259691bba843db08062363dd2905133"
+ ],
+ "cases": {
+  "ThornPalace": {
+   "kind": [
+    "palace",
+    5,
+    3,
+    2,
+    "house"
+   ],
+   "render": {
+    "roof": {
+     "rays": 331824,
+     "missed": 0
+    },
+    "front": {
+     "rays": 246333,
+     "missed": 0
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 253704,
+     "missed": 0
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 0
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 331824,
+     "missed": 0
+    },
+    "front": {
+     "rays": 246333,
+     "missed": 0
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 253704,
+     "missed": 0
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 331824,
+     "missed": 0
+    },
+    "front": {
+     "rays": 246333,
+     "missed": 0
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 253704,
+     "missed": 0
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 0
+    }
+   }
+  },
+  "Vicecanons": {
+   "kind": [
+    "imperial",
+    5,
+    3,
+    2,
+    "house"
+   ],
+   "render": {
+    "roof": {
+     "rays": 331824,
+     "missed": 0
+    },
+    "front": {
+     "rays": 246333,
+     "missed": 0
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 253704,
+     "missed": 0
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 0
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 331824,
+     "missed": 0
+    },
+    "front": {
+     "rays": 246333,
+     "missed": 0
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 253704,
+     "missed": 0
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 331824,
+     "missed": 0
+    },
+    "front": {
+     "rays": 246333,
+     "missed": 0
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 253704,
+     "missed": 0
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 0
+    }
+   }
+  },
+  "Riana": {
+   "kind": [
+    "dres",
+    3,
+    3,
+    2,
+    "house"
+   ],
+   "render": {
+    "roof": {
+     "rays": 198916,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 0
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 198916,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 198916,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 0
+    }
+   }
+  },
+  "SaintRoris": {
+   "kind": [
+    "temple",
+    3,
+    2,
+    2,
+    "house"
+   ],
+   "render": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   }
+  },
+  "ConclaveOne": {
+   "kind": [
+    "dres",
+    3,
+    2,
+    2,
+    "house"
+   ],
+   "render": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   }
+  },
+  "Nine": {
+   "kind": [
+    "imperial",
+    3,
+    2,
+    1,
+    "house"
+   ],
+   "render": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 68449,
+     "missed": 0
+    },
+    "right": {
+     "rays": 46920,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "left": {
+     "rays": 46920,
+     "missed": 0
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 68449,
+     "missed": 0
+    },
+    "right": {
+     "rays": 46920,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "left": {
+     "rays": 46920,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 68449,
+     "missed": 0
+    },
+    "right": {
+     "rays": 46920,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "left": {
+     "rays": 46920,
+     "missed": 0
+    }
+   }
+  },
+  "OldKeep": {
+   "kind": [
+    "imperial",
+    3,
+    2,
+    2,
+    "house"
+   ],
+   "render": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   }
+  },
+  "WestForge": {
+   "kind": [
+    "reed",
+    3,
+    3,
+    1,
+    "house"
+   ],
+   "render": {
+    "roof": {
+     "rays": 198916,
+     "missed": 0
+    },
+    "front": {
+     "rays": 68449,
+     "missed": 0
+    },
+    "right": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "left": {
+     "rays": 75820,
+     "missed": 0
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 198916,
+     "missed": 0
+    },
+    "front": {
+     "rays": 68449,
+     "missed": 0
+    },
+    "right": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "left": {
+     "rays": 75820,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 198916,
+     "missed": 0
+    },
+    "front": {
+     "rays": 68449,
+     "missed": 0
+    },
+    "right": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "left": {
+     "rays": 75820,
+     "missed": 0
+    }
+   }
+  },
+  "ResinShop": {
+   "kind": [
+    "reed",
+    3,
+    2,
+    1,
+    "house"
+   ],
+   "render": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 68449,
+     "missed": 0
+    },
+    "right": {
+     "rays": 46920,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "left": {
+     "rays": 46920,
+     "missed": 0
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 68449,
+     "missed": 0
+    },
+    "right": {
+     "rays": 46920,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "left": {
+     "rays": 46920,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 68449,
+     "missed": 0
+    },
+    "right": {
+     "rays": 46920,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "left": {
+     "rays": 46920,
+     "missed": 0
+    }
+   }
+  },
+  "GuildGranary": {
+   "kind": [
+    "dres",
+    3,
+    2,
+    2,
+    "warehouse"
+   ],
+   "render": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   }
+  },
+  "Ulvarys": {
+   "kind": [
+    "dres",
+    5,
+    3,
+    2,
+    "warehouse"
+   ],
+   "render": {
+    "roof": {
+     "rays": 331824,
+     "missed": 0
+    },
+    "front": {
+     "rays": 246333,
+     "missed": 0
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 253704,
+     "missed": 0
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 0
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 331824,
+     "missed": 0
+    },
+    "front": {
+     "rays": 246333,
+     "missed": 0
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 253704,
+     "missed": 0
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 331824,
+     "missed": 0
+    },
+    "front": {
+     "rays": 246333,
+     "missed": 0
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 253704,
+     "missed": 0
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 0
+    }
+   }
+  },
+  "DockTavern": {
+   "kind": [
+    "reed",
+    3,
+    3,
+    2,
+    "house"
+   ],
+   "render": {
+    "roof": {
+     "rays": 198916,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 0
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 198916,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 198916,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 152086,
+     "missed": 0
+    }
+   }
+  },
+  "Canal01": {
+   "kind": [
+    "reed",
+    3,
+    2,
+    2,
+    "house"
+   ],
+   "render": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   }
+  },
+  "Canal25": {
+   "kind": [
+    "dres",
+    3,
+    2,
+    1,
+    "house"
+   ],
+   "render": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 68449,
+     "missed": 0
+    },
+    "right": {
+     "rays": 46920,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "left": {
+     "rays": 46920,
+     "missed": 0
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 68449,
+     "missed": 0
+    },
+    "right": {
+     "rays": 46920,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "left": {
+     "rays": 46920,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 68449,
+     "missed": 0
+    },
+    "right": {
+     "rays": 46920,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 75820,
+     "missed": 0
+    },
+    "left": {
+     "rays": 46920,
+     "missed": 0
+    }
+   }
+  },
+  "MothBarracks": {
+   "kind": [
+    "imperial",
+    3,
+    2,
+    2,
+    "MothBarracks"
+   ],
+   "render": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   }
+  },
+  "MothCaptain": {
+   "kind": [
+    "imperial",
+    3,
+    2,
+    2,
+    "MothCaptain"
+   ],
+   "render": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   }
+  },
+  "MothBond": {
+   "kind": [
+    "imperial",
+    3,
+    2,
+    2,
+    "MothBond"
+   ],
+   "render": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   }
+  },
+  "MothArms": {
+   "kind": [
+    "imperial",
+    3,
+    2,
+    2,
+    "MothArms"
+   ],
+   "render": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "far": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   },
+   "collision": {
+    "roof": {
+     "rays": 123096,
+     "missed": 0
+    },
+    "front": {
+     "rays": 144715,
+     "missed": 0
+    },
+    "right": {
+     "rays": 94116,
+     "missed": 0
+    },
+    "rear": {
+     "rays": 152086,
+     "missed": 0
+    },
+    "left": {
+     "rays": 94116,
+     "missed": 0
+    }
+   }
+  }
+ },
+ "rooms": {
+  "HomeThorn_ThornPalace": {
+   "revision": "6d7712d6b85f489be82087be19c26508bae408c5ad9f14c49a421d562faef68a",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Rise": 1.35207,
+     "Work": 0.53665,
+     "Entry": 0.88574,
+     "Service": 1.53836,
+     "Loft": 0.67763
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Rise": 1.36508,
+     "Work": 0.53248,
+     "Entry": 0.88221,
+     "Service": 1.55009,
+     "Loft": 0.67353
+    }
+   }
+  },
+  "HomeThorn_Vicecanons": {
+   "revision": "dffc5bfb84c89dcbee1b521136a361c13e1a3f2ba0c3a23bc9fcce4f4d1d3c62",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Rise": 1.14286,
+     "Work": 0.53911,
+     "Entry": 0.88147,
+     "Service": 1.53546,
+     "Loft": 0.67906
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Rise": 1.14409,
+     "Work": 0.53308,
+     "Entry": 0.88138,
+     "Service": 1.55009,
+     "Loft": 0.67769
+    }
+   }
+  },
+  "HomeThorn_Riana": {
+   "revision": "dd98dc81725806c703db4e68c9fa15d1e3a16201c38669d073523d57b173baf8",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Rise": 1.03207,
+     "Work": 0.53806,
+     "Entry": 0.883,
+     "Service": 1.53898,
+     "Loft": 0.67602
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Rise": 1.02818,
+     "Work": 0.52966,
+     "Entry": 0.88117,
+     "Service": 1.55009,
+     "Loft": 0.67464
+    }
+   }
+  },
+  "HomeThorn_SaintRoris": {
+   "revision": "0773b0d18350f3ce667d2a3c23b38879009f96d3e9e04ca2b9ffc6961590c2a2",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Rise": 1.08994,
+     "Work": 0.49381,
+     "Entry": 0.97389,
+     "Service": 1.35874,
+     "Loft": 0.75894
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Rise": 1.08833,
+     "Work": 0.49198,
+     "Entry": 0.9733,
+     "Service": 1.35848,
+     "Loft": 0.75848
+    }
+   }
+  },
+  "HomeThorn_ConclaveOne": {
+   "revision": "7be64113b29a6ba079052672c7bd36717012c53e99d4536b5c28c2a2fb05d00c",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Rise": 1.08992,
+     "Work": 0.49447,
+     "Entry": 0.97271,
+     "Service": 1.3598,
+     "Loft": 0.7612
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Rise": 1.08643,
+     "Work": 0.4902,
+     "Entry": 0.9722,
+     "Service": 1.35993,
+     "Loft": 0.76109
+    }
+   }
+  },
+  "HomeThorn_Nine": {
+   "revision": "6f97145a4e29bb1659fcd99aa1ce0ef817f91cb29ddf97b5cad06667ba537b9a",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Work": 0.49441,
+     "Entry": 0.97233,
+     "Service": 1.53656
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Work": 0.49179,
+     "Entry": 0.97264,
+     "Service": 1.55009
+    }
+   }
+  },
+  "HomeThorn_OldKeep": {
+   "revision": "36b6a60f0b444acff036d6cae2722cfe7ecf070dd4895846c3a20868aaade1af",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Rise": 1.0929,
+     "Work": 0.49702,
+     "Entry": 0.97325,
+     "Service": 1.35644,
+     "Loft": 0.76167
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Rise": 1.08971,
+     "Work": 0.48857,
+     "Entry": 0.97345,
+     "Service": 1.35619,
+     "Loft": 0.76144
+    }
+   }
+  },
+  "HomeThorn_WestForge": {
+   "revision": "00690c828c6762edb5fca6fd78ef878c89e13329c0d0708087301c4645075df4",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Work": 0.53865,
+     "Entry": 0.88578,
+     "Service": 1.53931
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Work": 0.53109,
+     "Entry": 0.88252,
+     "Service": 1.55009
+    }
+   }
+  },
+  "HomeThorn_TollClerk": {
+   "revision": "8775dbe3ba4dbc8b70fa9312de77d28fadc31171784d504be1ed3006a20419ce",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Rise": 1.09505,
+     "Work": 0.49562,
+     "Entry": 0.97131,
+     "Service": 1.35826,
+     "Loft": 0.76011
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Rise": 1.09073,
+     "Work": 0.48957,
+     "Entry": 0.9713,
+     "Service": 1.35793,
+     "Loft": 0.75942
+    }
+   }
+  },
+  "HomeThorn_ResinShop": {
+   "revision": "41bc94ace3e3ac1867d047de958935fa1234e84c89a3ab5216a07088fab621de",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Work": 0.49535,
+     "Entry": 0.97218,
+     "Service": 1.53998
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Work": 0.49061,
+     "Entry": 0.97132,
+     "Service": 1.55009
+    }
+   }
+  },
+  "HomeThorn_GuildGranary": {
+   "revision": "3993498b7b312e86b20016acbee6aa4d84c495f96a3ba8c6be462a0b0f20dc5c",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Rise": 1.09326,
+     "Work": 0.4969,
+     "Entry": 0.97221,
+     "Service": 1.35735,
+     "Loft": 0.75997
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Rise": 1.09203,
+     "Work": 0.48902,
+     "Entry": 0.97185,
+     "Service": 1.35665,
+     "Loft": 0.75946
+    }
+   }
+  },
+  "HomeThorn_Cardruhn": {
+   "revision": "b3750104c95d65261ea73036ccfe35fdd2b69d60febd1f30de84819eef7fb05e",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Rise": 1.03083,
+     "Work": 0.53717,
+     "Entry": 0.88019,
+     "Service": 1.53971,
+     "Loft": 0.67971
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Rise": 1.02768,
+     "Work": 0.52859,
+     "Entry": 0.88101,
+     "Service": 1.55009,
+     "Loft": 0.67712
+    }
+   }
+  },
+  "HomeThorn_TearFactors": {
+   "revision": "ec8e85f1816d678b4c2454c11f8ccd585b81b17e167f0dccc8617aee76b9bf49",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Rise": 1.03091,
+     "Work": 0.535,
+     "Entry": 0.88516,
+     "Service": 1.53875,
+     "Loft": 0.67909
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Rise": 1.02688,
+     "Work": 0.53266,
+     "Entry": 0.88008,
+     "Service": 1.55009,
+     "Loft": 0.6774
+    }
+   }
+  },
+  "HomeThorn_Ulvarys": {
+   "revision": "d77b866013a27f0909a7776d14ba8c57ca8520ec111e6e271f317c42696d8a21",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Rise": 0.28396,
+     "Work": 0.53801,
+     "Entry": 0.88498,
+     "Service": 1.48009,
+     "Stacks": 1.06489,
+     "Factor": 1.05348,
+     "Loft": 0.6764
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Rise": 0.27896,
+     "Work": 0.53159,
+     "Entry": 0.88327,
+     "Service": 1.49009,
+     "Stacks": 1.0615,
+     "Factor": 1.05364,
+     "Loft": 0.6752
+    }
+   }
+  },
+  "HomeThorn_DockTavern": {
+   "revision": "9724d8f3bba161c46b245b934b830f4a84330c6af48a900fcd8811e52bcdb9d8",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Rise": 1.03199,
+     "Work": 0.53686,
+     "Entry": 0.88279,
+     "Service": 1.5391,
+     "Guest": 1.40949,
+     "Loft": 0.67554
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Rise": 1.02837,
+     "Work": 0.53143,
+     "Entry": 0.88235,
+     "Service": 1.55009,
+     "Guest": 1.40751,
+     "Loft": 0.67504
+    }
+   }
+  },
+  "HomeThorn_HideStore": {
+   "revision": "e9ee18def59cca4c07325158b30d7893ec48712e431250813dbb570abda9ff87",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Work": 0.49332,
+     "Entry": 0.97299,
+     "Service": 1.53522
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Work": 0.49034,
+     "Entry": 0.97281,
+     "Service": 1.55009
+    }
+   }
+  },
+  "HomeThorn_TwoLanterns": {
+   "revision": "e00f078b9ea2b003f01f34428cea2a5cdc1e923ab8ee17f0164f5336ca0c5356",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Work": 0.49016,
+     "Entry": 0.97313,
+     "Service": 1.53607
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Work": 0.48907,
+     "Entry": 0.97253,
+     "Service": 1.55009
+    }
+   }
+  },
+  "HomeThorn_Canal01": {
+   "revision": "54fa7e9b6eeea1c68615b79d816f47669e6660e43a5cdf7704a8c7c0b1a047e1",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Rise": 1.09114,
+     "Work": 0.49302,
+     "Entry": 0.97347,
+     "Service": 1.35847,
+     "Loft": 0.76111
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Rise": 1.09026,
+     "Work": 0.49205,
+     "Entry": 0.97311,
+     "Service": 1.35823,
+     "Loft": 0.76122
+    }
+   }
+  },
+  "HomeThorn_Canal02": {
+   "revision": "1cd3370216ea5747770ee79c07970200ced6c31d06dc44f543a27e14f775a1f6",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Work": 0.49879,
+     "Entry": 0.97097,
+     "Service": 1.53744
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Work": 0.49213,
+     "Entry": 0.97106,
+     "Service": 1.55009
+    }
+   }
+  },
+  "HomeThorn_Canal03": {
+   "revision": "a73ddf4159e8cb2af84065741e3e58e5e390aee8dcd2df423b03b7346070484d",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Work": 0.49512,
+     "Entry": 0.97212,
+     "Service": 1.53548
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Work": 0.48929,
+     "Entry": 0.97235,
+     "Service": 1.55009
+    }
+   }
+  },
+  "HomeThorn_Canal04": {
+   "revision": "349a2c2ce8c45bf33c3c11d9dc4f61f06260c7f255af70170c33bfe97280fb4d",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Work": 0.48934,
+     "Entry": 0.97364,
+     "Service": 1.5352
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Work": 0.49007,
+     "Entry": 0.97304,
+     "Service": 1.55009
+    }
+   }
+  },
+  "HomeThorn_Canal05": {
+   "revision": "b0606228b24253c7723de77ca88685d66965ea975bee500adedc41e986a4191d",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Rise": 1.09299,
+     "Work": 0.49743,
+     "Entry": 0.97323,
+     "Service": 1.35588,
+     "Loft": 0.75907
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Rise": 1.09074,
+     "Work": 0.49176,
+     "Entry": 0.9729,
+     "Service": 1.35572,
+     "Loft": 0.759
+    }
+   }
+  },
+  "HomeThorn_Canal06": {
+   "revision": "4a6dfabf545e868d4ba9cbaf40f961f54db20691c6947a99a9ae1247a67552fd",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Work": 0.49394,
+     "Entry": 0.97447,
+     "Service": 1.53663
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Work": 0.49091,
+     "Entry": 0.97421,
+     "Service": 1.55009
+    }
+   }
+  },
+  "HomeThorn_Canal07": {
+   "revision": "80fa200538fa1166de277906ca6a45e761f35a742a683524f20a70a48144da22",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Work": 0.49443,
+     "Entry": 0.97586,
+     "Service": 1.53692
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Work": 0.49164,
+     "Entry": 0.97528,
+     "Service": 1.55009
+    }
+   }
+  },
+  "HomeThorn_Canal08": {
+   "revision": "ea63d8597e47ca88b97e44fc575b155df266e13f8bdabe3845ab0a8a7a606a8a",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Work": 0.49201,
+     "Entry": 0.97357,
+     "Service": 1.53953
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Work": 0.49092,
+     "Entry": 0.97354,
+     "Service": 1.55009
+    }
+   }
+  },
+  "HomeThorn_Canal09": {
+   "revision": "980fcbcf683598f752aa02802f55e9449e348fba01935660241a0869cfab2070",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Work": 0.49454,
+     "Entry": 0.97284,
+     "Service": 1.53929
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Work": 0.49104,
+     "Entry": 0.97199,
+     "Service": 1.55009
+    }
+   }
+  },
+  "HomeThorn_Canal10": {
+   "revision": "02b5fdc4f39699d31b8d3cd24a186b9235a1e65985f9311eced42b5a45083837",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Rise": 1.09227,
+     "Work": 0.49428,
+     "Entry": 0.97251,
+     "Service": 1.35783,
+     "Loft": 0.75998
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Rise": 1.08838,
+     "Work": 0.49033,
+     "Entry": 0.97207,
+     "Service": 1.35798,
+     "Loft": 0.75971
+    }
+   }
+  },
+  "HomeThorn_Canal11": {
+   "revision": "5fbba503cef9ff5d04ccb4fa98470a6fafe3858f1668e25e29daffa24f19ec4f",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Work": 0.495,
+     "Entry": 0.97324,
+     "Service": 1.5363
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Work": 0.49264,
+     "Entry": 0.97255,
+     "Service": 1.55009
+    }
+   }
+  },
+  "HomeThorn_Canal12": {
+   "revision": "23b33d7c8d34d69ad657e899530a8ba9d3c959771e2c8c96ca400abbc1d5592d",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Rise": 1.09076,
+     "Work": 0.49279,
+     "Entry": 0.97496,
+     "Service": 1.35812,
+     "Loft": 0.75977
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Rise": 1.08862,
+     "Work": 0.48994,
+     "Entry": 0.97495,
+     "Service": 1.35796,
+     "Loft": 0.75931
+    }
+   }
+  },
+  "HomeThorn_Canal13": {
+   "revision": "c3e92aefe66e7fa88fd3c0a2553ef4828ad1a024e73317b11be4af4348dfc28e",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Work": 0.49451,
+     "Entry": 0.97235,
+     "Service": 1.53624
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Work": 0.48995,
+     "Entry": 0.97249,
+     "Service": 1.55009
+    }
+   }
+  },
+  "HomeThorn_Canal14": {
+   "revision": "785977365223c71cde7f0fcf873d1667a19f4e428eeac97cba77cd8b3a7502e5",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Work": 0.49036,
+     "Entry": 0.97387,
+     "Service": 1.54076
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Work": 0.49062,
+     "Entry": 0.97233,
+     "Service": 1.55009
+    }
+   }
+  },
+  "HomeThorn_Canal15": {
+   "revision": "05fc2e4a4ce8d5d3d9d7c9205b0fef0b27237865a7c09a855366d61a9916a438",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Work": 0.49344,
+     "Entry": 0.97564,
+     "Service": 1.53799
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Work": 0.4886,
+     "Entry": 0.97516,
+     "Service": 1.55009
+    }
+   }
+  },
+  "HomeThorn_Canal16": {
+   "revision": "22a54ba0890136a179df99e7d7edb3a78dfea2d4fc7d668b3308383ecb8ad067",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Work": 0.49273,
+     "Entry": 0.97386,
+     "Service": 1.5375
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Work": 0.4893,
+     "Entry": 0.97368,
+     "Service": 1.55009
+    }
+   }
+  },
+  "HomeThorn_Canal17": {
+   "revision": "9494c5c55dac390ebf50ec2897b375e1a8c74ed97c02a569f3bdd7336e711a7f",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Work": 0.49627,
+     "Entry": 0.97237,
+     "Service": 1.53439
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Work": 0.4907,
+     "Entry": 0.9721,
+     "Service": 1.55009
+    }
+   }
+  },
+  "HomeThorn_Canal18": {
+   "revision": "6f892b8441b25d8ea7028c5ec704151b88b4ce39af7c5c4e97afcbef66b45b6d",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Work": 0.49245,
+     "Entry": 0.97484,
+     "Service": 1.54072
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Work": 0.48957,
+     "Entry": 0.97415,
+     "Service": 1.55009
+    }
+   }
+  },
+  "HomeThorn_Canal19": {
+   "revision": "bff20f60747519f944a84a381617816df3705ca7b05033ffb4e847dc3e07c0f9",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Rise": 1.09068,
+     "Work": 0.49345,
+     "Entry": 0.97473,
+     "Service": 1.35826,
+     "Loft": 0.76033
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Rise": 1.08881,
+     "Work": 0.49052,
+     "Entry": 0.97475,
+     "Service": 1.35835,
+     "Loft": 0.76047
+    }
+   }
+  },
+  "HomeThorn_Canal20": {
+   "revision": "69afdf8f0f909247085f9b06b44b289a5009ec9f3f9f9fabbd69b476bdf5c3f8",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Work": 0.49267,
+     "Entry": 0.97468,
+     "Service": 1.53894
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Work": 0.49078,
+     "Entry": 0.9742,
+     "Service": 1.55009
+    }
+   }
+  },
+  "HomeThorn_Canal21": {
+   "revision": "81975762a94edd6e1022f58279dc4aeb18cc178dcd185b532fe2c2a346a9cc00",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Work": 0.49579,
+     "Entry": 0.97373,
+     "Service": 1.53675
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Work": 0.49089,
+     "Entry": 0.97296,
+     "Service": 1.55009
+    }
+   }
+  },
+  "HomeThorn_Canal22": {
+   "revision": "204881931d5f4a386c649470a69c4b55bd507cdccfc3f9d9df9e33c1528d9101",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Work": 0.49197,
+     "Entry": 0.97197,
+     "Service": 1.54017
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Work": 0.4905,
+     "Entry": 0.97165,
+     "Service": 1.55009
+    }
+   }
+  },
+  "HomeThorn_Canal23": {
+   "revision": "3ec15ce8552db462d4c30095203332bd332a15168ba55665f0a94bd37c08afea",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Work": 0.49493,
+     "Entry": 0.97545,
+     "Service": 1.53932
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Work": 0.4903,
+     "Entry": 0.9749,
+     "Service": 1.55009
+    }
+   }
+  },
+  "HomeThorn_Canal24": {
+   "revision": "7a9a8b9ffb4c58b798755b36c45315b8d6982a082daeae4cb94ec79222b931e8",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Work": 0.49033,
+     "Entry": 0.97471,
+     "Service": 1.5371
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Work": 0.49111,
+     "Entry": 0.97443,
+     "Service": 1.55009
+    }
+   }
+  },
+  "HomeThorn_Canal25": {
+   "revision": "74dc2f774b04e76e16119430b7ba5803cc922ada60216bed87971bdf018c4617",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Work": 0.49254,
+     "Entry": 0.97319,
+     "Service": 1.53703
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Work": 0.48806,
+     "Entry": 0.97291,
+     "Service": 1.55009
+    }
+   }
+  },
+  "HomeThorn_Canal26": {
+   "revision": "f76893bb2b3195919caf0b92d0fa035c2914e1af0f8e352b758a3919aeaf89a9",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Work": 0.49294,
+     "Entry": 0.97293,
+     "Service": 1.53585
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Work": 0.49099,
+     "Entry": 0.97271,
+     "Service": 1.55009
+    }
+   }
+  },
+  "HomeThorn_Canal27": {
+   "revision": "41b31584e8869aa6ffcb3385f12a774df1c9df9d64d79d2c9220c7f5c53a64e7",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Rise": 1.09198,
+     "Work": 0.49432,
+     "Entry": 0.97389,
+     "Service": 1.35682,
+     "Loft": 0.76197
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Rise": 1.09013,
+     "Work": 0.4905,
+     "Entry": 0.9742,
+     "Service": 1.35689,
+     "Loft": 0.76128
+    }
+   }
+  },
+  "HomeThorn_Canal28": {
+   "revision": "8e094897cc1b1f1b33ac67a47cc5d8cd7cd12069dc5e2cf64e2412140f676412",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Work": 0.49379,
+     "Entry": 0.97241,
+     "Service": 1.53481
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Work": 0.48804,
+     "Entry": 0.97218,
+     "Service": 1.55009
+    }
+   }
+  },
+  "HomeThorn_MothBarracks": {
+   "revision": "a9f6da4650261e40882fc3322e76db0d33a3a81ad77f97699ca4fbee181f46e5",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Rise": 1.09124,
+     "Work": 0.49313,
+     "Entry": 0.97171,
+     "Bunks": 0.98883,
+     "Loft": 0.76013
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Rise": 1.08988,
+     "Work": 0.49206,
+     "Entry": 0.97165,
+     "Bunks": 0.98805,
+     "Loft": 0.75958
+    }
+   }
+  },
+  "HomeThorn_MothCaptain": {
+   "revision": "9813cb92ad385355aae1d8fa51d40119e8e0269bbd79a5672b009f499fc55a8b",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Rise": 1.09495,
+     "Work": 0.48997,
+     "Entry": 0.97083,
+     "Loft": 0.76057
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Rise": 1.09076,
+     "Work": 0.48952,
+     "Entry": 0.97062,
+     "Loft": 0.76017
+    }
+   }
+  },
+  "HomeThorn_MothBond": {
+   "revision": "e1419ef9f141bb97771199d968bbd144d480c3081dff83e74769bc3da2bdd56f",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Rise": 0.84576,
+     "Work": 0.31063,
+     "Entry": 0.9416,
+     "Guard": 0.92243,
+     "Store": 0.73827,
+     "Loft": 0.76004
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Rise": 0.8522,
+     "Work": 0.31975,
+     "Entry": 0.94621,
+     "Guard": 0.9226,
+     "Store": 0.7376,
+     "Loft": 0.75959
+    }
+   }
+  },
+  "HomeThorn_MothArms": {
+   "revision": "1f8222430e6e2f8c9449f0cbaea3a2acad4691d73677a8f6b9fe7c5c018d821c",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01066,
+     "Rise": 1.09321,
+     "Work": 0.49677,
+     "Entry": 0.97452,
+     "Counter": 1.12635,
+     "Loft": 0.75839
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.01526,
+     "Rise": 1.09026,
+     "Work": 0.49105,
+     "Entry": 0.97374,
+     "Counter": 1.12528,
+     "Loft": 0.75862
+    }
+   }
+  },
+  "QueenCabin": {
+   "revision": "1271f40bfc377108b794d9ca2f1b7a305fb461c035f36f36e885b1c53d7241b5",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.03598,
+     "Trader": 0.326,
+     "TraderDoor": 0.09646
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 1.03598,
+     "Trader": 0.32617,
+     "TraderDoor": 0.09547
+    }
+   }
+  },
+  "QueenHold": {
+   "revision": "c6c497586ecd0f6cc1d2b83b3563d48081333838c5f352e105997722605caf84",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 0.44971,
+     "Coast": 0.68934,
+     "Trap": 0.4684
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 0.43954,
+     "Coast": 0.68292,
+     "Trap": 0.46948
+    }
+   }
+  },
+  "PacketHold": {
+   "revision": "9104cf8386e304a494b8204f0a438f20a88223dd9baa28218143983dc2c9da50",
+   "near": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 0.56004,
+     "Lighter": 0.79676,
+     "SaltBilge": 0.57829
+    }
+   },
+   "far": {
+    "raysPerEye": 16384,
+    "escaped": 0,
+    "nearestMetres": {
+     "@arrival": 0.55977,
+     "Lighter": 0.79169,
+     "SaltBilge": 0.57042
+    }
+   }
+  }
+ }
+}
