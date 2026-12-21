@@ -1,0 +1,160 @@
+{
+ "folder": "patina",
+ "cameras": {
+  "main": [
+   "detail-near",
+   "detail-grey",
+   "detail-mid"
+  ],
+  "low": [
+   "underside-near",
+   "underside-grey",
+   "underside-mid"
+  ]
+ },
+ "keys": [],
+ "cells": {
+  "A1": [
+   "Left drip lip",
+   "main",
+   [
+    119,
+    192,
+    153,
+    107
+   ],
+   "The first corner has an irregular nick and dark lower face. Its yellow crust is weaker than in the study."
+  ],
+  "B1": [
+   "Coping bed",
+   "main",
+   [
+    226,
+    161,
+    212,
+    123
+   ],
+   "Near separates the two beds with a deep dark joint. Mid keeps a narrow break and sacrifices the rounded edge."
+  ],
+  "C1": [
+   "Coping runoff",
+   "main",
+   [
+    422,
+    115,
+    225,
+    143
+   ],
+   "Stains cross the seam onto the green stone. The diagonal highlight shows the first straight mid silhouette."
+  ],
+  "D1": [
+   "High return",
+   "main",
+   [
+    626,
+    65,
+    232,
+    194
+   ],
+   "Deep projection at right, close shape retained at mid. Return foreshortened at this lens. Inspect with the rake view."
+  ],
+  "A2": [
+   "Outer wave and eye",
+   "main",
+   [
+    118,
+    269,
+    172,
+    142
+   ],
+   "Red wave stands off the green back with a shadow. Mid disc shows polygon edges. Pitting carries through both."
+  ],
+  "B2": [
+   "Central roundel",
+   "main",
+   [
+    291,
+    218,
+    201,
+    168
+   ],
+   "Central ring kept. Both passes lose the chisel marks in the study. Green is mottled and dark."
+  ],
+  "C2": [
+   "Trough at joint",
+   "main",
+   [
+    458,
+    171,
+    204,
+    200
+   ],
+   "Joint crosses the trough cleanly. The near shadow under the crest fades at mid. See the paired low camera for the groove just below."
+  ],
+  "D2": [
+   "Outer bearing",
+   "main",
+   [
+    640,
+    179,
+    233,
+    237
+   ],
+   "Two red steps turn the end. Cap remains broad with no isolated flake on its upper arris."
+  ],
+  "A3": [
+   "Tile band return",
+   "main",
+   [
+    108,
+    386,
+    259,
+    192
+   ],
+   "Five green tiles modelled separately at near. They turn into one dark stripe at mid. Pier cap joint still reads."
+  ],
+  "B3": [
+   "Groove left termination",
+   "low",
+   [
+    115,
+    319,
+    282,
+    193
+   ],
+   "The narrow strip at top of this tile is contiguous with B2. Low view resolves left termination before the seat. The room beyond is unbuilt."
+  ],
+  "C3": [
+   "Groove right termination",
+   "low",
+   [
+    390,
+    231,
+    344,
+    209
+   ],
+   "The continuation of C2 stops inside the right support. Both cuts preserve the score. The opening beyond has no roof backing yet."
+  ],
+  "D3": [
+   "Pier shoulder",
+   "main",
+   [
+    648,
+    337,
+    230,
+    259
+   ],
+   "Pits and green specks reach the upper joint. Mid loses tessera joints and exposes a sharper shaft corner. Inspect at the actual switch."
+  ]
+ },
+ "images": {
+  "detail-near": "c6f284a915448213ebae8827b03ea55757fef86a9a3f7eb516645b810d3a2e84",
+  "detail-grey": "9f315f122a02653583b2f79fc495771377dfb1726fadeedccc68bac8e6c3f58c",
+  "detail-mid": "0f65a9573e7cb128c37bbf2bd54447bf02c37051327f4b94cceb315ef8a73253",
+  "underside-near": "11304f043ea1cfc500e26033abf04f477b0fd19af81fdebb205d2a6206d0157d",
+  "underside-grey": "6a104e39035def8e648b0f3acde81b0f9d3f5edb270ca677429aac7a2de5106b",
+  "underside-mid": "07629864d8e101028a9d1eb1d0a4d4335ef747bb351086a49ded1153a244820e"
+ },
+ "source": "d7f1deaa0830015c1334744e111fbbabecf97917f4dec362eb626664244a46fe",
+ "missing": []
+}

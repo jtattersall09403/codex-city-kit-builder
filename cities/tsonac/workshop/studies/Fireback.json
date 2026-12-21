@@ -1,0 +1,152 @@
+{
+ "folder": "forge/trial",
+ "cameras": {
+  "main": [
+   "near",
+   "grey",
+   "mid"
+  ]
+ },
+ "keys": [],
+ "cells": {
+  "A1": [
+   "Left arris",
+   "main",
+   [
+    200,
+    102,
+    125,
+    115
+   ],
+   "Left end of the sheet sits over the stone step. Rivet line runs out before the corner. Mid retains two heads."
+  ],
+  "B1": [
+   "Flue and left seam",
+   "main",
+   [
+    307,
+    44,
+    107,
+    152
+   ],
+   "Flue cap and seam project from the cheek. Raised bosses drop out along the mid seam. Iron lacks a sunlit hammered highlight."
+  ],
+  "C1": [
+   "Hood right seam",
+   "main",
+   [
+    412,
+    42,
+    140,
+    159
+   ],
+   "Right hip reads in both cuts. At mid the sloped joint becomes a thin line. Review under changing light."
+  ],
+  "D1": [
+   "Rivet return",
+   "main",
+   [
+    506,
+    105,
+    151,
+    114
+   ],
+   "Lower seam and two bosses survive at mid. The rolled edge is straight and continuous along the return."
+  ],
+  "A2": [
+   "Left plate",
+   "main",
+   [
+    206,
+    194,
+    101,
+    224
+   ],
+   "Double tile course carries a few light pieces. Mid retains green colour. Square spiral and four pins still read."
+  ],
+  "B2": [
+   "Spring and soot",
+   "main",
+   [
+    270,
+    171,
+    170,
+    215
+   ],
+   "Spring cuts are crisp. Grey reveals overly regular courses on the fireback. Soot deposit should extend below the arch."
+  ],
+  "C2": [
+   "Keystone and heat tiles",
+   "main",
+   [
+    410,
+    170,
+    148,
+    223
+   ],
+   "Keystone has four red pieces even at mid. The dark upper courses form a diagonal patch with an abrupt edge."
+  ],
+  "D2": [
+   "Right plate",
+   "main",
+   [
+    528,
+    189,
+    126,
+    234
+   ],
+   "The step and copper-coloured spiral carry through the switch. Inner return is clean pale stone close to the fire."
+  ],
+  "A3": [
+   "Drain and plinth",
+   "main",
+   [
+    199,
+    439,
+    116,
+    162
+   ],
+   "Grate has real bars visible in grey. Finished channels almost vanish from this camera. Inspect the shoe lens."
+  ],
+  "B3": [
+   "Fireback left",
+   "main",
+   [
+    281,
+    345,
+    158,
+    260
+   ],
+   "Fireback sits behind a broad dark slab. The left front arris lacks accumulated chips and coal dust."
+  ],
+  "C3": [
+   "Hearth front",
+   "main",
+   [
+    396,
+    382,
+    161,
+    216
+   ],
+   "Flat hearth retains the working reserve. Edge reads as a straight dark line. Check feet and marker exits on the real base."
+  ],
+  "D3": [
+   "Far drain",
+   "main",
+   [
+    534,
+    419,
+    163,
+    176
+   ],
+   "Grate and its stone surround have depth. Mid loses the four corner pins. Verify wet contrast before installation."
+  ]
+ },
+ "images": {
+  "near": "3439e5a8bd1884661fb6c5e16f8d5530402eead00626502d97068bcac09e8f95",
+  "grey": "1d18f7eac4fde298fc7bcf3390a05d68e85b8fbea12d3f3adfa8985e35e6672e",
+  "mid": "c014e1887b1e02b648bac499f50c7fb3821dc169d30787722d330c84a94b7633"
+ },
+ "source": "58846aaa3580d13d4f49cc291d1dbb97c5d3c6093bf79a05b314ebdfaa61e26f",
+ "missing": []
+}

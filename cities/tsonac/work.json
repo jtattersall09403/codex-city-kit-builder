@@ -12,7 +12,7 @@
       "title": "Calibrate Stone-Sleeper construction and the buried layers",
       "area": "Cultural references and scale",
       "finding": "The new inlet panorama governs composition. Its scale and the separate compass generations need checks against player dimensions.",
-      "next": "Compare measured ashlar and carved cornice coupons to the lane. Add a scaled sample per indoor and outdoor family, including the Velothi niche and Ayleid ribs. Track the exact current input digests.",
+      "next": "Check the two earlier stone traditions, screens and wall finishes. Resolve the scale and forge sightline with measured upper and lower approaches.",
       "accept": "Each family has a dated source, dimensions, local fabrication and load path. All twelve study features have inspected grey and finished matches and a same-lens forced-mid check.",
       "status": "active",
       "requires": [],
@@ -20,7 +20,8 @@
       "tested": true,
       "evidence": [
         "Checked 19 source PNGs and four full compass crops. All four quadrants match their references pixel for pixel.",
-        "Discovery held-out errors are 35 px at the crane and 216.3 px at the forge. The south view places the West Way arch across the Hist. Workshop scale remains open."
+        "Discovery held-out errors are 35 px at the crane and 216.3 px at the forge. The south view places the West Way arch across the Hist. Workshop scale remains open.",
+        "18 shared parts surveyed at both cuts. The 3.60 m lintel was assessed against 12 enlarged matches on two builds."
       ],
       "links": []
     },
@@ -30,17 +31,19 @@
       "title": "Prove dry and damp masonry and indoor returns",
       "area": "Profiles, bearings and joints",
       "finding": "Clean bearing planes must survive wear on the visible stone, especially around corners, soffits, rebates and stair nosings.",
-      "next": "Probe thick and thin variants, repeats, pier and header joints, coping returns, step ends and cut stone reveals at grazing angles.",
+      "next": "Verify the ends, adjacent wall, steps and interior reveal under moving light. Resolve the remaining flat arrises and fit contacts.",
       "accept": "Measurements in millimetres and enlarged front, reverse and underside pairs show supported, closed joints and intentional wear through the switch.",
-      "status": "queued",
+      "status": "active",
       "requires": [
         "L1-01"
       ],
       "gates": [
         "near"
       ],
-      "tested": false,
-      "evidence": [],
+      "tested": true,
+      "evidence": [
+        "1,798 contact probes per cut at the market beam. Minimum measured overlap 4.392 mm near, 4.596 mm mid."
+      ],
       "links": []
     },
     {
@@ -49,17 +52,19 @@
       "title": "Preserve scale patterns and the material distinction between heritage layers",
       "area": "Relief, pigment and surface response",
       "finding": "Sunlit mineral paint, soot, damp courses, woven screens, hide and worked iron respond differently to distance and light.",
-      "next": "Inspect grey relief, uncapped colour, grazing light and compressed DDS. Audit UV density, tangent basis, normals, dirt masks and alpha on both faces.",
+      "next": "Check specular motion, sheltered variation and 1K normal response. Tune the soot, tide and exposed pigments.",
       "accept": "Texture scale, silhouette, colour variation and highlights hold across representative placements, distances, exposure and actual mips.",
-      "status": "queued",
+      "status": "active",
       "requires": [
         "L1-01"
       ],
       "gates": [
         "relief"
       ],
-      "tested": false,
-      "evidence": [],
+      "tested": true,
+      "evidence": [
+        "The revised 1K freestone and patina normal p95 errors dropped to 10.12 and 10.48 degrees."
+      ],
       "links": []
     },
     {
@@ -68,15 +73,17 @@
       "title": "Measure wet edges, raft stock and integration clearances",
       "area": "Bank, water and vegetation contacts",
       "finding": "The raft loads stone while passengers use the same landing. The Hist roots and surrounding foliage use owned assets.",
-      "next": "Measure log joints, mooring contacts, wet steps, tide staining, drainage lips, plant sockets and root-ring clearance. Prototype fitted growth only for an unresolved contact.",
+      "next": "Work the exposed returns and mat ends, test the joint to the quay, and check the owned Hist, branches, pole and root envelopes.",
       "accept": "Two water and bank contexts pass both cuts. Root and foliage envelopes preserve sightlines and access. All asset sources and exceptions have owners.",
-      "status": "queued",
+      "status": "active",
       "requires": [
         "L1-01"
       ],
       "gates": [],
-      "tested": false,
-      "evidence": [],
+      "tested": true,
+      "evidence": [
+        "Two reconstructed bank transects at three water levels each. 288 mm minimum under keel. Centred actor sweep passed."
+      ],
       "links": []
     },
     {
@@ -85,15 +92,17 @@
       "title": "Check fixed fittings and interfaces for usable items",
       "area": "Fixtures and household craft",
       "finding": "Crane parts, lamp seats, forge hardware, woven sign discs, sockets and interior furniture have different owners and interaction volumes.",
-      "next": "Test bearings, mounting offsets, pivots and approach zones against the current Thorn usable stock and furnishing contracts. Retain clearances pending native models.",
+      "next": "Test the real workstation and animation sweep. Check the crane, sign and lamp interfaces, blind, ledges and indoor fixtures.",
       "accept": "Stationary detail, native item allowances, working clearances, lamp positions and variation survive measured repetitions and material changes.",
-      "status": "queued",
+      "status": "active",
       "requires": [
         "L1-01"
       ],
       "gates": [],
-      "tested": false,
-      "evidence": [],
+      "tested": true,
+      "evidence": [
+        "Reworked forge clears the original 223 mm stress case and measured contacts agree within 2 mm across near, mid and collision. Seven shapes, 10,890 near triangles."
+      ],
       "links": []
     },
     {
@@ -102,9 +111,9 @@
       "title": "Read back the game cuts and measure repeat costs",
       "area": "SSE stock and collision",
       "finding": "Shared source geometry alone cannot demonstrate the installed surface, route or performance.",
-      "next": "Compare masters, near, forced mid and collision. Measure packed and modular shape, vertex, triangle, texture and light costs under the densest repeats.",
+      "next": "Recheck the leading collision faces, unique costs and moving light overlap in placed work. Reserve distinct Tsonac material bindings.",
       "accept": "Independent NIF and DDS readback, matching pose comparisons and navigation probes preserve material, silhouette, contact and actual openings within documented budgets.",
-      "status": "queued",
+      "status": "active",
       "requires": [
         "L1-02",
         "L1-03",
@@ -115,8 +124,10 @@
         "nif",
         "budget"
       ],
-      "tested": false,
-      "evidence": [],
+      "tested": true,
+      "evidence": [
+        "12 weathered lintels cost 60 shapes per cut and 95,436 near triangles. 1,528 front rays hit collision over 100 mm early."
+      ],
       "links": []
     },
     {
