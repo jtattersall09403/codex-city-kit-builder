@@ -1,0 +1,605 @@
+{
+  "schema": 1,
+  "status": "design allowances before measurement",
+  "assets": {
+    "forge": {
+      "use": "craft",
+      "type": "FURN",
+      "words": [
+        "forge"
+      ],
+      "keyword": "CraftingSmithingForge"
+    },
+    "grind": {
+      "use": "craft",
+      "type": "FURN",
+      "words": [
+        "grind"
+      ],
+      "keyword": "CraftingSmithingSharpeningWheel"
+    },
+    "armour": {
+      "use": "craft",
+      "type": "FURN",
+      "words": [
+        "workbench"
+      ],
+      "keyword": "CraftingSmithingArmorTable"
+    },
+    "tan": {
+      "use": "craft",
+      "type": "FURN",
+      "words": [
+        "tanning"
+      ],
+      "keyword": "CraftingTanningRack"
+    },
+    "alchemy": {
+      "use": "craft",
+      "type": "FURN",
+      "words": [
+        "alchemy"
+      ],
+      "keyword": "WICraftingAlchemy"
+    },
+    "pot": {
+      "use": "craft",
+      "type": "FURN",
+      "words": [
+        "cook"
+      ],
+      "keyword": "CraftingCookpot"
+    },
+    "bed": {
+      "use": "sleep",
+      "type": "FURN",
+      "words": [
+        "bed"
+      ],
+      "places": 1
+    },
+    "seat": {
+      "use": "sit",
+      "type": "FURN",
+      "words": [
+        "bench"
+      ],
+      "places": 1
+    },
+    "chest": {
+      "use": "open",
+      "type": "CONT",
+      "words": [
+        "chest"
+      ]
+    },
+    "blessing": {
+      "use": "activate",
+      "type": "ACTI",
+      "words": [
+        "shrine"
+      ]
+    }
+  },
+  "requests": [
+    {
+      "host": "Forge",
+      "zone": "arcade",
+      "asset": "forge",
+      "id": "forge-and-anvil",
+      "seq": [
+        3,
+        4
+      ],
+      "why": "Reserve a complete working forge with anvil. Prove both functions or split and remeasure."
+    },
+    {
+      "host": "Forge",
+      "zone": "arcade",
+      "asset": "grind",
+      "id": "sharpening",
+      "seq": [
+        5
+      ],
+      "why": "Grinding wheel and sit or lean envelope."
+    },
+    {
+      "host": "Forge",
+      "zone": "arcade",
+      "asset": "armour",
+      "id": "armour",
+      "seq": [
+        6
+      ],
+      "why": "Armour improvement with swinging tools."
+    },
+    {
+      "host": "HuntersHouse",
+      "zone": "terrace",
+      "asset": "tan",
+      "id": "tanning",
+      "seq": [
+        7
+      ],
+      "why": "Work the outside hide rack."
+    },
+    {
+      "host": "SapSeller",
+      "zone": "shop",
+      "asset": "alchemy",
+      "id": "alchemy",
+      "seq": [
+        9
+      ],
+      "why": "Mix potions with counter open."
+    },
+    {
+      "host": "QuayHouse",
+      "zone": "guest",
+      "asset": "bed",
+      "id": "rent",
+      "seq": [
+        14
+      ],
+      "why": "Rental only, isolated from resident routines."
+    },
+    {
+      "host": "QuayHouse",
+      "zone": "kitchen",
+      "asset": "pot",
+      "id": "cook",
+      "seq": [
+        15
+      ],
+      "why": "Cook inside the fixed hearth opening."
+    },
+    {
+      "host": "HistSquare",
+      "zone": "ring",
+      "asset": "blessing",
+      "id": "blessing",
+      "seq": [
+        16
+      ],
+      "why": "Test a shrine activator compatible with the ring. Review script if the project supplies its own interaction."
+    },
+    {
+      "host": "HistSquare",
+      "zone": "ring",
+      "asset": "seat",
+      "id": "minder-seat",
+      "seq": [],
+      "why": "Minder listens to petitioners at the ring. Preserve step profile and review hidden marker needs."
+    },
+    {
+      "host": "Xanmeer",
+      "zone": "council",
+      "asset": "seat",
+      "id": "council-west",
+      "seq": [],
+      "why": "Elder seat facing speaker."
+    },
+    {
+      "host": "Xanmeer",
+      "zone": "council",
+      "asset": "seat",
+      "id": "council-east",
+      "seq": [],
+      "why": "Second elder seat, simultaneous use."
+    },
+    {
+      "host": "QuarryHouse",
+      "zone": "dormitory",
+      "asset": "chest",
+      "id": "crew-chest",
+      "seq": [],
+      "why": "Secure the quarry crew’s shared goods."
+    },
+    {
+      "host": "QuayHouse",
+      "zone": "dining",
+      "asset": "seat",
+      "id": "guest-seat",
+      "seq": [],
+      "why": "Buyer from Thorn at the shared meal."
+    },
+    {
+      "host": "QuayHouse",
+      "zone": "dining",
+      "asset": "seat",
+      "id": "visitor-seat",
+      "seq": [],
+      "why": "Visiting player at the shared meal."
+    },
+    {
+      "host": "TreeMindersHall",
+      "zone": "study",
+      "asset": "seat",
+      "id": "teacher-seat",
+      "seq": [],
+      "why": "Teacher holds private consultations."
+    },
+    {
+      "host": "TreeMindersHall",
+      "zone": "study",
+      "asset": "seat",
+      "id": "pupil-seat",
+      "seq": [],
+      "why": "Student sits across the teaching mat."
+    },
+    {
+      "host": "HearthCourt",
+      "zone": "court",
+      "asset": "pot",
+      "id": "court-pot",
+      "seq": [],
+      "why": "Family cooking visible in the rooftop study. Keep distinct from the inn service."
+    },
+    {
+      "host": "TreeMindersHall",
+      "zone": "private",
+      "asset": "bed",
+      "id": "sleep-TreeMindersHall",
+      "seq": [],
+      "why": "Minimum resident reserve. Expand by named household and compatible occupancy after census."
+    },
+    {
+      "host": "ElderWest",
+      "zone": "private",
+      "asset": "bed",
+      "id": "sleep-ElderWest",
+      "seq": [],
+      "why": "Minimum resident reserve. Expand by named household and compatible occupancy after census."
+    },
+    {
+      "host": "ElderEast",
+      "zone": "private",
+      "asset": "bed",
+      "id": "sleep-ElderEast",
+      "seq": [],
+      "why": "Minimum resident reserve. Expand by named household and compatible occupancy after census."
+    },
+    {
+      "host": "MasonWest",
+      "zone": "private",
+      "asset": "bed",
+      "id": "sleep-MasonWest",
+      "seq": [],
+      "why": "Minimum resident reserve. Expand by named household and compatible occupancy after census."
+    },
+    {
+      "host": "MasonEast",
+      "zone": "private",
+      "asset": "bed",
+      "id": "sleep-MasonEast",
+      "seq": [],
+      "why": "Minimum resident reserve. Expand by named household and compatible occupancy after census."
+    },
+    {
+      "host": "QuarryHouse",
+      "zone": "private",
+      "asset": "bed",
+      "id": "sleep-QuarryHouse",
+      "seq": [],
+      "why": "Minimum resident reserve. Expand by named household and compatible occupancy after census."
+    },
+    {
+      "host": "GamMeeshHouse",
+      "zone": "private",
+      "asset": "bed",
+      "id": "sleep-GamMeeshHouse",
+      "seq": [],
+      "why": "Minimum resident reserve. Expand by named household and compatible occupancy after census."
+    },
+    {
+      "host": "HuntersHouse",
+      "zone": "private",
+      "asset": "bed",
+      "id": "sleep-HuntersHouse",
+      "seq": [],
+      "why": "Minimum resident reserve. Expand by named household and compatible occupancy after census."
+    },
+    {
+      "host": "SapSeller",
+      "zone": "private",
+      "asset": "bed",
+      "id": "sleep-SapSeller",
+      "seq": [],
+      "why": "Minimum resident reserve. Expand by named household and compatible occupancy after census."
+    },
+    {
+      "host": "QuayHouse",
+      "zone": "private",
+      "asset": "bed",
+      "id": "sleep-QuayHouse",
+      "seq": [],
+      "why": "Minimum resident reserve. Expand by named household and compatible occupancy after census."
+    },
+    {
+      "host": "CaravanHouse",
+      "zone": "private",
+      "asset": "bed",
+      "id": "sleep-CaravanHouse",
+      "seq": [],
+      "why": "Minimum resident reserve. Expand by named household and compatible occupancy after census."
+    },
+    {
+      "host": "QuarryBunks",
+      "zone": "sleeping",
+      "asset": "bed",
+      "id": "sleep-QuarryBunks",
+      "seq": [],
+      "why": "Proposed annex bed. Reconcile occupant identities before selecting capacity."
+    },
+    {
+      "host": "CarversHomes",
+      "zone": "sleeping",
+      "asset": "bed",
+      "id": "sleep-CarversHomes",
+      "seq": [],
+      "why": "Proposed annex bed. Reconcile occupant identities before selecting capacity."
+    },
+    {
+      "host": "DreamLodgings",
+      "zone": "sleeping",
+      "asset": "bed",
+      "id": "sleep-DreamLodgings",
+      "seq": [],
+      "why": "Proposed annex bed. Reconcile occupant identities before selecting capacity."
+    },
+    {
+      "host": "MarketHomes",
+      "zone": "sleeping",
+      "asset": "bed",
+      "id": "sleep-MarketHomes",
+      "seq": [],
+      "why": "Proposed annex bed. Reconcile occupant identities before selecting capacity."
+    },
+    {
+      "host": "CookRow",
+      "zone": "hearth",
+      "asset": "pot",
+      "id": "cook-row",
+      "seq": [],
+      "why": "Household cooking. Keep apart from service 15."
+    }
+  ],
+  "additional_surveys": [
+    {
+      "host": "Xanmeer",
+      "review": "Panel doors, lock, key, two stone states, cut stone activation, meeting papers and oil light anchors."
+    },
+    {
+      "host": "TreeMindersHall",
+      "review": "Spellbooks and resin samples, instructor screen, teaching mat and pupil display stock."
+    },
+    {
+      "host": "ElderWest",
+      "review": "Papers, work table, shutter, household storage."
+    },
+    {
+      "host": "ElderEast",
+      "review": "Writing implements, seats and household storage."
+    },
+    {
+      "host": "MasonWest",
+      "review": "Chisels, chalk line, grandfather’s chisel objective and guarded goods."
+    },
+    {
+      "host": "MasonEast",
+      "review": "Seam survey, chisels and tool baskets."
+    },
+    {
+      "host": "QuarryHouse",
+      "review": "Shared picks, stored blocks and individual packs."
+    },
+    {
+      "host": "Forge",
+      "review": "Bellows, linked effects, cooling water, salt and smith stock."
+    },
+    {
+      "host": "GamMeeshHouse",
+      "review": "Personal stock, food and fuel reserve."
+    },
+    {
+      "host": "HuntersHouse",
+      "review": "Dried hides, hunting equipment and food."
+    },
+    {
+      "host": "SapSeller",
+      "review": "Ingredients, potion vessels, dry herbs and household goods."
+    },
+    {
+      "host": "LowerMarket",
+      "review": "Fruit, cloth, carving and tool vendor stock with separate ownership."
+    },
+    {
+      "host": "QuayHouse",
+      "review": "Smoked fish, saltrice, table service, visitor baggage and rental storage."
+    },
+    {
+      "host": "CarversYard",
+      "review": "Stone amulets, rings, tools, clamps and stock bins."
+    },
+    {
+      "host": "CaravanHouse",
+      "review": "Ledger, records, cart supplies and meeting surfaces."
+    },
+    {
+      "host": "Quay",
+      "review": "Rope cart, mooring gear, log raft, cabin-free deck and operator arrival markers."
+    },
+    {
+      "host": "RootLanding",
+      "review": "Mud bubbles, call position, destination and return markers."
+    },
+    {
+      "host": "Cargo",
+      "review": "Rigging, rope, hoist, carrying aids and shipping blocks. Separate moving load."
+    },
+    {
+      "host": "HearthCourt",
+      "review": "Wash trough, laundry, household vessels and cooking fuel."
+    },
+    {
+      "host": "BreakersCourt",
+      "review": "Hammer, wedges, offcuts and chippings. Preserve room for actions."
+    },
+    {
+      "host": "ThornCauseway",
+      "review": "Watch marker, brazier and light."
+    },
+    {
+      "host": "WestWay",
+      "review": "Guard marker and totem."
+    },
+    {
+      "host": "BankWalk",
+      "review": "Stone route edging, wet ropes and drainage outlet."
+    },
+    {
+      "host": "MarketStair",
+      "review": "Landing baskets, gutter grilles and edge lamps."
+    },
+    {
+      "host": "MasonsLane",
+      "review": "Drain covers, overhead shutters and hanging laundry."
+    },
+    {
+      "host": "HistSquare",
+      "review": "Blessing interaction, stepped seats and resin offerings. Keep the ring clear."
+    },
+    {
+      "host": "PyramidSkirt",
+      "review": "Grounded welcome plinth and drain. Measure root clearance and wall support."
+    },
+    {
+      "host": "ListeningRoom",
+      "review": "Private consultation screens. Separate household traffic from counselling."
+    },
+    {
+      "host": "HighWatch",
+      "review": "Covered post and rain storage. Keep the guard’s sightline above the cistern."
+    },
+    {
+      "host": "QuarryBunks",
+      "review": "Porter stair, bed alcoves and guarded return. Check late access and adjacent sleep markers."
+    },
+    {
+      "host": "CookRow",
+      "review": "Fireproof oven fronts and ash recess. Test cooking around occupied laundry."
+    },
+    {
+      "host": "SmokeHouse",
+      "review": "Smoke vents and slatted drying screens. Separate suspended skins from wall fire."
+    },
+    {
+      "host": "RaftStore",
+      "review": "Paddle racks and rope loft. Carry a long pole down the cart turn."
+    },
+    {
+      "host": "CartStore",
+      "review": "Tack rails and recessed wheel stack. Keep hanging straps clear of traffic."
+    },
+    {
+      "host": "Wheelwright",
+      "review": "Axle supports and wheel niche. Measure working and wheel removal envelope."
+    },
+    {
+      "host": "ApothecaryStores",
+      "review": "Resin draining boards and jar ledges. Check hand delivery from the lane."
+    },
+    {
+      "host": "FruitReturn",
+      "review": "Rear stall, crates and cooling shelves. Deliver with front shutters closed."
+    },
+    {
+      "host": "CarversHomes",
+      "review": "Kitchen, private rooms and protected bed bays. Keep a private route behind the carvers’ portico."
+    },
+    {
+      "host": "DreamLodgings",
+      "review": "Screened sleeping gallery and baggage. Separate visitor routines from paid lodging."
+    },
+    {
+      "host": "MarketHomes",
+      "review": "Private gallery and living court. Provide late access after market closure."
+    },
+    {
+      "host": "LowWatch",
+      "review": "Cistern and covered post. Test lintel approach in rain."
+    },
+    {
+      "host": "Arcade",
+      "review": "Counter edge and weighing cutouts. Keep an occupied passage through the colonnade."
+    },
+    {
+      "host": "RoofWalk",
+      "review": "Roof guard, trough returns and utensil sockets. Walk loaded in both directions clear of edge."
+    },
+    {
+      "host": "WaterStair",
+      "review": "Solid steps, drainage and bench. Pass a waiting porter, avoid hanging cargo."
+    },
+    {
+      "host": "CartPass",
+      "review": "Wheel tracks and covered stall. Test turning while unloading."
+    },
+    {
+      "host": "ToolPass",
+      "review": "Worn edges and wheel guards. Move loaded cart past the door."
+    },
+    {
+      "host": "HearthPass",
+      "review": "Wash gutter and drip edge. Carry water under laundry."
+    },
+    {
+      "host": "PetitionCourt",
+      "review": "Seat surround and petition rest. Check waiting line between elder thresholds."
+    },
+    {
+      "host": "EldersTurn",
+      "review": "Worn council approach and rest. Check both household doors during passage."
+    },
+    {
+      "host": "ResinCourt",
+      "review": "Troughs and tray seats. Test drying and delivery together."
+    },
+    {
+      "host": "ResinLane",
+      "review": "Drained ledge and wash lip. Check inbound pots with shutter open."
+    },
+    {
+      "host": "DreamCourt",
+      "review": "Bowl plinth and screens. Test privacy and exit for two groups."
+    },
+    {
+      "host": "PupilPass",
+      "review": "Drip ledge and scroll niche. Link to court while teaching."
+    },
+    {
+      "host": "BankApron",
+      "review": "Tide marks and rope stays. Test tie space and passing draft."
+    },
+    {
+      "host": "CouncilWalk",
+      "review": "Channel cuts and waiting ledge. Walk with occupied seating."
+    },
+    {
+      "host": "TempleBack",
+      "review": "Retaining returns and spills. Check shoulder and headroom behind stairs."
+    },
+    {
+      "host": "Fountain",
+      "review": "Cistern, grille and trough. Check guard passage during draw."
+    },
+    {
+      "host": "WaterRun",
+      "review": "Pitcher seat and hanging straps. Measure carry clearances."
+    },
+    {
+      "host": "RainGarden",
+      "review": "Root restraints and splash guards. Check run-off and root envelope against stock."
+    }
+  ]
+}

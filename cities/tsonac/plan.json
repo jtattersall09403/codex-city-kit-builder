@@ -1,0 +1,295 @@
+{
+  "namespace": "tsonac",
+  "units": "metres, east north up. XY origin at sleeping Hist. Z above sea.",
+  "stage": "Reference survey and physical stock trials",
+  "allocation": "blocks/district.json",
+  "worldRegistration": "pending",
+  "references": "workshop/intake/references.json",
+  "points": {
+    "Hist": [
+      0,
+      0,
+      10
+    ],
+    "Xanmeer": [
+      -33,
+      -13,
+      28
+    ],
+    "Door": [
+      -17.0,
+      -10,
+      10
+    ],
+    "Quay": [
+      49,
+      -5,
+      1.5
+    ],
+    "Crane": [
+      46,
+      10,
+      1.5
+    ],
+    "Mud": [
+      34,
+      0,
+      2
+    ],
+    "ThornCauseway": [
+      12,
+      -42,
+      3.5
+    ],
+    "WestWay": [
+      -30,
+      44,
+      17
+    ],
+    "Market": [
+      19.347719110486743,
+      -14.25,
+      5
+    ],
+    "Forge": [
+      9.704915028125264,
+      13.0,
+      11.5
+    ],
+    "Minders": [
+      -10.5,
+      -13.0,
+      10
+    ]
+  },
+  "observations": {
+    "East": {
+      "Hist": [
+        751,
+        455
+      ],
+      "Xanmeer": [
+        478,
+        145
+      ],
+      "Door": [
+        517,
+        365
+      ],
+      "Quay": [
+        753,
+        904
+      ],
+      "Crane": [
+        1009,
+        929
+      ],
+      "Mud": [
+        851,
+        782
+      ],
+      "WestWay": [
+        1380,
+        154
+      ],
+      "ThornCauseway": [
+        96,
+        718
+      ],
+      "Market": [
+        551,
+        656
+      ],
+      "Forge": [
+        1167,
+        431
+      ],
+      "Minders": [
+        359,
+        480
+      ]
+    },
+    "North": {
+      "Hist": [
+        810,
+        429
+      ],
+      "Xanmeer": [
+        1364,
+        105
+      ],
+      "Door": [
+        1250,
+        364
+      ],
+      "Quay": [
+        159,
+        425
+      ],
+      "Crane": [
+        259,
+        783
+      ],
+      "Mud": [
+        405,
+        582
+      ],
+      "WestWay": [
+        1184,
+        788
+      ],
+      "Forge": [
+        694,
+        857
+      ]
+    },
+    "South": {
+      "Hist": [
+        784,
+        452
+      ],
+      "Xanmeer": [
+        257,
+        187
+      ],
+      "Door": [
+        346,
+        428
+      ],
+      "Quay": [
+        1376,
+        610
+      ],
+      "Crane": [
+        1398,
+        570
+      ],
+      "Market": [
+        746,
+        720
+      ],
+      "WestWay": [
+        1033,
+        128
+      ],
+      "ThornCauseway": [
+        673,
+        978
+      ],
+      "Forge": [
+        1088,
+        333
+      ]
+    },
+    "West": {
+      "Hist": [
+        751,
+        393
+      ],
+      "Xanmeer": [
+        1200,
+        357
+      ],
+      "Quay": [
+        674,
+        169
+      ],
+      "Crane": [
+        538,
+        158
+      ],
+      "Mud": [
+        568,
+        295
+      ],
+      "WestWay": [
+        94,
+        380
+      ],
+      "Market": [
+        1033,
+        301
+      ],
+      "Forge": [
+        267,
+        361
+      ]
+    },
+    "Discovery": {
+      "Hist": [
+        882,
+        419
+      ],
+      "Xanmeer": [
+        620,
+        184
+      ],
+      "Door": [
+        651,
+        378
+      ],
+      "Quay": [
+        800,
+        802
+      ],
+      "Crane": [
+        1117,
+        820
+      ],
+      "Mud": [
+        961,
+        694
+      ],
+      "WestWay": [
+        1545,
+        132
+      ],
+      "ThornCauseway": [
+        113,
+        631
+      ],
+      "Market": [
+        643,
+        607
+      ],
+      "Forge": [
+        1330,
+        385
+      ],
+      "Minders": [
+        457,
+        450
+      ]
+    }
+  },
+  "holdout": [
+    "Crane",
+    "Forge"
+  ],
+  "production": {
+    "stage": "unplaced",
+    "sources": [
+      "Stone-Sleeper civic and domestic stone",
+      "Velothi niche",
+      "Ayleid foundations"
+    ],
+    "integration": [
+      "Hist",
+      "trees and ordinary plants",
+      "native usable items",
+      "gate and quest states"
+    ],
+    "approaches": {
+      "ThornCauseway": "344 via shore, unresolved grade",
+      "WestWay": "343, unresolved grade",
+      "Quay": "Thorn raft",
+      "Mud": "Helstrom rootworm"
+    }
+  },
+  "doors": {
+    "Door": "Xanmeer",
+    "Market": "LowerMarket",
+    "Forge": "Forge",
+    "Minders": "TreeMindersHall"
+  }
+}
