@@ -180,7 +180,7 @@ def count(parts):
 class Stock:
     """Massing of each kind at each scale and plane count, from a built atlas."""
     def __init__(self, city, geo):
-        self.lib = city['pieces']; self.geo = geo; self.profiles = {}; self.excluded = set()
+        self.lib = city['pieces']; self.geo = geo; self.profiles = {}; self.excluded = set(); self.profileCaps = {}
 
     @lru_cache(None)
     def parts(self, key, scale):
@@ -206,6 +206,20 @@ class Stock:
             for spec in profiles.values():profilelod.validate(spec)
         self.profiles={k:json.dumps(v,sort_keys=True,separators=(',',':')) for k,v in profiles.items()}
         self.excluded=set(excluded)
+        caps=pol.get('profileCaps',{})
+        if not isinstance(caps,dict) or any(
+            level not in {str(n) for n in pol.get('levels',DEFAULT['levels'])}
+            or not isinstance(keys,dict)
+            or any(key not in profiles or type(depth) is not int or not 0<=depth<=4 for key,depth in keys.items())
+            for level,keys in caps.items()
+        ):raise ValueError('LOD profileCaps requires explicit configured stock names, declared level and a depth 0–4')
+        self.profileCaps=caps
+
+    def option(self,key,level,option):
+        # A reviewed lower-detail profile may be pinned on one cut only.
+        # All ordinary massing and other levels keep their exact budget option.
+        maximum=self.profileCaps.get(str(level),{}).get(key)
+        return list(option) if maximum is None else [option[0],min(maximum,option[1])]
 
     def mass(self, key, scale, extra, turn=0.):
         """extra is a plane count, or [planes, split depth]. turn is the piece's yaw in the model frame: the massing
@@ -262,7 +276,7 @@ def blocks(stock, rows, anchor, pol, groups=None):
     result = []
     for level, budget, options in zip(pol['levels'], pol['blockTriangles'], pol['massing']):
         last = len(options) - 1
-        def cost(i, o): return count(stock.mass(rows[i][0], parts[i][2], options[o], parts[i][3]))
+        def cost(i, o): return count(stock.mass(rows[i][0], parts[i][2], stock.option(rows[i][0],level,options[o]), parts[i][3]))
         block = {i: tuple((cells[i]//level).tolist()) for i in use}
         where = defaultdict(list)
         for i in use: where[block[i]].append(i)
@@ -281,10 +295,10 @@ def blocks(stock, rows, anchor, pol, groups=None):
                 if load: pick[min(load, key=lambda k: (-load[k], k))] += 1; changed = True
             if not changed: break
         worst = max(tally.values(), default=0)
-        used = Counter(tuple(options[o]) for o in pick.values())
+        used = Counter(tuple(stock.option(k,level,options[o])) for k,o in pick.items())
         result.append(dict(level=level, budget=budget, fits=worst <= budget, worst=worst,
                            massing=[[*o, n] for o, n in sorted(used.items(), key=lambda x: -x[0][0]*10 - x[0][1])],
-                           choice={k: list(options[o]) for k, o in sorted(pick.items())},
+                           choice={k: stock.option(k,level,options[o]) for k, o in sorted(pick.items())},
                            blocks={','.join(map(str, b)): n for b, n in sorted(tally.items())}))
     return result, use
 

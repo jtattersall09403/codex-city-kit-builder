@@ -32,6 +32,7 @@
         "WestForge"
       ],
       "evidence": [
+        "research/Physical/old-keep/review.md",
         "research/Physical/fort-stock/README.md",
         "research/Physical/L1-01/Indoor/OldKeep/Entry-0.jpg"
       ],
@@ -69,7 +70,8 @@
       ],
       "evidence": [
         "research/Physical/palace/tier-detail/README.md",
-        "research/Physical/merchant/overflow/REPORT.md",
+        "research/Physical/merchant/overflow-export/REPORT.md",
+        "research/Physical/merchant/stele/README.md",
         "research/Physical/L1-01/Indoor/ThornPalace/Entry-0.jpg"
       ],
       "open": "Occupied palace tiers and two pylons in actual design, carved market hall, stonework detail and actual water, shrine skyline, fixed palace and public room furnishing.",
@@ -138,6 +140,7 @@
         "Canal18"
       ],
       "evidence": [
+        "research/Physical/reed-stilt/README.md",
         "research/Physical/L3-01/port/Weir-1.jpg"
       ],
       "open": "Fresh reed/stilt study, actual alternative held-back geometry, slope and water contact, roof weathering, fixed furnishing, exact domestic access.",
@@ -153,14 +156,14 @@
     },
     {
       "label": "Fort Thornmoth: independent Imperial hilltop and service spaces",
-      "evidence": "research/Physical/fort-stock/world-lod-side/README.md",
+      "evidence": "research/Physical/fort-stock/world-lod-far/README.md",
       "open": "Installed world cuts and gate piers, hoarding, separate active bar reference, real hill support, yard/rooms, approach and native tests.",
       "grade": null
     },
     {
       "label": "Saltrice fields and irrigated network",
-      "evidence": "fields/README.md",
-      "open": "Re-review actual root, wet and dry contact proxies, fill grade, sluice/paths, lower collector outfall and six distinct native harvests.",
+      "evidence": "research/Physical/fields-crossing/README.md",
+      "open": "Improve crop and stone detail; graded mouth connection 121mm maximum; actual roots, wet/dry contact, lower collector outfall and six native harvests remain.",
       "grade": null
     },
     {

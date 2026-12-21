@@ -16,6 +16,7 @@ FAMILIES={
   ('Earlier room view','research/Physical/L1-01/Indoor/HomeThorn_SaintRoris/Service-0.jpg')],
   'Carved flank relief, actually metal-readable dome, sufficiently occupied shrine room, altar and memorial fixed furnishings; actual installed grade and sky composition.'),
  'imperial':('Old keep, Nine, toll and forge',[
+  ('Current town Old Keep trial','research/Physical/old-keep/review.md'),
   ('Fort physical analogue','research/Physical/fort-stock/README.md'),
   ('Historical Old Keep room view','research/Physical/L1-01/Indoor/OldKeep/Entry-0.jpg')],
   'Re-review distinct town Imperial street composition, old keep craft hall and forge; verify true functional work stations, native door and heraldry; retain separate fort proof.'),
@@ -25,7 +26,8 @@ FAMILIES={
   'Actual distance transition, alternate roof join and usable interiors for merchant, Ulvarys and Two Lanterns. Actual grade, skylines and service/quest identities.'),
  'civic':('Dres/Velothi and carved Tsonac civic stock',[
   ('Palace refinement','research/Physical/palace/tier-detail/README.md'),
-  ('Cistern and handoff','research/Physical/merchant/overflow/REPORT.md'),
+  ('Cistern and handoff','research/Physical/merchant/overflow-export/REPORT.md'),
+  ('Planted market stele','research/Physical/merchant/stele/README.md'),
   ('Historical palace interior view','research/Physical/L1-01/Indoor/ThornPalace/Entry-0.jpg')],
   'Occupied palace tiers and two pylons in actual design, carved market hall, stonework detail and actual water, shrine skyline, fixed palace and public room furnishing.'),
  'dres':('Battered masonry, ashlar openings and household/interior stock',[
@@ -38,16 +40,17 @@ FAMILIES={
   ('Historical indoor safe house','research/Physical/L1-01/Indoor/TwoLanterns/Work-0.jpg')],
   'Fresh study of piling and joined raised quay, deck rails, real grade and supporting footing; warehouses, tavern, stealth patrol and paired iron lantern roles; re-review stock and native bindings.'),
  'reed':('Reed housing and wet-ground thresholds',[
+  ('Current fitted piling','research/Physical/reed-stilt/README.md'),
   ('Historical waterfront view','research/Physical/L3-01/port/Weir-1.jpg')],
   'Fresh reed/stilt study, actual alternative held-back geometry, slope and water contact, roof weathering, fixed furnishing, exact domestic access.'),
 }
 OTHER=[
  ('Barsaebic foundations and historical fragments','Evidence dossier and earlier physical samples','evidence.md',
   'Fresh cut stone/overbuilt abutment study, prove retained fabric and new masonry bearing; do not invent a canonical ruin.'),
- ('Fort Thornmoth: independent Imperial hilltop and service spaces','Current depth-aware world LOD trial','research/Physical/fort-stock/world-lod-side/README.md',
+ ('Fort Thornmoth: independent Imperial hilltop and service spaces','Current distinct farther cut and packing','research/Physical/fort-stock/world-lod-far/README.md',
   'Installed world cuts and gate piers, hoarding, separate active bar reference, real hill support, yard/rooms, approach and native tests.'),
- ('Saltrice fields and irrigated network','Measured layout and historical grade trial','fields/README.md',
-  'Re-review actual root, wet and dry contact proxies, fill grade, sluice/paths, lower collector outfall and six distinct native harvests.'),
+ ('Saltrice fields and irrigated network','Current five physical crossing stocks','research/Physical/fields-crossing/README.md',
+  'Improve crop and stone detail; graded mouth connection 121mm maximum; actual roots, wet/dry contact, lower collector outfall and six native harvests remain.'),
  ('Roads, retaining walls, quays, bridges and designed public spaces','Current plan','blocks/README.md',
   'Physical paired grey/finish study per distinct route and grade; bearing, clear way, actual drainage, all authored outdoor space boundaries and focus.'),
 ]

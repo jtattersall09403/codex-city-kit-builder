@@ -1,0 +1,670 @@
+{
+ "study": {
+  "path": "/workspace/scratch/73a92b269f6a/buildtmp/checkpoint20/cities/thorn/research/Physical/fields-crossing/study.jpg",
+  "sha256": "3f16e3efa6379976b1ea877120f45cb843a629e38cedb044b4081e04f1cc1ce3",
+  "file": "sources/3f16e3efa6379976b1ea877120f45cb843a629e38cedb044b4081e04f1cc1ce3.jpeg",
+  "size": [
+   1672,
+   941
+  ]
+ },
+ "matches": {
+  "path": "/workspace/scratch/73a92b269f6a/buildtmp/checkpoint20/cities/thorn/research/Physical/fields-crossing/matches-grey.json",
+  "file": "matches.json",
+  "sha256": "01b2365c8907d1575a18749111a942ac72b1d4dfd064254bea222202e04462a4"
+ },
+ "coordinates": "Top-left origin. Pixel bounds are left, top, right exclusive, bottom exclusive.",
+ "cells": {
+  "A1": {
+   "feature": "Fort, tree and planted region",
+   "note": "Finite coupon excludes the fort, Hist and actual field network; no composition approval.",
+   "unavailable": true,
+   "defects": [
+    "Finite coupon excludes the fort, Hist and actual field network; no composition approval."
+   ],
+   "missing": false,
+   "measurements": {},
+   "studyBox": [
+    0,
+    0,
+    418,
+    313
+   ],
+   "referenceTile": {
+    "file": "reference/A1.png",
+    "size": [
+     418,
+     313
+    ],
+    "sha256": "f7d4bf7331668ee53d7f99fa5574d219a05c18eebcaecc8bf2cef9765a610bbb"
+   },
+   "status": "unavailable",
+   "zoom": {
+    "file": "grid/A1.jpg",
+    "size": [
+     2577,
+     1077
+    ],
+    "sha256": "4251fb986181cba5ccf2f45c5ddbbdec77ba9c7c42bf501b9126a9a1b443f793"
+   }
+  },
+  "B1": {
+   "feature": "City behind working fields",
+   "note": "Placed city and populated fields absent from isolated stock.",
+   "unavailable": true,
+   "defects": [
+    "Placed city and populated fields absent from isolated stock."
+   ],
+   "missing": false,
+   "measurements": {},
+   "studyBox": [
+    418,
+    0,
+    836,
+    313
+   ],
+   "referenceTile": {
+    "file": "reference/B1.png",
+    "size": [
+     418,
+     313
+    ],
+    "sha256": "68d626f655f0af773004304a886b42311c210157e146137cf11fcc5a12b6ce97"
+   },
+   "status": "unavailable",
+   "zoom": {
+    "file": "grid/B1.jpg",
+    "size": [
+     2577,
+     1077
+    ],
+    "sha256": "73ac00680b604482a7c4c17b2c78fe677f6e45898d95dc291c4bdc74d6aa5de4"
+   }
+  },
+  "C1": {
+   "feature": "Upper city wall and roof composition",
+   "note": "Placed city skyline unavailable.",
+   "unavailable": true,
+   "defects": [
+    "Placed city skyline unavailable."
+   ],
+   "missing": false,
+   "measurements": {},
+   "studyBox": [
+    836,
+    0,
+    1254,
+    313
+   ],
+   "referenceTile": {
+    "file": "reference/C1.png",
+    "size": [
+     418,
+     313
+    ],
+    "sha256": "24965938a3c67e76543aec114ffc86a5a2e172a6e3f7d52fe42b7c61558dfad4"
+   },
+   "status": "unavailable",
+   "zoom": {
+    "file": "grid/C1.jpg",
+    "size": [
+     2577,
+     1077
+    ],
+    "sha256": "3e395555fc30dbb1efa58bbb4ca07ed0914f89cba7cadbb7a841bdb33f6517b3"
+   }
+  },
+  "D1": {
+   "feature": "City wall, terraces and trellis",
+   "note": "Actual city visual context unavailable.",
+   "unavailable": true,
+   "defects": [
+    "Actual city visual context unavailable."
+   ],
+   "missing": false,
+   "measurements": {},
+   "studyBox": [
+    1254,
+    0,
+    1672,
+    313
+   ],
+   "referenceTile": {
+    "file": "reference/D1.png",
+    "size": [
+     418,
+     313
+    ],
+    "sha256": "4531585fef0223563085c041ecd398f824ef2c3104ca24a59e5b9c2e27331a58"
+   },
+   "status": "unavailable",
+   "zoom": {
+    "file": "grid/D1.jpg",
+    "size": [
+     2577,
+     1077
+    ],
+    "sha256": "94fe2f5a9600edc68a30b6f19cc6d5f66e0e7733cb1deddb4309f33435b75d98"
+   }
+  },
+  "A2": {
+   "feature": "Muddy bund, coping and stone wing",
+   "image": "primary/eye-grey.jpg",
+   "rect": [
+    0,
+    0.35,
+    0.49,
+    0.35
+   ],
+   "note": "Sloped earth shoulder now bears against slab; mud texture is smooth, abutment stone needs more irregular large corner blocks.",
+   "missing": false,
+   "defects": [
+    "Sloped earth shoulder now bears against slab; mud texture is smooth, abutment stone needs more irregular large corner blocks."
+   ],
+   "unavailable": false,
+   "measurements": {},
+   "studyBox": [
+    0,
+    313,
+    418,
+    627
+   ],
+   "referenceTile": {
+    "file": "reference/A2.png",
+    "size": [
+     418,
+     314
+    ],
+    "sha256": "242ffab0de28b4c605259ec29e1cb516d05d38357811191fe1e845e1e3043301"
+   },
+   "source": {
+    "path": "/workspace/scratch/73a92b269f6a/buildtmp/checkpoint20/cities/thorn/research/Physical/fields-crossing/primary/eye-grey.jpg",
+    "sha256": "2322a23ac392d6cd76f39c0478bacb052278ff150a2e8df5600187fed281a447",
+    "file": "sources/2322a23ac392d6cd76f39c0478bacb052278ff150a2e8df5600187fed281a447.jpeg",
+    "size": [
+     1200,
+     900
+    ]
+   },
+   "actualBox": [
+    0,
+    315,
+    588,
+    630
+   ],
+   "actualTile": {
+    "file": "actual/A2.png",
+    "size": [
+     588,
+     315
+    ],
+    "sha256": "a19433baff3bfbed8100d4748184fb86a7c875c183acf744f090701763d6e937"
+   },
+   "status": "matched",
+   "zoom": {
+    "file": "grid/A2.jpg",
+    "size": [
+     2629,
+     1083
+    ],
+    "sha256": "c1a1e8af33a1171380e6cc2d309e52bd862ebf54881a4450a0290bb610a60964"
+   }
+  },
+  "B2": {
+   "feature": "Deck blocks and open mouth",
+   "image": "primary/mouth-grey.jpg",
+   "rect": [
+    0.02,
+    0.1,
+    0.62,
+    0.65
+   ],
+   "note": "Open aperture and solid deck match functional section; study has prominent chipped single stone slabs rather than flat brick texture and regular seams.",
+   "missing": false,
+   "defects": [
+    "Open aperture and solid deck match functional section; study has prominent chipped single stone slabs rather than flat brick texture and regular seams."
+   ],
+   "unavailable": false,
+   "measurements": {},
+   "studyBox": [
+    418,
+    313,
+    836,
+    627
+   ],
+   "referenceTile": {
+    "file": "reference/B2.png",
+    "size": [
+     418,
+     314
+    ],
+    "sha256": "e93140b26cc256fe9037ed1df48a85377492d09d2a4f00e16258ab0122eb5071"
+   },
+   "source": {
+    "path": "/workspace/scratch/73a92b269f6a/buildtmp/checkpoint20/cities/thorn/research/Physical/fields-crossing/primary/mouth-grey.jpg",
+    "sha256": "dcf31412da310724f09c6cffc01459b0f00acc2bad956308069025853f211947",
+    "file": "sources/dcf31412da310724f09c6cffc01459b0f00acc2bad956308069025853f211947.jpeg",
+    "size": [
+     1200,
+     900
+    ]
+   },
+   "actualBox": [
+    24,
+    90,
+    768,
+    675
+   ],
+   "actualTile": {
+    "file": "actual/B2.png",
+    "size": [
+     744,
+     585
+    ],
+    "sha256": "c852d38a9e53c092ae1f0cf8e733df88370e36f48891b3dd56a7e2f71dc368f2"
+   },
+   "status": "matched",
+   "zoom": {
+    "file": "grid/B2.jpg",
+    "size": [
+     2629,
+     1138
+    ],
+    "sha256": "eecf77d2227df005eedcb0dd98276e22a53ac539c5a49e456ddfc2ce2e158e08"
+   }
+  },
+  "C2": {
+   "feature": "Masonry head and right wing",
+   "image": "primary/mouth-grey.jpg",
+   "rect": [
+    0.49,
+    0.14,
+    0.51,
+    0.65
+   ],
+   "note": "Measured supported head and clear opening; squared jamb details need distinct relief and staggered front block courses, possible coplanar dashes.",
+   "missing": false,
+   "defects": [
+    "Measured supported head and clear opening; squared jamb details need distinct relief and staggered front block courses, possible coplanar dashes."
+   ],
+   "unavailable": false,
+   "measurements": {},
+   "studyBox": [
+    836,
+    313,
+    1254,
+    627
+   ],
+   "referenceTile": {
+    "file": "reference/C2.png",
+    "size": [
+     418,
+     314
+    ],
+    "sha256": "f6d598188f507c3167b9445d6132cc4eeda32750d7bda97a462597c0bd67d5b5"
+   },
+   "source": {
+    "path": "/workspace/scratch/73a92b269f6a/buildtmp/checkpoint20/cities/thorn/research/Physical/fields-crossing/primary/mouth-grey.jpg",
+    "sha256": "dcf31412da310724f09c6cffc01459b0f00acc2bad956308069025853f211947",
+    "file": "sources/dcf31412da310724f09c6cffc01459b0f00acc2bad956308069025853f211947.jpeg",
+    "size": [
+     1200,
+     900
+    ]
+   },
+   "actualBox": [
+    588,
+    126,
+    1200,
+    711
+   ],
+   "actualTile": {
+    "file": "actual/C2.png",
+    "size": [
+     612,
+     585
+    ],
+    "sha256": "1ffe59116c2bc0198748557dedf150cc868795f980aad63b0e61f2f5d1a2dc5f"
+   },
+   "status": "matched",
+   "zoom": {
+    "file": "grid/C2.jpg",
+    "size": [
+     2629,
+     1138
+    ],
+    "sha256": "64289483c6485117b7a08c13af102afc88657618f8d98a3dc35d69aab9ef42ac"
+   }
+  },
+  "D2": {
+   "feature": "Earth slope and fence beside path",
+   "image": "primary/eye-grey.jpg",
+   "rect": [
+    0.67,
+    0.2,
+    0.33,
+    0.55
+   ],
+   "note": "Fence present and slope ties into field; surface ruts, ponding, root cover and carved coping absent.",
+   "missing": false,
+   "defects": [
+    "Fence present and slope ties into field; surface ruts, ponding, root cover and carved coping absent."
+   ],
+   "unavailable": false,
+   "measurements": {},
+   "studyBox": [
+    1254,
+    313,
+    1672,
+    627
+   ],
+   "referenceTile": {
+    "file": "reference/D2.png",
+    "size": [
+     418,
+     314
+    ],
+    "sha256": "24c86987058f6c315145c571673706ed194b61126ff0246b5740d30efdc394f7"
+   },
+   "source": {
+    "path": "/workspace/scratch/73a92b269f6a/buildtmp/checkpoint20/cities/thorn/research/Physical/fields-crossing/primary/eye-grey.jpg",
+    "sha256": "2322a23ac392d6cd76f39c0478bacb052278ff150a2e8df5600187fed281a447",
+    "file": "sources/2322a23ac392d6cd76f39c0478bacb052278ff150a2e8df5600187fed281a447.jpeg",
+    "size": [
+     1200,
+     900
+    ]
+   },
+   "actualBox": [
+    804,
+    180,
+    1200,
+    675
+   ],
+   "actualTile": {
+    "file": "actual/D2.png",
+    "size": [
+     396,
+     495
+    ],
+    "sha256": "cc4f595a41823b5f21cdd0d5c1fa2c5aa70ff0e2be53bd30346968949f8cbf83"
+   },
+   "status": "matched",
+   "zoom": {
+    "file": "grid/D2.jpg",
+    "size": [
+     2577,
+     1138
+    ],
+    "sha256": "afa8d2215318575f4122d94e760876cf31ba35a2152601b4c5798c1338b17ecd"
+   }
+  },
+  "A3": {
+   "feature": "Saltrice clumps and muddy field",
+   "image": "primary/eye-grey.jpg",
+   "rect": [
+    0,
+    0.65,
+    0.43,
+    0.35
+   ],
+   "note": "Rice roots seated; broad opaque angular leaves and flag seedheads need narrower curves, more densely branched panicles.",
+   "missing": false,
+   "defects": [
+    "Rice roots seated; broad opaque angular leaves and flag seedheads need narrower curves, more densely branched panicles."
+   ],
+   "unavailable": false,
+   "measurements": {},
+   "studyBox": [
+    0,
+    627,
+    418,
+    941
+   ],
+   "referenceTile": {
+    "file": "reference/A3.png",
+    "size": [
+     418,
+     314
+    ],
+    "sha256": "8b40cf645899f39603159997e279aabf567271bcc51af4a1446a9164cc75e061"
+   },
+   "source": {
+    "path": "/workspace/scratch/73a92b269f6a/buildtmp/checkpoint20/cities/thorn/research/Physical/fields-crossing/primary/eye-grey.jpg",
+    "sha256": "2322a23ac392d6cd76f39c0478bacb052278ff150a2e8df5600187fed281a447",
+    "file": "sources/2322a23ac392d6cd76f39c0478bacb052278ff150a2e8df5600187fed281a447.jpeg",
+    "size": [
+     1200,
+     900
+    ]
+   },
+   "actualBox": [
+    0,
+    585,
+    516,
+    900
+   ],
+   "actualTile": {
+    "file": "actual/A3.png",
+    "size": [
+     516,
+     315
+    ],
+    "sha256": "96b4468a1879b36e360644afcd9949acb22a97865dc85d06eec06f63f38dfcfe"
+   },
+   "status": "matched",
+   "zoom": {
+    "file": "grid/A3.jpg",
+    "size": [
+     2629,
+     1083
+    ],
+    "sha256": "bb775bcf234fc1e6362120dd668dfaa6a9ca16a78b66e31185e4998f58da3b83"
+   }
+  },
+  "B3": {
+   "feature": "Plants and wet stone under wing",
+   "image": "primary/eye-grey.jpg",
+   "rect": [
+    0.3,
+    0.51,
+    0.37,
+    0.49
+   ],
+   "note": "Ground vegetation generic rice and no broad close ground weeds; stone wet material visible but moss growth absent.",
+   "missing": false,
+   "defects": [
+    "Ground vegetation generic rice and no broad close ground weeds; stone wet material visible but moss growth absent."
+   ],
+   "unavailable": false,
+   "measurements": {},
+   "studyBox": [
+    418,
+    627,
+    836,
+    941
+   ],
+   "referenceTile": {
+    "file": "reference/B3.png",
+    "size": [
+     418,
+     314
+    ],
+    "sha256": "288e5a7df587b33fe6da1e643be79b3bebcf5c1ca95f73b860092cb0d050730d"
+   },
+   "source": {
+    "path": "/workspace/scratch/73a92b269f6a/buildtmp/checkpoint20/cities/thorn/research/Physical/fields-crossing/primary/eye-grey.jpg",
+    "sha256": "2322a23ac392d6cd76f39c0478bacb052278ff150a2e8df5600187fed281a447",
+    "file": "sources/2322a23ac392d6cd76f39c0478bacb052278ff150a2e8df5600187fed281a447.jpeg",
+    "size": [
+     1200,
+     900
+    ]
+   },
+   "actualBox": [
+    360,
+    459,
+    804,
+    900
+   ],
+   "actualTile": {
+    "file": "actual/B3.png",
+    "size": [
+     444,
+     441
+    ],
+    "sha256": "1e3520c2e68e131d68ab283678d6e499de8be8d41a583bd0d753a3993f022177"
+   },
+   "status": "matched",
+   "zoom": {
+    "file": "grid/B3.jpg",
+    "size": [
+     2629,
+     1138
+    ],
+    "sha256": "91b7fcdbf3ce3e61667c4f8aff979ec821b029e14615f9c3145e2b8092431667"
+   }
+  },
+  "C3": {
+   "feature": "Flowing water in open ditch",
+   "image": "primary/mouth-grey.jpg",
+   "rect": [
+    0.24,
+    0.49,
+    0.46,
+    0.51
+   ],
+   "note": "Real clear dry invert exists. Final water and actual flowing surface are missing.",
+   "missing": true,
+   "defects": [
+    "Real clear dry invert exists. Final water and actual flowing surface are missing."
+   ],
+   "unavailable": false,
+   "measurements": {},
+   "studyBox": [
+    836,
+    627,
+    1254,
+    941
+   ],
+   "referenceTile": {
+    "file": "reference/C3.png",
+    "size": [
+     418,
+     314
+    ],
+    "sha256": "81f88c3534f0b9e8b354b6fc6ba2830d5c24a7217c1b16f36d61f9bf8842dc8a"
+   },
+   "source": {
+    "path": "/workspace/scratch/73a92b269f6a/buildtmp/checkpoint20/cities/thorn/research/Physical/fields-crossing/primary/mouth-grey.jpg",
+    "sha256": "dcf31412da310724f09c6cffc01459b0f00acc2bad956308069025853f211947",
+    "file": "sources/dcf31412da310724f09c6cffc01459b0f00acc2bad956308069025853f211947.jpeg",
+    "size": [
+     1200,
+     900
+    ]
+   },
+   "actualBox": [
+    288,
+    441,
+    840,
+    900
+   ],
+   "actualTile": {
+    "file": "actual/C3.png",
+    "size": [
+     552,
+     459
+    ],
+    "sha256": "fead441dafc84144a8cf115e443544e1ff8d716cecc87638598f8355ed9eecd6"
+   },
+   "status": "missing",
+   "zoom": {
+    "file": "grid/C3.jpg",
+    "size": [
+     2629,
+     1138
+    ],
+    "sha256": "77504d35ffb7743629b883b831c6b8c349bd165785fc2fcaff5ee2c586bb737a"
+   }
+  },
+  "D3": {
+   "feature": "Ditch coping and edge planting",
+   "image": "primary/eye-grey.jpg",
+   "rect": [
+    0.65,
+    0.54,
+    0.35,
+    0.46
+   ],
+   "note": "Coping geometry intact and dry bed visible; roughness, erosion, smaller moss/weeds and water remain missing.",
+   "missing": false,
+   "defects": [
+    "Coping geometry intact and dry bed visible; roughness, erosion, smaller moss/weeds and water remain missing."
+   ],
+   "unavailable": false,
+   "measurements": {},
+   "studyBox": [
+    1254,
+    627,
+    1672,
+    941
+   ],
+   "referenceTile": {
+    "file": "reference/D3.png",
+    "size": [
+     418,
+     314
+    ],
+    "sha256": "77f4e2e8aeb0e0153f7db301a3b8d6719ad27721999e6d0b21dfcf1d69b731f0"
+   },
+   "source": {
+    "path": "/workspace/scratch/73a92b269f6a/buildtmp/checkpoint20/cities/thorn/research/Physical/fields-crossing/primary/eye-grey.jpg",
+    "sha256": "2322a23ac392d6cd76f39c0478bacb052278ff150a2e8df5600187fed281a447",
+    "file": "sources/2322a23ac392d6cd76f39c0478bacb052278ff150a2e8df5600187fed281a447.jpeg",
+    "size": [
+     1200,
+     900
+    ]
+   },
+   "actualBox": [
+    780,
+    486,
+    1200,
+    900
+   ],
+   "actualTile": {
+    "file": "actual/D3.png",
+    "size": [
+     420,
+     414
+    ],
+    "sha256": "3c53696dbe2c268dfbf547d4293b766acb30956c7103e4103c9b920bac76c16a"
+   },
+   "status": "matched",
+   "zoom": {
+    "file": "grid/D3.jpg",
+    "size": [
+     2589,
+     1138
+    ],
+    "sha256": "2ec9a00253214a52365d85fc262e25c551ba39a4f07d10c95730a9a0e8b7356b"
+   }
+  }
+ },
+ "missing": [
+  "C3"
+ ],
+ "unavailable": [
+  "A1",
+  "B1",
+  "C1",
+  "D1"
+ ],
+ "status": "review required",
+ "counts": {
+  "unavailable": 4,
+  "matched": 7,
+  "missing": 1
+ }
+}

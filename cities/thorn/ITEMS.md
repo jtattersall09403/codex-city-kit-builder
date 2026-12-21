@@ -1,5 +1,7 @@
 # Finish placing items in Thorn
 
+**Current integration register:** [service and fixture obligations](integration/README.md), [native validation contract and tests](https://github.com/jtattersall09403/skyrim-argonia/blob/9218c7124a0d0a8172a1e8f0b17beaf00940c833/docs/design/kit-native-usable.md). These resolve requirements and refusal semantics; actual game forms, animation, plugin and engine verification remain open.
+
 Run from the **skyrim-argonia** checkout in the game Python environment. Use the checked-out city builder on `codex/thorn` as KIT. The kit checkout supplies the command. The game checkout supplies the actual catalogue, local meshes, room registration, current studio session and solver. No game files need copying between repositories.
 
 ~~~sh

@@ -67,7 +67,7 @@ def policy(path=None):
   if key=='note':continue
   if key not in result:raise ValueError('Unknown packing policy key '+key)
   if isinstance(result[key],dict) and key!='budget':
-   if set(value)-set(result[key])-(set(('profiles','exclude')) if key=='lod' else set()):raise ValueError('Unknown packing policy key in '+key)
+   if set(value)-set(result[key])-(set(('profiles','exclude','profileCaps')) if key=='lod' else set()):raise ValueError('Unknown packing policy key in '+key)
    result[key].update(value)
   else:result[key]=value
  if set(result['budget'])-set(GATED):raise ValueError('Unknown budget metric')

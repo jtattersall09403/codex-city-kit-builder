@@ -75,6 +75,24 @@ class ProfileLOD(unittest.TestCase):
         self.assertGreater(project(b,1).intersection(project(pieces,1)).area/project(b,1).union(project(pieces,1)).area,.99)
         self.assertTrue(all(np.isfinite(v).all() and v[:,6:].min()>=-1e-8 and v[:,6:].max()<=1+1e-8 for v in b.values()))
 
+    def test_explicit_per_level_caps_preserve_other_stock(self):
+        v=np.concatenate(list(self.parts.values())).astype('<f4')
+        lib={k:{'1':[['ashlar',0,len(v)]]} for k in ('Gate','Other')}
+        stock=objectlod.Stock({'pieces':lib},[None,v])
+        rows=[[k,10*i,0,0,0,'test',1,1,1] for i,k in enumerate(lib)]
+        pol={**objectlod.DEFAULT,'smallUnits':0,'profiles':{'Gate':self.spec},'profileCaps':{'8':{'Gate':1}}}
+        levels,_=objectlod.blocks(stock,rows,[8192,8192],pol)
+        self.assertEqual(levels[0]['choice']['Gate'],levels[0]['choice']['Other'])
+        self.assertEqual(levels[1]['choice']['Gate'],[12,1])
+        self.assertEqual(levels[1]['choice']['Other'],[12,3])
+        with self.assertRaises(ValueError):stock.configure({**pol,'profileCaps':{'8':{'Other':1}}})
+        with self.assertRaises(ValueError):stock.configure({**pol,'profileCaps':{'8':{'Gate':-1}}})
+        with self.assertRaises(ValueError):stock.configure({**pol,'profileCaps':{'16':{'Gate':1}}})
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'pack.json';p.write_text(json.dumps({'lod':{'profileCaps':{'8':{'Gate':1}}}}))
+            self.assertEqual(pack.policy(p)['lod']['profileCaps'],{'8':{'Gate':1}})
+            self.assertNotIn('profileCaps',pack.DEFAULT['lod'])
+
     def test_reject_bad_profiles(self):
         for patch in ({'axis':2},{'crown':float('nan')},{'axis':'1'},{'merges':{'a':'b','b':'c'}},{'occlude':{'ashlar':['ashlar']}},{'parapet':5.},{'side':['ashlar','ashlar']},{'sideSolo':[[]]}):
             with self.assertRaises(ValueError):profilelod.validate({**self.spec,**patch})

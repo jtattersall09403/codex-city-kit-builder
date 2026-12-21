@@ -6,18 +6,15 @@
 **Earlier design: 3/22 subjects reached 90% or above in recorded reviews.**
 The current count uses measured and visually reviewed evidence for the approved redesign. The earlier scores remain visible for reference and can guide reassessment.
 
-**2026-12-21 15:18 UTC** · Combined roof and stair mid cut replay exact; lower cistern collector trial; actual side-aware fort world LOD apertures and ≥97.8% side silhouette; current 64-envelope cultural coverage and shared-room native support adapter. Grade unchanged; terrain, runtime, other stock families and a coarser fort LOD8 remain.
+**2026-12-21 15:39 UTC** · Planted stele, fitted reed piles, Old Keep ashlar, separate fort far cut and actual native field crossing and cistern exports. Field mouth grades and visual detail, placed homes and native forms remain unresolved. No new accepted grade.
 
-![Latest workshop render](../research/Physical/merchant/combined-mid/street-mid.jpg)
+![Latest workshop render](../research/Physical/merchant/stele/eye.jpg)
 
 **Next checks**
 
-- L1-01 · Continue earliest L1 cultural coverage: finish market planted stele, reed/stilt foundation and Imperial Old Keep representative with current study, both mesh streams, native export, held-back variant; refine shrine finish and fixed room pieces. Cistern export and merged-site drainage/outfall remain; compare approved merchant/overview with current site and test actual skyline, grade and nine displaced uses. No credit from historical receipts.
-- L1-02 · Repeat installed alternatives with measured crest/contact and party walls; inspect actual switch, terrain landing and weathered backs. Recheck new roof and stair against adjoining stocks, retain protected ways and real grade.
-- L1-03 · Refine side material response and other cultural families using generated subject-specific studies, actual normal/relief and source render comparisons, game texture readback; inspect daylight transition and wider context.
-- L1-04 · Evaluate explicitly coarser LOD8 while preserving all gate rays, ≥95% side and >99% front, continuous wet join, supported crowns and one-block budget. Retain profile option only after actual installed packed event and independent moving bar verification. Test actual runtime, neighbouring cells and native usable/CONT clearance; inspect light sphere warnings.
+- L1-01 · Finish L1-01 cultural coverage: joined waterfront row, Barsaebic foundation, shrine flank and more natural rice. Complete twelve native pairs on field crossing, correct face overlap and skew hull cost, grade adapt all 40 mouth levels and retest native bore/route. Reconcile room identities/native obligations; installed grade, skyline and nine displaced use placements remain unresolved. Current grades only from explicit measured visual review.
 
-[Combined Mid](../research/Physical/merchant/combined-mid/README.md) · [review.md](../research/Physical/merchant/roof-mid/review.md) · [Stair Mid](../research/Physical/merchant/stair-mid/README.md) · [REPORT.md](../research/Physical/merchant/overflow/REPORT.md) · [World Lod Side](../research/Physical/fort-stock/world-lod-side/README.md) · [Coverage](../research/coverage/README.md) · [street-mid.jpg](../research/Physical/merchant/combined-mid/street-mid.jpg)
+[Fields Crossing](../research/Physical/fields-crossing/README.md) · [Stele](../research/Physical/merchant/stele/README.md) · [Reed Stilt](../research/Physical/reed-stilt/README.md) · [review.md](../research/Physical/old-keep/review.md) · [World Lod Far](../research/Physical/fort-stock/world-lod-far/README.md) · [REPORT.md](../research/Physical/merchant/overflow-export/REPORT.md) · [Integration](../integration/README.md) · [eye.jpg](../research/Physical/merchant/stele/eye.jpg)
 
 ![0 of 22 subjects at 90%](track.svg)
 
@@ -29,7 +26,7 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 
 | Subject | Revised | Earlier |
 |:---|:---|:---|
-| [L1-01 · Cultural references and scale](../research/Physical/merchant/combined-mid/README.md) | Study | [90%](../research/Physical/L1-01/) |
+| [L1-01 · Cultural references and scale](../research/Physical/fields-crossing/README.md) | Study | [90%](../research/Physical/L1-01/) |
 | [L1-02 · Profiles, joints and wear](../research/Physical/merchant/combined-mid/README.md) | Study | [90%](../research/Physical/L1-02/) |
 | [L1-03 · Finishes, markings and vegetation](../research/Physical/merchant/combined-mid/README.md) | Study | [90%](../research/Physical/L1-03/) |
 | [L1-04 · Export and collision](../research/Physical/merchant/combined-mid/README.md) | Study | — |
@@ -65,6 +62,12 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 ## Review trail
 
 [All snapshots](history.jsonl) · [Recording a run](guide.md) · [Previous design](baseline.json)
+
+**2026-12-21 15:39 UTC** · 0/22 at target
+
+Planted stele, fitted reed piles, Old Keep ashlar, separate fort far cut and actual native field crossing and cistern exports. Field mouth grades and visual detail, placed homes and native forms remain unresolved. No new accepted grade.
+
+[Fields Crossing](../research/Physical/fields-crossing/README.md) · [Stele](../research/Physical/merchant/stele/README.md) · [Reed Stilt](../research/Physical/reed-stilt/README.md) · [review.md](../research/Physical/old-keep/review.md) · [World Lod Far](../research/Physical/fort-stock/world-lod-far/README.md) · [REPORT.md](../research/Physical/merchant/overflow-export/REPORT.md) · [Integration](../integration/README.md) · [eye.jpg](../research/Physical/merchant/stele/eye.jpg)
 
 **2026-12-21 15:18 UTC** · 0/22 at target
 
@@ -131,9 +134,3 @@ Compared 12 close-ups in grey and colour. Restored the five bars on the amber ga
 Turned the shop around the corner and shortened the arch. All five walking routes pass in the test street. The eastern row crosses the site boundary and the palace view is still blocked.
 
 [Return](../research/Physical/merchant/return/README.md) · [fit.json](../research/Physical/merchant/return/fit.json) · [corner.json](../research/Physical/merchant/return/corner.json) · [check.json](../research/Physical/merchant/return/check.json) · [corner.jpg](../research/Physical/merchant/return/corner.jpg)
-
-**2026-12-21 12:35 UTC** · 0/22 at target
-
-Built the merchant hall, arch and cistern at full scale. Both meshes reach all nine destinations. The site needs a new shop layout to preserve the palace climb. Native model checks are on the game integration branch.
-
-[Merchant](../research/Physical/merchant/README.md) · [corner.json](../research/Physical/merchant/corner.json) · [fit.json](../research/Physical/merchant/fit.json) · [court.json](../research/Physical/merchant/court.json) · [row.jsonl](../research/Physical/merchant/row.jsonl) · [corner.jpg](../research/Physical/merchant/corner.jpg)

@@ -44,10 +44,12 @@ def check(out,policy):
    uv=[a for a in range(3) if a!=axis]
    P=np.zeros((len(xy),3));P[:,uv]=xy;P[:,axis]=source[:,:,axis].min()-1
    D=np.zeros_like(P);D[:,axis]=1
-   h0=ray(source,P,D);h1=ray(tris(actual_nif(out/'nifs'/f'{k}-lod4.nif')),P,D)
-   src=np.isfinite(h0);new=src&~np.isfinite(h1)
-   assert not new.any(),(k,axis,int(new.sum()))
-   seam[str(axis)]={'rays':len(P),'sourceHits':int(src.sum()),'newMissing':int(new.sum()),'sourceMargin':.07,'heightBand':[.35,1.06],'sampleVerticalPitch':.0025}
+   h0=ray(source,P,D)
+   for l in ('4','8'):
+    h1=ray(tris(actual_nif(out/'nifs'/f'{k}-lod{l}.nif')),P,D)
+    src=np.isfinite(h0);new=src&~np.isfinite(h1)
+    assert not new.any(),(k,axis,l,int(new.sum()))
+    seam[f'{axis}-{l}']={'rays':len(P),'sourceHits':int(src.sum()),'newMissing':int(new.sum()),'sourceMargin':.07,'heightBand':[.35,1.06],'sampleVerticalPitch':.0025}
   info['wetJoin']=seam;print(k,'continuity',seam,flush=True)
   report[k]=info
  (out/'crown-bearing.json').write_text(json.dumps(report,indent=2)+'\n')
