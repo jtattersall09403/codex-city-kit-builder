@@ -1,0 +1,364 @@
+{
+ "exports": {
+  "changed": {
+   "Exterior/Data/meshes/Argonia/Gideon/ARGGidTmHip32.nif": [
+    "fdf1f1e10804be601c100dc3ce50cbb765a2d877918c3b6c48d61fdfab14ea9a",
+    "6c31f19981bf1dec7a460e828e983d30fe7cf47c9b96bf96be136509069d07d8"
+   ],
+   "Exterior/Data/meshes/Argonia/Gideon/ARGGidTmHip32_lod_0.nif": [
+    "770ed6e7def6e8b2000d48eb43a8c9bb093615538bb3d27f6104fbec6c7172ed",
+    "161a1a814d5746a08c9f33a2eed6d0cc0281671354796395cbb16cfcc3a09a62"
+   ],
+   "Exterior/Data/meshes/Argonia/Gideon/ARGGidTmHip53.nif": [
+    "d2f97b8f6066d7caa799882f2caf028bb437373e53040645d084545cc1bf0236",
+    "e8c0b0c7a1b1153492ca5f7c8c18aae9cabac2063ac996b29371006b0c747ad0"
+   ],
+   "Exterior/Data/meshes/Argonia/Gideon/ARGGidTmHip53_lod_0.nif": [
+    "b0e7b47904e1c4b14485546df3a0efab3b98e6c0dda23afa7a4c75d08b685d40",
+    "7f2cda0d2e54b938ce52864de880145100c017ef1f2a79f4ebe9d29e55e61e86"
+   ]
+  },
+  "files": 682
+ },
+ "inputs": [
+  [
+   "7b87cf4a3ca5fc56462c9a7fe465004958558b96abffd049b481d53b84cca920",
+   "027495a7f750cc242059366e40cf7c0bf77e9f3c5e588092288c9f959f146dd1",
+   "efe4e476b51516d4c37368e1e9ef8752edc2a300660a0e3316aee08a41b7ce45"
+  ],
+  [
+   "7013ab437e347a2d9c1ef5e4b34aeac0966fa2c28c45153a3d624c71c25cc4de",
+   "f0f0bc316d2dba8affd1fd6045f041d9642daaf845dfb1f2b83f102e6bad0b42",
+   "3864fb760c26e4bb94823815bde2e77a871d138c604a4589d92c5d7e3deead3f"
+  ]
+ ],
+ "keys": 238,
+ "layout": 2041,
+ "pieces": {
+  "TmHip32": {
+   "0": {
+    "charts": {
+     "fired": {
+      "after": {
+       "area": 279.4755624407764,
+       "texelsPerMetre": [
+        1579.9945427463374,
+        1598.315091585399,
+        1835.8067016480095
+       ],
+       "triangles": 27564
+      },
+      "before": {
+       "area": 265.0448880076543,
+       "texelsPerMetre": [
+        1578.3746092837303,
+        1598.4599133732243,
+        1834.7637715076175
+       ],
+       "triangles": 34936
+      },
+      "sheet": "f185473a9694695076d16f9be8acbd7952be8190443e0a8bb632da31fc8e4640",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "smoked": {
+      "after": {
+       "area": 286.1559054006895,
+       "texelsPerMetre": [
+        1588.0195395099756,
+        1596.569238477535,
+        1611.8012225770462
+       ],
+       "triangles": 6415
+      },
+      "before": {
+       "area": 282.9508753930844,
+       "texelsPerMetre": [
+        1587.9128121811852,
+        1596.569238477535,
+        1612.9420917348812
+       ],
+       "triangles": 7977
+      },
+      "sheet": "f7ab1e09aea5d68723d5ee3bacd0d3a50f8f2e6c11c9f8b11a5f41100eac2786",
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    },
+    "materials": [
+     5,
+     5
+    ],
+    "triangles": [
+     45631,
+     36697
+    ]
+   },
+   "1": {
+    "charts": {
+     "cedar": {
+      "after": {
+       "area": 23.56155038357422,
+       "texelsPerMetre": [
+        2222.6852545945208,
+        2249.530578384095,
+        2277.7707321397
+       ],
+       "triangles": 544
+      },
+      "before": null,
+      "sheet": "1b6c8ed9339abb9bc3a667dbcfb61e1147fbe6842942c578d034b528d27f627c",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "endgrain": {
+      "after": {
+       "area": 2.1059922671350937,
+       "texelsPerMetre": [
+        5480.291786412312,
+        5565.386457515618,
+        5654.222448909913
+       ],
+       "triangles": 288
+      },
+      "before": {
+       "area": 0.3161794120207992,
+       "texelsPerMetre": [
+        5515.005255108061,
+        5580.813504018073,
+        5622.491176218336
+       ],
+       "triangles": 16
+      },
+      "sheet": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "fired": {
+      "after": {
+       "area": 455.7986490396362,
+       "texelsPerMetre": [
+        1583.6719991051004,
+        1595.9396459602153,
+        1609.0277802925355
+       ],
+       "triangles": 2728
+      },
+      "before": {
+       "area": 432.1134440992294,
+       "texelsPerMetre": [
+        1587.7061724439711,
+        1596.05793664713,
+        1606.1037766026936
+       ],
+       "triangles": 1694
+      },
+      "sheet": "f185473a9694695076d16f9be8acbd7952be8190443e0a8bb632da31fc8e4640",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "smoked": {
+      "after": {
+       "area": 11.711251228284755,
+       "texelsPerMetre": [
+        1578.4245393083136,
+        1598.3209079820758,
+        1610.197936324216
+       ],
+       "triangles": 180
+      },
+      "before": null,
+      "sheet": "f7ab1e09aea5d68723d5ee3bacd0d3a50f8f2e6c11c9f8b11a5f41100eac2786",
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    },
+    "materials": [
+     3,
+     5
+    ],
+    "triangles": [
+     1742,
+     3772
+    ]
+   },
+   "boxes": 36,
+   "placed": 7
+  },
+  "TmHip53": {
+   "0": {
+    "charts": {
+     "fired": {
+      "after": {
+       "area": 556.4504160703964,
+       "texelsPerMetre": [
+        1580.5237215485454,
+        1597.8615439402902,
+        1835.3401706878462
+       ],
+       "triangles": 49595
+      },
+      "before": {
+       "area": 532.2393234062852,
+       "texelsPerMetre": [
+        1579.0599489456692,
+        1597.9216053826938,
+        1835.3577614756398
+       ],
+       "triangles": 62295
+      },
+      "sheet": "f185473a9694695076d16f9be8acbd7952be8190443e0a8bb632da31fc8e4640",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "smoked": {
+      "after": {
+       "area": 613.1173540197763,
+       "texelsPerMetre": [
+        1588.9071651503007,
+        1596.185944244072,
+        1609.8219209901674
+       ],
+       "triangles": 11731
+      },
+      "before": {
+       "area": 610.3311923013174,
+       "texelsPerMetre": [
+        1588.7227223054674,
+        1596.185944244072,
+        1609.8219209901674
+       ],
+       "triangles": 14860
+      },
+      "sheet": "f7ab1e09aea5d68723d5ee3bacd0d3a50f8f2e6c11c9f8b11a5f41100eac2786",
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    },
+    "materials": [
+     5,
+     5
+    ],
+    "triangles": [
+     81233,
+     65404
+    ]
+   },
+   "1": {
+    "charts": {
+     "cedar": {
+      "after": {
+       "area": 36.013063358954774,
+       "texelsPerMetre": [
+        2229.125694756838,
+        2250.990998305592,
+        2272.6224227340235
+       ],
+       "triangles": 832
+      },
+      "before": null,
+      "sheet": "1b6c8ed9339abb9bc3a667dbcfb61e1147fbe6842942c578d034b528d27f627c",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "endgrain": {
+      "after": {
+       "area": 3.0508595857347434,
+       "texelsPerMetre": [
+        5495.177615774617,
+        5562.082368230095,
+        5639.412168087616
+       ],
+       "triangles": 432
+      },
+      "before": {
+       "area": 0.31632728695612344,
+       "texelsPerMetre": [
+        5484.567511224913,
+        5570.59774182101,
+        5623.185983644822
+       ],
+       "triangles": 16
+      },
+      "sheet": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "fired": {
+      "after": {
+       "area": 969.4436917220644,
+       "texelsPerMetre": [
+        1585.1325883086356,
+        1596.1347948152663,
+        1605.8136519956695
+       ],
+       "triangles": 4314
+      },
+      "before": {
+       "area": 942.7552174624635,
+       "texelsPerMetre": [
+        1588.0443076914603,
+        1596.1347948152663,
+        1603.7913050181373
+       ],
+       "triangles": 3084
+      },
+      "sheet": "f185473a9694695076d16f9be8acbd7952be8190443e0a8bb632da31fc8e4640",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "smoked": {
+      "after": {
+       "area": 26.74012969077699,
+       "texelsPerMetre": [
+        1583.0268144120805,
+        1596.856698994648,
+        1610.2071354038485
+       ],
+       "triangles": 412
+      },
+      "before": null,
+      "sheet": "f7ab1e09aea5d68723d5ee3bacd0d3a50f8f2e6c11c9f8b11a5f41100eac2786",
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    },
+    "materials": [
+     3,
+     5
+    ],
+    "triangles": [
+     3132,
+     6022
+    ]
+   },
+   "boxes": 36,
+   "placed": 1
+  }
+ },
+ "script": "6daf15bd264ec66bb96e70cf9d6a7cd6e2ae4b44cc02169b93dfaa09159893e3"
+}
