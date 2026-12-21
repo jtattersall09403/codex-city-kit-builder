@@ -1,0 +1,1817 @@
+{
+ "script": "63bdcce5b28032ae551492f626d7aeca1b700c18c52bbf46cf260a5f5bb8d038",
+ "plan": "1aaf76351ff0d8d8787bcf75f6290fc946dc72e7b6b7b05daa3d2a4991b80fc2",
+ "pitch": 0.005,
+ "halfBand": 0.1,
+ "exports": {
+  "files": 682,
+  "changed": {
+   "HomeThorn_Canal01/Data/meshes/Argonia/Gideon/ARGGidHomeThorn_Canal01.nif": [
+    "1f72f031117bf09c1ce9f4a614b0dc25f2f0106555e374cea87e461bc0582c83",
+    "e8397669c116f41e296a15ccc72c1f8f2ea0afb706be13134646ac2bf0edba22"
+   ],
+   "HomeThorn_Canal05/Data/meshes/Argonia/Gideon/ARGGidHomeThorn_Canal05.nif": [
+    "b86f3273ff74b0293caaac694c3e96adb3eae4979455f429b3f2a0964868745d",
+    "b834cf1346d6f17d2b86c79a2d2913e4a1a8fb6ef1c3bdf2c1479a023362e55e"
+   ],
+   "HomeThorn_Canal10/Data/meshes/Argonia/Gideon/ARGGidHomeThorn_Canal10.nif": [
+    "47a2a6016ddceb422dec36c0c6521ffae500ff8e966ddedba2fdcb7f05a29bb0",
+    "8204ea911eae37e9e0bf53ed27cabeda361336a20a2b32156ce87176c4f2a599"
+   ],
+   "HomeThorn_Canal12/Data/meshes/Argonia/Gideon/ARGGidHomeThorn_Canal12.nif": [
+    "bf09ecda9bd1b73e7b32565caa58956814d666e47a007a22ceb2288faa21b06e",
+    "7564673c2a65810e36472b4c870a81085133a9d833efd2f0ede43d65edc41c0c"
+   ],
+   "HomeThorn_Canal19/Data/meshes/Argonia/Gideon/ARGGidHomeThorn_Canal19.nif": [
+    "c6fff2b522ed4d4ef7b4ae9f87a3ad4ef59cad852aa5ee2ad8b8e2e829003ec3",
+    "cd3d61edea915dd296f5866836637dbd99a69920418260d2fce1176efe9f7f69"
+   ],
+   "HomeThorn_Canal27/Data/meshes/Argonia/Gideon/ARGGidHomeThorn_Canal27.nif": [
+    "b18010c27fa5b48e75b3599c5e691b1317b557c6261cdd9eb7ce625a446caa2b",
+    "f86e0251275351b5bc08b7a758b49f642c0b9a8e4d8a247163c7d5b7acb3c396"
+   ],
+   "HomeThorn_Cardruhn/Data/meshes/Argonia/Gideon/ARGGidHomeThorn_Cardruhn.nif": [
+    "0eb3bb9939df79e0fa61ec69a86969909db9477515a17c9a6a8c4d8891e08a50",
+    "af7c18b8d48173c4e595a8c467f7263b58302f10f29f1f1a3634ed8b451e9672"
+   ],
+   "HomeThorn_ConclaveOne/Data/meshes/Argonia/Gideon/ARGGidHomeThorn_ConclaveOne.nif": [
+    "2d843f22289785ab34c2a5417105d8d325c1e5de3e9ffece7ef7bd2ec4e474eb",
+    "c4ad666caf1ae29df1c82ebcfb7baa0165b237337411931896dff5f08f84fa4c"
+   ],
+   "HomeThorn_DockTavern/Data/meshes/Argonia/Gideon/ARGGidHomeThorn_DockTavern.nif": [
+    "750ceee9081344f6370cc33109dcf60643c41090837147f4adfc0989995f3b23",
+    "5931e50915d31e5dc47ef4d8abc6dd7a23100f51ff814c093d68febaf8746cbc"
+   ],
+   "HomeThorn_GuildGranary/Data/meshes/Argonia/Gideon/ARGGidHomeThorn_GuildGranary.nif": [
+    "b0edd93be3dbd34f481cab8168fbdfcf3432166196a53cc921d4200f45913cd0",
+    "c4bbd340bdc8d1e414136ac23663c64ba1e61cd98969144e6c4aa0ae541f48f4"
+   ],
+   "HomeThorn_MothArms/Data/meshes/Argonia/Gideon/ARGGidHomeThorn_MothArms.nif": [
+    "fa5475b5904d5c6c3be000718e79b9befe7eca1f9ceb270bf7f962cedbb0e03a",
+    "e3aa1c5a1e4023ed612ae1e2c4ab23ced1fbe5b0d1b731869fefa306a6c05759"
+   ],
+   "HomeThorn_MothBarracks/Data/meshes/Argonia/Gideon/ARGGidHomeThorn_MothBarracks.nif": [
+    "f971cf227dc031a157bfd09d8dd7c7ed646e4b68626322e1b1bf1ce1c1c2ca14",
+    "7403e789cc1d2ee70ac89565d3e9362b85215bb5c9fe11778d33bf402eea6a70"
+   ],
+   "HomeThorn_MothBond/Data/meshes/Argonia/Gideon/ARGGidHomeThorn_MothBond.nif": [
+    "ef6441c77f520c8e3beac06a388073982844fcdd44c4d02aa653f90ca0895ae4",
+    "83ba74d9672fe3338b42b1dbd195cecd136f6ac0e5c4f462c7a5f8d6519723d6"
+   ],
+   "HomeThorn_MothCaptain/Data/meshes/Argonia/Gideon/ARGGidHomeThorn_MothCaptain.nif": [
+    "4ad1e5e493e71bd9e918a327020095270e689a3ac1361b15741273bd6a829418",
+    "ab37afb70b0f2ef9ce65be8471f7b078d60d4605546d6ca24c4963eeb3f6d8be"
+   ],
+   "HomeThorn_OldKeep/Data/meshes/Argonia/Gideon/ARGGidHomeThorn_OldKeep.nif": [
+    "cc2d29f2d9ef52b08fb22380f0446ab413da4e42fbeea23a09cf653cd052f981",
+    "4e1a2ba6a15ed9395314efded073d02e53cab9cfea04b606ce410e675d0d1f84"
+   ],
+   "HomeThorn_Riana/Data/meshes/Argonia/Gideon/ARGGidHomeThorn_Riana.nif": [
+    "9d62fa52f9114c362f180acf4ce04a526df9c06348eb1066081b40d3b09724cc",
+    "ba3055fe689aa816a12fb042d7fa5c6a5d7ca8ffb864e3545185395ea0b5ac61"
+   ],
+   "HomeThorn_SaintRoris/Data/meshes/Argonia/Gideon/ARGGidHomeThorn_SaintRoris.nif": [
+    "1f765c1cb60006f5569e74a26df92161c53687b7104535c9ae9d5383eed15b62",
+    "58413f26b08a4e1e42146b16bdf3b9bcc439085b49fa7b46c6c0b19b10929065"
+   ],
+   "HomeThorn_TearFactors/Data/meshes/Argonia/Gideon/ARGGidHomeThorn_TearFactors.nif": [
+    "3c327392622a638b54d467b2495b07044d76f567f82c68f1f594b8d492ddf64d",
+    "639793ea91724ff5858a63b04eb6d5edab5f5420dbbf8568ccff63187ae9ca72"
+   ],
+   "HomeThorn_ThornPalace/Data/meshes/Argonia/Gideon/ARGGidHomeThorn_ThornPalace.nif": [
+    "baf9ba96c5629228fb638e8867c1f7299d1209ccac6a44b1912b2be7ad211d3d",
+    "ece06034915626e05d3580418a71a146865d913b07000aac74d1e9775bd7f37e"
+   ],
+   "HomeThorn_TollClerk/Data/meshes/Argonia/Gideon/ARGGidHomeThorn_TollClerk.nif": [
+    "148484f5234ab65ede016d73f621902c9e6eea850c118c11cf2c9c5fa83595fe",
+    "f97ed1e6795d1257fa772af33d80c70e558e868435547b96e35708534c70f16a"
+   ],
+   "HomeThorn_Ulvarys/Data/meshes/Argonia/Gideon/ARGGidHomeThorn_Ulvarys.nif": [
+    "5e7f5a6199d213f29fd2e46119337eaac19a2491240db841743b2deebb8e3ef7",
+    "7beebb5bbee6966f3308aa148e3ed726c9895757c27d76721c074ec2688f59da"
+   ],
+   "HomeThorn_Vicecanons/Data/meshes/Argonia/Gideon/ARGGidHomeThorn_Vicecanons.nif": [
+    "95f2fe916ae8f1a004e4bf9134c31439dd47da4a2d9ceedc1a0a6fa90739d7bf",
+    "755969a8c58dfa76b538b814d0ce3eb7b1f84ead0aec9dda00a715972c953e76"
+   ],
+   "PacketHold/Data/meshes/Argonia/Gideon/ARGGidPacketHold.nif": [
+    "f4f4d4eba342fe8349fc45ecefd488efe3319dcebdbee1343839aa4213aa025c",
+    "0b337a0fd5debfcfc2eaf8a5be03e63a27ebb43688094f109596b3945ea99424"
+   ],
+   "QueenHold/Data/meshes/Argonia/Gideon/ARGGidQueenHold.nif": [
+    "38e1d01bbdfef0de86f210d0e1f220382e5549e86689d5755cdcbf431ac3114c",
+    "03bb8123b47724203c19a397c2aa4db5f1664153c7fc2ee0b8fb21b57fb43750"
+   ]
+  },
+  "scopes": {
+   "HomeThorn_Canal01": {
+    "collisionTriangles": [
+     1488,
+     3600
+    ],
+    "byteDelta": 23936
+   },
+   "HomeThorn_Canal05": {
+    "collisionTriangles": [
+     1488,
+     3600
+    ],
+    "byteDelta": 23936
+   },
+   "HomeThorn_Canal10": {
+    "collisionTriangles": [
+     1488,
+     3600
+    ],
+    "byteDelta": 23936
+   },
+   "HomeThorn_Canal12": {
+    "collisionTriangles": [
+     1488,
+     3600
+    ],
+    "byteDelta": 23936
+   },
+   "HomeThorn_Canal19": {
+    "collisionTriangles": [
+     1488,
+     3600
+    ],
+    "byteDelta": 23936
+   },
+   "HomeThorn_Canal27": {
+    "collisionTriangles": [
+     1488,
+     3600
+    ],
+    "byteDelta": 23936
+   },
+   "HomeThorn_Cardruhn": {
+    "collisionTriangles": [
+     1776,
+     3888
+    ],
+    "byteDelta": 23936
+   },
+   "HomeThorn_ConclaveOne": {
+    "collisionTriangles": [
+     1536,
+     3648
+    ],
+    "byteDelta": 23936
+   },
+   "HomeThorn_DockTavern": {
+    "collisionTriangles": [
+     1788,
+     3900
+    ],
+    "byteDelta": 23936
+   },
+   "HomeThorn_GuildGranary": {
+    "collisionTriangles": [
+     1488,
+     3600
+    ],
+    "byteDelta": 23936
+   },
+   "HomeThorn_MothArms": {
+    "collisionTriangles": [
+     1548,
+     3660
+    ],
+    "byteDelta": 23936
+   },
+   "HomeThorn_MothBarracks": {
+    "collisionTriangles": [
+     1488,
+     3600
+    ],
+    "byteDelta": 23936
+   },
+   "HomeThorn_MothBond": {
+    "collisionTriangles": [
+     2772,
+     4884
+    ],
+    "byteDelta": 23936
+   },
+   "HomeThorn_MothCaptain": {
+    "collisionTriangles": [
+     1500,
+     3612
+    ],
+    "byteDelta": 23936
+   },
+   "HomeThorn_OldKeep": {
+    "collisionTriangles": [
+     1488,
+     3600
+    ],
+    "byteDelta": 23936
+   },
+   "HomeThorn_Riana": {
+    "collisionTriangles": [
+     1728,
+     3840
+    ],
+    "byteDelta": 23936
+   },
+   "HomeThorn_SaintRoris": {
+    "collisionTriangles": [
+     1488,
+     3600
+    ],
+    "byteDelta": 23936
+   },
+   "HomeThorn_TearFactors": {
+    "collisionTriangles": [
+     1776,
+     3888
+    ],
+    "byteDelta": 23936
+   },
+   "HomeThorn_ThornPalace": {
+    "collisionTriangles": [
+     2208,
+     4320
+    ],
+    "byteDelta": 23936
+   },
+   "HomeThorn_TollClerk": {
+    "collisionTriangles": [
+     1536,
+     3648
+    ],
+    "byteDelta": 23936
+   },
+   "HomeThorn_Ulvarys": {
+    "collisionTriangles": [
+     2328,
+     4440
+    ],
+    "byteDelta": 23936
+   },
+   "HomeThorn_Vicecanons": {
+    "collisionTriangles": [
+     2268,
+     4380
+    ],
+    "byteDelta": 23936
+   },
+   "PacketHold": {
+    "collisionTriangles": [
+     1524,
+     4260
+    ],
+    "byteDelta": 31008
+   },
+   "QueenHold": {
+    "collisionTriangles": [
+     1512,
+     4560
+    ],
+    "byteDelta": 34544
+   }
+  }
+ },
+ "rooms": {
+  "HomeThorn_ThornPalace": {
+   "Flight": {
+    "before": {
+     "samples": 181507,
+     "commonSolid": 72880,
+     "commonOpen": 21591,
+     "invisibleBlock": 79892,
+     "missingBlock": 7144
+    },
+    "after": {
+     "samples": 181507,
+     "commonSolid": 77169,
+     "commonOpen": 99767,
+     "invisibleBlock": 1716,
+     "missingBlock": 2855
+    },
+    "widestOpening": 0.135,
+    "openRays": 45039
+   },
+   "Landing": {
+    "before": {
+     "samples": 194555,
+     "commonSolid": 50966,
+     "commonOpen": 36777,
+     "invisibleBlock": 83520,
+     "missingBlock": 23292
+    },
+    "after": {
+     "samples": 194555,
+     "commonSolid": 71532,
+     "commonOpen": 118068,
+     "invisibleBlock": 2229,
+     "missingBlock": 2726
+    },
+    "widestOpening": 0.14,
+    "openRays": 51794
+   },
+   "Return": {
+    "before": {
+     "samples": 97161,
+     "commonSolid": 25606,
+     "commonOpen": 18398,
+     "invisibleBlock": 40697,
+     "missingBlock": 12460
+    },
+    "after": {
+     "samples": 97161,
+     "commonSolid": 36278,
+     "commonOpen": 58022,
+     "invisibleBlock": 1073,
+     "missingBlock": 1788
+    },
+    "widestOpening": 0.13,
+    "openRays": 25542
+   }
+  },
+  "HomeThorn_Vicecanons": {
+   "Flight": {
+    "before": {
+     "samples": 181507,
+     "commonSolid": 73393,
+     "commonOpen": 21697,
+     "invisibleBlock": 79379,
+     "missingBlock": 7038
+    },
+    "after": {
+     "samples": 181507,
+     "commonSolid": 76938,
+     "commonOpen": 99129,
+     "invisibleBlock": 1947,
+     "missingBlock": 3493
+    },
+    "widestOpening": 0.135,
+    "openRays": 45039
+   },
+   "Landing": {
+    "before": {
+     "samples": 194555,
+     "commonSolid": 51365,
+     "commonOpen": 36636,
+     "invisibleBlock": 83121,
+     "missingBlock": 23433
+    },
+    "after": {
+     "samples": 194555,
+     "commonSolid": 72074,
+     "commonOpen": 118070,
+     "invisibleBlock": 1687,
+     "missingBlock": 2724
+    },
+    "widestOpening": 0.14,
+    "openRays": 51794
+   },
+   "Return": {
+    "before": {
+     "samples": 97161,
+     "commonSolid": 25351,
+     "commonOpen": 18458,
+     "invisibleBlock": 40952,
+     "missingBlock": 12400
+    },
+    "after": {
+     "samples": 97161,
+     "commonSolid": 36276,
+     "commonOpen": 58335,
+     "invisibleBlock": 1075,
+     "missingBlock": 1475
+    },
+    "widestOpening": 0.13,
+    "openRays": 25542
+   }
+  },
+  "HomeThorn_Riana": {
+   "Flight": {
+    "before": {
+     "samples": 181507,
+     "commonSolid": 72757,
+     "commonOpen": 21482,
+     "invisibleBlock": 80015,
+     "missingBlock": 7253
+    },
+    "after": {
+     "samples": 181507,
+     "commonSolid": 77504,
+     "commonOpen": 100116,
+     "invisibleBlock": 1381,
+     "missingBlock": 2506
+    },
+    "widestOpening": 0.135,
+    "openRays": 45039
+   },
+   "Landing": {
+    "before": {
+     "samples": 194555,
+     "commonSolid": 51214,
+     "commonOpen": 36397,
+     "invisibleBlock": 83272,
+     "missingBlock": 23672
+    },
+    "after": {
+     "samples": 194555,
+     "commonSolid": 72124,
+     "commonOpen": 118032,
+     "invisibleBlock": 1637,
+     "missingBlock": 2762
+    },
+    "widestOpening": 0.14,
+    "openRays": 51794
+   },
+   "Return": {
+    "before": {
+     "samples": 97161,
+     "commonSolid": 25257,
+     "commonOpen": 18440,
+     "invisibleBlock": 41046,
+     "missingBlock": 12418
+    },
+    "after": {
+     "samples": 97161,
+     "commonSolid": 36226,
+     "commonOpen": 58361,
+     "invisibleBlock": 1125,
+     "missingBlock": 1449
+    },
+    "widestOpening": 0.13,
+    "openRays": 25542
+   }
+  },
+  "HomeThorn_SaintRoris": {
+   "Flight": {
+    "before": {
+     "samples": 181507,
+     "commonSolid": 72952,
+     "commonOpen": 21529,
+     "invisibleBlock": 79820,
+     "missingBlock": 7206
+    },
+    "after": {
+     "samples": 181507,
+     "commonSolid": 77459,
+     "commonOpen": 99923,
+     "invisibleBlock": 1426,
+     "missingBlock": 2699
+    },
+    "widestOpening": 0.135,
+    "openRays": 45039
+   },
+   "Landing": {
+    "before": {
+     "samples": 194555,
+     "commonSolid": 51566,
+     "commonOpen": 36720,
+     "invisibleBlock": 82920,
+     "missingBlock": 23349
+    },
+    "after": {
+     "samples": 194555,
+     "commonSolid": 71948,
+     "commonOpen": 117827,
+     "invisibleBlock": 1813,
+     "missingBlock": 2967
+    },
+    "widestOpening": 0.14,
+    "openRays": 51794
+   },
+   "Return": {
+    "before": {
+     "samples": 97161,
+     "commonSolid": 25945,
+     "commonOpen": 18866,
+     "invisibleBlock": 40358,
+     "missingBlock": 11992
+    },
+    "after": {
+     "samples": 97161,
+     "commonSolid": 36318,
+     "commonOpen": 58191,
+     "invisibleBlock": 1033,
+     "missingBlock": 1619
+    },
+    "widestOpening": 0.13,
+    "openRays": 25542
+   }
+  },
+  "HomeThorn_ConclaveOne": {
+   "Flight": {
+    "before": {
+     "samples": 181507,
+     "commonSolid": 73277,
+     "commonOpen": 21502,
+     "invisibleBlock": 79495,
+     "missingBlock": 7233
+    },
+    "after": {
+     "samples": 181507,
+     "commonSolid": 77186,
+     "commonOpen": 99298,
+     "invisibleBlock": 1699,
+     "missingBlock": 3324
+    },
+    "widestOpening": 0.135,
+    "openRays": 45039
+   },
+   "Landing": {
+    "before": {
+     "samples": 194555,
+     "commonSolid": 51669,
+     "commonOpen": 36798,
+     "invisibleBlock": 82817,
+     "missingBlock": 23271
+    },
+    "after": {
+     "samples": 194555,
+     "commonSolid": 72337,
+     "commonOpen": 118191,
+     "invisibleBlock": 1424,
+     "missingBlock": 2603
+    },
+    "widestOpening": 0.14,
+    "openRays": 51794
+   },
+   "Return": {
+    "before": {
+     "samples": 97161,
+     "commonSolid": 25648,
+     "commonOpen": 18424,
+     "invisibleBlock": 40655,
+     "missingBlock": 12434
+    },
+    "after": {
+     "samples": 97161,
+     "commonSolid": 36614,
+     "commonOpen": 58342,
+     "invisibleBlock": 737,
+     "missingBlock": 1468
+    },
+    "widestOpening": 0.13,
+    "openRays": 25542
+   }
+  },
+  "HomeThorn_OldKeep": {
+   "Flight": {
+    "before": {
+     "samples": 181507,
+     "commonSolid": 72545,
+     "commonOpen": 21746,
+     "invisibleBlock": 80227,
+     "missingBlock": 6989
+    },
+    "after": {
+     "samples": 181507,
+     "commonSolid": 76797,
+     "commonOpen": 99885,
+     "invisibleBlock": 2088,
+     "missingBlock": 2737
+    },
+    "widestOpening": 0.135,
+    "openRays": 45039
+   },
+   "Landing": {
+    "before": {
+     "samples": 194555,
+     "commonSolid": 50962,
+     "commonOpen": 36883,
+     "invisibleBlock": 83524,
+     "missingBlock": 23186
+    },
+    "after": {
+     "samples": 194555,
+     "commonSolid": 71371,
+     "commonOpen": 118017,
+     "invisibleBlock": 2390,
+     "missingBlock": 2777
+    },
+    "widestOpening": 0.14,
+    "openRays": 51794
+   },
+   "Return": {
+    "before": {
+     "samples": 97161,
+     "commonSolid": 25772,
+     "commonOpen": 18462,
+     "invisibleBlock": 40531,
+     "missingBlock": 12396
+    },
+    "after": {
+     "samples": 97161,
+     "commonSolid": 36540,
+     "commonOpen": 58182,
+     "invisibleBlock": 811,
+     "missingBlock": 1628
+    },
+    "widestOpening": 0.13,
+    "openRays": 25542
+   }
+  },
+  "HomeThorn_TollClerk": {
+   "Flight": {
+    "before": {
+     "samples": 181507,
+     "commonSolid": 72983,
+     "commonOpen": 21575,
+     "invisibleBlock": 79789,
+     "missingBlock": 7160
+    },
+    "after": {
+     "samples": 181507,
+     "commonSolid": 77137,
+     "commonOpen": 99616,
+     "invisibleBlock": 1748,
+     "missingBlock": 3006
+    },
+    "widestOpening": 0.135,
+    "openRays": 45039
+   },
+   "Landing": {
+    "before": {
+     "samples": 194555,
+     "commonSolid": 51910,
+     "commonOpen": 37300,
+     "invisibleBlock": 82576,
+     "missingBlock": 22769
+    },
+    "after": {
+     "samples": 194555,
+     "commonSolid": 71638,
+     "commonOpen": 117753,
+     "invisibleBlock": 2123,
+     "missingBlock": 3041
+    },
+    "widestOpening": 0.14,
+    "openRays": 51794
+   },
+   "Return": {
+    "before": {
+     "samples": 97161,
+     "commonSolid": 25835,
+     "commonOpen": 18447,
+     "invisibleBlock": 40468,
+     "missingBlock": 12411
+    },
+    "after": {
+     "samples": 97161,
+     "commonSolid": 36358,
+     "commonOpen": 57922,
+     "invisibleBlock": 993,
+     "missingBlock": 1888
+    },
+    "widestOpening": 0.13,
+    "openRays": 25542
+   }
+  },
+  "HomeThorn_GuildGranary": {
+   "Flight": {
+    "before": {
+     "samples": 181507,
+     "commonSolid": 72953,
+     "commonOpen": 21453,
+     "invisibleBlock": 79819,
+     "missingBlock": 7282
+    },
+    "after": {
+     "samples": 181507,
+     "commonSolid": 77482,
+     "commonOpen": 99869,
+     "invisibleBlock": 1403,
+     "missingBlock": 2753
+    },
+    "widestOpening": 0.135,
+    "openRays": 45039
+   },
+   "Landing": {
+    "before": {
+     "samples": 194555,
+     "commonSolid": 50963,
+     "commonOpen": 36659,
+     "invisibleBlock": 83523,
+     "missingBlock": 23410
+    },
+    "after": {
+     "samples": 194555,
+     "commonSolid": 71804,
+     "commonOpen": 118225,
+     "invisibleBlock": 1957,
+     "missingBlock": 2569
+    },
+    "widestOpening": 0.14,
+    "openRays": 51794
+   },
+   "Return": {
+    "before": {
+     "samples": 97161,
+     "commonSolid": 25467,
+     "commonOpen": 18463,
+     "invisibleBlock": 40836,
+     "missingBlock": 12395
+    },
+    "after": {
+     "samples": 97161,
+     "commonSolid": 36518,
+     "commonOpen": 58466,
+     "invisibleBlock": 833,
+     "missingBlock": 1344
+    },
+    "widestOpening": 0.13,
+    "openRays": 25542
+   }
+  },
+  "HomeThorn_Cardruhn": {
+   "Flight": {
+    "before": {
+     "samples": 181507,
+     "commonSolid": 72760,
+     "commonOpen": 21743,
+     "invisibleBlock": 80012,
+     "missingBlock": 6992
+    },
+    "after": {
+     "samples": 181507,
+     "commonSolid": 77115,
+     "commonOpen": 99985,
+     "invisibleBlock": 1770,
+     "missingBlock": 2637
+    },
+    "widestOpening": 0.135,
+    "openRays": 45039
+   },
+   "Landing": {
+    "before": {
+     "samples": 194555,
+     "commonSolid": 51437,
+     "commonOpen": 36988,
+     "invisibleBlock": 83049,
+     "missingBlock": 23081
+    },
+    "after": {
+     "samples": 194555,
+     "commonSolid": 71492,
+     "commonOpen": 117768,
+     "invisibleBlock": 2269,
+     "missingBlock": 3026
+    },
+    "widestOpening": 0.14,
+    "openRays": 51794
+   },
+   "Return": {
+    "before": {
+     "samples": 97161,
+     "commonSolid": 25834,
+     "commonOpen": 18588,
+     "invisibleBlock": 40469,
+     "missingBlock": 12270
+    },
+    "after": {
+     "samples": 97161,
+     "commonSolid": 36169,
+     "commonOpen": 57875,
+     "invisibleBlock": 1182,
+     "missingBlock": 1935
+    },
+    "widestOpening": 0.13,
+    "openRays": 25542
+   }
+  },
+  "HomeThorn_TearFactors": {
+   "Flight": {
+    "before": {
+     "samples": 181507,
+     "commonSolid": 73316,
+     "commonOpen": 21648,
+     "invisibleBlock": 79456,
+     "missingBlock": 7087
+    },
+    "after": {
+     "samples": 181507,
+     "commonSolid": 77438,
+     "commonOpen": 99657,
+     "invisibleBlock": 1447,
+     "missingBlock": 2965
+    },
+    "widestOpening": 0.135,
+    "openRays": 45039
+   },
+   "Landing": {
+    "before": {
+     "samples": 194555,
+     "commonSolid": 51572,
+     "commonOpen": 37236,
+     "invisibleBlock": 82914,
+     "missingBlock": 22833
+    },
+    "after": {
+     "samples": 194555,
+     "commonSolid": 71294,
+     "commonOpen": 117683,
+     "invisibleBlock": 2467,
+     "missingBlock": 3111
+    },
+    "widestOpening": 0.14,
+    "openRays": 51794
+   },
+   "Return": {
+    "before": {
+     "samples": 97161,
+     "commonSolid": 25541,
+     "commonOpen": 18831,
+     "invisibleBlock": 40762,
+     "missingBlock": 12027
+    },
+    "after": {
+     "samples": 97161,
+     "commonSolid": 35967,
+     "commonOpen": 58209,
+     "invisibleBlock": 1384,
+     "missingBlock": 1601
+    },
+    "widestOpening": 0.13,
+    "openRays": 25542
+   }
+  },
+  "HomeThorn_Ulvarys": {
+   "Flight": {
+    "before": {
+     "samples": 181507,
+     "commonSolid": 72863,
+     "commonOpen": 21571,
+     "invisibleBlock": 79909,
+     "missingBlock": 7164
+    },
+    "after": {
+     "samples": 181507,
+     "commonSolid": 77441,
+     "commonOpen": 100036,
+     "invisibleBlock": 1444,
+     "missingBlock": 2586
+    },
+    "widestOpening": 0.135,
+    "openRays": 45039
+   },
+   "Landing": {
+    "before": {
+     "samples": 194555,
+     "commonSolid": 51486,
+     "commonOpen": 36604,
+     "invisibleBlock": 83000,
+     "missingBlock": 23465
+    },
+    "after": {
+     "samples": 194555,
+     "commonSolid": 72254,
+     "commonOpen": 118097,
+     "invisibleBlock": 1507,
+     "missingBlock": 2697
+    },
+    "widestOpening": 0.14,
+    "openRays": 51794
+   },
+   "Return": {
+    "before": {
+     "samples": 97161,
+     "commonSolid": 25257,
+     "commonOpen": 18371,
+     "invisibleBlock": 41046,
+     "missingBlock": 12487
+    },
+    "after": {
+     "samples": 97161,
+     "commonSolid": 36282,
+     "commonOpen": 58348,
+     "invisibleBlock": 1069,
+     "missingBlock": 1462
+    },
+    "widestOpening": 0.13,
+    "openRays": 25542
+   }
+  },
+  "HomeThorn_DockTavern": {
+   "Flight": {
+    "before": {
+     "samples": 181507,
+     "commonSolid": 73353,
+     "commonOpen": 21588,
+     "invisibleBlock": 79419,
+     "missingBlock": 7147
+    },
+    "after": {
+     "samples": 181507,
+     "commonSolid": 77577,
+     "commonOpen": 99699,
+     "invisibleBlock": 1308,
+     "missingBlock": 2923
+    },
+    "widestOpening": 0.135,
+    "openRays": 45039
+   },
+   "Landing": {
+    "before": {
+     "samples": 194555,
+     "commonSolid": 51910,
+     "commonOpen": 36946,
+     "invisibleBlock": 82576,
+     "missingBlock": 23123
+    },
+    "after": {
+     "samples": 194555,
+     "commonSolid": 71826,
+     "commonOpen": 117587,
+     "invisibleBlock": 1935,
+     "missingBlock": 3207
+    },
+    "widestOpening": 0.14,
+    "openRays": 51794
+   },
+   "Return": {
+    "before": {
+     "samples": 97161,
+     "commonSolid": 25258,
+     "commonOpen": 18597,
+     "invisibleBlock": 41045,
+     "missingBlock": 12261
+    },
+    "after": {
+     "samples": 97161,
+     "commonSolid": 36254,
+     "commonOpen": 58545,
+     "invisibleBlock": 1097,
+     "missingBlock": 1265
+    },
+    "widestOpening": 0.13,
+    "openRays": 25542
+   }
+  },
+  "HomeThorn_Canal01": {
+   "Flight": {
+    "before": {
+     "samples": 181507,
+     "commonSolid": 72935,
+     "commonOpen": 21629,
+     "invisibleBlock": 79837,
+     "missingBlock": 7106
+    },
+    "after": {
+     "samples": 181507,
+     "commonSolid": 77447,
+     "commonOpen": 100028,
+     "invisibleBlock": 1438,
+     "missingBlock": 2594
+    },
+    "widestOpening": 0.135,
+    "openRays": 45039
+   },
+   "Landing": {
+    "before": {
+     "samples": 194555,
+     "commonSolid": 52157,
+     "commonOpen": 37066,
+     "invisibleBlock": 82329,
+     "missingBlock": 23003
+    },
+    "after": {
+     "samples": 194555,
+     "commonSolid": 71975,
+     "commonOpen": 117609,
+     "invisibleBlock": 1786,
+     "missingBlock": 3185
+    },
+    "widestOpening": 0.14,
+    "openRays": 51794
+   },
+   "Return": {
+    "before": {
+     "samples": 97161,
+     "commonSolid": 25306,
+     "commonOpen": 18513,
+     "invisibleBlock": 40997,
+     "missingBlock": 12345
+    },
+    "after": {
+     "samples": 97161,
+     "commonSolid": 36416,
+     "commonOpen": 58575,
+     "invisibleBlock": 935,
+     "missingBlock": 1235
+    },
+    "widestOpening": 0.13,
+    "openRays": 25542
+   }
+  },
+  "HomeThorn_Canal05": {
+   "Flight": {
+    "before": {
+     "samples": 181507,
+     "commonSolid": 72668,
+     "commonOpen": 21593,
+     "invisibleBlock": 80104,
+     "missingBlock": 7142
+    },
+    "after": {
+     "samples": 181507,
+     "commonSolid": 77225,
+     "commonOpen": 100037,
+     "invisibleBlock": 1660,
+     "missingBlock": 2585
+    },
+    "widestOpening": 0.135,
+    "openRays": 45039
+   },
+   "Landing": {
+    "before": {
+     "samples": 194555,
+     "commonSolid": 51713,
+     "commonOpen": 36789,
+     "invisibleBlock": 82773,
+     "missingBlock": 23280
+    },
+    "after": {
+     "samples": 194555,
+     "commonSolid": 72221,
+     "commonOpen": 118022,
+     "invisibleBlock": 1540,
+     "missingBlock": 2772
+    },
+    "widestOpening": 0.14,
+    "openRays": 51794
+   },
+   "Return": {
+    "before": {
+     "samples": 97161,
+     "commonSolid": 25694,
+     "commonOpen": 18842,
+     "invisibleBlock": 40609,
+     "missingBlock": 12016
+    },
+    "after": {
+     "samples": 97161,
+     "commonSolid": 36071,
+     "commonOpen": 58171,
+     "invisibleBlock": 1280,
+     "missingBlock": 1639
+    },
+    "widestOpening": 0.13,
+    "openRays": 25542
+   }
+  },
+  "HomeThorn_Canal10": {
+   "Flight": {
+    "before": {
+     "samples": 181507,
+     "commonSolid": 72880,
+     "commonOpen": 21674,
+     "invisibleBlock": 79892,
+     "missingBlock": 7061
+    },
+    "after": {
+     "samples": 181507,
+     "commonSolid": 77335,
+     "commonOpen": 100016,
+     "invisibleBlock": 1550,
+     "missingBlock": 2606
+    },
+    "widestOpening": 0.135,
+    "openRays": 45039
+   },
+   "Landing": {
+    "before": {
+     "samples": 194555,
+     "commonSolid": 51388,
+     "commonOpen": 36916,
+     "invisibleBlock": 83098,
+     "missingBlock": 23153
+    },
+    "after": {
+     "samples": 194555,
+     "commonSolid": 71756,
+     "commonOpen": 118009,
+     "invisibleBlock": 2005,
+     "missingBlock": 2785
+    },
+    "widestOpening": 0.14,
+    "openRays": 51794
+   },
+   "Return": {
+    "before": {
+     "samples": 97161,
+     "commonSolid": 25661,
+     "commonOpen": 18960,
+     "invisibleBlock": 40642,
+     "missingBlock": 11898
+    },
+    "after": {
+     "samples": 97161,
+     "commonSolid": 35992,
+     "commonOpen": 58243,
+     "invisibleBlock": 1359,
+     "missingBlock": 1567
+    },
+    "widestOpening": 0.13,
+    "openRays": 25542
+   }
+  },
+  "HomeThorn_Canal12": {
+   "Flight": {
+    "before": {
+     "samples": 181507,
+     "commonSolid": 72698,
+     "commonOpen": 21432,
+     "invisibleBlock": 80074,
+     "missingBlock": 7303
+    },
+    "after": {
+     "samples": 181507,
+     "commonSolid": 77070,
+     "commonOpen": 99691,
+     "invisibleBlock": 1815,
+     "missingBlock": 2931
+    },
+    "widestOpening": 0.135,
+    "openRays": 45039
+   },
+   "Landing": {
+    "before": {
+     "samples": 194555,
+     "commonSolid": 51678,
+     "commonOpen": 36987,
+     "invisibleBlock": 82808,
+     "missingBlock": 23082
+    },
+    "after": {
+     "samples": 194555,
+     "commonSolid": 71646,
+     "commonOpen": 117680,
+     "invisibleBlock": 2115,
+     "missingBlock": 3114
+    },
+    "widestOpening": 0.14,
+    "openRays": 51794
+   },
+   "Return": {
+    "before": {
+     "samples": 97161,
+     "commonSolid": 25956,
+     "commonOpen": 19244,
+     "invisibleBlock": 40347,
+     "missingBlock": 11614
+    },
+    "after": {
+     "samples": 97161,
+     "commonSolid": 35750,
+     "commonOpen": 57990,
+     "invisibleBlock": 1601,
+     "missingBlock": 1820
+    },
+    "widestOpening": 0.13,
+    "openRays": 25542
+   }
+  },
+  "HomeThorn_Canal19": {
+   "Flight": {
+    "before": {
+     "samples": 181507,
+     "commonSolid": 73218,
+     "commonOpen": 21563,
+     "invisibleBlock": 79554,
+     "missingBlock": 7172
+    },
+    "after": {
+     "samples": 181507,
+     "commonSolid": 77576,
+     "commonOpen": 99808,
+     "invisibleBlock": 1309,
+     "missingBlock": 2814
+    },
+    "widestOpening": 0.135,
+    "openRays": 45039
+   },
+   "Landing": {
+    "before": {
+     "samples": 194555,
+     "commonSolid": 51623,
+     "commonOpen": 36619,
+     "invisibleBlock": 82863,
+     "missingBlock": 23450
+    },
+    "after": {
+     "samples": 194555,
+     "commonSolid": 72123,
+     "commonOpen": 117844,
+     "invisibleBlock": 1638,
+     "missingBlock": 2950
+    },
+    "widestOpening": 0.14,
+    "openRays": 51794
+   },
+   "Return": {
+    "before": {
+     "samples": 97161,
+     "commonSolid": 25485,
+     "commonOpen": 18512,
+     "invisibleBlock": 40818,
+     "missingBlock": 12346
+    },
+    "after": {
+     "samples": 97161,
+     "commonSolid": 36493,
+     "commonOpen": 58472,
+     "invisibleBlock": 858,
+     "missingBlock": 1338
+    },
+    "widestOpening": 0.13,
+    "openRays": 25542
+   }
+  },
+  "HomeThorn_Canal27": {
+   "Flight": {
+    "before": {
+     "samples": 181507,
+     "commonSolid": 72816,
+     "commonOpen": 21620,
+     "invisibleBlock": 79956,
+     "missingBlock": 7115
+    },
+    "after": {
+     "samples": 181507,
+     "commonSolid": 77419,
+     "commonOpen": 100110,
+     "invisibleBlock": 1466,
+     "missingBlock": 2512
+    },
+    "widestOpening": 0.135,
+    "openRays": 45039
+   },
+   "Landing": {
+    "before": {
+     "samples": 194555,
+     "commonSolid": 51437,
+     "commonOpen": 36632,
+     "invisibleBlock": 83049,
+     "missingBlock": 23437
+    },
+    "after": {
+     "samples": 194555,
+     "commonSolid": 72260,
+     "commonOpen": 118180,
+     "invisibleBlock": 1501,
+     "missingBlock": 2614
+    },
+    "widestOpening": 0.14,
+    "openRays": 51794
+   },
+   "Return": {
+    "before": {
+     "samples": 97161,
+     "commonSolid": 25624,
+     "commonOpen": 18531,
+     "invisibleBlock": 40679,
+     "missingBlock": 12327
+    },
+    "after": {
+     "samples": 97161,
+     "commonSolid": 36363,
+     "commonOpen": 58222,
+     "invisibleBlock": 988,
+     "missingBlock": 1588
+    },
+    "widestOpening": 0.13,
+    "openRays": 25542
+   }
+  },
+  "HomeThorn_MothBarracks": {
+   "Flight": {
+    "before": {
+     "samples": 181507,
+     "commonSolid": 72924,
+     "commonOpen": 22055,
+     "invisibleBlock": 79848,
+     "missingBlock": 6680
+    },
+    "after": {
+     "samples": 181507,
+     "commonSolid": 76704,
+     "commonOpen": 99722,
+     "invisibleBlock": 2181,
+     "missingBlock": 2900
+    },
+    "widestOpening": 0.135,
+    "openRays": 45039
+   },
+   "Landing": {
+    "before": {
+     "samples": 194555,
+     "commonSolid": 51642,
+     "commonOpen": 36819,
+     "invisibleBlock": 82844,
+     "missingBlock": 23250
+    },
+    "after": {
+     "samples": 194555,
+     "commonSolid": 72192,
+     "commonOpen": 118094,
+     "invisibleBlock": 1569,
+     "missingBlock": 2700
+    },
+    "widestOpening": 0.14,
+    "openRays": 51794
+   },
+   "Return": {
+    "before": {
+     "samples": 97161,
+     "commonSolid": 25688,
+     "commonOpen": 18539,
+     "invisibleBlock": 40615,
+     "missingBlock": 12319
+    },
+    "after": {
+     "samples": 97161,
+     "commonSolid": 36568,
+     "commonOpen": 58371,
+     "invisibleBlock": 783,
+     "missingBlock": 1439
+    },
+    "widestOpening": 0.13,
+    "openRays": 25542
+   }
+  },
+  "HomeThorn_MothCaptain": {
+   "Flight": {
+    "before": {
+     "samples": 181507,
+     "commonSolid": 73245,
+     "commonOpen": 21689,
+     "invisibleBlock": 79527,
+     "missingBlock": 7046
+    },
+    "after": {
+     "samples": 181507,
+     "commonSolid": 77251,
+     "commonOpen": 99582,
+     "invisibleBlock": 1634,
+     "missingBlock": 3040
+    },
+    "widestOpening": 0.135,
+    "openRays": 45039
+   },
+   "Landing": {
+    "before": {
+     "samples": 194555,
+     "commonSolid": 51527,
+     "commonOpen": 36735,
+     "invisibleBlock": 82959,
+     "missingBlock": 23334
+    },
+    "after": {
+     "samples": 194555,
+     "commonSolid": 71870,
+     "commonOpen": 117803,
+     "invisibleBlock": 1891,
+     "missingBlock": 2991
+    },
+    "widestOpening": 0.14,
+    "openRays": 51794
+   },
+   "Return": {
+    "before": {
+     "samples": 97161,
+     "commonSolid": 25516,
+     "commonOpen": 18453,
+     "invisibleBlock": 40787,
+     "missingBlock": 12405
+    },
+    "after": {
+     "samples": 97161,
+     "commonSolid": 36436,
+     "commonOpen": 58325,
+     "invisibleBlock": 915,
+     "missingBlock": 1485
+    },
+    "widestOpening": 0.13,
+    "openRays": 25542
+   }
+  },
+  "HomeThorn_MothBond": {
+   "Flight": {
+    "before": {
+     "samples": 181507,
+     "commonSolid": 72576,
+     "commonOpen": 21712,
+     "invisibleBlock": 80196,
+     "missingBlock": 7023
+    },
+    "after": {
+     "samples": 181507,
+     "commonSolid": 76875,
+     "commonOpen": 99898,
+     "invisibleBlock": 2010,
+     "missingBlock": 2724
+    },
+    "widestOpening": 0.135,
+    "openRays": 45039
+   },
+   "Landing": {
+    "before": {
+     "samples": 194555,
+     "commonSolid": 51321,
+     "commonOpen": 36855,
+     "invisibleBlock": 83165,
+     "missingBlock": 23214
+    },
+    "after": {
+     "samples": 194555,
+     "commonSolid": 71575,
+     "commonOpen": 117834,
+     "invisibleBlock": 2186,
+     "missingBlock": 2960
+    },
+    "widestOpening": 0.14,
+    "openRays": 51794
+   },
+   "Return": {
+    "before": {
+     "samples": 97161,
+     "commonSolid": 25503,
+     "commonOpen": 18625,
+     "invisibleBlock": 40800,
+     "missingBlock": 12233
+    },
+    "after": {
+     "samples": 97161,
+     "commonSolid": 36330,
+     "commonOpen": 58404,
+     "invisibleBlock": 1021,
+     "missingBlock": 1406
+    },
+    "widestOpening": 0.13,
+    "openRays": 25542
+   }
+  },
+  "HomeThorn_MothArms": {
+   "Flight": {
+    "before": {
+     "samples": 181507,
+     "commonSolid": 72795,
+     "commonOpen": 21771,
+     "invisibleBlock": 79977,
+     "missingBlock": 6964
+    },
+    "after": {
+     "samples": 181507,
+     "commonSolid": 76888,
+     "commonOpen": 99751,
+     "invisibleBlock": 1997,
+     "missingBlock": 2871
+    },
+    "widestOpening": 0.135,
+    "openRays": 45039
+   },
+   "Landing": {
+    "before": {
+     "samples": 194555,
+     "commonSolid": 51576,
+     "commonOpen": 37176,
+     "invisibleBlock": 82910,
+     "missingBlock": 22893
+    },
+    "after": {
+     "samples": 194555,
+     "commonSolid": 71595,
+     "commonOpen": 117920,
+     "invisibleBlock": 2166,
+     "missingBlock": 2874
+    },
+    "widestOpening": 0.14,
+    "openRays": 51794
+   },
+   "Return": {
+    "before": {
+     "samples": 97161,
+     "commonSolid": 25556,
+     "commonOpen": 18580,
+     "invisibleBlock": 40747,
+     "missingBlock": 12278
+    },
+    "after": {
+     "samples": 97161,
+     "commonSolid": 36393,
+     "commonOpen": 58369,
+     "invisibleBlock": 958,
+     "missingBlock": 1441
+    },
+    "widestOpening": 0.13,
+    "openRays": 25542
+   }
+  }
+ },
+ "sections": "9df3cb2316fe5237abb7c475b8da71d6c967482b28c71d80558b72c6df2fc5d6",
+ "views": {
+  "Canal05": {
+   "before": {
+    "pose": [
+     [
+      -3.5655,
+      -0.513,
+      1.365
+     ],
+     [
+      -1.0055,
+      1.167,
+      1.593
+     ],
+     20
+    ],
+    "files": [
+     "b86f3273ff74b0293caaac694c3e96adb3eae4979455f429b3f2a0964868745d",
+     "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+    ],
+    "dds": {
+     "cedar": "a524a7b44ccc1091807f19337b7278827db54eaa031371ad34fec330fb438017",
+     "cord": "d3377f1f019aa70b1a815ef74c51e3f5f91e6807ed36387c60690f59b98456fa",
+     "drift": "d36f584f7a90a773d9e95e33e2694b7adaf5fc68a32072445d18761bb2a94380",
+     "endgrain": "de1cbd5e20b9a74ed35d0c9499c8bf26e44724208ceb6451e6bda2ce2cf51954",
+     "fired": "ad66546407391747b94ac1a35e251c2b27125d062ae6e955390fe9cc35f83633",
+     "flags": "be504710747974014491a5ba0a7f9d6fdb52310b44c71cf5dff6f1c44ad65352",
+     "freestone": "e065e84c4bba2278dda13afea037f628956687f4acda07ddfcd9d42947681821",
+     "iron": "280bfc668cdd93108876ed52619de177a64c068f773b74b564aebf965db883ac",
+     "oak": "4acca4b03cac6e7c8b34973555b5ade687a9cd748ea3440fcd3b02a66439d5bd",
+     "patina": "ea58be95841db07e8c4e7660b178f11ebe924955b3b820756fb016d5f7e2bd50",
+     "quarry": "bb60c6a91b7b49e6f9556bea756117f7e651729621ec4fc48b367d2afb4b3476",
+     "smoked": "94d17719c1e18829385604ac4a1439def354bce9ef1ac1fbb7936f0ddee73855",
+     "wicker": "141f183c86888c50bf2c951fbdaf97a1742a0c44467f3ca37bfbccacd883dd37"
+    },
+    "common": 110592,
+    "visualOnly": 0,
+    "solidOnly": 0,
+    "visualAhead": 19101,
+    "solidAhead": 4340
+   },
+   "after": {
+    "pose": [
+     [
+      -3.5655,
+      -0.513,
+      1.365
+     ],
+     [
+      -1.0055,
+      1.167,
+      1.593
+     ],
+     20
+    ],
+    "files": [
+     "b834cf1346d6f17d2b86c79a2d2913e4a1a8fb6ef1c3bdf2c1479a023362e55e",
+     "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+    ],
+    "dds": {
+     "cedar": "a524a7b44ccc1091807f19337b7278827db54eaa031371ad34fec330fb438017",
+     "cord": "d3377f1f019aa70b1a815ef74c51e3f5f91e6807ed36387c60690f59b98456fa",
+     "drift": "d36f584f7a90a773d9e95e33e2694b7adaf5fc68a32072445d18761bb2a94380",
+     "endgrain": "de1cbd5e20b9a74ed35d0c9499c8bf26e44724208ceb6451e6bda2ce2cf51954",
+     "fired": "ad66546407391747b94ac1a35e251c2b27125d062ae6e955390fe9cc35f83633",
+     "flags": "be504710747974014491a5ba0a7f9d6fdb52310b44c71cf5dff6f1c44ad65352",
+     "freestone": "e065e84c4bba2278dda13afea037f628956687f4acda07ddfcd9d42947681821",
+     "iron": "280bfc668cdd93108876ed52619de177a64c068f773b74b564aebf965db883ac",
+     "oak": "4acca4b03cac6e7c8b34973555b5ade687a9cd748ea3440fcd3b02a66439d5bd",
+     "patina": "ea58be95841db07e8c4e7660b178f11ebe924955b3b820756fb016d5f7e2bd50",
+     "quarry": "bb60c6a91b7b49e6f9556bea756117f7e651729621ec4fc48b367d2afb4b3476",
+     "smoked": "94d17719c1e18829385604ac4a1439def354bce9ef1ac1fbb7936f0ddee73855",
+     "wicker": "141f183c86888c50bf2c951fbdaf97a1742a0c44467f3ca37bfbccacd883dd37"
+    },
+    "common": 110592,
+    "visualOnly": 0,
+    "solidOnly": 0,
+    "visualAhead": 16750,
+    "solidAhead": 1657
+   }
+  },
+  "ThornPalace": {
+   "before": {
+    "pose": [
+     [
+      0.1,
+      0.5,
+      4.93
+     ],
+     [
+      -0.35,
+      2.51,
+      3.91
+     ],
+     24
+    ],
+    "files": [
+     "baf9ba96c5629228fb638e8867c1f7299d1209ccac6a44b1912b2be7ad211d3d",
+     "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+    ],
+    "dds": {
+     "bronze": "382488a348e6e56a25d5d52098c83803a78ac519a8dc29ed4b2c63d91f77b45f",
+     "cedar": "a524a7b44ccc1091807f19337b7278827db54eaa031371ad34fec330fb438017",
+     "endgrain": "de1cbd5e20b9a74ed35d0c9499c8bf26e44724208ceb6451e6bda2ce2cf51954",
+     "iron": "280bfc668cdd93108876ed52619de177a64c068f773b74b564aebf965db883ac",
+     "ivory": "54b92f035468b3d1a6f8cc7f926d476bed3edd8da9439de2d43325437c77873a",
+     "oak": "4acca4b03cac6e7c8b34973555b5ade687a9cd748ea3440fcd3b02a66439d5bd",
+     "oldstone": "ef5c7fde277642c4ae1cfc033b37cea1c44c2042ccd91ea45f6b8a5f62799a71",
+     "patina": "ea58be95841db07e8c4e7660b178f11ebe924955b3b820756fb016d5f7e2bd50",
+     "quarry": "bb60c6a91b7b49e6f9556bea756117f7e651729621ec4fc48b367d2afb4b3476"
+    },
+    "common": 110592,
+    "visualOnly": 0,
+    "solidOnly": 0,
+    "visualAhead": 7962,
+    "solidAhead": 18470
+   },
+   "after": {
+    "pose": [
+     [
+      0.1,
+      0.5,
+      4.93
+     ],
+     [
+      -0.35,
+      2.51,
+      3.91
+     ],
+     24
+    ],
+    "files": [
+     "ece06034915626e05d3580418a71a146865d913b07000aac74d1e9775bd7f37e",
+     "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+    ],
+    "dds": {
+     "bronze": "382488a348e6e56a25d5d52098c83803a78ac519a8dc29ed4b2c63d91f77b45f",
+     "cedar": "a524a7b44ccc1091807f19337b7278827db54eaa031371ad34fec330fb438017",
+     "endgrain": "de1cbd5e20b9a74ed35d0c9499c8bf26e44724208ceb6451e6bda2ce2cf51954",
+     "iron": "280bfc668cdd93108876ed52619de177a64c068f773b74b564aebf965db883ac",
+     "ivory": "54b92f035468b3d1a6f8cc7f926d476bed3edd8da9439de2d43325437c77873a",
+     "oak": "4acca4b03cac6e7c8b34973555b5ade687a9cd748ea3440fcd3b02a66439d5bd",
+     "oldstone": "ef5c7fde277642c4ae1cfc033b37cea1c44c2042ccd91ea45f6b8a5f62799a71",
+     "patina": "ea58be95841db07e8c4e7660b178f11ebe924955b3b820756fb016d5f7e2bd50",
+     "quarry": "bb60c6a91b7b49e6f9556bea756117f7e651729621ec4fc48b367d2afb4b3476"
+    },
+    "common": 110592,
+    "visualOnly": 0,
+    "solidOnly": 0,
+    "visualAhead": 2837,
+    "solidAhead": 3993
+   }
+  },
+  "MothBarracks": {
+   "before": {
+    "pose": [
+     [
+      -3.9,
+      1.83,
+      4.87
+     ],
+     [
+      -2.36,
+      1.71,
+      3.97
+     ],
+     25
+    ],
+    "files": [
+     "f971cf227dc031a157bfd09d8dd7c7ed646e4b68626322e1b1bf1ce1c1c2ca14",
+     "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+    ],
+    "dds": {
+     "cedar": "a524a7b44ccc1091807f19337b7278827db54eaa031371ad34fec330fb438017",
+     "endgrain": "de1cbd5e20b9a74ed35d0c9499c8bf26e44724208ceb6451e6bda2ce2cf51954",
+     "fired": "ad66546407391747b94ac1a35e251c2b27125d062ae6e955390fe9cc35f83633",
+     "flags": "be504710747974014491a5ba0a7f9d6fdb52310b44c71cf5dff6f1c44ad65352",
+     "freestone": "e065e84c4bba2278dda13afea037f628956687f4acda07ddfcd9d42947681821",
+     "iron": "280bfc668cdd93108876ed52619de177a64c068f773b74b564aebf965db883ac",
+     "oak": "4acca4b03cac6e7c8b34973555b5ade687a9cd748ea3440fcd3b02a66439d5bd",
+     "patina": "ea58be95841db07e8c4e7660b178f11ebe924955b3b820756fb016d5f7e2bd50",
+     "plaster": "5460d0d3f0753871227d81379c73de5b48efbf782078fd989f7a31b2300ce67c",
+     "quarry": "bb60c6a91b7b49e6f9556bea756117f7e651729621ec4fc48b367d2afb4b3476",
+     "smoked": "94d17719c1e18829385604ac4a1439def354bce9ef1ac1fbb7936f0ddee73855"
+    },
+    "common": 110592,
+    "visualOnly": 0,
+    "solidOnly": 0,
+    "visualAhead": 13550,
+    "solidAhead": 19203
+   },
+   "after": {
+    "pose": [
+     [
+      -3.9,
+      1.83,
+      4.87
+     ],
+     [
+      -2.36,
+      1.71,
+      3.97
+     ],
+     25
+    ],
+    "files": [
+     "7403e789cc1d2ee70ac89565d3e9362b85215bb5c9fe11778d33bf402eea6a70",
+     "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+    ],
+    "dds": {
+     "cedar": "a524a7b44ccc1091807f19337b7278827db54eaa031371ad34fec330fb438017",
+     "endgrain": "de1cbd5e20b9a74ed35d0c9499c8bf26e44724208ceb6451e6bda2ce2cf51954",
+     "fired": "ad66546407391747b94ac1a35e251c2b27125d062ae6e955390fe9cc35f83633",
+     "flags": "be504710747974014491a5ba0a7f9d6fdb52310b44c71cf5dff6f1c44ad65352",
+     "freestone": "e065e84c4bba2278dda13afea037f628956687f4acda07ddfcd9d42947681821",
+     "iron": "280bfc668cdd93108876ed52619de177a64c068f773b74b564aebf965db883ac",
+     "oak": "4acca4b03cac6e7c8b34973555b5ade687a9cd748ea3440fcd3b02a66439d5bd",
+     "patina": "ea58be95841db07e8c4e7660b178f11ebe924955b3b820756fb016d5f7e2bd50",
+     "plaster": "5460d0d3f0753871227d81379c73de5b48efbf782078fd989f7a31b2300ce67c",
+     "quarry": "bb60c6a91b7b49e6f9556bea756117f7e651729621ec4fc48b367d2afb4b3476",
+     "smoked": "94d17719c1e18829385604ac4a1439def354bce9ef1ac1fbb7936f0ddee73855"
+    },
+    "common": 110592,
+    "visualOnly": 0,
+    "solidOnly": 0,
+    "visualAhead": 7480,
+    "solidAhead": 4061
+   }
+  },
+  "MothBond": {
+   "before": {
+    "pose": [
+     [
+      0.35,
+      -1.02,
+      1.56
+     ],
+     [
+      -0.37,
+      0.89,
+      2.12
+     ],
+     26
+    ],
+    "files": [
+     "ef6441c77f520c8e3beac06a388073982844fcdd44c4d02aa653f90ca0895ae4",
+     "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+    ],
+    "dds": {
+     "cedar": "a524a7b44ccc1091807f19337b7278827db54eaa031371ad34fec330fb438017",
+     "endgrain": "de1cbd5e20b9a74ed35d0c9499c8bf26e44724208ceb6451e6bda2ce2cf51954",
+     "fired": "ad66546407391747b94ac1a35e251c2b27125d062ae6e955390fe9cc35f83633",
+     "iron": "280bfc668cdd93108876ed52619de177a64c068f773b74b564aebf965db883ac",
+     "oak": "4acca4b03cac6e7c8b34973555b5ade687a9cd748ea3440fcd3b02a66439d5bd",
+     "ochre": "33d1a9deacec88e4dda3f099c5f80b671baf8bc413a09fb2a05b27172a88f084",
+     "patina": "ea58be95841db07e8c4e7660b178f11ebe924955b3b820756fb016d5f7e2bd50",
+     "plaster": "5460d0d3f0753871227d81379c73de5b48efbf782078fd989f7a31b2300ce67c",
+     "quarry": "bb60c6a91b7b49e6f9556bea756117f7e651729621ec4fc48b367d2afb4b3476",
+     "smoked": "94d17719c1e18829385604ac4a1439def354bce9ef1ac1fbb7936f0ddee73855"
+    },
+    "common": 110592,
+    "visualOnly": 0,
+    "solidOnly": 0,
+    "visualAhead": 19224,
+    "solidAhead": 27382
+   },
+   "after": {
+    "pose": [
+     [
+      0.35,
+      -1.02,
+      1.56
+     ],
+     [
+      -0.37,
+      0.89,
+      2.12
+     ],
+     26
+    ],
+    "files": [
+     "83ba74d9672fe3338b42b1dbd195cecd136f6ac0e5c4f462c7a5f8d6519723d6",
+     "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+    ],
+    "dds": {
+     "cedar": "a524a7b44ccc1091807f19337b7278827db54eaa031371ad34fec330fb438017",
+     "endgrain": "de1cbd5e20b9a74ed35d0c9499c8bf26e44724208ceb6451e6bda2ce2cf51954",
+     "fired": "ad66546407391747b94ac1a35e251c2b27125d062ae6e955390fe9cc35f83633",
+     "iron": "280bfc668cdd93108876ed52619de177a64c068f773b74b564aebf965db883ac",
+     "oak": "4acca4b03cac6e7c8b34973555b5ade687a9cd748ea3440fcd3b02a66439d5bd",
+     "ochre": "33d1a9deacec88e4dda3f099c5f80b671baf8bc413a09fb2a05b27172a88f084",
+     "patina": "ea58be95841db07e8c4e7660b178f11ebe924955b3b820756fb016d5f7e2bd50",
+     "plaster": "5460d0d3f0753871227d81379c73de5b48efbf782078fd989f7a31b2300ce67c",
+     "quarry": "bb60c6a91b7b49e6f9556bea756117f7e651729621ec4fc48b367d2afb4b3476",
+     "smoked": "94d17719c1e18829385604ac4a1439def354bce9ef1ac1fbb7936f0ddee73855"
+    },
+    "common": 110592,
+    "visualOnly": 0,
+    "solidOnly": 0,
+    "visualAhead": 14618,
+    "solidAhead": 8234
+   }
+  }
+ },
+ "image": "8ca9054c165a77f7998256bd9832211259cdfb00b53f78deb5612e61496d93e5"
+}

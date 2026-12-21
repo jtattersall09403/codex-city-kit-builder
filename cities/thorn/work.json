@@ -310,6 +310,43 @@
       "Review/Physical/L1-04/94f38ca0db649b21d540158536004725171c51a59837041810c033a0e2ae92bc-walk.json": "94f38ca0db649b21d540158536004725171c51a59837041810c033a0e2ae92bc",
       "Review/Physical/L1-04/5d94e0f7150636ff48a65690b0fd5e693c5dd353b322b69f1619a21e4863ab4e-registration.json": "5d94e0f7150636ff48a65690b0fd5e693c5dd353b322b69f1619a21e4863ab4e"
      }
+    },
+    {
+     "scope": "9b9b0b954ba555a033200a1f08dfc8a27ded29478cb1b9adfa1c37d67b04bb3a",
+     "reviewer": "Codex • 21 December 2026",
+     "result": "Compared with f2cd8e1. Matching exterior atlas and routes, 74 unchanged DDS files and unchanged indexed visual records in every revised near shell. All distant files and placements agree. Handrail openings, lower barracks aisle and cargo edges were corrected after inspecting projected sections and paired decoded images. All 52 room checks and both occupied streams across 24 edited rooms pass. Retain the ladder error, bead approximations and runtime costs under L1-04.",
+     "original": "e26053d451539b7cd859b8b4a78f74f2988dd31d164f6490802f87012a409490",
+     "inputs": {
+      "plans/holds.json": "bbf7b72096d2a08578f2b7efefeb6e54505dc5a15de65e1f778b7e7427957d9a",
+      "src/drying.py": "7edd1114a1fb50bd382f90c5c2a4f1e67574673bf618d8659d2414fcd7353c9c",
+      "src/graincourt.py": "1f376447dbd1bf40e149a0afe90b28711d6ce716a0a42f98fdeca56100d9b89b",
+      "src/grainwall.py": "1f0fac03f4dfae41ce261c3c18b5272721b66c7110d75dc7d403f83a775a37c1",
+      "src/high_gable.py": "a387b4841da1da89d896ad884f5d9511220093389f95d93f40cfaeb4e579cfd1",
+      "src/hold.py": "03e6962b47e365da2f5720d9c4e2e39cb1b653cf7b9acf943e629fb42a01ab6b",
+      "src/homestead.py": "ba637f3758c610c98b9b90011101c853afe628ccbb8f85c8fc796c63382f65a6",
+      "src/house.py": "94d63b2c33d3815461fd049023b2d8373c2339206a4c693894b15eda8c45fc2c",
+      "src/joinery.py": "f0c3f90e203222b4f60f12d66c350e6bde75758dda75a7262aa5cd0161a62e93",
+      "src/roofing.py": "2de6ced9d484ccb117b94358ad6423a0e23483b4ec10d4d8f93063a0d2730c93",
+      "src/shopfloor.py": "b66e15ee01d9be0f72230b7d47e779f7c552e27dda430dc8fc31d4c98713da21",
+      "src/streets.py": "c1a6ca77c3f6a91a1eb020ef41454c6604d61d8355777ad2cc0a28ff039bffb7",
+      "src/thatching.py": "0aa1a5b452f62b7bebd46d65623ebcfc5ab9a906060a68a402adbf94b9137f5e",
+      "src/thorn_lens.py": "b6d61d9a2f96daace1d1f2d79850d2f435b038487a9b7786a593d19f7d3fa85f",
+      "src/thorn_rooms.py": "feae66d4907053a96558017ce8abf175204f49d341fd24a87845df47dc1231f7"
+     },
+     "evidence": {
+      "Review/Physical/L1-04/2e268f80b7dc9a40fbb2ff26a37533e2e53d63dd54bef5396de4b5ae2fb13314-README.md": "2e268f80b7dc9a40fbb2ff26a37533e2e53d63dd54bef5396de4b5ae2fb13314",
+      "Review/Physical/L1-04/04fd0219b377e27b9a6d9c6c11dab37c827ec5b5261983b477da55b1d10483d3-guards.json": "04fd0219b377e27b9a6d9c6c11dab37c827ec5b5261983b477da55b1d10483d3",
+      "Review/Physical/L1-04/8ca9054c165a77f7998256bd9832211259cdfb00b53f78deb5612e61496d93e5-guards.jpg": "8ca9054c165a77f7998256bd9832211259cdfb00b53f78deb5612e61496d93e5",
+      "Review/Physical/L1-04/9df3cb2316fe5237abb7c475b8da71d6c967482b28c71d80558b72c6df2fc5d6-sections.png": "9df3cb2316fe5237abb7c475b8da71d6c967482b28c71d80558b72c6df2fc5d6",
+      "Review/Physical/L1-04/afea4ffe7876b4f3fb695b3ce54298bee784754a35936b21874bb3bc77a1f3b3-holds.json": "afea4ffe7876b4f3fb695b3ce54298bee784754a35936b21874bb3bc77a1f3b3",
+      "Review/Physical/L1-04/4445e11887a9e9216404d3ec5425a13063aa6d7c0e0ee78d2848b3e8bf9562d1-holds.jpg": "4445e11887a9e9216404d3ec5425a13063aa6d7c0e0ee78d2848b3e8bf9562d1",
+      "Review/Physical/L1-04/18663208efb389da6cbfdc6fe7f4c43efc9b53cd0fbc4dddccffd5d54f575fef-bunks.json": "18663208efb389da6cbfdc6fe7f4c43efc9b53cd0fbc4dddccffd5d54f575fef",
+      "Review/Physical/L1-04/3ef5de64a02f9528974c2e7634b2ce2f331274d3b6231895a0c6d4eeeedbbe2b-rooms.jpg": "3ef5de64a02f9528974c2e7634b2ce2f331274d3b6231895a0c6d4eeeedbbe2b",
+      "Review/Physical/L1-04/ece4917443078970e8c42270285f264fe32fceee89085da07f6f728755d38a74-envelope.json": "ece4917443078970e8c42270285f264fe32fceee89085da07f6f728755d38a74",
+      "Review/Physical/L1-04/b06c199dbd8525a476bcecb4044d9fed24f6e673d512d5a7eebadbd5de4615ac-through.json": "b06c199dbd8525a476bcecb4044d9fed24f6e673d512d5a7eebadbd5de4615ac",
+      "Review/Physical/L1-04/5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2-walk.json": "5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2",
+      "Review/Physical/L1-04/eb8980f3f90f3fa7acace9db9c84d78e716b4a4e9368f1be519ef4584346d2d6-registration.json": "eb8980f3f90f3fa7acace9db9c84d78e716b4a4e9368f1be519ef4584346d2d6"
+     }
     }
    ]
   },
@@ -533,6 +570,38 @@
       "Review/Physical/L1-04/b06c199dbd8525a476bcecb4044d9fed24f6e673d512d5a7eebadbd5de4615ac-through.json": "b06c199dbd8525a476bcecb4044d9fed24f6e673d512d5a7eebadbd5de4615ac",
       "Review/Physical/L1-04/94f38ca0db649b21d540158536004725171c51a59837041810c033a0e2ae92bc-walk.json": "94f38ca0db649b21d540158536004725171c51a59837041810c033a0e2ae92bc",
       "Review/Physical/L1-04/5d94e0f7150636ff48a65690b0fd5e693c5dd353b322b69f1619a21e4863ab4e-registration.json": "5d94e0f7150636ff48a65690b0fd5e693c5dd353b322b69f1619a21e4863ab4e"
+     }
+    },
+    {
+     "scope": "5aea971b11138732ac48b995b664bf6acdce1ac52e5c4f9f3a00491a46e5223a",
+     "reviewer": "Codex • 21 December 2026",
+     "result": "Compared with f2cd8e1. Matching exterior atlas and routes, 74 unchanged DDS files and unchanged indexed visual records in every revised near shell. All distant files and placements agree. Handrail openings, lower barracks aisle and cargo edges were corrected after inspecting projected sections and paired decoded images. All 52 room checks and both occupied streams across 24 edited rooms pass. Retain the ladder error, bead approximations and runtime costs under L1-04.",
+     "original": "a6b44f2fe5d68767ffa2ee7cb7f4a481afd4caaf05d91aa9196d41c756ef538f",
+     "inputs": {
+      "plans/holds.json": "bbf7b72096d2a08578f2b7efefeb6e54505dc5a15de65e1f778b7e7427957d9a",
+      "src/grainwall.py": "1f0fac03f4dfae41ce261c3c18b5272721b66c7110d75dc7d403f83a775a37c1",
+      "src/hold.py": "03e6962b47e365da2f5720d9c4e2e39cb1b653cf7b9acf943e629fb42a01ab6b",
+      "src/homestead.py": "ba637f3758c610c98b9b90011101c853afe628ccbb8f85c8fc796c63382f65a6",
+      "src/house.py": "94d63b2c33d3815461fd049023b2d8373c2339206a4c693894b15eda8c45fc2c",
+      "src/joinery.py": "f0c3f90e203222b4f60f12d66c350e6bde75758dda75a7262aa5cd0161a62e93",
+      "src/shopfloor.py": "b66e15ee01d9be0f72230b7d47e779f7c552e27dda430dc8fc31d4c98713da21",
+      "src/streets.py": "c1a6ca77c3f6a91a1eb020ef41454c6604d61d8355777ad2cc0a28ff039bffb7",
+      "src/thatching.py": "0aa1a5b452f62b7bebd46d65623ebcfc5ab9a906060a68a402adbf94b9137f5e",
+      "src/thorn_rooms.py": "feae66d4907053a96558017ce8abf175204f49d341fd24a87845df47dc1231f7"
+     },
+     "evidence": {
+      "Review/Physical/L1-04/2e268f80b7dc9a40fbb2ff26a37533e2e53d63dd54bef5396de4b5ae2fb13314-README.md": "2e268f80b7dc9a40fbb2ff26a37533e2e53d63dd54bef5396de4b5ae2fb13314",
+      "Review/Physical/L1-04/04fd0219b377e27b9a6d9c6c11dab37c827ec5b5261983b477da55b1d10483d3-guards.json": "04fd0219b377e27b9a6d9c6c11dab37c827ec5b5261983b477da55b1d10483d3",
+      "Review/Physical/L1-04/8ca9054c165a77f7998256bd9832211259cdfb00b53f78deb5612e61496d93e5-guards.jpg": "8ca9054c165a77f7998256bd9832211259cdfb00b53f78deb5612e61496d93e5",
+      "Review/Physical/L1-04/9df3cb2316fe5237abb7c475b8da71d6c967482b28c71d80558b72c6df2fc5d6-sections.png": "9df3cb2316fe5237abb7c475b8da71d6c967482b28c71d80558b72c6df2fc5d6",
+      "Review/Physical/L1-04/afea4ffe7876b4f3fb695b3ce54298bee784754a35936b21874bb3bc77a1f3b3-holds.json": "afea4ffe7876b4f3fb695b3ce54298bee784754a35936b21874bb3bc77a1f3b3",
+      "Review/Physical/L1-04/4445e11887a9e9216404d3ec5425a13063aa6d7c0e0ee78d2848b3e8bf9562d1-holds.jpg": "4445e11887a9e9216404d3ec5425a13063aa6d7c0e0ee78d2848b3e8bf9562d1",
+      "Review/Physical/L1-04/18663208efb389da6cbfdc6fe7f4c43efc9b53cd0fbc4dddccffd5d54f575fef-bunks.json": "18663208efb389da6cbfdc6fe7f4c43efc9b53cd0fbc4dddccffd5d54f575fef",
+      "Review/Physical/L1-04/3ef5de64a02f9528974c2e7634b2ce2f331274d3b6231895a0c6d4eeeedbbe2b-rooms.jpg": "3ef5de64a02f9528974c2e7634b2ce2f331274d3b6231895a0c6d4eeeedbbe2b",
+      "Review/Physical/L1-04/ece4917443078970e8c42270285f264fe32fceee89085da07f6f728755d38a74-envelope.json": "ece4917443078970e8c42270285f264fe32fceee89085da07f6f728755d38a74",
+      "Review/Physical/L1-04/b06c199dbd8525a476bcecb4044d9fed24f6e673d512d5a7eebadbd5de4615ac-through.json": "b06c199dbd8525a476bcecb4044d9fed24f6e673d512d5a7eebadbd5de4615ac",
+      "Review/Physical/L1-04/5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2-walk.json": "5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2",
+      "Review/Physical/L1-04/eb8980f3f90f3fa7acace9db9c84d78e716b4a4e9368f1be519ef4584346d2d6-registration.json": "eb8980f3f90f3fa7acace9db9c84d78e716b4a4e9368f1be519ef4584346d2d6"
      }
     }
    ]
@@ -781,6 +850,50 @@
       "Review/Physical/L1-04/b0aa0ed37392f9dc083815d93d8732825b276e720eeddc6bf184528b119014ae-visibility.json": "b0aa0ed37392f9dc083815d93d8732825b276e720eeddc6bf184528b119014ae",
       "Review/Physical/L1-04/94f38ca0db649b21d540158536004725171c51a59837041810c033a0e2ae92bc-walk.json": "94f38ca0db649b21d540158536004725171c51a59837041810c033a0e2ae92bc"
      }
+    },
+    {
+     "scope": "64c44f4cfbba511c9f7d097b7e9b6076218fb243a206b9cb0df534a67aad3e89",
+     "reviewer": "Codex • 21 December 2026",
+     "result": "Compared with f2cd8e1. Matching exterior atlas and routes, 74 unchanged DDS files and unchanged indexed visual records in every revised near shell. All distant files and placements agree. Handrail openings, lower barracks aisle and cargo edges were corrected after inspecting projected sections and paired decoded images. All 52 room checks and both occupied streams across 24 edited rooms pass. Retain the ladder error, bead approximations and runtime costs under L1-04.",
+     "original": "8ac53cab3475214bea19fb47b1eaf4369ced48b9d813aa7f1cbdcb4ac7445f90",
+     "inputs": {
+      "plans/holds.json": "bbf7b72096d2a08578f2b7efefeb6e54505dc5a15de65e1f778b7e7427957d9a",
+      "src/finish_details.py": "46d0222e0a462d5d8530f58cc3eb24921caf1c6aaa06b7001411460e794b0f7a",
+      "src/grainwall.py": "1f0fac03f4dfae41ce261c3c18b5272721b66c7110d75dc7d403f83a775a37c1",
+      "src/hold.py": "03e6962b47e365da2f5720d9c4e2e39cb1b653cf7b9acf943e629fb42a01ab6b",
+      "src/homestead.py": "ba637f3758c610c98b9b90011101c853afe628ccbb8f85c8fc796c63382f65a6",
+      "src/house.py": "94d63b2c33d3815461fd049023b2d8373c2339206a4c693894b15eda8c45fc2c",
+      "src/joinery.py": "f0c3f90e203222b4f60f12d66c350e6bde75758dda75a7262aa5cd0161a62e93",
+      "src/shopfloor.py": "b66e15ee01d9be0f72230b7d47e779f7c552e27dda430dc8fc31d4c98713da21",
+      "src/streets.py": "c1a6ca77c3f6a91a1eb020ef41454c6604d61d8355777ad2cc0a28ff039bffb7",
+      "src/thatching.py": "0aa1a5b452f62b7bebd46d65623ebcfc5ab9a906060a68a402adbf94b9137f5e",
+      "src/thorn_rooms.py": "feae66d4907053a96558017ce8abf175204f49d341fd24a87845df47dc1231f7"
+     },
+     "evidence": {
+      "Review/Physical/L1-04/2e268f80b7dc9a40fbb2ff26a37533e2e53d63dd54bef5396de4b5ae2fb13314-README.md": "2e268f80b7dc9a40fbb2ff26a37533e2e53d63dd54bef5396de4b5ae2fb13314",
+      "Review/Physical/L1-04/18663208efb389da6cbfdc6fe7f4c43efc9b53cd0fbc4dddccffd5d54f575fef-bunks.json": "18663208efb389da6cbfdc6fe7f4c43efc9b53cd0fbc4dddccffd5d54f575fef",
+      "Review/Physical/L1-04/ae3f0876d320324eceaf7f0c89d4d66bd26444d77ef750a7b88eaf16dfbd4559-entrances.json": "ae3f0876d320324eceaf7f0c89d4d66bd26444d77ef750a7b88eaf16dfbd4559",
+      "Review/Physical/L1-04/ece4917443078970e8c42270285f264fe32fceee89085da07f6f728755d38a74-envelope.json": "ece4917443078970e8c42270285f264fe32fceee89085da07f6f728755d38a74",
+      "Review/Physical/L1-04/8ca9054c165a77f7998256bd9832211259cdfb00b53f78deb5612e61496d93e5-guards.jpg": "8ca9054c165a77f7998256bd9832211259cdfb00b53f78deb5612e61496d93e5",
+      "Review/Physical/L1-04/04fd0219b377e27b9a6d9c6c11dab37c827ec5b5261983b477da55b1d10483d3-guards.json": "04fd0219b377e27b9a6d9c6c11dab37c827ec5b5261983b477da55b1d10483d3",
+      "Review/Physical/L1-04/aa74ace0e3f93f4063c3b0f47180dbeb2e6e31bcc7267ab392586f742938b0b2-holds-intermediate.json": "aa74ace0e3f93f4063c3b0f47180dbeb2e6e31bcc7267ab392586f742938b0b2",
+      "Review/Physical/L1-04/4445e11887a9e9216404d3ec5425a13063aa6d7c0e0ee78d2848b3e8bf9562d1-holds.jpg": "4445e11887a9e9216404d3ec5425a13063aa6d7c0e0ee78d2848b3e8bf9562d1",
+      "Review/Physical/L1-04/afea4ffe7876b4f3fb695b3ce54298bee784754a35936b21874bb3bc77a1f3b3-holds.json": "afea4ffe7876b4f3fb695b3ce54298bee784754a35936b21874bb3bc77a1f3b3",
+      "Review/Physical/L1-04/91e4231fdd5eb9db7de9eb08fe70663b0449f640bde7afa45b2a7e6a143bb7da-holds.md": "91e4231fdd5eb9db7de9eb08fe70663b0449f640bde7afa45b2a7e6a143bb7da",
+      "Review/Physical/L1-04/38dffa06a24c1762d3831b32a8fb28397739aff348224aa8a5b5b219d96b8864-locks.json": "38dffa06a24c1762d3831b32a8fb28397739aff348224aa8a5b5b219d96b8864",
+      "Review/Physical/L1-04/8e4d262b36f5b26262b61fe0291490b01fe138b16b76a07bf4d0faa06b20f12b-meshes.json": "8e4d262b36f5b26262b61fe0291490b01fe138b16b76a07bf4d0faa06b20f12b",
+      "Review/Physical/L1-04/077fc28d9f394c875cee9f234d91840648a2a507872eae0e444d29a8586acd99-occupied.json": "077fc28d9f394c875cee9f234d91840648a2a507872eae0e444d29a8586acd99",
+      "Review/Physical/L1-04/eb8980f3f90f3fa7acace9db9c84d78e716b4a4e9368f1be519ef4584346d2d6-registration.json": "eb8980f3f90f3fa7acace9db9c84d78e716b4a4e9368f1be519ef4584346d2d6",
+      "Review/Physical/L1-04/3ef5de64a02f9528974c2e7634b2ce2f331274d3b6231895a0c6d4eeeedbbe2b-rooms.jpg": "3ef5de64a02f9528974c2e7634b2ce2f331274d3b6231895a0c6d4eeeedbbe2b",
+      "Review/Physical/L1-04/161663ab9eca18eb8ed09441b6352f665a5749ebed32ebb0860dac8c2691a45f-rooms.json": "161663ab9eca18eb8ed09441b6352f665a5749ebed32ebb0860dac8c2691a45f",
+      "Review/Physical/L1-04/9df3cb2316fe5237abb7c475b8da71d6c967482b28c71d80558b72c6df2fc5d6-sections.png": "9df3cb2316fe5237abb7c475b8da71d6c967482b28c71d80558b72c6df2fc5d6",
+      "Review/Physical/L1-04/4098effb3986414e44cf805556cee39afe47860a3f02251665e58be2950d102a-thorn-walks.json": "4098effb3986414e44cf805556cee39afe47860a3f02251665e58be2950d102a",
+      "Review/Physical/L1-04/b06c199dbd8525a476bcecb4044d9fed24f6e673d512d5a7eebadbd5de4615ac-through.json": "b06c199dbd8525a476bcecb4044d9fed24f6e673d512d5a7eebadbd5de4615ac",
+      "Review/Physical/L1-04/5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2-walk.json": "5ca5f864dad4061660cb15445e7bae0b93cc56196682bfb7429acb01688509b2",
+      "Review/Physical/L1-04/f1f8f5049d1e3cc60e5f89d979af5ef9b04f9c0bb1491890e4d39275c1e1053a-without-beam.jpg": "f1f8f5049d1e3cc60e5f89d979af5ef9b04f9c0bb1491890e4d39275c1e1053a",
+      "Review/Physical/L1-04/87be8460c3daee3a5b9b4c9792356456eb97daf0d5fa5e2b45a4b70e47fae1cc-without-beam.json": "87be8460c3daee3a5b9b4c9792356456eb97daf0d5fa5e2b45a4b70e47fae1cc",
+      "Review/Physical/L1-04/19fd45ca60d7c904ac351073281620c77f406bc2c90a286e47aba2f767236c59-without-beam.png": "19fd45ca60d7c904ac351073281620c77f406bc2c90a286e47aba2f767236c59"
+     }
     }
    ]
   },
@@ -790,7 +903,7 @@
    "title": "Verify the game stock",
    "area": "Export and collision",
    "finding": "The target format and cost limits need measured trials.",
-   "next": "Measure stair rail and hold rib collision against decoded sightlines. Test ridge and fringe costs with a second roof cut at West Forge and Weir, retaining open ends and underside coverage. See research/Physical/L1-04/bays/README.md. Verify all actual switches, game lighting, performance and live collision. Recheck after L1-05 and L1-06.",
+   "next": "Compare paired returned roof sections at West Forge and the Weir. Retain crown, open fringe, corner seats and underside coverage. Check packet ladder collision and new guard costs alongside the remaining switch trials. See research/Physical/L1-04/guards/README.md. Recheck after contact and closure, qualify timing and live gameplay.",
    "accept": "Matched master and game views retain the character of each variant. Recorded shape, triangle and collision costs meet the agreed limits.",
    "status": "active",
    "requires": [
@@ -803,32 +916,25 @@
    "tested": true,
    "evidence": [
     "21 December 2026. 682 diagnostic NIF files, 74 resolved DDS paths. All 333 stations and 32 lines in 52 rooms pass on decoded visual and collision geometry. Seven isolated master comparisons, five viewer switch poses and 15 exterior cost cameras. Reduced the four distant covers by 4,080 triangles and corrected the tower colour. Runtime performance, remaining stock and cross-checks are open.",
-    "21 December 2026. Restored distant Imperial shutters and brackets, removed 338,776 near triangles over 665 bays. Tested seven installed cameras, nine paired master views, 682 NIFs, 74 DDS paths and 52 decoded cells. Gaol fixed-screen false blocks fell from 667,923 to 1,159 in 1,498,428 samples. All occupied gate states matched. The thatch fringe and stair and hold collision still need work."
+    "21 December 2026. Restored distant Imperial shutters and brackets, removed 338,776 near triangles over 665 bays. Tested seven installed cameras, nine paired master views, 682 NIFs, 74 DDS paths and 52 decoded cells. Gaol fixed-screen false blocks fell from 667,923 to 1,159 in 1,498,428 samples. All occupied gate states matched. The thatch fringe and stair and hold collision still need work.",
+    "21 December 2026. 22 stair guards and two holds rebuilt. The largest sampled guard opening is 140 mm. Across 10,410,906 stair samples, invisible blocks fell from 4,477,713 to 101,382. Ship side errors over 100 mm with early collision fell from 149,419 to 9,175. Corrected barracks access with all nine bunks reserved. 219 occupied stations clear in both streams. Additional 52,248 room collision triangles and remaining ladder mismatch need in-game checks."
    ],
    "links": [
     {
-     "label": "Street",
-     "href": "L104df80ec09fa77.jpg"
+     "label": "Guard cuts",
+     "href": "L1048ca9054c165a.jpg"
     },
     {
-     "label": "Master",
-     "href": "L104fb64a5248bdc.jpg"
+     "label": "Holds",
+     "href": "L1044445e11887a9.jpg"
     },
     {
-     "label": "Neutral",
-     "href": "L1041146a3323432.jpg"
+     "label": "Room comparison",
+     "href": "L1043ef5de64a02f.jpg"
     },
     {
-     "label": "Grilles",
-     "href": "L1044a3d5d059815.jpg"
-    },
-    {
-     "label": "Decoded rooms",
-     "href": "L10414fbd53d0d14.jpg"
-    },
-    {
-     "label": "Prior cuts",
-     "href": "L104a638d29fea56.jpg"
+     "label": "Earlier beam",
+     "href": "L104f1f8f5049d1e.jpg"
     }
    ]
   },

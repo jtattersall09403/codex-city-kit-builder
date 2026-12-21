@@ -1,0 +1,237 @@
+{
+ "views": {
+  "HomeThorn_ThornPalace": {
+   "pose": [
+    [
+     -6.909,
+     -1.502,
+     1.66
+    ],
+    [
+     7.212,
+     -0.475,
+     1.446
+    ],
+    20
+   ],
+   "files": [
+    "ece06034915626e05d3580418a71a146865d913b07000aac74d1e9775bd7f37e",
+    "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+   ],
+   "dds": {
+    "bronze": "382488a348e6e56a25d5d52098c83803a78ac519a8dc29ed4b2c63d91f77b45f",
+    "cedar": "a524a7b44ccc1091807f19337b7278827db54eaa031371ad34fec330fb438017",
+    "endgrain": "de1cbd5e20b9a74ed35d0c9499c8bf26e44724208ceb6451e6bda2ce2cf51954",
+    "fired": "ad66546407391747b94ac1a35e251c2b27125d062ae6e955390fe9cc35f83633",
+    "flags": "be504710747974014491a5ba0a7f9d6fdb52310b44c71cf5dff6f1c44ad65352",
+    "freestone": "e065e84c4bba2278dda13afea037f628956687f4acda07ddfcd9d42947681821",
+    "iron": "280bfc668cdd93108876ed52619de177a64c068f773b74b564aebf965db883ac",
+    "ivory": "54b92f035468b3d1a6f8cc7f926d476bed3edd8da9439de2d43325437c77873a",
+    "oak": "4acca4b03cac6e7c8b34973555b5ade687a9cd748ea3440fcd3b02a66439d5bd",
+    "oldstone": "ef5c7fde277642c4ae1cfc033b37cea1c44c2042ccd91ea45f6b8a5f62799a71",
+    "patina": "ea58be95841db07e8c4e7660b178f11ebe924955b3b820756fb016d5f7e2bd50",
+    "quarry": "bb60c6a91b7b49e6f9556bea756117f7e651729621ec4fc48b367d2afb4b3476",
+    "smoked": "94d17719c1e18829385604ac4a1439def354bce9ef1ac1fbb7936f0ddee73855"
+   },
+   "common": 110592,
+   "visualOnly": 0,
+   "solidOnly": 0,
+   "visualAhead": 36035,
+   "solidAhead": 419
+  },
+  "HomeThorn_TwoLanterns": {
+   "pose": [
+    [
+     4.120000000000001,
+     -0.877,
+     1.55
+    ],
+    [
+     -3.9980000000000007,
+     0.175,
+     1.449
+    ],
+    19
+   ],
+   "files": [
+    "904703efe29cfe8d5b1fa54efa62f19078b03d4a2f9c32e1f2fa56488b776e28",
+    "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+   ],
+   "dds": {
+    "bronze": "382488a348e6e56a25d5d52098c83803a78ac519a8dc29ed4b2c63d91f77b45f",
+    "cedar": "a524a7b44ccc1091807f19337b7278827db54eaa031371ad34fec330fb438017",
+    "cord": "d3377f1f019aa70b1a815ef74c51e3f5f91e6807ed36387c60690f59b98456fa",
+    "drift": "d36f584f7a90a773d9e95e33e2694b7adaf5fc68a32072445d18761bb2a94380",
+    "endgrain": "de1cbd5e20b9a74ed35d0c9499c8bf26e44724208ceb6451e6bda2ce2cf51954",
+    "fired": "ad66546407391747b94ac1a35e251c2b27125d062ae6e955390fe9cc35f83633",
+    "flags": "be504710747974014491a5ba0a7f9d6fdb52310b44c71cf5dff6f1c44ad65352",
+    "freestone": "e065e84c4bba2278dda13afea037f628956687f4acda07ddfcd9d42947681821",
+    "iron": "280bfc668cdd93108876ed52619de177a64c068f773b74b564aebf965db883ac",
+    "oak": "4acca4b03cac6e7c8b34973555b5ade687a9cd748ea3440fcd3b02a66439d5bd",
+    "patina": "ea58be95841db07e8c4e7660b178f11ebe924955b3b820756fb016d5f7e2bd50",
+    "quarry": "bb60c6a91b7b49e6f9556bea756117f7e651729621ec4fc48b367d2afb4b3476",
+    "smoked": "94d17719c1e18829385604ac4a1439def354bce9ef1ac1fbb7936f0ddee73855",
+    "wicker": "141f183c86888c50bf2c951fbdaf97a1742a0c44467f3ca37bfbccacd883dd37"
+   },
+   "common": 110592,
+   "visualOnly": 0,
+   "solidOnly": 0,
+   "visualAhead": 33387,
+   "solidAhead": 0
+  },
+  "HomeThorn_Canal05": {
+   "pose": [
+    [
+     -3.5655,
+     -0.513,
+     1.365
+    ],
+    [
+     -1.0055,
+     1.167,
+     1.593
+    ],
+    20
+   ],
+   "files": [
+    "b834cf1346d6f17d2b86c79a2d2913e4a1a8fb6ef1c3bdf2c1479a023362e55e",
+    "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+   ],
+   "dds": {
+    "cedar": "a524a7b44ccc1091807f19337b7278827db54eaa031371ad34fec330fb438017",
+    "cord": "d3377f1f019aa70b1a815ef74c51e3f5f91e6807ed36387c60690f59b98456fa",
+    "drift": "d36f584f7a90a773d9e95e33e2694b7adaf5fc68a32072445d18761bb2a94380",
+    "endgrain": "de1cbd5e20b9a74ed35d0c9499c8bf26e44724208ceb6451e6bda2ce2cf51954",
+    "fired": "ad66546407391747b94ac1a35e251c2b27125d062ae6e955390fe9cc35f83633",
+    "flags": "be504710747974014491a5ba0a7f9d6fdb52310b44c71cf5dff6f1c44ad65352",
+    "freestone": "e065e84c4bba2278dda13afea037f628956687f4acda07ddfcd9d42947681821",
+    "iron": "280bfc668cdd93108876ed52619de177a64c068f773b74b564aebf965db883ac",
+    "oak": "4acca4b03cac6e7c8b34973555b5ade687a9cd748ea3440fcd3b02a66439d5bd",
+    "patina": "ea58be95841db07e8c4e7660b178f11ebe924955b3b820756fb016d5f7e2bd50",
+    "quarry": "bb60c6a91b7b49e6f9556bea756117f7e651729621ec4fc48b367d2afb4b3476",
+    "smoked": "94d17719c1e18829385604ac4a1439def354bce9ef1ac1fbb7936f0ddee73855",
+    "wicker": "141f183c86888c50bf2c951fbdaf97a1742a0c44467f3ca37bfbccacd883dd37"
+   },
+   "common": 110592,
+   "visualOnly": 0,
+   "solidOnly": 0,
+   "visualAhead": 16750,
+   "solidAhead": 1657
+  },
+  "QueenHold": {
+   "pose": [
+    [
+     -3.844,
+     0.389,
+     1.234
+    ],
+    [
+     1.083,
+     -0.072,
+     1.054
+    ],
+    19
+   ],
+   "files": [
+    "03bb8123b47724203c19a397c2aa4db5f1664153c7fc2ee0b8fb21b57fb43750",
+    "ef9afc5b154b6cfc011e12caa16c2584a5987b9554338de5da0dec46d90b867d"
+   ],
+   "dds": {
+    "amber": "effa19cc3381ac4eb1d1f009ea25a6ed5b41bef7a198738d0250f0a652447baf",
+    "bronze": "382488a348e6e56a25d5d52098c83803a78ac519a8dc29ed4b2c63d91f77b45f",
+    "cedar": "a524a7b44ccc1091807f19337b7278827db54eaa031371ad34fec330fb438017",
+    "drift": "d36f584f7a90a773d9e95e33e2694b7adaf5fc68a32072445d18761bb2a94380",
+    "endgrain": "de1cbd5e20b9a74ed35d0c9499c8bf26e44724208ceb6451e6bda2ce2cf51954",
+    "iron": "280bfc668cdd93108876ed52619de177a64c068f773b74b564aebf965db883ac",
+    "oak": "4acca4b03cac6e7c8b34973555b5ade687a9cd748ea3440fcd3b02a66439d5bd",
+    "shadow": "4869eefaeda2733c9d770168f3acd63f0c53470bdc4a4ae14602c7a2cc7814d3"
+   },
+   "common": 110592,
+   "visualOnly": 0,
+   "solidOnly": 0,
+   "visualAhead": 1563,
+   "solidAhead": 3465
+  },
+  "HomeThorn_MothBond": {
+   "pose": [
+    [
+     0.03,
+     -0.043,
+     1.6
+    ],
+    [
+     -1.49,
+     -1.83,
+     1.15
+    ],
+    17
+   ],
+   "files": [
+    "83ba74d9672fe3338b42b1dbd195cecd136f6ac0e5c4f462c7a5f8d6519723d6",
+    "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+   ],
+   "dds": {
+    "bronze": "382488a348e6e56a25d5d52098c83803a78ac519a8dc29ed4b2c63d91f77b45f",
+    "cedar": "a524a7b44ccc1091807f19337b7278827db54eaa031371ad34fec330fb438017",
+    "endgrain": "de1cbd5e20b9a74ed35d0c9499c8bf26e44724208ceb6451e6bda2ce2cf51954",
+    "fired": "ad66546407391747b94ac1a35e251c2b27125d062ae6e955390fe9cc35f83633",
+    "flags": "be504710747974014491a5ba0a7f9d6fdb52310b44c71cf5dff6f1c44ad65352",
+    "freestone": "e065e84c4bba2278dda13afea037f628956687f4acda07ddfcd9d42947681821",
+    "iron": "280bfc668cdd93108876ed52619de177a64c068f773b74b564aebf965db883ac",
+    "oak": "4acca4b03cac6e7c8b34973555b5ade687a9cd748ea3440fcd3b02a66439d5bd",
+    "ochre": "33d1a9deacec88e4dda3f099c5f80b671baf8bc413a09fb2a05b27172a88f084",
+    "patina": "ea58be95841db07e8c4e7660b178f11ebe924955b3b820756fb016d5f7e2bd50",
+    "plaster": "5460d0d3f0753871227d81379c73de5b48efbf782078fd989f7a31b2300ce67c",
+    "quarry": "bb60c6a91b7b49e6f9556bea756117f7e651729621ec4fc48b367d2afb4b3476",
+    "smoked": "94d17719c1e18829385604ac4a1439def354bce9ef1ac1fbb7936f0ddee73855"
+   },
+   "common": 110592,
+   "visualOnly": 0,
+   "solidOnly": 0,
+   "visualAhead": 1912,
+   "solidAhead": 1218
+  },
+  "HomeThorn_MothArms": {
+   "pose": [
+    [
+     0.42,
+     -0.22,
+     1.53
+    ],
+    [
+     3.24,
+     -1.56,
+     1.11
+    ],
+    19
+   ],
+   "files": [
+    "e3aa1c5a1e4023ed612ae1e2c4ab23ced1fbe5b0d1b731869fefa306a6c05759",
+    "879848e2ac3d96992c9d9304121aa8c7894bdca18f6f3c14d23a1811e8acd2a4"
+   ],
+   "dds": {
+    "bronze": "382488a348e6e56a25d5d52098c83803a78ac519a8dc29ed4b2c63d91f77b45f",
+    "cedar": "a524a7b44ccc1091807f19337b7278827db54eaa031371ad34fec330fb438017",
+    "endgrain": "de1cbd5e20b9a74ed35d0c9499c8bf26e44724208ceb6451e6bda2ce2cf51954",
+    "fired": "ad66546407391747b94ac1a35e251c2b27125d062ae6e955390fe9cc35f83633",
+    "flags": "be504710747974014491a5ba0a7f9d6fdb52310b44c71cf5dff6f1c44ad65352",
+    "freestone": "e065e84c4bba2278dda13afea037f628956687f4acda07ddfcd9d42947681821",
+    "iron": "280bfc668cdd93108876ed52619de177a64c068f773b74b564aebf965db883ac",
+    "moss": "eeac18f57b60b60ebc94662db249a79a7c55285fc3a36b4a1ad12c2d06aaeeba",
+    "oak": "4acca4b03cac6e7c8b34973555b5ade687a9cd748ea3440fcd3b02a66439d5bd",
+    "ochre": "33d1a9deacec88e4dda3f099c5f80b671baf8bc413a09fb2a05b27172a88f084",
+    "patina": "ea58be95841db07e8c4e7660b178f11ebe924955b3b820756fb016d5f7e2bd50",
+    "plaster": "5460d0d3f0753871227d81379c73de5b48efbf782078fd989f7a31b2300ce67c",
+    "quarry": "bb60c6a91b7b49e6f9556bea756117f7e651729621ec4fc48b367d2afb4b3476",
+    "smoked": "94d17719c1e18829385604ac4a1439def354bce9ef1ac1fbb7936f0ddee73855"
+   },
+   "common": 110592,
+   "visualOnly": 0,
+   "solidOnly": 0,
+   "visualAhead": 8910,
+   "solidAhead": 29
+  }
+ },
+ "image": "3ef5de64a02f9528974c2e7634b2ce2f331274d3b6231895a0c6d4eeeedbbe2b",
+ "script": "65a71367fad56987963b965a8dfc0aa5b8a2c6f08619c9db4a3a0d6fa7ed9445"
+}
