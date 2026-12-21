@@ -1,12 +1,12 @@
 # Thorn & Fort Thornmoth
 
-<a href="../concepts/rain-market.png"><img src="../concepts/rain-market.png" width="170" alt="Market concept"/></a> <a href="../concepts/rain-inlet.png"><img src="../concepts/rain-inlet.png" width="128" alt="Inlet concept"/></a>
+<a href="../concepts/day-market.png"><img src="../concepts/day-market.png" width="170" alt="Market concept"/></a> <a href="../concepts/overview.png"><img src="../concepts/overview.png" width="128" alt="Primary composition"/></a> <a href="../concepts/merchants.png"><img src="../concepts/merchants.png" width="144" alt="Merchant street"/></a>
 
 Design references · [Gallery](../CONCEPT.md) · [Workshop](../STATUS.md) · [Register](../work.json)
 
-**2026-12-21 11:30 UTC** · Compared the rainy market, skyline and Ulvarys counting-house with earlier geometry. Both proxy containers reached their separate reserves. Rebuild the market profiles and check real meshes next.
+**2026-12-21 12:18 UTC** · Expanded the district to 155 m across. Repaired the daylight market stair and checked both meshes. Joined MerchantHall and cistern sightlines remain open.
 
-[review.md](../concepts/review.md) · [result.json](../fit_trial/result.json) · [ITEMS.md](../ITEMS.md) · [README.md](../authority/README.md)
+[README.md](../research/Physical/restart/README.md) · [README.md](../blocks/README.md) · [district-study.png](../concepts/district-study.png)
 
 ![0 of 22 subjects at 90%](track.svg)
 
@@ -18,7 +18,7 @@ The previous design earned three milestones. These stay separate until reassesse
 
 | Subject | Revised | Earlier |
 |:---|:---|:---|
-| [L1-01 · Cultural references and scale](../concepts/review.md) | Study | [90%](../research/Physical/L1-01/) |
+| [L1-01 · Cultural references and scale](../research/Physical/restart/README.md) | Study | [90%](../research/Physical/L1-01/) |
 | L1-02 · Profiles, joints and wear | Pending | [90%](../research/Physical/L1-02/) |
 | L1-03 · Finishes, markings and vegetation | Pending | [90%](../research/Physical/L1-03/) |
 | L1-04 · Export and collision | Pending | — |
@@ -54,6 +54,12 @@ The previous design earned three milestones. These stay separate until reassesse
 ## Review trail
 
 [All snapshots](history.jsonl) · [Recording a run](guide.md) · [Previous design](baseline.json)
+
+**2026-12-21 12:18 UTC** · 0/22 at target
+
+Expanded the district to 155 m across. Repaired the daylight market stair and checked both meshes. Joined MerchantHall and cistern sightlines remain open.
+
+[README.md](../research/Physical/restart/README.md) · [README.md](../blocks/README.md) · [district-study.png](../concepts/district-study.png)
 
 **2026-12-21 11:30 UTC** · 0/22 at target
 

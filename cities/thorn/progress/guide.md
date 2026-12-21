@@ -7,7 +7,7 @@ Open [the branch dashboard](README.md) on GitHub. Each published work cycle adds
    
    ```sh
    python cities/thorn/progress/refresh.py --site work/Thorn \
-     --focus L3-01 --evidence blocks/plan.png --evidence terrain/revision/sections.png \
+     --focus L3-01 --evidence blocks/district.png --evidence terrain/revision/sections.png \
      --note "Compared the market stair to the terrain. Gate heights still need checking."
    ```
 

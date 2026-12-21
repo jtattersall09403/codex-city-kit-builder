@@ -4,13 +4,15 @@
 
 [**Live progress and review history**](progress/README.md) · [Concepts](CONCEPT.md) · [Block plan](blocks/) · [Relief](terrain/revision/) · [Saltrice](fields/) · [Ownership](authority/) · [Usable furniture](USABLE.md)
 
-![Revised market lighting study](concepts/rain-market.png)
+![Generated study of the larger working district](concepts/district-study.png)
 
-The owner approved the seven views with changes to mood, elevation, fort separation, faction accuracy, connected fields and furnishing. The new market view controls the palette. Preserve the silhouettes, density, cultural mix and long sightlines from the approved images. Resolve contradictions against the survey. The earlier plan and atlas remain a separate implementation. Select reusable parts and recheck them against this direction. The workshop register below preserves old evidence. Use the live page to distinguish fresh assessments.
+Use the [selected overview](concepts/overview.png) for composition and [merchant view](concepts/merchants.png) for MerchantHall, the arch, cistern and rill. Keep the offset climb, old keep to the left, blue and gold shrine precinct to the right, planted stele and long island quay. Use [daylight market](concepts/day-market.png) for costly, weathered finishes, [inlet](concepts/inlet.png) for southern access and [rain inlet](concepts/rain-inlet.png) only for the detached western hill fort.
 
-Current design work covers a 2D plot partition, a regional terrain patch and a field network. No revised city meshes or game deployment yet. Start with L1-01, including Tsonac stone, Dres civic work, Velothi towers, reed waterfront, darker materials, field engineering and garrison. On every substantive loop generate a fresh matched study, inspect all twelve cells against grey and textured cameras, correct the owning generator, measure, test and rerender. Show images in chat. Update [the history](progress/guide.md) each run. Preserve the 90% gate for each subject in order and check both sites. No old score transfers automatically.
+The [working district](blocks/district.json) replaces the compact blueprint. Width grows from 95 to 155 m. The plan covers 15,710 m² including bridge and island, with 45 blocks and 51 named outdoor spaces. Preserve surveyed shore access, joined runs and saltrice routes. See [plan and massing](blocks/) for deviations from the generated study.
 
-[Comparison of the three new studies](concepts/review.md) · [Finishing command for game integration](ITEMS.md) · [Counting-house placement trial](fit_trial/). The counting-house draft uses a 16 m frontage. The two containers were checked in the **previous** shell with stand-ins, with all 16 stations reached. Next match actual frontages and shells and obtain game-side model bindings. Continue following the approved new direction in the first section.
+**L1-01 in progress.** [Daylight comparison, failures and measured repairs](research/Physical/restart/) covers the Dres and Tsonac frontages, stained footings, rut, stairs, summit and cistern. Next test the joined amber gable and cistern from the undercroft, both seat approaches, water users, drain fall and sightlines. Palace tiers, shrine crowns, reed shore, fields, fort and interior families still require comparison. Generate a fresh study each loop, compare twelve cells against matching grey and finished renders, measure both mesh streams, correct and rerender. Review equivalent repeats by measurement after inspecting one representative in each distinct context.
+
+[Item handoff](ITEMS.md) · [Container requirements](CONTAINERS.md) · [Previous counting-house trial](fit_trial/). Recheck the new frontage, real native models, moving parts and runtime behaviour. No deployment. Preserve the [history](progress/guide.md) and verify every subject to 90% in level order. Historical scores below apply to earlier work.
 
 ## Previous build and evidence
 
