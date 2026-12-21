@@ -36,6 +36,34 @@ def face(parts,points,direction):
 
 
 class Loading(unittest.TestCase):
+    def test_straps(self):
+        lib={}
+        house.assemble(lib,lambda *args:None,'dres',5,3,2)
+        house.warehouse(lib,lambda *args:None,5,3,2)
+        house.assemble(lib,lambda *args:None,'temple',3,2,2)
+        # Five by five transverse sections through each metal seat. Start
+        # inside the neighbouring bay so a second fitting cannot hide a miss.
+        for level in (0,1):
+            def seat(key,metal,centres):
+                data,_=pack(lib,key,level)
+                xyz=np.array([(x,y+dy,z+dz) for x,y,z in centres
+                              for dy in np.linspace(-.016,.016,5)
+                              for dz in np.linspace(-.016,.016,5)])
+                spans=[]
+                for material in (metal,'oak'):
+                    left=face([data[material]],xyz-[.21,0,0],[1,0,0])
+                    right=face([data[material]],xyz+[.21,0,0],[-1,0,0])
+                    spans.append((left,right))
+                width=np.minimum(spans[0][1],spans[1][1])-np.maximum(spans[0][0],spans[1][0])
+                self.assertGreater(width.min(),.09)
+                print(level,key,len(xyz),'minimum transverse mm',round(width.min()*1000,2))
+            for key in ('TmWalk','TmPorch'):
+                seat(key,'bronze',[(x,-1.721,2.303) for x in (-1.281,1.281)])
+            seat('TmHood','iron',[(x,-.263,z) for x in (-1.394,1.394)
+                                  for z in (2.739,3.061)]+[(0,-2.104,3.518)])
+            seat('TmDrying','iron',[(x,y,.642) for x in (-2.156,0.,2.156)
+                                    for y in (-.365,-1.721)])
+
     def test_load(self):
         for w,d in ((3,2),(5,3)):
             lib={}; rows=[]
