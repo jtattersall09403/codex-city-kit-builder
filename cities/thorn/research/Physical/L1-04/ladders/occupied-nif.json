@@ -1,0 +1,777 @@
+{
+ "script": "c2f95f8680e4865f5bd9a59d7637105f125bf88677015af7273ccce1a63698b2",
+ "cases": [
+  {
+   "objects": 9,
+   "conflicts": [],
+   "revision": "a9f6da4650261e40882fc3322e76db0d33a3a81ad77f97699ca4fbee181f46e5",
+   "render": {
+    "ok": false,
+    "issues": [
+     "reach/foot0",
+     "reach/landing0",
+     "reach/loft",
+     "reach/watch bunk 5 access",
+     "reach/watch bunk 6 access",
+     "reach/watch bunk 7 access",
+     "reach/watch bunk 8 access",
+     "reach/guest bunk access"
+    ],
+    "stations": 13,
+    "foot": []
+   },
+   "collision": {
+    "ok": false,
+    "issues": [
+     "body/route/foot0",
+     "body/route/landing0",
+     "body/route/loft",
+     "body/route/watch bunk 5 access",
+     "body/route/watch bunk 6 access",
+     "body/route/watch bunk 7 access",
+     "body/route/watch bunk 8 access",
+     "body/route/guest bunk access"
+    ],
+    "stations": 13,
+    "foot": [
+     [
+      -0.0,
+      -2.028,
+      0.032
+     ],
+     [
+      0.0,
+      -2.0,
+      0.01429
+     ],
+     [
+      -1.2,
+      -2.0,
+      0.01429
+     ],
+     [
+      -1.2,
+      -0.05714,
+      0.01429
+     ],
+     [
+      -1.6,
+      0.22857,
+      0.01429
+     ],
+     [
+      -2.51429,
+      0.34286,
+      0.01429
+     ],
+     [
+      -3.08571,
+      0.62857,
+      0.01429
+     ],
+     [
+      -3.08571,
+      1.94286,
+      0.01429
+     ],
+     [
+      -3.0845,
+      1.9525,
+      0.0
+     ]
+    ]
+   },
+   "x": 3.15,
+   "rearOffset": 0.0,
+   "asBuilt": false
+  },
+  {
+   "objects": 9,
+   "conflicts": [],
+   "revision": "a9f6da4650261e40882fc3322e76db0d33a3a81ad77f97699ca4fbee181f46e5",
+   "render": {
+    "ok": false,
+    "issues": [
+     "reach/foot0",
+     "reach/landing0",
+     "reach/loft",
+     "reach/watch bunk 5 access",
+     "reach/watch bunk 6 access",
+     "reach/watch bunk 7 access",
+     "reach/watch bunk 8 access",
+     "reach/guest bunk access"
+    ],
+    "stations": 13,
+    "foot": []
+   },
+   "collision": {
+    "ok": true,
+    "issues": [],
+    "stations": 13,
+    "foot": [
+     [
+      -0.0,
+      -2.028,
+      0.032
+     ],
+     [
+      0.0,
+      -2.0,
+      0.01429
+     ],
+     [
+      -1.42857,
+      -2.0,
+      0.01429
+     ],
+     [
+      -1.42857,
+      -0.05714,
+      0.01429
+     ],
+     [
+      -1.82857,
+      0.22857,
+      0.01429
+     ],
+     [
+      -2.51429,
+      0.34286,
+      0.01429
+     ],
+     [
+      -3.08571,
+      0.62857,
+      0.01429
+     ],
+     [
+      -3.08571,
+      1.94286,
+      0.01429
+     ],
+     [
+      -3.0845,
+      1.9525,
+      0.0
+     ]
+    ]
+   },
+   "x": 3.35,
+   "rearOffset": 0.0,
+   "asBuilt": false
+  },
+  {
+   "objects": 9,
+   "conflicts": [],
+   "revision": "a9f6da4650261e40882fc3322e76db0d33a3a81ad77f97699ca4fbee181f46e5",
+   "render": {
+    "ok": true,
+    "issues": [],
+    "stations": 13,
+    "foot": [
+     [
+      -0.0,
+      -2.028,
+      0.032
+     ],
+     [
+      0.0,
+      -2.0,
+      0.01429
+     ],
+     [
+      -0.4,
+      -2.0,
+      0.01429
+     ],
+     [
+      -0.4,
+      -1.54286,
+      0.01429
+     ],
+     [
+      -1.42857,
+      -1.54286,
+      0.01429
+     ],
+     [
+      -1.48571,
+      0.0,
+      0.04286
+     ],
+     [
+      -2.05714,
+      0.28571,
+      0.01429
+     ],
+     [
+      -2.68571,
+      0.34286,
+      0.04286
+     ],
+     [
+      -3.14286,
+      0.62857,
+      0.01429
+     ],
+     [
+      -3.08571,
+      1.94286,
+      0.04286
+     ],
+     [
+      -3.0845,
+      1.9525,
+      0.0
+     ]
+    ]
+   },
+   "collision": {
+    "ok": true,
+    "issues": [],
+    "stations": 13,
+    "foot": [
+     [
+      -0.0,
+      -2.028,
+      0.032
+     ],
+     [
+      0.0,
+      -2.0,
+      0.01429
+     ],
+     [
+      -1.42857,
+      -2.0,
+      0.01429
+     ],
+     [
+      -1.42857,
+      -0.11429,
+      0.01429
+     ],
+     [
+      -1.94286,
+      0.22857,
+      0.01429
+     ],
+     [
+      -2.62857,
+      0.34286,
+      0.01429
+     ],
+     [
+      -3.08571,
+      0.62857,
+      0.01429
+     ],
+     [
+      -3.08571,
+      1.94286,
+      0.01429
+     ],
+     [
+      -3.0845,
+      1.9525,
+      0.0
+     ]
+    ]
+   },
+   "x": 3.35,
+   "rearOffset": 0.08,
+   "asBuilt": true
+  }
+ ],
+ "rooms": {
+  "HomeThorn_Canal01": {
+   "objects": 2,
+   "conflicts": [],
+   "revision": "54fa7e9b6eeea1c68615b79d816f47669e6660e43a5cdf7704a8c7c0b1a047e1",
+   "render": {
+    "ok": true,
+    "issues": [],
+    "stations": 7
+   },
+   "collision": {
+    "ok": true,
+    "issues": [],
+    "stations": 7
+   }
+  },
+  "HomeThorn_Canal05": {
+   "objects": 2,
+   "conflicts": [],
+   "revision": "b0606228b24253c7723de77ca88685d66965ea975bee500adedc41e986a4191d",
+   "render": {
+    "ok": true,
+    "issues": [],
+    "stations": 7
+   },
+   "collision": {
+    "ok": true,
+    "issues": [],
+    "stations": 7
+   }
+  },
+  "HomeThorn_Canal10": {
+   "objects": 2,
+   "conflicts": [],
+   "revision": "02b5fdc4f39699d31b8d3cd24a186b9235a1e65985f9311eced42b5a45083837",
+   "render": {
+    "ok": true,
+    "issues": [],
+    "stations": 7
+   },
+   "collision": {
+    "ok": true,
+    "issues": [],
+    "stations": 7
+   }
+  },
+  "HomeThorn_Canal12": {
+   "objects": 2,
+   "conflicts": [],
+   "revision": "23b33d7c8d34d69ad657e899530a8ba9d3c959771e2c8c96ca400abbc1d5592d",
+   "render": {
+    "ok": true,
+    "issues": [],
+    "stations": 7
+   },
+   "collision": {
+    "ok": true,
+    "issues": [],
+    "stations": 7
+   }
+  },
+  "HomeThorn_Canal19": {
+   "objects": 2,
+   "conflicts": [],
+   "revision": "bff20f60747519f944a84a381617816df3705ca7b05033ffb4e847dc3e07c0f9",
+   "render": {
+    "ok": true,
+    "issues": [],
+    "stations": 7
+   },
+   "collision": {
+    "ok": true,
+    "issues": [],
+    "stations": 7
+   }
+  },
+  "HomeThorn_Canal27": {
+   "objects": 2,
+   "conflicts": [],
+   "revision": "41b31584e8869aa6ffcb3385f12a774df1c9df9d64d79d2c9220c7f5c53a64e7",
+   "render": {
+    "ok": true,
+    "issues": [],
+    "stations": 7
+   },
+   "collision": {
+    "ok": true,
+    "issues": [],
+    "stations": 7
+   }
+  },
+  "HomeThorn_Cardruhn": {
+   "objects": 3,
+   "conflicts": [],
+   "revision": "b3750104c95d65261ea73036ccfe35fdd2b69d60febd1f30de84819eef7fb05e",
+   "render": {
+    "ok": true,
+    "issues": [],
+    "stations": 9
+   },
+   "collision": {
+    "ok": true,
+    "issues": [],
+    "stations": 9
+   }
+  },
+  "HomeThorn_ConclaveOne": {
+   "objects": 3,
+   "conflicts": [],
+   "revision": "7be64113b29a6ba079052672c7bd36717012c53e99d4536b5c28c2a2fb05d00c",
+   "render": {
+    "ok": true,
+    "issues": [],
+    "stations": 9
+   },
+   "collision": {
+    "ok": true,
+    "issues": [],
+    "stations": 9
+   }
+  },
+  "HomeThorn_DockTavern": {
+   "objects": 3,
+   "conflicts": [],
+   "revision": "9724d8f3bba161c46b245b934b830f4a84330c6af48a900fcd8811e52bcdb9d8",
+   "render": {
+    "ok": true,
+    "issues": [],
+    "stations": 11
+   },
+   "collision": {
+    "ok": true,
+    "issues": [],
+    "stations": 11
+   }
+  },
+  "HomeThorn_GuildGranary": {
+   "objects": 3,
+   "conflicts": [],
+   "revision": "3993498b7b312e86b20016acbee6aa4d84c495f96a3ba8c6be462a0b0f20dc5c",
+   "render": {
+    "ok": true,
+    "issues": [],
+    "stations": 8
+   },
+   "collision": {
+    "ok": true,
+    "issues": [],
+    "stations": 8
+   }
+  },
+  "HomeThorn_MothArms": {
+   "objects": 3,
+   "conflicts": [],
+   "revision": "1f8222430e6e2f8c9449f0cbaea3a2acad4691d73677a8f6b9fe7c5c018d821c",
+   "render": {
+    "ok": true,
+    "issues": [],
+    "stations": 9
+   },
+   "collision": {
+    "ok": true,
+    "issues": [],
+    "stations": 9
+   }
+  },
+  "HomeThorn_MothBarracks": {
+   "objects": 9,
+   "conflicts": [],
+   "revision": "a9f6da4650261e40882fc3322e76db0d33a3a81ad77f97699ca4fbee181f46e5",
+   "render": {
+    "ok": true,
+    "issues": [],
+    "stations": 13
+   },
+   "collision": {
+    "ok": true,
+    "issues": [],
+    "stations": 13
+   }
+  },
+  "HomeThorn_MothBond": {
+   "objects": 6,
+   "conflicts": [],
+   "revision": "e1419ef9f141bb97771199d968bbd144d480c3081dff83e74769bc3da2bdd56f",
+   "render": {
+    "ok": true,
+    "issues": [],
+    "stations": 12
+   },
+   "collision": {
+    "ok": true,
+    "issues": [],
+    "stations": 12
+   }
+  },
+  "HomeThorn_MothCaptain": {
+   "objects": 3,
+   "conflicts": [],
+   "revision": "9813cb92ad385355aae1d8fa51d40119e8e0269bbd79a5672b009f499fc55a8b",
+   "render": {
+    "ok": true,
+    "issues": [],
+    "stations": 9
+   },
+   "collision": {
+    "ok": true,
+    "issues": [],
+    "stations": 9
+   }
+  },
+  "HomeThorn_OldKeep": {
+   "objects": 2,
+   "conflicts": [],
+   "revision": "36b6a60f0b444acff036d6cae2722cfe7ecf070dd4895846c3a20868aaade1af",
+   "render": {
+    "ok": true,
+    "issues": [],
+    "stations": 7
+   },
+   "collision": {
+    "ok": true,
+    "issues": [],
+    "stations": 7
+   }
+  },
+  "HomeThorn_Riana": {
+   "objects": 3,
+   "conflicts": [],
+   "revision": "dd98dc81725806c703db4e68c9fa15d1e3a16201c38669d073523d57b173baf8",
+   "render": {
+    "ok": true,
+    "issues": [],
+    "stations": 8
+   },
+   "collision": {
+    "ok": true,
+    "issues": [],
+    "stations": 8
+   }
+  },
+  "HomeThorn_SaintRoris": {
+   "objects": 3,
+   "conflicts": [],
+   "revision": "0773b0d18350f3ce667d2a3c23b38879009f96d3e9e04ca2b9ffc6961590c2a2",
+   "render": {
+    "ok": true,
+    "issues": [],
+    "stations": 8
+   },
+   "collision": {
+    "ok": true,
+    "issues": [],
+    "stations": 8
+   }
+  },
+  "HomeThorn_TearFactors": {
+   "objects": 3,
+   "conflicts": [],
+   "revision": "ec8e85f1816d678b4c2454c11f8ccd585b81b17e167f0dccc8617aee76b9bf49",
+   "render": {
+    "ok": true,
+    "issues": [],
+    "stations": 9
+   },
+   "collision": {
+    "ok": true,
+    "issues": [],
+    "stations": 9
+   }
+  },
+  "HomeThorn_ThornPalace": {
+   "objects": 3,
+   "conflicts": [],
+   "revision": "6d7712d6b85f489be82087be19c26508bae408c5ad9f14c49a421d562faef68a",
+   "render": {
+    "ok": true,
+    "issues": [],
+    "stations": 8
+   },
+   "collision": {
+    "ok": true,
+    "issues": [],
+    "stations": 8
+   }
+  },
+  "HomeThorn_TollClerk": {
+   "objects": 3,
+   "conflicts": [],
+   "revision": "8775dbe3ba4dbc8b70fa9312de77d28fadc31171784d504be1ed3006a20419ce",
+   "render": {
+    "ok": true,
+    "issues": [],
+    "stations": 9
+   },
+   "collision": {
+    "ok": true,
+    "issues": [],
+    "stations": 9
+   }
+  },
+  "HomeThorn_Ulvarys": {
+   "objects": 4,
+   "conflicts": [],
+   "revision": "d77b866013a27f0909a7776d14ba8c57ca8520ec111e6e271f317c42696d8a21",
+   "render": {
+    "ok": true,
+    "issues": [],
+    "stations": 14
+   },
+   "collision": {
+    "ok": true,
+    "issues": [],
+    "stations": 14
+   }
+  },
+  "HomeThorn_Vicecanons": {
+   "objects": 3,
+   "conflicts": [],
+   "revision": "dffc5bfb84c89dcbee1b521136a361c13e1a3f2ba0c3a23bc9fcce4f4d1d3c62",
+   "render": {
+    "ok": true,
+    "issues": [],
+    "stations": 11
+   },
+   "collision": {
+    "ok": true,
+    "issues": [],
+    "stations": 11
+   }
+  },
+  "PacketHold": {
+   "objects": 1,
+   "conflicts": [],
+   "revision": "8d3d0c2dbea8bfe9cdd72070709a141f127f4fea17bc8b489fe0e0ccef9c8180",
+   "render": {
+    "ok": true,
+    "issues": [],
+    "stations": 13
+   },
+   "collision": {
+    "ok": true,
+    "issues": [],
+    "stations": 13
+   }
+  },
+  "QueenHold": {
+   "objects": 2,
+   "conflicts": [],
+   "revision": "c364220462a8ff5c620af1325395e74be86aeb36806ed2dfb890a51900574de3",
+   "render": {
+    "ok": true,
+    "issues": [],
+    "stations": 10
+   },
+   "collision": {
+    "ok": true,
+    "issues": [],
+    "stations": 10
+   }
+  }
+ },
+ "recast": "2691aa4944d174c056b8a73ac390e3078ede04ce811444d4bea8ab979bc0b91c",
+ "locks": {
+  "revision": "e1419ef9f141bb97771199d968bbd144d480c3081dff83e74769bc3da2bdd56f",
+  "states": {
+   "open": {
+    "render": {
+     "connected": {
+      "west gate": true,
+      "east gate": true,
+      "bond gate": true
+     },
+     "issues": []
+    },
+    "collision": {
+     "connected": {
+      "west gate": true,
+      "east gate": true,
+      "bond gate": true
+     },
+     "issues": []
+    }
+   },
+   "west gate": {
+    "render": {
+     "connected": {
+      "west gate": false,
+      "east gate": true,
+      "bond gate": true
+     },
+     "issues": [
+      "reach/prisoner"
+     ]
+    },
+    "collision": {
+     "connected": {
+      "west gate": false,
+      "east gate": true,
+      "bond gate": true
+     },
+     "issues": [
+      "reach/prisoner"
+     ]
+    }
+   },
+   "east gate": {
+    "render": {
+     "connected": {
+      "west gate": true,
+      "east gate": false,
+      "bond gate": true
+     },
+     "issues": [
+      "reach/sentence"
+     ]
+    },
+    "collision": {
+     "connected": {
+      "west gate": true,
+      "east gate": false,
+      "bond gate": true
+     },
+     "issues": [
+      "reach/sentence"
+     ]
+    }
+   },
+   "bond gate": {
+    "render": {
+     "connected": {
+      "west gate": true,
+      "east gate": true,
+      "bond gate": false
+     },
+     "issues": [
+      "reach/evidence STOL access",
+      "reach/evidence PLCN access",
+      "reach/moon sugar access",
+      "reach/smugglers purses access"
+     ]
+    },
+    "collision": {
+     "connected": {
+      "west gate": true,
+      "east gate": true,
+      "bond gate": false
+     },
+     "issues": [
+      "reach/evidence STOL access",
+      "reach/evidence PLCN access",
+      "reach/moon sugar access",
+      "reach/smugglers purses access"
+     ]
+    }
+   },
+   "all": {
+    "render": {
+     "connected": {
+      "west gate": false,
+      "east gate": false,
+      "bond gate": false
+     },
+     "issues": [
+      "reach/prisoner",
+      "reach/sentence",
+      "reach/evidence STOL access",
+      "reach/evidence PLCN access",
+      "reach/moon sugar access",
+      "reach/smugglers purses access"
+     ]
+    },
+    "collision": {
+     "connected": {
+      "west gate": false,
+      "east gate": false,
+      "bond gate": false
+     },
+     "issues": [
+      "reach/prisoner",
+      "reach/sentence",
+      "reach/evidence STOL access",
+      "reach/evidence PLCN access",
+      "reach/moon sugar access",
+      "reach/smugglers purses access"
+     ]
+    }
+   }
+  },
+  "driver": "2691aa4944d174c056b8a73ac390e3078ede04ce811444d4bea8ab979bc0b91c"
+ }
+}

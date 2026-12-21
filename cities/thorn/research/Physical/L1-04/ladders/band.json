@@ -1,0 +1,214 @@
+{
+ "script": "7d655cb282b4f59e10dc7edcb60c79f7d8cd98b95c662a44227a1f6bab0ffe7f",
+ "pitchMM": 2,
+ "rooms": {
+  "QueenHold": [
+   {
+    "samples": 469500,
+    "absoluteMM": [
+     25.75177001953125,
+     886.7901672363281,
+     1540.4427783203125,
+     2185.93603515625
+    ],
+    "solidAhead100": 170294,
+    "visualAhead100": 21313,
+    "solidOnly": {
+     "count": 168600,
+     "over5mm": 157465,
+     "over10mm": 141643,
+     "maxMM": 90.0
+    },
+    "visualOnly": {
+     "count": 6332,
+     "over5mm": 4037,
+     "over10mm": 2797,
+     "maxMM": 100.0
+    },
+    "worstOrigin": [
+     0.9179999828338623,
+     0.10999999940395355,
+     1.9420000314712524
+    ],
+    "worstVisualMetres": 0.18466715514659882,
+    "worstSolidMetres": 2.370603084564209,
+    "meshes": {
+     "ARGGidQueenHold": "03bb8123b47724203c19a397c2aa4db5f1664153c7fc2ee0b8fb21b57fb43750",
+     "ARGGidHatch": "ef9afc5b154b6cfc011e12caa16c2584a5987b9554338de5da0dec46d90b867d"
+    }
+   },
+   {
+    "samples": 469500,
+    "absoluteMM": [
+     8.673608303070068,
+     105.7344341278076,
+     2176.841818847656,
+     2185.93603515625
+    ],
+    "solidAhead100": 3747,
+    "visualAhead100": 21663,
+    "solidOnly": {
+     "count": 2774,
+     "over5mm": 8,
+     "over10mm": 0,
+     "maxMM": 6.0
+    },
+    "visualOnly": {
+     "count": 12376,
+     "over5mm": 9771,
+     "over10mm": 8880,
+     "maxMM": 104.0
+    },
+    "worstOrigin": [
+     0.9179999828338623,
+     0.10999999940395355,
+     1.9420000314712524
+    ],
+    "worstVisualMetres": 0.18466715514659882,
+    "worstSolidMetres": 2.370603084564209,
+    "meshes": {
+     "ARGGidQueenHold": "7cf7adfff30bdd8a4afc928bad471d6907f4f061e4f6bae6cd434512b3c914d9",
+     "ARGGidHatch": "ef9afc5b154b6cfc011e12caa16c2584a5987b9554338de5da0dec46d90b867d"
+    }
+   },
+   {
+    "samples": 469500,
+    "absoluteMM": [
+     7.272481918334961,
+     40.70795269012451,
+     703.578988647461,
+     1652.6171875
+    ],
+    "solidAhead100": 4538,
+    "visualAhead100": 4243,
+    "solidOnly": {
+     "count": 2774,
+     "over5mm": 8,
+     "over10mm": 0,
+     "maxMM": 6.0
+    },
+    "visualOnly": {
+     "count": 3856,
+     "over5mm": 878,
+     "over10mm": 176,
+     "maxMM": 14.0
+    },
+    "worstOrigin": [
+     1.1480000019073486,
+     0.10999999940395355,
+     1.9299999475479126
+    ],
+    "worstVisualMetres": 1.8371171951293945,
+    "worstSolidMetres": 0.18450000882148743,
+    "meshes": {
+     "ARGGidQueenHold": "57376df294450fd4a1938bcff7bcebff230fe0f2496e91e74d7ce65a38f6962e",
+     "ARGGidHatch": "ef9afc5b154b6cfc011e12caa16c2584a5987b9554338de5da0dec46d90b867d"
+    }
+   }
+  ],
+  "PacketHold": [
+   {
+    "samples": 476000,
+    "absoluteMM": [
+     20.669489860534668,
+     1064.51171875,
+     1139.7165600585938,
+     1179.950439453125
+    ],
+    "solidAhead100": 173350,
+    "visualAhead100": 11743,
+    "solidOnly": {
+     "count": 172662,
+     "over5mm": 160723,
+     "over10mm": 145073,
+     "maxMM": 92.0
+    },
+    "visualOnly": {
+     "count": 5394,
+     "over5mm": 3878,
+     "over10mm": 2615,
+     "maxMM": 100.0
+    },
+    "worstOrigin": [
+     1.5210000276565552,
+     -0.3799999952316284,
+     0.15399999916553497
+    ],
+    "worstVisualMetres": 0.5689603686332703,
+    "worstSolidMetres": 1.7489107847213745,
+    "meshes": {
+     "ARGGidPacketHold": "0b337a0fd5debfcfc2eaf8a5be03e63a27ebb43688094f109596b3945ea99424",
+     "ARGGidHatch": "ef9afc5b154b6cfc011e12caa16c2584a5987b9554338de5da0dec46d90b867d"
+    }
+   },
+   {
+    "samples": 476000,
+    "absoluteMM": [
+     3.989696502685547,
+     93.39922180175763,
+     951.1507794189454,
+     1184.115478515625
+    ],
+    "solidAhead100": 4463,
+    "visualAhead100": 17755,
+    "solidOnly": {
+     "count": 2211,
+     "over5mm": 22,
+     "over10mm": 0,
+     "maxMM": 7.211102550927978
+    },
+    "visualOnly": {
+     "count": 11439,
+     "over5mm": 8910,
+     "over10mm": 7949,
+     "maxMM": 104.0
+    },
+    "worstOrigin": [
+     1.5130000114440918,
+     -0.3799999952316284,
+     0.16200000047683716
+    ],
+    "worstVisualMetres": 1.7529066801071167,
+    "worstSolidMetres": 0.5687911510467529,
+    "meshes": {
+     "ARGGidPacketHold": "510763af36fac0b6fc13aea405d9ae6a2599596615b820439be9c3e4d4ae57db",
+     "ARGGidHatch": "ef9afc5b154b6cfc011e12caa16c2584a5987b9554338de5da0dec46d90b867d"
+    }
+   },
+   {
+    "samples": 476000,
+    "absoluteMM": [
+     3.816455602645874,
+     59.38880348205565,
+     939.2678179931642,
+     1184.115478515625
+    ],
+    "solidAhead100": 5192,
+    "visualAhead100": 3167,
+    "solidOnly": {
+     "count": 2811,
+     "over5mm": 22,
+     "over10mm": 0,
+     "maxMM": 7.211102550927978
+    },
+    "visualOnly": {
+     "count": 3167,
+     "over5mm": 894,
+     "over10mm": 211,
+     "maxMM": 14.0
+    },
+    "worstOrigin": [
+     1.5130000114440918,
+     -0.3799999952316284,
+     0.16200000047683716
+    ],
+    "worstVisualMetres": 1.7529066801071167,
+    "worstSolidMetres": 0.5687911510467529,
+    "meshes": {
+     "ARGGidPacketHold": "9ebbc550c6060e74d9af2c82cb6ad2485b9e63d4dd3d37459e1aa917c078d57d",
+     "ARGGidHatch": "ef9afc5b154b6cfc011e12caa16c2584a5987b9554338de5da0dec46d90b867d"
+    }
+   }
+  ]
+ }
+}

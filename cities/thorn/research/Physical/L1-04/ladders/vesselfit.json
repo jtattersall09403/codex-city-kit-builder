@@ -1,0 +1,76 @@
+{
+ "Queen chartroom": {
+  "vessel": "Saltrice Queen",
+  "shell": "QueenCabin",
+  "slot": "Saltrice Queen/entry.1",
+  "door": "Leaf",
+  "hull": "Coaster",
+  "against": [
+   "Cabin"
+  ],
+  "doorPoseErrorMm": 0.0,
+  "outsideBoundsMm": 0.0,
+  "vertices": 20483,
+  "verticesWithoutSkin": 0,
+  "leastSkinMm": 50.1,
+  "proudCells": 0,
+  "proud": [],
+  "floorAboveKeelM": 2.143,
+  "arrival": [
+   88.602,
+   -48.269,
+   -0.08
+  ],
+  "arrivalDropM": -0.03
+ },
+ "Queen bonded hold": {
+  "vessel": "Saltrice Queen",
+  "shell": "QueenHold",
+  "slot": "Saltrice Queen/trap.1",
+  "door": "Hatch",
+  "hull": "Coaster",
+  "against": [
+   "Coaster",
+   "Hatch"
+  ],
+  "doorPoseErrorMm": 0.0,
+  "outsideBoundsMm": 0.0,
+  "vertices": 47849,
+  "verticesWithoutSkin": 0,
+  "leastSkinMm": 54.2,
+  "proudCells": 0,
+  "proud": [],
+  "floorAboveKeelM": 0.156,
+  "arrival": [
+   88.492,
+   -51.583,
+   -2.18
+  ],
+  "arrivalDropM": 2.077
+ },
+ "Packet hold": {
+  "vessel": "Thorn packet",
+  "shell": "PacketHold",
+  "slot": "Thorn packet/trap.1",
+  "door": "Hatch",
+  "hull": "Lighter",
+  "against": [
+   "Lighter",
+   "Hatch"
+  ],
+  "doorPoseErrorMm": 0.0,
+  "outsideBoundsMm": 0.0,
+  "vertices": 47186,
+  "verticesWithoutSkin": 0,
+  "leastSkinMm": 29.8,
+  "proudCells": 0,
+  "proud": [],
+  "floorAboveKeelM": 0.237,
+  "arrival": [
+   86.923,
+   -75.07,
+   -2.68
+  ],
+  "arrivalDropM": 2.103
+ }
+}
