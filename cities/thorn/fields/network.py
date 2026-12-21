@@ -17,7 +17,10 @@ else:
 
 HERE = Path(__file__).resolve().parent
 TERRAIN = HERE.parent / 'terrain'
-GATE = (-52.34, -134.)
+GATE = (-73.17143, -154.79857)
+GATE_VERTEX = 21
+LAST_VERTEX = 43
+GATE_WIDTH = 3.
 # One interval of clear ground between adjacent wet beds for a walk, two shoulders
 # and the supply / tail ditches. The two high bands sit astride the ridge.
 # id, bed edge x0,x1, head, tail, wet level, first plot, last plot (north to south)
@@ -45,7 +48,7 @@ def draw_up():
     # Meet road 335 outside the curtain. Keep the original road available as
     # the onward connection through both fields to the mine.
     paths = [
-        dict(id='gate', width=3.0, xy=[GATE, road[18], *road[19:44]]),
+        dict(id='gate', width=GATE_WIDTH, xy=road[GATE_VERTEX:LAST_VERTEX+1]),
         dict(id='ridge', width=2., xy=[(-132,-122), (-132,-242)]),
         dict(id='east', width=2., xy=[(-75,-182), (-75,-242)]),
         dict(id='intake', width=1.8, xy=[(-203,-142), (-203,-202)]),
@@ -161,6 +164,15 @@ def gate_distances(d):
 
 def measure(d):
     source, coast = survey()
+    # One shared route vertex at the join. A duplicated entry point produces
+    # a zero-length grade interval and an undefined first heading.
+    gates = [p for p in d['paths'] if p['id']=='gate']
+    expected = source['road335'][GATE_VERTEX:LAST_VERTEX+1]
+    if (len(gates)!=1 or gates[0]['width']!=GATE_WIDTH or
+            len(expected)!=LAST_VERTEX-GATE_VERTEX+1 or
+            tuple(expected[0])!=GATE or gates[0]['xy']!=expected or
+            any(a==b for a,b in zip(expected, expected[1:]))):
+        raise ValueError('Coldbrine alignment')
     protected = sh.union_all([sh.Point(p['xy']).buffer(p['estimated_radius_m'])
                               for p in source['neighbours']])
     bed = [sh.box(*p['bounds']) for p in d['plots']]

@@ -1,0 +1,433 @@
+"""Ray-traced working model of the plan. Roofs and planting are illustrative.
+From repo root run python cities/thorn/blocks/massing.py. Requires Embreex,
+Shapely 2.1+, numpy and Pillow. Coordinates in metres east, north, above sea.
+"""
+import json
+from math import sin,cos,pi,tau,hypot
+from shapely.affinity import scale as scale_plan
+from pathlib import Path
+from random import Random
+
+from embreex.mesh_construction import TriangleMesh
+from embreex.rtcore_scene import EmbreeScene
+import numpy as np
+from PIL import Image
+import shapely as sh
+from shapely.geometry import shape
+
+ROOT = Path(__file__).parent
+INK = '493837'
+GOLD = 'dfa556'
+CREAM = 'e0c7a7'
+DARK = '695449'
+BLUE = '395872'
+LEAF = ['696e3a','404f36','838447','485d37','4d6945']
+STONE = 'aa9782'
+SEA = '2d5961'
+rng = Random(91)
+faces = []
+colours = []
+
+
+def face(pts, colour):
+    for j in range(2,len(pts)):
+        faces.append([pts[0],pts[j-1],pts[j]])
+        colours.append(colour)
+
+
+def bridge(a,b,c):
+    for i in range(len(a)):
+        face([a[i-1],a[i],b[i],b[i-1]],c)
+
+
+def bulk(p,z,t,c,inset=0):
+    """Exact lower contour. Taper towards each connected polygon's centroid."""
+    for poly in sh.get_parts(p):
+        if poly.area < 1.e-4: continue
+        x,y = poly.centroid.coords[0]
+        scale = 1-inset
+        def cap(a,b):
+            return (x+(a-x)*scale,y+(b-y)*scale,t)
+        for tri in sh.get_parts(sh.constrained_delaunay_triangles(poly)):
+            face([cap(*pt) for pt in list(tri.exterior.coords)[:3]],c)
+        if z==t: continue
+        for ring in [poly.exterior,*poly.interiors]:
+            xy = list(ring.coords)[:-1]
+            bridge([(a,b,z) for a,b in xy],[cap(a,b) for a,b in xy],c)
+
+
+def rect(x,y,z,w,d,h,c,top=1.0):
+    def ring(a,k):
+        return [(x+i*w*k/2,y+j*d*k/2,a) for i,j in ((-1,-1),(1,-1),(1,1),(-1,1))]
+    a,b = ring(z,1),ring(z+h,top)
+    bridge(a,b,c)
+    face(b,c)
+
+
+def turned(x,y,z,profile,c,n=12):
+    last = None
+    for h,r in profile:
+        row = [(x+r*cos(i*tau/n),y+r*sin(i*tau/n),z+h) for i in range(n)]
+        if last: bridge(last,row,c)
+        last = row
+    face(last,c)
+
+
+def tree(x,y,z,h):
+    turned(x,y,z,[(0,h*.05),(.75*h,h*.025)],DARK,6)
+    for _ in range(5):
+        r = h*rng.uniform(.16,.26)
+        turned(x+rng.uniform(-r,r),y+rng.uniform(-r,r),z+h*rng.uniform(.44,.68),
+               [(0,.22*r),(.65*r,r),(1.49*r,.86*r),(1.91*r,.24*r)],rng.choice(LEAF),7)
+
+
+def beacon(x,y,z,r,h,gilt=False):
+    turned(x,y,z,[(0,r),(.66*h,.84*r),(h,.67*r)],CREAM)
+    for i in (.38,.68,.97):
+        a = r*(1.05-.33*i)
+        turned(x,y,z+i*h,[(0,a),(.23,a)],BLUE if i>.8 else DARK)
+    turned(x,y,z+h,[(.75*r*sin(i*pi/16),.72*r*cos(i*pi/16)) for i in range(8)],
+           GOLD if gilt else BLUE,24)
+    for i in range(12):
+        a = i*tau/12
+        for j in range(4):
+            b = j*pi/8
+            def pin(a,b):
+                return (x+.734*r*cos(a)*cos(b),y+.734*r*sin(a)*cos(b),z+h+.767*r*sin(b))
+            face([pin(a,b),pin(a+.045,b),pin(a+.045,b+pi/8),pin(a,b+pi/8)],GOLD)
+        rect(x+.8*r*cos(a),y+.8*r*sin(a),z+.72*h,.13*r,.13*r,.15*h,INK,.58)
+    turned(x,y,z+h+.69*r,[(0,.13*r),(.48*r,.02*r)],GOLD)
+
+
+def tower(x,y,z,h=12,wings=True,turn=0):
+    def pt(u,v,a):
+        return (x+(u*cos(turn)-v*sin(turn))*h,y+(v*cos(turn)+u*sin(turn))*h,z+a*h)
+    for side in [-1,1]:
+        prev = None
+        for i in range(13):
+            a = i*.05
+            u = side*.152*(1-(a/.6)**2)
+            v = .186-a*.086
+            row = [pt(j,k,a) for j,k in [(u,-v),(side*(.28-.15*a),-v),
+                                          (side*(.28-.15*a),v),(u,v)]]
+            if prev: bridge(prev,row,CREAM)
+            prev = row
+        for i in range(5):
+            w = .033*i
+            q = [pt(side*u,v,a) for u,a in [(.047+w*.5,.687),(.084+w*.5,.687),
+                                              (.063+w*.5,.77)] for v in [-.144]]
+            if i%2==0: face(q,INK)
+        if wings:
+            for j in range(4):
+                u = .022+j*.044
+                b = .87+.33*u
+                row = [pt(side*a,-.017,d) for a,d in ((u,b),(u+.037,b+.018),
+                                                       (u+.065,b+.078),(u,b+.06))]
+                back = [pt(side*a,.017,d) for a,d in ((u,b),(u+.037,b+.018),
+                                                      (u+.065,b+.078),(u,b+.06))]
+                bridge(row,back,GOLD)
+                face(row,GOLD)
+                face(back,GOLD)
+    for layer,w,c in [(.045,.393,DARK),(.113,.374,CREAM)]:
+        for i in (-1,1):
+            xx = x+cos(turn)*h*.215*i
+            yy = y+sin(turn)*h*.215*i
+            rect(xx,yy,z+h*layer,.148*h,.35*h,h*.06,c,.93)
+    rect(x,y,z+.6*h,.38*h,.28*h,.22*h,CREAM,.81)
+    rect(x,y,z+.812*h,.347*h,.272*h,.034*h,'943e35')
+    rect(x,y,z+.846*h,.359*h,.284*h,.017*h,DARK)
+    if wings: rect(x,y,z+.86*h,.068*h,.066*h,.082*h,GOLD,.76)
+
+
+def house(key,row):
+    p = shape(row['footprint'])
+    a,b,c,d = p.bounds
+    x,y = sh.maximum_inscribed_circle(p,tolerance=.15).coords[0]
+    w,l = c-a,d-b
+    r = p.boundary.distance(sh.Point(x,y))
+    style = row['style']
+    z,h = row.get('z',2.4),row.get('height',7)
+    t = z+h
+    timber = style in ('tile','timber','imperial','reed') or key in ('OldKeep','MerchantHall')
+    bulk(p,1.3,z,STONE)
+    bulk(p,z,t,rng.choice(['af9275','c19d7b','b18e6d'] if timber else
+                          ['d8ba95','d5b694','ebd4b3']),0 if timber else .061)
+    if not timber:
+        bulk(p.buffer(.15),z+.65,z+.89,'93765d')
+        bulk(p.buffer(.21),z-.48,z-.03,'d0b78f')
+        rim=scale_plan(p,.972,.972,origin='centroid')
+        bulk(rim,t-.72,t-.42,'874137')
+    if timber:
+        shade = 'ad8d54' if style=='reed' else rng.choice(['895042','665448','975d41','8f6148'])
+        # Hips follow the plan. Long plots get a run of cross ridges.
+        bulk(p,t,t+.24,DARK)
+        along = w>l
+        n = max(1,round(max(w,l)/7.6))
+        for i in range(n):
+            u,v = (i/n* (w if along else l),(i+1)/n*(w if along else l))
+            part = p.intersection(sh.box(a+u,b,a+v,d) if along else sh.box(a,b+u,c,b+v))
+            for g in sh.get_parts(part):
+                if g.area<3: continue
+                ll,bb,rr,tt = g.bounds
+                # Cross ridge at each party cut, including long returns.
+                panels = max(1,round(min(l,w)/10.6))
+                for j in range(panels):
+                    ya,yb = j/panels,(j+1)/panels
+                    mask = (sh.box(ll,bb+(tt-bb)*ya,rr,bb+(tt-bb)*yb) if along else
+                            sh.box(ll+(rr-ll)*ya,bb,ll+(rr-ll)*yb,tt))
+                    for piece in sh.get_parts(g.intersection(mask)):
+                        if piece.area<.1:continue
+                        colour = rng.choice([shade,shade,'b9885b' if style=='reed' else '825344'])
+                        rise = min(4, .44*min(rr-ll,tt-bb))
+                        bulk(piece,t+.24,t+.24+rise,colour,.87)
+                        if piece.area>37:
+                            mx,my=piece.representative_point().coords[0]
+                            rect(mx,my,t+.18,.79,.94,rise+.56,STONE)
+                            rect(mx,my,t+.74+rise,.96,1.08,.24,DARK)
+        bulk(p.buffer(.12),t-.72,t-.54,DARK)
+        if key=='OldKeep':
+            for u in (-1,1):
+                rect(x+u*.69*r,y,t-2,4,4,6.7,STONE)
+                rect(x+u*.69*r,y,t+4.7,4.6,4.6,2.7,shade,.18)
+    else:
+        cap = scale_plan(p,.962,.962,origin='centroid')
+        bulk(cap,t,t+.3,DARK)
+        bulk(cap.difference(cap.buffer(-.38,join_style=2)),t+.3,t+1,CREAM)
+        if key=='SaintRoris' or (style=='velothi' and r>2.6):
+            gold = key.startswith('SaintRorisReturn')
+            beacon(x,y,t+.3,max(1.45,.99*r), 3.4 if gold else 6.6,gold)
+        elif key=='ThornPalace':
+            tower(x,y,t+.27,18.15)
+            for i in range(6):
+                rect(x-5+i*2,y-6.5,t-3.24,.83,.72,2.9,INK,.55)
+            tree(x+4.7,y-.8,t+.28,4.4)
+            tree(x-4.7,y-.8,t+.28,4.4)
+        elif key in ('Riana','Vicecanons'):
+            tower(x,y,t+.25,11.8)
+        elif key=='StoneMarket':
+            for i in range(6):
+                rect(x,y,t+i*.49,r*(2-.18*i),r*1.7,.55,'574e43')
+        elif r>2:
+            rect(x,y,t+.27,1.34*r,1.38*r,2.6,CREAM,.85)
+            rect(x,y,t+2.82,1.2*r,1.25*r,.38,'7f4840')
+            tree(x-r*.66,y-r*.67,t+.35,3.6)
+            if r>3.0:
+                rect(x,y-r*.64,t+2.61,r*1.32,2.1,.48,'9a2f42',.58)
+                tree(x+r*.64,y+r*.38,t+.35,3.02)
+    for g in sh.get_parts(p):
+        if g.area<.1: continue
+        pts = list(g.exterior.coords)
+        for (u,v),(q,s) in zip(pts,pts[1:]):
+            length = hypot(q-u,s-v)
+            if length<3.8:continue
+            m = max(1,int(length/3.3))
+            for j in range(m):
+                k = (j+.5)/m
+                px,py=u+(q-u)*k,v+(s-v)*k
+                rect(px,py,t-2.4,.56,.56,1.35,INK,.85)
+                if h>6.3:rect(px,py,z+.5,.71,.74,2.34,INK,.68)
+                if not timber and j%2==0:
+                    rect(px,py,z+3.7,2.75,2.42,.54,rng.choice(['8e3a40','cb873f','8f433f']),.62)
+
+
+def trace(width,height,span,centre):
+    """Orthographic projection. Ray cast shadow and directional sky visibility."""
+    scene = EmbreeScene()
+    pts = np.array(faces,dtype='f')
+    obj = TriangleMesh(scene,pts)
+    def unit(x):
+        return (x/np.maximum(1.e-7,np.linalg.norm(x,axis=-1,keepdims=True))).astype('f')
+    normals = unit(np.cross(pts[:,1]-pts[:,0],pts[:,2]-pts[:,0]))
+    colours_rgb = np.array([list(bytes.fromhex(v)) for v in colours],dtype='f')
+    forward = unit(np.array([-.21,1.,-.77]))
+    right = unit(np.cross(forward,[0,0,1]))
+    up = np.cross(right,forward)
+    sun = unit(np.array([-.67,-.49,.81]))
+    rgb = np.zeros((height,width,3),dtype='uint8')
+    for start in range(0,height,68):
+        y,x = np.mgrid[start:min(height,start+68),:width]
+        rays = np.tile(forward,(x.size,1))
+        at = np.array(centre)-400*forward+span/width*((x.ravel()[:,None]-width/2)*right+
+                                                     (height/2-y.ravel()[:,None])*up)
+        hits = scene.run(at.astype('f'),rays,output=1)
+        ids = hits['primID']
+        assert (ids>=0).all()
+        n = normals[ids]
+        n[(n@forward)>0]*=-1
+        origins = (at+hits['tfar'][:,None]*rays+.007*n).astype('f')
+        light = scene.run(origins,np.tile(sun,(len(n),1)))<0
+        ao = np.zeros(len(n))
+        for i in range(7):
+            v = unit(np.array([cos(i*2.4),sin(i*2.4),.41+.183*i]))
+            r = scene.run(origins,unit(v+.58*n),output=1)
+            ao += np.where(r['geomID']<0,1.,np.minimum(1,r['tfar']/9))/7
+        base = colours_rgb[ids]
+        wash = np.clip((hits['tfar']-369)/650,0,.27)
+        sea = origins[:,2]<.05
+        xx,yy = origins[:,0],origins[:,1]
+        base[sea] *= (1+.04*np.sin(xx*.57+yy*4)+.037*np.sin(yy*9+np.sin(xx)))[sea,None]
+        tone = (.39+.39*ao[:,None])*[.93,.993,1.08]+(.62*light*np.maximum(0,n@sun))[:,None]*[1.12,.971,.78]
+        colour = base*tone*(1-wash[:,None])+[181,190,184]*wash[:,None]
+        rgb[start:start+len(x)] = np.clip(colour,0,255).reshape(*x.shape,3)
+    return Image.fromarray(rgb)
+
+
+def build(plan):
+    rng.seed(91)
+    faces.clear()
+    colours.clear()
+    rect(0,0,-2,1200,1200,2,SEA)
+    shore = shape(json.loads((ROOT.parent/'terrain/coast.json').read_text())['land'])
+    bulk(shore.intersection(sh.box(-320,-290,180,140)),0,1.78,'77794d')
+    fields = json.loads((ROOT.parent/'fields/network.json').read_text())
+    for bed in fields['plots']:
+        a,b,c,d = bed['bounds']
+        bulk(sh.box(a,b,c,d),1.79,1.86,'557573')
+        for i in range(round((c-a)/1.12)):
+            rect(a+.54+i*1.12,(b+d)/2,1.87,.8,d-b-.64,.24,rng.choice(['8c8b49','a69854','928e56']))
+    for path in fields['paths']:
+        p = sh.LineString(path['xy']).buffer(path['width']/2)
+        bulk(p,1.78,1.96,'baa17b')
+    wall = shape(plan['wall'])
+    bulk(wall,1.72,8.73,'c2a685')
+    bulk(wall,8.73,9.09,'824a41')
+    bulk(wall,9.09,9.34,CREAM)
+    from district import CITY
+    for i in range(int(CITY.length/2.2)):
+        x,y = CITY.exterior.interpolate(2.2*i).coords[0]
+        if wall.distance(sh.Point(x,y))<.12:
+            if i%4==0 and CITY.exterior.distance(sh.Point(x,y))<.2:
+                rect(x,y,2.23,.66,.78,6.87,'9a836c',.65)
+            rect(x,y,9.18,.74,.74,.86,CREAM,.73)
+            rect(x,y,9.91,.68,.68,.16,DARK)
+    for x,y in list(CITY.exterior.coords)[:-1]:
+        if any(hypot(x-u,y-v)<7 for u,v in plan['gates'].values()):continue
+        rect(x,y,1.75,5,5,9.5,CREAM,.685)
+        rect(x,y,10.63,3.71,3.71,.4,'8c3a36')
+        rect(x,y,11.24,3.82,3.82,.34,DARK)
+        rect(x,y-1.87,9.61,.48,.49,.8,INK)
+    for key,(x,y) in plan['gates'].items():
+        tower(x,y,2.4,15,False,-.47 if key=='Coldbrine' else pi/2)
+    for _,res in plan.get('outer_reserves',{}).items():
+        pier = shape(res)
+        bulk(pier,.59,2.4,'896747')
+        a,b,c,d = pier.bounds
+        for x in np.arange(a+.52,c,3):
+            for y in (b+.3,d-.3):
+                turned(x,y,0,[(0,.21),(2.91,.21)],DARK,7)
+        x,y = c+3.8,(b+d)/2
+        for side in (-1,1):
+            pts = [(x+side*h,y+k) for h,k in [(0,-9),(2.4,-5),(2.5,3),(1.46,7),(0,9)]]
+            bridge([(u,v,.05) for u,v in pts],[(u,v,2.56) for u,v in pts],DARK)
+            face([(u,v,2.56) for u,v in pts],'bb9260')
+        turned(x,y,2.56,[(0,.19),(14,.086)],DARK,7)
+        face([(x,y,15.95),(x-2,y+6,5),(x-.31,y+.31,5)],CREAM)
+        face([(x,y,14.5),(x+2,y-6,4),(x+.31,y-.31,4)],'a54f34')
+    # Proposed stilt annex and skiffs along the gate. Outside the inner
+    # parcel accounts. Verify bathymetry and mooring clearance separately.
+    rect(-9,-77.1,2.08,8.08,27.8,.32,'947052')
+    for j,y in enumerate((-86.5,-80.1,-73.7,-67.3)):
+        for u in (-11,-6):
+            for v in (-2.7,2.7): turned(u,y+v,0,[(0,.24),(3.29,.19)],DARK,7)
+        rect(-9,y,2.4,5.6,5.92,3,'aa8964')
+        rect(-9,y,5.38,6.42,6.29,2.19,'ae8650' if j%2 else '967652',.15)
+        rect(-8.6,y-2.99,2.4,1.19,.2,2.16,INK)
+        x = -2+.76*(j%2)
+        rim = [(x+u,y+v,.84) for u,v in [(0,-3.2),(1,-1.3),(.93,1.5),
+                                          (0,3.65),(-.93,1.5),(-1,-1.3)]]
+        bridge([(x+.67*(u-x),y+.8*(v-y),0) for u,v,_ in rim],rim,'a97f4f')
+        face(rim,DARK)
+        for a in (-1,1): rect(x,y+a,.84,1.82,.42,.16,'b78e5e')
+    for key,row in plan['spaces'].items():
+        p = shape(row['footprint'])
+        t = row.get('z',dict(Hearing=19.2,StepsWest=6.6,StepsEast=6.6,
+                           CourtWest=15,CourtEast=15,RecordLane=16).get(key,2.4))
+        if key=='ShrineCourt':
+            turned(-33,-55,t,[(0,4.62),(.66,4.35)],CREAM,20)
+            turned(-33,-55,t+.667,[(0,3.92),(.02,3.92)],SEA,20)
+            rect(-33,-55,t+.73,1.03,9.3,.38,DARK)
+        if key=='Bridge':
+            for side in (-1,1):
+                for a in range(-10,37,7):
+                    rect(a,-94+side*2.8,t,.57,.57,1.76,DARK)
+                    rect(a,-94+side*2.8,t+1.76,.59,.59,.39,GOLD)
+                rect(12,-94+side*2.8,t+.7,50,.29,.27,DARK)
+            for a in range(-10,37,7): rect(a,-94,0,1.75,6,t+.09,STONE)
+            bulk(p,t-.47,t,'ae8a63')
+        elif key!='ClaimsStair':
+            bulk(p,1.47,t,rng.choice(['ad9e8c','b49e86','b7ab97']))
+    stair = plan['ClaimsStair']
+    x,y,z=stair['start']
+    front = y
+    width = stair['width']
+    for start in stair['flight_start_north']:
+        rect(x,(front+start)/2,1.5,width,start-front,z-1.5,STONE)
+        for i in range(stair['risers_per_flight']):
+            z+=stair['rise']
+            front=start+(i+1)*stair['going']
+            rect(x,front-stair['going']/2,1.46,width,stair['going'],z-1.46,'b29a7c' if i%3==0 else 'c2ae95')
+            for s in (-1,1):
+                rect(x+s*(width/2-.24),front-stair['going']/2,z,.5,stair['going'],.57,CREAM)
+        for s in (-1,1):
+            rect(x+s*3.73,front,z,.89,.89,2.4,DARK,.62)
+            turned(x+s*3.73,front,z+2.4,[(0,.31),(.56,.78),(.68,.81)],GOLD)
+    rect(x,(front+stair['end'][1])/2,1.5,8,stair['end'][1]-front,z-1.5,STONE)
+    for key,row in plan['plots'].items():
+        house(key,row)
+    # Bonded cargo stacks and paired mooring piles break up the long
+    # quay. This is a density diagram, with the lane width to be proven.
+    for y in range(-88,-40,4):
+        for x in (58.47,59.55):
+            rect(x,y,2.4,1.02,1.33,1.13 if x>59 else 1.78,'996945')
+            rect(x,y,3.43 if x>59 else 4.08,1.05,1.34,.13,DARK)
+        turned(60,y+1.48,0,[(0,.26),(3.42,.26)],DARK,7)
+    stall = shape(plan['CardruhnStall']['reserve'])
+    bulk(stall,2.4,3.44,DARK)
+    bulk(stall,5.14,5.92,'853642',.38)
+    for x,y in list(stall.exterior.coords)[:-1]:
+        rect(x,y,2.4,.14,.14,2.86,DARK)
+    for x,y in [(-75,-107),(-75,-112),(-71,-116),(-63,-116),(-53,-113),(-53,-108),
+                (-33,-98),(-30,-90),(-26,-90),(-23,-99),(-106,-110),(-98,-111)]:
+        for i in (-1,1):
+            rect(x+i*1.76,y,2.4,.14,.14,3.48,DARK)
+        rect(x,y,5.52,4.24,3,.76,rng.choice(['a43238','bc6c31','6f2542','cd8743']),.68)
+    for x,y in [(-74,-105),(-77,-114),(-98,-117),(-105,-117),(-111,-107),(-139,-82),
+                (-128,-92),(-28,-55),(-33,-48),(-25,-98),(-40,-56),(-38,-96)]:
+        tree(x,y,9.02 if y in (-55,-48,-56) else 2.4,rng.uniform(4.5,7.5))
+    turned(-102,-113,2.42,[(0,3.8),(.77,3.72)],CREAM,24)
+    turned(-102,-113,3.19,[(0,3.1),(.04,3.1)],SEA,24)
+    turned(-102,-113,3.23,[(0,.8),(2.3,.38),(2.58,1.4)],DARK)
+    rect(-67,-113,2.4,3,3,7.9,'554e40',.55)
+    for _ in range(12):
+        tree(-67+rng.uniform(-1,1),-113+rng.uniform(-1,1),2.42,rng.uniform(3,7))
+    for i in range(220):
+        x,y=rng.uniform(-65,22),rng.uniform(-176,-104)
+        if shore.contains(sh.Point(x,y)) and CITY.distance(sh.Point(x,y))>3:
+            tree(x,y,1.75,rng.uniform(1.7,6.2))
+    # The Hist retains the ground around the trunk. The grove dots and
+    # orchard trees illustrate scale, without assigning a planting count.
+    hx,hy = plan['Hist']
+    tree(hx,hy,1.79,25)
+    for a in np.arange(0,tau,tau/9):
+        tree(hx+cos(a)*5,hy+sin(a)*5,1.79,rng.uniform(11,18))
+    for a in np.arange(0.,CITY.length,3.6):
+        x,y = CITY.exterior.interpolate(a).coords[0]
+        if wall.distance(sh.Point(x,y))<.18 and shore.contains(sh.Point(x,y)):
+            for _ in range(4):
+                turned(x+rng.uniform(-1,1),y+rng.uniform(-1,1),2.42,
+                       [(0,.3),(1.52,1.16),(2.74,.67)],rng.choice(LEAF))
+            if rng.random()<.32:
+                for _ in range(5):
+                    turned(x+rng.uniform(-.81,.81),y+rng.uniform(-.81,.81),rng.uniform(4.3,6.3),
+                           [(0,.21),(1.2,.89),(1.76,.6)],rng.choice(['9c3b52','833747','6d5c36']))
+    for _ in range(2000):
+        x,y = rng.uniform(-255,123),rng.uniform(-217,60)
+        if shore.contains(sh.Point(x,y)) and (x<-201 or y>-17 or
+              (x<-104 and y>-120 and CITY.distance(sh.Point(x,y))>6)):
+            tree(x,y,1.77,rng.uniform(2.4,8.1))
+
+
+if __name__=='__main__':
+    build(json.loads((ROOT/'district.json').read_text()))
+    image = trace(2700,1680,295,(-53,-89,9))
+    image.resize((1800,1120),Image.Resampling.LANCZOS).save(ROOT/'massing.png')

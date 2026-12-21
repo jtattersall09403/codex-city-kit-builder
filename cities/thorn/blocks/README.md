@@ -1,18 +1,46 @@
-# Thorn · the grain road
+# Thorn · the stepped city
 
-![Proposed ground plan on the measured coast](plan.png)
+![Oblique massing from the revised ground plan](massing.png)
 
-A first **two-dimensional reservation plan** for [the revised city](../CONCEPT.md). Reproduce from the checkout root with `python cities/thorn/blocks/blueprint.py` using Shapely 2 and Matplotlib. The script tests the proposals before writing [the plan data](blueprint.json) and drawing. Local coordinates are metres east and north from the game pin. The colour key records building traditions. Use [the occupancy register](../authority/assignments.json) to look up the people, operator and legal status by ID.
+[Owner's overview](../concepts/overview.png) · [Merchant street](../concepts/merchants.png) · [Daylight finish](../concepts/day-market.png) · [Physical market trial](../research/Physical/restart/)
 
-## The walk
+This is the working proposal. The model uses the parcel shapes below and proposed storey heights. It tests skyline, street spacing and relative scale. Roof details, the pile houses outside the wall, ships and planting are illustrative. Terrain in this diagram is a simplified shelf cut to the measured shoreline. The actual two climbs have [separate grade evidence](../terrain/revision/).
 
-- **From the island.** Keep the public boat by the tavern and the separate quest berth by Ulvarys. Cross to the stone weigh yard. The former Guild store stands between the dry lane and the wage desk. A porter can reach the market without climbing the palace hill.
-- **Through the square.** The red rectangle holds the removable Cardruhn stall beside its household. The hall opposite presents a carved Tsonac market front. Keep the axial climb clear when the stall closes or the conjuration demonstration takes place. The tile-roofed merchants around the west cistern lead to the timber lane. Give TwoLanterns its pair of iron lamps.
-- **Up the hill.** The stair takes the centre of the [market view](../concepts/market.png) between parallel party-wall ranges. Follow four flights of 24 rises, each 175 mm high with 325 mm going, across three 1.6 m landings. The approach and exit allow another 4 m combined. Over 40 m the town rises from 2.4 to 19.2 m above water. The Vicecanons hear disputes on the left at the head of the stair. Riana faces the other side of the terrace. Keep the public release marker and waiting space outside. The hall leads to the palace across the terrace. Test sight to the fields over the old quarter.
-- **Down to the gate.** Return past the Nine, old keep and smithy to the fort road. Through the south gate leave the weighing queue to one side of Coldbrine traffic. Keep the west and south tie-ins free for [field access](../fields/).
+![Ground plan with occupied plots, courts, route bends and connections](district.png)
 
-## Coverage and limits
+| Measure | Previous | Working proposal |
+| --- | ---: | ---: |
+| Mainland bounding width | 95 m | 155 m |
+| Mainland bounding depth | 111 m | 134.8 m |
+| Mainland, bridge and island combined | 10,489 m² | 15,710 m² |
+| Plot area | 5,638 m² | 7,489 m² |
+| Street blocks | 15 | 45 |
+| Named outdoor spaces | 27 | 51 |
 
-The assessed boundary combines the curtain polygon, bridge and the island warehouse strip. The 10,488.50 m² total comprises 5,637.72 m² of provisional plots, 675.14 m² of wall and 4,175.64 m² of public ground, rounded independently. The 48 plots form 15 blocks. Three occupy a block apiece. The rest share at least one edge longer than 1 m with another plot. All have at least 5 m of summed public frontage. The code checks direct joins, the 27 named public spaces, previous town IDs, the three gate contacts, and both inland footprints against the traced shore. The public ground stays connected after a 1.2 m inward offset. Overlap and boundary discrepancy each measure below 0.00001 m². These checks use planning outlines only.
+## Reading the composition
 
-The two berth reservations reach water independently beyond this accounting boundary. Validate depths, wind, hull clearances and approaches before building. Complete the southern reed walk, flood margins and outlying shore treatments separately. Named lanes crossing other streets can have multiple pieces. Review each approach. Reconcile changing heights along the flanking lanes and at the palace rear with the terrain trial. Fit the separate keep enclosure, roofs, deep rooms, shell transitions and ramps. Check all doors and through routes in collision with real permanent dressing and encounter positions. Each named space still needs its dedicated generated study, measured camera pair and walking tests. No construction or review score follows from these numbers.
+- The road from the detached fort now enters the western quarter before reaching the old inner toll. The old keep and smith yard face this route. The [road trial](../terrain/revision/) preserves 131.77 m from fort to toll. Its exterior segment is 69.84 m. Keep the large Hist outside the curtain on the approach side.
+- A timber and tiled run turns around the shared cistern. Place the amber gable at MerchantHall, give each adjoining shop a door, and keep the rill visible under the occupied arch. Check the reverse view over the water carriers towards the terrace. The [cistern sample](../research/Physical/restart/cistern.jpg) tests the two spouts and seats.
+- Enter the wider grain market off axis. The planted stone stele stands 6 m to the west of the stair centreline. Leave the removable Cardruhn reserve and demonstration apron clear. Track the 96 rises to the hearing terrace. The top fork serves the Vicecanons, Riana and the palace. Verify which towers remain visible from standing height.
+- Eastern curved lanes gather round a pool leading to the blue crowns and one gold dome. A separate grain route reaches the weigh yard and water gate. Follow the bridge to the boatman and turn north for the Ulvarys counting-house and private berth. Keep skiffs beside the low reed row. The southern side of the concept shows water over the surveyed field road. Put the waterside work on the eastern bank and keep the [Coldbrine connection](../fields/) through the paddies.
+- Preserve all 48 existing city identities. The 64 envelopes include 15 attached returns and one integral gate pier. A return inherits its parent's custody. Subdivide long or bent envelopes into joined runs with usable room depth. The [authority check](../authority/) still covers both sites. Nothing here establishes extra inhabitants, a new office or permission for a flag.
+
+## Evidence and unresolved work
+
+[District data](district.json) partitions 7,488.81 m² of plots, 940.45 m² of wall and 7,280.60 m² of public space. The footprint test allows less than 0.00001 m² of gaps or double counting. Every parcel has at least 5 m summed public frontage. The public plan survives a 1.2 m inward buffer as one component. Both berths touch public ground and end over water. Field paths, supply lines and saltrice plots are tested separately.
+
+These are plan checks. Resolve the acute palace tail, split awkward returns, check the real merchant vista, adjust the heights on the shrine loop, fit the 0.219 m crossfall at the new west gate and register the stilt annex and Hist protection before assembly. Model the gate wall thickness and the hearing apron. Test each change in elevation, real door and bearing against actual rooms and outdoor routes. An isolated market section has passed physical tests. The entire city needs its own verification.
+
+From the repository root with the workshop dependencies installed run
+
+~~~sh
+python cities/thorn/blocks/district.py
+python cities/thorn/blocks/test_district.py
+python cities/thorn/blocks/chart.py
+OPENBLAS_NUM_THREADS=1 python cities/thorn/blocks/massing.py
+python cities/thorn/authority/check.py
+python cities/thorn/fields/test_network.py
+python cities/thorn/terrain/revision/test_relief.py
+~~~
+
+The [earlier plan](plan.png) and blueprint files remain available for comparison and the legacy identity check. Start all new work from district.json.

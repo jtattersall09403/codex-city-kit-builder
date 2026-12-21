@@ -1,0 +1,166 @@
+"""Thorn, surveyed plan from the owner's overview and merchant street. XY east and north."""
+from pathlib import Path
+import json, math
+import shapely as sh
+from shapely.geometry import shape, mapping
+from shapely import Polygon, LineString, box, Point, unary_union
+ROOT=Path(__file__).parent
+COAST=shape(json.loads((ROOT.parent/'terrain/coast.json').read_text())['land'])
+GATES={'West':(-162,-59.758620689655174),'Coldbrine':(-73.17143,-154.79857),'Quay':(-13,-94)}
+HIST=(-181,-92)
+CITY=Polygon([(-162,-55),(-142,-49),(-83,-46),(-56,-33),(-41,-22),(-15,-20),
+  (-13,-58),(-13,-101),(-26,-123),(-47,-138),(-61,-147),(-69,-154.79857),
+  (-91,-154.79857),(-100,-145),(-106,-137),(-125,-129),(-128,-117),
+  (-151,-108),(-163,-94),(-168,-76),(-162,-65)])
+ISLAND=Polygon([(37,-103),(37,-35),(43,-30),(56,-32),(60,-43),(60,-98),(54,-106),(42,-106)])
+BRIDGE=box(-13,-97,37,-91)
+
+# Curves and landings are laid down first. Junctions share one paving owner.
+ANCHORS=[(-24.205, -30.442), (-120.666, -69.098), (-99.65, -67.52), (43.656, -45.394), (-82.845, -97.452), (-104.282, -128.051), (-121.357, -92.214), (-61.129, -45.291), (-22.064, -74.528), (-97.227, -87.644), (-73.618, -79.496), (-149.124, -99.016), (-142.917, -58.426), (-125.399, -53.806), (-129.487, -108.234), (45.1, -62.1), (-68.215, -125.288), (-90.872, -143.485), (48.5, -102.0), (-82.361, -118.853), (-84.228, -52.747), (-51.19, -81.846), (49.2, -86.0), (-41.803, -102.178), (-159.37, -74.075), (-145.917, -76.086), (-43.99, -129.506), (-70.677, -64.159), (-38.243, -75.564), (-82.658, -133.092), (-51.769, -95.11), (-139.145, -90.527), (-76.351, -148.379), (-72.534, -137.044), (-42.918, -116.451), (-28.465, -119.052), (-29.586, -107.348), (-28.378, -44.454), (-40.928, -42.964), (38.9, -81.0), (-52.269, -63.931), (-40.907, -64.102), (-111.947, -112.268), (-48.903, -49.874), (-16.613, -89.537)]
+
+def ground():
+    inner=CITY.buffer(-2.15,join_style=2)
+    core=unary_union([inner,ISLAND])
+    spaces={}
+    def lay(name,use,floor,focus,g,gate=False):
+        p=g.intersection(CITY if gate else core).difference(unary_union([v[-1] for v in spaces.values()]))
+        spaces[name]=(use,floor,focus,p)
+    def way(name,w,points,focus,stone='setts',gate=False):
+        lay(name,name,stone,focus,LineString(points).buffer(w/2,cap_style=2,join_style=1),gate)
+    lay('ClaimsStair','Hearing ascent','basalt','six fire bowls, drain shoulders',box(-65.8,-100,-56.2,-60))
+    lay('Hearing','Public release and disputes','limestone','writ stone and shaded seats',box(-79,-60,-43,-52))
+    lay('Market','Cardruhn and the demonstration','worn stone','flowering stele, sheltered scales and demonstration apron',
+        Polygon([(-80,-103),(-72,-99),(-57,-99),(-47,-105),(-47,-117),(-58,-122),(-74,-120),(-81,-113)]))
+    lay('Cistern','Water carriers','tile','twin spouts and curved seats',Point(-102,-113).buffer(8,quad_segs=5))
+    lay('NineCourt','Imperial worship','brick','shrine and votive ledge',box(-142,-87,-124,-78))
+    lay('SmithYard','Smith deliveries','cinder','quench run and workbench',box(-144,-101,-130,-94))
+    lay('ShrineCourt','Velothi rites','blue tile','sacred pool and arched footbridge',Point(-33,-55).buffer(9,quad_segs=6))
+    lay('WeighYard','Grain porters','stone','suspended weight and cargo ledge',box(-39,-102,-19,-89))
+    way('FortRoad',5.8,[(-165,-58.31),GATES['West'],(-147,-67),(-108,-90)],'outer watch to old toll','setts',True)
+    way('Coldbrine',5.6,[(-76,-158),GATES['Coldbrine'],(-66.94,-148.56714),(-60.71,-142.34),(-54.48,-136.1),(-50,-130),(-49,-125),(-54,-115)],'field wagons and inset wheel guards','setts',True)
+    way('WaterGate',6,[(-32,-94),(-12,-94)],'quay bell and gate booths','basalt',True)
+    way('GrainBend',5.5,[(-64,-114),(-45,-110),(-35,-105),(-30,-96)],'wage desk and laden carts')
+    way('GableRow',6.4,[(-137,-97),(-120,-102),(-109,-108),(-102,-113),(-94,-114),(-88,-112),(-77,-108),(-67,-109)],'covered bend and public rill','fired tile')
+    way('TollArch',5,[(-115,-86),(-106,-91),(-100,-101),(-101,-111)],'occupied arch, toll scales')
+    way('BarrackWalk',4,[(-155,-62),(-152,-78),(-151,-89),(-138,-98)],'guards and milestones')
+    way('ForgePass',4,[(-152,-84),(-134,-82),(-129,-84),(-135,-97)],'smith delivery arch')
+    way('NineWay',3.6,[(-127,-82),(-105,-82),(-91,-75),(-79,-65)],'devotional shelf')
+    way('Petitioners',4.2,[(-101,-110),(-93,-99),(-87,-87),(-83,-72),(-78,-55)],'shade and scrivener desk','brick')
+    way('WestRim',3.6,[(-143,-69),(-131,-60),(-111,-57),(-92,-57),(-79,-65)],'inlet sentries')
+    way('RopeLane',3.4,[(-113,-57),(-110,-69),(-108,-83)],'tackle workshop')
+    way('StepsWest',3.4,[(-89,-90),(-77,-89),(-65,-89)],'judges stair landing')
+    way('CourtWest',3.4,[(-83,-72),(-77,-70),(-65,-70)],'visitor landing')
+    way('Votive',4.2,[(-49,-110),(-45,-95),(-44,-81),(-47,-69),(-45,-57),(-35,-55)],'incense dishes and oil pans')
+    way('StepsEast',3.4,[(-57,-89),(-48,-89),(-37,-83),(-30,-77)],'tea and stair rest')
+    way('CourtEast',3.4,[(-57,-70),(-46,-70)],'Riana landing')
+    way('TempleWalk',4,[(-29,-92),(-31,-75),(-33,-55),(-33,-41),(-42,-37),(-51,-39),(-54,-54)],'procession and font')
+    way('BlueArcade',3.6,[(-45,-69),(-29,-69),(-22,-63),(-21,-45),(-28,-39),(-36,-42)],'lantern galleries')
+    way('RecordLane',3.4,[(-53,-45),(-40,-48),(-34,-54)],'archive hoist')
+    way('SaltCourt',4.4,[(-123,-101),(-121,-112),(-112,-117),(-103,-119),(-89,-124),(-70,-132),(-52,-132)],'salt exchange and porter bench')
+    way('RushWalk',3.8,[(-100,-118),(-93,-130),(-83,-141),(-73,-143),(-63,-139),(-57,-137)],'reed mats and tally')
+    way('MillAlley',3.6,[(-73,-119),(-77,-133),(-79,-142)],'broken millstone')
+    way('DockLane',4,[(-22,-100),(-25,-110),(-33,-118),(-48,-126),(-52,-127)],'stilt lane and net hooks','timber')
+    way('DryingLane',3.6,[(-40,-107),(-35,-118)],'tray shed')
+    lay('Arrival','Boatman and wagons','timber','ferry bench and fare mark',box(37,-98,60,-90))
+    way('ShipQuay',5.6,[(56,-95),(56,-41),(52,-36),(44,-36)],'ship rails and tied lines','timber')
+    way('HideYard',4.4,[(55,-72),(43,-72),(43,-94)],'tanning rack and drip grating','timber')
+    way('WestPost',3.6,[(-131,-62),(-131,-42)],'inlet stair')
+    way('UpperPass',3.8,[(-91,-56),(-89,-37)],'terrace ascent')
+    way('PalaceReturn',3.6,[(-71,-56),(-71,-31)],'retaining stair')
+    way('CrownLane',4,[(-40,-40),(-39,-16)],'observatory walk')
+    way('EastWalk',4,[(-23,-60),(-11,-59)],'shrine overlook')
+    way('LowerRim',4,[(-27,-93),(-11,-81)],'dock inspection')
+    way('PuntLane',4,[(56,-54),(33,-54)],'boatmen lift')
+    way('YardCut',3.6,[(51,-70),(33,-70)],'wash stones')
+    way('SaltSteps',3.6,[(-151,-79),(-173,-83)],'watch steps')
+    way('WagonRest',3.8,[(-138,-96),(-146,-116)],'harness rings')
+    way('OldMill',3.5,[(-120,-111),(-120,-140)],'mill leat')
+    way('LowerPass',3.8,[(-92,-129),(-102,-148)],'lower gate steps')
+    way('ReedEnd',3.8,[(-81,-141),(-85,-163)],'field arch')
+    way('DockSteps',3.6,[(-36,-116),(-25,-129)],'net mending')
+    way('Dyers',4,[(-48,-110),(-34,-107)],'dye trough')
+    # Extend the ship edge to the bank, keeping the counting house on the inland side.
+    u,p,f,g=spaces['ShipQuay']
+    spaces['ShipQuay']=(u,p,f,g.union(ISLAND.intersection(box(56,-90,60,-41))))
+    u,p,f,g=spaces['GrainBend']
+    spaces['GrainBend']=(u,p,f+' and dye trough',g.union(spaces.pop('Dyers')[-1]))
+    public=unary_union([a[-1] for a in spaces.values()])
+    parts=sorted(sh.get_parts(core-public),key=lambda p:-p.area)
+    # The narrow outer mooring strip belongs to the quay.
+    for part in parts[:]:
+        if part.area<1:
+            raise ValueError(part)
+    spaces['Bridge']=('Quay crossing','timber','guide lamps and refuge',BRIDGE)
+    # Each block has an authored interior pin. Geometry order may change.
+    assert len(parts)==len(ANCHORS)
+    def at(xy):
+        found,=[p for p in parts if p.contains(Point(xy))]
+        return found
+    parts=[at(xy) for xy in ANCHORS]
+    assert len(set(parts))==len(ANCHORS)
+    return spaces,CITY.difference(inner).difference(public),parts
+
+# Envelopes may include the connected returns and annexes of the named household.
+# Index only selects a geometry. The asserted anchor protects against block reorder.
+LOTS=[
+('SaintRoris','velothi',10,9),('OldKeep','imperial',5,10),('Nine','imperial',6,8),
+('Ulvarys','tile',2.4,7),('StoneMarket','civic',2.4,7),('TwoLanterns','tile',2.4,7),
+('TollClerk','imperial',3,6),('ThornPalace','civic',19.2,10),('ResinShop','velothi',5,6),
+('Canal04','dres',7,8),('Canal11','civic',10.8,7),('Canal01','timber',3,5),('Canal02','dres',4,7),
+('Canal25','dres',7,8),('Canal03','dres',3,7),('HideStore','timber',2.4,5),
+('Canal08','dres',2.4,6),('Canal05','timber',2.4,5),('Canal24','timber',2.4,6),
+('MerchantHall','tile',2.4,7),('Canal12','civic',15,8),('Canal13','dres',10.8,8),
+('DockTavern','timber',2.4,7),('GuildGranary','dres',2.4,8),('Canal06','timber',4,5),
+('Canal07','imperial',4,7),('Canal14','reed',2.4,4),('Vicecanons','civic',19.2,7),
+('Canal19','dres',6.6,7),('Canal09','tile',2.4,6),('Cardruhn','dres',2.4,7),
+('WestForge','imperial',3,5),('Canal15','reed',2.4,4),('Canal16','reed',2.4,5),
+('Canal17','reed',2.4,4),('Canal18','reed',2.4,4),('Canal23','timber',2.4,6),
+('Votives','velothi',9,7),('ConclaveOne','velothi',13,8),('Canal20','timber',2.4,5),
+('Riana','dres',19.2,8),('Canal21','velothi',10,7),('Canal10','tile',2.4,6),
+('Canal22','dres',16,7),('GatePier','civic',2.4,5)]
+CUTS={0:('y',[-37]),1:('x',[-126]),2:('x',[-99]),4:('x',[-83]),5:('x',[-107]),
+      6:('x',[-116]),8:('y',[-74]),9:('x',[-98]),10:('y',[-80]),11:('y',[-97]),
+      12:('x',[-146]),13:('x',[-117,-106]),14:('y',[-111]),15:('x',[45]),
+      16:('x',[-64]),17:('x',[-90]),18:('x',[48]),21:('y',[-80])}
+EXTRA={(4,0):'Canal26',(21,0):'TearFactors',(10,0):'Canal27',(15,1):'Canal28'}
+
+def review():
+    spaces,wall,parts=ground()
+    plots={}
+    for i,(p,(key,style,z,h)) in enumerate(zip(parts,LOTS,strict=True)):
+        axis,cuts=CUTS.get(i,('x',[]))
+        main=len(cuts) if i in (4,21,10) else 0
+        for j,(lo,hi) in enumerate(zip([-300]+cuts,cuts+[300])):
+            slab=box(lo,-300,hi,300) if axis=='x' else box(-300,lo,300,hi)
+            q=p.intersection(slab)
+            k=key if j==main else EXTRA.get((i,j),key+'Return'+str(j))
+            assert q.geom_type=='Polygon' and q.is_valid and q.area>=(10 if k=='GatePier' else 39), k
+            plots[k]=dict(style=style,block=i+1,role=key if 'Return' in k else k,z=z,height=h if j==main else max(4,h-1),footprint=mapping(q))
+    public=unary_union([v[-1] for v in spaces.values()])
+    public_walk=public.buffer(-1.2)
+    assert public_walk.geom_type=='Polygon' and all(public_walk.intersects(s[-1]) for s in spaces.values())
+    assert COAST.covers(CITY.union(ISLAND)) and all(public.covers(Point(xy)) for xy in GATES.values())
+    assert COAST.covers(Point(HIST).buffer(7))
+    required=set(json.loads((ROOT/'blueprint.json').read_text())['plots'])
+    assert required <= plots.keys()
+    for key,row in plots.items():
+        q=shape(row['footprint'])
+        row['frontage']=round(q.boundary.intersection(public.boundary).length,2)
+        assert row['frontage']>=5,key
+        row['joins']=[k for k,r in plots.items() if key!=k and r['block']==row['block']
+                      and q.boundary.intersection(shape(r['footprint']).boundary).length>1]
+    total=unary_union([CITY,ISLAND,BRIDGE])
+    all_parts=[wall,*[v[-1] for v in spaces.values()],*[shape(s['footprint']) for s in plots.values()]]
+    union=unary_union(all_parts)
+    assert total.symmetric_difference(union).area<1e-5 and abs(sum(a.area for a in all_parts)-union.area)<1e-5
+    assert spaces['Market'][-1].covers(box(-57,-104,-53,-102))
+    areas=dict(assessed=total.area,city=CITY.area,plots=sum(p.area for p in parts),wall=wall.area,public=public.area)
+    return dict(frame='Local metres EN. Heights are proposed datums above water.',
+        area_m2={k:round(v,5) for k,v in areas.items()}, Hist=HIST,
+        CardruhnStall=dict(host='Market',reserve=mapping(box(-57,-104,-53,-102))),
+        plots=plots,spaces={k:dict(use=u,paving=p,focus=f,z={'Hearing':19.2,'CourtWest':15,'CourtEast':15,'StepsEast':6.6,'StepsWest':6.6,'ShrineCourt':9,'RecordLane':16}.get(k,2.4),footprint=mapping(g)) for k,(u,p,f,g) in spaces.items()},gates=GATES,wall=mapping(wall),
+        outer_reserves={k:mapping(g) for k,g in [('QuestBerth',box(60,-48,73,-44)),('PublicBerth',box(60,-97,73,-91))]},
+        ClaimsStair=dict(start=[-61,-100,2.4],end=[-61,-60,19.2],width=8,risers_per_flight=24,flight_start_north=[-98.5,-89.1,-79.7,-70.3],rise=.175,going=.325))
+
+if __name__=='__main__':
+    (ROOT/'district.json').write_text(json.dumps(review(),indent=1)+'\n')

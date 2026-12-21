@@ -1,7 +1,12 @@
 """Draw the source network in measured Thorn coordinates."""
+import sys
+from pathlib import Path
+
 from PIL import Image, ImageDraw, ImageFont
 from shapely import box, get_parts
-from network import HERE, draw_up, measure, survey, GATE
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from blocks.district import CITY, GATES
+from fields.network import HERE, draw_up, measure, survey, GATE
 
 
 def plot():
@@ -31,11 +36,17 @@ def plot():
         pen.polygon([loc(*p) for p in polygon.exterior.coords],fill='#373d34')
     title(34,13,'THORN    /    The saltrice commons',30)
     title(36,56,f"Proposed irrigation and farm access     •     {len(d['plots'])} basins     •     {d['area']:,.0f} m² planted     •     north up",18)
-    gate=GATE[0]
-    line([(-108,-102),(-108,-112),(-89,-134),(gate-3,-134)],'#91887b',8)
-    line([(gate+3,-134),(-37,-134),(-13,-104)],'#91887b',8)
+    if tuple(GATES['Coldbrine']) != GATE:
+        raise ValueError('Mismatched Coldbrine gate')
+    visible = box(-248,-262,-8,-101)
+    for piece in get_parts(CITY.intersection(visible)):
+        pen.polygon([loc(*p) for p in piece.exterior.coords],fill='#534940')
+    for stretch in get_parts(CITY.boundary.intersection(visible)):
+        line(stretch.coords,'#91887b',6)
     note(-63,-115,'THORN',24)
-    note(-53,-128,'South gate',16)
+    gx,gy = GATE
+    note(gx,gy+15,'South gate',16)
+    line([(gx,gy+11),(gx,gy+2.4)],chalk,1.4)
     note(-123,-253,'To Coldbrine')
     note(-219,-129,'Intake')
     note(-192,-112,'Western lift  /  5.44 m',17)
@@ -49,6 +60,7 @@ def plot():
             dot(p['harvest'],6,'#ffd075')
     for p in d['paths']:
         line(p['xy'],'#cdbca1',p['width']*5)
+    dot(GATE,7,'#cdbca1')
     for e in d['water']:
         if e['kind']!='pond':
             line(e['xyz'],'#78cbd1',e['width']*5)
@@ -66,7 +78,7 @@ def plot():
                           (400,'Lift / header','#c97453'),(621,'Harvest','#ffd075'),(808,'Crossing','#111111')]:
         pen.rectangle((x*scale,925*scale,(x+18)*scale,943*scale),fill=colour)
         title(x+28,923,name)
-    title(1170,935,'DRAFT  01',16,'#cabfb0','rm')
+    title(1170,935,'DRAFT  02',16,'#cabfb0','rm')
     image.resize((1200,976),Image.Resampling.LANCZOS).save(HERE/'network.png')
 
 

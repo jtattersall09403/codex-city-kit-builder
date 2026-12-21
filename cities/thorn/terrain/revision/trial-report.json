@@ -36,6 +36,7 @@
   "stair": {
     "x": -61,
     "width_m": 8,
+    "reserveWidth_m": 9.6,
     "yStart": -100,
     "yEnd": -60,
     "firstRisers": [
@@ -46,6 +47,16 @@
     ],
     "relief_m": 16.8,
     "maxSubstructure_m": 1.24
+  },
+  "fieldHist": {
+    "xy": [
+      -181,
+      -92
+    ],
+    "radius_m": 7.0,
+    "coastClear_m": 5.04,
+    "centre_m": 2.15,
+    "minSupportingVertex_m": 1.143
   },
   "paths": {
     "toll": {
@@ -87,6 +98,10 @@
           -53
         ],
         [
+          -162,
+          -59.758620689655174
+        ],
+        [
           -147,
           -67
         ],
@@ -97,8 +112,74 @@
       ],
       "width_m": 3,
       "length_m": 231.7,
-      "maxAxisGrade": 0.188,
-      "coastClear_m": 12.31
+      "maxAxisGrade": 0.1875,
+      "maxEdgeGrade": 0.1875,
+      "startEndZ_m": [
+        1.829,
+        2.4
+      ],
+      "coastClear_m": 12.31,
+      "legs": {
+        "fortToWest": {
+          "axis": [
+            [
+              -225,
+              -35
+            ],
+            [
+              -220,
+              -35
+            ],
+            [
+              -209,
+              -46
+            ],
+            [
+              -176,
+              -53
+            ],
+            [
+              -162,
+              -59.758620689655174
+            ]
+          ],
+          "width_m": 3,
+          "length_m": 69.84,
+          "maxAxisGrade": 0.1223,
+          "maxEdgeGrade": 0.1223,
+          "startEndZ_m": [
+            10.286,
+            4.018
+          ],
+          "coastClear_m": 12.31
+        },
+        "westToInner": {
+          "axis": [
+            [
+              -162,
+              -59.758620689655174
+            ],
+            [
+              -147,
+              -67
+            ],
+            [
+              -108,
+              -90
+            ]
+          ],
+          "width_m": 5.8,
+          "length_m": 61.93,
+          "maxAxisGrade": 0.1126,
+          "maxEdgeGrade": 0.1126,
+          "startEndZ_m": [
+            4.018,
+            2.4
+          ],
+          "coastClear_m": 15.64,
+          "gateCrossfall_m": 0.219
+        }
+      }
     },
     "postern": {
       "axis": [
@@ -113,7 +194,12 @@
       ],
       "width_m": 2.4,
       "length_m": 26.0,
-      "maxAxisGrade": 0.438,
+      "maxAxisGrade": 0.4375,
+      "maxEdgeGrade": 0.4375,
+      "startEndZ_m": [
+        10.286,
+        2.4
+      ],
       "coastClear_m": 5.46
     }
   },

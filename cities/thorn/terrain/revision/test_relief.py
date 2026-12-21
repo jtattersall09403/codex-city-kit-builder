@@ -40,6 +40,37 @@ class Earthworks(unittest.TestCase):
             self.assertGreater(z.min(), 0)
             self.assertLess(np.abs(np.diff(z)).max()/.125, .20)
 
+    def test_new_gate_preserves_toll_route(self):
+        f = self.field
+        west = [-162, -59.758620689655174]
+        self.assertEqual(f.approach[0], [-225, -35])
+        self.assertEqual(f.approach[-1], west)
+        self.assertEqual(f.inner[0], west)
+        self.assertEqual(f.inner[-1], [-108, -90])
+        self.assertEqual(f.approach[:-1]+f.inner, f.road[f.road.index([-225,-35]):])
+        east = sh.LineString([[-225,-35],[-220,-35],[-209,-46],[-176,-53],[-147,-67],[-108,-90]])
+        self.assertLess(east.hausdorff_distance(sh.LineString(f.approach[:-1]+f.inner)), 1e-7)
+        self.assertAlmostEqual(sh.LineString(f.approach).length, 69.836632, places=5)
+        self.assertAlmostEqual(sh.LineString(f.inner).length, 61.933383, places=5)
+        for points in (f.approach, f.inner):
+            path = sh.LineString(points)
+            for offset in (-2.9, -1.5, 0., 1.5, 2.9):
+                side = path.offset_curve(offset) if offset else path
+                s = np.linspace(0, side.length, int(np.ceil(side.length/.05))+1)
+                z = f(*sh.get_coordinates(sh.line_interpolate_point(side, s)).T)
+                self.assertGreater(z.min(), 0)
+                self.assertLess(np.abs(np.diff(z)/np.diff(s)).max(), .20)
+        self.assertAlmostEqual(float(f(*west)), 4.018, places=3)
+
+    def test_field_hist(self):
+        f = self.field
+        centre = sh.Point(-181,-92)
+        self.assertEqual(f.report['fieldHist']['xy'], centre.coords[0])
+        self.assertGreater(centre.distance(f.land.boundary), 12)
+        x,y = np.meshgrid(np.arange(-188,-173.99,.25), np.arange(-99,-84.99,.25))
+        self.assertGreater(f(x,y).min(),0)
+        self.assertGreater(centre.distance(sh.LineString(f.road)),7+1.5)
+
     def test_masonry_covers_native_triangles(self):
         f = self.field
         # Either diagonal. Upper bound the LAND over each tread by the
@@ -47,7 +78,7 @@ class Earthworks(unittest.TestCase):
         for k in range(96):
             start = -98.5 + 9.4*(k//24) + .325*(k%24)
             end = start + (.325 if k%24 < 23 else 1.925)
-            x = (f.east > -65-GRID) & (f.east < -57+GRID)
+            x = (f.east > -65.8-GRID) & (f.east < -56.2+GRID)
             y = (f.north > start-GRID) & (f.north < end+GRID)
             self.assertLessEqual(f.z[np.ix_(y,x)].max()/70,2.4+.175*(k+1)+1e-6)
 

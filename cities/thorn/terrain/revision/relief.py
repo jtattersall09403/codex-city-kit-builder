@@ -17,6 +17,12 @@ else:
 HERE = Path(__file__).resolve().parent
 GRID = 128/70
 FORT = (-245, -35)
+WEST_GATE = (-162, -53 - 14*14/29)  # On the retained (-176,-53) to (-147,-67) axis
+INNER_TOLL = (-108, -90)
+HIST = (-181, -92)
+ROOT_ZONE = 7.
+FORT_STREET = 5.8
+STAIR_RESERVE = 9.6
 LOW, HIGH, HILL = 2.4, 19.2, 720/70
 PALACE = sh.box(-77, -60, -45, -42)
 MARKET = sh.box(-70, -110, -51, -100)
@@ -78,11 +84,14 @@ class Relief:
         fit(under, side*bank*_smooth(margin/6))
         fit(LOW, _smooth((5-_box_distance(x, y, MARKET))/3)*_smooth((y+115)/3))
 
-        # Old road 346 now enters the west gate from vertex 36. Both gates
-        # share the courtyard datum. Descend through the neck to the west city gate.
+        # From road 346 vertex 36 through the fort, then through the new
+        # curtain. The existing grade continues inside to the old toll gate.
         self.road = [site['road346'][36], [-306, -48], [-284, -39], [-272, -35],
                      [-265, -35], [-225, -35], [-220, -35], [-209, -46],
-                     [-176, -53], [-147, -67], [-108, -90]]
+                     [-176, -53], list(WEST_GATE), [-147, -67], list(INNER_TOLL)]
+        gate = self.road.index(list(WEST_GATE))
+        self.approach = self.road[self.road.index([-225, -35]):gate+1]
+        self.inner = self.road[gate:]
         self.postern = [[-225, -22], [-199, -22]]
         xx, yy = np.array(self.road).T
         centre = np.interp(x, xx, yy)
@@ -114,6 +123,19 @@ class Relief:
             raise ValueError('Beyond terrain window')
         return map_coordinates(grid, [v.ravel(), u.ravel()], order=1, mode='nearest').reshape(x.shape)/70
 
+    def hist_zone(self):
+        """Reserve the original seven-metre root space at the proposed new position."""
+        zone = sh.Point(HIST).buffer(ROOT_ZONE, quad_segs=64)
+        x, y = np.meshgrid(self.east, self.north)
+        # Include the interpolation corners of any native cell touching the disc.
+        mask = (x-HIST[0])**2 + (y-HIST[1])**2 <= (ROOT_ZONE+np.sqrt(2)*GRID)**2
+        if not self.land.covers(zone) or self.z[mask].min() <= 0:
+            raise ValueError('Wet support under the field Hist')
+        return dict(xy=HIST, radius_m=ROOT_ZONE,
+                    coastClear_m=round(zone.distance(self.land.boundary), 2),
+                    centre_m=round(float(self(*HIST)), 3),
+                    minSupportingVertex_m=round(float(self.z[mask].min()/70), 3))
+
     def measure(self):
         measured = {}
         for label, b, z in [('fort', FORT_PAD, HILL), ('palace', PALACE, HIGH), ('market', MARKET, LOW)]:
@@ -131,28 +153,41 @@ class Relief:
                 (self.z > 0) != (self.raw > 0)).any() or (
                 self.change[[0,-1],:].any() or self.change[:,[0,-1]].any()):
             raise ValueError('Unsafe patch boundary or height delta')
-        x, y = np.meshgrid(np.arange(-65,-56.99,.25), np.linspace(-100,-60,4001))
+        x, y = np.meshgrid(np.linspace(-61-STAIR_RESERVE/2,-61+STAIR_RESERVE/2,97), np.linspace(-100,-60,4001))
         gap = stairs(y)-self(x,y)
         if gap.min() < -1e-6:
             raise ValueError('Exposed LAND above stair')
         ways = {}
-        for name, points, width in [('toll',self.road,3), ('postern',self.postern,2.4)]:
+        for name, points, width in [('toll',self.road,3), ('postern',self.postern,2.4),
+                                    ('fortToWest',self.approach,3), ('westToInner',self.inner,FORT_STREET)]:
             path = sh.LineString(points)
-            s = np.linspace(0,path.length,int(path.length*10)+1)
-            x,y = np.array([path.interpolate(d).coords[0] for d in s]).T
-            profile = self(x,y)
-            grade = np.abs(np.diff(profile)/np.diff(s))
-            if name == 'toll' and grade.max() > .20:
-                raise ValueError('Refit road 346 approach before proposing LAND')
-            if not self.land.covers(path.buffer(width/2)) or profile.min() <= 0:
+            if not self.land.covers(path.buffer(width/2)):
                 raise ValueError('Approach reached water')
+            grades = []
+            for offset in (0., -width/2, width/2):
+                line = path.offset_curve(offset) if offset else path
+                s = np.linspace(0, line.length, int(np.ceil(line.length*10))+1)
+                samples = np.array([line.interpolate(d).coords[0] for d in s])
+                profile = self(*samples.T)
+                if profile.min() <= 0:
+                    raise ValueError('Approach reached water')
+                grades.append(float(np.max(np.abs(np.diff(profile)/np.diff(s)))))
+            if name != 'postern' and max(grades) >= .20:
+                raise ValueError(f'Refit {name} before proposing LAND')
             ways[name] = dict(axis=points, width_m=width, length_m=round(path.length,2),
-                maxAxisGrade=round(float(grade.max()),3),
+                maxAxisGrade=round(grades[0],4), maxEdgeGrade=round(max(grades[1:]),4),
+                startEndZ_m=[round(float(self(*pt)),3) for pt in (points[0],points[-1])],
                 coastClear_m=round(path.distance(self.land.boundary)-width/2,2))
+        # The town has paved shoulders outside the continuous 3 m cartway.
+        axis = np.subtract(self.inner[1], self.inner[0])
+        normal = np.array([-axis[1], axis[0]]) / np.linalg.norm(axis)
+        ends = np.array(WEST_GATE) + np.array([[-1],[1]])*normal*FORT_STREET/2
+        ways['westToInner']['gateCrossfall_m'] = round(float(np.ptp(self(*ends.T))), 3)
+        ways['toll']['legs'] = {name:ways.pop(name) for name in ('fortToWest','westToInner')}
         return dict(pinned=self.info['pinned'], source=self.info['sha256'], pads=measured,
-            stair=dict(x=-61, width_m=8, yStart=-100, yEnd=-60, firstRisers=FLIGHTS,
+            stair=dict(x=-61, width_m=8, reserveWidth_m=STAIR_RESERVE, yStart=-100, yEnd=-60, firstRisers=FLIGHTS,
                        relief_m=16.8, maxSubstructure_m=round(float(gap.max()),3)),
-            paths=ways, changed=int(self.change.sum()), changedWet=int((self.change & (self.raw<=0)).sum()),
+            fieldHist=self.hist_zone(), paths=ways, changed=int(self.change.sum()), changedWet=int((self.change & (self.raw<=0)).sum()),
             cut_m3=round(float(-delta[delta<0].sum()*GRID**2),2),
             fill_m3=round(float(delta[delta>0].sum()*GRID**2),2),
             maxAdjacent_units=float(step), maxEditedAdjacent_units=float(edited))

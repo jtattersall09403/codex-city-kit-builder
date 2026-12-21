@@ -1,12 +1,18 @@
 # Thorn from the saltrice fields to the grain quay
 
-**Approved direction · 21 December 2026.** [The earlier inlet view](concepts/inlet.png) controls the city plan, massing, street grain, roof density and precinct hierarchy. Take only the detached hill fort and its approach from [the later overview](concepts/rain-inlet.png). Preserve the narrow, long market ascent framed by buildings in [the original market](concepts/market.png). Keep the subject visible in ordinary daylight.
+**Approved direction · 21 December 2026.** [The selected overview](concepts/overview.png) controls composition, massing, street grain, roof density and precinct hierarchy. [Merchants](concepts/merchants.png) controls the cistern bend. The later inlet image helps locate the dry southern road. Take only the detached hill fort and its approach from [the later overview](concepts/rain-inlet.png). Preserve the narrow, long market ascent framed by buildings in [the original market](concepts/market.png). Keep the subject visible in ordinary daylight.
 
 ![Market materials in morning sun](concepts/day-market.png)
 
 [Daylight study prompt](concepts/day-market.txt) · Use muted mineral lime, faded wine and ink, tarnished metal with bright handles, flaking edges and repairs. Run stains down from actual ledges. Let rising damp, mud splash and salts break unevenly around local grade. Pack silt into low parts of streets, reveal the worn stone crown through tracks, trap petals and broken reed at the edges and leave drains and walking lines functional. Concentrate clutter around use. Keep carved ornament, precious inlay and planted terraces legible. Check each material in ordinary light with the same camera and exposure as the clean sample. Storm skies and rain remain optional weather. Authorised flag colours and symbols follow the game records.
 
 The owner approved relief changes. The [earthworks](terrain/revision/) and [block plan](blocks/) take precedence over depicted distances and locations. Move Thornmoth further west onto its own hill. Connect all [saltrice fields](fields/). Follow the [ownership and sign decisions](authority/), especially the separate Ulvarys counting-house on the island quay, and the [furnishing handoff](USABLE.md). All images are generated design targets.
+
+## Primary composition
+
+![Selected overview](concepts/overview.png)
+
+Carry the eye from the low working waterfront through the pylon to the flowering stele. Keep the ascent offset behind it, between terraced ranges. The old tiled keep sits left, the Velothi precinct with one gold dome, small blue crowns and a pool to the right. Build the palace as a series of occupied terraces behind the stair. The water in the foreground crosses the surveyed southern road. Turn the stilt row onto the eastern flank at the bridge and retain the southern gate to the fields. Check this in the [larger plan](blocks/).
 
 ## Western hilltop and approach only
 
@@ -18,7 +24,7 @@ The owner approved relief changes. The [earthworks](terrain/revision/) and [bloc
 
 [Counting-house prompt](concepts/ulvarys.txt) · Inputs were the wet market and the merchant row. The household and the separate quest containers are recorded in [the integration pilot](ITEMS.md).
 
-## Overall composition
+## Secondary reference for the inlet and southern access
 
 ![From the south over saltrice fields, with the fort on the left and the island quay on the right](concepts/inlet.png)
 
@@ -32,11 +38,9 @@ This view restores the inlet behind the town. It still compresses the bridge, si
 
 [Harbour prompt](concepts/harbour.txt) · The initial view used the owner's five visual references. Large tapered pylons and receding plastered terraces set the skyline. The ribbed blue caps and single gold dome mark a separate Velothi ensemble. Layer local carved stone into the lower harbour, stairs and foundations. Keep older Ayleid fabric legible at an exposed water cut. The long elevated arcade in this image has no agreed route.
 
-![First aerial with the market, inner keep and temple precinct](concepts/overview.png)
+## Merchant street and shared water supply
 
-[First aerial prompt](concepts/overview.txt) · Derived from the harbour. Retain the intimate street grain and roofs wrapping the inside of the curtain. The water across the south conflicts with the survey. Follow the southern approach in the opening view.
-
-## A street with a shared water supply
+Keep the view from a shaded masonry arch looking along the curved rill. Frame the crossed, amber-glazed gable on the left, the carved cistern and low seats on the right. Leave a sightline under occupied rooms to the palace terraces. Show faded ochre and ink cloth, humidity damage, tarnished spouts and mud settling at the edges. Keep the dressed paving more exposed here than in the wheel ruts of the grain market. Use only authorised marks.
 
 ![Merchant houses around a carved public cistern](concepts/merchants.png)
 

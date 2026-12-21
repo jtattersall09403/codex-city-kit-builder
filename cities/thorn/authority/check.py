@@ -2,7 +2,6 @@
 from pathlib import Path
 from collections import Counter
 from argparse import ArgumentParser
-import ast
 import json
 
 HERE = Path(__file__).resolve().parent
@@ -13,14 +12,15 @@ MARKS = {'MothCaptain': ('archwardens', 'The Archwardens'),
 
 
 def draft_ids():
-    # Read the authored parcel keys without triggering a build or importing geometry.
-    tree = ast.parse((HERE.parent / 'blocks/blueprint.py').read_text())
-    runs, = [ast.literal_eval(n.value) for n in tree.body
-             if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'RUNS'
-                                                for t in n.targets)]
-    for *_, ids in runs:
-        for key in ids:
-            yield CITY, key
+    plots=json.loads((HERE.parent/'blocks/district.json').read_text())['plots']
+    for key, row in plots.items():
+        if key == 'GatePier':
+            continue  # integral wall fitting
+        if key != row['role']:
+            assert key.startswith(row['role']+'Return') and row['role'] in plots
+            assert row['role'] in row['joins'] or any(plots[j]['role']==row['role'] for j in row['joins'])
+            continue
+        yield CITY,key
     for key in ('MothArms', 'MothCaptain', 'MothBarracks', 'MothBond'):
         yield FORT, key
 
