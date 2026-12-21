@@ -1,0 +1,557 @@
+{
+ "script": "b255aa22d291c6b0156b7b139ef092dcfcac60f4352701490076ba8e959796e1",
+ "atlas": [
+  "fa92dddddac9bff8e28e55c41d05c51ddb5b7e6f3eda382cec50359abf683977",
+  "e9b843af3fe70f423b8658edf584a1c39934c8e5a46796c03c6e14ddb2b29c98",
+  "f972b91c1cd5b34d49e56416c4f434c74e250a02c8dc630e6af1f7d913e1477b"
+ ],
+ "pieces": {
+  "MothPell": {
+   "hulls": [
+    [
+     0.0,
+     0.0,
+     0.92,
+     1.49,
+     0.833,
+     1.89,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "sockets": [
+    [
+     "drill",
+     0.0,
+     -1.7,
+     0.0,
+     0.0
+    ]
+   ],
+   "near": {
+    "visibleMM2": {
+     "iron": 79726,
+     "bronze": 53843
+    },
+    "collisionMiss": 0,
+    "aheadOfCollisionMM": {
+     "min": -144.735,
+     "max": -16.723,
+     "absP50P95P99": [
+      86.149,
+      105.839,
+      135.873
+     ]
+    },
+    "bossProudMM": {
+     "min": 208.472,
+     "max": 208.607,
+     "absP50P95P99": [
+      208.542,
+      208.577,
+      208.596
+     ]
+    },
+    "iron": {
+     "missing": 0,
+     "radialErrorMM": {
+      "min": -1.5,
+      "max": 1.0,
+      "absP50P95P99": [
+       0.5,
+       1.0,
+       1.5
+      ]
+     }
+    },
+    "bronze": {
+     "missing": 0,
+     "radialErrorMM": {
+      "min": -1.0,
+      "max": 0.5,
+      "absP50P95P99": [
+       0.5,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "culling": {
+     "straight": {
+      "rays": 110592,
+      "hits": 46962,
+      "reverse": 0,
+      "lost": 0,
+      "deeper1mm": 0,
+      "samples": [],
+      "affected": {}
+     },
+     "side": {
+      "rays": 110592,
+      "hits": 41036,
+      "reverse": 0,
+      "lost": 0,
+      "deeper1mm": 0,
+      "samples": [],
+      "affected": {}
+     },
+     "below": {
+      "rays": 110592,
+      "hits": 66538,
+      "reverse": 0,
+      "lost": 0,
+      "deeper1mm": 0,
+      "samples": [],
+      "affected": {}
+     },
+     "above": {
+      "rays": 110592,
+      "hits": 59521,
+      "reverse": 0,
+      "lost": 0,
+      "deeper1mm": 0,
+      "samples": [],
+      "affected": {}
+     }
+    }
+   },
+   "far": {
+    "visibleMM2": {
+     "iron": 72417,
+     "bronze": 41147
+    },
+    "collisionMiss": 0,
+    "aheadOfCollisionMM": {
+     "min": -144.65,
+     "max": -16.844,
+     "absP50P95P99": [
+      86.148,
+      109.765,
+      136.939
+     ]
+    },
+    "bossProudMM": {
+     "min": 208.351,
+     "max": 208.478,
+     "absP50P95P99": [
+      208.415,
+      208.467,
+      208.475
+     ]
+    },
+    "iron": {
+     "missing": 0,
+     "radialErrorMM": {
+      "min": -27.5,
+      "max": 0.0,
+      "absP50P95P99": [
+       20.5,
+       26.5,
+       27.0
+      ]
+     }
+    },
+    "bronze": {
+     "missing": 0,
+     "radialErrorMM": {
+      "min": -26.5,
+      "max": 0.0,
+      "absP50P95P99": [
+       20.25,
+       26.0,
+       26.0
+      ]
+     }
+    },
+    "culling": {
+     "straight": {
+      "rays": 110592,
+      "hits": 44898,
+      "reverse": 0,
+      "lost": 0,
+      "deeper1mm": 0,
+      "samples": [],
+      "affected": {}
+     },
+     "side": {
+      "rays": 110592,
+      "hits": 39323,
+      "reverse": 0,
+      "lost": 0,
+      "deeper1mm": 0,
+      "samples": [],
+      "affected": {}
+     },
+     "below": {
+      "rays": 110592,
+      "hits": 64226,
+      "reverse": 0,
+      "lost": 0,
+      "deeper1mm": 0,
+      "samples": [],
+      "affected": {}
+     },
+     "above": {
+      "rays": 110592,
+      "hits": 58181,
+      "reverse": 0,
+      "lost": 0,
+      "deeper1mm": 0,
+      "samples": [],
+      "affected": {}
+     }
+    }
+   },
+   "change": {
+    "commonMetalMM2": 84462,
+    "farMinusNearMM": {
+     "min": -22.993,
+     "max": 58.18,
+     "absP50P95P99": [
+      2.751,
+      37.478,
+      51.873
+     ]
+    },
+    "materials": {
+     "iron": {
+      "lost": 36407,
+      "gained": 29098,
+      "iou": 0.398065,
+      "radialDifferenceMM": {
+       "min": -27.5,
+       "max": 0.5,
+       "absP50P95P99": [
+        20.0,
+        26.5,
+        27.0
+       ]
+      }
+     },
+     "bronze": {
+      "lost": 12700,
+      "gained": 4,
+      "iou": 0.764072,
+      "radialDifferenceMM": {
+       "min": -26.0,
+       "max": 0.5,
+       "absP50P95P99": [
+        20.0,
+        25.5,
+        26.0
+       ]
+      }
+     }
+    }
+   }
+  },
+  "TmMothArmsJamb": {
+   "hulls": [
+    [
+     -1.262,
+     -0.029,
+     1.838,
+     0.676,
+     0.148,
+     2.853,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.262,
+     -0.029,
+     1.838,
+     0.676,
+     0.148,
+     2.853,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.236,
+     -0.139,
+     1.65,
+     0.432,
+     0.151,
+     0.998,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     1.236,
+     -0.268,
+     1.65,
+     0.415,
+     0.159,
+     0.491,
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "sockets": [],
+   "near": {
+    "visibleMM2": {
+     "iron": 208372,
+     "bronze": 35801
+    },
+    "collisionMiss": 0,
+    "aheadOfCollisionMM": {
+     "min": -134.865,
+     "max": 154.182,
+     "absP50P95P99": [
+      70.264,
+      111.739,
+      146.112
+     ]
+    },
+    "bossProudMM": {
+     "min": 135.868,
+     "max": 136.049,
+     "absP50P95P99": [
+      135.983,
+      136.034,
+      136.044
+     ]
+    },
+    "pinsMM2": [
+     1235,
+     1252,
+     1243,
+     1237
+    ],
+    "iron": {
+     "missing": 0,
+     "radialErrorMM": {
+      "min": -1.0,
+      "max": 0.5,
+      "absP50P95P99": [
+       0.5,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "bronze": {
+     "missing": 0,
+     "radialErrorMM": {
+      "min": -1.0,
+      "max": 0.5,
+      "absP50P95P99": [
+       0.5,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "culling": {
+     "straight": {
+      "rays": 110592,
+      "hits": 45606,
+      "reverse": 0,
+      "lost": 0,
+      "deeper1mm": 0,
+      "samples": [],
+      "affected": {}
+     },
+     "side": {
+      "rays": 110592,
+      "hits": 58089,
+      "reverse": 0,
+      "lost": 0,
+      "deeper1mm": 0,
+      "samples": [],
+      "affected": {}
+     },
+     "below": {
+      "rays": 110592,
+      "hits": 50043,
+      "reverse": 0,
+      "lost": 0,
+      "deeper1mm": 0,
+      "samples": [],
+      "affected": {}
+     },
+     "above": {
+      "rays": 110592,
+      "hits": 56228,
+      "reverse": 0,
+      "lost": 0,
+      "deeper1mm": 0,
+      "samples": [],
+      "affected": {}
+     }
+    }
+   },
+   "far": {
+    "visibleMM2": {
+     "iron": 195463,
+     "bronze": 25591
+    },
+    "collisionMiss": 0,
+    "aheadOfCollisionMM": {
+     "min": -133.441,
+     "max": 153.597,
+     "absP50P95P99": [
+      70.406,
+      99.078,
+      146.096
+     ]
+    },
+    "bossProudMM": {
+     "min": 135.751,
+     "max": 135.919,
+     "absP50P95P99": [
+      135.836,
+      135.904,
+      135.915
+     ]
+    },
+    "pinsMM2": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "iron": {
+     "missing": 0,
+     "radialErrorMM": {
+      "min": -24.5,
+      "max": 0.5,
+      "absP50P95P99": [
+       18.5,
+       24.0,
+       24.5
+      ]
+     }
+    },
+    "bronze": {
+     "missing": 0,
+     "radialErrorMM": {
+      "min": -14.0,
+      "max": 0.5,
+      "absP50P95P99": [
+       10.5,
+       13.5,
+       14.0
+      ]
+     }
+    },
+    "culling": {
+     "straight": {
+      "rays": 110592,
+      "hits": 45879,
+      "reverse": 0,
+      "lost": 0,
+      "deeper1mm": 0,
+      "samples": [],
+      "affected": {}
+     },
+     "side": {
+      "rays": 110592,
+      "hits": 59020,
+      "reverse": 0,
+      "lost": 0,
+      "deeper1mm": 0,
+      "samples": [],
+      "affected": {}
+     },
+     "below": {
+      "rays": 110592,
+      "hits": 50510,
+      "reverse": 0,
+      "lost": 0,
+      "deeper1mm": 0,
+      "samples": [],
+      "affected": {}
+     },
+     "above": {
+      "rays": 110592,
+      "hits": 56550,
+      "reverse": 0,
+      "lost": 0,
+      "deeper1mm": 0,
+      "samples": [],
+      "affected": {}
+     }
+    }
+   },
+   "change": {
+    "commonMetalMM2": 220752,
+    "farMinusNearMM": {
+     "min": -45.583,
+     "max": 74.132,
+     "absP50P95P99": [
+      0.318,
+      15.96,
+      32.244
+     ]
+    },
+    "materials": {
+     "iron": {
+      "lost": 23422,
+      "gained": 10513,
+      "iou": 0.844964,
+      "radialDifferenceMM": {
+       "min": -24.5,
+       "max": 0.5,
+       "absP50P95P99": [
+        18.0,
+        23.5,
+        24.0
+       ]
+      }
+     },
+     "bronze": {
+      "lost": 10211,
+      "gained": 1,
+      "iou": 0.714765,
+      "radialDifferenceMM": {
+       "min": -14.0,
+       "max": 0.5,
+       "absP50P95P99": [
+        10.5,
+        13.5,
+        13.5
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

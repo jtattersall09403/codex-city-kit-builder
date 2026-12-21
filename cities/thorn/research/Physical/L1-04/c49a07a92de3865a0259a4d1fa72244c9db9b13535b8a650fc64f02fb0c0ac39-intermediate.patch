@@ -1,0 +1,27 @@
+--- a/kits/thornmarsh/moth_yard.py
++++ b/kits/thornmarsh/moth_yard.py
+@@ -120,11 +120,7 @@
+     f.hit(0,0,1.129,.604,.604,.807)
+     f.hit(0,0,1.741,.382,.382,.48)
+     f.hit(0,0,1.382,1.484,.124,.124)
+-    # Cover the rolled edge, including the forged variation past the
+-    # nominal 345 mm radius. Keep the space behind the disc open.
+-    f.hit(.372,-.153,1.382,.122,.229,.113)
+-    for w,h in ((.696,.496),(.496,.696)):
+-        f.hit(.372,-.289,1.314,w,.088,h)
++    f.hit(.372,-.191,1.314,.69,.284,.69)
+     f.hit(.372,-.36,1.314,.274,.08,.274)
+     f.socket('drill',0,-1.7,0)
+ 
+--- a/kits/thornmarsh/moth_house.py
++++ b/kits/thornmarsh/moth_house.py
+@@ -71,8 +71,7 @@
+             from polish import stud
+             for s in (-1, 1):
+                 u = x + s * .159
+-                stud(f, 'bronze', (u, -.233, z), (u, -.265, z), .04,
+-                     rounds=16 if f.lod else 8, compact=True)
++                stud(f, 'bronze', (u, -.233, z), (u, -.265, z), .04, compact=True)
+             f.hit(x, -.234, z, .464, .064, .077)
+         elif not f.lod:
+             for s in (-1, 1):

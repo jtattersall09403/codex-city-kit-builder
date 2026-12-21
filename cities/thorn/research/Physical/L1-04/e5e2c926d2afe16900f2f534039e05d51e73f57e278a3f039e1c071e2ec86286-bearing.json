@@ -1,0 +1,245 @@
+{
+ "script": "38f49e928dc903c0197a72f4d389f6834c172dda4fa4c2dc3a526fcaa32d3590",
+ "atlas": [
+  "e1ac06dae19c67987a2637cc9c472d541629f53f41db391fd3d7a216d4a3313f",
+  "c74dc74c1a3601c7516f5962426bc7be04470ac12e9cfff1702a98fe02a6f181",
+  "3cdbe3ddbb6d260059bd33261be85d9dc1df2028bafb17caec30705c9921f02e"
+ ],
+ "materials": "b75ca5a2f104b2c5d3086a4c7c038cc838166b210bd7a85601e8a574ce5fb884",
+ "pieces": {
+  "MothPell": {
+   "near": {
+    "removed": {
+     "oak": 48,
+     "endgrain": 19,
+     "drift": 0,
+     "straw": 62,
+     "wicker": 38,
+     "cord": 4,
+     "iron": 86,
+     "bronze": 27
+    },
+    "boss": {
+     "spokes": 720,
+     "positive": 720,
+     "overlapMM": {
+      "min": 16.886,
+      "max": 16.898,
+      "absP50P95P99": [
+       16.889,
+       16.898,
+       16.898
+      ]
+     }
+    },
+    "shield": {
+     "spokes": 720,
+     "positive": 720,
+     "overlapMM": {
+      "min": 36.419,
+      "max": 40.916,
+      "absP50P95P99": [
+       38.569,
+       39.777,
+       40.57
+      ]
+     }
+    },
+    "tenon": {
+     "triangles": 12,
+     "samples": 5187,
+     "disc": {
+      "positive": 5187,
+      "overlapMM": {
+       "min": 12.484,
+       "max": 13.131,
+       "absP50P95P99": [
+        12.803,
+        13.109,
+        13.127
+       ]
+      }
+     },
+     "crossbar": {
+      "positive": 5187,
+      "overlapMM": {
+       "min": 13.979,
+       "max": 21.882,
+       "absP50P95P99": [
+        18.749,
+        21.414,
+        21.724
+       ]
+      }
+     }
+    }
+   },
+   "far": {
+    "removed": {
+     "oak": 0,
+     "endgrain": 0,
+     "drift": 0,
+     "straw": 0,
+     "wicker": 0,
+     "cord": 0,
+     "iron": 0,
+     "bronze": 0
+    },
+    "boss": {
+     "spokes": 720,
+     "positive": 720,
+     "overlapMM": {
+      "min": 14.043,
+      "max": 14.82,
+      "absP50P95P99": [
+       14.208,
+       14.741,
+       14.799
+      ]
+     }
+    },
+    "shield": {
+     "spokes": 720,
+     "positive": 720,
+     "overlapMM": {
+      "min": 37.066,
+      "max": 40.56,
+      "absP50P95P99": [
+       38.821,
+       39.904,
+       40.374
+      ]
+     }
+    },
+    "tenon": {
+     "triangles": 12,
+     "samples": 5187,
+     "disc": {
+      "positive": 5187,
+      "overlapMM": {
+       "min": 12.51,
+       "max": 13.343,
+       "absP50P95P99": [
+        12.911,
+        13.155,
+        13.275
+       ]
+      }
+     },
+     "crossbar": {
+      "positive": 5187,
+      "overlapMM": {
+       "min": 11.277,
+       "max": 22.643,
+       "absP50P95P99": [
+        16.783,
+        21.921,
+        22.311
+       ]
+      }
+     }
+    }
+   }
+  },
+  "TmMothArmsJamb": {
+   "near": {
+    "removed": {
+     "ashlar": 42,
+     "patina": 0,
+     "endgrain": 0,
+     "oak": 112,
+     "iron": 24,
+     "bronze": 64
+    },
+    "boss": {
+     "spokes": 720,
+     "positive": 720,
+     "overlapMM": {
+      "min": 22.889,
+      "max": 23.191,
+      "absP50P95P99": [
+       22.922,
+       23.151,
+       23.181
+      ]
+     }
+    },
+    "shield": {
+     "spokes": 720,
+     "positive": 720,
+     "overlapMM": {
+      "min": 35.472,
+      "max": 36.462,
+      "absP50P95P99": [
+       35.997,
+       36.435,
+       36.454
+      ]
+     }
+    },
+    "postCullRearOnly": {
+     "spokes": 720,
+     "positive": 478,
+     "overlapMM": {
+      "min": -55.423,
+      "max": 36.436,
+      "absP50P95P99": [
+       36.385,
+       54.071,
+       54.607
+      ]
+     }
+    }
+   },
+   "far": {
+    "removed": {
+     "ashlar": 0,
+     "patina": 0,
+     "oak": 0,
+     "endgrain": 0,
+     "iron": 0,
+     "bronze": 0
+    },
+    "boss": {
+     "spokes": 720,
+     "positive": 720,
+     "overlapMM": {
+      "min": 22.68,
+      "max": 22.924,
+      "absP50P95P99": [
+       22.76,
+       22.87,
+       22.92
+      ]
+     }
+    },
+    "shield": {
+     "spokes": 720,
+     "positive": 720,
+     "overlapMM": {
+      "min": 34.947,
+      "max": 35.74,
+      "absP50P95P99": [
+       35.006,
+       35.676,
+       35.728
+      ]
+     }
+    },
+    "postCullRearOnly": {
+     "spokes": 720,
+     "positive": 720,
+     "overlapMM": {
+      "min": 34.947,
+      "max": 35.74,
+      "absP50P95P99": [
+       35.006,
+       35.676,
+       35.728
+      ]
+     }
+    }
+   }
+  }
+ }
+}
