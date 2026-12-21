@@ -274,6 +274,42 @@
       "Review/Physical/L1-04/e202f51c59c54926de4e18341df523b30304734eb43230cf82a5cf8f692eaca6-walk.json": "e202f51c59c54926de4e18341df523b30304734eb43230cf82a5cf8f692eaca6",
       "Review/Physical/L1-04/66646f237ef632250038c96e9ea66a8ef83a253e922809aa4de0a65a72eed722-registration.json": "66646f237ef632250038c96e9ea66a8ef83a253e922809aa4de0a65a72eed722"
      }
+    },
+    {
+     "scope": "9b9b0b954ba555a033200a1f08dfc8a27ded29478cb1b9adfa1c37d67b04bb3a",
+     "reviewer": "Codex • 21 December 2026",
+     "result": "Compared with e37c24c. All exterior placements, hulls, sockets and 74 DDS paths agree. The three revised near windows retain their measured scale, reveals, shutter stations and woven joints. Nine grey and textured master comparisons retain at least 99.47% mask overlap. Seven installed cameras show no near coverage loss. Distant Imperial shutters reduce oblique p95 depth change from 446 to 34 mm. The gaol keeps identical visible geometry and opens collision slots between the bars. All 18 envelope trials, 52 decoded room routes and both exterior sweeps pass. Keep the roof fringe, other collision gaps, shutter highlights and in-game switches under L1-04.",
+     "original": "e26053d451539b7cd859b8b4a78f74f2988dd31d164f6490802f87012a409490",
+     "inputs": {
+      "src/drying.py": "7edd1114a1fb50bd382f90c5c2a4f1e67574673bf618d8659d2414fcd7353c9c",
+      "src/graincourt.py": "1f376447dbd1bf40e149a0afe90b28711d6ce716a0a42f98fdeca56100d9b89b",
+      "src/grainwall.py": "1f0fac03f4dfae41ce261c3c18b5272721b66c7110d75dc7d403f83a775a37c1",
+      "src/high_gable.py": "a387b4841da1da89d896ad884f5d9511220093389f95d93f40cfaeb4e579cfd1",
+      "src/homestead.py": "246daf5193f1d73df66f1595747b048246097854ea74037abef3452952141cac",
+      "src/house.py": "94d63b2c33d3815461fd049023b2d8373c2339206a4c693894b15eda8c45fc2c",
+      "src/joinery.py": "f0c3f90e203222b4f60f12d66c350e6bde75758dda75a7262aa5cd0161a62e93",
+      "src/roofing.py": "2de6ced9d484ccb117b94358ad6423a0e23483b4ec10d4d8f93063a0d2730c93",
+      "src/streets.py": "c1a6ca77c3f6a91a1eb020ef41454c6604d61d8355777ad2cc0a28ff039bffb7",
+      "src/thatching.py": "0aa1a5b452f62b7bebd46d65623ebcfc5ab9a906060a68a402adbf94b9137f5e",
+      "src/thorn_lens.py": "b6d61d9a2f96daace1d1f2d79850d2f435b038487a9b7786a593d19f7d3fa85f",
+      "src/thorn_rooms.py": "142a01f51548a52bce008fc2e116dbd73063d7be2f9b624073ae84366b4a858d"
+     },
+     "evidence": {
+      "Review/Physical/L1-04/16c494ae1d2f75606d275016e2290e601e9d66e2e3fc034ed21d5ebd26e3ac0a-README.md": "16c494ae1d2f75606d275016e2290e601e9d66e2e3fc034ed21d5ebd26e3ac0a",
+      "Review/Physical/L1-04/2a9d80e696afab36482b0485fe9a3545c8eb75b4d3eb67bb91232a17eedb340d-change.json": "2a9d80e696afab36482b0485fe9a3545c8eb75b4d3eb67bb91232a17eedb340d",
+      "Review/Physical/L1-04/41a64461140cb452e4b7cb8e7de48d58039f84339926bca570d39698e8eb0f0b-bays.json": "41a64461140cb452e4b7cb8e7de48d58039f84339926bca570d39698e8eb0f0b",
+      "Review/Physical/L1-04/1146a3323432f04446fbcfd27ef1342204ebbcfccbbe93693abbc4cc85f4e18b-bays-grey.jpg": "1146a3323432f04446fbcfd27ef1342204ebbcfccbbe93693abbc4cc85f4e18b",
+      "Review/Physical/L1-04/fb64a5248bdcb19c3d62e34b5f840b5b4ad9c76f937fbfc0d26bb581a335abf6-bays-colour.jpg": "fb64a5248bdcb19c3d62e34b5f840b5b4ad9c76f937fbfc0d26bb581a335abf6",
+      "Review/Physical/L1-04/e46ab35bd595a669016a944b0b07c5dbb7ed2cfd84971fe5986553b2db1bfb05-installed.json": "e46ab35bd595a669016a944b0b07c5dbb7ed2cfd84971fe5986553b2db1bfb05",
+      "Review/Physical/L1-04/df80ec09fa7728d0e667e2e626889a6e6e326bb0ec888549146c8497d4f542af-installed.jpg": "df80ec09fa7728d0e667e2e626889a6e6e326bb0ec888549146c8497d4f542af",
+      "Review/Physical/L1-04/16e758a59b3e0738e9578c08bcb0e1108a1668bf751177dd97eab1e730549a60-density.json": "16e758a59b3e0738e9578c08bcb0e1108a1668bf751177dd97eab1e730549a60",
+      "Review/Physical/L1-04/c33b372733dc9916f368bf50fade42fe36f12a5190d57b01fbe1207e11f03ae5-grille.json": "c33b372733dc9916f368bf50fade42fe36f12a5190d57b01fbe1207e11f03ae5",
+      "Review/Physical/L1-04/4a3d5d0598152e2a5f56914cf5510d7923f06d9070dfec8474e6b065702bbbfa-grille.jpg": "4a3d5d0598152e2a5f56914cf5510d7923f06d9070dfec8474e6b065702bbbfa",
+      "Review/Physical/L1-04/f6911740c4152aed207cf963421b5167ef810eef924be3b87bfd87503927aa95-envelope.json": "f6911740c4152aed207cf963421b5167ef810eef924be3b87bfd87503927aa95",
+      "Review/Physical/L1-04/b06c199dbd8525a476bcecb4044d9fed24f6e673d512d5a7eebadbd5de4615ac-through.json": "b06c199dbd8525a476bcecb4044d9fed24f6e673d512d5a7eebadbd5de4615ac",
+      "Review/Physical/L1-04/94f38ca0db649b21d540158536004725171c51a59837041810c033a0e2ae92bc-walk.json": "94f38ca0db649b21d540158536004725171c51a59837041810c033a0e2ae92bc",
+      "Review/Physical/L1-04/5d94e0f7150636ff48a65690b0fd5e693c5dd353b322b69f1619a21e4863ab4e-registration.json": "5d94e0f7150636ff48a65690b0fd5e693c5dd353b322b69f1619a21e4863ab4e"
+     }
     }
    ]
   },
@@ -467,6 +503,36 @@
       "Review/Physical/L1-04/8d1e5790d4cb17e5afd364f3a0990aae676114efc150f4717953f1474ca3ef70-through.json": "8d1e5790d4cb17e5afd364f3a0990aae676114efc150f4717953f1474ca3ef70",
       "Review/Physical/L1-04/e202f51c59c54926de4e18341df523b30304734eb43230cf82a5cf8f692eaca6-walk.json": "e202f51c59c54926de4e18341df523b30304734eb43230cf82a5cf8f692eaca6",
       "Review/Physical/L1-04/66646f237ef632250038c96e9ea66a8ef83a253e922809aa4de0a65a72eed722-registration.json": "66646f237ef632250038c96e9ea66a8ef83a253e922809aa4de0a65a72eed722"
+     }
+    },
+    {
+     "scope": "5aea971b11138732ac48b995b664bf6acdce1ac52e5c4f9f3a00491a46e5223a",
+     "reviewer": "Codex • 21 December 2026",
+     "result": "Compared with e37c24c. All exterior placements, hulls, sockets and 74 DDS paths agree. The three revised near windows retain their measured scale, reveals, shutter stations and woven joints. Nine grey and textured master comparisons retain at least 99.47% mask overlap. Seven installed cameras show no near coverage loss. Distant Imperial shutters reduce oblique p95 depth change from 446 to 34 mm. The gaol keeps identical visible geometry and opens collision slots between the bars. All 18 envelope trials, 52 decoded room routes and both exterior sweeps pass. Keep the roof fringe, other collision gaps, shutter highlights and in-game switches under L1-04.",
+     "original": "a6b44f2fe5d68767ffa2ee7cb7f4a481afd4caaf05d91aa9196d41c756ef538f",
+     "inputs": {
+      "src/grainwall.py": "1f0fac03f4dfae41ce261c3c18b5272721b66c7110d75dc7d403f83a775a37c1",
+      "src/house.py": "94d63b2c33d3815461fd049023b2d8373c2339206a4c693894b15eda8c45fc2c",
+      "src/joinery.py": "f0c3f90e203222b4f60f12d66c350e6bde75758dda75a7262aa5cd0161a62e93",
+      "src/streets.py": "c1a6ca77c3f6a91a1eb020ef41454c6604d61d8355777ad2cc0a28ff039bffb7",
+      "src/thatching.py": "0aa1a5b452f62b7bebd46d65623ebcfc5ab9a906060a68a402adbf94b9137f5e",
+      "src/thorn_rooms.py": "142a01f51548a52bce008fc2e116dbd73063d7be2f9b624073ae84366b4a858d"
+     },
+     "evidence": {
+      "Review/Physical/L1-04/16c494ae1d2f75606d275016e2290e601e9d66e2e3fc034ed21d5ebd26e3ac0a-README.md": "16c494ae1d2f75606d275016e2290e601e9d66e2e3fc034ed21d5ebd26e3ac0a",
+      "Review/Physical/L1-04/2a9d80e696afab36482b0485fe9a3545c8eb75b4d3eb67bb91232a17eedb340d-change.json": "2a9d80e696afab36482b0485fe9a3545c8eb75b4d3eb67bb91232a17eedb340d",
+      "Review/Physical/L1-04/41a64461140cb452e4b7cb8e7de48d58039f84339926bca570d39698e8eb0f0b-bays.json": "41a64461140cb452e4b7cb8e7de48d58039f84339926bca570d39698e8eb0f0b",
+      "Review/Physical/L1-04/1146a3323432f04446fbcfd27ef1342204ebbcfccbbe93693abbc4cc85f4e18b-bays-grey.jpg": "1146a3323432f04446fbcfd27ef1342204ebbcfccbbe93693abbc4cc85f4e18b",
+      "Review/Physical/L1-04/fb64a5248bdcb19c3d62e34b5f840b5b4ad9c76f937fbfc0d26bb581a335abf6-bays-colour.jpg": "fb64a5248bdcb19c3d62e34b5f840b5b4ad9c76f937fbfc0d26bb581a335abf6",
+      "Review/Physical/L1-04/e46ab35bd595a669016a944b0b07c5dbb7ed2cfd84971fe5986553b2db1bfb05-installed.json": "e46ab35bd595a669016a944b0b07c5dbb7ed2cfd84971fe5986553b2db1bfb05",
+      "Review/Physical/L1-04/df80ec09fa7728d0e667e2e626889a6e6e326bb0ec888549146c8497d4f542af-installed.jpg": "df80ec09fa7728d0e667e2e626889a6e6e326bb0ec888549146c8497d4f542af",
+      "Review/Physical/L1-04/16e758a59b3e0738e9578c08bcb0e1108a1668bf751177dd97eab1e730549a60-density.json": "16e758a59b3e0738e9578c08bcb0e1108a1668bf751177dd97eab1e730549a60",
+      "Review/Physical/L1-04/c33b372733dc9916f368bf50fade42fe36f12a5190d57b01fbe1207e11f03ae5-grille.json": "c33b372733dc9916f368bf50fade42fe36f12a5190d57b01fbe1207e11f03ae5",
+      "Review/Physical/L1-04/4a3d5d0598152e2a5f56914cf5510d7923f06d9070dfec8474e6b065702bbbfa-grille.jpg": "4a3d5d0598152e2a5f56914cf5510d7923f06d9070dfec8474e6b065702bbbfa",
+      "Review/Physical/L1-04/f6911740c4152aed207cf963421b5167ef810eef924be3b87bfd87503927aa95-envelope.json": "f6911740c4152aed207cf963421b5167ef810eef924be3b87bfd87503927aa95",
+      "Review/Physical/L1-04/b06c199dbd8525a476bcecb4044d9fed24f6e673d512d5a7eebadbd5de4615ac-through.json": "b06c199dbd8525a476bcecb4044d9fed24f6e673d512d5a7eebadbd5de4615ac",
+      "Review/Physical/L1-04/94f38ca0db649b21d540158536004725171c51a59837041810c033a0e2ae92bc-walk.json": "94f38ca0db649b21d540158536004725171c51a59837041810c033a0e2ae92bc",
+      "Review/Physical/L1-04/5d94e0f7150636ff48a65690b0fd5e693c5dd353b322b69f1619a21e4863ab4e-registration.json": "5d94e0f7150636ff48a65690b0fd5e693c5dd353b322b69f1619a21e4863ab4e"
      }
     }
    ]
@@ -669,6 +735,52 @@
       "Review/Physical/L1-04/079142c9c22b9726e249c36e7c470e991904f777b102a364381e4a2d5cf4f02f-visibility.json": "079142c9c22b9726e249c36e7c470e991904f777b102a364381e4a2d5cf4f02f",
       "Review/Physical/L1-04/e202f51c59c54926de4e18341df523b30304734eb43230cf82a5cf8f692eaca6-walk.json": "e202f51c59c54926de4e18341df523b30304734eb43230cf82a5cf8f692eaca6"
      }
+    },
+    {
+     "scope": "64c44f4cfbba511c9f7d097b7e9b6076218fb243a206b9cb0df534a67aad3e89",
+     "reviewer": "Codex • 21 December 2026",
+     "result": "Compared with e37c24c. All exterior placements, hulls, sockets and 74 DDS paths agree. The three revised near windows retain their measured scale, reveals, shutter stations and woven joints. Nine grey and textured master comparisons retain at least 99.47% mask overlap. Seven installed cameras show no near coverage loss. Distant Imperial shutters reduce oblique p95 depth change from 446 to 34 mm. The gaol keeps identical visible geometry and opens collision slots between the bars. All 18 envelope trials, 52 decoded room routes and both exterior sweeps pass. Keep the roof fringe, other collision gaps, shutter highlights and in-game switches under L1-04.",
+     "original": "8ac53cab3475214bea19fb47b1eaf4369ced48b9d813aa7f1cbdcb4ac7445f90",
+     "inputs": {
+      "src/finish_details.py": "46d0222e0a462d5d8530f58cc3eb24921caf1c6aaa06b7001411460e794b0f7a",
+      "src/grainwall.py": "1f0fac03f4dfae41ce261c3c18b5272721b66c7110d75dc7d403f83a775a37c1",
+      "src/house.py": "94d63b2c33d3815461fd049023b2d8373c2339206a4c693894b15eda8c45fc2c",
+      "src/joinery.py": "f0c3f90e203222b4f60f12d66c350e6bde75758dda75a7262aa5cd0161a62e93",
+      "src/streets.py": "c1a6ca77c3f6a91a1eb020ef41454c6604d61d8355777ad2cc0a28ff039bffb7",
+      "src/thatching.py": "0aa1a5b452f62b7bebd46d65623ebcfc5ab9a906060a68a402adbf94b9137f5e",
+      "src/thorn_rooms.py": "142a01f51548a52bce008fc2e116dbd73063d7be2f9b624073ae84366b4a858d"
+     },
+     "evidence": {
+      "Review/Physical/L1-04/16c494ae1d2f75606d275016e2290e601e9d66e2e3fc034ed21d5ebd26e3ac0a-README.md": "16c494ae1d2f75606d275016e2290e601e9d66e2e3fc034ed21d5ebd26e3ac0a",
+      "Review/Physical/L1-04/fb64a5248bdcb19c3d62e34b5f840b5b4ad9c76f937fbfc0d26bb581a335abf6-bays-colour.jpg": "fb64a5248bdcb19c3d62e34b5f840b5b4ad9c76f937fbfc0d26bb581a335abf6",
+      "Review/Physical/L1-04/1146a3323432f04446fbcfd27ef1342204ebbcfccbbe93693abbc4cc85f4e18b-bays-grey.jpg": "1146a3323432f04446fbcfd27ef1342204ebbcfccbbe93693abbc4cc85f4e18b",
+      "Review/Physical/L1-04/41a64461140cb452e4b7cb8e7de48d58039f84339926bca570d39698e8eb0f0b-bays.json": "41a64461140cb452e4b7cb8e7de48d58039f84339926bca570d39698e8eb0f0b",
+      "Review/Physical/L1-04/2a9d80e696afab36482b0485fe9a3545c8eb75b4d3eb67bb91232a17eedb340d-change.json": "2a9d80e696afab36482b0485fe9a3545c8eb75b4d3eb67bb91232a17eedb340d",
+      "Review/Physical/L1-04/a638d29fea567c6cf7dc1f148688cc7cb620ac3ca5b2f49352e62a207bafa3ca-control-colour.jpg": "a638d29fea567c6cf7dc1f148688cc7cb620ac3ca5b2f49352e62a207bafa3ca",
+      "Review/Physical/L1-04/fd9407abef31b3ccb4df48f7b72b6a33a29f50800e2dd5637f37d884487f26d3-control-grey.jpg": "fd9407abef31b3ccb4df48f7b72b6a33a29f50800e2dd5637f37d884487f26d3",
+      "Review/Physical/L1-04/b1d23cbfa1f9607b24e6c96a3bbe6e956b76fd5e8cedb341aeb8f210bba8781c-control.json": "b1d23cbfa1f9607b24e6c96a3bbe6e956b76fd5e8cedb341aeb8f210bba8781c",
+      "Review/Physical/L1-04/16e758a59b3e0738e9578c08bcb0e1108a1668bf751177dd97eab1e730549a60-density.json": "16e758a59b3e0738e9578c08bcb0e1108a1668bf751177dd97eab1e730549a60",
+      "Review/Physical/L1-04/ae3f0876d320324eceaf7f0c89d4d66bd26444d77ef750a7b88eaf16dfbd4559-entrances.json": "ae3f0876d320324eceaf7f0c89d4d66bd26444d77ef750a7b88eaf16dfbd4559",
+      "Review/Physical/L1-04/f6911740c4152aed207cf963421b5167ef810eef924be3b87bfd87503927aa95-envelope.json": "f6911740c4152aed207cf963421b5167ef810eef924be3b87bfd87503927aa95",
+      "Review/Physical/L1-04/4a3d5d0598152e2a5f56914cf5510d7923f06d9070dfec8474e6b065702bbbfa-grille.jpg": "4a3d5d0598152e2a5f56914cf5510d7923f06d9070dfec8474e6b065702bbbfa",
+      "Review/Physical/L1-04/c33b372733dc9916f368bf50fade42fe36f12a5190d57b01fbe1207e11f03ae5-grille.json": "c33b372733dc9916f368bf50fade42fe36f12a5190d57b01fbe1207e11f03ae5",
+      "Review/Physical/L1-04/8298de0c4288bab43c21b44f514b429243c407184a72466856929447d3fd4d6b-grille.md": "8298de0c4288bab43c21b44f514b429243c407184a72466856929447d3fd4d6b",
+      "Review/Physical/L1-04/df80ec09fa7728d0e667e2e626889a6e6e326bb0ec888549146c8497d4f542af-installed.jpg": "df80ec09fa7728d0e667e2e626889a6e6e326bb0ec888549146c8497d4f542af",
+      "Review/Physical/L1-04/e46ab35bd595a669016a944b0b07c5dbb7ed2cfd84971fe5986553b2db1bfb05-installed.json": "e46ab35bd595a669016a944b0b07c5dbb7ed2cfd84971fe5986553b2db1bfb05",
+      "Review/Physical/L1-04/d554873ee7b48440ea4c257bab300fd5fca0f2f41352dea5d592ac5d4e6eb0f6-inventory.json": "d554873ee7b48440ea4c257bab300fd5fca0f2f41352dea5d592ac5d4e6eb0f6",
+      "Review/Physical/L1-04/21147d4d02558803924baf4c3eadb42123ea0514c1b41ba2d7bcbb49fa891d7c-locks.json": "21147d4d02558803924baf4c3eadb42123ea0514c1b41ba2d7bcbb49fa891d7c",
+      "Review/Physical/L1-04/f1eba9b251a67da7c904c78a1921f0845efa58f500407447148d5ed72ca9fb7a-meshes.json": "f1eba9b251a67da7c904c78a1921f0845efa58f500407447148d5ed72ca9fb7a",
+      "Review/Physical/L1-04/c5d140cf9ffe7bcea2c99d97ad9f30d927f34648809b69232197467ab3c7386b-occupied.json": "c5d140cf9ffe7bcea2c99d97ad9f30d927f34648809b69232197467ab3c7386b",
+      "Review/Physical/L1-04/549b2a20eaf3e2333c922d9a3ac673b2d176314c3298544b5e1535c4b5c98b2b-outside.json": "549b2a20eaf3e2333c922d9a3ac673b2d176314c3298544b5e1535c4b5c98b2b",
+      "Review/Physical/L1-04/5d94e0f7150636ff48a65690b0fd5e693c5dd353b322b69f1619a21e4863ab4e-registration.json": "5d94e0f7150636ff48a65690b0fd5e693c5dd353b322b69f1619a21e4863ab4e",
+      "Review/Physical/L1-04/14fbd53d0d1433a12de3f7101871e71684dd209828f277227fa7b2914bf8ec9e-rooms.jpg": "14fbd53d0d1433a12de3f7101871e71684dd209828f277227fa7b2914bf8ec9e",
+      "Review/Physical/L1-04/b97a5f90391aa0535286b50aca4aac741a5b334283a509b31c559b51f1eef1f9-rooms.json": "b97a5f90391aa0535286b50aca4aac741a5b334283a509b31c559b51f1eef1f9",
+      "Review/Physical/L1-04/0d9cb90bdd41d180047ba1aeeef1824e8d368f7500c9cf4b52b2acfc10fde36f-stock-count.json": "0d9cb90bdd41d180047ba1aeeef1824e8d368f7500c9cf4b52b2acfc10fde36f",
+      "Review/Physical/L1-04/4098effb3986414e44cf805556cee39afe47860a3f02251665e58be2950d102a-thorn-walks.json": "4098effb3986414e44cf805556cee39afe47860a3f02251665e58be2950d102a",
+      "Review/Physical/L1-04/b06c199dbd8525a476bcecb4044d9fed24f6e673d512d5a7eebadbd5de4615ac-through.json": "b06c199dbd8525a476bcecb4044d9fed24f6e673d512d5a7eebadbd5de4615ac",
+      "Review/Physical/L1-04/b0aa0ed37392f9dc083815d93d8732825b276e720eeddc6bf184528b119014ae-visibility.json": "b0aa0ed37392f9dc083815d93d8732825b276e720eeddc6bf184528b119014ae",
+      "Review/Physical/L1-04/94f38ca0db649b21d540158536004725171c51a59837041810c033a0e2ae92bc-walk.json": "94f38ca0db649b21d540158536004725171c51a59837041810c033a0e2ae92bc"
+     }
     }
    ]
   },
@@ -678,7 +790,7 @@
    "title": "Verify the game stock",
    "area": "Export and collision",
    "finding": "The target format and cost limits need measured trials.",
-   "next": "Measure the three repeated window bays and reed strips against source masters and installed near and distant views. Inspect hidden faces, sight through the gaol grille, hold wall and stair rail collision. Check costs under the actual game LOD and lighting after the contact and closure work. See research/Physical/L1-04/sse/README.md.",
+   "next": "Measure stair rail and hold rib collision against decoded sightlines. Test ridge and fringe costs with a second roof cut at West Forge and Weir, retaining open ends and underside coverage. See research/Physical/L1-04/bays/README.md. Verify all actual switches, game lighting, performance and live collision. Recheck after L1-05 and L1-06.",
    "accept": "Matched master and game views retain the character of each variant. Recorded shape, triangle and collision costs meet the agreed limits.",
    "status": "active",
    "requires": [
@@ -690,32 +802,33 @@
    "gates": [],
    "tested": true,
    "evidence": [
-    "21 December 2026. 682 diagnostic NIF files, 74 resolved DDS paths. All 333 stations and 32 lines in 52 rooms pass on decoded visual and collision geometry. Seven isolated master comparisons, five viewer switch poses and 15 exterior cost cameras. Reduced the four distant covers by 4,080 triangles and corrected the tower colour. Runtime performance, remaining stock and cross-checks are open."
+    "21 December 2026. 682 diagnostic NIF files, 74 resolved DDS paths. All 333 stations and 32 lines in 52 rooms pass on decoded visual and collision geometry. Seven isolated master comparisons, five viewer switch poses and 15 exterior cost cameras. Reduced the four distant covers by 4,080 triangles and corrected the tower colour. Runtime performance, remaining stock and cross-checks are open.",
+    "21 December 2026. Restored distant Imperial shutters and brackets, removed 338,776 near triangles over 665 bays. Tested seven installed cameras, nine paired master views, 682 NIFs, 74 DDS paths and 52 decoded cells. Gaol fixed-screen false blocks fell from 667,923 to 1,159 in 1,498,428 samples. All occupied gate states matched. The thatch fringe and stair and hold collision still need work."
    ],
    "links": [
     {
-     "label": "Decoded rooms",
-     "href": "L10443b0e7e3c290.jpg"
+     "label": "Street",
+     "href": "L104df80ec09fa77.jpg"
     },
     {
      "label": "Master",
-     "href": "L1041feeb597c123.jpg"
+     "href": "L104fb64a5248bdc.jpg"
     },
     {
      "label": "Neutral",
-     "href": "L104aa7a90b1c998.jpg"
+     "href": "L1041146a3323432.jpg"
     },
     {
-     "label": "Switch",
-     "href": "L104ce7e686c18e1.jpg"
+     "label": "Grilles",
+     "href": "L1044a3d5d059815.jpg"
     },
     {
-     "label": "Installed marks",
-     "href": "L1046c2efaa669a7.jpg"
+     "label": "Decoded rooms",
+     "href": "L10414fbd53d0d14.jpg"
     },
     {
-     "label": "Detail",
-     "href": "L1041ebe89394d0f.jpg"
+     "label": "Prior cuts",
+     "href": "L104a638d29fea56.jpg"
     }
    ]
   },

@@ -1,0 +1,220 @@
+{
+ "origin": "Thornmoth turn 0",
+ "sources": "58b843b827b96afb2e82fe88d3757b4d15a1c023a342bd2e101c29c4100a3edc",
+ "bounds": "-246 -12 -35 132 46 270",
+ "dryMin": -1.4,
+ "streams": {
+  "collision": {
+   "destinations": 278,
+   "localSegments": 187,
+   "unreachable": {},
+   "interrupted": {},
+   "maxOffset": 0.253,
+   "maxLocalOffset": 0.253,
+   "sample": {
+    "Thornmoth turn 0": {
+     "group": "City",
+     "passable": true,
+     "error": 0.083,
+     "aim": [
+      -236.54429,
+      -41.07714,
+      0
+     ],
+     "distance": 0.0,
+     "returnDistance": 0.0
+    },
+    "Bridge turn 1": {
+     "group": "City",
+     "passable": true,
+     "error": 0.125,
+     "aim": [
+      62.5,
+      -76,
+      0
+     ],
+     "distance": 360.7,
+     "returnDistance": 360.7
+    },
+    "Quay turn 1": {
+     "group": "City",
+     "passable": true,
+     "error": 0.135,
+     "aim": [
+      62.5,
+      -35,
+      0
+     ],
+     "distance": 402.6,
+     "returnDistance": 402.6
+    },
+    "Queen turn 3": {
+     "group": "City",
+     "passable": true,
+     "error": 0.127,
+     "aim": [
+      84.12,
+      -53,
+      -0.48
+     ],
+     "distance": 406.6,
+     "returnDistance": 406.6
+    },
+    "Packet turn 3": {
+     "group": "City",
+     "passable": true,
+     "error": 0.186,
+     "aim": [
+      84.12,
+      -77,
+      -0.48
+     ],
+     "distance": 381.7,
+     "returnDistance": 381.7
+    },
+    "fort/river turn 10": {
+     "group": "City",
+     "passable": true,
+     "error": 0.16,
+     "aim": [
+      -166.342,
+      -25.57,
+      -1.37
+     ],
+     "distance": 88.7,
+     "returnDistance": 88.7
+    },
+    "door/ThornPalace turn 1": {
+     "group": "City",
+     "passable": true,
+     "error": 0.058,
+     "aim": [
+      -52.0,
+      -58.817,
+      0
+     ],
+     "distance": 263.1,
+     "returnDistance": 263.1
+    },
+    "door/MothBond turn 2": {
+     "group": "City",
+     "passable": true,
+     "error": 0.19,
+     "aim": [
+      -176.0,
+      -74.283,
+      0
+     ],
+     "distance": 94.1,
+     "returnDistance": 94.1
+    }
+   }
+  },
+  "render": {
+   "destinations": 278,
+   "localSegments": 187,
+   "unreachable": {},
+   "interrupted": {},
+   "maxOffset": 0.422,
+   "maxLocalOffset": 0.422,
+   "sample": {
+    "Thornmoth turn 0": {
+     "group": "City",
+     "passable": true,
+     "error": 0.141,
+     "aim": [
+      -236.54429,
+      -41.07714,
+      0
+     ],
+     "distance": 0.0,
+     "returnDistance": 0.0
+    },
+    "Bridge turn 1": {
+     "group": "City",
+     "passable": true,
+     "error": 0.125,
+     "aim": [
+      62.5,
+      -76,
+      0
+     ],
+     "distance": 363.7,
+     "returnDistance": 363.7
+    },
+    "Quay turn 1": {
+     "group": "City",
+     "passable": true,
+     "error": 0.135,
+     "aim": [
+      62.5,
+      -35,
+      0
+     ],
+     "distance": 405.6,
+     "returnDistance": 405.6
+    },
+    "Queen turn 3": {
+     "group": "City",
+     "passable": true,
+     "error": 0.422,
+     "aim": [
+      84.12,
+      -53,
+      -0.48
+     ],
+     "distance": 409.3,
+     "returnDistance": 409.3
+    },
+    "Packet turn 3": {
+     "group": "City",
+     "passable": true,
+     "error": 0.127,
+     "aim": [
+      84.12,
+      -77,
+      -0.48
+     ],
+     "distance": 386.8,
+     "returnDistance": 386.8
+    },
+    "fort/river turn 10": {
+     "group": "City",
+     "passable": true,
+     "error": 0.113,
+     "aim": [
+      -166.342,
+      -25.57,
+      -1.37
+     ],
+     "distance": 89.0,
+     "returnDistance": 89.0
+    },
+    "door/ThornPalace turn 1": {
+     "group": "City",
+     "passable": true,
+     "error": 0.247,
+     "aim": [
+      -52.0,
+      -58.817,
+      0
+     ],
+     "distance": 265.1,
+     "returnDistance": 265.1
+    },
+    "door/MothBond turn 2": {
+     "group": "City",
+     "passable": true,
+     "error": 0.19,
+     "aim": [
+      -176.0,
+      -74.283,
+      0
+     ],
+     "distance": 94.6,
+     "returnDistance": 94.6
+    }
+   }
+  }
+ }
+}
