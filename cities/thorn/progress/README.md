@@ -6,15 +6,15 @@
 **Earlier design: 3/22 subjects reached 90% or above in recorded reviews.**
 The current count uses measured and visually reviewed evidence for the approved redesign. The earlier scores remain visible for reference and can guide reassessment.
 
-**2026-12-21 18:05 UTC** · Canal25 wall relief now fits the room, and 94 paving samples keep their texture positions. The shelf grain follows its boards in both exported cuts. Survey the actual street walls and check the work bay next.
+**2026-12-21 18:19 UTC** · A writing counter fits the new Canal25 wall schedule. All 561 writing surface checks pass. Correct the mismatched glazing and fit the wall hanging next.
 
-![Latest workshop render](../research/Physical/dres-section/stone-20261221/hook/Control-0.jpg)
+![Latest workshop render](../research/Physical/dres-section/bay-20261221/game/Bay-0.jpg)
 
 **Next checks**
 
-- L1-01 · Survey the expanded Canal25 street and party faces before introducing shuttered reveals and a household work bay. Blend repaired paving, test the interior lime in daylight, verify the packed switch and seat/furniture clearances. Test Riana D in 3D with the shelf and occupied stair at Hearing. Use CULTURAL-IDENTITY.md and exact overview: distinctive Dres vault, battered room bays/portal and independent Tsonac/Velothi stone interior stock; generate conditioned studies, actual grey/finish pairs and alternative, measure clearances and source/native support. Recheck compact shelf bronze-to-receiver contact (positive gaps), extend hidden embed while preserving visible face, functional boards, collision and 15/9 stations; rerun direct support and adapter. Quay: refine eve and roof valley details, mid yard paving, Canal28 return and island paths; actual terrain and water, boats, east backs and all nine displaced uses remain. No grade until current family-wide evidence meets 90%.
+- L1-01 · Canal25 lower blind arch clear of rib, attach woven tally rail and align exterior pane masks. Verify anchor depths, occupied access and ledge reach, measure both NIF cuts, blend replacement flags and check daylight. Test Riana D in 3D with the shelf and occupied stair at Hearing. Use CULTURAL-IDENTITY.md and exact overview: distinctive Dres vault, battered room bays/portal and independent Tsonac/Velothi stone interior stock; generate conditioned studies, actual grey/finish pairs and alternative, measure clearances and source/native support. Recheck compact shelf bronze-to-receiver contact (positive gaps), extend hidden embed while preserving visible face, functional boards, collision and 15/9 stations; rerun direct support and adapter. Quay: refine eve and roof valley details, mid yard paving, Canal28 return and island paths; actual terrain and water, boats, east backs and all nine displaced uses remain. No grade until current family-wide evidence meets 90%.
 
-[Stone 20261221](../research/Physical/dres-section/stone-20261221/README.md) · [attachments.json](../research/Physical/dres-section/stone-20261221/attachments.json) · [seat.json](../research/Physical/dres-section/checks/native/seat.json) · [Grain 20261221](../research/Physical/L1-01/Indoor/DresLedgerShelf/grain-20261221/README.md) · [Control-0.jpg](../research/Physical/dres-section/stone-20261221/hook/Control-0.jpg)
+[Bay 20261221](../research/Physical/dres-section/bay-20261221/README.md) · [attachments.json](../research/Physical/dres-section/bay-20261221/attachments.json) · [Workbay](../research/Physical/dres-section/checks/workbay/README.md) · [Wall Use 20261221](../research/Physical/wall-use-20261221/README.md) · [Bay-0.jpg](../research/Physical/dres-section/bay-20261221/game/Bay-0.jpg)
 
 ![0 of 22 subjects at 90%](track.svg)
 
@@ -26,7 +26,7 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 
 | Subject | Revised | Earlier |
 |:---|:---|:---|
-| [L1-01 · Cultural references and scale](../research/Physical/dres-section/stone-20261221/README.md) | Study | [90%](../research/Physical/L1-01/) |
+| [L1-01 · Cultural references and scale](../research/Physical/dres-section/bay-20261221/README.md) | Study | [90%](../research/Physical/L1-01/) |
 | [L1-02 · Profiles, joints and wear](../research/Physical/merchant/combined-mid/README.md) | Study | [90%](../research/Physical/L1-02/) |
 | [L1-03 · Finishes, markings and vegetation](../research/Physical/merchant/combined-mid/README.md) | Study | [90%](../research/Physical/L1-03/) |
 | [L1-04 · Export and collision](../research/Physical/merchant/combined-mid/README.md) | Study | — |
@@ -62,6 +62,12 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 ## Review trail
 
 [All snapshots](history.jsonl) · [Recording a run](guide.md) · [Previous design](baseline.json)
+
+**2026-12-21 18:19 UTC** · 0/22 at target
+
+A writing counter fits the new Canal25 wall schedule. All 561 writing surface checks pass. Correct the mismatched glazing and fit the wall hanging next.
+
+[Bay 20261221](../research/Physical/dres-section/bay-20261221/README.md) · [attachments.json](../research/Physical/dres-section/bay-20261221/attachments.json) · [Workbay](../research/Physical/dres-section/checks/workbay/README.md) · [Wall Use 20261221](../research/Physical/wall-use-20261221/README.md) · [Bay-0.jpg](../research/Physical/dres-section/bay-20261221/game/Bay-0.jpg)
 
 **2026-12-21 18:05 UTC** · 0/22 at target
 
@@ -128,9 +134,3 @@ Combined merchant court passes physical, route, light and NIF checks; palace det
 Measured carved fountain mouths and restored 48 mid-distance blocks; actual Fort Thornmoth tower recesses pass repeated aperture and bearing checks. Water/rill and native bindings, fort gate detail/readback, combined city fit remain open.
 
 [REPORT.md](../research/Physical/merchant/cistern/REPORT.md) · [Fort Stock](../research/Physical/fort-stock/README.md) · [water.jpg](../research/Physical/merchant/cistern/water.jpg)
-
-**2026-12-21 14:33 UTC** · 0/22 at target
-
-Proved the first occupied palace tier and pylon with eleven walking destinations, repaired the sheltered merchant link with actual 51.2mm window clearance and preserved pack checks, and built floor-founded Dres interior jambs plus matched near/mid clay pavement. Three room variants and Gideon default stock regressions pass. Further detailing, western link cap, actual district, furnishings and runtime remain open.
-
-[Tier](../research/Physical/palace/tier/README.md) · [receipt.json](../research/Physical/palace/tier/receipt.json) · [attachments.json](../research/Physical/palace/tier/attachments.json) · [review.md](../research/Physical/merchant/sheltered/review.md) · [bearings.json](../research/Physical/merchant/sheltered/bearings.json) · [attachments.json](../research/Physical/merchant/sheltered/attachments.json) · [Dresreveals](../research/Physical/L1-01/Indoor/DresReveals/README.md) · [measurements-assertions.json](../research/Physical/L1-01/Indoor/DresReveals/measurements-assertions.json) · [attachments.json](../research/Physical/L1-01/Indoor/DresReveals/attachments.json) · [main-stair.jpg](../research/Physical/palace/tier/main-stair.jpg)

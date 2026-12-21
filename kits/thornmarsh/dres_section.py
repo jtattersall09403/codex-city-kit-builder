@@ -20,7 +20,7 @@ def hook(f, side):
     f.loft('madder',rings,wrap=False)
 
 
-def opening(f, kind):
+def opening(f, kind, *, domestic=False):
     door = kind == 'D'
     r, base, head = (.75, 0, 2.29) if door else (.58, 1.01, 2.45)
     B = f.box
@@ -33,6 +33,35 @@ def opening(f, kind):
                 B('patina', x, .139, .151+i*.302, w-.004, .076, .3, .005,
                   as_course=False)
             B('freestone', x, .153, .917, w, .092, .065, .005)
+    if kind in ('S','N'):
+        # No light or socket on the return joint and curtain wall.
+        pier(0,3.2,0,H)
+        B('patina',0,.176,.075,3.196,.118,.15,.005,True,as_course=False)
+        B('madder',0,.137,1.004,3.2,.015,.043)
+        B('madder',0,.137,2.68,3.2,.015,.032)
+        for sign in (-1,1):
+            B('madder',sign*1.354,.137,1.845,.024,.013,1.668)
+            hook(f,sign)
+        if kind=='N':
+            # Blind amber field, upper arch and stepped imposts.
+            # The projecting sill clears the separate ledger.
+            B('umber',0,.144,1.855,1.37,.045,1.427,as_course=False)
+            for sign in (-1,1):
+                x=sign*.765
+                for i in range(5):
+                    B('freestone',x,.192,.246+i*.493,.215,.204,.49,.006,as_course=False)
+                B('patina',x,.194,.135,.298,.245,.27,.006,as_course=False)
+                f.hit(x,.192,1.232,.215,.204,2.464)
+                for i in range(3):
+                    B('freestone',sign*(.765-i*.053),.207,2.405+i*.077,
+                      .258+i*.076,.217,.08,.006,as_course=False)
+                B('glaze',x,.319,2.48,.099,.027,.05)
+            B('freestone',0,.224,1.165,1.398,.26,.09,.006,True,as_course=False)
+            B('patina',0,.183,2.59,1.5,.182,.102,.007,True,as_course=False)
+            f.arch('freestone',0,.19,2.56,.703,.097,.198,11,.182)
+            for m,w,y in [('patina',.195,.298),('bronze',.147,.32),('glaze',.121,.341)]:
+                f.slab(m,[(0,2.633-w),(w,2.633),(0,2.633+w),(-w,2.633)],y,.03)
+        return
     for s in (-1, 1):
         pier(s*(1.6+r)/2, 1.6-r, 0, H)
         B('oak', s*(r+.016), .119, (base+head)/2, .096, .15, head-base, .005)
@@ -62,10 +91,10 @@ def opening(f, kind):
     else:
         pier(0, 2*r, 0, base)
         f.socket('daylight', 0, .254, 1.73)
-        B('quarry', 0, .041, 1.73, 1.2, .038, 1.47, hit=True)
+        B('amber' if domestic else 'quarry', 0, .041, 1.73, 1.2, .038, 1.47, hit=True)
         for i in range(-2, 3):
             B('oak', i*.194, .088, 1.74, .037, .084, 1.46, .004)
-        for z in (1.482,1.96):
+        for z in ((2.145,) if domestic else (1.482,1.96)):
             B('oak', 0, .114, z, 1.18, .068, .042, .004)
         B('freestone', 0, .215, .98, 1.42, .25, .108, .009, True, as_course=False)
     thorn_rooms.dres_reveal(f, kind)
@@ -185,8 +214,11 @@ def pavement(f, W, D):
 
 
 class Domestic(thorn_rooms.Cell):
+    schedule = [['WDW','WW','WWW','WW']]
+    street = False
+
     def build(self, f):
-        if self.spec['tradition'] != 'dres' or self.spec['walls'] != [['WDW','WW','WWW','WW']]:
+        if self.spec['tradition'] != 'dres' or self.spec['walls'] != self.schedule:
             raise ValueError('unproved domestic section')
         def joints(material, before, packed):
             # Wear must not move a party face over the plot boundary or
@@ -200,6 +232,9 @@ class Domestic(thorn_rooms.Cell):
                 if abs(packed[:,axis]).max()>bound+1e-6:
                     i = abs(packed[:,axis]).argmax()
                     raise ValueError(('party plane',material,axis,bound,xyz[i],packed[i,:3]))
+            if self.street:
+                t=np.clip((3.4-xyz[:,2])/.025,0,1)
+                packed[:,2]=xyz[:,2]+t*t*(3-2*t)*(packed[:,2]-xyz[:,2])
             if material=='freestone':
                 x = abs(xyz[:,0])
                 lip = (abs(xyz[:,2]-2.787)<.05) & (abs(abs(x-1.6)-.137)<.00001)
@@ -210,7 +245,8 @@ class Domestic(thorn_rooms.Cell):
             for i,c in enumerate(mask):
                 with f.at(a=side*pi/2), f.at((i-(len(mask)-1)/2)*3.2,
                                             -self.W if side%2 else -self.D):
-                    opening(f,c)
+                    opening(f,'N' if self.street and (side,i)==(1,0) else c,
+                            domestic=self.street)
         vault(f,self.W,self.D)
         pavement(f,self.W,self.D)
         self.fitting(f)
@@ -218,3 +254,13 @@ class Domestic(thorn_rooms.Cell):
     def trim(self, f, c):
         # The integrated wall already carries its own reveal.
         pass
+
+
+class WestRim(Domestic):
+    schedule = [['WDW','SS','SSS','WW']]
+    street = True
+
+    def build(self,f):
+        super().build(f)
+        for old,new in (('plaster','dreslime'),('ochre','dresochre')):
+            f.faces[new].extend(f.faces.pop(old))

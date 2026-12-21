@@ -46,7 +46,7 @@ def counter(f,width,depth,height=.99):
                 dd=s*(old[:,0]-outer)
                 mask=legal&(dd>=-.001)&(dd<=.009)
                 packed[mask,:3]=old[mask]
-    f.normal_guides=(*getattr(f,'normal_guides',()),bearing_and_inlay)
+    f.normal_guides=[*getattr(f,'normal_guides',()),bearing_and_inlay]
     # Grounded piers. Each lower slab carries the next over its full stem.
     for s in (-1,1):
         x=s*side

@@ -75,10 +75,10 @@ class Fabric:
    b=edge(m,b,min(w,d,h))
   b=min(b,.42*min(w,d,h));x1=x-w/2;x2=x+w/2;y1=y-d/2;y2=y+d/2;z1=z-h/2;z2=z+h/2
   shift=(self.r.random(),self.r.random()) if m in ('freestone','ivory','basalt','cedar','oak','moss') else (0,0)
-  if m in ('fired','worn','wet','smoked','plaster','ochre','ashlar','splash','oldstone','brick') and self.key!='Datum':
+  if m in ('fired','worn','wet','smoked','plaster','ochre','dreslime','dresochre','ashlar','splash','oldstone','brick') and self.key!='Datum':
    # Preserve bond courses through neighbouring openings, change weather on each return.
    a=self.R@[x,y,z]+self.org
-   scale=3.6 if m in ('plaster','ochre') else 3.2 if m=='brick' else 4 if m in ('oldstone','splash') else 2
+   scale=3.6 if m in ('plaster','ochre','dreslime','dresochre') else 3.2 if m=='brick' else 4 if m in ('oldstone','splash') else 2
    if m in ('fired','smoked','worn','wet'):shift=((a[0]*.634+a[1]*.371+a[2]*1.34)%1,(a[0]*.347-a[1]*.118+a[2]*.838)%1)
    else:shift=(((self.org@self.R[:,0])+.359*self.org[1])/scale%1,self.org[2]/scale%1)
   if m in STAINS:

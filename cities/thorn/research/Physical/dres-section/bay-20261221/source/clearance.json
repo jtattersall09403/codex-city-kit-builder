@@ -1,0 +1,110 @@
+{
+ "root": "/tmp/workbay-source/rooms",
+ "revision": "5a1be3e10ae1ad65b2eb56664ba562c248ace1f346441393573dd61949b6ac66",
+ "name": "Canal25",
+ "slots": [
+  {
+   "id": "reserves/0",
+   "role": "household chest",
+   "position": [
+    -3.2000000000000006,
+    -2.2,
+    0.017,
+    3.141592653589793
+   ],
+   "extent": [
+    1.56,
+    1.1,
+    1.53
+   ],
+   "kind": "object",
+   "advisory": false,
+   "sillLift": 0
+  },
+  {
+   "id": "reserves/1",
+   "role": "resident access",
+   "position": [
+    -3.2000000000000006,
+    -0.9900000000000002,
+    0.017,
+    3.141592653589793
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.846
+   ],
+   "kind": "actor",
+   "advisory": false,
+   "sillLift": 0
+  },
+  {
+   "id": "reserves/2",
+   "role": "single bed",
+   "position": [
+    3.2,
+    2.36,
+    0.0101,
+    0.0
+   ],
+   "extent": [
+    2.05,
+    0.87,
+    1.25
+   ],
+   "kind": "object",
+   "advisory": false,
+   "sillLift": 0
+  },
+  {
+   "id": "reserves/3",
+   "role": "wake",
+   "position": [
+    3.2000000000000006,
+    1.3200000000000003,
+    0.009,
+    0.0
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.846
+   ],
+   "kind": "actor",
+   "advisory": false,
+   "sillLift": 0
+  }
+ ],
+ "pairs": [],
+ "streams": {
+  "collision": {},
+  "render": {
+   "reserves/2": [
+    {
+     "part": "0/HomeThorn_Canal25/freestone",
+     "intersections": 0,
+     "baseContacts": 14,
+     "riseMm": 2
+    },
+    {
+     "part": "0/HomeThorn_Canal25/worn",
+     "intersections": 0,
+     "baseContacts": 64,
+     "riseMm": 3
+    }
+   ],
+   "reserves/3": [
+    {
+     "part": "0/HomeThorn_Canal25/worn",
+     "intersections": 0,
+     "baseContacts": 67,
+     "riseMm": 3
+    }
+   ]
+  }
+ },
+ "status": "clear",
+ "blocked": [],
+ "advisory": []
+}

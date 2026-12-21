@@ -80,6 +80,13 @@ def trial(root,old,meta,host,stockkey,pose,fulfilled):
     # max and min discrepancy small enough to avoid buried or hovering feet.
     pose[2]=max(x['max'] for x in floors.values())
     assert max(x['max'] for x in floors.values())-min(x['min'] for x in floors.values())<=.028
+    domestic=host=='Canal25'
+    if domestic:
+        assert stockkey==stock.LEDGER and fulfilled is None
+        assert record['programme']['trade']=='home' and record['programme']['tradition']=='dres'
+        assert record['revision']==roomcheck.digest([atlas/n for n in ('city.json','city0.bin','city1.bin')])
+        # Lower the sunk foot to the collision floor as well as the visual tile.
+        pose[2]=min(pose[2],floors['collision']['min']+.012)
     # Old room mesh must be clear above the base. A compact conservative
     # object bounding box witnesses any hidden collision, floor excluded.
     for mode in ('0','collision','1'):
@@ -115,16 +122,25 @@ def trial(root,old,meta,host,stockkey,pose,fulfilled):
     actorxy=transform([[0,-d/2-.504]],pose)[0]
     actorlabel='counter reading edge access' if fulfilled else 'trial loft ledger access'
     access=[float(actorxy[0]),float(actorxy[1]),pose[2],pose[3]+math.pi]
-    record['reserves'].append(dict(role=actorlabel,position=access,extent=[.916,.916,1.846]))
-    record['checks'][actorlabel]=access[:3]
+    if not domestic:
+        record['reserves'].append(dict(role=actorlabel,position=access,extent=[.916,.916,1.846]))
+        record['checks'][actorlabel]=access[:3]
     permanent=dict(id=stockkey+'-1',purpose=fulfilled or 'alternate provisional ledger review nook',
-                   pose=pose,owner=None if host=='Riana' else 'House Ulvarys',
+                   pose=pose,owner='House Ulvarys' if host=='Ulvarys' else None,
                    ownerForm=None,actualForm=None,geometry='STAT',fulfills=matches,
                    additionalUseConfirmed=bool(fulfilled),surface=stock.surface(stockkey),user=access,
                    sourceAtlas=sha(source/'atlas/city.json'),
                    userFacingRoomXYZ=(frame(pose[3])@np.array([0,1,0])).tolist(),
                    userPositionConvention='standing capsule; face +Y in stock local frame',
                    nativeRecordStatus='Unbound: integration to create a STAT; no FURN/CONT semantics.')
+    if domestic:
+        # Test the standing space without assigning a household, actor or use.
+        permanent.update(purpose='provisional domestic writing surface',user=None)
+        for key in ('userFacingRoomXYZ','userPositionConvention'):
+            del permanent[key]
+        probe=dict(position=access,extent=[.916,.916,1.846])
+        assert all(clearance.pair(probe,r)<=0 for r in clearance.reservations(record))
+        permanent['approachProbe']=dict(**probe,clearStreams=[])
     permanent['surface']['roomPolygons']=[(np.asarray(p)@frame(pose[3]).T+pose[:3]).tolist()
                                             for p in permanent['surface']['polygons']]
     permanent['surface']['roomSupportZ']=pose[2]+h
@@ -169,7 +185,13 @@ def trial(root,old,meta,host,stockkey,pose,fulfilled):
     above={}
     q=np.column_stack((transform(tops,pose),np.full(len(tops),pose[2]+h+.006))).astype('f')
     for mode in ('0','1','collision'):
-        sc,pin=scene(geometry(atlas,model,mode))
+        assembled=geometry(atlas,model,mode)
+        if domestic:
+            c,r,R=clearance.box(probe)
+            floor=np.array([0,0,.0015])
+            assert not clearance.triangles((assembled-c)@R-floor,r-floor).any(),mode
+            permanent['approachProbe']['clearStreams'].append(mode)
+        sc,pin=scene(assembled)
         direct=np.tile(np.array([[0,0,1]],dtype='f'),(len(q),1))
         hit=sc.run(np.ascontiguousarray(q),direct,output=1)
         assert (hit['geomID']>=0).all()
@@ -204,4 +226,16 @@ def run(old,materials,root):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('baseline',type=Path);p.add_argument('materials',type=Path);p.add_argument('output',type=Path)
-    q=p.parse_args();run(q.baseline,q.materials,q.output)
+    p.add_argument('--canal25',action='store_true',help='isolated domestic trial against the east recess')
+    q=p.parse_args()
+    if q.canal25:
+        q.output.mkdir(exist_ok=False,parents=True)
+        job=trial(q.output,q.baseline,read(q.materials/'scales.json'),'Canal25',
+                  stock.LEDGER,[4.04,-1.6,0,-math.pi/2],None)
+        jobs={'Canal25':job}
+        write(q.output/'index.json',jobs)
+        rc=roomcheck.run(q.output,q.output/'Review/roomcheck',force=True)
+        assert rc['clear']==1,rc
+        thorn_rooms.occupied(q.output,jobs)
+    else:
+        run(q.baseline,q.materials,q.output)

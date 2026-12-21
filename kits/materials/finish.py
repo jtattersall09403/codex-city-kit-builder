@@ -33,7 +33,7 @@ assign('freestone ivory',.89,.63,1.07,.37,10,.35,14,66)
 assign('ashlar oldstone',.94,.67,1.04,.32,8,.33,12,65)
 assign('basalt',.82,.49,1.14,.38,15,.46,21,96)
 assign('brick',.95,.74,1.09,.28,6,.26,9,53)
-assign('ochre plaster',.93,.69,.95,.32,7,.31,11,61)
+assign('ochre plaster dresochre dreslime',.93,.69,.95,.32,7,.31,11,61)
 assign('patina flags',.86,.54,1.09,.39,12,.43,17,104)
 assign('splash damp',.81,.39,1.03,.41,21,.55,29,153)
 assign('setts',.79,.083,1.09,.48,46,.81,33,225)
@@ -138,9 +138,9 @@ def refreshed_fields():
  return ('freestone','ivory','basalt','leaf','amber','glaze','madder','shadow','moss','ashlar','flags')
 
 def check_roughness(key):
- # Gilt has a separate optional sheet recipe, outside base_fields.generate.
- # Validate its cached finish too without changing stock_refresh's base set.
- if key not in refreshed_fields() and key!='gilt':return
+ # Optional recipes are outside base_fields.generate.
+ # Validate their cached finish too without changing stock_refresh's base set.
+ if key not in refreshed_fields() and key not in ('gilt','dreslime','dresochre'):return
  from PIL import Image
  path=Path('materials')/(key+'_r.png')
  expected,_=roughness(key)

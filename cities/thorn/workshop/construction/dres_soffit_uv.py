@@ -16,7 +16,7 @@ def inspect(atlas, level):
     stations = defaultdict(set)
     faces = 0
     for material, offset, count in model['pieces']['HomeThorn_Canal25'][level]:
-        if material != 'plaster':
+        if material not in ('plaster','dreslime'):
             continue
         tris = data[offset//32:offset//32 + count].reshape(-1,3,8)
         normals = np.cross(tris[:,1,:3] - tris[:,0,:3], tris[:,2,:3] - tris[:,0,:3])

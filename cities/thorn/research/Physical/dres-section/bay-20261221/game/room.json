@@ -1,0 +1,455 @@
+{
+ "services": [
+  {
+   "service": "home",
+   "reserves": [
+    "household chest",
+    "resident access",
+    "single bed",
+    "wake"
+   ]
+  }
+ ],
+ "exposure": 0.31,
+ "shell": "HomeThorn_Canal25",
+ "exterior": "Canal25",
+ "door": "Leaf",
+ "transform": [
+  -4.440892098500626e-16,
+  -3.097,
+  0.0,
+  3.141592653589793
+ ],
+ "arrival": [
+  -4.440892098500626e-16,
+  -2.0280000000000005,
+  0.032,
+  0
+ ],
+ "views": {
+  "Work": [
+   [
+    4.120000000000001,
+    -0.877,
+    1.55
+   ],
+   [
+    -3.9980000000000007,
+    0.175,
+    1.449
+   ],
+   19
+  ],
+  "Entry": [
+   [
+    -3.7090000000000005,
+    -1.502,
+    1.66
+   ],
+   [
+    4.0120000000000005,
+    -0.475,
+    1.446
+   ],
+   20
+  ],
+  "Service": [
+   [
+    -0.38,
+    -0.5,
+    1.55
+   ],
+   [
+    -3.2000000000000006,
+    -2.2,
+    1.09
+   ],
+   20
+  ]
+ },
+ "reserves": [
+  {
+   "role": "household chest",
+   "position": [
+    -3.2000000000000006,
+    -2.2,
+    0.017,
+    3.141592653589793
+   ],
+   "extent": [
+    1.56,
+    1.1,
+    1.53
+   ]
+  },
+  {
+   "role": "resident access",
+   "position": [
+    -3.2000000000000006,
+    -0.9900000000000002,
+    0.017,
+    3.141592653589793
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.846
+   ]
+  },
+  {
+   "role": "single bed",
+   "position": [
+    3.2,
+    2.36,
+    0.0101,
+    0
+   ],
+   "extent": [
+    2.05,
+    0.87,
+    1.25
+   ]
+  },
+  {
+   "role": "wake",
+   "position": [
+    3.2000000000000006,
+    1.3200000000000003,
+    0.009,
+    0
+   ],
+   "extent": [
+    0.916,
+    0.916,
+    1.846
+   ]
+  }
+ ],
+ "checks": {
+  "centre": [
+   0,
+   0,
+   0.018
+  ],
+  "resident access": [
+   -3.2000000000000006,
+   -0.9900000000000002,
+   0.017
+  ],
+  "wake": [
+   3.2000000000000006,
+   1.3200000000000003,
+   0.009
+  ]
+ },
+ "routes": {},
+ "parts": [],
+ "programme": {
+  "walls": [
+   [
+    "WDW",
+    "SS",
+    "SSS",
+    "WW"
+   ]
+  ],
+  "style": [
+   "ochre"
+  ],
+  "tradition": "dres",
+  "trade": "home",
+  "flue": null,
+  "rank": 1,
+  "paving": "clay",
+  "leaves": [
+   [
+    "Leaf",
+    0,
+    -3.097,
+    0,
+    3.141592653589793
+   ]
+  ],
+  "services": [
+   {
+    "service": "home",
+    "reserves": [
+     "household chest",
+     "resident access",
+     "single bed",
+     "wake"
+    ]
+   }
+  ]
+ },
+ "slot": "Canal25/entry.1",
+ "exteriorOrdinal": 10,
+ "exteriorPose": [
+  -122.80623645638046,
+  -54.571474109842136,
+  7,
+  0.14888994760949725
+ ],
+ "galleries": [],
+ "name": "Canal25",
+ "operator": "homestead",
+ "bearing": {
+  "adjusted": 1,
+  "review": [],
+  "entries": {
+   "reserves/0": {
+    "role": "household chest",
+    "before": [
+     -3.2000000000000006,
+     -2.2,
+     0.017,
+     3.141592653589793
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 195,
+      "hits": 195,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.017,
+      "median": -0.00592,
+      "p90": -0.005078,
+      "medianGap": 0.00592
+     },
+     "collision": {
+      "rays": 195,
+      "hits": 195,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.017,
+      "median": -0.017,
+      "p90": -0.017
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/1": {
+    "role": "resident access",
+    "before": [
+     -3.2000000000000006,
+     -0.9900000000000002,
+     0.017,
+     3.141592653589793
+    ],
+    "riseMm": {
+     "render": 0,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.006601,
+      "median": -0.00626,
+      "p90": -0.005636,
+      "medianGap": 0.00626
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.017,
+      "median": -0.017,
+      "p90": -0.017
+     }
+    },
+    "status": "as drawn"
+   },
+   "reserves/2": {
+    "role": "single bed",
+    "before": [
+     3.2000000000000006,
+     2.3600000000000003,
+     0.009,
+     0.0
+    ],
+    "riseMm": {
+     "render": 4,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 247,
+      "hits": 247,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": 0.001415,
+      "median": 0.002146,
+      "p90": 0.002559,
+      "medianGap": -0.001046
+     },
+     "collision": {
+      "rays": 247,
+      "hits": 247,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.009,
+      "median": -0.009,
+      "p90": -0.009
+     }
+    },
+    "status": "fitted",
+    "after": [
+     3.2,
+     2.36,
+     0.0101,
+     0.0
+    ],
+    "sockets": [
+     "reserve-single-bed"
+    ],
+    "delta": [
+     0.0,
+     0.0,
+     0.0011
+    ]
+   },
+   "reserves/3": {
+    "role": "wake",
+    "before": [
+     3.2000000000000006,
+     1.3200000000000003,
+     0.009,
+     0.0
+    ],
+    "riseMm": {
+     "render": 3,
+     "collision": 0
+    },
+    "support": {
+     "render": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": 0.001481,
+      "median": 0.001777,
+      "p90": 0.002274,
+      "medianGap": -0.001777
+     },
+     "collision": {
+      "rays": 169,
+      "hits": 169,
+      "fraction": 1.0,
+      "cornerFraction": 1.0,
+      "p10": -0.009,
+      "median": -0.009,
+      "p90": -0.009
+     }
+    },
+    "status": "as drawn"
+   }
+  },
+  "baseMm": 3
+ },
+ "lights": [
+  {
+   "position": [
+    -3.2,
+    -2.946,
+    1.73
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -0.0,
+    1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    3.2,
+    -2.946,
+    1.73
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    -0.0,
+    1.0,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    -4.546000000000001,
+    1.600000000000001,
+    1.73
+   ],
+   "color": [
+    0.79,
+    0.872,
+    1
+   ],
+   "watts": 62,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    1.0,
+    -1.6081226496766364e-16,
+    -0.35
+   ]
+  },
+  {
+   "position": [
+    -4.546000000000001,
+    -1.5999999999999992,
+    1.73
+   ],
+   "color": [
+    0.98,
+    0.885,
+    0.734
+   ],
+   "watts": 110,
+   "size": 1.11,
+   "sizeY": 1.386,
+   "direction": [
+    1.0,
+    -1.6081226496766364e-16,
+    -0.35
+   ]
+  }
+ ],
+ "triangles": [
+  28737,
+  10332
+ ],
+ "boxes": 214,
+ "enclosure": {
+  "raysPerEye": 16384,
+  "escaped": 0,
+  "nearestMetres": {
+   "@arrival": 1.01066,
+   "Work": 0.3852,
+   "Entry": 0.96243,
+   "Service": 1.53949
+  }
+ },
+ "revision": "2a28e9aa0cf825a8439a1b57420a0d87f0c063e8a649c866c0a5c5d00f238b5d"
+}
