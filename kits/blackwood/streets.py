@@ -5,10 +5,10 @@ import joinery
 from quoin import stone as upright
 SPAN=3.2
 RISE=3.4
-def leaf(f):
+def leaf(f,*,detailed=False):
  B=f.box
  B('oak',0,.045,1.14,1.48,.084,2.28,0,True)
- if f.lod:
+ if f.lod and not (detailed and f.profile=='game'):
   if f.profile=='game':
    # Keep the dark iron silhouette attached to the slab beyond the plank switch.
    for side in (-1,1):
@@ -21,12 +21,12 @@ def leaf(f):
  for s in [-1,1]:
   for z in [.32,1.81]:
    B('iron',s*.415,-.051,z,.613,.042,.083,.007)
-   for j in range(4):stud(f,'bronze',(s*(.20+.147*j),-.07,z),(s*(.20+.147*j),-.088,z),.031,rounds=6)
+   for j in range(4):stud(f,'bronze',(s*(.20+.147*j),-.07,z),(s*(.20+.147*j),-.088,z),.031,rounds=14 if f.lod else 6)
   # Embed the back of the escutcheon in both boards and seat the pivot in its face.
   B('iron',s*.141,-.047,1.075,.127,.040,.259,.009)
   f.beam('bronze',(s*.141,-.062,1.114),(s*.141,-.152,1.114),.043,rounds=7)
-  loop(f,'bronze',s*.141,-.143,1.053,.061,.0083,s*1.782)
-def bay(f,m,kind='light',bars=False,*,glass_shift=(0.,0.),compact=False):
+  loop(f,'bronze',s*.141,-.143,1.053,.061,.0083,s*1.782,distant=detailed)
+def bay(f,m,kind='light',bars=False,*,glass_shift=(0.,0.),compact=False,fanlight=False):
  B=f.box
  timber=m=='plaster';wood='oak' if timber else 'freestone'
  door=kind=='entry'
@@ -42,7 +42,7 @@ def bay(f,m,kind='light',bars=False,*,glass_shift=(0.,0.),compact=False):
    f.socket('load',0,.103,0)
    B('freestone',0,-.036,.002,1.86,.72,.07,.013)
    f.arch(wood,0,-.064,top,w/2,.176,.22,11,.486)
-   joinery.capital(f,wood)
+   joinery.capital(f,wood,fanlight=fanlight)
    f.slab('quarry',archline(0,top,w/2,.48,'quarry') if not f.lod else [(w/2*cos(t*pi/12),top+.48*sin(t*pi/12)) for t in range(13)],-.022,.076)
 
   else:

@@ -5,6 +5,7 @@ A selection is an isolated trial. Only a successful complete run publishes
 atlas/rooms/index.json. A service is a programme, not an installed game actor.
 """
 from pathlib import Path
+from functools import partial
 import argparse
 import math
 import tempfile
@@ -364,7 +365,7 @@ def bake_one(output,b,source,meta):
     key = record['shell']
     folder = output/key
     layout = [[key,0,0,0,0,b['id'],1,1,1],['Leaf',*record['transform'],b['id'],1,1,1]]
-    model,counts = roomkit.bake(folder,{key:build,'Leaf':roomkit.leaf},layout,meta)
+    model,counts = roomkit.bake(folder,{key:build,'Leaf':partial(roomkit.leaf,detailed=True)},layout,meta)
     roomkit.seat(folder,model,record)
     sockets = model['pieces'][key]['sockets']
     for role,field in [('load','transform'),('arrival','arrival')]:

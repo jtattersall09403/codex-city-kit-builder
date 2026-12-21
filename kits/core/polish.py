@@ -303,7 +303,7 @@ def rolled_normals(f,m,rings,*,square=False):
  points=np.asarray(rings)@f.R.T+f.org
  guides.setdefault(m,[]).append((points.astype('f'),square))
 
-def loop(f,m,x,y,z,r,wire,phase=0):
+def loop(f,m,x,y,z,r,wire,phase=0,*,distant=False):
  # Forged drop ring. No coincident caps where the two ends of the bend meet.
  steps=circle(r+wire,32,m)
  section=circle(wire,9,m)
@@ -318,6 +318,12 @@ def loop(f,m,x,y,z,r,wire,phase=0):
    # Trade transverse sides for a smoother silhouette in the bend plane.
    section=6
    roll=True
+ if distant and f.lod:
+  # Preserve the full inside and outside diameters of small forged pulls.
+  # Sixteen stations keep the 69 mm outer radius within 1.4 mm.
+  steps=max(16,ceil(pi/acos(1-min(.0014/(r+wire),1.))))
+  section=4
+  roll=True
  rings=[]
  for i in range(steps):
   t=i*tau/steps;rho=r*(1+.013*sin(3*t+phase)+.008*cos(7*t+phase*1.73))

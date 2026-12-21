@@ -124,7 +124,7 @@ def harbour(lib, put):
     # Turn the handles clear of the quay path and the packet approach.
     lib['ThornCapstan'] = _capstan
     put('ThornCapstan',-1.04,-15.76,0,pi/4)
-    stock = {'Leaf': streets.leaf, 'Walk': tidal.walk}
+    stock = {'Leaf': partial(streets.leaf,detailed=True), 'Walk': tidal.walk}
     boats.register_parts(stock)
     lib.update(ThornQuay=_quay, ThornShoreway=_shoreway, Walk=tidal.walk)
     for i in range(-6, 7):
@@ -162,7 +162,7 @@ def ship_rooms(root, output=None):
     plans = rk.read(root/'plans/holds.json')
     source = rk.read(root/'atlas/city.json')
     meta = rk.read(root/'materials/index.json')
-    lib = dict(Hatch=hatch, Leaf=leaf)
+    lib = dict(Hatch=hatch, Leaf=partial(leaf,detailed=True))
     hold.register(lib,plans)
     jobs = {}
     for name, spec in plans.items():

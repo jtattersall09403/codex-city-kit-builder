@@ -77,7 +77,7 @@ def _wall(f, family, door):
         # Fixed windows. A shot cannot penetrate the grille into an empty shell.
         f.hit(0, .227 if family == 'reed' else .173, 1.73, 1.16, .087, 1.44)
     if family == 'imperial':
-        streets.bay(f, 'brick', 'entry' if door else 'light',compact=compact)
+        streets.bay(f, 'brick', 'entry' if door else 'light',compact=compact,fanlight=door)
         if f.lod and not door:
             # Preserve the depth break at the open leaves, cleats and sill
             # corbels. The iron and individual edge cuts resolve only up close.
@@ -394,7 +394,7 @@ def assemble(lib, put, style, w, d, levels):
                 key = 'Tm'+family.title()+('Entry' if door else 'Light')
                 lib.setdefault(key,partial(_bay,family=family,door=door))
                 put(key,u*cos(a)-v*sin(a),v*cos(a)+u*sin(a),level*RISE,a)
-    lib.setdefault('Leaf',streets.leaf)
+    lib.setdefault('Leaf',partial(streets.leaf,detailed=True))
     put('Leaf',0,front+.103,0,0)
     roof=levels*RISE
     if style == 'imperial':

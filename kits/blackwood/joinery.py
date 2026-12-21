@@ -55,7 +55,7 @@ def casing(f,w,b,h,timber,brick,*,compact=False):
   for x in (-1.49,1.49):
    for z in [.124,2.899,3.185]:
     f.beam('cedar',(x,-.115,z),(x,-.147,z),.052,rounds=7)
-def capital(f,m):
+def capital(f,m,*,fanlight=False):
  B=f.box
  for s in [-1,1]:
   x=s*.848
@@ -63,7 +63,7 @@ def capital(f,m):
    B(m,x,-.049,z,w,.392,h,.01)
   if f.lod:continue
   for i in [-1,1]:B(m,x+i*.063,-.158,1.283,.044,.094,1.844,.009)
- if not f.lod:
+ if not f.lod or fanlight:
   f.arch(m,0,-.111,2.29,.926,.067,.26,15,.667)
   f.arch(m,0,-.127,2.29,.718,.042,.157,11,.458)
   for i in [-1,1]:
@@ -71,7 +71,10 @@ def capital(f,m):
     v=j*.231
     X=np.linspace(-.718,.718,401);Z=(X-v)*i*1.03;ok=(Z>=.038)&((X/.693)**2+(Z/.437)**2<=1)
     if sum(ok)>8:
-     arr=np.column_stack([X[ok],np.full(sum(ok),-.088),Z[ok]+2.29])
+     # Bed the crossed straps into the glass by 3-6 mm. Offset their
+     # exposed faces so the two directions do not fight at intersections.
+     y=-.067+.0015*i if fanlight else -.088
+     arr=np.column_stack([X[ok],np.full(sum(ok),y),Z[ok]+2.29])
      f.beam('iron',arr[0],arr[-1],.024)
 def course(f,m,w=3.2,cut=False):
  for s in [-1,1]:
