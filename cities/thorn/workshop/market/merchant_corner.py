@@ -45,7 +45,7 @@ def paving(f):
     f.hit((-4.8+a-u-12.8)/2,b,-.14,a-u-8,2*v,.28)
 
 
-def section():
+def section(*, folded=False):
     lib,rows = merchant_row.section(right=False)
     lib.update(TilePass=court_arch.vault, CourtEntry=partial(court_arch.vault,deep=False),
                Runoff=cistern_court.court, TsonacCistern=market_cistern.cistern,
@@ -71,7 +71,45 @@ def section():
         add('Landing',*ramp(7.8+9.4*i,4.2*(i+1)),-.47,tag='Dres ascent')
     for x in (-9.6,-6.4,3.2,6.4):
         add('Counter',x,-1.15)
+    if folded:
+        rows = turn_shop(lib,rows)
     return lib,rows
+
+
+def turn_shop(lib,rows):
+    """Turn the western shop inwards. Omit the walk over the inside corner."""
+    import house
+    from math import pi
+    def retain(row):
+        key,x,y,z,a,group,*_=row
+        if group=='TileShopWest' or group=='TileArch' and key.startswith('TmFold'):
+            return False
+        if x<0 and key in ('Counter','Planter') and y>-8:
+            return False
+        return not (key=='TmWalk' and x< -5)
+    out=list(filter(retain,rows))
+    lib['TilePass']=partial(court_arch.vault,single=True)
+    for x in (9.6,12.8,16.):
+        end=x==16.
+        key='ArchStop' if end else 'ArchRun'
+        lib[key]=partial(house._roof,depth=1,reed=False,end=end)
+        out.append([key,x,1.6,6.8,0,'TileArch',1,1,1])
+    def west(key,x,y,z=0,a=0):
+        # +X faces into the square. A full bay bears against the hall wall.
+        if x>3. and (key=='TmWalk' or key.endswith('Light') and y< -4.7):
+            return
+        # The hall canopy post blocks a direct approach to the middle bay.
+        # Put the door and its leaf together on the outer bay, and trade
+        # beneath the middle awning at the inside of the bend.
+        if key in ('TmDresEntry','Leaf'):
+            x=-3.2
+        elif key=='TmDresLight' and y< -4.7 and x< -3.:
+            x=0.
+        out.append([key,-12.8-y,-1.6+x,z,a+pi/2,'TileShopWest',1,1,1])
+    house.assemble(lib,west,'dres',3,3,1)
+    west('Counter',0.,-5.92)
+    west('Planter',-5.39,-7.25)
+    return out
 
 
 def users(model):
@@ -109,7 +147,7 @@ def visibility(tri):
     return results
 
 
-def check(atlas,model,tmp):
+def check(atlas,model,tmp,folded=False):
     people,angles=users(model)
     stations={'arrival':EYE[:2]+[0.],'hall':[0,-.92,0],'shop':[-12.8,-.92,0],
               'underpass':[12.8,5,0],'upper':ramp(17.9,8.4),**people}
@@ -118,6 +156,10 @@ def check(atlas,model,tmp):
            'approach':[stations['arrival'],[.85,-5,0],[0,-3,0],stations['hall']],
            'climb':[ramp(-.6,0),ramp(0,0),ramp(7.8,4.2),ramp(9.4,4.2),
                     ramp(17.2,8.4),stations['upper']]}
+    if folded:
+        stations.update(shop=[-7.08,-4.8,0], underpass=[12.8,1.6,0])
+        lines['fronts'][0]=[-5.,-3.25,0]
+        lines['shop']=[[-3.6,-3.25,0],[-3.6,-4.8,0],stations['shop']]
     token,driver=roomcheck.recast(tmp)
     result=dict(recast=token,stations=stations,userYaw=angles,lines=lines)
     for mode in ('collision','render'):
@@ -136,19 +178,24 @@ def check(atlas,model,tmp):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--preview',type=Path,help='Write a fast colour proof only')
+    ap.add_argument('--folded',action='store_true',help='Test the one-bay arch and turned shop')
     args=ap.parse_args()
-    out=args.preview or OUT
+    out=args.preview or (OUT/'return' if args.folded else OUT)
     out.mkdir(exist_ok=True,parents=True)
     os.environ.update(KIT_PROFILE='game',SOIL_PLAN=str(HERE/'soil.json'))
     with TemporaryDirectory() as tmp:
         root=Path(tmp)
-        lib,rows=section()
+        lib,rows=section(folded=args.folded)
         model,counts=roomkit.bake(root,lib,rows,roomkit.read(MATS/'index.json'),interior=False)
         atlas=root/'atlas'
         report=dict(trianglesNearFar=counts,layout=rows)
         print(counts,flush=True)
-        if not args.preview: report['tests']=check(atlas,model,root)
-        for name in (['corner'] if args.preview else ['corner','corner-grey','water','back']):
+        if not args.preview: report['tests']=check(atlas,model,root,args.folded)
+        views=['corner','corner-grey','water','back']
+        if args.folded:
+            views=['corner','corner-grey','turn']
+            VIEWS['turn']=[[8.,-14.2,6.1],[-4.9,-1.8,2.6],21]
+        for name in (['corner'] if args.preview else views):
             path=out/(name+'.jpg')
             pic,meta=thorn_lens.render(atlas,VIEWS[name.split('-')[0]],800 if args.preview else 1120,
                     int(name=='back'),name.endswith('grey'),MATS,3 if args.preview else 6,26.,

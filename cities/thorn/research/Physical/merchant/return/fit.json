@@ -1,0 +1,89 @@
+{
+ "straight": 129,
+ "folded": 226,
+ "corePhysical": 24,
+ "withEastRow": 0,
+ "firstRiser": 24,
+ "bothAtApprovedHeight": 0,
+ "bedRange_m": [
+  2.4,
+  9.9212
+ ],
+ "cutFill_m": [
+  5.9063,
+  1.6148
+ ],
+ "entranceGrade_m": 3.959,
+ "rayTerrainGap_m": {
+  "stair": 0.175,
+  "tower": 1.65,
+  "liftedPalace": 1.65
+ },
+ "note": "L1 only. Half-metre eye grid x -127 to -70.5, y -145 to -98.5, cistern within 32 m of current centre. Straight and folded count nominal envelopes. Core adds per-instance convex plans from both mesh streams excluding mock stair, eastern screen and temporary paving. Contacts rejected including n <= -115. Dry eye datum from unpinned relief replay, buildings sit on a provisional level deck at eye ground. Rays test core only. Active district conflicts listed separately. Tower targets step 2 m across terrace. Positive excess indicates potential blockage by a full-height plot. No new placements authorised.",
+ "bestPalaceExtra_m": 4.5,
+ "frontTowerClearOf240": 53,
+ "eye": [
+  -92.5,
+  -106.0
+ ],
+ "origin": [
+  -79.8121,
+  -92.5096
+ ],
+ "yaw_deg": -45.8749,
+ "cistern": [
+  -81.0724,
+  -105.5734
+ ],
+ "deck_m": 4.015,
+ "gaps_m": {
+  "ClaimsStair": 0.225,
+  "FortRoad": 9.521,
+  "Coldbrine": 19.443,
+  "NineCourt": 26.446,
+  "NineWay": 0.306,
+  "reserve": 7.357,
+  "wall": 28.221,
+  "farm": 38.344,
+  "road335": 26.393,
+  "toll": 8.994
+ },
+ "southGap_m": 1.168,
+ "eastRowSouthGap_m": -5.002,
+ "eastViolations": {},
+ "replot_m2": {
+  "Canal26": 49.16,
+  "StoneMarket": 129.91,
+  "Canal04Return1": 74.37,
+  "Canal27": 67.12,
+  "Canal11": 0.74
+ },
+ "replan_m2": {
+  "Market": 87.18,
+  "GableRow": 25.46,
+  "Petitioners": 49.41,
+  "StepsWest": 57.39
+ },
+ "lowerLine": {
+  "Canal26": 3.667,
+  "StoneMarket": 4.961
+ },
+ "frontTower": [
+  -66,
+  -52,
+  31
+ ],
+ "towerCoreClear": true,
+ "towerLine": {
+  "Canal26": 2.735,
+  "Canal27": 2.617,
+  "Vicecanons": 2.847
+ },
+ "palaceExtra_m": 4.5,
+ "palaceLine": {
+  "Canal26": 2.735,
+  "Canal27": 3.241,
+  "Canal11": 0.888,
+  "Vicecanons": 4.226
+ }
+}

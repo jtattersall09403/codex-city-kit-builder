@@ -3,10 +3,10 @@ from math import sin, cos, pi
 import fittings
 
 
-def vault(f, *, deep=True):
+def vault(f, *, deep=True, single=False):
     # At the shop joint the party wall occupies 190 mm of the bay.
     # Front and rear springers sit inside the footprint of the last roof.
-    depth = 9.6 if deep else 1.6
+    depth = (3.2 if single else 9.6) if deep else 1.6
     half, radius = 4.61, 3.89
     spring, rise = (3.53, 2.34) if deep else (2.79, 1.81)
     top = 6.81 if deep else 5.32
@@ -47,7 +47,7 @@ def vault(f, *, deep=True):
                         z=top-.57
                         f.slab('bronze',[(x-.22,z-.22),(x+.22,z-.22),(x,z+.204)],-.021,.069)
                         f.slab('shadow',[(x-.157,z-.161),(x+.157,z-.161),(x,z+.13)],-.051,.031)
-    if deep:
+    if deep and not single:
         for y in (3.2,6.4):
             f.arch('basalt',0,y,spring,radius-.088,.196,.347,19,rise=rise-.088)
             for s in (-1,1):

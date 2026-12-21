@@ -2,15 +2,15 @@
 
 [Illustrated build log](https://github.com/jtattersall09403/codex-city-kit-builder/issues/1) · [City plan](../blocks/) · [Concepts](../CONCEPT.md) · [Workshop](../workshop/) · [Status](../STATUS.md) · [Register](../work.json)
 
-**2026-12-21 12:35 UTC** · Built the merchant hall, arch and cistern at full scale. Both meshes reach all nine destinations. The site needs a new shop layout to preserve the palace climb. Native model checks are on the game integration branch.
+**2026-12-21 12:43 UTC** · Turned the shop around the corner and shortened the arch. All five walking routes pass in the test street. The eastern row crosses the site boundary and the palace view is still blocked.
 
-![Latest workshop render](../research/Physical/merchant/corner.jpg)
+![Latest workshop render](../research/Physical/merchant/return/corner.jpg)
 
 **Next checks**
 
-- L1-01 · Turn the shop row around a corner and shorten the passage. Keep the surveyed stair and protected routes clear. Check the lower ascent through the arch and the palace above the roofs.
+- L1-01 · Step the foundations, bring the east row inside the boundary and test a setback at Vicecanons. Keep all displaced uses and protected routes. Check both the first step and a palace tower from the street.
 
-[Merchant](../research/Physical/merchant/README.md) · [corner.json](../research/Physical/merchant/corner.json) · [fit.json](../research/Physical/merchant/fit.json) · [court.json](../research/Physical/merchant/court.json) · [row.jsonl](../research/Physical/merchant/row.jsonl) · [corner.jpg](../research/Physical/merchant/corner.jpg)
+[Return](../research/Physical/merchant/return/README.md) · [fit.json](../research/Physical/merchant/return/fit.json) · [corner.json](../research/Physical/merchant/return/corner.json) · [check.json](../research/Physical/merchant/return/check.json) · [corner.jpg](../research/Physical/merchant/return/corner.jpg)
 
 ![0 of 22 subjects at 90%](track.svg)
 
@@ -22,7 +22,7 @@ The previous design earned three milestones. These stay separate until reassesse
 
 | Subject | Revised | Earlier |
 |:---|:---|:---|
-| [L1-01 · Cultural references and scale](../research/Physical/merchant/README.md) | Study | [90%](../research/Physical/L1-01/) |
+| [L1-01 · Cultural references and scale](../research/Physical/merchant/return/README.md) | Study | [90%](../research/Physical/L1-01/) |
 | L1-02 · Profiles, joints and wear | Pending | [90%](../research/Physical/L1-02/) |
 | L1-03 · Finishes, markings and vegetation | Pending | [90%](../research/Physical/L1-03/) |
 | L1-04 · Export and collision | Pending | — |
@@ -58,6 +58,12 @@ The previous design earned three milestones. These stay separate until reassesse
 ## Review trail
 
 [All snapshots](history.jsonl) · [Recording a run](guide.md) · [Previous design](baseline.json)
+
+**2026-12-21 12:43 UTC** · 0/22 at target
+
+Turned the shop around the corner and shortened the arch. All five walking routes pass in the test street. The eastern row crosses the site boundary and the palace view is still blocked.
+
+[Return](../research/Physical/merchant/return/README.md) · [fit.json](../research/Physical/merchant/return/fit.json) · [corner.json](../research/Physical/merchant/return/corner.json) · [check.json](../research/Physical/merchant/return/check.json) · [corner.jpg](../research/Physical/merchant/return/corner.jpg)
 
 **2026-12-21 12:35 UTC** · 0/22 at target
 

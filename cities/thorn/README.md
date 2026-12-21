@@ -2,9 +2,9 @@
 
 [**Progress and latest build**](progress/) · [**Illustrated diary**](https://github.com/jtattersall09403/codex-city-kit-builder/issues/1) · [Build status and next checks](STATUS.md)
 
-[![MerchantHall, public cistern and covered street in the workshop](research/Physical/merchant/corner.jpg)](research/Physical/merchant/)
+[![MerchantHall, public cistern and covered street in the workshop](research/Physical/merchant/return/corner.jpg)](research/Physical/merchant/return/)
 
-This full-scale test street is part of the first stage, checking physical pieces and finishes. See [the comparison](research/Physical/merchant/) for the gap between the built street and the design, and what needs to change to fit the shore.
+This full-scale test street is part of the first stage, checking physical pieces and finishes. See [the comparison](research/Physical/merchant/return/) for the gap between the built street and the design, and what needs to change to fit the shore.
 
 | Area | Start here |
 | --- | --- |

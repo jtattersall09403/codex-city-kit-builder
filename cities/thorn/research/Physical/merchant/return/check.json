@@ -1,0 +1,48 @@
+{
+  "cost": [
+    536133,
+    66816
+  ],
+  "render": {
+    "west": {
+      "rays": 20790,
+      "missed": 0
+    },
+    "east": {
+      "rays": 9086,
+      "missed": 0
+    },
+    "openAndClosed": true,
+    "clearBoreM": [
+      1.444,
+      2.194
+    ],
+    "clearApproachM": 4.6
+  },
+  "far": {
+    "west": {
+      "rays": 20790,
+      "missed": 0
+    },
+    "east": {
+      "rays": 9086,
+      "missed": 0
+    }
+  },
+  "collision": {
+    "west": {
+      "rays": 20790,
+      "missed": 0
+    },
+    "east": {
+      "rays": 9086,
+      "missed": 0
+    },
+    "openAndClosed": true,
+    "clearBoreM": [
+      1.444,
+      2.194
+    ],
+    "clearApproachM": 4.6
+  }
+}
