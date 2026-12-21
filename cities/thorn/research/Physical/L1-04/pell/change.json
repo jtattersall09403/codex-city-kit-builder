@@ -1,0 +1,1158 @@
+{
+ "decoded": [
+  {
+   "MothPell": {
+    "change": {
+     "commonMetalMM2": 84462,
+     "farMinusNearMM": {
+      "absP50P95P99": [
+       2.751,
+       37.478,
+       51.873
+      ],
+      "max": 58.18,
+      "min": -22.993
+     },
+     "materials": {
+      "bronze": {
+       "gained": 4,
+       "iou": 0.764072,
+       "lost": 12700,
+       "radialDifferenceMM": {
+        "absP50P95P99": [
+         20.0,
+         25.5,
+         26.0
+        ],
+        "max": 0.5,
+        "min": -26.0
+       }
+      },
+      "iron": {
+       "gained": 29098,
+       "iou": 0.398065,
+       "lost": 36407,
+       "radialDifferenceMM": {
+        "absP50P95P99": [
+         20.0,
+         26.5,
+         27.0
+        ],
+        "max": 0.5,
+        "min": -27.5
+       }
+      }
+     }
+    },
+    "far": {
+     "aheadOfCollisionMM": {
+      "absP50P95P99": [
+       86.148,
+       109.765,
+       136.939
+      ],
+      "max": -16.844,
+      "min": -144.65
+     },
+     "bossProudMM": {
+      "absP50P95P99": [
+       208.415,
+       208.467,
+       208.475
+      ],
+      "max": 208.478,
+      "min": 208.351
+     },
+     "bronze": {
+      "missing": 0,
+      "radialErrorMM": {
+       "absP50P95P99": [
+        20.25,
+        26.0,
+        26.0
+       ],
+       "max": 0.0,
+       "min": -26.5
+      }
+     },
+     "collisionMiss": 0,
+     "iron": {
+      "missing": 0,
+      "radialErrorMM": {
+       "absP50P95P99": [
+        20.5,
+        26.5,
+        27.0
+       ],
+       "max": 0.0,
+       "min": -27.5
+      }
+     },
+     "mesh": "bbafc9da84e13c7dcabf47e2ee4ab96d92c1f7e50a86a0fc6264ff290354c6b4",
+     "visibleMM2": {
+      "bronze": 41147,
+      "iron": 72417
+     }
+    },
+    "near": {
+     "aheadOfCollisionMM": {
+      "absP50P95P99": [
+       86.149,
+       105.839,
+       135.873
+      ],
+      "max": -16.723,
+      "min": -144.735
+     },
+     "bossProudMM": {
+      "absP50P95P99": [
+       208.542,
+       208.577,
+       208.596
+      ],
+      "max": 208.607,
+      "min": 208.472
+     },
+     "bronze": {
+      "missing": 0,
+      "radialErrorMM": {
+       "absP50P95P99": [
+        0.5,
+        1.0,
+        1.0
+       ],
+       "max": 0.5,
+       "min": -1.0
+      }
+     },
+     "collisionMiss": 0,
+     "iron": {
+      "missing": 0,
+      "radialErrorMM": {
+       "absP50P95P99": [
+        0.5,
+        1.0,
+        1.5
+       ],
+       "max": 1.0,
+       "min": -1.5
+      }
+     },
+     "mesh": "ca6b5279a38af9b9d6c16bc6871df03f6b1638bde83e33781d8197996cf0be6b",
+     "visibleMM2": {
+      "bronze": 53843,
+      "iron": 79726
+     }
+    }
+   },
+   "TmMothArmsJamb": {
+    "change": {
+     "commonMetalMM2": 220752,
+     "farMinusNearMM": {
+      "absP50P95P99": [
+       0.318,
+       15.96,
+       32.244
+      ],
+      "max": 74.132,
+      "min": -45.583
+     },
+     "materials": {
+      "bronze": {
+       "gained": 1,
+       "iou": 0.714765,
+       "lost": 10211,
+       "radialDifferenceMM": {
+        "absP50P95P99": [
+         10.5,
+         13.5,
+         13.5
+        ],
+        "max": 0.5,
+        "min": -14.0
+       }
+      },
+      "iron": {
+       "gained": 10513,
+       "iou": 0.844964,
+       "lost": 23422,
+       "radialDifferenceMM": {
+        "absP50P95P99": [
+         18.0,
+         23.5,
+         24.0
+        ],
+        "max": 0.5,
+        "min": -24.5
+       }
+      }
+     }
+    },
+    "far": {
+     "aheadOfCollisionMM": {
+      "absP50P95P99": [
+       70.404,
+       99.069,
+       146.096
+      ],
+      "max": 153.597,
+      "min": -133.441
+     },
+     "bossProudMM": {
+      "absP50P95P99": [
+       135.836,
+       135.904,
+       135.915
+      ],
+      "max": 135.919,
+      "min": 135.751
+     },
+     "bronze": {
+      "missing": 0,
+      "radialErrorMM": {
+       "absP50P95P99": [
+        10.5,
+        13.5,
+        14.0
+       ],
+       "max": 0.5,
+       "min": -14.0
+      }
+     },
+     "collisionMiss": 0,
+     "iron": {
+      "missing": 0,
+      "radialErrorMM": {
+       "absP50P95P99": [
+        18.5,
+        24.0,
+        24.5
+       ],
+       "max": 0.5,
+       "min": -24.5
+      }
+     },
+     "mesh": "d287f4d90ce044ce074e9aa9883044b477d8460c6a05c69e43b31b58c4a345fd",
+     "pinsMM2": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "visibleMM2": {
+      "bronze": 25591,
+      "iron": 195463
+     }
+    },
+    "near": {
+     "aheadOfCollisionMM": {
+      "absP50P95P99": [
+       70.262,
+       111.692,
+       146.112
+      ],
+      "max": 154.182,
+      "min": -134.865
+     },
+     "bossProudMM": {
+      "absP50P95P99": [
+       135.983,
+       136.034,
+       136.044
+      ],
+      "max": 136.049,
+      "min": 135.868
+     },
+     "bronze": {
+      "missing": 0,
+      "radialErrorMM": {
+       "absP50P95P99": [
+        0.5,
+        1.0,
+        1.0
+       ],
+       "max": 0.5,
+       "min": -1.0
+      }
+     },
+     "collisionMiss": 0,
+     "iron": {
+      "missing": 0,
+      "radialErrorMM": {
+       "absP50P95P99": [
+        0.5,
+        1.0,
+        1.0
+       ],
+       "max": 0.5,
+       "min": -1.0
+      }
+     },
+     "mesh": "93c45aef6fed4818aa92a2581abdcbacc5ce1ae0dfc324e9ef7cf2af27d10c6e",
+     "pinsMM2": [
+      1235,
+      1252,
+      1243,
+      1237
+     ],
+     "visibleMM2": {
+      "bronze": 35801,
+      "iron": 208372
+     }
+    }
+   }
+  },
+  {
+   "MothPell": {
+    "change": {
+     "commonMetalMM2": 129112,
+     "farMinusNearMM": {
+      "absP50P95P99": [
+       0.148,
+       11.755,
+       27.951
+      ],
+      "max": 48.425,
+      "min": -22.052
+     },
+     "materials": {
+      "bronze": {
+       "gained": 90,
+       "iou": 0.982141,
+       "lost": 867,
+       "radialDifferenceMM": {
+        "absP50P95P99": [
+         1.5,
+         3.0,
+         3.0
+        ],
+        "max": 1.5,
+        "min": -3.5
+       }
+      },
+      "iron": {
+       "gained": 2466,
+       "iou": 0.933506,
+       "lost": 2982,
+       "radialDifferenceMM": {
+        "absP50P95P99": [
+         1.5,
+         2.5,
+         3.0
+        ],
+        "max": 1.5,
+        "min": -3.0
+       }
+      }
+     }
+    },
+    "far": {
+     "aheadOfCollisionMM": {
+      "absP50P95P99": [
+       3.152,
+       62.222,
+       84.677
+      ],
+      "max": -0.253,
+      "min": -91.515
+     },
+     "bossProudMM": {
+      "absP50P95P99": [
+       208.44,
+       208.491,
+       208.498
+      ],
+      "max": 208.501,
+      "min": 208.36
+     },
+     "bronze": {
+      "missing": 0,
+      "radialErrorMM": {
+       "absP50P95P99": [
+        2.5,
+        3.0,
+        3.5
+       ],
+       "max": 0.0,
+       "min": -3.5
+      }
+     },
+     "collisionMiss": 0,
+     "iron": {
+      "missing": 0,
+      "radialErrorMM": {
+       "absP50P95P99": [
+        2.5,
+        3.5,
+        4.0
+       ],
+       "max": 0.5,
+       "min": -4.0
+      }
+     },
+     "mesh": "673104e56440889f9ee64ef0d7f793007a317623ffcca9292584736fdb41493f",
+     "visibleMM2": {
+      "bronze": 52718,
+      "iron": 78950
+     }
+    },
+    "near": {
+     "aheadOfCollisionMM": {
+      "absP50P95P99": [
+       3.191,
+       62.22,
+       83.212
+      ],
+      "max": -0.242,
+      "min": -89.752
+     },
+     "bossProudMM": {
+      "absP50P95P99": [
+       208.542,
+       208.576,
+       208.592
+      ],
+      "max": 208.598,
+      "min": 208.472
+     },
+     "bronze": {
+      "missing": 0,
+      "radialErrorMM": {
+       "absP50P95P99": [
+        0.5,
+        1.5,
+        1.5
+       ],
+       "max": 0.5,
+       "min": -1.5
+      }
+     },
+     "collisionMiss": 0,
+     "iron": {
+      "missing": 0,
+      "radialErrorMM": {
+       "absP50P95P99": [
+        1.0,
+        1.5,
+        2.0
+       ],
+       "max": 1.0,
+       "min": -2.0
+      }
+     },
+     "mesh": "66dd2aca0a33cce3a82ffb7c060fd080d2070b81932ab9a90ad340d18f0de7b0",
+     "visibleMM2": {
+      "bronze": 53495,
+      "iron": 79466
+     }
+    }
+   },
+   "TmMothArmsJamb": {
+    "change": {
+     "commonMetalMM2": 241265,
+     "farMinusNearMM": {
+      "absP50P95P99": [
+       0.163,
+       5.257,
+       11.377
+      ],
+      "max": 36.148,
+      "min": -45.583
+     },
+     "materials": {
+      "bronze": {
+       "gained": 79,
+       "iou": 0.968394,
+       "lost": 1037,
+       "radialDifferenceMM": {
+        "absP50P95P99": [
+         1.5,
+         2.5,
+         3.0
+        ],
+        "max": 1.0,
+        "min": -3.0
+       }
+      },
+      "iron": {
+       "gained": 1438,
+       "iou": 0.981973,
+       "lost": 2343,
+       "radialDifferenceMM": {
+        "absP50P95P99": [
+         1.5,
+         2.5,
+         3.0
+        ],
+        "max": 1.5,
+        "min": -3.5
+       }
+      }
+     }
+    },
+    "far": {
+     "aheadOfCollisionMM": {
+      "absP50P95P99": [
+       16.83,
+       72.812,
+       73.515
+      ],
+      "max": -0.401,
+      "min": -98.785
+     },
+     "bossProudMM": {
+      "absP50P95P99": [
+       135.838,
+       135.909,
+       135.919
+      ],
+      "max": 135.922,
+      "min": 135.751
+     },
+     "bronze": {
+      "missing": 0,
+      "radialErrorMM": {
+       "absP50P95P99": [
+        2.0,
+        3.5,
+        3.5
+       ],
+       "max": 0.5,
+       "min": -3.5
+      }
+     },
+     "collisionMiss": 0,
+     "iron": {
+      "missing": 0,
+      "radialErrorMM": {
+       "absP50P95P99": [
+        2.5,
+        3.5,
+        3.5
+       ],
+       "max": 0.5,
+       "min": -3.5
+      }
+     },
+     "mesh": "ce855b34f2c498976da34523e84e18fb6d3b7a10ba17ba9d9b724821e0668fd6",
+     "pinsMM2": [
+      1126,
+      1139,
+      1128,
+      1126
+     ],
+     "visibleMM2": {
+      "bronze": 34273,
+      "iron": 207393
+     }
+    },
+    "near": {
+     "aheadOfCollisionMM": {
+      "absP50P95P99": [
+       16.866,
+       72.668,
+       73.412
+      ],
+      "max": -0.41,
+      "min": -98.807
+     },
+     "bossProudMM": {
+      "absP50P95P99": [
+       135.982,
+       136.034,
+       136.043
+      ],
+      "max": 136.048,
+      "min": 135.868
+     },
+     "bronze": {
+      "missing": 0,
+      "radialErrorMM": {
+       "absP50P95P99": [
+        0.5,
+        1.5,
+        1.5
+       ],
+       "max": 0.5,
+       "min": -1.5
+      }
+     },
+     "collisionMiss": 0,
+     "iron": {
+      "missing": 0,
+      "radialErrorMM": {
+       "absP50P95P99": [
+        1.0,
+        1.5,
+        1.5
+       ],
+       "max": 0.5,
+       "min": -2.0
+      }
+     },
+     "mesh": "417cfd21585f5688da201547ed0a52fd03c994b0c5a9110488ab8510bb56b9be",
+     "pinsMM2": [
+      1154,
+      1164,
+      1156,
+      1151
+     ],
+     "visibleMM2": {
+      "bronze": 35231,
+      "iron": 208298
+     }
+    }
+   }
+  }
+ ],
+ "exports": {
+  "changed": {
+   "Exterior/Data/meshes/Argonia/Gideon/ARGGidMothPell.nif": [
+    "ca6b5279a38af9b9d6c16bc6871df03f6b1638bde83e33781d8197996cf0be6b",
+    "66dd2aca0a33cce3a82ffb7c060fd080d2070b81932ab9a90ad340d18f0de7b0"
+   ],
+   "Exterior/Data/meshes/Argonia/Gideon/ARGGidMothPell_lod_0.nif": [
+    "bbafc9da84e13c7dcabf47e2ee4ab96d92c1f7e50a86a0fc6264ff290354c6b4",
+    "673104e56440889f9ee64ef0d7f793007a317623ffcca9292584736fdb41493f"
+   ],
+   "Exterior/Data/meshes/Argonia/Gideon/ARGGidTmMothArmsJamb.nif": [
+    "93c45aef6fed4818aa92a2581abdcbacc5ce1ae0dfc324e9ef7cf2af27d10c6e",
+    "417cfd21585f5688da201547ed0a52fd03c994b0c5a9110488ab8510bb56b9be"
+   ],
+   "Exterior/Data/meshes/Argonia/Gideon/ARGGidTmMothArmsJamb_lod_0.nif": [
+    "d287f4d90ce044ce074e9aa9883044b477d8460c6a05c69e43b31b58c4a345fd",
+    "ce855b34f2c498976da34523e84e18fb6d3b7a10ba17ba9d9b724821e0668fd6"
+   ]
+  },
+  "files": 682
+ },
+ "inputs": [
+  [
+   "fa92dddddac9bff8e28e55c41d05c51ddb5b7e6f3eda382cec50359abf683977",
+   "e9b843af3fe70f423b8658edf584a1c39934c8e5a46796c03c6e14ddb2b29c98",
+   "f972b91c1cd5b34d49e56416c4f434c74e250a02c8dc630e6af1f7d913e1477b"
+  ],
+  [
+   "e1ac06dae19c67987a2637cc9c472d541629f53f41db391fd3d7a216d4a3313f",
+   "c74dc74c1a3601c7516f5962426bc7be04470ac12e9cfff1702a98fe02a6f181",
+   "3cdbe3ddbb6d260059bd33261be85d9dc1df2028bafb17caec30705c9921f02e"
+  ]
+ ],
+ "keys": 238,
+ "layout": 2041,
+ "pieces": {
+  "MothPell": {
+   "0": {
+    "charts": {
+     "bronze": {
+      "after": {
+       "area": 0.09670488625809438,
+       "texelsPerMetre": [
+        1956.8427576879867,
+        2042.3698149855493,
+        2147.347443841768
+       ],
+       "triangles": 351
+      },
+      "before": {
+       "area": 0.09705520938411627,
+       "texelsPerMetre": [
+        1957.9826614439776,
+        2044.6739786533801,
+        2145.5138851023244
+       ],
+       "triangles": 624
+      },
+      "sheet": "939e6aded9e9d46796b1636b1fd1c95617e10c5df557cce5a124b7d582d27e0c",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "cord": {
+      "after": {
+       "area": 1.3274135340833286,
+       "texelsPerMetre": [
+        4214.486887619751,
+        4352.081375614814,
+        4484.531340700152
+       ],
+       "triangles": 544
+      },
+      "before": {
+       "area": 1.3678174790355657,
+       "texelsPerMetre": [
+        4273.869112196387,
+        4352.782302626688,
+        4438.727018891176
+       ],
+       "triangles": 519
+      },
+      "sheet": "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "endgrain": {
+      "after": {
+       "area": 0.14335173970336546,
+       "texelsPerMetre": [
+        5475.4752399060835,
+        5549.386602935835,
+        5668.785787910245
+       ],
+       "triangles": 53
+      },
+      "before": {
+       "area": 0.12919396477033868,
+       "texelsPerMetre": [
+        5522.530840380894,
+        5553.48635202225,
+        5672.444248575859
+       ],
+       "triangles": 51
+      },
+      "sheet": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "iron": {
+      "after": {
+       "area": 0.37418028416373506,
+       "texelsPerMetre": [
+        1983.555840715823,
+        2007.6603920153257,
+        2129.382617195041
+       ],
+       "triangles": 860
+      },
+      "before": {
+       "area": 0.6478640929395737,
+       "texelsPerMetre": [
+        1989.130097094386,
+        2045.6977662366323,
+        2118.7099396093417
+       ],
+       "triangles": 1155
+      },
+      "sheet": "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "oak": {
+      "after": {
+       "area": 2.967338307190509,
+       "texelsPerMetre": [
+        2217.5825786927867,
+        2248.416893651379,
+        2281.182730688075
+       ],
+       "triangles": 248
+      },
+      "before": {
+       "area": 3.432607500386116,
+       "texelsPerMetre": [
+        2220.681853265815,
+        2250.490592969315,
+        2373.227196674625
+       ],
+       "triangles": 300
+      },
+      "sheet": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "straw": {
+      "after": {
+       "area": 1.6919320195810013,
+       "texelsPerMetre": [
+        922.8667059597184,
+        1022.9448745279998,
+        1178.4032728477532
+       ],
+       "triangles": 982
+      },
+      "before": {
+       "area": 1.5833148395060321,
+       "texelsPerMetre": [
+        923.1426002707523,
+        1023.6333086432528,
+        1178.1203180906493
+       ],
+       "triangles": 883
+      },
+      "sheet": "4086ecfc5b5567ef9af7f5bcfb8251791d83b66361d488a0287eb96ed895426b",
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    },
+    "materials": [
+     8,
+     8
+    ],
+    "triangles": [
+     4458,
+     3964
+    ]
+   },
+   "1": {
+    "charts": {
+     "bronze": {
+      "after": {
+       "area": 0.1525390088387624,
+       "texelsPerMetre": [
+        1987.1254428677908,
+        2039.3579178952025,
+        2107.980315951647
+       ],
+       "triangles": 86
+      },
+      "before": {
+       "area": 0.1281915953194506,
+       "texelsPerMetre": [
+        1917.7237735581202,
+        2043.7851599167889,
+        2105.7094194239476
+       ],
+       "triangles": 26
+      },
+      "sheet": "939e6aded9e9d46796b1636b1fd1c95617e10c5df557cce5a124b7d582d27e0c",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "cord": {
+      "after": {
+       "area": 1.3303944350914987,
+       "texelsPerMetre": [
+        4214.238857215883,
+        4355.491763063197,
+        4498.5946528826735
+       ],
+       "triangles": 212
+      },
+      "before": {
+       "area": 1.195353822150196,
+       "texelsPerMetre": [
+        4319.317298333771,
+        4358.865476740753,
+        4405.3809404446565
+       ],
+       "triangles": 60
+      },
+      "sheet": "9e6446116c8246d3a827f3f40069ba3cc5056d1b794fee2092394f6b8b46062f",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "drift": {
+      "after": {
+       "area": 1.848014129151238,
+       "texelsPerMetre": [
+        950.2914079826382,
+        1058.0944414448718,
+        1221.8855996135449
+       ],
+       "triangles": 64
+      },
+      "before": {
+       "area": 1.7554449970449904,
+       "texelsPerMetre": [
+        949.3688232375719,
+        1058.6181638271144,
+        1217.5067342843981
+       ],
+       "triangles": 32
+      },
+      "sheet": "8e1a923ef335c8304edf00ea674ec4722253e14c76f0387ebeeca285ec6d8ea1",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "endgrain": {
+      "after": {
+       "area": 0.16964305598204882,
+       "texelsPerMetre": [
+        5473.430103170403,
+        5532.333467813419,
+        5627.495897865315
+       ],
+       "triangles": 20
+      },
+      "before": {
+       "area": 0.14158169287031475,
+       "texelsPerMetre": [
+        5473.430103170403,
+        5536.51102441228,
+        5627.495897865315
+       ],
+       "triangles": 16
+      },
+      "sheet": "feb78e1d03381e68e76140400db53ebbabe62fe4ca3cb9f56027fd9af70511eb",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "iron": {
+      "after": {
+       "area": 0.9448909312273684,
+       "texelsPerMetre": [
+        1987.3304863254061,
+        2047.8234708735627,
+        2124.4837293707665
+       ],
+       "triangles": 236
+      },
+      "before": {
+       "area": 0.8608177465077056,
+       "texelsPerMetre": [
+        1975.535345216878,
+        2048.6608894103547,
+        2103.678846146708
+       ],
+       "triangles": 60
+      },
+      "sheet": "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "oak": {
+      "after": {
+       "area": 3.1159131240199187,
+       "texelsPerMetre": [
+        2216.593087566204,
+        2245.8338892864826,
+        2264.8472047021933
+       ],
+       "triangles": 132
+      },
+      "before": {
+       "area": 3.4975412943556585,
+       "texelsPerMetre": [
+        2199.891718495678,
+        2246.21905166806,
+        2317.3915320568035
+       ],
+       "triangles": 76
+      },
+      "sheet": "e6c56c524bcf1e98bffbc63a049fcfcd53204cc90acd008dc1f01515f5f0f9a6",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "straw": {
+      "after": {
+       "area": 1.691997811535132,
+       "texelsPerMetre": [
+        919.9138827665935,
+        1024.7000275772336,
+        1180.5936451149562
+       ],
+       "triangles": 156
+      },
+      "before": {
+       "area": 1.6062530627386165,
+       "texelsPerMetre": [
+        922.4655775594289,
+        1021.9090096571299,
+        1207.5795655045422
+       ],
+       "triangles": 52
+      },
+      "sheet": "4086ecfc5b5567ef9af7f5bcfb8251791d83b66361d488a0287eb96ed895426b",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "wicker": {
+      "after": {
+       "area": 0.6131598447239055,
+       "texelsPerMetre": [
+        1287.4753890554794,
+        1370.8971864557304,
+        1557.6195120178816
+       ],
+       "triangles": 124
+      },
+      "before": {
+       "area": 0.5699574830957018,
+       "texelsPerMetre": [
+        1294.5908952660561,
+        1323.4425842583478,
+        1567.5539620250254
+       ],
+       "triangles": 44
+      },
+      "sheet": "738180d41c11fe04205d2227e0296e85a9e7818d2596ca6b1b468cc852286a68",
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    },
+    "materials": [
+     8,
+     8
+    ],
+    "triangles": [
+     366,
+     1030
+    ]
+   },
+   "boxes": [
+    1,
+    12
+   ],
+   "placed": 2
+  },
+  "TmMothArmsJamb": {
+   "0": {
+    "charts": {
+     "bronze": {
+      "after": {
+       "area": 0.08379564507983549,
+       "texelsPerMetre": [
+        1994.5134578173834,
+        2039.4055986339388,
+        2118.376696914646
+       ],
+       "triangles": 512
+      },
+      "before": {
+       "area": 0.08482504352156638,
+       "texelsPerMetre": [
+        2000.2550985562975,
+        2040.2096880885183,
+        2121.6199418489527
+       ],
+       "triangles": 1026
+      },
+      "sheet": "939e6aded9e9d46796b1636b1fd1c95617e10c5df557cce5a124b7d582d27e0c",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "iron": {
+      "after": {
+       "area": 0.5621949426914434,
+       "texelsPerMetre": [
+        1974.6928662813914,
+        2047.5120333369096,
+        2079.4592439711
+       ],
+       "triangles": 640
+      },
+      "before": {
+       "area": 0.5611998009292074,
+       "texelsPerMetre": [
+        1975.113137811257,
+        2047.147111056808,
+        2079.410358122573
+       ],
+       "triangles": 1084
+      },
+      "sheet": "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    },
+    "materials": [
+     6,
+     6
+    ],
+    "triangles": [
+     3064,
+     2106
+    ]
+   },
+   "1": {
+    "charts": {
+     "bronze": {
+      "after": {
+       "area": 0.12129648052886051,
+       "texelsPerMetre": [
+        2018.858530990939,
+        2041.2936093536073,
+        2072.547184207391
+       ],
+       "triangles": 186
+      },
+      "before": {
+       "area": 0.08761413946469218,
+       "texelsPerMetre": [
+        1960.1522119329215,
+        2040.4230316750622,
+        2070.363110472915
+       ],
+       "triangles": 32
+      },
+      "sheet": "939e6aded9e9d46796b1636b1fd1c95617e10c5df557cce5a124b7d582d27e0c",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "iron": {
+      "after": {
+       "area": 0.7058189410836911,
+       "texelsPerMetre": [
+        1972.0248182528549,
+        2047.0204951638354,
+        2067.622324254357
+       ],
+       "triangles": 140
+      },
+      "before": {
+       "area": 0.6631903355278959,
+       "texelsPerMetre": [
+        1944.2334383028196,
+        2048.3907614525738,
+        2059.8157069825047
+       ],
+       "triangles": 62
+      },
+      "sheet": "85b8e4cf9eb908819e7f157eced735534956e84d964543b105f78ad106f95f6f",
+      "size": [
+       2048,
+       2048
+      ]
+     }
+    },
+    "materials": [
+     6,
+     6
+    ],
+    "triangles": [
+     178,
+     410
+    ]
+   },
+   "boxes": [
+    4,
+    8
+   ],
+   "placed": 1
+  }
+ },
+ "script": "c9271200eaef4e60cab29de89db3e470355ad72e54332c430e63f6cf0dbba365"
+}
