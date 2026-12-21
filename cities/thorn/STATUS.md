@@ -1,5 +1,11 @@
 # Thorn and Fort Thornmoth · workshop build
 
+## Awaiting owner approval of the new city concept · 21 December 2026
+
+[Review the seven proposed views and their sources](CONCEPT.md). The owner has asked to start the whole city again from concept. Stop here until the owner accepts a direction. Keep the scheduled build paused. No new site layout, kit construction, detailed studies or regrading during this hold. The existing plan, register, measurements and renders below describe the previous iteration. Preserve the stock, assemblies and their evidence for selective reuse. Recheck their applicability against the selected design before crediting any subject.
+
+## Previous build and evidence
+
 ![Actual combined atlas from the inlet](research/Physical/L3-03/court/Inlet-1.jpg)
 
 [Palace approach](research/Physical/L1-01/Forecourt-0.jpg) · [Fort yard](research/Physical/L3-12/Drill-0.jpg) · [Watch wherry](research/Physical/L3-12/RiverWatch-0.jpg) · [Field road](research/Physical/L1-01/Paddies-1.jpg) · [Interior studies](research/Physical/L1-01/comparison.md) · [Generated concept](research/Physical/L1-01/south.png)

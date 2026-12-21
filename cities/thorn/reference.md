@@ -1,5 +1,7 @@
 # Thorn · the city at the end of the grain bridge
 
+**Superseded for composition on 21 December 2026.** See the [new concept review](CONCEPT.md). The controls and prompts below belong to the previous build. Retain the source records and review each design choice again after approval.
+
 **Written reference, 20 December 2026.** Use this file as a brief for the workshop. [Game requirements](game.md) govern services, residents, quests and changes of state. [Fort Thornmoth](fort.md) sets the garrison, access, law and toll scenes from the same [game snapshot](https://github.com/jtattersall09403/skyrim-argonia/blob/ba5dc3afb28ac248a4a1ccd096787cce285bf86b/newworld/story/data/db/place_note.jsonl#L481-L490). [Physical references](evidence.md) give the period evidence and identify the extrapolations. This document describes intended views. It carries no claim that an image was generated, a placement was surveyed or a review passed.
 
 ## Control sheet

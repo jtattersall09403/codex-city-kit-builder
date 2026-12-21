@@ -1,0 +1,53 @@
+# Thorn from the saltrice fields to the grain quay
+
+**21 December 2026 · owner review pending.** These seven generated studies propose a direction for the city and its neighbour. The choice concerns the silhouette, building traditions, street density and use of open ground. Hold detailed planning and further construction until the owner chooses. Keep the [earlier work](STATUS.md) available for reuse. No new scores or game changes.
+
+## Overall composition
+
+![From the south over saltrice fields, with the fort on the left and the island quay on the right](concepts/inlet.png)
+
+[South aerial prompt](concepts/inlet.txt) · Inputs in order were the first aerial, [the earlier sketch](study.png) for land and water, the market and the merchant view. Discard the old building markers. The elevated palace should rise through built terraces on the low coastal plain. From the south road, follow the market crowd past the carved hall to the public stair. At the weighing yard the grain route turns out through the eastern gate to the island. Across town a second road serves the small western toll fort. The single Hist stands outside the gates.
+
+This view restores the inlet behind the town. It still compresses the bridge, simplifies the shore and places the fort very close to the wall. Use [the measured coast](terrain/README.md) for all future siting. The two markers are about 159 m apart. Establish both footprints from use, dry ground and routes. Retain navigable water, fort access to the inlet and the southbound road. Check ship and bridge clearance separately. No image settles dimensions, street connections, room count, roof access or capacity.
+
+## Waterfront and skyline
+
+![Across the grain bridge](concepts/harbour.png)
+
+[Harbour prompt](concepts/harbour.txt) · The initial view used the owner's five visual references. Large tapered pylons and receding plastered terraces set the skyline. The ribbed blue caps and single gold dome mark a separate Velothi ensemble. Layer local carved stone into the lower harbour, stairs and foundations. Keep older Ayleid fabric legible at an exposed water cut. The long elevated arcade in this image has no agreed route.
+
+![First aerial with the market, inner keep and temple precinct](concepts/overview.png)
+
+[First aerial prompt](concepts/overview.txt) · Derived from the harbour. Retain the intimate street grain and roofs wrapping the inside of the curtain. The water across the south conflicts with the survey. Follow the southern approach in the opening view.
+
+## A street with a shared water supply
+
+![Merchant houses around a carved public cistern](concepts/merchants.png)
+
+[Merchant prompt](concepts/merchants.txt) · First aerial, harbour and the existing [gable render](research/Physical/L1-01/Forecourt-0.jpg). Try the former palace front as a merchant hall in a short joined tiled row. Keep the crossed ridge, amber glazing, swept eaves and shaded porch local to this run. The bend holds a cistern and seats. The lane continues under occupied rooms. The former role and footprint are open to revision.
+
+## The approach from Fort Thornmoth
+
+![A separate toll fort across the fields from the western gate](concepts/west.png)
+
+[West prompt](concepts/west.txt) · First aerial, harbour and merchant street. Preserve two separate identities. The old Imperial quarter and shrines to the Nine sit inside Thorn. [Fort Thornmoth](fort.md) has its own Archwardens, toll, inhabited ranges, gates, drill ground and water access. The wide fields, repeated insignia and shops opening through the outer defences in this image require correction. Retain a defended wall. Confirm allegiances before designing signs.
+
+## Grain trade and public power
+
+![Carved stone market opposite joined plaster shopfronts leading to the palace stair](concepts/market.png)
+
+[Market prompt](concepts/market.txt) · Harbour, merchant street and first aerial. The public balance, carved stele and channel through the paving mark a working court. Leave room for porters and the path to the Vicecanons. Field claims, rival interests and a corruptible watch give the court its stakes. Resolve the differences in scale and position of the stair, stele and market hall during planning.
+
+## A working edge
+
+![Reed homes with a shared net-mending walk under the curtain](concepts/reed.png)
+
+[Reed prompt](concepts/reed.txt) · Harbour and first aerial. Join the reed dwellings along a common raised walk. It broadens for trap repairs and steps down to dugouts. Preserve the narrow passage past working households. Verify the shoreline, landing, drainage and real bearing of the row after approval.
+
+## Sources and decisions
+
+- The [game brief](game.md), [Arnesian Jungle account](https://github.com/jtattersall09403/skyrim-argonia/blob/ba5dc3afb28ac248a4a1ccd096787cce285bf86b/story/design/world/regions/arnesian-jungle.md#L41-L65) and [Tsonac design](https://github.com/jtattersall09403/skyrim-argonia/blob/ba5dc3afb28ac248a4a1ccd096787cce285bf86b/newworld/places/tsonac/design.md) support a wealthy Argonian-majority trading city, a substantial Dunmer community, an old Imperial quarter and imported stone and carvings. Using Tsonac work for public buildings is a proposal. Argonian ownership and investment should also read at the most expensive addresses.
+- Keep [regional history](https://github.com/jtattersall09403/skyrim-argonia/blob/ba5dc3afb28ac248a4a1ccd096787cce285bf86b/story/lore/regions/thornmarsh-and-east.md) distinct from visual borrowing. The vanished Cantemiric Velothi and later Dunmer ties to Tear have separate histories. The palace form imports a construction tradition. Local rulers occupy it.
+- Visual precedents consulted 21 December 2026 include the owner's three Dunmer city sketches, Velothi montage and carved stone hall, plus online images of [Dres compounds](https://www.tamriel-rebuilt.org/content/state-house-dres), [Old Mournhold](https://www.tamriel-rebuilt.org/content/december-2023-art-and-assets-update), [Velothi forms](https://www.tamriel-rebuilt.org/content/poison-song-teaser) and [Murkmire](https://forums.elderscrollsonline.com/en/discussion/424620/datamined-murkmire-loading-screens-and-locations). The prompts use these for shape, colour and construction cues. The studies and fan precedents carry no historical authority.
+
+After signoff start a fresh block and open-space inventory. Establish the joined frontages and corner turns together with the use, focus, material, fixed dressing and clear passage of each street, alley, landing and yard. Give each a generated study and matching built views, and account for every residual strip. Check existing stock and room assemblies against the new requirements, including both sites at all three levels.
