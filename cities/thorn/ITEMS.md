@@ -78,3 +78,7 @@ with all three walk stations reached; a deliberate overlap refused the
 batch. Earlier Riana and Ulvarys geometric receipts replayed successfully.
 Actual native items, free-floor mixes, runtime physics settling, and
 Ulvarys full-room plan drawing memory use remain to be verified.
+
+## Exact independent shelf boards · 21 December 2026
+
+The [game-side adapter update](https://github.com/jtattersall09403/skyrim-argonia/commit/f068089da2c99fcd1776626cef20f05d1c55f7cd) selects each verified board using its actual support height and identity. The city handoff now preserves the exact `support_z_m` field. The [two measured wide/narrow fixtures](research/Physical/L1-01/Indoor/DresLedgerShelf/README.md) provide actual near/mid and collision surfaces. All six boards passed identity, readback and bearing checks. One full Riana room solve placed three synthetic forms, with zero overlaps and nine stations reached. Ulvarys has direct support proof and separate 15-station room evidence. Native record resolution and runtime remain outstanding.

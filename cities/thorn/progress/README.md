@@ -6,15 +6,15 @@
 **Earlier design: 3/22 subjects reached 90% or above in recorded reviews.**
 The current count uses measured and visually reviewed evidence for the approved redesign. The earlier scores remain visible for reference and can guide reassessment.
 
-**2026-12-21 15:39 UTC** · Planted stele, fitted reed piles, Old Keep ashlar, separate fort far cut and actual native field crossing and cistern exports. Field mouth grades and visual detail, placed homes and native forms remain unresolved. No new accepted grade.
+**2026-12-21 16:04 UTC** · Graded field mouth and seam correction verified across all 40 draft placements; crop, real wet terrain and shelf visual review open
 
-![Latest workshop render](../research/Physical/merchant/stele/eye.jpg)
+![Latest workshop render](../research/Physical/fields-crossing/grade/mouth.jpg)
 
 **Next checks**
 
-- L1-01 · Finish L1-01 cultural coverage: joined waterfront row, Barsaebic foundation, shrine flank and more natural rice. Complete twelve native pairs on field crossing, correct face overlap and skew hull cost, grade adapt all 40 mouth levels and retest native bore/route. Reconcile room identities/native obligations; installed grade, skyline and nine displaced use placements remain unresolved. Current grades only from explicit measured visual review.
+- L1-01 · Finish natural low-cost rice and verify real drainage and installed field grade; close the shelf visual loop in isolated renderer passes, paired native crops and mid/alternate context; complete joined eastern backs, climb, skyline and nine displaced uses. Keep evidence for grade and actual terrain/runtime verification. Re-review only on full current scope.
 
-[Fields Crossing](../research/Physical/fields-crossing/README.md) · [Stele](../research/Physical/merchant/stele/README.md) · [Reed Stilt](../research/Physical/reed-stilt/README.md) · [review.md](../research/Physical/old-keep/review.md) · [World Lod Far](../research/Physical/fort-stock/world-lod-far/README.md) · [REPORT.md](../research/Physical/merchant/overflow-export/REPORT.md) · [Integration](../integration/README.md) · [eye.jpg](../research/Physical/merchant/stele/eye.jpg)
+[Grade](../research/Physical/fields-crossing/grade/README.md) · [summary.json](../research/Physical/fields-crossing/grade/summary.json) · [mouth.jpg](../research/Physical/fields-crossing/grade/mouth.jpg)
 
 ![0 of 22 subjects at 90%](track.svg)
 
@@ -26,7 +26,7 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 
 | Subject | Revised | Earlier |
 |:---|:---|:---|
-| [L1-01 · Cultural references and scale](../research/Physical/fields-crossing/README.md) | Study | [90%](../research/Physical/L1-01/) |
+| [L1-01 · Cultural references and scale](../research/Physical/fields-crossing/grade/README.md) | Study | [90%](../research/Physical/L1-01/) |
 | [L1-02 · Profiles, joints and wear](../research/Physical/merchant/combined-mid/README.md) | Study | [90%](../research/Physical/L1-02/) |
 | [L1-03 · Finishes, markings and vegetation](../research/Physical/merchant/combined-mid/README.md) | Study | [90%](../research/Physical/L1-03/) |
 | [L1-04 · Export and collision](../research/Physical/merchant/combined-mid/README.md) | Study | — |
@@ -62,6 +62,18 @@ The trend covers up to 24 updates of the current design. Refresh this page after
 ## Review trail
 
 [All snapshots](history.jsonl) · [Recording a run](guide.md) · [Previous design](baseline.json)
+
+**2026-12-21 16:04 UTC** · 0/22 at target
+
+Graded field mouth and seam correction verified across all 40 draft placements; crop, real wet terrain and shelf visual review open
+
+[Grade](../research/Physical/fields-crossing/grade/README.md) · [summary.json](../research/Physical/fields-crossing/grade/summary.json) · [mouth.jpg](../research/Physical/fields-crossing/grade/mouth.jpg)
+
+**2026-12-21 16:04 UTC** · 0/22 at target
+
+Connected stilt fronts, Barsaebic foundation, carved shrine, exact shelf-board fitting; shelf full visual comparison, graded fields and site scope open
+
+[Stilt Join](../research/Physical/stilt-join/README.md) · [Barsaebic](../research/Physical/barsaebic/README.md) · [Flank](../research/Physical/velothi/flank/README.md) · [Dresledgershelf](../research/Physical/L1-01/Indoor/DresLedgerShelf/README.md) · [joint-near.jpg](../research/Physical/stilt-join/joint-near.jpg)
 
 **2026-12-21 15:39 UTC** · 0/22 at target
 
@@ -122,15 +134,3 @@ Joined stepped shops and stair pass both meshes; 12 lights retained. Widened can
 The three eastern shops fit inside the south edge with stepped backs in plan. Verified all 12 fittings on the original street. Five mid-distance paving shapes exceeded four lights. Splitting them cleared the box and vertex tests. Street connections, skyline and runtime checks remain open.
 
 [Lamps](../research/Physical/merchant/lamps/README.md) · [zooms.jpg](../research/Physical/merchant/lamps/zooms.jpg) · [east.json](../research/Physical/merchant/lamps/east.json) · [packed.json](../research/Physical/merchant/return/packed.json) · [before.json](../research/Physical/merchant/lamps/before.json) · [views.json](../research/Physical/merchant/lamps/views.json) · [pairs.json](../research/Physical/merchant/lamps/pairs.json) · [cost.json](../research/Physical/merchant/return/cost.json) · [east.jpg](../research/Physical/merchant/lamps/east.jpg)
-
-**2026-12-21 12:56 UTC** · 0/22 at target
-
-Compared 12 close-ups in grey and colour. Restored the five bars on the amber gable at distance. Read back 50 modular Skyrim meshes. The default light assignment fails both cameras. A trial with eight lanterns and four braziers passes the sample plan.
-
-[DETAIL.md](../research/Physical/merchant/return/DETAIL.md) · [zooms.jpg](../research/Physical/merchant/return/zooms.jpg) · [cost.json](../research/Physical/merchant/return/cost.json) · [pairs.json](../research/Physical/merchant/return/pairs.json) · [switch.jpg](../research/Physical/merchant/return/switch.jpg) · [detail.json](../research/Physical/merchant/return/detail.json) · [corner.json](../research/Physical/merchant/return/corner.json) · [spout.jpg](../research/Physical/merchant/return/spout.jpg)
-
-**2026-12-21 12:43 UTC** · 0/22 at target
-
-Turned the shop around the corner and shortened the arch. All five walking routes pass in the test street. The eastern row crosses the site boundary and the palace view is still blocked.
-
-[Return](../research/Physical/merchant/return/README.md) · [fit.json](../research/Physical/merchant/return/fit.json) · [corner.json](../research/Physical/merchant/return/corner.json) · [check.json](../research/Physical/merchant/return/check.json) · [corner.jpg](../research/Physical/merchant/return/corner.jpg)

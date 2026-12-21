@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/73a92b269f6a/city/../buildtmp/shelf21/source/shelf_export.py", line 55, in <module>
+    run(q.root.resolve(),q.out.resolve(),q.writer.resolve())
+  File "/workspace/scratch/73a92b269f6a/city/../buildtmp/shelf21/source/shelf_export.py", line 32, in run
+    b=export.bake(key,np.ones(3),lod,'room')
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/city/work/Thorn/src/export.py", line 123, in bake
+    color=vertex_rgb(key,m,original[start+first],preset)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/city/work/Thorn/src/export.py", line 54, in vertex_rgb
+    rgb=soiling.rgb(material,rows[:,:3],rows[:,3:6],local_bounds(key),preset,soil_strength(),key=key)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/73a92b269f6a/city/work/Thorn/src/soiling.py", line 103, in rgb
+    amount,base,spray,dust,*colour=d['profiles'][preset]
+                                   ~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'room'

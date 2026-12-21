@@ -1,0 +1,399 @@
+{
+ "scope": "Isolated physical stock; no live game references or runtime activation claims.",
+ "writerSHA256": "105c4da6ce4a94c1715efef2bf3b508ea571695bd9e4eda5a1bbde5331d53bd7",
+ "atlas": {
+  "city.json": "fb2246226347900d5931196c9ff2275b3556a086cced1f3b6639faba833622e1",
+  "city1.bin": "24a819d90a9af0e83b152027b637f432d17d2bc796214e3892949b3c2c6ab701",
+  "city0.bin": "800ed3252b7bb7cc75a6576ed6eec663ba7e263f59ffb97c21763925d17b5886"
+ },
+ "keys": {
+  "0": {
+   "file": "ARGGidOldFoundationDrain_soil_street.nif",
+   "sha256": "ee3a8c3bc745efc9e46cac3ef7391a13e372ca245cde697c0a8c3550910e8e81",
+   "shapes": 5,
+   "vertices": 13437,
+   "renderTriangles": 6125,
+   "collisionTriangles": 384,
+   "collisionLayers": [
+    1
+   ],
+   "bytes": 473618,
+   "minHalfUVArea2": 3.5762786865234375e-06,
+   "cornerErrorGameUnits": 0.0,
+   "normalComponentError": 0.003921373977380682,
+   "uvRepeatError": 0.0007061958312988281,
+   "vertexRGBError": 0.0,
+   "shader": [
+    {
+     "material": "splash",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 21.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.550000011920929,
+     "textures": [
+      "textures\\Argonia\\Gideon\\splash.dds",
+      "textures\\Argonia\\Gideon\\splash_n.dds"
+     ]
+    },
+    {
+     "material": "oldstone",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 8.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.33000001311302185,
+     "textures": [
+      "textures\\Argonia\\Gideon\\oldstone.dds",
+      "textures\\Argonia\\Gideon\\oldstone_n.dds"
+     ]
+    },
+    {
+     "material": "patina",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 12.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.4300000071525574,
+     "textures": [
+      "textures\\Argonia\\Gideon\\patina.dds",
+      "textures\\Argonia\\Gideon\\patina_n.dds"
+     ]
+    },
+    {
+     "material": "freestone",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 10.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.3499999940395355,
+     "textures": [
+      "textures\\Argonia\\Gideon\\freestone.dds",
+      "textures\\Argonia\\Gideon\\freestone_n.dds"
+     ]
+    },
+    {
+     "material": "ivory",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 10.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.3499999940395355,
+     "textures": [
+      "textures\\Argonia\\Gideon\\ivory.dds",
+      "textures\\Argonia\\Gideon\\ivory_n.dds"
+     ]
+    }
+   ],
+   "physical": {
+    "render": {
+     "triangles": 6125,
+     "bounds": [
+      [
+       -3.200000047683716,
+       -0.7421877384185791,
+       -0.24249576032161713
+      ],
+      [
+       3.200000047683716,
+       0.7416829466819763,
+       2.6500000953674316
+      ]
+     ],
+     "topProbes": 867,
+     "bearingError_mm": 0.0,
+     "gradeProbes": 867,
+     "bedError_mm": 2.375960350036621,
+     "wallClosureRays": 640,
+     "boreRays": 50,
+     "invertRange": [
+      0.040439993143081665,
+      0.07211999595165253
+     ],
+     "routeSweeps": 4,
+     "drainStopsActor": true
+    },
+    "collision": {
+     "triangles": 384,
+     "bounds": [
+      [
+       -3.2000000640451907,
+       -0.7400000043809414,
+       -0.2399999943738803
+      ],
+      [
+       3.2000000640451907,
+       0.7400000043809414,
+       2.649999892869964
+      ]
+     ],
+     "topProbes": 867,
+     "bearingError_mm": 0.0002384185791015625,
+     "gradeProbes": 867,
+     "bedError_mm": 1.4901161193847656e-05,
+     "wallClosureRays": 640,
+     "boreRays": 50,
+     "invertRange": [
+      0.07255998998880386,
+      0.07255998998880386
+     ],
+     "routeSweeps": 4,
+     "drainStopsActor": true
+    }
+   }
+  },
+  "1": {
+   "file": "ARGGidOldFoundationDrain_soil_street_lod_0.nif",
+   "sha256": "0269e9660c0df84d8fc5264b6d0c05f6e9116c7752ed1639165192d4dec358da",
+   "shapes": 5,
+   "vertices": 8574,
+   "renderTriangles": 3912,
+   "collisionTriangles": 0,
+   "collisionLayers": [],
+   "bytes": 299925,
+   "minHalfUVArea2": 9.816884994506836e-05,
+   "cornerErrorGameUnits": 0.0,
+   "normalComponentError": 0.003921568627451089,
+   "uvRepeatError": 0.0004793405532836914,
+   "vertexRGBError": 0.0,
+   "shader": [
+    {
+     "material": "splash",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 21.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.550000011920929,
+     "textures": [
+      "textures\\Argonia\\Gideon\\splash.dds",
+      "textures\\Argonia\\Gideon\\splash_n.dds"
+     ]
+    },
+    {
+     "material": "oldstone",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 8.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.33000001311302185,
+     "textures": [
+      "textures\\Argonia\\Gideon\\oldstone.dds",
+      "textures\\Argonia\\Gideon\\oldstone_n.dds"
+     ]
+    },
+    {
+     "material": "patina",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 12.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.4300000071525574,
+     "textures": [
+      "textures\\Argonia\\Gideon\\patina.dds",
+      "textures\\Argonia\\Gideon\\patina_n.dds"
+     ]
+    },
+    {
+     "material": "freestone",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 10.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.3499999940395355,
+     "textures": [
+      "textures\\Argonia\\Gideon\\freestone.dds",
+      "textures\\Argonia\\Gideon\\freestone_n.dds"
+     ]
+    },
+    {
+     "material": "ivory",
+     "flags": [
+      2147484417,
+      32801
+     ],
+     "gloss": 10.0,
+     "specularColor": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "specularStrength": 0.3499999940395355,
+     "textures": [
+      "textures\\Argonia\\Gideon\\ivory.dds",
+      "textures\\Argonia\\Gideon\\ivory_n.dds"
+     ]
+    }
+   ],
+   "physical": {
+    "render": {
+     "triangles": 3912,
+     "bounds": [
+      [
+       -3.200000047683716,
+       -0.7400000095367432,
+       -0.23999999463558197
+      ],
+      [
+       3.200000047683716,
+       0.7400000095367432,
+       2.6500000953674316
+      ]
+     ],
+     "topProbes": 867,
+     "bearingError_mm": 0.0,
+     "gradeProbes": 867,
+     "bedError_mm": 1.4901161193847656e-05,
+     "wallClosureRays": 640,
+     "boreRays": 50,
+     "invertRange": [
+      0.040439993143081665,
+      0.07211999595165253
+     ],
+     "routeSweeps": 4,
+     "drainStopsActor": true
+    }
+   }
+  }
+ },
+ "sockets": [
+  [
+   "left",
+   -3.2,
+   0.0,
+   0.0,
+   3.141592653589793
+  ],
+  [
+   "right",
+   3.2,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "bearing",
+   0.0,
+   0.0,
+   2.65,
+   0.0
+  ],
+  [
+   "outflow",
+   0.0,
+   -0.74,
+   0.04,
+   -1.5707963267948966
+  ],
+  [
+   "inflow",
+   0.0,
+   0.74,
+   0.07256,
+   1.5707963267948966
+  ]
+ ],
+ "worldLOD": [
+  {
+   "level": 4,
+   "option": [
+    16,
+    4
+   ],
+   "sha256": "ae0107f775a4c000ae7632df19815857adb4c7a8269781774aa4c46f6f854904",
+   "bytes": 4959,
+   "triangles": 44,
+   "lo": [
+    -224.0,
+    -51.79999923706055,
+    -16.799999237060547
+   ],
+   "hi": [
+    224.0,
+    51.79999923706055,
+    185.5
+   ],
+   "uv": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "level": 8,
+   "option": [
+    12,
+    3
+   ],
+   "sha256": "16803433ed93c7afde45abd996d6221419251c41782a3c8d5d714f8959cd0dbf",
+   "bytes": 3867,
+   "triangles": 36,
+   "lo": [
+    -224.0,
+    -51.79999923706055,
+    -16.799999237060547
+   ],
+   "hi": [
+    224.0,
+    51.79999923706055,
+    185.5
+   ],
+   "uv": [
+    0.0,
+    1.0
+   ]
+  }
+ ]
+}

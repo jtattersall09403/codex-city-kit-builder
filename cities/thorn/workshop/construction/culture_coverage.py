@@ -13,6 +13,7 @@ P=CITY/'blocks/district.json'
 FAMILIES={
  'velothi':('Shrine shaft/crown and shrine-side room',[
   ('Current measured trial','research/Physical/velothi/gilt/README.md'),
+  ('Carved flank trial','research/Physical/velothi/flank/README.md'),
   ('Earlier room view','research/Physical/L1-01/Indoor/HomeThorn_SaintRoris/Service-0.jpg')],
   'Carved flank relief, actually metal-readable dome, sufficiently occupied shrine room, altar and memorial fixed furnishings; actual installed grade and sky composition.'),
  'imperial':('Old keep, Nine, toll and forge',[
@@ -28,12 +29,14 @@ FAMILIES={
   ('Palace refinement','research/Physical/palace/tier-detail/README.md'),
   ('Cistern and handoff','research/Physical/merchant/overflow-export/REPORT.md'),
   ('Planted market stele','research/Physical/merchant/stele/README.md'),
+  ('Barsaebic foundation','research/Physical/barsaebic/README.md'),
   ('Historical palace interior view','research/Physical/L1-01/Indoor/ThornPalace/Entry-0.jpg')],
   'Occupied palace tiers and two pylons in actual design, carved market hall, stonework detail and actual water, shrine skyline, fixed palace and public room furnishing.'),
  'dres':('Battered masonry, ashlar openings and household/interior stock',[
   ('Current joined market','research/Physical/merchant/combined/README.md'),
   ('Interior reveals','research/Physical/L1-01/Indoor/DresReveals/README.md'),
-  ('Fixed reading and ledger trial','research/Physical/L1-01/Indoor/DresCounter/README.md')],
+  ('Fixed reading and ledger trial','research/Physical/L1-01/Indoor/DresCounter/README.md'),
+  ('Three independent shelf boards','research/Physical/L1-01/Indoor/DresLedgerShelf/README.md')],
   'Refine inlaid and worn surfaces, validate other room/house sizes and stairs, support surfaces and native functional reserve contract; actual occupied terrace backs and service space.'),
  'timber':('Raised wet-quarter work and domestic timber',[
   ('Historical shell/joint trial','research/Physical/L1-02/loading.md'),
@@ -41,6 +44,7 @@ FAMILIES={
   'Fresh study of piling and joined raised quay, deck rails, real grade and supporting footing; warehouses, tavern, stealth patrol and paired iron lantern roles; re-review stock and native bindings.'),
  'reed':('Reed housing and wet-ground thresholds',[
   ('Current fitted piling','research/Physical/reed-stilt/README.md'),
+  ('Joined reed-bank row','research/Physical/stilt-join/README.md'),
   ('Historical waterfront view','research/Physical/L3-01/port/Weir-1.jpg')],
   'Fresh reed/stilt study, actual alternative held-back geometry, slope and water contact, roof weathering, fixed furnishing, exact domestic access.'),
 }
@@ -49,8 +53,8 @@ OTHER=[
   'Fresh cut stone/overbuilt abutment study, prove retained fabric and new masonry bearing; do not invent a canonical ruin.'),
  ('Fort Thornmoth: independent Imperial hilltop and service spaces','Current distinct farther cut and packing','research/Physical/fort-stock/world-lod-far/README.md',
   'Installed world cuts and gate piers, hoarding, separate active bar reference, real hill support, yard/rooms, approach and native tests.'),
- ('Saltrice fields and irrigated network','Current five physical crossing stocks','research/Physical/fields-crossing/README.md',
-  'Improve crop and stone detail; graded mouth connection 121mm maximum; actual roots, wet/dry contact, lower collector outfall and six native harvests remain.'),
+ ('Saltrice fields and irrigated network','Current grade-adapted crossing stock','research/Physical/fields-crossing/grade/README.md',
+  'Improve crop and stone detail; installed terrain and wet mouth connection; actual roots, wet/dry contact, lower collector outfall and six native harvests remain.'),
  ('Roads, retaining walls, quays, bridges and designed public spaces','Current plan','blocks/README.md',
   'Physical paired grey/finish study per distinct route and grade; bearing, clear way, actual drainage, all authored outdoor space boundaries and focus.'),
 ]
