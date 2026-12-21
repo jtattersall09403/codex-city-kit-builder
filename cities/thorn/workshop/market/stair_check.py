@@ -1,4 +1,4 @@
-"""PYTHONPATH=kits/thornmarsh:work/Thorn/src python cities/thorn/workshop/market/stair_check.py"""
+"""PYTHONPATH=kits/thornmarsh:work/Thorn/src:cities/thorn python cities/thorn/workshop/market/stair_check.py"""
 import hashlib
 import json
 import os

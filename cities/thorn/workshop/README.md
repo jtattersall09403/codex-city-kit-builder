@@ -27,7 +27,7 @@ The [site manifest](../kit.json) lists each source directory explicitly. Each mo
 For a market sample run the authored script from the checkout root with the prepared modules available. Use a built Thorn materials folder and point `RECAST` at the workshop checkout of recastnavigation for walking checks.
 
 ```sh
-export PYTHONPATH="$PWD/kits/thornmarsh:$PWD/work/Thorn/src:$PWD/tools"
+export PYTHONPATH="$PWD/kits/thornmarsh:$PWD/work/Thorn/src:$PWD/tools:$PWD/cities/thorn"
 export KIT_PROFILE=game OPENBLAS_NUM_THREADS=1
 export SOIL_PLAN="$PWD/cities/thorn/soil.json"
 python cities/thorn/workshop/market/market_sample.py

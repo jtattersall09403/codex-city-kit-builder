@@ -1,0 +1,47 @@
+{
+  "trianglesNearFar": [
+    16815,
+    2090
+  ],
+  "collisionTriangles": 12,
+  "sockets": [
+    [
+      "rill-head",
+      12.0,
+      0.0,
+      -0.032,
+      3.141592653589793
+    ],
+    [
+      "rill-outlet",
+      -6.0,
+      -20.0,
+      -0.066,
+      0.0
+    ]
+  ],
+  "totalPerStream": 521686,
+  "floorGridMM": 50,
+  "acrossRillMM": 10,
+  "channelLengthM": 29.2819,
+  "byLOD": [
+    {
+      "lod": 0,
+      "fallMM": 33.993,
+      "maxSectionMM": 76.031,
+      "maxSupportDeltaMM": 65.997,
+      "levelRadiusM": 5,
+      "levelProbes": 31428,
+      "maxLevelErrorMM": 0.0
+    },
+    {
+      "lod": 1,
+      "fallMM": 33.993,
+      "maxSectionMM": 56.495,
+      "maxSupportDeltaMM": 65.997,
+      "levelRadiusM": 5,
+      "levelProbes": 31428,
+      "maxLevelErrorMM": 0.0
+    }
+  ]
+}

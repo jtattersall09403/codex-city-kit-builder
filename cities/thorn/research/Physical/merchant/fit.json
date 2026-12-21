@@ -1,0 +1,2010 @@
+{
+ "note": "Draft only. XY east north in metres. Search 0.5 m cistern grid [-8,+18] by [-21,+5] within 21 m of existing centre. L1 fit only. Force ray from (.85,-18.5) through (12.8,4.8) toward each target, with 5m radius at (8.5,-10). Reject conflicts with FortRoad, NineWay, NineCourt, Coldbrine, ClaimsStair, Cardruhn reserve and curtain. Minimise one unit per m2 of other plots on row, apron and basin, four on passage exit, three per m2 of solid row in Market, 0.4 for GableRow/TollArch/Petitioners, 0.6 for unused old MerchantHall area and three units per m of shift. Subareas overlap. A 4.2 m clear passage and a 3 m apron are reserved. The entry arch and trial stair are diagnostics outside the score. Terrain is the unpinned revision replay at 25cm samples. Positive roof-minus-ray is a potential blockage assuming full-height flat roofs, from the approach. Arch margin is analytic below the rear ellipse, before trim. Camera sightlines and route continuity require fresh checks.",
+ "foot": {
+  "bestByMaximumShift": {
+   "3": null,
+   "10": {
+    "score": 404.1,
+    "centre": [
+     -97.0,
+     -121.5
+    ]
+   },
+   "16": {
+    "score": 244.87,
+    "centre": [
+     -96.5,
+     -128.0
+    ]
+   },
+   "21": {
+    "score": 150.89,
+    "centre": [
+     -92.5,
+     -131.5
+    ]
+   }
+  },
+  "proposed": {
+   "cistern": [
+    -92.5,
+    -131.5
+   ],
+   "shift_m": 20.8,
+   "origin": [
+    -97.0252,
+    -119.1804
+   ],
+   "yaw_deg": -20.19537,
+   "eye": [
+    -102.6141,
+    -136.8365
+   ],
+   "archStart": [
+    -85.0121,
+    -123.5992
+   ],
+   "archEnd": [
+    -81.698,
+    -114.5894
+   ],
+   "oldHallArea_m2": 151.03,
+   "rowGap_m": {
+    "FortRoad": 11.621,
+    "Market": 0.0,
+    "ClaimsStair": 19.843,
+    "Coldbrine": 23.126,
+    "shore": 43.239
+   },
+   "feet_m": {
+    "row": {
+     "count": 5408,
+     "range": [
+      3.2948,
+      4.4976
+     ],
+     "southOfUnchangedLine": 2612
+    },
+    "hall": {
+     "count": 2455,
+     "range": [
+      3.7532,
+      4.3429
+     ],
+     "southOfUnchangedLine": 1121
+    },
+    "apron": {
+     "count": 1690,
+     "range": [
+      3.3859,
+      4.5739
+     ],
+     "southOfUnchangedLine": 1606
+    },
+    "cistern": {
+     "count": 1245,
+     "range": [
+      3.7191,
+      4.1993
+     ],
+     "southOfUnchangedLine": 1245
+    },
+    "archClear": {
+     "count": 644,
+     "range": [
+      3.4473,
+      3.7241
+     ],
+     "southOfUnchangedLine": 615
+    },
+    "exit": {
+     "count": 469,
+     "range": [
+      2.7313,
+      3.6772
+     ],
+     "southOfUnchangedLine": 3
+    },
+    "archLane": {
+     "count": 1316,
+     "range": [
+      2.7375,
+      3.7259
+     ],
+     "southOfUnchangedLine": 815
+    },
+    "entryArch": {
+     "count": 236,
+     "range": [
+      4.1913,
+      4.51
+     ],
+     "southOfUnchangedLine": 236
+    },
+    "trialStair": {
+     "count": 2885,
+     "range": [
+      2.4,
+      5.7923
+     ],
+     "southOfUnchangedLine": 0
+    }
+   },
+   "overlaps_m2": {
+    "row": {
+     "plots": {
+      "Canal26": 0.61,
+      "TollClerkReturn1": 0.63,
+      "MerchantHall": 116.87,
+      "Canal10": 10.81
+     },
+     "spaces": {
+      "Market": 0.21,
+      "Cistern": 141.65,
+      "GableRow": 61.31,
+      "SaltCourt": 5.83
+     }
+    },
+    "hall": {
+     "plots": {
+      "Canal26": 0.61,
+      "MerchantHall": 30.56
+     },
+     "spaces": {
+      "Cistern": 82.33,
+      "GableRow": 36.95,
+      "SaltCourt": 3.15
+     }
+    },
+    "apron": {
+     "plots": {
+      "Canal10": 3.05
+     },
+     "spaces": {
+      "Cistern": 33.0,
+      "SaltCourt": 69.55
+     }
+    },
+    "cistern": {
+     "plots": {
+      "TwoLanternsReturn1": 8.33,
+      "Canal05": 5.33,
+      "Canal09": 14.1
+     },
+     "spaces": {
+      "RushWalk": 36.46,
+      "LowerPass": 14.31
+     }
+    },
+    "archClear": {
+     "plots": {
+      "MerchantHall": 39.13
+     },
+     "spaces": {
+      "SaltCourt": 1.19
+     }
+    },
+    "exit": {
+     "plots": {
+      "MerchantHall": 4.68
+     },
+     "spaces": {
+      "Market": 15.0,
+      "GableRow": 9.72
+     }
+    },
+    "archLane": {
+     "plots": {
+      "MerchantHall": 43.81
+     },
+     "spaces": {
+      "Market": 15.0,
+      "GableRow": 9.72,
+      "SaltCourt": 13.79
+     }
+    },
+    "entryArch": {
+     "plots": {
+      "TwoLanternsReturn1": 9.71
+     },
+     "spaces": {
+      "LowerPass": 5.04
+     }
+    },
+    "trialStair": {
+     "plots": {
+      "StoneMarket": 4.96,
+      "Cardruhn": 8.81
+     },
+     "spaces": {
+      "ClaimsStair": 68.92,
+      "Market": 97.8
+     }
+    }
+   },
+   "sightline": {
+    "distance_m": 56.58,
+    "target": [
+     -61.0,
+     -98.5
+    ],
+    "assumedEyeZ": 4.05,
+    "assumedTargetZ": 2.4,
+    "rearSoffitMargin_m": 4.613,
+    "otherPlots": {
+     "TwoLanternsReturn1": {
+      "near_m": 0.0,
+      "roof_z": 8.4,
+      "roof_minus_ray_m": 4.35
+     },
+     "Canal09": {
+      "near_m": 13.97,
+      "roof_z": 8.4,
+      "roof_minus_ray_m": 4.76
+     }
+    }
+   },
+   "trialStairFoot": [
+    -70.2543,
+    -106.6521
+   ],
+   "trialStairToTrueFirst_m": 12.333,
+   "trialStairGapToClaimsStair_m": 0.0
+  },
+  "retainedCistern": {
+   "cistern": [
+    -102.0,
+    -113.0
+   ],
+   "shift_m": 0.0,
+   "origin": [
+    -100.4307,
+    -99.9697
+   ],
+   "yaw_deg": -47.23169,
+   "eye": [
+    -113.4345,
+    -113.1559
+   ],
+   "archStart": [
+    -91.7391,
+    -109.3663
+   ],
+   "archEnd": [
+    -84.6917,
+    -102.8476
+   ],
+   "oldHallArea_m2": 151.03,
+   "rowGap_m": {
+    "FortRoad": 0.0,
+    "Market": 1.09,
+    "ClaimsStair": 16.881,
+    "Coldbrine": 30.412,
+    "shore": 40.372
+   },
+   "feet_m": {
+    "row": {
+     "count": 5407,
+     "range": [
+      2.4,
+      4.1143
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "hall": {
+     "count": 2458,
+     "range": [
+      2.4,
+      4.1143
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "apron": {
+     "count": 1690,
+     "range": [
+      2.4,
+      4.1751
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "cistern": {
+     "count": 1245,
+     "range": [
+      4.1455,
+      4.4502
+     ],
+     "southOfUnchangedLine": 295
+    },
+    "archClear": {
+     "count": 645,
+     "range": [
+      3.3549,
+      4.0593
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "exit": {
+     "count": 469,
+     "range": [
+      2.7906,
+      3.6615
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "archLane": {
+     "count": 1318,
+     "range": [
+      2.7906,
+      4.1143
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "entryArch": {
+     "count": 236,
+     "range": [
+      4.3707,
+      4.5689
+     ],
+     "southOfUnchangedLine": 92
+    },
+    "trialStair": {
+     "count": 2889,
+     "range": [
+      2.4,
+      5.2706
+     ],
+     "southOfUnchangedLine": 0
+    }
+   },
+   "overlaps_m2": {
+    "row": {
+     "plots": {
+      "Canal26": 82.49,
+      "StoneMarket": 1.53,
+      "Canal04": 75.82,
+      "Canal04Return1": 36.56
+     },
+     "spaces": {
+      "FortRoad": 16.8,
+      "GableRow": 21.05,
+      "TollArch": 52.33,
+      "NineWay": 9.83,
+      "Petitioners": 41.52
+     }
+    },
+    "hall": {
+     "plots": {
+      "Canal26": 12.9,
+      "Canal04": 30.21,
+      "Canal04Return1": 36.56
+     },
+     "spaces": {
+      "TollArch": 32.4,
+      "Petitioners": 41.52
+     }
+    },
+    "apron": {
+     "plots": {
+      "Canal26": 11.36,
+      "TollClerkReturn1": 20.31
+     },
+     "spaces": {
+      "Cistern": 4.72,
+      "FortRoad": 14.12,
+      "GableRow": 14.83,
+      "TollArch": 33.91,
+      "Petitioners": 6.35
+     }
+    },
+    "cistern": {
+     "plots": {},
+     "spaces": {
+      "Cistern": 78.53
+     }
+    },
+    "archClear": {
+     "plots": {
+      "Canal26": 37.56
+     },
+     "spaces": {
+      "GableRow": 2.76
+     }
+    },
+    "exit": {
+     "plots": {
+      "Canal26": 9.68,
+      "StoneMarket": 19.72
+     },
+     "spaces": {}
+    },
+    "archLane": {
+     "plots": {
+      "Canal26": 52.56,
+      "StoneMarket": 19.72
+     },
+     "spaces": {
+      "Cistern": 0.54,
+      "GableRow": 9.49
+     }
+    },
+    "entryArch": {
+     "plots": {
+      "Canal10": 8.88
+     },
+     "spaces": {
+      "Cistern": 4.56,
+      "SaltCourt": 1.31
+     }
+    },
+    "trialStair": {
+     "plots": {
+      "StoneMarket": 21.71,
+      "Cardruhn": 30.84
+     },
+     "spaces": {
+      "ClaimsStair": 65.43,
+      "Market": 62.5
+     }
+    }
+   },
+   "sightline": {
+    "distance_m": 54.44,
+    "target": [
+     -61.0,
+     -98.5
+    ],
+    "assumedEyeZ": 4.05,
+    "assumedTargetZ": 2.4,
+    "rearSoffitMargin_m": 4.649,
+    "otherPlots": {
+     "Canal26": {
+      "near_m": 18.47,
+      "roof_z": 8.4,
+      "roof_minus_ray_m": 4.91
+     },
+     "StoneMarket": {
+      "near_m": 31.6,
+      "roof_z": 9.4,
+      "roof_minus_ray_m": 6.31
+     },
+     "Canal10": {
+      "near_m": 0.0,
+      "roof_z": 8.4,
+      "roof_minus_ray_m": 4.35
+     }
+    }
+   },
+   "trialStairFoot": [
+    -70.8906,
+    -100.9794
+   ],
+   "trialStairToTrueFirst_m": 10.197,
+   "trialStairGapToClaimsStair_m": 0.0
+  }
+ },
+ "landing": {
+  "bestByMaximumShift": {
+   "3": null,
+   "10": {
+    "score": 430.14,
+    "centre": [
+     -110.0,
+     -119.0
+    ]
+   },
+   "16": {
+    "score": 299.58,
+    "centre": [
+     -96.5,
+     -128.0
+    ]
+   },
+   "21": {
+    "score": 175.02,
+    "centre": [
+     -92.5,
+     -131.5
+    ]
+   }
+  },
+  "proposed": {
+   "cistern": [
+    -92.5,
+    -131.5
+   ],
+   "shift_m": 20.8,
+   "origin": [
+    -98.4778,
+    -119.816
+   ],
+   "yaw_deg": -13.2692,
+   "eye": [
+    -101.8967,
+    -138.0172
+   ],
+   "archStart": [
+    -86.0195,
+    -122.7539
+   ],
+   "archEnd": [
+    -83.8161,
+    -113.4102
+   ],
+   "oldHallArea_m2": 151.03,
+   "rowGap_m": {
+    "FortRoad": 14.465,
+    "Market": 0.0,
+    "ClaimsStair": 19.715,
+    "Coldbrine": 24.863,
+    "shore": 44.737
+   },
+   "feet_m": {
+    "row": {
+     "count": 5406,
+     "range": [
+      3.4179,
+      4.5877
+     ],
+     "southOfUnchangedLine": 2797
+    },
+    "hall": {
+     "count": 2457,
+     "range": [
+      3.8571,
+      4.4253
+     ],
+     "southOfUnchangedLine": 1258
+    },
+    "apron": {
+     "count": 1687,
+     "range": [
+      3.4464,
+      4.6857
+     ],
+     "southOfUnchangedLine": 1687
+    },
+    "cistern": {
+     "count": 1245,
+     "range": [
+      3.7191,
+      4.1993
+     ],
+     "southOfUnchangedLine": 1245
+    },
+    "archClear": {
+     "count": 646,
+     "range": [
+      3.5429,
+      3.7797
+     ],
+     "southOfUnchangedLine": 528
+    },
+    "exit": {
+     "count": 471,
+     "range": [
+      3.031,
+      3.7229
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "archLane": {
+     "count": 1318,
+     "range": [
+      3.0107,
+      3.781
+     ],
+     "southOfUnchangedLine": 736
+    },
+    "entryArch": {
+     "count": 236,
+     "range": [
+      4.1398,
+      4.4737
+     ],
+     "southOfUnchangedLine": 236
+    },
+    "trialStair": {
+     "count": 2888,
+     "range": [
+      2.4,
+      6.8586
+     ],
+     "southOfUnchangedLine": 0
+    }
+   },
+   "overlaps_m2": {
+    "row": {
+     "plots": {
+      "MerchantHall": 101.03,
+      "Canal10": 20.26
+     },
+     "spaces": {
+      "Market": 0.07,
+      "Cistern": 140.83,
+      "GableRow": 53.63,
+      "SaltCourt": 22.1
+     }
+    },
+    "hall": {
+     "plots": {
+      "MerchantHall": 20.46
+     },
+     "spaces": {
+      "Cistern": 99.28,
+      "GableRow": 27.22,
+      "SaltCourt": 6.64
+     }
+    },
+    "apron": {
+     "plots": {
+      "TwoLanterns": 6.08,
+      "TwoLanternsReturn1": 3.17,
+      "MerchantHall": 2.49
+     },
+     "spaces": {
+      "Cistern": 15.6,
+      "SaltCourt": 78.24,
+      "RushWalk": 0.02
+     }
+    },
+    "cistern": {
+     "plots": {
+      "TwoLanternsReturn1": 8.33,
+      "Canal05": 5.33,
+      "Canal09": 14.1
+     },
+     "spaces": {
+      "RushWalk": 36.46,
+      "LowerPass": 14.31
+     }
+    },
+    "archClear": {
+     "plots": {
+      "MerchantHall": 37.36
+     },
+     "spaces": {
+      "GableRow": 2.78,
+      "SaltCourt": 0.18
+     }
+    },
+    "exit": {
+     "plots": {
+      "Canal26": 1.09,
+      "StoneMarket": 0.11,
+      "MerchantHall": 0.54
+     },
+     "spaces": {
+      "Market": 0.22,
+      "GableRow": 27.43
+     }
+    },
+    "archLane": {
+     "plots": {
+      "Canal26": 1.09,
+      "StoneMarket": 0.11,
+      "MerchantHall": 38.53
+     },
+     "spaces": {
+      "Market": 0.22,
+      "GableRow": 30.21,
+      "SaltCourt": 12.15
+     }
+    },
+    "entryArch": {
+     "plots": {
+      "TwoLanternsReturn1": 8.07,
+      "Canal05": 0.29
+     },
+     "spaces": {
+      "LowerPass": 6.28
+     }
+    },
+    "trialStair": {
+     "plots": {
+      "StoneMarket": 54.7
+     },
+     "spaces": {
+      "ClaimsStair": 64.44,
+      "Market": 57.55,
+      "StepsWest": 3.79
+     }
+    }
+   },
+   "sightline": {
+    "distance_m": 63.07,
+    "target": [
+     -61,
+     -90
+    ],
+    "assumedEyeZ": 4.05,
+    "assumedTargetZ": 6.6,
+    "rearSoffitMargin_m": 2.415,
+    "otherPlots": {
+     "StoneMarket": {
+      "near_m": 51.25,
+      "roof_z": 9.4,
+      "roof_minus_ray_m": 3.28
+     },
+     "TwoLanternsReturn1": {
+      "near_m": 0.0,
+      "roof_z": 8.4,
+      "roof_minus_ray_m": 4.35
+     },
+     "Canal09": {
+      "near_m": 14.44,
+      "roof_z": 8.4,
+      "roof_minus_ray_m": 3.77
+     }
+    }
+   },
+   "trialStairFoot": [
+    -73.4131,
+    -104.1508
+   ],
+   "trialStairToTrueFirst_m": 13.639,
+   "trialStairGapToClaimsStair_m": 0.0
+  },
+  "retainedCistern": {
+   "cistern": [
+    -102.0,
+    -113.0
+   ],
+   "shift_m": 0.0,
+   "origin": [
+    -102.7411,
+    -99.8965
+   ],
+   "yaw_deg": -37.12728,
+   "eye": [
+    -113.2298,
+    -115.1596
+   ],
+   "archStart": [
+    -92.5357,
+    -107.6225
+   ],
+   "archEnd": [
+    -86.7413,
+    -99.9684
+   ],
+   "oldHallArea_m2": 151.03,
+   "rowGap_m": {
+    "FortRoad": 0.0,
+    "Market": 2.913,
+    "ClaimsStair": 17.353,
+    "Coldbrine": 33.431,
+    "shore": 41.581
+   },
+   "feet_m": {
+    "row": {
+     "count": 5406,
+     "range": [
+      2.4,
+      4.1143
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "hall": {
+     "count": 2456,
+     "range": [
+      2.4,
+      4.1143
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "apron": {
+     "count": 1689,
+     "range": [
+      2.4,
+      4.213
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "cistern": {
+     "count": 1245,
+     "range": [
+      4.1455,
+      4.4502
+     ],
+     "southOfUnchangedLine": 295
+    },
+    "archClear": {
+     "count": 645,
+     "range": [
+      3.5793,
+      4.108
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "exit": {
+     "count": 470,
+     "range": [
+      3.1359,
+      3.7363
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "archLane": {
+     "count": 1317,
+     "range": [
+      3.1367,
+      4.1143
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "entryArch": {
+     "count": 236,
+     "range": [
+      4.4313,
+      4.5714
+     ],
+     "southOfUnchangedLine": 148
+    },
+    "trialStair": {
+     "count": 2887,
+     "range": [
+      2.4,
+      8.7215
+     ],
+     "southOfUnchangedLine": 0
+    }
+   },
+   "overlaps_m2": {
+    "row": {
+     "plots": {
+      "Canal26": 77.04,
+      "StoneMarket": 0.01,
+      "TollClerk": 0.58,
+      "TollClerkReturn1": 22.13,
+      "Canal04": 49.15,
+      "Canal04Return1": 25.81
+     },
+     "spaces": {
+      "FortRoad": 43.4,
+      "GableRow": 2.71,
+      "TollArch": 72.46,
+      "NineWay": 4.94,
+      "Petitioners": 39.69
+     }
+    },
+    "hall": {
+     "plots": {
+      "TollClerkReturn1": 7.43,
+      "Canal04": 31.63,
+      "Canal04Return1": 25.81
+     },
+     "spaces": {
+      "TollArch": 61.44,
+      "Petitioners": 27.29
+     }
+    },
+    "apron": {
+     "plots": {
+      "Canal26": 14.13,
+      "TollClerk": 6.32,
+      "TollClerkReturn1": 48.99
+     },
+     "spaces": {
+      "Cistern": 4.7,
+      "GableRow": 8.8,
+      "TollArch": 17.3,
+      "Petitioners": 5.37
+     }
+    },
+    "cistern": {
+     "plots": {},
+     "spaces": {
+      "Cistern": 78.53
+     }
+    },
+    "archClear": {
+     "plots": {
+      "Canal26": 40.32
+     },
+     "spaces": {}
+    },
+    "exit": {
+     "plots": {
+      "Canal26": 24.56,
+      "StoneMarket": 4.84
+     },
+     "spaces": {}
+    },
+    "archLane": {
+     "plots": {
+      "Canal26": 75.79,
+      "StoneMarket": 4.84
+     },
+     "spaces": {
+      "Cistern": 0.52,
+      "GableRow": 1.16
+     }
+    },
+    "entryArch": {
+     "plots": {
+      "Canal10": 4.17
+     },
+     "spaces": {
+      "Cistern": 4.57,
+      "SaltCourt": 6.01
+     }
+    },
+    "trialStair": {
+     "plots": {
+      "StoneMarket": 63.68,
+      "Canal27": 0.46,
+      "Cardruhn": 2.32
+     },
+     "spaces": {
+      "ClaimsStair": 94.69,
+      "Market": 1.33,
+      "StepsWest": 16.54,
+      "StepsEast": 1.45
+     }
+    }
+   },
+   "sightline": {
+    "distance_m": 57.97,
+    "target": [
+     -61,
+     -90
+    ],
+    "assumedEyeZ": 4.05,
+    "assumedTargetZ": 6.6,
+    "rearSoffitMargin_m": 2.303,
+    "otherPlots": {
+     "Canal26": {
+      "near_m": 18.92,
+      "roof_z": 8.4,
+      "roof_minus_ray_m": 3.52
+     },
+     "StoneMarket": {
+      "near_m": 33.55,
+      "roof_z": 9.4,
+      "roof_minus_ray_m": 3.87
+     },
+     "Canal10": {
+      "near_m": 1.45,
+      "roof_z": 8.4,
+      "roof_minus_ray_m": 4.29
+     }
+    }
+   },
+   "trialStairFoot": [
+    -73.482,
+    -95.7079
+   ],
+   "trialStairToTrueFirst_m": 12.79,
+   "trialStairGapToClaimsStair_m": 0.0
+  }
+ },
+ "middle": {
+  "bestByMaximumShift": {
+   "3": null,
+   "10": {
+    "score": 358.94,
+    "centre": [
+     -108.0,
+     -119.5
+    ]
+   },
+   "16": {
+    "score": 336.85,
+    "centre": [
+     -96.5,
+     -128.0
+    ]
+   },
+   "21": {
+    "score": 246.87,
+    "centre": [
+     -91.5,
+     -131.0
+    ]
+   }
+  },
+  "proposed": {
+   "cistern": [
+    -91.5,
+    -131.0
+   ],
+   "shift_m": 20.84,
+   "origin": [
+    -98.8032,
+    -120.0953
+   ],
+   "yaw_deg": -6.5531,
+   "eye": [
+    -100.0701,
+    -138.5714
+   ],
+   "archStart": [
+    -86.0869,
+    -121.5561
+   ],
+   "archEnd": [
+    -84.9913,
+    -112.0188
+   ],
+   "oldHallArea_m2": 151.03,
+   "rowGap_m": {
+    "FortRoad": 16.599,
+    "Market": 0.0,
+    "ClaimsStair": 19.129,
+    "Coldbrine": 26.081,
+    "shore": 45.762
+   },
+   "feet_m": {
+    "row": {
+     "count": 5405,
+     "range": [
+      3.3375,
+      4.6857
+     ],
+     "southOfUnchangedLine": 2898
+    },
+    "hall": {
+     "count": 2456,
+     "range": [
+      3.8872,
+      4.4571
+     ],
+     "southOfUnchangedLine": 1342
+    },
+    "apron": {
+     "count": 1687,
+     "range": [
+      3.436,
+      4.6857
+     ],
+     "southOfUnchangedLine": 1687
+    },
+    "cistern": {
+     "count": 1245,
+     "range": [
+      3.6573,
+      4.1368
+     ],
+     "southOfUnchangedLine": 1245
+    },
+    "archClear": {
+     "count": 643,
+     "range": [
+      3.494,
+      3.8293
+     ],
+     "southOfUnchangedLine": 448
+    },
+    "exit": {
+     "count": 470,
+     "range": [
+      3.2485,
+      3.7765
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "archLane": {
+     "count": 1317,
+     "range": [
+      3.2437,
+      3.8195
+     ],
+     "southOfUnchangedLine": 651
+    },
+    "entryArch": {
+     "count": 235,
+     "range": [
+      4.0016,
+      4.4607
+     ],
+     "southOfUnchangedLine": 235
+    },
+    "trialStair": {
+     "count": 2888,
+     "range": [
+      2.4,
+      8.6064
+     ],
+     "southOfUnchangedLine": 0
+    }
+   },
+   "overlaps_m2": {
+    "row": {
+     "plots": {
+      "TwoLanterns": 0.98,
+      "MerchantHall": 86.09,
+      "Canal10": 24.38
+     },
+     "spaces": {
+      "Market": 0.58,
+      "Cistern": 136.81,
+      "GableRow": 52.48,
+      "SaltCourt": 36.6
+     }
+    },
+    "hall": {
+     "plots": {
+      "MerchantHall": 17.32
+     },
+     "spaces": {
+      "Cistern": 106.94,
+      "GableRow": 23.98,
+      "SaltCourt": 5.36
+     }
+    },
+    "apron": {
+     "plots": {
+      "TwoLanterns": 22.96,
+      "TwoLanternsReturn1": 9.46,
+      "MerchantHall": 12.05
+     },
+     "spaces": {
+      "Cistern": 7.27,
+      "SaltCourt": 53.49,
+      "RushWalk": 0.36
+     }
+    },
+    "cistern": {
+     "plots": {
+      "TwoLanternsReturn1": 3.51,
+      "Canal05": 3.76,
+      "Canal09": 23.78
+     },
+     "spaces": {
+      "RushWalk": 37.21,
+      "LowerPass": 10.28
+     }
+    },
+    "archClear": {
+     "plots": {
+      "MerchantHall": 30.21
+     },
+     "spaces": {
+      "GableRow": 10.11
+     }
+    },
+    "exit": {
+     "plots": {
+      "Canal26": 8.33,
+      "StoneMarket": 1.14
+     },
+     "spaces": {
+      "GableRow": 19.93
+     }
+    },
+    "archLane": {
+     "plots": {
+      "Canal26": 8.33,
+      "StoneMarket": 1.14,
+      "MerchantHall": 35.39
+     },
+     "spaces": {
+      "GableRow": 30.04,
+      "SaltCourt": 7.42
+     }
+    },
+    "entryArch": {
+     "plots": {
+      "TwoLanternsReturn1": 5.42,
+      "Canal05": 2.81
+     },
+     "spaces": {
+      "LowerPass": 6.52
+     }
+    },
+    "trialStair": {
+     "plots": {
+      "StoneMarket": 97.01,
+      "Canal27": 15.5
+     },
+     "spaces": {
+      "ClaimsStair": 21.35,
+      "Market": 21.6,
+      "StepsWest": 25.02
+     }
+    }
+   },
+   "sightline": {
+    "distance_m": 70.41,
+    "target": [
+     -61,
+     -80
+    ],
+    "assumedEyeZ": 4.05,
+    "assumedTargetZ": 10.8,
+    "rearSoffitMargin_m": 0.664,
+    "otherPlots": {
+     "StoneMarket": {
+      "near_m": 46.06,
+      "roof_z": 9.4,
+      "roof_minus_ray_m": 0.93
+     },
+     "TwoLanternsReturn1": {
+      "near_m": 0.0,
+      "roof_z": 8.4,
+      "roof_minus_ray_m": 4.35
+     },
+     "Canal27": {
+      "near_m": 61.63,
+      "roof_z": 16.8,
+      "roof_minus_ray_m": 6.84
+     },
+     "Canal09": {
+      "near_m": 13.72,
+      "roof_z": 8.4,
+      "roof_minus_ray_m": 3.03
+     }
+    }
+   },
+   "trialStairFoot": [
+    -75.7425,
+    -101.6063
+   ],
+   "trialStairToTrueFirst_m": 15.066,
+   "trialStairGapToClaimsStair_m": 0.0
+  },
+  "retainedCistern": {
+   "cistern": [
+    -102.0,
+    -113.0
+   ],
+   "shift_m": 0.0,
+   "origin": [
+    -104.9875,
+    -100.2201
+   ],
+   "yaw_deg": -27.20709,
+   "eye": [
+    -112.6899,
+    -117.0619
+   ],
+   "archStart": [
+    -93.6037,
+    -106.0724
+   ],
+   "archEnd": [
+    -89.2145,
+    -97.5345
+   ],
+   "oldHallArea_m2": 151.03,
+   "rowGap_m": {
+    "FortRoad": 0.0,
+    "Market": 5.894,
+    "ClaimsStair": 19.146,
+    "Coldbrine": 36.573,
+    "shore": 43.396
+   },
+   "feet_m": {
+    "row": {
+     "count": 5407,
+     "range": [
+      2.4,
+      4.1143
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "hall": {
+     "count": 2456,
+     "range": [
+      2.4,
+      4.0676
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "apron": {
+     "count": 1692,
+     "range": [
+      2.8358,
+      4.2275
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "cistern": {
+     "count": 1245,
+     "range": [
+      4.1455,
+      4.4502
+     ],
+     "southOfUnchangedLine": 295
+    },
+    "archClear": {
+     "count": 644,
+     "range": [
+      3.6554,
+      4.0875
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "exit": {
+     "count": 470,
+     "range": [
+      3.4216,
+      3.6999
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "archLane": {
+     "count": 1316,
+     "range": [
+      3.4301,
+      4.1143
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "entryArch": {
+     "count": 234,
+     "range": [
+      4.4256,
+      4.5714
+     ],
+     "southOfUnchangedLine": 223
+    },
+    "trialStair": {
+     "count": 2888,
+     "range": [
+      3.498,
+      11.6701
+     ],
+     "southOfUnchangedLine": 0
+    }
+   },
+   "overlaps_m2": {
+    "row": {
+     "plots": {
+      "Canal26": 55.04,
+      "TollClerk": 20.51,
+      "TollClerkReturn1": 62.02,
+      "Canal04": 18.08,
+      "Canal04Return1": 21.16
+     },
+     "spaces": {
+      "FortRoad": 45.93,
+      "TollArch": 75.72,
+      "Petitioners": 39.46
+     }
+    },
+    "hall": {
+     "plots": {
+      "TollClerkReturn1": 33.34,
+      "Canal04": 18.08,
+      "Canal04Return1": 21.16
+     },
+     "spaces": {
+      "FortRoad": 2.95,
+      "TollArch": 75.71,
+      "Petitioners": 2.35
+     }
+    },
+    "apron": {
+     "plots": {
+      "Canal26": 17.61,
+      "TollClerk": 17.97,
+      "TollClerkReturn1": 44.79
+     },
+     "spaces": {
+      "Cistern": 4.73,
+      "GableRow": 1.78,
+      "TollArch": 13.22,
+      "Petitioners": 5.51
+     }
+    },
+    "cistern": {
+     "plots": {},
+     "spaces": {
+      "Cistern": 78.53
+     }
+    },
+    "archClear": {
+     "plots": {
+      "Canal26": 29.12
+     },
+     "spaces": {
+      "Petitioners": 11.2
+     }
+    },
+    "exit": {
+     "plots": {
+      "Canal26": 19.09
+     },
+     "spaces": {
+      "Petitioners": 10.01,
+      "StepsWest": 0.3
+     }
+    },
+    "archLane": {
+     "plots": {
+      "Canal26": 59.5
+     },
+     "spaces": {
+      "Cistern": 0.53,
+      "Petitioners": 21.99,
+      "StepsWest": 0.3
+     }
+    },
+    "entryArch": {
+     "plots": {},
+     "spaces": {
+      "Cistern": 4.58,
+      "SaltCourt": 10.18
+     }
+    },
+    "trialStair": {
+     "plots": {
+      "StoneMarket": 18.96,
+      "Canal27": 66.22,
+      "Canal11": 5.76
+     },
+     "spaces": {
+      "ClaimsStair": 49.14,
+      "StepsWest": 40.4
+     }
+    }
+   },
+   "sightline": {
+    "distance_m": 63.6,
+    "target": [
+     -61,
+     -80
+    ],
+    "assumedEyeZ": 4.05,
+    "assumedTargetZ": 10.8,
+    "rearSoffitMargin_m": 0.34,
+    "otherPlots": {
+     "Canal26": {
+      "near_m": 23.53,
+      "roof_z": 8.4,
+      "roof_minus_ray_m": 1.85
+     },
+     "StoneMarket": {
+      "near_m": 36.53,
+      "roof_z": 9.4,
+      "roof_minus_ray_m": 1.47
+     },
+     "Canal27": {
+      "near_m": 51.08,
+      "roof_z": 16.8,
+      "roof_minus_ray_m": 7.33
+     },
+     "Canal10": {
+      "near_m": 3.23,
+      "roof_z": 8.4,
+      "roof_minus_ray_m": 4.01
+     }
+    }
+   },
+   "trialStairFoot": [
+    -76.8874,
+    -91.0535
+   ],
+   "trialStairToTrueFirst_m": 17.546,
+   "trialStairGapToClaimsStair_m": 0.0
+  }
+ },
+ "palace": {
+  "bestByMaximumShift": {
+   "3": {
+    "score": 456.73,
+    "centre": [
+     -100.5,
+     -115.5
+    ]
+   },
+   "10": {
+    "score": 322.76,
+    "centre": [
+     -98.0,
+     -122.0
+    ]
+   },
+   "16": {
+    "score": 313.98,
+    "centre": [
+     -98.0,
+     -124.0
+    ]
+   },
+   "21": {
+    "score": 313.98,
+    "centre": [
+     -98.0,
+     -124.0
+    ]
+   }
+  },
+  "proposed": {
+   "cistern": [
+    -98.0,
+    -124.0
+   ],
+   "shift_m": 11.7,
+   "origin": [
+    -106.3225,
+    -113.8518
+   ],
+   "yaw_deg": -1.00928,
+   "eye": [
+    -105.7985,
+    -132.3639
+   ],
+   "archStart": [
+    -93.5245,
+    -114.0773
+   ],
+   "archEnd": [
+    -93.3554,
+    -104.4788
+   ],
+   "oldHallArea_m2": 151.03,
+   "rowGap_m": {
+    "FortRoad": 11.695,
+    "Market": 7.704,
+    "ClaimsStair": 23.209,
+    "Coldbrine": 34.845,
+    "shore": 56.507
+   },
+   "feet_m": {
+    "row": {
+     "count": 5392,
+     "range": [
+      3.7953,
+      4.5648
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "hall": {
+     "count": 2455,
+     "range": [
+      4.0816,
+      4.4712
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "apron": {
+     "count": 1680,
+     "range": [
+      3.9105,
+      4.6537
+     ],
+     "southOfUnchangedLine": 1009
+    },
+    "cistern": {
+     "count": 1246,
+     "range": [
+      3.9493,
+      4.4571
+     ],
+     "southOfUnchangedLine": 1246
+    },
+    "archClear": {
+     "count": 635,
+     "range": [
+      3.9534,
+      4.1143
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "exit": {
+     "count": 465,
+     "range": [
+      3.7357,
+      4.0672
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "archLane": {
+     "count": 1304,
+     "range": [
+      3.7401,
+      4.1143
+     ],
+     "southOfUnchangedLine": 128
+    },
+    "entryArch": {
+     "count": 218,
+     "range": [
+      4.296,
+      4.5714
+     ],
+     "southOfUnchangedLine": 218
+    },
+    "trialStair": {
+     "count": 2888,
+     "range": [
+      3.2938,
+      11.5666
+     ],
+     "southOfUnchangedLine": 0
+    }
+   },
+   "overlaps_m2": {
+    "row": {
+     "plots": {
+      "Canal26": 36.38,
+      "TollClerkReturn1": 6.84,
+      "Canal03": 1.96,
+      "Canal03Return1": 0.52,
+      "Canal10": 39.29
+     },
+     "spaces": {
+      "Cistern": 113.59,
+      "GableRow": 82.59,
+      "TollArch": 5.04,
+      "Petitioners": 6.36,
+      "SaltCourt": 45.32
+     }
+    },
+    "hall": {
+     "plots": {
+      "TollClerkReturn1": 6.84,
+      "Canal10": 16.31
+     },
+     "spaces": {
+      "Cistern": 88.43,
+      "GableRow": 37.17,
+      "TollArch": 4.6,
+      "SaltCourt": 0.25
+     }
+    },
+    "apron": {
+     "plots": {
+      "TwoLanterns": 0.33,
+      "Canal03": 6.36,
+      "MerchantHall": 3.35,
+      "Canal10": 3.14
+     },
+     "spaces": {
+      "Cistern": 44.95,
+      "GableRow": 14.05,
+      "SaltCourt": 28.03,
+      "OldMill": 5.39
+     }
+    },
+    "cistern": {
+     "plots": {
+      "TwoLanternsReturn1": 30.22,
+      "Canal09": 0.42
+     },
+     "spaces": {
+      "Cistern": 4.43,
+      "SaltCourt": 26.6,
+      "RushWalk": 16.86
+     }
+    },
+    "archClear": {
+     "plots": {
+      "Canal26": 22.43
+     },
+     "spaces": {
+      "Cistern": 6.35,
+      "GableRow": 10.71,
+      "Petitioners": 0.83
+     }
+    },
+    "exit": {
+     "plots": {
+      "Canal26": 6.95,
+      "Canal04Return1": 0.5
+     },
+     "spaces": {
+      "Petitioners": 21.95
+     }
+    },
+    "archLane": {
+     "plots": {
+      "Canal26": 29.38,
+      "Canal04Return1": 0.5,
+      "MerchantHall": 0.49
+     },
+     "spaces": {
+      "Cistern": 9.64,
+      "GableRow": 19.53,
+      "Petitioners": 22.79
+     }
+    },
+    "entryArch": {
+     "plots": {
+      "TwoLanterns": 1.25,
+      "TwoLanternsReturn1": 13.5
+     },
+     "spaces": {}
+    },
+    "trialStair": {
+     "plots": {
+      "Canal26": 7.78,
+      "StoneMarket": 13.38,
+      "Canal27": 70.42,
+      "Canal11": 36.09
+     },
+     "spaces": {
+      "Petitioners": 23.75,
+      "StepsWest": 29.06
+     }
+    }
+   },
+   "sightline": {
+    "distance_m": 103.41,
+    "target": [
+     -56.992,
+     -41.1928
+    ],
+    "assumedEyeZ": 4.05,
+    "assumedTargetZ": 29.2,
+    "rearSoffitMargin_m": -3.989,
+    "otherPlots": {
+     "Canal26": {
+      "near_m": 24.58,
+      "roof_z": 8.4,
+      "roof_minus_ray_m": -1.63
+     },
+     "TwoLanternsReturn1": {
+      "near_m": 0.0,
+      "roof_z": 8.4,
+      "roof_minus_ray_m": 4.35
+     },
+     "Canal27": {
+      "near_m": 50.66,
+      "roof_z": 16.8,
+      "roof_minus_ray_m": 0.43
+     },
+     "Canal11": {
+      "near_m": 59.4,
+      "roof_z": 17.8,
+      "roof_minus_ray_m": -0.69
+     },
+     "Vicecanons": {
+      "near_m": 72.67,
+      "roof_z": 26.2,
+      "roof_minus_ray_m": 4.48
+     }
+    }
+   },
+   "trialStairFoot": [
+    -85.1559,
+    -93.2215
+   ],
+   "trialStairToTrueFirst_m": 24.726,
+   "trialStairGapToClaimsStair_m": 6.307
+  },
+  "retainedCistern": {
+   "cistern": [
+    -102.0,
+    -113.0
+   ],
+   "shift_m": 0.0,
+   "origin": [
+    -109.2358,
+    -102.0504
+   ],
+   "yaw_deg": -6.90683,
+   "eye": [
+    -110.6167,
+    -120.5184
+   ],
+   "archStart": [
+    -96.5287,
+    -103.5897
+   ],
+   "archEnd": [
+    -95.3742,
+    -94.0593
+   ],
+   "oldHallArea_m2": 151.03,
+   "rowGap_m": {
+    "FortRoad": 0.0,
+    "Market": 11.538,
+    "ClaimsStair": 24.809,
+    "Coldbrine": 40.694,
+    "shore": 49.655
+   },
+   "feet_m": {
+    "row": {
+     "count": 5407,
+     "range": [
+      2.4,
+      4.1143
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "hall": {
+     "count": 2454,
+     "range": [
+      2.4,
+      4.1143
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "apron": {
+     "count": 1688,
+     "range": [
+      3.6222,
+      4.2317
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "cistern": {
+     "count": 1245,
+     "range": [
+      4.1455,
+      4.4502
+     ],
+     "southOfUnchangedLine": 295
+    },
+    "archClear": {
+     "count": 645,
+     "range": [
+      3.5872,
+      4.0654
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "exit": {
+     "count": 469,
+     "range": [
+      3.3383,
+      3.6571
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "archLane": {
+     "count": 1317,
+     "range": [
+      3.3265,
+      4.1731
+     ],
+     "southOfUnchangedLine": 0
+    },
+    "entryArch": {
+     "count": 234,
+     "range": [
+      4.3666,
+      4.5714
+     ],
+     "southOfUnchangedLine": 234
+    },
+    "trialStair": {
+     "count": 2892,
+     "range": [
+      3.3676,
+      16.4324
+     ],
+     "southOfUnchangedLine": 0
+    }
+   },
+   "overlaps_m2": {
+    "row": {
+     "plots": {
+      "Canal26": 4.42,
+      "TollClerk": 74.75,
+      "TollClerkReturn1": 106.35,
+      "Canal04": 10.63,
+      "Canal04Return1": 22.13
+     },
+     "spaces": {
+      "FortRoad": 0.03,
+      "GableRow": 23.79,
+      "TollArch": 57.94,
+      "Petitioners": 37.88
+     }
+    },
+    "hall": {
+     "plots": {
+      "TollClerk": 4.78,
+      "TollClerkReturn1": 106.35,
+      "Canal04": 1.61
+     },
+     "spaces": {
+      "FortRoad": 0.03,
+      "GableRow": 1.6,
+      "TollArch": 39.24
+     }
+    },
+    "apron": {
+     "plots": {
+      "Canal26": 9.17,
+      "TollClerkReturn1": 23.29
+     },
+     "spaces": {
+      "Cistern": 4.72,
+      "GableRow": 48.61,
+      "TollArch": 11.14,
+      "Petitioners": 8.68
+     }
+    },
+    "cistern": {
+     "plots": {},
+     "spaces": {
+      "Cistern": 78.53
+     }
+    },
+    "archClear": {
+     "plots": {
+      "Canal04": 0.07,
+      "Canal04Return1": 20.8
+     },
+     "spaces": {
+      "TollArch": 2.96,
+      "Petitioners": 16.49
+     }
+    },
+    "exit": {
+     "plots": {
+      "Canal04Return1": 29.4
+     },
+     "spaces": {}
+    },
+    "archLane": {
+     "plots": {
+      "Canal26": 1.27,
+      "Canal04": 0.07,
+      "Canal04Return1": 50.2
+     },
+     "spaces": {
+      "Cistern": 0.51,
+      "TollArch": 5.31,
+      "Petitioners": 24.96
+     }
+    },
+    "entryArch": {
+     "plots": {
+      "TwoLanterns": 1.57
+     },
+     "spaces": {
+      "Cistern": 4.58,
+      "SaltCourt": 8.6
+     }
+    },
+    "trialStair": {
+     "plots": {
+      "Canal04Return1": 9.27,
+      "Canal27": 22.8,
+      "Canal11": 53.78,
+      "Vicecanons": 5.42
+     },
+     "spaces": {
+      "NineWay": 6.35,
+      "Petitioners": 56.55,
+      "CourtWest": 26.32
+     }
+    }
+   },
+   "sightline": {
+    "distance_m": 95.75,
+    "target": [
+     -56.992,
+     -41.1928
+    ],
+    "assumedEyeZ": 4.05,
+    "assumedTargetZ": 29.2,
+    "rearSoffitMargin_m": -4.603,
+    "otherPlots": {
+     "TwoLanterns": {
+      "near_m": 0.0,
+      "roof_z": 9.4,
+      "roof_minus_ray_m": 5.35
+     },
+     "Canal04Return1": {
+      "near_m": 23.41,
+      "roof_z": 14,
+      "roof_minus_ray_m": 3.8
+     },
+     "Canal11": {
+      "near_m": 49.69,
+      "roof_z": 17.8,
+      "roof_minus_ray_m": 0.7
+     },
+     "Vicecanons": {
+      "near_m": 63.03,
+      "roof_z": 26.2,
+      "roof_minus_ray_m": 5.59
+     }
+    }
+   },
+   "trialStairFoot": [
+    -86.0614,
+    -83.7041
+   ],
+   "trialStairToTrueFirst_m": 29.103,
+   "trialStairGapToClaimsStair_m": 5.806
+  }
+ }
+}
