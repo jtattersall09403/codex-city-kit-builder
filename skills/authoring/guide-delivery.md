@@ -4,6 +4,8 @@
 
 Record the selected overall views, requested approvals and unresolved differences before committing to the detailed layout. Trace each block and space from its concept to the land budget, join measurements and placed evidence. At site review publish the [coverage overlay](site.md), named exceptions and paired generated, grey and textured views for every outdoor space. Review each focus and its surroundings at walking height with and without transient activity. Missing studies, broken runs, unintended gaps, inaccessible doors or dressing in the route keep that subject open. A high built percentage alone cannot pass these checks.
 
+Keep a dated, branch-visible progress page for ongoing cities. Record each subject separately with current visual and measurement evidence, previous milestone, recheck reason and next gap. Refresh the timeline every cycle, including failed passes. Mark unassessed subjects pending. Keep pre-redesign measurements distinct and preserve valid unaffected history. Use the city's progress guide if present. Never infer a percentage from time spent, task counts or image generation.
+
 ## Set the work order
 
 Create a fresh work plan for each commission. Assign every acceptance criterion to a stable issue ID. Keep finding, next action, acceptance test, evidence, dependencies in `requires`, criteria in `gates` and links to individual subjects. Log a failure where the shared correction belongs. Link its consequences at other levels. Update after every test, repair and handoff. Preserve closed rows. A tested item can still need work.

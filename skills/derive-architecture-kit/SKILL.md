@@ -11,6 +11,8 @@ Start with an illustration, a map, a written brief or a combination. Produce a f
 
 From the first brief and generated panorama, design the ordinary joined houses and the outdoor spaces together. Show continuous runs turning corners around full blocks, a readable hierarchy of streets, occupied backs and deliberate openings. Give each open space its own use, focal feature, dressing and study, down to the rear lanes. Derive kit roles for making these joins and spaces as well as for the landmarks. Follow [concept review](references/evidence.md) before committing to a plan. Where the client requests approval, present the overall views first and wait before dimensioning or building.
 
+Keep the approved images in sight on every pass. Use [the evidence loop](references/evidence.md) to generate a new matched study, compare all twelve cells with grey and textured renders, repair the source and verify again. Trace [terrain, ownership, banner permissions and working land](references/site.md) through to gameplay. For a furnished commission build all fixed dressing and author the placement of usable furniture and remaining items [inside and out](references/interiors.md). Update the dated [progress record](references/delivery.md) with each review.
+
 ## Establish the brief
 
 1. Record the client’s goals, game and renderer, period, geographic frame, camera reach, required places, exclusions, integration format and target machine. Separate fixed requirements from choices that may adapt. If the only input is prose, draw a dimensioned plan and generate independent views to test the interpretation.

@@ -23,6 +23,10 @@ python src/study_prompt.py --space "Weigh lane from the arch, facing the public 
 python src/study_prompt.py --space --check weigh.txt
 ~~~
 
+## Repeat the visual comparison on each build loop
+
+Keep the approved view, camera and specific features beside the current work. Generate a fresh subject study on each substantive loop, with approved references provided to the generator. Show it inline beside the corresponding build images. Hold the silhouette, ordinary roof grain, sightlines, materials and value range. Document a correction where an image conflicts with geography, room dimensions, an access route or the game's records. Compare all twelve cells individually with corresponding grey and textured geometry. Preserve a failure view and its repaired counterpart. Label studies, measured drawings, offline renders and game captures distinctly. A new study can guide a repair without replacing the approved target.
+
 ## Recover one physical place
 
 1. Split compass panels before subdividing. Exclude borders, captions, scale controls and overlays from measurements. Determine whether each name indicates the observer’s position or the direction of gaze. Test both hypotheses against landmarks, winding, stable neighbours, axial routes, slopes and water.

@@ -1,5 +1,15 @@
 # Fit and audit a complete place
 
+## Read the land and power structure together
+
+Read the current game decisions, local dossier, quest stages, faction states, law, household and service records and actual banner catalogue. Key a register to building, room, stall, field and post IDs. Record title, operator, occupants, access, crime owner and stage effects independently. Link each assertion to a source. Give unresolved titles an explicit unknown value. A builder's ancestry, a local office and provincial government can each imply different rights. Trace opposing parties through public and hidden routes at the hours they use them.
+
+Reserve the correct cloth and service-sign sockets before cutting the wall. Use only documented faction cloth at authorised offices. Keep exact colours, textures, pivots and pose. Check wind, rest angle, sightlines, door sweep and faction changes. Preserve commissioned kit signs at intake, prevent duplicates and keep covert organisations concealed. Reject emblems invented by the image generator.
+
+Where the client authorises grading, work in the registered world frame. Produce testable height deltas against a pinned source, with old and new sections through gates, stairs, water edges and all adjacent buildings. Separate terrain from structural terraces. Check wet masks, joins to untouched land, native quantisation, sightlines, retaining faces, tread sizes, drainage, collision, cart roads and both traversal directions. Reconcile all moved pins, spawns and routes. Maintain the identity and approach of satellite sites.
+
+Trace working countryside from source to production, storage and market. Connect each field by an actual path and its supply and drainage network. Declare crossings at every route intersection and place lifted intakes, gates, bunds, repair points, labour and harvest uses. Check grades, banks and water flow independently of plan connectivity. Generate studies of approaches and work areas and verify occupied routes.
+
 ## Account for the ground before plotting houses
 
 1. Trace the urban limits on surveyed terrain, including irregular margins. Mark water and protected natural features explicitly. Partition buildable land into contiguous blocks and bounded outdoor spaces in one drawing. Shape each street from both frontages, reserve passage widths and sightlines, then divide the runs into attached houses. Close corners and rear wedges. Record a reason for each break in the run.

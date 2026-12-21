@@ -6,6 +6,8 @@ Use this guide for an existing city, a new place in these traditions, or one bui
 
 For a new city or a redesign, generate [overall views](references/evidence.md) showing joined housing runs, corner turns, deep blocks and the streets, alleys, courts and yards they enclose. Establish the purpose, focus and permanent dressing of those spaces at concept stage. Show the images and wait for any requested approval before a detailed plan or build. Then give each space its own study and [account for all urban ground](references/site.md). Reuse the tested parts that fit this composition. An earlier site layout carries no presumption of approval.
 
+Keep the approved images in sight on every pass. Use [the evidence loop](references/evidence.md) to generate a new matched study, compare all twelve cells with grey and textured renders, repair the source and verify again. Trace [terrain, ownership, banner permissions and working land](references/site.md) through to gameplay. For a furnished commission build all fixed dressing and author the placement of usable furniture and remaining items [inside and out](references/interiors.md). Update the dated [progress record](references/delivery.md) with each review.
+
 ## Choose the scope and check its readiness
 
 Read README.md, CLAUDE.md and docs/layout.md in [City Kit Builder](https://github.com/jtattersall09403/codex-city-kit-builder). Inspect the relevant lore, place and service files in the target project. Map each requested element to a kit role, a room function if enclosed, an approach and a review subject. Distinguish the requested site from Gideon’s example decisions below.
