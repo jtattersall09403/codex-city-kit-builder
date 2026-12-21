@@ -7,6 +7,10 @@ description: Assemble and review buildings, interiors, streets, waterways and se
 
 Use this guide for an existing city, a new place in these traditions, or one building, street, interior or boat. A new culture or a missing construction system starts with the companion skill **derive-architecture-kit**. Keep the application and the reusable kit separate.
 
+## Start a city with its streets
+
+For a new city or a redesign, generate [overall views](references/evidence.md) showing joined housing runs, corner turns, deep blocks and the streets, alleys, courts and yards they enclose. Establish the purpose, focus and permanent dressing of those spaces at concept stage. Show the images and wait for any requested approval before a detailed plan or build. Then give each space its own study and [account for all urban ground](references/site.md). Reuse the tested parts that fit this composition. An earlier site layout carries no presumption of approval.
+
 ## Choose the scope and check its readiness
 
 Read README.md, CLAUDE.md and docs/layout.md in [City Kit Builder](https://github.com/jtattersall09403/codex-city-kit-builder). Inspect the relevant lore, place and service files in the target project. Map each requested element to a kit role, a room function if enclosed, an approach and a review subject. Distinguish the requested site from Gideon’s example decisions below.

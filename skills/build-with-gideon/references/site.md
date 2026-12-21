@@ -1,5 +1,12 @@
 # Fit and audit a complete place
 
+## Account for the ground before plotting houses
+
+1. Trace the urban limits on surveyed terrain, including irregular margins. Mark water and protected natural features explicitly. Partition buildable land into contiguous blocks and bounded outdoor spaces in one drawing. Shape each street from both frontages, reserve passage widths and sightlines, then divide the runs into attached houses. Close corners and rear wedges. Record a reason for each break in the run.
+2. Give every open polygon a stable ID. Record neighbours, public or private use, a focus seen from the approach, the work or gathering it supports, entries, surface, drainage, permanent dressing, planting, occupiable edges and clear routes. Draw door swings, queues, carts and event changes. A narrow alley might serve the rear of three ovens with a shared ash bin and wash channel. Mark intentional quiet space just as precisely. A blanket label over leftover ground fails review.
+3. Publish a coloured coverage overlay. At grade subtract the union of building footprints and intentional spaces from the urban land. Report the area, widest gap and location of every residual, including slivers. Report overlaps separately. Allow shared boundaries and describe grade-separated uses such as a lane below a room in section. Require zero unexplained ground and no conflicting uses. Give built and outdoor areas by district and lengths of joined, intentionally detached and unexplained frontage. Keep the land budget visible when a block changes.
+4. Match each space to its generated study and placed cameras. Repeat the coverage test using installed geometry, excluding eaves and loose clutter from ground occupation. Check party-wall contact at both ends, through corners and up to the roofs. Walk the clear paths in both directions. Reopen affected neighbours on change.
+
 ## Establish the unit of site authorship
 
 Draw the ownership polygons before placing façades. Assign a public front, arrival, party wall or return, rear limit, bearing level, overhead limit, runoff direction and intended use to each plot. Carry the boundaries through corners, terrain changes and upper floors. Label each independent civic building and explain why there is space around it. Use a stable parent for a shared street and a distinct ID for each installation. Parallel agents can work on neighbouring sectors once they agree the shared edge, water and height datums, ownership of joints and test cameras.

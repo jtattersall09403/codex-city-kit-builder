@@ -6,6 +6,23 @@ Preserve the original images, captions, dimensions, crop transforms, text and pr
 
 Use docs/references.md and tools/reference.py in the repository for local sources. If a reference is only visible in chat, use it directly, note approximate normalized boundaries and label unmeasured values. Never claim a pixel crop, file hash or automated comparison that could not be produced. Use a generated study for a missing angle and keep its identity separate. With only prose, turn distances, uses, neighbours, terrain and routes into explicit constraints. Draw at least a plan and two sections with a scale. Mark uncertain choices and reconcile the resulting scenes against the text.
 
+## Review the whole city first
+
+Start the first city prompt with the local building traditions, terrain, direction of arrival and the desired silhouette. Describe the ordinary street walls as precisely as the monuments. Say how adjoining roofs step, where the run turns, what closes its back, which openings lead to work yards and what someone sees at a bend. Name the use, focal object, underfoot treatment and fixed detail of the open places visible in the composition. Include mundane routes, stairs and service alleys. Reserve the full ground between buildings deliberately.
+
+Generate an approach, a steep overall view revealing the block interiors, a reverse view and a street-height view into the same city. Carry one visual reference and the same landmark and shoreline controls across views. Show the images inline as they arrive. Compare each against the others. Record contradictions such as an invented channel or missing row. If approval is requested, stop here for the choice of direction. Keep the predecessor and its measurements identifiable on a restart.
+
+After concept selection, generate a dedicated study for **each** named open space using its plan edges and adjoining buildings, camera, focal activity and six to eight local details. For a long street include the turn and the reverse approach. An alley can focus on a hoist and a delivery threshold. Show the drain, worn wheel course and tie rings that explain how it works. Track the study by space ID and compare the same camera in grey and textured views. Repeat for the backs, outer approaches and waterside.
+
+From the prepared site use the following forms. The matching check tests the saved wording only. Inspect the resulting images for the actual design.
+
+~~~sh
+python src/study_prompt.py --city "Steep view from the bay. Attached grain traders wrap the quay, stepped storehouses close the rear. A weigh beam marks the paved market bend." > city.txt
+python src/study_prompt.py --city --check city.txt
+python src/study_prompt.py --space "Weigh lane from the arch, facing the public balance and grain porters" --dressing "beam, weight locker, brass scale, wall rings, drain, bollards, stone bench" > weigh.txt
+python src/study_prompt.py --space --check weigh.txt
+~~~
+
 ## Recover one physical place
 
 1. Split compass panels before subdividing. Exclude borders, captions, scale controls and overlays from measurements. Determine whether each name indicates the observer’s position or the direction of gaze. Test both hypotheses against landmarks, winding, stable neighbours, axial routes, slopes and water.

@@ -7,6 +7,10 @@ description: Derive reusable modular architecture for a new culture from artwork
 
 Start with an illustration, a map, a written brief or a combination. Produce a family of reusable building and interior generators, a settlement assembled from them and evidence that both work at player scale. The new culture supplies the construction methods and visual language. The reference implementation supplies tools and tested engineering approaches.
 
+## Start a city with its streets
+
+From the first brief and generated panorama, design the ordinary joined houses and the outdoor spaces together. Show continuous runs turning corners around full blocks, a readable hierarchy of streets, occupied backs and deliberate openings. Give each open space its own use, focal feature, dressing and study, down to the rear lanes. Derive kit roles for making these joins and spaces as well as for the landmarks. Follow [concept review](references/evidence.md) before committing to a plan. Where the client requests approval, present the overall views first and wait before dimensioning or building.
+
 ## Establish the brief
 
 1. Record the client’s goals, game and renderer, period, geographic frame, camera reach, required places, exclusions, integration format and target machine. Separate fixed requirements from choices that may adapt. If the only input is prose, draw a dimensioned plan and generate independent views to test the interpretation.

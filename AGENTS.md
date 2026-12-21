@@ -16,6 +16,8 @@ For a new culture start with [derive-architecture-kit](skills/derive-architectur
 
 In this workshop, production quality and Skyrim SE cost are part of the first generator implementation. Follow [construction](skills/derive-architecture-kit/references/construction.md) and [the game export workflow](skills/derive-architecture-kit/references/skyrim-se.md) for the near, far and master cuts, relief maps, surface checks, leaf cards, shape counts and compressed textures. Test the same detail on new inputs before reusing it. Preserve full-resolution source images and keep diagnostics separate from the installed build.
 
+Design every city as connected streets and blocks from the first overall image. Join house runs, turn corners and use the full block depth. Draw the open spaces at the same time. Give every street, alley, yard and landing a purpose, focus, surface, permanent dressing, clear routes and its own generated study. Account for all ground inside the urban boundary. Show the overall images and respect any requested approval before detailed planning. Follow [concept review](skills/derive-architecture-kit/references/evidence.md) for new and reused kits.
+
 Fit Gideon as a continuous walled city. Resolve the full polygon between ordinary house fronts and their hosts, including the curtain, hill and arena. Build the backs into those surfaces. Author any deliberate open space, paving and permanent ground dressing as their own reviewed installations. Follow [site authorship](skills/build-with-gideon/references/site.md) and [the water and vessel checks](skills/build-with-gideon/references/water.md) for contact, terrain, swept routes and boarding.
 
 ## How to operate
