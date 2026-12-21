@@ -87,6 +87,40 @@ def sale(f):
         f.box('oak',side*1.22,.45,1.365,.117,.136,2.73,.01,True)
         f.beam('drift',(side*1.22,-.84,2.29),(side*1.22,.82,2.74),.087,.105,.01)
         f.beam('oak',(side*1.22,.45,1.72),(side*1.22,-.57,2.35),.07,.07)
-    for x in range(-4,5):
-        f.beam('madder' if x%2 else 'wicker',(x*.31,-.84,2.35),(x*.31,.82,2.80),.309,.033)
+    # The bearing of each roller overlaps the ends of the side rails.
+    # The full strip width follows X. A beam along Y put the stripes on edge.
+    for y,z in ((-.84,2.367),(.82,2.817)):
+        f.beam('oak',(-1.404,y,z),(1.404,y,z),.108,rounds=10)
+    _sale_cover(f)
     f.socket('attendant',0,1.12,0)
+
+
+def _sale_cover(f):
+    """Alternating madder and woven bands sewn across the sale counter."""
+    from fibre_stock import skin, master
+    from math import sin, cos, tau
+    rows = []
+    steps, spans = (8,12) if master(f) else (4,6)
+    for i in range(9*steps+1):
+        u = i/steps
+        x = (u-4.5)*.31
+        crease = .5-.5*cos(tau*u)
+        fall = .061*(1-min(1.,abs(x)/1.22)**2)+.011*crease
+        row = []
+        # Developed length keeps the grain running through the turned edge.
+        length = 0.
+        def add(y,z,dy,dz):
+            nonlocal length
+            if row:
+                _,py,pz = row[-1][0]
+                length += hypot(y-py,z-pz)
+            row.append(((x,y,z),(x,y+dy,z+dz),(x,length)))
+        for j in range(spans+1):
+            t = j/spans
+            add(.82-1.66*t,2.878-.45*t-sin(pi*t)*fall,.001,-.026 if j in (0,spans) else -.006)
+        for j in range(1,4):
+            a = pi*j/6
+            add(-.84-.061*sin(a),2.367+.061*cos(a),.016*sin(a),-.016*cos(a))
+        add(-.911-.006*sin(4.94*u),2.256-.034*crease-.009*cos(3.82*u),.006,0)
+        rows.append(row)
+    skin(f,rows,lambda i,j:'madder' if i//steps%2 else 'wicker',paired=True)
