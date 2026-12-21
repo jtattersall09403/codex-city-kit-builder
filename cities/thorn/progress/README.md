@@ -1,12 +1,16 @@
 # Thorn & Fort Thornmoth
 
-<a href="../concepts/day-market.png"><img src="../concepts/day-market.png" width="170" alt="Market concept"/></a> <a href="../concepts/overview.png"><img src="../concepts/overview.png" width="128" alt="Primary composition"/></a> <a href="../concepts/merchants.png"><img src="../concepts/merchants.png" width="144" alt="Merchant street"/></a>
+[Illustrated build log](https://github.com/jtattersall09403/codex-city-kit-builder/issues/1) · [City plan](../blocks/) · [Concepts](../CONCEPT.md) · [Workshop](../workshop/) · [Status](../STATUS.md) · [Register](../work.json)
 
-Design references · [Gallery](../CONCEPT.md) · [Workshop](../STATUS.md) · [Register](../work.json)
+**2026-12-21 12:35 UTC** · Built the merchant hall, arch and cistern at full scale. Both meshes reach all nine destinations. The site needs a new shop layout to preserve the palace climb. Native model checks are on the game integration branch.
 
-**2026-12-21 12:18 UTC** · Expanded the district to 155 m across. Repaired the daylight market stair and checked both meshes. Joined MerchantHall and cistern sightlines remain open.
+![Latest workshop render](../research/Physical/merchant/corner.jpg)
 
-[README.md](../research/Physical/restart/README.md) · [README.md](../blocks/README.md) · [district-study.png](../concepts/district-study.png)
+**Next checks**
+
+- L1-01 · Turn the shop row around a corner and shorten the passage. Keep the surveyed stair and protected routes clear. Check the lower ascent through the arch and the palace above the roofs.
+
+[Merchant](../research/Physical/merchant/README.md) · [corner.json](../research/Physical/merchant/corner.json) · [fit.json](../research/Physical/merchant/fit.json) · [court.json](../research/Physical/merchant/court.json) · [row.jsonl](../research/Physical/merchant/row.jsonl) · [corner.jpg](../research/Physical/merchant/corner.jpg)
 
 ![0 of 22 subjects at 90%](track.svg)
 
@@ -18,7 +22,7 @@ The previous design earned three milestones. These stay separate until reassesse
 
 | Subject | Revised | Earlier |
 |:---|:---|:---|
-| [L1-01 · Cultural references and scale](../research/Physical/restart/README.md) | Study | [90%](../research/Physical/L1-01/) |
+| [L1-01 · Cultural references and scale](../research/Physical/merchant/README.md) | Study | [90%](../research/Physical/L1-01/) |
 | L1-02 · Profiles, joints and wear | Pending | [90%](../research/Physical/L1-02/) |
 | L1-03 · Finishes, markings and vegetation | Pending | [90%](../research/Physical/L1-03/) |
 | L1-04 · Export and collision | Pending | — |
@@ -55,17 +59,23 @@ The previous design earned three milestones. These stay separate until reassesse
 
 [All snapshots](history.jsonl) · [Recording a run](guide.md) · [Previous design](baseline.json)
 
+**2026-12-21 12:35 UTC** · 0/22 at target
+
+Built the merchant hall, arch and cistern at full scale. Both meshes reach all nine destinations. The site needs a new shop layout to preserve the palace climb. Native model checks are on the game integration branch.
+
+[Merchant](../research/Physical/merchant/README.md) · [corner.json](../research/Physical/merchant/corner.json) · [fit.json](../research/Physical/merchant/fit.json) · [court.json](../research/Physical/merchant/court.json) · [row.jsonl](../research/Physical/merchant/row.jsonl) · [corner.jpg](../research/Physical/merchant/corner.jpg)
+
 **2026-12-21 12:18 UTC** · 0/22 at target
 
 Expanded the district to 155 m across. Repaired the daylight market stair and checked both meshes. Joined MerchantHall and cistern sightlines remain open.
 
-[README.md](../research/Physical/restart/README.md) · [README.md](../blocks/README.md) · [district-study.png](../concepts/district-study.png)
+[Restart](../research/Physical/restart/README.md) · [Blocks](../blocks/README.md) · [district-study.png](../concepts/district-study.png)
 
 **2026-12-21 11:30 UTC** · 0/22 at target
 
 Compared the rainy market, skyline and Ulvarys counting-house with earlier geometry. Both proxy containers reached their separate reserves. Rebuild the market profiles and check real meshes next.
 
-[review.md](../concepts/review.md) · [result.json](../fit_trial/result.json) · [ITEMS.md](../ITEMS.md) · [README.md](../authority/README.md)
+[review.md](../concepts/review.md) · [result.json](../fit_trial/result.json) · [ITEMS.md](../ITEMS.md) · [Authority](../authority/README.md)
 
 **2026-12-21 11:14 UTC** · 0/22 at target
 

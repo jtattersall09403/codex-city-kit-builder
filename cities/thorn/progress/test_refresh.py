@@ -47,6 +47,22 @@ class Progress(unittest.TestCase):
             (site / 'v').write_text('changed')
             self.assertEqual(0,r.count(r.project(self.doc,{},approved,site,[])))
 
+    def test_stale_input_or_page(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d, patch.object(r, 'HERE', Path(d)):
+            h = dict(marks=self.marks,at='2026-12-21T12:00:00+00:00',evidence=['work.json'],
+                     subjects=['L1-01'],note='sample',inputs=r.snapshot(['work.json']))
+            history = [h]
+            (r.HERE/'track.svg').write_text(r.chart(self.doc, history))
+            (r.HERE/'README.md').write_text(r.page(self.doc, history, self.base))
+            r.verify(self.doc, history, self.base)
+            (r.HERE/'README.md').write_text('old page')
+            with self.assertRaisesRegex(ValueError,'Stale'):
+                r.verify(self.doc, history, self.base)
+            h['inputs']='outdated'
+            with self.assertRaisesRegex(ValueError,'Late changes'):
+                r.verify(self.doc, history, self.base)
+
     def test_chart_and_subjects(self):
         history = [dict(marks=self.marks,at='2026-12-21T11:00:00+00:00',
                         evidence=['work.json'],subjects=['L1-01'],note='trial')]

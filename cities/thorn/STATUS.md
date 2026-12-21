@@ -2,7 +2,7 @@
 
 ## Approved direction · 21 December 2026
 
-[**Live progress and review history**](progress/README.md) · [Concepts](CONCEPT.md) · [Block plan](blocks/) · [Relief](terrain/revision/) · [Saltrice](fields/) · [Ownership](authority/) · [Usable furniture](USABLE.md)
+[**Live progress and review history**](progress/README.md) · [Illustrated diary](https://github.com/jtattersall09403/codex-city-kit-builder/issues/1) · [Source guide](workshop/) · [Concepts](CONCEPT.md) · [Block plan](blocks/) · [Relief](terrain/revision/) · [Saltrice](fields/) · [Ownership](authority/) · [Usable furniture](USABLE.md)
 
 ![Generated study of the larger working district](concepts/district-study.png)
 
@@ -10,9 +10,9 @@ Use the [selected overview](concepts/overview.png) for composition and [merchant
 
 The [working district](blocks/district.json) replaces the compact blueprint. Width grows from 95 to 155 m. The plan covers 15,710 m² including bridge and island, with 45 blocks and 51 named outdoor spaces. Preserve surveyed shore access, joined runs and saltrice routes. See [plan and massing](blocks/) for deviations from the generated study.
 
-**L1-01 in progress.** [Daylight comparison, failures and measured repairs](research/Physical/restart/) covers the Dres and Tsonac frontages, stained footings, rut, stairs, summit and cistern. Next test the joined amber gable and cistern from the undercroft, both seat approaches, water users, drain fall and sightlines. Palace tiers, shrine crowns, reed shore, fields, fort and interior families still require comparison. Generate a fresh study each loop, compare twelve cells against matching grey and finished renders, measure both mesh streams, correct and rerender. Review equivalent repeats by measurement after inspecting one representative in each distinct context.
+**L1-01 in progress.** [Daylight comparison, failures and measured repairs](research/Physical/restart/) covers the Dres and Tsonac frontages, stained footings, rut, stairs, summit and cistern. The [joined merchant corner](research/Physical/merchant/) now reaches nine destinations including both seats and both water points. The placement trial conflicts with the district, which keeps its surveyed stair. Next test a folded shop return and a shorter passage on the real ground. Check that the lower ascent appears through the arch and palace crowns appear above the roof. Keep the fort road, protected approach and demonstration space clear. Palace tiers, shrine crowns, reed shore, fields, fort and interior families still require comparison. Generate a fresh study each loop, compare twelve cells against matching grey and finished renders, measure both mesh streams, correct and rerender. Review equivalent repeats by measurement after inspecting one representative in each distinct context.
 
-[Item handoff](ITEMS.md) · [Container requirements](CONTAINERS.md) · [Previous counting-house trial](fit_trial/). Recheck the new frontage, real native models, moving parts and runtime behaviour. No deployment. Preserve the [history](progress/guide.md) and verify every subject to 90% in level order. Historical scores below apply to earlier work.
+[Item handoff](ITEMS.md) · [Container requirements](CONTAINERS.md) · [Previous counting-house trial](fit_trial/). The [integration branch](https://github.com/jtattersall09403/skyrim-argonia/tree/codex/thorn-integration) now checks model bytes, placement geometry and use markers. Recheck the new frontage, real native models, moving parts and runtime behaviour. No deployment. Preserve the [history](progress/guide.md) and verify every subject to 90% in level order. Historical scores below apply to earlier work.
 
 ## Previous build and evidence
 

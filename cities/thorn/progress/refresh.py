@@ -1,5 +1,6 @@
 """Publish a branch-native progress page from explicit reviews and append-only run notes."""
 import argparse
+import hashlib
 import json
 import sys
 from datetime import datetime, timezone
@@ -106,19 +107,54 @@ def chart(doc, history):
     return '\n'.join(lines+['</g></svg>',''])
 
 
+def snapshot(evidence):
+    """Include the register and status as well as the files named in this update."""
+    digest = hashlib.sha256()
+    paths = {'work.json', 'STATUS.md', 'kit.json', 'blocks/district.json', *evidence}
+    for folder in (CITY/'workshop', CITY.parents[1]/'kits/thornmarsh'):
+        paths.update(str(p.relative_to(CITY.parents[1])) for p in folder.rglob('*.py'))
+    for p in sorted(paths):
+        root = CITY.parents[1] if p.startswith(('cities/thorn/workshop/', 'kits/thornmarsh/')) else CITY
+        path = (root/p).resolve()
+        if Path(p).is_absolute() or not path.is_relative_to(root) or not path.is_file():
+            raise ValueError('Missing progress input '+p)
+        digest.update(p.encode()+b'\0'+hashlib.sha256(path.read_bytes()).digest())
+    return digest.hexdigest()
+
+
+def verify(doc, history, baseline):
+    """Compare without rewriting the history or making another review."""
+    if not history or snapshot(history[-1]['evidence']) != history[-1].get('inputs'):
+        raise ValueError('Late changes to the build, register or evidence. Record a current update.')
+    for name, expected in [('track.svg',chart(doc,history)), ('README.md',page(doc,history,baseline))]:
+        if (HERE/name).read_text() != expected:
+            raise ValueError('Stale progress output '+name)
+
+
 def page(doc, history, baseline):
     latest = history[-1]
     marks = latest['marks']
     def links(entry):
-        return ' · '.join(f'[{Path(p).name}](../{quote(p)})' for p in entry['evidence'])
+        def label(p):
+            path=Path(p)
+            return path.parent.name.replace('-', ' ').title() if path.name=='README.md' else path.name
+        return ' · '.join(f'[{label(p)}](../{quote(p)})' for p in entry['evidence'])
     def score(m):
         if 'score' not in m:
             return 'Pending'
         return ('Recheck' if m.get('recheck') else '🟢' if passed(m) else '🟠') + f" {m['score']}%"
     lines = ['# Thorn & Fort Thornmoth', '',
-        '<a href="../concepts/day-market.png"><img src="../concepts/day-market.png" width="170" alt="Market concept"/></a> <a href="../concepts/overview.png"><img src="../concepts/overview.png" width="128" alt="Primary composition"/></a> <a href="../concepts/merchants.png"><img src="../concepts/merchants.png" width="144" alt="Merchant street"/></a>', '',
-        'Design references · [Gallery](../CONCEPT.md) · [Workshop](../STATUS.md) · [Register](../work.json)', '',
-        f"**{latest['at'][:16].replace('T',' ')} UTC** · {latest['note']}", '', links(latest), '',
+        '[Illustrated build log](https://github.com/jtattersall09403/codex-city-kit-builder/issues/1) · [City plan](../blocks/) · [Concepts](../CONCEPT.md) · [Workshop](../workshop/) · [Status](../STATUS.md) · [Register](../work.json)', '',
+        f"**{latest['at'][:16].replace('T',' ')} UTC** · {latest['note']}", '']
+    picture=next((h['render'] for h in reversed(history) if h.get('render')),None)
+    if picture:
+        lines += [f'![Latest workshop render](../{quote(picture)})','']
+    if latest['subjects']:
+        steps={row['id']:row.get('next') for row in doc['items']}
+        lines += ['**Next checks**','']
+        lines += [f"- {key} · {steps[key]}" for key in latest['subjects'] if steps.get(key)]
+        lines.append('')
+    lines += [links(latest), '',
         f'![{count(marks)} of {len(marks)} subjects at 90%](track.svg)', '',
         'Each segment is one subject. Green means at least 90% at review, amber means below target or due for recheck. Blue has a linked study and grey awaits work. Scores describe reviewed quality. Pending work has no numerical grade.', '',
         'The previous design earned three milestones. These stay separate until reassessed. The trend covers up to 24 updates. Refresh this page after each published run.', '']
@@ -150,12 +186,24 @@ def page(doc, history, baseline):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('--note', required=True)
-    cli.add_argument('--evidence', action='append', required=True)
+    cli.add_argument('--note')
+    cli.add_argument('--check',action='store_true',help='Refuse a stale page, without appending a run')
+    cli.add_argument('--render',help='City-relative path to the actual workshop render')
+    cli.add_argument('--evidence', action='append', default=[])
     cli.add_argument('--site',type=Path)
     cli.add_argument('--review', action='append', default=[])
     cli.add_argument('--focus', action='append', default=[])
     args = cli.parse_args()
+    if args.check:
+        if args.review or args.focus or args.note or args.evidence or args.render:
+            cli.error('--check is read only')
+    elif not args.note or not args.evidence:
+        cli.error('Supply --note and at least one --evidence file')
+    if args.render:
+        if Path(args.render).suffix.lower() not in ('.jpg','.png','.webp') or 'concepts' in Path(args.render).parts:
+            cli.error('Supply a built render')
+        if args.render not in args.evidence:
+            args.evidence.append(args.render)
     for p in args.evidence:
         path = (CITY / p).resolve()
         if not path.is_relative_to(CITY) or not path.is_file() or Path(p).is_absolute():
@@ -164,12 +212,21 @@ def main():
     baseline = json.loads((HERE/'baseline.json').read_text())
     log = HERE/'history.jsonl'
     history = list(map(json.loads,log.read_text().splitlines())) if log.exists() else []
+    if args.check:
+        verify(doc,history,baseline)
+        if args.site and project(doc,baseline,history[-1]['marks'],args.site,[]) != history[-1]['marks']:
+            cli.error('Prepared scores need a refresh')
+        print('Current through',history[-1]['at'])
+        return
     marks = project(doc,baseline,history[-1]['marks'] if history else {},args.site,args.review)
     if set(args.focus)-marks.keys() or not args.note.strip():
         cli.error('Check IDs and run note')
     run = dict(at=datetime.now(timezone.utc).isoformat(timespec='seconds'), note=args.note.strip(),
                evidence=args.evidence, subjects=sorted(set(args.review+args.focus)), marks=marks,
                check='prepared' if args.site else 'register')
+    run['inputs'] = snapshot(args.evidence)
+    if args.render:
+        run['render'] = args.render
     history.append(run)
     svg = chart(doc, history)
     md = page(doc, history, baseline)
