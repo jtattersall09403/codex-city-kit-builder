@@ -1,12 +1,16 @@
 # Thorn from the saltrice fields to the grain quay
 
-**Approved direction · 21 December 2026.** Keep the seven studies for content and architecture. Use the [wet market](concepts/rain-market.png) for the revised mood and the [south aerial](concepts/inlet.png) for the overall composition. The [market edit prompt](concepts/rain-market.txt) used the original market image. Preserve warm local lights in cool rain, dark oxblood and indigo fabric, oxidised metal, damp stone and ornamental detail under threatening skies. Keep the subtropical planting and actual project colours of authorised flags.
+**Approved direction · 21 December 2026.** [The earlier inlet view](concepts/inlet.png) controls the city plan, massing, street grain, roof density and precinct hierarchy. Take only the detached hill fort and its approach from [the later overview](concepts/rain-inlet.png). Preserve the narrow, long market ascent framed by buildings in [the original market](concepts/market.png). Keep the subject visible in ordinary daylight.
+
+![Market materials in morning sun](concepts/day-market.png)
+
+[Daylight study prompt](concepts/day-market.txt) · Use muted mineral lime, faded wine and ink, tarnished metal with bright handles, flaking edges and repairs. Run stains down from actual ledges. Let rising damp, mud splash and salts break unevenly around local grade. Pack silt into low parts of streets, reveal the worn stone crown through tracks, trap petals and broken reed at the edges and leave drains and walking lines functional. Concentrate clutter around use. Keep carved ornament, precious inlay and planted terraces legible. Check each material in ordinary light with the same camera and exposure as the clean sample. Storm skies and rain remain optional weather. Authorised flag colours and symbols follow the game records.
 
 The owner approved relief changes. The [earthworks](terrain/revision/) and [block plan](blocks/) take precedence over depicted distances and locations. Move Thornmoth further west onto its own hill. Connect all [saltrice fields](fields/). Follow the [ownership and sign decisions](authority/), especially the separate Ulvarys counting-house on the island quay, and the [furnishing handoff](USABLE.md). All images are generated design targets.
 
-## Approved direction in the wet season
+## Western hilltop and approach only
 
-![Thorn and the separate western fort](concepts/rain-inlet.png)
+![Reference for the separate western fort](concepts/rain-inlet.png)
 
 [Overall prompt](concepts/rain-inlet.txt) · Inputs were the dry southern aerial, the wet market and the new counting-house. [Review all three new studies](concepts/review.md) for corrections to the depicted geography, road, signs and access.
 

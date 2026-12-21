@@ -1,5 +1,7 @@
 # First comparison after approval · 21 December 2026
 
+Historical review. The [current brief](../CONCEPT.md) retains only the fort placement from the rainy overview.
+
 These are feature comparisons against the **previous** site. No new built camera or score yet. Use four columns from left to right and three rows from top to bottom. Carry each difference into the next study of the affected subject. Use the joined [blocks](../blocks/), [control sections](../terrain/revision/) and [authority table](../authority/) to resolve contradictions.
 
 ![Revised overall atmosphere](rain-inlet.png)
